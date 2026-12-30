@@ -1,0 +1,32 @@
+digraph "Pauschale: vorsätzliche Verletzung\nBild 12 von 12" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Pauschale: vorsätzliche Verletzung\nBild 12 von 12"; labelloc=t; fontname="Helvetica";
+  "ab2013" [label="Wurde die Tat ab dem\n1. April 2013 begangen?", URL="docs/AustrianLawLean/VOG/Leistungen.html#AustrianLawLean.VOG.Leistungen.pauschaleCent", tooltip="Wurde die Tat ab dem 1. April 2013 begangen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40149735/NOR40149735.html", fillcolor="#dbe9f7"];
+  "dauer" [label="Für immer oder lange Zeit:\nSehen, Hören, Sprache oder\nFortpflanzung verloren oder\nschwer geschädigt, erhebliche\nVerstümmelung, auffallende\nVerunstaltung, Verletzung der\nGenitalien mit bleibenden\nFolgen, schweres Leiden,\nSiechtum oder\nBerufsunfähigkeit?", URL="docs/AustrianLawLean/VOG/Leistungen.html#AustrianLawLean.VOG.Leistungen.pauschaleCent", tooltip="Für immer oder lange Zeit: Sehen, Hören, Sprache oder Fortpflanzung verloren oder schwer geschädigt, erhebliche Verstümmelung, auffallende Verunstaltung, Verletzung der Genitalien mit bleibenden Folgen, schweres Leiden, Siechtum oder Berufsunfähigkeit?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40149735/NOR40149735.html", fillcolor="#f2f2f2"];
+  "pflege" [label="Pflegegeld ab Stufe 5\ndeswegen?", URL="docs/AustrianLawLean/VOG/Leistungen.html#AustrianLawLean.VOG.Leistungen.pauschaleCent", tooltip="Pflegegeld ab Stufe 5 deswegen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40149735/NOR40149735.html", fillcolor="#f2f2f2"];
+  "schwer" [label="Schwere Verletzung, oder\nlänger als 24 Tage krank\n(auch seelisch) oder\narbeitsunfähig?", URL="docs/AustrianLawLean/VOG/Leistungen.html#AustrianLawLean.VOG.Leistungen.pauschaleCent", tooltip="Schwere Verletzung, oder länger als 24 Tage krank (auch seelisch) oder arbeitsunfähig?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40149735/NOR40149735.html", fillcolor="#f2f2f2"];
+  "lang" [label="Dauert die Folge länger\nals 3 Monate?", URL="docs/AustrianLawLean/VOG/Leistungen.html#AustrianLawLean.VOG.Leistungen.pauschaleCent", tooltip="Dauert die Folge länger als 3 Monate?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40149735/NOR40149735.html", fillcolor="#f2f2f2"];
+  "k-p12" [label="Einmalig\n12 000 Euro,\nwenn auch die\nBilder 9 bis 11\npassen.", URL="docs/AustrianLawLean/VOG/Leistungen.html#AustrianLawLean.VOG.Leistungen.pauschaleCent", tooltip="Einmalig 12 000 Euro, wenn auch die Bilder 9 bis 11 passen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40149735/NOR40149735.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-p8" [label="Einmalig\n8 000 Euro,\nwenn auch die\nBilder 9 bis 11\npassen.", URL="docs/AustrianLawLean/VOG/Leistungen.html#AustrianLawLean.VOG.Leistungen.pauschaleCent", tooltip="Einmalig 8 000 Euro, wenn auch die Bilder 9 bis 11 passen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40149735/NOR40149735.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-p-unklar" [label="Offen. Antrag\nstellen, Befunde\nbeilegen.", URL="docs/AustrianLawLean/VOG/Leistungen.html#AustrianLawLean.VOG.Leistungen.pauschaleCent", tooltip="Offen. Antrag stellen, Befunde beilegen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40149735/NOR40149735.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-p4" [label="Einmalig\n4 000 Euro,\nwenn auch die\nBilder 9 bis 11\npassen.", URL="docs/AustrianLawLean/VOG/Leistungen.html#AustrianLawLean.VOG.Leistungen.pauschaleCent", tooltip="Einmalig 4 000 Euro, wenn auch die Bilder 9 bis 11 passen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40149735/NOR40149735.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-p2" [label="Einmalig\n2 000 Euro,\nwenn auch die\nBilder 9 bis 11\npassen.", URL="docs/AustrianLawLean/VOG/Leistungen.html#AustrianLawLean.VOG.Leistungen.pauschaleCent", tooltip="Einmalig 2 000 Euro, wenn auch die Bilder 9 bis 11 passen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40149735/NOR40149735.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-p0" [label="Keine Pauschale nach\ndiesen Fragen. Heil-\nbehandlung kann\nzustehen. Im Zweifel\ntrotzdem beantragen.", URL="docs/AustrianLawLean/VOG/Leistungen.html#AustrianLawLean.VOG.Leistungen.pauschaleCent", tooltip="Keine Pauschale nach diesen Fragen. Heil- behandlung kann zustehen. Im Zweifel trotzdem beantragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40149735/NOR40149735.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-p-alt" [label="Offen: Für Taten ab\n1. Juni 2009 gelten\nandere Beträge, davor\nkeine Pauschale.\nBeantragen oder\nberaten lassen.", URL="docs/AustrianLawLean/VOG/Leistungen.html#AustrianLawLean.VOG.Leistungen.pauschaleCent", tooltip="Offen: Für Taten ab 1. Juni 2009 gelten andere Beträge, davor keine Pauschale. Beantragen oder beraten lassen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40149735/NOR40149735.html", fillcolor="#d0d0d0", peripheries=2];
+  "ab2013" -> "dauer" [label="ja"];
+  "dauer" -> "pflege" [label="ja"];
+  "pflege" -> "k-p12" [label="ja"];
+  "pflege" -> "k-p8" [label="nein"];
+  "pflege" -> "k-p-unklar" [label="unklar"];
+  "dauer" -> "schwer" [label="nein"];
+  "schwer" -> "lang" [label="ja"];
+  "lang" -> "k-p4" [label="ja"];
+  "lang" -> "k-p2" [label="nein"];
+  "lang" -> "k-p-unklar" [label="unklar"];
+  "schwer" -> "k-p0" [label="nein"];
+  "schwer" -> "k-p-unklar" [label="unklar"];
+  "dauer" -> "k-p-unklar" [label="unklar"];
+  "ab2013" -> "k-p-alt" [label="nein oder\nunsicher"];
+}

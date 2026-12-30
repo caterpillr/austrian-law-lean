@@ -149,7 +149,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/BAO/Verjaehrung.lean",
-        "AustrianLawLean/Faelle/Steuerbescheid.lean"
+        "AustrianLawLean/Faelle/Steuerbescheid.lean",
+        "AustrianLawLean/FinStrG/DiagrammSelbstanzeige.lean"
       ],
       "notiz": "nur Abs 1 lit a und Abs 2 zitiert"
     },

@@ -2209,6 +2209,7 @@ import AustrianLawLean.FinStrG.Beweise
 import AustrianLawLean.FinStrG.CovidFristen
 import AustrianLawLean.FinStrG.Datenschutz
 import AustrianLawLean.FinStrG.Datentraeger
+import AustrianLawLean.FinStrG.DiagrammSelbstanzeige
 import AustrianLawLean.FinStrG.Durchsuchung
 import AustrianLawLean.FinStrG.Eingangsabgaben
 import AustrianLawLean.FinStrG.Einleitung
@@ -6082,6 +6083,7 @@ import AustrianLawLean.StPO.Datenabgleich
 import AustrianLawLean.StPO.DatenAmtshilfe
 import AustrianLawLean.StPO.DiagrammAblauf
 import AustrianLawLean.StPO.DiagrammHaft
+import AustrianLawLean.StPO.DiagrammOpfer
 import AustrianLawLean.StPO.DiagrammRechtsmittel
 import AustrianLawLean.StPO.DiagrammVerweise
 import AustrianLawLean.StPO.DiagrammVerweiseDaten
@@ -6405,6 +6407,7 @@ import AustrianLawLean.Tierzucht.Strafrahmen
 import AustrianLawLean.Tierzucht.Vergleich
 import AustrianLawLean.TilgG.Anschluss
 import AustrianLawLean.TilgG.Auskunft
+import AustrianLawLean.TilgG.DiagrammTilgung
 import AustrianLawLean.TilgG.Tilgungsfrist
 import AustrianLawLean.TirAbgG.Strafen
 import AustrianLawLean.TirAufzHG.Betrieb

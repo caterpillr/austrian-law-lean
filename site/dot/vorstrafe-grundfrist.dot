@@ -1,0 +1,33 @@
+digraph "Grundfrist bei einem Urteil\nBild 4 von 8. Unsicher? Rechnen Sie mit der längsten Frist." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Grundfrist bei einem Urteil\nBild 4 von 8. Unsicher? Rechnen Sie mit der längsten Frist."; labelloc=t; fontname="Helvetica";
+  "unterbr" [label="Unterbringung ohne Strafe\nangeordnet (weil Sie\nzurechnungsunfähig waren)?", URL="docs/AustrianLawLean/TilgG/Tilgungsfrist.html#AustrianLawLean.TilgG.Tilgungsfrist.grundfristJahre", tooltip="Unterbringung ohne Strafe angeordnet (weil Sie zurechnungsunfähig waren)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270720/NOR40270720.html", fillcolor="#dbe9f7"];
+  "jofs" [label="Jugendstraftat: Schuldspruch\nohne Strafe oder mit\nvorbehaltener Strafe?", URL="docs/AustrianLawLean/TilgG/Tilgungsfrist.html#AustrianLawLean.TilgG.Tilgungsfrist.grundfristJahre", tooltip="Jugendstraftat: Schuldspruch ohne Strafe oder mit vorbehaltener Strafe?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270720/NOR40270720.html", fillcolor="#f2f2f2"];
+  "nurj" [label="Nur wegen Straftaten\nverurteilt, die Sie mit 14\nbis 17 begangen haben?", URL="docs/AustrianLawLean/TilgG/Tilgungsfrist.html#AustrianLawLean.TilgG.Tilgungsfrist.grundfristJahre", tooltip="Nur wegen Straftaten verurteilt, die Sie mit 14 bis 17 begangen haben?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270720/NOR40270720.html", fillcolor="#f2f2f2"];
+  "u3" [label="Mehr als 3 Jahre Haft?\n(Geldstrafe daneben:\nErsatzhaft dazuzählen)", URL="docs/AustrianLawLean/TilgG/Tilgungsfrist.html#AustrianLawLean.TilgG.Tilgungsfrist.basisJahre", tooltip="Mehr als 3 Jahre Haft? (Geldstrafe daneben: Ersatzhaft dazuzählen)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270720/NOR40270720.html", fillcolor="#f2f2f2"];
+  "u1" [label="Mehr als 1 Jahr Haft?\n(Ersatzhaft dazuzählen)", URL="docs/AustrianLawLean/TilgG/Tilgungsfrist.html#AustrianLawLean.TilgG.Tilgungsfrist.basisJahre", tooltip="Mehr als 1 Jahr Haft? (Ersatzhaft dazuzählen)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270720/NOR40270720.html", fillcolor="#f2f2f2"];
+  "k-15u" [label="15 Jahre ab Fristbeginn. Die\nUnterbringung ohne Strafe\nwird für sich getilgt.", URL="docs/AustrianLawLean/TilgG/Tilgungsfrist.html#AustrianLawLean.TilgG.Tilgungsfrist.grundfristJahre", tooltip="15 Jahre ab Fristbeginn. Die Unterbringung ohne Strafe wird für sich getilgt.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270720/NOR40270720.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-3" [label="3 Jahre ab Fristbeginn. Bei\neinem Schuldspruch mit\nvorbehaltener Strafe nicht\nvor dem Beschluss, dass\nendgültig abgesehen wird.", URL="docs/AustrianLawLean/TilgG/Tilgungsfrist.html#AustrianLawLean.TilgG.Tilgungsfrist.grundfristJahre", tooltip="3 Jahre ab Fristbeginn. Bei einem Schuldspruch mit vorbehaltener Strafe nicht vor dem Beschluss, dass endgültig abgesehen wird.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270720/NOR40270720.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-5j" [label="5 Jahre ab Fristbeginn, auch\nbei längerer Haft.", URL="docs/AustrianLawLean/TilgG/Tilgungsfrist.html#AustrianLawLean.TilgG.Tilgungsfrist.grundfristJahre", tooltip="5 Jahre ab Fristbeginn, auch bei längerer Haft.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270720/NOR40270720.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-15" [label="15 Jahre ab Fristbeginn.", URL="docs/AustrianLawLean/TilgG/Tilgungsfrist.html#AustrianLawLean.TilgG.Tilgungsfrist.basisJahre", tooltip="15 Jahre ab Fristbeginn.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270720/NOR40270720.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-10" [label="10 Jahre ab Fristbeginn.", URL="docs/AustrianLawLean/TilgG/Tilgungsfrist.html#AustrianLawLean.TilgG.Tilgungsfrist.basisJahre", tooltip="10 Jahre ab Fristbeginn.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270720/NOR40270720.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-5" [label="5 Jahre ab Fristbeginn. Das\ngilt auch für nur eine\nGeldstrafe oder gar keine\nStrafe.", URL="docs/AustrianLawLean/TilgG/Tilgungsfrist.html#AustrianLawLean.TilgG.Tilgungsfrist.basisJahre", tooltip="5 Jahre ab Fristbeginn. Das gilt auch für nur eine Geldstrafe oder gar keine Strafe.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270720/NOR40270720.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-unklar2" [label="Offen. Rechnen Sie mit der\nlängsten Frist, die in Frage\nkommt, und lassen Sie das\nUrteil prüfen.", URL="docs/AustrianLawLean/TilgG/Tilgungsfrist.html#AustrianLawLean.TilgG.Tilgungsfrist.basisJahre", tooltip="Offen. Rechnen Sie mit der längsten Frist, die in Frage kommt, und lassen Sie das Urteil prüfen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270720/NOR40270720.html", fillcolor="#d0d0d0", peripheries=2];
+  "unterbr" -> "k-15u" [label="ja"];
+  "unterbr" -> "jofs" [label="nein"];
+  "jofs" -> "k-3" [label="ja"];
+  "jofs" -> "nurj" [label="nein"];
+  "nurj" -> "k-5j" [label="ja"];
+  "nurj" -> "u3" [label="nein"];
+  "u3" -> "k-15" [label="ja"];
+  "u3" -> "u1" [label="nein"];
+  "u1" -> "k-10" [label="ja"];
+  "u1" -> "k-5" [label="nein"];
+  "u1" -> "k-unklar2" [label="unklar"];
+  "u3" -> "k-unklar2" [label="unklar"];
+  "nurj" -> "k-unklar2" [label="unklar"];
+  "jofs" -> "k-unklar2" [label="unklar"];
+  "unterbr" -> "k-unklar2" [label="unklar"];
+}

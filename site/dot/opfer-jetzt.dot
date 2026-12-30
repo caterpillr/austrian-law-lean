@@ -1,0 +1,19 @@
+digraph "Was brauche ich jetzt?\nBild 1 von 12" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Was brauche ich jetzt?\nBild 1 von 12"; labelloc=t; fontname="Helvetica";
+  "gefahr" [label="Ist jemand in Gefahr?", URL="docs/AustrianLawLean/SPG/Betretungsverbot.html#AustrianLawLean.SPG.Betretungsverbot.darfAnordnen", tooltip="Ist jemand in Gefahr?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235793/NOR40235793.html", fillcolor="#dbe9f7"];
+  "schutz" [label="Brauchen Sie Schutz vor\neiner Person?", URL="docs/AustrianLawLean/SPG/Betretungsverbot.html#AustrianLawLean.SPG.Betretungsverbot.darfAnordnen", tooltip="Brauchen Sie Schutz vor einer Person?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235793/NOR40235793.html", fillcolor="#f2f2f2"];
+  "verfahren" [label="Geht es um Ihre Rechte im\nStrafverfahren (Anzeige,\nAkte, Haft, Ersatz)?", URL="docs/AustrianLawLean/StPO/OpferSchutzInformation.html#AustrianLawLean.StPO.OpferSchutzInformation.gehoertZurGruppe", tooltip="Geht es um Ihre Rechte im Strafverfahren (Anzeige, Akte, Haft, Ersatz)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40267162/NOR40267162.html", fillcolor="#f2f2f2"];
+  "k-notruf" [label="Rufen Sie jetzt die\nPolizei: 133 oder den\nNotruf 112. Bringen Sie\nsich in Sicherheit.", URL="docs/AustrianLawLean/SPG/Betretungsverbot.html#AustrianLawLean.SPG.Betretungsverbot.darfAnordnen", tooltip="Rufen Sie jetzt die Polizei: 133 oder den Notruf 112. Bringen Sie sich in Sicherheit.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235793/NOR40235793.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-zu2" [label="Weiter mit Bild 2: Schutz\nvor der Person. Danach\nauch Bild 9 ansehen\n(Frist 3 Jahre).", URL="docs/AustrianLawLean/SPG/Betretungsverbot.html#AustrianLawLean.SPG.Betretungsverbot.darfAnordnen", tooltip="Weiter mit Bild 2: Schutz vor der Person. Danach auch Bild 9 ansehen (Frist 3 Jahre).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40235793/NOR40235793.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-zu3" [label="Weiter mit den Bildern 3\nbis 8: Ihre Rechte im\nStrafverfahren. Danach auch\nBild 9 ansehen\n(Frist 3 Jahre).", URL="docs/AustrianLawLean/StPO/OpferSchutzInformation.html#AustrianLawLean.StPO.OpferSchutzInformation.gehoertZurGruppe", tooltip="Weiter mit den Bildern 3 bis 8: Ihre Rechte im Strafverfahren. Danach auch Bild 9 ansehen (Frist 3 Jahre).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40267162/NOR40267162.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-zu8" [label="Weiter mit den Bildern 9\nbis 12: Geld und\nLeistungen. Ihre Rechte im\nVerfahren: Bilder 3 bis 8.", URL="docs/AustrianLawLean/VOG/Anspruch.html#AustrianLawLean.VOG.Anspruch.Person.imKreis", tooltip="Weiter mit den Bildern 9 bis 12: Geld und Leistungen. Ihre Rechte im Verfahren: Bilder 3 bis 8.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218026/NOR40218026.html", fillcolor="#d0d0d0", peripheries=2];
+  "gefahr" -> "k-notruf" [label="ja oder\nunsicher"];
+  "gefahr" -> "schutz" [label="nein"];
+  "schutz" -> "k-zu2" [label="ja oder\nunsicher"];
+  "schutz" -> "verfahren" [label="nein"];
+  "verfahren" -> "k-zu3" [label="ja"];
+  "verfahren" -> "k-zu8" [label="nein oder\nunsicher"];
+}
