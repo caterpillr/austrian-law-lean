@@ -314,6 +314,10 @@ DIAGRAMM_SEITEN = [
     ("site/aufsteigen-diagramm.md", "diagramme/aufsteigen.html"),
     ("site/studienbeihilfe-diagramm.md", "diagramme/studienbeihilfe.html"),
     ("site/studienbeitrag-diagramm.md", "diagramme/studienbeitrag.html"),
+    ("site/aufenthalt-diagramme.md", "diagramme/aufenthalt.html"),
+    ("site/staatsbuergerschaft-diagramm.md", "diagramme/staatsbuergerschaft.html"),
+    ("site/staatsbuergerschaft-verlust-diagramm.md", "diagramme/staatsbuergerschaft-verlust.html"),
+    ("site/zivildienst-diagramm.md", "diagramme/zivildienst.html"),
     ("site/kuendigung-anfechten-diagramm.md", "diagramme/kuendigung-anfechten.html"),
     ("site/kuendigungsschutz-diagramm.md", "diagramme/kuendigungsschutz.html"),
     ("site/kuendigungsfrist-diagramm.md", "diagramme/kuendigungsfrist.html"),
@@ -2014,10 +2018,13 @@ FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "NoeElternkarenz": 2,  # AustrianLawLean/Fragen/NoeElternkarenz.lean (NÖ MSchLG, NÖ VKUG 2000)
     "FamilieJugendRest": 2,  # AustrianLawLean/Fragen/FamilieJugendRest.lean (Wien, Burgenland, Vorarlberg)
+    "Gesundheitsfonds": 1,  # AustrianLawLean/Fragen/Gesundheitsfonds.lean (Beschlussregeln Steiermark, Oberösterreich)
+    "Bauprodukte": 7,  # AustrianLawLean/Fragen/Bauprodukte.lean (Strafen Wien und Vorarlberg)
     "MesswesenTechnikRest": 6,  # AustrianLawLean/Fragen/MesswesenTechnikRest.lean (Akkreditierung, Normung, Beschuß)
     "StiftungenLaender": 3,  # AustrianLawLean/Fragen/StiftungenLaender.lean (Stiftungsfristen Kärnten und Wien, Prüfgrenze)
     "Kultur": 5,  # AustrianLawLean/Fragen/Kultur.lean (Kulturförderung, Archive und Museen: Steiermark, Kärnten)
     "Landesarchive": 5,  # AustrianLawLean/Fragen/Landesarchive.lean (Schutzfristen: Kärnten, Niederösterreich, Oberösterreich, Wien)
+    "PflichtschulenLaender": 3,  # AustrianLawLean/Fragen/PflichtschulenLaender.lean (Salzburg: sprengelfremder Besuch, Schulsachaufwand; Steiermark: Gastschulbeiträge, Schulerhaltungsbeiträge)
     "AntiDopingVerfahren": 1,  # AustrianLawLean/Fragen/AntiDopingVerfahren.lean (ADBG 2021: Verfahren, Ausnahmegenehmigung, Pflichten)
     "SbgBezuegeKollegialorgane": 3,  # AustrianLawLean/Fragen/SbgBezuegeKollegialorgane.lean (Salzburg: Sitzungsgeld, Beitrag § 23a Bezügegesetz 1992)
     "FoerdertransparenzFristen": 5,  # AustrianLawLean/Fragen/FoerdertransparenzFristen.lean (Förderungen: Meldefristen und Löschung in NÖ und Wien)
@@ -2072,6 +2079,7 @@ FRAGEN_GRUPPE = {
     "Berufspruefungen": 7,  # AustrianLawLean/Fragen/Berufspruefungen.lean (NPG, ABAG)
     "SozialversicherungSchein": 2,  # AustrianLawLean/Fragen/SozialversicherungSchein.lean (ASVG §§ 539, 539a, 575 Abs 11)
     "DienstleistungBerufe": 7,  # AustrianLawLean/Fragen/DienstleistungBerufe.lean (Vbg. LDBG, Tir. EU-BAG: Fristen der Berufsanerkennung)
+    "BerufsanerkennungVoraussetzungen": 7,  # AustrianLawLean/Fragen/BerufsanerkennungVoraussetzungen.lean (Tir. EU-BAG, Vbg. LDBG: Anerkennung, Berufsausweis)
     "Rechtsanwaltspruefung": 7,  # AustrianLawLean/Fragen/Rechtsanwaltspruefung.lean (RAPG)
     "Heer1": 2,  # AustrianLawLean/Fragen/Heer1.lean (HDG 2014 §§ 3, 47, 48; MBFG 2004 §§ 6, 13a)
     "KtnSHGPersonenkreis": 2,  # AustrianLawLean/Fragen/KtnSHGPersonenkreis.lean (wie SozialhilfeKaernten)

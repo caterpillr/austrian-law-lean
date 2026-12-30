@@ -1,0 +1,26 @@
+digraph "Bild 8: Zivildienst später oder gar nicht? Teil 1" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 8: Zivildienst später oder gar nicht? Teil 1"; labelloc=t; fontname="Helvetica";
+  "zgeist" [label="Gehören Sie einer anerkannten\nKirche oder Religionsgesellschaft\nan und sind Priester, in\nSeelsorge oder geistlichem\nLehramt nach Theologiestudium,\nOrdensmitglied mit ewigen\nGelübden oder Theologie-\nstudent fürs geistliche Amt?", URL="docs/AustrianLawLean/ZDG/Aufschub.html#AustrianLawLean.ZDG.Aufschub.geistlichBefreit", tooltip="Gehören Sie einer anerkannten Kirche oder Religionsgesellschaft an und sind Priester, in Seelsorge oder geistlichem Lehramt nach Theologiestudium, Ordensmitglied mit ewigen Gelübden oder Theologie- student fürs geistliche Amt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263251/NOR40263251.html", fillcolor="#dbe9f7"];
+  "znach" [label="Haben Sie die Zivildienst-\nerklärung erst nach dem vollen\nGrundwehrdienst abgegeben?", URL="docs/AustrianLawLean/ZDG/Aufschub.html#AustrianLawLean.ZDG.Aufschub.aufschubEins", tooltip="Haben Sie die Zivildienst- erklärung erst nach dem vollen Grundwehrdienst abgegeben?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40068160/NOR40068160.html", fillcolor="#f2f2f2"];
+  "zentst" [label="Waren Sie, als die Zivildienst-\npflicht entstand (1 Jahr nach\nder Erklärung), in Schule,\nStudium oder Ausbildung, die\nnoch läuft?", URL="docs/AustrianLawLean/ZDG/Aufschub.html#AustrianLawLean.ZDG.Aufschub.aufschubEins", tooltip="Waren Sie, als die Zivildienst- pflicht entstand (1 Jahr nach der Erklärung), in Schule, Studium oder Ausbildung, die noch läuft?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40068160/NOR40068160.html", fillcolor="#f2f2f2"];
+  "zaus" [label="Waren Sie am 1. Jänner des\nJahres Ihres ersten Stellungs-\ntermins (auch wenn verschoben;\nnach Untauglichkeit: Jahr der\nneuen Stellung) in einer\nAusbildung, die noch läuft?", URL="docs/AustrianLawLean/ZDG/Aufschub.html#AustrianLawLean.ZDG.Aufschub.aufschubEins", tooltip="Waren Sie am 1. Jänner des Jahres Ihres ersten Stellungs- termins (auch wenn verschoben; nach Untauglichkeit: Jahr der neuen Stellung) in einer Ausbildung, die noch läuft?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40068160/NOR40068160.html", fillcolor="#f2f2f2"];
+  "zfrei" [label="Vom Zivildienst befreit. Melden\nSie der Zivildienstservice-\nagentur, wenn das wegfällt.", URL="docs/AustrianLawLean/ZDG/Aufschub.html#AustrianLawLean.ZDG.Aufschub.geistlichBefreit", tooltip="Vom Zivildienst befreit. Melden Sie der Zivildienstservice- agentur, wenn das wegfällt.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263251/NOR40263251.html", fillcolor="#d0d0d0", peripheries=2];
+  "zauf" [label="Aufschub bei der Zivildienst-\nserviceagentur beantragen, bis\nzum Abschluss, längstens bis\n15. September im Jahr Ihres\n28. Geburtstags. Alle 2 Jahre\nnachweisen. Bis zum Bescheid\ngilt eine Zuweisung.", URL="docs/AustrianLawLean/ZDG/Aufschub.html#AustrianLawLean.ZDG.Aufschub.aufschubEins", tooltip="Aufschub bei der Zivildienst- serviceagentur beantragen, bis zum Abschluss, längstens bis 15. September im Jahr Ihres 28. Geburtstags. Alle 2 Jahre nachweisen. Bis zum Bescheid gilt eine Zuweisung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40068160/NOR40068160.html", fillcolor="#d0d0d0", peripheries=2];
+  "w9" [label="Weiter mit Bild 9.", URL="docs/AustrianLawLean/ZDG/Aufschub.html#AustrianLawLean.ZDG.Aufschub.aufschubZwei", tooltip="Weiter mit Bild 9.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40068160/NOR40068160.html", fillcolor="#d0d0d0", peripheries=2];
+  "zoffen" [label="Offen: Fragen Sie die\nZivildienstserviceagentur\nund stellen Sie den Antrag\nfrüh. Eine Zuweisung gilt\nbis zum Bescheid.", URL="docs/AustrianLawLean/ZDG/Aufschub.html#AustrianLawLean.ZDG.Aufschub.aufschubZwei", tooltip="Offen: Fragen Sie die Zivildienstserviceagentur und stellen Sie den Antrag früh. Eine Zuweisung gilt bis zum Bescheid.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40068160/NOR40068160.html", fillcolor="#d0d0d0", peripheries=2];
+  "zgeist" -> "zfrei" [label="ja"];
+  "zgeist" -> "znach" [label="nein"];
+  "znach" -> "zentst" [label="ja"];
+  "zentst" -> "zauf" [label="ja"];
+  "zentst" -> "w9" [label="nein"];
+  "zentst" -> "zoffen" [label="unklar"];
+  "znach" -> "zaus" [label="nein"];
+  "zaus" -> "zauf" [label="ja"];
+  "zaus" -> "w9" [label="nein"];
+  "zaus" -> "zoffen" [label="unklar"];
+  "znach" -> "zoffen" [label="unklar"];
+  "zgeist" -> "zoffen" [label="unklar"];
+}

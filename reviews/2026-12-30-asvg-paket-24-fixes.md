@@ -67,3 +67,7 @@ Gate, Vollbau, Link-Prüfung (`ApiIndex`, `build.py --check-only`), Negativkontr
 Diff der Nacharbeit gelesen und §§ 131 Abs 1, 736 Abs 10, 745, 746 Abs 4, 747 und 809 Abs 2 ASVG am Normtext verglichen:
 Bedingungen, Zahlen und Grenztage stimmen. Eine Befundzeile vorsichtiger gefasst („nach dem Wortlaut des Gesetzes“). Nicht selbst
 nachgelesen: die OGH-Entscheidungen, § 236 Abs 4b in der Fassung 2021, §§ 718, 726 und 733.
+
+## Gate
+
+Volles Gate am 30. Dezember 2026 auf `972a04d79`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
