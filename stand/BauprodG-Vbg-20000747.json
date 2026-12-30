@@ -1,0 +1,15 @@
+{
+  "gesetzesnummer": "20000747",
+  "normen": [
+    {
+      "kurz": "BauprodG Vbg",
+      "gesetzesnummer": "20000747",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LVB40044891",
+      "dateien": [
+        "AustrianLawLean/VbgBauprodG/Strafen.lean"
+      ]
+    }
+  ]
+}

@@ -2432,6 +2432,7 @@ import AustrianLawLean.Fragen.BauenZaunPv
 import AustrianLawLean.Fragen.Bauernbeitraege
 import AustrianLawLean.Fragen.Baulaerm
 import AustrianLawLean.Fragen.Baumschutz
+import AustrianLawLean.Fragen.Bauprodukte
 import AustrianLawLean.Fragen.Baurecht
 import AustrianLawLean.Fragen.Bausparen
 import AustrianLawLean.Fragen.BausparkassenAufsicht
@@ -7027,6 +7028,7 @@ import AustrianLawLean.VBG.Beendigung
 import AustrianLawLean.VBG.Entlohnung
 import AustrianLawLean.VbgADG.Entschaedigung
 import AustrianLawLean.VbgBauG.Querschnitt
+import AustrianLawLean.VbgBauprodG.Strafen
 import AustrianLawLean.VbgBergfG.Anerkennung
 import AustrianLawLean.VbgBergfG.Ausflugsverkehr
 import AustrianLawLean.VbgBergfG.Befugnis
@@ -7518,6 +7520,7 @@ import AustrianLawLean.WrBaumSchG.Ersatz
 import AustrianLawLean.WrBaumSchG.Schutz
 import AustrianLawLean.WrBaumSchG.Strafen
 import AustrianLawLean.WrBaumSchG.Verfahren
+import AustrianLawLean.WrBauprodG.Strafen
 import AustrianLawLean.WrBO.DiagrammKurzzeitvermietung
 import AustrianLawLean.WrBO.KurzfristigeVermietung
 import AustrianLawLean.WrBO.Querschnitt

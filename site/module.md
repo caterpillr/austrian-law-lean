@@ -6007,6 +6007,7 @@
 | [`VBG/Entlohnung.lean`](AustrianLawLean/VBG/Entlohnung.lean) | §§ 19, 21, 71, 77 VBG (Monatsentgelt Entlohnungsschema v, Vorrückung, Teilentgelt, besonderer Vorbildungsausgleich) | `monatsentgeltTabelle_steigend`, `vbg_stufe_wie_beamte`, `teilentgelt_nie_mehr_als_voll`, `hoehereVerwendungEntgelt_beispiele`, `ohne_hochschulbildung_eine_stufe_weniger`, `v1_unter_zwei_jahren_stufe_eins`, `v1_stufe3_gegen_stufe2` |
 | [`VbgADG/Entschaedigung.lean`](AustrianLawLean/VbgADG/Entschaedigung.lean) | § 7 Abs 2, 3, 5 und 7, § 9 Abs 1, 2 und 4 Vbg. ADG | `mindestEntschaedigung`, `bewerbungsersatz`, `beweisfolge` |
 | [`VbgBauG/Querschnitt.lean`](AustrianLawLean/VbgBauG/Querschnitt.lean) | §§ 18, 19, 20 Vbg. BauG | `gartenhaus_randfaelle`, `ohne_abstaende_bewilligung`, `pool_anzeige` |
+| [`VbgBauprodG/Strafen.lean`](AustrianLawLean/VbgBauprodG/Strafen.lean) | § 36 Vorarlberger Bauproduktegesetz (Strafrahmen 14.000 und 50.000 Euro, Verfall, Subsidiarität; Fassung ab 25. 2. 2025) | `hoechst_14000_50000`, `verfall_nicht_bei_14000` |
 | [`VbgBergfG/Anerkennung.lean`](AustrianLawLean/VbgBergfG/Anerkennung.lean) | §§ 8, 11, 44 Vbg. Bergführergesetz | `vier_jahre`, `sechs_monate` |
 | [`VbgBergfG/Ausflugsverkehr.lean`](AustrianLawLean/VbgBergfG/Ausflugsverkehr.lean) | §§ 21, 34 Vbg. Bergführergesetz | `ausflug_praxis_grenze`, `anzeige_erneuern_grenze` |
 | [`VbgBergfG/Befugnis.lean`](AustrianLawLean/VbgBergfG/Befugnis.lean) | §§ 17, 18, 19, 20, 44, 46, 47, 48 Vorarlberger Bergführergesetz | `vbg_erlischt_grenze`, `winterbergfuehrer_monate`, `vbg_strafe_hoechstens` |
@@ -6493,6 +6494,7 @@
 | [`WrBaumSchG/Schutz.lean`](AustrianLawLean/WrBaumSchG/Schutz.lean) | §§ 1, 3 Wiener Baumschutzgesetz | `schutz_grenze`, `zu_klein_nie_offen`, `umfang_monoton`, `geschuetzt_monoton` |
 | [`WrBaumSchG/Strafen.lean`](AustrianLawLean/WrBaumSchG/Strafen.lean) | § 13 Wiener Baumschutzgesetz | `gericht_grenze`, `zulaessig_schwer_grenzen`, `schwer_hoeher` |
 | [`WrBaumSchG/Verfahren.lean`](AustrianLawLean/WrBaumSchG/Verfahren.lean) | §§ 1, 4, 5, 10, 13, 15 Wiener Baumschutzgesetz | `strafrahmen_wechsel`, `verjaehrung_ab_behebung`, `anhoerung_grenze` |
+| [`WrBauprodG/Strafen.lean`](AustrianLawLean/WrBauprodG/Strafen.lean) | Art. 1 § 24 Wiener Bauproduktegesetz 2013 (Strafrahmen, Dauerdelikt, Verfall, Subsidiarität; Fassung ab 13. 7. 2022) | `grenze_z4_z5`, `dauerdelikt_ausnahme_z12` |
 | [`WrBO/DiagrammKurzzeitvermietung.lean`](AustrianLawLean/WrBO/DiagrammKurzzeitvermietung.lean) | Entscheidungsbaum zur kurzfristigen Vermietung einer Wohnung in Wien als Diagramm | `baum_wie_erlaubnis`, `jede_antwort_hat_pfeil` |
 | [`WrBO/KurzfristigeVermietung.lean`](AustrianLawLean/WrBO/KurzfristigeVermietung.lean) | §§ 7a, 119 Abs 2a, 129 Abs 1a BO für Wien, VwGH Ra 2025/05/0007 | `lit_b_in_der_wohnzone_offen`, `vertragsklausel_ersetzt_zustimmung_nicht` |
 | [`WrBO/Querschnitt.lean`](AustrianLawLean/WrBO/Querschnitt.lean) | §§ 60, 62, 62a BO für Wien (Gartenhaus, Pool, PV, Carport, Einfriedung vollständig) | `gartenhaus_randfaelle`, `gartenhaus_frei_monoton`, `pool_frei_nur_wenn`, `pv_bis_15kw_ausserhalb_schutzgebiet_frei`, `nie_anzeige_oder_mitteilung` |
