@@ -58,3 +58,9 @@ Anlagen-Krankheit ohne Wirkung) und die Summanden in `Kinderzuschuss207.gesamt`.
 
 Kein Gate, kein Vollbau, keine Link-Prüfung mit API-Index. VwGH und VfGH nicht abgefragt. Keine neue Rechtsprechungssuche zu Z 5/Z 13.
 Die Zuständigkeit der AUVA für Rettungsunfälle ist nicht am Text geprüft (Frage sagt ‚meist‘).
+
+## Endkontrolle
+
+Die Nacharbeit ganz gelesen, verglichen mit § 176 (alle Absätze), § 363 Abs 1, § 644 Abs 4 und § 653 Abs 3 ASVG; kein Widerspruch, nichts geändert.
+Die Lesart, dass Z 13 die nicht Versicherten auffängt, ist im Modul ausgewiesen und bleibt ohne Rechtsprechung.
+Nicht nachgelesen: §§ 179, 181, 181b, 207, 252, 333 und die Rechtssätze (dazu das Review); die ersten Teile des Pakets nur über das Review.
