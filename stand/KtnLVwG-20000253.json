@@ -1,0 +1,15 @@
+{
+  "gesetzesnummer": "20000253",
+  "normen": [
+    {
+      "kurz": "KtnLVwG",
+      "gesetzesnummer": "20000253",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LKT40020699",
+      "dateien": [
+        "AustrianLawLean/KtnLVwG/Bezuege.lean"
+      ]
+    }
+  ]
+}

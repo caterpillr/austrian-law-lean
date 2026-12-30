@@ -1321,6 +1321,7 @@ import AustrianLawLean.BgldLTWO.Stimme
 import AustrianLawLean.BgldLTWO.Verzeichnis
 import AustrianLawLean.BgldLTWO.Vorschlag
 import AustrianLawLean.BgldLTWO.Wahlrecht
+import AustrianLawLean.BgldLVwG.Bezugsanpassung
 import AustrianLawLean.BgldNG.Draussen
 import AustrianLawLean.BgldParteienfoerderung.Foerderung
 import AustrianLawLean.BgldPatAnwG.Entschaedigung
@@ -2884,6 +2885,7 @@ import AustrianLawLean.Fragen.LandesVeranstaltungen
 import AustrianLawLean.Fragen.LandesVeranstaltungenRest
 import AustrianLawLean.Fragen.Landesverfassungen
 import AustrianLawLean.Fragen.LandesVergaberechtsschutz
+import AustrianLawLean.Fragen.LandesverwaltungsrichterBezuege
 import AustrianLawLean.Fragen.LandesVolksbegehren
 import AustrianLawLean.Fragen.Landtagswahl
 import AustrianLawLean.Fragen.LandtagswahlVerfahren
@@ -4561,6 +4563,7 @@ import AustrianLawLean.KtnLGlBG.Entschaedigung
 import AustrianLawLean.KtnLGlBG.Verfahren
 import AustrianLawLean.KtnLSiG.Draussen
 import AustrianLawLean.KtnLSiG.Hundehaltung
+import AustrianLawLean.KtnLVwG.Bezuege
 import AustrianLawLean.KtnLWO.Wahlrecht
 import AustrianLawLean.KtnMSchG.Finanzierung
 import AustrianLawLean.KtnMSchG.Schulgeld
