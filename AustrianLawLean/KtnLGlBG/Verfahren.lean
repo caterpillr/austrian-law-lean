@@ -19,10 +19,19 @@ Abs 3 braucht. Diese Abweichung ist hier nicht modelliert.
 
 Die Fristenunterbrechungen des Frühjahrs 2020 (COVID-19) spielen keine Rolle: Das Gesetz gilt erst ab dem 1. 1. 2022.
 
-**Fristende am freien Tag (Annahme):** Für Anträge und Klagen rückt das Ende nach § 33 Abs 2 AVG oder Art 5 EuFrÜb
-(`rechtzeitigAvgOderArt5`; welche der beiden gilt, sagt das Gesetz nicht). Für Höchstfristen, die Dienstgeber, Kommission oder
-Organe binden, sagt weder das Gesetz noch eine Entscheidung, dass sie sich verschieben: zwischen rechnerischem und
-verschobenem Ende `offen` (`rechtzeitigMitOderOhneVerschiebung`).
+**Fristende am freien Tag:** Für den Antrag an die Kommission ordnet § 53 Abs 2 die §§ 32 und 33 AVG an: Das Ende rückt nach
+§ 33 Abs 2 AVG (Samstag, Sonntag, Feiertag, Karfreitag, 24. Dezember), und die Tage des Postlaufs zählen nicht (§ 33 Abs 3);
+der Tag `antrag` ist der danach maßgebende Tag. Für die übrigen Anträge und Klagen ist offen zwischen § 33 Abs 2 AVG und Art 5
+EuFrÜb gerechnet (`rechtzeitigAvgOderArt5`, Annahme). Für Höchstfristen, die Dienstgeber, Kommission oder Organe binden, ist
+es eine offene Lesart, ob sie sich verschieben: zwischen rechnerischem und verschobenem Ende `offen`
+(`rechtzeitigMitOderOhneVerschiebung`).
+
+## Anwendungsbereich (Annahme)
+
+Für Landeslehrpersonen an öffentlichen Pflichtschulen und an land- und forstwirtschaftlichen Berufs- und Fachschulen gilt das
+Gesetz nach § 2 Abs 2 nicht (Ausnahme: das 5. und 6. Hauptstück, soweit ausdrücklich vorgesehen; ihre Gutachten erstellt
+Senat II nach bundesrechtlichen Vorschriften): Die Funktionen dieses Moduls sind auf sie nicht anzuwenden. Gerechnet wird
+Senat I.
 
 Funktionen ohne Datum des Vorfalls prüfen den Geltungsbeginn nicht; sie gelten nur für Vorgänge ab dem 1. 1. 2022.
 
@@ -105,7 +114,7 @@ example : ∃ n, aufstiegErsatzKtn .bessereEignungAnderer 500000 420000 = some (
 dem Vorfall. Für den Antrag nennt das Gesetz keine Hemmung. -/
 def antragKommissionKtn (vorfall kenntnis antrag : Datum) : Option Wertung :=
   if !Datum.le geltungsbeginn vorfall || !Datum.le vorfall kenntnis then none
-  else some (rechtzeitigAvgOderArt5 (Datum.plusJahre kenntnis 1) antrag)
+  else some (Wertung.ofBool (Datum.le antrag (fristendeAvg33 (Datum.plusJahre kenntnis 1))))
 
 example : antragKommissionKtn ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ = some .ja := by decide +kernel
 example : antragKommissionKtn ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ = some .nein := by decide +kernel

@@ -16,10 +16,18 @@ modelliert, ebenso die Übergangsbestimmungen des § 67 für laufende Verfahren 
 
 Die Fristenunterbrechungen des Frühjahrs 2020 (COVID-19) spielen keine Rolle: Das Gesetz gilt erst ab dem 1. 10. 2026.
 
-**Fristende am freien Tag (Annahme):** Für Anträge und Klagen rückt das Ende nach § 33 Abs 2 AVG oder Art 5 EuFrÜb
-(`rechtzeitigAvgOderArt5`; welche der beiden gilt, sagt das Gesetz nicht). Für Höchstfristen, die Dienstgeber, Kommission oder
-Organe binden, sagt weder das Gesetz noch eine Entscheidung, dass sie sich verschieben: zwischen rechnerischem und
-verschobenem Ende `offen` (`rechtzeitigMitOderOhneVerschiebung`).
+**Fristende am freien Tag:** Für den Antrag an die Kommission ordnet § 52 Abs 1 die §§ 32 und 33 AVG an: Das Ende rückt nach
+§ 33 Abs 2 AVG (Samstag, Sonntag, Feiertag, Karfreitag, 24. Dezember), und die Tage des Postlaufs zählen nicht (§ 33 Abs 3);
+der Tag `antrag` ist der danach maßgebende Tag. Für die übrigen Anträge und Klagen ist offen zwischen § 33 Abs 2 AVG und Art 5
+EuFrÜb gerechnet (`rechtzeitigAvgOderArt5`, Annahme). Für Höchstfristen, die Dienstgeber, Kommission oder Organe binden, ist
+es eine offene Lesart, ob sie sich verschieben: zwischen rechnerischem und verschobenem Ende `offen`
+(`rechtzeitigMitOderOhneVerschiebung`).
+
+## Anwendungsbereich (Annahme)
+
+Für Bedienstete, deren Dienstrecht nach Art. 14 Abs 2 oder Art. 14a Abs 3 lit. b B-VG der Bund regelt (Landeslehrpersonen),
+gilt nach § 2 Abs 2 nur das 4. Hauptstück ohne die §§ 49 Z 1 bis 4, 50, 52, 54, 55, 57 und 58: Die Funktionen dieses Moduls sind
+auf sie nicht anzuwenden.
 
 Funktionen ohne Datum des Vorfalls prüfen den Geltungsbeginn nicht; sie gelten nur für Vorgänge ab dem 1. 10. 2026.
 
@@ -97,10 +105,10 @@ inductive Gegenstand where
 Belästigung nicht abgelaufen sind, `nein`, wenn sie auch ab der Kenntnis abgelaufen sind, sonst `offen`. -/
 def antragOhneHemmungBgld (g : Gegenstand) (vorfall kenntnis antrag : Datum) : Wertung :=
   match g with
-  | .gebot => rechtzeitigAvgOderArt5 (Datum.plusMonate kenntnis 6) antrag
+  | .gebot => Wertung.ofBool (Datum.le antrag (fristendeAvg33 (Datum.plusMonate kenntnis 6)))
   | .belaestigung =>
-    match rechtzeitigAvgOderArt5 (Datum.plusJahre vorfall 3) antrag,
-          rechtzeitigAvgOderArt5 (Datum.plusJahre kenntnis 3) antrag with
+    match Wertung.ofBool (Datum.le antrag (fristendeAvg33 (Datum.plusJahre vorfall 3))),
+          Wertung.ofBool (Datum.le antrag (fristendeAvg33 (Datum.plusJahre kenntnis 3))) with
     | .ja, _ => .ja
     | _, .nein => .nein
     | _, _ => .offen

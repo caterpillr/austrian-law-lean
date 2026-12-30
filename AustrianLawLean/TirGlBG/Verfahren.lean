@@ -19,10 +19,18 @@ pflegende Angehörige (lit e); die frühere Fassung (LTI40054492) hatte diese Li
 
 Die Fristenunterbrechungen des Frühjahrs 2020 (COVID-19) spielen keine Rolle: Das Gesetz gilt erst ab dem 1. 6. 2026.
 
-**Fristende am freien Tag (Annahme):** Für Anträge und Klagen rückt das Ende nach § 33 Abs 2 AVG oder Art 5 EuFrÜb
-(`rechtzeitigAvgOderArt5`; welche der beiden gilt, sagt das Gesetz nicht). Für Höchstfristen, die Dienstgeber, Kommission oder
-Organe binden, sagt weder das Gesetz noch eine Entscheidung, dass sie sich verschieben: zwischen rechnerischem und
-verschobenem Ende `offen` (`rechtzeitigMitOderOhneVerschiebung`).
+**Fristende am freien Tag:** Für den Antrag an die Kommission ordnet § 43 Abs 1 die §§ 32 und 33 AVG an: Das Ende rückt nach
+§ 33 Abs 2 AVG (Samstag, Sonntag, Feiertag, Karfreitag, 24. Dezember), und die Tage des Postlaufs zählen nicht (§ 33 Abs 3);
+der Tag `antrag` ist der danach maßgebende Tag. Für die übrigen Anträge und Klagen ist offen zwischen § 33 Abs 2 AVG und Art 5
+EuFrÜb gerechnet (`rechtzeitigAvgOderArt5`, Annahme). Für Höchstfristen, die Dienstgeber, Kommission oder Organe binden, ist
+es eine offene Lesart, ob sie sich verschieben: zwischen rechnerischem und verschobenem Ende `offen`
+(`rechtzeitigMitOderOhneVerschiebung`).
+
+## Anwendungsbereich (Annahme)
+
+Lehrer an öffentlichen Pflichtschulen und an öffentlichen land- und forstwirtschaftlichen Berufs- und
+Fachschulen fallen nicht unter das 1. Hauptstück (§ 1 Abs 2); für den Gemeindedienst gilt es sinngemäß mit den Abweichungen des
+§ 56, von denen hier nur die zum Entgeltbericht gerechnet sind.
 
 Funktionen ohne Datum des Vorfalls prüfen den Geltungsbeginn nicht; sie gelten nur für Vorgänge ab dem 1. 6. 2026.
 
@@ -132,7 +140,7 @@ die Kenntnis liegt vor dem Vorfall (unmögliche Eingabe). -/
 def antragKommissionTir (g : Gegenstand) (vorfall beginn antrag : Datum) : Option Wertung :=
   if !Datum.le geltungsbeginn vorfall || (g == .elternPflege && !Datum.le pflichtverletzungBeginn vorfall)
       || !Datum.le vorfall beginn then none
-  else some (rechtzeitigAvgOderArt5 (antragKommissionEndeTir g beginn) antrag)
+  else some (Wertung.ofBool (Datum.le antrag (fristendeAvg33 (antragKommissionEndeTir g beginn))))
 
 /-- § 42 Abs 3: Ein Antrag der oder des Gleichbehandlungsbeauftragten für eine einzelne Person braucht deren nachweisliche
 Zustimmung; bei einer Personengruppe nicht. -/
@@ -142,9 +150,12 @@ def zustimmungNoetigTir (vomBeauftragten einzelperson : Bool) : Bool :=
 example : zustimmungNoetigTir true true = true ∧ zustimmungNoetigTir true false = false ∧
     zustimmungNoetigTir false true = false := by decide
 
-/-- Sechs Monate ab Kenntnis am 2. 7. 2026 enden am Samstag, 2. 1. 2027: beide Regeln rücken auf Montag, 4. 1. 2027. -/
+/-- Sechs Monate ab Kenntnis am 2. 7. 2026 enden am Samstag, 2. 1. 2027: § 33 Abs 2 AVG rückt auf Montag, 4. 1. 2027. -/
 example : antragKommissionTir .gebot ⟨2026, 7, 2⟩ ⟨2026, 7, 2⟩ ⟨2027, 1, 4⟩ = some .ja := by decide +kernel
 example : antragKommissionTir .gebot ⟨2026, 7, 2⟩ ⟨2026, 7, 2⟩ ⟨2027, 1, 5⟩ = some .nein := by decide +kernel
+/-- Sechs Monate ab Kenntnis am 24. 6. 2027 enden am 24. Dezember; nach § 33 Abs 2 AVG zählt noch Montag, 27. 12. 2027. -/
+example : antragKommissionTir .gebot ⟨2027, 6, 24⟩ ⟨2027, 6, 24⟩ ⟨2027, 12, 27⟩ = some .ja := by decide +kernel
+example : antragKommissionTir .gebot ⟨2027, 6, 24⟩ ⟨2027, 6, 24⟩ ⟨2027, 12, 28⟩ = some .nein := by decide +kernel
 /-- Belästigung: drei Jahre ab der Belästigung. -/
 example : antragKommissionTir .belaestigung ⟨2026, 7, 2⟩ ⟨2026, 7, 2⟩ ⟨2029, 7, 2⟩ = some .ja := by decide +kernel
 example : antragKommissionTir .belaestigung ⟨2026, 7, 2⟩ ⟨2026, 7, 2⟩ ⟨2029, 7, 3⟩ = some .nein := by decide +kernel

@@ -99,3 +99,9 @@ Ansprüche ohne Beträge und fehlt jetzt. Fix: § 26 wieder nennen.
 Nach dem Review: Die Rechtsprechungsabschnitte wurden neu geschrieben. Für Tirol führt das RIS Rechtssätze des VwGH (die frühere
 Angabe ‚keine‘ war falsch, die Suche war nur nach dem Titel gelaufen); sie bestätigen den Wortlaut oder betreffen nicht
 Modelliertes. Für Burgenland und Kärnten ergaben die Suchen keine Treffer.
+
+Beim Lesen der allgemeinen und Verfahrensbestimmungen nach dem Review fanden sich zwei weitere Punkte, die weder Autor noch
+Review gesehen hatten: Alle drei Gesetze ordnen für das Verfahren vor der Kommission die §§ 32 und 33 AVG an (Tir § 43 Abs 1,
+Bgld § 52 Abs 1, Ktn § 53 Abs 2); die Antragsfrist war bis dahin als offen zwischen AVG und EuFrÜb gerechnet und rechnet jetzt nach
+§ 33 Abs 2 AVG. Und Landeslehrpersonen bzw. Pflichtschullehrer sind ausgenommen (Tir § 1 Abs 2, Bgld § 2 Abs 2, Ktn § 2 Abs 2);
+das steht jetzt als ‚Anwendungsbereich (Annahme)‘ in den Köpfen.
