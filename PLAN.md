@@ -328,6 +328,13 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
 
 ### Querschnitt (laufend)
 
+- **TODO: Seite „Lehrpläne“ unter „Alltag“ (Haralds Idee, 30. 12. 2026):** Eine Tabelle aller geltenden Lehrpläne: Schulart, Vorschrift
+  mit Link ins RIS, Bund oder Land, Zahl der Anlagen, was davon nachgebaut ist (Rahmen, Stundentafel) und was nur erfasst wird (Lehrstoff).
+  Das RIS führt am 30. 12. 2026 unter „Lehrplan“ im Titel 69 Vorschriften (55 Bund, 14 Länder); 31 stehen in `site/katalog.json`. Schritte:
+  die übrigen 38 (vor allem Religionsunterricht und land- und forstwirtschaftliche Schulen der Länder) nach der Regel in AGENTS.md
+  Abschnitt 1 einstufen, dabei Lehrpläne ohne das Wort im Titel suchen; dann die Tabelle aus `site/katalog.json` und dem Umfang
+  erzeugen, nicht von Hand führen; die Paragrafen am Anfang (Geltung, Schulautonomie, Übergang) als kleine Gruppe formalisieren.
+  Beispiel: Lehrgang für Inklusive Elementarpädagogik (Gesetzesnummer 20000090).
 - **TODO, zurückgestellt: Begriffs-Index (Haralds Idee, 28. 12. 2026):** Eine Seite „Begriffe von A bis Z“ unter „Alltag“ für seltene,
   sprechende Fachwörter, die über mehrere kleine Gesetze verstreut sind (Beispiel: Dampfkessel), je Wort mit Links zu den Gesetzen.
   Kandidaten automatisch finden: Wörter, die insgesamt selten sind, aber in etwa zwei bis sechs Gesetzen vorkommen. Danach von Hand
