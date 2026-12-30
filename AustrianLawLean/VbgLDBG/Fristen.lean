@@ -38,15 +38,10 @@ nach einer Mängelfrist (§ 25 Abs 6).
 * § 25 Abs 6 ohne Mängelbehebungsauftrag: nicht gerechnet.
 * § 9: Empfangsbestätigung mit Angaben zur Frist (Pflichtangaben, keine Rechtsfolge).
 * § 13 Abs 3 AVG: die Mängelbehebungsfrist selbst (von der Behörde gesetzt, Eingabe).
-* § 22 Abs 2 bis 4 und § 24: Voraussetzungen des Europäischen Berufsausweises (gemeinsamer Ausbildungsrahmen,
-  Anpassungslehrgang, Eignungsprüfung). Die Fristen des § 24 Abs 2 (eine Woche) und Abs 3 (ein Monat für die Prüfung der
-  IMI-Dokumente) sind nicht gerechnet.
-* § 29 Abs 2, 4 und 6 (Warnung über das IMI binnen drei Tagen nach der Entscheidung, Löschung der Daten binnen drei
-  Tagen) und die Zweijahres-Erinnerung des § 26 Abs 1: nicht gerechnet.
+* §§ 20 bis 22 (Voraussetzungen), § 24 Abs 2 und 3, § 25 Abs 4 und 5 und § 29: in `VbgLDBG.Berufsausweis`. Die
+  Erinnerung alle zwei Jahre (§ 26 Abs 1) ist nicht gerechnet.
 * § 10 Abs 5: die §§ 68 bis 70 AVG (Abänderung und Wiederaufnahme von Bescheiden) für die fingierte Genehmigung:
   nicht gerechnet.
-* § 23 und § 25 Abs 1 bis 5 mit Verweis auf das Recht des Herkunftsmitgliedstaates und auf Drittstaaten (§ 22 Abs 9,
-  § 25 Abs 9): die Gleichstellung ist eine Tatsache der Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
 -/
