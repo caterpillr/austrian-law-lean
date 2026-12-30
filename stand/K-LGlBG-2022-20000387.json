@@ -72,7 +72,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
-        "AustrianLawLean/KtnLGlBG/Entschaedigung.lean"
+        "AustrianLawLean/KtnLGlBG/Entschaedigung.lean",
+        "AustrianLawLean/KtnLGlBG/Verfahren.lean"
       ]
     },
     {
@@ -103,6 +104,107 @@
         "AustrianLawLean/KtnLGlBG/Entschaedigung.lean"
       ],
       "notiz": "nur Übergang genannt"
+    },
+    {
+      "kurz": "K-LGlBG 2022",
+      "gesetzesnummer": "20000387",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LKT40015895",
+      "hash": "sha256:c0cac3d6965f40b8021727dba371f7ea39e8bc43d5f7df7b37788eeb4d520d68",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KtnLGlBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "K-LGlBG 2022",
+      "gesetzesnummer": "20000387",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LKT40015896",
+      "hash": "sha256:6a6cdb6acb5496faf21e588437021a1cd38b630c02b5154f843607ab1b2c2996",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KtnLGlBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "K-LGlBG 2022",
+      "gesetzesnummer": "20000387",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LKT40015906",
+      "hash": "sha256:1bd584e2af7d9f821c6166b53382573ab0b888205a0c81bd4aff5fefaac4ee6a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KtnLGlBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "K-LGlBG 2022",
+      "gesetzesnummer": "20000387",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LKT40015907",
+      "hash": "sha256:d1eedb7dffe201d56d580bb7bd094f6f4e4a28f58c1008976dc32971e201cb3c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KtnLGlBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "K-LGlBG 2022",
+      "gesetzesnummer": "20000387",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LKT40019521",
+      "hash": "sha256:3d555275adf7bc11f6505f046a473164435bf2426767933a1c49f22c1e079737",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KtnLGlBG/Verfahren.lean"
+      ],
+      "historisch": [
+        "LKT40015929"
+      ]
+    },
+    {
+      "kurz": "K-LGlBG 2022",
+      "gesetzesnummer": "20000387",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LKT40015919",
+      "hash": "sha256:389c3db7655cc754ec2bf73989f2800639b1103ae9ced9cecc7db59c75939ee5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/LandesWebzugang.lean"
+      ]
+    },
+    {
+      "kurz": "K-LGlBG 2022",
+      "gesetzesnummer": "20000387",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "LKT40015921",
+      "hash": "sha256:c1a9966cc23fd04cda30c5427b3575859e2cd7d29543f86f2465cea41c28e8ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/LandesWebzugang.lean"
+      ]
     }
   ]
 }

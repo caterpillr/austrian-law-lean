@@ -1,0 +1,21 @@
+digraph "Verzichten oder widerrufen (Bild 6 von 6)\nUnsicher? Nicht erklären, fragen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Verzichten oder widerrufen (Bild 6 von 6)\nUnsicher? Nicht erklären, fragen."; labelloc=t; fontname="Helvetica";
+  "schon" [label="Haben Sie schon auf die\nBefreiung verzichtet?", URL="docs/AustrianLawLean/UStG/Kleinunternehmer.html#AustrianLawLean.UStG.Kleinunternehmer.gebunden", tooltip="Haben Sie schon auf die Befreiung verzichtet?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273856/NOR40273856.html", fillcolor="#dbe9f7"];
+  "um" [label="Sind schon fünf volle\nKalenderjahre vergangen?", URL="docs/AustrianLawLean/UStG/Kleinunternehmer.html#AustrianLawLean.UStG.Kleinunternehmer.widerrufMoeglich", tooltip="Sind schon fünf volle Kalenderjahre vergangen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273856/NOR40273856.html", fillcolor="#f2f2f2"];
+  "rk" [label="Ist der Bescheid für das Jahr,\nfür das Sie verzichten wollen,\nschon rechtskräftig?", URL="docs/AustrianLawLean/UStG/Kleinunternehmer.html#AustrianLawLean.UStG.Kleinunternehmer.gebunden", tooltip="Ist der Bescheid für das Jahr, für das Sie verzichten wollen, schon rechtskräftig?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273856/NOR40273856.html", fillcolor="#f2f2f2"];
+  "widerruf" [label="Widerruf möglich: ab einem\n1. Jänner, erklärt bis\n31. Jänner dieses Jahres.", URL="docs/AustrianLawLean/UStG/Kleinunternehmer.html#AustrianLawLean.UStG.Kleinunternehmer.widerrufMoeglich", tooltip="Widerruf möglich: ab einem 1. Jänner, erklärt bis 31. Jänner dieses Jahres.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273856/NOR40273856.html", fillcolor="#d0d0d0", peripheries=2];
+  "gebunden" [label="Noch gebunden: Umsatzsteuer\nverrechnen, soweit nicht\nohnehin steuerfrei.", URL="docs/AustrianLawLean/UStG/Kleinunternehmer.html#AustrianLawLean.UStG.Kleinunternehmer.gebunden", tooltip="Noch gebunden: Umsatzsteuer verrechnen, soweit nicht ohnehin steuerfrei.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273856/NOR40273856.html", fillcolor="#d0d0d0", peripheries=2];
+  "zu-spaet" [label="Für dieses Jahr zu spät.\nVerzicht für ein späteres\nJahr möglich.", URL="docs/AustrianLawLean/UStG/Kleinunternehmer.html#AustrianLawLean.UStG.Kleinunternehmer.gebunden", tooltip="Für dieses Jahr zu spät. Verzicht für ein späteres Jahr möglich.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273856/NOR40273856.html", fillcolor="#d0d0d0", peripheries=2];
+  "verzicht" [label="Verzicht schriftlich ans\nFinanzamt. Gilt ab 1. Jänner\ndes gewählten Jahres. Für das\nlaufende Jahr wirkt er zurück,\nauch auf schon gestellte\nRechnungen. Bindet 5 Jahre.\nVorher rechnen.", URL="docs/AustrianLawLean/UStG/Kleinunternehmer.html#AustrianLawLean.UStG.Kleinunternehmer.gebunden", tooltip="Verzicht schriftlich ans Finanzamt. Gilt ab 1. Jänner des gewählten Jahres. Für das laufende Jahr wirkt er zurück, auch auf schon gestellte Rechnungen. Bindet 5 Jahre. Vorher rechnen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273856/NOR40273856.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Beim Finanzamt oder\nder Steuerberatung fragen,\nbevor Sie abrechnen.", URL="docs/AustrianLawLean/UStG/Kleinunternehmer.html#AustrianLawLean.UStG.Kleinunternehmer.lage", tooltip="Offen: Beim Finanzamt oder der Steuerberatung fragen, bevor Sie abrechnen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273856/NOR40273856.html", fillcolor="#d0d0d0", peripheries=2];
+  "schon" -> "um" [label="ja"];
+  "um" -> "widerruf" [label="ja"];
+  "um" -> "gebunden" [label="nein"];
+  "schon" -> "rk" [label="nein"];
+  "rk" -> "zu-spaet" [label="ja"];
+  "rk" -> "verzicht" [label="nein"];
+  "schon" -> "offen" [label="unklar"];
+}

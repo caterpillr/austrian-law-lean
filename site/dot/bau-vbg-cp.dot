@@ -1,0 +1,19 @@
+digraph "Carport in Vorarlberg" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Carport in Vorarlberg"; labelloc=t; fontname="Helvetica";
+  "cp0" [label="Sicher keine Schutzzone und\nkein geschütztes Ortsbild?", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Sicher keine Schutzzone und kein geschütztes Ortsbild?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40009319/LVB40009319.html", fillcolor="#dbe9f7"];
+  "cp1" [label="Halten Sie sicher alle\nAbstände zu Grenzen und\nGebäuden ein?", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Halten Sie sicher alle Abstände zu Grenzen und Gebäuden ein?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40009319/LVB40009319.html", fillcolor="#f2f2f2"];
+  "cp2" [label="Nur Dach und Stützen, an den\nSeiten offen?", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Nur Dach und Stützen, an den Seiten offen?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40009319/LVB40009319.html", fillcolor="#f2f2f2"];
+  "cp-anz" [label="Bauanzeige. Beginnen\nmit rechtskräftiger\nFreigabe, sonst 6\nWochen nach der\nvollständigen Anzeige\nohne Bescheid oder\nMitteilung.", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Bauanzeige. Beginnen mit rechtskräftiger Freigabe, sonst 6 Wochen nach der vollständigen Anzeige ohne Bescheid oder Mitteilung.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40009319/LVB40009319.html", fillcolor="#d0d0d0", peripheries=2];
+  "cp-offen" [label="Offen: Noch nicht\nbeginnen.\nMit Wänden ist es ein\nGebäude: Bauamt fragen.", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Offen: Noch nicht beginnen. Mit Wänden ist es ein Gebäude: Bauamt fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40009319/LVB40009319.html", fillcolor="#d0d0d0", peripheries=2];
+  "cp-bew" [label="Baubewilligung nötig.\nErst beginnen, wenn\nsie rechtskräftig ist.", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Baubewilligung nötig. Erst beginnen, wenn sie rechtskräftig ist.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40038701/LVB40038701.html", fillcolor="#d0d0d0", peripheries=2];
+  "cp-offen2" [label="Offen: Noch nicht\nbeginnen.\nErst die Gemeinde fragen.", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Offen: Noch nicht beginnen. Erst die Gemeinde fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40009319/LVB40009319.html", fillcolor="#d0d0d0", peripheries=2];
+  "cp0" -> "cp1" [label="ja"];
+  "cp1" -> "cp2" [label="ja"];
+  "cp2" -> "cp-anz" [label="ja"];
+  "cp2" -> "cp-offen" [label="nein oder\nweiß nicht"];
+  "cp1" -> "cp-bew" [label="nein oder\nweiß nicht"];
+  "cp0" -> "cp-offen2" [label="nein oder\nweiß nicht"];
+}

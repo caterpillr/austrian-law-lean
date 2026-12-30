@@ -1,0 +1,19 @@
+digraph "Schwimmbecken in Vorarlberg" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Schwimmbecken in Vorarlberg"; labelloc=t; fontname="Helvetica";
+  "pool0" [label="Ist es ein fest eingebautes\nBecken (kein Planschbecken zum\nAbbauen)?", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Ist es ein fest eingebautes Becken (kein Planschbecken zum Abbauen)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40009319/LVB40009319.html", fillcolor="#dbe9f7"];
+  "pool1" [label="Sicher keine Schutzzone und\nkein geschütztes Ortsbild?", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Sicher keine Schutzzone und kein geschütztes Ortsbild?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40009319/LVB40009319.html", fillcolor="#f2f2f2"];
+  "pool2" [label="Halten Sie sicher alle\nAbstände zu Grenzen und\nGebäuden ein?", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Halten Sie sicher alle Abstände zu Grenzen und Gebäuden ein?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40009319/LVB40009319.html", fillcolor="#f2f2f2"];
+  "pool-anz" [label="Bauanzeige. Beginnen\nmit rechtskräftiger\nFreigabe, sonst 6\nWochen nach der\nvollständigen Anzeige\nohne Bescheid oder\nMitteilung.", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Bauanzeige. Beginnen mit rechtskräftiger Freigabe, sonst 6 Wochen nach der vollständigen Anzeige ohne Bescheid oder Mitteilung.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40009319/LVB40009319.html", fillcolor="#d0d0d0", peripheries=2];
+  "pool-bew" [label="Baubewilligung nötig.\nErst beginnen, wenn\nsie rechtskräftig ist.", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Baubewilligung nötig. Erst beginnen, wenn sie rechtskräftig ist.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40038701/LVB40038701.html", fillcolor="#d0d0d0", peripheries=2];
+  "pool-offen" [label="Offen: Noch nicht\nbeginnen, erst\ndas Bauamt fragen.", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Offen: Noch nicht beginnen, erst das Bauamt fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40009319/LVB40009319.html", fillcolor="#d0d0d0", peripheries=2];
+  "pool-offen2" [label="Offen: vielleicht\nkein Verfahren nötig.\nVorher das Bauamt\nfragen.", URL="docs/AustrianLawLean/VbgBauG/Querschnitt.html#AustrianLawLean.VbgBauG.verfahren", tooltip="Offen: vielleicht kein Verfahren nötig. Vorher das Bauamt fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40009319/LVB40009319.html", fillcolor="#d0d0d0", peripheries=2];
+  "pool0" -> "pool1" [label="ja"];
+  "pool1" -> "pool2" [label="ja"];
+  "pool2" -> "pool-anz" [label="ja"];
+  "pool2" -> "pool-bew" [label="nein oder\nweiß nicht"];
+  "pool1" -> "pool-offen" [label="nein oder\nweiß nicht"];
+  "pool0" -> "pool-offen2" [label="nein oder\nweiß nicht"];
+}

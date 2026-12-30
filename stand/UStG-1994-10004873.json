@@ -35,6 +35,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/UStG/DiagrammKleinunternehmer.lean",
         "AustrianLawLean/Pruefungen/Rechnung.lean",
         "AustrianLawLean/UStG/Anzahlungsabgleich.lean",
         "AustrianLawLean/UStG/Belegformen.lean",
@@ -80,6 +81,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/UStG/DiagrammKleinunternehmer.lean",
         "AustrianLawLean/Pruefungen/Rechnung.lean",
         "AustrianLawLean/UStG/Anzahlungsabgleich.lean",
         "AustrianLawLean/UStG/RechnungUndTarif.lean",
@@ -98,6 +100,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/UStG/DiagrammKleinunternehmer.lean",
         "AustrianLawLean/Einfuhr/Befreiungen.lean",
         "AustrianLawLean/Faelle/Drittlandbestellung.lean",
         "AustrianLawLean/Faelle/Nebenberuflich.lean",
@@ -205,6 +208,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/UStG/DiagrammKleinunternehmer.lean",
         "AustrianLawLean/UStG/Unternehmer.lean"
       ]
     },
@@ -234,6 +238,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/UStG/DiagrammKleinunternehmer.lean",
         "AustrianLawLean/UStG/OrtSonstigeLeistung.lean",
         "AustrianLawLean/UStG/RechnungUndTarif.lean"
       ]
@@ -400,6 +405,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/UStG/DiagrammKleinunternehmer.lean",
         "AustrianLawLean/Fragen/VeranlagungAllaussagen.lean",
         "AustrianLawLean/UStG/Meldepflicht.lean",
         "AustrianLawLean/UStG/Veranlagung.lean",

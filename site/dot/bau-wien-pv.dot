@@ -1,0 +1,35 @@
+digraph "Solaranlage (Photovoltaik) in Wien" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Solaranlage (Photovoltaik) in Wien"; labelloc=t; fontname="Helvetica";
+  "pv0" [label="Sicher kein Grünland-\nSchutzgebiet und keine\nBausperre?", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Sicher kein Grünland- Schutzgebiet und keine Bausperre?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#dbe9f7"];
+  "pv1" [label="Sicher keine Schutzzone und\nkein geschütztes Ortsbild?", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Sicher keine Schutzzone und kein geschütztes Ortsbild?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#f2f2f2"];
+  "pv2" [label="Höchstens 15 kW Leistung?", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Höchstens 15 kW Leistung?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#f2f2f2"];
+  "pv3" [label="Braucht die Anlage nach dem\nElektrizitätsrecht eine\nAnzeige oder Genehmigung\n(Installateur fragen)?", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Braucht die Anlage nach dem Elektrizitätsrecht eine Anzeige oder Genehmigung (Installateur fragen)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#f2f2f2"];
+  "pv4" [label="Höchstens 50 kW Leistung?", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Höchstens 50 kW Leistung?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#f2f2f2"];
+  "pv5" [label="Gilt Gewerbe-, Eisenbahn-,\nAbfall- oder ein ähnliches\nAnlagenrecht?", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Gilt Gewerbe-, Eisenbahn-, Abfall- oder ein ähnliches Anlagenrecht?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#f2f2f2"];
+  "pv6" [label="Braucht die Anlage nach dem\nElektrizitätsrecht eine\nAnzeige oder Genehmigung\n(Installateur fragen)?", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Braucht die Anlage nach dem Elektrizitätsrecht eine Anzeige oder Genehmigung (Installateur fragen)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#f2f2f2"];
+  "pv7" [label="Höchstens 50 kW Leistung?", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Höchstens 50 kW Leistung?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#f2f2f2"];
+  "pv-frei" [label="Frei: ohne Antrag\nsofort beginnen.\nWidmung, Abstände,\nBebauungsplan und\nandere Gesetze gelten\ntrotzdem.\nElektrizitätsrecht und\nNetzbetreiber extra\nprüfen.", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Frei: ohne Antrag sofort beginnen. Widmung, Abstände, Bebauungsplan und andere Gesetze gelten trotzdem. Elektrizitätsrecht und Netzbetreiber extra prüfen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018196/LWI40018196.html", fillcolor="#d0d0d0", peripheries=2];
+  "pv-frei2" [label="Keine Baubewilligung.\nAber zuerst beim\nElektrizitätsrecht\nanzeigen (Unterlagen\neiner Fachkraft).\nBauen, sobald sie\nvollständig vorliegen;\n8 Wochen lang kann die\nBehörde untersagen.", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Keine Baubewilligung. Aber zuerst beim Elektrizitätsrecht anzeigen (Unterlagen einer Fachkraft). Bauen, sobald sie vollständig vorliegen; 8 Wochen lang kann die Behörde untersagen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40017150/LWI40017150.html", fillcolor="#d0d0d0", peripheries=2];
+  "pv-frei3" [label="Keine Baubewilligung.\nAber zuerst die\nGenehmigung nach dem\nElektrizitätsrecht.\nErst bauen, wenn sie\nda ist, am besten\nrechtskräftig.", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Keine Baubewilligung. Aber zuerst die Genehmigung nach dem Elektrizitätsrecht. Erst bauen, wenn sie da ist, am besten rechtskräftig.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018281/LWI40018281.html", fillcolor="#d0d0d0", peripheries=2];
+  "pv-frei4" [label="Keine Baubewilligung.\nErst die Genehmigung\nnach diesem\nAnlagenrecht.", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Keine Baubewilligung. Erst die Genehmigung nach diesem Anlagenrecht.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40017149/LWI40017149.html", fillcolor="#d0d0d0", peripheries=2];
+  "pv-bew" [label="Baubewilligung nötig.\nErst beginnen, wenn\nsie rechtskräftig ist.\nMit Bauführer; Beginn\nvorher melden.\nElektrizitätsrecht und\nNetzbetreiber extra\nprüfen.", URL="docs/AustrianLawLean/WrBO/Querschnitt.html#AustrianLawLean.WrBO.verfahren", tooltip="Baubewilligung nötig. Erst beginnen, wenn sie rechtskräftig ist. Mit Bauführer; Beginn vorher melden. Elektrizitätsrecht und Netzbetreiber extra prüfen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40016441/LWI40016441.html", fillcolor="#d0d0d0", peripheries=2];
+  "pv0" -> "pv1" [label="ja"];
+  "pv1" -> "pv2" [label="ja"];
+  "pv2" -> "pv-frei" [label="ja"];
+  "pv2" -> "pv3" [label="nein oder\nweiß nicht"];
+  "pv3" -> "pv4" [label="ja"];
+  "pv4" -> "pv-frei2" [label="ja"];
+  "pv4" -> "pv-frei3" [label="nein oder\nweiß nicht"];
+  "pv3" -> "pv5" [label="nein oder\nweiß nicht"];
+  "pv5" -> "pv-frei4" [label="ja"];
+  "pv5" -> "pv-bew" [label="nein oder\nweiß nicht"];
+  "pv1" -> "pv6" [label="nein oder\nweiß nicht"];
+  "pv6" -> "pv7" [label="ja"];
+  "pv7" -> "pv-frei2" [label="ja"];
+  "pv7" -> "pv-frei3" [label="nein oder\nweiß nicht"];
+  "pv6" -> "pv-bew" [label="nein oder\nweiß nicht"];
+  "pv0" -> "pv-bew" [label="nein oder\nweiß nicht"];
+}

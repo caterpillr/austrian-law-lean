@@ -1,0 +1,28 @@
+digraph "Ist es schon zu spät?\nBild 2 von 7" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Ist es schon zu spät?\nBild 2 von 7"; labelloc=t; fontname="Helvetica";
+  "frisch" [label="Wurden Sie auf frischer Tat\nertappt?", URL="docs/AustrianLawLean/FinStrG/Selbstanzeige.html#AustrianLawLean.FinStrG.Selbstanzeige.ergebnis", tooltip="Wurden Sie auf frischer Tat ertappt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218770/NOR40218770.html", fillcolor="#dbe9f7"];
+  "verfolg" [label="Gab es wegen der Tat schon\neine Amtshandlung gegen\nSie, Beteiligte oder\nHehler als Verdächtige?", URL="docs/AustrianLawLean/FinStrG/Selbstanzeige.html#AustrianLawLean.FinStrG.Selbstanzeige.verfolgungVorher", tooltip="Gab es wegen der Tat schon eine Amtshandlung gegen Sie, Beteiligte oder Hehler als Verdächtige?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273557/NOR40273557.html", fillcolor="#f2f2f2"];
+  "entdeckt" [label="War die Tat schon ganz oder\nzum Teil entdeckt und Sie\nwussten das? Zoll: auch wenn die\nEntdeckung gleich\nbevorstand.", URL="docs/AustrianLawLean/FinStrG/Selbstanzeige.html#AustrianLawLean.FinStrG.Selbstanzeige.ergebnis", tooltip="War die Tat schon ganz oder zum Teil entdeckt und Sie wussten das? Zoll: auch wenn die Entdeckung gleich bevorstand.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218770/NOR40218770.html", fillcolor="#f2f2f2"];
+  "zweite" [label="Schon einmal Selbstanzeige\nfür dieselbe Abgabe und\ndenselben Zeitraum, auch\nwenn es um einen anderen\nBetrag ging? (nicht nur\nVorauszahlungen)", URL="docs/AustrianLawLean/FinStrG/Selbstanzeige.html#AustrianLawLean.FinStrG.Selbstanzeige.ergebnis", tooltip="Schon einmal Selbstanzeige für dieselbe Abgabe und denselben Zeitraum, auch wenn es um einen anderen Betrag ging? (nicht nur Vorauszahlungen)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218770/NOR40218770.html", fillcolor="#f2f2f2"];
+  "k-frisch" [label="Zu spät: Auf frischer Tat\ngibt es keine\nSelbstanzeige. Sofort\nVerteidigung holen, nichts\nFalsches sagen.", URL="docs/AustrianLawLean/FinStrG/Selbstanzeige.html#AustrianLawLean.FinStrG.Selbstanzeige.ergebnis", tooltip="Zu spät: Auf frischer Tat gibt es keine Selbstanzeige. Sofort Verteidigung holen, nichts Falsches sagen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218770/NOR40218770.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-verfolg" [label="Zu spät: Keine\nStraffreiheit mehr. Das\ngilt auch, wenn Sie von der\nAmtshandlung nichts\nwussten. Verteidigung\nholen. Die Steuer bleibt\ngeschuldet.", URL="docs/AustrianLawLean/FinStrG/Selbstanzeige.html#AustrianLawLean.FinStrG.Selbstanzeige.verfolgungVorher", tooltip="Zu spät: Keine Straffreiheit mehr. Das gilt auch, wenn Sie von der Amtshandlung nichts wussten. Verteidigung holen. Die Steuer bleibt geschuldet.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218770/NOR40218770.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-entdeckt" [label="Zu spät: Keine\nStraffreiheit mehr.\nVerteidigung holen. Die\nSteuer bleibt geschuldet.", URL="docs/AustrianLawLean/FinStrG/Selbstanzeige.html#AustrianLawLean.FinStrG.Selbstanzeige.ergebnis", tooltip="Zu spät: Keine Straffreiheit mehr. Verteidigung holen. Die Steuer bleibt geschuldet.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218770/NOR40218770.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-zweit" [label="Keine Straffreiheit: Für\ndenselben Abgabenanspruch\n(gleiche Abgabe, gleiches\nJahr oder gleicher Zeitraum)\nwirkt nur die erste\nSelbstanzeige. Vorher mit\nVerteidigung sprechen.", URL="docs/AustrianLawLean/FinStrG/Selbstanzeige.html#AustrianLawLean.FinStrG.Selbstanzeige.ergebnis", tooltip="Keine Straffreiheit: Für denselben Abgabenanspruch (gleiche Abgabe, gleiches Jahr oder gleicher Zeitraum) wirkt nur die erste Selbstanzeige. Vorher mit Verteidigung sprechen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218770/NOR40218770.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-weiter3" [label="Weiter mit Bild 3.", URL="docs/AustrianLawLean/FinStrG/Selbstanzeige.html#AustrianLawLean.FinStrG.Selbstanzeige.ergebnis", tooltip="Weiter mit Bild 3.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218770/NOR40218770.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-unklar-spaet" [label="Offen: Eine Selbstanzeige\nkann dann zu spät sein.\nRasch zur Verteidigung oder\nSteuerberatung, bevor Sie\netwas einreichen. Jeder Tag\nkann zählen.", URL="docs/AustrianLawLean/FinStrG/Selbstanzeige.html#AustrianLawLean.FinStrG.Selbstanzeige.ergebnis", tooltip="Offen: Eine Selbstanzeige kann dann zu spät sein. Rasch zur Verteidigung oder Steuerberatung, bevor Sie etwas einreichen. Jeder Tag kann zählen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218770/NOR40218770.html", fillcolor="#d0d0d0", peripheries=2];
+  "frisch" -> "k-frisch" [label="ja"];
+  "frisch" -> "verfolg" [label="nein"];
+  "verfolg" -> "k-verfolg" [label="ja"];
+  "verfolg" -> "entdeckt" [label="nein"];
+  "entdeckt" -> "k-entdeckt" [label="ja"];
+  "entdeckt" -> "zweite" [label="nein"];
+  "zweite" -> "k-zweit" [label="ja"];
+  "zweite" -> "k-weiter3" [label="nein"];
+  "zweite" -> "k-unklar-spaet" [label="unklar"];
+  "entdeckt" -> "k-unklar-spaet" [label="unklar"];
+  "verfolg" -> "k-unklar-spaet" [label="unklar"];
+  "frisch" -> "k-unklar-spaet" [label="unklar"];
+}
