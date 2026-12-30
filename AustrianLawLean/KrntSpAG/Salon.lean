@@ -36,17 +36,23 @@ nur leichte Fahrlässigkeit vorzuwerfen war; diese Fassung ist nicht modelliert.
   liegen dürfen oder ob je Zwei-Jahres-Zeitraum (Kalenderjahr) eine genügt. Bis 24 (12) Monate `ja`; darüber bis zum doppelten
   Abstand `offen`; darüber `nein`.
 * **Frist der Klage** (Abs 14): drei Jahre nach dem jeweiligen Verlust, Jahresfrist nach § 902 Abs 2 ABGB. Fällt das Ende auf einen
-  Samstag, Sonntag oder Feiertag, ist offen, ob es sich verschiebt (materielle Frist, keine Entscheidung zu dieser Frist gefunden):
-  zwischen rechnerischem und verschobenem Ende `offen`.
+  Samstag, Sonntag oder Feiertag, rückt es auf den nächsten Werktag (§ 903 Satz 3 ABGB, Art 5 EuFrÜb; nach RS0017550 auch für
+  Verjährungsfristen; Anwendung auf diese Frist). Beim Karfreitag bleibt es `offen` (siehe `Grundlagen/Fristende`).
 * **Abs 14 Satz 2** („besteht nicht, sofern der Spieler bei seiner Befragung nicht offensichtlich unrichtige oder unvollständige Angaben macht“): Wörtlich genommen scheidet die
   Haftung aus, wenn die Angaben nicht offensichtlich unrichtig sind, also auch bei richtigen Angaben, was Abs 13 leer
   laufen ließe. Gelesen wird: Ohne Befragung und bei vollständigen, richtigen Angaben haftet der Inhaber. Bei unrichtigen oder
   unvollständigen Angaben ist offen, welche (offensichtliche oder nicht offensichtliche) die Haftung ausschließen. Zum
   gleichlautenden Satz in § 25 Abs 3 GSpG siehe `GSpG.Spielbank` (dort eine Lesart, offen im Issue 76).
 
+## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt): Abs 14 Satz 2 (siehe Lesarten): Wörtlich genommen
+schlösse der Satz auch bei richtigen Angaben die Haftung aus; das Modell folgt dem nicht.
+
 ## Befunde
 
-* **Mit gültiger Spielerkarte und Ausweis steht § 14 dem Spiel nicht entgegen, ohne Ausweis schon** (`krnt_spiel_ohne_ausweis_nie`).
+* **Ohne Nachweis durch den Lichtbildausweis steht § 14 dem Spiel entgegen, auch mit Spielerkarte**
+  (`krnt_spiel_ohne_ausweis_nie`).
 * **Der Haftungssatz kann je nach Lesart Gegenteiliges bedeuten** (`krnt_haftung_falsche_angaben_offen`): Bei unrichtigen Angaben
   entscheidet das Modell nicht.
 * **Die Frist für die Klage läuft je Verlust,** nicht ab dem ersten Verlust (`krnt_klagefrist_je_verlust`).
@@ -63,6 +69,7 @@ Zu § 14 K-SGAG ist noch keine Entscheidung herangezogen; die Lesarten sind Lesa
 * § 14 Abs 10 lit a bis c: Auskünfte, Beratungsgespräch und Befragung als Ablauf; nur die Folge nach lit d.
 * § 14 Abs 13: die Höhe der Verluste. § 1489 ABGB und die Unterbrechung der Verjährung (§ 1497 ABGB).
 * § 17 (Spielerkarte, biometrische Verfahren): als Eingabe.
+* Die Übergangsbestimmung zur Einzelaufstellung (zulässig bis 30. Oktober 2025): nur Automatensalons sind modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -97,6 +104,8 @@ structure Besucher where
   ausnahmeGestattet : Wertung
   /-- Gültige Spielerkarte nach § 17 Abs 1 und 2 oder gleichgestelltes biometrisches Verfahren. -/
   spielerkarteOderBiometrie : Wertung
+  /-- Dem Spieler ist die Teilnahme untersagt (Abs 10 lit d) oder er hat sich selbst gesperrt (Abs 15). -/
+  spielsperre : Wertung
 
 /-- Die Vollendung des 18. Lebensjahres steht nach Alter und Ausweis fest. -/
 def Besucher.volljaehrigNachgewiesen (b : Besucher) (tag : Datum) : Wertung :=
@@ -110,28 +119,32 @@ def Besucher.uniformOk (b : Besucher) : Wertung :=
 def Besucher.zutrittNichtEntgegen (b : Besucher) (tag : Datum) : Option Wertung :=
   abGiltAb tag (Wertung.und (b.volljaehrigNachgewiesen tag) b.uniformOk)
 
-/-- § 14 Abs 4: Steht das Gesetz dem Bedienen eines Glücksspielautomaten nicht entgegen? -/
+/-- § 14 Abs 4, 5, 10 und 15: Steht das Gesetz dem Bedienen eines Glücksspielautomaten nicht entgegen? Eine Sperre steht entgegen. -/
 def Besucher.spielNichtEntgegen (b : Besucher) (tag : Datum) : Option Wertung :=
-  abGiltAb tag (Wertung.und (b.volljaehrigNachgewiesen tag) (Wertung.und b.spielerkarteOderBiometrie b.uniformOk))
+  abGiltAb tag (Wertung.und (b.volljaehrigNachgewiesen tag)
+    (Wertung.und b.spielerkarteOderBiometrie (Wertung.und b.uniformOk (Wertung.nicht b.spielsperre))))
 
 /-- Ohne Nachweis durch den Ausweis steht § 14 Abs 4 dem Spiel entgegen, auch mit Spielerkarte und hohem Alter. -/
 theorem krnt_spiel_ohne_ausweis_nie (b : Besucher) (h : b.ausweisNachgewiesen = .nein) (tag : Datum)
     (ht : Datum.le giltAb tag = true) : b.spielNichtEntgegen tag = some .nein := by
-  cases hk : b.spielerkarteOderBiometrie <;> cases hu : b.uniformOk <;>
+  cases hk : b.spielerkarteOderBiometrie <;> cases hu : b.uniformOk <;> cases hs : b.spielsperre <;>
     cases ha : Datum.vollendetAmAnfang b.geburt tag 18 <;>
-    simp [Besucher.spielNichtEntgegen, Besucher.volljaehrigNachgewiesen, abGiltAb, ht, h, hk, hu, ha, Wertung.und, Wertung.ofBool]
+    simp [Besucher.spielNichtEntgegen, Besucher.volljaehrigNachgewiesen, abGiltAb, ht, h, hk, hu, hs, ha, Wertung.und, Wertung.ofBool,
+      Wertung.nicht]
 
 /-- Am 14. Juni 2026 (17 Jahre) steht § 14 Abs 2 entgegen, am 18. Geburtstag (15. Juni) nicht mehr. -/
 example :
-    let b : Besucher := ⟨⟨2008, 6, 15⟩, .ja, false, .offen, .offen, .ja⟩
+    let b : Besucher := ⟨⟨2008, 6, 15⟩, .ja, false, .offen, .offen, .ja, .nein⟩
     b.zutrittNichtEntgegen ⟨2026, 6, 14⟩ = some .nein ∧ b.zutrittNichtEntgegen ⟨2026, 6, 15⟩ = some .ja ∧
-    b.spielNichtEntgegen ⟨2026, 6, 15⟩ = some .ja := by
+    b.spielNichtEntgegen ⟨2026, 6, 15⟩ = some .ja ∧
+    { b with spielsperre := .ja }.spielNichtEntgegen ⟨2026, 6, 15⟩ = some .nein ∧
+    { b with spielsperre := .ja }.zutrittNichtEntgegen ⟨2026, 6, 15⟩ = some .ja := by
   decide +kernel
 
 /-- Uniform außerhalb des Dienstes steht entgegen, außer die Geschäftsleitung hat die Ausnahme gestattet. Ohne Spielerkarte kein
 Spiel, der Besuch bleibt unberührt. Vor dem 10. Dezember 2024 weiß das Modell es nicht. -/
 example :
-    let b (aus : Wertung) : Besucher := ⟨⟨1990, 1, 1⟩, .ja, true, .nein, aus, .nein⟩
+    let b (aus : Wertung) : Besucher := ⟨⟨1990, 1, 1⟩, .ja, true, .nein, aus, .nein, .nein⟩
     (b .nein).zutrittNichtEntgegen ⟨2026, 3, 2⟩ = some .nein ∧ (b .ja).zutrittNichtEntgegen ⟨2026, 3, 2⟩ = some .ja ∧
     (b .ja).spielNichtEntgegen ⟨2026, 3, 2⟩ = some .nein ∧
     (b .ja).zutrittNichtEntgegen ⟨2024, 12, 9⟩ = none ∧ (b .ja).zutrittNichtEntgegen ⟨2024, 12, 10⟩ = some .ja := by
@@ -165,7 +178,8 @@ def vertiefungStunden (besonders : Bool) : Nat := if besonders then 16 else 8
 /-- Höchster Abstand in Monaten, der unter jeder Lesart genügt. -/
 def vertiefungAbstand (besonders : Bool) : Nat := if besonders then 12 else 24
 
-/-- Vertiefende Schulung: `stunden` Stunden am Tag `aktuell`, die vorige Schulung war am Tag `vorige`. -/
+/-- Vertiefende Schulung: `stunden` sind alle Vertiefungsstunden des Zeitraums (auch aus mehreren Teilen) bis zum Tag `aktuell`,
+die vorige Schulung war am Tag `vorige`. -/
 def vertiefungGenuegt (besonders : Bool) (stunden : Nat) (vorige aktuell : Datum) : Option Wertung :=
   abGiltAb aktuell
     (if stunden < vertiefungStunden besonders then .nein
@@ -189,7 +203,7 @@ example :
     vertiefungGenuegt false 8 ⟨2022, 3, 3⟩ ⟨2024, 3, 3⟩ = none := by
   decide +kernel
 
-/-- Besonders geschulte Mitarbeiter brauchen mehr: 32 Stunden genügen ihnen nicht, 80 genügen allen. -/
+/-- Was besonders geschulten Mitarbeitern als Grundschulung genügt, genügt auch den übrigen. -/
 theorem krnt_grundschulung_besonders (stunden : Nat) (h : grundschulungGenuegt true stunden = true) :
     grundschulungGenuegt false stunden = true := by
   simp [grundschulungGenuegt, grundschulungStunden] at h ⊢
@@ -225,7 +239,7 @@ inductive Angaben where
   | offensichtlichUnrichtig
   deriving DecidableEq, Repr
 
-/-- § 14 Abs 14 Satz 2: Steht der Haftung nichts entgegen? `offen` bei unrichtigen Angaben (Lesart im Kopf). -/
+/-- § 14 Abs 14 Satz 2 („unrichtige oder unvollständige Angaben“, beide Arten unter `unrichtig…`): Steht der Haftung nichts entgegen? `offen` bei unrichtigen Angaben (Lesart im Kopf). -/
 def angabenHindernNicht : Angaben → Wertung
   | .nichtBefragt | .richtigUndVollstaendig => .ja
   | .unrichtigNichtOffensichtlich | .offensichtlichUnrichtig => .offen
@@ -263,12 +277,12 @@ example : (Verlust.mk ⟨2025, 5, 5⟩ .ja .ja .richtigUndVollstaendig).haftet =
     (Verlust.mk ⟨2024, 12, 9⟩ .ja .ja .nichtBefragt).haftet = none := by
   decide +kernel
 
-/-- § 14 Abs 14 Satz 1: Ist die gerichtliche Geltendmachung am Tag `tag` noch rechtzeitig? `ja` bis zum dritten Jahrestag,
-`offen` bis zum verschobenen Ende, wenn der Jahrestag auf einen freien Tag fällt, sonst `nein`. -/
+/-- § 14 Abs 14 Satz 1: Ist die gerichtliche Geltendmachung am Tag `tag` noch rechtzeitig? Bis zum dritten Jahrestag, oder, wenn
+dieser ein freier Tag ist, bis zum nächsten Werktag (§ 903 Satz 3 ABGB, Art 5 EuFrÜb). -/
 def klageRechtzeitig (k : Fristkalender) (verlust tag : Datum) : Option Wertung :=
   abGiltAb verlust
     (let rechnerisch := (Datum.plusJahre verlust 3).toTag
-     (Ende.aus rechnerisch (Regel.zivilrecht.ende k rechnerisch).spaet).rechtzeitig tag.toTag)
+     (Regel.zivilrecht.ende k rechnerisch).rechtzeitig tag.toTag)
 
 /-- Zwei Verluste desselben Spielers haben je ihre eigene Frist: am 5. Mai 2028 ist der Verlust vom 5. Mai 2025 noch
 rechtzeitig geltend zu machen, der vom 4. Mai 2025 nicht mehr. -/
@@ -277,9 +291,9 @@ theorem krnt_klagefrist_je_verlust :
     klageRechtzeitig (argKalender .offen) ⟨2025, 5, 4⟩ ⟨2028, 5, 5⟩ = some .nein := by
   decide +kernel
 
-/-- Ende an einem Sonntag (16. Jänner 2028): am Sonntag `ja`, am Montag `offen`, am Dienstag `nein`. -/
+/-- Ende an einem Sonntag (16. Jänner 2028): am Montag noch `ja`, am Dienstag `nein`. -/
 example : klageRechtzeitig (argKalender .offen) ⟨2025, 1, 16⟩ ⟨2028, 1, 16⟩ = some .ja ∧
-    klageRechtzeitig (argKalender .offen) ⟨2025, 1, 16⟩ ⟨2028, 1, 17⟩ = some .offen ∧
+    klageRechtzeitig (argKalender .offen) ⟨2025, 1, 16⟩ ⟨2028, 1, 17⟩ = some .ja ∧
     klageRechtzeitig (argKalender .offen) ⟨2025, 1, 16⟩ ⟨2028, 1, 18⟩ = some .nein ∧
     klageRechtzeitig (argKalender .offen) ⟨2024, 12, 9⟩ ⟨2027, 1, 1⟩ = none := by
   decide +kernel

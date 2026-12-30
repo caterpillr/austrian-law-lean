@@ -21,14 +21,14 @@ open AustrianLawLean.KrntSpAG
     **Antwort:** Nein. Minderjährigen ist auch der Aufenthalt in einem Automatensalon für Glücksspielautomaten verboten
     (§ 14 Abs 2 K-SGAG). -/
 theorem siebzehn_nur_zuschauen :
-    (Salon.Besucher.mk ⟨2009, 6, 1⟩ .ja false .nein .nein .nein).zutrittNichtEntgegen ⟨2026, 5, 31⟩ = some .nein := by
+    (Salon.Besucher.mk ⟨2009, 6, 1⟩ .ja false .nein .nein .nein .nein).zutrittNichtEntgegen ⟨2026, 6, 1⟩ = some .nein := by
   decide +kernel
 
 /-- **Frage:** Sie sind Polizistin in Kärnten und gehen nach Dienstschluss in Uniform in einen Automatensalon. Ist Ihnen das erlaubt?
     **Antwort:** Nein, in Dienstuniform ist der Zutritt nur im Dienst gestattet. Die Geschäftsleitung darf in begründeten
     Einzelfällen eine Ausnahme machen (§ 14 Abs 5 K-SGAG). -/
 theorem uniform_nach_dienst :
-    (Salon.Besucher.mk ⟨1990, 1, 1⟩ .ja true .nein .nein .ja).zutrittNichtEntgegen ⟨2026, 5, 31⟩ = some .nein := by
+    (Salon.Besucher.mk ⟨1990, 1, 1⟩ .ja true .nein .nein .ja .nein).zutrittNichtEntgegen ⟨2026, 5, 31⟩ = some .nein := by
   decide +kernel
 
 /-- **Frage:** Sie haben in einem Kärntner Automatensalon am 5. Mai 2025 Geld verloren, weil der Betreiber seine
