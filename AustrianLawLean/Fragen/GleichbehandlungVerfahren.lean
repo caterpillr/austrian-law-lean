@@ -50,7 +50,7 @@ theorem frage_burgenland_kommission :
   decide +kernel
 
 /-- **Frage:** Sie arbeiten im Landesdienst in Tirol und haben am 2. Juli 2026 von einer Verletzung des Gleichbehandlungsgebots erfahren. Kommt ein Antrag an die Gleichbehandlungskommission am 4. Jänner 2027 noch rechtzeitig?
-    **Antwort:** Ja. Die sechs Monate enden an einem Samstag, daher zählt noch der folgende Montag (§ 42 Abs 2 Tir. GlBG; § 33 Abs 2 AVG oder Art 5 des Europäischen Fristenübereinkommens). -/
+    **Antwort:** Ja. Die sechs Monate enden an einem Samstag, daher zählt noch der folgende Montag (§ 42 Abs 2 Tir. GlBG; § 33 Abs 2 AVG, den § 43 Abs 1 für das Verfahren vor der Kommission anordnet). -/
 theorem frage_tirol_kommission :
     AustrianLawLean.TirGlBG.antragKommissionTir .gebot ⟨2026, 7, 2⟩ ⟨2026, 7, 2⟩ ⟨2027, 1, 4⟩ = some .ja := by
   decide +kernel
