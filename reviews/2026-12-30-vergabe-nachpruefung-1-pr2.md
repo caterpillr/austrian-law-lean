@@ -39,3 +39,13 @@ wie bei Tirol.
 
 **3.3 COVID-Korrektur nur teils getestet:** Kein Beispiel für `abs7Ende` in der COVID-Zeit. *Fix:*
 `abs7Ende .sonst ⟨2020, 4, 10⟩ ⟨2020, 4, 10⟩ ⟨2020, 4, 10⟩ = none` und `abs7Ende .bieterVerblieben … = none` ergänzen.
+
+## Erledigung (30. Dezember 2026)
+
+| Fund | Ergebnis |
+|---|---|
+| 2.1 § 17 Abs 7 Satz 1 am Grenztag | behoben: `offen` am 3. September, `nein` ab 4. September |
+| 2.2 kürzere Fristen zum Feststellungsantrag | behoben: Übersichtszeilen und Frage nennen § 7 Abs 5, neue Zeile für die 30 Tage |
+| 3.1 §§ 8 Abs 2 und 15 Abs 4 | unter „Nicht modelliert“ genannt |
+| 3.2 Ausschreibungsunterlagen | in der Fristenzeile genannt (§ 12 Abs 4) |
+| 3.3 Beispiele zur COVID-Zeit | ergänzt |
