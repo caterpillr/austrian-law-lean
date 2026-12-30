@@ -389,11 +389,15 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/UStG/DiagrammKleinunternehmer.lean",
         "AustrianLawLean/Fragen/VeranlagungAllaussagen.lean",
         "AustrianLawLean/UStG/Meldepflicht.lean",
         "AustrianLawLean/UStG/Veranlagung.lean",
         "AustrianLawLean/UStG/VeranlagungAllaussagen.lean",
         "AustrianLawLean/UStG/Vorsteuerwechsel.lean"
+      ],
+      "bekannt": [
+        "NOR40273701"
       ]
     },
     {
