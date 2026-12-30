@@ -9,7 +9,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Gemeinde-Personalvertretungsgesetz 1994 (Steiermark, Gesetzesnummer 20000442), geltende Fassung am 30. Dezember 2026.
 Abgerufen über den Zwischenspeicher des Projekts (Sammelabruf der Gruppe „Personalvertretung“, 29. Dezember 2026). Dokumentnummern der
-modellierten Paragraphen: § 9 (`LST40007179`, seit 18. 6. 1994), § 23 (`LST40007193`, seit 18. 6. 1994), § 26 (`LST40025965`, seit 8. 4. 2020),
+modellierten Paragraphen: § 1 (`LST40034339`), § 9 (`LST40007179`, seit 18. 6. 1994), § 23 (`LST40007193`, seit 18. 6. 1994), § 26 (`LST40025965`, seit 8. 4. 2020),
 § 28 (`LST40020332`, seit 11. 8. 2016), § 31 (`LST40007201`, seit 18. 6. 1994).
 
 ## Geltungsbeginn
@@ -24,6 +24,7 @@ modellierten Paragraphen: § 9 (`LST40007179`, seit 18. 6. 1994), § 23 (`LST400
 
 ## Zitate
 
+* **§ 1 Abs 3 Z 2:** „Bedienstete, mit denen ein Dienstverhältnis auf weniger als drei Monate eingegangen worden ist“ (auf sie findet das Gesetz keine Anwendung).
 * **§ 9 Abs 1:** „Die Anzahl beträgt für: 5 – 15 Bedienstete 1 16 – 50 Bedienstete 3 51 – 100 Bedienstete 5“, dazu „Bruchteile von hundert werden voll gerechnet.“
 * **§ 23 Abs 1:** „Wahlberechtigt sind alle Bediensteten, die am Stichtag seit mindestens einem Monat Bedienstete der Gemeinde sind.“
 * **§ 23 Abs 3:** „Wählbar sind die wahlberechtigten Bediensteten, die am Stichtag das 19.Lebensjahr vollendet haben und seit mindestens sechs Monaten Bedienstete der Gemeinde sind.“
@@ -40,16 +41,20 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Lesart Monat und Jahr (§ 23 Abs 1 und 3):** Ein Zeitraum „seit mindestens einem Monat“ oder „sechs Monaten“ und das Erreichen eines Alters
   werden mit `Datum.plusMonate` bzw. `Datum.plusJahre` gerechnet. Hat der Zieltag den Tag des Beginns nicht (31. Jänner, 29. Februar), ist der
   Klemmtag selbst `offen` und der Tag danach `ja` (wie im Salzburger Modul; der Text sagt dazu nichts). Die Vollendung des Lebensjahres am
-  Geburtstag selbst zählt als vollendet (`ja`).
+  Geburtstag selbst zählt als vollendet (`ja`). Bei den Dienstzeiten (nicht beim Alter) ist außerdem der Tag vor dem
+  rechnerischen Tag `offen`: Der Text sagt nicht, ob der erste Diensttag mitzählt (Dienstbeginn 1. März, Stichtag 31. März).
 * **Lesart Stichtag (§ 26 Abs 2):** ‚sieben Wochen‘ sind 49 Kalendertage. Der Stichtag ist der Tag `Wahltag − 49`. Der Text verschiebt
   Rückwärtsfristen nicht; fällt der Tag auf einen Sonntag oder Feiertag, ist die Frist zwischen dem vorangehenden Werktag (§ 903 Satz 3 ABGB
   spiegelbildlich, `vorangehenderWerktag`) und dem rechnerischen Tag `offen` (Lesart, siehe Befunde).
 * **Lesart Unterschriften (§ 28 Abs 1):** Unterschriften von Wahlwerbern zählen auf die Zahl (zweiter Satz von Abs 1); ob jede Unterschrift
-  von einer wahlberechtigten Person stammt, ist eine Eingabe des Aufrufers (`unterschriften`).
-* **Lesart Wahlzahl (§ 31 Abs 1 Z 2):** Die Wahlzahl ist die `n`-größte der Quotienten `v / k` (`k = 1 … n`). Die Rundung auf zwei Dezimalen
-  (Z 3) ist nicht modelliert: der Text sagt nicht, wie gerundet wird; ob die Rundung eine Zuteilung ändert, ist offen. Die Wahlzahl wird hier
-  exakt als Bruch gerechnet.
-* **Gleichstand (§ 31 Abs 2):** Das Los nach § 31 Abs 2 Satz 2 ist nicht modelliert. Bei Gleichstand gibt `mandate` mehr Mandate als Sitze.
+  von einer wahlberechtigten Person stammt, ist eine Eingabe des Aufrufers (`unterschriften`). Dass das Doppelte auch beim
+  Dienststellenpersonalvertreter gilt (ein Mandat, kein Ausschuss, § 9 Abs 1), ist eine Lesart: Der Text nennt den „Ausschuß“.
+* **Lesart Wahlzahl (§ 31 Abs 1 Z 2 und 3):** Die Wahlzahl ist die `n`-größte der Quotienten `v / k` (`k = 1 … n`). Sie „ist auf
+  zwei Dezimalen zu berechnen“, der Text sagt aber nicht, wie gerundet wird. `mandateW` rechnet exakt, mit abgerundeter und mit
+  aufgerundeter Wahlzahl und gibt `none`, wenn die Ergebnisse verschieden sind. `mandate` und `istWahlzahl` sind die exakten
+  Hilfsrechnungen.
+* **Gleichstand (§ 31 Abs 2):** Das Los nach § 31 Abs 2 Satz 2 ist nicht modelliert. `mandateAlle` gibt den am Gleichstand
+  beteiligten Gruppen `none`, wenn die exakte Rechnung mehr Mandate als Sitze ergibt.
 
 ## Rechtsprechung
 
@@ -65,18 +70,21 @@ Lesarten sind Lesarten des Textes.
   wahlberechtigt, auch wenn er am Wahltag schon einen Monat dabei ist (`dienstzeitEinMonat` rechnet mit dem Stichtag).
 * **Fällt eine Rückwärtsfrist auf einen Sonntag oder Feiertag, sagt der Text nichts.** Die Ausschreibung am Sonntag 18. April 2027 (der
   rechnerische Tag) ist im Modell `offen` (`ausschreibung_sonntag`); es gibt keinen Schluss, dass sie verspätet ist.
-* **Mit der gerundeten Wahlzahl kann die Zuteilung anders ausfallen.** Die Funktionen rechnen exakt; ob die Rundung eine Zuteilung ändert, ist offen.
-* **Eine Wahlzahl mit Gleichstand kann mehr Mandate als Sitze ergeben** (`gleichstand_beispiel`: 4 Mandate für 3 Sitze), das Los ist nicht modelliert.
+* **Die Rundung der Wahlzahl kann ein Mandat ändern** (`stmkgpvg_rundung_offen`: Stimmen 200 und 50, drei Sitze, die erste
+  Gruppe erhält exakt 3, mit 66,67 nur 2). Offen ist, wie gerundet wird; dann antwortet das Modell `none`.
+* **Bei Gleichstand entscheidet das Los** (`stmkgpvg_gleichstand_los`); für die beteiligten Gruppen antwortet das Modell `none`.
 
 ## Nicht modelliert
 
+* § 1 Abs 2 und 3 (wer Bediensteter im Sinne des Gesetzes ist, Ausnahmen wie Dienstverhältnisse auf weniger als drei Monate): Eingabe
+  `erfasst` in `aktivesWahlrecht`, nicht geprüft.
 * § 9 Abs 2 (Stichtag der Bediensteten zählt; Eingabe), § 9 Abs 3; § 10 (Mitwirkung, Einspruchsfristen zwei Wochen); § 8 (Einberufung drei Wochen);
   § 22 (fünf Jahre Funktionsperiode); § 24 (Wahlausschüsse, Zusammensetzung nach dem Stärkeverhältnis); § 25 (Ruhen der Mitgliedschaft).
 * § 27 (Wählerlisten: sechs Wochen, sieben Arbeitstage Auflage, drei Arbeitstage Entscheidung, zwei Arbeitstage Beschwerde);
   § 28 Abs 2 und 3 (drei Tage Prüfung, siebter Arbeitstag vor dem Wahltag); § 29 (siebter Arbeitstag); § 32 bis § 36 (Zentralausschuss, Anfechtung).
 * § 23 Abs 2 Z 2 und Abs 4 (Disziplinarstrafen, Dienstenthebung, Wählbarkeitsausschluss nach § 40 Abs 4) sind Eingaben (`ausgeschlossen`), nicht
   geprüft. § 23 Abs 4 Z 1 (leitende Bedienstete mit Einfluss) ist ebenfalls Eingabe.
-* § 26 Abs 3 (Wahlen unter COVID-19-Maßnahmen): nicht modelliert, siehe Geltungsbeginn.
+* § 26 Abs 3 (Wahlen unter Maßnahmen nach dem Epidemiegesetz 1950 oder den COVID-19-Gesetzen): nicht modelliert, siehe Geltungsbeginn.
 -/
 
 -- Modultabelle: §§ 9 Abs 1, 23, 26, 28, 31 Gemeinde-Personalvertretungsgesetz 1994, Steiermark (Personalvertreter, Wahlrecht, Wahltermine, Wahlzahl) | `stmkgpvg_anzahl_grenzen`, `ausschreibung_sonntag`, `wahlzahl_beispiel`
@@ -132,23 +140,31 @@ def klemmfrist (start frueh stichtag : Datum) : Wertung :=
 
 /-! ## § 23: Wahlrecht und Wählbarkeit -/
 
+/-- Eine Dienstzeit: wie `klemmfrist`, aber der Tag vor dem rechnerischen Tag ist `offen` (zählt der erste Diensttag mit, ist
+    die Zeit mit Ablauf dieses Tages voll; der Text sagt nicht, wie zu zählen ist). -/
+def dienstfrist (start frueh stichtag : Datum) : Wertung :=
+  if klemmfrist start frueh stichtag = .nein ∧ Datum.le frueh stichtag.folgetag = true then .offen
+  else klemmfrist start frueh stichtag
+
 /-- § 23 Abs 1: aktives Wahlrecht nach der Dienstzeit (‚seit mindestens einem Monat am Stichtag‘). -/
 def dienstzeitEinMonat (dienstBeginn stichtag : Datum) : Wertung :=
-  klemmfrist dienstBeginn (dienstBeginn.plusMonate 1) stichtag
+  dienstfrist dienstBeginn (dienstBeginn.plusMonate 1) stichtag
 
 /-- § 23 Abs 3: „seit mindestens sechs Monaten“ Bedienstete der Gemeinde. -/
 def dienstzeitSechsMonate (dienstBeginn stichtag : Datum) : Wertung :=
-  klemmfrist dienstBeginn (dienstBeginn.plusMonate 6) stichtag
+  dienstfrist dienstBeginn (dienstBeginn.plusMonate 6) stichtag
 
 /-- § 23 Abs 3: das 19. Lebensjahr am Stichtag vollendet (der Geburtstag selbst zählt). -/
 def neunzehnJahre (geburt stichtag : Datum) : Wertung :=
   klemmfrist geburt (geburt.plusJahre 19) stichtag
 
-/-- § 23 Abs 1 und 2: Aktives Wahlrecht. `ausgeschlossen` ist die Eingabe, ob der Ausschluss nach Abs 2 Z 1 (vom Wahlrecht in den Gemeinderat
-    ausgeschlossen) oder Z 2 (über den Verweis hinausgehende Disziplinarstrafe während der Dauer) vorliegt. Nach Z 1 sind Staatsbürgerschaft,
-    Wohnsitz außerhalb der Gemeinde und Alter unerheblich; sie sind keine Ausschlussgründe. `ja` schließt aus, `offen` bleibt offen. -/
-def aktivesWahlrecht (dienstBeginn stichtag : Datum) (ausgeschlossen : Wertung) : Wertung :=
-  Wertung.und (dienstzeitEinMonat dienstBeginn stichtag) (Wertung.nicht ausgeschlossen)
+/-- § 23 Abs 1 und 2: Aktives Wahlrecht. `erfasst` ist die Eingabe, ob die Person Bedienstete im Sinne des § 1 Abs 2 ist und
+    keine Ausnahme des § 1 Abs 3 greift (etwa ein Dienstverhältnis auf weniger als drei Monate). `ausgeschlossen` ist die
+    Eingabe, ob der Ausschluss nach Abs 2 Z 1 (vom Wahlrecht in den Gemeinderat ausgeschlossen) oder Z 2 (über den Verweis
+    hinausgehende Disziplinarstrafe während der Dauer) vorliegt. Nach Z 1 sind Staatsbürgerschaft, Wohnsitz außerhalb der
+    Gemeinde und Alter unerheblich; sie sind keine Ausschlussgründe. -/
+def aktivesWahlrecht (dienstBeginn stichtag : Datum) (erfasst ausgeschlossen : Wertung) : Wertung :=
+  Wertung.und (Wertung.und erfasst (dienstzeitEinMonat dienstBeginn stichtag)) (Wertung.nicht ausgeschlossen)
 
 /-- § 23 Abs 3 und 4: passives Wahlrecht. `wahlberechtigt` ist das aktive Wahlrecht (Abs 3 verlangt „die wahlberechtigten Bediensteten“, Eingabe
     etwa über `aktivesWahlrecht`). `ausgeschlossen` fasst die Ausschlüsse des Abs 4 Z 1 bis 4 zusammen (Eingabe, nicht geprüft). -/
@@ -156,10 +172,25 @@ def passivesWahlrecht (geburt dienstBeginn stichtag : Datum) (wahlberechtigt aus
   Wertung.und (Wertung.und (Wertung.und (neunzehnJahre geburt stichtag) (dienstzeitSechsMonate dienstBeginn stichtag)) wahlberechtigt)
     (Wertung.nicht ausgeschlossen)
 
-/-- Die Klemmung und die Grenze des § 23: am 31. Jänner 2027 Dienstbeginn ist der 28. Februar 2027 `offen`; am 27. Februar `nein`, am 1. März `ja`. -/
+/-- Die Klemmung und die Grenze des § 23: bei Dienstbeginn am 31. Jänner 2027 ist am 26. Februar `nein`, am 27. und 28. Februar
+    `offen`, am 1. März `ja`. -/
 theorem dienstzeit_klemme :
-    dienstzeitEinMonat ⟨2027, 1, 31⟩ ⟨2027, 2, 27⟩ = .nein ∧ dienstzeitEinMonat ⟨2027, 1, 31⟩ ⟨2027, 2, 28⟩ = .offen ∧
-    dienstzeitEinMonat ⟨2027, 1, 31⟩ ⟨2027, 3, 1⟩ = .ja := by
+    dienstzeitEinMonat ⟨2027, 1, 31⟩ ⟨2027, 2, 26⟩ = .nein ∧ dienstzeitEinMonat ⟨2027, 1, 31⟩ ⟨2027, 2, 27⟩ = .offen ∧
+    dienstzeitEinMonat ⟨2027, 1, 31⟩ ⟨2027, 2, 28⟩ = .offen ∧ dienstzeitEinMonat ⟨2027, 1, 31⟩ ⟨2027, 3, 1⟩ = .ja := by
+  decide
+
+/-- Sechs Monate ab dem 1. März 2027: am 30. August `nein`, am 31. August `offen`, am 1. September `ja`. -/
+theorem stmkgpvg_sechs_monate_grenze :
+    dienstzeitSechsMonate ⟨2027, 3, 1⟩ ⟨2027, 8, 30⟩ = .nein ∧ dienstzeitSechsMonate ⟨2027, 3, 1⟩ ⟨2027, 8, 31⟩ = .offen ∧
+    dienstzeitSechsMonate ⟨2027, 3, 1⟩ ⟨2027, 9, 1⟩ = .ja := by
+  decide
+
+/-- Ein Ausschluss oder die fehlende Erfassung nach § 1 nimmt das aktive Wahlrecht, auch bei langer Dienstzeit. -/
+theorem stmkgpvg_aktiv_ausschluss :
+    aktivesWahlrecht ⟨2020, 1, 1⟩ ⟨2026, 12, 30⟩ .ja .nein = .ja ∧
+    aktivesWahlrecht ⟨2020, 1, 1⟩ ⟨2026, 12, 30⟩ .ja .ja = .nein ∧
+    aktivesWahlrecht ⟨2020, 1, 1⟩ ⟨2026, 12, 30⟩ .nein .nein = .nein ∧
+    aktivesWahlrecht ⟨2020, 1, 1⟩ ⟨2026, 12, 30⟩ .offen .nein = .offen := by
   decide
 
 /-- Das 19. Lebensjahr: geboren am 15. Juni 2008 ist man am 15. Juni 2027 volljährig im Sinne des Abs 3 (`ja`), am Tag davor nicht (`nein`). -/
@@ -230,6 +261,18 @@ theorem ausschreibung_sonntag :
     ausschreibungSpaetestens ⟨2027, 6, 6⟩ ⟨2027, 4, 19⟩ .offen = .offen := by
   decide
 
+set_option maxRecDepth 100000 in
+/-- § 28 Abs 1: drei Wochen vor dem Wahltag. Mittwoch 9. Juni 2027: der 19. Mai ist rechtzeitig, der 20. Mai nicht. Sonntag
+    6. Juni 2027: der rechnerische Tag 16. Mai ist ein Sonntag (`offen`). Die Fassungsgrenzen: vor dem 11. August 2016 `offen`
+    (Wahlvorschlag), vor dem 8. April 2020 kein Stichtag. -/
+theorem stmkgpvg_wahlvorschlag_grenzen :
+    wahlvorschlagSpaetestens ⟨2027, 6, 9⟩ ⟨2027, 5, 19⟩ = .ja ∧ wahlvorschlagSpaetestens ⟨2027, 6, 9⟩ ⟨2027, 5, 20⟩ = .nein ∧
+    wahlvorschlagSpaetestens ⟨2027, 6, 6⟩ ⟨2027, 5, 15⟩ = .ja ∧ wahlvorschlagSpaetestens ⟨2027, 6, 6⟩ ⟨2027, 5, 16⟩ = .offen ∧
+    wahlvorschlagSpaetestens ⟨2027, 6, 6⟩ ⟨2027, 5, 17⟩ = .nein ∧
+    wahlvorschlagSpaetestens ⟨2016, 8, 10⟩ ⟨2016, 6, 1⟩ = .offen ∧ wahlvorschlagSpaetestens ⟨2016, 8, 11⟩ ⟨2016, 6, 1⟩ = .ja ∧
+    stichtag ⟨2020, 4, 7⟩ = none ∧ stichtag ⟨2020, 4, 8⟩ = some ⟨2020, 2, 19⟩ := by
+  decide
+
 /-- Der Wahlvorschlag für drei Mitglieder braucht sechs Unterschriften: sechs reichen, fünf nicht. Gezählt werden nur Unterschriften
     wahlberechtigter Bediensteter; Schriftform und zuständiger Wahlausschuss (§ 28 Abs 1) sind nicht modelliert. -/
 theorem unterschriften_drei :
@@ -253,6 +296,32 @@ def istWahlzahl (stimmen : List Nat) (n p q : Nat) : Bool :=
 
 /-- Die Mandate einer Wählergruppe mit `v` Stimmen bei der Wahlzahl `p/q` (§ 31 Abs 2): `⌊v / (p/q)⌋ = ⌊v * q / p⌋`. -/
 def mandate (v p q : Nat) : Nat := v * q / p
+
+/-- Die Mandate einer Wählergruppe, soweit die nicht geregelte Rundung der Wahlzahl auf zwei Dezimalen (§ 31 Abs 1 Z 3) nichts
+    ändert: exakt, mit abgerundeter und mit aufgerundeter Wahlzahl `p/q` gerechnet; `none`, wenn die drei nicht übereinstimmen. -/
+def mandateW (v p q : Nat) : Option Nat :=
+  if mandate v p q = v * 100 / (p * 100 / q) ∧ mandate v p q = v * 100 / ((p * 100 + q - 1) / q) then some (mandate v p q)
+  else none
+
+/-- Alle Wählergruppen bei `n` Sitzen und der Wahlzahl `p/q`: Ergibt die exakte Rechnung mehr Mandate als Sitze, entscheidet
+    das Los (§ 31 Abs 2 Satz 2); die am Gleichstand beteiligten Gruppen (ein Quotient gleich der Wahlzahl) erhalten `none`.
+    Sonst je Gruppe `mandateW`. -/
+def mandateAlle (stimmen : List Nat) (n p q : Nat) : List (Option Nat) :=
+  stimmen.map fun v =>
+    if n < (stimmen.map (mandate · p q)).sum ∧ p ≤ v * q ∧ v * q % p = 0 then none else mandateW v p q
+
+/-- Stimmen 200 und 50, drei Sitze, Wahlzahl 200/3: exakt drei Mandate für die erste Gruppe, mit 66,67 nur zwei; daher offen.
+    Bei Wahlzahl 300 stimmen alle Rechnungen überein. -/
+theorem stmkgpvg_rundung_offen :
+    istWahlzahl [200, 50] 3 200 3 = true ∧ mandate 200 200 3 = 3 ∧ mandateW 200 200 3 = none ∧
+    mandateW 600 300 1 = some 2 := by
+  decide
+
+/-- Gleichstand: die beteiligten Gruppen bleiben offen; ohne Gleichstand stehen die Mandate fest. -/
+theorem stmkgpvg_gleichstand_los :
+    mandateAlle [400, 200, 200] 3 200 1 = [none, none, none] ∧ mandateAlle [100, 100] 1 100 1 = [none, none] ∧
+    mandateAlle [600, 300, 100] 3 300 1 = [some 2, some 1, some 0] := by
+  decide
 
 /-- Beispiel: drei Personalvertreter, Stimmen 600, 300 und 100. Die drittgrößte angeschriebene Zahl ist 300 (600, 300, 300, 200, 150, …):
     Wahlzahl 300, Mandate 2, 1 und 0, zusammen 3. -/

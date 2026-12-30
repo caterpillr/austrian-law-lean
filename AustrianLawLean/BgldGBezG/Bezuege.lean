@@ -7,7 +7,8 @@ import AustrianLawLean.Grundlagen.Fassungsstichtag
 
 Quelle: RIS, Gesetzesnummer 10000510, Stand 30. Dezember 2026 (Gesamttext der geltenden Fassung, CC BY 4.0).
 Die Prozentsätze der §§ 6, 10, 11 und 17 stehen in der Fassung LGBl. Nr. 17/2023 (§ 33 Abs 9, in Kraft am 1. Jänner 2023).
-Frühere Fassungen sind **nicht modelliert**: Vor dem 1. Jänner 2023 liefern die Funktionen mit einem Stichtag `none`.
+Frühere Fassungen sind **nicht modelliert**. Eine Stichtagsfunktion hat nur § 6 (`buergermeisterBgoSeit`, vor dem 1. Jänner 2023
+`none`); alle anderen Werte gelten ab 1. Jänner 2023 und prüfen kein Datum.
 
 Fassung (Gesetzesnummer 10000510): § 4 (`LBG12006981`), § 6 (`LBG40025455`), § 7 (`LBG12006984`), § 8 (`LBG12006985`), § 10 (`LBG40025456`),
 § 11 (`LBG40025457`), § 17 (`LBG40025458`), § 22 (`LBG40018504`), § 25 (`LBG40018505`), § 33 (`LBG40025459`).
@@ -21,9 +22,12 @@ dem zweiten Vizebürgermeister ein Bezug in der Höhe von 20% des Bezuges des B�
 
 ## Annahmen
 
-* **Ausgangsbetrag (§ 2 Abs 1):** Er ist der Ausgangsbetrag des Nationalrats-Bezugs, wie ihn der Rechnungshof kundmacht.
+* **Ausgangsbetrag (§ 2 Abs 1):** Er ist der Ausgangsbetrag des Nationalrats-Bezugs, wie ihn der Rechnungshof mit Wirksamkeit zum
+  1. Jänner 2023 kundgemacht hat, angepasst nach Abs 2; eine beliebige andere Kundmachung ist nicht gemeint.
   Die Kundmachung kennt das Modell nicht; er ist eine **Eingabe** in Cent (`ausgangCent`). Die Anpassung nach § 2 Abs 2
   (Bundesverfassungsrecht) ist ebenfalls außerhalb.
+* **Anspruch bei § 7 und § 8:** Er ist vorausgesetzt (Vizebürgermeister, übriges Vorstandsmitglied oder Kassenführer, „der
+  Mitglied des Gemeinderates ist“); die Funktionen prüfen das nicht.
 * **Bezugsgrundlage von § 7 und § 8:** Gerechnet wird vom Bezug des Bürgermeisters nach § 6 **ohne** den Zuschlag des
   § 25b (nicht modelliert). Der Text sagt „des Bezuges des Bürgermeisters“ und nennt den Zuschlag dort nicht; diese Lesart ist eine Annahme.
 * **Einwohnerzahl (§ 25):** Sie ist eine Eingabe. Die Zählung zum Stichtag 31. Oktober gilt erst ab dem übernächsten
@@ -35,7 +39,7 @@ dem zweiten Vizebürgermeister ein Bezug in der Höhe von 20% des Bezuges des B�
 ## Rechtsprechung
 
 Abfrage im RIS (`ris.py judikatur`, Gesetzestitel und je Norm § 6, § 22, § 25b, § 26, in Justiz, Vwgh, Lvwg, Vfgh): keine
-Treffer (30. 12. 2026). Die Lesarten unten sind daher ohne Rechtssatz; wo die Frage offen ist, steht `offen`.
+Treffer (30. 12. 2026). Die Lesarten unten sind daher ohne Rechtssatz.
 
 ## Spannungen
 
@@ -49,7 +53,7 @@ Keine.
 ## Nicht modelliert
 
 @nicht-modelliert 10000510/p25: Einwohnerzahl ist eine Eingabe; Stichtag, Veröffentlichung und Wirkung nach zwei Jahren sind Verfahren der Statistik und nicht geprüft.
-@nicht-modelliert 10000510/p33: Inkrafttreten und Übergangsbestimmungen; die Stichtage 1. Jänner 2023 (§§ 6, 10, 11, 17) gehen als Eingabe in die Funktionen ein (Geltungsbeginn oben).
+@nicht-modelliert 10000510/p33: Inkrafttreten und Übergangsbestimmungen; vom Stichtag 1. Jänner 2023 (§§ 6, 10, 11, 17) ist nur der des § 6 als Stichtagsfunktion umgesetzt (Geltungsbeginn unten).
 * § 25b: Zuschlag von 25 % bei hauptberuflicher Ausübung, Erklärung (vier Wochen), Mandatsbezug und die Einkünfte-Schranke des Abs 2 Satz 2 bleiben für ein späteres Paket; der Zuschlag gilt nach dem Wortlaut nur für § 6, nicht für §§ 11 und 17.
 * § 26: Pensionsversicherungsbeitrag nach Geburtsjahr (12,55 %, Tabelle Abs 1a) mit Beitragsgrundlage nach §§ 45, 54 ASVG (Höchstbeitragsgrundlage), Ausnahme für pensionsversicherungsfreie Organe (Abs 2) und Stichtag 2013; für ein späteres Paket.
 * § 27: Anrechnungsbetrag (22,8 % bzw. 23,6 %, Sonderregel für Monate mit 11,75 %-Beitrag), Zuständigkeit und Zahlungstermine; für ein späteres Paket.
@@ -73,7 +77,7 @@ Keine.
 * § 21: sonstige Gemeinderatsmitglieder in Rust (Obergrenze, Ermessen); für ein späteres Paket.
 * § 28: Anrechnung als Beitragsmonate (Zählung, keine Rechnung).
 * § 30: Verfahren (Bescheid des Gemeinderats); keine Rechnung.
-* § 30a: Verzicht auf Bezüge (nur die Zulässigkeit).
+* § 30a: Verzicht auf Bezüge und Sitzungsgelder; er ändert den ausgezahlten Betrag. Ob jemand nach einem Verzicht Sitzungsgeld nach § 22 erhält, lässt der Text offen (`erhaeltBezug` ist Eingabe).
 * § 31: Verweisungen (B-VG, ASVG, GSVG).
 * § 32: eigener Wirkungsbereich der Gemeinden.
 * § 34: Aufhebung älterer Rechtsvorschriften.
@@ -82,13 +86,13 @@ Keine.
 
 ## Geltungsbeginn
 
-Die Prozentsätze der §§ 6, 10, 11 und 17 gelten seit 1. Jänner 2023 (LGBl. Nr. 17/2023). Die Funktionen mit Stichtag geben
-vor diesem Tag `none`, weil die früheren Fassungen nicht modelliert sind.
+Die Prozentsätze der §§ 6, 10, 11 und 17 gelten seit 1. Jänner 2023 (LGBl. Nr. 17/2023). Nur § 6 hat eine Stichtagsfunktion
+(`none` vor diesem Tag); alle anderen Werte prüfen kein Datum. Die früheren Fassungen sind nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4, 6–8, 10, 11, 17, 22 Bgld. GBezG | `buergermeisterProzentBgo_monoton`, `sitzungsgeldAnspruch`
+-- Modultabelle: §§ 4, 6–8, 10, 11, 17, 22 Bgld. GBezG | `buergermeisterProzentBgo_monoton`
 
 namespace AustrianLawLean.BgldGBezG
 
@@ -135,6 +139,15 @@ example : buergermeisterProzentBgo 500 = 2776 ∧ buergermeisterProzentBgo 501 =
 /-- Grenzfall § 6 oben: bei 7 000 Einwohnern 50,51 %, bei 7 001 Einwohnern 54,13 %. -/
 example : buergermeisterProzentBgo 7000 = 5051 ∧ buergermeisterProzentBgo 7001 = 5413 := by decide
 
+/-- Die übrigen Stufengrenzen des § 6, je letzter und erster Wert. -/
+example : buergermeisterProzentBgo 1000 = 3172 ∧ buergermeisterProzentBgo 1001 = 3469 ∧
+    buergermeisterProzentBgo 1500 = 3469 ∧ buergermeisterProzentBgo 1501 = 3666 ∧
+    buergermeisterProzentBgo 2000 = 3666 ∧ buergermeisterProzentBgo 2001 = 3864 ∧
+    buergermeisterProzentBgo 2500 = 3864 ∧ buergermeisterProzentBgo 2501 = 4161 ∧
+    buergermeisterProzentBgo 3000 = 4161 ∧ buergermeisterProzentBgo 3001 = 4458 ∧
+    buergermeisterProzentBgo 4000 = 4458 ∧ buergermeisterProzentBgo 4001 = 4754 ∧
+    buergermeisterProzentBgo 5000 = 4754 ∧ buergermeisterProzentBgo 5001 = 5051 := by decide
+
 /-- Beispiel: eine Gemeinde mit 1 200 Einwohnern, Ausgangsbetrag 1 000 000 Cent (Rechenbeispiel):
 der Bürgermeister bekommt 34,69 % davon, 346 900 Cent. -/
 example : bezugCent 1000000 (buergermeisterProzentBgo 1200) = 346900 := by decide +kernel
@@ -156,6 +169,9 @@ def bgmRustProzent : Nat := 3963
 /-- Beispiel: Ausgangsbetrag 1 000 000 Cent, Eisenstadt: 801 500 Cent. -/
 example : bezugCent 1000000 bgmEisenstadtProzent = 801500 := by decide +kernel
 
+/-- Beispiel: Ausgangsbetrag 1 000 000 Cent, Rust: 396 300 Cent. -/
+example : bezugCent 1000000 bgmRustProzent = 396300 := by decide +kernel
+
 /-! ## Vizebürgermeister, Vorstand, Ortsvorsteher -/
 
 /-- Rang der Vizebürgermeister nach § 7 (Gemeinden nach der Gemeindeordnung). -/
@@ -175,7 +191,8 @@ def vizeBezugCent (ausgangCent einwohner : Nat) (rang : Vizerang) : Rat :=
   bezugCent ausgangCent (buergermeisterProzentBgo einwohner) * (vizeProzent rang : Rat) / 10000
 
 /-- § 8: übrige Mitglieder des Gemeindevorstands und der Kassenführer mit Mandat im Gemeinderat: 15 % des
-Bürgermeister-Bezugs nach § 6 (in Hundertstelprozent; siehe Annahmen).
+Bürgermeister-Bezugs nach § 6 (in Hundertstelprozent; siehe Annahmen). Der Anspruch ist vorausgesetzt: Vorstandsmitglied, oder
+Kassenführer, „der Mitglied des Gemeinderates ist“.
 @key 10000510/p8 -/
 def vorstandProzent : Nat := 1500
 
@@ -187,6 +204,11 @@ def vorstandBezugCent (ausgangCent einwohner : Nat) : Rat :=
 Bürgermeister 27 760 Cent, erster Vizebürgermeister 40 % davon, 11 104 Cent; zweiter 5 552 Cent. -/
 example : vizeBezugCent 100000 500 .erster = 11104 ∧ vizeBezugCent 100000 500 .zweiter = 5552 := by decide +kernel
 
+/-- Unterschied der Lesarten zur Bezugsgrundlage: Rechnete man vom Bürgermeister-Bezug mit dem Zuschlag von 25 % (§ 25b), bekäme
+der erste Vizebürgermeister im Beispiel 13 880 statt 11 104 Cent. -/
+example : bezugCent 100000 (buergermeisterProzentBgo 500) * 5 / 4 * (vizeProzent .erster : Rat) / 10000 = 13880 ∧
+    vizeBezugCent 100000 500 .erster ≠ 13880 := by decide +kernel
+
 /-- § 10: Ortsvorsteherinnen und Ortsvorsteher nach der Einwohnerzahl des Ortsverwaltungsteils, in Hundertstelprozent.
 @key 10000510/p10 -/
 def ortsvorsteherProzent (einwohner : Nat) : Nat :=
@@ -197,6 +219,10 @@ def ortsvorsteherProzent (einwohner : Nat) : Nat :=
 
 /-- Grenzfall § 10: 350 Einwohner 3,57 %, 351 Einwohner 4,59 %. -/
 example : ortsvorsteherProzent 350 = 357 ∧ ortsvorsteherProzent 351 = 459 := by decide
+
+/-- Die übrigen Stufengrenzen des § 10. -/
+example : ortsvorsteherProzent 700 = 459 ∧ ortsvorsteherProzent 701 = 612 ∧
+    ortsvorsteherProzent 1000 = 612 ∧ ortsvorsteherProzent 1001 = 765 := by decide
 
 /-! ## Sitzungsgeld, Sonderzahlung -/
 

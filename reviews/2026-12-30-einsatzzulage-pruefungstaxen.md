@@ -1,5 +1,7 @@
 # Review: Einsatzzulagengesetz und Prüfungstaxengesetz (30. 12. 2026)
 
+> Nachtrag: Teile dieses Berichts sind durch die zweite Prüfung teilweise überholt; maßgeblich ist `reviews/2026-12-30-einsatzzulage-pruefungstaxen-pr.md`.
+
 Unabhängige Prüfung (Schritt 1 blind, dann Modellvergleich). Keine Rechtsauskunft. Gelesen: `Bund-10005814.txt` (ganz),
 `Bund-10009421.txt` (§§ 0 bis 7, Anfang Anlage I), `/tmp/ezg-s5-alt.log` (§ 5 alt, `NOR40048896`); danach `EZulG/Einsatzzulage.lean`,
 `PrTaxG/Entschaedigung.lean`, `Fragen/ZulagenBund.lean`. Kl. 1 = falsches Ergebnis/falsche Aussage, 2 = reicht zu weit, 3 = Stil/Benennung.

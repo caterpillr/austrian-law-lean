@@ -19,12 +19,14 @@ Das Modell rechnet nur Einsätze, die am oder nach dem 1. Jänner 2026 beginnen.
 
 Die frühere Fassung des § 5 Abs 3 (Stand 1. 6. 2025, nicht als Eintrag im Stand geführt) unterscheidet sich nur im Wort: „Monatsbetrages“ statt „Monatsbezugs“.
 
-Die Beträge sind in Cent (Monatsbezug ohne Kinderzulage, Referenzbetrag nach § 3 Abs 4 GehG). Der Referenzbetrag ab 1. 7. 2026
-ist nach der Anmerkung zu § 3 Abs 4 GehG 3 522,35 Euro, also 352235 Cent (Gehaltsschema: `GehG.Gehaltsschema.referenzbetrag_2026`).
-Er ist Eingabe, nicht fest verdrahtet.
+Die Beträge sind in Cent (Monatsbezug ohne Kinderzulage, Referenzbetrag nach § 3 Abs 4 GehG). Der Referenzbetrag ist nach
+der Anmerkung zu § 3 Abs 4 GehG von 1. 1. bis 30. 6. 2026 3 409,83 Euro (340983 Cent) und ab 1. 7. 2026 3 522,35 Euro
+(352235 Cent; Gehaltsschema: `GehG.Gehaltsschema.referenzbetrag_2026`). Er ist Eingabe, nicht fest verdrahtet.
 
 **Lesarten** (das Gesetz ordnet sie nicht selbst an):
-* Die Kürzung nach § 5 Abs 3 ist ein Abzug vom Monatsbezug; das Modell gibt den Abzug in Cent aus, nicht den Restbetrag. Sie teilt durch die Kalendertage des Monats (der Text nennt keine Zahl); die Gegenlesart mit 30 Tagen ergibt andere Beträge.
+* Die Kürzung nach § 5 Abs 3: Der Text sagt „Monatsbezugs“. Offen ist, ob das der Monatsbezug oder der Monatsbetrag der
+  Zulage bzw. des Gefahrenzuschlags ist (Abs 3 erfasst beide). `tagesabzug` nimmt darum den Monatsbetrag als Eingabe und
+  gibt den Abzug in Cent aus, nicht den Restbetrag. Sie teilt durch die Kalendertage des Monats (der Text nennt keine Zahl); die Gegenlesart mit 30 Tagen ergibt andere Beträge.
 * Der Deckel gilt vor der Hälfte in der Vorbereitung (Lesart: die gedeckelte volle Zulage wird halbiert).
 * Die Hälfte nach § 3 Abs 1 und der Gefahrenzuschlag nach § 2a Abs 2 werden kaufmännisch auf ganze Cent gerundet (§ 4 Abs 2).
 * Die Zulage in der Vorbereitung ist die Hälfte der Zulage im Einsatz nach demselben Punkt des § 2 Abs 1 (§ 3 Abs 1 spricht vom „halben Ausmaß“).
@@ -124,11 +126,12 @@ def gefahrenzuschlag (art : Einsatzart) (gefaehrdung : Grundlagen.Wertung.Wertun
     | .nein => .nichtGebuehrt
     | .offen => .offen
 
-/-- Abzug in Cent vom Monatsbezug für Kalendertage ohne Anspruch nach § 5 Abs 3 (Lesart: je Tag 1/Kalendertage des Monats, kaufmännisch gerundet).
+/-- Abzug in Cent für Kalendertage ohne Anspruch nach § 5 Abs 3 (Lesart: je Tag 1/Kalendertage des Monats, kaufmännisch
+gerundet). Welcher `monatsbetrag` einzusetzen ist (Monatsbezug oder Zulage bzw. Gefahrenzuschlag), ist offen.
 `none`, wenn der Monat kein Kalendermonat mit 28 bis 31 Tagen ist oder mehr Tage ohne Anspruch als Tage im Monat genannt werden. -/
-def tagesabzug (bezug tageOhne tage : Nat) : Option Nat :=
+def tagesabzug (monatsbetrag tageOhne tage : Nat) : Option Nat :=
   if tage < 28 ∨ 31 < tage ∨ tage < tageOhne then none
-  else some ((2 * bezug * tageOhne + tage) / (2 * tage))
+  else some ((2 * monatsbetrag * tageOhne + tage) / (2 * tage))
 
 /-- Anspruch auf die Einsatzzulage nach den Tatsachen der Lage. Vor dem 1. Jänner 2026 gibt das Modell kein Ergebnis aus. -/
 def ergebnis (l : Lage) : Ergebnis :=
@@ -187,12 +190,16 @@ theorem ezulg_gefahr_litA_nicht_geregelt (w : Grundlagen.Wertung.Wertung) (ref :
 example : gefahrenzuschlag .litBC .ja 352235 = .gebuehrt 140894 ∧ gefahrenzuschlag .litBC .offen 352235 = .offen := by
   decide
 
-/-- Kürzung nach § 5 Abs 3 für einen vollen Monat ohne Anspruch ist der ganze Monatsbezug (Lesart: 31 von 31 Tagen). -/
-example : tagesabzug 300000 31 31 = some 300000 := by
+/-- Kürzung nach § 5 Abs 3 für einen vollen Monat ohne Anspruch: der ganze eingesetzte Monatsbetrag (31 von 31 Tagen).
+Die beiden Lesarten unterscheiden sich: Monatsbezug 3.000 Euro oder Zulage (lit a) 9.000 Euro. -/
+example : tagesabzug 300000 31 31 = some 300000 ∧ tagesabzug 900000 31 31 = some 900000 := by
   decide
 
-/-- Beispiel (Lesart): ein Tag ohne Anspruch in einem Monat mit 31 Tagen kostet bei 3.000 Euro Monatsbezug 96,77 Euro. -/
-example : tagesabzug 300000 1 31 = some 9677 ∧ tagesabzug 300000 1 30 = some 10000 ∧ tagesabzug 300000 32 31 = none := by
+/-- Beispiel (Lesart): ein Tag ohne Anspruch in einem Monat mit 31 Tagen bei 3.000 Euro: 96,77 Euro. Mit 28 Tagen
+107,14 Euro; 27 und 32 Tage sind kein Kalendermonat. -/
+example : tagesabzug 300000 1 31 = some 9677 ∧ tagesabzug 900000 1 31 = some 29032 ∧
+    tagesabzug 300000 1 30 = some 10000 ∧ tagesabzug 300000 1 28 = some 10714 ∧
+    tagesabzug 300000 1 27 = none ∧ tagesabzug 300000 1 32 = none ∧ tagesabzug 300000 32 31 = none := by
   decide
 
 /-- Vor dem Geltungsbeginn 1. Jänner 2026 gibt das Modell kein Ergebnis aus. -/
@@ -201,13 +208,14 @@ theorem ezulg_vor_geltungsbeginn (l : Lage) (h : Datum.lt l.stichtag ⟨2026, 1,
   unfold ergebnis
   simp [h]
 
-/-- Beispiele: Einsatz am 1. Februar 2026 mit lit a und 3.000 Euro Bezug; Krisenvorsorge (§ 1 Abs 4) und fehlende Zuordnung (§ 1 Abs 1)
-schließen den Anspruch aus. -/
+/-- Beispiele: Einsatz am 1. Jänner und am 1. Februar 2026 mit lit a und 3.000 Euro Bezug (Referenzbetrag 3.409,83 Euro);
+Krisenvorsorge (§ 1 Abs 4) und fehlende Zuordnung (§ 1 Abs 1) schließen den Anspruch aus. -/
 example :
-    ergebnis ⟨true, .einsatz .litA, false, ⟨2026, 2, 1⟩, 300000, 352235⟩ = .betrag 900000 ∧
-    ergebnis ⟨true, .einsatz .litA, true, ⟨2026, 2, 1⟩, 300000, 352235⟩ = .nichtGebuehrt ∧
-    ergebnis ⟨false, .einsatz .litA, false, ⟨2026, 2, 1⟩, 300000, 352235⟩ = .nichtGebuehrt ∧
-    ergebnis ⟨true, .einsatz .litA, false, ⟨2025, 12, 31⟩, 300000, 352235⟩ = .nichtModelliert := by
+    ergebnis ⟨true, .einsatz .litA, false, ⟨2026, 1, 1⟩, 300000, 340983⟩ = .betrag 900000 ∧
+    ergebnis ⟨true, .einsatz .litA, false, ⟨2026, 2, 1⟩, 300000, 340983⟩ = .betrag 900000 ∧
+    ergebnis ⟨true, .einsatz .litA, true, ⟨2026, 2, 1⟩, 300000, 340983⟩ = .nichtGebuehrt ∧
+    ergebnis ⟨false, .einsatz .litA, false, ⟨2026, 2, 1⟩, 300000, 340983⟩ = .nichtGebuehrt ∧
+    ergebnis ⟨true, .einsatz .litA, false, ⟨2025, 12, 31⟩, 300000, 340983⟩ = .nichtModelliert := by
   decide
 
 end AustrianLawLean.EZulG.Einsatzzulage

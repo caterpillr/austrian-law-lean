@@ -1,5 +1,7 @@
 # Review: Salzburg, Sitzungsgeld und § 23a-Grenzwerte (30. 12. 2026)
 
+> Nachtrag: Teile dieses Berichts sind durch die zweite Prüfung teilweise überholt; maßgeblich ist `reviews/2026-12-30-bezuege-sbg-kollegialorgane-grenzwerte-pr.md`.
+
 Kurz: Zahlen der vier Tabellen, Prozentsätze und Stichtage stimmen. Zu beheben: eine zu Unrecht offene Richterfrage, eine falsche Aussage zur Rundung 2018, zwei falsche oder unvollständige Fragen-Antworten und mehrere falsche Kopfaussagen.
 Kürzel: S = `SbgKoSEG/Sitzungsgeld.lean`, B = `SbgBezGrenz/Beitragsgrenzen.lean`, F = `Fragen/SbgBezuegeKollegialorgane.lean`.
 

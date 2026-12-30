@@ -1,6 +1,8 @@
 # Review: Burgenländisches Gemeindebezügegesetz (Bezüge der Gemeindeorgane)
 
-Quellen: `/root/leanmaxxing/fleet/state/topics/bezuege-1/Bgld-10000510.txt`, `AustrianLawLean/BgldGBezG/Bezuege.lean` (B), `AustrianLawLean/Fragen/BgldGemeindebezuege.lean` (F).
+> Nachtrag: Teile dieses Berichts sind durch die zweite Prüfung teilweise überholt; maßgeblich ist `reviews/2026-12-30-bgld-gemeindebezuege-pr.md`.
+
+Quellen: der RIS-Text des Gesetzes (Gesetzesnummer 10000510), `AustrianLawLean/BgldGBezG/Bezuege.lean` (B), `AustrianLawLean/Fragen/BgldGemeindebezuege.lean` (F).
 
 ## Funde
 

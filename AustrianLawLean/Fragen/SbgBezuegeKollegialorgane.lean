@@ -15,11 +15,15 @@ open AustrianLawLean
 
 /-- **Frage:** Sie sind Mitglied eines sonstigen Kollegialorgans des Landes Salzburg, kein Vorsitzender und nicht nach § 1 Abs 4 ausgeschlossen,
 und nehmen am 10. März 2026 an einer Sitzung teil. Die volle Tagesgebühr beträgt 300 Euro. Bekommen Sie 195 Euro Sitzungsgeld? (§ 2 Abs 2 lit c)
-**Antwort:** Ja. Sie bekommen 65 % der vollen Tagesgebühr, das sind 195 Euro. Als Vorsitzender bekämen Sie ein Drittel mehr. -/
+**Antwort:** Ja, wenn das Organ nicht der Wohnbauförderungsbeirat und kein Organ einer landesgesetzlich eingerichteten
+Körperschaft, eines Fonds, einer Stiftung oder Anstalt ist (§ 5). Sie bekommen 65 % der vollen Tagesgebühr, das sind 195 Euro. Als
+Vorsitzender bekämen Sie ein Drittel mehr, also 260 Euro. -/
 theorem frage_beirat_salzburg :
-    SbgKoSEG.sitzungsgeldCent ⟨2026, 3, 10⟩ 30000 .sonstiges .mitglied = some 19500 := by decide +kernel
+    SbgKoSEG.sitzungsgeldCent ⟨2026, 3, 10⟩ 30000 .sonstiges .mitglied = some 19500
+    ∧ SbgKoSEG.sitzungsgeldCent ⟨2026, 3, 10⟩ 30000 .sonstiges .vorsitz = some 26000 := by decide +kernel
 
-/-- **Frage:** Sie sind in Salzburg Landesbediensteter, nicht mehr im Dienststand, beziehen keine Bezüge nach dem Bezügegesetz und nehmen am
+/-- **Frage:** Sie sind in Salzburg Landesbediensteter, nicht mehr im Dienststand, beziehen keine Bezüge nach dem Salzburger Bezügegesetz oder
+anderen bezügerechtlichen Regelungen des Landes oder Bundes und nehmen am
 1. Juni 2025 eine Mitgliedschaft in einem Kollegialorgan des Landes wahr. Ist Ihr Anspruch auf Sitzungsgeld ausgeschlossen? (§ 1 Abs 4 Z 2)
 **Antwort:** Nein. Seit 18. Februar 2025 sind nur Landesbedienstete im Dienststand ausgeschlossen, die das Mandat in dienstlicher
 Funktion wahrnehmen. Das Gesetz versteht unter Dienststand nicht ausdrücklich das aktive Dienstverhältnis; so ist es hier gelesen. -/
@@ -28,9 +32,11 @@ theorem frage_ruhestand_salzburg :
 
 /-- **Frage:** Sie sind Richter in Salzburg, als solcher zum Mitglied eines Kollegialorgans des Landes bestellt, und sitzen dort. Bekommen Sie bei 300 Euro
 Tagesgebühr 600 Euro Sitzungsgeld? (§ 2 Abs 3 Satz 2)
-**Antwort:** Ja. Als Mitglied aus dem richterlichen Stand bekommen Sie 200 % der vollen Tagesgebühr, ohne Erhöhung. Wären Sie nicht als Richter bestellt, bekämen Sie nur den Satz Ihres Organs. -/
+**Antwort:** Ja. Als Mitglied aus dem richterlichen Stand bekommen Sie 200 % der vollen Tagesgebühr, ohne Erhöhung. Wären Sie nicht als Richter bestellt, bekämen Sie nur den Satz Ihres Organs, bei einem sonstigen Kollegialorgan
+195 Euro. -/
 theorem frage_richter_salzburg :
-    SbgKoSEG.sitzungsgeldCent ⟨2026, 3, 10⟩ 30000 .sonstiges .richterMitglied = some 60000 := by decide +kernel
+    SbgKoSEG.sitzungsgeldCent ⟨2026, 3, 10⟩ 30000 .sonstiges .richterMitglied = some 60000
+    ∧ SbgKoSEG.sitzungsgeldCent ⟨2026, 3, 10⟩ 30000 .sonstiges .mitglied = some 19500 := by decide +kernel
 
 /-- **Frage:** Sie erhalten einen Ruhebezug nach dem Salzburger Bezügegesetz 1992, dessen Bemessungsgrundlage im Jahr 2026 genau 6.365,25 Euro beträgt.
 Wie hoch ist der Beitrag nach § 23a Abs 1 des Salzburger Bezügegesetzes 1992?

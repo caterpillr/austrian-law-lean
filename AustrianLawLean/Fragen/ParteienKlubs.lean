@@ -5,7 +5,7 @@ import AustrianLawLean.StmkLKlubFinVG.Zuwendung
 # Fragen: Parteienförderung in Niederösterreich und Klubfinanzierung in der Steiermark
 
 Beispielfragen an die Module `NOePartFinG.Foerderung` und `StmkLKlubFinVG.Zuwendung`. Die Antworten gelten
-im Modell (Fassung am 30. Dezember 2026; Beträge zum 1. Juli 2012 in Niederösterreich, Fassung 2026 in der
+im Modell (Fassung am 30. Dezember 2026; Beträge zum 1. Juli 2012 in Niederösterreich, Ausgangsbetrag 2013 in der
 Steiermark, ohne Valorisierung und ohne Wertsicherung). Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -13,36 +13,40 @@ namespace AustrianLawLean.Fragen.ParteienKlubs
 
 open AustrianLawLean.NOePartFinG AustrianLawLean.StmkLKlubFinVG
 
-/-- **Frage:** Eine Partei hat bei der letzten Landtagswahl in Niederösterreich 3.000 von 100.000 gültigen
-Stimmen erreicht, war in 15 Wahlkreisen mit einem gültigen Wahlvorschlag angetreten und hat einen Prüfbericht
-vorgelegt. Bekommt sie Förderung nach § 4 des NÖ Parteienfinanzierungsgesetzes 2012?
-    **Antwort:** Dem Grunde nach ja, wenn der Antrag innerhalb von sechs Monaten nach der Wahl gestellt und der
-    Prüfbericht vorgelegt ist. Die Partei ist wahlwerbend (mehr als zwei Prozent, 15 Wahlkreise, § 2 Z 2). Der
-    Grundbetrag von 2012 ergibt 5,43 Euro je Stimme, also 16.290 Euro (§ 4 Abs 2); der geltende Betrag ist nach § 6
-    angepasst und höher.
+/-- **Frage:** Eine nicht im Landtag vertretene Partei hat bei der letzten Landtagswahl in Niederösterreich 3.000
+von 100.000 gültigen Stimmen erreicht, war in 15 Wahlkreisen mit einem gültigen Wahlvorschlag angetreten und hat
+einen Prüfbericht vorgelegt, der die Verwendung ausschließlich für die Wahlwerbung bestätigt. Bekommt sie
+Förderung nach § 4 des NÖ Parteienfinanzierungsgesetzes 2012?
+    **Antwort:** Ja, wenn der Antrag samt Prüfbericht innerhalb von sechs Monaten nach der Wahl gestellt ist. Die
+    Partei ist wahlwerbend (mehr als zwei Prozent, 15 Wahlkreise, § 2 Z 2). Der Grundbetrag von 2012 ergibt
+    5,43 Euro je Stimme, also 16.290 Euro (§ 4 Abs 2); der geltende Betrag ist nach § 6 angepasst. Wäre die Partei
+    im Landtag vertreten, bekäme sie nach der authentischen Interpretation nichts nach § 4.
 -/
 theorem frage_noe_wahlwerbend :
-    wahlwerbendeFoerderung ⟨3000, 100000, 15⟩ true true = .betrag 1629000 := by
+    wahlwerbendeFoerderung ⟨3000, 100000, 15, false⟩ true true = .grundbetrag2012 1629000 ∧
+    wahlwerbendeFoerderung ⟨3000, 100000, 15, true⟩ true true = .keinAnspruch := by
   decide
 
-/-- **Frage:** Bei der Landtagswahl in Niederösterreich hat eine andere Partei genau zwei Prozent der gültigen Stimmen erreicht (2.000 von 100.000), in 15
+/-- **Frage:** Bei der Landtagswahl in Niederösterreich hat eine andere, nicht im Landtag vertretene Partei genau zwei Prozent der gültigen Stimmen erreicht (2.000 von 100.000), in 15
 Wahlkreisen kandidiert und einen Prüfbericht vorgelegt. Gilt sie als wahlwerbend und bekommt sie Förderung?
     **Antwort:** Nein. Das Gesetz verlangt „mehr als 2 %“ (§ 2 Z 2); bei genau zwei Prozent reicht es nicht,
     und ein Anspruch nach § 4 entsteht nicht.
 -/
 theorem frage_noe_genau_zwei_prozent :
-    wahlwerbendGilt ⟨2000, 100000, 15⟩ = .nein ∧
-    wahlwerbendeFoerderung ⟨2000, 100000, 15⟩ true true = .keinAnspruch := by
+    wahlwerbendGilt ⟨2000, 100000, 15, false⟩ = .nein ∧
+    wahlwerbendeFoerderung ⟨2000, 100000, 15, false⟩ true true = .keinAnspruch := by
   decide
 
 /-- **Frage:** Ein Landtagsklub in der Steiermark hat zwei von zehn Sitzen. Bei der letzten Landtagswahl gab es
-100.000 Wahlberechtigte. Bekommt der Klub 38.000 Euro für das Jahr 2026, wenn er rechtzeitig beantragt hat?
-    **Antwort:** Dem Grunde nach ja. Das Gesetz rechnet den Gesamtbetrag mit 1,90 Euro je Wahlberechtigtem, also
-    190.000 Euro, und der Klub erhält zwei Zehntel davon (§ 3 Abs 1 und 2). Ohne Antrag bis 31. Dezember besteht
-    kein Anspruch (§ 2 Abs 1). Für 2027 und später ist der Betrag nach § 3 Abs 3 indexiert und hier nicht gerechnet.
+100.000 Wahlberechtigte. Bekommt der Klub 38.000 Euro für das Jahr 2013, wenn er rechtzeitig beantragt hat?
+    **Antwort:** Ja. Der Ausgangsbetrag ist 1,90 Euro je Wahlberechtigtem, also 190.000 Euro, und der Klub erhält
+    zwei Zehntel davon (§ 3 Abs 1 und 2). Ohne rechtzeitigen Antrag besteht kein Anspruch (§ 2 Abs 1: bis
+    31. Dezember für das Folgejahr, im Jahr einer Landtagswahl binnen drei Monaten ab dem Wahltag). Seit 2014 ist
+    der Betrag nach § 3 Abs 3 indexiert; den Betrag für 2026 rechnet das Modell nicht.
 -/
 theorem frage_stmk_zwei_von_zehn :
-    StmkLKlubFinVG.jahresbetragCent 2026 100000 = some 19000000 ∧ klubAnteil 19000000 2 10 = .cent 3800000 := by
+    StmkLKlubFinVG.jahresbetragCent 2013 100000 = some 19000000 ∧ klubAnteil 19000000 2 10 = .cent 3800000 ∧
+    StmkLKlubFinVG.jahresbetragCent 2026 100000 = none := by
   decide
 
 /-- **Frage:** Ein Landtagsklub in der Steiermark hat einen von drei Sitzen. Angenommen, der Jahresbetrag für die

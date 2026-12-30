@@ -6,25 +6,28 @@ import AustrianLawLean.Grundlagen.Datum
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Gesamtfassung in Kraft am 30. Dezember 2026 (`GF_10009421`). Dokumentnummern: § 1 `NOR12128713` (seit 1. 4. 1999),
-§ 3 `NOR40250473` (seit 1. 11. 2022), § 4 `NOR12120052`, § 5 `NOR40250474` (seit 1. 11. 2022), § 6a `NOR40146768`, § 6b `NOR40182237`.
+§ 3 `NOR40250473` (seit 1. 11. 2022), § 4 `NOR12120052`, § 5 `NOR40250474` (seit 1. 11. 2022), § 6 `NOR40250475` (seit 31. 12. 2022), § 6a `NOR40146768`, § 6b `NOR40182237`.
 Die Beträge der Anlagen I, Ia und II sind hier nicht eingegeben (siehe unten). Die Zuschläge stehen im Gesetzestext, nicht in den Anlagen.
+Wie die Beträge der Anlagen sind sie Grundbeträge nach dem Stand 1976, die nach § 5 Abs 1 erhöht werden.
 
 ## Geltungsbeginn
 
 Die Zuschläge des § 3 Abs 7 gelten in der Fassung BGBl. I Nr. 227/2022 seit 1. November 2022 (§ 6 Abs 19 Satz 1);
-`zuschlagCent` gibt für einen Stichtag davor `none` aus. Die Rundung des § 5 Abs 2 ist nur für die Fassung seit 1. 11. 2022 gelesen,
+`zuschlagGrundbetragCent` gibt für einen Stichtag davor `none` aus. Die Rundung des § 5 Abs 2 ist nur für die Fassung seit 1. 11. 2022 gelesen,
 ältere Fassungen (ab 2016) sind nicht verglichen.
 
 Modelliert sind hier:
 * § 3 Abs 1 Satz 2 und Abs 5: die Prüfungstaxe wird bei mehreren Prüfern nach deren Anzahl geteilt. Das Modell gibt nur dann einen
   Betrag aus, wenn die Teilung in ganzen Cent aufgeht; das Gesetz ordnet keine Rundung an (`teilen`).
 * § 3 Abs 7: Zuschlag bei Prüfungen nach § 11 Abs 4 und 5 des Schulpflichtgesetzes 1985 (1,30 Euro für die Prüferin oder den Prüfer,
-  je 0,20 Euro für Vorsitz und Schriftführung). Der Absatz nennt nur diese Prüfungen, für andere sagt er nichts (`zuschlagCent`).
+  je 0,20 Euro für Vorsitz und Schriftführung, Grundbeträge nach dem Stand 1976). Der Absatz nennt nur diese Prüfungen,
+  für andere sagt er nichts (`zuschlagGrundbetragCent`).
 * § 5 Abs 2 Satz 1: Beträge auf volle 10 Cent, Rest unter 5 Cent weg, 5 Cent und mehr aufwärts (`runde10`, kaufmännische Rundung).
 
-**Offen:** Ob die Zuschläge des § 3 Abs 7 seit 1. November 2022 nach § 5 Abs 1 angepasst werden, sagt der Text nicht eindeutig. § 6 Abs 19 Satz 2
-verweist für Beträge der Novelle, die dem Stand 1976 entsprechen, auf § 5 Abs 1 der Stammfassung; ob dies die Zuschläge erfasst, ist eine offene Lesart.
-`zuschlagCent` gibt daher den Betrag nach dem Stand 1. November 2022 aus, nicht den Betrag nach einer Valorisierung.
+**Valorisierung der Zuschläge:** § 6 Abs 19 Satz 2: „Auf die in der Novelle angeführten Beträge, welche dem Stand des
+Jahres 1976 entsprechen, ist § 5 Abs. 1 des Bundesgesetzes BGBl. Nr. 314/1976 anzuwenden.“ BGBl. Nr. 314/1976 ist das
+Prüfungstaxengesetz selbst. 1,30 und 0,20 Euro sind daher nicht die gebührenden Beträge, sondern werden wie die Anlagen
+erhöht. Den erhöhten Betrag rechnet das Modell nicht.
 
 **Nicht modelliert:** Die Beträge der Anlagen I, Ia, II und III (Tabellen, mit denen gerechnet wird); § 1 und § 2 (wer die Entschädigung erhält);
 § 3 Abs 1 Satz 1 (Taxe je Kandidat) und Satz 3 (schriftliche, grafische und praktische Prüfungen nach dem zeitlichen Anteil); § 3 Abs 2 bis 4 und 6 (Teilprüfungen, Betreuung von Arbeiten, Abbruch der Betreuung,
@@ -48,11 +51,11 @@ Abs 5 für die Korrektur abschließender Arbeiten. Die Zeitteilung des § 3 Abs 
 def teilen (taxe n : Nat) : Option Nat :=
   if 0 < n ∧ taxe % n = 0 then some (taxe / n) else none
 
-/-- Zuschlag nach § 3 Abs 7 in Cent, Stand 1. November 2022: 130 Cent für die Prüferin oder den Prüfer, 20 Cent für Vorsitz und Schriftführung.
-Ob spätere Valorisierungen gelten, ist offen (siehe Kopf).
+/-- Grundbetrag des Zuschlags nach § 3 Abs 7 in Cent, Stand 1976: 130 Cent für die Prüferin oder den Prüfer, 20 Cent für
+Vorsitz und Schriftführung. Der gebührende Betrag ist nach § 5 Abs 1 erhöht (§ 6 Abs 19 Satz 2) und wird nicht gerechnet.
 `stichtag` ist der Tag der Prüfung (Geltung seit 1. 11. 2022). `schulpflichtPruefung` ist das Tatbestandsmerkmal ‚Prüfungen gemäß § 11 Abs 4 und 5 SchPflG‘ (Tatsache, ohne Voreinstellung).
 `none`: der Absatz regelt diese Prüfung nicht. -/
-def zuschlagCent (stichtag : AustrianLawLean.Grundlagen.Datum) (schulpflichtPruefung : Bool) (r : Rolle) : Option Nat :=
+def zuschlagGrundbetragCent (stichtag : AustrianLawLean.Grundlagen.Datum) (schulpflichtPruefung : Bool) (r : Rolle) : Option Nat :=
   if AustrianLawLean.Grundlagen.Datum.lt stichtag ⟨2022, 11, 1⟩ then none
   else if schulpflichtPruefung then
     some (match r with
@@ -97,10 +100,14 @@ theorem prtaxg_teilen_exakt (taxe n q : Nat) (h : teilen taxe n = some q) : q * 
     exact Nat.div_mul_cancel (Nat.dvd_of_mod_eq_zero hc.2)
   · cases h
 
-/-- Beispiel für § 3 Abs 7: bei einer Prüfung nach § 11 Abs 4 SchPflG erhält die Prüferin oder der Prüfer 1,30 Euro mehr,
-Vorsitz und Schriftführung je 0,20 Euro. Eine andere Prüfung hat keinen Zuschlag nach diesem Absatz. -/
-example : zuschlagCent ⟨2026, 3, 1⟩ true .pruefer = some 130 ∧ zuschlagCent ⟨2026, 3, 1⟩ true .vorsitz = some 20 ∧
-    zuschlagCent ⟨2026, 3, 1⟩ true .schriftfuehrung = some 20 ∧ zuschlagCent ⟨2026, 3, 1⟩ false .pruefer = none ∧ zuschlagCent ⟨2021, 12, 31⟩ true .pruefer = none := by
+/-- Beispiel für § 3 Abs 7: Grundbetrag (Stand 1976) 1,30 Euro für die Prüferin oder den Prüfer, je 0,20 Euro für
+Vorsitz und Schriftführung. Eine andere Prüfung hat keinen Zuschlag nach diesem Absatz; vor dem 1. 11. 2022 keiner. -/
+example : zuschlagGrundbetragCent ⟨2026, 3, 1⟩ true .pruefer = some 130 ∧
+    zuschlagGrundbetragCent ⟨2026, 3, 1⟩ true .vorsitz = some 20 ∧
+    zuschlagGrundbetragCent ⟨2026, 3, 1⟩ true .schriftfuehrung = some 20 ∧
+    zuschlagGrundbetragCent ⟨2026, 3, 1⟩ false .pruefer = none ∧
+    zuschlagGrundbetragCent ⟨2022, 10, 31⟩ true .pruefer = none ∧
+    zuschlagGrundbetragCent ⟨2022, 11, 1⟩ true .pruefer = some 130 := by
   decide
 
 end AustrianLawLean.PrTaxG.Entschaedigung

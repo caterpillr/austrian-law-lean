@@ -19,7 +19,7 @@ open AustrianLawLean.Alltagsfristen.Uebersicht (Dauer Beginn Frei)
 
 /-- Die Zeilen dieses Gesetzes. -/
 inductive Zeile where
-  /-- Meldung einer neuen Feuerungsanlage. -/
+  /-- Meldung einer neuen Feuerungsanlage oder eines Blockheizkraftwerks (nicht Wärmepumpe, Elektroheizung oder Fernwärme). -/
   | heizungMelden
   /-- Sanierung bei Emissionsmangel. -/
   | heizungSanieren

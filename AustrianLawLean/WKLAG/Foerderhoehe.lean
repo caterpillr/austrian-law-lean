@@ -13,6 +13,9 @@ Zitate:
 * **§ 5 Abs 5:** „Die Förderungen nach diesem Bundesgesetz sind jährlich mit einer anteiligen Summe von maximal 24 Millionen
   Euro pro Bundesland, in dem diese Förderung zum Tragen kommt, begrenzt.“
 * **§ 6 Abs 2 Z 1 (Auszug):** „... höchstens jedoch 200 000 Euro pro Megawatt des für Kunden hergestellten Anschlusswerts ...“
+* **§ 6 Abs 2 Z 1 Satz 2 (Auszug):** „... in Sanierungsgebieten gemäß § 2 Abs. 8 Immissionsschutzgesetz-Luft beträgt die Förderung
+  jedenfalls 35 vH ...“; Satz 3: „Bestehende oder künftige Alternativen haben bei Fernwärmeausbauprojekten oder
+  Fernkälteausbauprojekten in Sanierungsgebieten außer Betracht zu bleiben“.
 * **§ 6 Abs 2 Z 5:** „die in Z 1 bis Z 3 vorgesehene jeweils leistungsbezogene Höchstgrenze der Förderung gilt nicht für
   Fernkälteprojekte.“
 
@@ -33,26 +36,30 @@ Entscheidungstexten (Vwgh, Vfgh, Lvwg, Justiz): keine Treffer (Stand 30. 12. 202
 * **Die Höchstgrenzen sind nicht die Förderhöhe (`eingehalten`).** § 6 Abs 2 sagt „beträgt“: 50 vH der Mehrkosten, bzw.
   35 vH der gesamten Kosten, wenn keine Alternativen bestehen. § 5 Abs 2 und § 6 Abs 2 setzen daneben Obergrenzen. Das
   Modell prüft nur, ob ein beantragter Betrag keine dieser Obergrenzen überschreitet; die genaue Höhe ist nicht berechnet.
-* **Beide Prozentgrenzen gelten immer (`hoechstens35Gesamt`, `hoechstens50Mehrkosten`).** Auch wenn § 6 Abs 2 Z 1 mit
-  „35 vH der gesamten Investitionskosten“ rechnet, darf die Förderung 50 vH der Mehrkosten nicht überschreiten.
+* **Außerhalb von Sanierungsgebieten prüft das Modell beide Prozentgrenzen des § 5 Abs 2 (`eingehalten`).** Auch wenn § 6
+  Abs 2 Z 1 mit „35 vH der gesamten Investitionskosten“ rechnet, darf dort die Förderung 50 vH der Mehrkosten nicht
+  überschreiten.
 * **Fernkälte ist von der Leistungsgrenze befreit, nicht von den Prozentgrenzen (`fernkaelte`).** Das folgt aus § 6 Abs 2 Z 5.
   Der Schalter darf nur für Fernkälte gesetzt werden; Geothermie-Projekte (§ 6 Abs 2 Z 4) sind nicht als eigener Fall modelliert.
-* **Sanierungsgebiet: 50 vH der Gesamtkosten ist eine offene Lesart (`hoechstgrenzenW`).** § 6 Abs 2 Z 1 Satz 2 nennt in
-  Sanierungsgebieten „jedenfalls 35 vH“ und, bei einem Beitrag zur Verringerung der Luftschadstoffe, 50 vH der gesamten Kosten;
-  § 5 Abs 2 nennt 35 vH der Gesamtkosten als Obergrenze. Ob der Beitrag geleistet wird, ist eine Wertung. Ist die Prozentgrenze
-  der Gesamtkosten verletzt, die übrigen Grenzen aber eingehalten, antwortet das Modell `offen`, nicht `nein`.
+* **Im Sanierungsgebiet schließt die Mehrkostengrenze nicht aus (`hoechstgrenzenW`, `wklag_sanierung_bis35_nie_nein`).** § 6
+  Abs 2 Z 1 Satz 2 spricht dort „jedenfalls 35 vH“ der gesamten Kosten zu, und Alternativen bleiben außer Betracht; § 5 Abs 2
+  nennt daneben 50 vH der Mehrkosten. Bis 35 vH der Gesamtkosten antwortet das Modell `ja`, wenn auch die Mehrkostengrenze
+  hält, sonst `offen`. Über 35 bis 50 vH ist es `offen` (50 vH bei einem Beitrag zur Luftreinhaltung, eine Wertung; § 5 Abs 2
+  nennt 35 vH), über 50 vH `nein`. Die Leistungsgrenze gilt auch dort (nicht für Fernkälte).
 * **Die Grenze „je Bundesland“ ist eine Summe über alle Anträge (`landGrenzeOk`).** § 5 Abs 5 nennt eine jährliche Summe, nicht
   einen Betrag je Projekt. Die Eingabe ist die Summe aller Förderungen in diesem Land und Jahr.
 * **Monoton (`hoechstgrenzen_monoton`):** Ein kleinerer Betrag hält die Grenzen ebenso ein wie ein größerer, der sie einhält.
 
 **Annahmen:** (1) Beträge in Cent, Anschlusswert in Kilowatt (ganze Zahl); 200 000 Euro je Megawatt sind 20 000 Cent je
 Kilowatt. (2) Die Mehrkosten nach § 6 Abs 4 und 5 (Alternativkosten, Einsparungen über fünf Jahre) sind Eingabe; das Modell
-rechnet sie nicht aus. (3) Das Projekt ist Fernkälte oder nicht; Sanierungsgebiete sind nicht als eigener Fall modelliert.
+rechnet sie nicht aus. (3) Das Projekt ist Fernkälte oder nicht. Ob es im Sanierungsgebiet
+liegt, ist Eingabe; der Schalter gilt nur für Ausbauprojekte nach § 6 Abs 2 Z 1 (Fernwärme, Fernkälte), nicht für
+Infrastruktur, Abwärme oder Geothermie.
 
 ## Nicht modelliert
 
-* § 6 Abs 2 Z 1 Satz 2 und Z 5 Satz 2 (Sanierungsgebiete nach § 2 Abs 8 IG-L): nur als Schalter `sanierung` (Eingabe) und mit
-  der Lesart oben; die Einstufung „besonders belastet“ und der Beitrag zur Luftreinhaltung sind Wertungen außerhalb des Moduls.
+* § 6 Abs 2 Z 1 Satz 2 und Z 5 Satz 2 (Sanierungsgebiete nach § 2 Abs 8 IG-L): nur als Schalter `sanierung` (Eingabe) und wie
+  oben; die Einstufung „besonders belastet“ und der Beitrag zur Luftreinhaltung sind Wertungen außerhalb des Moduls.
 * § 6 Abs 3 (kumulierte Förderung je Teil eines Projekts aus Fernwärmeausbau, Infrastruktur und Leitung): `eingehalten` prüft
   einen Betrag mit einer Leistung; die Summe über mehrere Teile wird nicht geprüft.
 * § 5 Abs 4 Satz 1 (Kürzung, wenn andere Förderungen die Grenzen überschreiten): Die Kürzung ist eine Rechenregel mit den
@@ -92,16 +99,28 @@ def eingehalten (foerderungCent gesamtCent mehrkostenCent kW : Nat) (fernkaelte 
   hoechstens35Gesamt foerderungCent gesamtCent && hoechstens50Mehrkosten foerderungCent mehrkostenCent &&
     (fernkaelte || leistungsGrenze foerderungCent kW)
 
-/-- Die Höchstgrenzen mit dem Sanierungsschalter. Ohne Sanierungsgebiet gilt `eingehalten` (`ja`/`nein`). In einem
-    Sanierungsgebiet ist `ja`, wenn alle Grenzen einschließlich 35 vH der Gesamtkosten halten; `offen`, wenn nur die
-    35-vH-Gesamtgrenze verletzt ist (Lesart 50 vH der Gesamtkosten, § 6 Abs 2 Z 1 Satz 2); sonst `nein`. -/
+/-- Die Höchstgrenzen mit dem Sanierungsschalter. `sanierung` nur für Fernwärme- oder Fernkälteausbauprojekte nach § 6 Abs 2
+    Z 1 in einem Sanierungsgebiet, nicht für Infrastruktur, Abwärme oder Geothermie. Ohne Schalter gilt `eingehalten`
+    (`ja`/`nein`). Mit Schalter: `nein` bei verletzter Leistungsgrenze (außer Fernkälte) oder über 50 vH der Gesamtkosten;
+    `ja` bis 35 vH der Gesamtkosten, wenn auch 50 vH der Mehrkosten halten; sonst `offen`. -/
 def hoechstgrenzenW (sanierung : Bool) (foerderungCent gesamtCent mehrkostenCent kW : Nat) (fernkaelte : Bool) :
     Wertung :=
-  if eingehalten foerderungCent gesamtCent mehrkostenCent kW fernkaelte then .ja
-  else if !sanierung then .nein
-  else if hoechstens50Mehrkosten foerderungCent mehrkostenCent && (fernkaelte || leistungsGrenze foerderungCent kW)
-    then .offen
+  if !sanierung then
+    if eingehalten foerderungCent gesamtCent mehrkostenCent kW fernkaelte then .ja else .nein
+  else if !(fernkaelte || leistungsGrenze foerderungCent kW) then .nein
+  else if hoechstens35Gesamt foerderungCent gesamtCent && hoechstens50Mehrkosten foerderungCent mehrkostenCent then .ja
+  else if 100 * foerderungCent ≤ 50 * gesamtCent then .offen
   else .nein
+
+/-- § 6 Abs 2 Z 1 Satz 2: Im Sanierungsgebiet ist ein Betrag bis 35 vH der Gesamtkosten, der die Leistungsgrenze hält (oder
+    Fernkälte), nie ausgeschlossen, auch wenn er 50 vH der Mehrkosten überschreitet. -/
+theorem wklag_sanierung_bis35_nie_nein (f g m kW : Nat) (fk : Bool) (h35 : hoechstens35Gesamt f g = true)
+    (hl : (fk || leistungsGrenze f kW) = true) : hoechstgrenzenW true f g m kW fk ≠ .nein := by
+  have h50 : 100 * f ≤ 50 * g := by
+    simp only [hoechstens35Gesamt, decide_eq_true_eq] at h35
+    omega
+  unfold hoechstgrenzenW
+  cases h : hoechstens50Mehrkosten f m <;> simp [h35, hl, h50]
 
 /-- Die Höchstgrenzen nach der Fassung seit 12. 8. 2014 (`hoechstgrenzenW`). Vor diesem Beurteilungsdatum `none`. -/
 def hoechstgrenzenAm (stichtag : Datum) (sanierung : Bool) (foerderungCent gesamtCent mehrkostenCent kW : Nat)
@@ -153,8 +172,14 @@ example : hoechstgrenzenAm ⟨2014, 8, 11⟩ false 350000 1000000 1000000 1000 f
 example : hoechstgrenzenAm ⟨2014, 8, 12⟩ false 350000 1000000 1000000 1000 false = some .ja := by decide
 example : hoechstgrenzenAm ⟨2014, 8, 12⟩ false 350001 1000000 1000000 1000 false = some .nein := by decide
 
--- Sanierungsgebiet: 40 vH der Gesamtkosten (über 35 vH) sind offen, wenn die Mehrkosten- und Leistungsgrenze halten;
--- 60 vH der Mehrkosten verletzen beide Grenzen fest.
+-- Sanierungsgebiet: 35 vH der Gesamtkosten, aber 87,5 vH der Mehrkosten: offen, nie nein. 40 vH: offen; genau 50 vH: offen;
+-- ein Cent über 50 vH: nein. Verletzte Leistungsgrenze: nein, außer bei Fernkälte.
+example : hoechstgrenzenW true 3500000 10000000 4000000 1000 false = .offen := by decide
+example : hoechstgrenzenW true 5000000 10000000 4000000 1000 false = .offen := by decide
+example : hoechstgrenzenW true 5000001 10000000 40000000 1000 false = .nein := by decide
+example : hoechstgrenzenW true 350000 1000000 1000000 1000 false = .ja := by decide
+example : hoechstgrenzenW true 20000001 100000000 100000000 1000 false = .nein := by decide
+example : hoechstgrenzenW true 20000001 100000000 100000000 1000 true = .ja := by decide
 example : hoechstgrenzenW true 400000 1000000 1000000 1000 false = .offen := by decide
 example : hoechstgrenzenW false 400000 1000000 1000000 1000 false = .nein := by decide
 example : hoechstgrenzenW true 600000 1000000 1000000 1000 false = .nein := by decide

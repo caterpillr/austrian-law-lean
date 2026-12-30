@@ -195,6 +195,38 @@
       "dateien": [
         "AustrianLawLean/AZHG/Auslandszulage.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AZHG §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AZHG/Auslandszulage.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AZHG §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AZHG/Auslandszulage.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AZHG §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AZHG/Auslandszulage.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AZHG §13",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AZHG/Auslandszulage.lean"
+      ]
     }
   ]
 }

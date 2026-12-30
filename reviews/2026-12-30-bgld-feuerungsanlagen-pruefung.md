@@ -1,5 +1,7 @@
 # Review: Bgld. HKG, Überprüfung, Mängelfristen und Strafen (`BgldHKV/Feuerungsanlagen`, `Maengel`, `Strafen`, `Fragen/BgldHeizung`)
 
+> Nachtrag: Teile dieses Berichts sind durch die zweite Prüfung teilweise überholt; maßgeblich ist `reviews/2026-12-30-bgld-feuerungsanlagen-pruefung-pr.md`.
+
 **K1: 4 · K2: 2 · K3: 3 · K4: 3**
 
 Zuerst wurden Antworten und Grenztage nur aus dem Gesetzestext bestimmt, dann mit dem Code verglichen. Die Grenztage (4 Wochen, 56 Tage, 84 Tage

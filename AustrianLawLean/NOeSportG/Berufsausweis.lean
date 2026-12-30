@@ -40,7 +40,8 @@ sind nicht gelesen.
 1. **Fristbeginn (§ 30f Abs 6, § 30e Abs 2, § 30h Abs 1)** ist das Einlangen des Antrags. Ein Ende am freien Tag rückt
    möglicherweise (`behoerdenfrist`, samt Frühjahr 2020); im Zweifel `offen`.
 2. **Verlängerung (§ 30f Abs 6).** Die erste Verlängerung wirkt nur, wenn sie höchstens zwei Wochen beträgt und mitgeteilt ist;
-   die zweite setzt die erste, höchstens zwei Wochen und zwingende Gründe voraus. Ob eine zu lange oder nicht mitgeteilte
+   die zweite setzt die erste, höchstens zwei Wochen und zwingende Gründe voraus (ohne zwingende Gründe wirkt sie nicht, gleich wie
+   lang sie ist). Ob eine zu lange oder nicht mitgeteilte
    Verlängerung trotzdem wirkt, sagt der Text nicht: `offen`. Annahme: Eine Verlängerung wird vor Ablauf der laufenden Frist
    verfügt und mitgeteilt.
 3. **Fiktion (§ 30f Abs 7).** Hat die Behörde innerhalb der Frist ausgestellt oder eine bedingte Anerkennung nach Abs 4 Satz 2
@@ -79,7 +80,8 @@ Durchführungsrechtsakte erlassen. Vor dem 8. Juni 2016 `offen`. -/
 def ausstellungNichtAusgeschlossen (stichtag : Datum) (unionsbuerger durchfuehrungsrechtsakt : Bool) : Wertung :=
   if Datum.lt stichtag ab2016 then offen else ofBool (unionsbuerger && durchfuehrungsrechtsakt)
 
-/-- § 30e Abs 2: Läuft am Tag `tag` noch die Wochenfrist zur Bestätigung des Einlangens? -/
+/-- § 30e Abs 2: Läuft am Tag `tag` noch die Wochenfrist zur Bestätigung des Einlangens? Abs 2 betrifft nur Anträge nach § 30g
+Abs 2 und § 30h Abs 1, nicht den Antrag auf den Ausweis für die Niederlassung (§ 30f). -/
 def bestaetigungsfristOffen (einlangen tag : Datum) : Wertung :=
   if Datum.lt einlangen ab2016 then offen
   else behoerdenfrist einlangen (Datum.plusTage einlangen 7) tag
@@ -94,21 +96,29 @@ inductive Weg where
   | ausstellen
   /-- § 30f Abs 4 Satz 2: Anerkennung unter der Bedingung eines Anpassungslehrganges oder einer Eignungsprüfung. -/
   | bedingtAnerkennen
+  /-- § 30f Abs 5 letzter Satz: Die Voraussetzung des Abs 1 fehlt, der Antrag ist abzuweisen. -/
+  | abweisen
   | offen
   deriving DecidableEq, Repr
 
-/-- § 30f Abs 1, 3 und 4: `ausbildungAnerkannt`: Abs 1 („darf nur“) verlangt eine anerkannte Ausbildung im Sinne des § 30a; `rahmen`: ein gemeinsamer Ausbildungsrahmen oder eine gemeinsame Prüfung besteht und die Ausbildung
-entspricht ihm; `anerkennung`: die Voraussetzungen nach § 30a sind erfüllt. -/
+/-- § 30f Abs 1, 3, 4 und 5: `ausbildungAnerkannt`: die Voraussetzung des Abs 1 („darf nur“), eine anerkannte Ausbildung im Sinne
+des § 30a (Lesart: eine Ausbildung nach § 30a Abs 1, auch wenn noch wesentliche Unterschiede auszugleichen sind); `rahmen`: ein
+gemeinsamer Ausbildungsrahmen oder eine gemeinsame Prüfung besteht und die Ausbildung entspricht ihm; `anerkennung`: die
+Voraussetzungen nach § 30a sind erfüllt. Fehlt die Voraussetzung des Abs 1 fest, ist abzuweisen (Abs 5 letzter Satz); ist sie
+offen, ist alles offen. -/
 def weg (ausbildungAnerkannt rahmen anerkennung : Wertung) : Weg :=
-  match rahmen with
-  | ja => if ausbildungAnerkannt = Wertung.ja then .ausstellen else .offen
-  | nein => match anerkennung with
+  match ausbildungAnerkannt with
+  | nein => .abweisen
+  | Wertung.offen => .offen
+  | ja => match rahmen with
     | ja => .ausstellen
-    | nein => .bedingtAnerkennen
-    | Wertung.offen => .offen
-  | Wertung.offen => match anerkennung with
-    | ja => .ausstellen
-    | _ => .offen
+    | nein => match anerkennung with
+      | ja => .ausstellen
+      | nein => .bedingtAnerkennen
+      | Wertung.offen => .offen
+    | Wertung.offen => match anerkennung with
+      | ja => .ausstellen
+      | _ => .offen
 
 /-- § 30f Abs 5: Ist der Antrag abzuweisen? Entweder fehlen die Voraussetzungen nach Abs 1 oder 2, oder es bestehen Zweifel, das
 Ersuchen an den Herkunftsstaat wird nicht beantwortet und sie können auch sonst nicht festgestellt werden. -/
@@ -145,6 +155,7 @@ def ersteWirkt (v : Verlaengerung) : Wertung :=
 def zweiteWirkt (v : Verlaengerung) : Wertung :=
   if v.zweite = 0 then nein
   else if v.erste = 0 then nein
+  else if v.zwingend = Wertung.nein then nein
   else if 14 < v.zweite then offen
   else und (und (ersteWirkt v) v.zwingend) (match v.mitgeteilt with | ja => ja | _ => Wertung.offen)
 
@@ -265,6 +276,10 @@ theorem unvollstaendig_keine_sichere_fiktion (fall : Fall) (einlangen tag : Datu
 /-- **Satz (ein Bescheid beendet die Säumnis):** Ist entschieden, gibt es keine Beschwerde wegen Nichtausstellung. -/
 theorem entschieden_keine_saeumnisbeschwerde (a b : Datum) (m : Option Datum) : saeumnisbeschwerde a b m true = nein := rfl
 
+/-- **Satz (ohne anerkannte Ausbildung kein Ausweis):** Fehlt die Voraussetzung des Abs 1, ist abzuweisen, wie auch immer
+Ausbildungsrahmen und Anerkennung beurteilt werden. -/
+theorem ohne_ausbildung_abweisen (r a : Wertung) : weg nein r a = .abweisen := rfl
+
 /-! ## Beispiele -/
 
 example : ausstellungNichtAusgeschlossen ⟨2026, 7, 1⟩ true true = ja := by decide
@@ -282,7 +297,10 @@ example : echtheitsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 4, 3⟩ = nein := by dec
 example : weg ja nein ja = .ausstellen := rfl
 example : weg ja nein nein = .bedingtAnerkennen := rfl
 example : weg ja offen nein = .offen := rfl
-example : weg nein ja ja = .offen := rfl
+example : weg nein ja ja = .abweisen := rfl
+example : weg nein nein ja = .abweisen := rfl
+example : weg nein offen ja = .abweisen := rfl
+example : weg offen nein ja = .offen := rfl
 
 example : abzuweisen ja true true nein = ja := by decide
 example : abzuweisen ja true false nein = nein := by decide
@@ -300,6 +318,8 @@ example : ausstellungsfristOffen .abs3 ⟨2026, 6, 1⟩ ⟨2026, 7, 10⟩ ⟨14,
 /-- Zweite Verlängerung nur mit zwingenden Gründen: bis Mittwoch, 29. Juli. -/
 example : ausstellungsfristOffen .abs3 ⟨2026, 6, 1⟩ ⟨2026, 7, 29⟩ ⟨14, 14, ja, ja⟩ = ja := by decide
 example : ausstellungsfristOffen .abs3 ⟨2026, 6, 1⟩ ⟨2026, 7, 29⟩ ⟨14, 14, ja, nein⟩ = nein := by decide
+/-- Ohne zwingende Gründe wirkt auch eine zu lange zweite Verlängerung nicht: am 20. Juli ist die Frist vorbei. -/
+example : ausstellungsfristOffen .abs3 ⟨2026, 6, 1⟩ ⟨2026, 7, 20⟩ ⟨14, 28, ja, nein⟩ = nein := by decide
 /-- Ohne erste Verlängerung gibt es keine zweite. -/
 example : ausstellungsfristOffen .abs3 ⟨2026, 6, 1⟩ ⟨2026, 7, 10⟩ ⟨0, 14, ja, ja⟩ = nein := by decide
 /-- Zu lange erste Verlängerung: über den 15. Juli hinaus offen. -/

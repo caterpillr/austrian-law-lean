@@ -45,7 +45,10 @@ Bestimmungen; VwGH 99/10/0155 betrifft § 28 Abs 2 in der Fassung LGBl. 5710-1.
 3. **Ausgleich (§ 30a Abs 8)**: Gleicht Berufspraxis oder lebenslanges Lernen den Unterschied ganz aus, darf keine Maßnahme
    vorgeschrieben werden (Lesart: „ausgleichen können“ und Verhältnismäßigkeit); gleicht es ihn teilweise aus, bleibt die Maßnahme
    für den Rest möglich.
-4. **Fristbeginn (§ 30a Abs 4, 5)**: der Eingang des Antrags; das Gesetz nennt keinen Beginn. Ein Ende am freien Tag rückt
+4. **Registerabfrage (§ 31a).** Die Vorlage von Urkunden entfällt, wenn die Tatsachen durch Einsicht in das Strafregister oder
+   andere Behördenregister festgestellt werden können. Die Eingaben `nachweise` und `unterlagenAbs2` heißen deshalb: liegen vor
+   oder ihre Vorlage entfällt nach § 31a.
+5. **Fristbeginn (§ 30a Abs 4, 5)**: der Eingang des Antrags; das Gesetz nennt keinen Beginn. Ein Ende am freien Tag rückt
    möglicherweise (`Grundlagen.GrundverkehrFrist.behoerdenfrist`, samt Frühjahr 2020).
 
 ## Spannungen
@@ -57,7 +60,10 @@ Bestimmungen; VwGH 99/10/0155 betrifft § 28 Abs 2 in der Fassung LGBl. 5710-1.
 
 **Materialien:** Art 5 Abs 1 lit b der Richtlinie 2005/36/EG in der Fassung der Richtlinie 2013/55/EU (CELEX 32013L0055, Art 1 Z 6): ‚mindestens ein Jahr während der vorhergehenden zehn Jahre‘, ‚sofern der Beruf im Niederlassungsmitgliedstaat nicht reglementiert ist‘; die Bedingung ‚gilt nicht, wenn der Beruf oder die Ausbildung zu diesem Beruf reglementiert ist‘. Keine Entscheidung dazu gefunden (Abfragen zum NÖ Sportgesetz bei VwGH, LVwG, VfGH und OGH).
 
-**Modell:** folgt dem Wortlaut des Landesgesetzes. `bergfuehrerAuswaerts` gibt bei 18 Monaten ohne Reglementierung `nein`.
+**Modell:** folgt dem Wortlaut des Landesgesetzes. `bergfuehrerAuswaerts` gibt bei 18 Monaten ohne Reglementierung `nein`. Ein
+zweiter Unterschied: Ist nur der Beruf oder nur die Ausbildung reglementiert, verlangt das Landesgesetz (‚Beruf oder Ausbildung …
+nicht reglementiert‘) die Erfahrung, nach dem wiedergegebenen Richtlinientext entfällt sie; das Modell gibt dort bei 0 Monaten
+`nein`.
 
 ## Nicht modelliert
 
@@ -153,8 +159,8 @@ inductive Anerkennung where
   deriving DecidableEq, Repr
 
 /-- § 30a Abs 1, 6, 8 und 10: Bescheid über die Gestattung. `andereLandAnerkannt` (Abs 10), `nachweise`: Ausbildungsnachweise nach
-Art. 13 der Richtlinie, `unterlagenAbs2`: die weiteren Unterlagen nach Abs 2 liegen vor (fehlen sie, nennt das Gesetz keine
-Rechtsfolge: `offen`), `massnahme`: das Ergebnis von `massnahmeZulaessig`. Vor dem 8. Juni 2016 `offen`. -/
+Art. 13 der Richtlinie, `unterlagenAbs2`: die weiteren Unterlagen nach Abs 2 liegen vor oder ihre Vorlage entfällt nach § 31a
+(fehlen sie, nennt das Gesetz keine Rechtsfolge: `offen`), `massnahme`: das Ergebnis von `massnahmeZulaessig`. Vor dem 8. Juni 2016 `offen`. -/
 def anerkennung (stichtag : Datum) (person : Angehoerigkeit) (andereLandAnerkannt nachweise unterlagenAbs2 massnahme : Wertung) :
     Anerkennung :=
   if Datum.lt stichtag ab2016 then .offen

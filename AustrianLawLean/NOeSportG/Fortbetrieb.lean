@@ -38,7 +38,8 @@ Rechtsprechung: Die gespeicherten Abfragen zu „SportG NÖ 1997“ (LVwG neun T
 
 ## Geltungsbeginn
 
-§§ 17 bis 21 stehen in der Fassung ab 1. Jänner 2015. Für Ereignisse davor gibt das Modell `offen` bzw. `none`. Gelesen ist § 36
+§§ 17 bis 21 stehen in der Fassung ab 1. Jänner 2015. Die Funktionen mit Datum geben für Ereignisse davor `offen` bzw. `none`;
+`fortbetriebsberechtigt`, `stellvertreterNoetig`, `gfEnden` und `entziehungsgrund` haben keine solche Schranke. Gelesen ist § 36
 (Inkrafttreten des Gesetzes 1997). Übergangsbestimmungen zu den Novellen 2016, 2018 und 2020 sind nicht gelesen; sie ändern diese
 Paragraphen nach den Fassungsnachweisen nicht. Die Verweise des § 19 und des § 20 auf § 15 Abs 2 zielen auf die Gliederung ab
 18. November 2020; die persönlichen Voraussetzungen rechnet das Modell erst ab diesem Tag.
@@ -68,6 +69,9 @@ Paragraphen nach den Fassungsnachweisen nicht. Die Verweise des § 19 und des §
 
 ## Nicht modelliert
 
+* § 14 Abs 3 und 4 (Informationspflichten, Abs 4 für Schischulen aus anderen Gebieten vor Aufnahme des Unterrichts).
+* § 31a: Entfällt die Vorlage einer Urkunde (Registerabfrage), ist die Frage des Alters der Unterlage nach § 17 Abs 1 gegenstandslos;
+  das prüft `unterlageJungGenug` nicht.
 * § 15a (Gesellschaften), § 16 Abs 1 (Bestimmung des Schischulgebiets), § 22 Abs 6 (Höhe des Pflichtbeitrags), § 17 Abs 1 Satz 3 (Beilagen der Gesellschaften), Abs 3 und 4 (Form, Verlautbarung).
 * § 18 Abs 2 bis 4 (Befähigung der Schilehrer, Leitungs- und Auskunftspflicht).
 * § 20 Abs 1 Satz 2 (gemeinschaftliche Ausübung, abweichende Verfügung des Inhabers), Abs 3 (Verweis auf §§ 41 bis 43 GewO 1994).

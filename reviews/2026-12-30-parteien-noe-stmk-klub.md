@@ -1,5 +1,7 @@
 # Semantische Prüfung: NÖ Parteienfinanzierungsgesetz 2012 (§§ 2 bis 4) und Stmk. Landtagsklubfinanzierungs-Verfassungsgesetz (§§ 2 bis 4)
 
+> Nachtrag: Teile dieses Berichts sind durch die zweite Prüfung teilweise überholt; maßgeblich ist `reviews/2026-12-30-parteien-noe-stmk-klub-pr.md`.
+
 Geprüft: `AustrianLawLean/NOePartFinG/Foerderung.lean`, `AustrianLawLean/StmkLKlubFinVG/Zuwendung.lean`, `AustrianLawLean/Fragen/ParteienKlubs.lean` gegen die gespeicherten RIS-Texte. Kein Build, keine Webabfrage; Rechtsprechungsangaben („keine Entscheidung“) sind nicht nachgeprüft.
 
 ## Ergebnis

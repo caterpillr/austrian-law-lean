@@ -7,13 +7,13 @@ Fassung: § 2 (`LST40000276`), § 3 (`LST40035628`), § 4 (`LST40000278`); Geset
 
 ## Geltungsbeginn
 
-Das Gesetz gilt seit 1. Jänner 2013 (§ 8). Der Betragssatz des § 3 Abs 1 (1,90 Euro je Wahlberechtigtem)
-steht in der Fassung ab 1. Jänner 2026 (`LST40035628`). Die Vorfassung (2013 bis 2025) ist
-nicht gelesen. `jahresbetragCent` antwortet nur für das Jahr 2026 (`stichtag = 2026`), für andere Jahre mit `none`.
-§ 3 Abs 3 indexiert den Betrag in den folgenden Jahren nach dem VPI; der Betrag für 2027 und später ist daher
-nicht gerechnet, auch wenn der Satz 2026 gilt.
-§ 3 Abs 4 letzter Satz tritt nach § 8a mit 1. Jänner 2026 außer Kraft (LGBl. Nr. 3/2026). Ob der Satz, den das
-RIS unter § 3 Abs 4 zeigt, dieser aufgehobene Satz ist, ist offen; der Abs 4 ist nicht modelliert.
+Das Gesetz gilt seit 1. Jänner 2013 (§ 8). § 3 Abs 1 bis 3 standen schon in der Fassung von 2013
+(`LST40000277`, bis 31. Dezember 2025) wortgleich: 1,90 Euro je Wahlberechtigtem ist der Ausgangsbetrag, den
+§ 3 Abs 3 ‚in den folgenden Jahren‘ nach dem VPI 2010 verändert. `jahresbetragCent` antwortet deshalb nur für
+das Jahr 2013; für spätere Jahre, auch 2026, gibt es `none`, weil die Indexveränderung nicht gerechnet ist.
+§ 3 Abs 4 letzter Satz trat nach § 8a mit 1. Jänner 2026 außer Kraft (LGBl. Nr. 3/2026). Es ist der Satz zum
+Stichtag der Indexberechnung (der letzte Satz in `LST40000277`); er fehlt in der geltenden Fassung. Abs 4 ist
+nicht modelliert.
 
 ## Rechtsprechung
 
@@ -31,7 +31,8 @@ Keine Rechtssatzaussage ist in dieses Modul übernommen.
 * Die Halbjahreszahlung im Jänner ist die Hälfte des Vorjahresbetrags (§ 2 Abs 4 Satz 2). Ist der
   Vorjahresbetrag ungerade in Cent, bleibt ein halber Cent: `offen`. Ein fehlender Vorjahresbetrag ist nicht
   dasselbe wie 0: § 2 Abs 4 Satz 3 verlangt dann eine Berechnung nach dem Gesetz, die hier nicht gemacht ist.
-* Jeder gerundete Anteil ist ein ganzes Hundert-Euro-Vielfaches (`klubAnteil_teilbar`).
+* Jeder gerundete Anteil ist ein ganzes Hundert-Euro-Vielfaches (`klubAnteil_teilbar`) und liegt weniger als
+  50 Euro vom exakten Bruch entfernt (`klubAnteil_abstand`).
 
 ## Annahmen
 
@@ -39,7 +40,7 @@ Keine Rechtssatzaussage ist in dieses Modul übernommen.
   Änderungen der Mitgliederzahl während einer Periode erst in der Berechnung am Beginn des folgenden Jahres;
   die Funktion prüft diesen Zeitpunkt nicht, sie nimmt die Eingaben für das Jahr der Berechnung.
 * Die Rundung rechnet exakt mit dem Bruch; Nachkommastellen eines Cents spielen nur bei der Mitte eine Rolle.
-* Kein Index (§ 3 Abs 3, VPI 2010): der Betrag ist der Satz der Fassung 2026 ohne Wertsicherung.
+* Kein Index (§ 3 Abs 3, VPI 2010): gerechnet wird nur der Ausgangsbetrag von 2013.
 
 ## Nicht modelliert
 
@@ -48,10 +49,10 @@ Keine Rechtssatzaussage ist in dieses Modul übernommen.
 * § 2 Abs 2 (erster und letzter Monat der Klubfinanzierung): nicht gerechnet, rein kalendarisch.
 * § 2 Abs 4 Satz 3 (Juli-Zahlung mit der Wertsicherung für das ganze Jahr): hängt am VPI nach § 3 Abs 3,
   der nicht im Gesetz steht; nicht gerechnet.
-* § 3 Abs 3 (Wertsicherung nach dem VPI 2010): Indexierung ist nicht gerechnet; für Jahre nach 2026 gibt es
+* § 3 Abs 3 (Wertsicherung nach dem VPI 2010): Indexierung ist nicht gerechnet; für Jahre nach 2013 gibt es
   keine Antwort (`none`).
-* § 3 Abs 4 (Halbjahresbetrag im Jahr der Landtagswahl, aliquot vor und nach der Wahl): steht in der Fassung
-  mit einem Satz, der nach § 8a außer Kraft tritt; ohne Klärung nicht gerechnet (siehe ‚Geltungsbeginn‘).
+* § 3 Abs 4 (Halbjahresbetrag im Jahr der Landtagswahl, aliquot vor und nach der Wahl): Aufteilung nach Tagen
+  nicht gerechnet.
 * § 2 Abs 3 (Entscheidung durch Bescheid der Landesregierung), § 2 Abs 5 (Konto), § 4 Abs 1 (Prüfung
   durch zwei Wirtschaftsprüfer und Veröffentlichung): Verfahren und Pflichten ohne Betragsregel.
 * § 5 (Budgetierung), § 6 (Verweise), § 7 (Übergangsbestimmungen 2013), § 8 und § 8a: ohne eigene
@@ -64,11 +65,11 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.StmkLKlubFinVG
 
-/-- § 3 Abs 1 (`LST40035628`): „1,90 Euro“ je Wahlberechtigtem bei der letzten Landtagswahl, in Cent,
-Fassung ab 1. Jänner 2026. `stichtag` ist das Jahr, für das gerechnet wird; nur 2026 hat den Satz dieser
-Fassung, für andere Jahre ist die Antwort `none` (Vorfassung nicht gelesen, Indexierung nach § 3 Abs 3 nicht gerechnet). -/
+/-- § 3 Abs 1 (`LST40035628`): „1,90 Euro“ je Wahlberechtigtem bei der letzten Landtagswahl, in Cent. `stichtag`
+ist das Jahr, für das gerechnet wird; der Betrag gilt unverändert nur 2013 (Fassung `LST40000277`), danach
+verändert ihn § 3 Abs 3. Für andere Jahre ist die Antwort `none`. -/
 def jahresbetragCent (stichtag wahlberechtigte : Nat) : Option Nat :=
-  if stichtag = 2026 then some (190 * wahlberechtigte) else none
+  if stichtag = 2013 then some (190 * wahlberechtigte) else none
 
 /-- Ergebnis einer Geldrechnung nach dem Gesetz. -/
 inductive Betrag where
@@ -102,9 +103,9 @@ zur Auszahlung.“ Ist der Vorjahresbetrag nicht durch zwei teilbar, bleibt ein 
 def januarBetrag (vorjahresbetrag : Nat) : Betrag :=
   if vorjahresbetrag % 2 = 0 then .cent (vorjahresbetrag / 2) else .offen
 
-/-- § 4 Abs 2 (`LST40000278`): „längstens vier Jahren“. Die Grenze ist ausdrücklich; eine Rücklage über
+/-- § 4 Abs 2 (`LST40000278`): „längstens vier Jahren“, Zeitraum in Monaten. Die Grenze ist ausdrücklich; eine Rücklage über
 vier Jahre hinaus ist nach dem Wortlaut nicht zulässig (Lesart: Grenze, keine weitere Bedingung). -/
-def ruecklageInGrenze (zeitraum : Nat) : Bool := decide (zeitraum ≤ 4)
+def ruecklageInGrenze (monate : Nat) : Bool := decide (monate ≤ 48)
 
 /-- Jeder gerundete Betrag ist ein ganzes Hundert-Euro-Vielfaches (10 000 Cent). -/
 theorem aufHundertEuroBruch_teilbar (z m n : Nat) (h : aufHundertEuroBruch z m = .cent n) :
@@ -132,9 +133,45 @@ theorem klubAnteil_teilbar (j m s n : Nat) (h : klubAnteil j m s = .cent n) :
   · contradiction
   · exact aufHundertEuroBruch_teilbar _ _ _ h
 
-example : jahresbetragCent 2026 100000 = some 19000000 := by decide
-example : jahresbetragCent 2025 100000 = none := by decide
-example : jahresbetragCent 2027 100000 = none := by decide
+/-- Ein gerundeter Betrag liegt weniger als 50 Euro vom exakten Bruch `z / m` ab (beide Seiten mit `2 * m`
+multipliziert); genau in der Mitte gibt es keinen Betrag. -/
+theorem aufHundertEuroBruch_abstand (z m n : Nat) (h : aufHundertEuroBruch z m = .cent n) :
+    2 * (n * m) < 2 * z + 10000 * m ∧ 2 * z < 2 * (n * m) + 10000 * m := by
+  unfold aufHundertEuroBruch at h
+  split at h
+  · contradiction
+  · rename_i hm
+    have hD : 0 < 10000 * m := by omega
+    have h1 := Nat.div_add_mod z (10000 * m)
+    have h2 := Nat.mod_lt z hD
+    have h3 : z - z / (10000 * m) * (10000 * m) = z % (10000 * m) := by
+      rw [Nat.mul_comm (z / (10000 * m))]; omega
+    have h4 : z / (10000 * m) * 10000 * m = 10000 * m * (z / (10000 * m)) := by
+      rw [Nat.mul_assoc, Nat.mul_comm]
+    rw [h3] at h
+    split at h
+    · injection h with hn
+      subst hn
+      omega
+    · split at h
+      · injection h with hn
+        subst hn
+        rw [Nat.add_mul]
+        omega
+      · contradiction
+
+/-- Der gerundete Anteil eines Klubs liegt weniger als 50 Euro vom exakten Anteil ab. -/
+theorem klubAnteil_abstand (j k s n : Nat) (h : klubAnteil j k s = .cent n) :
+    2 * (n * s) < 2 * (j * k) + 10000 * s ∧ 2 * (j * k) < 2 * (n * s) + 10000 * s := by
+  unfold klubAnteil at h
+  split at h
+  · contradiction
+  · exact aufHundertEuroBruch_abstand _ _ _ h
+
+example : jahresbetragCent 2013 100000 = some 19000000 := by decide
+example : jahresbetragCent 2012 100000 = none := by decide
+example : jahresbetragCent 2014 100000 = none := by decide
+example : jahresbetragCent 2026 100000 = none := by decide
 example : klubAnteil 19000000 2 10 = .cent 3800000 := by decide
 example : klubAnteil 1000000 1 3 = .cent 330000 := by decide
 example : klubAnteil 97200010 1 48 = .cent 2030000 := by decide
@@ -143,7 +180,7 @@ example : klubAnteil 100 2 1 = .unmoeglich := by decide
 example : klubAnteil 100 1 0 = .unmoeglich := by decide
 example : januarBetrag 3800000 = .cent 1900000 := by decide
 example : januarBetrag 3 = .offen := by decide
-example : ruecklageInGrenze 4 = true := by decide
-example : ruecklageInGrenze 5 = false := by decide
+example : ruecklageInGrenze 48 = true := by decide
+example : ruecklageInGrenze 49 = false := by decide
 
 end AustrianLawLean.StmkLKlubFinVG

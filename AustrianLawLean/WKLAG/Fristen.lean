@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -31,11 +32,12 @@ Keine. Suche im RIS nach dem Gesetzestitel, ohne Treffer (siehe `Foerderhoehe.le
 
 * **Die Abschlussfrist hat zwei Lesarten (`abschlussInFrist`).** „spätestens 36 Monate danach“ kann nach der Förderzusage
   zählen (Lesart A: Zusage plus 36 Monate) oder nach dem Ende der Beginnfrist (Lesart B: Zusage plus 48 Monate). Der Wortlaut
-  entscheidet es nicht. Zwischen den beiden Enden ist das Ergebnis `offen`; erst nach Lesart B ist es `nein`.
-* **Vor Lesart A ist das Ergebnis sicher `ja`.** Wer vor dem früheren Ende fertig ist, ist unter beiden Lesarten rechtzeitig.
-* **Die Beginnfrist ist eine Zählung mit Spielraum (`beginnRechtzeitig`).** „spätestens 12 Monate nach Förderzusage“: Der Beginn
-  am Fristtag selbst zählt noch. Die Klemmregel (31. Jänner plus ein Monat ergibt den letzten Tag des Februars) ist die Zählweise
-  des Moduls. Fällt das Fristende auf ein Wochenende oder einen Feiertag, wird der Spielraum (Eingabe in Tagen) angesetzt.
+  entscheidet es nicht. Zwischen den beiden Enden ist das Ergebnis `offen`; `nein` erst nach dem Ende der Lesart B.
+* **Vor Lesart A ist das Ergebnis sicher `ja`.** Wer bis zum früheren Ende fertig ist, ist unter beiden Lesarten rechtzeitig.
+* **Fällt ein Fristende auf einen freien Tag, ist die Verschiebung offen (`wklagEnde`).** § 8 Abs 2 sagt dazu nichts. Zwischen
+  dem rechnerischen Tag und dem nach `Grundlagen/Fristende.lean` (Zivilrecht, Art 5 EuFrÜb) verschobenen Tag antwortet das
+  Modell `offen`, erst danach `nein`. Die Klemmregel (31. Jänner plus ein Monat ergibt den letzten Tag des Februars) ist die
+  Zählweise des Moduls.
 * **Lesart C nicht modelliert.** Liest man „36 Monate danach“ als 36 Monate ab dem tatsächlichen Beginn, endet der Abschluss bei
   einem Beginn vor der Zusage früher als hier angegeben. Die Funktionen setzen einen Beginn nach der Zusage voraus (Annahme 5).
 * **Die Umstellungsfrist gilt nur für ältere, noch nicht erledigte Ansuchen (`umstellungsplanRueckzug`).** § 15 Abs 3 nennt
@@ -45,16 +47,17 @@ Keine. Suche im RIS nach dem Gesetzestitel, ohne Treffer (siehe `Foerderhoehe.le
 * **Zurückgezogen heißt `ja`, nicht `nein`.** `ja` in `umstellungsplanRueckzug` bedeutet „gilt als zurückgezogen“.
 
 **Annahmen:** (1) Die Zusage ist das Datum des Bescheids oder des Vertrags der Bundesministerin (Eingabe). (2) Das Ende der
-Bauarbeiten ist Eingabe. (5) Der Beginn liegt nach der Zusage (Lesart C oben ist nicht modelliert). (3) Ein Verschiebungsspielraum in Tagen (etwa bei einem Samstag, Sonntag oder Feiertag als letztem Tag)
-ist Eingabe; das Modell kennt keinen Feiertagskalender und wendet § 903 ABGB nicht von selbst an. (4) Zählweise der Monate:
-`Datum.plusMonate` mit der Klemmregel.
+Bauarbeiten ist Eingabe. (3) Zählweise der Monate: `Datum.plusMonate` mit der Klemmregel. (4) Lesart B
+zählt ab dem spätesten möglichen Ende der Beginnfrist. (5) Der Beginn liegt nach der Zusage (Lesart C oben ist nicht
+modelliert).
 
 ## Nicht modelliert
 
 * § 8 Abs 1 (Entscheidung der Ministerin unter Bedachtnahme des Beirats, kein Rechtsanspruch): Verfahrensregel ohne Frist.
 * § 8 Abs 2 Satz 2 (Mittel fließen den Förderungen des Folgejahres zu): Budgetfolge, keine Rechtsfolge für einen Antragsteller.
 * § 4 Abs 1a (Umstellungsplan für Ansuchen nach dem Inkrafttreten): Der Plan ist Bestandteil des Ansuchens, kein Fristtatbestand.
-* § 13 Abs 2 (Rückforderung mit Verzinsung über dem Leitzinssatz): Zinssatz ist keine feste Größe im Gesetz.
+* § 13 Abs 2 Z 2 (Rückzahlung samt Zinsen, wenn das Vorhaben aus Verschulden nicht oder nicht rechtzeitig durchgeführt wird):
+  neben dem Ausschluss nach § 8 Abs 2 eine eigene Folge, hier nicht gerechnet; § 12 Abs 3 (Anzeigepflicht) ebenso.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -65,6 +68,7 @@ namespace AustrianLawLean.WKLAG.Fristen
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Ende Regel argKalender)
 
 /-- § 8 Abs 2 erster Satz: der Beginn ist spätestens zwölf Monate nach der Förderzusage fällig (Klemmregel der Monatsrechnung). -/
 def beginnFrist (zusage : Datum) : Datum :=
@@ -78,22 +82,34 @@ def abschlussFristA (zusage : Datum) : Datum :=
 def abschlussFristB (zusage : Datum) : Datum :=
   Datum.plusMonate (beginnFrist zusage) 36
 
-/-- § 8 Abs 2 erster Satz: der Beginn ist rechtzeitig, wenn er nicht nach der Beginnfrist liegt; ein Spielraum in Tagen
-    (Eingabe, etwa für Verschiebung auf einen Werktag) verlängert sie. Fassung seit 28. 7. 2021: davor `none`. -/
-def beginnRechtzeitig (stichtag zusage beginn : Datum) (spielraumTage : Nat) : Option Bool :=
-  if Datum.le ⟨2021, 7, 28⟩ stichtag then
-    some (Datum.le beginn (Datum.plusTage (beginnFrist zusage) spielraumTage))
+/-- Das Ende einer Frist des § 8 Abs 2 am rechnerischen Tag `d`: Ob ein freier Tag es verschiebt, sagt der Text nicht (Lesart);
+    offen zwischen dem rechnerischen und dem nach dem Zivilrecht verschobenen Tag. -/
+def wklagEnde (d : Datum) : Ende :=
+  Ende.aus d.toTag (Regel.zivilrecht.ende (argKalender .offen) d.toTag).spaet
+
+/-- § 8 Abs 2 erster Satz: der Beginn ist rechtzeitig (`ja`) bis zur Beginnfrist, `offen` bis zum verschobenen Tag, danach `nein`.
+    Fassung seit 28. 7. 2021: davor `none`. -/
+def beginnRechtzeitig (stichtag zusage beginn : Datum) : Option Wertung :=
+  if Datum.le ⟨2021, 7, 28⟩ stichtag then some ((wklagEnde (beginnFrist zusage)).rechtzeitig beginn.toTag)
   else none
 
-/-- § 8 Abs 2 zweiter Satz: der Abschluss. `ja` bis zur Lesart A, `offen` bis zur Lesart B (mit einem Spielraum in Tagen,
-    etwa durch Verschiebung auf einen Werktag, Eingabe), danach `nein`: das Projekt ist ausgeschlossen. Fassung seit
-    28. 7. 2021: davor `none`. -/
-def abschlussInFrist (stichtag zusage ende : Datum) (spielraumTage : Nat) : Option Wertung :=
+/-- § 8 Abs 2 zweiter Satz: der Abschluss. `ja` bis zur Lesart A, `offen` bis zum (gegebenenfalls verschobenen) Ende der
+    Lesart B, danach `nein`: das Projekt ist ausgeschlossen. Fassung seit 28. 7. 2021: davor `none`. -/
+def abschlussInFrist (stichtag zusage ende : Datum) : Option Wertung :=
   if Datum.le ⟨2021, 7, 28⟩ stichtag then
     if Datum.le ende (abschlussFristA zusage) then some .ja
-    else if Datum.le ende (Datum.plusTage (abschlussFristB zusage) spielraumTage) then some .offen
-    else some .nein
+    else
+      let spaetesterBeginn := Datum.ofTag (wklagEnde (beginnFrist zusage)).spaet
+      if (wklagEnde (Datum.plusMonate spaetesterBeginn 36)).rechtzeitig ende.toTag = .nein then some .nein
+      else some .offen
   else none
+
+/-- Ein Beginn bis zum rechnerischen Fristtag ist immer rechtzeitig, ob ein freier Tag verschiebt oder nicht. -/
+theorem wklag_beginn_bis_fristtag (stichtag zusage beginn : Datum) (hf : Datum.le ⟨2021, 7, 28⟩ stichtag = true)
+    (h : beginn.toTag ≤ (beginnFrist zusage).toTag) : beginnRechtzeitig stichtag zusage beginn = some .ja := by
+  unfold beginnRechtzeitig wklagEnde Ende.aus
+  simp only [hf, ite_true]
+  split <;> simp [Ende.rechtzeitig, Wertung.ofBool, h]
 
 /-- Die Umstellungsfrist des § 15 Abs 3: zwölf Monate ab dem Inkrafttreten (28. 7. 2021). -/
 def umstellungsplanFrist : Datum :=
@@ -112,26 +128,26 @@ def umstellungsplanRueckzug (eingereicht : Datum) (erledigt : Bool) (planVorgele
 
 /-! ## Beispiele (Fristtage auf beiden Seiten; Klemmregel) -/
 
--- Zusage 31. 1. 2022: der Beginn ist bis 31. 1. 2023 rechtzeitig, am 1. 2. 2023 nicht mehr.
-example : beginnRechtzeitig ⟨2026, 12, 30⟩ ⟨2022, 1, 31⟩ ⟨2023, 1, 31⟩ 0 = some true := by decide
-example : beginnRechtzeitig ⟨2026, 12, 30⟩ ⟨2022, 1, 31⟩ ⟨2023, 2, 1⟩ 0 = some false := by decide
-example : beginnRechtzeitig ⟨2021, 7, 27⟩ ⟨2022, 1, 31⟩ ⟨2023, 2, 1⟩ 0 = none := by decide
+-- Zusage 31. 1. 2022: Beginnfrist am Dienstag, 31. 1. 2023; der 1. 2. 2023 ist zu spät.
+example : beginnRechtzeitig ⟨2026, 12, 30⟩ ⟨2022, 1, 31⟩ ⟨2023, 1, 31⟩ = some .ja := by decide
+example : beginnRechtzeitig ⟨2026, 12, 30⟩ ⟨2022, 1, 31⟩ ⟨2023, 2, 1⟩ = some .nein := by decide
+example : beginnRechtzeitig ⟨2021, 7, 27⟩ ⟨2022, 1, 31⟩ ⟨2023, 2, 1⟩ = none := by decide
 
 -- Klemmregel: zwölf Monate nach dem 29. 2. 2024 sind der 28. 2. 2025.
 example : beginnFrist ⟨2024, 2, 29⟩ = ⟨2025, 2, 28⟩ := by decide
 
--- Abschluss: bis 31. 1. 2025 sicher ja (Lesart A), bis 31. 1. 2026 offen (Lesart B), danach nein.
-example : abschlussInFrist ⟨2026, 12, 30⟩ ⟨2022, 1, 31⟩ ⟨2025, 1, 31⟩ 0 = some .ja := by decide
-example : abschlussInFrist ⟨2026, 12, 30⟩ ⟨2022, 1, 31⟩ ⟨2025, 2, 1⟩ 0 = some .offen := by decide
-example : abschlussInFrist ⟨2026, 12, 30⟩ ⟨2022, 1, 31⟩ ⟨2026, 1, 31⟩ 0 = some .offen := by decide
-example : abschlussInFrist ⟨2026, 12, 30⟩ ⟨2022, 1, 31⟩ ⟨2026, 2, 1⟩ 0 = some .nein := by decide
--- Spielraum von drei Tagen (Verschiebung): der 3. 2. 2026 ist noch offen, der 4. 2. 2026 nicht mehr.
-example : abschlussInFrist ⟨2026, 12, 30⟩ ⟨2022, 1, 31⟩ ⟨2026, 2, 3⟩ 3 = some .offen := by decide
-example : abschlussInFrist ⟨2026, 12, 30⟩ ⟨2022, 1, 31⟩ ⟨2026, 2, 4⟩ 3 = some .nein := by decide
+-- Freier Tag: die Frist zur Zusage vom 30. 4. 2022 endet rechnerisch am Sonntag, 30. 4. 2023, verschoben (nach dem 1. Mai) am
+-- Dienstag, 2. 5. 2023: dazwischen offen.
+example : beginnRechtzeitig ⟨2026, 12, 30⟩ ⟨2022, 4, 30⟩ ⟨2023, 4, 30⟩ = some .ja := by decide
+example : beginnRechtzeitig ⟨2026, 12, 30⟩ ⟨2022, 4, 30⟩ ⟨2023, 5, 2⟩ = some .offen := by decide
+example : beginnRechtzeitig ⟨2026, 12, 30⟩ ⟨2022, 4, 30⟩ ⟨2023, 5, 3⟩ = some .nein := by decide
 
--- Spielraum: Beginn am Montag nach einem Sonntag als Fristende ist mit einem Tag Spielraum noch rechtzeitig.
-example : beginnRechtzeitig ⟨2026, 12, 30⟩ ⟨2022, 4, 30⟩ ⟨2023, 5, 2⟩ 0 = some false := by decide
-example : beginnRechtzeitig ⟨2026, 12, 30⟩ ⟨2022, 4, 30⟩ ⟨2023, 5, 2⟩ 2 = some true := by decide
+-- Abschluss: bis 31. 1. 2025 sicher ja (Lesart A), danach offen. Lesart B endet rechnerisch am Samstag, 31. 1. 2026,
+-- verschoben am Montag, 2. 2. 2026; erst der 3. 2. 2026 ist sicher zu spät.
+example : abschlussInFrist ⟨2026, 12, 30⟩ ⟨2022, 1, 31⟩ ⟨2025, 1, 31⟩ = some .ja := by decide
+example : abschlussInFrist ⟨2026, 12, 30⟩ ⟨2022, 1, 31⟩ ⟨2025, 2, 1⟩ = some .offen := by decide
+example : abschlussInFrist ⟨2026, 12, 30⟩ ⟨2022, 1, 31⟩ ⟨2026, 2, 2⟩ = some .offen := by decide
+example : abschlussInFrist ⟨2026, 12, 30⟩ ⟨2022, 1, 31⟩ ⟨2026, 2, 3⟩ = some .nein := by decide
 
 -- Umstellungsplan: Frist 28. 7. 2022. Ein Plan am Fristtag hält das Ansuchen, einer danach nicht.
 example : umstellungsplanRueckzug ⟨2021, 7, 1⟩ false none ⟨2022, 7, 28⟩ = some .offen := by decide

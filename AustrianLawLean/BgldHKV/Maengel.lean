@@ -34,6 +34,8 @@ Wie in `Feuerungsanlagen`, abgefragt am 30. Dezember 2026: 0 Treffer. Dieses Mod
 * Die Wochenfristen sind Fristen zum Handeln: Fällt ihr Ende auf einen freien Tag, ist der Zeitraum bis zum verschobenen Tag `offen`.
 * § 32 Abs 2: ‚unter 1 MW‘ gilt für Feuerungsanlagen, nicht für Blockheizkraftwerke.
 * § 32 Abs 5a: Die Kürzung durch die Nachfrist zieht deren Dauer von den 84 Tagen ab.
+* § 32 Abs 5a Z 2 lit a setzt eine Überschreitung der Grenzwerte voraus und gilt nur für Emissionsmängel (§ 32 Abs 1): Ein anderer
+  Mangel (Abs 2) mit nötiger Erneuerung unter 100 kW bekommt ein Jahr, außer persönliche Gründe nach lit b (`bgldhkv_erneuerung_grenzen`).
 * § 32 Abs 5a Z 2 lit b: Der Satz über das Ermessen steht in lit b und gilt nur für diesen Fall.
 * § 35a Abs 6: Die 10 % sind die Überschreitung in Prozent, genau 10 % sind erfasst.
 

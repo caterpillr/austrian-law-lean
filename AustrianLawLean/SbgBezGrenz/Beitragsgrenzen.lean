@@ -8,10 +8,12 @@ Keine Rechtsauskunft. Siehe README.
 Grundlage: Salzburger Bezügegesetz 1992, § 23a Abs 1 (`LSB40018689`, Fassung vom 30. 12. 2026): der Beitrag ‚in folgender Höhe‘
 (Tabelle mit Stufen nach der Bemessungsgrundlage und dem Datum der erstmaligen Gebühren). Die Eurobeträge der Tabelle setzt die
 Landesregierung durch Verordnung jährlich fest (‚Erhöhung der Grenzwerte gemäß § 23a Abs 1 … – 2026‘). Die Tabellen dieses Moduls
-sind die Verordnungen (Gesetzesnummern 20001583 für 2026 und die Fassungen 2024, 2025, 2027):
+sind vier Verordnungen, je eine eigene Norm (jeweils § 1):
 
-* 2024 und 2025 (je ab 1. 1.), 2026: `LSB40030108` (§ 1, 1. 1. bis 31. 12. 2026,
-  Verordnung LGBl. Nr. 120/2025, durch LGBl. Nr. 145/2026 aufgehoben), 2027 (ab 1. 1. 2027, Ende nicht im RIS vermerkt). Die Fassungen 2024, 2025 und 2027 sind im Stand nicht eingetragen (nur die geltende Fassung je Bestimmung).
+* 2024: `LSB40027654` (Gesetzesnummer 20001451, LGBl. Nr. 88/2023, 1. 1. bis 31. 12. 2024).
+* 2025: `LSB40028680` (Gesetzesnummer 20001502, LGBl. Nr. 89/2024, 1. 1. bis 31. 12. 2025).
+* 2026: `LSB40030108` (Gesetzesnummer 20001583, LGBl. Nr. 120/2025, 1. 1. bis 31. 12. 2026, aufgehoben durch LGBl. Nr. 145/2026).
+* 2027: `LSB40032263` (Gesetzesnummer 20001628, LGBl. Nr. 145/2026, ab 1. 1. 2027, Ende im RIS nicht vermerkt).
 * Die Verordnungen gelten je für ein Kalenderjahr: das Modell kennt nur die Tabellen 2024 bis 2027; ein Betrag aus 2028 hat keine Tabelle (`none`). Das ist eine Grenze des Modells, kein Befund des Gesetzes.
 * § 23a Abs 1 Satz 3 des Gesetzes: die Eurobeträge werden jährlich zu Jahresanfang im Ausmaß der ASVG-Höchstbeitragsgrundlage
   erhöht; die Verordnung „kann auch rückwirkend in Kraft gesetzt werden“; der Zeitraum der Rückwirkung darf drei Monate nicht übersteigen. Ein Betrag für Jänner,
@@ -38,7 +40,8 @@ Befunde (Lesarten sind unten benannt):
   (`sbgbg_sprung_2026`: bei 6.365,24 Euro 509,22 Euro, bei 6.365,26 Euro 954,79 Euro). Die andere Lesart (Staffel: jeder Teil nur nach
   dem Satz seiner Stufe) ist hier nicht gerechnet. Welche gilt, muss aus § 23a oder den Materialien kommen; nicht gelesen.
 
-Rechtsprechung: im RIS abgefragt (Justiz, Vwgh, Lvwg, Vfgh; 30. 12. 2026): für ‚§ 23a Salzburger Bezügegesetz 1992‘ keine Treffer.
+Rechtsprechung: im RIS nach ‚§ 23a Salzburger Bezügegesetz 1992‘ (Justiz, Vwgh) und nach dem Titel der Verordnung (Vwgh, Lvwg, Vfgh)
+gesucht (30. 12. 2026): keine Treffer in den Rechtssätzen.
 
 ## Geltungsbeginn
 
@@ -54,6 +57,7 @@ gibt die Funktion `none`; die Verordnung für ein früheres Jahr ist nicht geles
 * Die Bezugsfortzahlung und § 23a Abs 2 (dieser erweitert Abs 1 auf Bezüge und Sonderzahlungen, die andere Landesvorschriften auf dieses Gesetz verweisen): nicht gerechnet, weil die Bemessungsgrundlage eine Eingabe bleibt.
 * Rundung des Beitrags in Cent: das Gesetz regelt sie nicht; deshalb wird der Beitrag in Tausendstel-Cent ausgegeben.
 -/
+-- Modultabelle: § 23a Abs 1 Salzburger Bezügegesetz 1992, Grenzwerte 2024 bis 2027 (Beitrag auf Ruhebezüge) | `sbgbg_luecke_2026`, `sbgbg_sprung_2026`
 
 namespace AustrianLawLean.SbgBezGrenz
 
@@ -148,5 +152,37 @@ theorem sbgbg_zweite_stufe_beispiel :
 theorem sbgbg_jahr_unterschied :
     satzZehntel tab2025 ⟨2000, 1, 1⟩ 636525 = some 150
     ∧ satzZehntel tab2026 ⟨2000, 1, 1⟩ 636525 = none := by decide +kernel
+
+/-! Die Grenzen aller vier Jahre, je auf beiden Seiten. -/
+example : satzZehntel tab2024 ⟨2000, 1, 1⟩ 556614 = some 80 := by decide +kernel
+example : satzZehntel tab2024 ⟨2000, 1, 1⟩ 556615 = none := by decide +kernel
+example : satzZehntel tab2024 ⟨2000, 1, 1⟩ 556616 = some 150 := by decide +kernel
+example : satzZehntel tab2024 ⟨2000, 1, 1⟩ 1212000 = some 150 := by decide +kernel
+example : satzZehntel tab2024 ⟨2000, 1, 1⟩ 1212001 = some 200 := by decide +kernel
+example : satzZehntel tab2024 ⟨2000, 1, 1⟩ 1818000 = some 200 := by decide +kernel
+example : satzZehntel tab2024 ⟨2000, 1, 1⟩ 1818001 = some 250 := by decide +kernel
+example : satzZehntel tab2025 ⟨2000, 1, 1⟩ 592436 = some 80 := by decide +kernel
+example : satzZehntel tab2025 ⟨2000, 1, 1⟩ 592437 = none := by decide +kernel
+example : satzZehntel tab2025 ⟨2000, 1, 1⟩ 592438 = some 150 := by decide +kernel
+example : satzZehntel tab2025 ⟨2000, 1, 1⟩ 1290000 = some 150 := by decide +kernel
+example : satzZehntel tab2025 ⟨2000, 1, 1⟩ 1290001 = some 200 := by decide +kernel
+example : satzZehntel tab2025 ⟨2000, 1, 1⟩ 1935000 = some 200 := by decide +kernel
+example : satzZehntel tab2025 ⟨2000, 1, 1⟩ 1935001 = some 250 := by decide +kernel
+example : satzZehntel tab2026 ⟨2000, 1, 1⟩ 636524 = some 80 := by decide +kernel
+example : satzZehntel tab2026 ⟨2000, 1, 1⟩ 636525 = none := by decide +kernel
+example : satzZehntel tab2026 ⟨2000, 1, 1⟩ 636526 = some 150 := by decide +kernel
+example : satzZehntel tab2026 ⟨2000, 1, 1⟩ 1386000 = some 150 := by decide +kernel
+example : satzZehntel tab2026 ⟨2000, 1, 1⟩ 1386001 = some 200 := by decide +kernel
+example : satzZehntel tab2026 ⟨2000, 1, 1⟩ 2079000 = some 200 := by decide +kernel
+example : satzZehntel tab2026 ⟨2000, 1, 1⟩ 2079001 = some 250 := by decide +kernel
+example : satzZehntel tab2027 ⟨2000, 1, 1⟩ 680612 = some 80 := by decide +kernel
+example : satzZehntel tab2027 ⟨2000, 1, 1⟩ 680613 = none := by decide +kernel
+example : satzZehntel tab2027 ⟨2000, 1, 1⟩ 680614 = some 150 := by decide +kernel
+example : satzZehntel tab2027 ⟨2000, 1, 1⟩ 1482000 = some 150 := by decide +kernel
+example : satzZehntel tab2027 ⟨2000, 1, 1⟩ 1482001 = some 200 := by decide +kernel
+example : satzZehntel tab2027 ⟨2000, 1, 1⟩ 2223000 = some 200 := by decide +kernel
+example : satzZehntel tab2027 ⟨2000, 1, 1⟩ 2223001 = some 250 := by decide +kernel
+/-- Erstmalige Gebühren vor 1999: 14,8 % in der zweiten Stufe. -/
+example : satzZehntel tab2026 ⟨1998, 12, 31⟩ 1000000 = some 148 := by decide +kernel
 
 end AustrianLawLean.SbgBezGrenz

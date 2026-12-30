@@ -15,12 +15,12 @@ namespace AustrianLawLean.Fragen.WaermeKaelteleitung
 
 /-! ## Förderhöhe -/
 
-open AustrianLawLean.WKLAG.Foerderhoehe in
-/-- **Frage:** In Österreich baue ich ein Fernwärmenetz mit 1 Megawatt Anschlusswert. Die Gesamtkosten betragen 100 000 Euro, davon sind 40 000 Euro umweltrelevante Mehrkosten. Darf mir das Bundesministerium 35 000 Euro Förderung zusagen?
-    **Antwort:** Nein. Die Förderung darf höchstens 50 vH der umweltrelevanten Mehrkosten betragen (§ 5 Abs 2), also höchstens 20 000 Euro. Die Grenze von 35 vH der Gesamtkosten (35 000 Euro) wäre eingehalten, die Mehrkostengrenze nicht. Ob überhaupt Mittel zur Verfügung stehen, hängt außerdem vom Einreichdatum ab: für Ansuchen nach dem 31. Dezember 2020 gibt es keine Fördermittel (§ 15 Abs 4). -/
+open AustrianLawLean.WKLAG.Foerderhoehe AustrianLawLean.Grundlagen.Wertung in
+/-- **Frage:** In Österreich baue ich außerhalb eines Sanierungsgebiets ein Fernwärmenetz mit 1 Megawatt Anschlusswert. Die Gesamtkosten betragen 100 000 Euro, davon sind 40 000 Euro umweltrelevante Mehrkosten. Darf mir das Bundesministerium 35 000 Euro Förderung zusagen?
+    **Antwort:** Nein. Außerhalb eines Sanierungsgebiets darf die Förderung höchstens 50 vH der umweltrelevanten Mehrkosten betragen (§ 5 Abs 2), also höchstens 20 000 Euro. Die Grenze von 35 vH der Gesamtkosten (35 000 Euro) wäre eingehalten, die Mehrkostengrenze nicht. Im Sanierungsgebiet wäre die Antwort offen (§ 6 Abs 2 Z 1). Für Ansuchen nach dem 31. Dezember 2020 gibt es außerdem keine Fördermittel (§ 15 Abs 4). -/
 theorem frage_foerderhoehe :
-    eingehalten 3500000 10000000 4000000 1000 false = false ∧
-    hoechstens35Gesamt 3500000 10000000 = true := by
+    hoechstgrenzenW false 3500000 10000000 4000000 1000 false = .nein ∧
+    hoechstgrenzenW true 3500000 10000000 4000000 1000 false = .offen := by
   decide
 
 /-! ## Voraussetzungen -/
@@ -44,18 +44,18 @@ theorem frage_kompressor :
 
 open AustrianLawLean.WKLAG.Fristen in
 /-- **Frage:** In Österreich habe ich am 31. Jänner 2022 eine Förderzusage erhalten. Wann muss ich mit dem Bau beginnen, und bis wann muss ich fertig sein?
-    **Antwort:** Das ist offen. Beginnen müssen Sie spätestens am 31. Jänner 2023 (§ 8 Abs 2). Bis wann Sie fertig sein müssen, ist offen: Der Wortlaut „36 Monate danach“ kann vom Zeitpunkt der Zusage oder vom Ende der Beginnfrist zählen (bis 31. Jänner 2025 beziehungsweise 31. Jänner 2026). Vor dem früheren Termin sind Sie rechtzeitig, wenn Sie nach der Zusage begonnen haben. -/
+    **Antwort:** Beginnen müssen Sie spätestens am 31. Jänner 2023 (§ 8 Abs 2). Bis wann Sie fertig sein müssen, ist offen: Der Wortlaut „36 Monate danach“ kann vom Zeitpunkt der Zusage oder vom Ende der Beginnfrist zählen (bis 31. Jänner 2025 beziehungsweise 31. Jänner 2026, wegen des Wochenendes vielleicht bis 2. Februar 2026). Bis zum früheren Termin sind Sie rechtzeitig, wenn Sie nach der Zusage begonnen haben. -/
 theorem frage_bauzeit :
-    beginnRechtzeitig ⟨2026, 12, 30⟩ ⟨2022, 1, 31⟩ ⟨2023, 1, 31⟩ 0 = some true ∧
-    abschlussInFrist ⟨2026, 12, 30⟩ ⟨2022, 1, 31⟩ ⟨2025, 1, 31⟩ 0 = some .ja ∧
-    abschlussInFrist ⟨2026, 12, 30⟩ ⟨2022, 1, 31⟩ ⟨2025, 6, 1⟩ 0 = some .offen := by
+    beginnRechtzeitig ⟨2026, 12, 30⟩ ⟨2022, 1, 31⟩ ⟨2023, 1, 31⟩ = some .ja ∧
+    abschlussInFrist ⟨2026, 12, 30⟩ ⟨2022, 1, 31⟩ ⟨2025, 1, 31⟩ = some .ja ∧
+    abschlussInFrist ⟨2026, 12, 30⟩ ⟨2022, 1, 31⟩ ⟨2025, 6, 1⟩ = some .offen := by
   decide
 
 open AustrianLawLean.WKLAG.Fristen in
 /-- **Frage:** In Österreich habe ich am 31. Jänner 2022 eine Förderzusage erhalten und beginne erst am 1. Februar 2023 mit dem Bau. Bin ich noch gefördert?
     **Antwort:** Nein. Der Beginn muss spätestens zwölf Monate nach der Zusage erfolgen; danach ist das Vorhaben von der Förderung ausgeschlossen (§ 8 Abs 2). -/
 theorem frage_wklag_zu_spaet :
-    beginnRechtzeitig ⟨2026, 12, 30⟩ ⟨2022, 1, 31⟩ ⟨2023, 2, 1⟩ 0 = some false := by
+    beginnRechtzeitig ⟨2026, 12, 30⟩ ⟨2022, 1, 31⟩ ⟨2023, 2, 1⟩ = some .nein := by
   decide
 
 end AustrianLawLean.Fragen.WaermeKaelteleitung

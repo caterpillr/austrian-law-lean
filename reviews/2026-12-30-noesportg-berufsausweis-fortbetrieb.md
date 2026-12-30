@@ -1,5 +1,7 @@
 # Review: NÖ Sportgesetz, Berufsausweis, Anerkennung, Fortbetrieb, Radhelm (30. 12. 2026)
 
+> Nachtrag: Teile dieses Berichts sind durch die zweite Prüfung teilweise überholt; maßgeblich ist `reviews/2026-12-30-noesportg-berufsausweis-fortbetrieb-pr.md`.
+
 Gegenstand: `AustrianLawLean/NOeSportG/{Befugnisse,Fortbetrieb,Anerkennung,Berufsausweis}.lean` (neu: die drei letzten und `helmRad`) und
 `AustrianLawLean/Fragen/NOeSportG.lean`. Maßstab: Gesetzestext (Gesetzesnummer 20000652), AGENTS.md Abschnitt 3.2. Zuerst wurden die
 Fragen und Grenzfälle allein aus dem Gesetzestext beantwortet, dann mit den Modellen verglichen. Nichts gebaut: Die Funde beruhen auf

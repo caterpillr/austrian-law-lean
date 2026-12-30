@@ -104,7 +104,7 @@ inductive Abstand where
 
 /-- § 27 Abs 1: Abstand der wiederkehrenden einfachen Überprüfung am `stichtag`. Für Einzelraumheizgeräte `offen`: § 26 verlangt nur eine
 erstmalige Überprüfung und nennt für Geräte über mehrere Räume „ebenfalls nur“ eine einfache bei der ersten; § 25 Abs 1 spricht allgemein von
-wiederkehrenden Überprüfungen. -/
+wiederkehrenden Überprüfungen. Ausnahmen des § 25 Abs 2 nicht geprüft (`ausgenommen`). -/
 def einfachAbstand (a : Anlage) (stichtag : Datum) : Abstand :=
   if Datum.lt stichtag fassungAb then .andereFassung
   else if a.einzelraumheizgeraet then .offen
@@ -114,7 +114,7 @@ def einfachAbstand (a : Anlage) (stichtag : Datum) : Abstand :=
      else if a.nennwaermeW < 50000 then 2
      else 1)
 
-/-- § 28 Abs 1 Z 2 und 3: Abstand der wiederkehrenden umfassenden Überprüfung am `stichtag`. -/
+/-- § 28 Abs 1 Z 2 und 3: Abstand der wiederkehrenden umfassenden Überprüfung am `stichtag`. Ausnahmen des § 25 Abs 2 nicht geprüft (`ausgenommen`). -/
 def umfassendAbstand (a : Anlage) (stichtag : Datum) : Abstand :=
   if Datum.lt stichtag fassungAb then .andereFassung
   else if 20000000 < a.brennstoffwaermeW then .jahre 1

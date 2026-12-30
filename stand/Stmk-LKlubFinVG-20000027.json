@@ -26,6 +26,9 @@
       "art": "§",
       "nummer": "3",
       "dokumentnummer": "LST40035628",
+      "historisch": [
+        "LST40000277"
+      ],
       "hash": "sha256:6775b42d8f015a0a9067837c4478b6b5acc881e71928c3d2d7bd2fafaa09b5d6",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-30",

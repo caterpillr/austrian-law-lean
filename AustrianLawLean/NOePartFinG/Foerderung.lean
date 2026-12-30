@@ -4,6 +4,9 @@
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: § 2 (`LNO40000064`), § 3 (`LNO40000065`), § 4 (`LNO40000066`); Gesetzesnummer 20000010; geltende Fassung am 30. Dezember 2026.
+Dazu die authentische Interpretation des Gesetzes, § 1 (`LNO40000073`, seit 6. November 2013; Gesetzesnummer 20000011):
+„§ 2 Z 2 des NÖ Parteienfinanzierungsgesetzes 2012, LGBl. 0301–0, ist so auszulegen, dass davon Parteien
+gemäß § 2 Z 1 nicht erfasst sind. Eine Förderung nach § 3 schließt eine Förderung nach § 4 aus.“
 
 ## Geltungsbeginn
 
@@ -19,9 +22,11 @@ Die Suche nach einzelnen Paragraphen ist nicht gemacht. Keine Rechtssatzaussage 
 
 ## Befunde
 
-* Eine wahlwerbende Partei (§ 2 Z 2) bekommt nach § 4 Abs 2 den Betrag je gültiger Stimme nur, wenn sie
+* Eine im Landtag vertretene Partei (§ 2 Z 1) ist keine wahlwerbende Partei nach § 2 Z 2 und bekommt keine
+  Förderung nach § 4 (authentische Interpretation; `landtagspartei_keine_foerderung`).
+* Eine nicht im Landtag vertretene Partei bekommt nach § 4 Abs 2 den Betrag je gültiger Stimme nur, wenn sie
   mehr als zwei Prozent der abgegebenen gültigen Stimmen erreicht und in mindestens 15 Wahlkreisen einen
-  gültigen Wahlvorschlag eingereicht hat (`wahlwerbendGilt`, `wahlwerbendeFoerderung`).
+  gültigen Wahlvorschlag eingereicht hat (`wahlwerbendGilt_ja_gdw`, `wahlwerbendeFoerderung`).
 * Die Schwelle ist ‚mehr als 2 %‘: Bei genau zwei Prozent ist die Antwort `nein` (Beispiel unten).
 * Der Anteil einer Landtagspartei am Jahresbetrag (§ 3 Abs 1) ist höchstens der Jahresbetrag
   (`anteil_hoechstens_jahresbetrag`). Das Gesetz rundet nicht; ergibt sich kein ganzer Cent-Betrag,
@@ -36,13 +41,12 @@ Die Suche nach einzelnen Paragraphen ist nicht gemacht. Keine Rechtssatzaussage 
   Mittel ausschließlich für Wahlwerbung verwendet wurden). Die Prüfung selbst ist nicht modelliert.
 * Die Frist des § 4 Abs 1 (sechs Monate ab dem Tag der Landtagswahl) ist als Eingabe ‚Antrag rechtzeitig‘
   geführt; die Frist selbst wird nicht gerechnet.
-* Lesart: § 4 gilt für jede Partei, die § 2 Z 2 erfüllt, auch wenn sie im Landtag vertreten ist (der Wortlaut
-  schließt das nicht aus). Die Gegenlesart (nur Parteien außerhalb des Landtags) ist nicht entschieden: offen.
+* Ob die Partei im Landtag vertreten ist, ist eine Eingabe (`imLandtag`, ohne Voreinstellung).
 * Die Stimmen je Wahlkreis gehen nicht ein; nur die Zahl der Wahlkreise mit gültigem Wahlvorschlag.
 
 ## Nicht modelliert
 
-* § 2 Z 1 (im Landtag vertretene Parteien): als Voraussetzung von § 3 nicht eigens geprüft.
+* § 2 Z 1 (im Landtag vertretene Parteien): als Voraussetzung von § 3 nicht eigens geprüft; für § 4 ist es eine Eingabe.
 * § 3 Abs 2 (Verteilung des Organisationsbeitrags von 116 432,14 Euro): das Gesetz sagt nicht, wie er auf die
   Parteien verteilt wird; nicht gerechnet.
 * § 3 Abs 3 bis 5 (Beginn und Ende der Förderung nach Quartalen, Vierteljahreszahlungen, Ausgleich): nicht modelliert.
@@ -69,6 +73,8 @@ structure Wahlergebnis where
   stimmenGesamt : Nat
   /-- Wahlkreise, in denen die Partei einen gültigen Wahlvorschlag eingereicht hat -/
   wahlkreise : Nat
+  /-- die Partei ist im Landtag von Niederösterreich vertreten (§ 2 Z 1) -/
+  imLandtag : Bool
   deriving DecidableEq, Repr
 
 /-- Ergebnis der Prüfung nach § 2 Z 2. -/
@@ -80,16 +86,19 @@ inductive Gilt where
 
 /-- § 2 Z 2 (`LNO40000064`): wahlwerbende Partei, wenn sie „mehr als 2 %“ der abgegebenen gültigen
 Stimmen erreicht (also `100 · Partei > 2 · Gesamt`) und in „mindestens 15 Wahlkreisen“ einen gültigen
-Wahlvorschlag eingereicht hat (`15 ≤ Wahlkreise`). Mehr Stimmen der Partei als gültige Stimmen insgesamt
+Wahlvorschlag eingereicht hat (`15 ≤ Wahlkreise`). Im Landtag vertretene Parteien sind nach der
+authentischen Interpretation (`LNO40000073`) nicht erfasst. Mehr Stimmen der Partei als gültige Stimmen insgesamt
 ist unmöglich. -/
 def wahlwerbendGilt (e : Wahlergebnis) : Gilt :=
   if e.stimmenGesamt < e.stimmenPartei then .unmoeglich
+  else if e.imLandtag then .nein
   else if 2 * e.stimmenGesamt < 100 * e.stimmenPartei ∧ 15 ≤ e.wahlkreise then .ja
   else .nein
 
 /-- Ergebnis der Förderung nach § 4 (Wahlwerbung). -/
 inductive Ergebnis where
-  | betrag (cent : Nat)
+  /-- Grundbetrag zum 1. Juli 2012 in Cent; der geltende Betrag ist nach § 6 angepasst. -/
+  | grundbetrag2012 (cent : Nat)
   | keinAnspruch
   | antragVerspaetet
   | antragUnvollstaendig
@@ -101,21 +110,22 @@ def stimmenBetragCent : Nat := 543
 
 /-- § 4 Abs 1 und 2: Anspruch nur, wenn § 2 Z 2 erfüllt ist (`.ja`). Der Antrag muss „innerhalb von 6 Monaten
 ab dem Tag der Landtagswahl“ gestellt sein (Eingabe `antragRechtzeitig`; sonst Anspruchsverlust). Dem Antrag
-liegt ein Prüfbericht bei, der bestätigt, dass die Mittel ausschließlich für Wahlwerbung verwendet wurden
-(Eingabe `pruefberichtBestaetigt`); fehlt er, ist der Antrag unvollständig, nicht abgewiesen. Der Betrag ist der
-Grundbetrag zum 1. Juli 2012 (ohne Valorisierung). -/
+ist ein Prüfbericht beizulegen, aus dem die ausschließliche Verwendung für die Wahlwerbung hervorgeht
+(Eingabe `pruefberichtBestaetigt`: `false`, wenn er fehlt oder das nicht bestätigt; das Modell führt beides als
+`antragUnvollstaendig`, die Rechtsfolge nennt das Gesetz nicht). Das Ergebnis ist der Grundbetrag zum
+1. Juli 2012 (ohne Valorisierung). -/
 def wahlwerbendeFoerderung (e : Wahlergebnis) (pruefberichtBestaetigt antragRechtzeitig : Bool) : Ergebnis :=
   match wahlwerbendGilt e with
   | .unmoeglich => .unmoeglich
   | .nein => .keinAnspruch
   | .ja =>
     if !antragRechtzeitig then .antragVerspaetet
-    else if pruefberichtBestaetigt then .betrag (stimmenBetragCent * e.stimmenPartei)
+    else if pruefberichtBestaetigt then .grundbetrag2012 (stimmenBetragCent * e.stimmenPartei)
     else .antragUnvollstaendig
 
 /-- § 3 Abs 1 Satz 1 (`LNO40000065`): „€ 11,16 zum 1. Juli 2012 je Wahlberechtigten“, in Cent,
-als Jahresbetrag der Förderung für die Landtagsparteien. -/
-def jahresbetragCent (wahlberechtigte : Nat) : Nat := 1116 * wahlberechtigte
+als Jahresbetrag der Förderung für die Landtagsparteien. Grundbetrag zum 1. Juli 2012 (ohne § 6). -/
+def grundbetragJahrCent (wahlberechtigte : Nat) : Nat := 1116 * wahlberechtigte
 
 /-- Anteil einer Landtagspartei am Jahresbetrag. -/
 inductive Anteil where
@@ -150,25 +160,40 @@ theorem anteil_hoechstens_jahresbetrag (j s t n : Nat) (h : anteilCent j s t = .
       exact Nat.div_le_of_le_mul hm
     · contradiction
 
-/-- Eine wahlwerbende Partei mit mehr als zwei Prozent und mindestens 15 Wahlkreisen gilt. -/
-theorem wahlwerbendGilt_ja_ok (e : Wahlergebnis)
-    (h1 : e.stimmenPartei ≤ e.stimmenGesamt)
-    (h2 : 2 * e.stimmenGesamt < 100 * e.stimmenPartei) (h3 : 15 ≤ e.wahlkreise) :
-    wahlwerbendGilt e = .ja := by
+/-- Ausgewiesen (entfaltet die Definition): wahlwerbend ist genau, wer nicht im Landtag vertreten ist, mehr als
+zwei Prozent und mindestens 15 Wahlkreise hat (bei möglichen Stimmenzahlen). -/
+theorem wahlwerbendGilt_ja_gdw (e : Wahlergebnis) :
+    wahlwerbendGilt e = .ja ↔ e.stimmenPartei ≤ e.stimmenGesamt ∧ e.imLandtag = false ∧
+      2 * e.stimmenGesamt < 100 * e.stimmenPartei ∧ 15 ≤ e.wahlkreise := by
   unfold wahlwerbendGilt
-  have hn : ¬ (e.stimmenGesamt < e.stimmenPartei) := by omega
-  have hj : 2 * e.stimmenGesamt < 100 * e.stimmenPartei ∧ 15 ≤ e.wahlkreise := ⟨h2, h3⟩
-  simp [hn, hj]
+  by_cases h1 : e.stimmenGesamt < e.stimmenPartei
+  · simp [h1]
+    omega
+  · cases h2 : e.imLandtag
+    · by_cases h3 : 2 * e.stimmenGesamt < 100 * e.stimmenPartei ∧ 15 ≤ e.wahlkreise
+      · simp [h1, h3]; omega
+      · simp [h1, h3]
+    · simp [h1]
 
-example : wahlwerbendGilt ⟨2000, 100000, 15⟩ = .nein := by decide
-example : wahlwerbendGilt ⟨2001, 100000, 15⟩ = .ja := by decide
-example : wahlwerbendGilt ⟨3000, 100000, 14⟩ = .nein := by decide
-example : wahlwerbendGilt ⟨100001, 100000, 15⟩ = .unmoeglich := by decide
-example : wahlwerbendeFoerderung ⟨3000, 100000, 15⟩ true true = .betrag 1629000 := by decide
-example : wahlwerbendeFoerderung ⟨3000, 100000, 15⟩ false true = .antragUnvollstaendig := by decide
-example : wahlwerbendeFoerderung ⟨3000, 100000, 15⟩ true false = .antragVerspaetet := by decide
-example : wahlwerbendeFoerderung ⟨2000, 100000, 15⟩ true true = .keinAnspruch := by decide
-example : jahresbetragCent 100000 = 111600000 := by decide
+/-- Eine im Landtag vertretene Partei bekommt nach § 4 nie einen Betrag (authentische Interpretation). -/
+theorem landtagspartei_keine_foerderung (e : Wahlergebnis) (b a : Bool) (n : Nat) (h : e.imLandtag = true) :
+    wahlwerbendeFoerderung e b a ≠ .grundbetrag2012 n := by
+  unfold wahlwerbendeFoerderung wahlwerbendGilt
+  by_cases h1 : e.stimmenGesamt < e.stimmenPartei
+  · simp [h1]
+  · simp [h1, h]
+
+example : wahlwerbendGilt ⟨2000, 100000, 15, false⟩ = .nein := by decide
+example : wahlwerbendGilt ⟨2001, 100000, 15, false⟩ = .ja := by decide
+example : wahlwerbendGilt ⟨3000, 100000, 14, false⟩ = .nein := by decide
+example : wahlwerbendGilt ⟨3000, 100000, 15, true⟩ = .nein := by decide
+example : wahlwerbendGilt ⟨100001, 100000, 15, false⟩ = .unmoeglich := by decide
+example : wahlwerbendeFoerderung ⟨3000, 100000, 15, false⟩ true true = .grundbetrag2012 1629000 := by decide
+example : wahlwerbendeFoerderung ⟨3000, 100000, 15, true⟩ true true = .keinAnspruch := by decide
+example : wahlwerbendeFoerderung ⟨3000, 100000, 15, false⟩ false true = .antragUnvollstaendig := by decide
+example : wahlwerbendeFoerderung ⟨3000, 100000, 15, false⟩ true false = .antragVerspaetet := by decide
+example : wahlwerbendeFoerderung ⟨2000, 100000, 15, false⟩ true true = .keinAnspruch := by decide
+example : grundbetragJahrCent 100000 = 111600000 := by decide
 example : anteilCent 111600000 3000 100000 = .cent 3348000 := by decide
 example : anteilCent 1116000 1 7 = .nichtGanzzahlig := by decide
 example : anteilCent 1116000 300 1000 = .cent 334800 := by decide

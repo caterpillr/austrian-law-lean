@@ -73,6 +73,19 @@
       "kurz": "Wärme- und Kälteleitungsausbaugesetz",
       "gesetzesnummer": "20005917",
       "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40236552",
+      "hash": "sha256:75e1232f17e2cf28b8b7e17a6cad93a8fcf3c5bb40841bc84c5c81ca931afe96",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WKLAG/Voraussetzungen.lean"
+      ]
+    },
+    {
+      "kurz": "Wärme- und Kälteleitungsausbaugesetz",
+      "gesetzesnummer": "20005917",
+      "art": "§",
       "nummer": "15",
       "dokumentnummer": "NOR40236554",
       "hash": "sha256:b1c57c424737136cd92a1ba6e8720344a249bacb3763bfa61dfb2fec73daab2f",

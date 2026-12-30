@@ -1,5 +1,7 @@
 # Review AZHG (Auslandszulage, Bereitstellungsprämie)
 
+> Nachtrag: Teile dieses Berichts sind durch die zweite Prüfung teilweise überholt; maßgeblich ist `reviews/2026-12-30-zulagen-bund-1-rest-pr.md`.
+
 A = AustrianLawLean/AZHG/Auslandszulage.lean, F = AustrianLawLean/Fragen/ZulagenBundRest.lean. Beträge in Cent, Referenzbetrag 352235.
 
 ## Klasse 1 (falsches Ergebnis oder Fehllesung)

@@ -32,7 +32,7 @@ Die Verordnung sagt nicht, ob ein Ende an einem freien Tag rückt: bis zum rechn
 ## Befunde
 
 * **Die Fassung hat sich am 13. Oktober 2021 geändert.** Bis dahin erfasste § 39 Abs 1 nur Klimaanlagen „mit einer Nennleistung von mehr als 12 kW“, Wärmepumpen nicht; seither gelten Klimaanlagen und Wärmepumpen „ab 12 kW“. Für Sachverhalte vor dem Stichtag liefert die Funktion deshalb `offen` über 12 000 W (`klimaWaermepumpePruefung`, Parameter `vorStichtag`; Satz `fassungsgrenze_offen`); bis 12 000 W bleibt es nicht geregelt. Die Übergangsbestimmungen am Ende der Verordnung enthalten keine Regel zu dieser Schwelle.
-* **Verordnung und Gesetz nennen über 70 kW verschiedene Fristen.** § 42a Abs 1 der Verordnung sagt zwölf Jahre und verweist auf den 6a. Abschnitt des Bgld. HKG; dessen § 36a sagt fünf Jahre ab Baujahr, über 290 kW drei Jahre, und § 36b enthält Ausnahmen, die hier nicht gelesen sind. Welche Frist gilt, sagt die Verordnung nicht: `inspektionPflicht` gibt über 70 kW `offen` aus, `inspektionVerordnung` und `inspektionGesetz` zeigen beide Wortlaute (`verordnung_gegen_gesetz`).
+* **Verordnung und Gesetz nennen über 70 kW verschiedene Fristen.** § 42a Abs 1 der Verordnung sagt zwölf Jahre und verweist auf den 6a. Abschnitt des Bgld. HKG; dessen § 36a sagt fünf Jahre ab Baujahr, über 290 kW drei Jahre, und § 36b enthält Ausnahmen, die hier nicht geprüft sind (siehe `Feuerungsanlagen.inspektionAusgenommen`). Welche Frist gilt, sagt die Verordnung nicht: `inspektionPflicht` gibt über 70 kW `offen` aus, `inspektionVerordnung` und `inspektionGesetz` zeigen beide Wortlaute (`verordnung_gegen_gesetz`).
 * **Zwei Pflichten für dieselbe Anlage.** Eine Klimaanlage über 70 kW unterliegt der dreijährigen Überprüfung nach § 39 Abs 1 und der Inspektion nach § 42a Abs 1 zugleich (`ueber_70kw_beides`). Die Verordnung sagt nicht, dass eine Pflicht die andere ersetzt.
 * **‚Ab 12 kW‘ und ‚mehr als 70 kW‘ sind verschiedene Grenzen.** Die Grenze der Überprüfung liegt bei 12 000 W (eingeschlossen), die der Inspektion bei 70 000 W (ausgeschlossen); beide Grenzen sind je mit einem Satz am letzten und am ersten Wert abgesichert.
 
@@ -42,7 +42,7 @@ Die Verordnung sagt nicht, ob ein Ende an einem freien Tag rückt: bis zum rechn
 * § 39 Abs 2 bis 5 (Anlagendatenblatt, Prüfbericht, Datenbank, Meldung an die Kontrollstelle) und § 42a Abs 2 bis 4 (Inspektionsbericht, Anlage 2.6, vier Wochen für die Datenbank).
 * § 32 Abs 1 (Prüfbericht binnen 14 Tagen) betrifft Feuerungsanlagen, nicht dieses Modul.
 * Das Ergebnis der Überprüfung, Prüfberechtigte nach § 37 des Gesetzes und die Frage, ob eine Anlage „zugänglich“ oder eine Wärmepumpe „Klimaanlage“ im Sinn des Gesetzes ist; die Nennleistung ist hier als Zahl in Watt eingegeben.
-* Inspektion und Überprüfung nach dem Gesetz (Bgld. HKG) selbst, außer den Fristen des § 36a Abs 1: insbesondere die Ausnahmen des § 36b.
+* Inspektion und Überprüfung nach dem Gesetz (Bgld. HKG) selbst, außer den Fristen des § 36a Abs 1: insbesondere die Ausnahmen des § 36b (dafür `Feuerungsanlagen.inspektionAusgenommen`).
 * § 14 Abs 8 (brandschutztechnische Sicherheitseinrichtungen mindestens einmal jährlich prüfen lassen) und § 21 Abs 3 (Prüfungen bei erdverlegten Lagerbehältern alle sechs Jahre).
 
 Keine Rechtsauskunft. Siehe README.
@@ -69,7 +69,7 @@ def klimaWaermepumpePruefung (leistungW : Nat) (vorStichtag : Bool) : Intervall 
 def inspektionVerordnung (leistungW : Nat) : Intervall :=
   if 70000 < leistungW then .jahre 12 else .nichtGeregelt
 
-/-- § 36a Abs 1 und 2 Bgld. HKG (seit 24. November 2026), ohne die nicht gelesenen Ausnahmen des § 36b: über 70 kW alle fünf, über 290 kW alle drei Jahre. -/
+/-- § 36a Abs 1 und 2 Bgld. HKG (seit 24. November 2026), ohne die Ausnahmen des § 36b (siehe `Feuerungsanlagen.inspektionAusgenommen`): über 70 kW alle fünf, über 290 kW alle drei Jahre. -/
 def inspektionGesetz (leistungW : Nat) : Intervall :=
   if 290000 < leistungW then .jahre 3
   else if 70000 < leistungW then .jahre 5

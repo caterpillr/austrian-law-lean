@@ -34,7 +34,9 @@ Wie in `Feuerungsanlagen`, abgefragt am 30. Dezember 2026: 0 Treffer. Dieses Mod
 * **Die erste umfassende Überprüfung kleiner Anlagen mit nicht standardisierten Brennstoffen steht in Z 20 nicht.** Z 20 nennt § 28
   Abs 5 und 6, nicht Abs 1; Abs 5 erfasst Anlagen über 400 kW und Blockheizkraftwerke (`z20 = offen`).
 * **Z 20 und Z 34 verweisen ins Leere.** § 26 hat vier Absätze, Z 20 nennt auch Abs 5; § 37 hat neun Absätze, Z 34 nennt Abs 10.
-  In der Fassung bis zum 28. September 2021 hatte § 26 fünf Absätze.
+  In der Fassung bis zum 28. September 2021 hatte § 26 fünf Absätze. Z 20 nennt außerdem § 25 Abs 5 (heute die Empfehlung einer
+  Energieberatung durch das Prüforgan; die Pflicht zu veranlassen steht in § 25 Abs 4, den Z 20 nicht nennt) und § 27 Abs 4 (wann
+  Grenzwerte eingehalten sind, keine Pflicht zu veranlassen).
 
 ## Nicht modelliert
 
@@ -128,6 +130,9 @@ theorem z20_kleine_nichtstandard :
     z20 musterGasheizung false .nein ⟨2027, 1, 1⟩ = .nein ∧
     z20 musterGasheizung true .ja ⟨2021, 9, 28⟩ = .offen ∧
     z20 { musterGasheizung with einzelraumheizgeraet := true } false .ja ⟨2027, 1, 1⟩ = .offen ∧
-    z20 { musterGasheizung with einzelraumheizgeraet := true } true .ja ⟨2027, 1, 1⟩ = .ja := by decide
+    z20 { musterGasheizung with einzelraumheizgeraet := true } true .ja ⟨2027, 1, 1⟩ = .ja ∧
+    z20 { musterGasheizung with nennwaermeW := 400000, nichtStandardisiert := true } true .ja ⟨2027, 1, 1⟩ = .offen ∧
+    z20 { musterGasheizung with nennwaermeW := 400001, nichtStandardisiert := true } true .ja ⟨2027, 1, 1⟩ = .ja ∧
+    z20 { musterGasheizung with bhkw := true, nichtStandardisiert := true } true .ja ⟨2027, 1, 1⟩ = .ja := by decide
 
 end AustrianLawLean.BgldHKV.Strafen

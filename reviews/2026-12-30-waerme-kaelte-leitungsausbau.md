@@ -1,5 +1,7 @@
 # Review: Wärme- und Kälteleitungsausbaugesetz (WKLAG, Fragen/WaermeKaelteleitung), 30. 12. 2026
 
+> Nachtrag: Teile dieses Berichts sind durch die zweite Prüfung teilweise überholt; maßgeblich ist `reviews/2026-12-30-waerme-kaelte-leitungsausbau-pr.md`.
+
 Grundlage: RIS-Texte im Zwischenspeicher (§§ 2, 4, 5, 6, 8, 15). Klassen: 1 = falsches Ergebnis für eine Person, 2 = falsche Aussage
 oder fehlende Bedingung in Prosa oder Kopf, 3 = Kleinigkeit. Keine Rechtsauskunft.
 

@@ -60,6 +60,19 @@
       "kurz": "PrTaxG",
       "gesetzesnummer": "10009421",
       "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40250475",
+      "hash": "sha256:1c9de77ba9ffe870e1c587f6f2f9263e4714b5546d4ad15f66afb5b0c5527cb5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/PrTaxG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "PrTaxG",
+      "gesetzesnummer": "10009421",
+      "art": "§",
       "nummer": "6a",
       "dokumentnummer": "NOR40146768",
       "hash": "sha256:17e5e333cc23e42fc7841557ed27b582aa40500394b412eae8bc5fde3005ae80",

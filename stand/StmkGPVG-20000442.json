@@ -4,6 +4,20 @@
   "indizes": [],
   "normen": [
     {
+      "kurz": "StmkGPVG",
+      "gesetzesnummer": "20000442",
+      "art": "§",
+      "land": "Steiermark",
+      "nummer": "1",
+      "dokumentnummer": "LST40034339",
+      "hash": "sha256:82aeb8a36b59bf9848bcb38792c8bb9ac759e3b5835ea6bc8bc4ef6deb49b156",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkGPVG/Wahl.lean"
+      ]
+    },
+    {
       "land": "Steiermark",
       "kurz": "StmkGPVG",
       "gesetzesnummer": "20000442",

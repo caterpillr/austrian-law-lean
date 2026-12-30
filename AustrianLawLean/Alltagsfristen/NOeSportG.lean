@@ -29,7 +29,7 @@ def beginn : Zeile → Beginn
   | .fortbetriebAnzeigen => .todVersicherten
 
 def frei : Zeile → Frei
-  | .fortbetriebAnzeigen => .auchHeiligabend
+  | .fortbetriebAnzeigen => .offen
 
 /-- Zwei Monate ab dem Tod (3. März 2026, der 3. Mai ist ein Sonntag): am 4. Mai rechtzeitig, am 5. Mai nicht. -/
 theorem noe_sport_fortbetrieb_zwei_monate :

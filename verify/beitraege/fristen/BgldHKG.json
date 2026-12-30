@@ -1,1 +1,1 @@
-{"modul": "AustrianLawLean/Alltagsfristen/BgldHKG.lean", "ab_wann": {"inbetriebnahmeAnlage": "Inbetriebnahme", "behebungsfristBeginn": "Feststellung des Mangels"}, "zeilen": [{"summe": "cfb308b269", "id": "heizungMelden"}, {"summe": "6696b347f0", "id": "heizungSanieren"}]}
+{"modul": "AustrianLawLean/Alltagsfristen/BgldHKG.lean", "ab_wann": {"inbetriebnahmeAnlage": "Inbetriebnahme", "behebungsfristBeginn": "Feststellung des Mangels"}, "zeilen": [{"summe": "2a69300761", "id": "heizungMelden"}, {"summe": "8caf860ac0", "id": "heizungSanieren"}]}

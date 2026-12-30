@@ -1,5 +1,7 @@
 # Review: Gemeinde-Personalvertretungsgesetz 1994 (Steiermark), Wahl und Fragen
 
+> Nachtrag: Teile dieses Berichts sind durch die zweite Prüfung teilweise überholt; maßgeblich ist `reviews/2026-12-30-personalvertretung-gemeinde-stmk-tirol-pr.md`.
+
 Geprüft: `StmkGPVG/Wahl.lean` (W), `Fragen/PersonalvertretungGemeinde.lean` (F), PRUEFBLATT.md, ABGLEICH.md gegen den lokalen Gesetzestext. Kein Lean-Lauf; die Gegenbeispiele sind am Code nachgerechnet.
 
 ## Funde
