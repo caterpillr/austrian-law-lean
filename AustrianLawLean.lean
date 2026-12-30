@@ -5672,6 +5672,7 @@ import AustrianLawLean.SchUG.AufsteigenSonderfaelle
 import AustrianLawLean.SchUG.Aufzeichnungen
 import AustrianLawLean.SchUG.Ausschluss
 import AustrianLawLean.SchUG.AusserordentlicheAufnahme
+import AustrianLawLean.SchUG.DiagrammAufsteigen
 import AustrianLawLean.SchUG.Eltern
 import AustrianLawLean.SchUG.Elternpflichten
 import AustrianLawLean.SchUG.Entscheidungsfristen
@@ -6317,7 +6318,9 @@ import AustrianLawLean.StRegG.Aufnahme
 import AustrianLawLean.StRegG.Auskunft
 import AustrianLawLean.StRegG.Loeschung
 import AustrianLawLean.StRegG.Mitteilungen
+import AustrianLawLean.StudFG.Antrag
 import AustrianLawLean.StudFG.Beihilfe
+import AustrianLawLean.StudFG.DiagrammStudienbeihilfe
 import AustrianLawLean.StudFG.Meldung
 import AustrianLawLean.StudFG.Studienwechsel
 import AustrianLawLean.StudHG.Ausnahmen
@@ -6752,6 +6755,7 @@ import AustrianLawLean.UbG.Voraussetzungen
 import AustrianLawLean.UeberbrG.Anspruch
 import AustrianLawLean.UFGAE.Beguenstigte
 import AustrianLawLean.UFGAE.Zuwendung
+import AustrianLawLean.UG.DiagrammStudienbeitrag
 import AustrianLawLean.UG.Pruefungen
 import AustrianLawLean.UG.Studienbeitrag
 import AustrianLawLean.UG.Studium

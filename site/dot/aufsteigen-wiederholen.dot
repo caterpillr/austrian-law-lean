@@ -1,0 +1,27 @@
+digraph "Bild 5a: Muss oder darf ich wiederholen?\nUnsicher? In der Schule fragen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 5a: Muss oder darf ich wiederholen?\nUnsicher? In der Schule fragen."; labelloc=t; fontname="Helvetica";
+  "berechtigt" [label="Dürfen Sie\naufsteigen (auch\nnach der\nWiederholungsprüfung)?", URL="docs/AustrianLawLean/SchUG/Aufsteigen.html#AustrianLawLean.SchUG.Aufsteigen.wiederholung", tooltip="Dürfen Sie aufsteigen (auch nach der Wiederholungsprüfung)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245004/NOR40245004.html", fillcolor="#dbe9f7"];
+  "vier" [label="Erste Klasse einer\nberufsbildenden\nmittleren oder\nhöheren Schule, und\n4 oder mehr „Nicht\ngenügend“?", URL="docs/AustrianLawLean/SchUG/Schuldauer.html#AustrianLawLean.SchUG.Schuldauer.endetNachErsterStufe", tooltip="Erste Klasse einer berufsbildenden mittleren oder höheren Schule, und 4 oder mehr „Nicht genügend“?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40247615/NOR40247615.html", fillcolor="#f2f2f2"];
+  "platz" [label="Bekommen an dieser\nSchule alle\nBewerber für die 1.\nKlasse einen Platz?", URL="docs/AustrianLawLean/SchUG/Schuldauer.html#AustrianLawLean.SchUG.Schuldauer.endetNachErsterStufe", tooltip="Bekommen an dieser Schule alle Bewerber für die 1. Klasse einen Platz?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40185164/NOR40185164.html", fillcolor="#f2f2f2"];
+  "pflicht" [label="Volksschule,\nMittelschule,\nPolytechnische,\nSonderschule oder\nBerufsschule?", URL="docs/AustrianLawLean/SchUG/Schuldauer.html#AustrianLawLean.SchUG.Schuldauer.pflichtschuleInHoechstdauer", tooltip="Volksschule, Mittelschule, Polytechnische, Sonderschule oder Berufsschule?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40212102/NOR40212102.html", fillcolor="#f2f2f2"];
+  "k-zu-bild6" [label="Sie müssen nicht\nwiederholen.\nFreiwillig\nwiederholen: Bild\n6.", URL="docs/AustrianLawLean/SchUG/Aufsteigen.html#AustrianLawLean.SchUG.Aufsteigen.wiederholung", tooltip="Sie müssen nicht wiederholen. Freiwillig wiederholen: Bild 6.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245004/NOR40245004.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-w5b" [label="Weiter mit Bild 5b.", URL="docs/AustrianLawLean/SchUG/Schuldauer.html#AustrianLawLean.SchUG.Schuldauer.hoechstdauer", tooltip="Weiter mit Bild 5b.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40212102/NOR40212102.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-vier" [label="Der Schulbesuch\ndort endet. Eine\nSchule derselben\nFachrichtung darf\nSie nicht\naufnehmen, eine\nandere Fachrichtung\nschon.\nSchulpflichtige\nbleiben\nschulpflichtig.", URL="docs/AustrianLawLean/SchUG/Schuldauer.html#AustrianLawLean.SchUG.Schuldauer.endetNachErsterStufe", tooltip="Der Schulbesuch dort endet. Eine Schule derselben Fachrichtung darf Sie nicht aufnehmen, eine andere Fachrichtung schon. Schulpflichtige bleiben schulpflichtig.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40247615/NOR40247615.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-vier-offen" [label="Offen: Fragen Sie\nin der Schule, ob\nalle Bewerber für\ndie 1. Klasse einen\nPlatz bekommen. Nur\ndann dürfen Sie\nwiederholen.", URL="docs/AustrianLawLean/SchUG/Schuldauer.html#AustrianLawLean.SchUG.Schuldauer.endetNachErsterStufe", tooltip="Offen: Fragen Sie in der Schule, ob alle Bewerber für die 1. Klasse einen Platz bekommen. Nur dann dürfen Sie wiederholen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40185164/NOR40185164.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-pflicht" [label="Offen: Wie lange Sie\nbleiben dürfen:\nPflichtschule meist\nbis zum Ende des\nJahres nach der\nSchulpflicht (mit\nFörderbedarf oder\nohne Abschluss auch\nlänger), Berufsschule\nbis zum Ende der\nLehre. Ob Sie\nwiederholen, fragen\nSie in der Schule.", URL="docs/AustrianLawLean/SchUG/Schuldauer.html#AustrianLawLean.SchUG.Schuldauer.pflichtschuleInHoechstdauer", tooltip="Offen: Wie lange Sie bleiben dürfen: Pflichtschule meist bis zum Ende des Jahres nach der Schulpflicht (mit Förderbedarf oder ohne Abschluss auch länger), Berufsschule bis zum Ende der Lehre. Ob Sie wiederholen, fragen Sie in der Schule.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40212102/NOR40212102.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-wdh-offen" [label="Offen: Fragen Sie\nin der Schule. Wer\nnoch nicht\nentschieden hat:\nauch gegen das\nNicht-Aufsteigen\nkann man in 5 Tagen\nWiderspruch erheben\n(Bild 7).", URL="docs/AustrianLawLean/SchUG/Aufsteigen.html#AustrianLawLean.SchUG.Aufsteigen.wiederholung", tooltip="Offen: Fragen Sie in der Schule. Wer noch nicht entschieden hat: auch gegen das Nicht-Aufsteigen kann man in 5 Tagen Widerspruch erheben (Bild 7).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245004/NOR40245004.html", fillcolor="#d0d0d0", peripheries=2];
+  "berechtigt" -> "k-zu-bild6" [label="ja"];
+  "berechtigt" -> "vier" [label="nein"];
+  "vier" -> "platz" [label="ja"];
+  "platz" -> "k-w5b" [label="ja"];
+  "platz" -> "k-vier" [label="nein"];
+  "platz" -> "k-vier-offen" [label="unklar"];
+  "vier" -> "pflicht" [label="nein"];
+  "pflicht" -> "k-pflicht" [label="ja"];
+  "pflicht" -> "k-w5b" [label="nein"];
+  "pflicht" -> "k-wdh-offen" [label="unklar"];
+  "vier" -> "k-wdh-offen" [label="unklar"];
+}

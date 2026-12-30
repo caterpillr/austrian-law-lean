@@ -1,0 +1,13 @@
+digraph "Bild 6: Antrag und Frist" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 6: Antrag und Frist"; labelloc=t; fontname="Helvetica";
+  "frist" [label="Ist heute Antragsfrist?\nWintersemester: 20.\nSeptember bis 15.\nDezember. Sommersemester:\n20. Februar bis 15. Mai.", URL="docs/AustrianLawLean/StudFG/Antrag.html#AustrianLawLean.StudFG.Antrag.inAntragsfrist", tooltip="Ist heute Antragsfrist? Wintersemester: 20. September bis 15. Dezember. Sommersemester: 20. Februar bis 15. Mai.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244275/NOR40244275.html", fillcolor="#dbe9f7"];
+  "k-antrag-jetzt" [label="Jetzt bei der\nStipendienstelle\nbeantragen. Ob Sie\nbedürftig sind, rechnet\ndie Stelle. Der Antrag\ngilt weiter, solange der\nAnspruch ununterbrochen\nbesteht.", URL="docs/AustrianLawLean/StudFG/Antrag.html#AustrianLawLean.StudFG.Antrag.wirkung", tooltip="Jetzt bei der Stipendienstelle beantragen. Ob Sie bedürftig sind, rechnet die Stelle. Der Antrag gilt weiter, solange der Anspruch ununterbrochen besteht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244275/NOR40244275.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-antrag-spaet" [label="Trotzdem stellen: Nach\nFristende gibt es die\nBeihilfe ab dem\nAntragsmonat (vor der\nFrist: ab Fristbeginn).\nBei Versäumnis auch\nWiedereinsetzung möglich.", URL="docs/AustrianLawLean/StudFG/Antrag.html#AustrianLawLean.StudFG.Antrag.wirkung", tooltip="Trotzdem stellen: Nach Fristende gibt es die Beihilfe ab dem Antragsmonat (vor der Frist: ab Fristbeginn). Bei Versäumnis auch Wiedereinsetzung möglich.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244275/NOR40244275.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-antrag-offen" [label="Offen: Stellen Sie den\nAntrag sofort. Poststempel\nam letzten Tag gilt als\nrechtzeitig.", URL="docs/AustrianLawLean/StudFG/Antrag.html#AustrianLawLean.StudFG.Antrag.inAntragsfrist", tooltip="Offen: Stellen Sie den Antrag sofort. Poststempel am letzten Tag gilt als rechtzeitig.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244275/NOR40244275.html", fillcolor="#d0d0d0", peripheries=2];
+  "frist" -> "k-antrag-jetzt" [label="ja"];
+  "frist" -> "k-antrag-spaet" [label="nein"];
+  "frist" -> "k-antrag-offen" [label="unklar"];
+}

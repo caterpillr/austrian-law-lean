@@ -1,0 +1,13 @@
+digraph "Bild 5c: Wartezeit" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 5c: Wartezeit"; labelloc=t; fontname="Helvetica";
+  "warte" [label="Haben Sie im neuen Studium\nschon so viele Semester\nwie im alten (anerkannte\nPrüfungen verkürzen,\naufrunden)?", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.wartezeit", tooltip="Haben Sie im neuen Studium schon so viele Semester wie im alten (anerkannte Prüfungen verkürzen, aufrunden)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244263/NOR40244263.html", fillcolor="#dbe9f7"];
+  "k-warte-vorbei" [label="Der Wechsel zählt nicht\nmehr. Auch den Nachweis\naus dem alten Studium\nprüfen, dann Bild 6.", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.wartezeit", tooltip="Der Wechsel zählt nicht mehr. Auch den Nachweis aus dem alten Studium prüfen, dann Bild 6.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244263/NOR40244263.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-sperre" [label="Derzeit keine\nStudienbeihilfe. Wenn Sie\nso viele Semester wie im\nalten Studium im neuen\nhinter sich haben, können\nSie wieder ansuchen.", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.wartezeit", tooltip="Derzeit keine Studienbeihilfe. Wenn Sie so viele Semester wie im alten Studium im neuen hinter sich haben, können Sie wieder ansuchen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244263/NOR40244263.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-wechsel-offen" [label="Offen: Fragen Sie bei der\nStipendienstelle, bevor\nSie weiter wechseln, und\nmelden Sie jeden Wechsel\nbinnen 2 Wochen.", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.gruende", tooltip="Offen: Fragen Sie bei der Stipendienstelle, bevor Sie weiter wechseln, und melden Sie jeden Wechsel binnen 2 Wochen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244263/NOR40244263.html", fillcolor="#d0d0d0", peripheries=2];
+  "warte" -> "k-warte-vorbei" [label="ja"];
+  "warte" -> "k-sperre" [label="nein"];
+  "warte" -> "k-wechsel-offen" [label="unklar"];
+}
