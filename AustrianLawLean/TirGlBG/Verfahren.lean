@@ -8,7 +8,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Fassung vom 29. Dezember 2026 (Gesetzesnummer 20001057). Quellen (RIS, Landesnormen, CC BY 4.0): § 11b
 (LTI40056159), § 11c (LTI40056160), § 16 (LTI40054466), § 17 (LTI40054467), § 23 (LTI40056127; vorher LTI40054473), § 42
-(LTI40056137; vorher LTI40054492), § 46 (LTI40056141), § 56 (LTI40056147; die Literae b bis d kamen mit dem 12. 11. 2026, vorher LTI40054506), § 88 (LTI40056157).
+(LTI40056137; vorher LTI40054492), § 46 (LTI40056141; vorher LTI40054496, in Abs 1 noch ohne Eltern und pflegende Angehörige), § 56 (LTI40056147; die Literae b bis d kamen mit dem 12. 11. 2026, vorher LTI40054506), § 88 (LTI40056157).
 
 ## Geltungsbeginn
 
@@ -46,7 +46,8 @@ Funktionen ohne Datum des Vorfalls prüfen den Geltungsbeginn nicht; sie gelten 
 
 ## Rechtsprechung
 
-Die Normsuche des VwGH zum Gesetz ergab am 30. 12. 2026 sechs Rechtssätze zu drei Geschäftszahlen. Fünf davon sind gelesen;
+Die Normsuche des VwGH zum Vorgängergesetz (Tiroler Landes-Gleichbehandlungsgesetz 2005, außer Kraft seit 1. 6. 2026, § 88 Abs 2)
+ergab am 30. 12. 2026 sechs Rechtssätze zu drei Geschäftszahlen; ihre Paragraphenangaben meinen dieses Gesetz. Fünf sind gelesen;
 keiner geht für die hier modellierten Regeln über den Gesetzestext hinaus, darum folgt daraus kein eigener Satz.
 
 * VwGH 15. 9. 2025, Ra 2024/12/0055 (ECLI:AT:VWGH:2025:RA2024120055.L01), und VwGH 14. 5. 2025, Ra 2024/12/0082
