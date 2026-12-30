@@ -17,7 +17,6 @@ Studienbeihilfen-Valorisierungsverordnung 2026 (BGBl. II Nr. 221/2026): Zuverdie
 * Die Höhe der Zuverdienstgrenze für 2027: Sie ist noch nicht festgesetzt.
 
 * @nicht-modelliert 10009824/p15/abs1: Berücksichtigung von Vorstudien bei der Anspruchsdauer.
-* @nicht-modelliert 10009824/p15/abs4: Vorstudium mit Studienbeihilfe im zweiten oder dritten Abschnitt.
 * @nicht-modelliert 10009824/p15/abs5: Verlängerung der Fristen durch Dienst, Krankheit, Schwangerschaft oder Kind.
 * @nicht-modelliert 10009824/p39/abs1: Antragsprinzip und Fortwirkung des Antrags.
 * @nicht-modelliert 10009824/p39/abs3: Zuständige Stelle.
@@ -64,6 +63,11 @@ def masterTrotzBachelor (monateSeitAbschluss semesterUeberschritten : Nat) : Boo
 def doktoratTrotzAbschluss (monateSeitAbschluss ueberDiplomOderBachelor ueberMaster : Nat) : Bool :=
   decide (monateSeitAbschluss ≤ 24) && decide (ueberDiplomOderBachelor ≤ 3) && decide (ueberMaster ≤ 2)
 
+/-- § 15 Abs 4: Wurde für den zweiten oder dritten Studienabschnitt eines Vorstudiums Beihilfe bezogen, besteht außer in den
+    Fällen des § 17 Abs 2 kein Anspruch.
+    @key p15/abs4/satz1 -/
+def vorstudiumAbschnittErlaubt (bezogenZweiterOderDritter ausnahmeAbs2 : Bool) : Bool := !bezogenZweiterOderDritter || ausnahmeAbs2
+
 /-- Die Zuverdienstgrenze für das Kalenderjahr 2026 in Euro (BGBl. II Nr. 221/2026 § 2), anteilig für `monate` Monate mit Studienbeihilfe (§ 29 Satz 1), auf ganze Euro abgerundet.
     @key p29 -/
 def zuverdienstgrenze2026 (monate : Nat) : Nat := 17677 * min monate 12 / 12
@@ -79,6 +83,9 @@ theorem master_grenzen :
     masterTrotzBachelor 30 3 = true ∧ masterTrotzBachelor 31 0 = false ∧ masterTrotzBachelor 0 4 = false ∧
     doktoratTrotzAbschluss 24 3 2 = true ∧ doktoratTrotzAbschluss 25 0 0 = false ∧ doktoratTrotzAbschluss 0 4 0 = false ∧ doktoratTrotzAbschluss 0 0 3 = false := by
   decide
+
+theorem vorstudium_abschnitt :
+    vorstudiumAbschnittErlaubt false false = true ∧ vorstudiumAbschnittErlaubt true false = false ∧ vorstudiumAbschnittErlaubt true true = true := by decide
 
 theorem zuverdienst_aliquot : zuverdienstgrenze2026 12 = 17677 ∧ zuverdienstgrenze2026 6 = 8838 ∧ zuverdienstgrenze2026 24 = 17677 := by decide
 

@@ -301,6 +301,29 @@ def studienerfolgNachgewiesen (art : Studienart) (semester ects : Nat) : Option 
   | .ects n => some (decide (n ≤ ects))
   | .nichtModelliert => none
 
+/-- § 20 Abs 1 Z 2 und 4 bei Diplomstudien mit Studienabschnitten: nach den ersten beiden Semestern 30 ECTS, ab sechs
+    zurückgelegten Semestern 90 ECTS, wenn der erste Abschnitt mindestens sechs Semester Studienzeit hat. Die 120 ECTS
+    (Z 4a) gelten nur ohne Abschnitte. Die Diplomprüfung je Abschnitt (Z 3) rechnet das Modell nicht.
+    @key p20/abs1/z4 -/
+def nachweisAbschnitt (ersterAbschnittSemester semester : Nat) : Nachweis :=
+  if semester < 2 then .zulassungGenuegt
+  else if 6 ≤ ersterAbschnittSemester ∧ 6 ≤ semester then .ects 90 else .ects 30
+
+/-- Beispiele: erster Abschnitt mit vier Semestern: auch nach acht Semestern 30; mit sechs: ab dem sechsten 90, nie 120. -/
+example :
+    nachweisAbschnitt 4 8 = .ects 30 ∧ nachweisAbschnitt 6 6 = .ects 90 ∧ nachweisAbschnitt 6 5 = .ects 30 ∧
+    nachweisAbschnitt 6 12 = .ects 90 ∧ nachweisAbschnitt 6 1 = .zulassungGenuegt := by
+  decide
+
+/-- § 18 Abs 1 und 4: Anspruchsdauer eines Studienabschnitts in Semestern. Wurde die erste Diplomprüfung in der vorgesehenen
+    Studienzeit abgelegt (Diplomstudium, zweiter Abschnitt; bei drei Abschnitten entsprechend die zweite), ein Semester mehr.
+    @key p18/abs4/satz1 -/
+def anspruchsdauerAbschnitt (vorgesehenSemester : Nat) (vorigePruefungRechtzeitig : Bool) : Nat :=
+  anspruchsdauer vorgesehenSemester + (if vorigePruefungRechtzeitig then 1 else 0)
+
+/-- Beispiel: Abschnitt mit vier Semestern: fünf, nach rechtzeitiger erster Diplomprüfung sechs. -/
+example : anspruchsdauerAbschnitt 4 false = 5 ∧ anspruchsdauerAbschnitt 4 true = 6 := by decide
+
 /-- § 20 Abs 2: Die erste Diplomprüfung muss innerhalb der zweifachen vorgesehenen Studienzeit
     plus einem Semester abgelegt sein. -/
 def diplomFristEingehalten (vorgesehenSemester semesterBisPruefung : Nat) : Bool :=
