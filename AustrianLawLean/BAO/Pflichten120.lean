@@ -18,13 +18,18 @@ Zitate:
 * **§ 121a Abs 5 BAO** (bis 31. 12. 2026): „Anzeigen sind auf elektronischem Weg zu übermitteln, es sei denn, dass die elektronische Übermittlung nicht zumutbar ist.“ (ab 1. 1. 2027): „Die Anzeige hat durch Übermittlung des amtlichen elektronischen Formulars im Verfahren FinanzOnline zu erfolgen, es sei denn die elektronische Übermittlung ist nicht zumutbar.“
 * **§ 122 BAO:** „Wer Gegenstände herstellen oder gewinnen will, an deren Herstellung, Gewinnung, Wegbringung oder Verbrauch eine Abgabepflicht geknüpft ist, hat dies der Abgabenbehörde vor Eröffnung des Betriebes anzuzeigen.“ „Wer Erzeugnisse oder Waren, für die eine Abgabenbegünstigung unter einer Bedingung gewährt worden ist, in einer Weise verwenden will, die der Bedingung nicht entspricht, hat dies vorher der Abgabenbehörde anzuzeigen.“
 * **§ 124 BAO:** „Wer nach dem Unternehmensgesetzbuch oder anderen gesetzlichen Vorschriften zur Führung und Aufbewahrung von Büchern oder Aufzeichnungen verpflichtet ist, hat diese Verpflichtungen auch im Interesse der Abgabenerhebung zu erfüllen.“
-* **§ 125 Abs 1 BAO** (Auszug): „dessen Umsatz (Abs. 2) in zwei aufeinander folgenden Kalenderjahren jeweils 700 000 Euro überstiegen hat, verpflichtet, für Zwecke der Erhebung der Abgaben vom Einkommen Bücher zu führen und auf Grund jährlicher Bestandsaufnahmen regelmäßig Abschlüsse zu machen.“
+* **§ 125 Abs 1 BAO** (Auszug): „dessen Umsatz (Abs. 2) in zwei aufeinander folgenden Kalenderjahren jeweils 700 000 Euro überstiegen hat, verpflichtet, für Zwecke der Erhebung der Abgaben vom Einkommen Bücher zu führen und auf Grund jährlicher Bestandsaufnahmen regelmäßig Abschlüsse zu machen.“ (bis 31. Dezember 2026; ab 1. Jänner 2027 ‚eine Million‘ statt ‚700 000‘, BGBl. I Nr. 129/2026, Art 13 Z 7a: „In § 125 Abs. 1 wird die Zahl „700 000“ durch die Wortfolge „eine Million“ ersetzt.“)
+* **§ 323 Abs 93 BAO** (Auszug, BGBl. I Nr. 129/2026): „Für die Anwendung des § 125 ab dem Kalenderjahr 2027 ist hinsichtlich der in den Jahren 2025 und 2026 ausgeführten Umsätze bereits auf die erhöhte Umsatzgrenze abzustellen.“ Die RIS-Gesamtfassung zum 2. Jänner 2027 zeigte beides am 30. Dezember 2026 noch nicht; gelesen ist die Kundmachung im BGBl.
 * **§ 125 Abs 3 und 4 BAO:** „Sind die Voraussetzungen des Abs. 1 erfüllt, tritt die Verpflichtung nach Abs. 1 mit Beginn des darauf zweitfolgenden Kalenderjahres ein, sofern sie nicht gemäß Abs. 4 aufgehoben wird.“ „Eine nach Abs. 1 eingetretene Verpflichtung erlischt, wenn die dort genannte Grenze in zwei aufeinanderfolgenden Kalenderjahren nicht überschritten wird, mit Beginn des darauffolgenden Kalenderjahres.“ „Macht der Unternehmer glaubhaft, dass die Grenze des Abs. 1 nur vorübergehend und auf Grund besonderer Umstände überschritten worden ist“.
 * **§ 126 Abs 2 BAO** (Auszug): „soweit sie weder nach §§ 124 oder 125 zur Führung von Büchern verpflichtet sind, noch ohne gesetzliche Verpflichtung Bücher führen und soweit Abgabenvorschriften nicht anderes bestimmen“, „ihre Betriebseinnahmen und Betriebsausgaben aufzuzeichnen und zum Ende eines jeden Jahres zusammenzurechnen.“
 * **§ 127 BAO:** „Gewerbliche Unternehmer sind verpflichtet, für steuerliche Zwecke ein Wareneingangsbuch zu führen.“ „die nach §§ 124 oder 125 zur Führung von Büchern verpflichtet sind,“ „die Bücher ohne gesetzliche Verpflichtung führen und auf Grund jährlicher Bestandsaufnahmen regelmäßig Abschlüsse machen;“ „die durch eine gesetzliche Vorschrift zur Führung von dem Wareneingangsbuch im wesentlichen entsprechenden Aufzeichnungen verpflichtet sind.“
 * **§ 128 Abs 1 BAO:** „Waren, die nach der Art des Betriebes üblicherweise zur gewerblichen Weiterveräußerung erworben werden, sind auch dann einzutragen, wenn sie für betriebsfremde Zwecke verwendet werden.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+Die Grenze hängt am Kalenderjahr, in dem § 125 angewendet wird: bis 2026 gilt 700 000 Euro, ab 2027 eine Million, auch für die
+Umsätze 2025 und 2026 (§ 323 Abs 93). Welche Grenze für den Umsatz 2024 gilt, der 2027 noch mitzählt, sagt der Text nicht.
+Die Grenze des § 189 UGB ist gleich hoch, der Übergang aber anders (`UGB.Rechnungslegung.pflicht`, § 906 Abs 58 UGB).
 
 § 125 Abs 1 in der Fassung BGBl I 96/2020 gilt ab 1. Jänner 2020; nach § 323 Abs 68 BAO werden für Jahre ab 2020 auch die
 Umsätze 2018 und 2019 an der neuen Grenze gemessen. Eine Einheitswertgrenze nennt der geltende Text nicht. § 126 Abs 3
@@ -43,13 +48,16 @@ betreffen überwiegend ältere Fassungen mit anderen Grenzen. Zu §§ 120a, 122,
 
 * **Befund:** Wer nach dem UGB Bücher führen muss, muss das auch für die Steuer, sobald die Pflicht nach dem UGB besteht; die eigene Grenze mit zwei Jahren Vorlauf gilt nur für
   Land- und Forstwirtschaft und wirtschaftliche Geschäftsbetriebe (`bao_buchfuehrung_ugb`, `bao_buchfuehrung_beispiele`).
+* **Befund:** Ab 2027 gilt für diese Betriebe eine Million statt 700 000 Euro, auch für die Umsätze 2025 und 2026
+  (`bao_buchfuehrung_ab_2027`).
 * **Befund:** Gewerbliche Unternehmer führen ein Wareneingangsbuch nur, wenn sie weder Bücher führen noch gleichwertige Aufzeichnungen haben (`bao_wareneingangsbuch_beispiele`).
 
 ## Annahmen und Lesarten
 
 * Das Jahr ist die Jahreszahl; die Umsätze sind in Cent und schon um die nicht zählenden Umsätze bereinigt.
 * Vor 2020 sagt `pflicht` nichts (`none`, andere Grenzen). Hängt das Ergebnis ab 2020 davon ab, ob die Pflicht schon nach altem Recht
-  bestand (auch: Umsatz 2017), bleibt es ebenfalls bei `none`.
+  bestand (auch: Umsatz 2017), bleibt es ebenfalls bei `none`. Ebenso, wenn es 2027 oder später davon abhängt, ob der Umsatz 2024
+  an 700 000 Euro oder an einer Million gemessen wird.
 * Die Aufhebung der Pflicht nach Abs 4 ist eine Wertung (‚nur vorübergehend und auf Grund besonderer Umstände‘).
 * Die Buchführungspflicht gilt, bis sie erlischt: Sie bleibt, solange nicht zwei Jahre hintereinander die Grenze nicht
   überschritten wird.
@@ -157,8 +165,11 @@ theorem bao_anzeigefrist_beispiele :
 
 /-! ## Buchführung nach § 125 BAO -/
 
-/-- Die Grenze des § 125 Abs 1, 700 000 Euro, in Cent. -/
-def grenzeCent : Nat := 70000000
+/-- Die Grenze des § 125 Abs 1 in Cent für die Anwendung im Kalenderjahr `j` auf den Umsatz des Jahres `y`: 700 000 Euro, ab der
+    Anwendung im Jahr 2027 eine Million, auch für die Umsätze 2025 und 2026 (§ 323 Abs 93). `neu2024` ist die Lesart, dass auch
+    ein Umsatz vor 2025 an der neuen Grenze gemessen wird (im Text nicht geregelt). -/
+def grenzeCent (j y : Nat) (neu2024 : Bool) : Nat :=
+  if 2027 ≤ j ∧ (2025 ≤ y ∨ neu2024 = true) then 100000000 else 70000000
 
 /-- Art des Betriebs. -/
 inductive Betriebsart where
@@ -186,23 +197,28 @@ def zaehltAlsUmsatz (ustOderAusland unmittelbarZweckdienlich inZ1bis4 : Bool) : 
   ustOderAusland && !(!unmittelbarZweckdienlich && inZ1bis4)
 
 /-- § 125 Abs 3 Satz 1: Tritt die Pflicht im Jahr `j` ein? Die Umsätze der Jahre `j-3` und `j-2` überstiegen die Grenze. -/
-def eintritt (u : Nat → Nat) (j : Nat) : Bool := decide (grenzeCent < u (j - 3)) && decide (grenzeCent < u (j - 2))
+def eintritt (u : Nat → Nat) (j : Nat) (neu2024 : Bool) : Bool :=
+  decide (grenzeCent j (j - 3) neu2024 < u (j - 3)) && decide (grenzeCent j (j - 2) neu2024 < u (j - 2))
 
 /-- § 125 Abs 3 Satz 2: Erlischt die Pflicht im Jahr `j`? Die Jahre `j-2` und `j-1` überstiegen die Grenze nicht. -/
-def erloschen (u : Nat → Nat) (j : Nat) : Bool := decide (u (j - 2) ≤ grenzeCent) && decide (u (j - 1) ≤ grenzeCent)
+def erloschen (u : Nat → Nat) (j : Nat) (neu2024 : Bool) : Bool :=
+  decide (u (j - 2) ≤ grenzeCent j (j - 2) neu2024) && decide (u (j - 1) ≤ grenzeCent j (j - 1) neu2024)
 
 /-- Die Pflicht im Jahr `2020 + k`, wenn sie nach altem Recht bestand (`start`) oder nicht. -/
-def verlauf (u : Nat → Nat) (start : Bool) : Nat → Bool
-  | 0 => start && !erloschen u 2020
-  | k + 1 => eintritt u (2021 + k) || (verlauf u start k && !erloschen u (2021 + k))
+def verlauf (u : Nat → Nat) (start neu2024 : Bool) : Nat → Bool
+  | 0 => start && !erloschen u 2020 neu2024
+  | k + 1 => eintritt u (2021 + k) neu2024 || (verlauf u start neu2024 k && !erloschen u (2021 + k) neu2024)
 
 /-- § 125 Abs 1 und 3: Besteht im Jahr `j` die Buchführungspflicht? `u` gibt den Umsatz je Jahreszahl. Vor 2020, oder wenn das
-    Ergebnis von der Lage nach altem Recht abhängt, `none`.
+    Ergebnis von der Lage nach altem Recht oder von der Lesart zum Umsatz 2024 abhängt, `none`.
     @key 10003940/p125/abs3/satz1
     @key 10003940/p125/abs3/satz2 -/
 def pflicht (u : Nat → Nat) (j : Nat) : Option Bool :=
   if j < 2020 then none
-  else if verlauf u false (j - 2020) == verlauf u true (j - 2020) then some (verlauf u true (j - 2020)) else none
+  else
+    let k := j - 2020
+    let a := verlauf u true false k
+    if a == verlauf u false false k && a == verlauf u false true k && a == verlauf u true true k then some a else none
 
 /-- § 125 Abs 4: Ist eine eingetretene Pflicht auf Antrag aufzuheben? Wenn das Überschreiten glaubhaft nur vorübergehend und
     durch besondere Umstände war.
@@ -215,13 +231,13 @@ def aufzuheben (antrag : Bool) (voruebergehendBesondereUmstaende : Wertung) : We
     @key 10003940/p124/t1 -/
 def buchfuehrungAbgaben (pflichtNachGesetz pflichtNach125 : Bool) : Bool := pflichtNachGesetz || pflichtNach125
 
-/-- **Befund:** Die Grenze nach beiden Seiten: 700 000 Euro sind nicht überschritten, ein Cent mehr zwei Jahre lang schon; die
+/-- **Befund:** Die Grenze nach beiden Seiten: bis 2026 sind 700 000 Euro nicht überschritten, ein Cent mehr zwei Jahre lang schon; die
     Pflicht beginnt im übernächsten Jahr und erlischt nach zwei Jahren darunter. -/
 theorem bao_buchfuehrung_beispiele :
     let zwei := fun j : Nat => if j == 2023 || j == 2024 then 70000001 else 0
-    pflicht (fun _ => 70000000) 2030 = some false ∧ pflicht (fun _ => 70000001) 2030 = some true ∧
+    pflicht (fun _ => 70000000) 2026 = some false ∧ pflicht (fun _ => 70000001) 2026 = some true ∧
     pflicht zwei 2026 = some true ∧ pflicht zwei 2025 = some false ∧ pflicht zwei 2027 = some false ∧
-    pflicht (fun j => if j == 2023 then 70000001 else 0) 2030 = some false ∧
+    pflicht (fun j => if j == 2023 then 70000001 else 0) 2026 = some false ∧
     pflicht (fun _ => 70000001) 2019 = none ∧ pflicht (fun _ => 70000001) 2020 = none ∧
     pflicht (fun _ => 70000001) 2021 = some true ∧ pflicht (fun _ => 0) 2020 = some false ∧ pflicht (fun _ => 0) 2019 = none ∧
     pflicht (fun j => if j == 2018 || j == 2019 then 0 else 70000001) 2020 = some false ∧
@@ -234,11 +250,29 @@ theorem bao_buchfuehrung_beispiele :
     aufzuheben true .offen = .offen := by
   decide
 
+/-- **§ 323 Abs 93 BAO:** Ab der Anwendung im Jahr 2027 gilt eine Million, auch für die Umsätze 2025 und 2026. Ein Hof mit
+    800 000 Euro jedes Jahr ist 2026 buchführungspflichtig und 2027 nicht mehr; erst mehr als eine Million führt weiter zur
+    Pflicht. Für den Umsatz 2024 ist die Grenze nicht geregelt: Hängt das Ergebnis davon ab, ist es offen. -/
+theorem bao_buchfuehrung_ab_2027 :
+    pflicht (fun _ => 80000000) 2026 = some true ∧ pflicht (fun _ => 80000000) 2027 = some false ∧
+    pflicht (fun _ => 80000000) 2030 = some false ∧ pflicht (fun _ => 100000000) 2030 = some false ∧
+    pflicht (fun _ => 100000001) 2027 = some true ∧ pflicht (fun _ => 100000001) 2030 = some true ∧
+    pflicht (fun j => if j == 2024 then 80000000 else if j == 2025 then 110000000 else if j == 2026 then 110000000 else 0) 2027
+      = none ∧
+    pflicht (fun j => if j == 2024 then 110000000 else if j == 2025 then 110000000 else 0) 2027 = some true := by
+  decide
+
+/-- **Befund:** Die Grenze für die Anwendung im Jahr `j` nach beiden Seiten des Übergangs. -/
+theorem bao_grenze_uebergang :
+    grenzeCent 2026 2025 false = 70000000 ∧ grenzeCent 2027 2025 false = 100000000 ∧
+    grenzeCent 2027 2024 false = 70000000 ∧ grenzeCent 2027 2024 true = 100000000 ∧
+    grenzeCent 2028 2026 false = 100000000 := by decide
+
 /-- **Befund:** Folgen von Jahresumsätzen an der Grenze (ab 2021): Ein Jahr genau auf der Grenze zählt nicht als überschritten, und
     erst zwei solche Jahre hintereinander lassen die Pflicht erlöschen. -/
 theorem bao_buchfuehrung_folgen :
     let reihe := fun (l : List Nat) (j : Nat) => if j < 2021 then 0 else l.getD (j - 2021) 0
-    let g := grenzeCent
+    let g := 70000000
     pflicht (reihe [g + 1, g + 1, g, g, g + 1, g + 1]) 2027 = some false ∧ pflicht (reihe [g + 1, g + 1, 0, g + 1]) 2026 = some true ∧
     pflicht (reihe [0, g + 1, g + 1]) 2025 = some true := by
   decide

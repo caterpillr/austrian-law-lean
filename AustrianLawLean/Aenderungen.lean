@@ -25,6 +25,8 @@ import AustrianLawLean.StPO.BeitragKostenAngeklagter
 import AustrianLawLean.StGB.Hehlerei
 import AustrianLawLean.VbVG.Geldbusse
 import AustrianLawLean.GrEStG.Tarif
+import AustrianLawLean.UGB.Rechnungslegung
+import AustrianLawLean.BAO.Pflichten120
 
 /-!
 # Änderungs- und Regressionstests für Gesetzesnovellen
@@ -93,6 +95,9 @@ Zitierte Fassungen (alle in `stand.json` erfasst):
   § 41 (`NOR40274881` vs. `NOR40280878`, ab 1. Jänner 2027), § 67 (`NOR40280879` vs. `NOR40280837`, ab 1. Jänner 2028),
   KStG § 24 (`NOR40269397` vs. `NOR40279876`, ab 1. Jänner 2028), BAO § 211 (`NOR40274683` vs. `NOR40274685`, ab
   1. Jänner 2027) und die Verordnung über Mitteilungen nach § 109a EStG (BGBl. II Nr. 336/2026, in keinem Modul)
+* UGB § 189 (`NOR40275554` vs. `NOR40283046`, ab Geschäftsjahren ab 1. Jänner 2027, BGBl. I Nr. 130/2026, § 906 Abs 58)
+* BAO § 125 Abs 1 (`NOR40225602` vs. BGBl. I Nr. 129/2026 Art 13 Z 7a, ab Kalenderjahr 2027, § 323 Abs 93; die
+  RIS-Gesamtfassung zeigte die neue Zahl am 30. Dezember 2026 noch nicht)
 
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -735,5 +740,18 @@ theorem test_grestg_jahresbetraege :
     GrEStG.Tarif.jahresbetrag 1050000 5 true true ⟨2026, 12, 29⟩ = .betrag 231000 ∧
     GrEStG.Tarif.jahresbetrag 1050000 5 true true ⟨2027, 9, 30⟩ = .betrag 231000 ∧
     GrEStG.Tarif.jahresbetrag 1050000 5 true true ⟨2027, 10, 1⟩ = .nichtZulaessig := by decide
+
+/-- Änderungstest § 189 UGB (BGBl. I Nr. 130/2026): Jedes Jahr 800 000 Euro Umsatz: für das Geschäftsjahr 2026 pflichtig, ab 2027 nicht
+    mehr (§ 906 Abs 58 Satz 2). Jedes Jahr 1 100 000 Euro: auch 2027 pflichtig. -/
+theorem test_ugb_189_grenze_2027 :
+    UGB.Rechnungslegung.pflicht ⟨2026, 12, 31⟩ (fun _ => 80000000) 4 = true ∧
+    UGB.Rechnungslegung.pflicht ⟨2027, 1, 1⟩ (fun _ => 80000000) 4 = false ∧
+    UGB.Rechnungslegung.pflicht ⟨2027, 1, 1⟩ (fun _ => 110000000) 4 = true := by decide
+
+/-- Änderungstest § 125 BAO (BGBl. I Nr. 129/2026): Ein Hof mit 800 000 Euro Umsatz jedes Jahr ist 2026 buchführungspflichtig, 2027 nicht
+    mehr, weil schon die Umsätze 2025 und 2026 an einer Million gemessen werden. -/
+theorem test_bao_125_grenze_2027 :
+    BAO.Pflichten120.pflicht (fun _ => 80000000) 2026 = some true ∧
+    BAO.Pflichten120.pflicht (fun _ => 80000000) 2027 = some false := by decide
 
 end AustrianLawLean.Aenderungen

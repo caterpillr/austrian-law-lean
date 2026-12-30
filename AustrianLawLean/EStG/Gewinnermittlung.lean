@@ -149,23 +149,23 @@ theorem veranlagung_grenze :
     veranlagungspflichtig 73000 = false ∧ veranlagungspflichtig 73001 = true ∧
     veranlagungspflichtig (-500) = false := by decide
 
-/-- Einzelunternehmer mit 800 000 Euro Umsatz in nur einem Geschäftsjahr: ohne freiwillige Bücher darf
+/-- Einzelunternehmer mit 800 000 Euro Umsatz in nur einem Geschäftsjahr (vor 2027): ohne freiwillige Bücher darf
     er die Einnahmen-Ausgaben-Rechnung wählen; mit freiwilligen Büchern nicht; eine GmbH nie. -/
 theorem einnahmen_ausgaben_zulaessig :
-    zulaessigFuer .sonstigerUnternehmer (Rechnungslegung.pflicht Rechnungslegung.einJahr 2) false = true ∧
-    zulaessigFuer .sonstigerUnternehmer (Rechnungslegung.pflicht Rechnungslegung.einJahr 2) true = false ∧
+    zulaessigFuer .sonstigerUnternehmer (Rechnungslegung.pflicht ⟨2026, 1, 1⟩ Rechnungslegung.einJahr 2) false = true ∧
+    zulaessigFuer .sonstigerUnternehmer (Rechnungslegung.pflicht ⟨2026, 1, 1⟩ Rechnungslegung.einJahr 2) true = false ∧
     zulaessigFuer .kapitalgesellschaft false false = false := by decide
 
-/-- Nach zwei Jahren über 700 000 Euro (Jahre 1 und 2) ist die Einnahmen-Ausgaben-Rechnung im
+/-- Nach zwei Jahren über 700 000 Euro (Jahre 1 und 2, Geschäftsjahre vor 2027) ist die Einnahmen-Ausgaben-Rechnung im
     Pufferjahr 3 noch zulässig, ab dem zweitfolgenden Jahr 4 nicht mehr (§ 189 Abs 2 Z 1 UGB). -/
 theorem zwei_jahre_nicht_mehr :
-    zulaessigFuer .sonstigerUnternehmer (Rechnungslegung.pflicht Rechnungslegung.zweiJahre 3) false = true ∧
-    zulaessigFuer .sonstigerUnternehmer (Rechnungslegung.pflicht Rechnungslegung.zweiJahre 4) false = false := by
+    zulaessigFuer .sonstigerUnternehmer (Rechnungslegung.pflicht ⟨2026, 1, 1⟩ Rechnungslegung.zweiJahre 3) false = true ∧
+    zulaessigFuer .sonstigerUnternehmer (Rechnungslegung.pflicht ⟨2026, 1, 1⟩ Rechnungslegung.zweiJahre 4) false = false := by
   decide
 
 /-- Alias für die Aussage im Befund. -/
 theorem ein_jahr_noch_frei :
-    zulaessigFuer .sonstigerUnternehmer (Rechnungslegung.pflicht Rechnungslegung.einJahr 2) false = true := by
+    zulaessigFuer .sonstigerUnternehmer (Rechnungslegung.pflicht ⟨2026, 1, 1⟩ Rechnungslegung.einJahr 2) false = true := by
   decide
 
 /-- Beispiel Gewinn: 40 000 Euro Einnahmen, 9 000 Euro Ausgaben: 31 000 Euro; der Grundfreibetrag ist

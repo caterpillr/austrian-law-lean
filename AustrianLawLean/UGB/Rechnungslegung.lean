@@ -1,8 +1,11 @@
+import AustrianLawLean.Grundlagen.Datum
+
 /-!
 # Rechnungslegungspflicht und Größenklassen (§§ 189, 221 UGB)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. UGB § 189 (`NOR40275554`), § 221
-(`NOR40275559`); UGB-Schwellenwerte-Verordnung, BGBl. II Nr. 318/2024, § 1 (`NOR40266328`);
+Fassung: RIS, abgerufen am 30. Dezember 2026, CC BY 4.0. UGB § 189 (`NOR40283046`, Fassung ab
+1. Jänner 2027, BGBl. I Nr. 130/2026; davor `NOR40275554`), § 221 (`NOR40275559`), § 906
+(`NOR40283047`, Abs 58); UGB-Schwellenwerte-Verordnung, BGBl. II Nr. 318/2024, § 1 (`NOR40266328`);
 Bundesabgabenordnung § 124 (`NOR40173915`), § 125 (`NOR40225602`).
 
 Zitate:
@@ -13,12 +16,19 @@ Zitate:
   Person oder eine Personengesellschaft mit einer natürlichen Person als unbeschränkt haftendem
   Gesellschafter ist […], und die unternehmerisch tätig sind; 3. alle anderen mit Ausnahme der in
   Abs. 4 genannten Unternehmer, die hinsichtlich der einzelnen einheitlichen Betriebe jeweils mehr
-  als 700 000 Euro Umsatzerlöse im Geschäftsjahr erzielen.“
+  als eine Million Euro Umsatzerlöse im Geschäftsjahr erzielen.“ (bis Geschäftsjahre, die vor dem
+  1. Jänner 2027 beginnen: ‚mehr als 700 000 Euro‘)
 * **§ 189 Abs 2 UGB:** „Die Rechtsfolgen des Schwellenwertes ( Abs. 1 Z 3 ) treten ein: 1. ab dem
   zweitfolgenden Geschäftsjahr, wenn der Schwellenwert in zwei aufeinanderfolgenden Geschäftsjahren
   überschritten wird; sie entfallen ab dem folgenden Geschäftsjahr, wenn er in zwei aufeinanderfolgenden
   Geschäftsjahren nicht mehr überschritten wird; 2. jedoch schon ab dem folgenden Geschäftsjahr, wenn
-  der Schwellenwert um mindestens 300 000 Euro überschritten wird […]“
+  der Schwellenwert um mindestens 500 000 Euro überschritten wird […]“ (früher ‚um mindestens
+  300 000 Euro‘)
+* **§ 906 Abs 58 UGB:** „§ 189 Abs. 1 Z 3 und Abs. 2 Z 2 in der Fassung des
+  Buchführungsgrenzen-Anpassungsgesetzes – BuAnpG, BGBl. I Nr. 130/2026, tritt mit 1. Jänner 2027
+  in Kraft und ist auf Geschäftsjahre anzuwenden, die am oder nach dem 1. Jänner 2027 beginnen. Für
+  den Eintritt und den Entfall der Rechtsfolgen des § 189 Abs. 1 Z 3 sind die geänderten Werte auch
+  für Beobachtungszeiträume nach § 189 Abs. 2 anzuwenden, die vor diesem Zeitpunkt liegen.“
 * **§ 189 Abs 4 UGB:** „Das Dritte Buch ist nicht anzuwenden auf Angehörige der freien Berufe,
   Land- und Forstwirte sowie Unternehmer, deren Einkünfte im Sinne des § 2 Abs. 4 Z 2 EStG 1988 im
   Überschuss der Einnahmen über die Werbungskosten liegen, auch wenn ihre Tätigkeit im Rahmen einer
@@ -50,7 +60,9 @@ Zitate:
   auch im Interesse der Abgabenerhebung zu erfüllen.“
 * **§ 125 Abs 1 Satz 1 BAO** (steuerliche Buchführungspflicht für land- und forstwirtschaftliche
   Betriebe und wirtschaftliche Geschäftsbetriebe; nur als Hinweis): Umsatz „in zwei aufeinander
-  folgenden Kalenderjahren jeweils 700 000 Euro“ überstiegen.
+  folgenden Kalenderjahren jeweils 700 000 Euro“ überstiegen. Ab 1. Jänner 2027 ‚eine Million‘
+  (BGBl. I Nr. 129/2026, § 323 Abs 93 BAO; `BAO.Pflichten120.grenzeCent`); das BuAnpG ändert nur
+  das UGB.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -61,17 +73,30 @@ Diese betreffen § 189 Abs 1 Z 1 und Z 2 UGB (Kapitalgesellschaften, Personenges
 natürliche Person als Vollhafter), nicht die Umsatzschwelle der Z 3; das Modell setzt dazu nur den
 Wortlaut um.
 
+Materialien gelesen: Bericht und Antrag des Finanzausschusses, 745 BlgNR XXVIII. GP, Begründung des
+Antrags: ‚Hat etwa ein Unternehmer den Schwellenwert von einer Million Euro in den
+Geschäftsjahren 2025 und 2026 nicht überschritten, dann entfällt eine allenfalls bestehende
+Buchführungspflicht, bereits ab dem Geschäftsjahr 2027.‘
+
 ## Befunde
 
+* **Ab 2027 kann die Pflicht wegfallen (`entfall_2027_zwischen_den_grenzen`,
+  `zwei_jahre_darunter_entfaellt`):** Wer 2025 und 2026 nur zwischen 700 000 und einer Million Euro
+  Umsatz hatte, war nach den alten Werten pflichtig und ist es für Geschäftsjahre ab 1. Jänner 2027
+  nicht mehr. Allgemein endet die Pflicht, sobald zwei Jahre hintereinander die Grenze des
+  betrachteten Geschäftsjahres nicht überschritten wurde.
 * **Ein starkes Jahr macht einen Einzelunternehmer nicht rechnungslegungspflichtig
   (`ein_jahr_ueber_schwelle_kein_pflicht`):** 800 000 Euro Umsatz in nur einem Geschäftsjahr lösen
-  die Pflicht nach § 189 Abs 1 Z 3 und Abs 2 Z 1 nicht aus; zwei Jahre in Folge schon, aber erst „ab dem zweitfolgenden Geschäftsjahr“: Bei Überschreitung in den
+  die Pflicht nach § 189 Abs 1 Z 3 und Abs 2 Z 1 nicht aus (Werte für Geschäftsjahre vor 2027); zwei Jahre in Folge schon, aber erst „ab dem zweitfolgenden Geschäftsjahr“: Bei Überschreitung in den
   Jahren 1 und 2 ist Jahr 3 ein Pufferjahr ohne Pflicht, die Pflicht beginnt im Jahr 4
   (`zwei_jahre_pflicht_im_vierten`, Dauer und Entfall: `pflicht_dauer_und_entfall`). Ein einziges
   Jahr mit mindestens 1 000 000 Euro löst sie schon im folgenden Jahr aus
   (`eine_million_pflicht_im_folgejahr`).
-* **Wer nie über 700 000 Euro kommt, ist nie pflichtig (`unter_schwelle_nie_pflicht`).** Das gilt
-  nur für Z 3 (also nicht für Kapitalgesellschaften).
+* **Ab 2027 gelten höhere Werte (`ab_2027_grenzen`):** mehr als eine Million Euro in zwei Jahren
+  in Folge, oder in einem Jahr mindestens 1 500 000 Euro.
+* **Wer nie über die Grenze kommt, ist nie pflichtig (`unter_schwelle_nie_pflicht`):** 700 000 Euro
+  für Geschäftsjahre vor 2027, eine Million ab 2027. Das gilt nur für Z 3 (also nicht für
+  Kapitalgesellschaften).
 * **Größenklassen sind monoton (`klasse_monoton`):** Wächst bei gleichen Merkmalen Bilanzsumme,
   Umsatz oder Arbeitnehmerzahl, wird die Klasse nie kleiner.
 * **Kleinstkapitalgesellschaft ab 2024 (`beispiel_klein_statt_kleinst`, `kleinst_umsatz_grenze_900000`):**
@@ -79,6 +104,17 @@ Wortlaut um.
   Gesellschaft mit 800 000 Euro Umsatz bleibt unter der Umsatzgrenze; sie ist nur dann keine
   Kleinstkapitalgesellschaft mehr, wenn zwei andere Merkmale überschritten sind (im Beispiel
   Bilanzsumme über 450 000 Euro und mehr als 10 Arbeitnehmer).
+
+## Annahmen
+
+* Eingabe ist der Beginn des beurteilten Geschäftsjahres: Vor dem 1. Jänner 2027 begonnene
+  Geschäftsjahre rechnen die alten Werte. Für Geschäftsjahre vor 2007 antwortet das Modell nicht
+  richtig (andere Werte, § 907 UGB).
+* Ab 2027 werden alle Beobachtungsjahre, auch die vor 2027, an den neuen Werten gemessen (§ 906 Abs
+  58 Satz 2). Die Materialien nennen den Fall, dass 2025 und 2026 nicht überschritten wurden. War
+  eines dieser Jahre darüber und das andere darunter, ist offen, ob eine nach altem Recht
+  eingetretene Pflicht fortgeschrieben wird: `pflicht` misst alle Jahre neu, `pflichtFortgeschrieben`
+  behält den Stand des Jahres 2026 (`lesarten_2027_gehen_auseinander`).
 
 ## Nicht modelliert
 
@@ -92,17 +128,24 @@ Wortlaut um.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 189, 221 UGB, UGB-Schwellenwerte-Verordnung, §§ 124, 125 BAO | `unter_schwelle_nie_pflicht`, `zwei_jahre_pflicht_im_vierten`, `klasse_monoton`
+-- Modultabelle: §§ 189, 221, 906 Abs 58 UGB, UGB-Schwellenwerte-Verordnung, §§ 124, 125 BAO | `unter_schwelle_nie_pflicht`, `zwei_jahre_pflicht_im_vierten`, `entfall_2027_zwischen_den_grenzen`, `klasse_monoton`
 
 namespace AustrianLawLean.UGB.Rechnungslegung
 
+open AustrianLawLean.Grundlagen
+
 /-! ## Rechnungslegungspflicht (§ 189 UGB) -/
 
-/-- § 189 Abs 1 Z 3: Schwellenwert 700 000 Euro, in Cent. -/
-def schwelleCent : Nat := 70000000
+/-- § 906 Abs 58 Satz 1: Die Werte des BuAnpG gelten für Geschäftsjahre, die am oder nach dem
+    1. Jänner 2027 beginnen. -/
+def neueWerte (gjBeginn : Datum) : Bool := Datum.le ⟨2027, 1, 1⟩ gjBeginn
 
-/-- § 189 Abs 2 Z 2: Überschreitung „um mindestens 300 000 Euro“, in Cent. -/
-def ueberschreitungCent : Nat := 30000000
+/-- § 189 Abs 1 Z 3: Schwellenwert in Cent für das Geschäftsjahr, das am `gjBeginn` beginnt:
+    eine Million Euro, davor 700 000 Euro. -/
+def schwelleCent (gjBeginn : Datum) : Nat := if neueWerte gjBeginn then 100000000 else 70000000
+
+/-- § 189 Abs 2 Z 2: Überschreitung „um mindestens 500 000 Euro“, davor 300 000 Euro, in Cent. -/
+def ueberschreitungCent (gjBeginn : Datum) : Nat := if neueWerte gjBeginn then 50000000 else 30000000
 
 /-- Art des Unternehmers für § 189. -/
 inductive Art where
@@ -118,22 +161,39 @@ inductive Art where
   | ausgenommenNachAbs4
   deriving DecidableEq, Repr
 
-/-- § 189 Abs 2 Z 1 und 2 für Z 3: Pflicht im Geschäftsjahr `n + 1` bei Umsatzerlösen `u` je
-    Geschäftsjahr in Cent (Geschäftsjahr 0 ist das erste). Die Pflicht beginnt, wenn
-    * der Schwellenwert in den zwei aufeinanderfolgenden Jahren `n - 2` und `n - 1` überschritten
-      wurde (Z 1: „ab dem zweitfolgenden Geschäftsjahr“; das Jahr `n` dazwischen ist das
-      Pufferjahr, in dem die Pflicht noch nicht gilt), oder
-    * er im Jahr `n` um mindestens 300 000 Euro überschritten wurde (Z 2: schon ab dem folgenden
-      Geschäftsjahr);
-    sie dauert, bis er in zwei aufeinanderfolgenden Jahren nicht mehr überschritten wird (Z 1,
-    zweiter Halbsatz: Entfall ab dem folgenden Geschäftsjahr). -/
-def pflicht (u : Nat → Nat) : Nat → Bool
+/-- Ein Schritt nach § 189 Abs 2: die Pflicht im Geschäftsjahr `n + 1` aus den Umsatzerlösen `u` je
+    Geschäftsjahr in Cent und der Pflicht `vorher` im Jahr `n`, mit dem Schwellenwert `s` und der
+    Überschreitung `d`. -/
+def schritt (s d : Nat) (u : Nat → Nat) (n : Nat) (vorher : Bool) : Bool :=
+  let trigger1 := decide (2 ≤ n) && decide (s < u (n - 1)) && decide (s < u (n - 2))
+  let trigger2 := decide (s + d ≤ u n)
+  let entfall := decide (1 ≤ n) && decide (u n ≤ s) && decide (u (n - 1) ≤ s)
+  trigger1 || trigger2 || (vorher && !entfall)
+
+/-- Die Pflicht mit festem Schwellenwert über alle Jahre (Geschäftsjahr 0 ist das erste). -/
+def pflichtMit (s d : Nat) (u : Nat → Nat) : Nat → Bool
   | 0 => false
-  | n + 1 =>
-    let trigger1 := decide (2 ≤ n) && decide (schwelleCent < u (n - 1)) && decide (schwelleCent < u (n - 2))
-    let trigger2 := decide (schwelleCent + ueberschreitungCent ≤ u n)
-    let entfall := decide (1 ≤ n) && decide (u n ≤ schwelleCent) && decide (u (n - 1) ≤ schwelleCent)
-    trigger1 || trigger2 || (pflicht u n && !entfall)
+  | n + 1 => schritt s d u n (pflichtMit s d u n)
+
+/-- § 189 Abs 2 Z 1 und 2 für Z 3: Pflicht im Geschäftsjahr `n`, das am `gjBeginn` beginnt, bei
+    Umsatzerlösen `u` je Geschäftsjahr in Cent. Die Pflicht beginnt, wenn
+    * der Schwellenwert in zwei aufeinanderfolgenden Jahren überschritten wurde (Z 1: „ab dem
+      zweitfolgenden Geschäftsjahr“; das Jahr dazwischen ist das Pufferjahr, in dem die Pflicht noch
+      nicht gilt), oder
+    * er im Vorjahr um mindestens die Überschreitung des Abs 2 Z 2 überschritten wurde (schon ab dem
+      folgenden Geschäftsjahr);
+    sie dauert, bis er in zwei aufeinanderfolgenden Jahren nicht mehr überschritten wird (Z 1,
+    zweiter Halbsatz: Entfall ab dem folgenden Geschäftsjahr). Ab 2027 werden auch die Jahre davor an
+    den neuen Werten gemessen (§ 906 Abs 58 Satz 2). -/
+def pflicht (gjBeginn : Datum) (u : Nat → Nat) (n : Nat) : Bool :=
+  pflichtMit (schwelleCent gjBeginn) (ueberschreitungCent gjBeginn) u n
+
+/-- Gegenlesart zu § 906 Abs 58 Satz 2: Die nach altem Recht bis zum Jahr `n` eingetretene Pflicht
+    wird fortgeschrieben, nur der Schritt ins erste neue Geschäftsjahr `n + 1` rechnet mit den neuen
+    Werten. -/
+def pflichtFortgeschrieben (u : Nat → Nat) (n : Nat) : Bool :=
+  schritt (schwelleCent ⟨2027, 1, 1⟩) (ueberschreitungCent ⟨2027, 1, 1⟩) u n
+    (pflicht ⟨2026, 1, 1⟩ u n)
 
 /-- § 189 Abs 1 und 4: ob ein Unternehmer rechnungslegungspflichtig ist. Für Z 3 ist `pflichtZ3`
     das Ergebnis von `pflicht` im betrachteten Geschäftsjahr. -/
@@ -144,25 +204,36 @@ def rechnungslegungspflichtig (art : Art) (pflichtZ3 : Bool) : Bool :=
   | .sonstigerUnternehmer => pflichtZ3
   | .ausgenommenNachAbs4 => false
 
-/-- Nur Z 3 (Einzelunternehmer und Ähnliche): bleibt der Umsatz immer höchstens 700 000 Euro,
+/-- Nur Z 3 (Einzelunternehmer und Ähnliche): bleibt der Umsatz immer höchstens beim Schwellenwert,
     besteht nie die Pflicht. -/
-theorem unter_schwelle_nie_pflicht (u : Nat → Nat) (h : ∀ k, u k ≤ schwelleCent) (n : Nat) :
-    pflicht u n = false := by
+theorem unter_schwelle_nie_pflicht (gj : Datum) (u : Nat → Nat) (h : ∀ k, u k ≤ schwelleCent gj) (n : Nat) :
+    pflicht gj u n = false := by
+  unfold pflicht
   induction n with
   | zero => rfl
   | succ n ih =>
     have h1 := h n
-    have h2 : ¬ schwelleCent + ueberschreitungCent ≤ u n := by
-      unfold ueberschreitungCent schwelleCent at *; omega
-    have h3 : ¬ schwelleCent < u (n - 1) := by have := h (n - 1); omega
-    simp [pflicht, ih, h2, h3]
+    have hd : 0 < ueberschreitungCent gj := by unfold ueberschreitungCent; split <;> omega
+    have h2 : ¬ schwelleCent gj + ueberschreitungCent gj ≤ u n := by omega
+    have h3 : ¬ schwelleCent gj < u (n - 1) := by have := h (n - 1); omega
+    simp [pflichtMit, schritt, ih, h2, h3]
+
+/-- § 189 Abs 2 Z 1 zweiter Halbsatz: Wurde der Schwellenwert des beurteilten Geschäftsjahres in den
+    zwei Jahren davor nicht überschritten, besteht keine Pflicht, was auch immer vorher war. -/
+theorem zwei_jahre_darunter_entfaellt (gj : Datum) (u : Nat → Nat) (n : Nat) (hn : 1 ≤ n)
+    (h1 : u n ≤ schwelleCent gj) (h2 : u (n - 1) ≤ schwelleCent gj) : pflicht gj u (n + 1) = false := by
+  have hd : 0 < ueberschreitungCent gj := by unfold ueberschreitungCent; split <;> omega
+  have h3 : ¬ schwelleCent gj + ueberschreitungCent gj ≤ u n := by omega
+  have h4 : ¬ schwelleCent gj < u (n - 1) := by omega
+  simp [pflicht, pflichtMit, schritt, hn, h1, h2, h3, h4]
 
 /-- Umsatzerlöse 800 000 Euro im Geschäftsjahr 1 und sonst 100 000 Euro. -/
 def einJahr : Nat → Nat := fun k => if k = 1 then 80000000 else 10000000
 
 /-- Nur ein Jahr über der Schwelle: keine Pflicht im Jahr 2, 3 oder 4. -/
 theorem ein_jahr_ueber_schwelle_kein_pflicht :
-    pflicht einJahr 2 = false ∧ pflicht einJahr 3 = false ∧ pflicht einJahr 4 = false := by decide
+    pflicht ⟨2026, 1, 1⟩ einJahr 2 = false ∧ pflicht ⟨2026, 1, 1⟩ einJahr 3 = false ∧
+    pflicht ⟨2026, 1, 1⟩ einJahr 4 = false := by decide
 
 /-- Umsatzerlöse 800 000 Euro in den Geschäftsjahren 1 und 2. -/
 def zweiJahre : Nat → Nat := fun k => if k = 1 ∨ k = 2 then 80000000 else 10000000
@@ -172,8 +243,8 @@ def zweiJahre : Nat → Nat := fun k => if k = 1 ∨ k = 2 then 80000000 else 10
     zwei Jahre in Folge nicht mehr überschritten werden (Jahre 3 und 4 unter der Schwelle: keine
     Pflicht mehr im Jahr 5). -/
 theorem zwei_jahre_pflicht_im_vierten :
-    pflicht zweiJahre 2 = false ∧ pflicht zweiJahre 3 = false ∧ pflicht zweiJahre 4 = true ∧
-    pflicht zweiJahre 5 = false := by decide
+    pflicht ⟨2026, 1, 1⟩ zweiJahre 2 = false ∧ pflicht ⟨2026, 1, 1⟩ zweiJahre 3 = false ∧
+    pflicht ⟨2026, 1, 1⟩ zweiJahre 4 = true ∧ pflicht ⟨2026, 1, 1⟩ zweiJahre 5 = false := by decide
 
 /-- Umsatzerlöse 800 000 Euro in den Geschäftsjahren 1 bis 4 und danach 100 000 Euro. -/
 def langUeber : Nat → Nat := fun k => if 1 ≤ k ∧ k ≤ 4 then 80000000 else 10000000
@@ -181,8 +252,9 @@ def langUeber : Nat → Nat := fun k => if 1 ≤ k ∧ k ≤ 4 then 80000000 els
 /-- Bleibt der Umsatz über der Schwelle, gilt die Pflicht ab dem Jahr 4 durchgehend. Mit Jahr 5
     und 6 unter der Schwelle entfällt sie ab dem folgenden Jahr 7, nicht schon im Jahr 6. -/
 theorem pflicht_dauer_und_entfall :
-    pflicht langUeber 3 = false ∧ pflicht langUeber 4 = true ∧ pflicht langUeber 5 = true ∧
-    pflicht langUeber 6 = true ∧ pflicht langUeber 7 = false := by decide
+    pflicht ⟨2026, 1, 1⟩ langUeber 3 = false ∧ pflicht ⟨2026, 1, 1⟩ langUeber 4 = true ∧
+    pflicht ⟨2026, 1, 1⟩ langUeber 5 = true ∧ pflicht ⟨2026, 1, 1⟩ langUeber 6 = true ∧
+    pflicht ⟨2026, 1, 1⟩ langUeber 7 = false := by decide
 
 /-- Umsatzerlöse 1 000 000 Euro im Geschäftsjahr 1 und sonst 100 000 Euro. -/
 def eineMillion : Nat → Nat := fun k => if k = 1 then 100000000 else 10000000
@@ -194,8 +266,38 @@ def knappUnterEineMillion : Nat → Nat := fun k => if k = 1 then 99999900 else 
     folgenden Jahr 2 (§ 189 Abs 2 Z 2); 999 999 Euro reichen dafür nicht (auch 800 000 Euro in
     einem Jahr nicht). -/
 theorem eine_million_pflicht_im_folgejahr :
-    pflicht eineMillion 2 = true ∧ pflicht knappUnterEineMillion 2 = false ∧
-    pflicht einJahr 2 = false := by decide
+    pflicht ⟨2026, 1, 1⟩ eineMillion 2 = true ∧ pflicht ⟨2026, 1, 1⟩ knappUnterEineMillion 2 = false ∧
+    pflicht ⟨2026, 1, 1⟩ einJahr 2 = false := by decide
+
+/-- § 906 Abs 58 Satz 1: Die neuen Werte gelten ab Geschäftsjahren, die am 1. Jänner 2027 beginnen;
+    ein am 31. Dezember 2026 begonnenes rechnet noch alt. -/
+theorem neue_werte_ab_1_1_2027 :
+    schwelleCent ⟨2026, 12, 31⟩ = 70000000 ∧ schwelleCent ⟨2027, 1, 1⟩ = 100000000 ∧
+    ueberschreitungCent ⟨2026, 12, 31⟩ = 30000000 ∧ ueberschreitungCent ⟨2027, 1, 1⟩ = 50000000 := by decide
+
+/-- Ab 2027: genau eine Million Euro in den zwei Jahren reicht nicht, ein Cent mehr schon (Pflicht im
+    Jahr 4); ein einzelnes Jahr braucht mindestens 1 500 000 Euro. -/
+theorem ab_2027_grenzen :
+    pflicht ⟨2027, 1, 1⟩ (fun k => if k = 1 ∨ k = 2 then 100000000 else 10000000) 4 = false ∧
+    pflicht ⟨2027, 1, 1⟩ (fun k => if k = 1 ∨ k = 2 then 100000001 else 10000000) 4 = true ∧
+    pflicht ⟨2027, 1, 1⟩ (fun k => if k = 1 then 150000000 else 10000000) 2 = true ∧
+    pflicht ⟨2027, 1, 1⟩ (fun k => if k = 1 then 149999999 else 10000000) 2 = false := by decide
+
+/-- **Entfall (§ 906 Abs 58 Satz 2):** Umsatz jedes Jahr 800 000 Euro: nach den alten Werten im
+    Geschäftsjahr 2026 pflichtig, ab dem 1. Jänner 2027 nicht mehr. Wer 1 100 000 Euro erzielt, bleibt
+    pflichtig. Jahr 0 ist 2023, Jahr 3 das Geschäftsjahr 2026, Jahr 4 das Geschäftsjahr 2027. -/
+theorem entfall_2027_zwischen_den_grenzen :
+    pflicht ⟨2026, 1, 1⟩ (fun _ => 80000000) 3 = true ∧
+    pflicht ⟨2027, 1, 1⟩ (fun _ => 80000000) 4 = false ∧
+    pflicht ⟨2027, 1, 1⟩ (fun _ => 110000000) 4 = true := by decide
+
+/-- Umsatzerlöse 800 000 Euro in den Jahren 2023, 2024 und 2026 und 1 100 000 Euro im Jahr 2025. -/
+def gemischt : Nat → Nat := fun k => if k = 2 then 110000000 else 80000000
+
+/-- Die beiden Lesarten zum Übergang gehen auseinander, wenn von 2025 und 2026 nur eines über einer
+    Million liegt: neu gemessen keine Pflicht 2027, fortgeschrieben Pflicht. -/
+theorem lesarten_2027_gehen_auseinander :
+    pflicht ⟨2027, 1, 1⟩ gemischt 4 = false ∧ pflichtFortgeschrieben gemischt 3 = true := by decide
 
 /-- Alle vier Arten: Kapitalgesellschaft immer, Einzelunternehmer nach Schwelle, ausgenommene nie. -/
 theorem arten :

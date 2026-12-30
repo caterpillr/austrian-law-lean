@@ -112,18 +112,33 @@ theorem frage_ueberschreiten_grenze :
 
 open UGB.Rechnungslegung EStG.Gewinnermittlung in
 /-- **Frage:** Ich bin Einzelunternehmer und mache 500 000 Euro Umsatz im Jahr. Muss ich bilanzieren?
-    **Antwort:** Nein. Einzelunternehmer sind nach § 189 Abs 1 Z 3 UGB erst rechnungslegungspflichtig, wenn ihre Umsatzerlöse eine Schwelle
-    übersteigen. Für Geschäftsjahre, die bis 31. Dezember 2026 beginnen, sind das mehr als 700 000 Euro im Geschäftsjahr, und die Pflicht
-    beginnt erst nach zwei Jahren in Folge (ab dem zweitfolgenden Geschäftsjahr) oder schon im Folgejahr bei mindestens 1 000 000 Euro.
-    Für Geschäftsjahre ab 1. Jänner 2027 sind es mehr als eine Million Euro in zwei Jahren in Folge, oder schon im Folgejahr mindestens
-    1 500 000 Euro. Auch die Jahre davor werden dann an den neuen Werten gemessen (§ 906 Abs 58 UGB): Wer 2025 und 2026 nur über
-    700 000 Euro lag, aber nicht über einer Million, wird 2027 deshalb nicht pflichtig. Bei 500 000 Euro Umsatz dürfen Sie die
-    Einnahmen-Ausgaben-Rechnung nach § 4 Abs 3 EStG verwenden, solange Sie nicht freiwillig Bücher führen. Der Satz darunter rechnet nur
-    die Werte für Geschäftsjahre bis 2026. -/
+    **Antwort:** Nein, solange Sie nicht freiwillig Bücher führen; dann reicht die Einnahmen-Ausgaben-Rechnung (§ 4 Abs 3 EStG).
+    Bilanzieren müssen Einzelunternehmer erst, wenn der Umsatz in zwei Jahren hintereinander über der Grenze liegt: über einer
+    Million Euro für Geschäftsjahre ab 1. Jänner 2027, über 700 000 Euro davor, und dann ab dem übernächsten Jahr. Ab 1 500 000
+    Euro (vor 2027: ab 1 000 000 Euro) in einem Jahr gilt die Pflicht schon im nächsten. Freie Berufe und Land- und Forstwirte
+    sind ausgenommen (§ 189 Abs 4 UGB). -/
 theorem frage_bilanzieren :
-    pflicht (fun _ => 50000000) 5 = false ∧
-    pflicht (fun _ => 80000000) 5 = true ∧
-    zulaessigFuer .sonstigerUnternehmer (pflicht (fun _ => 50000000) 5) false = true := by
+    pflicht ⟨2026, 1, 1⟩ (fun _ => 50000000) 5 = false ∧
+    pflicht ⟨2027, 1, 1⟩ (fun _ => 50000000) 5 = false ∧
+    pflicht ⟨2026, 1, 1⟩ (fun _ => 80000000) 5 = true ∧
+    pflicht ⟨2027, 1, 1⟩ (fun _ => 80000000) 5 = false ∧
+    pflicht ⟨2027, 1, 1⟩ (fun _ => 100000001) 5 = true ∧
+    pflicht ⟨2027, 1, 1⟩ (fun k => if k = 4 then 150000000 else 0) 5 = true ∧
+    pflicht ⟨2026, 1, 1⟩ (fun k => if k = 4 then 100000000 else 0) 5 = true ∧
+    zulaessigFuer .sonstigerUnternehmer (pflicht ⟨2027, 1, 1⟩ (fun _ => 50000000) 5) false = true := by
+  decide
+
+open UGB.Rechnungslegung in
+/-- **Frage:** Ich habe 2025 und 2026 jeweils 800 000 Euro umgesetzt und bilanziere. Muss ich das auch 2027?
+    **Antwort:** Nein, für Geschäftsjahre ab 1. Jänner 2027 endet die Pflicht, wenn Sie beide Jahre höchstens eine Million Euro
+    erzielt haben. Die neue Grenze gilt dabei auch für 2025 und 2026. Liegt nur eines der beiden Jahre darunter, ist die Antwort offen.
+    Freiwillig dürfen Sie weiter Bücher führen; dann gibt es keine Einnahmen-Ausgaben-Rechnung. Klären Sie den Wechsel mit Ihrer
+    Steuerberatung. -/
+theorem frage_bilanzieren_ab_2027 :
+    pflicht ⟨2026, 1, 1⟩ (fun _ => 80000000) 3 = true ∧
+    pflicht ⟨2027, 1, 1⟩ (fun _ => 80000000) 4 = false ∧
+    pflicht ⟨2027, 1, 1⟩ gemischt 4 = false ∧ pflichtFortgeschrieben gemischt 3 = true ∧
+    EStG.Gewinnermittlung.zulaessigFuer .sonstigerUnternehmer (pflicht ⟨2027, 1, 1⟩ (fun _ => 80000000) 4) true = false := by
   decide
 
 /-! ## Mängelrüge -/
