@@ -8,7 +8,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Salzburg, Gesetzesnummer 20001086, geltende Fassung am 29. Dezember 2026.
 Dokumentnummern: § 8 LSB40019367 (ab 1. Juni 2017), § 19 LSB40019378 (ab 1. Juni 2017), § 21 LSB40027229 (ab 1. Mai 2023).
-Für § 21 gab es davor eine Fassung (1. Juni 2017 bis 30. April 2023); sie ist nicht Wortlaut-geprüft.
+Für § 21 gab es davor eine Fassung (1. Juni 2017 bis 30. April 2023); sie ist nicht modelliert (Abs 4 lautete dem Sinn nach gleich).
 
 Zitate (wörtlich, gekürzt mit …):
 * **§ 8** (LSB40019367): „Der Nachweis der wirtschaftlichen Leistungsfähigkeit ist durch eine Kreditrahmenbestätigung eines in der
@@ -172,7 +172,7 @@ theorem slbg_grossereignis_drei_und_vier_stunden :
 
 /-! ## § 21 Abs 4: Aufhebung der Fremdsperre -/
 
-/-- Fassung des § 21 seit 1. Mai 2023 (LSB40027229). Sperren davor sind nicht Wortlaut-geprüft. -/
+/-- Fassung des § 21 seit 1. Mai 2023 (LSB40027229). Die Fassung davor ist nicht modelliert. -/
 def fassung21Beginn : Datum := ⟨2023, 5, 1⟩
 
 /-- Frühestens nach sechs Monaten darf die Sperre aufgehoben werden (§ 21 Abs 4). -/

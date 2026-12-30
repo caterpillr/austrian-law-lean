@@ -60,6 +60,8 @@ Zitate (wörtlich, gekürzt mit …):
   Ob § 33 Abs 2 AVG auf diese Frist des Gesetzes (keine Verfahrenshandlung) anzuwenden ist, wurde nicht geklärt.
 * **§ 32b Z 2, „zwei Wochen verstrichen“.** Am vierzehnten Tag nach der Kundmachung bleibt es `offen`, ab dem fünfzehnten gilt
   die Zustellung als bewirkt.
+* **§ 32b Z 1, „zwei Wochen nach Übergabe“.** Hier gilt das Dokument schon am vierzehnten Tag nach der Übergabe als zugestellt:
+  Z 1 nennt den Ablauf der Frist, Z 2 verlangt, dass sie „verstrichen“ ist.
 * **§ 12 Abs 3, verkürzte Frist.** Die Behörde hat die Frist zu verkürzen; um wie viel, sagt der Text nicht. Liegt ein
   Verkürzungsgrund vor, ist die Antwort innerhalb der sechs Monate `offen`, sofern nicht der verkürzte Bescheid eingegeben ist.
 
@@ -69,7 +71,7 @@ Zitate (wörtlich, gekürzt mit …):
 (die Änderung durch LGBl Nr 41/2020 betraf § 10 Abs 3). Die Funktionen mit einem `stichtag` geben vor dem 1. Juni 2017
 `offen` aus (`fassungBeginn`); § 11 Abs 1, Abs 2 Z 2 und Abs 3 lauten in der Fassung davor
 (LSB40019370, 1. Juni 2017 bis 1. August 2019) gleich.
-Spring 2020: Die Wochen- und Monatsfristen des § 12 sind materiellrechtliche Fristen, keine Fristen eines Verfahrens; die
+Frühjahr 2020: Die Wochen- und Monatsfristen des § 12 sind materiellrechtliche Fristen, keine Fristen eines Verfahrens; die
 Unterbrechung nach dem COVID-19-VwBG wird nicht angewandt.
 
 ## Befunde
@@ -90,8 +92,8 @@ Zu diesen Bestimmungen ist keine Entscheidung gefunden (RIS, VwGH und LVwG, Norm
 * § 11 Abs 2 bis Abs 6, soweit nicht oben: Unterlagen, Bescheidinhalt, Auflagen, Mitteilungen.
 * § 12 Abs 5 (Genehmigung des neuen Betriebsleiters: § 11 Abs 2, 3 und 6 sinngemäß).
 * § 32b: ob die Behörde diese Art der Zustellung wählt (Ermessen) und ob die Person Rechtserwerber oder Beteiligte ist.
-* § 38 (Übergang für Bewilligungen nach dem Buchmacher- und Totalisateurgesetz): betrifft nur Bewilligungen aus der Zeit
-  vor dem 1. Juni 2017.
+* § 38: Übergangsrecht zum Inkrafttreten 2017 (Bewilligungen nach dem Buchmacher- und Totalisateurgesetz, Wettterminals,
+  Wettvermittler, Anträge und anhängige Verfahren).
 
 Keine Rechtsauskunft. Siehe README.
 -/

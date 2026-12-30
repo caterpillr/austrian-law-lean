@@ -68,8 +68,8 @@ Zitate (wörtlich, gekürzt mit …):
 * **Mehr als 500 Euro Einsatz je Wettabschluss sind verboten, 500 Euro noch nicht** (§ 15 Z 1).
 * **Die Zustimmung der Landesregierung zur Aufhebung einer Fremdsperre gilt nach zwei Monaten Schweigen als erteilt**
   (§ 21 Abs 8); die Mindestdauer von sechs Monaten (§ 21 Abs 4) bleibt davon unberührt.
-* **Eine Selbstsperre kann jederzeit schriftlich aufgehoben werden; eine Mindestdauer nennt das Gesetz nur für die Fremdsperre**
-  (§ 21 Abs 2 und 4).
+* **Für die Selbstsperre nennt das Gesetz keine Mindestdauer**, sie wird durch schriftliche Mitteilung aufgehoben; eine
+  Mindestdauer steht nur bei der Fremdsperre (§ 21 Abs 2 und 4, Fassung seit 1. Mai 2023).
 
 ## Rechtsprechung
 
@@ -86,6 +86,8 @@ Zitate (wörtlich, gekürzt mit …):
 
 * § 16 Abs 1 bis 3 und 5 (Wettannahmestelle, Wettbuch, Wettschein), § 17 (Kennzeichnung), § 19 (siehe `Wettunternehmer.lean`).
 * § 20 Abs 1 bis 3 (Wettterminals).
+* § 15 Z 6 für Fußballspiele ohne Ligastufe (Pokal-, Länder- und internationale Spiele): ob etwa ein Pokalspiel unterklassiger
+  Vereine erfasst ist, sagt das Modell nicht; mit `fussballLiga := none` greift nur Z 6 nicht.
 * § 21 Abs 5 bis 7 (Dokumentation, Schulungen, Einziehung der Karten und Auszahlung des Guthabens).
 * § 24c Abs 3 bis 6 (bestehende Kundschaft, Vertreter, Rechtsträger, Trusts); § 24d bis § 24k; die Verordnung (EU) 2015/847 als
   Frage, ob sie anwendbar ist, ist Eingabe.
@@ -122,7 +124,7 @@ structure Wette where
   anstoessig : Wertung
   nurTiere : Wertung
   /-- Ligastufe eines Fußballspiels (1 = höchste nationale Liga der Erwachsenen; eine Nachwuchsliga darunter zählt nicht als
-      eigener Strang, VwGH Ra 2024/02/0240), `none` bei anderen Ereignissen -/
+      eigener Strang, VwGH Ra 2024/02/0240), `none` bei Ereignissen ohne Ligastufe (siehe „Nicht modelliert“) -/
   fussballLiga : Option Nat
   /-- Z 7 und 8: überwiegend Amateure oder Kinder und Jugendliche -/
   amateureOderJugend : Wertung
@@ -167,8 +169,9 @@ theorem slbg_amateur_fussball :
     verboteneWette { musterWette with fussballLiga := some 3, amateureOderJugend := .ja } ⟨2026, 12, 30⟩ = .ja := by
   decide
 
-/-- Live-Wetten sind nur in den drei ausgenommenen Arten zulässig. -/
+/-- Live-Wetten auf Endergebnis, Zwischenergebnis eines Abschnitts und nächstes Tor verbietet § 15 Z 9 nicht, eine sonstige schon. -/
 theorem slbg_live_ausnahmen :
+    verboteneWette { musterWette with live := some .endergebnis } ⟨2026, 12, 30⟩ = .nein ∧
     verboteneWette { musterWette with live := some .zwischenergebnisAbschnitt } ⟨2026, 12, 30⟩ = .nein ∧
     verboteneWette { musterWette with live := some .naechstesTor } ⟨2026, 12, 30⟩ = .nein ∧
     verboteneWette { musterWette with live := some .sonstige } ⟨2026, 12, 30⟩ = .ja := by
@@ -308,7 +311,7 @@ def fuenfJahreVorbei (beginn stichtag : Datum) : Wertung :=
   else .offen
 
 /-- § 16 Abs 4: Steht diese Frist der Löschung der Wettbuchdaten am `stichtag` nicht mehr entgegen? Sie ist eine Untergrenze; ob
-    gelöscht werden muss, sagt sie nicht (die Löschung ordnet § 24m Abs 3 an, hier nicht modelliert). -/
+    gelöscht werden muss, sagt § 16 Abs 4 nicht (für die Geldwäschedaten ordnet das § 24m Abs 3 an, hier nicht modelliert). -/
 def loeschbar (abschluss : Datum) (beziehung : Beziehung) (stichtag : Datum) : Wertung :=
   if Datum.lt stichtag ⟨2018, 11, 23⟩ then .offen
   else match beziehung with
@@ -336,7 +339,7 @@ def aufbewahrenNoetig (transaktion : Datum) (beziehung : Beziehung) (stichtag : 
     | .laufend => .ja
     | .beendet e => Wertung.nicht (fuenfJahreVorbei e stichtag)
 
-/-- Fünf Jahre ab der gelegentlichen Transaktion bzw. ab dem Ende der Beziehung; solange sie läuft, immer. -/
+/-- Fünf Jahre ab der gelegentlichen Transaktion bzw. ab dem Ende der Beziehung; während sie läuft, bejaht (im Beispiel). -/
 theorem slbg_aufbewahrung_grenze :
     aufbewahrenNoetig ⟨2021, 6, 30⟩ .keine ⟨2026, 6, 29⟩ = .ja ∧
     aufbewahrenNoetig ⟨2021, 6, 30⟩ .keine ⟨2026, 6, 30⟩ = .offen ∧
