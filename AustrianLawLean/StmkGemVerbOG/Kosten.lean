@@ -73,7 +73,7 @@ def par8Gilt : Verband → Bool
 
 @key p8/abs1/satz2
 @nicht-modelliert p8/abs1/satz1: Vorrang der eigenen Einnahmen als Rechtsgrundsatz, ohne eigene Zahl
-@nicht-modelliert p8/abs1/satz3: Umlageschlüssel der Satzung (Einwohnerzahl, Finanzkraft u. dgl.), kein Rechenweg im Text -/
+@nicht-modelliert p8/abs1/satz3-4: Umlageschlüssel der Satzung (Einwohnerzahl, Finanzkraft u. dgl.), kein Rechenweg im Text -/
 def umlageObergrenze (v : Verband) (aufwand einnahmen : Nat) : Option Nat :=
   if par8Gilt v then some (aufwand - einnahmen) else none
 

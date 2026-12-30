@@ -21,7 +21,7 @@ Dazu § 13 Abs 1: Der Anspruch erlischt, wenn er nicht bis 31. Dezember 1960 bei
 (`punkte`, `hoechst`); die Bemessung der Entschädigung nach der Anlage ist nicht modelliert. Die Zahl der Kinder (`kinder`) ist eine
 Eingabe, ebenso das Einkommen 1955 nach § 6 Abs 1 (siehe Annahmen). Nicht modelliert sind § 2 (Berechtigte nach dem Tod), § 3 (Ausschluss
 bei unrichtigen Angaben), § 4 (Verzicht und Anrechnung von Zuwendungen, Abs 5: nur über 1.000 S), § 7 (Zerstörung), § 8 (Hausratsdarlehen),
-§ 13 Abs 2 (Anmeldungen auf dem Formblatt für Besatzungsschäden gelten als Anmeldung) und § 14 (Inhalt der Anmeldung).
+§ 14 (Inhalt der Anmeldung).
 
 **Zählweise (Annahmen).** (1) Das Alter „bei Inkrafttreten … das 70. Lebensjahr vollendet“ (Abs 4) prüft `Vollendung.einig`:
 Wer nach beiden Lesarten (Ablauf des Vortages, am Geburtstag) gleich zählt, bekommt ein Ja oder Nein, sonst `offen`.
@@ -82,12 +82,17 @@ Fassung des Gesamttextes; eine Vorfassung ist nicht gelesen.
   Tatbestandsvoraussetzungen des Anspruchs, nicht Gegenstand dieser Funktionen.
 * § 2 bis § 4 und § 6 bis § 8, § 14: Berechtigte, Ausschluss, Verzicht, Anrechnung, Einkommensberechnung, Darlehensabdeckung und Inhalt der Anmeldung.
 * § 9 bis § 12: Entschädigung für Gegenstände zur Berufsausübung (Abschnitt III) und Härteregelung.
-* § 13 Abs 2 und 3: Anmeldungen auf dem Besatzungsschäden-Formblatt und der Härteausgleich bis 31. Dezember 1960.
+* § 13 Abs 3 und 4: Härteausgleich bis 31. Dezember 1960 und Formblätter.
 * § 15 bis § 19: Verfahren vor der Bundesentschädigungskommission. § 16 Abs 1 setzt für Personen ab 70 Jahren oder mit Einkünften bis
   9.000 S den 31. Dezember 1959 als Anfangstermin der sechsmonatigen Frist des § 15 Abs 2 fest, für die übrigen eine Verordnung;
   diese Fristen sind nicht gerechnet.
 * § 20 (Personal und Mittel des Finanzministeriums) und § 21 (Vollziehung durch das Finanz- und Justizministerium): keine Rechtsfolge für Berechtigte.
 * Anlage (Punkteanzahl und Höchstpunkteanzahl): Eingaben.
+
+## Stellen ohne eigene Rechnung
+
+@nicht-modelliert p13/abs3: Härteausgleich nach § 11, der nicht modelliert ist
+@nicht-modelliert p13/abs4: Formvorschrift für die Anmeldung, der Inhalt wird nicht geprüft
 
 -/
 
@@ -98,17 +103,23 @@ namespace AustrianLawLean.KVSG.Hausrat
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- § 5 Abs 2 und Abs 5: Über dieser Einkommensgrenze (in Schilling, 1955) wird keine Entschädigung gewährt; sie steigt um 3.000 S je Kind. -/
+/-- § 5 Abs 2 und Abs 5: Über dieser Einkommensgrenze (in Schilling, 1955) wird keine Entschädigung gewährt; sie steigt um 3.000 S je Kind.
+
+@key p5/abs2 -/
 def obergrenze (kinder : Nat) : Nat := 72000 + 3000 * kinder
 
 /-- § 5 Abs 1 erster Teil: Bis zu diesem Einkommen (48.000 S, plus 3.000 S je Kind) reicht ein Viertel der Höchstpunkteanzahl. -/
 def untergrenze (kinder : Nat) : Nat := 48000 + 3000 * kinder
 
-/-- § 5 Abs 4 zweiter Fall: Bis zu diesem Einkommen (15.000 S, plus 3.000 S je Kind) ist eine Entschädigung auch ohne den Bruchteil zu gewähren. -/
+/-- § 5 Abs 4 zweiter Fall: Bis zu diesem Einkommen (15.000 S, plus 3.000 S je Kind) ist eine Entschädigung auch ohne den Bruchteil zu gewähren.
+
+@key p5/abs5 -/
 def ausnahmeEinkommen (kinder : Nat) : Nat := 15000 + 3000 * kinder
 
 /-- § 5 Abs 1: Der Nenner des Bruchteils der Höchstpunkteanzahl nach dem Einkommen 1955 (`4` bis 48.000 S, `3` bis zur Obergrenze,
-sonst `none`). Stelle: § 5 Abs 1 und Abs 2. -/
+sonst `none`). Stelle: § 5 Abs 1 und Abs 2.
+
+@key p5/abs1 -/
 def nenner (einkommen kinder : Nat) : Option Nat :=
   if untergrenze kinder < einkommen then (if einkommen ≤ obergrenze kinder then some 3 else none)
   else some 4
@@ -122,7 +133,9 @@ def alterAmInkrafttreten (geburt inkraft : Datum) : Wertung :=
 Inkrafttreten, `punkte` und `hoechst` die Punkteanzahl und die Höchstpunkteanzahl (Anlage, Eingaben), `alter` die Lage des Alters nach Abs 4.
 Ergebnis: `ja`, wenn die Voraussetzungen des § 5 erfüllt sind (§§ 1, 3 und 4 sind nicht geprüft), sonst `nein`; `offen` bei unmöglichen Höchstpunkten oder einem
 offenen Alter ohne Einkommensausnahme. Abs 2 wirkt zuerst: Über der Obergrenze ist es `nein`, auch mit Abs 4. Die Altersausnahme gilt nur,
-wenn ein Verlust mit Punkten vorliegt (Kopf (6)). Stelle: § 5 Abs 1, 2, 4 und 5. -/
+wenn ein Verlust mit Punkten vorliegt (Kopf (6)). Stelle: § 5 Abs 1, 2, 4 und 5.
+
+@key p5/abs4 -/
 def einzelpruefung (einkommen kinder punkte hoechst : Nat) (alter : Wertung) : Wertung :=
   if obergrenze kinder < einkommen then .nein
   else if hoechst = 0 then .offen
@@ -139,7 +152,9 @@ def einzelpruefung (einkommen kinder punkte hoechst : Nat) (alter : Wertung) : W
 /-- § 5 Abs 3: Wessen Einkommen die Voraussetzungen der Abs 1 und 2 erfüllen muss. `geschaedigter` und `berechtigter` sagen je Person
 nur, ob das Einkommen 1955 sie erfüllt. Ist der Geschädigte vor dem Ende des Jahres 1955 verstorben, zählt die Person des sonst
 Anspruchsberechtigten; ist er nach 1955 verstorben, müssen beide sie erfüllen; sonst zählt der Geschädigte. Beides zugleich ist
-unmöglich: `offen`. Stelle: § 5 Abs 3. -/
+unmöglich: `offen`. Stelle: § 5 Abs 3.
+
+@key p5/abs3 -/
 def einkommenNachAbs3 (vorEnde1955 nach1955 : Bool) (geschaedigter berechtigter : Wertung) : Wertung :=
   if vorEnde1955 && nach1955 then .offen
   else if vorEnde1955 then berechtigter
@@ -148,11 +163,30 @@ def einkommenNachAbs3 (vorEnde1955 nach1955 : Bool) (geschaedigter berechtigter 
 
 /-- § 13 Abs 1: Ein Anspruch nach § 5 erlischt, wenn er nicht bis 31. Dezember 1960 bei der Finanzlandesdirektion angemeldet wird.
 `angemeldetAm` ist der Tag des Eingangs einer Anmeldung nach Abs 1 oder einer nach Abs 2 gleichgestellten Anmeldung auf dem
-Formblatt für Besatzungsschäden; ob Abs 2 sie gleichstellt, prüft der Aufrufer. `none`: keine solche Anmeldung. Stelle: § 13 Abs 1. -/
+Formblatt für Besatzungsschäden; ob Abs 2 sie gleichstellt, sagt `giltAlsAnmeldung`. `none`: keine solche Anmeldung. Stelle: § 13 Abs 1.
+
+@key p13/abs1 -/
 def rechtzeitigAngemeldet (angemeldetAm : Option Datum) : Wertung :=
   match angemeldetAm with
   | none => .nein
   | some d => if Datum.le d ⟨1960, 12, 31⟩ then .ja else .nein
+
+/-- § 13 Abs 2: Gilt eine frühere Anmeldung auf dem Formblatt für Besatzungsschäden als Anmeldung? Sie muss nach dem 1. April 1954 und vor
+dem Inkrafttreten (`inkraft`) eingebracht worden sein, auf diesem Formblatt (`formblatt`), bei der zuständigen Finanzlandesdirektion oder
+beim Amt der Landesregierung (`zustaendig`), und sich auf Hausrat oder Berufsgegenstände beziehen, für die ein Anspruch besteht
+(`betrifftAnspruch`).
+
+@key p13/abs2 -/
+def giltAlsAnmeldung (eingebracht inkraft : Datum) (formblatt zustaendig betrifftAnspruch : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool (Datum.lt ⟨1954, 4, 1⟩ eingebracht && Datum.lt eingebracht inkraft))
+    (Wertung.und formblatt (Wertung.und zustaendig betrifftAnspruch))
+
+/-- Beispiel: Ein Antrag auf dem Formblatt vom 2. April 1954 zählt, einer vom 1. April 1954 oder vom Tag des Inkrafttretens nicht. -/
+example : giltAlsAnmeldung ⟨1954, 4, 2⟩ ⟨1958, 7, 5⟩ .ja .ja .ja = .ja ∧ giltAlsAnmeldung ⟨1954, 4, 1⟩ ⟨1958, 7, 5⟩ .ja .ja .ja = .nein ∧
+    giltAlsAnmeldung ⟨1958, 7, 5⟩ ⟨1958, 7, 5⟩ .ja .ja .ja = .nein ∧ giltAlsAnmeldung ⟨1955, 1, 1⟩ ⟨1958, 7, 5⟩ .nein .ja .ja = .nein ∧
+    giltAlsAnmeldung ⟨1955, 1, 1⟩ ⟨1958, 7, 5⟩ .ja .nein .ja = .nein ∧ giltAlsAnmeldung ⟨1955, 1, 1⟩ ⟨1958, 7, 5⟩ .ja .ja .nein = .nein ∧
+    giltAlsAnmeldung ⟨1955, 1, 1⟩ ⟨1958, 7, 5⟩ .offen .ja .ja = .offen := by
+  decide +kernel
 
 /-- § 13 Abs 1 zusammen mit der Entschädigung nach § 5: Eine Anmeldung zu spät oder gar nicht ergibt `nein`, sonst die Einzelprüfung. -/
 def anspruchAngemeldet (angemeldetAm : Option Datum) (einzel : Wertung) : Wertung :=

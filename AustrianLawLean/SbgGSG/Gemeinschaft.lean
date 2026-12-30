@@ -5,7 +5,7 @@ import AustrianLawLean.SbgGSG.Bringungsrecht
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Salzburger Güter- und Seilwegegesetz 1970, Gesetzesnummer 10000188 (Stand der Texte: 30. Dezember 2026): § 13
+Fassung: RIS, Salzburger Güter- und Seilwegegesetz 1970, Gesetzesnummer `10000188` (Stand der Texte: 30. Dezember 2026): § 13
 (`LSB40016603`), § 14 (`LSB40016604`), § 16 (`LSB40016605`), alle ab 1. Dezember 2014; § 15 (`LSB12002215`) und § 20 (`LSB12002220`),
 ab 2. April 1970. § 16 Abs 1 steht gleich in der Vorfassung `LSB12002216` (28. September 1971 bis 30. November 2014).
 
@@ -53,9 +53,28 @@ Zu §§ 14 Abs 4, 15 und 16 wurde keine Entscheidung gefunden (Abfragen wie in `
 
 * § 13 Abs 2, 4 und 6 (Feststellung durch Bescheid, Rechtspersönlichkeit, Vereinigung).
 * § 14 Abs 1 bis 3 (Inhalt des Bescheids, Anteilsverhältnis, Änderung): Wertung und Genehmigung.
-* § 16 Abs 3 (Eintreibung nach dem VVG).
+* § 16 Abs 2 Satz 4 (Weiterleitung eines nicht voll erledigten Einspruchs an die Agrarbehörde: hängt allein an dieser Tatsache) und
+  Abs 3 (Eintreibung nach dem VVG).
 * § 17 (Aufsicht, Sachwalter), § 18, § 18a (Zuständigkeit, Senate), § 19 (Betretungsrecht), § 21 (Grundbuch).
 * § 20 Abs 1 und 2 (Rechtsnachfolge im Verfahren) und Abs 3 Satz 1 (keine weitere Genehmigung).
+
+## Stellen ohne eigene Rechnung
+
+@nicht-modelliert p13/abs2: Feststellung durch Bescheid
+@nicht-modelliert p13/abs3/satz2: Parteien
+@nicht-modelliert p13/abs4/satz1-2: Rechtspersönlichkeit und Aufgaben
+@nicht-modelliert p13/abs6/satz1-2: Vereinigung im Ermessen
+@nicht-modelliert p14/abs1/satz1-2: Inhalt des Bescheids
+@nicht-modelliert p14/abs1/z1-6: Mindestinhalte der Satzung
+@nicht-modelliert p14/abs2: Bemessung des Anteilsverhältnisses, Wertung
+@nicht-modelliert p14/abs3/satz1-5: Änderung der Anteile, Beschluss und Genehmigung
+@nicht-modelliert p14/abs4/satz2: Bestimmung des Beitrags durch die Behörde
+@nicht-modelliert p15/abs1: Mitgliedschaft folgt dem Eigentum, keine weitere Rechnung
+@nicht-modelliert p16/abs1/satz1: Leistungspflicht aus der Mitgliedschaft ohne Zahlen
+@nicht-modelliert p16/abs3: Vollstreckung nach dem VVG
+@nicht-modelliert p20/abs1: Eintritt des Erwerbers in das Verfahren
+@nicht-modelliert p20/abs2: Bindung der Rechtsnachfolger
+@nicht-modelliert p20/abs3/satz1: keine weitere Genehmigung nötig
 
 -/
 
@@ -72,7 +91,9 @@ open AustrianLawLean.SbgGSG.Bringungsrecht (abFassung inFassung)
 
 /-- § 13 Abs 1: Die Eigentümer bilden eine Bringungsgemeinschaft, wenn das gemeinsam begründete Recht die Errichtung einer Anlage oder die
     Benützung einer fremden Anlage umfasst (§ 1 Abs 2 Z 1 oder 2) und mehrere Grundstücke von mindestens drei verschiedenen Eigentümern
-    begünstigt. `none` bei unmöglichen Zahlen (gemeinsames Recht ohne Grundstück oder ohne Eigentümer). -/
+    begünstigt. `none` bei unmöglichen Zahlen (gemeinsames Recht ohne Grundstück oder ohne Eigentümer).
+
+@key p13/abs1 -/
 def bildetGemeinschaft (stichtag : Datum) (anlageOderFremdnutzung gemeinsamBegruendet : Wertung) (grundstuecke eigentuemer : Nat) :
     Option Wertung :=
   if grundstuecke == 0 || eigentuemer == 0 then none
@@ -92,7 +113,9 @@ theorem beispiel_gemeinschaft :
     bildetGemeinschaft ⟨2026, 6, 1⟩ .ja .ja 0 3 = none ∧ bildetGemeinschaft ⟨2014, 11, 30⟩ .ja .ja 3 3 = some .offen := by
   decide
 
-/-- § 13 Abs 5: Aufzulösen ist, wenn die Voraussetzungen des Abs 1 weggefallen sind und die Gemeinschaft ihre Pflichten erfüllt hat. -/
+/-- § 13 Abs 5: Aufzulösen ist, wenn die Voraussetzungen des Abs 1 weggefallen sind und die Gemeinschaft ihre Pflichten erfüllt hat.
+
+@key p13/abs5 -/
 def aufloesungPflicht (stichtag : Datum) (voraussetzungenWeg pflichtenErfuellt : Wertung) : Wertung :=
   abFassung stichtag (und voraussetzungenWeg pflichtenErfuellt)
 
@@ -103,7 +126,9 @@ theorem beispiel_aufloesung :
 /-- § 13 Abs 3: Grundstücke anderer Eigentümer (nicht land- oder forstwirtschaftliche) sind einzubeziehen, wenn die Eigentümer oder die
     Gemeinschaft es beantragen, die Grundstücke andere als die land- oder forstwirtschaftlichen des § 1 Abs 1 sind (`andereGrundstuecke`), die Anlage ihnen zum Vorteil gereicht und dieser den Nachteil der Gemeinschaft überwiegt. `gegenWillen`: Der
     Eigentümer will nicht einbezogen werden; dann verlangt die Rechtsprechung zur früheren Fassung ein öffentliches Interesse (siehe
-    Spannungen), ohne das das Ergebnis `offen` ist. -/
+    Spannungen), ohne das das Ergebnis `offen` ist.
+
+@key p13/abs3/satz1 -/
 def einbeziehungPflicht (stichtag : Datum) (antrag andereGrundstuecke vorteil ueberwiegt gegenWillen oeffentlichesInteresse : Wertung) : Wertung :=
   abFassung stichtag
     (match und antrag (und andereGrundstuecke (und vorteil ueberwiegt)), oder (nicht gegenWillen) oeffentlichesInteresse with
@@ -123,7 +148,9 @@ theorem beispiel_einbeziehung :
 /-! ## § 14 Abs 4 und § 16: Beiträge -/
 
 /-- § 14 Abs 4 Satz 1: Die Gemeinschaft kann einen Beitrag zu den Errichtungskosten verlangen, wenn sich der Anteil eines Mitglieds erhöht oder
-    ein Eigentümer nachträglich einbezogen wird. Die Höhe ist nicht geregelt (Übereinkommen, sonst Agrarbehörde). -/
+    ein Eigentümer nachträglich einbezogen wird. Die Höhe ist nicht geregelt (Übereinkommen, sonst Agrarbehörde).
+
+@key p14/abs4/satz1 -/
 def beitragVerlangbar (stichtag : Datum) (anteilErhoeht nachtraeglichEinbezogen : Wertung) : Wertung :=
   abFassung stichtag (oder anteilErhoeht nachtraeglichEinbezogen)
 
@@ -133,7 +160,9 @@ theorem sbggsg_beispiel_beitrag :
   decide
 
 /-- § 16 Abs 1 Satz 2: Mit dem Ausscheiden oder der Auflösung (`ende`) erlischt die Pflicht zu Beiträgen, die nach der Dauer der Mitgliedschaft
-    fällig werden. `ja` = erloschen; `nein` = aus diesem Satz nicht erloschen; am Tag des Endes `offen`. -/
+    fällig werden. `ja` = erloschen; `nein` = aus diesem Satz nicht erloschen; am Tag des Endes `offen`.
+
+@key p16/abs1/satz2 -/
 def beitragErloschen (ende faellig : Datum) : Wertung :=
   if Datum.lt ende Bringungsrecht.seit1971 then .offen
   else if Datum.lt ende faellig then .ja
@@ -147,17 +176,12 @@ theorem beispiel_erloschen :
     beitragErloschen ⟨1971, 9, 27⟩ ⟨1971, 10, 1⟩ = .offen := by
   decide
 
-/-- (Ausgewiesen: bloße Verneinung der Eingabe.) § 16 Abs 2 Satz 4: Wird dem Einspruch nicht im vollen Umfang entsprochen, ist er an die Agrarbehörde weiterzuleiten. -/
-def einspruchWeiterzuleiten (stichtag : Datum) (vollEntsprochen : Wertung) : Wertung := abFassung stichtag (nicht vollEntsprochen)
-
-theorem beispiel_weiterleitung :
-    einspruchWeiterzuleiten ⟨2026, 6, 1⟩ .ja = .nein ∧ einspruchWeiterzuleiten ⟨2026, 6, 1⟩ .nein = .ja := by
-  decide
-
 /-! ## § 15 Abs 2 und § 20 Abs 3: Ende der Mitgliedschaft, Widerruf -/
 
 /-- § 15 Abs 2: Die Mitgliedschaft erlischt durch Auflösung, durch Austritt mit Zustimmung der Gemeinschaft oder durch behördliche Verfügung
-    auf Antrag (wenn die Voraussetzungen nicht mehr gegeben sind). Ein Austritt ohne Zustimmung beendet sie nicht. -/
+    auf Antrag (wenn die Voraussetzungen nicht mehr gegeben sind). Ein Austritt ohne Zustimmung beendet sie nicht.
+
+@key p15/abs2 -/
 def mitgliedschaftErloschen (stichtag : Datum) (aufgeloest austritt zustimmung verfuegung : Wertung) : Wertung :=
   if Datum.lt stichtag ⟨1970, 4, 2⟩ then .offen
   else oder aufgeloest (oder (und austritt zustimmung) verfuegung)
@@ -189,7 +213,9 @@ example : erklaerungHindertEinwendungenNicht ⟨2022, 1, 12⟩ .ja .nein = .nein
 
 /-- § 20 Abs 3 Satz 2 und 3: Erklärungen und Vergleiche im Verfahren können nur mit Zustimmung der Agrarbehörde widerrufen werden; diese darf nur
     erteilt werden, wenn der Zweck und das Ergebnis des Verfahrens nicht vereitelt oder gefährdet werden. `ja` = diese Sätze stehen nicht
-    entgegen. -/
+    entgegen.
+
+@key p20/abs3/satz2-3 -/
 def widerrufHindertNicht (stichtag : Datum) (zustimmung gefaehrdet : Wertung) : Wertung :=
   if Datum.lt stichtag ⟨1970, 4, 2⟩ then .offen
   else und zustimmung (nicht gefaehrdet)

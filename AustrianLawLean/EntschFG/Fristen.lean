@@ -95,6 +95,11 @@ und `laenderAntrag` geben vor diesem Tag `offen`). Die Fristen laufen am Tag der
 * § 39 (Frist von zwei Monaten) und die Berichtstermine der §§ 4 Abs 6 und 23 Abs 6.
 * Anlage 1 (Begriff ‚österreichische Unternehmen‘): Definition, keine Frist.
 
+## Stellen ohne eigene Rechnung
+
+@nicht-modelliert p38/abs1/satz2: wer die Kosten trägt, hängt allein daran, dass das Land oder die Gemeinde die Schiedsinstanz vorsieht
+@nicht-modelliert p38/abs2/satz2: Bekanntmachungspflicht des Fonds ohne Rechtsfolge für Antragsteller
+
 -/
 
 -- Modultabelle: §§ 8, 13a, 29, 38 Abs 1 und 2 Entschädigungsfondsgesetz (Antragsfrist, Verjährung, Schiedsinstanz, Länder) | `beispiel_antragsfrist8`, `beispiel_verjaehrung_fruehestens`, `monatsEnde_nicht_plusMonate`
@@ -109,13 +114,17 @@ def antragsfristEnde (inKraft : Datum) : Datum := inKraft.plusMonate 24
 
 /-- § 8 Satz 1: „Anträge auf Leistungen sind bis spätestens 24 Monate nach In-Kraft-Treten … einzubringen.“ Ob der Antrag am Tag
 `tag` rechtzeitig ist: `ja` bis zum Ende, `nein` nach dem Ende, `offen` in der Zone einer möglichen Verschiebung (Lesart, Kopf (4)).
-Stelle: § 8. -/
+Stelle: § 8.
+
+@key p8/t1 -/
 def antragsfrist8 (inKraft tag : Datum) : Wertung :=
   Fristende.rechtzeitigMitOderOhneVerschiebung (antragsfristEnde inKraft) tag
 
 /-- § 29: „Anträge an die Schiedsinstanz sind bis spätestens 31. Dezember 2007 … einzubringen.“ Der 31. Dezember 2007 ist ein
 Montag, darum verschiebt sich das Ende nicht; die Funktion liefert `ja` bis zu diesem Tag und `nein` danach. Vor dem 26. April 2007
-(Vorfassung, nicht gelesen) `offen`. Stelle: § 29. -/
+(Vorfassung, nicht gelesen) `offen`. Stelle: § 29.
+
+@key p29/t1 -/
 def schiedsinstanzFrist (tag : Datum) : Wertung :=
   if Datum.lt tag ⟨2007, 4, 26⟩ then .offen
   else Fristende.rechtzeitigMitOderOhneVerschiebung ⟨2007, 12, 31⟩ tag
@@ -129,7 +138,9 @@ def verjaehrungsEnde (zustellung : Datum) : Datum :=
 
 /-- § 13a: Der Anspruch ist am Tag `tag` noch nicht verjährt: `ja` bis zum Ende, `nein` nach dem Ende, `offen` in der Zone einer
 möglichen Verschiebung (Kopf (4)). Überlappt der Lauf der Frist die Frühjahrsperiode 2020 (22. März bis 30. April), ist nach dem Ende
-`offen` bis 40 Tage nach dem Ende und danach `nein` (Kopf, COVID-19). Stelle: § 13a. -/
+`offen` bis 40 Tage nach dem Ende und danach `nein` (Kopf, COVID-19). Stelle: § 13a.
+
+@key p13a/t1 -/
 def nochNichtVerjaehrt (zustellung tag : Datum) : Wertung :=
   let ende := verjaehrungsEnde zustellung
   if Datum.le (zustellung.plusTage 1) ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende then
@@ -140,7 +151,9 @@ def nochNichtVerjaehrt (zustellung tag : Datum) : Wertung :=
 
 /-- § 38 Abs 1: Das Land oder die Gemeinde kann die Schiedsinstanz „bis 31. Dezember 2013“ vorsehen. Der Gebrauch (`gebrauch`) liegt
 in der Fassung seit 1. Jänner 2013 (§ 45 Abs 2) bis zu diesem Tag: `ja`, danach `nein`. Vor dem 1. Jänner 2013 gilt eine
-Vorfassung, die nicht gelesen ist: `offen`. Stelle: § 38 Abs 1. -/
+Vorfassung, die nicht gelesen ist: `offen`. Stelle: § 38 Abs 1.
+
+@key p38/abs1/satz1 -/
 def laenderGebrauch (gebrauch : Datum) : Wertung :=
   if Datum.lt gebrauch ⟨2013, 1, 1⟩ then .offen
   else if Datum.le gebrauch ⟨2013, 12, 31⟩ then .ja
@@ -156,7 +169,9 @@ def monatsEnde (d : Datum) (n : Nat) : Datum :=
 /-- § 38 Abs 2: „Abweichend von § 29 endet die Antragsfrist mit Ablauf des 24. Kalendermonats nach dem Zeitpunkt, zu dem das Land
 oder die Gemeinde von der Möglichkeit des Abs. 1 Gebrauch gemacht hat.“ Ist der Gebrauch nach § 38 Abs 1 nicht rechtzeitig
 (`nein`), gibt es keine Antragsfrist nach Abs 2 (`nein`); bei einem offenen Gebrauch ist die Antwort `offen`. Sonst gilt die Zone der
-möglichen Verschiebung (Kopf (4)). Stelle: § 38 Abs 2. -/
+möglichen Verschiebung (Kopf (4)). Stelle: § 38 Abs 2.
+
+@key p38/abs2/satz1 -/
 def laenderAntrag (gebrauch tag : Datum) : Wertung :=
   match laenderGebrauch gebrauch with
   | .nein => .nein

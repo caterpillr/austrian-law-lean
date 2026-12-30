@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.TirBSFG.Fortbildung
 
 /-!
 # Tiroler Bergsportführergesetz: Geltung, Ausübung, Verleihung und Erlöschen der Befugnis (§§ 1, 2, 4, 9)
@@ -137,6 +138,22 @@ folgenden Entscheidungen; die übrigen Treffer sind nicht gelesen.
   das ist nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
+
+## Stellen ohne eigene Rechnung
+
+@nicht-modelliert 10000261/p1@LTI40046070/abs3: Begriff des Schilaufens
+@nicht-modelliert 10000261/p2@LTI40046071/abs4/satz1-2: Pflichten und Ausweis bei der Ausübung, keine Rechnung
+@nicht-modelliert 10000261/p4@LTI40046073/abs2/satz2: Strafregisterauskunft holt die Behörde ein
+@nicht-modelliert 10000261/p4@LTI40046073/abs2/satz4-5: Ersatzerklärung, wenn der Staat keinen Nachweis ausstellt; das Datum des Nachweises geht ein
+@nicht-modelliert 10000261/p4@LTI40046073/abs5/satz2: Mindestversicherungssumme durch Verordnung
+@nicht-modelliert 10000261/p4@LTI40046073/abs6/satz1: Schriftform des Antrags
+@nicht-modelliert 10000261/p9@LTI40046077/abs3: Übersendung an den Verband
+@nicht-modelliert 10000261/p9@LTI40046077/abs4/satz1: Recht zum Verzicht ohne Voraussetzung
+@nicht-modelliert 10000261/p9@LTI40046077/abs4/satz2: Schriftform
+@nicht-modelliert 10000261/p9@LTI40046077/abs4/satz4: Mitteilung an den Verband
+@nicht-modelliert 10000261/p9@LTI40046077/abs5: Verarbeitung durch den Verband
+@nicht-modelliert 10000261/p9@LTI40046077/abs6: Ausfolgung von Ausweis und Abzeichen
+
 -/
 
 namespace AustrianLawLean.TirBSFG.Befugnis
@@ -172,7 +189,17 @@ def fassungAb : Datum := ⟨2021, 7, 3⟩
 
 /-- § 1 Abs 1 bis 4: Gilt das Gesetz für eine Tätigkeit am Stichtag?
 `taetigkeit` ist die Eingabe ‚Führen, Begleiten oder Unterweisen nach § 1 Abs 1‘; `entgelt` und `vorteil` tragen
-§ 1 Abs 2. Lesart: ohne beides bleibt die Erwerbsmäßigkeit `offen`. -/
+§ 1 Abs 2. Lesart: ohne beides bleibt die Erwerbsmäßigkeit `offen`.
+
+@key 10000261/p1@LTI40046070/abs1/satz1
+@key 10000261/p1@LTI40046070/abs1/lita
+@key 10000261/p1@LTI40046070/abs1/litb
+@key 10000261/p1@LTI40046070/abs1/s1
+@key 10000261/p1@LTI40046070/abs2
+@key 10000261/p1@LTI40046070/abs4/satz1
+@key 10000261/p1@LTI40046070/abs4/lita
+@key 10000261/p1@LTI40046070/abs4/litb
+@key 10000261/p1@LTI40046070/abs4/litc -/
 def geltung (stichtag : Datum) (taetigkeit entgelt vorteil : Bool) (a : Ausnahmen) : Geltung :=
   if stichtag.lt fassungAb then .nichtGeregelt
   else if !taetigkeit then .giltNicht
@@ -208,7 +235,13 @@ structure Ausnahmefall where
 
 /-- § 2 Abs 1: `befugt` ist die Eingabe ‚eine Befugnis nach diesem Gesetz, die diese Tätigkeit umfasst, besteht‘. Ohne sie
 helfen nur die Ausnahmen des § 2 Abs 2 und 3 und der Ausflugsverkehr des § 2a. `g` ist das Ergebnis von `geltung`: Gilt das
-Gesetz nicht (§ 1), steht § 2 Abs 1 nicht entgegen; ist die Geltung offen, gibt es kein `ausgeschlossen`. -/
+Gesetz nicht (§ 1), steht § 2 Abs 1 nicht entgegen; ist die Geltung offen, gibt es kein `ausgeschlossen`.
+
+@key 10000261/p2@LTI40046071/abs1
+@key 10000261/p2@LTI40046071/abs2
+@key 10000261/p2@LTI40046071/abs3/satz1
+@key 10000261/p2@LTI40046071/abs3/lita
+@key 10000261/p2@LTI40046071/abs3/litb -/
 def ausuebung (g : Geltung) (befugt : Bool) (x : Ausnahmefall) : Ausuebung :=
   if g = .giltNicht then .nichtAusgeschlossen
   else if befugt then .nichtAusgeschlossen
@@ -242,19 +275,25 @@ structure Verurteilung where
   auskunftBeschraenkt : Bool
 
 /-- § 4 Abs 2: Die Verurteilung macht unverlässlich, wenn sie in eine der drei Kategorien fällt und weder getilgt
-noch auskunftsbeschränkt ist. -/
+noch auskunftsbeschränkt ist.
+
+@key 10000261/p4@LTI40046073/abs2/satz1 -/
 def unverlaesslich (v : Verurteilung) : Bool :=
   (v.kategorie != Kategorie.andere) && !v.getilgt && !v.auskunftBeschraenkt
 
 /-- § 4 Abs 4 Satz 2: Eine Fortbildungsbestätigung ist nötig, wenn die Prüfung mehr als vier Jahre vor dem Antrag liegt
 (Lesart: am Tag, an dem vier Jahre vollendet sind, noch nicht). `befreit` ist die Ausnahme des Satzes 3: EU-Anerkennung
-und die dort vorgeschriebene Fortbildung des anderen Staates sind nachgewiesen. -/
+und die dort vorgeschriebene Fortbildung des anderen Staates sind nachgewiesen.
+
+@key 10000261/p4@LTI40046073/abs4/satz2-3 -/
 def fortbildungNoetig (pruefung antrag : Datum) (befreit : Bool) : Bool :=
   !befreit && (pruefung.plusJahre 4).lt antrag
 
 /-- § 4 Abs 6: Ein Dokument mit Ausstellungsdatum `ausgestellt` ist zum Antragstag nicht älter als drei Monate, wenn
 der Antragstag nicht nach dem Tag liegt, der drei Monate nach der Ausstellung ist. Ein Ausstellungsdatum nach dem
-Antragstag gilt nicht. Fehlt das Dokument (`none`), gilt es nicht. -/
+Antragstag gilt nicht. Fehlt das Dokument (`none`), gilt es nicht.
+
+@key 10000261/p4@LTI40046073/abs6/satz2 -/
 def frischBis (ausgestellt : Option Datum) (antrag : Datum) : Bool :=
   match ausgestellt with
   | some d => d.le antrag && antrag.le (d.plusMonate 3)
@@ -314,7 +353,17 @@ def volljaehrig (geburtstag antragstag : Datum) : Bool :=
   18 ≤ Datum.lebensalter geburtstag antragstag
 
 /-- § 4 Abs 1 bis 6: Die Verleihungsprüfung. Reihenfolge: zuerst Fassung, dann feststehende Ausschlüsse,
-dann Nachweise, sonst offen. -/
+dann Nachweise, sonst offen.
+
+@key 10000261/p4@LTI40046073/abs1/satz1
+@key 10000261/p4@LTI40046073/abs1/lita
+@key 10000261/p4@LTI40046073/abs1/litb
+@key 10000261/p4@LTI40046073/abs1/litc
+@key 10000261/p4@LTI40046073/abs1/litd
+@key 10000261/p4@LTI40046073/abs2/satz3
+@key 10000261/p4@LTI40046073/abs3
+@key 10000261/p4@LTI40046073/abs4/satz1
+@key 10000261/p4@LTI40046073/abs5/satz1 -/
 def verleihung (a : Antrag) : Verleihung :=
   let fortbildungGilt : Bool :=
     match a.fortbildung with
@@ -351,7 +400,9 @@ def verleihung (a : Antrag) : Verleihung :=
 /-! ## § 9: Erlöschen und Entzug -/
 
 /-- § 9 Abs 4 Satz 2: Der Verzicht wird mit dem Einlangen wirksam, sofern in der Erklärung kein späterer Zeitpunkt steht.
-Lesart: ein früherer Zeitpunkt als das Einlangen wird nicht übernommen. -/
+Lesart: ein früherer Zeitpunkt als das Einlangen wird nicht übernommen.
+
+@key 10000261/p9@LTI40046077/abs4/satz3 -/
 def verzichtWirksam (einlangen : Datum) (spaeter : Option Datum) : Datum :=
   match spaeter with
   | some d => if einlangen.lt d then d else einlangen
@@ -361,9 +412,25 @@ def verzichtWirksam (einlangen : Datum) (spaeter : Option Datum) : Datum :=
 b) die Fortbildung öfter als zweimal versäumt wurde (also ab dem dritten Mal) oder c) der Ausschluss aus dem Verband
 verhängt ist. Jede dieser Bedingungen genügt. Ist keine erfüllt, ist der Entzug nach Abs 2 nicht geboten; ein Entzug aus anderem
 Grund bleibt unberührt. `voraussetzungWeggefallen` ist die festgestellte Tatsache, `ausschluss` die Eingabe ‚Ausschluss besteht am
-Entscheidungstag‘ (lit c gilt nur für seine Dauer; das Modell rechnet die Dauer nicht). -/
+Entscheidungstag‘ (lit c gilt nur für seine Dauer; das Modell rechnet die Dauer nicht).
+
+@key 10000261/p9@LTI40046077/abs2/satz1
+@key 10000261/p9@LTI40046077/abs2/lita
+@key 10000261/p9@LTI40046077/abs2/litb
+@key 10000261/p9@LTI40046077/abs2/litc -/
 def entzugGeboten (voraussetzungWeggefallen : Bool) (versaeumteFortbildungen : Nat) (ausschluss : Bool) : Bool :=
-  voraussetzungWeggefallen || decide (2 < versaeumteFortbildungen) || ausschluss
+  voraussetzungWeggefallen || Fortbildung.entzugWegenFortbildung .bergUndSchifuehrer versaeumteFortbildungen == some true || ausschluss
+
+/-- § 9 Abs 1: Die Befugnis erlischt mit dem Tod, mit dem Entzug oder mit dem Verzicht.
+
+@key 10000261/p9@LTI40046077/abs1/satz1
+@key 10000261/p9@LTI40046077/abs1/lita
+@key 10000261/p9@LTI40046077/abs1/litb
+@key 10000261/p9@LTI40046077/abs1/litc -/
+def befugnisErloschen (tod entzogen verzichtet : Bool) : Bool := tod || entzogen || verzichtet
+
+example : befugnisErloschen false false false = false ∧ befugnisErloschen true false false = true ∧
+    befugnisErloschen false true false = true ∧ befugnisErloschen false false true = true := by decide
 
 /-! ## Muster und Sätze -/
 

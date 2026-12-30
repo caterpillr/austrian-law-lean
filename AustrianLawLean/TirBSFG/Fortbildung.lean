@@ -52,7 +52,7 @@ Zitate (wörtlich):
 
 ## Geltungsbeginn
 
-§ 13 gilt im modellierten Wortlaut ab 3. Juli 2021, § 25 ab 30. Juli 2020, § 25j ab 3. Juli 2021; davor `nichtGeregelt`. Die
+§ 13 gilt im modellierten Wortlaut ab 3. Juli 2021, § 25 ab 30. Juli 2020, § 25j ab 3. Juli 2021; davor `offen`. Die
 früheren Fassungen der §§ 13 (`LTI40044665`) und 25 (`LTI40039590`) ordnen dieselbe Vierjahrespflicht an, sind aber nicht modelliert.
 
 ## Rechtsprechung
@@ -68,6 +68,19 @@ Zu §§ 13 Abs 2, 25 Abs 2 und 25j Abs 2 nennt die Liste der Rechtssätze zum Be
 * **§ 38 Abs 3** (Winterfortbildung der alten Bergwanderführerprüfung): Übergang, nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
+
+## Stellen ohne eigene Rechnung
+
+@nicht-modelliert 10000261/p13@LTI40046079/abs1/satz1-2: Veranstaltungen des Verbands und Teilnahmeberechtigung
+@nicht-modelliert 10000261/p13@LTI40046079/abs2/satz3: Bestätigung der Teilnahme
+@nicht-modelliert 10000261/p13@LTI40046079/abs3: Anerkennung fremder Veranstaltungen
+@nicht-modelliert 10000261/p25@LTI40044667/abs1/satz1-2: Veranstaltungen und Teilnahmeberechtigung
+@nicht-modelliert 10000261/p25@LTI40044667/abs2/satz3: Bestätigung der Teilnahme
+@nicht-modelliert 10000261/p25@LTI40044667/abs3: Anerkennung fremder Veranstaltungen
+@nicht-modelliert 10000261/p25j@LTI40046100/abs1/satz1-2: Veranstaltungen und Teilnahmeberechtigung
+@nicht-modelliert 10000261/p25j@LTI40046100/abs2/satz3: Bestätigung der Teilnahme
+@nicht-modelliert 10000261/p25j@LTI40046100/abs3: Anerkennung fremder Veranstaltungen
+
 -/
 
 -- Modultabelle: §§ 9, 13, 17, 22, 25, 25c, 25j Tiroler Bergsportführergesetz | `entzug_ab_dem_dritten`, `ab65_je_beruf`
@@ -87,8 +100,6 @@ inductive Beruf where
 
 /-- Ergebnis der Prüfung der Fortbildungspflicht an einem Stichtag. -/
 inductive Pflicht where
-  /-- Vor dem ersten Tag der modellierten Fassung. -/
-  | nichtGeregelt
   /-- Die gelesenen Bestimmungen nennen keine Fortbildungspflicht (Bergwanderführer). -/
   | keinePflichtGenannt
   /-- §§ 13 Abs 4, 25j Abs 4: ab dem vollendeten 65. Lebensjahr keine Pflicht mehr. -/
@@ -99,7 +110,8 @@ inductive Pflicht where
   | versaeumt
   /-- Die vier Jahre sind abgelaufen, ein triftiger Grund hindert: an der nächsten Veranstaltung teilnehmen. -/
   | naechsteVeranstaltung
-  /-- Beginn der Reihe unbekannt, oder der triftige Grund ist offen. -/
+  /-- Vor dem ersten Tag der modellierten Fassung (die frühere Fassung ist nicht modelliert), Beginn der Reihe unbekannt oder der
+  triftige Grund offen. -/
   | offen
   deriving DecidableEq, Repr
 
@@ -108,14 +120,21 @@ def fassungAb : Beruf → Datum
   | .schluchtenfuehrer => ⟨2020, 7, 30⟩
   | _ => ⟨2021, 7, 3⟩
 
-/-- §§ 13 Abs 4, 25j Abs 4: Befreit ab dem 65. Geburtstag sind nur Berg- und Schiführer und Sportkletterlehrer. -/
+/-- §§ 13 Abs 4, 25j Abs 4: Befreit ab dem 65. Geburtstag sind nur Berg- und Schiführer und Sportkletterlehrer.
+
+@key 10000261/p13@LTI40046079/abs4/satz1
+@key 10000261/p25j@LTI40046100/abs4/satz1 -/
 def altersbefreit (b : Beruf) (geburtstag stichtag : Datum) : Bool :=
   (b == .bergUndSchifuehrer || b == .sportkletterlehrer) && decide (65 ≤ Datum.lebensalter geburtstag stichtag)
 
 /-- §§ 13 Abs 2, 25 Abs 2, 25j Abs 2: Stand der Pflicht am `stichtag`. `letzte` ist der Tag der letzten zählenden
-Teilnahme, `verhindert` die Wertung ‚an der betreffenden Veranstaltung aus triftigem Grund verhindert‘. -/
+Teilnahme, `verhindert` die Wertung ‚an der betreffenden Veranstaltung aus triftigem Grund verhindert‘.
+
+@key 10000261/p13@LTI40046079/abs2/satz1-2
+@key 10000261/p25@LTI40044667/abs2/satz1-2
+@key 10000261/p25j@LTI40046100/abs2/satz1-2 -/
 def pflicht (b : Beruf) (geburtstag stichtag : Datum) (letzte : Option Datum) (verhindert : Wertung.Wertung) : Pflicht :=
-  if stichtag.lt (fassungAb b) then .nichtGeregelt
+  if stichtag.lt (fassungAb b) then .offen
   else if b == .bergwanderfuehrer then .keinePflichtGenannt
   else if altersbefreit b geburtstag stichtag then .befreit
   else match letzte with
@@ -129,12 +148,45 @@ def pflicht (b : Beruf) (geburtstag stichtag : Datum) (letzte : Option Datum) (v
         | .offen => .offen
 
 /-- § 9 Abs 2 lit b (für Schluchtenführer und Sportkletterlehrer sinngemäß): Ist der Entzug wegen versäumter Fortbildung
-geboten? Für Bergwanderführer gilt lit b nicht (§ 17), für Anwärter gibt es keine Befugnis (`none`). -/
+geboten? Für Bergwanderführer gilt lit b nicht (§ 17), für Anwärter gibt es keine Befugnis (`none`).
+
+@key 10000261/p17@LTI40046081/t1
+@key 10000261/p22@LTI40046082/t1
+@key 10000261/p25c@LTI40046086/t1 -/
 def entzugWegenFortbildung (b : Beruf) (versaeumt : Nat) : Option Bool :=
   match b with
   | .sportkletteranwaerter => none
   | .bergwanderfuehrer => some false
   | _ => some (decide (2 < versaeumt))
+
+/-- §§ 13 Abs 5, 25 Abs 4, 25j Abs 5: Ersetzt die Teilnahme an einer Fortbildung für den Beruf `besucht` die Pflichtfortbildung des
+Berufs `pflichtig`? Untereinander ersetzen einander Berg- und Schiführer, Schluchtenführer und Sportkletterlehrer; für Anwärter steht nur
+in § 25j Abs 5, dass auch die Fortbildung der Berg- und Schiführer und der Schluchtenführer sie ersetzt. Die eigene Veranstaltung zählt
+selbst.
+
+@key 10000261/p13@LTI40046079/abs5
+@key 10000261/p25@LTI40044667/abs4
+@key 10000261/p25j@LTI40046100/abs5 -/
+def ersetztFortbildung (besucht pflichtig : Beruf) : Bool :=
+  besucht == pflichtig ||
+  match pflichtig with
+  | .bergUndSchifuehrer => besucht == .schluchtenfuehrer || besucht == .sportkletterlehrer
+  | .schluchtenfuehrer => besucht == .bergUndSchifuehrer || besucht == .sportkletterlehrer
+  | .sportkletterlehrer | .sportkletteranwaerter => besucht == .bergUndSchifuehrer || besucht == .schluchtenfuehrer
+  | .bergwanderfuehrer => false
+
+theorem tirbsfg_ersetzung :
+    ersetztFortbildung .schluchtenfuehrer .bergUndSchifuehrer = true ∧
+    ersetztFortbildung .sportkletterlehrer .schluchtenfuehrer = true ∧
+    ersetztFortbildung .bergUndSchifuehrer .sportkletteranwaerter = true ∧
+    ersetztFortbildung .sportkletterlehrer .sportkletteranwaerter = false ∧
+    ersetztFortbildung .bergwanderfuehrer .bergUndSchifuehrer = false ∧
+    ersetztFortbildung .bergUndSchifuehrer .schluchtenfuehrer = true ∧
+    ersetztFortbildung .bergwanderfuehrer .schluchtenfuehrer = false ∧
+    ersetztFortbildung .sportkletteranwaerter .schluchtenfuehrer = false ∧
+    ersetztFortbildung .sportkletteranwaerter .bergUndSchifuehrer = false ∧
+    ersetztFortbildung .bergUndSchifuehrer .bergwanderfuehrer = false := by
+  decide
 
 /-! ## Sätze -/
 
@@ -171,9 +223,9 @@ theorem tirbsfg_vier_jahre_grenze :
 
 /-- Fassungsgrenzen: Bergführer ab 3. Juli 2021, Schluchtenführer schon ab 30. Juli 2020. -/
 theorem tirbsfg_fassung_grenze :
-    pflicht .bergUndSchifuehrer ⟨1980, 1, 1⟩ ⟨2021, 7, 2⟩ (some ⟨2020, 1, 1⟩) .nein = .nichtGeregelt
+    pflicht .bergUndSchifuehrer ⟨1980, 1, 1⟩ ⟨2021, 7, 2⟩ (some ⟨2020, 1, 1⟩) .nein = .offen
     ∧ pflicht .bergUndSchifuehrer ⟨1980, 1, 1⟩ ⟨2021, 7, 3⟩ (some ⟨2020, 1, 1⟩) .nein = .erfuellt
-    ∧ pflicht .schluchtenfuehrer ⟨1980, 1, 1⟩ ⟨2020, 7, 29⟩ (some ⟨2020, 1, 1⟩) .nein = .nichtGeregelt
+    ∧ pflicht .schluchtenfuehrer ⟨1980, 1, 1⟩ ⟨2020, 7, 29⟩ (some ⟨2020, 1, 1⟩) .nein = .offen
     ∧ pflicht .schluchtenfuehrer ⟨1980, 1, 1⟩ ⟨2020, 7, 30⟩ (some ⟨2020, 1, 1⟩) .nein = .erfuellt := by
   decide
 

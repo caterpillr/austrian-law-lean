@@ -1,6 +1,9 @@
 {
   "land": "Salzburg",
   "gesetzesnummer": "10000188",
+  "indizes": [
+    "5 Land- und Forstwirtschaft"
+  ],
   "normen": [
     {
       "kurz": "S.GSG",

@@ -1,7 +1,24 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20001491",
+  "indizes": [
+    "35 Allgemeines Förderungswesen"
+  ],
   "normen": [
+    {
+      "kurz": "NÖ FTG 2025",
+      "gesetzesnummer": "20001491",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LNO40086014",
+      "hash": "sha256:78db12e3b1131fadf553c011add9cd5ec7df81e3c39e67e24624ecbb6baefcf7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeFTG/Fristen.lean"
+      ]
+    },
     {
       "kurz": "NÖ FTG 2025",
       "gesetzesnummer": "20001491",

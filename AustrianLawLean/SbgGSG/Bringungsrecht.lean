@@ -9,12 +9,12 @@ import AustrianLawLean.VStG.Verjaehrung
 
 Keine Rechtsauskunft. Siehe README.
 
-Modellierte Stellen: § 2 Abs 1 lit a, 2, 4, 5, 7, 8 und 9 (Einräumungspflicht, Dauer, Parteienübereinkommen), § 2 Abs 10 Satz 3 (Frist für den Entschädigungsanspruch), § 14 Abs 4 Satz 3
+Modellierte Stellen: § 2 Abs 1 lit a, 2, 4, 5, 8 Satz 2 und 9 (Einräumungspflicht, Parteienübereinkommen), § 2 Abs 10 Satz 3 (Frist für den Entschädigungsanspruch), § 14 Abs 4 Satz 3
 (Frist für den Antrag auf Beitrag bei Einbeziehung), § 16 Abs 2 (zwei Wochen für Zahlung und Einspruch, Fälligkeit), § 22 Abs 1
-(Strafrahmen) mit der Verjährung nach § 31 VStG, § 24 Abs 2 (Altverfahren vor der Novelle). Bringungsanlagen (§§ 3, 4, 6, 7, 9,
+(Strafrahmen) mit der Verjährung nach § 31 VStG, § 24 Abs 2 (Altverfahren vor der Novelle, in `bewilligungenGesichert`). Bringungsanlagen (§§ 3, 4, 6, 7, 9,
 11, 12) stehen in `AustrianLawLean.SbgGSG.Anlagen`, Gemeinschaft und Beiträge (§§ 13 bis 16, 20) in `AustrianLawLean.SbgGSG.Gemeinschaft`.
 
-Fassung: RIS, Salzburger Güter- und Seilwegegesetz 1970, Gesetzesnummer 10000188 (Stand der Texte: 30. Dezember 2026).
+Fassung: RIS, Salzburger Güter- und Seilwegegesetz 1970, Gesetzesnummer `10000188` (Stand der Texte: 30. Dezember 2026).
 Fassung (LGBl Nr 79/2014, ab 1. Dezember 2014): § 2 (`LSB40016594`), § 14 (`LSB40016604`), § 16 (`LSB40016605`), § 22 (`LSB40016607`), § 24 (`LSB40016610`), Gesetzesnummer 10000188. Vorfassungen: § 16 (`LSB12002216`, 28. September 1971 bis 30. November 2014, LGBl Nr 90/1971) und § 22 (`LSB40002401`,
 1. Jänner 2002 bis 30. November 2014, LGBl Nr 46/2001) sind gelesen; ebenso §§ 2 und 14 (`LSB12002202`, `LSB12002214`). § 14 hatte
 keinen Abs 4, § 2 Abs 10 keine Anspruchsfrist. Kundmachung LGBl Nr 79/2014 am 28. November 2014.
@@ -69,7 +69,7 @@ Rechtsprechung zu § 13 Abs 3 und § 20 Abs 3 steht in `AustrianLawLean.SbgGSG.G
 ## Nicht modelliert
 
 * § 1 (Begriff und Inhalt), § 2 Abs 1 lit b (Begründung durch Übereinkommen ohne Genehmigungsfragen), Abs 3 (Katalog der öffentlichen
-  Interessen), Abs 4 (Voraussetzungen der mitentschiedenen Rodungs- und Wasserbewilligungen selbst; ob sie gesichert sind, ist Eingabe), Abs 6 (Festsetzung von Art, Inhalt und Umfang: Wertung),
+  Interessen), Abs 4 (Voraussetzungen der Rodungs- und Wasserbewilligungen selbst; ob sie vorliegen oder erteilbar sind, ist Eingabe), Abs 7 und Abs 8 Satz 1, Abs 6 (Festsetzung von Art, Inhalt und Umfang: Wertung),
   Abs 10 Satz 1 und 2 (Wer Entschädigung bekommt; Höhe unter sinngemäßer Anwendung des § 5), Abs 11 (Parteien).
 * §§ 5, 8, 10, 17 bis 19 und 21: Bemessung, Ermessen, Verfahren und Zuständigkeit (Näheres in den anderen beiden Modulen).
 * § 14 Abs 4 Satz 1 und 2 sind in `AustrianLawLean.SbgGSG.Gemeinschaft` (Beitrag), Satz 3 hier.
@@ -81,6 +81,21 @@ Rechtsprechung zu § 13 Abs 3 und § 20 Abs 3 steht in `AustrianLawLean.SbgGSG.G
   Ob § 33 AVG und die COVID-19-Gesetze für die Fristen dieses Gesetzes gelten, ist nicht geprüft; das Modell führt beides als offene
   Lesart (siehe Lesarten).
 * § 24 Abs 1 (Inkrafttreten der novellierten Bestimmungen) ist nur über § 24 Abs 2 und das Fassungsdatum berücksichtigt.
+
+## Stellen ohne eigene Rechnung
+
+@nicht-modelliert p2/abs1/litb: Begründung durch Übereinkommen; die Genehmigung steht bei Abs 8
+@nicht-modelliert p2/abs3: Katalog öffentlicher Interessen, Wertung über die Eingabe oeffentlicheInteresseVerletzt
+@nicht-modelliert p2/abs6/satz1: Festsetzung von Art, Inhalt und Umfang, Wertung über die Eingabe abs6Erfuellt
+@nicht-modelliert p2/abs6/z1-4: Erfordernisse dieser Festsetzung
+@nicht-modelliert p2/abs7: ob das Recht unbegrenzt ist, hängt allein an der Tatfrage eines dauernden Bedürfnisses
+@nicht-modelliert p2/abs8/satz1: die Genehmigung ist Wirksamkeitsbedingung, keine weitere Rechnung
+@nicht-modelliert p2/abs10/satz1-2: Kreis der Entschädigungsberechtigten und Bemessung nach § 5
+@nicht-modelliert p2/abs11/satz1-2: Parteistellung im Verfahren
+@nicht-modelliert p16/abs2/satz1: Umlage nach dem Anteilsverhältnis, ohne Zahlen im Gesetz
+@nicht-modelliert p16/abs2/satz3: Form und Stelle des Einspruchs
+@nicht-modelliert p16/abs2/satz4: die Weiterleitung hängt allein daran, dass dem Einspruch nicht voll entsprochen wird
+@nicht-modelliert p22/abs2: privatrechtliche Ansprüche im Straferkenntnis, Verweis auf § 57 VStG
 
 -/
 
@@ -94,7 +109,9 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht)
 
 /-! ## Fassung -/
 
-/-- Beginn der Fassung LGBl Nr 79/2014 (RIS: in Kraft ab dem Monat nach der Kundmachung, für die Texte ab 1. Dezember 2014). -/
+/-- Beginn der Fassung LGBl Nr 79/2014 (RIS: in Kraft ab dem Monat nach der Kundmachung, für die Texte ab 1. Dezember 2014).
+
+@key p24/abs1 -/
 def fassungAb : Datum := ⟨2014, 12, 1⟩
 
 /-- Ob der Tag in der modellierten Fassung liegt: `ja` ab `fassungAb`, sonst `offen` (Vorfassungen nicht modelliert). -/
@@ -131,36 +148,77 @@ def abFassung (stichtag : Datum) (w : Wertung) : Wertung :=
 
 /-- § 2 Abs 2 („ist durch die Agrarbehörde einzuräumen, wenn“): Z 1 die Bewirtschaftung ist erheblich beeinträchtigt, weil keine oder
     nur eine unzulängliche Bringungsmöglichkeit besteht; Z 2 der Nachteil ist nur durch ein Bringungsrecht zu beseitigen oder zu mildern, das
-    öffentliche Interessen (§ 2 Abs 3) nicht verletzt und den Erfordernissen des § 2 Abs 6 entspricht. Die Eingaben sind Wertungen. -/
+    öffentliche Interessen (§ 2 Abs 3) nicht verletzt und den Erfordernissen des § 2 Abs 6 entspricht. Die Eingaben sind Wertungen.
+
+@key p2/abs2/satz1
+@key p2/abs2/z1-2 -/
 def voraussetzungenAbs2 (beeintraechtigung nurDurchBringungsrecht oeffentlicheInteresseVerletzt abs6Erfuellt : Wertung) : Wertung :=
   und beeintraechtigung (und nurDurchBringungsrecht (und (nicht oeffentlicheInteresseVerletzt) abs6Erfuellt))
 
 /-- § 2 Abs 5 („darf ein Bringungsrecht nur eingeräumt werden, wenn der Gewerbeinhaber oder Bergbauberechtigte zustimmt“): Führt das Recht durch
     oder über einen Werks- oder Lagerplatz einer gewerblichen Betriebsanlage oder eines Bergbaubetriebes, braucht es die Zustimmung. `ja` heißt
-    nur, dass dieser Satz nicht entgegensteht. -/
+    nur, dass dieser Satz nicht entgegensteht.
+
+@key p2/abs5 -/
 def werksplatzHindertNicht (fuehrtUeberWerksplatz zustimmung : Wertung) : Wertung :=
   oder (nicht fuehrtUeberWerksplatz) zustimmung
 
 /-- § 2 Abs 9: Ist mit dem Recht die Errichtung oder Ausgestaltung einer Bringungsanlage verbunden, darf es nur eingeräumt (oder ein
     Übereinkommen nach Abs 8 nur genehmigt) werden, wenn ein zur technischen Beurteilung geeignetes Projekt vorliegt und die Anlage,
     allenfalls mit Auflagen und Bedingungen, den Voraussetzungen des § 3 Abs 2 entspricht (`entsprichtParagraph3`). `ja` heißt nur, dass
-    dieser Satz nicht entgegensteht. -/
+    dieser Satz nicht entgegensteht.
+
+@key p2/abs9 -/
 def projektHindertNicht (anlageVerbunden geeignetesProjekt entsprichtParagraph3 : Wertung) : Wertung :=
   oder (nicht anlageVerbunden) (und geeignetesProjekt entsprichtParagraph3)
 
-/-- Die Pflicht der Agrarbehörde zur Einräumung: Antrag des Grundeigentümers (§ 2 Abs 1 lit a), die Voraussetzungen des Abs 2, weder
-    Abs 5 (Werks- oder Lagerplatz) noch Abs 9 (Projekt) steht entgegen, und die nach Abs 4 erforderlichen Bewilligungen
-    sind gesichert (`andereBewilligungen`: die nach Satz 1 mitentschiedenen Rodungs- und wasserrechtlichen Bewilligungen sind erteilbar, die
-    anderen nach Satz 3 eingeholt; keine nötig: `ja`). `stichtag` ist der Tag der Entscheidung; § 2 Abs 4 und 5 in der
-    neuen Fassung gelten in Altverfahren mit mündlicher Verhandlung nicht (`stehtVerhandlungNichtEntgegen`). -/
-def einraeumungPflicht (stichtag : Datum) (antrag voraussetzungen werksplatz projekt andereBewilligungen : Wertung) : Wertung :=
-  abFassung stichtag (und antrag (und voraussetzungen (und werksplatz (und projekt andereBewilligungen))))
+/-- Die nach § 2 Abs 4 erforderlichen Bewilligungen. -/
+structure Bewilligungen where
+  /-- § 24 Abs 2: Schon vor dem 1. Dezember 2014 hat eine mündliche Verhandlung der Agrarbehörde stattgefunden. -/
+  verhandlungVorher : Wertung
+  /-- Die Rodungs- und wasserrechtlichen Bewilligungen liegen schon vor (keine nötig: `ja`). -/
+  forstWasserLiegtVor : Wertung
+  /-- Die Agrarbehörde kann diese Bewilligungen selbst erteilen (§ 2 Abs 4 Satz 1 und 2; keine nötig: `ja`). -/
+  forstWasserErteilbar : Wertung
+  /-- Die anderen Bewilligungen sind eingeholt (§ 2 Abs 4 Satz 3; keine nötig: `ja`). -/
+  andereEingeholt : Wertung
 
-/-- Ohne Antrag, ohne Voraussetzungen nach Abs 2, ohne nötige Zustimmung oder ohne nötiges Projekt besteht keine Pflicht zur Einräumung. -/
-theorem keine_einraeumung_bei_hindernis (stichtag : Datum) (h : inFassung stichtag = .ja) (a v w p g : Wertung)
-    (hn : a = .nein ∨ v = .nein ∨ w = .nein ∨ p = .nein ∨ g = .nein) : einraeumungPflicht stichtag a v w p g = .nein := by
+/-- § 2 Abs 4 und § 24 Abs 2: Sind die Bewilligungen gesichert? Ohne frühere mündliche Verhandlung gilt die neue Fassung: Über
+    Rodung und Wasser entscheidet die Agrarbehörde mit, die anderen hat sie einzuholen. Mit früherer Verhandlung gilt Abs 4 in der
+    Vorfassung (`LSB12002202`): Jede Genehmigung einer anderen Behörde muss vorliegen. Ist die Verhandlung offen, gibt es nur ein
+    Ergebnis, wenn beide Fassungen gleich ausgehen.
+
+    @key p2/abs4/satz1-3
+    @key p24/abs2
+    @nicht-modelliert p2/abs4/satz4: Parteistellung der Agrarbehörde in den anderen Verfahren, keine Voraussetzung der Einräumung -/
+def bewilligungenGesichert (b : Bewilligungen) : Wertung :=
+  let neu := und b.forstWasserErteilbar b.andereEingeholt
+  let alt := und b.forstWasserLiegtVor b.andereEingeholt
+  match b.verhandlungVorher with
+  | .nein => neu
+  | .ja => alt
+  | .offen => if neu = alt then neu else .offen
+
+/-- Die Pflicht der Agrarbehörde zur Einräumung: Antrag des Grundeigentümers (§ 2 Abs 1 lit a), die Voraussetzungen des Abs 2, weder
+    Abs 5 (Werks- oder Lagerplatz) noch Abs 9 (Projekt) steht entgegen, und die Bewilligungen nach Abs 4 sind gesichert
+    (`bewilligungenGesichert`, mit der Übergangsregel des § 24 Abs 2). `stichtag` ist der Tag der Entscheidung.
+
+    @key p2/abs1/satz1
+    @key p2/abs1/lita -/
+def einraeumungPflicht (stichtag : Datum) (antrag voraussetzungen werksplatz projekt : Wertung) (b : Bewilligungen) : Wertung :=
+  abFassung stichtag (und antrag (und voraussetzungen (und werksplatz (und projekt (bewilligungenGesichert b)))))
+
+/-- Keine Bewilligung nötig, keine frühere Verhandlung. -/
+def keineBewilligungNoetig : Bewilligungen := ⟨.nein, .ja, .ja, .ja⟩
+
+/-- Ohne Antrag, ohne Voraussetzungen nach Abs 2, ohne nötige Zustimmung, ohne nötiges Projekt oder ohne gesicherte Bewilligungen
+    besteht keine Pflicht zur Einräumung. -/
+theorem keine_einraeumung_bei_hindernis (stichtag : Datum) (h : inFassung stichtag = .ja) (a v w p : Wertung) (b : Bewilligungen)
+    (hn : a = .nein ∨ v = .nein ∨ w = .nein ∨ p = .nein ∨ bewilligungenGesichert b = .nein) :
+    einraeumungPflicht stichtag a v w p b = .nein := by
   unfold einraeumungPflicht abFassung
   rw [h]
+  generalize bewilligungenGesichert b = g at hn ⊢
   rcases hn with rfl | rfl | rfl | rfl | rfl
   · cases v <;> cases w <;> cases p <;> cases g <;> rfl
   · cases a <;> cases w <;> cases p <;> cases g <;> rfl
@@ -169,41 +227,34 @@ theorem keine_einraeumung_bei_hindernis (stichtag : Datum) (h : inFassung sticht
   · cases a <;> cases v <;> cases w <;> cases p <;> rfl
 
 /-- Beispiel: Alle Voraussetzungen erfüllt ergibt die Pflicht; führt der Weg über einen Lagerplatz ohne Zustimmung, nicht; fehlt bei einer
-    Anlage das Projekt, auch nicht. -/
+    Anlage das Projekt, auch nicht. Fehlt nur die erteilbare, aber noch nicht erteilte Rodungsbewilligung, entscheidet die frühere
+    Verhandlung. -/
 theorem beispiel_einraeumung :
     voraussetzungenAbs2 .ja .ja .nein .ja = .ja ∧
     voraussetzungenAbs2 .ja .ja .ja .ja = .nein ∧
-    einraeumungPflicht ⟨2026, 6, 1⟩ .ja .ja (werksplatzHindertNicht .nein .nein) (projektHindertNicht .ja .ja .ja) .ja = .ja ∧
-    einraeumungPflicht ⟨2026, 6, 1⟩ .ja .ja (werksplatzHindertNicht .ja .nein) .ja .ja = .nein ∧
-    einraeumungPflicht ⟨2026, 6, 1⟩ .ja .ja .ja (projektHindertNicht .ja .ja .nein) .ja = .nein ∧
-    einraeumungPflicht ⟨2026, 6, 1⟩ .ja .ja .ja .ja .nein = .nein ∧
-    einraeumungPflicht ⟨2014, 11, 30⟩ .ja .ja .ja .ja .ja = .offen := by
+    einraeumungPflicht ⟨2026, 6, 1⟩ .ja .ja (werksplatzHindertNicht .nein .nein) (projektHindertNicht .ja .ja .ja)
+      keineBewilligungNoetig = .ja ∧
+    einraeumungPflicht ⟨2026, 6, 1⟩ .ja .ja (werksplatzHindertNicht .ja .nein) .ja keineBewilligungNoetig = .nein ∧
+    einraeumungPflicht ⟨2026, 6, 1⟩ .ja .ja .ja (projektHindertNicht .ja .ja .nein) keineBewilligungNoetig = .nein ∧
+    einraeumungPflicht ⟨2026, 6, 1⟩ .ja .ja .ja .ja ⟨.nein, .nein, .ja, .ja⟩ = .ja ∧
+    einraeumungPflicht ⟨2026, 6, 1⟩ .ja .ja .ja .ja ⟨.ja, .nein, .ja, .ja⟩ = .nein ∧
+    einraeumungPflicht ⟨2026, 6, 1⟩ .ja .ja .ja .ja ⟨.offen, .nein, .ja, .ja⟩ = .offen ∧
+    einraeumungPflicht ⟨2026, 6, 1⟩ .ja .ja .ja .ja ⟨.offen, .ja, .ja, .ja⟩ = .ja ∧
+    einraeumungPflicht ⟨2026, 6, 1⟩ .ja .ja .ja .ja ⟨.nein, .ja, .nein, .ja⟩ = .nein ∧
+    einraeumungPflicht ⟨2014, 11, 30⟩ .ja .ja .ja .ja keineBewilligungNoetig = .offen := by
   decide
 
 /-- § 2 Abs 8 Satz 2: Die Genehmigung eines Parteienübereinkommens „ist zu erteilen, wenn“ sein Inhalt öffentlichen Interessen nicht
-    widerspricht; bei einer Anlage braucht es außerdem das Projekt nach Abs 9. -/
+    widerspricht; bei einer Anlage braucht es außerdem das Projekt nach Abs 9.
+
+@key p2/abs8/satz2 -/
 def genehmigungZuErteilen (stichtag : Datum) (widersprichtInteressen projekt : Wertung) : Wertung :=
   abFassung stichtag (und (nicht widersprichtInteressen) projekt)
-
-/-- (Ausgewiesen: gibt nur die Eingabe wieder.) § 2 Abs 8 Satz 1: Ein Parteienübereinkommen bedarf zu seiner Rechtswirksamkeit der Genehmigung. Ohne Genehmigung ist es nicht wirksam;
-    mit Genehmigung steht dieser Satz nicht entgegen (mehr sagt er nicht). -/
-def genehmigungHindertNicht (stichtag : Datum) (genehmigt : Wertung) : Wertung := abFassung stichtag genehmigt
 
 theorem beispiel_uebereinkommen :
     genehmigungZuErteilen ⟨2026, 6, 1⟩ .nein .ja = .ja ∧
     genehmigungZuErteilen ⟨2026, 6, 1⟩ .ja .ja = .nein ∧
-    genehmigungZuErteilen ⟨2026, 6, 1⟩ .nein .nein = .nein ∧
-    genehmigungHindertNicht ⟨2026, 6, 1⟩ .nein = .nein ∧
-    genehmigungHindertNicht ⟨2026, 6, 1⟩ .ja = .ja := by
-  decide
-
-/-- (Ausgewiesen: gibt nur die Eingabe wieder.) § 2 Abs 7: Liegt ein dauerndes oder regelmäßig wiederkehrendes Bedürfnis zugrunde, ist das Recht zeitlich unbegrenzt einzuräumen,
-    sonst nur für einen bestimmten Zeitraum. Ergebnis: unbegrenzt? -/
-def unbegrenztEinzuraeumen (stichtag : Datum) (dauerndesBeduerfnis : Wertung) : Wertung := abFassung stichtag dauerndesBeduerfnis
-
-theorem beispiel_dauer :
-    unbegrenztEinzuraeumen ⟨2026, 6, 1⟩ .ja = .ja ∧ unbegrenztEinzuraeumen ⟨2026, 6, 1⟩ .nein = .nein ∧
-    unbegrenztEinzuraeumen ⟨2000, 1, 1⟩ .ja = .offen := by
+    genehmigungZuErteilen ⟨2026, 6, 1⟩ .nein .nein = .nein := by
   decide
 
 /-! ## § 2 Abs 10 Satz 3 und § 14 Abs 4 Satz 3: Dreijahresfrist -/
@@ -211,7 +262,9 @@ theorem beispiel_dauer :
 /-- Die Dreijahresfrist, nur als Zeitbedingung: ab dem Ereignis `beginn` (Lesart: der Tag zählt nicht mit), Ende am Jahrestag. `geltendAm`
     ist der Tag der Anspruchs- oder Antragstellung. `ja`: die Frist ist eingehalten; `nein`: sie ist versäumt. Notwendige Bedingung:
     ohne eingehaltene Frist kann der Anspruch nicht mehr geltend gemacht werden. Bei `offen` (Fassung, Hemmung 2020 oder Verschiebung)
-    ist das Ergebnis `offen`. Ein Ende an einem Samstag, Sonntag oder Feiertag: beide Lesarten (`Fristende.rechtzeitigMitOderOhneVerschiebung`). -/
+    ist das Ergebnis `offen`. Ein Ende an einem Samstag, Sonntag oder Feiertag: beide Lesarten (`Fristende.rechtzeitigMitOderOhneVerschiebung`).
+
+@key p14/abs4/satz3 -/
 def dreiJahresfrist (beginn geltendAm : Datum) : Wertung :=
   match fassungBeide beginn geltendAm with
   | .ja => fristErgebnis beginn (Datum.plusJahre beginn 3) geltendAm
@@ -222,7 +275,9 @@ def dreiJahresfrist (beginn geltendAm : Datum) : Wertung :=
     (`inbetriebnahme`); sonst ab der rechtskräftigen Einräumung bzw. der Beendigung der Maßnahmen (`einraeumung`). Geht es um Nachteile aus
     den Maßnahmen (`ausMassnahmen`, dann ist `einraeumung` deren Ende) und hat das Recht ein Anlagenrecht, lässt der Text beide
     Anknüpfungen zu: nur ein übereinstimmendes Ergebnis steht fest. Mit Anlagenrecht und einer `einraeumung` vor dem 1. Dezember 2014 ist
-    das Ergebnis `offen`, weil die Vorfassung keine Frist kannte. -/
+    das Ergebnis `offen`, weil die Vorfassung keine Frist kannte.
+
+@key p2/abs10/satz3 -/
 def entschaedigungsfrist (umfasstAnlage ausMassnahmen : Wertung) (einraeumung inbetriebnahme geltendAm : Datum) : Wertung :=
   match umfasstAnlage with
   | .nein => dreiJahresfrist einraeumung geltendAm
@@ -272,7 +327,9 @@ theorem beispiel_dreijahresfrist_vorfassung :
 /-- Die zweiwöchige Frist des § 16 Abs 2 ab dem Zugang der Rechnung `zugang` (vorausgesetzt ist eine Rechnung mit der Aufforderung zu zahlen
     oder Einspruch zu erheben; Lesart: der Tag des Zugangs zählt nicht mit; seit dem 1. Dezember 2014 ist der Einspruch schriftlich beim Obmann oder bei der Obfrau zu erheben; `geltendAm`
     ist der Tag des Einlangens bzw. der Zahlung); gleich für die
-    Zahlung und für den Einspruch. Ob ein Samstag, Sonntag oder Feiertag das Ende verschiebt, sagt der Text nicht: offen. -/
+    Zahlung und für den Einspruch. Ob ein Samstag, Sonntag oder Feiertag das Ende verschiebt, sagt der Text nicht: offen.
+
+@key p16/abs2/satz2 -/
 def zweiWochenFrist (zugang geltendAm : Datum) : Wertung :=
   match fristSeit1971 zugang geltendAm with
   | true => fristErgebnis zugang (Datum.plusTage zugang 14) geltendAm
@@ -280,7 +337,9 @@ def zweiWochenFrist (zugang geltendAm : Datum) : Wertung :=
 
 /-- Der rechnerische Tag der Fälligkeit ohne Einspruch (§ 16 Abs 2 Satz 5): das Ende der zweiwöchigen Frist, mit beiden Lesarten zur
     Verschiebung. Ein Ende, das nicht feststeht, ist `Ende.offen`. Wurde Einspruch erhoben oder ist das offen (`einspruchErhoben`), gibt
-    Satz 5 keine Fälligkeit: `none`. -/
+    Satz 5 keine Fälligkeit: `none`.
+
+@key p16/abs2/satz5 -/
 def faelligkeit (zugang : Datum) (einspruchErhoben : Wertung) : Option Fristende.Ende :=
   match fristSeit1971 zugang zugang && einspruchErhoben == .nein with
   | true =>
@@ -345,7 +404,11 @@ inductive Strafbarkeit where
     Tatbestand (Rechtsfrage, als Eingabe). `stichtag` ist der Tattag. Ab dem 1. Dezember 2014: Z 1 bis 3.000 € (300 000 Cent), Z 2 und 3 bis
     1.000 € (100 000 Cent), Ersatzfreiheitsstrafe bis zu einer Woche (sieben Tage). Vom 1. Jänner 2002 bis 30. November 2014: Z 1 bis 2.200 € oder
     Arrest bis zu drei Wochen, Z 2 und 3 bis 730 € oder Arrest bis zu einer Woche; die Z 1 erfasste damals nur Verstöße gegen das Gesetz, nicht gegen
-    Verordnungen und Bescheide (das ist Teil der Eingabe `tat`). Davor `offen`. -/
+    Verordnungen und Bescheide (das ist Teil der Eingabe `tat`). Davor `offen`.
+
+@key p22/abs1/satz1
+@key p22/abs1/z1-3
+@key p22/abs1/s1 -/
 def strafrahmen (v : Verstoss) (tat gerichtlich : Wertung) (stichtag : Datum) : Strafbarkeit :=
   match tat, (if Datum.lt stichtag ⟨2002, 1, 1⟩ then Wertung.offen else .ja), gerichtlich with
   | .nein, _, _ => .keineUebertretung
@@ -410,19 +473,5 @@ theorem beispiel_slbg_verjaehrung :
     verjaehrung ⟨2024, 3, 4⟩ [(Datum.toTag ⟨2025, 3, 5⟩)] 0 (Datum.toTag ⟨2025, 6, 2⟩) = some .verfolgungsverjaehrt ∧
     verjaehrung ⟨2013, 6, 30⟩ [] 0 0 = none := by
   decide +kernel
-
-/-! ## § 24 Abs 2: Altverfahren ohne mündliche Verhandlung -/
-
-/-- (Ausgewiesen: bloße Verneinung der Eingabe.) § 24 Abs 2 („nur auf Verfahren anzuwenden, in welchen … noch keine mündliche Verhandlung … stattgefunden hat“): § 2 Abs 4 und 5 in der
-    Fassung LGBl Nr 79/2014 gilt nur für solche Verfahren. Das ist eine notwendige Bedingung: `ja` heißt nur, dass diese Bedingung nicht
-    entgegensteht (weitere Voraussetzungen, etwa ob das Verfahren noch anhängig ist, sind nicht geprüft). `verhandlungVorher` ist die
-    Tatfrage (`ja`: eine Verhandlung hat schon vor dem 1. Dezember 2014 stattgefunden; nach RIS-Angabe Beginn der Fassung). -/
-def stehtVerhandlungNichtEntgegen (verhandlungVorher : Wertung) : Wertung := nicht verhandlungVorher
-
-theorem beispiel_stehtVerhandlungNichtEntgegen :
-    stehtVerhandlungNichtEntgegen .ja = .nein ∧
-    stehtVerhandlungNichtEntgegen .nein = .ja ∧
-    stehtVerhandlungNichtEntgegen .offen = .offen := by
-  decide
 
 end AustrianLawLean.SbgGSG.Bringungsrecht

@@ -35,23 +35,28 @@ theorem frage_slbg_einspruch :
     faelligkeit ⟨2026, 6, 1⟩ .nein = some (.am (⟨2026, 6, 15⟩ : Datum).toTag) := by
   decide +kernel
 
-/-- **Frage:** Sie haben in Salzburg am 1. Mai 2020 eine Bringungsanlage entgegen einem Bescheid der Agrarbehörde benützt. Wie hoch kann die Strafe sein?
-    **Antwort:** Wenn der Verstoß feststeht: eine Geldstrafe bis zu 3.000 Euro, und wenn sie nicht eingebracht werden kann, eine
-    Ersatzfreiheitsstrafe bis zu einer Woche. Ist die Tat zugleich gerichtlich strafbar, ist es keine Verwaltungsübertretung, sondern eine Sache der Gerichte. -/
+/-- **Frage:** Sie haben in Salzburg am 1. Mai 2026 zum letzten Mal eine Bringungsanlage entgegen einem Bescheid der Agrarbehörde benützt. Wie
+    hoch kann die Strafe sein?
+    **Antwort:** Bis zu 3.000 Euro Geldstrafe, und wenn sie nicht eingebracht werden kann, bis zu einer Woche Ersatzfreiheitsstrafe
+    (§ 22 Abs 1 Salzburger Güter- und Seilwegegesetz). Das gilt, wenn Sie daran schuld sind. Setzt die Behörde binnen eines Jahres nach dem
+    Ende der Benützung keine Verfolgungshandlung gegen Sie, darf sie nicht mehr strafen (§ 31 VStG). Ist die Tat auch gerichtlich strafbar,
+    entscheiden stattdessen die Gerichte. -/
 theorem frage_slbg_strafe :
-    strafrahmen .anlage .ja .nein ⟨2020, 5, 1⟩ = .verwaltungsuebertretung 300000 7 ∧
-    strafrahmen .anlage .ja .ja ⟨2020, 5, 1⟩ = .gerichtlichZuAhnden := by
+    strafrahmen .anlage .ja .nein ⟨2026, 5, 1⟩ = .verwaltungsuebertretung 300000 7 ∧
+    strafrahmen .anlage .ja .ja ⟨2026, 5, 1⟩ = .gerichtlichZuAhnden ∧
+    verjaehrung ⟨2026, 5, 1⟩ [(Datum.toTag ⟨2027, 4, 30⟩)] 0 (Datum.toTag ⟨2027, 6, 1⟩) = some .nichtVerjaehrt ∧
+    verjaehrung ⟨2026, 5, 1⟩ [(Datum.toTag ⟨2027, 5, 4⟩)] 0 (Datum.toTag ⟨2027, 6, 1⟩) = some .verfolgungsverjaehrt := by
   decide +kernel
 
-/-- **Frage:** Ihr Weg zu Ihrer Wiese in Salzburg soll über den Lagerplatz eines Gewerbebetriebs führen, und der Inhaber stimmt nicht zu.
-    Muss Ihnen die Behörde trotzdem ein Bringungsrecht einräumen?
+/-- **Frage:** Sie beantragen im Juni 2026 in Salzburg ein Bringungsrecht. Ihr Weg zu Ihrer Wiese soll über den Lagerplatz eines
+    Gewerbebetriebs führen, und der Inhaber stimmt nicht zu. Muss Ihnen die Behörde trotzdem ein Bringungsrecht einräumen?
     **Antwort:** Nein. Über einen Werks- oder Lagerplatz einer gewerblichen Betriebsanlage darf das Recht nur mit Zustimmung des Inhabers
     eingeräumt werden (§ 2 Abs 5 Salzburger Güter- und Seilwegegesetz). -/
 theorem frage_slbg_lagerplatz :
-    einraeumungPflicht ⟨2026, 6, 1⟩ .ja .ja (werksplatzHindertNicht .ja .nein) .ja .ja = .nein := by
+    einraeumungPflicht ⟨2026, 6, 1⟩ .ja .ja (werksplatzHindertNicht .ja .nein) .ja keineBewilligungNoetig = .nein := by
   decide
 
-/-- **Frage:** Zwei Nachbarn in Salzburg bekommen gemeinsam das Recht, einen Weg zu bauen. Entsteht dadurch eine Bringungsgemeinschaft?
+/-- **Frage:** Zwei Nachbarn in Salzburg, jeder mit eigenem Grundstück, bekommen gemeinsam das Recht, einen Weg zu bauen. Entsteht dadurch eine Bringungsgemeinschaft?
     **Antwort:** Nein. Dafür müssen Grundstücke von mindestens drei verschiedenen Eigentümern begünstigt sein (§ 13 Abs 1 Salzburger
     Güter- und Seilwegegesetz). -/
 theorem frage_slbg_gemeinschaft :
@@ -67,7 +72,7 @@ theorem frage_slbg_schnee :
   decide
 
 /-- **Frage:** Sie führen in Salzburg auf Ihrem Grundstück ein Wirtshaus, das ein Seilweg mit Personenbeförderung erschließt. Dürfen Sie
-    Ihre Wirtshausgäste kostenlos mitfahren lassen?
+    Ihre Wirtshausgäste, die selbst keinen Grund am Weg nutzen, kostenlos mitfahren lassen?
     **Antwort:** Nein, nicht allein deshalb, weil sie bei Ihnen einkehren: Gäste eines Gast- oder Schankbetriebs sind von den freien
     Fahrten für Besucher ausgenommen. Anders kann es sein, wenn die Beförderung im öffentlichen Interesse liegt (§ 3 Abs 5 Salzburger
     Güter- und Seilwegegesetz). -/

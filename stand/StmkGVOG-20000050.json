@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000050",
+  "indizes": [
+    "1600 Gemeindeverbände"
+  ],
   "normen": [
     {
       "kurz": "StmkGVOG",

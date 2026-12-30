@@ -1,6 +1,9 @@
 {
   "land": "Wien",
   "gesetzesnummer": "20000634",
+  "indizes": [
+    "30 Finanzrecht (F)"
+  ],
   "normen": [
     {
       "kurz": "Wr FTG",

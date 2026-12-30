@@ -62,7 +62,7 @@ Zitate (wörtlich):
 
 ## Geltungsbeginn
 
-§ 13 Abs 4, §§ 2a, 14, 25a, 25d und § 25j Abs 4 gelten im modellierten Wortlaut ab 3. Juli 2021, § 15 ab 1. Juli 2014. Davor `nichtGeregelt`.
+§ 13 Abs 4, §§ 2a, 14, 25a, 25d und § 25j Abs 4 gelten im modellierten Wortlaut ab 3. Juli 2021, § 15 ab 1. Juli 2014. Davor `offen` bzw. `none` (frühere Fassungen nicht modelliert).
 
 ## Rechtsprechung
 
@@ -79,13 +79,30 @@ Zu § 2a, § 25a und § 25d nennt die Liste der Rechtssätze keine Entscheidung.
 
 ## Nicht modelliert
 
-* **§ 15 Abs 1 letzter Satz** (Unterweisen).
+* **§ 15 Abs 1 letzter Satz** (Unterweisen; er trägt im RIS dieselbe Satznummer wie der erste und damit denselben Schlüssel).
 * **§ 2a Abs 4** (mitzuführender Ausweis, sinngemäße Pflichten nach § 8 Abs 2 bis 4).
 * **§ 14 Abs 1** (Teile des Lehrgangs als Voraussetzung; die Zeit der Absolvierung ist Eingabe) und **Abs 4**.
 * **§ 15 Abs 2 und 3, § 25a Abs 2 bis 4, § 25d Abs 3 und 4**: Organisatorische Maßnahmen, Berufsbezeichnung, Verzeichnis, Pflichten.
 * **§ 3** (Umfang der Befugnis der Berg- und Schiführer), **§ 20** (Schluchtenführer): nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
+
+## Stellen ohne eigene Rechnung
+
+@nicht-modelliert 10000261/p2a@LTI40046096/abs2: fachliche Befähigung geht als Wertung befaehigt ein
+@nicht-modelliert 10000261/p2a@LTI40046096/abs4/satz1-2: Pflichten und Ausweis beim Ausflugsverkehr
+@nicht-modelliert 10000261/p14@LTI40046080/abs1/satz1-3: Ausbildungsteile und Verordnung, die Absolvierung ist Eingabe
+@nicht-modelliert 10000261/p14@LTI40046080/abs4: sinngemäße Pflichten
+@nicht-modelliert 10000261/p15@LTI40036523/abs2: organisatorische Maßnahmen
+@nicht-modelliert 10000261/p15@LTI40036523/abs3: Berufsbezeichnung
+@nicht-modelliert 10000261/p25a@LTI40046085/abs1/s1/satz3: Vermittlung von Kenntnissen, ohne eigene Bedingung
+@nicht-modelliert 10000261/p25a@LTI40046085/abs2: organisatorische Maßnahmen
+@nicht-modelliert 10000261/p25a@LTI40046085/abs3/satz1-2: Heranziehung von Anwärtern zur Unterstützung
+@nicht-modelliert 10000261/p25a@LTI40046085/abs4: Berufsbezeichnung
+@nicht-modelliert 10000261/p25d@LTI40046087/abs2: Nachweis der Eignung durch Zeugnis
+@nicht-modelliert 10000261/p25d@LTI40046087/abs3/satz1-2: Verzeichnis
+@nicht-modelliert 10000261/p25d@LTI40046087/abs4: sinngemäße Pflichten
+
 -/
 
 -- Modultabelle: §§ 2a, 13, 14, 15, 25a, 25d, 25j Tiroler Bergsportführergesetz | `ab65_grenze`, `drittstaat_ohne_niederlassung`
@@ -98,7 +115,6 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-- Ergebnis einer Umfangsprüfung: ob die Befugnis die Tätigkeit erfasst. -/
 inductive Umfang where
-  | nichtGeregelt
   | erfasst
   | nichtErfasst
   | offen
@@ -126,9 +142,15 @@ inductive Gelaende where
 def bergwandernAb : Datum := ⟨2014, 7, 1⟩
 
 /-- § 15 Abs 1: Erfasst die Befugnis als Bergwanderführer das Führen und Begleiten? `ohneLawinengefahr` ist die Wertung
-‚offenkundig nicht von Lawinen bedroht‘ (nur im Winter auf Wegen und im weglosen Gelände). -/
+‚offenkundig nicht von Lawinen bedroht‘ (nur im Winter auf Wegen und im weglosen Gelände).
+
+@key 10000261/p15@LTI40036523/abs1/satz1
+@key 10000261/p15@LTI40036523/abs1/satz2
+@key 10000261/p15@LTI40036523/abs1/lita
+@key 10000261/p15@LTI40036523/abs1/litb
+@key 10000261/p15@LTI40036523/abs1/litc -/
 def bergwandern (stichtag : Datum) (z : Jahreszeit) (g : Gelaende) (ohneLawinengefahr : Wertung) : Umfang :=
-  if stichtag.lt bergwandernAb then .nichtGeregelt
+  if stichtag.lt bergwandernAb then .offen
   else match z, g with
     | .sommer, .weg rot _ => if rot then .erfasst else .nichtErfasst
     | .sommer, .weglos m => if m then .erfasst else .nichtErfasst
@@ -167,7 +189,7 @@ theorem sommer_winter_unterschied :
     ∧ bergwandern ⟨2026, 1, 15⟩ .winter (.weg true false) .ja = .nichtErfasst
     ∧ bergwandern ⟨2026, 1, 15⟩ .winter (.weg false true) .ja = .nichtErfasst
     ∧ bergwandern ⟨2026, 1, 15⟩ .winter (.weg true true) .offen = .offen
-    ∧ bergwandern ⟨2014, 6, 30⟩ .sommer (.weg true true) .ja = .nichtGeregelt := by
+    ∧ bergwandern ⟨2014, 6, 30⟩ .sommer (.weg true true) .ja = .offen := by
   decide
 
 /-! ## § 25a: Sportkletterlehrer -/
@@ -191,9 +213,15 @@ def sportAb : Datum := ⟨2021, 7, 3⟩
 
 /-- § 25a Abs 1: Erfasst die Befugnis als Sportkletterlehrer den Ort? `kurzerWeg`: auf kurzen, ohne alpinistische Kenntnisse
 bewältigbaren Wegen erreichbar. `alsBergwanderGebiet`: über Wege und wegloses Gelände im Sinn des § 15 Abs 1 erreichbar; zählt
-nur, wenn der Lehrer auch Bergwanderführer ist. -/
+nur, wenn der Lehrer auch Bergwanderführer ist.
+
+@key 10000261/p25a@LTI40046085/abs1/satz1
+@key 10000261/p25a@LTI40046085/abs1/lita
+@key 10000261/p25a@LTI40046085/abs1/litb
+@key 10000261/p25a@LTI40046085/abs1/litc
+@key 10000261/p25a@LTI40046085/abs1/s1/satz1-2 -/
 def sportklettern (stichtag : Datum) (o : Kletterort) (kurzerWeg bergwanderbefugt alsBergwanderGebiet : Bool) : Umfang :=
-  if stichtag.lt sportAb then .nichtGeregelt
+  if stichtag.lt sportAb then .offen
   else
     let ortPasst : Bool :=
       match o with
@@ -205,7 +233,11 @@ def sportklettern (stichtag : Datum) (o : Kletterort) (kurzerWeg bergwanderbefug
     if ortPasst && lage then .erfasst else .nichtErfasst
 
 /-- § 25a Abs 5: Braucht man für die Tätigkeit dort eine Befugnis als Sportkletterlehrer? `false` nur für die in Abs 5
-genannten Fälle; `true` sagt, dass Abs 5 sie nicht befreit (§ 1 und § 2 bleiben Voraussetzung). -/
+genannten Fälle; `true` sagt, dass Abs 5 sie nicht befreit (§ 1 und § 2 bleiben Voraussetzung).
+
+@key 10000261/p25a@LTI40046085/abs5/satz1
+@key 10000261/p25a@LTI40046085/abs5/lita
+@key 10000261/p25a@LTI40046085/abs5/litb -/
 def befugnisNachAbs5Noetig (stichtag : Datum) (t : Taetigkeit) (o : Kletterort) : Option Bool :=
   if stichtag.lt sportAb then none
   else some (match t, o with
@@ -236,7 +268,7 @@ theorem natur_fels_bedingungen :
     ∧ sportklettern ⟨2026, 1, 1⟩ (.naturFels true false) true true true = .nichtErfasst
     ∧ sportklettern ⟨2026, 1, 1⟩ (.naturFels true true) false false true = .nichtErfasst
     ∧ sportklettern ⟨2026, 1, 1⟩ (.naturFels true true) false true true = .erfasst
-    ∧ sportklettern ⟨2021, 7, 2⟩ .boulderNatur true false false = .nichtGeregelt := by
+    ∧ sportklettern ⟨2021, 7, 2⟩ .boulderNatur true false false = .offen := by
   decide
 
 example : sportklettern ⟨2026, 1, 1⟩ (.naturFels false true) true false false = .nichtErfasst := by decide
@@ -245,33 +277,58 @@ example : sportklettern ⟨2026, 1, 1⟩ (.naturFels false true) true false fals
 
 /-- Ergebnis für Anwärter und Befugte ab 65: nur, ob die gelesenen Bestimmungen die Tätigkeit ausschließen. -/
 inductive Schranke where
-  | nichtGeregelt
   | ausgeschlossen
   | nichtAusgeschlossen
   | offen
   deriving DecidableEq, Repr
 
-/-- Letzter Tag der drei Jahre nach § 14 Abs 2. -/
+/-- Letzter Tag der drei Jahre nach § 14 Abs 2.
+
+@key 10000261/p14@LTI40046080/abs2/satz1 -/
 def anwaerterEnde (absolviert : Datum) : Datum := absolviert.plusJahre 3
 
 /-- § 14 Abs 2 und 3: Darf ein Berg- und Schiführeranwärter die Tätigkeit am Stichtag ausüben? `auchBergwanderfuehrer`: die
 Tätigkeit dürfen auch Bergwanderführer ausüben (dann keine Leitung nötig); `unterAufsicht`: unmittelbare Leitung und Aufsicht
 eines Berg- und Schiführers. Vorausgesetzt ist eine Tätigkeit nach § 3 Abs 1 oder 2 (nur diese regelt § 14 Abs 3); für andere
-Tätigkeiten, etwa Schluchtentouren, sagt das Ergebnis nichts. -/
+Tätigkeiten, etwa Schluchtentouren, sagt das Ergebnis nichts.
+
+@key 10000261/p14@LTI40046080/abs3 -/
 def bergfuehrerAnwaerter (stichtag absolviert : Datum) (auchBergwanderfuehrer unterAufsicht : Bool) : Schranke :=
-  if stichtag.lt sportAb then .nichtGeregelt
+  if stichtag.lt sportAb then .offen
   else if stichtag.lt absolviert then .ausgeschlossen
   else if (anwaerterEnde absolviert).lt stichtag then .ausgeschlossen
   else if auchBergwanderfuehrer || unterAufsicht then .nichtAusgeschlossen
   else .ausgeschlossen
 
+/-- § 14 Abs 2 Satz 2: Anwärter haben die Ausübung ihrer Tätigkeit dem Tiroler Bergsportführerverband im Vorhinein zu melden. `meldung`
+ist der Tag der Meldung (`none`: keine), `beginn` der Tag, an dem die Tätigkeit beginnt. Am Tag des Beginns selbst ist offen, ob das noch
+im Vorhinein war.
+
+@key 10000261/p14@LTI40046080/abs2/satz2 -/
+def anwaerterMeldungRechtzeitig (meldung : Option Datum) (beginn : Datum) : Wertung :=
+  if beginn.lt sportAb then .offen
+  else match meldung with
+    | none => .nein
+    | some m => if m.lt beginn then .ja else if beginn.lt m then .nein else .offen
+
+/-- Meldung am Vortag rechtzeitig, am selben Tag offen, danach oder gar nicht zu spät. -/
+theorem tirbsfg_anwaerter_meldung :
+    anwaerterMeldungRechtzeitig (some ⟨2027, 5, 31⟩) ⟨2027, 6, 1⟩ = .ja ∧
+    anwaerterMeldungRechtzeitig (some ⟨2027, 6, 1⟩) ⟨2027, 6, 1⟩ = .offen ∧
+    anwaerterMeldungRechtzeitig (some ⟨2027, 6, 2⟩) ⟨2027, 6, 1⟩ = .nein ∧
+    anwaerterMeldungRechtzeitig none ⟨2027, 6, 1⟩ = .nein ∧
+    anwaerterMeldungRechtzeitig none ⟨2021, 7, 2⟩ = .offen := by
+  decide
+
 /-- § 25d Abs 1: Sportkletterlehreranwärter: 18 Jahre, entscheidungsfähig, körperlich und fachlich geeignet, unmittelbare
 Leitung und Aufsicht eines Berg- und Schiführers oder Sportkletterlehrers. `inSatz1`: die Tätigkeit fällt unter § 25a Abs 1 Satz 1
 (nur diese erlaubt § 25d Abs 1). Vorausgesetzt ist, dass die Tätigkeit eine Befugnis braucht (`befugnisNachAbs5Noetig` ist nicht
-`some false`, § 25a Abs 5). -/
+`some false`, § 25a Abs 5).
+
+@key 10000261/p25d@LTI40046087/abs1 -/
 def sportkletterAnwaerter (stichtag geburtstag : Datum) (entscheidungsfaehig geeignet : Wertung)
     (inSatz1 unterAufsicht : Bool) : Schranke :=
-  if stichtag.lt sportAb then .nichtGeregelt
+  if stichtag.lt sportAb then .offen
   else if !inSatz1 || !unterAufsicht || decide (Datum.lebensalter geburtstag stichtag < 18)
       || entscheidungsfaehig == .nein || geeignet == .nein then .ausgeschlossen
   else if entscheidungsfaehig == .ja && geeignet == .ja then .nichtAusgeschlossen
@@ -302,17 +359,21 @@ theorem sport_anwaerter_alter :
 /-! ## §§ 13 Abs 4 und 25j Abs 4: ab 65 ohne Fortbildung; Berg- und Schiführer als Bergwanderführer -/
 
 /-- § 13 Abs 4: Was darf ein Berg- und Schiführer ab dem vollendeten 65. Lebensjahr, der nicht mehr an Fortbildungen teilnimmt?
-Ohne diese Lage sagt die Bestimmung nichts (`nichtAusgeschlossen`). Vorausgesetzt ist eine Tätigkeit des § 3 Abs 1 oder 2. -/
+Ohne diese Lage sagt die Bestimmung nichts (`nichtAusgeschlossen`). Vorausgesetzt ist eine Tätigkeit des § 3 Abs 1 oder 2.
+
+@key 10000261/p13@LTI40046079/abs4/satz2 -/
 def bergfuehrerAb65 (stichtag geburtstag : Datum) (nimmtNichtMehrTeil auchBergwanderfuehrer unterAufsicht : Bool) : Schranke :=
-  if stichtag.lt sportAb then .nichtGeregelt
+  if stichtag.lt sportAb then .offen
   else if !(decide (65 ≤ Datum.lebensalter geburtstag stichtag) && nimmtNichtMehrTeil) then .nichtAusgeschlossen
   else if auchBergwanderfuehrer || unterAufsicht then .nichtAusgeschlossen
   else .ausgeschlossen
 
 /-- § 25j Abs 4: Sportkletterlehrer ab 65 ohne Fortbildung sind nur noch wie Anwärter befugt (§ 25d Abs 1), also unter
-unmittelbarer Leitung und Aufsicht. Vorausgesetzt ist, dass die Tätigkeit eine Befugnis braucht (§ 25a Abs 5). -/
+unmittelbarer Leitung und Aufsicht. Vorausgesetzt ist, dass die Tätigkeit eine Befugnis braucht (§ 25a Abs 5).
+
+@key 10000261/p25j@LTI40046100/abs4/satz2 -/
 def sportkletterlehrerAb65 (stichtag geburtstag : Datum) (nimmtNichtMehrTeil inSatz1 unterAufsicht : Bool) : Schranke :=
-  if stichtag.lt sportAb then .nichtGeregelt
+  if stichtag.lt sportAb then .offen
   else if !(decide (65 ≤ Datum.lebensalter geburtstag stichtag) && nimmtNichtMehrTeil) then .nichtAusgeschlossen
   else if inSatz1 && unterAufsicht then .nichtAusgeschlossen
   else .ausgeschlossen
@@ -338,6 +399,18 @@ theorem ab65_grenze :
     ∧ sportkletterlehrerAb65 ⟨2026, 3, 1⟩ ⟨1961, 3, 1⟩ true true false = .ausgeschlossen
     ∧ sportkletterlehrerAb65 ⟨2026, 3, 1⟩ ⟨1961, 3, 1⟩ true true true = .nichtAusgeschlossen := by
   decide
+
+/-- Am Tag vor dem 65. Geburtstag und bei weiterer Teilnahme an Fortbildungen gilt die Schranke für Sportkletterlehrer nicht; vor
+der Fassung ist das Ergebnis offen. -/
+example : sportkletterlehrerAb65 ⟨2026, 2, 28⟩ ⟨1961, 3, 1⟩ true false false = .nichtAusgeschlossen := by decide
+example : sportkletterlehrerAb65 ⟨2026, 3, 1⟩ ⟨1961, 3, 1⟩ false false false = .nichtAusgeschlossen := by decide
+example : bergfuehrerAb65 ⟨2021, 7, 2⟩ ⟨1950, 1, 1⟩ true false false = .offen
+    ∧ bergfuehrerAb65 ⟨2021, 7, 3⟩ ⟨1950, 1, 1⟩ true false false = .ausgeschlossen
+    ∧ sportkletterlehrerAb65 ⟨2021, 7, 2⟩ ⟨1950, 1, 1⟩ true false false = .offen
+    ∧ sportkletterlehrerAb65 ⟨2021, 7, 3⟩ ⟨1950, 1, 1⟩ true false false = .ausgeschlossen := by decide
+
+/-- An der künstlichen Boulderwand braucht das Führen und Begleiten keine Befugnis (§ 25a Abs 5). -/
+example : befugnisNachAbs5Noetig ⟨2026, 1, 1⟩ .fuehrenBegleiten .kuenstlicheBoulderwand = some false := by decide
 
 /-! ## § 2a: Ausflugsverkehr -/
 
@@ -368,13 +441,27 @@ structure Ausflug where
 def berufsnachweis (a : Ausflug) : Bool :=
   a.reglementiert || decide (12 ≤ a.monateInZehnJahren)
 
-/-- § 2a Abs 1: Die Voraussetzungen a bis f, als Wertung. -/
+/-- § 2a Abs 1: Die Voraussetzungen a bis f, als Wertung.
+
+@key 10000261/p2a@LTI40046096/abs1/satz1
+@key 10000261/p2a@LTI40046096/abs1/lita
+@key 10000261/p2a@LTI40046096/abs1/litb
+@key 10000261/p2a@LTI40046096/abs1/litc
+@key 10000261/p2a@LTI40046096/abs1/litd
+@key 10000261/p2a@LTI40046096/abs1/lite
+@key 10000261/p2a@LTI40046096/abs1/litf
+@key 10000261/p2a@LTI40046096/abs1/s1 -/
 def abs1 (a : Ausflug) : Wertung :=
   und a.gelegentlich (und (ofBool a.niedergelassen)
     (und (ofBool (berufsnachweis a)) (und a.befaehigt (und a.versichert a.deutsch))))
 
 /-- § 2a Abs 3: Ohne Niederlassung, für Staatsangehörige anderer Staaten: gelegentlich, lit c bis f, Gäste dort aufgenommen
-und Gegenseitigkeit. -/
+und Gegenseitigkeit.
+
+@key 10000261/p2a@LTI40046096/abs3/satz1
+@key 10000261/p2a@LTI40046096/abs3/lita
+@key 10000261/p2a@LTI40046096/abs3/litb
+@key 10000261/p2a@LTI40046096/abs3/litc -/
 def abs3 (a : Ausflug) : Wertung :=
   und (ofBool a.drittstaatsangehoerig) (und a.gelegentlich (und (ofBool (berufsnachweis a))
     (und a.befaehigt (und a.versichert (und a.deutsch

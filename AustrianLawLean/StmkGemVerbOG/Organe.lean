@@ -39,7 +39,7 @@ Rechtsprechung: Zu den hier modellierten Stellen wurde beim VwGH keine Entscheid
   rechnet mit der heutigen Fassung.
 -/
 
--- Modultabelle: § 3 Abs 1, § 4 Abs 2, § 13 Abs 2, § 17 Abs 1, § 18 Abs 1, § 21a Abs 3 Stmk GemVerbOG | `vertreterZahl`, `vorstandVorgesehen`, `ausscheidenNichtVerweigerbar`, `aufwandsersatzFristRechnerisch`
+-- Modultabelle: § 3 Abs 1, § 4 Abs 2 und Abs 4 Satz 1, § 13 Abs 2, § 17 Abs 1, § 18 Abs 1, § 21a Abs 3 Stmk GemVerbOG | `vertreterZahl`, `vorstandVorgesehen`, `ausscheidenNichtVerweigerbar`, `aenderungHindertNicht`, `aufwandsersatzFristRechnerisch`
 
 set_option autoImplicit false
 
@@ -50,6 +50,8 @@ open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLe
 /-- § 3 Abs 1: Die Genehmigung ist durch Verordnung zu erteilen, wenn die Vereinbarung dem Gesetz entspricht und die Bildung je Aufgabenart zulässig ist: bei Hoheitsverwaltung darf die Funktion der Gemeinden als Selbstverwaltungskörper nicht gefährdet sein (lit a), bei Besorgung von Privatrechten muss sie im Interesse der Gemeinden liegen (lit b). Besorgt der Verband beides, gelten beide Bedingungen. `hoheitlich` und `privatrechtlich` sind Tatsachen (Eingaben), die Wertungen sind Eingaben. Das Ergebnis ist `ja` (Verordnung) oder `offen`, nie `nein` (Lesart im Kopf). Ohne Aufgabe (beide `false`) gibt es kein Ergebnis: `offen`.
 
 @key p3/abs1/satz3
+@key p3/abs1/lita
+@key p3/abs1/litb
 @nicht-modelliert p3/abs1/satz1: Vereinbarung als Willenserklärung der Gemeinden, Gründung
 @nicht-modelliert p3/abs1/satz2: Genehmigungspflicht der Vereinbarung und ihrer Änderung durch die Aufsichtsbehörde, Grundregel ohne Rechenweg
 @nicht-modelliert p3/abs2: Versagung durch Bescheid, die Form der Entscheidung, nicht Gegenstand dieser Funktion
@@ -91,12 +93,12 @@ theorem gemischt_ein_teil_fehlt_offen :
 theorem verordnung_vor_2013_none :
     verordnungErteilbarAm ⟨2012, 12, 31⟩ true false .ja .nein .offen = none := rfl
 
-/-- § 4 Abs 2 Satz 2 und 3: Die Annahme der Ausscheidungserklärung „kann dann nicht verweigert werden, wenn“ der Zweck nicht gefährdet wird (`zweck`) und die Gemeinde die Aufgaben selbst besorgen kann (`selbst`). Ist eine Bedingung nicht erfüllt, sagt der Text nichts über die Verweigerung: Das Ergebnis ist `ja` oder `offen`, nie `nein` (kein Umkehrschluss). Die Genehmigung nach § 4 Abs 4 bleibt nötig. Die Regel gilt für Verbände durch Vereinbarung (§ 4 steht im 2. Abschnitt).
+/-- § 4 Abs 2 Satz 2 und 3: Die Annahme der Ausscheidungserklärung „kann dann nicht verweigert werden, wenn“ der Zweck nicht gefährdet wird (`zweck`) und die Gemeinde die Aufgaben selbst besorgen kann (`selbst`). Ist eine Bedingung nicht erfüllt, sagt der Text nichts über die Verweigerung: Das Ergebnis ist `ja` oder `offen`, nie `nein` (kein Umkehrschluss). Die Genehmigung nach § 4 Abs 4 bleibt nötig (`aenderungHindertNicht`). Die Regel gilt für Verbände durch Vereinbarung (§ 4 steht im 2. Abschnitt).
 
 @key p4/abs2/satz3
 @nicht-modelliert p4/abs1: Vereinbarung über die Bildung, Willenserklärungen, Satzung: Gründung, nicht die Ausscheidung
 @nicht-modelliert p4/abs3: Stimmverbot der ausscheidenden Gemeinde bei der Beschlussfassung, nicht als Rechenregel geprüft
-@nicht-modelliert p4/abs4: Genehmigung des Beschlusses durch Bescheid, nur als Voraussetzung erwähnt -/
+@nicht-modelliert p4/abs4/satz2: Form und Maßstab des Genehmigungsbescheids, die Genehmigung ist Eingabe -/
 def ausscheidenNichtVerweigerbar (zweckUngefaehrdet selbstBesorgbar : Wertung) : Wertung :=
   match und zweckUngefaehrdet selbstBesorgbar with
   | .ja => .ja
@@ -112,6 +114,21 @@ theorem ausscheiden_zweck_gefaehrdet : ausscheidenNichtVerweigerbar .nein .ja = 
 theorem ausscheiden_nie_nein (z s : Wertung) : ausscheidenNichtVerweigerbar z s ≠ .nein := by
   unfold ausscheidenNichtVerweigerbar
   split <;> decide
+
+/-- § 4 Abs 2 Satz 1 und 2, Abs 4 Satz 1: Beitritt und Ausscheiden brauchen den schriftlichen Antrag (`schriftlich`), die Annahme durch die
+Verbandsversammlung (`angenommen`) und, damit der Beschluss wirkt, die Genehmigung der Aufsichtsbehörde (`genehmigt`). `ja` heißt nur,
+dass diese drei Sätze der Wirksamkeit nicht entgegenstehen.
+
+@key p4/abs2/satz1
+@key p4/abs2/satz2
+@key p4/abs4/satz1 -/
+def aenderungHindertNicht (schriftlich angenommen genehmigt : Wertung) : Wertung := und schriftlich (und angenommen genehmigt)
+
+/-- Ohne Genehmigung der Aufsichtsbehörde wirkt auch ein angenommener Antrag nicht; eine offene Annahme bleibt offen. -/
+theorem aenderung_beispiel :
+    aenderungHindertNicht .ja .ja .ja = .ja ∧ aenderungHindertNicht .ja .ja .nein = .nein ∧
+    aenderungHindertNicht .nein .ja .ja = .nein ∧ aenderungHindertNicht .ja .offen .ja = .offen := by
+  decide
 
 /-- § 13 Abs 2 (Tabelle): Vertreter je verbandsangehöriger Gemeinde nach der Einwohnerzahl. Bis 2.000 Einwohner 1, über 2.000 bis 5.000 2, über 5.000 bis 10.000 3, über 10.000 bis 50.000 4, über 50.000 5. Die Einwohnerzahl ist nach dem letzten Volkszählungsergebnis zu ermitteln (§ 13 Abs 3, Eingabe). Die Tabelle gilt nur für Verbände, die durch Gesetz gebildet sind (§ 13 steht im 3. Abschnitt); für Verbände durch Vereinbarung regelt § 7 Abs 2 nur ‚mindestens einen Vertreter‘, die Zahl bestimmt die Satzung.
 
@@ -178,7 +195,8 @@ theorem vorstand_neun_offen : vorstandVorgesehen 9 false false = .offen := rfl
 
 @key p21a/abs3/satz1
 @nicht-modelliert p21a/abs1: Anspruch auf Aufwandsersatz nach Art und Ausmaß der Aufgaben, Höhe durch die Versammlung, keine Rechenregel
-@nicht-modelliert p21a/abs2: Reisekosten der übrigen Vertreter, Höhe nicht im Text -/
+@nicht-modelliert p21a/abs2: Reisekosten der übrigen Vertreter, Höhe nicht im Text
+@nicht-modelliert p21a/abs3/satz2: Anmerkung der RIS-Redaktion zur Fassung, kein Normtext -/
 def aufwandsersatzFristRechnerisch (wirksam : Datum) : Option Datum :=
   let ende := wirksam.plusMonate 3
   if Datum.le ⟨1999, 1, 1⟩ wirksam && !(Datum.le wirksam ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende) then some ende

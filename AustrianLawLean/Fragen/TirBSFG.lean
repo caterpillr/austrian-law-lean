@@ -24,7 +24,7 @@ open AustrianLawLean.TirBSFG.Strafen
 theorem frage_17_jaehrig : verleihung { musterAntrag with geburtstag := ⟨2009, 3, 1⟩, antragstag := ⟨2026, 6, 1⟩ } = .ausgeschlossen := by
   decide
 
-/-- **Frage:** Sie wurden wegen Betrugs verurteilt, die Verurteilung ist nicht getilgt. Dürfen Sie in Tirol Bergsportführer werden?
+/-- **Frage:** Sie wurden wegen Betrugs verurteilt, die Verurteilung ist nicht getilgt und die Auskunft darüber nicht beschränkt. Dürfen Sie in Tirol Bergsportführer werden?
 **Antwort:** Nein. Nach einer solchen Verurteilung gelten Sie nicht als verlässlich (§ 4 Abs 2 Tiroler Bergsportführergesetz). Eine
 Nachsicht sieht das Gesetz nach dem Verwaltungsgerichtshof nicht vor. -/
 theorem frage_betrug_ungetilgt :
@@ -44,9 +44,10 @@ oder Gäste aus anderen Ländern greift?
 theorem frage_ohne_befugnis : ausuebung .gilt false ⟨false, false, false, false, .nein⟩ = .ausgeschlossen := by
   decide
 
-/-- **Frage:** Sie sind in Tirol Berg- und Schiführer, 66 Jahre alt. Müssen Sie noch zur Fortbildung?
+/-- **Frage:** Sie sind in Tirol Berg- und Schiführer, 66 Jahre alt. Müssen Sie dafür noch zur Fortbildung?
 **Antwort:** Nein. Nach dem 65. Geburtstag besteht keine Pflicht mehr. Wer dann nicht mehr teilnimmt, darf aber nur noch
-eingeschränkt tätig sein (§ 13 Abs 4 Tiroler Bergsportführergesetz). -/
+eingeschränkt tätig sein (§ 13 Abs 4 Tiroler Bergsportführergesetz). Sind Sie auch Schluchtenführer, müssen Sie als solcher weiter
+teilnehmen (§ 25 Abs 2). -/
 theorem frage_66_jaehrig_fortbildung : pflicht .bergUndSchifuehrer ⟨1960, 1, 1⟩ ⟨2026, 3, 1⟩ (some ⟨2020, 1, 1⟩) .nein = .befreit := by
   decide
 
@@ -56,7 +57,7 @@ theorem frage_66_jaehrig_fortbildung : pflicht .bergUndSchifuehrer ⟨1960, 1, 1
 theorem frage_schlucht_66 : pflicht .schluchtenfuehrer ⟨1960, 1, 1⟩ ⟨2026, 3, 1⟩ (some ⟨2020, 1, 1⟩) .nein = .versaeumt := by
   decide
 
-/-- **Frage:** Sie führen als Bergwanderführer in Tirol im Winter eine Gruppe über einen Gletscher abseits der geöffneten
+/-- **Frage:** Sie sind in Tirol nur Bergwanderführer, nicht auch Berg- und Schiführer. Sie führen im Winter eine Gruppe über einen Gletscher abseits der geöffneten
 Winterwanderwege. Ist das von Ihrer Befugnis gedeckt?
 **Antwort:** Nein. Auf Gletschern nennt das Gesetz im Winter nur vom Wegehalter geöffnete Winterwanderwege
 (§ 15 Abs 1 Tiroler Bergsportführergesetz). -/

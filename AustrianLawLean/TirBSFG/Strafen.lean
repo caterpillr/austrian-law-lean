@@ -35,7 +35,7 @@ Zitate (wörtlich):
 
 ## Geltungsbeginn
 
-§ 37 Abs 1 lit a und Abs 2 lauten seit 3. Juli 2021 gleich; davor `nichtGeregelt`. § 35 Abs 1, 6 und 9 lauten seit 1. Jänner 2014
+§ 37 Abs 1 lit a und Abs 2 lauten seit 3. Juli 2021 gleich; davor `offen`. § 35 Abs 1, 6 und 9 lauten seit 1. Jänner 2014
 gleich (die Novelle LGBl. Nr. 3/2026 betrifft den Ausschuss); das Modell urteilt ab dem 1. Jänner 2024 (Annahme 3).
 
 ## Rechtsprechung
@@ -52,6 +52,29 @@ Keine davon weicht vom Modell ab. Die übrigen neun Treffer sind nicht geöffnet
 * **§ 35 Abs 2 bis 5, 7 und 8**: Zusammensetzung des Ausschusses, Disziplinaranwalt, Verfahren.
 
 Keine Rechtsauskunft. Siehe README.
+
+## Stellen ohne eigene Rechnung
+
+@nicht-modelliert 10000261/p37@LTI40049900/abs1/litb: Führen der Bezeichnungen ohne Befugnis, Tatfrage ohne eigene Rechnung
+@nicht-modelliert 10000261/p37@LTI40049900/abs1/litc: Abzeichen und Ausweise
+@nicht-modelliert 10000261/p37@LTI40049900/abs1/litd: Pflichten der Berg- und Schiführer
+@nicht-modelliert 10000261/p37@LTI40049900/abs1/lite: Verstoß eines Anwärters gegen § 14 Abs 2
+@nicht-modelliert 10000261/p37@LTI40049900/abs1/litf: Pflichten der übrigen Befugten
+@nicht-modelliert 10000261/p37@LTI40049900/abs1/litg: Bezeichnung im Geschäftsverkehr
+@nicht-modelliert 10000261/p37@LTI40049900/abs1/lith: Unterstützung durch Helfer
+@nicht-modelliert 10000261/p37@LTI40049900/abs1/liti: Heranziehung von Helfern entgegen § 3 Abs 4
+@nicht-modelliert 10000261/p35@LTI40053630/abs2/satz1-5: Zusammensetzung des Ausschusses
+@nicht-modelliert 10000261/p35@LTI40053630/abs3/satz1-2: Disziplinaranwalt
+@nicht-modelliert 10000261/p35@LTI40053630/abs3a/satz1-5: Amtsdauer und Verzicht
+@nicht-modelliert 10000261/p35@LTI40053630/abs3b/satz1-2: Unterrichtung der Landesregierung
+@nicht-modelliert 10000261/p35@LTI40053630/abs4: Weisungsfreiheit
+@nicht-modelliert 10000261/p35@LTI40053630/abs5/satz1-3: Beschlussfassung
+@nicht-modelliert 10000261/p35@LTI40053630/abs7/satz1-2: Dauer des Ausschlusses und Mitteilung
+@nicht-modelliert 10000261/p35@LTI40053630/abs8/satz1-3: Ablauf des Verfahrens
+@nicht-modelliert 10000261/p35@LTI40053630/abs9/satz1: Parteien
+@nicht-modelliert 10000261/p35@LTI40053630/abs9/satz4: Verweis auf das AVG
+@nicht-modelliert 10000261/p35@LTI40053630/abs9/satz5-6: Einbringung und Verwendung der Geldstrafen
+
 -/
 
 -- Modultabelle: §§ 35, 37 Tiroler Bergsportführergesetz | `disziplin_grenzen`, `disziplin_verjaehrt_nach_drei_jahren`
@@ -70,23 +93,28 @@ def hoechststrafeCent : Nat := 300000
 
 /-- Ergebnis für den Tatbestand des § 37 Abs 1 lit a. -/
 inductive Tatbestand where
-  | nichtGeregelt
   | erfuellt
   | nichtErfuellt
   | offen
   deriving DecidableEq, Repr
 
 /-- § 37 Abs 1 lit a: `a` ist das Ergebnis von `Befugnis.ausuebung`; `ausgeuebt` oder `angeboten` sind die Tathandlungen.
-`befugnisNoetig` ist `false`, wenn die Tätigkeit keine Befugnis verlangt (§ 25a Abs 5, `Befugnisse.befugnisNachAbs5Noetig`). -/
+`befugnisNoetig` ist `false`, wenn die Tätigkeit keine Befugnis verlangt (§ 25a Abs 5, `Befugnisse.befugnisNachAbs5Noetig`).
+
+@key 10000261/p37@LTI40049900/abs1/satz1
+@key 10000261/p37@LTI40049900/abs1/lita
+@key 10000261/p37@LTI40049900/abs1/s1 -/
 def tatbestandA (stichtag : Datum) (a : Befugnis.Ausuebung) (befugnisNoetig ausgeuebt angeboten : Bool) : Tatbestand :=
-  if stichtag.lt strafAb then .nichtGeregelt
+  if stichtag.lt strafAb then .offen
   else if !befugnisNoetig || !(ausgeuebt || angeboten) then .nichtErfuellt
   else match a with
     | .ausgeschlossen => .erfuellt
     | .nichtAusgeschlossen => .nichtErfuellt
     | .offen => .offen
 
-/-- § 37 Abs 2: Zulässige Geldstrafe für eine Übertretung nach Abs 1 (`none`: vor dem 3. Juli 2021). -/
+/-- § 37 Abs 2: Zulässige Geldstrafe für eine Übertretung nach Abs 1 (`none`: vor dem 3. Juli 2021).
+
+@key 10000261/p37@LTI40049900/abs2 -/
 def geldstrafeZulaessig (stichtag : Datum) (cent : Nat) : Option Bool :=
   if stichtag.lt strafAb then none else some (decide (cent ≤ hoechststrafeCent))
 
@@ -96,6 +124,7 @@ theorem tirbsfg_anbieten_gleich_ausueben (s : Datum) (a : Befugnis.Ausuebung) (n
   simp [tatbestandA]
 
 example : tatbestandA ⟨2026, 3, 1⟩ .ausgeschlossen true false true = .erfuellt := by decide
+example : tatbestandA ⟨2026, 3, 1⟩ .nichtAusgeschlossen true true false = .nichtErfuellt := by decide
 
 /-- Verlangt die Tätigkeit keine Befugnis, ist lit a nicht erfüllt. -/
 theorem ohne_befugnispflicht :
@@ -108,7 +137,7 @@ theorem tirbsfg_strafe_grenze :
 
 /-- Vor dem 3. Juli 2021 gibt das Modell kein Urteil, weder über Tatbestand oder Strafrahmen. -/
 theorem straf_fassung_grenze :
-    tatbestandA ⟨2021, 7, 2⟩ .ausgeschlossen true true false = .nichtGeregelt
+    tatbestandA ⟨2021, 7, 2⟩ .ausgeschlossen true true false = .offen
     ∧ tatbestandA ⟨2021, 7, 3⟩ .ausgeschlossen true true false = .erfuellt
     ∧ geldstrafeZulaessig ⟨2021, 7, 2⟩ 100 = none := by
   decide
@@ -134,14 +163,23 @@ def disziplinarHoechstCent : Nat := 100000
 def disziplinarAb : Datum := ⟨2024, 1, 1⟩
 
 /-- § 35 Abs 9: Darf am `handlungstag` noch verhängt oder vollstreckt werden? Nur bis einschließlich dem Tag, an dem drei Jahre
-seit der Tat vollendet sind. -/
+seit der Tat vollendet sind.
+
+@key 10000261/p35@LTI40053630/abs9/satz3 -/
 def nichtVerjaehrt (tat handlungstag : Datum) : Bool :=
   handlungstag.le (tat.plusJahre 3)
 
 /-- § 35 Abs 1, 6 und 9: Stehen die geprüften Voraussetzungen dem Verhängen der Strafe nicht entgegen? (Für das Vollstrecken gilt
 nur die Frist des Abs 9, `nichtVerjaehrt`.) `mitglied`: Mitglied des Verbands
 (Abs 1); `verhandelt`: das Erkenntnis beruht auf einer mündlichen Verhandlung (Abs 9 Satz 2). `verstoss` ist die Feststellung eines Verhaltens nach Abs 1
-(Ansehen des Standes oder Pflichten gegenüber dem Verband). `none`: vor der Fassung. -/
+(Ansehen des Standes oder Pflichten gegenüber dem Verband). `none`: vor der Fassung.
+
+@key 10000261/p35@LTI40053630/abs1
+@key 10000261/p35@LTI40053630/abs6/satz1
+@key 10000261/p35@LTI40053630/abs6/lita
+@key 10000261/p35@LTI40053630/abs6/litb
+@key 10000261/p35@LTI40053630/abs6/litc
+@key 10000261/p35@LTI40053630/abs9/satz2 -/
 def disziplinarZulaessig (tat handlungstag : Datum) (mitglied verstoss verhandelt : Bool) (s : Disziplinarstrafe) :
     Option Bool :=
   if handlungstag.lt disziplinarAb then none
