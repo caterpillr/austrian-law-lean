@@ -30,6 +30,7 @@ Am 30. Dezember 2026 abgefragt mit `ris.py judikatur` (‚LuftREnTG OÖ 2002‘ 
 * Die angemessene Dauer innerhalb der Höchstfrist (Ermessen des Prüforgans).
 * § 28 Abs 4 und 5 (behördliche Aufträge, Gefahr im Verzug, Stilllegung).
 * Die Überschreitung ‚um nicht mehr als 20 %‘ der Abgasverluste ist als Verhältnis zum Grenzwert gelesen (Lesart); der Text sagt nicht, ob Prozentpunkte gemeint sind.
+* Annahme: Die Anlage unterliegt nicht der Industrieemissionsrichtlinie 2010/75/EU; für solche Anlagen gilt dieses Gesetz nicht (§ 2 Abs 5).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -95,18 +96,15 @@ theorem ueber_hundert :
 
 example : hoechstfrist ⟨2018, 8, 31⟩ musterKessel = none := by decide
 
-/-- § 28 Abs 1 Satz 2: Ist die gesetzte Frist von `wochen` Wochen zulässig? Nur die Obergrenze wird geprüft (mehr als acht Wochen nicht). -/
-def wochenfristZulaessig (wochen : Nat) : Bool := decide (wochen ≤ 8)
-
-/-- § 28 Abs 1: acht Wochen sind noch zulässig, neun nicht. -/
-theorem wochenfrist_grenze : wochenfristZulaessig 8 = true ∧ wochenfristZulaessig 9 = false := by decide
-
 /-- § 28 Abs 1 letzter Satz: Ist die Kontrolle am Tag `kontrolle` rechtzeitig, das heißt innerhalb von vier Wochen nach Ablauf der gesetzten Frist (`fristende` als letzter Tag)? Zwischen dem rechnerischen und dem auf den Werktag verschobenen Ende `offen`. -/
 def kontrolleRechtzeitig (fristende kontrolle : Datum) : Wertung :=
-  (endeMitOderOhne (Datum.plusTage fristende 28)).rechtzeitig kontrolle.toTag
+  if Datum.le kontrolle fristende then .nein
+  else (endeMitOderOhne (Datum.plusTage fristende 28)).rechtzeitig kontrolle.toTag
 
 /-- § 28 Abs 1: Frist bis 1. 7. 2026 (Mittwoch), Kontrolle bis 29. 7. 2026 (Mittwoch) rechtzeitig, danach nicht. -/
 theorem kontrolle_grenze :
+    kontrolleRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 7, 1⟩ = .nein ∧
+    kontrolleRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 7, 2⟩ = .ja ∧
     kontrolleRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 7, 29⟩ = .ja ∧
     kontrolleRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 7, 30⟩ = .nein := by
   decide +kernel

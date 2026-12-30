@@ -17,7 +17,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-§ 19 Abs 1 und 2 stimmen mit der Fassung ab 1. August 2014 (`LOO40015427`, abgerufen) überein: `bewilligung19` rechnet ab diesem Tag. § 21 gilt in der geprüften Fassung seit 1. September 2018, § 42 seit 11. Dezember 2020. Für frühere Tage ist das Ergebnis `none` (ältere Fassung nicht geprüft). Übergangsrecht: § 52 Abs 3 und 4 lassen bei Inkrafttreten (1. Jänner 2003) bestehende Anlagen und erteilte Bewilligungen weitergelten; diese Fälle sind nicht modelliert. Die Übergangsbestimmungen der Novelle LGBl. Nr. 30/2026 stehen nicht in der Gesamtfassung und sind nicht gelesen.
+§ 19 Abs 1 und 2 stimmen mit der Fassung ab 1. August 2014 (`LOO40015427`, abgerufen) überein: `bewilligung19` rechnet ab diesem Tag. § 21 gilt in der geprüften Fassung seit 1. September 2018, § 42 seit 11. Dezember 2020. Für frühere Tage ist das Ergebnis `none` (ältere Fassung nicht geprüft). Übergangsrecht: § 52 Abs 3 und 4 lassen bei Inkrafttreten (1. Jänner 2003) bestehende Anlagen und erteilte Bewilligungen weitergelten; diese Fälle sind nicht modelliert. Die Novelle LGBl. Nr. 30/2026 tritt nach ihrem Art II Abs 1 (Ende der Gesamtfassung) am zweitfolgenden Monatsersten nach der Kundmachung in Kraft, wirkt also nicht zurück; Art II Abs 3 bis 6 betreffen Datenblätter und das spätere Entfallen von Sätzen (Abs 5: § 29a Abs 7 nach sechs Jahren).
 
 ## Rechtsprechung
 
@@ -32,6 +32,7 @@ Am 30. Dezember 2026 abgefragt mit `ris.py judikatur` (Normabkürzung ‚LuftREn
 
 * § 19 Abs 3 bis 9 (Projektunterlagen, Nachbarzustimmung nach Abs 7, Erteilung), § 19 Abs 2 zweiter Satz (Verordnung zur Wesentlichkeit).
 * § 21 Abs 2 (sinngemäße Geltung des § 19), § 38 und § 43 bis § 44.
+* Annahme: Die Anlage unterliegt nicht der Industrieemissionsrichtlinie 2010/75/EU; für solche Anlagen gilt dieses Gesetz nicht (§ 2 Abs 5).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -166,9 +167,20 @@ def gemeinsamLagerung (s : Lagerstaette) : Wertung :=
     else if 50 < s.kat2 + s.kat3 then .offen else .nein
   else .nein
 
+/-- Umstände, bei denen der X. Abschnitt nicht greift. `mitFeuerungsanlage`: mit einer Feuerungsanlage verbunden, also keine Lagerstätte (§ 3 Z 24); `bundesGenehmigung`: genehmigungspflichtig nach Gewerbe- oder Abfallrecht des Bundes (§ 2 Abs 3 Satz 1); `anderesLandesrecht`: die Einhaltung des X. Abschnitts ist durch anderes Landesrecht sichergestellt (§ 2 Abs 3 Satz 2). -/
+structure Ausnahmen where
+  mitFeuerungsanlage : Bool
+  bundesGenehmigung : Bool
+  anderesLandesrecht : Bool
+  deriving DecidableEq, Repr
+
+/-- Keiner der Ausnahmegründe liegt vor. -/
+def musterKeineAusnahme : Ausnahmen := ⟨false, false, false⟩
+
 /-- § 42 Abs 1 und 2: Anzeige vor der Ausführung. `none` vor dem 11. Dezember 2020. -/
-def lagerAnzeige (tag : Datum) (s : Lagerstaette) : Option Wertung :=
+def lagerAnzeige (tag : Datum) (a : Ausnahmen) (s : Lagerstaette) : Option Wertung :=
   if Datum.lt tag fassung42 then none
+  else if a.mitFeuerungsanlage || a.bundesGenehmigung || a.anderesLandesrecht then some .nein
   else some (if abs1Schwelle s then .ja else gemeinsamLagerung s)
 
 /-- § 42 Abs 2: 300 l Kategorie 4 reichen nicht („mehr als“), 301 l mit 51 l Kategorie 2 ja; 26 l Kategorie 2 und 26 l Kategorie 3 sind offen. -/
@@ -189,26 +201,32 @@ theorem abs1_grenzen :
 inductive Lagerfrist where
   | achtWochen
   | dreiMonate
+  | keine
   | offen
   deriving DecidableEq, Repr
 
-/-- § 42 Abs 3: acht Wochen, wenn die Lagerstätte genau eine Flüssigkeit der Kategorien 2, 3 oder 4 im genannten Bereich lagert (über 100 bis 200 l, über 600 bis 750 l, über 1.000 bis 5.000 l), sonst drei Monate. Lagern mehrere Kategorien gemeinsam, sagt der Text nicht, welche Menge zählt: offen. -/
+/-- Liegt die Menge einer Kategorie in einem der drei Bereiche des § 42 Abs 3 Z 1 bis 3? -/
+def imBereich (s : Lagerstaette) : Bool :=
+  decide (100 < s.kat2 ∧ s.kat2 ≤ 200) || decide (600 < s.kat3 ∧ s.kat3 ≤ 750) || decide (1000 < s.kat4 ∧ s.kat4 ≤ 5000)
+
+/-- § 42 Abs 3: acht Wochen für eine Lagerstätte mit nur einer Kategorie im genannten Bereich; fällt keine Kategorie in einen Bereich, sind es drei Monate („alle anderen übrigen“). Liegt eine Menge im Bereich und es lagern weitere Kategorien, sagt der Text nicht, welche Menge zählt: offen. `keine` ohne Anzeigepflicht nach Abs 1 oder 2. -/
 def lagerEntscheidungsfrist (s : Lagerstaette) : Lagerfrist :=
-  match s with
-  | ⟨0, k2, 0, 0⟩ => if 100 < k2 ∧ k2 ≤ 200 then .achtWochen else .dreiMonate
-  | ⟨0, 0, k3, 0⟩ => if 600 < k3 ∧ k3 ≤ 750 then .achtWochen else .dreiMonate
-  | ⟨0, 0, 0, k4⟩ => if 1000 < k4 ∧ k4 ≤ 5000 then .achtWochen else .dreiMonate
-  | ⟨k1, k2, k3, k4⟩ => if 0 < k1 ∧ k2 = 0 ∧ k3 = 0 ∧ k4 = 0 then .dreiMonate else .offen
+  if !abs1Schwelle s && gemeinsamLagerung s == .nein then .keine
+  else if !imBereich s then .dreiMonate
+  else if (if 0 < s.kat1 then 1 else 0) + (if 0 < s.kat2 then 1 else 0) + (if 0 < s.kat3 then 1 else 0)
+      + (if 0 < s.kat4 then 1 else 0) = 1 then .achtWochen
+  else .offen
 
 /-- § 42 Abs 3: die oberen Grenzen 200, 750 und 5.000 Liter sind eingeschlossen („bis zu“). -/
 theorem abs3_grenzen :
     lagerEntscheidungsfrist ⟨0, 200, 0, 0⟩ = .achtWochen ∧ lagerEntscheidungsfrist ⟨0, 201, 0, 0⟩ = .dreiMonate ∧
     lagerEntscheidungsfrist ⟨0, 0, 750, 0⟩ = .achtWochen ∧ lagerEntscheidungsfrist ⟨0, 0, 751, 0⟩ = .dreiMonate ∧
     lagerEntscheidungsfrist ⟨0, 0, 0, 5000⟩ = .achtWochen ∧ lagerEntscheidungsfrist ⟨0, 0, 0, 5001⟩ = .dreiMonate ∧
-    lagerEntscheidungsfrist ⟨5, 0, 0, 0⟩ = .dreiMonate ∧ lagerEntscheidungsfrist ⟨0, 150, 700, 0⟩ = .offen := by
+    lagerEntscheidungsfrist ⟨5, 0, 0, 0⟩ = .dreiMonate ∧ lagerEntscheidungsfrist ⟨0, 150, 700, 0⟩ = .offen ∧
+    lagerEntscheidungsfrist ⟨0, 80, 0, 400⟩ = .dreiMonate ∧ lagerEntscheidungsfrist ⟨0, 100, 0, 0⟩ = .keine := by
   decide
 
-example : lagerAnzeige ⟨2026, 12, 30⟩ ⟨0, 101, 0, 0⟩ = some .ja := by decide
-example : lagerAnzeige ⟨2020, 12, 10⟩ ⟨0, 101, 0, 0⟩ = none := by decide
+example : lagerAnzeige ⟨2026, 12, 30⟩ musterKeineAusnahme ⟨0, 101, 0, 0⟩ = some .ja := by decide
+example : lagerAnzeige ⟨2020, 12, 10⟩ musterKeineAusnahme ⟨0, 101, 0, 0⟩ = none := by decide
 
 end AustrianLawLean.OoeLuftEG.Bewilligung

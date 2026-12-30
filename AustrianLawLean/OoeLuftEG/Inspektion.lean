@@ -16,7 +16,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Modelliert ist die Fassung vom 1. Mai 2026. Für frühere Tage (Vorfassung nicht geprüft) und für Tage ab dem 1. Mai 2032 (spätere Fassung nicht geprüft) liefern die Funktionen mit Stichtag `none`. Die Übergangsbestimmungen der Novelle LGBl. Nr. 30/2026 stehen nicht in der Gesamtfassung und sind nicht gelesen.
+Modelliert ist die Fassung vom 1. Mai 2026. Für frühere Tage (Vorfassung nicht geprüft) und für Tage ab dem 1. Mai 2032 (spätere Fassung nicht geprüft) liefern die Funktionen mit Stichtag `none`. Die Novelle LGBl. Nr. 30/2026 tritt nach ihrem Art II Abs 1 (Ende der Gesamtfassung) am zweitfolgenden Monatsersten nach der Kundmachung in Kraft, wirkt also nicht zurück; Art II Abs 3 bis 6 betreffen Datenblätter und das spätere Entfallen von Sätzen (Abs 5: § 29a Abs 7 nach sechs Jahren).
 
 ## Wortlautfragen ohne eigenen Rechtssatz (nicht als Spannung geführt)
 
@@ -34,6 +34,7 @@ Am 30. Dezember 2026 abgefragt mit `ris.py judikatur` (‚LuftREnTG OÖ 2002‘,
 
 * § 29a Abs 1 letzter Satz (keine Wiederholung der Dimensionierungsprüfung), Abs 2 (Prüfbericht), Abs 4 (Mängel, § 28 sinngemäß), Abs 5.
 * § 29a Abs 1a ist nur als Vertrags- oder Versorgungsfall mit offener Gleichwertigkeit geführt; ‚andere‘ Brennstoffe ab 100 kW (etwa Fernwärme) nennt Abs 1 nicht.
+* Annahme: Die Anlage unterliegt nicht der Industrieemissionsrichtlinie 2010/75/EU; für solche Anlagen gilt dieses Gesetz nicht (§ 2 Abs 5).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -127,16 +128,25 @@ theorem ueberdimensioniert_grenze :
     ratschlaegeNoetig 10000 10000 false false true = true := by
   decide
 
-/-- § 29a Abs 7: Der Prüfbericht ist der Landesregierung binnen vier Wochen nach der Berichterstellung vorzulegen, außer die Ergebnisse müssen schon in der Datenbank stehen (§ 29a Abs 7 letzter Satz). `none`: keine Vorlage nötig. -/
-def vorlageRechtzeitig (bericht vorlage : Datum) (inDatenbank : Bool) : Option Wertung :=
-  if inDatenbank then none
-  else some ((endeMitOderOhne (Datum.plusTage bericht 28)).rechtzeitig vorlage.toTag)
+/-- Ergebnis zur Vorlage des Prüfberichts. -/
+inductive Vorlage where
+  | keinePflicht
+  | rechtzeitig (w : Wertung)
+  | nichtGeprueft
+  deriving DecidableEq, Repr
+
+/-- § 29a Abs 7: Der Prüfbericht ist der Landesregierung binnen vier Wochen nach der Berichterstellung vorzulegen, außer die Ergebnisse müssen schon in der Datenbank stehen (letzter Satz). Außerhalb der geprüften Fassung (vor dem 1. Mai 2026 und ab dem 1. Mai 2032, wo Abs 7 nach Art II Abs 5 der Novelle entfällt) `nichtGeprueft`. -/
+def vorlageRechtzeitig (bericht vorlage : Datum) (inDatenbank : Bool) : Vorlage :=
+  if Datum.lt bericht fassungAb ∨ Datum.le fassungBis bericht then .nichtGeprueft
+  else if inDatenbank then .keinePflicht
+  else .rechtzeitig ((endeMitOderOhne (Datum.plusTage bericht 28)).rechtzeitig vorlage.toTag)
 
 /-- § 29a Abs 7: Bericht am 1. 6. 2026 (Montag): am 29. 6. 2026 noch rechtzeitig, am 30. nicht. -/
 theorem vorlage_grenze :
-    vorlageRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 29⟩ false = some .ja ∧
-    vorlageRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ false = some .nein ∧
-    vorlageRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ true = none := by
+    vorlageRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 29⟩ false = .rechtzeitig .ja ∧
+    vorlageRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ false = .rechtzeitig .nein ∧
+    vorlageRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ true = .keinePflicht ∧
+    vorlageRechtzeitig ⟨2026, 4, 30⟩ ⟨2026, 5, 1⟩ false = .nichtGeprueft := by
   decide +kernel
 
 end AustrianLawLean.OoeLuftEG.Inspektion

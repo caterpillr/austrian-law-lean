@@ -16,10 +16,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Modelliert ist die Fassung vom 1. Mai 2026. Taten davor liefern `none`: Die Vorfassung hatte dieselben Rahmen von 3.000 und 10.000 Euro, aber andere Ziffern (§ 1 Abs 2 VStG; das Günstigkeitsprinzip ist nicht modelliert). Die Übergangsbestimmungen der Novelle LGBl. Nr. 30/2026 stehen nicht in der Gesamtfassung und sind nicht gelesen.
+Modelliert ist die Fassung vom 1. Mai 2026. Taten davor liefern `none`: Die Vorfassung hatte dieselben Rahmen von 3.000 und 10.000 Euro, aber andere Ziffern (§ 1 Abs 2 VStG; das Günstigkeitsprinzip ist nicht modelliert). Die Novelle LGBl. Nr. 30/2026 tritt nach ihrem Art II Abs 1 (Ende der Gesamtfassung) am zweitfolgenden Monatsersten nach der Kundmachung in Kraft, wirkt also nicht zurück; Art II Abs 3 bis 6 betreffen Datenblätter und das spätere Entfallen von Sätzen (Abs 5: § 29a Abs 7 nach sechs Jahren).
 
 ## Wortlautfragen ohne eigenen Rechtssatz (nicht als Spannung geführt)
 
+* **Erste verspätete Registrierung.** Die Registerpflicht des § 18a trifft nur Anlagen ab 1 MW. Abs 3 Z 4 hebt jede Abs-2-Übertretung mit Zusammenhang zu einer solchen Anlage auf 10.000 Euro, also schon die erste; Abs 3 Z 1 nennt 10.000 Euro aber erst für den Wiederholungsfall. Das Modell gibt für die erste Unterlassung keinen Höchstbetrag an (`register_wiederholung`).
 * **Verweise ins Leere oder auf die falsche Stelle.** Abs 2 Z 23b straft, wer Inspektionen „entgegen der Bestimmung des § 29 Abs. 5“ nicht oder nicht zeitgerecht veranlasst. § 29 hat nur drei Absätze; die Veranlassung steht in § 29a Abs 5. Z 6 nennt die Bewilligung nach § 41 Abs 1 für Lagerstätten; § 41 ist entfallen. Ob Z 23b den § 29a Abs 5 meint, ist eine Auslegungsfrage; weil es um eine Strafnorm geht, sagt das Modell hier nicht „strafbar“, sondern `offen` (`inspektion_nicht_veranlasst_offen`).
 
 ## Rechtsprechung
@@ -36,6 +37,7 @@ Am 30. Dezember 2026 abgefragt mit `ris.py judikatur` (‚LuftREnTG OÖ 2002‘ 
 * Die übrigen Ziffern des Abs 2 (Aufzählung mit mehr als dreißig Tatbeständen); modelliert sind nur die hier benannten.
 * Die Strafbemessung im Einzelfall, VStG § 16 (Ersatzfreiheitsstrafe), § 22 und § 31 (Verjährung), § 45 (Ermahnung).
 * Ob eine Tat mit Absicht oder fahrlässig begangen wurde (§ 5 VStG).
+* Annahme: Die Anlage unterliegt nicht der Industrieemissionsrichtlinie 2010/75/EU; für solche Anlagen gilt dieses Gesetz nicht (§ 2 Abs 5).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -72,11 +74,12 @@ def abs3Tat : Tat → Bool
 /-- Inkrafttreten der geprüften Fassung. -/
 def fassung47 : Datum := ⟨2026, 5, 1⟩
 
-/-- § 47 Abs 2 und 3: Höchstbetrag der Geldstrafe in Cent. `anlageAb1MW`: die Tat steht im Zusammenhang mit einer Feuerungs- oder sonstigen Gasanlage von mindestens 1 MW Brennstoffwärmeleistung. `none` für Taten vor dem 1. Mai 2026 und für Z 23b, wo der Verweis ins Leere geht (siehe `strafbar`). -/
+/-- § 47 Abs 2 und 3: Höchstbetrag der Geldstrafe in Cent. `anlageAb1MW`: die Tat steht im Zusammenhang mit einer Feuerungs- oder sonstigen Gasanlage von mindestens 1 MW Brennstoffwärmeleistung. `none` für Taten vor dem 1. Mai 2026, für Z 23b, wo der Verweis ins Leere geht (siehe `strafbar`), und für die erste verspätete Registrierung. -/
 def hoechststrafeCent (tattag : Datum) (tat : Tat) (anlageAb1MW : Bool) : Option Nat :=
   if Datum.lt tattag fassung47 then none
   else match tat with
     | .inspektionNichtVeranlasst47Z23b => none
+    | .registerNichtEingetragen false => none
     | t => some (if abs3Tat t || anlageAb1MW then 1000000 else 300000)
 
 /-- Ist die Tat nach § 47 strafbar (soweit der Tatbestand feststeht)? Z 23b: offen, weil die Strafbestimmung auf § 29 Abs 5 verweist, den es nicht gibt. -/
@@ -91,11 +94,11 @@ theorem ab_1MW_hoeher :
     hoechststrafeCent ⟨2026, 12, 30⟩ .brennstoffe47Z1 true = some 1000000 := by
   decide
 
-/-- § 47 Abs 3 Z 1: Die erste verspätete Registrierung kostet bis 3.000 Euro, im Wiederholungsfall bis 10.000 Euro. -/
-theorem register_wiederholung :
-    hoechststrafeCent ⟨2026, 12, 30⟩ (.registerNichtEingetragen false) false = some 300000 ∧
-    hoechststrafeCent ⟨2026, 12, 30⟩ (.registerNichtEingetragen true) false = some 1000000 := by
-  decide
+/-- § 47 Abs 3 Z 1 und Z 4: Im Wiederholungsfall bis 10.000 Euro; für die erste Unterlassung ist der Rahmen offen (siehe Wortlautfragen). -/
+theorem register_wiederholung (ab1 : Bool) :
+    hoechststrafeCent ⟨2026, 12, 30⟩ (.registerNichtEingetragen false) ab1 = none ∧
+    hoechststrafeCent ⟨2026, 12, 30⟩ (.registerNichtEingetragen true) ab1 = some 1000000 := by
+  cases ab1 <;> decide
 
 /-- Für jede Tat gilt: Bei einer großen Anlage liegt der Höchstbetrag nie unter dem sonstigen. -/
 theorem gross_nie_niedriger (tag : Datum) (t : Tat) (a b : Nat)
@@ -105,7 +108,9 @@ theorem gross_nie_niedriger (tag : Datum) (t : Tat) (a b : Nat)
   · contradiction
   · rename_i h
     simp only [h] at hb
-    cases t <;> simp [abs3Tat] at ha hb <;> (try split at ha) <;> omega
+    cases t with
+    | registerNichtEingetragen w => cases w <;> simp [abs3Tat] at ha hb <;> omega
+    | _ => simp [abs3Tat] at ha hb <;> omega
 
 example : (300000 : Nat) ≤ 1000000 :=
   gross_nie_niedriger ⟨2026, 12, 30⟩ .ohneAnzeige47Z7 _ _ (by decide) (by decide)
