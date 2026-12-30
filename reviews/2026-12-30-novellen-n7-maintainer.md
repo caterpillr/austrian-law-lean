@@ -11,3 +11,7 @@ Funde: 0 K1, 1 K2, 2 K4, alle im Zweig behoben.
 - **Bestätigt:** Stufen der Frauen (408 bis 2027, 480 ab 2033); Jahr des Antritts, nach Aufschub das Jahr des Regelpensionsalters; „überschreitet“: ab dem
   Monat nach der fehlenden Zahl; Antritt vor dem 1. Juli 2026 ohne Sechsmonatsgrenze; Höchstbetrag in der Veranlagung.
 - **Nicht nachgelesen:** Erläuterungen, § 62 Z 12, § 102 Abs 1. **Offen:** wie im Bericht des Pakets.
+
+## Gate
+
+Volles Gate am 30. Dezember 2026 auf `318940e19`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
