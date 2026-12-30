@@ -17,17 +17,18 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Ja. Ich habe eine Reifeprüfung an einer höheren technischen Lehranstalt in Österreich abgelegt und danach 36 Monate fachbezogene Praxis mit durchschnittlich 20 Wochenstunden gemacht. Dann dürfen Sie das Verfahren beginnen; ob der Titel verliehen wird, entscheidet erst das Fachgespräch (§ 2 Z 1 lit a und b, § 5 Abs 5). -/
 theorem frage_antrag_ja :
-    zulassung (.reifeDiplom .ja) ⟨36, 20, .ja, true⟩ = .ja := by
+    zulassung (.reifeDiplom .ja) ⟨36, 20, .ja, 0⟩ = .ja := by
   decide
 
-/-- Offen. Ich habe mit der Praxis begonnen, bevor ich die Reifeprüfung abgelegt habe. Der Wortlaut sagt „nachfolgend“, ein VwGH-Rechtssatz zum Ingenieurgesetz 2006 verlangt dagegen eine Praxis schon vor der Prüfung; das Modell entscheidet das nicht (§ 2 Z 1 lit b). -/
+/-- Offen. Ich habe ein Jahr vor der Reifeprüfung und zwei Jahre danach Praxis gemacht. Der Wortlaut sagt „nachfolgenden“; nach dem VwGH (zum Ingenieurgesetz 2006) kann auch Praxis vor der Prüfung zählen, wenn die gehobenen Kenntnisse schon vorhanden waren. Das Modell entscheidet das nicht (§ 2 Z 1 lit b). Reicht die Zeit nach der Prüfung allein, schadet die Praxis davor nicht. -/
 theorem frage_praxis_vor_pruefung_offen :
-    zulassung (.reifeDiplom .ja) ⟨36, 20, .ja, false⟩ = .offen := by
+    zulassung (.reifeDiplom .ja) ⟨24, 20, .ja, 12⟩ = .offen ∧
+    zulassung (.reifeDiplom .ja) ⟨60, 20, .ja, 12⟩ = .ja := by
   decide
 
 /-- Nein. Ich habe nur 35 Monate Praxis, also keine drei Jahre (§ 2 Z 1 lit b). -/
 theorem frage_zu_kurze_praxis_nein :
-    zulassung (.reifeDiplom .ja) ⟨35, 20, .ja, true⟩ = .nein := by
+    zulassung (.reifeDiplom .ja) ⟨35, 20, .ja, 0⟩ = .nein := by
   decide
 
 /-! ## Bekomme ich den Funktionsanteil der Taxe zurück, wenn ich nicht zum Fachgespräch komme? (§ 9 Abs 2 IngG 2017) -/
