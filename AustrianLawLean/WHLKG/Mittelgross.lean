@@ -31,8 +31,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Am 28. Dezember 2026 gesucht (Titel des Gesetzes; VwGH, LVwG und VfGH): kein Rechtssatz zu diesem Gesetz verzeichnet.
-Dieses Modul trifft keine Rechtsprechungsaussage.
+Am 30. Dezember 2026 abgefragt (Norm ‚WHLKG‘ und ‚WHeizG‘ sowie Volltext; VwGH, LVwG und VfGH, soweit die Abfrage reicht): keine
+Treffer. Dieses Modul trifft keine Rechtsprechungsaussage.
 
 ## Spannungen
 
