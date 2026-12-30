@@ -175,6 +175,11 @@ Rechtsfrage, die Dauergrenze des Abs 4 Satz 1 steht in `KrntTBWG.Bewilligung`.
 @nicht-modelliert 10000213/p1/abs4/satz1: Dauergrenze der vorübergehenden Tätigkeit; in `KrntTBWG.Bewilligung`.
 @nicht-modelliert 10000213/p1/abs4/satz3: Sinngemäße Geltung des § 8 (Wettreglement); Verhaltenspflicht ohne Rechnung.
 @nicht-modelliert 10000213/p1/abs5: Kompetenzvorbehalt ohne Rechenergebnis.
+@nicht-modelliert 10000213/p4/abs2: Welche Staaten eine Bescheinigung abdecken muss (Hauptwohnsitz in den fünf Jahren vor
+der Antragstellung); Nachweisregel des Antragsverfahrens, nicht Teil dieses Pakets.
+@nicht-modelliert 10000213/p4/abs3: Entfallen.
+@nicht-modelliert 10000213/p4/abs4: Verweis für die Form der Bescheinigungen auf das K-BQAG.
+@nicht-modelliert 10000213/p6/abs3: Anerkennung nach dem K-BQAG; ihr Ergebnis ist die Eingabe `anerkannt`.
 @nicht-modelliert 10000213/p5/abs1: Mindestbeträge; in `KrntTBWG.Bewilligung`.
 @nicht-modelliert 10000213/p5/abs1a: Sammelgrenze; in `KrntTBWG.Bewilligung`.
 -/
