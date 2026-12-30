@@ -3,15 +3,16 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Digitale Plattformen-Meldepflichtgesetz: Fristen (DPMG §§ 7, 8, 14, 16, 22)
+# Digitale Plattformen-Meldepflichtgesetz: Fristen (DPMG §§ 7, 8, 10, 14, 16, 20, 22)
 
 Gesetz: Digitale Plattformen-Meldepflichtgesetz – DPMG, Gesetzesnummer 20011970 (RIS), in Kraft seit 1. 1. 2023 (§ 35 Abs 1).
-Fassung: RIS, geltende Fassung am 30. Dezember 2026. Die hier gerechneten Paragraphen (§ 7 `NOR40246126`, § 8 `NOR40246127`,
-§ 14 `NOR40246133`, § 16 `NOR40246135`, § 22 `NOR40246141`) stehen seit 1. 1. 2023 unverändert. Das Gesetz ist die Umsetzung der
+Fassung: RIS, geltende Fassung am 30. Dezember 2026, Gesetzesnummer `20011970`. Die hier gerechneten Paragraphen: § 7
+(`NOR40246126`), § 8 (`NOR40246127`), § 10 (`NOR40246129`), § 14 (`NOR40246133`), § 16 (`NOR40246135`), § 20 (`NOR40246139`), § 22
+(`NOR40246141`). Sie stehen seit 1. 1. 2023 unverändert. Das Gesetz ist die Umsetzung der
 Richtlinie (EU) 2021/514 (§ 1 Abs 1).
 
 Das Modul rechnet **bis wann** ein Plattformbetreiber sich registrieren muss (§ 7 Abs 1; nur Betreiber nach § 4 Abs 4 Z 2, die sich im Inland registrieren), bis wann eine Änderung zu melden ist
-(§ 8 Abs 2), bis wann die Meldung eines Meldezeitraums beim Finanzamt eingehen muss (§ 14 Abs 3), bis wann der Nachweis einer
+(§ 8 Abs 2), was nach Mahnungen an Anbieter und Betreiber folgt (§ 10 Abs 2, § 20), bis wann die Meldung eines Meldezeitraums beim Finanzamt eingehen muss (§ 14 Abs 3), bis wann der Nachweis einer
 Befreiung kommt (§ 16 Abs 1) und bis wann die Sorgfaltspflichten abgeschlossen sind (§ 22).
 
 **Zählweise:** Ein Meldezeitraum ist das Kalenderjahr (§ 6 Z 6, Fassung in Kraft). „Innerhalb eines Monats“ (§ 7 Abs 1, § 8 Abs 2)
@@ -36,8 +37,7 @@ Die Funktionen gelten für Meldezeiträume und Tage ab 1. 1. 2023 (§ 35 Abs 1).
 ## Nicht modelliert
 
 * § 7 Abs 2 (Registrierung nach Wegfall der Freistellung, Monat ab Wegfall): gleiche Monatsregel wie Abs 1, nicht gesondert gerechnet.
-* § 10 Abs 2 (Widerruf 90 Tage nach der zweiten Mahnung) und § 20 Abs 1 und 3 (drei Tage nach Ablauf, 7 und 60 Tage): Tageszählungen,
-  nicht gerechnet; § 20 Abs 2 (Mahnungen bis 31. 1.) ist kein eigenes Ende.
+* § 10 Abs 1 und § 20: ob eine Mahnung schriftlich und richtig zugegangen ist. Die Funktionen setzen ordnungsgemäße Mahnungen voraus.
 * § 22 Abs 2 erfasst nur die Verfahren nach §§ 17, 18 Abs 2 und 3, 19 bis 21. Die Erhebung nach § 18 Abs 1 bleibt beim 31. 12. des
   ersten Meldezeitraums: dafür `bestand := false` eingeben.
 * § 15 Abs 3 (Löschung zehn Jahre nach dem Meldezeitraum), § 23 (36 Monate), § 27 (Informationsaustausch binnen zwei Monaten).
@@ -48,6 +48,8 @@ Die Funktionen gelten für Meldezeiträume und Tage ab 1. 1. 2023 (§ 35 Abs 1).
 @nicht-modelliert 20011970/p7/abs4: Vorgehen des Finanzamts.
 @nicht-modelliert 20011970/p7/abs5: Verordnungsermächtigung.
 @nicht-modelliert 20011970/p8/abs1: Inhalt der Registrierung (Angabenliste).
+@nicht-modelliert 20011970/p10/abs1: Zwei Mahnungen durch das Finanzamt und deren Versand per E-Mail.
+@nicht-modelliert 20011970/p10/abs2/satz2: Form des Widerrufs.
 @nicht-modelliert 20011970/p14/abs2: Sonderregel für Betreiber nach § 4 Abs 4 Z 2; nicht gerechnet.
 @nicht-modelliert 20011970/p14/abs3/satz2: Form der Übermittlung.
 @nicht-modelliert 20011970/p14/abs3/satz3: Verordnungsermächtigung.
@@ -148,7 +150,125 @@ def sorgfaltRechnerisch (beginnJahr zeitraum : Nat) (bestand : Bool) : Datum :=
 def sorgfaltEnde (beginnJahr zeitraum : Nat) (bestand : Bool) : Option Ende :=
   if decide (2023 ≤ beginnJahr && 2023 ≤ zeitraum && beginnJahr ≤ zeitraum) then endeBao108 (sorgfaltRechnerisch beginnJahr zeitraum bestand) else none
 
+/-! ## § 20: Was nach fehlenden Angaben des Anbieters folgt -/
+
+/-- § 20 Abs 1: Der Anbieter hat die fehlenden Angaben spätestens drei Tage nach Ablauf des Meldezeitraums `jahr` vorzulegen, rechnerisch
+    am 3. Jänner des Folgejahrs. Ob die Frist an einem freien Tag rückt, ist offen (bis zum 3. 1. `ja`, nach dem verschobenen Tag `nein`).
+    `none` für Meldezeiträume vor 2023.
+    @key 20011970/p20/abs1 -/
+def angabenRechtzeitig (jahr : Nat) (vorgelegt : Datum) : Option Wertung.Wertung :=
+  if decide (2023 ≤ jahr) then
+    some (Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (dat (jahr + 1) 1 3) vorgelegt)
+  else none
+
+/-- § 20 Abs 2: Zwei Mahnungen bis 31. Jänner des folgenden Meldezeitraums, mit mindestens sieben Tagen dazwischen. Mahnen darf der
+    Betreiber erst, wenn die Frist des Abs 1 abgelaufen ist. Sieben Tage Abstand (Differenz der Daten) sind `offen`: ob ‚dazwischen‘ sieben
+    ganze Tage verlangt, sagt der Text nicht. `none` für Meldezeiträume vor 2023.
+    @key 20011970/p20/abs2 -/
+def mahnungenOrdnungsgemaess (jahr : Nat) (erste zweite : Datum) : Option Wertung.Wertung :=
+  if decide (2023 ≤ jahr) then
+    (endeBao108 (dat (jahr + 1) 1 31)).map fun e =>
+      let nachFrist : Wertung.Wertung :=
+        Wertung.Wertung.nicht (Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (dat (jahr + 1) 1 3) erste)
+      let abstand : Wertung.Wertung :=
+        if erste.toTag + 8 ≤ zweite.toTag then .ja else if erste.toTag + 7 = zweite.toTag then .offen else .nein
+      Wertung.Wertung.und nachFrist (Wertung.Wertung.und abstand (e.rechtzeitig zweite.toTag))
+  else none
+
+/-- Folge des § 20 Abs 3 für den Anbieter. -/
+inductive Sperre where
+  /-- Die Angaben kamen innerhalb von sieben Tagen: keine Folge. -/
+  | keine
+  /-- Die 60 Tage laufen noch. -/
+  | nochNicht
+  /-- Konto schließen und neue Registrierung verhindern, oder die Vergütung einbehalten, solange die Angaben fehlen. -/
+  | kontoOderEinbehalt
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 20 Abs 3: `zweite` ist der Tag der zweiten Mahnung, `vorgelegt` der Tag, an dem die Angaben kamen (`none`: gar nicht), `heute` der
+    Tag der Beurteilung. Sieben Tage zum Nachreichen, danach 60 Tage ab der zweiten Mahnung bis zur Folge. Ob ein Ende an einem freien Tag
+    rückt, ist offen. Kamen die Angaben nach den sieben Tagen, ist `offen`: Nur für den Einbehalt sagt der Text, dass er mit den Angaben
+    endet. `none` vor dem Geltungsbeginn.
+    @key 20011970/p20/abs3 -/
+def folgeNachZweiterMahnung (zweite : Datum) (vorgelegt : Option Datum) (heute : Datum) : Option Sperre :=
+  if Datum.le geltungsbeginn zweite then
+    some (
+      let sieben := zweite.plusTage 7
+      let sechzig := zweite.plusTage 60
+      match vorgelegt with
+      | some v =>
+        match Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung sieben v with
+        | .ja => .keine
+        | _ => .offen
+      | none =>
+        match Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung sechzig heute with
+        | .ja => .nochNicht
+        | .nein => .kontoOderEinbehalt
+        | .offen => .offen)
+  else none
+
+/-! ## § 10 Abs 2: Widerruf der Registrierung -/
+
+/-- § 10 Abs 2: Hat der Betreiber (§ 4 Abs 4 Z 2) 30 Tage nach der zweiten Mahnung des Finanzamts die Meldung nicht erstattet, ist die
+    Registrierung bis spätestens 90 Tage nach der zweiten Mahnung zu widerrufen. `ja`: Widerruf ist geschuldet. `nein`: erfüllt oder die
+    30 Tage laufen noch. Ob das Ende an einem freien Tag rückt, ist offen. `none` vor dem Geltungsbeginn.
+    @key 20011970/p10/abs2/satz1 -/
+def widerrufGeschuldet (zweite : Datum) (erfuelltAm : Option Datum) (heute : Datum) : Option Wertung.Wertung :=
+  if Datum.le geltungsbeginn zweite then
+    some (Wertung.Wertung.nicht
+      (Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (zweite.plusTage 30) (erfuelltAm.getD heute)))
+  else none
+
+/-- § 10 Abs 2: der rechnerisch letzte Tag, bis zu dem der Widerruf zu erfolgen hat. -/
+def widerrufSpaetestens (zweite : Datum) : Datum := zweite.plusTage 90
+
 /-! ## Sätze und Beispiele -/
+
+/-- Zweite Mahnung am Montag, 11. 1. 2027: Nachreichen bis 18. 1. ohne Folge; ohne Angaben läuft die Wartezeit bis 12. 3. (Freitag), ab
+    13. 3. muss der Betreiber das Konto schließen oder das Geld einbehalten. -/
+theorem sperre_grenzen :
+    folgeNachZweiterMahnung (dat 2027 1 11) (some (dat 2027 1 18)) (dat 2027 3 13) = some .keine ∧
+    folgeNachZweiterMahnung (dat 2027 1 11) (some (dat 2027 1 19)) (dat 2027 3 13) = some .offen ∧
+    folgeNachZweiterMahnung (dat 2027 1 11) none (dat 2027 3 12) = some .nochNicht ∧
+    folgeNachZweiterMahnung (dat 2027 1 11) none (dat 2027 3 13) = some .kontoOderEinbehalt ∧
+    folgeNachZweiterMahnung (dat 2022 12 31) none (dat 2027 3 13) = none := by decide +kernel
+
+/-- Angaben für 2026: bis Sonntag, 3. 1. 2027 rechtzeitig; am Montag, 4. 1., offen; ab 5. 1. zu spät. -/
+theorem angaben_grenzen :
+    angabenRechtzeitig 2026 (dat 2027 1 3) = some .ja ∧ angabenRechtzeitig 2026 (dat 2027 1 4) = some .offen ∧
+    angabenRechtzeitig 2026 (dat 2027 1 5) = some .nein ∧ angabenRechtzeitig 2022 (dat 2023 1 1) = none := by decide +kernel
+
+/-- Mahnungen für 2026: die erste nach Ablauf der drei Tage, mit mehr als sieben Tagen Abstand, die zweite bis 1. 2. 2027 (31. 1. ist
+    Sonntag). -/
+theorem mahnungen_grenzen :
+    mahnungenOrdnungsgemaess 2026 (dat 2027 1 11) (dat 2027 1 19) = some .ja ∧
+    mahnungenOrdnungsgemaess 2026 (dat 2027 1 11) (dat 2027 1 18) = some .offen ∧
+    mahnungenOrdnungsgemaess 2026 (dat 2027 1 11) (dat 2027 1 17) = some .nein ∧
+    mahnungenOrdnungsgemaess 2026 (dat 2027 1 3) (dat 2027 1 19) = some .nein ∧
+    mahnungenOrdnungsgemaess 2026 (dat 2027 1 11) (dat 2027 2 1) = some .ja ∧
+    mahnungenOrdnungsgemaess 2026 (dat 2027 1 11) (dat 2027 2 2) = some .nein ∧
+    mahnungenOrdnungsgemaess 2022 (dat 2023 1 11) (dat 2023 1 19) = none := by decide +kernel
+
+/-- § 10 Abs 2: zweite Mahnung am 1. 3. 2027; 30 Tage sind der 31. 3. (Mittwoch), 90 Tage der 30. 5. -/
+theorem widerruf_grenzen :
+    widerrufGeschuldet (dat 2027 3 1) (some (dat 2027 3 31)) (dat 2027 6 1) = some .nein ∧
+    widerrufGeschuldet (dat 2027 3 1) (some (dat 2027 4 1)) (dat 2027 6 1) = some .ja ∧
+    widerrufGeschuldet (dat 2027 3 1) none (dat 2027 3 31) = some .nein ∧
+    widerrufGeschuldet (dat 2027 3 1) none (dat 2027 4 1) = some .ja ∧
+    widerrufSpaetestens (dat 2027 3 1) = dat 2027 5 30 ∧
+    widerrufGeschuldet (dat 2022 12 31) none (dat 2027 4 1) = none := by decide +kernel
+
+/-- Die Ränder des Geltungsbeginns und das Jahr 2024 (31. 1. 2025 ist ein Freitag). -/
+example : angabenRechtzeitig 2023 (dat 2024 1 3) = some .ja ∧
+    mahnungenOrdnungsgemaess 2023 (dat 2024 1 11) (dat 2024 1 19) = some .ja ∧
+    mahnungenOrdnungsgemaess 2024 (dat 2025 1 3) (dat 2025 1 20) = some .nein ∧
+    mahnungenOrdnungsgemaess 2024 (dat 2025 1 4) (dat 2025 1 20) = some .ja ∧
+    mahnungenOrdnungsgemaess 2024 (dat 2025 1 11) (dat 2025 1 31) = some .ja ∧
+    mahnungenOrdnungsgemaess 2024 (dat 2025 1 11) (dat 2025 2 1) = some .nein ∧
+    (folgeNachZweiterMahnung (dat 2023 1 1) none (dat 2023 1 2)).isSome ∧
+    (widerrufGeschuldet (dat 2023 1 1) none (dat 2023 1 2)).isSome := by decide +kernel
+
 
 /-- **Satz:** Eine Meldung, die am Montag, 1. 2. 2027 eingeht, ist für die Meldung 2026 rechtzeitig, weil der 31. 1. 2027 ein Sonntag ist
     und die Frist nach § 108 Abs 3 BAO auf den nächsten Werktag endet. Am 2. 2. 2027 ist sie verspätet. -/

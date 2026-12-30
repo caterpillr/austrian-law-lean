@@ -1,5 +1,6 @@
 import AustrianLawLean.BaeckAG.Arbeitszeit
 import AustrianLawLean.ARG.Feiertage
+import AustrianLawLean.FeiertagsruheG.Feiertage
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Lebensalter
@@ -10,10 +11,10 @@ import AustrianLawLean.Grundlagen.Lebensalter
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Bäckereiarbeiter/innengesetz 1996 (Gesetzesnummer `10009018`), Stand 29. Dezember 2026, abgerufen am
-30. Dezember 2026. Dokumentnummern: § 4 (`NOR12112072`), § 6 (`NOR12112074`), § 8 (`NOR40044457`), § 8a (`NOR40034244`),
+30. Dezember 2026. Dokumentnummern: § 1 (`NOR40044454`), § 4 (`NOR12112072`), § 6 (`NOR12112074`), § 8 (`NOR40044457`), § 8a (`NOR40034244`),
 § 8c (`NOR40034246`), § 10 (`NOR12112078`), § 11 (`NOR12112079`), § 12 (`NOR12112080`), § 13 (`NOR12112081`),
 § 14 (`NOR40213433`), § 14a (`NOR40213434`), § 15 (`NOR12112083`), § 16 (`NOR12112084`), § 17 (`NOR12112085`),
-§ 20 (`NOR40034253`), § 22b (`NOR40213435`). In Kraft: § 8 seit 1. 7. 2003; §§ 8a, 8c und 20 seit 1. 8. 2002; §§ 14, 14a und
+§ 19 (`NOR12112087`), § 20 (`NOR40034253`), § 22b (`NOR40213435`). In Kraft: § 8 seit 1. 7. 2003; §§ 8a, 8c und 20 seit 1. 8. 2002; §§ 14, 14a und
 22b seit 22. 3. 2019; die übrigen seit 1. 7. 1996.
 
 Zeiten sind Minuten, Geld sind Cent.
@@ -37,8 +38,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 @nicht-modelliert 10009018/p8a/abs3: Begriff, der auf Art VII des Nachtschwerarbeitsgesetzes und Verordnungen verweist.
 @nicht-modelliert 10009018/p12/abs2: Beschäftigungsverbot während der Ersatzruhe, ohne Rechenregel.
 @nicht-modelliert 10009018/p14/abs4: Anrechnung auf die wöchentliche Ruhe nur, soweit sie zusammenfallen.
+@nicht-modelliert 10009018/p14/abs1/satz2: Beschäftigungsverbot mit Verweis auf § 17; die Ausnahmen stehen dort.
 @nicht-modelliert 10009018/p16/abs3: der Durchschnitt nennt keine Bezugseinheit (Tag, Woche, Stunde).
 @nicht-modelliert 10009018/p17/abs1: Liste der erlaubten Arbeiten (Katalog).
+@nicht-modelliert 10009018/p17/abs3/z1: Befugnis (kann) des Landeshauptmanns an kalendermäßig bestimmten Tagen; wer Landespatron ist, steht im Landesrecht.
 @nicht-modelliert 10009018/p17/abs4: nur die unbedingt erforderliche Zahl an Arbeitnehmern, Wertung ohne Maß.
 @nicht-modelliert 10009018/p19/abs1: Pflicht, Arbeitsstunden aufzuzeichnen; ohne Rechenregel.
 @nicht-modelliert 10009018/p22b/abs1: Unwirksamkeit kollektivvertraglicher Karfreitagsregeln, ohne Rechenregel.
@@ -74,7 +77,9 @@ Funktionen ohne Datumsangabe gelten nur für Sachverhalte ab diesen Tagen. Früh
   Andere Strafbestimmungen, etwa die zur Unterentlohnung in § 29 LSD-BG, sind hier nicht modelliert.
 * **Ersatzruhe gebührt nur für Arbeit in den letzten 36 Stunden vor dem nächsten Arbeitsbeginn (`ersatzruheMin`):** Arbeit, die
   weiter zurückliegt, zählt nicht.
-* **Der eigene Urlaubstag verlangt drei Monate Vorlauf (`urlaubstagAngekuendigt`):** am Tag genau drei Monate vorher `offen`.
+* **Der eigene Urlaubstag verlangt drei Monate Vorlauf (`urlaubstagAngekuendigt`):** Der Tag genau drei Monate vorher ist noch
+  rechtzeitig. Fällt er auf einen Sonn- oder Feiertag, ist die Zeit dazwischen `offen`. Die Regel rechnet wie § 7a ARG
+  (`urlaubstag_wie_arg`).
 -/
 -- Modultabelle: §§ 4, 6, 8, 8a, 8c, 10 bis 17, 20, 22b BäckAG | `ersatzruheMin`, `urlaubstagAngekuendigt`, `strafeP20`, `zusatzruhe_eq`
 
@@ -280,19 +285,21 @@ example : zusatzruheFrist true ⟨2026, 11, 3⟩ ⟨2026, 12, 1⟩ = none := by 
 
 /-- § 8c: Anspruch auf Versetzung auf einen Tagesarbeitsplatz bei nachgewiesener Gesundheitsgefährdung (Z 1) oder unbedingt notwendigen
     Betreuungspflichten gegenüber Kindern bis zu zwölf Jahren (Z 2), jeweils entsprechend den betrieblichen Möglichkeiten. „Bis zu zwölf
-    Jahren“ (Lesart): vor dem 12. Geburtstag ja, ab dem 13. nein, dazwischen `offen`.
+    Jahren“ (Lesart): vor dem 12. Geburtstag ja, ab dem 13. nein, dazwischen `offen`. Beide
+    Angaben zugleich widersprechen sich: `offen`.
     @key 10009018/p8c -/
 def versetzung (nachtarbeitnehmerin : Bool) (gesundheitGefaehrdet betreuungNotwendig moeglich : Wertung)
     (kindUnter12 kindAb13 : Bool) : Wertung :=
   if !nachtarbeitnehmerin then .nein
   else
-    let kind : Wertung := if kindUnter12 then .ja else if kindAb13 then .nein else .offen
+    let kind : Wertung := if kindUnter12 && kindAb13 then .offen else if kindUnter12 then .ja else if kindAb13 then .nein else .offen
     Wertung.und (Wertung.oder gesundheitGefaehrdet (Wertung.und betreuungNotwendig kind)) moeglich
 
 example : versetzung true .ja .nein .ja false false = .ja := by decide
 example : versetzung true .nein .ja .ja true false = .ja := by decide
 example : versetzung true .nein .ja .ja false false = .offen := by decide
 example : versetzung true .nein .ja .ja false true = .nein := by decide
+example : versetzung true .nein .ja .ja true true = .offen := by decide
 example : versetzung false .ja .ja .ja true false = .nein := by decide
 
 /-! ## Wochenruhe, Schichtruhe, Ersatzruhe (§§ 10 bis 12) -/
@@ -436,40 +443,46 @@ example : sonntagsregelnGelten ⟨2026, 11, 8⟩ = none := by decide
 
 /-! ## Der persönliche Feiertag (§§ 14a, 22b) -/
 
-/-- § 14a Abs 1 Satz 2 und § 22b Abs 2: War der Zeitpunkt rechtzeitig bekannt gegeben? Drei Monate im Vorhinein; am Tag, an dem
-    genau drei Monate fehlen, `offen`, ebenso wenn nur freie Tage dazwischen liegen. In den drei Monaten ab 22. 3. 2019 genügten zwei
-    Wochen (§ 22b Abs 2, Zählung: ab 15 Tagen ja, 14 offen); liegt der Urlaubstag nach dem 22. 6. 2019, ist diese Erleichterung `offen`,
-    weil der Text nicht sagt, ob die drei Monate für die Wahl oder für den gewählten Tag gelten. Annahme im Übergang: Die Bekanntgabe
-    war „frühestmöglich“ (§ 22b Abs 2), das prüft die Funktion nicht. Verlangt ist die schriftliche Bekanntgabe. `none` vor dem 22. 3. 2019.
+/-- § 14a Abs 1 Satz 2 und § 22b Abs 2: War der Zeitpunkt rechtzeitig bekannt gegeben? Der Wortlaut („spätestens drei Monate im
+    Vorhinein schriftlich“) ist derselbe wie in § 7a Abs 1 ARG, deshalb rechnet die Funktion mit
+    `FeiertagsruheG.Feiertage.bekanntgabe`: Derselbe Monatstag drei Monate vor dem Urlaubstag ist der letzte zulässige Tag;
+    fällt er auf einen Sonn- oder Feiertag, ist die Zeit dazwischen `offen`. In den drei Monaten ab 22. 3. 2019 genügten zwei Wochen
+    (§ 22b Abs 2, Zählung: ab 15 Tagen ja, 14 offen); liegt der Urlaubstag nach dem 22. 6. 2019, ist diese Erleichterung `offen`,
+    weil der Text nicht sagt, ob die drei Monate für die Wahl oder für den gewählten Tag gelten. Annahme im Übergang: Die
+    Bekanntgabe war „frühestmöglich“ (§ 22b Abs 2), das prüft die Funktion nicht. `none` für eine Bekanntgabe vor dem 22. 3. 2019
+    und für einen Urlaubstag vor diesem Tag.
     @key 10009018/p14a/abs1/satz2
     @key 10009018/p22b/abs2 -/
 def urlaubstagAngekuendigt (schriftlich : Bool) (bekanntgabe urlaubstag : Datum) : Option Wertung :=
   if !Datum.le ⟨2019, 3, 22⟩ bekanntgabe then none
-  else if !schriftlich then some .nein
-  else
-    let drei := Datum.plusMonate bekanntgabe 3
-    let regel : Wertung :=
-      if Datum.lt drei urlaubstag then .ja
-      else if drei == urlaubstag then .offen
-      else if (List.range 4).any (fun k =>
-          let x := Datum.ofTag (bekanntgabe.toTag - (k + 1))
-          (Fristende.fristendeAvg33 x == bekanntgabe) && Datum.le (Datum.plusMonate x 3) urlaubstag) then .offen
-      else .nein
-    some (
-      if Datum.le bekanntgabe ⟨2019, 6, 22⟩ then
-        (if bekanntgabe.toTag + 15 ≤ urlaubstag.toTag then
-           (if Datum.le urlaubstag ⟨2019, 6, 22⟩ then .ja else Wertung.oder regel .offen)
-         else if bekanntgabe.toTag + 14 = urlaubstag.toTag then Wertung.oder regel .offen else regel)
-      else regel)
+  else (FeiertagsruheG.Feiertage.bekanntgabe urlaubstag schriftlich bekanntgabe).map fun regel =>
+    if schriftlich && Datum.le bekanntgabe ⟨2019, 6, 22⟩ then
+      (if bekanntgabe.toTag + 15 ≤ urlaubstag.toTag then
+         (if Datum.le urlaubstag ⟨2019, 6, 22⟩ then .ja else Wertung.oder regel .offen)
+       else if bekanntgabe.toTag + 14 = urlaubstag.toTag then Wertung.oder regel .offen else regel)
+    else regel
 
-/-- Urlaubstag 10. 3. 2027 (Mittwoch): bekannt am 9. 12. 2026 ja, am 10. 12. offen, am 11. 12. nein. -/
+example : urlaubstagAngekuendigt true ⟨2019, 4, 1⟩ ⟨2019, 6, 22⟩ = some .ja ∧
+    urlaubstagAngekuendigt true ⟨2019, 4, 1⟩ ⟨2019, 6, 23⟩ = some .offen := by decide +kernel
+
+/-- Nach dem Übergang (Bekanntgabe nach dem 22. 6. 2019) antwortet die Bäckerei-Regel wie § 7a ARG. -/
+theorem urlaubstag_wie_arg (s : Bool) (a u : Datum) (h : Datum.le ⟨2019, 3, 22⟩ a = true)
+    (h2 : Datum.le a ⟨2019, 6, 22⟩ = false) :
+    urlaubstagAngekuendigt s a u = FeiertagsruheG.Feiertage.bekanntgabe u s a := by
+  unfold urlaubstagAngekuendigt
+  simp [h, h2]
+
+/-- Urlaubstag 10. 3. 2027 (Mittwoch): der letzte zulässige Tag ist der 10. 12. 2026 (Donnerstag), am 11. 12. ist es zu spät. -/
 example : urlaubstagAngekuendigt true ⟨2026, 12, 9⟩ ⟨2027, 3, 10⟩ = some .ja := by decide +kernel
-example : urlaubstagAngekuendigt true ⟨2026, 12, 10⟩ ⟨2027, 3, 10⟩ = some .offen := by decide +kernel
+example : urlaubstagAngekuendigt true ⟨2026, 12, 10⟩ ⟨2027, 3, 10⟩ = some .ja := by decide +kernel
 example : urlaubstagAngekuendigt true ⟨2026, 12, 11⟩ ⟨2027, 3, 10⟩ = some .nein := by decide +kernel
 /-- Der letzte Tag, drei Monate vor Montag, 15. 3. 2027, ist der 15. 12. 2026 (Dienstag). -/
 example : urlaubstagAngekuendigt true ⟨2026, 12, 16⟩ ⟨2027, 3, 15⟩ = some .nein := by decide +kernel
+/-- 8. 3. 2027: drei Monate vorher ist der 8. 12. 2026, ein Feiertag: am Feiertag selbst offen. -/
+example : urlaubstagAngekuendigt true ⟨2026, 12, 8⟩ ⟨2027, 3, 8⟩ = some .offen := by decide +kernel
 /-- 2019, Übergang: zwei Wochen genügen. -/
 example : urlaubstagAngekuendigt true ⟨2019, 4, 1⟩ ⟨2019, 4, 16⟩ = some .ja := by decide +kernel
+example : urlaubstagAngekuendigt true ⟨2019, 4, 1⟩ ⟨2019, 4, 15⟩ = some .offen := by decide +kernel
 example : urlaubstagAngekuendigt true ⟨2019, 4, 1⟩ ⟨2019, 4, 14⟩ = some .nein := by decide +kernel
 /-- Urlaubstag nach dem 22. 6. 2019, Bekanntgabe knapp vorher: offen. -/
 example : urlaubstagAngekuendigt true ⟨2019, 6, 20⟩ ⟨2019, 7, 10⟩ = some .offen := by decide +kernel
@@ -482,13 +495,13 @@ inductive Urlaubstag where
   | urlaub
   /-- Auf Ersuchen gearbeitet: Anspruch auf den Urlaubstag bleibt, dazu Urlaubsentgelt und Arbeitsentgelt; das Recht ist verbraucht. -/
   | gearbeitetDoppeltesEntgelt
-  /-- Trotz Ersuchen nicht gearbeitet: Urlaub (§ 14a Abs 2: es steht frei, nicht anzutreten). -/
+  /-- Trotz Ersuchen nicht gearbeitet: Urlaub (§ 14a Abs 2 gibt nur das Recht, auf Ersuchen zu arbeiten). -/
   | urlaubTrotzErsuchen
   /-- Gearbeitet ohne Ersuchen des Arbeitgebers: dazu sagt § 14a nichts. -/
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- § 14a Abs 2: Auf Ersuchen kann man den bekannt gegebenen Urlaubstag freiwillig nicht antreten.
+/-- § 14a Abs 2: Auf Ersuchen des Arbeitgebers steht es frei, den bekannt gegebenen Urlaubstag nicht anzutreten, also doch zu arbeiten.
     @key 10009018/p14a/abs2 -/
 def urlaubstagVerlauf (ersuchen gearbeitet : Bool) : Urlaubstag :=
   if ersuchen then (if gearbeitet then .gearbeitetDoppeltesEntgelt else .urlaubTrotzErsuchen)
@@ -547,6 +560,7 @@ example : freizeitAnspruch .nein true true .ja = .nein := by decide
 
 /-- § 17 Abs 2 Z 1: aus den Gründen des § 3 Abs 2 oder für Bau- und Maschinenarbeiten höchstens fünfmal im Kalenderjahr an Wochenenden und
     zweimal an Feiertagen. `bisher` zählt die schon genutzten Male dieses Jahres. `ja` heißt nur: die Grenze hindert nicht.
+    @key 10009018/p17/abs2/satz1
     @key 10009018/p17/abs2/z1 -/
 def ausnahmeAnlassMoeglich (jugendlich grundVorliegt feiertag : Bool) (bisher : Nat) : Option Bool :=
   if jugendlich then none else some (grundVorliegt && decide (bisher < if feiertag then 2 else 5))
@@ -566,6 +580,7 @@ example : messeAusnahmeMoeglich false true 1 = some true := by decide
 example : messeAusnahmeMoeglich false true 2 = some false := by decide
 
 /-- § 17 Abs 3 Z 2: Ausnahmen des Landeshauptmanns für eine Gemeinde höchstens an 15 Tagen im Kalenderjahr.
+    @key 10009018/p17/abs3/satz1
     @key 10009018/p17/abs3/z2 -/
 def gemeindeAusnahmeTageZulaessig (bisherTage neueTage : Nat) : Bool := decide (bisherTage + neueTage ≤ 15)
 

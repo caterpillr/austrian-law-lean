@@ -9,8 +9,8 @@ import AustrianLawLean.Grundlagen.Lebensalter
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Krankenanstalten-Arbeitszeitgesetz (Gesetzesnummer `10009051`), Stand 29. Dezember 2026, abgerufen am
-30. Dezember 2026. Dokumentnummern: § 4 (`NOR40234838`), § 5 (`NOR40101222`), § 5a (`NOR40034259`), § 5b (`NOR40034260`),
-§ 5c (`NOR40034261`), § 6 (`NOR12113185`), § 7 (`NOR40165329`), § 7a (`NOR40165330`), § 8 (`NOR40165331`), § 11b (`NOR40165334`),
+30. Dezember 2026. Dokumentnummern: § 1 (`NOR40242657`), § 4 (`NOR40234838`), § 5 (`NOR40101222`), § 5a (`NOR40034259`), § 5b (`NOR40034260`),
+§ 5c (`NOR40034261`), § 6 (`NOR12113185`), § 7 (`NOR40165329`), § 7a (`NOR40165330`), § 8 (`NOR40165331`), § 11 (`NOR40101223`), § 11b (`NOR40165334`),
 § 12 (`NOR40165332`). In Kraft: § 4 seit 1. 7. 2021, § 5 seit 1. 9. 2008, §§ 5a bis 5c seit 1. 8. 2002, § 6 seit 1. 1. 1997,
 §§ 7, 7a, 8, 11b und 12 seit 1. 1. 2015.
 
@@ -41,12 +41,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 @nicht-modelliert 10009051/p4/abs4b: im Modul `Arbeitszeit` (`ausnahmeStundenAm`).
 @nicht-modelliert 10009051/p4/abs6: abweichender Wochenzeitraum durch Betriebsvereinbarung.
 @nicht-modelliert 10009051/p5/abs4: Verweis auf §§ 19c, 19d, 19g AZG.
+@nicht-modelliert 10009051/p5/abs5/satz2: Vorbehalt für dienstrechtliche Regelungen, ohne eigene Rechtsfolge.
 @nicht-modelliert 10009051/p6/abs1: im Modul `Arbeitszeit` (`pauseNoetig`).
 @nicht-modelliert 10009051/p6/abs2: im Modul `Arbeitszeit` (`zweiPausenNoetig`).
 @nicht-modelliert 10009051/p7/abs1: im Modul `Arbeitszeit` (`ruhezeitEingehalten`).
 @nicht-modelliert 10009051/p7/abs3: im Modul `Arbeitszeit` (`ruheNachVerlaengertemDienst`).
 @nicht-modelliert 10009051/p7a/abs1: Befugnis des Kollektivvertrags zur Abweichung vom ARG.
 @nicht-modelliert 10009051/p7a/abs2: Befugnis der Betriebsvereinbarung zur Abweichung vom ARG.
+@nicht-modelliert 10009051/p7a/abs3/z2: Gestaltungsbefugnis (Lage der Ersatzruhe), ohne Rechenregel.
+@nicht-modelliert 10009051/p7a/abs3/z3: Gestaltungsbefugnis (Lage der Feiertagsruhe), ohne Rechenregel; Z 4 ist aufgehoben.
 @nicht-modelliert 10009051/p7a/abs4: abweichender Wochenzeitraum, folgt § 4 Abs 6.
 @nicht-modelliert 10009051/p8/abs2: Einsätze im Bereich der Landesverteidigung.
 @nicht-modelliert 10009051/p8/abs5: Verbot durch Bescheid des Arbeitsinspektorats.
@@ -232,13 +235,14 @@ example : untersuchungsAbstandJahre ⟨1996, 1, 10⟩ ⟨2001, 1, 1⟩ ⟨2002, 
 
 /-- § 5c: Anspruch auf Versetzung auf einen Tagesarbeitsplatz, wenn die Nachtarbeit die Gesundheit nachweislich gefährdet (Z 1) oder
     unbedingt notwendige Betreuungspflichten gegenüber Kindern bis zu zwölf Jahren es verlangen (Z 2), jeweils nur entsprechend den
-    betrieblichen Möglichkeiten. „Bis zu zwölf Jahren“ (Lesart): vor dem 12. Geburtstag ja, ab dem 13. nein, dazwischen `offen`.
+    betrieblichen Möglichkeiten. „Bis zu zwölf Jahren“ (Lesart): vor dem 12. Geburtstag ja, ab dem 13. nein, dazwischen `offen`. Beide
+    Angaben zugleich widersprechen sich: `offen`.
     @key 10009051/p5c -/
 def versetzung (nachtdienstnehmerin : Bool) (gesundheitGefaehrdet betreuungNotwendig moeglich : Wertung)
     (kindUnter12 kindAb13 : Bool) : Wertung :=
   if !nachtdienstnehmerin then .nein
   else
-    let kind : Wertung := if kindUnter12 then .ja else if kindAb13 then .nein else .offen
+    let kind : Wertung := if kindUnter12 && kindAb13 then .offen else if kindUnter12 then .ja else if kindAb13 then .nein else .offen
     Wertung.und (Wertung.oder gesundheitGefaehrdet (Wertung.und betreuungNotwendig kind)) moeglich
 
 example : versetzung true .ja .nein .ja false false = .ja := by decide
@@ -246,6 +250,7 @@ example : versetzung true .nein .ja .ja true false = .ja := by decide
 example : versetzung true .nein .ja .ja false false = .offen := by decide
 example : versetzung true .nein .ja .ja false true = .nein := by decide
 example : versetzung true .ja .ja .nein true false = .nein := by decide
+example : versetzung true .nein .ja .ja true true = .offen := by decide
 example : versetzung false .ja .ja .ja true false = .nein := by decide
 
 /-! ## Ausgleichsruhen (§ 6 Abs 3, § 7 Abs 2) und wöchentliche Ruhe (§ 7a) -/
@@ -300,6 +305,7 @@ example : pausenErsatzRechtzeitig ⟨2026, 11, 2⟩ ⟨2026, 11, 12⟩ 30 29 = .
 /-- § 7a Abs 3 Z 1: Eine wöchentliche Ruhe unter 36 Stunden ist im Rahmen einer Abweichung nach Abs 1 oder 2 zulässig, wenn im
     festgelegten Zeitraum von `wochen` Wochen im Durchschnitt 36 Stunden erreicht werden; nur Ruhezeiten von mindestens 24 Stunden
     (1440 Minuten) zählen.
+    @key 10009051/p7a/abs3/satz1
     @key 10009051/p7a/abs3/z1 -/
 def durchschnittsRuheEingehalten (ruhenMin : List Nat) (wochen : Nat) : Bool :=
   decide (2160 * wochen ≤ (ruhenMin.filter (fun r => decide (1440 ≤ r))).sum)
@@ -323,7 +329,10 @@ example : durchschnittsRuheEingehalten (1439 :: [1440, 2880]) 2 = durchschnittsR
     unterbrochen werden kann (Z 1) oder sofort nötig ist (Z 2) und andere Maßnahmen nicht abhelfen. Überschreitungen aus der regulären
     Dienstplanung sind kein solcher Fall (VwGH 2010/11/0079, ECLI:AT:VWGH:2013:2010110079.X10). Eine Zustimmung des Einzelnen ersetzt
     die Voraussetzungen nicht und ist deshalb keine Eingabe (VwGH 2007/11/0032, ECLI:AT:VWGH:2010:2007110032.X01).
-    @key 10009051/p8/abs1/satz1 -/
+    @key 10009051/p8/abs1/satz1
+    @key 10009051/p8/abs1/z1
+    @key 10009051/p8/abs1/z2
+    @key 10009051/p8/abs1/s1/satz1 -/
 def aussergewoehnlich (betreuungNichtUnterbrechbar sofortNoetig regulaerGeplant : Bool)
     (aussergewoehnlicherFall unvorhersehbar abhilfeMoeglich : Wertung) : Wertung :=
   if !(betreuungNichtUnterbrechbar || sofortNoetig) || regulaerGeplant then .nein
@@ -403,7 +412,10 @@ example : zustimmungWirksam false false = false := by decide
 /-- § 11b Abs 1: Widerruf mit acht Wochen Vorankündigung für den nächsten Zeitraum, der am `periodenbeginn` beginnt. Liegen mindestens
     57 Tage zwischen Widerruf und Beginn, `ja`; genau 56 `offen` (Zählung der acht Wochen nicht geregelt), weniger `nein` (dann wirkt er
     erst für einen späteren Zeitraum). Nur der schriftliche Widerruf wirkt. Für Widerrufe vor dem 1. 1. 2015 `offen` (andere Fassung).
-    @key 10009051/p11b/abs1/satz2 -/
+    @key 10009051/p11b/abs1/satz2
+    @key 10009051/p11b/abs1/z1
+    @key 10009051/p11b/abs1/z2
+    @key 10009051/p11b/abs1/s1 -/
 def widerrufWirksam (schriftlich : Bool) (widerruf periodenbeginn : Datum) : Wertung :=
   if !schriftlich then .nein
   else if !Datum.le ⟨2015, 1, 1⟩ widerruf then .offen

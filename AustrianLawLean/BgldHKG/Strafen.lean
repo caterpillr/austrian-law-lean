@@ -39,7 +39,27 @@ Am 30. Dezember 2026 abgefragt wie in den Modulen `Ueberpruefung` und `Maengel`:
 ## Nicht modelliert
 
 * Die übrigen Ziffern des § 51 Abs 1 (Inverkehrbringen, Prüfberechtigte, Überwachungsstelle, mittelgroße Anlagen nach Z 36, Daten) und Abs 3 (Verwendung der Strafgelder).
+* § 35 Abs 2 bis 8 (Umfang der Klimaüberprüfung, Berichte, Datenbank, abgelaufene Übergangsfrist); § 23 Abs 1, 2a und 3.
 * Verjährung, Vorsatz, Fahrlässigkeit, Strafbemessung und das Verwaltungsstrafverfahren (VStG); ob eine Pflicht für die Anlage besteht (Ausnahmen nach § 25 Abs 2 sind im Modul `Ueberpruefung`).
+
+@nicht-modelliert 20001217/p23@LBG40023949/abs1: Voraussetzungen der Errichtung mit Verweis auf Verordnung und 2. Abschnitt.
+@nicht-modelliert 20001217/p23@LBG40023949/abs2/satz2: Erfassung durch die Überwachungsstelle.
+@nicht-modelliert 20001217/p23@LBG40023949/abs2a: Pflichten der Errichterin oder des Errichters.
+@nicht-modelliert 20001217/p23@LBG40023949/abs3: Sinngemäße Geltung für nicht fanggebundene Anlagen.
+@nicht-modelliert 20001217/p35@LBG40023960/abs2: Umfang der Überprüfung (Katalog).
+@nicht-modelliert 20001217/p35@LBG40023960/abs3: Empfehlung und Vermerk.
+@nicht-modelliert 20001217/p35@LBG40023960/abs4: Verweis auf technische Normen.
+@nicht-modelliert 20001217/p35@LBG40023960/abs5: Prüfbericht; die Aufbewahrung rechnet das Modul `Ueberpruefung` für Feuerungsanlagen, hier ohne eigene Zeile.
+@nicht-modelliert 20001217/p35@LBG40023960/abs6: Erfassung in der Datenbank.
+@nicht-modelliert 20001217/p35@LBG40023960/abs7: Angaben bei der erstmaligen Überprüfung.
+@nicht-modelliert 20001217/p35@LBG40023960/abs8: Übergangsfrist für bestehende Anlagen; die drei Jahre ab Inkrafttreten sind abgelaufen.
+@nicht-modelliert 20001217/p51@LBG40023971/abs1/z1-18: Übertretungen beim Inverkehrbringen, bei Brennstoffen und beim Errichten.
+@nicht-modelliert 20001217/p51@LBG40023971/abs1/z19a: Verwaltungsübertretung der Errichterin oder des Errichters.
+@nicht-modelliert 20001217/p51@LBG40023971/abs1/z21-26: Übertretungen anderer Verpflichteter oder anderer Pflichten.
+@nicht-modelliert 20001217/p51@LBG40023971/abs1/z28-29: Lagern unzulässiger Brennstoffe; Pflichten der Überwachungsstelle.
+@nicht-modelliert 20001217/p51@LBG40023971/abs1/z33a: Prüfberechtigte.
+@nicht-modelliert 20001217/p51@LBG40023971/abs1/z31-37: Prüfberechtigte, mittelgroße Anlagen und Daten.
+@nicht-modelliert 20001217/p51@LBG40023971/abs3: Verwendung der Strafgelder.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -52,12 +72,15 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 open AustrianLawLean.BgldHKG.Ueberpruefung (stichtag2021)
 
-/-- § 51 Abs 1: Höchstbetrag der Geldstrafe in Cent (7 200 Euro). -/
+/-- § 51 Abs 1: Höchstbetrag der Geldstrafe in Cent (7 200 Euro).
+@key 20001217/p51@LBG40023971/abs1/satz1 -/
 def hoechststrafeCent : Nat := 720000
 
 /-- § 51 Abs 1 Z 19 mit § 23 Abs 2: Wurde die Errichtung oder der Austausch nicht oder nicht fristgerecht gemeldet? `meldung = none`:
 gar nicht gemeldet. Die Frist ist vier Wochen (28 Tage) nach Inbetriebnahme; `heute` ist der Tag der Beurteilung. `ja` heißt: die
-Übertretung ist nach dem Text der Z 19 verwirklicht. -/
+Übertretung ist nach dem Text der Z 19 verwirklicht.
+@key 20001217/p51@LBG40023971/abs1/z19
+@key 20001217/p23@LBG40023949/abs2/satz1 -/
 def meldungUebertretung (inbetriebnahme : Datum) (meldung : Option Datum) (heute : Datum) : Wertung :=
   if Datum.lt inbetriebnahme stichtag2021 then .offen
   else match rechtzeitigMitOderOhneVerschiebung (inbetriebnahme.plusTage 28) (meldung.getD heute), meldung with
@@ -79,7 +102,9 @@ inductive Pflichtgrundlage where
 
 /-- § 51 Abs 1 Z 20: Trifft die Ziffer das Nichtveranlassen dieser Überprüfung? Bei nicht standardisierten Brennstoffen bis 400 kW
 `offen`, weil Z 20 § 28 Abs 1 nicht nennt. `veranlasst`: die Überprüfung wurde überhaupt veranlasst; `verspaetet`: erst nach Ablauf der
-Frist. Verspätet veranlasst ist `offen`: Z 20 sagt nur ‚nicht veranlasst‘, Z 30 dagegen ‚nicht oder nicht rechtzeitig‘. -/
+Frist. Verspätet veranlasst ist `offen`: Z 20 sagt nur ‚nicht veranlasst‘, Z 30 dagegen ‚nicht oder nicht rechtzeitig‘.
+@key 20001217/p51@LBG40023971/abs1/z20
+@key 20001217/p28@LBG40023954/abs5 -/
 def pruefungUebertretung (p : Pflichtgrundlage) (veranlasst verspaetet : Bool) (versaeumtAm : Datum) : Wertung :=
   if veranlasst && !verspaetet then .nein
   else if veranlasst then .offen
@@ -90,7 +115,8 @@ def pruefungUebertretung (p : Pflichtgrundlage) (veranlasst verspaetet : Bool) (
 
 /-- § 51 Abs 1 Z 27: ein nach § 32 Abs 1 oder 2 aufgezeigter Mangel (nicht Mängel nach § 47 an mittelgroßen Anlagen, die Z 36 nennt). `frist = none`: es wurde keine Frist gesetzt; `saniertAm = none`:
 nicht saniert. `frist` ist die erste Frist (§ 32 Abs 1 oder 2), `spaetereFrist` eine Nachfrist (Abs 4 Z 2) oder
-Bescheidfrist (Abs 5a); wer nach der ersten, aber innerhalb der späteren saniert, bekommt `offen`. Ohne gesetzte erste Frist `offen`: Der Wortlaut ‚nicht oder nicht innerhalb der festgesetzten Frist saniert‘ sagt nicht, wann dann nicht saniert ist. -/
+Bescheidfrist (Abs 5a); wer nach der ersten, aber innerhalb der späteren saniert, bekommt `offen`. Ohne gesetzte erste Frist `offen`: Der Wortlaut ‚nicht oder nicht innerhalb der festgesetzten Frist saniert‘ sagt nicht, wann dann nicht saniert ist.
+@key 20001217/p51@LBG40023971/abs1/z27 -/
 def mangelUebertretung (frist spaetereFrist : Option Datum) (saniertAm : Option Datum) (heute : Datum) : Wertung :=
   match frist with
   | none => .offen
@@ -103,14 +129,21 @@ def mangelUebertretung (frist spaetereFrist : Option Datum) (saniertAm : Option 
         | none => .ja
         | some g => if rechtzeitigMitOderOhneVerschiebung g (saniertAm.getD heute) = .nein then .ja else .offen
 
-/-- § 51 Abs 1 Z 30: Klimaanlage oder Wärmepumpe über 12 kW (`leistungW` in Watt); `rechtzeitigVeranlasst` nach § 35 Abs 1. -/
+/-- § 51 Abs 1 Z 30: Klimaanlage oder Wärmepumpe über 12 kW (`leistungW` in Watt); `rechtzeitigVeranlasst` nach § 35 Abs 1.
+@key 20001217/p51@LBG40023971/abs1/z30 -/
 def klimaUebertretung (leistungW : Nat) (rechtzeitigVeranlasst : Bool) (versaeumtAm : Datum) : Wertung :=
   if Datum.lt versaeumtAm stichtag2021 then .offen
   else if 12000 < leistungW && !rechtzeitigVeranlasst then .ja
   else .nein
 
-/-- § 35 Abs 1: Die Überprüfungspflicht beginnt bei 12 000 W (eingeschlossen). -/
+/-- § 35 Abs 1: Die Überprüfungspflicht beginnt bei 12 000 W (eingeschlossen).
+@key 20001217/p35@LBG40023960/abs1/satz1 -/
 def klimaPflichtig (leistungW : Nat) : Bool := decide (12000 ≤ leistungW)
+
+/-- § 35 Abs 1 Satz 2: die wiederkehrende Überprüfung einer Klimaanlage oder Wärmepumpe von drei Monaten vor bis einem Monat
+nach dem Zeitpunkt. Dasselbe Fenster wie bei der Feuerung.
+@key 20001217/p35@LBG40023960/abs1/satz2 -/
+def klimaImFenster (zeitpunkt tag : Datum) : Wertung := AustrianLawLean.BgldHKG.Ueberpruefung.einfachImFenster zeitpunkt tag
 
 /-- Ergebnis zum Strafrahmen. -/
 inductive Strafrahmen where
@@ -121,7 +154,8 @@ inductive Strafrahmen where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 51 Abs 2: Der Versuch ist strafbar; die Höchststrafe ist auch für ihn 7 200 Euro. `versuchLiegtVor`: die Tat ist nicht vollendet, aber versucht. -/
+/-- § 51 Abs 2: Der Versuch ist strafbar; die Höchststrafe ist auch für ihn 7 200 Euro. `versuchLiegtVor`: die Tat ist nicht vollendet, aber versucht.
+@key 20001217/p51@LBG40023971/abs2 -/
 def strafrahmenCent (uebertretung : Wertung) (versuchLiegtVor : Bool) : Strafrahmen :=
   match uebertretung with
   | .ja => .bis hoechststrafeCent
@@ -167,6 +201,11 @@ theorem zwoelf_kw_ohne_strafe :
     klimaPflichtig 12000 = true ∧ klimaUebertretung 12000 false ⟨2027, 1, 1⟩ = .nein ∧
     klimaUebertretung 12001 false ⟨2027, 1, 1⟩ = .ja ∧ klimaPflichtig 11999 = false := by
   decide
+
+/-- Zeitpunkt 15. Juni 2027: drei Monate davor und ein Monat danach gehören dazu. -/
+theorem klima_fenster :
+    klimaImFenster ⟨2027, 6, 15⟩ ⟨2027, 3, 15⟩ = .ja ∧ klimaImFenster ⟨2027, 6, 15⟩ ⟨2027, 7, 16⟩ = .nein := by
+  decide +kernel
 
 example : klimaUebertretung 20000 true ⟨2027, 1, 1⟩ = .nein ∧ klimaUebertretung 20000 false ⟨2021, 9, 28⟩ = .offen := by decide
 

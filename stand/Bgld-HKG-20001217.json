@@ -148,6 +148,20 @@
       "historisch": [
         "LBG40020940"
       ]
+    },
+    {
+      "kurz": "Bgld. HKG",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001217",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LBG40023952",
+      "hash": "sha256:016e2eed3b613ede17bcf07189802c49d3d7fdd277b2a600a1fe93ec5142a123",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldHKG/Ueberpruefung.lean"
+      ]
     }
   ]
 }

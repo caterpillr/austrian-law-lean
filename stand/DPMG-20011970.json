@@ -163,6 +163,32 @@
       "dateien": [
         "AustrianLawLean/DPMG/Strafen.lean"
       ]
+    },
+    {
+      "kurz": "DPMG",
+      "gesetzesnummer": "20011970",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40246129",
+      "hash": "sha256:c6b5fbfb8e9a054db1f181b6510ea34255a26d1d431e7195552ce8d88ddeb061",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/DPMG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "DPMG",
+      "gesetzesnummer": "20011970",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40246139",
+      "hash": "sha256:903101f11ef13e54cf93a5a19519646a949581fd41d4fb9ba75d4129e38319b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/DPMG/Fristen.lean"
+      ]
     }
   ]
 }

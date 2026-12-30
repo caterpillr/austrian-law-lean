@@ -46,12 +46,13 @@ example : BaeckAG.ueberstundenZuschlagGenuegt false 1500 60 700 = some false := 
     **Antwort:** Nein. Regelmäßige Beschäftigung vor 6 Uhr verlangt eine Jugendlichenuntersuchung vor dem Beginn und dann jedes Jahr (§ 8 des Bäckereiarbeiter/innengesetzes). -/
 example : BaeckAG.lehrlingFruehbeginn ⟨2011, 1, 1⟩ ⟨2026, 12, 29⟩ true true true false 300 = some .unzulaessig := by decide
 
-/-- **Frage:** Sie arbeiten in einer österreichischen Bäckerei und wollen am 10. März 2027 Ihren selbst gewählten Urlaubstag nehmen. Genügt es, ihn am 9. Dezember 2026 schriftlich anzukündigen?
-    **Antwort:** Ja, das sind mehr als drei Monate im Voraus (§ 14a Abs 1 des Bäckereiarbeiter/innengesetzes). -/
-example : BaeckAG.urlaubstagAngekuendigt true ⟨2026, 12, 9⟩ ⟨2027, 3, 10⟩ = some .ja := by decide +kernel
+/-- **Frage:** Sie arbeiten in einer österreichischen Bäckerei und wollen am 10. März 2027 Ihren selbst gewählten Urlaubstag nehmen. Genügt es, ihn am 10. Dezember 2026 schriftlich anzukündigen?
+    **Antwort:** Ja, das ist genau drei Monate vorher und damit der letzte zulässige Tag. Einen Tag später ist es zu spät. Sagen Sie es also spätestens am 10. Dezember schriftlich (§ 14a Abs 1 des Bäckereiarbeiter/innengesetzes). -/
+example : BaeckAG.urlaubstagAngekuendigt true ⟨2026, 12, 10⟩ ⟨2027, 3, 10⟩ = some .ja ∧
+    BaeckAG.urlaubstagAngekuendigt true ⟨2026, 12, 11⟩ ⟨2027, 3, 10⟩ = some .nein := by decide +kernel
 
 /-- **Frage:** Sie arbeiten in einer österreichischen Bäckerei. Kann der Arbeitgeber bestraft werden, wenn er den Sonntagszuschlag nicht zahlt?
-    **Antwort:** Ja, das ist möglich, aber nicht nach dem Bäckereiarbeiter/innengesetz, dessen Strafbestimmung den Zuschlag nicht nennt. Wer das gesetzlich gebührende Entgelt nicht zahlt, kann wegen Unterentlohnung bestraft werden (§ 20 des Bäckereiarbeiter/innengesetzes, § 29 Abs 1 LSD-BG). -/
+    **Antwort:** Das ist offen. Nach dem Bäckereiarbeiter/innengesetz nicht: Seine Strafbestimmung nennt den Zuschlag nicht (§ 20). Ob eine Strafe nach dem Lohn- und Sozialdumping-Bekämpfungsgesetz in Frage kommt, ist hier nicht geprüft. Fordern Sie den Zuschlag schriftlich nach. -/
 example : BaeckAG.strafeP20 ⟨2026, 12, 29⟩ .p13 false false false = .nichtInP20 := by decide
 
 /-- **Frage:** Sie arbeiten in einer österreichischen Bäckerei 20 Minuten lang am Stück Pause und später noch einmal 15 Minuten. Haben Sie damit Ihre gesetzliche Ruhepause bekommen?

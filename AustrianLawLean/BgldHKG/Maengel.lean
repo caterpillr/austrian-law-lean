@@ -52,6 +52,18 @@ Das Gesetz erfasst Heizungsanlagen und Blockheizkraftwerke, die Räume (oder Rä
 * § 47 Abs 4 (Aussetzen des Betriebs bei Verstoß gegen § 46 Abs 7), § 44 (Zusammenrechnung mehrerer mittelgroßer Anlagen).
 * Die Bescheide selbst, Zustellung (HKVO § 34 Abs 3) und das Verfahren nach dem AVG; § 36 (Mängel an Klimaanlagen und Wärmepumpen).
 
+@nicht-modelliert 20001217/p32@LBG40023957/abs1/satz3: Vermerk der Frist im Prüfbericht und in der Datenbank.
+@nicht-modelliert 20001217/p32@LBG40023957/abs1/satz4: Von der Fristsetzung kann abgesehen werden; ob eine Frist gesetzt wurde, ist Eingabe.
+@nicht-modelliert 20001217/p32@LBG40023957/abs3: Nachweis, Vermerk, Aufbewahrung und Auskunft; die Aufbewahrungspflicht rechnet das Modul `Ueberpruefung`.
+@nicht-modelliert 20001217/p32@LBG40023957/abs4/satz1-3: Vermerk, Verständigung und Hinweis ohne eigene Rechenregel.
+@nicht-modelliert 20001217/p32@LBG40023957/abs4/z1: Aufforderung bei Verweigerung ohne Frist; daneben passt Z 3, deshalb `offen` in `ueberwachungsstelle`.
+@nicht-modelliert 20001217/p32@LBG40023957/abs4/s1: Eintragungen.
+@nicht-modelliert 20001217/p32@LBG40023957/abs5: Bemühungen der Behörde und deren Dokumentation.
+@nicht-modelliert 20001217/p32@LBG40023957/abs5a/s1: Sinngemäße Geltung des Abs 3 und Zustellung des Bescheids.
+@nicht-modelliert 20001217/p32@LBG40023957/abs7: Entfernung unzulässiger Brennstoffe durch Bescheid.
+@nicht-modelliert 20001217/p32@LBG40023957/abs8: Maßnahmen bei Gefahr im Verzug nach Ermessen; das Benützungsverbot rechnet `benuetzungsverbot` mit.
+@nicht-modelliert 20001217/p32@LBG40023957/abs9/satz2: Eintragung des Prüfergebnisses.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: § 32 Bgld. HKG | `ab_100kw_keine_frist`, `nachfrist_verkuerzt`, `kein_verbot_in_der_heizsaison`
@@ -88,7 +100,11 @@ inductive Sanierung where
 
 /-- § 32 Abs 1, 2 und 5b: Welche Frist hat die Betreiberin oder der Betreiber? `brennW` ist die Brennstoffwärmeleistung in Watt,
 `bhkw` sagt, ob es ein Blockheizkraftwerk ist. Acht Wochen sind 56 Tage. Dass auch die Frist für andere Mängel (Abs 2) ab der Feststellung
-läuft, ist eine **Lesart** (siehe Wortlautfragen). -/
+läuft, ist eine **Lesart** (siehe Wortlautfragen).
+@key 20001217/p32@LBG40023957/abs1/satz1
+@key 20001217/p32@LBG40023957/abs1/satz2
+@key 20001217/p32@LBG40023957/abs2
+@key 20001217/p32@LBG40023957/abs5b -/
 def sanierungsfrist (m : Mangel) (brennW : Nat) (bhkw : Bool) (festgestellt : Datum) : Sanierung :=
   if Datum.lt festgestellt stichtag2021 then .offen
   else match m with
@@ -101,7 +117,10 @@ def sanierungsfrist (m : Mangel) (brennW : Nat) (bhkw : Bool) (festgestellt : Da
 example : sanierungsfrist .sonstiger 20000 false ⟨2027, 1, 4⟩ = .hoechstensBis ⟨2027, 3, 1⟩ := by decide +kernel
 
 /-- Ist die Frist, die die oder der Prüfberechtigte setzt, zulässig? Höchstens 56 Tage ab Feststellung, bei den in Abs 1 und 2
-erfassten Fällen (Abs 1 Satz 1, Abs 2). `none`, wo keine feste Höchstfrist gilt. -/
+erfassten Fällen (Abs 1 Satz 1, Abs 2). `none`, wo keine feste Höchstfrist gilt.
+@key 20001217/p32@LBG40023957/abs1/satz1
+@key 20001217/p32@LBG40023957/abs1/satz2
+@key 20001217/p32@LBG40023957/abs2 -/
 def gesetzteFristZulaessig (f : Sanierung) (ende : Datum) : Option Wertung :=
   match f with
   | .hoechstensBis bis => some (rechtzeitigMitOderOhneVerschiebung bis ende)
@@ -109,8 +128,6 @@ def gesetzteFristZulaessig (f : Sanierung) (ende : Datum) : Option Wertung :=
 
 /-- § 32 Abs 4: Was tut die Überwachungsstelle, nachdem sie vom nicht behobenen Mangel verständigt wurde? -/
 inductive Schritt where
-  /-- Z 1: Aufforderung zur Behebung binnen bis zu acht Wochen (keine Frist war gesetzt). -/
-  | aufforderungBisAchtWochen
   /-- Z 2: Nachfrist bis zu vier Wochen. -/
   | nachfristBisVierWochen
   /-- Z 3: Verständigung der Behörde ohne Frist. -/
@@ -120,7 +137,11 @@ inductive Schritt where
 
 /-- § 32 Abs 4 Z 1 bis 3. `fristGesetzt`: eine Frist nach Abs 1 wurde gesetzt (sonst im Fall der Verweigerung, Abs 1 Satz 3);
 `verweigert`: die Behebung wird ausdrücklich verweigert; `am`: Tag der Verständigung. Ohne gesetzte Frist und ohne Verweigerung liegt kein Fall des Abs 1 Satz 3
-vor und das Modell sagt `offen`. -/
+vor und das Modell sagt `offen`. Die Aufforderung nach Z 1 (bis acht Wochen, Fall der Verweigerung ohne Frist) steht neben Z 3, die
+dort ebenfalls passt; welcher Schritt gilt, ist offen, deshalb hat das Ergebnis keinen eigenen Wert für Z 1.
+@key 20001217/p32@LBG40023957/abs4/z2
+@key 20001217/p32@LBG40023957/abs4/z3
+@key 20001217/p32@LBG40023957/abs1/satz5 -/
 def ueberwachungsstelle (fristGesetzt verweigert : Bool) (am : Datum) : Schritt :=
   if Datum.lt am stichtag2021 then .offen else
   match fristGesetzt, verweigert with
@@ -129,18 +150,21 @@ def ueberwachungsstelle (fristGesetzt verweigert : Bool) (am : Datum) : Schritt 
   | false, true => .offen
   | false, false => .offen
 
-/-- § 32 Abs 4 Z 2: Die Nachfrist dauert höchstens 28 Tage. -/
+/-- § 32 Abs 4 Z 2: Die Nachfrist dauert höchstens 28 Tage.
+@key 20001217/p32@LBG40023957/abs4/z2 -/
 def nachfristZulaessig (tage : Nat) : Bool := decide (tage ≤ 28)
 
 /-- § 32 Abs 5a: der letzte Tag der Zwölfwochenfrist der Behörde: 84 Tage ab Einlangen der Verständigung, gekürzt um die
-Nachfrist nach Abs 4 Z 2. `none`, wenn die Nachfrist über vier Wochen liegt (kein Fall des Abs 4 Z 2) oder vor dem 29. September 2021. -/
+Nachfrist nach Abs 4 Z 2. `none`, wenn die Nachfrist über vier Wochen liegt (kein Fall des Abs 4 Z 2) oder vor dem 29. September 2021.
+@key 20001217/p32@LBG40023957/abs5a/satz1 -/
 def behoerdenfristEnde (einlangen : Datum) (nachfristTage : Nat) : Option Datum :=
   if Datum.lt einlangen stichtag2021 || !nachfristZulaessig nachfristTage then none
   else some (einlangen.plusTage (84 - nachfristTage))
 
 /-- § 32 Abs 5a Satz 1: Muss die Behörde am `tag` die Behebung mit Bescheid auftragen?
 Für andere Mängel an Feuerungsanlagen ab 1 MW gilt diese Regel nicht (bis unter 50 MW: § 47 Abs 3), dort `none`. Ob die Zwölfwochenfrist
-bei Grenzwertüberschreitungen ab 100 kW neben Abs 5b gilt, ist `offen`. `rechtzeitigBehoben`: innerhalb der Frist ordnungsgemäß behoben. -/
+bei Grenzwertüberschreitungen ab 100 kW neben Abs 5b gilt, ist `offen`. `rechtzeitigBehoben`: innerhalb der Frist ordnungsgemäß behoben.
+@key 20001217/p32@LBG40023957/abs5a/satz1 -/
 def bescheidFaellig (mangel : Mangel) (brennW : Nat) (bhkw : Bool) (einlangen : Datum) (nachfristTage : Nat)
     (rechtzeitigBehoben verweigert : Bool) (tag : Datum) : Option Wertung :=
   if mangel = .sonstiger && !bhkw && 1000000 ≤ brennW then none else
@@ -188,7 +212,11 @@ structure Umstaende where
 /-- § 32 Abs 5a Z 1 und 2 mit Abs 5b: Wie lang darf die Frist höchstens sein? Ab 100 kW Brennstoffwärmeleistung gilt bei
 Überschreitung der Emissionsgrenzwerte Abs 5b; sind nur die Abgasverluste betroffen, `offen`. Unter 100 kW verlängert sich die
 Achtwochenfrist nur, wenn Wartung oder Reparatur nicht genügen und erneuert werden muss: auf höchstens drei Jahre, wenn die
-Überschreitungen in den Grenzen der lit a liegen **beide** oder lit b zutrifft, sonst auf höchstens ein Jahr. -/
+Überschreitungen in den Grenzen der lit a liegen **beide** oder lit b zutrifft, sonst auf höchstens ein Jahr.
+@key 20001217/p32@LBG40023957/abs5a/satz2
+@key 20001217/p32@LBG40023957/abs5a/z1
+@key 20001217/p32@LBG40023957/abs5a/z2
+@key 20001217/p32@LBG40023957/abs5b -/
 def hoechstfrist (u : Umstaende) : Hoechstfrist :=
   if Datum.lt u.am stichtag2021 then .offen
   else if 100000 ≤ u.brennW && u.mangel = .emissionen then .soRasch
@@ -221,7 +249,9 @@ inductive Verbot where
 
 /-- § 32 Abs 6: Benützungsverbot, wenn der Mangel nach Abs 5a nicht oder nicht ordnungsgemäß innerhalb der Frist beseitigt wurde;
 in der Heizsaison nur bei Gefahr in Verzug. `rechtzeitigBehoben`: innerhalb der Frist ordnungsgemäß behoben. Läuft die Frist noch
-und besteht Gefahr in Verzug, kann die Behörde nach Abs 8 Z 2 verbieten (Ermessen): `offen`. -/
+und besteht Gefahr in Verzug, kann die Behörde nach Abs 8 Z 2 verbieten (Ermessen): `offen`.
+@key 20001217/p32@LBG40023957/abs6/satz1
+@key 20001217/p32@LBG40023957/abs6/satz2 -/
 def benuetzungsverbot (rechtzeitigBehoben fristAbgelaufen gefahrInVerzug : Bool) (heizsaison : Wertung) (am : Datum) : Verbot :=
   if Datum.lt am stichtag2021 then .offen
   else if rechtzeitigBehoben then .keines
@@ -233,7 +263,8 @@ def benuetzungsverbot (rechtzeitigBehoben fristAbgelaufen gefahrInVerzug : Bool)
     | .offen => .offen
 
 /-- § 32 Abs 9: Steht der Wiederinbetriebnahme nichts aus diesem Absatz entgegen? `false`, solange nach einem Verbot die Behebung
-nicht von einer oder einem Prüfberechtigten überprüft und bestätigt ist. `true` heißt nicht, dass die Anlage in Betrieb gehen darf. -/
+nicht von einer oder einem Prüfberechtigten überprüft und bestätigt ist. `true` heißt nicht, dass die Anlage in Betrieb gehen darf.
+@key 20001217/p32@LBG40023957/abs9/satz1 -/
 def wiederinbetriebnahmeStehtNichtImWeg (verbotAusgesprochen geprueftUndBestaetigt : Bool) : Bool :=
   !verbotAusgesprochen || geprueftUndBestaetigt
 

@@ -190,7 +190,7 @@ example : meldungNach14NichtAusgeschlossen ⟨true, true, true⟩ = true := by d
 
 /-! ## Rechtsprechung
 
-Abfrage am 30. 12. 2026 nach dem Titel („Digitale Plattformen-Meldepflichtgesetz“): keine Treffer (Vwgh, Vfgh, Lvwg, Justiz).
+Abfrage am 30. 12. 2026 nach dem Titel (‚Digitale Plattformen-Meldepflichtgesetz‘): keine Treffer (Vwgh, Vfgh, Lvwg, Justiz).
 Zu § 5 und § 14 gibt es keinen Rechtssatz. -/
 
 end AustrianLawLean.DPMG

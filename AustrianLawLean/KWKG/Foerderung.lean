@@ -40,8 +40,8 @@ ohne Treffer; Entscheidungstexte für Vwgh ohne Treffer (Stand 30. 12. 2026).
 ## Befunde
 
 * **Nach 2020 gibt es keinen Zuschuss nach diesem Gesetz mehr (`rahmenFuerGewaehrung`):** § 7 ist mit 31. 12. 2020 außer
-  Kraft (§ 13 Abs 4). `rahmen` allein prüft nur Anlage, Effizienz und Nichtförderung; ob § 7 für die Bewilligung noch
-  greift, entscheidet das Datum der Gewährung.
+  Kraft (§ 13 Abs 4). `rahmen` allein prüft nur Anlage, Effizienz und Nichtförderung und sagt nie `ja`; ob § 7 für die
+  Bewilligung noch greift, entscheidet das Datum der Gewährung.
 * **Zusicherungen anderer Fassungen fallen nicht unter § 11 Abs 4 (`verfallen`):** Die Regel gilt nur für Zusicherungen
   nach § 7 in der Fassung von 2009. Für alle anderen sagt § 11 Abs 4 nichts: `none` (nicht geregelt), nicht `nein`.
 * **Vier Jahre eingehalten ist sicher nicht verfallen (`verfallen_nicht_bis_vier_jahre`):** Bis zum Jahrestag `nein`.
@@ -99,7 +99,7 @@ ohne Erneuerung sind nicht gefördert (`neu = nein`). Das folgt nicht aus dem Wo
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 5 Abs 1 Z 8, 11 Abs 4, 13 Abs 4 KWK-Gesetz | `rahmen`, `verfallen_nicht_bis_vier_jahre`, `erneuert50_grenze`
+-- Modultabelle: §§ 2, 5 Abs 1 Z 8, 11 Abs 4, 13 Abs 4 KWK-Gesetz | `rahmen_nie_ja`, `verfallen_nicht_bis_vier_jahre`, `erneuert50_grenze`
 
 namespace AustrianLawLean.KWKG.Foerderung
 
@@ -167,14 +167,15 @@ def paragraph7Am (s : Datum) (gewaehrt : Datum) : Option Wertung :=
 
 /-- § 2 mit § 5 Abs 1 Z 8 (`neu`: neue oder erneuerte Anlage), § 8 (`effizienz`) und der Nichtförderung
     (`anderweitig` ja: ganz anderweitig gefördert). Alle drei müssen gelten. Sagt nichts zu § 7 (siehe
-    `rahmenFuerGewaehrung`). `ja` heißt nur: Diese notwendigen Voraussetzungen (§ 8 Abs 1: „nur zulässig, wenn“) stehen
-    nicht entgegen; die weiteren Voraussetzungen des außer Kraft getretenen § 7 sind nicht modelliert.
+    `rahmenFuerGewaehrung`). Die Antwort ist nie `ja`: Die drei sind nur notwendige Voraussetzungen (§ 8 Abs 1: „nur zulässig,
+    wenn“), die weiteren Voraussetzungen des außer Kraft getretenen § 7 sind nicht modelliert. `nein` schließt den Zuschuss aus,
+    `offen` heißt: aus diesen drei Gründen nicht ausgeschlossen.
     @key 20005916/p2 -/
 def rahmen (neu effizienz anderweitig : Wertung) : Wertung :=
-  Wertung.und (Wertung.und neu effizienz) (Wertung.nicht anderweitig)
+  Wertung.und (Wertung.und (Wertung.und neu effizienz) (Wertung.nicht anderweitig)) .offen
 
 /-- Der Rahmen für eine am Tag `gewaehrt` bewilligte Förderung: nach dem 31. 12. 2020 `nein` (§ 7 außer Kraft),
-    sonst `rahmen`. Vor dem 1. 2. 2015 ist die Fassung nicht gelesen: `offen`. -/
+    sonst `rahmen` (nie `ja`). Vor dem 1. 2. 2015 ist die Fassung nicht gelesen: `offen`. -/
 def rahmenFuerGewaehrung (gewaehrt : Datum) (neu effizienz anderweitig : Wertung) : Wertung :=
   if gewaehrt.lt geltungsbeginn then .offen
   else Wertung.und (paragraph7 gewaehrt) (rahmen neu effizienz anderweitig)
@@ -228,16 +229,22 @@ theorem kwk_beispiel_paragraph7 :
   decide
 
 /-- Ein feststehendes `nein` schlägt ein offenes: Effizienz nein, neu offen, nicht anderweitig gefördert: `nein`.
-    Eine ganz anderweitig geförderte Anlage (anderweitig `ja`) bekommt keinen Zuschuss nach § 2: `nein`. -/
+    Eine ganz anderweitig geförderte Anlage (anderweitig `ja`) bekommt keinen Zuschuss nach § 2: `nein`. Sind alle drei
+    Voraussetzungen erfüllt, bleibt es `offen`. -/
 theorem rahmen_nein_schlaegt_offen :
-    rahmen .offen .nein .nein = .nein ∧ rahmen .ja .ja .ja = .nein ∧ rahmen .ja .ja .nein = .ja := by
+    rahmen .offen .nein .nein = .nein ∧ rahmen .ja .ja .ja = .nein ∧ rahmen .ja .ja .nein = .offen := by
   decide
 
-/-- Nach dem 31. 12. 2020 gibt es keinen Zuschuss mehr, auch bei sonst erfüllten Voraussetzungen. -/
+/-- Aus den drei notwendigen Voraussetzungen folgt nie eine Zusage. -/
+theorem rahmen_nie_ja (n e a : Wertung) : rahmen n e a ≠ .ja := by
+  cases n <;> cases e <;> cases a <;> decide
+
+/-- Nach dem 31. 12. 2020 gibt es keinen Zuschuss mehr, auch bei sonst erfüllten Voraussetzungen; davor bleibt es offen. -/
 theorem kwk_beispiel_nach_2020 :
     rahmenFuerGewaehrung ⟨2000, 1, 1⟩ .ja .ja .nein = .offen ∧
     rahmenFuerGewaehrung ⟨2026, 12, 30⟩ .ja .ja .nein = .nein ∧
-    rahmenFuerGewaehrung ⟨2020, 6, 1⟩ .ja .ja .nein = .ja := by
+    rahmenFuerGewaehrung ⟨2020, 6, 1⟩ .ja .ja .nein = .offen ∧
+    rahmenFuerGewaehrung ⟨2020, 6, 1⟩ .ja .nein .nein = .nein := by
   decide
 
 end AustrianLawLean.KWKG.Foerderung

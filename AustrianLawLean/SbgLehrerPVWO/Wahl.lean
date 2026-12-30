@@ -7,20 +7,16 @@ import AustrianLawLean.Grundlagen.Wertung
 
 @nicht-modelliert 10000153/p8/abs2: Wählerverzeichnis: Verfahren.
 @nicht-modelliert 10000153/p8/abs3: Wählerlisten bei Sprengelwahlkommissionen.
-@nicht-modelliert 10000153/p11/abs1: Prüfung der Wahlvorschläge; Verfahren.
-@nicht-modelliert 10000153/p11/abs2: Frist des Wahlausschusses zur Entscheidung; nicht gerechnet.
+@nicht-modelliert 10000153/p11/abs1/satz2: Streichen von Wahlwerbern; Verfahren.
 @nicht-modelliert 10000153/p11/abs4: Änderungsrecht der Wählergruppe; Frist nicht gerechnet.
-@nicht-modelliert 10000153/p11/abs5: Zurückziehung; rückwärts gerechnete Frist, nicht gerechnet.
 @nicht-modelliert 10000153/p11/abs6: Rechtsmittel.
 @nicht-modelliert 10000153/p25/abs1/satz1: Einleitung der Mandatsberechnung.
 @nicht-modelliert 10000153/p25/abs1/satz2: Einleitung.
 @nicht-modelliert 10000153/p25/abs1/litc: Losentscheid bei Gleichstand; nicht gerechnet.
 @nicht-modelliert 10000153/p25/abs2: Niederschrift.
 @nicht-modelliert 10000153/p45/abs1: Zählung der Tagesfristen; das rechnerische Ende ist Eingabe.
-@nicht-modelliert 10000153/p45/abs2: Wochenfristen; nicht gerechnet.
 @nicht-modelliert 10000153/p45/abs3: Lauf der Frist über freie Tage.
 @nicht-modelliert 10000153/p45/abs5: Postlauf.
-@nicht-modelliert 10000153/p45/abs6: Begriff der Arbeitstage.
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -51,6 +47,9 @@ Abgerufen über den Zwischenspeicher des Projekts (Sammelabruf der Gruppe, 29. D
   Dienststellenausschusses die viertgrößte usw. der angeschriebenen Zahlen.“
 * **§ 25 Abs 1 lit b:** „Jeder Wählergruppe werden so viele Mandate zugezählt, als die Wahlzahl in der Zahl der für sie gültig abgegebenen Stimmen enthalten ist.“
 * **§ 25 Abs 1 lit c:** „Haben nach dieser Berechnung mehrere Wählergruppen den gleichen Anspruch auf ein Mandat, so entscheidet das Los.“
+* **§ 45 Abs 2:** „Nach Wochen bestimmte Fristen beginnen mit dem Tage, in den der Zeitpunkt oder die Ereignung fällt, […] und enden mit dem Ablaufe desjenigen Tages der
+  nach der betreffenden Fristbestimmung in Betracht kommenden Woche, der durch seine Benennung dem Tage entspricht, an dem die Frist begonnen hat.“
+* **§ 45 Abs 6:** „Arbeitstage im Sinne dieser Verordnung sind die Werktage ohne die Samstage und den Karfreitag.“
 * **§ 45 Abs 3:** „Der Beginn und der Lauf einer Frist wird durch Sonn- und Feiertage, einen Samstag oder den Karfreitag nicht behindert.“
 * **§ 45 Abs 4:** „Fällt das Ende einer Frist auf einen Sonn- oder Feiertag, auf einen Samstag oder Karfreitag, so endet die Frist am nächstfolgenden Arbeitstag.“
 
@@ -90,20 +89,21 @@ Einzelne Paragraphen wurden nicht einzeln abgefragt. Ohne Judikatur ist jede Les
 ## Nicht modelliert
 
 * § 2, Schwelle unter 20 Landeslehrern: `none`, nicht geregelt (Befund oben). Stichtag vor 2004: `none` (Geltungsbeginn).
-* Zurückgerechnete Fristen (§ 6 Abs 2, § 7 Abs 1, § 9 Abs 1, § 11 Abs 5, § 34): ob sich ihr Ende an freien Tagen verschiebt, ist offen; `fristende` rechnet nur vorwärts.
+* Zurückgerechnete Fristen (§ 6 Abs 2, § 7 Abs 1, § 9 Abs 1, § 34): nicht gerechnet. Nur die des § 11 Abs 5 ist gerechnet (`zurueckziehungNichtAusgeschlossen`);
+  ob sich ihr Ende an freien Tagen verschiebt, ist dort `offen`.
 * § 3 (Sitzverteilung im Wahlausschuss nach Ermittlungszahl mit zwei Dezimalstellen und Restquotienten), § 3a (Sprengelkommission, drei Mitglieder),
   § 4 (erste Sitzung binnen zwei Arbeitstagen), § 5 bis § 7, § 9 (Einwendungen; Beschwerde binnen drei Arbeitstagen und sechs Wochen, Abs 3), § 10.
 * § 6 (Fristen für Ausschreibung und Wahlkundmachung), § 7 und § 9 Abs 1 und § 33 Abs 2: Änderungen ab 1. Jänner 2027 (siehe Geltungsbeginn).
-* § 11 Abs 1 und 2 (Mängelbehebung und Entscheidung je binnen drei Arbeitstagen), Abs 4 und 5 (Zurückziehung bis zum zehnten Tag vor dem Wahltag).
+* § 11 Abs 1 Satz 2 (Streichen von Wahlwerbern) und Abs 4 (Änderung des Wahlvorschlages durch die Wählergruppe).
 * § 12 (Briefwahl; Entscheidung binnen zwei Arbeitstagen, Abs 2), § 16 (Reserve von höchstens 50 v. H., Abs 3), § 16 bis § 24 (Stimmzettel, Stimmabgabe,
-  Auszählung), § 26 Abs 2 (Erklärung binnen einer Woche), § 29 (Anfechtung), § 32 (Zentralwahlausschuss, fünf Mitglieder), § 34 (Mitteilung acht Tage
+  Auszählung), § 26 Abs 2 (Inhalt der Erklärung; die Wochenfrist rechnet `wochenfristEnde`), § 29 (Anfechtung), § 32 (Zentralwahlausschuss, fünf Mitglieder), § 34 (Mitteilung acht Tage
   bis zur Wahl), § 36 bis § 44 (Zentralausschuss, Vertrauenspersonen, Farben der Stimmzettel), § 46 Abs 1 (Bestellung acht Wochen bis zur Wahl).
 * § 25 Abs 1 lit c, das Los bei Gleichstand: nicht modelliert.
-* § 45 Abs 1 und 2 (Fristen nach Wochen; Beginn), Abs 5 (Postlauf), Abs 6 (Definition „Arbeitstage“: nur mittelbar im Modell).
+* § 45 Abs 1 (Beginn der Tagesfristen: das rechnerische Ende ist Eingabe von `fristende`), Abs 5 (Postlauf).
 * § 15 BPVG (Wahlrecht selbst), § 16 und § 20 BPVG (Wahlausschuss, Einreichungsfrist, Unterschriftenzahl): fremdes Recht, als Eingabe gelassen.
 -/
 
--- Modultabelle: §§ 2, 8 Abs 1, 11 Abs 3, 25, 45 Abs 4 Salzburger Landeslehrer-Personalvertretungs-Wahlordnung (Wahlausschuss, Monatsfrist, Zulassung, Wahlzahl, Fristende) | `wahlausschuss_grenzen`, `sbg_monatsfrist_grenze`, `verweigerung_ein_grund`, `wahlzahl_beispiel`, `sbg_fristende_beispiele`
+-- Modultabelle: §§ 2, 8 Abs 1, 11 Abs 3, 25, 45 Abs 4 Salzburger Landeslehrer-Personalvertretungs-Wahlordnung (Wahlausschuss, Monatsfrist, Zulassung, Wahlzahl, Fristende) | `wahlausschuss_grenzen`, `sbg_monatsfrist_grenze`, `verweigerung_ein_grund`, `wahlzahl_beispiel`, `sbg_fristende_beispiele`, `sbg_drei_arbeitstage`, `sbg_wochenfrist`, `sbg_zurueckziehung`
 
 namespace AustrianLawLean.SbgLehrerPVWO.Wahl
 
@@ -258,5 +258,89 @@ set_option maxRecDepth 100000 in
 theorem sbg_fristende_beispiele :
     fristende ⟨2027, 3, 25⟩ = some ⟨2027, 3, 25⟩ ∧ fristende ⟨2027, 3, 6⟩ = some ⟨2027, 3, 8⟩ := by
   decide
+
+/-! ## § 45 Abs 6 und § 11 Abs 1 und 2: drei Arbeitstage -/
+
+/-- Ist der Tag `d` (Tageszahl) ein Arbeitstag nach § 45 Abs 6: kein Sonntag, Feiertag, Samstag oder Karfreitag (Feiertage wie bei `fristende`). -/
+def arbeitstag (d : Nat) : Bool := Regel.verschiebe Regel.art5 (argKalender .ja) true d == d
+
+/-- Der `n`-te Arbeitstag nach dem Tag `d`, gesucht in höchstens `grenze` Tagen. -/
+def nterArbeitstag : Nat → Nat → Nat → Option Nat
+  | 0, _, d => some d
+  | _ + 1, 0, _ => none
+  | n + 1, grenze + 1, d =>
+    if arbeitstag (d + 1) then nterArbeitstag n grenze (d + 1) else nterArbeitstag (n + 1) grenze (d + 1)
+
+/-- Das Ende der Frist „innerhalb von drei Arbeitstagen“ (§ 11 Abs 1: Mängel beheben; Abs 2: über die Zulassung entscheiden): der dritte Arbeitstag
+    nach dem Ereignis (Aufforderung, Überreichung oder Ablauf der Behebungsfrist). Der Tag des Ereignisses zählt nicht (§ 45 Abs 1). `none` vor 2000.
+    @key 10000153/p11/abs2, 10000153/p11/abs1/satz1, 10000153/p45/abs6 -/
+def dreiArbeitstage (ereignis : Datum) : Option Datum :=
+  if ereignis.jahr < 2000 then none
+  else (nterArbeitstag 3 30 ereignis.toTag).map Datum.ofTag
+
+set_option maxRecDepth 100000 in
+/-- Über den Karfreitag 2027: auf Mittwoch, 24. März, folgen als Arbeitstage der 25., 30. und 31. März. -/
+theorem sbg_drei_arbeitstage : dreiArbeitstage ⟨2027, 3, 24⟩ = some ⟨2027, 3, 31⟩ := by
+  decide +kernel
+
+/-! ## § 45 Abs 2: Fristen nach Wochen -/
+
+/-- Das Ende einer Frist von `wochen` Wochen ab dem Tag des Ereignisses (§ 45 Abs 2): der gleich benannte Wochentag, an freien Tagen nach Abs 4
+    verschoben. `none` vor 2000.
+    @key 10000153/p45/abs2 -/
+def wochenfristEnde (ereignis : Datum) (wochen : Nat) : Option Datum :=
+  fristende (Datum.plusTage ereignis (7 * wochen))
+
+set_option maxRecDepth 100000 in
+/-- Eine Woche ab Freitag, 19. März 2027, endete am Karfreitag, 26. März, und läuft darum bis Dienstag, 30. März. -/
+theorem sbg_wochenfrist : wochenfristEnde ⟨2027, 3, 19⟩ 1 = some ⟨2027, 3, 30⟩ := by
+  decide +kernel
+
+/-! ## § 11 Abs 5: Zurückziehung einer Unterschrift -/
+
+/-- Der letzte Arbeitstag am oder vor dem Tag `d`, gesucht in höchstens `grenze` Tagen. -/
+def arbeitstagBis : Nat → Nat → Nat
+  | 0, d => d
+  | grenze + 1, d => if arbeitstag d then d else arbeitstagBis grenze (d - 1)
+
+/-- Steht § 11 Abs 5 der Zurückziehung einer Unterschrift nicht entgegen? Nötig sind beides: glaubhaft wesentlicher Irrtum, arglistige Täuschung oder
+    Drohung, und die Zurückziehung spätestens am zehnten Tag vor dem ersten Wahltag. Ist dieser Tag kein Arbeitstag, ist offen, ob die Frist davor
+    oder danach endet: dazwischen `offen`. `nein`: die Zurückziehung ist nicht zur Kenntnis zu nehmen.
+    @key 10000153/p11/abs5 -/
+def zurueckziehungNichtAusgeschlossen (glaubhaft : Wertung) (ersterWahltag erklaert : Datum) : Wertung :=
+  if ersterWahltag.jahr < 2000 then .offen
+  else
+    let r := ersterWahltag.toTag - 10
+    let frueh := arbeitstagBis 30 r
+    let spaet := Regel.verschiebe Regel.art5 (argKalender .ja) true r
+    Wertung.und glaubhaft
+      (if erklaert.toTag ≤ frueh then .ja else if spaet < erklaert.toTag then .nein else .offen)
+
+set_option maxRecDepth 100000 in
+/-- Wahltag Mittwoch, 10. März 2027: der zehnte Tag davor ist Sonntag, 28. Februar. Bis Freitag, 26. Februar, rechtzeitig, ab 2. März zu spät. -/
+theorem sbg_zurueckziehung :
+    zurueckziehungNichtAusgeschlossen .ja ⟨2027, 3, 10⟩ ⟨2027, 2, 26⟩ = .ja ∧
+      zurueckziehungNichtAusgeschlossen .ja ⟨2027, 3, 10⟩ ⟨2027, 3, 1⟩ = .offen ∧
+      zurueckziehungNichtAusgeschlossen .ja ⟨2027, 3, 10⟩ ⟨2027, 3, 2⟩ = .nein ∧
+      zurueckziehungNichtAusgeschlossen .nein ⟨2027, 3, 10⟩ ⟨2027, 2, 1⟩ = .nein := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+example : wochenfristEnde ⟨2027, 6, 1⟩ 2 = some ⟨2027, 6, 15⟩ := by decide +kernel
+set_option maxRecDepth 100000 in
+example : dreiArbeitstage ⟨2027, 6, 1⟩ = some ⟨2027, 6, 4⟩ ∧ dreiArbeitstage ⟨2027, 6, 3⟩ = some ⟨2027, 6, 8⟩ ∧
+    dreiArbeitstage ⟨2000, 6, 6⟩ = some ⟨2000, 6, 9⟩ ∧ dreiArbeitstage ⟨1999, 6, 1⟩ = none := by decide +kernel
+set_option maxRecDepth 100000 in
+/-- Wahltag 9. März 2027: der zehnte Tag davor ist Samstag, 27. Februar; Wahltag 12. März: Dienstag, 2. März. -/
+example : zurueckziehungNichtAusgeschlossen .ja ⟨2027, 3, 9⟩ ⟨2027, 2, 26⟩ = .ja ∧
+    zurueckziehungNichtAusgeschlossen .ja ⟨2027, 3, 12⟩ ⟨2027, 3, 2⟩ = .ja ∧
+    zurueckziehungNichtAusgeschlossen .ja ⟨2027, 3, 12⟩ ⟨2027, 3, 3⟩ = .nein ∧
+    zurueckziehungNichtAusgeschlossen .ja ⟨1999, 3, 12⟩ ⟨1999, 2, 1⟩ = .offen ∧
+    zurueckziehungNichtAusgeschlossen .ja ⟨2000, 3, 15⟩ ⟨2000, 3, 1⟩ = .ja := by decide +kernel
+
+set_option maxRecDepth 100000 in
+/-- Ab einem Freitag zählt das Wochenende nicht; Samstag, 27. Februar, ist nicht sicher rechtzeitig. -/
+example : dreiArbeitstage ⟨2027, 6, 4⟩ = some ⟨2027, 6, 9⟩ ∧ dreiArbeitstage ⟨2027, 6, 2⟩ = some ⟨2027, 6, 7⟩ ∧ dreiArbeitstage ⟨2027, 1, 4⟩ = some ⟨2027, 1, 8⟩ ∧
+    zurueckziehungNichtAusgeschlossen .ja ⟨2027, 3, 9⟩ ⟨2027, 2, 27⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.SbgLehrerPVWO.Wahl

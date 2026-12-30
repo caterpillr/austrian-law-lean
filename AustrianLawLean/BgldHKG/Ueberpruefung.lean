@@ -8,6 +8,7 @@ Fassung: RIS, Gesamtfassung am 30. Dezember 2026 (Gesetzesnummer 20001217). Doku
 Zitate (wörtlich, gekürzt mit […]):
 * **§ 25 Abs 2** (`LBG40023951`, seit 29. September 2021): „Von einer Überprüfung sind ausgenommen: […]“ mit den vier Fällen der Z 1 bis 4 und dem Schlussteil „Das Vorliegen dieser Ausnahmetatbestände hat die Betreiberin oder der Betreiber den Prüfberechtigten und der Überwachungsstelle nachzuweisen.“
 * **§ 25 Abs 4**: „Die erstmalige Überprüfung einer neu errichteten fanggebundenen Anlage ist von der Überwachungsstelle durchführen zu lassen.“
+* **§ 26 Abs 1** (`LBG40023952`): „Einzelraumheizgeräte sind von einer oder einem Prüfberechtigten spätestens innerhalb von vier Wochen nach Inbetriebnahme einer erstmaligen Überprüfung zu unterziehen.“
 * **§ 27 Abs 1** (`LBG40023953`): „mindestens alle vier Jahre bei Gasfeuerungsanlagen mit einer Nennwärmeleistung unter 26 kW;“, „alle zwei Jahre bei Feuerungsanlagen mit einer Nennwärmeleistung unter 50 kW;“, „jährlich“ ab 50 kW und bei Blockheizkraftwerken. Schlussteil: „Die wiederkehrende Überprüfung kann auch jeweils innerhalb von drei Monaten vor oder innerhalb von einem Monat nach dem sich aus diesem Absatz ergebenden Zeitpunkt erfolgen, ohne dass sich der Termin für die nächste Überprüfung dadurch verschiebt.“
 * **§ 28 Abs 1** (`LBG40023954`): „alle drei Jahre bei Feuerungsanlagen und Blockheizkraftwerken mit einer Brennstoffwärmeleistung von 1 MW bis 20 MW;“, „jährlich bei Feuerungsanlagen und Blockheizkraftwerken mit einer Brennstoffwärmeleistung über 20 MW.“ Schlussteil: „Die umfassende Überprüfung kann auch jeweils von drei Monaten vor oder einem Monat innerhalb von drei Monaten nach dem sich aus diesem Absatz ergebenden Zeitpunkt erfolgen […]“.
 * **§ 28 Abs 2**: „In den Jahren, in denen eine umfassende Überprüfung durchgeführt wird, entfällt eine einfache Überprüfung nach § 27.“
@@ -43,10 +44,35 @@ Am 30. Dezember 2026 abgefragt: `ris.py judikatur --suchworte "Heizungs- und Kli
 
 ## Nicht modelliert
 
-* § 25 Abs 1 (Umfang: Emissionen, Abgasverluste, Brennstoffe, Wirkungsgrad), Abs 3 (Prüfpunkte), Abs 5 bis 8 (Energieberatung, Prüfbericht, Datenbank); § 26 (Einzelraumheizgeräte) außer der Vierwochenfrist in `erstpruefungRechtzeitig`.
+* § 25 Abs 3 (Prüfpunkte), Abs 5 bis 8 (Energieberatung, Prüfbericht, Datenbank) außer der Aufbewahrung nach Abs 6; § 26 (Einzelraumheizgeräte) außer der Vierwochenfrist in `erstpruefungRechtzeitig`.
 * § 27 Abs 1 Schlussteil zweiter Satz (bestehende Anlagen ohne bisherige Pflicht binnen zwei Jahren), Abs 2 bis 5 (Messverfahren).
 * § 28 Abs 3 bis 6 (Messverfahren, Beurteilung, wer die Anlage über 400 kW prüft), § 29 (kontinuierliche Überwachung über 10 MW).
 * § 24 (Messöffnungen), § 30 Abs 3, § 31 (Zutritt und Auskunft).
+
+@nicht-modelliert 20001217/p25@LBG40023951/abs2/z1/satz2-3: Nachweise mit technischen Einrichtungen und Vorlage auf Verlangen; der Nachweis ist Eingabe.
+@nicht-modelliert 20001217/p25@LBG40023951/abs3: Katalog der Prüfpunkte.
+@nicht-modelliert 20001217/p25@LBG40023951/abs4/satz3: Pflicht, Unterlagen vorzulegen, ohne Rechenregel.
+@nicht-modelliert 20001217/p25@LBG40023951/abs5: Empfehlung des Prüforgans und Vermerk.
+@nicht-modelliert 20001217/p25@LBG40023951/abs6/satz1-2: Erstellung und Aushändigung des Prüfberichts.
+@nicht-modelliert 20001217/p25@LBG40023951/abs6/satz4: Vorlage auf Verlangen.
+@nicht-modelliert 20001217/p25@LBG40023951/abs7: Erfassung in der Datenbank.
+@nicht-modelliert 20001217/p25@LBG40023951/abs8: Liste der Datenbankangaben.
+@nicht-modelliert 20001217/p26@LBG40023952/abs2: Umfang der Überprüfung eines Einzelraumheizgeräts (Katalog).
+@nicht-modelliert 20001217/p26@LBG40023952/abs3: Sinngemäße Anwendung auf Geräte für mehrere Räume; das Modell unterscheidet diese Geräte nicht.
+@nicht-modelliert 20001217/p26@LBG40023952/abs4: Verweis auf § 25 Abs 5 bis 8.
+@nicht-modelliert 20001217/p27@LBG40023953/abs1/s1/satz2: Übergangsfrist für bestehende Anlagen; die zwei Jahre ab Inkrafttreten sind abgelaufen.
+@nicht-modelliert 20001217/p27@LBG40023953/abs2: Messgrößen.
+@nicht-modelliert 20001217/p27@LBG40023953/abs3: Messbedingungen.
+@nicht-modelliert 20001217/p27@LBG40023953/abs4: Beurteilung des Messergebnisses gegen Grenzwerte der Verordnung.
+@nicht-modelliert 20001217/p27@LBG40023953/abs5: Verweis auf § 25 Abs 5 bis 8.
+@nicht-modelliert 20001217/p28@LBG40023954/abs1/z1/s1: Nachweispflicht bei nicht standardisierten Brennstoffen gegen Grenzwerte der Verordnung.
+@nicht-modelliert 20001217/p28@LBG40023954/abs3: Messverfahren.
+@nicht-modelliert 20001217/p28@LBG40023954/abs4: Beurteilung der Messwerte.
+@nicht-modelliert 20001217/p28@LBG40023954/abs5: Wer die Überprüfung über 400 kW durchführt; die Veranlassungspflicht rechnet das Modul `Strafen`.
+@nicht-modelliert 20001217/p28@LBG40023954/abs6: Verweis auf § 25 Abs 5 bis 8.
+@nicht-modelliert 20001217/p30@LBG40023956/abs1/satz2-3: Teilnahme einer Vertretung der Behörde.
+@nicht-modelliert 20001217/p30@LBG40023956/abs2/satz2: Mindestumfang der Überprüfung.
+@nicht-modelliert 20001217/p30@LBG40023956/abs3: Verweis auf § 25.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -80,7 +106,11 @@ inductive Abstand where
   deriving DecidableEq, Repr
 
 /-- § 27 Abs 1 Z 1 bis 3: Abstand der einfachen Überprüfung in Jahren (bei Z 1: höchstens dieser Abstand).
-`nennW` ist die Nennwärmeleistung in Watt. Einzelraumheizgeräte haben keinen Abstand (§ 26 Abs 1 und 3); vor dem 29. September 2021 `offen`. -/
+`nennW` ist die Nennwärmeleistung in Watt. Einzelraumheizgeräte haben keinen Abstand (§ 26 Abs 1 und 3); vor dem 29. September 2021 `offen`.
+@key 20001217/p27@LBG40023953/abs1/satz2
+@key 20001217/p27@LBG40023953/abs1/z1
+@key 20001217/p27@LBG40023953/abs1/z2
+@key 20001217/p27@LBG40023953/abs1/z3 -/
 def einfachIntervall (a : Anlage) (nennW : Nat) (am : Datum) : Abstand :=
   if Datum.lt am stichtag2021 then .offen
   else if a = .einzelraum then .keiner
@@ -91,7 +121,9 @@ def einfachIntervall (a : Anlage) (nennW : Nat) (am : Datum) : Abstand :=
     else 1)
 
 /-- § 28 Abs 1 Z 2 und 3: Abstand der umfassenden Überprüfung in Jahren. `brennW` ist die Brennstoffwärmeleistung in Watt.
-`some none` heißt: keine wiederkehrende umfassende Überprüfung; `none`: vor dem 29. September 2021. -/
+`some none` heißt: keine wiederkehrende umfassende Überprüfung; `none`: vor dem 29. September 2021.
+@key 20001217/p28@LBG40023954/abs1/z2
+@key 20001217/p28@LBG40023954/abs1/z3 -/
 def umfassendIntervall (brennW : Nat) (am : Datum) : Option (Option Nat) :=
   if Datum.lt am stichtag2021 then none
   else some (
@@ -102,29 +134,41 @@ def umfassendIntervall (brennW : Nat) (am : Datum) : Option (Option Nat) :=
 /-- § 28 Abs 1 Z 1: spätestens vier Wochen nach Inbetriebnahme ist statt der einfachen eine umfassende Überprüfung erforderlich für
 Feuerungsanlagen bis 400 kW mit nicht standardisierten biogenen Brennstoffen (`biogenNichtStandard`), Feuerungsanlagen über 400 kW
 und Blockheizkraftwerke. Einzelraumheizgeräte: `none`; § 26 regelt ihre Erstprüfung eigens (Abs 2, ohne Emissionsmessung), und §§ 28
-und 29 gelten nach § 26 Abs 3 nur für Geräte, die mehrere Aufstellungsräume beheizen, was das Modell nicht unterscheidet. -/
+und 29 gelten nach § 26 Abs 3 nur für Geräte, die mehrere Aufstellungsräume beheizen, was das Modell nicht unterscheidet.
+@key 20001217/p28@LBG40023954/abs1/satz1
+@key 20001217/p28@LBG40023954/abs1/z1/satz1
+@key 20001217/p28@LBG40023954/abs1/z1/lita
+@key 20001217/p28@LBG40023954/abs1/z1/litb
+@key 20001217/p28@LBG40023954/abs1/z1/litc -/
 def erstUmfassend (a : Anlage) (nennW : Nat) (biogenNichtStandard : Bool) (am : Datum) : Option Bool :=
   if Datum.lt am stichtag2021 || decide (a = .einzelraum) then none
   else some (decide (a = .bhkw) || decide (400000 < nennW) || biogenNichtStandard)
 
 /-- § 28 Abs 2 mit § 27 Abs 1: Fällt in diesem Jahr eine einfache Überprüfung an, wenn sie nach dem Abstand fällig wäre?
-In einem Jahr mit umfassender Überprüfung entfällt sie. -/
+In einem Jahr mit umfassender Überprüfung entfällt sie.
+@key 20001217/p28@LBG40023954/abs2
+@key 20001217/p27@LBG40023953/abs1/satz1 -/
 def einfacheFaellig (umfassendImJahr einfachNachAbstand : Bool) : Bool :=
   einfachNachAbstand && !umfassendImJahr
 
 /-- § 25 Abs 1, § 26 Abs 1, § 27 Abs 1 und § 28 Abs 1 Z 1: die erstmalige Überprüfung spätestens vier Wochen nach Inbetriebnahme.
 Das Gesetz sagt nicht, ob das Ende an einem freien Tag rückt: bis zum 28. Tag `ja`, nach dem verschobenen Tag `nein`, dazwischen
-`offen`. Vor dem 29. September 2021 und bei einer Prüfung vor der Inbetriebnahme `offen`. -/
+`offen`. Vor dem 29. September 2021 und bei einer Prüfung vor der Inbetriebnahme `offen`.
+@key 20001217/p25@LBG40023951/abs1
+@key 20001217/p26@LBG40023952/abs1 -/
 def erstpruefungRechtzeitig (inbetriebnahme pruefung : Datum) : Wertung :=
   if Datum.lt inbetriebnahme stichtag2021 || Datum.lt pruefung inbetriebnahme then .offen
   else rechtzeitigMitOderOhneVerschiebung (inbetriebnahme.plusTage 28) pruefung
 
 /-- § 25 Abs 4 Satz 1 und 2: Wer darf die erstmalige Überprüfung durchführen? Bei einer neu errichteten fanggebundenen Anlage nur
-die Überwachungsstelle, sonst jede prüfberechtigte Person. `true` heißt nur, dass dieser Absatz nicht entgegensteht. -/
+die Überwachungsstelle, sonst jede prüfberechtigte Person. `true` heißt nur, dass dieser Absatz nicht entgegensteht.
+@key 20001217/p25@LBG40023951/abs4/satz1
+@key 20001217/p25@LBG40023951/abs4/satz2 -/
 def erstPrueferStehtNichtImWeg (neuFanggebunden istUeberwachungsstelle istPruefberechtigt : Bool) : Bool :=
   istPruefberechtigt && (!neuFanggebunden || istUeberwachungsstelle)
 
-/-- § 27 Abs 1 Schlussteil: wiederkehrende einfache Überprüfung von drei Monaten vor bis einem Monat nach dem Zeitpunkt. -/
+/-- § 27 Abs 1 Schlussteil: wiederkehrende einfache Überprüfung von drei Monaten vor bis einem Monat nach dem Zeitpunkt.
+@key 20001217/p27@LBG40023953/abs1/s1/satz1 -/
 def einfachImFenster (zeitpunkt tag : Datum) : Wertung :=
   if Datum.lt zeitpunkt stichtag2021 || Datum.lt tag stichtag2021 then .offen
   else AustrianLawLean.BgldHKV.Ueberpruefung.wiederkehrendeImFenster zeitpunkt tag
@@ -143,7 +187,8 @@ def monateNach (k : Nat) (e : Datum) : Datum × Datum :=
   (a, if e.tag == Datum.tageImMonat e.jahr e.monat then ⟨a.jahr, a.monat, Datum.tageImMonat a.jahr a.monat⟩ else a)
 
 /-- § 28 Abs 1 Schlussteil: wiederkehrende umfassende Überprüfung. Der Satz ist sprachlich gestört (Kopf). Sicher im Fenster: ein
-Monat vor bis ein Monat nach dem Zeitpunkt; sicher draußen: mehr als drei Monate davor oder danach; sonst `offen`. -/
+Monat vor bis ein Monat nach dem Zeitpunkt; sicher draußen: mehr als drei Monate davor oder danach; sonst `offen`.
+@key 20001217/p28@LBG40023954/abs1/s1 -/
 def umfassendImFenster (zeitpunkt tag : Datum) : Wertung :=
   if Datum.lt zeitpunkt stichtag2021 || Datum.lt tag stichtag2021 then .offen
   else if Datum.lt tag (monateVor 3 zeitpunkt).1 then .nein
@@ -168,24 +213,38 @@ structure Ausnahmegrund where
   messoeffnungUnverhaeltnismaessig : Bool
   deriving DecidableEq, Repr
 
-/-- § 25 Abs 2 Z 1 bis 4: Liegt ein Grund vor? Z 1 verlangt unter 1 MW, nur Ausfallreserve **und** höchstens 250 Stunden. -/
+/-- § 25 Abs 2 Z 1 bis 4: Liegt ein Grund vor? Z 1 verlangt unter 1 MW, nur Ausfallreserve **und** höchstens 250 Stunden.
+@key 20001217/p25@LBG40023951/abs2/satz1
+@key 20001217/p25@LBG40023951/abs2/z1/satz1
+@key 20001217/p25@LBG40023951/abs2/z2
+@key 20001217/p25@LBG40023951/abs2/z3
+@key 20001217/p25@LBG40023951/abs2/z4 -/
 def grundLiegtVor (g : Ausnahmegrund) : Bool :=
   (decide (g.brennW < 1000000) && g.nurAusfallreserve && decide (g.stundenProJahr ≤ 250))
     || g.isolierteLage || g.warmwasserbereiter || g.messoeffnungUnverhaeltnismaessig
 
 /-- § 25 Abs 2 mit Schlussteil: Ist die Anlage ausgenommen? Ohne Grund `nein`; mit Grund `ja` nur, wenn er nachgewiesen ist,
-sonst `offen`. Vor dem 29. September 2021 `offen`. -/
+sonst `offen`. Vor dem 29. September 2021 `offen`.
+@key 20001217/p25@LBG40023951/abs2/s1 -/
 def ausgenommen (g : Ausnahmegrund) (nachgewiesen : Wertung) (am : Datum) : Wertung :=
   if Datum.lt am stichtag2021 then .offen
   else if grundLiegtVor g then (if nachgewiesen = .ja then .ja else .offen)
   else .nein
 
 /-- § 30 Abs 2: Die Behörde setzt für die außerordentliche Überprüfung eine Frist von höchstens acht Wochen. Bei Gefahr in Verzug
-gilt ‚unverzüglich‘ (§ 30 Abs 1); eine längere Frist ist dann unzulässig, eine kürzere nicht schon deshalb zulässig (`offen`). -/
+gilt ‚unverzüglich‘ (§ 30 Abs 1); eine längere Frist ist dann unzulässig, eine kürzere nicht schon deshalb zulässig (`offen`).
+@key 20001217/p30@LBG40023956/abs1/satz1
+@key 20001217/p30@LBG40023956/abs2/satz1 -/
 def fristZurUeberpruefungZulaessig (fristTage : Nat) (gefahrInVerzug : Bool) : Wertung :=
   if 56 < fristTage then .nein
   else if gefahrInVerzug then (if fristTage = 0 then .ja else .offen)
   else .ja
+
+/-- § 25 Abs 6 Satz 3: Den Prüfbericht hat die Betreiberin oder der Betreiber bei der Anlage im Prüfbuch für die Dauer des
+Betriebs aufzubewahren. Nach dem Ende des Betriebs sagt das Gesetz nichts: `offen`, nicht „darf weg“.
+@key 20001217/p25@LBG40023951/abs6/satz3 -/
+def pruefberichtAufbewahren (anlageInBetrieb : Bool) : Wertung :=
+  if anlageInBetrieb then .ja else .offen
 
 /-! ## Sätze -/
 
@@ -307,6 +366,10 @@ theorem bgldhkg_ausnahme_grenzen :
     ausgenommen ⟨2000000, false, 8000, false, true, false⟩ .ja ⟨2027, 1, 1⟩ = .ja ∧
     ausgenommen ⟨2000000, false, 8000, false, false, true⟩ .ja ⟨2027, 1, 1⟩ = .ja ∧
     ausgenommen musterReserve .ja ⟨2021, 9, 28⟩ = .offen := by
+  decide
+
+/-- Solange die Anlage in Betrieb ist, ist der Prüfbericht aufzubewahren; danach sagt das Gesetz nichts. -/
+theorem pruefbericht_solange_betrieb : pruefberichtAufbewahren true = .ja ∧ pruefberichtAufbewahren false = .offen := by
   decide
 
 /-- Die Frist zur außerordentlichen Überprüfung: höchstens 56 Tage. -/

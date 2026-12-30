@@ -290,6 +290,32 @@
       "dateien": [
         "AustrianLawLean/BaeckAG/Verwaltung.lean"
       ]
+    },
+    {
+      "kurz": "BäckAG",
+      "gesetzesnummer": "10009018",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40044454",
+      "hash": "sha256:1527e5bc77cad262b17bb8d70584e80d6cdda96c70c7f189d8754674397d5680",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BaeckAG/Verwaltung.lean"
+      ]
+    },
+    {
+      "kurz": "BäckAG",
+      "gesetzesnummer": "10009018",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR12112087",
+      "hash": "sha256:e78e87af41304f75e21184de32a1aa098247b471b392dd862373bc863815427e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BaeckAG/Verwaltung.lean"
+      ]
     }
   ],
   "judikatur": [

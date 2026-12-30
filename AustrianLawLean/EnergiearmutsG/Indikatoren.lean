@@ -62,6 +62,7 @@ und der Median der äquivalisierten Energiekosten sind Eingaben: Sie kommen aus 
 * § 4 (Definition der Energiearmut): ein Ziel, keine Rechtsfolge, daher nicht als Funktion geführt.
 
 @nicht-modelliert 20013067/p5/abs1/satz1: Einleitung der Indikatorenliste.
+@nicht-modelliert 20013067/p5/abs1/z1/satz1: Überschrift ‚Objektive Indikatoren‘, ohne Regel.
 @nicht-modelliert 20013067/p5/abs1/z2: Subjektive Indikatoren: Befragungsmerkmale ohne Schwelle.
 @nicht-modelliert 20013067/p5/abs1/z3: Ergänzende Indikatoren ohne Schwelle.
 @nicht-modelliert 20013067/p5/abs2: Gesamtindikator ohne Formel.
