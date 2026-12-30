@@ -53,7 +53,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt, weil keine Rec
 ## Befunde
 
 * **Zuordnung (`umsetzungen`, `umsetzungen_anzahl`, `umsetzung_zuordnung_beispiele`):** Zehn Bundesgesetze nennen insgesamt dreizehn Richtlinien (zwölf verschiedene; (EU) 2017/541 wird zweimal genannt). Art. 12 (BGBl. I Nr. 148/2020) ist eine Notifikation (`notifikation148_2020`).
-* **Abgleich mit § 327 (`abgleich_327`, `ohne_paragraph_327`):** Zehn der elf Richtlinien aus § 327 stehen in einem der zehn Umsetzungshinweise; nur (EU) 2024/1712 (Z 11) steht in keinem. Zwei Richtlinien der Umsetzungshinweise stehen nicht in § 327: 2008/99/EG (BGBl. I Nr. 103/2011) und (EU) 2024/1385 (BGBl. I Nr. 45/2025).
+* **Abgleich mit § 327 (`abgleich_327`, `ohne_paragraph_327`):** Zehn der zwölf Richtlinien aus § 327 stehen in einem der zehn Umsetzungshinweise; (EU) 2024/1712 (Z 11) und (EU) 2024/1226 (Z 12, seit BGBl. I Nr. 109/2026, für dieses Gesetz ist im StGB kein Umsetzungshinweis gelesen) stehen in keinem. Zwei Richtlinien der Umsetzungshinweise stehen nicht in § 327: 2008/99/EG (BGBl. I Nr. 103/2011) und (EU) 2024/1385 (BGBl. I Nr. 45/2025).
 * **Keine Aussage für Unbekanntes (`richtlinie_unbekannt`):** Für ein nicht genanntes Bundesgesetz sagt das Modell nichts (`none`), nicht „keine Richtlinie“.
 
 **Annahmen:** (1) Die Hinweise haben keinen Inhalt für Rechtssubjekte; das Modell führt nur, welche Richtlinie je Bundesgesetz genannt ist. (2) Die Richtlinie ohne Nummer in Art. 13 Abs. 3 ist 2013/40/EU (siehe Wortlautfragen). (3) Eine Richtlinie ist durch Jahr und laufende Nummer bestimmt; die Rechtsform („EU“, „EG“) bleibt außer Betracht.
@@ -134,10 +134,10 @@ theorem notifikation_beispiel :
 /-- Wird die Richtlinie in einem der Anmerkungsartikel dieses Moduls genannt? -/
 def inAnmerkungsartikeln (r : Richtlinie) : Bool := umsetzungen.any (fun p => p.2.contains r)
 
-/-- **Befund (Abgleich mit § 327):** Von den elf Richtlinien in § 327 steht jede außer (EU) 2024/1712 in einem Umsetzungshinweis. -/
+/-- **Befund (Abgleich mit § 327):** Von den zwölf Richtlinien in § 327 steht jede außer (EU) 2024/1712 und (EU) 2024/1226 in einem Umsetzungshinweis. -/
 theorem abgleich_327 :
     (richtlinien327.filter inAnmerkungsartikeln).length = 10 ∧
-    (richtlinien327.filter (fun r => !inAnmerkungsartikeln r)) = [⟨2024, 1712⟩] := by
+    (richtlinien327.filter (fun r => !inAnmerkungsartikeln r)) = [⟨2024, 1712⟩, ⟨2024, 1226⟩] := by
   decide
 
 /-- **Befund (Abgleich mit § 327):** 2008/99/EG und (EU) 2024/1385 stehen in Umsetzungshinweisen, nicht in § 327. -/
