@@ -337,9 +337,12 @@ import AustrianLawLean.AbgEO.Verkauf
 import AustrianLawLean.AbgEO.Vollstreckbarkeit
 import AustrianLawLean.AbgEO.Vollzug
 import AustrianLawLean.AbgEO.Zusammentreffen
+import AustrianLawLean.ADBG.Ausnahmegenehmigung
 import AustrianLawLean.ADBG.Fristen
 import AustrianLawLean.ADBG.Grenzmengen
 import AustrianLawLean.ADBG.GrenzmengenDaten
+import AustrianLawLean.ADBG.Pflichten
+import AustrianLawLean.ADBG.Verfahren
 import AustrianLawLean.Aenderungen
 import AustrianLawLean.AerzteG.Berufsberechtigung
 import AustrianLawLean.AerzteG.Berufspflichten
@@ -2363,6 +2366,7 @@ import AustrianLawLean.Fragen.AnhangAngabenAllaussagen
 import AustrianLawLean.Fragen.AnlagenStrafen
 import AustrianLawLean.Fragen.AntidiskriminierungLaender
 import AustrianLawLean.Fragen.AntiDoping
+import AustrianLawLean.Fragen.AntiDopingVerfahren
 import AustrianLawLean.Fragen.AntiSlapp
 import AustrianLawLean.Fragen.ArbeitAmSamstag
 import AustrianLawLean.Fragen.ArbeitBesondereBerufe
