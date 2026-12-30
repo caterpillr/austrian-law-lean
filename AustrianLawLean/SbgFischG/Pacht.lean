@@ -378,7 +378,7 @@ def bestellungRechtzeitig (erforderlich bestellt : Datum) : Option Wertung :=
 
 /-- Vier Wochen ab dem 2. März 2027 enden am Dienstag, 30. März. Ab dem 1. März enden sie am Ostermontag, 29. März: Dann ist
 auch der 30. März noch rechtzeitig. -/
-theorem bestellung_grenze :
+theorem sbgfischg_bestellung_grenze :
     bestellungRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 30⟩ = some ja ∧
     bestellungRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 31⟩ = some nein ∧
     bestellungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 30⟩ = some ja ∧
@@ -391,7 +391,7 @@ def anzeigeRechtzeitig (bestellt eingang : Datum) : Option Wertung :=
   if Datum.lt bestellt novelle2027 then none
   else some (rechtzeitigAvgOderArt5 (bestellt.plusTage 28) eingang)
 
-theorem anzeige_grenze :
+theorem sbgfischg_anzeige_grenze :
     anzeigeRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 30⟩ = some ja ∧
     anzeigeRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 31⟩ = some nein ∧
     anzeigeRechtzeitig ⟨2026, 12, 1⟩ ⟨2027, 1, 4⟩ = none := by decide +kernel
@@ -412,7 +412,7 @@ def nachweisRechtzeitig (auftrag eingang : Datum) : Option Wertung :=
   if Datum.lt auftrag novelle2027 then none
   else some (rechtzeitigAvgOderArt5 (auftrag.plusMonate 3) eingang)
 
-theorem nachweis_grenze :
+theorem sbgfischg_nachweis_grenze :
     nachweisRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 6, 2⟩ = some ja ∧
     nachweisRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 6, 3⟩ = some nein := by decide +kernel
 
@@ -424,7 +424,7 @@ def verlaengerungZulaessig (auftrag neuesEnde : Datum) (gruende : Wertung) : Opt
   else some (Wertung.und gruende
     (Wertung.ofBool (Datum.lt (auftrag.plusMonate 3) neuesEnde && Datum.le neuesEnde (auftrag.plusMonate 12))))
 
-theorem verlaengerung_grenze :
+theorem sbgfischg_verlaengerung_grenze :
     verlaengerungZulaessig ⟨2027, 3, 2⟩ ⟨2028, 3, 2⟩ ja = some ja ∧
     verlaengerungZulaessig ⟨2027, 3, 2⟩ ⟨2028, 3, 3⟩ ja = some nein ∧
     verlaengerungZulaessig ⟨2027, 3, 2⟩ ⟨2027, 6, 2⟩ ja = some nein ∧
