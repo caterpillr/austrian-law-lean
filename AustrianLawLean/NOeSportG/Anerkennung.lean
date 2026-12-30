@@ -48,9 +48,22 @@ Bestimmungen; VwGH 99/10/0155 betrifft § 28 Abs 2 in der Fassung LGBl. 5710-1.
 4. **Fristbeginn (§ 30a Abs 4, 5)**: der Eingang des Antrags; das Gesetz nennt keinen Beginn. Ein Ende am freien Tag rückt
    möglicherweise (`Grundlagen.GrundverkehrFrist.behoerdenfrist`, samt Frühjahr 2020).
 
+## Spannungen
+
+### Zwei Jahre Berufserfahrung für auswärtige Bergführer, ein Jahr in der Richtlinie
+**Art:** Unionsrecht
+
+**Wortlaut:** § 28 Abs 4 NÖ Sportgesetz (`LNO40020086`): „Falls der Beruf oder die Ausbildung des Bergführers am Niederlassungsort nicht reglementiert ist, muss die Tätigkeit mindestens zwei Jahre während der vorhergehenden zehn Jahre dort ausgeübt worden sein.“
+
+**Materialien:** Art 5 Abs 1 lit b der Richtlinie 2005/36/EG in der Fassung der Richtlinie 2013/55/EU (CELEX 32013L0055, Art 1 Z 6): ‚mindestens ein Jahr während der vorhergehenden zehn Jahre‘, ‚sofern der Beruf im Niederlassungsmitgliedstaat nicht reglementiert ist‘; die Bedingung ‚gilt nicht, wenn der Beruf oder die Ausbildung zu diesem Beruf reglementiert ist‘. Keine Entscheidung dazu gefunden (Abfragen zum NÖ Sportgesetz bei VwGH, LVwG, VfGH und OGH).
+
+**Modell:** folgt dem Wortlaut des Landesgesetzes. `bergfuehrerAuswaerts` gibt bei 18 Monaten ohne Reglementierung `nein`.
+
 ## Nicht modelliert
 
-* § 28 Abs 2 und 3 (Abschlussprüfung nach Anlage A.7, Verweis auf § 15 Abs 4).
+* § 28 Abs 2 und 3 (Abschlussprüfung nach Anlage A.7, Verweis auf § 15 Abs 4). Ob ohne die Meldung nach § 28 Abs 5 gearbeitet
+  werden darf, entscheidet das Modell nicht (keine genannte Rechtsfolge).
+* § 30a Abs 9 Satz 1 (Wahl zwischen Lehrgang und Prüfung).
 * § 30a Abs 3 (Bestätigung der Echtheit), Abs 7 und 8a (Inhalt und Begründung der Vorschreibung), Abs 11 (Sprachkenntnisse, als
   Voraussetzung der Berufsausübung ohne Verfahrensregel).
 * § 30b Abs 3 und 4 (sinngemäße Anwendung des § 30a, Berufsbezeichnung).
@@ -70,12 +83,14 @@ def ab2016 : Datum := ⟨2016, 6, 8⟩
 
 /-- § 28 Abs 4: Darf ein in einem anderen Staat niedergelassener Bergführer am `stichtag` vorübergehend und gelegentlich in
 Niederösterreich tätig sein? `niedergelassen`: rechtmäßig als Bergführer in einem Mitgliedstaat oder gleichgestellten Staat
-niedergelassen; `monateInZehnJahren`: Monate der Tätigkeit dort in den zehn Jahren davor. `none` bei mehr als 120 Monaten. -/
-def bergfuehrerAuswaerts (stichtag : Datum) (niedergelassen reglementiert : Bool) (gelegentlich : Wertung)
-    (monateInZehnJahren : Nat) : Option Wertung :=
+niedergelassen; `monateInZehnJahren`: Monate der Tätigkeit dort in den zehn Jahren davor. Die zwei Jahre sind verlangt, wenn der
+Beruf oder die Ausbildung nicht reglementiert ist. Zum Unionsrecht siehe Kopf, Spannungen. `none` bei mehr als 120 Monaten. -/
+def bergfuehrerAuswaerts (stichtag : Datum) (niedergelassen berufReglementiert ausbildungReglementiert : Bool)
+    (gelegentlich : Wertung) (monateInZehnJahren : Nat) : Option Wertung :=
   if 120 < monateInZehnJahren then none
   else if Datum.lt stichtag ab2016 then some offen
-  else some (und (und (ofBool niedergelassen) (ofBool (reglementiert || decide (24 ≤ monateInZehnJahren)))) gelegentlich)
+  else some (und (und (ofBool niedergelassen)
+    (ofBool ((berufReglementiert && ausbildungReglementiert) || decide (24 ≤ monateInZehnJahren)))) gelegentlich)
 
 /-- § 28 Abs 5: die Nachweise, die der erstmaligen Meldung anzuschließen sind; Nummern der Ziffern. Z 4 (Berufserfahrung) nur, wenn
 der Beruf am Niederlassungsort nicht reglementiert ist. -/
@@ -101,7 +116,8 @@ def imAnwendungsbereich : Angehoerigkeit → Bool
   | .drittstaatSonst => false
   | _ => true
 
-/-- Was Berufspraxis oder lebenslanges Lernen vom wesentlichen Unterschied ausgleichen (§ 30a Abs 8). -/
+/-- Was Berufspraxis oder lebenslanges Lernen vom wesentlichen Unterschied ausgleichen (§ 30a Abs 8). Gezählt werden nur Kenntnisse,
+Fähigkeiten und Kompetenzen, die hierfür von einer einschlägigen Stelle formell als gültig anerkannt wurden. -/
 inductive Ausgleich where
   | voll
   | teilweise
@@ -137,19 +153,21 @@ inductive Anerkennung where
   deriving DecidableEq, Repr
 
 /-- § 30a Abs 1, 6, 8 und 10: Bescheid über die Gestattung. `andereLandAnerkannt` (Abs 10), `nachweise`: Ausbildungsnachweise nach
-Art. 13 der Richtlinie, `massnahme`: das Ergebnis von `massnahmeZulaessig`. Vor dem 8. Juni 2016 `offen`. -/
-def anerkennung (stichtag : Datum) (person : Angehoerigkeit) (andereLandAnerkannt nachweise massnahme : Wertung) : Anerkennung :=
+Art. 13 der Richtlinie, `unterlagenAbs2`: die weiteren Unterlagen nach Abs 2 liegen vor (fehlen sie, nennt das Gesetz keine
+Rechtsfolge: `offen`), `massnahme`: das Ergebnis von `massnahmeZulaessig`. Vor dem 8. Juni 2016 `offen`. -/
+def anerkennung (stichtag : Datum) (person : Angehoerigkeit) (andereLandAnerkannt nachweise unterlagenAbs2 massnahme : Wertung) :
+    Anerkennung :=
   if Datum.lt stichtag ab2016 then .offen
   else match andereLandAnerkannt with
   | ja => .gestatten
   | _ =>
     let basis : Anerkennung :=
       if !imAnwendungsbereich person then .nichtNachAbs1
-      else match nachweise, massnahme with
-        | ja, nein => .gestatten
-        | ja, ja => .massnahme
-        | nein, _ => .nichtNachAbs1
-        | _, _ => .offen
+      else match nachweise, unterlagenAbs2, massnahme with
+        | ja, ja, nein => .gestatten
+        | ja, _, ja => .massnahme
+        | nein, _, _ => .nichtNachAbs1
+        | _, _, _ => .offen
     if andereLandAnerkannt = Wertung.offen ∧ basis ≠ .gestatten then .offen else basis
 
 /-- § 30a Abs 2 (Schlussteil): Ist ein Nachweis der körperlichen Eignung oder der Vertrauenswürdigkeit bei der Vorlage nicht älter
@@ -176,11 +194,14 @@ def pruefungsterminRechtzeitig (entscheidung tag : Datum) : Wertung :=
 
 /-- § 30b Abs 1 und 2: Ist eine Ausbildung für einen partiellen Berufszugang anzuerkennen? `imStaat`: in einem EU- oder
 EWR-Staat oder der Schweiz; Z 1 `voraussetzungenDort`, Z 2 `unterschiedZuGross`, Z 3 `trennbar`; `zwingendeGruende` nach Abs 2.
-Vor dem 8. Juni 2016 `offen`. -/
-def partiellerZugang (stichtag : Datum) (imStaat : Bool) (voraussetzungenDort unterschiedZuGross trennbar zwingendeGruende : Wertung) :
-    Wertung :=
+Vor dem 8. Juni 2016 `offen`. Für `person` außerhalb des Kreises des § 30a Abs 1 höchstens `offen` (§ 30b Abs 3 wendet § 30a
+sinngemäß an). -/
+def partiellerZugang (stichtag : Datum) (person : Angehoerigkeit) (imStaat : Bool)
+    (voraussetzungenDort unterschiedZuGross trennbar zwingendeGruende : Wertung) : Wertung :=
   if Datum.lt stichtag ab2016 then Wertung.offen
-  else und (und (und (und (ofBool imStaat) voraussetzungenDort) unterschiedZuGross) trennbar) (nicht zwingendeGruende)
+  else
+    let basis := und (und (und (und (ofBool imStaat) voraussetzungenDort) unterschiedZuGross) trennbar) (nicht zwingendeGruende)
+    if imAnwendungsbereich person then basis else und Wertung.offen basis
 
 /-! ## Sätze -/
 
@@ -195,33 +216,36 @@ theorem ohne_unterschied_keine_massnahme (a : Ausgleich) : massnahmeZulaessig ne
 
 /-- **Satz (Anerkennung anderer Länder):** Ist die Qualifikation in einem anderen Bundesland anerkannt, ist sie zu gestatten, ohne
 Rücksicht auf Staatsangehörigkeit, Nachweise oder Ausgleichsbedarf (Stichtag ab 8. Juni 2016). -/
-theorem anderes_bundesland_genuegt (s : Datum) (h : Datum.lt s ab2016 = false) (p : Angehoerigkeit) (n m : Wertung) :
-    anerkennung s p ja n m = .gestatten := by
+theorem anderes_bundesland_genuegt (s : Datum) (h : Datum.lt s ab2016 = false) (p : Angehoerigkeit) (n u m : Wertung) :
+    anerkennung s p ja n u m = .gestatten := by
   simp [anerkennung, h]
 
 /-- **Satz (zwingende Gründe gehen vor):** Steht fest, dass zwingende Gründe des Allgemeininteresses die Verweigerung
 rechtfertigen, gibt es keinen partiellen Zugang, auch wenn alle drei Voraussetzungen vorliegen. -/
-theorem zwingende_gruende_gehen_vor (s : Datum) (h : Datum.lt s ab2016 = false) (i : Bool) (a b c : Wertung) :
-    partiellerZugang s i a b c ja = nein := by
+theorem zwingende_gruende_gehen_vor (s : Datum) (h : Datum.lt s ab2016 = false) (p : Angehoerigkeit) (i : Bool)
+    (a b c : Wertung) : partiellerZugang s p i a b c ja = nein := by
   unfold partiellerZugang
   rw [h]
-  cases i <;> cases a <;> cases b <;> cases c <;> rfl
+  cases p <;> cases i <;> cases a <;> cases b <;> cases c <;> rfl
 
-/-- **Satz (reglementierter Beruf):** Ist der Beruf am Niederlassungsort reglementiert, spielt die Berufserfahrung keine Rolle. -/
+/-- **Satz (Beruf und Ausbildung reglementiert):** Sind beide am Niederlassungsort reglementiert, spielt die Berufserfahrung keine
+Rolle. -/
 theorem reglementiert_ohne_erfahrung (s : Datum) (n : Bool) (g : Wertung) (m : Nat) (hm : m ≤ 120) :
-    bergfuehrerAuswaerts s n true g m = bergfuehrerAuswaerts s n true g 0 := by
+    bergfuehrerAuswaerts s n true true g m = bergfuehrerAuswaerts s n true true g 0 := by
   have a : ¬ 120 < m := by omega
   simp [bergfuehrerAuswaerts, a]
 
 /-! ## Beispiele -/
 
-example : bergfuehrerAuswaerts ⟨2026, 7, 1⟩ true false ja 24 = some ja := by decide
-example : bergfuehrerAuswaerts ⟨2026, 7, 1⟩ true false ja 23 = some nein := by decide
-example : bergfuehrerAuswaerts ⟨2026, 7, 1⟩ true true ja 0 = some ja := by decide
-example : bergfuehrerAuswaerts ⟨2026, 7, 1⟩ false true ja 120 = some nein := by decide
-example : bergfuehrerAuswaerts ⟨2026, 7, 1⟩ true true offen 0 = some offen := by decide
-example : bergfuehrerAuswaerts ⟨2016, 6, 7⟩ true true ja 0 = some offen := by decide
-example : bergfuehrerAuswaerts ⟨2026, 7, 1⟩ true true ja 121 = none := by decide
+example : bergfuehrerAuswaerts ⟨2026, 7, 1⟩ true false false ja 24 = some ja := by decide
+example : bergfuehrerAuswaerts ⟨2026, 7, 1⟩ true false false ja 23 = some nein := by decide
+example : bergfuehrerAuswaerts ⟨2026, 7, 1⟩ true true true ja 0 = some ja := by decide
+/-- Beruf reglementiert, Ausbildung nicht: die zwei Jahre gelten (Wortlaut „oder“). -/
+example : bergfuehrerAuswaerts ⟨2026, 7, 1⟩ true true false ja 0 = some nein := by decide
+example : bergfuehrerAuswaerts ⟨2026, 7, 1⟩ false true true ja 120 = some nein := by decide
+example : bergfuehrerAuswaerts ⟨2026, 7, 1⟩ true true true offen 0 = some offen := by decide
+example : bergfuehrerAuswaerts ⟨2016, 6, 7⟩ true true true ja 0 = some offen := by decide
+example : bergfuehrerAuswaerts ⟨2026, 7, 1⟩ true true true ja 121 = none := by decide
 
 example : meldungsNachweise true = [1, 2, 3] := rfl
 example : meldungsNachweise false = [1, 2, 3, 4] := rfl
@@ -238,13 +262,16 @@ example : lehrgangsdauerZulaessig ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ = some true 
 example : lehrgangsdauerZulaessig ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ = some false := by decide
 example : lehrgangsdauerZulaessig ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = none := by decide
 
-example : anerkennung ⟨2026, 7, 1⟩ .eu nein ja nein = .gestatten := by decide
-example : anerkennung ⟨2026, 7, 1⟩ .eu nein ja ja = .massnahme := by decide
-example : anerkennung ⟨2026, 7, 1⟩ .eu nein nein nein = .nichtNachAbs1 := by decide
-example : anerkennung ⟨2026, 7, 1⟩ .drittstaatSonst nein ja nein = .nichtNachAbs1 := by decide
-example : anerkennung ⟨2026, 7, 1⟩ .drittstaatSonst offen ja nein = .offen := by decide
-example : anerkennung ⟨2026, 7, 1⟩ .eu offen ja nein = .gestatten := by decide
-example : anerkennung ⟨2016, 6, 7⟩ .eu nein ja nein = .offen := by decide
+example : anerkennung ⟨2026, 7, 1⟩ .eu nein ja ja nein = .gestatten := by decide
+example : anerkennung ⟨2026, 7, 1⟩ .eu nein ja ja ja = .massnahme := by decide
+example : anerkennung ⟨2026, 7, 1⟩ .eu nein nein ja nein = .nichtNachAbs1 := by decide
+example : anerkennung ⟨2026, 7, 1⟩ .drittstaatSonst nein ja ja nein = .nichtNachAbs1 := by decide
+example : anerkennung ⟨2026, 7, 1⟩ .drittstaatSonst offen ja ja nein = .offen := by decide
+example : anerkennung ⟨2026, 7, 1⟩ .eu offen ja ja nein = .gestatten := by decide
+example : anerkennung ⟨2016, 6, 7⟩ .eu nein ja ja nein = .offen := by decide
+
+/-- Ohne die Unterlagen nach Abs 2 keine sichere Gestattung. -/
+example : anerkennung ⟨2026, 7, 1⟩ .eu nein ja nein nein = .offen := by decide
 
 example : nachweisJungGenug ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = some true := by decide
 example : nachweisJungGenug ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ = some false := by decide
@@ -259,10 +286,12 @@ example : entscheidungsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 7, 3⟩ = nein := by
 example : pruefungsterminRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 9, 2⟩ = ja := by decide
 example : pruefungsterminRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ = nein := by decide
 
-example : partiellerZugang ⟨2026, 7, 1⟩ true ja ja ja nein = ja := by decide
-example : partiellerZugang ⟨2026, 7, 1⟩ false ja ja ja nein = nein := by decide
-example : partiellerZugang ⟨2026, 7, 1⟩ true ja ja offen nein = offen := by decide
-example : partiellerZugang ⟨2026, 7, 1⟩ true offen ja ja ja = nein := by decide
-example : partiellerZugang ⟨2016, 1, 1⟩ true ja ja ja nein = offen := by decide
+example : partiellerZugang ⟨2026, 7, 1⟩ .eu true ja ja ja nein = ja := by decide
+example : partiellerZugang ⟨2026, 7, 1⟩ .eu false ja ja ja nein = nein := by decide
+example : partiellerZugang ⟨2026, 7, 1⟩ .eu true ja ja offen nein = offen := by decide
+example : partiellerZugang ⟨2026, 7, 1⟩ .eu true offen ja ja ja = nein := by decide
+example : partiellerZugang ⟨2016, 1, 1⟩ .eu true ja ja ja nein = offen := by decide
+
+example : partiellerZugang ⟨2026, 7, 1⟩ .drittstaatSonst true ja ja ja nein = offen := by decide
 
 end AustrianLawLean.NOeSportG.Anerkennung

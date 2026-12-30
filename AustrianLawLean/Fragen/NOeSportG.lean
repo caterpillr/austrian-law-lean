@@ -55,7 +55,7 @@ Kinder und Wahlkinder (§ 20 Abs 1 NÖ Sportgesetz). -/
 theorem frage_fortbetrieb_lebensgefaehrte : fortbetriebsberechtigt .andere true = false := by
   decide
 
-/-- **Frage:** Der Geschäftsführer Ihrer Schischule in Niederösterreich geht am 15. Juni 2026. Haben Sie bis 1. Dezember 2026 Zeit, einen
+/-- **Frage:** Der Geschäftsführer der Gesellschaft, die Ihre Schischule in Niederösterreich betreibt, geht am 15. Juni 2026. Haben Sie bis 1. Dezember 2026 Zeit, einen
 neuen zu bestellen?
 **Antwort:** Ja. Wer zwischen Mai und Oktober ausscheidet, muss bis 1. Dezember ersetzt werden, und für Juni gilt das eindeutig (§ 20
 Abs 4 NÖ Sportgesetz). -/
@@ -74,9 +74,9 @@ theorem frage_vertreter_23 :
 /-- **Frage:** Sie sind in einem anderen EU-Staat als Bergführer niedergelassen, der Beruf ist dort nicht geregelt, und Sie haben in den
 letzten zehn Jahren 18 Monate dort gearbeitet. Dürfen Sie gelegentlich in Niederösterreich führen, ohne eine niederösterreichische Befugnis?
 **Antwort:** Nein, nicht nach dieser Bestimmung. Ohne Berufsreglementierung braucht es mindestens zwei Jahre Tätigkeit in den letzten zehn
-Jahren (§ 28 Abs 4 NÖ Sportgesetz). -/
+Jahren; die EU-Richtlinie nennt allerdings nur ein Jahr, was hier vorgehen kann (§ 28 Abs 4 NÖ Sportgesetz). -/
 theorem frage_bergfuehrer_auswaerts :
-    bergfuehrerAuswaerts ⟨2026, 7, 1⟩ true false ja 18 = some nein := by
+    bergfuehrerAuswaerts ⟨2026, 7, 1⟩ true false false ja 18 = some nein := by
   decide
 
 /-- **Frage:** Sie haben in Niederösterreich am 2. März 2026 die Anerkennung Ihrer ausländischen Schilehrerausbildung beantragt. Muss die
@@ -87,16 +87,16 @@ theorem frage_anerkennung_frist : entscheidungsfristOffen ⟨2026, 3, 2⟩ ⟨20
   decide
 
 /-- **Frage:** Sie bekommen in Niederösterreich nach der Anerkennung Ihrer Ausbildung eine Prüfung vorgeschrieben, obwohl Ihre
-Berufserfahrung den Unterschied ganz ausgleicht. Darf die Behörde das?
+Berufserfahrung, die eine zuständige Stelle formell anerkannt hat, den Unterschied ganz ausgleicht. Darf die Behörde das?
 **Antwort:** Nein. Sie muss prüfen, ob die erworbenen Kenntnisse den Unterschied ausgleichen, und dabei verhältnismäßig vorgehen (§ 30a
 Abs 8 NÖ Sportgesetz). -/
 theorem frage_noesportg_ausgleich : massnahmeZulaessig ja ja .voll = nein := by
   decide
 
-/-- **Frage:** Sie haben in Niederösterreich den Europäischen Berufsausweis als Bergführer beantragt, der gemeinsame Ausbildungsrahmen passt,
-Ihre Unterlagen sind vollständig, und nach einem Monat und einem Tag ist nichts geschehen. Gilt der Ausweis als ausgestellt?
-**Antwort:** Ja, wenn die Frist nicht verlängert wurde. Dann gilt er nach Ablauf des Monats als ausgestellt (§ 30f Abs 6 und 7 NÖ
-Sportgesetz). -/
+/-- **Frage:** Ihr Antrag auf den Europäischen Berufsausweis als Bergführer ist über die Behörde Ihres Herkunftsstaates am 1. Juni 2026 bei
+der niederösterreichischen Landesregierung eingelangt. Der gemeinsame Ausbildungsrahmen passt, die Unterlagen sind vollständig, und bis
+2. Juli 2026 ist nichts geschehen. Gilt der Ausweis als ausgestellt?
+**Antwort:** Ja, wenn die Frist nicht verlängert wurde. Die Behörde hatte einen Monat Zeit (§ 30f Abs 6 und 7 NÖ Sportgesetz). -/
 theorem frage_ausweis_fiktion :
     fiktion .abs3 ⟨2026, 6, 1⟩ ⟨2026, 7, 2⟩ keine none ja = ja := by
   decide
@@ -106,6 +106,13 @@ dass es einen Helm trägt?
 **Antwort:** Ja. Das gilt außerhalb von Hausgärten auf Flächen, die keine Straßen mit öffentlichem Verkehr sind, für Kinder unter 15,
 auch wenn sie nur mitgenommen werden (§ 26c NÖ Sportgesetz). -/
 theorem frage_noesportg_helm_rad : helmRad ⟨2016, 3, 1⟩ ⟨2026, 6, 1⟩ true true false = some true := by
+  decide
+
+/-- **Frage:** Ihre Befugnis als Bergführer in Niederösterreich beruht auf Ihrer Haftpflichtversicherung, die inzwischen ausgelaufen ist.
+Muss die Behörde die Befugnis entziehen?
+**Antwort:** Ja. Fällt eine Voraussetzung für die Verleihung nachträglich weg, ist die Befugnis zu entziehen (§ 30 Abs 2 NÖ
+Sportgesetz). -/
+theorem frage_noesportg_bergfuehrer_entzug : bergfuehrerEntzug ⟨2026, 6, 1⟩ ja nein = ja := by
   decide
 
 end AustrianLawLean.Fragen.NOeSportG

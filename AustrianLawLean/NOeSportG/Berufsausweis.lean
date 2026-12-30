@@ -41,7 +41,8 @@ sind nicht gelesen.
    möglicherweise (`behoerdenfrist`, samt Frühjahr 2020); im Zweifel `offen`.
 2. **Verlängerung (§ 30f Abs 6).** Die erste Verlängerung wirkt nur, wenn sie höchstens zwei Wochen beträgt und mitgeteilt ist;
    die zweite setzt die erste, höchstens zwei Wochen und zwingende Gründe voraus. Ob eine zu lange oder nicht mitgeteilte
-   Verlängerung trotzdem wirkt, sagt der Text nicht: `offen`.
+   Verlängerung trotzdem wirkt, sagt der Text nicht: `offen`. Annahme: Eine Verlängerung wird vor Ablauf der laufenden Frist
+   verfügt und mitgeteilt.
 3. **Fiktion (§ 30f Abs 7).** Hat die Behörde innerhalb der Frist ausgestellt oder eine bedingte Anerkennung nach Abs 4 Satz 2
    ausgesprochen, tritt sie nicht ein. Weist sie nach Abs 5 ab, sagt Abs 7 nicht, ob die Fiktion eintritt (er nennt nur Ausstellung
    und Abs 4 Satz 2): `offen`. Die Fiktion setzt voraus, dass die Unterlagen vollständig sind (Lesart; sonst `offen`).
@@ -96,11 +97,11 @@ inductive Weg where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 30f Abs 3 und 4: `rahmen`: ein gemeinsamer Ausbildungsrahmen oder eine gemeinsame Prüfung besteht und die Ausbildung
+/-- § 30f Abs 1, 3 und 4: `ausbildungAnerkannt`: Abs 1 („darf nur“) verlangt eine anerkannte Ausbildung im Sinne des § 30a; `rahmen`: ein gemeinsamer Ausbildungsrahmen oder eine gemeinsame Prüfung besteht und die Ausbildung
 entspricht ihm; `anerkennung`: die Voraussetzungen nach § 30a sind erfüllt. -/
-def weg (rahmen anerkennung : Wertung) : Weg :=
+def weg (ausbildungAnerkannt rahmen anerkennung : Wertung) : Weg :=
   match rahmen with
-  | ja => .ausstellen
+  | ja => if ausbildungAnerkannt = Wertung.ja then .ausstellen else .offen
   | nein => match anerkennung with
     | ja => .ausstellen
     | nein => .bedingtAnerkennen
@@ -184,11 +185,13 @@ def fiktion (fall : Fall) (einlangen tag : Datum) (v : Verlaengerung) (erledigt 
     (unterlagenVollstaendig : Wertung) : Wertung :=
   if Datum.lt einlangen ab2016 then offen
   else
+    let amTag := ausstellungsfristOffen fall einlangen tag v
     let ablauf : Wertung :=
-      match ausstellungsfristOffen fall einlangen tag v with
+      match amTag with
       | ja => nein
       | nein => if unterlagenVollstaendig = ja then ja else offen
       | Wertung.offen => offen
+    if amTag = ja then nein else
     match erledigt with
     | none => ablauf
     | some (d, art) =>
@@ -215,6 +218,7 @@ def entscheidungsEnde (einlangen : Datum) (maengelfristEnde : Option Datum) : Da
 def saeumnisbeschwerde (einlangen tag : Datum) (maengelfristEnde : Option Datum) (entschieden : Bool) : Wertung :=
   if entschieden then nein
   else if Datum.lt einlangen ab2016 then offen
+  else if Datum.lt (maengelfristEnde.getD einlangen) einlangen then offen
   else match behoerdenfrist einlangen (entscheidungsEnde einlangen maengelfristEnde) tag with
     | ja => nein
     | nein => ja
@@ -227,9 +231,9 @@ def gerichtsfristOffen (beschwerde tag : Datum) : Wertung :=
 
 /-! ## Sätze -/
 
-/-- **Satz (gemeinsamer Rahmen):** Entspricht die Ausbildung einem gemeinsamen Rahmen, wird ausgestellt, was auch immer die
-Anerkennung nach § 30a ergäbe. -/
-theorem rahmen_genuegt (a : Wertung) : weg ja a = .ausstellen := rfl
+/-- **Satz (gemeinsamer Rahmen und anerkannte Ausbildung):** Dann wird ausgestellt, was auch immer die Anerkennungsprüfung nach Abs
+4 ergäbe. -/
+theorem rahmen_genuegt (a : Wertung) : weg ja ja a = .ausstellen := rfl
 
 /-- **Satz (Abweisung bei fehlenden Voraussetzungen):** Fehlen die Voraussetzungen nach Abs 1 oder 2, ist abzuweisen, auch ohne
 Zweifel und ohne offenes Ersuchen. -/
@@ -243,6 +247,13 @@ theorem ausgestellt_in_der_frist_keine_fiktion (fall : Fall) (einlangen tag d : 
     (hfrist : ausstellungsfristOffen fall einlangen d v = ja) :
     fiktion fall einlangen tag v (some (d, .ausgestellt)) u = nein := by
   simp [fiktion, h2016, htag, hfrist]
+
+/-- **Satz (vor Fristablauf keine Fiktion):** Läuft die Frist am Tag noch, ist die Fiktion nicht eingetreten, auch wenn schon
+abgewiesen wurde. -/
+theorem vor_fristablauf_keine_fiktion (fall : Fall) (einlangen tag : Datum) (v : Verlaengerung)
+    (e : Option (Datum × Erledigung)) (u : Wertung) (h2016 : Datum.lt einlangen ab2016 = false)
+    (h : ausstellungsfristOffen fall einlangen tag v = ja) : fiktion fall einlangen tag v e u = nein := by
+  simp [fiktion, h2016, h]
 
 /-- **Satz (ohne vollständige Unterlagen keine sichere Fiktion):** Ohne Erledigung und ohne festgestellte Vollständigkeit ist das
 Ergebnis nie `ja`. -/
@@ -268,9 +279,10 @@ example : bestaetigungsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 3, 10⟩ = nein := b
 example : echtheitsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = ja := by decide
 example : echtheitsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 4, 3⟩ = nein := by decide
 
-example : weg nein ja = .ausstellen := rfl
-example : weg nein nein = .bedingtAnerkennen := rfl
-example : weg offen nein = .offen := rfl
+example : weg ja nein ja = .ausstellen := rfl
+example : weg ja nein nein = .bedingtAnerkennen := rfl
+example : weg ja offen nein = .offen := rfl
+example : weg nein ja ja = .offen := rfl
 
 example : abzuweisen ja true true nein = ja := by decide
 example : abzuweisen ja true false nein = nein := by decide
@@ -299,6 +311,7 @@ example : fiktion .abs3 ⟨2026, 6, 1⟩ ⟨2026, 7, 2⟩ keine none offen = off
 example : fiktion .abs3 ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ keine (some (⟨2026, 6, 15⟩, .ausgestellt)) ja = nein := by decide
 example : fiktion .abs4 ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ keine (some (⟨2026, 6, 15⟩, .bedingtAnerkannt)) ja = nein := by decide
 example : fiktion .abs4 ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ keine (some (⟨2026, 6, 15⟩, .abgewiesen)) ja = offen := by decide
+example : fiktion .abs4 ⟨2026, 6, 1⟩ ⟨2026, 6, 20⟩ keine (some (⟨2026, 6, 15⟩, .abgewiesen)) ja = nein := by decide
 /-- Eine Abweisung nach Fristablauf hebt die eingetretene Fiktion nicht auf. -/
 example : fiktion .abs3 ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ keine (some (⟨2026, 8, 3⟩, .abgewiesen)) ja = ja := by decide
 
@@ -307,6 +320,7 @@ example : entscheidungsEnde ⟨2026, 3, 2⟩ none = ⟨2026, 3, 30⟩ := by deci
 example : saeumnisbeschwerde ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ none false = nein := by decide
 example : saeumnisbeschwerde ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ none false = ja := by decide
 example : saeumnisbeschwerde ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ (some ⟨2026, 3, 16⟩) false = nein := by decide
+example : saeumnisbeschwerde ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ (some ⟨2026, 3, 1⟩) false = offen := by decide
 /-- Sechs Wochen ab dem 2. März: Montag, 13. April. -/
 example : gerichtsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 4, 13⟩ = ja := by decide
 example : gerichtsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ = nein := by decide
