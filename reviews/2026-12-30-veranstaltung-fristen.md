@@ -29,3 +29,4 @@ Jede Frist am Wortlaut im RIS gelesen, Fassung vom 30. Dezember 2026 und vom 2. 
 
 * `lake build --wfail` für das neue Modul (mit allen Modulen, die es importiert).
 * Mutation von `dauer`: 34 von 34 gültigen Mutanten getötet. `beginn` und `frei` prüft nur der Vergleich mit der Seite.
+* Alle 69 Prüfungen ohne Lean fehlerfrei; `stellen.py` 0 Fehler, 217 Warnungen.
