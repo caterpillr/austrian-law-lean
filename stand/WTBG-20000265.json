@@ -1,0 +1,115 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000265",
+  "indizes": [
+    "60 Gesundheits- und Sozialrecht (S)",
+    "60/20 Jugendschutz und Jugendwohlfahrt, Kindertagesheimwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "WTBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000265",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40012541",
+      "hash": "sha256:52501ef1886e647635d45db0df89c77350d21fb2ea1289937b0c738580de91e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrTBG/Gesetz.lean"
+      ],
+      "notiz": "Abs 1; frühere Fassung ab 23. 10. 2010 nicht verglichen"
+    },
+    {
+      "kurz": "WTBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000265",
+      "art": "§",
+      "nummer": "1a",
+      "dokumentnummer": "LWI40015666",
+      "hash": "sha256:e9628bab729fa1acc630734690ea6ae1d1a690dbb92e0b8486bd1b73db33acaf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrTBG/Gesetz.lean"
+      ],
+      "notiz": "Abs 3; Fassung ab 10. 12. 2022"
+    },
+    {
+      "kurz": "WTBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000265",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40015668",
+      "hash": "sha256:3ffdd9c401b91feff62771d0e4d182d2337e50def18c25fb952d843d5614c27f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrTBG/Gesetz.lean"
+      ],
+      "notiz": "Abs 1 bis 3; Fassung ab 10. 12. 2022"
+    },
+    {
+      "kurz": "WTBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000265",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40012544",
+      "hash": "sha256:5a8d08615ea58c225e1af25cb5618b0e0fcda7eacaa8707689fa785eb183d866",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrTBG/Gesetz.lean"
+      ],
+      "notiz": "Abs 1 Satz 1; Fassung ab 3. 3. 2018"
+    },
+    {
+      "kurz": "WTBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000265",
+      "art": "§",
+      "nummer": "7a",
+      "dokumentnummer": "LWI40016943",
+      "hash": "sha256:fade90b43ee8bfdec8b29816f5f40a302189ac66e8a2c5cfaf02cdaf4527898d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrTBG/Gesetz.lean"
+      ],
+      "notiz": "Abs 9; Fassung ab 22. 10. 2024"
+    },
+    {
+      "kurz": "WTBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000265",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40016944",
+      "hash": "sha256:1515c2ac8d87a8131ac537dd2ed7c439cff03294ee066170d0dd66c9b098d646",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrTBG/Gesetz.lean"
+      ],
+      "notiz": "Abs 1 Höchstbetrag; Fassung ab 22. 10. 2024"
+    },
+    {
+      "kurz": "WTBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000265",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LWI40005006",
+      "hash": "sha256:f20a1572d01e52b4d5305e9fbeaeb9ac4ba2b94854d9699864b7f081e20a0079",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrTBG/Gesetz.lean"
+      ],
+      "notiz": "Abs 2 Betrag 2 100 Euro ab 1. 1. 2002"
+    }
+  ]
+}
