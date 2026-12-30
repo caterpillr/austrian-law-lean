@@ -55,6 +55,9 @@ COVID-19-Hemmungen sind hier nicht gerechnet.
 
 ## Nicht modelliert
 
+* § 22a Abs 3 Z 1: der Austritt innerhalb der Schutzfrist nach der Geburt (nur die Frist bei Karenz und die acht Wochen nach der
+  Übernahme sind gerechnet).
+* § 22a Abs 3 Z 2: das Höchstalter des Kindes ist keine Eingabe.
 * § 22a Abs 4a (Austritt während Teilzeit; Entgelt aus dem Durchschnitt der letzten fünf Jahre): die Bemessung des Entgelts ist
   eine Eingabe.
 * § 22a Abs 6 (Anrechnung von Versorgungsleistungen nach Vereinbarungen) und Abs 3 letzter Satz (geringfügige Zeiten): Die Dauer
