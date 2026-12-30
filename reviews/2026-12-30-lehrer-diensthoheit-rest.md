@@ -29,3 +29,28 @@ Geprüft gegen die am 30. 12. 2026 abgerufenen Gesetzestexte (ohne RIS-Suche, oh
 - **F20** `OoeLDHG`: Der Titel nennt „Beschluss der Kommissionen“, § 9 Abs 6 (Anwesenheit, Mehrheit, Stimme des Vorsitzes) ist aber nicht gerechnet; die Begründung in „Nicht modelliert“ deckt ihn nicht.
 
 Ohne Fund: Fragen beginnen mit Ja/Nein und nennen die Bestimmung; Funktionsdauer Stmk (5 bzw. 4 Jahre), Sechswochengrenze (12./13. 4. 2025), § 10 Abs 7 OÖ (15./16. 5. 2025), Einstimmigkeit bei Entlassung.
+
+## Erledigung
+
+| Befund | Erledigung |
+| --- | --- |
+| F1 | Eingabe `rechtzeitigRechtmaessig`; späte Vorschläge geben `ja` (Stmk) |
+| F2 | Eingabe `dringend`; ohne Dringlichkeit `nein` (Tirol) |
+| F3 | Eingabe `abgegeben` meint bis zum Fristende abgegeben (Tirol) |
+| F4 | Lesart im Baustein `Sperren` benannt, Rechtskraft bei Tirol offen |
+| F5 | Eingabe `nichtVorgeschlagen` (Oö) |
+| F6 | „schriftlich“ aus dem Kopf gestrichen (Oö) |
+| F7 | Grenztag einheitlich `offen`, danach `nein` (Oö) |
+| F8 | Gleichstand nur für zwei zu zwei bewiesen; leere Stimmenzahl `offen` (Stmk) |
+| F9 | Kopf korrigiert (Stmk) |
+| F10 | Kopf korrigiert (Tirol) |
+| F11 | Beispiel ohne Zahl der Senatsmitglieder (Fragen) |
+| F12 | `strafSperreWertung` mit `strafe ≤ am` (Sperren) |
+| F13 | Lesart Laienrichter präzisiert (Tirol) |
+| F14 | Eingabe-Beschreibung präzisiert, Regel nicht erweitert (Tirol) |
+| F15 | offen belassen: die Lesart verlangt beide Gruppen |
+| F16 | Zitat § 12 Abs 9 korrigiert (Stmk; Fund des Lesers: „sechs Wochen“) |
+| F17 | Nicht modelliert ergänzt (Stmk) |
+| F18 | Lesart benannt (Stmk) |
+| F19 | Ruhefakten, Nicht-modelliert-Angaben korrigiert (Tirol) |
+| F20 | Titel des Oö-Moduls korrigiert |
