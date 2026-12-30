@@ -2,7 +2,7 @@
 
 [← Sozialversicherung](sozialversicherung-diagramme.md)
 
-Beim Wahlarzt zahlen Sie selbst und reichen die Rechnung bei der Kasse ein. Hier sehen Sie, was Sie zurückbekommen und bis wann. Die Regeln stehen in den §§ 102, 131, 131a und 131b des Allgemeinen Sozialversicherungsgesetzes (ASVG). Stand 30. Dezember 2026.
+Beim Wahlarzt zahlen Sie selbst und reichen die Rechnung bei der Kasse ein. Hier sehen Sie, was Sie zurückbekommen und bis wann. Die Regeln stehen in den §§ 32b, 102, 131, 131a und 131b des Allgemeinen Sozialversicherungsgesetzes (ASVG). Stand 30. Dezember 2026.
 
 ## Bild 1: Wie viel?
 
@@ -18,15 +18,16 @@ Beim Wahlarzt zahlen Sie selbst und reichen die Rechnung bei der Kasse ein. Hier
 
 * **80 Prozent** bedeuten 80 Prozent dessen, was die Kasse einem Vertragspartner für dieselbe Leistung zahlt, nicht 80 Prozent Ihrer Rechnung (§ 131 Abs 1). Was darüber liegt, tragen Sie selbst. Dass die Kasse nie mehr erstattet, als Sie bezahlt haben, steht in den Satzungen der Kassen.
 * **Physiotherapie, Logopädie, Ergotherapie, Psychotherapie, klinische Psychologie und Heilmasseur** sind der ärztlichen Hilfe gleichgestellt, zum Teil nur mit ärztlicher Verschreibung oder Untersuchung (§ 135 Abs 1). Fragen Sie die Kasse vor der ersten Behandlung.
+* **Verschreibung und Bewilligung:** Für manche Medikamente, Behandlungen und Untersuchungen verlangt die Kasse eine ärztliche Verschreibung oder eine Bewilligung vorab. Fragen Sie vorher.
 * **Mehr bei Versorgungslücken:** Die Satzung kann bis zu 100 Prozent vorsehen, wenn es zu wenige Vertragspartner gibt (§ 131 Abs 6).
 * **Tumorbestrahlung mit Protonen oder Kohlenstoffionen:** Hier gibt es einen Zuschuss (§ 131b Abs 2).
-* **Einreichen:** Rechnung und Zahlungsbeleg, online oder per Post. Manche Ordinationen reichen für Sie ein, fragen Sie nach.
+* **Einreichen:** Freiberuflich tätige Ärztinnen und Ärzte und ärztliche Gruppenpraxen müssen die bezahlte Honorarnote mit Ihrer Zustimmung elektronisch an die Kasse schicken (§ 32b Abs 2; für Leistungen seit 1. Juli 2024), außer das ist nicht oder nur mit unverhältnismäßigem Aufwand möglich. Ab 2027 gilt das auch für Zahnärztinnen, Zahnärzte und Ambulatorien. Prüfen Sie, ob es geschehen ist. Sonst, und etwa bei Physiotherapie, reichen Sie Rechnung und Zahlungsbeleg selbst ein, online oder per Post.
 * **Behandlung im Ausland:** Nicht im Baum. Fragen Sie die Kasse nach der Europäischen Krankenversicherungskarte oder einem Abkommen, am besten vor der Reise.
 * **Ablehnung oder zu wenig:** Verlangen Sie einen Bescheid, siehe [Bescheid der ÖGK oder PVA](sv-bescheid-diagramm.md).
 
 ## Nicht im Baum
 
-Die Satzungen und Honorarordnungen der einzelnen Kassen, Zahnbehandlung, Heilbehelfe und Hilfsmittel, Ausland, Angehörige mit eigenem Anspruch.
+Die Satzungen und Honorarordnungen der einzelnen Kassen, Zahnbehandlung, Heilbehelfe und Hilfsmittel, Spital und Privatklinik (§ 150), Ausland, Angehörige mit eigenem Anspruch.
 
 ## Was bewiesen ist
 

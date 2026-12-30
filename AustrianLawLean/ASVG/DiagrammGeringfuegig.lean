@@ -33,7 +33,7 @@ Keine eigenen.
 Öffentlich Bedienstete und die übrigen Ausnahmen des § 5 Abs 1 Z 1 und 3 bis 19, Hausbesorger (nie geringfügig, § 5 Abs 3 Z 2), Dienstleistungsschecks, Selbständige, Abgaben des Dienstgebers
 außer dem Unfallbeitrag, Arbeiterkammerumlage, die Deckelung nach § 53a Abs 4.
 
-Mutation (30. Dezember 2026, `-j 1`): 71 gültige Mutanten, 43 getötet, 28 überlebt. Die Überlebenden sind vertauschte Verweisziele und Kastentexte (kein Satz hält sie fest), die Cent-Darstellung und Testdaten der Proben.
+Mutation (30. Dezember 2026, `-j 1`, vor der Nacharbeit nach dem Review): 71 gültige Mutanten, 43 getötet, 28 überlebt. Die Überlebenden sind vertauschte Verweisziele und Kastentexte (kein Satz hält sie fest), die Cent-Darstellung und Testdaten der Proben.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -80,7 +80,7 @@ inductive BlattV where
   deriving DecidableEq, Repr
 
 /-- Die Frage nach der Grenze, mit dem Betrag aus dem Modell (er gilt 2026 und 2027). -/
-def frageEin : String := "Bringt ein Job allein in einem\nvollen Monat mehr als\n" ++ euroCent grenze2027 ++ " (2026 und 2027)?"
+def frageEin : String := "Bringt ein Job allein in diesem\nMonat mehr als " ++ euroCent grenze2027 ++ "\n(2026 und 2027)? Für 1 Monat oder\nlänger vereinbart: im vollen Monat."
 
 def versichertBaum : Baum LageV BlattV :=
   .fragen2 "lehre" "Machen Sie eine Lehre?" LageV.lehre "NOR40264322" (lP `geringfuegig) .offen
@@ -92,7 +92,7 @@ def versichertBaum : Baum LageV BlattV :=
       (.blatt .offen))
 
 def BlattV.kasten : BlattV → Kasten
-  | .lehre => ⟨"v-lehre", "Voll versichert: Lehrlinge sind\nnie geringfügig beschäftigt.", .ende, "NOR40264322", lP `geringfuegig⟩
+  | .lehre => ⟨"v-lehre", "Im Lehrverhältnis voll versichert\n(nie geringfügig). Ein Nebenjob kann\ngeringfügig sein: drittes Bild.", .ende, "NOR40264322", lP `geringfuegig⟩
   | .voll => ⟨"v-voll", "In diesem Job voll versichert\n(Kranken, Unfall, Pension). Der\nDienstgeber meldet Sie an. Weitere\nkleine Jobs: drittes Bild.", .ende, "NOR40264322", lP `versicherung⟩
   | .zusammen => ⟨"v-zusammen", "Voll versichert, rückwirkend ab dem\nersten Jobbeginn im Monat. Mit einer\nMitteilung an die Kasse sind Sie schon ab\nden ersten eigenen Beiträgen geschützt.\nBeitrag: drittes Bild.", .ende, "NOR40172563", lM `beginn⟩
   | .nurUnfall => ⟨"v-unfall", "Nur unfallversichert: keine\nKranken- und Pensionsversicherung\naus diesen Jobs. Sie können sich\nselbst versichern: zweites Bild.", .ende, "NOR40276428", lP `versicherung⟩
@@ -123,7 +123,7 @@ inductive BlattS where
 def kosten : String := "Kosten: " ++ euroCent selbstversicherungBeitrag2026 ++ " (2026),\n" ++ euroCent selbstversicherungBeitrag2027 ++ " (2027) im Monat."
 
 def selbstBaum : Baum LageS BlattS :=
-  .fragen2 "sonst" "Sind Sie schon kranken- oder\npensionsversichert (Hauptjob,\nPension, Selbständigkeit)?" LageS.sonstPflicht "NOR40088140" (lP `selbstversicherungGeringfuegig) .offen
+  .fragen2 "sonst" "Sind Sie schon kranken- oder pensions-\nversichert (Hauptjob, AMS-Geld, Kinder-\nbetreuungsgeld, Pension, selbständig)?" LageS.sonstPflicht "NOR40088140" (lP `selbstversicherungGeringfuegig) .offen
     (.blatt .sonst)
     (.fragen2 "inland" "Wohnen Sie in Österreich?" LageS.inland "NOR40088140" (lP `selbstversicherungGeringfuegig) .offen
       (.fragen3 "aus" "Eigene Pension mit Bescheid, Arbeit\nim Ausland oder bei einer\ninternationalen Organisation, oder\neigene Versorgung eines freien Berufs?" LageS.ausgeschlossen "NOR40088140" (lF `ausgeschlossen19a)
@@ -134,7 +134,7 @@ def selbstBaum : Baum LageS BlattS :=
       (.blatt .ausland))
 
 def BlattS.kasten : BlattS → Kasten
-  | .sonst => ⟨"s-sonst", "Nicht möglich: Sie sind schon\nversichert. Die Kindererziehungs-\nTeilversicherung zählt nicht,\ndann fragen Sie die Kasse.", .ende, "NOR40088140", lF `zaehltAlsPflicht19a⟩
+  | .sonst => ⟨"s-sonst", "Nicht möglich: Sie sind schon\nversichert. Nur die Pensionszeit für\nKindererziehung allein zählt nicht.", .ende, "NOR40088140", lF `zaehltAlsPflicht19a⟩
   | .ausland => ⟨"s-ausland", "Nicht möglich: nur mit Wohnsitz\nin Österreich.", .ende, "NOR40088140", lP `selbstversicherungGeringfuegig⟩
   | .ausschluss => ⟨"s-aus", "Meist ausgeschlossen. Fragen Sie\ndie Kasse, welche Gruppe gemeint ist.", .ende, "NOR40088140", lF `ausgeschlossen19a⟩
   | .abBeginn => ⟨"s-beginn", "Antrag bei der Kasse: gilt ab dem\nersten Tag des Jobs.\n" ++ kosten, .ende, "NOR40088140", lF `beginnGeringfuegig⟩
@@ -184,7 +184,7 @@ theorem gfb_grenze_wie_modell :
     versicherung grenze2027 { art := .dienstnehmer, entgelt := grenze2027 } 0 = .nurUnfallversichert ∧
     versicherung grenze2027 { art := .dienstnehmer, entgelt := grenze2027 + 1 } 0 = .vollversichert ∧
     versicherung grenze2027 { art := .lehrling, entgelt := 1 } 0 = .vollversichert ∧
-    frageEin = "Bringt ein Job allein in einem\nvollen Monat mehr als\n551,10 € (2026 und 2027)?" ∧
+    frageEin = "Bringt ein Job allein in diesem\nMonat mehr als 551,10 €\n(2026 und 2027)? Für 1 Monat oder\nlänger vereinbart: im vollen Monat." ∧
     auswerten ⟨.ja, .nein, .nein⟩ versichertBaum = .lehre ∧ auswerten ⟨.nein, .ja, .nein⟩ versichertBaum = .voll := by
   decide +kernel
 

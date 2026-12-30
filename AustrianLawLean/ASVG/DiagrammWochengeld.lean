@@ -9,7 +9,7 @@ import AustrianLawLean.AlVG.KrankenversicherungLeistungsbezug
 # Entscheidungsbaum ‚Wochengeld: Bekomme ich es, wie lange und wie viel?‘
 
 Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 102 (`NOR12093566`), § 120 (`NOR40264344`), § 122 (`NOR40190883`),
-§ 138 (`NOR40276435`), § 162 (`NOR40262585`), § 163 (`NOR40262586`), § 166 (`NOR40154278`); AlVG: Art. 2 § 41 (`NOR40240907`).
+§ 138 (`NOR40276435`), § 162 (`NOR40262585`), § 163 (`NOR40262586`), § 166 (`NOR40154278`), § 19a (`NOR40088140`); AlVG: Art. 2 § 41 (`NOR40240907`).
 
 Drei Bilder: (1) Gibt es Wochengeld und nach welcher Regel (§§ 122, 138, 162, 163 ASVG, § 41 AlVG), (2) nur geringfügig oder nach dem Ende der Versicherung (§§ 122, 162 Abs 3b), (3) wie lange (§§ 120 Z 3, 162 Abs 1 und 2). Das Ruhen (§ 166) steht im Kasten beim Job und auf der Seite.
 Die Weichen kommen aus `ASVG.Wochengeld`, `ASVG.Mutterschaft157`, `ASVG.Schutzfrist122`, `ASVG.Auszahlung104` und `AlVG.KrankenversicherungLeistungsbezug`. Die Beschäftigungsverbote
@@ -33,7 +33,7 @@ Keine eigenen; der Ausschluss beim Rehabilitationsgeld folgt OGH RS0131923 (sieh
 
 Mutterschaft bei Selbständigen, Bäuerinnen und Beamtinnen (andere Gesetze), Tabakverbot (§ 162 Abs 1 Satz 4), Todesfall (§ 167), die Günstigkeitsrechnungen (§ 162 Abs 3a), Ausland.
 
-Mutation (30. Dezember 2026, `-j 1`): 76 gültige Mutanten, 42 getötet, 34 überlebt. Die Überlebenden sind vertauschte Verweisziele und Kastentexte (kein Satz hält sie fest), die Cent-Darstellung und Testdaten der Proben.
+Mutation (30. Dezember 2026, `-j 1`, vor der Nacharbeit nach dem Review): 76 gültige Mutanten, 42 getötet, 34 überlebt. Die Überlebenden sind vertauschte Verweisziele und Kastentexte (kein Satz hält sie fest), die Cent-Darstellung und Testdaten der Proben.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -55,6 +55,7 @@ def lW (n : Lean.Name) : String := docs `AustrianLawLean.ASVG.Wochengeld (`Austr
 def lM (n : Lean.Name) : String := docs `AustrianLawLean.ASVG.Mutterschaft157 (`AustrianLawLean.ASVG.Mutterschaft157 ++ n)
 def lS (n : Lean.Name) : String := docs `AustrianLawLean.ASVG.Schutzfrist122 (`AustrianLawLean.ASVG.Schutzfrist122 ++ n)
 def lV (n : Lean.Name) : String := docs `AustrianLawLean.ASVG.Auszahlung104 (`AustrianLawLean.ASVG.Auszahlung104 ++ n)
+def lP (n : Lean.Name) : String := docs `AustrianLawLean.ASVG.Pflichtversicherung (`AustrianLawLean.ASVG.Pflichtversicherung ++ n)
 def lN (n : Lean.Name) : String := docs `AustrianLawLean.AlVG.KrankenversicherungLeistungsbezug (`AustrianLawLean.AlVG.KrankenversicherungLeistungsbezug ++ n)
 
 /-- Ein Cent-Betrag mit zwei Nachkommastellen. -/
@@ -83,6 +84,8 @@ structure LageA where
   sechs : Wertung
   /-- Regel mit der 32. Woche erfüllt? -/
   woche32 : Wertung
+  /-- Noch geringfügig beschäftigt und Mutterschutz noch nicht begonnen? -/
+  nochGering : Wertung
 
 inductive BlattA where
   | ams
@@ -94,6 +97,7 @@ inductive BlattA where
   | pauschal
   | sechs
   | woche32
+  | jetzt19a
   | keiner
   | weiter
   | offen
@@ -103,36 +107,40 @@ inductive BlattA where
 def nachherBaum : Baum LageA BlattA :=
   .fragen2 "gering" "Arbeiten Sie nur geringfügig und sind\nSie selbst versichert (§ 19a)?" LageA.selbst19a "NOR40262585" (lW `wochengeld) .offen
     (.blatt .pauschal)
-    (.fragen3 "sechs" "Beginnt der Mutterschutz binnen 6 Wochen nach dem\nEnde, seither arbeitslos, davor 26 Wochen\nin 12 Monaten oder 6 am Stück\nversichert?" LageA.sechs "NOR40190883" (lS `gedecktZ2)
+    (.fragen3 "sechs" "Beginnt der Mutterschutz binnen 6 Wochen nach dem\nEnde (beim Ende krank oder im Wochengeld: nach\ndiesem Geld), seither arbeitslos, davor 26 Wochen\nin 12 Monaten oder 6 am Stück versichert?" LageA.sechs "NOR40190883" (lS `gedecktZ2)
       (.blatt .sechs)
       (.fragen3 "w32" "In der 32. Woche davor noch versichert\n(davor 13 Wochen am Stück oder 12 Monate\nin 36), und die Arbeit endete weder\neinvernehmlich noch durch Ihre Kündigung,\nAustritt ohne Grund oder Ihre Schuld?" LageA.woche32 "NOR40190883" (lS `mutterschaft)
-        (.blatt .woche32) (.blatt .keiner) (.blatt .offen))
+        (.blatt .woche32)
+        (.fragen2 "noch" "Arbeiten Sie noch geringfügig und hat\nder Mutterschutz noch nicht begonnen?" LageA.nochGering "NOR40088140" (lP `selbstversicherungGeringfuegig) .offen
+          (.blatt .jetzt19a) (.blatt .keiner))
+        (.blatt .offen))
       (.blatt .offen))
 
 def anspruchBaum : Baum LageA BlattA :=
-  .fragen2 "ams" "Bekommen Sie beim Beginn des\nMutterschutzes Arbeitslosengeld\noder Notstandshilfe?" LageA.ams "NOR40240907" (lN `wochengeld) .offen
+  .fragen2 "ams" "Bekommen Sie beim Beginn des Mutter-\nschutzes Arbeitslosengeld, Notstands-\nhilfe, Weiterbildungs- oder\nBildungsteilzeitgeld?" LageA.ams "NOR40240907" (lN `wochengeld) .offen
     (.blatt .ams)
-    (.fragen2 "kbg" "Bekommen Sie noch Kinderbetreuungs-\ngeld für ein Kind, für das Sie\nWochengeld hatten?" (fun l => if l.kbg = .ja then l.kbgWochengeld else l.kbg) "NOR40262585" (lM `ausgeschlossenZ2Z3) .offen
+    (.fragen2 "kbg" "Bekommen Sie noch Kinderbetreuungsgeld\nfür ein Kind, für das Sie Wochengeld\nhatten (bei Adoption oder Pflege: bei\neiner Geburt gehabt hätten)?" (fun l => if l.kbg = .ja then l.kbgWochengeld else l.kbg) "NOR40262585" (lM `ausgeschlossenZ2Z3) .offen
       (.blatt .kbg)
-      (.fragen2 "karenz" "Sind Sie dann in Karenz?" LageA.karenz "NOR40262586" (lM `sonderwochengeld) .offen
-        (.fragen3 "sonder" "Ohne Karenz Anspruch, oder nach der\nletzten Geburt einen aus der\nSelbstversicherung?" LageA.sonderGrund "NOR40262586" (lM `sonderwochengeld)
+      (.fragen2 "karenz" "Sind Sie dann in Elternkarenz\n(nach der Geburt eines Kindes)?" LageA.karenz "NOR40262586" (lM `sonderwochengeld) .offen
+        (.fragen3 "sonder" "Hätten Sie ohne die Karenz Anspruch,\noder hatten Sie nach der letzten Geburt\nWochengeld aus der Selbstversicherung?" LageA.sonderGrund "NOR40262586" (lM `sonderwochengeld)
           (.blatt .sonder) (.blatt .keinSonder) (.blatt .offen))
-        (.fragen2 "aus" "Nur versichert als Lehrling ohne Lohn,\nin Ausbildung ohne Bezüge, mit Pension\noder Rehabilitationsgeld?" LageA.ausgeschlossen "NOR40262585" (lW `ausgeschlossenRechtsprechung) .offen
+        (.fragen2 "aus" "Nur versichert als Lehrling ohne Lohn,\nin Ausbildung ohne Bezüge, mit Pension,\nRehabilitationsgeld oder in einer\nSondergruppe (§ 138 Abs 2 lit d, e)?" LageA.ausgeschlossen "NOR40262585" (lW `ausgeschlossenRechtsprechung) .offen
           (.blatt .ausgeschlossen)
-          (.fragen3 "job" "Aus Job, freiem Dienstvertrag oder\nLehre krankenversichert, wenn der\nMutterschutz beginnt?" LageA.jobVersichert "NOR40190883" (lS `gedecktAbs1)
+          (.fragen3 "job" "Aus Arbeit oder Lehre voll versichert\n(über der Geringfügigkeit, auch mehrere\nkleine Jobs zusammen), wenn der\nMutterschutz beginnt?" LageA.jobVersichert "NOR40190883" (lS `gedecktAbs1)
             (.blatt .job) (.blatt .weiter) (.blatt .offen)))))
 
 def BlattA.kasten : BlattA → Kasten
-  | .ams => ⟨"a-ams", "Ja: Ihr Bezug um 80 % erhöht (nach\nWeiterbildungsgeld: nach dem früheren\nLohn). Antrag bei der Kasse, mit dem\nZeugnis, binnen 2 Jahren.", .ende, "NOR40240907", lN `wochengeld⟩
-  | .kbg => ⟨"a-kbg", "Ja: in Höhe des täglichen\nKinderbetreuungsgeldes, nach Karenz\noder kürzerer Arbeit auch mehr. Antrag\nbei der Kasse, binnen 2 Jahren.", .ende, "NOR40262585", lW `wochengeld⟩
-  | .sonder => ⟨"a-sonder", "Sonderwochengeld: erhöhtes\nKrankengeld aus Ihrem früheren Lohn.\nAntrag bei Ihrer früheren Kasse,\nbinnen 2 Jahren.", .ende, "NOR40262586", lM `sonderwochengeld⟩
+  | .ams => ⟨"a-ams", "Ja: Ihr Bezug um 80 % erhöht (bei\nWeiterbildungs- oder Bildungsteilzeitgeld\nnach dem früheren Lohn). Antrag bei der\nKasse, mit Zeugnis, binnen 2 Jahren\nab Beginn.", .ende, "NOR40240907", lN `wochengeld⟩
+  | .kbg => ⟨"a-kbg", "Ja: in Höhe des täglichen\nKinderbetreuungsgeldes, nach Karenz\noder kürzerer Arbeit auch mehr. Antrag\nbei der Kasse, binnen 2 Jahren ab Beginn.", .ende, "NOR40262585", lW `wochengeld⟩
+  | .sonder => ⟨"a-sonder", "Sonderwochengeld: erhöhtes\nKrankengeld aus Ihrem früheren Lohn.\nAntrag bei Ihrer früheren Kasse,\nbinnen 2 Jahren ab Beginn.", .ende, "NOR40262586", lM `sonderwochengeld⟩
   | .keinSonder => ⟨"a-keinsonder", "Aus der Karenz kein Sonderwochengeld.\nArbeiten Sie daneben, fragen Sie die\nKasse; sonst Mitversicherung prüfen.", .ende, "NOR40262586", lM `sonderwochengeld⟩
   | .ausgeschlossen => ⟨"a-aus", "Kein Wochengeld aus dieser\nVersicherung. Haben Sie daneben einen\nJob, fragen Sie die Kasse.", .ende, "NOR40262585", lW `ausgeschlossenRechtsprechung⟩
-  | .job => ⟨"a-job", "Ja: aus dem Netto der letzten 3 Monate\n(13 Wochen) plus 14, 17 oder 21 % für\nSonderzahlungen. Haben Sie Anspruch auf\nmehr als die Hälfte Lohn, ruht es\n(genau die Hälfte: zur Hälfte). Antrag bei\nder Kasse, mit Zeugnis, binnen 2 Jahren.", .ende, "NOR40262585", lW `tagessatzDn⟩
+  | .job => ⟨"a-job", "Ja: aus dem Netto der letzten 3 Monate\n(13 Wochen) plus 14, 17 oder 21 %. Es ruht\nbei mehr als der Hälfte Lohn (genau die\nHälfte: zur Hälfte) und in Höhe von\nArbeitseinkommen oder Pflegekarenzgeld.\nAntrag mit Zeugnis, binnen 2 Jahren\nab Beginn.", .ende, "NOR40262585", lW `tagessatzDn⟩
   | .pauschal => ⟨"a-pausch", "Ja, fester Betrag: " ++ euroCent selbstversichertTag2026 ++ " (2026)\nund " ++ euroCent selbstversichertTag2027 ++ " (2027) je Tag.\nAntrag bei der Kasse.", .ende, "NOR40262585", lW `selbstversichertTag2027⟩
-  | .sechs => ⟨"a-sechs", "Ja, Schutzfrist: aus der früheren\nVersicherung (nicht bei neuer\nVersicherung außer Selbstversicherung\noder im Ausland). Antrag bei der Kasse.", .ende, "NOR40190883", lS `gedecktZ2⟩
-  | .woche32 => ⟨"a-32", "Ja, aus der beendeten Versicherung\n(nicht bei neuer Versicherung außer\nSelbstversicherung oder im Ausland).\nAntrag bei der Kasse.", .ende, "NOR40190883", lS `mutterschaft⟩
-  | .keiner => ⟨"a-keiner", "Nach diesen Regeln kein Wochengeld\n(auch nicht aus der freiwilligen\nSelbstversicherung). Sofort beim AMS\nmelden und die Kasse fragen.", .ende, "NOR40262585", lS `mutterschaft⟩
+  | .sechs => ⟨"a-sechs", "Ja, Schutzfrist: aus der früheren\nVersicherung. Nicht mehr bei neuer\nVersicherung (§ 16 und Pension schaden\nnicht) oder im Ausland. Antrag bei der Kasse.", .ende, "NOR40190883", lS `gedecktZ2⟩
+  | .woche32 => ⟨"a-32", "Ja, aus der beendeten Versicherung.\nNicht mehr bei neuer Versicherung (§ 16\nund Pension schaden nicht) oder im\nAusland. Antrag bei der Kasse.", .ende, "NOR40190883", lS `mutterschaft⟩
+  | .jetzt19a => ⟨"a-19a", "Jetzt Selbstversicherung nach § 19a\nbeantragen, spätestens am Vortag des\nMutterschutzes: dann " ++ euroCent selbstversichertTag2026 ++ " (2026)\nbzw. " ++ euroCent selbstversichertTag2027 ++ " (2027) je Tag. Bedingungen:\nBaum zum geringfügigen Job.", .ende, "NOR40088140", lP `selbstversicherungGeringfuegig⟩
+  | .keiner => ⟨"a-keiner", "Nach diesen Regeln kein Wochengeld\n(die Selbstversicherung nach § 16 gibt\nkeines). Kasse fragen; ohne Job sofort\nbeim AMS melden.", .ende, "NOR40262585", lS `mutterschaft⟩
   | .weiter => ⟨"a-weiter", "Nur geringfügig, oder der Job ist\nschon zu Ende: zweites Bild.", .ende, "NOR40190883", lS `gedecktZ2⟩
   | .offen => ⟨"a-offen", "Offen: Fragen Sie die Kasse, so früh\nwie möglich, und stellen Sie\nden Antrag trotzdem.", .ende, "NOR40262585", lW `wochengeld⟩
 
@@ -152,7 +160,7 @@ inductive BlattD where
   deriving DecidableEq, Repr
 
 def dauerBaum : Baum LageD BlattD :=
-  .fragen2 "zeug" "Hat eine Fachärztin, ein Amtsarzt oder\ndie Arbeitsinspektion bescheinigt, dass\ndie Arbeit Sie oder das Kind gefährdet?" LageD.zeugnis "NOR40264344" (lW `wochengeldBeginn) .offen
+  .fragen2 "zeug" "Hat eine Fachärztin oder ein Amtsarzt\n(bei Dienstvertrag auch die Arbeits-\ninspektion) bescheinigt, dass die Arbeit\nSie oder das Kind gefährdet?" LageD.zeugnis "NOR40264344" (lW `wochengeldBeginn) .offen
     (.blatt .frueh)
     (.fragen3 "bes" "Früh-, Mehrlings- oder\nKaiserschnittgeburt?" LageD.besonders "NOR40262585" (lW `wochengeldTage)
       (.blatt .zwoelf) (.blatt .normal) (.blatt .offen))
@@ -164,10 +172,10 @@ def BlattD.kasten : BlattD → Kasten
   | .offen => ⟨"d-offen", "Offen: Mindestens 8 Wochen davor und\ndanach. Die Kasse rechnet die Tage.", .ende, "NOR40262585", lW `wochengeldTage⟩
 
 def anspruchDiagramm : Diagramm :=
-  zeichnen "Wochengeld: bekomme ich es?\nMutterschutz beginnt meist 8 Wochen vor dem Termin. Antrag binnen 2 Jahren." BlattA.kasten anspruchBaum
+  zeichnen "Wochengeld: bekomme ich es?\nMutterschutz beginnt meist 8 Wochen vor dem Termin. Antrag binnen 2 Jahren ab Beginn." BlattA.kasten anspruchBaum
 
 def nachherDiagramm : Diagramm :=
-  zeichnen "Nur geringfügig oder nach dem Job-Ende:\ngibt es Wochengeld? Antrag binnen 2 Jahren." BlattA.kasten nachherBaum
+  zeichnen "Nur geringfügig oder nach dem Job-Ende:\ngibt es Wochengeld? Antrag binnen 2 Jahren ab Beginn." BlattA.kasten nachherBaum
 
 def dauerDiagramm : Diagramm :=
   zeichnen "Wochengeld: wie lange?\nBeschäftigungsverbote: eigener Baum zum Mutterschutz." BlattD.kasten dauerBaum
@@ -175,7 +183,7 @@ def dauerDiagramm : Diagramm :=
 /-! ## Vergleich mit dem Modell -/
 
 /-- Alles ‚nein‘. -/
-def nichts : LageA := ⟨.nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein⟩
+def nichts : LageA := ⟨.nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein⟩
 
 /-- Ein Beobachtungszeitraum für die Vergleiche. -/
 def beispiel : Beobachtung := { netto := 720000, tage := 92 }
@@ -256,19 +264,19 @@ def probenD : List LageD := werte.flatMap fun a => werte.map fun b => ⟨a, b⟩
 def probenA : List LageA :=
   [nichts] ++ [.ja, .offen].flatMap fun w => [{ nichts with ams := w }, { nichts with kbg := w, kbgWochengeld := .ja }, { nichts with kbg := .ja, kbgWochengeld := w },
     { nichts with karenz := w }, { nichts with karenz := .ja, sonderGrund := w }, { nichts with ausgeschlossen := w }, { nichts with jobVersichert := w },
-    { nichts with selbst19a := w }, { nichts with sechs := w }, { nichts with woche32 := w }]
+    { nichts with selbst19a := w }, { nichts with sechs := w }, { nichts with woche32 := w }, { nichts with nochGering := w }]
 
 /-- **Satz:** Jede Probe endet in dem hier genannten Kasten. -/
 theorem wochen_proben :
-    (probenA.map fun l => auswerten l anspruchBaum) = [.weiter, .ams, .kbg, .kbg, .keinSonder, .sonder, .ausgeschlossen, .job, .weiter, .weiter, .weiter, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .weiter, .weiter, .weiter] ∧
+    (probenA.map fun l => auswerten l anspruchBaum) = [.weiter, .ams, .kbg, .kbg, .keinSonder, .sonder, .ausgeschlossen, .job, .weiter, .weiter, .weiter, .weiter, .offen, .offen, .offen, .offen, .offen, .offen, .offen, .weiter, .weiter, .weiter, .weiter] ∧
     (probenD.map fun l => auswerten l dauerBaum) = [.frueh, .frueh, .frueh, .zwoelf, .normal, .offen, .offen, .offen, .offen] ∧
-    (probenA.map fun l => auswerten l nachherBaum) = [.keiner, .keiner, .keiner, .keiner, .keiner, .keiner, .keiner, .keiner, .pauschal, .sechs, .woche32, .keiner, .keiner, .keiner, .keiner, .keiner, .keiner, .keiner, .offen, .offen, .offen] := by
+    (probenA.map fun l => auswerten l nachherBaum) = [.keiner, .keiner, .keiner, .keiner, .keiner, .keiner, .keiner, .keiner, .pauschal, .sechs, .woche32, .jetzt19a, .keiner, .keiner, .keiner, .keiner, .keiner, .keiner, .keiner, .offen, .offen, .offen, .offen] := by
   decide +kernel
 
 /-- **Satz:** Die Pfeile der Bilder, je Ausgang, Antwort und Ziel. -/
 theorem wochen_kanten :
     (anspruchDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung ++ "|" ++ k.nach) = ["ams|ja|a-ams", "ams|nein|kbg", "kbg|ja|a-kbg", "kbg|nein|karenz", "karenz|ja|sonder", "sonder|ja|a-sonder", "sonder|nein|a-keinsonder", "sonder|unklar|a-offen", "karenz|nein|aus", "aus|ja|a-aus", "aus|nein|job", "job|ja|a-job", "job|nein|a-weiter", "job|unklar|a-offen"] ∧
-    (nachherDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung ++ "|" ++ k.nach) = ["gering|ja|a-pausch", "gering|nein|sechs", "sechs|ja|a-sechs", "sechs|nein|w32", "w32|ja|a-32", "w32|nein|a-keiner", "w32|unklar|a-offen", "sechs|unklar|a-offen"] ∧
+    (nachherDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung ++ "|" ++ k.nach) = ["gering|ja|a-pausch", "gering|nein|sechs", "sechs|ja|a-sechs", "sechs|nein|w32", "w32|ja|a-32", "w32|nein|noch", "noch|ja|a-19a", "noch|nein|a-keiner", "w32|unklar|a-offen", "sechs|unklar|a-offen"] ∧
     (dauerDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung ++ "|" ++ k.nach) = ["zeug|ja|d-frueh", "zeug|nein|bes", "bes|ja|d-zwoelf", "bes|nein|d-normal", "bes|unklar|d-offen"] := by
   decide +kernel
 
