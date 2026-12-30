@@ -59,7 +59,7 @@ Am 30. Dezember 2026 gelesen (Entscheidungstexte):
   oder mehrere angestellte Heilmasseure« (`freiberuflich_ohne_angestellte_heilmasseure`).
 
 Die Suche nach `MMHmG §46a` bei VwGH und OGH und nach `MMHmG §78` bei VwGH, OGH und BVwG ergab keine Treffer; die Lvwg wurden
-nicht durchsucht. VfGH G 76/2021, G 325/2021, V 11/2023 und zehn VfGH-Treffer zu § 84 wurden nicht gelesen.
+nicht durchsucht; die BVwG-Suche beginnt mit dem 1. 1. 2014. VfGH G 76/2021, G 325/2021, V 11/2023 und zehn VfGH-Treffer zu § 84 wurden nicht gelesen.
 
 ## Spannungen
 
@@ -76,6 +76,9 @@ Voraussetzungen des § 84 Abs. 1 bzw. Abs. 2 MMHmG erfüllen«
 **Modell:** `heilmasseurTaetigW` folgt dem VwGH; `abs7Wortlaut` rechnet nur den Wortlaut, ein Beispiel zeigt den Unterschied.
 
 ## Lesarten
+
+* **Alter der Nachweise (§ 46 Abs 1):** Drei Monate werden nach Kalendermonaten gezählt; fehlt der Tag im Zielmonat, gilt
+  dessen letzter Tag.
 
 * **Fristenden am Wochenende:** Die Übergangsfristen beenden ein Recht (§ 81: 31. 12. 2006, ein Sonntag); sie werden nicht
   verschoben.
@@ -145,7 +148,7 @@ Voraussetzungen des § 84 Abs. 1 bzw. Abs. 2 MMHmG erfüllen«
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 2, 3, 36, 44, 46, 46a, 52, 62, 67, 69, 70, 70a, 78, 81, 84, 85, 86 Medizinischer Masseur- und Heilmasseurgesetz | `leistungsnachweis_ohne_befaehigung_hilft_nicht`, `freiberuflich_ohne_angestellte_heilmasseure`, `uebergang_elektro_erlischt`
+-- Modultabelle: §§ 2, 3, 36, 44, 46, 46a, 52, 62, 67, 69, 70, 70a, 78, 81, 84, 85, 86 Medizinischer Masseur- und Heilmasseurgesetz | `leistungsnachweis_ohne_befaehigung_hilft_nicht`, `uebergang_elektro_erlischt`
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.GrundverkehrFrist
@@ -394,15 +397,17 @@ example : spezialUmfangGenug ⟨2026, 12, 30⟩ .elektro 80 60 = ja ∧ spezialU
 @key 20002351/p70/abs3
 @key 20002351/p70a/abs3
 
-Abs 3: Beginn frühestens nach Modul A (bzw. dessen Inhalten), Praxis erst nach der Theorie. Vor der gelesenen Fassung `offen`. -/
-def spezialBeginnZulaessig (stichtag : Datum) (s : Spezial) (modulA : Bool) (praxis theorieAbsolviert : Bool) : Wertung :=
-  if Datum.lt stichtag (ausbildungFassungAb s) then offen else ofBool (modulA && (!praxis || theorieAbsolviert))
+§ 68 Abs 1: nur medizinische Masseure und Heilmasseure (`masseur`). Abs 3: Beginn frühestens nach Modul A (bzw. dessen Inhalten), Praxis erst nach der Theorie. Vor der gelesenen Fassung `offen`. -/
+def spezialBeginnZulaessig (stichtag : Datum) (s : Spezial) (masseur modulA praxis theorieAbsolviert : Bool) : Wertung :=
+  if Datum.lt stichtag (ausbildungFassungAb s) then offen
+  else ofBool (masseur && modulA && (!praxis || theorieAbsolviert))
 
-example : spezialBeginnZulaessig ⟨2026, 12, 30⟩ .hydro true false false = ja ∧
-    spezialBeginnZulaessig ⟨2026, 12, 30⟩ .hydro false false false = nein ∧
-    spezialBeginnZulaessig ⟨2026, 12, 30⟩ .elektro true true false = nein ∧
-    spezialBeginnZulaessig ⟨2026, 12, 30⟩ .elektro true true true = ja ∧
-    spezialBeginnZulaessig ⟨2015, 8, 31⟩ .basismobilisation true false false = offen := by decide
+example : spezialBeginnZulaessig ⟨2026, 12, 30⟩ .hydro true true false false = ja ∧
+    spezialBeginnZulaessig ⟨2026, 12, 30⟩ .hydro false true false false = nein ∧
+    spezialBeginnZulaessig ⟨2026, 12, 30⟩ .hydro true false false false = nein ∧
+    spezialBeginnZulaessig ⟨2026, 12, 30⟩ .elektro true true true false = nein ∧
+    spezialBeginnZulaessig ⟨2026, 12, 30⟩ .elektro true true true true = ja ∧
+    spezialBeginnZulaessig ⟨2015, 8, 31⟩ .basismobilisation true true false false = offen := by decide
 
 /-- Die Nachweise nach § 62 Abs 1 bis 2a sowie §§ 80 Abs 2 und 85 Abs 2 und 3. -/
 structure Spezialist where
@@ -422,6 +427,8 @@ structure Spezialist where
   heilbademeister : Bool
   /-- § 85 Abs 2 und 3: diplomierte medizinisch-technische Fachkraft beim Inkrafttreten. -/
   diplomierteFachkraft : Bool
+  /-- § 81 Abs 1: Prüfung Elektrotherapie bestanden (Antritt bis 31. 12. 2006). -/
+  pruefung81 : Bool
   /-- § 67: blind geworden. -/
   erblindet : Bool
   /-- § 67 Abs 1 und 5: die Berechtigung zur Spezialqualifikation ist entzogen. -/
@@ -440,9 +447,12 @@ def nachPara62 (s : Spezial) (p : Spezialist) : Wertung :=
   else nein
 
 /-- Übergangswege: § 80 Abs 2 (nur Hydro- und Balneotherapie), § 85 Abs 2 und 3 („im Rahmen einer Berufsausübung als
-medizinischer Masseur“; Hydro- und Balneotherapie und Elektrotherapie). -/
+medizinischer Masseur“; Hydro- und Balneotherapie und Elektrotherapie), § 81 Abs 1 und 3 (Elektrotherapie nach bestandener
+Prüfung; Lesart: Abs 3 nennt das Zeugnis mit Zusatzbezeichnung, die Berechtigung folgt aus Abs 5 „vor Absolvierung der
+Prüfung“). -/
 def uebergangsWeg (s : Spezial) (p : Spezialist) : Bool :=
-  (s == .hydro && p.heilbademeister) || (s != .basismobilisation && p.diplomierteFachkraft && p.medMasseur)
+  (s == .hydro && p.heilbademeister) || (s != .basismobilisation && p.diplomierteFachkraft && p.medMasseur) ||
+    (s == .elektro && p.heilbademeister && p.pruefung81)
 
 /-- @key 20002351/p62/abs1
 @key 20002351/p62/abs2
@@ -472,17 +482,17 @@ inductive Durchfuehrung where
 @key 20002351/p62/abs4
 
 Heilmasseure führen eigenverantwortlich durch, medizinische Masseure unter Anleitung und Aufsicht; ärztliche Anordnung ist in
-beiden Fällen nötig. `none` vor dem 1. 9. 2015, nach einer Entziehung der Spezialqualifikation, wenn die Person weder das eine noch das andere ist oder keine Anordnung
-vorliegt. -/
-def durchfuehrung (stichtag : Datum) (p : Spezialist) (aerztlicheAnordnung : Bool) : Option Durchfuehrung :=
-  if Datum.lt stichtag spezialFassungAb ∨ ¬ aerztlicheAnordnung ∨ p.entzogen then none
+beiden Fällen nötig. `none`, wenn `spezialW` nicht `ja` ergibt (keine Berechtigung, Entziehung, offene Erblindung, Stichtag vor
+dem 1. 9. 2015), keine Anordnung vorliegt oder die Person weder Heilmasseur noch medizinischer Masseur ist. -/
+def durchfuehrung (stichtag : Datum) (s : Spezial) (p : Spezialist) (aerztlicheAnordnung : Bool) : Option Durchfuehrung :=
+  if spezialW stichtag s p ≠ ja ∨ ¬ aerztlicheAnordnung then none
   else if p.heilmasseur then some .eigenverantwortlich
   else if p.medMasseur then some .unterAnleitungUndAufsicht
   else none
 
 def musterSpezialist : Spezialist :=
   { medMasseur := true, heilmasseur := false, nachweis := true, physiotherapie := false, fachdienst := false,
-    kenntnisse := nein, heilbademeister := false, diplomierteFachkraft := false, erblindet := false, entzogen := false }
+    kenntnisse := nein, heilbademeister := false, diplomierteFachkraft := false, pruefung81 := false, erblindet := false, entzogen := false }
 
 example : spezialW ⟨2026, 12, 30⟩ .elektro musterSpezialist = ja ∧
     spezialW ⟨2015, 8, 31⟩ .elektro musterSpezialist = offen ∧
@@ -496,14 +506,16 @@ example : spezialW ⟨2026, 12, 30⟩ .elektro musterSpezialist = ja ∧
 example : spezialW ⟨2026, 12, 30⟩ .hydro { musterSpezialist with medMasseur := false, nachweis := false, heilbademeister := true } = ja ∧
     spezialW ⟨2026, 12, 30⟩ .elektro { musterSpezialist with medMasseur := false, nachweis := false, heilbademeister := true } = nein ∧
     spezialW ⟨2026, 12, 30⟩ .elektro { musterSpezialist with nachweis := false, diplomierteFachkraft := true } = ja ∧
+    spezialW ⟨2026, 12, 30⟩ .elektro { musterSpezialist with nachweis := false, heilbademeister := true, pruefung81 := true } = ja ∧
     spezialW ⟨2026, 12, 30⟩ .basismobilisation { musterSpezialist with nachweis := false, diplomierteFachkraft := true } = nein := by
   decide +kernel
 
-example : durchfuehrung ⟨2026, 12, 30⟩ musterSpezialist true = some .unterAnleitungUndAufsicht ∧
-    durchfuehrung ⟨2026, 12, 30⟩ { musterSpezialist with heilmasseur := true } true = some .eigenverantwortlich ∧
-    durchfuehrung ⟨2026, 12, 30⟩ musterSpezialist false = none ∧
-    durchfuehrung ⟨2026, 12, 30⟩ { musterSpezialist with medMasseur := false } true = none ∧
-    durchfuehrung ⟨2015, 8, 31⟩ musterSpezialist true = none := by decide
+example : durchfuehrung ⟨2026, 12, 30⟩ .elektro musterSpezialist true = some .unterAnleitungUndAufsicht ∧
+    durchfuehrung ⟨2026, 12, 30⟩ .elektro { musterSpezialist with heilmasseur := true } true = some .eigenverantwortlich ∧
+    durchfuehrung ⟨2026, 12, 30⟩ .elektro musterSpezialist false = none ∧
+    durchfuehrung ⟨2026, 12, 30⟩ .elektro { musterSpezialist with nachweis := false } true = none ∧
+    durchfuehrung ⟨2026, 12, 30⟩ .elektro { musterSpezialist with erblindet := true } true = none ∧
+    durchfuehrung ⟨2015, 8, 31⟩ .elektro musterSpezialist true = none := by decide +kernel
 
 /-- @key 20002351/p69/abs4
 @key 20002351/p70/abs4
@@ -627,13 +639,13 @@ example : fortbildungLaeuftW ⟨2026, 3, 1⟩ false ⟨2026, 8, 31⟩ = ja ∧ f
 @key 20002351/p46/abs1/z3
 
 § 46 Abs 1 Z 2 und 3: Strafregisterbescheinigung und ärztliches Zeugnis sind bei der Meldung nicht älter als drei Monate.
-Meldung vor dem 1. 1. 2014: `offen`. -/
+Meldung vor dem 1. 1. 2014 oder vor der Ausstellung: `offen`. -/
 def nachweisAktuell (ausgestellt meldung : Datum) : Wertung :=
-  if Datum.lt meldung ⟨2014, 1, 1⟩ then offen else ofBool (Datum.le meldung (ausgestellt.plusMonate 3))
+  if Datum.lt meldung ⟨2014, 1, 1⟩ ∨ Datum.lt meldung ausgestellt then offen else ofBool (Datum.le meldung (ausgestellt.plusMonate 3))
 
 example : nachweisAktuell ⟨2027, 1, 15⟩ ⟨2027, 4, 15⟩ = ja ∧ nachweisAktuell ⟨2027, 1, 15⟩ ⟨2027, 4, 16⟩ = nein ∧
     nachweisAktuell ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ = ja ∧ nachweisAktuell ⟨2026, 11, 30⟩ ⟨2027, 3, 1⟩ = nein ∧
-    nachweisAktuell ⟨2013, 12, 1⟩ ⟨2013, 12, 31⟩ = offen := by decide +kernel
+    nachweisAktuell ⟨2013, 12, 1⟩ ⟨2013, 12, 31⟩ = offen ∧ nachweisAktuell ⟨2027, 5, 1⟩ ⟨2027, 4, 20⟩ = offen := by decide +kernel
 
 /-- @key 20002351/p46/abs2
 
@@ -691,7 +703,7 @@ example : formZulaessig ⟨2026, 12, 30⟩ .freiberuflich = ja ∧ formZulaessig
 Heilmasseurin Heilmasseure anstellen? Freiberuflich `nein`; sonst `offen`, weil sich die Entscheidung dazu nicht äußert. -/
 def heilmasseureAnstellenW (freiberuflich : Bool) : Wertung := if freiberuflich then nein else offen
 
-/-- Rechtsprechungssatz (VfGH G22/2024): Die freiberufliche Ausübung ist eine erlaubte Form nach § 45, umfasst aber nicht
+/-- Rechtsprechungssatz (VfGH G22/2024), ausgewiesen (entfaltet die zwei Definitionen): Die freiberufliche Ausübung ist eine erlaubte Form nach § 45, umfasst aber nicht
 das Anstellen von Heilmasseuren. -/
 theorem freiberuflich_ohne_angestellte_heilmasseure :
     formZulaessig ⟨2026, 12, 30⟩ .freiberuflich = ja ∧ heilmasseureAnstellenW true = nein := by decide
@@ -747,6 +759,8 @@ inductive Nachpruefung where
   | positiv
   /-- Wesentlicher Unterschied, Eignungsprüfung nicht (noch nicht) nachgewiesen. -/
   | unterschied
+  /-- Untersagt mit Bescheid nach Abs 6 (Eignungsprüfung nicht bestanden). -/
+  | untersagt
   deriving DecidableEq, Repr
 
 /-- Inkrafttreten der gelesenen Fassung des § 46a (`NOR40179786`). -/
@@ -757,12 +771,14 @@ def dienstleistungFassungAb : Datum := ⟨2016, 1, 18⟩
 @key 20002351/p46a/abs7
 
 Darf am `tag` begonnen werden? `vollstaendig` ist der Tag der vollständigen Meldung. Ohne Entscheidung: bis zum Ablauf der
-Monatsfrist `nein`, bis zum Ablauf der Zweimonatsfrist `offen`, danach `ja`. -/
+Monatsfrist `nein`, bis zum Ablauf der Zweimonatsfrist `offen`, danach `ja`. Steht ein wesentlicher Unterschied fest und ist
+nichts untersagt, `offen`: Abs 6 und 7 sagen nicht, was bis zum Ablauf der Prüfungsfrist und ohne Bescheid gilt. -/
 def beginnDienstleistungW (vollstaendig tag : Datum) (e : Nachpruefung) : Wertung :=
   if Datum.lt tag dienstleistungFassungAb ∨ Datum.lt tag vollstaendig then offen
   else match e with
     | .positiv => ja
-    | .unterschied => nein
+    | .unterschied => offen
+    | .untersagt => nein
     | .keine =>
       match behoerdenfrist vollstaendig (vollstaendig.plusMonate 1) tag,
           behoerdenfrist vollstaendig (vollstaendig.plusMonate 2) tag with
@@ -776,10 +792,11 @@ example : beginnDienstleistungW ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ .keine = nein 
     beginnDienstleistungW ⟨2027, 3, 1⟩ ⟨2027, 5, 4⟩ .keine = ja := by decide +kernel
 
 example : beginnDienstleistungW ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ .positiv = ja ∧
-    beginnDienstleistungW ⟨2027, 3, 1⟩ ⟨2027, 7, 1⟩ .unterschied = nein ∧
+    beginnDienstleistungW ⟨2027, 3, 1⟩ ⟨2027, 7, 1⟩ .unterschied = offen ∧
+    beginnDienstleistungW ⟨2027, 3, 1⟩ ⟨2027, 7, 1⟩ .untersagt = nein ∧
     beginnDienstleistungW ⟨2016, 1, 1⟩ ⟨2016, 1, 17⟩ .positiv = offen := by decide +kernel
 
-/-- Ohne Entscheidung darf nach Ablauf beider Fristen begonnen werden. -/
+/-- Zwei Beispieltage zur vollständigen Meldung am 1. 3. 2027 ohne Entscheidung: nach beiden Fristen `ja`, nach zwei Wochen `nein`. -/
 theorem beginn_ohne_entscheidung_nach_zwei_monaten :
     beginnDienstleistungW ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ .keine = ja ∧
     beginnDienstleistungW ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ .keine = nein := by decide +kernel
