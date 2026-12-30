@@ -8,7 +8,7 @@ Fassung: § 2 (`LST40000276`), § 3 (`LST40035628`), § 4 (`LST40000278`); Geset
 ## Geltungsbeginn
 
 Das Gesetz gilt seit 1. Jänner 2013 (§ 8). Der Betragssatz des § 3 Abs 1 (1,90 Euro je Wahlberechtigtem)
-steht in der Fassung ab 1. Jänner 2026 (`LST40035628`). Die Vorfassung (`LST40000277`, 2013 bis 2025) ist
+steht in der Fassung ab 1. Jänner 2026 (`LST40035628`). Die Vorfassung (2013 bis 2025) ist
 nicht gelesen. `jahresbetragCent` antwortet nur für das Jahr 2026 (`stichtag = 2026`), für andere Jahre mit `none`.
 § 3 Abs 3 indexiert den Betrag in den folgenden Jahren nach dem VPI; der Betrag für 2027 und später ist daher
 nicht gerechnet, auch wenn der Satz 2026 gilt.
