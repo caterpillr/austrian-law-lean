@@ -1,0 +1,20 @@
+digraph "Umzug mit dem Kind" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Umzug mit dem Kind"; labelloc=t; fontname="Helvetica";
+  "obs" [label="Wer hat die\nObsorge?", URL="docs/AustrianLawLean/ABGB/ObsorgeInhalt.html#AustrianLawLean.ABGB.ObsorgeInhalt.wohnortInsAusland", tooltip="Wer hat die Obsorge?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146757/NOR40146757.html", fillcolor="#dbe9f7"];
+  "aus1" [label="Soll das Kind ins\nAusland ziehen?", URL="docs/AustrianLawLean/ABGB/ObsorgeInhalt.html#AustrianLawLean.ABGB.ObsorgeInhalt.wohnortInsAusland", tooltip="Soll das Kind ins Ausland ziehen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146757/NOR40146757.html", fillcolor="#f2f2f2"];
+  "u-bei" [label="Weiter mit\nBild 4.", URL="docs/AustrianLawLean/ABGB/ObsorgeInhalt.html#AustrianLawLean.ABGB.ObsorgeInhalt.wohnortInsAusland", tooltip="Weiter mit Bild 4.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146757/NOR40146757.html", fillcolor="#d0d0d0", peripheries=2];
+  "u-all" [label="Offen: Fürs Ausland\nsagt der Wortlaut\nnichts Eindeutiges.\nVorher beraten.", URL="docs/AustrianLawLean/ABGB/ObsorgeInhalt.html#AustrianLawLean.ABGB.ObsorgeInhalt.verlegungNachObsorge", tooltip="Offen: Fürs Ausland sagt der Wortlaut nichts Eindeutiges. Vorher beraten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146757/NOR40146757.html", fillcolor="#d0d0d0", peripheries=2];
+  "u-ain" [label="Sie bestimmen den\nAufenthalt. Den\nanderen rechtzeitig\nverständigen.", URL="docs/AustrianLawLean/ABGB/ObsorgeInhalt.html#AustrianLawLean.ABGB.ObsorgeInhalt.aufenthaltBestimmen", tooltip="Sie bestimmen den Aufenthalt. Den anderen rechtzeitig verständigen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146801/NOR40146801.html", fillcolor="#d0d0d0", peripheries=2];
+  "u-off" [label="Offen: erst klären,\nnicht umziehen.", URL="docs/AustrianLawLean/ABGB/DiagrammObsorge.html#AustrianLawLean.ABGB.DiagrammObsorge.werBaum", tooltip="Offen: erst klären, nicht umziehen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146757/NOR40146757.html", fillcolor="#d0d0d0", peripheries=2];
+  "u-nic" [label="Sie dürfen nicht\nallein bestimmen.\nNicht einfach\nmitnehmen.", URL="docs/AustrianLawLean/ABGB/ObsorgeInhalt.html#AustrianLawLean.ABGB.ObsorgeInhalt.aufenthaltBestimmen", tooltip="Sie dürfen nicht allein bestimmen. Nicht einfach mitnehmen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146757/NOR40146757.html", fillcolor="#d0d0d0", peripheries=2];
+  "obs" -> "u-bei" [label="beide"];
+  "obs" -> "aus1" [label="nur ich"];
+  "aus1" -> "u-all" [label="ja"];
+  "aus1" -> "u-ain" [label="nein"];
+  "aus1" -> "u-off" [label="unklar"];
+  "obs" -> "u-nic" [label="nur der\nandere"];
+  "obs" -> "u-off" [label="weiß nicht"];
+}

@@ -20,6 +20,8 @@ import AustrianLawLean.ASVG.DiagrammBescheidSv
 import AustrianLawLean.ASVG.DiagrammMitversicherung
 import AustrianLawLean.KBGG.DiagrammKinderbetreuungsgeld
 import AustrianLawLean.UVG.DiagrammVorschuss
+import AustrianLawLean.EheG.DiagrammTrennung
+import AustrianLawLean.ABGB.DiagrammObsorge
 import AustrianLawLean.ASVG.DiagrammJobEnde
 import AustrianLawLean.FAGG.DiagrammRuecktritt
 import AustrianLawLean.KSchG.DiagrammLieferung
@@ -226,6 +228,21 @@ def beispiele : List (String × Diagramm) :=
     ("uvg-titel", UVG.DiagrammVorschuss.titelDiagramm),
     ("uvg-hoehe", UVG.DiagrammVorschuss.hoeheDiagramm),
     ("uvg-dauer", UVG.DiagrammVorschuss.dauerDiagramm),
+    ("trennung-start", EheG.DiagrammTrennung.startDiagramm),
+    ("trennung-stand", EheG.DiagrammTrennung.standDiagramm),
+    ("trennung-einig", EheG.DiagrammTrennung.einigDiagramm),
+    ("trennung-strittig", EheG.DiagrammTrennung.strittigDiagramm),
+    ("trennung-frist", EheG.DiagrammTrennung.fristDiagramm),
+    ("trennung-teilung", EheG.DiagrammTrennung.teilDiagramm),
+    ("trennung-unterhalt", EheG.DiagrammTrennung.unterhaltDiagramm),
+    ("trennung-schuld", EheG.DiagrammTrennung.schuldDiagramm),
+    ("trennung-kind", EheG.DiagrammTrennung.kindDiagramm),
+    ("trennung-beklagt", EheG.DiagrammTrennung.beklagtDiagramm),
+    ("obsorge-wer", ABGB.DiagrammObsorge.werDiagramm),
+    ("obsorge-trennung", ABGB.DiagrammObsorge.trennDiagramm),
+    ("obsorge-umzug", ABGB.DiagrammObsorge.umzugDiagramm),
+    ("obsorge-umzug-beide", ABGB.DiagrammObsorge.umzugBeideDiagramm),
+    ("obsorge-kontakt", ABGB.DiagrammObsorge.kontaktDiagramm),
     ("sv-job-weiter", ASVG.DiagrammJobEnde.weiterDiagramm),
     ("sv-job-schutz", ASVG.DiagrammJobEnde.schutzDiagramm),
     ("sv-job-danach", ASVG.DiagrammJobEnde.danachDiagramm),

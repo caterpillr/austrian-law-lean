@@ -1,0 +1,29 @@
+digraph "Wer hat die Obsorge?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Wer hat die Obsorge?"; labelloc=t; fontname="Helvetica";
+  "weg" [label="Ist das Kind weg: im\nAusland behalten oder\nvon der Jugendhilfe\nmitgenommen?", URL="docs/AustrianLawLean/ABGB/DiagrammObsorge.html#AustrianLawLean.ABGB.DiagrammObsorge.werBaum", tooltip="Ist das Kind weg: im Ausland behalten oder von der Jugendhilfe mitgenommen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40192599/NOR40192599.html", fillcolor="#dbe9f7"];
+  "gef" [label="Ist das Kind in\nGefahr?", URL="docs/AustrianLawLean/ABGB/DiagrammObsorge.html#AustrianLawLean.ABGB.DiagrammObsorge.werBaum", tooltip="Ist das Kind in Gefahr?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40192990/NOR40192990.html", fillcolor="#f2f2f2"];
+  "ger" [label="Gibt es schon eine\nEntscheidung oder\nVereinbarung vor Gericht?", URL="docs/AustrianLawLean/ABGB/Obsorge.html#AustrianLawLean.ABGB.Obsorge.obsorgeNachAufloesung", tooltip="Gibt es schon eine Entscheidung oder Vereinbarung vor Gericht?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146791/NOR40146791.html", fillcolor="#f2f2f2"];
+  "verh" [label="Waren die Eltern bei der\nGeburt verheiratet oder\nheirateten sie danach?", URL="docs/AustrianLawLean/ABGB/Obsorge.html#AustrianLawLean.ABGB.Obsorge.obsorgeNachGeburt", tooltip="Waren die Eltern bei der Geburt verheiratet oder heirateten sie danach?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146789/NOR40146789.html", fillcolor="#f2f2f2"];
+  "std" [label="Haben beide beim Standes-\namt gemeinsame Obsorge\nerklärt (nicht widerrufen)?", URL="docs/AustrianLawLean/ABGB/Obsorge.html#AustrianLawLean.ABGB.Obsorge.obsorgeNachGeburt", tooltip="Haben beide beim Standes- amt gemeinsame Obsorge erklärt (nicht widerrufen)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146789/NOR40146789.html", fillcolor="#f2f2f2"];
+  "w-weg" [label="Ausland: sofort zum\nGericht oder Justiz-\nministerium. Jugend-\nhilfe: Antrag binnen\n4 Wochen ab Beginn.", URL="docs/AustrianLawLean/ABGB/DiagrammObsorge.html#AustrianLawLean.ABGB.DiagrammObsorge.werBaum", tooltip="Ausland: sofort zum Gericht oder Justiz- ministerium. Jugend- hilfe: Antrag binnen 4 Wochen ab Beginn.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40192599/NOR40192599.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-gef" [label="Sofort Jugendhilfe,\nPolizei oder Gericht.", URL="docs/AustrianLawLean/ABGB/DiagrammObsorge.html#AustrianLawLean.ABGB.DiagrammObsorge.werBaum", tooltip="Sofort Jugendhilfe, Polizei oder Gericht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233200/NOR40233200.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-ger" [label="Sie gilt. Neuer\nBeschluss: Rekurs 14\nTage ab Zustellung.\nEinig? Jederzeit neue\nVereinbarung ans\nGericht.", URL="docs/AustrianLawLean/ABGB/Obsorge.html#AustrianLawLean.ABGB.Obsorge.obsorgeNachAufloesung", tooltip="Sie gilt. Neuer Beschluss: Rekurs 14 Tage ab Zustellung. Einig? Jederzeit neue Vereinbarung ans Gericht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40124991/NOR40124991.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-beide" [label="Beide haben die\nObsorge.", URL="docs/AustrianLawLean/ABGB/Obsorge.html#AustrianLawLean.ABGB.Obsorge.obsorgeNachGeburt", tooltip="Beide haben die Obsorge.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146789/NOR40146789.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-mut" [label="Die Mutter allein.\nSteht die Vaterschaft\nfest, kann der Vater\nObsorge beantragen.", URL="docs/AustrianLawLean/ABGB/Obsorge.html#AustrianLawLean.ABGB.Obsorge.unverheiratet_nur_mutter", tooltip="Die Mutter allein. Steht die Vaterschaft fest, kann der Vater Obsorge beantragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146792/NOR40146792.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-off" [label="Offen: beim Gericht oder\nbei der Jugendhilfe\nfragen.", URL="docs/AustrianLawLean/ABGB/DiagrammObsorge.html#AustrianLawLean.ABGB.DiagrammObsorge.werBaum", tooltip="Offen: beim Gericht oder bei der Jugendhilfe fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146789/NOR40146789.html", fillcolor="#d0d0d0", peripheries=2];
+  "weg" -> "w-weg" [label="ja"];
+  "weg" -> "gef" [label="nein"];
+  "gef" -> "w-gef" [label="ja"];
+  "gef" -> "ger" [label="nein"];
+  "ger" -> "w-ger" [label="ja"];
+  "ger" -> "verh" [label="nein"];
+  "verh" -> "w-beide" [label="ja"];
+  "verh" -> "std" [label="nein"];
+  "std" -> "w-beide" [label="ja"];
+  "std" -> "w-mut" [label="nein"];
+  "std" -> "w-off" [label="unklar"];
+  "gef" -> "w-gef" [label="unklar"];
+}

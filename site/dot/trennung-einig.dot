@@ -1,0 +1,27 @@
+digraph "Einvernehmliche Scheidung" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Einvernehmliche Scheidung"; labelloc=t; fontname="Helvetica";
+  "halb" [label="Seit 6 Monaten keine\nLebensgemeinschaft\n(auch in einer\nWohnung möglich)?", URL="docs/AustrianLawLean/EheG/Scheidung.html#AustrianLawLean.EheG.Scheidung.einvernehmlicheScheidung", tooltip="Seit 6 Monaten keine Lebensgemeinschaft (auch in einer Wohnung möglich)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146894/NOR40146894.html", fillcolor="#dbe9f7"];
+  "ber" [label="Über alle Folgen\nberaten (auch\nPension, Kredite)?", URL="docs/AustrianLawLean/EheG/DiagrammTrennung.html#AustrianLawLean.EheG.DiagrammTrennung.startBaum", tooltip="Über alle Folgen beraten (auch Pension, Kredite)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254139/NOR40254139.html", fillcolor="#f2f2f2"];
+  "kind" [label="Kinder unter 18\nund Elternberatung\nschon gemacht?", URL="docs/AustrianLawLean/EheG/DiagrammTrennung.html#AustrianLawLean.EheG.DiagrammTrennung.startBaum", tooltip="Kinder unter 18 und Elternberatung schon gemacht?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254139/NOR40254139.html", fillcolor="#f2f2f2"];
+  "ver" [label="Alles schriftlich\ngeregelt: Kinder,\nUnterhalt, Vermögen?", URL="docs/AustrianLawLean/EheG/Scheidung.html#AustrianLawLean.EheG.Scheidung.regelungVollstaendig", tooltip="Alles schriftlich geregelt: Kinder, Unterhalt, Vermögen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146894/NOR40146894.html", fillcolor="#f2f2f2"];
+  "e-ant" [label="Gemeinsam beim\nGericht beantragen.\nBis zur Rechtskraft\nzurücknehmbar.", URL="docs/AustrianLawLean/EheG/Scheidung.html#AustrianLawLean.EheG.Scheidung.einvernehmlicheScheidung", tooltip="Gemeinsam beim Gericht beantragen. Bis zur Rechtskraft zurücknehmbar.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146894/NOR40146894.html", fillcolor="#d0d0d0", peripheries=2];
+  "e-ver" [label="Nur mit Vereinbarung\noder Entscheidung. Sie\nkann auch bei Gericht\ngeschlossen werden.\nNichts vorschnell\nunterschreiben.", URL="docs/AustrianLawLean/EheG/Scheidung.html#AustrianLawLean.EheG.Scheidung.regelungVollstaendig", tooltip="Nur mit Vereinbarung oder Entscheidung. Sie kann auch bei Gericht geschlossen werden. Nichts vorschnell unterschreiben.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146894/NOR40146894.html", fillcolor="#d0d0d0", peripheries=2];
+  "e-elt" [label="Vor der Verein-\nbarung Elternberatung\nmit Bestätigung.", URL="docs/AustrianLawLean/EheG/DiagrammTrennung.html#AustrianLawLean.EheG.DiagrammTrennung.startBaum", tooltip="Vor der Verein- barung Elternberatung mit Bestätigung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254139/NOR40254139.html", fillcolor="#d0d0d0", peripheries=2];
+  "e-offen" [label="Offen: beraten.", URL="docs/AustrianLawLean/EheG/DiagrammTrennung.html#AustrianLawLean.EheG.DiagrammTrennung.startBaum", tooltip="Offen: beraten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254139/NOR40254139.html", fillcolor="#d0d0d0", peripheries=2];
+  "e-ber" [label="Erst beraten: Was\nSie unterschreiben,\nbindet.", URL="docs/AustrianLawLean/EheG/DiagrammTrennung.html#AustrianLawLean.EheG.DiagrammTrennung.startBaum", tooltip="Erst beraten: Was Sie unterschreiben, bindet.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254139/NOR40254139.html", fillcolor="#d0d0d0", peripheries=2];
+  "e-frueh" [label="Noch zu früh. Eine\nKlagefrist kann aber\nlaufen: Bild 4.", URL="docs/AustrianLawLean/EheG/Scheidung.html#AustrianLawLean.EheG.Scheidung.einvernehmlicheScheidung", tooltip="Noch zu früh. Eine Klagefrist kann aber laufen: Bild 4.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146894/NOR40146894.html", fillcolor="#d0d0d0", peripheries=2];
+  "halb" -> "ber" [label="ja"];
+  "ber" -> "kind" [label="ja"];
+  "kind" -> "ver" [label="keine Kinder"];
+  "ver" -> "e-ant" [label="ja"];
+  "ver" -> "e-ver" [label="nein"];
+  "kind" -> "ver" [label="Kinder,\nberaten"];
+  "kind" -> "e-elt" [label="Kinder,\nnicht beraten"];
+  "kind" -> "e-offen" [label="weiß nicht"];
+  "ber" -> "e-ber" [label="nein"];
+  "ber" -> "e-offen" [label="unklar"];
+  "halb" -> "e-frueh" [label="nein"];
+}

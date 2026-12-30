@@ -503,9 +503,9 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
     Beihilfe. §§ 2 bis 5b, 24 bis 24b, 26a, 27 KBGG (`KBGG.Leistungsarten`, `Kinderbetreuungsgeld`, `WahlLeistungsart`). Module vorhanden.
   - [x] Unterhalt kommt nicht: Vorschuss vom Staat? §§ 2 bis 4 UVG (`UVG.Voraussetzungen`, `Hoehe`), § 231 ABGB
     (`ABGB.Unterhalt.kindesunterhaltCent`). Module vorhanden.
-  - [ ] Trennung: Einvernehmlich oder strittig, was wird aufgeteilt, wer bekommt Unterhalt? §§ 49, 55, 55a, 66, 69, 81 bis 96 EheG, EPG (`EheG.Scheidung`,
+  - [x] Trennung: Einvernehmlich oder strittig, was wird aufgeteilt, wer bekommt Unterhalt? §§ 49, 55, 55a, 66, 69, 81 bis 96 EheG, EPG (`EheG.Scheidung`,
     `Aufteilung`, `UnterhaltGrundsatz`). Verschulden und Aufteilung sind Wertungen.
-  - [ ] Nach der Trennung: Obsorge und Kontakt. §§ 177 bis 189 ABGB (`ABGB.Obsorge`, `KontakteInformation`). Das Kindeswohl bleibt
+  - [x] Nach der Trennung: Obsorge und Kontakt. §§ 177 bis 189 ABGB (`ABGB.Obsorge`, `KontakteInformation`). Das Kindeswohl bleibt
     offen, der Baum zeigt Wege und Zuständigkeit.
 
   **I. Schaden und Haftung**

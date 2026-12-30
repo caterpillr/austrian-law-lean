@@ -1,0 +1,26 @@
+digraph "Obsorge nach der Trennung" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Obsorge nach der Trennung"; labelloc=t; fontname="Helvetica";
+  "beide" [label="Haben beide\ndie Obsorge?", URL="docs/AustrianLawLean/ABGB/Obsorge.html#AustrianLawLean.ABGB.Obsorge.obsorgeNachAufloesung", tooltip="Haben beide die Obsorge?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146791/NOR40146791.html", fillcolor="#dbe9f7"];
+  "allein" [label="Will ein Elternteil\ndie Obsorge allein?", URL="docs/AustrianLawLean/ABGB/Obsorge.html#AustrianLawLean.ABGB.Obsorge.obsorgeNachAufloesung", tooltip="Will ein Elternteil die Obsorge allein?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146792/NOR40146792.html", fillcolor="#f2f2f2"];
+  "ort" [label="Einig, wo das Kind\nhauptsächlich wohnt?", URL="docs/AustrianLawLean/ABGB/Obsorge.html#AustrianLawLean.ABGB.Obsorge.hauptbetreuungKorrekt", tooltip="Einig, wo das Kind hauptsächlich wohnt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146791/NOR40146791.html", fillcolor="#f2f2f2"];
+  "will" [label="Will der Elternteil\nohne Obsorge sie\nbekommen oder mithaben?", URL="docs/AustrianLawLean/ABGB/Obsorge.html#AustrianLawLean.ABGB.Obsorge.obsorgeNachAufloesung", tooltip="Will der Elternteil ohne Obsorge sie bekommen oder mithaben?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146792/NOR40146792.html", fillcolor="#f2f2f2"];
+  "t-all" [label="Antrag beim Gericht\nmöglich. Schon end-\ngültig geregelt: nur\nbei maßgeblicher\nÄnderung.", URL="docs/AustrianLawLean/ABGB/DiagrammObsorge.html#AustrianLawLean.ABGB.DiagrammObsorge.werBaum", tooltip="Antrag beim Gericht möglich. Schon end- gültig geregelt: nur bei maßgeblicher Änderung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146792/NOR40146792.html", fillcolor="#d0d0d0", peripheries=2];
+  "t-ver" [label="Obsorge bleibt.\nWohnort vor\nGericht festlegen.", URL="docs/AustrianLawLean/ABGB/Obsorge.html#AustrianLawLean.ABGB.Obsorge.hauptbetreuungKorrekt", tooltip="Obsorge bleibt. Wohnort vor Gericht festlegen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146791/NOR40146791.html", fillcolor="#d0d0d0", peripheries=2];
+  "t-ger" [label="Gericht anrufen.\nVorläufig 6 Monate\nmöglich.", URL="docs/AustrianLawLean/ABGB/DiagrammObsorge.html#AustrianLawLean.ABGB.DiagrammObsorge.werBaum", tooltip="Gericht anrufen. Vorläufig 6 Monate möglich.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146792/NOR40146792.html", fillcolor="#d0d0d0", peripheries=2];
+  "t-off" [label="Offen: beim Gericht\nfragen.", URL="docs/AustrianLawLean/ABGB/DiagrammObsorge.html#AustrianLawLean.ABGB.DiagrammObsorge.werBaum", tooltip="Offen: beim Gericht fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146791/NOR40146791.html", fillcolor="#d0d0d0", peripheries=2];
+  "t-ant" [label="Antrag beim Gericht\nmöglich. Schon end-\ngültig geregelt: nur\nbei maßgeblicher\nÄnderung.", URL="docs/AustrianLawLean/ABGB/DiagrammObsorge.html#AustrianLawLean.ABGB.DiagrammObsorge.werBaum", tooltip="Antrag beim Gericht möglich. Schon end- gültig geregelt: nur bei maßgeblicher Änderung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146792/NOR40146792.html", fillcolor="#d0d0d0", peripheries=2];
+  "t-ble" [label="Es bleibt so.\nKontakt: Bild 5.", URL="docs/AustrianLawLean/ABGB/Obsorge.html#AustrianLawLean.ABGB.Obsorge.scheidung_aendert_obsorge_nicht", tooltip="Es bleibt so. Kontakt: Bild 5.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146791/NOR40146791.html", fillcolor="#d0d0d0", peripheries=2];
+  "beide" -> "allein" [label="ja"];
+  "allein" -> "t-all" [label="ja"];
+  "allein" -> "ort" [label="nein"];
+  "ort" -> "t-ver" [label="ja"];
+  "ort" -> "t-ger" [label="nein"];
+  "ort" -> "t-off" [label="unklar"];
+  "beide" -> "will" [label="nein"];
+  "will" -> "t-ant" [label="ja"];
+  "will" -> "t-ble" [label="nein"];
+  "beide" -> "t-off" [label="unklar"];
+}

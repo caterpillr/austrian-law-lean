@@ -45,6 +45,7 @@ import AustrianLawLean.ABGB.Darlehen
 import AustrianLawLean.ABGB.Deliktsunfaehigkeit
 import AustrianLawLean.ABGB.DiagrammErbfolge
 import AustrianLawLean.ABGB.DiagrammErbschaft
+import AustrianLawLean.ABGB.DiagrammObsorge
 import AustrianLawLean.ABGB.DiagrammPflichtteil
 import AustrianLawLean.ABGB.DiagrammVertretung
 import AustrianLawLean.ABGB.DienstbarkeitArtenEinteilung
@@ -1487,6 +1488,7 @@ import AustrianLawLean.EheG.Aufteilung
 import AustrianLawLean.EheG.AufteilungAnordnungen
 import AustrianLawLean.EheG.AufteilungDurchfuehrung
 import AustrianLawLean.EheG.AufteilungVertraege
+import AustrianLawLean.EheG.DiagrammTrennung
 import AustrianLawLean.EheG.Ehefaehigkeit
 import AustrianLawLean.EheG.Eheschliessungsform
 import AustrianLawLean.EheG.Eheverbote
