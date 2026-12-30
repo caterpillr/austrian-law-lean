@@ -1,0 +1,27 @@
+digraph "Bild 4: Wie lange sind Sie hier? Teil 2" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 4: Wie lange sind Sie hier? Teil 2"; labelloc=t; fontname="Helvetica";
+  "sechs" [label="Seit 6 Jahren\nununterbrochen rechtmäßig\nhier und EWR-Staatsbürger,\nhier geboren oder\naußerordentliche\nLeistungen für Österreich?", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.kuerzere_wege_sechs_jahre", tooltip="Seit 6 Jahren ununterbrochen rechtmäßig hier und EWR-Staatsbürger, hier geboren oder außerordentliche Leistungen für Österreich?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278074/NOR40278074.html", fillcolor="#dbe9f7"];
+  "b2" [label="Seit 6 Jahren\nununterbrochen rechtmäßig\nhier und ein\nDeutsch-Zeugnis auf Niveau\nB2?", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.deutschErbracht", tooltip="Seit 6 Jahren ununterbrochen rechtmäßig hier und ein Deutsch-Zeugnis auf Niveau B2?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278074/NOR40278074.html", fillcolor="#f2f2f2"];
+  "eng" [label="Seit 6 Jahren hier,\nDeutschnachweis, und seit\nmindestens 3 Jahren\nfreiwilliges Ehrenamt,\nBeruf in Bildung, Soziales\noder Gesundheit, oder\nFunktion in einer\nInteressenvertretung?", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.ehegatte_sechs_jahre", tooltip="Seit 6 Jahren hier, Deutschnachweis, und seit mindestens 3 Jahren freiwilliges Ehrenamt, Beruf in Bildung, Soziales oder Gesundheit, oder Funktion in einer Interessenvertretung?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278074/NOR40278074.html", fillcolor="#f2f2f2"];
+  "and" [label="Seit 6 Jahren hier,\nDeutschnachweis, und auf\nandere Weise ähnlich stark\nund dauerhaft eingebunden?", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.Weg.verfuegbar", tooltip="Seit 6 Jahren hier, Deutschnachweis, und auf andere Weise ähnlich stark und dauerhaft eingebunden?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278074/NOR40278074.html", fillcolor="#f2f2f2"];
+  "a6" [label="Weg nach 6 Jahren\n(Anspruch). Leistungen und\nEinsatz prüft die Behörde;\nbei Einsatz braucht es eine\nschriftliche Begründung,\nauch der Stelle.\nWeiter mit Bild 6.", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.ehegatte_sechs_jahre", tooltip="Weg nach 6 Jahren (Anspruch). Leistungen und Einsatz prüft die Behörde; bei Einsatz braucht es eine schriftliche Begründung, auch der Stelle. Weiter mit Bild 6.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278074/NOR40278074.html", fillcolor="#d0d0d0", peripheries=2];
+  "a6b2" [label="Weg nach 6 Jahren\n(Anspruch). Das B2-Zeugnis\nersetzt nur den Deutsch-\nnachweis, die Prüfung über\nÖsterreich bleibt.\nWeiter mit Bild 6.", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.deutschErbracht", tooltip="Weg nach 6 Jahren (Anspruch). Das B2-Zeugnis ersetzt nur den Deutsch- nachweis, die Prüfung über Österreich bleibt. Weiter mit Bild 6.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278074/NOR40278074.html", fillcolor="#d0d0d0", peripheries=2];
+  "andoffen" [label="Offen: Das Gesetz nennt\nnur Beispiele. Lassen Sie\nprüfen, ob Ihr Einsatz\nebenso zählt, und\nbegründen Sie ihn\nschriftlich, auch durch\ndie Stelle.\nWeiter mit Bild 5.", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.Weg.verfuegbar", tooltip="Offen: Das Gesetz nennt nur Beispiele. Lassen Sie prüfen, ob Ihr Einsatz ebenso zählt, und begründen Sie ihn schriftlich, auch durch die Stelle. Weiter mit Bild 5.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278074/NOR40278074.html", fillcolor="#d0d0d0", peripheries=2];
+  "weiter5" [label="Weiter mit Bild 5.", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.Weg.frist", tooltip="Weiter mit Bild 5.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205575/NOR40205575.html", fillcolor="#d0d0d0", peripheries=2];
+  "dauoffen" [label="Offen: Lassen Sie Ihre\nZeiten von der Behörde\nnachrechnen (Aufenthalt,\nNiederlassung, Wohnsitz).", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.aufenthaltErfuellt", tooltip="Offen: Lassen Sie Ihre Zeiten von der Behörde nachrechnen (Aufenthalt, Niederlassung, Wohnsitz).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#d0d0d0", peripheries=2];
+  "sechs" -> "a6" [label="ja"];
+  "sechs" -> "b2" [label="nein"];
+  "b2" -> "a6b2" [label="ja"];
+  "b2" -> "eng" [label="nein"];
+  "eng" -> "a6" [label="ja"];
+  "eng" -> "and" [label="nein"];
+  "and" -> "andoffen" [label="ja"];
+  "and" -> "weiter5" [label="nein"];
+  "and" -> "dauoffen" [label="unklar"];
+  "eng" -> "dauoffen" [label="unklar"];
+  "b2" -> "dauoffen" [label="unklar"];
+  "sechs" -> "dauoffen" [label="unklar"];
+}

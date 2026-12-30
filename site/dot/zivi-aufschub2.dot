@@ -1,0 +1,22 @@
+digraph "Bild 9: Zivildienst später oder gar nicht? Teil 2" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 9: Zivildienst später oder gar nicht? Teil 2"; labelloc=t; fontname="Helvetica";
+  "zsp" [label="Haben Sie binnen 1 Jahr\nnach Wirksamkeit der\nErklärung (oder Ende eines\nAufschubs) keine Zuweisung\nzum Dienstantritt, und\nbrächte die Unterbrechung\neiner später begonnenen\nAusbildung einen großen\nNachteil?", URL="docs/AustrianLawLean/ZDG/Aufschub.html#AustrianLawLean.ZDG.Aufschub.aufschubZwei", tooltip="Haben Sie binnen 1 Jahr nach Wirksamkeit der Erklärung (oder Ende eines Aufschubs) keine Zuweisung zum Dienstantritt, und brächte die Unterbrechung einer später begonnenen Ausbildung einen großen Nachteil?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40068160/NOR40068160.html", fillcolor="#dbe9f7"];
+  "zweit" [label="Haben Sie ohne Zuweisung\neine weiterführende\nAusbildung (etwa Studium)\nbegonnen, deren\nUnterbrechung eine\naußerordentliche Härte\nwäre?", URL="docs/AustrianLawLean/ZDG/Aufschub.html#AustrianLawLean.ZDG.Aufschub.aufschubZwei", tooltip="Haben Sie ohne Zuweisung eine weiterführende Ausbildung (etwa Studium) begonnen, deren Unterbrechung eine außerordentliche Härte wäre?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40068160/NOR40068160.html", fillcolor="#f2f2f2"];
+  "zgr" [label="Haben Sie besonders\nwirtschaftliche oder\nfamiliäre Gründe gegen den\nDienst jetzt?", URL="docs/AustrianLawLean/ZDG/Aufschub.html#AustrianLawLean.ZDG.Aufschub.zuBefreien", tooltip="Haben Sie besonders wirtschaftliche oder familiäre Gründe gegen den Dienst jetzt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263251/NOR40263251.html", fillcolor="#f2f2f2"];
+  "zaufs" [label="Aufschub beantragen, am\nbesten bevor Sie\nzugewiesen sind. Ob die\nGründe reichen,\nentscheidet die Behörde.\nBis zum Bescheid gilt eine\nZuweisung.", URL="docs/AustrianLawLean/ZDG/Aufschub.html#AustrianLawLean.ZDG.Aufschub.aufschubZwei", tooltip="Aufschub beantragen, am besten bevor Sie zugewiesen sind. Ob die Gründe reichen, entscheidet die Behörde. Bis zum Bescheid gilt eine Zuweisung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40068160/NOR40068160.html", fillcolor="#d0d0d0", peripheries=2];
+  "zbefr" [label="Befreiung beantragen.\nJedes 3. Jahr nachweisen.\nBis zum Bescheid gilt eine\nZuweisung.", URL="docs/AustrianLawLean/ZDG/Aufschub.html#AustrianLawLean.ZDG.Aufschub.zuBefreien", tooltip="Befreiung beantragen. Jedes 3. Jahr nachweisen. Bis zum Bescheid gilt eine Zuweisung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263251/NOR40263251.html", fillcolor="#d0d0d0", peripheries=2];
+  "zkein" [label="Derzeit kein Grund. Folgen\nSie der Zuweisung:\nNichtfolgen ist strafbar.", URL="docs/AustrianLawLean/ZDG/Aufschub.html#AustrianLawLean.ZDG.Aufschub.zuBefreien", tooltip="Derzeit kein Grund. Folgen Sie der Zuweisung: Nichtfolgen ist strafbar.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263251/NOR40263251.html", fillcolor="#d0d0d0", peripheries=2];
+  "zoffen" [label="Offen: Fragen Sie die\nZivildienstserviceagentur\nund stellen Sie den Antrag\nfrüh. Eine Zuweisung gilt\nbis zum Bescheid.", URL="docs/AustrianLawLean/ZDG/Aufschub.html#AustrianLawLean.ZDG.Aufschub.aufschubZwei", tooltip="Offen: Fragen Sie die Zivildienstserviceagentur und stellen Sie den Antrag früh. Eine Zuweisung gilt bis zum Bescheid.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40068160/NOR40068160.html", fillcolor="#d0d0d0", peripheries=2];
+  "zsp" -> "zaufs" [label="ja"];
+  "zsp" -> "zweit" [label="nein"];
+  "zweit" -> "zaufs" [label="ja"];
+  "zweit" -> "zgr" [label="nein"];
+  "zgr" -> "zbefr" [label="ja"];
+  "zgr" -> "zkein" [label="nein"];
+  "zgr" -> "zoffen" [label="unklar"];
+  "zweit" -> "zoffen" [label="unklar"];
+  "zsp" -> "zoffen" [label="unklar"];
+}
