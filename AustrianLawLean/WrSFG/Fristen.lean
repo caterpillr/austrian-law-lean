@@ -1,0 +1,174 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
+
+/-!
+# Wiener Landes-Stiftungs- und Fondsgesetz (WrLSFG): Fristen, Höchstfrist und Abschlussprüfung (§§ 7, 8, 11, 12, 13, 14, 23, 24, 27, 29, 30)
+
+Das Modell rechnet die Fristen, die das Gesetz an ein Ereignis oder an einen festen Tag knüpft: die Vorlage der Stiftungssatzung durch den Kurator
+(§ 7 Abs 1: „binnen drei Monaten ab seiner Bestellung“), den Vorschlag für Organe (§ 8 Abs 2: „binnen drei Monaten andere, geeignete Personen
+vorzuschlagen“), den Vorschlag des Kommissärs (§ 13 Abs 2: „binnen acht Wochen nach seiner Bestellung“), die Änderung der Satzung auf Auftrag
+(§ 14 Abs 2: „innerhalb von acht Wochen nach“), die Rechnungslegung „bis Ende Juni eines jeden Jahres“ (§ 11 Abs 3), die Höchstfrist für die
+Aufforderung an Organe (§ 12 Abs 6: „einer vier Wochen nicht übersteigenden Frist“) und die Abschlussprüfung über einem Vermögen von mehr als einer
+Million Euro (§ 11 Abs 2a). Die Fonds-Fristen (§ 23 Abs 1, § 29 Abs 2, § 30 Abs 2) haben dieselben Zahlen wie die Stiftungsfristen; § 23 Abs 6 und § 24 Abs 2 haben die Zahlen von § 7 Abs 6 und § 8 Abs 2 und laufen über dieselben Fristfunktionen.
+
+## Geltungsbeginn
+
+Die Fristen gelten in der Fassung, die der RIS-Auszug seit 1. Jänner 2014 ausweist (§§ 7, 11, 12, 13, 14, 23, 27, 28, 29, 30). Für § 8 und § 24 (Vorschlag
+der Organe) gilt die Fassung seit 14. April 2018. Die Fassungen davor sind nicht gelesen. Deshalb sagt das Modell für ein Ereignis vor diesen Tagen
+`offen` (`fassungStichtag`), statt die heutige Frist zurückzurechnen. Der Stand ist der 30. Dezember 2026.
+
+**Frühjahr 2020:** Fällt die Frist in die Zeit vom 22. März bis 30. April 2020, ist das Ergebnis `offen` (`rechtzeitig`). Die COVID-19-Gesetze
+hemmen Fristen vor Behörden und Gerichten; ob sie die Pflichten der Stiftungsorgane berühren, ist hier nicht geprüft.
+
+## Annahmen (Zählweise, Ereignis, „Ende Juni“, Verschiebung)
+
+* **Ereignistag:** Bestellung, Auftrag, Rechtskraft sind Eingabewerte; wann ein Bescheid wirkt (Zustellung oder Erlassung), sagt das Gesetz nicht.
+  Der Ereignistag zählt nicht mit.
+* **Monate:** kalendermäßig (`Datum.plusMonate`, Monatsende bei fehlendem Tag). Wochen zählen als Tage (`Datum.plusTage`, 7 Tage je Woche).
+* **„Ende Juni“ (§ 11 Abs 3, § 27 Abs 3) ist der 30. Juni.** Das Gesetz sagt „bis Ende Juni“, der Tag ist daraus gerechnet.
+* **Verschiebung:** Fällt ein rechnerisches Ende auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember, sagt das Gesetz nicht, ob es auf
+  den nächsten Werktag rückt. Das Modell rechnet beide Enden (`rechtzeitigMitOderOhneVerschiebung`): `ja` bis zum rechnerischen Ende, `nein` nach
+  dem verschobenen, dazwischen `offen`.
+
+## Befunde
+
+* **Die Wiener Frist des Kurators ist drei Kalendermonate** (§ 7 Abs 1), **die Kommissär-Frist acht Wochen** (§ 13 Abs 2). Kärnten gibt dem Kurator
+  sechs Monate (§ 6 Abs 4 lit b K-SFG): Eine Vorlage nach Ablauf von drei Monaten ist in Wien zu spät (`kurator_drei_monate_beispiel`); in Kärnten gilt sechs Monate (Kärntner Modul, `kaernten_fristen_beispiele`).
+* **Die Rechnungslegung ist eine feste Frist im Jahr, keine Frist ab einem Ereignis** (`abschluss_ende_juni`): Der Abschluss 2027 ist bis 30. Juni 2028 (Freitag) vorzulegen: `ja` am 30. Juni 2028, `nein` am 1. Juli 2028. Das Gesetz setzt keine Nachfrist.
+* **Die Höchstfrist für Organe ist eine Grenze, kein fester Wert** (`aufforderung_hoechstfrist`): Vier Wochen (28 Tage) sind zulässig, eine Frist von
+  29 Tagen nicht. Kürzere Fristen sind nach dem Wortlaut zulässig.
+* **Die Abschlussprüfung hängt an einem Vermögen über einer Million Euro** (`abschlusspruefung_grenze`): Genau eine Million Euro verlangt sie
+  nicht, ein Cent mehr verlangt sie. Den Tag, an dem das Vermögen gemessen wird, nennt das Gesetz nicht; ohne Angabe ist das Ergebnis `offen`.
+* **Keine Frist für die Bekanntgabe personeller Änderungen** (§ 12 Abs 4 Satz 1: „ist ihr jede personelle Änderung … bekanntzugeben“). Kärnten setzt
+  dafür zwei Wochen (§ 10 Abs 4 K-SFG); das Wiener Gesetz nicht. Das Modell hat dafür kein Fristende.
+
+## Rechtsprechung
+
+Titelsuche (30. 12. 2026): vier Entscheidungen zum Gesetz, keine zu einer Frist. Die VwGH-Entscheidung Ro 2022/01/0003 (ECLI:AT:VWGH:2022:RO2022010003.J03) betrifft die Parteistellung nach § 14 Abs 3 und wird hier nicht zitiert.
+
+## Nicht modelliert
+
+* Die konkret gesetzte Frist der Aufforderung an Organe (§ 12 Abs 6, § 28 Abs 6): Modelliert ist nur die Obergrenze; die Behörde setzt die Frist. § 12 Abs 7 und § 28 Abs 7 (Abberufung) ordnen die Abberufung ohne Frist an.
+* § 8 Abs 1 und § 24 Abs 1 (Anforderungen an Organe, Eigenberechtigung und Vertrauenswürdigkeit): keine Frist, sondern Voraussetzungen der Bestellung.
+* § 16 Abs 1 (Umwandlung in einen Fonds, „mindestens zehn Jahre“): Die Prognose ist eine Wertung der Behörde, kein Fristende.
+* § 22 (Fondskurator): § 22 Abs 4 Z 2 verweist auf die Frist des § 23 Abs 1; die Fondsfristen stehen im Modell als eigene Fälle mit den Zahlen der
+  Stiftungsfälle.
+* Wer die Frist trägt: Im Modell ist es der Kurator oder der Fondskurator. Nach § 7 Abs 6 und § 8 Abs 2 (und § 23 Abs 6, § 24 Abs 2) trifft sie im Fall des
+  § 4 Abs 1 zweiter Satz den Stifter (den Fondsgründer nach § 21 Abs 1 zweiter Satz); das Modell benennt den Verpflichteten nicht.
+* § 36 Abs 2 (anhängige Verfahren bleiben nach dem alten Recht): Ein Verfahren, das vor dem Inkrafttreten anhängig war, rechnet das Modell nicht.
+  Die Fristen gelten nur für Ereignisse ab dem Tag des Geltungsbeginns (`fassungStichtag`).
+* § 11 Abs 2a und § 27 Abs 2a (Abschlussprüfung): Die Frage, wer geprüft hat (Wirtschaftsprüfer, Revisor), wird hier nicht modelliert.
+* Die Fassung vor 1. Jänner 2014 und die Fassung vor 14. April 2018 (§§ 8, 24): nicht gelesen.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: Wiener Landes-Stiftungs- und Fondsgesetz: Fristen des Kurators, der Organe und des Kommissärs, Höchstfrist für Organe, Abschlussprüfung über einer Million Euro | `kurator_drei_monate_beispiel`, `abschluss_ende_juni`, `aufforderung_hoechstfrist`, `abschlusspruefung_grenze`
+
+namespace AustrianLawLean.WrSFG.Fristen
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Ende rechtzeitigMitOderOhneVerschiebung)
+
+/-- Die Fristen dieses Moduls; die Fonds-Fälle (§§ 23, 29, 30) haben dieselben Zahlen wie die Stiftungsfälle (§§ 7, 13, 14). -/
+inductive Frist where
+  /-- § 7 Abs 1: Vorlage der Stiftungssatzung „binnen drei Monaten ab seiner Bestellung“. -/
+  | kuratorSatzung
+  /-- § 8 Abs 2: „binnen drei Monaten andere, geeignete Personen vorzuschlagen“ (Vorschlag nach Auftrag). -/
+  | neuerVorschlag
+  /-- § 7 Abs 6: „binnen drei Monaten nach Eintritt der Rechtskraft dieses Bescheides“ (Satzung nach Versagung). -/
+  | satzungNachVersagung
+  /-- § 13 Abs 2: „binnen acht Wochen nach seiner Bestellung“ (Vorschlag des Stiftungskommissärs). -/
+  | kommissaerVorschlag
+  /-- § 14 Abs 2: „innerhalb von acht Wochen nach“ dem Auftrag der Behörde (Satzungsänderung durch die Organe). -/
+  | satzungAuftrag
+  /-- § 23 Abs 1: Vorlage der Fondssatzung „binnen drei Monaten ab seiner Bestellung“. -/
+  | fondsSatzung
+  /-- § 29 Abs 2: Vorschlag des Fondskommissärs „binnen acht Wochen nach seiner Bestellung“. -/
+  | fondsKommissaerVorschlag
+  /-- § 30 Abs 2: Satzungsänderung durch die Fondsorgane „innerhalb von acht Wochen nach“ dem Auftrag. -/
+  | fondsSatzungAuftrag
+  deriving DecidableEq, Repr
+
+/-- Der Tag, ab dem die Fassung gilt, die das Modell kennt (Index: 1. Jänner 2014; § 8 und § 24 ab 14. April 2018). Für frühere Ereignisse `offen`. -/
+def Frist.fassungStichtag : Frist → Datum
+  | .neuerVorschlag => ⟨2018, 4, 14⟩
+  | _ => ⟨2014, 1, 1⟩
+
+/-- Das rechnerische Ende: drei Kalendermonate (§ 7 Abs 1, § 8 Abs 2, § 7 Abs 6, § 23 Abs 1), acht Wochen (§ 13 Abs 2, § 14 Abs 2, § 29 Abs 2,
+    § 30 Abs 2) als 56 Tage. -/
+def Frist.rechnerischesEnde : Frist → Datum → Datum
+  | .kuratorSatzung, d => d.plusMonate 3
+  | .neuerVorschlag, d => d.plusMonate 3
+  | .satzungNachVersagung, d => d.plusMonate 3
+  | .kommissaerVorschlag, d => d.plusTage 56
+  | .satzungAuftrag, d => d.plusTage 56
+  | .fondsSatzung, d => d.plusMonate 3
+  | .fondsKommissaerVorschlag, d => d.plusTage 56
+  | .fondsSatzungAuftrag, d => d.plusTage 56
+
+/-- Ob eine Handlung am Tag `tag` rechtzeitig ist, wenn die Frist am Tag `ereignis` beginnt. Vor `fassungStichtag` `offen` (Fassung nicht gelesen),
+    sonst `ja` bis zum rechnerischen Ende, `nein` nach dem verschobenen Ende, dazwischen `offen` (Lesart, siehe Kopf). -/
+def rechtzeitig (f : Frist) (ereignis tag : Datum) : Wertung :=
+  let ende := f.rechnerischesEnde ereignis
+  if Datum.lt ereignis f.fassungStichtag then .offen
+  else if Datum.le ereignis ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende then .offen
+  else rechtzeitigMitOderOhneVerschiebung ende tag
+
+/-- Die Rechnungslegung über das Kalenderjahr `jahr` ist „bis Ende Juni eines jeden Jahres“ vorzulegen (§ 11 Abs 3, § 27 Abs 3): der 30. Juni des Folgejahres. -/
+def abschlussEnde (jahr : Nat) : Datum := ⟨jahr + 1, 6, 30⟩
+
+/-- Ob der Rechnungsabschluss am Tag `tag` rechtzeitig ist (Stiftung § 11 Abs 3, Fonds § 27 Abs 3), mit oder ohne Verschiebung auf einen Werktag. -/
+def abschlussRechtzeitig (jahr : Nat) (tag : Datum) : Wertung :=
+  if Datum.lt (abschlussEnde jahr) ⟨2014, 1, 1⟩ then .offen
+  else rechtzeitigMitOderOhneVerschiebung (abschlussEnde jahr) tag
+
+/-- § 12 Abs 6 und § 28 Abs 6: die Frist, die die Behörde Organen setzt, darf „einer vier Wochen nicht übersteigenden Frist“ entsprechen, also höchstens 28 Tage. `ja` bis 28 Tage, `nein` darüber. -/
+def aufforderungHoechstfrist (tage : Nat) : Wertung :=
+  if tage ≤ 28 then .ja else .nein
+
+/-- § 11 Abs 2a (Stiftungen) und § 27 Abs 2a (Fonds): „Für Stiftungen mit einem Stiftungsvermögen von mehr als einer Million Euro“ ist eine
+    Abschlussprüferin oder ein Abschlussprüfer zu bestellen. Das Vermögen in Cent (`Option Nat`). `ja` über einer Million Euro, `nein` bei einer
+    Million oder darunter (der Abs 2a verlangt dann nichts), `offen` ohne Angabe des Vermögens. -/
+def abschlusspruefungPflicht (vermoegenCent : Option Nat) : Wertung :=
+  match vermoegenCent with
+  | none => .offen
+  | some v => if 100000000 < v then .ja else .nein
+
+/-- Die Kurator-Frist ist drei Kalendermonate: Bestellung am 15. März 2027 (Montag) endet am 15. Juni 2027 (Dienstag), nicht am 16. Juni. -/
+theorem kurator_drei_monate_beispiel :
+    rechtzeitig .kuratorSatzung ⟨2027, 3, 15⟩ ⟨2027, 6, 15⟩ = .ja ∧
+    rechtzeitig .kuratorSatzung ⟨2027, 3, 15⟩ ⟨2027, 6, 16⟩ = .nein ∧
+    rechtzeitig .kuratorSatzung ⟨2027, 3, 15⟩ ⟨2027, 6, 13⟩ = .ja ∧
+    Frist.kuratorSatzung.rechnerischesEnde ⟨2027, 3, 15⟩ ≠ (⟨2027, 3, 15⟩ : Datum).plusTage 90 := by
+  decide +kernel
+
+/-- Ein Ereignis vor der Fassung, die das Modell kennt, ist `offen`: Der Vorschlag der Organe (§ 8 Abs 2) gilt erst seit 14. April 2018. -/
+theorem vor_fassungStichtag_offen :
+    rechtzeitig .neuerVorschlag ⟨2017, 6, 1⟩ ⟨2017, 8, 1⟩ = .offen ∧
+    rechtzeitig .neuerVorschlag ⟨2018, 6, 1⟩ ⟨2018, 8, 1⟩ = .ja := by
+  decide +kernel
+
+/-- Der Rechnungsabschluss 2026 ist bis 30. Juni 2027 (Mittwoch) vorzulegen: `ja` am 30. Juni, `nein` am 1. Juli; vor 2014 `offen`. -/
+theorem abschluss_ende_juni :
+    abschlussRechtzeitig 2026 ⟨2027, 6, 30⟩ = .ja ∧
+    abschlussRechtzeitig 2026 ⟨2027, 7, 1⟩ = .nein ∧
+    abschlussRechtzeitig 2010 ⟨2011, 6, 30⟩ = .offen := by
+  decide +kernel
+
+/-- Die Höchstfrist für Organe: 28 Tage zulässig, 29 Tage nicht. -/
+theorem aufforderung_hoechstfrist :
+    aufforderungHoechstfrist 28 = .ja ∧
+    aufforderungHoechstfrist 29 = .nein := by
+  decide +kernel
+
+/-- Die Grenze der Abschlussprüfung: eine Million Euro genau (100 000 000 Cent) verlangt sie nicht, ein Cent mehr verlangt sie; ohne Angabe `offen`. -/
+theorem abschlusspruefung_grenze :
+    abschlusspruefungPflicht (some 100000000) = .nein ∧
+    abschlusspruefungPflicht (some 100000001) = .ja ∧
+    abschlusspruefungPflicht none = .offen := by
+  decide +kernel
+
+end AustrianLawLean.WrSFG.Fristen
