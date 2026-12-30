@@ -38,3 +38,24 @@ Grundlage: nur die Dateien (Gesetzestexte, INDEX.md, *-cases.txt, RIS-Zwischensp
 - Stmk Satz 4 „ein Festmeter Brennholz gleich einem Festmeter Nutzholz“ = 1:1 (das ist der Wortlaut selbst).
 - 9 Cent, 2 Cent, 40 Zehntelprozent = 4 %, 25-fach (225- und 50-fach je Kreuzer); 1,68 / 1,79 / 1,7.
 - Fassungsdaten und Dokumentnummern laut INDEX.md: Sbg §§ 8, 10, 28, 32, 40; Stmk §§ 11, 16, 22, 30, 34, 37.
+
+## Erledigung
+
+| Befund | Erledigung |
+| --- | --- |
+| F1 Brennholz § 7 statt § 8 | Behoben: Stmk § 7 Abs 1 (`LST40013593`, seit 22.1.1983); § 8 nicht modelliert |
+| F2 Vorausbezug-Befunde verkehrt | Behoben in Kopf, Docstring und Übergabe |
+| F3 Urkundenvorbehalt 1,7 | Behoben: Eingabe `urkundeAbweichend` ergibt `offen` |
+| F4 Frage Zustimmung | Behoben: Frage umformuliert (Verpflichteter muss zustimmen) |
+| F5 Dachholz ohne feuersicheres Dach | Behoben: `offen` statt `nein` |
+| F6 Zehntel-Regel § 27 Abs 3 | Behoben: `geldausgleichZustimmung` modelliert |
+| F7 Geldentwertung § 37 | Behoben als Lesart und offener Punkt; nicht gerechnet |
+| F8 § 59 Abs 3 Salzburg | Salzburg nicht mehr im Paket (aufgehoben mit Ablauf 31.12.2026) |
+| F9 Rechtssätze Salzburg § 28/§ 32 | Salzburg nicht mehr im Paket; Stmk-Treffer ohne Text als offen geführt |
+| F10 Voraussetzung „nicht gedeckt“ | Behoben: als Eingabe nicht geprüft benannt |
+| F11 PRUEFBLATT § 1 Zahlen | Behoben: Zahlen in nicht modellierten Bestimmungen benannt |
+| F12 Frage Ablösung | Salzburg entfernt; Stmk ohne diesen Fall |
+| F13 Gegenleistungs-Fragen | Umformuliert (Stmk) |
+| F14 Dachholz-Frage | Umformuliert |
+| F15 Sbg § 14 Begründung | Salzburg entfernt |
+| F16 `≤` statt `mehr`, Kopfangaben | Docstring korrigiert; `ab` im Kopf korrigiert; § 67 statt § 68 |
