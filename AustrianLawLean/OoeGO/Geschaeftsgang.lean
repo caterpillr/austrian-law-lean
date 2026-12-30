@@ -36,7 +36,7 @@ Zitate (wörtlich, Auszüge):
 ## Geltungsbeginn
 
 §§ 55, 57 und 63a gelten in dieser Fassung seit 1. September 2025 (LGBl. Nr. 64/2025; die hier gerechneten Fristen und Quoren
-standen schon in den früheren Fassungen `LOO40008242`, `LOO40019342`, `LOO40008246`). § 91 gilt seit 13. Juli 2019 (davor
+standen schon in den früheren Fassungen `LOO40008242`, `LOO40019342`, `LOO40008246`). § 56 Abs 3 wird wie §§ 55, 57 ab 1. September 2025 gerechnet. § 91 gilt seit 13. Juli 2019 (davor
 `LOO40019349`, dieselben Fristen), § 59 seit 15. Dezember 1990. Jede Funktion nimmt den Stichtag bzw. das auslösende Datum und
 antwortet für einen früheren Tag mit `none`. Die Fristen binden Organe der Gemeinde im inneren Geschäftsgang; die Sonderregeln
 des Frühjahrs 2020 zu Verfahrensfristen betreffen sie nicht und sind nicht geprüft.
@@ -60,6 +60,7 @@ Kollegialbescheides), keiner zu Abs 2.
 * Fällt ein Fristende auf einen freien Tag, ist der spätere Werktag offen (`binnenTagen`).
 * ‚frühestens vier Wochen nach dem neuerlichen Beschluss‘: ein bloßer Zeitablauf, ohne Verschiebung; ab dem 28. Tag darf
   durchgeführt werden.
+* Die Anfrage nach § 63a betrifft nur den eigenen Wirkungsbereich (Abs 1).
 * § 63a Abs 3: Ob die nächste Sitzung in die zwei Monate fällt, zählt nach dem Tag der Sitzung.
 
 ## Nicht modelliert
@@ -106,7 +107,7 @@ def vierteljahrErfuellt (sitzungen : Nat) (stichtag : Datum) : Option Bool :=
   seit beginn2025 stichtag (decide (1 ≤ sitzungen))
 
 /-- § 57 Abs 2: Der Gemeindevorstand ist bei ordnungsgemäßer Ladung und wenigstens der Hälfte der stimmberechtigten Mitglieder
-beschlussfähig. -/
+beschlussfähig. Ein nach Abs 1a Vertretener zählt bei `anwesend` nicht mit. -/
 def vorstandBeschlussfaehig (geladen : Bool) (anwesend stimmberechtigte : Nat) (stichtag : Datum) : Option Wertung :=
   seit beginn2025 stichtag <| Wertung.und (Wertung.ofBool geladen)
     (pruefeZahl anwesend stimmberechtigte (decide (stimmberechtigte ≤ 2 * anwesend)))
@@ -116,10 +117,12 @@ def ausschussBeschlussfaehig (geladen : Bool) (anwesend mitglieder : Nat) (stich
   seit beginn2025 stichtag <| Wertung.und (Wertung.ofBool geladen)
     (pruefeZahl anwesend mitglieder (decide (mitglieder < 2 * anwesend)))
 
-/-- § 55 Abs 5: Die Verhandlungsschrift eines Ausschusses ist binnen einer Woche den Fraktionen zuzustellen (ab der Sitzung,
-Lesart: der Text knüpft an die Unterfertigung nicht ausdrücklich an). -/
-def ausschussSchriftRechtzeitig (sitzung zustellung : Datum) : Option Wertung :=
-  seit beginn2025 sitzung (binnenTagen sitzung zustellung 7)
+/-- § 55 Abs 5: Die Verhandlungsschrift eines Ausschusses ist binnen einer Woche den Fraktionen zuzustellen. Ab wann die Woche
+läuft (Sitzung oder Unterfertigung), sagt der Text nicht klar: Gehen beide Rechnungen auseinander, ist das Ergebnis offen. -/
+def ausschussSchriftRechtzeitig (sitzung unterfertigung zustellung : Datum) : Option Wertung :=
+  seit beginn2025 sitzung <|
+    let a := binnenTagen sitzung zustellung 7
+    if a = binnenTagen unterfertigung zustellung 7 then a else .offen
 
 /-- § 56 Abs 3: Geht die Zuständigkeit für einen Gegenstand auf den Gemeinderat über? Bei Beschlussunfähigkeit wegen Befangenheit
 gilt § 64 Abs 3 (sofort der Gemeinderat). -/
@@ -140,7 +143,8 @@ def durchfuehrbar (neuerlicherBeschluss heute : Datum) (mitteilung : Option Datu
 
 /-- § 63a Abs 3 Satz 3: Ist die Anfrage schriftlich zu beantworten, weil in den zwei Monaten nach der Einbringung keine
 Gemeinderatssitzung stattfindet? `sitzung`: Tag der nächsten Sitzung, `none`, wenn keine angesetzt ist. -/
-def schriftlichZuBeantworten (einbringung : Datum) (sitzung : Option Datum) : Option Wertung :=
+def schriftlichZuBeantworten (eigenerWirkungsbereich : Bool) (einbringung : Datum) (sitzung : Option Datum) : Option Wertung :=
+  if !eigenerWirkungsbereich then none else
   seit beginn2025 einbringung <|
     match sitzung with
     | none => .ja
@@ -160,7 +164,9 @@ Sitzung des Gemeinderates (`einladung`: Tag der Einladung, `none`, wenn noch kei
 def berichtZustellungRechtzeitig (unterfertigung zustellung : Datum) (einladung : Option Datum) : Option Wertung :=
   seit beginn91 unterfertigung <|
     Wertung.und (binnenTagen unterfertigung zustellung 56)
-      (match einladung with | none => .ja | some e => Wertung.ofBool (Datum.le zustellung e))
+      (match einladung with
+        | none => .ja
+        | some e => if Datum.lt e unterfertigung then .offen else Wertung.ofBool (Datum.le zustellung e))
 
 /-- § 91 Abs 4: Behandlung im Gemeinderat binnen zwölf Wochen ab Unterfertigung. -/
 def berichtBehandlungRechtzeitig (unterfertigung sitzung : Datum) : Option Wertung :=
@@ -200,7 +206,8 @@ example : einberufungRechtzeitig .vorstand ⟨2027, 1, 4⟩ ⟨2027, 1, 11⟩ = 
     einberufungRechtzeitig .vorstand ⟨2027, 1, 4⟩ ⟨2027, 1, 12⟩ = some .nein ∧
     einberufungRechtzeitig .pruefungsausschuss ⟨2027, 1, 4⟩ ⟨2027, 1, 12⟩ = some .nein ∧
     vierteljahrErfuellt 1 ⟨2027, 1, 1⟩ = some true ∧ vierteljahrErfuellt 0 ⟨2027, 1, 1⟩ = some false ∧
-    ausschussSchriftRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 11⟩ = some .ja := by decide +kernel
+    ausschussSchriftRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 8⟩ ⟨2027, 1, 11⟩ = some .ja ∧
+    ausschussSchriftRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 8⟩ ⟨2027, 1, 13⟩ = some .offen := by decide +kernel
 
 example : uebergangAufGemeinderat 1 false ⟨2027, 1, 1⟩ = some false ∧ uebergangAufGemeinderat 2 false ⟨2027, 1, 1⟩ = some true ∧
     uebergangAufGemeinderat 1 true ⟨2027, 1, 1⟩ = some true ∧ uebergangAufGemeinderat 0 true ⟨2027, 1, 1⟩ = some false := by decide
@@ -213,11 +220,12 @@ example : durchfuehrbar ⟨2027, 1, 4⟩ ⟨2027, 1, 31⟩ none = some false ∧
     neuerlicheBeratungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 19⟩ = some .nein := by decide +kernel
 
 /-- Anfrage am 4. Jänner 2027: Findet bis 4. März keine Sitzung statt, ist schriftlich zu antworten. -/
-example : schriftlichZuBeantworten ⟨2027, 1, 4⟩ (some ⟨2027, 3, 4⟩) = some .nein ∧
-    schriftlichZuBeantworten ⟨2027, 1, 4⟩ (some ⟨2027, 3, 5⟩) = some .ja ∧
-    schriftlichZuBeantworten ⟨2027, 1, 4⟩ none = some .ja ∧
+example : schriftlichZuBeantworten true ⟨2027, 1, 4⟩ (some ⟨2027, 3, 4⟩) = some .nein ∧
+    schriftlichZuBeantworten true ⟨2027, 1, 4⟩ (some ⟨2027, 3, 5⟩) = some .ja ∧
+    schriftlichZuBeantworten true ⟨2027, 1, 4⟩ none = some .ja ∧
     schriftlichRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 4⟩ = some .ja ∧
-    schriftlichRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 5⟩ = some .nein := by decide +kernel
+    schriftlichRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 5⟩ = some .nein ∧
+    schriftlichZuBeantworten false ⟨2027, 1, 4⟩ none = none := by decide +kernel
 
 example : pruefungenErfuellt 4 true ⟨2027, 1, 1⟩ = some true ∧ pruefungenErfuellt 3 true ⟨2027, 1, 1⟩ = some false ∧
     pruefungenErfuellt 4 false ⟨2027, 1, 1⟩ = some false := by decide
