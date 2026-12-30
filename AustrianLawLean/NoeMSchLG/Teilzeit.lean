@@ -6,6 +6,9 @@ import AustrianLawLean.NOeVKG.Teilzeit
 
 Keine Rechtsauskunft. Siehe README.
 
+Annahme (§ 1, nicht geprüft): Die Bedienstete steht in einem Dienstverhältnis zum Land, zu einer Gemeinde oder einem
+Gemeindeverband in Niederösterreich und ist nicht in einem Betrieb tätig; keine Ausnahme des § 1 Abs 3 greift.
+
 Fassung: RIS, Landesrecht Niederösterreich, NÖ Mutterschutz-Landesgesetz, Gesetzesnummer 20000554, Abruf am 28. Dezember 2026,
 Fassung am 29. Dezember 2026. Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Dokumentnummern:
 § 15f (`LNO40057644`), § 15g (`LNO40057645`), beide seit 18. August 2021.
@@ -44,6 +47,7 @@ davor `none`; Dauer, Teilung, Meldung und Kündigungsschutz kennen kein Datum.
 ## Nicht modelliert
 
 * § 15f Abs 1 (günstigere Regelungen), Abs 8 (einmalige Bezüge).
+* § 15f Abs 6 Satz 3 (ab wann die Teilzeit beginnen kann).
 * § 15f Abs 7 Satz 1 Nachweis, dass der andere Elternteil keinen Karenzurlaub nimmt: nur als Eingabe.
 * § 15g Abs 2 (Beginnzeitpunkte), Abs 3 ‚unverzüglich‘ beim Beginn mit der Annahme, Abs 4 (Verweis auf § 15f).
 -/
@@ -63,7 +67,7 @@ open AustrianLawLean.NOeVKG.Teilzeit
 -/
 
 /-- § 15f Abs 3 bis 5: Bis zum Ablauf welchen Lebensmonates kann die Teilzeit dauern? Mit Karenz 36 Monate, ohne 48; abzüglich der
-Monate, in denen auch der andere Elternteil Teilzeit nimmt (Abs 4); mit Karenz dazu die Monate vor dem ersten Geburtstag ohne
+Monate, in denen auch der andere Elternteil Teilzeit nimmt (Abs 4; Lesart: alle Teilzeitmonate des anderen, nicht nur die gleichzeitigen); mit Karenz dazu die Monate vor dem ersten Geburtstag ohne
 Karenz (`ohneKarenzImErstenJahr`) und abzüglich der Monate Karenz über den ersten Geburtstag hinaus (`ueberErstesJahr`, Abs 5).
 `none` für unmögliche Eingaben: mehr als zwölf Monate auf einer Seite, beides zugleich, ohne Karenz eine Abs-5-Angabe, mehr
 Teilzeitmonate des anderen als die Grundfrist.
@@ -109,7 +113,7 @@ example : teilzeitAusmassReicht 16 40 = true ∧ teilzeitAusmassReicht 15 40 = f
 
 /-- § 15f Abs 6 Satz 1 und 2: Die Teilzeit kann einmal mit dem anderen Elternteil geteilt werden und muss mindestens zwei Monate
 dauern. Die Liste sind die Teile der Mutter in ganzen Monaten. Ein Teil: entscheidet die Mindestdauer. Zwei Teile der Mutter:
-`offen` (ob ‚einmal geteilt‘ auch Mutter, Vater, Mutter meint, sagt der Wortlaut nicht); drei und mehr: `nein`.
+`offen` (Lesart zu den zwei Monaten: je Teil; ob ‚einmal geteilt‘ auch Mutter, Vater, Mutter meint, sagt der Wortlaut nicht); drei und mehr: `nein`.
 
 @key 20000554/p15f/abs6 -/
 def teilungTeilzeit (teileMonate : List Nat) : Wertung.Wertung :=

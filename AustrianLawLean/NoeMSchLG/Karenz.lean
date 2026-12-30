@@ -6,6 +6,9 @@ import AustrianLawLean.NOeVKG.Teilzeit
 
 Keine Rechtsauskunft. Siehe README.
 
+Annahme (§ 1, nicht geprüft): Die Bedienstete steht in einem Dienstverhältnis zum Land, zu einer Gemeinde oder einem
+Gemeindeverband in Niederösterreich und ist nicht in einem Betrieb tätig; keine Ausnahme des § 1 Abs 3 greift.
+
 Fassung: RIS, Landesrecht Niederösterreich, NÖ Mutterschutz-Landesgesetz, Gesetzesnummer 20000554, Abruf am 28. Dezember 2026,
 Fassung am 29. Dezember 2026. Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Dokumentnummern:
 § 15a (`LNO40003732`), § 15b (`LNO40003733`), § 15c (`LNO40057641`), § 15d (`LNO40057642`), § 15h (`LNO40057646`).
@@ -29,8 +32,8 @@ Ausbildungskosten, keine der hier gerechneten Bestimmungen. Der VfGH wurde nach 
 
 §§ 15a und 15b stehen in der gerechneten Fassung seit 1. Jänner 2015, §§ 15c, 15d und 15h seit 18. August 2021; die
 Vorfassungen von §§ 15c, 15d und 15h bis 17. August 2021 (`LNO40003734`, `LNO40003735`, `LNO40003739`) nennen den Vater statt
-des anderen Elternteils, § 15c verlangte bei der Pflege die Absicht der Annahme an Kindes statt. Sie sind nicht gerechnet. Die Funktionen zu Adoption und Verhinderung geben davor `none`; die Teilung,
-Meldungen und Schutzfristen kennen dort kein Datum.
+des anderen Elternteils, § 15c verlangte bei der Pflege die Absicht der Annahme an Kindes statt. Sie sind nicht gerechnet. `adoptivAnspruch` und `verhinderungsAnspruch` geben für eine Übernahme bzw. ein Ereignis davor
+`none`; die übrigen Funktionen dieses Moduls prüfen den 18. August 2021 nicht.
 
 ## Befunde
 
@@ -87,19 +90,24 @@ def meldungNachVater (vaterBeginn vaterEnde : Datum) (verbotEnde : Option Datum)
 example : meldungNachVater ⟨2027, 5, 11⟩ ⟨2027, 11, 15⟩ (some ⟨2027, 5, 10⟩) ⟨2027, 8, 13⟩ = .ja ∧
     meldungNachVater ⟨2027, 5, 11⟩ ⟨2027, 6, 30⟩ (some ⟨2027, 5, 10⟩) ⟨2027, 5, 11⟩ = .nein := by decide +kernel
 
-/-- § 15a Abs 5: Letzter Tag des Kündigungs- und Entlassungsschutzes: vier Wochen nach dem Ende eines Teiles; hat die Mutter den
-zweiten Teil bis zum Ende der Frist des § 4 Abs 1 bekannt gegeben (`zweiterFristgerecht`), vier Wochen nach dessen Ende. Lesart:
-dann reicht der Schutz auch über die Zeit zwischen den Teilen.
+/-- § 15a Abs 5 Z 1: Der Schutz endet vier Wochen nach dem Ende des jeweiligen Teiles, also auch nach dem des zweiten.
 
 @key 20000554/p15a/abs5 -/
-def teilschutzEnde (ersterTeilEnde : Datum) (zweiterTeilEnde : Option Datum) (zweiterFristgerecht : Bool) : Datum :=
-  match zweiterTeilEnde with
-  | some z => if zweiterFristgerecht then schutzEnde z else schutzEnde ersterTeilEnde
-  | none => schutzEnde ersterTeilEnde
+def teilschutzEnde (teilEndeTag : Datum) : Datum := schutzEnde teilEndeTag
 
-example : teilschutzEnde ⟨2027, 8, 31⟩ (some ⟨2028, 8, 31⟩) true = ⟨2028, 9, 28⟩ ∧
-    teilschutzEnde ⟨2027, 8, 31⟩ (some ⟨2028, 8, 31⟩) false = ⟨2027, 9, 28⟩ ∧
-    teilschutzEnde ⟨2027, 8, 31⟩ none true = ⟨2027, 9, 28⟩ := by decide +kernel
+example : teilschutzEnde ⟨2027, 8, 31⟩ = ⟨2027, 9, 28⟩ ∧ teilschutzEnde ⟨2028, 8, 31⟩ = ⟨2028, 9, 28⟩ := by decide +kernel
+
+/-- § 15a Abs 5 Z 2: Ist die Mutter an einem Tag zwischen den beiden Teilen geschützt? Bis vier Wochen nach dem ersten Teil ja (Z 1).
+Danach ja, wenn der zweite Teil bis zum Ende der Frist des § 4 Abs 1 bekannt gegeben war (Lesart: Z 2 erstreckt den Schutz über die
+Zwischenzeit, sonst hätte sie neben Z 1 keinen Inhalt); ohne diese Bekanntgabe `offen`, weil der Schutz für den zweiten Teil mit
+dessen späterer Bekanntgabe beginnen kann (Abs 4).
+
+@key 20000554/p15a/abs5 -/
+def schutzZwischenTeilen (ersterTeilEnde tag : Datum) (zweiterFristgerecht : Bool) : Wertung.Wertung :=
+  if Datum.le tag (schutzEnde ersterTeilEnde) then .ja else if zweiterFristgerecht then .ja else .offen
+
+example : schutzZwischenTeilen ⟨2027, 8, 31⟩ ⟨2027, 9, 28⟩ false = .ja ∧ schutzZwischenTeilen ⟨2027, 8, 31⟩ ⟨2027, 9, 29⟩ false = .offen ∧
+    schutzZwischenTeilen ⟨2027, 8, 31⟩ ⟨2027, 9, 29⟩ true = .ja := by decide +kernel
 
 /-! ## Aufschub (§ 15b Abs 1, 2 und 4)
 
@@ -109,10 +117,26 @@ Die Voraussetzung des § 15b Abs 1 (Ende des Karenzurlaubes mit dem 21. bzw. 18.
 nach weiteren Geburten.
 -/
 
+/-- § 15b Abs 1 mit § 15a Abs 2: Haben Mutter und Vater den gemeinsamen Monat genommen, muss der Karenzurlaub einen Monat früher
+geendet haben (20. statt 21., 17. statt 18. Monat). Lesart: Der „in § 15 Abs. 3 bzw. § 15b Abs. 1 genannten Zeitpunkt“ meint hier diese beiden Zeitpunkte, wie beim
+Vater in `NOeVKG.Karenzurlaub.aufschubFrist`. Ohne gemeinsamen Monat wie `Mutterschutz.aufschubZeitlichMoeglich`. `ja` heißt nur,
+dass diese zeitliche Voraussetzung nicht entgegensteht.
+
+@key 20000554/p15a/abs2 -/
+def aufschubNachGemeinsamemMonat (geburt karenzEndeTag : Datum) (vaterAuchAufschub gemeinsamerMonat : Bool) : Wertung.Wertung :=
+  if !gemeinsamerMonat then Mutterschutz.aufschubZeitlichMoeglich geburt karenzEndeTag vaterAuchAufschub
+  else if Datum.lt geburt ⟨2015, 1, 1⟩ then .offen
+  else Wertung.Wertung.ofBool (Datum.le karenzEndeTag (fristEnde geburt (if vaterAuchAufschub then 17 else 20)))
+
+example : aufschubNachGemeinsamemMonat ⟨2027, 3, 1⟩ ⟨2028, 10, 31⟩ false true = .ja ∧
+    aufschubNachGemeinsamemMonat ⟨2027, 3, 1⟩ ⟨2028, 11, 30⟩ false true = .nein ∧
+    aufschubNachGemeinsamemMonat ⟨2027, 3, 1⟩ ⟨2028, 11, 30⟩ false false = .ja := by decide +kernel
+
 /-- § 15b Abs 1 und 2: Der aufgeschobene Teil (höchstens drei Monate) muss bis zum Ablauf des siebenten Lebensjahres verbraucht
 sein; darüber hinaus nur, wenn der Schuleintritt später als drei Monate vor diesem Ablauf erfolgt und der Teil spätestens am Tag
 des Schuleintritts angetreten wird. Die Grenze ‚drei Monate vor dem Ablauf‘ kennt am Monatsletzten zwei Zählweisen; dazwischen
-`offen`. `none` für Geburten vor dem 1. Jänner 2015.
+`offen`. `none` für Geburten vor dem 1. Jänner 2015. `ja` heißt nur, dass Dauer und Verbrauchsgrenze nicht entgegenstehen; die
+Voraussetzung nach Abs 1 Satz 2 und die Meldungen nach Abs 4 sind eigene Funktionen.
 
 @key 20000554/p15b/abs1
 @key 20000554/p15b/abs2 -/

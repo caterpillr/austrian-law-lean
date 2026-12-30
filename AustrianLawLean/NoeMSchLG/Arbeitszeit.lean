@@ -7,6 +7,9 @@ import AustrianLawLean.NOeVKG.Teilzeit
 
 Keine Rechtsauskunft. Siehe README.
 
+Annahme (§ 1, nicht geprüft): Die Bedienstete steht in einem Dienstverhältnis zum Land, zu einer Gemeinde oder einem
+Gemeindeverband in Niederösterreich und ist nicht in einem Betrieb tätig; keine Ausnahme des § 1 Abs 3 greift.
+
 Fassung: RIS, Landesrecht Niederösterreich, NÖ Mutterschutz-Landesgesetz, Gesetzesnummer 20000554, Abruf am 28. Dezember 2026,
 Fassung am 29. Dezember 2026. Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Dokumentnummern:
 § 5 (`LNO40003719`), § 6 (`LNO40057627`), § 7 (`LNO40003721`), § 8 (`LNO40003723`). § 6 gilt seit 18. August 2021, die
@@ -151,7 +154,7 @@ theorem sonntagsarbeit_ausnahmen :
 def mindestruheNachArbeit (warFeiertag : Bool) : Nat := if warFeiertag then 1440 else 2160
 
 /-- § 6 Abs 4: Die Ruhezeit reicht, wenn sie lang genug ist, einen ganzen Wochentag einschließt und bei Feiertagsarbeit an eine
-Nachtruhe anschließt. -/
+Nachtruhe anschließt. Annahme: Gemeint ist die Ruhe in der Kalenderwoche nach der Arbeit; `minuten` misst nur diese. -/
 def ruheErfuellt (warFeiertag : Bool) (minuten : Nat) (ganzerWochentag nachNachtruhe : Bool) : Bool :=
   decide (mindestruheNachArbeit warFeiertag ≤ minuten) && ganzerWochentag && (!warFeiertag || nachNachtruhe)
 
