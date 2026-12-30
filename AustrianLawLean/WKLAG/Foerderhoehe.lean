@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Wärme- und Kälteleitungsausbaugesetz: Höchstgrenzen der Förderung (§ 5 Abs 2 und 5, § 6 Abs 2)
@@ -35,7 +36,11 @@ Entscheidungstexten (Vwgh, Vfgh, Lvwg, Justiz): keine Treffer (Stand 30. 12. 202
 * **Beide Prozentgrenzen gelten immer (`hoechstens35Gesamt`, `hoechstens50Mehrkosten`).** Auch wenn § 6 Abs 2 Z 1 mit
   „35 vH der gesamten Investitionskosten“ rechnet, darf die Förderung 50 vH der Mehrkosten nicht überschreiten.
 * **Fernkälte ist von der Leistungsgrenze befreit, nicht von den Prozentgrenzen (`fernkaelte`).** Das folgt aus § 6 Abs 2 Z 5.
-  Geothermie-Projekte (§ 6 Abs 2 Z 4) bleiben bei der Leistungsgrenze.
+  Der Schalter darf nur für Fernkälte gesetzt werden; Geothermie-Projekte (§ 6 Abs 2 Z 4) sind nicht als eigener Fall modelliert.
+* **Sanierungsgebiet: 50 vH der Gesamtkosten ist eine offene Lesart (`hoechstgrenzenW`).** § 6 Abs 2 Z 1 Satz 2 nennt in
+  Sanierungsgebieten „jedenfalls 35 vH“ und, bei einem Beitrag zur Verringerung der Luftschadstoffe, 50 vH der gesamten Kosten;
+  § 5 Abs 2 nennt 35 vH der Gesamtkosten als Obergrenze. Ob der Beitrag geleistet wird, ist eine Wertung. Ist die Prozentgrenze
+  der Gesamtkosten verletzt, die übrigen Grenzen aber eingehalten, antwortet das Modell `offen`, nicht `nein`.
 * **Die Grenze „je Bundesland“ ist eine Summe über alle Anträge (`landGrenzeOk`).** § 5 Abs 5 nennt eine jährliche Summe, nicht
   einen Betrag je Projekt. Die Eingabe ist die Summe aller Förderungen in diesem Land und Jahr.
 * **Monoton (`hoechstgrenzen_monoton`):** Ein kleinerer Betrag hält die Grenzen ebenso ein wie ein größerer, der sie einhält.
@@ -46,8 +51,13 @@ rechnet sie nicht aus. (3) Das Projekt ist Fernkälte oder nicht; Sanierungsgebi
 
 ## Nicht modelliert
 
-* § 6 Abs 2 Z 1 Satz 2 und Z 2 Satz 2 (Sanierungsgebiete nach § 2 Abs 8 IG-L: 50 vH der gesamten Kosten bei einem
-  Beitrag zur Luftreinhaltung): Die Einstufung „besonders belastet“ ist eine Wertung und bleibt außerhalb dieses Moduls.
+* § 6 Abs 2 Z 1 Satz 2 und Z 5 Satz 2 (Sanierungsgebiete nach § 2 Abs 8 IG-L): nur als Schalter `sanierung` (Eingabe) und mit
+  der Lesart oben; die Einstufung „besonders belastet“ und der Beitrag zur Luftreinhaltung sind Wertungen außerhalb des Moduls.
+* § 6 Abs 3 (kumulierte Förderung je Teil eines Projekts aus Fernwärmeausbau, Infrastruktur und Leitung): `eingehalten` prüft
+  einen Betrag mit einer Leistung; die Summe über mehrere Teile wird nicht geprüft.
+* § 5 Abs 4 Satz 1 (Kürzung, wenn andere Förderungen die Grenzen überschreiten): Die Kürzung ist eine Rechenregel mit den
+  Fremdförderungen als Eingabe; das Modell rechnet sie nicht. Der Ausschluss der Kürzung für Infrastruktur (§ 5 Abs 4 Satz 2)
+  steht nicht im Modell.
 * § 6 Abs 4 und 5 (Berechnung der Investitionsmehrkosten): Die Alternativkosten und die Einsparungen sind Eingaben.
 * § 6 Abs 2 Z 1 (Höhe „50 vH der Mehrkosten“ oder „35 vH der gesamten Kosten“ je nach Alternativen): Das Modell kennt keine
   exakte Höhe, nur die Obergrenzen; ob „keine Alternativen bestehen“, ist eine Wertung.
@@ -61,6 +71,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.WKLAG.Foerderhoehe
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- § 5 Abs 2 erster Teil: höchstens 35 vH der Gesamtinvestitionen (ganzzahlig: 100 · Förderung ≤ 35 · Gesamtkosten,
     Beträge in Cent). -/
@@ -81,10 +92,21 @@ def eingehalten (foerderungCent gesamtCent mehrkostenCent kW : Nat) (fernkaelte 
   hoechstens35Gesamt foerderungCent gesamtCent && hoechstens50Mehrkosten foerderungCent mehrkostenCent &&
     (fernkaelte || leistungsGrenze foerderungCent kW)
 
-/-- Die Höchstgrenzen nach der Fassung seit 12. 8. 2014. Vor diesem Beurteilungsdatum `none`. -/
-def hoechstgrenzenAm (stichtag : Datum) (foerderungCent gesamtCent mehrkostenCent kW : Nat) (fernkaelte : Bool) :
-    Option Bool :=
-  if Datum.le ⟨2014, 8, 12⟩ stichtag then some (eingehalten foerderungCent gesamtCent mehrkostenCent kW fernkaelte)
+/-- Die Höchstgrenzen mit dem Sanierungsschalter. Ohne Sanierungsgebiet gilt `eingehalten` (`ja`/`nein`). In einem
+    Sanierungsgebiet ist `ja`, wenn alle Grenzen einschließlich 35 vH der Gesamtkosten halten; `offen`, wenn nur die
+    35-vH-Gesamtgrenze verletzt ist (Lesart 50 vH der Gesamtkosten, § 6 Abs 2 Z 1 Satz 2); sonst `nein`. -/
+def hoechstgrenzenW (sanierung : Bool) (foerderungCent gesamtCent mehrkostenCent kW : Nat) (fernkaelte : Bool) :
+    Wertung :=
+  if eingehalten foerderungCent gesamtCent mehrkostenCent kW fernkaelte then .ja
+  else if !sanierung then .nein
+  else if hoechstens50Mehrkosten foerderungCent mehrkostenCent && (fernkaelte || leistungsGrenze foerderungCent kW)
+    then .offen
+  else .nein
+
+/-- Die Höchstgrenzen nach der Fassung seit 12. 8. 2014 (`hoechstgrenzenW`). Vor diesem Beurteilungsdatum `none`. -/
+def hoechstgrenzenAm (stichtag : Datum) (sanierung : Bool) (foerderungCent gesamtCent mehrkostenCent kW : Nat)
+    (fernkaelte : Bool) : Option Wertung :=
+  if Datum.le ⟨2014, 8, 12⟩ stichtag then some (hoechstgrenzenW sanierung foerderungCent gesamtCent mehrkostenCent kW fernkaelte)
   else none
 
 /-- § 5 Abs 5: die jährliche Summe der Förderungen je Bundesland, höchstens 24 Millionen Euro (2 400 000 000 Cent). -/
@@ -127,8 +149,15 @@ example : eingehalten 300000000 1000000000 1000000000 0 false = false := by deci
 example : eingehalten 350001 1000000 1000000 1000 true = false := by decide
 
 -- Vor 12. 8. 2014 keine Aussage (Fassung nicht gelesen), danach die Grenze.
-example : hoechstgrenzenAm ⟨2014, 8, 11⟩ 350000 1000000 1000000 1000 false = none := by decide
-example : hoechstgrenzenAm ⟨2014, 8, 12⟩ 350000 1000000 1000000 1000 false = some true := by decide
+example : hoechstgrenzenAm ⟨2014, 8, 11⟩ false 350000 1000000 1000000 1000 false = none := by decide
+example : hoechstgrenzenAm ⟨2014, 8, 12⟩ false 350000 1000000 1000000 1000 false = some .ja := by decide
+example : hoechstgrenzenAm ⟨2014, 8, 12⟩ false 350001 1000000 1000000 1000 false = some .nein := by decide
+
+-- Sanierungsgebiet: 40 vH der Gesamtkosten (über 35 vH) sind offen, wenn die Mehrkosten- und Leistungsgrenze halten;
+-- 60 vH der Mehrkosten verletzen beide Grenzen fest.
+example : hoechstgrenzenW true 400000 1000000 1000000 1000 false = .offen := by decide
+example : hoechstgrenzenW false 400000 1000000 1000000 1000 false = .nein := by decide
+example : hoechstgrenzenW true 600000 1000000 1000000 1000 false = .nein := by decide
 
 -- § 5 Abs 5: 24 Millionen Euro je Land, genau die Grenze und ein Cent darüber.
 example : landGrenzeOk 2400000000 = true := by decide
