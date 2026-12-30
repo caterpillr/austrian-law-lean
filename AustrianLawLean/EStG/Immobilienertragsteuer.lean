@@ -3,7 +3,7 @@
 
 Fassung: RIS, Einkommensteuergesetz 1988 (Gesetzesnummer 10004570), Abfragen zum 30. Dezember 2026
 und zum 1. Jänner 2027 (gleich): § 30 (`NOR40279891`), § 30a (`NOR40174041`), § 124b (`NOR40282710`).
-Zum Vergleich § 30 in der Fassung zum 29. Juli 2026 (`NOR40274852`).
+Zum Vergleich § 30 in der Fassung zum 29. Juli 2026.
 
 **Zwei Prozentsätze, je nach Verkaufstag (§ 124b Z 498):** Der Wortlaut im RIS nennt seit
 30. Juli 2026 für Altvermögen 30 % und 80 %. Nach § 124b Z 498 (Budgetbegleitgesetz 2027-2028, BGBl. I
@@ -58,7 +58,7 @@ Zitate:
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Verwaltungspraxis (Richtlinie, kein Gesetz):** EStR 2000 Rz 6668 und 6682 (BMF-Findok, Fassung 24 ab 21. 4. 2026, GZ 2026-0.265.879; abgerufen am 14. 12. 2026; Quelle: Bundesministerium für Finanzen, Findok):
-* **EStR 2000 Rz 6668** (Abschnitt 22.4.4.6.1, Kapitelfassung ab 21. 4. 2026; Register-Id `bmf-findok/estr-2000/rz-6668`): „Die pauschalen Anschaffungskosten betragen grundsätzlich 86% des Veräußerungserlöses (daher sind 14% des Veräußerungserlöses als Einkünfte anzusetzen […]), im Fall einer Umwidmung von Grünland in Bauland ab dem 1.1.1988 mit 40% des Veräußerungserlöses“. Und: „Weitere Abzugsbeträge (Herstellungs- oder Instandsetzungskosten, Kosten der Mitteilung oder Selbstberechnung nach § 30c EStG 1988) kommen nicht in Betracht.“ Verhältnis zum modellierten Gesetz (§ 30 Abs 4 Z 1 und 2 EStG 1988, `NOR40274852`, dazu § 124b Z 498): Die Prozentsätze **decken** sich mit dem Recht für Verkäufe bis 31. Dezember 2026; für spätere Verkäufe gelten 30 % und 80 %. Die Hinzurechnung der Hälfte der Absetzungen nach § 28 Abs 3 aus der Formel der Randzahl bildet das Modell nicht ab (siehe „Nicht modelliert“, **offen**). Beim zweiten Satz **weicht die Richtlinie vom Modell ab (Lesart)**: Die Richtlinie nimmt die Kosten der Mitteilung oder Selbstberechnung bei der pauschalen Ermittlung aus, das Modell zieht sie bei jeder Ermittlung ab (`einkuenfte`, `mitteilungskosten`; § 30 Abs 3 letzter Satz). Welche Lesart trägt, ist nicht geprüft, Rechtsprechung dazu ist nicht gelesen (**offen**).
+* **EStR 2000 Rz 6668** (Abschnitt 22.4.4.6.1, Kapitelfassung ab 21. 4. 2026; Register-Id `bmf-findok/estr-2000/rz-6668`): „Die pauschalen Anschaffungskosten betragen grundsätzlich 86% des Veräußerungserlöses (daher sind 14% des Veräußerungserlöses als Einkünfte anzusetzen […]), im Fall einer Umwidmung von Grünland in Bauland ab dem 1.1.1988 mit 40% des Veräußerungserlöses“. Und: „Weitere Abzugsbeträge (Herstellungs- oder Instandsetzungskosten, Kosten der Mitteilung oder Selbstberechnung nach § 30c EStG 1988) kommen nicht in Betracht.“ Verhältnis zum modellierten Gesetz (§ 30 Abs 4 Z 1 und 2 EStG 1988, in der Fassung zum 29. Juli 2026, dazu § 124b Z 498): Die Prozentsätze **decken** sich mit dem Recht für Verkäufe bis 31. Dezember 2026; für spätere Verkäufe gelten 30 % und 80 %. Die Hinzurechnung der Hälfte der Absetzungen nach § 28 Abs 3 aus der Formel der Randzahl bildet das Modell nicht ab (siehe „Nicht modelliert“, **offen**). Beim zweiten Satz **weicht die Richtlinie vom Modell ab (Lesart)**: Die Richtlinie nimmt die Kosten der Mitteilung oder Selbstberechnung bei der pauschalen Ermittlung aus, das Modell zieht sie bei jeder Ermittlung ab (`einkuenfte`, `mitteilungskosten`; § 30 Abs 3 letzter Satz). Welche Lesart trägt, ist nicht geprüft, Rechtsprechung dazu ist nicht gelesen (**offen**).
 * **EStR 2000 Rz 6682** (Abschnitt 22.4.8, Kapitelfassung ab 8. 5. 2025; Register-Id `bmf-findok/estr-2000/rz-6682`): „Der besondere Steuersatz von 25% bzw. 30% bei Veräußerungen nach dem 31.12.2015 kommt sowohl beim Abzug der Immobilienertragsteuer als auch bei einer Festsetzung im Rahmen der Veranlagung zum Tragen.“ Und: „Sofern auf Einkünfte der besondere Steuersatz anzuwenden ist, bleiben diese Einkünfte bei der Ermittlung des Gesamtbetrags der Einkünfte und des Einkommens außer Ansatz.“ Verhältnis zum modellierten Gesetz (§ 30a Abs 1 EStG 1988, `NOR40174041`): **deckt** den Satz von 30 % (`steuerbetrag`) und den Ausschluss aus Gesamtbetrag der Einkünfte und Einkommen. Der Satz von 25 % galt für Veräußerungen bis 31. 12. 2015 und hat im Modell keinen Anwendungsfall. Dass die Steuer im Abzugsweg oder in der Veranlagung erhoben wird, sowie die Ausnahmen des § 30a Abs 3 und 4 bildet das Modell nicht ab (**offen**).
 
 ## Rechtsprechung
@@ -167,8 +167,7 @@ structure Veraeusserung where
   /-- Wie die Einkünfte ermittelt werden (Altvermögen: Abs 4; auf Antrag Abs 3, Abs 5). -/
   ermittlung : Ermittlung := .tatsaechlich
 
-/-- § 30 Abs 4 mit § 124b Z 498: die pauschalen Anschaffungskosten in Prozent des Erlöses.
-    @key p30/abs4 -/
+/-- § 30 Abs 4 mit § 124b Z 498: die pauschalen Anschaffungskosten in Prozent des Erlöses. -/
 def pauschaleAnschaffungProzent (verkaufNach2026 umgewidmet : Bool) : Nat :=
   match verkaufNach2026, umgewidmet with
   | false, false => 86
@@ -177,8 +176,7 @@ def pauschaleAnschaffungProzent (verkaufNach2026 umgewidmet : Bool) : Nat :=
   | true, true => 30
 
 /-- § 30 Abs 6a mit § 124b Z 473: der Umwidmungszuschlag von 30 Prozent auf die positiven Einkünfte aus dem umgewidmeten Grund und Boden, gedeckelt
-    mit dem Erlös. `umwidmungNach2024`: Umwidmung im Sinne des Abs 4 Z 1 nach dem 31. Dezember 2024; `verkaufNachJuni2025`: Verkauf nach dem 30. Juni 2025.
-    @key p30/abs6a -/
+    mit dem Erlös. `umwidmungNach2024`: Umwidmung im Sinne des Abs 4 Z 1 nach dem 31. Dezember 2024; `verkaufNachJuni2025`: Verkauf nach dem 30. Juni 2025. -/
 def umwidmungszuschlag (umwidmungNach2024 verkaufNachJuni2025 : Bool) (einkuenfteGrund erloesGrund : Nat) : Nat :=
   if umwidmungNach2024 && verkaufNachJuni2025 then min (einkuenfteGrund * 30 / 100) (erloesGrund - einkuenfteGrund) else 0
 

@@ -99,6 +99,19 @@
       "kurz": "NoVAG 1991",
       "gesetzesnummer": "10004698",
       "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40273770",
+      "hash": "sha256:27d73574396d8299f20b13617d3c96b5bd38f8df53471ed2da24ed4d0a87e7bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KFG/DiagrammAutoimport.lean"
+      ]
+    },
+    {
+      "kurz": "NoVAG 1991",
+      "gesetzesnummer": "10004698",
+      "art": "§",
       "nummer": "15",
       "dokumentnummer": "NOR40281986",
       "hash": "sha256:57bd1a4226431545645222fd920291eb0bfb16bb1336d60f148c492be8e7e1af",
