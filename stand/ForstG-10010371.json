@@ -294,11 +294,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-30",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammNachbar.lean",
         "AustrianLawLean/ForstG/Deckungsschutz.lean"
       ],
       "historisch": [
         "NOR12132143"
-      ]
+      ],
+      "notiz": "Überhang und Wurzeln aus Wald: Duldung nach Abs 1 (Kasten im Nachbarbild)"
     },
     {
       "kurz": "ForstG",
