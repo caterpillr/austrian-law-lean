@@ -99,3 +99,5 @@ Der Bericht prüft zwei Gesetze. Das Salzburger Gemeindesanitätsgesetz (S) ist 
 | 16 (Antrag oder dringend) | Behoben im Kopf: der Fall ist Eingabe, nicht modelliert. |
 | 17 (Name `geschaeftsordnungGenehmigt`) | Behoben: Befund heißt `geschaeftsordnungFiktiv`. |
 | 18 (Verweis auf Berichtsdatei) | Behoben: Rechtsprechung als „noch nicht abgefragt“ benannt. |
+
+Nachtrag: Die Zeilen zu 6, 7, 9 und 18 sind überholt; der heutige Stand steht in `reviews/2026-12-30-sanitaetsrat-sprengelarzt-wien-pr.md`.
