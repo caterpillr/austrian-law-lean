@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "20010594",
+  "indizes": [
+    "72/01 Hochschulorganisation"
+  ],
+  "normen": [
+    {
+      "kurz": "Personengruppenverordnung 2018",
+      "gesetzesnummer": "20010594",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40213436",
+      "hash": "sha256:d3943e4f51640c27bb74038abe69dc1da332b9236df401420db4a948c90eef76",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/UG/DiagrammStudienbeitrag.lean"
+      ]
+    }
+  ]
+}

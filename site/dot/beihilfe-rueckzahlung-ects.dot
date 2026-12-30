@@ -1,0 +1,13 @@
+digraph "Bild 7e: Nach zwei Semestern" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 7e: Nach zwei Semestern"; labelloc=t; fontname="Helvetica";
+  "halb" [label="Bis zur folgenden\nAntragsfrist die Hälfte des\nNachweises vorgelegt\n(Bachelor/Diplom 15, Master\n10, Doktorat 6 ECTS)?", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.mindestNachweisRueckzahlung", tooltip="Bis zur folgenden Antragsfrist die Hälfte des Nachweises vorgelegt (Bachelor/Diplom 15, Master 10, Doktorat 6 ECTS)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244308/NOR40244308.html", fillcolor="#dbe9f7"];
+  "k-keine-rueck" [label="Aus diesem Grund keine\nRückforderung der\nersten Semester.", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.rueckzahlungNachVorlage", tooltip="Aus diesem Grund keine Rückforderung der ersten Semester.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244283/NOR40244283.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-weiter7f" [label="Weiter mit Bild 7f.", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.rueckzahlungNachVorlage", tooltip="Weiter mit Bild 7f.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244283/NOR40244283.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-rueck-offen" [label="Offen: Zählen Sie die ECTS\nund fragen Sie bei der\nStipendienstelle.", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.rueckzahlungErsteSemester", tooltip="Offen: Zählen Sie die ECTS und fragen Sie bei der Stipendienstelle.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244283/NOR40244283.html", fillcolor="#d0d0d0", peripheries=2];
+  "halb" -> "k-keine-rueck" [label="ja"];
+  "halb" -> "k-weiter7f" [label="nein"];
+  "halb" -> "k-rueck-offen" [label="unklar"];
+}

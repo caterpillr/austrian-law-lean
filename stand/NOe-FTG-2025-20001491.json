@@ -1,0 +1,93 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20001491",
+  "indizes": [
+    "35 Allgemeines Förderungswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ FTG 2025",
+      "gesetzesnummer": "20001491",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LNO40086014",
+      "hash": "sha256:78db12e3b1131fadf553c011add9cd5ec7df81e3c39e67e24624ecbb6baefcf7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeFTG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ FTG 2025",
+      "gesetzesnummer": "20001491",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LNO40086015",
+      "hash": "sha256:b28e86f3390d58ed010c2beaf70773811e2590471e3838b6669e3a47d037ca82",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeFTG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ FTG 2025",
+      "gesetzesnummer": "20001491",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LNO40086016",
+      "hash": "sha256:9f0a2e677ed32036e48b5f2db4b901d15526cbe2267e5d2831d0958086c73826",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeFTG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ FTG 2025",
+      "gesetzesnummer": "20001491",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LNO40086021",
+      "hash": "sha256:be41d9ffcd4e53d065787eb64a4821b7bc5171b13322f0c771cd1ce11a560fda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeFTG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ FTG 2025",
+      "gesetzesnummer": "20001491",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LNO40086022",
+      "hash": "sha256:4ff674948dbb5498d87f22658ab892ac70e983837d65dbfeaaaac22ae87ae0ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeFTG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ FTG 2025",
+      "gesetzesnummer": "20001491",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LNO40086024",
+      "hash": "sha256:ecd134b2ad13babea5397f596322edf25945a4e3a29fe995a3627a976e7800d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeFTG/Fristen.lean"
+      ]
+    }
+  ]
+}
