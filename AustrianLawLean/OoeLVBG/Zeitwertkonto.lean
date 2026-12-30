@@ -25,7 +25,8 @@ Zitate:
 
 ## Geltungsbeginn
 
-Die Funktionen mit einem Tag geben vor dem 1. Jänner 2015 `none` (ältere Fassungen nicht gelesen). Bis zum 31. Juli 2021 waren
+Die Funktionen mit einem Tag und einem Ergebnis `Option` geben vor dem 1. Jänner 2015 `none` (ältere Fassungen nicht gelesen);
+`ansparEnde` ist eine reine Datumsrechnung. Bis zum 31. Juli 2021 waren
 höchstens 15 Prozentpunkte möglich. Von August bis Dezember 2021 sind mehr als 15 offen: § 88 Abs 1 erlaubt eine Erhöhung erst ab
 2022, zu einem neuen Konto sagt er nichts.
 
@@ -45,8 +46,8 @@ Entscheidungstexte): kein Treffer.
 ## Lesarten
 
 * Ein Alter ist mit dem Beginn des Geburtstags vollendet (§ 902 ABGB).
-* Ein Ansuchen bis 31. Oktober oder sechs Monate vor Beginn: Fällt der Tag auf Samstag, Sonn- oder Feiertag, ist offen, ob der nächste
-  (bei 31. Oktober) bzw. vorangehende (bei sechs Monaten) Werktag zählt.
+* Fällt der 31. Oktober auf Samstag, Sonn- oder Feiertag, zählt der nächste Werktag (§ 903 ABGB). Bei der rückwärts gerechneten
+  Frist von sechs Monaten ist offen, ob der vorangehende Werktag an die Stelle des Tages tritt.
 * Gerundet wird kaufmännisch; das Gesetz nennt keine Art der Rundung.
 * Monatsbezug je Wochenstunde: Monatsbezug durch die Wochenstunden des letzten Monats. Ein „Monat“ der Konsumationsphase hat für die
   Resttage 30 Tage (§ 25c Abs 5 Satz 2).
@@ -55,7 +56,7 @@ Entscheidungstexte): kein Treffer.
 
 * Die COVID-19-Sonderregeln für Fristen vom Frühjahr 2020 (es sind keine Behördenfristen).
 * § 25c Abs 2 Satz 2 und 4 (Aussetzen aus schwerwiegenden Gründen, Nebengebühren), Abs 2a (Dienstgeberbeiträge; § 84 Abs 4 und
-  § 88 Abs 2 nennen dafür verschiedene Wirksamkeiten), Abs 4 (Angaben im Ansuchen, teilweise Konsumation), Abs 6 Satz 3 und 4
+  § 88 Abs 2 nennen dafür verschiedene Wirksamkeiten), Abs 4 (Anspruch auf die Konsumation selbst, Angaben im Ansuchen, teilweise Konsumation), Abs 6 Satz 3 und 4
   (Nebengebühren), Abs 7 (Verbrauch, Urlaub, Abfertigung), Abs 10 (Überweisung an die Pensionskasse).
 * § 15 Oö. GG 2001 und der Bezug nach § 15 Oö. LVBG: Gehalt, Monatsbezug und Höchstbeträge sind Eingaben.
 -/
@@ -254,13 +255,14 @@ theorem konsumation_frist_grenzen :
 Wochenminuten, bei einer Freistellung null. -/
 def ausgleichZulaessig (freistellung : Bool) (ausgleichMin tatsaechlichMin : Nat) : Option Bool :=
   if freistellung && tatsaechlichMin != 0 then none
+  else if ausgleichMin = 0 then some false
   else some (decide (900 ≤ ausgleichMin + tatsaechlichMin ∧ ausgleichMin + tatsaechlichMin ≤ 2400))
 
 theorem ooelvbg_ausgleich_grenzen :
     ausgleichZulaessig true 900 0 = some true ∧ ausgleichZulaessig true 899 0 = some false ∧
     ausgleichZulaessig true 2400 0 = some true ∧ ausgleichZulaessig true 2401 0 = some false ∧
     ausgleichZulaessig false 300 600 = some true ∧ ausgleichZulaessig false 300 599 = some false ∧
-    ausgleichZulaessig false 1200 1201 = some false ∧ ausgleichZulaessig true 900 60 = none := by
+    ausgleichZulaessig false 1200 1201 = some false ∧ ausgleichZulaessig true 900 60 = none ∧ ausgleichZulaessig false 0 1200 = some false := by
   decide
 
 /-- Zähler der Dauer in Monaten: Guthaben mal 12 mal Wochenminuten. -/
@@ -303,6 +305,12 @@ theorem vierzehn_bezuege_ein_jahr (m h : Nat) (hm : 0 < m) (hh : 0 < h) :
 example : konsumationsDauer (14 * 400000) 400000 2400 2400 = some (12, 0) :=
   vierzehn_bezuege_ein_jahr _ _ (by decide) (by decide)
 
+/-- § 25c Abs 6 Satz 1: während der Freistellung der Teil des bisherigen Monatsbezugs, der den Ausgleichswochenstunden entspricht,
+in Cent.
+@key 10000420/p25c/abs6/satz1 -/
+def freistellungsBezug (bezugCent wochenMin ausgleichMin : Nat) : Option Rat :=
+  if wochenMin = 0 then none else some ((bezugCent : Rat) * ausgleichMin / wochenMin)
+
 /-- § 25c Abs 6 Satz 2: die Zeitwertzulage bei Teilzeit in Cent: Monatsbezug je Wochenstunde mal Ausgleichsstunden mal 4,33.
 @key 10000420/p25c/abs6/satz2 -/
 def zeitwertzulage (bezugCent wochenMin ausgleichMin : Nat) : Option Rat :=
@@ -313,7 +321,8 @@ theorem ooelvbg_dauer_beispiele :
     konsumationsDauer 1000000 400000 2400 2400 = some (2, 5) ∧
     konsumationsDauer 1000000 0 2400 2400 = none ∧
     zeitwertzulage 400000 2400 600 = some 433000 ∧
-    zeitwertzulage 400000 0 600 = none := by
+    zeitwertzulage 400000 0 600 = none ∧
+    freistellungsBezug 400000 2400 1200 = some 200000 ∧ freistellungsBezug 400000 0 600 = none := by
   decide +kernel
 
 /-! ## Auszahlung (Abs 8 und 9) -/

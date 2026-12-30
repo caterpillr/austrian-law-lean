@@ -36,7 +36,8 @@ Abgefragt am 30. 12. 2026 (‚Oö. LVBG §48a‘ bei Justiz und VwGH, nur Rechts
 
 * Die sechs Monate und die vier Jahre zählen bis zum Antritt.
 * „Zehn Wochenstunden nicht unterschritten“ meint das herabgesetzte Ausmaß. Nach der anderen Lesart (die Herabsetzung selbst) wäre
-  auch ein kleines Restausmaß zulässig; das Modell folgt ihr nicht.
+  auch ein kleines Restausmaß zulässig, dafür keine Herabsetzung um weniger als zehn Stunden (etwa von 26 Stunden 40 Minuten auf
+  20 Stunden); das Modell folgt ihr nicht.
 * Die Dauer läuft vom Antritt bis zum letzten Tag: Der Tag danach liegt mindestens bzw. höchstens die genannte Zahl von Monaten nach
   dem Antritt (Monatsende: der letzte Tag des Zielmonats).
 
@@ -47,6 +48,7 @@ Abgefragt am 30. 12. 2026 (‚Oö. LVBG §48a‘ bei Justiz und VwGH, nur Rechts
   Bildungsteilzeit), Abs 4 (Unwirksamkeit: `OoeLVBG.Familienfreistellung`; Abfertigung: `OoeLVBG.Abfertigung`; die übrige
   Gleichstellung).
 * Der Bildungsinhalt ist keine Voraussetzung nach dem Wortlaut.
+* Die Anwendbarkeit (§ 2) ist vorausgesetzt; Abs 8 wendet § 48a auch auf einige ausgenommene Gruppen sinngemäß an.
 -/
 
 -- Modultabelle: § 48a Abs 1 bis 3 Oö. LVBG (Bildungskarenz und Bildungsteilzeit: Wartezeit, Abstand, Dauer, Herabsetzung) | `bildungsteilzeit_mindestausmass`, `wartezeit_schlaegt_offen`

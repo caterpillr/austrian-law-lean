@@ -30,7 +30,8 @@ theorem frage_teilzeit_platz :
 
 /-- **Frage:** Können Sie als Vertragsbedienstete des Landes Oberösterreich bis zu 25 Prozent Ihres Bezugs auf ein Zeitwertkonto
 legen?
-**Antwort:** Ja, zwischen 2 und 25 ganzen Prozentpunkten (§ 25c Abs 2 Oö. LVBG). -/
+**Antwort:** Ja, wenn ein Zeitwertkonto genehmigt ist: je nach Ansuchen 2 bis 25 ganze Prozentpunkte des Bezugs ohne
+Kinderbeihilfe. Einen Anspruch auf die Genehmigung haben Sie nicht (§ 25c Abs 1 und 2 Oö. LVBG). -/
 theorem frage_abzug : Zeitwertkonto.abzugZulaessig ⟨2027, 1, 1⟩ 25 = some .ja := by decide
 
 /-- **Frage:** Sie sind 60 Jahre alt und arbeiten beim Land Oberösterreich. Können Sie noch ein Zeitwertkonto beginnen?
@@ -49,9 +50,10 @@ theorem frage_bildungskarenz :
 **Antwort:** Nein, herabgesetzt werden darf höchstens um die Hälfte, also nicht unter 20 Stunden (§ 48a Abs 3 Oö. LVBG). -/
 theorem frage_vertragsbediensteteooezeit_bildungsteilzeit : Bildungskarenz.herabsetzungZulaessig 2400 900 = false := by decide
 
-/-- **Frage:** Kann das Land Oberösterreich Sie ohne österreichische Staatsbürgerschaft als Vertragsbedienstete aufnehmen, wenn sich
-niemand Geeigneter mit Staatsbürgerschaft findet?
-**Antwort:** Ja, es kann von der Voraussetzung abgesehen werden; einen Anspruch haben Sie darauf nicht (§ 3 Abs 4 Oö. LVBG). -/
+/-- **Frage:** Kann das Land Oberösterreich Sie ohne österreichische Staatsbürgerschaft als Vertragsbedienstete aufnehmen, wenn Sie auch
+nicht gleichgestellt sind und sich niemand Geeigneter mit Staatsbürgerschaft findet?
+**Antwort:** Ja, auf einem nicht vorbehaltenen Arbeitsplatz kann von der Voraussetzung abgesehen werden; einen Anspruch haben Sie
+darauf nicht. Wer nach § 3 Abs 2 gleichgestellt ist, braucht diese Nachsicht nicht (§§ 3 und 11 Oö. LVBG). -/
 theorem frage_vertragsbediensteteooezeit_aufnahme :
     Aufnahme.aufnahme { Aufnahme.musterBewerbung with staat := .sonst, absehensGrund := .ja } = some .nurMitAbsehen := by
   decide +kernel
