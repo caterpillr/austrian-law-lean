@@ -2034,6 +2034,7 @@ FRAGEN_GRUPPE = {
     "MesswesenTechnikRest": 6,  # AustrianLawLean/Fragen/MesswesenTechnikRest.lean (Akkreditierung, Normung, Beschuß)
     "StiftungenLaender": 3,  # AustrianLawLean/Fragen/StiftungenLaender.lean (Stiftungsfristen Kärnten und Wien, Prüfgrenze)
     "Kultur": 5,  # AustrianLawLean/Fragen/Kultur.lean (Kulturförderung, Archive und Museen: Steiermark, Kärnten)
+    "SanitaetsratWien": 6,  # AustrianLawLean/Fragen/SanitaetsratWien.lean (Wiener Landessanitätsrat: Wiederbestellung, Beschluss, Einberufung)
     "Landesarchive": 5,  # AustrianLawLean/Fragen/Landesarchive.lean (Schutzfristen: Kärnten, Niederösterreich, Oberösterreich, Wien)
     "PflichtschulenLaender": 3,  # AustrianLawLean/Fragen/PflichtschulenLaender.lean (Salzburg: sprengelfremder Besuch, Schulsachaufwand; Steiermark: Gastschulbeiträge, Schulerhaltungsbeiträge)
     "AntiDopingVerfahren": 1,  # AustrianLawLean/Fragen/AntiDopingVerfahren.lean (ADBG 2021: Verfahren, Ausnahmegenehmigung, Pflichten)
