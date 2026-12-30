@@ -1,6 +1,8 @@
 {"hinweis": "Gesetze mit Detailseite (Seite „Gesetze“). Ein weiteres Gesetz: Eintrag hier (kurz, gesetzesnummer, titel) und `python3 tools/gesetze_gliederung.py abholen --gesetz <kurz>`; jedes Bundesgesetz der Tabellen steht hier (die Reihenfolge der Liste wird nirgends angezeigt: die Tabellen sortieren selbst).",
  "gesetze": [
   {"kurz": "ABGB", "gesetzesnummer": "10001622", "titel": "Allgemeines bürgerliches Gesetzbuch"},
+  {"kurz": "Bewuchshöhen-V", "gesetzesnummer": "20002487", "titel": "Abweichende Bewuchshöhe bei Neubewaldung durch Naturverjüngung"},
+  {"kurz": "LMSVG-KoGeV", "gesetzesnummer": "20005579", "titel": "LMSVG-Kontrollgebührenverordnung"},
   {"kurz": "StGB", "gesetzesnummer": "10002296", "titel": "Strafgesetzbuch"},
   {"kurz": "AVG", "gesetzesnummer": "10005768", "titel": "Allgemeines Verwaltungsverfahrensgesetz 1991"},
   {"kurz": "ZustG", "gesetzesnummer": "10005522", "titel": "Zustellgesetz"},
