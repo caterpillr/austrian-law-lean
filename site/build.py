@@ -2097,6 +2097,7 @@ FRAGEN_GRUPPE = {
     "ArbeitsprozessGeld": 2,  # AustrianLawLean/Fragen/ArbeitsprozessGeld.lean (ASGG §§ 44, 49a, 51, 54, 58)
     "Formvorschriften": 4,  # AustrianLawLean/Fragen/Formvorschriften.lean
     "AbfallGemeinden": 4,
+    "Forstnachbarn": 8,  # AustrianLawLean/Fragen/Forstnachbarn.lean (ForstG §§ 14, 15, 17a, 80, 91, 92)
     "Meldungen": 7,  # AustrianLawLean/Fragen/Meldungen.lean (wie Meldepflicht)
     "SchaetzungUndZeugenImSteuerverfahren": 5,  # AustrianLawLean/Fragen/SchaetzungUndZeugenImSteuerverfahren.lean (BAO §§ 161 bis 203a)
     "BetraegeDesJahres": 2,  # AustrianLawLean/Fragen/BetraegeDesJahres.lean
