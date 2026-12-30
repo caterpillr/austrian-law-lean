@@ -235,6 +235,7 @@ def beispiele : List (String × Diagramm) :=
     ("ware-ruegen-spaet", UGB.DiagrammRuege.spaetDiagramm),
     ("buecher-rechtsform", UGB.DiagrammBuecher.rechtsformDiagramm),
     ("buecher-umsatz", UGB.DiagrammBuecher.umsatzDiagramm),
+    ("buecher-umsatz-frueher", UGB.DiagrammBuecher.umsatzFrueherDiagramm),
     ("buecher-groesse", UGB.DiagrammBuecher.groesseDiagramm),
     ("buecher-verein", UGB.DiagrammBuecher.vereinDiagramm),
     ("ware-aufbewahren", UGB.DiagrammRuege.aufbewahrenDiagramm),
