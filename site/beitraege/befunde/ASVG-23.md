@@ -1,0 +1,3 @@
+## 2. Ausbildung, Arbeit und Soziales
+- **Pflegezeiten für ein behindertes Kind seit 1988 lassen sich in Österreich nachträglich für höchstens 120 Monate in der Pensionsversicherung beanspruchen.** Die heutigen Voraussetzungen müssen in den Monaten vorgelegen sein, und der Antrag ist nur bis zum Pensionsstichtag möglich (§ 669 Abs 3 ASVG).
+- **Bei Krankheiten, die erst seit der Novelle von 2012 als Berufskrankheit gelten, leistet die österreichische Unfallversicherung auch für Versicherungsfälle ab 1956.** Wer den Antrag nach 2014 stellt, bekommt die Leistungen frühestens ab dem Antragstag (§ 671 Abs 3 ASVG).
