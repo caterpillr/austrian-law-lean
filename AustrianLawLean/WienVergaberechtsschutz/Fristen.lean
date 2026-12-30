@@ -33,7 +33,8 @@ Das Wiener Vergaberechtsschutzgesetz 2014 ist nicht modelliert.
 
 ## Lesarten
 
-* **Antragstag** ist der Tag der Einbringung oder der Postaufgabe (Postlauf, § 33 Abs 3 AVG, über § 17 VwGVG).
+* **Antragstag** ist der Tag der Einbringung oder der Postaufgabe (Postlauf, § 33 Abs 3 AVG, über § 17 VwGVG). Elektronisch außerhalb der kundgemachten Amtsstunden
+  Eingebrachtes gilt erst mit deren Wiederbeginn als eingebracht (so für Tirol LVwG Tirol, LVwG-2023/S1/1681-5).
 * **Entscheidung = Absendung:** Ausdrücklich sagt das nur § 27 Abs 2; für § 24 und § 30 wird dasselbe gelesen.
 * **Verschiebung am freien Tag** nach § 33 Abs 2 AVG (`Fristende.endeAvgOderArt5`).
 * **Sechs Wochen nach Ablauf der Einwendungsfrist** (§ 24): 42 Tage ab dem letzten Tag dieser Frist (`einwendungsEnde`, Eingabe).
@@ -46,8 +47,14 @@ Das Wiener Vergaberechtsschutzgesetz 2014 ist nicht modelliert.
 
 ## Rechtsprechung
 
-Abfragen über den Reader am 30. Dezember 2026 nach dem Gesetzestitel (Vwgh, Vfgh, Lvwg): kein Rechtssatz gefunden. Das ist keine
-erschöpfende Suche; die Lesarten sind solche des Modells.
+Abfragen am 30. Dezember 2026: ‚Wiener Vergaberechtsschutzgesetz‘ Vwgh 56 Treffer, Lvwg 60, Vfgh 8; ‚WVRG‘ Vwgh 105, Lvwg 448,
+Vfgh 9 (bei über 100 Treffern nur die erste Seite).
+
+* VwGH 5. 3. 2021, Ra 2018/04/0141: Nach § 36 Abs 2 WVRG 2014 lief die Frist von sechs Monaten ab der Zuschlagserteilung, nicht ab
+  der Kenntnis. § 29 Abs 2 WVRG 2020 knüpft an die Kenntnis an; für ältere Vergabeverfahren liefert das Modell kein Ergebnis.
+
+Die Trefferlisten sind nur nach Schlagworten durchgesehen, die meisten Entscheidungen nicht gelesen; das ist keine
+erschöpfende Suche. Die Lesarten sind, wo nichts anderes steht, solche des Modells.
 
 ## Befunde
 
