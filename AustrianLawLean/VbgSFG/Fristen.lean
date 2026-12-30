@@ -58,7 +58,7 @@ vor Behörden und Gerichten; ob sie die Pflichten der Stiftungsorgane berühren,
 ## Rechtsprechung
 
 Titelsuche „Stiftungs- und Fondsgesetz“ (Vorarlberg, Stand 30. 12. 2026): keine Entscheidung zu einer dieser Fristen oder Schwellen gefunden
-(Vwgh, Lvwg, Vfgh). Keine Rechtssätze zitiert.
+(Vwgh, Lvwg, Vfgh). Beim OGH und je Paragraph wurde nicht gesucht. Keine Rechtssätze zitiert.
 
 ## Nicht modelliert
 
@@ -126,10 +126,12 @@ def rechtzeitig (f : Frist) (ereignis tag : Datum) : Wertung :=
 def abschlussEnde (jahr : Nat) : Datum := ⟨jahr + 1, 6, 30⟩
 
 /-- Ob die Unterlagen für das Kalenderjahr `jahr` am Tag `tag` rechtzeitig sind (mit oder ohne Verschiebung auf einen Werktag). Vor 4. August 2018 `offen`.
-    Die Frist läuft vom Jahresende bis zum 30. Juni; berührt sie die Zeit vom 22. März bis 30. April 2020, `offen` (wie `rechtzeitig`). -/
+    Die Frist läuft vom Jahresende bis zum 30. Juni; berührt sie die Zeit vom 22. März bis 30. April 2020, ist nur eine Vorlage nach dem
+    30. Juni `offen` (wie `rechtzeitig`). -/
 def abschlussRechtzeitig (jahr : Nat) (tag : Datum) : Wertung :=
   if Datum.lt (abschlussEnde jahr) ⟨2018, 8, 4⟩ then .offen
-  else if Datum.le ⟨jahr, 12, 31⟩ ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ (abschlussEnde jahr) then .offen
+  else if Datum.le ⟨jahr, 12, 31⟩ ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ (abschlussEnde jahr) &&
+      Datum.lt (abschlussEnde jahr) tag then .offen
   else rechtzeitigMitOderOhneVerschiebung (abschlussEnde jahr) tag
 
 /-- § 5 Abs 1 lit c: das Vermögen muss „einen Wert von mindestens 50.000 Euro hat“. Das Vermögen in Cent. `ja` ab 5 000 000 Cent, `nein` darunter,
@@ -174,11 +176,12 @@ theorem vbg_bekanntgabe_zwei_wochen :
   decide +kernel
 
 /-- Die Unterlagen 2026 sind bis 30. Juni 2027 (Mittwoch) vorzulegen: `ja` am 30. Juni, `nein` am 1. Juli (Donnerstag); vor 2018 `offen`; die Frist
-    für 2019 läuft bis 30. Juni 2020 und berührt das Frühjahr 2020, deshalb `offen` am 1. Juli 2020. -/
+    für 2019 läuft bis 30. Juni 2020 und berührt das Frühjahr 2020, deshalb am 30. Juni 2020 `ja`, am 1. Juli 2020 `offen`. -/
 theorem abschluss_30_juni :
     abschlussRechtzeitig 2026 ⟨2027, 6, 30⟩ = .ja ∧
     abschlussRechtzeitig 2026 ⟨2027, 7, 1⟩ = .nein ∧
     abschlussRechtzeitig 2010 ⟨2011, 6, 30⟩ = .offen ∧
+    abschlussRechtzeitig 2019 ⟨2020, 6, 30⟩ = .ja ∧
     abschlussRechtzeitig 2019 ⟨2020, 7, 1⟩ = .offen := by
   decide +kernel
 

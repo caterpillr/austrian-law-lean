@@ -17,7 +17,7 @@ Altersgrenze 50 Jahre für die Fichte (§ 80 Abs 3a) gilt seit 17. November 2023
 2013; davor nannte lit b nur die Christbaumzucht (`NOR40029339`). Bis 31. Mai 2002 galt für die Gleichhaltung mit dem
 Kahlhieb (§ 85 Abs 2) die Grenze von sechs statt fünf Zehnteln (`NOR12132216`) und für die Fällungsbewilligung eine Dauer von
 drei statt fünf Jahren (§ 92 Abs 1, `NOR12132223`). `altersgrenzeJahre`, `verbotenNach80`, `ausnahme81`, `bewilligungspflichtig` und `bewilligungGilt` geben für Zeitpunkte bzw.
-Bewilligungen vor dem 1. Juni 2002 `none`; die übrigen Funktionen prüfen keinen Stichtag. ob eine damals noch laufende Dreijahresbewilligung durch die Novelle länger gilt, sagt der gelesene Text nicht.
+Bewilligungen vor dem 1. Juni 2002 `none`; die übrigen Funktionen prüfen keinen Stichtag. Ob eine damals noch laufende Dreijahresbewilligung durch die Novelle länger gilt, sagt der gelesene Text nicht.
 
 Zitate:
 * **§ 80 Abs 1 ForstG:** „In hiebsunreifen Hochwaldbeständen sind Kahlhiebe sowie über das pflegliche Ausmaß hinausgehende

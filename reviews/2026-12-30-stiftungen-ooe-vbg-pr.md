@@ -74,3 +74,11 @@ Sonst: keine unerfüllbaren Hypothesen, keine ignorierten Parameter; die übrige
 | 7 | Befund gestrichen, Satz umbenannt und als Entfaltung ausgewiesen. |
 | 9 | Teilweise: die neuen Grenzbeispiele; die Stichtage sind nicht alle von beiden Seiten belegt. |
 | 10, 11 | Berichtigt. |
+
+## Nachtrag der Schlussprüfung
+
+| Stelle | Was geschah |
+|---|---|
+| Fund 12, `abschlussRechtzeitig` (Vorarlberg) | War noch nicht behoben: Für 2019 kam auch bei Vorlage bis 30. Juni 2020 `offen`. Jetzt `ja` bis zum 30. Juni, danach `offen`, mit Grenzfall im Satz `abschluss_30_juni`. |
+| Köpfe, „Rechtsprechung“ | Beide Module sagen jetzt, dass beim OGH und je Paragraph nicht gesucht wurde. |
+| `umwandlungDauer` (Oberösterreich) | Docstring: „Verwendung“ des Vermögens, wie im Gesetz. |

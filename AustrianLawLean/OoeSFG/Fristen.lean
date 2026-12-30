@@ -59,7 +59,7 @@ hemmen Fristen vor Behörden und Gerichten; ob sie die Pflichten der Stiftungsor
 ## Rechtsprechung
 
 Titelsuche „Oö. Stiftungs- und Fondsgesetz“ (Stand 30. 12. 2026): keine Entscheidung zu einer dieser Fristen oder Schwellen gefunden
-(Vwgh, Lvwg, Vfgh). Keine Rechtssätze zitiert.
+(Vwgh, Lvwg, Vfgh). Beim OGH und je Paragraph wurde nicht gesucht. Keine Rechtssätze zitiert.
 
 ## Nicht modelliert
 
@@ -126,7 +126,7 @@ def rechtzeitig (f : Frist) (ereignis tag : Datum) : Wertung :=
   else if Datum.le ereignis ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende && Datum.lt ende tag then .offen
   else rechtzeitigMitOderOhneVerschiebung ende tag
 
-/-- § 17 Abs 1: die Erfüllung des Stiftungszwecks durch die Verwertung des Vermögens bleibt „voraussichtlich für mindestens 15 bis 20 Jahre
+/-- § 17 Abs 1: die Erfüllung des Stiftungszwecks durch die Verwendung des Vermögens bleibt „voraussichtlich für mindestens 15 bis 20 Jahre
     gewährleistet“. `ja` ab 20 Jahren (nach beiden Lesarten genug), `nein` unter 15 Jahren (nach beiden Lesarten zu wenig), sonst `offen`
     (ob 15 oder 20 Jahre die Untergrenze ist, sagt der Text nicht). -/
 def umwandlungDauer (jahre : Nat) : Wertung :=
