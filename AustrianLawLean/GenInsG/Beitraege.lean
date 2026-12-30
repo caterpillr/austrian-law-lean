@@ -58,6 +58,7 @@ keine Treffer. Zu den modellierten Sätzen gibt es keine Rechtsprechung im RIS. 
 * @nicht-modelliert p8/abs1: Ausfertigungen der genehmigten Berechnung an den Masseverwalter und den Vorstand (Zustellung): keine Frist.
 * @nicht-modelliert p8/abs2: Beschluss über die Genehmigung und seine Bekanntmachung: Eingabe des Datums (`genehmigungBekanntmachung`), Hinweis an die Beteiligten ohne Frist.
 * @nicht-modelliert p15/abs1: Sinngemäße Anwendung bei fehlendem Vermögen: Zuständigkeit der Liquidatoren oder des Vorstands, keine Frist.
+* @nicht-modelliert p3/abs3/satz1: Nur nachschusspflichtig, wessen Haftung bei der Auflösung noch nicht erloschen war: Voraussetzung des Aufrufers (Annahme im Kopf).
 * @nicht-modelliert p3/abs3/satz2: Ausgeschiedene Genossenschafter sind nur subsidiär nachschusspflichtig, wenn der Erwerber nicht zahlt: nicht gerechnet (Annahme im Kopf).
 * @nicht-modelliert p4: Uneinbringliche Beiträge und das Verteilen auf die übrigen: Ermessen des Masseverwalters (Anhörung des Gläubigerausschusses).
 * @nicht-modelliert p5: Namen in der Beitragsberechnung und Begründung bei nicht berücksichtigten Genossenschaftern: Form.

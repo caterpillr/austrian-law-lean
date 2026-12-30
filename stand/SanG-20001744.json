@@ -74,6 +74,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
+        "AustrianLawLean/SanG/Kompetenzen.lean",
         "AustrianLawLean/SanG/Ruhen.lean",
         "site/fristen.md"
       ]

@@ -3,6 +3,7 @@ import AustrianLawLean.SanG.Umfang
 import AustrianLawLean.SanG.Kompetenzen
 import AustrianLawLean.SanG.Ruhen
 import AustrianLawLean.SanG.Pflichten
+import AustrianLawLean.SanG.Berufsberechtigung
 
 /-!
 # Fragen: Sanitäterinnen und Sanitäter
@@ -44,9 +45,12 @@ theorem frage_venenzugang_ohne_anweisung :
 
 open AustrianLawLean.SanG.Ruhen in
 /-- **Frage:** Sie sind in Österreich Sanitäter und haben in einem Zweijahreszeitraum nur 10 Stunden Fortbildung besucht. Reicht das?
-**Antwort:** Nein. Es braucht mindestens 16 Stunden, sonst ruht die Berechtigung (§§ 26 und 50 SanG). -/
+**Antwort:** Nein. Es braucht mindestens 16 Stunden (§ 50 SanG). Nachholen können Sie sie noch bis zum Ablauf des zwölften Kalendermonats nach dem Stichtag;
+wie weit das genau reicht, ist nicht eindeutig (§ 15 Abs 2 SanG). Sonst ruht die Berechtigung (§ 26 SanG). Holen Sie die Stunden bald nach und lassen Sie die Erfolgskontrolle durchführen. -/
 theorem frage_fortbildung_16_stunden :
-    fortbildungErfuellt 10 = false ∧ ruht ⟨2027, 1, 1⟩ false ⟨true, false, .nein⟩ = some .ja := by decide
+    fortbildungErfuellt 10 = false ∧ ruht ⟨2027, 1, 1⟩ false ⟨true, false, .nein⟩ = some .ja ∧
+    AustrianLawLean.SanG.Berufsberechtigung.toleranzRechtzeitig true ⟨2026, 12, 20⟩ ⟨2027, 12, 31⟩ = .ja ∧
+    AustrianLawLean.SanG.Berufsberechtigung.toleranzRechtzeitig true ⟨2026, 12, 20⟩ ⟨2028, 1, 1⟩ = .offen := by decide
 
 open AustrianLawLean.SanG.Ruhen in
 /-- **Frage:** Ihre Berechtigung als Sanitäterin in Österreich ruht, weil Ihnen 16 Fortbildungsstunden fehlen. Sie holen die Stunden nach,

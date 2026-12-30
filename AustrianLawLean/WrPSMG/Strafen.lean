@@ -48,8 +48,8 @@ Fundstelle. Es gibt also keine Entscheidung, die § 11 auslegt.
   die Zuständigkeit der ordentlichen Gerichte fallenden strafbaren Handlung bildet“ (§ 11 Abs 1). Das ist eine Eingabe.
 * **Z 2 lit c und lit d nennen je den Absatz davor (mutmaßlicher Verweisfehler, offen):** Die Pflicht, die Bescheinigung mitzuführen und vorzuweisen,
   steht in § 4 Abs 3, lit c nennt § 4 Abs 2. Die Pflicht zum Lichtbildausweis steht in § 4 Abs 4 (nur bei einer gleichwertigen Bescheinigung ohne
-  Lichtbild), lit d nennt § 4 Abs 3. Die Vorfassung (`LWI40010731`) nannte Abs 3 und 4. Das Modell übernimmt die Strafen als Tatbestände und
-  entscheidet die Frage nicht.
+  Lichtbild), lit d nennt § 4 Abs 3. Die Vorfassung (`LWI40010731`) nannte Abs 3 und 4. Das Modell übernimmt die Höchstbeträge nach dem
+  Wortlaut und führt als offen, ob die Strafe trotz des Verweises greift (`verweisTrifft`). Siehe die Fehlerseite.
 * **Höchstbetrag ist eine Grenze, kein fester Betrag (`hoechstens_5000`):** „bis zu“ nennt die oberste Grenze. Eine Mindeststrafe
   nennt das Gesetz nicht; das Modell setzt keine.
 * **Verfolgungsverjährung** (Abs 4): ein Jahr nach § 31 Abs 1 VStG; nicht gerechnet.
@@ -69,7 +69,7 @@ Zuordnung der übrigen Stellen:
 
 -/
 
--- Modultabelle: § 11 Abs 1 bis 4 Wr. PflSchMG (Geldstrafen 5.000 und 1.000 Euro, Selbstgefährdung) | `wrpsmg_strafe_vor_geltungsbeginn`, `hoechstens_5000`
+-- Modultabelle: § 11 Abs 1 bis 4 Wr. PflSchMG (Geldstrafen 5.000 und 1.000 Euro, Selbstgefährdung) | `wrpsmg_strafe_vor_geltungsbeginn`, `hoechstens_5000`, `lichtbild_verweis_offen`
 
 namespace AustrianLawLean.WrPSMG.Strafen
 
@@ -116,6 +116,19 @@ def hoechstbetrag (t : Tatbestand) : Nat :=
   match t.gruppe with
   | .hoch => 500000
   | .niedrig => 100000
+
+/-- § 11 Abs 1 Z 2 lit c und d nennen § 4 Abs 2 und 3; die Pflichten stehen in § 4 Abs 3 und 4. Ob die Strafe trotz des
+    Verweises greift, ist für diese zwei Punkte offen; die übrigen nennen ihre Pflicht richtig oder ohne Absatz. -/
+def verweisTrifft : Tatbestand → Wertung
+  | .bescheinigung1000 | .lichtbild1000 => .offen
+  | _ => .ja
+
+/-- Bei lit c und lit d bleibt offen, ob die Strafe trotz des falschen Verweises greift; der Höchstbetrag nach dem
+    Wortlaut ist je 1.000 Euro. -/
+theorem lichtbild_verweis_offen :
+    verweisTrifft .lichtbild1000 = .offen ∧ verweisTrifft .bescheinigung1000 = .offen ∧
+    hoechstbetrag .lichtbild1000 = 100000 ∧ hoechstbetrag .bescheinigung1000 = 100000 ∧
+    verweisTrifft .behinderung1000 = .ja := by decide
 
 /-- Geltungsbeginn der geltenden Fassung des § 11 (14. Dezember 2024). -/
 def geltungsbeginn : Datum := ⟨2024, 12, 14⟩

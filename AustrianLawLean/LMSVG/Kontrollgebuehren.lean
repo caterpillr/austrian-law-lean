@@ -13,14 +13,22 @@ seit 26. 10. 2022), § 3 (`NOR40193130`, seit 1. 7. 2017), § 4 (`NOR40193131`, 
 * § 2 (Sätze) und § 5 Abs 4 und 8 (Zeiterfassung): Das Modell rechnet ab dem 1. Juli 2010. Die Beträge des § 2 sind in den Fassungen `NOR40115673` und `NOR40247761` gleich. Vor dem 26. Oktober 2022 fehlt der Satz zu den
   Zerlegungsbetrieben, und weitere Untersucher, die als Fachassistenten bei einer Gebietskörperschaft angestellt sind, bekamen die tatsächlichen Lohnkosten (dann `none`).
 * § 3 (Zuschläge): Das Modell rechnet ab dem 1. Juli 2017 (§ 7 Abs 3); davor waren die Beträge für Rinder, Schweine, Geflügel und den Trichinen-Sachaufwand andere, die übrigen gleich.
-* § 4 rechnet je Kalenderjahr: 2011 bis 2016 sind die früheren Ausgangsbeträge (0,05 und 0,09 Euro, `NOR40115669`), ab 2018 die geltenden (`verordnungszuschlaege`); 2017 ist für Milch und Eier offen (die Verordnung sagt nicht,
+* § 4 rechnet je Kalenderjahr: 2011 bis 2016 sind die früheren Ausgangsbeträge (0,05 und 0,09 Euro, `NOR40115669`), ab 2018 die Ausgangsbeträge des heutigen Verordnungstexts (`verordnungszuschlaege`, nicht die kundgemachten); 2017 ist für Milch und Eier offen (die Verordnung sagt nicht,
   wie ein Jahr mit zwei Beträgen zählt), Fischereierzeugnisse blieben bei 5 Euro. Vor 2011: `none`.
 * § 1 Abs 1 Z 2 (Fassung BGBl. II Nr. 46/2010) und Abs 3 gelten seit dem 1. Juli 2010 (§ 7 Abs 2).
 * Für frühere Stichtage geben die Funktionen `none`.
 
-**Die Beträge der Verordnung sind nicht die Beträge, die heute vorgeschrieben werden.** § 61 Abs 4 und § 64 Abs 6 LMSVG (die §§ 2 bis 4 nennen beide): § 64 Abs 6 valorisiert die Gebühren nach Abs 4 seit 2016 und lässt die neuen Beträge auf der Homepage des Ministeriums
-kundmachen (`LMSVG.Valorisierung`). Entscheidungen des LVwG Tirol nennen eine ‚Kundmachung 2020‘ über die Valorisierung auch der Beträge dieser Verordnung. Diese Kundmachungen wurden nicht gelesen. Alle Gebührenfunktionen nehmen die Beträge darum als Eingabe: `Saetze` für § 2, `Zuschlaege` für §§ 3 und 4; `verordnungssaetze` und `verordnungszuschlaege` sind die Ausgangsbeträge aus dem RIS
-und nicht die heute vorgeschriebenen.
+**Die Beträge der Verordnung sind nicht die Beträge, die heute vorgeschrieben werden.** § 64 Abs 6 LMSVG passt die Gebühren nach § 64 Abs 4 jährlich an den Verbraucherpreisindex an und lässt die neuen Beträge auf der
+Homepage des Ministeriums kundmachen (`LMSVG.Valorisierung`). Die Sätze des § 2 aus zwei dieser Kundmachungen sind aufgenommen:
+
+* **Kundmachung 2026** der Bundesministerin für Arbeit, Soziales, Gesundheit, Pflege und Konsumentenschutz (`saetze2026`): 22,80, 14,50, 18,60 Euro je Viertelstunde; 32,30 je Schlachttag, 11,60 je Untersuchungsplatz,
+  16,60 je Hygienekontrolle. Die Seite des Ministeriums führt sie als gültig bis 31. 12. 2026.
+* **Kundmachung 2027** (`saetze2027`): 23,50, 14,90, 19,20; 33,30, 12,00, 17,10 Euro. Die Seite führt sie als gültig ab 1. 1. 2027. Sie stützt sich für diese Verordnung auf §§ 61 Abs 4 und 64 Abs 6 LMSVG.
+
+Quelle: verbrauchergesundheit.gv.at, Lebensmittel, Lebensmittelkontrolle, Gebühren, PDF ‚Valorisierung der in der LMSVG-EU-QuaDG-Abgabenverordnung und der LMSVG-Kontrollgebührenverordnung
+festgesetzten Beträge‘ (Abruf 30. 12. 2026). `kundgemachteSaetze` gibt sie für Stichtage in den Jahren 2026 und 2027 aus, sonst `none` (frühere Jahre nicht aufgenommen, spätere noch nicht kundgemacht).
+`verordnungssaetze` und `verordnungszuschlaege` sind die Ausgangsbeträge aus dem RIS und nicht die vorgeschriebenen. Die Kundmachungen ändern auch Beträge der §§ 3 und 4 (etwa § 4 Abs 1 Z 2 ab 2027
+0,20 statt 0,11 Euro); diese sind nicht aufgenommen, `Zuschlaege` bleibt Eingabe.
 
 Zitate:
 * **§ 1 Abs 3:** „Diese Verordnung ist nicht auf Notschlachtungen gemäß Anhang III Abschnitt 1 Kapitel VI der Verordnung (EG) Nr. 853/2004 außerhalb der nach § 7 Abs. 4 der Fleischuntersuchungsverordnung 2006
@@ -69,8 +77,8 @@ Volltextsuche in Entscheidungstexten des LVwG: 4 Treffer (LVwG Tirol, etwa LVwG-
 
 ## Befunde
 
-* **Auch ohne Schlachtung entsteht eine Gebühr (`absage_kostet`):** Findet trotz Anmeldung nichts statt, zählen die zehn Minuten Rüstzeit als angefangene Viertelstunde, dazu kommt der Verwaltungsaufwand. Mit den
-  Ausgangsbeträgen der Verordnung und einem Untersuchungsplatz sind das 48,35 Euro (`absage_beispiel`).
+* **Auch ohne Schlachtung entsteht eine Gebühr (`absage_kostet`):** Findet trotz Anmeldung nichts statt, zählen die zehn Minuten Rüstzeit als angefangene Viertelstunde, dazu kommt der Verwaltungsaufwand. Mit einem
+  Untersuchungsplatz sind das nach den Kundmachungen 66,70 Euro im Jahr 2026 und 68,80 Euro im Jahr 2027 (`absage_kundgemacht`). Die Ausgangsbeträge der Verordnung ergäben 48,35 Euro (`absage_beispiel`).
 * **Die ersten fünf Minuten sind frei (`viertelstunden_grenzen`, `viertelstunden_formel`):** 5 Minuten kosten nichts, 6 Minuten eine Viertelstunde, 20 Minuten eine, 21 Minuten zwei.
 * **Samstag, Nacht und Sonntag (`zuschlag_samstag_nacht`):** Am Samstag tagsüber steigt die Zeitgebühr um die Hälfte, werktags in der Nacht und an Sonn- und Feiertagen verdoppelt sie sich; der
   Verwaltungsaufwand bleibt gleich.
@@ -81,11 +89,13 @@ Volltextsuche in Entscheidungstexten des LVwG: 4 Treffer (LVwG Tirol, etwa LVwG-
 
 ## Nicht modelliert
 
-* Die valorisierten Beträge (Homepage des Ministeriums), die Tarife der Länder für kleinere Betriebe, die Kosten der Versendung und Laboruntersuchung (nur als Eingabe), die tatsächlichen Lohnkosten.
+* Die valorisierten Beträge der §§ 3 und 4, die Kundmachungen vor 2026, die Tarife der Länder für kleinere Betriebe, die Kosten der Versendung und Laboruntersuchung (nur als Eingabe), die tatsächlichen Lohnkosten.
 * § 3 Abs 4 und § 4 Abs 3 (Überweisung an die Agentur), § 5 Abs 1 und 2 (Beginn und Ende der Untersuchungen), Abs 5 und 7 (Dokumentation, Einsprüche), Abs 6 (Aufzeichnungszeit; in den Eingaben, Annahme 8), §§ 6 und 7.
 
 Zuordnung der übrigen Stellen:
 
+* @nicht-modelliert p2/abs2/satz1: Einleitung zum Verwaltungsaufwand; die Beträge stehen in Z 1 und 2.
+* @nicht-modelliert p3/abs1/satz1: Einleitung der Aufzählung der Zuschläge.
 * @nicht-modelliert p1/abs1/satz1: Einleitung des Gegenstands der Verordnung.
 * @nicht-modelliert p1/abs1/z1/lita: Liste der gebührenpflichtigen Tätigkeiten: die Tätigkeit ist Eingabe durch die Wahl der Funktion.
 * @nicht-modelliert p1/abs1/z1/litb: Liste der gebührenpflichtigen Tätigkeiten: die Tätigkeit ist Eingabe durch die Wahl der Funktion.
@@ -106,7 +116,7 @@ Zuordnung der übrigen Stellen:
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1 bis 5 LMSVG-Kontrollgebührenverordnung (Gebühren der Fleischuntersuchung, Zuschläge, Zeiterfassung) | `viertelstunden_formel`, `absage_kostet`, `zuschlag_samstag_nacht`, `probe_ohne_befund`, `nachverrechnung_alle_jahre`
+-- Modultabelle: §§ 1 bis 5 LMSVG-Kontrollgebührenverordnung (Gebühren der Fleischuntersuchung, Zuschläge, Zeiterfassung) | `viertelstunden_formel`, `absage_kostet`, `absage_kundgemacht`, `zuschlag_samstag_nacht`, `probe_ohne_befund`, `nachverrechnung_alle_jahre`
 
 namespace AustrianLawLean.LMSVG.Kontrollgebuehren
 
@@ -130,6 +140,19 @@ structure Saetze where
 
 /-- Die Ausgangsbeträge der Verordnung laut RIS (vor jeder Valorisierung). -/
 def verordnungssaetze : Saetze := ⟨1650, 1050, 1350, 2345, 840, 1195⟩
+
+/-- § 2 Abs 1 und 2 in den Beträgen der Kundmachung 2026 (§ 64 Abs 6 LMSVG), in Cent. -/
+def saetze2026 : Saetze := ⟨2280, 1450, 1860, 3230, 1160, 1660⟩
+
+/-- § 2 Abs 1 und 2 in den Beträgen der Kundmachung 2027 (§ 64 Abs 6 LMSVG), in Cent. -/
+def saetze2027 : Saetze := ⟨2350, 1490, 1920, 3330, 1200, 1710⟩
+
+/-- Die kundgemachten Sätze am Tag `stichtag`: 2026 und 2027; sonst `none` (nicht aufgenommen oder noch nicht kundgemacht). -/
+def kundgemachteSaetze (stichtag : Datum) : Option Saetze :=
+  if Datum.lt stichtag ⟨2026, 1, 1⟩ then none
+  else if Datum.lt stichtag ⟨2027, 1, 1⟩ then some saetze2026
+  else if Datum.lt stichtag ⟨2028, 1, 1⟩ then some saetze2027
+  else none
 
 /-! ## Geltung -/
 
@@ -315,6 +338,30 @@ theorem absage_kostet (s : Saetze) (d : Datum) (h : Datum.lt d ⟨2010, 7, 1⟩ 
 /-- Mit den Ausgangsbeträgen: 16,50 + 23,45 + 8,40 = 48,35 Euro. -/
 theorem absage_beispiel :
     absage verordnungssaetze ⟨2026, 12, 30⟩ = some 4835 ∧ absage verordnungssaetze ⟨2010, 6, 30⟩ = none := by decide
+
+/-- § 5 Abs 4: die Rechnung für den abgesagten Schlachttag (ein Erstuntersucher, ein Platz, Werktag tagsüber) mit den
+kundgemachten Sätzen des Stichtags. -/
+def absageMitKundmachung (stichtag : Datum) : Option Nat :=
+  (kundgemachteSaetze stichtag).bind fun s => absage s stichtag
+
+/-- Die Absage kostet 2026 66,70 Euro und 2027 68,80 Euro; vor 2026 und ab 2028 rechnet das Modell nichts. -/
+theorem absage_kundgemacht :
+    absageMitKundmachung ⟨2025, 12, 31⟩ = none ∧ absageMitKundmachung ⟨2026, 1, 1⟩ = some 6670 ∧
+    absageMitKundmachung ⟨2026, 12, 31⟩ = some 6670 ∧ absageMitKundmachung ⟨2027, 1, 1⟩ = some 6880 ∧
+    absageMitKundmachung ⟨2027, 12, 31⟩ = some 6880 ∧ absageMitKundmachung ⟨2028, 1, 1⟩ = none := by decide
+
+/-- Die kundgemachten Sätze je Jahr, Werktag, Samstag und Hygienekontrolle eines Erstuntersuchers. -/
+theorem kundgemachte_saetze_zeit :
+    zeitgebuehr saetze2026 ⟨2026, 12, 30⟩ .erstuntersucher false .werktagTag 1 = some 2280 ∧
+    zeitgebuehr saetze2026 ⟨2026, 12, 30⟩ .erstuntersucher false .samstagTag 1 = some 3420 ∧
+    zeitgebuehr saetze2027 ⟨2027, 1, 4⟩ .erstuntersucher false .werktagTag 1 = some 2350 ∧
+    zeitgebuehr saetze2027 ⟨2027, 1, 4⟩ .erstuntersucher false .samstagTag 1 = some 3525 ∧
+    zeitgebuehr saetze2026 ⟨2026, 12, 30⟩ (.weiterer false) false .werktagTag 1 = some 1450 ∧
+    zeitgebuehr saetze2027 ⟨2027, 1, 4⟩ (.weiterer false) false .werktagTag 1 = some 1490 ∧
+    zeitgebuehr saetze2026 ⟨2026, 12, 30⟩ .hygiene31 false .werktagTag 1 = some 1860 ∧
+    zeitgebuehr saetze2027 ⟨2027, 1, 4⟩ .hygiene31 false .werktagTag 1 = some 1920 ∧
+    verwaltungHygiene saetze2026 1 = 1660 ∧ verwaltungHygiene saetze2027 1 = 1710 ∧
+    verwaltungSchlachttag saetze2026 2 = 5550 ∧ verwaltungSchlachttag saetze2027 2 = 5730 := by decide
 
 /-- Verwaltungsaufwand mit zwei Plätzen 40,25 Euro; drei Hygienekontrollen 35,85 Euro. -/
 theorem lmsvg_verwaltung_beispiele :

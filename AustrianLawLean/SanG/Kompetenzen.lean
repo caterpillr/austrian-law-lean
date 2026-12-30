@@ -8,7 +8,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Bundesrecht, Sanitätergesetz (SanG), Gesetzesnummer `20001744`, Fassung vom 30. Dezember 2026
 (Abruf 30. 12. 2026): § 9 (`NOR40253490`), § 10 (`NOR40027451`), § 11 (`NOR40027452`), § 12 (`NOR40027453`),
-§ 23 (`NOR40027464`), § 64 (`NOR40253491`). Quelle aller Zitate:
+§ 23 (`NOR40027464`), § 51 (`NOR40027492`), § 64 (`NOR40253491`). Quelle aller Zitate:
 Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 * **§ 9 Abs 1 Z 1**: „die selbständige und eigenverantwortliche Versorgung und Betreuung kranker, verletzter und sonstiger hilfsbedürftiger
@@ -40,7 +40,7 @@ Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 § 9 Abs 1 Z 3a und 3b (Abstriche, Blut für Antikörpertests) stehen seit dem 1. Juli 2023 unbefristet im Gesetz (§ 64 Abs 12); vorher
 galten sie nur befristet im Rahmen der Pandemie, für diese Tage gibt `taetigkeit` `none`. Die übrigen Tätigkeiten gelten seit dem
 1. Juli 2002 (§ 64 Abs 1); vorher gibt `taetigkeit` `none`. Die Blutentnahme aus der Kapillare (§ 9 Abs 1 Z 1) kam später in das Gesetz und ist
-nicht als eigene Tätigkeit geführt. `allgemeine`, `besondere`, `besondereBefristet` und `aufsichtAusreichend` prüfen keinen Geltungsbeginn und gelten für heute.
+nicht als eigene Tätigkeit geführt (siehe ‚Nicht modelliert‘). `allgemeine`, `besondere`, `besondereBefristet` und `aufsichtAusreichend` prüfen keinen Geltungsbeginn und gelten für heute.
 
 ## Lesarten
 
@@ -48,6 +48,9 @@ nicht als eigene Tätigkeit geführt. `allgemeine`, `besondere`, `besondereBefri
   Arzt anwesend ist; ein anwesender Arzt ohne Anweisung genügt nicht.
 * **§ 9 Abs 2:** „insbesondere“ lässt weitere Maßnahmen offen; die Grenze „solange und soweit ein … Arzt nicht zur Verfügung steht“ wird für die
   lebensrettenden Sofortmaßnahmen nach Abs 1 Z 4 angewandt. Dass der Notarzt anzufordern ist, ist eine Pflicht, keine Bedingung.
+* **§ 12 Abs 2, neuerliche Erteilung:** Die Berechtigung nach einer Rezertifizierung gilt wieder zwei Jahre (§ 51 Abs 4: „zur
+  weiteren auf zwei Jahre befristeten Ausübung der besonderen Notfallkompetenz Intubation“). Der Tag der letzten Erteilung ist
+  Eingabe.
 * **§ 12 Abs 2, Ende der zwei Jahre:** der zahlengleiche Tag (§ 902 Abs 2 ABGB, am 29. Februar der 28.) ist `offen`, davor ja, danach nein.
   Lief die Berechtigung während des 22. März 2020 bis 21. März 2021, ist wegen § 64 Abs 9 (nicht gerechnet) bis ein Jahr nach dem
   rechnerischen Ende `offen` statt `nein` (länger als die ausgenommene Zeit kann die Frist nicht werden). Das ist großzügig: War nur ein kurzer Teil
@@ -72,6 +75,8 @@ nicht als eigene Tätigkeit geführt. `allgemeine`, `besondere`, `besondereBefri
 ## Nicht modelliert
 
 * **§ 9 Abs 1 Z 2 und 5** (Übernahme, Sondertransporte) sind nur als Tätigkeiten ohne besondere Voraussetzungen geführt.
+* **§ 9 Abs 1 Z 1, Blutentnahme aus der Kapillare zur Notfalldiagnostik:** eine Lücke. Die Tätigkeit ist im Modell nicht
+  geführt; ab wann sie gilt, ist nicht nachgelesen. `taetigkeit` sagt zu ihr nichts.
 * **§ 10 Abs 2** (Begriff Notfallpatient) ist eine Wertung `notfallpatient` des Aufrufers; **§ 13** (Verordnung über weitere Kompetenzen).
 * **§ 14** (ehrenamtlich oder berufsmäßig, Berufsmodul), **§ 23 Abs 1** (Liste der Einrichtungen) und **Abs 2** (Dienstverhältnis), **§ 26a**.
 
@@ -82,6 +87,8 @@ Zuordnung der übrigen Stellen:
 * @nicht-modelliert p10/abs1/z5: Betreuung der Geräte und Mitarbeit in der Forschung: keine Tätigkeit am Patienten, keine Bedingung im Text.
 * @nicht-modelliert p10/abs2: Begriff Notfallpatient: Wertung `notfallpatient` des Aufrufers.
 * @nicht-modelliert p12/abs1: Umschreibung der besonderen Notfallkompetenz; das Modell unterscheidet ihre Maßnahmen nicht.
+* @nicht-modelliert p12/abs2/satz1: Einleitung der Aufzählung der Erwerbsvoraussetzungen.
+* @nicht-modelliert p23/abs1/satz1: Einleitung der Aufzählung der Einrichtungen.
 * @nicht-modelliert p12/abs2/z1: Voraussetzungen des Erwerbs: die Berechtigung ist hier Eingabe; der Zugang zur Ausbildung steht in `SanG.Zulassung`.
 * @nicht-modelliert p12/abs2/z2: Voraussetzungen des Erwerbs: die Berechtigung ist hier Eingabe; der Zugang zur Ausbildung steht in `SanG.Zulassung`.
 * @nicht-modelliert p23/abs1/z1: Liste der Einrichtungen (Organisationen ohne eigene Bedingung).
@@ -105,7 +112,7 @@ Zuordnung der übrigen Stellen:
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 9 bis 12, 23 Abs 1 SanG (Tätigkeitsbereich) | `sofortmassnahme_mit_arzt`, `ohne_berechtigung_nie_allgemein`
+-- Modultabelle: §§ 9 bis 12, 23 Abs 1 SanG (Tätigkeitsbereich) | `sofortmassnahme_mit_arzt`, `ohne_berechtigung_nie_allgemein`, `neuerlich_erteilt_gilt`
 
 namespace AustrianLawLean.SanG.Kompetenzen
 
@@ -208,18 +215,29 @@ def allgemeine (s : Sanitaeter) (k : Allgemein) (e : Einsatz) : Antwort :=
   else if e.notfallpatient = .ja && e.erforderlich = .ja then .gedeckt
   else .offen
 
-/-- § 12 Abs 2: Ist die Berechtigung zur besonderen Notfallkompetenz (Abschluss am `abschluss`) am Tag `stichtag`
-noch gültig? Ohne Berücksichtigung einer neuerlichen Erteilung nach Rezertifizierung.
-
-@key p12/abs2/s1 -/
-def besondereBefristet (abschluss stichtag : Datum) : Wertung.Wertung :=
-  let ende := Datum.plusJahre abschluss 2
-  if Datum.lt stichtag abschluss then .nein
-  else if Datum.lt stichtag ende then .ja
+/-- Ergebnis für eine Berechtigung, die am `beginn` erteilt wurde und zwei Jahre gilt, am Tag `stichtag` ab `beginn`. -/
+def zweiJahre (beginn stichtag : Datum) : Wertung.Wertung :=
+  let ende := Datum.plusJahre beginn 2
+  if Datum.lt stichtag ende then .ja
   else if stichtag = ende then .offen
-  else if Datum.le abschluss ⟨2021, 3, 21⟩ && Datum.le ⟨2020, 3, 22⟩ ende &&
+  else if Datum.le beginn ⟨2021, 3, 21⟩ && Datum.le ⟨2020, 3, 22⟩ ende &&
       Datum.le stichtag (Datum.plusJahre ende 1) then .offen
   else .nein
+
+/-- § 12 Abs 2 Schlussteil (mit § 51 Abs 4): Ist die Berechtigung zur besonderen Notfallkompetenz am Tag `stichtag` noch
+gültig? `abschluss`: erfolgreicher Abschluss der Ausbildung. `letzteErteilung`: Tag der letzten Erteilung, also der Abschluss
+selbst oder eine neuerliche Erteilung nach Rezertifizierung; `none`, wenn nicht angegeben. In den ersten zwei Jahren kommt es
+darauf nicht an. Danach ist ohne die Angabe nichts entschieden (`offen`). Liegt die angegebene Erteilung nach dem Stichtag oder
+vor dem Abschluss, ist die Lage am Stichtag nicht bekannt (`offen`).
+
+@key p12/abs2/s1 -/
+def besondereBefristet (abschluss : Datum) (letzteErteilung : Option Datum) (stichtag : Datum) : Wertung.Wertung :=
+  if Datum.lt stichtag abschluss then .nein
+  else if Datum.lt stichtag (Datum.plusJahre abschluss 2) then .ja
+  else match letzteErteilung with
+    | none => .offen
+    | some e =>
+      if Datum.lt e abschluss || Datum.lt stichtag e then .offen else zweiJahre e stichtag
 
 /-- § 12 Abs 3: Durchführung der Tätigkeiten der besonderen Notfallkompetenz. `berechtigung` ist die nach § 12 Abs 2
 bestehende (und nicht ruhende, § 51 Abs 5) Berechtigung.
@@ -277,26 +295,49 @@ example : allgemeine ⟨true, true, false, false⟩ .venenzugang beispielEinsatz
 example : allgemeine notfallsanitaeter .venenzugang { beispielEinsatz with erforderlich := .offen } = .offen := by decide
 example : allgemeine notfallsanitaeter .venenzugang { beispielEinsatz with notfallpatient := .nein } = .nichtGedeckt := by decide
 
-/-- Abschluss 1. März 2025: am 28. Februar 2027 noch gültig, am 1. März 2027 offen, danach nicht. -/
-example : besondereBefristet ⟨2025, 3, 1⟩ ⟨2027, 2, 28⟩ = .ja := by decide
-example : besondereBefristet ⟨2025, 3, 1⟩ ⟨2027, 3, 1⟩ = .offen := by decide
-example : besondereBefristet ⟨2025, 3, 1⟩ ⟨2027, 3, 2⟩ = .nein := by decide
-example : besondereBefristet ⟨2025, 3, 1⟩ ⟨2025, 2, 28⟩ = .nein := by decide
+/-- Abschluss 1. März 2025 ohne neuerliche Erteilung: am 28. Februar 2027 noch gültig, am 1. März 2027 offen, danach nicht. -/
+example : besondereBefristet ⟨2025, 3, 1⟩ (some ⟨2025, 3, 1⟩) ⟨2027, 2, 28⟩ = .ja := by decide
+example : besondereBefristet ⟨2025, 3, 1⟩ (some ⟨2025, 3, 1⟩) ⟨2027, 3, 1⟩ = .offen := by decide
+example : besondereBefristet ⟨2025, 3, 1⟩ (some ⟨2025, 3, 1⟩) ⟨2027, 3, 2⟩ = .nein := by decide
+example : besondereBefristet ⟨2025, 3, 1⟩ (some ⟨2025, 3, 1⟩) ⟨2025, 2, 28⟩ = .nein := by decide
+/-- Ohne Angabe zur letzten Erteilung: in den ersten zwei Jahren ja, danach offen. -/
+example : besondereBefristet ⟨2025, 3, 1⟩ none ⟨2027, 2, 28⟩ = .ja := by decide
+example : besondereBefristet ⟨2025, 3, 1⟩ none ⟨2027, 3, 1⟩ = .offen := by decide
+/-- Angabe nach dem Stichtag oder vor dem Abschluss: offen. -/
+example : besondereBefristet ⟨2018, 3, 1⟩ (some ⟨2026, 2, 1⟩) ⟨2023, 6, 1⟩ = .offen := by decide
+example : besondereBefristet ⟨2025, 3, 1⟩ (some ⟨2024, 3, 1⟩) ⟨2028, 1, 1⟩ = .offen := by decide
 /-- Abschluss 29. Februar 2024: Der 28. Februar 2026 ist der Grenztag. -/
-example : besondereBefristet ⟨2024, 2, 29⟩ ⟨2026, 2, 27⟩ = .ja := by decide
-example : besondereBefristet ⟨2024, 2, 29⟩ ⟨2026, 2, 28⟩ = .offen := by decide
-example : besondereBefristet ⟨2024, 2, 29⟩ ⟨2026, 3, 1⟩ = .nein := by decide
+example : besondereBefristet ⟨2024, 2, 29⟩ (some ⟨2024, 2, 29⟩) ⟨2026, 2, 27⟩ = .ja := by decide
+example : besondereBefristet ⟨2024, 2, 29⟩ (some ⟨2024, 2, 29⟩) ⟨2026, 2, 28⟩ = .offen := by decide
+example : besondereBefristet ⟨2024, 2, 29⟩ (some ⟨2024, 2, 29⟩) ⟨2026, 3, 1⟩ = .nein := by decide
 /-- Abschluss 2019: die Zeit 2020/2021 wird nicht gerechnet (`offen` statt `nein`). -/
-example : besondereBefristet ⟨2019, 1, 1⟩ ⟨2021, 6, 1⟩ = .offen := by decide
+example : besondereBefristet ⟨2019, 1, 1⟩ (some ⟨2019, 1, 1⟩) ⟨2021, 6, 1⟩ = .offen := by decide
 /-- Abschluss 2019, ein Jahr nach dem Ende vorbei: `nein`. -/
-example : besondereBefristet ⟨2019, 1, 1⟩ ⟨2022, 1, 2⟩ = .nein := by decide
-example : besondereBefristet ⟨2019, 1, 1⟩ ⟨2030, 1, 1⟩ = .nein := by decide
+example : besondereBefristet ⟨2019, 1, 1⟩ (some ⟨2019, 1, 1⟩) ⟨2022, 1, 2⟩ = .nein := by decide
+example : besondereBefristet ⟨2019, 1, 1⟩ (some ⟨2019, 1, 1⟩) ⟨2030, 1, 1⟩ = .nein := by decide
+/-- Ende 1. März 2020, vor dem 22. März 2020: kein Aufschub. -/
+example : besondereBefristet ⟨2018, 3, 1⟩ (some ⟨2018, 3, 1⟩) ⟨2021, 6, 1⟩ = .nein := by decide
+
+/-- Die Zeit 2020/2021 an ihren Rändern: Erteilung bis 21. März 2021 und Ablauf ab 22. März 2020 gibt `offen`. -/
+example : zweiJahre ⟨2021, 3, 21⟩ ⟨2023, 6, 1⟩ = .offen := by decide
+example : zweiJahre ⟨2021, 3, 22⟩ ⟨2023, 6, 1⟩ = .nein := by decide
+example : zweiJahre ⟨2021, 9, 1⟩ ⟨2023, 10, 1⟩ = .nein := by decide
+example : zweiJahre ⟨2018, 3, 22⟩ ⟨2020, 6, 1⟩ = .offen := by decide
+example : zweiJahre ⟨2018, 3, 21⟩ ⟨2020, 6, 1⟩ = .nein := by decide
+example : zweiJahre ⟨2017, 6, 1⟩ ⟨2019, 8, 1⟩ = .nein := by decide
+example : zweiJahre ⟨2019, 1, 1⟩ ⟨2022, 1, 1⟩ = .offen := by decide
+/-- Am Tag des Abschlusses und am Tag der neuerlichen Erteilung besteht die Berechtigung. -/
+example : besondereBefristet ⟨2025, 3, 1⟩ none ⟨2025, 3, 1⟩ = .ja := by decide
+example : besondereBefristet ⟨2018, 3, 1⟩ (some ⟨2026, 3, 1⟩) ⟨2026, 3, 1⟩ = .ja := by decide
+
+/-- § 12 Abs 2: Wer 2018 abgeschlossen hat und dem die Berechtigung am 1. März 2026 neuerlich erteilt wurde, hat sie am
+1. März 2027. Ohne die Angabe zur neuerlichen Erteilung ist das offen. -/
+theorem neuerlich_erteilt_gilt :
+    besondereBefristet ⟨2018, 3, 1⟩ (some ⟨2026, 3, 1⟩) ⟨2027, 3, 1⟩ = .ja ∧
+    besondereBefristet ⟨2018, 3, 1⟩ none ⟨2027, 3, 1⟩ = .offen := by decide
 /-- § 55, § 58: ohne Defibrillationsberechtigung nicht. -/
 example : taetigkeit ⟨2027, 1, 1⟩ ⟨false, false, false, true⟩ ⟨false, false, false⟩ .defibrillation = some .nichtGedeckt := by decide
 example : taetigkeit ⟨2027, 1, 1⟩ rettungssanitaeter ⟨false, false, false⟩ .defibrillation = some .gedeckt := by decide
-/-- Ende 1. März 2020, vor dem 22. März 2020: kein Aufschub. -/
-example : besondereBefristet ⟨2018, 3, 1⟩ ⟨2021, 6, 1⟩ = .nein := by decide
-
 example : besondere notfallsanitaeter .ja true beispielEinsatz = .gedeckt := by decide
 example : besondere notfallsanitaeter .ja false beispielEinsatz = .nichtGedeckt := by decide
 example : besondere notfallsanitaeter .offen true beispielEinsatz = .offen := by decide

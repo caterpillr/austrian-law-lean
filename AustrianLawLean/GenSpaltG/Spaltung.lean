@@ -78,6 +78,14 @@ steht keine Rechtsprechung im Modell. Die Lesarten oben sind Annahmen des Modell
 * @nicht-modelliert p13: Anmeldung der Spaltung zur Eintragung: Formfragen und Pflichten.
 * @nicht-modelliert p14: Beilagen zur Anmeldung: Urkunden, keine Frist.
 * @nicht-modelliert p15: Eintragung und Rechtswirkungen (Gesamtrechtsnachfolge, Erlöschen): Rechtsfolge ohne Zahl.
+* @nicht-modelliert p2/abs3/satz1: Pflicht zur Schlussbilanz auf den Spaltungsstichtag: Die Frist des Satzes 3 ist modelliert.
+* @nicht-modelliert p2/abs3/satz2: Verweis auf die Vorschriften des UGB.
+* @nicht-modelliert p7/abs1/satz2: Hinweis in der Veröffentlichung: Pflicht ohne Frist.
+* @nicht-modelliert p7/abs1/satz3: Verweis auf § 7 Abs 1a SpaltG.
+* @nicht-modelliert p8/abs1/satz1: Zulässigkeit nur mit Beschluss: Die Mehrheit steht in `zweiDrittel`.
+* @nicht-modelliert p8/abs1/satz3: Größere Mehrheit nach dem Genossenschaftsvertrag: Eingabe des Aufrufers.
+* @nicht-modelliert p8/abs2/satz1: Verlesung des Revisorengutachtens: Formfrage.
+* @nicht-modelliert p8/abs2/satz2: Teilnahmerecht des Revisors: keine Rechtsfolge für den Beschluss.
 * @nicht-modelliert p3/abs3: Gründungsvorschriften des GenG für die neue Genossenschaft, die übertragende Genossenschaft gilt als Gründerin: Verweis ohne eigene Frist.
 * @nicht-modelliert p17/abs2: Information der Mitglieder bei nicht verhältniswahrender Abspaltung über ihre Genossenschaft und ihr Wahlrecht: Pflicht ohne Frist (die Frist des Abs 1 ist modelliert).
 * @nicht-modelliert p18/abs1: Haftung der beteiligten Genossenschaften bis zum Nettoaktivvermögen (Gesamtschuld): Rechtsfolge mit Eingabe-Zahlen, nicht modelliert.
@@ -158,7 +166,9 @@ def allesErfuellt : List (Option Wertung) → Option Wertung
 /-- **§ 8 Abs 3 (nicht verhältniswahrende Spaltung):** Neun Zehntel der insgesamt abgegebenen Stimmen (`ja`, `abgegeben`); zwei Drittel der
     Mitglieder, die laut Plan der übertragenden Genossenschaft zugeordnet sind, sofern sie fortbesteht (`fortbestand`, Stimmen `uebertragend`);
     zwei Drittel je neue Genossenschaft (`neue`, Stimmen je Gruppe).
-    * @key p8/abs3/satz1 -/
+    * @key p8/abs3/satz1
+    * @key p8/abs3/z2
+    * @key p8/abs3/z3 -/
 def nichtVerhaeltniswahrend (ja abgegeben : Nat) (fortbestand : Bool) (uebertragend : Nat × Nat) (neue : List (Nat × Nat)) : Option Wertung :=
   if neue.isEmpty then none else
   allesErfuellt ([neunZehntel ja abgegeben] ++ (if fortbestand then [zweiDrittel uebertragend.1 uebertragend.2] else [])
@@ -260,7 +270,7 @@ def mindestkapitalSteht (summeNeu : Nat) (mindestAlt : Option Nat) : Wertung :=
 
 /-- Beispiele für die Schlussbilanz: neun Monate genau, ein Tag darüber; ein Stichtag, dessen neun Monate an einem Sonntag enden (`offen`); ein
     Stichtag nach der Anmeldung; eine Anmeldung vor dem Inkrafttreten; eine Anmeldung am 30. November, deren Grenze (28. Februar) klemmt. -/
-theorem schlussbilanz_neun_monate :
+theorem genspaltg_schlussbilanz_neun_monate :
     schlussbilanzRechtzeitig ⟨2026, 3, 29⟩ ⟨2026, 12, 29⟩ = some .ja ∧
     schlussbilanzRechtzeitig ⟨2026, 3, 28⟩ ⟨2026, 12, 29⟩ = some .nein ∧
     schlussbilanzRechtzeitig ⟨2026, 3, 27⟩ ⟨2026, 12, 28⟩ = some .offen ∧
@@ -305,7 +315,7 @@ theorem genspaltg_mehrheit_grenzen :
   decide
 
 /-- Beispiele für das Veto: ein Monat genau reicht, einen Tag weniger nicht; das Monatsende zählt als Monat (31. Jänner, Grenze 28. Februar). -/
-theorem veto_abstand :
+theorem genspaltg_veto_abstand :
     vetoBeschluss ⟨2026, 3, 10⟩ ⟨2026, 4, 10⟩ 2 3 2 3 = some .ja ∧
     vetoBeschluss ⟨2026, 3, 10⟩ ⟨2026, 4, 9⟩ 2 3 2 3 = some .nein ∧
     vetoBeschluss ⟨2026, 1, 31⟩ ⟨2026, 2, 28⟩ 2 3 2 3 = some .ja ∧
@@ -326,7 +336,7 @@ theorem genspaltg_sechs_monate_beispiel :
   decide
 
 /-- Ein Beispiel für die Auszahlung: Solange die sechs Monate laufen, ist sie unzulässig; das Ende am Sonntag, 28. Februar 2027, wird nicht verschoben. -/
-theorem auszahlung_beispiel :
+theorem genspaltg_auszahlung_beispiel :
     auszahlungZulaessig ⟨2026, 3, 2⟩ ⟨2026, 8, 31⟩ .ja = .nein ∧
     auszahlungZulaessig ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ .ja = .ja ∧
     auszahlungZulaessig ⟨2026, 8, 31⟩ ⟨2027, 2, 28⟩ .ja = .nein ∧

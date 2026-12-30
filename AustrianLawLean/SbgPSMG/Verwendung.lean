@@ -42,16 +42,17 @@ Fundstelle. Die Begriffe „Ausbildungsbescheinigung“ und „Verkauf und Vertr
   gibt dafür `nein`, auch wenn die Person eine Bescheinigung hätte.
 * **Berufliche Verwendung braucht die Bescheinigung (`sbgpsmg_beruflich_ohne_bescheinigung_nein`):** Abs 2 nennt die gültige Bescheinigung
   als notwendige Bedingung. Fehlt sie, ist das Ergebnis `nein`, sonst `ja` (= § 6 steht nicht entgegen). Ausgenommen ist die
-  Dienstleistungsfreiheit des § 9 (Niederlassung außerhalb Österreichs mit einer Bescheinigung nach Art 5 der Richtlinie 2009/128/EG):
-  dort ist die Bescheinigung eine andere, nicht modellierte Eingabe.
+  Dienstleistungsfreiheit des § 9 (nicht in Österreich niedergelassen): dort genügt eine Bescheinigung nach Art 5 der Richtlinie
+  2009/128/EG, sie zählt im Modell zur Bescheinigung. Die Voraussetzungen des § 9 (Niederlassung, Lichtbildausweis) prüft das Modell nicht.
 * **Beratung im Verkauf ist von § 6 Abs 3 nicht erfasst (`verkaufsberatung_frei`):** Der Satz „soweit es sich nicht um die Beratung im Rahmen des
   Verkaufs und Vertriebs … handelt“ nimmt diese Beratung aus Abs 3 aus. Sonst braucht der Berater die volle Geschäftsfähigkeit und
   die Bescheinigung.
 
 ## Nicht modelliert
 
-* **§ 1 Abs 3 und § 9** (Ausnahme des Geltungsbereichs für Forstflächen und jagdbare Tiere; Dienstleistungsfreiheit): nicht modelliert;
-  solche Fälle darf der Aufrufer nicht eingeben.
+* **§ 1 Abs 3** (Ausnahme des Geltungsbereichs für Forstflächen und jagdbare Tiere): nicht modelliert; solche Fälle darf der
+  Aufrufer nicht eingeben.
+* **§ 9** (Dienstleistungsfreiheit): nur dass die Bescheinigung genügt (siehe Befunde); seine übrigen Voraussetzungen sind nicht modelliert.
 * **Abs 4 bis 13** (Ausstellung, fachliche Eignung nach Abs 5, Zuverlässigkeit nach Abs 6 mit den Verurteilungen und Bestrafungen
   der letzten fünf Jahre, Gültigkeit von sechs Jahren, Ungültigkeit, Gleichwertigkeit ausländischer Bescheinigungen): nicht modelliert.
   Der Besitz einer gültigen Bescheinigung ist Eingabe (`bescheinigung`); das Modell prüft nicht, wie sie zustande kommt.

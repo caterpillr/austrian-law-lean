@@ -23,13 +23,13 @@ theorem frage_schlussbilanz :
   decide
 
 /-- **Frage:** In Österreich stimmen bei der Generalversammlung über die Spaltung 60 von 90 abgegebenen Stimmen zu. Reicht das?
-    **Antwort:** Ja, zwei Drittel der abgegebenen Stimmen genügen (§ 8 Abs 1 des Genossenschaftsspaltungsgesetzes). Der Genossenschaftsvertrag kann eine höhere Mehrheit verlangen; das ist nicht geprüft. Bei 59 von 90 reicht es nicht. -/
+    **Antwort:** Ja, wenn die Anteile im bisherigen Verhältnis zugeteilt werden, der Revisor nicht widersprochen hat und der Genossenschaftsvertrag nicht mehr verlangt: Zwei Drittel der abgegebenen Stimmen genügen (§ 8 Abs 1 des Genossenschaftsspaltungsgesetzes). Sonst nicht ohne Weiteres: Bei anderer Zuteilung braucht es neun Zehntel und je Gruppe zwei Drittel (§ 8 Abs 3), bei Widerspruch des Revisors zwei Versammlungen (§ 8 Abs 2). -/
 theorem frage_mehrheit :
-    zweiDrittel 60 90 = some .ja ∧ zweiDrittel 59 90 = some .nein := by
+    zweiDrittel 60 90 = some .ja ∧ neunZehntel 60 90 = some .nein ∧ zweiDrittel 59 90 = some .nein := by
   decide
 
 /-- **Frage:** In Österreich wurde die Spaltung am 15. März 2026 im Firmenbuch eingetragen. Kann ein Mitglied, das nicht zustimmen wollte, am 15. September 2026 noch kündigen?
-    **Antwort:** Ja, die Frist ist gewahrt: Kündigung und Wahlrecht müssen innerhalb von sechs Monaten seit der Eintragung erklärt werden (§ 9 Abs 3 des Genossenschaftsspaltungsgesetzes), und der 15. September ist der letzte Tag. Ob das Mitglied überhaupt ein Kündigungsrecht hat, hängt davon ab, dass die Spaltung nicht verhältniswahrend war oder der Revisor widersprochen hat (§ 9 Abs 1); das ist nicht geprüft. -/
+    **Antwort:** Ja, die Frist ist gewahrt: Kündigung und Wahlrecht müssen innerhalb von sechs Monaten seit der Eintragung erklärt werden (§ 9 Abs 3 des Genossenschaftsspaltungsgesetzes), und der 15. September ist der letzte Tag. Ein Kündigungsrecht haben Sie nur, wenn Sie nicht zugestimmt haben und entweder die Spaltung nicht verhältniswahrend war und Sie nicht an allen beteiligten Genossenschaften im selben Verhältnis wie bisher beteiligt sind oder der Revisor sich gegen die Spaltung ausgesprochen hat (§ 9 Abs 1 und 4); das ist nicht geprüft. -/
 theorem genspaltg_frage_kuendigung :
     kuendigungRechtzeitig Regel.zivilrecht ⟨2026, 3, 15⟩ ⟨2026, 9, 15⟩ = .ja := by
   decide
@@ -50,7 +50,7 @@ theorem frage_erinnerung_vollstreckung :
   decide
 
 /-- **Frage:** In Österreich besitze ich ein Drittel der Geschäftsanteile, der Abgang beträgt 9 Euro, meine Haftung ist 2 Euro. Muss ich 3 Euro Nachschuss zahlen?
-    **Antwort:** Nein. Nach § 3 Abs 2 des Genossenschaftsinsolvenzgesetzes zahlt man nach dem Verhältnis der Geschäftsanteile, höchstens bis zur Haftung; das sind hier 2 Euro. Vorausgesetzt ist, dass Ihre Haftung bei der Auflösung noch bestand; Beiträge früher Ausgeschiedener werden noch angerechnet. Ein Statut mit anderer Verteilung ist nicht geprüft. -/
+    **Antwort:** Nein. Nach § 3 Abs 2 des Genossenschaftsinsolvenzgesetzes zahlt man nach dem Verhältnis der Geschäftsanteile, höchstens bis zur Haftung; das sind hier 2 Euro. Ein noch offener Teil Ihres Geschäftsanteils ist vorher zusätzlich einzuzahlen (§ 3 Abs 1). Vorausgesetzt ist, dass Ihre Haftung bei der Auflösung noch bestand; Beiträge früher Ausgeschiedener werden noch angerechnet. Ein Statut mit anderer Verteilung ist nicht geprüft. -/
 theorem frage_nachschuss :
     nachschussNachVerhaeltnis 900 1 3 200 = some 200 ∧
     nachschussNachVerhaeltnis 900 1 3 500 = some 300 := by
