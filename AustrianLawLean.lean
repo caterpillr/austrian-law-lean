@@ -3113,6 +3113,7 @@ import AustrianLawLean.Fragen.VerbrechensopferAntrag
 import AustrianLawLean.Fragen.VereinsbetriebUndSteuervertretung
 import AustrianLawLean.Fragen.VerfahrenSozialversicherung
 import AustrianLawLean.Fragen.VergabeGebuehren
+import AustrianLawLean.Fragen.VergabeNachpruefung
 import AustrianLawLean.Fragen.Vergnuegungssteuer
 import AustrianLawLean.Fragen.Verjaehrungsfristen
 import AustrianLawLean.Fragen.Verkehrsrecht
@@ -4919,6 +4920,7 @@ import AustrianLawLean.NOeVAG.Anzeige
 import AustrianLawLean.NOeVAG.Betrieb
 import AustrianLawLean.NOeVAG.Geltung
 import AustrianLawLean.NOeVAG.Verfahren
+import AustrianLawLean.NoeVergNG.Fristen
 import AustrianLawLean.NOeVKG.Karenzurlaub
 import AustrianLawLean.NOeWettG.Strafen
 import AustrianLawLean.NOeWettG.Wettschutz

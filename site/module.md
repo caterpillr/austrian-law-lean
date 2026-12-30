@@ -3951,6 +3951,7 @@
 | [`NOeVAG/Betrieb.lean`](AustrianLawLean/NOeVAG/Betrieb.lean) | §§ 3, 5, 9, 10, 11, 14, 15, 19 NÖ Veranstaltungsgesetz | `ankuendigungAm`, `staetteBehoerde`, `raeumungErlaubt`, `strafnorm` |
 | [`NOeVAG/Geltung.lean`](AustrianLawLean/NOeVAG/Geltung.lean) | §§ 1, 2, 13 NÖ Veranstaltungsgesetz | `ausnahme`, `verboten`, `filmbesuch`, `begleitung_grenze_14` |
 | [`NOeVAG/Verfahren.lean`](AustrianLawLean/NOeVAG/Verfahren.lean) | §§ 3, 7, 8, 8a, 10, 12 NÖ Veranstaltungsgesetz | `unterbrechungspflicht`, `untersagungZulaessig`, `verlaesslich7`, `staetteBewilligungsfrei` |
+| [`NoeVergNG/Fristen.lean`](AustrianLawLean/NoeVergNG/Fristen.lean) | § 12 Abs 1 und 5, § 17 Abs 7, § 19 Abs 2 bis 4, § 20, § 21 Abs 10 NÖ Vergabe-Nachprüfungsgesetz: Antragsfristen, Abweichung der 30 Tage, Entscheidungsfristen, Mutwillensstrafe, Frist des Gebührenersatzes | `noe_abs7_bieter_kuerzer`, `noe_mutwillen_deckel`, `noe_feststellung_sechs_monate` |
 | [`NOeVKG/Karenzurlaub.lean`](AustrianLawLean/NOeVKG/Karenzurlaub.lean) | §§ 2, 3, 4, 5 Abs 1, 6, 7, 10 NÖ VKUG (Vater-Karenzurlaub), keine Entscheidung | `frueheste_karenz_beispiele`, `dauer_grenze_zwei_monate`, `aufschub_frist_beispiele` |
 | [`NOeWettG/Strafen.lean`](AustrianLawLean/NOeWettG/Strafen.lean) | § 28 NÖ Wettgesetz | `schwer_hoeher_gdw` |
 | [`NOeWettG/Wettschutz.lean`](AustrianLawLean/NOeWettG/Wettschutz.lean) | §§ 4, 5, 8, 13, 15, 31 NÖ Wettgesetz | `ohne_karte_unter_hoechsteinsatz` |
