@@ -35,11 +35,11 @@ Keine. Siehe `Foerderhoehe.lean`: Suche im RIS nach dem Gesetzestitel, ohne Tref
   beurteilt, sondern übernimmt.
 * **Kälte mit mehr als der Hälfte Kompressorarbeit ist nicht förderfähig (`kompressorAnteilOk`).** Genau 50 vH sind noch
   förderfähig. Die Grenze ist ganzzahlig (100 · Kompressorarbeit ≤ 50 · Gesamtkältearbeit).
-* **Die Kumulierung trifft nur Fernwärme und Fernkälte, nicht die Infrastruktur (`kumulierungOk`).** § 4 Abs 4 nennt
-  ausdrücklich die Ausnahme für Infrastrukturanlagen und -projekte; das Modell nimmt sie über einen Schalter auf.
+* **Für Infrastruktur entfällt nur die Zusammenrechnung (`kumulierungOk`).** § 4 Abs 4 nimmt Infrastrukturanlagen und
+  -projekte von der Grenze „insgesamt“ aus. Die Höchstgrenzen der einzelnen Förderung (§ 5, § 6) gelten weiter, sie stehen in
+  `Foerderhoehe.hoechstgrenzenW`.
 * **Ansuchen nach dem 31. 12. 2020 bekommen keine Mittel (`mittelFuerAnsuchen`).** Das ist ein eindeutiger Satz des Gesetzes.
-  Die Funktion sagt nur „nein“ für diesen Fall, nicht „ja“ für Ansuchen davor: für die übrigen Voraussetzungen gilt das
-  Gesetz unverändert.
+  `some true` heißt nur, dass diese Regel nicht entgegensteht; es sagt nichts über die übrigen Voraussetzungen.
 
 **Annahmen:** (1) Der Beginn der Verwirklichung ist das Datum, das der Förderungswerber angibt (Eingabe, nicht geprüft).
 (2) Kältearbeit in Kilowattstunden (ganze Zahl), Kumulierungsgrenze in Cent. (3) Das Beurteilungsdatum ist der Tag, an dem über
@@ -58,6 +58,10 @@ das Ansuchen entschieden wird (Eingabe `stichtag`).
 * § 15 Abs 1 (Umweltförderungsgesetz 2007 bis 2008: Übergang): Fristen von zwei Monaten nach einem Inkrafttreten, dessen Datum
   im Gesetz nicht steht (§ 15 Abs 2: Entscheidung der Kommission).
 * § 15 Abs 3 (Umstellungsplan innerhalb von zwölf Monaten): Siehe `Fristen.lean`.
+* § 4 Abs 2 Schlussteil (Förderung nur in dem Ausmaß, das dem Anteil der Jahreserzeugung der konformen Anlagen entspricht):
+  eine Rechenregel, die das Modell nicht durchführt; § 4 Abs 6 (Nachweis der Primärenergie- und CO2-Einsparung) ist ein
+  Verfahrensnachweis; § 1 Abs 2 (Ausbau „nur dann zu fördern, wenn“ die Erzeugung nachweislich zu wenig ...) ist eine
+  notwendige Bedingung, die als Eingabe zu führen wäre und hier fehlt.
 * § 15 Abs 5 (Dotierung für Ansuchen bis 31. 12. 2020): Verwaltungspflicht des Ministeriums, keine Rechtsfolge für einen Antragsteller.
 
 Keine Rechtsauskunft. Siehe README.
