@@ -28,6 +28,8 @@ Seit 29. Juli 2020 (§ 21 Abs 1). Das RIS führt für § 14 keine frühere Fassu
 
 Keine: Eine Suche im RIS nach dem Titel des Gesetzes fand keinen Rechtssatz (VwGH, LVwG, VfGH; 29. Dezember 2026).
 
+Eine Wortsuche nach ‚Vatertierhaltung‘ (VwGH, LVwG, VfGH, Justiz; 30. Dezember 2026) fand keinen Treffer.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
