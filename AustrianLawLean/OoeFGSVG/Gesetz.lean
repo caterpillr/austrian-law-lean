@@ -176,7 +176,7 @@ Voraussetzungen erfüllt sind. Bundesschatzscheine sind seit 12. Mai 2026 zuläs
 (gibt es eine andere Verordnung nach Abs 2?).
 @key 20000783/p6/abs1
 @key 20000783/p6/abs2
-@key 20001389/p1 -/
+@key 20001389/p1@LOO40026854 -/
 def veranlagungSteht (v : Veranlagung) (f : VeranlagungsFakten) (verordnung : Wertung) (stichtag : Datum) : Wertung :=
   match v with
   | .einlagen => ofBool f.euro

@@ -285,7 +285,8 @@ structure SpaeterEndtermin where
 (bis 31. Mai 2015, ein Sonntag) übermittelter Strategie (`strategie`; ob eine am Montag, 1. Juni 2015 eingelangte Strategie genügt, lässt der
 Text offen, dann Eingabe `offen`). Bis 31. Dezember 2017 hängt es an der laufenden Anpassung (`offen`), danach nur mit einem späteren Endtermin.
 @key 20000360/p13/abs1
-@key 20000360/p13/abs3 -/
+@key 20000360/p13/abs3
+@nicht-modelliert 20000360/p13/abs2: Empfänger der Strategie (Landes-Rechnungshof oder Landesregierung); die Übermittlung ist in `strategie` enthalten. -/
 def uebergangRollierung (vorInkraft : Bool) (strategie : Wertung) (heute : Datum) (spaeter : Option SpaeterEndtermin) : Wertung :=
   und (ofBool vorInkraft) (und strategie
     (if Datum.le heute anpassungsEnde then offen
