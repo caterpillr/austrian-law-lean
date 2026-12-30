@@ -86,7 +86,8 @@ def beginnDrittesJahr (letzterFall : Datum) : Nat × Nat :=
   let j := Datum.toTag (Datum.plusJahre letzterFall 2)
   (j, j + 1)
 
-/-- Ab wann Abs 1 idF BGBl. I Nr. 61/2010 gerechnet wird, und nur für letzte Versicherungsfälle nach dem 31. 7. 2001. -/
+/-- Ab wann Abs 1 idF BGBl. I Nr. 61/2010 gerechnet wird, und nur für letzte Versicherungsfälle nach dem 31. 7. 2001 (§ 593 Abs 3a).
+    @key 10008147/p593/abs3a -/
 def anwendbar (stichtag letzterFall : Datum) : Bool :=
   Datum.le ⟨2010, 9, 1⟩ stichtag && Datum.lt ⟨2001, 7, 31⟩ letzterFall
 
