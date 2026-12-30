@@ -3194,6 +3194,7 @@ import AustrianLawLean.Fragen.Testament
 import AustrianLawLean.Fragen.TestamentZerstoerung
 import AustrianLawLean.Fragen.Teuerungszuschuesse
 import AustrianLawLean.Fragen.TeureMedikamenteImSpital
+import AustrianLawLean.Fragen.TheaterUndGutsdienst
 import AustrianLawLean.Fragen.TiereFutter
 import AustrianLawLean.Fragen.TiermehlG
 import AustrianLawLean.Fragen.Tierrecht
@@ -3924,8 +3925,11 @@ import AustrianLawLean.GuetbefG.Gueltigkeitsdauer
 import AustrianLawLean.GuKG.Kompetenz
 import AustrianLawLean.GuKG.Pflichten
 import AustrianLawLean.GutsAG.Abfertigung
+import AustrianLawLean.GutsAG.Dienstwohnung
 import AustrianLawLean.GutsAG.Entgelt
+import AustrianLawLean.GutsAG.Ersatz
 import AustrianLawLean.GutsAG.Kuendigung
+import AustrianLawLean.GutsAG.Selbstkuendigung
 import AustrianLawLean.HAG.Hundeabgabe
 import AustrianLawLean.HalblSchG.Schutzbeginn
 import AustrianLawLean.HalblSchV.Anmeldung
@@ -6513,7 +6517,9 @@ import AustrianLawLean.TabMG.Handelsspanne
 import AustrianLawLean.TabStG.Steuer
 import AustrianLawLean.TabStG.Steuerschuld
 import AustrianLawLean.TAeG.Berufsberechtigung
+import AustrianLawLean.TAG.Beschaeftigung
 import AustrianLawLean.TAG.Entgelt
+import AustrianLawLean.TAG.Gastvertrag
 import AustrianLawLean.TAG.Kuendigung
 import AustrianLawLean.TAG.Ruhezeit
 import AustrianLawLean.TAG.Urlaub

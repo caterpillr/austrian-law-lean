@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Fristende
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Gutsangestelltengesetz (Gesetzesnummer `10008073`), Stand 29. Dezember 2026, abgerufen am 28. Dezember 2026.
-Dokumentnummer: § 22a `NOR40210104` (seit 23. 12. 2018; die früheren Fassungen sind nicht gelesen). §§ 22 und 41 stehen in
+Dokumentnummer: § 22a (`NOR40210104`) (seit 23. 12. 2018; die früheren Fassungen sind nicht gelesen). §§ 22 und 41 stehen in
 `GutsAG.Abfertigung`.
 
 Zitate (Wortlaut der Fassung):

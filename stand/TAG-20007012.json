@@ -105,7 +105,63 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/TAG/Gastvertrag.lean",
         "AustrianLawLean/TAG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "TAG",
+      "gesetzesnummer": "20007012",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40263207",
+      "hash": "sha256:f800bd6d31c4962a289fe9cd13004fd99ccd0c75c981ee454303cdb004b87cb3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "historisch": [
+        "NOR40123192"
+      ],
+      "dateien": [
+        "AustrianLawLean/TAG/Gastvertrag.lean"
+      ]
+    },
+    {
+      "kurz": "TAG",
+      "gesetzesnummer": "20007012",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40123159",
+      "hash": "sha256:45df9d6ea23b7dbdd69aed0587b89d61e9fc651c37fcb68eb4b2b33cc346e7c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TAG/Beschaeftigung.lean"
+      ]
+    },
+    {
+      "kurz": "TAG",
+      "gesetzesnummer": "20007012",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40123169",
+      "hash": "sha256:34100b6df2ddfe0a33e4197a26c499c53bcba495919e45e2739bea9bad54612f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TAG/Beschaeftigung.lean"
+      ]
+    },
+    {
+      "kurz": "TAG",
+      "gesetzesnummer": "20007012",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40123172",
+      "hash": "sha256:d0bf41191dc8e37465eabe74bd391ba5e35a34cc6fc1d6338cfce34f0a2efef9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TAG/Beschaeftigung.lean"
       ]
     }
   ]

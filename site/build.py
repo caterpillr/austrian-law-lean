@@ -2137,6 +2137,7 @@ FRAGEN_GRUPPE = {
     "MutterschutzOeffentlicherDienst": 2,  # AustrianLawLean/Fragen/MutterschutzOeffentlicherDienst.lean (MSchG §§ 16 bis 37)
     "ArbeitBesondereBerufe": 2,  # AustrianLawLean/Fragen/ArbeitBesondereBerufe.lean (KA-AZG §§ 3, 4, 6, 7; BäckAG §§ 2 bis 9; BZG §§ 2, 4)
     "ArbeitBesondereBerufeRest": 2,  # AustrianLawLean/Fragen/ArbeitBesondereBerufeRest.lean (TAG §§ 9, 15, 17, 25 bis 27, 44; GutsAngG §§ 8, 17, 18, 20, 22, 41)
+    "TheaterUndGutsdienst": 2,  # AustrianLawLean/Fragen/TheaterUndGutsdienst.lean (TAG §§ 8, 18, 21, 41; GutsAngG §§ 21 bis 34)
     "ArbeitszeitImAlltag": 2,  # AustrianLawLean/Fragen/ArbeitszeitImAlltag.lean (§§ 1 bis 12d AZG)
     "AmSteuerArbeiten": 2,  # AustrianLawLean/Fragen/AmSteuerArbeiten.lean (§§ 13 bis 17c AZG)
     "TeilzeitUndDienstplan": 2,  # AustrianLawLean/Fragen/TeilzeitUndDienstplan.lean (§§ 19b bis 19g AZG)
