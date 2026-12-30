@@ -60,6 +60,8 @@ structure Lage where
   einkommenUeber : Wertung
   andere730 : Wertung
   zweiBezuege : Wertung
+  /-- § 41 Abs 1 Z 4, 5 oder 9: Zuschuss einer Sozialpartner-Einrichtung, Freiwilligenpauschale oder Start-up-Beteiligung falsch besteuert. -/
+  zuschuss : Wertung
   zuUnrecht : Wertung
   ersatzbezug : Wertung
   freibetragOderDirekt : Wertung
@@ -95,35 +97,37 @@ def pflichtBaum : Baum Lage Blatt :=
     (jn "ansaessig" "Wohnsitz in Österreich\noder meist hier?" Lage.ansaessig nor42 urlPflicht
       (jn "bilanz" "Betrieb, für den eine\nBilanz (doppelte\nBuchführung) nötig ist\noder gemacht wird?" Lage.bilanz nor42 urlPflicht
         (.blatt .jaAbgeben) (.blatt .weiterEinkuenfte) (.blatt .offen))
-      (jn "inland" "Österreichische\nEinkünfte zur\nVeranlagung über\n2 463 Euro\n(2027: 2 519)?" Lage.inlandUeber nor42 urlPflicht
+      (weiche "inland" "Österreichische\nEinkünfte zur\nVeranlagung 2026\nüber 2 463 Euro\n(2027: 2 519)?" "ja" "nein" "unklar oder\nfrüheres\nJahr" Lage.inlandUeber nor42 urlPflicht
         (.blatt .jaAbgeben) (.blatt .nichtAnsaessigKeine) (.blatt .offen))
       (.blatt .offen))
     (.blatt .offen)
 
 /-- Bild 2: Kapital, Grundstück, Lohn, Einkommen. -/
 def weitereBaum : Baum Lage Blatt :=
-  jn "kapital" "Zinsen, Dividenden,\nKursgewinne oder\nKrypto ohne\nKapitalertragsteuer?" Lage.kapital nor42 urlPflicht (.blatt .kapital)
+  jn "kapital" "Zinsen, Dividenden,\nKursgewinne oder Krypto\nohne österreichische\nKapitalertragsteuer\n(etwa Konto oder Depot\nim Ausland)?" Lage.kapital nor42 urlPflicht (.blatt .kapital)
     (jn "grund" "Grund oder Wohnung\nsteuerpflichtig\nverkauft, Steuer nicht\nvom Notar abgegolten?" Lage.grund nor42 urlPflicht (.blatt .grund)
       (jn "lohn" "Lohn oder Pension\nmit Lohnsteuer?" Lage.lohn nor41 urlVeranlagung (.blatt .zumLohn)
-        (jn "einkommen" "Einkommen über\n13 539 Euro\n(2027: 13 846)?" Lage.einkommenUeber nor42 urlGrenzen
+        (weiche "einkommen" "Einkommen 2026 über\n13 539 Euro\n(2027: 13 846)?" "ja" "nein" "unklar oder\nfrüheres\nJahr" Lage.einkommenUeber nor42 urlGrenzen
           (.blatt .jaAbgeben) (.blatt .ohneLohnKeine) (.blatt .offen))
         (.blatt .offen))
       (.blatt .offen))
     (.blatt .offen)
 
 def schwelle : Baum Lage Blatt :=
-  jn "schwelle" "Einkommen über\n14 769 Euro\n(2027: 15 104)?" Lage.einkommenUeberLohn nor42 urlGrenzen
+  weiche "schwelle" "Einkommen 2026 über\n14 769 Euro\n(2027: 15 104)?" "ja" "nein" "unklar oder\nfrüheres\nJahr" Lage.einkommenUeberLohn nor42 urlGrenzen
     (.blatt .selbstErklaeren) (.blatt .veranlagt) (.blatt .selbstErklaeren)
 
 /-- Bild 3: Lohn oder Pension, Pflichtveranlagung? -/
 def lohnBaum : Baum Lage Blatt :=
   jn "andere" "Andere Einkünfte\nohne Lohnsteuer\n(Miete, Werkvertrag …)\nüber 730 Euro?" Lage.andere730 nor41 urlVeranlagung schwelle
     (jn "zwei" "Zwei Gehälter oder\nPensionen zugleich,\nje eigene Lohnsteuer\n(auch nur kurz)?" Lage.zweiBezuege nor41 urlVeranlagung schwelle
-      (jn "zuunrecht" "Hat der Arbeitgeber\netwas zu Unrecht\nberücksichtigt? Etwa\nPendlerpauschale,\nFamilienbonus,\nAbsetzbeträge, Öffi-\nTicket, Telearbeit (bis\n2026), Aktivitäts-\nfreibetrag (ab 2027),\nZuschüsse, Start-up" Lage.zuUnrecht nor41 urlVeranlagung schwelle
-        (jn "ersatz" "Krankengeld, Reha,\nBundesheer, Insolvenz-\ngeld, Dienstleistungs-\nscheck, Bauarbeiter-\nkasse, SV-Rückzahlung,\nEU-Abgeordnete?" Lage.ersatzbezug nor41 urlVeranlagung (.blatt .nurVeranlagt)
+      (jn "zuschuss" "Falsch steuerfrei:\nFreiwilligenpauschale\n(Verein, Kirche), Zuschuss\nfür Wach- oder Reinigungs-\nkräfte, oder Start-up-\nBeteiligung ohne (genug)\nSteuerabzug?" Lage.zuschuss nor41 urlVeranlagung schwelle
+      (jn "zuunrecht" "Zu Unrecht berücksichtigt:\nKinderbetreuungszuschuss,\nSport-Reisepauschale,\nGewinnbeteiligung, Pendler-\npauschale, Öffi-Ticket,\nTelearbeit (bis 2026),\nAktivitätsfreibetrag (ab\n2027), Familienbonus,\nAlleinverdiener-, Allein-\nerzieher-, erhöhte Verkehrs-\noder Pensionistenabsetz-\nbeträge, andere Freibeträge?" Lage.zuUnrecht nor41 urlVeranlagung schwelle
+        (jn "ersatz" "Krankengeld, Reha,\nBundesheer, Insolvenz-\ngeld, Dienstleistungs-\nscheck, Bauarbeiter-\nkasse, zurückgezahlte\nVersicherungsbeiträge,\nEU-Abgeordnete?" Lage.ersatzbezug nor41 urlVeranlagung (.blatt .nurVeranlagt)
           (jn "freibetrag" "Freibetragsbescheid,\nZuzugsfreibetrag oder\nLohnsteuer direkt von\nIhnen verlangt?" Lage.freibetragOderDirekt nor41 urlVeranlagung (.blatt .nurVeranlagt)
             (.blatt .freiwillig) (.blatt .offen))
           (.blatt .offen))
+        (.blatt .offen))
         (.blatt .offen))
       (.blatt .offen))
     (.blatt .offen)
@@ -142,16 +146,16 @@ def bescheidBaum : Baum Lage Blatt :=
     (.blatt .nachfrage)
 
 def Blatt.text : Blatt → String
-  | .aufgefordert => "Ja, abgeben. Frist\nlaut Schreiben, sonst\nEnde Juni (online)\noder April (Papier)."
-  | .jaAbgeben => "Ja, abgeben: Ende\nJuni (online) oder\nApril (Papier) des\nFolgejahres."
-  | .nichtAnsaessigKeine => "Keine Pflicht zur\nEinkommensteuer-\nerklärung."
+  | .aufgefordert => "Ja, abgeben. Frist\nlaut Schreiben, sonst\nEnde Juni (online)\noder April (Papier).\nSchon vorbei: sofort."
+  | .jaAbgeben => "Ja, abgeben: Ende\nJuni (online) oder\nApril (Papier) des\nFolgejahres. Schon\nvorbei: sofort."
+  | .nichtAnsaessigKeine => "Keine Pflicht zur\nEinkommensteuer-\nerklärung\n(2026 und 2027)."
   | .weiterEinkuenfte => "Weiter mit Bild 2."
   | .kapital => "Ja, abgeben. Außer\nauch der normale\nTarif ergäbe keine\nSteuer."
-  | .grund => "Ja, abgeben. Ende\nJuni (online) oder\nApril (Papier)."
+  | .grund => "Ja, abgeben. Ende\nJuni (online) oder\nApril (Papier). Schon\nvorbei: sofort."
   | .zumLohn => "Weiter mit Bild 3\n(Lohn oder Pension)."
-  | .ohneLohnKeine => "Keine Erklärung nötig.\nOhne Einkommen, mit\nAlleinverdiener- oder\nAlleinerzieher-\nabsetzbetrag: Auszahlung\nbeantragen (5 Jahre).\nUmsatzsteuer prüfen."
-  | .offen => "Offen: In FinanzOnline\noder beim Finanzamt\nfragen. Im Zweifel bis\nEnde Juni abgeben\n(Papier: April)."
-  | .selbstErklaeren => "Selbst abgeben (auch\nwenn das Einkommen\nunklar ist): Ende Juni\n(online) oder April\n(Papier). Zuschlag bei\nVerspätung bis 10 %."
+  | .ohneLohnKeine => "Keine Erklärung nötig\n(2026 und 2027). Ohne Einkommen, mit\nAlleinverdiener- oder\nAlleinerzieher-\nabsetzbetrag: Auszahlung\nbeantragen (5 Jahre).\nUmsatzsteuer prüfen."
+  | .offen => "Offen: In FinanzOnline\noder beim Finanzamt\nfragen. Im Zweifel bis\nEnde Juni abgeben\n(Papier: April). Schon\nvorbei: sofort."
+  | .selbstErklaeren => "Selbst abgeben (auch\nwenn das Einkommen\nunklar ist): Ende Juni\n(online) oder April\n(Papier); schon vorbei:\nsofort. Zuschlag bei\nVerspätung bis 10 %."
   | .veranlagt => "Pflichtveranlagung:\nDas Finanzamt\nveranlagt. Abgeben\nerst auf Aufforderung,\nselbst ist ratsam."
   | .nurVeranlagt => "Pflichtveranlagung:\nDas Finanzamt\nveranlagt auch ohne\nAntrag. Abgeben erst\nauf Aufforderung."
   | .freiwillig => "Freiwillig. Ob es sich\nlohnt, ist offen: oft\nbei Jobwechsel,\nWerbungskosten,\nFamilienbonus, Pendeln\noder kleinem Lohn.\nFünf Jahre Zeit\n(Bild 4)."
@@ -191,26 +195,44 @@ def bescheidDiagramm : Diagramm := zeichnen "Der Bescheid ist schon da" Blatt.ka
 
 /-! ## Vergleich mit den Modellen -/
 
-/-- Die Tatbestände des Modells aus den Antworten des Baums: Die fünfte Frage fasst Z 3 und Z 10 zusammen, die letzte Z 8 und Z 11. -/
-def tatbestaende (andere zwei unrecht ersatz freibetrag : Bool) : Tatbestaende :=
-  { andereEinkuenfteCent := if andere then 73001 else 73000, gleichzeitigGesondert := zwei, z12 := unrecht, z10 := ersatz, z8 := freibetrag }
-
 /-- Eine Lage, in der nur die angegebenen Antworten zählen. -/
-def lageAus (andere zwei unrecht ersatz freibetrag einkommen : Bool) : Lage :=
+def lageAus (andere zwei zuschuss unrecht ersatz freibetrag einkommen : Bool) : Lage :=
   { aufgefordert := .nein, ansaessig := .ja, inlandUeber := .nein, bilanz := .nein, kapital := .nein, grund := .nein, lohn := .ja,
-    einkommenUeber := .nein, andere730 := .ofBool andere, zweiBezuege := .ofBool zwei, zuUnrecht := .ofBool unrecht, ersatzbezug := .ofBool ersatz,
-    freibetragOderDirekt := .ofBool freibetrag, einkommenUeberLohn := .ofBool einkommen, antragslos := .nein, jahr := .ja, nachzahlungOhnePflicht := .nein }
+    einkommenUeber := .nein, andere730 := .ofBool andere, zweiBezuege := .ofBool zwei, zuschuss := .ofBool zuschuss, zuUnrecht := .ofBool unrecht,
+    ersatzbezug := .ofBool ersatz, freibetragOderDirekt := .ofBool freibetrag, einkommenUeberLohn := .ofBool einkommen, antragslos := .nein, jahr := .ja,
+    nachzahlungOhnePflicht := .nein }
 
-/-- **Satz (§ 41 Abs 1, § 42 Abs 1 Z 3):** Für alle Antworten sagt Bild 2 genau dann ‚freiwillig‘, wenn das Modell keine Pflichtveranlagung findet, und
-    ‚selbst abgeben‘ genau dann, wenn auch die Erklärungspflicht nach dem Modell besteht (Einkommen 20 000 oder 10 000 Euro). -/
-theorem erklaerung_freiwillig_nur_ohne_pflicht (a z u e f k : Bool) :
-    (auswerten (lageAus a z u e f k) lohnBaum = .freiwillig ↔ pflichtveranlagung (tatbestaende a z u e f) = false) ∧
-    (auswerten (lageAus a z u e f k) lohnBaum = .selbstErklaeren ↔
+/-- Die Antworten, die zu beliebigen Tatbeständen des Modells gehören: Frage 3 fasst Z 4, 5 und 9 zusammen, Frage 4 ist Z 12, Frage 5 fasst
+    Z 3 und 10 zusammen, Frage 6 Z 8 und 11. Z 6 und 7 fragt schon Bild 2. -/
+def lageVon (t : Tatbestaende) (einkommen : Bool) : Lage :=
+  lageAus (Veranlagung.z1 t) t.gleichzeitigGesondert (t.z4 || t.z5 || t.z9) t.z12 (t.z3 || t.z10) (t.z8 || t.z11) einkommen
+
+theorem lohn_nach_antworten (a z s u e f k : Bool) :
+    auswerten (lageAus a z s u e f k) lohnBaum =
+      (if a || z || s || u then (if k then .selbstErklaeren else .veranlagt) else if e || f then .nurVeranlagt else .freiwillig) := by
+  cases a <;> cases z <;> cases s <;> cases u <;> cases e <;> cases f <;> cases k <;> rfl
+
+/-- **Satz (§ 41 Abs 1, § 42 Abs 1 Z 3):** Für beliebige Tatbestände ohne Z 6 und 7 (die fragt Bild 2) sagt Bild 3 genau dann ‚freiwillig‘, wenn das
+    Modell keine Pflichtveranlagung findet, und ‚selbst abgeben‘ genau dann, wenn auch die Erklärungspflicht nach dem Modell besteht (Einkommen 20 000
+    oder 10 000 Euro). -/
+theorem erklaerung_freiwillig_nur_ohne_pflicht (t : Tatbestaende) (k : Bool) (h6 : t.z6 = false) (h7 : t.z7 = false) :
+    (auswerten (lageVon t k) lohnBaum = .freiwillig ↔ pflichtveranlagung t = false) ∧
+    (auswerten (lageVon t k) lohnBaum = .selbstErklaeren ↔
       erklaerungspflicht grenzen2026
         { einkommenCent := if k then 2000000 else 1000000
           hatLohnsteuerpflichtige := true
-          z41Voraussetzung := Veranlagung.z41Voraussetzung (tatbestaende a z u e f) } = true) := by
-  cases a <;> cases z <;> cases u <;> cases e <;> cases f <;> cases k <;> decide
+          z41Voraussetzung := Veranlagung.z41Voraussetzung t } = true) := by
+  have hz : erklaerungspflicht grenzen2026
+      { einkommenCent := if k then 2000000 else 1000000, hatLohnsteuerpflichtige := true, z41Voraussetzung := Veranlagung.z41Voraussetzung t } =
+      (Veranlagung.z41Voraussetzung t && k) := by
+    cases Veranlagung.z41Voraussetzung t <;> cases k <;> decide
+  rw [lageVon, lohn_nach_antworten, hz]
+  unfold pflichtveranlagung Veranlagung.z41Voraussetzung
+  rw [h6, h7]
+  generalize Veranlagung.z1 t = a
+  obtain ⟨_, z, z3, z4, z5, _, _, z8, z9, z10, z11, z12⟩ := t
+  cases a <;> cases z <;> cases z4 <;> cases z5 <;> cases z9 <;> cases z12 <;> cases k <;> simp <;>
+    cases z3 <;> cases z10 <;> cases z8 <;> cases z11 <;> simp
 
 /-- Der Weg durch die Bilder 1 und 2 bei Ansässigen. -/
 def ohneLohn (l : Lage) : Blatt :=
@@ -220,7 +242,7 @@ def ohneLohn (l : Lage) : Blatt :=
 
 /-- **Satz (§ 42 Abs 1):** Ohne Lohn folgt ‚keine Erklärung‘ genau dann, wenn das Modell die Pflicht verneint. -/
 theorem erklaerung_ohne_lohn_wie_modell (auf bil kap grund ueber : Bool) :
-    ohneLohn { lageAus false false false false false false with
+    ohneLohn { lageAus false false false false false false false with
         aufgefordert := .ofBool auf, bilanz := .ofBool bil, kapital := .ofBool kap, grund := .ofBool grund, lohn := .nein,
         einkommenUeber := .ofBool ueber } = .ohneLohnKeine ↔
       erklaerungspflicht grenzen2026
@@ -235,9 +257,9 @@ theorem erklaerung_ohne_lohn_wie_modell (auf bil kap grund ueber : Bool) :
 /-- **Satz (§ 41 Abs 2):** 2021 ist am 30. Dezember 2026 gerade noch offen, 2020 nicht; 2022 bis 2027. -/
 theorem erklaerung_frist_wie_modell :
     antragRechtzeitig 2021 2026 = true ∧ antragRechtzeitig 2020 2026 = false ∧ antragRechtzeitig 2022 2027 = true ∧ antragRechtzeitig 2022 2028 = false ∧
-    auswerten { lageAus false false false false false false with jahr := .offen } antragBaum = .frist2021 ∧
-    auswerten { lageAus false false false false false false with jahr := .nein } antragBaum = .fristVorbei ∧
-    auswerten { lageAus false false false false false false with jahr := .ja } antragBaum = .fristLaufend := by
+    auswerten { lageAus false false false false false false false with jahr := .offen } antragBaum = .frist2021 ∧
+    auswerten { lageAus false false false false false false false with jahr := .nein } antragBaum = .fristVorbei ∧
+    auswerten { lageAus false false false false false false false with jahr := .ja } antragBaum = .fristLaufend := by
   decide
 
 /-- **Satz:** ‚Unklar‘ führt nie zu ‚keine Erklärung‘ und nie zu ‚freiwillig‘: Diese Ergebnisse setzen die Antworten voraus. -/
@@ -245,15 +267,15 @@ theorem erklaerung_unklar_nie_frei (v : Lage) :
     (ohneLohn v = .ohneLohnKeine → v.aufgefordert = .nein ∧ v.ansaessig = .ja ∧ v.bilanz = .nein ∧ v.kapital = .nein ∧ v.grund = .nein ∧
       v.lohn = .nein ∧ v.einkommenUeber = .nein) ∧
     (auswerten v pflichtBaum = .nichtAnsaessigKeine → v.aufgefordert = .nein ∧ v.ansaessig = .nein ∧ v.inlandUeber = .nein) ∧
-    (auswerten v lohnBaum = .freiwillig → v.andere730 = .nein ∧ v.zweiBezuege = .nein ∧ v.zuUnrecht = .nein ∧ v.ersatzbezug = .nein ∧
-      v.freibetragOderDirekt = .nein) := by
+    (auswerten v lohnBaum = .freiwillig → v.andere730 = .nein ∧ v.zweiBezuege = .nein ∧ v.zuschuss = .nein ∧ v.zuUnrecht = .nein ∧
+      v.ersatzbezug = .nein ∧ v.freibetragOderDirekt = .nein) := by
   have h : ∀ (u : Lage) (id text ja nein offen : String) (wert : Lage → Wertung) (nor url : String) (a b c : Baum Lage Blatt),
       auswerten u (weiche id text ja nein offen wert nor url a b c) =
         (match wert u with | .ja => auswerten u a | .nein => auswerten u b | .offen => auswerten u c) := by
     intro u id text ja nein offen wert nor url a b c
     simp only [weiche, auswerten]
     cases wert u <;> rfl
-  obtain ⟨a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17⟩ := v
+  obtain ⟨a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, s1, a11, a12, a13, a14, a15, a16, a17⟩ := v
   refine ⟨?_, ?_, ?_⟩
   · simp only [ohneLohn, pflichtBaum, weitereBaum, jn, h, auswerten]
     cases a1 <;> cases a2 <;> (try simp) <;> cases a3 <;> cases a4 <;> (try simp) <;> cases a5 <;> (try simp) <;> cases a6 <;> (try simp) <;>
@@ -261,7 +283,7 @@ theorem erklaerung_unklar_nie_frei (v : Lage) :
   · simp only [pflichtBaum, jn, h, auswerten]
     cases a1 <;> cases a2 <;> (try simp) <;> cases a3 <;> (try simp) <;> cases a4 <;> (try simp)
   · simp only [lohnBaum, schwelle, jn, h, auswerten]
-    cases a9 <;> cases a10 <;> cases a11 <;> (try simp) <;> cases a12 <;> cases a13 <;> cases a14 <;> (try simp)
+    cases a9 <;> cases a10 <;> cases s1 <;> cases a11 <;> (try simp) <;> cases a12 <;> cases a13 <;> cases a14 <;> (try simp)
 
 /-- **Satz:** Jedes Ergebnis ist erreichbar. -/
 theorem erklaerung_jedes_blatt :

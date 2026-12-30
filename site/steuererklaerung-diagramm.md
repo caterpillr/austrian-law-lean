@@ -28,7 +28,8 @@ Wer selbstständig ist, mehrere Einkünfte hat oder zu Unrecht Vorteile über de
 
 ## Was Sie wissen sollten
 
-* **Pflichtveranlagung heißt nicht immer selbst abgeben.** Das Finanzamt veranlagt Sie dann von sich aus. Selbst abgeben müssen Sie erst ab dem Einkommen der zweiten Schwelle oder wenn es Sie auffordert.
+* **Pflichtveranlagung heißt nicht immer selbst abgeben.** In den Fällen aus Bild 3 veranlagt Sie das Finanzamt von sich aus. Selbst abgeben müssen Sie in diesen Fällen erst über der Einkommensschwelle oder wenn es Sie auffordert. Bei Kapital ohne Kapitalertragsteuer, einem nicht abgegoltenen Grundstücksverkauf oder einer Bilanz gilt keine Einkommensschwelle (Bild 1 und 2).
+* **Frühere Jahre.** Die Beträge in den Bildern gelten für 2026 und 2027. Für frühere Jahre gelten andere, niedrigere Beträge.
 * **Ohne Antrag passiert manchmal trotzdem etwas.** Haben Sie nur Lohn oder Pension, veranlagt das Finanzamt nach Ende Juni von selbst, wenn mindestens 5 Euro zurückkommen. Die Erklärungspflicht bleibt davon unberührt.
 * **Fristen.** Elektronisch gilt Ende Juni, auf Papier Ende April. Auf begründeten Antrag kann das Finanzamt verlängern.
 * **Was sich 2027 ändert.** Die Telearbeitspauschale fällt aus der Liste, ein Aktivitätsfreibetrag kommt dazu. Die Grenzbeträge steigen.
@@ -40,4 +41,4 @@ Gesellschaften und deren Feststellungserklärungen, Umsatzsteuer und andere Abga
 
 ## Was bewiesen ist
 
-Für jede Kombination von Ja und Nein im dritten Bild sagt der Baum ‚freiwillig‘ genau dann, wenn das [Modell](AustrianLawLean/EStG/Veranlagung.lean) keine Pflichtveranlagung kennt, und ‚selbst abgeben‘ genau dann, wenn auch nach dem Modell die Erklärungspflicht besteht. Ohne Lohn gilt dasselbe für ‚keine Erklärung‘. Eine unklare Antwort führt nie zu ‚keine Erklärung‘ oder ‚freiwillig‘ ([Sätze zum Baum](AustrianLawLean/EStG/DiagrammSteuererklaerung.lean)). Nicht bewiesen ist, dass die Texte in den Kästen das Gesetz richtig wiedergeben.
+Für beliebige Tatbestände des § 41 (außer Kapital und Grundstück, die das zweite Bild fragt) sagt das dritte Bild ‚freiwillig‘ genau dann, wenn das [Modell](AustrianLawLean/EStG/Veranlagung.lean) keine Pflichtveranlagung kennt, und ‚selbst abgeben‘ genau dann, wenn auch nach dem Modell die Erklärungspflicht besteht. Ohne Lohn gilt dasselbe für ‚keine Erklärung‘. Eine unklare Antwort führt nie zu ‚keine Erklärung‘ oder ‚freiwillig‘ ([Sätze zum Baum](AustrianLawLean/EStG/DiagrammSteuererklaerung.lean)). Nicht bewiesen ist, dass die Texte in den Kästen das Gesetz richtig wiedergeben.
