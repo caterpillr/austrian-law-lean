@@ -355,10 +355,11 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
     `reviews/2026-12-29-baum-sv.md`.
   - Mit den Verfahrensteilen (ab Paket 16): 7 Bescheid der ÖGK oder PVA: Was jetzt?
     **Erledigt 29. 12. 2026 (Branch `baum-sv2`):** 7, 8 und 9, Bericht [reviews/2026-12-29-baum-sv2.md](reviews/2026-12-29-baum-sv2.md).
-    **Erledigt 30. 12. 2026 (Branch `baum-sv3`):** 10, 11 und 12, Bericht [reviews/2026-12-30-baum-sv3.md](reviews/2026-12-30-baum-sv3.md). Offen: 13 bis 16.
+    **Erledigt 30. 12. 2026 (Branch `baum-sv3`):** 10, 11 und 12, Bericht [reviews/2026-12-30-baum-sv3.md](reviews/2026-12-30-baum-sv3.md).
+    **Erledigt 30. 12. 2026 (Branch `baum-sv4`):** 13 bis 16, Bericht [reviews/2026-12-30-baum-sv4.md](reviews/2026-12-30-baum-sv4.md).
   - Zweite Runde (alle beauftragt, 29. 12. 2026): 8 Mitversicherung von Angehörigen (**erledigt**); 9 Job zu Ende: Bin ich noch krankenversichert? (**erledigt**)
-    10 Geringfügig oder mehrere Beschäftigungen (**erledigt**); 11 Wahlarzt und Kostenerstattung (**erledigt**); 12 Wochengeld (**erledigt**); 13 Wiedereingliederungsteilzeit;
-    14 Pflege von Angehörigen: Selbstversicherung; 15 Zu viel bekommen: Rückforderung; 16 Reha und Kur.
+    10 Geringfügig oder mehrere Beschäftigungen (**erledigt**); 11 Wahlarzt und Kostenerstattung (**erledigt**); 12 Wochengeld (**erledigt**); 13 Wiedereingliederungsteilzeit (**erledigt**);
+    14 Pflege von Angehörigen: Selbstversicherung (**erledigt**); 15 Zu viel bekommen: Rückforderung (**erledigt**); 16 Reha und Kur (**erledigt**).
   - Kandidaten: Arbeitslosengeld (AlVG) und Pflegegeld (BPGG).
 - **TODO: Entscheidungsbäume in anderen Gebieten (Haralds Auftrag, 29. 12. 2026):** *Von Harald am 29. 12. 2026 freigegeben: alle Bäume, niedrige Priorität, zwischendurch.*
   Aufbau wie bei der Sozialversicherung: je Thema eine Übersichtsseite „Entscheidungsbäume: …“, verlinkt von „Entscheidungsbäume“,

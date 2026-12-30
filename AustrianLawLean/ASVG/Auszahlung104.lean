@@ -26,7 +26,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **OGH RS0118869** (`ECLI:AT:OGH0002:2004:RS0118869`): »Über die Aufrechnung von geschuldeten Beiträgen auf die vom Versicherungsträger zu erbringenden Leistungen kann nur dann entschieden werden, wenn die Beitragsschuld entweder unbestritten ist oder rechtskräftig festgestellt wurde.«
 * **OGH RS0083641** (`ECLI:AT:OGH0002:1987:RS0083641`): »Der Rückforderungsanspruch des Sozialversicherungsträgers gemäß § 107 ASVG besteht schon bei leicht fahrlässiger Verletzung der Meldevorschrift des § 40 ASVG. Für den Rückforderungsanspruch gemäß § 107 ASVG muss der Sozialversicherungsträger nur beweisen, dass eine Verletzung der Meldevorschrift des § 40 ASVG vorliegt. Sache des Versicherten ist es, nachzuweisen, dass ihn kein Verschulden an der Verletzung der Meldevorschrift trifft.«
 * **OGH RS0114485** (`ECLI:AT:OGH0002:2000:RS0114485`): »Hat ein Zahlungsempfänger einen im Gesetz vorgesehenen Rückforderungstatbestand verwirklicht, kann er sich nicht mehr auf Gutgläubigkeit berufen (so schon 10 ObS 278/99a).«
-* **OGH RS0085706** (`ECLI:AT:OGH0002:1991:RS0085706`): »es muss daher davon ausgegangen werden, dass ihnen eine solche Kompetenz nicht zusteht.« (Gerichte dürfen Raten gewähren, § 89 Abs 4 ASGG, aber nicht nachsehen.)
+* **OGH RS0085706** (`ECLI:AT:OGH0002:1991:RS0085706`): »es muss daher davon ausgegangen werden, dass ihnen eine solche Kompetenz nicht zusteht.« (Zu § 89 Abs 4 ASGG vor der ZVN 2022: Gerichte dürfen Raten gewähren, aber nicht nachsehen. Heute erlaubt § 89 Abs 4 ASGG auch den ganzen oder teilweisen Entfall, siehe Spannungen.)
 * **VwGH 17. 9. 2026, Ra 2026/08/0086** (`ECLI:AT:VWGH:2026:RA2026080086.L02`): eine Rückforderung nach § 107 ASVG komme »nur in Betracht, wenn der Leistungsbezieher aus den dort genannten Gründen (bewusst unwahre Angaben, bewusste Verschweigung maßgebender Tatsachen, Verletzung der Meldevorschriften, mangelnde Gutgläubigkeit, Doppelversorgung insbesondere durch Ansprüche aus einem Arbeitsverhältnis) nicht schutzwürdig ist.«
 
 Gesehen sind die ersten zehn Justiz-Treffer je Paragraph (§ 107: 10 von 53; § 103: 10 von 31) und beim VwGH zu § 107 die ersten Treffer; zu § 104, § 106 und § 107a nur wenige Sätze; VfGH nicht abgefragt.
@@ -39,6 +39,13 @@ Gesehen sind die ersten zehn Justiz-Treffer je Paragraph (§ 107: 10 von 53; § 
 **Wortlaut:** § 105 Abs 3a kürzt die erstmalige Sonderzahlung um ein Sechstel je Monat ohne Pensionsbezug.
 **Rechtsprechung:** RS0083651 (`ECLI:AT:OGH0002:1990:RS0083651`): »Eine etwa in § 28 PG und in arbeitsrechtlichen Bestimmungen (zB § 16 AngG) vorgesehene Aliquotierung der Sonderzahlungen (vgl dazu Schwarz/ Löschnig Arbeitsrecht 4.Auflage 256 mit weiteren Nachweisen) ist im Bereich des ASVG nicht vorgesehen.«
 **Modell:** Der Satz stammt aus 1990, vor § 105 Abs 3a; das Modell rechnet den geltenden Wortlaut.
+
+### Nachsicht durch das Gericht
+
+**Art:** Novelle
+**Wortlaut:** § 89 Abs 4 Satz 2 ASGG (`NOR40243581`): Das Gericht kann die Erstattung in Teilbeträgen anordnen oder die Rückersatzpflicht ‚zum Teil oder zur Gänze entfallen lassen‘.
+**Rechtsprechung:** RS0085706 (1991) verneint eine Nachsicht durch das Gericht; RS0134885 wendet die neue Fassung auf Urteile ab dem 1. Mai 2022 an.
+**Modell:** `verzichtOderRatenErlaubt` erlaubt dem Gericht Verzicht und Raten ab Urteilen vom 1. Mai 2022, davor nur Raten.
 
 ## Annahmen und Lesarten
 
@@ -320,12 +327,16 @@ def rueckforderung (art : Erbracht) (g : Gruende) (weiterbezug massnahmenUnterla
   und (und (tatbestand art g weiterbezug) (nicht massnahmenUnterlassen)) (nichtVerjaehrt bekanntBeimTraeger tag)
 
 /-- § 107 Abs 3: Darf auf die Rückforderung verzichtet (`raten = false`) oder Ratenzahlung zugelassen werden? Bei berücksichtigungswürdigen Umständen
-    (insbesondere Familie, Einkommen, Vermögen); ob der Träger es tut, ist Ermessen. Gerichte dürfen Raten gewähren, aber nicht verzichten (RS0085706).
+    (insbesondere Familie, Einkommen, Vermögen); ob der Träger es tut, ist Ermessen. `urteil`: `none` für den Träger, sonst der Tag des Urteils: Das
+    Gericht darf immer Raten gewähren, ganz oder teilweise entfallen lassen erst bei Urteilen seit dem 1. Mai 2022 (§ 89 Abs 4 ASGG, RS0134885; davor
+    nein, RS0085706).
     @key 10008147/p107/abs3/satz1
     @key 10008147/p107/abs3/z1
     @key 10008147/p107/abs3/z2 -/
-def verzichtOderRatenErlaubt (beruecksichtigungswuerdig : Wertung) (durchGericht raten : Bool) : Wertung :=
-  if durchGericht && !raten then nein else beruecksichtigungswuerdig
+def verzichtOderRatenErlaubt (beruecksichtigungswuerdig : Wertung) (urteil : Option Datum) (raten : Bool) : Wertung :=
+  match urteil with
+  | some u => if !raten && u.lt ⟨2022, 5, 1⟩ then nein else beruecksichtigungswuerdig
+  | none => beruecksichtigungswuerdig
 
 /-- § 107 Abs 5: Rückforderung nach dem Tod von den zum Bezug der offenen Leistungen Berechtigten, soweit sie eine Leistung nach § 107a Abs 1 bezogen
     haben (Cent).
@@ -446,8 +457,9 @@ theorem asvg_rueckforderung_verjaehrt_drei_jahre :
     rueckforderung .geldleistung ⟨ja, nein, nein, nein⟩ nein nein ⟨2027, 3, 4⟩ ⟨2030, 3, 4⟩ = ja ∧
     rueckforderung .geldleistung ⟨ja, nein, nein, nein⟩ nein nein ⟨2027, 3, 4⟩ ⟨2030, 3, 5⟩ = nein ∧
     rueckforderung .geldleistung ⟨ja, nein, nein, nein⟩ nein ja ⟨2027, 3, 4⟩ ⟨2028, 3, 4⟩ = nein ∧
-    verzichtOderRatenErlaubt ja false false = ja ∧ verzichtOderRatenErlaubt ja true false = nein ∧
-    verzichtOderRatenErlaubt ja true true = ja ∧ verzichtOderRatenErlaubt offen false false = offen ∧ nachTodRueckforderbar 90000 40000 = 40000 ∧
+    verzichtOderRatenErlaubt ja none false = ja ∧ verzichtOderRatenErlaubt ja (some ⟨2022, 4, 30⟩) false = nein ∧
+    verzichtOderRatenErlaubt ja (some ⟨2022, 5, 1⟩) false = ja ∧ verzichtOderRatenErlaubt ja (some ⟨2022, 4, 30⟩) true = ja ∧
+    verzichtOderRatenErlaubt nein (some ⟨2027, 1, 1⟩) true = nein ∧ verzichtOderRatenErlaubt offen none false = offen ∧ nachTodRueckforderbar 90000 40000 = 40000 ∧
     nachTodRueckforderbar 30000 40000 = 30000 := by decide +kernel
 
 theorem asvg_bezug_nach_tod :

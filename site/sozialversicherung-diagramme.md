@@ -2,7 +2,7 @@
 
 [← Alle Entscheidungsbäume](diagramme.md)
 
-Unfall, Krankheit, Tod eines Angehörigen, kleiner Job, Wahlarzt, Baby, Job zu Ende oder ein Bescheid: Mit wenigen Fragen sehen Sie, worauf Sie Anspruch haben und was zu tun ist.
+Unfall, Krankheit, Tod eines Angehörigen, kleiner Job, Wahlarzt, Baby, Reha, Pflege zu Hause, Job zu Ende, Rückforderung oder ein Bescheid: Mit wenigen Fragen sehen Sie, worauf Sie Anspruch haben und was zu tun ist.
 
 <p class="hinweiszeile">Keine Rechtsauskunft (<a href="index.html#haftungsausschluss">Haftungsausschluss</a>).</p>
 
@@ -19,4 +19,8 @@ Unfall, Krankheit, Tod eines Angehörigen, kleiner Job, Wahlarzt, Baby, Job zu E
   <a class="entry-card" href="diagramme/sv-geringfuegig.html"><b>Geringfügig oder mehrere Jobs</b><span>Bin ich versichert, und wer zahlt welchen Beitrag?</span></a>
   <a class="entry-card" href="diagramme/sv-wahlarzt.html"><b>Wahlarzt: Was bekomme ich zurück?</b><span>Kostenerstattung, Notfall und Frist zum Einreichen.</span></a>
   <a class="entry-card" href="diagramme/sv-wochengeld.html"><b>Wochengeld</b><span>Bekomme ich es, wie lange und wie viel?</span></a>
+  <a class="entry-card" href="diagramme/sv-wiedereingliederung.html"><b>Wiedereingliederungsteilzeit</b><span>Nach langer Krankheit schrittweise zurück: Voraussetzungen, Verlängerung, Ende.</span></a>
+  <a class="entry-card" href="diagramme/sv-pflege.html"><b>Pflege von Angehörigen</b><span>Kostenlos pensions- und krankenversichert?</span></a>
+  <a class="entry-card" href="diagramme/sv-rueckforderung.html"><b>Zu viel bekommen</b><span>Muss ich zurückzahlen, und was darf abgezogen werden?</span></a>
+  <a class="entry-card" href="diagramme/sv-reha.html"><b>Reha und Kur</b><span>Wer zahlt, gibt es einen Anspruch, und was zahle ich selbst?</span></a>
 </div>
