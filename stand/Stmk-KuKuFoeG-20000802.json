@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000802",
+  "indizes": [
+    "5301 Kulturförderung"
+  ],
   "normen": [
     {
       "kurz": "KuKuFöG",
