@@ -46,3 +46,24 @@ Ohne Befund: Schwellen 6/5, Gleichstand bei 8/4 mit und ohne Stimme des Vorsitze
 8. M Befund `geheimVerlangt`: „siehe PR“ ist im Modul kein auffindbarer Verweis.
 
 Ergebnis: 2 Befunde der Klasse 1, 6 der Klasse 2
+
+## Erledigung
+
+| Befund | Erledigung |
+| --- | --- |
+| K1.1 `weiterAusuebungZulaessig`: Bestellung der Nachfolger fehlt | behoben: Eingabe `neuBestellt`, Satz `weiterAusuebung_neu_bestellt` |
+| K1.2 `beschlossen`, `gewaehlt`: Beschlussfähigkeit und Anwesenheit fehlen | behoben: Eingaben `quorum` und `anwesenheit`; Satz `beschlossen_ohne_quorum` |
+| K2.1 Weiterausüben nur für bestellte Mitglieder (§ 3 Abs 1 Satz 1) | behoben als Annahme (Leitung nach Z 1 nicht erfasst); Frage angepasst |
+| K2.2 `none` nur an `heute` | behoben: auch für ein Periodenende vor dem Geltungsbeginn; Satz `weiterAusuebung_geltungsbeginn` |
+| K2.3 Befund zu elf Mitgliedern | behoben: Wortlaut auf die feste Zahl elf begrenzt; Beispiel mit zehn entfernt |
+| K2.4 Befund „keine Lücke“ bei `einberufer` | behoben: Befund neu gefasst (Stellvertretung nicht modelliert) |
+| K2.5 Pflicht „zumindest zweimal jährlich“ | behoben: getrennt, nicht modelliert, im Befund genannt |
+| K2.6 Umlauf ohne Dringlichkeit | behoben: Eingabe `dringlichBegruendet` |
+| K3.1 „LGBl. Nr. 20001466“ | behoben (Fragenkopf); der Modulkopf nennt nur die Gesetzesnummer |
+| K3.2 Frage 4 beginnt nicht mit Ja, Nein oder Offen | nicht erledigt: die Frage ist eine Wie-lange-Frage; Antwort nennt den Tag, Frage bleibt so |
+| K3.3 Dokumentnummer von § 2 im Kopf | behoben (`LST40023381`) |
+| K3.4 `@key p3/abs1` deckt Satz 1 und 2 | teilweise: Satz 1 und 2 stehen als nicht modelliert (p3/abs2 ff.); Satz 1 (Periode) bleibt Eingabe |
+| K3.5 `vorsitzDafuer` bei elf Stimmen wirkungslos | nicht erledigt: die Funktion `beschlossen` gilt für jede Zahl; für elf Mitglieder ist der Parameter unwirksam (Gleichstand unmöglich) |
+| K3.6 unmögliche Eingaben | behoben: `none` bei mehr Stimmen als Anwesende oder abgegeben |
+| K3.7 „die Hälfte“ und Stellvertretung in den Annahmen | behoben: Annahme ergänzt (Stellvertretung gibt den Vorsitz nicht ausdrücklich ab) |
+| K3.8 Verweis „siehe PR“ im Modul | behoben: Befund nennt den Widerspruch ohne Verweis |
