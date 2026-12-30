@@ -9,10 +9,10 @@ Keine Rechtsauskunft. Siehe README.
 ## Geltungsbeginn
 
 Fassung: RIS, Gesetzesnummer 20000531, geltende Fassung am 30. Dezember 2026. § 31 steht in LTI40049072, seit
-25. März 2023. Die frühere Fassung (LTI40034525, 1. Jänner 2014 bis 24. März 2023) ist nicht gelesen. Das Modell gibt
+25. März 2023. Die frühere Fassung (1. Jänner 2014 bis 24. März 2023) ist nicht gelesen. Das Modell gibt
 deshalb für alle Monatsenden vor dem 25. März 2023 `none`: ob die frühere Fassung dieselbe Altersgrenze hatte, ist offen.
 § 6 steht in LTI40043105, seit 1. Jänner 2020; die frühere
-Fassung (LTI40041659 für 2019, LTI40034500 für 2014 bis 2018) ist nicht gelesen. Der Ende-Tatbestand des § 6 Abs 2 lit b
+Fassung (für 2014 bis 2019) ist nicht gelesen. Der Ende-Tatbestand des § 6 Abs 2 lit b
 ist nur im Wortlaut der heutigen Fassung gelesen.
 
 ## Quellen
