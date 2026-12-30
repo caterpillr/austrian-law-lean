@@ -500,6 +500,7 @@ import AustrianLawLean.Alltagsfristen.OoeLuftEG
 import AustrianLawLean.Alltagsfristen.OoeVaeKG
 import AustrianLawLean.Alltagsfristen.OoeVergRSG
 import AustrianLawLean.Alltagsfristen.RPflG
+import AustrianLawLean.Alltagsfristen.SaatG
 import AustrianLawLean.Alltagsfristen.SanG
 import AustrianLawLean.Alltagsfristen.SbgGSG
 import AustrianLawLean.Alltagsfristen.SbgHebV
@@ -1596,6 +1597,7 @@ import AustrianLawLean.Draussen.Uebersicht
 import AustrianLawLean.DSG.Beschraenkung
 import AustrianLawLean.DSG.Grundrecht
 import AustrianLawLean.DSGVO.Betroffenenrechte
+import AustrianLawLean.DuengMG.Zulassung
 import AustrianLawLean.DVG.Dienstrechtsmandat
 import AustrianLawLean.EAG.Ausschreibung
 import AustrianLawLean.EAG.Foerdermittel
@@ -3080,6 +3082,7 @@ import AustrianLawLean.Fragen.RettungsdienstVertiefung
 import AustrianLawLean.Fragen.RueckforderungAllaussagen
 import AustrianLawLean.Fragen.RuecktrittFreieTage
 import AustrianLawLean.Fragen.RufbereitschaftUndStundenaufzeichnung
+import AustrianLawLean.Fragen.SaatgutDuenger
 import AustrianLawLean.Fragen.SachverstaendigenGebuehr
 import AustrianLawLean.Fragen.Sammlungen
 import AustrianLawLean.Fragen.SammlungenPflichten
@@ -4817,6 +4820,7 @@ import AustrianLawLean.Meldepflichten.ASVG16
 import AustrianLawLean.Meldepflichten.Bauen
 import AustrianLawLean.Meldepflichten.BgldHKG
 import AustrianLawLean.Meldepflichten.BgldJagdG
+import AustrianLawLean.Meldepflichten.DMG
 import AustrianLawLean.Meldepflichten.ForstG
 import AustrianLawLean.Meldepflichten.GewO
 import AustrianLawLean.Meldepflichten.HeizVSbg
@@ -5546,6 +5550,9 @@ import AustrianLawLean.RPG.Ausbildungsbeitrag
 import AustrianLawLean.RPG.Dauer
 import AustrianLawLean.RUG.Religionsunterricht
 import AustrianLawLean.Rundfunkabgabe
+import AustrianLawLean.SaatG.Inverkehrbringen
+import AustrianLawLean.SaatG.Sortenzulassung
+import AustrianLawLean.SaatG.Strafen
 import AustrianLawLean.SanG.Ausbildung
 import AustrianLawLean.SanG.Berufsberechtigung
 import AustrianLawLean.SanG.Kompetenzen

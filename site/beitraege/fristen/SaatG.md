@@ -1,0 +1,2 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Saatgut: als eingetragener Züchter die Verlängerung der Sortenzulassung beantragen (spätestens, vor dem Ablauf) | 2 Jahre | rückwärts vom Ablauf der Sortenzulassung | nicht sicher, früher handeln | Die Zulassung läuft am Ablauftag aus, wenn kein rechtzeitiger Antrag läuft | [§ 60 SaatG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40033481/NOR40033481.html) · [Modell](AustrianLawLean/SaatG/Sortenzulassung.lean) |
