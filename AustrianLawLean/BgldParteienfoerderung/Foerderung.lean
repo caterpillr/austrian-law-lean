@@ -4,8 +4,8 @@
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung am 30. Dezember 2026, Gesetzesnummer 20001470 (Burgenländisches Parteien-Förderungsgesetz 2024, Bgld. PaFöG 2024).
-Dokumentnummern: § 2 `LBG40026742`, § 3 `LBG40026743`, § 4 `LBG40026744`, § 5 `LBG40026745`, § 11 `LBG40028236` (Fassung LGBl. Nr. 53/2025,
-in Kraft mit 17. Juli 2025; die Vorfassung `LBG40026751` gilt bis 16. Juli 2025 und ist nicht gelesen). § 2 bis § 5 sind seit 4. Juli 2024
+Dokumentnummern: § 2 `LBG40026742`, § 4 `LBG40026744`, § 5 `LBG40026745`, § 11 `LBG40028236` (Fassung LGBl. Nr. 53/2025,
+in Kraft mit 17. Juli 2025; die Vorfassung gilt bis 16. Juli 2025 und ist nicht gelesen). § 2 bis § 5 sind seit 4. Juli 2024
 unverändert in derselben Dokumentnummer.
 
 ## Geltungsbeginn

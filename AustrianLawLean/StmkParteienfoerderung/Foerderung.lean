@@ -4,9 +4,9 @@
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung am 30. Dezember 2026, Gesetzesnummer 20000209 (Parteienförderungs-Verfassungsgesetz, PFöLVG).
-Dokumentnummern: § 3 `LST40035621` (Fassung LGBl. Nr. 3/2026, in Kraft mit 1. Jänner 2026; die Vorfassung `LST40003155` gilt bis 31. Dezember 2025),
+Dokumentnummern: § 3 `LST40035621` (Fassung LGBl. Nr. 3/2026, in Kraft mit 1. Jänner 2026; die Vorfassung gilt bis 31. Dezember 2025),
 § 12 `LST40015583` (seit 1. Jänner 2014), § 13 `LST40003165` (seit 1. Jänner 2013), § 15a `LST40035509` (Fassung LGBl. Nr. 117/2025; Abs 1 nach § 18a Abs 4 seit 1. Jänner 2026;
-die Vorfassung `LST40024760` gilt bis 31. Dezember 2025), § 17a `LST40035511` (Fassung LGBl. Nr. 117/2025, seit 23. Dezember 2025; Vorfassung `LST40024762`).
+die Vorfassung gilt bis 31. Dezember 2025), § 17a `LST40035511` (Fassung LGBl. Nr. 117/2025, seit 23. Dezember 2025; Vorfassung).
 
 ## Geltungsbeginn
 
