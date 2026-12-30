@@ -42,8 +42,9 @@ Verfahren nach diesen Fassungen.
 ## Lesarten
 
 * **Fristen (§ 6 Abs 1 und 2, § 7):** Wie in `Abstimmung`: Der Tag des Ereignisses zählt nicht mit; ob das Ende an einem Sonntag oder dienstfreien
-  Tag auf den nächsten Werktag rückt, sagt der Text für andere als Rechtsmittelfristen nicht, deshalb dazwischen `offen`. Wochenfristen, die mit
-  einem Beginntag laufen (zehn Wochen, acht Wochen), zählen diesen Tag mit: Das Ende ist der 69. beziehungsweise 55. Tag nach dem Beginn (Lesart).
+  Tag auf den nächsten Werktag rückt, sagt der Text für andere als Rechtsmittelfristen nicht, deshalb dazwischen `offen`. Bei Wochenfristen, die mit
+  einem Beginntag laufen (zehn Wochen, acht Wochen), ist bis zum 69. beziehungsweise 55. Tag nach dem Beginn `ja`; ob sie erst am gleichnamigen
+  Wochentag enden (§ 32 Abs 2 AVG, ein Tag später), ist offen.
   Maßgeblich ist der Tag des Einlangens (§ 6 Abs 1 Satz 2 rechnet den Postenlauf ein).
 * **Zwei Wochen nach der Entscheidung (§ 60 Abs 2):** „spätestens zwei Wochen nach der Entscheidung“ sind 14 Tage danach.
 * **§ 61 Abs 1:** Die Staffel ist als Grenzbetrag gelesen: Die 20 % gelten für die ersten 1 500, die 15 % für die nächsten 1 500, die 10 % für den
@@ -65,7 +66,7 @@ Verfahren nach diesen Fassungen.
 
 ## Befunde
 
-* **Unterstützer bei der Volksabstimmung (§ 61 Abs 1):** Die Zahl ist gestaffelt: je Gemeinde zwischen 10 % und 20 % der Stimmberechtigten, und sie
+* **Unterstützer bei der Volksabstimmung (§ 61 Abs 1):** Die Zahl ist gestaffelt: wenigstens 10 % und höchstens 20 %, aufgerundet auf ganze Personen, und sie
   sinkt nie, wenn die Zahl der Stimmberechtigten steigt (`vbgGem_unterstuetzer_grenzen`, `vbgGem_unterstuetzer_monoton`). Bei 1 500 Stimmberechtigten
   sind es 300, bei 3 000 sind es 525.
 * **Ablehnung durch die Gemeindevertretung (§ 62 Abs 5):** Lehnt sie die Volksabstimmung ab, so findet statt ihrer eine Volksbefragung statt
@@ -74,16 +75,18 @@ Verfahren nach diesen Fassungen.
 
 ## Nicht modelliert
 
-* § 24 (Inhalt und Form des Antrags), § 25 Abs 3 (Verfall), § 26 Abs 2 (Zusammenfassung mehrerer Anträge), § 27 (Eintragungsverfahren),
+* § 24 (Inhalt und Form des Antrags), § 25 Abs 3 (Verfall), § 26 Abs 2 (Zusammenfassung mehrerer Anträge) und Abs 3 (Eintragungsfrist nach § 11,
+  siehe `eintragungsfristZulaessig`), § 27 (Eintragungsverfahren),
   § 28 Abs 1 bis 5 und 7, § 29 Abs 1 Voraussetzung (Feststellung nach § 28 Abs 6) und Abs 3 (Anhörung).
-* § 58 (Inhalt, Form und Zulässigkeit der Frage), § 59 Abs 3, § 60 Abs 3 (Veröffentlichung), § 61 Abs 2, Abs 4 lit b und c, Abs 5, § 62 Abs 3 und 4.
-* § 69a Abs 1 Voraussetzung der wesentlich geänderten Lage und Entscheidungsfrist von drei Tagen, § 64 Abs 1 lit a (obligatorische Volksabstimmung nach dem Gemeindegesetz, nicht gelesen) nur als Eingabe, Abs 2 und 3, Abs 5 nur als Eingabe
+* § 58 (Inhalt, Form und Zulässigkeit der Frage), § 59 Abs 3, § 60 Abs 3 (Veröffentlichung), § 61 Abs 2, Abs 4 (Bestätigung binnen zwei Wochen, lit b und c), Abs 5, § 62 Abs 1 Satz 3 (Entscheidung binnen zwei Wochen), Abs 3, 4 und
+  Abs 5 Satz 1 und 2 (Tagesordnung, Anhörung).
+* § 69a Abs 1 Voraussetzung der wesentlich geänderten Lage und Entscheidungsfrist von drei Tagen, § 64 Abs 1 (Anordnung binnen einer Woche; lit a: obligatorische Volksabstimmung nach dem Gemeindegesetz, nicht gelesen), Abs 2 und 3, Abs 5 nur als Eingabe
   `ausserordentlich`; § 65 (nicht in Kraft), § 66 Abs 1 und 2, §§ 67 bis 69, § 69a Abs 2.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 25, 26, 28, 29, 59 bis 62, 64, 66, 69a Vbg LVolksabstG (Gemeindeebene), ein Rechtssatz des LVwG Vorarlberg | `vbgGem_unterstuetzer_monoton`, `vbgGem_vertagung`, `vbgGem_absage_grenze`
+-- Modultabelle: §§ 25, 26, 28, 29, 59 bis 62, 64, 66, 69a Vbg LVolksabstG (Gemeindeebene), ein Rechtssatz des LVwG Vorarlberg | `vbgGem_unterstuetzer_monoton`, `vbgGem_fristen_grenze`, `vbgGem_absage_grenze`
 
 namespace AustrianLawLean.VbgVolksabstG
 
@@ -180,50 +183,65 @@ theorem vbgGem_kaution_grenze :
 /-! ## Fristen der Unterstützungserklärungen -/
 
 /-- § 60 Abs 2 Satz 2: Die Zehn-Wochen-Frist beginnt spätestens zwei Wochen nach der Entscheidung und nicht vor ihr. -/
-def beginnUnterstuetzungZulaessig (entscheidung beginn : Datum) : Bool :=
-  Datum.le entscheidung beginn && Datum.le beginn (Datum.plusTage entscheidung 14)
+def beginnUnterstuetzungZulaessig (entscheidung beginn : Datum) : Wertung :=
+  if Datum.lt beginn entscheidung then .nein
+  else rechtzeitigMitOderOhneVerschiebung (Datum.plusTage entscheidung 14) beginn
 
-/-- § 60 Abs 2 und § 62 Abs 1: Die Vorlage der Erklärungen samt Bestätigung erfolgt innerhalb von zehn Wochen ab Fristbeginn (Ende: 69. Tag nach dem
-    Beginn). Vor dem Beginn ist nicht „innerhalb“ (`nein`). -/
-def vorlageRechtzeitig (beginn vorlage : Datum) : Wertung :=
-  if Datum.lt vorlage beginn then .nein
-  else rechtzeitigMitOderOhneVerschiebung (Datum.plusTage beginn 69) vorlage
+/-- Frist nach Wochen ab einem Beginntag: Bis `sicher` Tage nach dem Beginn ist es jedenfalls rechtzeitig. § 32 Abs 2 AVG ließe eine Wochenfrist
+    wörtlich am gleichnamigen Wochentag enden, also einen Tag später; von diesem Tag (samt Verschiebung) ist `offen`. Vor dem Beginn `nein`. -/
+def wochenfrist (beginn tag : Datum) (sicher : Nat) : Wertung :=
+  if Datum.lt tag beginn then .nein
+  else if Datum.le tag (Datum.plusTage beginn sicher) then .ja
+  else match rechtzeitigMitOderOhneVerschiebung (Datum.plusTage beginn (sicher + 1)) tag with
+    | .nein => .nein
+    | _ => .offen
 
-/-- § 61 Abs 3 und 4: Eine Erklärung zählt nur, wenn sie innerhalb der ersten acht Wochen der Frist (Ende: 55. Tag nach dem Beginn) unterschrieben
-    wurde. -/
-def unterschriftGueltig (beginn unterschrift : Datum) : Wertung :=
-  if Datum.lt unterschrift beginn then .nein
-  else rechtzeitigMitOderOhneVerschiebung (Datum.plusTage beginn 55) unterschrift
+/-- § 60 Abs 2 und § 62 Abs 1: Die Vorlage der Erklärungen samt Bestätigung erfolgt innerhalb von zehn Wochen ab Fristbeginn (sicher bis zum 69.,
+    `offen` am 70. Tag nach dem Beginn). -/
+def vorlageRechtzeitig (beginn vorlage : Datum) : Wertung := wochenfrist beginn vorlage 69
+
+/-- § 61 Abs 3: Eine Erklärung zählt nur, wenn sie innerhalb der ersten acht Wochen der Frist unterschrieben wurde (sicher bis zum 55., `offen` am
+    56. Tag nach dem Beginn). -/
+def unterschriftGueltig (beginn unterschrift : Datum) : Wertung := wochenfrist beginn unterschrift 55
+
+/-- § 61 Abs 4 lit a: Die Bestätigung setzt voraus, dass die Erklärung während der ersten acht Wochen eingelangt ist. -/
+def einlangenRechtzeitig (beginn einlangen : Datum) : Wertung := wochenfrist beginn einlangen 55
 
 /-- § 62 Abs 2 Satz 3: neue Erklärungen derselben Personen innerhalb eines Monats nach der Verständigung über die Ungültigkeit. -/
 def nachreichungRechtzeitig (verstaendigung vorlage : Datum) : Wertung :=
   if Datum.lt vorlage verstaendigung then .nein
   else rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate verstaendigung 1) vorlage
 
-/-- § 62 Abs 1 Satz 1: Feststellung, wenn die Zahl erreicht ist und rechtzeitig vorgelegt wurde; sonst Abweisung. -/
-def durchfuehrungFestzustellen (stimmberechtigte vorgelegt : Nat) (beginn vorlage : Datum) : Wertung :=
-  Wertung.und (Wertung.ofBool (unterstuetzungGenuegt stimmberechtigte vorgelegt)) (vorlageRechtzeitig beginn vorlage)
+/-- § 62 Abs 1 und 2: Feststellung, wenn die Zahl erreicht ist und rechtzeitig vorgelegt wurde. Fehlt die Zahl, weil Erklärungen ungültig sind, und
+    läuft die Nachreichung des Abs 2 noch (`nachreichungMoeglich`), ist `offen`; sonst ist der Antrag abzuweisen (`nein`). -/
+def durchfuehrungFestzustellen (stimmberechtigte vorgelegt : Nat) (beginn vorlage : Datum) (nachreichungMoeglich : Bool) : Wertung :=
+  Wertung.und (if unterstuetzungGenuegt stimmberechtigte vorgelegt then .ja else if nachreichungMoeglich then .offen else .nein)
+    (vorlageRechtzeitig beginn vorlage)
 
 /-- § 60 Abs 2 Satz 2: Entscheidung am 1. März 2027; die Frist beginnt spätestens am 15. März 2027. -/
 theorem vbgGem_beginn_grenze :
-    beginnUnterstuetzungZulaessig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = true ∧ beginnUnterstuetzungZulaessig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = false ∧
-      beginnUnterstuetzungZulaessig ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = false := by decide +kernel
+    beginnUnterstuetzungZulaessig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = .ja ∧ beginnUnterstuetzungZulaessig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = .nein ∧
+      beginnUnterstuetzungZulaessig ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = .nein := by decide +kernel
 
-/-- § 60 Abs 2, § 61 Abs 3: Beginn Montag 8. März 2027. Unterschrift bis Sonntag 2. Mai (55. Tag) `ja`; Montag 3. Mai, weil das Ende ein Sonntag ist,
-    `offen`; ab Dienstag `nein`. Vorlage bis Sonntag 16. Mai (69. Tag) `ja`. -/
+/-- § 60 Abs 2, § 61 Abs 3: Beginn Montag 8. März 2027. Unterschrift bis Sonntag 2. Mai (55. Tag) `ja`, Montag 3. Mai `offen`, ab Dienstag `nein`.
+    Vorlage bis Sonntag 16. Mai (69. Tag) `ja`; der 17. Mai ist Pfingstmontag, deshalb bis 18. Mai `offen`. -/
 theorem vbgGem_fristen_grenze :
     unterschriftGueltig ⟨2027, 3, 8⟩ ⟨2027, 5, 2⟩ = .ja ∧ unterschriftGueltig ⟨2027, 3, 8⟩ ⟨2027, 5, 3⟩ = .offen ∧
       unterschriftGueltig ⟨2027, 3, 8⟩ ⟨2027, 5, 4⟩ = .nein ∧ unterschriftGueltig ⟨2027, 3, 8⟩ ⟨2027, 3, 7⟩ = .nein ∧
-      vorlageRechtzeitig ⟨2027, 3, 8⟩ ⟨2027, 5, 16⟩ = .ja ∧ vorlageRechtzeitig ⟨2027, 3, 8⟩ ⟨2027, 5, 19⟩ = .nein := by decide +kernel
+      einlangenRechtzeitig ⟨2027, 3, 8⟩ ⟨2027, 5, 4⟩ = .nein ∧ vorlageRechtzeitig ⟨2027, 3, 8⟩ ⟨2027, 5, 16⟩ = .ja ∧
+      vorlageRechtzeitig ⟨2027, 3, 8⟩ ⟨2027, 5, 18⟩ = .offen ∧ vorlageRechtzeitig ⟨2027, 3, 8⟩ ⟨2027, 5, 19⟩ = .nein := by decide +kernel
 
 /-- § 62 Abs 2: Verständigung am 1. März 2027: neue Erklärungen bis 1. April, am 2. April nicht mehr. -/
 theorem vbgGem_nachreichung_grenze :
     nachreichungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .ja ∧ nachreichungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = .nein := by decide +kernel
 
-/-- § 62 Abs 1: Zu wenige Erklärungen oder zu späte Vorlage führen zur Abweisung (`nein`). -/
+/-- § 62 Abs 1 und 2: Zu wenige Erklärungen ohne Nachreichung oder zu späte Vorlage führen zur Abweisung (`nein`); läuft die Nachreichung, ist
+    `offen`. -/
 theorem vbgGem_durchfuehrung :
-    durchfuehrungFestzustellen 2000 375 ⟨2027, 3, 8⟩ ⟨2027, 5, 10⟩ = .ja ∧ durchfuehrungFestzustellen 2000 374 ⟨2027, 3, 8⟩ ⟨2027, 5, 10⟩ = .nein ∧
-      durchfuehrungFestzustellen 2000 375 ⟨2027, 3, 8⟩ ⟨2027, 6, 1⟩ = .nein := by decide +kernel
+    durchfuehrungFestzustellen 2000 375 ⟨2027, 3, 8⟩ ⟨2027, 5, 10⟩ false = .ja ∧
+      durchfuehrungFestzustellen 2000 374 ⟨2027, 3, 8⟩ ⟨2027, 5, 10⟩ false = .nein ∧
+      durchfuehrungFestzustellen 2000 374 ⟨2027, 3, 8⟩ ⟨2027, 5, 10⟩ true = .offen ∧
+      durchfuehrungFestzustellen 2000 375 ⟨2027, 3, 8⟩ ⟨2027, 6, 1⟩ false = .nein := by decide +kernel
 
 /-! ## Gemeindevertretung und Abstimmung -/
 
@@ -252,7 +270,7 @@ def gvFolge (schonVertagt : Bool) : GvBeschluss → GvFolge
   | .ablehnen => .volksbefragungStattdessen
   | .vertagen => if schonVertagt then .vertagungUnzulaessig else .naechsteSitzung
 
-/-- § 62 Abs 5: Vertagt wird höchstens einmal; bei Ablehnung tritt immer die Volksbefragung an die Stelle, auch nach Vertagung. -/
+/-- Ausgewiesene Entfaltung von `gvFolge`. § 62 Abs 5: Vertagt wird höchstens einmal; bei Ablehnung tritt immer die Volksbefragung an die Stelle, auch nach Vertagung. -/
 theorem vbgGem_vertagung :
     gvFolge false .vertagen = .naechsteSitzung ∧ gvFolge true .vertagen = .vertagungUnzulaessig ∧
       (∀ v, gvFolge v .ablehnen = .volksbefragungStattdessen) ∧ (∀ v, gvFolge v .durchfuehren = .volksabstimmungAnzuordnen) :=
@@ -280,7 +298,7 @@ theorem vbgGem_abstimmungstag_grenze :
   decide +kernel
 
 /-- § 66 Abs 3 (auch § 87 Abs 3, Volksbefragung): Die Abstimmungsbroschüre ist mindestens zwei Wochen vor dem Abstimmungstag zuzustellen. Die
-    Frist ist zurückberechnet (`Fristfunktion.rueckwaerts`): Weil der 14. Tag davor ein Sonntag ist, ist zwischen dem Freitag davor und ihm `offen`. -/
+    Frist ist zurückberechnet (`Fristfunktion.rueckwaerts`; vor 2000 `offen`, weil die Tageszählung dort nicht gilt): Weil der 14. Tag davor ein Sonntag ist, ist zwischen dem Freitag davor und ihm `offen`. -/
 def broschuereRechtzeitig (abstimmung zustellung : Datum) : Wertung :=
   if Datum.lt abstimmung ⟨2000, 1, 1⟩ then .offen
   else (Fristfunktion.rueckwaerts.ende argKalender (abstimmung.toTag - 14)).rechtzeitig zustellung.toTag
@@ -314,15 +332,16 @@ inductive Beteiligter where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 60 Abs 1: Der Bescheid ist dem Bevollmächtigten zuzustellen; Grundstückseigentümer bei einer Widmungsfrage haben nach LVwG-375-1/2020-R11
-    keine Parteistellung; für andere ist es offen. -/
+/-- § 60 Abs 1: Grundstückseigentümer bei einer Widmungsfrage haben nach dem Rechtssatz zu LVwG-375-1/2020-R11 keine Parteistellung. Für den
+    Bevollmächtigten stützt sich `ja` auf § 60 Abs 1 (Zustellung des Bescheids an ihn) und die Begründung der Entscheidung, nicht auf den
+    Rechtssatz; für andere ist es offen. -/
 def parteistellungZulaessigkeit : Beteiligter → Wertung
   | .bevollmaechtigter => .ja
   | .eigentuemerBeiWidmungsfrage => .nein
   | .sonstige => .offen
 
 /-- **Rechtsprechungssatz** (LVwG-375-1/2020-R11, ECLI:AT:LVWGVO:2020:LVwG.375.1.2020.R11): Betroffene Grundeigentümer sind trotz der Wirkung auf
-    ihr Grundstück keine Parteien; der Bevollmächtigte ist es. Der Wortlaut des § 60 sagt über Eigentümer nichts. -/
+    ihr Grundstück keine Parteien. Der Wortlaut des § 60 sagt über Eigentümer nichts. -/
 theorem vbgGem_eigentuemer_keine_partei :
     parteistellungZulaessigkeit .eigentuemerBeiWidmungsfrage = .nein ∧ parteistellungZulaessigkeit .bevollmaechtigter = .ja ∧
       parteistellungZulaessigkeit .sonstige = .offen := by decide

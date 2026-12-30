@@ -72,7 +72,7 @@ festgesetzten Frist vorlegen?
 **Antwort:** Ja, mit 5 000 Erklärungen samt der Bestätigung des Bürgermeisters ist die Befragung durchzuführen (§ 74 Abs 1 und § 75 Abs 1 des
 Landes-Volksabstimmungsgesetzes). Voraussetzung ist, dass der Antrag zuvor für zulässig erklärt wurde. -/
 theorem frage_vbg_befragung_5000 :
-    AustrianLawLean.VbgVolksabstG.befragungDurchzufuehren 5000 ⟨2027, 3, 1⟩ ⟨2027, 5, 9⟩ = .ja := by
+    AustrianLawLean.VbgVolksabstG.befragungDurchzufuehren 5000 ⟨2027, 3, 1⟩ ⟨2027, 5, 9⟩ false = .ja := by
   decide +kernel
 
 end AustrianLawLean.Fragen.VolksrechteVbg
