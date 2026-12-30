@@ -9,6 +9,9 @@
       "art": "§",
       "nummer": "5",
       "dokumentnummer": "LST40035735",
+      "historisch": [
+        "LST40020678"
+      ],
       "hash": "sha256:a0905296d9b0cd7393ad8ccc8b22e8285d831e438f849de2665d3b46ec6621ac",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-30",
