@@ -247,9 +247,10 @@ Beträge, nichts zum Mitverschulden), Materialien 1959 nicht gefunden. (4) Die V
   (Ausgleich unter mehreren Beteiligten), § 6 (Schwarzfahrt), § 5 Abs 2 (mehrere Halter zur
   ungeteilten Hand), § 8 (mehrere Beteiligte: der Geschädigte kann sich an jeden halten, Haftung zur
   ungeteilten Hand bis zu den Höchstbeträgen; der Regress unter ihnen steht in § 11).
-* § 3 (beförderte Personen): Das Gesetz gilt nicht für Personen, die ohne den Willen des Halters befördert
-  wurden oder beim Betrieb tätig waren (`NOR40055771`). Das Modell nimmt an, dass Insassen mit Willen des
-  Halters mitfahren und nicht beim Betrieb tätig sind (so in `Faelle/HundUndFahrrad.lean`, Mia).
+* § 3 (beförderte Personen): `insasseAusgenommen` bildet den Ausschluss für das Kraftfahrzeug ab (Z 2 und 3, nur
+  Tötung oder Verletzung Beförderter gegenüber dem befördernden Fahrzeug); § 3 Z 1 (Eisenbahn, ohne Entgelt) nicht.
+  `pruefe` selbst fragt nicht danach; es nimmt an, dass Insassen mit Willen des Halters mitfahren und nicht beim
+  Betrieb tätig sind (so in `Faelle/HundUndFahrrad.lean`, Mia).
 * Beim Ausweichen vor einem Tier: andere Ansprüche des Eigentümers des Tieres (etwa für die eigene
   Verletzung) und Ansprüche eines Tierhalters, der nicht Eigentümer ist. 2 Ob 252/03b nennt nur den
   „Eigentümer des verletzten oder getöteten Tieres“; `Geschaedigter` hat dafür keinen Konstruktor.
@@ -671,11 +672,18 @@ example :
 
 /-! ## Beförderte, Benützer ohne Willen des Halters, Unfallanzeige (§§ 3, 6, 18) -/
 
-/-- § 3 Z 2 und 3 (Kraftfahrzeug): Für einen getöteten oder verletzten Insassen gilt das EKHG
-    gegenüber dem befördernden Fahrzeug nicht, soweit er ohne den Willen des Halters befördert wurde
-    oder beim Betrieb tätig war. -/
-def insasseAusgenommen (ohneWillenDesHalters taetigBeimBetrieb : Bool) : Bool :=
-  ohneWillenDesHalters || taetigBeimBetrieb
+/-- § 3 Eingangssatz mit Z 2 und 3 (Kraftfahrzeug): Der Ausschluss gilt nur für Tötung oder Verletzung eines
+    **beförderten** Menschen und nur gegenüber dem befördernden Fahrzeug, wenn er ohne den Willen des Halters
+    befördert wurde oder beim Betrieb tätig war. Für Sachschäden, für nicht Beförderte (auch wer beim Betrieb
+    außen hilft) und gegenüber anderen Fahrzeugen gilt er nicht. § 3 Z 1 (Eisenbahn) ist nicht abgebildet. -/
+def insasseAusgenommen (schaden : Schadensart) (befoerdert ohneWillenDesHalters taetigBeimBetrieb : Bool) : Bool :=
+  schaden != .sache && befoerdert && (ohneWillenDesHalters || taetigBeimBetrieb)
+
+/-- Befund (§ 3): Wer nicht befördert wurde (etwa eine Motorradfahrerin gegenüber dem anderen Auto), ist nie ausgenommen,
+    und ein Sachschaden ist nie ausgenommen. -/
+theorem ohne_befoerderung_oder_sache_nie_ausgenommen (s : Schadensart) (w t b : Bool) :
+    insasseAusgenommen s false w t = false ∧ insasseAusgenommen .sache b w t = false := by
+  cases s <;> cases w <;> cases t <;> cases b <;> decide
 
 /-- Wer nach § 6 haftet, wenn ein Kraftfahrzeug benützt wurde. -/
 structure Benuetzerhaftung where
@@ -710,7 +718,8 @@ theorem ueberlassen_halter_bleibt (w v : Bool) : benuetzer w true v = ⟨false, 
     Fahrzeug haftet der Dieb, der Halter nur bei ermöglichendem Verschulden; ohne Anzeige und ohne
     Ausnahme sind die Ansprüche verloren. -/
 example :
-    insasseAusgenommen false false = false ∧ insasseAusgenommen true false = true ∧
+    insasseAusgenommen .verletzung true false false = false ∧ insasseAusgenommen .verletzung true true false = true ∧
+    insasseAusgenommen .verletzung false false true = false ∧
     benuetzer true false false = ⟨true, false⟩ ∧ benuetzer true false true = ⟨true, true⟩ ∧
     anzeigeVerlust false .nein .nein = .ja ∧ anzeigeVerlust false .ja .nein = .nein ∧
     anzeigeVerlust false .nein .offen = .offen := by

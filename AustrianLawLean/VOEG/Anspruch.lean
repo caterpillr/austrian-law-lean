@@ -90,8 +90,8 @@ der geltenden Fassung des § 4 (seit 23. 12. 2023) ergangen, teils zum VerkOG.
   wirkt auf die Fallauswahl und ist nur für die bestrittene und die strittige Deckung gerechnet, nicht für den Einwand, ein
   Haftpflichtiger habe zu leisten. Dass der Schadenersatzanspruch des Verkehrsopfers berechtigt ist, ist vorausgesetzt.
 * § 5 und § 8a (Insolvenz des Versicherers, Entschädigungsstellen anderer EWR-Staaten), § 6 (nicht versicherungspflichtige Fahrzeuge),
-  § 8 (Auslandsunfälle), § 9: eigene Fallgruppen, hier nicht.
-* Die Fristen (drei Monate nach § 5 Abs 6, vier Wochen nach § 8 Abs 3) und das Verfahren nach § 5 Abs 6 bis 9.
+  § 8 Abs 1 (Umfang der Entschädigungsstelle), Abs 2 im Einzelnen und Abs 5 (gerichtliche Geltendmachung), § 8a: hier nicht.
+* Die Frist von drei Monaten nach § 5 Abs 6 und das Verfahren nach § 5 Abs 6 bis 9.
 * § 4 Abs 6 (Sachschäden) und § 7 (Gurten- und Helmpflicht): siehe `Sachschaden`.
 * Welche Handlung eine Pflicht nach § 10 Abs 1 verletzt (nur die Folge nach Abs 2 ist abgebildet).
 * § 19 Abs 1 und 2: Das Gesetz gilt für Schadensfälle nach dem 30. 6. 2007; für ältere gilt das Bundesgesetz über den erweiterten
@@ -101,7 +101,7 @@ der geltenden Fassung des § 4 (seit 23. 12. 2023) ergangen, teils zum VerkOG.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4 Abs 1 bis 5, 10 VOEG | `bestritten_genuegt`, `abs3_risiko_inland`, `abs4_unbekannt`, `kein_fall_nach_abs1_ohne_ziffer`, `vorsatz_verliert`
+-- Modultabelle: §§ 4 Abs 1 bis 5, 6 Abs 2, 8 Abs 3 und 4, 9, 10 VOEG | `bestritten_genuegt`, `abs3_risiko_inland`, `abs4_unbekannt`, `kein_fall_nach_abs1_ohne_ziffer`, `vorsatz_verliert`
 
 namespace AustrianLawLean.VOEG.Anspruch
 
@@ -335,5 +335,44 @@ theorem vorsatz_verliert (g : Bool) (w : Wertung) : anspruchNachVerletzung true 
 /-- Beispiel zu § 10 Abs 2. -/
 example : anspruchNachVerletzung false false offen = ja ∧ anspruchNachVerletzung false true offen = offen ∧
     anspruchNachVerletzung true false ja = nein := by decide
+
+/-! ## Andere Fahrzeuge, Auslandsunfälle (§§ 6, 8, 9) -/
+
+/-- § 6 Abs 2 VOEG: Fahrzeug im Sinn des § 6 (für Fahrzeuge, die nicht versicherungspflichtig sind). Ausschließlich
+    maschinell an Land angetrieben, nicht auf Schienen, mehr als 25 km/h oder mehr als 25 kg und mehr als 14 km/h.
+    Rollstühle für Menschen mit Behinderung zählen nicht; Fahrzeuge nach § 1 Abs 2a KFG (leichte E-Fahrräder) zählen.
+    Anhänger sind nicht abgebildet.
+    * @key p6/abs2/z1/satz1 -/
+def fahrzeugNachParagraph6 (maschinellAnLand aufSchienen rollstuhl ebikeNachKfg : Bool) (hoechstKmh nettoKg : Nat) : Bool :=
+  !rollstuhl && (ebikeNachKfg || (maschinellAnLand && !aufSchienen && (decide (25 < hoechstKmh) || (decide (25 < nettoKg) && decide (14 < hoechstKmh)))))
+
+/-- § 8 Abs 2 Z 1 VOEG: Antwortfrist des Versicherers in Monaten; § 8 Abs 3: Wochen zur Geltendmachung beim Fachverband,
+    beginnend mit dem Ablauf der Antwortfrist oder ab Kenntnis, dass kein Beauftragter bestellt ist.
+    * @key p8/abs3 -/
+def paragraph8AntwortMonate : Nat := 3
+
+/-- § 8 Abs 3 VOEG: vier Wochen. -/
+def paragraph8FristWochen : Nat := 4
+
+/-- § 8 Abs 4 VOEG: Keine Entschädigung, wenn gerichtlich gegen Schädiger oder Versicherer vorgegangen wurde oder der
+    Versicherer rechtzeitig antwortet.
+    * @key p8/abs4/satz1
+    * @key p8/abs4/satz2 -/
+def paragraph8Ausgeschlossen (gerichtlicheSchritte versichererAntwortet : Bool) : Bool :=
+  gerichtlicheSchritte || versichererAntwortet
+
+/-- § 9 VOEG: Unfall in einem anderen EWR-Staat, Wohnsitz im Inland, Fall des § 4 Abs 1 Z 1 oder 2.
+    * @key p9/t1 -/
+def paragraph9 (wohnsitzInland unfallImEwrAusland : Bool) (keinVertrag nichtErmittelt : Wertung) : Wertung :=
+  und (ofBool (wohnsitzInland && unfallImEwrAusland)) (oder keinVertrag nichtErmittelt)
+
+/-- Beispiele zu §§ 6, 8 und 9: ein E-Scooter mit 25 km/h und 14 kg fällt nicht darunter, ein schwerer mit 26 kg und 25 km/h schon;
+    ein Rollstuhl nie; ein leichtes E-Fahrrad immer; wer geklagt hat, bekommt nach § 8 nichts; § 9 nur mit Wohnsitz im Inland. -/
+example :
+    fahrzeugNachParagraph6 true false false false 25 14 = false ∧ fahrzeugNachParagraph6 true false false false 25 26 = true ∧
+    fahrzeugNachParagraph6 true false false false 26 1 = true ∧ fahrzeugNachParagraph6 true false true false 30 40 = false ∧
+    fahrzeugNachParagraph6 false false false true 25 20 = true ∧ paragraph8Ausgeschlossen true false = true ∧
+    paragraph9 true true .ja .nein = .ja ∧ paragraph9 false true .ja .ja = .nein := by
+  decide
 
 end AustrianLawLean.VOEG.Anspruch
