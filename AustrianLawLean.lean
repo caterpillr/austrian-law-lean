@@ -2887,6 +2887,7 @@ import AustrianLawLean.Fragen.SammlungenPflichten
 import AustrianLawLean.Fragen.Sanitaetsberufe
 import AustrianLawLean.Fragen.SbgLandesbedienstete
 import AustrianLawLean.Fragen.SbgLandesdienstAuszeiten
+import AustrianLawLean.Fragen.SbgLehrerPVWO
 import AustrianLawLean.Fragen.SbgVeranstaltungsrecht
 import AustrianLawLean.Fragen.Schadenersatz
 import AustrianLawLean.Fragen.SchaetzungUndZeugenImSteuerverfahren
@@ -5308,6 +5309,7 @@ import AustrianLawLean.SbgLBG.Grab
 import AustrianLawLean.SbgLBG.Strafen
 import AustrianLawLean.SbgLBG.Totenbeschau
 import AustrianLawLean.SbgLBG.Ueberfuehrung
+import AustrianLawLean.SbgLehrerPVWO.Wahl
 import AustrianLawLean.SbgLSG.Draussen
 import AustrianLawLean.SbgLSG.Hundehaltung
 import AustrianLawLean.SbgLTWO.Wahlrecht

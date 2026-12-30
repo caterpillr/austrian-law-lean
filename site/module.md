@@ -4345,6 +4345,7 @@
 | [`SbgLBG/Strafen.lean`](AustrianLawLean/SbgLBG/Strafen.lean) | § 46 Salzburger Leichen- und Bestattungsgesetz 1986, Verwaltungsstrafen | `versuch_nicht_strafbar_sbg` |
 | [`SbgLBG/Totenbeschau.lean`](AustrianLawLean/SbgLBG/Totenbeschau.lean) | §§ 1 bis 13 Salzburger Leichen- und Bestattungsgesetz 1986, Totenbeschau und Obduktion | `anzeige_reihenfolge`, `verguetung_bestellter_arzt` |
 | [`SbgLBG/Ueberfuehrung.lean`](AustrianLawLean/SbgLBG/Ueberfuehrung.lean) | §§ 17, 18, 22, 23 Abs 3 Salzburger Leichen- und Bestattungsgesetz 1986, Leichenhalle und Überführung | `zustimmung_nur_bei_bedenken` |
+| [`SbgLehrerPVWO/Wahl.lean`](AustrianLawLean/SbgLehrerPVWO/Wahl.lean) | §§ 2, 8 Abs 1, 11 Abs 3, 25, 45 Abs 4 Salzburger Landeslehrer-Personalvertretungs-Wahlordnung (Wahlausschuss, Monatsfrist, Zulassung, Wahlzahl, Fristende) | `wahlausschuss_grenzen`, `sbg_monatsfrist_grenze`, `verweigerung_ein_grund`, `wahlzahl_beispiel`, `sbg_fristende_beispiele` |
 | [`SbgLSG/Draussen.lean`](AustrianLawLean/SbgLSG/Draussen.lean) | Lärm (§ 28) und Betteln (§ 29) im S.LSG | `sbg_stilles_betteln`, `sbg_gewerbsmaessig_nicht_genannt` |
 | [`SbgLSG/Hundehaltung.lean`](AustrianLawLean/SbgLSG/Hundehaltung.lean) | §§ 16a, 19, 23 Salzburger Landessicherheitsgesetz | `sbg_keine_allgemeine_leinenpflicht` |
 | [`SbgLTWO/Wahlrecht.lean`](AustrianLawLean/SbgLTWO/Wahlrecht.lean) | §§ 20, 37 Salzburger Landtagswahlordnung 1998, Art 6 L-VG: Wahlrecht und Wählbarkeit | `sbg_ohne_wohnsitz_nicht_waehlbar`, `sbg_zuzug_nach_stichtag`, `sbg_waehlbar_ja_wahlberechtigt` |
