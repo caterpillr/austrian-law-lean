@@ -56,28 +56,28 @@ def la (n : Lean.Name) : String := docs `AustrianLawLean.OoeGVG.Auslaender (`Aus
 def lv (n : Lean.Name) : String := docs `AustrianLawLean.OoeGVG.Verfahren (`AustrianLawLean.OoeGVG.Verfahren ++ n)
 
 def auslFrage : Baum Lage Blatt :=
-  .fragen2 "ausl" "Sind Sie ausländisch und nicht befreit?\n(Befreit: EU-Bürger, EWR-Freiheit,\nStaatsvertrag. EWR und Freizeit-\nwohnsitz: nur mit Wohnsitz hier als\nArbeitnehmer oder Selbständiger)" Lage.ausl "LOO40006995" (la `ausgenommen) .offen
+  .fragen2 "ausl" "Sind Sie ausländisch und nicht befreit?\n(Befreit: EU-Bürger, EWR-Freiheit,\nStaatsvertrag. EWR und Freizeit-\nwohnsitz: nur mit Wohnsitz hier als\nArbeitnehmer oder Selbständiger)" Lage.ausl "LOO40014437" (la `ausgenommen) .offen
     (.blatt .auslGenehmigung) (.blatt .weiter)
 
 def erstBaum : Baum Lage Blatt :=
-  wasFrage "LOO40006995" (lg `Art) auslFrage auslFrage
-    (.fragen2 "mietausl" "Sind Sie ausländisch und nicht befreit?\n(Befreit: EU-Bürger, EWR-Freiheit,\nStaatsvertrag)" Lage.ausl "LOO40006995" (la `ausgenommen) .offen
-      (.fragen2 "mietpflicht" "Wohnmiete mit Eintragung ins Grundbuch,\nFreizeitwohnsitz im Vorbehaltsgebiet,\nPacht über 1 ha, oder andere Nutzung\nvon Land- oder Forstgrund?" Lage.miete "LOO40006995" (la `artGenehmigungspflichtig) .offen
+  wasFrage "LOO40018975" (lg `Art) auslFrage auslFrage
+    (.fragen2 "mietausl" "Sind Sie ausländisch und nicht befreit?\n(Befreit: EU-Bürger, EWR-Freiheit,\nStaatsvertrag)" Lage.ausl "LOO40014437" (la `ausgenommen) .offen
+      (.fragen2 "mietpflicht" "Wohnmiete mit Eintragung ins Grundbuch,\nFreizeitwohnsitz im Vorbehaltsgebiet,\nPacht über 1 ha, oder andere Nutzung\nvon Land- oder Forstgrund?" Lage.miete "LOO40018980" (la `artGenehmigungspflichtig) .offen
         (.blatt .auslGenehmigung) (.blatt .mieteFrei))
-      (.fragen2 "freizeitm" "Mieten Sie ein Baugrundstück als\nFreizeitwohnsitz?" Lage.freizeit "LOO40006995" (lg `betroffenFestgestellt) .offen
+      (.fragen2 "freizeitm" "Mieten Sie ein Baugrundstück als\nFreizeitwohnsitz?" Lage.freizeit "LOO40003919" (lg `betroffenFestgestellt) .offen
         (.blatt .weiter) (.blatt .mieteFrei)))
     (.blatt .erben) (.blatt .offen)
 
 def zweitBaum : Baum Lage Blatt :=
-  .fragen2 "lf" "Ist es land- oder forstwirtschaftlicher\nGrund?" Lage.lf "LOO40006995" (lg `genehmigungspflichtFestgestellt) .offen
-    (.fragen2 "eigentum" "Bekommen Sie das Eigentum (Kauf,\nSchenkung, Tausch)?" (fun l => Wertung.ofBool (l.was == .eigentum)) "LOO40006995" (lg `genehmigungspflichtFestgestellt) .offen
-      (.fragen2 "lfausn" "Ausnahme? Freigebiet, an Miteigentümer\nohne Teilung, an Ehegatten oder Partner\n(Gemeinschaft), ganzer Hof an nahe\nAngehörige, oder bis 1000 m² in zehn\nJahren neben eigenem Grund" Lage.sonst "LOO40006995" (lg `ausnahmeFestgestellt) .offen
+  .fragen2 "lf" "Ist es land- oder forstwirtschaftlicher\nGrund?" Lage.lf "LOO40018977" (lg `genehmigungspflichtFestgestellt) .offen
+    (.fragen2 "eigentum" "Bekommen Sie das Eigentum (Kauf,\nSchenkung, Tausch)?" (fun l => Wertung.ofBool (l.was == .eigentum)) "LOO40018977" (lg `genehmigungspflichtFestgestellt) .offen
+      (.fragen2 "lfausn" "Ausnahme? Freigebiet, an Miteigentümer\nohne Teilung, an Ehegatten oder Partner\n(Gemeinschaft), ganzer Hof an nahe\nAngehörige, oder bis 1000 m² in zehn\nJahren neben eigenem Grund" Lage.sonst "LOO40018977" (lg `ausnahmeFestgestellt) .offen
         (.blatt .lfFrei) (.blatt .lfGenehmigung))
       (.blatt .lfRecht))
-    (.fragen2 "bau" "Ist es ein Baugrundstück?" Lage.bau "LOO40006995" (lg `betroffenFestgestellt) .offen
-      (.fragen2 "vorbehalt" "Liegt es in einem Vorbehaltsgebiet\n(Verordnung, Gemeinde fragen)?" Lage.ort "LOO40006995" (lg `betroffenFestgestellt) .offen
-        (.fragen2 "freizeit" "Wollen Sie es als Freizeitwohnsitz\nnutzen?" Lage.freizeit "LOO40006995" (lg `betroffenFestgestellt) .offen
-          (.fragen2 "fzausn" "Ausnahme? Widmung Zweitwohnungsgebiet,\nnahe Angehörige (beim Eigentum: Vor-\ngänger seit 10 Jahren Eigentümer), oder\nletzte 5 Jahre nur Freizeitwohnsitz" Lage.erkl "LOO40006995" (lg `ausnahmeFreizeitFestgestellt) .offen
+    (.fragen2 "bau" "Ist es ein Baugrundstück?" Lage.bau "LOO40003919" (lg `betroffenFestgestellt) .offen
+      (.fragen2 "vorbehalt" "Liegt es in einem Vorbehaltsgebiet\n(Verordnung, Gemeinde fragen)?" Lage.ort "LOO40003919" (lg `betroffenFestgestellt) .offen
+        (.fragen2 "freizeit" "Wollen Sie es als Freizeitwohnsitz\nnutzen?" Lage.freizeit "LOO40003919" (lg `betroffenFestgestellt) .offen
+          (.fragen2 "fzausn" "Ausnahme? Widmung Zweitwohnungsgebiet,\nnahe Angehörige (beim Eigentum: Vor-\ngänger seit 10 Jahren Eigentümer), oder\nletzte 5 Jahre nur Freizeitwohnsitz" Lage.erkl "LOO40003919" (lg `ausnahmeFreizeitFestgestellt) .offen
             (.blatt .fzFrei) (.blatt .fzVerbot))
           (.blatt .ohne))
         (.blatt .ohne))
@@ -95,17 +95,17 @@ def Blatt.folge : Blatt → Folge
   | .offen => .offen
 
 def Blatt.kasten : Blatt → Kasten
-  | .weiter => ⟨"weiter", "Weiter im zweiten Bild:\nWelcher Grund ist es?", .ende, "LOO40006995", lg `genehmigungspflichtFestgestellt⟩
-  | .erben => ⟨"erben", "Keine Genehmigung nach diesem\nGesetz: Es regelt Erwerbe unter\nLebenden.", .ende, "LOO40006995", lg `genehmigungspflichtFestgestellt⟩
-  | .mieteFrei => ⟨"miete-frei", "Keine Genehmigung nach diesem\nGesetz für diese Miete oder Pacht.", .ende, "LOO40006995", la `artGenehmigungspflichtig⟩
-  | .auslGenehmigung => ⟨"ausl-gen", "Genehmigung nötig. Antrag binnen\n4 Wochen ab dem Rechtstitel (etwa\nVertrag) bei der Behörde. Vorher\ndarf er nicht ausgeübt werden.", .ende, "LOO40006995", la `genehmigungNoetig⟩
-  | .lfFrei => ⟨"lf-frei", "Keine Genehmigung. Fürs Grundbuch\nbraucht es eine Erklärung oder\nBestätigung, dass der Erwerb frei ist.", .ende, "LOO40006995", lg `ausnahmeFestgestellt⟩
-  | .lfRecht => ⟨"lf-recht", "Ein Recht am Land- oder Forstgrund\n(nicht Eigentum) braucht keine\nGenehmigung. Fürs Grundbuch eine\nErklärung oder Bestätigung.", .ende, "LOO40006995", lg `genehmigungspflichtFestgestellt⟩
-  | .lfGenehmigung => ⟨"lf-gen", "Genehmigung nötig. Antrag binnen\n4 Wochen ab dem Rechtstitel bei der\nBehörde. Vorher kein Grundbuch.", .ende, "LOO40006995", lg `genehmigungspflichtFestgestellt⟩
-  | .ohne => ⟨"ohne", "Keine Genehmigung. Fürs Grundbuch\nbraucht es eine Erklärung oder\nBestätigung, dass der Erwerb frei ist.", .ende, "LOO40006995", lg `betroffenFestgestellt⟩
-  | .fzFrei => ⟨"fz-frei", "Ausnahme vom Verbot. Fürs Grundbuch\neine Erklärung oder Bestätigung, dass\nder Erwerb frei ist.", .ende, "LOO40006995", lg `ausnahmeFreizeitFestgestellt⟩
-  | .fzVerbot => ⟨"fz-verbot", "Freizeitwohnsitz dort grundsätzlich\nunzulässig. Genehmigung nur, wenn die\nGründe des Verbots dort fehlen.\nAntrag binnen 4 Wochen.", .ende, "LOO40006995", lg `freizeitErgebnis⟩
-  | .offen => ⟨"offen", "Offen: Stellen Sie den Antrag binnen\n4 Wochen ab dem Vertrag bei der\nBehörde und lassen Sie feststellen,\nwas gilt.", .ende, "LOO40006995", lv `antragRechtzeitig⟩
+  | .weiter => ⟨"weiter", "Weiter im zweiten Bild:\nWelcher Grund ist es?", .ende, "LOO40018977", lg `genehmigungspflichtFestgestellt⟩
+  | .erben => ⟨"erben", "Keine Genehmigung nach diesem\nGesetz: Es regelt Erwerbe unter\nLebenden.", .ende, "LOO40018977", lg `genehmigungspflichtFestgestellt⟩
+  | .mieteFrei => ⟨"miete-frei", "Keine Genehmigung nach diesem\nGesetz für diese Miete oder Pacht.", .ende, "LOO40018980", la `artGenehmigungspflichtig⟩
+  | .auslGenehmigung => ⟨"ausl-gen", "Genehmigung nötig. Antrag binnen\n4 Wochen ab dem Rechtstitel (etwa\nVertrag) bei der Behörde. Vorher\ndarf er nicht ausgeübt werden.", .ende, "LOO40018980", la `genehmigungNoetig⟩
+  | .lfFrei => ⟨"lf-frei", "Keine Genehmigung. Fürs Grundbuch\nbraucht es eine Erklärung oder\nBestätigung, dass der Erwerb frei ist.", .ende, "LOO40018977", lg `ausnahmeFestgestellt⟩
+  | .lfRecht => ⟨"lf-recht", "Ein Recht am Land- oder Forstgrund\n(nicht Eigentum) braucht keine\nGenehmigung. Fürs Grundbuch eine\nErklärung oder Bestätigung.", .ende, "LOO40018977", lg `genehmigungspflichtFestgestellt⟩
+  | .lfGenehmigung => ⟨"lf-gen", "Genehmigung nötig. Antrag binnen\n4 Wochen ab dem Rechtstitel bei der\nBehörde. Vorher kein Grundbuch.", .ende, "LOO40018977", lg `genehmigungspflichtFestgestellt⟩
+  | .ohne => ⟨"ohne", "Keine Genehmigung. Fürs Grundbuch\nbraucht es eine Erklärung oder\nBestätigung, dass der Erwerb frei ist.", .ende, "LOO40003919", lg `betroffenFestgestellt⟩
+  | .fzFrei => ⟨"fz-frei", "Ausnahme vom Verbot. Fürs Grundbuch\neine Erklärung oder Bestätigung, dass\nder Erwerb frei ist.", .ende, "LOO40003919", lg `ausnahmeFreizeitFestgestellt⟩
+  | .fzVerbot => ⟨"fz-verbot", "Freizeitwohnsitz dort grundsätzlich\nunzulässig. Genehmigung nur, wenn die\nGründe des Verbots dort fehlen.\nAntrag binnen 4 Wochen.", .ende, "LOO40003919", lg `freizeitErgebnis⟩
+  | .offen => ⟨"offen", "Offen: Stellen Sie den Antrag binnen\n4 Wochen ab dem Vertrag bei der\nBehörde und lassen Sie feststellen,\nwas gilt.", .ende, "LOO40025107", lv `antragRechtzeitig⟩
 
 def erstDiagramm : Diagramm :=
   zeichnen "Oberösterreich: Was erwerben Sie, und wer sind Sie?\nUnsicher? Fragen Sie die Behörde, Antrag binnen 4 Wochen." Blatt.kasten erstBaum

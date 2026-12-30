@@ -55,22 +55,22 @@ def la (n : Lean.Name) : String := docs `AustrianLawLean.NoeGVG.Auslaender (`Aus
 def lv (n : Lean.Name) : String := docs `AustrianLawLean.NoeGVG.Verfahren (`AustrianLawLean.NoeGVG.Verfahren ++ n)
 
 def auslFrage : Baum Lage Blatt :=
-  .fragen2 "ausl" "Sind Sie ausländisch und nicht\ngleichgestellt? (Gleichgestellt: EU, EWR\nund Staatsvertrag)" Lage.ausl "LNO40005249" (la `genehmigungNoetig) .offen
-    (.fragen2 "ausl18" "Erwerben Sie von Ehegatten oder\neingetragenem Partner (mindestens\n10 Jahre), Verwandten in gerader Linie,\nGeschwistern oder binnen 2 Jahren nach\nScheidung? (Adoption über 10 Jahre)" Lage.nahe "LNO40005249" (lv `genehmigungsfrei18) .offen (.blatt .weiter)
-      (.fragen2 "gemeinsam" "Kaufen Sie gemeinsam mit Ehegatten\noder Partner, der Österreicher oder\ngleichgestellt ist?" Lage.gemeinsam "LNO40005249" (lv `genehmigungsfrei18) .offen
+  .fragen2 "ausl" "Sind Sie ausländisch und nicht\ngleichgestellt? (Gleichgestellt: EU, EWR\nund Staatsvertrag)" Lage.ausl "LNO40012347" (la `genehmigungNoetig) .offen
+    (.fragen2 "ausl18" "Erwerben Sie von Ehegatten oder\neingetragenem Partner (mindestens\n10 Jahre), Verwandten in gerader Linie,\nGeschwistern oder binnen 2 Jahren nach\nScheidung? (Adoption über 10 Jahre)" Lage.nahe "LNO40041042" (lv `genehmigungsfrei18) .offen (.blatt .weiter)
+      (.fragen2 "gemeinsam" "Kaufen Sie gemeinsam mit Ehegatten\noder Partner, der Österreicher oder\ngleichgestellt ist?" Lage.gemeinsam "LNO40041042" (lv `genehmigungsfrei18) .offen
         (.blatt .weiter) (.blatt .auslGenehmigung)))
     (.blatt .weiter)
 
 def erstBaum : Baum Lage Blatt :=
-  wasFrage "LNO40005249" (lg `Art) auslFrage auslFrage
-    (.fragen2 "miete" "Pachten Sie mehr als 2 ha Land- oder\nForstfläche, oder bekommen Sie (als\nausländische Person) eine Stellung wie\nein Eigentümer?" Lage.miete "LNO40005249" (lg `ausnahmeFestgestellt) .offen auslFrage (.blatt .mieteFrei))
+  wasFrage "LNO40041028" (lg `Art) auslFrage auslFrage
+    (.fragen2 "miete" "Pachten Sie mehr als 2 ha Land- oder\nForstfläche, oder bekommen Sie (als\nausländische Person) eine Stellung wie\nein Eigentümer?" Lage.miete "LNO40041029" (lg `ausnahmeFestgestellt) .offen auslFrage (.blatt .mieteFrei))
     (.blatt .erben) (.blatt .offen)
 
 def zweitBaum : Baum Lage Blatt :=
-  .fragen2 "lf" "Ist der Grund land- oder\nforstwirtschaftlich (auch Hofgebäude)?" Lage.lf "LNO40005249" (lg `genehmigungspflichtFestgestellt) .offen
-    (.fragen2 "familie" "Von Ehegatten, Partner, gerader Linie,\nGeschwistern (auch deren Partner),\nOnkel oder Tante und Neffe oder Nichte,\noder binnen 2 Jahren nach Scheidung?" Lage.nahe "LNO40005249" (lg `ausnahmeFestgestellt) .offen
+  .fragen2 "lf" "Ist der Grund land- oder\nforstwirtschaftlich (auch Hofgebäude)?" Lage.lf "LNO40041028" (lg `genehmigungspflichtFestgestellt) .offen
+    (.fragen2 "familie" "Von Ehegatten, Partner, gerader Linie,\nGeschwistern (auch deren Partner),\nOnkel oder Tante und Neffe oder Nichte,\noder binnen 2 Jahren nach Scheidung?" Lage.nahe "LNO40041029" (lg `ausnahmeFestgestellt) .offen
       (.blatt .lfFrei)
-      (.fragen2 "sonst" "Andere Ausnahme? Miteigentum aufheben,\nbestätigter öffentlicher Zweck, Agrar-\nbehörde, Liegenschaftsteilung, nur Weg-\nund Leitungsrechte, Eigentum bis\n3000 m² (Weinbau 1000 m²), Pacht bis 2 ha" Lage.sonst "LNO40005249" (lg `ausnahmeFestgestellt) .offen
+      (.fragen2 "sonst" "Andere Ausnahme? Miteigentum aufheben,\nbestätigter öffentlicher Zweck, Agrar-\nbehörde, Liegenschaftsteilung, nur Weg-\nund Leitungsrechte, Eigentum bis\n3000 m² (Weinbau 1000 m²), Pacht bis 2 ha" Lage.sonst "LNO40041029" (lg `ausnahmeFestgestellt) .offen
         (.blatt .lfFrei) (.blatt .lfGenehmigung)))
     (.blatt .ohne)
 
@@ -86,14 +86,14 @@ def Blatt.folge : Blatt → Folge
   | .offen => .offen
 
 def Blatt.kasten : Blatt → Kasten
-  | .weiter => ⟨"weiter", "Weiter im zweiten Bild:\nIst es Land- oder Forstgrund?", .ende, "LNO40005249", lg `genehmigungspflichtFestgestellt⟩
-  | .erben => ⟨"erben", "Keine Genehmigung nach diesem\nGesetz: Es regelt Geschäfte unter\nLebenden.", .ende, "LNO40005249", lg `genehmigungspflichtFestgestellt⟩
-  | .mieteFrei => ⟨"miete-frei", "Keine Genehmigung nach diesem\nGesetz für diese Miete oder Pacht.", .ende, "LNO40005249", lg `ausnahmeFestgestellt⟩
-  | .auslGenehmigung => ⟨"ausl-gen", "Genehmigung nötig. Antrag binnen\n3 Monaten ab Vertrag bei der\nGrundverkehrsbehörde. Bei Land- und\nForstgrund zusätzlich zweites Bild.", .ende, "LNO40005249", la `genehmigungNoetig⟩
-  | .lfFrei => ⟨"lf-frei", "Keine Genehmigung nach § 4.\nFürs Grundbuch die Ausnahme\nnachweisen, etwa durch Urkunde.", .ende, "LNO40005249", lg `ausnahmeFestgestellt⟩
-  | .lfGenehmigung => ⟨"lf-gen", "Genehmigung nötig. Antrag binnen\n3 Monaten ab Vertrag bei der\nGrundverkehrsbehörde. Vorher darf\nnicht durchgeführt werden.", .ende, "LNO40005249", lg `genehmigungspflichtFestgestellt⟩
-  | .ohne => ⟨"ohne", "Kein Land- und Forstgrund: keine\nweitere Genehmigung nach diesem\nGesetz.", .ende, "LNO40005249", lg `genehmigungspflichtFestgestellt⟩
-  | .offen => ⟨"offen", "Offen: Bringen Sie den Antrag binnen\n3 Monaten ab Vertrag bei der\nGrundverkehrsbehörde ein.", .ende, "LNO40005249", lv `antragRechtzeitig⟩
+  | .weiter => ⟨"weiter", "Weiter im zweiten Bild:\nIst es Land- oder Forstgrund?", .ende, "LNO40041028", lg `genehmigungspflichtFestgestellt⟩
+  | .erben => ⟨"erben", "Keine Genehmigung nach diesem\nGesetz: Es regelt Geschäfte unter\nLebenden.", .ende, "LNO40041028", lg `genehmigungspflichtFestgestellt⟩
+  | .mieteFrei => ⟨"miete-frei", "Keine Genehmigung nach diesem\nGesetz für diese Miete oder Pacht.", .ende, "LNO40041029", lg `ausnahmeFestgestellt⟩
+  | .auslGenehmigung => ⟨"ausl-gen", "Genehmigung nötig. Antrag binnen\n3 Monaten ab Vertrag bei der\nGrundverkehrsbehörde. Bei Land- und\nForstgrund zusätzlich zweites Bild.", .ende, "LNO40012347", la `genehmigungNoetig⟩
+  | .lfFrei => ⟨"lf-frei", "Keine Genehmigung nach § 4.\nFürs Grundbuch die Ausnahme\nnachweisen, etwa durch Urkunde.", .ende, "LNO40041029", lg `ausnahmeFestgestellt⟩
+  | .lfGenehmigung => ⟨"lf-gen", "Genehmigung nötig. Antrag binnen\n3 Monaten ab Vertrag bei der\nGrundverkehrsbehörde. Vorher darf\nnicht durchgeführt werden.", .ende, "LNO40041028", lg `genehmigungspflichtFestgestellt⟩
+  | .ohne => ⟨"ohne", "Kein Land- und Forstgrund: keine\nweitere Genehmigung nach diesem\nGesetz.", .ende, "LNO40041028", lg `genehmigungspflichtFestgestellt⟩
+  | .offen => ⟨"offen", "Offen: Bringen Sie den Antrag binnen\n3 Monaten ab Vertrag bei der\nGrundverkehrsbehörde ein.", .ende, "LNO40088270", lv `antragRechtzeitig⟩
 
 def erstDiagramm : Diagramm :=
   zeichnen "Niederösterreich: Was erwerben Sie, und wer sind Sie?\nUnsicher? Fragen Sie die Grundverkehrsbehörde, Antrag binnen 3 Monaten." Blatt.kasten erstBaum

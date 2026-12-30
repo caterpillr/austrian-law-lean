@@ -56,22 +56,22 @@ def la (n : Lean.Name) : String := docs `AustrianLawLean.KGVG.Auslaender (`Austr
 def lv (n : Lean.Name) : String := docs `AustrianLawLean.KGVG.Verfahren (`AustrianLawLean.KGVG.Verfahren ++ n)
 
 def auslFrage : Baum Lage Blatt :=
-  .fragen2 "ausl" "Sind Sie Ausländer und nicht\ngleichgestellt? (Gleichgestellt: EU,\nEWR, Staatsvertrag)" Lage.ausl "LKT40011866" (la `gleichgestellt) .offen
-    (.fragen2 "auslausn" "Ausnahme? Von Ehegatten, Partner, gerader\nLinie, Geschwistern oder Wahlkind;\nMiteigentum; Vergrößerung bis 500 m²;\nAgrar- oder Teilungsverfahren?" Lage.nahe "LKT40011866" (la `ausnahme) .offen (.blatt .weiter)
-      (.fragen2 "gemeinsam" "Gemeinsam mit Ehegatten oder Partner,\nder Österreicher oder gleichgestellt ist\nund mindestens die Hälfte erwirbt?" Lage.gemeinsam "LKT40011866" (la `ausnahme) .offen
+  .fragen2 "ausl" "Sind Sie Ausländer und nicht\ngleichgestellt? (Gleichgestellt: EU,\nEWR, Staatsvertrag)" Lage.ausl "LKT40004066" (la `gleichgestellt) .offen
+    (.fragen2 "auslausn" "Ausnahme? Von Ehegatten, Partner, gerader\nLinie, Geschwistern oder Wahlkind;\nMiteigentum; Vergrößerung bis 500 m²;\nAgrar- oder Teilungsverfahren?" Lage.nahe "LKT40007467" (la `ausnahme) .offen (.blatt .weiter)
+      (.fragen2 "gemeinsam" "Gemeinsam mit Ehegatten oder Partner,\nder Österreicher oder gleichgestellt ist\nund mindestens die Hälfte erwirbt?" Lage.gemeinsam "LKT40007467" (la `ausnahme) .offen
         (.blatt .weiter) (.blatt .auslGenehmigung)))
     (.blatt .weiter)
 
 def erstBaum : Baum Lage Blatt :=
-  wasFrage "LKT40011866" (lg `Art) auslFrage auslFrage
-    (.fragen2 "miete" "Pachten Sie Land- oder Forstfläche\nüber 2 ha oder mit Hofgebäude, oder\nmieten Sie als Ausländer länger\nals 3 Jahre?" Lage.miete "LKT40011866" (la `artPflichtig) .offen auslFrage (.blatt .mieteFrei))
+  wasFrage "LKT40015102" (lg `Art) auslFrage auslFrage
+    (.fragen2 "miete" "Pachten Sie Land- oder Forstfläche\nüber 2 ha oder mit Hofgebäude, oder\nmieten Sie als Ausländer länger\nals 3 Jahre?" Lage.miete "LKT40007467" (la `artPflichtig) .offen auslFrage (.blatt .mieteFrei))
     (.blatt .erben) (.blatt .offen)
 
 def zweitBaum : Baum Lage Blatt :=
-  .fragen2 "lf" "Ist der Grund land- oder\nforstwirtschaftlich (auch Hofgebäude)?" Lage.lf "LKT40011866" (lg `genehmigungspflichtFestgestellt) .offen
-    (.fragen2 "familie" "Familienausnahme? Ehegatte oder Partner:\nMiteigentum, ganzer Hof, Fruchtgenuss.\nKind, Eltern, Geschwister, Nichte, Neffe:\nnur der ganze Hof (Übergabe, Pacht)." Lage.nahe "LKT40011866" (ln `familienAusnahme) .offen
+  .fragen2 "lf" "Ist der Grund land- oder\nforstwirtschaftlich (auch Hofgebäude)?" Lage.lf "LKT40015102" (lg `genehmigungspflichtFestgestellt) .offen
+    (.fragen2 "familie" "Familienausnahme? Ehegatte oder Partner:\nMiteigentum, ganzer Hof, Fruchtgenuss.\nKind, Eltern, Geschwister, Nichte, Neffe:\nnur der ganze Hof (Übergabe, Pacht)." Lage.nahe "LKT40015102" (ln `familienAusnahme) .offen
       (.blatt .lfFrei)
-      (.fragen2 "sonst" "Andere Ausnahme? Agrarverfahren, Wege-\nrechte, Liegenschaftsteilung, Pacht bis\n2 ha ohne Gebäude, Miteigentum, Ausge-\ndinge, Enteignung, öffentlicher Zweck,\nbis 500 m² Vergrößerung" Lage.sonst "LKT40011866" (lg `ausnahmeFestgestellt) .offen
+      (.fragen2 "sonst" "Andere Ausnahme? Agrarverfahren, Wege-\nrechte, Liegenschaftsteilung, Pacht bis\n2 ha ohne Gebäude, Miteigentum, Ausge-\ndinge, Enteignung, öffentlicher Zweck,\nbis 500 m² Vergrößerung" Lage.sonst "LKT40015102" (lg `ausnahmeFestgestellt) .offen
         (.blatt .lfFrei) (.blatt .lfGenehmigung)))
     (.blatt .ohne)
 
@@ -87,14 +87,14 @@ def Blatt.folge : Blatt → Folge
   | .offen => .offen
 
 def Blatt.kasten : Blatt → Kasten
-  | .weiter => ⟨"weiter", "Weiter im zweiten Bild:\nIst es Land- oder Forstgrund?", .ende, "LKT40011866", lg `genehmigungspflichtFestgestellt⟩
-  | .erben => ⟨"erben", "Keine Genehmigung nach diesem\nGesetz: Es regelt Geschäfte unter\nLebenden.", .ende, "LKT40011866", lg `genehmigungspflichtFestgestellt⟩
-  | .mieteFrei => ⟨"miete-frei", "Keine Genehmigung nach diesem\nGesetz für diese Miete oder Pacht.", .ende, "LKT40011866", la `artPflichtig⟩
-  | .auslGenehmigung => ⟨"ausl-gen", "Genehmigung nötig (Bezirksverwaltungs-\nbehörde). Antrag binnen 4 Wochen ab\nVertrag. Bei Land- und Forstgrund\nzusätzlich das zweite Bild.", .ende, "LKT40011866", la `genehmigungNoetig⟩
-  | .lfFrei => ⟨"lf-frei", "Keine Genehmigung. Auf Antrag stellt\ndie Grundverkehrskommission eine\nNegativbestätigung aus.", .ende, "LKT40011866", ln `genehmigungsfrei⟩
-  | .lfGenehmigung => ⟨"lf-gen", "Genehmigung nötig (Grundverkehrs-\nkommission). Antrag binnen 4 Wochen ab\nVertrag bei der Bezirksverwaltungs-\nbehörde. Vorher nicht durchführen.", .ende, "LKT40011866", lg `genehmigungspflichtFestgestellt⟩
-  | .ohne => ⟨"ohne", "Kein Land- und Forstgrund: keine\nweitere Genehmigung nach diesem\nGesetz.", .ende, "LKT40011866", lg `genehmigungspflichtFestgestellt⟩
-  | .offen => ⟨"offen", "Offen: Stellen Sie den Antrag binnen\n4 Wochen ab Vertrag bei der Bezirks-\nverwaltungsbehörde.", .ende, "LKT40011866", lv `antragRechtzeitig⟩
+  | .weiter => ⟨"weiter", "Weiter im zweiten Bild:\nIst es Land- oder Forstgrund?", .ende, "LKT40015102", lg `genehmigungspflichtFestgestellt⟩
+  | .erben => ⟨"erben", "Keine Genehmigung nach diesem\nGesetz: Es regelt Geschäfte unter\nLebenden.", .ende, "LKT40015102", lg `genehmigungspflichtFestgestellt⟩
+  | .mieteFrei => ⟨"miete-frei", "Keine Genehmigung nach diesem\nGesetz für diese Miete oder Pacht.", .ende, "LKT40007467", la `artPflichtig⟩
+  | .auslGenehmigung => ⟨"ausl-gen", "Genehmigung nötig (Bezirksverwaltungs-\nbehörde). Antrag binnen 4 Wochen ab\nVertrag. Bei Land- und Forstgrund\nzusätzlich das zweite Bild.", .ende, "LKT40007467", la `genehmigungNoetig⟩
+  | .lfFrei => ⟨"lf-frei", "Keine Genehmigung. Auf Antrag stellt\ndie Grundverkehrskommission eine\nNegativbestätigung aus.", .ende, "LKT40015102", ln `genehmigungsfrei⟩
+  | .lfGenehmigung => ⟨"lf-gen", "Genehmigung nötig (Grundverkehrs-\nkommission). Antrag binnen 4 Wochen ab\nVertrag bei der Bezirksverwaltungs-\nbehörde. Vorher nicht durchführen.", .ende, "LKT40015102", lg `genehmigungspflichtFestgestellt⟩
+  | .ohne => ⟨"ohne", "Kein Land- und Forstgrund: keine\nweitere Genehmigung nach diesem\nGesetz.", .ende, "LKT40015102", lg `genehmigungspflichtFestgestellt⟩
+  | .offen => ⟨"offen", "Offen: Stellen Sie den Antrag binnen\n4 Wochen ab Vertrag bei der Bezirks-\nverwaltungsbehörde.", .ende, "LKT40016620", lv `antragRechtzeitig⟩
 
 def erstDiagramm : Diagramm :=
   zeichnen "Kärnten: Was erwerben Sie, und wer sind Sie?\nUnsicher? Antrag binnen 4 Wochen bei der Bezirksverwaltungsbehörde." Blatt.kasten erstBaum

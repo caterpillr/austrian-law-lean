@@ -53,6 +53,8 @@ structure Lage where
   sonst : Wertung := .nein
   /-- Nutzung als Freizeitwohnsitz. -/
   freizeit : Wertung := .nein
+  /-- Baugrundstück unbebaut. -/
+  unbebaut : Wertung := .nein
   /-- Ausnahme von der Erklärung oder Anzeige. -/
   erkl : Wertung := .nein
 

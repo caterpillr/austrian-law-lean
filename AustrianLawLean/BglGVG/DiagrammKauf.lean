@@ -64,10 +64,10 @@ def lv (n : Lean.Name) : String := docs `AustrianLawLean.BglGVG.Verfahren (`Aust
 
 /-- Weiche Ausländer und das, was danach kommt. -/
 def auslFrage : Baum Lage Blatt :=
-  .fragen2 "ausl" "Sind Sie Ausländer, der nicht\ngleichgestellt ist? (Nein: Österreich,\nEU, EWR in Ausübung der Freiheiten,\nStaatsvertrag)" Lage.ausl "LBG40016162" (la `genehmigungNoetig) .offen
-    (.fragen2 "grundart" "Ist es land- oder forstwirtschaftlicher\nGrund oder Baugrund (auch ein bebautes\nWohngrundstück)?" (fun l => Wertung.oder l.lf l.bau) "LBG40008787" (la `genehmigungNoetig) .offen
-      (.fragen2 "verwandt" "Von nahen Angehörigen (Liste unter dem\nBild), nach Scheidung oder Trennung,\noder als Miteigentümer?" Lage.nahe "LBG40016162" (la `genehmigungsfrei12) .offen (.blatt .auslFamilie)
-        (.fragen2 "gemeinsam" "Kaufen Sie gemeinsam mit Ehegatten,\nPartner oder Lebensgefährten, der\nÖsterreicher oder gleichgestellt ist?" Lage.gemeinsam "LBG40016162" (la `genehmigungsfrei12) .offen
+  .fragen2 "ausl" "Sind Sie Ausländer, der nicht\ngleichgestellt ist? (Nein: Österreich,\nEU, EWR in Ausübung der Freiheiten,\nStaatsvertrag)" Lage.ausl "LBG40007704" (la `genehmigungNoetig) .offen
+    (.fragen2 "grundart" "Ist es land- oder forstwirtschaftlicher\nGrund oder Baugrund (auch ein bebautes\nWohngrundstück)?" (fun l => Wertung.oder l.lf l.bau) "LBG40007704" (la `genehmigungNoetig) .offen
+      (.fragen2 "verwandt" "Von nahen Angehörigen (Liste unter dem\nBild), nach Scheidung oder Trennung,\noder als Miteigentümer?" Lage.nahe "LBG40015597" (la `genehmigungsfrei12) .offen (.blatt .auslFamilie)
+        (.fragen2 "gemeinsam" "Kaufen Sie gemeinsam mit Ehegatten,\nPartner oder Lebensgefährten, der\nÖsterreicher oder gleichgestellt ist?" Lage.gemeinsam "LBG40015597" (la `genehmigungsfrei12) .offen
           (.blatt .weiter) (.blatt .auslGenehmigung)))
       (.blatt .auslAnderes))
     (.blatt .weiter)
@@ -81,9 +81,9 @@ def zweitBaum : Baum Lage Blatt :=
   .fragen2 "lf" "Ist der Grund land- oder\nforstwirtschaftlich?" Lage.lf "LBG40007697" (lg `genehmigungspflichtFestgestellt) .offen
     (.fragen2 "lfausn" "Gilt eine Ausnahme? Familie (Liste\nunter dem Bild), Scheidung, öffentlicher\nZweck (bestätigt), Agrarverfahren,\nLiegenschaftsteilung, Bergbau,\nMiteigentum, bis 0,2 ha Garten oder\nneben gekauftem Baugrund" Lage.sonst "LBG40016162" (lg `ausnahmeFestgestellt) .offen
       (.blatt .lfFrei) (.blatt .lfGenehmigung))
-    (.fragen2 "bau" "Ist es Baugrund (Bauland oder\nbebautes Wohngrundstück)?" Lage.bau "LBG40008787" (lv `erklaerungEntfaellt) .offen
-      (.fragen2 "vorbehalt" "Liegt es in einer Vorbehaltsgemeinde\n(Verordnung, Gemeinde fragen)?" Lage.ort "LBG40007697" (lv `freizeitAnteilErfuellt) .offen
-        (.fragen2 "erklausn" "Ausnahme? Familie, Scheidung,\nMiteigentum, öffentlicher Zweck,\nLiegenschaftsteilung, Tourismusgebiet,\nFreizeitwohnsitz in den letzten 5 Jahren\noder sprechen Interessen dafür?" Lage.erkl "LBG40007697" (lv `erklaerungEntfaellt) .offen
+    (.fragen2 "bau" "Ist es Baugrund (Bauland oder\nbebautes Wohngrundstück)?" Lage.bau "LBG40007703" (lv `erklaerungEntfaellt) .offen
+      (.fragen2 "vorbehalt" "Liegt es in einer Vorbehaltsgemeinde\n(Verordnung, Gemeinde fragen)?" Lage.ort "LBG40007701" (lv `freizeitAnteilErfuellt) .offen
+        (.fragen2 "erklausn" "Ausnahme? Familie, Scheidung,\nMiteigentum, öffentlicher Zweck,\nLiegenschaftsteilung, Tourismusgebiet,\nFreizeitwohnsitz in den letzten 5 Jahren\noder sprechen Interessen dafür?" Lage.erkl "LBG40007703" (lv `erklaerungEntfaellt) .offen
           (.blatt .erklFrei) (.blatt .erklaerung))
         (.blatt .bauOhne))
       (.blatt .ohne))
@@ -105,16 +105,16 @@ def Blatt.kasten : Blatt → Kasten
   | .weiter => ⟨"weiter", "Weiter im zweiten Bild:\nWelcher Grund ist es?", .ende, "LBG40007697", lg `genehmigungspflichtFestgestellt⟩
   | .erben => ⟨"erben", "Keine Genehmigung nach diesem\nGesetz: Es regelt Erwerbe unter\nLebenden.", .ende, "LBG40007697", lg `genehmigungspflichtFestgestellt⟩
   | .mieteFrei => ⟨"miete-frei", "Keine Genehmigung und keine\nErklärung für diese Miete oder Pacht.", .ende, "LBG40007697", lg `genehmigungspflichtFestgestellt⟩
-  | .auslAnderes => ⟨"ausl-anderes", "Für anderen Grund verlangt dieses\nGesetz auch von Ausländern nichts.", .ende, "LBG40008787", la `genehmigungNoetig⟩
-  | .auslFamilie => ⟨"ausl-familie", "Keine Genehmigung. Eine Bestätigung\nbekommen Sie auf Antrag bei der\nGrundverkehrsbehörde (fürs Grundbuch).", .ende, "LBG40016162", la `genehmigungsfrei12⟩
-  | .auslGenehmigung => ⟨"ausl-gen", "Genehmigung nötig. Antrag binnen\n3 Monaten ab Vertrag bei der\nGrundverkehrsbehörde. Vorher darf\nnicht eingetragen werden.", .ende, "LBG40007697", la `genehmigungNoetig⟩
+  | .auslAnderes => ⟨"ausl-anderes", "Für anderen Grund verlangt dieses\nGesetz auch von Ausländern nichts.", .ende, "LBG40007704", la `genehmigungNoetig⟩
+  | .auslFamilie => ⟨"ausl-familie", "Keine Genehmigung. Eine Bestätigung\nbekommen Sie auf Antrag bei der\nGrundverkehrsbehörde (fürs Grundbuch).", .ende, "LBG40015597", la `genehmigungsfrei12⟩
+  | .auslGenehmigung => ⟨"ausl-gen", "Genehmigung nötig. Antrag binnen\n3 Monaten ab Vertrag bei der\nGrundverkehrsbehörde. Vorher darf\nnicht eingetragen werden.", .ende, "LBG40007704", la `genehmigungNoetig⟩
   | .lfFrei => ⟨"lf-frei", "Keine Genehmigung. Bestätigung\n(Negativbestätigung) auf Antrag bei\nder Grundverkehrsbehörde.", .ende, "LBG40016162", lg `ausnahmeFestgestellt⟩
   | .lfGenehmigung => ⟨"lf-gen", "Genehmigung nötig. Antrag binnen\n3 Monaten ab Vertrag bei der\nGrundverkehrsbehörde. Vorher darf\nnicht eingetragen werden.", .ende, "LBG40007697", lg `genehmigungspflichtFestgestellt⟩
-  | .ohne => ⟨"ohne", "Nach diesem Gesetz keine\nGenehmigung und keine Erklärung.", .ende, "LBG40008787", lg `genehmigungspflichtFestgestellt⟩
-  | .bauOhne => ⟨"bau-ohne", "Baugrund außerhalb einer\nVorbehaltsgemeinde: keine Genehmigung\nund keine Erklärung.", .ende, "LBG40007697", lv `erklaerungEntfaellt⟩
-  | .erklFrei => ⟨"erkl-frei", "Keine Erklärung nötig. Bestätigung\nauf Antrag bei der\nGrundverkehrsbehörde.", .ende, "LBG40007697", lv `erklaerungEntfaellt⟩
-  | .erklaerung => ⟨"erkl", "Schriftliche Erklärung binnen\n3 Monaten ab Vertrag an die\nGrundverkehrsbehörde oder Gemeinde.\nVorher darf nicht eingetragen werden.", .ende, "LBG40007697", lv `binnenDreiMonaten⟩
-  | .offen => ⟨"offen", "Offen: Bringen Sie binnen 3 Monaten\nab Vertrag Antrag oder Erklärung bei der\nGrundverkehrsbehörde ein und lassen\nSie bestätigen, was gilt.", .ende, "LBG40007697", lv `binnenDreiMonaten⟩
+  | .ohne => ⟨"ohne", "Nach diesem Gesetz keine\nGenehmigung und keine Erklärung.", .ende, "LBG40007697", lg `genehmigungspflichtFestgestellt⟩
+  | .bauOhne => ⟨"bau-ohne", "Baugrund außerhalb einer\nVorbehaltsgemeinde: keine Genehmigung\nund keine Erklärung.", .ende, "LBG40007703", lv `erklaerungEntfaellt⟩
+  | .erklFrei => ⟨"erkl-frei", "Keine Erklärung nötig. Bestätigung\nauf Antrag bei der\nGrundverkehrsbehörde.", .ende, "LBG40007703", lv `erklaerungEntfaellt⟩
+  | .erklaerung => ⟨"erkl", "Schriftliche Erklärung binnen\n3 Monaten ab Vertrag an die\nGrundverkehrsbehörde oder Gemeinde.\nVorher darf nicht eingetragen werden.", .ende, "LBG40007721", lv `binnenDreiMonaten⟩
+  | .offen => ⟨"offen", "Offen: Bringen Sie binnen 3 Monaten\nab Vertrag Antrag oder Erklärung bei der\nGrundverkehrsbehörde ein und lassen\nSie bestätigen, was gilt.", .ende, "LBG40007721", lv `binnenDreiMonaten⟩
 
 def erstDiagramm : Diagramm :=
   zeichnen "Burgenland: Was erwerben Sie, und wer sind Sie?\nUnsicher bei einer Frage? Fragen Sie die Grundverkehrsbehörde, Antrag binnen 3 Monaten." Blatt.kasten erstBaum
