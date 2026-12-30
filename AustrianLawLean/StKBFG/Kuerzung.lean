@@ -71,7 +71,6 @@ Keine Rechtsauskunft. Siehe README.
 @nicht-modelliert p1/abs1: Anspruch und Wahl zwischen den Abs 2 und 2a, Zuständigkeit
 @nicht-modelliert p1/abs2: Beitragstabellen mit Gehaltsvoraussetzungen, nicht Teil dieses Pakets
 @nicht-modelliert p1/abs2a: Beitragstabellen, nicht Teil dieses Pakets
-@nicht-modelliert p1/abs3: Erstgruppenförderung bei alterserweiterten Gruppen, Beitragstabellen
 @nicht-modelliert p1/abs5: Valorisierung nach dem Entgelt, das der Text nicht zahlenmäßig nennt
 @nicht-modelliert p1/abs6: Auszahlung als Pauschalbetrag
 @nicht-modelliert p1/abs7: Nachmittagsbetreuung, Betrag mit Valorisierung
