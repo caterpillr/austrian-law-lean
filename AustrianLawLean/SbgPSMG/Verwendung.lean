@@ -41,12 +41,17 @@ Fundstelle. Die Begriffe „Ausbildungsbescheinigung“ und „Verkauf und Vertr
 * **Kinder unter 14 und Schwangere (`unter14_nein`, `schwanger_nein`):** Diese Verbote gelten ohne weitere Voraussetzung. Das Modell
   gibt dafür `nein`, auch wenn die Person eine Bescheinigung hätte.
 * **Berufliche Verwendung braucht die Bescheinigung (`sbgpsmg_beruflich_ohne_bescheinigung_nein`):** Abs 2 nennt die gültige Bescheinigung
-  als notwendige Bedingung. Fehlt sie, ist das Ergebnis `nein`, sonst `ja` (= § 6 steht nicht entgegen).
-* **Die Beratung ist nur beim „soweit“-Teil eingeschränkt (`verkaufsberatung_frei`):** Wer im Verkauf und Vertrieb berät, unterliegt
-  Abs 3 nicht. Sonst braucht er die volle Geschäftsfähigkeit und die Bescheinigung.
+  als notwendige Bedingung. Fehlt sie, ist das Ergebnis `nein`, sonst `ja` (= § 6 steht nicht entgegen). Ausgenommen ist die
+  Dienstleistungsfreiheit des § 9 (Niederlassung außerhalb Österreichs mit einer Bescheinigung nach Art 5 der Richtlinie 2009/128/EG):
+  dort ist die Bescheinigung eine andere, nicht modellierte Eingabe.
+* **Beratung im Verkauf ist ausgenommen (`verkaufsberatung_frei`):** Der Satz „soweit es sich nicht um die Beratung im Rahmen des
+  Verkaufs und Vertriebs … handelt“ nimmt diese Beratung aus Abs 3 aus. Sonst braucht der Berater die volle Geschäftsfähigkeit und
+  die Bescheinigung.
 
 ## Nicht modelliert
 
+* **§ 1 Abs 3 und § 9** (Ausnahme des Geltungsbereichs für Forstflächen und jagdbare Tiere; Dienstleistungsfreiheit): nicht modelliert;
+  für Fälle, die dort liegen, gibt das Modell keine Antwort.
 * **Abs 4 bis 13** (Ausstellung, fachliche Eignung nach Abs 5, Zuverlässigkeit nach Abs 6 mit den Verurteilungen und Bestrafungen
   der letzten fünf Jahre, Gültigkeit von sechs Jahren, Ungültigkeit, Gleichwertigkeit ausländischer Bescheinigungen): nicht modelliert.
   Der Besitz einer gültigen Bescheinigung ist Eingabe (`bescheinigung`); das Modell prüft nicht, wie sie zustande kommt.

@@ -13,6 +13,8 @@ nicht modelliert.
 Zitate (wörtlich, geltende Fassung):
 * **§ 4 Abs 1:** „Pflanzenschutzmittel dürfen nur von einer beruflichen Verwenderin bzw. einem beruflichen Verwender verwendet werden,
   es sei denn, die Zulassung (§ 3 Abs. 1) und die Indikation des betreffenden Pflanzenschutzmittels sehen anderes vor.“
+* **§ 2 Abs 10 (Satz 2):** „Diesen gleichzuhalten sind jene Personen, die auf Grund der gemäß §§ 9b, 9c und 9d erfolgreich absolvierten
+  Aus-, Fort- und Weiterbildungen über die gleiche Qualifikation wie eine berufliche Verwenderin bzw. ein beruflicher Verwender … verfügen.“
 * **§ 4 Abs 2:** „Ein beruflicher Verwender bzw. eine berufliche Verwenderin darf nur tätig werden, sofern eine entsprechende
   Ausbildung (§ 9b) bzw. Fortbildung (§ 9c) sowie sobald erforderlich auch eine entsprechende Weiterbildung (§ 9d) absolviert wurden
   und diese durch eine Ausbildungsbescheinigung (§ 9e) nachgewiesen werden.“
@@ -48,7 +50,8 @@ Fundstelle. Der Begriff „Waldfläche“ nach dem Forstgesetz 1975 ist hier ein
 ## Befunde
 
 * **Nicht berufliche Verwendung braucht die Zulassung (`nichtBeruflich_ohne_zulassung_nein`):** Abs 1 verlangt berufliche Verwender,
-  es sei denn Zulassung und Indikation sehen anderes vor. Dann steht Abs 1 nicht entgegen.
+  es sei denn Zulassung und Indikation sehen anderes vor. Dann steht Abs 1 nicht entgegen. Wer eine Ausbildungsbescheinigung hat, ist
+  nach § 2 Abs 10 Satz 2 einem beruflichen Verwender gleichgehalten und fällt unter die berufliche Regel (`personSteht`).
 * **Berufliche Verwendung braucht die Bescheinigung (`wrpsmg_beruflich_ohne_bescheinigung_nein`):** Abs 2 nennt die Ausbildungsbescheinigung als
   notwendige Bedingung für das Tätigwerden.
 * **Landwirtschaftliche und Waldflächen sind aus Abs 2 ausgenommen (`landwirtschaft_frei`):** Dort gilt die Beschränkung auf risikoarme
@@ -58,7 +61,7 @@ Fundstelle. Der Begriff „Waldfläche“ nach dem Forstgesetz 1975 ist hier ein
 
 ## Nicht modelliert
 
-* **Abs 1 Satz 2 bis 4, § 4 Abs 3 und 4** (Mitführen und Vorweisen, Lichtbildausweis): nicht hier; die Strafe für das Fehlen des
+* **§ 4 Abs 3 und 4** (Mitführen und Vorweisen, Lichtbildausweis): nicht hier; die Strafe für das Fehlen des
   Lichtbildausweises steht in `WrPSMG.Strafen` (Z 2 lit d).
 * **Die Ausbildung selbst** (§ 9b bis § 9e): nicht modelliert; der Besitz der Bescheinigung ist Eingabe.
 * **§ 12 Abs 3** (Übergang, siehe Lesarten).
@@ -93,7 +96,9 @@ inductive Ausnahme where
   | abfallAbdeckung
   deriving DecidableEq, Repr
 
-/-- Die Tatsachen eines Falls der Pflanzenschutzmittel-Verwendung in Wien. Jedes Feld ist Pflicht. -/
+/-- Die Tatsachen eines Falls der Pflanzenschutzmittel-Verwendung in Wien. Jedes Feld ist Pflicht. Die Regel gilt für
+    Pflanzenschutzmittel; die zugelassenen Grundstoffe (§ 5 Abs 1, „neben den zugelassenen Grundstoffen“) sind nicht Gegenstand
+    dieses Falls und werden hier nicht geprüft. -/
 structure Fall where
   /-- Tatsache: Art der Fläche (§ 6a Abs 2). -/
   flaeche : Flaeche
@@ -129,9 +134,10 @@ structure Person where
   /-- Tatsache: gültige Ausbildungsbescheinigung (§ 4 Abs 2, § 9e). -/
   bescheinigung : Bool
 
-/-- Ob § 4 Abs 1 und 2 dem Verwenden nicht entgegenstehen. -/
+/-- Ob § 4 Abs 1 und 2 dem Verwenden nicht entgegenstehen. Wer eine Bescheinigung hat, ist gleichgehalten (§ 2 Abs 10 Satz 2). -/
 def personSteht (p : Person) : Wertung :=
-  if p.beruflich = true then (if p.bescheinigung = true then .ja else .nein)
+  if p.bescheinigung = true then .ja
+  else if p.beruflich = true then .nein
   else if p.zulassungSiehtVor = true then .ja
   else .nein
 
@@ -139,10 +145,11 @@ def personSteht (p : Person) : Wertung :=
 def zulaessigAm (stichtag : Datum) (f : Fall) : Option Wertung :=
   if Datum.le ⟨2026, 1, 1⟩ stichtag then some (flaecheZulaessig f) else none
 
-/-- Nicht beruflich, ohne Zulassung für die Verwendung durch Nichtberufliche: nein. -/
-theorem nichtBeruflich_ohne_zulassung_nein (p : Person) (hb : p.beruflich = false) (hz : p.zulassungSiehtVor = false) :
+/-- Nicht beruflich, ohne Bescheinigung und ohne Zulassung für die Verwendung durch Nichtberufliche: nein. -/
+theorem nichtBeruflich_ohne_zulassung_nein (p : Person) (hb : p.beruflich = false) (hs : p.bescheinigung = false)
+    (hz : p.zulassungSiehtVor = false) :
     personSteht p = .nein := by
-  simp [personSteht, hb, hz]
+  simp [personSteht, hb, hs, hz]
 
 /-- Beruflich ohne Bescheinigung ist nicht ja. -/
 theorem wrpsmg_beruflich_ohne_bescheinigung_nein (p : Person) (hb : p.beruflich = true) (hs : p.bescheinigung = false) :
@@ -150,9 +157,9 @@ theorem wrpsmg_beruflich_ohne_bescheinigung_nein (p : Person) (hb : p.beruflich 
   simp [personSteht, hb, hs]
 
 /-- Landwirtschaftliche und Waldflächen sind aus § 6a Abs 2 ausgenommen. -/
-theorem landwirtschaft_frei (f : Fall) (h : f.flaeche = .landwirtschaft) :
+theorem landwirtschaft_frei (f : Fall) (h : f.flaeche = .landwirtschaft ∨ f.flaeche = .wald) :
     flaecheZulaessig f = .ja := by
-  simp [flaecheZulaessig, h]
+  rcases h with h | h <;> simp [flaecheZulaessig, h]
 
 /-- Im übrigen Stadtgebiet ohne risikoarmes oder biologisches Mittel und ohne Ausnahme ist die Verwendung nicht zulässig. -/
 theorem stadt_nur_risikoarm (f : Fall) (h : f.flaeche = .sonstige) (hr : f.geringesRisiko = false)

@@ -40,10 +40,17 @@ Fundstelle. Es gibt also keine Entscheidung, die § 11 auslegt.
 
 * **Zwei Gruppen (`Gruppe`):** Die Pflichten der Z 1 (bis 5.000 Euro) und die Ausübungsuntersagung kosten bis 5.000 Euro; die
   Punkte der Z 2 bis 1.000 Euro. Die Gruppe ist genau die aus dem Wortlaut (Satz `wrpsmg_gruppe_hoch_genau`).
-* **Keine Wiederholung in diesem Gesetz:** Anders als in Salzburg oder der Steiermark kennt § 11 keinen
+* **Keine Wiederholung in diesem Gesetz:** Anders als in der Steiermark kennt § 11 keinen
   erhöhten Höchstbetrag für den Wiederholungsfall. Die Höchstbeträge gelten für jede Tat gleich.
-* **Die Selbstgefährdung ist nicht strafbar (`selbst_nicht_strafbar`):** Abs 3 nennt das Gesetz nicht näher. Das Modell nimmt
-  Selbstgefährdung als Eingabe (Wertung); `ja` heißt: nicht strafbar, `nein` heißt: strafbar, `offen` bleibt offen.
+* **Die Selbstgefährdung schließt die Strafe aus (`selbstgefaehrdungAusgeschlossen`):** Abs 3 nennt das Gesetz nicht näher. Das
+  Modell nimmt Selbstgefährdung als Eingabe (Wertung); `ja`: der Ausschluss greift, die Tat ist nicht strafbar; `nein`: er greift
+  nicht; `offen` bleibt offen.
+* **Nachrang (`verwaltungsuebertretung`):** Eine Verwaltungsübertretung liegt nur vor, „sofern die Tat nicht den Tatbestand einer in
+  die Zuständigkeit der ordentlichen Gerichte fallenden strafbaren Handlung bildet“ (§ 11 Abs 1). Das ist eine Eingabe.
+* **Lichtbildausweis (Z 2 lit d) verweist auf § 4 Abs 3 (Lesart):** Die Pflicht, einen Lichtbildausweis mitzuführen, steht in § 4 Abs 4
+  und gilt nur, wenn die Bescheinigung kein Lichtbild hat. Z 2 lit d nennt aber § 4 Abs 3 (dort: die Bescheinigung mitführen und
+  vorweisen). Das Modell übernimmt die Strafe als Tatbestand `lichtbild1000` und entscheidet die Frage nicht; das ist ein
+  mutmaßlicher Verweisfehler im Gesetz (offen, siehe PR-Text).
 * **Höchstbetrag ist eine Grenze, kein fester Betrag (`hoechstens_5000`):** „bis zu“ nennt die oberste Grenze. Eine Mindeststrafe
   nennt das Gesetz nicht; das Modell setzt keine.
 * **Verfolgungsverjährung** (Abs 4): ein Jahr nach § 31 Abs 1 VStG; nicht gerechnet.
@@ -58,7 +65,7 @@ Fundstelle. Es gibt also keine Entscheidung, die § 11 auslegt.
 
 -/
 
--- Modultabelle: § 11 Abs 1 bis 4 Wr. PflSchMG (Geldstrafen 5.000 und 1.000 Euro, Selbstgefährdung) | `wrpsmg_strafe_vor_geltungsbeginn`, `selbst_nicht_strafbar`
+-- Modultabelle: § 11 Abs 1 bis 4 Wr. PflSchMG (Geldstrafen 5.000 und 1.000 Euro, Selbstgefährdung) | `wrpsmg_strafe_vor_geltungsbeginn`, `selbst_ausschluss`
 
 namespace AustrianLawLean.WrPSMG.Strafen
 
@@ -111,9 +118,15 @@ def geltungsbeginn : Datum := ⟨2024, 12, 14⟩
 def hoechstbetragAm (stichtag : Datum) (t : Tatbestand) : Option Nat :=
   if Datum.le geltungsbeginn stichtag then some (hoechstbetrag t) else none
 
-/-- Ob eine Tat nach § 11 Abs 3 strafbar ist, wenn sie nur die eigene Person gefährdet. Die Selbstgefährdung ist nicht strafbar. -/
-def strafbarNachSelbstgefaehrdung (selbst : Wertung) : Wertung :=
-  Wertung.nicht selbst
+/-- Ob der Ausschluss des § 11 Abs 3 greift („Die Selbstgefährdung ist nicht strafbar“). `ja`: die Tat ist nicht strafbar;
+    `nein`: der Ausschluss greift nicht; `offen`: offen. `selbst` ist eine Eingabe. -/
+def selbstgefaehrdungAusgeschlossen (selbst : Wertung) : Wertung :=
+  selbst
+
+/-- Ob die Tat eine Verwaltungsübertretung nach § 11 Abs 1 ist. `gerichtlich` ist eine Eingabe: bildet die Tat den Tatbestand
+    einer gerichtlich strafbaren Handlung, ist sie es nicht. -/
+def verwaltungsuebertretung (gerichtlich : Wertung) : Wertung :=
+  Wertung.nicht gerichtlich
 
 /-- Vor dem 14. 12. 2024 gibt das Modell keinen Betrag aus. -/
 theorem wrpsmg_strafe_vor_geltungsbeginn (t : Tatbestand) :
@@ -129,9 +142,15 @@ theorem wrpsmg_gruppe_hoch_genau (t : Tatbestand) :
 theorem hoechstens_5000 (t : Tatbestand) : hoechstbetrag t ≤ 500000 := by
   cases t <;> decide
 
-/-- Ist die Tat nur Selbstgefährdung, ist sie nicht strafbar. -/
-theorem selbst_nicht_strafbar (s : Wertung) (h : s = .ja) :
-    strafbarNachSelbstgefaehrdung s = .nein := by
+/-- Ist die Selbstgefährdung festgestellt, greift der Ausschluss. -/
+theorem selbst_ausschluss (s : Wertung) (h : s = .ja) :
+    selbstgefaehrdungAusgeschlossen s = .ja := by
+  subst h
+  rfl
+
+/-- Ist die Tat gerichtlich strafbar, gibt es keine Verwaltungsübertretung (Nachrang nach § 11 Abs 1). -/
+theorem wien_nachrangig (g : Wertung) (h : g = .ja) :
+    verwaltungsuebertretung g = .nein := by
   subst h
   rfl
 
@@ -144,10 +163,13 @@ example : hoechstbetrag .lichtbild1000 = 100000 := rfl
 /-- Beispiel: am 30. 12. 2026 gilt für die Untersagung 5.000 Euro. -/
 example : hoechstbetragAm ⟨2026, 12, 30⟩ .untersagung5000 = some 500000 := by decide
 
-/-- Beispiel: Selbstgefährdung, ja: nicht strafbar. -/
-example : strafbarNachSelbstgefaehrdung .ja = .nein := rfl
+/-- Beispiel: Selbstgefährdung festgestellt: der Ausschluss greift. -/
+example : selbstgefaehrdungAusgeschlossen .ja = .ja := rfl
 
 /-- Beispiel: Selbstgefährdung nicht festgestellt: offen bleibt offen. -/
-example : strafbarNachSelbstgefaehrdung .offen = .offen := rfl
+example : selbstgefaehrdungAusgeschlossen .offen = .offen := rfl
+
+/-- Beispiel: keine gerichtliche Strafbarkeit: Verwaltungsübertretung. -/
+example : verwaltungsuebertretung .nein = .ja := rfl
 
 end AustrianLawLean.WrPSMG.Strafen
