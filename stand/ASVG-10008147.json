@@ -499,6 +499,9 @@
         "AustrianLawLean/ASVG/DiagrammWahlarzt.lean",
         "AustrianLawLean/ASVG/Kostenerstattung.lean",
         "AustrianLawLean/Faelle/Krankengeldbezug.lean"
+      ],
+      "historisch": [
+        "NOR40196106"
       ]
     },
     {
@@ -529,6 +532,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ASVG/Anwendungsregeln718.lean",
         "AustrianLawLean/ASVG/Rezeptgebuehr.lean",
         "AustrianLawLean/ASVG/RezeptgebuehrAufwertung.lean",
         "AustrianLawLean/Faelle/Krankengeldbezug.lean"
@@ -10680,7 +10684,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-30",
       "dateien": [
-        "AustrianLawLean/ASVG/BeitragsrueckstandCorona733.lean"
+        "AustrianLawLean/ASVG/BeitragsrueckstandCorona733.lean",
+        "AustrianLawLean/ASVG/Verzugszinsen59.lean"
       ]
     },
     {
@@ -10914,7 +10919,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-30",
       "dateien": [
-        "AustrianLawLean/ASVG/Anwendungsregeln718.lean"
+        "AustrianLawLean/ASVG/Anwendungsregeln718.lean",
+        "AustrianLawLean/ASVG/Kostenerstattung.lean"
       ]
     },
     {

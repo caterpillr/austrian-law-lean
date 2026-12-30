@@ -4,7 +4,10 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # ASVG: Anwendungsregeln der Novellen 2018 bis 2022, die noch entscheiden (§§ 718, 734, 747, 752 ASVG)
 
-Fassung: RIS, geltende Fassung vom 30. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 713 (`NOR40201632`), § 714 (`NOR40206245`), § 715 (`NOR40206233`), § 716 (`NOR40210859`), § 717 (`NOR40209619`), § 717b (`NOR40210860`), § 718 (`NOR40276454`), § 719 (`NOR40210862`), § 720 (`NOR40210863`), § 721 (`NOR40210431`), § 722 (`NOR40211785`), § 723 (`NOR40213162`), § 724 (`NOR40213393`), § 725 (`NOR40216115`), § 729 (`NOR40223711`), § 730 (`NOR40219003`), § 731 (`NOR40219005`), § 732 (`NOR40219006`), § 734 (`NOR40233128`), § 743 (`NOR40226703`), § 747 (`NOR40269466`), § 752 (`NOR40232071`), § 753 (`NOR40232073`), § 757 (`NOR40235432`), § 760 (`NOR40239414`), § 761a (`NOR40243312`), § 763 (`NOR40242770`), § 767 (`NOR40243304`), § 772 (`NOR40245136`).
+Fassung: RIS, geltende Fassung vom 30. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 713 (`NOR40201632`), § 714 (`NOR40206245`), § 715 (`NOR40206233`), § 716 (`NOR40210859`), § 717 (`NOR40209619`), § 717b (`NOR40210860`), § 718 (`NOR40276454`), § 719 (`NOR40210862`), § 720 (`NOR40210863`), § 721 (`NOR40210431`), § 722 (`NOR40211785`), § 723 (`NOR40213162`), § 724 (`NOR40213393`), § 725 (`NOR40216115`), § 729 (`NOR40223711`), § 730 (`NOR40219003`), § 731 (`NOR40219005`), § 732 (`NOR40219006`), § 734 (`NOR40233128`), § 743 (`NOR40226703`), § 747 (`NOR40269466`), § 752 (`NOR40232071`), § 753 (`NOR40232073`), § 757 (`NOR40235432`), § 760 (`NOR40239414`), § 761a (`NOR40243312`), § 763 (`NOR40242770`), § 767 (`NOR40243304`), § 772 (`NOR40245136`), § 809 (`NOR40269470`).
+
+§ 747 in dieser Fassung gilt vom 1. April 2025 (§ 809 Abs 1 Z 4) bis 30. März 2027: § 809 Abs 2 setzt ihn mit 31. März 2027 außer
+Kraft. Für andere Tage rechnet das Modul nicht (`offen`); die Vorfassung ist nicht gelesen.
 
 Zitate:
 * **§ 718 Abs 3 ASVG:** „Für die Erstattung von Beiträgen, die vor dem 1. Jänner 2019 entrichtet wurden, sind weiterhin die §§ 70 und 70a in der am 31. Dezember 2019 geltenden Fassung anzuwenden; dies gilt nicht, soweit diese Beiträge zusammen mit Beiträgen, die ab 1. Jänner 2019 entrichtet wurden, für ein bestimmtes Kalenderjahr entrichtet wurden.“
@@ -15,6 +18,7 @@ Zitate:
 * **§ 752 Abs 3 ASVG:** „§ 175 Abs. 1b in der Fassung der Z 2 in der Fassung des Bundesgesetzes BGBl. I Nr. 61/2021 ist auf jene Versicherungsfälle anzuwenden, die vom 11. März 2020 bis 31. März 2021 eingetreten sind.“
 * **§ 747 Abs 2 ASVG:** „ein pauschales Honorar in Höhe von 15 Euro zu bezahlen.“ „Zuzahlungen der Patientinnen und Patienten sind unzulässig.“
 * **§ 747 Abs 3 ASVG:** „ein Honorar in Höhe von fünf Euro pro Vial (Impffläschchen) zu bezahlen.“
+* **§ 809 Abs 2 ASVG:** „§ 747 samt Überschrift tritt mit 31. März 2027 außer Kraft.“
 
 ## Rechtsprechung
 
@@ -86,7 +90,7 @@ Inkrafttretensdaten, die Neuordnung der Versicherungsträger 2019 und 2020 und a
 @nicht-modelliert 10008147/p723/t1: Inkrafttreten mit Kundmachung 2019.
 @nicht-modelliert 10008147/p724/abs1-2: Inkrafttreten von Regeln über die e-card.
 @nicht-modelliert 10008147/p724/abs3: e-cards ohne Lichtbild bis Ende 2020, höchstens drei Jahre gültig; abgelaufen.
-@nicht-modelliert 10008147/p725/t1: § 7 Z 1 lit e ab Juli 2019 auch auf frühere Sachverhalte; nur in damals offenen Verfahren.
+@nicht-modelliert 10008147/p725/t1: § 7 Z 1 lit e ab 1. Juli 2019, auch auf davor verwirklichte Sachverhalte; wen § 7 erfasst, rechnet dieses Modul nicht.
 @nicht-modelliert 10008147/p729/t1: Inkrafttreten mit 2021.
 @nicht-modelliert 10008147/p730/t1: Inkrafttreten mit 2020.
 @nicht-modelliert 10008147/p731/abs1-7: Rechtsnachfolge, Abgaben- und Registerfragen der Zusammenführung der Träger 2020.
@@ -109,10 +113,20 @@ Inkrafttretensdaten, die Neuordnung der Versicherungsträger 2019 und 2020 und a
 @nicht-modelliert 10008147/p767/t1: Inkrafttreten mit 2023.
 @nicht-modelliert 10008147/p772/t1: Inkrafttreten mit 2023.
 
+@nicht-modelliert 10008147/p809/abs1/satz1: Einleitung zum Inkrafttreten.
+@nicht-modelliert 10008147/p809/abs1/z1-3: Inkrafttretensdaten von Änderungen 2025 und 2026, außerhalb von § 747.
+@nicht-modelliert 10008147/p809/abs1/z5-6: Rückwirkendes Inkrafttreten von Übergangsregeln zu § 796, außerhalb dieses Moduls.
+@nicht-modelliert 10008147/p809/abs3: Rezeptgebühr 2026 nicht vervielfacht; außerhalb dieses Moduls (`ASVG.Rezeptgebuehr`).
+@nicht-modelliert 10008147/p809/abs4: Obergrenze der Rezeptgebühren 2026 bis 2029; außerhalb dieses Moduls.
+@nicht-modelliert 10008147/p809/abs5/satz1-2: Vorlagefristen der Gesundheitskasse gegenüber dem Bund für den Kostenersatz; Behördenfrist.
+@nicht-modelliert 10008147/p809/abs6/satz1-2: Krankenversicherungsbeitrag 2025 bei Ausgleichszulage; Jahr vorbei.
+@nicht-modelliert 10008147/p809/abs7/satz1-2: Einrichtung eines Gesundheitsreformfonds; Gesetzesauftrag.
+@nicht-modelliert 10008147/p809/abs8/satz1-2: Evaluierungsauftrag an das Ministerium.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 718, 734, 747, 752 ASVG | `asvg_erstattung_alt`, `asvg_fassung131_ohne_verordnung`, `asvg_telearbeit_zeitraum`
+-- Modultabelle: §§ 718, 734, 747, 752, 809 ASVG | `asvg_erstattung_alt`, `asvg_fassung131_ohne_verordnung`, `asvg_telearbeit_zeitraum`, `asvg_impfung747_zeit`
 
 namespace AustrianLawLean.ASVG.Anwendungsregeln718
 
@@ -200,30 +214,66 @@ theorem asvg_telearbeit_zeitraum :
 
 /-! ## Impfung gegen SARS-CoV-2 -/
 
-/-- § 747 Abs 1, 2 Satz 2 und 2a: Darf von der geimpften Person eine Zuzahlung verlangt werden? Impfung im niedergelassenen
-    Bereich, in einem Ambulatorium oder einer öffentlichen Impfstelle mit dem vom Bund zur Verfügung gestellten und
-    finanzierten Impfstoff. Ohne diesen Impfstoff sagt § 747 nichts (`offen`).
+/-- Wo geimpft wird. -/
+inductive Impfstelle where
+  /-- Niedergelassene Ärztin, niedergelassener Arzt, Gruppenpraxis oder Primärversorgungseinheit (§ 747 Abs 1). -/
+  | niedergelassen
+  /-- Selbständiges Ambulatorium (§ 747 Abs 1). -/
+  | ambulatorium
+  /-- Von einem Bundesland oder einer Gemeinde eingerichtete öffentliche Impfstelle (§ 747 Abs 2a). -/
+  | oeffentlich
+  /-- Jede andere Stelle, etwa Spital oder Betrieb: § 747 nennt sie nicht. -/
+  | sonst
+  deriving DecidableEq, Repr
+
+/-- § 809 Abs 1 Z 4 und Abs 2: Der gelesene § 747 gilt vom 1. April 2025 bis 30. März 2027.
+    @key 10008147/p809/abs1/z4
+    @key 10008147/p809/abs2 -/
+def gelesen747 (tag : Datum) : Bool := Datum.le ⟨2025, 4, 1⟩ tag && Datum.lt tag ⟨2027, 3, 31⟩
+
+/-- § 747 Abs 1, 2 Satz 2 und 2a: Darf von der geimpften Person eine Zuzahlung verlangt werden? `nein` nur am Tag des Geltungszeitraums
+    bei einer genannten Stelle und dem vom Bund zur Verfügung gestellten und finanzierten Impfstoff; sonst sagt § 747 nichts
+    (`offen`).
     @key 10008147/p747/abs1
     @key 10008147/p747/abs2/satz2
     @key 10008147/p747/abs2a -/
-def zuzahlung747 (bundesimpfstoff : Bool) : Wertung := if bundesimpfstoff then .nein else .offen
+def zuzahlung747 (tag : Datum) (stelle : Impfstelle) (bundesimpfstoff : Bool) : Wertung :=
+  if gelesen747 tag && stelle != .sonst && bundesimpfstoff then .nein else .offen
 
 /-- Wer die Leistung erbringt. -/
 inductive Impfleistung where
-  /-- Ärztin, Gruppenpraxis, Primärversorgungseinheit, Ambulatorium oder öffentliche Impfstelle: je Impfung. -/
-  | impfungen (anzahl : Nat)
+  /-- Eine Impfstelle: je Impfung. -/
+  | impfungen (stelle : Impfstelle) (anzahl : Nat)
   /-- Öffentliche Apotheke: je Vial bezogenen Impfstoffs. -/
   | apothekenVials (anzahl : Nat)
 
-/-- § 747 Abs 2 Satz 1, Abs 2a und 3: Honorar der Österreichischen Gesundheitskasse in Cent.
+/-- § 747 Abs 2 Satz 1, Abs 2a und 3: Honorar der Österreichischen Gesundheitskasse in Cent. `none` außerhalb des
+    Geltungszeitraums, ohne Bundesimpfstoff oder bei einer nicht genannten Stelle: dazu sagt § 747 nichts.
     @key 10008147/p747/abs2/satz1
     @key 10008147/p747/abs3 -/
-def honorar747 : Impfleistung → Nat
-  | .impfungen n => 1500 * n
-  | .apothekenVials n => 500 * n
+def honorar747 (tag : Datum) (bundesimpfstoff : Bool) (l : Impfleistung) : Option Nat :=
+  if !(gelesen747 tag && bundesimpfstoff) then none else
+  match l with
+  | .impfungen stelle n => if stelle = .sonst then none else some (1500 * n)
+  | .apothekenVials n => some (500 * n)
 
 theorem asvg_impfung747 :
-    zuzahlung747 true = .nein ∧ zuzahlung747 false = .offen ∧ honorar747 (.impfungen 3) = 4500 ∧
-    honorar747 (.apothekenVials 3) = 1500 := by decide
+    zuzahlung747 ⟨2026, 12, 30⟩ .niedergelassen true = .nein ∧ zuzahlung747 ⟨2026, 12, 30⟩ .ambulatorium true = .nein ∧
+    zuzahlung747 ⟨2026, 12, 30⟩ .oeffentlich true = .nein ∧ zuzahlung747 ⟨2026, 12, 30⟩ .sonst true = .offen ∧
+    zuzahlung747 ⟨2026, 12, 30⟩ .niedergelassen false = .offen ∧
+    honorar747 ⟨2026, 12, 30⟩ true (.impfungen .niedergelassen 3) = some 4500 ∧
+    honorar747 ⟨2026, 12, 30⟩ true (.impfungen .oeffentlich 1) = some 1500 ∧
+    honorar747 ⟨2026, 12, 30⟩ true (.impfungen .sonst 3) = none ∧
+    honorar747 ⟨2026, 12, 30⟩ false (.impfungen .niedergelassen 3) = none ∧
+    honorar747 ⟨2026, 12, 30⟩ true (.apothekenVials 3) = some 1500 ∧
+    honorar747 ⟨2026, 12, 30⟩ false (.apothekenVials 3) = none := by decide +kernel
+
+/-- Grenztage: ab 1. April 2025 und bis 30. März 2027; davor und danach offen. -/
+theorem asvg_impfung747_zeit :
+    zuzahlung747 ⟨2025, 3, 31⟩ .niedergelassen true = .offen ∧ zuzahlung747 ⟨2025, 4, 1⟩ .niedergelassen true = .nein ∧
+    zuzahlung747 ⟨2027, 3, 30⟩ .niedergelassen true = .nein ∧ zuzahlung747 ⟨2027, 3, 31⟩ .niedergelassen true = .offen ∧
+    honorar747 ⟨2025, 3, 31⟩ true (.apothekenVials 1) = none ∧ honorar747 ⟨2025, 4, 1⟩ true (.apothekenVials 1) = some 500 ∧
+    honorar747 ⟨2027, 3, 30⟩ true (.apothekenVials 1) = some 500 ∧ honorar747 ⟨2027, 3, 31⟩ true (.apothekenVials 1) = none := by
+  decide +kernel
 
 end AustrianLawLean.ASVG.Anwendungsregeln718

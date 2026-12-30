@@ -20,23 +20,40 @@ Zitate:
 
 ## Rechtsprechung
 
-Abgefragt am 30. Dezember 2026 (OGH, Justiz, Rechtssätze): ‚ASVG §726‘ (1 Treffer), ‚ASVG §736‘ und ‚ASVG §745‘ (je 0), Suchworte ‚540 Beitragsmonate‘ und ‚Schwerarbeit UND Kurzarbeit‘ (je 0). Entscheidungstexte nur zu 10ObS83/21k gelesen. VwGH und VfGH nicht abgefragt.
+Abgefragt am 30. Dezember 2026 (OGH, Justiz, Rechtssätze): ‚ASVG §726‘ (1 Treffer), ‚ASVG §736‘ und ‚ASVG §745‘ (je 0), Suchworte ‚540 Beitragsmonate‘ und ‚Schwerarbeit UND Kurzarbeit‘ (je 0). Entscheidungstexte zu 10ObS83/21k (auszugsweise), 10ObS118/21g und 10ObS35/23d gelesen.
+VwGH und VfGH nicht abgefragt.
+
+* **OGH 10ObS118/21g** (16. 11. 2021, `ECLI:AT:OGH0002:2021:010OBS00118.21G.1116.000`), Rz 19 und 21: Die Abschlagsfreiheit des
+  § 236 Abs 4b gilt bei allen Pensionsarten (auch Schwerarbeit, Sonderruhegeld, geminderte Arbeitsfähigkeit) und nur für Pensionen
+  mit Stichtag ab 1. Jänner 2020.
+* **OGH 10ObS35/23d** (25. 4. 2023, `ECLI:AT:OGH0002:2023:010OBS00035.23D.0425.000`, Zurückweisung der außerordentlichen
+  Revision): 537 Beitragsmonate aus Erwerbstätigkeit und acht Monate Ersatzzeit für den Präsenzdienst reichen nicht; der Beschluss
+  verweist auf 10ObS175/21i (zur gleichartigen Regel des GSVG) und 10ObS24/22k (beide nicht gelesen). Ersatzzeiten für den
+  Zivildienst stehen in denselben Ziffern (§ 227 Abs 1 Z 7 und 8 ASVG); die Gleichbehandlung ist aus dem Wortlaut von § 236 Abs 4b
+  („auf Grund einer Erwerbstätigkeit“) erschlossen, der Beschluss spricht nur vom Präsenzdienst.
 
 * **OGH RS0133765** (10ObS83/21k; `ECLI:AT:OGH0002:2021:RS0133765`): »Nach dem Übergangsrecht (§ 726 Abs 3 ASVG) kann einem Versicherten aufgrund eines Günstigkeitsvergleichs ein die Ausgleichszulage ergänzender Ausgleichszulagenbonus oder ein eine geringe Pensionsleistung verbessernder Pensionsbonus zustehen, selbst wenn die Berechnung nach § 299a ASVG keinen Bonusanspruch ergäbe.« Die Entscheidung liest § 726 Abs 3 nicht als Weitergeltung des alten Richtsatzes, sondern als Parallelrechnung; für den Vergleich 2020 hat sie den alten Richtsatz mit dem Faktor 1,036 aufgewertet (1.235,47 € gegen Pension samt Kinderzuschuss 1.200,35 €, Unterschied 35,12 €). Das Modell verlangt die Alt-Höhe als Eingabe.
 
 ## Spannungen
 
 **Wortlaut:**
-* § 745 Abs 4 nennt „Anspruchsvoraussetzungen nach § 236 Abs. 4b“. Der Absatz selbst verlangt nur die 540 Monate. Ob mit den Voraussetzungen mehr gemeint ist, sagt der Text nicht; Materialien nicht gelesen.
+* § 745 Abs 4 nennt „Anspruchsvoraussetzungen nach § 236 Abs. 4b“. Der Absatz selbst verlangt nur die 540 Monate. Ob mit den
+  Voraussetzungen mehr gemeint ist, etwa auch das Antrittsalter bis Ende 2021, sagt der Text nicht. Das Modell folgt der ersten
+  Lesart; Gegenlesart: Auch das Alter muss bis 31. Dezember 2021 erreicht sein, dann wäre bei späterem Antritt nichts verschont.
+* „dabei nicht anzuwenden“ (§§ 262a und 286a): Das Modell schließt den Frühstarterbonus für jeden aus, der die 540 Monate hat.
+  Gegenlesart: „dabei“ meint nur Fälle, in denen § 236 Abs 4b tatsächlich etwas bewirkt; wer ohnehin keinen Abschlag hätte (etwa
+  bei Antritt zum Regelpensionsalter), behielte den Bonus. Materialien zu BGBl. I Nr. 28/2021 nicht gelesen.
 
 ## Befunde
 
-* Wer die 540 Monate bis Ende 2021 hatte, bleibt auch bei späterem Stichtag ohne Abschlag, erhält dann aber keinen Frühstarterbonus (`asvg_verschont_ohne_bonus`).
+* Nach dem Wortlaut bleibt, wer die 540 Monate bis Ende 2021 hatte, auch bei späterem Stichtag ohne Abschlag und erhält keinen
+  Frühstarterbonus (`asvg_verschont_ohne_bonus`); beide Folgen sind Lesarten, siehe Spannungen.
 * Zählt ein Kurzarbeitsmonat ohne Schwerarbeit nicht mit, können ältere Schwerarbeitsmonate in die Rahmenfrist rücken (`asvg_kurzarbeit_rettet_schwerarbeit`).
 
 ## Annahmen
 
-* Die Monatszahlen nach § 236 Abs 4b sind die bis zum Stichtag, höchstens bis zum 31. Dezember 2021 erworbenen; Kindererziehungsmonate sind nur solche, die sich nicht mit Erwerbsmonaten decken.
+* Die Monatszahlen nach § 236 Abs 4b sind die bis zum Stichtag, höchstens bis zum 31. Dezember 2021 erworbenen; Kindererziehungsmonate sind nur solche, die sich nicht mit Erwerbsmonaten decken. Ersatz- und Teilversicherungszeiten für Präsenz- und
+  Zivildienst sind weder Erwerbs- noch Kindererziehungsmonate (10ObS35/23d für den Präsenzdienst).
 * Die Lesart, dass „Anspruchsvoraussetzungen“ in § 745 Abs 4 allein die 540 Monate sind, folgt dem Wortlaut von § 236 Abs 4b.
 * Die Monatsliste nach § 736 Abs 10 läuft vom Monat vor dem Stichtag rückwärts.
 
@@ -51,7 +68,7 @@ Die Pensionsanpassungen 2019 bis 2022 und die Einmalzahlung 2022 sind in den lau
 @nicht-modelliert 10008147/p726/abs4: Evaluierungsauftrag an die Ministerin, bis 2021 zu erfüllen.
 @nicht-modelliert 10008147/p727/abs1/satz1: Einleitung zum Inkrafttreten.
 @nicht-modelliert 10008147/p727/abs1/z1: Inkrafttreten mit 1. Jänner 2020, als Beginn in `verschonung` berücksichtigt.
-@nicht-modelliert 10008147/p727/abs1/z2: Rückwirkendes Inkrafttreten einer Vorschrift über Betriebspensionen mit 2019.
+@nicht-modelliert 10008147/p727/abs1/z2: Rückwirkendes Inkrafttreten (1. September 2019) des § 689 Abs 9: keine Säumniszuschläge für bestimmte Meldeverstöße 2019 und 2020.
 @nicht-modelliert 10008147/p727/abs2: Richtsatz des Jahres 2020 mit Faktor 1,036; für 2020 abgeschlossen.
 @nicht-modelliert 10008147/p736/abs9: Ausnahme vom Wegfall der Alterspension auch für 2022 (§ 32 APG), befristet bis 2023.
 @nicht-modelliert 10008147/p736/abs10/satz2: Anmerkung des RIS zu einer nicht durchführbaren Novellenanweisung.
@@ -95,6 +112,7 @@ inductive Verschonung where
 
 /-- § 745 Abs 4 und § 236 Abs 4b (Stand 2021): 540 Beitragsmonate aus Erwerbstätigkeit, bis zu 60 Monate Kindererziehung
     mitgezählt. `erwerb` und `kindererziehung` sind die bis zum Stichtag, höchstens bis 31. Dezember 2021 erworbenen Monate.
+    Präsenz- und Zivildienst zählen nicht (10ObS35/23d) und gehören in keine der beiden Zahlen.
     @key 10008147/p745/abs4 -/
 def verschonung (stichtag : Datum) (erwerb kindererziehung : Nat) : Verschonung :=
   if Datum.lt stichtag ⟨2020, 1, 1⟩ then .nochNichtInKraft
@@ -125,6 +143,11 @@ theorem asvg_verschonung_grenzen :
     verschonung ⟨2026, 3, 1⟩ 540 0 = .frei ∧ verschonung ⟨2026, 3, 1⟩ 539 0 = .keine ∧
     verschonung ⟨2026, 3, 1⟩ 480 60 = .frei ∧ verschonung ⟨2026, 3, 1⟩ 479 100 = .keine ∧
     verschonung ⟨2020, 1, 1⟩ 540 0 = .frei ∧ verschonung ⟨2019, 12, 31⟩ 540 0 = .nochNichtInKraft := by decide
+
+/-- 10ObS35/23d: 537 Erwerbsmonate und 8 Monate Präsenzdienst reichen nicht, denn der Präsenzdienst geht in keine der beiden
+    Zahlen ein; als Erwerbsmonate gezählt (537 + 8) wäre die Schwelle überschritten. -/
+theorem asvg_praesenzdienst_zaehlt_nicht :
+    verschonung ⟨2021, 12, 1⟩ 537 0 = .keine ∧ verschonung ⟨2021, 12, 1⟩ (537 + 8) 0 = .frei := by decide
 
 theorem asvg_pensionNach_varianten :
     pensionNach .frei .korridor 24 100000 = some 100000 ∧ pensionNach .keine .korridor 24 100000 = some 89800 ∧
@@ -190,8 +213,8 @@ theorem asvg_kurzarbeit_mit_schwerarbeit :
 def bonus726 (altAnspruch : Bool) (antrag : Option Datum) (neu alt : Nat) : Nat :=
   if altAnspruch && antrag.any (fun d => Datum.le d ⟨2020, 12, 31⟩) then max neu alt else neu
 
-/-- Zahlen aus 10ObS83/21k (alte Höhe 35,12 €, neuer Bonus 28,80 €): die alte Höhe gilt nur mit Anspruch und Antrag bis
-    Ende 2020. -/
+/-- Beispielwerte aus 10ObS83/21k: 35,12 € ist die dort errechnete alte Höhe, 28,80 € der vom Kläger selbst errechnete Betrag
+    (Rz 27), über den der OGH nicht entschieden hat. Die alte Höhe gilt nur mit Anspruch und Antrag bis Ende 2020. -/
 theorem asvg_bonus726_guenstiger :
     bonus726 true (some ⟨2020, 12, 31⟩) 2880 3512 = 3512 ∧ bonus726 true (some ⟨2021, 1, 1⟩) 2880 3512 = 2880 ∧
     bonus726 false (some ⟨2020, 3, 1⟩) 2880 3512 = 2880 ∧ bonus726 true none 2880 3512 = 2880 ∧

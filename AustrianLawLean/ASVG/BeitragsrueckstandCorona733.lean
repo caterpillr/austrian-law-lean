@@ -1,11 +1,11 @@
 import AustrianLawLean.ASVG.Verzugszinsen59
 
 /-!
-# ASVG: Beitragsrückstände aus der COVID-19-Zeit (§§ 733, 746 Abs 4 ASVG)
+# ASVG: Beitragsrückstände aus der COVID-19-Zeit (§ 733 ASVG)
 
 Fassung: RIS, geltende Fassung vom 30. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 733 (`NOR40241549`), § 736 (`NOR40253582`), § 737 (`NOR40223705`), § 738 (`NOR40223713`), § 746 (`NOR40253583`), § 749 (`NOR40230585`), § 751 (`NOR40241552`), § 754 (`NOR40232077`), § 755 (`NOR40234363`), § 756 (`NOR40233444`), § 758 (`NOR40238061`), § 761 (`NOR40253584`), § 768 (`NOR40250323`), § 769 (`NOR40244696`), § 770 (`NOR40250324`), § 773 (`NOR40248138`).
 
-Ergänzt `ASVG.Verzugszinsen59`, das die Stundungen und den ermäßigten Satz bisher nicht rechnet.
+Ergänzt `ASVG.Verzugszinsen59` um die Stundungen. Den ermäßigten Zinssatz des § 746 Abs 4 rechnet `Verzugszinsen59.zinssatzBp`.
 
 Zitate:
 * **§ 733 Abs 1 ASVG:** „sind die Beiträge für die Beitragszeiträume Februar, März und April 2020 verzugszinsenfrei zu stunden.“
@@ -14,7 +14,6 @@ Zitate:
 * **§ 733 Abs 11 ASVG:** „Die während der Stundungs- sowie der Teil- und Ratenzahlungszeiträume nach den Abs. 7 bis 8c geleisteten Zahlungen können weder nach der Insolvenzordnung, RGBl. Nr. 337/1914, noch nach der Anfechtungsordnung, RGBl. Nr. 337/1914, angefochten werden.“
 * **§ 733 Abs 12 Satz 1 ASVG:** „schuldet der Insolvenz-Entgelt-Fonds für die Beitragszeiträume Februar 2020 bis Mai 2021 dem zur Beitragseinhebung zuständigen Krankenversicherungsträger Dienstnehmerbeitragsanteile für nach § 733 gestundete Beiträge oder offene Ratenzahlungen, soweit diese bis längstens vier Jahre vor der Eröffnung des Insolvenzverfahrens“
 * **§ 733 Abs 12 Satz 2 ASVG:** „Mit Eröffnung eines Insolvenzverfahrens oder Abweisung mangels kostendeckenden Vermögens sind durch Stundung oder Ratenzahlungen noch offene Beiträge sofort zu zahlen.“
-* **§ 746 Abs 4 ASVG:** „Abweichend von § 59 Abs. 1 dritter Satz berechnet sich der Hundertsatz der rückständigen Beiträge im Zeitraum vom 1. Juli 2021 bis zum 30. September 2022 aus dem Basiszinssatz zuzüglich zwei Prozentpunkten.“
 
 ## Rechtsprechung
 
@@ -37,7 +36,6 @@ Abgefragt am 30. Dezember 2026 (OGH, Justiz): ‚ASVG §733‘ (2 Treffer, beide
 
 ## Annahmen
 
-* Der Basiszinssatz ist Eingabe in Basispunkten; wie in `ASVG.Verzugszinsen59` zählt der Stand vom 31. Oktober des Vorjahres.
 * „bis längstens vier Jahre vor der Eröffnung … rückständig“: der Rückstand besteht höchstens vier Jahre vor der Eröffnung.
 * `faelligNachVerguetung` setzt den Anspruch auf Beihilfe, Erstattung oder Vergütung und deren Auszahlung voraus.
 * Als Eröffnung nach Abs 12 gilt auch die Abweisung mangels Vermögens und jeder nach § 1 Abs 1 IESG gleichgestellte Zeitpunkt.
@@ -50,6 +48,7 @@ Abgefragt am 30. Dezember 2026 (OGH, Justiz): ‚ASVG §733‘ (2 Treffer, beide
 ## Nicht modelliert
 
 Die Stundungen, Raten und Eintreibungssperren der Jahre 2020 bis 2022 sind ausgelaufen; offene Beträge sind gewöhnliche Rückstände.
+Was der Insolvenz-Entgelt-Fonds außerhalb der Ausnahme des § 733 Abs 12 nach § 13a Abs 2 IESG schuldet.
 
 ## Stellen
 
@@ -103,7 +102,7 @@ Die Stundungen, Raten und Eintreibungssperren der Jahre 2020 bis 2022 sind ausge
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 733, 746 ASVG, OGH RS0134278, RS0134282 | `asvg_zinssatz746_fenster`, `asvg_anfechtung_nur_abs7bis8c`, `asvg_ief_vier_jahre`
+-- Modultabelle: §§ 733, 746 ASVG, OGH RS0134278, RS0134282 | `asvg_zinsfrei733_grenzen`, `asvg_anfechtung_nur_abs7bis8c`, `asvg_ief_vier_jahre`
 
 namespace AustrianLawLean.ASVG.BeitragsrueckstandCorona733
 
@@ -113,8 +112,9 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 /-! ## Zinsen -/
 
 /-- § 733 Abs 1, 2, 5 und 7 Satz 1: Sind die Beiträge eines Zeitraums am Tag verzugszinsenfrei gestundet? Nur Februar bis April
-    2020, bis 30. Juni 2021; `betroffen`: Unternehmen nach Abs 1; sonst braucht es die Stundung auf Antrag (Abs 2). Für andere
-    Zeiträume und spätere Tage sagt § 733 nichts (`offen`, § 59 ist zu prüfen).
+    2020, bis 30. Juni 2021; `betroffen`: Unternehmen nach Abs 1; sonst braucht es die Stundung auf Antrag (Abs 2). Die Funktion
+    rechnet nur Abs 1, 2, 5 und 7: für andere Zeiträume und spätere Tage ist das Ergebnis `offen` (§ 59 und Abs 9 sind zu prüfen; Abs 9
+    macht Beiträge mit Anspruch auf Beihilfe, Erstattung oder Vergütung verzugszinsenfrei).
     @key 10008147/p733/abs1
     @key 10008147/p733/abs2
     @key 10008147/p733/abs5/satz1
@@ -123,22 +123,6 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 def zinsfrei733 (betroffen stundungGewaehrt : Bool) (jahr monat : Nat) (tag : Datum) : Wertung :=
   if decide (jahr = 2020 ∧ 2 ≤ monat ∧ monat ≤ 4) && Datum.le tag ⟨2021, 6, 30⟩ && (betroffen || stundungGewaehrt)
   then .ja else .offen
-
-/-- § 746 Abs 4: Hundertsatz der rückständigen Beiträge in Basispunkten am Tag: vom 1. Juli 2021 bis 30. September 2022
-    Basiszinssatz plus 2 Prozentpunkte, sonst § 59 Abs 1 (`Verzugszinsen59.zinssatzBp`).
-    @key 10008147/p746/abs4 -/
-def zinssatzAmTag (tag : Datum) (basisBpAm : Datum → Option Int) : Option Int :=
-  if Datum.le ⟨2021, 7, 1⟩ tag && Datum.le tag ⟨2022, 9, 30⟩ then (basisBpAm ⟨tag.jahr - 1, 10, 31⟩).map (· + 200)
-  else Verzugszinsen59.zinssatzBp tag.jahr basisBpAm
-
-/-- Mit Basiszinssatz −0,62 % (Beispielwert) gilt im Fenster 1,38 %, davor und danach 3,38 %. -/
-theorem asvg_zinssatz746_fenster :
-    zinssatzAmTag ⟨2021, 6, 30⟩ (fun _ => some (-62)) = some 338 ∧
-    zinssatzAmTag ⟨2021, 7, 1⟩ (fun _ => some (-62)) = some 138 ∧
-    zinssatzAmTag ⟨2022, 9, 30⟩ (fun _ => some (-62)) = some 138 ∧
-    zinssatzAmTag ⟨2022, 10, 1⟩ (fun _ => some (-62)) = some 338 ∧
-    zinssatzAmTag ⟨2022, 1, 1⟩ (fun d => if d = ⟨2021, 10, 31⟩ then some 0 else none) = some 200 ∧
-    zinssatzAmTag ⟨2022, 1, 1⟩ (fun _ => none) = none := by decide +kernel
 
 theorem asvg_zinsfrei733_grenzen :
     zinsfrei733 true false 2020 2 ⟨2021, 6, 30⟩ = .ja ∧ zinsfrei733 false true 2020 4 ⟨2020, 9, 1⟩ = .ja ∧
@@ -198,12 +182,15 @@ theorem asvg_anfechtung_nur_abs7bis8c :
 
 /-! ## § 733 Abs 12: Insolvenz -/
 
-/-- § 733 Abs 12 Satz 1: Schuldet der Insolvenz-Entgelt-Fonds die Dienstnehmeranteile? Beitragszeiträume Februar 2020 bis
-    Mai 2021, nach § 733 gestundet oder in offener Ratenzahlung, Rückstand höchstens vier Jahre vor der Eröffnung.
+/-- § 733 Abs 12 Satz 1: Schuldet der Insolvenz-Entgelt-Fonds die Dienstnehmeranteile nach dieser Ausnahme? Beitragszeiträume
+    Februar 2020 bis Mai 2021, nach § 733 gestundet oder in offener Ratenzahlung, Rückstand höchstens vier Jahre vor der Eröffnung:
+    `ja`. Außerhalb der Ausnahme `offen`: dann gilt § 13a Abs 2 IESG (dort nicht gerechnet), nach dem der Fonds ebenfalls schulden
+    kann.
     @key 10008147/p733/abs12/satz1 -/
-def iefSchuldet (jahr monat : Nat) (gestundetOderRaten : Bool) (rueckstandSeit eroeffnung : Datum) : Bool :=
-  decide ((jahr = 2020 ∧ 2 ≤ monat ∧ monat ≤ 12) ∨ (jahr = 2021 ∧ 1 ≤ monat ∧ monat ≤ 5)) && gestundetOderRaten &&
-    Datum.le eroeffnung (rueckstandSeit.plusJahre 4)
+def iefSchuldet (jahr monat : Nat) (gestundetOderRaten : Bool) (rueckstandSeit eroeffnung : Datum) : Wertung :=
+  if decide ((jahr = 2020 ∧ 2 ≤ monat ∧ monat ≤ 12) ∨ (jahr = 2021 ∧ 1 ≤ monat ∧ monat ≤ 5)) && gestundetOderRaten &&
+      Datum.le eroeffnung (rueckstandSeit.plusJahre 4)
+  then .ja else .offen
 
 /-- § 733 Abs 12 Satz 2: Mit der Eröffnung oder Abweisung mangels Vermögens ist sofort zu zahlen; sonst zum vereinbarten Termin.
     @key 10008147/p733/abs12/satz2 -/
@@ -213,11 +200,11 @@ def faelligBeiInsolvenz (termin : Datum) (eroeffnung : Option Datum) : Datum :=
   | none => termin
 
 theorem asvg_ief_vier_jahre :
-    iefSchuldet 2020 2 true ⟨2023, 6, 1⟩ ⟨2027, 6, 1⟩ = true ∧ iefSchuldet 2020 2 true ⟨2023, 6, 1⟩ ⟨2027, 6, 2⟩ = false ∧
-    iefSchuldet 2021 5 true ⟨2024, 1, 1⟩ ⟨2026, 1, 1⟩ = true ∧ iefSchuldet 2021 6 true ⟨2024, 1, 1⟩ ⟨2026, 1, 1⟩ = false ∧
-    iefSchuldet 2020 1 true ⟨2024, 1, 1⟩ ⟨2026, 1, 1⟩ = false ∧ iefSchuldet 2020 3 false ⟨2024, 1, 1⟩ ⟨2026, 1, 1⟩ = false ∧
-    iefSchuldet 2020 12 true ⟨2024, 1, 1⟩ ⟨2026, 1, 1⟩ = true ∧ iefSchuldet 2020 13 true ⟨2024, 1, 1⟩ ⟨2026, 1, 1⟩ = false ∧
-    iefSchuldet 2021 1 true ⟨2024, 1, 1⟩ ⟨2026, 1, 1⟩ = true ∧ iefSchuldet 2021 0 true ⟨2024, 1, 1⟩ ⟨2026, 1, 1⟩ = false := by
+    iefSchuldet 2020 2 true ⟨2023, 6, 1⟩ ⟨2027, 6, 1⟩ = .ja ∧ iefSchuldet 2020 2 true ⟨2023, 6, 1⟩ ⟨2027, 6, 2⟩ = .offen ∧
+    iefSchuldet 2021 5 true ⟨2024, 1, 1⟩ ⟨2026, 1, 1⟩ = .ja ∧ iefSchuldet 2021 6 true ⟨2024, 1, 1⟩ ⟨2026, 1, 1⟩ = .offen ∧
+    iefSchuldet 2020 1 true ⟨2024, 1, 1⟩ ⟨2026, 1, 1⟩ = .offen ∧ iefSchuldet 2020 3 false ⟨2024, 1, 1⟩ ⟨2026, 1, 1⟩ = .offen ∧
+    iefSchuldet 2020 12 true ⟨2024, 1, 1⟩ ⟨2026, 1, 1⟩ = .ja ∧ iefSchuldet 2020 13 true ⟨2024, 1, 1⟩ ⟨2026, 1, 1⟩ = .offen ∧
+    iefSchuldet 2021 1 true ⟨2024, 1, 1⟩ ⟨2026, 1, 1⟩ = .ja ∧ iefSchuldet 2021 0 true ⟨2024, 1, 1⟩ ⟨2026, 1, 1⟩ = .offen := by
   decide +kernel
 
 theorem asvg_faellig_insolvenz :
