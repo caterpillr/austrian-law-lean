@@ -70,8 +70,7 @@ Schischulbewilligungen; sie wären eine Eingabe.
   Entziehung) stehen in `NOeSportG.Fortbetrieb`.
 * § 26 Abs 2 (Ausbildungsinhalte, Katalog) und Abs 3 (Verordnung der Landesregierung, nicht gelesen); § 26 Abs 1 nur als notwendige Bedingung (siehe `schilehrerNichtAusgeschlossen`).
 * § 26a (Sorgfalt im Wintersport, allgemein).
-* §§ 22 bis 25 (NÖ Schilehrerverband), § 27 (Begriff der Bergführertätigkeit), § 28 Abs 2 und 3 (Anlage A.7), §§ 29, 30 (Fortbildung,
-  Erlöschen). § 28 Abs 4 und 5 sowie §§ 30a, 30b stehen in `NOeSportG.Anerkennung`, §§ 30c bis 30h in `NOeSportG.Berufsausweis`.
+* §§ 22 bis 25 (NÖ Schilehrerverband), § 27 (Begriff der Bergführertätigkeit), § 28 Abs 2 und 3 (Anlage A.7), § 29 (Fortbildung), § 30 Abs 1 (Erlöschen). § 28 Abs 4 und 5 sowie §§ 30a, 30b stehen in `NOeSportG.Anerkennung`, §§ 30c bis 30h in `NOeSportG.Berufsausweis`.
 * § 30i (Abwicklung über IMI), § 31 (Ehrungen), § 32 (Strafen bis 2.200 Euro), § 35, § 36 (Schlussbestimmungen).
 
 ## Gleichheit der Gründe
@@ -116,7 +115,7 @@ structure Bewerber where
   /-- § 15 Abs 2 Z 5: körperliche Eignung. -/
   koerperlichGeeignet : Wertung
   /-- § 15 Abs 2 Z 6 und Abs 3: fachliche Befähigung durch die Abschlussprüfung nach Anlage A.8 (Bergführer: Anlage A.7, § 28 Abs 2).
-  `ja` auch, wenn die Ausübung nach den §§ 30a, 30b wegen anerkannter Ausbildungsnachweise zu gestatten ist (nicht modelliert). -/
+  `ja` auch, wenn die Ausübung nach den §§ 30a, 30b wegen anerkannter Ausbildungsnachweise zu gestatten ist (siehe `NOeSportG.Anerkennung`, hier nicht verknüpft). -/
   fachlichBefaehigt : Wertung
   /-- § 15 Abs 2 Z 6: „praktische Betätigung“ (Wortlaut: „fachliche Befähigung und praktische Betätigung“). -/
   praktischeBetaetigung : Wertung
@@ -176,6 +175,12 @@ def helmRad (geburt stichtag : Datum) (faehrtOderMitgenommen imFreienAusserHausg
     Option Bool :=
   if Datum.lt stichtag ab2015 || strasseMitOeffentlichemVerkehr then none
   else some (faehrtOderMitgenommen && imFreienAusserHausgarten && !Datum.vollendetAmAnfang geburt stichtag 15)
+
+/-- § 30 Abs 2: Ist die Befugnis als Bergführer zu entziehen? Wenn eine Voraussetzung für die Verleihung nach § 28 nachträglich
+weggefallen ist oder die körperliche Sicherheit der Gäste auf Grund erwiesener Tatsachen nicht mehr gewährleistet erscheint.
+`offen` vor dem 1. Jänner 2015. -/
+def bergfuehrerEntzug (stichtag : Datum) (voraussetzungWeggefallen sicherheitNichtGewaehrleistet : Wertung) : Wertung :=
+  if Datum.lt stichtag ab2015 then offen else oder voraussetzungWeggefallen sicherheitNichtGewaehrleistet
 
 /-! ## Sätze -/
 
@@ -278,5 +283,13 @@ example : helmRad ⟨2016, 3, 1⟩ ⟨2026, 6, 1⟩ true true true = none := by 
 example : helmRad ⟨2011, 6, 1⟩ ⟨2026, 6, 1⟩ true true false = some false := by decide
 
 example : helmRad ⟨2016, 3, 1⟩ ⟨2014, 6, 1⟩ true true false = none := by decide
+
+example : bergfuehrerEntzug ⟨2026, 6, 1⟩ ja nein = ja := by decide
+example : bergfuehrerEntzug ⟨2026, 6, 1⟩ nein nein = nein := by decide
+example : bergfuehrerEntzug ⟨2026, 6, 1⟩ offen nein = offen := by decide
+example : bergfuehrerEntzug ⟨2014, 6, 1⟩ ja ja = offen := by decide
+
+/-- Beispiel (Rad, Vortag des 15. Geburtstags): die Pflicht besteht noch. -/
+example : helmRad ⟨2011, 6, 2⟩ ⟨2026, 6, 1⟩ true true false = some true := by decide
 
 end AustrianLawLean.NOeSportG.Befugnisse

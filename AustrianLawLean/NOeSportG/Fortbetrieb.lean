@@ -2,11 +2,11 @@ import AustrianLawLean.NOeSportG.Befugnisse
 import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
-# NÖ Sportgesetz: Schischule im laufenden Betrieb, Vertretung, Fortbetrieb und Entziehung (§§ 17 bis 21)
+# NÖ Sportgesetz: Schischule im laufenden Betrieb, Vertretung, Fortbetrieb und Entziehung (§§ 16 bis 22)
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Landesrecht Niederösterreich, Stand 29. Dezember 2026 (Gesetzesnummer 20000652). § 17 (`LNO40005850`), § 18
+Fassung: RIS, Landesrecht Niederösterreich, Stand 29. Dezember 2026 (Gesetzesnummer 20000652). § 16 (`LNO40005849`), § 22 (`LNO40005855`), § 17 (`LNO40005850`), § 18
 (`LNO40005851`), § 19 (`LNO40005852`), § 20 (`LNO40005853`) und § 21 (`LNO40005854`) gelten seit 1. Jänner 2015 in diesem Wortlaut.
 
 Zitate (wörtlich):
@@ -14,6 +14,10 @@ Zitate (wörtlich):
   dürfen im Zeitpunkt der Einbringung des Antrages nicht älter als drei Monate sein.“
 * **§ 17 Abs 2**: „diese sind von der Einbringung des Ansuchens mit der Aufforderung zu verständigen innerhalb von sechs Wochen
   Stellung zu nehmen.“
+* **§ 16 Abs 2**: „Aufnahmen von Schischülern durch eine Schischule in einem anderen als dem in ihrer Bewilligung bestimmten
+  Schischulgebiet sind unzulässig.“
+* **§ 22 Abs 4**: „Die Zugehörigkeit zum NÖ Schilehrerverband beginnt mit der Tätigkeit an einer Schischule und endet mit Ablauf des
+  Verbandsjahres (30. September), in dem letztmalig eine Tätigkeit an einer Schischule ausgeübt wurde.“
 * **§ 18 Abs 1**: „Die Aufnahme, die vorübergehende oder dauernde Einstellung sowie die Wiederaufnahme des Betriebes der Schischule
   sind der Bezirksverwaltungsbehörde vom Bewilligungsinhaber binnen zwei Wochen anzuzeigen.“
 * **§ 19**: „Die Bewilligung kann im Krankheitsfall oder bei rücksichtswürdiger schisport- oder schischulbedingter Verhinderung durch
@@ -56,19 +60,20 @@ Paragraphen nach den Fassungsnachweisen nicht. Die Verweise des § 19 und des §
    gelten sinngemäß und können den Fortbetrieb früher enden lassen (nicht modelliert).
 6. **Geschäftsführer (§ 20 Abs 4).** Für das Ausscheiden von Juni bis September ist der 1. Dezember maßgeblich. Für Mai und Oktober
    ist „zwischen Mai und Oktober“ zweifach lesbar (Monate eingeschlossen oder nicht): Es gelten beide Enden, dazwischen `offen`.
-   Das Ende am freien Tag rückt nach beiden Regeln (die Bestellung ist eine Handlung; Lesart). Die Frist ist keine verfahrensrechtliche
+   Ob das Ende einer solchen Höchstfrist am freien Tag rückt, sagt der Text nicht: Bis zum rechnerischen Tag `ja`, danach bis zum
+   nächsten Werktag (beide Regeln) `offen`. Die Frist ist keine verfahrensrechtliche
    Frist; die Hemmung im Frühjahr 2020 wird nicht angewandt (Lesart). Eine Verlängerung bis zum 1. Dezember ist eine Tatsache
    (bewilligt oder nicht); sie verkürzt die Frist nie.
 7. **Zwei Jahre (§ 19).** Der zweite Jahrestag des Beginns zählt noch (Lesart); es ist ein bloßer Zeitablauf.
 
 ## Nicht modelliert
 
-* § 15a (Gesellschaften), § 16 (Schischulgebiet), § 17 Abs 1 Satz 3 (Beilagen der Gesellschaften), Abs 3 und 4 (Form, Verlautbarung).
+* § 15a (Gesellschaften), § 16 Abs 1 (Bestimmung des Schischulgebiets), § 22 Abs 6 (Höhe des Pflichtbeitrags), § 17 Abs 1 Satz 3 (Beilagen der Gesellschaften), Abs 3 und 4 (Form, Verlautbarung).
 * § 18 Abs 2 bis 4 (Befähigung der Schilehrer, Leitungs- und Auskunftspflicht).
 * § 20 Abs 1 Satz 2 (gemeinschaftliche Ausübung, abweichende Verfügung des Inhabers), Abs 3 (Verweis auf §§ 41 bis 43 GewO 1994).
 * § 21 Abs 1, 3 bis 5 (Zurücklegung, Anhörung, Erlöschen juristischer Personen, Mitteilungen); § 32 (Strafen).
 -/
--- Modultabelle: §§ 17 bis 21 NÖ Sportgesetz (Unterlagen, Anzeigen, Vertreter, Fortbetrieb, Entziehung) | `stellvertreter_gemischt_offen`, `gf_sommer_bis_dezember`
+-- Modultabelle: §§ 16 bis 22 NÖ Sportgesetz (Unterlagen, Anzeigen, Vertreter, Fortbetrieb, Entziehung) | `stellvertreter_gemischt_offen`, `gf_sommer_bis_dezember`
 
 namespace AustrianLawLean.NOeSportG.Fortbetrieb
 
@@ -110,7 +115,7 @@ def persoenlich (b : Bewerber) (stichtag : Datum) : Wertung :=
 /-- § 19: Darf die Schischule am `stichtag` durch den Vertreter `vertreter` ausgeübt werden? `grund` ist die Wertung, ob ein
 Krankheitsfall oder eine rücksichtswürdige Verhinderung vorliegt; die Dauer prüft `vertretungInDerZeit`. -/
 def vertretungZulaessig (grund : Wertung) (vertreter : Bewerber) (stichtag : Datum) : Wertung :=
-  und grund (persoenlich vertreter stichtag)
+  if Datum.lt stichtag fassungAb then offen else und grund (persoenlich vertreter stichtag)
 
 /-- § 19: „für längstens zwei Jahre“: Liegt `tag` noch in den zwei Jahren ab dem Beginn der Vertretung? `none` vor deren Beginn
 oder vor dem 1. Jänner 2015. -/
@@ -173,7 +178,7 @@ def gfEnden (aus : Datum) : Datum × Datum :=
 
 /-- Beginn der auf das Ausscheiden folgenden Schisaison (1. Dezember). -/
 def naechsteSaison (aus : Datum) : Datum :=
-  if Datum.le aus ⟨aus.jahr, 12, 1⟩ then ⟨aus.jahr, 12, 1⟩ else ⟨aus.jahr + 1, 12, 1⟩
+  if Datum.lt aus ⟨aus.jahr, 12, 1⟩ then ⟨aus.jahr, 12, 1⟩ else ⟨aus.jahr + 1, 12, 1⟩
 
 /-- § 20 Abs 4: Darf die Schischule am Tag `tag` ohne neuen Geschäftsführer ausgeübt werden, wenn der alte am `aus` ausgeschieden
 ist? `verlaengert`: die Behörde hat die Frist bis zum Beginn der folgenden Schisaison verlängert. Vor dem Ausscheiden oder vor dem
@@ -185,7 +190,7 @@ def ohneGeschaeftsfuehrer (aus tag : Datum) (verlaengert : Bool) : Wertung :=
     let s := naechsteSaison aus
     let frueh := if verlaengert && Datum.lt e.1 s then s else e.1
     let spaet := if verlaengert && Datum.lt e.2 s then s else e.2
-    if Datum.le tag (Datum.ofTag (endeAvgOderArt5 frueh).frueh) then ja
+    if Datum.le tag frueh then ja
     else if Datum.lt (Datum.ofTag (endeAvgOderArt5 spaet).spaet) tag then nein
     else offen
 
@@ -194,6 +199,20 @@ Z 2: entgegen § 19 kein Vertreter, entgegen § 20 Abs 2 kein Stellvertreter ode
 Z 3: festgestellte Mängel trotz Mahnung und angemessener Nachfrist nicht behoben. -/
 def entziehungsgrund (voraussetzungenErfuellt bestellungUnterblieben maengelNichtBehoben : Wertung) : Wertung :=
   oder (oder (nicht voraussetzungenErfuellt) bestellungUnterblieben) maengelNichtBehoben
+
+/-- § 16 Abs 2: Die Aufnahme von Schischülern durch eine Schischule in einem anderen als dem in ihrer Bewilligung bestimmten
+Schischulgebiet ist unzulässig. `nein` heißt unzulässig; `ja` heißt nur, dass dieses Verbot nicht entgegensteht. `offen` vor dem
+1. Jänner 2015. -/
+def aufnahmeNichtVerboten (stichtag : Datum) (imEigenenGebiet : Bool) : Wertung :=
+  if Datum.lt stichtag ab2015 then offen else ofBool imEigenenGebiet
+
+/-- § 22 Abs 4: Die Zugehörigkeit zum NÖ Schilehrerverband endet mit Ablauf des Verbandsjahres (30. September), in dem letztmalig
+eine Tätigkeit an einer Schischule ausgeübt wurde. Ergebnis: der letzte Tag der Pflichtzugehörigkeit (die freiwillige
+Mitgliedschaft nach Abs 5 ist nicht gerechnet). `none` vor dem 1. Jänner 2015. -/
+def letzterZugehoerigkeitstag (letzteTaetigkeit : Datum) : Option Datum :=
+  if Datum.lt letzteTaetigkeit ab2015 then none
+  else some (if Datum.le letzteTaetigkeit ⟨letzteTaetigkeit.jahr, 9, 30⟩ then ⟨letzteTaetigkeit.jahr, 9, 30⟩
+    else ⟨letzteTaetigkeit.jahr + 1, 9, 30⟩)
 
 /-! ## Sätze -/
 
@@ -265,6 +284,7 @@ example : vertretungZulaessig offen (musterBewerber ⟨2003, 1, 1⟩) ⟨2026, 1
 /-- Die Haftpflicht (Z 7) gehört nicht zu den Voraussetzungen des Vertreters. -/
 example : vertretungZulaessig ja { musterBewerber ⟨2000, 1, 1⟩ with haftpflicht := false } ⟨2026, 1, 1⟩ = ja := by decide
 example : vertretungZulaessig ja (musterBewerber ⟨2000, 1, 1⟩) ⟨2019, 1, 1⟩ = offen := by decide
+example : vertretungZulaessig nein (musterBewerber ⟨2000, 1, 1⟩) ⟨2010, 1, 1⟩ = offen := by decide
 
 example : vertretungInDerZeit ⟨2026, 3, 1⟩ ⟨2028, 3, 1⟩ = some true := by decide
 example : vertretungInDerZeit ⟨2026, 3, 1⟩ ⟨2028, 3, 2⟩ = some false := by decide
@@ -299,8 +319,8 @@ example : saisongrenzeNichtErreicht ⟨2026, 2, 15⟩ ⟨2026, 2, 14⟩ = none :
 /-- Ausscheiden am 15. Juni 2026: bis Dienstag, 1. Dezember 2026. -/
 example : ohneGeschaeftsfuehrer ⟨2026, 6, 15⟩ ⟨2026, 12, 1⟩ false = ja := by decide
 example : ohneGeschaeftsfuehrer ⟨2026, 6, 15⟩ ⟨2026, 12, 2⟩ false = nein := by decide
-/-- Ausscheiden am 15. Jänner 2026: ein Monat, das ist Sonntag, 15. Februar; das Ende rückt auf Montag, 16. Februar. -/
-example : ohneGeschaeftsfuehrer ⟨2026, 1, 15⟩ ⟨2026, 2, 16⟩ false = ja := by decide
+/-- Ausscheiden am 15. Jänner 2026: ein Monat, das ist Sonntag, 15. Februar; ob das Ende auf Montag rückt, ist offen. -/
+example : ohneGeschaeftsfuehrer ⟨2026, 1, 15⟩ ⟨2026, 2, 16⟩ false = offen := by decide
 example : ohneGeschaeftsfuehrer ⟨2026, 1, 15⟩ ⟨2026, 2, 17⟩ false = nein := by decide
 /-- Mit Verlängerung bis zum 1. Dezember 2026. -/
 example : ohneGeschaeftsfuehrer ⟨2026, 1, 15⟩ ⟨2026, 12, 1⟩ true = ja := by decide
@@ -315,5 +335,13 @@ example : entziehungsgrund ja nein nein = nein := by decide
 example : entziehungsgrund nein nein nein = ja := by decide
 example : entziehungsgrund offen nein nein = offen := by decide
 example : entziehungsgrund ja nein ja = ja := by decide
+
+example : aufnahmeNichtVerboten ⟨2026, 1, 1⟩ false = nein := by decide
+example : aufnahmeNichtVerboten ⟨2026, 1, 1⟩ true = ja := by decide
+example : aufnahmeNichtVerboten ⟨2014, 1, 1⟩ false = offen := by decide
+
+example : letzterZugehoerigkeitstag ⟨2026, 9, 30⟩ = some ⟨2026, 9, 30⟩ := by decide +kernel
+example : letzterZugehoerigkeitstag ⟨2026, 10, 1⟩ = some ⟨2027, 9, 30⟩ := by decide +kernel
+example : letzterZugehoerigkeitstag ⟨2014, 3, 1⟩ = none := by decide +kernel
 
 end AustrianLawLean.NOeSportG.Fortbetrieb
