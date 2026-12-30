@@ -422,7 +422,13 @@ theorem asvg_knappschaft_zuschlag :
 
 /-- § 284 Z 3 mit § 607 Abs 17: Steigerungspunkte je zwölf Monate in Tausendstel nach dem Stichtagsjahr: 1,955 statt 1,78, für 2004 bis
     2008 die Werte des § 607 Abs 17; vor 2004 `none`.
-    @key 10008147/p284/z3 -/
+    @key 10008147/p284/z3
+    @key 10008147/p607/abs17/satz1
+    @key 10008147/p607/abs17/z1
+    @key 10008147/p607/abs17/z2
+    @key 10008147/p607/abs17/z3
+    @key 10008147/p607/abs17/z4
+    @key 10008147/p607/abs17/z5 -/
 def punkteJeJahr : Nat → Option Nat
   | 2004 => some 2135
   | 2005 => some 2095

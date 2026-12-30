@@ -244,7 +244,9 @@ def wartezeitErfuellt (f : WartezeitFall) : Wertung :=
 /-! ## §§ 238 bis 240: Bemessungsgrundlagen -/
 
 /-- § 607 Abs 4: Höchstzahl der Gesamtbeitragsgrundlagen nach dem Jahr des Stichtags: 2004 192, jährlich 12 mehr, ab 2028 480.
-Vor 2004 `none`. -/
+Vor 2004 `none`.
+
+    @key 10008147/p607/abs4 -/
 def hoechstzahlGrundlagen (stichtagsjahr : Nat) : Option Nat :=
   if stichtagsjahr < 2004 then none
   else some (min 480 (192 + 12 * (stichtagsjahr - 2004)))
@@ -336,7 +338,8 @@ def bemessungsgrundlage (stichtag geburt : Datum) (monate : List Beitragsmonat23
 /-- § 239 Abs 1 mit § 607 Abs 6: Richtsatz (Parameter, § 293 Abs 1 lit a sublit bb) um 50 % erhöht, vor 2028 um zwei Prozentpunkte
 je Kalenderjahr weniger. Vor 2004 und für ab 1955 Geborene (APG) `none`.
 
-    @key p239/abs1 -/
+    @key p239/abs1
+    @key 10008147/p607/abs6 -/
 def bemessungKindererziehung (stichtagsjahr geburtsjahr richtsatzCent : Nat) : Option Rat :=
   if stichtagsjahr < 2004 ∨ 1955 ≤ geburtsjahr then none
   else
