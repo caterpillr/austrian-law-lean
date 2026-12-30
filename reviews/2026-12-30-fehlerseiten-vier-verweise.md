@@ -7,3 +7,7 @@ Neue Seiten zu den Issues #1558 (Bgld. IAG § 29), #1559 (K-BQAG § 16), #1560 (
 - **Neu gefunden:** § 16 Abs 4 K-BQAG nennt „Abs. 3 Z 1 lit. a“; Z 1 hat keine lit a.
 - **Nicht als Fehler aufgenommen:** Oö. BQAG § 20 Abs 1 (nicht belegt).
 - **Nicht gelesen:** Materialien; frühere Fassungen von K-BQAG und Tir. SBBG; das LGBl. Nr. 105/2025 selbst (Datum des Entfalls aus der RIS-Angabe).
+
+## Gate
+
+Volles Gate am 30. Dezember 2026 auf `9bd14ca2b` (gemeinsam mit PR #1555): alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
