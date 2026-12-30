@@ -2916,6 +2916,7 @@ import AustrianLawLean.Fragen.LandesVeranstaltungenRest
 import AustrianLawLean.Fragen.Landesverfassungen
 import AustrianLawLean.Fragen.LandesVergaberechtsschutz
 import AustrianLawLean.Fragen.LandesVolksbegehren
+import AustrianLawLean.Fragen.Landtag
 import AustrianLawLean.Fragen.Landtagswahl
 import AustrianLawLean.Fragen.LandtagswahlVerfahren
 import AustrianLawLean.Fragen.Langzeitpension
@@ -4437,6 +4438,7 @@ import AustrianLawLean.KlGG.Uebertragung
 import AustrianLawLean.KliBG.Anspruch
 import AustrianLawLean.KliBG.Hoehe
 import AustrianLawLean.KLMG.Museum
+import AustrianLawLean.KLTGO.Beschluss
 import AustrianLawLean.KMG.Prospektpflicht
 import AustrianLawLean.KMG.Prospektverfahren
 import AustrianLawLean.KMG.ProspektVO
@@ -4738,6 +4740,7 @@ import AustrianLawLean.LandesVergabe.Gebuehren
 import AustrianLawLean.LandesVergabe.Nachpruefung
 import AustrianLawLean.LandesVergabe.Rechtsfolgen
 import AustrianLawLean.LandesVergabe.Verfuegung
+import AustrianLawLean.Landtag.Mehrheit
 import AustrianLawLean.LBewG.Kern
 import AustrianLawLean.LDG.Berufsschule
 import AustrianLawLean.LDG.BerufsschuleAllaussagen
@@ -5818,6 +5821,7 @@ import AustrianLawLean.SlbgWettUG.Strafen
 import AustrianLawLean.SlbgWettUG.Wettkunden
 import AustrianLawLean.SlbgWettUG.Wettunternehmer
 import AustrianLawLean.SlbgWettUG.Zuverlaessigkeit
+import AustrianLawLean.SLTGOG.Beschluss
 import AustrianLawLean.SMG.Anzeigepflicht
 import AustrianLawLean.SMG.Aufschub
 import AustrianLawLean.SMG.Auskunft
@@ -6176,6 +6180,7 @@ import AustrianLawLean.StmkLBG.Totenbeschau
 import AustrianLawLean.StmkLBG.Ueberfuehrung
 import AustrianLawLean.StmkLDHG.Kommissionen
 import AustrianLawLean.StmkLKlubFinVG.Zuwendung
+import AustrianLawLean.StmkLTGO.Beschluss
 import AustrianLawLean.StmkLTWO.Wahlrecht
 import AustrianLawLean.StmkOBG.Bewilligung
 import AustrianLawLean.StmkOBG.Strafen

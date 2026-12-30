@@ -3417,6 +3417,7 @@
 | [`KliBG/Anspruch.lean`](AustrianLawLean/KliBG/Anspruch.lean) | §§ 2, 9a KliBG (Anspruch, Geltendmachung) | `hauptwohnsitz_grenze`, `klibg_haft_grenze`, `geltendmachung_bis_2027` |
 | [`KliBG/Hoehe.lean`](AustrianLawLean/KliBG/Hoehe.lean) | §§ 3, 4 KliBG (Sockelbetrag und Regionalausgleich 2024) | `kategorie_monoton`, `halbcent_nur_minderjaehrig_kategorie2`, `lesarten_behindert_minderjaehrig` |
 | [`KLMG/Museum.lean`](AustrianLawLean/KLMG/Museum.lean) | § 8 Abs 3 und 4 (Entlehnung ein Jahr, Verlängerung, Ausstellung ohne Höchstdauer), § 35 Abs 1 lit b (36.500 Euro), § 29 Abs 3 (Zwölftel), § 16 Abs 1 (fünf Jahre), § 37 Abs 5 (drei Wochen), Fristkalender der Anstalt | `beispielZweiJahre`, `beispielAbs4`, `beispielErwerb` |
+| [`KLTGO/Beschluss.lean`](AustrianLawLean/KLTGO/Beschluss.lean) | K-LTGO § 68a, Beschlussarten mit Anwesenheit und Mehrheit (Auswahl) | `gueltig`, `dringlichkeit_zwei_drittel` |
 | [`KMG/Prospektpflicht.lean`](AustrianLawLean/KMG/Prospektpflicht.lean) | §§ 2, 3, 5, 12 KMG 2019, OGH RS0125643, RS0125644 | `befreit_gdw_befreiung`, `z3_genau_zwei_millionen`, `z3_zaehlt_letzte_zwoelf_monate`, `sieben_jahre_nur_z3`, `wertpapier_unter_zwei_millionen`, `veranlagung_ab_zwoelf_millionen_voller_prospekt`, `mitVO_offen_nie_pflicht`, `anlageD_nur_bei_verneinung`, `vo_nein_schlaegt_offen`, `vo_bestimmt_bleibt`, `tatfrage_grenzfaelle` |
 | [`KMG/Prospektverfahren.lean`](AustrianLawLean/KMG/Prospektverfahren.lean) | §§ 2, 6, 7, 8, 21, 22 KMG 2019 (zwei Fassungen: bis 31.12.2026 und ab 1.1.2027), OGH RS0108625, RS0108626, RS0108627 | `stand2026_keine_frist`, `ab2027_hat_frist`, `erstemission_doppelte_frist`, `nachtrag_frist_kuerzer`, `kontrollor_haftet_nur_bis_2026`, `ersatz_le_schaden`, `ruecktritt_nur_verbraucher_ohne_prospekt` |
 | [`KMG/ProspektVO.lean`](AustrianLawLean/KMG/ProspektVO.lean) | Art 1 Abs 4 lit. da bis k, Abs 6, 6a und 6b der Verordnung (EU) 2017/1129 | `litDa_weniger_bleibt` |
@@ -4774,6 +4775,7 @@
 | [`SlbgWettUG/Wettkunden.lean`](AustrianLawLean/SlbgWettUG/Wettkunden.lean) | §§ 15, 16 Abs 4, 18 Abs 1, 20 Abs 4, 21, 24c, 24l, 40 Abs 2 S.WuG | `slbg_einsatz_grenze`, `slbg_zustimmung_fiktion` |
 | [`SlbgWettUG/Wettunternehmer.lean`](AustrianLawLean/SlbgWettUG/Wettunternehmer.lean) | §§ 8, 19 Abs 1 und 2, 21 Abs 4 S.WuG | `slbg_kredit_elf_monate_nein`, `slbg_sperre_sechs_monate` |
 | [`SlbgWettUG/Zuverlaessigkeit.lean`](AustrianLawLean/SlbgWettUG/Zuverlaessigkeit.lean) | § 7 S.WuG | `slbg_zuverlaessigkeit_grenze_z1`, `slbg_zuverlaessigkeit_eingriff_reicht` |
+| [`SLTGOG/Beschluss.lean`](AustrianLawLean/SLTGOG/Beschluss.lean) | LGO Salzburg § 37, § 29 Abs 6, § 41 Abs 1: Beschlussarten mit Anwesenheit und Mehrheit | `gueltig`, `verfassungGueltig` |
 | [`SMG/Anzeigepflicht.lean`](AustrianLawLean/SMG/Anzeigepflicht.lean) | § 14 SMG (Anzeigepflicht der Gesundheitsbehörde) | `smgOhneVerweigerungKeineAnzeige`, `smgUntersuchungVerweigert`, `smgStellungnahmeStatt`, `smgSubstitutionsmeldungSchuetzt` |
 | [`SMG/Aufschub.lean`](AustrianLawLean/SMG/Aufschub.lean) | § 39 SMG, OGH RS0132035, RS0133637 | `smg39Dauer`, `smg39AntragUebernahme`, `smg39Gefaehrlichkeit`, `smg39WiderrufBrauchtGebotenheit` |
 | [`SMG/Auskunft.lean`](AustrianLawLean/SMG/Auskunft.lean) | § 42 SMG, § 6 TilgG | `smg42Grenze` |
@@ -5130,6 +5132,7 @@
 | [`StmkLBG/Totenbeschau.lean`](AustrianLawLean/StmkLBG/Totenbeschau.lean) | §§ 3, 6, 8, 9, 12, 13, 17, 18, 25 StLBG (Steiermark) | `siedlung_nie_hausaufbahrung` (ausgewiesen), `kind_ohne_ausschluss` (ausgewiesen) |
 | [`StmkLBG/Ueberfuehrung.lean`](AustrianLawLean/StmkLBG/Ueberfuehrung.lean) | §§ 19, 20, 22, 26, 27, 28, 31 StLBG (Steiermark) | `bewilligung_gebunden`, `sarg_erde_gruft_feuer`, `metallsarg_erde_gruft` (ausgewiesen) |
 | [`StmkLDHG/Kommissionen.lean`](AustrianLawLean/StmkLDHG/Kommissionen.lean) | §§ 12, 14, 18, 22 Steiermärkisches Landeslehrer-Diensthoheitsgesetz 1966 | `lfGleichstandVorsitz` |
+| [`StmkLTGO/Beschluss.lean`](AustrianLawLean/StmkLTGO/Beschluss.lean) | GO Landtag Steiermark § 58, § 34 Abs 2, § 31 Abs 1: Beschluss, Ausschuss und Untersuchungsausschuss | `landtagGueltig`, `ausschussBeschlussfaehig`, `untersuchungsEinsetzbar` |
 | [`StmkLTWO/Wahlrecht.lean`](AustrianLawLean/StmkLTWO/Wahlrecht.lean) | §§ 20, 37 LTWO Steiermark, Art 3 L-VG (Wahlrecht) | `stmk_lt_ohne_hauptwohnsitz_nichts` |
 | [`StmkOBG/Bewilligung.lean`](AustrianLawLean/StmkOBG/Bewilligung.lean) | §§ 1, 3, 5, 7, 8 Steiermärkisches Ortsbildgesetz 1977 | `unzulaessiger_eingriff_wird_rueckgaengig`, `erteilung_ja_gdw` |
 | [`StmkOBG/Strafen.lean`](AustrianLawLean/StmkOBG/Strafen.lean) | § 18 Steiermärkisches Ortsbildgesetz 1977 | `StmkOBG.Strafen.hoechststrafe` |
