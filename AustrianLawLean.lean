@@ -3071,6 +3071,7 @@ import AustrianLawLean.Fragen.WettenSorgfalt
 import AustrianLawLean.Fragen.WienerKindergarten
 import AustrianLawLean.Fragen.WienFischereirecht
 import AustrianLawLean.Fragen.WienFischfang
+import AustrianLawLean.Fragen.WienHeizung
 import AustrianLawLean.Fragen.WienKindergartenBetrieb
 import AustrianLawLean.Fragen.WildschadenSbgKtnWien
 import AustrianLawLean.Fragen.WildschadenWest
@@ -7111,6 +7112,10 @@ import AustrianLawLean.WGG.Wohnungsvergabe
 import AustrianLawLean.WGG.ZustimmungSitzverlegung
 import AustrianLawLean.WGG.ZuverlaessigkeitBezuege
 import AustrianLawLean.WHKZG.Zuschuss
+import AustrianLawLean.WHLKG.Heizanlagen
+import AustrianLawLean.WHLKG.Inspektion
+import AustrianLawLean.WHLKG.Maengel
+import AustrianLawLean.WHLKG.Strafen
 import AustrianLawLean.WHLKG.Ueberpruefung
 import AustrianLawLean.WiEReG.Eigentuemer
 import AustrianLawLean.WKG.Grundumlage
