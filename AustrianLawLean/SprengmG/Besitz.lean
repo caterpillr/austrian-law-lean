@@ -8,6 +8,8 @@ Fassung: RIS, Bundesrecht, Sprengmittelgesetz 2010 (Gesetzesnummer 20006570), ge
 Dokumentnummern der geltenden Fassungen (`.ris-cache/GF_20006570_2026-12-30.html`):
 § 5 `NOR40112189` (seit 1. 1. 2010), § 22 `NOR40175950` (seit 1. 4. 2016), § 24 `NOR40112208` (seit 1. 1. 2010),
 § 43 `NOR40154759` (seit 1. 1. 2014, § 47 Abs 5), § 44 `NOR40189721` (seit 1. 1. 2017, § 47 Abs 8).
+Frühere Fassungen, gelesen: § 22 `NOR40112206` (bis 31. 3. 2016) und § 43 `NOR40112227` (bis 31. 12. 2013).
+Für die Ausnahmen vom Besitzverbot sind §§ 2, 4 und 6 herangezogen, für die Überlassung § 28.
 
 Modelliert wird der Sprengmittel-Teil: die Verlässlichkeit nach § 5 (Abs 1 bis 6, als Eingaben), der Sprengmittelschein
 nach § 22 und § 24 Abs 2 und 3 (Voraussetzungen und Befristung) und die Strafbarkeit nach § 43 (gerichtlich) und § 44
@@ -19,17 +21,19 @@ Typ `Wertung`; das Modell rechnet sie nicht nach. Ein Ergebnis `offen` heißt: n
 
 ## Geltungsbeginn
 
-Für Taten vor dem 1. 1. 2014 (§ 43) und vor dem 1. 1. 2017 (§ 44) antwortet das Modell `nichtModelliert`: die früheren Fassungen
-(`NOR40112227`, `NOR40154760`, `NOR40139058` und ältere) sind nicht gelesen. Für § 5 und § 24 steht im RIS keine frühere Fassung.
-Für § 22 gab es eine frühere Fassung (`NOR40112206`, bis 31. 3. 2016), die nicht gelesen ist: Die Funktion `gerichtlich` prüft den
-Schein ohne Datum, das ist nur für Taten ab 1. 4. 2016 belegt.
+Das Gesetz gilt seit 1. 1. 2010 (§ 47 Abs 1). § 43 Abs 1 und 2 lauten seither im Tatbestand und im Strafrahmen gleich
+(`NOR40112227` sagt „vom Gericht“, die geltende Fassung „vom ordentlichen Gericht“); auch § 22 lautete bis 31. 3. 2016 in den
+ersten Sätzen wie heute. Das Modell beantwortet § 43 ab dem 1. 1. 2010, davor `nichtModelliert` (Schieß- und Sprengmittelgesetz
+1935). Für § 44 antwortet es vor dem 1. 1. 2017 `nichtModelliert`: die früheren Fassungen (`NOR40154760`, `NOR40139058` und
+ältere) sind nicht gelesen. Für § 5 und § 24 steht im RIS keine frühere Fassung. Bewilligungen, die vor dem 1. 1. 2010 erteilt
+wurden, gelten als Bewilligungen nach diesem Gesetz (§ 48 Abs 1); sie zählen bei `scheinVorhanden`.
 
 ## Rechtsprechung
 
-Die Titelsuche im RIS ergab Entscheidungen zum Schieß- und Sprengmittelgesetz 1935 (BGBl. Nr. 196/1935; Vwgh 90/04/0024, 82/01/0011,
-88/13/0169, 2515/78 u. a.) und eine Justiz-Entscheidung zu § 1 des Vorgängergesetzes (2 Ob 79/98a, RS0111717). Sie betreffen das
-Vorgängergesetz und sind hier nicht zitiert. Zwei Vfgh-Treffer zum Titel sind nicht gelesen. Eine Normsuche zu § 43 und § 44 des
-Gesetzes von 2010 ist nicht gelaufen (kein Rechtssatz zu den modellierten Stellen im Zwischenspeicher).
+Normsuchen im RIS am 30. 12. 2026 zu „SprengmG 2010“ §§ 5, 22, 24, 43 und 44 (Justiz und VwGH, zu § 5 auch LVwG): kein
+Rechtssatz. Die Suche in den Entscheidungstexten zu § 43 (Justiz) und § 5 (VwGH) ergab nichts; bei der Justiz erfasst diese
+Suche neuere Texte kaum. Die Titelsuche ergab nur Entscheidungen zum Schieß- und Sprengmittelgesetz 1935 (Vorgängergesetz, nicht
+zitiert).
 
 ## Befunde
 
@@ -43,19 +47,28 @@ Gesetzes von 2010 ist nicht gelaufen (kein Rechtssatz zu den modellierten Stelle
 * **Strafbarkeit nach § 43:** Fahrlässigkeit genügt. Eine Tat ist gerichtlich strafbar, wenn ein Tatbestand des Abs 1 sicher
   zutrifft und die freiwillige Übergabe nach Abs 2 nicht sicher vorliegt (`gerichtlich`). Ein Verhalten ohne Tatbestand ist
   `keinTatbestand`, das heißt nicht „erlaubt“.
-* **Verwaltungsstrafe nach § 44 (`verwaltung`):** Greift § 43, ist § 44 nicht anzuwenden (Abs 1a: „sofern das Verhalten nicht nach
-  § 43 … zu ahnden ist“). Eine Tat nach Abs 1 wird mit Geldstrafe bis 3 600 Euro oder Freiheitsstrafe bis sechs Wochen bestraft;
-  ein sonstiger Verstoß nach Abs 1a mit Geldstrafe bis 3 600 Euro. Die Untergrenze fehlt. Die Beträge stehen im Text; das Ergebnis
-  nennt sie nicht als Zahl. Lesart: die Subsidiarität des Abs 1a („sofern das Verhalten nicht nach § 43 oder § 44 Abs. 1 zu ahnden ist“) gilt nach dem Satzbau auch
-  für die Strafe nach Abs 1.
-* **Versuch:** § 44 Abs 2 erklärt den Versuch für strafbar; die Funktion trennt Versuch und Vollendung nicht (gleicher Rahmen),
-  die Eingabe `verstoss` muss den Versuch einschließen. Für § 43 regelt der Text den Versuch nicht; das Modell nimmt ihn dort nicht an
-  (Lesart).
+* **Ausnahmen:** Die Ausnahmen nach § 2 Abs 1 und 2 (das Gesetz gilt nicht) betreffen alle drei Tatbestände
+  (`ausgenommen`). Die Ausnahmen nach § 2 Abs 4 bis 6 (Beschäftigte, Transport) und § 6 Abs 6 (Obhut im Nachlass, Erben und
+  Vermächtnisnehmer) betreffen nur den Besitz (`besitzAusnahme`), nicht das Herstellen, Handeln oder Überlassen.
+* **Alter unter 21:** Wer einen Schein hat, besitzt nicht „ohne erforderliche Bewilligung“; der Verstoß gegen § 4 Abs 1 ist
+  nach § 44 Abs 1a zu ahnden, nicht nach § 43 (Lesart).
+* **Verwaltungsstrafe nach § 44 (`verwaltung`):** Greift § 43, ist § 44 nicht anzuwenden: für Abs 1a sagt es der Text
+  („sofern das Verhalten nicht nach § 43 … zu ahnden ist“), für Abs 1 folgt es aus § 22 Abs 1 VStG (`NOR40147707`). Eine Tat
+  nach Abs 1 wird mit Geldstrafe bis 3 600 Euro oder Freiheitsstrafe bis sechs Wochen bestraft; ein sonstiger Verstoß gegen das
+  Gesetz nach Abs 1a mit Geldstrafe bis 3 600 Euro. Ein Verstoß nur gegen eine Verordnung, der unter keine Z des Abs 1 fällt,
+  ist nach § 44 nicht strafbar: Abs 1a nennt nur das Bundesgesetz (`verwaltung_nur_verordnung`). Untergrenzen nennt das Gesetz
+  nicht.
+* **Versuch nach § 44:** Abs 2 erklärt den Versuch für strafbar; die Funktion trennt Versuch und Vollendung nicht (gleicher
+  Rahmen), die Eingaben zum Verstoß müssen den Versuch einschließen.
 
 ## Nicht modelliert
 
-* § 2 Abs 1 und 7 (Pyrotechnik, Kennzeichnung), § 4 Abs 2 und 3 (Ausbildung) als eigene Eingaben nur in der Ausnahme `ausnahme`;
-  § 6 Abs 6 (Erlöschen durch Tod) nicht modelliert.
+* § 2 Abs 7 (Kennzeichnung). § 4 Abs 2 und 3 (Innehabung in der Ausbildung) heben nur das Altersverbot auf, nicht die
+  Bewilligungspflicht; ob die beaufsichtigte Innehabung ein Besitz ist, entscheidet die Eingabe `besitzt`.
+* § 6 Abs 1 bis 5 (Anzeige, Sicherstellung, Entschädigung nach einem Todesfall). Ob der Besitz während der vier Wochen nach
+  Entziehung der Bewilligung (§ 42 Abs 2) erlaubt ist, sagt der Text nicht; die Eingabe `besitzAusnahme` ist dann `offen`.
+* § 28 Abs 2 und 3 (Vermerk auf dem Schein) sind als Verstoß gegen das Gesetz einzugeben.
+* Versuch bei § 43 (allgemeiner Teil des StGB): nicht modelliert.
 * § 5 Abs 1 bis 3 mit den Tatfragen selbst: Ob eine Tatsache zutrifft, ob eine Verurteilung wegen einer Tat nach Abs 3 Z 1 die
   Schwelle von mehr als zwei Monaten Freiheitsstrafe oder 120 Tagessätzen überschreitet, und welche Tat unter Z 1 fällt, sind
   Eingaben. Die Tilgung (Abs 4) ist in die Eingaben eingerechnet.
@@ -107,7 +120,8 @@ structure Person where
   /-- § 5 Abs 3 Z 4, erster Teil: eine Verurteilung wegen einer Tat nach Z 1 liegt vor. -/
   verurteilungZ1 : Wertung
   /-- § 5 Abs 3 Z 4, zweiter Teil: die Person ist bereits zweimal wegen einer Tat nach Z 1 verurteilt worden (nicht getilgt).
-      Lesart: „bereits zweimal“ zählt die Verurteilungen vor der nun vorliegenden; Strafhöhe und Tilgung sind in den Eingaben. -/
+      Lesart: „bereits zweimal“ zählt die Verurteilungen vor der nun vorliegenden. Anders als Z 1 nennt Z 4 keine Strafhöhe; die
+      Tilgung (Abs 4) ist in den Eingaben. -/
   zweiteVerurteilungZ1 : Wertung
   /-- § 5 Abs 5: öfter als zweimal wegen einer im Zustand der Berauschung begangenen schwerwiegenden Verwaltungsübertretung
       bestraft, keine dieser Bestrafungen getilgt. -/
@@ -184,7 +198,7 @@ def befristungEingehalten (beginn ende : Datum) : Bool :=
 
 /-- Eingaben zu § 43 Abs 1 und 2 (Sprengmittel). -/
 structure GerichtsTat where
-  /-- Tatzeit. Vor dem 1. 1. 2014 gilt eine frühere Fassung, die hier nicht modelliert ist. -/
+  /-- Tatzeit. Vor dem 1. 1. 2010 galt das Schieß- und Sprengmittelgesetz 1935, das hier nicht modelliert ist. -/
   tatzeit : Datum
   /-- § 43 Abs 1 Z 1: ohne erforderliche Bewilligung Sprengmittel herstellt oder damit handelt. Tatfrage (die Bewilligung ist hier eingerechnet). -/
   herstellenOderHandeln : Wertung
@@ -192,12 +206,12 @@ structure GerichtsTat where
   besitzt : Wertung
   /-- § 22: für den Besitz liegt ein Sprengmittelschein vor (`nein` = ohne Schein). Eingabe. -/
   scheinVorhanden : Wertung
-  /-- § 4 Abs 1: die Person ist unter 21 Jahre alt; Besitz ist dann auch mit Schein verboten (§ 4 Abs 2 und 3 ausgenommen). Eingabe. -/
-  unter21 : Wertung
-  /-- Eine Ausnahme vom Geltungsbereich oder vom Besitzverbot greift: § 2 Abs 2 (Amtstätigkeit, völkerrechtliche Befugnis), § 2 Abs 4
-      (Beschäftigte im Rahmen der Geschäftstätigkeit des befugten Unternehmers), § 2 Abs 5 und 6 (Transport), § 4 Abs 2 und 3
-      (Ausbildung). Tatfrage; `ja` schließt das Gesetz für diesen Fall aus. -/
-  ausnahme : Wertung
+  /-- Das Gesetz gilt für den Fall nicht: § 2 Abs 1 (Gegenstände, auf die ein anderes Gesetz anzuwenden ist) oder § 2 Abs 2
+      (Gebietskörperschaften, Amtstätigkeit, Berechtigung nach Völkerrecht oder anderen Gesetzen). Betrifft alle Tatbestände. -/
+  ausgenommen : Wertung
+  /-- Ausnahme nur für den Besitz: § 2 Abs 4 (Beschäftigte im Rahmen der Geschäftstätigkeit, soweit der Unternehmer besitzen
+      darf), § 2 Abs 5 und 6 (Transport), § 6 Abs 6 (Obhut im Nachlass; Erbe oder Vermächtnisnehmer bis zur Sicherstellung). -/
+  besitzAusnahme : Wertung
   /-- § 43 Abs 1 Z 3: Sprengmittel werden einer Person überlassen, die nicht zu deren Besitz befugt ist. Tatfrage. -/
   ueberlassungAnUnbefugte : Wertung
   /-- § 43 Abs 2: freiwillige Übergabe oder Bekanntgabe, bevor eine Strafverfolgungsbehörde (§ 151 Abs 3 StGB) vom Verschulden erfahren hat. -/
@@ -214,21 +228,21 @@ inductive GerichtsErgebnis where
   | keinTatbestand
   /-- Eine Tatfrage oder die freiwillige Übergabe ist offen. -/
   | offen
-  /-- Tat vor dem 1. 1. 2014: die frühere Fassung des § 43 ist hier nicht modelliert. -/
+  /-- Tat vor dem 1. 1. 2010 (vor diesem Gesetz): hier nicht modelliert. -/
   | nichtModelliert
   deriving DecidableEq, Repr
 
-/-- Beginn der Fassung des § 43 Abs 1 nach § 47 Abs 5 (BGBl. I Nr. 161/2013): 1. 1. 2014. -/
-def stichtag43 : Datum := ⟨2014, 1, 1⟩
+/-- Inkrafttreten des Gesetzes (§ 47 Abs 1). § 43 Abs 1 und 2 lauten seither im Tatbestand und Strafrahmen gleich. -/
+def stichtag43 : Datum := ⟨2010, 1, 1⟩
 
-/-- Tatbestand des § 43 Abs 1 als Wertung (drei Alternativen, außer bei einer Ausnahme). Der Besitz ist tatbestandsmäßig ohne Schein
-    oder unter 21 Jahren (§ 4 Abs 1). -/
+/-- Tatbestand des § 43 Abs 1 als Wertung: drei Alternativen, wenn das Gesetz gilt. Die Besitzausnahmen wirken nur auf Z 2. -/
 def GerichtsTat.tatbestand (t : GerichtsTat) : Wertung :=
   Wertung.und
     (Wertung.oder t.herstellenOderHandeln
-      (Wertung.oder (Wertung.und t.besitzt (Wertung.oder (Wertung.nicht t.scheinVorhanden) t.unter21))
+      (Wertung.oder
+        (Wertung.und t.besitzt (Wertung.und (Wertung.nicht t.scheinVorhanden) (Wertung.nicht t.besitzAusnahme)))
         t.ueberlassungAnUnbefugte))
-    (Wertung.nicht t.ausnahme)
+    (Wertung.nicht t.ausgenommen)
 
 /-- § 43: gerichtliche Strafbarkeit. Ein feststehender Tatbestand, der nicht durch die freiwillige Übergabe entfällt, ist strafbar;
     fehlt der Tatbestand sicher, ist es `keinTatbestand`, auch wenn die Übergabe offen ist. -/
@@ -250,8 +264,10 @@ structure VerwTat where
   tatzeit : Datum
   /-- § 44 Abs 1 Z 1 bis 13: das Verhalten erfüllt einen der Tatbestände dieser Liste. Tatfrage; setzt einen Verstoß voraus. -/
   abs1Liste : Wertung
-  /-- Verstoß gegen dieses Bundesgesetz oder eine Verordnung nach ihm (einschließlich des Versuchs, § 44 Abs 2). Tatfrage. -/
-  verstoss : Wertung
+  /-- Verstoß gegen dieses Bundesgesetz (einschließlich des Versuchs, § 44 Abs 2). Tatfrage. -/
+  verstossGesetz : Wertung
+  /-- Verstoß gegen eine Verordnung nach diesem Bundesgesetz (einschließlich des Versuchs). Tatfrage. -/
+  verstossVerordnung : Wertung
   /-- Ergebnis des § 43 für dieselbe Tat. -/
   gericht : GerichtsErgebnis
   deriving Repr
@@ -264,7 +280,7 @@ inductive VerwErgebnis where
   | verwaltung1
   /-- Sonstiger Verstoß nach § 44 Abs 1a: Geldstrafe bis 3 600 Euro. -/
   | verwaltung1a
-  /-- Kein Verstoß gegen dieses Gesetz. -/
+  /-- Weder Abs 1 noch Abs 1a ist erfüllt. Das heißt nicht, dass das Verhalten erlaubt ist. -/
   | keinVerstoss
   /-- Eine Tatfrage ist offen. -/
   | offen
@@ -275,8 +291,9 @@ inductive VerwErgebnis where
 /-- Beginn der Fassung des § 44 Abs 1 (BGBl. I Nr. 120/2016, Z 1 ab 1. 1. 2017; RIS-Dokument `NOR40189721`). -/
 def stichtag44 : Datum := ⟨2017, 1, 1⟩
 
-/-- § 44 Abs 1 und 1a: Lesart. Greift § 43 (strafbar), entfällt § 44. Bei freiwilliger Übergabe nach § 43 Abs 2 bleibt die Frage
-    offen, ob „nach § 43 zu ahnden“ auch dann gilt (Lesart: `offen`). -/
+/-- § 44 Abs 1 und 1a. Greift § 43 (strafbar), entfällt § 44 (Abs 1a nach dem Text, Abs 1 nach § 22 Abs 1 VStG). Bei
+    freiwilliger Übergabe nach § 43 Abs 2 bleibt offen, ob die Tat noch „nach § 43 zu ahnden“ ist (Lesart: `offen`).
+    Abs 1 erfasst Verstöße gegen das Gesetz und gegen Verordnungen, Abs 1a nur Verstöße gegen das Gesetz. -/
 def verwaltung (t : VerwTat) : VerwErgebnis :=
   if t.tatzeit.lt stichtag44 then .nichtModelliert
   else match t.gericht with
@@ -284,13 +301,36 @@ def verwaltung (t : VerwTat) : VerwErgebnis :=
     | .straflosFreiwillig => .offen
     | .offen => .offen
     | .nichtModelliert => .nichtModelliert
-    | .keinTatbestand => match t.verstoss with
-      | .nein => .keinVerstoss
-      | .offen => .offen
-      | .ja => match t.abs1Liste with
+    | .keinTatbestand => match t.abs1Liste with
+      | .ja => match Wertung.oder t.verstossGesetz t.verstossVerordnung with
         | .ja => .verwaltung1
-        | .nein => .verwaltung1a
+        | .nein => .keinVerstoss
         | .offen => .offen
+      | .nein => match t.verstossGesetz with
+        | .ja => .verwaltung1a
+        | .nein => .keinVerstoss
+        | .offen => .offen
+      | .offen => match Wertung.oder t.verstossGesetz t.verstossVerordnung with
+        | .nein => .keinVerstoss
+        | _ => .offen
+
+/-- Ein Verstoß nur gegen eine Verordnung, der unter keine Z des § 44 Abs 1 fällt, ist nach § 44 nicht strafbar, gleich wann ab
+    dem 1. 1. 2017 er begangen wurde. -/
+theorem verwaltung_nur_verordnung (d : Datum) (v : Wertung) (h : d.lt stichtag44 = false) :
+    verwaltung ⟨d, .nein, .nein, v, .keinTatbestand⟩ = .keinVerstoss := by
+  simp [verwaltung, h]
+
+example : verwaltung ⟨⟨2026, 3, 1⟩, .nein, .nein, .ja, .keinTatbestand⟩ = .keinVerstoss :=
+  verwaltung_nur_verordnung ⟨2026, 3, 1⟩ .ja (by decide)
+
+/-- Die Ausnahmen für den Besitz (§ 2 Abs 4 bis 6, § 6 Abs 6) befreien nicht vom Verbot der Überlassung an Unbefugte: Ist der
+    Tatbestand der Z 3 sicher erfüllt und gilt das Gesetz, bleibt die Tat ohne freiwillige Übergabe strafbar. -/
+theorem ueberlassung_trotz_besitzausnahme (d : Datum) (h b s a : Wertung) (hd : d.lt stichtag43 = false) :
+    gerichtlich ⟨d, h, b, s, .nein, a, .ja, .nein⟩ = .strafbar := by
+  cases h <;> cases b <;> cases s <;> cases a <;> simp [gerichtlich, GerichtsTat.tatbestand, hd, Wertung.und, Wertung.oder, Wertung.nicht]
+
+example : gerichtlich ⟨⟨2026, 3, 1⟩, .nein, .ja, .nein, .nein, .ja, .ja, .nein⟩ = .strafbar :=
+  ueberlassung_trotz_besitzausnahme ⟨2026, 3, 1⟩ .nein .ja .nein .ja (by decide)
 
 /-! ## Nicht-Leerheit: jeder Ausgang wird erreicht -/
 
@@ -307,16 +347,24 @@ example : anspruchSprengmittelschein ⟨.verlaesslich, .ja, .ja, .nein, .ja⟩ =
 example : anspruchSprengmittelschein ⟨.offen, .ja, .ja, .ja, .ja⟩ = .offen := by decide
 example : anspruchSprengmittelschein ⟨.offen, .ja, .nein, .ja, .ja⟩ = .nein := by decide
 
+/- Reihenfolge: Tatzeit, herstellen/handeln, besitzt, Schein, ausgenommen, Besitzausnahme, Überlassung, freiwillig. -/
 example : gerichtlich ⟨⟨2021, 1, 1⟩, .nein, .ja, .nein, .nein, .nein, .nein, .nein⟩ = .strafbar := by decide
 example : gerichtlich ⟨⟨2021, 1, 1⟩, .nein, .ja, .nein, .nein, .nein, .nein, .ja⟩ = .straflosFreiwillig := by decide
-example : gerichtlich ⟨⟨2021, 1, 1⟩, .nein, .nein, .ja, .nein, .nein, .nein, .nein⟩ = .keinTatbestand := by decide
-example : gerichtlich ⟨⟨2021, 1, 1⟩, .nein, .ja, .offen, .nein, .nein, .nein, .nein⟩ = .offen := by decide
-example : gerichtlich ⟨⟨2013, 6, 1⟩, .nein, .ja, .nein, .nein, .nein, .nein, .nein⟩ = .nichtModelliert := by decide
+example : gerichtlich ⟨⟨2021, 1, 1⟩, .nein, .ja, .ja, .nein, .nein, .nein, .nein⟩ = .keinTatbestand := by decide
+example : gerichtlich ⟨⟨2021, 1, 1⟩, .nein, .ja, .nein, .nein, .ja, .nein, .nein⟩ = .keinTatbestand := by decide
+example : gerichtlich ⟨⟨2021, 1, 1⟩, .ja, .ja, .nein, .ja, .nein, .ja, .nein⟩ = .keinTatbestand := by decide
+example : gerichtlich ⟨⟨2021, 1, 1⟩, .nein, .ja, .nein, .nein, .offen, .nein, .nein⟩ = .offen := by decide
+example : gerichtlich ⟨⟨2010, 1, 1⟩, .nein, .ja, .nein, .nein, .nein, .nein, .nein⟩ = .strafbar := by decide
+example : gerichtlich ⟨⟨2009, 12, 31⟩, .nein, .ja, .nein, .nein, .nein, .nein, .nein⟩ = .nichtModelliert := by decide
 
-example : verwaltung ⟨⟨2021, 1, 1⟩, .ja, .ja, .keinTatbestand⟩ = .verwaltung1 := by decide
-example : verwaltung ⟨⟨2021, 1, 1⟩, .nein, .ja, .keinTatbestand⟩ = .verwaltung1a := by decide
-example : verwaltung ⟨⟨2021, 1, 1⟩, .nein, .nein, .keinTatbestand⟩ = .keinVerstoss := by decide
-example : verwaltung ⟨⟨2021, 1, 1⟩, .ja, .ja, .strafbar⟩ = .gerichtlich := by decide
-example : verwaltung ⟨⟨2016, 1, 1⟩, .ja, .ja, .keinTatbestand⟩ = .nichtModelliert := by decide
+/- Reihenfolge: Tatzeit, Z-Liste des Abs 1, Verstoß gegen das Gesetz, gegen eine Verordnung, Ergebnis des § 43. -/
+example : verwaltung ⟨⟨2021, 1, 1⟩, .ja, .ja, .nein, .keinTatbestand⟩ = .verwaltung1 := by decide
+example : verwaltung ⟨⟨2021, 1, 1⟩, .ja, .nein, .ja, .keinTatbestand⟩ = .verwaltung1 := by decide
+example : verwaltung ⟨⟨2021, 1, 1⟩, .nein, .ja, .nein, .keinTatbestand⟩ = .verwaltung1a := by decide
+example : verwaltung ⟨⟨2021, 1, 1⟩, .nein, .nein, .nein, .keinTatbestand⟩ = .keinVerstoss := by decide
+example : verwaltung ⟨⟨2021, 1, 1⟩, .offen, .ja, .nein, .keinTatbestand⟩ = .offen := by decide
+example : verwaltung ⟨⟨2021, 1, 1⟩, .ja, .ja, .nein, .strafbar⟩ = .gerichtlich := by decide
+example : verwaltung ⟨⟨2017, 1, 1⟩, .ja, .ja, .nein, .keinTatbestand⟩ = .verwaltung1 := by decide
+example : verwaltung ⟨⟨2016, 12, 31⟩, .ja, .ja, .nein, .keinTatbestand⟩ = .nichtModelliert := by decide
 
 end AustrianLawLean.SprengmG.Besitz

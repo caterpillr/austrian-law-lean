@@ -9,7 +9,7 @@ Fassung: RIS, Bundesrecht, Fluorierte Treibhausgase-Gesetz 2009 (Gesetzesnummer 
 Dokumentnummern der geltenden Fassungen: § 6b `NOR40228369` und § 7 `NOR40228366` (beide seit 23. 12. 2020, § 9 Abs 1 und 2 Satz 2).
 
 Modelliert werden die Strafrahmen des § 7 Abs 1 und 2 (als Tatfragen eingegeben) und das Verkaufsverbot des § 6b. Die
-Verordnung (EU) Nr. 517/2014 selbst, ihre Anhänge (Liste der Erzeugnisse und Stichtage in Anhang III), die Zertifizierung nach
+Pflichten und Anhänge der EU-Verordnungen, die Zertifizierung nach
 § 3 und die Aufgaben nach §§ 4 bis 6a sind nicht modelliert (siehe „Nicht modelliert“).
 
 Die Tatbestände des § 7 Abs 1 Z 1 lit a bis n und Z 2 lit a bis c sind Tatfragen; das Modell zählt sie nicht einzeln auf. Ein
@@ -17,16 +17,27 @@ Ergebnis `offen` heißt: nicht entschieden, nie „straflos“.
 
 ## Geltungsbeginn
 
-Die Fassung von § 7 und § 6b gilt seit 23. 12. 2020 (RIS, § 9 Abs 1 und 2 Satz 2 mit den Änderungsgesetzen BGBl. I Nr. 118/2017 und
-140/2020). Das RIS führt die geltende Fassung von § 7 seit 23. 12. 2020 (`NOR40228366`); § 9 Abs 2 Satz 2 setzt § 6b und § 7 Abs 1 Z 1 lit h mit
-dem Tag nach der Kundmachung von BGBl. I Nr. 140/2020 in Kraft (RIS: 23. 12. 2020). Für Taten davor antwortet das Modell
-`nichtModelliert`; die Fassung bis 22. 12. 2020 (`NOR40194107`) ist nicht gelesen und nicht berechnet. Die Verordnung (EU) Nr. 517/2014 selbst, ihre Anhänge und deren Daten sind nicht geprüft.
+§ 7 in der Fassung BGBl. I Nr. 118/2017 gilt seit 1. 8. 2017 (`NOR40194107`, § 9 Abs 1); die Fassung seit 23. 12. 2020
+(`NOR40228366`, BGBl. I Nr. 140/2020, § 9 Abs 2) hat dieselben Beträge. `strafrahmen` antwortet deshalb ab dem 1. 8. 2017; welche
+Tatbestände des Abs 1 an dem Tag galten (lit h lautet seit 2020 anders), gehört zur Eingabe `abs1`. § 6b gilt seit 23. 12. 2020.
+Früher: `nichtModelliert`.
+
+## Die aufgehobene EU-Verordnung
+
+§ 6b und § 7 verweisen auf die Verordnung (EU) Nr. 517/2014. Sie ist durch die Verordnung (EU) 2024/573 aufgehoben (Art 37
+Abs 1), die am 11. 3. 2024 in Kraft getreten ist. Nach Art 37 Abs 5 sind Bezugnahmen auf die alte Verordnung als solche auf die
+neue zu verstehen, nach der Entsprechungstabelle in Anhang X; dem früheren Anhang III entspricht danach Anhang IV (Text über
+CELLAR, CELEX 32024R0573). Für das Verkaufsverbot liest das Modell den Verweis so. Ob die österreichische Strafnorm auch die
+geänderten Pflichten der neuen Verordnung erfasst, ist eine Lesart, zu der keine Entscheidung gefunden wurde: Für Taten ab dem
+11. 3. 2024 ist sie die Eingabe `neueVoErfasst`, ohne deren `ja` kein Strafrahmen feststeht.
+
+## Rechtsprechung
+
+Normsuchen im RIS am 30. 12. 2026 zu §§ 6b und 7 (VwGH und LVwG): kein Rechtssatz und keine Entscheidung.
 
 ## Nicht modelliert
 
-* Die Verordnung (EU) Nr. 517/2014 selbst, ihre Anhänge und die Verbotsdaten des Anhangs III (Eingabe `inAnhangIII`).
-  Nach Kenntnis des Modells ist die Verordnung durch die Verordnung (EU) 2024/573 ersetzt; das ist hier nicht am Text oder über CELLAR
-  geprüft. Die Verweise des Gesetzes auf 517/2014 sind daher offen, bis der geltende Text geprüft ist.
+* Die Pflichten und Verbotsdaten der beiden EU-Verordnungen selbst (Anhang III alt, Anhang IV neu: Eingabe `inVerbotsliste`).
 * § 7 Abs 1 Z 1 lit a bis n und Z 2 lit a bis c als Einzeltatbestände (Eingabe `abs1`).
 * § 3 (Zertifizierung), §§ 4 bis 6a (Prüfstellen, Überwachung, Marktüberwachung), § 8 (Vollziehung): nicht geprüft.
 * Verjährung (§ 31 VStG), Strafbemessung, günstigeres Recht (§ 1 Abs 2 VStG), Versuch (Eingabe nicht gesondert).
@@ -52,7 +63,7 @@ structure Rahmen where
 
 /-- Eingaben zu einem Verstoß nach § 7. -/
 structure Verstoss where
-  /-- Tatzeit. Vor dem 23. 12. 2020 gilt die Fassung bis 22. 12. 2020 (`NOR40194107`), die hier nicht modelliert ist. -/
+  /-- Tatzeit. Vor dem 1. 8. 2017 gilt eine frühere Fassung, die hier nicht modelliert ist. -/
   tatzeit : Datum
   /-- § 7 Abs 1 (Z 1 lit a bis n oder Z 2 lit a bis c): Verwaltungsübertretung mit dem höheren Rahmen. Tatfrage, Eingabe. -/
   abs1 : Wertung
@@ -61,6 +72,9 @@ structure Verstoss where
   abs2 : Wertung
   /-- Wiederholungsfall (Eingabe; ob er vorliegt, ist nicht im Gesetz bestimmt). -/
   wiederholung : Wertung
+  /-- Nur für Taten ab dem 11. 3. 2024: Die Strafnorm erfasst die Tat über Art 37 Abs 5 der Verordnung (EU) 2024/573 (Lesart,
+      Rechtsfrage). Vor diesem Tag ohne Bedeutung. -/
+  neueVoErfasst : Wertung
   deriving Repr
 
 /-- Ergebnis des Strafrahmens nach § 7. -/
@@ -71,22 +85,26 @@ inductive Ergebnis where
   | keinTatbestand
   /-- Eine Tatfrage oder der Wiederholungsfall ist offen. -/
   | offen
-  /-- Tat vor dem 23. 12. 2020: die frühere Fassung des § 7 ist hier nicht modelliert. -/
+  /-- Tat vor dem 1. 8. 2017: die frühere Fassung des § 7 ist hier nicht modelliert. -/
   | nichtModelliert
   deriving DecidableEq, Repr
 
-/-- Beginn der Fassung von § 7 (und § 6b) nach § 9 Abs 1 und 2: der Tag nach der Kundmachung von BGBl. I Nr. 118/2017 bzw. 140/2020
-    (RIS: 23. 12. 2020, `NOR40228366`). -/
-def stichtag : Datum := ⟨2020, 12, 23⟩
+/-- Beginn der Beträge des § 7 (Fassung BGBl. I Nr. 118/2017, `NOR40194107`). -/
+def stichtag7 : Datum := ⟨2017, 8, 1⟩
 
-/-- Strafrahmen des § 7 nach Abs 1 und Abs 2.
+/-- Beginn der Fassung des § 6b (BGBl. I Nr. 140/2020). -/
+def stichtag6b : Datum := ⟨2020, 12, 23⟩
+
+/-- Inkrafttreten der Verordnung (EU) 2024/573, die die Verordnung (EU) Nr. 517/2014 aufhebt. -/
+def neueVoSeit : Datum := ⟨2024, 3, 11⟩
+
+/-- Beträge des § 7 nach Abs 1 und Abs 2, ohne Fassungsgrenze.
 
     Abs 1: „mit Geldstrafe von mindestens 360 € bis zu 19 000 €, im Wiederholungsfall bis zu 38 000 €“ (Lesart: die Untergrenze gilt
     auch im Wiederholungsfall, wie im Satzbau des Gesetzes angelegt).
     Abs 2 (nur, wenn nicht schon Abs 1): „Geldstrafe bis zu 9 000 €, im Wiederholungsfall bis zu 18 000 €“, ohne Untergrenze. -/
-def strafrahmen (v : Verstoss) : Ergebnis :=
-  if v.tatzeit.lt stichtag then .nichtModelliert
-  else match v.abs1 with
+def strafrahmenVerweis (v : Verstoss) : Ergebnis :=
+  match v.abs1 with
     | .ja => match v.wiederholung with
       | .ja => .strafbar ⟨some 36000, 3800000⟩
       | .nein => .strafbar ⟨some 36000, 1900000⟩
@@ -100,11 +118,23 @@ def strafrahmen (v : Verstoss) : Ergebnis :=
       | .nein => .keinTatbestand
       | .offen => .offen
 
+/-- § 7 samt Fassungsgrenze und dem Verweis auf die EU-Verordnung. Ab dem 11. 3. 2024 steht ein Rahmen nur fest, wenn die
+    Strafnorm die Tat über Art 37 Abs 5 der neuen Verordnung erfasst (`neueVoErfasst`); fehlt schon jede Zuwiderhandlung, bleibt es
+    bei `keinTatbestand`. -/
+def strafrahmen (v : Verstoss) : Ergebnis :=
+  if v.tatzeit.lt stichtag7 then .nichtModelliert
+  else if v.tatzeit.lt neueVoSeit then strafrahmenVerweis v
+  else match strafrahmenVerweis v, v.neueVoErfasst with
+    | .keinTatbestand, _ => .keinTatbestand
+    | e, .ja => e
+    | _, .nein => .keinTatbestand
+    | _, .offen => .offen
+
 /-- Ergebnis des Verkaufsverbots nach § 6b. -/
 inductive Verbot where
   /-- Angebot oder Verkauf ist nach § 6b verboten. -/
   | verboten
-  /-- Kein Verbot nach § 6b (das Erzeugnis steht nicht in Anhang III, oder der Nachweis ist erbracht). -/
+  /-- Kein Verbot nach § 6b (das Erzeugnis steht nicht in der Verbotsliste, oder der Nachweis ist erbracht). -/
   | nichtVerboten
   /-- Eine Tatfrage ist offen. -/
   | offen
@@ -112,41 +142,48 @@ inductive Verbot where
   | nichtModelliert
   deriving DecidableEq, Repr
 
-/-- Eingaben zu § 6b. Der Anhang III der Verordnung (EU) Nr. 517/2014 und die darin festgelegten Verbotsdaten sind Eingaben. -/
+/-- Eingaben zu § 6b. Die Verbotsliste (Anhang III der Verordnung (EU) Nr. 517/2014, seit 11. 3. 2024 als Anhang IV der
+    Verordnung (EU) 2024/573 gelesen) und die Verbotsdaten sind Eingaben. -/
 structure Erzeugnis where
   /-- Tag des Angebots oder Verkaufs. -/
   tag : Datum
-  /-- Das Erzeugnis gehört zu den Erzeugnissen des Anhangs III, deren Verbot an einem festgelegten Datum wirksam ist (Tatfrage). -/
-  inAnhangIII : Wertung
+  /-- Das Erzeugnis gehört zu den Erzeugnissen der Verbotsliste, deren Verbot an einem festgelegten Datum wirksam ist (Tatfrage). -/
+  inVerbotsliste : Wertung
   /-- Nachweis, dass das Erzeugnis vor dem jeweils festgelegten Datum erstmals in Verkehr gebracht worden ist (`ja` = erbracht). -/
   nachweis : Wertung
   deriving Repr
 
-/-- § 6b: Erzeugnisse nach Anhang III dürfen nicht angeboten oder verkauft werden, wenn nicht nachgewiesen werden kann, dass sie
+/-- § 6b: Erzeugnisse der Verbotsliste dürfen nicht angeboten oder verkauft werden, wenn nicht nachgewiesen werden kann, dass sie
     vor dem Verbotsdatum erstmals in Verkehr gebracht worden sind. Lesart: `nachweis = nein` heißt „nicht nachgewiesen werden kann“,
     `offen` bleibt offen. -/
 def verkaufsverbot (e : Erzeugnis) : Verbot :=
-  if e.tag.lt stichtag then .nichtModelliert
-  else match Wertung.und e.inAnhangIII (Wertung.nicht e.nachweis) with
+  if e.tag.lt stichtag6b then .nichtModelliert
+  else match Wertung.und e.inVerbotsliste (Wertung.nicht e.nachweis) with
     | .ja => .verboten
     | .nein => .nichtVerboten
     | .offen => .offen
 
 /-! ## Nicht-Leerheit: jeder Ausgang wird erreicht -/
 
-example : strafrahmen ⟨⟨2021, 3, 1⟩, .ja, .nein, .nein⟩ = .strafbar ⟨some 36000, 1900000⟩ := by decide
-example : strafrahmen ⟨⟨2021, 3, 1⟩, .ja, .nein, .ja⟩ = .strafbar ⟨some 36000, 3800000⟩ := by decide
-example : strafrahmen ⟨⟨2021, 3, 1⟩, .nein, .ja, .nein⟩ = .strafbar ⟨none, 900000⟩ := by decide
-example : strafrahmen ⟨⟨2021, 3, 1⟩, .nein, .ja, .ja⟩ = .strafbar ⟨none, 1800000⟩ := by decide
-example : strafrahmen ⟨⟨2021, 3, 1⟩, .nein, .nein, .nein⟩ = .keinTatbestand := by decide
-example : strafrahmen ⟨⟨2021, 3, 1⟩, .nein, .offen, .nein⟩ = .offen := by decide
-example : strafrahmen ⟨⟨2020, 6, 1⟩, .ja, .nein, .nein⟩ = .nichtModelliert := by decide
-example : strafrahmen ⟨⟨2020, 12, 23⟩, .ja, .nein, .nein⟩ = .strafbar ⟨some 36000, 1900000⟩ := by decide
+/- Reihenfolge: Tatzeit, Abs 1, Abs 2, Wiederholung, neue Verordnung erfasst. -/
+example : strafrahmen ⟨⟨2021, 3, 1⟩, .ja, .nein, .nein, .offen⟩ = .strafbar ⟨some 36000, 1900000⟩ := by decide
+example : strafrahmen ⟨⟨2021, 3, 1⟩, .ja, .nein, .ja, .offen⟩ = .strafbar ⟨some 36000, 3800000⟩ := by decide
+example : strafrahmen ⟨⟨2021, 3, 1⟩, .nein, .ja, .nein, .offen⟩ = .strafbar ⟨none, 900000⟩ := by decide
+example : strafrahmen ⟨⟨2021, 3, 1⟩, .nein, .ja, .ja, .offen⟩ = .strafbar ⟨none, 1800000⟩ := by decide
+example : strafrahmen ⟨⟨2021, 3, 1⟩, .nein, .nein, .nein, .offen⟩ = .keinTatbestand := by decide
+example : strafrahmen ⟨⟨2021, 3, 1⟩, .nein, .offen, .nein, .offen⟩ = .offen := by decide
+example : strafrahmen ⟨⟨2017, 7, 31⟩, .ja, .nein, .nein, .ja⟩ = .nichtModelliert := by decide
+example : strafrahmen ⟨⟨2017, 8, 1⟩, .ja, .nein, .nein, .ja⟩ = .strafbar ⟨some 36000, 1900000⟩ := by decide
+example : strafrahmen ⟨⟨2024, 3, 10⟩, .ja, .nein, .nein, .offen⟩ = .strafbar ⟨some 36000, 1900000⟩ := by decide
+example : strafrahmen ⟨⟨2024, 3, 11⟩, .ja, .nein, .nein, .offen⟩ = .offen := by decide
+example : strafrahmen ⟨⟨2026, 3, 1⟩, .ja, .nein, .nein, .ja⟩ = .strafbar ⟨some 36000, 1900000⟩ := by decide
+example : strafrahmen ⟨⟨2026, 3, 1⟩, .ja, .nein, .nein, .nein⟩ = .keinTatbestand := by decide
 
 example : verkaufsverbot ⟨⟨2021, 3, 1⟩, .ja, .nein⟩ = .verboten := by decide
 example : verkaufsverbot ⟨⟨2021, 3, 1⟩, .ja, .ja⟩ = .nichtVerboten := by decide
 example : verkaufsverbot ⟨⟨2021, 3, 1⟩, .nein, .nein⟩ = .nichtVerboten := by decide
 example : verkaufsverbot ⟨⟨2021, 3, 1⟩, .ja, .offen⟩ = .offen := by decide
-example : verkaufsverbot ⟨⟨2020, 6, 1⟩, .ja, .nein⟩ = .nichtModelliert := by decide
+example : verkaufsverbot ⟨⟨2020, 12, 22⟩, .ja, .nein⟩ = .nichtModelliert := by decide
+example : verkaufsverbot ⟨⟨2020, 12, 23⟩, .ja, .nein⟩ = .verboten := by decide
 
 end AustrianLawLean.FGasG.Strafen
