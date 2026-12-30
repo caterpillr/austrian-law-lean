@@ -77,7 +77,8 @@ def inFassung (stichtag : Datum) : Bool := Datum.le fassungBeginn stichtag
 festgestellter sonderpädagogischer Förderbedarf (`foerderbedarf`), der Besuch einer allgemeinen Schule außerhalb des Sprengels
 (`besuchtAusserhalb`) und die Wertung „nicht in gleicher Weise“ am eigenen Sprengel (`foerderungNichtGleich`). Ausnahme Z 2: ein Ausschluss
 nach § 49 Abs 1 SchUG (`ausschlussSchulUG`) und der Besuch außerhalb des Sprengels. Ergebnis `ja`, wenn eine Ausnahme feststeht;
-`nein`, wenn keine vorliegt; sonst `offen`. -/
+`nein`, wenn keine vorliegt; sonst `offen`.
+    @key 10000901/p40a/abs1 @key 10000901/p40a/abs2/satz1 @key 10000901/p40a/abs2/z1 @key 10000901/p40a/abs2/z2 -/
 def anspruch40a (nachA35a foerderbedarf besuchtAusserhalb ausschlussSchulUG : Bool)
     (foerderungNichtGleich : Wertung.Wertung) : Option Wertung.Wertung :=
   if !nachA35a then none
@@ -88,7 +89,8 @@ def anspruch40a (nachA35a foerderbedarf besuchtAusserhalb ausschlussSchulUG : Bo
 
 /-- § 40b Abs 1: die neue Wohnsitzgemeinde leistet Beiträge, wenn ein dem Sprengel angehöriges oder nach § 35a aufgenommenes Kind
 nach der Aufnahme den Wohnsitz wechselt. Für andere Kinder oder einen Wechsel vor der Aufnahme schweigt der Text (`none`).
-Sonst `some wechsel`. -/
+Sonst `some wechsel`.
+    @key 10000901/p40b/abs1 -/
 def beitragNeueGemeinde (angehoerigOderA35a nachAufnahme wechsel : Bool) : Option Bool :=
   if !(angehoerigOderA35a && nachAufnahme) then none
   else some wechsel
@@ -132,5 +134,11 @@ theorem beitrag_beispiel_nach_aufnahme :
 theorem beitrag_vor_aufnahme_nicht_geregelt (a w : Bool) :
     beitragNeueGemeinde a false w = none := by
   simp [beitragNeueGemeinde]
+
+/-! Stellen ohne eigenes Modell:
+
+@nicht-modelliert 10000901/p40a/abs3: Verweis auf §§ 36 bis 40 für die Höhe und das Verfahren, hier nicht gerechnet.
+@nicht-modelliert 10000901/p40b/abs2: Verweis auf §§ 36 bis 40 mit anteiliger Berechnung, hier nicht gerechnet.
+-/
 
 end AustrianLawLean.SbgSchOAG.Schulsachaufwand

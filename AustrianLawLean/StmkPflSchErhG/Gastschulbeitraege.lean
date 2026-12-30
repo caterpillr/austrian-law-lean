@@ -80,18 +80,21 @@ def inFassung (stichtag : Datum) : Bool := Datum.le fassungBeginn stichtag
 
 /-- § 35 Abs 1: ein Gastschulbeitrag wird ausgelöst, wenn der Hauptwohnsitz außerhalb des Sprengels liegt und mindestens einer der
 Fälle zutrifft: Z 1 (Besuch einer sprengelfremden Schule mit Zustimmung oder ohne Zustimmung nach § 23 Abs 4), Z 2 (Wohnen im
-Sprengel nur zum Schulbesuch), Z 3 (Maßnahme der Jugendwohlfahrt). Die Eingaben sind Tatsachen. -/
+Sprengel nur zum Schulbesuch), Z 3 (Maßnahme der Jugendwohlfahrt). Die Eingaben sind Tatsachen.
+    @key 20000173/p35/abs1/satz1 @key 20000173/p35/abs1/z1 @key 20000173/p35/abs1/z2 @key 20000173/p35/abs1/z3 -/
 def gastschulbeitragAusgeloest (hauptwohnsitzAusserhalb z1 z2 z3 : Bool) : Bool :=
   hauptwohnsitzAusserhalb && (z1 || z2 || z3)
 
 /-- § 35 Abs 2: die Vorschreibung und die Entrichtung entfallen, wenn mit der Hauptwohnsitzgemeinde eine Vereinbarung nach § 30 Abs 5
-besteht (Ergebnis `false`). -/
+besteht (Ergebnis `false`).
+    @key 20000173/p35/abs2 -/
 def vorschreibungNoetig (ausgeloest vereinbarung : Bool) : Bool :=
   ausgeloest && !vereinbarung
 
 /-- § 35 Abs 3: der Gastschulbeitrag je Schulpflichtigem ist die Summe der sonstigen Schulerhaltungskosten, geteilt durch die
 Gesamtzahl der Schülerinnen und Schüler einschließlich der Gastschülerinnen und Gastschüler, in ganzen Cent. Geht die Division
-nicht auf, `none` (der Text regelt keine Rundung). -/
+nicht auf, `none` (der Text regelt keine Rundung).
+    @key 20000173/p35/abs3 -/
 def kopfquote (sonstigeKostenCent gesamtzahl : Nat) : Option Nat :=
   if gesamtzahl = 0 then none
   else if sonstigeKostenCent % gesamtzahl = 0 then some (sonstigeKostenCent / gesamtzahl)
@@ -100,7 +103,8 @@ def kopfquote (sonstigeKostenCent gesamtzahl : Nat) : Option Nat :=
 /-- § 35 Abs 4: für eine Gastschülerin oder einen Gastschüler nach § 23 Abs 4 Z 3 zahlt die Hauptwohnsitzgemeinde für die
 Tagesbetreuung die Differenz zwischen dem ermäßigten Betreuungsbeitrag dieser Person und dem Betreuungsbeitrag der
 Schulerhaltergemeinde. `none`, wenn der ermäßigte Beitrag den vollen übersteigt. Eine Vereinbarung nach § 30 Abs 5, die Abs 4
-zulässt, ist nicht berücksichtigt. -/
+zulässt, ist nicht berücksichtigt.
+    @key 20000173/p35/abs4/satz1 -/
 def tagesbetreuungsDifferenz (volleBeitragCent ermaessigtCent : Nat) : Option Nat :=
   if ermaessigtCent ≤ volleBeitragCent then some (volleBeitragCent - ermaessigtCent) else none
 
@@ -150,5 +154,11 @@ theorem tagesbetreuung_beispiel : tagesbetreuungsDifferenz 12000 4000 = some 800
 theorem auslosung_vor_fassung :
     gastschulbeitragAm ⟨2023, 10, 4⟩ true false false false = none := by
   decide
+
+/-! Stellen ohne eigenes Modell:
+
+@nicht-modelliert 20000173/p35/abs4/satz2: Zulässigkeit einer Vereinbarung nach § 30 Abs 5 ohne eigene Rechnung.
+@nicht-modelliert 20000173/p35/abs4/satz3: Novellenvermerk, keine Bestimmung.
+-/
 
 end AustrianLawLean.StmkPflSchErhG.Gastschulbeitraege

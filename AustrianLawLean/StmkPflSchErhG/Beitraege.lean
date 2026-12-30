@@ -17,7 +17,7 @@ auch Graz), § 37 Abs 4 (zwei gleiche Teilbeträge).
 
 Nicht modelliert: § 29 (Beitragspflicht der Gemeinden und Befreiung nach Sprengeländerung), § 30 Abs 4 (Sonderregel für Graz: Kopfquote aus
 der Gesamtschülerzahl am 1. Oktober; nicht gerechnet), § 30 Abs 5 (Vereinbarungen: sie gehen den Abs 1 bis 4 vor; nicht gerechnet), § 31 bis § 34 (Schülerzahl, Finanzkraft, die
-Kostenarten § 33 und § 34 selbst), § 36 (Länderübergreifende Schulen), § 37 Abs 5 (Ersatz des Landes).
+Kostenarten § 33 und § 34 selbst), § 36 (Länderübergreifende Schulen), § 37 Abs 5 nur als rechnerische Fristen (`stmk_ersatz_fristen`).
 
 ## Lesarten (nicht im Wortlaut entschieden)
 
@@ -138,6 +138,26 @@ def teilbetraege (keineBeschwerde : Bool) (betragCent : Nat) : Option (Nat × Na
     @key p37/abs4 -/
 def teilbetragsFaelligkeiten (jahr : Nat) : Datum × Datum := (⟨jahr, 3, 31⟩, ⟨jahr, 9, 30⟩)
 
+/-- § 37 Abs 5 Satz 1: Gehört das Land Steiermark zum Sprengel einer Pflichtschule eines anderen Bundeslandes und zahlt es
+    Beiträge (`fremderSprengel`), schreibt die Landesregierung sie den Gemeinden innerhalb von drei Monaten nach der Zahlung
+    (`bezahlt`) vor. Rechnerisches Ende; eine Verschiebung an freien Tagen ist nicht gerechnet. Ohne diese Voraussetzung: `none`.
+    @key p37/abs5/satz1 -/
+def ersatzVorschreibungsEnde (fremderSprengel : Bool) (bezahlt : Datum) : Option Datum :=
+  if fremderSprengel then some (Datum.plusMonate bezahlt 3) else none
+
+/-- § 37 Abs 5 Satz 2: Die Gemeinde zahlt innerhalb eines Monates nach der Vorschreibung (rechnerisches Ende).
+    @key p37/abs5/satz2 -/
+def ersatzZahlungsEnde (fremderSprengel : Bool) (vorgeschrieben : Datum) : Option Datum :=
+  if fremderSprengel then some (Datum.plusMonate vorgeschrieben 1) else none
+
+/-- Zahlung des Landes am 15. März 2027: Vorschreibung bis 15. Juni; wird am 31. Jänner 2027 vorgeschrieben, ist bis
+    28. Februar zu zahlen; ohne fremden Sprengel keine dieser Fristen. -/
+theorem stmk_ersatz_fristen :
+    ersatzVorschreibungsEnde true ⟨2027, 3, 15⟩ = some ⟨2027, 6, 15⟩ ∧
+    ersatzZahlungsEnde true ⟨2027, 1, 31⟩ = some ⟨2027, 2, 28⟩ ∧
+    ersatzVorschreibungsEnde false ⟨2027, 3, 15⟩ = none ∧ ersatzZahlungsEnde false ⟨2027, 1, 31⟩ = none := by
+  decide
+
 /-- Der Zähler des § 30 Abs 3 am Stichtag: vor dem 5. Oktober 2023 `none`. -/
 def gewichteterZaehlerAm (stichtag : Datum) (s w f S W F : Nat) : Option Nat :=
   if inFassung stichtag then some (gewichteterZaehler s w f S W F) else none
@@ -195,7 +215,7 @@ theorem zaehler_vor_fassung :
 
 @nicht-modelliert p37/abs2/satz3: Feststellung des Ergebnisses mit Bescheid: Form ohne eigene Rechnung.
 @nicht-modelliert p37/abs3: Entfallen.
-@nicht-modelliert p37/abs5: Ersatz bei Sprengeln anderer Bundesländer samt Fristen von drei Monaten und einem Monat ist nicht gerechnet.
+@nicht-modelliert p37/abs5/satz3: Novellenvermerk, keine Bestimmung.
 -/
 
 end AustrianLawLean.StmkPflSchErhG.Beitraege

@@ -8,8 +8,10 @@ RIS, Weingesetz 2009 (Gesetzesnummer `20006524`), geltende Fassung am 30. Dezemb
 Fassung: § 23 (`NOR40181271`), Weingesetz 2009 (Gesetzesnummer `20006524`), Fassung ab 14. Juni 2016. Frühere Fassungen (vom 7. August 2013 bis 13. Juni 2016 und vom 18. November 2009 bis 6. August 2013): Sie kennen nur 9 000 kg und 6 750 l, nicht die höhere
 Grenze nach der Umstellung; das Modell rechnet sie nicht, und jeder Stichtag davor gibt `nichtGeprueft`.
 
-Die Verordnung nach § 23 Abs 2 Satz 3 (bis zur Umstellung: Senkung oder Erhöhung um bis zu 20 % für ein Jahr) ist nicht modelliert; die
-Umstellung nach § 24 ist eine Tatsache, die als Eingabe kommt. Für ein Jahr mit einer solchen Verordnung sind die festen Zahlen nicht sicher.
+Die Umstellung nach § 24 ist eine Tatsache, die als Eingabe kommt. Bis zur Umstellung kann eine Verordnung die Grenze für
+die Ernte eines Jahres um bis zu 20 % senken oder erhöhen (§ 23 Abs 2 Satz 3); ob es eine gibt, ist die Eingabe
+`keineVerordnung`. Ohne ein feststehendes „keine“ entscheidet das Modell nur, was für jede Grenze zwischen 80 % und 120 %
+gleich ausfällt.
 
 ## Geltungsbeginn
 
@@ -39,6 +41,9 @@ ohne Rebsorten- und Jahrgangsbezeichnung in Verkehr gebracht werden.
   prüft das Modell nicht; wer es nicht weiß, gibt die Menge nicht ein.
 * **Maßgeblicher Tag:** Eingabe (`stichtag`). Der Text sagt nicht, ob die Ernte des Jahrgangs oder das Inverkehrbringen
   zählt; das Modell rechnet mit dem Tag der Prüfung, den der Aufrufer wählt.
+* **Verordnung:** `keineVerordnung = .ja` heißt: Für die Ernte dieses Jahres hat keine Verordnung die Grenze geändert.
+  Sonst (offen oder es gibt eine, deren Prozentsatz die Eingabe nicht trägt): bis 80 % der Grenze `eingehalten`, über
+  120 % `ueberschritten`, dazwischen `nichtGeprueft`. Nach der Umstellung ist die Eingabe unerheblich.
 * **Trauben und Wein zusammen:** Die Menge ist eine Art. Trauben und Wein von derselben Fläche zusammenzurechnen, sagt der Text nicht (nicht geregelt).
 * **Abs 3 und die Mengenregel:** Die Folge gilt für „die gesamte Menge der Ernte eines Jahrgangs“, nicht nur für den
   Überschuss. Ob die Folge auch Weine trifft, die nicht unter § 8 oder Land-, Qualitäts- oder Prädikatswein fallen,
@@ -58,13 +63,15 @@ Ein VwGH-Erkenntnis von 17. 10. 2002, 2002/17/0178, betrifft das Weingesetz 1999
 * An der Grenze heißt Gleichheit „eingehalten“: 9 000 kg Trauben auf einem Hektar sind nicht mehr als 9 000 kg, 9 001 kg
   sind mehr (Sätze `grenze_vor_umstellung_scharf`, `grenze_nach_umstellung_scharf`).
 * Abs 1 ist ein Verbot des Inverkehrbringens über der Grenze; seine Strafe (§ 61) ist hier nicht modelliert. Die Modellfolge ist die des Abs 3: „Wein ohne Rebsorten- und Jahrgangsbezeichnung“ (Satz `ueberschritten_folge_abs3`).
+* Solange eine Verordnung nach § 23 Abs 2 Satz 3 nicht ausgeschlossen ist, steht vor der Umstellung nur bis 80 % der
+  Hektarhöchstmenge „eingehalten“ und über 120 % „überschritten“ fest (Satz `verordnung_moeglich_grenzen`).
 * Ohne Umstellungsnachweis oder vor 14. Juni 2016 entscheidet das Modell nicht (für den 13. Juni 2016:
   `vor_fassungsbeginn_nicht_geprueft`).
 
 ## Nicht modelliert
 
-* § 23 Abs 2 Satz 3: die (nur bis zur Umstellung mögliche) Verordnung, die die Grenze für ein Jahr um bis zu 20 % senkt oder erhöht. Die Grenze ist ohne
-  Verordnung gerechnet; ein Jahr mit Verordnung ist nicht geprüft.
+* § 23 Abs 2 Satz 3: der Inhalt der Verordnung (der Prozentsatz) und ihre Voraussetzungen (Antrag des Nationalen
+  Weinkomitees, klimatische oder weinwirtschaftliche Rahmenbedingungen). Gerechnet ist nur der Spielraum von 20 %.
 * Frühere Fassungen von § 23 (vor 14. Juni 2016): nicht modelliert; Stichtag davor `nichtGeprueft`.
 * § 24 (Rebflächenverzeichnis), § 26 (Genehmigung von Rebpflanzungen): nicht Gegenstand dieses Moduls.
 * Die Verwaltungsstrafen nach § 61 bei Verstoß: nicht modelliert.
@@ -72,11 +79,12 @@ Ein VwGH-Erkenntnis von 17. 10. 2002, 2002/17/0178, betrifft das Weingesetz 1999
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 23 Abs 1 bis 3 WeinG 2009 | `grenze_vor_umstellung_scharf`, `grenze_nach_umstellung_scharf`, `ueberschritten_folge_abs3`, `vor_fassungsbeginn_nicht_geprueft`
+-- Modultabelle: § 23 Abs 1 bis 3 WeinG 2009 | `verordnung_moeglich_grenzen`, `grenze_vor_umstellung_scharf`, `grenze_nach_umstellung_scharf`, `ueberschritten_folge_abs3`, `vor_fassungsbeginn_nicht_geprueft`
 
 namespace AustrianLawLean.WeinG.Hoechstmenge
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Beginn der geltenden Fassung von § 23 (`NOR40181271`). -/
 def fassungBeginn : Datum := ⟨2016, 6, 14⟩
@@ -104,7 +112,7 @@ inductive Einheit where
 
 @key 20006524/p23/abs2/satz1
 @key 20006524/p23/abs2/satz2
-@nicht-modelliert 20006524/p23/abs2/satz3: Die Verordnung, die die Menge für ein Jahr ändern darf, ist nicht erfasst. -/
+-/
 def hoechstProHektar : Umstellung → Einheit → Option Nat
   | .vor, .trauben => some 9000
   | .vor, .wein => some 6750
@@ -124,14 +132,23 @@ inductive Ergebnis where
 
 /-- Prüfung nach § 23 Abs 1 und 2 für eine Fläche von `flaecheM2` Quadratmetern (eingetragen und bepflanzt) und eine
     Menge `menge` (kg bzw. Liter). Die Grenze `h` je Hektar gilt für `flaecheM2 / 10000` Hektar; ganzzahlig als
-    Kreuzmultiplikation `menge * 10000 > h * flaecheM2`.
+    Kreuzmultiplikation `menge * 10000 > h * flaecheM2`. Vor der Umstellung ist `keineVerordnung` zu prüfen: Ohne ein
+    `.ja` kann die Grenze für das Jahr zwischen 80 % und 120 % liegen (Satz 3), dann steht nur fest, was für beide Enden
+    gilt.
 
-@key 20006524/p23/abs1 -/
-def pruefen (stichtag : Datum) (umst : Umstellung) (einheit : Einheit) (flaecheM2 menge : Nat) : Ergebnis :=
+@key 20006524/p23/abs1
+@key 20006524/p23/abs2/satz3 -/
+def pruefen (stichtag : Datum) (umst : Umstellung) (einheit : Einheit) (keineVerordnung : Wertung)
+    (flaecheM2 menge : Nat) : Ergebnis :=
   if Datum.lt stichtag fassungBeginn then .nichtGeprueft
   else match hoechstProHektar umst einheit with
     | none => .nichtGeprueft
-    | some h => if h * flaecheM2 < menge * 10000 then .ueberschritten else .eingehalten
+    | some h =>
+      if umst = .nach ∨ keineVerordnung = .ja then
+        if h * flaecheM2 < menge * 10000 then .ueberschritten else .eingehalten
+      else if menge * 50000 ≤ 4 * (h * flaecheM2) then .eingehalten
+      else if 6 * (h * flaecheM2) < menge * 50000 then .ueberschritten
+      else .nichtGeprueft
 
 /-- Folge nach § 23 Abs 3 für die gesamte Ernte eines Jahrgangs. -/
 inductive Folge where
@@ -152,41 +169,64 @@ def folge : Ergebnis → Folge
   | .ueberschritten => .nurOhneRebsorteUndJahrgang
   | .nichtGeprueft => .offen
 
-/-- Bei einer Fläche von einem Hektar vor der Umstellung sind 9 000 kg Weintrauben eingehalten und 9 001 kg nicht. -/
+/-- Bei einer Fläche von einem Hektar vor der Umstellung und ohne Verordnung sind 9 000 kg Weintrauben eingehalten und
+    9 001 kg nicht. -/
 theorem grenze_vor_umstellung_scharf :
-    pruefen ⟨2026, 8, 1⟩ .vor .trauben 10000 9000 = .eingehalten ∧
-    pruefen ⟨2026, 8, 1⟩ .vor .trauben 10000 9001 = .ueberschritten := by
+    pruefen ⟨2026, 8, 1⟩ .vor .trauben .ja 10000 9000 = .eingehalten ∧
+    pruefen ⟨2026, 8, 1⟩ .vor .trauben .ja 10000 9001 = .ueberschritten := by
   decide
 
-/-- Nach der Umstellung sind 10 000 kg auf einem Hektar eingehalten und 10 001 kg nicht; eine halbe Fläche
-    (5 000 m²) hält 4 500 kg ein, nicht 4 501 kg. -/
+/-- Ist eine Verordnung nicht ausgeschlossen, steht vor der Umstellung auf einem Hektar nur fest: bis 7 200 kg (80 %)
+    eingehalten, über 10 800 kg (120 %) überschritten, dazwischen nicht geprüft; bei Wein 5 400 l und 8 100 l. -/
+theorem verordnung_moeglich_grenzen :
+    pruefen ⟨2026, 8, 1⟩ .vor .trauben .offen 10000 7200 = .eingehalten ∧
+    pruefen ⟨2026, 8, 1⟩ .vor .trauben .offen 10000 7201 = .nichtGeprueft ∧
+    pruefen ⟨2026, 8, 1⟩ .vor .trauben .offen 10000 10800 = .nichtGeprueft ∧
+    pruefen ⟨2026, 8, 1⟩ .vor .trauben .offen 10000 10801 = .ueberschritten ∧
+    pruefen ⟨2026, 8, 1⟩ .vor .trauben .nein 10000 8000 = .nichtGeprueft ∧
+    pruefen ⟨2026, 8, 1⟩ .vor .wein .offen 10000 5400 = .eingehalten ∧
+    pruefen ⟨2026, 8, 1⟩ .vor .wein .offen 10000 5401 = .nichtGeprueft ∧
+    pruefen ⟨2026, 8, 1⟩ .vor .wein .offen 10000 8100 = .nichtGeprueft ∧
+    pruefen ⟨2026, 8, 1⟩ .vor .wein .offen 10000 8101 = .ueberschritten ∧
+    pruefen ⟨2026, 8, 1⟩ .vor .trauben .offen 100000000 72000001 = .nichtGeprueft ∧
+    pruefen ⟨2026, 8, 1⟩ .vor .trauben .offen 100000000 108000001 = .ueberschritten := by
+  decide
+
+/-- Nach der Umstellung gibt es die Verordnung nicht mehr: Die Eingabe ist unerheblich. -/
+theorem nach_umstellung_verordnung_unerheblich (t : Datum) (e : Einheit) (k1 k2 : Wertung) (f m : Nat) :
+    pruefen t .nach e k1 f m = pruefen t .nach e k2 f m := by
+  cases e <;> simp [pruefen, hoechstProHektar]
+
+/-- Nach der Umstellung sind 10 000 kg auf einem Hektar eingehalten und 10 001 kg nicht; vor ihr hält eine halbe Fläche
+    (5 000 m²) ohne Verordnung 4 500 kg ein, nicht 4 501 kg. -/
 theorem grenze_nach_umstellung_scharf :
-    pruefen ⟨2026, 8, 1⟩ .nach .trauben 10000 10000 = .eingehalten ∧
-    pruefen ⟨2026, 8, 1⟩ .nach .trauben 10000 10001 = .ueberschritten ∧
-    pruefen ⟨2026, 8, 1⟩ .vor .trauben 5000 4500 = .eingehalten ∧
-    pruefen ⟨2026, 8, 1⟩ .vor .trauben 5000 4501 = .ueberschritten := by
+    pruefen ⟨2026, 8, 1⟩ .nach .trauben .offen 10000 10000 = .eingehalten ∧
+    pruefen ⟨2026, 8, 1⟩ .nach .trauben .offen 10000 10001 = .ueberschritten ∧
+    pruefen ⟨2026, 8, 1⟩ .vor .trauben .ja 5000 4500 = .eingehalten ∧
+    pruefen ⟨2026, 8, 1⟩ .vor .trauben .ja 5000 4501 = .ueberschritten := by
   decide
 
 /-- Eine Überschreitung hat die Folge des Abs 3, und ohne Prüfung gibt es keine Folge. Beispiel: 6 751 l Wein vor der
-    Umstellung auf einem Hektar führen zu „nur als Wein ohne Rebsorten- und Jahrgangsbezeichnung“. -/
+    Umstellung ohne Verordnung auf einem Hektar führen zu „nur als Wein ohne Rebsorten- und Jahrgangsbezeichnung“. -/
 theorem ueberschritten_folge_abs3 :
-    folge (pruefen ⟨2026, 8, 1⟩ .vor .wein 10000 6751) = .nurOhneRebsorteUndJahrgang ∧
-    folge (pruefen ⟨2026, 8, 1⟩ .vor .wein 10000 6750) = .abs3GreiftNicht ∧
-    folge (pruefen ⟨2026, 8, 1⟩ .ungeklaert .wein 10000 6750) = .offen := by
+    folge (pruefen ⟨2026, 8, 1⟩ .vor .wein .ja 10000 6751) = .nurOhneRebsorteUndJahrgang ∧
+    folge (pruefen ⟨2026, 8, 1⟩ .vor .wein .ja 10000 6750) = .abs3GreiftNicht ∧
+    folge (pruefen ⟨2026, 8, 1⟩ .ungeklaert .wein .ja 10000 6750) = .offen ∧
+    folge (pruefen ⟨2026, 8, 1⟩ .vor .wein .offen 10000 6750) = .offen := by
   decide
 
-/-- Am 13. Juni 2016, dem Tag vor dem Beginn der Fassung, wird nicht geprüft, egal welche Umstellung und welche Menge. -/
-theorem vor_fassungsbeginn_nicht_geprueft (umst : Umstellung) (einheit : Einheit) (f m : Nat) :
-    pruefen ⟨2016, 6, 13⟩ umst einheit f m = .nichtGeprueft := by
+/-- Am 13. Juni 2016, dem Tag vor dem Beginn der Fassung, wird nicht geprüft, egal was sonst eingegeben ist. -/
+theorem vor_fassungsbeginn_nicht_geprueft (umst : Umstellung) (einheit : Einheit) (k : Wertung) (f m : Nat) :
+    pruefen ⟨2016, 6, 13⟩ umst einheit k f m = .nichtGeprueft := by
   have h : Datum.lt ⟨2016, 6, 13⟩ fassungBeginn = true := by decide
   simp [pruefen, h]
 
 /-- Jeder Ausgang der Prüfung kommt in einem Beispiel vor: eingehalten (0 kg auf einem Hektar), überschritten
     (1 kg bei 0 m²: die Grenze ist dann 0) und nicht geprüft (Stichtag 1. August 2015). -/
 theorem alle_ergebnisse_belegt :
-    pruefen ⟨2026, 8, 1⟩ .vor .trauben 10000 0 = .eingehalten ∧
-    pruefen ⟨2026, 8, 1⟩ .vor .trauben 0 1 = .ueberschritten ∧
-    pruefen ⟨2015, 8, 1⟩ .vor .trauben 10000 0 = .nichtGeprueft := by
+    pruefen ⟨2026, 8, 1⟩ .vor .trauben .ja 10000 0 = .eingehalten ∧
+    pruefen ⟨2026, 8, 1⟩ .vor .trauben .ja 0 1 = .ueberschritten ∧
+    pruefen ⟨2015, 8, 1⟩ .vor .trauben .ja 10000 0 = .nichtGeprueft := by
   decide
 
 end AustrianLawLean.WeinG.Hoechstmenge

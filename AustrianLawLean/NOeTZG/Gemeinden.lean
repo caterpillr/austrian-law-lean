@@ -144,6 +144,7 @@ example : anschaffungMindestbeitrag ⟨2026, 6, 1⟩ true 100 400000 none = .cen
 
 /-! Stellen ohne eigenes Modell:
 
+@nicht-modelliert p20/abs1/satz4: Verlautbarung der Durchschnittskosten in den Amtlichen Nachrichten; keine Rechnung.
 @nicht-modelliert p20/abs3: Befugnis der Gemeinde („kann“) ohne Betrag.
 -/
 

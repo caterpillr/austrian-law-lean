@@ -130,10 +130,10 @@ example : strafSperreStmk ⟨2024, 2, 1⟩ ⟨2025, 2, 1⟩ = .nein := by decide
 /-- Ausgewiesen: Die Sperre gilt vor dem 6. Jänner 2022 nicht sicher; dort bleibt es bei `offen`. -/
 example : strafSperreStmk ⟨2018, 2, 1⟩ ⟨2020, 2, 1⟩ = .offen := by decide
 
-/-- Vorschlag der Lehrervertreter nach Aufforderung (§ 12 Abs 9, Fassung seit 6. 1. 2022): Ist der Vorschlag innerhalb der Frist rechtmäßig erstattet, ist die
+/-- Vorschlag nach Aufforderung (§ 12 Abs 9 und Abs 10 Satz 2, § 18 Abs 9 und Abs 10 Satz 2: gleiche Sechswochenfrist, Fassung seit 6. 1. 2022): Ist der Vorschlag innerhalb der Frist rechtmäßig erstattet, ist die
     Bestellung nicht ohne Vorschlag (`nein`). Fehlt er, und ist die Sechswochenfrist ab der Aufforderung `aufforderung` am Tag `am` vorbei, ist die
     Bestellung ohne Vorschlag vorzunehmen (`ja`). Bis zum spätesten möglichen Fristende (Lesart) `offen`. Vor dem 6. Jänner 2022 `offen`.
-    @key 20000110/p12/abs9 -/
+    @key 20000110/p12/abs9 @key 20000110/p12/abs10/satz2 @key 20000110/p18/abs9 @key 20000110/p18/abs10/satz2 -/
 def ohneVorschlagWertung (aufforderung am : Datum) (rechtzeitigRechtmaessig : Bool) : Wertung :=
   if Datum.lt am geltungsbeginn2022 then .offen
   else if rechtzeitigRechtmaessig then .nein
@@ -240,7 +240,7 @@ example : dkBeschlussfaehigWertung true 2 = .offen := by decide
 @nicht-modelliert 20000110/p12/abs6: Ersatzbestellung aus anderen Dienststellen ist nicht modelliert.
 @nicht-modelliert 20000110/p12/abs7: Entfallen.
 @nicht-modelliert 20000110/p12/abs8: Bestellung nach Vorschlag und Stärkeverhältnis; die Verhältnisrechnung ist nicht modelliert.
-@nicht-modelliert 20000110/p12/abs10: Vorschläge für die übrigen Bediensteten mit Sechswochenfrist; ohneVorschlagWertung bildet nur Abs 9 (Lehrpersonen) ab.
+@nicht-modelliert 20000110/p12/abs10/satz1: Vorschlagsrecht der Bildungsdirektorin bzw. des Bildungsdirektors für die übrigen Bediensteten; ohne eigene Rechtsfolge (die Frist steht in Satz 2).
 @nicht-modelliert 20000110/p12/abs11: Fortsetzung der Tätigkeit bis zur Neubestellung ist nicht modelliert.
 @nicht-modelliert 20000110/p18/abs1/satz2: Zahl der Ersatzmitglieder; die Besetzung der Kommission wird nicht geprüft.
 @nicht-modelliert 20000110/p18/abs2: Ergänzungsbestellung für den Rest der Funktionsdauer ist nicht modelliert.
@@ -251,8 +251,7 @@ example : dkBeschlussfaehigWertung true 2 = .offen := by decide
 @nicht-modelliert 20000110/p18/abs7: Entfallen.
 @nicht-modelliert 20000110/p18/abs1/satz3: Personenkreis der Mitglieder wird nicht geprüft.
 @nicht-modelliert 20000110/p18/abs8: Bestellung nach Vorschlag und Stärkeverhältnis; die Verhältnisrechnung ist nicht modelliert.
-@nicht-modelliert 20000110/p18/abs9: Sechswochenfrist wie § 12 Abs 9; ohneVorschlagWertung ist nur an die Leistungsfeststellungskommission gebunden (Fassung § 12).
-@nicht-modelliert 20000110/p18/abs10: Vorschläge für die übrigen Bediensteten mit Sechswochenfrist sind nicht modelliert.
+@nicht-modelliert 20000110/p18/abs10/satz1: Vorschlagsrecht der Bildungsdirektorin bzw. des Bildungsdirektors für die übrigen Bediensteten; ohne eigene Rechtsfolge (die Frist steht in Satz 2).
 @nicht-modelliert 20000110/p18/abs11: Fortsetzung der Tätigkeit bis zur Neubestellung ist nicht modelliert.
 @nicht-modelliert 20000110/p14/abs3/satz1: Reihenfolge der Stimmabgabe ändert das Ergebnis der Zählung nicht und ist nicht modelliert.
 @nicht-modelliert 20000110/p14/abs4: Weisungsfreiheit, Aufsicht und Auskunftspflicht ohne berechenbare Rechtsfolge im Modell.

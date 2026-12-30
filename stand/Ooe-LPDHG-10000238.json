@@ -1,6 +1,9 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "10000238",
+  "indizes": [
+    "12 Dienst- und Personalvertretungsrecht der Landeslehrer"
+  ],
   "normen": [
     {
       "kurz": "Oö LPDHG",

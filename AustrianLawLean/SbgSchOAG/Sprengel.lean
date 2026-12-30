@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.GrundverkehrFrist
+import AustrianLawLean.Grundlagen.FristendeWerktag
 
 /-!
 # Salzburger Schulorganisations-Ausführungsgesetz 1995: Aufnahme und sprengelfremder Schulbesuch (§ 23 Abs 2, § 35 Abs 2, § 35a)
@@ -13,11 +14,11 @@ sind nicht modelliert: Die Funktionen mit einem Stichtag geben vor dem Beginn de
 sind nicht gelesen.
 
 Modelliert: § 23 Abs 2 Z 1, Z 2 mit lit a und b (Satz 2, Personalressourcen) und Z 3 (Zulassung als Eingabe), § 35 Abs 2, § 35a Abs 1 (als Eingabe), Abs 3 Satz 1,
-Abs 4 Satz 1 (Fiktion), Abs 5 (rechnerisches Ende der Frist).
+Abs 3 Satz 3 (Zweiwochenfrist für den Bescheidantrag), Abs 2 Satz 2 (Sollfrist des Antrags), Abs 4 Satz 1 (Fiktion),
+Abs 5 (rechnerisches Ende der Frist).
 
 Nicht modelliert: § 23 Abs 2 Z 4 (Schwerpunktschulen);
-§ 35 Abs 4 (Anordnungen zur Verteilung); § 35a Abs 2 (Antragsdatum, eine Sollfrist), Abs 3 Satz 2 und 3 (Einstellung des Verfahrens,
-Bescheidantrag binnen zwei Wochen), die Bewilligung selbst (Bescheid der Bildungsdirektion), der Beginn der Entscheidungsfrist (wird nicht
+§ 35 Abs 4 (Anordnungen zur Verteilung); § 35a Abs 3 Satz 2 (Einstellung des Verfahrens), die Bewilligung selbst (Bescheid der Bildungsdirektion), der Beginn der Entscheidungsfrist (wird nicht
 geprüft: „frühestens vier Monate“ nach § 35a Abs 5 ist keine Funktion); § 29 bis § 34 (Schulsprengel); § 6 und § 27 (Schulformen).
 `aufnahme` setzt voraus, dass weder § 23 Abs 2 Z 4 (Wahl einer Schwerpunktmittelschule aus zwei Sprengeln, organisatorische Gründe) noch eine
 Anordnung nach § 35 Abs 4 der Aufnahme entgegensteht; sonst ist `pflicht` nicht die Antwort.
@@ -41,7 +42,13 @@ Anordnung nach § 35 Abs 4 der Aufnahme entgegensteht; sonst ist `pflicht` nicht
 * **Verschiebung des Fristendes.** Der Text sagt nichts über einen Werktag als Ende. `entscheidungsfristRechnerisch` ist das
   rechnerische Ende; Verschiebung bleibt offen.
 * **Zählweise der Monate.** Drei Monate nach dem Beginn sind `Datum.plusMonate` (Monatsende klemmt den Tag); eine Annahme.
-* **„Soll“ bei der Antragsfrist.** § 35a Abs 2 nennt eine Sollfrist (das Wort „soll“), keine Ausschlussfrist.
+* **„Soll“ bei der Antragsfrist.** § 35a Abs 2 nennt eine Sollfrist (das Wort „soll“), keine Ausschlussfrist. `sollfristEingehalten`
+  rechnet drei Monate rückwärts vom beabsichtigten Schulbesuch; fällt der letzte Tag auf einen freien Tag, ist die Zeit
+  bis zum nächsten Werktag offen (der Text sagt nichts, rückwärts wird nicht still verschoben).
+* **Zweiwochenfrist für den Bescheid.** § 35a Abs 3 Satz 3: zwei Wochen ab Zustellung der Verständigung (§ 32 Abs 2 AVG),
+  Ende auf einem freien Tag rückt (§ 33 Abs 2 AVG). `bescheidantragRechtzeitig` nimmt den Tag der Einbringung (bei Post
+  genügt die Aufgabe, § 33 Abs 3 AVG). Berührt die Frist den Zeitraum vom 22. März bis 30. April 2020, ist das Ergebnis
+  offen.
 
 ## Geltungsbeginn
 
@@ -56,6 +63,8 @@ Stichtag und gilt für § 23 in der Fassung seit 1. September 2019.
   (`aufnahmeSprengelfremd`); die Erhöhung ist eine Wertung, die offen bleiben kann. Ohne Zulassung nach § 35a bleibt die Antwort offen
   (`aufnahme_lit_ohne_zulassung_offen`).
 * **Wo die Aufnahme nicht abgelehnt werden darf, ist auch die Zustimmung nicht verweigerbar** (`zustimmungVerweigerbar`).
+* **Wer keinen Bescheid binnen zwei Wochen verlangt, ist zu spät.** Zustellung am 2. März 2027: am 16. März rechtzeitig,
+  am 17. März nicht (`bescheidantrag_grenzen`).
 * **Ein Untersagungsgrund ist eine Pflicht der Behörde** (`untersagungGeboten`), nach Wortlaut keine Sperre der Fiktion (siehe Lesarten).
 
 ## Rechtsprechung
@@ -91,7 +100,8 @@ inductive Aufnahme where
 /-- § 23 Abs 2 Z 2 Satz 2 mit lit a und lit b: ein sprengelfremdes Kind, das einen sonderpädagogischen Förderbedarf hat
 (lit a) oder nach § 49 Abs 1 SchUG vom Besuch ausgeschlossen wurde (lit b), muss aufgenommen werden, wenn die Aufnahme
 keine Erhöhung der zuzuweisenden Personalressourcen (§ 8a Abs 3 dritter Satz SchOG) bewirkt. `litAB` ist die Eingabe
-‚fällt unter lit a oder lit b‘; `personalErhoeht` ist eine Wertung (ja, nein, offen). -/
+‚fällt unter lit a oder lit b‘; `personalErhoeht` ist eine Wertung (ja, nein, offen).
+    @key p23/abs2/z2/satz2 @key p23/abs2/z2/lita @key p23/abs2/z2/litb -/
 def aufnahmeSprengelfremd (litAB : Bool) (personalErhoeht : Wertung.Wertung) : Aufnahme :=
   if !litAB then .ablehnbar
   else match personalErhoeht with
@@ -105,7 +115,7 @@ darf abgelehnt werden). `sprengelangehoerig`: § 35 Abs 2 (das Kind gehört dem 
 zugelassen) nebeneinander: Aufnahmepflicht nach Z 2 mit Zulassung ist `pflicht`, Ablehnbarkeit ohne Zulassung ist `ablehnbar`, in den
 übrigen Fällen `offen` (siehe Lesarten). Angenommen ist, dass die Frage nach lit a (‚nicht in gleicher Weise‘) in `litAB` schon
 beantwortet ist.
-    @key p35a/abs1 -/
+    @key p23/abs2/satz1 @key p23/abs2/z1 @key p23/abs2/z2/satz1 @key p23/abs2/z3 @key p35/abs2 -/
 def aufnahme (schulrechtlichZulaessig sprengelangehoerig litAB zugelassen : Bool) (personalErhoeht : Wertung.Wertung) : Aufnahme :=
   if !schulrechtlichZulaessig then .ablehnbar
   else if sprengelangehoerig then .pflicht
@@ -169,7 +179,66 @@ def bewilligungFiktivAm (stichtag : Datum) (zustimmung : Bool) (fristOhneUntersa
     Option Wertung.Wertung :=
   if inFassung35a stichtag then some (bewilligungFiktiv zustimmung fristOhneUntersagung) else none
 
+/-- § 35a Abs 3 Satz 3: Wird die Zustimmung verweigert, kann der Antragsteller innerhalb von zwei Wochen ab Zustellung der
+Verständigung einen Bescheid beantragen. `zustellung`: Tag der Zustellung der Verständigung; `antrag`: Tag der Einbringung.
+Vor dem Beginn der Fassung, vor der Zustellung oder wenn die Frist das Frühjahr 2020 berührt: `offen`.
+    @key p35a/abs3/satz3 -/
+def bescheidantragRechtzeitig (zustellung antrag : Datum) : Wertung.Wertung :=
+  if Datum.lt zustellung fassungBeginn35a || Datum.lt antrag zustellung then .offen
+  else
+    let ende := Datum.ofTag (Fristende.werktagAvg (Datum.plusTage zustellung 14).toTag)
+    if GrundverkehrFrist.beruehrt2020 zustellung ende then .offen
+    else if Datum.le antrag ende then .ja else .nein
+
+/-- Der Tag drei Monate vor `besuch` (Monatsrechnung mit Klemmregel). -/
+def dreiMonateVor (besuch : Datum) : Datum :=
+  let (j, m) := if 3 < besuch.monat then (besuch.jahr, besuch.monat - 3) else (besuch.jahr - 1, besuch.monat + 9)
+  ⟨j, m, min besuch.tag (Datum.tageImMonat j m)⟩
+
+/-- § 35a Abs 2 Satz 2: Der Antrag soll spätestens drei Monate vor dem beabsichtigten sprengelfremden Schulbesuch bei der
+Bildungsdirektion einlangen. `ja`: Die Sollfrist ist eingehalten; `nein`: sie ist versäumt (das Gesetz nennt keine
+Rechtsfolge); `offen`: Der letzte Tag ist frei und der Antrag langt bis zum nächsten Werktag ein, oder der Besuch liegt vor
+der Fassung.
+    @key p35a/abs2/satz2 -/
+def sollfristEingehalten (besuch einlangen : Datum) : Wertung.Wertung :=
+  if Datum.lt besuch fassungBeginn35a then .offen
+  else
+    let letzter := dreiMonateVor besuch
+    if Datum.le einlangen letzter then .ja
+    else if Datum.le einlangen (Datum.ofTag (Fristende.werktagAvg letzter.toTag)) then .offen
+    else .nein
+
 /-! ## Sätze -/
+
+/-- Zweiwochenfrist: Zustellung am Dienstag, 2. März 2027: der 16. März ist rechtzeitig, der 17. März nicht. Endet sie
+auf einem Samstag (Zustellung am 6. März 2027), reicht der Montag, 22. März, der Dienstag nicht. -/
+theorem bescheidantrag_grenzen :
+    bescheidantragRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 16⟩ = .ja ∧
+    bescheidantragRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 17⟩ = .nein ∧
+    bescheidantragRechtzeitig ⟨2027, 3, 6⟩ ⟨2027, 3, 22⟩ = .ja ∧
+    bescheidantragRechtzeitig ⟨2027, 3, 6⟩ ⟨2027, 3, 23⟩ = .nein ∧
+    bescheidantragRechtzeitig ⟨2018, 3, 2⟩ ⟨2018, 3, 3⟩ = .offen ∧
+    bescheidantragRechtzeitig ⟨2020, 3, 20⟩ ⟨2020, 3, 25⟩ = .offen ∧
+    bescheidantragRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ = .offen ∧
+    bescheidantragRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 2⟩ = .ja ∧
+    bescheidantragRechtzeitig ⟨2019, 1, 1⟩ ⟨2019, 1, 1⟩ = .ja := by
+  decide +kernel
+
+/-- Sollfrist: Schulbesuch ab 6. September 2027: Der 6. Juni 2027 ist ein Sonntag, bis zum Montag, 7. Juni, offen, am
+8. Juni versäumt, am 4. Juni eingehalten. -/
+theorem sollfrist_grenzen :
+    sollfristEingehalten ⟨2027, 9, 6⟩ ⟨2027, 6, 4⟩ = .ja ∧
+    sollfristEingehalten ⟨2027, 9, 6⟩ ⟨2027, 6, 6⟩ = .ja ∧
+    sollfristEingehalten ⟨2027, 9, 6⟩ ⟨2027, 6, 7⟩ = .offen ∧
+    sollfristEingehalten ⟨2027, 9, 6⟩ ⟨2027, 6, 8⟩ = .nein ∧
+    sollfristEingehalten ⟨2027, 1, 31⟩ ⟨2026, 10, 31⟩ = .ja ∧
+    sollfristEingehalten ⟨2027, 5, 31⟩ ⟨2027, 3, 2⟩ = .nein ∧
+    sollfristEingehalten ⟨2018, 9, 3⟩ ⟨2018, 1, 1⟩ = .offen ∧
+    sollfristEingehalten ⟨2019, 1, 1⟩ ⟨2018, 10, 1⟩ = .ja ∧
+    dreiMonateVor ⟨2027, 2, 15⟩ = ⟨2026, 11, 15⟩ ∧ dreiMonateVor ⟨2027, 3, 15⟩ = ⟨2026, 12, 15⟩ ∧
+    dreiMonateVor ⟨2027, 4, 15⟩ = ⟨2027, 1, 15⟩ ∧ dreiMonateVor ⟨2027, 5, 31⟩ = ⟨2027, 2, 28⟩ := by
+  decide +kernel
+
 
 /-- Ein sprengelfremdes Kind mit lit a, zugelassen und ohne Erhöhung der Personalressourcen, muss aufgenommen werden. -/
 theorem aufnahme_pflicht_beispiel :
@@ -245,11 +314,20 @@ theorem fiktion_am_stichtag_vor_fassung :
 
 /-! Stellen ohne eigenes Modell:
 
-@nicht-modelliert p35a/abs2/satz1: Antragsrecht; der Antrag ist keine Eingabe der Funktionen.
-@nicht-modelliert p35a/abs2/satz2: Sollfrist von drei Monaten ohne genannte Rechtsfolge.
+@nicht-modelliert p23/abs1/satz1: Allgemeiner Zugang ohne eigene Rechnung.
+@nicht-modelliert p23/abs1/satz2: Geschlechtergetrennte Schulen, keine Frage der Aufnahme nach Sprengel.
+@nicht-modelliert p23/abs2/z4: Wahl der Schwerpunktmittelschule bei zwei Sprengeln mit organisatorischen Gründen (siehe Kopf).
+@nicht-modelliert p23/abs3: Anhörung des Schulerhalters vor einer Geschlechtertrennung.
+@nicht-modelliert p35/abs1: Sprengelangehörigkeit ist Eingabe `sprengelangehoerig`.
+@nicht-modelliert p35/abs3: Aufgehoben.
+@nicht-modelliert p35/abs4/satz1: Verordnung über die Verteilung der Schulkinder (siehe Kopf).
+@nicht-modelliert p35/abs4/satz2: Bindung des Schulerhalters an diese Verordnung.
+@nicht-modelliert p35a/abs1: Zustimmung und Bewilligung als Erfordernisse sind nicht als eigener Ausgang gerechnet; die Zustimmung ist Eingabe von `bewilligungFiktiv`.
+@nicht-modelliert p35a/abs1/z1: Zustimmung als Eingabe, siehe Abs 4.
+@nicht-modelliert p35a/abs1/z2: Die Bewilligung selbst ist ein Bescheid der Bildungsdirektion; gerechnet ist nur ihre Fiktion (Abs 4).
+@nicht-modelliert p35a/abs2/satz1: Antragsrecht der Erziehungsberechtigten; der Zeitpunkt des Einlangens ist Eingabe von `sollfristEingehalten`.
 @nicht-modelliert p35a/abs2/satz3: Anhörung des Schulerhalters: Verfahrensschritt; seine Zustimmung ist Eingabe.
 @nicht-modelliert p35a/abs3/satz2: Formlose Einstellung des Verfahrens ist nicht modelliert.
-@nicht-modelliert p35a/abs3/satz3: Die Zweiwochenfrist für den Bescheidantrag ist noch nicht gerechnet.
 @nicht-modelliert p35a/abs4/satz2: Ausstellung der Bescheinigung ohne Wirkung auf die Fiktion.
 -/
 

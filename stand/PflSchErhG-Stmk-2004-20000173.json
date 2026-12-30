@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000173",
+  "indizes": [
+    "5050 Schulerhaltung"
+  ],
   "normen": [
     {
       "kurz": "PflSchErhG Stmk 2004",

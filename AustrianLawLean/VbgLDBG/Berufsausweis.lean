@@ -58,26 +58,30 @@ def inkraftAusweisVbg : Datum := ⟨2016, 5, 13⟩
 
 /-- § 20 Abs 1, 3 und 5: Anerkennung für den partiellen Berufszugang. `nachweisVonMitgliedstaat`: Ausbildungsnachweise,
     die Angehörigen der Mitgliedstaaten von einer zuständigen Stelle eines Mitgliedstaates ausgestellt wurden, oder nach
-    Abs 5 gleichzustellende. -/
+    Abs 5 gleichzustellende.
+    @key 20000091/p20/abs1/satz1 @key 20000091/p20/abs1/lita @key 20000091/p20/abs1/litb @key 20000091/p20/abs1/litc @key 20000091/p20/abs3 @key 20000091/p20/abs5/satz1 -/
 def partiellerZugangVbg (antrag : Datum) (nachweisVonMitgliedstaat qualifiziert vollerAusgleichNoetig trennbar
     zwingenderGrund : Wertung) : Option Wertung :=
   abFassung inkraftAusweisVbg antrag (Wertung.und nachweisVonMitgliedstaat
     (partiellerZugang qualifiziert vollerAusgleichNoetig trennbar zwingenderGrund))
 
 /-- § 21 Abs 2: Ein Europäischer Berufsausweis darf nur Unionsbürgern und Gleichgestellten und nur für Berufe mit
-    Durchführungsrechtsakt der Kommission ausgestellt werden (notwendige Voraussetzungen; `false` schließt ihn aus). -/
+    Durchführungsrechtsakt der Kommission ausgestellt werden (notwendige Voraussetzungen; `false` schließt ihn aus).
+    @key 20000091/p21/abs2 -/
 def ausweisNichtAusgeschlossenVbg (unionsbuergerOderGleichgestellt berufMitDurchfuehrungsrechtsakt : Bool) : Bool :=
   unionsbuergerOderGleichgestellt && berufMitDurchfuehrungsrechtsakt
 
 /-- § 22 Abs 2, 3 lit a und 4: Ausweis zum Nachweis der Qualifikation in Vorarlberg. `erfuellt`: die Voraussetzungen nach
-    den Vorschriften über den Beruf. -/
+    den Vorschriften über den Beruf.
+    @key 20000091/p22/abs2/satz1 @key 20000091/p22/abs2/satz2 @key 20000091/p22/abs3/satz1 @key 20000091/p22/abs3/lita @key 20000091/p22/abs4/satz1 @key 20000091/p22/abs4/satz2 -/
 def ausweisQualifikationVbg (antrag : Datum) (rahmen erfuellt : Wertung) (ersuchenUnerfuellt : Bool)
     (feststellbar : Wertung) : Option Ausweisfolge :=
   abFassung inkraftAusweisVbg antrag (nachErsuchen ersuchenUnerfuellt feststellbar (ausweisNiederlassung rahmen erfuellt))
 
 /-- § 22 Abs 2, 3 lit b und 4: Ausweis für vorübergehende Dienstleistungen in Berufen der öffentlichen Gesundheit oder
     Sicherheit. `ohneAusgleich`: ohne weitere Ausgleichsmaßnahme berechtigt. Sonst ist mit Bescheid der wesentliche
-    Unterschied festzustellen und eine Eignungsprüfung zu ermöglichen (`unterschiedFeststellen`). -/
+    Unterschied festzustellen und eine Eignungsprüfung zu ermöglichen (`unterschiedFeststellen`).
+    @key 20000091/p22/abs3/litb -/
 def ausweisDienstleistungVbg (antrag : Datum) (rahmen ohneAusgleich : Wertung) (ersuchenUnerfuellt : Bool)
     (feststellbar : Wertung) : Option Ausweisfolge :=
   abFassung inkraftAusweisVbg antrag (nachErsuchen ersuchenUnerfuellt feststellbar
@@ -85,32 +89,38 @@ def ausweisDienstleistungVbg (antrag : Datum) (rahmen ohneAusgleich : Wertung) (
      | .nachBerufsvorschriften => .unterschiedFeststellen
      | folge => folge))
 
-/-- § 24 Abs 2 und § 25 Abs 4: Bestätigung des Einlangens „binnen einer Woche“. -/
+/-- § 24 Abs 2 und § 25 Abs 4: Bestätigung des Einlangens „binnen einer Woche“.
+    @key 20000091/p24/abs2 @key 20000091/p25/abs4 -/
 def bestaetigungBinnenWoche (einlangen tag : Datum) : Option Wertung :=
   abFassung inkraftAusweisVbg einlangen (verfahrensfrist einlangen (einlangen.plusTage 7) tag)
 
-/-- § 24 Abs 3: Prüfung der Dokumente auf Echtheit und Gültigkeit „binnen eines Monats“. -/
+/-- § 24 Abs 3: Prüfung der Dokumente auf Echtheit und Gültigkeit „binnen eines Monats“.
+    @key 20000091/p24/abs3/satz1 -/
 def dokumentenpruefungRechtzeitig (einlangen tag : Datum) : Option Wertung :=
   abFassung inkraftAusweisVbg einlangen (verfahrensfrist einlangen (einlangen.plusMonate 1) tag)
 
 /-- § 25 Abs 5: Ausweis für sonstige Dienstleistungen nur für Personen, die zur Ausübung des Berufes in Vorarlberg
-    berechtigt sind (notwendige Voraussetzung). -/
+    berechtigt sind (notwendige Voraussetzung).
+    @key 20000091/p25/abs5 -/
 def sonstigeNichtAusgeschlossen (berechtigtInVorarlberg : Bool) : Bool := berechtigtInVorarlberg
 
 /-- § 29 Abs 1 und 2: Die Warnung ist spätestens drei Tage nach der Entscheidung zu übermitteln, wenn die Untersagung oder
     Beschränkung einen landesrechtlich geregelten Sozialbetreuungsberuf oder einen Beruf der Pflege und Erziehung
-    Minderjähriger betrifft. Für andere Berufe besteht diese Pflicht nach § 29 nicht (`none`). -/
+    Minderjähriger betrifft. Für andere Berufe besteht diese Pflicht nach § 29 nicht (`none`).
+    @key 20000091/p29/abs1 @key 20000091/p29/abs2/satz1 -/
 def warnungRechtzeitigVbg (sozialbetreuungOderPflegeMinderjaehriger : Bool) (entscheidung tag : Datum) : Option Wertung :=
   if sozialbetreuungOderPflegeMinderjaehriger then abFassung inkraftAusweisVbg entscheidung (dreiTage entscheidung tag)
   else none
 
 /-- § 29 Abs 4: Meldung über gefälschte Nachweise binnen drei Tagen nach der gerichtlichen Entscheidung (jeder
-    landesrechtlich geregelte Beruf). -/
+    landesrechtlich geregelte Beruf).
+    @key 20000091/p29/abs4 -/
 def faelschungsmeldungRechtzeitig (entscheidung tag : Datum) : Option Wertung :=
   abFassung inkraftAusweisVbg entscheidung (dreiTage entscheidung tag)
 
 /-- § 29 Abs 6: Die Daten der Warnung sind innerhalb von drei Tagen nach Aufhebung der Warnung oder nach dem Ablauf der
-    Geltungsdauer zu löschen. -/
+    Geltungsdauer zu löschen.
+    @key 20000091/p29/abs6/satz1 -/
 def loeschungRechtzeitig (aufhebungOderAblauf tag : Datum) : Option Wertung :=
   abFassung inkraftAusweisVbg aufhebungOderAblauf (dreiTage aufhebungOderAblauf tag)
 
@@ -164,5 +174,75 @@ example : warnungRechtzeitigVbg true ⟨2026, 3, 9⟩ ⟨2026, 3, 12⟩ = some .
     loeschungRechtzeitig ⟨2016, 5, 12⟩ ⟨2016, 5, 13⟩ = none ∧
     faelschungsmeldungRechtzeitig ⟨2016, 5, 12⟩ ⟨2016, 5, 13⟩ = none := by
   decide +kernel
+
+/-! Stellen ohne eigenes Modell:
+
+@nicht-modelliert 20000091/p10/abs2/satz3: Form, Begründung, Bestätigung und sinngemäße Geltung; ohne eigene Rechnung.
+@nicht-modelliert 20000091/p10/abs3/satz1: Form, Begründung, Bestätigung und sinngemäße Geltung; ohne eigene Rechnung.
+@nicht-modelliert 20000091/p10/abs4/satz1: Form, Begründung, Bestätigung und sinngemäße Geltung; ohne eigene Rechnung.
+@nicht-modelliert 20000091/p10/abs4/satz2: Form, Begründung, Bestätigung und sinngemäße Geltung; ohne eigene Rechnung.
+@nicht-modelliert 20000091/p10/abs5: Form, Begründung, Bestätigung und sinngemäße Geltung; ohne eigene Rechnung.
+@nicht-modelliert 20000091/p20/t1/satz1: Überschrift im Zwischenspeicher, keine Bestimmung.
+@nicht-modelliert 20000091/p20/abs2: Verfahren, Berufsbezeichnung und Novellenvermerk; ohne eigene Rechnung.
+@nicht-modelliert 20000091/p20/abs4/satz1: Verfahren, Berufsbezeichnung und Novellenvermerk; ohne eigene Rechnung.
+@nicht-modelliert 20000091/p20/abs4/satz2: Verfahren, Berufsbezeichnung und Novellenvermerk; ohne eigene Rechnung.
+@nicht-modelliert 20000091/p20/abs4/satz3: Verfahren, Berufsbezeichnung und Novellenvermerk; ohne eigene Rechnung.
+@nicht-modelliert 20000091/p20/abs5/satz2: Verfahren, Berufsbezeichnung und Novellenvermerk; ohne eigene Rechnung.
+@nicht-modelliert 20000091/p21/abs1/satz1: Begriffsbestimmung und Inhalt des Ausweises.
+@nicht-modelliert 20000091/p21/abs1/lita: Begriffsbestimmung und Inhalt des Ausweises.
+@nicht-modelliert 20000091/p21/abs1/litb: Begriffsbestimmung und Inhalt des Ausweises.
+@nicht-modelliert 20000091/p21/abs3/satz1: Begriffsbestimmung und Inhalt des Ausweises.
+@nicht-modelliert 20000091/p21/abs3/satz2: Begriffsbestimmung und Inhalt des Ausweises.
+@nicht-modelliert 20000091/p21/abs3/lita: Begriffsbestimmung und Inhalt des Ausweises.
+@nicht-modelliert 20000091/p21/abs3/litb: Begriffsbestimmung und Inhalt des Ausweises.
+@nicht-modelliert 20000091/p21/abs3/litc: Begriffsbestimmung und Inhalt des Ausweises.
+@nicht-modelliert 20000091/p21/abs3/litd: Begriffsbestimmung und Inhalt des Ausweises.
+@nicht-modelliert 20000091/p21/abs3/lite: Begriffsbestimmung und Inhalt des Ausweises.
+@nicht-modelliert 20000091/p21/abs3/satz1: Begriffsbestimmung und Inhalt des Ausweises.
+@nicht-modelliert 20000091/p21/abs3/satz2: Begriffsbestimmung und Inhalt des Ausweises.
+@nicht-modelliert 20000091/p22/abs1/satz1: Zuständigkeit, Mitteilung, Wirkung und sinngemäße Geltung; ohne eigene Rechnung.
+@nicht-modelliert 20000091/p22/abs1/lita: Zuständigkeit, Mitteilung, Wirkung und sinngemäße Geltung; ohne eigene Rechnung.
+@nicht-modelliert 20000091/p22/abs1/litb: Zuständigkeit, Mitteilung, Wirkung und sinngemäße Geltung; ohne eigene Rechnung.
+@nicht-modelliert 20000091/p22/abs1/satz1: Zuständigkeit, Mitteilung, Wirkung und sinngemäße Geltung; ohne eigene Rechnung.
+@nicht-modelliert 20000091/p22/abs1/satz2: Zuständigkeit, Mitteilung, Wirkung und sinngemäße Geltung; ohne eigene Rechnung.
+@nicht-modelliert 20000091/p22/abs5/satz5: Zuständigkeit, Mitteilung, Wirkung und sinngemäße Geltung; ohne eigene Rechnung.
+@nicht-modelliert 20000091/p22/abs6/satz2: Zuständigkeit, Mitteilung, Wirkung und sinngemäße Geltung; ohne eigene Rechnung.
+@nicht-modelliert 20000091/p22/abs7: Zuständigkeit, Mitteilung, Wirkung und sinngemäße Geltung; ohne eigene Rechnung.
+@nicht-modelliert 20000091/p22/abs8: Zuständigkeit, Mitteilung, Wirkung und sinngemäße Geltung; ohne eigene Rechnung.
+@nicht-modelliert 20000091/p22/abs9/satz1: Zuständigkeit, Mitteilung, Wirkung und sinngemäße Geltung; ohne eigene Rechnung.
+@nicht-modelliert 20000091/p22/abs9/satz2: Zuständigkeit, Mitteilung, Wirkung und sinngemäße Geltung; ohne eigene Rechnung.
+@nicht-modelliert 20000091/p24/abs1/satz1: Zuständigkeit, Verfahren und Mitteilungen ohne eigene Rechnung.
+@nicht-modelliert 20000091/p24/abs1/lita: Zuständigkeit, Verfahren und Mitteilungen ohne eigene Rechnung.
+@nicht-modelliert 20000091/p24/abs1/litb: Zuständigkeit, Verfahren und Mitteilungen ohne eigene Rechnung.
+@nicht-modelliert 20000091/p24/abs1/satz1: Zuständigkeit, Verfahren und Mitteilungen ohne eigene Rechnung.
+@nicht-modelliert 20000091/p24/abs1/satz2: Zuständigkeit, Verfahren und Mitteilungen ohne eigene Rechnung.
+@nicht-modelliert 20000091/p24/abs1/satz3: Zuständigkeit, Verfahren und Mitteilungen ohne eigene Rechnung.
+@nicht-modelliert 20000091/p24/abs1/satz4: Zuständigkeit, Verfahren und Mitteilungen ohne eigene Rechnung.
+@nicht-modelliert 20000091/p24/abs3/satz2: Zuständigkeit, Verfahren und Mitteilungen ohne eigene Rechnung.
+@nicht-modelliert 20000091/p24/abs4: Zuständigkeit, Verfahren und Mitteilungen ohne eigene Rechnung.
+@nicht-modelliert 20000091/p24/abs5/satz1: Zuständigkeit, Verfahren und Mitteilungen ohne eigene Rechnung.
+@nicht-modelliert 20000091/p24/abs5/satz2: Zuständigkeit, Verfahren und Mitteilungen ohne eigene Rechnung.
+@nicht-modelliert 20000091/p25/abs1: Antrag, Verfahren, Mitteilung und Erweiterung; ohne eigene Rechnung.
+@nicht-modelliert 20000091/p25/abs2/satz1: Antrag, Verfahren, Mitteilung und Erweiterung; ohne eigene Rechnung.
+@nicht-modelliert 20000091/p25/abs2/satz2: Antrag, Verfahren, Mitteilung und Erweiterung; ohne eigene Rechnung.
+@nicht-modelliert 20000091/p25/abs2/satz3: Antrag, Verfahren, Mitteilung und Erweiterung; ohne eigene Rechnung.
+@nicht-modelliert 20000091/p25/abs3/satz1: Antrag, Verfahren, Mitteilung und Erweiterung; ohne eigene Rechnung.
+@nicht-modelliert 20000091/p25/abs3/satz2: Antrag, Verfahren, Mitteilung und Erweiterung; ohne eigene Rechnung.
+@nicht-modelliert 20000091/p25/abs3/satz3: Antrag, Verfahren, Mitteilung und Erweiterung; ohne eigene Rechnung.
+@nicht-modelliert 20000091/p25/abs7: Antrag, Verfahren, Mitteilung und Erweiterung; ohne eigene Rechnung.
+@nicht-modelliert 20000091/p25/abs8: Antrag, Verfahren, Mitteilung und Erweiterung; ohne eigene Rechnung.
+@nicht-modelliert 20000091/p25/abs9/satz1: Antrag, Verfahren, Mitteilung und Erweiterung; ohne eigene Rechnung.
+@nicht-modelliert 20000091/p25/abs9/satz2: Antrag, Verfahren, Mitteilung und Erweiterung; ohne eigene Rechnung.
+@nicht-modelliert 20000091/p29/abs2/lita: Inhalt, Aktualisierung und Überprüfung der Warnung sowie Novellenvermerk.
+@nicht-modelliert 20000091/p29/abs2/litb: Inhalt, Aktualisierung und Überprüfung der Warnung sowie Novellenvermerk.
+@nicht-modelliert 20000091/p29/abs2/litc: Inhalt, Aktualisierung und Überprüfung der Warnung sowie Novellenvermerk.
+@nicht-modelliert 20000091/p29/abs2/litd: Inhalt, Aktualisierung und Überprüfung der Warnung sowie Novellenvermerk.
+@nicht-modelliert 20000091/p29/abs2/lite: Inhalt, Aktualisierung und Überprüfung der Warnung sowie Novellenvermerk.
+@nicht-modelliert 20000091/p29/abs3: Inhalt, Aktualisierung und Überprüfung der Warnung sowie Novellenvermerk.
+@nicht-modelliert 20000091/p29/abs5/satz1: Inhalt, Aktualisierung und Überprüfung der Warnung sowie Novellenvermerk.
+@nicht-modelliert 20000091/p29/abs5/satz2: Inhalt, Aktualisierung und Überprüfung der Warnung sowie Novellenvermerk.
+@nicht-modelliert 20000091/p29/abs5/satz3: Inhalt, Aktualisierung und Überprüfung der Warnung sowie Novellenvermerk.
+@nicht-modelliert 20000091/p29/abs6/satz2: Inhalt, Aktualisierung und Überprüfung der Warnung sowie Novellenvermerk.
+-/
 
 end AustrianLawLean.VbgLDBG

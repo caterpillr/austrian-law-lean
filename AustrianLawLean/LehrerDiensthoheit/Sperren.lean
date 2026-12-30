@@ -15,6 +15,8 @@ Was in zwei Gesetzen gleich ist:
 
 Die Module `StmkLDHG` und `TirLDHG` benutzen diese Funktionen und geben den Geltungsbeginn ihrer Fassung hinein.
 
+Fassungen: Steiermark § 12 (`LST40028708`), § 18 (`LST40028712`), § 22 (`LST40013398`); Tirol § 13 (`LTI40041349`), § 17 (`LTI40054385`).
+
 ## Geltungsbeginn
 
 Die Bausteine haben keine eigene Fassung. Die Funktion `strafSperreWertung` bekommt den Geltungsbeginn der Fassung des jeweiligen Gesetzes als
@@ -54,7 +56,7 @@ open AustrianLawLean.Grundlagen.Wertung
     (`am < strafe`) und vor dem Geltungsbeginn `geltungsbeginn` der Fassung `offen`.
     `strafe` ist in der Steiermark der Tag der rechtskräftigen Verhängung. Tirol § 13 Abs 1 sagt nur ‚verhängt‘; ob dort eine noch nicht
     rechtskräftige Strafe sperrt, ist nicht entschieden (Lesart).
-    @key 20000110/p12/abs3/satz1 @key 20000110/p18/abs3/satz1 @key 20000562/p13/abs1 -/
+    @key 20000110/p12/abs3/satz1 @key 20000110/p18/abs3/satz1 @key 20000562/p13@LTI40041349/abs1 -/
 def strafSperreWertung (geltungsbeginn strafe am : Datum) : Wertung :=
   if Datum.lt am geltungsbeginn then .offen
   else if Datum.le strafe am && Datum.lt am (Datum.plusMonate strafe 36) then .nein

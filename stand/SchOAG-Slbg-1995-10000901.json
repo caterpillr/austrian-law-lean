@@ -1,6 +1,9 @@
 {
   "land": "Salzburg",
   "gesetzesnummer": "10000901",
+  "indizes": [
+    "13 Schul- und Erziehungswesen"
+  ],
   "normen": [
     {
       "kurz": "SchOAG Slbg 1995",

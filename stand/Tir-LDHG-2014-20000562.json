@@ -1,6 +1,9 @@
 {
   "land": "Tirol",
   "gesetzesnummer": "20000562",
+  "indizes": [
+    "5010 Schulaufsicht"
+  ],
   "normen": [
     {
       "kurz": "Tir LDHG 2014",

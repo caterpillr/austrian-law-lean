@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000110",
+  "indizes": [
+    "2600 Lehrer"
+  ],
   "normen": [
     {
       "kurz": "Stmk LDHG 1966",

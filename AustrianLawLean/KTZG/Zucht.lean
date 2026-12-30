@@ -43,7 +43,7 @@ def fristEnde (eingelangt : Datum) : Datum := Datum.plusTage eingelangt 28
 /-- § 3 Abs 4 K-TZG 2020: Gilt die Durchführung des Zuchtprogramms eines Verbands aus einem anderen Bundesland am Tag `heute` durch
     Schweigen der Behörde als genehmigt? Anzeigen vor dem Inkrafttreten: offen (das frühere Gesetz ist nicht gelesen).
     Angenommen: Der Verband hat seinen Sitz in einem anderen Bundesland und führt dort das Programm rechtmäßig durch.
-    @key p3/abs4 -/
+    @key p3@LKT40014835/abs4 -/
 def genehmigtDurchSchweigen (eingelangt heute : Datum) (einwand : Option Datum) (unterlagenVollstaendig : Wertung) : Wertung :=
   if Datum.lt eingelangt ⟨2020, 7, 29⟩ then .offen
   else Halter.durchSchweigen eingelangt (fristEnde eingelangt) heute einwand unterlagenVollstaendig
@@ -51,9 +51,28 @@ def genehmigtDurchSchweigen (eingelangt heute : Datum) (einwand : Option Datum) 
 /-- § 3 Abs 6 Z 3 K-TZG 2020 (Verfahren für Verbände aus anderen Mitgliedstaaten und Vertragsstaaten): Ist der Antrag auf Überprüfung der verweigerten Genehmigung (Art. 12 Abs. 8 der Verordnung (EU)
     2016/1012) am Tag `antrag` rechtzeitig, wenn die Unterrichtung bzw. Zustellung am Tag `unterrichtet` erfolgte?
     Vier Wochen; ein Ende an einem freien Tag und das Frühjahr 2020 rechnet `Halter.ueberpruefungRechtzeitig`.
-    @key p3/abs6/z3 -/
+    @key p3@LKT40014835/abs6/z3 -/
 def ueberpruefungRechtzeitig (unterrichtet antrag : Datum) : Wertung :=
   Halter.ueberpruefungRechtzeitig ⟨2020, 7, 29⟩ unterrichtet antrag
+
+/-- § 3 Abs 6 Z 4 Satz 1 K-TZG 2020: Tritt der Bescheid über die Verweigerung außer Kraft? Ja, wenn der Antrag auf
+    Überprüfung gemäß Z 3 fristgerecht gestellt ist. `gemaessZ3`: Enthält er die Gründe und ist er deutsch oder mit
+    deutscher Übersetzung gestellt?
+    @key p3@LKT40014835/abs6/z4/satz1 -/
+def bescheidTrittAusserKraft (unterrichtet antrag : Datum) (gemaessZ3 : Wertung) : Wertung :=
+  Wertung.und (ueberpruefungRechtzeitig unterrichtet antrag) gemaessZ3
+
+/- Mutation: Das Vertauschen der Argumente von `Wertung.und` in `bescheidTrittAusserKraft` überlebt,
+weil `und` kommutativ ist (gleichwertige Fassung). -/
+
+/-- Unterrichtung am 2. März 2026: Mit Antrag am 30. März samt Gründen tritt der Bescheid außer Kraft, am 31. März
+    oder ohne Gründe nicht. -/
+theorem kaernten_bescheid_ausser_kraft :
+    bescheidTrittAusserKraft ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ .ja = .ja ∧
+    bescheidTrittAusserKraft ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ .ja = .nein ∧
+    bescheidTrittAusserKraft ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ .nein = .nein ∧
+    bescheidTrittAusserKraft ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ .offen = .offen := by
+  decide +kernel
 
 /-- § 2 Abs 6 K-TZG 2020: Verlangt die Antragstellerin die Überprüfung der beabsichtigten Verweigerung der Anerkennung
     rechtzeitig? 50 Tage ab Erhalt der begründeten Erklärung (`erhalten`).
@@ -83,14 +102,14 @@ theorem kaernten_anerkennung_ohne_sitz (tag : Datum) (u : Wertung) (h : Datum.lt
 
 /-- § 7 K-TZG 2020: Muss nach der Belegung eines in Kärnten zugeführten Tiers im Natursprung am Tag `belegung` ein Belegschein ausgefolgt und darüber aufgezeichnet
     werden? Nicht in Betriebssystemen mit gemeinsamer Herde (Abs 2). Vor dem Inkrafttreten: offen.
-    @key p7/abs2 -/
+    @key p7@LKT40014839/abs2 -/
 def belegscheinPflicht (belegung : Datum) (gemeinsameHerde : Bool) : Wertung :=
   if Datum.lt belegung ⟨2020, 7, 29⟩ then .offen
   else if gemeinsameHerde then .nein else .ja
 
 /-- § 7 K-TZG 2020 Abs 1: Sind Belegschein und Aufzeichnungen zur Belegung am Tag `belegung` am Tag `tag` noch aufzubewahren?
     Mindestens fünf Jahre ab Belegung (`Halter.aufzubewahren`).
-    @key p7/abs1 -/
+    @key p7@LKT40014839/abs1 -/
 def belegAufbewahren (belegung : Datum) (gemeinsameHerde : Bool) (tag : Datum) : Wertung :=
   Wertung.und (belegscheinPflicht belegung gemeinsameHerde) (Wertung.ofBool (Halter.aufzubewahren belegung tag))
 
@@ -119,17 +138,23 @@ example : ueberpruefungRechtzeitig ⟨2018, 3, 2⟩ ⟨2018, 3, 3⟩ = .offen �
 @nicht-modelliert p2@LKT40014834/abs4: Mitteilungen zwischen Behörden ohne Rechtsfolge für die Person.
 @nicht-modelliert p2@LKT40014834/abs5: Anzeige- oder Verhaltenspflicht des Zuchtverbands ohne Frist in Tagen („unverzüglich“).
 @nicht-modelliert p2@LKT40014834/abs8: Aussetzung, Entzug oder Verlust der Berechtigung mit unbestimmten Voraussetzungen nach der Verordnung (EU) 2016/1012.
-@nicht-modelliert p3/abs1: Gutachten, Form oder Zustellung im Verfahren ohne eigene Entscheidung im Modell. Die Genehmigungsvoraussetzungen folgen der Verordnung.
-@nicht-modelliert p3/abs2: Folgt der Verordnung (EU) 2016/1012, die nicht modelliert ist.
-@nicht-modelliert p3/abs3: Anzeige- oder Verhaltenspflicht des Zuchtverbands ohne Frist in Tagen („unverzüglich“).
-@nicht-modelliert p3/abs5: Folgt der Verordnung (EU) 2016/1012, die nicht modelliert ist.
-@nicht-modelliert p3/abs7: Aussetzung, Entzug oder Verlust der Berechtigung mit unbestimmten Voraussetzungen nach der Verordnung (EU) 2016/1012.
-@nicht-modelliert p3/abs8: Anzeige- oder Verhaltenspflicht des Zuchtverbands ohne Frist in Tagen („unverzüglich“).
-@nicht-modelliert p3/abs9: Aussetzung, Entzug oder Verlust der Berechtigung mit unbestimmten Voraussetzungen nach der Verordnung (EU) 2016/1012.
-@nicht-modelliert p3/abs10: Anzeige- oder Verhaltenspflicht des Zuchtverbands ohne Frist in Tagen („unverzüglich“).
-@nicht-modelliert p3/abs11: Anzeige- oder Verhaltenspflicht des Zuchtverbands ohne Frist in Tagen („unverzüglich“).
-@nicht-modelliert p7/abs3: Zuchtbescheinigungen auf Verlangen; Form und Empfänger ohne Entscheidung für die Frage, wer besamen darf.
-@nicht-modelliert p7/abs4: Sorgfaltspflicht gegen unbeabsichtigtes Decken ohne berechenbaren Inhalt.
+@nicht-modelliert p3@LKT40014835/abs1: Gutachten, Form oder Zustellung im Verfahren ohne eigene Entscheidung im Modell. Die Genehmigungsvoraussetzungen folgen der Verordnung.
+@nicht-modelliert p3@LKT40014835/abs2: Folgt der Verordnung (EU) 2016/1012, die nicht modelliert ist.
+@nicht-modelliert p3@LKT40014835/abs3: Anzeige- oder Verhaltenspflicht des Zuchtverbands ohne Frist in Tagen („unverzüglich“).
+@nicht-modelliert p3@LKT40014835/abs5: Folgt der Verordnung (EU) 2016/1012, die nicht modelliert ist.
+@nicht-modelliert p3@LKT40014835/abs6/satz1: Einleitungssatz ohne eigene Rechtsfolge.
+@nicht-modelliert p3@LKT40014835/abs6/z1/satz1: Form und Zustellung der Verweigerung (Bescheid), keine eigene Rechnung.
+@nicht-modelliert p3@LKT40014835/abs6/z1/satz2: Inhalt der Rechtsmittelbelehrung.
+@nicht-modelliert p3@LKT40014835/abs6/z2: Mitteilung an den Bund zur Übermittlung an die Europäische Kommission.
+@nicht-modelliert p3@LKT40014835/abs6/z4/satz2: Pflicht der Behörde, erneut zu entscheiden; ohne Frist und ohne eigenen Ausgang.
+@nicht-modelliert p3@LKT40014835/abs6/z5: Wem Parteistellung zukommt, ergibt sich unmittelbar aus dem Satz; keine Rechnung.
+@nicht-modelliert p3@LKT40014835/abs7: Aussetzung, Entzug oder Verlust der Berechtigung mit unbestimmten Voraussetzungen nach der Verordnung (EU) 2016/1012.
+@nicht-modelliert p3@LKT40014835/abs8: Anzeige- oder Verhaltenspflicht des Zuchtverbands ohne Frist in Tagen („unverzüglich“).
+@nicht-modelliert p3@LKT40014835/abs9: Aussetzung, Entzug oder Verlust der Berechtigung mit unbestimmten Voraussetzungen nach der Verordnung (EU) 2016/1012.
+@nicht-modelliert p3@LKT40014835/abs10: Anzeige- oder Verhaltenspflicht des Zuchtverbands ohne Frist in Tagen („unverzüglich“).
+@nicht-modelliert p3@LKT40014835/abs11: Anzeige- oder Verhaltenspflicht des Zuchtverbands ohne Frist in Tagen („unverzüglich“).
+@nicht-modelliert p7@LKT40014839/abs3: Zuchtbescheinigungen auf Verlangen; Form und Empfänger ohne Entscheidung für die Frage, wer besamen darf.
+@nicht-modelliert p7@LKT40014839/abs4: Sorgfaltspflicht gegen unbeabsichtigtes Decken ohne berechenbaren Inhalt.
 -/
 
 end AustrianLawLean.KTZG.Zucht

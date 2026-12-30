@@ -66,7 +66,8 @@ open AustrianLawLean.Berufsanerkennung
 def inkraftAusweis : Datum := ⟨2016, 1, 1⟩
 
 /-- § 13 Abs 2: Ein Europäischer Berufsausweis darf nur Unionsbürgern und Gleichgestellten und nur für Berufe mit
-    Durchführungsrechtsakt der Kommission ausgestellt werden. Notwendige Voraussetzungen; `false` schließt ihn aus. -/
+    Durchführungsrechtsakt der Kommission ausgestellt werden. Notwendige Voraussetzungen; `false` schließt ihn aus.
+    @key 20000613/p13/abs2 -/
 def ausweisNichtAusgeschlossen (unionsbuergerOderGleichgestellt berufMitDurchfuehrungsrechtsakt : Bool) : Bool :=
   unionsbuergerOderGleichgestellt && berufMitDurchfuehrungsrechtsakt
 
@@ -74,7 +75,8 @@ def ausweisNichtAusgeschlossen (unionsbuergerOderGleichgestellt berufMitDurchfue
     gemeinsamen Ausbildungsrahmen oder einer gemeinsamen Ausbildungsprüfung; `paragraf7`: die Anerkennungsvoraussetzungen
     des § 7; `massnahme`: ob eine Ausgleichsmaßnahme nach § 8 Abs 2 bis 4 nötig ist; `niveauSperre`: Ausbildung auf dem Niveau
     des Art 11 lit a, Beruf auf dem der lit e (§ 8 Abs 5). Liegt sie vor, ist die Antwort, wenn § 7 nicht fehlt, `offen`
-    (Lesart, siehe Kopf). -/
+    (Lesart, siehe Kopf).
+    @key 20000613/p16/abs4/satz1 @key 20000613/p16/abs4/satz2 @key 20000613/p16/abs5/satz1 @key 20000613/p16/abs5/lita @key 20000613/p16/abs6/satz1 @key 20000613/p16/abs6/satz2 @key 20000613/p16/abs6/satz3 -/
 def ausweisQualifikation (antrag : Datum) (rahmen paragraf7 massnahme : Wertung) (niveauSperre ersuchenUnerfuellt : Bool)
     (feststellbar : Wertung) : Option Ausweisfolge :=
   abFassung inkraftAusweis antrag
@@ -87,7 +89,8 @@ def ausweisQualifikation (antrag : Datum) (rahmen paragraf7 massnahme : Wertung)
 
 /-- § 16 Abs 2, 4, 5 lit b und 6: Ausweis für vorübergehende Dienstleistungen in Berufen der öffentlichen Gesundheit oder
     Sicherheit (§ 14 Abs 1 lit b). `berechtigtImStaat`: in einem anderen Mitgliedstaat zur Ausübung berechtigt (Abs 2);
-    `ohneAusgleich`: nach den Berufsvorschriften ohne Ausgleichsmaßnahme zur gelegentlichen Ausübung berechtigt. -/
+    `ohneAusgleich`: nach den Berufsvorschriften ohne Ausgleichsmaßnahme zur gelegentlichen Ausübung berechtigt.
+    @key 20000613/p16/abs2 @key 20000613/p16/abs5/litb -/
 def ausweisDienstleistungTir (antrag : Datum) (berechtigtImStaat : Bool) (rahmen ohneAusgleich : Wertung)
     (ersuchenUnerfuellt : Bool) (feststellbar : Wertung) : Option Ausweisfolge :=
   abFassung inkraftAusweis antrag
@@ -95,39 +98,46 @@ def ausweisDienstleistungTir (antrag : Datum) (berechtigtImStaat : Bool) (rahmen
        nachErsuchen ersuchenUnerfuellt feststellbar (ausweisDienstleistung rahmen ohneAusgleich)
      else .abweisen)
 
-/-- § 15 Abs 2: Die Behörde bestätigt das Einlangen des Antrags nach § 17 Abs 2 oder § 19 Abs 1 „binnen einer Woche“. -/
+/-- § 15 Abs 2: Die Behörde bestätigt das Einlangen des Antrags nach § 17 Abs 2 oder § 19 Abs 1 „binnen einer Woche“.
+    @key 20000613/p15/abs2 -/
 def einlangenBinnenWoche (einlangen tag : Datum) : Option Wertung :=
   abFassung inkraftAusweis einlangen (verfahrensfrist einlangen (einlangen.plusTage 7) tag)
 
 /-- § 17 Abs 3: Ausweis für sonstige Dienstleistungen ausstellen oder abweisen innerhalb von drei Wochen nach Ablauf der
-    Vorfrist (`vorfristEnde`: Ende der Woche des § 15 Abs 2 oder der im Mängelbehebungsauftrag gesetzten Frist). -/
+    Vorfrist (`vorfristEnde`: Ende der Woche des § 15 Abs 2 oder der im Mängelbehebungsauftrag gesetzten Frist).
+    @key 20000613/p17/abs3 -/
 def sonstigeDienstleistungRechtzeitig (antrag vorfristEnde tag : Datum) : Option Wertung :=
   abFassung inkraftAusweis antrag (dreiWochenNach vorfristEnde tag)
 
 /-- § 17 Abs 1: Ausweis für sonstige Dienstleistungen nur, wenn die Person zur Ausübung des Berufes in Tirol berechtigt ist
-    (notwendige Voraussetzung). -/
+    (notwendige Voraussetzung).
+    @key 20000613/p17/abs1 -/
 def sonstigeDienstleistungNichtAusgeschlossen (berechtigtInTirol : Bool) : Bool := berechtigtInTirol
 
 /-- § 17 Abs 4: Darf am Tag `tag` Beschwerde an das Landesverwaltungsgericht wegen Nichtausstellung erhoben werden? Die
     Voraussetzung ist, dass bis zum Ende der Frist weder ausgestellt noch bescheidmäßig abgewiesen wurde (`erledigt`:
     innerhalb der Frist). `ja` erst, wenn die Frist abgelaufen ist. Ist der Ausweis erst danach ausgestellt oder der Antrag
     erst danach abgewiesen worden (`spaeterErledigt`), sagt § 17 Abs 4 nichts Ausdrückliches: `offen`. Gilt nur für den
-    Ausweis nach § 14 Abs 1 lit c (§ 17 Abs 1). -/
+    Ausweis nach § 14 Abs 1 lit c (§ 17 Abs 1).
+    @key 20000613/p17/abs4 -/
 def beschwerdeBerechtigt (antrag vorfristEnde tag : Datum) (erledigt spaeterErledigt : Bool) : Option Wertung :=
   (sonstigeDienstleistungRechtzeitig antrag vorfristEnde tag).map fun w =>
     if erledigt then .nein else if spaeterErledigt then Wertung.und w.nicht .offen else w.nicht
 
-/-- § 19 Abs 1: Die Behörde prüft die Dokumente binnen eines Monats auf Echtheit und Gültigkeit. -/
+/-- § 19 Abs 1: Die Behörde prüft die Dokumente binnen eines Monats auf Echtheit und Gültigkeit.
+    @key 20000613/p19/abs1/satz1 -/
 def pruefungRechtzeitig (einlangen tag : Datum) : Option Wertung :=
   abFassung inkraftAusweis einlangen (verfahrensfrist einlangen (einlangen.plusMonate 1) tag)
 
 /-- § 22 Abs 2 mit Abs 1: Meldung an die Behörden der anderen Staaten spätestens drei Tage nach der Entscheidung. Die Pflicht
     erfasst nur Untersagungen gegen Berufsangehörige im Sinn des Art 56a der Richtlinie 2005/36/EG (`art56aBeruf`); sonst
-    ordnet der Absatz keine Meldung an: `none`. -/
+    ordnet der Absatz keine Meldung an: `none`.
+    @key 20000613/p22/abs2/satz1 -/
 def warnungRechtzeitig (art56aBeruf : Bool) (entscheidung tag : Datum) : Option Wertung :=
   if art56aBeruf then abFassung inkraftAusweis entscheidung (dreiTage entscheidung tag) else none
 
-/-- § 22 Abs 4: Meldung über gefälschte Nachweise binnen drei Tagen nach der gerichtlichen Entscheidung. -/
+/-- § 22 Abs 4: Meldung über gefälschte Nachweise binnen drei Tagen nach der gerichtlichen Entscheidung.
+    @key 20000613/p22/abs4 -/
 def faelschungsmeldungRechtzeitig (entscheidung tag : Datum) : Option Wertung :=
   abFassung inkraftAusweis entscheidung (dreiTage entscheidung tag)
 
@@ -190,5 +200,41 @@ example : warnungRechtzeitig true ⟨2026, 3, 9⟩ ⟨2026, 3, 12⟩ = some .ja 
     faelschungsmeldungRechtzeitig ⟨2026, 3, 9⟩ ⟨2026, 3, 13⟩ = some .nein ∧
     warnungRechtzeitig true ⟨2015, 12, 31⟩ ⟨2016, 1, 2⟩ = none := by
   decide +kernel
+
+/-! Stellen ohne eigenes Modell:
+
+@nicht-modelliert 20000613/p13/abs1/satz1: Begriffsbestimmung und Wirkungsweise des Ausweises.
+@nicht-modelliert 20000613/p13/abs1/lita: Begriffsbestimmung und Wirkungsweise des Ausweises.
+@nicht-modelliert 20000613/p13/abs1/litb: Begriffsbestimmung und Wirkungsweise des Ausweises.
+@nicht-modelliert 20000613/p13/abs3/satz1: Begriffsbestimmung und Wirkungsweise des Ausweises.
+@nicht-modelliert 20000613/p13/abs3/satz2: Begriffsbestimmung und Wirkungsweise des Ausweises.
+@nicht-modelliert 20000613/p15/abs1/satz1: Form des Antrags.
+@nicht-modelliert 20000613/p15/abs1/satz2: Form des Antrags.
+@nicht-modelliert 20000613/p16/abs1: Berechtigung zum Berufsausweis nach lit a bzw. Antragsbeilagen; nicht gerechnet.
+@nicht-modelliert 20000613/p16/abs3: Berechtigung zum Berufsausweis nach lit a bzw. Antragsbeilagen; nicht gerechnet.
+@nicht-modelliert 20000613/p16/abs7/satz5: Mitteilung der Fristverlängerung.
+@nicht-modelliert 20000613/p16/abs8/satz2: Übermittlung des fingierten Ausweises.
+@nicht-modelliert 20000613/p16/abs9: Wirkung des Antrags gegenüber anderen Anträgen.
+@nicht-modelliert 20000613/p17/abs2/satz1: Form und Inhalt des Antrags.
+@nicht-modelliert 20000613/p17/abs2/satz2: Form und Inhalt des Antrags.
+@nicht-modelliert 20000613/p17/abs2/satz3: Form und Inhalt des Antrags.
+@nicht-modelliert 20000613/p17/abs5/satz1: Verfahren des Landesverwaltungsgerichts, Mitteilung und Erweiterung; ohne eigene Rechnung.
+@nicht-modelliert 20000613/p17/abs5/satz2: Verfahren des Landesverwaltungsgerichts, Mitteilung und Erweiterung; ohne eigene Rechnung.
+@nicht-modelliert 20000613/p17/abs6: Verfahren des Landesverwaltungsgerichts, Mitteilung und Erweiterung; ohne eigene Rechnung.
+@nicht-modelliert 20000613/p17/abs7: Verfahren des Landesverwaltungsgerichts, Mitteilung und Erweiterung; ohne eigene Rechnung.
+@nicht-modelliert 20000613/p17/abs8: Verfahren des Landesverwaltungsgerichts, Mitteilung und Erweiterung; ohne eigene Rechnung.
+@nicht-modelliert 20000613/p19/abs1/satz2: Verständigung und Auskunftspflicht ohne Frist.
+@nicht-modelliert 20000613/p19/abs2: Verständigung und Auskunftspflicht ohne Frist.
+@nicht-modelliert 20000613/p22/abs1: Inhalt, Aktualisierung und Überprüfung der Meldung; ohne eigene Rechnung.
+@nicht-modelliert 20000613/p22/abs2/lita: Inhalt, Aktualisierung und Überprüfung der Meldung; ohne eigene Rechnung.
+@nicht-modelliert 20000613/p22/abs2/litb: Inhalt, Aktualisierung und Überprüfung der Meldung; ohne eigene Rechnung.
+@nicht-modelliert 20000613/p22/abs2/litc: Inhalt, Aktualisierung und Überprüfung der Meldung; ohne eigene Rechnung.
+@nicht-modelliert 20000613/p22/abs2/litd: Inhalt, Aktualisierung und Überprüfung der Meldung; ohne eigene Rechnung.
+@nicht-modelliert 20000613/p22/abs3: Inhalt, Aktualisierung und Überprüfung der Meldung; ohne eigene Rechnung.
+@nicht-modelliert 20000613/p22/abs5/satz1: Inhalt, Aktualisierung und Überprüfung der Meldung; ohne eigene Rechnung.
+@nicht-modelliert 20000613/p22/abs5/satz2: Inhalt, Aktualisierung und Überprüfung der Meldung; ohne eigene Rechnung.
+@nicht-modelliert 20000613/p22/abs5/satz3: Inhalt, Aktualisierung und Überprüfung der Meldung; ohne eigene Rechnung.
+@nicht-modelliert 20000613/p22/abs5/satz4: Inhalt, Aktualisierung und Überprüfung der Meldung; ohne eigene Rechnung.
+-/
 
 end AustrianLawLean.TirEUBAG

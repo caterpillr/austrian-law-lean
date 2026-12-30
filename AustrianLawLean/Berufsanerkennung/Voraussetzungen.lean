@@ -24,6 +24,8 @@ Abweichungen jedes Gesetzes stehen in dessen Modul.
 
 Die Bausteine haben keine eigene Fassung. Jedes Gesetzesmodul prüft seinen Stichtag selbst.
 
+Dieser Baustein trägt keine Stellenschlüssel: Sie stehen in den Ländermodulen, die ihn verwenden.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 

@@ -1,5 +1,8 @@
 {
   "gesetzesnummer": "20006524",
+  "indizes": [
+    "80/03 Weinrecht"
+  ],
   "normen": [
     {
       "kurz": "WeinG 2009",
@@ -21,6 +24,19 @@
       "nummer": "29",
       "dokumentnummer": "NOR40181275",
       "hash": "sha256:de9a770de7f0e40f371fb619e6fcbd81884e6e0e3af126fc627e119d153800bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WeinG/Meldungen.lean"
+      ]
+    },
+    {
+      "kurz": "WeinG 2009",
+      "gesetzesnummer": "20006524",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40181281",
+      "hash": "sha256:2f9f4c0e504a3a4b5c36139e7d4d7e54df5fcb62e9388ef851b95a4cdec974d8",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-30",
       "dateien": [

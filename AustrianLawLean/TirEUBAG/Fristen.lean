@@ -58,18 +58,21 @@ open AustrianLawLean.Berufsanerkennung
 def inkraft : Datum := ⟨2016, 1, 1⟩
 
 /-- § 8 Abs 7: Entscheidung über den Anerkennungsantrag spätestens vier Monate nach Vorliegen der vollständigen Unterlagen.
-    Vor dem 1. Jänner 2016 `none`. -/
+    Vor dem 1. Jänner 2016 `none`.
+    @key 20000613/p8/abs7 -/
 def entscheidungRechtzeitig (vollstaendig tag : Datum) : Option Wertung :=
   abFassung inkraft vollstaendig (rechtzeitigEntschieden vollstaendig tag 4 false)
 
-/-- § 8 Abs 6 (Bestätigung des Einlangens „längstens … innerhalb eines Monats“, Frist der Behörde). -/
+/-- § 8 Abs 6 (Bestätigung des Einlangens „längstens … innerhalb eines Monats“, Frist der Behörde).
+    @key 20000613/p8/abs6/satz5 -/
 def einlangenBestaetigt (einlangen tag : Datum) : Option Wertung :=
   abFassung inkraft einlangen
     (AustrianLawLean.Berufsanerkennung.verfahrensfrist einlangen (einlangen.plusMonate 1) tag)
 
 /-- § 9 Abs 2: die Behörde hat dem Antragsteller die Gelegenheit zur Ergänzungsprüfung innerhalb von sechs Monaten nach
     der Anerkennung zu geben. Gerechnet als Frist der Behörde (Lesart; `anerkennung` ist der Tag des Bescheids). Ob der
-    Antragsteller daran gebunden ist, sagt der Wortlaut nicht; das Modell lässt es offen. -/
+    Antragsteller daran gebunden ist, sagt der Wortlaut nicht; das Modell lässt es offen.
+    @key 20000613/p9/abs2/satz2 -/
 def ergaenzungspruefungRechtzeitig (anerkennung tag : Datum) : Option Wertung :=
   abFassung inkraft anerkennung
     (AustrianLawLean.Grundlagen.GrundverkehrFrist.behoerdenfrist anerkennung (anerkennung.plusMonate 6) tag)
@@ -77,7 +80,8 @@ def ergaenzungspruefungRechtzeitig (anerkennung tag : Datum) : Option Wertung :=
 /-- § 9 Abs 4: der Anpassungslehrgang oder die Ergänzungsprüfung innerhalb von vier Jahren nach der Anerkennung
     absolviert (Tag der Absolvierung `absolviert`, Eingabe). Das Erlöschen der Anerkennung ist eine Pflicht der Behörde
     durch Bescheid und nicht gerechnet. Die Absolvierung ist kein Antrag: Ob das Ende an einem freien Tag rückt, sagen weder
-    Text noch ein gelesener Rechtssatz, der Tag dazwischen ist `offen` (**Lesart**, `behoerdenfrist`). -/
+    Text noch ein gelesener Rechtssatz, der Tag dazwischen ist `offen` (**Lesart**, `behoerdenfrist`).
+    @key 20000613/p9/abs4/satz1 -/
 def absolvierungRechtzeitig (anerkennung absolviert : Datum) : Option Wertung :=
   abFassung inkraft anerkennung
     (AustrianLawLean.Grundlagen.GrundverkehrFrist.behoerdenfrist anerkennung (anerkennung.plusJahre 4) absolviert)
@@ -86,7 +90,8 @@ def absolvierungRechtzeitig (anerkennung absolviert : Datum) : Option Wertung :=
     `vorgegangenInFrist`: Die Behörde ist innerhalb der (verlängerten) Frist sonst nach Abs 5 lit a oder b vorgegangen; dann
     nicht. Ein Vorgehen erst nach Ablauf der Frist zählt nicht (`false`). `abgewiesenInFrist`: Die Behörde hat den Antrag
     innerhalb der (verlängerten) Frist nach Abs 6 abgewiesen. Abs 8 nennt nur das Ausstellen und das Vorgehen nach Abs 5 lit a
-    oder b, nicht die Abweisung; ein fingierter Ausweis neben der Abweisung widerspräche ihr aber: `offen` (**Lesart**). -/
+    oder b, nicht die Abweisung; ein fingierter Ausweis neben der Abweisung widerspräche ihr aber: `offen` (**Lesart**).
+    @key 20000613/p16/abs8/satz1 -/
 def ausstellungFiktivTir (einlangen tag : Datum) (monate verlaengerungen : Nat)
     (zweiteBegruendet vorgegangenInFrist abgewiesenInFrist : Bool) : Option Wertung :=
   if Datum.le inkraft einlangen then
@@ -95,7 +100,8 @@ def ausstellungFiktivTir (einlangen tag : Datum) (monate verlaengerungen : Nat)
   else none
 
 /-- § 16 Abs 7: Ausstellung des Europäischen Berufsausweises binnen `monate` Monaten nach dem Einlangen (1 nach Abs 4,
-    2 nach Abs 5), mit höchstens zwei Verlängerungen um zwei Wochen. -/
+    2 nach Abs 5), mit höchstens zwei Verlängerungen um zwei Wochen.
+    @key 20000613/p16/abs7/satz1 @key 20000613/p16/abs7/satz2 @key 20000613/p16/abs7/satz3 @key 20000613/p16/abs7/satz4 -/
 def ausstellungRechtzeitigTir (einlangen tag : Datum) (monate verlaengerungen : Nat) (zweiteBegruendet : Bool) : Option Wertung :=
   if Datum.le inkraft einlangen then ausstellungRechtzeitig einlangen tag monate verlaengerungen zweiteBegruendet
   else none

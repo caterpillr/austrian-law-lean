@@ -4,15 +4,17 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Einforstungsrechte: Zustimmung, Zulässigkeit und Kapital (Steiermark; Muster Salzburg bis 2026)
 
-Baustein für `StmkEinfG/Ablosung.lean`; die Regeln entsprechen dem Salzburger Einforstungsrechtegesetz (Gesetzesnummer 10000517, mit Ablauf des
-31. Dezember 2026 aufgehoben, LGBl Nr 144/2026), das nicht mehr formalisiert wird. Gemeinsam sind die Regeln für `StmkEinfG` (Steiermärkisches Einforstungs-Landesgesetz 1983, Gesetzesnummer 20000917). Drei Regeln stehen in
+Baustein für `StmkEinfG/Ablosung.lean`; die Regeln entsprechen dem bisherigen Salzburger Einforstungsrechtegesetz
+(Gesetzesnummer 10000517). Dieses ersetzt ab 1. Jänner 2027 das Salzburger Einforstungsrechtegesetz 2027 (LGBl Nr 144/2026,
+§ 66 Abs 1), auch für noch nicht abgeschlossene Verfahren (§ 66 Abs 2); dort gilt ein Kreuzer als 16 Cent (§ 13). Es ist nicht
+formalisiert. Gemeinsam sind die Regeln für `StmkEinfG` (Steiermärkisches Einforstungs-Landesgesetz 1983, Gesetzesnummer 20000917). Drei Regeln stehen in
 beiden Gesetzen fast gleich:
 
 * **Zustimmung zur Ablösung** (Sbg § 28 Abs 3; Stmk § 30 Abs 4): Der Berechtigte muss zustimmen, wenn die in Geld zu
   entschädigende Differenz den halben Wert des Nutzungsrechtes übersteigt; der Verpflichtete, wenn der Wert der abzutretenden
   Grundflächen das Zweifache des Wertes der abzulösenden Nutzungsrechte übersteigt. Die Beträge sind in Cent, der Vergleich ist
   ohne Rundung (`2 * differenz > wert`).
-* **Zulässigkeit der Ablösung in Geld** (Sbg § 32 Abs 1; Stmk § 34 Abs 1): „nur dann zulässig, wenn und insoweit“ drei Gründe
+* **Zulässigkeit der Ablösung in Geld** (Sbg § 32 Abs 1; Stmk § 34): „nur dann zulässig, wenn und insoweit“ drei Gründe
   vorliegen. Das sind notwendige Bedingungen: Ihr Vorliegen macht die Ablösung nicht zulässig (Genehmigung, Zustimmung und
   Verfahren bleiben), also gibt es hier nie ein „ja“.
   **Lesart:** Die drei Punkte sind Alternativen (einer genügt). Der Salzburger Text setzt vor Punkt 3 ein „oder“; der
@@ -22,13 +24,15 @@ beiden Gesetzen fast gleich:
   kapitalisiert. Der Zinsfuß steht nicht im Gesetz und ist deshalb eine Eingabe. Geht die Division nicht auf, nennt der Text keine
   Rundung: das Ergebnis ist `none`.
 
-Nicht gemeinsam sind der Umrechnungsfaktor Kreuzer/Cent (Salzburg 9 Cent, Steiermark 2 Cent) und die Brennholzschlüssel; sie stehen
+Nicht gemeinsam sind der Umrechnungsfaktor Kreuzer/Cent (Salzburg bis Ende 2026 9 Cent, Steiermark 2 Cent) und die Brennholzschlüssel; sie stehen
 in den Gesetzesmodulen.
 
 ## Geltungsbeginn
 
 Der Baustein selbst hat kein Datum. Die Gesetzesmodule legen den Geltungsbeginn ihrer Fassung fest (`modellBeginn…`) und geben
 ihn in der Form `if Datum.le beginn stichtag` ab (`ab` ist das Muster dafür): vor diesem Tag antwortet das Modul nicht (`none`), statt mit der heutigen Regel zu rechnen. Die Gesetzesmodule führen diese Prüfung selbst aus.
+
+Dieser Baustein trägt keine Stellenschlüssel: Sie stehen in den Ländermodulen, die ihn verwenden.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -79,7 +83,7 @@ theorem zustimmungBerechtigter_monoton {d₁ d₂ w : Nat} (h : d₁ ≤ d₂)
     · omega
   · cases hz
 
-/-- Ablösung in Geld „nur dann zulässig, wenn und insoweit“ (Sbg § 32 Abs 1; Stmk § 34 Abs 1). Die Eingaben sind die Gründe
+/-- Ablösung in Geld „nur dann zulässig, wenn und insoweit“ (Sbg § 32 Abs 1; Stmk § 34). Die Eingaben sind die Gründe
 der Punkte 1, 2 und 3 (`a`, `b`, `c`). Die Ausnahme des Punkts 1 (die Unfähigkeit des Grundes beruht ausschließlich auf vom
 Verpflichteten nicht verschuldeten Ursachen, zum Beispiel Elementarereignissen, dann „kann die Ablösung nicht begehrt werden“)
 ist in `a` einzutragen: wer sie erfüllt, gibt `a` als `nein` ein.

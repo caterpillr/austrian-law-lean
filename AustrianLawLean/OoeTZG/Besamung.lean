@@ -62,11 +62,12 @@ def verlaesslich (v : Option Halter.Verurteilung) (bewertung : Wertung) (tag : D
     @key p9/abs2 @key p12/abs1 @key p12/abs2 @key p12/abs4 -/
 def besamen (tag : Datum) (p : Halter.Person) : Halter.Taetigkeit := Halter.besamen fassung inkraft tag p
 
-/-- § 9 Abs 1 und 5 Oö. Tierzuchtgesetz 2019: Darf der Samen verwendet werden? `selberBetrieb`: Das besamte Tier wird im selben Betrieb gehalten wie
-    das Spendertier.
-    Annahme: Die veterinärrechtlichen Bestimmungen, die dabei nach Abs 5 einzuhalten sind, sind eingehalten (nicht geprüft).
+/-- § 9 Abs 1 und 5 Oö. Tierzuchtgesetz 2019: Darf der Samen verwendet werden? `selberBetrieb`: Das besamte Tier wird im selben Betrieb
+    gehalten wie das Spendertier. `veterinaer`: Sind die veterinärrechtlichen Bestimmungen eingehalten?
+    Bei der Ausnahme sind die veterinärrechtlichen Bestimmungen einzuhalten (Abs 5 Satz 2). Siehe `Halter.samenVerwendbar`.
     @key p9/abs5 @key p9/abs1 -/
-def samenVerwendbar (entspricht : Wertung) (selberBetrieb : Bool) : Wertung := Halter.samenVerwendbar entspricht selberBetrieb
+def samenVerwendbar (entspricht veterinaer : Wertung) (selberBetrieb : Bool) : Halter.Taetigkeit :=
+  Halter.samenVerwendbar entspricht veterinaer selberBetrieb
 
 /-- § 9 Abs 3 Oö. Tierzuchtgesetz 2019 (Schlussteil): Sind die Daten zur Besamung am Tag `tag` noch aufzubewahren? Fünf Jahre ab Verwendung des Samens.
     @key p9/abs3 -/
@@ -91,7 +92,10 @@ example : besamen ⟨2026, 6, 1⟩ (.besamungstechniker muster) = .keinHindernis
 example : verlaesslich (some ⟨.tierquaelerei, .ordentlichesGericht, ⟨2023, 6, 1⟩⟩) .ja ⟨2026, 6, 1⟩ = .nein ∧
     verlaesslich (some ⟨.tierquaelerei, .behoerde, ⟨2023, 6, 1⟩⟩) .ja ⟨2026, 6, 1⟩ = .ja ∧
     verlaesslich (some ⟨.tierquaelerei, .ordentlichesGericht, ⟨2021, 5, 31⟩⟩) .ja ⟨2026, 6, 1⟩ = .ja ∧
-    samenVerwendbar .nein true = .ja ∧ samenVerwendbar .nein false = .nein ∧
+    samenVerwendbar .ja .ja false = .keinHindernis ∧ samenVerwendbar .ja .nein false = .hindernis ∧
+    samenVerwendbar .ja .offen false = .offen ∧ samenVerwendbar .nein .ja true = .keinHindernis ∧
+    samenVerwendbar .nein .nein true = .hindernis ∧ samenVerwendbar .nein .offen true = .offen ∧
+    samenVerwendbar .nein .ja false = .hindernis ∧ samenVerwendbar .offen .ja false = .offen ∧
     datenAufbewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 10⟩ = true ∧ datenAufbewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 11⟩ = false ∧
     nachweisGueltig ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ = true ∧ nachweisGueltig ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ = false := by
   decide +kernel

@@ -88,18 +88,21 @@ structure Praxis where
 
 /-- § 7 Abs 3: Befähigungs- oder Ausbildungsnachweise der zuständigen Stelle und überwiegend in den genannten Staaten
     absolviert, außer die Tätigkeit wurde dort mit anerkannter Drittstaatsausbildung mindestens drei Jahre ausgeübt und das
-    ist bescheinigt. -/
+    ist bescheinigt.
+    @key 20000613/p7/abs3/satz1 @key 20000613/p7/abs3/satz2 @key 20000613/p7/abs3/satz3 @key 20000613/p7/abs3/satz4 -/
 def nachweisErfuellt (a : Ausbildung) : Bool :=
   a.nachweisDerBehoerde && (a.ueberwiegendInStaaten || (decide (36 ≤ a.drittstaatMonate) && a.drittstaatBescheinigt))
 
-/-- § 7 Abs 1 und 3: Anerkennung aufgrund der Ausbildung. -/
+/-- § 7 Abs 1 und 3: Anerkennung aufgrund der Ausbildung.
+    @key 20000613/p7/abs1/satz1 @key 20000613/p7/abs1/lita @key 20000613/p7/abs1/litb @key 20000613/p7/abs1/litc -/
 def anerkennungAbs1 (a : Ausbildung) : Wertung :=
   Wertung.und
     (Wertung.oder (Wertung.ofBool (a.voraussetzungImStaat || a.reglementiertImStaat)) a.gleichgestellt)
     (Wertung.ofBool (nachweisErfuellt a))
 
 /-- § 7 Abs 2 und 3: Anerkennung aufgrund von mindestens einem Jahr Berufsausübung und einer Ausbildung (mindestens Niveau
-    des Art 11 lit a; jedes Niveau erfüllt das). -/
+    des Art 11 lit a; jedes Niveau erfüllt das).
+    @key 20000613/p7/abs2/satz1 @key 20000613/p7/abs2/lita @key 20000613/p7/abs2/litb -/
 def anerkennungAbs2 (a : Ausbildung) (p : Praxis) : Wertung :=
   Wertung.ofBool (decide (12 ≤ p.monateInDenLetztenZehnJahren) && p.ausbildungVorhanden && p.bescheinigt
     && nachweisErfuellt a)
@@ -144,7 +147,8 @@ structure Unterschied where
   gemeinsamerRahmen : Bool
 
 /-- § 8 Abs 2 bis 5, § 9 Abs 3 und § 11: die Folge für eine Ausbildung des Niveaus `ausbildung` und einen Beruf des Niveaus
-    `beruf`. -/
+    `beruf`.
+    @key 20000613/p8/abs2/satz1 @key 20000613/p8/abs2/lita @key 20000613/p8/abs2/litb @key 20000613/p8/abs3/satz1 @key 20000613/p8/abs3/lita @key 20000613/p8/abs3/litb @key 20000613/p8/abs4 @key 20000613/p8/abs5 @key 20000613/p9/abs3/satz2 @key 20000613/p11/abs1 @key 20000613/p11/abs2 -/
 def auflage (ausbildung beruf : Niveau) (u : Unterschied) : Auflage :=
   if ausbildung = .a ∧ beruf = .e then .abweisen
   else if u.gemeinsamerRahmen = true ∨ u.ausgeglichen = .ja then .keine
@@ -160,12 +164,14 @@ def auflage (ausbildung beruf : Niveau) (u : Unterschied) : Auflage :=
     else .offen
 
 /-- § 9 Abs 1: Die Dauer eines Anpassungslehrgangs ist mit höchstens drei Jahren begrenzt. Diese Grenze ist eine notwendige
-    Voraussetzung, keine Zulässigkeit der Dauer im Einzelfall. -/
+    Voraussetzung, keine Zulässigkeit der Dauer im Einzelfall.
+    @key 20000613/p9/abs1/satz1 -/
 def anpassungslehrgangHoechstdauerEingehalten (monate : Nat) : Bool :=
   decide (monate ≤ 36)
 
 /-- § 10 Abs 1 und 2 mit § 10 Abs 3 und § 8 Abs 5: partieller Berufszugang. `voraussetzungen7` ist der sinngemäß
-    anzuwendende § 7. -/
+    anzuwendende § 7.
+    @key 20000613/p10/abs1/satz1 @key 20000613/p10/abs1/lita @key 20000613/p10/abs1/litb @key 20000613/p10/abs1/litc @key 20000613/p10/abs2 @key 20000613/p10/abs3 -/
 def partiellerZugangTir (antrag : Datum) (voraussetzungen7 qualifiziert vollerAusgleichNoetig trennbar zwingenderGrund : Wertung)
     (ausbildung beruf : Niveau) : Option Wertung :=
   abFassung ⟨2016, 1, 1⟩ antrag
@@ -265,5 +271,29 @@ example : partiellerZugangTir ⟨2026, 3, 1⟩ .ja .ja .ja .ja .nein .c .d = som
     partiellerZugangTir ⟨2026, 3, 1⟩ .ja .ja .ja .ja .nein .a .e = some .nein ∧
     partiellerZugangTir ⟨2015, 6, 1⟩ .ja .ja .ja .ja .nein .c .d = none := by
   decide
+
+/-! Stellen ohne eigenes Modell:
+
+@nicht-modelliert 20000613/p8/abs1: Form der Entscheidung (schriftlicher Bescheid), keine Rechnung.
+@nicht-modelliert 20000613/p8/abs6/satz1: Form und Inhalt des Antrags, keine eigene Rechtsfolge im Modell.
+@nicht-modelliert 20000613/p8/abs6/satz2: Form und Inhalt des Antrags, keine eigene Rechtsfolge im Modell.
+@nicht-modelliert 20000613/p8/abs6/satz3: Form und Inhalt des Antrags, keine eigene Rechtsfolge im Modell.
+@nicht-modelliert 20000613/p8/abs6/satz4: Form und Inhalt des Antrags, keine eigene Rechtsfolge im Modell.
+@nicht-modelliert 20000613/p8/abs6/satz6: Mängelbehebungsauftrag innerhalb derselben Frist: Verfahrensschritt der Behörde.
+@nicht-modelliert 20000613/p9/abs1/satz2: Ausgestaltung des Anpassungslehrgangs ohne eigene Rechnung.
+@nicht-modelliert 20000613/p9/abs1/satz3: Ausgestaltung des Anpassungslehrgangs ohne eigene Rechnung.
+@nicht-modelliert 20000613/p9/abs2/satz1: Ausgestaltung der Ergänzungsprüfung ohne eigene Rechnung.
+@nicht-modelliert 20000613/p9/abs2/satz3: Ausgestaltung der Ergänzungsprüfung ohne eigene Rechnung.
+@nicht-modelliert 20000613/p9/abs2/satz4: Ausgestaltung der Ergänzungsprüfung ohne eigene Rechnung.
+@nicht-modelliert 20000613/p9/abs3/satz1: Berücksichtigung bei der Festlegung des Umfangs: Wertung der Behörde.
+@nicht-modelliert 20000613/p9/abs4/satz2: Erlöschen der Anerkennung durch Bescheid ist eine Pflicht der Behörde, nicht gerechnet.
+@nicht-modelliert 20000613/p9/abs4/satz3: Hinweispflicht der Behörde.
+@nicht-modelliert 20000613/p9/abs5/satz1: Verordnungsermächtigung der Landesregierung.
+@nicht-modelliert 20000613/p9/abs5/satz2: Verordnungsermächtigung der Landesregierung.
+@nicht-modelliert 20000613/p9/abs5/satz3: Verordnungsermächtigung der Landesregierung.
+@nicht-modelliert 20000613/p9/abs5/satz4: Verordnungsermächtigung der Landesregierung.
+@nicht-modelliert 20000613/p10/abs4/satz1: Ergänzende Regelung ohne eigene Rechnung.
+@nicht-modelliert 20000613/p10/abs4/satz2: Ergänzende Regelung ohne eigene Rechnung.
+-/
 
 end AustrianLawLean.TirEUBAG

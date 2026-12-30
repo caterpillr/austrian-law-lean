@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000917",
+  "indizes": [
+    "6610 Wald- und Weideservituten"
+  ],
   "normen": [
     {
       "kurz": "EinfLG Stmk",

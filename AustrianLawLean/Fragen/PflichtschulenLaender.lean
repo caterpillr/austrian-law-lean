@@ -28,10 +28,21 @@ theorem frage_salzburg_sprengelfremd_ablehnbar :
 /-- **Frage (Salzburg):** Sie haben einen sprengelfremden Schulbesuch beantragt, der Schulerhalter stimmt zu, und die Bildungsdirektion
 untersagt ihn innerhalb der Frist nicht. Gilt die Bewilligung?
     **Antwort:** Ja. Die Bewilligung gilt als erteilt, wenn nicht innerhalb von drei Monaten untersagt wird (§ 35a Abs 4 und 5 des
-    Salzburger Schulorganisations-Ausführungsgesetzes 1995). -/
+    Salzburger Schulorganisations-Ausführungsgesetzes 1995). Stellen Sie den Antrag möglichst spätestens drei Monate vor dem geplanten
+    Schulbesuch; das ist eine Sollfrist ohne genannte Folge (§ 35a Abs 2). -/
 theorem frage_salzburg_schweigen_bewilligt :
     Sprengel.bewilligungFiktiv true .ja = .ja := by
   decide
+
+/-- **Frage (Salzburg):** Der Schulerhalter der gewünschten Schule verweigert die Zustimmung, und die Verständigung darüber wurde Ihnen am
+2. März 2027 zugestellt. Bis wann können Sie einen Bescheid verlangen?
+    **Antwort:** Bis 16. März 2027. Ab der Zustellung haben Sie zwei Wochen; danach ist ein Antrag auf Bescheid zu spät (§ 35a Abs 3
+    des Salzburger Schulorganisations-Ausführungsgesetzes 1995). Fällt das Ende auf ein Wochenende oder einen Feiertag, haben Sie bis zum
+    nächsten Werktag Zeit (§ 33 Abs 2 AVG). -/
+theorem frage_salzburg_bescheidantrag :
+    Sprengel.bescheidantragRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 16⟩ = .ja ∧
+      Sprengel.bescheidantragRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 17⟩ = .nein := by
+  decide +kernel
 
 /-- **Frage (Salzburg):** Ihr Kind wurde vom Besuch seiner Schule ausgeschlossen und besucht deshalb nach der Aufnahme nach § 35a eine
 allgemeine Schule außerhalb seines Sprengels. Hat deren Schulerhalter Anspruch auf Schulsachaufwand gegen Ihre Wohnsitzgemeinde?
@@ -42,8 +53,8 @@ theorem frage_salzburg_ausschluss_anspruch :
       Schulsachaufwand.anspruch40a true false false true .nein = some .nein := by
   decide
 
-/-- **Frage (Steiermark):** Ihr Kind hat den Hauptwohnsitz außerhalb des Schulsprengels und wohnt im Sprengel nur zum Schulbesuch. Kann
-der Schulerhalter Ihrer Hauptwohnsitzgemeinde dafür einen Gastschulbeitrag vorschreiben?
+/-- **Frage (Steiermark):** Ihr Kind hat den Hauptwohnsitz außerhalb des Schulsprengels und wohnt im Sprengel nur zum Schulbesuch. Muss
+der Erhalter der aufnehmenden Schule Ihrer Hauptwohnsitzgemeinde dafür einen Gastschulbeitrag vorschreiben?
     **Antwort:** Ja, außer es besteht eine Vereinbarung mit der Gemeinde. Wer nur pendelt oder dort bloß einen Nebenwohnsitz gemeldet hat, ohne
     dort zu nächtigen, erfüllt diesen Fall nicht (§ 35 Abs 1 Z 2 und Abs 2 des Steiermärkischen Pflichtschulerhaltungsgesetzes 2004;
     LVwG Steiermark 70.35-992/2023). -/

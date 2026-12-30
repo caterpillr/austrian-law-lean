@@ -15,25 +15,26 @@ open AustrianLawLean.BiozidG.Strafen AustrianLawLean.Grundlagen.Wertung
 
 /-- **Frage:** Sie haben am 1. Dezember 2026 in Österreich ein Biozidprodukt ohne Zulassung verkauft, zum ersten Mal. Welcher
     Strafrahmen gilt?
-    **Antwort:** Ja, es droht eine Geldstrafe: von 500 bis 20 180 Euro, wenn die Tat nicht gerichtlich strafbar ist. Die
-    Mindeststrafe kann in Ausnahmefällen unterschritten werden, und ohne rechtzeitige Verfolgung verjährt die Tat nach einem
-    Jahr (§ 21 Abs 1 Z 1 Biozidproduktegesetz). -/
+    **Antwort:** Ja, es droht eine Geldstrafe: von 500 bis 20 180 Euro, wenn die Tat nicht gerichtlich strafbar ist. Bei
+    beträchtlich überwiegenden Milderungsgründen oder bei Jugendlichen kann die Mindeststrafe bis zur Hälfte unterschritten werden
+    (§ 20 Verwaltungsstrafgesetz). Setzt die Behörde binnen eines Jahres keine Verfolgungshandlung, darf sie Sie nicht mehr verfolgen
+    (§ 31 Abs 1 Verwaltungsstrafgesetz; Strafrahmen: § 21 Abs 1 Z 1 Biozidproduktegesetz). -/
 theorem frage_verkauf_ohne_zulassung :
     strafrahmen ⟨⟨2026, 12, 1⟩, .ja, .nein, .nein, .nein⟩ = .strafbar ⟨some 50000, 2018000⟩ := by
   decide
 
 /-- **Frage:** Sie haben am 1. Juni 2019 in Österreich ein Biozidprodukt ohne Zulassung verkauft. Kann man hier die heutige
     Strafdrohung anwenden?
-    **Antwort:** Das ist offen: Damals galt eine frühere Fassung, und eine so alte Tat ist in der Regel verjährt (§ 21
-    Biozidproduktegesetz). -/
+    **Antwort:** Das ist offen: Damals galt eine frühere Fassung. Eine so alte Tat ist in der Regel verjährt: Nach drei Jahren erlischt die Strafbarkeit,
+    wobei bestimmte Verfahrenszeiten nicht mitzählen (§ 31 Abs 2 Verwaltungsstrafgesetz). -/
 theorem frage_verkauf_2019 :
     strafrahmen ⟨⟨2019, 6, 1⟩, .ja, .nein, .nein, .nein⟩ = .nichtModelliert := by
   decide
 
 /-- **Frage:** Sie haben im Dezember 2026 in Österreich ein Biozidprodukt entgegen den Auflagen seiner Zulassung in Verkehr
     gebracht. Droht eine Mindeststrafe?
-    **Antwort:** Ja, der Rahmen beginnt beim ersten Verstoß bei 500 Euro und reicht bis 20 180 Euro; in Ausnahmefällen darf die
-    Mindeststrafe unterschritten werden (§ 21 Abs 1 Z 4 Biozidproduktegesetz). -/
+    **Antwort:** Ja, der Rahmen beginnt beim ersten Verstoß bei 500 Euro und reicht bis 20 180 Euro; bei beträchtlich überwiegenden Milderungsgründen oder
+    bei Jugendlichen darf die Mindeststrafe bis zur Hälfte unterschritten werden (§ 21 Abs 1 Z 4 Biozidproduktegesetz, § 20 Verwaltungsstrafgesetz). -/
 theorem frage_auflage_inverkehrbringen :
     strafrahmen ⟨⟨2026, 12, 15⟩, .ja, .nein, .nein, .nein⟩ = .strafbar ⟨some 50000, 2018000⟩ := by
   decide

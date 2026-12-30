@@ -69,13 +69,14 @@ def besamen (tag : Datum) : Halter.Person → Halter.Taetigkeit
   | .besamungstechniker p => Halter.besamen fassung inkraft tag (.besamungstechniker { p with gleichwertig := .nein })
   | .eigenbestand eigen p => Halter.besamen fassung inkraft tag (.eigenbestand eigen { p with gleichwertig := .nein })
 
-/-- § 12 Abs 1 und 7 Tierzuchtgesetz (Vorarlberg): Darf der Samen verwendet werden? `selberBetrieb`: Das besamte Tier wird im selben Betrieb gehalten wie
-    das Spendertier. `verboten`: Die Landesregierung hat die Verwendung des Samens dieses Spendertieres wegen eines Erbfehlers
-    mit Verordnung verboten (§ 15 Abs 5 und 6); das geht auch der Verwendung im eigenen Betrieb vor (Lesart).
-    Annahme: Die veterinärrechtlichen Bestimmungen, die dabei nach Abs 7 einzuhalten sind, sind eingehalten (nicht geprüft).
+/-- § 12 Abs 1 und 7 Tierzuchtgesetz (Vorarlberg): Darf der Samen verwendet werden? `selberBetrieb`: Das besamte Tier wird im selben Betrieb
+    gehalten wie das Spendertier. `veterinaer`: Sind die veterinärrechtlichen Bestimmungen eingehalten?
+    Bei der Ausnahme sind die veterinärrechtlichen Bestimmungen einzuhalten (Abs 7 Satz 2). `verboten`: Die
+    Landesregierung hat die Verwendung des Samens dieses Spendertieres wegen eines Erbfehlers mit Verordnung verboten
+    (§ 15 Abs 5 und 6); das geht auch der Verwendung im eigenen Betrieb vor (Lesart). Siehe `Halter.samenVerwendbar`.
     @key p12/abs7 @key p12/abs1 @key p15/abs5 @key p15/abs6 -/
-def samenVerwendbar (verboten : Bool) (entspricht : Wertung) (selberBetrieb : Bool) : Wertung :=
-  if verboten then .nein else Halter.samenVerwendbar entspricht selberBetrieb
+def samenVerwendbar (verboten : Bool) (entspricht veterinaer : Wertung) (selberBetrieb : Bool) : Halter.Taetigkeit :=
+  if verboten then .hindernis else Halter.samenVerwendbar entspricht veterinaer selberBetrieb
 
 /-- § 12 Abs 5 Tierzuchtgesetz (Vorarlberg): Sind die Daten zur Besamung am Tag `tag` noch aufzubewahren? Fünf Jahre ab Verwendung des Samens.
     @key p12/abs5 -/
@@ -119,7 +120,11 @@ example : besamen ⟨2026, 6, 1⟩ (.besamungstechniker muster) = .keinHindernis
 example : verlaesslich (some ⟨.tierquaelerei, .ordentlichesGericht, ⟨2023, 6, 1⟩⟩) .ja ⟨2026, 6, 1⟩ = .nein ∧
     verlaesslich (some ⟨.tierquaelerei, .behoerde, ⟨2023, 6, 1⟩⟩) .ja ⟨2026, 6, 1⟩ = .ja ∧
     verlaesslich (some ⟨.tierquaelerei, .ordentlichesGericht, ⟨2021, 5, 31⟩⟩) .ja ⟨2026, 6, 1⟩ = .ja ∧
-    samenVerwendbar false .nein true = .ja ∧ samenVerwendbar false .nein false = .nein ∧ samenVerwendbar true .ja true = .nein ∧
+    samenVerwendbar false .ja .ja false = .keinHindernis ∧ samenVerwendbar false .ja .nein false = .hindernis ∧
+    samenVerwendbar false .ja .offen false = .offen ∧ samenVerwendbar false .nein .ja true = .keinHindernis ∧
+    samenVerwendbar false .nein .nein true = .hindernis ∧ samenVerwendbar false .nein .offen true = .offen ∧
+    samenVerwendbar false .nein .ja false = .hindernis ∧ samenVerwendbar false .offen .ja false = .offen ∧
+    samenVerwendbar true .ja .ja true = .hindernis ∧
     datenAufbewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 10⟩ = true ∧ datenAufbewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 11⟩ = false ∧
     nachweisGueltig ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ = true ∧ nachweisGueltig ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ = false := by
   decide +kernel

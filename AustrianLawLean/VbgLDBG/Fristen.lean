@@ -65,12 +65,14 @@ def standardMonate : Nat := 3
 
 /-- § 10 Abs 2 bis 3: rechtzeitig entschieden am Tag `tag`, Frist ab dem (schriftlichen, § 10 Abs 3 Satz 1) mängelfreien
     Antrag `maengelfrei`. Vor
-    dem 18. Jänner 2012 `none`. -/
+    dem 18. Jänner 2012 `none`.
+    @key 20000091/p10/abs2/satz1 @key 20000091/p10/abs2/satz2 @key 20000091/p10/abs3/satz2 -/
 def genehmigungRechtzeitig (maengelfrei tag : Datum) (monate : Nat) (verlaengert : Bool) : Option Wertung :=
   abFassung inkraftGenehmigung maengelfrei (rechtzeitigEntschieden maengelfrei tag monate verlaengert)
 
 /-- § 10 Abs 1 (Genehmigungsfiktion, nur wenn ein anderes Landesgesetz sie vorsieht): gilt die Genehmigung am Tag `tag`
-    als erteilt? Vor dem 18. Jänner 2012 `none`. -/
+    als erteilt? Vor dem 18. Jänner 2012 `none`.
+    @key 20000091/p10/abs1 -/
 def genehmigungFiktiv (vorgesehen : Wertung) (maengelfrei tag : Datum) (monate : Nat) (verlaengert : Bool) : Option Wertung :=
   abFassung inkraftGenehmigung maengelfrei (fiktionEingetreten vorgesehen maengelfrei tag monate verlaengert)
 
@@ -78,17 +80,20 @@ def genehmigungFiktiv (vorgesehen : Wertung) (maengelfrei tag : Datum) (monate :
     Zustellung tun. Frist der Partei nach `antragsfrist` (Werktagsregel), hier mit 28 Tagen statt Monaten; die Regel gilt,
     soweit das Landesgesetz nichts anderes bestimmt (Annahme: es bestimmt nichts anderes). Frühjahr 2020: Ob die Frist nach § 1
     Abs 1 COVID-19-VwBG unterbrochen wurde und am 1. Mai 2020 neu begann (Ende 29. Mai), ist nicht entschieden: bis dahin
-    `offen`. -/
+    `offen`.
+    @key 20000091/p10/abs4/satz3 -/
 def bescheidbegehrenRechtzeitig (zustellung tag : Datum) : Option Wertung :=
   abFassung inkraftGenehmigung zustellung
     (AustrianLawLean.Grundlagen.GrundverkehrFrist.antragsfristAnhaengig zustellung (zustellung.plusTage 28) ⟨2020, 5, 29⟩ tag)
 
-/-- § 22 Abs 2 und 5 erster Satz: Ausstellung binnen eines Monats nach dem Einlangen (Antrag über den Herkunftsstaat). -/
+/-- § 22 Abs 2 und 5 erster Satz: Ausstellung binnen eines Monats nach dem Einlangen (Antrag über den Herkunftsstaat).
+    @key 20000091/p22/abs5/satz1 @key 20000091/p22/abs5/satz3 @key 20000091/p22/abs5/satz4 -/
 def ausstellungAbs2 (einlangen tag : Datum) (verlaengerungen : Nat) (zweiteBegruendet : Bool) : Option Wertung :=
   if Datum.le inkraftBerufsausweis einlangen then ausstellungRechtzeitig einlangen tag 1 verlaengerungen zweiteBegruendet
   else none
 
-/-- § 22 Abs 3 und 5 zweiter Satz: Ausstellung oder anderes Vorgehen binnen zweier Monate nach dem Einlangen. -/
+/-- § 22 Abs 3 und 5 zweiter Satz: Ausstellung oder anderes Vorgehen binnen zweier Monate nach dem Einlangen.
+    @key 20000091/p22/abs5/satz2 -/
 def ausstellungAbs3 (einlangen tag : Datum) (verlaengerungen : Nat) (zweiteBegruendet : Bool) : Option Wertung :=
   if Datum.le inkraftBerufsausweis einlangen then ausstellungRechtzeitig einlangen tag 2 verlaengerungen zweiteBegruendet
   else none
@@ -98,7 +103,8 @@ def ausstellungAbs3 (einlangen tag : Datum) (verlaengerungen : Nat) (zweiteBegru
     nicht. Ein Vorgehen erst nach Ablauf der Frist zählt nicht (`false`). `abgewiesenInFrist`: Die Landesregierung hat den
     Antrag innerhalb der (verlängerten) Frist nach Abs 4 Satz 2 mit Bescheid abgewiesen. Abs 6 nennt nur das Ausstellen und
     das Vorgehen nach Abs 3, nicht die Abweisung; ein fingierter Ausweis neben einem Abweisungsbescheid widerspräche aber dem
-    Bescheid: `offen` (**Lesart**). Voraussetzung (nicht gerechnet): Sie hat den Ausweis auch nicht ausgestellt. -/
+    Bescheid: `offen` (**Lesart**). Voraussetzung (nicht gerechnet): Sie hat den Ausweis auch nicht ausgestellt.
+    @key 20000091/p22/abs6/satz1 -/
 def ausstellungFiktivVbg (einlangen tag : Datum) (monate verlaengerungen : Nat)
     (zweiteBegruendet vorgegangenInFrist abgewiesenInFrist : Bool) : Option Wertung :=
   if Datum.le inkraftBerufsausweis einlangen then
@@ -106,7 +112,8 @@ def ausstellungFiktivVbg (einlangen tag : Datum) (monate verlaengerungen : Nat)
       if vorgegangenInFrist then .nein else if abgewiesenInFrist then Wertung.und w .offen else w
   else none
 
-/-- § 25 Abs 6: Ausstellung oder Abweisung binnen drei Wochen nach Ablauf der Mängelfrist `ablauf` (Lesart, siehe Kopf). -/
+/-- § 25 Abs 6: Ausstellung oder Abweisung binnen drei Wochen nach Ablauf der Mängelfrist `ablauf` (Lesart, siehe Kopf).
+    @key 20000091/p25/abs6 -/
 def ausstellungNachMangel (ablauf tag : Datum) : Option Wertung :=
   abFassung inkraftBerufsausweis ablauf
     (AustrianLawLean.Berufsanerkennung.verfahrensfrist ablauf (ablauf.plusTage 21) tag)

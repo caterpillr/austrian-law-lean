@@ -17,7 +17,7 @@ Rechtsfrage des Einzelfalls und steht im Modell nicht fest.
 * **§ 21 Abs 1 (Strafdrohung im Schlussteil):** Verwaltungsübertretung, „mit Geldstrafe von mindestens 500,- Euro bis zu 20 180,- Euro, im
   Wiederholungsfall bis zu 40 360,- Euro“. Die Untergrenze gilt für beide Fälle. Der Schlussteil gilt für alle Ziffern 1 bis 20.
 * **§ 21 Abs 1 letzter Satz und Abs 2 letzter Satz:** „Der Versuch ist strafbar.“ Der Rahmen ist für Versuch und Vollendung
-  gleich; das Modell unterscheidet beides nicht.
+  gleich (das Gesetz nennt keinen eigenen); die Eingaben `abs1` und `abs2` erfassen deshalb die vollendete wie die versuchte Tat.
 * **§ 21 Abs 2:** Zuwiderhandlung gegen die Biozidprodukteverordnung, das Gesetz, Verordnungen, Bescheide oder sonstige
   Anordnungen, „wenn die Tat nicht bereits nach Abs. 1 strafbar ist“: „Geldstrafe bis zu 5 090,- Euro, im Wiederholungsfall bis zu
   10 180,- Euro“. Keine Untergrenze.
@@ -150,8 +150,8 @@ def stichtag : Datum := ⟨2020, 7, 18⟩
 @nicht-modelliert 20008465/p21/abs1/z18: Der Tatbestand selbst ist eine Tatfrage und als Eingabe `abs1` geführt.
 @nicht-modelliert 20008465/p21/abs1/z19: Der Tatbestand selbst ist eine Tatfrage und als Eingabe `abs1` geführt.
 @nicht-modelliert 20008465/p21/abs1/z20: Der Tatbestand selbst ist eine Tatfrage und als Eingabe `abs1` geführt.
-@nicht-modelliert 20008465/p21/abs1/s1/satz2: Versuch ist keine Eingabe dieses Moduls.
-@nicht-modelliert 20008465/p21/abs2/satz2: Versuch ist keine Eingabe dieses Moduls.
+@nicht-modelliert 20008465/p21/abs1/s1/satz2: Ändert das Ergebnis nicht: Die Eingaben `abs1` und `abs2` erfassen die vollendete wie die versuchte Tat, und das Gesetz nennt für den Versuch keinen eigenen Rahmen.
+@nicht-modelliert 20008465/p21/abs2/satz2: Ändert das Ergebnis nicht: Die Eingaben `abs1` und `abs2` erfassen die vollendete wie die versuchte Tat, und das Gesetz nennt für den Versuch keinen eigenen Rahmen.
 @nicht-modelliert 20008465/p21/abs3: Tatort bei Verbringen; keine Aussage zum Strafrahmen.
 @nicht-modelliert 20008465/p21/abs4/satz1: Fassung der verwiesenen Unionsverordnung; nicht geprüft.
 @nicht-modelliert 20008465/p21/abs4/satz2: Fassung der verwiesenen Unionsverordnung; nicht geprüft. -/

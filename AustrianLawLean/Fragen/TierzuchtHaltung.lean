@@ -43,7 +43,7 @@ theorem frage_noe_ein_stier : NOeTZG.Gemeinden.pflichtErfuellt ⟨2026, 6, 1⟩ 
   decide +kernel
 
 /-- **Frage:** Sie halten in Niederösterreich einen Stier zur gemeinschaftlichen Zucht, mit 100 nachgewiesenen Belegungen im Jahr, und haben 4 000 Euro dafür gezahlt. Steht Ihnen von der Gemeinde ein Beitrag von mindestens 1 000 Euro zu?
-    **Antwort:** Ja, grundsätzlich mindestens ein Viertel der Anschaffungskosten. Die Gemeinde kann den Mindestbeitrag aber auf den durchschnittlichen Fleischpreis begrenzen (§ 20 Abs 2 NÖ TZG 2020). -/
+    **Antwort:** Grundsätzlich ja. Hat die Gemeinde nicht begrenzt, sind es mindestens 1 000 Euro, ein Viertel der Anschaffungskosten. Sie kann den Mindestbeitrag aber auf den durchschnittlichen Fleischpreis begrenzen (§ 20 Abs 2 NÖ TZG 2020). -/
 theorem frage_noe_anschaffung : NOeTZG.Gemeinden.anschaffungMindestbeitrag ⟨2026, 6, 1⟩ true 100 400000 none = .cent 100000 := by
   decide +kernel
 

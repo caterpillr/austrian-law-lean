@@ -328,6 +328,9 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
 
 ### Querschnitt (laufend)
 
+- **Folgepaket Salzburger Einforstungsrechtegesetz 2027 (30. 12. 2026):** LGBl Nr 144/2026 (S.ERG 2027) ersetzt ab 1. 1. 2027 das
+  bisherige Salzburger Einforstungsrechtegesetz (§ 66 Abs 1), auch für noch nicht abgeschlossene Verfahren (§ 66 Abs 2); Gegenleistung
+  16 Cent je Kreuzer (§ 13, Steiermark: 2 Cent). Noch nicht formalisiert; die Steiermark-Module nennen es nur.
 - **TODO: Seite „Lehrpläne“ unter „Alltag“ (Haralds Idee, 30. 12. 2026):** Eine Tabelle aller geltenden Lehrpläne: Schulart, Vorschrift
   mit Link ins RIS, Bund oder Land, Zahl der Anlagen, was davon nachgebaut ist (Rahmen, Stundentafel) und was nur erfasst wird (Lehrstoff).
   Das RIS führt am 30. 12. 2026 unter „Lehrplan“ im Titel 69 Vorschriften (55 Bund, 14 Länder); 31 stehen in `site/katalog.json`. Schritte:

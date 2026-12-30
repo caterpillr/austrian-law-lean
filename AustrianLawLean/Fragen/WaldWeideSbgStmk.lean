@@ -4,8 +4,9 @@ import AustrianLawLean.Einforstung.Gemeinsam
 /-!
 # Fragen: Wald- und Weidenutzungsrechte in der Steiermark
 
-Beispielfragen zum Modul `StmkEinfG/Ablosung.lean` (Steiermärkisches Einforstungs-Landesgesetz 1983). Das Salzburger Gesetz
-(10000517) ist mit Ablauf des 31. Dezember 2026 aufgehoben (LGBl Nr 144/2026) und nicht Teil dieses Pakets. Die Antworten gelten nur für die modellierten Sätze (siehe Dateikopf der Module)
+Beispielfragen zum Modul `StmkEinfG/Ablosung.lean` (Steiermärkisches Einforstungs-Landesgesetz 1983). In Salzburg ersetzt ab
+1. Jänner 2027 das Salzburger Einforstungsrechtegesetz 2027 (LGBl Nr 144/2026) das bisherige Gesetz (10000517), auch für noch nicht
+abgeschlossene Verfahren (§ 66); es ist nicht formalisiert. Die Antworten gelten nur für die modellierten Sätze (siehe Dateikopf der Module)
 und für die Fassungen ab den dort genannten Tagen. Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -25,7 +26,7 @@ theorem frage_stmk_preis :
 
 /-- **Frage:** In der Steiermark sind in den Urkunden fünf Kreuzer im Jahr als Gegenleistung festgelegt. Ergibt das bei vier Prozent ein
 Kapital von 250 Cent?
-    **Antwort:** Das ist offen. Ein Kreuzer gilt als zwei Cent, ohne weiteres ergäben sich 250 Cent; bei der Ablösung ist aber die
+    **Antwort:** Das ist offen. In der Steiermark gilt ein Kreuzer als zwei Cent (in Salzburg ab 1. 1. 2027 nach einem eigenen neuen Gesetz, LGBl Nr 144/2026, als 16 Cent), ohne weiteres ergäben sich 250 Cent; bei der Ablösung ist aber die
     Geldentwertung seit 1914 zu berücksichtigen, und wie, sagt das Gesetz dort nicht (§§ 22 Abs 2 und 37 Steiermärkisches
     Einforstungs-Landesgesetz 1983). -/
 theorem frage_stmk_gegenleistung :

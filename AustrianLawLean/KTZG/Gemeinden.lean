@@ -66,7 +66,7 @@ inductive Beitrag where
 
 /-- § 14 Abs 1: Muss die Gemeinde am `stichtag` dafür sorgen, dass männliche Zuchttiere zum Decken zur Verfügung stehen?
     Nicht in der Pferdezucht.
-    @key p14/abs1 -/
+    @key p14@LKT40014846/abs1 -/
 def vatertierPflicht (stichtag : Datum) (tier : Tier) : Wertung :=
   if Datum.lt stichtag inkraft then .offen
   else match tier with
@@ -79,7 +79,7 @@ def vatertierPflicht (stichtag : Datum) (tier : Tier) : Wertung :=
     landwirtschaftlichen Betrieben (`betrieb`). `jahresbeitrag`: Die Gemeinde leistet stattdessen den Beitrag je Rind und Jahr
     (`alternativeCent`); dann schuldet sie für Rinder keinen Betrag je Portion (Lesart: Die Alternative ersetzt nur den
     Beitrag für Rinder).
-    @key p14/abs2 -/
+    @key p14@LKT40014846/abs2 -/
 def samenBeitrag (stichtag : Datum) (betrieb jahresbeitrag : Bool) (tier : Tier) : Beitrag :=
   if Datum.lt stichtag inkraft then .offen
   else if !betrieb then .keinePflicht
@@ -93,7 +93,7 @@ def samenBeitrag (stichtag : Datum) (betrieb jahresbeitrag : Bool) (tier : Tier)
 /-- § 14 Abs 2 Satz 3: Der alternative Beitrag: 1 200 Cent je Kalenderjahr für jedes deckfähige weibliche Rind ab dem 18.
     Lebensmonat. Zählt das Rind mit dem Geburtsdatum `geburt` im Jahr `jahr`? Das Jahr 2020 und frühere: offen (das Gesetz
     gilt erst seit 29. Juli 2020).
-    @key p14/abs2 -/
+    @key p14@LKT40014846/abs2 -/
 def rindZaehlt (deckfaehig : Bool) (geburt : Datum) (jahr : Nat) : Wertung :=
   if jahr ≤ 2020 then .offen
   else if !deckfaehig then .nein
@@ -103,19 +103,19 @@ def rindZaehlt (deckfaehig : Bool) (geburt : Datum) (jahr : Nat) : Wertung :=
 
 /-- § 14 Abs 5: Die Gemeinden dürfen höhere Beiträge zu den Samenkosten leisten. Genügt `betrag` Cent je Portion? Ohne
     gesetzliche Pflicht ist nichts zu prüfen (`none`), ebenso vor dem Inkrafttreten.
-    @key p14/abs5 -/
+    @key p14@LKT40014846/abs5 -/
 def samenBeitragReicht (stichtag : Datum) (betrieb jahresbeitrag : Bool) (tier : Tier) (betrag : Nat) : Option Bool :=
   match samenBeitrag stichtag betrieb jahresbeitrag tier with
   | .cent c => some (c ≤ betrag)
   | _ => none
 
 /-- Die Alternative: Jahresbeitrag in Cent für `rinder` zählende Rinder.
-    @key p14/abs2 -/
+    @key p14@LKT40014846/abs2 -/
 def alternativeCent (rinder : Nat) : Nat := 1200 * rinder
 
 /-- § 14 Abs 4 lit b: Der Beitrag je Stute an die Landwirtschaftskammer, den die Verordnung festsetzt, darf 72 Euro nicht
     übersteigen.
-    @key p14/abs4/litb -/
+    @key p14@LKT40014846/abs4/litb -/
 def stutenBeitragZulaessig (cent : Nat) : Bool := cent ≤ 7200
 
 /-- Für die Pferdezucht verlangt § 14 Abs 2 zu keinem Tag und gegenüber niemandem einen Betrag je Samenportion. -/
@@ -146,8 +146,14 @@ example : samenBeitrag ⟨2026, 6, 1⟩ false false .rind = .keinePflicht ∧ sa
 
 /-! Stellen ohne eigenes Modell:
 
-@nicht-modelliert p14/abs3: Beitrag je Stute, dessen Höhe die Verordnung festsetzt; der Höchstbetrag ist bei Abs 4 lit b modelliert.
-@nicht-modelliert p14/abs6: Ermächtigung zu Umlagen nach dem Finanz-Verfassungsgesetz ohne Betrag.
+@nicht-modelliert p14@LKT40014846/abs3: Beitrag je Stute, dessen Höhe die Verordnung festsetzt; der Höchstbetrag ist bei Abs 4 lit b modelliert.
+@nicht-modelliert p14@LKT40014846/abs4/satz1: Verordnungsermächtigung der Landesregierung; die Verordnung ist nicht gelesen.
+@nicht-modelliert p14@LKT40014846/abs4/lita: Verhältniszahl, die erst die Verordnung festsetzt.
+@nicht-modelliert p14@LKT40014846/abs4/litc: Förderungsvoraussetzungen, die erst die Verordnung festsetzt.
+@nicht-modelliert p14@LKT40014846/abs4/litd: Förderungsvoraussetzungen, die erst die Verordnung festsetzt.
+@nicht-modelliert p14@LKT40014846/abs4/lite: Nachweise, die erst die Verordnung festsetzt.
+@nicht-modelliert p14@LKT40014846/abs4/litf: Aufgaben der Landwirtschaftskammer, die erst die Verordnung festsetzt.
+@nicht-modelliert p14@LKT40014846/abs6: Ermächtigung zu Umlagen nach dem Finanz-Verfassungsgesetz ohne Betrag.
 -/
 
 end AustrianLawLean.KTZG.Gemeinden

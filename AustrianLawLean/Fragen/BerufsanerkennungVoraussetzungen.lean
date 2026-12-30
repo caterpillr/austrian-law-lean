@@ -39,8 +39,8 @@ theorem frage_tirol_wahl :
     auflage .c .c { faecher := .ja, taetigkeiten := .nein, ausgeglichen := .ja, gemeinsamerRahmen := false } = .keine := by
   decide
 
-/-- **Frage:** Sie haben nur einen Befähigungsnachweis (unterste Stufe), Ihr Beruf verlangt in Tirol ein mehr als vierjähriges
-    Studium. Kann Tirol Sie mit einem Lehrgang oder einer Prüfung anerkennen?
+/-- **Frage:** Sie haben nur einen Befähigungsnachweis (unterste Stufe), Ihr Beruf verlangt in Tirol ein Studium von
+    mindestens vier Jahren (höchste Stufe, Niveau e). Kann Tirol Sie mit einem Lehrgang oder einer Prüfung anerkennen?
     **Antwort:** Nein. Tirol muss den Antrag abweisen, auch wenn Sie viel Berufspraxis haben (§ 8 Abs 5 Tiroler
     EU-Berufsangelegenheiten-Gesetz). -/
 theorem frage_tirol_abweisung :

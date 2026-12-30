@@ -6,7 +6,7 @@ import AustrianLawLean.ARG.Feiertage
 # Weingesetz 2009: Ernte-, Erzeugungs- und Bestandsmeldung (§ 29 Abs 1 bis 3)
 
 RIS, Weingesetz 2009 (Gesetzesnummer `20006524`), geltende Fassung am 30. Dezember 2026.
-Fassung: § 29 (`NOR40181275`), Weingesetz 2009 (Gesetzesnummer `20006524`), Fassung ab 14. Juni 2016. Frühere Fassungen hat der Reader gelesen: bis 6. August 2013 mit Meldung an die Gemeinde und ohne 3 000-Liter-Schwelle; bis 13. Juni 2016 mit der Schwelle wie heute. Das Modell rechnet nur die Fassung ab 14. Juni 2016; jeder Stichtag davor gibt `offen`.
+Fassung: § 29 (`NOR40181275`), § 61 (`NOR40181281`), Weingesetz 2009 (Gesetzesnummer `20006524`), Fassung ab 14. Juni 2016. Frühere Fassungen hat der Reader gelesen: bis 6. August 2013 mit Meldung an die Gemeinde und ohne 3 000-Liter-Schwelle; bis 13. Juni 2016 mit der Schwelle wie heute. Das Modell rechnet nur die Fassung ab 14. Juni 2016; jeder Stichtag davor gibt `offen`.
 
 Feiertage: `ARG/Feiertage.lean` (Mariä Himmelfahrt, 15. August, ist ein Feiertag).
 
@@ -26,6 +26,9 @@ aktualisiertes Stammdatenerhebungsblatt abzugeben. Die Abgabe bei der Gemeinde i
 § 29 Abs 2 Satz 1: Jeder Erzeuger von Trauben hat eine Bestandsmeldung abzugeben. Satz 2: Wer mehr als 3 000 Liter
 Wein gewonnen hat, hat mit Stichtag 31. Juli jährlich bis zum 15. August eine Bestandsmeldung abzugeben.
 
+§ 61 Abs 1 Z 4 (Verwaltungsübertretung): „Wer … die Erntemeldung gemäß § 29 Abs. 1, die Bestandsmeldungen gemäß § 29 Abs. 2 oder das
+Stammdatenblatt nicht bis zu einem vorgeschriebenen Stichtag oder nicht ordnungsgemäß abgibt“, Geldstrafe bis zu 1 820 €.
+
 § 29 Abs 3: Erzeuger mit mehr als 3 000 Liter gewonnenem Wein sowie Personen, die mehr als 3 000 Liter Wein und sonstige Erzeugnisse lagern oder seit der letzten Bestandsmeldung als
 Zugang verbucht haben, haben mit Stichtag 31. Juli jährlich bis zum 15. August eine Meldung über Bestände, Zu- und Abgänge
 zu erstatten.
@@ -41,6 +44,9 @@ zu erstatten.
   gleich, der Eingang bei der Gemeinde zählt wie der bei der Weindatenbank (Lesart).
 * **Schwelle bei Lager und Zugang (Abs 3):** Die Schwelle von 3 000 Liter gilt für Bestand und Zugang je für sich (Lesart).
 * **Gewonnener Wein:** Eingabe in Litern; das Modell rechnet nicht um.
+* **Wiederholte Zuwiderhandlung (Abs 1 Satz 4):** „diese Verpflichtung“ steht im Absatz zur Ernte- und Erzeugungsmeldung;
+  Bestandsmeldungen (Abs 2 und 3) sind nicht erfasst. „Wiederholt“ heißt: es gab schon mindestens einen früheren Verstoß
+  (Lesart). Ob er bestraft sein muss, sagt der Text nicht; gezählt wird, was der Aufrufer angibt (`fruehere`).
 
 ## Rechtsprechung
 
@@ -63,9 +69,8 @@ Keine Entscheidung erörtert eine Verschiebung des 15. August; das stützt die L
 
 * § 29 Abs 1 Satz 1 (Erntemeldung für jeden Erzeuger): ohne Frist im Text; die Pflicht selbst ist nicht als Ergebnis
   gerechnet.
-* § 29 Abs 1 Satz 4 (wiederholte Zuwiderhandlung: kein Antrag auf Prüfnummer für Qualitätswein): nicht modelliert, weil
-  es die Zahl der früheren Verstöße braucht.
-* § 61 Abs 1 Z 4 (Verwaltungsübertretung, Geldstrafe bis zu 1 820 €, wenn die Erntemeldung, die Bestandsmeldung oder das Stammdatenblatt ‚nicht bis zu einem vorgeschriebenen Stichtag‘ abgegeben wird): nicht modelliert. Die Vorschrift erfasst nur § 29 Abs 1 und 2, nicht Abs 3 (LVwG Wien VGW-022/056/4185/2022 hat deshalb eingestellt).
+* § 61 Abs 5 (Verfolgung unzulässig, wenn binnen Jahresfrist keine Verfolgungshandlung gesetzt wurde): Frist der Behörde,
+  nicht gerechnet. Ob die Tat nach einer anderen Bestimmung mit strengerer Strafe bedroht ist, prüft `strafeZ4` nicht.
 * Die Pflicht der Weinhandelsbetriebe und Winzergenossenschaften (§ 29 Abs 2 Satz 4, Abs 3 Satz 3): nicht modelliert.
 * § 74 Abs 7: die Fassung von § 29 nach BGBl. I Nr. 91/2023 tritt erst mit einer Verordnung in Kraft; diese Fassung ist nicht modelliert. Die Erntemeldung nach Abs 1 Satz 1 hat keinen Stichtag im Text. Verfolgungsfristen
   (VStG § 31) nicht geprüft.
@@ -75,11 +80,12 @@ Keine Entscheidung erörtert eine Verschiebung des 15. August; das stützt die L
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 29 Abs 1 bis 3 WeinG 2009 | `schwelle_genau_nicht_mehr`, `frist_15_dezember_2026_rechtzeitig`, `frist_15_august_2027_sonntag`, `frist_15_august_2026_samstag`
+-- Modultabelle: § 29 Abs 1 bis 3, § 61 Abs 1 Z 4 WeinG 2009 | `schwelle_genau_nicht_mehr`, `frist_15_dezember_2026_rechtzeitig`, `frist_15_august_2027_sonntag`, `frist_15_august_2026_samstag`
 
 namespace AustrianLawLean.WeinG.Meldungen
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Beginn der geltenden Fassung von § 29 (`NOR40181275`). -/
 def fassungBeginn : Datum := ⟨2016, 6, 14⟩
@@ -133,7 +139,6 @@ def ausgang (stichtag ende eingang : Datum) : Ausgang :=
 @key 20006524/p29/abs2/satz2
 @nicht-modelliert 20006524/p29/abs1/satz1: Die Pflicht zur Erntemeldung nennt in diesem Satz keine Frist; kein Ausgang.
 @nicht-modelliert 20006524/p29/abs1/satz3: Elektronische Übermittlung und Abgabe bei der Gemeinde sind nicht als eigener Weg modelliert.
-@nicht-modelliert 20006524/p29/abs1/satz4: Folge wiederholter Zuwiderhandlung; nicht modelliert.
 @nicht-modelliert 20006524/p29/abs1/satz5: Verhältnis zur Verwaltungsstrafe; nicht modelliert.
 @nicht-modelliert 20006524/p29/abs2/satz1: Die Pflicht zur Bestandsmeldung nennt in diesem Satz keine Frist; kein Ausgang.
 @nicht-modelliert 20006524/p29/abs2/satz3: Elektronische Übermittlung und Abgabe bei der Gemeinde sind nicht als eigener Weg modelliert.
@@ -152,6 +157,75 @@ def ausgangAbs3 (gewonnenLiter lagerLiter zugangLiter : Nat) (stichtag ende eing
   if mehrAlsSchwelle gewonnenLiter || mehrAlsSchwelle lagerLiter || mehrAlsSchwelle zugangLiter then
     ausgang stichtag ende eingang
   else .offen
+
+/-- Folge wiederholter Zuwiderhandlung gegen die Ernte- und Erzeugungsmeldung. -/
+inductive FolgeWiederholt where
+  /-- Für die gesamte Ernte des zuletzt betroffenen Jahrgangs darf kein Antrag auf staatliche Prüfnummer für Qualitätswein
+      gestellt werden; sie darf nur als Wein ohne nähere Herkunftsangabe als Österreich und ohne Rebsorten- oder
+      Jahrgangsbezeichnung in Verkehr gebracht werden. -/
+  | gesperrt
+  /-- Diese Folge tritt nicht ein. -/
+  | keine
+  /-- Nicht entschieden (Verstoß oder Zahl der früheren Verstöße offen). -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 29 Abs 1 Satz 4: `jetzt` ist der Ausgang der jetzigen Ernte- und Erzeugungsmeldung, `fruehere` die Zahl früherer
+    Verstöße gegen diese Pflicht (`none`: nicht bekannt). Ein erster Verstoß hat diese Folge nicht.
+
+@key 20006524/p29/abs1/satz4 -/
+def folgeWiederholung (jetzt : Ausgang) (fruehere : Option Nat) : FolgeWiederholt :=
+  match jetzt, fruehere with
+  | .rechtzeitig, _ => .keine
+  | _, some 0 => .keine
+  | .verspaetet, some (_ + 1) => .gesperrt
+  | _, _ => .offen
+
+/-- Art der Meldung nach § 29. -/
+inductive Meldung where
+  /-- Erntemeldung und Ernte- und Erzeugungsmeldung (Abs 1). -/
+  | ernte
+  /-- Bestandsmeldung (Abs 2). -/
+  | bestand
+  /-- Meldung über Bestände, Zu- und Abgänge (Abs 3). -/
+  | abs3
+  deriving DecidableEq, Repr
+
+/-- Ergebnis zur Strafe nach § 61 Abs 1 Z 4. -/
+inductive Strafe where
+  /-- Geldstrafe bis zu diesem Betrag in Cent. -/
+  | bisZu (cent : Nat)
+  /-- Nach Z 4 nicht strafbar. -/
+  | nichtNachZ4
+  /-- Nicht entschieden. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 61 Abs 1 Z 4: Wer die Erntemeldung nach § 29 Abs 1, die Bestandsmeldungen nach § 29 Abs 2 (oder das
+    Stammdatenblatt) nicht bis zum vorgeschriebenen Stichtag oder nicht ordnungsgemäß abgibt, wird mit Geldstrafe bis zu
+    1 820 € bestraft, wenn nicht eine andere Bestimmung strenger ist (nicht geprüft). Abs 3 nennt Z 4 nicht.
+    `ordnungsgemaess`: Wurde ordnungsgemäß abgegeben?
+
+@key 20006524/p61/abs1/z4 -/
+def strafeZ4 (meldung : Meldung) (jetzt : Ausgang) (ordnungsgemaess : Wertung) : Strafe :=
+  match meldung with
+  | .abs3 => .nichtNachZ4
+  | _ =>
+    match jetzt, ordnungsgemaess with
+    | .verspaetet, _ => .bisZu 182000
+    | _, .nein => .bisZu 182000
+    | .rechtzeitig, .ja => .nichtNachZ4
+    | _, _ => .offen
+
+/-- Jeder Ausgang beider Folgen: erst beim zweiten Verstoß die Sperre; bei Abs 3 keine Strafe nach Z 4. -/
+theorem folgen_versaeumter_meldung :
+    folgeWiederholung .verspaetet (some 1) = .gesperrt ∧ folgeWiederholung .verspaetet (some 0) = .keine ∧
+    folgeWiederholung .rechtzeitig (some 3) = .keine ∧ folgeWiederholung .verspaetet none = .offen ∧
+    folgeWiederholung .offen (some 1) = .offen ∧
+    strafeZ4 .ernte .verspaetet .ja = .bisZu 182000 ∧ strafeZ4 .bestand .rechtzeitig .nein = .bisZu 182000 ∧
+    strafeZ4 .ernte .rechtzeitig .ja = .nichtNachZ4 ∧ strafeZ4 .abs3 .verspaetet .nein = .nichtNachZ4 ∧
+    strafeZ4 .bestand .rechtzeitig .offen = .offen ∧ strafeZ4 .bestand .offen .ja = .offen := by
+  decide
 
 /-- § 29 Abs 3: Auch wer nichts gewonnen hat, aber 3 001 Liter lagert oder als Zugang verbucht hat, ist nach dem 15. August
     zu spät; bei je 3 000 Litern nennt der Absatz keine Frist. -/
@@ -199,5 +273,50 @@ theorem vor_fassungsbeginn_offen :
 theorem frist_ohne_schwelle_offen :
     ausgangMitFrist 3000 ⟨2027, 1, 1⟩ (bestandFrist 2027) ⟨2027, 9, 1⟩ = .offen := by
   decide
+
+/-! Stellen ohne eigenes Modell:
+
+@nicht-modelliert 20006524/p61/abs1/satz1: Andere Verwaltungsübertretungen nach Abs 1 (nicht Meldepflichten).
+@nicht-modelliert 20006524/p61/abs1/z1: Andere Verwaltungsübertretungen nach Abs 1 (nicht Meldepflichten).
+@nicht-modelliert 20006524/p61/abs1/z2: Andere Verwaltungsübertretungen nach Abs 1 (nicht Meldepflichten).
+@nicht-modelliert 20006524/p61/abs1/z3: Andere Verwaltungsübertretungen nach Abs 1 (nicht Meldepflichten).
+@nicht-modelliert 20006524/p61/abs1/z5: Andere Verwaltungsübertretungen nach Abs 1 (nicht Meldepflichten).
+@nicht-modelliert 20006524/p61/abs1/z6: Andere Verwaltungsübertretungen nach Abs 1 (nicht Meldepflichten).
+@nicht-modelliert 20006524/p61/abs1/z7: Andere Verwaltungsübertretungen nach Abs 1 (nicht Meldepflichten).
+@nicht-modelliert 20006524/p61/abs1/s1: Andere Verwaltungsübertretungen nach Abs 1 (nicht Meldepflichten).
+@nicht-modelliert 20006524/p61/abs2/satz1: Andere Verwaltungsübertretungen nach § 61, nicht Gegenstand der Meldungen.
+@nicht-modelliert 20006524/p61/abs2/z1: Andere Verwaltungsübertretungen nach § 61, nicht Gegenstand der Meldungen.
+@nicht-modelliert 20006524/p61/abs2/z2: Andere Verwaltungsübertretungen nach § 61, nicht Gegenstand der Meldungen.
+@nicht-modelliert 20006524/p61/abs2/z3: Andere Verwaltungsübertretungen nach § 61, nicht Gegenstand der Meldungen.
+@nicht-modelliert 20006524/p61/abs2/z4: Andere Verwaltungsübertretungen nach § 61, nicht Gegenstand der Meldungen.
+@nicht-modelliert 20006524/p61/abs2/z5: Andere Verwaltungsübertretungen nach § 61, nicht Gegenstand der Meldungen.
+@nicht-modelliert 20006524/p61/abs2/z6: Andere Verwaltungsübertretungen nach § 61, nicht Gegenstand der Meldungen.
+@nicht-modelliert 20006524/p61/abs2/z7: Andere Verwaltungsübertretungen nach § 61, nicht Gegenstand der Meldungen.
+@nicht-modelliert 20006524/p61/abs2/z8: Andere Verwaltungsübertretungen nach § 61, nicht Gegenstand der Meldungen.
+@nicht-modelliert 20006524/p61/abs2/z9: Andere Verwaltungsübertretungen nach § 61, nicht Gegenstand der Meldungen.
+@nicht-modelliert 20006524/p61/abs2/z10: Andere Verwaltungsübertretungen nach § 61, nicht Gegenstand der Meldungen.
+@nicht-modelliert 20006524/p61/abs2/z11: Andere Verwaltungsübertretungen nach § 61, nicht Gegenstand der Meldungen.
+@nicht-modelliert 20006524/p61/abs2/z12: Andere Verwaltungsübertretungen nach § 61, nicht Gegenstand der Meldungen.
+@nicht-modelliert 20006524/p61/abs2/z13: Andere Verwaltungsübertretungen nach § 61, nicht Gegenstand der Meldungen.
+@nicht-modelliert 20006524/p61/abs2/z14: Andere Verwaltungsübertretungen nach § 61, nicht Gegenstand der Meldungen.
+@nicht-modelliert 20006524/p61/abs2/z15: Andere Verwaltungsübertretungen nach § 61, nicht Gegenstand der Meldungen.
+@nicht-modelliert 20006524/p61/abs2/z16: Andere Verwaltungsübertretungen nach § 61, nicht Gegenstand der Meldungen.
+@nicht-modelliert 20006524/p61/abs2/z17: Andere Verwaltungsübertretungen nach § 61, nicht Gegenstand der Meldungen.
+@nicht-modelliert 20006524/p61/abs2/z18: Andere Verwaltungsübertretungen nach § 61, nicht Gegenstand der Meldungen.
+@nicht-modelliert 20006524/p61/abs2/s1: Andere Verwaltungsübertretungen nach § 61, nicht Gegenstand der Meldungen.
+@nicht-modelliert 20006524/p61/abs3/satz1: Andere Verwaltungsübertretungen nach § 61, nicht Gegenstand der Meldungen.
+@nicht-modelliert 20006524/p61/abs3/z1: Andere Verwaltungsübertretungen nach § 61, nicht Gegenstand der Meldungen.
+@nicht-modelliert 20006524/p61/abs3/z2: Andere Verwaltungsübertretungen nach § 61, nicht Gegenstand der Meldungen.
+@nicht-modelliert 20006524/p61/abs3/z3: Andere Verwaltungsübertretungen nach § 61, nicht Gegenstand der Meldungen.
+@nicht-modelliert 20006524/p61/abs3/z4: Andere Verwaltungsübertretungen nach § 61, nicht Gegenstand der Meldungen.
+@nicht-modelliert 20006524/p61/abs3/z5: Andere Verwaltungsübertretungen nach § 61, nicht Gegenstand der Meldungen.
+@nicht-modelliert 20006524/p61/abs3/z6: Andere Verwaltungsübertretungen nach § 61, nicht Gegenstand der Meldungen.
+@nicht-modelliert 20006524/p61/abs3/z7: Andere Verwaltungsübertretungen nach § 61, nicht Gegenstand der Meldungen.
+@nicht-modelliert 20006524/p61/abs3/z8: Andere Verwaltungsübertretungen nach § 61, nicht Gegenstand der Meldungen.
+@nicht-modelliert 20006524/p61/abs3/z9: Andere Verwaltungsübertretungen nach § 61, nicht Gegenstand der Meldungen.
+@nicht-modelliert 20006524/p61/abs3/z10: Andere Verwaltungsübertretungen nach § 61, nicht Gegenstand der Meldungen.
+@nicht-modelliert 20006524/p61/abs4: Andere Verwaltungsübertretungen nach § 61, nicht Gegenstand der Meldungen.
+@nicht-modelliert 20006524/p61/abs5: Verfolgungsfrist der Behörde, nicht gerechnet (siehe Kopf).
+-/
 
 end AustrianLawLean.WeinG.Meldungen

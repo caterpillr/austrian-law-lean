@@ -30,6 +30,8 @@ Jedes Land setzt seinen Tag des Inkrafttretens ein (`inkraft`, Fundstellen in de
 Verwendung des Samens und `verlaesslich`, in Vorarlberg auch Umlage und Pflicht der Gemeinde. Fortgeltende alte
 Aufbewahrungspflichten (§ 23 Abs 2 NÖ TZG 2020, § 27 Abs 3 Tierzuchtgesetz (Vorarlberg)) sind nicht modelliert.
 
+Dieser Baustein trägt keine Stellenschlüssel: Sie stehen in den Ländermodulen, die ihn verwenden.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -249,11 +251,27 @@ theorem eigenbestand_fremd (f : Fassung) (inkraft tag : Datum) (p : Techniker) (
     besamen f inkraft tag (.eigenbestand false p) = .hindernis := by
   simp [besamen, h]
 
-/-- Samen zur künstlichen Besamung: Er muss den Anforderungen an das Inverkehrbringen entsprechen
-    (`entspricht`), außer das besamte Tier wird im selben Betrieb gehalten wie das Spendertier. Veterinärrechtliche
-    Bestimmungen bleiben unberührt und sind hier nicht geprüft. -/
-def samenVerwendbar (entspricht : Wertung) (selberBetrieb : Bool) : Wertung :=
-  if selberBetrieb then .ja else entspricht
+/-- Verwendung von Samen zur künstlichen Besamung: Er muss den Anforderungen an das Inverkehrbringen entsprechen
+    (`entspricht`), außer das besamte Tier wird im selben Betrieb gehalten wie das Spendertier (`selberBetrieb`).
+    `veterinaer`: Sind die veterinärrechtlichen Bestimmungen eingehalten? Die Gesetze lassen sie unberührt
+    („unbeschadet“) bzw. verlangen sie in der Ausnahme; Lesart: Ein Verstoß steht der Verwendung in beiden Fällen
+    entgegen. Die Bedingungen sind nur notwendig, deshalb nie ‚erlaubt‘, sondern `keinHindernis`. -/
+def samenVerwendbar (entspricht veterinaer : Wertung) (selberBetrieb : Bool) : Taetigkeit :=
+  match Wertung.und (Wertung.oder entspricht (Wertung.ofBool selberBetrieb)) veterinaer with
+  | .ja => .keinHindernis
+  | .nein => .hindernis
+  | .offen => .offen
+
+/-- Ist das Veterinärrecht nicht geprüft, ist die Verwendung nie ohne Hindernis. -/
+theorem samenVerwendbar_ungeprueft (e : Wertung) (b : Bool) : samenVerwendbar e .offen b ≠ .keinHindernis := by
+  cases e <;> cases b <;> decide
+
+/- Mutation: Das Vertauschen der Argumente von `Wertung.oder` überlebt, weil `oder` kommutativ ist
+(gleichwertige Fassung). -/
+example : samenVerwendbar .ja .ja false = .keinHindernis ∧ samenVerwendbar .nein .ja true = .keinHindernis ∧
+    samenVerwendbar .nein .ja false = .hindernis ∧ samenVerwendbar .ja .nein false = .hindernis ∧
+    samenVerwendbar .offen .ja false = .offen := by
+  decide
 
 /-- Die vorübergehende Tätigkeit einer anderswo niedergelassenen Besamungstechnikerin (Niederösterreich, Vorarlberg).
     `niedergelassen`: rechtmäßig niedergelassen an einem Ort, den das Land nennt (Niederösterreich: anderer Mitgliedstaat,
