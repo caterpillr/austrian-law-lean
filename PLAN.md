@@ -521,7 +521,7 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
   Stand 30. Dezember 2026: Thema I gebaut, `reviews/2026-12-30-baum-i.md`.
 
   **J. Bauen und Nachbarn**
-  - [ ] Braucht mein Gartenhaus, Pool, Carport, Zaun oder meine Solaranlage eine Bewilligung? Weichen: Bundesland, Größe, Widmung.
+  - [x] Braucht mein Gartenhaus, Pool, Carport, Zaun oder meine Solaranlage eine Bewilligung? Weichen: Bundesland, Größe, Widmung. Erledigt 30. 12. 2026 (neun Seiten `site/bauen-<land>-diagramm.md`, 41 Bilder, Module `Bauordnung/Diagramm<Land>` und `Bauordnung/Baubeginn`; Bericht `reviews/2026-12-30-baum-j.md`).
     Bauordnungen der neun Länder (`Bauordnung.verfahren`). Rechnung vorhanden; es fehlt nur die Darstellung je Land.
   - [ ] Nachbars Baum, Äste, Rauch, Lärm: Was darf ich? §§ 364, 364a, 421, 422 ABGB (`ABGB.Nachbarrecht`, `BaumEigentum`).
     Ortsüblichkeit ist eine Wertung. Passt zu „Bäume am eigenen Grund“.

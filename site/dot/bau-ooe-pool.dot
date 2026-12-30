@@ -1,0 +1,18 @@
+digraph "Schwimmbecken in Oberösterreich" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Schwimmbecken in Oberösterreich"; labelloc=t; fontname="Helvetica";
+  "pool0" [label="Sicher keine Schutzzone und\nkein geschütztes Ortsbild?", URL="docs/AustrianLawLean/OoeBauO/Querschnitt.html#AustrianLawLean.OoeBauO.verfahren", tooltip="Sicher keine Schutzzone und kein geschütztes Ortsbild?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025040/LOO40025040.html", fillcolor="#dbe9f7"];
+  "pool1" [label="Höchstens 1,50 m tief?", URL="docs/AustrianLawLean/OoeBauO/Querschnitt.html#AustrianLawLean.OoeBauO.verfahren", tooltip="Höchstens 1,50 m tief?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025040/LOO40025040.html", fillcolor="#f2f2f2"];
+  "pool2" [label="Höchstens 50 m² Wasserfläche?", URL="docs/AustrianLawLean/OoeBauO/Querschnitt.html#AustrianLawLean.OoeBauO.verfahren", tooltip="Höchstens 50 m² Wasserfläche?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025040/LOO40025040.html", fillcolor="#f2f2f2"];
+  "pool-frei" [label="Frei: ohne Antrag\nsofort beginnen.\nWidmung, Abstände,\nBebauungsplan und\nandere Gesetze gelten\ntrotzdem.", URL="docs/AustrianLawLean/OoeBauO/Querschnitt.html#AustrianLawLean.OoeBauO.verfahren", tooltip="Frei: ohne Antrag sofort beginnen. Widmung, Abstände, Bebauungsplan und andere Gesetze gelten trotzdem.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025040/LOO40025040.html", fillcolor="#d0d0d0", peripheries=2];
+  "pool-anz" [label="Bauanzeige. 8 Wochen\nab vollständiger\nAnzeige warten. Früher\nnur mit schriftlicher\nMitteilung; bei\nAuflagen erst ab\nRechtskraft.", URL="docs/AustrianLawLean/OoeBauO/Querschnitt.html#AustrianLawLean.OoeBauO.verfahren", tooltip="Bauanzeige. 8 Wochen ab vollständiger Anzeige warten. Früher nur mit schriftlicher Mitteilung; bei Auflagen erst ab Rechtskraft.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025038/LOO40025038.html", fillcolor="#d0d0d0", peripheries=2];
+  "pool-offen" [label="Offen: Noch nicht\nbeginnen, erst\ndas Bauamt fragen.", URL="docs/AustrianLawLean/OoeBauO/Querschnitt.html#AustrianLawLean.OoeBauO.verfahren", tooltip="Offen: Noch nicht beginnen, erst das Bauamt fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025040/LOO40025040.html", fillcolor="#d0d0d0", peripheries=2];
+  "pool0" -> "pool1" [label="ja"];
+  "pool1" -> "pool2" [label="ja"];
+  "pool2" -> "pool-frei" [label="ja"];
+  "pool2" -> "pool-anz" [label="nein oder\nweiß nicht"];
+  "pool1" -> "pool-anz" [label="nein oder\nweiß nicht"];
+  "pool0" -> "pool-offen" [label="nein oder\nweiß nicht"];
+}
