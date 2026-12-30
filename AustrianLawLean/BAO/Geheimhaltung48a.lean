@@ -27,7 +27,9 @@ Zitate:
 * **§ 48c Abs 1:** „Die Abgabenbehörden sind verpflichtet, von ihnen aufgegriffene Umstände über Personen, die unter § 4 Abs. 4 des Allgemeinen
   Sozialversicherungsgesetzes – ASVG, BGBl. Nr. 189/1955, fallen könnten, im Wege des Austausches von Nachrichten für Zwecke der Durchführung des
   Versicherungs-, Melde- und Beitragswesens der Österreichischen Gesundheitskasse mitzuteilen.“
-* **§ 48d:** „Für Landes- und Gemeindeabgaben gilt § 48c Abs. 1 und 5 bis 8 nicht.“
+* **§ 48d:** „Für Landes- und Gemeindeabgaben gilt § 48c Abs. 1 und 5 bis 8 nicht.“ (bis 31. 12. 2026)
+* **§ 48d BAO ab 2027** (BGBl. I Nr. 129/2026, § 323 Abs 93 BAO, ab 1. Jänner 2027; die RIS-Gesamtfassung zeigte das am 30. Dezember 2026 noch nicht, gelesen ist die Kundmachung; Art 13 Z 3): statt „Abs. 1 und 5 bis 8“ nennt der Satz „Abs. 1 und 6 bis 8“; § 48c Abs 5 gilt dann auch für Landes- und Gemeindeabgaben.
+* **§ 48c Abs 7 Z 1 BAO ab 2027** (Art 13 Z 2): Die Voraussetzung zur Übermittlung des vbPK-ZU wird neu gefasst, lit c entfällt; Abs 7 ist in diesem Modul nicht gerechnet.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -281,9 +283,11 @@ def verarbeitung (erforderlich erheblichesInteresse : Wertung) (besondereKategor
 def oegkMitteilungPflicht (landesabgabe koennteUnterParagraph4Abs4 : Bool) : Bool := !landesabgabe && koennteUnterParagraph4Abs4
 
 /-- § 48c Abs 5 mit § 48d: Weitergabe von Aufzeichnungen nach § 18 Abs 11 und 12 UStG für Nächtigungsabgaben nur auf Anfrage mit
-    Bestätigung, im erforderlichen Umfang.
+    Bestätigung, im erforderlichen Umfang. Bis 2026 schließt § 48d den Absatz für Landes- und Gemeindeabgaben aus, ab 2027 nicht
+    mehr (`landesabgabe` wirkt dann nicht).
     @key p48c/abs5 -/
-def darfAufzeichnungenUebermitteln (landesabgabe anfrage bestaetigung : Bool) : Bool := !landesabgabe && anfrage && bestaetigung
+def darfAufzeichnungenUebermitteln (tag : Datum) (landesabgabe anfrage bestaetigung : Bool) : Bool :=
+  (!landesabgabe || !Datum.lt tag ⟨2027, 1, 1⟩) && anfrage && bestaetigung
 
 /-- Die drei Fälle der Amtshilfe an die FMA (Abs 8). -/
 inductive Fma where
@@ -313,8 +317,12 @@ theorem bao_datenverarbeitung :
     verarbeitung .ja .nein false = .gedeckt ∧ verarbeitung .ja .nein true = .nichtNach48b ∧ verarbeitung .ja .ja true = .gedeckt ∧
     verarbeitung .nein .ja false = .nichtNach48b ∧ verarbeitung .offen .ja false = .offen ∧ verarbeitung .ja .offen true = .offen ∧
     oegkMitteilungPflicht false true = true ∧ oegkMitteilungPflicht true true = false ∧ oegkMitteilungPflicht false false = false ∧
-    darfAufzeichnungenUebermitteln false true true = true ∧ darfAufzeichnungenUebermitteln false true false = false ∧
-    darfAufzeichnungenUebermitteln false false true = false ∧ darfAufzeichnungenUebermitteln true true true = false := by decide
+    darfAufzeichnungenUebermitteln ⟨2026, 3, 1⟩ false true true = true ∧
+    darfAufzeichnungenUebermitteln ⟨2026, 3, 1⟩ false true false = false ∧
+    darfAufzeichnungenUebermitteln ⟨2026, 3, 1⟩ false false true = false ∧
+    darfAufzeichnungenUebermitteln ⟨2026, 12, 31⟩ true true true = false ∧
+    darfAufzeichnungenUebermitteln ⟨2027, 1, 1⟩ true true true = true ∧
+    darfAufzeichnungenUebermitteln ⟨2027, 1, 1⟩ true false true = false := by decide
 
 /-- Wozu die Abgabenbehörden oder der Bundesminister nach § 48c Abs 6 übermitteln dürfen. -/
 inductive Uebermittlung where

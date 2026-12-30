@@ -45,6 +45,18 @@ import AustrianLawLean.ZDG.Bezuege
 import AustrianLawLean.FreiwG.Sozialjahr
 import AustrianLawLean.WG.Grundwehrdienst
 import AustrianLawLean.HGG.Bezuege
+import AustrianLawLean.BAO.AufzeichnungenUndKasse
+import AustrianLawLean.BAO.Zustaendigkeit49
+import AustrianLawLean.BAO.Geheimhaltung48a
+import AustrianLawLean.BAO.Rueckzahlung239
+import AustrianLawLean.BAO.Aufhebung299
+import AustrianLawLean.BAO.Zahlungsfolgen
+import AustrianLawLean.BAO.Schenkungsmeldung
+import AustrianLawLean.BAO.Gebarung213
+import AustrianLawLean.BAO.BegleitendeKontrolle153a
+import AustrianLawLean.BAO.Zustellung97
+import AustrianLawLean.AbgEO.Vollstreckbarkeit
+import AustrianLawLean.BAO.Uebergang323
 
 /-!
 # Änderungs- und Regressionstests für Gesetzesnovellen
@@ -881,5 +893,62 @@ theorem test_estg105a_2027 :
     EStG.Aktivitaetsfreibetrag.voraussetzungen ⟨.maennlich, ⟨1960, 1⟩, true⟩ .aufschub (APG.Pension.datum 2027 1) 0 = true ∧
     EStG.Aktivitaetsfreibetrag.pflichtveranlagung 2026 { gleichzeitigGesondert := true } true false [1] = true ∧
     EStG.Aktivitaetsfreibetrag.pflichtveranlagung 2027 { gleichzeitigGesondert := true } true false [1] = false := by decide
+
+/-! ## BAO, Abgabenänderungsgesetz 2026 (BGBl. I Nr. 129/2026) und BGBl. I Nr. 97/2025 -/
+
+/-- § 323 Abs 45: Alte Warenautomaten sind erst ab 2029 aufzeichnungs- und belegpflichtig (bisher ab 2027). -/
+theorem test_bao_323_automaten_2029 :
+    BAO.Uebergang323.automatenregelGilt ⟨2027, 1, 1⟩ ⟨2015, 12, 31⟩ false = false ∧
+    BAO.Uebergang323.automatenregelGilt ⟨2028, 12, 31⟩ ⟨2015, 12, 31⟩ false = false ∧
+    BAO.Uebergang323.automatenregelGilt ⟨2029, 1, 1⟩ ⟨2015, 12, 31⟩ false = true := by decide
+
+/-- § 49, § 48, § 63 ab 2027: Beschwerdezinsen sind kein eigener Zweck der Mitteilung mehr; das Amt kann die Übertragung aufheben. -/
+theorem test_bao_zustaendigkeit_2027 :
+    BAO.Zustaendigkeit49.zweckGenannt ⟨2026, 12, 31⟩ .beschwerdezinsen = true ∧
+    BAO.Zustaendigkeit49.zweckGenannt ⟨2027, 1, 1⟩ .beschwerdezinsen = false ∧
+    BAO.Zustaendigkeit49.uebertragungAufheben ⟨2026, 12, 31⟩ true = none ∧
+    BAO.Zustaendigkeit49.uebertragungAufheben ⟨2027, 1, 1⟩ true = some .offen := by decide
+
+/-- § 48d: Ab 2027 kommt es für die Übermittlung nicht mehr darauf an, ob es eine Landesabgabe ist. -/
+theorem test_bao_48d_aufzeichnungen_2027 :
+    BAO.Geheimhaltung48a.darfAufzeichnungenUebermitteln ⟨2026, 12, 31⟩ true true true = false ∧
+    BAO.Geheimhaltung48a.darfAufzeichnungenUebermitteln ⟨2027, 1, 1⟩ true true true = true := by decide
+
+/-- § 299 Abs 2a ab 2027: Bei gleichzeitig gewollten Aufhebungen läuft die Frist ab der späteren Bekanntgabe. -/
+theorem test_bao_299_abs2a_2027 :
+    BAO.Aufhebung299.fristlaufGleichzeitig true true ⟨2026, 12, 31⟩ 10 12 = none ∧
+    BAO.Aufhebung299.fristlaufGleichzeitig true true ⟨2027, 1, 1⟩ 10 12 = some 12 := by decide
+
+/-- § 211 Abs 3a, § 121a Abs 5, § 215a ab 2027: elektronischer Zahlungsauftrag, Anzeige über FinanzOnline, keine Legalzession. -/
+theorem test_bao_elektronisch_2027 :
+    BAO.Zahlungsfolgen.auftragsweg ⟨2027, 1, 1⟩ true false = .eps ∧
+    BAO.Zahlungsfolgen.auftragsweg ⟨2026, 12, 31⟩ true false = .nichtGeregelt ∧
+    BAO.Schenkungsmeldung.anzeigeform ⟨2027, 1, 1⟩ true = .finanzOnline ∧
+    BAO.Schenkungsmeldung.anzeigeform ⟨2026, 12, 31⟩ true = .nichtGeregelt ∧
+    BAO.Gebarung213.legalzessionAufGutschrift ⟨2026, 12, 31⟩ = none ∧
+    BAO.Gebarung213.legalzessionAufGutschrift ⟨2027, 1, 1⟩ = some false := by decide
+
+/-- § 239 Abs 2 ab 2028: Rückzahlung nur durch Überweisung, außer beim Verbraucher ohne Zahlungskonto und ohne Anspruch darauf. -/
+theorem test_bao_239_ueberweisung_2028 :
+    BAO.Rueckzahlung239.rueckzahlungsweg ⟨2027, 12, 31⟩ true false false true = .nichtGeregelt ∧
+    BAO.Rueckzahlung239.rueckzahlungsweg ⟨2028, 1, 1⟩ true false false true = .ohneUeberweisungspflicht ∧
+    BAO.Rueckzahlung239.rueckzahlungsweg ⟨2028, 1, 1⟩ false false false true = .ueberweisung := by decide
+
+/-- § 153b ab 2027: Ein bestraftes Verbundmitglied macht den Antrag nicht mehr unzulässig, sondern wird selbst ausgeschieden (§ 153d). -/
+theorem test_bao_153b_2027 :
+    let a := { BAO.BegleitendeKontrolle153a.bao_antragMuster with
+      verbund := [BAO.BegleitendeKontrolle153a.bao_unternehmerMuster, BAO.BegleitendeKontrolle153a.bao_bestraft] }
+    BAO.BegleitendeKontrolle153a.bao_voraussetzungen153b { a with tag := ⟨2026, 12, 31⟩ } = .nein ∧
+    BAO.BegleitendeKontrolle153a.bao_voraussetzungen153b { a with tag := ⟨2027, 1, 1⟩ } = .ja := by decide
+
+/-- § 99b (neu ab 2027): Zustellung an die vertretene Person; vorher gab es die Regel nicht. -/
+theorem test_bao_99b_2027 :
+    BAO.Zustellung97.zustellTagVertreten ⟨2026, 12, 31⟩ 100 (some 105) = none ∧
+    BAO.Zustellung97.zustellTagVertreten ⟨2027, 1, 1⟩ 100 (some 105) = some 106 := by decide
+
+/-- § 227 Abs 4 lit a ab 2027: Verweis auf § 99 Abs 4 und § 99b. -/
+theorem test_abgeo_227_verweis_2027 :
+    AbgEO.Vollstreckbarkeit.verweisLitA .bis2026 = [.p98abs2] ∧
+    AbgEO.Vollstreckbarkeit.verweisLitA .ab2027 = [.p99abs4, .p99b] := by decide
 
 end AustrianLawLean.Aenderungen
