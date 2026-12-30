@@ -3022,6 +3022,7 @@ import AustrianLawLean.Fragen.SteuerbescheidUndBuecher
 import AustrianLawLean.Fragen.SteuererklaerungUndBetriebspruefung
 import AustrianLawLean.Fragen.SteuerschuldUndRatenzahlung
 import AustrianLawLean.Fragen.StiftungUmwelthaftung
+import AustrianLawLean.Fragen.StmkGemVerbOG
 import AustrianLawLean.Fragen.StmkStrassenOeffentlich
 import AustrianLawLean.Fragen.Strafprozess
 import AustrianLawLean.Fragen.StrafregisterAuskunft
@@ -5857,6 +5858,8 @@ import AustrianLawLean.StmkFwG.Funktionen
 import AustrianLawLean.StmkFwG.Mitglieder
 import AustrianLawLean.StmkFwG.Pflichten
 import AustrianLawLean.StmkGelaendefahrzeugG.Verwendung
+import AustrianLawLean.StmkGemVerbOG.Kosten
+import AustrianLawLean.StmkGemVerbOG.Organe
 import AustrianLawLean.StmkGO.Aufsicht
 import AustrianLawLean.StmkGO.Gemeinderat
 import AustrianLawLean.StmkGO.Haushalt
