@@ -74,7 +74,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Suche im RIS am 30. 12. 2026. Unter dem Titel ‚Oö. Lehrpersonen-Diensthoheitsgesetz‘ ist kein Rechtssatz abgelegt (VwGH, LVwG, VfGH). Die
 Suchen nach ‚Schulkonferenz Zweimonatszeitraum‘ (LVwG, VwGH) und ‚Zweimonatszeitraum‘ (LVwG) brachten keine Treffer. Gelesen wurde VwGH 2005,
 2002/09/0133, zum früheren Oö. Landeslehrer-Diensthoheitsgesetz 1986; die gelesenen Stellen betreffen die modellierten Paragraphen nicht. Die
-Auslegung beruht auf dem Wortlaut.
+Auslegung beruht auf dem Wortlaut. Nach den einzelnen Paragraphen (Normsuche) ist
+nicht gesucht; Entscheidungen dazu können fehlen.
 
 ## Nicht modelliert
 

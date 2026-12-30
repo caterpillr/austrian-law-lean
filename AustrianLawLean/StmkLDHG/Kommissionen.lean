@@ -51,7 +51,8 @@ damaligen Fassung), nicht gelesen; bei VwGH, LVwG und Justiz keiner. Die Wortsuc
 Treffer beim VwGH, 4 beim LVwG und 21 beim VfGH; die gelesenen Texte betreffen die modellierten Paragraphen nicht, die übrigen sind nicht gelesen.
 Die Suche ‚Disziplinarkommission Landeslehrer Beschlussfähigkeit‘ brachte beim VwGH 2 Treffer (gelesen: eine Entscheidung von 2005 zu
 Oberösterreich, ohne Beschlussregel in den gelesenen Stellen). Die eigene Suche ‚Disziplinarkommission‘ beim LVwG brachte 241 Treffer, nicht
-gelesen. Die Auslegung beruht auf dem Wortlaut.
+gelesen. Die Auslegung beruht auf dem Wortlaut. Nach den einzelnen Paragraphen (Normsuche) ist
+nicht gesucht; Entscheidungen dazu können fehlen.
 
 ## Die Lesarten
 

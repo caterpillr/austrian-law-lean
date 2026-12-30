@@ -23,7 +23,8 @@ gelten weiter; nicht modelliert.
 
 ## Rechtsprechung
 
-Keine: Eine Suche im RIS nach dem Titel des Gesetzes fand keinen Rechtssatz (VwGH, LVwG, VfGH; 29. Dezember 2026).
+Eine Suche im RIS nach dem Titel des Gesetzes fand keinen Rechtssatz (VwGH, LVwG, VfGH; 29. Dezember 2026).
+Nach den einzelnen Paragraphen (Normsuche) ist nicht gesucht; Entscheidungen dazu können fehlen.
 
 Keine Rechtsauskunft. Siehe README.
 -/

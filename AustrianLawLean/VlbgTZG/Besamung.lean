@@ -28,7 +28,8 @@ tätig sein.
 
 ## Rechtsprechung
 
-Keine: Eine Suche im RIS nach dem Titel des Gesetzes fand keinen Rechtssatz (VwGH, LVwG, VfGH; 29. Dezember 2026).
+Eine Suche im RIS nach dem Titel des Gesetzes fand keinen Rechtssatz (VwGH, LVwG, VfGH; 29. Dezember 2026).
+Nach den einzelnen Paragraphen (Normsuche) ist nicht gesucht; Entscheidungen dazu können fehlen.
 
 Eine Wortsuche nach ‚Besamungstechniker‘ (30. Dezember 2026) fand nur VwGH 92/07/0014 und VfGH B 41/91, beide älter als dieses
 Gesetz, sowie Entscheidungen zu anderen Materien; nur die Trefferliste ist gelesen.
