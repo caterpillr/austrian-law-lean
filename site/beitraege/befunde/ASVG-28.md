@@ -1,0 +1,3 @@
+## 2. Ausbildung, Arbeit und Soziales
+- **Wer in Österreich jemanden aus Lebensgefahr rettet und sich dabei verletzt, ist auch ohne eigene Unfallversicherung abgesichert.** Das gilt, wenn man den Unfall nicht vorsätzlich herbeigeführt hat und keinen anderen Unfallversicherungs- oder Unfallfürsorgeanspruch hat (§ 176 Abs 1 Z 2 und Abs 3 ASVG); nach der Rechtsprechung muss die Gefahr außerdem unmittelbar sein.
+- **Alkohol nimmt in Österreich den Schutz bei einem Arbeits- oder Wegunfall nicht von selbst.** Er geht nach der Rechtsprechung verloren, wenn die Alkoholisierung die rechtlich erhebliche Ursache des Unfalls war; war der Zusammenhang rein zufällig, bleibt er.

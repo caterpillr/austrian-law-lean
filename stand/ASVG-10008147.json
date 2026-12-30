@@ -567,6 +567,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ASVG/Arbeitsunfall.lean",
+        "AustrianLawLean/ASVG/Gleichgestellt176.lean",
         "AustrianLawLean/Faelle/Wegunfall.lean"
       ]
     },
@@ -984,6 +985,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/ASVG/Kinderzuschuss207.lean",
         "AustrianLawLean/Praxisfaelle/ASVGKinderzuschuss.lean"
       ],
       "historisch": [
@@ -8807,6 +8809,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-30",
       "dateien": [
+        "AustrianLawLean/ASVG/Fortwirkend617.lean",
         "AustrianLawLean/ASVG/NsVerfolgte500.lean"
       ]
     },
@@ -12856,6 +12859,32 @@
       "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/ASVG/GeringfuegigFortbestand704.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "644",
+      "dokumentnummer": "NOR40110561",
+      "hash": "sha256:0e5a210f696bb0b8ff14f62a11bf164c75a302eedca5309c70f1b9414999333b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Fortwirkend617.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "653",
+      "dokumentnummer": "NOR40121082",
+      "hash": "sha256:ca8d8e23adf55704ccab769c6a7149cbaa622569a5e4e93cb8952578591fd20d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Fortwirkend617.lean"
       ]
     }
   ],
