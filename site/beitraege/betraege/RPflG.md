@@ -1,0 +1,3 @@
+## Familie
+| Verlassenschaft: Übersteigen die Aktiven voraussichtlich diesen Wert, entscheidet der Richter statt des Rechtspflegers | 200 000 € | unverändert | [§ 18 RPflG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40187858/NOR40187858.html) · [Modell](AustrianLawLean/RPflG/Verlassenschaft.lean) |
+| Vermögen eines Minderjährigen oder einer vertretenen Person: Über diesem Wert überwacht der Richter statt des Rechtspflegers die Verwaltung | 150 000 € | unverändert | [§ 19 RPflG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40204991/NOR40204991.html) · [Modell](AustrianLawLean/RPflG/Wirkungskreis.lean) |

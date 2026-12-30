@@ -1,0 +1,115 @@
+{
+  "gesetzesnummer": "20008766",
+  "indizes": [
+    "43/01 Wehrrecht allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40215958",
+      "hash": "sha256:15fbf950b3e55d82f692a815aea6ed4195ae0ddd94fa836e9ecf5d90e699017f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "NOR40160826"
+      ],
+      "dateien": [
+        "AustrianLawLean/HDG/Verjaehrung.lean"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40235230",
+      "hash": "sha256:7ab9708cf1396a9186c9e16e2ebf2eba8c7c08cf997b42bc58e1e7caef952a71",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "NOR40160870"
+      ],
+      "dateien": [
+        "AustrianLawLean/HDG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40160871",
+      "hash": "sha256:1f2b9891554b4c756f7ccb9c4ce4fb39b676b38352ab6e8262aeff99dfc9510b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/HDG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR40235232",
+      "hash": "sha256:02a8c6b9c55031cbe7b4ff2eb5d0b70fec889e31cce91ebf9f9f9946ff1f179a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/HDG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40160903",
+      "hash": "sha256:7c2f39c57910bf21f3511aad7a613307e0575f6646b20ba756e37332c2f85fdc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/HDG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40215965",
+      "hash": "sha256:9ac90bb3a7a65bf7b2b5ff966416f7a77b17e2f0b1adcfae4205ab1c01a91f59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/HDG/Verjaehrung.lean"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR40215988",
+      "hash": "sha256:e97aba8383d023de994b73c20097e5ccd6233b08e4c037b28d62a0443b33aa7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/HDG/Verjaehrung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "HDG 2014 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/HDG/Verjaehrung.lean"
+      ]
+    }
+  ]
+}

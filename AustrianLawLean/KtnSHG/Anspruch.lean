@@ -28,7 +28,7 @@ Zitate (wörtlich, Auszüge):
   wirtschaftlichen Verhältnisse dieser Personen zur Vermeidung einer besonderen sozialen Härte […] geboten erscheint.“
 
 Die Fünfjahresfrist ist im Modell 60 volle Monate (Lesart; die Monate sind die kleinste Einheit des Modells). Die Ausnahme nach Abs 7 ist
-eine Wertung (`haerteAusnahme`); sie ersetzt nur Abs 3 und 4, nicht die Ausschlüsse des Abs 5. ‚Zwingend geboten und nach Anhörung
+eine Wertung (`haerteAusnahme`, hier nur die besondere soziale Härte); sie ersetzt nur Abs 3 und 4, nicht die Ausschlüsse des Abs 5. ‚Zwingend geboten und nach Anhörung
 festgestellt‘ (Abs 3 „unbeschadet“, Abs 4) ist eine Sammelwertung für zwei Fragen (Rechtsfrage und Verfahren, Vereinfachung;
 `zwingend_geboten_sammelwertung`).
 
@@ -50,18 +50,21 @@ Kein Rechtssatz ist hier zitiert.
   (Z 7), Asylwerber und subsidiär Schutzberechtigte führen je für sich zu `nein`, auch bei einem Staatsbürger oder mit fünf Jahren.
 * **Abs 5 geht der Ausnahme vor (`asylwerber_bleibt_ausgeschlossen`):** Ein Asylwerber bleibt für §§ 12 bis 17 auch dann
   ausgeschlossen, wenn die Härte feststünde, weil Abs 7 dort nur Abs 3 und 4 erfasst. Für §§ 18 bis 20 erfasst Abs 7 dagegen
-  „abweichend von Abs. 1 bis 5“; diese Leistungsarten sind hier nicht modelliert, deshalb gilt der Befund nur für §§ 12 bis 17.
+  „abweichend von Abs. 1 bis 5“ (`KtnSHG.Personenkreis.abs7_oeffnet_18_bis_20`), deshalb gilt der Befund nur für §§ 12 bis 17.
 
 ## Nicht modelliert
 
+* **Sozialhilfe-Grundsatzgesetz:** Das Verhältnis des § 6 (besonders Abs 7 für die Leistungen der §§ 12 bis 17) zum
+  Sozialhilfe-Grundsatzgesetz des Bundes ist nicht geprüft; das Modell gibt den Wortlaut des Landesgesetzes wieder.
 * Die Leistungen der §§ 15 bis 20 stehen in `KtnSHG.Sonderleistungen` (§§ 12 und 13: `KtnSHG.Lebensunterhalt` und `KtnSHG.Zuschlaege`).
 * Frühere Fassungen und die Übergangsregel für subsidiär Schutzberechtigte bis 31. Mai 2021 (§ 44 Abs 7): `KtnSHG.Verfahren.anspruchAm`
   (dieses Modul bildet die Fassung seit 1. Jänner 2025 ab).
-* Die Ausnahme nach Abs 7 für §§ 18 bis 20 gegen Abs 5 (Hilfe zur Arbeit, Gewaltschutz): nicht modelliert; das Modell gibt
-  für Asylwerber und subsidiär Schutzberechtigte dort nichts Eigenes aus.
-* Der Ausschluss nach Z 6 und Z 7 nur als Tatsache übergeben; die Ausnahmen (kurzzeitige Unterbringung, Pflegegeld des § 9) nicht.
+* Die Ausnahme nach Abs 7 für §§ 18 bis 20 (Gewaltschutz, Schuldenberatung, Wohnungslosigkeit) und die Gewaltbedrohung als zweiter
+  Grund des Abs 7: `KtnSHG.Personenkreis.persoenlich`. Wer hier `haerteAusnahme` verneint, muss die Gewaltbedrohung dort prüfen.
+* Der Ausschluss nach Z 6 und Z 7 hier nur als Tatsache; mit den Ausnahmen (kurzzeitige Unterbringung, befristete stationäre
+  Unterbringung nach § 9 des Kärntner Pflege- und Betreuungsgesetzes): `KtnSHG.Personenkreis`.
 * Die Gleichstellung nach Abs 4 bei aufenthaltsberechtigten Unionsbürgern, die im Einzelfall festzustellen ist, als Wertung.
-* Der Hauptwohnsitz in Kärnten nach § 6 Abs 1 Satz 1 mit dem medizinisch indizierten Aufenthalt (Abs 6) nicht.
+* Der medizinisch indizierte Aufenthalt (Abs 6): `KtnSHG.Personenkreis.aufenthaltErfuellt`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -103,10 +106,11 @@ structure Person where
   ausreisepflichtig : Bool
   /-- In Strafhaft nach unbedingter Freiheitsstrafe von mindestens sechs Monaten, für die Dauer der Haft (Abs 5 Z 4). -/
   strafhaft : Bool
-  /-- Leistungen nach dem Chancengleichheits- oder Pflege- und Betreuungsgesetz, sonstige Versorgung (Abs 5 Z 6). -/
+  /-- Ausschluss nach Abs 5 Z 6 (Leistungen nach dem Chancengleichheits- oder Pflege- und Betreuungsgesetz, sozialpädagogische
+      Einrichtung), Ausnahmen schon berücksichtigt. -/
   anderweitigVersorgt : Bool
   /-- Stationäre Einrichtung mit vollständiger Deckung von Lebensunterhalt und Wohnbedarf, in der keine Leistungen nach diesem
-      Gesetz erbracht werden (Abs 5 Z 7, beide Bedingungen als Tatsache zusammen gesetzt). -/
+      Gesetz oder in Z 4 oder 6 genannte Leistungen erbracht werden (Abs 5 Z 7, beide Bedingungen als Tatsache zusammen gesetzt). -/
   stationaer : Bool
   /-- Rechtmäßiger Aufenthalt im Bundesgebiet (Voraussetzung der Ausnahme nach Abs 7). -/
   rechtmaessig : Bool
@@ -132,8 +136,9 @@ def ausnahme (p : Person) : Wertung :=
 /-- § 6 Abs 1 bis 7: der Anspruch, soweit er am persönlichen Kreis hängt (`ja` heißt: Personenkreis und Ausschlüsse stehen der Leistung
     nicht entgegen; die Notlage ist nicht geprüft). Bei der Härte-Ausnahme sagt Abs 7 „dürfen … erbracht werden“ (Befugnis): `ja` heißt
     dort, die Voraussetzung der Befugnis ist erfüllt, nicht ein Rechtsanspruch (Abs 8: Privatwirtschaftsverwaltung; siehe `aufAnspruchFestgestellt`).
-    **Geltungsbereich:** nur Leistungen nach §§ 12 bis 17; für §§ 18 bis 20 gilt Abs 7 ‚abweichend von Abs. 1 bis 5‘, das ist hier
-    nicht modelliert, das `nein` für Asylwerber, subsidiär Schutzberechtigte und Personen ohne Kärntner Wohnsitz gilt dort nicht. Feststehende Ausschlüsse gehen vor jeder Wertung; Staatsbürger und Asylberechtigte brauchen keine
+    **Geltungsbereich:** nur Leistungen nach §§ 12 bis 17; für §§ 18 bis 20 gilt Abs 7 ‚abweichend von Abs. 1 bis 5‘, das rechnet
+    `KtnSHG.Personenkreis.persoenlich`; das `nein` für Asylwerber, subsidiär Schutzberechtigte und Personen ohne Kärntner Wohnsitz gilt
+    dort nicht. Feststehende Ausschlüsse gehen vor jeder Wertung; Staatsbürger und Asylberechtigte brauchen keine
     Wartezeit; sonst entscheidet nach fünf Jahren das Gesetz, davor die Gleichstellung (Abs 4) oder die Härte (Abs 7). -/
 def anspruch (p : Person) : Wertung :=
   if !p.wohnsitzUndAufenthaltKtn || ausgeschlossen p then nein

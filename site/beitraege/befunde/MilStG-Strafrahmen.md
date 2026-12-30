@@ -1,0 +1,2 @@
+## Neu, noch nicht eingeordnet
+- **Militärstrafgesetz 1970: Strafrahmen.** Die Strafen der Einberufung (§ 7), der unerlaubten Abwesenheit (§ 8), der Desertion (§ 9) und des Ungehorsams (§§ 12, 14) sind als Freiheitsstrafe berechnet, für Täter ab 21 Jahren. Die Desertion nach § 9 Abs 2 bleibt Desertion; nur die Strafe folgt aus § 8 (RS0087207). Die gesetzlichen Wirkungen einer Verurteilung (§ 6) hängen von der Höhe der Freiheitsstrafe ab, auch bei bedingter Nachsicht.

@@ -1,0 +1,52 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000134",
+  "indizes": [
+    "74 Pflanzen- und Tierzucht"
+  ],
+  "normen": [
+    {
+      "kurz": "K-LPG",
+      "gesetzesnummer": "10000134",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40013311",
+      "hash": "sha256:f88974649d708d765ddd680a5cc6acac677db38285da8a6004219d3367175b9f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KrntLPMG/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "K-LPG",
+      "gesetzesnummer": "10000134",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LKT40013314",
+      "hash": "sha256:fd92eaec8cf3b348433e39a01b905b541623e7d69a169a6446ad604fb2bf41da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/KrntLPMG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "K-LPG",
+      "gesetzesnummer": "10000134",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "12d",
+      "dokumentnummer": "LKT40020560",
+      "hash": "sha256:fc7e372cbc887008f42e993d170794fb9fb7d8f0734999af13180ec588404546",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "notiz": "nur als Verweis im Kopf von KrntLPMG/Strafen.lean genannt",
+      "dateien": [
+        "AustrianLawLean/KrntLPMG/Strafen.lean"
+      ]
+    }
+  ]
+}

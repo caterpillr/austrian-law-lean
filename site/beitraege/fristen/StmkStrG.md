@@ -1,0 +1,2 @@
+## Gericht
+| Steiermark: Enteignung für eine Straße: die Entschädigung aus dem Bescheid vom Landesgericht festsetzen lassen | 3 Monate | Eintritt der Rechtskraft | nicht sicher, früher handeln | Das Gericht kann nicht mehr angerufen werden; ohne Anrufung bleibt es beim Betrag aus dem Bescheid (Lesart) | [§ 50 LStVG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40015417/LST40015417.html) · [§ 18 EisbEG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40046976/NOR40046976.html) · [Modell](AustrianLawLean/StmkStrG/Enteignungsverfahren.lean) |

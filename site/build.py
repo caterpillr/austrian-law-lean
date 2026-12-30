@@ -1995,6 +1995,11 @@ FRAGEN_GRUPPE = {
     "Berufspruefungen": 7,  # AustrianLawLean/Fragen/Berufspruefungen.lean (NPG, ABAG)
     "DienstleistungBerufe": 7,  # AustrianLawLean/Fragen/DienstleistungBerufe.lean (Vbg. LDBG, Tir. EU-BAG: Fristen der Berufsanerkennung)
     "Rechtsanwaltspruefung": 7,  # AustrianLawLean/Fragen/Rechtsanwaltspruefung.lean (RAPG)
+    "Heer1": 2,  # AustrianLawLean/Fragen/Heer1.lean (HDG 2014 §§ 3, 47, 48; MBFG 2004 §§ 6, 13a)
+    "KtnSHGPersonenkreis": 2,  # AustrianLawLean/Fragen/KtnSHGPersonenkreis.lean (wie SozialhilfeKaernten)
+    "AufzuegeSbgStmk": 2,  # AustrianLawLean/Fragen/AufzuegeSbgStmk.lean (Prüffristen von Aufzügen in Salzburg und der Steiermark)
+    "FiakerGelaende": 2,  # AustrianLawLean/Fragen/FiakerGelaende.lean (Salzburger Fiakergesetz, Steiermärkisches Geländefahrzeugegesetz)
+    "StmkStrassenOeffentlich": 3,  # AustrianLawLean/Fragen/StmkStrassenOeffentlich.lean (Stmk. LStVG §§ 2 bis 57)
     "UmwelthaftungLaender": 7,  # AustrianLawLean/Fragen/UmwelthaftungLaender.lean (Bgld. UHG, Stmk. UHG: § 16 Abs 2, § 14, § 15, § 17)
     "FeldschutzBoden": 7,  # AustrianLawLean/Fragen/FeldschutzBoden.lean (TirFeldSchG, BgldBodSchG)
     "GrundversorgungLand": 7,  # AustrianLawLean/Fragen/GrundversorgungLand.lean (Grundversorgungsgesetze der Länder)
@@ -2363,6 +2368,11 @@ FRAGEN_GRUPPE = {
     "JagdBurgenlandWild": 4,  # AustrianLawLean/Fragen/JagdBurgenlandWild.lean
     "KtnGemeindehaushalt": 7,  # AustrianLawLean/Fragen/KtnGemeindehaushalt.lean
     "Leistungsbezug": 2,  # AustrianLawLean/Fragen/Leistungsbezug.lean (ASVG §§ 89 bis 111)
+    "Pflanzenschutz": 5,  # AustrianLawLean/Fragen/Pflanzenschutz.lean (Vlbg. PflSchG §§ 15, 16, 32; K-LPG §§ 6, 13)
+    "JustizOrganisation": 2,  # AustrianLawLean/Fragen/JustizOrganisation.lean (RPflG; StAG-DV)
+    "HeerStrafrecht": 2,  # AustrianLawLean/Fragen/HeerStrafrecht.lean (MilStG 1970 §§ 6 bis 9, 12, 14, 17)
+    "BauAbstaendeAufzug": 2,  # AustrianLawLean/Fragen/BauAbstaendeAufzug.lean (Landesrecht: Abstände und Aufzug in OÖ und Sbg)
+    "SachverstaendigenGebuehr": 7,  # AustrianLawLean/Fragen/SachverstaendigenGebuehr.lean (GebAG §§ 25 bis 58)
 }
 
 

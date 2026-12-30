@@ -62,7 +62,8 @@ Abfrage vom 27. 12. 2026 (nur Rechtssätze). VwGH zu ‚LStVwG Stmk 1964‘ §§
   sich die Landesregierung von der ordnungsmäßigen Instandhaltung überzeugt hat (nicht gerechnet)
 * @nicht-modelliert 20000068/p33/abs1: Beschluss der Landesregierung über Herstellung, Umwandlung und Auflassung nach örtlicher Verhandlung
 * @nicht-modelliert 20000068/p36/abs1: Besorgung der Erhaltung durch das Land, Zuständigkeit
-* §§ 34 und 35 (Ausführung, Vorschüsse), §§ 37 und 38 (Zufahrtstraßen und Konkurrenzstraßen).
+* § 34 (Art der Bauausführung entscheidet die Landesregierung); Vorschüsse (§ 35), Zufahrtstraßen und Konkurrenzstraßen (§§ 37 und 38)
+  stehen in `AustrianLawLean.StmkStrG.Traeger`.
 -/
 
 -- Modultabelle: §§ 28 bis 33, 36 Stmk. Landes-Straßenverwaltungsgesetz 1964 (Ortsdurchfahrten, Winterdienst, Kostentragung, Eisenbahn-Zufahrt) | `mehrkosten_braucht_beides`, `drittel_summe`

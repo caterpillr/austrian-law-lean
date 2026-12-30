@@ -1,0 +1,80 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001048",
+  "indizes": [
+    "3 Raumordnung und Bauwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "HebV Sbg 2016",
+      "gesetzesnummer": "20001048",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB40018856",
+      "hash": "sha256:eec2fe226df7e73a0c6a23dfed6b2c830a591ef787f5208a2235efb01bb1e93a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SbgHebV/Pruefintervalle.lean"
+      ]
+    },
+    {
+      "kurz": "HebV Sbg 2016",
+      "gesetzesnummer": "20001048",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB40018859",
+      "hash": "sha256:65fcc79a536abe082e480e9dce0ed68cbc8d57c60a41d5213c0f51d4fd9b717e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/SbgHebV/Pruefintervalle.lean"
+      ]
+    },
+    {
+      "kurz": "HebV Sbg 2016",
+      "gesetzesnummer": "20001048",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LSB40031532",
+      "hash": "sha256:4966863b4d4d2ca56cb7ea7f9ed4c601b65baf00ea5071c32a4b8046d7dca449",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "notiz": "Abs 1 Inkrafttreten (20. 10. 2016); Abs 2 betrifft §§ 1, 2, 9, 14, 15",
+      "dateien": [
+        "AustrianLawLean/SbgHebV/Pruefintervalle.lean"
+      ]
+    },
+    {
+      "kurz": "HebV Sbg 2016",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001048",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LSB40018861",
+      "hash": "sha256:08bb19a0b6c456a31af0279e023fb59c37476acca180983f72006731637f85ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SbgHebV/Pruefintervalle.lean"
+      ]
+    },
+    {
+      "kurz": "HebV Sbg 2016",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001048",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40018858",
+      "hash": "sha256:31f296bdf3e38de09ca36ad940ca5549210db8a15e827b961ebd2e10ea6cf7ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SbgHebV/Pruefintervalle.lean"
+      ]
+    }
+  ]
+}

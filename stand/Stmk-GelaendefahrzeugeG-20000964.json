@@ -1,0 +1,51 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000964",
+  "indizes": [
+    "5530 Geländefahrzeuge"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk. GeländefahrzeugeG",
+      "gesetzesnummer": "20000964",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40025414",
+      "hash": "sha256:8e3b67a3a0e496c23ecb4e3c4de064762a26d4e6e88b9d38efb5680afa48cefe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkGelaendefahrzeugG/Verwendung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. GeländefahrzeugeG",
+      "gesetzesnummer": "20000964",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LST40014939",
+      "hash": "sha256:bd0a6bea304df36609889ddbc8d5df490a69e16e7d24341db3434f9b3ad21b3d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkGelaendefahrzeugG/Verwendung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. GeländefahrzeugeG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000964",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LST40025415",
+      "hash": "sha256:97bc12451a9d9380c16d56a91a5221846d43394625a0b4253cd850600970595f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkGelaendefahrzeugG/Verwendung.lean"
+      ]
+    }
+  ]
+}

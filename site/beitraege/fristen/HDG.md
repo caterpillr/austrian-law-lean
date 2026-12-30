@@ -1,0 +1,2 @@
+### Bescheide und Strafen
+| Bundesheer: eine im Einsatz verhängte, rechtskräftige Disziplinarstrafe überprüfen lassen (nur in bestimmten Fällen möglich) | 4 Wochen | Ende des Einsatzes | nächster Werktag, auch nach dem 24.12. | Der Antrag auf Überprüfung ist verspätet | [§ 82 Abs 6 HDG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40215988/NOR40215988.html) · [Modell](AustrianLawLean/HDG/Verjaehrung.lean) |

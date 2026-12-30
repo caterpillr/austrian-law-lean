@@ -123,11 +123,15 @@
       "art": "§",
       "nummer": "50",
       "dokumentnummer": "LST40015417",
+      "bekannt": [
+        "LST40000955"
+      ],
       "hash": "sha256:0a63ebeac17b35cb7b0b608a87fa0d2a346a32116bdc4baf13a5a4950bd5ae01",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
-        "AustrianLawLean/StmkStrG/Enteignung.lean"
+        "AustrianLawLean/StmkStrG/Enteignung.lean",
+        "AustrianLawLean/StmkStrG/Enteignungsverfahren.lean"
       ]
     },
     {
@@ -169,6 +173,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/StmkStrG/Enteignungsverfahren.lean",
         "AustrianLawLean/StmkStrG/Pflichten.lean"
       ]
     },
@@ -327,6 +332,402 @@
       "hash_stand": "2026-12-27",
       "dateien": [
         "AustrianLawLean/StmkStrG/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40000908",
+      "hash": "sha256:e247fb809a8da5ffc50e0b9fdbb9fc131d22fc0a29ded2ea79d6a676edde1bc8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Oeffentlichkeit.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40000909",
+      "hash": "sha256:2c07b1be9dec043a2f47715f7da9b51d292bc91d852390a5cb062dc1bbbd321c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Oeffentlichkeit.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40000910",
+      "hash": "sha256:264b5efc2999c253fc0652ad7f9c4d2e85afc3222114a4a567988b2f5f5d713a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Oeffentlichkeit.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40000911",
+      "hash": "sha256:2619f6f89abcba344bef368836834870981cdc1c466ad4a85e24a3fdbba41ea8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Oeffentlichkeit.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40000912",
+      "hash": "sha256:4523cf1805f9549d98049228756886b021ddbf6266c8384888ea68e297f91a5e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Oeffentlichkeit.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "LST40000958",
+      "hash": "sha256:3c4a33aaf9fe9a847fc041f5c7adae102057cbc2988debb3369df240c8fe977a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Oeffentlichkeit.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40028093",
+      "hash": "sha256:0ac4165bcd7561aca772af65cde9aceaf2103730c518b809ac1d23e391f04691",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Traeger.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LST40000916",
+      "hash": "sha256:a6cf7cf66187719efc4341607edae814208b1e9e7771e09443f0aedabaf84fb9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Traeger.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LST40000917",
+      "hash": "sha256:8ce6708ab1fa3503fa9b84c252e1605fed5df1b2a1c7b41910a25f24b9418db1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Traeger.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LST40000918",
+      "hash": "sha256:539dfaaede3a38b3a9bdc7ed7be1d5180bb13c30a74f61e582cbf98f48454596",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Traeger.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LST40000942",
+      "hash": "sha256:91550b1dc526c9ddf60ae425d97cc49a93a84866e57cdd371da9f5456fd2769f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Traeger.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LST40028094",
+      "hash": "sha256:f8dfa944a480d57d668312c0148e21aa575e07ca88b9f3c6a1ff516208fac9fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Traeger.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LST40000945",
+      "hash": "sha256:de33fb784fd8d0fb52fc8a7e6bbb22923db4e73c2e5791e7318ca9a9ac75ddb4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Traeger.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LST40000946",
+      "hash": "sha256:0a9ffe004bf9c7dc80076875471d71fa14544b4277db5f4c1b9d5db8e460c4f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Traeger.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LST40000949",
+      "hash": "sha256:7b55fb5d330e31f8be030a5f423719bedae24eecb99802897fddcba9cf509a62",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Traeger.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LST40020476",
+      "hash": "sha256:602efc178153f61efd83baa003af38dfbaf82c605d15cf1aad4a5c3e17d6cd01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Traeger.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LST40000951",
+      "hash": "sha256:1d0467ed5395f99ac57b3cd535b5802661dfef9d96cfd583d2aa4a0102f46676",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Traeger.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "LST40015419",
+      "hash": "sha256:1854739bdd1918897945b6730bea4bf85ef1fbc5ac3ffafbbb31d241d6f89ec1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Traeger.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "16a",
+      "dokumentnummer": "LST40000923",
+      "hash": "sha256:375cc9f4a4f35aed5d8c3295893a369e1a2f895966b02308cc8e49e7c9e60cc3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Enteignungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "LST40000953",
+      "hash": "sha256:3a09b444ff3803fb442273a72671e34874b1101e093c921b123bea78da6294e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Enteignungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "LST40028098",
+      "hash": "sha256:3e3bb27a6dcda979e9ae342dc698ba6fdffea69566036c9b1c44d5dc8c5e8947",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Enteignungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "gesetzesnummer": "20000068",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LST40028096",
+      "hash": "sha256:d5463d14454a1989047ce16cb2c6dfa7f43439f8173a1e2b99a003d4f94ace5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Enteignungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000068",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LST40000920",
+      "hash": "sha256:d6a1d41f7bb02191c60eb6fad5652287c12a758d4706d9aeb0bf5c8901a967a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Traeger.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "LStVG. 1964 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Oeffentlichkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LStVG. 1964 §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Oeffentlichkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LStVG. 1964 §54",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Oeffentlichkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LStVG. 1964 §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Traeger.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LStVG. 1964 §45",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Traeger.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LStVG. 1964 §16a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Enteignungsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LStVG. 1964 §47",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Enteignungsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LStVG. 1964 §48",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Enteignungsverfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LStVG. 1964 §50",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Enteignungsverfahren.lean"
       ]
     }
   ]

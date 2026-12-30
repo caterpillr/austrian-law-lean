@@ -1,0 +1,2 @@
+## Neu, noch nicht eingeordnet
+- **Vorarlberg und Kärnten: Ausweis, Verlässlichkeit und Strafrahmen.** Wer in Vorarlberg ohne Ausweis beruflich spritzt, dem drohen bis zu 30.000 Euro Strafe (60.000 im Wiederholungsfall); in Kärnten sind es ohne Ausbildungsbescheinigung bis zu 2.500 Euro. Ob zwei einschlägige Bestrafungen in Vorarlberg die Verlässlichkeit nehmen, hängt davon ab, ab welcher Bestrafung die Frist läuft: das Gesetz sagt es nicht.

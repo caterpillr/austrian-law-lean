@@ -1,0 +1,116 @@
+{
+  "gesetzesnummer": "10002703",
+  "indizes": [
+    "27/04 Sonstiges Rechtspflege"
+  ],
+  "normen": [
+    {
+      "kurz": "RPflG",
+      "gesetzesnummer": "10002703",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12033905",
+      "hash": "sha256:b2625081af144b4a5581951fed7cf20fd2d3b2c10bc61bdd1b00ac79a9a44ec2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/RPflG/Vorstellung.lean"
+      ]
+    },
+    {
+      "kurz": "RPflG",
+      "gesetzesnummer": "10002703",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40187858",
+      "hash": "sha256:78b3f75d320963ded64f9e3649313719c32ddfd4248c7cc948b8cba98c345a5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/RPflG/Verlassenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "RPflG",
+      "gesetzesnummer": "10002703",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40187855",
+      "hash": "sha256:7d8c00454e688f32ac3bf899b17a8a74962d47e13068d9f5cd51b0eb8a3a5128",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/RPflG/Verlassenschaft.lean",
+        "AustrianLawLean/RPflG/Wirkungskreis.lean"
+      ]
+    },
+    {
+      "kurz": "RPflG",
+      "gesetzesnummer": "10002703",
+      "art": "§",
+      "nummer": "17a",
+      "dokumentnummer": "NOR40214157",
+      "hash": "sha256:41c93aceb46b1bf8d022f185d1247e5273066c5c899c45b9a0da393f037d63d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/RPflG/Wirkungskreis.lean"
+      ]
+    },
+    {
+      "kurz": "RPflG",
+      "gesetzesnummer": "10002703",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40204991",
+      "hash": "sha256:06d3eb0895ae9f937ab52726c203edd9b906473750d42692241a79daea5a674e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/RPflG/Wirkungskreis.lean"
+      ]
+    },
+    {
+      "kurz": "RPflG",
+      "gesetzesnummer": "10002703",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40124547",
+      "hash": "sha256:09035c8ac096b12d91411daa64019d456ccaf9be34cffe7e5ef369ca9eb8b58a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/RPflG/Wirkungskreis.lean"
+      ]
+    },
+    {
+      "kurz": "RPflG",
+      "gesetzesnummer": "10002703",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40263291",
+      "hash": "sha256:a813f921354a5a98ab06f7683c726dcd6cad1377b980325180d7568caf50a84e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/RPflG/Wirkungskreis.lean"
+      ]
+    },
+    {
+      "kurz": "RPflG",
+      "gesetzesnummer": "10002703",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40275625",
+      "hash": "sha256:674b213072be93bf180b2398b573287e842760791bded8ec255ae3d5b245fe59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/RPflG/Wirkungskreis.lean"
+      ],
+      "historisch": [
+        "NOR40258424"
+      ]
+    }
+  ]
+}
