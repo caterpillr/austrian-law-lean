@@ -6,8 +6,8 @@ import AustrianLawLean.Grundlagen.Wertung
 # Grunderwerbsteuer bei Gesellschaften: Gesellschafterwechsel und Anteilsvereinigung (GrEStG § 1 Abs 3 bis 5, § 4 Abs 3 und 4, § 7 Abs 1 Z 2 lit c, § 9 Z 3)
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026, Grunderwerbsteuergesetz 1987 (Gesetzesnummer
-10004531). § 1 (`NOR40269926`, ab 1. Juli 2025), § 4 (`NOR40273537`), § 7 (`NOR40273540`), § 9
-(`NOR40273543`), § 18 (`NOR40273550`, Inkrafttreten). Zum Vergleich die Fassung bis 30. Juni 2025:
+10004531). § 1 (`NOR40269926`, ab 1. Juli 2025), § 4 (`NOR40273537`), § 7 (`NOR40273538`), § 9
+(`NOR40273543`), § 18 (`NOR40282691`, Inkrafttreten). Zum Vergleich die Fassung bis 30. Juni 2025:
 § 1 (`NOR40205216`), und § 9 vom 1. Juli bis 31. Dezember 2025 (`NOR40269932`, am 23. Dezember 2026 gelesen).
 
 Zitate:

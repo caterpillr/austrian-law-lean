@@ -11,7 +11,7 @@ Hauptmieter einer kleinen Wohnung und dort mit Hauptwohnsitz gemeldet; Miete sam
 monatliches Nettoeinkommen betrug im Februar, März und April 2026 1 850, 1 850 und 1 900 Euro; im Jahr bekommt er dazu
 Urlaubs- und Weihnachtsgeld von je einem Monatsbezug (brutto 2 600 Euro im Monat, zusammen 5 200 Euro). Die Wohnung ist nicht
 die, in der er mit 14 Jahren gemeldet war (das war die Wohnung seiner Eltern). Der Einberufungsbefehl zum Grundwehrdienst wird
-am 4. Mai 2026 erlassen (an diesem Tag zugestellt); er rückt am 6. Juli 2026 ein, der Dienst endet am 5. Jänner 2027. Am
+am 4. Mai 2026 erlassen (an diesem Tag zugestellt; bei der Stellung am 3. März 2025 war er erstmals für tauglich befunden worden, daher gilt nach § 61 Abs 21 HGG 2001 der alte § 5); er rückt am 6. Juli 2026 ein, der Dienst endet am 5. Jänner 2027. Am
 31. Oktober 2026 meldet er sich freiwillig zu Milizübungen. Den Antrag auf Wohnkostenbeihilfe stellt er (Variante A) am
 6. Oktober 2026 oder (Variante B) einen Tag später.
 
@@ -85,16 +85,16 @@ def wohnung : Wohnung where
 
 /-- Monatsbezug 625,57 €; im Juli anteilig 249,93 € und 274,74 €. -/
 theorem lukas_bezuege :
-    monatsbezug feststellung2026 false .keine = 62557 ∧
-    anteil feststellung2026.monatsgeld 26 31 = 24993 ∧ anteil feststellung2026.grundverguetung 26 31 = 27474 := by decide
+    monatsbezug ⟨2025, 3, 3⟩ feststellung2026 false .keine = some 62557 ∧
+    anteil feststellung2026.monatsgeld 26 31 = 24993 ∧ anteil feststellung2026.grundverguetung 26 31 = 27474 := by decide +kernel
 
 /-- Freiwilligenprämie: bei Meldung am 31. 10. vier berührte Monate, am 1. 11. drei; 2 093,68 € mit vollem Jänner, 1 654,68 €
     mit anteiligem Jänner (offene Lesart). Annahme: Lukas kommt in Betracht. -/
 theorem lukas_praemie :
-    freiwilligenpraemie true .ja = .ja ∧
+    freiwilligenpraemie ⟨2025, 3, 3⟩ true .ja = .ja ∧
     praemienMonate antritt ende ⟨2026, 10, 31⟩ = 4 ∧ praemienMonate antritt ende ⟨2026, 11, 1⟩ = 3 ∧
     4 * feststellung2026.freiwilligenpraemie = 209368 ∧
-    3 * feststellung2026.freiwilligenpraemie + anteil feststellung2026.freiwilligenpraemie 5 31 = 165468 := by decide
+    3 * feststellung2026.freiwilligenpraemie + anteil feststellung2026.freiwilligenpraemie 5 31 = 165468 := by decide +kernel
 
 /-- Bemessungsgrundlage: Grundbetrag 1 866,67 €, Zuschlag 17 vH (zwei Monatsbezüge), 2 184,00 €; § 29 ändert nichts. -/
 theorem lukas_bemessungsgrundlage :

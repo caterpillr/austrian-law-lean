@@ -4,7 +4,7 @@ import AustrianLawLean.ABGB.Auslegung
 /-!
 # Die Lesarten der Vignettenformel als Lesarten und Argumente (§ 11 Abs 1 und 2, § 12 Abs 5 BStMG; §§ 6, 7 ABGB)
 
-Fassung: RIS, geltende Fassung am 10. Dezember 2026. BStMG 2002 (Gesetzesnummer 20002090): § 11 `NOR40272738`, § 12 `NOR40272739`; § 6 ABGB
+Fassung: RIS, geltende Fassung am 10. Dezember 2026. BStMG 2002 (Gesetzesnummer 20002090): § 11 `NOR40272738`, § 12 `NOR40282979` (seit 29. Dezember 2026; Abs 5 gegenüber `NOR40272739` unverändert, am 30. Dezember 2026 gelesen); § 6 ABGB
 `NOR12017696`, § 7 ABGB `NOR12017697`. Dieses Modul wendet `ABGB.Auslegung` auf die beiden Lesarten `LesartAb` des Moduls `BStMG.Vignette` an
 und ändert dieses nicht. Argumente stammen nur aus dem Modul `BStMG.Vignette` und dem Paper `paper/vignette/vergessene-uebergangsregel.tex`.
 
