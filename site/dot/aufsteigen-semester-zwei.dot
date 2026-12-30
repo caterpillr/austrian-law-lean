@@ -1,0 +1,13 @@
+digraph "Bild 3c: Zwei betroffene Fächer\nUnsicher? In der Schule fragen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 3c: Zwei betroffene Fächer\nUnsicher? In der Schule fragen."; labelloc=t; fontname="Helvetica";
+  "fach2" [label="Kommen alle\nbetroffenen Fächer\nhöher vor, und waren\nsie in der vorigen\nSchulstufe beurteilt\nund positiv?", URL="docs/AustrianLawLean/SchUG/AufsteigenSonderfaelle.html#AustrianLawLean.SchUG.AufsteigenSonderfaelle.semestriert", tooltip="Kommen alle betroffenen Fächer höher vor, und waren sie in der vorigen Schulstufe beurteilt und positiv?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275512/NOR40275512.html", fillcolor="#dbe9f7"];
+  "k-s-konferenz" [label="Offen: Nur wenn die\nKlassenkonferenz die\nBerechtigung erteilt.\nDas Gesetz nennt das\neine einmalige\nMöglichkeit; ob es ein\nzweites Mal geht, ist\noffen. Bei Nein:\nWiderspruch binnen 5\nTagen (Bild 7).", URL="docs/AustrianLawLean/SchUG/AufsteigenSonderfaelle.html#AustrianLawLean.SchUG.AufsteigenSonderfaelle.semestriert", tooltip="Offen: Nur wenn die Klassenkonferenz die Berechtigung erteilt. Das Gesetz nennt das eine einmalige Möglichkeit; ob es ein zweites Mal geht, ist offen. Bei Nein: Widerspruch binnen 5 Tagen (Bild 7).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275512/NOR40275512.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-s-nein" [label="Mit diesem Stand\nnicht. Semesterprüfung\nablegen (Bild 4): Eine\nneue Note zählt.\nWiderspruch binnen 5\nTagen (Bild 7).", URL="docs/AustrianLawLean/SchUG/AufsteigenSonderfaelle.html#AustrianLawLean.SchUG.AufsteigenSonderfaelle.semestriert", tooltip="Mit diesem Stand nicht. Semesterprüfung ablegen (Bild 4): Eine neue Note zählt. Widerspruch binnen 5 Tagen (Bild 7).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275512/NOR40275512.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-s-offen" [label="Offen: Zählen Sie in\nbeiden\nSemesterzeugnissen\nnach oder fragen Sie\nin der Schule.\nWiderspruchsfrist: 5\nTage (Bild 7).", URL="docs/AustrianLawLean/SchUG/AufsteigenSonderfaelle.html#AustrianLawLean.SchUG.AufsteigenSonderfaelle.semestriert", tooltip="Offen: Zählen Sie in beiden Semesterzeugnissen nach oder fragen Sie in der Schule. Widerspruchsfrist: 5 Tage (Bild 7).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275512/NOR40275512.html", fillcolor="#d0d0d0", peripheries=2];
+  "fach2" -> "k-s-konferenz" [label="ja"];
+  "fach2" -> "k-s-nein" [label="nein"];
+  "fach2" -> "k-s-offen" [label="unklar"];
+}
