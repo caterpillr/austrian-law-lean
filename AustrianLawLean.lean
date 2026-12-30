@@ -2894,6 +2894,7 @@ import AustrianLawLean.Fragen.LandesParteienfoerderung
 import AustrianLawLean.Fragen.LandesParteienfoerderungAusbau
 import AustrianLawLean.Fragen.Landespolizeistrafrecht
 import AustrianLawLean.Fragen.LandesProstitution
+import AustrianLawLean.Fragen.LandessanitaetsratSteiermark
 import AustrianLawLean.Fragen.Landesumlagen
 import AustrianLawLean.Fragen.LandesVeranstaltungen
 import AustrianLawLean.Fragen.LandesVeranstaltungenRest
@@ -6133,6 +6134,7 @@ import AustrianLawLean.StmkLBG.Strafen
 import AustrianLawLean.StmkLBG.Totenbeschau
 import AustrianLawLean.StmkLBG.Ueberfuehrung
 import AustrianLawLean.StmkLKlubFinVG.Zuwendung
+import AustrianLawLean.StmkLSRG.Landessanitaetsrat
 import AustrianLawLean.StmkLTWO.Wahlrecht
 import AustrianLawLean.StmkOBG.Bewilligung
 import AustrianLawLean.StmkOBG.Strafen

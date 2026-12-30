@@ -1,0 +1,81 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20001466",
+  "indizes": [
+    "9400 Sanitätsdienst, Sprengelärzte"
+  ],
+  "normen": [
+    {
+      "kurz": "LandessanitätsratG Stmk",
+      "gesetzesnummer": "20001466",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40023381",
+      "hash": "sha256:eb60ceaf7a9638342554f09b1f008b68c2c6f4753d7e3d17d31c17cc588d0a3f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkLSRG/Landessanitaetsrat.lean"
+      ],
+      "notiz": "Zahl der Sitze (Abs 1) zitiert"
+    },
+    {
+      "kurz": "LandessanitätsratG Stmk",
+      "gesetzesnummer": "20001466",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40023382",
+      "hash": "sha256:55622a6bff1753731b6a5a80d19c849c883bed42008a609d827f8f45ff43b964",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkLSRG/Landessanitaetsrat.lean"
+      ],
+      "notiz": "Abs 1 Satz 3 (sechs Monate)"
+    },
+    {
+      "kurz": "LandessanitätsratG Stmk",
+      "gesetzesnummer": "20001466",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40023384",
+      "hash": "sha256:93a1e36c02e1447c1d0ecbfb21ba16a37cdcd7578e470ba023c0625f7855f308",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkLSRG/Landessanitaetsrat.lean"
+      ]
+    },
+    {
+      "kurz": "LandessanitätsratG Stmk",
+      "gesetzesnummer": "20001466",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40023385",
+      "hash": "sha256:ae32f11e8aaf29ab88d6bb9ea64bb63634dea95671ba1a71e32645ef563a07fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkLSRG/Landessanitaetsrat.lean"
+      ]
+    },
+    {
+      "kurz": "LandessanitätsratG Stmk",
+      "gesetzesnummer": "20001466",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40023386",
+      "hash": "sha256:c5a4baa985070ecba6c60a57b12f032f59ebdb9dbf8b49c168ff7377d2358b9f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkLSRG/Landessanitaetsrat.lean"
+      ]
+    }
+  ]
+}

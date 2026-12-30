@@ -5101,6 +5101,7 @@
 | [`StmkLBG/Strafen.lean`](AustrianLawLean/StmkLBG/Strafen.lean) | § 43 StLBG (Steiermark), § 22 VStG | `ausserhalb_ohne_bewilligung_offen` (ausgewiesen), `frist_nicht_im_katalog` (ausgewiesen), `subsidiaer` (ausgewiesen) |
 | [`StmkLBG/Totenbeschau.lean`](AustrianLawLean/StmkLBG/Totenbeschau.lean) | §§ 3, 6, 8, 9, 12, 13, 17, 18, 25 StLBG (Steiermark) | `siedlung_nie_hausaufbahrung` (ausgewiesen), `kind_ohne_ausschluss` (ausgewiesen) |
 | [`StmkLBG/Ueberfuehrung.lean`](AustrianLawLean/StmkLBG/Ueberfuehrung.lean) | §§ 19, 20, 22, 26, 27, 28, 31 StLBG (Steiermark) | `bewilligung_gebunden`, `sarg_erde_gruft_feuer`, `metallsarg_erde_gruft` (ausgewiesen) |
+| [`StmkLSRG/Landessanitaetsrat.lean`](AustrianLawLean/StmkLSRG/Landessanitaetsrat.lean) | §§ 2, 3, 5, 6, 7 Landessanitätsratsgesetz Steiermark | `beschlussfaehig`, `beschlossen`, `umlaufBeschlossen` |
 | [`StmkLTWO/Wahlrecht.lean`](AustrianLawLean/StmkLTWO/Wahlrecht.lean) | §§ 20, 37 LTWO Steiermark, Art 3 L-VG (Wahlrecht) | `stmk_lt_ohne_hauptwohnsitz_nichts` |
 | [`StmkOBG/Bewilligung.lean`](AustrianLawLean/StmkOBG/Bewilligung.lean) | §§ 1, 3, 5, 7, 8 Steiermärkisches Ortsbildgesetz 1977 | `unzulaessiger_eingriff_wird_rueckgaengig`, `erteilung_ja_gdw` |
 | [`StmkOBG/Strafen.lean`](AustrianLawLean/StmkOBG/Strafen.lean) | § 18 Steiermärkisches Ortsbildgesetz 1977 | `StmkOBG.Strafen.hoechststrafe` |
