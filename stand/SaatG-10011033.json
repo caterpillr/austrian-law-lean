@@ -1,5 +1,8 @@
 {
   "gesetzesnummer": "10011033",
+  "indizes": [
+    "80/04 Wettbewerbsrecht"
+  ],
   "normen": [
     {
       "kurz": "SaatG",
@@ -47,6 +50,32 @@
       "nummer": "71",
       "dokumentnummer": "NOR40054026",
       "hash": "sha256:6e2f26ab66cab09fd6a12748412aab128f9883d9e209952f158fcc532dde8d62",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SaatG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "SaatG",
+      "gesetzesnummer": "10011033",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40053976",
+      "hash": "sha256:cdcee5f94f1e4bcea2610955e24e3b3c6a85e9283bc76458e4768fff1444cb16",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SaatG/Inverkehrbringen.lean"
+      ]
+    },
+    {
+      "kurz": "SaatG",
+      "gesetzesnummer": "10011033",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "NOR12140892",
+      "hash": "sha256:a4eb488704d7862656e68df043dd3be4791630247f7bc2a927a73cf8f58f877e",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-30",
       "dateien": [

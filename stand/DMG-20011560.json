@@ -1,5 +1,8 @@
 {
   "gesetzesnummer": "20011560",
+  "indizes": [
+    "80/04 Wettbewerbsrecht"
+  ],
   "normen": [
     {
       "kurz": "DMG",
@@ -47,6 +50,19 @@
       "nummer": "22",
       "dokumentnummer": "NOR40234823",
       "hash": "sha256:3902a39ef0593d57531ee6c80a0117e73f46f07e90103da652c7a71c1272af60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/DuengMG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "DMG",
+      "gesetzesnummer": "20011560",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40234803",
+      "hash": "sha256:0d90d8d62b6e56edb30b3e47c61ce57093c1f3891dccb6b1a8c3a5f246161336",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-30",
       "dateien": [

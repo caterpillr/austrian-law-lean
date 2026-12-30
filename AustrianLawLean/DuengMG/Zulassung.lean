@@ -2,7 +2,7 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Düngemittelgesetz 2021: Zulassung durch Bescheid, Meldung, Strafen und Übergangsrecht (§§ 9, 16, 19, 22)
+# Düngemittelgesetz 2021: Zulassung durch Bescheid, Meldung, Strafen und Übergangsrecht (§§ 2, 9, 16, 19, 22)
 
 RIS, Düngemittelgesetz 2021 (Gesetzesnummer `20011560`), geltende Fassung am 30. Dezember 2026.
 
@@ -11,6 +11,8 @@ RIS, Düngemittelgesetz 2021 (Gesetzesnummer `20011560`), geltende Fassung am 30
 Das Gesetz tritt am 1. Oktober 2021 in Kraft (§ 24 Abs 1). Die Frühjahrs-Hemmung 2020 betrifft es nicht, weil es erst
 danach gilt. Die Registerpflicht nach § 24 Abs 2 (Register ab 1. Jänner 2022) und die Verordnung nach § 24 Abs 3
 (Düngemittelverordnung 2004 bleibt bis zu den neuen Verordnungen in Kraft) sind nicht modelliert.
+
+Fassung: § 2 (`NOR40234803`), Düngemittelgesetz 2021 (Gesetzesnummer `20011560`), seit 1. Oktober 2021.
 
 Fassung: § 9 (`NOR40234810`), Düngemittelgesetz 2021 (Gesetzesnummer `20011560`), seit 1. Oktober 2021.
 
@@ -22,18 +24,27 @@ Fassung: § 22 (`NOR40234823`), Düngemittelgesetz 2021 (Gesetzesnummer `2001156
 
 Eine frühere Fassung (Düngemittelgesetz 1994) ist nicht modelliert. Bei `meldungVorAufnahme`, `altzulassungInVerkehr` und
 `egDuengemittelInVerkehr` gibt ein Stichtag vor dem 1. Oktober 2021 `offen`; `zulassungsEnde` gibt dort `vorFassung`, und
-`zulassungPflicht` sowie `StrafZiffer.hoechstbetrag` kennen keinen Stichtag.
+`zulassungPflicht`, `zulassungAendern` sowie `StrafZiffer.hoechstbetrag` kennen keinen Stichtag.
+
+## Inverkehrbringen im geschäftlichen Verkehr
+
+§ 2 Abs 1 Z 8: „die Bereitstellung auf dem Unionsmarkt, die Einfuhr aus Drittländern, das Befördern, das Vorrätighalten zum
+Verkauf, das Feilhalten, das Verkaufen, der Fernabsatz und jedes sonstige entgeltliche oder unentgeltliche Überlassen im
+geschäftlichen Verkehr, einschließlich die Abgabe in Genossenschaften oder sonstigen Personenvereinigungen an deren
+Mitglieder.“ Die Meldepflicht des § 16 besteht nur für den, der „im geschäftlichen Verkehr“ Düngeprodukte in Verkehr bringen
+will; das ist eine Tatsache (`geschaeftlich`, ohne Vorgabewert). Zu den Düngeprodukten zählen auch Wirtschaftsdünger und
+Kultursubstrate wie Pflanzenerde (§ 2 Abs 1 Z 6).
 
 ## Anwendungsbereich
 
 § 1 Abs 5: Das Gesetz ist nicht anzuwenden auf Pflanzenschutzmittel, auf Düngeprodukte, die nachweislich zu
-wissenschaftlichen Forschungs- oder Versuchszwecken abgegeben werden, auf nachweisliche Rohstofflieferungen zur
+wissenschaftlichen Forschungs- oder Versuchszwecken in den erforderlichen Mengen abgegeben werden, auf nachweisliche Rohstofflieferungen zur
 gewerbsmäßigen oder industriellen Weiterverarbeitung und auf Produkte ausschließlich zur Düngung von Zierwasserpflanzen.
-`meldungStrafbar` fragt das als Eingabe `ausgenommen` ab; die übrigen Funktionen setzen voraus, dass keine dieser
+`meldungStrafbar` fragt das als Eingabe `ausgenommen` ab, ebenso den geschäftlichen Verkehr; die übrigen Funktionen setzen voraus, dass keine dieser
 Ausnahmen vorliegt.
 
-Zählweise (Annahmen): „befristet für höchstens zehn Jahre“ rechnet mit Kalenderjahren ab dem Tag der Zulassung
-(`Datum.plusJahre`; fehlt der Tag im Zielmonat, der letzte des Monats, Lesart). Die Verordnungen nach § 5, § 6 Abs 3,
+Zählweise (Annahmen): „befristet für höchstens zehn Jahre“ vergleicht den festgesetzten Ablauftag mit dem Tag zehn Jahre
+nach der Zulassung (`Datum.plusJahre`; fehlt der Tag im Zielmonat, der letzte des Monats, Lesart). Die Verordnungen nach § 5, § 6 Abs 3,
 § 7 und § 8 (Typenzulassung, Schadstoffgrenzen, Toleranzen) sind nicht gelesen und nicht modelliert; die
 Voraussetzungen des § 9 Abs 2 sind deshalb Eingaben.
 
@@ -41,8 +52,6 @@ Voraussetzungen des § 9 Abs 2 sind deshalb Eingaben.
 
 * § 5 (Typenzulassung durch Verordnung; typenmäßig zugelassene Düngemittel brauchen keinen Bescheid, § 9 Abs 1), § 6 und
   § 8 (Schadstoffe und Toleranzen aus Verordnungen): nicht gelesen; die Tatsachen des § 9 Abs 2 sind Eingaben.
-* § 9 Abs 5 Satz 3: Die Zulassung erlischt „spätestens jedoch nach zehn Jahren“. Das Ende eines Bescheids, der entgegen
-  Satz 1 länger befristet ist, rechnet das Modell nicht (`zulassungsEnde` gibt `unzulaessig`).
 * § 16 Satz 2 (Änderungen sind bekanntzugeben) und § 19 Abs 2 (Versuch).
 * § 18 (Gebühren nach dem GESG): nicht modelliert.
 * § 24 Abs 2 und 3 (Register ab 1. Jänner 2022, Düngemittelverordnung 2004): nicht modelliert.
@@ -53,6 +62,8 @@ Voraussetzungen des § 9 Abs 2 sind deshalb Eingaben.
 
 * Lesart: Eine Meldung am Tag der Aufnahme ist nicht sicher rechtzeitig und nicht sicher verspätet, weil nur Tage, keine
   Uhrzeiten eingegeben werden (Beispiel `meldung_vor_aufnahme`).
+* Lesart: Ein Bescheid, der länger als zehn Jahre befristet ist, erlischt nach Satz 3 spätestens nach zehn Jahren
+  (Beispiel `befristung_hoechstens_zehn`).
 * Lesart: Fehlt eine Voraussetzung des § 9 Abs 2, führt das Modell die Antwort als `offen`, weil Abs 2 nur sagt, wann
   stattzugeben ist (Beispiel `zulassung_pflicht_offen`).
 
@@ -66,7 +77,7 @@ Niederösterreich 13. 2. 2026, LVwG-S-2079/001-2025 (ECLI:AT:LVWGNI:2026:LVwG.S.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 9 Abs 2 und 5, § 16, § 19 Abs 1, § 22 Abs 2 und 3 Düngemittelgesetz 2021 | `befristung_hoechstens_zehn`, `zulassung_pflicht_offen`, `meldung_vor_aufnahme`, `altzulassung_bis_2025`, `eg_duengemittel_bis_2022`
+-- Modultabelle: § 9 Abs 2, 5 und 6, § 16, § 19 Abs 1, § 22 Abs 2 und 3 Düngemittelgesetz 2021 | `befristung_hoechstens_zehn`, `zulassung_pflicht_offen`, `zulassung_von_amts_wegen`, `meldung_vor_aufnahme`, `altzulassung_bis_2025`, `eg_duengemittel_bis_2022`
 
 namespace AustrianLawLean.DuengMG.Zulassung
 
@@ -79,22 +90,27 @@ def fassungBeginn : Datum := ⟨2021, 10, 1⟩
 inductive Befristung where
   /-- Die Befristung ist zulässig; die Zulassung erlischt mit diesem Tag. -/
   | endet (tag : Datum)
-  /-- Keine Befristung für höchstens zehn Jahre (§ 9 Abs 5 Satz 1). -/
+  /-- Länger als zehn Jahre befristet (entgegen Satz 1); die Zulassung erlischt spätestens an diesem Tag (Satz 3). -/
+  | spaetestensNachZehnJahren (tag : Datum)
+  /-- Ablauftag am oder vor der Zulassung: keine Befristung. -/
   | unzulaessig
   /-- Zulassung vor dem 1. Oktober 2021: nicht nach dieser Fassung zu beurteilen. -/
   | vorFassung
   deriving DecidableEq, Repr
 
-/-- § 9 Abs 5 Satz 1: „Die Zulassung wird befristet für höchstens zehn Jahre erteilt.“ Eine Befristung von `jahre`
-    Jahren ab dem Tag der Zulassung `stichtag` endet am gleichen Tag `jahre` Jahre später (Klemmregel: 29. Februar auf
-    28. Februar). Mehr als zehn Jahre oder null Jahre sind keine zulässige Befristung.
+/-- § 9 Abs 5: „Die Zulassung wird befristet für höchstens zehn Jahre erteilt.“ und „Die Zulassung erlischt mit dem Ablauf
+    der festgesetzten Frist, spätestens jedoch nach zehn Jahren.“ Die Zulassung vom Tag `zulassung` ist bis `befristetBis`
+    festgesetzt; liegt dieser Tag später als zehn Jahre danach (Klemmregel: 29. Februar auf 28. Februar), erlischt sie mit
+    dem zehnten Jahrestag.
 
     @key 20011560/p9/abs5/satz1
     @key 20011560/p9/abs5/satz3
     @nicht-modelliert 20011560/p9/abs5/satz2: Kriterien für die Wahl der Dauer; Ermessen der Behörde. -/
-def zulassungsEnde (stichtag : Datum) (jahre : Nat) : Befristung :=
-  if Datum.lt stichtag fassungBeginn then .vorFassung
-  else if decide (1 ≤ jahre) && decide (jahre ≤ 10) then .endet (Datum.plusJahre stichtag jahre) else .unzulaessig
+def zulassungsEnde (zulassung befristetBis : Datum) : Befristung :=
+  if Datum.lt zulassung fassungBeginn then .vorFassung
+  else if Datum.le befristetBis zulassung then .unzulaessig
+  else if Datum.le befristetBis (Datum.plusJahre zulassung 10) then .endet befristetBis
+  else .spaetestensNachZehnJahren (Datum.plusJahre zulassung 10)
 
 /-- Die Voraussetzungen des § 9 Abs 2. Alle drei sind Tatsachen aus dem Antrag und der Prüfung; sie haben keinen
     Vorgabewert. Die Verweise sind die Bestimmungen, die der Text an derselben Stelle nennt. -/
@@ -118,9 +134,19 @@ def Zulassungsvoraussetzungen.alleErfuellt (v : Zulassungsvoraussetzungen) : Boo
     @nicht-modelliert 20011560/p9/abs1: Zulassungspflicht neben der Typenzulassung nach § 5, deren Verordnung nicht gelesen ist.
     @nicht-modelliert 20011560/p9/abs3: Angaben und Unterlagen zum Antrag; Liste ohne eigene Rechtsfolge.
     @nicht-modelliert 20011560/p9/abs4: Bedingungen und Auflagen im Bescheid; Ermessen der Behörde.
-    @nicht-modelliert 20011560/p9/abs6: Abänderung oder Aufhebung von Amts wegen; eigenes Verfahren. -/
+    @nicht-modelliert 20011560/p2/abs1: Begriffsbestimmungen; Z 6 (Düngeprodukte) und Z 8 (Inverkehrbringen) gehen in die
+    Eingaben von `meldungStrafbar` ein.
+    @nicht-modelliert 20011560/p2/abs2: Verweis auf die Begriffe unmittelbar anwendbarer Rechtsakte der EU. -/
 def zulassungPflicht (v : Zulassungsvoraussetzungen) : Wertung.Wertung :=
   if v.alleErfuellt then .ja else .offen
+
+/-- § 9 Abs 6: „Die Zulassung ist von Amts wegen mit Bescheid der Behörde abzuändern oder aufzuheben, wenn den
+    Zulassungsvoraussetzungen nicht mehr entsprochen wird.“ `ja`: eine Voraussetzung ist nicht mehr erfüllt (abändern oder
+    aufheben). Sind alle erfüllt, sagt der Absatz nichts: `offen`.
+
+    @key 20011560/p9/abs6 -/
+def zulassungAendern (v : Zulassungsvoraussetzungen) : Wertung.Wertung :=
+  if v.alleErfuellt then .offen else .ja
 
 /-- § 16: Wer Düngeprodukte im geschäftlichen Verkehr in Verkehr bringen will, hat das „vor Aufnahme der Tätigkeit“
     der Behörde anzuzeigen. `aufnahme` ist der Tag der Aufnahme, `meldung` der Tag der Anzeige (`none`: noch nicht
@@ -140,14 +166,15 @@ def meldungVorAufnahme (aufnahme : Datum) (meldung : Option Datum) : Wertung.Wer
 /-- § 19 Abs 1 Z 2: „mit Geldstrafe bis zu 4 000 € zu bestrafen, wer die Meldung entgegen § 16 nicht oder nicht
     rechtzeitig erstattet“. Ergebnis `ja`: strafbar nach dieser Ziffer. Die Verneinung der rechtzeitigen Meldung:
     eine Meldung am selben Tag bleibt `offen`. Annahme: Die Tätigkeit wurde am Tag `aufnahme` tatsächlich aufgenommen.
-    `ausgenommen`: Das Produkt fällt unter § 1 Abs 5; dann ist nach diesem Gesetz nicht zu strafen.
+    `geschaeftlich`: Das Inverkehrbringen geschieht im geschäftlichen Verkehr (§ 2 Abs 1 Z 8, § 16); sonst besteht keine
+    Meldepflicht. `ausgenommen`: Das Produkt fällt unter § 1 Abs 5; dann ist nach diesem Gesetz nicht zu strafen.
 
     @key 20011560/p19/abs1/z2
     @nicht-modelliert 20011560/p19/abs2: Strafbarkeit des Versuchs.
     @nicht-modelliert 20011560/p19/abs3: Beschwerdebefugnis des Bundesamts und Zustellung; Verfahrensrecht der Behörde. -/
-def meldungStrafbar (ausgenommen : Bool) (aufnahme : Datum) (meldung : Option Datum) : Wertung.Wertung :=
+def meldungStrafbar (geschaeftlich ausgenommen : Bool) (aufnahme : Datum) (meldung : Option Datum) : Wertung.Wertung :=
   if Datum.lt aufnahme fassungBeginn then .offen
-  else if ausgenommen then .nein
+  else if !geschaeftlich || ausgenommen then .nein
   else Wertung.Wertung.nicht (meldungVorAufnahme aufnahme meldung)
 
 /-- Strafrahmen des § 19 Abs 1 in Euro: Z 1 bis 15 000 €, Z 2 bis 4 000 €. Gleiche Beträge bei Wiederholung: der Text
@@ -194,19 +221,31 @@ def egDuengemittelInVerkehr (bezeichnungEG erstmalig : Bool) (tag : Datum) : Wer
   else if Datum.le tag ⟨2022, 7, 15⟩ then .ja
   else .nein
 
-/-- Beispiel zur Definition (§ 9 Abs 5): Zehn Jahre ab 15. März 2026 enden am 15. März 2036; elf Jahre sind
-    unzulässig; vor dem 1. Oktober 2021 wird nicht gerechnet. -/
+/-- Beispiel zur Definition (§ 9 Abs 5): Zulassung am 15. März 2026. Bis 15. März 2036 befristet endet sie dann; am
+    Tag danach und bei zwölf Jahren erlischt sie spätestens am 15. März 2036. Ein Ablauftag nicht nach der Zulassung ist
+    keine Befristung; vor dem 1. Oktober 2021 wird nicht gerechnet. -/
 theorem befristung_hoechstens_zehn :
-    zulassungsEnde ⟨2026, 3, 15⟩ 10 = .endet ⟨2036, 3, 15⟩ ∧
-    zulassungsEnde ⟨2026, 3, 15⟩ 11 = .unzulaessig ∧
-    zulassungsEnde ⟨2026, 3, 15⟩ 0 = .unzulaessig ∧
-    zulassungsEnde ⟨2021, 9, 30⟩ 1 = .vorFassung := by
+    zulassungsEnde ⟨2026, 3, 15⟩ ⟨2036, 3, 15⟩ = .endet ⟨2036, 3, 15⟩ ∧
+    zulassungsEnde ⟨2026, 3, 15⟩ ⟨2026, 9, 15⟩ = .endet ⟨2026, 9, 15⟩ ∧
+    zulassungsEnde ⟨2026, 3, 15⟩ ⟨2036, 3, 16⟩ = .spaetestensNachZehnJahren ⟨2036, 3, 15⟩ ∧
+    zulassungsEnde ⟨2026, 3, 15⟩ ⟨2038, 3, 15⟩ = .spaetestensNachZehnJahren ⟨2036, 3, 15⟩ ∧
+    zulassungsEnde ⟨2026, 3, 15⟩ ⟨2026, 3, 15⟩ = .unzulaessig ∧
+    zulassungsEnde ⟨2021, 9, 30⟩ ⟨2022, 9, 30⟩ = .vorFassung ∧
+    zulassungsEnde ⟨2021, 10, 1⟩ ⟨2022, 9, 30⟩ = .endet ⟨2022, 9, 30⟩ := by
   decide
 
-/-- Schaltjahr: Eine am 29. Februar 2028 mit einem Jahr befristete Zulassung endet am 28. Februar 2029 (Lesart der
-    Klemmregel, nicht ausdrücklich im Text). -/
+/-- Schaltjahr: Zehn Jahre nach dem 29. Februar 2028 ist der 28. Februar 2038 (Lesart der Klemmregel, nicht ausdrücklich
+    im Text); der 1. März 2038 ist schon zu spät. -/
 theorem befristung_schaltjahr :
-    zulassungsEnde ⟨2028, 2, 29⟩ 1 = .endet ⟨2029, 2, 28⟩ := by
+    zulassungsEnde ⟨2028, 2, 29⟩ ⟨2038, 2, 28⟩ = .endet ⟨2038, 2, 28⟩ ∧
+    zulassungsEnde ⟨2028, 2, 29⟩ ⟨2038, 3, 1⟩ = .spaetestensNachZehnJahren ⟨2038, 2, 28⟩ := by
+  decide
+
+/-- § 9 Abs 6: Ist eine Voraussetzung nicht mehr erfüllt, ist die Zulassung abzuändern oder aufzuheben; sonst sagt der
+    Absatz nichts. -/
+theorem zulassung_von_amts_wegen :
+    zulassungAendern ⟨true, true, false⟩ = .ja ∧ zulassungAendern ⟨false, true, true⟩ = .ja ∧
+    zulassungAendern ⟨true, false, true⟩ = .ja ∧ zulassungAendern ⟨true, true, true⟩ = .offen := by
   decide
 
 /-- Beispiel zur Definition (§ 9 Abs 2): Sind alle drei Voraussetzungen erfüllt, ist die Zulassung zu erteilen (`ja`). Fehlt eine, ist das
@@ -226,9 +265,12 @@ theorem meldung_vor_aufnahme :
     meldungVorAufnahme ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) = .offen ∧
     meldungVorAufnahme ⟨2026, 3, 2⟩ (some ⟨2026, 3, 3⟩) = .nein ∧
     meldungVorAufnahme ⟨2026, 3, 2⟩ none = .nein ∧
-    meldungStrafbar false ⟨2026, 3, 2⟩ (some ⟨2026, 3, 1⟩) = .nein ∧
-    meldungStrafbar false ⟨2026, 3, 2⟩ none = .ja ∧
-    meldungStrafbar true ⟨2026, 3, 2⟩ none = .nein := by
+    meldungStrafbar true false ⟨2026, 3, 2⟩ (some ⟨2026, 3, 1⟩) = .nein ∧
+    meldungStrafbar true false ⟨2026, 3, 2⟩ none = .ja ∧
+    meldungStrafbar true true ⟨2026, 3, 2⟩ none = .nein ∧
+    meldungStrafbar false false ⟨2026, 3, 2⟩ none = .nein ∧
+    meldungStrafbar true false ⟨2021, 9, 30⟩ none = .offen ∧
+    meldungStrafbar true false ⟨2021, 10, 1⟩ none = .ja := by
   decide
 
 /-- Beispiel zur Definition (§ 19 Abs 1): Die Höchstbeträge sind 15 000 € (Z 1) und 4 000 € (Z 2). -/
