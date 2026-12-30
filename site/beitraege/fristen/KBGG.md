@@ -1,0 +1,3 @@
+## Arbeitslos, Studium, Kind und Pflege
+| Kinderbetreuungsgeld beantragen, damit nichts verfällt (rückwirkend gibt es nicht mehr) | 182 Tage | Geburt des Kindes | nicht sicher, früher handeln | Was älter als 182 Tage ist, wird nicht nachgezahlt | [§ 4 KBGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40182276/NOR40182276.html) · [Modell](AustrianLawLean/KBGG/PauschalesKinderbetreuungsgeldKonto.lean) |
+| Partnerschaftsbonus zum Kinderbetreuungsgeld beantragen | 124 Tage | letzter Tag der höchstmöglichen Anspruchsdauer beider Eltern | nicht sicher, früher handeln | Den Bonus gibt es nicht mehr | [§ 5b KBGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40255886/NOR40255886.html) · [Modell](AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean) |

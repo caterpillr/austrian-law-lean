@@ -1,0 +1,37 @@
+digraph "Was wird geteilt?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Was wird geteilt?"; labelloc=t; fontname="Helvetica";
+  "pers" [label="Nur persönlich oder\nfür den Beruf\nbenutzt?", URL="docs/AustrianLawLean/EheG/Aufteilung.html#AustrianLawLean.EheG.Aufteilung.aufteilbar", tooltip="Nur persönlich oder für den Beruf benutzt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108870/NOR40108870.html", fillcolor="#dbe9f7"];
+  "unt" [label="Gehört es zu einem\nUnternehmen, oder ist\nes ein Anteil daran\n(keine Geldanlage)?", URL="docs/AustrianLawLean/EheG/Aufteilung.html#AustrianLawLean.EheG.Aufteilung.aufteilbar", tooltip="Gehört es zu einem Unternehmen, oder ist es ein Anteil daran (keine Geldanlage)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108870/NOR40108870.html", fillcolor="#f2f2f2"];
+  "eigen" [label="In die Ehe mitgebracht,\ngeerbt oder von\nDritten geschenkt?", URL="docs/AustrianLawLean/EheG/Aufteilung.html#AustrianLawLean.EheG.Aufteilung.aufteilbar", tooltip="In die Ehe mitgebracht, geerbt oder von Dritten geschenkt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108870/NOR40108870.html", fillcolor="#f2f2f2"];
+  "art" [label="Was ist es?", URL="docs/AustrianLawLean/EheG/Aufteilung.html#AustrianLawLean.EheG.Aufteilung.aufteilbar", tooltip="Was ist es?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108870/NOR40108870.html", fillcolor="#f2f2f2"];
+  "wb" [label="Vereinbart, oder\nbraucht sie der, dem\nsie nicht gehört,\nzum Leben?", URL="docs/AustrianLawLean/EheG/Aufteilung.html#AustrianLawLean.EheG.Aufteilung.ausnahmeWohnung", tooltip="Vereinbart, oder braucht sie der, dem sie nicht gehört, zum Leben?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108870/NOR40108870.html", fillcolor="#f2f2f2"];
+  "wk" [label="Hat ein gemeinsames\nKind einen guten Grund,\ndort zu bleiben\n(Schule, Umfeld)?", URL="docs/AustrianLawLean/EheG/Aufteilung.html#AustrianLawLean.EheG.Aufteilung.ausnahmeWohnung", tooltip="Hat ein gemeinsames Kind einen guten Grund, dort zu bleiben (Schule, Umfeld)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108870/NOR40108870.html", fillcolor="#f2f2f2"];
+  "hb" [label="Braucht ihn der,\ndem er nicht gehört,\nzum Leben?", URL="docs/AustrianLawLean/EheG/Aufteilung.html#AustrianLawLean.EheG.Aufteilung.ausnahmeWohnung", tooltip="Braucht ihn der, dem er nicht gehört, zum Leben?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108870/NOR40108870.html", fillcolor="#f2f2f2"];
+  "g-pers" [label="Wird nicht geteilt.", URL="docs/AustrianLawLean/EheG/Aufteilung.html#AustrianLawLean.EheG.Aufteilung.aufteilbar", tooltip="Wird nicht geteilt.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108870/NOR40108870.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-unt" [label="Nicht selbst geteilt.\nGeld aus der Ehe, das\nin die Firma floss,\nkann als Wert zählen,\nohne den Betrieb zu\ngefährden. Beraten.", URL="docs/AustrianLawLean/EheG/Aufteilung.html#AustrianLawLean.EheG.Aufteilung.aufteilbar", tooltip="Nicht selbst geteilt. Geld aus der Ehe, das in die Firma floss, kann als Wert zählen, ohne den Betrieb zu gefährden. Beraten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108870/NOR40108870.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-teil" [label="Wird nach Billigkeit\ngeteilt, auch zusammen-\nhängende Schulden\nzählen.", URL="docs/AustrianLawLean/EheG/Aufteilung.html#AustrianLawLean.EheG.Aufteilung.aufteilbar", tooltip="Wird nach Billigkeit geteilt, auch zusammen- hängende Schulden zählen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12024822/NOR12024822.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-eig" [label="Die Sache selbst nicht.\nAber: Kreditraten oder\nUmbau während der Ehe\nkönnen als Wert\nzählen. Beraten.", URL="docs/AustrianLawLean/EheG/Aufteilung.html#AustrianLawLean.EheG.Aufteilung.aufteilbar", tooltip="Die Sache selbst nicht. Aber: Kreditraten oder Umbau während der Ehe können als Wert zählen. Beraten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108870/NOR40108870.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-offen" [label="Offen: Beratung. Auch\neine frühere Verein-\nbarung prüfen.", URL="docs/AustrianLawLean/EheG/Aufteilung.html#AustrianLawLean.EheG.Aufteilung.aufteilbar", tooltip="Offen: Beratung. Auch eine frühere Verein- barung prüfen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108870/NOR40108870.html", fillcolor="#d0d0d0", peripheries=2];
+  "pers" -> "g-pers" [label="ja"];
+  "pers" -> "unt" [label="nein"];
+  "unt" -> "g-unt" [label="ja"];
+  "unt" -> "eigen" [label="nein"];
+  "eigen" -> "art" [label="ja"];
+  "art" -> "wb" [label="Ehewohnung"];
+  "wb" -> "g-teil" [label="ja"];
+  "wb" -> "wk" [label="nein"];
+  "wk" -> "g-teil" [label="ja"];
+  "wk" -> "g-eig" [label="nein"];
+  "wk" -> "g-offen" [label="unklar"];
+  "wb" -> "g-offen" [label="unklar"];
+  "art" -> "hb" [label="Hausrat"];
+  "hb" -> "g-teil" [label="ja"];
+  "hb" -> "g-eig" [label="nein"];
+  "hb" -> "g-offen" [label="unklar"];
+  "art" -> "g-eig" [label="anderes"];
+  "art" -> "g-offen" [label="weiß nicht"];
+  "eigen" -> "g-teil" [label="nein"];
+}

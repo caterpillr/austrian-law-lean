@@ -1692,6 +1692,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammObsorge.lean",
         "AustrianLawLean/ABGB/Obsorge.lean"
       ]
     },
@@ -1705,6 +1706,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammObsorge.lean",
         "AustrianLawLean/ABGB/Obsorge.lean"
       ]
     },
@@ -1718,6 +1720,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammObsorge.lean",
         "AustrianLawLean/ABGB/Obsorge.lean"
       ]
     },
@@ -1732,6 +1735,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ABGB/AdoptionEnde.lean",
+        "AustrianLawLean/ABGB/DiagrammObsorge.lean",
         "AustrianLawLean/ABGB/Obsorge.lean"
       ],
       "historisch": [
@@ -1749,6 +1753,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammObsorge.lean",
         "AustrianLawLean/ABGB/Obsorge.lean"
       ]
     },
@@ -1762,6 +1767,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammObsorge.lean",
         "AustrianLawLean/ABGB/Obsorge.lean",
         "AustrianLawLean/PsychThG/Einwilligung.lean"
       ]
@@ -1776,6 +1782,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammObsorge.lean",
         "AustrianLawLean/ABGB/Obsorge.lean"
       ]
     },
@@ -12321,6 +12328,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammObsorge.lean",
         "AustrianLawLean/ABGB/ObsorgeInhalt.lean"
       ]
     },
@@ -12351,6 +12359,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammObsorge.lean",
         "AustrianLawLean/ABGB/ObsorgeInhalt.lean",
         "AustrianLawLean/JN/Adoptionszustaendigkeit.lean"
       ],
@@ -12526,6 +12535,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammObsorge.lean",
         "AustrianLawLean/ABGB/ObsorgePflegeeltern.lean"
       ]
     },
@@ -12565,6 +12575,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammObsorge.lean",
         "AustrianLawLean/ABGB/KontakteInformation.lean"
       ]
     },
@@ -12578,6 +12589,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammObsorge.lean",
         "AustrianLawLean/ABGB/KontakteInformation.lean"
       ]
     },
@@ -12721,6 +12733,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/ABGB/DiagrammObsorge.lean",
         "AustrianLawLean/ABGB/KjhtAufgaben.lean"
       ]
     },
