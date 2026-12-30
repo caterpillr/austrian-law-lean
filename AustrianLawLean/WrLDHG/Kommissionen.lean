@@ -57,6 +57,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Lesart „vor Ablauf“ (§ 14 Abs 1):** Der Tag 31. August ist der letzte Tag des Schuljahres. Ob eine Nominierung an diesem Tag noch „vor Ablauf“
   liegt, sagt das Gesetz nicht (`offen`). Das Datum `nominiert` ist der Tag, den die Nominierung trägt. Ob das schriftliche Einlangen (§ 14 Abs 1
   Satz 2) an diesem Tag geschah, ist eine Eingabe: das Modell rechnet mit dem Datum der Nominierung als Einlangenstag (Lesart Einlangen).
+* **COVID-19 2020:** Die Nominierung ist bis zum Ende des Schuljahres am 31. August vorzunehmen; keine Funktionsperiode endet im Frühjahr 2020,
+  und das Fristende liegt nicht im Zeitraum der Fristenhemmungen (22. März bis 30. April 2020). Eine Hemmung rechnet das Modell nicht.
 * **Lesart Ferien (§ 17 Abs 4):** Die Frist von sechs Wochen (42 Tage) ist um die im Schulzeitgesetz 1985 genannten Ferien verlängert. Die Ferien
   werden nicht modelliert. Deshalb gibt es nach 42 Tagen nie ein sicheres „nein“, sondern nur `offen`.
 * **Lesart Gleichstand (§ 8 Abs 4 Satz 4 und § 12 Abs 4):** Die Disziplinarkommission übernimmt nur den letzten Satz des § 8 Abs 4. Für sie
