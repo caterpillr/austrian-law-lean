@@ -2652,6 +2652,7 @@ import AustrianLawLean.Fragen.Gesundheitsberufe
 import AustrianLawLean.Fragen.GesundheitsberufePflichten
 import AustrianLawLean.Fragen.GesundheitsberuferegisterZeugnis
 import AustrianLawLean.Fragen.GesundheitsberufeSanKardio
+import AustrianLawLean.Fragen.Gesundheitsfonds
 import AustrianLawLean.Fragen.Gewaehrleistung
 import AustrianLawLean.Fragen.GewaesserReinhalten
 import AustrianLawLean.Fragen.GewaesserUndWasserrecht
@@ -3763,6 +3764,7 @@ import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.FristendeWerktag
 import AustrianLawLean.Grundlagen.Geregelt
 import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
+import AustrianLawLean.Grundlagen.Gremienbeschluss
 import AustrianLawLean.Grundlagen.GrundverkehrFrist
 import AustrianLawLean.Grundlagen.GrundverkehrNeutermin
 import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
@@ -5261,6 +5263,7 @@ import AustrianLawLean.OoeWBFG.Voraussetzungen
 import AustrianLawLean.OoeWBVO.Beihilfe
 import AustrianLawLean.OoeWVG.Anschluss
 import AustrianLawLean.OoeWVG.Ausnahmen
+import AustrianLawLean.OoGFG2013.Beschlussfassung
 import AustrianLawLean.ORFBeitrG.Befreiung
 import AustrianLawLean.ORFBeitrG.Beitragspflicht
 import AustrianLawLean.ORFBeitrG.Meldung
@@ -5941,6 +5944,7 @@ import AustrianLawLean.StGB.Widerruf
 import AustrianLawLean.StGB.Wilderei
 import AustrianLawLean.StGB.Wucher
 import AustrianLawLean.StGB.ZusammentreffenVorhaft
+import AustrianLawLean.StGFG2017.Beschlussfassung
 import AustrianLawLean.StGG.Aemter
 import AustrianLawLean.StGG.Art12
 import AustrianLawLean.StGG.Eigentum
