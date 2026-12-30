@@ -3730,6 +3730,7 @@
 | [`Meldepflichten/HeizVSbg.lean`](AustrianLawLean/Meldepflichten/HeizVSbg.lean) | Übersichtsseite Meldepflichten: neue, ausgetauschte oder stillgelegte Heizung in Salzburg (§ 12 Abs 2 HeizV 2010) | `heizvsbg_meldung_anlage` |
 | [`Meldepflichten/KHVG.lean`](AustrianLawLean/Meldepflichten/KHVG.lean) | Übersichtsseite Meldepflichten: Unfall binnen vier Wochen der fremden Versicherung melden (§ 29 KHVG) | `khvg_fremde_versicherung_melden` |
 | [`Meldepflichten/KrntWegfreiheitG.lean`](AustrianLawLean/Meldepflichten/KrntWegfreiheitG.lean) | Übersichtsseite Meldepflichten: Kärnten, Sperre für die Treibjagd drei Wochen vorher anzeigen (§ 2 Abs 2) | `krnt_treibjagdsperre_drei_wochen` |
+| [`Meldepflichten/KtnSFG.lean`](AustrianLawLean/Meldepflichten/KtnSFG.lean) | Übersichtsseite Meldepflichten: Organwechsel bei Stiftungen in Kärnten (§ 10 Abs 4) | `ktn_stiftung_organwechsel` |
 | [`Meldepflichten/OoeLuftEG.lean`](AustrianLawLean/Meldepflichten/OoeLuftEG.lean) | Übersichtsseite Meldepflichten: Anzeige einer größeren Heizung in Oberösterreich (§ 21 Abs 1 Oö. LuftEG 2002) | `ooelufteg_anzeige_heizung` |
 | [`Meldepflichten/OoeSFG.lean`](AustrianLawLean/Meldepflichten/OoeSFG.lean) | Übersichtsseite Meldepflichten: Organwechsel bei Stiftungen in Oberösterreich (§ 10 Abs 4) | `ooe_stiftung_organwechsel` |
 | [`Meldepflichten/SanG.lean`](AustrianLawLean/Meldepflichten/SanG.lean) | Übersichtsseite Meldepflichten: Sanitäter (§ 5a SanG) | `sang_anzeige_kind_zeile` |
