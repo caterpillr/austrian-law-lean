@@ -158,8 +158,8 @@ def einsetzen {L : Type} (b : Baum L Blatt) (s : Blatt → Option (Baum L Blatt)
 structure Lage1 where
   /-- Ordentliches Studium an Uni, FH, PH oder Theologischer Lehranstalt in Österreich (§ 3 Abs 1 Z 1 bis 5). -/
   einrichtung : Wertung
-  /-- 0 Privatuniversität oder -hochschule der Verordnung, 1 Konservatorium mit gefördertem Hauptstudiengang, 2 Südtirol,
-      3 Vorbereitung auf Studienberechtigung oder FH-Zusatzprüfungen, 4 nichts davon. -/
+  /-- 0 Privatuniversität oder -hochschule der Verordnung oder gefördertes Konservatoriums-Studium, 1 Südtirol,
+      2 Vorbereitung auf Studienberechtigung oder FH-Zusatzprüfungen, 3 nichts davon. -/
   andere : Option Nat
   oesterreich : Wertung
   ewr : Wertung
@@ -170,13 +170,12 @@ structure Lage1 where
 def bild1a : Baum Lage1 Blatt :=
   .fragen3 "einr" "Ordentliches Studium an\nUniversität, Fachhochschule,\nPädagogischer Hochschule\noder Theologischer\nLehranstalt in Österreich?" Lage1.einrichtung "NOR40244257" linkG
     (.blatt .weiter1b)
-    (.frage (anzahlFrage "andere" "Was davon trifft zu?" ["Privatuni aus\nder Förderliste", "Konservatorium,\ngeförderter Studiengang", "Uni/FH in\nSüdtirol", "Vorbereitung auf\nStudienberechtigung oder\nFH-Zusatzprüfung", "nichts davon"] Lage1.andere "NOR40244257" linkG) fun i =>
+    (.frage (anzahlFrage "andere" "Was davon trifft zu?" ["Privatuni oder\nKonservatorium,\ngefördertes Studium", "Uni/FH in\nSüdtirol", "Vorbereitung auf\nStudienberechtigung oder\nFH-Zusatzprüfung", "nichts davon"] Lage1.andere "NOR40244257" linkG) fun i =>
       match i.val with
       | 0 => .blatt .weiter1b
-      | 1 => .blatt .weiter1b
-      | 2 => .blatt .suedtirol
-      | 3 => .blatt .vorbereitung
-      | 4 => .blatt .einrichtungNein
+      | 1 => .blatt .suedtirol
+      | 2 => .blatt .vorbereitung
+      | 3 => .blatt .einrichtungNein
       | _ => .blatt .einrichtungOffen)
     (.blatt .einrichtungOffen)
 
@@ -218,7 +217,7 @@ def bild2a : Baum Lage2 Blatt :=
     (.blatt .abschlussOffen)
 
 def bild2b : Baum Lage2 Blatt :=
-  .frage (anzahlFrage "schonM" "Haben Sie schon einen\nMaster oder ein\nDiplomstudium abgeschlossen?" ["nein, keines", "ja, einen Master", "ja, ein\nDiplomstudium"] Lage2.schonMaster "NOR40244261" (linkA `masterTrotzBachelor)) fun i =>
+  .frage (anzahlFrage "schonM" "Haben Sie schon einen\nMaster oder ein\nDiplomstudium abgeschlossen?" ["nein", "Master", "Diplom"] Lage2.schonMaster "NOR40244261" (linkA `masterTrotzBachelor)) fun i =>
     match i.val with
     | 0 => .fragen3 "monM" "Den Master spätestens 30\nMonate nach dem Abschluss\n(Bachelor oder gleichwertig)\nbegonnen?" Lage2.monate "NOR40244261" (linkA `masterTrotzBachelor)
         (.fragen3 "semM" "Dieses Vorstudium höchstens\n3 Semester über der\nStudienzeit abgeschlossen?" Lage2.semester "NOR40244261" (linkA `masterTrotzBachelor)
@@ -527,10 +526,10 @@ private def k (id text nor url : String) : Kasten := { id, text, nor, url }
 
 def Blatt.kasten : Blatt → Kasten
   | .weiter1b => k "k-weiter1b" "Weiter mit Bild 1b." "NOR40244258" linkG
-  | .suedtirol => k "k-suedtirol" "Für Studien in Südtirol\ngibt es eine\nStudienunterstützung mit\neigenen Regeln, ohne\nRechtsanspruch. Fragen Sie\nbei der Stipendienstelle." "NOR40244257" linkG
-  | .vorbereitung => k "k-vorbereitung" "Auch die Vorbereitung\nwird gefördert: 1 Semester,\nbei mehr als 2\nPrüfungsfächern höchstens 2.\nFragen Sie die\nStipendienstelle und\nbeantragen Sie fristgerecht." "NOR40244257" linkG
-  | .einrichtungNein => k "k-einr-nein" "Keine Studienbeihilfe nach\ndiesem Gesetz. Für\nLehrlinge, Schüler und\nandere Ausbildungen gibt\nes eigene Förderungen." "NOR40244257" linkG
-  | .einrichtungOffen => k "k-einr-offen" "Offen: Fragen Sie bei der\nStipendienstelle, ob Ihr\nStudium gefördert wird." "NOR40244257" linkG
+  | .suedtirol => k "k-suedtirol" "Für Studien in\nSüdtirol gibt es\neine\nStudienunterstützung\nmit eigenen Regeln,\nohne Rechtsanspruch.\nFragen Sie bei der\nStipendienstelle." "NOR40244257" linkG
+  | .vorbereitung => k "k-vorbereitung" "Auch die\nVorbereitung wird\ngefördert: 1\nSemester, bei mehr\nals 2\nPrüfungsfächern\nhöchstens 2. Fragen\nSie die\nStipendienstelle und\nbeantragen Sie\nfristgerecht." "NOR40244257" linkG
+  | .einrichtungNein => k "k-einr-nein" "Keine\nStudienbeihilfe nach\ndiesem Gesetz. Für\nLehrlinge, Schüler\nund andere\nAusbildungen gibt es\neigene Förderungen." "NOR40244257" linkG
+  | .einrichtungOffen => k "k-einr-offen" "Offen: Fragen Sie\nbei der\nStipendienstelle, ob\nIhr Studium\ngefördert wird." "NOR40244257" linkG
   | .weiter2 => k "k-weiter2" "Weiter mit Bild 2a." "NOR40244259" (linkB `Antrag)
   | .gleichOffen => k "k-gleich-offen" "Offen: Ob Sie\ngleichgestellt sind,\nentscheidet die\nStipendienstelle. Stellen\nSie den Antrag trotzdem." "NOR40244258" linkG
   | .eweNein => k "k-ewr-nein" "Wahrscheinlich nicht\ngleichgestellt. Fragen Sie\ndennoch bei der\nStipendienstelle: Verträge\nder EU können mehr\ngewähren." "NOR40244258" linkG
@@ -539,12 +538,12 @@ def Blatt.kasten : Blatt → Kasten
   | .weiter2b => k "k-weiter2b" "Weiter mit Bild 2b." "NOR40244261" (linkA `masterTrotzBachelor)
   | .weiter2c => k "k-weiter2c" "Weiter mit Bild 2c." "NOR40244261" (linkA `doktoratTrotzAbschluss)
   | .weiter3 => k "k-weiter3" "Weiter mit Bild 3." "NOR40244259" (linkB `altersgrenzeEingehalten)
-  | .zweitNein => k "k-zweit-nein" "Keine Studienbeihilfe für\nein weiteres Studium: nach\neinem Abschluss nur noch\nfür den ersten Master\noder ein Doktorat (ein\nzweiter Master oder ein\nzweites Doktorat nicht)." "NOR40244259" (linkB `Antrag)
-  | .masterMonate => k "k-master-fristen" "Offen: Präsenz-,\nAusbildungs-, Zivil- und\nFreiwilligendienst,\nMutterschutz und wichtige\nGründe (Krankheit,\nSchwangerschaft,\nunvorhergesehenes Ereignis)\nzählen nicht mit. Fragen\nSie. Ohne solchen Grund:\nkeine Beihilfe." "NOR40244261" (linkA `masterTrotzBachelor)
-  | .masterSemester => k "k-master-semester" "Offen: Dienste, Mutterschutz\nund wichtige Gründe zählen\nnicht mit. Außerdem kann die\nÜberschreitung auf Antrag\nnachgesehen werden (etwa\nAusland, Kind, Behinderung,\nKrankheit). Fragen Sie,\nsonst keine Beihilfe." "NOR40244265" (linkA `masterTrotzBachelor)
-  | .doktMonate => k "k-dokt-fristen" "Offen: Präsenz-,\nAusbildungs-, Zivil- und\nFreiwilligendienst,\nMutterschutz und wichtige\nGründe (Krankheit,\nSchwangerschaft,\nunvorhergesehenes Ereignis)\nzählen nicht mit. Fragen\nSie. Ohne solchen Grund:\nkeine Beihilfe." "NOR40244261" (linkA `doktoratTrotzAbschluss)
-  | .doktSemester => k "k-dokt-semester" "Offen: Dienste, Mutterschutz\nund wichtige Gründe zählen\nnicht mit. Außerdem kann die\nÜberschreitung auf Antrag\nnachgesehen werden (etwa\nAusland, Kind, Behinderung,\nKrankheit). Fragen Sie,\nsonst keine Beihilfe." "NOR40244265" (linkA `doktoratTrotzAbschluss)
-  | .abschlussOffen => k "k-abschluss-offen" "Offen: Fragen Sie bei der\nStipendienstelle (ob Ihr\nDiplom zählt) und stellen\nSie den Antrag\nfristgerecht (Bild 6)." "NOR40244261" (linkA `masterTrotzBachelor)
+  | .zweitNein => k "k-zweit-nein" "Keine\nStudienbeihilfe für\nein weiteres\nStudium: nach einem\nAbschluss nur noch\nfür den ersten\nMaster oder ein\nDoktorat (ein\nzweiter Master oder\nein zweites Doktorat\nnicht)." "NOR40244259" (linkB `Antrag)
+  | .masterMonate => k "k-master-fristen" "Offen: Präsenz-,\nAusbildungs-, Zivil-\nund\nFreiwilligendienst,\nMutterschutz und\nwichtige Gründe\n(Krankheit,\nSchwangerschaft,\nunvorhergesehenes\nEreignis) zählen\nnicht mit. Fragen\nSie. Ohne solchen\nGrund: keine\nBeihilfe." "NOR40244261" (linkA `masterTrotzBachelor)
+  | .masterSemester => k "k-master-semester" "Offen: Dienste,\nMutterschutz und\nwichtige Gründe\nzählen nicht mit.\nAußerdem kann die\nÜberschreitung auf\nAntrag nachgesehen\nwerden (etwa\nAusland, Kind,\nBehinderung,\nKrankheit). Fragen\nSie, sonst keine\nBeihilfe." "NOR40244265" (linkA `masterTrotzBachelor)
+  | .doktMonate => k "k-dokt-fristen" "Offen: Präsenz-,\nAusbildungs-, Zivil-\nund\nFreiwilligendienst,\nMutterschutz und\nwichtige Gründe\n(Krankheit,\nSchwangerschaft,\nunvorhergesehenes\nEreignis) zählen\nnicht mit. Fragen\nSie. Ohne solchen\nGrund: keine\nBeihilfe." "NOR40244261" (linkA `doktoratTrotzAbschluss)
+  | .doktSemester => k "k-dokt-semester" "Offen: Dienste,\nMutterschutz und\nwichtige Gründe\nzählen nicht mit.\nAußerdem kann die\nÜberschreitung auf\nAntrag nachgesehen\nwerden (etwa\nAusland, Kind,\nBehinderung,\nKrankheit). Fragen\nSie, sonst keine\nBeihilfe." "NOR40244265" (linkA `doktoratTrotzAbschluss)
+  | .abschlussOffen => k "k-abschluss-offen" "Offen: Fragen Sie\nbei der\nStipendienstelle (ob\nIhr Diplom zählt)\nund stellen Sie den\nAntrag fristgerecht\n(Bild 6)." "NOR40244261" (linkA `masterTrotzBachelor)
   | .weiter4 => k "k-weiter4" "Weiter mit Bild 4a." "NOR40244266" (linkB `studienerfolgNachgewiesen)
   | .grenzeSteigt => k "k-grenze" "Offen: Die Grenze steigt\n(Selbsterhalt: je Jahr\nüber 4 ein Jahr, höchstens\n5; Kind, Behinderung,\nMaster: je 5). Rechnen Sie\nnach und fragen Sie." "NOR40244259" (linkB `grundgrenze)
   | .zuAlt => k "k-zu-alt" "Keine Studienbeihilfe: Das\nStudium wurde nach\nVollendung der\nAltersgrenze begonnen." "NOR40244259" (linkB `altersgrenzeEingehalten)
@@ -743,7 +742,7 @@ theorem rueckzahlung_wie_modell : ∀ vorgelegt spaeter halbe : Bool,
 
 /-- **Satz:** Jedes Ergebnis jedes Bildes ist durch Antworten erreichbar. -/
 theorem studium_jedes_blatt :
-    (([⟨.ja, none, .nein, .nein, .nein, .nein⟩, ⟨.nein, some 2, .nein, .nein, .nein, .nein⟩, ⟨.nein, some 3, .nein, .nein, .nein, .nein⟩, ⟨.nein, some 4, .nein, .nein, .nein, .nein⟩, ⟨.offen, none, .nein, .nein, .nein, .nein⟩] : List Lage1).map (auswerten · bild1a)) =
+    (([⟨.ja, none, .nein, .nein, .nein, .nein⟩, ⟨.nein, some 1, .nein, .nein, .nein, .nein⟩, ⟨.nein, some 2, .nein, .nein, .nein, .nein⟩, ⟨.nein, some 3, .nein, .nein, .nein, .nein⟩, ⟨.offen, none, .nein, .nein, .nein, .nein⟩] : List Lage1).map (auswerten · bild1a)) =
       [.weiter1b, .suedtirol, .vorbereitung, .einrichtungNein, .einrichtungOffen] ∧
     (([⟨.ja, none, .ja, .nein, .nein, .nein⟩, ⟨.ja, none, .nein, .ja, .nein, .nein⟩, ⟨.ja, none, .nein, .ja, .ja, .nein⟩, ⟨.ja, none, .nein, .ja, .offen, .nein⟩, ⟨.ja, none, .nein, .nein, .nein, .nein⟩, ⟨.ja, none, .nein, .offen, .nein, .nein⟩] : List Lage1).map (auswerten · bild1b)) =
       [.weiter2, .eweNein, .weiter2, .gleichOffen, .drittNein, .gleichFrage] ∧

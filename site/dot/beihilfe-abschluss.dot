@@ -1,26 +1,18 @@
-digraph "Bild 2: Schon ein Studium abgeschlossen?" {
+digraph "Bild 2a: Schon ein Studium abgeschlossen?" {
   rankdir=TB;
   node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
   edge [fontname="Helvetica", fontsize=10];
-  label="Bild 2: Schon ein Studium abgeschlossen?"; labelloc=t; fontname="Helvetica";
+  label="Bild 2a: Schon ein Studium abgeschlossen?"; labelloc=t; fontname="Helvetica";
   "abschl" [label="Haben Sie schon ein\nStudium oder eine\ngleichwertige Ausbildung\nabgeschlossen?", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.Antrag", tooltip="Haben Sie schon ein Studium oder eine gleichwertige Ausbildung abgeschlossen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244259/NOR40244259.html", fillcolor="#dbe9f7"];
   "art" [label="Was wollen Sie jetzt studieren?", URL="docs/AustrianLawLean/StudFG/Antrag.html#AustrianLawLean.StudFG.Antrag.masterTrotzBachelor", tooltip="Was wollen Sie jetzt studieren?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244261/NOR40244261.html", fillcolor="#f2f2f2"];
-  "master" [label="Master spätestens 30\nMonate nach dem Bachelor\nbegonnen, und der Bachelor\nhöchstens 3 Semester über\nder Studienzeit?", URL="docs/AustrianLawLean/StudFG/Antrag.html#AustrianLawLean.StudFG.Antrag.masterTrotzBachelor", tooltip="Master spätestens 30 Monate nach dem Bachelor begonnen, und der Bachelor höchstens 3 Semester über der Studienzeit?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244261/NOR40244261.html", fillcolor="#f2f2f2"];
-  "dokt" [label="Doktorat spätestens 24\nMonate nach dem Abschluss\nbegonnen, und davor\nhöchstens 3 Semester\n(Diplom oder Bachelor) und\n2 (Master) über der\nStudienzeit?", URL="docs/AustrianLawLean/StudFG/Antrag.html#AustrianLawLean.StudFG.Antrag.doktoratTrotzAbschluss", tooltip="Doktorat spätestens 24 Monate nach dem Abschluss begonnen, und davor höchstens 3 Semester (Diplom oder Bachelor) und 2 (Master) über der Studienzeit?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244261/NOR40244261.html", fillcolor="#f2f2f2"];
+  "k-weiter2b" [label="Weiter mit Bild 2b.", URL="docs/AustrianLawLean/StudFG/Antrag.html#AustrianLawLean.StudFG.Antrag.masterTrotzBachelor", tooltip="Weiter mit Bild 2b.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244261/NOR40244261.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-weiter2c" [label="Weiter mit Bild 2c.", URL="docs/AustrianLawLean/StudFG/Antrag.html#AustrianLawLean.StudFG.Antrag.doktoratTrotzAbschluss", tooltip="Weiter mit Bild 2c.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244261/NOR40244261.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-zweit-nein" [label="Keine\nStudienbeihilfe für\nein weiteres\nStudium: nach einem\nAbschluss nur noch\nfür den ersten\nMaster oder ein\nDoktorat (ein\nzweiter Master oder\nein zweites Doktorat\nnicht).", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.Antrag", tooltip="Keine Studienbeihilfe für ein weiteres Studium: nach einem Abschluss nur noch für den ersten Master oder ein Doktorat (ein zweiter Master oder ein zweites Doktorat nicht).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244259/NOR40244259.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-abschluss-offen" [label="Offen: Fragen Sie\nbei der\nStipendienstelle (ob\nIhr Diplom zählt)\nund stellen Sie den\nAntrag fristgerecht\n(Bild 6).", URL="docs/AustrianLawLean/StudFG/Antrag.html#AustrianLawLean.StudFG.Antrag.masterTrotzBachelor", tooltip="Offen: Fragen Sie bei der Stipendienstelle (ob Ihr Diplom zählt) und stellen Sie den Antrag fristgerecht (Bild 6).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244261/NOR40244261.html", fillcolor="#d0d0d0", peripheries=2];
   "k-weiter3" [label="Weiter mit Bild 3.", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.altersgrenzeEingehalten", tooltip="Weiter mit Bild 3.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244259/NOR40244259.html", fillcolor="#d0d0d0", peripheries=2];
-  "k-master-fristen" [label="Offen: Präsenz-,\nZivildienst, Krankheit,\nSchwangerschaft oder Kind\nverlängern die Fristen.\nOhne solchen Grund keine\nBeihilfe.", URL="docs/AustrianLawLean/StudFG/Antrag.html#AustrianLawLean.StudFG.Antrag.masterTrotzBachelor", tooltip="Offen: Präsenz-, Zivildienst, Krankheit, Schwangerschaft oder Kind verlängern die Fristen. Ohne solchen Grund keine Beihilfe.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244261/NOR40244261.html", fillcolor="#d0d0d0", peripheries=2];
-  "k-abschluss-offen" [label="Offen: Fragen Sie bei der\nStipendienstelle und\nstellen Sie den Antrag\nfristgerecht (Bild 6).", URL="docs/AustrianLawLean/StudFG/Antrag.html#AustrianLawLean.StudFG.Antrag.masterTrotzBachelor", tooltip="Offen: Fragen Sie bei der Stipendienstelle und stellen Sie den Antrag fristgerecht (Bild 6).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244261/NOR40244261.html", fillcolor="#d0d0d0", peripheries=2];
-  "k-dokt-fristen" [label="Offen: Manche Gründe\nverlängern die Fristen\n(etwa Dienst oder Kind).\nOhne solchen Grund keine\nBeihilfe.", URL="docs/AustrianLawLean/StudFG/Antrag.html#AustrianLawLean.StudFG.Antrag.doktoratTrotzAbschluss", tooltip="Offen: Manche Gründe verlängern die Fristen (etwa Dienst oder Kind). Ohne solchen Grund keine Beihilfe.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244261/NOR40244261.html", fillcolor="#d0d0d0", peripheries=2];
-  "k-zweit-nein" [label="Keine Studienbeihilfe für\nein zweites Studium, das\nkein Master oder Doktorat\nist.", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.Antrag", tooltip="Keine Studienbeihilfe für ein zweites Studium, das kein Master oder Doktorat ist.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244259/NOR40244259.html", fillcolor="#d0d0d0", peripheries=2];
   "abschl" -> "art" [label="ja"];
-  "art" -> "master" [label="Master"];
-  "master" -> "k-weiter3" [label="ja"];
-  "master" -> "k-master-fristen" [label="nein"];
-  "master" -> "k-abschluss-offen" [label="unklar"];
-  "art" -> "dokt" [label="Doktorat"];
-  "dokt" -> "k-weiter3" [label="ja"];
-  "dokt" -> "k-dokt-fristen" [label="nein"];
-  "dokt" -> "k-abschluss-offen" [label="unklar"];
+  "art" -> "k-weiter2b" [label="Master (auch\nkombiniert mit\nDoktorat)"];
+  "art" -> "k-weiter2c" [label="Doktorat"];
   "art" -> "k-zweit-nein" [label="etwas anderes"];
   "art" -> "k-abschluss-offen" [label="unklar"];
   "abschl" -> "k-weiter3" [label="nein"];

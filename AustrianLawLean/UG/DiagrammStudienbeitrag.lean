@@ -237,8 +237,8 @@ def Blatt.kasten : Blatt → Kasten
   | .rueck => k "k-rueck" s!"Rückerstattung beantragen, wo\nSie bezahlt haben: bis\n{tag (rueckerstattungAntragBis .winter)} (Winter) oder\n{tag (rueckerstattungAntragBis .sommer)} (Sommer)." "NOR40246755" (linkM `rueckerstattungAntragBis)
   | .rueckUrlaubVorab => k "k-rueck-vorab" s!"Sie schulden keinen\nStudienbeitrag. Verlangen Sie\nihn bei der Uni zurück,\nvorsichtshalber bis\n{tag (rueckerstattungAntragBis .winter)} (Winter) oder\n{tag (rueckerstattungAntragBis .sommer)} (Sommer)." "NOR40269699" (linkM `rueckerstattungAntragBis)
   | .rueckBeurlaubt => k "k-rueck-url" s!"Rückerstattung auf Antrag, bis\n{tag (rueckerstattungAntragBis .winter)} (Winter) oder\n{tag (rueckerstattungAntragBis .sommer)} (Sommer)." "NOR40246755" (linkM `rueckerstattungAntragBis)
-  | .keineRueck => k "k-rueck-nein" "Keine Rückerstattung aus\ndiesen Gründen. Eine\nVereinbarung über die\nStudienleistung kann sie\nvorsehen. Fragen Sie die Uni." "NOR40269699" (linkM `rueckerstattungAntragBis)
-  | .rueckOffen => k "k-rueck-offen" "Offen: Stellen Sie den Antrag\nauf Rückerstattung innerhalb\nder Frist." "NOR40246755" (linkM `rueckerstattungAntragBis)
+  | .keineRueck => k "k-rueck-nein" "Keine Rückerstattung aus\ndiesen Gründen. Eine\nVereinbarung über die\nStudienleistung kann sie\nvorsehen. Fragen Sie die\nUni." "NOR40269699" (linkM `rueckerstattungAntragBis)
+  | .rueckOffen => k "k-rueck-offen" "Offen: Stellen Sie den\nAntrag auf\nRückerstattung innerhalb\nder Frist." "NOR40246755" (linkM `rueckerstattungAntragBis)
 
 def diagramm1 : Diagramm := zeichnen "Bild 1a: Welches Studium?" Blatt.kasten bild1
 def diagramm1b : Diagramm := zeichnen "Bild 1b: Außerordentlich" Blatt.kasten bild1b
