@@ -20,6 +20,7 @@ Mit ein paar Fragen kommen Sie zum Ergebnis, etwa zu Arbeit, Führerschein oder 
   <a class="entry-card" href="diagramme/aufenthalt.html"><b>Aufenthalt, Staatsbürgerschaft, Wehrdienst</b><span>Staatsbürgerschaft bekommen oder verlieren, Zivildienst und Aufschub.</span></a>
   <a class="entry-card" href="diagramme/schule.html"><b>Schule und Studium</b><span>Nicht genügend, Studienbeihilfe, Studienbeitrag.</span></a>
   <a class="entry-card" href="diagramme/schulden.html"><b>Schulden</b><span>Pfändung und Existenzminimum, Zahlungsbefehl, Privatkonkurs.</span></a>
+  <a class="entry-card" href="diagramme/steuern.html"><b>Steuern</b><span>Haus verkauft oder geerbt, Auto aus dem Ausland, Steuererklärung, ORF-Beitrag.</span></a>
   <a class="entry-card" href="diagramme/selbstaendig.html"><b>Selbstständig</b><span>Gewerbeberechtigung, Betriebsanlage, Kleinunternehmer.</span></a>
   <a class="entry-card" href="diagramme/behoerde.html"><b>Strafe, Bescheid, Behörde</b><span>Strafzettel, Bescheid, Brief bei der Post, Höchstgerichte, untätige Behörde, Finanzamt.</span></a>
 </div>

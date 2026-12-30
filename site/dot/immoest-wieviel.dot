@@ -1,0 +1,28 @@
+digraph "Wie viel ist zu versteuern? Unklar? Dann wie im Kasten." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Wie viel ist zu versteuern? Unklar? Dann wie im Kasten."; labelloc=t; fontname="Helvetica";
+  "alt" [label="Zuletzt vor April 2002\ngekauft (auch von Vor-\nbesitzern) und keine\nAusnahme: nichts in\nTeilbeträgen abgesetzt,\nnicht aus einem Betrieb,\nnie vermietet?", URL="docs/AustrianLawLean/EStG/Immobilienertragsteuer.html#AustrianLawLean.EStG.Immobilienertragsteuer.einkuenfte", tooltip="Zuletzt vor April 2002 gekauft (auch von Vor- besitzern) und keine Ausnahme: nichts in Teilbeträgen abgesetzt, nicht aus einem Betrieb, nie vermietet?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279891/NOR40279891.html", fillcolor="#dbe9f7"];
+  "um" [label="Wurde der Grund seit diesem Kauf\n(und ab 1988) erstmals zu\nBauland umgewidmet?", URL="docs/AustrianLawLean/EStG/Immobilienertragsteuer.html#AustrianLawLean.EStG.Immobilienertragsteuer.einkuenfte", tooltip="Wurde der Grund seit diesem Kauf (und ab 1988) erstmals zu Bauland umgewidmet?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279891/NOR40279891.html", fillcolor="#f2f2f2"];
+  "datum-u" [label="Vertrag erst ab\n1. Jänner 2027?", URL="docs/AustrianLawLean/EStG/Immobilienertragsteuer.html#AustrianLawLean.EStG.Immobilienertragsteuer.pauschaleAnschaffungProzent", tooltip="Vertrag erst ab 1. Jänner 2027?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282710/NOR40282710.html", fillcolor="#f2f2f2"];
+  "datum-n" [label="Vertrag erst ab\n1. Jänner 2027?", URL="docs/AustrianLawLean/EStG/Immobilienertragsteuer.html#AustrianLawLean.EStG.Immobilienertragsteuer.pauschaleAnschaffungProzent", tooltip="Vertrag erst ab 1. Jänner 2027?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282710/NOR40282710.html", fillcolor="#f2f2f2"];
+  "r-um27" [label="Ab 2027, Bauland:\nGewinn pauschal\n70 %, Steuer 21 %\nvom Erlös. Ab 2025\numgewidmet: auf den\nGrundanteil kommen\n30 % Zuschlag dazu.\nAuf Antrag echter\nGewinn.", URL="docs/AustrianLawLean/EStG/Immobilienertragsteuer.html#AustrianLawLean.EStG.Immobilienertragsteuer.pauschaleAnschaffungProzent", tooltip="Ab 2027, Bauland: Gewinn pauschal 70 %, Steuer 21 % vom Erlös. Ab 2025 umgewidmet: auf den Grundanteil kommen 30 % Zuschlag dazu. Auf Antrag echter Gewinn.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279891/NOR40279891.html", fillcolor="#d0d0d0", peripheries=2];
+  "r-um26" [label="Bis 2026, Bauland:\nGewinn pauschal\n60 %, Steuer 18 %\nvom Erlös. Ab 2025\numgewidmet: auf den\nGrundanteil kommen\n30 % Zuschlag dazu.\nAuf Antrag echter\nGewinn.", URL="docs/AustrianLawLean/EStG/Immobilienertragsteuer.html#AustrianLawLean.EStG.Immobilienertragsteuer.pauschaleAnschaffungProzent", tooltip="Bis 2026, Bauland: Gewinn pauschal 60 %, Steuer 18 % vom Erlös. Ab 2025 umgewidmet: auf den Grundanteil kommen 30 % Zuschlag dazu. Auf Antrag echter Gewinn.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282710/NOR40282710.html", fillcolor="#d0d0d0", peripheries=2];
+  "r-offen" [label="Offen: Kaufjahr,\nAusnahmen, Umwidmung\noder Tag klären.\nPauschal bis 2026\n4,2 % (Bauland\n18 %), ab 2027\n6 % (21 %); sonst\nechter Gewinn\nmit 30 %.", URL="docs/AustrianLawLean/EStG/Immobilienertragsteuer.html#AustrianLawLean.EStG.Immobilienertragsteuer.einkuenfte", tooltip="Offen: Kaufjahr, Ausnahmen, Umwidmung oder Tag klären. Pauschal bis 2026 4,2 % (Bauland 18 %), ab 2027 6 % (21 %); sonst echter Gewinn mit 30 %.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279891/NOR40279891.html", fillcolor="#d0d0d0", peripheries=2];
+  "r-alt27" [label="Ab 2027: Gewinn\npauschal 20 %,\nSteuer 6 %\nvom Erlös. Auf\nAntrag echter\nGewinn.", URL="docs/AustrianLawLean/EStG/Immobilienertragsteuer.html#AustrianLawLean.EStG.Immobilienertragsteuer.pauschaleAnschaffungProzent", tooltip="Ab 2027: Gewinn pauschal 20 %, Steuer 6 % vom Erlös. Auf Antrag echter Gewinn.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279891/NOR40279891.html", fillcolor="#d0d0d0", peripheries=2];
+  "r-alt26" [label="Bis 2026: Gewinn\npauschal 14 %,\nSteuer 4,2 %\nvom Erlös. Auf\nAntrag echter\nGewinn.", URL="docs/AustrianLawLean/EStG/Immobilienertragsteuer.html#AustrianLawLean.EStG.Immobilienertragsteuer.pauschaleAnschaffungProzent", tooltip="Bis 2026: Gewinn pauschal 14 %, Steuer 4,2 % vom Erlös. Auf Antrag echter Gewinn.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282710/NOR40282710.html", fillcolor="#d0d0d0", peripheries=2];
+  "r-neu" [label="Gewinn: Erlös minus\nKaufpreis, Bau- und\nSanierungskosten,\nMeldekosten, plus\nAbschreibung.\nDavon 30 %. Ab 2025\numgewidmet: 30 %\nZuschlag auf den\nGrundgewinn.", URL="docs/AustrianLawLean/EStG/Immobilienertragsteuer.html#AustrianLawLean.EStG.Immobilienertragsteuer.einkuenfte", tooltip="Gewinn: Erlös minus Kaufpreis, Bau- und Sanierungskosten, Meldekosten, plus Abschreibung. Davon 30 %. Ab 2025 umgewidmet: 30 % Zuschlag auf den Grundgewinn.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279891/NOR40279891.html", fillcolor="#d0d0d0", peripheries=2];
+  "alt" -> "um" [label="ja"];
+  "um" -> "datum-u" [label="ja"];
+  "datum-u" -> "r-um27" [label="ja"];
+  "datum-u" -> "r-um26" [label="nein"];
+  "datum-u" -> "r-offen" [label="unklar"];
+  "um" -> "datum-n" [label="nein"];
+  "datum-n" -> "r-alt27" [label="ja"];
+  "datum-n" -> "r-alt26" [label="nein"];
+  "datum-n" -> "r-offen" [label="unklar"];
+  "um" -> "r-offen" [label="unklar"];
+  "alt" -> "r-neu" [label="nein, später\ngekauft"];
+  "alt" -> "r-offen" [label="unklar oder\nAusnahme"];
+}

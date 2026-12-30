@@ -75,10 +75,8 @@ Lesart, dass „jedenfalls“ andere Gründe zulässt; ein Höchstgericht ist da
 * @nicht-modelliert 20007997/p37/abs2: Berufsbezeichnung (kein Zugang zum Beruf).
 * @nicht-modelliert 20007997/p18: Berufsausübung, Anordnungen des Arztes und der Berufspflichten (Pflichten nach der Berechtigung).
 * @nicht-modelliert 20007997/p19: Entziehung der Berufsberechtigung (Verfahren, Behörde).
-* @nicht-modelliert 20007997/p41: Verwaltungsübertretungen (Geldstrafen bis 5 000 Euro). Die Verjährung nach dem VStG ist
-  nicht gelesen; daher kein Strafmodell.
-* Operationstechnische Assistenz, Trainingstherapie, weitere Übergangsbestimmungen
-  (§§ 38 bis 40a): eigene Berufe und Übergangsfristen.
+* Trainingstherapie (§§ 27 bis 34) und die Akkreditierung; Übergang (§§ 36, 38, 40), Anerkennung (§ 16), Operationstechnische
+  Assistenz (§ 26f, nur Umfang) und Strafen (§ 41) stehen in `MABG.Ergaenzung`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

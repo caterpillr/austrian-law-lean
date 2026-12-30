@@ -8,7 +8,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Salzburg, Gesetzesnummer 20001086, geltende Fassung am 29. Dezember 2026.
 Dokumentnummern: § 8 LSB40019367 (ab 1. Juni 2017), § 19 LSB40019378 (ab 1. Juni 2017), § 21 LSB40027229 (ab 1. Mai 2023).
-Für § 21 gab es davor eine Fassung (1. Juni 2017 bis 30. April 2023); sie ist nicht Wortlaut-geprüft.
+Für § 21 gab es davor eine Fassung (1. Juni 2017 bis 30. April 2023); sie ist nicht modelliert (Abs 4 lautete dem Sinn nach gleich).
 
 Zitate (wörtlich, gekürzt mit …):
 * **§ 8** (LSB40019367): „Der Nachweis der wirtschaftlichen Leistungsfähigkeit ist durch eine Kreditrahmenbestätigung eines in der
@@ -68,16 +68,14 @@ Die Grenzen des § 8 und des § 19 gelten seit 1. Juni 2017 (LSB40019367, LSB400
 
 ## Nicht modelliert
 
-* § 1 bis § 7 (Ziele, Begriffe, persönliche Voraussetzungen, Zuverlässigkeit der Bewilligungswerber): nicht modelliert; die
-  Voraussetzungen sind in dieser Datei nicht als Eingaben geführt.
+Diese Datei enthält §§ 8, 19 und 21 Abs 4. Weitere Bestimmungen: § 7 in `Zuverlaessigkeit.lean`, §§ 10 bis 14 und 32b in
+`Bewilligung.lean`, §§ 15, 16 Abs 4, 18 Abs 1, 20, 21, 24c, 24l und 40 in `Wettkunden.lean`, § 34 in `Strafen.lean`.
+
+* § 1 bis § 4 (Ziele, Begriffe, Bewilligungspflicht): nicht modelliert.
 * § 5 Abs 1 und 2, § 6 (Bewilligungsvoraussetzungen Buchmacher, Totalisateur, Wettvermittler, einschließlich der
   Staatsbürgerschaft und des BQ-AnerG): nicht modelliert.
-* § 9 bis § 11 (Wettreglement, fachliche Befähigung, Befristung 2 und 5 Jahre nach § 11 Abs 1, Antrag): nicht modelliert.
-* § 12 bis § 14 (Ruhen, Erlöschen, Entziehung der Bewilligung): nicht modelliert.
-* § 16 bis § 18 (Wettbuch, Wettscheine, Kennzeichnung, Ausübungsvorschriften in der Wettannahmestelle): nicht modelliert.
-* § 20 (Wettterminals, Wettkundenkarte) und § 21 Abs 1 bis 3, 5 bis 8 (Ausschluss, Selbstsperre, Dokumentation): nicht modelliert.
-* § 22 bis § 24o (Anzeigen, Geldwäsche- und Terrorismusfinanzierungs-Pflichten): eigenes späteres Vorhaben, für das
-  umfangreiche Verweise auf das Bundesrecht nötig sind.
+* § 9 (Wettreglement), § 17 (Kennzeichnung), § 22 und § 23 (Anzeigen), § 24 bis § 24o außer § 24c Abs 1 und 2 und § 24l,
+  § 25 bis § 32a und § 33 (Aufsicht, Datenschutz), § 34a bis § 39: nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -174,7 +172,7 @@ theorem slbg_grossereignis_drei_und_vier_stunden :
 
 /-! ## § 21 Abs 4: Aufhebung der Fremdsperre -/
 
-/-- Fassung des § 21 seit 1. Mai 2023 (LSB40027229). Sperren davor sind nicht Wortlaut-geprüft. -/
+/-- Fassung des § 21 seit 1. Mai 2023 (LSB40027229). Die Fassung davor ist nicht modelliert. -/
 def fassung21Beginn : Datum := ⟨2023, 5, 1⟩
 
 /-- Frühestens nach sechs Monaten darf die Sperre aufgehoben werden (§ 21 Abs 4). -/

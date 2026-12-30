@@ -1,0 +1,32 @@
+digraph "Grunderwerbsteuer: Wie viel?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Grunderwerbsteuer: Wie viel?"; labelloc=t; fontname="Helvetica";
+  "todesTarif" [label="Erbschaft, Vermächtnis,\nAnwachsung am Wohnungs-\neigentum oder Pflichtteil\nmit Grund statt Geld, noch\nvor Ende des Verfahrens\nvereinbart?", URL="docs/AustrianLawLean/GrEStG/Steuer.html#AustrianLawLean.GrEStG.Steuer.betrag", tooltip="Erbschaft, Vermächtnis, Anwachsung am Wohnungs- eigentum oder Pflichtteil mit Grund statt Geld, noch vor Ende des Verfahrens vereinbart?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273538/NOR40273538.html", fillcolor="#dbe9f7"];
+  "ehe" [label="Sind Sie Ehe- oder einge-\ntragener Partner der Person,\ndie überträgt (während der\nEhe oder bei ihrer Auflösung)?", URL="docs/AustrianLawLean/GGG/Eintragungsgebuehr.html#AustrianLawLean.GGG.Eintragungsgebuehr.beguenstigt", tooltip="Sind Sie Ehe- oder einge- tragener Partner der Person, die überträgt (während der Ehe oder bei ihrer Auflösung)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273538/NOR40273538.html", fillcolor="#f2f2f2"];
+  "lg" [label="Sind Sie mit ihr Lebens-\ngefährten und haben oder\nhatten einen gemeinsamen\nHauptwohnsitz?", URL="docs/AustrianLawLean/GGG/Eintragungsgebuehr.html#AustrianLawLean.GGG.Eintragungsgebuehr.beguenstigt", tooltip="Sind Sie mit ihr Lebens- gefährten und haben oder hatten einen gemeinsamen Hauptwohnsitz?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273538/NOR40273538.html", fillcolor="#f2f2f2"];
+  "verwandt" [label="Sind Sie, von der übertragenden\nPerson aus gesehen: Vorfahr\noder Nachkomme (auch ver-\nschwägert), Stief-, Wahl- oder\nPflegekind (auch dessen Kind\noder Partner), Geschwister,\nNichte oder Neffe?", URL="docs/AustrianLawLean/GGG/Eintragungsgebuehr.html#AustrianLawLean.GGG.Eintragungsgebuehr.beguenstigt", tooltip="Sind Sie, von der übertragenden Person aus gesehen: Vorfahr oder Nachkomme (auch ver- schwägert), Stief-, Wahl- oder Pflegekind (auch dessen Kind oder Partner), Geschwister, Nichte oder Neffe?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273538/NOR40273538.html", fillcolor="#f2f2f2"];
+  "gegen" [label="Wie viel zahlen Sie\n(auch übernommene\nSchulden, Wohnrecht)\nim Vergleich zum\nGrundstückswert?", URL="docs/AustrianLawLean/GrEStG/Steuer.html#AustrianLawLean.GrEStG.Steuer.betrag", tooltip="Wie viel zahlen Sie (auch übernommene Schulden, Wohnrecht) im Vergleich zum Grundstückswert?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273538/NOR40273538.html", fillcolor="#f2f2f2"];
+  "t-stufen" [label="Stufentarif vom\nGrundstückswert: bis\n250 000 Euro 0,5 %, bis\n400 000 Euro 2 %, darüber\n3,5 %. Frühere Erwerbe\nzählen mit (5 Jahre).\nBeispiel: 300 000 Euro\nergeben 2 250 Euro.", URL="docs/AustrianLawLean/GrEStG/Steuer.html#AustrianLawLean.GrEStG.Steuer.betrag", tooltip="Stufentarif vom Grundstückswert: bis 250 000 Euro 0,5 %, bis 400 000 Euro 2 %, darüber 3,5 %. Frühere Erwerbe zählen mit (5 Jahre). Beispiel: 300 000 Euro ergeben 2 250 Euro.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273538/NOR40273538.html", fillcolor="#d0d0d0", peripheries=2];
+  "t-teil" [label="Stufentarif nur vom Wert\nminus Ihre Zahlung, dazu\n3,5 % Ihrer Zahlung.\nBeispiel: Wert 300 000,\nZahlung 150 000 Euro:\n6 000 Euro.", URL="docs/AustrianLawLean/GrEStG/Steuer.html#AustrianLawLean.GrEStG.Steuer.betrag", tooltip="Stufentarif nur vom Wert minus Ihre Zahlung, dazu 3,5 % Ihrer Zahlung. Beispiel: Wert 300 000, Zahlung 150 000 Euro: 6 000 Euro.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273538/NOR40273538.html", fillcolor="#d0d0d0", peripheries=2];
+  "t-voll" [label="3,5 % vom Kaufpreis,\nmindestens vom\nGrundstückswert.\nBeispiel: 300 000 Euro\nergeben 10 500 Euro.", URL="docs/AustrianLawLean/GrEStG/Steuer.html#AustrianLawLean.GrEStG.Steuer.betrag", tooltip="3,5 % vom Kaufpreis, mindestens vom Grundstückswert. Beispiel: 300 000 Euro ergeben 10 500 Euro.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273538/NOR40273538.html", fillcolor="#d0d0d0", peripheries=2];
+  "t-gegen" [label="Offen: Zahlung genau\nermitteln. Lässt sie sich\nnicht feststellen, gelten\n50 % des Grundstücks-\nwerts als Zahlung.", URL="docs/AustrianLawLean/GrEStG/Steuer.html#AustrianLawLean.GrEStG.Steuer.betrag", tooltip="Offen: Zahlung genau ermitteln. Lässt sie sich nicht feststellen, gelten 50 % des Grundstücks- werts als Zahlung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273538/NOR40273538.html", fillcolor="#d0d0d0", peripheries=2];
+  "t-offen" [label="Offen: Vorher klären\n(Notar, Finanzamt).\nNicht mit dem günstigen\nTarif rechnen.", URL="docs/AustrianLawLean/GrEStG/Steuer.html#AustrianLawLean.GrEStG.Steuer.betrag", tooltip="Offen: Vorher klären (Notar, Finanzamt). Nicht mit dem günstigen Tarif rechnen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273538/NOR40273538.html", fillcolor="#d0d0d0", peripheries=2];
+  "todesTarif" -> "t-stufen" [label="ja"];
+  "todesTarif" -> "ehe" [label="nein"];
+  "ehe" -> "t-stufen" [label="ja"];
+  "ehe" -> "lg" [label="nein"];
+  "lg" -> "t-stufen" [label="ja"];
+  "lg" -> "verwandt" [label="nein"];
+  "verwandt" -> "t-stufen" [label="ja"];
+  "verwandt" -> "gegen" [label="nein"];
+  "gegen" -> "t-stufen" [label="bis 30 %"];
+  "gegen" -> "t-teil" [label="30 bis 70 %"];
+  "gegen" -> "t-voll" [label="über 70 %"];
+  "gegen" -> "t-gegen" [label="unklar"];
+  "verwandt" -> "t-offen" [label="unklar"];
+  "lg" -> "t-offen" [label="unklar"];
+  "ehe" -> "t-offen" [label="unklar"];
+  "todesTarif" -> "t-offen" [label="unklar"];
+}

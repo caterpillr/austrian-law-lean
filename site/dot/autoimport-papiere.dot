@@ -1,0 +1,22 @@
+digraph "Anmelden: Papiere und Reihenfolge" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Anmelden: Papiere und Reihenfolge"; labelloc=t; fontname="Helvetica";
+  "drittland" [label="Kommt das Auto aus\neinem Land außerhalb\nder EU?", URL="docs/AustrianLawLean/KFG/Autoimport.html#AustrianLawLean.KFG.Autoimport.papierReicht", tooltip="Kommt das Auto aus einem Land außerhalb der EU?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279585/NOR40279585.html", fillcolor="#dbe9f7"];
+  "coc" [label="Haben Sie die COC-\nBescheinigung (oder den\nausländischen Schein,\nwenn sie dort eingezogen\nwurde)?", URL="docs/AustrianLawLean/KFG/Autoimport.html#AustrianLawLean.KFG.Autoimport.papierReicht", tooltip="Haben Sie die COC- Bescheinigung (oder den ausländischen Schein, wenn sie dort eingezogen wurde)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279585/NOR40279585.html", fillcolor="#f2f2f2"];
+  "einzeln" [label="Ist es im Ausland nur\neinzeln genehmigt?", URL="docs/AustrianLawLean/KFG/Autoimport.html#AustrianLawLean.KFG.Autoimport.papierReicht", tooltip="Ist es im Ausland nur einzeln genehmigt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279585/NOR40279585.html", fillcolor="#f2f2f2"];
+  "p-zoll" [label="Zuerst beim Zoll einführen\n(Abgaben, Einfuhrumsatz-\nsteuer; beim Umzug kann das\nabgabenfrei sein, vorher\nfragen). Dann Genehmigung\n(ohne EU-Typgenehmigung:\nEinzelgenehmigung), Zulassung\nund NoVA (Bild 3).", URL="docs/AustrianLawLean/KFG/Autoimport.html#AustrianLawLean.KFG.Autoimport.papierReicht", tooltip="Zuerst beim Zoll einführen (Abgaben, Einfuhrumsatz- steuer; beim Umzug kann das abgabenfrei sein, vorher fragen). Dann Genehmigung (ohne EU-Typgenehmigung: Einzelgenehmigung), Zulassung und NoVA (Bild 3).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279585/NOR40279585.html", fillcolor="#d0d0d0", peripheries=2];
+  "p-schritte" [label="1. Daten in die Genehmigungs-\ndatenbank (Hersteller-\nVertreter, höchstens 180 Euro,\nsonst Landeshauptmann).\n2. Pickerl, wenn fällig.\n3. Versicherung. 4. Zulassen\n(gesperrt? Dann zuerst zum\nFinanzamt). 5. NoVA (Bild 3).", URL="docs/AustrianLawLean/KFG/Autoimport.html#AustrianLawLean.KFG.Autoimport.papierReicht", tooltip="1. Daten in die Genehmigungs- datenbank (Hersteller- Vertreter, höchstens 180 Euro, sonst Landeshauptmann). 2. Pickerl, wenn fällig. 3. Versicherung. 4. Zulassen (gesperrt? Dann zuerst zum Finanzamt). 5. NoVA (Bild 3).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279585/NOR40279585.html", fillcolor="#d0d0d0", peripheries=2];
+  "p-einzeln" [label="Offen: Einzelgenehmigung\nbeim Landeshauptmann\nbeantragen. Die auslän-\ndische wird nur unter\nBedingungen anerkannt.", URL="docs/AustrianLawLean/KFG/Autoimport.html#AustrianLawLean.KFG.Autoimport.papierReicht", tooltip="Offen: Einzelgenehmigung beim Landeshauptmann beantragen. Die auslän- dische wird nur unter Bedingungen anerkannt.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40251897/NOR40251897.html", fillcolor="#d0d0d0", peripheries=2];
+  "p-offen" [label="Offen: Hersteller oder\nLandeshauptmann fragen,\nwelche Bescheinigung\nnötig ist, vor der\nZulassung.", URL="docs/AustrianLawLean/KFG/Autoimport.html#AustrianLawLean.KFG.Autoimport.papierReicht", tooltip="Offen: Hersteller oder Landeshauptmann fragen, welche Bescheinigung nötig ist, vor der Zulassung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279585/NOR40279585.html", fillcolor="#d0d0d0", peripheries=2];
+  "drittland" -> "p-zoll" [label="ja"];
+  "drittland" -> "coc" [label="nein"];
+  "coc" -> "p-schritte" [label="ja"];
+  "coc" -> "einzeln" [label="nein"];
+  "einzeln" -> "p-einzeln" [label="ja"];
+  "einzeln" -> "p-offen" [label="nein"];
+  "einzeln" -> "p-offen" [label="unklar"];
+  "coc" -> "p-offen" [label="unklar"];
+  "drittland" -> "p-offen" [label="unklar"];
+}

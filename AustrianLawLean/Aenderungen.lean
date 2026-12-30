@@ -1,3 +1,7 @@
+import AustrianLawLean.ADBG.Ausnahmegenehmigung
+import AustrianLawLean.ADBG.Grenzmengen
+import AustrianLawLean.ADBG.Pflichten
+import AustrianLawLean.ADBG.Verfahren
 import AustrianLawLean.EStG.Aktivitaetsfreibetrag
 import AustrianLawLean.EStG.SonstigeEinkuenfte
 import AustrianLawLean.EStG.Arbeitgeberleistungen
@@ -64,6 +68,14 @@ import AustrianLawLean.GSpG.Gluecksspielabgabe
 import AustrianLawLean.EAG.Foerdermittel
 import AustrianLawLean.EAG.Marktpraemie
 import AustrianLawLean.EAG.Investitionszuschuss
+import AustrianLawLean.AlVG.Pensionsleistungen
+import AustrianLawLean.AlVG.UebergangsgeldUmschulungsgeld
+import AustrianLawLean.AlVG.Sonderregeln67bis70
+import AustrianLawLean.AlVG.Arbeitslosengeld
+import AustrianLawLean.AlVG.Versicherungspflicht
+import AustrianLawLean.AMPFG.Arbeitslosenversicherung
+import AustrianLawLean.ASVG.Hoeherversicherung248
+import AustrianLawLean.IGL.Grenzwerte
 
 /-!
 # Änderungs- und Regressionstests für Gesetzesnovellen
@@ -995,5 +1007,79 @@ theorem test_eag_marktpraemie_2027 :
 theorem test_eag56_neu :
     EAG.Investitionszuschuss.neuesRecht ⟨2026, 12, 31⟩ = false ∧
     EAG.Investitionszuschuss.neuesRecht ⟨2027, 1, 1⟩ = true := by decide
+
+/-- AlVG § 22 Abs 1 und 3 ab 2027 (BGBl I 62/2026): Korridorausnahme nur noch für Altfälle, ausländische Pension schließt ohne Schwelle aus. -/
+theorem test_alvg22_2027 :
+    AlVG.Pensionsleistungen.korridorAusnahme .kuendigungArbeitgeber ⟨2026, 3, 1⟩ none ⟨2027, 1, 1⟩ false = .nein ∧
+    AlVG.Pensionsleistungen.korridorAusnahme .kuendigungArbeitgeber ⟨2026, 3, 1⟩ none ⟨2027, 1, 1⟩ true = .ja ∧
+    AlVG.Pensionsleistungen.auslandsleistungSchliesstAus ⟨2026, 12, 31⟩ true false false 1 100000 = false ∧
+    AlVG.Pensionsleistungen.auslandsleistungSchliesstAus ⟨2027, 1, 1⟩ true false false 1 100000 = true := by decide +kernel
+
+/-- AMPFG § 11 Abs 7 (BGBl I 138/2026): Selbständige mit Viertel der Höchstbeitragsgrundlage zahlen 2027 bis 2030 4,43 vH. -/
+theorem test_ampfg11_abs7 :
+    AMPFG.Arbeitslosenversicherung.beitragSelbstJahr ⟨2100, 2300, 2500⟩ 2027 202125 = 8954 ∧
+    AMPFG.Arbeitslosenversicherung.beitragSelbstJahr ⟨2100, 2300, 2500⟩ 2031 202125 = 11925 := by decide
+
+/-- AlVG § 39b Abs 6 (BGBl I 62/2026): Auch 2028 wird nicht valorisiert. -/
+theorem test_alvg39b_2028 :
+    AlVG.UebergangsgeldUmschulungsgeld.anpassungsfaktor 2028 1033 = 1000 ∧
+    AlVG.UebergangsgeldUmschulungsgeld.anpassungsfaktor 2029 1033 = 1033 := by decide
+
+/-- AlVG § 70 Abs 3 ab 2027: Befreiung im Beschwerdeverfahren vor dem Bundesverwaltungsgericht. -/
+theorem test_alvg70_2027 :
+    AlVG.Sonderregeln67bis70.befreiungImBeschwerdeverfahrenBVwG ⟨2026, 12, 31⟩ = .offen ∧
+    AlVG.Sonderregeln67bis70.befreiungImBeschwerdeverfahrenBVwG ⟨2027, 1, 1⟩ = .ja := by decide
+
+/-- AlVG § 21 Abs 3 ab 2027 (BGBl I 137/2026): feste Abzugssätze. -/
+theorem test_alvg21_abzuege_2027 :
+    AlVG.Arbeitslosengeld.nettoAbzugssaetze ⟨2026, 12, 31⟩ = none ∧
+    AlVG.Arbeitslosengeld.nettoAbzugssaetze ⟨2027, 1, 1⟩ = some (295, 50, 50) := by decide
+
+/-- AlVG § 1 Abs 2 lit e ab 2027: nicht mehr das Alter, sondern die Leistung schließt aus. -/
+theorem test_alvg1_lite_2027 :
+    AlVG.Versicherungspflicht.einbezogen ⟨2026, 12, 31⟩ true false true false .ja = .nein ∧
+    AlVG.Versicherungspflicht.einbezogen ⟨2027, 1, 1⟩ true false true false .ja = .ja := by decide
+
+/-- ASVG §§ 248c, 828 Abs 2 und 3: Den besonderen Höherversicherungsbetrag gibt es nur für Beitragszeiten vor 2027. -/
+theorem test_asvg248c_2027 :
+    ASVG.Hoeherversicherung248.gebuehrtBetrag ⟨2026, 12, 31⟩ true true true false = true ∧
+    ASVG.Hoeherversicherung248.gebuehrtBetrag ⟨2027, 1, 1⟩ true true true false = false := by decide
+
+/-- IG-L: Das alte Gesetz gilt bis 28. Dezember 2026. -/
+theorem test_igl_ende :
+    IGL.Grenzwerte.altesRechtGilt ⟨2026, 12, 28⟩ = true ∧ IGL.Grenzwerte.altesRechtGilt ⟨2026, 12, 29⟩ = false := by decide
+/-- ADBG 2027 (BGBl I 132/2026), Stichtag 1. 1. 2027: Überprüfung binnen 21 statt 28 Tagen. -/
+theorem test_adbg_ueberpruefung :
+    ADBG.Verfahren.begehrensfristTage .entscheidungOeadr ⟨2026, 12, 31⟩ = some 28 ∧
+    ADBG.Verfahren.begehrensfristTage .entscheidungOeadr ⟨2027, 1, 1⟩ = some 21 := by decide
+
+/-- ADBG 2027: Äußerung binnen zwei statt vier Wochen. -/
+theorem test_adbg_aeusserung :
+    ADBG.Verfahren.aeusserungRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 3, 3⟩ ⟨2027, 3, 31⟩ = Grundlagen.Wertung.Wertung.ja ∧
+    ADBG.Verfahren.aeusserungRechtzeitig ⟨2027, 1, 1⟩ ⟨2027, 3, 3⟩ ⟨2027, 3, 31⟩ = Grundlagen.Wertung.Wertung.nein := by decide +kernel
+
+/-- ADBG 2027: erster Verfahrensschritt der Rechtskommission binnen 56 statt 42 Tagen. -/
+theorem test_adbg_erster_schritt :
+    ADBG.Verfahren.ersterSchrittRechtzeitig .rechtskommission ⟨2026, 12, 31⟩ ⟨2027, 3, 1⟩ ⟨2027, 4, 20⟩ ≠
+    ADBG.Verfahren.ersterSchrittRechtzeitig .rechtskommission ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 4, 20⟩ := by decide +kernel
+
+/-- ADBG 2027: neue Ziffern, die eine Ausnahmegenehmigung als Verstoß ausschließt. -/
+theorem test_adbg_ziffern :
+    ADBG.Ausnahmegenehmigung.ausnahmeZiffern ⟨2026, 12, 31⟩ ≠
+    ADBG.Ausnahmegenehmigung.ausnahmeZiffern ⟨2027, 1, 1⟩ := by decide
+
+/-- ADBG 2027: Mannschaftstraining während der Sperre ab 2027 auch ohne Prognose. -/
+theorem test_adbg_training :
+    ADBG.Pflichten.trainingGestattungZulaessig true ⟨2026, 12, 31⟩ ⟨2027, 1, 1⟩ ⟨2027, 12, 31⟩ ⟨2027, 11, 1⟩ false Grundlagen.Wertung.Wertung.offen ≠
+    ADBG.Pflichten.trainingGestattungZulaessig true ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 12, 31⟩ ⟨2027, 11, 1⟩ false Grundlagen.Wertung.Wertung.offen := by decide +kernel
+
+/-- ADBG 2027: Rückkehrmeldung im Basissegment entfällt. -/
+theorem test_adbg_rueckkehr :
+    ADBG.Pflichten.rueckkehrMeldungNoetig (some .basis) ⟨2026, 1, 1⟩ ⟨2026, 12, 31⟩ = Grundlagen.Wertung.Wertung.ja ∧
+    ADBG.Pflichten.rueckkehrMeldungNoetig (some .basis) ⟨2027, 1, 1⟩ ⟨2027, 9, 1⟩ = Grundlagen.Wertung.Wertung.nein := by decide
+
+/-- ADBG 2027 § 28 Abs 2: Vorschriftswidrigkeit ab 2027 unerheblich. -/
+theorem test_adbg_uebergang :
+    ADBG.Uebergang.neuesRecht ⟨2026, 12, 31⟩ = false ∧ ADBG.Uebergang.neuesRecht ⟨2027, 1, 1⟩ = true := by decide
 
 end AustrianLawLean.Aenderungen

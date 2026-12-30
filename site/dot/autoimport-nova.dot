@@ -1,0 +1,28 @@
+digraph "Fällt NoVA an?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Fällt NoVA an?"; labelloc=t; fontname="Helvetica";
+  "art" [label="Pkw, Kombi bis 3,5 t\nfür Personen oder\nMotorrad über 125 cm³?", URL="docs/AustrianLawLean/NoVAG/Abgabe.html#AustrianLawLean.NoVAG.Abgabe.ergebnis", tooltip="Pkw, Kombi bis 3,5 t für Personen oder Motorrad über 125 cm³?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273764/NOR40273764.html", fillcolor="#dbe9f7"];
+  "schon" [label="War es schon in\nÖsterreich zugelassen,\nNoVA voll bezahlt, nicht\nbefreit und nie\nzurückbekommen?", URL="docs/AustrianLawLean/NoVAG/Abgabe.html#AustrianLawLean.NoVAG.Abgabe.ergebnis", tooltip="War es schon in Österreich zugelassen, NoVA voll bezahlt, nicht befreit und nie zurückbekommen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273764/NOR40273764.html", fillcolor="#f2f2f2"];
+  "elektro" [label="Elektro oder Wasserstoff\nmit 0 g CO2 je km?", URL="docs/AustrianLawLean/NoVAG/Abgabe.html#AustrianLawLean.NoVAG.Abgabe.ergebnis", tooltip="Elektro oder Wasserstoff mit 0 g CO2 je km?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273766/NOR40273766.html", fillcolor="#f2f2f2"];
+  "behindert" [label="Für die Fortbewegung\neines Menschen mit\nBehinderung, mit Befreiung\nvon der motorbezogenen\nVersicherungssteuer?", URL="docs/AustrianLawLean/NoVAG/Abgabe.html#AustrianLawLean.NoVAG.Abgabe.ergebnis", tooltip="Für die Fortbewegung eines Menschen mit Behinderung, mit Befreiung von der motorbezogenen Versicherungssteuer?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273766/NOR40273766.html", fillcolor="#f2f2f2"];
+  "n-schon" [label="Keine NoVA.\nZahlungsnachweis\naufheben. Neu in der\nEU gekauft und gleich\nhergebracht? Beim\nFinanzamt fragen (NoVA,\nUmsatzsteuer).", URL="docs/AustrianLawLean/NoVAG/Abgabe.html#AustrianLawLean.NoVAG.Abgabe.ergebnis", tooltip="Keine NoVA. Zahlungsnachweis aufheben. Neu in der EU gekauft und gleich hergebracht? Beim Finanzamt fragen (NoVA, Umsatzsteuer).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273764/NOR40273764.html", fillcolor="#d0d0d0", peripheries=2];
+  "n-elektro" [label="Keine NoVA.\nZulassen wie in\nBild 2. Neu in der EU\ngekauft und gleich\nhergebracht: 20 %\nUmsatzsteuer\n(Bild 4).", URL="docs/AustrianLawLean/NoVAG/Abgabe.html#AustrianLawLean.NoVAG.Abgabe.ergebnis", tooltip="Keine NoVA. Zulassen wie in Bild 2. Neu in der EU gekauft und gleich hergebracht: 20 % Umsatzsteuer (Bild 4).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273766/NOR40273766.html", fillcolor="#d0d0d0", peripheries=2];
+  "n-beh" [label="Befreit, wenn die\nBescheinigung in\nzwei Wochen ab\nZulassung beim\nFinanzamt ist und\ndas Auto gesperrt\nwird. Sonst NoVA.", URL="docs/AustrianLawLean/NoVAG/Abgabe.html#AustrianLawLean.NoVAG.Abgabe.ergebnis", tooltip="Befreit, wenn die Bescheinigung in zwei Wochen ab Zulassung beim Finanzamt ist und das Auto gesperrt wird. Sonst NoVA.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273766/NOR40273766.html", fillcolor="#d0d0d0", peripheries=2];
+  "n-nova" [label="NoVA fällt an, auch\nbeim Übersiedeln.\nAnmelden, zahlen:\nFinanzamt Österreich,\nein Monat nach der\nZulassung. Ohne Zu-\nlassung benutzt: Die\nSchuld entsteht schon\nbeim Hereinbringen.", URL="docs/AustrianLawLean/NoVAG/Abgabe.html#AustrianLawLean.NoVAG.Abgabe.ergebnis", tooltip="NoVA fällt an, auch beim Übersiedeln. Anmelden, zahlen: Finanzamt Österreich, ein Monat nach der Zulassung. Ohne Zu- lassung benutzt: Die Schuld entsteht schon beim Hereinbringen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273773/NOR40273773.html", fillcolor="#d0d0d0", peripheries=2];
+  "n-offen" [label="Offen: Vorher beim\nFinanzamt fragen.\nNicht mit Befreiung\nrechnen.", URL="docs/AustrianLawLean/NoVAG/Abgabe.html#AustrianLawLean.NoVAG.Abgabe.ergebnis", tooltip="Offen: Vorher beim Finanzamt fragen. Nicht mit Befreiung rechnen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273766/NOR40273766.html", fillcolor="#d0d0d0", peripheries=2];
+  "n-art" [label="Offen: Etwa Lkw\noder kleines Motor-\nrad. Vor dem\nZulassen beim\nFinanzamt fragen.", URL="docs/AustrianLawLean/NoVAG/Abgabe.html#AustrianLawLean.NoVAG.Abgabe.ergebnis", tooltip="Offen: Etwa Lkw oder kleines Motor- rad. Vor dem Zulassen beim Finanzamt fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273764/NOR40273764.html", fillcolor="#d0d0d0", peripheries=2];
+  "art" -> "schon" [label="ja"];
+  "schon" -> "n-schon" [label="ja"];
+  "schon" -> "elektro" [label="nein"];
+  "elektro" -> "n-elektro" [label="ja"];
+  "elektro" -> "behindert" [label="nein"];
+  "behindert" -> "n-beh" [label="ja"];
+  "behindert" -> "n-nova" [label="nein"];
+  "behindert" -> "n-offen" [label="unklar"];
+  "elektro" -> "n-offen" [label="unklar"];
+  "schon" -> "n-offen" [label="unklar"];
+  "art" -> "n-art" [label="nein"];
+  "art" -> "n-offen" [label="unklar"];
+}

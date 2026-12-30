@@ -1,6 +1,12 @@
 {
  "hinweis": "Zusätzliche Wörter für die Suche der Webseite, je Seite (Pfad). Hierher gehören Wörter, die Leute tippen, die aber weder im Titel noch im Menünamen stehen. Gelesen von suche_stichworte in site/build.py.",
  "stichworte": {
+  "diagramme/orf-beitrag.html": "ORF Beitrag GIS Befreiung Rundfunk Haushalt Einspruch",
+  "diagramme/autoimport.html": "Auto Import Ausland NoVA Kennzeichen Zulassung Übersiedlung Eigenimport Gebrauchtwagen",
+  "diagramme/grunderwerbsteuer.html": "Grunderwerbsteuer Erbschaft Schenkung Hauskauf Wohnung geerbt Grundbuch Ehewohnung Bauernhof Übergabe",
+  "diagramme/steuererklaerung.html": "Steuererklärung Arbeitnehmerveranlagung Antragsveranlagung Jahresausgleich Pflichtveranlagung Frist FinanzOnline",
+  "diagramme/steuern.html": "steuern steuer erklärung finanzamt grunderwerbsteuer immobilienertragsteuer nova orf",
+  "diagramme/immobilienertragsteuer.html": "immobilienertragsteuer immoest hausverkauf wohnung verkaufen grundstück gewinn steuer hauptwohnsitzbefreiung altvermögen umwidmung spekulationssteuer",
   "uebersichten.html": "übersichten überblick alltag themen",
   "wohnen-und-miete.html": "wohnung mieter vermieter mietvertrag kündigung kaution befristung betriebskosten eigentumswohnung nachbar haus garten airbnb",
   "arbeit.html": "job dienstvertrag arbeitsvertrag chef urlaub krankenstand überstunden kündigung entlassung karenz abfertigung lohn gehalt lehrling betriebsrat arbeitslos",

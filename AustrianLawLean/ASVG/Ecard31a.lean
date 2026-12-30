@@ -16,7 +16,9 @@ Verordnung über Lichtbilder auf e-cards (BGBl. II Nr. 231/2019, Gesetzesnummer 
 
 Geltung: die am 29. Dezember 2026 geltende Fassung, für §§ 32a und 32b auch die ab 1. Jänner 2027 (Datumsweiche über `tag`;
 in Kraft nach § 824 Abs 2 und § 827). § 31a Abs 8 gilt für e-cards, die ab 1. Jänner 2020 ausgegeben oder
-ausgetauscht werden. § 31d Abs 3 Z 3 (Zugangsportal) läuft „bis längstens zum 31. Dezember 2026“. Das Service-Entgelt steht in
+ausgetauscht werden. § 31d Abs 3 Z 3 (Zugangsportal) läuft „bis längstens zum 31. Dezember 2026“.
+BGBl. I Nr. 145/2026 (in Kraft am 30. Dezember 2026, § 831; im konsolidierten RIS noch ohne Dokumentnummer) fügt dem Satz eine Z 4 an:
+*eine mobile Anwendung für das Portal nach § 23 GTelG 2012*. Gerechnet wird daraus nichts. Das Service-Entgelt steht in
 § 31c (`ASVG.Beitraege31c73`), nicht hier.
 
 Zitate:
