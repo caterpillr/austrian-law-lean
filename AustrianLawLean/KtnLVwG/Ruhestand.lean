@@ -10,7 +10,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Gesetzesnummer 20000253, geltende Fassung am 30. Dezember 2026. § 21 steht in LKT40008769 (seit
 6. August 2013, im RIS keine andere Fassung). § 5 steht in LKT40015250 (seit 19. Dezember 2020). Die frühere
-Fassung LKT40008753 (6. August 2013 bis 18. Dezember 2020) ist nicht gelesen; das Modell nutzt aus § 5 nur den
+Fassung (6. August 2013 bis 18. Dezember 2020) ist nicht gelesen; das Modell nutzt aus § 5 nur den
 Ende-Tatbestand des Abs 2 lit b in der heutigen Fassung.
 
 Artikel II LGBl. Nr. 51/2025 steht im Anhang des Textes und betrifft nach dem Abdruck § 24 (Bezüge: neu und
