@@ -24,6 +24,14 @@ Nicht abgefragt.
 ## Nicht modelliert
 
 * Die Einordnung in eine Art (etwa Friseur), die Berechnung der Betriebsfläche, die Bewilligungen der Z 12.
+* @nicht-modelliert 20009134/p1/abs2/satz1: Betriebs- und Lieferzeiten: das Modul rechnet keine Uhrzeiten, `zeitenEingehalten` ist Eingabe von `frei`.
+* @nicht-modelliert 20009134/p1/abs2/z1: Betriebs- und Lieferzeiten: das Modul rechnet keine Uhrzeiten, `zeitenEingehalten` ist Eingabe von `frei`.
+* @nicht-modelliert 20009134/p1/abs2/z2: Betriebs- und Lieferzeiten: das Modul rechnet keine Uhrzeiten, `zeitenEingehalten` ist Eingabe von `frei`.
+* @nicht-modelliert 20009134/p1/abs2/z3: Betriebs- und Lieferzeiten: das Modul rechnet keine Uhrzeiten, `zeitenEingehalten` ist Eingabe von `frei`.
+* @nicht-modelliert 20009134/p1/abs2/z4/satz1: Betriebs- und Lieferzeiten: das Modul rechnet keine Uhrzeiten, `zeitenEingehalten` ist Eingabe von `frei`.
+* @nicht-modelliert 20009134/p1/abs2/z4/satz2: Betriebs- und Lieferzeiten: das Modul rechnet keine Uhrzeiten, `zeitenEingehalten` ist Eingabe von `frei`.
+* @nicht-modelliert 20009134/p1/abs2/z4/satz3: Betriebs- und Lieferzeiten: das Modul rechnet keine Uhrzeiten, `zeitenEingehalten` ist Eingabe von `frei`.
+* @nicht-modelliert 20009134/p1/abs2/z4/satz4: Betriebs- und Lieferzeiten: das Modul rechnet keine Uhrzeiten, `zeitenEingehalten` ist Eingabe von `frei`.
 * @nicht-modelliert 20009134/p3/abs1: Inkrafttreten.
 * @nicht-modelliert 20009134/p3/abs2: Inkrafttreten.
 
@@ -127,15 +135,7 @@ def ausgeschlossen (a : Art) (s : Ausschluesse) : Wertung :=
   Wertung.oder s.lueftungAussen (Wertung.oder s.spezielleLagerform
     (Wertung.oder (match a with | .lager .. => s.gefahrstoffe | _ => .nein) (Wertung.oder s.musik s.ippcOderStoerfall)))
 
-/-- **§ 1 und § 2:** Ist die Anlage nach der Verordnung genehmigungsfrei? `zeitenEingehalten` meint die Betriebs- und Lieferzeiten, die § 1 Abs 2 für diese Art verlangt.
-    * @key 20009134/p1/abs2/satz1
-    * @key 20009134/p1/abs2/z1
-    * @key 20009134/p1/abs2/z2
-    * @key 20009134/p1/abs2/z3
-    * @key 20009134/p1/abs2/z4/satz1
-    * @key 20009134/p1/abs2/z4/satz2
-    * @key 20009134/p1/abs2/z4/satz3
-    * @key 20009134/p1/abs2/z4/satz4 -/
+/-- **§ 1 und § 2:** Ist die Anlage nach der Verordnung genehmigungsfrei? `zeitenEingehalten` meint die Betriebs- und Lieferzeiten, die § 1 Abs 2 für diese Art verlangt. -/
 def frei (tag : Datum) (a : Art) (zeitenEingehalten : Wertung) (s : Ausschluesse) : Option Wertung :=
   seit fassung tag (Wertung.und (Wertung.ofBool (artErfasst a)) (Wertung.und zeitenEingehalten (Wertung.nicht (ausgeschlossen a s))))
 

@@ -2,7 +2,7 @@
 
 [← Selbstständig](selbstaendig-diagramme.md)
 
-Wer für sein Gewerbe eine Werkstatt, ein Lokal, ein Lager oder Maschinen nutzt, braucht dafür oft eine eigene Genehmigung, zusätzlich zur Gewerbeberechtigung. Die sechs Bilder folgen den §§ 74, 76a, 76b, 78, 80, 80a, 81, 358 und 359b der Gewerbeordnung (GewO) und der 2. Genehmigungsfreistellungsverordnung, Stand 30. Dezember 2026.
+Wer für sein Gewerbe eine Werkstatt, ein Lokal, ein Lager oder Maschinen nutzt, braucht dafür oft eine eigene Genehmigung, zusätzlich zur Gewerbeberechtigung. Die sechs Bilder folgen den §§ 74, 76, 76a, 76b, 78, 80, 80a, 81, 83, 358, 359b und 376 Z 73 der Gewerbeordnung (GewO) und der 2. Genehmigungsfreistellungsverordnung, Stand 30. Dezember 2026.
 
 ## Bild 1: Brauche ich eine Genehmigung?
 
@@ -64,7 +64,17 @@ Es zählt auch, was Kundschaft und Gäste verursachen können.
 
 Dieser Anhang selbst gilt erst ab 1. Jänner 2027; § 80a verweist schon jetzt auf ihn. Planen und bauen dürfen nur uneingeschränkt befugte Elektrotechniker oder Baumeister, und die Geräte sind regelmäßig zu prüfen. § 80a verlangt dem Wortlaut nach keine genehmigte Anlage.
 
-**Andere Änderungen (§ 81):** Unter anderem: Änderungen, die die Behörde zugelassen hat oder die Auflagen und Verordnungen erfüllen; der Ersatz durch gleichartige Maschinen; freigestellte Geräte; die Sanierung einer Kesselanlage; die Fortschreibung des Abfallwirtschaftskonzeptes; vorübergehende Änderungen bis sechs Wochen für eine große Kultur- oder Sportveranstaltung ohne Gefahr für Leben und Gesundheit. Änderungen, die für die Nachbarn nichts verschlechtern und niemanden gefährden, müssen Sie **vorher anzeigen**, und Sie dürfen erst nach dem Bescheid der Behörde so betreiben (§ 345 GewO).
+**Andere Änderungen (§ 81):** Keine Änderungsgenehmigung braucht unter anderem:
+
+* was die Behörde schon zugelassen hat, und Änderungen, um Auflagen, Verordnungen oder Bescheide zu erfüllen;
+* der Ersatz von Maschinen, Geräten oder Ausstattungen durch gleichartige;
+* freigestellte Geräte, sofern § 76 Abs 3 nicht entgegensteht: Sie zählen doch, wenn sie durch die Verbindung mit anderen Anlageteilen oder durch ihre Zahl gefährden, belästigen oder beeinträchtigen können;
+* die Sanierung einer Kesselanlage nach dem Luftreinhaltegesetz und die Fortschreibung des Abfallwirtschaftskonzeptes;
+* vorübergehende Änderungen bis sechs Wochen für eine große Kultur- oder Sportveranstaltung ohne Gefahr für Leben und Gesundheit;
+* Änderungen, die das Emissionsverhalten der Anlage gar nicht nachteilig beeinflussen (Lärm, Abgase und anderes, was die Anlage abgibt). Dafür ist **nichts anzuzeigen**;
+* Änderungen, die das Emissionsverhalten **zu den Nachbarn** nicht nachteilig beeinflussen und bei denen Gefahren für Menschen vermieden werden. Diese müssen Sie **vorher anzeigen** und dürfen erst nach dem Bescheid der Behörde so betreiben (§ 345 GewO).
+
+Wie sich die letzten beiden Fälle zueinander verhalten, ist nicht klar. Im Zweifel zeigen Sie vorher an.
 
 ## Was Sie wissen sollten
 
@@ -75,6 +85,9 @@ Dieser Anhang selbst gilt erst ab 1. Jänner 2027; § 80a verweist schon jetzt a
 * **Vor der Rechtskraft** (§ 78 GewO): Sie dürfen bauen und betreiben, wenn Sie die Auflagen einhalten, aber auf eigenes Risiko: Das Gericht kann die Genehmigung aufheben. Das Recht endet mit dem Erkenntnis über die Beschwerde, spätestens drei Jahre nach Zustellung; ab dem Erkenntnis gilt, was das Gericht sagt.
 * **Ob überhaupt eine Genehmigung nötig ist,** kann die Behörde auf Ihren Antrag mit Bescheid feststellen (§ 358 GewO), außer die Pflicht ist offenkundig.
 * **Unterbrechung und Ende:** Die Genehmigung erlischt, wenn der Betrieb nicht binnen sieben Jahren nach der Genehmigung aufgenommen oder mehr als sieben Jahre lang ganz unterbrochen wird (§ 80 GewO). War die alte Fünfjahresfrist vor dem 30. Oktober 2026 schon um, ist sie nicht wieder aufgelebt. Fragen Sie im Zweifel nach.
+* **Pause anzeigen:** Steht ein wesentlicher Teil des Betriebs voraussichtlich länger als ein Jahr still, zeigen Sie das und Ihre Vorkehrungen **innerhalb eines Monats nach Beginn der Pause** an (§ 80 Abs 1). Bei einer Unterbrechung durch besondere Umstände, etwa ein Unwetter, zeigen Sie sie **unverzüglich** an, wenn Sie annehmen müssen, dass Ihre Vorkehrungen nicht genügen (§ 80 Abs 2).
+* **Auflassen:** Wollen Sie die Anlage oder einen Teil davon aufgeben, zeigen Sie das und Ihre Vorkehrungen **vorher** an (§ 83 Abs 2).
+* **Alte Ladestationen, PV-Anlagen und Speicher** (vor dem 30. Oktober 2026 errichtet und betrieben) bleiben genehmigungsfrei. Sie müssen aber überprüft werden, außer Sie haben eine höchstens fünf Jahre alte Ausführungsbestätigung oder einen höchstens fünf Jahre (bei außergewöhnlicher Beanspruchung drei Jahre) alten Prüfbericht samt Dokumentation **und** halten sie zur Einsicht bereit. Die Frist ist sechs Monate, ihr Ende aber wegen eines Verweisfehlers im Gesetz unklar: Nach einer Lesart ist sie seit 19. November 2026 vorbei, nach der anderen endet sie am 29. April 2027. **Lassen Sie sofort prüfen** und halten Sie die Unterlagen bereit (§ 376 Z 73 GewO).
 
 ## Nicht im Baum
 

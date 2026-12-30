@@ -24,19 +24,20 @@
 <!-- verbot -->
 <g id="node2" class="node">
 <title>verbot</title>
-<g id="a_node2"><a xlink:href="docs/AustrianLawLean/GewO/Gastgarten76a.html#AustrianLawLean.GewO.Gastgarten76a.voraussetzungen" xlink:title="Lautes Reden, Singen, Musik verboten und an jedem Zugang angeschlagen?">
-<path fill="#f2f2f2" stroke="black" d="M466.5,-407.5C466.5,-407.5 316.25,-407.5 316.25,-407.5 310.25,-407.5 304.25,-401.5 304.25,-395.5 304.25,-395.5 304.25,-371 304.25,-371 304.25,-365 310.25,-359 316.25,-359 316.25,-359 466.5,-359 466.5,-359 472.5,-359 478.5,-365 478.5,-371 478.5,-371 478.5,-395.5 478.5,-395.5 478.5,-401.5 472.5,-407.5 466.5,-407.5"/>
-<text xml:space="preserve" text-anchor="middle" x="391.38" y="-393.05" font-family="Helvetica,sans-Serif" font-size="11.00">Lautes Reden, Singen, Musik</text>
-<text xml:space="preserve" text-anchor="middle" x="391.38" y="-379.55" font-family="Helvetica,sans-Serif" font-size="11.00">verboten und an jedem</text>
-<text xml:space="preserve" text-anchor="middle" x="391.38" y="-366.05" font-family="Helvetica,sans-Serif" font-size="11.00">Zugang angeschlagen?</text>
+<g id="a_node2"><a xlink:href="docs/AustrianLawLean/GewO/Gastgarten76a.html#AustrianLawLean.GewO.Gastgarten76a.voraussetzungen" xlink:title="Lautes Reden, Singen, Musik verboten und an jedem Zugang dauerhaft angeschlagen?">
+<path fill="#f2f2f2" stroke="black" d="M466.5,-414.25C466.5,-414.25 316.25,-414.25 316.25,-414.25 310.25,-414.25 304.25,-408.25 304.25,-402.25 304.25,-402.25 304.25,-364.25 304.25,-364.25 304.25,-358.25 310.25,-352.25 316.25,-352.25 316.25,-352.25 466.5,-352.25 466.5,-352.25 472.5,-352.25 478.5,-358.25 478.5,-364.25 478.5,-364.25 478.5,-402.25 478.5,-402.25 478.5,-408.25 472.5,-414.25 466.5,-414.25"/>
+<text xml:space="preserve" text-anchor="middle" x="391.38" y="-399.8" font-family="Helvetica,sans-Serif" font-size="11.00">Lautes Reden, Singen, Musik</text>
+<text xml:space="preserve" text-anchor="middle" x="391.38" y="-386.3" font-family="Helvetica,sans-Serif" font-size="11.00">verboten und an jedem</text>
+<text xml:space="preserve" text-anchor="middle" x="391.38" y="-372.8" font-family="Helvetica,sans-Serif" font-size="11.00">Zugang dauerhaft</text>
+<text xml:space="preserve" text-anchor="middle" x="391.38" y="-359.3" font-family="Helvetica,sans-Serif" font-size="11.00">angeschlagen?</text>
 </a>
 </g>
 </g>
 <!-- art&#45;&gt;verbot -->
 <g id="edge1" class="edge">
 <title>art&#45;&gt;verbot</title>
-<path fill="none" stroke="black" d="M473.13,-466.62C459.23,-452.62 439.32,-432.55 422.62,-415.73"/>
-<polygon fill="black" stroke="black" points="425.32,-413.49 415.79,-408.85 420.35,-418.42 425.32,-413.49"/>
+<path fill="none" stroke="black" d="M473.13,-466.62C461.05,-454.46 444.44,-437.72 429.34,-422.5"/>
+<polygon fill="black" stroke="black" points="432.21,-420.43 422.68,-415.79 427.24,-425.36 432.21,-420.43"/>
 <text xml:space="preserve" text-anchor="middle" x="460.03" y="-439.5" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
 </g>
 <!-- garten&#45;nein -->
@@ -73,8 +74,8 @@
 <!-- verbot&#45;&gt;geschuetzt -->
 <g id="edge2" class="edge">
 <title>verbot&#45;&gt;geschuetzt</title>
-<path fill="none" stroke="black" d="M371,-358.65C357.35,-342.85 339.2,-321.84 324.22,-304.5"/>
-<polygon fill="black" stroke="black" points="326.9,-302.23 317.71,-296.95 321.6,-306.81 326.9,-302.23"/>
+<path fill="none" stroke="black" d="M365.16,-351.9C352.4,-337.12 337.05,-319.35 324.09,-304.35"/>
+<polygon fill="black" stroke="black" points="326.95,-302.3 317.77,-297.02 321.66,-306.88 326.95,-302.3"/>
 <text xml:space="preserve" text-anchor="middle" x="348.38" y="-320.75" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
 </g>
 <!-- garten&#45;verbot -->
@@ -92,8 +93,8 @@
 <!-- verbot&#45;&gt;garten&#45;verbot -->
 <g id="edge7" class="edge">
 <title>verbot&#45;&gt;garten&#45;verbot</title>
-<path fill="none" stroke="black" d="M411.54,-358.65C424.13,-343.92 440.58,-324.67 454.75,-308.08"/>
-<polygon fill="black" stroke="black" points="457.11,-310.72 460.94,-300.84 451.79,-306.17 457.11,-310.72"/>
+<path fill="none" stroke="black" d="M417.31,-351.9C428.83,-338.42 442.48,-322.45 454.52,-308.36"/>
+<polygon fill="black" stroke="black" points="456.96,-310.89 460.79,-301.02 451.64,-306.34 456.96,-310.89"/>
 <text xml:space="preserve" text-anchor="middle" x="454.5" y="-320.75" font-family="Helvetica,sans-Serif" font-size="10.00">nein</text>
 </g>
 <!-- uhr -->

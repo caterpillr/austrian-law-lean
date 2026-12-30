@@ -24,7 +24,8 @@ verweist, treten selbst erst am 1. Jänner 2027 in Kraft und wurden in dieser Fa
 * **§ 78 im vereinfachten Verfahren:** § 359b Abs 4 lässt den Bescheid als Genehmigungsbescheid gelten; das Bild wendet § 78 deshalb auch auf ihn an. Rechtsprechung dazu wurde nicht gelesen.
 * **§ 80a bei nicht genehmigten Anlagen:** Der Wortlaut verlangt keine genehmigte Anlage, das Bild fragt deshalb vor der Genehmigung nach Ladestationen, PV und Speicher. Das Modell
   `aenderungFrei80a` führt den Fall vorsichtiger als ‚offen‘.
-* **§ 81 Abs 2 Z 9:** Ob eine Änderung das Emissionsverhalten gar nicht nachteilig beeinflusst, ist eine Wertung; im Zweifel führt das Bild weiter zur Frage nach der Gefährdung.
+* **§ 81 Abs 2 Z 7 und Z 9:** Z 7 spricht vom Emissionsverhalten zu den Nachbarn (Anzeige nötig, Abs 3), Z 9 von dem der Anlage (keine Anzeige). Ihr Verhältnis ist nicht geklärt; das Bild rät im
+  Zweifel zur Anzeige. Ob etwas gar nicht nachteilig ist, ist eine Wertung; bei Zweifel führt das Bild weiter zur Frage nach der Gefährdung.
 * **Übernahme:** § 80 Abs 5 sagt nur, dass der Wechsel die Genehmigung nicht berührt. Ob die Anlage noch so ist wie genehmigt, muss man selbst prüfen; das Bild fragt nur nach Stillstand, Auflassung und danach, ob alles noch wie im Bescheid ist.
 * **Sonntag und Freistellungsverordnung:** siehe `Freistellungsverordnung`.
 
@@ -77,6 +78,7 @@ inductive Blatt where
   | pvFrei
   | ungenehmigtAendern
   | ausnahmeFrei
+  | ausnahmeEmission
   | aenderungNichtNoetig
   | anzeigen
   | aenderungNoetig
@@ -110,7 +112,7 @@ structure Lage1 where
   eignung : Wertung
 
 def eignung1 : Baum Lage1 Blatt :=
-  .fragen3 "eignung" "Kann der Betrieb, auch durch\nGäste, jemanden gefährden\noder stören (Lärm, Geruch,\nVerkehr, Wasser)?" Lage1.eignung "NOR40194277" (linkP `geeignet)
+  .fragen3 "eignung" "Kann der Betrieb, auch durch\nGäste, Menschen oder fremdes\nEigentum gefährden, Nachbarn\nstören (Lärm, Geruch) oder\nSchulen, Spitäler, Verkehr,\nGewässer beeinträchtigen?" Lage1.eignung "NOR40194277" (linkP `geeignet)
     (.blatt .noetig) (.blatt .nichtNachAngaben) (.blatt .klaeren)
 
 def bild1 : Baum Lage1 Blatt :=
@@ -164,13 +166,13 @@ def bild2 : Baum Lage2 Blatt :=
 def aendernGenehmigt : Baum Lage2 Blatt :=
   .fragen2 "liste81" "Fall aus der Liste unten,\netwa gleichartiger Ersatz?" Lage2.listenfall "NOR40277601" (linkP `ausgenommen) .klaeren
     (.blatt .ausnahmeFrei)
-    (.fragen3 "emission" "Wird bei Lärm, Abgasen usw.\nüberhaupt nichts\nschlechter?" Lage2.emissionNichtSchlechter "NOR40277601" (linkP `ausgenommen)
-      (.blatt .ausnahmeFrei)
-      (.fragen3 "stoert" "Kann die Änderung jemanden\ngefährden oder mehr\nstören?" Lage2.stoert "NOR40277601" (linkP `aenderungGenehmigungspflichtig)
+    (.fragen3 "emission" "Wird am Ausstoß der Anlage\n(Lärm, Abgase usw.) überhaupt\nnichts schlechter?" Lage2.emissionNichtSchlechter "NOR40277601" (linkP `ausgenommen)
+      (.blatt .ausnahmeEmission)
+      (.fragen3 "stoert" "Kann die Änderung Menschen\noder fremdes Eigentum\ngefährden oder Nachbarn,\nSchulen, Spitäler, Verkehr,\nGewässer mehr stören?" Lage2.stoert "NOR40277601" (linkP `aenderungGenehmigungspflichtig)
         (.fragen2 "z7" "Bleiben Nachbarn gleich\nbetroffen und alles\nsicher?" Lage2.nachbarnGleich "NOR40277601" (linkP `ausgenommen) .klaeren
           (.blatt .anzeigen) (.blatt .aenderungNoetig))
         (.blatt .aenderungNichtNoetig) (.blatt .klaeren))
-      (.fragen3 "stoert" "Kann die Änderung jemanden\ngefährden oder mehr\nstören?" Lage2.stoert "NOR40277601" (linkP `aenderungGenehmigungspflichtig)
+      (.fragen3 "stoert" "Kann die Änderung Menschen\noder fremdes Eigentum\ngefährden oder Nachbarn,\nSchulen, Spitäler, Verkehr,\nGewässer mehr stören?" Lage2.stoert "NOR40277601" (linkP `aenderungGenehmigungspflichtig)
         (.fragen2 "z7" "Bleiben Nachbarn gleich\nbetroffen und alles\nsicher?" Lage2.nachbarnGleich "NOR40277601" (linkP `ausgenommen) .klaeren
           (.blatt .anzeigen) (.blatt .aenderungNoetig))
         (.blatt .aenderungNichtNoetig) (.blatt .klaeren)))
@@ -245,7 +247,7 @@ structure Lage5 where
 
 def bild5 : Baum Lage5 Blatt :=
   .fragen2 "art" "Nur Essen und Trinken,\nhöchstens 75 Plätze?" Lage5.art "NOR40263413" (linkG `voraussetzungen) .klaeren
-    (.fragen2 "verbot" "Lautes Reden, Singen, Musik\nverboten und an jedem\nZugang angeschlagen?" Lage5.verbot "NOR40263413" (linkG `voraussetzungen) .klaeren
+    (.fragen2 "verbot" "Lautes Reden, Singen, Musik\nverboten und an jedem\nZugang dauerhaft\nangeschlagen?" Lage5.verbot "NOR40263413" (linkG `voraussetzungen) .klaeren
       (.fragen2 "geschuetzt" "Sind Nachbarn, Umwelt und\nVerkehr nach der Planung\ngeschützt?" Lage5.geschuetzt "NOR40263413" (linkG `voraussetzungen) .klaeren
         (.fragen2 "uhr" "Halten Sie die bei Ihnen\ngeltende Zeit ein (Verordnung\nder Gemeinde, sonst an der\nStraße 8 bis 23, sonst\n9 bis 22 Uhr)?" Lage5.zeiten "NOR40263413" (linkG `betrieb) .klaeren
           (.blatt .gartenFrei) (.blatt .gartenLaenger))
@@ -256,7 +258,7 @@ def bild5 : Baum Lage5 Blatt :=
 def Blatt.kasten : Blatt → Kasten
   | .keineAnlage => ⟨"keine-anlage", "Keine Betriebsanlage nach\nder Gewerbeordnung. Andere\nGesetze gelten daneben.", .ende, "NOR40194277", linkP `betriebsanlage⟩
   | .klaeren => ⟨"klaeren", "Offen: Bei der Behörde\nfragen, notfalls Feststellung\nbeantragen (§ 358). Bis dahin\nnicht bauen, nicht betreiben.", .ende, "NOR40194277", linkP `geeignet⟩
-  | .ladestationFrei => ⟨"lade-frei", "Keine Genehmigung. Planen\nund bauen nur uneinge-\nschränkt befugte Elektro-\ntechniker oder Baumeister,\nregelmäßig prüfen.", .ende, "NOR40281318", linkP `freigestellt⟩
+  | .ladestationFrei => ⟨"lade-frei", "Keine Genehmigung. Planen\nund bauen nur uneinge-\nschränkt befugte Elektro-\ntechniker oder Baumeister,\nregelmäßig prüfen. Geräte\nvon vor dem 30.10.2026:\nPrüfpflicht, siehe unten.", .ende, "NOR40281318", linkP `freigestellt⟩
   | .gastgartenBild => ⟨"zum-garten", "Weiter mit Bild 6.", .ende, "NOR40263413", linkG `betrieb⟩
   | .verordnungFrei => ⟨"vo-frei", "Keine Genehmigung nach der\nVerordnung, solange alle\nBedingungen gelten. Baurecht\nund Gewerbe gelten daneben.", .ende, "NOR40204703", linkF `frei⟩
   | .noetig => ⟨"noetig", "Genehmigung nötig. Ohne sie\nnicht bauen, nicht betreiben.\nWeiter mit Bild 4.", .ende, "NOR40194277", linkP `genehmigungspflichtig⟩
@@ -265,10 +267,11 @@ def Blatt.kasten : Blatt → Kasten
   | .erloschenOffen => ⟨"erloschen", "Offen: Die Genehmigung kann\nerloschen sein. Vor dem\nÖffnen bei der Behörde\nklären.", .ende, "NOR40281311", linkE `erloschenWegenUnterbrechung⟩
   | .weiterGilt => ⟨"weiter-gilt", "Die Genehmigung gilt weiter,\nauch für Sie als neue Person.\nAuflagen einhalten.", .ende, "NOR40281311", linkE `erloschenWegenUnterbrechung⟩
   | .aendernWeiter => ⟨"weiter-aendern", "Sie ändern etwas:\nweiter mit Bild 3.", .ende, "NOR40277601", linkP `aenderungGenehmigungspflichtig⟩
-  | .ladeAendernFrei => ⟨"lade-aendern-frei", "Keine Genehmigung. Planen\nund bauen nur uneinge-\nschränkt befugte Elektro-\ntechniker oder Baumeister,\nregelmäßig prüfen.", .ende, "NOR40281319", linkP `freigestellt⟩
-  | .pvFrei => ⟨"pv-frei", "Keine Genehmigung. Planen\nund bauen nur uneinge-\nschränkt befugte Elektro-\ntechniker oder Baumeister,\nregelmäßig prüfen.", .ende, "NOR40281319", linkP `freigestellt⟩
+  | .ladeAendernFrei => ⟨"lade-aendern-frei", "Keine Genehmigung für diese\nErgänzung. Planen und bauen\nnur uneingeschränkt befugte\nElektrotechniker oder Bau-\nmeister, regelmäßig prüfen.\nOb die Anlage selbst eine\nGenehmigung braucht: Bild 1.\nAlte Geräte: siehe unten.", .ende, "NOR40281319", linkP `freigestellt⟩
+  | .pvFrei => ⟨"pv-frei", "Keine Genehmigung für diese\nErgänzung. Planen und bauen\nnur uneingeschränkt befugte\nElektrotechniker oder Bau-\nmeister, regelmäßig prüfen.\nOb die Anlage selbst eine\nGenehmigung braucht: Bild 1.\nAlte Geräte: siehe unten.", .ende, "NOR40281319", linkP `freigestellt⟩
   | .ungenehmigtAendern => ⟨"ungenehmigt", "Nicht genehmigt oder unklar:\nDie ganze Anlage, so wie sie\ndanach ist, wie neu prüfen:\nBild 1.", .ende, "NOR40194277", linkP `genehmigungspflichtig⟩
   | .ausnahmeFrei => ⟨"ausnahme", "Keine Änderungsgenehmigung.\nBaurecht gilt daneben.", .ende, "NOR40277601", linkP `ausgenommen⟩
+  | .ausnahmeEmission => ⟨"ausnahme-emission", "Keine Änderungsgenehmigung\nund keine Anzeige, wenn\nwirklich nichts schlechter\nwird. Im Zweifel vorher\nanzeigen.", .ende, "NOR40277601", linkP `ausgenommen⟩
   | .aenderungNichtNoetig => ⟨"aendern-frei", "Keine Genehmigung, wenn das\nsicher stimmt. Im Zweifel\nfragen.", .ende, "NOR40277601", linkP `aenderungGenehmigungspflichtig⟩
   | .anzeigen => ⟨"anzeigen", "Vorher anzeigen. Erst nach\ndem Bescheid der Behörde\nso betreiben.", .ende, "NOR40263419", linkA `betriebDerAenderungErlaubt⟩
   | .aenderungNoetig => ⟨"aendern-noetig", "Änderungsgenehmigung nötig.\nVorher nicht ändern und\nnicht so betreiben.\nWeiter mit Bild 4.", .ende, "NOR40277601", linkP `aenderungGenehmigungspflichtig⟩
@@ -452,8 +455,8 @@ theorem betrieb_jedes_blatt :
       lage2 true false false false false false false].map (auswerten · bild2) = [.neueAnlage, .erloschenOffen, .weiterGilt, .aendernWeiter] ∧
     [lage2 true false false false false false false true, lage2 true false false false false false false false true true, lage2 false false false false false false false,
       lage2 true false false true false false false, lage2 true false false false false false false, lage2 true false false false false true true,
-      lage2 true false false false false true false].map (auswerten · bild2b) =
-      [.ladeAendernFrei, .pvFrei, .ungenehmigtAendern, .ausnahmeFrei, .aenderungNichtNoetig, .anzeigen, .aenderungNoetig] ∧
+      lage2 true false false false false true false, lage2 true false false false true false false].map (auswerten · bild2b) =
+      [.ladeAendernFrei, .pvFrei, .ungenehmigtAendern, .ausnahmeFrei, .aenderungNichtNoetig, .anzeigen, .aenderungNoetig, .ausnahmeEmission] ∧
     [lage3 true false false, lage3 false true false, ⟨.offen, .ja, .ja⟩].map (auswerten · bild3) = [.ordentlich, .vereinfacht, .behoerdeEntscheidet] ∧
     [lage4 false false false false, lage4 true true false false, lage4 true false true false, lage4 true false false false].map (auswerten · bild4) =
       [.warten, .darf, .vorRechtskraft, .nichtVorRechtskraft] ∧
