@@ -2,7 +2,7 @@ import AustrianLawLean.Altersgrenzen.Uebersicht
 import AustrianLawLean.TirBSFG.Fortbildung
 
 /-!
-# Übersicht „Altersgrenzen“: Fortbildung der Tiroler Bergsportführer
+# Übersicht ‚Altersgrenzen‘: Fortbildung der Tiroler Bergsportführer
 
 Zeilen der Seite `site/beitraege/altersgrenzen/TirBSFG.md`, gebunden an `TirBSFG.Fortbildung`.
 
