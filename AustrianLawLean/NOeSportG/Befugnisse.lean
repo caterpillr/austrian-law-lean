@@ -64,14 +64,13 @@ Schischulbewilligungen; sie wären eine Eingabe.
 ## Nicht modelliert
 
 * § 14 (Begriff der Erwerbsmäßigkeit; nur mittelbar über § 27 genannt).
-* § 15a (Gesellschaften, Geschäftsführer), § 16 (Schischulgebiet), § 17 (Verfahren, Unterlagen nicht älter als drei Monate, Anhörung
-  der Gemeinden), § 18 (Anzeigepflichten, Verantwortung, Befähigung der Schilehrer), § 19 (Vertreter), § 21 (Erlöschen und Entziehung der Bewilligung).
-* § 20 (Fortbetriebsrecht nach dem Tod, Fristen von zwei Monaten und fünf Wintersaisonen, Geschäftsführer-Monat): Fristen sind nicht über den
-  Fristen-Baustein gerechnet; Modellierung ausstehend.
+* § 15a (Gesellschaften, Geschäftsführer), § 16 (Schischulgebiet). §§ 17 bis 21 (Verfahren, Anzeigen, Vertreter, Fortbetrieb,
+  Entziehung) stehen in `NOeSportG.Fortbetrieb`.
 * § 26 Abs 2 (Ausbildungsinhalte, Katalog) und Abs 3 (Verordnung der Landesregierung, nicht gelesen); § 26 Abs 1 nur als notwendige Bedingung (siehe `schilehrerNichtAusgeschlossen`).
 * § 26a (Sorgfalt im Wintersport, allgemein), § 26c (Helmpflicht Radsport).
-* §§ 22 bis 25 (NÖ Schilehrerverband), § 27 (Begriff der Bergführertätigkeit), § 28 Abs 2 bis 5 (Anlage A.7, Niederlassung in anderen Staaten), §§ 29, 30 (Fortbildung, Erlöschen).
-* §§ 30a bis 30i (Berufsanerkennung nach EU-Recht), § 31 (Ehrungen), § 32 (Strafen bis 2.200 Euro), § 35, § 36 (Schlussbestimmungen).
+* §§ 22 bis 25 (NÖ Schilehrerverband), § 27 (Begriff der Bergführertätigkeit), § 28 Abs 2 und 3 (Anlage A.7), §§ 29, 30 (Fortbildung,
+  Erlöschen). § 28 Abs 4 und 5 sowie §§ 30a, 30b stehen in `NOeSportG.Anerkennung`, §§ 30c bis 30h in `NOeSportG.Berufsausweis`.
+* § 30i (Abwicklung über IMI), § 31 (Ehrungen), § 32 (Strafen bis 2.200 Euro), § 35, § 36 (Schlussbestimmungen).
 
 ## Gleichheit der Gründe
 
