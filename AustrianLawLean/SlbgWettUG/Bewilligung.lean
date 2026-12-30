@@ -91,7 +91,7 @@ Zu diesen Bestimmungen ist keine Entscheidung gefunden (RIS, VwGH und LVwG, Norm
 * § 10 Abs 3 (Anerkennung fremder Berufsqualifikationen nach dem BQ-AnerG).
 * § 11 Abs 2 bis Abs 6, soweit nicht oben: Unterlagen, Bescheidinhalt, Auflagen, Mitteilungen.
 * § 12 Abs 5 (Genehmigung des neuen Betriebsleiters: § 11 Abs 2, 3 und 6 sinngemäß).
-* § 32b: ob die Behörde diese Art der Zustellung wählt (Ermessen) und ob die Person Rechtserwerber oder Beteiligte ist.
+* § 32b: ob die Behörde diese Art der Zustellung wählt (Ermessen) und wer Rechtserwerber oder Beteiligte ist (Eingabe).
 * § 38: Übergangsrecht zum Inkrafttreten 2017 (Bewilligungen nach dem Buchmacher- und Totalisateurgesetz, Wettterminals,
   Wettvermittler, Anträge und anhängige Verfahren).
 * @nicht-modelliert 20001086/p10/abs3: Anerkennung fremder Qualifikationen nach dem BQ-AnerG.
@@ -345,9 +345,10 @@ inductive ZustellArt where
 
 /-- @key 20001086/p32b
     § 32b: Gilt das Dokument am `stichtag` kraft Fiktion als zugestellt? `ausgangstag` ist die Übergabe an den Zustelldienst (Z 1)
-    bzw. die Kundmachung an der Amtstafel (Z 2). `nein` heißt nur, dass § 32b die Zustellung (noch) nicht bewirkt. Vor dem
+    bzw. die Kundmachung an der Amtstafel (Z 2). `erwerberOderBeteiligter`: die Person ist Rechtserwerber oder Beteiligte eines
+    Verfahrens (nur an sie richtet sich § 32b). `nein` heißt nur, dass § 32b die Zustellung (noch) nicht bewirkt. Vor dem
     1. Mai 2023 `offen`. -/
-def zustellungFingiert (art : ZustellArt) (keineInlandAbgabestelle keinInlandBevollmaechtigter adresseBekannt : Wertung)
+def zustellungFingiert (art : ZustellArt) (erwerberOderBeteiligter keineInlandAbgabestelle keinInlandBevollmaechtigter adresseBekannt : Wertung)
     (ausgangstag stichtag : Datum) : Wertung :=
   if Datum.lt ausgangstag ⟨2023, 5, 1⟩ then .offen
   else
@@ -359,17 +360,25 @@ def zustellungFingiert (art : ZustellArt) (keineInlandAbgabestelle keinInlandBev
         Wertung.und (Wertung.nicht adresseBekannt)
           (if Datum.lt stichtag (Datum.plusTage ausgangstag 14) then .nein
            else if Datum.le stichtag (Datum.plusTage ausgangstag 14) then .offen else .ja)
-    Wertung.und keineInlandAbgabestelle (Wertung.und keinInlandBevollmaechtigter frist)
+    Wertung.und erwerberOderBeteiligter (Wertung.und keineInlandAbgabestelle (Wertung.und keinInlandBevollmaechtigter frist))
 
 /-- Übersendung: am vierzehnten Tag nach der Übergabe; Kundmachung: sicher erst am fünfzehnten; wer eine inländische
     Abgabestelle hat, fällt nicht unter § 32b. -/
 theorem slbg_zustellfiktion_zwei_wochen :
-    zustellungFingiert .uebersendung .ja .ja .ja ⟨2026, 10, 1⟩ ⟨2026, 10, 14⟩ = .nein ∧
-    zustellungFingiert .uebersendung .ja .ja .ja ⟨2026, 10, 1⟩ ⟨2026, 10, 15⟩ = .ja ∧
-    zustellungFingiert .kundmachung .ja .ja .nein ⟨2026, 10, 1⟩ ⟨2026, 10, 15⟩ = .offen ∧
-    zustellungFingiert .kundmachung .ja .ja .nein ⟨2026, 10, 1⟩ ⟨2026, 10, 16⟩ = .ja ∧
-    zustellungFingiert .kundmachung .ja .ja .ja ⟨2026, 10, 1⟩ ⟨2026, 11, 1⟩ = .nein ∧
-    zustellungFingiert .uebersendung .nein .ja .ja ⟨2026, 10, 1⟩ ⟨2026, 11, 1⟩ = .nein := by
+    zustellungFingiert .uebersendung .ja .ja .ja .ja ⟨2026, 10, 1⟩ ⟨2026, 10, 14⟩ = .nein ∧
+    zustellungFingiert .uebersendung .ja .ja .ja .ja ⟨2026, 10, 1⟩ ⟨2026, 10, 15⟩ = .ja ∧
+    zustellungFingiert .kundmachung .ja .ja .ja .nein ⟨2026, 10, 1⟩ ⟨2026, 10, 15⟩ = .offen ∧
+    zustellungFingiert .kundmachung .ja .ja .ja .nein ⟨2026, 10, 1⟩ ⟨2026, 10, 16⟩ = .ja ∧
+    zustellungFingiert .kundmachung .ja .ja .ja .ja ⟨2026, 10, 1⟩ ⟨2026, 11, 1⟩ = .nein ∧
+    zustellungFingiert .uebersendung .ja .nein .ja .ja ⟨2026, 10, 1⟩ ⟨2026, 11, 1⟩ = .nein ∧
+    zustellungFingiert .uebersendung .nein .ja .ja .ja ⟨2026, 10, 1⟩ ⟨2026, 11, 1⟩ = .nein := by
   decide +kernel
+
+/-- § 32b gilt ab dem 1. Mai 2023; am vierzehnten Tag nach der Kundmachung ist es offen. -/
+example : zustellungFingiert .uebersendung .ja .ja .ja .ja ⟨2023, 5, 1⟩ ⟨2023, 5, 15⟩ = .ja ∧
+    zustellungFingiert .uebersendung .ja .ja .ja .ja ⟨2023, 4, 30⟩ ⟨2023, 6, 1⟩ = .offen ∧
+    zustellungFingiert .kundmachung .ja .ja .ja .nein ⟨2026, 10, 1⟩ ⟨2026, 10, 14⟩ = .nein ∧
+    zustellungFingiert .kundmachung .ja .nein .ja .nein ⟨2026, 10, 1⟩ ⟨2026, 11, 1⟩ = .nein ∧
+    zustellungFingiert .kundmachung .ja .ja .nein .nein ⟨2026, 10, 1⟩ ⟨2026, 11, 1⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.SlbgWettUG

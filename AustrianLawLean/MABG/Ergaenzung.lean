@@ -294,6 +294,8 @@ structure Fachdienst where
   dienstverhaeltnis : Bool
   /-- Abs 1 bis 5: Die Tätigkeit ist eine der früher ausgeübten bzw. von der Berechtigung erfassten („diese Tätigkeiten“). -/
   erfassteTaetigkeit : Bool
+  /-- Die Berufsberechtigung bzw. die ausgestellte Berechtigung besteht noch (nicht entzogen oder sonst weggefallen). -/
+  berechtigungBesteht : Bool
 
 /-- @key 20007997/p38/abs1
 
@@ -319,15 +321,19 @@ def weiterBis (p : Fachdienst) : Option Datum :=
 
 Steht § 38 der Tätigkeit am `stichtag` nicht entgegen? Ohne ärztliche Anordnung oder außerhalb eines solchen
 Dienstverhältnisses `nein`, mit Bewilligung (Abs 2, 4 oder 5) `offen`. Mit Bewilligung auch nach den Übergangsfristen; das
-Modell prüft nur, dass sie ausgestellt wurde, nicht ihre Voraussetzungen. -/
+Modell prüft nur, dass sie ausgestellt wurde, nicht ihre Voraussetzungen. Ist die Berechtigung nicht mehr aufrecht
+(`berechtigungBesteht`), wird aus `ja` `offen`: Die Regeln über ihren Verlust stehen nicht in § 38. -/
 def fachdienstTaetigW (stichtag : Datum) (p : Fachdienst) : Wertung :=
   if Datum.lt stichtag ⟨2013, 1, 1⟩ then offen
   else if !p.erfassteTaetigkeit then nein
   else if !(p.aerztlicheAnordnung && p.dienstverhaeltnis) then (if p.bewilligung then offen else nein)
-  else if p.bewilligung then ja
-  else match weiterBis p with
-    | some e => ofBool (Datum.le stichtag e)
-    | none => nein
+  else
+    let r : Wertung :=
+      if p.bewilligung then ja
+      else match weiterBis p with
+        | some e => ofBool (Datum.le stichtag e)
+        | none => nein
+    if r = ja && !p.berechtigungBesteht then offen else r
 
 /-- @key 20007997/p38/abs4/z2
 @key 20007997/p38/abs6
@@ -337,7 +343,7 @@ def pruefungNochW (stichtag : Datum) : Wertung :=
   if Datum.lt stichtag ⟨2013, 1, 1⟩ then offen else ofBool (Datum.le stichtag ⟨2016, 12, 31⟩)
 
 def musterFachdienst : Fachdienst :=
-  { berechtigt2013 := true, monate := 36, bewilligung := false, aerztlicheAnordnung := true, dienstverhaeltnis := true, erfassteTaetigkeit := true }
+  { berechtigt2013 := true, monate := 36, bewilligung := false, aerztlicheAnordnung := true, dienstverhaeltnis := true, erfassteTaetigkeit := true, berechtigungBesteht := true }
 
 example : fachdienstTaetigW ⟨2015, 1, 1⟩ musterFachdienst = ja ∧ fachdienstTaetigW ⟨2016, 12, 31⟩ musterFachdienst = ja ∧
     fachdienstTaetigW ⟨2017, 1, 1⟩ musterFachdienst = nein ∧
@@ -349,7 +355,9 @@ example : fachdienstTaetigW ⟨2015, 1, 1⟩ musterFachdienst = ja ∧ fachdiens
     fachdienstTaetigW ⟨2015, 1, 1⟩ { musterFachdienst with erfassteTaetigkeit := false } = nein ∧
     fachdienstTaetigW ⟨2015, 1, 1⟩ { musterFachdienst with dienstverhaeltnis := false } = nein ∧
     fachdienstTaetigW ⟨2026, 12, 30⟩ { musterFachdienst with bewilligung := true, dienstverhaeltnis := false } = offen ∧
-    fachdienstTaetigW ⟨2015, 1, 1⟩ { musterFachdienst with berechtigt2013 := false } = nein := by decide +kernel
+    fachdienstTaetigW ⟨2015, 1, 1⟩ { musterFachdienst with berechtigt2013 := false } = nein ∧
+    fachdienstTaetigW ⟨2015, 1, 1⟩ { musterFachdienst with berechtigungBesteht := false } = offen ∧
+    fachdienstTaetigW ⟨2017, 1, 1⟩ { musterFachdienst with berechtigungBesteht := false } = nein := by decide +kernel
 
 example : pruefungNochW ⟨2016, 12, 31⟩ = ja ∧ pruefungNochW ⟨2017, 1, 1⟩ = nein := by decide
 
@@ -408,18 +416,6 @@ example : sportAntragW ⟨2014, 6, 30⟩ musterSport = ja ∧ sportAntragW ⟨20
 
 /-! ## Strafen (§ 41) -/
 
-/-- Die Taten des § 41 Abs 1 und 2. -/
-inductive Tat where
-  /-- Abs 1 Z 1: Tätigkeit ohne Berechtigung. -/
-  | ohneBerechtigung
-  /-- Abs 1 Z 2: Heranziehen Unberechtigter. -/
-  | heranziehen
-  /-- Abs 2 Z 1: unbefugte Berufsbezeichnung. -/
-  | berufsbezeichnung
-  /-- Abs 2 Z 2 und 3: Verstoß gegen genannte Gebote oder Verordnungen. -/
-  | pflichtverletzung
-  deriving DecidableEq, Repr
-
 /-- Beginn der gelesenen Fassung des § 41 (`NOR40264090`). -/
 def strafFassungAb : Datum := ⟨2025, 1, 1⟩
 
@@ -427,32 +423,20 @@ def strafFassungAb : Datum := ⟨2025, 1, 1⟩
 @key 20007997/p41/abs2
 @key 20007997/p41/abs3
 
-Höchste Geldstrafe in Cent am `tattag`: 5 000 Euro, auch für den Versuch (`versuch` ändert den Rahmen nicht). `none` vor dem
+Höchste Geldstrafe in Cent am `tattag`: 5 000 Euro, für jede Tat der Abs 1 und 2 und auch für den Versuch (Abs 3). `none` vor dem
 1. 1. 2025 und wenn die Tat gerichtlich strafbar sein könnte (`gerichtlichStrafbar` nicht `nein`): § 41 sagt dazu nichts, aber
 nach § 22 Abs 1 VStG (`NOR40147707`) ist sie dann keine Verwaltungsübertretung oder es steht offen. -/
-def hoechststrafe (tattag : Datum) (gerichtlichStrafbar : Wertung) (_t : Tat) (_versuch : Bool) : Option Int :=
+def hoechststrafe (tattag : Datum) (gerichtlichStrafbar : Wertung) : Option Int :=
   if Datum.lt tattag strafFassungAb then none
   else if gerichtlichStrafbar = nein then some 500000 else none
 
-example : hoechststrafe ⟨2026, 12, 30⟩ nein .ohneBerechtigung false = some 500000 ∧
-    hoechststrafe ⟨2026, 12, 30⟩ nein .heranziehen true = some 500000 ∧
-    hoechststrafe ⟨2026, 12, 30⟩ offen .ohneBerechtigung false = none ∧
-    hoechststrafe ⟨2026, 12, 30⟩ ja .ohneBerechtigung false = none ∧
-    hoechststrafe ⟨2024, 12, 31⟩ nein .berufsbezeichnung false = none ∧
-    hoechststrafe ⟨2025, 1, 1⟩ nein .pflichtverletzung false = some 500000 := by decide
+example : hoechststrafe ⟨2026, 12, 30⟩ nein = some 500000 ∧
+    hoechststrafe ⟨2026, 12, 30⟩ offen = none ∧
+    hoechststrafe ⟨2026, 12, 30⟩ ja = none ∧
+    hoechststrafe ⟨2024, 12, 31⟩ nein = none ∧
+    hoechststrafe ⟨2025, 1, 1⟩ nein = some 500000 := by decide
 
-/-- Ausgewiesen (`rfl`): Der Versuch hat denselben Strafrahmen wie die vollendete Tat. -/
-theorem versuch_gleicher_rahmen_mab (d : Datum) (g : Wertung) (t : Tat) :
-    hoechststrafe d g t true = hoechststrafe d g t false := rfl
-
-example : hoechststrafe ⟨2026, 12, 30⟩ nein .heranziehen true = hoechststrafe ⟨2026, 12, 30⟩ nein .heranziehen false :=
-  versuch_gleicher_rahmen_mab _ _ _
-
-/-- Ausgewiesen (`rfl`): Alle Taten des § 41 haben denselben Höchstbetrag. -/
-theorem alle_taten_gleicher_rahmen_mab (d : Datum) (g : Wertung) (t u : Tat) (v : Bool) :
-    hoechststrafe d g t v = hoechststrafe d g u v := rfl
-
-example : hoechststrafe ⟨2026, 12, 30⟩ nein .heranziehen false = hoechststrafe ⟨2026, 12, 30⟩ nein .pflichtverletzung false :=
-  alle_taten_gleicher_rahmen_mab _ _ _ _ _
+/-- Vor dem 1. Jänner 2013 offen, ab diesem Tag gerechnet. -/
+example : fachdienstTaetigW ⟨2013, 1, 1⟩ musterFachdienst = ja := by decide +kernel
 
 end AustrianLawLean.MABG.Ergaenzung

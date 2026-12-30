@@ -52,4 +52,13 @@ theorem frage_salzburg_zuverlaessigkeit :
     grundZ1 ⟨3, 0, 0, .nein, .nein⟩ = .nein := by
   decide
 
+/-- **Frage:** Darf ein Wettbüro in Salzburg eine Wette auf ein Spiel der dritten Fußballliga annehmen, in dem überwiegend
+    Amateure spielen?
+    **Antwort:** Nein. Die Ligagrenze lässt Fußball bis zur dritten Liga zu, Spiele mit überwiegend Amateuren bleiben aber
+    verboten. Nehmen Sie als Wettunternehmen solche Wetten nicht an (§ 15 Z 7 Salzburger Wettunternehmergesetz). -/
+theorem frage_salzburg_amateurfussball :
+    verboteneWette
+      { musterWette with fussballLiga := some 3, amateureOderJugend := .ja } ⟨2026, 12, 30⟩ = .ja := by
+  decide
+
 end AustrianLawLean.Fragen.WettenSalzburgKunden

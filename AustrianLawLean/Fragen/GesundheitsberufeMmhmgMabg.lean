@@ -42,10 +42,10 @@ theorem frage_aufschulung :
     von bis zu 5 000 Euro bringen?
     **Antwort:** Ja, sofern die Tat nicht gerichtlich strafbar ist (§ 41 Abs 1 Medizinische Assistenzberufe-Gesetz, § 22 Abs 1 Verwaltungsstrafgesetz). -/
 theorem frage_strafe_mab :
-    MABG.Ergaenzung.hoechststrafe ⟨2026, 12, 30⟩ Wertung.nein .ohneBerechtigung false = some 500000 := by decide
+    MABG.Ergaenzung.hoechststrafe ⟨2026, 12, 30⟩ Wertung.nein = some 500000 := by decide
 
-/-- **Frage:** Sie sind in Österreich als Trainingstherapeutin tätig und haben in fünf Jahren 50 Stunden Fortbildung
-    besucht. Reicht das?
+/-- **Frage:** Sie sind in Österreich als Trainingstherapeutin tätig und haben in den fünf Jahren bis Ende 2029
+    50 Stunden Fortbildung besucht. Reicht das?
     **Antwort:** Nein. Für die Trainingstherapie sind es mindestens 60 Stunden je fünf Jahre (§ 29h Abs 1 Medizinische
     Assistenzberufe-Gesetz). -/
 theorem frage_fortbildung_training :

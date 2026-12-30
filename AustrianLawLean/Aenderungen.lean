@@ -1,3 +1,7 @@
+import AustrianLawLean.ADBG.Ausnahmegenehmigung
+import AustrianLawLean.ADBG.Grenzmengen
+import AustrianLawLean.ADBG.Pflichten
+import AustrianLawLean.ADBG.Verfahren
 import AustrianLawLean.EStG.Aktivitaetsfreibetrag
 import AustrianLawLean.EStG.SonstigeEinkuenfte
 import AustrianLawLean.EStG.Arbeitgeberleistungen
@@ -927,5 +931,39 @@ theorem test_eag_marktpraemie_2027 :
 theorem test_eag56_neu :
     EAG.Investitionszuschuss.neuesRecht ⟨2026, 12, 31⟩ = false ∧
     EAG.Investitionszuschuss.neuesRecht ⟨2027, 1, 1⟩ = true := by decide
+
+/-- ADBG 2027 (BGBl I 132/2026), Stichtag 1. 1. 2027: Überprüfung binnen 21 statt 28 Tagen. -/
+theorem test_adbg_ueberpruefung :
+    ADBG.Verfahren.begehrensfristTage .entscheidungOeadr ⟨2026, 12, 31⟩ = some 28 ∧
+    ADBG.Verfahren.begehrensfristTage .entscheidungOeadr ⟨2027, 1, 1⟩ = some 21 := by decide
+
+/-- ADBG 2027: Äußerung binnen zwei statt vier Wochen. -/
+theorem test_adbg_aeusserung :
+    ADBG.Verfahren.aeusserungRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 3, 3⟩ ⟨2027, 3, 31⟩ = Grundlagen.Wertung.Wertung.ja ∧
+    ADBG.Verfahren.aeusserungRechtzeitig ⟨2027, 1, 1⟩ ⟨2027, 3, 3⟩ ⟨2027, 3, 31⟩ = Grundlagen.Wertung.Wertung.nein := by decide +kernel
+
+/-- ADBG 2027: erster Verfahrensschritt der Rechtskommission binnen 56 statt 42 Tagen. -/
+theorem test_adbg_erster_schritt :
+    ADBG.Verfahren.ersterSchrittRechtzeitig .rechtskommission ⟨2026, 12, 31⟩ ⟨2027, 3, 1⟩ ⟨2027, 4, 20⟩ ≠
+    ADBG.Verfahren.ersterSchrittRechtzeitig .rechtskommission ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 4, 20⟩ := by decide +kernel
+
+/-- ADBG 2027: neue Ziffern, die eine Ausnahmegenehmigung als Verstoß ausschließt. -/
+theorem test_adbg_ziffern :
+    ADBG.Ausnahmegenehmigung.ausnahmeZiffern ⟨2026, 12, 31⟩ ≠
+    ADBG.Ausnahmegenehmigung.ausnahmeZiffern ⟨2027, 1, 1⟩ := by decide
+
+/-- ADBG 2027: Mannschaftstraining während der Sperre ab 2027 auch ohne Prognose. -/
+theorem test_adbg_training :
+    ADBG.Pflichten.trainingGestattungZulaessig true ⟨2026, 12, 31⟩ ⟨2027, 1, 1⟩ ⟨2027, 12, 31⟩ ⟨2027, 11, 1⟩ false Grundlagen.Wertung.Wertung.offen ≠
+    ADBG.Pflichten.trainingGestattungZulaessig true ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 12, 31⟩ ⟨2027, 11, 1⟩ false Grundlagen.Wertung.Wertung.offen := by decide +kernel
+
+/-- ADBG 2027: Rückkehrmeldung im Basissegment entfällt. -/
+theorem test_adbg_rueckkehr :
+    ADBG.Pflichten.rueckkehrMeldungNoetig (some .basis) ⟨2026, 1, 1⟩ ⟨2026, 12, 31⟩ = Grundlagen.Wertung.Wertung.ja ∧
+    ADBG.Pflichten.rueckkehrMeldungNoetig (some .basis) ⟨2027, 1, 1⟩ ⟨2027, 9, 1⟩ = Grundlagen.Wertung.Wertung.nein := by decide
+
+/-- ADBG 2027 § 28 Abs 2: Vorschriftswidrigkeit ab 2027 unerheblich. -/
+theorem test_adbg_uebergang :
+    ADBG.Uebergang.neuesRecht ⟨2026, 12, 31⟩ = false ∧ ADBG.Uebergang.neuesRecht ⟨2027, 1, 1⟩ = true := by decide
 
 end AustrianLawLean.Aenderungen

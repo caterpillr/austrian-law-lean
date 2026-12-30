@@ -42,7 +42,7 @@ Inkrafttreten: Das dritte folgende Jahr ist 2006, das vierte 2007, das zweite 20
 des 31. Dezember 2007 (`NOR40037494`, `NOR40043038`, `NOR40058769`); seit dem 31. März 2006 nennt er 2009. Abs 7 verlangte
 bis zum 12. Dezember 2004 zusätzlich den Nachweis durch Abrechnung mit den gesetzlichen Krankenversicherungsträgern (in den
 zwei Fassungen verschieden gefasst; die Worte hat der VfGH mit Erkenntnis vom 30. September 2004, G 21/04, aufgehoben, nach
-VwGH 2005/11/0002); `heilmasseurTaetigW` rechnet erst ab dem 1. Juli 2018. In §§ 36, 78 und 81 ist der hier
+VwGH 2005/11/0002); `heilmasseurBerechtigtW` rechnet erst ab dem 1. Juli 2018. In §§ 36, 78 und 81 ist der hier
 verwendete Teil (Weg nach Z 4 oder Z 5, Strafrahmen 5 000 Euro, Übergangsfrist) in den gelesenen alten Fassungen gleich.
 
 ## Rechtsprechung
@@ -73,7 +73,7 @@ nennt nur den Nachweis der qualifizierten Leistungserbringung.
 Aufschulung nur dann in Frage kommt, wenn diese (neben dem Nachweis einer qualifizierten Leistungserbringung) die
 Voraussetzungen des § 84 Abs. 1 bzw. Abs. 2 MMHmG erfüllen«
 
-**Modell:** `heilmasseurTaetigW` folgt dem VwGH; `abs7Wortlaut` rechnet nur den Wortlaut, ein Beispiel zeigt den Unterschied.
+**Modell:** `heilmasseurBerechtigtW` folgt dem VwGH; `abs7Wortlaut` rechnet nur den Wortlaut, ein Beispiel zeigt den Unterschied.
 
 ## Lesarten
 
@@ -100,7 +100,7 @@ Voraussetzungen des § 84 Abs. 1 bzw. Abs. 2 MMHmG erfüllen«
 ## Nicht modelliert
 
 * @nicht-modelliert 20002351/p46/abs1/satz1: Meldung an die Bezirksverwaltungsbehörde als solche (Verfahrensschritt).
-* @nicht-modelliert 20002351/p46/abs1/z1: Qualifikationsnachweis: in `heilmasseurTaetigW` die Eingabe `qualifikationsnachweis`.
+* @nicht-modelliert 20002351/p46/abs1/z1: Qualifikationsnachweis: in `heilmasseurBerechtigtW` die Eingabe `qualifikationsnachweis`.
 * @nicht-modelliert 20002351/p46/abs1/z4: Vorlage des Berufsausweises (§ 49), Urkunde ohne Zahl.
 * @nicht-modelliert 20002351/p46/abs5: Meldung einer Änderung des Berufssitzes (unverzüglich, ohne Zahl).
 * @nicht-modelliert 20002351/p46/abs7: Sperre des Berufssitzes (Behördenentscheidung).
@@ -131,7 +131,7 @@ Voraussetzungen des § 84 Abs. 1 bzw. Abs. 2 MMHmG erfüllen«
 * @nicht-modelliert 20002351/p81/abs2: Organisation und Kommission der Prüfung (abgelaufen).
 * @nicht-modelliert 20002351/p81/abs3: Zeugnis der Prüfung (abgelaufen).
 * @nicht-modelliert 20002351/p84/abs4: Zeugnis über die Abschlussprüfung.
-* @nicht-modelliert 20002351/p84/abs6: das Zeugnis gilt als Qualifikationsnachweis: in `heilmasseurTaetigW` die Eingabe `qualifikationsnachweis`.
+* @nicht-modelliert 20002351/p84/abs6: das Zeugnis gilt als Qualifikationsnachweis: in `heilmasseurBerechtigtW` die Eingabe `qualifikationsnachweis`.
 * @nicht-modelliert 20002351/p89/abs2: Inkrafttreten; soweit es Funktionen betrifft, steht es unter Geltungsbeginn.
 * @nicht-modelliert 20002351/p89/abs3: Inkrafttreten; soweit es Funktionen betrifft, steht es unter Geltungsbeginn.
 * @nicht-modelliert 20002351/p89/abs4: Inkrafttreten; soweit es Funktionen betrifft, steht es unter Geltungsbeginn.
@@ -256,7 +256,7 @@ def persoenlichW (p : Heilmasseur) : Wertung :=
 
 § 36 mit Z 4 **oder** Z 5; daneben § 84 Abs 7 (ohne Aufschulung). Abs 7 gilt nach dem VwGH (28. 6. 2005, 2005/11/0002) nur
 für Personen, die auch die Voraussetzungen des § 84 Abs 1 oder 2 erfüllen. -/
-def heilmasseurTaetigW (stichtag : Datum) (p : Heilmasseur) : Wertung :=
+def heilmasseurBerechtigtW (stichtag : Datum) (p : Heilmasseur) : Wertung :=
   if Datum.lt stichtag heilmasseurFassungAb then offen
   else if p.berechtigungEntzogen then nein
   else
@@ -277,33 +277,33 @@ def musterHeilmasseur : Heilmasseur :=
     qualifikationsnachweis := true, physiotherapie := false, leistungNachgewiesen := none,
     berechtigungEntzogen := false }
 
-example : heilmasseurTaetigW ⟨2026, 12, 30⟩ musterHeilmasseur = ja ∧
-    heilmasseurTaetigW ⟨2018, 6, 30⟩ musterHeilmasseur = offen ∧
-    heilmasseurTaetigW ⟨2026, 12, 30⟩ { musterHeilmasseur with berechtigungEntzogen := true } = nein ∧
-    heilmasseurTaetigW ⟨2026, 12, 30⟩ { musterHeilmasseur with qualifikationsnachweis := false } = nein ∧
-    heilmasseurTaetigW ⟨2026, 12, 30⟩ { musterHeilmasseur with qualifikationsnachweis := false, physiotherapie := true } = ja ∧
-    heilmasseurTaetigW ⟨2026, 12, 30⟩ { musterHeilmasseur with qualifikationsnachweis := false, leistungNachgewiesen := some musterGewerblich } = ja ∧
-    heilmasseurTaetigW ⟨2026, 12, 30⟩ { musterHeilmasseur with sprachkenntnisse := false, leistungNachgewiesen := some musterGewerblich } = offen ∧
-    heilmasseurTaetigW ⟨2026, 12, 30⟩ { musterHeilmasseur with qualifikationsnachweis := false, leistungNachgewiesen := some { musterGewerblich with jahreAusuebung := 5 } } = nein ∧
-    heilmasseurTaetigW ⟨2026, 12, 30⟩ { musterHeilmasseur with vertrauenswuerdig := offen } = offen := by decide +kernel
+example : heilmasseurBerechtigtW ⟨2026, 12, 30⟩ musterHeilmasseur = ja ∧
+    heilmasseurBerechtigtW ⟨2018, 6, 30⟩ musterHeilmasseur = offen ∧
+    heilmasseurBerechtigtW ⟨2026, 12, 30⟩ { musterHeilmasseur with berechtigungEntzogen := true } = nein ∧
+    heilmasseurBerechtigtW ⟨2026, 12, 30⟩ { musterHeilmasseur with qualifikationsnachweis := false } = nein ∧
+    heilmasseurBerechtigtW ⟨2026, 12, 30⟩ { musterHeilmasseur with qualifikationsnachweis := false, physiotherapie := true } = ja ∧
+    heilmasseurBerechtigtW ⟨2026, 12, 30⟩ { musterHeilmasseur with qualifikationsnachweis := false, leistungNachgewiesen := some musterGewerblich } = ja ∧
+    heilmasseurBerechtigtW ⟨2026, 12, 30⟩ { musterHeilmasseur with sprachkenntnisse := false, leistungNachgewiesen := some musterGewerblich } = offen ∧
+    heilmasseurBerechtigtW ⟨2026, 12, 30⟩ { musterHeilmasseur with qualifikationsnachweis := false, leistungNachgewiesen := some { musterGewerblich with jahreAusuebung := 5 } } = nein ∧
+    heilmasseurBerechtigtW ⟨2026, 12, 30⟩ { musterHeilmasseur with vertrauenswuerdig := offen } = offen := by decide +kernel
 
 /-- Rechtsprechungssatz (VwGH 28. 6. 2005, 2005/11/0002): Ohne die Voraussetzungen des § 84 Abs 1 oder 2 ändert der Nachweis
 der Leistungserbringung am Ergebnis nichts. -/
 theorem leistungsnachweis_ohne_befaehigung_hilft_nicht (d : Datum) (p : Heilmasseur) (g : Gewerblich)
     (h : gewerblichBefaehigt d g = false) :
-    heilmasseurTaetigW d { p with leistungNachgewiesen := some g } =
-      heilmasseurTaetigW d { p with leistungNachgewiesen := none } := by
-  simp [heilmasseurTaetigW, persoenlichW, h]
+    heilmasseurBerechtigtW d { p with leistungNachgewiesen := some g } =
+      heilmasseurBerechtigtW d { p with leistungNachgewiesen := none } := by
+  simp [heilmasseurBerechtigtW, persoenlichW, h]
 
-example : heilmasseurTaetigW ⟨2026, 12, 30⟩ { musterHeilmasseur with leistungNachgewiesen := some { musterGewerblich with jahreAusuebung := 5 } } =
-    heilmasseurTaetigW ⟨2026, 12, 30⟩ { musterHeilmasseur with leistungNachgewiesen := none } :=
+example : heilmasseurBerechtigtW ⟨2026, 12, 30⟩ { musterHeilmasseur with leistungNachgewiesen := some { musterGewerblich with jahreAusuebung := 5 } } =
+    heilmasseurBerechtigtW ⟨2026, 12, 30⟩ { musterHeilmasseur with leistungNachgewiesen := none } :=
   leistungsnachweis_ohne_befaehigung_hilft_nicht _ _ _ (by decide +kernel)
 
 /-- Wortlaut und Rechtssatz-Lesart gehen bei fünf statt sechs Jahren auseinander. -/
 example :
     let p := { musterHeilmasseur with qualifikationsnachweis := false,
                                       leistungNachgewiesen := some { musterGewerblich with jahreAusuebung := 5 } }
-    abs7Wortlaut p = ja ∧ heilmasseurTaetigW ⟨2026, 12, 30⟩ p = nein := by decide +kernel
+    abs7Wortlaut p = ja ∧ heilmasseurBerechtigtW ⟨2026, 12, 30⟩ p = nein := by decide +kernel
 
 /-! ## Aufschulung der gewerblichen Masseure bis Ende 2009 (§ 84) -/
 
@@ -815,40 +815,22 @@ theorem beginn_ohne_entscheidung_beispieltage :
 
 /-! ## Strafen (§ 78) -/
 
-/-- Die Taten des § 78 Abs 1 und 2. -/
-inductive Tat where
-  /-- Abs 1 Z 1: berufsmäßig ohne Berechtigung tätig oder Unberechtigte heranziehen. -/
-  | ohneBerechtigung
-  /-- Abs 1 Z 2: unbefugte Berufsbezeichnung. -/
-  | berufsbezeichnung
-  /-- Abs 1 Z 3: eine der dort genannten Pflichten verletzt. -/
-  | pflichtverletzung
-  /-- Abs 2: Zuwiderhandlung gegen eine Verordnung. -/
-  | verordnung
-  deriving DecidableEq, Repr
-
 /-- Inkrafttreten der gelesenen Fassung des § 78 (`NOR40179790`). -/
 def strafFassungAb : Datum := ⟨2016, 2, 27⟩
 
 /-- @key 20002351/p78/abs1
 @key 20002351/p78/abs2
 
-Höchste Geldstrafe in Cent am `tattag`: 5 000 Euro. `none` vor dem 27. 2. 2016 und wenn die Tat gerichtlich strafbar sein
+Höchste Geldstrafe in Cent am `tattag`: 5 000 Euro, für jede Tat der Abs 1 und 2 und auch für den Versuch (Abs 1 Schlussteil Satz 2, Abs 2 Satz 2). `none` vor dem 27. 2. 2016 und wenn die Tat gerichtlich strafbar sein
 könnte (`gerichtlichStrafbar` nicht `nein`), denn dann trifft § 78 sie nicht oder es steht offen. -/
-def hoechststrafe (tattag : Datum) (gerichtlichStrafbar : Wertung) (_t : Tat) : Option Int :=
+def hoechststrafe (tattag : Datum) (gerichtlichStrafbar : Wertung) : Option Int :=
   if Datum.lt tattag strafFassungAb then none
   else if gerichtlichStrafbar = nein then some 500000 else none
 
-example : hoechststrafe ⟨2026, 12, 30⟩ nein .ohneBerechtigung = some 500000 ∧
-    hoechststrafe ⟨2026, 12, 30⟩ offen .ohneBerechtigung = none ∧
-    hoechststrafe ⟨2026, 12, 30⟩ ja .berufsbezeichnung = none ∧
-    hoechststrafe ⟨2016, 2, 26⟩ nein .verordnung = none ∧
-    hoechststrafe ⟨2016, 2, 27⟩ nein .pflichtverletzung = some 500000 := by decide
-
-/-- Ausgewiesen (`rfl`, die Funktion liest die Tat nicht): Alle Taten des § 78 haben denselben Höchstbetrag. -/
-theorem alle_taten_gleicher_rahmen_mmhmg (d : Datum) (g : Wertung) (t u : Tat) : hoechststrafe d g t = hoechststrafe d g u := rfl
-
-example : hoechststrafe ⟨2026, 12, 30⟩ nein .verordnung = hoechststrafe ⟨2026, 12, 30⟩ nein .berufsbezeichnung :=
-  alle_taten_gleicher_rahmen_mmhmg _ _ _ _
+example : hoechststrafe ⟨2026, 12, 30⟩ nein = some 500000 ∧
+    hoechststrafe ⟨2026, 12, 30⟩ offen = none ∧
+    hoechststrafe ⟨2026, 12, 30⟩ ja = none ∧
+    hoechststrafe ⟨2016, 2, 26⟩ nein = none ∧
+    hoechststrafe ⟨2016, 2, 27⟩ nein = some 500000 := by decide
 
 end AustrianLawLean.MMHmG.Ergaenzung

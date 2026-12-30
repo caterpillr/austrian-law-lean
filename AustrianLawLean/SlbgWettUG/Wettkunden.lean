@@ -207,7 +207,7 @@ example : verboteneWette { musterWette with kundeMinderjaehrig := .ja } ⟨2026,
 /-! ## § 20 Abs 4 und 5, § 40 Abs 2: Wettkundenkarte -/
 
 /-- § 20 Abs 4: Steht der Ausgabe einer Wettkundenkarte dieser Absatz nicht entgegen? Volljährig ist, wer das 18. Lebensjahr
-    vollendet hat. -/
+    vollendet hat. `ja` betrifft nur Alter und Personenbezug; ob eine Sperre entgegensteht (§ 21), ist damit nicht geprüft. -/
 def karteAusgebbar (geburt stichtag : Datum) (personenbezogen : Wertung) : Wertung :=
   if Datum.lt stichtag ⟨2023, 5, 1⟩ then .offen
   else Wertung.und (Wertung.ofBool (Datum.vollendetAmAnfang geburt stichtag 18)) personenbezogen
@@ -228,7 +228,8 @@ structure Kartenangaben where
 def Kartenangaben.vollstaendig (k : Kartenangaben) : Bool :=
   k.name && k.geburtsdatum && k.ausstellungsdatum && k.aussteller && k.lichtbild
 
-/-- § 40 Abs 2: Darf die Karte am `stichtag` noch verwendet werden, soweit es um die Angaben nach § 20 Abs 5 geht? -/
+/-- § 40 Abs 2: Darf die Karte am `stichtag` noch verwendet werden, soweit es um die Angaben nach § 20 Abs 5 geht?
+    `ja` betrifft nur diese Angaben; eine nach § 21 Abs 7 einzuziehende Karte (Sperre) bleibt außen vor. -/
 def karteVerwendbar (k : Kartenangaben) (ausgestellt stichtag : Datum) : Wertung :=
   if Datum.lt stichtag ⟨2023, 5, 1⟩ then .offen
   else if k.vollstaendig then .ja
