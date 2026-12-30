@@ -5159,6 +5159,8 @@ import AustrianLawLean.OoeLVBG.Zuteilung
 import AustrianLawLean.OoeMSchG.Foerderung
 import AustrianLawLean.OoeMSchG.Schulgeld
 import AustrianLawLean.OoeNSchG.Baeume
+import AustrianLawLean.OOePflichtschulorgG.Fragen
+import AustrianLawLean.OOePflichtschulorgG.Tagesbetreuung
 import AustrianLawLean.OoePolStG.Strafrahmen
 import AustrianLawLean.OoePolStG.Tatbestaende
 import AustrianLawLean.OoePolStG.Tierhaltung
