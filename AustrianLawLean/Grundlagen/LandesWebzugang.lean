@@ -74,7 +74,8 @@ structure Inhalt where
   einrichtung : Einrichtung
   /-- Bezieht sich auf wesentliche Online-Verwaltungsfunktionen. -/
   onlineVerwaltung : Wertung := .offen
-  /-- Karte mit den wesentlichen Informationen barrierefrei, Inhalt Dritter ohne Finanzierung und Kontrolle oder Kulturerbestück,
+  /-- Online-Karte oder Kartendienst (bei Navigationskarten nur, wenn die wesentlichen Informationen barrierefrei
+  bereitstehen), Inhalt Dritter ohne Finanzierung und Kontrolle oder Kulturerbestück,
   das nicht barrierefrei gemacht werden kann. -/
   sonstigeAusnahme : Wertung := .offen
   /-- Die Einhaltung würde unverhältnismäßig belasten. -/
@@ -134,7 +135,7 @@ example : ausgenommen .tirol
     { beispielInhalt ⟨2019, 1, 1⟩ with archiv := true, letzteAenderung := ⟨2019, 9, 24⟩ } = .nein := by decide
 
 /-- **Satz (Schulausnahme):** Für einen Hort ohne andere Ausnahme und ohne Online-Verwaltung gilt die Pflicht in Tirol und
-Kärnten, im Burgenland nicht. -/
+Kärnten, im Burgenland nicht. Ausgewiesen: entfaltet nur die Definition. -/
 theorem hort_nur_im_burgenland_ausgenommen (d : Datum) :
     ausgenommen .burgenland { beispielInhalt d with einrichtung := .hort } = .ja ∧
     ausgenommen .kaernten { beispielInhalt d with einrichtung := .hort } = .nein ∧

@@ -35,8 +35,8 @@ ein Rechtssatz. Inhalt in eigenen Worten:
 * VwGH Ra 2016/10/0134 (`ECLI:AT:VWGH:2016:RA2016100134.L01`): Das Teilungsverbot soll Waldflächen in der für die
   Bewirtschaftung nötigen Größe erhalten; im Ausnahmeverfahren nach Abs 3 hat außer dem Waldeigentümer niemand Parteistellung.
 * OGH 5 Ob 739/80 (`ECLI:AT:OGH0002:1981:RS0037990`): Gegen die Grenzen des niederösterreichischen Ausführungsgesetzes (ein
-  Hektar und fünfzig Meter Mindestbreite) bestehen keine verfassungsrechtlichen Bedenken. Landesrecht kann also neben der
-  Fläche auch eine Breite verlangen; die Breite ist hier nicht modelliert.
+  Hektar und fünfzig Meter Mindestbreite) bestehen keine verfassungsrechtlichen Bedenken (zur damaligen Rechtslage).
+  Eigener Schluss: Landesrecht kann neben der Fläche auch eine Breite verlangen; die Breite ist hier nicht modelliert.
 
 Zu den Lesarten 1 bis 3 wurde in den gelesenen Texten nichts gefunden.
 
@@ -47,10 +47,10 @@ Zu den Lesarten 1 bis 3 wurde in den gelesenen Texten nichts gefunden.
 2. Das Mindestausmaß legt das Landesrecht fest (Abs 4); es ist hier eine Eingabe, ohne sie ist das Ergebnis offen.
 3. Die Dreijahresfrist (§ 15a Abs 2) ist mit dem Fristende an einem freien Tag zwischen dem Jahrestag und dem nächsten Werktag
    offen (`GrundverkehrFrist.endeAvgOderArt5`).
-4. Die Frist des § 15a Abs 2 ist eine Antragsfrist der Behörde beim Grundbuchsgericht. Für 2020 (Unterbrechungen durch das
-   COVID-19-Justizrecht) ist sie nicht gerechnet: sie konnte erst für Eintragungen ab 21. Juni 2013 zwischen 2016 und 2020 enden,
-   und ob die Unterbrechung sie erfasst, wurde nicht gelesen; ein `nein` für ein Ende im Frühjahr 2020 ist deshalb für Anträge bis 2. Mai 2023 `offen` (so weit reichte ein Neubeginn der
-   drei Jahre am 1. Mai 2020).
+4. Die Frist des § 15a Abs 2 ist eine Antragsfrist der Behörde beim Grundbuchsgericht. Ob die Unterbrechungen des
+   COVID-19-Justizrechts von 2020 sie erfassen, wurde nicht gelesen: Berührt die Frist die Zeit vom 22. März bis 30. April
+   2020, ist ein sonst verspäteter Antrag bis zum 2. Mai 2023 `offen` (so weit reichte ein Neubeginn der drei Jahre am 1. Mai
+   2020).
 
 ## Nicht modelliert
 
@@ -66,7 +66,7 @@ namespace AustrianLawLean.ForstG.Teilung
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.GrundverkehrFrist (endeAvgOderArt5)
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (endeAvgOderArt5 beruehrt2020)
 
 /-- Die Teilung. `waldM2` sind die Waldflächen der entstehenden Grundstücke in Quadratmetern. -/
 structure Teilung where
@@ -125,7 +125,7 @@ def antragRechtzeitig (eintragung antrag : Datum) : Option Wertung :=
   else
     let ende := Datum.plusJahre eintragung 3
     let x := (endeAvgOderArt5 ende).rechtzeitig antrag.toTag
-    some (if x = .nein && Datum.le ⟨2020, 3, 22⟩ ende && Datum.le ende ⟨2020, 4, 30⟩ && Datum.le antrag ⟨2023, 5, 2⟩ then .offen else x)
+    some (if x = .nein && beruehrt2020 eintragung ende && Datum.le antrag ⟨2023, 5, 2⟩ then .offen else x)
 
 /-- Eine Teilung in zwei Waldstücke, das kleinere unter dem Mindestausmaß von 3 000 m². -/
 def beispiel : Teilung := ⟨⟨2026, 12, 30⟩, true, [2999, 8000], some 3000, .nein, false⟩
@@ -159,6 +159,7 @@ theorem antrag_drei_jahre :
     antragRechtzeitig ⟨2013, 6, 20⟩ ⟨2014, 1, 1⟩ = none ∧
     antragRechtzeitig ⟨2017, 4, 1⟩ ⟨2020, 6, 1⟩ = some .offen ∧
     antragRechtzeitig ⟨2017, 4, 1⟩ ⟨2023, 5, 3⟩ = some .nein ∧
+    antragRechtzeitig ⟨2018, 1, 1⟩ ⟨2021, 2, 1⟩ = some .offen ∧
     antragRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = some .offen := by decide +kernel
 
 end AustrianLawLean.ForstG.Teilung

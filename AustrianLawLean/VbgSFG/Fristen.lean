@@ -16,10 +16,12 @@ der Fondskurator hat dieselben drei Monate). Die Umwandlung (§ 13) gilt nur fü
 
 Die Fassung des RIS-Auszugs gilt für § 8, § 11, § 12 und § 13 seit 4. August 2018 (LGBl. Nr. 40/2018); die Fassungen davor (ab 11. April 2003)
 sind nicht gelesen. § 9 Abs 4 gilt in der Fassung seit 18. April 2020 (LGBl. Nr. 24/2020); die Fassung davor (4. August 2018 bis 17. April 2020)
-ist nicht gelesen. § 5 Abs 1 lit c (Vermögensgrenze) gilt seit 4. August 2018. Deshalb sagt das Modell für ein Ereignis vor diesen Tagen
-`offen` (`Frist.fassungStichtag`), statt die heutige Frist zurückzurechnen. Der Stand ist der 30. Dezember 2026.
+ist nicht gelesen. § 5 Abs 1 lit c (Vermögensgrenze) gilt seit 4. August 2018. Die Fristfunktionen (`rechtzeitig`,
+`abschlussRechtzeitig`) sagen deshalb für ein Ereignis vor diesen Tagen `offen`, statt die heutige Frist zurückzurechnen. Die
+Vermögensgrenze, die Umwandlung und die Zweckänderung haben keinen Stichtag; sie gelten nur für die heutige Fassung (seit 4. August 2018). Der Stand ist der 30. Dezember 2026.
 
-**Frühjahr 2020:** Berührt die Frist die Zeit vom 22. März bis 30. April 2020, ist das Ergebnis `offen`. Die COVID-19-Gesetze hemmen Fristen
+**Frühjahr 2020:** Berührt die Frist die Zeit vom 22. März bis 30. April 2020, ist eine Handlung nach dem
+rechnerischen Ende `offen` (bis zum Ende bleibt sie rechtzeitig, weil eine Hemmung nur verlängern könnte). Die COVID-19-Gesetze hemmen Fristen
 vor Behörden und Gerichten; ob sie die Pflichten der Stiftungsorgane berühren, ist hier nicht geprüft.
 
 ## Annahmen (Zählweise, Ereignis, „30. Juni“, Verschiebung)
@@ -28,6 +30,9 @@ vor Behörden und Gerichten; ob sie die Pflichten der Stiftungsorgane berühren,
   nicht. Der Ereignistag zählt nicht mit.
 * **Monate:** kalendermäßig (`Datum.plusMonate`, Monatsende bei fehlendem Tag). Wochen zählen als Tage (`Datum.plusTage`, 7 Tage je Woche).
 * **„Bis zum 30. Juni“ (§ 11 Abs 2)** ist der 30. Juni des Folgejahres für das abgelaufene Kalenderjahr.
+* **Tag der Handlung:** `tag` ist der Tag, an dem die Eingabe bei der Behörde einlangt; ein Postlauf ist nicht geprüft.
+* **Geltungsbereich (§ 1):** Alle Ergebnisse setzen voraus, dass die Stiftung oder der Fonds unter § 1 des Gesetzes fällt (nicht über den
+  Interessenbereich des Landes hinaus; Ausnahmen und Sonderfälle des § 1 sind nicht modelliert).
 * **Art 5 EuFrÜb** (Europäisches Fristenübereinkommen): ob er Fristen der Stiftungsorgane erfasst, ist nicht geprüft; das Modell lässt die Frage
   offen und rechnet nicht mit einer Verschiebung nach Art 5.
 * **Verschiebung:** Fällt ein rechnerisches Ende auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember, sagt das Gesetz nicht, ob es auf
@@ -42,8 +47,8 @@ vor Behörden und Gerichten; ob sie die Pflichten der Stiftungsorgane berühren,
 * **Die Abschlussunterlagen sind bis 30. Juni fällig** (`abschluss_30_juni`, § 11 Abs 2): Am 30. Juni 2027 (Mittwoch) ist die Vorlage `ja`,
   am 1. Juli 2027 `nein`. Das Gesetz setzt keine Nachfrist.
 * **Die Vermögensgrenze der Errichtung ist eine Mindestgrenze** (`vbg_vermoegen_grenze`, § 5 Abs 1 lit c): Bei 49.999,99 Euro ist sie nicht erfüllt,
-  bei genau 50.000 Euro erfüllt. Sie gilt für Stiftungen; für Fonds ersetzt § 16 sie durch die Erwartung, dass das Vermögen den Fondszweck bei der
-  Gründung erfüllen lässt. Die zweite Voraussetzung („hinreichend“) ist eine Wertung, die das Modell nicht trifft.
+  bei genau 50.000 Euro erfüllt. Sie gilt für Stiftungen; bei Fonds ist das Vermögen nach § 16 jedenfalls dann hinreichend, wenn bei der
+  Gründung die Erfüllung des Fondszwecks zu erwarten ist. Die zweite Voraussetzung („hinreichend“) ist eine Wertung, die das Modell nicht trifft.
 * **Die Umwandlung in einen Fonds verlangt zehn Jahre Erfüllung** (`umwandlung_zehn_jahre`, § 13 Abs 1): Bei neun Jahren ist die Pflicht nach dem
   Wortlaut nicht gegeben.
 * **Zweckänderung nur bei einer der drei Bedingungen** (`zweckaenderung_alternativen`, § 12 Abs 4 lit a bis c): Ist keine erfüllt, ist die Änderung
@@ -58,13 +63,14 @@ Titelsuche „Stiftungs- und Fondsgesetz“ (Vorarlberg, Stand 30. 12. 2026): ke
 ## Nicht modelliert
 
 * § 4 Abs 3 und 4 (Form der Stiftungserklärung, Verlassenschaftsgericht), § 6 (Name und Sitz), § 7 (Inhalt der Satzung): Voraussetzungen, keine Frist.
-* § 5 Abs 2 bis 8: Sacheinlagen, Liegenschaften (§ 5 Abs 3 schließt Stiftungen aus, deren Erträge nur der Liegenschaftserhaltung dienen; das ist eine
-  Tatsache, keine Eingabe des Modells), Parteistellung, Verlautbarung.
+* § 5 Abs 2 bis 8: Sacheinlagen, Liegenschaften (§ 5 Abs 3 beschränkt Stiftungen, deren Erträge voraussichtlich auf längere Zeit oder dauernd nur der
+  Erhaltung von Liegenschaften dienen, die den Stiftungszweck nicht unmittelbar erfüllen; § 5 Abs 4: bei Todes wegen fehlendem Vermögen allenfalls
+  ein Fonds; keine Eingabe des Modells), Parteistellung, Verlautbarung.
 * § 8 Abs 1, 3, 4 (Bestellung des Kurators, Entschädigung) und § 9 Abs 3, 5, 6 (Organe, Haftung): keine Frist.
 * § 9 Abs 3 Satz 3 („angemessene Frist“, Aufforderung an den Stifter): die Behörde setzt die Frist.
 * § 10 (Vermögensverwaltung, Verwendung der Erträge): Pflichten ohne Frist; die Grenze von 50.000 Euro („zu keiner Zeit unterschreitet“) ist
   nicht als Rechenregel modelliert, weil die Verwendung eine Wertung der Organe ist.
-* § 2 Abs 1 Satz 2 und § 10 Abs 3 (Verwendung des Vermögens, Grenze von 50 000 Euro „zu keiner Zeit“): Wertung der Verwendung, keine Frist.
+* § 2 Abs 1 Satz 2 (Verwendung des Vermögens): Wertung der Verwendung, keine Frist.
 * § 12 Abs 1 und 3 (Genehmigung der Satzungsänderung, Name): Genehmigung ohne Frist; die Namensregel ist nicht als Frist modelliert.
 * § 11 Abs 3 bis 7 (Prüfung, Genehmigung von Immobiliengeschäften, Stiftungskommissär): Prüfung auf Kosten der Stiftung und die Genehmigung ohne
   Frist. Die Fristen der Behörde (§ 11 Abs 5) setzt sie selbst.
@@ -107,12 +113,13 @@ def Frist.rechnerischesEnde : Frist → Datum → Datum
   | .organBekanntgabe, d => d.plusTage 14
 
 /-- Ob eine Handlung am Tag `tag` rechtzeitig ist, wenn die Frist am Tag `ereignis` beginnt. Vor `fassungStichtag` `offen` (Fassung nicht gelesen).
-    Berührt die Frist die Zeit vom 22. März bis 30. April 2020, `offen` (COVID-19-Gesetze, siehe Kopf). Sonst `ja` bis zum rechnerischen Ende,
+    Berührt die Frist die Zeit vom 22. März bis 30. April 2020, ist eine Handlung nach dem rechnerischen Ende `offen`
+    (COVID-19-Gesetze könnten die Frist nur verlängern, siehe Kopf). Sonst `ja` bis zum rechnerischen Ende,
     `nein` nach dem verschobenen Ende, dazwischen `offen` (Lesart, siehe Kopf). -/
 def rechtzeitig (f : Frist) (ereignis tag : Datum) : Wertung :=
   let ende := f.rechnerischesEnde ereignis
   if Datum.lt ereignis f.fassungStichtag then .offen
-  else if Datum.le ereignis ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende then .offen
+  else if Datum.le ereignis ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende && Datum.lt ende tag then .offen
   else rechtzeitigMitOderOhneVerschiebung ende tag
 
 /-- § 11 Abs 2: die Unterlagen für das abgelaufene Kalenderjahr „bis zum 30. Juni eines jeden Jahres“: der 30. Juni des Folgejahres. -/
@@ -174,6 +181,9 @@ theorem abschluss_30_juni :
     abschlussRechtzeitig 2010 ⟨2011, 6, 30⟩ = .offen ∧
     abschlussRechtzeitig 2019 ⟨2020, 7, 1⟩ = .offen := by
   decide +kernel
+
+/-- Die Unterlagen für 2028: der 30. Juni 2029 ist ein Samstag; am Montag `offen`, am Dienstag `nein`. -/
+example : abschlussRechtzeitig 2028 ⟨2029, 7, 2⟩ = .offen ∧ abschlussRechtzeitig 2028 ⟨2029, 7, 3⟩ = .nein := by decide +kernel
 
 /-- Die Vermögensgrenze: genau 50.000 Euro (5 000 000 Cent) erfüllt sie, 49.999,99 Euro nicht; ohne Angabe `offen`. -/
 theorem vbg_vermoegen_grenze :

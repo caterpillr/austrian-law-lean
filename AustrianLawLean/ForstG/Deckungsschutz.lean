@@ -64,7 +64,8 @@ Zu den Lesarten 1 bis 3 wurde in den gelesenen Texten nichts gefunden.
 2. **Entschädigung für den Überhang** (Abs 1 Satz 2) setzt die Duldungspflicht voraus; wer den Überhang nicht dulden muss, für den
    sagt der Text nichts (offen). 25 Jahre ab dem 1. Jänner 1976 enden mit dem 1. Jänner 2001: an diesem Tag offen, davor nein.
 3. **Außerkrafttreten des Bescheids** (Abs 1 Satz 4): Fällt das Jahresende auf einen freien Tag, ist der Zeitraum bis zum nächsten
-   Werktag offen (`GrundverkehrFrist.endeAvgOderArt5`).
+   Werktag offen (`GrundverkehrFrist.endeAvgOderArt5`). Für das Frühjahr 2020 (§ 2 1. COVID-19-JuBG, Antrag beim
+   Gericht) ist ein Antrag nach dem Jahrestag bis zum verlängerten Ende offen (`GrundverkehrFrist.antragsfrist`).
 
 4. **Sechs Monate zurück** (Abs 5 lit a): Fällt der Tag sechs Monate vor der Fällung auf einen freien Tag, ist eine Anzeige
    zwischen dem vorangehenden Werktag und diesem Tag offen.
@@ -85,7 +86,7 @@ namespace AustrianLawLean.ForstG.Deckungsschutz
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.GrundverkehrFrist (endeAvgOderArt5)
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (antragsfrist)
 open AustrianLawLean.Grundlagen.DatumZurueck (monateZurueck)
 open AustrianLawLean.Grundlagen.Fristende (argKalender vorangehenderTagAvg)
 open AustrianLawLean.ForstG.Faellung (Baumart altersgrenzeJahre)
@@ -111,13 +112,14 @@ def entschaedigung (duldung beeintraechtigt : Wertung) (stichtag : Datum) : Wert
   | b, d => if stichtag = ⟨2001, 1, 1⟩ then .offen else Wertung.und b d
 
 /-- § 14 Abs 1 Satz 4 ForstG: Tritt der Bemessungsbescheid durch den am Tag `antrag` beim Bezirksgericht gestellten Antrag
-    außer Kraft? Ein Antrag vor der Rechtskraft ist offen (der Text nennt die Zeit danach).
+    außer Kraft? Ein Antrag vor der Rechtskraft ist offen (der Text nennt die Zeit danach). Berührt das Jahr die Zeit vom
+    22. März bis 30. April 2020, ist ein Antrag bis zum verlängerten Ende offen (Lesart 3).
     @key 10010371/p14/abs1/satz4
     @nicht-modelliert 10010371/p14/abs1/satz5: Außerstreitverfahren.
     @nicht-modelliert 10010371/p14/abs1/satz6: Verweis auf das Eisenbahnenteignungsgesetz. -/
 def bescheidAusserKraft (rechtskraft antrag : Datum) : Wertung :=
   if Datum.lt antrag rechtskraft then .offen
-  else (endeAvgOderArt5 (Datum.plusJahre rechtskraft 1)).rechtzeitig antrag.toTag
+  else antragsfrist rechtskraft (Datum.plusJahre rechtskraft 1) antrag
 
 /-! ## Deckungsschutz (Abs 2 bis 5) -/
 
@@ -282,7 +284,8 @@ theorem entschaedigung_ab_2001 :
 /-- Der Antrag beim Bezirksgericht binnen eines Jahres: Rechtskraft am 2. März 2026, Jahrestag Dienstag, 2. März 2027. -/
 theorem bescheid_jahr :
     bescheidAusserKraft ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ = .ja ∧ bescheidAusserKraft ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ = .nein ∧
-    bescheidAusserKraft ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = .offen := by
+    bescheidAusserKraft ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = .offen ∧
+    bescheidAusserKraft ⟨2019, 6, 1⟩ ⟨2020, 6, 30⟩ = .offen := by
   decide +kernel
 
 end AustrianLawLean.ForstG.Deckungsschutz

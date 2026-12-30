@@ -190,9 +190,9 @@ def beamtenEndeBgld : BeamtenAnspruch → Datum → Option Datum
   | .belaestigung, beginn => some (Datum.plusJahre beginn 3)
 
 /-- `hemmung` nach § 32 Abs 11 (Schlichtungsverfahren oder Prüfungsantrag); steht sie nicht fest auf `nein`, bleibt ein Antrag nach
-Fristende offen. Ohne genannten Beginn (Abs 6) `ja`, solange drei Jahre ab dem Vorfall laufen, danach `offen`. -/
+Fristende offen. Ohne genannten Beginn (Abs 6) `ja`, solange drei Jahre ab dem Vorfall laufen, danach `offen`. `none` auch, wenn die Frist einen Beginn hat und `beginn` vor dem Vorfall liegt (unmögliche Eingabe). -/
 def beamtenRechtzeitigBgld (a : BeamtenAnspruch) (vorfall beginn antrag : Datum) (hemmung : Wertung) : Option Wertung :=
-  if !Datum.le geltungsbeginn vorfall then none
+  if !Datum.le geltungsbeginn vorfall || ((beamtenEndeBgld a beginn).isSome && !Datum.le vorfall beginn) then none
   else some (match beamtenEndeBgld a beginn with
     | none =>
       match rechtzeitigAvgOderArt5 (Datum.plusJahre vorfall 3) antrag with

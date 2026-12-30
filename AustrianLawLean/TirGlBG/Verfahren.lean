@@ -137,10 +137,10 @@ def antragKommissionEndeTir (g : Gegenstand) (beginn : Datum) : Datum :=
 
 /-- § 42 Abs 2 und Abs 3: Ist der Antrag am Tag `antrag` zulässig, was die Frist betrifft? `vorfall` ist der Tag der behaupteten
 Verletzung; `beginn` der Tag, ab dem die Frist läuft. `none`: Vorfall vor dem Geltungsbeginn, bei lit e vor dem 12. 11. 2026, oder
-die Kenntnis liegt vor dem Vorfall (unmögliche Eingabe). -/
+die Kenntnis liegt vor dem Vorfall (unmögliche Eingabe), oder bei Belästigung ist `beginn` nicht der Tag der Belästigung. -/
 def antragKommissionTir (g : Gegenstand) (vorfall beginn antrag : Datum) : Option Wertung :=
   if !Datum.le geltungsbeginn vorfall || (g == .elternPflege && !Datum.le pflichtverletzungBeginn vorfall)
-      || !Datum.le vorfall beginn then none
+      || !Datum.le vorfall beginn || (g == .belaestigung && beginn != vorfall) then none
   else some (Wertung.ofBool (Datum.le antrag (fristendeAvg33 (antragKommissionEndeTir g beginn))))
 
 /-- § 42 Abs 3: Ein Antrag der oder des Gleichbehandlungsbeauftragten für eine einzelne Person braucht deren nachweisliche
@@ -163,6 +163,9 @@ example : antragKommissionTir .belaestigung ⟨2026, 7, 2⟩ ⟨2026, 7, 2⟩ �
 /-- lit e gibt es erst für Vorfälle ab dem 12. 11. 2026. -/
 example : antragKommissionTir .elternPflege ⟨2026, 11, 11⟩ ⟨2026, 11, 11⟩ ⟨2026, 12, 1⟩ = none := by decide
 example : antragKommissionTir .elternPflege ⟨2026, 11, 12⟩ ⟨2026, 11, 12⟩ ⟨2026, 12, 1⟩ = some .ja := by decide +kernel
+/-- Belästigung mit einem anderen Fristbeginn als dem Tag der Belästigung, oder Beamtenfrist mit Beginn vor dem Vorfall: kein
+Ergebnis. -/
+example : antragKommissionTir .belaestigung ⟨2026, 7, 2⟩ ⟨2026, 8, 1⟩ ⟨2026, 9, 1⟩ = none := by decide
 /-- Vor dem 1. 6. 2026 und bei Kenntnis vor dem Vorfall: kein Ergebnis. -/
 example : antragKommissionTir .gebot ⟨2026, 5, 31⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ = none := by decide
 example : antragKommissionTir .gebot ⟨2026, 7, 2⟩ ⟨2026, 7, 1⟩ ⟨2026, 8, 1⟩ = none := by decide
@@ -232,9 +235,9 @@ def beamtenEndeTir : BeamtenAnspruch → Datum → Option Datum
 /-- Ist der Antrag rechtzeitig? `vorfall` begrenzt die Geltung (ab 1. 6. 2026). `hemmung`: Wurde ein Schlichtungsverfahren oder
 eine Prüfung durch die Kommission beantragt (§ 23 Abs 11)? Steht das nicht fest auf `nein`, ist ein Antrag nach Fristende offen
 (die Länge der Hemmung wird nicht gerechnet). Beim Anspruch ohne genannten Beginn (Abs 6) `ja`, solange drei Jahre ab dem Vorfall laufen (früher kann die Frist nicht
-beginnen), danach `offen`. -/
+beginnen), danach `offen`. `none` auch, wenn die Frist einen Beginn hat und `beginn` vor dem Vorfall liegt (unmögliche Eingabe). -/
 def beamtenRechtzeitigTir (a : BeamtenAnspruch) (vorfall beginn antrag : Datum) (hemmung : Wertung) : Option Wertung :=
-  if !Datum.le geltungsbeginn vorfall then none
+  if !Datum.le geltungsbeginn vorfall || ((beamtenEndeTir a beginn).isSome && !Datum.le vorfall beginn) then none
   else some (match beamtenEndeTir a beginn with
     | none =>
       match rechtzeitigAvgOderArt5 (Datum.plusJahre vorfall 3) antrag with
@@ -258,6 +261,7 @@ example : beamtenRechtzeitigTir .kuendigungProvisorisch ⟨2027, 2, 1⟩ ⟨2027
 example : beamtenRechtzeitigTir .arbeitsbedingungen ⟨2027, 2, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 2, 2⟩ .nein = some .ja := by
   decide +kernel
 example : beamtenRechtzeitigTir .arbeitsbedingungen ⟨2027, 2, 1⟩ ⟨2027, 2, 1⟩ ⟨2035, 1, 1⟩ .nein = some .offen := by decide
+example : beamtenRechtzeitigTir .aufstieg ⟨2026, 9, 2⟩ ⟨2026, 9, 1⟩ ⟨2026, 9, 3⟩ .nein = none := by decide
 example : beamtenRechtzeitigTir .belaestigung ⟨2026, 5, 31⟩ ⟨2026, 5, 31⟩ ⟨2026, 7, 1⟩ .nein = none := by decide
 
 /-! ## Entgeltauskunft (§ 11b) und Entgeltbericht (§ 11c, § 56, § 88 Abs 4) -/

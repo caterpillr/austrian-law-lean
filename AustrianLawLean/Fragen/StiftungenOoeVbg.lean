@@ -29,13 +29,16 @@ theorem frage_ooe_kommissaer :
     AustrianLawLean.OoeSFG.Fristen.rechtzeitig .kommissaerVorschlag ⟨2027, 3, 1⟩ ⟨2027, 4, 27⟩ = .nein := by
   decide +kernel
 
-/-- **Frage:** Muss ich in Oberösterreich bei einer Umwandlung meiner Stiftung in einen Stiftungsfonds mit 15 Jahren Erfüllung rechnen?
-    **Antwort:** Das ist offen. Das Oö. Stiftungs- und Fondsgesetz verlangt „mindestens 15 bis 20 Jahre“ (§ 17 Abs 1), der Text sagt nicht, welche Zahl gilt.
-    Bei 20 Jahren ist die Dauer nach beiden Lesarten genug, bei 14 Jahren nach keiner. Umgewandelt wird nur, wenn die Erträge nicht reichen und der Stifterwille nichts anderes will. -/
+/-- **Frage:** Die Erträge meiner Stiftung in Oberösterreich reichen nicht mehr, das Vermögen reicht noch etwa 15 Jahre. Muss die Behörde sie in einen
+    Stiftungsfonds umwandeln?
+    **Antwort:** Offen. Das Gesetz verlangt, dass der Zweck noch „mindestens 15 bis 20 Jahre“ erfüllt werden kann, und sagt nicht, welche Zahl gilt
+    (§ 17 Abs 1 Oö. Stiftungs- und Fondsgesetz). Bei 20 Jahren muss umgewandelt werden, bei 14 Jahren nicht, jeweils wenn der Stifterwille nichts anderes will. -/
 theorem frage_ooe_umwandlung :
-    AustrianLawLean.OoeSFG.Fristen.umwandlungDauer 15 = .offen ∧
-    AustrianLawLean.OoeSFG.Fristen.umwandlungDauer 20 = .ja ∧
-    AustrianLawLean.OoeSFG.Fristen.umwandlungDauer 14 = .nein := by
+    AustrianLawLean.OoeSFG.Fristen.umwandlungPflicht false .nein 15 = .offen ∧
+    AustrianLawLean.OoeSFG.Fristen.umwandlungPflicht false .nein 20 = .ja ∧
+    AustrianLawLean.OoeSFG.Fristen.umwandlungPflicht false .nein 14 = .nein ∧
+    AustrianLawLean.OoeSFG.Fristen.umwandlungPflicht true .nein 20 = .nein ∧
+    AustrianLawLean.OoeSFG.Fristen.umwandlungPflicht false .ja 20 = .nein := by
   decide +kernel
 
 /-- **Frage:** Ich bin in Vorarlberg am 15. März 2027 zum Stiftungskurator bestellt worden. Ist eine Vorlage der Stiftungssatzung am 15. Juni 2027 noch rechtzeitig?

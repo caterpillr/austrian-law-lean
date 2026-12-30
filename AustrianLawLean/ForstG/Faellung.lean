@@ -98,7 +98,7 @@ Keine der gelesenen Entscheidungen beantwortet die Lesarten 1 bis 5.
 
 Die Verordnung nach § 80 Abs 4 (raschwüchsige Baumarten, Mindestdurchmesser nach Abs 5) und Landesrecht nach § 95 Abs 1 lit a
 bis auf die Altersgrenze als Eingabe; die Widmung nach § 80 Abs 6 lit b und Abs 7 (Anzeige- und Untersagungsfristen) als Eingabe
-`gewidmet`; die Inhalte von Anträgen, Bescheiden und Auflagen (§§ 87 bis 89, § 81 Abs 5 und 6); die Sicherheitsleistung; die
+`gewidmet`; die Inhalte von Anträgen, Bescheiden und Auflagen (§§ 87 bis 89, § 81 Abs 5 Sätze 1 und 3, Abs 6); die Sicherheitsleistung; die
 Verpflichtung sonstiger Personen (§ 90); zivilrechtliche Einwendungen (§ 91 Abs 3); die Dauer nach § 92 Abs 3 (Leitungsanlagen);
 die Strafen (siehe `ForstG.Strafen`); die Ausnahmen vom Großkahlhiebverbot (§ 82 Abs 3); wie lange die Berechtigung aus dem Schweigen
 (§ 91 Abs 1) besteht (ob § 92 sinngemäß gilt, sagt der Text nicht).
@@ -223,8 +223,9 @@ inductive Grund81 where
   | aufhieb (breiteM : Nat) (erforderlich : Wertung)
   /-- lit b: Trassenaufhieb für eine energiewirtschaftliche Leitungsanlage. -/
   | leitungsanlage (erforderlich : Wertung)
-  /-- lit c: offenbares Missverhältnis zwischen Produktionskraft und Ertragsleistung. -/
-  | missverhaeltnis (vorhanden : Wertung)
+  /-- lit c: offenbares Missverhältnis zwischen Produktionskraft und Ertragsleistung. `massnahmenGeeignet`: Die im Antrag
+      angegebenen forstlichen Maßnahmen sind nach den Erhebungen geeignet (Abs 5). -/
+  | missverhaeltnis (vorhanden massnahmenGeeignet : Wertung)
   /-- lit d: Zuwachssteigerung ohne Gefährdung der Wirkungen des Waldes. -/
   | zuwachssteigerung (durchgefuehrt keineGefaehrdung : Wertung)
   /-- Abs 2: außergewöhnlicher Unglücksfall; `voraussetzungen` fasst Abs 2 zusammen. -/
@@ -250,7 +251,7 @@ def ausWertung : Wertung → Ausnahme81
   | .nein => .nicht
   | .offen => .offen
 
-/-- § 81 Abs 1, 2, 7 und 8 ForstG. `schutz` ist Schutzwald, Bannwald oder Bewuchs in der Kampfzone (dort sind lit c, d und Abs 2
+/-- § 81 Abs 1, 2, 5 Satz 2, 7 und 8 ForstG. `schutz` ist Schutzwald, Bannwald oder Bewuchs in der Kampfzone (dort sind lit c, d und Abs 2
     ausgeschlossen); `foerderprojekt`: Abs 7. `none`: Antrag vor dem 1. Juni 2002 (ältere Fassung).
     @key 10010371/p81/abs1/lita
     @key 10010371/p81/abs1/litb
@@ -262,15 +263,16 @@ def ausWertung : Wertung → Ausnahme81
     @nicht-modelliert 10010371/p81/abs1/s1: Verweis auf den Inhalt des Antrags (§ 87).
     @nicht-modelliert 10010371/p81/abs3: Beispiele zur lit c, Wertung als Eingabe.
     @nicht-modelliert 10010371/p81/abs4: Begriff der Zuwachssteigerung, Wertung als Eingabe.
-    @nicht-modelliert 10010371/p81/abs5: Inhalt des Bewilligungsbescheides.
+    @key 10010371/p81/abs5/satz2
+    @nicht-modelliert 10010371/p81/abs5: Angabe im Antrag (Satz 1), Vorschreibung als Auflagen und Sicherheitsleistung (Satz 3).
     @nicht-modelliert 10010371/p81/abs6: Verweis auf §§ 88 und 92. -/
 def ausnahme81 (stichtag : Datum) (schutz foerderprojekt : Bool) (g : Grund81) : Option Ausnahme81 :=
   if Datum.lt stichtag ⟨2002, 6, 1⟩ then none else some <| match g with
   | .aufhieb b e => if b ≤ 10 then .nicht else ausWertung e
   | .leitungsanlage e => ausWertung e
-  | .missverhaeltnis v =>
+  | .missverhaeltnis v m =>
     if schutz then .nicht
-    else if foerderprojekt && decide (v = .ja) then .nichtErforderlich else ausWertung v
+    else if foerderprojekt && decide (v = .ja) then .nichtErforderlich else ausWertung (Wertung.und v m)
   | .zuwachssteigerung d k => if schutz then .nicht else ausWertung (Wertung.und d k)
   | .notlage v =>
     if schutz then .nicht else
@@ -316,6 +318,7 @@ def kahlhiebGleich : Hieb → Bool
 def litA (h : Hiebsflaeche) : Bool := decide (5000 ≤ h.flaecheM2)
 
 /-- § 85 Abs 1 lit b: Anschluss an Kahlflächen oder ungesicherte Verjüngungen und dadurch ein halbes Hektar oder mehr.
+    Lesart: Kahlflächen und ungesicherte Verjüngungen werden je für sich zur Fällfläche gezählt, nicht zusammen.
     @key 10010371/p85/abs1/litb -/
 def litB (h : Hiebsflaeche) : Bool :=
   (decide (0 < h.angrenzendKahlM2) || decide (0 < h.angrenzendUngesichertM2)) &&
@@ -366,8 +369,9 @@ def meldungRechtzeitig (meldung beginn : Datum) : Wertung :=
 /-! ## Entscheidungsfrist und Geltungsdauer (§§ 91, 92) -/
 
 /-- § 91 Abs 1 und 2 ForstG: Darf am Tag `tag` gefällt werden, weil die Behörde nicht rechtzeitig entschieden hat?
-    `verlaengertBis`: durch Bescheid nach Abs 2 bis zum Wegfallen der Verhinderung verlängerte Frist. `entschieden`: Die Behörde
-    hat entschieden (am Tag `e`). `vollstaendig`: Der Antrag enthielt die Angaben nach § 87 Abs 4. Ein Tag in
+    `verlaengertBis`: durch Bescheid nach Abs 2 bis zum Wegfallen der Verhinderung verlängerte Frist (Annahme: Der Bescheid
+    wurde innerhalb der sechs Wochen zugestellt). `entschieden`: Die Entscheidung der Behörde wurde am Tag `e` erlassen
+    (zugestellt). `vollstaendig`: Der Antrag enthielt die Angaben nach § 87 Abs 4. Ein Tag in
     `verlaengertBis` vor dem Ablauf der sechs Wochen verkürzt nichts. Ab dem Tag einer verspäteten Entscheidung ist das
     Ergebnis offen (Lesart 2).
     @key 10010371/p91/abs1/satz1
@@ -456,7 +460,7 @@ theorem aufhieb_zehn_meter :
 
 /-- Im Schutz- oder Bannwald und in der Kampfzone gibt es keine Ausnahme nach lit c, d oder Abs 2 (Abs 8). -/
 theorem schutzwald_keine_ausnahme (s : Datum) (hs : Datum.lt s ⟨2002, 6, 1⟩ = false) (f : Bool) (v d k n : Wertung) :
-    ausnahme81 s true f (.missverhaeltnis v) = some .nicht ∧ ausnahme81 s true f (.zuwachssteigerung d k) = some .nicht ∧
+    ausnahme81 s true f (.missverhaeltnis v k) = some .nicht ∧ ausnahme81 s true f (.zuwachssteigerung d k) = some .nicht ∧
     ausnahme81 s true f (.notlage n) = some .nicht := by
   simp [ausnahme81, hs]
 

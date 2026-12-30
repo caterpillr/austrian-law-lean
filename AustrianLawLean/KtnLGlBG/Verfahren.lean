@@ -205,9 +205,9 @@ def beamtenEndeKtn : BeamtenAnspruch → Datum → Option Datum
 
 /-- `hemmung`: Ist ein Antrag auf ein Gutachten gestellt oder wird die Kommission von Amts wegen tätig (§ 35 Abs 1)? Steht das
 nicht fest auf `nein`, bleibt ein Antrag nach Fristende offen. Bei der Verjährung nach ABGB `ja`, solange drei Jahre ab dem
-Vorfall laufen, danach `offen`. -/
+Vorfall laufen, danach `offen`. `none` auch, wenn die Frist einen Beginn hat und `beginn` vor dem Vorfall liegt (unmögliche Eingabe). -/
 def beamtenRechtzeitigKtn (a : BeamtenAnspruch) (vorfall beginn antrag : Datum) (hemmung : Wertung) : Option Wertung :=
-  if !Datum.le geltungsbeginn vorfall then none
+  if !Datum.le geltungsbeginn vorfall || ((beamtenEndeKtn a beginn).isSome && !Datum.le vorfall beginn) then none
   else some (match beamtenEndeKtn a beginn with
     | none =>
       match rechtzeitigAvgOderArt5 (Datum.plusJahre vorfall 3) antrag with
@@ -233,14 +233,14 @@ example : beamtenRechtzeitigKtn .belaestigung ⟨2021, 12, 31⟩ ⟨2021, 12, 31
 /-! ## Die Frist nach der Zustellung (§ 35 Abs 2) -/
 
 /-- § 35 Abs 2: letzter rechnerischer Tag, nachdem eine Zustellung die Hemmung beendet hat. `ende` ist das ursprüngliche Fristende
-ohne Hemmung, `hemmungAb` der Tag, an dem die Hemmung begann, `zustellung` der Tag der Zustellung, `dauer` die ursprüngliche
+ohne Hemmung, `beginn` der Tag, ab dem die Frist läuft, `hemmungAb` der Tag, an dem die Hemmung begann, `zustellung` der Tag der Zustellung, `dauer` die ursprüngliche
 Dauer. Der Rest der Frist läuft weiter (Lesart: in Tagen gezählt, `ende − hemmungAb`); mindestens stehen drei Monate offen,
 bei einer kürzeren ursprünglichen Frist diese in voller Dauer (Lesart zu „nur diese Frist“; die Gegenlesart, dass nur der Rest
 bleibt, ergäbe im Beispiel mit 14 Tagen den 6. 3. statt des 15. 3. 2027). `none`: nicht gerechnet, weil die Hemmung vor dem
 1. 1. 2022 oder nach dem rechnerischen Fristende begann (auch wenn dieses auf einem freien Tag liegt) oder die Zustellung vor
-ihrem Beginn liegt. -/
-def fristNachZustellung (dauer : Frist) (ende hemmungAb zustellung : Datum) : Option Datum :=
-  if !Datum.le geltungsbeginn hemmungAb || !Datum.le hemmungAb ende || !Datum.le hemmungAb zustellung then none
+ihrem Beginn liegt, ebenso wenn die Hemmung schon vor dem Fristbeginn lief (etwa Antrag während der Belästigung). -/
+def fristNachZustellung (dauer : Frist) (beginn ende hemmungAb zustellung : Datum) : Option Datum :=
+  if !Datum.le beginn hemmungAb || !Datum.le geltungsbeginn hemmungAb || !Datum.le hemmungAb ende || !Datum.le hemmungAb zustellung then none
   else
     let rest := Datum.plusTage zustellung (ende.toTag - hemmungAb.toTag)
     let mindest :=
@@ -250,12 +250,14 @@ def fristNachZustellung (dauer : Frist) (ende hemmungAb zustellung : Datum) : Op
     some (if Datum.le rest mindest then mindest else rest)
 
 /-- Sechs Monate, Gutachtensantrag zehn Tage vor Ende, Zustellung am 1. 3. 2027: drei Monate. -/
-example : fristNachZustellung (.monate 6) ⟨2026, 9, 2⟩ ⟨2026, 8, 23⟩ ⟨2027, 3, 1⟩ = some ⟨2027, 6, 1⟩ := by decide +kernel
+example : fristNachZustellung (.monate 6) ⟨2026, 3, 2⟩ ⟨2026, 9, 2⟩ ⟨2026, 8, 23⟩ ⟨2027, 3, 1⟩ = some ⟨2027, 6, 1⟩ := by decide +kernel
 /-- 14 Tage: nur 14 Tage nach der Zustellung. -/
-example : fristNachZustellung (.tage 14) ⟨2027, 2, 15⟩ ⟨2027, 2, 10⟩ ⟨2027, 3, 1⟩ = some ⟨2027, 3, 15⟩ := by decide +kernel
+example : fristNachZustellung (.tage 14) ⟨2027, 2, 1⟩ ⟨2027, 2, 15⟩ ⟨2027, 2, 10⟩ ⟨2027, 3, 1⟩ = some ⟨2027, 3, 15⟩ := by decide +kernel
 /-- Ein Jahr, Antrag am ersten Tag: der Rest ist länger als drei Monate und zählt. -/
-example : fristNachZustellung (.monate 12) ⟨2027, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2027, 3, 1⟩ = some ⟨2028, 2, 29⟩ := by decide +kernel
+example : fristNachZustellung (.monate 12) ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2027, 3, 1⟩ = some ⟨2028, 2, 29⟩ := by decide +kernel
 /-- Hemmung erst nach Fristende: keine Frist mehr. -/
-example : fristNachZustellung (.monate 6) ⟨2026, 9, 2⟩ ⟨2026, 9, 3⟩ ⟨2027, 3, 1⟩ = none := by decide
+example : fristNachZustellung (.monate 6) ⟨2026, 3, 2⟩ ⟨2026, 9, 2⟩ ⟨2026, 9, 3⟩ ⟨2027, 3, 1⟩ = none := by decide
+/-- Gutachten schon während der Belästigung beantragt (Fristbeginn erst am 2. 3. 2027): nicht gerechnet. -/
+example : fristNachZustellung (.monate 12) ⟨2027, 3, 2⟩ ⟨2028, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2027, 1, 1⟩ = none := by decide
 
 end AustrianLawLean.KtnLGlBG
