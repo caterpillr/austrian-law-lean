@@ -342,28 +342,23 @@ example : anspruchNachVerletzung false false offen = ja ∧ anspruchNachVerletzu
 /-- § 6 Abs 2 VOEG: Fahrzeug im Sinn des § 6 (für Fahrzeuge, die nicht versicherungspflichtig sind). Ausschließlich
     maschinell an Land angetrieben, nicht auf Schienen, mehr als 25 km/h oder mehr als 25 kg und mehr als 14 km/h.
     Rollstühle für Menschen mit Behinderung zählen nicht; Fahrzeuge nach § 1 Abs 2a KFG (leichte E-Fahrräder) zählen.
-    Anhänger sind nicht abgebildet.
-    * @key p6/abs2/z1/satz1 -/
+    Anhänger sind nicht abgebildet. -/
 def fahrzeugNachParagraph6 (maschinellAnLand aufSchienen rollstuhl ebikeNachKfg : Bool) (hoechstKmh nettoKg : Nat) : Bool :=
   !rollstuhl && (ebikeNachKfg || (maschinellAnLand && !aufSchienen && (decide (25 < hoechstKmh) || (decide (25 < nettoKg) && decide (14 < hoechstKmh)))))
 
 /-- § 8 Abs 2 Z 1 VOEG: Antwortfrist des Versicherers in Monaten; § 8 Abs 3: Wochen zur Geltendmachung beim Fachverband,
-    beginnend mit dem Ablauf der Antwortfrist oder ab Kenntnis, dass kein Beauftragter bestellt ist.
-    * @key p8/abs3 -/
+    beginnend mit dem Ablauf der Antwortfrist oder ab Kenntnis, dass kein Beauftragter bestellt ist. -/
 def paragraph8AntwortMonate : Nat := 3
 
 /-- § 8 Abs 3 VOEG: vier Wochen. -/
 def paragraph8FristWochen : Nat := 4
 
 /-- § 8 Abs 4 VOEG: Keine Entschädigung, wenn gerichtlich gegen Schädiger oder Versicherer vorgegangen wurde oder der
-    Versicherer rechtzeitig antwortet.
-    * @key p8/abs4/satz1
-    * @key p8/abs4/satz2 -/
+    Versicherer rechtzeitig antwortet. -/
 def paragraph8Ausgeschlossen (gerichtlicheSchritte versichererAntwortet : Bool) : Bool :=
   gerichtlicheSchritte || versichererAntwortet
 
-/-- § 9 VOEG: Unfall in einem anderen EWR-Staat, Wohnsitz im Inland, Fall des § 4 Abs 1 Z 1 oder 2.
-    * @key p9/t1 -/
+/-- § 9 VOEG: Unfall in einem anderen EWR-Staat, Wohnsitz im Inland, Fall des § 4 Abs 1 Z 1 oder 2. -/
 def paragraph9 (wohnsitzInland unfallImEwrAusland : Bool) (keinVertrag nichtErmittelt : Wertung) : Wertung :=
   und (ofBool (wohnsitzInland && unfallImEwrAusland)) (oder keinVertrag nichtErmittelt)
 
