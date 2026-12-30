@@ -30,6 +30,8 @@ Verordnung (EU) 2019/316; ob ihre Höchstbeträge eingehalten sind, prüft das M
 
 Keine: Eine Suche im RIS nach dem Titel des Gesetzes fand keinen Rechtssatz (VwGH, LVwG, VfGH; 29. Dezember 2026).
 
+Eine Wortsuche nach ‚Vatertierhaltung‘ (VwGH, LVwG, VfGH, Justiz; 30. Dezember 2026) fand keinen Treffer.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
