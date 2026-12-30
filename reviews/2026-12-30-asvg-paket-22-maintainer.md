@@ -26,3 +26,7 @@ Die übrigen Absätze des Pakets, § 607 Abs 11 und 16, § 628 Abs 3, § 253b in
 
 - Der Abschlag für ab 1955 Geborene folgt nur aus dem Wortlaut der §§ 1, 5 und 16 APG. § 617 Abs 13 verweist auf § 15 Abs 4 Z 1 APG in einer nicht gelesenen Fassung.
 - `anspruch` rechnet mit Geburt am Monatsersten; für andere Geburtstage gibt `fruehesterStichtag` den Monat.
+
+## Gate
+
+Volles Gate am 30. Dezember 2026 auf `91a05a8fc`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
