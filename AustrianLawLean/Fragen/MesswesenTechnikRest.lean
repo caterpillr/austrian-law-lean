@@ -30,7 +30,8 @@ theorem frage_akkg_mangelfrist :
 
 /-- **Frage:** Wird Ihre Akkreditierung in Österreich für sechs Monate ausgesetzt, bis wann genau? **Antwort:** Das ist offen: Das Gesetz
 sagt „sechs Monate“ ohne Tag. Das Modell rechnet den Tag vor dem gleichnamigen Tag im siebten Monat und den gleichnamigen Tag selbst.
-Beginnt die Aussetzung am 31. 8. 2026, endet sie am 27. oder am 28. 2. 2027 (§ 15 Akkreditierungsgesetz 2012). -/
+Beginnt die Aussetzung am 31. 8. 2026, endet sie am 27. oder am 28. 2. 2027. Ob eine Aufhebung nach § 16 Abs 3 früher endet, ist nicht gerechnet
+(§ 15 Akkreditierungsgesetz 2012). -/
 theorem frage_akkg_aussetzung_dauer :
     sechsMonateEnde ⟨2026, 8, 31⟩ = Ende.offen (Datum.toTag ⟨2027, 2, 27⟩) (Datum.toTag ⟨2027, 2, 28⟩) := by
   decide
@@ -44,12 +45,11 @@ theorem frage_akkg_entzug_aussetzung :
   decide
 
 /-- **Frage:** Kann Ihnen in Österreich als akkreditierte Stelle eine Geldstrafe von bis zu 10 000 Euro drohen, wenn Sie das
-Akkreditierungszeichen missbräuchlich verwenden? **Antwort:** Ja, nach § 18 Akkreditierungsgesetz 2012 und nur, wenn kein gerichtlich
-strafbarer Tatbestand vorliegt. Die Obergrenze gilt seit dem 21. April 2012. -/
+Akkreditierungszeichen missbräuchlich verwenden? **Antwort:** Ja, nach § 18 Akkreditierungsgesetz 2012. Die Obergrenze gilt seit dem
+21. April 2012; ob ein anderes Gesetz vorgeht, ist nicht geprüft. -/
 theorem frage_akkg_strafe :
     strafobergrenzeCent ⟨2026, 12, 30⟩ = some 1000000 ∧
-    AustrianLawLean.AkkG.Akkreditierungsgesetz2012.verwaltungsuebertretung ⟨nein, nein, ja⟩ nein = ja ∧
-    AustrianLawLean.AkkG.Akkreditierungsgesetz2012.verwaltungsuebertretung ⟨nein, nein, ja⟩ ja = nein := by
+    AustrianLawLean.AkkG.Akkreditierungsgesetz2012.verwaltungsuebertretung ⟨nein, nein, ja⟩ = ja := by
   decide
 
 /-- **Frage:** Zahlt der Bund in Österreich für die Normung Geld, und wie viel tragen die Länder? **Antwort:** Ja. Der Bund stellt jährlich
@@ -59,8 +59,8 @@ theorem frage_normg_beitrag :
   decide
 
 /-- **Frage:** Muss in Österreich die Satzung der Normungsorganisation Einstimmigkeit vorsehen, wenn für denselben Zweck genau
-100 000 Euro im Jahr ausgegeben werden? **Antwort:** Nein. Die Pflicht gilt erst, wenn die Ausgaben den Betrag übersteigen (§ 4 Abs 4
-Z 3 lit b Normengesetz 2016). Bei 100 000,01 Euro verlangt die Satzung die Einstimmigkeit, sofern die Ausgaben für denselben Zweck sind. -/
+100 000 Euro im Jahr ausgegeben werden? **Antwort:** Nein. Die Satzung muss die Einstimmigkeit erst bei Ausgaben vorsehen, die den Betrag
+übersteigen (§ 4 Abs 4 Z 3 lit b Normengesetz 2016). Bei 100 000,01 Euro für denselben Zweck verlangt sie sie. -/
 theorem frage_normg_einstimmigkeit :
     einstimmigkeitSatzung 10000000 ja = nein ∧ einstimmigkeitSatzung 10000001 ja = ja := by
   decide
@@ -72,20 +72,19 @@ theorem frage_normg_anteilig :
     anteiligCent 1 = none ∧ anteiligCent 3 = some 40000000 := by
   decide
 
-/-- **Frage:** Dürfen Sie in Österreich eine im Inland gebaute Pistole verkaufen, ohne sie vorher erproben zu lassen? **Antwort:** Nein.
-Nach § 1 Abs 1 Beschußgesetz ist eine im Inland hergestellte Handfeuerwaffe vor dem Inverkehrbringen zu erproben, sofern sie eine
-Handfeuerwaffe nach der Verordnung ist. -/
+/-- **Frage:** Dürfen Sie in Österreich eine im Inland gebaute Pistole verkaufen, ohne sie vorher erproben zu lassen? **Antwort:** Nein,
+wenn sie eine Handfeuerwaffe nach der Verordnung ist und noch kein gültiges Beschußzeichen trägt (§ 1 Abs 1 Beschußgesetz). Ausnahmen nach
+§ 1 Abs 4 sind nicht geprüft. -/
 theorem frage_beschg_erprobung :
     erprobungspflicht ja ja nein nein nein nein = ja ∧ erprobungspflicht ja ja ja ja nein nein = nein := by
   decide
 
-/-- **Frage:** Wie hoch ist in Österreich die Strafe, wenn Sie eine Vorlagepflicht für eine Handfeuerwaffe verletzen? **Antwort:** Ja, Geld bis
-218 Euro oder Arrest bis zu vier Wochen, seit dem 1. Jänner 2002 (§ 18 Abs 1 Beschußgesetz). Das gilt nur, wenn kein gerichtlich strafbarer
+/-- **Frage:** Kann in Österreich eine Strafe von bis zu 218 Euro oder Arrest von bis zu vier Wochen drohen, wenn Sie eine Vorlagepflicht
+für Handfeuerwaffen verletzen? **Antwort:** Ja, seit dem 1. Jänner 2002 (§ 18 Abs 1 Beschußgesetz), aber nur, wenn kein gerichtlich strafbarer
 Tatbestand vorliegt. -/
 theorem frage_beschg_strafe :
     geldstrafeMaxEuro ⟨2002, 1, 1⟩ = some 218 ∧ geldstrafeMaxEuro ⟨2001, 12, 31⟩ = none ∧
-    AustrianLawLean.BeschG.Beschussgesetz.verwaltungsuebertretung ja nein ja = nein ∧
-    AustrianLawLean.BeschG.Beschussgesetz.verwaltungsuebertretung nein nein nein = nein := by
+    verwaltungsuebertretung ja nein nein = ja ∧ verwaltungsuebertretung ja nein ja = nein := by
   decide
 
 end AustrianLawLean.Fragen.MesswesenTechnikRest

@@ -6,8 +6,8 @@ import AustrianLawLean.Grundlagen.Wertung
 # Normengesetz 2016: Satzungspflicht bei großen Ausgaben, Schlichtungsstelle, Bund- und Länderbeitrag, Inkrafttreten (§§ 4, 13, 15, 19)
 
 Fassung: RIS, Bundesrecht, geltende Fassung am 30. Dezember 2026, Gesetzesnummer `20009413` (Texte aus dem Index der Familie).
-Dokumentnummern: § 4 (`NOR40177323`, seit 1. 1. 2018; Fassung vom 1. 4. 2016 bis 31. 12. 2017 `NOR40177390`), § 13
-(`NOR40177332`, seit 1. 1. 2018), § 15 (`NOR40177334`, seit 1. 4. 2016; Fassung vom 1. 1. 2016 bis 31. 3. 2016 `NOR40177392`),
+Dokumentnummern: § 4 (`NOR40177323`, seit 1. 1. 2018; Fassung vom 1. 4. 2016 bis 31. 12. 2017 (ältere Fassung, nicht im Stand geführt)), § 13
+(`NOR40177332`, seit 1. 1. 2018), § 15 (`NOR40177334`, seit 1. 4. 2016; Fassung vom 1. 1. 2016 bis 31. 3. 2016 (ältere Fassung, nicht im Stand geführt)),
 § 19 (`NOR40177338`, seit 1. 4. 2016).
 
 Zitate (Wortlaut des Gesetzes):
@@ -33,6 +33,9 @@ nicht modelliert.
 
 ## Annahmen
 
+* **Anteiliger Betrag (§ 15 Abs 8):** Gerechnet wird der Bundesbetrag. Der Länderersatz ist nicht anteilig gerechnet. Ob der angebrochene
+  Monat des Erlöschens zählt, sagt der Text nicht: `monate` ist die Zahl der vollen Kalendermonate als Eingabe.
+* **Jährliche Überweisung (§ 15 Abs 4):** „in der Folge jährlich“ beginnt nach der ersten Überweisung 2016; ab 2017 gibt die Funktion das Ende.
 * **Verteilung der Länderanteile (§ 15 Abs 4):** Der Text sagt „nach der Volkszahl“. Das Modell rechnet die anteilige Verteilung
   (Länderbeitrag mal Volkszahl des Landes, geteilt durch die Summe). Die Volkszahlen sind Eingaben; das Modell kennt keine. Wo der
   Betrag nicht in ganzen Cent aufgeht, sagt das Modell `none`, denn der Text rundet nicht.
@@ -60,7 +63,7 @@ das frühere Gesetz und sind hier nicht verwendet. Die Abfrage zum Gesetz von 20
 
 * § 1 bis § 3, § 5 bis § 12 (Befugnis, Grundsätze, Normenarbeit, Verbindlicherklärung, Aufsicht, Widerruf, Schlichtungsverfahren):
   Ermessen oder Verfahren ohne Rechenregel. § 3 Abs 1 („kann mit Bescheid“) ist eine Befugnis, keine Pflicht.
-* § 12 Abs 6: Gegen einen Schlichtungsbeschluss „ist kein Rechtsmittel zulässig“. Ob Rechtsschutz vor einem Gericht bleibt, ist
+* § 12 Abs 6: Gegen einen Schlichtungsbeschluss ‚ist kein Rechtsmittel zulässig‘ (Wortlaut sinngemäß). Ob Rechtsschutz vor einem Gericht bleibt, ist
   nicht geprüft.
 * § 14 (Zusammensetzung des Normungsbeirates): eine Liste von Gremienmitgliedern ohne eigene Rechtsfolge für Bürgerinnen und Bürger.
 * § 19 Abs 4 bis 7 (Übergang vom Österreichischen Normungsinstitut): die Fristen 31. Dezember 2017 und 31. Dezember 2019 sind vorbei;
@@ -79,6 +82,8 @@ das frühere Gesetz und sind hier nicht verwendet. Die Abfrage zum Gesetz von 20
 @nicht-modelliert p13/abs4: Unparteilichkeit und Ausschluss nach § 7 AVG.
 @nicht-modelliert p13/abs5: Kenntnisse der Mitglieder.
 @nicht-modelliert p15/abs1: Sicherheit für die Finanzierung; keine Rechenregel.
+@nicht-modelliert p15/abs4/satz2: Volkszahl nach der letzten Registerzählung; die Zahl ist Eingabe, ihr Wirkungsbeginn nicht gerechnet.
+@nicht-modelliert p15/abs4/satz3: Die Zahlung „jährlich“ ist im Modell gerechnet; die Rechnung über den Wirkungsbeginn nicht.
 @nicht-modelliert p15/abs2: Kein Kosten- oder Teilnahmebeitrag für die Mitarbeit; Verbot ohne Betrag.
 @nicht-modelliert p15/abs5: Pauschale Abgeltung der Zahlungspflichten; die Aufteilung ist nicht gerechnet.
 @nicht-modelliert p15/abs6: Prüfung durch den Rechnungshof.
@@ -118,7 +123,7 @@ def laenderbeitragCent : Nat := bundesmittelCent * laenderAnteilProzent / 100
     Ist der Betrag nicht in ganzen Cent teilbar, sagt das Modell `none`: der Text rundet nicht. Die Volkszahlen sind Eingaben.
     @key p15/abs4 -/
 def laenderAnteilCent (landVz gesamtVz : Nat) : Option Nat :=
-  if gesamtVz = 0 then none
+  if gesamtVz = 0 ∨ gesamtVz < landVz then none
   else if (laenderbeitragCent * landVz) % gesamtVz = 0 then some (laenderbeitragCent * landVz / gesamtVz)
   else none
 
@@ -133,8 +138,8 @@ def anteiligCent (monate : Nat) : Option Nat :=
 /-- **§ 15 Abs 4 (jährliche Überweisung):** Die Länder überweisen „bis spätestens 31. März“ des Jahres; ein Ende an einem freien
     Tag rückt nach `endeAvgOderArt5`. Lesart: Die Frist ist vom Gesetz gesetzt, nicht vom Verwaltungsverfahren.
     @key p15/abs4 -/
-def laenderUeberweisungEnde (jahr : Nat) : Ende :=
-  endeAvgOderArt5 ⟨jahr, 3, 31⟩
+def laenderUeberweisungEnde (jahr : Nat) : Option Ende :=
+  if 2017 ≤ jahr then some (endeAvgOderArt5 ⟨jahr, 3, 31⟩) else none
 
 /-- **§ 15 Abs 4 (erste Überweisung):** „spätestens drei Monate nach Inkrafttreten dieses Gesetzes“. Die beiden Lesarten des
     Inkrafttretens (§ 19 Abs 1 und Abs 2) ergeben `offen` zwischen dem 1. April und dem 1. Juli 2016.
@@ -189,7 +194,7 @@ theorem normg_mittel_vor_gesetz : Datum.lt (inKraftsetzung .paragraf15Mittel) (i
 
 /-- **Frage (Länderbeitrag):** Die Länder tragen 640 000 Euro, 40 Prozent des Bundesbetrags von 1,6 Millionen Euro. -/
 theorem normg_laenderbeitrag : laenderbeitragCent = 64000000 ∧ laenderAnteilCent 250 1000 = some 16000000 ∧
-    laenderAnteilCent 1 3 = none := by
+    laenderAnteilCent 1 3 = none ∧ laenderAnteilCent 2 1 = none := by
   decide
 
 /-- **Frage (Satzung):** Genau 100 000 Euro verlangen keine Einstimmigkeit; 100 000,01 Euro für denselben Zweck schon. -/
@@ -203,7 +208,8 @@ theorem normg_anteilig_monate : anteiligCent 1 = none ∧ anteiligCent 3 = some 
   decide
 
 /-- Die Überweisung bis 31. 3. 2024 (Sonntag) rückt über den Ostermontag (1. 4. 2024) auf Dienstag, 2. 4. 2024. -/
-theorem normg_ueberweisung_ostern : laenderUeberweisungEnde 2024 = Ende.am (Datum.toTag ⟨2024, 4, 2⟩) := by
+theorem normg_ueberweisung_ostern : laenderUeberweisungEnde 2024 = some (Ende.am (Datum.toTag ⟨2024, 4, 2⟩)) ∧
+    laenderUeberweisungEnde 2016 = none := by
   decide
 
 /-- Die Satzungspflicht gilt erst ab dem 1. 1. 2018; davor ist sie `offen`. -/

@@ -9,7 +9,7 @@ Fassung: RIS, Bundesrecht, geltende Fassung am 30. Dezember 2026, Gesetzesnummer
 Index der Familie). Dokumentnummern: § 9 (`NOR40138515`, seit 21. 4. 2012), § 12 (`NOR40138518`, seit 21. 4. 2012), § 13
 (`NOR40138519`, seit 21. 4. 2012), § 14 (`NOR40138520`, seit 21. 4. 2012), § 15 (`NOR40138521`, seit 21. 4. 2012), § 16
 (`NOR40138522`, seit 21. 4. 2012), § 18 (`NOR40138524`, seit 21. 4. 2012), § 21 (`NOR40162512`, seit 13. 6. 2014; Absatz 1 in
-der Fassung von 2012 `NOR40138527`).
+der Fassung von 2012 (ältere Fassung, nicht im Stand geführt)).
 
 Zitate (Wortlaut des Gesetzes):
 * **§ 9 Abs 2:** „innerhalb von 8 Wochen, beginnend vom letzten Tag der Begutachtung, die erforderlichen Korrekturmaßnahmen zu setzen“.
@@ -18,7 +18,7 @@ Zitate (Wortlaut des Gesetzes):
 * **§ 13 Abs 2:** „für den Zeitraum von sechs Monaten“.
 * **§ 14:** „Die Akkreditierung ist durch Bescheid zu entziehen, wenn“ (Z 1 bis 4) „und die Voraussetzungen für eine Aussetzung gemäß § 16 nicht vorliegen“.
 * **§ 15:** „für sechs Monate ausgesetzt werden“.
-* **§ 16 Abs 1:** „Die Aussetzung der Akkreditierung kann von Amts wegen für sechs Monate erfolgen, wenn“.
+* **§ 16 Abs 1:** „Die Aussetzung der Akkreditierung kann von Amtswegen für sechs Monate erfolgen, wenn“.
 * **§ 18:** „mit einer Geldstrafe bis zu 10.000 Euro zu bestrafen“.
 * **§ 21 Abs 1:** „tritt mit Ablauf des 20. April 2012 außer Kraft“.
 
@@ -44,22 +44,23 @@ modelliert.
   (Klemmregel von `Datum.plusMonate`). Dazwischen `offen`.
 * **Entzug und Aussetzung (§ 14):** Der Schlussteil „und die Voraussetzungen für eine Aussetzung gemäß § 16 nicht vorliegen“ gilt
   für alle Z 1 bis 4. Das Modell macht daraus eine Bedingung, die jede der Z trägt.
-* **Wertungen:** Die Tatbestandsmerkmale „wesentliche Akkreditierungsanforderungen“ (§ 14 Z 1), „wesentliche Voraussetzungen“
+* **Wertungen:** Die Tatbestandsmerkmale ‚wesentliche Akkreditierungsanforderungen‘ (§ 14 Z 1), ‚wesentliche Voraussetzungen‘
   (§ 17) und „wiederholt“ (§ 14 Z 4, § 17 Z 2) sind Wertungen und stehen als Eingaben vom Typ `Wertung` ohne Voreinstellung.
 
 ## Rechtsprechung
 
 Der Index enthält für das Akkreditierungsgesetz 2012 keine Entscheidung, die zu diesen Paragraphen passt. Die Treffer zu „AkkG 1992“
 betreffen das Gesetz von 1992 und sind hier nicht verwendet. Die direkte Abfrage „Akkreditierungsgesetz 2012“ steht im Antrag an den
-Leser (RIS-WANT.md); bis ihre Antwort da ist, ist die Frage nach Rechtsprechung zu den Fristen und zur Aussetzung `offen`.
+Leser (angefordert, Antwort offen); bis ihre Antwort da ist, ist die Frage nach Rechtsprechung zu den Fristen und zur Aussetzung `offen`.
 
 ## Befunde
 
-* **Eine Frist, die am Wochenende endet, verschiebt sich nur, wenn die Lesart es sagt (`akkg_korrekturfrist_wochenende`):** Am
-  Beispiel 5. 1. 2026 (Montag) fällt das Ende der Achtwochenfrist nach Lesart A auf Sonntag 1. 3. 2026 und rückt auf Montag 2. 3.
-  Nach Lesart B fällt es auf Montag 2. 3. und bleibt dort. Beide Lesarten ergeben also dieselbe Frist.
-* **Der Schlussteil des § 14 macht die Aussetzung zu einem Gegenstand des Entzugs (`akkg_entzug_nur_ohne_aussetzung`):** Liegt eine
-  Voraussetzung des § 16 vor, ist der Entzug nicht zwingend; die Akkreditierung ist dann auszusetzen, nicht zu entziehen.
+* **Ein Ende am freien Tag rückt auf den nächsten Werktag, und die Zählweise ändert dort nichts (`akkg_korrekturfrist_wochenende`):** Am
+  Beispiel 5. 1. 2026 (Montag) fällt das Ende in beiden Lesarten auf Montag, 2. 3. 2026. Ein Ende, bei dem die Lesarten auseinanderfallen,
+  ist `offen` (`akkg_korrekturfrist_offen`).
+* **Der Schlussteil des § 14 nimmt dem Entzug den Fall, in dem eine Aussetzung nach § 16 vorliegt (`akkg_entzug_nur_ohne_aussetzung`):**
+  Liegt eine Voraussetzung des § 16 vor, verlangt das Gesetz keinen Entzug. Ob dann ausgesetzt wird, sagt § 16 mit „kann“ (Ermessen, nicht
+  gerechnet).
 
 ## Nicht modelliert
 
@@ -89,13 +90,17 @@ Leser (RIS-WANT.md); bis ihre Antwort da ist, ist die Frage nach Rechtsprechung 
 @nicht-modelliert p17/t1: Einschränkung des Umfangs der Akkreditierung; keine Rechenregel.
 @nicht-modelliert p17/z1: Einschränkung bei wegfallenden wesentlichen Voraussetzungen; Wertung ohne Rechenregel.
 @nicht-modelliert p17/z2: Einschränkung bei wiederholten Mängeln; Wertung ohne Rechenregel.
+@nicht-modelliert p21/abs1: Außerkrafttreten des Gesetzes von 1992 am 20. 4. 2012; der Stichtag ist Eingabe der Strafobergrenze.
+@nicht-modelliert p21/abs2: Außerkrafttreten der Kalibrierverordnung von 1994 am selben Tag; keine Rechenregel.
+@nicht-modelliert p21/abs3: Fortgeltung der Gebühren-, Versicherungs- und Zeichenverordnungen; keine Frist.
+@nicht-modelliert p21/abs4: Aufhebung von Teilen der Kalibrierdienstverordnung; keine Rechenregel.
 @nicht-modelliert p13/abs1: Beendigung der Berechtigung (Entzug, Untergang, Zurücklegung); keine Frist.
 @nicht-modelliert p9/abs3: Abschluss des Begutachtungsberichts nach Ablauf der Frist des Absatzes 2; die Frist selbst ist in `korrekturfristEnde` gerechnet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 9, 12, 13, 14, 15, 16, 18, 21 Akkreditierungsgesetz 2012 (Begutachtungsfristen, Jahresbericht, Aussetzung, Entzug, Strafrahmen) | `akkg_korrekturfrist_wochenende`, `akkg_entzug_nur_ohne_aussetzung`, `akkg_strafe_gerichtlich_ausgeschlossen`
+-- Modultabelle: §§ 9, 12, 13, 14, 15, 16, 18, 21 Akkreditierungsgesetz 2012 (Begutachtungsfristen, Jahresbericht, Aussetzung, Entzug, Strafrahmen) | `akkg_korrekturfrist_wochenende`, `akkg_entzug_nur_ohne_aussetzung`, `akkg_strafe_tatbestaende`
 
 namespace AustrianLawLean.AkkG.Akkreditierungsgesetz2012
 
@@ -117,7 +122,7 @@ def korrekturfristEnde (letzterTag : Datum) : Ende :=
 
 /-- **§ 9 Abs 2 (Wirkung):** Ob eine Korrekturmaßnahme am Tag `eingang` rechtzeitig vorgelegt wurde. -/
 def korrekturfristRechtzeitig (letzterTag eingang : Datum) : Wertung :=
-  if Datum.le ⟨2000, 1, 1⟩ eingang then (korrekturfristEnde letzterTag).rechtzeitig eingang.toTag else offen
+  if Datum.le ⟨2012, 4, 21⟩ letzterTag && Datum.le ⟨2000, 1, 1⟩ eingang then (korrekturfristEnde letzterTag).rechtzeitig eingang.toTag else offen
 
 /-- **§ 9 Abs 4:** Das Ende der vier Wochen ab `beginn` (Lesart des Aufrufers, siehe Annahmen), in beiden Zählweisen.
     @key p9/abs4 -/
@@ -132,6 +137,7 @@ def jahresberichtEnde (berichtsjahr : Nat) : Ende :=
 
 /-- **§ 13 Abs 2, § 15, § 16 Abs 1:** Das Ende von „sechs Monaten“ ab `beginn` in den beiden Lesarten: der Tag vor dem
     gleichnamigen Tag im siebten Monat und der gleichnamige Tag selbst (Klemmregel für Monatsenden).
+    Für § 15 rechnet das Modell nur die Dauer; Antrag, Sitzwechsel und Verhinderung sind Eingaben, die hier nicht geprüft werden.
     @key p13/abs2
     @key p15
     @key p16/abs1 -/
@@ -175,7 +181,7 @@ structure EntzugsGrund where
 def entzugVerfuegt (g : EntzugsGrund) (aus : Wertung) : Wertung :=
   und (oder (oder (oder g.wesentlichNichtErfuellt g.pflichtenNichtErfuellt) g.waehrendAussetzung) g.zeichenMissbrauch) (nicht aus)
 
-/-- **§ 18 Z 1 bis 3:** Die Tatbestände der Verwaltungsübertretung, je eine Wertung ohne Voreinstellung.
+/-- **§ 18 Z 1 bis 3:** Die Tatbestände, je eine Wertung ohne Voreinstellung.
     @key p18 -/
 structure Tat where
   /-- Z 1: behördlichen Anordnungen nach § 12 nicht oder nur mit ungerechtfertigter Verzögerung nachgekommen. -/
@@ -185,11 +191,11 @@ structure Tat where
   /-- Z 3: das Akkreditierungszeichen missbräuchlich verwendet. -/
   zeichenMissbrauch : Wertung
 
-/-- **§ 18 (Subsidiarität):** Eine Verwaltungsübertretung liegt vor, wenn eine der Z 1 bis 3 erfüllt ist und kein gerichtlich
-    strafbarer Tatbestand vorliegt („sofern“-Teil des Schlussteils). `gerichtlich` ist die Wertung für einen gerichtlichen Tatbestand.
+/-- **§ 18 (Verwaltungsübertretung):** Eine Verwaltungsübertretung liegt vor, wenn eine der Z 1 bis 3 erfüllt ist. Die Subsidiarität
+    gegenüber gerichtlich strafbaren Tatbeständen ist nicht modelliert (allgemeine Regel des VStG, im Index nicht gelesen).
     @key p18 -/
-def verwaltungsuebertretung (t : Tat) (gerichtlich : Wertung) : Wertung :=
-  und (oder (oder t.nachkommen t.nichtEntsprechend) t.zeichenMissbrauch) (nicht gerichtlich)
+def verwaltungsuebertretung (t : Tat) : Wertung :=
+  oder (oder t.nachkommen t.nichtEntsprechend) t.zeichenMissbrauch
 
 /-- **§ 18 (Strafrahmen, Stichtag):** Geldstrafe bis 10 000 Euro, in Cent. Vor dem 21. April 2012 sagt das Modell nichts
     (`none`). -/
@@ -222,10 +228,9 @@ theorem akkg_entzug_nicht_nur_mit_grund : entzugVerfuegt ⟨ja, nein, nein, nein
 /-- Eine Aussetzung nach § 16 Abs 1 Z 2 verhindert den Entzug nach § 14 (Schlussteil). -/
 theorem akkg_entzug_nur_ohne_aussetzung : entzugVerfuegt ⟨ja, nein, nein, nein⟩ (aussetzungVorliegt ⟨nein, ja, nein, nein⟩) = nein := by decide
 
-/-- Eine gerichtlich strafbare Tat ist keine Verwaltungsübertretung nach § 18 (Subsidiarität). -/
-theorem akkg_strafe_gerichtlich_ausgeschlossen (t : Tat) : verwaltungsuebertretung t ja = nein := by
-  unfold verwaltungsuebertretung
-  cases oder (oder t.nachkommen t.nichtEntsprechend) t.zeichenMissbrauch <;> rfl
+/-- Ein Tatbestand der Z 1 bis 3 genügt, und keiner ist keine Verwaltungsübertretung. -/
+theorem akkg_strafe_tatbestaende : verwaltungsuebertretung ⟨nein, nein, ja⟩ = ja ∧ verwaltungsuebertretung ⟨nein, nein, nein⟩ = nein := by
+  decide
 
 /-- Die Strafobergrenze gilt nur ab dem Stichtag; davor sagt das Modell nichts. -/
 theorem akkg_strafobergrenze_stichtag : strafobergrenzeCent ⟨2012, 4, 20⟩ = none ∧ strafobergrenzeCent ⟨2012, 4, 21⟩ = some 1000000 := by decide
