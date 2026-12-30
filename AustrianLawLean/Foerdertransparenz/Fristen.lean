@@ -27,7 +27,7 @@ Pflicht und das Inkrafttreten stehen in den Gesetzesmodulen (`NOeFTG.Fristen`, `
   auf den nächsten Werktag rückt. Rechnerisch wird beides gerechnet (`Ende.aus`): fällt das Ende auf einen freien Tag, ist es zwischen dem
   rechnerischen Tag und dem nächsten Werktag `offen`. Die Regel `avg33` zählt den Karfreitag immer als freien Tag.
 * **Zeitraum in Jahren.** Ein Zeitraum von `n` Jahren ab dem Tag `x` endet mit dem Tag vor dem Jahrestag (§ 32 Abs 2 AVG sinngemäß). Daher
-  beginnt „nach Ablauf von n Jahren“ und „spätestens nach n Jahren“ am Jahrestag, und „n Jahre lang aufzubewahren“ reicht bis zum Tag vor dem
+  beginnt ‚nach Ablauf von n Jahren‘ und ‚spätestens nach n Jahren‘ am Jahrestag, und ‚n Jahre lang aufzubewahren‘ reicht bis zum Tag vor dem
   Jahrestag. Das ist eine Annahme; die Landesgesetze sagen es nicht.
 * **Beginn der Frist** für Löschungen, die an die Beendigung oder Veröffentlichung anknüpfen, ist der genannte Tag. Für § 18 Abs 2 und 3 NÖ
   (Beginn nicht genannt) ist der Beginn Eingabe des Aufrufers.
@@ -90,7 +90,7 @@ def loeschpflichtFaellig (beendet heute : Datum) (n : Nat) (ausnahme : Wertung) 
     | .nein => .ja
     | .offen => .offen
 
-/-- Höchstfrist „spätestens nach Ablauf von `n` Jahren“: `ja` ab dem Jahrestag, wenn keine Ausnahme gilt; `nein` davor (die Höchstfrist ist
+/-- Höchstfrist ‚spätestens nach Ablauf von `n` Jahren‘: `ja` ab dem Jahrestag, wenn keine Ausnahme gilt; `nein` davor (die Höchstfrist ist
     noch nicht erreicht); bei offener Ausnahme `offen`. Eine Löschung vor dem Ablauf ist damit nicht ausgeschlossen. -/
 def hoechstfristUeberschritten (beendet heute : Datum) (n : Nat) (ausnahme : Wertung) : Wertung :=
   if (Datum.plusJahre beendet n).toTag ≤ heute.toTag then

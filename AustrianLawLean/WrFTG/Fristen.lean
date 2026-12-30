@@ -12,8 +12,7 @@ ob sie auf das Inkrafttreten der Grundfassung oder der Änderung von 2025 verwei
 Wortlaut, auf den sich die Sätze stützen:
 * § 15 Abs 1: „Die Mitteilung hat unverzüglich oder wenn dies unzumutbar ist, spätestens innerhalb von 14 Tagen ab der Gewährung bzw.
   ab Aus- oder Rückzahlung der Förderung elektronisch an den Bundesminister für Finanzen […] zu erfolgen.“ Ausgenommen sind
-  „Entschädigungen gemäß § 7 Abs. 1 Z 6“ und Daten nach „§ 23 Abs. 1 Z 3 TDBG 2012“. Der Satz gilt für leistende Stellen, die „hinsichtlich
-  ihrer gesamten Gebarung der Kontrolle durch den Rechnungshof unterliegen“ (§ 11).
+  „Entschädigungen gemäß § 7 Abs. 1 Z 6“ und Daten nach „§ 23 Abs. 1 Z 3 TDBG 2012“. Der Satz gilt für leistende Stellen, deren gesamte Gebarung der Rechnungshof-Kontrolle unterliegt (§ 11, Paraphrase).
 * § 14 Abs 3 und § 15 Abs 4: „bis spätestens 1. März eines jeden Kalenderjahres für das jeweils vorangegangene Kalenderjahr“ die
   Vollständigkeit bestätigen.
 * § 17 Abs 8: „spätestens 10 Jahre nach der Beendigung der vollständigen Abwicklung der Förderung zu löschen“, sofern keine rechtliche
