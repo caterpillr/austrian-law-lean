@@ -22,13 +22,13 @@ theorem frage_berufskrankheit_1977 :
   decide +kernel
 
 /-- **Frage:** Sie haben sich bei Ihrer Heirat in Österreich die Pensionsbeiträge auszahlen lassen. Können Sie die Versicherungszeiten noch zurückkaufen?
-    **Antwort:** Ja, auf Antrag und gegen Rückzahlung des aufgewerteten Betrags (Art. II Abs 15 BGBl. Nr. 17/1969). Eine Frist nennt die Bestimmung nicht. Sie gilt nach ihrem Wortlaut nur für Frauen. -/
+    **Antwort:** Ja, als Frau auf Antrag und gegen Rückzahlung des aufgewerteten Betrags, ohne Frist (Art. II Abs 15 BGBl. Nr. 17/1969). Ob das eine schon laufende Pension erhöht, ist offen. Fragen Sie vor der Zahlung beim Versicherungsträger, der erstattet hat. -/
 theorem frage_heirat_rueckkauf :
     RueckerwerbErstattung17.rueckerwerbMoeglich ⟨2026, 12, 30⟩ true ja nein true = ja := by
   decide +kernel
 
 /-- **Frage:** Ihr Arbeitsunfall in Österreich war 1985 und geschah, weil Schutzvorschriften grob missachtet wurden. Kann es dafür noch eine Integritätsabgeltung geben?
-    **Antwort:** Ja, möglich. Sie braucht einen Antrag, der Zustand darf sich seit dem Unfall nicht wesentlich gebessert haben, und alle Voraussetzungen des § 213a ASVG müssen vorliegen (Art. VI Abs 10 BGBl. Nr. 642/1989). Wie hoch der Schaden dafür sein muss, legen Richtlinien fest, die hier nicht geprüft sind. -/
+    **Antwort:** Ja, möglich, wenn Sie wegen des Unfalls Anspruch auf eine Versehrtenrente haben, erheblich und dauernd beeinträchtigt sind und sich Ihr Zustand seither nicht wesentlich gebessert hat (§ 213a ASVG, Art. VI Abs 10 BGBl. Nr. 642/1989). Stellen Sie den Antrag beim Unfallversicherungsträger. Wie hoch die Beeinträchtigung sein muss, legen Richtlinien fest, die hier nicht geprüft sind. -/
 theorem frage_integritaet_1985 :
     NachtraegeNovellen.integritaetAltfall ⟨2026, 12, 30⟩ ⟨1985, 6, 1⟩ true ja Integritaetsabgeltung213a.musterfall = some ja := by
   decide +kernel

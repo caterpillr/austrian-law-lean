@@ -67,7 +67,7 @@ Versicherungszeiten Eheschließung‘ 0 Treffer, Justiz Rechtssätze „ASVG §1
 
 ## Annahmen
 
-(1) ‚Zurückerwerben‘ wird an die Rückzahlung geknüpft; was bei nur teilweiser Ratenzahlung geschieht, sagt der Absatz nicht.
+(1) ‚Zurückerwerben‘ wird an die Rückzahlung geknüpft; was bei nur teilweiser Ratenzahlung geschieht, sagt der Absatz nicht (`offen`).
 (2) Der Text nennt nur weibliche Personen; für Männer gibt diese Bestimmung nichts (ob das gleichheitsrechtlich hält, ist nicht geprüft).
 (3) Ob und ab wann sich der Rückkauf auf eine schon laufende Pension auswirkt, ist offen. (4) Die Faktoren nach § 108c sind Eingabe.
 
@@ -91,7 +91,7 @@ Versicherungszeiten Eheschließung‘ 0 Treffer, Justiz Rechtssätze „ASVG §1
 * @nicht-modelliert 10008147/art2@NOR12161006: Neubemessung der Unfallrenten zum 1. Jänner 1965 nach Jahr des Versicherungsfalles (Faktoren 1,0833 bis 1,2717), Zuschläge und Staffelung 1965: einmalig abgewickelt; heutige Anpassung richtet sich nach § 108g.
 * @nicht-modelliert 10008147/art2@NOR12161010: Ausnahme und Ausgleichszulage zur Richtsatzänderung vom 1. Mai 1965, verbraucht.
 * @nicht-modelliert 10008147/art2@NOR12161027: Neubemessung alter Angestelltenpensionen mit Versicherungsfall vor 1939 zum 1. Jänner 1970: die Empfänger wären heute über 120; Hinterbliebenenpensionen daraus laufen allenfalls noch mit dem einmal festgestellten Betrag.
-* @nicht-modelliert 10008147/art2@NOR12161030: Richtzahlen 1972 bis 1974, Besitzstand und Antragsfristen 1971 (Witwenpension, Hilflosenzuschuss), Geltung der 25. Novelle für Stichtage ab 1971: einmalig abgewickelt oder verbraucht. Die Antragsmöglichkeit nach Abs 5 wäre ohne Endtermin, setzt aber einen Versicherungsfall vor 1971 voraus.
+* @nicht-modelliert 10008147/art2@NOR12161030: Richtzahlen 1972 bis 1974, Besitzstand, Fristen 1971 und Geltung für Stichtage ab 1971. Abs 5: § 258 (Witwen- und Witwerpension) auf Antrag auch auf ältere Fälle; ein antrag ist nach dem wortlaut noch möglich (beginn mit dem folgenden monatsersten), frühestens nach einer gewährten Abfindung; nicht gerechnet, weil die 1971 geltende Fassung des § 258 nicht im Modell ist.
 * @nicht-modelliert 10008147/art2@NOR12161033: Geltung der 29. Vorgänger-Novelle BGBl Nr 162/1972 nach Stichtag (1972), Antrag nach § 70 bis Ende 1972 und Aufhebung von Übergangsabsätzen: die Stichtage sind erledigt.
 * @nicht-modelliert 10008147/art2@NOR12161044: Einmalige Vervielfachungen von Unfallrenten und Pensionen 1974 und 1975, Richtzahlen 1975 bis 1977, Ausgleichszulage-Richtsätze und Übergangsfälle mit Stichtag 1973/1974: ausgeführt; die erhöhten Beträge sind im laufenden Bezug enthalten.
 * @nicht-modelliert 10008147/art2@NOR12161071: Selbstversicherung nach § 18 (Fassung 1981), Fortdauer von Angehörigenansprüchen am 31. Mai 1981, Witwerpension und Witwerrente nur bei Versicherungsfall nach dem 31. Mai 1981 und ihre Staffelung bis zur vollen Höhe ab 1995: seit 1995 gebührt der volle Betrag; der Stichtagsausschluss gilt für Todesfälle vor Juni 1981, für die nur noch Altbestand läuft.
@@ -100,15 +100,17 @@ Versicherungszeiten Eheschließung‘ 0 Treffer, Justiz Rechtssätze „ASVG §1
 * @nicht-modelliert 10008147/art3@NOR12160978: Wiederwirksamwerden 1957 rückerstatteter Beitragsmonate bei Rückzahlung bis 30. Juni 1958: Frist abgelaufen.
 * @nicht-modelliert 10008147/art3@NOR12160991: Besitzstand bei Neubemessung der Renten 1961, Sonderzahlungen in alten Beitragsgrundlagen, Verfahren und Witwenrente bei Antrag bis Juni 1961: einmalig abgewickelt.
 * @nicht-modelliert 10008147/art3@NOR12161007: Neubemessung der Pensionen zum 1. Jänner 1965 (Faktoren 1,019 bis 1,090), Hinterbliebene bei Tod 1964/1965 und Leistungen nach § 529: einmalig abgewickelt.
-* @nicht-modelliert 10008147/art3@NOR12161028: § 251a der 24. Novelle für Stichtage ab 1971, Besitzstand, amtswegige Anpassungen, Beitrag des Bundes 1970 und Witwenpension nach § 522l bei Antrag bis Ende 1970 (später ab Monatserstem): betrifft Todesfälle vor 1970, die Hinterbliebenen sind längst versorgt.
+* @nicht-modelliert 10008147/art3@NOR12161028: § 251a der 24. Novelle für Stichtage ab 1971, Besitzstand, amtswegige Anpassungen, Beitrag des Bundes 1970; die Witwenpension nach § 522l (Abs 7) ist auch nach 1970 noch zu beantragen (Beginn mit dem folgenden Monatsersten), setzt aber einen alten Todesfall voraus, und § 522l in dieser Fassung ist nicht im Modell.
 * @nicht-modelliert 10008147/art3@NOR12161078: Neuerungen der 39. Novelle (1984) nur bei Stichtag nach 1983, Weitergeltung alter Ruhens- und Zuschlagsregeln für Zeiten bis 1983, Antragstellung nach 1983 und Erwerbstätigkeitsbeginn: Stichtage und Zeiträume abgelaufen.
 * @nicht-modelliert 10008147/art4@NOR12160979: Inkrafttreten 1956 bis 1958, Stichtagsgrenzen für die Pensionsneuerungen 1958 und Weitergeltung des alten § 272 bei Stichtag vor 1958: erledigt.
-* @nicht-modelliert 10008147/art4@NOR12160992: Weiterversicherung ab 1961, frühere Versicherungsfälle, Erhöhung der Beitragsgrundlage bis Ende 1961 und Witwenrente nach altem Recht bei Antrag bis Juni 1961: Fristen abgelaufen, die Witwen aus Todesfällen vor 1956 sind längst versorgt.
+* @nicht-modelliert 10008147/art4@NOR12160992: Weiterversicherung ab 1961, frühere Versicherungsfälle, Erhöhung der Beitragsgrundlage bis Ende 1961 und Witwenrente nach altem Recht bei Antrag bis Juni 1961: befristet.
 * @nicht-modelliert 10008147/art4@NOR12161008: Folgen der Neubemessung 1965 für die Ausgleichszulage, amtswegiges Verfahren, Beitragsgrundlagen Weiterversicherter bis Ende 1965 und Finanztransfers 1964/1965: ausgeführt.
 * @nicht-modelliert 10008147/art4@NOR12161011: Bestandsschutz der am 31. Dezember 1965 Pflichtversicherten (Antrag bis Juni 1966), Aufwertungsfaktoren für 1960 bis 1964, Richtzahl und Anpassungsfaktor 1966, Anpassung der Pensionen 1966 und Ausgleichszulagen: ausgeführt; die Aufwertungsfaktoren für Vergangenheit sind durch § 108c-Festsetzungen ersetzt.
-* @nicht-modelliert 10008147/art4@NOR12161022: Beitragsgrundlage Weiterversicherter bis Ende 1968, Finanztransfers 1968 und Zuschlag, wenn die Gesamtleistung aus mehreren Versicherungen geringer ist als eine Einzelleistung (§ 251a alter Fassung, Antrag bis Ende 1968 für den Beginn 1968): Zusammenrechnung heute durch § 251a der geltenden Fassung und das APG geregelt.
+* @nicht-modelliert 10008147/art4@NOR12161022: Beitragsgrundlage Weiterversicherter bis Ende 1968 und Finanztransfers 1968; Abs 6: Zuschlag nach § 251a alter Fassung auf Antrag auch bei Stichtag vor 1968, ein später Antrag wirkt ab dem folgenden Monatsersten; nicht gerechnet, weil § 251a alter Fassung nicht im Modell ist.
 * @nicht-modelliert 10008147/art4@NOR12161079: Erhöhungen als Ersatz der 1984 weggefallenen Wohnungsbeihilfe, Richtsatzerhöhung 1984 und Finanzverrechnungen 1984/1985: ausgeführt; die Beträge sind in den laufenden Bezügen aufgegangen.
-* @nicht-modelliert 10008147/art4@NOR12161083: Pensionsreform 1985 (40. Novelle): Einbehalt 1986 bis 1988, Geltung nach Stichtag, alte Ruhensregeln für 1984 ruhende Pensionen, Übergangsstaffel Wartezeit und Bemessungszeit für Stichtage 1985 bis 1992 und Höherversicherung alter Beiträge: die Stichtage liegen mehr als 33 Jahre zurück, die Bemessung ist abgeschlossen. Ein nach Abs 3 weiter gewährtes altes Ruhen wäre nur bei seit 1984 unveränderter Erwerbstätigkeit denkbar.
+* @nicht-modelliert 10008147/art4@NOR12161083/abs1-4: Einbehalt 1986 bis 1988, Stichtagsregeln ab 1985 und altes Ruhen für im Dezember 1984 ruhende Pensionen; ein weiter gewährtes altes Ruhen setzt seit 1984 unveränderte Erwerbstätigkeit voraus.
+* @nicht-modelliert 10008147/art4@NOR12161083/abs6: Bemessung nur für Stichtage ab 1985 (Übergangsstaffeln bis 1992, günstigeres altes Recht, Höherversicherung alter Beiträge): in diesen Pensionen bei der Bemessung angewandt, kein Antragsrecht.
+* @nicht-modelliert 10008147/art4@NOR12161083/abs8-13: Wie bei Abs 6 (Abs 7 ist aufgehoben): Bemessung nur für Stichtage ab 1985 (Übergangsstaffeln bis 1992, günstigeres altes Recht, Höherversicherung alter Beiträge): in diesen Pensionen bei der Bemessung angewandt, kein Antragsrecht.
 * @nicht-modelliert 10008147/art5@NOR12161012: Finanztransfers 1966, Verrechnung bei Wanderversicherung (Notarversicherung) sowie Ersatzzeiten der Frauen Jahrgänge 1906 bis 1916 für die vorzeitige Alterspension und Tilgung von Krediten: Jahrgänge längst in Pension oder gestorben.
 * @nicht-modelliert 10008147/art5@NOR12161112: Ruhen nach § 99 Abs 3 Z 2 und 3 sowie § 241a-Regeln nur bei Stichtag nach März 1991, Übergang beim Pensionsaufschub: Stichtage abgelaufen.
 * @nicht-modelliert 10008147/art7@NOR12160995: Umbenennung der Renten der Pensionsversicherung in Pensionen (wirkt als Sprachregelung fort, ohne Rechtsfolge im Einzelfall), Aufhebung einer Bestimmung, Besitzstand Ausgleichszulage bei sinkendem Gesamteinkommen nach 1960, Überweisungsbeträge, Anrechnung von Beiträgen, Antragsfrist § 308 bis Ende 1962, Neubemessung alter Knappschaftsrenten und Organe im Burgenland: ausgeführt.
@@ -123,7 +125,7 @@ Versicherungszeiten Eheschließung‘ 0 Treffer, Justiz Rechtssätze „ASVG §1
 * @nicht-modelliert 10008147/art12@NOR12161040: Zusätzliche Pensionsversicherung der Eisenbahnen: Einstellung 1973, Rückzahlung der Beiträge, laufende Zusatzpensionen (50, 30, 70 bis 170 S) und deren Hinterbliebene; die Ansprüche bestehen nur für Empfänger und deren Angehörige aus dem Bestand von 1972, heute praktisch ausgelaufen, und die Beträge sind nicht valorisiert.
 * @nicht-modelliert 10008147/art15@NOR12161042: Einmalige Erhöhung um 10 % ab 1973 der 1970 neu bemessenen Altangestelltenpensionen: die Empfänger wären über 120.
 * @nicht-modelliert 10008147/art17@NOR12161106: § 227 Abs 1 Z 4 nur bei Stichtag nach 1989: erledigt.
-* @nicht-modelliert 10008147/art21@NOR12161062: Berichtigungen der 32. Novelle, Besitzstand Ausgleichszulage 1977, Knappschafts-Leistungszugehörigkeit für am 31. Oktober 1975 Versicherte, Ersatzzeiten 1938 bis 1945, Höherbewertung freiwilliger Zeiten auf Antrag bis 1979, Einheitswerte, Bundesbeiträge und Überweisungen 1979: die Empfänger sind längst in Pension; die Anträge nach Abs 8 sind bis Ende 1979 für den früheren Beginn befristet und betreffen Versicherungsfälle seit 1973.
+* @nicht-modelliert 10008147/art21@NOR12161062: Berichtigungen der 32. Novelle, Besitzstand Ausgleichszulage 1977, Knappschafts-Leistungszugehörigkeit, Ersatzzeiten 1938 bis 1945, Einheitswerte, Bundesbeiträge und Überweisungen 1979. Abs 7 und 8: bestimmte freiwillige Zeiten zählen für die Steigerungsbeträge nach § 264 Abs 1 lit c wie Pflichtzeiten, auf Antrag auch bei Stichtag nach 1972; ein später Antrag wirkt ab dem folgenden Monatsersten. Nicht gerechnet: § 264 Abs 1 lit c in der damaligen Fassung ist nicht im Modell.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -148,10 +150,19 @@ def rueckerwerbMoeglich (tag : Datum) (weiblich : Bool) (erstattung ausstattung 
   else if !weiblich || !antrag then .nein
   else Wertung.oder erstattung ausstattung
 
-/-- Zurückerworben wird durch die Rückzahlung: ohne den gezahlten aufgewerteten Betrag nicht.
+/-- Wie weit der aufgewertete Betrag bezahlt ist. -/
+inductive Zahlstand where
+  | nichts
+  | teilweise
+  | vollstaendig
+  deriving DecidableEq, Repr
+
+/-- Zurückerworben wird durch die Rückzahlung: ohne Zahlung nicht, mit dem ganzen Betrag ja; bei nur teilweiser Zahlung sagt der Absatz es
+    nicht (offen).
     @key 10008147/art2@NOR40218613/abs15/satz1 -/
-def zurueckerworben (tag : Datum) (weiblich : Bool) (erstattung ausstattung : Wertung) (antrag zurueckgezahlt : Bool) : Wertung :=
-  Wertung.und (rueckerwerbMoeglich tag weiblich erstattung ausstattung antrag) (if zurueckgezahlt then .ja else .nein)
+def zurueckerworben (tag : Datum) (weiblich : Bool) (erstattung ausstattung : Wertung) (antrag : Bool) (stand : Zahlstand) : Wertung :=
+  Wertung.und (rueckerwerbMoeglich tag weiblich erstattung ausstattung antrag)
+    (match stand with | .nichts => .nein | .teilweise => .offen | .vollstaendig => .ja)
 
 /-- Der zurückzuzahlende Betrag (Cent) ist der seinerzeit geleistete Betrag, aufgewertet mit dem Faktor nach § 108c, der im
     Kalenderjahr der Antragstellung für das Jahr der Leistung festgesetzt ist. `faktor antragsjahr leistungsjahr` sind die kundgemachten
@@ -189,8 +200,10 @@ theorem asvg_rueckerwerb_beispiele :
     rueckerwerbMoeglich ⟨2026, 12, 30⟩ true .ja .ja false = .nein ∧
     rueckerwerbMoeglich ⟨1968, 12, 31⟩ true .ja .ja true = .offen ∧
     rueckerwerbMoeglich ⟨1969, 1, 1⟩ true .ja .ja true = .ja ∧
-    zurueckerworben ⟨2026, 12, 30⟩ true .ja .nein true true = .ja ∧
-    zurueckerworben ⟨2026, 12, 30⟩ true .ja .nein true false = .nein := by decide +kernel
+    zurueckerworben ⟨2026, 12, 30⟩ true .ja .nein true .vollstaendig = .ja ∧
+    zurueckerworben ⟨2026, 12, 30⟩ true .ja .nein true .teilweise = .offen ∧
+    zurueckerworben ⟨2026, 12, 30⟩ true .ja .nein true .nichts = .nein ∧
+    zurueckerworben ⟨2026, 12, 30⟩ false .ja .nein true .teilweise = .nein := by decide +kernel
 
 /-- Der Faktor ist der im Antragsjahr für das Leistungsjahr festgesetzte, nicht umgekehrt; 24 Raten ab dem Folgemonat. -/
 theorem asvg_rueckzahlung_beispiele :
