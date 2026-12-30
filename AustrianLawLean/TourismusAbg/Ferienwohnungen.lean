@@ -29,6 +29,7 @@ Zitate (Wortlaut RIS):
 * **Oberösterreich, § 55 Abs 1 und § 57 Abs 1 (`LOO40024551`, `LOO40018517`):** „für Wohnungen bis zu 50 m 2 Nutzfläche sowie für Dauercamper das 36fache, 2. für Wohnungen über 50 m 2 Nutzfläche das 54fache der für Nächtigungen in einer
   Gästeunterkunft zu entrichtenden Ortstaxe.“ Der Gemeindezuschlag beträgt höchstens 150 % (bis 50 m² und Dauercamper) oder 200 % (über 50 m²) der Pauschale.
 * **Oberösterreich, § 55 Abs 2 (`LOO40024551`):** „Zur Entrichtung der Abgabe ist die Eigentümerin bzw. der Eigentümer der Freizeitwohnung verpflichtet.“
+  Die 7. Oö. Ortstaxen-Anhebungsverordnung (LGBl. Nr. 119/2026, 28. Dezember 2026) hebt die Ortstaxe in Aspach von 1. Jänner 2027 bis 31. Dezember 2028 auf 3,10 Euro und in Schwanenstadt im Jahr 2027 auf 3,00 Euro an.
   Die Verordnungen nach § 48 Abs 2 heben die Ortstaxe für einzelne Gemeinden an, etwa LGBl. Nr. 43/2026 (`LOO40026868`): „für die Gemeinden Bad Goisern am Hallstättersee, Gosau, Hallstatt und Obertraun ab 1. Oktober 2026 von 3,00 Euro auf 4,00 Euro“.
 * **Salzburg, § 11 Abs 1 (`LSB40029701`):** „Die Höhe des Pauschalbetrages darf nicht höher festgesetzt werden“ als das 200- bis 380-Fache der allgemeinen Nächtigungsabgabe samt Mobilitätsbeitrag, nach Nutzfläche; „50 % des danach in
   Betracht kommenden Höchstbetrages dürfen nicht unterschritten werden.“ Den Betrag setzt die Bürgermeisterin oder der Bürgermeister durch Verordnung fest (Abs 2).
@@ -130,6 +131,9 @@ theorem ooe_pauschale_ab_november :
 theorem ooe_pauschale_mit_verordnung :
     ooeOrtstaxe 202612 (some 400) = some 400 ∧ ooePauschale 50 400 = 14400 ∧ ooePauschale 51 400 = 21600 ∧
       ooeOrtstaxe 202612 (some 259) = none ∧ ooeOrtstaxe 202612 (some 780) = some 780 ∧ ooeOrtstaxe 202612 (some 781) = none := by decide
+
+/-- LGBl. Nr. 119/2026: In Aspach beträgt die Ortstaxe 2027 3,10 Euro; die Pauschale für 50 m² ist dann 111,60 Euro. -/
+example : ooeOrtstaxe 202701 (some 310) = some 310 ∧ ooePauschale 50 310 = 11160 := by decide
 
 /-- Vor November 2026 rechnet die Pauschale mit 2,40 Euro. -/
 theorem ooe_pauschale_vor_november : ooeOrtstaxe 202610 none = some 240 ∧ ooePauschale 50 240 = 8640 := by decide
