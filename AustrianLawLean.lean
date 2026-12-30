@@ -759,6 +759,7 @@ import AustrianLawLean.AStG.Verjaehrungshemmung
 import AustrianLawLean.ASVG.Alterspension253
 import AustrianLawLean.ASVG.Angehoerige123
 import AustrianLawLean.ASVG.Anstaltspflege144
+import AustrianLawLean.ASVG.Anwendungsregeln718
 import AustrianLawLean.ASVG.Arbeitsunfall
 import AustrianLawLean.ASVG.Aufsicht448
 import AustrianLawLean.ASVG.Auftraggeberhaftung67a
@@ -772,6 +773,7 @@ import AustrianLawLean.ASVG.BeitraegeFreiwillig76
 import AustrianLawLean.ASVG.Beitragsgrundlage
 import AustrianLawLean.ASVG.BeitragsgrundlageAllaussagen
 import AustrianLawLean.ASVG.Beitragshaftung67
+import AustrianLawLean.ASVG.BeitragsrueckstandCorona733
 import AustrianLawLean.ASVG.Beitragssaetze51
 import AustrianLawLean.ASVG.Beitragszeiten225
 import AustrianLawLean.ASVG.Bemessung181a
@@ -857,6 +859,7 @@ import AustrianLawLean.ASVG.Pensionsanfall86
 import AustrianLawLean.ASVG.Pensionsanpassung2027
 import AustrianLawLean.ASVG.Pensionsbonus299a
 import AustrianLawLean.ASVG.Pensionsinstitut479
+import AustrianLawLean.ASVG.PensionStichtag745
 import AustrianLawLean.ASVG.PflegeKindNachtraeglich669
 import AustrianLawLean.ASVG.Pflichtversicherung
 import AustrianLawLean.ASVG.Rehabilitationsgeld143a
@@ -2989,6 +2992,7 @@ import AustrianLawLean.Fragen.PensionImHeimUndRegress
 import AustrianLawLean.Fragen.Pensionskasse
 import AustrianLawLean.Fragen.PensionskasseErtrag
 import AustrianLawLean.Fragen.PensionsleistungenAllaussagen
+import AustrianLawLean.Fragen.PensionUebergang745
 import AustrianLawLean.Fragen.PensionZeiten
 import AustrianLawLean.Fragen.PersonalvertretungGemeinde
 import AustrianLawLean.Fragen.Personenstand
