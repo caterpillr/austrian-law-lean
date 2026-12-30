@@ -5282,6 +5282,7 @@ import AustrianLawLean.OoeWVG.Anschluss
 import AustrianLawLean.OoeWVG.Ausnahmen
 import AustrianLawLean.ORFBeitrG.Befreiung
 import AustrianLawLean.ORFBeitrG.Beitragspflicht
+import AustrianLawLean.ORFBeitrG.DiagrammBeitrag
 import AustrianLawLean.ORFBeitrG.Meldung
 import AustrianLawLean.ORFBeitrG.Verfahren
 import AustrianLawLean.OrgHG.Haftung

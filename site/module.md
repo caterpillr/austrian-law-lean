@@ -4269,6 +4269,7 @@
 | [`OoeWVG/Ausnahmen.lean`](AustrianLawLean/OoeWVG/Ausnahmen.lean) | §§ 5 Abs 5, 6 Abs 2, 7 Oö. WVG 2015 | `antragsfrist_grenze_ooeAusnahme`, `erloeschen_grenze_ooeAusnahme` |
 | [`ORFBeitrG/Befreiung.lean`](AustrianLawLean/ORFBeitrG/Befreiung.lean) | §§ 5, 6, 15 ORFBeitrG | `mehr_einkommen_nie_besser`, `pauschale_2028_kleiner`, `grenze_2026` |
 | [`ORFBeitrG/Beitragspflicht.lean`](AustrianLawLean/ORFBeitrG/Beitragspflicht.lean) | §§ 2, 3, 4, 6, 7, 8 ORFBeitrG, § 31 Abs 19 ORF-G, VwGH Ra 2025/15/0009, Ra 2025/15/0014 | `einmal_je_adresse`, `betriebsstaette_verdraengt_privatpflicht`, `fassungen_unterschiedlich`, `deckel_100`, `staffelung_monoton` |
+| [`ORFBeitrG/DiagrammBeitrag.lean`](AustrianLawLean/ORFBeitrG/DiagrammBeitrag.lean) | §§ 3 bis 6, 12, 15, 17 ORF-Beitrags-Gesetz als Entscheidungsbaum | `orf_befreiung_wie_modell`, `orf_betraege_wie_modell` |
 | [`ORFBeitrG/Meldung.lean`](AustrianLawLean/ORFBeitrG/Meldung.lean) | § 9 Abs 1, 5 ORF-Beitrags-Gesetz 2024 | `orf_meldung_beispiele` |
 | [`ORFBeitrG/Verfahren.lean`](AustrianLawLean/ORFBeitrG/Verfahren.lean) | §§ 9, 10, 12, 17, 18 ORFBeitrG | `zahlweisen_ergeben_jahr`, `nachholen_schuetzt`, `saeumniszuschlag_hoechstens_zehntel`, `orf_verjaehrung_beispiele` |
 | [`OrgHG/Haftung.lean`](AustrianLawLean/OrgHG/Haftung.lean) | §§ 5, 6, 7 OrgHG, Verjährung, Aufrechnung, Aufforderung und Klage | `verjaehrung_grenze_organhaftung`, `aufrechnung_frist`, `klage_nach_dreimonatsfrist` |

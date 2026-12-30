@@ -317,6 +317,7 @@ DIAGRAMM_SEITEN = [
     ("site/sperre-diagramm.md", "diagramme/sperre.html"),
     ("site/diskriminierung-diagramm.md", "diagramme/diskriminierung.html"),
     ("site/polizeikontrolle-diagramm.md", "diagramme/polizeikontrolle.html"),
+    ("site/orf-beitrag-diagramm.md", "diagramme/orf-beitrag.html"),
     ("site/autoimport-diagramm.md", "diagramme/autoimport.html"),
     ("site/grunderwerbsteuer-diagramm.md", "diagramme/grunderwerbsteuer.html"),
     ("site/steuererklaerung-diagramm.md", "diagramme/steuererklaerung.html"),

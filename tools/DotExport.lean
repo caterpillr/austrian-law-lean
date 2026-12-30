@@ -9,6 +9,7 @@ import AustrianLawLean.ZPO.DiagrammVerfahrensgang
 import AustrianLawLean.ZPO.DiagrammVerweise
 import AustrianLawLean.ZPO.DiagrammWiedereinsetzung
 import AustrianLawLean.SPG.DiagrammAusweis
+import AustrianLawLean.ORFBeitrG.DiagrammBeitrag
 import AustrianLawLean.KFG.DiagrammAutoimport
 import AustrianLawLean.GrEStG.DiagrammGrundstueck
 import AustrianLawLean.EStG.DiagrammSteuererklaerung
@@ -530,6 +531,9 @@ def beispiele : List (String × Diagramm) :=
     ("autoimport-papiere", AustrianLawLean.KFG.DiagrammAutoimport.papierDiagramm),
     ("autoimport-nova", AustrianLawLean.KFG.DiagrammAutoimport.novaDiagramm),
     ("autoimport-ust", AustrianLawLean.KFG.DiagrammAutoimport.ustDiagramm),
+    ("orf-beitrag", AustrianLawLean.ORFBeitrG.DiagrammBeitrag.pflichtDiagramm),
+    ("orf-beitrag-befreiung", AustrianLawLean.ORFBeitrG.DiagrammBeitrag.befreiungDiagramm),
+    ("orf-beitrag-zahlen", AustrianLawLean.ORFBeitrG.DiagrammBeitrag.zahlungDiagramm),
     ("gericht-welches", Gerichte.Diagramm.gerichtDiagramm) ]
 
 def main (args : List String) : IO Unit := do
