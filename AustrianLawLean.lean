@@ -2990,6 +2990,7 @@ import AustrianLawLean.Fragen.PersonalvertretungGemeinde
 import AustrianLawLean.Fragen.Personenstand
 import AustrianLawLean.Fragen.Pflanzenschutz
 import AustrianLawLean.Fragen.PflanzenschutzLaender
+import AustrianLawLean.Fragen.PflanzenschutzSteiermark
 import AustrianLawLean.Fragen.Pflege
 import AustrianLawLean.Fragen.Pflegegeld
 import AustrianLawLean.Fragen.PflegegeldUeberleitung1993
@@ -6112,7 +6113,11 @@ import AustrianLawLean.StmkPatEG.Entschaedigung
 import AustrianLawLean.StmkProstG.Betrieb
 import AustrianLawLean.StmkProstG.Querschnitt
 import AustrianLawLean.StmkProstG.Verfahren
+import AustrianLawLean.StmkPSMG.Aufbrauchsfrist
+import AustrianLawLean.StmkPSMG.Aufzeichnungen
 import AustrianLawLean.StmkPSMG.Ausbildung
+import AustrianLawLean.StmkPSMG.Bescheinigung
+import AustrianLawLean.StmkPSMG.Geraete
 import AustrianLawLean.StmkPSMG.Strafen
 import AustrianLawLean.StmkRDG.Rettungsdienst
 import AustrianLawLean.StmkRDG.Verfahren
