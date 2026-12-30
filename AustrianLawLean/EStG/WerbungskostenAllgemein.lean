@@ -4,7 +4,8 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Werbungskosten im Überblick (§ 16 EStG 1988)
 
-Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 16 (`NOR40274823`).
+Fassung: RIS, geltende Fassung vom 30. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 16 (`NOR40282686`).
+Zitate ohne Änderungsvermerk wurden am 15. Dezember 2026 gelesen, damals: § 16 `NOR40274823`.
 
 Das Modul bringt die allgemeinen Regeln des § 16 (Abzugsfähigkeit, Renten, Krankenversicherung, Erstattungen, Grundanteil bei Gebäuden) und verbindet sie mit den Pauschalen des Moduls `AustrianLawLean.EStG.Werbungskosten` durch Sätze, die dessen Rechnungen für die Pendlerpauschale bestätigen.
 
@@ -167,6 +168,8 @@ Die Sätze zu den Pendlerpauschalen, den Fahrtagen, dem Mobiliar und dem Pauschb
 * @nicht-modelliert p16/abs1/z11: Aufwendungen für die berufliche Nutzung eines Fahrzeugs für andere Fahrten als zwischen Wohnung und Arbeitsstätte; Satz 2 verweist auf § 4 Abs 4 Z 6 zweiter Satz (nicht in diesem Paket).
 * @nicht-modelliert p16/abs1/z12: Aufwendungen für die berufliche Nutzung einer Fahrkarte für ein Massenbeförderungsmittel; Satz 2 verweist auf § 26 Z 4 lit f (nicht in diesem Paket).
 * @nicht-modelliert p16/abs2/satz2: Pflicht des Arbeitgebers, die Erstattung beim laufenden Arbeitslohn als Werbungskosten zu berücksichtigen, wenn ein aufrechtes Dienstverhältnis besteht: Lohnverrechnungspflicht ohne Rechenregel.
+
+**Ab der Veranlagung 2027** (`NOR40282687`, § 124b Z 497 und 506): Z 7a lit b und die Kürzung digitaler Arbeitsmittel entfallen (`telearbeitDifferenzImJahrCent`, `digitaleArbeitsmittelAbzugImJahrCent`). BGBl. I Nr. 129/2026 ergänzt Z 6 lit e: „Hat der Arbeitnehmer mit dem Arbeitgeber Telearbeit vereinbart (zB gemäß § 2h des Arbeitsvertragsrechts-Anpassungsgesetzes – AVRAG, BGBl. Nr. 459/1993), kann bei der Ermittlung des zustehenden Ausmaßes auf diese Vereinbarung abgestellt werden, sofern die Telearbeitstage nicht aufgezeichnet werden.“ (Ermessen, nicht modelliert).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -403,5 +406,22 @@ theorem hoechstes_pauschale_beispiele :
     (nicht 2). -/
 theorem rundung_abgerundet :
     grundAnteilCent 101 none .nein = some 40 ∧ gebaeudeAfaOhneNachweisCent 101 = 1 ∧ gebaeudeAfaOhneNachweisCent 133 = 1 := by decide
+
+/-! ## Ab 2027 ohne Telearbeitspauschale (BGBl. I Nr. 62/2026, § 124b Z 497) -/
+
+/-- § 16 Abs 1 Z 7a lit b entfällt ab der Veranlagung 2027: Bis 2026 die Differenz auf drei Euro, ab 2027 nichts. -/
+def telearbeitDifferenzImJahrCent (jahr pauschaleJeTagCent telearbeitstage : Nat) : Nat :=
+  if jahr < 2027 then telearbeitDifferenzCent pauschaleJeTagCent telearbeitstage else 0
+
+/-- § 16 Abs 1 Z 7: Ab 2027 werden digitale Arbeitsmittel nicht mehr um das Telearbeitspauschale und die
+    Werbungskosten nach Z 7a lit b gekürzt. -/
+def digitaleArbeitsmittelAbzugImJahrCent (jahr ausgabenCent telearbeitspauschaleCent z7aLitbCent : Nat) : Nat :=
+  if jahr < 2027 then digitaleArbeitsmittelAbzugCent ausgabenCent telearbeitspauschaleCent z7aLitbCent
+  else ausgabenCent
+
+theorem telearbeit_entfaellt_2027 :
+    telearbeitDifferenzImJahrCent 2026 250 20 = 1000 ∧ telearbeitDifferenzImJahrCent 2027 250 20 = 0 ∧
+    digitaleArbeitsmittelAbzugImJahrCent 2026 1000 300 200 = 500 ∧
+    digitaleArbeitsmittelAbzugImJahrCent 2027 1000 300 200 = 1000 := by decide
 
 end AustrianLawLean.EStG.WerbungskostenAllgemein

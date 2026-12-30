@@ -522,6 +522,7 @@
 | [`Altersgrenzen.lean`](AustrianLawLean/Altersgrenzen.lean) | Übersicht der Altersgrenzen im Bundesrecht (acht Module) | `erreicht_iff_schwelle`, `vierzehn_buendel`, `dienstvertrag_aber_kinderarbeit`, `mit_24_alles_erreicht` |
 | [`Altersgrenzen/BaeckAG.lean`](AustrianLawLean/Altersgrenzen/BaeckAG.lean) | Übersichtsseite Altersgrenzen: Bäckerlehrlinge ab 4 Uhr (§ 8 BäckAG) | `baeckag_frueh_alter_zeile` |
 | [`Altersgrenzen/BgldJagdG.lean`](AustrianLawLean/Altersgrenzen/BgldJagdG.lean) | Übersichtsseite Altersgrenzen: Jagdprüfung im Burgenland ab 16 (§ 63 Bgld. JagdG 2017) | `bgld_jagdpruefung_ab_sechzehn` |
+| [`Altersgrenzen/EStG.lean`](AustrianLawLean/Altersgrenzen/EStG.lean) | Übersichtsseite Altersgrenzen: Einkommensteuer (§ 37 Abs 5 Z 3) | `estg_betriebsaufgabe_alter_zeile` |
 | [`Altersgrenzen/NOeSportG.lean`](AustrianLawLean/Altersgrenzen/NOeSportG.lean) | Übersichtsseite Altersgrenzen: NÖ Sportgesetz (§§ 15, 26, 26b, 26c) | `noe_sport_helm_alter`, `noe_sport_schilehrer_alter`, `noe_sport_schischule_alter`, `noe_sport_radhelm_alter` |
 | [`Altersgrenzen/SanG.lean`](AustrianLawLean/Altersgrenzen/SanG.lean) | Übersichtsseite Altersgrenzen: Sanitäter (§ 27 Abs 1 Z 1) | `sang_ausbildung_alter_zeile` |
 | [`Altersgrenzen/SbgPSMG.lean`](AustrianLawLean/Altersgrenzen/SbgPSMG.lean) | Übersichtsseite Altersgrenzen: Salzburger Pflanzenschutzmittelgesetz (§ 6 Abs 1) | `sbg_pflanzenschutz_alter_zeile` |

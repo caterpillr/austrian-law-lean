@@ -7,7 +7,7 @@ Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, EStG 1988 (Gese
 (`NOR40274892`).
 
 Für 2027 gelten die Beträge der Inflationsanpassungsverordnung 2027, BGBl. II Nr. 260/2026, § 3 (`NOR40280617`). Ab 1. Jänner 2027 gilt § 41
-in der Fassung `NOR40280878` (BGBl. I Nr. 62/2026 und 88/2026): Der Wortlaut der hier zitierten Stellen (Abs 1 Z 1 bis 12 mit den Buchstaben
+in der Fassung `NOR40282688` (BGBl. I Nr. 62/2026 und 88/2026): Der Wortlaut der hier zitierten Stellen (Abs 1 Z 1 bis 12 mit den Buchstaben
 a bis e und g bis l, Abs 2, 2a, 4) ist gleich; geändert sind nur Z 12 lit f (Telearbeitspauschale, aufgehoben) und ein neuer Buchstabe m
 (Aktivitätsfreibetrag nach § 105a, nicht modelliert), siehe § 124b Z 497 und 500 (`NOR40280839`).
 
@@ -200,6 +200,8 @@ beide Richtungen (ein Mutant `z12 := true` bräche ihn).
 * Das Verfahren (Bescheid, Beschwerde im Einzelnen), die Rechtskraft und die Berechnung der Steuer in der Veranlagung (siehe `Lohnsteuer`) gehören nicht zu diesem Modul.
 * Bemessungsgrundlagen über 25 000 Euro in Abs 4 (die Neuberechnung kennt der Wortlaut dort nicht in Satz 4; das Modell sagt `ausserhalbModell`).
 * Der Veranlagungszeitraum der Fristberechnung nach der BAO (Fristende am Wochenende u. a.).
+
+**Ab 1. Jänner 2027** (`NOR40282701`, `NOR40282688`, § 124b Z 505): § 42 und § 41 Abs 4 nennen die Beträge der Verordnung 2027 (13 846, 15 104, 2 519, 2 675, 2 547 Euro) selbst; die Rechnung bleibt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
