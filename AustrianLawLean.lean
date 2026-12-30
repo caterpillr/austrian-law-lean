@@ -482,6 +482,7 @@ import AustrianLawLean.Alltagsfristen.KHVG
 import AustrianLawLean.Alltagsfristen.KKBBG
 import AustrianLawLean.Alltagsfristen.KrntHSchG
 import AustrianLawLean.Alltagsfristen.KrntLPMG
+import AustrianLawLean.Alltagsfristen.KrntTBWG
 import AustrianLawLean.Alltagsfristen.KSchG
 import AustrianLawLean.Alltagsfristen.KtnFLG
 import AustrianLawLean.Alltagsfristen.KtnOG
@@ -529,6 +530,7 @@ import AustrianLawLean.Alltagsfristen.Uebersicht
 import AustrianLawLean.Alltagsfristen.UrhG
 import AustrianLawLean.Alltagsfristen.UVG
 import AustrianLawLean.Alltagsfristen.VbgLDBG
+import AustrianLawLean.Alltagsfristen.VeranstaltungLaender
 import AustrianLawLean.Alltagsfristen.VfGG
 import AustrianLawLean.Alltagsfristen.VlbgPflSchG
 import AustrianLawLean.Alltagsfristen.VOEG
@@ -945,6 +947,7 @@ import AustrianLawLean.AUeG.Haftung
 import AustrianLawLean.AUeG.Pflichten
 import AustrianLawLean.AUeG.Vereinbarung
 import AustrianLawLean.Aufbewahrung.BgldHKG
+import AustrianLawLean.Aufbewahrung.BgldWettGebG
 import AustrianLawLean.Aufbewahrung.DiagrammDarfDasWeg
 import AustrianLawLean.Aufbewahrung.FMG1999
 import AustrianLawLean.Aufbewahrung.HeizVSbg
@@ -954,6 +957,7 @@ import AustrianLawLean.Aufbewahrung.MusThG
 import AustrianLawLean.Aufbewahrung.OoeLuftEG
 import AustrianLawLean.Aufbewahrung.SlbgTZG
 import AustrianLawLean.Aufbewahrung.StHSchG
+import AustrianLawLean.Aufbewahrung.StKBFG
 import AustrianLawLean.Aufbewahrung.TirTZG
 import AustrianLawLean.Aufbewahrung.Uebersicht
 import AustrianLawLean.Aufbewahrung.WHLKG
@@ -1387,6 +1391,7 @@ import AustrianLawLean.BgldVolksabstG.Abstimmung
 import AustrianLawLean.BgldWettGebG.Gebuehren
 import AustrianLawLean.BgldWettGebG.Sorgfalt
 import AustrianLawLean.BgldWettGebG.Strafen
+import AustrianLawLean.BgldWettGebG.Voraussetzungen
 import AustrianLawLean.BgldWFG.Foerderungswerber
 import AustrianLawLean.BgldWFG.Grundsaetze
 import AustrianLawLean.BgldWFG.Rueckforderung
@@ -2846,6 +2851,7 @@ import AustrianLawLean.Fragen.KfzsteuernAllaussagen
 import AustrianLawLean.Fragen.Kfzversicherung
 import AustrianLawLean.Fragen.Kinderbetreuung
 import AustrianLawLean.Fragen.KinderbetreuungBetrieb
+import AustrianLawLean.Fragen.KinderbetreuungFoerderungSteiermark
 import AustrianLawLean.Fragen.KinderbetreuungSalzburg
 import AustrianLawLean.Fragen.KinderbetreuungsgeldAllaussagen
 import AustrianLawLean.Fragen.Kinderbetreuungsplatz
@@ -3359,6 +3365,7 @@ import AustrianLawLean.Fragen.WettenBewilligung
 import AustrianLawLean.Fragen.WettenLaender
 import AustrianLawLean.Fragen.WettenSalzburgKunden
 import AustrianLawLean.Fragen.WettenSorgfalt
+import AustrianLawLean.Fragen.WettenVoraussetzungen
 import AustrianLawLean.Fragen.WienerKindergarten
 import AustrianLawLean.Fragen.WienFischereirecht
 import AustrianLawLean.Fragen.WienFischfang
@@ -4511,6 +4518,8 @@ import AustrianLawLean.KrntSpAG.Spielautomaten
 import AustrianLawLean.KrntSpAG.Spielerschutz
 import AustrianLawLean.KrntTBWG.Bewilligung
 import AustrianLawLean.KrntTBWG.Strafen
+import AustrianLawLean.KrntTBWG.Terminals
+import AustrianLawLean.KrntTBWG.Voraussetzungen
 import AustrianLawLean.KrntTBWG.Wettschutz
 import AustrianLawLean.KrntWegfreiheitG.Wegfreiheit
 import AustrianLawLean.KryptowaehrungsVO.Anschaffungskosten
@@ -6119,6 +6128,9 @@ import AustrianLawLean.StKAG.Gebuehren
 import AustrianLawLean.StKAG.Kostenbeitrag
 import AustrianLawLean.StKAG.Patient
 import AustrianLawLean.StKBFG.Betreuung
+import AustrianLawLean.StKBFG.Kuerzung
+import AustrianLawLean.StKBFG.Sozialstaffel
+import AustrianLawLean.StKBFG.Ueberbrueckung
 import AustrianLawLean.StKJHG.Adoption
 import AustrianLawLean.StKJHG.Anwaltschaft
 import AustrianLawLean.StKJHG.Auskunft
