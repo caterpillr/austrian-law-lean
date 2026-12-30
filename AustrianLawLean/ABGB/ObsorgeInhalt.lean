@@ -165,6 +165,16 @@ def wohnortInsAusland (haushaltFestgelegt zustimmungBeider genehmigung : Bool) :
   else if genehmigung then .mitGenehmigung
   else .unzulaessig
 
+/-- § 162 Abs 2 und 3 setzen obsorgeberechtigte Eltern voraus: Nur wenn beide mit der Obsorge betraut sind, rechnet das Modell
+    den Weg der Verlegung ins Ausland (`wohnortInsAusland`). `none`: nicht beide betraut; dafür sagt Abs 3 nach dem Wortlaut nichts
+    Eindeutiges. -/
+def verlegungNachObsorge (beideBetraut haushaltFestgelegt zustimmungBeider genehmigung : Bool) : Option Verlegung :=
+  if beideBetraut then some (wohnortInsAusland haushaltFestgelegt zustimmungBeider genehmigung) else none
+
+/-- **Befund (§ 162):** Ohne gemeinsame Obsorge gibt es keinen gerechneten Weg; mit ihr den Weg von `wohnortInsAusland`. -/
+theorem verlegung_nur_bei_gemeinsamer_obsorge (f z g : Bool) :
+    verlegungNachObsorge false f z g = none ∧ verlegungNachObsorge true f z g = some (wohnortInsAusland f z g) := ⟨rfl, rfl⟩
+
 /-- RS0143791: Der Domizilelternteil hat sich bei gemeinsamer Obsorge um die Zustimmung des anderen Elternteils zu bemühen; die
     Pflicht trifft ihn nur, wenn der Haushalt festgelegt und die Obsorge gemeinsam ist. -/
 def bemuehungspflicht (haushaltFestgelegt gemeinsameObsorge : Bool) : Bool := haushaltFestgelegt && gemeinsameObsorge

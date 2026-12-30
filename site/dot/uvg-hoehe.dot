@@ -1,0 +1,15 @@
+digraph "Wie viel im Monat?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Wie viel im Monat?"; labelloc=t; fontname="Helvetica";
+  "art" [label="Worauf stützt sich\nder Vorschuss?", URL="docs/AustrianLawLean/UVG/Hoehe.html#AustrianLawLean.UVG.Hoehe.vorschuss", tooltip="Worauf stützt sich der Vorschuss?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40047135/NOR40047135.html", fillcolor="#dbe9f7"];
+  "h-titel" [label="Beantragter Betrag,\nhöchstens Titel und\n855,16 € (2026),\n883,38 € (ab 2027).\nWeniger, wenn der\nTitel zu hoch ist.", URL="docs/AustrianLawLean/UVG/Hoehe.html#AustrianLawLean.UVG.Hoehe.titelvorschuss", tooltip="Beantragter Betrag, höchstens Titel und 855,16 € (2026), 883,38 € (ab 2027). Weniger, wenn der Titel zu hoch ist.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108914/NOR40108914.html", fillcolor="#d0d0d0", peripheries=2];
+  "h-fest" [label="Fest, im Monat\n(2026 / ab 2027):\nunter 6: 300 € / 310 €\n6 bis 13: 428 € / 442 €\nab 14: 556 € / 575 €\nweniger bei Einkünften", URL="docs/AustrianLawLean/UVG/Hoehe.html#AustrianLawLean.UVG.Hoehe.staffelbetrag", tooltip="Fest, im Monat (2026 / ab 2027): unter 6: 300 € / 310 € 6 bis 13: 428 € / 442 € ab 14: 556 € / 575 € weniger bei Einkünften", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108913/NOR40108913.html", fillcolor="#d0d0d0", peripheries=2];
+  "h-vat" [label="Fest nach Alter,\nhöchstens das Begehrte\noder Vereinbarte. Endet\nmit dem Verfahren.", URL="docs/AustrianLawLean/UVG/Hoehe.html#AustrianLawLean.UVG.Hoehe.sondervorschuss", tooltip="Fest nach Alter, höchstens das Begehrte oder Vereinbarte. Endet mit dem Verfahren.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108915/NOR40108915.html", fillcolor="#d0d0d0", peripheries=2];
+  "h-offen" [label="Offen: Gericht fragen.\nHöchstens 855,16 €\n(2026), 883,38 €\n(ab 2027).", URL="docs/AustrianLawLean/UVG/Hoehe.html#AustrianLawLean.UVG.Hoehe.hoechstbetrag2026", tooltip="Offen: Gericht fragen. Höchstens 855,16 € (2026), 883,38 € (ab 2027).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108913/NOR40108913.html", fillcolor="#d0d0d0", peripheries=2];
+  "art" -> "h-titel" [label="Titel, auch ohne\nExekution"];
+  "art" -> "h-fest" [label="Haft, Titel fehlt\noder veraltet"];
+  "art" -> "h-vat" [label="Vaterschaft"];
+  "art" -> "h-offen" [label="weiß nicht"];
+}

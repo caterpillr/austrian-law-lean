@@ -1,0 +1,13 @@
+digraph "Wer zahlt was beim kleinen Job?\nBeiträge für Dienstnehmer; Sätze 2026 und 2027." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Wer zahlt was beim kleinen Job?\nBeiträge für Dienstnehmer; Sätze 2026 und 2027."; labelloc=t; fontname="Helvetica";
+  "voll" [label="Haben Sie neben dem kleinen Job\neinen Job, der Sie voll versichert,\noder kommen mehrere kleine\nzusammen über die Grenze?", URL="docs/AustrianLawLean/ASVG/Beitragssaetze51.html#AustrianLawLean.ASVG.Beitragssaetze51.pauschalSatz", tooltip="Haben Sie neben dem kleinen Job einen Job, der Sie voll versichert, oder kommen mehrere kleine zusammen über die Grenze?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245133/NOR40245133.html", fillcolor="#dbe9f7"];
+  "b-pauschal" [label="Für die kleinen Jobs zahlen Sie selbst\n14,12 % (Kranken 3,87, Pension 9,25\nund 1,00). Die Kasse schreibt den Beitrag\nvor, oft erst viel später: Geld zurücklegen.\nMit Vereinbarung bis 15. Jänner\ndes Folgejahres.", URL="docs/AustrianLawLean/ASVG/Beitragssaetze51.html#AustrianLawLean.ASVG.Beitragssaetze51.pauschalAnteile", tooltip="Für die kleinen Jobs zahlen Sie selbst 14,12 % (Kranken 3,87, Pension 9,25 und 1,00). Die Kasse schreibt den Beitrag vor, oft erst viel später: Geld zurücklegen. Mit Vereinbarung bis 15. Jänner des Folgejahres.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245133/NOR40245133.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-dg" [label="Sie zahlen keinen Beitrag. Der\nDienstgeber zahlt 1,1 % für die\nUnfallversicherung.", URL="docs/AustrianLawLean/ASVG/Beitragssaetze51.html#AustrianLawLean.ASVG.Beitragssaetze51.geringfuegigUv", tooltip="Sie zahlen keinen Beitrag. Der Dienstgeber zahlt 1,1 % für die Unfallversicherung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245133/NOR40245133.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-offen" [label="Offen: Fragen Sie die Kasse, was\nSie nachzahlen müssen.", URL="docs/AustrianLawLean/ASVG/Beitragssaetze51.html#AustrianLawLean.ASVG.Beitragssaetze51.pauschalSatz", tooltip="Offen: Fragen Sie die Kasse, was Sie nachzahlen müssen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245133/NOR40245133.html", fillcolor="#d0d0d0", peripheries=2];
+  "voll" -> "b-pauschal" [label="ja"];
+  "voll" -> "b-dg" [label="nein"];
+  "voll" -> "b-offen" [label="unklar"];
+}

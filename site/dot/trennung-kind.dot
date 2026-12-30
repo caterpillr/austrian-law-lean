@@ -1,0 +1,17 @@
+digraph "Unterhalt wegen Kind oder Haushalt" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Unterhalt wegen Kind oder Haushalt"; labelloc=t; fontname="Helvetica";
+  "kind" [label="Können Sie nicht für\nsich sorgen, weil Sie\nein gemeinsames Kind\nbetreuen?", URL="docs/AustrianLawLean/EheG/UnterhaltGrundsatz.html#AustrianLawLean.EheG.UnterhaltGrundsatz.pflichtiger", tooltip="Können Sie nicht für sich sorgen, weil Sie ein gemeinsames Kind betreuen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12041168/NOR12041168.html", fillcolor="#dbe9f7"];
+  "haus" [label="Oder wegen Haushalt,\nKindern oder Pflege\nvon Angehörigen in\nder Ehe?", URL="docs/AustrianLawLean/EheG/UnterhaltGrundsatz.html#AustrianLawLean.EheG.UnterhaltGrundsatz.pflichtiger", tooltip="Oder wegen Haushalt, Kindern oder Pflege von Angehörigen in der Ehe?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12041168/NOR12041168.html", fillcolor="#f2f2f2"];
+  "k-kind" [label="Unterhalt nach Bedarf,\nauch bei eigener Schuld;\nKind unter 5: vermutet.\nBei schweren eigenen\nVerfehlungen weniger\noder keiner.", URL="docs/AustrianLawLean/EheG/UnterhaltGrundsatz.html#AustrianLawLean.EheG.UnterhaltGrundsatz.pflichtiger", tooltip="Unterhalt nach Bedarf, auch bei eigener Schuld; Kind unter 5: vermutet. Bei schweren eigenen Verfehlungen weniger oder keiner.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12041168/NOR12041168.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-haus" [label="Unterhalt möglich, oft\nbefristet. Bei schweren\nVerfehlungen oder\nkurzer Ehe weniger\noder keiner.", URL="docs/AustrianLawLean/EheG/UnterhaltGrundsatz.html#AustrianLawLean.EheG.UnterhaltGrundsatz.pflichtiger", tooltip="Unterhalt möglich, oft befristet. Bei schweren Verfehlungen oder kurzer Ehe weniger oder keiner.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12041168/NOR12041168.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-nein" [label="Hier nicht. Es bleibt,\nwas Bild 7 und 8\nergeben.", URL="docs/AustrianLawLean/EheG/UnterhaltGrundsatz.html#AustrianLawLean.EheG.UnterhaltGrundsatz.pflichtiger", tooltip="Hier nicht. Es bleibt, was Bild 7 und 8 ergeben.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12041168/NOR12041168.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-off" [label="Offen: beraten\nlassen. Nicht\nverzichten.", URL="docs/AustrianLawLean/EheG/UnterhaltGrundsatz.html#AustrianLawLean.EheG.UnterhaltGrundsatz.pflichtiger", tooltip="Offen: beraten lassen. Nicht verzichten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12041168/NOR12041168.html", fillcolor="#d0d0d0", peripheries=2];
+  "kind" -> "k-kind" [label="ja"];
+  "kind" -> "haus" [label="nein"];
+  "haus" -> "k-haus" [label="ja"];
+  "haus" -> "k-nein" [label="nein"];
+  "haus" -> "k-off" [label="unklar"];
+}

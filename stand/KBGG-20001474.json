@@ -15,6 +15,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/EinKindKommt.lean",
+        "AustrianLawLean/KBGG/DiagrammKinderbetreuungsgeld.lean",
         "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean",
         "AustrianLawLean/KBGG/KinderbetreuungsgeldAllaussagen.lean"
       ]
@@ -31,6 +32,7 @@
       "dateien": [
         "AustrianLawLean/Faelle/EinKindKommt.lean",
         "AustrianLawLean/Fragen/KinderbetreuungsgeldAllaussagen.lean",
+        "AustrianLawLean/KBGG/DiagrammKinderbetreuungsgeld.lean",
         "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean",
         "AustrianLawLean/KBGG/KinderbetreuungsgeldAllaussagen.lean"
       ]
@@ -45,6 +47,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/KBGG/DiagrammKinderbetreuungsgeld.lean",
         "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean"
       ],
       "notiz": "nur im Kopf genannt, nicht zitiert"
@@ -61,6 +64,7 @@
       "dateien": [
         "AustrianLawLean/Faelle/EinKindKommt.lean",
         "AustrianLawLean/Fragen/KinderbetreuungsgeldAllaussagen.lean",
+        "AustrianLawLean/KBGG/DiagrammKinderbetreuungsgeld.lean",
         "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean",
         "AustrianLawLean/KBGG/KinderbetreuungsgeldAllaussagen.lean"
       ]
@@ -91,8 +95,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean",
-        "AustrianLawLean/Faelle/EinKindKommt.lean"
+        "AustrianLawLean/Faelle/EinKindKommt.lean",
+        "AustrianLawLean/KBGG/DiagrammKinderbetreuungsgeld.lean",
+        "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean"
       ]
     },
     {
@@ -106,6 +111,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/EinKindKommt.lean",
+        "AustrianLawLean/KBGG/DiagrammKinderbetreuungsgeld.lean",
         "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean",
         "AustrianLawLean/KBGG/KinderbetreuungsgeldAllaussagen.lean"
       ]
@@ -120,8 +126,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean",
-        "AustrianLawLean/Faelle/EinKindKommt.lean"
+        "AustrianLawLean/Faelle/EinKindKommt.lean",
+        "AustrianLawLean/KBGG/DiagrammKinderbetreuungsgeld.lean",
+        "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean"
       ]
     },
     {
@@ -135,6 +142,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/EinKindKommt.lean",
+        "AustrianLawLean/KBGG/DiagrammKinderbetreuungsgeld.lean",
         "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean",
         "AustrianLawLean/KBGG/KinderbetreuungsgeldAllaussagen.lean"
       ]
@@ -146,8 +154,9 @@
       "nummer": "2",
       "dokumentnummer": "NOR40280960",
       "dateien": [
-        "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean",
         "AustrianLawLean/Faelle/EinKindKommt.lean",
+        "AustrianLawLean/KBGG/DiagrammKinderbetreuungsgeld.lean",
+        "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean",
         "AustrianLawLean/KBGG/PauschalesKinderbetreuungsgeldKonto.lean"
       ],
       "bekannt": [
@@ -217,6 +226,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/KBGG/DiagrammKinderbetreuungsgeld.lean",
         "AustrianLawLean/KBGG/PauschalesKinderbetreuungsgeldKonto.lean",
         "AustrianLawLean/Meldepflichten/Uebersicht.lean"
       ]
@@ -244,6 +254,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/KBGG/DiagrammKinderbetreuungsgeld.lean",
         "AustrianLawLean/KBGG/PauschalesKinderbetreuungsgeldKonto.lean"
       ]
     },
@@ -335,7 +346,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/KBGG/Beihilfe.lean"
+        "AustrianLawLean/KBGG/Beihilfe.lean",
+        "AustrianLawLean/KBGG/DiagrammKinderbetreuungsgeld.lean"
       ]
     },
     {
@@ -348,7 +360,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/KBGG/Beihilfe.lean"
+        "AustrianLawLean/KBGG/Beihilfe.lean",
+        "AustrianLawLean/KBGG/DiagrammKinderbetreuungsgeld.lean"
       ]
     },
     {
@@ -361,7 +374,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/KBGG/Beihilfe.lean"
+        "AustrianLawLean/KBGG/Beihilfe.lean",
+        "AustrianLawLean/KBGG/DiagrammKinderbetreuungsgeld.lean"
       ]
     },
     {
@@ -374,7 +388,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/KBGG/Beihilfe.lean"
+        "AustrianLawLean/KBGG/Beihilfe.lean",
+        "AustrianLawLean/KBGG/DiagrammKinderbetreuungsgeld.lean"
       ]
     },
     {
@@ -522,6 +537,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/KBGG/DiagrammKinderbetreuungsgeld.lean",
         "AustrianLawLean/KBGG/WahlLeistungsart.lean"
       ]
     },
@@ -535,8 +551,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/KBGG/WahlLeistungsart.lean",
-        "AustrianLawLean/ASGG/Sozialklage67.lean"
+        "AustrianLawLean/ASGG/Sozialklage67.lean",
+        "AustrianLawLean/KBGG/DiagrammKinderbetreuungsgeld.lean",
+        "AustrianLawLean/KBGG/WahlLeistungsart.lean"
       ]
     },
     {
@@ -562,6 +579,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/KBGG/DiagrammKinderbetreuungsgeld.lean",
         "AustrianLawLean/KBGG/MitteilungBerichtigungRueckforderung.lean"
       ]
     },
@@ -837,6 +855,7 @@
       "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/EKPG/Geltung.lean",
+        "AustrianLawLean/KBGG/DiagrammKinderbetreuungsgeld.lean",
         "AustrianLawLean/KBGG/InkrafttretenUebergangValorisierung.lean"
       ]
     }

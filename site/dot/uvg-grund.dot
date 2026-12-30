@@ -1,0 +1,30 @@
+digraph "Welcher Grund für den Vorschuss?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Welcher Grund für den Vorschuss?"; labelloc=t; fontname="Helvetica";
+  "haft" [label="Zahlt er nicht, weil ihm\nauf Anordnung im Straf-\nverfahren über 1 Monat\nhier die Freiheit entzogen\nist (auch U-Haft)?", URL="docs/AustrianLawLean/UVG/Voraussetzungen.html#AustrianLawLean.UVG.Voraussetzungen.haft_ohne_titel", tooltip="Zahlt er nicht, weil ihm auf Anordnung im Straf- verfahren über 1 Monat hier die Freiheit entzogen ist (auch U-Haft)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108912/NOR40108912.html", fillcolor="#dbe9f7"];
+  "titel" [label="Gibt es Urteil,\nBeschluss oder Vergleich\nzum Unterhalt, hier\nvollstreckbar?", URL="docs/AustrianLawLean/UVG/Voraussetzungen.html#AustrianLawLean.UVG.Voraussetzungen.titel_gruende_brauchen_titel", tooltip="Gibt es Urteil, Beschluss oder Vergleich zum Unterhalt, hier vollstreckbar?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108897/NOR40108897.html", fillcolor="#f2f2f2"];
+  "vat" [label="Vaterschaft in erster\nInstanz festgestellt,\nUnterhalt beantragt\noder Vergleich?", URL="docs/AustrianLawLean/UVG/Voraussetzungen.html#AustrianLawLean.UVG.Voraussetzungen.Grund.gilt", tooltip="Vaterschaft in erster Instanz festgestellt, Unterhalt beantragt oder Vergleich?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108912/NOR40108912.html", fillcolor="#f2f2f2"];
+  "fest" [label="Lässt sich der Unterhalt\nwegen dieses Elternteils\nnicht festsetzen (z. B.\nAufenthalt unbekannt)?", URL="docs/AustrianLawLean/UVG/Voraussetzungen.html#AustrianLawLean.UVG.Voraussetzungen.Grund.gilt", tooltip="Lässt sich der Unterhalt wegen dieses Elternteils nicht festsetzen (z. B. Aufenthalt unbekannt)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108912/NOR40108912.html", fillcolor="#f2f2f2"];
+  "unf" [label="Ist offensichtlich, dass\ner nichts zahlen kann?", URL="docs/AustrianLawLean/UVG/Voraussetzungen.html#AustrianLawLean.UVG.Voraussetzungen.Grund.gilt", tooltip="Ist offensichtlich, dass er nichts zahlen kann?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108912/NOR40108912.html", fillcolor="#f2f2f2"];
+  "g-haft" [label="Möglich (Haft). Antrag\nbeim Gericht. Fester\nBetrag, Bild 5. Läuft\nschon ein Vorschuss,\nläuft er weiter.", URL="docs/AustrianLawLean/UVG/Voraussetzungen.html#AustrianLawLean.UVG.Voraussetzungen.haft_ohne_titel", tooltip="Möglich (Haft). Antrag beim Gericht. Fester Betrag, Bild 5. Läuft schon ein Vorschuss, läuft er weiter.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108914/NOR40108914.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-titelweiter" [label="Weiter mit Bild 4\n(Titel vorhanden).", URL="docs/AustrianLawLean/UVG/Voraussetzungen.html#AustrianLawLean.UVG.Voraussetzungen.Grund.gilt", tooltip="Weiter mit Bild 4 (Titel vorhanden).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108897/NOR40108897.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-vat" [label="Möglich (Vaterschaft).\nHöchstens das Begehrte.\nAntrag beim Gericht.", URL="docs/AustrianLawLean/UVG/Voraussetzungen.html#AustrianLawLean.UVG.Voraussetzungen.Grund.gilt", tooltip="Möglich (Vaterschaft). Höchstens das Begehrte. Antrag beim Gericht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108912/NOR40108912.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-unf" [label="So kein Vorschuss: Er\nkann offenbar nichts\nzahlen. Gericht oder\nJugendhilfe fragen.", URL="docs/AustrianLawLean/UVG/Voraussetzungen.html#AustrianLawLean.UVG.Voraussetzungen.Grund.gilt", tooltip="So kein Vorschuss: Er kann offenbar nichts zahlen. Gericht oder Jugendhilfe fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108912/NOR40108912.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-fest" [label="Möglich (ohne Titel).\nAntrag beim Gericht.\nDavor das Zumutbare tun:\nAufenthalt suchen lassen.\nFester Betrag, Bild 5.", URL="docs/AustrianLawLean/UVG/Voraussetzungen.html#AustrianLawLean.UVG.Voraussetzungen.Grund.gilt", tooltip="Möglich (ohne Titel). Antrag beim Gericht. Davor das Zumutbare tun: Aufenthalt suchen lassen. Fester Betrag, Bild 5.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108912/NOR40108912.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-ohne" [label="Zuerst Unterhalt fest-\nsetzen lassen (Gericht\noder Jugendhilfe).\nDann der Vorschuss.", URL="docs/AustrianLawLean/UVG/Voraussetzungen.html#AustrianLawLean.UVG.Voraussetzungen.titel_gruende_brauchen_titel", tooltip="Zuerst Unterhalt fest- setzen lassen (Gericht oder Jugendhilfe). Dann der Vorschuss.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108897/NOR40108897.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-offen" [label="Offen: Jugendhilfe oder\nGericht fragen. Antrag\ntrotzdem stellen.", URL="docs/AustrianLawLean/UVG/Hoehe.html#AustrianLawLean.UVG.Hoehe.gewaehrungsmonate", tooltip="Offen: Jugendhilfe oder Gericht fragen. Antrag trotzdem stellen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108915/NOR40108915.html", fillcolor="#d0d0d0", peripheries=2];
+  "haft" -> "g-haft" [label="ja"];
+  "haft" -> "titel" [label="nein"];
+  "titel" -> "g-titelweiter" [label="ja"];
+  "titel" -> "vat" [label="nein"];
+  "vat" -> "g-vat" [label="ja"];
+  "vat" -> "fest" [label="nein"];
+  "fest" -> "unf" [label="ja"];
+  "unf" -> "g-unf" [label="ja"];
+  "unf" -> "g-fest" [label="nein"];
+  "unf" -> "g-fest" [label="unklar"];
+  "fest" -> "g-ohne" [label="nein"];
+  "fest" -> "g-offen" [label="unklar"];
+}

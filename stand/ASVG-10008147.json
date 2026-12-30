@@ -175,6 +175,7 @@
       "dokumentnummer": "NOR40264322",
       "dateien": [
         "AustrianLawLean/ASVG/DiagrammAnmeldung.lean",
+        "AustrianLawLean/ASVG/DiagrammGeringfuegig.lean",
         "AustrianLawLean/ASVG/Pflichtversicherung.lean",
         "AustrianLawLean/ASVG/Vollversicherung4.lean",
         "AustrianLawLean/Faelle/Freiwilligenjahr.lean",
@@ -199,6 +200,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammGeringfuegig.lean",
         "AustrianLawLean/ASVG/Pflichtversicherung.lean",
         "AustrianLawLean/ASVG/Teilversicherung7.lean",
         "AustrianLawLean/Faelle/Pflegegeld.lean"
@@ -229,6 +231,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammGeringfuegig.lean",
         "AustrianLawLean/ASVG/Pflichtversicherung.lean",
         "AustrianLawLean/ASVG/Wochengeld.lean",
         "AustrianLawLean/Faelle/Pflegegeld.lean",
@@ -409,6 +412,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ASVG/DiagrammKrankengeld.lean",
+        "AustrianLawLean/ASVG/DiagrammWochengeld.lean",
         "AustrianLawLean/ASVG/Krankengeld.lean",
         "AustrianLawLean/ASVG/KrankengeldLuecken138.lean",
         "AustrianLawLean/ASVG/Wochengeld.lean",
@@ -474,6 +478,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammWahlarzt.lean",
         "AustrianLawLean/ASVG/Kostenerstattung.lean",
         "AustrianLawLean/Faelle/Krankengeldbezug.lean"
       ]
@@ -742,6 +747,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ASVG/DiagrammJobEnde.lean",
+        "AustrianLawLean/ASVG/DiagrammWochengeld.lean",
         "AustrianLawLean/ASVG/Leistungen116.lean",
         "AustrianLawLean/ASVG/Wochengeld.lean",
         "AustrianLawLean/Faelle/Wochenbett.lean"
@@ -758,6 +764,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammWochengeld.lean",
         "AustrianLawLean/ASVG/Mutterschaft157.lean",
         "AustrianLawLean/ASVG/Wochengeld.lean",
         "AustrianLawLean/Faelle/Wochenbett.lean"
@@ -774,6 +781,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammWochengeld.lean",
         "AustrianLawLean/ASVG/Mutterschaft157.lean",
         "AustrianLawLean/ASVG/Wochengeld.lean",
         "AustrianLawLean/Faelle/Wochenbett.lean"
@@ -804,6 +812,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammWochengeld.lean",
         "AustrianLawLean/ASVG/Mutterschaft157.lean",
         "AustrianLawLean/ASVG/Wochengeld.lean",
         "AustrianLawLean/Faelle/Wochenbett.lean"
@@ -1038,6 +1047,7 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/ASVG/Angehoerige123.lean",
+        "AustrianLawLean/ASVG/DiagrammGeringfuegig.lean",
         "AustrianLawLean/ASVG/DiagrammJobEnde.lean",
         "AustrianLawLean/ASVG/DiagrammMitversicherung.lean",
         "AustrianLawLean/ASVG/Kindeseigenschaft.lean"
@@ -1136,6 +1146,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammGeringfuegig.lean",
         "AustrianLawLean/ASVG/MehrfachGeringfuegig471g.lean",
         "AustrianLawLean/ASVG/Pflichtversicherung.lean"
       ],
@@ -1562,6 +1573,7 @@
       "hash_stand": "2026-12-28",
       "dateien": [
         "AustrianLawLean/ASVG/DiagrammJobEnde.lean",
+        "AustrianLawLean/ASVG/DiagrammWochengeld.lean",
         "AustrianLawLean/ASVG/Schutzfrist122.lean"
       ]
     },
@@ -1696,6 +1708,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammWahlarzt.lean",
         "AustrianLawLean/ASVG/Krankenbehandlung133.lean"
       ]
     },
@@ -1709,6 +1722,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammWahlarzt.lean",
         "AustrianLawLean/ASVG/Krankenbehandlung133.lean"
       ]
     },
@@ -2585,7 +2599,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
-        "AustrianLawLean/ASVG/Beitragssaetze51.lean"
+        "AustrianLawLean/ASVG/Beitragssaetze51.lean",
+        "AustrianLawLean/ASVG/DiagrammGeringfuegig.lean"
       ]
     },
     {
@@ -2663,6 +2678,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammGeringfuegig.lean",
         "AustrianLawLean/ASVG/Faelligkeit58.lean"
       ]
     },
@@ -4611,7 +4627,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
-        "AustrianLawLean/ASVG/Auszahlung104.lean"
+        "AustrianLawLean/ASVG/Auszahlung104.lean",
+        "AustrianLawLean/ASVG/DiagrammWahlarzt.lean",
+        "AustrianLawLean/ASVG/DiagrammWochengeld.lean"
       ]
     },
     {
@@ -8469,6 +8487,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammGeringfuegig.lean",
         "AustrianLawLean/ASVG/MehrfachGeringfuegig471g.lean"
       ]
     },
@@ -8678,6 +8697,149 @@
       "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/ASVG/Pensionsinstitut479.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "500",
+      "dokumentnummer": "NOR12094098",
+      "hash": "sha256:d259270da462e759a1cfcfa092947c5769f0838864ba8f99e07680922245ef46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/NsVerfolgte500.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "501",
+      "dokumentnummer": "NOR12094099",
+      "hash": "sha256:effcf92d11491f06323d2ae7806305d71db8f4980e40cefa38da1d96d8959225",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/NsVerfolgte500.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "502",
+      "dokumentnummer": "NOR40275010",
+      "hash": "sha256:73568ff4fb804528257764f3f3e67c9f12c6056e0a7e44c4bdc8f7fe5761fac4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/NsVerfolgte500.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "503",
+      "dokumentnummer": "NOR12094101",
+      "hash": "sha256:c5a745594a5b81771e79badd86ab15edc632f9271c53bec28437d954e8374859",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/NsVerfolgte500.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "506",
+      "dokumentnummer": "NOR12094104",
+      "hash": "sha256:55fabfae493d0aca0eab6f7147edc847502e4a5262e67c8b881a8cdbb264a243",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/NsVerfolgte500.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "506a",
+      "dokumentnummer": "NOR40110558",
+      "hash": "sha256:8876c9a3377e28cd59de6e16ce45598a743b00e835d5b13faa14b8cc74f121b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/ZeitenErwerb506a.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "506b",
+      "dokumentnummer": "NOR40027969",
+      "hash": "sha256:f5eae8dbe640fab14199b784a0e00480b9c2225b3d576435db7ac03764701ebe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/ZeitenErwerb506a.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "522",
+      "dokumentnummer": "NOR40276452",
+      "hash": "sha256:efec25d9123a0d670aeb2c55a647eba32761483db4c6b442f479b2a61ccf6edb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Uebergang507.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "522k",
+      "dokumentnummer": "NOR40276453",
+      "hash": "sha256:b7e590b8270770dddf92d6cc63043702e7064343952a074f0b383878ee364a3c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Uebergang507.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "522l",
+      "dokumentnummer": "NOR12094137",
+      "hash": "sha256:43f1f13f77658c77516375eb1a7de392f7f61d5ef7cf015494106bb487a66aae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Uebergang507.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "526",
+      "dokumentnummer": "NOR12094141",
+      "hash": "sha256:5b554aa73d7319a624e59894a2e85f493e17d4a8379b0ad191c2c62fe30dcec7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Uebergang507.lean"
       ]
     }
   ],

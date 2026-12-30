@@ -22,7 +22,14 @@ import AustrianLawLean.ASVG.DiagrammInvaliditaet
 import AustrianLawLean.ASVG.DiagrammWitwenpension
 import AustrianLawLean.ASVG.DiagrammBescheidSv
 import AustrianLawLean.ASVG.DiagrammMitversicherung
+import AustrianLawLean.KBGG.DiagrammKinderbetreuungsgeld
+import AustrianLawLean.UVG.DiagrammVorschuss
+import AustrianLawLean.EheG.DiagrammTrennung
+import AustrianLawLean.ABGB.DiagrammObsorge
 import AustrianLawLean.ASVG.DiagrammJobEnde
+import AustrianLawLean.ASVG.DiagrammGeringfuegig
+import AustrianLawLean.ASVG.DiagrammWahlarzt
+import AustrianLawLean.ASVG.DiagrammWochengeld
 import AustrianLawLean.FAGG.DiagrammRuecktritt
 import AustrianLawLean.KSchG.DiagrammLieferung
 import AustrianLawLean.ABGB.DiagrammErbfolge
@@ -212,6 +219,37 @@ def beispiele : List (String × Diagramm) :=
     ("sv-mitvers-kind", ASVG.DiagrammMitversicherung.kindDiagramm),
     ("sv-mitvers-partner", ASVG.DiagrammMitversicherung.partnerDiagramm),
     ("sv-mitvers-beitrag", ASVG.DiagrammMitversicherung.beitragDiagramm),
+    ("kbg-anspruch", KBGG.DiagrammKinderbetreuungsgeld.anspruchDiagramm),
+    ("kbg-wohnen", KBGG.DiagrammKinderbetreuungsgeld.wohnDiagramm),
+    ("kbg-wahl", KBGG.DiagrammKinderbetreuungsgeld.wahlDiagramm),
+    ("kbg-art", KBGG.DiagrammKinderbetreuungsgeld.artDiagramm),
+    ("kbg-art-eae", KBGG.DiagrammKinderbetreuungsgeld.eaeArtDiagramm),
+    ("kbg-art-sonder", KBGG.DiagrammKinderbetreuungsgeld.sonderArtDiagramm),
+    ("kbg-konto", KBGG.DiagrammKinderbetreuungsgeld.dauerKontoDiagramm),
+    ("kbg-eae", KBGG.DiagrammKinderbetreuungsgeld.dauerEaeDiagramm),
+    ("kbg-bescheid", KBGG.DiagrammKinderbetreuungsgeld.bescheidDiagramm),
+    ("kbg-beihilfe", KBGG.DiagrammKinderbetreuungsgeld.beihilfeDiagramm),
+    ("uvg-anspruch", UVG.DiagrammVorschuss.anspruchDiagramm),
+    ("uvg-wohnt", UVG.DiagrammVorschuss.wohnDiagramm),
+    ("uvg-grund", UVG.DiagrammVorschuss.grundDiagramm),
+    ("uvg-titel", UVG.DiagrammVorschuss.titelDiagramm),
+    ("uvg-hoehe", UVG.DiagrammVorschuss.hoeheDiagramm),
+    ("uvg-dauer", UVG.DiagrammVorschuss.dauerDiagramm),
+    ("trennung-start", EheG.DiagrammTrennung.startDiagramm),
+    ("trennung-stand", EheG.DiagrammTrennung.standDiagramm),
+    ("trennung-einig", EheG.DiagrammTrennung.einigDiagramm),
+    ("trennung-strittig", EheG.DiagrammTrennung.strittigDiagramm),
+    ("trennung-frist", EheG.DiagrammTrennung.fristDiagramm),
+    ("trennung-teilung", EheG.DiagrammTrennung.teilDiagramm),
+    ("trennung-unterhalt", EheG.DiagrammTrennung.unterhaltDiagramm),
+    ("trennung-schuld", EheG.DiagrammTrennung.schuldDiagramm),
+    ("trennung-kind", EheG.DiagrammTrennung.kindDiagramm),
+    ("trennung-beklagt", EheG.DiagrammTrennung.beklagtDiagramm),
+    ("obsorge-wer", ABGB.DiagrammObsorge.werDiagramm),
+    ("obsorge-trennung", ABGB.DiagrammObsorge.trennDiagramm),
+    ("obsorge-umzug", ABGB.DiagrammObsorge.umzugDiagramm),
+    ("obsorge-umzug-beide", ABGB.DiagrammObsorge.umzugBeideDiagramm),
+    ("obsorge-kontakt", ABGB.DiagrammObsorge.kontaktDiagramm),
     ("sv-job-weiter", ASVG.DiagrammJobEnde.weiterDiagramm),
     ("sv-job-schutz", ASVG.DiagrammJobEnde.schutzDiagramm),
     ("sv-job-danach", ASVG.DiagrammJobEnde.danachDiagramm),
@@ -233,6 +271,14 @@ def beispiele : List (String × Diagramm) :=
     ("schaden-frist-welche", ABGB.DiagrammKlagefrist.welcheDiagramm),
     ("schaden-frist-drei", ABGB.DiagrammKlagefrist.dreiDiagramm),
     ("schaden-frist-hemmung", ABGB.DiagrammKlagefrist.hemmungDiagramm),
+    ("sv-gering-versichert", ASVG.DiagrammGeringfuegig.versichertDiagramm),
+    ("sv-gering-selbst", ASVG.DiagrammGeringfuegig.selbstDiagramm),
+    ("sv-gering-beitrag", ASVG.DiagrammGeringfuegig.beitragDiagramm),
+    ("sv-wahlarzt-hoehe", ASVG.DiagrammWahlarzt.hoeheDiagramm),
+    ("sv-wahlarzt-frist", ASVG.DiagrammWahlarzt.fristDiagramm),
+    ("sv-wochengeld-anspruch", ASVG.DiagrammWochengeld.anspruchDiagramm),
+    ("sv-wochengeld-dauer", ASVG.DiagrammWochengeld.dauerDiagramm),
+    ("sv-wochengeld-nachher", ASVG.DiagrammWochengeld.nachherDiagramm),
     ("sv-unfall-art", ASVG.DiagrammArbeitsunfall.artDiagramm),
     ("sv-unfall-unterwegs", ASVG.DiagrammArbeitsunfall.unterwegsDiagramm),
     ("sv-unfall-rente", ASVG.DiagrammArbeitsunfall.renteDiagramm),

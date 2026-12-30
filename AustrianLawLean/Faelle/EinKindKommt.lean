@@ -138,7 +138,7 @@ theorem kontomodell :
     426 Tage. Der Plan ist gültig (426 = Höchstdauer, jeder höchstens 365), der Bonus steht zu (Ben 44,8 %,
     beide mindestens 124 Tage), und der Gesamtbetrag 2 691 200 Cent (26 912 Euro) liegt über dem des
     Kontos (18 759,84 Euro) für die längere Dauer von 456 Tagen. Allerdings liegt Annas Zuverdienstgrenze
-    bei 8 600 Euro: mit 12 000 Euro Einkünften hätte sie keinen Anspruch, im Konto schon. -/
+    bei 8 600 Euro: mit 12 000 Euro Einkünften würde ihr Geld um 3 400 Euro gekürzt (§ 8a Abs 1), im Konto nicht. -/
 theorem variante_einkommensabhaengig :
     pruefung .einkommensabhaengig anna = .anspruch ∧ pruefung .einkommensabhaengig ben = .anspruch ∧
     eaeTagesbetragCent 7000 = 5600 ∧ eaeTagesbetragCent 9000 = 7200 ∧
@@ -146,7 +146,7 @@ theorem variante_einkommensabhaengig :
     partnerschaftsbonus 235 191 = true ∧
     235 * 5600 + 191 * 7200 = 2691200 ∧
     (250 + 206) * kontoTagesbetragCent 365 < 235 * 5600 + 191 * 7200 ∧
-    pruefung .einkommensabhaengig { anna with einkuenfteEuro := 12000 } = .einkommenZuHoch ∧
+    pruefung .einkommensabhaengig { anna with einkuenfteEuro := 12000 } = .gekuerzt 3400 ∧
     pruefung .konto { anna with einkuenfteEuro := 12000 } = .anspruch := by
   decide
 

@@ -1,0 +1,23 @@
+digraph "Umzug: beide haben die Obsorge" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Umzug: beide haben die Obsorge"; labelloc=t; fontname="Helvetica";
+  "fest" [label="Vereinbart oder vom\nGericht bestimmt, bei\nwem es hauptsächlich\nlebt? (Dass es so ist,\ngenügt nicht.)", URL="docs/AustrianLawLean/ABGB/ObsorgeInhalt.html#AustrianLawLean.ABGB.ObsorgeInhalt.wohnortInsAusland", tooltip="Vereinbart oder vom Gericht bestimmt, bei wem es hauptsächlich lebt? (Dass es so ist, genügt nicht.)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146757/NOR40146757.html", fillcolor="#dbe9f7"];
+  "ich" [label="Sind Sie das?", URL="docs/AustrianLawLean/ABGB/ObsorgeInhalt.html#AustrianLawLean.ABGB.ObsorgeInhalt.wohnortInsAusland", tooltip="Sind Sie das?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146757/NOR40146757.html", fillcolor="#f2f2f2"];
+  "aus" [label="Soll das Kind ins\nAusland ziehen?", URL="docs/AustrianLawLean/ABGB/ObsorgeInhalt.html#AustrianLawLean.ABGB.ObsorgeInhalt.wohnortInsAusland", tooltip="Soll das Kind ins Ausland ziehen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146757/NOR40146757.html", fillcolor="#f2f2f2"];
+  "b-ich" [label="Sie bestimmen.\nVorher um Zustimmung\nbemühen. Gericht\nkann Ausreise\nverbieten.", URL="docs/AustrianLawLean/ABGB/ObsorgeInhalt.html#AustrianLawLean.ABGB.ObsorgeInhalt.bemuehungspflicht", tooltip="Sie bestimmen. Vorher um Zustimmung bemühen. Gericht kann Ausreise verbieten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146757/NOR40146757.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-and" [label="Der andere Teil\nbestimmt. Gericht\nkann Ausreise\nverbieten.", URL="docs/AustrianLawLean/ABGB/ObsorgeInhalt.html#AustrianLawLean.ABGB.ObsorgeInhalt.verlegung_festgelegter_haushalt", tooltip="Der andere Teil bestimmt. Gericht kann Ausreise verbieten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146757/NOR40146757.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-off" [label="Offen: erst klären,\nnicht umziehen.", URL="docs/AustrianLawLean/ABGB/DiagrammObsorge.html#AustrianLawLean.ABGB.DiagrammObsorge.werBaum", tooltip="Offen: erst klären, nicht umziehen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146757/NOR40146757.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-aus" [label="Nur mit beiden\noder Genehmigung\ndes Gerichts.", URL="docs/AustrianLawLean/ABGB/ObsorgeInhalt.html#AustrianLawLean.ABGB.ObsorgeInhalt.verlegung_ohne_zustimmung_unzulaessig", tooltip="Nur mit beiden oder Genehmigung des Gerichts.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146757/NOR40146757.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-inl" [label="Einigen, sonst\nGericht.", URL="docs/AustrianLawLean/ABGB/ObsorgeInhalt.html#AustrianLawLean.ABGB.ObsorgeInhalt.wohnortInsAusland", tooltip="Einigen, sonst Gericht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40146757/NOR40146757.html", fillcolor="#d0d0d0", peripheries=2];
+  "fest" -> "ich" [label="ja"];
+  "ich" -> "b-ich" [label="ja"];
+  "ich" -> "b-and" [label="nein"];
+  "ich" -> "b-off" [label="unklar"];
+  "fest" -> "aus" [label="nein"];
+  "aus" -> "b-aus" [label="ja"];
+  "aus" -> "b-inl" [label="nein"];
+  "aus" -> "b-off" [label="unklar"];
+  "fest" -> "b-off" [label="unklar"];
+}
