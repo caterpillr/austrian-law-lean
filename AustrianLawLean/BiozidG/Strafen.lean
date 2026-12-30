@@ -107,10 +107,54 @@ inductive Ergebnis where
   | nichtModelliert
   deriving DecidableEq, Repr
 
-/-- Beginn der Fassung nach § 25 Abs 11: der Tag nach der Kundmachung von BGBl. I Nr. 53/2020 (RIS: 18. 7. 2020). -/
+/-- Beginn der Fassung nach § 25 Abs 11: der Tag nach der Kundmachung von BGBl. I Nr. 53/2020 (RIS: 18. 7. 2020).
+
+@key 20008465/p25/abs11/satz1
+@nicht-modelliert 20008465/p25/abs11/satz2: Außerkrafttreten anderer Bestimmungen.
+@nicht-modelliert 20008465/p25/abs1: Inkrafttreten anderer Fassungen; für § 21 in der Fassung 2020 gilt Abs 11.
+@nicht-modelliert 20008465/p25/abs2: Inkrafttreten anderer Fassungen; für § 21 in der Fassung 2020 gilt Abs 11.
+@nicht-modelliert 20008465/p25/abs3: Inkrafttreten anderer Fassungen; für § 21 in der Fassung 2020 gilt Abs 11.
+@nicht-modelliert 20008465/p25/abs4: Inkrafttreten anderer Fassungen; für § 21 in der Fassung 2020 gilt Abs 11.
+@nicht-modelliert 20008465/p25/abs5: Inkrafttreten anderer Fassungen; für § 21 in der Fassung 2020 gilt Abs 11.
+@nicht-modelliert 20008465/p25/abs6: Inkrafttreten anderer Fassungen; für § 21 in der Fassung 2020 gilt Abs 11.
+@nicht-modelliert 20008465/p25/abs7: Inkrafttreten anderer Fassungen; für § 21 in der Fassung 2020 gilt Abs 11.
+@nicht-modelliert 20008465/p25/abs8: Inkrafttreten anderer Fassungen; für § 21 in der Fassung 2020 gilt Abs 11.
+@nicht-modelliert 20008465/p25/abs9: Inkrafttreten anderer Fassungen; für § 21 in der Fassung 2020 gilt Abs 11.
+@nicht-modelliert 20008465/p25/abs10: Inkrafttreten anderer Fassungen; für § 21 in der Fassung 2020 gilt Abs 11.
+@nicht-modelliert 20008465/p25/abs12: Inkrafttreten anderer Fassungen; für § 21 in der Fassung 2020 gilt Abs 11.
+@nicht-modelliert 20008465/p25/abs13: Inkrafttreten anderer Fassungen; für § 21 in der Fassung 2020 gilt Abs 11. -/
 def stichtag : Datum := ⟨2020, 7, 18⟩
 
-/-- Der Strafrahmen einer Tat nach § 21 Abs 1 und 2 in der Fassung ab 18. 7. 2020. -/
+/-- Der Strafrahmen einer Tat nach § 21 Abs 1 und 2 in der Fassung ab 18. 7. 2020.
+
+@key 20008465/p21/abs1/s1/satz1
+@key 20008465/p21/abs2/satz1
+@nicht-modelliert 20008465/p21/abs1/satz1: Der Tatbestand selbst ist eine Tatfrage und als Eingabe `abs1` geführt.
+@nicht-modelliert 20008465/p21/abs1/z1: Der Tatbestand selbst ist eine Tatfrage und als Eingabe `abs1` geführt.
+@nicht-modelliert 20008465/p21/abs1/z2: Der Tatbestand selbst ist eine Tatfrage und als Eingabe `abs1` geführt.
+@nicht-modelliert 20008465/p21/abs1/z3: Der Tatbestand selbst ist eine Tatfrage und als Eingabe `abs1` geführt.
+@nicht-modelliert 20008465/p21/abs1/z4: Der Tatbestand selbst ist eine Tatfrage und als Eingabe `abs1` geführt.
+@nicht-modelliert 20008465/p21/abs1/z5: Der Tatbestand selbst ist eine Tatfrage und als Eingabe `abs1` geführt.
+@nicht-modelliert 20008465/p21/abs1/z6: Der Tatbestand selbst ist eine Tatfrage und als Eingabe `abs1` geführt.
+@nicht-modelliert 20008465/p21/abs1/z7: Der Tatbestand selbst ist eine Tatfrage und als Eingabe `abs1` geführt.
+@nicht-modelliert 20008465/p21/abs1/z8: Der Tatbestand selbst ist eine Tatfrage und als Eingabe `abs1` geführt.
+@nicht-modelliert 20008465/p21/abs1/z9: Der Tatbestand selbst ist eine Tatfrage und als Eingabe `abs1` geführt.
+@nicht-modelliert 20008465/p21/abs1/z10: Der Tatbestand selbst ist eine Tatfrage und als Eingabe `abs1` geführt.
+@nicht-modelliert 20008465/p21/abs1/z11: Der Tatbestand selbst ist eine Tatfrage und als Eingabe `abs1` geführt.
+@nicht-modelliert 20008465/p21/abs1/z12: Der Tatbestand selbst ist eine Tatfrage und als Eingabe `abs1` geführt.
+@nicht-modelliert 20008465/p21/abs1/z13: Der Tatbestand selbst ist eine Tatfrage und als Eingabe `abs1` geführt.
+@nicht-modelliert 20008465/p21/abs1/z14: Der Tatbestand selbst ist eine Tatfrage und als Eingabe `abs1` geführt.
+@nicht-modelliert 20008465/p21/abs1/z15: Der Tatbestand selbst ist eine Tatfrage und als Eingabe `abs1` geführt.
+@nicht-modelliert 20008465/p21/abs1/z16: Der Tatbestand selbst ist eine Tatfrage und als Eingabe `abs1` geführt.
+@nicht-modelliert 20008465/p21/abs1/z17: Der Tatbestand selbst ist eine Tatfrage und als Eingabe `abs1` geführt.
+@nicht-modelliert 20008465/p21/abs1/z18: Der Tatbestand selbst ist eine Tatfrage und als Eingabe `abs1` geführt.
+@nicht-modelliert 20008465/p21/abs1/z19: Der Tatbestand selbst ist eine Tatfrage und als Eingabe `abs1` geführt.
+@nicht-modelliert 20008465/p21/abs1/z20: Der Tatbestand selbst ist eine Tatfrage und als Eingabe `abs1` geführt.
+@nicht-modelliert 20008465/p21/abs1/s1/satz2: Versuch ist keine Eingabe dieses Moduls.
+@nicht-modelliert 20008465/p21/abs2/satz2: Versuch ist keine Eingabe dieses Moduls.
+@nicht-modelliert 20008465/p21/abs3: Tatort bei Verbringen; keine Aussage zum Strafrahmen.
+@nicht-modelliert 20008465/p21/abs4/satz1: Fassung der verwiesenen Unionsverordnung; nicht geprüft.
+@nicht-modelliert 20008465/p21/abs4/satz2: Fassung der verwiesenen Unionsverordnung; nicht geprüft. -/
 def strafrahmen (t : Tat) : Ergebnis :=
   if t.tatzeit.lt stichtag then .nichtModelliert
   else if t.abs1 = .nein ∧ t.abs2 = .nein then .keinTatbestand

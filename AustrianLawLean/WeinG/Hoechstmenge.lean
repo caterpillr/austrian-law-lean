@@ -100,7 +100,11 @@ inductive Einheit where
   | wein
   deriving DecidableEq, Repr
 
-/-- Hektarhöchstmenge in der Einheit der Menge (§ 23 Abs 2); `none`, wenn die Umstellung ungeklärt ist. -/
+/-- Hektarhöchstmenge in der Einheit der Menge (§ 23 Abs 2); `none`, wenn die Umstellung ungeklärt ist.
+
+@key 20006524/p23/abs2/satz1
+@key 20006524/p23/abs2/satz2
+@nicht-modelliert 20006524/p23/abs2/satz3: Die Verordnung, die die Menge für ein Jahr ändern darf, ist nicht erfasst. -/
 def hoechstProHektar : Umstellung → Einheit → Option Nat
   | .vor, .trauben => some 9000
   | .vor, .wein => some 6750
@@ -120,7 +124,9 @@ inductive Ergebnis where
 
 /-- Prüfung nach § 23 Abs 1 und 2 für eine Fläche von `flaecheM2` Quadratmetern (eingetragen und bepflanzt) und eine
     Menge `menge` (kg bzw. Liter). Die Grenze `h` je Hektar gilt für `flaecheM2 / 10000` Hektar; ganzzahlig als
-    Kreuzmultiplikation `menge * 10000 > h * flaecheM2`. -/
+    Kreuzmultiplikation `menge * 10000 > h * flaecheM2`.
+
+@key 20006524/p23/abs1 -/
 def pruefen (stichtag : Datum) (umst : Umstellung) (einheit : Einheit) (flaecheM2 menge : Nat) : Ergebnis :=
   if Datum.lt stichtag fassungBeginn then .nichtGeprueft
   else match hoechstProHektar umst einheit with
@@ -138,7 +144,9 @@ inductive Folge where
   | offen
   deriving DecidableEq, Repr
 
-/-- Die Folge aus dem Ergebnis der Prüfung nach Abs 1. -/
+/-- Die Folge aus dem Ergebnis der Prüfung nach Abs 1.
+
+@key 20006524/p23/abs3 -/
 def folge : Ergebnis → Folge
   | .eingehalten => .abs3GreiftNicht
   | .ueberschritten => .nurOhneRebsorteUndJahrgang

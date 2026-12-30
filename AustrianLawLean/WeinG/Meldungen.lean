@@ -127,13 +127,27 @@ def ausgang (stichtag ende eingang : Datum) : Ausgang :=
   else if Datum.le eingang (naechsterWerktag 6 ende) then .offen
   else .verspaetet
 
-/-- Ausgang mit Schwelle: ohne mehr als 3 000 Liter nennt der Text keine Frist, also `offen`. -/
+/-- Ausgang mit Schwelle: ohne mehr als 3 000 Liter nennt der Text keine Frist, also `offen`.
+
+@key 20006524/p29/abs1/satz2
+@key 20006524/p29/abs2/satz2
+@nicht-modelliert 20006524/p29/abs1/satz1: Die Pflicht zur Erntemeldung nennt in diesem Satz keine Frist; kein Ausgang.
+@nicht-modelliert 20006524/p29/abs1/satz3: Elektronische Übermittlung und Abgabe bei der Gemeinde sind nicht als eigener Weg modelliert.
+@nicht-modelliert 20006524/p29/abs1/satz4: Folge wiederholter Zuwiderhandlung; nicht modelliert.
+@nicht-modelliert 20006524/p29/abs1/satz5: Verhältnis zur Verwaltungsstrafe; nicht modelliert.
+@nicht-modelliert 20006524/p29/abs2/satz1: Die Pflicht zur Bestandsmeldung nennt in diesem Satz keine Frist; kein Ausgang.
+@nicht-modelliert 20006524/p29/abs2/satz3: Elektronische Übermittlung und Abgabe bei der Gemeinde sind nicht als eigener Weg modelliert.
+@nicht-modelliert 20006524/p29/abs2/satz4: Weinhandelsbetriebe und Winzergenossenschaften sind nicht modelliert. -/
 def ausgangMitFrist (gewonnenLiter : Nat) (stichtag ende eingang : Datum) : Ausgang :=
   if mehrAlsSchwelle gewonnenLiter then ausgang stichtag ende eingang else .offen
 
 /-- § 29 Abs 3: Meldung über Bestände, Zu- und Abgänge bis 15. August. Verpflichtet ist, wer mehr als 3 000 Liter gewonnen
     hat, mehr als 3 000 Liter Wein und sonstige Erzeugnisse lagert oder seit der letzten Bestandsmeldung mehr als 3 000 Liter
-    als Zugang verbucht hat. Sonst nennt Abs 3 keine Frist: `offen`. -/
+    als Zugang verbucht hat. Sonst nennt Abs 3 keine Frist: `offen`.
+
+@key 20006524/p29/abs3/satz1
+@nicht-modelliert 20006524/p29/abs3/satz2: Elektronische Übermittlung und Abgabe bei der Gemeinde sind nicht als eigener Weg modelliert.
+@nicht-modelliert 20006524/p29/abs3/satz3: Weinhandelsbetriebe und Winzergenossenschaften sind nicht modelliert. -/
 def ausgangAbs3 (gewonnenLiter lagerLiter zugangLiter : Nat) (stichtag ende eingang : Datum) : Ausgang :=
   if mehrAlsSchwelle gewonnenLiter || mehrAlsSchwelle lagerLiter || mehrAlsSchwelle zugangLiter then
     ausgang stichtag ende eingang
