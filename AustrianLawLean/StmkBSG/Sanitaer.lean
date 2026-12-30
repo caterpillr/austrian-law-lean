@@ -60,7 +60,13 @@ def geltungsbeginn : Datum := ⟨2000, 5, 1⟩
 mindestens fünf männliche und mindestens fünf weibliche Bedienstete gleichzeitig anwesend sind. Sonst `offen`: der Satz ist
 nur hinreichend. `none` vor dem 1. Mai 2000.
 
-@key 20000224/p22/abs3 -/
+@key 20000224/p22/abs3
+@nicht-modelliert 20000224/p22/abs1: Ausreichende Zahl und Ausstattung ohne Zahlengrenze.
+@nicht-modelliert 20000224/p22/abs2: Erforderlichkeit von Wasch- und Umkleideräumen ohne Maßstab.
+@nicht-modelliert 20000224/p22/abs4: Versperrbare Einrichtungen, „ausreichend groß“.
+@nicht-modelliert 20000224/p22/abs5: Bemessung und Ausstattung ohne Zahlen.
+@nicht-modelliert 20000224/p22/abs6: Trinkwasser, Leistungspflicht ohne Zahl.
+-/
 def geschlechtertrennung (stichtag : Datum) (amtsgebaeude : Bool) (maenner frauen : Nat) (regelmaessig : Wertung.Wertung) : Option Wertung.Wertung :=
   if Datum.lt stichtag geltungsbeginn then none
   else match regelmaessig with

@@ -46,7 +46,9 @@ open AustrianLawLean.Grundlagen
 /-- § 51 Abs 2 Satz 1, Büroräume: `ja`, wenn ein Umbau, eine Sanierung oder Umgestaltung das Gefährdungspotential wesentlich erhöht
 oder verändert. Sonst `offen`.
 
-@key 20000224/p51/abs2 -/
+@key 20000224/p51/abs2
+@nicht-modelliert 20000224/p51/abs1: Erstbegehung jeder Dienststelle, keine Frist.
+-/
 def begehungBuero (stichtag : Datum) (umbau : Bool) (wesentlich : Wertung.Wertung) : Option Wertung.Wertung :=
   if Datum.lt stichtag ⟨2000, 5, 1⟩ then none
   else if umbau && wesentlich == .ja then some .ja
@@ -61,23 +63,24 @@ example : begehungBuero ⟨2027, 2, 1⟩ true .ja = some .ja ∧ begehungBuero �
 `pv`: die zuständige Personalvertretung beantragt; `antragende` von `bedienstete`: so viele Bedienstete beantragen.
 
 @key 20000224/p51/abs2 -/
-def begehungUebrige (stichtag : Datum) (fachkraftBedienstet antragFachkraft begruendet pv : Bool) (bedienstete antragende : Nat) :
+def begehungUebrige (stichtag : Datum) (fachkraftBedienstet antragFachkraft : Bool) (begruendet : Wertung.Wertung) (pv : Bool)
+    (bedienstete antragende : Nat) :
     Option Wertung.Wertung :=
   if Datum.lt stichtag ⟨2000, 5, 1⟩ then none
   else if bedienstete = 0 || bedienstete < antragende then none
   else if fachkraftBedienstet then
     if antragFachkraft then some .ja else some .offen
-  else if begruendet && (pv || decide (bedienstete ≤ 2 * antragende)) then some .ja
+  else if begruendet == .ja && (pv || decide (bedienstete ≤ 2 * antragende)) then some .ja
   else some .offen
 
-example : begehungUebrige ⟨2027, 2, 1⟩ true true false false 10 0 = some .ja
-    ∧ begehungUebrige ⟨2027, 2, 1⟩ true false true true 10 10 = some .offen
-    ∧ begehungUebrige ⟨2027, 2, 1⟩ false false true true 10 0 = some .ja
-    ∧ begehungUebrige ⟨2027, 2, 1⟩ false false true false 10 5 = some .ja
-    ∧ begehungUebrige ⟨2027, 2, 1⟩ false false true false 10 4 = some .offen
-    ∧ begehungUebrige ⟨2027, 2, 1⟩ false false false true 10 10 = some .offen
-    ∧ begehungUebrige ⟨2027, 2, 1⟩ false false true true 0 0 = none
-    ∧ begehungUebrige ⟨1999, 2, 1⟩ true true true true 10 10 = none := by
+example : begehungUebrige ⟨2027, 2, 1⟩ true true .offen false 10 0 = some .ja
+    ∧ begehungUebrige ⟨2027, 2, 1⟩ true false .ja true 10 10 = some .offen
+    ∧ begehungUebrige ⟨2027, 2, 1⟩ false false .ja true 10 0 = some .ja
+    ∧ begehungUebrige ⟨2027, 2, 1⟩ false false .ja false 10 5 = some .ja
+    ∧ begehungUebrige ⟨2027, 2, 1⟩ false false .ja false 10 4 = some .offen
+    ∧ begehungUebrige ⟨2027, 2, 1⟩ false false .offen true 10 10 = some .offen
+    ∧ begehungUebrige ⟨2027, 2, 1⟩ false false .ja true 0 0 = none
+    ∧ begehungUebrige ⟨1999, 2, 1⟩ true true .ja true 10 10 = none := by
   decide
 
 end AustrianLawLean.StmkBSG.Begehung

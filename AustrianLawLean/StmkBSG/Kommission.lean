@@ -1,6 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
-import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 /-!
@@ -30,7 +29,8 @@ Lesarten (das Gesetz sagt dazu nichts):
 * „Mehrheit aller abgegebenen Stimmen“: mehr Ja-Stimmen als Nein-Stimmen (Annahme; bei Stimmengleichheit gibt es keine Mehrheit).
 * Die für den Anlassfall bestellten Mitglieder (höchstens zwei, § 56 Abs 7) stimmen mit, zählen aber nicht zur Hälfte der ständigen
   Mitglieder (§ 57 Abs 3 Satz 1 und 2).
-* § 58 Abs 4 ordnet die §§ 32 und 33 AVG sinngemäß an; dass das auch die sechs Monate der §§ 53 und 55 erfasst, ist Lesart.
+* § 58 Abs 4 ordnet die §§ 32 und 33 AVG sinngemäß an (neben Regeln zu Zustellungen). Ob das die sechs Monate der §§ 53 und 55
+  über das Wochenende verlängert, lässt das Modell offen.
 * „Unentschuldigt mehr als drei Sitzungen“: alle Sitzungen seit der Bestellung zählen (Annahme; der Text setzt keinen Zeitraum).
 
 Umkehrschluss und notwendige Bedingungen: Das Wort „erforderlich“ nennt notwendige Bedingungen. Fehlt eine, ist der Beschluss
@@ -64,7 +64,7 @@ Frühjahr 2020.
   Fristen „angemessen“), §§ 58 bis 60.
 -/
 
--- Modultabelle: §§ 53, 55, 56 Abs 4 und 5, 57 Abs 3 Stmk BSG (Beschluss, Ruhen und Erlöschen der Mitgliedschaft, sechs Monate für das Gutachten) | `beschlussGueltig`, `innerhalbSechsMonaten`, `mitgliedschaftErlischt`
+-- Modultabelle: §§ 53, 55, 56 Abs 4 und 5, 57 Abs 3 Stmk BSG (Beschluss, Ruhen und Erlöschen der Mitgliedschaft, sechs Monate für das Gutachten) | `beschlussGueltig`, `innerhalbSechsMonaten`, `mitgliedschaftErlischt`, `mitgliedschaftRuht`
 
 namespace AustrianLawLean.StmkBSG.Kommission
 
@@ -82,7 +82,12 @@ Mitglieder, die Ja- und Nein-Stimmen sowie die Stimmenthaltungen.
 * `none` bei unmöglichen Eingaben (keine ständigen Mitglieder, mehr Anwesende als Mitglieder, mehr Stimmen als Anwesende) und vor
   dem 1. Mai 2000.
 
-@key 20000224/p57/abs3 -/
+@key 20000224/p57/abs3
+@nicht-modelliert 20000224/p57/abs1: Vorsitz und Einberufung.
+@nicht-modelliert 20000224/p57/abs2: Teilnahmepflicht ohne Rechtsfolge.
+@nicht-modelliert 20000224/p57/abs4: Beiziehung von Sachverständigen.
+@nicht-modelliert 20000224/p57/abs5: Geschäftsordnung.
+-/
 def beschlussGueltig (stichtag : Datum) (staendige staendigeAnwesend anlassAnwesend dafuer dagegen enthaltungen : Nat) :
     Option Wertung.Wertung :=
   if Datum.lt stichtag geltungsbeginn then none
@@ -112,7 +117,17 @@ example : beschlussGueltig ⟨1999, 12, 31⟩ 5 5 0 5 0 0 = none ∧ beschlussGu
 bei freiwilligem Ausscheiden (Z 2) oder wenn das Mitglied unentschuldigt mehr als drei Sitzungen versäumt hat (Z 3). Sonst `offen`: die
 Abberufung (Abs 5a) und andere Gründe (Ablauf der fünf Jahre, Abs 2) rechnet diese Funktion nicht. `none` vor dem 1. Mai 2000.
 
-@key 20000224/p56/abs5 -/
+@key 20000224/p56/abs5
+@nicht-modelliert 20000224/p56/abs1: Zahl der Ersatzmitglieder (Organisation).
+@nicht-modelliert 20000224/p56/abs2: Bestellung für fünf Jahre; Ende nicht gerechnet.
+@nicht-modelliert 20000224/p56/abs3: Bedachtnahme auf Vorschläge; nennt Ziffern, die es nicht gibt.
+@nicht-modelliert 20000224/p56/abs5a: Abberufung aus wichtigem Grund.
+@nicht-modelliert 20000224/p56/abs6: Ersetzung im Bedarfsfall.
+@nicht-modelliert 20000224/p56/abs7: Bestellung für den Anlassfall (Ermessen).
+@nicht-modelliert 20000224/p56/abs8: Ehrenamt und Fahrtkosten nach anderem Gesetz.
+@nicht-modelliert 20000224/p56/abs9: Weisungsfreiheit und Aufsicht.
+@nicht-modelliert 20000224/p56/abs10: Wahl des Vorsitzenden.
+-/
 def mitgliedschaftErlischt (stichtag : Datum) (strafeUeberVerweis ausgeschieden : Bool) (unentschuldigt : Nat) :
     Option Wertung.Wertung :=
   if Datum.lt stichtag geltungsbeginn then none
@@ -140,32 +155,44 @@ example : mitgliedschaftRuht ⟨2026, 12, 31⟩ true false = some .ja ∧ mitgli
   decide
 
 /-- § 53 Abs 4 und § 55 Abs 4: Liegt der Tag noch innerhalb der sechs Monate ab Einlangen des Antrags, in denen das Gutachten
-„jedenfalls“ zu übermitteln ist? Ende nach § 32 Abs 2 AVG, verschoben nach § 33 Abs 2 AVG (beide sinngemäß nach § 58 Abs 4). Berührt
-die Frist das Frühjahr 2020, ist die Antwort nach dem verschobenen Ende bis zum verlängerten Ende `offen`. `ja` heißt nur, dass die
-Höchstfrist nicht abgelaufen ist; „ohne unnötigen Aufschub“ kann eine frühere Übermittlung verlangen. `none` für einen Antrag vor dem
-1. Mai 2000 und für einen Tag vor dem Einlangen.
+„jedenfalls“ zu übermitteln ist? Ende nach § 32 Abs 2 AVG. Fällt es auf einen freien Tag, ist zwischen ihm und dem nächsten
+Werktag die Antwort `offen` (Lesart: ob § 33 Abs 2 AVG, den § 58 Abs 4 sinngemäß nennt, auch diese Höchstfrist verschiebt).
+Berührt die Frist das Frühjahr 2020, ist sie bis zum verlängerten Ende `offen`. `ja` heißt nur, dass die Höchstfrist nicht
+abgelaufen ist; „ohne unnötigen Aufschub“ kann eine frühere Übermittlung verlangen. `none` für einen Antrag vor dem 1. Mai 2000
+und für einen Tag vor dem Einlangen.
 
 @key 20000224/p53/abs4
-@key 20000224/p55/abs4 -/
+@key 20000224/p55/abs4
+@nicht-modelliert 20000224/p53/abs1: Antrag, Gutachten und Aufforderung; Fristen nur „angemessen“.
+@nicht-modelliert 20000224/p53/abs2: Antrag, Gutachten und Aufforderung; Fristen nur „angemessen“.
+@nicht-modelliert 20000224/p53/abs3: Antrag, Gutachten und Aufforderung; Fristen nur „angemessen“.
+@nicht-modelliert 20000224/p53/abs5: Antrag, Gutachten und Aufforderung; Fristen nur „angemessen“.
+@nicht-modelliert 20000224/p53/abs6: Antrag, Gutachten und Aufforderung; Fristen nur „angemessen“.
+@nicht-modelliert 20000224/p55/abs1: Antrag, Gutachten und Aufforderung; Fristen nur „angemessen“.
+@nicht-modelliert 20000224/p55/abs2: Antrag, Gutachten und Aufforderung; Fristen nur „angemessen“.
+@nicht-modelliert 20000224/p55/abs3: Antrag, Gutachten und Aufforderung; Fristen nur „angemessen“.
+@nicht-modelliert 20000224/p55/abs5: Antrag, Gutachten und Aufforderung; Fristen nur „angemessen“.
+@nicht-modelliert 20000224/p55/abs6: Antrag, Gutachten und Aufforderung; Fristen nur „angemessen“.
+-/
 def innerhalbSechsMonaten (einlangen tag : Datum) : Option Wertung.Wertung :=
   if Datum.lt einlangen geltungsbeginn || Datum.lt tag einlangen then none
   else
-    let ende := Datum.plusMonate einlangen 6
-    if Datum.le tag (Fristende.fristendeAvg33 ende) then some .ja
-    else some (GrundverkehrFrist.behoerdenfrist einlangen ende tag)
+    some (GrundverkehrFrist.behoerdenfrist einlangen (Datum.plusMonate einlangen 6) tag)
 
 /-- 15. März 2027 plus sechs Monate ist Mittwoch, der 15. September 2027. -/
 example : innerhalbSechsMonaten ⟨2027, 3, 15⟩ ⟨2027, 9, 15⟩ = some .ja
     ∧ innerhalbSechsMonaten ⟨2027, 3, 15⟩ ⟨2027, 9, 16⟩ = some .nein := by
   decide +kernel
 
-/-- Fällt das Ende auf Samstag, den 18. September 2027, endet die Frist am Montag, dem 20. September. -/
-example : innerhalbSechsMonaten ⟨2027, 3, 18⟩ ⟨2027, 9, 20⟩ = some .ja
+/-- Fällt das Ende auf Samstag, den 18. September 2027, ist der Montag, 20. September, `offen`, der Dienstag zu spät. -/
+example : innerhalbSechsMonaten ⟨2027, 3, 18⟩ ⟨2027, 9, 18⟩ = some .ja
+    ∧ innerhalbSechsMonaten ⟨2027, 3, 18⟩ ⟨2027, 9, 20⟩ = some .offen
     ∧ innerhalbSechsMonaten ⟨2027, 3, 18⟩ ⟨2027, 9, 21⟩ = some .nein := by
   decide +kernel
 
-/-- Monatsende: 31. August 2026 plus sechs Monate ist der 28. Februar 2027, ein Sonntag; die Frist endet am 1. März 2027. -/
-example : innerhalbSechsMonaten ⟨2026, 8, 31⟩ ⟨2027, 3, 1⟩ = some .ja
+/-- Monatsende: 31. August 2026 plus sechs Monate ist der 28. Februar 2027, ein Sonntag. -/
+example : innerhalbSechsMonaten ⟨2026, 8, 31⟩ ⟨2027, 2, 28⟩ = some .ja
+    ∧ innerhalbSechsMonaten ⟨2026, 8, 31⟩ ⟨2027, 3, 1⟩ = some .offen
     ∧ innerhalbSechsMonaten ⟨2026, 8, 31⟩ ⟨2027, 3, 2⟩ = some .nein := by
   decide +kernel
 

@@ -66,35 +66,40 @@ Neubau eines Amtsgebäudes; `gefaehrdung`: die Anforderung ist zur Beseitigung e
 
 @key 20000224/p64/abs1
 @key 20000224/p64/abs2
-@key 20000224/p64/abs3 -/
-def anwendung (stichtag : Datum) (b : Bestimmung) (umbauOderNeubau gefaehrdung : Bool) (unverhaeltnismaessig : Wertung.Wertung) :
+@key 20000224/p64/abs3
+@nicht-modelliert 20000224/p64/abs4: Auftrag an den Verordnungsgeber.
+-/
+def anwendung (stichtag : Datum) (b : Bestimmung) (umbauOderNeubau : Bool) (gefaehrdung unverhaeltnismaessig : Wertung.Wertung) :
     Option Anwendung :=
   if Datum.lt stichtag ⟨2000, 5, 1⟩ then none
   else if umbauOderNeubau then some .voll
   else match unverhaeltnismaessig with
     | .nein => some .voll
-    | .ja => if gefaehrdung then some .zurBeseitigung
-             else some (.ausgenommen (b == .p17 || b == .p18))
-    | .offen => if gefaehrdung then some .zurBeseitigung else some .offen
+    | .ja => match gefaehrdung with
+      | .ja => some .zurBeseitigung
+      | .nein => some (.ausgenommen (b == .p17 || b == .p18))
+      | .offen => some .offen
+    | .offen => if gefaehrdung == .ja then some .zurBeseitigung else some .offen
 
-example : anwendung ⟨2027, 2, 1⟩ .p17 false false .ja = some (.ausgenommen true)
-    ∧ anwendung ⟨2027, 2, 1⟩ .p18 false false .ja = some (.ausgenommen true)
-    ∧ anwendung ⟨2027, 2, 1⟩ .p23 false false .ja = some (.ausgenommen false)
-    ∧ anwendung ⟨2027, 2, 1⟩ .p21abs4 false false .ja = some (.ausgenommen false) := by
+example : anwendung ⟨2027, 2, 1⟩ .p17 false .nein .ja = some (.ausgenommen true)
+    ∧ anwendung ⟨2027, 2, 1⟩ .p18 false .nein .ja = some (.ausgenommen true)
+    ∧ anwendung ⟨2027, 2, 1⟩ .p23 false .nein .ja = some (.ausgenommen false)
+    ∧ anwendung ⟨2027, 2, 1⟩ .p21abs4 false .nein .ja = some (.ausgenommen false) := by
   decide
 
-example : anwendung ⟨2027, 2, 1⟩ .p23 false true .ja = some .zurBeseitigung
-    ∧ anwendung ⟨2027, 2, 1⟩ .p23 false true .offen = some .zurBeseitigung
-    ∧ anwendung ⟨2027, 2, 1⟩ .p23 false false .offen = some .offen
-    ∧ anwendung ⟨2027, 2, 1⟩ .p23 false false .nein = some .voll
-    ∧ anwendung ⟨1999, 2, 1⟩ .p23 false false .ja = none := by
+example : anwendung ⟨2027, 2, 1⟩ .p23 false .ja .ja = some .zurBeseitigung
+    ∧ anwendung ⟨2027, 2, 1⟩ .p23 false .ja .offen = some .zurBeseitigung
+    ∧ anwendung ⟨2027, 2, 1⟩ .p23 false .offen .ja = some .offen
+    ∧ anwendung ⟨2027, 2, 1⟩ .p23 false .nein .offen = some .offen
+    ∧ anwendung ⟨2027, 2, 1⟩ .p23 false .nein .nein = some .voll
+    ∧ anwendung ⟨1999, 2, 1⟩ .p23 false .nein .ja = none := by
   decide
 
-/-- Bei einem Umbau oder Neubau eines Amtsgebäudes gilt jede der vier Bestimmungen, wie hoch die Kosten auch sind. -/
-theorem neubau_immer_voll (b : Bestimmung) (g : Bool) (w : Wertung.Wertung) :
-    anwendung ⟨2027, 2, 1⟩ b true g w = some .voll := by
-  simp [anwendung, Datum.lt]
+/-- Ab dem 1. Mai 2000: Bei einem Umbau oder Neubau eines Amtsgebäudes gilt jede der vier Bestimmungen, wie hoch die Kosten auch sind. -/
+theorem neubau_immer_voll (t : Datum) (h : Datum.lt t ⟨2000, 5, 1⟩ = false) (b : Bestimmung) (g w : Wertung.Wertung) :
+    anwendung t b true g w = some .voll := by
+  simp [anwendung, h]
 
-example : anwendung ⟨2027, 2, 1⟩ .p17 true false .ja = some .voll := neubau_immer_voll _ _ _
+example : anwendung ⟨2027, 2, 1⟩ .p17 true .nein .ja = some .voll := neubau_immer_voll _ (by decide) _ _ _
 
 end AustrianLawLean.StmkBSG.Baubestand

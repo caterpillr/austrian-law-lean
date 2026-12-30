@@ -44,8 +44,7 @@ Wortlaut von Abs 1 Satz 3; die Fassung seit 2010 ändert an diesem Satz nichts.
 
 * **„Mindestens die Hälfte“ ist in ganzen Zahlen exakt.** Bei fünf Bediensteten genügen drei Einwände, bei sechs drei
   (`2 * einwaende ≥ bedienstete`); bei vier genügen zwei (`halbeErreicht`).
-* **Kein Umkehrschluss:** Unter der Hälfte ist das Ergebnis `offen`, auch wenn die Bestellung nach dem Satz nicht
-  zwingend gewechselt werden muss.
+* **Unter der Hälfte sagt der Satz nichts:** Das Ergebnis ist dort `offen`.
 
 ## Nicht modelliert
 
@@ -55,7 +54,7 @@ Wortlaut von Abs 1 Satz 3; die Fassung seit 2010 ändert an diesem Satz nichts.
 * § 9 Abs 4 (Rechte der einzelnen Bediensteten, wenn keine Sicherheitsvertrauensperson bestellt wird) und § 10.
 -/
 
--- Modultabelle: § 9 Abs 1 Satz 3 Stmk BSG (Einwand der Hälfte der Bediensteten) | `andereBestellen`
+-- Modultabelle: § 9 Abs 1 und 2 Stmk BSG (Einwand der Hälfte der Bediensteten) | `andereBestellen`, `bestellungZulaessig`
 
 namespace AustrianLawLean.StmkBSG.Einwand
 
@@ -98,7 +97,11 @@ Hälfte fristgerecht Einwände erhoben hat (Abs 1 Satz 3, gegen diese Person). S
 Bedingungen und sagen nicht, dass die Bestellung damit gültig ist. `none` wie `andereBestellen`.
 
 @key 20000224/p9/abs1/satz1
-@key 20000224/p9/abs2/satz2 -/
+@key 20000224/p9/abs2/satz2
+@nicht-modelliert 20000224/p9/abs4: Rechte der Bediensteten nach § 10, wenn niemand bestellt ist.
+@nicht-modelliert 20000224/p9/abs1/satz2: Information als Anlass der Frist.
+@nicht-modelliert 20000224/p9/abs2/satz1: Sollvorschrift ohne genannte Rechtsfolge.
+-/
 def bestellungZulaessig (stichtag : Datum) (noetig : Wertung.Wertung) (pvBesteht pvStimmtZu : Bool)
     (bedienstete fristgerechteEinwaende : Nat) : Option Wertung.Wertung :=
   match andereBestellen stichtag bedienstete fristgerechteEinwaende with
@@ -115,14 +118,13 @@ example : bestellungZulaessig ⟨2027, 2, 1⟩ .ja true false 10 0 = some .nein 
     ∧ bestellungZulaessig ⟨1999, 2, 1⟩ .ja false false 10 0 = none := by
   decide
 
-/-- Ohne Zustimmung der bestehenden Personalvertretung ist die Bestellung ab dem Inkrafttreten nie zulässig, gleich wie viele
-Bedienstete Einwände erheben (bei möglichen Zahlen). -/
-theorem stmkbsg_ohne_zustimmung_nicht (noetig : Wertung.Wertung) (n e : Nat) (w : Wertung.Wertung)
-    (h : andereBestellen ⟨2027, 2, 1⟩ n e = some w) :
-    bestellungZulaessig ⟨2027, 2, 1⟩ noetig true false n e = some .nein := by
+/-- Ohne Zustimmung der bestehenden Personalvertretung ist die Bestellung nie zulässig, an jedem Stichtag, für den die Zahlen
+ausgewertet werden (`andereBestellen` nicht `none`), gleich wie viele Bedienstete Einwände erheben. -/
+theorem stmkbsg_ohne_zustimmung_nicht (t : Datum) (noetig : Wertung.Wertung) (n e : Nat) (w : Wertung.Wertung)
+    (h : andereBestellen t n e = some w) : bestellungZulaessig t noetig true false n e = some .nein := by
   simp [bestellungZulaessig, h]
 
 example : bestellungZulaessig ⟨2027, 2, 1⟩ .ja true false 20 1 = some .nein :=
-  stmkbsg_ohne_zustimmung_nicht .ja 20 1 .offen (by decide)
+  stmkbsg_ohne_zustimmung_nicht _ .ja 20 1 .offen (by decide)
 
 end AustrianLawLean.StmkBSG.Einwand

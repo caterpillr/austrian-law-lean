@@ -45,7 +45,7 @@ Lesarten:
 ## Nicht modelliert
 
 * § 24 Abs 1 (Schutz der Nichtraucher, soweit die Tätigkeit es zulässt).
-* § 40 Abs 1 und 2 (Evaluierung, Software), Abs 3 Z 1 Satz 1 (regelmäßige Unterbrechung), Z 2 bis 4 und Abs 5 (Augenuntersuchung,
+* § 40 Abs 1 und 2 (Evaluierung, Software), Abs 3 Z 1 Satz 1 und die Dienstzeit nach Satz 5 (regelmäßige Unterbrechung), Z 2 bis 4 und Abs 5 (Augenuntersuchung,
   Sehhilfen, keine Mehrbelastung).
 * Die Pausen nach anderen Vorschriften (Dienstrecht).
 -/
@@ -69,7 +69,9 @@ inductive Raum where
 /-- § 24 Abs 2: Ist das Rauchen nach diesem Absatz verboten? `gemeinsam`: Raucher und Nichtraucher benützen den Raum gemeinsam und
 gleichzeitig. Die Antwort ist nie `nein`.
 
-@key 20000224/p24/abs2 -/
+@key 20000224/p24/abs2
+@nicht-modelliert 20000224/p24/abs1: Schutz, soweit die Art der Tätigkeit es zulässt; keine Grenze.
+-/
 def rauchverbot (stichtag : Datum) (raum : Raum) (gemeinsam : Bool) : Option Wertung.Wertung :=
   if Datum.lt stichtag ⟨2000, 5, 1⟩ then none
   else match raum with
@@ -98,6 +100,8 @@ example : rauchverbot ⟨2027, 2, 1⟩ .anderer false ≠ some .nein := rauchver
 inductive Pause where
   /-- Zehn Minuten Pause sind fällig. -/
   | zehnMinuten
+  /-- § 40 Abs 3 Z 1: Die erste Pause wurde zulässig in die zweite Stunde verlegt; sie steht dort zu, nicht jetzt. -/
+  | verlegt
   /-- § 40 Abs 4: Bildschirmgerät nur gelegentlich zur Unterstützung; Abs 3 gilt nicht. -/
   | gelegentlich
   /-- Aus diesem Satz ergibt sich (noch) keine Pause; § 40 Abs 3 Z 1 Satz 1 und anderes Recht bleiben. -/
@@ -105,27 +109,38 @@ inductive Pause where
   deriving DecidableEq, Repr
 
 /-- § 40 Abs 3 Z 1 Satz 2 mit Abs 3 Einleitung und Abs 4: `ueberwiegend`: Bildschirmgerät für den überwiegenden Teil der normalen
-Arbeit (Wertung); `nurGelegentlich`: der Fall des Abs 4; `minuten`: ununterbrochene Bildschirmtätigkeit seit der letzten Pause.
+Arbeit (Wertung); `nurGelegentlich`: der Fall des Abs 4; `minuten`: ununterbrochene Bildschirmtätigkeit seit der letzten Pause;
+`zulaessigVerlegt`: die jetzt zustehende Pause ist die erste und wurde zulässig verlegt (`verlegungZulaessig`).
 
-@key 20000224/p40/abs3
-@key 20000224/p40/abs4 -/
-def bildschirmpause (stichtag : Datum) (nurGelegentlich : Bool) (ueberwiegend : Wertung.Wertung) (minuten : Nat) : Option Pause :=
+@key 20000224/p40/abs3/z1
+@key 20000224/p40/abs4
+@nicht-modelliert 20000224/p40/abs1: Evaluierung und Maßnahmen.
+@nicht-modelliert 20000224/p40/abs2: Anforderungen an die Software.
+@nicht-modelliert 20000224/p40/abs5: Keine Mehrbelastung bei den Untersuchungen nach Abs 3 Z 2 bis 4, die nicht modelliert sind.
+-/
+def bildschirmpause (stichtag : Datum) (nurGelegentlich : Bool) (ueberwiegend : Wertung.Wertung) (minuten : Nat)
+    (zulaessigVerlegt : Bool) : Option Pause :=
   if Datum.lt stichtag ⟨2000, 5, 1⟩ then none
   else if nurGelegentlich then some .gelegentlich
   else match ueberwiegend with
-    | .ja => if 50 ≤ minuten then some .zehnMinuten else some .offen
+    | .ja => if 50 ≤ minuten then (if zulaessigVerlegt then some .verlegt else some .zehnMinuten) else some .offen
     | _ => some .offen
 
-example : bildschirmpause ⟨2027, 2, 1⟩ false .ja 50 = some .zehnMinuten ∧ bildschirmpause ⟨2027, 2, 1⟩ false .ja 49 = some .offen
-    ∧ bildschirmpause ⟨2027, 2, 1⟩ false .offen 90 = some .offen ∧ bildschirmpause ⟨2027, 2, 1⟩ false .nein 90 = some .offen
-    ∧ bildschirmpause ⟨2027, 2, 1⟩ true .ja 90 = some .gelegentlich ∧ bildschirmpause ⟨1999, 2, 1⟩ false .ja 90 = none := by
+example : bildschirmpause ⟨2027, 2, 1⟩ false .ja 50 false = some .zehnMinuten ∧ bildschirmpause ⟨2027, 2, 1⟩ false .ja 49 false = some .offen
+    ∧ bildschirmpause ⟨2027, 2, 1⟩ false .offen 90 false = some .offen ∧ bildschirmpause ⟨2027, 2, 1⟩ false .nein 90 false = some .offen
+    ∧ bildschirmpause ⟨2027, 2, 1⟩ true .ja 90 false = some .gelegentlich ∧ bildschirmpause ⟨1999, 2, 1⟩ false .ja 90 false = none
+    ∧ bildschirmpause ⟨2027, 2, 1⟩ false .ja 50 true = some .verlegt := by
   decide
 
 /-- § 40 Abs 3 Z 1 Satz 3 und 4: Darf die fällige Pause in die anschließende zweite Stunde verlegt werden? `pauseNummer` zählt die
 zustehenden Pausen einer kontinuierlichen Arbeitsperiode ab 1. Nur die erste (im ersten Zweistundenblock, nach 50 Minuten) darf
 verlegt werden, und nur, wenn der Arbeitsablauf es erfordert; jede andere Verlegung ist nicht zulässig. `none` für die Nummer 0.
+Vorausgesetzt ist, dass Abs 3 gilt (überwiegend Bildschirmarbeit, nicht nur gelegentlich nach Abs 4).
 
-@key 20000224/p40/abs3 -/
+@key 20000224/p40/abs3/z1
+@nicht-modelliert 20000224/p40/abs3/z2: Recht auf Untersuchung der Augen.
+@nicht-modelliert 20000224/p40/abs3/z3: Recht auf augenärztliche Untersuchung.
+@nicht-modelliert 20000224/p40/abs3/z4: Sehhilfen nach dem Ergebnis der Untersuchungen. -/
 def verlegungZulaessig (stichtag : Datum) (pauseNummer : Nat) (ablaufErfordert : Wertung.Wertung) : Option Wertung.Wertung :=
   if Datum.lt stichtag ⟨2000, 5, 1⟩ then none
   else if pauseNummer = 0 then none
@@ -137,11 +152,11 @@ example : verlegungZulaessig ⟨2027, 2, 1⟩ 1 .ja = some .ja ∧ verlegungZula
     ∧ verlegungZulaessig ⟨2027, 2, 1⟩ 0 .ja = none ∧ verlegungZulaessig ⟨1999, 2, 1⟩ 1 .ja = none := by
   decide
 
-/-- Ab der zweiten Pause ist eine Verlegung nie zulässig, auch wenn der Arbeitsablauf sie verlangt. -/
-theorem spaetere_pausen_nicht_verlegbar (k : Nat) (w : Wertung.Wertung) :
-    verlegungZulaessig ⟨2027, 2, 1⟩ (k + 2) w = some .nein := by
-  simp [verlegungZulaessig, Datum.lt]
+/-- Ab dem 1. Mai 2000 ist ab der zweiten Pause eine Verlegung nie zulässig, auch wenn der Arbeitsablauf sie verlangt (wo Abs 3 gilt). -/
+theorem spaetere_pausen_nicht_verlegbar (t : Datum) (h : Datum.lt t ⟨2000, 5, 1⟩ = false) (k : Nat) (w : Wertung.Wertung) :
+    verlegungZulaessig t (k + 2) w = some .nein := by
+  simp [verlegungZulaessig, h]
 
-example : verlegungZulaessig ⟨2027, 2, 1⟩ 4 .ja = some .nein := spaetere_pausen_nicht_verlegbar 2 .ja
+example : verlegungZulaessig ⟨2027, 2, 1⟩ 4 .ja = some .nein := spaetere_pausen_nicht_verlegbar _ (by decide) 2 .ja
 
 end AustrianLawLean.StmkBSG.Arbeitsplatz

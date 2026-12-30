@@ -26,7 +26,7 @@ open AustrianLawLean.StmkBSG
 /-- **Frage:** Sie sind Lehrerin oder Lehrer an einer öffentlichen Volksschule in der Steiermark. Gilt das Steiermärkische
 Bedienstetenschutzgesetz für Sie?
     **Antwort:** Nein. Lehrer an öffentlichen Pflichtschulen sind ausgenommen (§ 1 Abs 2 Z 1 Stmk BSG). -/
-theorem frage_stmk_lehrer : Geltungsbereich.erfasst ⟨2027, 2, 1⟩ true true false false = some .nein := by
+theorem frage_stmk_lehrer : Geltungsbereich.erfasst ⟨2027, 2, 1⟩ true true false .nein = some .nein := by
   decide
 
 /-- **Frage:** Ihre Gemeinde in der Steiermark will für Ihre Dienststelle mit zehn Bediensteten eine Sicherheitsvertrauensperson
@@ -65,10 +65,10 @@ theorem frage_stmk_rauchen : Arbeitsplatz.rauchverbot ⟨2027, 2, 1⟩ .umkleide
   decide
 
 /-- **Frage:** Sie arbeiten in einer steirischen Gemeinde den größten Teil des Tages am Bildschirm und sitzen seit 50 Minuten
-ununterbrochen davor. Steht Ihnen jetzt eine Pause zu?
+ununterbrochen davor; die Pause wurde nicht wegen des Arbeitsablaufs verlegt. Steht Ihnen jetzt eine Pause zu?
     **Antwort:** Ja. Nach 50 Minuten ununterbrochener Bildschirmarbeit sind zehn Minuten Pause einzuhalten (§ 40 Abs 3 Z 1
     Stmk BSG). -/
-theorem frage_stmk_bildschirm : Arbeitsplatz.bildschirmpause ⟨2027, 2, 1⟩ false .ja 50 = some .zehnMinuten := by
+theorem frage_stmk_bildschirm : Arbeitsplatz.bildschirmpause ⟨2027, 2, 1⟩ false .ja 50 false = some .zehnMinuten := by
   decide
 
 /-- **Frage:** Beim Land Steiermark wurde bei Ihnen festgestellt, dass Sie für eine gesundheitsschädigende Tätigkeit nicht
@@ -92,10 +92,10 @@ Höchstfrist für das Gutachten am 16. September 2027 abgelaufen?
 theorem frage_stmk_gutachten : Kommission.innerhalbSechsMonaten ⟨2027, 3, 15⟩ ⟨2027, 9, 16⟩ = some .nein := by
   decide +kernel
 
-/-- **Frage:** Für Ihr altes Amtsgebäude in der Steiermark wäre ein Umbau der Arbeitsräume unverhältnismäßig teuer, niemand ist
+/-- **Frage:** Für Ihr altes Amtsgebäude in der Steiermark wäre eine bauliche Änderung an den Arbeitsräumen (kein Umbau oder Neubau des Gebäudes) unverhältnismäßig teuer, niemand ist
 offenbar gefährdet. Muss der Dienstgeber gar nichts tun?
     **Antwort:** Nein. Er muss die Verbesserungen umsetzen, die mit vertretbarem Aufwand möglich sind (§ 64 Abs 1 Stmk BSG). -/
-theorem frage_stmk_altbau : Baubestand.anwendung ⟨2027, 2, 1⟩ .p18 false false .ja = some (.ausgenommen true) := by
+theorem frage_stmk_altbau : Baubestand.anwendung ⟨2027, 2, 1⟩ .p18 false .nein .ja = some (.ausgenommen true) := by
   decide
 
 end AustrianLawLean.Fragen.StmkBedienstetenschutz
