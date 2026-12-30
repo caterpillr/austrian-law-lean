@@ -2162,6 +2162,7 @@ import AustrianLawLean.FinStrG.Beweise
 import AustrianLawLean.FinStrG.CovidFristen
 import AustrianLawLean.FinStrG.Datenschutz
 import AustrianLawLean.FinStrG.Datentraeger
+import AustrianLawLean.FinStrG.DiagrammSelbstanzeige
 import AustrianLawLean.FinStrG.Durchsuchung
 import AustrianLawLean.FinStrG.Eingangsabgaben
 import AustrianLawLean.FinStrG.Einleitung

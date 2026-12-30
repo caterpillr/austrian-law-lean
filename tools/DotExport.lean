@@ -10,6 +10,7 @@ import AustrianLawLean.ZPO.DiagrammVerweise
 import AustrianLawLean.ZPO.DiagrammWiedereinsetzung
 import AustrianLawLean.SPG.DiagrammAusweis
 import AustrianLawLean.TilgG.DiagrammTilgung
+import AustrianLawLean.FinStrG.DiagrammSelbstanzeige
 import AustrianLawLean.VGG.DiagrammMangel
 import AustrianLawLean.ASVG.DiagrammArbeitsunfall
 import AustrianLawLean.ASVG.DiagrammKrankengeld
@@ -203,6 +204,13 @@ def beispiele : List (String × Diagramm) :=
     ("vorstrafe-bescheinigung", TilgG.DiagrammTilgung.bescheinigungDiagramm),
     ("vorstrafe-beschraenkung", TilgG.DiagrammTilgung.beschraenkungDiagramm),
     ("vorstrafe-angeben", TilgG.DiagrammTilgung.angebenDiagramm),
+    ("selbstanzeige-art", FinStrG.DiagrammSelbstanzeige.artDiagramm),
+    ("selbstanzeige-zu-spaet", FinStrG.DiagrammSelbstanzeige.sperrDiagramm),
+    ("selbstanzeige-pruefung", FinStrG.DiagrammSelbstanzeige.pruefDiagramm),
+    ("selbstanzeige-inhalt", FinStrG.DiagrammSelbstanzeige.inhaltDiagramm),
+    ("selbstanzeige-frist", FinStrG.DiagrammSelbstanzeige.fristDiagramm),
+    ("selbstanzeige-zahlung", FinStrG.DiagrammSelbstanzeige.zahlDiagramm),
+    ("selbstanzeige-verjaehrung", FinStrG.DiagrammSelbstanzeige.verjDiagramm),
     ("pflegegeld-stufe", BPGG.DiagrammPflegegeld.stufeDiagramm),
     ("pflegegeld-hoch", BPGG.DiagrammPflegegeld.hochDiagramm),
     ("pflegegeld-zuschlag", BPGG.DiagrammPflegegeld.zuschlagDiagramm),
