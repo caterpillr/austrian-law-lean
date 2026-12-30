@@ -40,9 +40,9 @@ OGH, Abfragen `ris.py judikatur "ASVG §617"`, `"ASVG §628"`, `"ASVG §645"` mi
 
 ## Nicht modelliert
 
-* @nicht-modelliert 10008147/p617/abs3: Personen vor 1955 (§ 8 Abs 1 Z 2 gilt nicht, §§ 227, 227a weiter); Abgeltungsbeträge sind Verrechnung zwischen Trägern.
+* @nicht-modelliert 10008147/p617/abs3: Personen vor 1955 (§ 8 Abs 1 Z 2 lit a bis g gilt nicht, §§ 227, 227a weiter); wirkt, soweit sie erstmals eine Pension beantragen, die Anrechnung dieser Zeiten ist hier nicht gerechnet. Abgeltungsbeträge sind Verrechnung zwischen Trägern.
 * @nicht-modelliert 10008147/p617/abs4: § 18a in der neuen Fassung gilt auch für Fälle, die wegen des 30. Lebensjahrs des Kindes geendet hatten; die Voraussetzungen sind die des § 18a, nicht dieses Pakets.
-* @nicht-modelliert 10008147/p617/abs8: § 76a Abs 1 alter Fassung nur für vor 1955 Geborene (Beitragsgrundlage der Weiterversicherung), Fassung nicht gelesen.
+* @nicht-modelliert 10008147/p617/abs8: § 76a Abs 1 alter Fassung für vor 1955 Geborene (Beitragsgrundlage der Weiterversicherung), Fassung nicht gelesen; ob sie heute noch Fälle hat, ist offen.
 * @nicht-modelliert 10008147/p617/abs11/satz2-7: Tabelle des Frauenpensionsalters, identisch mit § 16 Abs 6 APG; gerechnet in `APG.Pension.regelalter`, hier nur verwiesen.
 * @nicht-modelliert 10008147/p628/abs3: Fortgeltung alter Fassungen für vor 2007 eingetragene Gesellschaften ohne Rechtsformzusatz; die alten Fassungen von § 8, § 67 Abs 10 und § 335 nicht gelesen.
 * @nicht-modelliert 10008147/p652/abs6/satz1: Einleitungssatz der Übergangsbestimmungen für Gruppenpraxen.
@@ -174,7 +174,7 @@ OGH, Abfragen `ris.py judikatur "ASVG §617"`, `"ASVG §628"`, `"ASVG §645"` mi
 * @nicht-modelliert 10008147/p652/abs5: Neue Bemessungsgrundlage für freie Dienstnehmer für Versicherungsfälle nach November 2010 (alle heutigen) und Evaluierungsberichte bis 2013.
 * @nicht-modelliert 10008147/p652/abs7: Bestellung der Schiedskommissionsvorsitzenden bis 2011.
 * @nicht-modelliert 10008147/p653/abs1-2: Inkrafttretens- und Außerkrafttretensdaten der 73. Novelle.
-* @nicht-modelliert 10008147/p653/abs3: §§ 238 und 243 alter Fassung für vor 1955 Geborene (über dem Regelpensionsalter).
+* @nicht-modelliert 10008147/p653/abs3: §§ 238 und 243 alter Fassung für vor 1955 Geborene; wirkt, soweit sie erstmals eine Pension beantragen, die Bemessung ist hier nicht gerechnet.
 * @nicht-modelliert 10008147/p653/abs5: Ausfertigungen ohne Unterschrift im Verfahren der Versicherungsträger nur bis Ende 2010.
 * @nicht-modelliert 10008147/p653/abs4: § 313 alter Fassung nur bei Austritt vor der Kundmachung 2010.
 
@@ -248,13 +248,14 @@ def bleibtAngehoerig (berechtigtAm31Juli2006 ueber27 unveraendert : Bool) (tag :
   if berechtigtAm31Juli2006 && unveraendert then some (ueber27 || tag.le ⟨2009, 12, 31⟩) else none
 
 /-- § 645 Abs 4 mit § 123 Abs 10: Wer am 31. Juli 2009 Angehörige war und deren Sachverhalt sich nicht geändert hat, ist
-    wegen eines Pensionsbezugs aus dem Ausland nicht ausgeschlossen; die anderen Gründe bleiben.
+    wegen eines Pensionsbezugs (aus dem Ausland oder von einer internationalen Organisation) nicht ausgeschlossen; eine
+    Erwerbstätigkeit im Ausland oder Beschäftigung bei einer internationalen Organisation schließt weiterhin aus.
     @key 10008147/p645/abs4 -/
-def auslandsausschluss645 (angehoerigAm31Juli2009 unveraendert : Bool) (erwerbAusland pensionAusland organisation : Wertung) :
-    Wertung :=
+def auslandsausschluss645 (angehoerigAm31Juli2009 unveraendert : Bool)
+    (erwerbAusland pensionAusland organisationBeschaeftigung organisationPension : Wertung) : Wertung :=
   if angehoerigAm31Juli2009 && unveraendert then
-    Angehoerige123.auslandsausschluss erwerbAusland nein organisation
-  else Angehoerige123.auslandsausschluss erwerbAusland pensionAusland organisation
+    Angehoerige123.auslandsausschluss erwerbAusland nein organisationBeschaeftigung
+  else Angehoerige123.auslandsausschluss erwerbAusland pensionAusland (oder organisationBeschaeftigung organisationPension)
 
 /-- § 652 Abs 6 Z 3: erlischt der Einzelvertrag beim Wechsel der Gruppenpraxis zur GmbH? Ja ohne anwendbaren
     Gruppenpraxis-Gesamtvertrag; sonst sagt Z 3 nichts (`none`).
@@ -298,11 +299,13 @@ theorem angehoerige_beispiele :
     bleibtAngehoerig false true true ⟨2009, 1, 1⟩ = none ∧
     bleibtAngehoerig true true false ⟨2009, 1, 1⟩ = none := by decide
 
-/-- Ein Pensionsbezug aus dem Ausland schließt die am 31. Juli 2009 mitversicherte Person nicht aus. -/
+/-- Ein Pensionsbezug (Ausland oder internationale Organisation) schließt die am 31. Juli 2009 mitversicherte Person nicht aus. -/
 theorem bestandsschutz_bei_auslandspension :
-    auslandsausschluss645 true true nein ja nein = nein ∧ auslandsausschluss645 true false nein ja nein = ja ∧
-    auslandsausschluss645 false true nein ja nein = ja ∧ auslandsausschluss645 true true ja nein nein = ja ∧
-    auslandsausschluss645 true true nein nein ja = ja := by decide
+    auslandsausschluss645 true true nein ja nein nein = nein ∧ auslandsausschluss645 true true nein nein nein ja = nein ∧
+    auslandsausschluss645 true false nein ja nein nein = ja ∧ auslandsausschluss645 false true nein ja nein nein = ja ∧
+    auslandsausschluss645 false true nein nein nein ja = ja ∧ auslandsausschluss645 false true nein nein ja nein = ja ∧
+    auslandsausschluss645 true true ja nein nein nein = ja ∧ auslandsausschluss645 true true nein nein ja nein = ja ∧
+    auslandsausschluss645 false true nein nein nein nein = nein := by decide
 
 theorem fortwirkend_weitere_beispiele :
     alteFassung70 ⟨2004, 12, 31⟩ = true ∧ alteFassung70 ⟨2005, 1, 1⟩ = false ∧

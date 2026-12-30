@@ -32,7 +32,7 @@ OGH, Abfrage `ris.py judikatur "ASVG §607" --gericht Justiz` (8 Treffer); VwGH 
 
 ## Befunde
 
-* **Altes Recht auch nach Zuerkennung (`neuberechnung_ohne_frist`):** Bei Alterspensionen mit Stichtag von 2004 bis Juni 2007 kann auf Antrag noch die günstigere Berechnung nach dem Recht von 2003 verlangt werden, wenn die Voraussetzungen bis Ende 2003 erfüllt waren; das Gesetz nennt keine Frist für den Antrag.
+* **Altes Recht auch nach Zuerkennung (`neuberechnung_ohne_frist`):** Bei Alterspensionen (nicht bei vorzeitigen) mit Stichtag von 2004 bis Juni 2007 kann auf Antrag noch die günstigere Berechnung nach dem Recht von 2003 verlangt werden, wenn die Voraussetzungen bis Ende 2003 erfüllt waren; das Gesetz nennt keine Frist für den Antrag.
 * **Nie unter 90 % (`nie_unter_90_prozent`):** Wo gerechnet wird, liegt die gebührende Pension nie unter 90 % der Vergleichspension und nie unter der Neupension.
 
 ## Annahmen
@@ -64,12 +64,13 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 def altesRecht7 (erfuelltBis2003 : Bool) (guenstiger : Wertung) : Option Wertung :=
   if erfuelltBis2003 then some guenstiger else none
 
-/-- § 632 Abs 5: Für schon zuerkannte Alterspensionen mit Stichtag nach 2003 und vor Juli 2007 braucht es einen Antrag; ohne ihn
-    bleibt es bei der Berechnung. Außerhalb dieses Zeitraums sagt § 632 Abs 5 nichts (`none`).
+/-- § 632 Abs 5: Für schon zuerkannte Alterspensionen (Knappschaftsalterspensionen, `alterspension`) mit Stichtag nach 2003 und
+    vor Juli 2007 braucht es einen Antrag; ohne ihn bleibt es bei der Berechnung. Für andere Pensionsarten und außerhalb dieses
+    Zeitraums sagt § 632 Abs 5 nichts (`none`). `erfuelltBis2003` schließt den Fall des § 607 Abs 7 Satz 2 ein.
     @key 10008147/p632/abs5/satz1
     @key 10008147/p632/abs5/satz2 -/
-def neuberechnung632 (stichtag : Datum) (erfuelltBis2003 antrag : Bool) (guenstiger : Wertung) : Option Wertung :=
-  if (⟨2003, 12, 31⟩ : Datum).lt stichtag && stichtag.lt ⟨2007, 7, 1⟩ then
+def neuberechnung632 (alterspension : Bool) (stichtag : Datum) (erfuelltBis2003 antrag : Bool) (guenstiger : Wertung) : Option Wertung :=
+  if alterspension && (⟨2003, 12, 31⟩ : Datum).lt stichtag && stichtag.lt ⟨2007, 7, 1⟩ then
     some (if erfuelltBis2003 && antrag then guenstiger else nein)
   else none
 
@@ -116,14 +117,15 @@ def punkte17a (stichtagsjahr : Nat) (erfuellungsjahr : Option Nat) : Option Nat 
 /-! ## Sätze -/
 
 theorem neuberechnung_ohne_frist (s : Datum) (h1 : (⟨2003, 12, 31⟩ : Datum).lt s = true) (h2 : s.lt ⟨2007, 7, 1⟩ = true)
-    (w : Wertung) : neuberechnung632 s true true w = some w := by
+    (w : Wertung) : neuberechnung632 true s true true w = some w := by
   simp [neuberechnung632, h1, h2]
 
 theorem neuberechnung_beispiele :
-    neuberechnung632 ⟨2004, 1, 1⟩ true true ja = some ja ∧ neuberechnung632 ⟨2007, 6, 1⟩ true true ja = some ja ∧
-    neuberechnung632 ⟨2007, 7, 1⟩ true true ja = none ∧ neuberechnung632 ⟨2003, 12, 1⟩ true true ja = none ∧
-    neuberechnung632 ⟨2004, 1, 1⟩ false true ja = some nein ∧ neuberechnung632 ⟨2004, 1, 1⟩ true false ja = some nein ∧
-    neuberechnung632 ⟨2004, 1, 1⟩ true true offen = some offen ∧
+    neuberechnung632 true ⟨2004, 1, 1⟩ true true ja = some ja ∧ neuberechnung632 true ⟨2007, 6, 1⟩ true true ja = some ja ∧
+    neuberechnung632 true ⟨2007, 7, 1⟩ true true ja = none ∧ neuberechnung632 true ⟨2003, 12, 1⟩ true true ja = none ∧
+    neuberechnung632 true ⟨2004, 1, 1⟩ false true ja = some nein ∧ neuberechnung632 true ⟨2004, 1, 1⟩ true false ja = some nein ∧
+    neuberechnung632 true ⟨2004, 1, 1⟩ true true offen = some offen ∧
+    neuberechnung632 false ⟨2004, 1, 1⟩ true true ja = none ∧
     altesRecht7 true ja = some ja ∧ altesRecht7 true nein = some nein ∧ altesRecht7 false ja = none := by decide
 
 theorem nie_unter_90_prozent (g s : Nat) (e : Option Nat) (neu vergleich x : Nat)

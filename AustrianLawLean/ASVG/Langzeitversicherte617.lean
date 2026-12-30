@@ -1,4 +1,5 @@
 import AustrianLawLean.APG.Pension
+import AustrianLawLean.APG.Pensionskonto
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -6,9 +7,9 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 607 (`NOR40196120`), § 617 (`NOR40251092`).
 
-Ergänzend gelesen: § 253b in der Fassung vom 31. Dezember 2003 (`NOR40024481`, historisch) und § 16 APG (`NOR40274909`).
+Ergänzend gelesen: § 253b in der Fassung vom 31. Dezember 2003 (`NOR40024481`, historisch) § 5 APG (`NOR40270638`) und § 16 APG (`NOR40274909`).
 
-Die ‚Hacklerregelung‘ in der heutigen Form: Männer ab 62, Frauen je nach Geburtsdatum ab 57 bis 62, wenn genug Beitragsmonate vorliegen. Sie wirkt 2026 und 2027 noch für Männer ab Jahrgang 1964 und für Frauen, die nach dem Dezember 1965 geboren sind (früher bringt sie gegenüber der Alterspension nichts, `frauen_bis_1965_kein_frueherer_antritt`).
+Die ‚Hacklerregelung‘ in der heutigen Form: Männer ab 62, Frauen je nach Geburtsdatum ab 57 bis 62, wenn genug Beitragsmonate vorliegen. Sie wirkt 2026 noch für Männer ab Jahrgang 1961, 2027 ab Jahrgang 1962 (Jüngere haben noch nicht das 65. Lebensjahr vollendet), und für Frauen, die nach dem Dezember 1965 geboren sind (früher bringt sie gegenüber der Alterspension nichts, `frauen_bis_1965_kein_frueherer_antritt`).
 
 Zitate:
 * **§ 607 Abs 12 ASVG:** „Auf männliche Versicherte, die vor dem 1. Jänner 1954 geboren sind, und auf weibliche Versicherte, die vor dem 1. Jänner 1959 geboren sind, sind die am 31. Dezember 2003 geltenden Bestimmungen über die vorzeitige Alterspension bei langer Versicherungsdauer (vorzeitige Knappschaftsalterspension bei langer Versicherungsdauer) – mit Ausnahme der §§ 108h Abs. 1, 238, 239, 261, 261b, 284 Z 3 und 284b (die in der jeweils geltenden Fassung anzuwenden sind) – so anzuwenden, dass abweichend von § 253b Abs. 1 1. an die Stelle des 738. Lebensmonates das 60. Lebensjahr tritt, wenn und sobald der Versicherte 540 Beitragsmonate erworben hat, 2. an die Stelle des 678. Lebensmonates das 55. Lebensjahr tritt, wenn und sobald die Versicherte 480 Beitragsmonate erworben hat;“
@@ -17,6 +18,9 @@ Zitate:
 * **§ 617 Abs 13 ASVG, Schlussteil:** „Die Höchstgrenze von 60 Versicherungsmonaten darf auch bei Vorliegen von entsprechenden Ersatzmonaten nach Z 4 nicht überschritten werden.“
 * **§ 253b Abs 1 Z 4 ASVG (Fassung 31. Dezember 2003):** „der (die) Versicherte am Stichtag (§ 223 Abs. 2) weder der Pflichtversicherung in der Pensionsversicherung nach diesem Bundesgesetz, dem Gewerblichen Sozialversicherungsgesetz, dem Bauern-Sozialversicherungsgesetz und (oder) dem Bundesgesetz über die Sozialversicherung freiberuflich selbständig Erwerbstätiger unterliegt noch aus sonstigen selbständigen oder unselbständigen Erwerbstätigkeiten ein Erwerbseinkommen bezieht, das das gemäß § 5 Abs. 2 jeweils in Betracht kommende Monatseinkommen übersteigt.“
 * **§ 253b Abs 5 ASVG (Fassung 31. Dezember 2003):** „Ein Antrag auf vorzeitige Alterspension bei langer Versicherungsdauer gemäß Abs. 1 ist nicht zulässig, wenn bereits ein bescheidmäßig zuerkannter Anspruch auf eine Pension aus einer gesetzlichen Pensionsversicherung mit Ausnahme von Pensionen aus dem Versicherungsfall des Todes besteht.“
+* **§ 617 Abs 13 ASVG, Abschlag:** „Für Versicherte nach den Z 1 und 2, die die Leistung nach Vollendung des 62. Lebensjahres beanspruchen, ist anstelle des § 261 Abs. 4 die Bestimmung des § 15 Abs. 4 Z 1 APG anzuwenden.“
+* **§ 5 Abs 2 APG:** „Bei einem Pensionsantritt vor dem Monatsersten nach der Erreichung des Regelpensionsalters (§§ 4 Abs. 1 und 16 Abs. 6) vermindert sich der nach Abs. 1 ermittelte Wert im Fall der Korridorpension (§ 4 Abs. 2) um 0,425 %, sonst um 0,35% für jeden Monat des früheren Pensionsantrittes.“
+* **§ 253b Abs 2 ASVG (Fassung 31. Dezember 2003):** „Die Pension gemäß Abs. 1 fällt mit dem Tag weg, an dem der (die) Versicherte eine Erwerbstätigkeit ausübt, die das Entstehen eines Anspruches gemäß Abs. 1 Z 4 ausschließen würde.“
 * **§ 16 Abs 3 APG:** „Für Personen, die nach dem 31. Dezember 1954 geboren sind und bis zum Ablauf des 31. Dezember 2004 mindestens einen Versicherungsmonat nach dem ASVG, GSVG, FSVG oder BSVG erworben haben, gelten für die Ermittlung der Voraussetzungen für den Anspruch auf eine Leistung aus dem Versicherungsfall des Alters auch die Bestimmungen des ASVG, GSVG, FSVG und BSVG, sofern dies für die versicherte Person günstiger ist.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
@@ -47,9 +51,10 @@ OGH, Abfragen `ris.py judikatur "ASVG §607" --gericht Justiz` (8 Treffer) und `
 
 ## Annahmen
 
-* Wie in `APG.Pension`: Zeitpunkte sind Monate, die Person ist am Monatsersten ihres Geburtsmonats geboren, das Alter ist zum Monatsersten erreicht.
+* Wie in `APG.Pension`: Zeitpunkte sind Monate, die Person ist am Monatsersten ihres Geburtsmonats geboren, das Alter ist zum Monatsersten erreicht. Für später im Monat Geborene gibt `fruehesterStichtag` den Folgemonat; `anspruch` selbst kennt den Geburtstag nicht.
 * Die Ausnahmen des § 253b Abs 1 Z 4 (Hausbesorgerentgelt bis zur Geringfügigkeitsgrenze, bäuerliche Pflichtversicherung bei Einheitswert bis 2 400 Euro, Ersatzleistung für Urlaubsentgelt) sind in der Eingabe `pflichtversichertPV` bereits abgezogen.
 * Die Monate der Eingabe überschneiden sich nicht; die Rangfolge bei Überschneidung (Abs 12: § 231 Z 1) ist Sache des Aufrufers.
+* Höhe für ab 1955 Geborene: nach § 1 APG rechnet das APG (§ 16 Abs 3 APG holt das ASVG nur für die Voraussetzungen), also der Abschlag „sonst“ des § 5 Abs 2 APG (`abschlag`). Diese Anwendung ist am Wortlaut gelesen, aber weder durch Rechtsprechung noch durch die Pensionsversicherungsanstalt bestätigt; der Verweis des § 617 Abs 13 auf § 15 Abs 4 Z 1 APG zielt auf eine nicht gelesene ältere Fassung.
 * Die Günstigkeit nach § 16 Abs 3 APG wird nicht geprüft: wer die Voraussetzungen dieser Regel erfüllt und sie in Anspruch nehmen will, hat den Weg.
 
 ## Nicht modelliert
@@ -61,8 +66,8 @@ OGH, Abfragen `ris.py judikatur "ASVG §607" --gericht Justiz` (8 Treffer) und `
 * @nicht-modelliert 10008147/p607/abs14a: Wahrung eines nach Abs 14 bei früherem Antrag erworbenen Anspruchs; Abs 14 betrifft Geburtsjahrgänge bis 1963, die ihr Regelpensionsalter erreicht haben.
 * @nicht-modelliert 10008147/p607/abs14/satz2-3: Verordnungsermächtigung (Schwerarbeit) mit Zustimmung der Bundesregierung; die Verordnung selbst ist eigenes Recht.
 * @nicht-modelliert 10008147/p607/abs14/satz4: Berichtspflicht des Ministers an die Bundesregierung.
-* @nicht-modelliert 10008147/p617/abs13/s2/satz2-3: Abschlag (Verweis auf § 15 Abs 4 Z 1 APG in einer nicht gelesenen Fassung und auf die Altersgrenze des Verfassungsgesetzes); Höhe, nicht Antritt.
-* Die Höhe der Pension, die Wartezeit (§ 236, Eingabe), der Wegfall und das Wiederaufleben nach § 253b Abs 2 außerhalb der Erwerbsgrenze (§ 471h, § 2 GSVG), § 607 Abs 14 Satz 1 zweiter Halbsatz (Abschlag 1,8 % statt 4,2 %).
+* @nicht-modelliert 10008147/p617/abs13/s2/satz2-3: Abschlag (Verweis auf § 15 Abs 4 Z 1 APG in einer nicht gelesenen Fassung und auf die Altersgrenze des Verfassungsgesetzes); für vor 1955 Geborene nicht gerechnet, für ab 1955 Geborene `abschlag` nach § 5 Abs 2 APG.
+* Die Höhe der Pension, die Wartezeit (§ 236, Eingabe), der Wegfall und das Wiederaufleben nach § 253b Abs 2 außerhalb der Erwerbsgrenze (§ 471h, § 2 GSVG), § 607 Abs 14 Satz 1 zweiter Halbsatz (Abschlag 1,8 % statt 4,2 %). Andere Wege für Schwerarbeit neben § 607 Abs 14 und § 617 Abs 13, vor allem die Schwerarbeitspension ab 60 nach § 4 Abs 3 APG, sind hier nicht gerechnet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -112,16 +117,20 @@ def monate13 (g : Geschlecht) (b : Geburt) : Nat :=
   | .weiblich =>
     if b.jahr ≤ 1959 then 504 else if b.jahr = 1960 then 516 else if b.jahr = 1961 then 528 else 540
 
-/-- Das Anfallsalter in Monaten und die nötigen Beitragsmonate: Abs 12 für Altjahrgänge und Schwerarbeit (Abs 14), sonst
-    § 617 Abs 13.
+/-- Der Weg über § 607 Abs 12 (Altjahrgänge) oder Abs 14 (Schwerarbeit): Anfallsalter in Monaten und nötige Beitragsmonate;
+    `none`, wenn er nicht offensteht.
     @key 10008147/p607/abs12/satz1
     @key 10008147/p607/abs12/z1
-    @key 10008147/p607/abs12/z2
-    @key 10008147/p617/abs13/satz1 -/
-def voraussetzungen (g : Geschlecht) (b : Geburt) (schwerarbeitsMonate : Nat) : Nat × Nat :=
+    @key 10008147/p607/abs12/z2 -/
+def weg12 (g : Geschlecht) (b : Geburt) (schwerarbeitsMonate : Nat) : Option (Nat × Nat) :=
   if altjahrgang g b || schwerarbeit14 g b schwerarbeitsMonate then
-    (match g with | .maennlich => (720, 540) | .weiblich => (660, 480))
-  else (alter13 g b, monate13 g b)
+    some (match g with | .maennlich => (720, 540) | .weiblich => (660, 480))
+  else none
+
+/-- Der Weg über § 617 Abs 13: für alle nach 1953 geborenen Männer und nach 1958 geborenen Frauen, auch bei Schwerarbeit.
+    @key 10008147/p617/abs13/satz1 -/
+def weg13 (g : Geschlecht) (b : Geburt) : Option (Nat × Nat) :=
+  if altjahrgang g b then none else some (alter13 g b, monate13 g b)
 
 /-- Die Versicherungsmonate einer Person, nach den Arten, die § 607 Abs 12 und § 617 Abs 13 unterscheiden. -/
 structure Monate where
@@ -171,10 +180,6 @@ def beitragsmonate12 (m : Monate) : Nat :=
 def beitragsmonate13 (m : Monate) : Nat :=
   m.erwerb + m.wochengeldErsatz + m.wochengeldTeil + m.dienstErsatz + m.dienstTeil + min 60 (m.kinderErsatz + m.kinderTeil)
 
-/-- Die maßgebliche Zählung: Abs 12 für Altjahrgänge und Schwerarbeit, sonst § 617 Abs 13. -/
-def beitragsmonate (g : Geschlecht) (b : Geburt) (schwerarbeitsMonate : Nat) (m : Monate) : Nat :=
-  if altjahrgang g b || schwerarbeit14 g b schwerarbeitsMonate then beitragsmonate12 m else beitragsmonate13 m
-
 /-- § 253b Abs 1 Z 4 (Fassung 2003): schädlich ist eine Pflichtversicherung in der Pensionsversicherung oder ein
     Erwerbseinkommen über der Grenze des § 5 Abs 2. -/
 def erwerbSchaedlich (pflichtversichertPV : Bool) (einkommenCent grenzeCent : Nat) : Bool :=
@@ -201,15 +206,32 @@ structure Lage where
   /-- Mindestens ein Versicherungsmonat bis 31. Dezember 2004 (§ 16 Abs 3 APG, nur ab 1955 Geborene). -/
   monatBis2004 : Bool
 
+/-- Alter am Stichtag erreicht und genug Monate auf dem Weg `weg`, gezählt nach seiner Zählweise `zaehlung`. -/
+def wegErfuellt (weg : Option (Nat × Nat)) (b : Geburt) (stichtag zaehlung : Nat) : Bool :=
+  match weg with
+  | some (alter, noetig) => decide (b.idx + alter ≤ stichtag) && decide (noetig ≤ zaehlung)
+  | none => false
+
+/-- Frühester Stichtag (Monatserster nach Vollendung des Alters) für eine am `tag` des Geburtsmonats geborene Person:
+    Wer am Ersten geboren ist, vollendet das Alter am Vortag, sonst zählt erst der folgende Monatserste. -/
+def fruehesterStichtag (b : Geburt) (tag alterMonate : Nat) : Nat :=
+  b.idx + alterMonate + (if tag ≤ 1 then 0 else 1)
+
+/-- § 5 Abs 2 APG, Fall „sonst“: Abschlag in Hunderttausendsteln (12600 = 12,6 %) für den Antritt mit `antritt` Lebensmonaten,
+    nur für ab 1955 Geborene (§ 1 Abs 3 APG); sonst `none`. -/
+def abschlag (g : Geschlecht) (b : Geburt) (antritt : Nat) : Option Nat :=
+  if b.jahr < 1955 then none
+  else some (APG.Pensionskonto.abschlagProMonat .sonstige * (regelalter g b - antritt))
+
 /-- § 607 Abs 12 und 14, § 617 Abs 13 mit § 253b Abs 1 und 5 (Fassung 2003) und § 16 Abs 3 APG: Anspruch auf die vorzeitige
     Alterspension bei langer Versicherungsdauer. Fehlt eine Voraussetzung, `nein`; sonst so sicher wie die Wartezeit. -/
 def anspruch (g : Geschlecht) (b : Geburt) (l : Lage) : Wertung :=
   if decide (1955 ≤ b.jahr) && !l.monatBis2004 then nein
   else if l.anderePensionZuerkannt then nein
   else if erwerbSchaedlich l.pflichtversichertPV l.einkommenCent l.grenzeCent then nein
-  else if decide (l.stichtag < b.idx + (voraussetzungen g b l.schwerarbeitsMonate).1) then nein
-  else if decide (beitragsmonate g b l.schwerarbeitsMonate l.monate < (voraussetzungen g b l.schwerarbeitsMonate).2) then nein
-  else l.wartezeit
+  else if wegErfuellt (weg12 g b l.schwerarbeitsMonate) b l.stichtag (beitragsmonate12 l.monate) ||
+      wegErfuellt (weg13 g b) b l.stichtag (beitragsmonate13 l.monate) then l.wartezeit
+  else nein
 
 /-! ## Sätze -/
 
@@ -241,15 +263,17 @@ theorem frauen_ab_1966_frueher (b : Geburt) (h : 1966 ≤ b.jahr) : alter13 .wei
   simp only [alter13, regelalter, h1, h2, h3, h4, h5, h6, h7, ite_false]
   split <;> omega
 
-/-- Die Schwerarbeitsregel des Abs 14 verlangt nie mehr als § 617 Abs 13. -/
-theorem schwerarbeit14_nie_strenger (g : Geschlecht) (b : Geburt) (s : Nat) (h : schwerarbeit14 g b s = true) :
-    (voraussetzungen g b s).1 ≤ alter13 g b ∧ (voraussetzungen g b s).2 ≤ monate13 g b := by
+/-- Die Schwerarbeitsregel des Abs 14 verlangt nie mehr an Alter und Monaten als § 617 Abs 13 (die Zählweise ist verschieden). -/
+theorem schwerarbeit14_nie_strenger (g : Geschlecht) (b : Geburt) (s : Nat) (h : schwerarbeit14 g b s = true)
+    (a n : Nat) (hw : weg12 g b s = some (a, n)) : a ≤ alter13 g b ∧ n ≤ monate13 g b := by
   cases g
-  · simp only [voraussetzungen, h, Bool.or_true, ite_true, alter13, monate13]; omega
+  · simp only [weg12, h, Bool.or_true, ite_true, Option.some.injEq, Prod.mk.injEq] at hw
+    simp only [alter13, monate13]; omega
   · simp [schwerarbeit14] at h
     obtain ⟨j, m⟩ := b
     have : j = 1959 ∨ j = 1960 ∨ j = 1961 ∨ j = 1962 ∨ j = 1963 := by simp at h; omega
-    rcases this with rfl | rfl | rfl | rfl | rfl <;> simp [voraussetzungen, schwerarbeit14, h.1, alter13, monate13]
+    rcases this with rfl | rfl | rfl | rfl | rfl <;>
+      simp [weg12, schwerarbeit14, h.1] at hw <;> simp [alter13, monate13] <;> omega
 
 /-- Muster: 535 Beitragsmonate aus Arbeit und 24 Monate Arbeitslosengeld. -/
 def musterArbeitslos : Monate :=
@@ -274,23 +298,23 @@ theorem alter_tabelle :
       [504, 516, 528, 540, 540] ∧
     alter13 .maennlich ⟨1980, 1⟩ = 744 ∧ monate13 .maennlich ⟨1980, 1⟩ = 540 := by decide
 
-theorem langzeit_voraussetzungen_beispiele :
-    voraussetzungen .maennlich ⟨1953, 12⟩ 0 = (720, 540) ∧ voraussetzungen .maennlich ⟨1954, 1⟩ 0 = (744, 540) ∧
-    voraussetzungen .maennlich ⟨1954, 1⟩ 120 = (720, 540) ∧ voraussetzungen .maennlich ⟨1958, 12⟩ 119 = (744, 540) ∧
-    voraussetzungen .maennlich ⟨1959, 1⟩ 200 = (744, 540) ∧ voraussetzungen .weiblich ⟨1958, 12⟩ 0 = (660, 480) ∧
-    voraussetzungen .weiblich ⟨1959, 1⟩ 0 = (684, 504) ∧ voraussetzungen .weiblich ⟨1959, 1⟩ 120 = (660, 480) ∧
-    voraussetzungen .weiblich ⟨1963, 12⟩ 120 = (660, 480) ∧ voraussetzungen .weiblich ⟨1964, 1⟩ 120 = (726, 540) := by decide
-
-theorem schwerarbeit14_jahrgaenge :
-    schwerarbeit14 .maennlich ⟨1953, 12⟩ 120 = false ∧ schwerarbeit14 .maennlich ⟨1958, 12⟩ 120 = true ∧
-    schwerarbeit14 .maennlich ⟨1959, 1⟩ 120 = false ∧
-    beitragsmonate .maennlich ⟨1953, 1⟩ 0 ⟨400, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩ = 410 ∧
-    beitragsmonate .maennlich ⟨1954, 1⟩ 120 ⟨400, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩ = 410 ∧
-    beitragsmonate .maennlich ⟨1960, 1⟩ 0 ⟨400, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩ = 400 := by decide
+theorem langzeit_wege_beispiele :
+    weg12 .maennlich ⟨1953, 12⟩ 0 = some (720, 540) ∧ weg12 .maennlich ⟨1954, 1⟩ 0 = none ∧
+    weg12 .maennlich ⟨1954, 1⟩ 120 = some (720, 540) ∧ weg12 .maennlich ⟨1958, 12⟩ 119 = none ∧
+    weg12 .maennlich ⟨1959, 1⟩ 200 = none ∧ weg12 .weiblich ⟨1958, 12⟩ 0 = some (660, 480) ∧
+    weg12 .weiblich ⟨1959, 1⟩ 120 = some (660, 480) ∧ weg12 .weiblich ⟨1964, 1⟩ 120 = none ∧
+    weg13 .maennlich ⟨1953, 12⟩ = none ∧ weg13 .maennlich ⟨1954, 1⟩ = some (744, 540) ∧
+    weg13 .weiblich ⟨1958, 12⟩ = none ∧ weg13 .weiblich ⟨1959, 1⟩ = some (684, 504) := by decide
 
 /-- Muster: März 1965 geborener Mann mit 540 Beitragsmonaten aus Arbeit; 62 im März 2027. -/
 def musterLage : Lage :=
   ⟨datum 2027 3, 0, ⟨540, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩, ja, false, 0, 55110, false, true⟩
+
+theorem schwerarbeit14_jahrgaenge :
+    schwerarbeit14 .maennlich ⟨1953, 12⟩ 120 = false ∧ schwerarbeit14 .maennlich ⟨1958, 12⟩ 120 = true ∧
+    schwerarbeit14 .maennlich ⟨1959, 1⟩ 120 = false ∧ schwerarbeit14 .weiblich ⟨1963, 12⟩ 120 = true ∧
+    anspruch .maennlich ⟨1958, 1⟩ { musterLage with
+      stichtag := datum 2027 1, schwerarbeitsMonate := 120, monate := ⟨500, 40, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩ } = ja := by decide
 
 theorem langzeit_anspruch_beispiele :
     anspruch .maennlich ⟨1965, 3⟩ musterLage = ja ∧
@@ -304,5 +328,22 @@ theorem langzeit_anspruch_beispiele :
     anspruch .maennlich ⟨1965, 3⟩ { musterLage with monatBis2004 := false } = nein ∧
     anspruch .maennlich ⟨1954, 12⟩ { musterLage with monatBis2004 := false } = ja ∧
     anspruch .maennlich ⟨1955, 1⟩ { musterLage with monatBis2004 := false } = nein := by decide
+
+/-- 1958 geborener Schwerarbeiter mit 500 Monaten aus Erwerbstätigkeit und 40 Monaten Teilversicherung wegen Präsenzdienst:
+    nach Abs 14 zu wenig Monate, nach § 617 Abs 13 genug. -/
+theorem schwerarbeit_zaehlt_auch_nach_617 :
+    anspruch .maennlich ⟨1958, 1⟩ { musterLage with
+      stichtag := datum 2027 1, schwerarbeitsMonate := 120, monate := ⟨500, 0, 0, 0, 0, 0, 0, 40, 0, 0, 0⟩ } = ja ∧
+    beitragsmonate12 ⟨500, 0, 0, 0, 0, 0, 0, 40, 0, 0, 0⟩ = 500 := by decide
+
+/-- Frühester Stichtag: am Ersten geboren im Monat selbst, sonst erst einen Monat später. -/
+theorem fruehester_stichtag_beispiele :
+    fruehesterStichtag ⟨1965, 3⟩ 1 744 = datum 2027 3 ∧ fruehesterStichtag ⟨1965, 3⟩ 2 744 = datum 2027 4 ∧
+    fruehesterStichtag ⟨1965, 3⟩ 31 744 = datum 2027 4 := by decide
+
+/-- Abschlag „sonst“: 36 Monate früher 12,6 %, 6 Monate 2,1 %; vor 1955 Geborene nicht gerechnet. -/
+theorem abschlag_beispiele :
+    abschlag .maennlich ⟨1965, 3⟩ 744 = some 12600 ∧ abschlag .weiblich ⟨1966, 3⟩ 744 = some 2100 ∧
+    abschlag .maennlich ⟨1955, 1⟩ 780 = some 0 ∧ abschlag .maennlich ⟨1954, 12⟩ 744 = none := by decide
 
 end AustrianLawLean.ASVG.Langzeitversicherte617

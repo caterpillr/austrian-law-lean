@@ -350,11 +350,14 @@
       "art": "§",
       "nummer": "253b",
       "dokumentnummer": "NOR40024481",
+      "hash": "sha256:66a79a65bb62d187d16a4fd5f9929c662b52d17745a5b42f3c50b9e775fc2567",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2003-12-31",
       "dateien": [
         "AustrianLawLean/ASVG/Langzeitversicherte617.lean"
       ],
-      "ausser_kraft": "2003-12-31",
-      "notiz": "Fassung vom 31. Dezember 2003 (historisch), über § 607 Abs 12 weiter anzuwenden; in der geltenden Fassung nicht mehr enthalten"
+      "ausser_kraft": "2004-06-30",
+      "notiz": "Fassung vom 31. Dezember 2003 (historisch), über § 607 Abs 12 weiter anzuwenden; in der geltenden Fassung nicht mehr enthalten; außer Kraft mit Ablauf des 30. Juni 2004 (§ 607 Abs 2 Z 2)"
     },
     {
       "kurz": "ASVG",
