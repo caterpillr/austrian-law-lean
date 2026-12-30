@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Pensionsanpassungen 2023 bis 2027 (§§ 775, 783, 790, 807, 814, 815, 823 ASVG)
 
-Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 775 (`NOR40248142`), § 783 (`NOR40252086`), § 790 (`NOR40256478`), § 807 (`NOR40265291`), § 814 (`NOR40275023`), § 815 (`NOR40272325`).
+Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 775 (`NOR40248142`), § 783 (`NOR40252086`), § 790 (`NOR40256478`), § 807 (`NOR40265291`), § 814 (`NOR40275023`), § 815 (`NOR40272325`), § 823 (`NOR40279636`).
 Die Anpassung 2027 (§ 823) steht in `ASVG.Pensionsanpassung2027`; dieses Modul benützt sie für 2027.
 
 Zitate:
@@ -17,6 +17,8 @@ Zitate:
 * **§ 814 Abs 1 ASVG:** „wenn es nicht mehr als 2 500 € monatlich beträgt, um 2,7%;“ „wenn es über 2 500 € monatlich beträgt, um 67,50 €.“ „Auf den so ermittelten Erhöhungsbetrag ist § 108h Abs. 1a erster Satz entsprechend anzuwenden.“
 * **§ 775 Abs 3 ASVG:** „so ist jede einzelne Pension entweder mit dem Prozentsatz nach Abs. 1 Z 1 oder – im Fall des Abs. 1 Z 2 – mit jenem Prozentsatz zu erhöhen, der dem Anteil von 328,86 € am Gesamtpensionseinkommen entspricht.“
 * **§ 775 Abs 4 ASVG:** „die mit dem Hundertsatz von 60 bemessene Pension mit dem Anpassungsfaktor für das Kalenderjahr 2023 zu vervielfachen.“
+* **§ 823 Abs 2 Satz 3 ASVG:** „wenn die pensionsbeziehende Person am 31. Dezember 2026 darauf Anspruch hat.“
+* **§ 823 Abs 2 Z 3 ASVG:** „eine Teilpension nach § 4a APG in der Höhe, die sich bei Teilung der Teilpension durch jenen Faktor ergibt, der dem prozentuellen Ausmaß der Arbeitszeitreduktion nach § 4a Abs. 3 APG entspricht.“
 * **§ 815 ASVG:** „darf die Erhöhung nach § 814 Abs. 1 unter Heranziehung des Gesamtpensionseinkommens nach § 814 Abs. 2 und unter Berücksichtigung des § 814 Abs. 3 nicht überschreiten.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
@@ -44,11 +46,16 @@ OGH (RIS Justiz), abgefragt am 30. Dezember 2026. Rechtssätze unter der Norm: �
   Die Untergrenze ist für eine einzige Pension gerechnet (Gesamtpensionseinkommen gleich Pension).
 * ‚Stichtag im Vorjahr‘ meint den für § 108h Abs 1a maßgeblichen Stichtag (bei Hinterbliebenenpensionen kann es der Stichtag der Stammleistung sein, siehe
   `ASVG.Pensionsanpassung2027`).
-* Die Aufteilung nach Abs 3 rechnet den Anteil am Gesamtpensionseinkommen; § 775 Abs 3 Satz 2 (Aliquotierung des Anteils 2023) ist im Ergebnis
-  nicht enthalten, weil die damalige Fassung des § 108h Abs 1a nicht gelesen ist; § 790 und § 807 haben ihn nicht.
+* Die Aufteilung nach Abs 3 rechnet den Anteil am Gesamtpensionseinkommen; § 790 und § 807 haben keine Aliquotierung des Anteils.
+* Deckel der Sonderpensionen: ‚Stichtag im Vorjahr‘ ist auch dort Eingabe (ob und wann eine Sonderpension einen Stichtag im Sinn des § 108h Abs 1a hat,
+  sagt der Text nicht). 2026 ist der Anteil dann halbiert (§ 814 Abs 1 Schlussteil), 2023 `none`.
+* Teilpension 2027: § 823 Abs 2 Z 3 teilt durch den Faktor, der dem Ausmaß der Arbeitszeitreduktion ‚nach § 4a Abs. 3 APG‘ entspricht. § 4a Abs 3 APG nennt
+  Spannen der Reduktion (25 bis 40, 40,01 bis 60, 60,01 bis 75 %) und je Spanne einen Anteil (25, 50, 75 %). Ob die tatsächliche Reduktion oder der Anteil der
+  Spanne gemeint ist, ist nicht eindeutig. Gerechnet wird nur, wo beides zusammenfällt (genau 25, 50 oder 75 %), sonst `none`.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10008147/p775/abs3/satz2: Aliquotierung des Anteils 2023 nach § 108h Abs 1a erster Satz; dessen damalige Fassung ist nicht gelesen.
 * @nicht-modelliert 10008147/p775/abs1/s1: Die Erhöhung nach Abs 1 gilt auch in den Fällen des Abs 6; die Rechnung des Abs 6 steht in `erstmalig`.
 * @nicht-modelliert 10008147/p775/abs5/satz1-2: Meldungen der auszahlenden Stellen an den Pensionsversicherungsträger bis 31. Dezember 2022; die Frist ist abgelaufen.
 * @nicht-modelliert 10008147/p775/abs7/satz2: Zählt landesgesetzliche Leistungen zur Deckelung der Sonderpensionen; welche das sind, steht im Landesrecht.
@@ -61,7 +68,8 @@ OGH (RIS Justiz), abgefragt am 30. Dezember 2026. Rechtssätze unter der Norm: �
 
 ## Mutationstest
 
-`tools/mutiere.py`, 30. Dezember 2026: 118 Mutanten, 108 gültig, 101 getötet, 7 überlebt. Die nach dem ersten Lauf ergänzten Sätze (`asvg_anpassung_rundung`) töten die Rundungs-, Halbierungs- und
+`tools/mutiere.py`, 30. Dezember 2026: 118 Mutanten über das ganze Modul, 108 gültig, 101 getötet, 7 überlebt; die geänderten Funktionen (`zaehlt`,
+`sonderErhoehungZulaessig`, `teilpensionHeranzuziehen`) erneut: 56 Mutanten, 52 gültig, alle getötet. Die nach dem ersten Lauf ergänzten Sätze (`asvg_anpassung_rundung`) töten die Rundungs-, Halbierungs- und
 Dezemberhöhen-Mutanten sowie die um 1 erhöhten Grenzen. Gleichwertig und daher nicht tötbar: die um 1 verringerte Grenze und `≤` statt `<` in
 `erhoehung` (an der Grenze ist Prozentsatz gleich Fixbetrag, auch in `anteil`), Rundungskonstante 5001 (alle Sätze sind Vielfache von 10 Hundertsteln
 Prozent, ein Rest 4999 kommt nicht vor) und die vertauschten Argumente in `hinterbliebeneOhneAuszahlung` (Multiplikation).
@@ -149,7 +157,6 @@ def erstmalig (jahr : Nat) (stichtagImVorjahr : Bool) (gesamt : Nat) : Ergebnis 
     Die Halbierung der ersten Anpassung (`erstmalig`) ist hier nicht berücksichtigt.
 
     @key 10008147/p775/abs3/satz1
-    @key 10008147/p775/abs3/satz2
     @key 10008147/p790/abs3
     @key 10008147/p807/abs3
     @key 10008147/p814/abs3
@@ -160,14 +167,16 @@ def anteil (jahr gesamt pension : Nat) : Option Nat :=
     if gesamt ≤ w.grenze then (pension * w.satz + 5000) / 10000 else (2 * pension * w.fixbetrag + gesamt) / (2 * gesamt)
 
 /-- § 775 Abs 7, § 790 Abs 6, § 807 Abs 6, § 815: Eine Sonderpension (vom Sonderpensionenbegrenzungsgesetz erfasst) darf um höchstens den Anteil
-    nach Abs 3 erhöht werden; 2027 steht die Regel in § 823 und ist hier nicht erfasst.
+    nach Abs 3 erhöht werden. Bei Stichtag im Vorjahr ist der Deckel 2026 halbiert (§ 814 Abs 1) und 2023 nicht gerechnet (`none`); 2024 und 2025 gibt es
+    keine Halbierung (§ 783 Abs 3). 2027 ist hier nicht erfasst.
 
     @key 10008147/p775/abs7/satz1
     @key 10008147/p790/abs6/satz1
     @key 10008147/p807/abs6/satz1
     @key 10008147/p815/t1/satz1 -/
-def sonderErhoehungZulaessig (jahr gesamt pension erhoehung : Nat) : Option Bool :=
-  if jahr = 2027 then none else (anteil jahr gesamt pension).map fun a => decide (erhoehung ≤ a)
+def sonderErhoehungZulaessig (jahr : Nat) (stichtagImVorjahr : Bool) (gesamt pension erhoehung : Nat) : Option Bool :=
+  if jahr = 2027 ∨ (jahr = 2023 ∧ stichtagImVorjahr) then none
+  else (anteil jahr gesamt pension).map fun a => decide (erhoehung ≤ if jahr = 2026 ∧ stichtagImVorjahr then (a + 1) / 2 else a)
 
 /-- § 775 Abs 4, § 790 Abs 4, § 807 Abs 4, § 814 Abs 4: Bei Hinterbliebenenpensionen ohne Auszahlungsbetrag wird die mit 60 % bemessene Pension
     mit dem Anpassungsfaktor vervielfacht (`faktorTausendstel`, aus der Verordnung des Jahres).
@@ -183,8 +192,8 @@ inductive Posten where
   /-- Pension aus der gesetzlichen Pensionsversicherung; `befristetBisJahresende`: endet mit 31. Dezember des Vorjahres;
       `hinterbliebeneOhneBetrag`: Hinterbliebenenpension ohne Auszahlungsbetrag nach § 264 Abs 2 oder 6a. -/
   | gesetzlichePension (befristetBisJahresende hinterbliebeneOhneBetrag : Bool)
-  /-- Leistung nach dem Sonderpensionenbegrenzungsgesetz; `anspruchZumJahresende` und `anzupassen`: beide verlangt der Satz. Ab 2024 heißt
-      `anzupassen`: ‚nach dem jeweiligen Materiengesetz‘; eine nur vertraglich anzupassende Betriebspension erfüllt das nicht (10 ObS 21/26z). -/
+  /-- Leistung nach dem Sonderpensionenbegrenzungsgesetz. `anspruchZumJahresende` verlangt jedes Jahr; `anzupassen` nur 2023 bis 2026 (ab 2024
+      ‚nach dem jeweiligen Materiengesetz‘; eine nur vertraglich anzupassende Betriebspension erfüllt das nicht, 10 ObS 21/26z), 2027 nicht. -/
   | sonderpension (anspruchZumJahresende anzupassen : Bool)
   /-- Ruhe- oder Versorgungsbezug nach dem Bundestheater- oder Bundesbahn-Pensionsgesetz, der im Dezember gebührt und zum 1. Jänner angepasst wird. -/
   | theaterOderBahnbezug (gebuehrtImDezember anzupassen : Bool)
@@ -193,7 +202,7 @@ inductive Posten where
   | bonus299a
   deriving DecidableEq, Repr
 
-/-- Zählt der Posten? Der Abs 2 nimmt die aufgezählten Leistungen aus und nennt die einbezogenen.
+/-- Zählt der Posten im Jahr `jahr`? Der Abs 2 nimmt die aufgezählten Leistungen aus und nennt die einbezogenen. `none`: Jahr nicht erfasst.
 
     @key 10008147/p775/abs2/satz1
     @key 10008147/p775/abs2/satz2
@@ -209,12 +218,18 @@ inductive Posten where
     @key 10008147/p814/abs2/satz1
     @key 10008147/p814/abs2/satz2
     @key 10008147/p814/abs2/satz3
-    @key 10008147/p814/abs2/s1 -/
-def zaehlt : Posten → Bool
-  | .gesetzlichePension befristet ohneBetrag => !befristet && !ohneBetrag
-  | .sonderpension anspruch anzupassen => anspruch && anzupassen
-  | .theaterOderBahnbezug dez anzupassen => dez && anzupassen
-  | .kinderzuschuss | .ausgleichszulage | .bonus299a => false
+    @key 10008147/p814/abs2/s1
+    @key 10008147/p823/abs2/satz1
+    @key 10008147/p823/abs2/satz2
+    @key 10008147/p823/abs2/satz3
+    @key 10008147/p823/abs2/s1 -/
+def zaehlt (jahr : Nat) (p : Posten) : Option Bool :=
+  if (werte jahr).isNone then none
+  else some <| match p with
+    | .gesetzlichePension befristet ohneBetrag => !befristet && !ohneBetrag
+    | .sonderpension anspruch anzupassen => anspruch && (decide (jahr = 2027) || anzupassen)
+    | .theaterOderBahnbezug dez anzupassen => dez && anzupassen
+    | .kinderzuschuss | .ausgleichszulage | .bonus299a => false
 
 /-- Höhe, mit der eine Hinterbliebenen- oder Invaliditätspension ins Gesamtpensionseinkommen eingeht: die im Dezember mit den Erhöhungen,
     Verminderungen oder der Teilpension gebührende Höhe (§ 264 Abs 6, 6a; § 254 Abs 6, 7).
@@ -230,9 +245,22 @@ def zaehlt : Posten → Bool
     @key 10008147/p807/abs2/z2
     @key 10008147/p814/abs2/satz4
     @key 10008147/p814/abs2/z1
-    @key 10008147/p814/abs2/z2 -/
+    @key 10008147/p814/abs2/z2
+    @key 10008147/p823/abs2/satz4
+    @key 10008147/p823/abs2/z1
+    @key 10008147/p823/abs2/z2 -/
 def hoeheImDezember (bemessen erhoehung verminderung : Nat) : Option Nat :=
   if verminderung ≤ bemessen + erhoehung then some (bemessen + erhoehung - verminderung) else none
+
+/-- § 823 Abs 2 Z 3 (ab 2027): Höhe in Cent, mit der eine Teilpension nach § 4a APG ins Gesamtpensionseinkommen eingeht. `reduktion` ist die
+    Arbeitszeitreduktion in Hundertsteln Prozent. Gerechnet nur bei genau 25, 50 oder 75 % (siehe Annahmen), sonst `none`.
+
+    @key 10008147/p823/abs2/z3 -/
+def teilpensionHeranzuziehen (teilpension reduktion : Nat) : Option Nat :=
+  if reduktion = 2500 then some (teilpension * 4)
+  else if reduktion = 5000 then some (teilpension * 2)
+  else if reduktion = 7500 then some ((teilpension * 4 + 1) / 3)
+  else none
 
 /-! ## Sätze -/
 
@@ -266,18 +294,39 @@ theorem asvg_anpassung_anteil_beispiele :
     anteil 2023 0 0 = none ∧ anteil 2022 800000 1 = none ∧ anteil 2024 200000 100000 = some 9700 ∧
     anteil 2026 300000 100000 = some 2250 := by decide
 
-/-- **Satz (Deckel der Sonderpensionen):** Mehr als der Anteil ist nicht zulässig, genau der Anteil schon. -/
+/-- **Satz (Deckel der Sonderpensionen):** Mehr als der Anteil ist nicht zulässig, genau der Anteil schon; 2026 ist er bei Stichtag im Vorjahr halbiert,
+    2023 dann nicht gerechnet. -/
 theorem asvg_sonderpension_deckel :
-    sonderErhoehungZulaessig 2023 800000 400000 16443 = some true ∧ sonderErhoehungZulaessig 2023 800000 400000 16444 = some false ∧
-    sonderErhoehungZulaessig 2027 800000 400000 1 = none ∧ sonderErhoehungZulaessig 2022 800000 400000 1 = none := by decide
+    sonderErhoehungZulaessig 2023 false 800000 400000 16443 = some true ∧
+    sonderErhoehungZulaessig 2023 false 800000 400000 16444 = some false ∧
+    sonderErhoehungZulaessig 2023 true 800000 400000 1 = none ∧
+    sonderErhoehungZulaessig 2024 true 200000 100000 9700 = some true ∧
+    sonderErhoehungZulaessig 2025 true 200000 100000 4600 = some true ∧
+    sonderErhoehungZulaessig 2026 true 200000 100000 1350 = some true ∧
+    sonderErhoehungZulaessig 2026 true 200000 100000 1351 = some false ∧
+    sonderErhoehungZulaessig 2026 false 200000 100000 2700 = some true ∧
+    sonderErhoehungZulaessig 2026 true 200000 100100 1352 = some true ∧
+    sonderErhoehungZulaessig 2027 false 800000 400000 1 = none ∧ sonderErhoehungZulaessig 2022 false 800000 400000 1 = none := by decide
 
-/-- **Satz (Zählung):** Ausgleichszulage, Kinderzuschuss, Bonus und befristete Pensionen zählen nicht; die Sonderpension nur mit beiden Voraussetzungen. -/
+/-- **Satz (Zählung):** Ausgleichszulage, Kinderzuschuss, Bonus und befristete Pensionen zählen nicht; die Sonderpension braucht 2023 bis 2026 Anspruch
+    und Anpassung, 2027 nur den Anspruch. -/
 theorem asvg_gesamtpension_posten :
-    zaehlt (.gesetzlichePension false false) = true ∧ zaehlt (.gesetzlichePension true false) = false ∧
-    zaehlt (.gesetzlichePension false true) = false ∧ zaehlt (.sonderpension true true) = true ∧
-    zaehlt (.sonderpension true false) = false ∧ zaehlt (.sonderpension false true) = false ∧
-    zaehlt (.theaterOderBahnbezug true true) = true ∧ zaehlt (.theaterOderBahnbezug false true) = false ∧
-    zaehlt .kinderzuschuss = false ∧ zaehlt .ausgleichszulage = false ∧ zaehlt .bonus299a = false := by decide
+    zaehlt 2023 (.gesetzlichePension false false) = some true ∧ zaehlt 2026 (.gesetzlichePension true false) = some false ∧
+    zaehlt 2027 (.gesetzlichePension false true) = some false ∧ zaehlt 2024 (.sonderpension true true) = some true ∧
+    zaehlt 2023 (.sonderpension true false) = some false ∧ zaehlt 2026 (.sonderpension true false) = some false ∧
+    zaehlt 2027 (.sonderpension true false) = some true ∧ zaehlt 2027 (.sonderpension false true) = some false ∧
+    zaehlt 2025 (.sonderpension false true) = some false ∧
+    zaehlt 2027 (.theaterOderBahnbezug true true) = some true ∧ zaehlt 2027 (.theaterOderBahnbezug false true) = some false ∧
+    zaehlt 2027 (.theaterOderBahnbezug true false) = some false ∧
+    zaehlt 2027 .kinderzuschuss = some false ∧ zaehlt 2023 .ausgleichszulage = some false ∧ zaehlt 2025 .bonus299a = some false ∧
+    zaehlt 2022 .kinderzuschuss = none ∧ zaehlt 2028 (.gesetzlichePension false false) = none := by decide
+
+/-- **Satz (Teilpension):** Bei halber Arbeitszeit zählt eine Teilpension von 4 000 Euro mit 8 000 Euro; bei 40 % Reduktion ist der Divisor nicht eindeutig. -/
+theorem asvg_teilpension_heranziehen :
+    teilpensionHeranzuziehen 400000 5000 = some 800000 ∧ teilpensionHeranzuziehen 100000 2500 = some 400000 ∧
+    teilpensionHeranzuziehen 300000 7500 = some 400000 ∧ teilpensionHeranzuziehen 100000 7500 = some 133333 ∧
+    teilpensionHeranzuziehen 200000 7500 = some 266667 ∧ teilpensionHeranzuziehen 100000 4000 = none ∧
+    teilpensionHeranzuziehen 100000 2501 = none ∧ anteil 2027 800000 400000 = some 10222 := by decide
 
 /-- Beispiele zur Dezemberhöhe und zum Faktor: eine mit 60 % bemessene Pension von 1 000 Euro steigt mit dem Faktor 1,029 auf 1 029 Euro. -/
 theorem asvg_hinterbliebene_faktor :

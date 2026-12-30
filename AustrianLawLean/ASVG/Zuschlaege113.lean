@@ -7,9 +7,10 @@ import AustrianLawLean.VStG.Verjaehrung
 # Aufwertung und Anpassung, Abgabenfreiheit, Strafen und Zuschläge (§§ 108 bis 115 ASVG)
 
 Fassung: RIS, geltende Fassung vom 29. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 108 (`NOR40248131`), § 108a
-(`NOR40114513`), § 108c (`NOR12093577`), § 108f (`NOR40190813`), § 108g (`NOR40110965`), § 108i (`NOR40248133`; 2026 bis 2028 nicht anzuwenden, § 810 Abs 5 `NOR40269758` und § 824 Abs 3 `NOR40279637`), § 108k (`NOR40248132`), § 108l
+(`NOR40114513`), § 108c (`NOR12093577`), § 108f (`NOR40190813`), § 108g (`NOR40110965`), § 108i (`NOR40248133`), § 810 (`NOR40269758`), § 824 (`NOR40279637`), § 108k (`NOR40248132`), § 108l
 (`NOR40021948`), § 109 (`NOR40211062`), § 110 (`NOR40211063`), § 111 (`NOR40223710`), § 111a (`NOR40264385`), § 112 (`NOR40172557`),
 § 112a (`NOR40154295`), § 113 (`NOR40260732`), § 114 (`NOR40206236`), § 115 (`NOR40172567`); Vorfassung zu § 113 `NOR40172558` (historisch).
+§ 108i ist 2026 bis 2028 nicht anzuwenden (§ 810 Abs 5, § 824 Abs 3).
 § 108 gilt in dieser Fassung bis 31. Dezember 2026 (ab 1. Jänner 2027 die neue, hier nicht gerechnet), § 113 ab 29. März 2024.
 
 Werte 2027: BGBl. II Nr. 386/2026 (Aufwertungszahl 1,046; Säumniszuschläge § 114 Abs 2 73 €, Abs 3 5 €, 13 €, 19 €, 73 €),

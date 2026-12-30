@@ -444,6 +444,7 @@ import AustrianLawLean.Alltagsfristen.ASVG14
 import AustrianLawLean.Alltagsfristen.ASVG16
 import AustrianLawLean.Alltagsfristen.ASVG20
 import AustrianLawLean.Alltagsfristen.ASVG23
+import AustrianLawLean.Alltagsfristen.ASVG25
 import AustrianLawLean.Alltagsfristen.AtomHG
 import AustrianLawLean.Alltagsfristen.AVG
 import AustrianLawLean.Alltagsfristen.AVRAG

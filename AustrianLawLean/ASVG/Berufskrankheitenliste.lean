@@ -4,7 +4,8 @@ import AustrianLawLean.ASVG.Berufskrankheit671
 # Liste der Berufskrankheiten (Anlage 1 zum ASVG) und Altfälle 2024 (§ 798 ASVG)
 
 Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): Anl. 1 (`NOR40264384`), § 798 (`NOR40260729`), § 803 (`NOR40264383`).
-Die Liste gilt in dieser Fassung; die Änderungen von 2024 gelten ab 1. März 2024 (§ 798 Abs 1, § 803 Abs 1 Z 3). Ein früherer Versicherungsfall wird nur nach § 798 Abs 2 beurteilt.
+Die Liste gilt in dieser Fassung; die Änderungen von 2024 gelten ab 1. März 2024 (§ 798 Abs 1, § 803 Abs 1 Z 3). Für die vier neuen Nummern (5.2.2, 5.2.3, 7.4.2, 7.7.1) wirkt die Liste auf frühere
+Versicherungsfälle nur nach § 798 Abs 2; die übrigen früheren Fälle richten sich nach der damaligen Fassung, die hier nicht gerechnet wird.
 
 Zitate:
 * **Anlage 1 Nr 2.1:** „Hauterkrankungen, wenn und solange sie zur Aufgabe schädigender Tätigkeiten zwingen (eine Aufgabe der schädigenden Tätigkeit ist nicht erforderlich, wenn die Hautkrankheit eine Erscheinungsform einer Allgemeinerkrankung ist“
@@ -27,7 +28,8 @@ nicht abgefragt. Die Rechtssätze nennen die frühere Nummerierung (Nr 19, 30, 3
 
 ## Befunde
 
-* **Manche Krankheiten nur mit Aufgabe der Arbeit (`asvg_anl1_aufgabe_noetig`):** Hauterkrankungen und allergisches Asthma zählen nur, wenn sie zur Aufgabe der schädigenden Tätigkeit zwingen.
+* **Manche Krankheiten nur mit Aufgabe der Arbeit (`asvg_anl1_aufgabe_noetig`):** Hauterkrankungen und allergisches Asthma zählen nur, wenn sie zur Aufgabe
+  der schädigenden Tätigkeit zwingen (Wortlaut) und diese Tätigkeit auch aufgegeben ist (RS0084346).
 * **Nicht jeder Betrieb (`asvg_anl1_unternehmen`):** Infektionskrankheiten zählen nur in den genannten Einrichtungen und vergleichbar gefährdeten Unternehmen.
 
 ## Annahmen und Lesarten
@@ -36,7 +38,9 @@ nicht abgefragt. Die Rechtssätze nennen die frühere Nummerierung (Nr 19, 30, 3
   (`voraussetzungen` liefert dort den Parameter `voraussetzungenErfuellt`).
 * Die Bezeichnungen der Krankheiten sind gekürzt wiedergegeben; maßgeblich ist der Wortlaut der Anlage. Die Ursache, die die Bezeichnung nennt (etwa ‚durch Asbest‘),
   gehört zur Krankheit und ist mit der Verursachung zu prüfen.
-* Die Ausschlüsse bei Kapitel 6 und 7 (Vorrang des anderen Kapitels, Nr 5.3.1 und 3.1) sind Eingaben.
+* Ob ein Ausschluss bei Kapitel 6 und 7 vorliegt (Vorrang des anderen Kapitels, Nr 5.3.1 und 3.1), sind Eingaben; `voraussetzungen` rechnet sie mit.
+* Nr 1.6 und 2.1: Der Wortlaut sagt ‚zur Aufgabe schädigender Tätigkeiten zwingen‘; dass die Tätigkeit tatsächlich aufgegeben sein muss, steht nicht dort, sondern
+  kommt aus OGH RS0084346. Deshalb sind es zwei Eingaben (`aufgabeDerTaetigkeitErzwungen`, `taetigkeitAufgegeben`).
 * ‚Regelmäßige Tätigkeit‘ beim Meniskus ist in Monaten zu erfassen; drei Jahre sind 36 Monate.
 * Die Nummern 5.2.4, 5.2.5 und 6.2.11 bis 6.2.15 wurden mit Wirkung vom 1. März 2024 geändert (§ 803 Abs 1 Z 3); das Modell benützt die heutige Nummerierung.
 * Die Einzelfallfeststellung nach § 177 Abs 2 gilt für Krankheiten außerhalb der Liste und steht in `ASVG.Arbeitsunfall`.
@@ -61,7 +65,8 @@ nicht abgefragt. Die Rechtssätze nennen die frühere Nummerierung (Nr 19, 30, 3
 
 ## Mutationstest
 
-`tools/mutiere.py`, 30. Dezember 2026: 637 Mutanten, alle gültig und getötet. Im ersten Lauf überlebten vor allem Änderungen an Nummern, Unternehmen und Bedingungen einzelner Einträge;
+`tools/mutiere.py`, 30. Dezember 2026: 637 Mutanten über das ganze Modul, alle gültig und getötet; nach den Änderungen an den Voraussetzungen
+und Ausschlüssen dort erneut (`voraussetzungen`, `bedingungErfuellt`, `kapitelZulaessig`, `andereNummerZulaessig`): 34 Mutanten, alle getötet. Im ersten Lauf überlebten vor allem Änderungen an Nummern, Unternehmen und Bedingungen einzelner Einträge;
 dagegen stehen nun `asvg_anl1_nummern`, `asvg_anl1_beschraenkte_eintraege`, `asvg_anl1_bedingte_eintraege` und `asvg_anl1_neu2024`
 (Abschriften zum Gegenlesen, keine eigene Rechtsaussage). Die Bezeichnungen der Krankheiten werden von keinem Satz geprüft.
 
@@ -287,12 +292,22 @@ def unternehmenPasst (u : Unternehmen) (imBezeichneten : Wertung) : Wertung :=
 structure Zusatz where
   leistungsminderung : Wertung
   aufgabeDerTaetigkeitErzwungen : Wertung
+  /-- Die schädigende Tätigkeit ist tatsächlich aufgegeben (RS0084346, nicht im Wortlaut der Anlage). -/
+  taetigkeitAufgegeben : Wertung
   /-- Hautkrankheit als Erscheinungsform einer Allgemeinerkrankung durch Stoffe der Liste (Nr 2.1). -/
   erscheinungAllgemeinerkrankung : Wertung
   funktionsverlustUndAntigen : Wertung
   /-- Monate regelmäßiger Tätigkeit unter Tag oder kniend/hockend (Nr 4.3); `bergmann`: unter Tag, sonst kniend/hockend. -/
   meniskusMonate : Nat
   expositionErheblich : Wertung
+  /-- Kapitel 6: Krankheit und Stoff stehen auch unter Kapitel 7. -/
+  unter7Angefuehrt : Wertung
+  /-- Kapitel 7: zum selben Stoff ist nach Kapitel 6 schon ein Antrag gestellt oder ein Verfahren eingeleitet. -/
+  nach6BereitsBeantragt : Wertung
+  /-- Nr 7.2.2: die Krankheit ist schon nach 5.3.1 gemeldet oder das Verfahren eingeleitet. -/
+  nach531 : Wertung
+  /-- Nr 7.6.1: die Hepatitis B oder C ist schon nach 3.1 gemeldet oder das Verfahren eingeleitet. -/
+  nach31 : Wertung
 
 /-- Ist die Zusatzbedingung erfüllt?
 
@@ -301,19 +316,14 @@ structure Zusatz where
 def bedingungErfuellt (z : Zusatz) : Bedingung → Wertung
   | .keine => ja
   | .leistungsminderung => z.leistungsminderung
-  | .zwingtZurAufgabe => z.aufgabeDerTaetigkeitErzwungen
-  | .zwingtZurAufgabeHaut => oder z.aufgabeDerTaetigkeitErzwungen z.erscheinungAllgemeinerkrankung
+  | .zwingtZurAufgabe => und z.aufgabeDerTaetigkeitErzwungen z.taetigkeitAufgegeben
+  | .zwingtZurAufgabeHaut => oder (und z.aufgabeDerTaetigkeitErzwungen z.taetigkeitAufgegeben) z.erscheinungAllgemeinerkrankung
   | .antigenBestimmend => z.funktionsverlustUndAntigen
   | .dreiJahre => ofBool (36 ≤ z.meniskusMonate)
   | .expositionErheblich => z.expositionErheblich
 
-/-- Die Voraussetzungen der Liste für die Nummer `n` (§ 177 Abs 1, Parameter `voraussetzungenErfuellt` in `ASVG.Arbeitsunfall.berufskrankheit`);
-    `none`: die Nummer steht nicht in der Liste. -/
-def voraussetzungen (n : Nummer) (imBezeichneten : Wertung) (z : Zusatz) : Option Wertung :=
-  (eintrag n).map fun x => und (unternehmenPasst x.unternehmen imBezeichneten) (bedingungErfuellt z x.bedingung)
-
 /-- Kapitel 6 gilt nicht, wenn Krankheit und Stoff unter Kapitel 7 stehen; Kapitel 7 nicht, wenn nach Kapitel 6 zum selben Stoff schon ein Antrag
-    gestellt oder ein Verfahren eingeleitet wurde. Die Umstände sind Eingaben; `nein` heißt: ausgeschlossen.
+    gestellt oder ein Verfahren eingeleitet wurde. `nein` heißt: ausgeschlossen.
 
     @key 10008147/anl1/t1/satz42
     @key 10008147/anl1/t1/satz69 -/
@@ -321,11 +331,18 @@ def kapitelZulaessig (n : Nummer) (unter7Angefuehrt nach6BereitsBeantragt : Wert
   if n.a = 6 then nicht unter7Angefuehrt else if n.a = 7 then nicht nach6BereitsBeantragt else ja
 
 /-- Die besonderen Ausschlüsse in den Nummern 7.2.2 (schon nach 5.3.1 gemeldet oder von Amts wegen eingeleitet) und 7.6.1 (Hepatitis B, C schon nach 3.1).
+    `nein` heißt: ausgeschlossen.
 
     @key 10008147/anl1/t1/satz82
     @key 10008147/anl1/t1/satz95 -/
-def bereitsUnterAndererNummer (n : Nummer) (nach531 nach31 : Wertung) : Wertung :=
-  if n = ⟨7, 2, 2⟩ then nach531 else if n = ⟨7, 6, 1⟩ then nach31 else nein
+def andereNummerZulaessig (n : Nummer) (nach531 nach31 : Wertung) : Wertung :=
+  if n = ⟨7, 2, 2⟩ then nicht nach531 else if n = ⟨7, 6, 1⟩ then nicht nach31 else ja
+
+/-- Die Voraussetzungen der Liste für die Nummer `n` samt den Ausschlüssen (§ 177 Abs 1, Parameter `voraussetzungenErfuellt` in
+    `ASVG.Arbeitsunfall.berufskrankheit`); `none`: die Nummer steht nicht in der Liste. -/
+def voraussetzungen (n : Nummer) (imBezeichneten : Wertung) (z : Zusatz) : Option Wertung :=
+  (eintrag n).map fun x => und (und (unternehmenPasst x.unternehmen imBezeichneten) (bedingungErfuellt z x.bedingung))
+    (und (kapitelZulaessig n z.unter7Angefuehrt z.nach6BereitsBeantragt) (andereNummerZulaessig n z.nach531 z.nach31))
 
 /-! ## § 798 Abs 2: Krankheiten, die erst 2024 aufgenommen wurden -/
 
@@ -349,16 +366,20 @@ def fruehesterBeginn798 (antrag : Datum) : Datum :=
 
 /-! ## Sätze -/
 
-/-- Alle Zusatztatsachen verneint, außer den angegebenen Monaten. -/
-private def keine (monate : Nat) : Zusatz := ⟨nein, nein, nein, nein, monate, nein⟩
+/-- Alle Zusatztatsachen und Ausschlüsse verneint, außer den angegebenen Monaten. -/
+private def keine (monate : Nat) : Zusatz := ⟨nein, nein, nein, nein, nein, monate, nein, nein, nein, nein, nein⟩
 
-/-- **Satz (Aufgabe der Tätigkeit):** Hauterkrankung und allergisches Asthma ohne erzwungene Aufgabe zählen nicht; bei der Haut zählt die Erscheinungsform einer Allgemeinerkrankung trotzdem. -/
+/-- **Satz (Aufgabe der Tätigkeit):** Hauterkrankung und allergisches Asthma zählen erst, wenn die Aufgabe erzwungen und erfolgt ist; bei der Haut zählt die Erscheinungsform einer
+    Allgemeinerkrankung trotzdem. -/
 theorem asvg_anl1_aufgabe_noetig :
     voraussetzungen ⟨2, 1, 0⟩ ja (keine 0) = some nein ∧ voraussetzungen ⟨1, 6, 0⟩ ja (keine 0) = some nein ∧
-    voraussetzungen ⟨2, 1, 0⟩ nein { keine 0 with aufgabeDerTaetigkeitErzwungen := ja } = some ja ∧
+    voraussetzungen ⟨2, 1, 0⟩ nein { keine 0 with aufgabeDerTaetigkeitErzwungen := ja } = some nein ∧
+    voraussetzungen ⟨1, 6, 0⟩ nein { keine 0 with taetigkeitAufgegeben := ja } = some nein ∧
+    voraussetzungen ⟨2, 1, 0⟩ nein { keine 0 with aufgabeDerTaetigkeitErzwungen := ja, taetigkeitAufgegeben := ja } = some ja ∧
+    voraussetzungen ⟨1, 6, 0⟩ nein { keine 0 with aufgabeDerTaetigkeitErzwungen := ja, taetigkeitAufgegeben := ja } = some ja ∧
     voraussetzungen ⟨2, 1, 0⟩ nein { keine 0 with erscheinungAllgemeinerkrankung := ja } = some ja ∧
     voraussetzungen ⟨1, 6, 0⟩ nein { keine 0 with erscheinungAllgemeinerkrankung := ja } = some nein ∧
-    voraussetzungen ⟨1, 6, 0⟩ nein { keine 0 with aufgabeDerTaetigkeitErzwungen := offen } = some offen := by decide
+    voraussetzungen ⟨1, 6, 0⟩ nein { keine 0 with aufgabeDerTaetigkeitErzwungen := offen, taetigkeitAufgegeben := ja } = some offen := by decide
 
 /-- **Satz (Unternehmen):** Infektionskrankheiten zählen nicht in jedem Betrieb; Lärm in jedem. -/
 theorem asvg_anl1_unternehmen :
@@ -413,8 +434,18 @@ theorem asvg_anl1_neu2024 :
 theorem asvg_anl1_vorrang :
     kapitelZulaessig ⟨6, 1, 6⟩ ja nein = nein ∧ kapitelZulaessig ⟨6, 1, 6⟩ nein ja = ja ∧
     kapitelZulaessig ⟨7, 3, 2⟩ nein ja = nein ∧ kapitelZulaessig ⟨7, 3, 2⟩ ja nein = ja ∧ kapitelZulaessig ⟨5, 1, 1⟩ ja ja = ja ∧
-    bereitsUnterAndererNummer ⟨7, 2, 2⟩ ja nein = ja ∧ bereitsUnterAndererNummer ⟨7, 6, 1⟩ nein ja = ja ∧
-    bereitsUnterAndererNummer ⟨7, 2, 2⟩ nein ja = nein ∧ bereitsUnterAndererNummer ⟨1, 1, 0⟩ ja ja = nein := by decide
+    andereNummerZulaessig ⟨7, 2, 2⟩ ja nein = nein ∧ andereNummerZulaessig ⟨7, 6, 1⟩ nein ja = nein ∧
+    andereNummerZulaessig ⟨7, 2, 2⟩ nein ja = ja ∧ andereNummerZulaessig ⟨7, 6, 1⟩ ja nein = ja ∧
+    andereNummerZulaessig ⟨1, 1, 0⟩ ja ja = ja := by decide
+
+/-- **Satz (Ausschlüsse in den Voraussetzungen):** Hepatitis, die schon nach 3.1 gemeldet ist, zählt nicht noch einmal nach 7.6.1; ebenso 7.2.2 nach 5.3.1
+    und die beiden Kapitel untereinander. -/
+theorem asvg_anl1_ausschluss :
+    voraussetzungen ⟨7, 6, 1⟩ ja (keine 0) = some ja ∧ voraussetzungen ⟨7, 6, 1⟩ ja { keine 0 with nach31 := ja } = some nein ∧
+    voraussetzungen ⟨7, 2, 2⟩ ja { keine 0 with nach531 := ja } = some nein ∧
+    voraussetzungen ⟨7, 3, 2⟩ ja { keine 0 with nach6BereitsBeantragt := ja } = some nein ∧
+    voraussetzungen ⟨6, 1, 6⟩ ja { keine 0 with unter7Angefuehrt := ja } = some nein ∧
+    voraussetzungen ⟨6, 1, 6⟩ ja { keine 0 with unter7Angefuehrt := offen } = some offen := by decide
 
 /-- **Satz (Altfall 2024):** Nur die vier neuen Nummern; Versicherungsfall nach 1955; Antragsfrist bis 28. Februar 2025. -/
 theorem asvg_798_altfall :

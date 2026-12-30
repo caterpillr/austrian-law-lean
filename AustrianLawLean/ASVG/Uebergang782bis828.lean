@@ -98,7 +98,7 @@ OGH (RIS Justiz, Rechtssätze unter der Norm), abgefragt am 30. Dezember 2026: �
 * @nicht-modelliert 10008147/p810/abs1/z1-2: Inkrafttretensdaten.
 * @nicht-modelliert 10008147/p810/abs2/satz1: Einleitung der Außerkrafttretensliste.
 * @nicht-modelliert 10008147/p810/abs2/z1-2: Außerkrafttretensdaten.
-* @nicht-modelliert 10008147/p810/abs4: Kein e-card Service-Entgelt für Pensionsbeziehende für 2026; das Jahr ist abgelaufen, `ASVG.Beitraege31c73` rechnet das Entgelt ab 2027.
+* @nicht-modelliert 10008147/p810/abs4: Kein e-card Service-Entgelt von Pensionsbeziehenden für 2026 (ein dennoch einbehaltenes ist zu Unrecht eingehoben); das Modell rechnet das Entgelt erst ab 2027 (`ASVG.Beitraege31c73`) und gibt für 2026 keine Auskunft.
 * @nicht-modelliert 10008147/p811/t1: Inkrafttreten im Zuge des Informationsfreiheitsgesetzes.
 * @nicht-modelliert 10008147/p812/abs1-2: Inkrafttreten (§ 79b und mehrere Pensions- und Wiedereingliederungsregeln mit 1. Jänner 2026).
 * @nicht-modelliert 10008147/p813/abs1-2: Inkrafttreten der §§ 31a und 31d.

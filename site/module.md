@@ -446,6 +446,7 @@
 | [`Alltagsfristen/ASVG16.lean`](AustrianLawLean/Alltagsfristen/ASVG16.lean) | Übersichtsseite Fristen: Widerspruch zur Kontoerstgutschrift binnen drei Monaten, Senatsantrag binnen vier Wochen (§§ 367a, 414 ASVG) | `asvg_widerspruch_und_senat_uebersicht` |
 | [`Alltagsfristen/ASVG20.lean`](AustrianLawLean/Alltagsfristen/ASVG20.lean) | Übersichtsseite Fristen: Beiträge nach einer internationalen Organisation binnen 18 Monaten (§ 506b Abs 7 ASVG) | `asvg_internationale_organisation_uebersicht` |
 | [`Alltagsfristen/ASVG23.lean`](AustrianLawLean/Alltagsfristen/ASVG23.lean) | Übersichtsseite Fristen: Weitergewährung befristeter Pensionen wegen geminderter Arbeitsfähigkeit binnen 3 Monaten (§ 669 Abs 5 ASVG) | `asvg_weitergewaehrung_uebersicht` |
+| [`Alltagsfristen/ASVG25.lean`](AustrianLawLean/Alltagsfristen/ASVG25.lean) | Übersichtsseite Fristen: Antrag nach § 817 ASVG bis 31. Dezember 2026 | `asvg_817_uebersicht` |
 | [`Alltagsfristen/AtomHG.lean`](AustrianLawLean/Alltagsfristen/AtomHG.lean) | Übersichtsseite Fristen: Ansprüche nach dem Atomhaftungsgesetz verjähren in drei Jahren (§ 20 AtomHG) | `atomhg_drei_jahre` |
 | [`Alltagsfristen/AVG.lean`](AustrianLawLean/Alltagsfristen/AVG.lean) | Übersichtsseite Fristen: § 63 Abs 5 AVG | `avg_berufung_zwei_wochen` |
 | [`Alltagsfristen/AVRAG.lean`](AustrianLawLean/Alltagsfristen/AVRAG.lean) | Übersichtsseite Fristen: Begründung der Kündigung verlangen (§ 15 AVRAG), Bewilligung der Kinderrehabilitation vorlegen (§ 14e AVRAG) | `avrag_begruendung_uebersicht`, `avrag_reha_uebersicht` |
