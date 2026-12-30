@@ -1779,7 +1779,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/StPO/Beschluesse.lean"
+        "AustrianLawLean/StPO/Beschluesse.lean",
+        "AustrianLawLean/StPO/DiagrammOpfer.lean"
       ]
     },
     {
@@ -1792,7 +1793,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/StPO/Beschluesse.lean"
+        "AustrianLawLean/StPO/Beschluesse.lean",
+        "AustrianLawLean/StPO/DiagrammOpfer.lean"
       ]
     },
     {
@@ -3120,7 +3122,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/StPO/EinstellungFortfuehrung.lean"
+        "AustrianLawLean/StPO/EinstellungFortfuehrung.lean",
+        "AustrianLawLean/StPO/DiagrammOpfer.lean"
       ]
     },
     {
@@ -3146,7 +3149,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/StPO/AntragFortfuehrung.lean"
+        "AustrianLawLean/StPO/AntragFortfuehrung.lean",
+        "AustrianLawLean/StPO/DiagrammOpfer.lean"
       ]
     },
     {
