@@ -1,12 +1,11 @@
 import AustrianLawLean.Grundlagen.Datum
-import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # StKBFG 2019 – Kürzung des Personalbeitrags (§ 4 Abs 2, 4 und 5) und volle Betriebsmonate (§ 1 Abs 4)
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Landesrecht Steiermark, Gesetzesnummer 20001504, abgerufen am 29. Dezember 2026 (letzte Änderung LGBl. Nr. 83/2026).
+Fassung: RIS, Landesrecht Steiermark, Gesetzesnummer `20001504`, abgerufen am 29. Dezember 2026 (letzte Änderung LGBl. Nr. 83/2026).
 § 1 (`LST40036602`, ab 14. 9. 2026), § 4 (`LST40036604`, ab 14. 9. 2026).
 
 § 1 Abs 4 (Wortlaut, Auszug): „Der Monatsbeitrag gebührt für volle Betriebsmonate (Kalendermonate), wobei Restzeiten unter einem Monat
@@ -33,15 +32,25 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-§ 4 Abs 4 und § 1 Abs 4 wurden mit LGBl. Nr. 83/2026 neu gefasst (§ 29a Abs 7: 14. September 2026). Die Funktionen zu Abs 4 geben für
-Monate, die vor diesem Tag beginnen, keine Antwort. Die Vorfassungen sind nicht modelliert. § 4 Abs 5 und § 1 Abs 4 Z 1 bis 5 werden
-ohne Stichtag nach dem geltenden Wortlaut gerechnet: Vor dem 14. September 2026 nicht verwenden.
+§ 4 Abs 2, 4 und 5: Die Prozentsätze und die Befugnis des Abs 5 stehen wortgleich schon in den Fassungen ab 1. Jänner 2024
+(`LST40031632`, `LST40032736`, `LST40034624`, gelesen am 30. Dezember 2026). `kuerzungSpaetAm` gibt für Monate davor `none`; frühere
+Fassungen sind nicht geprüft. § 1 Abs 4: Die Regeln zu September, Ferien, Schließtagen und Zusammenlegung sind mit LGBl. Nr. 83/2026
+neu (§ 29a Abs 7: 14. September 2026); die Vorfassung (`LST40031631`) hatte sie nicht. Die Funktionen dazu sind nur für Zeiten ab
+diesem Tag zu verwenden.
+
+## Rechtsprechung
+
+Die RIS-Suche vom 30. Dezember 2026 (VwGH: ‚StKBFG‘; LVwG Steiermark: ‚StKBFG‘) ergab keine Entscheidung zu den hier modellierten
+Bestimmungen. Die LVwG-Treffer betreffen nach der Trefferliste das Pflichtjahr (LVwG 41.25-7341/2022), die Kommunalsteuer und
+Vorgängerbestimmungen (41.15-5884/2014, 30.15-2392/2016).
 
 ## Lesarten
 
 * **Abs 5 ist eine Befugnis** (‚kann‘): Das Ergebnis ist die höchste zulässige Kürzung, nicht die verhängte.
 * **Ferien mit Weihnachtsferien:** Liegen die Ferien bei höchstens zwei Wochen, zählen sie in beiden Lesarten. Bei drei Wochen neben
-  den Weihnachtsferien sagt der Text nicht, ob die erste Alternative gilt (`offen`).
+  den Weihnachtsferien sagt der Text nicht, ob die erste Alternative gilt (`none`).
+* **Deckel von 100 Prozent:** Der Schlussteil nennt ihn bei der Aufrechnung mit anderen Förderungsmitteln; das Modell wendet ihn auf
+  die Kürzung je Monat überhaupt an.
 
 ## Befunde
 
@@ -54,6 +63,8 @@ ohne Stichtag nach dem geltenden Wortlaut gerechnet: Vor dem 14. September 2026 
 * Die Beträge und Tabellen (§ 1 Abs 2, 2a, 5 bis 7), die Aufrechnung mit Ansprüchen (§ 4 Abs 3 und 4).
 * Wann eine Ausnahmegenehmigung ‚ausschließlich wegen verspäteter Antragstellung‘ nicht erteilt wird (Eingabe des Aufrufers).
 * Die Personalvorschriften des StKBBG.
+* § 4 Abs 4: Einrichtungen, die in den Hauptferien stilllegen und nur wochenweise geöffnet haben, zählen je angefangene vier Wochen
+  statt je Betriebsmonat (Eingabe des Aufrufers: die Zahl der angefangenen Zeiträume).
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -64,17 +75,16 @@ Keine Rechtsauskunft. Siehe README.
 @nicht-modelliert p1/abs5: Valorisierung nach dem Entgelt, das der Text nicht zahlenmäßig nennt
 @nicht-modelliert p1/abs6: Auszahlung als Pauschalbetrag
 @nicht-modelliert p1/abs7: Nachmittagsbetreuung, Betrag mit Valorisierung
-@nicht-modelliert p4/abs1: Fördervoraussetzungen (Einnahmen, Bedarf, Elternbeitrag, Material), Zeitstand der lit h nicht geklärt
+@nicht-modelliert p4/abs1: Fördervoraussetzungen (Einnahmen, Bedarf, Elternbeitrag, Material)
 @nicht-modelliert p4/abs3: Rückzahlung und Aufrechnung
 -/
 
 namespace AustrianLawLean.StKBFG.Kuerzung
 
 open AustrianLawLean.Grundlagen
-open AustrianLawLean.Grundlagen.Wertung
 
-/-- Inkrafttreten der geltenden Fassung des § 1 und § 4 (§ 29a Abs 7). -/
-def inkraft2026 : Datum := ⟨2026, 9, 14⟩
+/-- Beginn der ältesten geprüften Fassung mit diesen Prozentsätzen. -/
+def inkraft2024 : Datum := ⟨2024, 1, 1⟩
 
 /-- § 4 Abs 4: Kürzung in Prozent für den `n`-ten angefangenen Betriebsmonat eines Anlassfalls (ab 1).
 @key p4/abs4 -/
@@ -86,9 +96,9 @@ def kuerzungSpaet : Nat → Nat
   | 4 => 70
   | _ => 100
 
-/-- § 4 Abs 4: die Kürzung für den Monat, der am `monatsbeginn` beginnt; vor dem 14. September 2026 `none`. -/
+/-- § 4 Abs 4: die Kürzung für den Monat, der am `monatsbeginn` beginnt; vor 2024 `none`. -/
 def kuerzungSpaetAm (monatsbeginn : Datum) (n : Nat) : Option Nat :=
-  if Datum.lt monatsbeginn inkraft2026 then none else some (kuerzungSpaet n)
+  if Datum.lt monatsbeginn inkraft2024 then none else some (kuerzungSpaet n)
 
 /-- § 4 Abs 4 Schlussteil: mehrere Anlassfälle in einem Monat, höchstens 100 Prozent. `monate` sind die angefangenen Monate jedes
 Anlassfalls. -/
@@ -111,12 +121,11 @@ def ausgeschlossenNachAbsZwei (halbtagsgruppeNachmittag gleichartigeEinrichtung 
 def weihnachtsferienBeginn (j : Nat) : Datum :=
   if Datum.wochentag ⟨j, 12, 23⟩ = 0 then ⟨j, 12, 23⟩ else ⟨j, 12, 24⟩
 
-/-- § 1 Abs 4 Z 4: zählen die Ferien (Wochen ohne die Weihnachtsferien) als Betriebszeit? `mitWeihnachtsferien`: sie
-schließen an die Weihnachtsferien an. -/
-def ferienAlsBetriebszeit (wochen : Nat) (mitWeihnachtsferien : Bool) : Wertung :=
-  if wochen ≤ 2 then .ja
-  else if wochen ≤ 3 then (if mitWeihnachtsferien then .offen else .ja)
-  else .nein
+/-- § 1 Abs 4 Z 4: wie viele Ferienwochen (ohne die Weihnachtsferien) als Betriebszeit zählen: ‚bis zu einem Ausmaß von
+maximal drei Kalenderwochen‘, neben den Weihnachtsferien zwei. `mitWeihnachtsferien`: die Ferien schließen daran an. Mehr als
+zwei Wochen neben den Weihnachtsferien: der Text sagt nicht, ob die erste Alternative gilt (`none`). -/
+def ferienBetriebswochen (wochen : Nat) (mitWeihnachtsferien : Bool) : Option Nat :=
+  if mitWeihnachtsferien then (if wochen ≤ 2 then some wochen else none) else some (min wochen 3)
 
 /-- § 1 Abs 4 Z 3 und 5: welche Unterbrechung als Betriebszeit zählt. -/
 inductive Unterbrechung where
@@ -178,14 +187,14 @@ theorem hoechstkuerzungPersonal_monoton (s : Bool) {a b : Nat} (h : a ≤ b) :
 /-! ## Beispiele -/
 
 /-- Die Prozentsätze der Monate 1 bis 5 und ein späterer Monat. -/
-theorem kuerzung_stufen :
+theorem stkbfg_kuerzung_stufen :
     [1, 2, 3, 4, 5, 9].map kuerzungSpaet = [10, 30, 50, 70, 100, 100] := by decide
 
 /-- Zwei Anlassfälle im ersten und dritten Monat: 60 Prozent; drei im vierten Monat bleiben bei 100. -/
 example : gesamtkuerzung [1, 3] = 60 ∧ gesamtkuerzung [4, 4, 4] = 100 := by decide
 
-/-- § 4 Abs 4 Stichtag: ein Monat ab 13. September 2026 bleibt offen, ab 14. September gilt die Kürzung. -/
-example : kuerzungSpaetAm ⟨2026, 9, 13⟩ 2 = none ∧ kuerzungSpaetAm ⟨2026, 9, 14⟩ 2 = some 30 ∧
+/-- § 4 Abs 4 Stichtag: ein Monat vor 2024 bleibt offen, ab 1. Jänner 2024 gilt die Kürzung. -/
+example : kuerzungSpaetAm ⟨2023, 12, 31⟩ 2 = none ∧ kuerzungSpaetAm ⟨2024, 1, 1⟩ 2 = some 30 ∧
     kuerzungSpaetAm ⟨2026, 10, 1⟩ 5 = some 100 := by decide
 
 /-- § 4 Abs 5: ohne sechs Wochen keine Kürzung; im ersten Monat 20, im fünften 100 Prozent. -/
@@ -200,9 +209,9 @@ example : ausgeschlossenNachAbsZwei true true true = true ∧ ausgeschlossenNach
 theorem weihnachtsbeginn_beispiel :
     weihnachtsferienBeginn 2024 = ⟨2024, 12, 23⟩ ∧ weihnachtsferienBeginn 2025 = ⟨2025, 12, 24⟩ := by decide +kernel
 
-/-- § 1 Abs 4 Z 4: zwei Wochen zählen, drei ohne Weihnachtsferien auch, drei mit sind offen, vier nicht. -/
-example : ferienAlsBetriebszeit 2 true = .ja ∧ ferienAlsBetriebszeit 3 false = .ja ∧ ferienAlsBetriebszeit 3 true = .offen ∧
-    ferienAlsBetriebszeit 4 false = .nein := by decide
+/-- § 1 Abs 4 Z 4: höchstens drei Wochen zählen, neben den Weihnachtsferien zwei; darüber bleibt es offen. -/
+example : ferienBetriebswochen 2 true = some 2 ∧ ferienBetriebswochen 3 false = some 3 ∧ ferienBetriebswochen 5 false = some 3 ∧
+    ferienBetriebswochen 3 true = none := by decide
 
 /-- § 1 Abs 4 Z 2 und 1. -/
 example : sommerMonate 3 = 0 ∧ sommerMonate 4 = 1 ∧ sommerMonate 9 = 2 ∧ septemberVoll true = some true ∧
