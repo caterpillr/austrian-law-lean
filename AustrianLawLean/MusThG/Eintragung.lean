@@ -253,6 +253,8 @@ def erledigungsfristEnde (vollstaendig : Datum) (e : Ersuchen) : Option Datum :=
   | .keines => some (vollstaendig.plusMonate 4)
   | .am ersuchen einlangen =>
     if Datum.lt (GrundverkehrFrist.spaetestesEnde (vollstaendig.plusMonate 4)) ersuchen then some (vollstaendig.plusMonate 4)
+    else if (match einlangen with | some d => Datum.le ersuchen d && Datum.le d vollstaendig | none => false) then
+      some (vollstaendig.plusMonate 4)
     else if Datum.le vollstaendig ersuchen && Datum.le ersuchen (vollstaendig.plusMonate 4) then
       match einlangen with
       | some d =>
@@ -267,11 +269,20 @@ def erledigungsfristEnde (vollstaendig : Datum) (e : Ersuchen) : Option Datum :=
 § 22 Abs 1: ob die Erledigung am `erledigt` rechtzeitig war. Binnen vier Monaten ist sie es ohne Rücksicht auf eine Hemmung (sie
 verlängert nur); vor dem 1. 7. 2009 offen, danach bei offener Hemmung offen. -/
 def erledigungRechtzeitigW (vollstaendig erledigt : Datum) (e : Ersuchen) : Wertung :=
-  if Datum.le inkrafttreten vollstaendig then
+  if Datum.le inkrafttreten vollstaendig && Datum.le ⟨2000, 1, 1⟩ vollstaendig then
     if GrundverkehrFrist.behoerdenfrist vollstaendig (vollstaendig.plusMonate 4) erledigt = ja then ja
     else match erledigungsfristEnde vollstaendig e with
     | some ende => GrundverkehrFrist.behoerdenfrist vollstaendig ende erledigt
-    | none => offen
+    | none =>
+      match e with
+      | .am ersuchen einlangen =>
+        -- Fehlt die Auskunft drei Monate lang, ist die Frist jedenfalls diese drei Monate gehemmt.
+        let spaet := match einlangen with | some d => Datum.lt (ersuchen.plusMonate 3) d | none => true
+        if spaet && Datum.le vollstaendig ersuchen && Datum.le ersuchen (vollstaendig.plusMonate 4)
+            && GrundverkehrFrist.behoerdenfrist vollstaendig
+              (Datum.plusTage (vollstaendig.plusMonate 4) ((ersuchen.plusMonate 3).toTag - ersuchen.toTag)) erledigt = ja
+        then ja else offen
+      | .keines => offen
   else offen
 
 example : erledigungsfristEnde ⟨2026, 3, 10⟩ .keines = some ⟨2026, 7, 10⟩ ∧
@@ -289,7 +300,9 @@ example : erledigungRechtzeitigW ⟨2026, 3, 10⟩ ⟨2026, 7, 10⟩ .keines = j
     erledigungRechtzeitigW ⟨2026, 3, 11⟩ ⟨2026, 7, 14⟩ .keines = nein ∧
     erledigungRechtzeitigW ⟨2009, 6, 30⟩ ⟨2009, 7, 1⟩ .keines = offen ∧
     erledigungRechtzeitigW ⟨2026, 3, 10⟩ ⟨2026, 7, 10⟩ (.am ⟨2026, 4, 1⟩ none) = ja ∧
-    erledigungRechtzeitigW ⟨2026, 3, 10⟩ ⟨2026, 7, 11⟩ (.am ⟨2026, 4, 1⟩ none) = offen := by decide +kernel
+    erledigungRechtzeitigW ⟨2026, 3, 10⟩ ⟨2026, 7, 11⟩ (.am ⟨2026, 4, 1⟩ none) = ja ∧
+    erledigungRechtzeitigW ⟨2026, 3, 10⟩ ⟨2026, 11, 2⟩ (.am ⟨2026, 4, 1⟩ none) = offen ∧
+    erledigungRechtzeitigW ⟨2026, 3, 10⟩ ⟨2026, 7, 13⟩ (.am ⟨2026, 3, 2⟩ (some ⟨2026, 3, 5⟩)) = nein := by decide +kernel
 
 /-- Berührt die Frist den Zeitraum vom 22. März bis 30. April 2020, ist ein späterer Tag nicht sicher verspätet. -/
 example : erledigungRechtzeitigW ⟨2020, 2, 3⟩ ⟨2020, 6, 10⟩ .keines = offen := by decide +kernel
@@ -311,32 +324,38 @@ inductive Ausgang where
 
 §§ 22 Abs 2 und 23: Ausgang eines Antrags auf Eintragung zur eigenverantwortlichen Berufsausübung nach § 12 (nicht: nach § 13 oder
 den Übergangsbestimmungen); die Eintragung selbst ist hier noch nicht Voraussetzung. `versagen` heißt nur: für diese Berufsausübung.
-Lesart: „sofern die Antragsunterlagen vollständig eingelangt sind“ wird als Bedingung des Bescheids geführt. -/
-def eintragungsausgang (p : Berechtigung.Person) (unterlagenVollstaendig : Bool) : Ausgang :=
+Lesart: „sofern die Antragsunterlagen vollständig eingelangt sind“ wird als Bedingung des Bescheids geführt. `abs11NichtEntgegen`
+sagt, ob § 17 Abs 11 der Eintragung nicht entgegensteht: `ja` bei einer ersten Anmeldung, nach einer Entziehung das Ergebnis von
+`wiedereintragungW`. -/
+def eintragungsausgang (p : Berechtigung.Person) (unterlagenVollstaendig : Bool) (abs11NichtEntgegen : Wertung) : Ausgang :=
   if !unterlagenVollstaendig then .unterlagenFehlen
-  else match Berechtigung.voraussetzungenW { p with eingetragen := true, eingetragenNach36 := false } with
+  else match und abs11NichtEntgegen (Berechtigung.voraussetzungenW { p with eingetragen := true, eingetragenNach36 := false }) with
     | .ja => .eintragen
     | .nein => .versagen
     | .offen => .offen
 
 /-- Ausgewiesen (folgt aus der Definition). Im Modell gibt es ohne vollständige Unterlagen keinen Versagungsbescheid (§ 23). -/
-theorem versagung_nur_mit_vollstaendigen_unterlagen (p : Berechtigung.Person) (v : Bool)
-    (h : eintragungsausgang p v = .versagen) : v = true := by
+theorem versagung_nur_mit_vollstaendigen_unterlagen (p : Berechtigung.Person) (v : Bool) (w : Wertung)
+    (h : eintragungsausgang p v w = .versagen) : v = true := by
   cases v
   · simp [eintragungsausgang] at h
   · rfl
 
-example : eintragungsausgang Berechtigung.musterErfuellt true = .eintragen ∧
-    eintragungsausgang { Berechtigung.musterErfuellt with eingetragen := false } true = .eintragen ∧
-    eintragungsausgang { Berechtigung.musterErfuellt with sprachkenntnisse := false } true = .versagen ∧
-    eintragungsausgang { Berechtigung.musterErfuellt with sprachkenntnisse := false } false = .unterlagenFehlen ∧
-    eintragungsausgang { Berechtigung.musterErfuellt with vertrauenswuerdig := Wertung.offen } true = .offen := by decide
+example : eintragungsausgang Berechtigung.musterErfuellt true ja = .eintragen ∧
+    eintragungsausgang { Berechtigung.musterErfuellt with eingetragen := false } true ja = .eintragen ∧
+    eintragungsausgang { Berechtigung.musterErfuellt with sprachkenntnisse := false } true ja = .versagen ∧
+    eintragungsausgang { Berechtigung.musterErfuellt with sprachkenntnisse := false } false ja = .unterlagenFehlen ∧
+    eintragungsausgang { Berechtigung.musterErfuellt with vertrauenswuerdig := Wertung.offen } true ja = .offen := by decide
 
-example : eintragungsausgang { Berechtigung.musterErfuellt with ausbildungAbgeschlossen := false, eingetragenNach36 := true } true
+example : eintragungsausgang { Berechtigung.musterErfuellt with ausbildungAbgeschlossen := false, eingetragenNach36 := true } true ja
     = .versagen := by decide
 
 example : (true : Bool) = true := versagung_nur_mit_vollstaendigen_unterlagen
-  { Berechtigung.musterErfuellt with sprachkenntnisse := false } true (by decide)
+  { Berechtigung.musterErfuellt with sprachkenntnisse := false } true ja (by decide)
+
+/-- Während der fünf Jahre nach einer Entziehung mangels Vertrauenswürdigkeit wird nicht eingetragen (§ 17 Abs 11). -/
+example : eintragungsausgang Berechtigung.musterErfuellt true nein = .versagen ∧
+    eintragungsausgang Berechtigung.musterErfuellt true offen = .offen := by decide
 
 /-! ## Wiedereintragung nach Entziehung (§ 17 Abs 11) -/
 

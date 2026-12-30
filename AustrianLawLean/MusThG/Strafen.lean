@@ -4,7 +4,8 @@ import AustrianLawLean.Grundlagen.GrundverkehrFrist
 # Strafen und Entziehung nach dem Musiktherapiegesetz (§§ 17 und 35 Musiktherapiegesetz)
 
 Fassung: RIS, geltende Fassung am 29. Dezember 2026. Musiktherapiegesetz (MusThG), Gesetzesnummer `20005868`: § 17 (`NOR40261849`),
-in Kraft seit 1. 1. 2025; § 35 (`NOR40261761`), in Kraft seit 1. 7. 2009.
+in Kraft seit 1. 1. 2025; § 35 (`NOR40261761`), in Kraft seit 1. 5. 2024 (die Strafrahmen gelten
+inhaltlich seit 1. 7. 2009).
 
 Zitate (am 29. Dezember 2026 gegen den RIS-Text gelesen):
 * **§ 35 Abs 1:** „begeht, sofern die Tat nicht den Tatbestand einer in die Zuständigkeit der Gerichte fallenden strafbaren Handlung

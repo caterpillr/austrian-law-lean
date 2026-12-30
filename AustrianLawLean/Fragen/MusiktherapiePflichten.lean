@@ -24,15 +24,15 @@ theorem frage_musiktherapie_rechnung : rechnungspflicht true false = true := by 
 
 open AustrianLawLean.MusThG.Pflichten in
 /-- **Frage:** Darf meine Musiktherapeutin in Österreich die Therapie nur per Telefon abhalten, wenn es anders schwer geht?
-    **Antwort:** Das ist offen. Die Regel über Online-Musiktherapie erlaubt es jedenfalls nicht, denn sie verlangt Ton und Bild zugleich
-    (§ 27a Abs 1 MusThG). -/
-theorem frage_musiktherapie_telefon : onlineVonParagraph27aGedecktW ⟨ja, true, false, ja⟩ ⟨2026, 12, 29⟩ = nein := by decide
+    **Antwort:** Offen. Die Regel über Online-Musiktherapie nennt die fernmündliche Leistung, verlangt aber im selben Satz Ton und
+    Bild zugleich; ob das Telefon allein darunter fällt, ist nicht sicher (§ 27a Abs 1 MusThG). -/
+theorem frage_musiktherapie_telefon : onlineVonParagraph27aGedecktW ⟨ja, true, false, true, ja⟩ ⟨2026, 12, 29⟩ = offen := by decide
 
 open AustrianLawLean.MusThG.Pflichten in
 /-- **Frage:** Darf meine Mutter, die mich in Österreich gesetzlich vertritt, alles über meine Musiktherapie erfahren?
-    **Antwort:** Das ist offen, es kommt darauf an, was sie verlangt. Auskünfte bekommt sie nur, soweit das Ihr Vertrauensverhältnis zur
-    Therapeutin nicht gefährdet (§ 31 Abs 2 MusThG). Einsicht in die Dokumentation steht ihr dagegen erforderlichenfalls ohne diese
-    Einschränkung zu (§ 30 Abs 2 MusThG). -/
+    **Antwort:** Offen, es kommt darauf an, was sie verlangt. Auskünfte bekommt sie nur, soweit das Ihr Vertrauensverhältnis zur
+    Therapeutin nicht gefährdet (§ 31 Abs 2 MusThG). Für die Einsicht in die Dokumentation, die ihr erforderlichenfalls zusteht, nennt das Gesetz diese
+    Einschränkung nicht (§ 30 Abs 2 MusThG). -/
 theorem frage_musiktherapie_auskunft_vertretung : auskunftW .vertretung ja = nein ∧ einsichtW .vertretung true = ja := by decide
 
 /-! ## Berufsausübung -/
@@ -57,9 +57,9 @@ theorem frage_musiktherapie_zeugnis : zeugnisGenuegtW ⟨2026, 8, 29⟩ ⟨2026,
 /-! ## Strafen -/
 
 open AustrianLawLean.MusThG.Strafen in
-/-- **Frage:** Wie teuer kann es in Österreich werden, ohne Berechtigung als Musiktherapeutin zu arbeiten, wenn daraus keine
+/-- **Frage:** Kann es in Österreich mehr als 4 000 Euro kosten, ohne Berechtigung als Musiktherapeutin zu arbeiten, wenn daraus keine
     schwerwiegende Gefahr für jemanden entstanden ist und ich noch nie dafür bestraft wurde?
-    **Antwort:** Bis zu 4 000 Euro Geldstrafe als Verwaltungsübertretung. Das gilt nicht, wenn die Tat eine gerichtlich strafbare
+    **Antwort:** Nein, höchstens 4 000 Euro Geldstrafe als Verwaltungsübertretung. Das gilt nicht, wenn die Tat eine gerichtlich strafbare
     Handlung ist (§ 35 Abs 1 MusThG). -/
 theorem frage_musiktherapie_strafe :
     strafrahmen .unbefugteAusuebung musterUmstaende ⟨2026, 12, 29⟩ = .bis 400000 := by decide

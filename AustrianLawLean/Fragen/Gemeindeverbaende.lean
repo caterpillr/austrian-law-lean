@@ -16,17 +16,17 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- **Frage:** Ihre Gemeinde in Oberösterreich ist Mitglied eines Gemeindeverbandes. Die Gemeinderatswahl war am Sonntag, 28. März 2027.
     Muss der Verbandsvorstand spätestens am 28. September 2027 neu gewählt sein?
-    **Antwort:** Ja. Die Neuwahl muss spätestens innerhalb von sechs Monaten nach der Gemeinderatswahl erfolgen (§ 8 Abs 3 Oö. Gemeindeverbändegesetz). -/
+    **Antwort:** Ja, wenn der Verband einen Verbandsvorstand hat. Die Neuwahl muss spätestens innerhalb von sechs Monaten nach der Gemeinderatswahl erfolgen (§ 8 Abs 3 Oö. Gemeindeverbändegesetz). -/
 theorem frage_ooe_vorstand_neuwahl :
     OoeGemVerbG.vorstandNeuwahlFrist ⟨2027, 3, 28⟩ = some (AustrianLawLean.Grundlagen.Fristende.Ende.am (Datum.toTag ⟨2027, 9, 28⟩)) ∧
       OoeGemVerbG.rechtzeitig (OoeGemVerbG.vorstandNeuwahlFrist ⟨2027, 3, 28⟩) ⟨2027, 9, 28⟩ = some .ja := by
   decide
 
-/-- **Frage:** Ihr Gemeindeverband in Oberösterreich muss einen fehlenden Vertreter nachwählen. Die Vertreter wurden am Montag, 28. Juni 2027 gewählt.
+/-- **Frage:** Ihre Gemeinde in Oberösterreich muss für einen Gemeindeverband einen Vertreter nachwählen. Die Vertreter wurden am Montag, 28. Juni 2027 gewählt.
     Ist eine Nachwahl am Montag, 9. August 2027 noch rechtzeitig?
     **Antwort:** Ja. Die Frist von sechs Wochen nach der Wahl endet am 9. August 2027 (§ 7 Abs 2 Oö. Gemeindeverbändegesetz). -/
 theorem frage_ooe_nachwahl_frist :
-    OoeGemVerbG.rechtzeitig (OoeGemVerbG.nachwahlFrist ⟨2027, 6, 28⟩) ⟨2027, 8, 9⟩ = some .ja := by
+    OoeGemVerbG.nachwahlRechtzeitig ⟨2027, 6, 28⟩ ⟨2027, 8, 9⟩ = some .ja := by
   decide +kernel
 
 /-- **Frage:** Sie wohnen im Burgenland. Ein Gemeindeverband hat Ihnen am Donnerstag, 4. März 2027 einen Bescheid seines Verbandsvorstandes zugestellt.
@@ -40,7 +40,7 @@ theorem frage_bgld_beschwerde_frist :
     Ist das zulässig?
     **Antwort:** Nein. Ist ein Verbandsvorstand zu bestellen, hat die Verbandsversammlung zumindest aus neun Gemeindevertretern zu bestehen (§ 8 Abs 1 Bgld. Gemeindeverbandsgesetz). -/
 theorem frage_bgld_versammlung_groesse :
-    BgldGemVerbG.versammlungZulaessig true [2, 2, 2, 2] = false := by
+    BgldGemVerbG.versammlungMindestbesetzung true [2, 2, 2, 2] = false := by
   decide
 
 end AustrianLawLean.Fragen.Gemeindeverbaende

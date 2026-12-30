@@ -24,7 +24,7 @@ Z 2 und die Auskunft an den Nationalrat (§ 2 Abs 3) sind Befugnisse ohne Rechen
 
 **Zählweise (Annahmen).** (1) Die Frist von „25 Jahren nach Übereignung“ (§ 4 Abs 1) beginnt mit dem Tag der Übereignung und
 endet am Jahrestag (`Datum.plusJahre`). Am Jahrestag selbst steht `offen`: der Text sagt nicht, ob der Jahrestag noch zur
-Frist zählt (Lesart). Ein Tag danach ist `nein`, ein Tag davor `ja`. (2) Das Datum „zwischen dem 30. Jänner 1933 und dem
+Frist zählt (Lesart; nach § 902 Abs 2 ABGB, falls er hier gilt, wäre er noch eingeschlossen). Ein Tag danach ist `nein`, ein Tag davor `ja`. (2) Das Datum „zwischen dem 30. Jänner 1933 und dem
 8. Mai 1945“ (§ 1 Abs 1 Z 2a) schließt die Endtage nicht ein: an den Endtagen steht `offen`, weil der Text „zwischen“ nicht
 festlegt, ob sie mitzählen. (3) Beim Beirat zählen anwesende Mitglieder; ob Ersatzmitglieder ein Mitglied vertreten und so
 mitzählen, sagt der Text nicht (Lesart: die Zahl der anwesenden Mitglieder ist eine Eingabe). Eine Stimme zählt nur, wenn
@@ -32,7 +32,7 @@ sie abgegeben ist (Enthaltung ist keine abgegebene Stimme, Lesart; die Finanzpro
 
 ## Rechtsprechung
 
-Suche im RIS nach „Kunstrückgabegesetz“ (Vwgh, Lvwg, Vfgh, Justiz) ergab keinen Rechtssatz (Stand 30. Dezember 2026). Die
+Suche im RIS nach „Kunstrückgabegesetz“ (Vwgh, Lvwg, Vfgh; die ordentliche Gerichtsbarkeit wurde nicht abgefragt) ergab keinen Rechtssatz (Stand 30. Dezember 2026). Die
 Zählweise der Frist in § 4 Abs 1 ist eine Annahme und keine Auslegung. Ein Rechtssatz zu § 1 Abs 1 Z 2a oder § 4 Abs 1 fehlt.
 
 ## Spannungen
@@ -43,15 +43,18 @@ Spannung im Sinne des Abschnitts, weil kein Rechtssatz sie entscheidet.
 ## Geltungsbeginn
 
 Die Fassung gilt ab dem 24. November 2009 (`fassungStichtag`). Davor antworten die Funktionen mit `offen`. Das Gesetz selbst gilt
-seit dem 5. Dezember 1998 (`Fassungsübersicht`); die Vorfassung der Paragraphen ist nicht gelesen.
+seit dem 5. Dezember 1998 (RIS, Fassungsübersicht); die Vorfassung der Paragraphen ist nicht gelesen. Ob die heutige
+Fassung des § 4 Abs 1 auch Übereignungen vor dem 24. November 2009 erfasst, ist nicht geklärt; `befreiungFrist` antwortet für sie
+`offen`.
 
 ## Befunde
 
 * **Ohne Bundeseigentum keine Rückgabe.** Die Voraussetzung „sich noch im Eigentum des Bundes befinden“ gilt in jeder Ziffer
   des § 1 Abs 1 und steht vor allen Ziffern (`rueckgabefaehig`, `rueckgabefaehig_nein_ohne_bundeseigentum`).
-* **Die Befreiung endet mit dem Jahrestag, nicht mit einem Verfahren.** Nach dem Jahrestag gilt die Ausnahme von § 4 Abs 1
-  nicht mehr (`nein`), am Jahrestag selbst ist sie offen; ob die Übereignung nach § 4 Abs 2 ein Verfahren braucht, ist nicht modelliert (`befreiungFrist`).
-* **Ein Beschluss des Beirats braucht Anwesenheit und Mehrheit.** Fehlt die Hälfte der Mitglieder, kommt kein Beschluss zustande
+* **Die Befreiung endet mit dem Jahrestag, nicht mit einem Verfahren.** Nach dem Jahrestag gilt die Befreiung nicht
+  mehr (`nein`), am Jahrestag selbst ist sie offen (`befreiungFrist`). Die Übereignung nach § 4 Abs 2 (Anzeige an das
+  Bundesdenkmalamt, sechs Wochen) ist nicht gerechnet.
+* **Ein Beschluss des Beirats braucht Anwesenheit und Mehrheit.** Ist weniger als die Hälfte der Mitglieder anwesend, kommt kein Beschluss zustande
   (`beschlossen`); das ist ein `nein` im Sinne von „kein Beschluss“, nicht „gegen die Rückgabe“.
 
 ## Annahmen
@@ -159,7 +162,8 @@ def beschlussfaehig (mitglieder anwesend : Nat) : Bool := mitglieder ≤ 2 * anw
 Enthaltungen sind keine abgegebenen Stimmen). `ja`: der Beschluss kommt zustande. `nein`: er kommt nicht zustande (fehlende
 Beschlussfähigkeit oder keine Mehrheit); das ist kein Votum gegen die Rückgabe. `offen`: unmögliche Eingaben (kein Mitglied,
 mehr Anwesende als Mitglieder, mehr Stimmen als Anwesende) oder Datum vor dem Stichtag.
-Die Finanzprokuratur mit beratender Stimme (§ 3 Abs 2 Z 2) zählt als Mitglied, aber nicht als abgegebene Stimme (Lesart).
+Die Finanzprokuratur mit beratender Stimme (§ 3 Abs 2 Z 2) zählt als Mitglied, aber nicht als abgegebene Stimme (Lesart);
+`ja` und `nein` sind daher ohne ihre beratende Stimme zu zählen.
 Stelle: § 3 Abs 7. -/
 def beschlossen (datum : Datum) (mitglieder anwesend ja nein : Nat) : Wertung :=
   if vorStichtag datum || mitglieder == 0 || mitglieder < anwesend || anwesend < ja + nein then .offen
@@ -210,6 +214,12 @@ theorem beispiel_befreiung_jahrestag :
       befreiung .nein ⟨2010, 6, 15⟩ ⟨2035, 6, 16⟩ = .nein := by
   decide +kernel
 
+/-- Die Ränder der Z 2a und der Stichtage: außerhalb des Zeitraums `nein`, am 8. Mai 1945 `offen`, ein Beschluss vor dem
+24. November 2009 `offen`. -/
+example : ziffer2a ⟨1933, 1, 29⟩ .ja .ja .ja = .nein ∧ ziffer2a ⟨1945, 5, 8⟩ .ja .ja .ja = .offen ∧
+    ziffer2a ⟨1945, 5, 9⟩ .ja .ja .ja = .nein ∧ beschlossen ⟨2009, 11, 23⟩ 8 4 3 1 = .offen ∧
+    beschlossen ⟨2009, 11, 24⟩ 8 4 3 1 = .ja := by decide +kernel
+
 /-- Vor der Übereignung ist die Frage nicht zu beantworten: `offen`. -/
 example : befreiungFrist ⟨2010, 6, 15⟩ ⟨2010, 6, 14⟩ = .offen := by decide +kernel
 
@@ -221,8 +231,8 @@ theorem lt_asymm_bool (a b : Datum) (h : Datum.lt a b = true) : Datum.lt b a = f
     simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h hb
     omega
 
-/-- Nach dem Jahrestag der Übereignung gilt die Ausnahme nicht mehr, wenn die Übereignung nicht vor dem Stichtag liegt und die
-Handlung nicht vor der Übereignung liegt. Der Satz setzt den Jahrestag voraus: Ohne ihn lieferte die Funktion nie `nein`. -/
+/-- Nach dem Jahrestag der Übereignung ist die Befreiung nicht mehr gegeben (`nein`), wenn die Übereignung nicht vor dem Stichtag
+liegt und die Handlung nicht vor der Übereignung. -/
 theorem befreiung_nach_jahrestag (u t : Datum) (hs : vorStichtag u = false) (hu : Datum.lt t u = false)
     (ht : Datum.lt (u.plusJahre 25) t = true) : befreiungFrist u t = .nein := by
   have h1 : Datum.lt t (u.plusJahre 25) = false := lt_asymm_bool _ _ ht

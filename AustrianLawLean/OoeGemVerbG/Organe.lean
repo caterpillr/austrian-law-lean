@@ -42,17 +42,17 @@ Die Fristen dieses Modells sind Organfristen (Wahl, Sitzung, Vorstandsneuwahl). 
 ## Befunde
 
 * **Lücke COVID-19 2020:** Fristen, deren Lauf den Zeitraum 22. 3. bis 30. 4. 2020 berührt, sind `none`, nicht beantwortet (siehe Abschnitt COVID-19).
-* **Das früheste Ende ist stets der rechnerische Tag** (`ooe_fruehestes_ende_rechnerisch`): Eine Verschiebung kann
-  eine Frist nur verlängern, nie verkürzen. Gilt für alle Fristen dieses Moduls, sofern der Stichtag in der Fassung liegt.
 * **Ob § 33 Abs 2 AVG auf diese Organfristen gilt, sagt das Gesetz nicht:** Das Modell zeigt beide Enden, statt eines zu wählen.
 
 ## Nicht modelliert
 
+* § 5a Abs 1 (Beschlussquoren des Zusammenschlusses), § 17a Abs 2 (Sperre der Auflösung), § 13 (die Regeln gelten auch für
+  Verordnungsverbände) und § 11a (Sitz in Salzburg).
 * § 4 Abs 2 (Inhalt der Vereinbarung, Austritt), § 5 Abs 1 bis 5, § 11 und § 11a (Genehmigung, Auflösung, Länder überschreitende Verbände): Genehmigungs- und
   Verordnungsrecht der Aufsichtsbehörde mit Wertungen (Funktion als Selbstverwaltungskörper, Zweckmäßigkeit). Kein Fristrechnen.
 * § 7 Abs 2 (Parteienproporz: jede Partei im Landtag und Gemeinderat ist vertreten): Die Zurechnung der Vertreter zu den Fraktionen
   ist eine Tatfrage aus den Wahlergebnissen, nicht modelliert.
-* § 8 Abs 1 Satz 1 (Wahl der Mitglieder des Verbandsvorstandes aus der Mitte der Verbandsversammlung, Anwendung der Gemeindeordnung)
+* § 8 Abs 1 Satz 3 (Wahl der Mitglieder des Verbandsvorstandes aus der Mitte der Verbandsversammlung, Anwendung der Gemeindeordnung)
   und § 8 Abs 1a (Fraktionsvertreter mit beratender Stimme): Verweise auf die Oö. Gemeindeordnung 1990, nicht abgebildet.
 * § 10 Abs 1, 2 und 4 (Kostenersatz, Vorauszahlungen, Mahnung durch die Landesregierung): Ermessen und Zahlungsfristen ohne Zahl.
   Die Aufteilung nach § 10 Abs 3 Z 1 bis 3 (Umfang, Finanzkraft, Einwohnerzahl) ist eine Wahl der Vereinbarung und nicht modelliert.
@@ -73,23 +73,27 @@ Titelsuche 'Oö. Gemeindeverbändegesetz' (Vwgh, Lvwg, Vfgh) ohne Rechtssatz (RI
 nicht gemacht; das Ergebnis der Titelsuche ist keine Aussage über Auslegung.
 -/
 
+-- Modultabelle: §§ 5a, 7, 8, 10 Oö. Gemeindeverbändegesetz: Wahl- und Sitzungsfristen, Vorstandsgröße, Vertretung, Einwohnerstichtag | `nachwahlRechtzeitig`, `vorstandGroesseZulaessig`, `einwohnerStichtag`
+
 namespace AustrianLawLean.OoeGemVerbG
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- Die Fassung der § 5a Abs 4, § 7 Abs 1 Satz 3, Abs 1a und 2 sowie § 8 Abs 1 und 3 gilt seit diesem Tag (LGBl. Nr. 94/2018). -/
+/-- Die Fassung der § 5a Abs 4, § 7 Abs 1 Satz 4, Abs 1a und 2 sowie § 8 Abs 1 und 3 gilt seit diesem Tag (LGBl. Nr. 94/2018). -/
 def fassungAb : Datum := ⟨2019, 1, 1⟩
 
 /-- Die Fassung des § 10 Abs 3 mit dem Stichtag 31. Oktober gilt seit diesem Tag (LOO40019936, LGBl. Nr. 52/2019). -/
 def stichtagFassungAb : Datum := ⟨2019, 7, 13⟩
 
-/-- Das Fristende für ein Ereignis am Tag `stichtag` mit dem rechnerischen letzten Tag `rechnerisch`. Liegt das Ereignis vor `fassungAb`
-    oder läuft die Frist durch den COVID-Zeitraum 22. 3. bis 30. 4. 2020, ist das Ende nicht geregelt (`none`). Sonst stehen die beiden Enden fest, wenn der rechnerische Tag kein Werktag ist oder keiner
-    verschoben wird (`am`), und sonst sind sie verschieden (`offen`, rechnerisch und nach § 33 Abs 2 AVG). -/
+/-- Berührt der Lauf der Frist den Zeitraum 22. 3. bis 30. 4. 2020? Geprüft wird das späteste in Betracht kommende Ende, also
+    auch das nach § 33 Abs 2 AVG verschobene (ein Ende am Samstag, 21. 3. 2020 rückt auf Montag, 23. 3. 2020). -/
 def covidBeruehrt (stichtag rechnerisch : Datum) : Bool :=
-  Datum.le stichtag ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ rechnerisch
+  Datum.le stichtag ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ (Fristende.fristendeAvg33 rechnerisch)
 
+/-- Das Fristende für ein Ereignis am Tag `stichtag` mit dem rechnerischen letzten Tag `rechnerisch`. Liegt das Ereignis vor `fassungAb`
+    oder läuft die Frist durch den COVID-Zeitraum 22. 3. bis 30. 4. 2020, ist das Ende nicht geregelt (`none`). Sonst liefert die Funktion den festen Tag (`am`), wenn der rechnerische Tag nicht verschoben wird, andernfalls beide möglichen
+    Enden (`offen`: rechnerisch und nach § 33 Abs 2 AVG). -/
 def ende (stichtag rechnerisch : Datum) : Option Fristende.Ende :=
   if Datum.lt stichtag fassungAb || covidBeruehrt stichtag rechnerisch then none
   else some (Fristende.Ende.aus rechnerisch.toTag (Fristende.fristendeAvg33 rechnerisch).toTag)
@@ -103,10 +107,19 @@ def sitzungFrist (wirksam : Datum) : Option Fristende.Ende :=
 def vertreterNeuwahlFrist (gemeinderatswahl : Datum) : Option Fristende.Ende :=
   ende gemeinderatswahl (gemeinderatswahl.plusMonate 4)
 
-/-- § 7 Abs 2: Ist nach den Wahlen gemäß Abs 1 die Mindestvertretung der Parteien nicht gegeben, ist innerhalb von sechs Wochen (42 Tage)
-    nachträglich ein Vertreter zu wählen. Der Tag `wahlen` ist der Tag der Wahl der Vertreter gemäß Abs 1 (Eingabe), nicht der Gemeinderatswahl: Der Text bestimmt den Fristbeginn so; Lesart nur für den Wahltag, den die Gemeinde meldet. -/
+/-- § 7 Abs 2: Ist die Mindestvertretung der Parteien nach den Wahlen gemäß Abs 1 nicht gegeben, hat die betroffene Gemeinde innerhalb von
+    sechs Wochen nachträglich eine Vertreterin oder einen Vertreter zu wählen. Der Text nennt keinen Anfangstag. Lesart: Gerechnet wird
+    das früheste in Betracht kommende Ende, 42 Tage nach dem Tag `wahlen` der Wahl gemäß Abs 1. Ein späterer Beginn (etwa erst, wenn
+    die Lücke feststeht) ist nicht ausgeschlossen; deshalb gibt `nachwahlRechtzeitig` nie `nein`. -/
 def nachwahlFrist (wahlen : Datum) : Option Fristende.Ende :=
   ende wahlen (wahlen.plusTage 42)
+
+/-- § 7 Abs 2: Bis zum Ende von `nachwahlFrist` ist die Nachwahl unter jeder Lesart des Beginns rechtzeitig (`ja`); danach ist sie
+    `offen`, weil der Text keinen Anfangstag nennt. -/
+def nachwahlRechtzeitig (wahlen tag : Datum) : Option Wertung :=
+  (nachwahlFrist wahlen).map (fun f => match f.rechtzeitig tag.toTag with
+    | .nein => .offen
+    | w => w)
 
 /-- § 8 Abs 3: Die Neuwahl des Verbandsvorstandes ist spätestens innerhalb von sechs Monaten nach jeder allgemeinen Gemeinderatswahl
     vorzunehmen. -/
@@ -118,23 +131,23 @@ def vorstandNeuwahlFrist (gemeinderatswahl : Datum) : Option Fristende.Ende :=
 def rechtzeitig (e : Option Fristende.Ende) (tag : Datum) : Option Wertung :=
   e.map (fun f => f.rechtzeitig tag.toTag)
 
-/-- § 8 Abs 1 Satz 1: Die Gesamtzahl der Mitglieder des Verbandsvorstandes hat zwischen 3 und 9 zu betragen.
+/-- § 8 Abs 1 Satz 2: Die Gesamtzahl der Mitglieder des Verbandsvorstandes hat zwischen 3 und 9 zu betragen.
     `anzahl` ist die in der Vereinbarung festgelegte Zahl (Eingabe); `0` heißt: kein Verbandsvorstand vorgesehen (§ 8 Abs 4), dann `none`. -/
 def vorstandGroesseZulaessig (stichtag : Datum) (anzahl : Nat) : Option Bool :=
   if Datum.lt stichtag fassungAb || decide (anzahl = 0) then none
   else some (decide (3 ≤ anzahl) && decide (anzahl ≤ 9))
 
-/-- § 7 Abs 1 Satz 3: Jede verbandsangehörige Gemeinde muss in der Verbandsversammlung zumindest mit einem Sitz und einer Stimme
+/-- § 7 Abs 1 Satz 4: Jede verbandsangehörige Gemeinde muss in der Verbandsversammlung zumindest mit einem Sitz und einer Stimme
     vertreten sein. `sitzeJeGemeinde` listet die Sitze je Gemeinde (Eingabe). -/
 def jedeGemeindeVertreten (stichtag : Datum) (sitzeJeGemeinde : List Nat) : Option Bool :=
-  if Datum.lt stichtag fassungAb then none
+  if Datum.lt stichtag fassungAb || sitzeJeGemeinde.isEmpty then none
   else some (sitzeJeGemeinde.all (fun s => decide (1 ≤ s)))
 
 /-- § 10 Abs 3 zweiter Satz: Die Einwohnerzahl bestimmt sich nach dem Ergebnis zum Stichtag 31. Oktober des zweitvorangegangenen
-    Kalenderjahres. Für das Kalenderjahr `jahr` ist das der 31. Oktober des Jahres `jahr - 2`. Vor `stichtagFassungAb` ist der
-    Stichtag nicht geregelt (`none`). -/
+    Kalenderjahres. Für das Kalenderjahr `jahr` ist das der 31. Oktober des Jahres `jahr - 2`. Vor `stichtagFassungAb` und für Kalenderjahre vor 2020
+    ist der Stichtag nicht geregelt (`none`). -/
 def einwohnerStichtag (stichtag : Datum) (jahr : Nat) : Option Datum :=
-  if Datum.lt stichtag stichtagFassungAb || decide (jahr < 2) then none
+  if Datum.lt stichtag stichtagFassungAb || decide (jahr < 2020) then none
   else some ⟨jahr - 2, 10, 31⟩
 
 /-! ## Beispiele und Sätze -/
@@ -144,9 +157,9 @@ def einwohnerStichtag (stichtag : Datum) (jahr : Nat) : Option Datum :=
 example : vorstandNeuwahlFrist ⟨2027, 3, 28⟩ = some (Fristende.Ende.am (Datum.toTag ⟨2027, 9, 28⟩)) := by decide +kernel
 
 /-- Beispiel: Vertreter gewählt am Montag, 28. 6. 2027; die Nachwahl nach § 7 Abs 2 endet am Montag, 9. 8. 2027 (fest). -/
-example : rechtzeitig (nachwahlFrist ⟨2027, 6, 28⟩) ⟨2027, 8, 9⟩ = some .ja := by decide +kernel
+example : nachwahlRechtzeitig ⟨2027, 6, 28⟩ ⟨2027, 8, 9⟩ = some .ja := by decide +kernel
 
-example : rechtzeitig (nachwahlFrist ⟨2027, 6, 28⟩) ⟨2027, 8, 10⟩ = some .nein := by decide +kernel
+example : nachwahlRechtzeitig ⟨2027, 6, 28⟩ ⟨2027, 8, 10⟩ = some .offen := by decide +kernel
 
 /-- Beispiel: Vertreterwahl am Samstag, 27. 3. 2027. Die sechs Wochen enden rechnerisch am Samstag, 8. 5. 2027; das Gesetz sagt nicht,
     ob sie auf den Montag, 10. 5. 2027 rücken. Am 10. 5. ist die Frist `offen`, am 11. 5. `nein`. -/
@@ -154,7 +167,7 @@ example : rechtzeitig (nachwahlFrist ⟨2027, 3, 27⟩) ⟨2027, 5, 10⟩ = some
 
 example : rechtzeitig (nachwahlFrist ⟨2027, 3, 27⟩) ⟨2027, 5, 11⟩ = some .nein := by decide +kernel
 
-/-- Beispiel: Vertreterneuwahl nach § 7 Abs 1a: Gemeinderatswahl am Montag, 28. 3. 2027; die vier Monate enden am Mittwoch, 28. 7. 2027 (fest). -/
+/-- Beispiel: Vertreterneuwahl nach § 7 Abs 1a: Gemeinderatswahl am Sonntag, 28. 3. 2027; die vier Monate enden am Mittwoch, 28. 7. 2027 (fest). -/
 example : rechtzeitig (vertreterNeuwahlFrist ⟨2027, 3, 28⟩) ⟨2027, 7, 28⟩ = some .ja := by decide +kernel
 
 example : rechtzeitig (vertreterNeuwahlFrist ⟨2027, 3, 28⟩) ⟨2027, 7, 29⟩ = some .nein := by decide +kernel
@@ -178,10 +191,10 @@ example : vorstandGroesseZulaessig ⟨2027, 1, 1⟩ 10 = some false := by decide
 
 example : vorstandGroesseZulaessig ⟨2027, 1, 1⟩ 3 = some true := by decide +kernel
 
-/-- Beispiel: Eine Gemeinde ohne Sitz verletzt § 7 Abs 1 Satz 3. -/
+/-- Beispiel: Eine Gemeinde ohne Sitz verletzt § 7 Abs 1 Satz 4. -/
 example : jedeGemeindeVertreten ⟨2027, 1, 1⟩ [2, 0, 1] = some false := by decide +kernel
 
-/-- Das früheste Ende ist stets der rechnerische Tag: Eine Verschiebung nach § 33 Abs 2 AVG kann die Frist nur verlängern. -/
+/-- Hilfssatz, entfaltet nur `ende`: Außerhalb des COVID-19-Zeitraums und innerhalb der Fassung ist das früheste Ende der rechnerische Tag. -/
 theorem ooe_fruehestes_ende_rechnerisch (stichtag rechnerisch : Datum)
     (h : Datum.lt stichtag fassungAb = false) (hc : covidBeruehrt stichtag rechnerisch = false) :
     (ende stichtag rechnerisch).map Fristende.Ende.frueh = some rechnerisch.toTag := by

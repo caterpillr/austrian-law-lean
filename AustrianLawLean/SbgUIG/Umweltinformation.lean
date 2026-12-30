@@ -91,14 +91,18 @@ oder „nein“ sind deshalb ohne Rechtsprechungsbeleg.
 * §§ 32 bis 34 (Veröffentlichung, Erleichterung, Amtshilfe): Pflichten ohne Frist.
 * § 26 Abs 2 und § 27 Abs 2 Satz 1 (Beginn bei Präzisierung): Das Modell nimmt als `einlangen` den Tag, an dem der Beginn liegt.
   Ob eine Präzisierung nach dem 22. 12. 2026 ein vorher eingelangtes Begehren in das neue Recht bringt, ist nicht geregelt; der
-  Aufrufer wählt den Tag (Lesart).
+  Aufrufer wählt den Tag (Lesart). War das Begehren am 23. 12. 2026 schon anhängig, sind nach § 52 Abs 19 Z 2 die bisherigen
+  Bestimmungen weiterzuführen; dafür ist der Tag des ursprünglichen Einlangens zu übergeben, der spätere Beginn nach einer
+  Präzisierung ist damit nicht abgebildet.
+* Der Beginn der Frist nach einer Weiterleitung oder Verweisung (§ 24 Abs 4, § 26 Abs 3): nicht geregelt, Eingabe.
+* § 27 Abs 2 Satz 3 als eigene Frist für die Mitteilung der Verlängerung.
 * § 31 Abs 4: Für Angelegenheiten des Datenschutzes im automationsunterstützten Datenverkehr gilt die Bescheidfrist des Abs 1
   nicht. `rechtzeitigBescheid` rechnet sie dort trotzdem; der Aufrufer muss diesen Fall ausschließen.
 * § 52 Abs 2 bis 8 und 11 bis 18: andere Stellen (Umgebungslärm, Umweltschäden, Fassungen anderer Abschnitte). Abs 9 und 10
   sind über `geltungsbeginn` eingebaut, Abs 19 über `inkraftNeuFrist`.
 -/
 
--- Modultabelle: §§ 26, 27, 28, 29, 30, 31 UUIG Salzburg: Fristen für Umweltinformationen, Bescheidfrist, Schranken | `beispiel_fassungsgrenze`, `beispiel_samstag_frist`, `uuig_ueberschreitung_beispiel`
+-- Modultabelle: §§ 26, 27, 28, 29, 30, 31 UUIG Salzburg: Fristen für Umweltinformationen, Bescheidfrist, Schranken | `verlaengerung_kuerzt_nie`, `emission_nur_z1_z4_z5`, `beispiel_samstag_frist`
 
 namespace AustrianLawLean.SbgUIG
 
@@ -142,14 +146,32 @@ def covidOffen (ereignis ende tag : Datum) (r : Wertung.Wertung) : Wertung.Wertu
   offenBis r (beruehrt2020 ereignis ende)
     (Ende.am (verlaengertEntscheidung ereignis ende).toTag) tag
 
-/-- § 27 Abs 1 und 2: ob die Erledigung am Tag `tag` rechtzeitig ist. `verlaengert` ist die Wertung, ob die Frist nach Abs 2
-    Satz 2 wirksam verlängert wurde (Mitteilung nach Satz 3 rechtzeitig): `ja` oder `nein` muss der Aufrufer angeben oder
-    `offen` lassen. Die Verlängerung kann die Grundfrist nur erweitern (`verlaengerung_kuerzt_nie`). -/
+/-- § 27 Abs 2: ob die Erledigung am Tag `tag` in der verlängerten Frist liegt. Der Text sagt nicht, ob der weitere Monat (die weiteren
+    vier Wochen) an das rechnerische Ende der Grundfrist, an deren auf einen Werktag verschobenes Ende oder an das Einlangen anschließt
+    (‚zwei Monate ab Einlangen‘). Gerechnet wird die erste Lesart; reicht eine der beiden anderen noch, ist das Ergebnis statt
+    `nein` `offen`. -/
+def verlaengertRechtzeitig (einlangen tag : Datum) : Wertung.Wertung :=
+  let neu := Datum.le inkraftNeuFrist einlangen
+  let abVerschoben := Fristende.fristendeAvg33 (erledigungsfrist einlangen)
+  let ausVerschobenem := if neu then abVerschoben.plusMonate 1 else abVerschoben.plusTage 28
+  let abEinlangen := if neu then einlangen.plusMonate 2 else einlangen.plusTage 56
+  match Fristende.rechtzeitigMitOderOhneVerschiebung (verlaengerteFrist einlangen) tag with
+  | .nein =>
+    if Fristende.rechtzeitigMitOderOhneVerschiebung ausVerschobenem tag != .nein
+        || Fristende.rechtzeitigMitOderOhneVerschiebung abEinlangen tag != .nein then .offen else .nein
+  | w => w
+
+/-- § 27 Abs 1 und 2: ob die Erledigung am Tag `tag` rechtzeitig ist. `verlaengert` ist die Wertung, ob die Frist nach Abs 2 wirksam
+    verlängert wurde (Umfang oder Komplexität des Begehrens und rechtzeitige Mitteilung mit Gründen nach Satz 3): `ja` oder `nein`
+    gibt der Aufrufer an oder lässt es `offen`. Die Corona-Hemmung wird für die Grundfrist und die verlängerte Frist je für sich
+    geprüft. Die Verlängerung kann die Grundfrist nur erweitern (`verlaengerung_kuerzt_nie`). -/
 def rechtzeitigErledigung (einlangen tag : Datum) (verlaengert : Wertung.Wertung) : Wertung.Wertung :=
   mitFassung einlangen
-    (covidOffen einlangen (verlaengerteFrist einlangen) tag
-      (Wertung.Wertung.oder (Fristende.rechtzeitigMitOderOhneVerschiebung (erledigungsfrist einlangen) tag)
-        (Wertung.Wertung.und verlaengert (Fristende.rechtzeitigMitOderOhneVerschiebung (verlaengerteFrist einlangen) tag))))
+    (Wertung.Wertung.oder
+      (covidOffen einlangen (erledigungsfrist einlangen) tag
+        (Fristende.rechtzeitigMitOderOhneVerschiebung (erledigungsfrist einlangen) tag))
+      (Wertung.Wertung.und verlaengert
+        (covidOffen einlangen (verlaengerteFrist einlangen) tag (verlaengertRechtzeitig einlangen tag))))
 
 /-- § 31 Abs 1: der Bescheid, „spätestens aber zwei Monate nach Einlangen des Informationsbegehrens“. -/
 def rechtzeitigBescheid (einlangen tag : Datum) : Wertung.Wertung :=
@@ -190,7 +212,7 @@ inductive Grund2 where
   | z1 | z2 | z3 | z4 | z5 | z6 | z7 | z8
   deriving DecidableEq, Repr
 
-/-- § 28 Abs 3 Satz 2: Bei Informationen über Emissionen darf nicht aus den Gründen Z 2, 3, 6, 7 und 8 abgelehnt werden; `true`
+/-- § 28 Abs 3 Satz 2 (nur für die Informationen über Emissionen nach § 28 Abs 3, nicht für die Rechnung zu Abs 2 Z 4): Es darf nicht aus den Gründen Z 2, 3, 6, 7 und 8 abgelehnt werden; `true`
     heißt, der Grund bleibt als Ablehnung möglich. -/
 def emissionAblehnbar : Grund2 → Bool
   | .z1 | .z4 | .z5 => true
@@ -247,9 +269,21 @@ theorem verlaengerung_kuerzt_nie (einlangen tag : Datum) (v : Wertung.Wertung)
   unfold rechtzeitigErledigung at h ⊢
   by_cases hm : imModellzeitraum einlangen = true
   · rw [mitFassung_ja hm] at h ⊢
-    exact (covidOffen_ja_iff _ _ _ _).2 (verlaengerung_kuerzt_nie_wertung _ _ _ ((covidOffen_ja_iff _ _ _ _).1 h))
+    exact verlaengerung_kuerzt_nie_wertung _ _ _ h
   · rw [mitFassung_nein (by simpa using hm)] at h
     cases h
+
+/-- Verlängerung beim Monatsende: Begehren vom 31. 1. 2027, verlängert. Die erste Lesart endet am Sonntag, 28. 3. 2027; nach
+    ‚zwei Monate ab Einlangen‘ wäre der 31. 3. 2027 noch rechtzeitig, deshalb `offen`, nicht `nein`. -/
+example : rechtzeitigErledigung ⟨2027, 1, 31⟩ ⟨2027, 3, 31⟩ .ja = .offen := by decide +kernel
+
+/-- Mit Verlängerung ist die Erledigung eines Begehrens vom 11. 1. 2027 am Donnerstag, 11. 3. 2027 rechtzeitig, ohne sie nicht. -/
+example : rechtzeitigErledigung ⟨2027, 1, 11⟩ ⟨2027, 3, 11⟩ .ja = .ja ∧
+    rechtzeitigErledigung ⟨2027, 1, 11⟩ ⟨2027, 3, 11⟩ .nein = .nein := by decide +kernel
+
+/-- Frühjahr 2020: Die Grundfrist eines Begehrens vom 20. 2. 2020 endete vor dem 22. 3. 2020; ohne Verlängerung ist der 30. 3. 2020
+    zu spät. -/
+example : rechtzeitigErledigung ⟨2020, 2, 20⟩ ⟨2020, 3, 30⟩ .nein = .nein := by decide +kernel
 
 /-- Die Wertungen des § 28 Abs 2 Schlussteil, Z 4, in den vier Fällen: beide Gründe fehlen (mitteilen), beide liegen vor
     (nicht mitteilen), sonst offen. -/

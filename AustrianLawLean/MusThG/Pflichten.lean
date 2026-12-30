@@ -65,6 +65,8 @@ Abgefragt am 29. Dezember 2026: Titelsuche „Musiktherapiegesetz“ bei Vwgh, L
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20005868/p29/abs2/satz2: diskriminierungsfreie Rechnungslegung (Maßstab ohne Zahl).
+* §§ 6 Abs 3, 7 Abs 2 (Zuweisung vor der zweiten Behandlung) und 8 (Anstellung, Anordnung, Aufsicht): nicht modelliert.
 * @nicht-modelliert 20005868/p37/abs1: Voraussetzungen der damaligen Eintragung (Antrag bis 1. 7. 2011); nur ihr Ergebnis ist Eingabe.
 * @nicht-modelliert 20005868/p37/abs2: Verfahren der damaligen Eintragung.
 * @nicht-modelliert 20005868/p37/abs3: Umfang der Berechtigung (mitverantwortlich).
@@ -183,6 +185,8 @@ structure Online where
   einvernehmen : Bool
   /-- Synchrone audio- und videobasierte Erbringung. -/
   synchronAudioVideo : Bool
+  /-- Nur fernmündlich (Telefon ohne Bild). -/
+  nurFernmuendlich : Bool
   /-- Berufspflichten, Verschwiegenheit und bestmögliche Barrierefreiheit gewährleistet. -/
   gewaehrleistet : Wertung
 
@@ -192,10 +196,12 @@ def onlineAb : Datum := ⟨2025, 1, 1⟩
 /-- @key 20005868/p27a/abs1
 
 § 27a Abs 1: ob die IT-gestützte oder fernmündliche Leistung von § 27a gedeckt ist (`nein` heißt nur: nicht durch § 27a). Vor dem
-1. 1. 2025 offen. -/
+1. 1. 2025 offen. Für die nur fernmündliche Leistung ist das Ergebnis, soweit sonst alles vorliegt, `offen`: Nach der einen Lesart
+gilt „synchrone audio- und videobasierte“ auch für das Telefon, nach der anderen nennt das Wort „fernmündlich“ eine eigene Form. -/
 def onlineVonParagraph27aGedecktW (o : Online) (tag : Datum) : Wertung :=
   if Datum.le onlineAb tag then
-    und o.notwendig (und (ofBool o.einvernehmen) (und (ofBool o.synchronAudioVideo) o.gewaehrleistet))
+    und o.notwendig (und (ofBool o.einvernehmen)
+      (und (if o.nurFernmuendlich && !o.synchronAudioVideo then offen else ofBool o.synchronAudioVideo) o.gewaehrleistet))
   else offen
 
 /-- @key 20005868/p27a/abs2
@@ -205,12 +211,13 @@ def onlineDokumentationVerletzt (onlineErbracht begruendungDokumentiert : Bool) 
 
 example : einwilligungSteht true false false = true ∧ einwilligungSteht false false true = false ∧
     einwilligungSteht true true false = false ∧ einwilligungSteht false true true = true := by decide
-example : onlineVonParagraph27aGedecktW ⟨ja, true, true, ja⟩ ⟨2026, 1, 1⟩ = ja ∧
-    onlineVonParagraph27aGedecktW ⟨ja, true, false, ja⟩ ⟨2026, 1, 1⟩ = nein ∧
-    onlineVonParagraph27aGedecktW ⟨ja, false, true, ja⟩ ⟨2026, 1, 1⟩ = nein ∧
-    onlineVonParagraph27aGedecktW ⟨offen, true, true, ja⟩ ⟨2026, 1, 1⟩ = offen ∧
-    onlineVonParagraph27aGedecktW ⟨ja, true, true, nein⟩ ⟨2026, 1, 1⟩ = nein ∧
-    onlineVonParagraph27aGedecktW ⟨ja, true, true, ja⟩ ⟨2024, 12, 31⟩ = offen := by decide
+example : onlineVonParagraph27aGedecktW ⟨ja, true, true, false, ja⟩ ⟨2026, 1, 1⟩ = ja ∧
+    onlineVonParagraph27aGedecktW ⟨ja, true, false, false, ja⟩ ⟨2026, 1, 1⟩ = nein ∧
+    onlineVonParagraph27aGedecktW ⟨ja, false, true, false, ja⟩ ⟨2026, 1, 1⟩ = nein ∧
+    onlineVonParagraph27aGedecktW ⟨offen, true, true, false, ja⟩ ⟨2026, 1, 1⟩ = offen ∧
+    onlineVonParagraph27aGedecktW ⟨ja, true, true, false, nein⟩ ⟨2026, 1, 1⟩ = nein ∧
+    onlineVonParagraph27aGedecktW ⟨ja, true, true, false, ja⟩ ⟨2024, 12, 31⟩ = offen ∧
+    onlineVonParagraph27aGedecktW ⟨ja, true, false, true, ja⟩ ⟨2026, 1, 1⟩ = offen := by decide
 example : onlineDokumentationVerletzt true false = true ∧ onlineDokumentationVerletzt true true = false ∧
     onlineDokumentationVerletzt false false = false := by decide
 
@@ -237,7 +244,7 @@ def mindestEinheiten (u : Uebergang) (eintragung beginn : Datum) : Option Nat :=
   if !Datum.le inkrafttreten eintragung || !Datum.le eintragung beginn then none
   else if u = .keiner then some 90
   else if beginn = eintragung then some 180
-  else if Datum.le (eintragung.plusJahre 3) beginn then some 90
+  else if Datum.lt (eintragung.plusJahre 3) beginn then some 90
   else none
 
 /-- Ob die Fortbildung für diesen Zeitraum genügt: die Zahl der Einheiten und `artEntspricht` (regelmäßiger Besuch von
@@ -248,7 +255,7 @@ def fortbildungGenuegtW (u : Uebergang) (eintragung beginn : Datum) (einheiten :
   | none => offen
 
 example : mindestEinheiten .keiner ⟨2015, 1, 1⟩ ⟨2027, 1, 1⟩ = some 90 ∧ mindestEinheiten .p36z7 ⟨2010, 1, 1⟩ ⟨2010, 1, 1⟩ = some 180 ∧
-    mindestEinheiten .p37 ⟨2010, 1, 1⟩ ⟨2010, 1, 1⟩ = some 180 ∧ mindestEinheiten .p37 ⟨2010, 1, 1⟩ ⟨2013, 1, 1⟩ = some 90 ∧
+    mindestEinheiten .p37 ⟨2010, 1, 1⟩ ⟨2010, 1, 1⟩ = some 180 ∧ mindestEinheiten .p37 ⟨2010, 1, 1⟩ ⟨2013, 1, 1⟩ = none ∧ mindestEinheiten .p37 ⟨2010, 1, 1⟩ ⟨2013, 1, 2⟩ = some 90 ∧
     mindestEinheiten .p37 ⟨2010, 1, 1⟩ ⟨2012, 12, 31⟩ = none ∧ mindestEinheiten .keiner ⟨2009, 6, 30⟩ ⟨2027, 1, 1⟩ = none ∧ mindestEinheiten .keiner ⟨2015, 1, 1⟩ ⟨2014, 12, 31⟩ = none := by
   decide +kernel
 example : fortbildungGenuegtW .keiner ⟨2015, 1, 1⟩ ⟨2024, 1, 1⟩ 90 ja = ja ∧
@@ -275,7 +282,7 @@ abgerechnet wird. -/
 def aufklaerungVollstaendig (ablauf risiken alternativen preise direktAbrechnung : Bool) : Bool :=
   ablauf && risiken && alternativen && (direktAbrechnung || preise)
 
-/-- @key 20005868/p29/abs2
+/-- @key 20005868/p29/abs2/satz1
 
 § 29 Abs 2: Rechnungspflicht nach erbrachter Leistung, außer bei direkter Abrechnung. -/
 def rechnungspflicht (leistungErbracht direktAbrechnung : Bool) : Bool := leistungErbracht && !direktAbrechnung

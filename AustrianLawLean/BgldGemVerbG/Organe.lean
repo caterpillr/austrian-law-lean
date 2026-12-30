@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
 
 /-!
-# Bgld. Gemeindeverbandsgesetz: Verbandsversammlung, Wahlfristen, Beschwerde und Kostenaufteilung
+# Bgld. Gemeindeverbandsgesetz: Verbandsversammlung, Wahlfristen und Beschwerde
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -21,7 +21,8 @@ für ein Ereignis davor ist das Ende `none` (‚nicht geregelt in der hier model
 
 * Das Gesetz sagt nicht, wie „sechs Wochen“, „sechs Monate“ und „vier Wochen“ zählen. Angenommen: Der Tag des Ereignisses
   zählt nicht; das Ende ist der gleiche Kalendertag des letzten Monats (`Datum.plusMonate`) bzw. der Tag `n` Tage später
-  (`Datum.plusTage`). Bei § 22 ist der Tag der Zustellung der Ereignistag (Eingabe).
+  (`Datum.plusTage`). Bei § 22 ist der Tag der Zustellung der Ereignistag (Eingabe); welcher Tag als Tag der Einbringung zählt
+  (Postlauf, § 33 Abs 3 AVG), prüft der Aufrufer.
 * Ob ein Fristende auf einen Samstag, Sonntag oder Feiertag rückt, sagt das Gesetz nicht. Das Modell rechnet beide Enden:
   den rechnerischen Tag und den nach § 33 Abs 2 AVG verschobenen (`Fristende.fristendeAvg33`). Dazwischen ist das Ergebnis
   `offen`.
@@ -44,19 +45,17 @@ Die Fristen der § 8 Abs 2 und § 9 Abs 2 sind Organfristen; § 22 ist eine Fris
 * **Lücke COVID-19 2020:** Fristen, deren Lauf den Zeitraum 22. 3. bis 30. 4. 2020 berührt, sind `none`, nicht beantwortet (siehe Abschnitt COVID-19).
 * **Ob § 33 Abs 2 AVG auf die Beschwerde nach § 22 gilt, ist offen:** Der Text sagt dazu nichts; die Verbandsbehörde und die
   Verfahrensart sind nicht am RIS nachgelesen. Das Modell zeigt deshalb beide Enden (offene Lesart).
-* **Das früheste Ende ist stets der rechnerische Tag** (`bgld_fruehestes_ende_rechnerisch`): Eine Verschiebung verlängert eine
-  Frist nur.
-* **Die Verbandsversammlung hat mindestens neun Gemeindevertreter,** wenn der Vorstand zu bestellen ist (§ 8 Abs 1 Satz 3).
+* **Die Verbandsversammlung hat mindestens neun Gemeindevertreter,** wenn der Vorstand zu bestellen ist (§ 8 Abs 1 Satz 4).
   Ob ein Vorstand zu bestellen ist, ist eine Eingabe (§ 7 Abs 3 lässt ihn entfallen).
 
 ## Nicht modelliert
 
 * § 2 bis § 6 (Bildung durch Vereinbarung oder Verordnung, Satzung, Name und Sitz) und § 4 Abs 4 (Genehmigung der
   Aufsichtsbehörde mit der Wertung „zweckmäßig“): Wertungen und Verwaltungsakte, keine Frist.
-* § 8 Abs 2 Satz 1 zweiter Teil (Ersatzmitglieder bis zur Neuwahl im Amt): Fortdauer der Funktion, nicht als Frist modelliert.
+* § 8 Abs 2 Satz 2 (Ersatzmitglieder bis zur Neuwahl im Amt): Fortdauer der Funktion, nicht als Frist modelliert.
 * § 8 Abs 4 (Aufgaben der Verbandsversammlung), § 9 Abs 4 und § 10 (Aufgaben von Obmann und Vorstand): Zuständigkeiten ohne Zahl.
 * § 8 Abs 4 lit h, § 8 Abs 6 (Aufwandsentschädigung und Ersatz des Verdienstentgangs): Höhen werden beschlossen, nicht gesetzt.
-* § 8 Abs 1 Satz 1 (Vertretung jeder Gemeinde): die Sitzzahl je Gemeinde ist eine Eingabe; die Wahl der Gemeindevertreter nach
+* § 8 Abs 1 Satz 3 (Vertretung jeder Gemeinde): die Sitzzahl je Gemeinde ist eine Eingabe; die Wahl der Gemeindevertreter nach
   der Gemeindeordnung ist nicht modelliert.
 * § 9 Abs 1 (Vorstand: Obmann, Stellvertreter und mindestens drei weitere Mitglieder, also mindestens fünf) und § 9 Abs 3
   (Ersatzwahl): nicht modelliert; die Mitgliederzahl ist kein Maß der Fristen.
@@ -78,6 +77,8 @@ Titelsuche 'Bgld. Gemeindeverbandsgesetz' (Vwgh, Lvwg, Vfgh) ohne Rechtssatz (RI
 gemacht; das Ergebnis der Titelsuche ist keine Aussage über Auslegung.
 -/
 
+-- Modultabelle: §§ 1 Abs 3, 8, 9, 22 Bgld. Gemeindeverbandsgesetz: Mindestbesetzung der Verbandsversammlung, Wahlfristen, Beschwerdefrist | `beschwerdeFrist`, `versammlungMindestbesetzung`
+
 namespace AustrianLawLean.BgldGemVerbG
 
 open AustrianLawLean.Grundlagen
@@ -86,12 +87,14 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 /-- Fassung des § 22 (Beschwerde) seit 1. 1. 2014 (LGBl. Nr. 79/2013). -/
 def beschwerdeFassungAb : Datum := ⟨2014, 1, 1⟩
 
-/-- Das Fristende für ein Ereignis am Tag `stichtag` mit dem rechnerischen letzten Tag `rechnerisch`, wenn die Fassung ab
-    `fassung` gilt. Davor ist das Ende nicht geregelt (`none`). Sonst stehen die beiden Enden fest, wenn der rechnerische Tag
-    kein Werktag ist oder nicht verschoben wird (`am`), und sonst sind sie verschieden (`offen`). -/
+/-- Berührt der Lauf der Frist den Zeitraum 22. 3. bis 30. 4. 2020? Geprüft wird das späteste in Betracht kommende Ende, also
+    auch das nach § 33 Abs 2 AVG verschobene (ein Ende am Samstag, 21. 3. 2020 rückt auf Montag, 23. 3. 2020). -/
 def covidBeruehrt (stichtag rechnerisch : Datum) : Bool :=
-  Datum.le stichtag ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ rechnerisch
+  Datum.le stichtag ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ (Fristende.fristendeAvg33 rechnerisch)
 
+/-- Das Fristende für ein Ereignis am Tag `stichtag` mit dem rechnerischen letzten Tag `rechnerisch`, wenn die Fassung ab
+    `fassung` gilt. Davor ist das Ende nicht geregelt (`none`), ebenso bei Berührung des COVID-19-Zeitraums. Sonst liefert die Funktion den festen Tag
+    (`am`), wenn der rechnerische Tag nicht verschoben wird, andernfalls beide möglichen Enden (`offen`: rechnerisch und nach § 33 Abs 2 AVG). -/
 def ende (fassung stichtag rechnerisch : Datum) : Option Fristende.Ende :=
   if Datum.lt stichtag fassung || covidBeruehrt stichtag rechnerisch then none
   else some (Fristende.Ende.aus rechnerisch.toTag (Fristende.fristendeAvg33 rechnerisch).toTag)
@@ -116,11 +119,11 @@ def beschwerdeFrist (zustellung : Datum) : Option Fristende.Ende :=
 def rechtzeitig (e : Option Fristende.Ende) (tag : Datum) : Option Wertung :=
   e.map (fun f => f.rechtzeitig tag.toTag)
 
-/-- § 8 Abs 1 Satz 1 und 3: Jede verbandsangehörige Gemeinde ist mit wenigstens einer Stimme vertreten; ist ein Verbandsvorstand zu
+/-- § 1 Abs 3 und § 8 Abs 1 Satz 3 und 4: Ein Verband besteht aus zwei oder mehreren Gemeinden; jede verbandsangehörige Gemeinde ist mit wenigstens einer Stimme vertreten; ist ein Verbandsvorstand zu
     bestellen, besteht die Verbandsversammlung aus zumindest neun Gemeindevertretern. `vorstandBestellt` und `sitzeJeGemeinde`
-    sind Eingaben (kein Standardwert). -/
-def versammlungZulaessig (vorstandBestellt : Bool) (sitzeJeGemeinde : List Nat) : Bool :=
-  sitzeJeGemeinde.all (fun s => decide (1 ≤ s)) && (!vorstandBestellt || decide (9 ≤ sitzeJeGemeinde.sum))
+    sind Eingaben (kein Standardwert). Geprüft werden nur diese drei Bedingungen, nicht die übrige Zusammensetzung. -/
+def versammlungMindestbesetzung (vorstandBestellt : Bool) (sitzeJeGemeinde : List Nat) : Bool :=
+  decide (2 ≤ sitzeJeGemeinde.length) && sitzeJeGemeinde.all (fun s => decide (1 ≤ s)) && (!vorstandBestellt || decide (9 ≤ sitzeJeGemeinde.sum))
 
 /-! ## Beispiele und Sätze -/
 
@@ -145,14 +148,14 @@ example : vorstandNeuwahlFrist ⟨2027, 3, 28⟩ = some (Fristende.Ende.am (Datu
 
 /-- Beispiel: Ein Vorstand mit einer Verbandsversammlung aus neun Gemeindevertretern (je eine Stimme aus neun Gemeinden) ist zulässig,
     mit acht Gemeindevertretern nicht. -/
-example : versammlungZulaessig true [1, 1, 1, 1, 1, 1, 1, 1, 1] = true := by decide +kernel
+example : versammlungMindestbesetzung true [1, 1, 1, 1, 1, 1, 1, 1, 1] = true := by decide +kernel
 
-example : versammlungZulaessig true [2, 2, 2, 2] = false := by decide +kernel
+example : versammlungMindestbesetzung true [2, 2, 2, 2] = false := by decide +kernel
 
 /-- Beispiel: Ohne Vorstand genügen zwei Gemeinden mit je einer Stimme. -/
-example : versammlungZulaessig false [1, 1] = true := by decide +kernel
+example : versammlungMindestbesetzung false [1, 1] = true := by decide +kernel
 
-/-- Das früheste Ende ist stets der rechnerische Tag: Eine Verschiebung nach § 33 Abs 2 AVG kann die Frist nur verlängern. -/
+/-- Hilfssatz, entfaltet nur `ende`: Außerhalb des COVID-19-Zeitraums und innerhalb der Fassung ist das früheste Ende der rechnerische Tag. -/
 theorem bgld_fruehestes_ende_rechnerisch (fassung stichtag rechnerisch : Datum)
     (h : Datum.lt stichtag fassung = false) (hc : covidBeruehrt stichtag rechnerisch = false) :
     (ende fassung stichtag rechnerisch).map Fristende.Ende.frueh = some rechnerisch.toTag := by
