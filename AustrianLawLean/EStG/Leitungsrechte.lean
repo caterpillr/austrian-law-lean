@@ -5,7 +5,8 @@ import AustrianLawLean.EStG.Abzugsteuer
 /-!
 # Abzugsteuer auf Entgelte für Leitungsrechte und Hochwasserschutz (§ 107 EStG 1988)
 
-Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 107 (`NOR40263377`).
+Fassung: RIS, geltende Fassung vom 30. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 107 (`NOR40282709`).
+Zitate ohne Änderungsvermerk wurden am 15. Dezember 2026 gelesen, damals: § 107 `NOR40263377`.
 
 Einkünfte aus der Einräumung von Leitungsrechten an Infrastrukturbetreiber und von Rechten für Hochwasserschutzanlagen unterliegen einer Abzugsteuer von 10 % und sind mit ihr grundsätzlich abgegolten; auf Antrag gilt die Regelbesteuerung.
 Das Modul ergänzt `EStG.Abzugsteuer` (Abzugsteuer bei beschränkter Steuerpflicht, §§ 99 bis 101): Die Haftung des Abzugsverpflichteten und die ausnahmsweise Vorschreibung an den Empfänger (Abs 6, Abs 10) haben denselben Wortlaut wie § 100 Abs 2 und 3, deshalb wird
@@ -18,7 +19,7 @@ Zitate:
   * § 107 Abs 1 Z 2 Satz 1: „dem einem Rechtsträger gemäß Abs. 2 Z 2 eingeräumten Recht, Grund und Boden nach Maßgabe der Bestimmungen des Wasserrechtsgesetzes – WRG 1959, BGBl. Nr. 215/1959, zur Abwehr von Hochwasserschäden durch Retentionsflächen, Retentionsanlagen und Schutz- und Regulierungswasserbauten (Hochwasserschutzanlagen) im öffentlichen Interesse (Abs. 3 Z 2) zu nutzen,“
   * § 107 Abs 1 Schlussteil: „unterliegen einer Abzugsteuer und sind bei der Berechnung der Einkommensteuer des von der Rechtseinräumung unmittelbar betroffenen Grundstückseigentümers oder -bewirtschafters weder beim Gesamtbetrag der Einkünfte noch beim Einkommen (§ 2 Abs. 2) zu berücksichtigen, sofern nicht die Regelbesteuerung (Abs. 11) beantragt wird.“
   * § 107 Abs 2 Z 1 Satz 1: „Infrastrukturbetreiber sind:“
-  * § 107 Abs 2 Z 1 lit a: „Elektrizitätsunternehmen (§ 7 Abs. 1 Z 11 Elektrizitätswirtschafts- und -organisationsgesetz 2010 – ElWOG 2010, BGBl. I Nr. 110/2010);“
+  * § 107 Abs 2 Z 1 lit a: „Elektrizitätsunternehmen (§ 6 Abs. 1 Z 29 Elektrizitätswirtschaftsgesetz – ElWG, BGBl. I Nr. 91/2025);“
   * § 107 Abs 2 Z 1 lit b: „Erdgasunternehmen (§ 7 Abs. 1 Z 16 Gaswirtschaftsgesetz 2011 – GWG 2011, BGBl. I Nr. 107/2011);“
   * § 107 Abs 2 Z 1 lit c: „dem Mineralrohstoffgesetz – MinroG, BGBl. I Nr. 38/1999, unterliegende Unternehmen, die Leitungsanlagen zum Zwecke des Transportes gasförmiger oder flüssiger Kohlenwasserstoffe betreiben;“
   * § 107 Abs 2 Z 1 lit d: „Fernwärmeversorgungsunternehmen; das sind Unternehmen, die zum Zwecke der entgeltlichen Versorgung Dritter Anlagen zur Erzeugung, Leitung und Verteilung von Fernwärme (Fernwärmeanlagen) betreiben.“
@@ -29,7 +30,7 @@ Zitate:
   * § 107 Abs 2 Z 2 lit d: „juristische Personen des Privatrechts, an denen eine Körperschaft gemäß lit. a bis c mehrheitlich beteiligt ist und deren Zweck die Errichtung oder der Betrieb einer Hochwasserschutzanlage ist;“
   * § 107 Abs 2 Z 2 lit e: „Elektrizitätsunternehmen (Z 1 lit. a).“
   * § 107 Abs 3 Satz 1: „Die Nutzung von Grund und Boden liegt unter folgenden Voraussetzungen im öffentlichen Interesse:“
-  * § 107 Abs 3 Z 1: „Bei Maßnahmen im Zusammenhang mit der Einräumung von Leitungsrechten (Abs. 1 Z 1), wenn diese von Infrastrukturbetreibern zur Errichtung und zum Betrieb von ober- oder unterirdischen Leitungen insbesondere nach Maßgabe der Bestimmungen des ELWOG 2010, des GWG 2011 oder des MinroG durchgeführt werden.“
+  * § 107 Abs 3 Z 1: „Bei Maßnahmen im Zusammenhang mit der Einräumung von Leitungsrechten (Abs. 1 Z 1), wenn diese von Infrastrukturbetreibern zur Errichtung und zum Betrieb von ober- oder unterirdischen Leitungen insbesondere nach Maßgabe der Bestimmungen des ElWG, des GWG 2011 oder des MinroG durchgeführt werden.“
   * § 107 Abs 3 Z 2: „Bei Maßnahmen zur Abwehr von Hochwasserschäden (Abs. 1 Z 2), wenn die Dienstbarkeit von der Wasserrechtsbehörde zwangsweise eingeräumt wurde oder eingeräumt hätte werden können, weil dies überwiegende Vorteile im allgemeinen Interesse erwarten lässt (§ 63 lit. b WRG 1959).“
   * § 107 Abs 4 Satz 1: „Bemessungsgrundlage für die Abzugsteuer ist der bezahlte Betrag vor Berücksichtigung der Abzugsteuer, unabhängig davon, ob und in welchem Umfang dieser Betrag die Rechtseinräumung, die Abgeltung einer gemäß § 3 Abs. 1 Z 33 steuerfreien Wertminderung oder sonstige Zahlungen (z. B. Entschädigungen für Ertragsausfälle, Wirtschaftserschwernisse, Wegebenützung, für eine temporäre Nutzung einer Liegenschaft als Lagerplatz, für die Abgeltung von Räumungskosten und Folgeschäden oder für Ausgleichs- und Ersatzmaßnahmen) betrifft.“
   * § 107 Abs 4 Satz 2: „Die Umsatzsteuer ist nicht Teil der Bemessungsgrundlage.“
@@ -93,6 +94,8 @@ Keine belegte Spannung zwischen Wortlaut und Rechtsprechung (keine Rechtsprechun
 * @nicht-modelliert p107/abs7/satz3: Organisationsnorm: Zahlt eine andere dafür zuständige Einrichtung, kann diese einbehalten, abführen und anmelden; keine Zahl, Frist oder Ausnahme über die Frist des Satzes 2 hinaus
 * @nicht-modelliert p107/abs8/satz1: Anmeldung: Inhalt (Empfänger und Steuerbeträge) und elektronische Form; die Frist ist in `anmeldungRechtzeitig` modelliert
 * @nicht-modelliert p107/abs8/satz2: Verordnungsermächtigung für den weiteren Inhalt der Anmeldung und das Verfahren der elektronischen Übermittlung
+
+**Änderung BGBl. I Nr. 129/2026** (§ 107, `NOR40282709`, seit 29. Dezember 2026): Die Verweise auf das Elektrizitätswirtschaftsgesetz (ElWG, BGBl. I Nr. 91/2025) ersetzen jene auf das ElWOG 2010; die Rechnung bleibt.
 
 Keine Rechtsauskunft. Siehe README.
 -/

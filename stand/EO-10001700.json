@@ -194,7 +194,8 @@
       "dateien": [
         "AustrianLawLean/EO/Gewaltschutz.lean",
         "AustrianLawLean/EO/Gewaltschutz382b.lean",
-        "AustrianLawLean/Faelle/StreitInDerWohnung.lean"
+        "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
+        "AustrianLawLean/StPO/DiagrammOpfer.lean"
       ]
     },
     {
@@ -212,7 +213,8 @@
         "AustrianLawLean/EO/Gewaltschutz382b.lean",
         "AustrianLawLean/EO/Verfuegungsbewilligung391.lean",
         "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
-        "AustrianLawLean/Fragen/Gewaltschutz.lean"
+        "AustrianLawLean/Fragen/Gewaltschutz.lean",
+        "AustrianLawLean/StPO/DiagrammOpfer.lean"
       ],
       "historisch": [
         "NOR12041163",
@@ -7484,7 +7486,8 @@
       "dateien": [
         "AustrianLawLean/EO/Kontenpfaendung422.lean",
         "AustrianLawLean/EO/Verfuegungsgericht387.lean",
-        "site/gerichte.md"
+        "site/gerichte.md",
+        "AustrianLawLean/StPO/DiagrammOpfer.lean"
       ]
     },
     {

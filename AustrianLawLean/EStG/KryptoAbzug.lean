@@ -4,8 +4,9 @@ import AustrianLawLean.KryptowaehrungsVO.Anschaffungskosten
 /-!
 # Kapitalertragsteuer auf Kryptowährungen (§§ 93, 95 EStG 1988; § 124b Z 384 lit d)
 
-Fassung: RIS, geltende Fassung am 5. Dezember 2026. EStG 1988 § 93 (`NOR40254915`), § 95
-(`NOR40274900`), § 124b (`NOR40280839`); Kryptowährungsverordnung § 1 (`NOR40248953`).
+Fassung: RIS, geltende Fassung am 30. Dezember 2026. EStG 1988 § 93 (`NOR40282706`), § 95
+(`NOR40274900`), § 124b (`NOR40282710`); Kryptowährungsverordnung § 1 (`NOR40248953`).
+Zitate ohne Änderungsvermerk wurden am 5. Dezember 2026 gelesen, damals: § 93 `NOR40254915`, § 124b `NOR40280839`.
 
 Zitate:
 * **§ 93 Abs 2 Z 3 EStG:** „Inländische Einkünfte aus Kapitalvermögen liegen vor: […] 3. a) Bei laufenden Einkünften aus Kryptowährungen (§ 27 Abs. 4a in Verbindung mit

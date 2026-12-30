@@ -1,0 +1,21 @@
+digraph "Zaun oder Mauer im Burgenland" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Zaun oder Mauer im Burgenland"; labelloc=t; fontname="Helvetica";
+  "zn0" [label="Sicher keine Schutzzone und\nkein geschütztes Ortsbild?", URL="docs/AustrianLawLean/BgldBauG/Querschnitt.html#AustrianLawLean.BgldBauG.verfahren", tooltip="Sicher keine Schutzzone und kein geschütztes Ortsbild?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40020734/LBG40020734.html", fillcolor="#dbe9f7"];
+  "zn1" [label="Hält es sicher keine Erde\nzurück (keine Stützmauer)?", URL="docs/AustrianLawLean/BgldBauG/Querschnitt.html#AustrianLawLean.BgldBauG.verfahren", tooltip="Hält es sicher keine Erde zurück (keine Stützmauer)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40020734/LBG40020734.html", fillcolor="#f2f2f2"];
+  "zn2" [label="Höhe höchstens 2 m?", URL="docs/AustrianLawLean/BgldBauG/Querschnitt.html#AustrianLawLean.BgldBauG.verfahren", tooltip="Höhe höchstens 2 m?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40020734/LBG40020734.html", fillcolor="#f2f2f2"];
+  "zn3" [label="Gemauerter Sockel höchstens\n1 m hoch (auch: kein Sockel)?", URL="docs/AustrianLawLean/BgldBauG/Querschnitt.html#AustrianLawLean.BgldBauG.verfahren", tooltip="Gemauerter Sockel höchstens 1 m hoch (auch: kein Sockel)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40020734/LBG40020734.html", fillcolor="#f2f2f2"];
+  "zn-mit" [label="Schriftliche\nMitteilung samt\nUnterlagen an die\nBaubehörde, mindestens\n14 Tage vor Baubeginn.\nNur wenn baupolizeiliche\nInteressen nicht\nwesentlich betroffen\nsind.", URL="docs/AustrianLawLean/BgldBauG/Querschnitt.html#AustrianLawLean.BgldBauG.verfahren", tooltip="Schriftliche Mitteilung samt Unterlagen an die Baubehörde, mindestens 14 Tage vor Baubeginn. Nur wenn baupolizeiliche Interessen nicht wesentlich betroffen sind.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40020734/LBG40020734.html", fillcolor="#d0d0d0", peripheries=2];
+  "zn-offen" [label="Offen: Noch nicht\nbeginnen, erst\ndas Bauamt fragen.", URL="docs/AustrianLawLean/BgldBauG/Querschnitt.html#AustrianLawLean.BgldBauG.verfahren", tooltip="Offen: Noch nicht beginnen, erst das Bauamt fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40020734/LBG40020734.html", fillcolor="#d0d0d0", peripheries=2];
+  "zn-offen2" [label="Offen: Noch nicht\nbeginnen.\nErst das Bauamt fragen.", URL="docs/AustrianLawLean/BgldBauG/Querschnitt.html#AustrianLawLean.BgldBauG.verfahren", tooltip="Offen: Noch nicht beginnen. Erst das Bauamt fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40020734/LBG40020734.html", fillcolor="#d0d0d0", peripheries=2];
+  "zn0" -> "zn1" [label="ja"];
+  "zn1" -> "zn2" [label="ja"];
+  "zn2" -> "zn3" [label="ja"];
+  "zn3" -> "zn-mit" [label="ja"];
+  "zn3" -> "zn-offen" [label="nein oder\nweiß nicht"];
+  "zn2" -> "zn-offen" [label="nein oder\nweiß nicht"];
+  "zn1" -> "zn-offen2" [label="nein oder\nweiß nicht"];
+  "zn0" -> "zn-offen" [label="nein oder\nweiß nicht"];
+}

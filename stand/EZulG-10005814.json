@@ -1,0 +1,125 @@
+{
+  "gesetzesnummer": "10005814",
+  "indizes": [
+    "43/02 Leistungsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "EZulG",
+      "gesetzesnummer": "10005814",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40274731",
+      "hash": "sha256:88296ea12654af2945777068f49a9d0ed20e0cda1237ca2bde5a94611188f2e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/EZulG/Einsatzzulage.lean"
+      ]
+    },
+    {
+      "kurz": "EZulG",
+      "gesetzesnummer": "10005814",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40172089",
+      "hash": "sha256:88717b5833774c4679efd55630787e15856f4605a5198145fd9a33c2d5d57941",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/EZulG/Einsatzzulage.lean"
+      ]
+    },
+    {
+      "kurz": "EZulG",
+      "gesetzesnummer": "10005814",
+      "art": "§",
+      "nummer": "2a",
+      "dokumentnummer": "NOR40172090",
+      "hash": "sha256:3743eb3581c776d0ae1c31214309fc82cec8329a5dd16fea8dbc263a5f0913d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/EZulG/Einsatzzulage.lean"
+      ]
+    },
+    {
+      "kurz": "EZulG",
+      "gesetzesnummer": "10005814",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12063833",
+      "hash": "sha256:79877023384f8da8ee4e6a0da79271dfb6c5e5c9de2f5c38dae4e8ae4b956432",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/EZulG/Einsatzzulage.lean"
+      ]
+    },
+    {
+      "kurz": "EZulG",
+      "gesetzesnummer": "10005814",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40048895",
+      "hash": "sha256:907bb7b39a9dfef19af0baf27c496131a73a34d762f804b5c45307556f57e37b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/EZulG/Einsatzzulage.lean"
+      ]
+    },
+    {
+      "kurz": "EZulG",
+      "gesetzesnummer": "10005814",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40274722",
+      "hash": "sha256:636e16757032585e4ab05dca3e724e59626f48e8d32b76044ca606480f2dd336",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/EZulG/Einsatzzulage.lean"
+      ]
+    },
+    {
+      "kurz": "EZulG",
+      "gesetzesnummer": "10005814",
+      "art": "§",
+      "nummer": "7a",
+      "dokumentnummer": "NOR40172093",
+      "hash": "sha256:d6125945ef2df9ea050b389e9e42bb29b0b5c37965679357356b6d3f6a1a35e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/EZulG/Einsatzzulage.lean"
+      ]
+    },
+    {
+      "kurz": "EZulG",
+      "gesetzesnummer": "10005814",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40017102",
+      "hash": "sha256:6ff3556cff90c5c6101c04dcf92dd8c8350b8709adc1a6e442ebd570150645fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/EZulG/Einsatzzulage.lean"
+      ]
+    },
+    {
+      "kurz": "EZulG",
+      "gesetzesnummer": "10005814",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40274723",
+      "hash": "sha256:dc5edcb194f567384f9bca8ef9069895cda6199bb48ea36bc265b3daa43d1183",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/EZulG/Einsatzzulage.lean"
+      ]
+    }
+  ]
+}

@@ -33,7 +33,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 **Art:** Novelle
 
 **Wortlaut:** § 53 Abs 1 Z 2 (`NOR40168087`) lässt die Bewilligung nur Gewerbetreibenden zu, „auf die nicht die Buchführungspflichten des § 189 Abs. 1 Z 2 UGB zutreffen“. Z 2 war bis 19. Juli 2015 die Umsatzschwelle von
-700 000 Euro (`NOR40114059`). Heute nennt Z 2 eingetragene Personengesellschaften ohne natürliche Person als unbeschränkt haftenden Gesellschafter; die Schwelle steht in Z 3 (`NOR40275554`).
+700 000 Euro (`NOR40114059`). Heute nennt Z 2 eingetragene Personengesellschaften ohne natürliche Person als unbeschränkt haftenden Gesellschafter; die Schwelle steht in Z 3 (`NOR40275554`, für Geschäftsjahre ab 2027 `NOR40283046` mit einer Million Euro).
 
 **Modell:** `ausschlussBuchfuehrung` rechnet beide Lesarten und gibt nur dort ja oder nein, wo sie gleich antworten, sonst `offen`.
 

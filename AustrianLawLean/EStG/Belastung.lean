@@ -111,6 +111,8 @@ abgerundet.
 * Der Grad der Behinderung und seine Bescheinigung (§ 35 Abs 2), die Aufteilung bei mehreren
   Berechtigten (Abs 4), mehrere Arbeitgeber (Abs 6) und die Datenübermittlung (Abs 8).
 
+**Ab 1. Jänner 2027** (BGBl. I Nr. 129/2026, § 124b Z 505 und 509): § 34 Abs 4 nennt 7 579 Euro, § 35 Abs 1 und 7 sprechen nur noch von „Behinderung“. Die Grenze des Partners ist im Modell Eingabe.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 

@@ -627,7 +627,7 @@ def uebermittlung281aPflicht (einreichfristEnde : Datum) : Bool := Datum.lt ⟨2
 
 /-- § 906 Abs 58 Satz 2: Für den Eintritt und den Entfall der Rechtsfolgen des § 189 Abs 1 Z 3 gelten die neuen Werte auch für
     Beobachtungszeiträume vor dem 1. Jänner 2027, wenn das Geschäftsjahr, um dessen Rechtsfolgen es geht, am oder nach dem 1. Jänner
-    2027 beginnt (Satz 1). Die Werte selbst (§ 189 in der neuen Fassung) rechnet dieses Modul nicht.
+    2027 beginnt (Satz 1). Die Werte selbst (§ 189 in der neuen Fassung) rechnet `UGB.Rechnungslegung.pflicht`, nicht dieses Modul.
 
 @key 10001702/p906/abs58/satz2 -/
 def neueSchwellenwerteAuchFuerFruehereBeobachtung (beginnGeschaeftsjahr : Datum) : Bool :=

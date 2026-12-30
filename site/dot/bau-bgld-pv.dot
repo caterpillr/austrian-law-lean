@@ -1,0 +1,27 @@
+digraph "Solaranlage (Photovoltaik) im Burgenland" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Solaranlage (Photovoltaik) im Burgenland"; labelloc=t; fontname="Helvetica";
+  "pv0" [label="Höchstens 20 kW\nSpitzenleistung?", URL="docs/AustrianLawLean/BgldBauG/Querschnitt.html#AustrianLawLean.BgldBauG.verfahren", tooltip="Höchstens 20 kW Spitzenleistung?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40027879/LBG40027879.html", fillcolor="#dbe9f7"];
+  "pv1" [label="Auf einem Gebäude der\nGebäudeklasse 1, 2 oder 3\n(Planer fragen)?", URL="docs/AustrianLawLean/BgldBauG/Querschnitt.html#AustrianLawLean.BgldBauG.verfahren", tooltip="Auf einem Gebäude der Gebäudeklasse 1, 2 oder 3 (Planer fragen)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40027879/LBG40027879.html", fillcolor="#f2f2f2"];
+  "pv2" [label="Flach aufliegend oder\neingefügt oder höchstens 15\nGrad schräg gestellt,\nhöchstens 30 cm über der\nDachdeckung?", URL="docs/AustrianLawLean/BgldBauG/Querschnitt.html#AustrianLawLean.BgldBauG.verfahren", tooltip="Flach aufliegend oder eingefügt oder höchstens 15 Grad schräg gestellt, höchstens 30 cm über der Dachdeckung?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40027879/LBG40027879.html", fillcolor="#f2f2f2"];
+  "pv3" [label="Braucht die Anlage eine\nGenehmigung nach dem\nElektrizitätsgesetz\n(Installateur fragen)?", URL="docs/AustrianLawLean/BgldBauG/Querschnitt.html#AustrianLawLean.BgldBauG.verfahren", tooltip="Braucht die Anlage eine Genehmigung nach dem Elektrizitätsgesetz (Installateur fragen)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40027879/LBG40027879.html", fillcolor="#f2f2f2"];
+  "pv4" [label="Braucht die Anlage eine\nGenehmigung nach dem\nElektrizitätsgesetz\n(Installateur fragen)?", URL="docs/AustrianLawLean/BgldBauG/Querschnitt.html#AustrianLawLean.BgldBauG.verfahren", tooltip="Braucht die Anlage eine Genehmigung nach dem Elektrizitätsgesetz (Installateur fragen)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40027879/LBG40027879.html", fillcolor="#f2f2f2"];
+  "pv5" [label="Braucht die Anlage eine\nGenehmigung nach dem\nElektrizitätsgesetz\n(Installateur fragen)?", URL="docs/AustrianLawLean/BgldBauG/Querschnitt.html#AustrianLawLean.BgldBauG.verfahren", tooltip="Braucht die Anlage eine Genehmigung nach dem Elektrizitätsgesetz (Installateur fragen)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40027879/LBG40027879.html", fillcolor="#f2f2f2"];
+  "pv-frei" [label="Kein Bauverfahren.\nElektrizitätsrecht und\nNetzbetreiber extra\nprüfen.", URL="docs/AustrianLawLean/BgldBauG/Querschnitt.html#AustrianLawLean.BgldBauG.verfahren", tooltip="Kein Bauverfahren. Elektrizitätsrecht und Netzbetreiber extra prüfen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40027879/LBG40027879.html", fillcolor="#d0d0d0", peripheries=2];
+  "pv-offen" [label="Kein Bauverfahren.\nAber die Genehmigung\nnach dem Elektrizitäts-\nwesengesetz, erst\ngenehmigen lassen,\ndann bauen.", URL="docs/AustrianLawLean/BgldBauG/Querschnitt.html#AustrianLawLean.BgldBauG.verfahren", tooltip="Kein Bauverfahren. Aber die Genehmigung nach dem Elektrizitäts- wesengesetz, erst genehmigen lassen, dann bauen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40027879/LBG40027879.html", fillcolor="#d0d0d0", peripheries=2];
+  "pv-offen2" [label="Offen: Noch nicht\nbeginnen.\nErst das Bauamt fragen.", URL="docs/AustrianLawLean/BgldBauG/Querschnitt.html#AustrianLawLean.BgldBauG.verfahren", tooltip="Offen: Noch nicht beginnen. Erst das Bauamt fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40027879/LBG40027879.html", fillcolor="#d0d0d0", peripheries=2];
+  "pv0" -> "pv1" [label="ja"];
+  "pv1" -> "pv2" [label="ja"];
+  "pv2" -> "pv-frei" [label="ja"];
+  "pv2" -> "pv3" [label="nein oder\nweiß nicht"];
+  "pv3" -> "pv-offen" [label="ja"];
+  "pv3" -> "pv-offen2" [label="nein oder\nweiß nicht"];
+  "pv1" -> "pv4" [label="nein oder\nweiß nicht"];
+  "pv4" -> "pv-offen" [label="ja"];
+  "pv4" -> "pv-offen2" [label="nein oder\nweiß nicht"];
+  "pv0" -> "pv5" [label="nein oder\nweiß nicht"];
+  "pv5" -> "pv-offen" [label="ja"];
+  "pv5" -> "pv-offen2" [label="nein oder\nweiß nicht"];
+}

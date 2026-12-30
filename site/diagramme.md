@@ -7,6 +7,9 @@ Mit ein paar Fragen kommen Sie zum Ergebnis, etwa zu Arbeit, Führerschein oder 
 ## Themen
 
 <div class="entry">
+  <a class="entry-card" href="diagramme/beschuldigt.html"><b>Beschuldigt oder Opfer</b><span>Vorstrafe und Tilgung, Selbstanzeige, Hilfe für Opfer einer Straftat.</span></a>
+  <a class="entry-card" href="diagramme/bauen.html"><b>Bauen und Nachbarn</b><span>Baubewilligung je Bundesland, Bauen am Wasser, Umbauen.</span></a>
+  <a class="entry-card" href="diagramme/schaden.html"><b>Schaden und Haftung</b><span>Wer haftet, bis wann klagen, direkt gegen die Versicherung.</span></a>
   <a class="entry-card" href="diagramme/arbeit.html"><b>Ende der Arbeit</b><span>Gekündigt: anfechten, Kündigungsschutz, Fristen, Arbeitslosengeld, Sperre, Diskriminierung.</span></a>
   <a class="entry-card" href="diagramme/erbe.html"><b>Todesfall und Erbe</b><span>Wer erbt, Pflichtteil, Erbschaft annehmen oder ausschlagen, Testament, Mietwohnung.</span></a>
   <a class="entry-card" href="diagramme/kaufen.html"><b>Kaufen und reklamieren</b><span>Mangelhafte Ware, Rücktritt bei Online- und Haustürkauf, Lieferung, die nicht kommt oder kaputt ist.</span></a>
@@ -15,6 +18,7 @@ Mit ein paar Fragen kommen Sie zum Ergebnis, etwa zu Arbeit, Führerschein oder 
   <a class="entry-card" href="diagramme/trennung.html"><b>Kind, Trennung, Unterhalt</b><span>Kinderbetreuungsgeld, Unterhaltsvorschuss, Scheidung, Obsorge und Kontakt.</span></a>
   <a class="entry-card" href="diagramme/pflege.html"><b>Pflege und Vorsorge</b><span>Pflegegeld, Vertretung, Heim und Spital, Pflege durch Angehörige.</span></a>
   <a class="entry-card" href="diagramme/schulden.html"><b>Schulden</b><span>Pfändung und Existenzminimum, Zahlungsbefehl, Privatkonkurs.</span></a>
+  <a class="entry-card" href="diagramme/selbstaendig.html"><b>Selbstständig</b><span>Gewerbeberechtigung, Betriebsanlage, Kleinunternehmer.</span></a>
   <a class="entry-card" href="diagramme/behoerde.html"><b>Strafe, Bescheid, Behörde</b><span>Strafzettel, Bescheid, Brief bei der Post, Höchstgerichte, untätige Behörde, Finanzamt.</span></a>
 </div>
 

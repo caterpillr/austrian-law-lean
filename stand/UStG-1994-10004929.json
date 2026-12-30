@@ -7,6 +7,20 @@
     {
       "kurz": "UStG 1994",
       "gesetzesnummer": "10004929",
+      "art": "Art",
+      "nummer": "28",
+      "dokumentnummer": "NOR40254359",
+      "hash": "sha256:93ff9583f728102e80314770143f3d2cdd7d3661aaa7d32b50d6a064dff2267d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/UStG/DiagrammKleinunternehmer.lean"
+      ],
+      "notiz": "Umsatzsteuer-Identifikationsnummer"
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004929",
       "art": "Art.",
       "nummer": "11",
       "dokumentnummer": "NOR40240455",
@@ -42,6 +56,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/UStG/DiagrammKleinunternehmer.lean",
         "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean",
         "AustrianLawLean/UStG/Handelsfaelle.lean"
       ]
@@ -56,7 +71,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/UStG/DiagrammKleinunternehmer.lean",
         "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean"
+      ],
+      "bekannt": [
+        "NOR40282582"
       ]
     },
     {
@@ -109,6 +128,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
+        "AustrianLawLean/UStG/DiagrammKleinunternehmer.lean",
         "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean",
         "AustrianLawLean/UStG/Meldepflicht.lean"
       ]

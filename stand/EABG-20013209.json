@@ -1,0 +1,19 @@
+{
+  "gesetzesnummer": "20013209",
+  "indizes": [
+    "58/02 Energierecht"
+  ],
+  "normen": [
+    {
+      "kurz": "EABG",
+      "gesetzesnummer": "20013209",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40278923",
+      "dateien": [
+        "AustrianLawLean/GewO/DiagrammBetriebsanlage.lean"
+      ],
+      "notiz": "Z 16 lit c, Z 17 lit c: Batteriespeicher, auf die § 80a GewO verweist; in Kraft ab 2027-01-01"
+    }
+  ]
+}

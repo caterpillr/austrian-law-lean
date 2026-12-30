@@ -1,0 +1,11 @@
+digraph "Freilassung\nBild 6 von 12" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Freilassung\nBild 6 von 12"; labelloc=t; fontname="Helvetica";
+  "besonders" [label="Wurden Sie möglicherweise\ndurch Gewalt, Drohung oder\nsexuelle Tat verletzt,\nwäre ein Betretungsverbot\nmöglich, oder sind Sie\nunter 18?", URL="docs/AustrianLawLean/StPO/OpferSchutzInformation.html#AustrianLawLean.StPO.OpferSchutzInformation.besondersSchutzbeduerftig", tooltip="Wurden Sie möglicherweise durch Gewalt, Drohung oder sexuelle Tat verletzt, wäre ein Betretungsverbot möglich, oder sind Sie unter 18?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40181047/NOR40181047.html", fillcolor="#dbe9f7"];
+  "k-frei-amts" [label="Sie werden von selbst\nverständigt, wenn der\nBeschuldigte aus der\nUntersuchungshaft\nfreikommt. Verlangen Sie\ndazu die Verständigung über\nFlucht und Entlassung aus\nder Strafhaft.", URL="docs/AustrianLawLean/StPO/OpferSchutzInformation.html#AustrianLawLean.StPO.OpferSchutzInformation.besondersSchutzbeduerftig", tooltip="Sie werden von selbst verständigt, wenn der Beschuldigte aus der Untersuchungshaft freikommt. Verlangen Sie dazu die Verständigung über Flucht und Entlassung aus der Strafhaft.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40181047/NOR40181047.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-frei-antrag" [label="Beantragen Sie die\nVerständigung über die\nFreilassung, Flucht und\nEntlassung. Sonst erfahren\nSie davon vielleicht\nnichts.", URL="docs/AustrianLawLean/StPO/OpferSchutzInformation.html#AustrianLawLean.StPO.OpferSchutzInformation.besondersSchutzbeduerftig", tooltip="Beantragen Sie die Verständigung über die Freilassung, Flucht und Entlassung. Sonst erfahren Sie davon vielleicht nichts.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40181047/NOR40181047.html", fillcolor="#d0d0d0", peripheries=2];
+  "besonders" -> "k-frei-amts" [label="ja"];
+  "besonders" -> "k-frei-antrag" [label="nein oder\nunsicher"];
+}
