@@ -733,12 +733,15 @@ import AustrianLawLean.ASVG.DachverbandRichtlinien
 import AustrianLawLean.ASVG.DiagrammAnmeldung
 import AustrianLawLean.ASVG.DiagrammArbeitsunfall
 import AustrianLawLean.ASVG.DiagrammBescheidSv
+import AustrianLawLean.ASVG.DiagrammGeringfuegig
 import AustrianLawLean.ASVG.DiagrammHinterbliebene
 import AustrianLawLean.ASVG.DiagrammInvaliditaet
 import AustrianLawLean.ASVG.DiagrammJobEnde
 import AustrianLawLean.ASVG.DiagrammKrankengeld
 import AustrianLawLean.ASVG.DiagrammMitversicherung
+import AustrianLawLean.ASVG.DiagrammWahlarzt
 import AustrianLawLean.ASVG.DiagrammWitwenpension
+import AustrianLawLean.ASVG.DiagrammWochengeld
 import AustrianLawLean.ASVG.Dienstgeber35
 import AustrianLawLean.ASVG.Dienstgeberhaftung
 import AustrianLawLean.ASVG.Dienstgebermeldung34

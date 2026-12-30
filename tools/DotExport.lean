@@ -19,6 +19,9 @@ import AustrianLawLean.ASVG.DiagrammWitwenpension
 import AustrianLawLean.ASVG.DiagrammBescheidSv
 import AustrianLawLean.ASVG.DiagrammMitversicherung
 import AustrianLawLean.ASVG.DiagrammJobEnde
+import AustrianLawLean.ASVG.DiagrammGeringfuegig
+import AustrianLawLean.ASVG.DiagrammWahlarzt
+import AustrianLawLean.ASVG.DiagrammWochengeld
 import AustrianLawLean.FAGG.DiagrammRuecktritt
 import AustrianLawLean.KSchG.DiagrammLieferung
 import AustrianLawLean.ABGB.DiagrammErbfolge
@@ -211,6 +214,14 @@ def beispiele : List (String × Diagramm) :=
     ("sv-job-weiter", ASVG.DiagrammJobEnde.weiterDiagramm),
     ("sv-job-schutz", ASVG.DiagrammJobEnde.schutzDiagramm),
     ("sv-job-danach", ASVG.DiagrammJobEnde.danachDiagramm),
+    ("sv-gering-versichert", ASVG.DiagrammGeringfuegig.versichertDiagramm),
+    ("sv-gering-selbst", ASVG.DiagrammGeringfuegig.selbstDiagramm),
+    ("sv-gering-beitrag", ASVG.DiagrammGeringfuegig.beitragDiagramm),
+    ("sv-wahlarzt-hoehe", ASVG.DiagrammWahlarzt.hoeheDiagramm),
+    ("sv-wahlarzt-frist", ASVG.DiagrammWahlarzt.fristDiagramm),
+    ("sv-wochengeld-anspruch", ASVG.DiagrammWochengeld.anspruchDiagramm),
+    ("sv-wochengeld-dauer", ASVG.DiagrammWochengeld.dauerDiagramm),
+    ("sv-wochengeld-nachher", ASVG.DiagrammWochengeld.nachherDiagramm),
     ("sv-unfall-art", ASVG.DiagrammArbeitsunfall.artDiagramm),
     ("sv-unfall-unterwegs", ASVG.DiagrammArbeitsunfall.unterwegsDiagramm),
     ("sv-unfall-rente", ASVG.DiagrammArbeitsunfall.renteDiagramm),
