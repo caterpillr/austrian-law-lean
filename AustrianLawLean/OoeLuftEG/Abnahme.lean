@@ -17,7 +17,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-§ 22 Abs 1 stimmt mit der Vorfassung `LOO40015429` (seit 1. August 2014) überein: `ueberpruefungNoetig` rechnet ab diesem Tag. Abs 1a ist neu; vor dem 1. Mai 2026 gibt es die Ausnahme für elektrische Widerstandsheizungen nicht (`offen`, weil nicht geprüft ist, ob sie als Heizungsanlage galten). Abs 5 verlangte bis 30. April 2026 einen Abnahmebefund, dem gemäß die Voraussetzungen vorliegen; seit 1. Mai 2026 genügt auch eine vorläufige Bestätigung. Tage vor dem 1. August 2014 liefern `none`. Die Novelle LGBl. Nr. 30/2026 tritt nach ihrem Art II Abs 1 (Ende der Gesamtfassung) am zweitfolgenden Monatsersten nach der Kundmachung in Kraft, wirkt also nicht zurück; Art II Abs 3 bis 6 betreffen Datenblätter und das spätere Entfallen von Sätzen (Abs 5: § 29a Abs 7 nach sechs Jahren).
+§ 22 Abs 1 stimmt mit der Vorfassung `LOO40015429` (seit 1. August 2014) überein: `ueberpruefungNoetig` rechnet ab diesem Tag. Abs 1a ist neu; vor dem 1. Mai 2026 gibt es die Ausnahme für elektrische Widerstandsheizungen nicht (`offen`, weil nicht geprüft ist, ob sie als Heizungsanlage galten). Abs 5 verlangte bis 30. April 2026 einen Abnahmebefund, dem gemäß die Voraussetzungen vorliegen; seit 1. Mai 2026 genügt auch eine vorläufige Bestätigung. Für einen Zeitpunkt vor dem 1. August 2014 kommt `none`. Die Novelle LGBl. Nr. 30/2026 tritt nach ihrem Art II Abs 1 (Ende der Gesamtfassung) am zweitfolgenden Monatsersten nach der Kundmachung in Kraft, wirkt also nicht zurück; Art II Abs 3 bis 6 betreffen Datenblätter und das spätere Entfallen von Sätzen (Abs 5: § 29a Abs 7 nach sechs Jahren).
 
 ## Fristen
 
@@ -48,10 +48,10 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Beginn der geprüften Fassung des § 22 Abs 1. -/
-def fassungAbs1 : Datum := ⟨2014, 8, 1⟩
+def inkraftAbs1 : Datum := ⟨2014, 8, 1⟩
 
 /-- Inkrafttreten der Fassung mit Abs 1a und der vorläufigen Bestätigung. -/
-def fassung2026 : Datum := ⟨2026, 5, 1⟩
+def inkraft2026 : Datum := ⟨2026, 5, 1⟩
 
 /-- Die Heizungsanlage, so weit § 22 Abs 1 und 1a sie unterscheidet. `festUnter50kW`: für feste Brennstoffe mit weniger als 50 kW Nennwärmeleistung. `elektroNebenheizung`: elektrische Widerstandsheizung, die nicht Hauptheizung ist. -/
 structure Anlage where
@@ -70,14 +70,14 @@ def stillstandJahre (a : Anlage) : Nat := if a.festUnter50kW then 3 else 1
 
 /-- § 22 Abs 1 und 1a: Ist vor der Inbetriebnahme am Tag `tag` eine Überprüfung durch eine berechtigte Person nötig? `none` vor dem 1. August 2014. -/
 def ueberpruefungNoetig (tag : Datum) (a : Anlage) (anlass : Anlass) : Option Wertung :=
-  if Datum.lt tag fassungAbs1 then none
+  if Datum.lt tag inkraftAbs1 then none
   else
     let abs1 : Bool := match anlass with
       | .erstinbetriebnahme => true
       | .wiederinbetriebnahme seit => Datum.lt (Datum.plusJahre seit (stillstandJahre a)) tag
     if !abs1 then some .nein
     else if a.elektroNebenheizung then
-      if Datum.lt tag fassung2026 then some .offen else some .nein
+      if Datum.lt tag inkraft2026 then some .offen else some .nein
     else some .ja
 
 /-- § 22 Abs 1: Am ersten Jahrestag der Stilllegung ist keine Überprüfung nötig, am Tag danach schon; bei fester Kleinheizung dasselbe nach drei Jahren. -/
@@ -104,13 +104,13 @@ inductive Nachweis where
 
 /-- § 22 Abs 5 und § 30 Abs 2 dritter Satz: Darf die neu errichtete oder wesentlich geänderte Heizungsanlage in Betrieb genommen werden, soweit es auf den Nachweis ankommt? `erdgasNetz`: an die Leitungen eines Erdgasunternehmens angeschlossen; dann darf vor einem positiven Abnahmebefund nur zum Probebetrieb versorgt werden. Ein Befund, der Mängel ausweist, ist sonst nach dem neuen Wortlaut offen (er spricht nur vom erstellten Befund). `none` vor dem 1. August 2014. -/
 def betriebZulaessigNachNachweis (tag : Datum) (erdgasNetz : Bool) (n : Nachweis) : Option Wertung :=
-  if Datum.lt tag fassungAbs1 then none
+  if Datum.lt tag inkraftAbs1 then none
   else if erdgasNetz then some (if n = .befundEntspricht then .ja else .nein)
   else some (match n with
     | .keiner => .nein
     | .befundEntspricht => .ja
-    | .vorlaeufigeBestaetigung => if Datum.lt tag fassung2026 then .nein else .ja
-    | .befundMangelhaft => if Datum.lt tag fassung2026 then .nein else .offen)
+    | .vorlaeufigeBestaetigung => if Datum.lt tag inkraft2026 then .nein else .ja
+    | .befundMangelhaft => if Datum.lt tag inkraft2026 then .nein else .offen)
 
 /-- § 22 Abs 5: Die vorläufige Bestätigung genügt erst seit dem 1. Mai 2026; ohne Nachweis ist der Betrieb nie zulässig. -/
 theorem vorlaeufig_seit_2026 :
