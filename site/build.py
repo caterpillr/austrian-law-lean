@@ -2385,6 +2385,7 @@ FRAGEN_GRUPPE = {
     "WettenBewilligung": 6,  # AustrianLawLean/Fragen/WettenBewilligung.lean
     "WettenSorgfalt": 6,  # AustrianLawLean/Fragen/WettenSorgfalt.lean
     "WettenLaender": 6,  # AustrianLawLean/Fragen/WettenLaender.lean
+    "WettenVoraussetzungen": 6,  # AustrianLawLean/Fragen/WettenVoraussetzungen.lean
     "BestattungUebersicht": 1,  # AustrianLawLean/Fragen/BestattungUebersicht.lean
     "BestattungSalzburgRest": 1,  # AustrianLawLean/Fragen/BestattungSalzburgRest.lean
     "BestattungGrabStrafen": 1,  # AustrianLawLean/Fragen/BestattungGrabStrafen.lean

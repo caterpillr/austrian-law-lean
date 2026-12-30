@@ -1347,6 +1347,7 @@
 | [`BgldWettGebG/Gebuehren.lean`](AustrianLawLean/BgldWettGebG/Gebuehren.lean) | §§ 3 bis 5, Anlage 1 Bgld. Wettgebührengesetz | `anmerkung3_eingehalten`, `verteilungsregel_verletzt` |
 | [`BgldWettGebG/Sorgfalt.lean`](AustrianLawLean/BgldWettGebG/Sorgfalt.lean) | §§ 2a, 2b, 2e, 2g, 9, 10 Bgld. Gesetz 20000338 | `ausweis_auch_sorgfalt` |
 | [`BgldWettGebG/Strafen.lean`](AustrianLawLean/BgldWettGebG/Strafen.lean) | § 11 Bgld. Gesetz 20000338 | `bgld_lesarten_gleich_gdw` |
+| [`BgldWettGebG/Voraussetzungen.lean`](AustrianLawLean/BgldWettGebG/Voraussetzungen.lean) | §§ 1, 2, 2h, 13a Bgld. Wettgesetz 1919 (Strafen, Verfall, Aufbewahrung, Belohnung) | `vermittlung_nur_totalisateur`, `kein_arrest_fuer_dulden` |
 | [`BgldWFG/Foerderungswerber.lean`](AustrianLawLean/BgldWFG/Foerderungswerber.lean) | §§ 3 Z 10, 13, 14, 18 Bgld. WFG 2018 | `fuenf_jahre_einkuenfte_genuegen`, `beispiel_interessensgemeinschaft_offen` |
 | [`BgldWFG/Grundsaetze.lean`](AustrianLawLean/BgldWFG/Grundsaetze.lean) | § 4 Abs 1 Z 1, 5, 6 Bgld. WFG 2018 | `eigenmittel_grenze`, `darlehen_grenze` |
 | [`BgldWFG/Rueckforderung.lean`](AustrianLawLean/BgldWFG/Rueckforderung.lean) | §§ 6, 17 Abs 5 und 6, 19, 24 Abs 4 Bgld. WFG 2018 | `ohne_mahnung_kein_grund`, `altrecht_1954_ungeregelt`, `tilgung_gesperrt_in_kuendigungsfrist` |
@@ -3434,6 +3435,8 @@
 | [`KrntSpAG/Spielerschutz.lean`](AustrianLawLean/KrntSpAG/Spielerschutz.lean) | § 15 Abs 1 und 3 K-SGAG | `krnt_einsatz_ueber_zehn_euro_nein`, `krnt_abkuehlung_ab_120_minuten` |
 | [`KrntTBWG/Bewilligung.lean`](AustrianLawLean/KrntTBWG/Bewilligung.lean) | §§ 1, 3, 5 K-TBWG | `lesart_bank_grenze` |
 | [`KrntTBWG/Strafen.lean`](AustrianLawLean/KrntTBWG/Strafen.lean) | §§ 12, 12e K-TBWG | `lesarten_schwer_verschieden` |
+| [`KrntTBWG/Terminals.lean`](AustrianLawLean/KrntTBWG/Terminals.lean) | §§ 9a Abs 5, 12g K-TBWG (Genehmigungsfiktion, Verjährung) | `fiktion_nur_vollstaendig` |
+| [`KrntTBWG/Voraussetzungen.lean`](AustrianLawLean/KrntTBWG/Voraussetzungen.lean) | §§ 1, 4, 5, 6 K-TBWG (Zuverlässigkeit, Befähigung, Erlöschen, Anzeige) | `drei_frische_strafen`, `befaehigung_studium` |
 | [`KrntTBWG/Wettschutz.lean`](AustrianLawLean/KrntTBWG/Wettschutz.lean) | §§ 9a, 9b, 9c, 10, 10a K-TBWG | `ohne_verlangen_keine_aufhebung` |
 | [`KrntWegfreiheitG/Wegfreiheit.lean`](AustrianLawLean/KrntWegfreiheitG/Wegfreiheit.lean) | § 2 Gesetz über die Wegfreiheit im Berglande (Kärnten) | `zu_lange_treibjagd_nein`, `sommer_zweite_sperre_nein`, `sperre_nach_der_jagd_nein` |
 | [`KryptowaehrungsVO/Anschaffungskosten.lean`](AustrianLawLean/KryptowaehrungsVO/Anschaffungskosten.lean) | §§ 1 bis 7 KryptowährungsVO, § 27a Abs 4 Z 3a EStG | `verkauf_erhaelt_kosten`, `verkauf_alles_verbraucht_alles`, `beispiel_durchschnitt` |
