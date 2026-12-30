@@ -95,10 +95,18 @@ Tag acht Tage vor Ablauf der Angebotsfrist, der siebte Tag davor nur offen, frei
 2018 oder ein Ende der Angebotsfrist nicht nach ihr. -/
 def ausschreibungEnde (eingeleitet bekanntmachung angebotsfristEnde : Datum) (direktMitBek elektronisch : Bool) (w : Zustellweg)
     (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) : Option Ausgang :=
+  -- Direktvergabe mit vorheriger Bekanntmachung: zehn Tage, auch wenn ein Postweg angegeben ist.
+  let w := if direktMitBek then .elektronischOderBekanntmachung else w
   covidFreiAntrag bekanntmachung (max (antragsfristTage w) (angebotsfristEnde.toTag - bekanntmachung.toTag - 7)) <|
     if bekanntmachung.jahr < inkraft.jahr || Datum.le angebotsfristEnde bekanntmachung then none else
     abInkraft inkraft eingeleitet (mitZuschlagsgrenze zuschlagOderWiderruf antragstag
       (.bis (ausschreibungsEnde bekanntmachung angebotsfristEnde direktMitBek elektronisch w)))
+
+/-- § 13 Abs 2 und 3: Direktvergabe mit vorheriger Bekanntmachung am 2. März 2026: zehn Tage bis 12. März, auch auf dem Postweg. -/
+theorem sbg_ausschreibung_direktvergabe_zehn_tage :
+    ausschreibungEnde ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ true true .postOderAnders none ⟨2026, 3, 10⟩ =
+      some (.bis (.am (⟨2026, 3, 12⟩ : Datum).toTag)) := by
+  decide +kernel
 
 /-- § 13 Abs 3 S.VKG 2018: Angebotsfrist bis Montag, 30. März 2026: sicher bis Freitag, 20. März, offen bis Montag, 23. März; nach dem Zuschlag nicht mehr. -/
 example : ausschreibungEnde ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ false true .elektronischOderBekanntmachung none ⟨2026, 3, 10⟩ =
