@@ -5350,6 +5350,9 @@
 | [`TirAWG/Sammlung.lean`](AustrianLawLean/TirAWG/Sammlung.lean) | §§ 11 Abs 2 und 3, 14 Abs 3, 15 Abs 2 lit d, 15a Tiroler AWG | `abholpflicht`, `bioabfallRichtig`, `sperrmuellSystem`, `eigentumGeht` |
 | [`TirAWG/Strafen.lean`](AustrianLawLean/TirAWG/Strafen.lean) | § 20 Abs 1, 2 und 3 Tiroler AWG | `hoechstbetrag`, `versuchHoechstbetrag`, `hoechstbetragAm` |
 | [`TirAWG/Tarif.lean`](AustrianLawLean/TirAWG/Tarif.lean) | § 17 Abs 1, 2 und 6 Tiroler AWG | `genehmigung`, `befristungZulaessig`, `berichtFaellig`, `aufforderungEnde` |
+| [`TirBSFG/Befugnisse.lean`](AustrianLawLean/TirBSFG/Befugnisse.lean) | §§ 2a, 13, 14, 15, 25a, 25d, 25j Tiroler Bergsportführergesetz | `bergfuehrer_darf_bergwandern`, `drittstaat_ohne_niederlassung` |
+| [`TirBSFG/Fortbildung.lean`](AustrianLawLean/TirBSFG/Fortbildung.lean) | §§ 9, 13, 17, 22, 25, 25c, 25j Tiroler Bergsportführergesetz | `entzug_bergwanderfuehrer_nie`, `ab65_je_beruf` |
+| [`TirBSFG/Strafen.lean`](AustrianLawLean/TirBSFG/Strafen.lean) | §§ 35, 37 Tiroler Bergsportführergesetz | `tirbsfg_anbieten_gleich_ausueben`, `disziplin_verjaehrt_nach_drei_jahren` |
 | [`TirBWG/Bienenstand.lean`](AustrianLawLean/TirBWG/Bienenstand.lean) | §§ 3, 4, 14 Tir. Bienenwirtschaftsgesetz 2019 | `tirol_stand_mono`, `tirol_altbestand_sechzig` |
 | [`TirBWG/Strafen.lean`](AustrianLawLean/TirBWG/Strafen.lean) | § 12 Tir. Bienenwirtschaftsgesetz 2019 | `tirol_strafrahmen` |
 | [`TirBWG/Wanderung.lean`](AustrianLawLean/TirBWG/Wanderung.lean) | §§ 5, 6, 7 Tir. Bienenwirtschaftsgesetz 2019 | `tirol_pflichten_maengel`, `tirol_raubbienen` |

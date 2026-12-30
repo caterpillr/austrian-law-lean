@@ -6333,6 +6333,9 @@ import AustrianLawLean.TirAWG.Sammlung
 import AustrianLawLean.TirAWG.Strafen
 import AustrianLawLean.TirAWG.Tarif
 import AustrianLawLean.TirBSFG.Befugnis
+import AustrianLawLean.TirBSFG.Befugnisse
+import AustrianLawLean.TirBSFG.Fortbildung
+import AustrianLawLean.TirBSFG.Strafen
 import AustrianLawLean.TirBWG.Bienenstand
 import AustrianLawLean.TirBWG.Strafen
 import AustrianLawLean.TirBWG.Wanderung
