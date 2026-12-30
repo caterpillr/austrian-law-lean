@@ -20,12 +20,35 @@ Fassung: § 19 (`NOR40234820`), Düngemittelgesetz 2021 (Gesetzesnummer `2001156
 
 Fassung: § 22 (`NOR40234823`), Düngemittelgesetz 2021 (Gesetzesnummer `20011560`), seit 1. Oktober 2021.
 
-Eine frühere Fassung (Düngemittelgesetz 1994) ist nicht modelliert: jeder Stichtag vor dem 1. Oktober 2021 gibt `offen`.
+Eine frühere Fassung (Düngemittelgesetz 1994) ist nicht modelliert. Bei `meldungVorAufnahme`, `altzulassungInVerkehr` und
+`egDuengemittelInVerkehr` gibt ein Stichtag vor dem 1. Oktober 2021 `offen`; `zulassungsEnde` gibt dort `none`, und
+`zulassungPflicht` sowie `StrafZiffer.hoechstbetrag` kennen keinen Stichtag.
 
 Zählweise (Annahmen): „befristet für höchstens zehn Jahre“ rechnet mit Kalenderjahren ab dem Tag der Zulassung
 (`Datum.plusJahre`; fehlt der Tag im Zielmonat, der letzte des Monats, Lesart). Die Verordnungen nach § 5, § 6 Abs 3,
 § 7 und § 8 (Typenzulassung, Schadstoffgrenzen, Toleranzen) sind nicht gelesen und nicht modelliert; die
 Voraussetzungen des § 9 Abs 2 sind deshalb Eingaben.
+
+## Nicht modelliert
+
+* § 5 (Typenzulassung durch Verordnung; typenmäßig zugelassene Düngemittel brauchen keinen Bescheid, § 9 Abs 1), § 6 und
+  § 8 (Schadstoffe und Toleranzen aus Verordnungen): nicht gelesen; die Tatsachen des § 9 Abs 2 sind Eingaben.
+* § 9 Abs 5 Satz 2 („spätestens jedoch nach zehn Jahren“) ist hier nicht als eigene Regel gerechnet: Satz 1 begrenzt die
+  Befristung schon auf zehn Jahre. `zulassungsEnde` gibt für eine längere Befristung `none` aus; dieser Wert ist dasselbe
+  wie vor dem 1. Oktober 2021 (offene Frage der Rechtsfolge: ob die Zulassung dann spätestens nach zehn Jahren endet).
+* § 18 (Gebühren nach dem GESG): nicht modelliert.
+* § 24 Abs 2 und 3 (Register ab 1. Jänner 2022, Düngemittelverordnung 2004): nicht modelliert.
+* Strafen wegen Verstößen gegen § 3, § 12 Abs 5, § 17 Abs 1 und 2 (Tatbestände des § 19 Abs 1 Z 1): nur der Höchstbetrag
+  ist modelliert.
+
+## Befunde
+
+* Eine Meldung am Tag der Aufnahme ist nicht sicher rechtzeitig und nicht sicher verspätet (Satz `meldung_vor_aufnahme`).
+* Fehlt eine Voraussetzung des § 9 Abs 2, ist die Zulassung `offen`, nicht abgewiesen (Satz `zulassung_pflicht_offen`).
+
+## Rechtsprechung
+
+Abfrage über den Reader (`RIS-WANT.md`, Nr. 5 bis 7) ausstehend; ohne Treffer kein Rechtssatz.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -81,7 +104,7 @@ def meldungVorAufnahme (aufnahme : Datum) (meldung : Option Datum) : Wertung.Wer
 
 /-- § 19 Abs 1 Z 2: „mit Geldstrafe bis zu 4 000 € zu bestrafen, wer die Meldung entgegen § 16 nicht oder nicht
     rechtzeitig erstattet“. Ergebnis `ja`: strafbar nach dieser Ziffer. Die Verneinung der rechtzeitigen Meldung:
-    eine Meldung am selben Tag bleibt `offen`. -/
+    eine Meldung am selben Tag bleibt `offen`. `none` setzt voraus, dass die Tätigkeit aufgenommen ist (Tatsache; Eingabe). -/
 def meldungStrafbar (aufnahme : Datum) (meldung : Option Datum) : Wertung.Wertung :=
   Wertung.Wertung.nicht (meldungVorAufnahme aufnahme meldung)
 
@@ -99,13 +122,14 @@ def StrafZiffer.hoechstbetrag : StrafZiffer → Nat
   | .z1 => 15000
   | .z2 => 4000
 
-/-- § 22 Abs 2: Die bescheidmäßig unbefristet zugelassenen Düngemittel „dürfen … bis 1. Jänner 2025 in Verkehr gebracht
-    werden“. Gilt für Altzulassungen nach dem Düngemittelgesetz 1994 mit der Kennzeichnung der Zulassung. Liegt die
-    Altzulassung nicht vor oder stimmt die Kennzeichnung nicht, regelt der Absatz den Fall nicht: `offen` (nicht
+/-- § 22 Abs 2: Die bescheidmäßig unbefristet zugelassenen Düngemittel „dürfen mit der der Zulassung entsprechenden
+    Kennzeichnung und Zusammensetzung bis 1. Jänner 2025 in Verkehr gebracht werden“. Eingaben: unbefristete Altzulassung,
+    Kennzeichnung und Zusammensetzung wie zugelassen. Fehlt eine Tatsache, regelt der Absatz den Fall nicht: `offen` (nicht
     `nein`). Der letzte Tag (1. Jänner 2025) ist eingeschlossen. -/
-def altzulassungInVerkehr (unbefristetAltZugelassen kennzeichnungWieZulassung : Bool) (tag : Datum) : Wertung.Wertung :=
+def altzulassungInVerkehr (unbefristetAltZugelassen kennzeichnungWieZulassung zusammensetzungWieZulassung : Bool)
+    (tag : Datum) : Wertung.Wertung :=
   if Datum.lt tag fassungBeginn then .offen
-  else if !(unbefristetAltZugelassen && kennzeichnungWieZulassung) then .offen
+  else if !(unbefristetAltZugelassen && kennzeichnungWieZulassung && zusammensetzungWieZulassung) then .offen
   else if Datum.le tag ⟨2025, 1, 1⟩ then .ja
   else .nein
 
@@ -161,9 +185,10 @@ theorem strafrahmen_beispiel :
 /-- § 22 Abs 2: Am 1. Jänner 2025 darf eine Altzulassung noch in Verkehr gebracht werden, am 2. Jänner 2025 nicht
     mehr; sind die Tatsachen nicht gegeben, ist es `offen`. -/
 theorem altzulassung_bis_2025 :
-    altzulassungInVerkehr true true ⟨2025, 1, 1⟩ = .ja ∧
-    altzulassungInVerkehr true true ⟨2025, 1, 2⟩ = .nein ∧
-    altzulassungInVerkehr false true ⟨2025, 1, 1⟩ = .offen := by
+    altzulassungInVerkehr true true true ⟨2025, 1, 1⟩ = .ja ∧
+    altzulassungInVerkehr true true true ⟨2025, 1, 2⟩ = .nein ∧
+    altzulassungInVerkehr true true false ⟨2025, 1, 1⟩ = .offen ∧
+    altzulassungInVerkehr false true true ⟨2025, 1, 1⟩ = .offen := by
   decide
 
 /-- § 22 Abs 3: „EG-Düngemittel“ dürfen bis einschließlich 15. Juli 2022 erstmalig in Verkehr gebracht werden. -/
