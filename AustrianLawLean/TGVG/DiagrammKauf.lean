@@ -66,7 +66,7 @@ def auslFrage : Baum Lage Blatt :=
 
 def wasBaum : Baum Lage Blatt :=
   wasFrage "LTI40050725" (lp `genehmigung4) (.blatt .person) (.blatt .person)
-    (.fragen2 "miete" "Landwirtschaftliches Wohnhaus über 5\nJahre, Eintrag ins Grundbuch, Pacht über\n3 ha ohne eigenen Betrieb, andere\nNutzung von Feldern, oder (Ausländer)\nBauland länger als 10 Jahre?" Lage.miete "LTI40050725" (lp `genehmigung4) .offen (.blatt .person) (.blatt .mieteFrei))
+    (.fragen2 "miete" "Hofwohnhaus über 5 Jahre, ins Grundbuch,\nPacht über 3 ha ohne eigenen Betrieb,\nFeld anders genutzt, fast wie Eigentum,\noder (Ausländer) Bauland über 10 Jahre?" Lage.miete "LTI40050725" (lp `genehmigung4) .offen (.blatt .person) (.blatt .mieteFrei))
     (.blatt .erbfall)
     (.blatt .offen)
 

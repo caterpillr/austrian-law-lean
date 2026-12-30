@@ -70,7 +70,7 @@ def auslFrage : Baum Lage Blatt :=
 
 def wasBaum : Baum Lage Blatt :=
   wasFrage "LST40031132" (lb `Recht) (.blatt .person) (.blatt .person)
-    (.fragen2 "miete" "Pacht über 2 ha und über 20 Jahre\n(Land/Forst), oder Bauland über 20 Jahre\noder auf unbestimmte Zeit?" Lage.miete "LST40031132" (lb `rechtErklaerung) .offen (.blatt .person) (.blatt .mieteFrei))
+    (.fragen2 "miete" "Pacht (Land/Forst) über 2 ha und 20 Jahre,\nFeld für andere Nutzung, Bauland über\n20 Jahre oder unbefristet, oder Rechte\nfast wie ein Eigentümer?" Lage.miete "LST40031132" (lb `rechtErklaerung) .offen (.blatt .person) (.blatt .mieteFrei))
     (.blatt .erbfall)
     (.blatt .offen)
 

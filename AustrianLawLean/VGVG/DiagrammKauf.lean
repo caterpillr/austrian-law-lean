@@ -61,7 +61,7 @@ def lg (n : Lean.Name) : String := docs `AustrianLawLean.VGVG.Genehmigung (`Aust
 
 def auslFrage : Baum Lage Blatt :=
   .fragen2 "ausl" "Sind Sie Ausländer und nicht\ngleichgestellt? (Gleichgestellt: EU-\nRecht und Staatsverträge)" Lage.ausl "LVB40037550" (lg `auslaenderPflicht) .offen
-    (.fragen2 "auslausn" "Ausnahme des § 9? Gerade Linie oder\nGeschwister (auch deren Partner),\nOnkel/Tante-Nichte/Neffe als gesetz-\nliche Erben, Ehegatten, Scheidung,\nöffentliche Zwecke, bis 300 m²" Lage.nahe "LVB40037552" (lg `ausnahme9) .offen
+    (.fragen2 "auslausn" "Ausnahme des § 9? Gerade Linie oder\nGeschwister (auch deren Partner),\nOnkel/Tante-Nichte/Neffe als gesetz-\nliche Erben, Ehegatten, Scheidung,\nöffentliche Zwecke, unbebaute Land-\nfläche bis 300 m² (Teilung bewilligt)" Lage.nahe "LVB40037552" (lg `ausnahme9) .offen
       (.blatt .auslFrei) (.blatt .auslGenehmigung))
     (.blatt .weiter)
 

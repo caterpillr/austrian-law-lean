@@ -60,7 +60,7 @@ def lb (n : Lean.Name) : String := docs `AustrianLawLean.SbgGVG.Bauland (`Austri
 
 def auslFrage : Baum Lage Blatt :=
   .fragen2 "ausl" "Sind Sie Ausländer und nicht\ngleichgestellt? (Gleichgestellt: EU,\nEWR, Staatsvertrag)" Lage.ausl "LSB40029602" (lb `auslaender24) .offen
-    (.fragen2 "auslausn" "Ausnahme? Ehegatte, Partner, Kinder,\nEltern, Großeltern samt Nachkommen\n(auch Stief- und Wahlkinder), Miteigen-\ntum, Scheidung, gemeinsam mit Österrei-\ncher, Miete bis 6 Monate oder Beruf" Lage.nahe "LSB40029602" (lb `auslaender24) .offen
+    (.fragen2 "auslausn" "Ausnahme? Ehegatte, Partner, Kinder,\nEltern, Großeltern samt Nachkommen (auch\nStief-, Wahl-, Pflegekinder), Miteigentum\n(nicht Wohnungseigentum), Scheidung, mit\nösterreichischem Partner, oder Räume\nmieten bis 6 Monate, für Beruf/Ausbildung" Lage.nahe "LSB40029602" (lb `auslaender24) .offen
       (.blatt .weiter)
       (.fragen2 "beruf" "Wird es Ihr Hauptwohnsitz für die\nArbeit hier oder den Ruhestand danach?" Lage.gemeinsam "LSB40029604" (lb `auslaender24) .offen
         (.blatt .auslAnzeige) (.blatt .auslZustimmung)))
@@ -68,7 +68,7 @@ def auslFrage : Baum Lage Blatt :=
 
 def wasBaum : Baum Lage Blatt :=
   wasFrage "LSB40029598" (lb `Recht) (.blatt .person) (.blatt .person)
-    (.fragen2 "miete" "Land- oder Forstfläche über 0,5 ha oder\nmit Gebäude, Bauland über 10 Jahre,\noder (Ausländer) länger als 6 Monate?" Lage.miete "LSB40029598" (lb `rechtAnzeige) .offen (.blatt .person) (.blatt .mieteFrei))
+    (.fragen2 "miete" "Land/Forst über 0,5 ha oder mit Gebäude,\nBauland über 10 Jahre, Wohnrecht über\nVerein oder Anteile, oder (Ausländer)\nlänger als 6 Monate?" Lage.miete "LSB40029598" (lb `rechtAnzeige) .offen (.blatt .person) (.blatt .mieteFrei))
     (.blatt .erbfall)
     (.blatt .offen)
 

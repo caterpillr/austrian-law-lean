@@ -76,7 +76,7 @@ def auslFrage : Baum Lage Blatt :=
 
 def wasBaum : Baum Lage Blatt :=
   wasFrage "LBG40007697" (lg `Art) (.blatt .person) (.blatt .person)
-    (.fragen2 "miete" "Pachten Sie insgesamt mehr als 5 ha,\noder mieten Sie einen Freizeitwohnsitz\nauf mehr als drei Jahre?" Lage.miete "LBG40007697" (lg `genehmigungspflichtFestgestellt) .offen (.blatt .person) (.blatt .mieteFrei))
+    (.fragen2 "miete" "Bekommen Sie insgesamt über 5 ha Land-\noder Forstgrund zur Nutzung, oder mieten\nSie einen Freizeitwohnsitz auf mehr als\ndrei Jahre?" Lage.miete "LBG40007697" (lg `genehmigungspflichtFestgestellt) .offen (.blatt .person) (.blatt .mieteFrei))
     (.blatt .erben) (.blatt .offen)
 
 def lfBaum : Baum Lage Blatt :=

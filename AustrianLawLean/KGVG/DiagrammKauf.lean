@@ -58,14 +58,14 @@ def lv (n : Lean.Name) : String := docs `AustrianLawLean.KGVG.Verfahren (`Austri
 
 def auslFrage : Baum Lage Blatt :=
   .fragen2 "ausl" "Sind Sie Ausländer und nicht\ngleichgestellt? (Gleichgestellt: EU,\nEWR, Staatsvertrag)" Lage.ausl "LKT40004066" (la `gleichgestellt) .offen
-    (.fragen2 "auslausn" "Ausnahme? Von Ehegatten, Partner, gerader\nLinie, Geschwistern oder Wahlkind;\nMiteigentum; Vergrößerung bis 500 m²;\nAgrar- oder Teilungsverfahren?" Lage.nahe "LKT40007467" (la `ausnahme) .offen (.blatt .weiter)
+    (.fragen2 "auslausn" "Ausnahme? Von Ehegatten, Partner, gerader\nLinie, Geschwistern oder Wahlkind;\nMiteigentum; eigenen Grund bis 500 m²\nvergrößern; Agrar- oder Teilungsverfahren?" Lage.nahe "LKT40007467" (la `ausnahme) .offen (.blatt .weiter)
       (.fragen2 "gemeinsam" "Gemeinsam mit Ehegatten oder Partner,\nder Österreicher oder gleichgestellt ist\nund mindestens die Hälfte erwirbt?" Lage.gemeinsam "LKT40007467" (la `ausnahme) .offen
         (.blatt .weiter) (.blatt .auslGenehmigung)))
     (.blatt .weiter)
 
 def wasBaum : Baum Lage Blatt :=
   wasFrage "LKT40015102" (lg `Art) (.blatt .person) (.blatt .person)
-    (.fragen2 "miete" "Pachten Sie Land- oder Forstfläche\nüber 2 ha oder mit Hofgebäude, oder\nmieten Sie als Ausländer länger\nals 3 Jahre?" Lage.miete "LKT40007467" (la `artPflichtig) .offen (.blatt .person) (.blatt .mieteFrei))
+    (.fragen2 "miete" "Pachten Sie Land- oder Forstfläche über\n2 ha oder mit Hofgebäude? Oder mieten Sie\nals Ausländer länger als 3 Jahre oder\nfast wie ein Eigentümer?" Lage.miete "LKT40007467" (la `artPflichtig) .offen (.blatt .person) (.blatt .mieteFrei))
     (.blatt .erben) (.blatt .offen)
 
 def lfBaum : Baum Lage Blatt :=
