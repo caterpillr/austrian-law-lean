@@ -161,6 +161,32 @@
       "bekannt": [
         "NOR40282388"
       ]
+    },
+    {
+      "kurz": "WG 2001",
+      "gesetzesnummer": "20001612",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40032920",
+      "hash": "sha256:86ab16d0bda1262ccde575b2112629f9c072d7c1fd45552439df080f59af4b5c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WG/Aufschub.lean"
+      ]
+    },
+    {
+      "kurz": "WG 2001",
+      "gesetzesnummer": "20001612",
+      "art": "§",
+      "nummer": "26a",
+      "dokumentnummer": "NOR40155284",
+      "hash": "sha256:ff66a79659232c7354d9f5e2cd046599fe059813b127e4764bd3745142bcf0da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WG/Aufschub.lean"
+      ]
     }
   ]
 }

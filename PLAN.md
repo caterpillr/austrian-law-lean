@@ -569,11 +569,11 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
     `Befreiung`). Module vorhanden.
 
   **O. Aufenthalt, Staatsbürgerschaft, Wehrdienst**
-  - [ ] Kann ich österreichischer Staatsbürger werden? §§ 10, 10a, 11a, 12, 15 StbG (`StbG.Verleihung`, `Lebensunterhalt`). Module
-    vorhanden; die Wege sind eigene Zweige.
-  - [ ] Verliere ich die Staatsbürgerschaft, wenn ich eine zweite annehme? § 27 StbG (`StbG.Verlust`). Module vorhanden.
-  - [ ] Zivildienst statt Wehrdienst, Aufschub: Bis wann, was gilt? §§ 1, 5, 5a, 13, 14 ZDG (`ZDG.Zivildiensterklaerung`, `Aufschub`).
-    Module vorhanden.
+  - [x] Kann ich österreichischer Staatsbürger werden? §§ 7, 10 bis 17, 57 bis 60 StbG (`StbG.Verleihung`, `Erwerb`, `Lebensunterhalt`). Module
+    vorhanden; die Wege sind eigene Zweige. Fertig 30. 12. 2026: `StbG.DiagrammVerleihung`, Bericht `reviews/2026-12-30-baum-o.md`.
+  - [x] Verliere ich die Staatsbürgerschaft, wenn ich eine zweite annehme? § 27 StbG (`StbG.Verlust`). Module vorhanden. Fertig 30. 12. 2026: `StbG.DiagrammVerlust`.
+  - [x] Zivildienst statt Wehrdienst, Aufschub: Bis wann, was gilt? §§ 1, 5, 5a, 6, 13 bis 14 ZDG, §§ 25, 26 WG (`ZDG.Zivildiensterklaerung`, `Aufschub`, `WG.Aufschub`).
+    Module vorhanden. Fertig 30. 12. 2026: `ZDG.DiagrammZivildienst`.
 
   **P. Wahlen und Versammlung**
   - [ ] Wahlkarte: Wie bekomme ich sie, und bis wann muss sie zurück? (`Wahlen.Wahlkarte`, Landtags- und Gemeinderatswahlen).

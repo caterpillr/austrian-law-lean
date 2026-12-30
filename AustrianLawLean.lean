@@ -5907,6 +5907,9 @@ import AustrianLawLean.SPG.Zwang
 import AustrianLawLean.StabAbgG.Abgabe
 import AustrianLawLean.StAGDV.Aufbewahrung
 import AustrianLawLean.StartWG.Kern
+import AustrianLawLean.StbG.DiagrammVerleihung
+import AustrianLawLean.StbG.DiagrammVerlust
+import AustrianLawLean.StbG.Erwerb
 import AustrianLawLean.StbG.Lebensunterhalt
 import AustrianLawLean.StbG.Verleihung
 import AustrianLawLean.StbG.Verlust
@@ -7819,6 +7822,7 @@ import AustrianLawLean.ZDG.Aenderung
 import AustrianLawLean.ZDG.Aufschub
 import AustrianLawLean.ZDG.Bezuege
 import AustrianLawLean.ZDG.Dauer
+import AustrianLawLean.ZDG.DiagrammZivildienst
 import AustrianLawLean.ZDG.Dienstfreistellung
 import AustrianLawLean.ZDG.Einrichtung
 import AustrianLawLean.ZDG.Erloeschen

@@ -1,0 +1,23 @@
+digraph "Bild 5: Wie lange sind Sie hier? Teil 3" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 5: Wie lange sind Sie hier? Teil 3"; labelloc=t; fontname="Helvetica";
+  "w15" [label="Seit 15 Jahren ununterbrochen\nrechtmäßig hier und beruflich\nund persönlich nachhaltig\nintegriert?", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.Weg.frist", tooltip="Seit 15 Jahren ununterbrochen rechtmäßig hier und beruflich und persönlich nachhaltig integriert?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205575/NOR40205575.html", fillcolor="#dbe9f7"];
+  "fl" [label="Sind Sie anerkannter Flüchtling\nund seit 10 Jahren\nununterbrochen rechtmäßig hier?", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.Weg.verfuegbar", tooltip="Sind Sie anerkannter Flüchtling und seit 10 Jahren ununterbrochen rechtmäßig hier?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278074/NOR40278074.html", fillcolor="#f2f2f2"];
+  "w10" [label="Seit 10 Jahren ununterbrochen\nrechtmäßig hier, davon\n5 Jahre niedergelassen?", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.regulaerer_weg_zehn_jahre", tooltip="Seit 10 Jahren ununterbrochen rechtmäßig hier, davon 5 Jahre niedergelassen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#f2f2f2"];
+  "a15" [label="Weg nach 15 Jahren (Anspruch,\nwenn die Behörde die Integration\nanerkennt), außer nach\nEntziehung oder Verzicht fremd\ngeworden.\nWeiter mit Bild 6.", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.Weg.verfuegbar", tooltip="Weg nach 15 Jahren (Anspruch, wenn die Behörde die Integration anerkennt), außer nach Entziehung oder Verzicht fremd geworden. Weiter mit Bild 6.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205575/NOR40205575.html", fillcolor="#d0d0d0", peripheries=2];
+  "aflucht" [label="Weg für Flüchtlinge nach\n10 Jahren (Anspruch, wenn kein\nVerfahren zum Entzug läuft und\nauch die Voraussetzungen dafür\nnicht vorliegen).\nWeiter mit Bild 6.", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.Weg.verfuegbar", tooltip="Weg für Flüchtlinge nach 10 Jahren (Anspruch, wenn kein Verfahren zum Entzug läuft und auch die Voraussetzungen dafür nicht vorliegen). Weiter mit Bild 6.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278074/NOR40278074.html", fillcolor="#d0d0d0", peripheries=2];
+  "e10" [label="Sie dürfen nach 10 Jahren\neingebürgert werden. Ein\nAnspruch besteht nicht.\nWeiter mit Bild 6.", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.regulaer_nie_anspruch", tooltip="Sie dürfen nach 10 Jahren eingebürgert werden. Ein Anspruch besteht nicht. Weiter mit Bild 6.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#d0d0d0", peripheries=2];
+  "derzeit" [label="Derzeit nicht über diese Wege.\nPrüfen Sie später wieder. Daneben:\nfrühere Staatsbürger (Bild 2),\nKinder eines Österreichers, Ehe\nmit einem Staatsbediensteten im\nAusland, Leistungen (Bundes-\nregierung).", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.kuerzesteFrist", tooltip="Derzeit nicht über diese Wege. Prüfen Sie später wieder. Daneben: frühere Staatsbürger (Bild 2), Kinder eines Österreichers, Ehe mit einem Staatsbediensteten im Ausland, Leistungen (Bundes- regierung).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#d0d0d0", peripheries=2];
+  "dauoffen" [label="Offen: Lassen Sie Ihre\nZeiten von der Behörde\nnachrechnen (Aufenthalt,\nNiederlassung, Wohnsitz).", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.aufenthaltErfuellt", tooltip="Offen: Lassen Sie Ihre Zeiten von der Behörde nachrechnen (Aufenthalt, Niederlassung, Wohnsitz).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#d0d0d0", peripheries=2];
+  "w15" -> "a15" [label="ja"];
+  "w15" -> "fl" [label="nein"];
+  "fl" -> "aflucht" [label="ja"];
+  "fl" -> "w10" [label="nein"];
+  "w10" -> "e10" [label="ja"];
+  "w10" -> "derzeit" [label="nein"];
+  "w10" -> "dauoffen" [label="unklar"];
+  "fl" -> "dauoffen" [label="unklar"];
+  "w15" -> "dauoffen" [label="unklar"];
+}

@@ -1,0 +1,18 @@
+digraph "Bild 2: Kann ich erklären? Teil 2" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 2: Kann ich erklären? Teil 2"; labelloc=t; fontname="Helvetica";
+  "wach" [label="Gehören Sie einem Wachkörper\nan (etwa Polizei,\nJustizwache)?", URL="docs/AustrianLawLean/ZDG/Zivildiensterklaerung.html#AustrianLawLean.ZDG.Zivildiensterklaerung.Mangel", tooltip="Gehören Sie einem Wachkörper an (etwa Polizei, Justizwache)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40211678/NOR40211678.html", fillcolor="#dbe9f7"];
+  "wid" [label="Haben Sie in den letzten 12\nMonaten die Zivildienst-\nerklärung widerrufen, oder\nwurde die Zivildienstpflicht\naufgehoben?", URL="docs/AustrianLawLean/ZDG/Zivildiensterklaerung.html#AustrianLawLean.ZDG.Zivildiensterklaerung.ruhtNachWiderruf", tooltip="Haben Sie in den letzten 12 Monaten die Zivildienst- erklärung widerrufen, oder wurde die Zivildienstpflicht aufgehoben?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40211696/NOR40211696.html", fillcolor="#f2f2f2"];
+  "ausg" [label="Das Recht ist\nausgeschlossen. Bei einer\nVerurteilung: nach Tilgung oder\nAuskunftsbeschränkung neu\nprüfen.", URL="docs/AustrianLawLean/ZDG/Zivildiensterklaerung.html#AustrianLawLean.ZDG.Zivildiensterklaerung.Mangel", tooltip="Das Recht ist ausgeschlossen. Bei einer Verurteilung: nach Tilgung oder Auskunftsbeschränkung neu prüfen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40211678/NOR40211678.html", fillcolor="#d0d0d0", peripheries=2];
+  "ruhtw" [label="Derzeit nicht. Das Recht ruht\nein Jahr lang ab dem Widerruf\noder der Aufhebung.", URL="docs/AustrianLawLean/ZDG/Zivildiensterklaerung.html#AustrianLawLean.ZDG.Zivildiensterklaerung.ruhtNachWiderruf", tooltip="Derzeit nicht. Das Recht ruht ein Jahr lang ab dem Widerruf oder der Aufhebung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40211696/NOR40211696.html", fillcolor="#d0d0d0", peripheries=2];
+  "w2" [label="Weiter mit Bild 3.", URL="docs/AustrianLawLean/ZDG/Zivildiensterklaerung.html#AustrianLawLean.ZDG.Zivildiensterklaerung.ausgang", tooltip="Weiter mit Bild 3.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282446/NOR40282446.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausofen" [label="Offen: Klären Sie das bei\nder Behörde. Sie können\ntrotzdem einbringen; es\nkommt ein Bescheid.", URL="docs/AustrianLawLean/ZDG/Zivildiensterklaerung.html#AustrianLawLean.ZDG.Zivildiensterklaerung.maengel", tooltip="Offen: Klären Sie das bei der Behörde. Sie können trotzdem einbringen; es kommt ein Bescheid.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40211678/NOR40211678.html", fillcolor="#d0d0d0", peripheries=2];
+  "wach" -> "ausg" [label="ja"];
+  "wach" -> "wid" [label="nein"];
+  "wid" -> "ruhtw" [label="ja"];
+  "wid" -> "w2" [label="nein"];
+  "wid" -> "ausofen" [label="unklar"];
+  "wach" -> "ausofen" [label="unklar"];
+}

@@ -1,0 +1,25 @@
+digraph "Bild 9: Deutsch und Prüfung" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 9: Deutsch und Prüfung"; labelloc=t; fontname="Helvetica";
+  "koerp" [label="Sind Sie unter 14, laut\namtsärztlichem Gutachten\ndauerhaft zu krank dafür, oder\naus anderem Grund als dem Alter\nnicht selbst handlungsfähig?", URL="docs/AustrianLawLean/StbG/Erwerb.html#AustrianLawLean.StbG.Erwerb.ausnahme10a", tooltip="Sind Sie unter 14, laut amtsärztlichem Gutachten dauerhaft zu krank dafür, oder aus anderem Grund als dem Alter nicht selbst handlungsfähig?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193317/NOR40193317.html", fillcolor="#dbe9f7"];
+  "sch" [label="Sind Sie minderjährig und in\nder Schulpflicht: Volksschule\n(auch im Semester davor), oder\nMittelschule, Gymnasium oder\nähnliche Schule mit positiver\nDeutschnote?", URL="docs/AustrianLawLean/StbG/Erwerb.html#AustrianLawLean.StbG.Erwerb.schuelerNachweise", tooltip="Sind Sie minderjährig und in der Schulpflicht: Volksschule (auch im Semester davor), oder Mittelschule, Gymnasium oder ähnliche Schule mit positiver Deutschnote?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193317/NOR40193317.html", fillcolor="#f2f2f2"];
+  "sonder" [label="Gilt ein Sonderfall: früher\nmindestens 10 Jahre ununter-\nbrochen Österreicher, nicht\ndurch Entziehung verloren,\njetzt hier; 1945 verfolgt\n(Wiedererwerb); Wiedererwerb\nnach Ehe; Anzeige (Verfolgte,\nIrrtum, Vaterschaft); Bundes-\nregierung; oder Ehe mit einem\nStaatsbediensteten im Ausland?", URL="docs/AustrianLawLean/StbG/Erwerb.html#AustrianLawLean.StbG.Erwerb.ausnahme10a", tooltip="Gilt ein Sonderfall: früher mindestens 10 Jahre ununter- brochen Österreicher, nicht durch Entziehung verloren, jetzt hier; 1945 verfolgt (Wiedererwerb); Wiedererwerb nach Ehe; Anzeige (Verfolgte, Irrtum, Vaterschaft); Bundes- regierung; oder Ehe mit einem Staatsbediensteten im Ausland?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193317/NOR40193317.html", fillcolor="#f2f2f2"];
+  "deu" [label="Haben Sie den Deutschnachweis\n(oder Deutsch als Muttersprache)\nund die Prüfung über Österreich\n(oder einen Schulabschluss in\nGeschichte)?", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.nachweiseErfuellt", tooltip="Haben Sie den Deutschnachweis (oder Deutsch als Muttersprache) und die Prüfung über Österreich (oder einen Schulabschluss in Geschichte)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193317/NOR40193317.html", fillcolor="#f2f2f2"];
+  "weiter10" [label="Weiter mit Bild 10.", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.nachweiseErfuellt", tooltip="Weiter mit Bild 10.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193317/NOR40193317.html", fillcolor="#d0d0d0", peripheries=2];
+  "deutsch" [label="Noch nicht. Holen Sie den\nNachweis: Deutsch und die\nPrüfung (wiederholbar).", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.nachweiseErfuellt", tooltip="Noch nicht. Holen Sie den Nachweis: Deutsch und die Prüfung (wiederholbar).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193317/NOR40193317.html", fillcolor="#d0d0d0", peripheries=2];
+  "unterhaltoffen" [label="Offen: Lassen Sie Einkommen,\nNachweise und Austritt von der\nBehörde prüfen, bevor Sie\nbeantragen.", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.pruefe", tooltip="Offen: Lassen Sie Einkommen, Nachweise und Austritt von der Behörde prüfen, bevor Sie beantragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#d0d0d0", peripheries=2];
+  "koerp" -> "weiter10" [label="ja"];
+  "koerp" -> "sch" [label="nein"];
+  "sch" -> "weiter10" [label="ja"];
+  "sch" -> "sonder" [label="nein"];
+  "sonder" -> "weiter10" [label="ja"];
+  "sonder" -> "deu" [label="nein"];
+  "deu" -> "weiter10" [label="ja"];
+  "deu" -> "deutsch" [label="nein"];
+  "deu" -> "unterhaltoffen" [label="unklar"];
+  "sonder" -> "unterhaltoffen" [label="unklar"];
+  "sch" -> "unterhaltoffen" [label="unklar"];
+  "koerp" -> "unterhaltoffen" [label="unklar"];
+}
