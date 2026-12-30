@@ -2566,6 +2566,7 @@ import AustrianLawLean.Fragen.DPMG
 import AustrianLawLean.Fragen.DraussenUebersicht
 import AustrianLawLean.Fragen.Drohnen
 import AustrianLawLean.Fragen.Eherecht
+import AustrianLawLean.Fragen.EhrungenStmk
 import AustrianLawLean.Fragen.EigentumErwerbFreizuegigkeit
 import AustrianLawLean.Fragen.Einfuhrabgaben
 import AustrianLawLean.Fragen.EingetragenePartnerschaft
@@ -6119,6 +6120,7 @@ import AustrianLawLean.StmkBZG.Bienenstand
 import AustrianLawLean.StmkBZG.Strafen
 import AustrianLawLean.StmkBZG.Wanderung
 import AustrianLawLean.StmkBZG.Zucht
+import AustrianLawLean.StmkEhrenzG.Ehrenzeichen
 import AustrianLawLean.StmkEinfG.Ablosung
 import AustrianLawLean.StmkFischG.Fangregeln
 import AustrianLawLean.StmkFischG.Fischerkarte
@@ -6207,6 +6209,7 @@ import AustrianLawLean.StmkRDG.Rettungsdienst
 import AustrianLawLean.StmkRDG.Verfahren
 import AustrianLawLean.StmkSG.Pflichten
 import AustrianLawLean.StmkSG.Sammlung
+import AustrianLawLean.StmkSportEhrenzV.Auszeichnungen
 import AustrianLawLean.StmkStrG.Anrainer
 import AustrianLawLean.StmkStrG.Bauabstand
 import AustrianLawLean.StmkStrG.Beitraege
