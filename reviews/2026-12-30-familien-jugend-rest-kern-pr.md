@@ -111,3 +111,15 @@ Schlussbestimmungen überein. Ergebnis: 2 Befunde der Klasse 1, 4 der Klasse 2, 
 | Klasse 3 Satznummern § 5 Abs 9 | Berichtigt. Die übrigen Punkte der Klasse 3 (gemeinsame Eingabe für Z 3 und Z 4, Insolvenzdatei, `beschluss 0 0`) sind offen. |
 
 Die Korrekturen sind nicht nochmals unabhängig geprüft.
+
+## Abschließende Durchsicht
+
+Jede Definition wurde nochmals neben den Gesetzestext gelegt, auch die Korrekturen von oben (`altersgrenze`, `anzeigepflicht`). Geändert:
+
+* `einordnungKern`: eigene Eingaben für Übungseinrichtungen (Z 3) und Pflichtschulen oder Schülerheime (Z 4). Der Auftrag der Stadt Wien
+  hebt nur die Ausnahme der Z 4 auf; vorher hob er auch die der Z 3 auf. Der Docstring gab Z 1 verkehrt herum wieder.
+* `bewilligung`: Der Docstring sagt, dass Abs 1 Z 2 nur Rechtsträger von Kindergruppen und ihre Organe nennt und dass die Insolvenzdatei zählt.
+* Alle drei Module tragen Stellen-Schlüssel (`@key`, `@nicht-modelliert`).
+* Befund zum Sprachstand und Frage zum 30. Geburtstag genauer gefasst.
+
+Offen bleibt `beschluss 0 0` (Klasse 3).

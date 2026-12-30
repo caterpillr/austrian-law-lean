@@ -21,9 +21,9 @@ open AustrianLawLean.Grundlagen.Wertung
     **Antwort:** Nein. Mit dem vollendeten 16. Lebensjahr endet die Tagesbetreuung für dieses Kind (§ 1 Abs 1 WrTBG). Die anderen Kinder,
     die noch jünger sind, bleiben davon unberührt. -/
 theorem frage_fjr_wien_sechzehn :
-    AustrianLawLean.WrTBG.Gesetz.einordnung ⟨2010, 6, 15⟩ ⟨2026, 6, 15⟩ true false false false false .ja .ja =
+    AustrianLawLean.WrTBG.Gesetz.einordnung ⟨2010, 6, 15⟩ ⟨2026, 6, 15⟩ true false false false false false .ja .ja =
       AustrianLawLean.WrTBG.Gesetz.Einordnung.keineTagesbetreuung ∧
-    AustrianLawLean.WrTBG.Gesetz.einordnung ⟨2010, 6, 15⟩ ⟨2026, 6, 14⟩ true false false false false .ja .ja =
+    AustrianLawLean.WrTBG.Gesetz.einordnung ⟨2010, 6, 15⟩ ⟨2026, 6, 14⟩ true false false false false false .ja .ja =
       AustrianLawLean.WrTBG.Gesetz.Einordnung.tagesbetreuung := by
   decide
 
@@ -70,8 +70,8 @@ theorem frage_fjr_wien_strafe :
 
 /-- **Frage:** Bin ich im Burgenland an meinem 30. Geburtstag noch für die Jugendförderung nach dem Burgenländischen
     Jugendförderungsgesetz 2007 förderfähig?
-    **Offen:** Das Gesetz sagt „bis zum 30. Lebensjahr“ (§ 2 Abs 1 Z 1 Bgld. JFG). Ab dem 29. Geburtstag bis zum Ende des Jahres nach
-    dem 30. Geburtstag lässt der Wortlaut das offen. -/
+    **Offen:** Das Gesetz sagt „bis zum 30. Lebensjahr“ (§ 2 Abs 1 Z 1 Bgld. JFG). Vom 29. Geburtstag bis zum Tag vor
+    dem 31. Geburtstag lässt der Wortlaut das offen. -/
 theorem frage_fjr_bgld_jfg_dreissig :
     AustrianLawLean.BgldJFG.Gesetz.altersgrenzeAm ⟨2026, 6, 1⟩ ⟨1996, 1, 1⟩ ⟨2026, 1, 1⟩ = .offen := by
   decide

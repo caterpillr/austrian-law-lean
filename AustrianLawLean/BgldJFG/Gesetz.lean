@@ -55,7 +55,10 @@ abbrev W := Grundlagen.Wertung.Wertung
 /-- § 2 Abs 1 Z 1 („jungen Menschen bis zum 30. Lebensjahr“). Die vollendeten Lebensjahre (`Datum.lebensalter`) bestimmen das
     Ergebnis. Bis 28 vollendete Jahre: `ja`. Mit 29 oder 30 vollendeten Jahren: `offen`, denn die Lesarten trennen sich
     (Ende am 29., 30. oder erst 31. Geburtstag). Ab 31 vollendeten Jahren: `nein`. Nicht gerechnet: ob die Förderung selbst
-    gewährt wird (§ 3). -/
+    gewährt wird (§ 3).
+
+    @key 20000637/p2/abs1/satz1
+    @key 20000637/p2/abs1/z1 -/
 def altersgrenze (geb tag : Grundlagen.Datum) : W :=
   if Grundlagen.Datum.lebensalter geb tag ≤ 28 then .ja
   else if Grundlagen.Datum.lebensalter geb tag ≤ 30 then .offen
@@ -67,7 +70,9 @@ def altersgrenzeAm (stichtag geb tag : Grundlagen.Datum) : W :=
   if Grundlagen.Datum.lt stichtag ⟨2023, 3, 10⟩ then .offen else altersgrenze geb tag
 
 /-- § 5 Abs 9 Satz 2: Der Jugendbeirat ist beschlussfähig bei Anwesenheit von mindestens der Hälfte seiner Mitglieder,
-    das heißt `mitglieder ≤ 2 * anwesend`. -/
+    das heißt `mitglieder ≤ 2 * anwesend`.
+
+    @key 20000637/p5/abs9/satz2 -/
 def beschlussfaehig (mitglieder anwesend : Nat) : Bool :=
   decide (mitglieder ≤ 2 * anwesend)
 
@@ -81,12 +86,35 @@ inductive Beschluss where
 
 /-- § 5 Abs 9 Satz 3 und 4: einfache Mehrheit; bei Stimmengleichheit entscheidet die Stimme des Vorsitzes (`vorsitzJa`).
     Lesart: die einfache Mehrheit wird aus den abgegebenen Ja- und Nein-Stimmen gerechnet; der Wortlaut sagt zu
-    Enthaltungen nichts. Die Stimme des Vorsitzes wirkt nur bei Gleichstand. -/
+    Enthaltungen nichts. Die Stimme des Vorsitzes wirkt nur bei Gleichstand.
+
+    @key 20000637/p5/abs9/satz3
+    @key 20000637/p5/abs9/satz4 -/
 def beschluss (ja nein : Nat) (vorsitzJa : Bool) : Beschluss :=
   if nein < ja then .angenommen
   else if ja < nein then .abgelehnt
   else if vorsitzJa then .angenommen
   else .abgelehnt
+
+/-!
+@nicht-modelliert 20000637/p2/abs1/z2-6: Organisationen, Gemeinden und Unternehmen mit eigenen Voraussetzungen, die Wertungen sind.
+@nicht-modelliert 20000637/p2/abs2: Beispiele geförderter Maßnahmen („insbesondere“).
+@nicht-modelliert 20000637/p2/abs3: Beispiele für Gegenstände der Förderung („insbesondere“).
+@nicht-modelliert 20000637/p2/abs4: Bericht des Vorsitzes an den Jugendbeirat, keine Rechnung.
+@nicht-modelliert 20000637/p5/abs1: Errichtung für die Gesetzgebungsperiode, Weiterführung bis zur Neubestellung.
+@nicht-modelliert 20000637/p5/abs2: Zusammensetzung; die Mitgliederzahl ist hier eine Eingabe.
+@nicht-modelliert 20000637/p5/abs3: Vorschlagsrecht der Landtagsparteien; die Frist von vier Wochen ist nicht gerechnet.
+@nicht-modelliert 20000637/p5/abs4: Vorschlagsrecht nach dem Stärkeverhältnis.
+@nicht-modelliert 20000637/p5/abs5: entfallen.
+@nicht-modelliert 20000637/p5/abs6: Ausschluss von der Bestellung, keine Rechnung.
+@nicht-modelliert 20000637/p5/abs7: Ersatzmitglieder.
+@nicht-modelliert 20000637/p5/abs8: Beratung und Anhörung, ohne genannte Rechtsfolge.
+@nicht-modelliert 20000637/p5/abs9/satz1: Konstituierung und halbjährliche Einberufung; die Fristen sind nicht gerechnet.
+@nicht-modelliert 20000637/p5/abs10: Vertretung des Vorsitzes.
+@nicht-modelliert 20000637/p5/abs10a: Sitzungen per Video oder Telefon, sinngemäß wie in Präsenz.
+@nicht-modelliert 20000637/p5/abs10b: Beschluss im Umlauf: eigene Voraussetzungen, nicht gerechnet.
+@nicht-modelliert 20000637/p5/abs11: Abberufung von Mitgliedern.
+-/
 
 /-! Beispiele und Sätze -/
 

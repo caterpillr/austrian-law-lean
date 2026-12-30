@@ -56,7 +56,9 @@ abbrev W := Grundlagen.Wertung.Wertung
 
 /-- § 2 Abs 1 (Familie): eheliche Gemeinschaft oder ein Elternteil (Buchstaben a und b), und der Schlussteil „mit mindestens einem
     unversorgten Kind, das im gemeinsamen Haushalt lebt“ für beide. Fehlt eine Gemeinschaft oder ein Kind im Haushalt, ist das
-    Ergebnis `nein` (Tatsachen schließen aus); sonst entscheidet, ob das Kind unversorgt ist (Wertung `unversorgt`). -/
+    Ergebnis `nein` (Tatsachen schließen aus); sonst entscheidet, ob das Kind unversorgt ist (Wertung `unversorgt`).
+
+    @key 20000426/p2/abs1 -/
 def familie (eheGemeinschaft einElternteil kindImHaushalt : Bool) (unversorgt : W) : W :=
   if !(eheGemeinschaft || einElternteil) || !kindImHaushalt then .nein else unversorgt
 
@@ -64,7 +66,9 @@ def familie (eheGemeinschaft einElternteil kindImHaushalt : Bool) (unversorgt : 
     oder eine sonstige Körperschaft öffentlichen Rechts Leistungen für gleichartige Zwecke erbringt (Eingabe: ob das der Fall
     ist). Keine gleichartige Leistung: der Vorrang
     steht nicht entgegen (`ja`). Eine gleichartige Leistung: der Umfang der Förderung ist nicht gerechnet (`offen`), denn „nur
-    insoweit“ verlangt die Höhe der anderen Leistung. -/
+    insoweit“ verlangt die Höhe der anderen Leistung.
+
+    @key 20000426/p3/abs5 -/
 def vorrangFrei (andereGleichartig : W) : W :=
   match andereGleichartig with
   | .nein => .ja
@@ -91,7 +95,9 @@ def familieAm (stichtag : Grundlagen.Datum) (eheGemeinschaft einElternteil kindI
   if inKraft stichtag then familie eheGemeinschaft einElternteil kindImHaushalt unversorgt else .offen
 
 /-- § 9: Amtshandlungen aufgrund dieses Gesetzes sind frei von Landes- und Gemeindeverwaltungsabgaben. Die Eingabe
-    `aufgrundDiesesGesetzes` sagt, ob die Amtshandlung auf diesem Gesetz beruht; ob sie darunter fällt, ist die Vorfrage. -/
+    `aufgrundDiesesGesetzes` sagt, ob die Amtshandlung auf diesem Gesetz beruht; ob sie darunter fällt, ist die Vorfrage.
+
+    @key 20000426/p9 -/
 def abgabenbefreiung (aufgrundDiesesGesetzes : Bool) : Befreiung :=
   if aufgrundDiesesGesetzes then .befreit else .nichtNachDiesemGesetz
 
@@ -119,6 +125,15 @@ example : familie false true false .ja = .nein := by decide
 /-- Grenzfall: Eine Person ohne Ehe und ohne Elternteil ist keine Familie, auch wenn Verwandte im Haushalt leben (Verwandte im Haushalt
     gehören nach § 2 Abs 2 nur zu einer Familie im Sinn des Abs 1.). -/
 example : familie false false true .ja = .nein := by decide
+
+/-!
+@nicht-modelliert 20000426/p2/abs2: Verwandte im Haushalt einer Familie nach Abs 1 gehören dazu; keine eigene Rechnung.
+@nicht-modelliert 20000426/p2/abs3: Adoptiveltern und Adoptivkinder zählen mit: Das steckt in den Eingaben von `familie`.
+@nicht-modelliert 20000426/p3/abs1: Ziele der Förderung („sollen“).
+@nicht-modelliert 20000426/p3/abs2: Empfänger bestimmen die Richtlinien der Landesregierung.
+@nicht-modelliert 20000426/p3/abs3: Ansuchen und Förderungszusage, keine Rechnung.
+@nicht-modelliert 20000426/p3/abs4: Übertragung der Abwicklung, Ermessen.
+-/
 
 /-- Satz: Ohne Kind im gemeinsamen Haushalt ist nie eine Familie gegeben, egal welche Wertung der Begriff „unversorgt“ bekommt. -/
 theorem vbg_familie_ohne_kind_nein (eh ein : Bool) (u : W) :

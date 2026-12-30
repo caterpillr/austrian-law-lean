@@ -86,3 +86,12 @@ der Teilzeit; Vorfassungen der §§ 15c, 15d, 15f bis 15h und VKUG §§ 8, 12, 1
 | 10 § 15e | Unter „Nicht modelliert“ berichtigt: Abs 4 beendet die Karenz bei Wegfall des Haushalts. |
 
 Die Korrekturen sind nicht nochmals unabhängig geprüft.
+
+## Abschließende Durchsicht
+
+Jede Definition wurde nochmals neben den Gesetzestext gelegt, auch die Korrekturen von oben (`verhinderungsAnspruch`, `ruheErfuellt`,
+`meldungNachVater`): kein falsches Ergebnis. Geändert:
+
+* Fristen-Seite: Die neuen Zeilen hatten die drei bestehenden (Schutzfrist, Bekanntgabe der Karenz, Aufschub) ersetzt. Die bestehenden Zeilen
+  und ihre Sätze sind wieder da, die beiden zur Teilzeit kommen dazu.
+* `frage_adoption`: Die Antwort nennt den gemeinsamen Haushalt und das Verlangen (§ 3 NÖ VKUG).

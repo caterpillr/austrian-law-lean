@@ -45,7 +45,8 @@ Abs 2 NÖ Vater-Karenzurlaubsgesetz). -/
 theorem frage_gleichzeitig : anspruchBisMonat false .gleichzeitig 0 0 0 = some 24 := by decide +kernel
 
 /-- **Frage:** Sie nehmen in Niederösterreich ein zweijähriges Kind als Adoptivvater im Landesdienst an. Steht Ihnen Karenz zu?
-**Antwort:** Ja, sechs Monate, solange das Kind noch nicht sieben Jahre alt ist (§ 8 Abs 2 NÖ Vater-Karenzurlaubsgesetz). -/
+**Antwort:** Ja, auf Ihr Verlangen sechs Monate, wenn Sie mit dem Kind im gemeinsamen Haushalt leben und es bei der Annahme noch nicht
+sieben Jahre alt ist (§§ 3 und 8 Abs 2 NÖ Vater-Karenzurlaubsgesetz). -/
 theorem frage_adoption : adoptivstufe ⟨2027, 3, 1⟩ ⟨2029, 4, 1⟩ = some .sechsMonate := by decide +kernel
 
 /-- **Frage:** Der Vater Ihres Kindes ist im Krankenhaus, und Sie arbeiten in Niederösterreich im Landesdienst. Bekommen Sie deshalb
