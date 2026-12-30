@@ -1,0 +1,18 @@
+digraph "Vielleicht zu spät gerügt: was bleibt?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Vielleicht zu spät gerügt: was bleibt?"; labelloc=t; fontname="Helvetica";
+  "ausland" [label="Hat der Verkäufer seine\nNiederlassung in einem\nanderen Staat?", URL="docs/AustrianLawLean/UGB/Maengelruege.html#AustrianLawLean.UGB.Maengelruege.folge", tooltip="Hat der Verkäufer seine Niederlassung in einem anderen Staat?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12034686/NOR12034686.html", fillcolor="#dbe9f7"];
+  "vieh" [label="Geht es um einen Tiermangel\nmit gesetzlicher\nVermutungsfrist?", URL="docs/AustrianLawLean/UGB/Maengelruege.html#AustrianLawLean.UGB.Maengelruege.ruegeobliegenheitW", tooltip="Geht es um einen Tiermangel mit gesetzlicher Vermutungsfrist?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40069982/NOR40069982.html", fillcolor="#f2f2f2"];
+  "b-unk" [label="Offen: Dann gilt oft das\nUN-Kaufrecht statt der\n§§ 377, 378 UGB. Rügen Sie\nsofort und genau. Nach zwei\nJahren ab Übergabe ist in\nder Regel Schluss. Prüfen\nSie, ob der Vertrag es\nausschließt.", URL="docs/AustrianLawLean/UGB/Maengelruege.html#AustrianLawLean.UGB.Maengelruege.folge", tooltip="Offen: Dann gilt oft das UN-Kaufrecht statt der §§ 377, 378 UGB. Rügen Sie sofort und genau. Nach zwei Jahren ab Übergabe ist in der Regel Schluss. Prüfen Sie, ob der Vertrag es ausschließt.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12034724/NOR12034724.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-vieh" [label="Bei einem Tiermangel\nmit Vermutungsfrist\nkann sich der\nVerkäufer nicht auf\ndie Rüge berufen.\nDie Vermutung hilft\nnur, wenn Sie sofort\nNachricht geben, einen\nSachverständigen holen\noder Beweissicherung\nbeantragen (§ 926\nABGB). Die\nGewährleistungsfristen\nlaufen trotzdem.", URL="docs/AustrianLawLean/UGB/Maengelruege.html#AustrianLawLean.UGB.Maengelruege.folge", tooltip="Bei einem Tiermangel mit Vermutungsfrist kann sich der Verkäufer nicht auf die Rüge berufen. Die Vermutung hilft nur, wenn Sie sofort Nachricht geben, einen Sachverständigen holen oder Beweissicherung beantragen (§ 926 ABGB). Die Gewährleistungsfristen laufen trotzdem.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40069982/NOR40069982.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-weiter4" [label="Weiter mit Bild 4:\nVertrag, Nachbesserung,\nAbsicht.", URL="docs/AustrianLawLean/UGB/Maengelruege.html#AustrianLawLean.UGB.Maengelruege.folge", tooltip="Weiter mit Bild 4: Vertrag, Nachbesserung, Absicht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40069982/NOR40069982.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-viehoffen" [label="Offen: Klären Sie, ob\neine Vermutungsfrist\ngilt. Melden Sie den\nMangel sofort und\nlassen Sie das Tier\nuntersuchen oder die\nBeweise sichern\n(§ 926 ABGB).", URL="docs/AustrianLawLean/UGB/Maengelruege.html#AustrianLawLean.UGB.Maengelruege.folge", tooltip="Offen: Klären Sie, ob eine Vermutungsfrist gilt. Melden Sie den Mangel sofort und lassen Sie das Tier untersuchen oder die Beweise sichern (§ 926 ABGB).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40069982/NOR40069982.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausland" -> "b-unk" [label="ja"];
+  "ausland" -> "vieh" [label="nein"];
+  "vieh" -> "b-vieh" [label="ja"];
+  "vieh" -> "b-weiter4" [label="nein"];
+  "vieh" -> "b-viehoffen" [label="unklar"];
+  "ausland" -> "b-unk" [label="unklar"];
+}

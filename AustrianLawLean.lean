@@ -474,6 +474,7 @@ import AustrianLawLean.Alltagsfristen.HDG
 import AustrianLawLean.Alltagsfristen.HEG
 import AustrianLawLean.Alltagsfristen.HeimAufG
 import AustrianLawLean.Alltagsfristen.HeizVSbg
+import AustrianLawLean.Alltagsfristen.IGL2027
 import AustrianLawLean.Alltagsfristen.IngG
 import AustrianLawLean.Alltagsfristen.IO
 import AustrianLawLean.Alltagsfristen.KBGG
@@ -528,6 +529,7 @@ import AustrianLawLean.Alltagsfristen.Uebersicht
 import AustrianLawLean.Alltagsfristen.UrhG
 import AustrianLawLean.Alltagsfristen.UVG
 import AustrianLawLean.Alltagsfristen.VbgLDBG
+import AustrianLawLean.Alltagsfristen.VeranstaltungLaender
 import AustrianLawLean.Alltagsfristen.VfGG
 import AustrianLawLean.Alltagsfristen.VlbgPflSchG
 import AustrianLawLean.Alltagsfristen.VOEG
@@ -1242,6 +1244,7 @@ import AustrianLawLean.Betraege.EKHG
 import AustrianLawLean.Betraege.EStG
 import AustrianLawLean.Betraege.EUVollstrAHG
 import AustrianLawLean.Betraege.GebAG
+import AustrianLawLean.Betraege.IGL2027
 import AustrianLawLean.Betraege.IngG
 import AustrianLawLean.Betraege.KoGeV
 import AustrianLawLean.Betraege.KtnWBHG
@@ -2947,6 +2950,7 @@ import AustrianLawLean.Fragen.LohndumpingHinweise
 import AustrianLawLean.Fragen.LohnkontoEinbehaltungAllaussagen
 import AustrianLawLean.Fragen.Lohnsteuer
 import AustrianLawLean.Fragen.LohnsteuerBesondereAllaussagen
+import AustrianLawLean.Fragen.Luftreinhaltung
 import AustrianLawLean.Fragen.Maut
 import AustrianLawLean.Fragen.Mediation
 import AustrianLawLean.Fragen.MedienFoerderung
@@ -4058,6 +4062,13 @@ import AustrianLawLean.IGL.Fahrverbot
 import AustrianLawLean.IGL.Grenzwerte
 import AustrianLawLean.IGL.Strafen
 import AustrianLawLean.IGL.Verfahren
+import AustrianLawLean.IGL2027.Genehmigung
+import AustrianLawLean.IGL2027.Grenzwerte
+import AustrianLawLean.IGL2027.Massnahmen
+import AustrianLawLean.IGL2027.Messstellen
+import AustrianLawLean.IGL2027.Plaene
+import AustrianLawLean.IGL2027.Rechtsschutz
+import AustrianLawLean.IGL2027.Strafen
 import AustrianLawLean.IngG.Durchfuehrung2018
 import AustrianLawLean.IngG.Ingenieurgesetz2017
 import AustrianLawLean.IntG.Strafen
@@ -6914,6 +6925,8 @@ import AustrianLawLean.UGB.BewertungGrundsaetze
 import AustrianLawLean.UGB.BilanzAnsatzInhalt
 import AustrianLawLean.UGB.BuchfuehrungInventar
 import AustrianLawLean.UGB.BuecherVorlageGericht
+import AustrianLawLean.UGB.DiagrammBuecher
+import AustrianLawLean.UGB.DiagrammRuege
 import AustrianLawLean.UGB.DistanzfrachtZusammengesetzteReise
 import AustrianLawLean.UGB.EigenkapitalGuV
 import AustrianLawLean.UGB.EntgeltKontokorrent
@@ -7307,10 +7320,12 @@ import AustrianLawLean.VbVG.Vollstreckung
 import AustrianLawLean.VbVG.Weisungen
 import AustrianLawLean.VbVG.Widerruf
 import AustrianLawLean.VEG.Einziehung
+import AustrianLawLean.Veranstaltung.Diagramm
 import AustrianLawLean.VerG.Aufbewahrung
 import AustrianLawLean.VerG.Gruendung
 import AustrianLawLean.VerG.Mitgliedschaft
 import AustrianLawLean.VerG.Organe
+import AustrianLawLean.VerG.Rechnungslegung
 import AustrianLawLean.VerG.Statuten
 import AustrianLawLean.Vermoegen.Belastung
 import AustrianLawLean.VersG.Anzeige

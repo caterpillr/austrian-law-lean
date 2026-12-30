@@ -19,6 +19,9 @@ import AustrianLawLean.VGVG.DiagrammKauf
 import AustrianLawLean.WrAGEG.DiagrammKauf
 import AustrianLawLean.Fragen.DiagrammWildschaden
 import AustrianLawLean.SPG.DiagrammAusweis
+import AustrianLawLean.UGB.DiagrammRuege
+import AustrianLawLean.UGB.DiagrammBuecher
+import AustrianLawLean.Veranstaltung.Diagramm
 import AustrianLawLean.ORFBeitrG.DiagrammBeitrag
 import AustrianLawLean.KFG.DiagrammAutoimport
 import AustrianLawLean.GrEStG.DiagrammGrundstueck
@@ -238,6 +241,24 @@ def beispiele : List (String × Diagramm) :=
     ("urne-zuhause", Bestattung.Diagramm.diagramm),
     ("wahlen-gemeinde", Wahlen.DiagrammGemeinde.diagramm),
     ("polizeikontrolle", SPG.DiagrammAusweis.diagramm),
+    ("ware-ruegen", UGB.DiagrammRuege.diagramm),
+    ("ware-ruegen-frist", UGB.DiagrammRuege.fristDiagramm),
+    ("ware-ruegen-spaet", UGB.DiagrammRuege.spaetDiagramm),
+    ("ware-ruegen-vertrag", UGB.DiagrammRuege.restDiagramm),
+    ("buecher-rechtsform", UGB.DiagrammBuecher.rechtsformDiagramm),
+    ("buecher-umsatz", UGB.DiagrammBuecher.umsatzDiagramm),
+    ("buecher-umsatz-frueher", UGB.DiagrammBuecher.umsatzFrueherDiagramm),
+    ("buecher-groesse", UGB.DiagrammBuecher.groesseDiagramm),
+    ("buecher-verein", UGB.DiagrammBuecher.vereinDiagramm),
+    ("ware-aufbewahren", UGB.DiagrammRuege.aufbewahrenDiagramm),
+    ("veranstaltung-zuerst", Veranstaltung.Diagramm.diagramm),
+    ("veranstaltung-wien", Veranstaltung.Diagramm.wienDiagramm),
+    ("veranstaltung-noe", Veranstaltung.Diagramm.noeDiagramm),
+    ("veranstaltung-stmk", Veranstaltung.Diagramm.stmkDiagramm),
+    ("veranstaltung-ktn", Veranstaltung.Diagramm.ktnDiagramm),
+    ("veranstaltung-sbg", Veranstaltung.Diagramm.sbgDiagramm),
+    ("veranstaltung-tirol", Veranstaltung.Diagramm.tirDiagramm),
+    ("veranstaltung-vbg", Veranstaltung.Diagramm.vbgDiagramm),
     ("vorstrafe-eingang", TilgG.DiagrammTilgung.eingangDiagramm),
     ("vorstrafe-beginn", TilgG.DiagrammTilgung.beginnDiagramm),
     ("vorstrafe-dauer", TilgG.DiagrammTilgung.dauerDiagramm),

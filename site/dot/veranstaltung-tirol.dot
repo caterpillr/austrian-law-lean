@@ -1,0 +1,32 @@
+digraph "Tirol: Anmelden, wann?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Tirol: Anmelden, wann?"; labelloc=t; fontname="Helvetica";
+  "tp" [label="Auch für Ungeladene, oder\ngegen Entgelt oder zum\nwirtschaftlichen Vorteil,\noder Mitglied nur zum\nTeilnehmen?", URL="docs/AustrianLawLean/TirVAG/Begriffe.html#AustrianLawLean.TirVAG.Begriffe.oeffentlich", tooltip="Auch für Ungeladene, oder gegen Entgelt oder zum wirtschaftlichen Vorteil, oder Mitglied nur zum Teilnehmen?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40039592/LTI40039592.html", fillcolor="#dbe9f7"];
+  "ta" [label="Fällt die Veranstaltung\nunter eine Ausnahme (Liste\nim Text)?", URL="docs/AustrianLawLean/TirVAG/Begriffe.html#AustrianLawLean.TirVAG.Begriffe.oeffentlich", tooltip="Fällt die Veranstaltung unter eine Ausnahme (Liste im Text)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40039592/LTI40039592.html", fillcolor="#f2f2f2"];
+  "tf" [label="Höchstens 1.000 Besucher,\nkeine Störung zu erwarten\nund ein Fall der Liste\n(etwa passendes Gebäude,\ngemeinnützig, Brauchtum)?", URL="docs/AustrianLawLean/TirVAG/Anmeldung.html#AustrianLawLean.TirVAG.Anmeldung.anmeldepflichtig", tooltip="Höchstens 1.000 Besucher, keine Störung zu erwarten und ein Fall der Liste (etwa passendes Gebäude, gemeinnützig, Brauchtum)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40052286/LTI40052286.html", fillcolor="#f2f2f2"];
+  "tm" [label="Mehr als 1.000 Personen\ngleichzeitig?", URL="docs/AustrianLawLean/TirVAG/Anmeldung.html#AustrianLawLean.TirVAG.Anmeldung.fristTage", tooltip="Mehr als 1.000 Personen gleichzeitig?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40052288/LTI40052288.html", fillcolor="#f2f2f2"];
+  "ts" [label="Ist es Straßenmusik?", URL="docs/AustrianLawLean/TirVAG/Anmeldung.html#AustrianLawLean.TirVAG.Anmeldung.fristTage", tooltip="Ist es Straßenmusik?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40052288/LTI40052288.html", fillcolor="#f2f2f2"];
+  "t-aus" [label="Dieses Gesetz gilt\ndafür nicht. Andere\nRegeln (Straße,\nGebäude, Gewerbe,\nJugendschutz) bleiben.", URL="docs/AustrianLawLean/TirVAG/Begriffe.html#AustrianLawLean.TirVAG.Begriffe.oeffentlich", tooltip="Dieses Gesetz gilt dafür nicht. Andere Regeln (Straße, Gebäude, Gewerbe, Jugendschutz) bleiben.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40039592/LTI40039592.html", fillcolor="#d0d0d0", peripheries=2];
+  "t-keine" [label="Keine Anmeldung. Gilt nur,\nwenn keine Störung zu\nerwarten ist. Bei\nStaatstrauer kann sie\nverboten sein.", URL="docs/AustrianLawLean/TirVAG/Anmeldung.html#AustrianLawLean.TirVAG.Anmeldung.anmeldepflichtig", tooltip="Keine Anmeldung. Gilt nur, wenn keine Störung zu erwarten ist. Bei Staatstrauer kann sie verboten sein.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40052286/LTI40052286.html", fillcolor="#d0d0d0", peripheries=2];
+  "t-sechs" [label="Anmelden, mindestens 6\nWochen vorher\n(Bürgermeister, sonst BH\noder Land). Untersagt die\nBehörde nicht, dürfen Sie\nbeginnen (Anmeldung\nvollständig).", URL="docs/AustrianLawLean/TirVAG/Anmeldung.html#AustrianLawLean.TirVAG.Anmeldung.fristTage", tooltip="Anmelden, mindestens 6 Wochen vorher (Bürgermeister, sonst BH oder Land). Untersagt die Behörde nicht, dürfen Sie beginnen (Anmeldung vollständig).", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40052288/LTI40052288.html", fillcolor="#d0d0d0", peripheries=2];
+  "t-woche" [label="Beim Bürgermeister\nanmelden, mindestens 1\nWoche vorher. Untersagt er\nnicht, dürfen Sie beginnen\n(Anmeldung vollständig).", URL="docs/AustrianLawLean/TirVAG/Anmeldung.html#AustrianLawLean.TirVAG.Anmeldung.fristTage", tooltip="Beim Bürgermeister anmelden, mindestens 1 Woche vorher. Untersagt er nicht, dürfen Sie beginnen (Anmeldung vollständig).", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40052288/LTI40052288.html", fillcolor="#d0d0d0", peripheries=2];
+  "t-vier" [label="Anmelden, mindestens 4\nWochen vorher\n(Bürgermeister, sonst BH\noder Land). Untersagt die\nBehörde nicht, dürfen Sie\nbeginnen (Anmeldung\nvollständig).", URL="docs/AustrianLawLean/TirVAG/Anmeldung.html#AustrianLawLean.TirVAG.Anmeldung.fristTage", tooltip="Anmelden, mindestens 4 Wochen vorher (Bürgermeister, sonst BH oder Land). Untersagt die Behörde nicht, dürfen Sie beginnen (Anmeldung vollständig).", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40052288/LTI40052288.html", fillcolor="#d0d0d0", peripheries=2];
+  "t-nicht" [label="Nicht öffentlich: Dieses\nVeranstaltungsgesetz\ngilt dafür nicht. Andere\nRegeln bleiben.", URL="docs/AustrianLawLean/TirVAG/Begriffe.html#AustrianLawLean.TirVAG.Begriffe.oeffentlich", tooltip="Nicht öffentlich: Dieses Veranstaltungsgesetz gilt dafür nicht. Andere Regeln bleiben.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40039592/LTI40039592.html", fillcolor="#d0d0d0", peripheries=2];
+  "tp" -> "ta" [label="ja"];
+  "ta" -> "t-aus" [label="ja"];
+  "ta" -> "tf" [label="nein"];
+  "tf" -> "t-keine" [label="ja"];
+  "tf" -> "tm" [label="nein"];
+  "tm" -> "t-sechs" [label="ja"];
+  "tm" -> "ts" [label="nein"];
+  "ts" -> "t-woche" [label="ja"];
+  "ts" -> "t-vier" [label="nein"];
+  "ts" -> "t-vier" [label="unklar"];
+  "tm" -> "t-sechs" [label="unklar"];
+  "tf" -> "tm" [label="unklar"];
+  "ta" -> "tf" [label="unklar"];
+  "tp" -> "t-nicht" [label="nein"];
+  "tp" -> "ta" [label="unklar"];
+}
