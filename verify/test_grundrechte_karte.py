@@ -18,7 +18,10 @@ class TestVorfilter(unittest.TestCase):
         """Für alle Einträge, Normen und Dateien der Sammlungen: Trifft das ganze Muster, trifft auch der Vorfilter
         (mit und ohne die Abschnitte „Nicht modelliert“). Damit liefert die Suche mit Vorfilter dieselben Dateien."""
         daten = gk.lade()
-        dateien = [d for liste in gk.sammlung_dateien().values() for d in liste][::4]    # Stichprobe: ohne Vorfilter ist die Suche langsam
+        alle = [d for liste in gk.sammlung_dateien().values() for d in liste]
+        # Stichprobe, denn ohne Vorfilter ist die Suche langsam: jede vierte Datei und dazu jede zweite, die die EMRK nennt.
+        # Ohne die zweite Gruppe hinge die Trefferzahl davon ab, welche Dateien die Zählung zufällig erwischt.
+        dateien = list(dict.fromkeys(alle[::4] + [d for d in alle if "MRK" in (gk.datei_text(d) or "")][::2]))
         self.assertTrue(dateien)
         gepruefte = treffer = 0
         gesehen: set[tuple[str, ...]] = set()

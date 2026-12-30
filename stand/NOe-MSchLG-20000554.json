@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20000554",
+  "indizes": [
+    "20 Dienstrecht - Allgemeine Bestimmungen"
+  ],
   "normen": [
     {
       "kurz": "NÖ MSchLG",
