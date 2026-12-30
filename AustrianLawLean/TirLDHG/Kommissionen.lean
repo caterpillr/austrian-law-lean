@@ -233,6 +233,7 @@ def umlaufLfGiltAlsAblehnung (am frist : Datum) (dringend allenZugeleitet abgege
   else if !dringend then .nein
   else if !allenZugeleitet then .offen
   else if abgegeben then .nein
+  else if Datum.lt frist geltungsbeginn17 then .offen
   else if (Fristende.endeAvgOderArt5 frist).rechtzeitig am.toTag ≠ .nein then .offen
   else .ja
 

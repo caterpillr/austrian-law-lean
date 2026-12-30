@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 
@@ -104,11 +105,14 @@ def geltungsbeginn7a : Datum := ⟨2019, 12, 13⟩
 /-- Bestellung ohne Bindung an Vorschläge (§ 10 Abs 7, Fassung seit 1. 1. 2019). `lehrervertreter` und `religionslehrer` sagen, ob rechtzeitig
     ein regelgerechter Vorschlag für die jeweilige Gruppe eingegangen ist; beide müssen eingegangen sein, damit die Bindung gilt. Fehlen beide
     Vorschläge und ist die Zweimonatsfrist nach der Wahl `wahl` am Tag `am` vorbei, `ja`. Fehlt nur einer, bleibt es `offen` (Lesart Zwei Gruppen).
-    Bis zum spätesten möglichen Fristende (Lesart Fristende) ebenfalls `offen`.
+    Bis zum spätesten möglichen Fristende (Lesart Fristende) ebenfalls `offen`, ebenso wenn die Frist die Zeit vom 22. März bis
+    30. April 2020 berührt (Lesart, die COVID-19-Gesetze sind nicht gerechnet) oder `wahl` vor 2000 liegt.
     @key 10000238/p10/abs7/satz1 -/
 def ohneBindungWertung (wahl am : Datum) (lehrervertreter religionslehrer : Bool) : Wertung :=
   if Datum.lt am geltungsbeginn10 then .offen
   else if lehrervertreter && religionslehrer then .nein
+  else if Datum.lt wahl ⟨2000, 1, 1⟩ then .offen
+  else if GrundverkehrFrist.beruehrt2020 wahl (Datum.plusMonate wahl 2) then .offen
   else if (Fristende.endeAvgOderArt5 (Datum.plusMonate wahl 2)).rechtzeitig am.toTag ≠ .nein then .offen
   else if !lehrervertreter && !religionslehrer then .ja
   else .offen

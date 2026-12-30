@@ -134,6 +134,7 @@ example : strafSperreStmk ⟨2018, 2, 1⟩ ⟨2020, 2, 1⟩ = .offen := by decid
 def ohneVorschlagWertung (aufforderung am : Datum) (rechtzeitigRechtmaessig : Bool) : Wertung :=
   if Datum.lt am geltungsbeginn2022 then .offen
   else if rechtzeitigRechtmaessig then .nein
+  else if Datum.lt aufforderung ⟨2000, 1, 1⟩ then .offen
   else if (Fristende.endeAvgOderArt5 (Datum.plusTage aufforderung 42)).rechtzeitig am.toTag ≠ .nein then .offen
   else .ja
 
