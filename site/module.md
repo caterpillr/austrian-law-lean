@@ -5530,6 +5530,7 @@
 | [`TirWFG/Mietzins.lean`](AustrianLawLean/TirWFG/Mietzins.lean) | § 27 TWFG 1991 | `neu_vergeben_vier_nicht_drei`, `neuvermietung_mrg`, `gesamtbetrag_monoton` |
 | [`TirWFG/Nutzung.lean`](AustrianLawLean/TirWFG/Nutzung.lean) | § 18 Abs 3 bis 5 TWFG 1991 | `ausnahme_nie_ausgeschlossen`, `miete_ohne_staatsbuergerschaft` |
 | [`TirWFG/Sanierungsmiete.lean`](AustrianLawLean/TirWFG/Sanierungsmiete.lean) | § 28 Abs 2 bis 4 TWFG 1991 | `drei_viertel_genau`, `mehr_zustimmung_bindet`, `ohne_aufteilung_keine_bindung` |
+| [`TirWWSG/Ablosung.lean`](AustrianLawLean/TirWWSG/Ablosung.lean) | §§ 26, 27 Abs 2 und 29 Wald- und Weideservitutengesetz (Tirol): Ablösung in Geld, Wert und Gegenleistung | `wert_beispiel`, `ausschluss_26_2` |
 | [`TJG/Aufenthalt.lean`](AustrianLawLean/TJG/Aufenthalt.lean) | §§ 14, 16 TJG (Veranstaltungen, Gasträume, Nächtigung) | `kinder_begleitet_bis_24`, `gasthaus_kind_allein_nie` |
 | [`TKBG/Anmeldung.lean`](AustrianLawLean/TKBG/Anmeldung.lean) | § 22d TKBG (Tirol): Anmeldung für das Kinderbetreuungsjahr, Zeitfenster, Hortplätze, Meldewege | `hort_und_andere`, `maerz_nach_ende` |
 | [`TKBG/Aufnahme.lean`](AustrianLawLean/TKBG/Aufnahme.lean) | § 22e TKBG (Tirol): Fristen der Zuweisung, Verweigerung der Aufnahme, Reihung, Teilbesuch, Betriebskinder | `vorrang_antisymm`, `mahnung_muendlich` |
@@ -6175,6 +6176,7 @@
 | [`VKrG/Verbraucherkredit.lean`](AustrianLawLean/VKrG/Verbraucherkredit.lean) | §§ 25, 28, 29 VKrG 2026, OGH RS0129532 (Analogie) | `ruecktritt_nach_frist`, `spaetere_info_verlaengert`, `hoechstfrist_gilt_immer`, `ruecktritt_ohne_belehrung_unbefristet`, `kuendigungsfrist_ueber_ein_monat_unwirksam`, `bis_10000_keine_entschaedigung`, `entschaedigung_hoechstens_ein_prozent` |
 | [`VKrG/Vertragsform.lean`](AustrianLawLean/VKrG/Vertragsform.lean) | § 20 Abs 1 VKrG 2026 (Kreditvertrag auf dauerhaftem Datenträger, ohne Folge für die Wirksamkeit) | `form_beruehrt_wirksamkeit_nicht` |
 | [`VlbgPKSG/Entschaedigung.lean`](AustrianLawLean/VlbgPKSG/Entschaedigung.lean) | § 5a und § 13 Abs 2 Vorarlberger Patienten- und Klientenschutzgesetz (Entschädigung, Grenzen 5 000 und 45 000 Euro, Sperre, Rückzahlung) | `beispiel_vlbg_hoechstgrenze`, `beispiel_vlbg_schaden_vor_2001` |
+| [`VlbgSAG/Ablosung.lean`](AustrianLawLean/VlbgSAG/Ablosung.lean) | §§ 2, 5, 8 Abs 3 und 6, 15 Abs 2 Servituten-Ablösungsgesetz (Vorarlberg): Ablösung in Geld, Kapitalisierung und Deckel | `ein_ja_reicht_nicht`, `vier_prozent` |
 | [`VlbgTZG/Strafen.lean`](AustrianLawLean/VlbgTZG/Strafen.lean) | § 26 Vlbg. TZG (Strafrahmen, Bezirkshauptmannschaft, Versuch) | `strafparagraph` |
 | [`VoBG/Einleitung.lean`](AustrianLawLean/VoBG/Einleitung.lean) | §§ 3, 5 Abs 4, 6, 18 VoBG 2018, § 3 WEviG, VfGH E714/2025, WIII1/2019 | `ausreichend_mono`, `schwelle_genau`, `stattgabe_braucht_alles`, `stellvertreter_ohne_nachweis_nicht_stattgegeben` |
 | [`VoBG/Eintragung.lean`](AustrianLawLean/VoBG/Eintragung.lean) | Art 41 Abs 2 B-VG, §§ 6 bis 9, 13, 14, 17 VoBG 2018, §§ 2, 3 WEviG, VfGH WIII1/2019, WIII1/2026 | `stimmberechtigt_iff`, `geburtstag_letzter_tag`, `vorliegt_mono`, `laender_alternative_ueberfluessig`, `rueckerstattung_fuenffach` |

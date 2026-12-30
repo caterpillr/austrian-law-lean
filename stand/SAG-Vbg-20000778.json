@@ -1,0 +1,74 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000778",
+  "normen": [
+    {
+      "kurz": "SAG Vbg",
+      "gesetzesnummer": "20000778",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LVB40010114",
+      "hash": "sha256:06fe43573435c34711e757d27bcf887676f71e8313917575c003a9711d33ee5a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VlbgSAG/Ablosung.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "SAG Vbg",
+      "gesetzesnummer": "20000778",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LVB40010117",
+      "hash": "sha256:a065cd45d773a11bc39576ecaab1ab43c7b51a4adc2b8d76129d0e31c1080017",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VlbgSAG/Ablosung.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "SAG Vbg",
+      "gesetzesnummer": "20000778",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LVB40010136",
+      "hash": "sha256:2a0f205f2c81e1ecfe8b1191682514444b400bd6d92733e51145b728664e5408",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VlbgSAG/Ablosung.lean",
+        "AustrianLawLean/Fragen/WaldWeide.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "SAG Vbg",
+      "gesetzesnummer": "20000778",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LVB40010139",
+      "hash": "sha256:63cf6be4549640076a3de989e67df667deb8ac4f5cce589fe7c13a3b2a66535b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VlbgSAG/Ablosung.lean",
+        "AustrianLawLean/Fragen/WaldWeide.lean"
+      ],
+      "land": "Vorarlberg"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "SAG Vbg §8",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VlbgSAG/Ablosung.lean"
+      ]
+    }
+  ]
+}

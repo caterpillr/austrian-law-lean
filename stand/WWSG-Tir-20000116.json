@@ -1,0 +1,68 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000116",
+  "normen": [
+    {
+      "kurz": "WWSG Tir",
+      "gesetzesnummer": "20000116",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LTI40020923",
+      "hash": "sha256:bc3a2fb52a831b51076f9e9479d6f31bc84cc7d50e3efb484856b77726b8bb91",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirWWSG/Ablosung.lean",
+        "AustrianLawLean/Fragen/WaldWeide.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "WWSG Tir",
+      "gesetzesnummer": "20000116",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LTI40020924",
+      "hash": "sha256:9f0e39721da9682430064ecdf3b8fce6fea7cc2b1a653f8b446927623bffe16e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirWWSG/Ablosung.lean",
+        "AustrianLawLean/Fragen/WaldWeide.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "WWSG Tir",
+      "gesetzesnummer": "20000116",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LTI40020925",
+      "hash": "sha256:4436f79205f2e75b7a0a25fea864125512582ae28127c6d72b015f3403702ee1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirWWSG/Ablosung.lean"
+      ],
+      "land": "Tirol"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "WWSG Tir §26",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TirWWSG/Ablosung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WWSG Tir §27",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TirWWSG/Ablosung.lean"
+      ]
+    }
+  ]
+}

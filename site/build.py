@@ -1994,6 +1994,7 @@ FRAGEN_GRUPPE = {
     "SbgLehrerPVWO": 2,  # AustrianLawLean/Fragen/SbgLehrerPVWO.lean (Lehrer-Personalvertretungswahl Salzburg)
     "HeizungBurgenland": 3,  # AustrianLawLean/Fragen/HeizungBurgenland.lean (Heizungen: Überprüfung, Mängel, Strafen)
     "EnergiearmutKwk": 3,  # AustrianLawLean/Fragen/EnergiearmutKwk.lean (Energiearmuts-Definitions-Gesetz, KWK-Gesetz)
+    "WaldWeide": 3,  # AustrianLawLean/Fragen/WaldWeide.lean (Vorarlberg und Tirol: Ablösung von Wald- und Weiderechten)
     "DPMG": 5,  # AustrianLawLean/Fragen/DPMG.lean (Digitale Plattformen-Meldepflichtgesetz)
     "ArbeitBesondereBerufeAusbau": 2,  # AustrianLawLean/Fragen/ArbeitBesondereBerufeAusbau.lean (KA-AZG, BäckAG)
     "TiereFutter": 6,  # AustrianLawLean/Fragen/TiereFutter.lean (Futtermittel und Tiermaterialien: Strafen)
