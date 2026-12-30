@@ -31,7 +31,7 @@ Am 28. Dezember 2026 abgefragt: `ris.py judikatur --suchworte "Heizungs- Lüftun
 
 * § 30 Abs 2 (Leistungen der dreijährigen Überprüfung: Sichtprüfung, Funktionsprüfung, Reinigung, Anlagedaten, Kälteverdichter), Abs 3 Leistungen im Einzelnen, Anlagenprotokoll nach Abs 1 Satz 2 und der Nachweis über die Vorlage an die Behörde.
 * Das Wort „zugänglich“ (nicht zugängliche Teile sind nicht Gegenstand der Pflicht), „fachkundige Person“ (§ 31) und die Nennleistung bei kombinierten Klima- und Lüftungsanlagen; die Leistung ist hier als Zahl in Watt eingegeben.
-* § 23a (Inspektion, in der Fassung `LWI40018232` seit dem 15. Juli 2026 Klimaanlagen über 70 kW alle fünf Jahre und Generatoren über 290 kW alle drei Jahre): in der Fassung vom 1. Juni 2025 (`LWI40014759`) stand dort noch Heizungsanlagen über 20 kW alle zwei Jahre (bis 14. Juli 2026). § 23a ist nicht modelliert; das Modell verlangt nur das Ergebnis, ob seine Kriterien eingehalten werden.
+* § 23a (Inspektion, in der Fassung `LWI40018232` seit dem 15. Juli 2026 Klimaanlagen über 70 kW alle fünf Jahre und Generatoren über 290 kW alle drei Jahre): in der Fassung vom 1. Juni 2025 (`LWI40014759`) stand dort noch Heizungsanlagen über 20 kW alle zwei Jahre (bis 14. Juli 2026). Die Inspektion nach § 23a selbst steht in `AustrianLawLean.WHLKG.Inspektion`; hier geht nur als Eingabe ein, ob seine Kriterien eingehalten werden.
 * Schlussbestimmungen der Verordnungsermächtigung (§ 32) und die Notifikation (§ 37) wurden nicht gelesen.
 
 Keine Rechtsauskunft. Siehe README.
