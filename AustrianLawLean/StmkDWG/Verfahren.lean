@@ -17,6 +17,8 @@ Fassung: § 9 (`LST40028898`), § 10 (`LST40028899`), § 12 (`LST40011193`).
 
 ## Geltungsbeginn
 
+Vorausgesetzt ist, dass das Dokument unter das Gesetz fällt (§§ 1 und 2); die Ausnahmen prüft das Modell nicht.
+
 Modelliert ist § 10 in der Fassung ab 29. Jänner 2022 (§ 18 Abs 3 Stmk.: LGBl. Nr. 12/2022), ebenso § 9 Abs 3; § 12 Abs 2 in der Fassung seit 1. Jänner 2014 (§ 18 Abs 1: LGBl. Nr. 87/2013; ob Abs 2 seit 2007 gleich lautet, ist nicht geprüft). Gelesen: §§ 16 und 16a (Übergangsbestimmungen), § 17 (Inkrafttreten 14. Juni 2007), § 18 (Inkrafttreten der Novellen). Anträge, die vor dem 29. Jänner 2022 einlangen, beantwortet `bearbeitungsfristAb` mit `none`: Die ältere Fassung (bis 28. Jänner 2022) ist nicht geprüft. Die COVID-19-Hemmung 2020 ist hier nicht angewendet, weil sie nur solche früheren Anträge beträfe.
 
 ## Rechtsprechung
@@ -31,7 +33,8 @@ Keine.
 
 ## Befunde
 
-* Die vier Wochen des § 10 Abs 1 sind eine Frist nach Wochen. Die Regel für ein Ende auf einem Samstag, Sonntag oder Feiertag nennt das Gesetz nicht. Das Modell gibt deshalb ein Ende nur als `offen` zwischen dem rechnerischen Tag und dem Tag nach der Verschiebung nach § 33 Abs 2 AVG aus (Lesart; im Kalender 2026/2027).
+* Die vier Wochen des § 10 Abs 1 sind eine Frist nach Wochen. § 10 nennt keine Regel für ein Ende auf einem Samstag, Sonntag oder Feiertag. Für eine Verschiebung sprechen als Lesarten § 33 Abs 2 AVG und Art 5 EuFrÜb (Verlängerung von Fristen, vor deren Ablauf zu handeln ist). Fällt der rechnerische Tag auf einen solchen Tag, ist das Ende deshalb `offen` zwischen ihm und dem nächsten Werktag (Kalender 2026/2027).
+* Bei der Antragsfrist des § 12 Abs 2 lässt das Modell auch den Postlauf offen: Kommt der Antrag nach dem Ende an, wurde er aber vorher zur Post gegeben, hängt es davon ab, ob § 33 Abs 3 AVG gilt.
 * § 12 Abs 2 verweist für das Verfahren ausdrücklich auf das AVG. Der Bescheid ist deshalb nach § 33 Abs 2 AVG gerechnet, ohne offene Lesart.
 
 ## Annahmen
@@ -45,6 +48,7 @@ Keine.
 
 * § 10 Abs 2 (Verlängerung um weitere vier Wochen bei umfangreichem oder komplexem Antrag, Anzeige „innerhalb von drei Wochen nach Einlangen“): nicht gerechnet. Der Tag der Anzeige verschiebt sich bei Wochenende oder Feiertag nicht geklärt, und das Gesetz sagt nicht, ob die Verlängerung zwingend ist („kann“). Ein Ergebnis ohne diese Rechnung ist deshalb nur die Frist ohne Verlängerung; „offen“ ist die richtige Antwort, wenn eine Verlängerung in Betracht kommt.
 * § 10 Abs 2 Satz 2 (Begründung der Verlängerung): Pflicht ohne Frist.
+* § 1 Abs 2 und § 2 (Ausnahmen vom Geltungsbereich).
 * § 9 Abs 1 und 2 (Form und Inhalt des Antrags): Pflicht ohne Frist und ohne Rechtsfolge außer dem Verbesserungsauftrag des Abs 3.
 * § 12 Abs 1 und 7 (Bescheid auf Antrag, Zuständigkeit nach Abs 3, Partei, Beschwerde, Revision): Zuständigkeit und Verfahrensrecht ohne Zahl.
 * Ältere Fassungen vor den genannten Tagen: siehe „Geltungsbeginn“.
@@ -58,7 +62,7 @@ open AustrianLawLean.AVG.Fristen (Tag tagNr maxVerschiebung)
 open AustrianLawLean.Grundlagen.Fristende (Ende)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
--- Modultabelle: §§ 9 Abs 3, 10 Abs 1, 12 Abs 2 Stmk. Dokumenten-Weiterverwendungsgesetz | `bearbeitungsfrist`, `verbesserungsfristZulaessig`, `rechtsschutz_kuerzer_als_bearbeitung`
+-- Modultabelle: §§ 9 Abs 3, 10 Abs 1, 12 Abs 2 Stmk. Dokumenten-Weiterverwendungsgesetz | `bearbeitungsfrist`, `verbesserungsfristZulaessig`, `rechtsschutzantragRechtzeitig`
 
 /-- Das rechnerische Ende einer Frist von `n` Wochen ab dem Tag `beginn` (der Tag selbst zählt nicht mit, § 32 AVG; Lesart): derselbe Wochentag `n` Wochen später. -/
 def wochenRechnerisch (beginn : Tag) (n : Nat) : Tag := beginn + 7 * n
@@ -68,7 +72,7 @@ def wochenEnde (k : AustrianLawLean.AVG.Fristen.Kalender) (beginn : Tag) (n : Na
   Ende.aus (wochenRechnerisch beginn n)
     (AustrianLawLean.AVG.Fristen.verschiebe k maxVerschiebung (wochenRechnerisch beginn n))
 
-/-- § 10 Abs 1 Satz 1 und 2: die Bearbeitungsfrist von vier Wochen ab Einlangen; eine besondere Frist der Zugangsregelungen (`vorrang`) geht vor. -/
+/-- § 10 Abs 1 Satz 1 und 2 (ohne die Verlängerung nach § 10 Abs 2): die Bearbeitungsfrist von vier Wochen ab Einlangen; eine besondere Frist der Zugangsregelungen (`vorrang`) geht vor. -/
 def bearbeitungsfrist (k : AustrianLawLean.AVG.Fristen.Kalender) (einlangen : Tag) (vorrang : Option Ende) : Ende :=
   match vorrang with
   | some e => e
@@ -85,6 +89,15 @@ def verbesserungFristgerecht (frist : Ende) (einlangen : Tag) : Wertung := frist
 /-- § 12 Abs 2 Satz 1: Der Antrag auf Bescheid (bei Ablehnung) ist binnen zwei Wochen nach Zugang der ablehnenden Mitteilung einzubringen. -/
 def rechtsschutzantragFrist (k : AustrianLawLean.AVG.Fristen.Kalender) (zugang : Tag) : Ende :=
   wochenEnde k zugang 2
+
+/-- § 12 Abs 2: Rechtzeitigkeit des Antrags auf Bescheid. Langt er bis zum Ende ein, `ja`. War er auch bei der Aufgabe zur Post
+    schon zu spät, `nein`. Dazwischen `offen`: Ob der Postlauf nicht zählt (§ 33 Abs 3 AVG), sagt § 12 Abs 2 nicht ausdrücklich. -/
+def rechtsschutzantragRechtzeitig (frist : Ende) (postaufgabe einlangen : Tag) : Wertung :=
+  match frist.rechtzeitig einlangen with
+  | .ja => .ja
+  | _ => match frist.rechtzeitig postaufgabe with
+    | .nein => .nein
+    | _ => .offen
 
 /-- § 12 Abs 2 Satz 2 (Abweichung vom AVG): Der Bescheid ist spätestens acht Wochen nach Einlangen des Antrags zu erlassen. Auf das Verfahren
     ist das AVG anzuwenden, dessen § 33 Abs 2 die Verschiebung regelt; das Ende ist deshalb ein Tag. -/
@@ -126,19 +139,18 @@ example :
 example : verbesserungsfristZulaessig 14 = true ∧ verbesserungsfristZulaessig 15 = false := by
   decide
 
-/-- Grenze der Rechtsschutzfrist: Zugang am 1. Dezember 2026 (Dienstag), Antrag am 15. Dezember noch rechtzeitig (Frist endet als fester Tag),
-    am 16. Dezember nicht mehr. -/
+/-- Grenze der Rechtsschutzfrist (Zugang am Dienstag, 1. Dezember 2026, Ende am 15. Dezember): Einlangen am 15. ist rechtzeitig;
+    Aufgabe zur Post am 15. und Einlangen am 17. ist offen; Aufgabe erst am 16. ist zu spät. -/
 example :
-    rechtsschutzantragFrist AustrianLawLean.AVG.Fristen.kalender2026 (tagNr 2026 12 1) = .am (tagNr 2026 12 15) ∧
-    (rechtsschutzantragFrist AustrianLawLean.AVG.Fristen.kalender2026 (tagNr 2026 12 1)).rechtzeitig (tagNr 2026 12 16) = .nein := by
+    let frist := rechtsschutzantragFrist AustrianLawLean.AVG.Fristen.kalender2026 (tagNr 2026 12 1)
+    frist = .am (tagNr 2026 12 15) ∧
+    rechtsschutzantragRechtzeitig frist (tagNr 2026 12 15) (tagNr 2026 12 15) = .ja ∧
+    rechtsschutzantragRechtzeitig frist (tagNr 2026 12 15) (tagNr 2026 12 17) = .offen ∧
+    rechtsschutzantragRechtzeitig frist (tagNr 2026 12 16) (tagNr 2026 12 17) = .nein := by
   decide
 
 /-- Der Bescheid nach acht Wochen: 1. Dezember 2026 plus acht Wochen ist Dienstag, 26. Jänner 2027. -/
 example : bescheidFrist AustrianLawLean.AVG.Fristen.kalender2026 (tagNr 2026 12 1) = .am (tagNr 2027 1 26) := by
   decide
-
-/-- Ein Satz: Die Rechtsschutzfrist von zwei Wochen endet vor der Bearbeitungsfrist von vier Wochen, für jeden Tag. -/
-theorem rechtsschutz_kuerzer_als_bearbeitung (t : Tag) : wochenRechnerisch t 2 < wochenRechnerisch t 4 :=
-  Nat.add_lt_add_left (by decide) t
 
 end AustrianLawLean.StmkDWG
