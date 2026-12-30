@@ -1,0 +1,93 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000360",
+  "indizes": [
+    "41 Haushaltsrecht und Vermögensverwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "Vbg SpekulationsverbotsG",
+      "gesetzesnummer": "20000360",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LVB40004955",
+      "hash": "sha256:1881dccaf631cda4c3624515bc20cb4a43f2f56cf82fe5a8f314066f71584cc7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgSpekVG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg SpekulationsverbotsG",
+      "gesetzesnummer": "20000360",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LVB40004956",
+      "hash": "sha256:ced1e3b75c1b2cea081bfea824af9a52465c81a67646fe64047d705e3b640440",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgSpekVG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg SpekulationsverbotsG",
+      "gesetzesnummer": "20000360",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LVB40004957",
+      "hash": "sha256:784b0733379e0a4d06181153b84c08d579d83cca41b4256a1bb2fd83776dabff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgSpekVG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg SpekulationsverbotsG",
+      "gesetzesnummer": "20000360",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LVB40004959",
+      "hash": "sha256:7a9a0d0103cc9885da169820e9c95e4f93992a539e0cc007500a216c683ec1a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgSpekVG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg SpekulationsverbotsG",
+      "gesetzesnummer": "20000360",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LVB40004964",
+      "hash": "sha256:40e35180368120ea3f54531b850839fc122da409bcd3d02ca2bca04e94eb1846",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgSpekVG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg SpekulationsverbotsG",
+      "gesetzesnummer": "20000360",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LVB40004965",
+      "hash": "sha256:fae0c24015c1762056863bcc58957afabe280db948032c032a62195f561e5723",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgSpekVG/Gesetz.lean"
+      ]
+    }
+  ]
+}

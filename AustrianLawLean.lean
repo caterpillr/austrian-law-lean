@@ -2613,6 +2613,7 @@ import AustrianLawLean.Fragen.FeuerwehrVertiefung
 import AustrianLawLean.Fragen.FeZG
 import AustrianLawLean.Fragen.FHGOrganisation
 import AustrianLawLean.Fragen.FiakerGelaende
+import AustrianLawLean.Fragen.Finanzgebarung
 import AustrianLawLean.Fragen.Finanzstrafrecht
 import AustrianLawLean.Fragen.FinanzstrafrechtAllgemein
 import AustrianLawLean.Fragen.FinanzstrafrechtBeweise
@@ -4645,6 +4646,7 @@ import AustrianLawLean.KtnSHG.Personenkreis
 import AustrianLawLean.KtnSHG.Sonderleistungen
 import AustrianLawLean.KtnSHG.Verfahren
 import AustrianLawLean.KtnSHG.Zuschlaege
+import AustrianLawLean.KtnSpvG.Gesetz
 import AustrianLawLean.KtnSSchG.Aufsicht
 import AustrianLawLean.KtnSSchG.Ausbildung
 import AustrianLawLean.KtnSSchG.Befugnis
@@ -5242,6 +5244,7 @@ import AustrianLawLean.OoeBZG.Bienenstand
 import AustrianLawLean.OoeBZG.Strafen
 import AustrianLawLean.OoeBZG.Wanderung
 import AustrianLawLean.OoeBZG.Zucht
+import AustrianLawLean.OoeFGSVG.Gesetz
 import AustrianLawLean.OoeFischG.Legitimation
 import AustrianLawLean.OoeFischG.Schonzeit
 import AustrianLawLean.OoeFLG.Abfindung
@@ -7248,6 +7251,7 @@ import AustrianLawLean.VbgPFG.Wahl
 import AustrianLawLean.VbgSFG.Fristen
 import AustrianLawLean.VbgSG.Pflichten
 import AustrianLawLean.VbgSG.Sammlung
+import AustrianLawLean.VbgSpekVG.Gesetz
 import AustrianLawLean.VbgStrG.Bauabstand
 import AustrianLawLean.VbgStrG.Benuetzung
 import AustrianLawLean.VbgStrG.Enteignung
