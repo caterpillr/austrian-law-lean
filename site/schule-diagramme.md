@@ -7,5 +7,6 @@ Ein „Nicht genügend“ im Zeugnis, Studienbeihilfe, Studienbeitrag: Diese Bil
 <p class="hinweiszeile">Keine Rechtsauskunft (<a href="index.html#haftungsausschluss">Haftungsausschluss</a>).</p>
 
 <div class="entry">
+  <a class="entry-card" href="diagramme/studienbeihilfe.html"><b>Studienbeihilfe: Bekomme ich sie?</b><span>Voraussetzungen, Studienerfolg, Studienwechsel, Antrag, Zuverdienst.</span></a>
   <a class="entry-card" href="diagramme/aufsteigen.html"><b>„Nicht genügend“: Darf ich aufsteigen?</b><span>Aufsteigen, Wiederholungsprüfung, Wiederholen, Widerspruch mit Frist.</span></a>
 </div>

@@ -1,0 +1,13 @@
+digraph "Bild 4b: Anspruchsdauer" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 4b: Anspruchsdauer"; labelloc=t; fontname="Helvetica";
+  "dauer" [label="Ist die Anspruchsdauer\nvorbei? (Studienzeit laut\nStudienplan plus ein\nSemester, je Abschnitt)", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.anspruchsdauer", tooltip="Ist die Anspruchsdauer vorbei? (Studienzeit laut Studienplan plus ein Semester, je Abschnitt)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244264/NOR40244264.html", fillcolor="#dbe9f7"];
+  "k-verlaengern" [label="Offen: Aus wichtigem Grund\nwird verlängert\n(Krankheit,\nSchwangerschaft, Kind,\nBehinderung, Dienst).\nSonst bis zur Prüfung\nkeine Beihilfe.", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.anspruchsdauer", tooltip="Offen: Aus wichtigem Grund wird verlängert (Krankheit, Schwangerschaft, Kind, Behinderung, Dienst). Sonst bis zur Prüfung keine Beihilfe.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244265/NOR40244265.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-weiter5" [label="Weiter mit Bild 5.", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.gruende", tooltip="Weiter mit Bild 5.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244263/NOR40244263.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-dauer-offen" [label="Offen: Zählen Sie die\nSemester des Studienplans\nund fragen Sie.", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.anspruchsdauer", tooltip="Offen: Zählen Sie die Semester des Studienplans und fragen Sie.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244264/NOR40244264.html", fillcolor="#d0d0d0", peripheries=2];
+  "dauer" -> "k-verlaengern" [label="ja"];
+  "dauer" -> "k-weiter5" [label="nein"];
+  "dauer" -> "k-dauer-offen" [label="unklar"];
+}

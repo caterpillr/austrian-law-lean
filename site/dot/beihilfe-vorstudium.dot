@@ -1,0 +1,13 @@
+digraph "Bild 5d: Nachweis aus dem Vorstudium" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 5d: Nachweis aus dem Vorstudium"; labelloc=t; fontname="Helvetica";
+  "alt" [label="Aus dem alten oder schon\naus dem neuen Studium\nausreichend Prüfungen\nnachgewiesen?", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.gruende", tooltip="Aus dem alten oder schon aus dem neuen Studium ausreichend Prüfungen nachgewiesen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244263/NOR40244263.html", fillcolor="#dbe9f7"];
+  "k-weiter6" [label="Weiter mit Bild 6.", URL="docs/AustrianLawLean/StudFG/Antrag.html#AustrianLawLean.StudFG.Antrag.inAntragsfrist", tooltip="Weiter mit Bild 6.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244275/NOR40244275.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-erfolg-alt" [label="Derzeit keine\nStudienbeihilfe, bis Sie\neinen Studienerfolg aus\ndem neuen Studium\nnachweisen.", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.gruende", tooltip="Derzeit keine Studienbeihilfe, bis Sie einen Studienerfolg aus dem neuen Studium nachweisen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244263/NOR40244263.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-wechsel-offen" [label="Offen: Fragen Sie bei der\nStipendienstelle, bevor\nSie weiter wechseln, und\nmelden Sie jeden Wechsel\nbinnen 2 Wochen.", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.gruende", tooltip="Offen: Fragen Sie bei der Stipendienstelle, bevor Sie weiter wechseln, und melden Sie jeden Wechsel binnen 2 Wochen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244263/NOR40244263.html", fillcolor="#d0d0d0", peripheries=2];
+  "alt" -> "k-weiter6" [label="ja"];
+  "alt" -> "k-erfolg-alt" [label="nein"];
+  "alt" -> "k-wechsel-offen" [label="unklar"];
+}

@@ -120,6 +120,7 @@ import AustrianLawLean.Bauordnung.DiagrammVorarlberg
 import AustrianLawLean.Bauordnung.DiagrammKaernten
 import AustrianLawLean.Bauordnung.DiagrammBurgenland
 import AustrianLawLean.SchUG.DiagrammAufsteigen
+import AustrianLawLean.StudFG.DiagrammStudienbeihilfe
 
 /-!
 # Schreibt die DOT-Dateien der Beispiele (AP 200)
@@ -432,6 +433,23 @@ def beispiele : List (String × Diagramm) :=
     ("aufsteigen-freiwillig", SchUG.DiagrammAufsteigen.diagramm6),
     ("aufsteigen-widerspruch", SchUG.DiagrammAufsteigen.diagramm7a),
     ("aufsteigen-frist", SchUG.DiagrammAufsteigen.diagramm7b),
+    ("beihilfe-gehoere", StudFG.DiagrammStudienbeihilfe.diagramm1),
+    ("beihilfe-eu", StudFG.DiagrammStudienbeihilfe.diagramm1b),
+    ("beihilfe-abschluss", StudFG.DiagrammStudienbeihilfe.diagramm2),
+    ("beihilfe-alter", StudFG.DiagrammStudienbeihilfe.diagramm3),
+    ("beihilfe-erfolg", StudFG.DiagrammStudienbeihilfe.diagramm4),
+    ("beihilfe-bachelor", StudFG.DiagrammStudienbeihilfe.diagramm4c),
+    ("beihilfe-master", StudFG.DiagrammStudienbeihilfe.diagramm4d),
+    ("beihilfe-doktorat", StudFG.DiagrammStudienbeihilfe.diagramm4e),
+    ("beihilfe-dauer", StudFG.DiagrammStudienbeihilfe.diagramm4b),
+    ("beihilfe-wechsel", StudFG.DiagrammStudienbeihilfe.diagramm5),
+    ("beihilfe-wechsel-folge", StudFG.DiagrammStudienbeihilfe.diagramm5b),
+    ("beihilfe-wartezeit", StudFG.DiagrammStudienbeihilfe.diagramm5c),
+    ("beihilfe-vorstudium", StudFG.DiagrammStudienbeihilfe.diagramm5d),
+    ("beihilfe-antrag", StudFG.DiagrammStudienbeihilfe.diagramm6),
+    ("beihilfe-zuverdienst", StudFG.DiagrammStudienbeihilfe.diagramm7),
+    ("beihilfe-melden", StudFG.DiagrammStudienbeihilfe.diagramm7b),
+    ("beihilfe-rueckzahlung", StudFG.DiagrammStudienbeihilfe.diagramm7c),
     ("betrieb-neu", GewO.DiagrammBetriebsanlage.diagramm1),
     ("betrieb-uebernehmen", GewO.DiagrammBetriebsanlage.diagramm2),
     ("betrieb-aendern", GewO.DiagrammBetriebsanlage.diagramm2b),

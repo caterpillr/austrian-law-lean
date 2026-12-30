@@ -1,0 +1,13 @@
+digraph "Bild 7b: Melden" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 7b: Melden"; labelloc=t; fontname="Helvetica";
+  "meld" [label="Ist etwas passiert, das\ndie Beihilfe ruhen lässt,\nkürzt oder beendet (etwa\nAbbruch, Wechsel, Präsenz-\noder Zivildienst)?", URL="docs/AustrianLawLean/StudFG/Meldung.html#AustrianLawLean.StudFG.Meldung.meldeFrist", tooltip="Ist etwas passiert, das die Beihilfe ruhen lässt, kürzt oder beendet (etwa Abbruch, Wechsel, Präsenz- oder Zivildienst)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244308/NOR40244308.html", fillcolor="#dbe9f7"];
+  "k-melden" [label="Binnen 2 Wochen ab\nKenntnis bei der\nStudienbeihilfenbehörde\nmelden. Zu viel Gezahltes\nmuss zurück. Weiter mit\nBild 7c.", URL="docs/AustrianLawLean/StudFG/Meldung.html#AustrianLawLean.StudFG.Meldung.meldeFrist", tooltip="Binnen 2 Wochen ab Kenntnis bei der Studienbeihilfenbehörde melden. Zu viel Gezahltes muss zurück. Weiter mit Bild 7c.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244308/NOR40244308.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-weiter7c" [label="Weiter mit Bild 7c.", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.rueckzahlungErsteSemester", tooltip="Weiter mit Bild 7c.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244283/NOR40244283.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-melden-offen" [label="Offen: Im Zweifel melden,\nbinnen 2 Wochen. Weiter\nmit Bild 7c.", URL="docs/AustrianLawLean/StudFG/Meldung.html#AustrianLawLean.StudFG.Meldung.meldeFrist", tooltip="Offen: Im Zweifel melden, binnen 2 Wochen. Weiter mit Bild 7c.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244308/NOR40244308.html", fillcolor="#d0d0d0", peripheries=2];
+  "meld" -> "k-melden" [label="ja"];
+  "meld" -> "k-weiter7c" [label="nein"];
+  "meld" -> "k-melden-offen" [label="unklar"];
+}

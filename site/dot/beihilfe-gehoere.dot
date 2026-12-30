@@ -1,0 +1,19 @@
+digraph "Bild 1a: Gehöre ich dazu?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 1a: Gehöre ich dazu?"; labelloc=t; fontname="Helvetica";
+  "einr" [label="Ordentliches Studium an\nUni, Fachhochschule,\nPädagogischer Hochschule,\nPrivatuni, Theologie oder\nKonservatorium in\nÖsterreich (oder\nSüdtiroler Uni/FH)?", URL="docs/AustrianLawLean/StudFG/DiagrammStudienbeihilfe.html#AustrianLawLean.StudFG.DiagrammStudienbeihilfe.Lage1", tooltip="Ordentliches Studium an Uni, Fachhochschule, Pädagogischer Hochschule, Privatuni, Theologie oder Konservatorium in Österreich (oder Südtiroler Uni/FH)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244257/NOR40244257.html", fillcolor="#dbe9f7"];
+  "oest" [label="Österreichische\nStaatsbürgerschaft oder\nanerkannter Flüchtling?", URL="docs/AustrianLawLean/StudFG/DiagrammStudienbeihilfe.html#AustrianLawLean.StudFG.DiagrammStudienbeihilfe.Lage1", tooltip="Österreichische Staatsbürgerschaft oder anerkannter Flüchtling?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244258/NOR40244258.html", fillcolor="#f2f2f2"];
+  "k-weiter2" [label="Weiter mit Bild 2.", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.Antrag", tooltip="Weiter mit Bild 2.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244259/NOR40244259.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-weiter1b" [label="Weiter mit Bild 1b.", URL="docs/AustrianLawLean/StudFG/DiagrammStudienbeihilfe.html#AustrianLawLean.StudFG.DiagrammStudienbeihilfe.Lage1", tooltip="Weiter mit Bild 1b.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244258/NOR40244258.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-gleich-frage" [label="Offen: Fragen Sie mit\nIhrem Pass und\nAufenthaltstitel bei der\nStipendienstelle.", URL="docs/AustrianLawLean/StudFG/DiagrammStudienbeihilfe.html#AustrianLawLean.StudFG.DiagrammStudienbeihilfe.Lage1", tooltip="Offen: Fragen Sie mit Ihrem Pass und Aufenthaltstitel bei der Stipendienstelle.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244258/NOR40244258.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-einr-nein" [label="Keine Studienbeihilfe nach\ndiesem Gesetz. Für\nLehrlinge, Schüler und\nandere Ausbildungen gibt\nes eigene Förderungen.", URL="docs/AustrianLawLean/StudFG/DiagrammStudienbeihilfe.html#AustrianLawLean.StudFG.DiagrammStudienbeihilfe.Lage1", tooltip="Keine Studienbeihilfe nach diesem Gesetz. Für Lehrlinge, Schüler und andere Ausbildungen gibt es eigene Förderungen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244257/NOR40244257.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-einr-offen" [label="Offen: Fragen Sie bei der\nStipendienstelle, ob Ihr\nStudium gefördert wird.", URL="docs/AustrianLawLean/StudFG/DiagrammStudienbeihilfe.html#AustrianLawLean.StudFG.DiagrammStudienbeihilfe.Lage1", tooltip="Offen: Fragen Sie bei der Stipendienstelle, ob Ihr Studium gefördert wird.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244257/NOR40244257.html", fillcolor="#d0d0d0", peripheries=2];
+  "einr" -> "oest" [label="ja"];
+  "oest" -> "k-weiter2" [label="ja"];
+  "oest" -> "k-weiter1b" [label="nein"];
+  "oest" -> "k-gleich-frage" [label="unklar"];
+  "einr" -> "k-einr-nein" [label="nein"];
+  "einr" -> "k-einr-offen" [label="unklar"];
+}

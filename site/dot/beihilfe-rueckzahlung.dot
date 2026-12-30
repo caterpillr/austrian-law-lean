@@ -1,0 +1,21 @@
+digraph "Bild 7c: Rückzahlung nach dem Start" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 7c: Rückzahlung nach dem Start"; labelloc=t; fontname="Helvetica";
+  "rueck" [label="Haben Sie in den ersten\nzwei Semestern\nStudienbeihilfe bekommen?", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.rueckzahlungErsteSemester", tooltip="Haben Sie in den ersten zwei Semestern Studienbeihilfe bekommen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244283/NOR40244283.html", fillcolor="#dbe9f7"];
+  "halb" [label="Mindestens die Hälfte des\nNachweises erbracht\n(Bachelor: 15 ECTS)?", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.mindestNachweisRueckzahlung", tooltip="Mindestens die Hälfte des Nachweises erbracht (Bachelor: 15 ECTS)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244308/NOR40244308.html", fillcolor="#f2f2f2"];
+  "spaeter" [label="Studieren Sie weiter und\nholen den vollen Erfolg\nbis zur Antragsfrist des\n5. Semesters nach?", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.rueckzahlungErsteSemester", tooltip="Studieren Sie weiter und holen den vollen Erfolg bis zur Antragsfrist des 5. Semesters nach?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244283/NOR40244283.html", fillcolor="#f2f2f2"];
+  "k-keine-rueck" [label="Keine Rückzahlung wegen\ndes Studienerfolgs der\nersten zwei Semester.", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.rueckzahlungErsteSemester", tooltip="Keine Rückzahlung wegen des Studienerfolgs der ersten zwei Semester.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244283/NOR40244283.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-rueckzahlung" [label="Die Beihilfe der ersten\nzwei Semester ist\nzurückzuzahlen. Raten und\nStundung sind möglich.", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.rueckzahlungErsteSemester", tooltip="Die Beihilfe der ersten zwei Semester ist zurückzuzahlen. Raten und Stundung sind möglich.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244283/NOR40244283.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-rueck-offen" [label="Offen: Zählen Sie die ECTS\nund fragen Sie bei der\nStipendienstelle.", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.rueckzahlungErsteSemester", tooltip="Offen: Zählen Sie die ECTS und fragen Sie bei der Stipendienstelle.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244283/NOR40244283.html", fillcolor="#d0d0d0", peripheries=2];
+  "rueck" -> "halb" [label="ja"];
+  "halb" -> "k-keine-rueck" [label="ja"];
+  "halb" -> "spaeter" [label="nein"];
+  "spaeter" -> "k-keine-rueck" [label="ja"];
+  "spaeter" -> "k-rueckzahlung" [label="nein"];
+  "spaeter" -> "k-rueck-offen" [label="unklar"];
+  "halb" -> "k-rueck-offen" [label="unklar"];
+  "rueck" -> "k-keine-rueck" [label="nein"];
+  "rueck" -> "k-rueck-offen" [label="unklar"];
+}

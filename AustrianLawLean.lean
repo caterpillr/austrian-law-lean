@@ -6226,7 +6226,9 @@ import AustrianLawLean.StRegG.Aufnahme
 import AustrianLawLean.StRegG.Auskunft
 import AustrianLawLean.StRegG.Loeschung
 import AustrianLawLean.StRegG.Mitteilungen
+import AustrianLawLean.StudFG.Antrag
 import AustrianLawLean.StudFG.Beihilfe
+import AustrianLawLean.StudFG.DiagrammStudienbeihilfe
 import AustrianLawLean.StudFG.Meldung
 import AustrianLawLean.StudFG.Studienwechsel
 import AustrianLawLean.StudHG.Ausnahmen
