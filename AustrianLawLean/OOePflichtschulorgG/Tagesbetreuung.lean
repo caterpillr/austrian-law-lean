@@ -9,8 +9,8 @@ Fassung: § 3a (`LOO40012416`), Gesetzesnummer `10000353`.
 
 Wortlaut aus dem RIS (Landesrecht Oberösterreich, Gesetzesnummer 10000353), Fassung `LOO40012416` (in Kraft seit 1. September
 2011, Anmerkung „LGBl.Nr. 60/2012“ zu Abs 4 bis 6 steht in diesem Dokument). Die früheren Fassungen (1. September
-2006 bis 31. August 2011 und 1992 bis 2006) sind nicht modelliert: Die Funktionen geben für jeden Stichtag vor
-dem 1. September 2011 `none`.
+2006 bis 31. August 2011 und 1992 bis 2006) sind nicht modelliert: `pflichtBeginn`, `abs5Befugt` und `einstellenPflicht`
+geben für jeden Stichtag vor dem 1. September 2011 `none`.
 
 § 3a Abs 4: „Die Bewilligung nach § 37 verpflichtet den gesetzlichen Schulerhalter zur Führung der Pflichtschule als ganztägige
 Schule, wenn“ 1. „für die Tagesbetreuung mindestens 15 Schülerinnen und Schüler“ (auch klassen-, schulstufen-, schul- oder
@@ -32,9 +32,11 @@ als die im Abs. 5 festgelegten Werte, ist die Tagesbetreuung jedenfalls für die
 
 * **Bewilligung auch für Abs 5.** § 37 Abs 1 verlangt die Bewilligung der Bildungsdirektion für jede Bestimmung als ganztägige
   Schule. Abs 5 nennt sie nicht. Das Modell setzt sie auch für Abs 5 voraus (Eingabe `bewilligt`); ohne sie gibt es keine Befugnis.
-* **Weg des Schuljahresbeginns.** Die Untergrenze während des Jahres (10 oder 8) hängt davon ab, ob der Schuljahresbeginn über die
-  Zahl 15 oder über die Zahl 12 („bei sonstigem Nichtzustandekommen“) erreicht wurde. Der Wortlaut „10 bzw. 8“ ordnet 15 und
-  10, 12 und 8 einander zu; das Modell führt den Weg als Eingabe `zweiterWeg`.
+  Nach § 37 Abs 3 Z 1 wird nur bei 15 bzw. 12 Anmeldungen bewilligt; bei 8 bis 11 kann also nur eine früher erteilte Bewilligung
+  gemeint sein.
+* **Untergrenze während des Jahres.** 10 oder 8 ordnet der Wortlaut den Werten 15 und 12 zu. Ob die Schule nach den Werten ohne
+  Zusatz (15, 10) oder nach denen „bei sonstigem Nichtzustandekommen“ (12, 8) geführt wird, ist die Eingabe `zweiterWeg`; das
+  gilt für Schulen, die nach Abs 4 oder nach Abs 5 begonnen haben.
 * **Personelle Voraussetzungen** sind Tatsachen (Eingabe, ohne Voreinstellung). Ob sie vorliegen, beurteilt das Modell nicht.
 * **Abs 6 gilt für Schulen, die nach Abs 4 oder 5 geführt werden.** Das Modell prüft nur die Zahl; die Vorfrage, ob die Schule
   so begonnen hat, ist eine Eingabe des Aufrufers.
@@ -53,18 +55,20 @@ ist nicht gelesen.
 
 ## Befunde
 
-* **Ein Schulbeginn über 12 gilt nur, wenn die Tagesbetreuung sonst nicht zustande käme.** Ohne diese Bedingung bleibt es bei 15 (§ 3a
-  Abs 4 Z 2, Abs 5 zweiter Halbsatz).
-* **Die Untergrenze während des Jahres fällt zusammen mit der Befugnis, nicht mit der Pflicht:** Unter 10 (oder 8) ist die Führung
-  einzustellen (Abs 6); bei 10 (oder 8) und darüber darf sie bleiben (Abs 4 Satz 2), sofern die personellen Voraussetzungen da sind.
+* **Die Pflicht beginnt bei 15, ausnahmsweise bei 12.** Die Zwölfer-Grenze gilt nur, wenn die Tagesbetreuung sonst nicht zustande
+  käme. Ohne diese Bedingung dürfen 10 bis 14 angemeldete Kinder ganztägig geführt werden, müssen aber nicht (§ 3a Abs 4 und 5).
+* **Während des Jahres genügen 10 (oder 8) Kinder.** Ab dieser Zahl darf die ganztägige Führung bleiben, sofern das Personal da
+  ist (Abs 4 Satz 2); darunter ist sie einzustellen (Abs 6).
 
 ## Nicht modelliert
 
-* § 37 (Antrag, Bewilligungsvoraussetzungen, Z 1 bis 3 und Abs 3): nur die Bewilligung als Eingabe.
+* § 3a Abs 1 bis 3 (Gliederung, verschränkte Abfolge mit Anmeldung aller Schüler und Zustimmung von zwei Dritteln, Gruppen).
+* § 37 (Antrag, Bewilligungsvoraussetzungen): nur die Bewilligung als Eingabe.
 * Die Anmeldung „am vorgesehenen Standort“ und das Schuljahr als Zeitraum: die Zahl ist eine Eingabe.
-* Kosten, Beiträge und Schülerheime (§§ 4 ff., Abs 2 zu den Beiträgen): nicht Gegenstand dieser Datei.
+* Schulerhaltung und Beiträge (§§ 4 und 5).
 * Übergangs- und Inkrafttretensbestimmungen der Novelle LGBl. Nr. 60/2012: nicht gelesen.
 -/
+-- Modultabelle: § 3a Abs 4 bis 6 Oö. Pflichtschulorganisationsgesetz 1992 (ganztägige Schulform) | `pflichtBeginn`, `abs5Befugt`, `einstellenPflicht`
 
 namespace AustrianLawLean.OOePflichtschulorgG.Tagesbetreuung
 
@@ -77,7 +81,7 @@ def fassungBeginn : Datum := ⟨2011, 9, 1⟩
 def inFassung (stichtag : Datum) : Bool := Datum.le fassungBeginn stichtag
 
 /-- Pflicht nach § 3a Abs 4 (Schulbeginn): Bewilligung, Anmeldungen zu Beginn des Schuljahres (15, oder 12 bei
-Nichtzustandekommen sonst) und personelle Voraussetzungen. Eine `false` heißt nur: Abs 4 begründet keine Pflicht. -/
+Nichtzustandekommen sonst) und personelle Voraussetzungen. Ein `false` heißt nur: Abs 4 begründet keine Pflicht. -/
 def pflichtBeginnFestgestellt (bewilligt : Bool) (anmeldungen : Nat) (sonstNichtZustande personell : Bool) : Bool :=
   bewilligt && (decide (15 ≤ anmeldungen) || (sonstNichtZustande && decide (12 ≤ anmeldungen))) && personell
 
@@ -90,7 +94,7 @@ def abs5BefugtFestgestellt (bewilligt : Bool) (anmeldungen : Nat) (sonstNichtZus
     ((decide (10 ≤ anmeldungen) && decide (anmeldungen < 15)) ||
       (sonstNichtZustande && decide (8 ≤ anmeldungen) && decide (anmeldungen < 12)))
 
-/-- Untergrenze während des Schuljahres: 10 (Weg über 15), 8 (Weg über 12). Lesart: Der Weg ist der, über den der Schulbeginn erreicht wurde. -/
+/-- Untergrenze während des Schuljahres: 10, oder 8 nach den Werten bei sonstigem Nichtzustandekommen (`zweiterWeg`, Abs 4 und 5). -/
 def untergrenze (zweiterWeg : Bool) : Nat := if zweiterWeg then 8 else 10
 
 /-- Befugnis nach § 3a Abs 4 Satz 2: Führung darf bleiben, wenn die Zahl die Untergrenze nicht unterschreitet
@@ -141,18 +145,18 @@ example : pflichtBeginn ⟨2026, 12, 30⟩ true 15 false true = some true := by 
 
 -- Sätze
 
-/-- Ohne den Weg über 12 verlangt Abs 4 mindestens 15 Anmeldungen: unter 15 entsteht ohne Fallback keine Pflicht. -/
+/-- Ausgewiesen (entfaltet die Definition): Ohne die Zwölfer-Alternative verlangt Abs 4 mindestens 15 Anmeldungen: unter 15 entsteht ohne Fallback keine Pflicht. -/
 theorem pflicht_unter_15_ohne_fallback (b p : Bool) (n : Nat) (h : n < 15) :
     pflichtBeginnFestgestellt b n false p = false := by
   have h15 : ¬ (15 ≤ n) := by omega
   simp [pflichtBeginnFestgestellt, h15]
 
-/-- Auf dem Weg über 12 gilt die Untergrenze 8, auf dem über 15 die Grenze 10: die Zahl 9 erlaubt das Bleiben nur auf dem zweiten Weg. -/
+/-- Ausgewiesen (entfaltet die Definition): 9 Kinder erlauben das Bleiben nur bei der Untergrenze 8. -/
 theorem neun_nur_auf_zweitem_weg (p : Bool) :
     fortfuehrungErlaubtFestgestellt false 9 p = false ∧ fortfuehrungErlaubtFestgestellt true 9 p = p := by
   cases p <;> decide
 
-/-- Die Befugnis des Abs 5 und die Pflicht des Abs 4 Z 1 schließen einander aus: Abs 5 endet unter 15. -/
+/-- Ausgewiesen (entfaltet die Definition): ab 15 Anmeldungen und ohne Zwölfer-Alternative besteht keine Befugnis nach Abs 5. -/
 theorem abs5_und_pflicht_schliessen_aus (b p : Bool) (n : Nat) (h : 15 ≤ n) :
     abs5BefugtFestgestellt b n false p = false := by
   have h15 : ¬ (n < 15) := by omega
