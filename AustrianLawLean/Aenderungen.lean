@@ -1,3 +1,4 @@
+import AustrianLawLean.EStG.Aktivitaetsfreibetrag
 import AustrianLawLean.EStG.SonstigeEinkuenfte
 import AustrianLawLean.EStG.Arbeitgeberleistungen
 import AustrianLawLean.EStG.WegzugFolgen
@@ -873,5 +874,12 @@ theorem test_estg77_33 :
     EStG.LohnkontoEinbehaltung.aenderungDurchAufrollenZulaessig 2026 ⟨2027, 2, 1⟩ = some true ∧
     EStG.Absetzbetraege.kindermehrLitA 2027 true true = .nein ∧
     EStG.Absetzbetraege.kindermehrLitA 2025 true true = .ja := by decide
+
+/-- § 105a, § 124b Z 500: Den Aktivitätsfreibetrag gibt es erst für Einkünfte ab Jänner 2027; für 2026 bleibt § 41 Abs 1 unverändert. -/
+theorem test_estg105a_2027 :
+    EStG.Aktivitaetsfreibetrag.voraussetzungen ⟨.maennlich, ⟨1960, 1⟩, true⟩ .aufschub (APG.Pension.datum 2026 12) 0 = false ∧
+    EStG.Aktivitaetsfreibetrag.voraussetzungen ⟨.maennlich, ⟨1960, 1⟩, true⟩ .aufschub (APG.Pension.datum 2027 1) 0 = true ∧
+    EStG.Aktivitaetsfreibetrag.pflichtveranlagung 2026 { gleichzeitigGesondert := true } true false [1] = true ∧
+    EStG.Aktivitaetsfreibetrag.pflichtveranlagung 2027 { gleichzeitigGesondert := true } true false [1] = false := by decide
 
 end AustrianLawLean.Aenderungen

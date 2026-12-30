@@ -1195,6 +1195,7 @@ import AustrianLawLean.Betraege.ASVGLuecken
 import AustrianLawLean.Betraege.BeschG
 import AustrianLawLean.Betraege.BgldJagdG
 import AustrianLawLean.Betraege.EKHG
+import AustrianLawLean.Betraege.EStG
 import AustrianLawLean.Betraege.EUVollstrAHG
 import AustrianLawLean.Betraege.GebAG
 import AustrianLawLean.Betraege.KoGeV
@@ -1836,6 +1837,7 @@ import AustrianLawLean.EStG.Absetzbetraege
 import AustrianLawLean.EStG.AbsetzbetraegeAllaussagen
 import AustrianLawLean.EStG.AbsetzungAbnutzung
 import AustrianLawLean.EStG.Abzugsteuer
+import AustrianLawLean.EStG.Aktivitaetsfreibetrag
 import AustrianLawLean.EStG.Altbestand
 import AustrianLawLean.EStG.Anlage1Unterstuetzung
 import AustrianLawLean.EStG.Anlage2MutterTochter
@@ -2362,6 +2364,7 @@ import AustrianLawLean.Fragen.Abschluss1
 import AustrianLawLean.Fragen.Abschluss2
 import AustrianLawLean.Fragen.Absetzbetraege
 import AustrianLawLean.Fragen.Adoption
+import AustrianLawLean.Fragen.Aktivitaetsfreibetrag
 import AustrianLawLean.Fragen.Alkoholkontrolle
 import AustrianLawLean.Fragen.Alleinerziehende
 import AustrianLawLean.Fragen.AlltagAlter

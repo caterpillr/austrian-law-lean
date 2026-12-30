@@ -316,6 +316,7 @@
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/EAG/Steuerfolgen.lean",
         "AustrianLawLean/EStG/Absetzbetraege.lean",
+        "AustrianLawLean/EStG/Aktivitaetsfreibetrag.lean",
         "AustrianLawLean/EStG/Altbestand.lean",
         "AustrianLawLean/EStG/AnlagenUndFahrzeuge.lean",
         "AustrianLawLean/EStG/BetrieblicheMeldung.lean",
@@ -2838,6 +2839,17 @@
         "NOR40283076"
       ],
       "notiz": "NOR40280837 (ab 2028-01-01, BGBl. I Nr. 88/2026, § 124b Z 502 NOR40280839): Abs 8 lit e erfasst auch Pensionsabfindungen aus Pensionskassen nach § 7 Abs 2a PKVG (halber Steuersatz); Abs 8 nicht modelliert, übriger Wortlaut gleich, Modell unverändert. Künftige Fassungen nach BGBl. I Nr. 129/2026 und früher als `bekannt` (30. 12. 2026)."
+    },
+    {
+      "kurz": "EStG 1988",
+      "gesetzesnummer": "10004570",
+      "art": "§",
+      "nummer": "105a",
+      "dokumentnummer": "NOR40282714",
+      "gilt_ab": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/EStG/Aktivitaetsfreibetrag.lean"
+      ]
     }
   ],
   "judikatur": [
