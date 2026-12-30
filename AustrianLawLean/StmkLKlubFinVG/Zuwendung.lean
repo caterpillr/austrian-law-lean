@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Datum
 /-!
 # Steiermärkisches Landtagsklubfinanzierungs-Verfassungsgesetz: Zuwendung an die Landtagsklubs
 
@@ -65,6 +66,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.StmkLKlubFinVG
 
+open AustrianLawLean.Grundlagen (Datum)
+
 /-- § 3 Abs 1 (`LST40035628`): „1,90 Euro“ je Wahlberechtigtem bei der letzten Landtagswahl, in Cent. `stichtag`
 ist das Jahr, für das gerechnet wird; der Betrag gilt unverändert nur 2013 (Fassung `LST40000277`), danach
 verändert ihn § 3 Abs 3. Für andere Jahre ist die Antwort `none`. -/
@@ -103,9 +106,9 @@ zur Auszahlung.“ Ist der Vorjahresbetrag nicht durch zwei teilbar, bleibt ein 
 def januarBetrag (vorjahresbetrag : Nat) : Betrag :=
   if vorjahresbetrag % 2 = 0 then .cent (vorjahresbetrag / 2) else .offen
 
-/-- § 4 Abs 2 (`LST40000278`): „längstens vier Jahren“, Zeitraum in Monaten. Die Grenze ist ausdrücklich; eine Rücklage über
+/-- § 4 Abs 2 (`LST40000278`): „längstens vier Jahren“, vom Tag der Bildung bis zum Tag der Verwendung. Die Grenze ist ausdrücklich; eine Rücklage über
 vier Jahre hinaus ist nach dem Wortlaut nicht zulässig (Lesart: Grenze, keine weitere Bedingung). -/
-def ruecklageInGrenze (monate : Nat) : Bool := decide (monate ≤ 48)
+def ruecklageInGrenze (gebildet verwendet : Datum) : Bool := Datum.le verwendet (Datum.plusJahre gebildet 4)
 
 /-- Jeder gerundete Betrag ist ein ganzes Hundert-Euro-Vielfaches (10 000 Cent). -/
 theorem aufHundertEuroBruch_teilbar (z m n : Nat) (h : aufHundertEuroBruch z m = .cent n) :
@@ -180,7 +183,7 @@ example : klubAnteil 100 2 1 = .unmoeglich := by decide
 example : klubAnteil 100 1 0 = .unmoeglich := by decide
 example : januarBetrag 3800000 = .cent 1900000 := by decide
 example : januarBetrag 3 = .offen := by decide
-example : ruecklageInGrenze 48 = true := by decide
-example : ruecklageInGrenze 49 = false := by decide
+example : ruecklageInGrenze ⟨2022, 3, 15⟩ ⟨2026, 3, 15⟩ = true := by decide
+example : ruecklageInGrenze ⟨2022, 3, 15⟩ ⟨2026, 3, 16⟩ = false := by decide
 
 end AustrianLawLean.StmkLKlubFinVG

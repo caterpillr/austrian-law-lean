@@ -88,15 +88,15 @@ def wklagEnde (d : Datum) : Ende :=
   Ende.aus d.toTag (Regel.zivilrecht.ende (argKalender .offen) d.toTag).spaet
 
 /-- § 8 Abs 2 erster Satz: der Beginn ist rechtzeitig (`ja`) bis zur Beginnfrist, `offen` bis zum verschobenen Tag, danach `nein`.
-    Fassung seit 28. 7. 2021: davor `none`. -/
+    Fassung seit 28. 7. 2021: davor `none`. Zusagen vor dem Jahr 2000 rechnet das Modell nicht (`none`). -/
 def beginnRechtzeitig (stichtag zusage beginn : Datum) : Option Wertung :=
-  if Datum.le ⟨2021, 7, 28⟩ stichtag then some ((wklagEnde (beginnFrist zusage)).rechtzeitig beginn.toTag)
+  if Datum.le ⟨2021, 7, 28⟩ stichtag ∧ 2000 ≤ zusage.jahr ∧ 2000 ≤ beginn.jahr then some ((wklagEnde (beginnFrist zusage)).rechtzeitig beginn.toTag)
   else none
 
 /-- § 8 Abs 2 zweiter Satz: der Abschluss. `ja` bis zur Lesart A, `offen` bis zum (gegebenenfalls verschobenen) Ende der
     Lesart B, danach `nein`: das Projekt ist ausgeschlossen. Fassung seit 28. 7. 2021: davor `none`. -/
 def abschlussInFrist (stichtag zusage ende : Datum) : Option Wertung :=
-  if Datum.le ⟨2021, 7, 28⟩ stichtag then
+  if Datum.le ⟨2021, 7, 28⟩ stichtag ∧ 2000 ≤ zusage.jahr ∧ 2000 ≤ ende.jahr then
     if Datum.le ende (abschlussFristA zusage) then some .ja
     else
       let spaetesterBeginn := Datum.ofTag (wklagEnde (beginnFrist zusage)).spaet
@@ -106,9 +106,10 @@ def abschlussInFrist (stichtag zusage ende : Datum) : Option Wertung :=
 
 /-- Ein Beginn bis zum rechnerischen Fristtag ist immer rechtzeitig, ob ein freier Tag verschiebt oder nicht. -/
 theorem wklag_beginn_bis_fristtag (stichtag zusage beginn : Datum) (hf : Datum.le ⟨2021, 7, 28⟩ stichtag = true)
+    (hz : 2000 ≤ zusage.jahr) (hb : 2000 ≤ beginn.jahr)
     (h : beginn.toTag ≤ (beginnFrist zusage).toTag) : beginnRechtzeitig stichtag zusage beginn = some .ja := by
   unfold beginnRechtzeitig wklagEnde Ende.aus
-  simp only [hf, ite_true]
+  simp only [hf, hz, hb, and_self, ite_true]
   split <;> simp [Ende.rechtzeitig, Wertung.ofBool, h]
 
 /-- Die Umstellungsfrist des § 15 Abs 3: zwölf Monate ab dem Inkrafttreten (28. 7. 2021). -/

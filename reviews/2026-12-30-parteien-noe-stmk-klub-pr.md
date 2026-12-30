@@ -57,5 +57,5 @@ Stand 30. 12. 2026. Geprüft nach `.agents/skills/semantische-pruefung/SKILL.md`
 | 4.1 | Behoben: der aufgehobene Satz ist der zum Stichtag der Indexberechnung; der angezeigte Satz gilt. |
 | 4.2 | Behoben: Antwort nennt die Dreimonatsfrist im Wahljahr. |
 | 4.3 | Behoben: Frage und Docstring nennen die Bestätigung im Prüfbericht. |
-| 4.4 | Behoben: `ruecklageInGrenze` rechnet in Monaten. |
+| 4.4 | Behoben: `ruecklageInGrenze` rechnet mit dem Tag der Bildung und dem Tag der Verwendung. |
 | 4.5 | Behoben im Prüfblatt. |
