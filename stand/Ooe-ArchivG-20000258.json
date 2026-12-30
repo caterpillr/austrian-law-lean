@@ -1,6 +1,9 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "20000258",
+  "indizes": [
+    "28 Statistik und Datenschutz"
+  ],
   "normen": [
     {
       "kurz": "Oö. ArchivG",
