@@ -78,3 +78,14 @@ Zum Review `2026-12-30-baum-i-review.md` (10 K1, 14 K2, 8 K3) und zu den Vorgabe
 ## Nicht gelaufen
 
 Gate, Vollbau, npm-Bau, `check_links.sh`, Negativkontrollen. Kein Push, kein PR. Schnappschüsse nicht nötig (kein Modul unter `Pruefungen/` geändert).
+
+## Kontrolle durch den Koordinator
+
+Alle Fragen, Kästen und Seiten gelesen; Beträge und Fristen in den Kästen zu EKHG §§ 15 bis 17, § 1494 ABGB, VOEG § 4 und StEG §§ 2 bis 5 am Normtext verglichen. Berichtigt:
+
+* **Bild 15, gesetzwidrige Haft:** Der Kasten sagte, das Gericht könne wegen Mitschuld kürzen. § 4 Abs 2 StEG schließt das aus, wenn Art 5 EMRK oder das PersFrBVG verletzt wurde. Außerdem ergänzt: kein Ersatz für angerechnete Tage (§ 3 Abs 1 Z 1).
+* **Unfall, Bild 2, Fahrzeug ohne Willen des Halters:** Wer freiwillig mitfuhr und das wusste, bekommt nichts (§ 4 Abs 5 VOEG); das fehlte.
+* **Unfall, Bild 1, Verweis zum Fachverband:** Der Rat zum Ausforschen galt auch bei bekanntem Halter. Jetzt nach Lage getrennt, mit Hinweis auf Lenker und Halter.
+* **Fristen, Bild 3, Meldung:** Der Kasten nennt jetzt Klage und Feststellung für Spätfolgen.
+
+Die sechs roten `stellen`-Meldungen (StGB §§ 325, 327) kommen von BGBl. I Nr. 109/2026: geänderter § 165 Abs 5, neuer Absatz zum Inkrafttreten, neue Richtlinie im Umsetzungshinweis. Das betrifft `main` und ist nicht Teil dieses Branches.

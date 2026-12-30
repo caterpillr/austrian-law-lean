@@ -80,7 +80,7 @@ def direktBaum : Baum LageD BlattD :=
     (.blatt .fachverband)
 
 def BlattD.kasten : BlattD → Kasten
-  | .fachverband => ⟨"d-fv", "Forschen Sie den\nHalter über die\nPolizei aus. Sonst\nzahlt unter Umständen\nder Fachverband der\nVersicherer: Bild 2.", .ende, "NOR40256436", lF `sachersatzCent⟩
+  | .fachverband => ⟨"d-fv", "Unbekannt oder\nVersicherung unklar:\nbei der Polizei\nnachfragen. Ohne\nVersicherung oder bei\nFahrerflucht zahlt oft\nder Fachverband der\nVersicherer: Bild 2.\nLenker und Halter\nkönnen daneben haften.", .ende, "NOR40256436", lF `sachersatzCent⟩
   | .suchen => ⟨"d-suchen", "Fragen Sie Polizei\noder Halter. Melden\nSie sich dann sofort\n(4 Wochen). Bei\nausländischem\nKennzeichen hilft\nder\nVersicherungsverband.", .ende, "NOR12154653", lD `anspruch⟩
   | .melden => ⟨"d-melden", "Jetzt schriftlich\nmelden. Den\nDirektanspruch\nverlieren Sie nicht,\naber der Versicherer\nhaftet nur so weit,\nwie er bei\nrechtzeitiger Meldung\nhätte zahlen müssen.\nAuch dem Halter\nbinnen 3 Monaten den\nUnfall anzeigen.", .ende, "NOR12154653", lD `anspruch⟩
   | .direkt => ⟨"d-direkt", "Sie können direkt von\nder Versicherung\nverlangen und sie\nklagen, auch mit\nLenker und Halter.\nIhre erste Meldung\nhemmt die Verjährung\nbis zur schriftlichen\nAblehnung, nur solange\ndie Frist läuft, höchs-\ntens 10 Jahre ab\nUnfall. Dem Halter\nbinnen 3 Monaten den\nUnfall anzeigen.", .ende, "NOR12154650", lD `anspruch⟩
@@ -132,7 +132,7 @@ def BlattF.kasten : BlattF → Kasten
   | .fluchtSach => ⟨"f-sach", "Der Fachverband\nzahlt den\nPersonenschaden,\nSachschäden nur über\n220 €.\nPersonenschäden\nsofort der Polizei\nmelden.", .ende, "NOR40256436", lF `selbstbehaltCent⟩
   | .fluchtOhneSach => ⟨"f-nosach", "Der Fachverband\nzahlt den\nPersonenschaden,\nSachschäden hier\nnicht.\nPersonenschäden\nsofort der Polizei\nmelden.", .ende, "NOR40256436", lF `sachersatzCent⟩
   | .ohneVertrag => ⟨"f-ohne", "Der Fachverband\nzahlt wie eine\nVersicherung. Nicht,\nwenn Sie mitfuhren\nund das wussten.\nPolizei melden.", .ende, "NOR40256436", lF `sachersatzCent⟩
-  | .unbefugt => ⟨"f-unbef", "Der Fachverband\nzahlt. Sachschäden\nnur über 220 €.\nPolizei melden und\nberaten.", .ende, "NOR40256436", lF `selbstbehaltCent⟩
+  | .unbefugt => ⟨"f-unbef", "Der Fachverband\nzahlt, Sachschäden nur\nüber 220 €. Nicht,\nwenn Sie freiwillig\nmitfuhren und wussten,\ndass es ohne Willen\ndes Halters fuhr.\nPolizei melden und\nberaten.", .ende, "NOR40256436", lF `selbstbehaltCent⟩
   | .versicherung => ⟨"f-vers", "Dann ist meist die\nVersicherung des\nFahrzeugs zuständig\n(Bild 1). Bestreitet\nsie, beraten.", .ende, "NOR40256436", lF `sachersatzCent⟩
   | .offen => ⟨"f-offen", "Offen:\nPersonenschaden\nsofort der Polizei\nmelden, Beweise und\nArztbericht sichern\nund beraten.", .ende, "NOR40256436", lF `sachersatzCent⟩
 
