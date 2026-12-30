@@ -31,6 +31,7 @@ Mutwillensstrafe hat keine Datumseingabe: § 21 steht seit 21. Dezember 2006 in 
 
 ## Lesarten
 
+* **Antragstag** ist der Tag der Einbringung oder der Postaufgabe (Postlauf, § 33 Abs 3 AVG, über § 17 VwGVG).
 * **Entscheidung = Absendung** (§ 20): Ausdrücklich sagt das nur § 20 Abs 2 für die einstweilige Verfügung; für Abs 1 und 3 wird
   dasselbe gelesen.
 * **Verschiebung am freien Tag** nach § 33 Abs 2 AVG (`Fristende.endeAvgOderArt5`); wo AVG und Art 5 EuFrÜb nicht auf denselben Tag
@@ -54,6 +55,8 @@ erschöpfende Suche; die Lesarten sind solche des Modells.
 
 ## Nicht modelliert
 
+* § 5 Abs 3 und 4, § 8 Abs 6 und 7, § 14 Abs 2 und 3 (Einbringung bei der in der Ausschreibung falsch genannten Behörde);
+  Wiedereinsetzung (§ 33 VwGVG).
 * § 3 Abs 2 (gemeinsame Anfechtung von Ausscheiden und Zuschlagsentscheidung).
 * § 4 Abs 3 (Anfechtung der Ausschreibung: rückwärts vom Ablauf der Angebotsfrist gerechnet, sieben Tage).
 * § 8 Abs 3 und weitere Regeln zur einstweiligen Verfügung; § 12 Abs 4 (Fortführung als Feststellungsverfahren nach Zuschlag, sechs
@@ -70,13 +73,13 @@ namespace AustrianLawLean.OoeVergaberechtsschutz.Fristen
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.LandesVergabe.Nachpruefung (Zustellweg Ausgang antragsfristTage direktvergabeFristTage)
 open AustrianLawLean.LandesVergabe.Fristkern (Ziffer Verfahrenshilfe Verfahrensart antragAusgang feststellungsFrist vertragsFrist
-  wahrt einwendungsFrist entschiedenInMonaten entschiedenInTagen imDeckel)
+  vertragsRechtzeitig wahrt einwendungsFrist entschiedenInMonaten entschiedenInTagen imDeckel)
 
 /-- Seit 5. Oktober 2018 (LGBl. Nr. 77/2018). -/
 def inkraft2018 (stichtag : Datum) : Bool := Datum.le ⟨2018, 10, 5⟩ stichtag
 
 /-- § 3 Abs 1 und § 4 Abs 1: Antrag auf Nachprüfung am `antragstag`, Frist ab Übermittlung oder Bekanntmachung (`beginn`), nur bis
-zur Zuschlagserteilung oder Widerrufserklärung (`zuschlagOderWiderruf`, `none`: noch nicht). -/
+zur Zuschlagserteilung oder Widerrufserklärung (`zuschlagOderWiderruf`, `none`: noch nicht). Nicht für die Anfechtung der Ausschreibung: deren Frist ist eine andere (nicht modelliert). -/
 def antragsEnde (beginn : Datum) (w : Zustellweg) (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) : Option Ausgang :=
   if !inkraft2018 beginn then none else antragAusgang beginn (antragsfristTage w) zuschlagOderWiderruf antragstag
 
@@ -98,15 +101,18 @@ def feststellungsEnde (kenntnis : Datum) (vh : Verfahrenshilfe) : Option Fristen
 
 /-- § 16 Abs 9 und 10: Frist, bis zu der der Antrag nach § 12 Abs 1 Z 2 bis 4 (`z`) eingebracht sein muss, damit die Abs 2 bis 8
 gelten. `bieter`: verbliebener Bieter; `ausnahme`: Abs 10 (nur Z 2). -/
-def abs9Ende (z : Ziffer) (bieter : Bool) (ausnahme : Wertung.Wertung) (zuschlag mitteilung bekanntgabe : Datum) :
+def abs9Ende (z : Ziffer) (bieter : Bool) (ausnahme : Wertung.Wertung) (zuschlag : Datum)
+    (mitteilung bekanntgabe : Option Datum) :
     Option Fristende.Ende :=
   if !inkraft2018 zuschlag then none else vertragsFrist z bieter ausnahme zuschlag mitteilung bekanntgabe
 
 /-- Ob ein Antrag am `antragstag` die Frist des § 16 Abs 9 wahrt. `ja` heißt nur, dass die Frist nicht entgegensteht; `nein`, dass
 die Abs 2 bis 8 nicht gelten („nur, wenn“). -/
 def abs9Rechtzeitig (z : Ziffer) (bieter : Bool) (ausnahme : Wertung.Wertung)
-    (zuschlag mitteilung bekanntgabe antragstag : Datum) : Wertung.Wertung :=
-  wahrt (abs9Ende z bieter ausnahme zuschlag mitteilung bekanntgabe) antragstag
+    (zuschlag : Datum)
+    (mitteilung bekanntgabe : Option Datum) (antragstag : Datum) : Wertung.Wertung :=
+  if !inkraft2018 zuschlag then .offen
+  else vertragsRechtzeitig z bieter ausnahme zuschlag mitteilung bekanntgabe antragstag
 
 /-- § 20 Abs 1: Nichtigerklärung „spätestens aber zwei Monate nach Einlangen des Antrags“. -/
 def entscheidungNichtigerklaerung (einlangen entscheidung : Datum) : Wertung.Wertung :=
@@ -178,14 +184,14 @@ example : feststellungsEnde ⟨2020, 4, 20⟩ .nichtBeantragt = none := by decid
 /-- § 16 Abs 9 Satz 2 Z 1: Zuschlag und Mitteilung am 2. März 2026. Am 1. April ist der Antrag des verbliebenen Bieters rechtzeitig,
 am 2. April nicht; wer nicht verblieben ist und Z 3 beantragt, hat am 2. April noch Zeit. -/
 theorem oo_abs9_bieter_kuerzer :
-    abs9Rechtzeitig .z3 true .nein ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ = .ja ∧
-    abs9Rechtzeitig .z3 true .nein ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = .nein ∧
-    abs9Rechtzeitig .z3 false .nein ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = .ja := by
+    abs9Rechtzeitig .z3 true .nein ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) (some ⟨2026, 3, 2⟩) ⟨2026, 4, 1⟩ = .ja ∧
+    abs9Rechtzeitig .z3 true .nein ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) (some ⟨2026, 3, 2⟩) ⟨2026, 4, 2⟩ = .nein ∧
+    abs9Rechtzeitig .z3 false .nein ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) (some ⟨2026, 3, 2⟩) ⟨2026, 4, 2⟩ = .ja := by
   decide +kernel
 
 /-- § 16 Abs 10 betrifft nur Z 2: Bei Z 2 gibt es bei offener Ausnahme keine Aussage, bei Z 4 schon. -/
-example : abs9Rechtzeitig .z2 true .offen ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 20⟩ = .offen ∧
-    abs9Rechtzeitig .z4 true .offen ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 20⟩ = .ja := by
+example : abs9Rechtzeitig .z2 true .offen ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) (some ⟨2026, 3, 2⟩) ⟨2026, 3, 20⟩ = .offen ∧
+    abs9Rechtzeitig .z4 true .offen ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) (some ⟨2026, 3, 2⟩) ⟨2026, 3, 20⟩ = .ja := by
   decide +kernel
 
 /-- § 20 Abs 1: Einlangen am 4. März 2026, zwei Monate bis 4. Mai; § 20 Abs 2: zehn Tage, nach Verbesserung 15. -/

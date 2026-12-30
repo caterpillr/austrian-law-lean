@@ -42,12 +42,17 @@ open AustrianLawLean.LandesVergabe.Nachpruefung (Ausgang mitZuschlagsgrenze fris
 def zaehlbar (d : Datum) : Bool := Datum.le ⟨2000, 1, 1⟩ d
 
 /-- Ein Antrag auf Nachprüfung: Frist von `tage` Tagen ab `beginn`, begrenzt durch Zuschlag oder Widerruf
-(`zuschlagOderWiderruf`, `none`: noch nicht). Ist am Antragstag schon der Zuschlag erteilt, steht „nicht mehr zulässig“ fest, auch
-in der COVID-Zeit; sonst liefert eine Frist in der COVID-Zeit `none`. -/
+(`zuschlagOderWiderruf`, `none`: noch nicht). Ist der Zuschlag schon vor dem Antragstag erteilt, steht ‚nicht mehr zulässig‘ fest,
+auch in der COVID-Zeit; sonst liefert eine Frist in der COVID-Zeit `none`. Am Zuschlagstag selbst ist es offen, außer die Frist
+ist schon vorher abgelaufen: Dann steht ihr Ende. `antragstag`: Tag der Einbringung oder der Postaufgabe. -/
 def antragAusgang (beginn : Datum) (tage : Nat) (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) : Option Ausgang :=
-  match mitZuschlagsgrenze zuschlagOderWiderruf antragstag (.bis (fristende beginn tage)) with
+  let e := fristende beginn tage
+  match mitZuschlagsgrenze zuschlagOderWiderruf antragstag (.bis e) with
   | .nichtMehrZulaessig => some .nichtMehrZulaessig
-  | x => if covidBetroffenAntrag beginn tage then none else some x
+  | x =>
+    if covidBetroffenAntrag beginn tage then none
+    else if x = .amZuschlagstag ∧ zaehlbar antragstag ∧ e.spaet < antragstag.toTag then some (.bis e)
+    else some x
 
 /-- Sechs Monate ab `kenntnis`, nach § 32 Abs 2 AVG gezählt und nach § 33 Abs 2 AVG verschoben. -/
 def sechsMonate (kenntnis : Datum) : Option Fristende.Ende :=
@@ -94,13 +99,13 @@ def nachZuschlag (zuschlag : Datum) : Option Fristende.Ende :=
 
 /-- Frist, bis zu der der Antrag eingebracht sein muss, damit die Folgen für den Vertrag (Nichtigerklärung, Aufhebung) eintreten
 können. `bieter`: verbliebener Bieter im Vergabeverfahren. Er hat 30 Tage ab der Mitteilung der Zuschlagserteilung
-(`mitteilung`). Wer nicht verblieben ist, hat bei Z 2 30 Tage ab der erstmaligen Verfügbarkeit der Bekanntgabe (`bekanntgabe`), bei
+(`mitteilung`, `none`: nicht erfolgt oder nicht bekannt, dann kein Ende). Wer nicht verblieben ist, hat bei Z 2 30 Tage ab der erstmaligen Verfügbarkeit der Bekanntgabe (`bekanntgabe`), bei
 Z 3 oder 4 nennt der zweite Satz keine Frist, es bleibt beim ersten (sechs Monate, Lesart). `ausnahme`: Ausnahme für die Vergabe
 ohne vorherige Bekanntmachung; sie betrifft nur Z 2. Ist sie nicht verneint, gibt es kein Ende. -/
-def vertragsFrist (z : Ziffer) (bieter : Bool) (ausnahme : Wertung.Wertung) (zuschlag mitteilung bekanntgabe : Datum) :
-    Option Fristende.Ende :=
-  let dreissig (b : Datum) : Option Fristende.Ende :=
-    if !zaehlbar b || covidBetroffen b 30 then none else some (fristende b 30)
+def vertragsFrist (z : Ziffer) (bieter : Bool) (ausnahme : Wertung.Wertung) (zuschlag : Datum)
+    (mitteilung bekanntgabe : Option Datum) : Option Fristende.Ende :=
+  let dreissig (o : Option Datum) : Option Fristende.Ende :=
+    o.bind fun b => if !zaehlbar b || covidBetroffen b 30 then none else some (fristende b 30)
   if !zaehlbar zuschlag then none
   else if z = .z2 ∧ ausnahme ≠ .nein then none
   else if bieter then dreissig mitteilung
@@ -114,9 +119,16 @@ def wahrt (ende : Option Fristende.Ende) (tag : Datum) : Wertung.Wertung :=
   | none => .offen
   | some e => e.rechtzeitig tag.toTag
 
+/-- Ob ein Antrag am `antragstag` die Frist wahrt, von der die Folgen für den Vertrag abhängen. Steht die Ausnahme ohne
+Bekanntmachung für Z 2 fest (`ausnahme = ja`), gelten die Folgen nicht, gleich wann der Antrag kommt: `nein`. -/
+def vertragsRechtzeitig (z : Ziffer) (bieter : Bool) (ausnahme : Wertung.Wertung) (zuschlag : Datum)
+    (mitteilung bekanntgabe : Option Datum) (antragstag : Datum) : Wertung.Wertung :=
+  if z = .z2 ∧ ausnahme = .ja then .nein
+  else wahrt (vertragsFrist z bieter ausnahme zuschlag mitteilung bekanntgabe) antragstag
+
 /-- Zehn Tage für begründete Einwendungen ab `beginn` (Zustellung der Verständigung oder Bekanntmachung). Findet vorher eine
-mündliche Verhandlung statt (`verhandlung`), sind die Einwendungen spätestens dort zu erheben: Sagt der Text „sind … zu erheben“
-(`muss`), endet die Frist an diesem Tag; sagt er „können“, ist offen, ob die Frist gekürzt wird. -/
+mündliche Verhandlung statt (`verhandlung`), sind die Einwendungen spätestens dort zu erheben: Sagt der Text ‚sind zu erheben‘
+(`muss`), endet die Frist an diesem Tag; sagt er ‚können‘, ist offen, ob die Frist gekürzt wird. -/
 def einwendungsFrist (beginn : Datum) (verhandlung : Option Datum) (muss : Bool) : Option Fristende.Ende :=
   if !zaehlbar beginn || covidBetroffen beginn 10 then none else
   let e := fristende beginn 10
@@ -159,7 +171,7 @@ theorem imDeckel_hoechstens (a s d : Nat) (h : imDeckel a s d = true) : s ≤ d 
   exact h.2
 
 /-- Die Ausnahme ohne Bekanntmachung wirkt bei Z 3 und 4 nicht: Das Ende ist dasselbe, was immer über sie bekannt ist. -/
-theorem vertragsFrist_ausnahme_nur_z2 (bieter : Bool) (a b : Wertung.Wertung) (z m k : Datum) :
+theorem vertragsFrist_ausnahme_nur_z2 (bieter : Bool) (a b : Wertung.Wertung) (z : Datum) (m k : Option Datum) :
     vertragsFrist .z3 bieter a z m k = vertragsFrist .z3 bieter b z m k ∧
       vertragsFrist .z4 bieter a z m k = vertragsFrist .z4 bieter b z m k := by
   simp [vertragsFrist]
@@ -176,8 +188,8 @@ example :
     feststellungsFrist ⟨2026, 8, 31⟩ (.beantragt ⟨2027, 3, 1⟩ none) = none := by
   decide +kernel
 
-/-- Einwendungen: ab dem 2. März 2026 bis 12. März; eine Verhandlung am 6. März kürzt bei „sind zu erheben“ auf diesen Tag, bei
-„können“ ist offen; eine Verhandlung nach Fristablauf ändert nichts. -/
+/-- Einwendungen: ab dem 2. März 2026 bis 12. März; eine Verhandlung am 6. März kürzt bei ‚sind zu erheben‘ auf diesen Tag, bei
+‚können‘ ist offen; eine Verhandlung nach Fristablauf ändert nichts. -/
 example :
     einwendungsFrist ⟨2026, 3, 2⟩ none true = some (.am (Datum.toTag ⟨2026, 3, 12⟩)) ∧
     einwendungsFrist ⟨2026, 3, 2⟩ (some ⟨2026, 3, 6⟩) true = some (.am (Datum.toTag ⟨2026, 3, 6⟩)) ∧

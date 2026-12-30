@@ -25,17 +25,17 @@ theorem frage_oo_post_frist :
       some (.bis (.am (Datum.toTag ⟨2026, 6, 17⟩))) := by
   decide
 
-/-- **Frage (Oberösterreich):** Sie waren in Oberösterreich bis zum Schluss im Vergabeverfahren. Die Mitteilung, dass der Zuschlag an
-ein anderes Unternehmen erteilt wurde, kommt am 2. März 2026. Kann der Vertrag noch für nichtig erklärt oder aufgehoben werden, wenn
-Ihr Antrag erst am 11. April 2026 einlangt?
-    **Antwort:** Nein. Dafür muss der Antrag eines verbliebenen Bieters binnen 30 Tagen ab der Mitteilung eingebracht sein
-    (§ 16 Abs 9 Oö. Vergaberechtsschutzgesetz 2006). -/
+/-- **Frage (Oberösterreich):** Sie waren in Oberösterreich bis zum Schluss im Vergabeverfahren. Der Auftrag ging an ein anderes
+Unternehmen, ohne dass man Ihnen vorher mitgeteilt hat, wen man beauftragen will; die Nachricht vom Zuschlag kommt am 2. März 2026.
+Kann der Vertrag noch aufgehoben werden, wenn Sie Ihren Antrag erst am 11. April 2026 zur Post geben?
+    **Antwort:** Nein. Als Bieterin oder Bieter, der bis zum Schluss dabei war, müssen Sie den Antrag binnen 30 Tagen ab dieser
+    Nachricht einbringen (§ 16 Abs 9 Oö. Vergaberechtsschutzgesetz 2006). -/
 theorem frage_oo_bieter_30_tage :
-    OoeVergaberechtsschutz.Fristen.abs9Rechtzeitig .z3 true .nein ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 11⟩ = .nein := by
+    OoeVergaberechtsschutz.Fristen.abs9Rechtzeitig .z3 true .nein ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) (some ⟨2026, 3, 2⟩) ⟨2026, 4, 11⟩ = .nein := by
   decide +kernel
 
 /-- **Frage (Tirol):** In Tirol wird Ihnen am 2. Juni 2026 die Entscheidung, wer den Zuschlag bekommen soll, per E-Mail übermittelt.
-Kommt ein Antrag auf Nachprüfung am 13. Juni 2026 noch rechtzeitig?
+Sind Sie noch rechtzeitig, wenn Sie den Antrag auf Nachprüfung am 13. Juni 2026 zur Post geben?
     **Antwort:** Nein. Elektronisch übermittelte Entscheidungen sind binnen zehn Tagen anzufechten, hier bis 12. Juni 2026
     (§ 10 Abs 1 Tiroler Vergabenachprüfungsgesetz 2018). -/
 theorem frage_ti_elektronisch :
@@ -44,7 +44,7 @@ theorem frage_ti_elektronisch :
   decide
 
 /-- **Frage (Tirol):** Sie erfahren am 31. August 2026, dass ein Tiroler Auftrag vergeben wurde, und wollen die Rechtswidrigkeit
-feststellen lassen. Können Sie den Antrag noch am 1. März 2027 stellen?
+feststellen lassen. Ist die Frist dafür am 1. März 2027 noch offen?
     **Antwort:** Ja. Sie haben sechs Monate ab der Kenntnis; das Ende fällt auf einen Sonntag und rückt auf Montag, 1. März 2027
     (§ 19 Abs 2 Tiroler Vergabenachprüfungsgesetz 2018). -/
 theorem frage_ti_feststellung :

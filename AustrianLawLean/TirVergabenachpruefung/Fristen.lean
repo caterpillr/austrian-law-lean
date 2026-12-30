@@ -26,11 +26,12 @@ Gesetzesnummer 20000737. Dokumentnummern (`LTI…`): § 4 `LTI40041106`, § 9 `L
 Die Fassung gilt nach der Tabelle des RIS seit 22. August 2018. § 28 Abs 2 ordnet das alte Recht (Einleitung des Vergabeverfahrens)
 für beim Landesverwaltungsgericht anhängige Verfahren und für Feststellungsverfahren zu beendeten Vergabeverfahren an. Für andere
 Anträge zu älteren Vergabeverfahren sagt er nichts; das Modell gibt bei einer Einleitung vor dem 22. August 2018 vorsichtig kein
-Ergebnis. Die bis 28. Februar 2019 geltende Fassung von § 21 Abs 7 Z 2 (§ 28 Abs 4) nennt ebenfalls 30 Tage ab der erstmaligen
-Verfügbarkeit der Bekanntgabe; an der Frist ändert sie nichts.
+Ergebnis. Die bis 28. Februar 2019 geltende Fassung von § 21 Abs 7 Z 2 (§ 28 Abs 4) nannte weniger Bekanntgaben; für einen nicht
+verbliebenen Bieter mit Z 2 und einer früheren Bekanntgabe gibt es daher kein Ergebnis (`altZ2Unklar`).
 
 ## Lesarten
 
+* **Antragstag** ist der Tag der Einbringung oder der Postaufgabe (Postlauf, § 33 Abs 3 AVG, über § 17 VwGVG).
 * **Entscheidung = Absendung** (§ 23): Ausdrücklich sagt das nur § 23 Abs 2; für Abs 1 und 3 wird dasselbe gelesen.
 * **Verschiebung am freien Tag** nach § 33 Abs 2 AVG (`Fristende.endeAvgOderArt5`).
 * **§ 21 Abs 7 Satz 2** („Abweichend davon“): Die 30 Tage gelten nur in den beiden genannten Fällen; ein nicht verbliebener Bieter mit
@@ -54,6 +55,8 @@ erschöpfende Suche; die Lesarten sind solche des Modells.
 
 ## Nicht modelliert
 
+* § 11 Abs 3 (Einbringung bei der in der Ausschreibung falsch genannten Behörde), § 15 Abs 3 (Frist für den Antrag auf
+  einstweilige Verfügung); Wiedereinsetzung (§ 33 VwGVG).
 * § 9 Abs 2 (gemeinsame Anfechtung von Ausscheiden und Zuschlagsentscheidung) und § 9 Abs 5 (Schlichtung).
 * § 10 Abs 3 (Anfechtung der Ausschreibung: rückwärts vom Ablauf der Angebotsfrist gerechnet, sieben Tage).
 * § 18 Abs 4 (Fortführung als Feststellungsverfahren nach Zuschlag, sechs Wochen, längstens sechs Monate; Zeiten vor VfGH und VwGH
@@ -69,13 +72,13 @@ namespace AustrianLawLean.TirVergabenachpruefung.Fristen
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.LandesVergabe.Nachpruefung (Zustellweg Ausgang antragsfristTage direktvergabeFristTage)
 open AustrianLawLean.LandesVergabe.Fristkern (Ziffer Verfahrenshilfe Verfahrensart antragAusgang feststellungsFrist vertragsFrist
-  wahrt einwendungsFrist entschiedenInMonaten entschiedenInTagen imDeckel)
+  vertragsRechtzeitig wahrt einwendungsFrist entschiedenInMonaten entschiedenInTagen imDeckel)
 
 /-- Seit 22. August 2018, gemessen am Tag der Einleitung des Vergabeverfahrens (`einleitung`, siehe Kopf). -/
 def inkraft2018 (einleitung : Datum) : Bool := Datum.le ⟨2018, 8, 22⟩ einleitung
 
 /-- § 9 Abs 1 und § 10 Abs 1: Antrag auf Nachprüfung am `antragstag`, Frist ab Übermittlung oder Bekanntmachung (`beginn`), nur bis
-zur Erteilung des Zuschlages oder zum Widerruf (`zuschlagOderWiderruf`). -/
+zur Erteilung des Zuschlages oder zum Widerruf (`zuschlagOderWiderruf`). Nicht für die Anfechtung der Ausschreibung: deren Frist ist eine andere (nicht modelliert). -/
 def antragsEnde (einleitung beginn : Datum) (w : Zustellweg) (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) :
     Option Ausgang :=
   if !inkraft2018 einleitung then none else antragAusgang beginn (antragsfristTage w) zuschlagOderWiderruf antragstag
@@ -95,16 +98,29 @@ def einwendungsEnde (einleitung : Datum) (zuschlagsbieter : Bool) (verstaendigun
 def feststellungsEnde (einleitung kenntnis : Datum) (vh : Verfahrenshilfe) : Option Fristende.Ende :=
   if !inkraft2018 einleitung then none else feststellungsFrist kenntnis vh
 
+/-- § 28 Abs 4: Bis 28. Februar 2019 nannte § 21 Abs 7 Z 2 nur Bekanntgaben nach § 61 Abs 1 oder 2 bzw. § 231 Abs 1 oder 2
+BVergG 2018 und § 34 Abs 1 oder 2 BVergGKonz 2018. Ob eine frühere Bekanntgabe darunter fällt, ist keine Eingabe des Modells: dann
+kein Ergebnis. -/
+def altZ2Unklar (z : Ziffer) (bieter : Bool) (bekanntgabe : Option Datum) : Bool :=
+  z = .z2 && !bieter && match bekanntgabe with
+    | some b => !Datum.le ⟨2019, 3, 1⟩ b
+    | none => false
+
 /-- § 21 Abs 7 und 8: Frist, bis zu der der Antrag nach § 18 Abs 1 Z 2, 3 oder 4 (`z`) eingebracht sein muss, damit die Abs 2 bis 6
 gelten. `bieter`: verbliebener Bieter; `ausnahme`: Abs 8 (nur Z 2). -/
-def abs7Ende (z : Ziffer) (bieter : Bool) (ausnahme : Wertung.Wertung) (einleitung zuschlag mitteilung bekanntgabe : Datum) :
+def abs7Ende (z : Ziffer) (bieter : Bool) (ausnahme : Wertung.Wertung) (einleitung zuschlag : Datum)
+    (mitteilung bekanntgabe : Option Datum) :
     Option Fristende.Ende :=
-  if !inkraft2018 einleitung then none else vertragsFrist z bieter ausnahme zuschlag mitteilung bekanntgabe
+  if !inkraft2018 einleitung || altZ2Unklar z bieter bekanntgabe then none
+  else vertragsFrist z bieter ausnahme zuschlag mitteilung bekanntgabe
 
 /-- Ob ein Antrag am `antragstag` die Frist des § 21 Abs 7 wahrt. -/
 def abs7Rechtzeitig (z : Ziffer) (bieter : Bool) (ausnahme : Wertung.Wertung)
-    (einleitung zuschlag mitteilung bekanntgabe antragstag : Datum) : Wertung.Wertung :=
-  wahrt (abs7Ende z bieter ausnahme einleitung zuschlag mitteilung bekanntgabe) antragstag
+    (einleitung zuschlag : Datum)
+    (mitteilung bekanntgabe : Option Datum) (antragstag : Datum) : Wertung.Wertung :=
+  if !inkraft2018 einleitung then .offen
+  else if altZ2Unklar z bieter bekanntgabe ∧ ¬ (z = .z2 ∧ ausnahme = .ja) then .offen
+  else vertragsRechtzeitig z bieter ausnahme zuschlag mitteilung bekanntgabe antragstag
 
 /-- § 23 Abs 1: Nichtigerklärung „spätestens jedoch innerhalb von zwei Monaten nach dem Einlangen des Antrages“. -/
 def entscheidungNichtigerklaerung (einleitung einlangen entscheidung : Datum) : Wertung.Wertung :=
@@ -167,14 +183,16 @@ theorem ti_feststellung_sechs_monate :
 /-- § 21 Abs 7 Satz 2 Z 1: Zuschlag und Mitteilung am 2. März 2026. Am 1. April ist der Antrag des verbliebenen Bieters rechtzeitig,
 am 2. April nicht; wer nicht verblieben ist und Z 3 beantragt, hat am 2. April noch Zeit. -/
 theorem ti_abs7_bieter_kuerzer :
-    abs7Rechtzeitig .z3 true .nein ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ = .ja ∧
-    abs7Rechtzeitig .z3 true .nein ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = .nein ∧
-    abs7Rechtzeitig .z3 false .nein ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = .ja := by
+    abs7Rechtzeitig .z3 true .nein ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) (some ⟨2026, 3, 2⟩) ⟨2026, 4, 1⟩ = .ja ∧
+    abs7Rechtzeitig .z3 true .nein ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) (some ⟨2026, 3, 2⟩) ⟨2026, 4, 2⟩ = .nein ∧
+    abs7Rechtzeitig .z3 false .nein ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) (some ⟨2026, 3, 2⟩) ⟨2026, 4, 2⟩ = .ja := by
   decide +kernel
 
-/-- Vor dem 1. März 2019: auch für den nicht verbliebenen Bieter mit Z 2 sind es 30 Tage ab der Bekanntgabe. -/
-example : abs7Ende .z2 false .nein ⟨2018, 9, 3⟩ ⟨2019, 1, 7⟩ ⟨2019, 1, 7⟩ ⟨2019, 1, 7⟩ =
-    some (.am (Datum.toTag ⟨2019, 2, 6⟩)) := by
+/-- Vor dem 1. März 2019 hatte Z 2 eine engere Fassung: für den nicht verbliebenen Bieter kein Ergebnis, für den verbliebenen
+schon. -/
+example : abs7Ende .z2 false .nein ⟨2018, 9, 3⟩ ⟨2019, 1, 7⟩ (some ⟨2019, 1, 7⟩) (some ⟨2019, 1, 7⟩) = none ∧
+    abs7Ende .z2 true .nein ⟨2018, 9, 3⟩ ⟨2019, 1, 7⟩ (some ⟨2019, 1, 7⟩) (some ⟨2019, 1, 7⟩) =
+      some (.am (Datum.toTag ⟨2019, 2, 6⟩)) := by
   decide +kernel
 
 /-- § 23: Einlangen am 4. März 2026 (zwei Monate bis 4. Mai) und am 2. Juni 2026 (zehn Tage, 15 Tage, vier Monate). -/

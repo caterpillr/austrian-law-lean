@@ -24,13 +24,16 @@ Gesetzesnummer 20000606. Dokumentnummern (`LWI…`): § 9 `LWI40014251`, § 17 `
 
 ## Geltungsbeginn
 
-Die Fassung gilt seit 12. August 2020 (§ 34 Abs 1). § 34 Abs 3 ordnet das alte Recht (Einleitung des Vergabeverfahrens) für beim
+Die Fassung gilt seit 12. August 2020 (§ 34 Abs 1: Tag nach der Kundmachung; das Datum aus den Angaben des RIS). § 34 Abs 4 lässt
+für Schlichtungs- und Nachprüfungsverfahren, die beim Inkrafttreten von LGBl. Nr. 44/2024 schon eingeleitet waren, die bisherigen
+Bestimmungen gelten; die hier verwendeten Dokumente gelten laut RIS seit 12. August 2020. § 34 Abs 3 ordnet das alte Recht (Einleitung des Vergabeverfahrens) für beim
 Verwaltungsgericht Wien anhängige Verfahren und für Feststellungsverfahren zu beendeten Vergabeverfahren an. Für andere Anträge zu
 älteren Vergabeverfahren sagt er nichts; das Modell gibt bei einer Einleitung vor dem 12. August 2020 vorsichtig kein Ergebnis.
 Das Wiener Vergaberechtsschutzgesetz 2014 ist nicht modelliert.
 
 ## Lesarten
 
+* **Antragstag** ist der Tag der Einbringung oder der Postaufgabe (Postlauf, § 33 Abs 3 AVG, über § 17 VwGVG).
 * **Entscheidung = Absendung:** Ausdrücklich sagt das nur § 27 Abs 2; für § 24 und § 30 wird dasselbe gelesen.
 * **Verschiebung am freien Tag** nach § 33 Abs 2 AVG (`Fristende.endeAvgOderArt5`).
 * **Sechs Wochen nach Ablauf der Einwendungsfrist** (§ 24): 42 Tage ab dem letzten Tag dieser Frist (`einwendungsEnde`, Eingabe).
@@ -60,6 +63,8 @@ erschöpfende Suche; die Lesarten sind solche des Modells.
 
 * § 18 Abs 2 (gemeinsame Anfechtung von Ausscheiden und Zuschlagsentscheidung), § 19 Abs 3 (Anfechtung der Ausschreibung), § 20 Abs 3
   (verspäteter Antrag als Feststellungsantrag).
+* § 20 Abs 4 (Einbringung bei der in der Ausschreibung falsch genannten Behörde), § 25 Abs 3 (Frist für den Antrag auf
+  einstweilige Verfügung).
 * § 16 (Wiedereinsetzung, zwei Wochen nach Wegfall des Hindernisses).
 * § 28 Abs 4 (Fortführung als Feststellungsverfahren nach Zuschlag, sechs Wochen, längstens sechs Monate; Zeiten vor VfGH und VwGH
   zählen nicht); § 29 Abs 3 bis 5 (Zulässigkeit).
@@ -74,13 +79,13 @@ namespace AustrianLawLean.WienVergaberechtsschutz.Fristen
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.LandesVergabe.Nachpruefung (Zustellweg Ausgang antragsfristTage direktvergabeFristTage)
 open AustrianLawLean.LandesVergabe.Fristkern (Ziffer Verfahrenshilfe antragAusgang feststellungsFrist vertragsFrist
-  wahrt einwendungsFrist entschiedenInTagen imDeckel)
+  vertragsRechtzeitig wahrt einwendungsFrist entschiedenInTagen imDeckel)
 
 /-- Seit 12. August 2020, gemessen am Tag der Einleitung des Vergabeverfahrens (`einleitung`, siehe Kopf). -/
 def inkraft2020 (einleitung : Datum) : Bool := Datum.le ⟨2020, 8, 12⟩ einleitung
 
 /-- § 18 Abs 1 und § 19 Abs 1: Antrag auf Nichtigerklärung am `antragstag`, Frist ab Übermittlung oder Bekanntmachung (`beginn`),
-nur bis zur Zuschlagserteilung oder Widerrufserklärung (`zuschlagOderWiderruf`). -/
+nur bis zur Zuschlagserteilung oder Widerrufserklärung (`zuschlagOderWiderruf`). Nicht für die Anfechtung der Ausschreibung: deren Frist ist eine andere (nicht modelliert). -/
 def antragsEnde (einleitung beginn : Datum) (w : Zustellweg) (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) :
     Option Ausgang :=
   if !inkraft2020 einleitung then none else antragAusgang beginn (antragsfristTage w) zuschlagOderWiderruf antragstag
@@ -89,12 +94,21 @@ def antragsEnde (einleitung beginn : Datum) (w : Zustellweg) (zuschlagOderWiderr
 def direktEnde (einleitung kenntnis : Datum) (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) : Option Ausgang :=
   if !inkraft2020 einleitung then none else antragAusgang kenntnis direktvergabeFristTage zuschlagOderWiderruf antragstag
 
+/-- Ergebnis zu § 22 Abs 3. -/
+inductive Einwendung where
+  /-- Der Absatz setzt für diese Partei keine Frist. -/
+  | keineFrist
+  /-- Die Frist endet so. -/
+  | frist (ende : Fristende.Ende)
+  deriving DecidableEq, Repr
+
 /-- § 22 Abs 3: zehn Tage ab Bekanntmachung der Verfahrenseinleitung für begründete Einwendungen. Ausgenommen ist der in einer
 Zuschlagsentscheidung für den Zuschlag in Aussicht genommene Bieter (`zuschlagsbieter`): Für ihn setzt der Absatz keine Frist
-(`none`, auch bei einer Einleitung vor dem 12. August 2020). -/
+(`keineFrist`). `none`: Die Frist lässt sich nicht sagen (Einleitung vor dem 12. August 2020, COVID-Zeit). -/
 def einwendungsEnde (einleitung : Datum) (zuschlagsbieter : Bool) (bekanntmachung : Datum) (verhandlung : Option Datum) :
-    Option Fristende.Ende :=
-  if !inkraft2020 einleitung || zuschlagsbieter then none else einwendungsFrist bekanntmachung verhandlung false
+    Option Einwendung :=
+  if !inkraft2020 einleitung then none else if zuschlagsbieter then some .keineFrist
+  else (einwendungsFrist bekanntmachung verhandlung false).map .frist
 
 /-- § 29 Abs 2 mit § 9 Abs 2: Feststellungsantrag nach § 28 Abs 1, sechs Monate ab Kenntnis vom Zuschlag oder Widerruf. -/
 def feststellungsEnde (einleitung kenntnis : Datum) (vh : Verfahrenshilfe) : Option Fristende.Ende :=
@@ -103,14 +117,17 @@ def feststellungsEnde (einleitung kenntnis : Datum) (vh : Verfahrenshilfe) : Opt
 /-- § 31 Abs 6 und 7: Frist, bis zu der der Antrag nach § 28 Abs 1 Z 2, 3 oder 4 (`z`) eingebracht sein muss, damit die Abs 2 bis 5
 gelten. `bieter`: verbliebener Bieter; `mitteilung`: Mitteilung der Zuschlagserteilung; `bekanntgabe`: erstmalige Verfügbarkeit der
 nachträglichen Bekanntgabe; `ausnahme`: Abs 7 (nur Z 2). -/
-def abs6Ende (z : Ziffer) (bieter : Bool) (ausnahme : Wertung.Wertung) (einleitung zuschlag mitteilung bekanntgabe : Datum) :
+def abs6Ende (z : Ziffer) (bieter : Bool) (ausnahme : Wertung.Wertung) (einleitung zuschlag : Datum)
+    (mitteilung bekanntgabe : Option Datum) :
     Option Fristende.Ende :=
   if !inkraft2020 einleitung then none else vertragsFrist z bieter ausnahme zuschlag mitteilung bekanntgabe
 
 /-- Ob ein Antrag am `antragstag` die Frist des § 31 Abs 6 wahrt. -/
 def abs6Rechtzeitig (z : Ziffer) (bieter : Bool) (ausnahme : Wertung.Wertung)
-    (einleitung zuschlag mitteilung bekanntgabe antragstag : Datum) : Wertung.Wertung :=
-  wahrt (abs6Ende z bieter ausnahme einleitung zuschlag mitteilung bekanntgabe) antragstag
+    (einleitung zuschlag : Datum)
+    (mitteilung bekanntgabe : Option Datum) (antragstag : Datum) : Wertung.Wertung :=
+  if !inkraft2020 einleitung then .offen
+  else vertragsRechtzeitig z bieter ausnahme zuschlag mitteilung bekanntgabe antragstag
 
 /-- § 24: Entscheidung über den Nichtigerklärungsantrag „spätestens jedoch sechs Wochen nach Ablauf der Frist zur Erhebung von
 Einwendungen gemäß § 22 Abs. 3“ (`einwendungsEnde`: letzter Tag dieser Frist). -/
@@ -134,7 +151,8 @@ inductive FeststellungsAntrag where
   deriving DecidableEq, Repr
 
 /-- § 30 Abs 2: Entscheidung binnen sechs Wochen (42 Tage) nach Einlangen, aber nur für § 28 Abs 1 Z 2 bis 4 und Abs 2 sowie für Z 5
-im Verfahren nach § 8 Abs 4 Z 3. `none`: Das Gesetz setzt für diesen Antrag keine Frist. -/
+im Verfahren nach § 8 Abs 4 Z 3. `none`: Das Wiener Vergaberechtsschutzgesetz setzt für diesen Antrag keine Frist; eine
+allgemeine Entscheidungsfrist des VwGVG ist nicht geprüft. -/
 def entscheidungFeststellung (antrag : FeststellungsAntrag) (einleitung einlangen entscheidung : Datum) :
     Option Wertung.Wertung :=
   match antrag with
@@ -176,8 +194,8 @@ example : direktEnde ⟨2026, 1, 5⟩ ⟨2026, 6, 2⟩ none ⟨2026, 6, 12⟩ = 
   decide
 
 /-- § 22 Abs 3: zehn Tage für andere Parteien, keine Frist für den in Aussicht genommenen Bieter. -/
-example : einwendungsEnde ⟨2026, 1, 5⟩ false ⟨2026, 3, 2⟩ none = some (.am (Datum.toTag ⟨2026, 3, 12⟩)) ∧
-    einwendungsEnde ⟨2026, 1, 5⟩ true ⟨2026, 3, 2⟩ none = none := by
+example : einwendungsEnde ⟨2026, 1, 5⟩ false ⟨2026, 3, 2⟩ none = some (.frist (.am (Datum.toTag ⟨2026, 3, 12⟩))) ∧
+    einwendungsEnde ⟨2026, 1, 5⟩ true ⟨2026, 3, 2⟩ none = some .keineFrist := by
   decide +kernel
 
 /-- § 29 Abs 2 (Monatsende) und § 9 Abs 2 (Verfahrenshilfe). -/
@@ -189,9 +207,9 @@ example : feststellungsEnde ⟨2026, 1, 5⟩ ⟨2026, 8, 31⟩ .nichtBeantragt =
 /-- § 31 Abs 6 Satz 2 Z 1: Zuschlag und Mitteilung am 2. März 2026; am 1. April rechtzeitig, am 2. April nicht; der nicht verbliebene
 Bieter mit Z 3 hat noch Zeit. -/
 theorem wien_abs6_bieter_kuerzer :
-    abs6Rechtzeitig .z3 true .nein ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ = .ja ∧
-    abs6Rechtzeitig .z3 true .nein ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = .nein ∧
-    abs6Rechtzeitig .z3 false .nein ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = .ja := by
+    abs6Rechtzeitig .z3 true .nein ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) (some ⟨2026, 3, 2⟩) ⟨2026, 4, 1⟩ = .ja ∧
+    abs6Rechtzeitig .z3 true .nein ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) (some ⟨2026, 3, 2⟩) ⟨2026, 4, 2⟩ = .nein ∧
+    abs6Rechtzeitig .z3 false .nein ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) (some ⟨2026, 3, 2⟩) ⟨2026, 4, 2⟩ = .ja := by
   decide +kernel
 
 /-- § 27 Abs 2 und § 30 Abs 2: Einlangen am 2. Juni 2026; Einwendungsfrist bis 15. Juni 2026, § 24 bis 27. Juli 2026. -/
