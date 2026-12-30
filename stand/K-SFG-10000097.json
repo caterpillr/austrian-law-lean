@@ -1,0 +1,55 @@
+{
+  "gesetzesnummer": "10000097",
+  "normen": [
+    {
+      "kurz": "K-SFG",
+      "gesetzesnummer": "10000097",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40014798",
+      "dateien": [
+        "AustrianLawLean/KtnSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-SFG",
+      "gesetzesnummer": "10000097",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT12000913",
+      "dateien": [
+        "AustrianLawLean/KtnSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-SFG",
+      "gesetzesnummer": "10000097",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40014799",
+      "dateien": [
+        "AustrianLawLean/KtnSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-SFG",
+      "gesetzesnummer": "10000097",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LKT12000918",
+      "dateien": [
+        "AustrianLawLean/KtnSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-SFG",
+      "gesetzesnummer": "10000097",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT12000919",
+      "dateien": [
+        "AustrianLawLean/KtnSFG/Fristen.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "gesetzesnummer": "20000164",
+  "normen": [
+    {
+      "kurz": "WrLSFG",
+      "gesetzesnummer": "20000164",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LWI40003150",
+      "dateien": [
+        "AustrianLawLean/WrSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "WrLSFG",
+      "gesetzesnummer": "20000164",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40012560",
+      "dateien": [
+        "AustrianLawLean/WrSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "WrLSFG",
+      "gesetzesnummer": "20000164",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LWI40003154",
+      "dateien": [
+        "AustrianLawLean/WrSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "WrLSFG",
+      "gesetzesnummer": "20000164",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LWI40003155",
+      "dateien": [
+        "AustrianLawLean/WrSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "WrLSFG",
+      "gesetzesnummer": "20000164",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LWI40003156",
+      "dateien": [
+        "AustrianLawLean/WrSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "WrLSFG",
+      "gesetzesnummer": "20000164",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LWI40003157",
+      "dateien": [
+        "AustrianLawLean/WrSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "WrLSFG",
+      "gesetzesnummer": "20000164",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LWI40003166",
+      "dateien": [
+        "AustrianLawLean/WrSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "WrLSFG",
+      "gesetzesnummer": "20000164",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LWI40012561",
+      "dateien": [
+        "AustrianLawLean/WrSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "WrLSFG",
+      "gesetzesnummer": "20000164",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LWI40003170",
+      "dateien": [
+        "AustrianLawLean/WrSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "WrLSFG",
+      "gesetzesnummer": "20000164",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LWI40003171",
+      "dateien": [
+        "AustrianLawLean/WrSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "WrLSFG",
+      "gesetzesnummer": "20000164",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LWI40003172",
+      "dateien": [
+        "AustrianLawLean/WrSFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "WrLSFG",
+      "gesetzesnummer": "20000164",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LWI40003173",
+      "dateien": [
+        "AustrianLawLean/WrSFG/Fristen.lean"
+      ]
+    }
+  ]
+}
