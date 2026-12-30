@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Bundesrecht, Sanitätergesetz (SanG), Gesetzesnummer 20001744, Fassung vom 30. Dezember 2026
+Fassung: RIS, Bundesrecht, Sanitätergesetz (SanG), Gesetzesnummer `20001744`, Fassung vom 30. Dezember 2026
 (Abruf 30. 12. 2026): § 9 (`NOR40253490`), § 10 (`NOR40027451`), § 11 (`NOR40027452`), § 12 (`NOR40027453`),
 § 23 (`NOR40027464`), § 64 (`NOR40253491`). Quelle aller Zitate:
 Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
