@@ -20,7 +20,7 @@ namespace AustrianLawLean.Fragen.Heeresgebuehren
 
 open HGG.Bezuege in
 /-- **Frage:** Ich leiste ab Juli 2026 den Grundwehrdienst, ohne Prämien und ohne Einsatz. Bekomme ich für einen vollen Kalendermonat mehr als 625 Euro an Monatsgeld und Grundvergütung?
-    **Antwort:** Ja, 625,57 Euro: 297,99 Euro Monatsgeld (8,46 vH des Bezugsansatzes, § 3 Abs 1 HGG 2001) und 327,58 Euro Grundvergütung (9,3 vH, § 5 Abs 1 Z 1), so in der Verordnung BGBl. II Nr. 220/2026 festgestellt. -/
+    **Antwort:** Ja, 625,57 Euro: 297,99 Euro Monatsgeld (8,46 vH des Bezugsansatzes, § 3 Abs 1 HGG 2001) und 327,58 Euro Grundvergütung (9,3 vH, § 5 Abs 1 Z 1), so in der Verordnung BGBl. II Nr. 220/2026 festgestellt. Ab 2027 erstmals Taugliche bekommen mehr (§ 61 Abs 21 HGG 2001). -/
 theorem frage_monatsbezug :
     625 * 100 < monatsbezug feststellung2026 false .keine ∧ monatsbezug feststellung2026 false .keine = 62557 ∧
     feststellung2026.monatsgeld = 29799 ∧ feststellung2026.grundverguetung = 32758 := by decide

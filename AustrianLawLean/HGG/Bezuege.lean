@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.GehG.Gehaltsschema
+import AustrianLawLean.WG.Grundwehrdienst
 
 /-!
 # Heeresgebühren: Monatsgeld, Grundvergütung und Prämien der Grundwehrdiener, Fahrtkosten (§§ 2, 3, 4, 5, 7, 8, 54 HGG 2001)
@@ -9,7 +10,8 @@ Fassung: RIS, geltende Fassung am 11. Dezember 2026 (gelesen auf der RIS-Webseit
 Heeresgebührengesetz 2001 (HGG 2001), BGBl. I Nr. 31/2001, Gesetzesnummer `20001214`: § 2 (`NOR40249190`, Fassung ab
 1. 1. 2023), § 3 (`NOR40249191`, ab 1. 1. 2023), § 4 (`NOR40218277`, ab 1. 12. 2019), § 5 (`NOR40249193`, ab 1. 1. 2023),
 § 7 (`NOR40218279`, ab 1. 12. 2019), § 8 (`NOR40109877`, ab 1. 9. 2009), § 11 (`NOR40155495`, ab 1. 1. 2014), § 54 (`NOR40262484`, ab 1. 9. 2024). Die Fassung
-mit dem Stichtag 1. 1. 2027 ist im RIS dieselbe (Vergleich der Gesamtfassungen vom 11. 12. 2026 und 1. 1. 2027).
+mit dem Stichtag 1. 1. 2027 war beim Vergleich am 11. 12. 2026 dieselbe. Seit der Kundmachung des Wehrdienstreformgesetzes (BGBl. I
+Nr. 127/2026), gelesen am 30. 12. 2026, gelten ab 1. 1. 2027 neue Fassungen: § 5 (`NOR40282414`) und § 61 (`NOR40282421`).
 Beträge: Verordnung der Bundesministerin für Landesverteidigung über die finanziellen Ansprüche der Anspruchsberechtigten,
 BGBl. II Nr. 220/2026 (Gesetzesnummer `20013253`, § 1 `NOR40280188`, § 2 `NOR40280189`), und die gleichnamige Verordnung
 BGBl. II Nr. 84/2025 (im RIS nur als Bundesgesetzblatt, keine konsolidierte Fassung). Zum Vergleich Zivildienstgesetz
@@ -81,14 +83,18 @@ Eurobeträge *fest*. Das Modell führt beides: die Hundertsätze (`satzMonatsgel
 festgestellten Beträge (`feststellung2025`, `feststellung2026`) mit ihrem Stichtag (`feststellungAm`). Der Satz
 `verordnungen_nachgerechnet` zeigt, dass beide übereinstimmen.
 
-**Beschlossene, nicht kundgemachte Novelle.** Der Nationalrat hat das Wehrdienstreformgesetz (WDRG) beschlossen (740 d.B.
-XXVIII. GP, Beschluss des Nationalrates; Text gelesen auf parlament.gv.at am 11. 12. 2026); es ist im RIS noch nicht
-kundgemacht (die Fassung vom 1. 1. 2027 ist unverändert). Nach dem Beschluss lautete § 5 Abs 1 neu: „Anspruchsberechtigten,
-die den Grundwehrdienst oder den Wehrdienst als Zeitsoldat leisten, gebührt 1. für jeden Kalendermonat eine Grundvergütung in
-der Höhe von 19,94 vH des Bezugsansatzes und“ […], in Kraft „mit 1. Jänner 2027“ (§ 60 Abs 2y), aber nach dem neuen § 61
-Abs 21 nicht für Wehrpflichtige, deren Eignung „vor dem 1. Jänner 2027 erstmalig mit „Tauglich“ festgestellt wurde“: für sie
-bleibt § 5 „in der bis zum Ablauf des 31. Dezember 2026 geltenden Fassung anzuwenden“. Das Modell bildet die geltende Fassung
-ab; die Novelle ist nicht modelliert (siehe unten).
+**Wehrdienstreformgesetz (BGBl. I Nr. 127/2026), ab 1. Jänner 2027.** § 5 Abs 1 und 2 sind neu (`NOR40282414`, gelesen am 30. Dezember 2026):
+„Anspruchsberechtigten, die den Grundwehrdienst oder den Wehrdienst als Zeitsoldat leisten, gebührt 1. für jeden Kalendermonat eine
+Grundvergütung in der Höhe von 19,94 vH des Bezugsansatzes und 2. während der Heranziehung zu einem Einsatz nach § 2 Abs. 1 lit. a bis c
+WG 2001 an Stelle der Grundvergütung nach Z 1 eine erhöhte Grundvergütung in der Höhe von 30,95 vH des Bezugsansatzes.“ Und Abs 2:
+„Wehrpflichtigen, die auf Grund ihrer Eignung und des voraussichtlichen militärischen Bedarfes für die Heranbildung zu einer Offiziers- oder
+Unteroffiziersfunktion in der Einsatzorganisation des Bundesheeres in Betracht kommen, und 1. sich freiwillig zur Leistung von Milizübungen
+nach § 21 Abs. 2 WG 2001 gemeldet haben oder 2. eine Mitteilung nach § 23 Abs. 2 Z 1 WG 2001 erhalten haben, gebührt während des
+Grundwehrdienstes und des Wehrdienstes als Zeitsoldat für jeden Kalendermonat bis zum Ende des Grundwehrdienstes oder des Wehrdienstes als
+Zeitsoldat eine Kaderfunktionsprämie in der Höhe von 7,1 vH des Bezugsansatzes.“ Nach § 61 Abs 21 gilt für Wehrpflichtige, deren Eignung
+„vor dem 1. Jänner 2027 erstmalig mit „Tauglich“ festgestellt wurde“, weiter § 5 „in der bis zum Ablauf des 31. Dezember 2026 geltenden
+Fassung“. Eurobeträge zu den neuen Hundertsätzen sind noch nicht festgestellt; das Modell rechnet sie aus dem jeweiligen Referenzbetrag
+(`betrag`).
 
 ## Rechtsprechung
 
@@ -114,8 +120,11 @@ gefunden, aber nicht ausgeschlossen.
   Zivildiener den ganzen Betrag auf volle 10 Cent aufgerundet (§ 26 Abs 2 ZDG; Lesart (6): die Verordnung zum ZDG rechnet 17,76 vH
   vom Referenzbetrag und rundet so auf, belegt an den Verordnungen 2025 und 2026). Für jeden Referenzbetrag bekommt der
   Zivildiener daher zwischen einem Cent weniger und zehn Cent mehr; ab 1. 7. 2026 sind es 625,60 € gegen 625,57 €, 2025 waren
-  es 605,60 € gegen 605,58 €. Nach dem beschlossenen, noch nicht kundgemachten Wehrdienstreformgesetz (siehe oben) gälte das
-  ab 2027 nur noch für Wehrpflichtige, die vor dem 1. 1. 2027 erstmals für tauglich befunden wurden.
+  es 605,60 € gegen 605,58 €. Seit dem Wehrdienstreformgesetz (siehe oben) gilt das ab 2027 nur noch für Wehrpflichtige, die vor dem
+  1. 1. 2027 erstmals für tauglich befunden wurden.
+* **Neu tauglich: 1 000,35 € statt 625,57 € (`monatsbezug_neu_2027`).** Wer ab 2027 erstmals tauglich ist, bekommt 8,46 vH Monatsgeld und
+  19,94 vH Grundvergütung, also 28,4 vH; beim Referenzbetrag der Verordnung 2026 sind das 1 000,35 €, mit Kaderfunktionsprämie
+  1 250,44 €.
 * **Getrennt gerundet weicht höchstens um einen Cent ab (`getrennt_gerundet_hoechstens_ein_cent`,
   `getrennt_gerundet_weicht_ab`):** Monatsgeld und Grundvergütung einzeln gerundet ergeben für jeden Bezugsansatz höchstens einen
   Cent mehr oder weniger als 17,76 vH gemeinsam gerundet; 2025 war es ein Cent weniger (605,58 € gegen 605,59 €).
@@ -172,7 +181,7 @@ Kalendermonat dieser Ausbildung“ (§ 5 Abs 3), nicht für jeden Monat der Frei
   die Freiwilligenprämie nach § 5 Abs 2 in der Fassung ab 1. 1. 2023); alle Beispiele liegen nach dem 1. 1. 2023.
 * Die Höhe der Fahrtkostenvergütung nach der Reisegebührenvorschrift (§ 7 Abs 1 letzter Satz), die Gebiete ohne
   Massenbeförderungsmittel (§ 7 Abs 1 Z 2, § 8 Abs 5), die Netzkarte (§ 8a), der Ersatz nach § 8 Abs 4.
-* Die Novelle durch das Wehrdienstreformgesetz (beschlossen, nicht kundgemacht; siehe oben) und der Wehrdienst als Zeitsoldat.
+* Vom Wehrdienstreformgesetz nur § 5 und § 61 Abs 21; die Änderungen zum Zeitsoldaten in §§ 3, 6, 9b, 24, 52 und 56 nicht.
 * Der Zivildienst selbst (Zuschläge nach § 25a Abs 2 Z 2 ZDG, Verpflegung, Wohnkosten): Verglichen wird nur die
   Grundvergütung.
 
@@ -592,5 +601,44 @@ example : praemienMonate ⟨2026, 7, 6⟩ ⟨2027, 1, 5⟩ ⟨2026, 11, 1⟩ ≤
 example : anteil feststellung2026.monatsgeld 31 31 = 29799 ∧
     anteil feststellung2026.monatsgeld 26 31 ≤ anteil feststellung2026.monatsgeld 27 31 :=
   ⟨anteil_voller_monat _ _ (by decide), anteil_monoton _ _ _ _ (by decide)⟩
+
+/-! ## Wehrdienstreformgesetz: § 5 ab 2027 -/
+
+/-- § 5 Abs 1 Z 1 ab 2027: Grundvergütung, 19,94 vH. -/
+def satzGrundverguetungNeu : Nat := 1994
+/-- § 5 Abs 1 Z 2 ab 2027: erhöhte Grundvergütung im Einsatz, 30,95 vH. -/
+def satzErhoehteGrundverguetungNeu : Nat := 3095
+/-- § 5 Abs 2 ab 2027: Kaderfunktionsprämie, 7,1 vH. -/
+def satzKaderfunktionspraemie : Nat := 710
+
+/-- § 5 Abs 2 ab 2027: Gebührt die Kaderfunktionsprämie? `inBetracht`: für eine Offiziers- oder Unteroffiziersfunktion (Wertung);
+    `gemeldetMiliz`: freiwillige Meldung zu Milizübungen; `mitteilungZeitsoldat`: Mitteilung nach § 23 Abs 2 Z 1 WG 2001. -/
+def kaderfunktionspraemie (inBetracht : Wertung) (gemeldetMiliz mitteilungZeitsoldat : Bool) : Wertung :=
+  Wertung.und (Wertung.ofBool (gemeldetMiliz || mitteilungZeitsoldat)) inBetracht
+
+/-- Der Monatsbezug eines Grundwehrdieners oder Zeitsoldaten (Cent) nach der Fassung, die für ihn gilt: bei erster Tauglichkeit vor 2027
+    Monatsgeld und Grundvergütung der alten Fassung, sonst mit 19,94 bzw. 30,95 vH; `kader`: Kaderfunktionsprämie (nur neues Recht). -/
+def monatsbezugNach (erstmalsTauglich : Datum) (bezugsansatz : Nat) (einsatz kader : Bool) : Nat :=
+  if WG.Grundwehrdienst.altesRecht erstmalsTauglich then
+    betrag satzMonatsgeld bezugsansatz +
+      betrag (if einsatz then satzErhoehteGrundverguetung else satzGrundverguetung) bezugsansatz
+  else
+    betrag satzMonatsgeld bezugsansatz +
+      betrag (if einsatz then satzErhoehteGrundverguetungNeu else satzGrundverguetungNeu) bezugsansatz +
+      (if kader then betrag satzKaderfunktionspraemie bezugsansatz else 0)
+
+/-- **Befund:** Beim Referenzbetrag der Verordnung 2026: ab 2027 erstmals tauglich 1 000,35 € statt 625,57 €, mit Kaderfunktionsprämie
+    1 250,44 €, im Einsatz 1 388,16 €. -/
+theorem monatsbezug_neu_2027 :
+    monatsbezugNach ⟨2027, 1, 1⟩ 352235 false false = 100035 ∧ monatsbezugNach ⟨2026, 12, 31⟩ 352235 false false = 62557 ∧
+    monatsbezugNach ⟨2027, 1, 1⟩ 352235 false true = 125044 ∧ monatsbezugNach ⟨2027, 1, 1⟩ 352235 true false = 138816 := by
+  decide +kernel
+
+example : kaderfunktionspraemie .ja false true = .ja ∧ kaderfunktionspraemie .ja false false = .nein ∧
+    kaderfunktionspraemie .offen true false = .offen := by decide
+
+/-! Grenztage und Grenzzahlen (Gegenproben zur Mutationsprüfung). -/
+example : monatsbezugNach ⟨2026, 12, 31⟩ 352235 true false = betrag satzMonatsgeld 352235 + betrag satzErhoehteGrundverguetung 352235 ∧
+    monatsbezugNach ⟨2026, 12, 31⟩ 100050 false false = betrag satzMonatsgeld 100050 + betrag satzGrundverguetung 100050 := by decide +kernel
 
 end AustrianLawLean.HGG.Bezuege

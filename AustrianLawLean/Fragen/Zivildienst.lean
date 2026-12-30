@@ -7,7 +7,7 @@ import AustrianLawLean.ZDG.Strafen
 # Fragen: Zivildienst im Dienst
 
 Beispielfragen zu Zuweisung, Aufschub, Dienstfreistellung und Strafen nach dem Zivildienstgesetz. Die Antworten gelten im Modell (siehe
-Dateikopf der Module) und für die am 24. Dezember 2026 geltende Fassung. Keine Rechtsauskunft. Siehe README.
+Dateikopf der Module) und für die am 30. Dezember 2026 geltende Fassung. Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.Zivildienst
@@ -53,8 +53,8 @@ theorem frage_aufschub_nachteil :
 
 open ZDG.Dienstfreistellung in
 /-- **Frage:** Sie arbeiten fünf Tage in der Woche und leisten neun Monate Zivildienst. Haben Sie zehn Arbeitstage frei
-    (Dienstfreistellung)? **Antwort:** Ja, zehn Arbeitstage. Auf fünf davon am Stück haben Sie Anspruch. (§ 23a Abs 2 und 3 ZDG) -/
-theorem frage_zehn_tage : ausmass .fuenfTage false = 10 ∧ ungeteilt .fuenfTage false = some 5 := by
+    (Dienstfreistellung)? **Antwort:** Ja, zehn Arbeitstage. Auf die Hälfte, also fünf Tage, dürfen Sie ungeteilt bestehen (die Funktion zählt halbe Tage). (§ 23a Abs 2 und 3 ZDG) -/
+theorem frage_zehn_tage : ausmass .fuenfTage false = 10 ∧ ungeteiltHalbtage ⟨2027, 3, 1⟩ .fuenfTage false = some 10 := by
   decide
 
 open ZDG.Dienstfreistellung in
@@ -77,10 +77,15 @@ theorem frage_24_tage_krank :
 /-! ## Strafen -/
 
 open ZDG.Strafen in
-/-- **Frage:** Sie treten Ihren ordentlichen Zivildienst 30 Tage lang nicht an, wollen sich aber nicht für immer drücken. Begehen Sie
-    schon die Übertretung des § 60? **Antwort:** Nein, dafür muss es „länger als 30 Tage“ sein. Bei Vorsatz ist es aber eine leichtere
-    Übertretung nach § 63. (§§ 60, 63 ZDG) -/
-theorem frage_30_tage_nicht_angetreten : nichtfolge ⟨2027, 3, 1⟩ (musterNichtfolge 30) = some .verwaltung63 := by
+/-- **Frage:** Sie treten Ihren ordentlichen Zivildienst 2027 genau 30 Tage lang nicht an. Kommen Sie vor Gericht? **Antwort:** Nein,
+    vor Gericht kommt es erst bei mehr als 30 Tagen und wenn Sie es absichtlich tun. Bis dahin ist es eine Verwaltungsübertretung; ab mehr
+    als 24 Stunden mit Geldstrafe bis 2 180 Euro, darunter bis 1 450 Euro. Wegen derselben Tat kann eine strengere Strafnorm vorgehen.
+    (§§ 58 Abs 1, 60, 70 ZDG) -/
+theorem frage_30_tage_nicht_angetreten :
+    befolgung2026 ⟨2027, 3, 1⟩ .ordentlich (30 * 24) .ja = some .verwaltung60abs2 ∧
+    befolgung2026 ⟨2027, 3, 1⟩ .ordentlich (30 * 24 + 1) .ja = some .gericht58 ∧
+    befolgung2026 ⟨2027, 3, 1⟩ .ordentlich 24 .ja = some .verwaltung60 ∧
+    rahmenAm ⟨2027, 3, 1⟩ .p60abs2 = some ⟨218000, 6, 0⟩ ∧ rahmenAm ⟨2027, 3, 1⟩ .p60 = some ⟨145000, 4, 0⟩ := by
   decide
 
 open ZDG.Strafen in
