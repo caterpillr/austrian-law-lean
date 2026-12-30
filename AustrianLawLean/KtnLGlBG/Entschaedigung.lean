@@ -47,10 +47,9 @@ Ausschreibung erfolgt ist. Für Fälle vor dem 1. 1. 2022 gibt die Funktion `fri
   Abs 3 und 5.
 * Das Fristende (Wochenende, Feiertag, § 33 AVG oder § 903 ABGB). Hier wird nur die Dauer genannt.
 * Die Höhe der Entschädigung über den Mindestbetrag hinaus (Bemessungsgrundsatz, kein Betrag).
-* Die Ansprüche bei vertraglichen Dienstnehmerinnen (§§ 19 bis 25), beim beruflichen Aufstieg (§ 22, § 26) mit ihren Beträgen: nicht
-  in diesem Modul.
-* Beamtinnen: die Geltendmachung bei der Dienstbehörde (§ 33), bei Belästigung (§ 34) und die Beweislast vor der Dienstbehörde
-  (§ 37) sind nicht modelliert; ebenso die Fristen dieser Verfahren.
+* Die Ansprüche bei vertraglichen Dienstnehmerinnen (§§ 19 bis 21, 24 bis 26) mit ihren Beträgen; der Aufstiegsersatz (§§ 22, 23)
+  steht in `KtnLGlBG.Verfahren`.
+* Beamtinnen: die Beweislast vor der Dienstbehörde (§ 37); die Antragsfristen (§§ 33, 34) stehen in `KtnLGlBG.Verfahren`.
 * Die Ansprüche nach § 28 wegen Verletzung nach § 14 (§ 32 Abs 3, Verjährung drei Jahre): nicht modelliert.
 * Die Gemeinde-Förderung nach § 41 und § 42 (Förder- und Gleichstellungsgebot).
 * Die Übergangsbestimmung § 79 über anhängige Beschwerden der Gleichbehandlungskommission und die Ausnahmen des § 79 Abs 14

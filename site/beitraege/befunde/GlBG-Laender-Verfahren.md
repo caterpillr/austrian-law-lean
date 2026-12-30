@@ -1,0 +1,2 @@
+## Neu, noch nicht eingeordnet
+- **Gleichbehandlung im Landesdienst: drei Länder, drei Antworten.** Wer beim Aufstieg diskriminiert wurde, aber wegen der besseren Eignung anderer auch sonst nicht zum Zug gekommen wäre, bekommt in Kärnten mindestens drei Monatsdifferenzen, in Tirol und im Burgenland höchstens drei. Inhalte auf Websites von Horten sind nur im Burgenland von der Barrierefreiheit ausgenommen. (`aufstieg_vierfach_kaernten`, `hort_nur_im_burgenland_ausgenommen`)
