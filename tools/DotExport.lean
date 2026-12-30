@@ -18,6 +18,8 @@ import AustrianLawLean.ASVG.DiagrammInvaliditaet
 import AustrianLawLean.ASVG.DiagrammWitwenpension
 import AustrianLawLean.ASVG.DiagrammBescheidSv
 import AustrianLawLean.ASVG.DiagrammMitversicherung
+import AustrianLawLean.KBGG.DiagrammKinderbetreuungsgeld
+import AustrianLawLean.UVG.DiagrammVorschuss
 import AustrianLawLean.ASVG.DiagrammJobEnde
 import AustrianLawLean.ASVG.DiagrammGeringfuegig
 import AustrianLawLean.ASVG.DiagrammWahlarzt
@@ -211,6 +213,22 @@ def beispiele : List (String × Diagramm) :=
     ("sv-mitvers-kind", ASVG.DiagrammMitversicherung.kindDiagramm),
     ("sv-mitvers-partner", ASVG.DiagrammMitversicherung.partnerDiagramm),
     ("sv-mitvers-beitrag", ASVG.DiagrammMitversicherung.beitragDiagramm),
+    ("kbg-anspruch", KBGG.DiagrammKinderbetreuungsgeld.anspruchDiagramm),
+    ("kbg-wohnen", KBGG.DiagrammKinderbetreuungsgeld.wohnDiagramm),
+    ("kbg-wahl", KBGG.DiagrammKinderbetreuungsgeld.wahlDiagramm),
+    ("kbg-art", KBGG.DiagrammKinderbetreuungsgeld.artDiagramm),
+    ("kbg-art-eae", KBGG.DiagrammKinderbetreuungsgeld.eaeArtDiagramm),
+    ("kbg-art-sonder", KBGG.DiagrammKinderbetreuungsgeld.sonderArtDiagramm),
+    ("kbg-konto", KBGG.DiagrammKinderbetreuungsgeld.dauerKontoDiagramm),
+    ("kbg-eae", KBGG.DiagrammKinderbetreuungsgeld.dauerEaeDiagramm),
+    ("kbg-bescheid", KBGG.DiagrammKinderbetreuungsgeld.bescheidDiagramm),
+    ("kbg-beihilfe", KBGG.DiagrammKinderbetreuungsgeld.beihilfeDiagramm),
+    ("uvg-anspruch", UVG.DiagrammVorschuss.anspruchDiagramm),
+    ("uvg-wohnt", UVG.DiagrammVorschuss.wohnDiagramm),
+    ("uvg-grund", UVG.DiagrammVorschuss.grundDiagramm),
+    ("uvg-titel", UVG.DiagrammVorschuss.titelDiagramm),
+    ("uvg-hoehe", UVG.DiagrammVorschuss.hoeheDiagramm),
+    ("uvg-dauer", UVG.DiagrammVorschuss.dauerDiagramm),
     ("sv-job-weiter", ASVG.DiagrammJobEnde.weiterDiagramm),
     ("sv-job-schutz", ASVG.DiagrammJobEnde.schutzDiagramm),
     ("sv-job-danach", ASVG.DiagrammJobEnde.danachDiagramm),

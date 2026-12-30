@@ -500,9 +500,9 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
     BPGG (`BPGG.Pflegekarenzgeld`). Es fehlen die §§ 14a bis 14d AVRAG selbst (Anspruch gegen den Arbeitgeber).
 
   **H. Kind, Trennung, Unterhalt**
-  - [ ] Welches Kinderbetreuungsgeld passt, was schließt aus? Weichen: Konto oder einkommensabhängig, Zuverdienst, Teilung,
+  - [x] Welches Kinderbetreuungsgeld passt, was schließt aus? Weichen: Konto oder einkommensabhängig, Zuverdienst, Teilung,
     Beihilfe. §§ 2 bis 5b, 24 bis 24b, 26a, 27 KBGG (`KBGG.Leistungsarten`, `Kinderbetreuungsgeld`, `WahlLeistungsart`). Module vorhanden.
-  - [ ] Unterhalt kommt nicht: Vorschuss vom Staat? §§ 2 bis 4 UVG (`UVG.Voraussetzungen`, `Hoehe`), § 231 ABGB
+  - [x] Unterhalt kommt nicht: Vorschuss vom Staat? §§ 2 bis 4 UVG (`UVG.Voraussetzungen`, `Hoehe`), § 231 ABGB
     (`ABGB.Unterhalt.kindesunterhaltCent`). Module vorhanden.
   - [ ] Trennung: Einvernehmlich oder strittig, was wird aufgeteilt, wer bekommt Unterhalt? §§ 49, 55, 55a, 66, 69, 81 bis 96 EheG, EPG (`EheG.Scheidung`,
     `Aufteilung`, `UnterhaltGrundsatz`). Verschulden und Aufteilung sind Wertungen.

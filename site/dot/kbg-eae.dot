@@ -1,0 +1,15 @@
+digraph "Einkommensabhängig: Dauer, Bonus" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Einkommensabhängig: Dauer, Bonus"; labelloc=t; fontname="Helvetica";
+  "et" [label="Wechseln Sie sich mit dem\nanderen Elternteil ab?", URL="docs/AustrianLawLean/KBGG/Kinderbetreuungsgeld.html#AustrianLawLean.KBGG.Kinderbetreuungsgeld.eaeMaxMitPartner", tooltip="Wechseln Sie sich mit dem anderen Elternteil ab?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40182289/NOR40182289.html", fillcolor="#dbe9f7"];
+  "eb" [label="Haben beide je mindestens 124 Tage\nbezogen, keiner mehr als 60 Prozent?", URL="docs/AustrianLawLean/KBGG/Kinderbetreuungsgeld.html#AustrianLawLean.KBGG.Kinderbetreuungsgeld.partnerschaftsbonus", tooltip="Haben beide je mindestens 124 Tage bezogen, keiner mehr als 60 Prozent?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40255886/NOR40255886.html", fillcolor="#f2f2f2"];
+  "d-ebonus" [label="Bonus 500,00 € je\nElternteil, Antrag spätestens\n124 Tage nach dem letzten\nTag der höchstmöglichen Dauer.\nErst alles beziehen: Danach\ngibt es für das Kind nichts\nmehr, auch nicht rückwirkend.", URL="docs/AustrianLawLean/KBGG/Kinderbetreuungsgeld.html#AustrianLawLean.KBGG.Kinderbetreuungsgeld.bonusAntragRechtzeitig", tooltip="Bonus 500,00 € je Elternteil, Antrag spätestens 124 Tage nach dem letzten Tag der höchstmöglichen Dauer. Erst alles beziehen: Danach gibt es für das Kind nichts mehr, auch nicht rückwirkend.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40255886/NOR40255886.html", fillcolor="#d0d0d0", peripheries=2];
+  "d-eteil" [label="Höchstens 2 Wechsel, Blöcke ab 61 Tagen,\njedem 61 Tage vorbehalten, zusammen bis\n426 Tage. Beim ersten Wechsel bis\n31 Tage gemeinsam (kürzt die Dauer).", URL="docs/AustrianLawLean/KBGG/Kinderbetreuungsgeld.html#AustrianLawLean.KBGG.Kinderbetreuungsgeld.eaeMaxMitPartner", tooltip="Höchstens 2 Wechsel, Blöcke ab 61 Tagen, jedem 61 Tage vorbehalten, zusammen bis 426 Tage. Beim ersten Wechsel bis 31 Tage gemeinsam (kürzt die Dauer).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40182289/NOR40182289.html", fillcolor="#d0d0d0", peripheries=2];
+  "d-eallein" [label="Längstens 365 Tage ab Geburt, Blöcke\nab 61 Tagen. Kürzer beziehen bringt\nnicht mehr Geld pro Tag.", URL="docs/AustrianLawLean/KBGG/Kinderbetreuungsgeld.html#AustrianLawLean.KBGG.Kinderbetreuungsgeld.eaeMaxMitPartner", tooltip="Längstens 365 Tage ab Geburt, Blöcke ab 61 Tagen. Kürzer beziehen bringt nicht mehr Geld pro Tag.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40182289/NOR40182289.html", fillcolor="#d0d0d0", peripheries=2];
+  "et" -> "eb" [label="ja"];
+  "eb" -> "d-ebonus" [label="ja"];
+  "eb" -> "d-eteil" [label="nein"];
+  "et" -> "d-eallein" [label="nein"];
+}

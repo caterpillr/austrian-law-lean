@@ -448,6 +448,7 @@ import AustrianLawLean.Alltagsfristen.HDG
 import AustrianLawLean.Alltagsfristen.HEG
 import AustrianLawLean.Alltagsfristen.HeimAufG
 import AustrianLawLean.Alltagsfristen.IO
+import AustrianLawLean.Alltagsfristen.KBGG
 import AustrianLawLean.Alltagsfristen.KKBBG
 import AustrianLawLean.Alltagsfristen.KrntLPMG
 import AustrianLawLean.Alltagsfristen.KSchG
@@ -477,6 +478,7 @@ import AustrianLawLean.Alltagsfristen.TirWFG
 import AustrianLawLean.Alltagsfristen.UbG
 import AustrianLawLean.Alltagsfristen.Uebersicht
 import AustrianLawLean.Alltagsfristen.UrhG
+import AustrianLawLean.Alltagsfristen.UVG
 import AustrianLawLean.Alltagsfristen.VbgLDBG
 import AustrianLawLean.Alltagsfristen.VfGG
 import AustrianLawLean.Alltagsfristen.VlbgPflSchG
@@ -4052,6 +4054,7 @@ import AustrianLawLean.KatFG.Verteilung
 import AustrianLawLean.KBeglG.Vermerke
 import AustrianLawLean.KBGG.AuszahlungLeistungen
 import AustrianLawLean.KBGG.Beihilfe
+import AustrianLawLean.KBGG.DiagrammKinderbetreuungsgeld
 import AustrianLawLean.KBGG.ElternKindPass
 import AustrianLawLean.KBGG.FinanzierungAufwandsersatz
 import AustrianLawLean.KBGG.Gesetzeskopf
@@ -6766,6 +6769,7 @@ import AustrianLawLean.UStG.Vorsteuerwechsel
 import AustrianLawLean.UStG.Warenuebergang
 import AustrianLawLean.UStG.Zahlungsdienstleister
 import AustrianLawLean.UUG.Sicherheitsuntersuchung
+import AustrianLawLean.UVG.DiagrammVorschuss
 import AustrianLawLean.UVG.Hoehe
 import AustrianLawLean.UVG.Voraussetzungen
 import AustrianLawLean.UVPG.Abfallanlagen
