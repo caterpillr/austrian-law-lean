@@ -2565,6 +2565,7 @@ import AustrianLawLean.Fragen.Flurverfassung
 import AustrianLawLean.Fragen.FlurverfassungAbfindung
 import AustrianLawLean.Fragen.FlurverfassungWirkungen
 import AustrianLawLean.Fragen.FMedGVerfahren
+import AustrianLawLean.Fragen.FoerderungKaernten
 import AustrianLawLean.Fragen.Formvorschriften
 import AustrianLawLean.Fragen.Freiberufler
 import AustrianLawLean.Fragen.FreieBerufeZugang
@@ -4357,12 +4358,14 @@ import AustrianLawLean.KrntHSchG.Hinweisgeber
 import AustrianLawLean.KrntIPPC.Strafen
 import AustrianLawLean.KrntLPMG.Ausbildung
 import AustrianLawLean.KrntLPMG.Strafen
+import AustrianLawLean.KrntLWG.Alm
 import AustrianLawLean.KrntSpAG.Spielautomaten
 import AustrianLawLean.KrntSpAG.Spielerschutz
 import AustrianLawLean.KrntTBWG.Bewilligung
 import AustrianLawLean.KrntTBWG.Strafen
 import AustrianLawLean.KrntTBWG.Wettschutz
 import AustrianLawLean.KrntWegfreiheitG.Wegfreiheit
+import AustrianLawLean.KrntWFG.Foerderung
 import AustrianLawLean.KryptowaehrungsVO.Anschaffungskosten
 import AustrianLawLean.KSchG.Angeld
 import AustrianLawLean.KSchG.Anmerkungsartikel
