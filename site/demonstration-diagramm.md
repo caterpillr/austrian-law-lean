@@ -34,7 +34,7 @@ Sich friedlich zu versammeln ist ein Grundrecht (Art 12 StGG, Art 11 EMRK). Wer 
 * **Untersagung:** Eine fehlende oder späte Anzeige ist ein Verstoß, die Behörde darf aber ein Verbot oder eine Auflösung nur als letztes Mittel verfügen (Art 11 Abs 2 EMRK).
 * **Beschwerde:** Ein Verbot können Sie auch dann prüfen lassen, wenn der Termin vorbei ist (VfGH E3224/2018). Ob die Beschwerde das Verbot vorläufig aussetzt, hängt davon ab, ob die Behörde das ausschließt (§ 13 VwGVG).
 * **Teilnehmen:** Wer nur teilnimmt, wird nicht wegen der fehlenden Anzeige bestraft. Veranstalter ist aber auch, wer als solcher auftritt oder führt (VwGH Ro 2024/01/0001).
-* **Ordnung:** Leiter und Ordner sorgen zuerst für Ordnung. Petitionen dürfen höchstens zehn Personen überbringen (§§ 10 und 11).
+* **Ordnung:** Leiter und Ordner sorgen zuerst für Ordnung. Die Behörde muss auch eine ordentlich angezeigte Versammlung auflösen, wenn sich darin gesetzwidrige Vorgänge ereignen oder sie einen die öffentliche Ordnung bedrohenden Charakter annimmt (§ 13 Abs 2). Petitionen dürfen höchstens zehn Personen überbringen (§§ 10 und 11).
 
 ## Nicht im Baum
 
