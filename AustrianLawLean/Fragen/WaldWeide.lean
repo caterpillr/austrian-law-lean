@@ -6,7 +6,7 @@ import AustrianLawLean.TirWWSG.Ablosung
 
 Beispielfragen an die Module zur Ablösung von Wald- und Weiderechten in Vorarlberg (Servituten-Ablösungsgesetz) und Tirol
 (Wald- und Weideservitutengesetz). Die Antworten gelten nur für die modellierten Sätze (siehe Dateikopf der Module), mit
-ihren Fassungen ab 1. April 2017 (Vorarlberg) und 5. September 2007 (Tirol). Keine Rechtsauskunft. Siehe README.
+ihren Fassungen ab 1. Jänner 2014 (Vorarlberg) und 5. September 2007 (Tirol). Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.WaldWeide
@@ -26,14 +26,14 @@ theorem frage_vlbg_gefaehrdung :
     zulaessig .ja .ja ⟨.ja, .nein, .nein, .nein⟩ = .nein := rfl
 
 /-- **Frage:** In der Ablösungsurkunde in Vorarlberg ist als Gegenleistung ein Betrag von 1 000 Euro im Jahr festgelegt. Was ist das Kapital, das dafür gezahlt wird?
-    **Antwort:** Ja, es sind 25 000 Euro: Nach § 8 Abs 6 des Servituten-Ablösungsgesetzes wird der Jahreswert mit vier Prozent
+    **Antwort:** 25 000 Euro: Nach § 8 Abs 6 des Servituten-Ablösungsgesetzes wird der Jahreswert mit vier Prozent
     kapitalisiert, also mit dem 25-fachen. -/
 theorem frage_vlbg_kapital : kapitalAusJahreswert 100000 = 2500000 := by decide
 
 /-- **Frage:** In Vorarlberg tritt der Verpflichtete Grund ab, auf dem mehr Nutzungen möglich sind als in der Urkunde festgelegt.
 Der Wert der abgelösten Rechte ist 2 000 Euro. Darf der Verpflichtete als Entschädigung mehr als 1 000 Euro bekommen?
-    **Antwort:** Nein, wenn die Berechtigten keiner höheren Ausgleichung zustimmen: Nach § 8 Abs 3 des Servituten-Ablösungsgesetzes soll
-    die Entschädigung die Hälfte des Wertes nicht übersteigen, also höchstens 1 000 Euro. Stimmen die Berechtigten zu, gilt diese Grenze
+    **Antwort:** Nach dem Wortlaut soll sie es nicht, wenn die Berechtigten keiner höheren Ausgleichung zustimmen: Nach § 8 Abs 3 des
+    Servituten-Ablösungsgesetzes soll die Entschädigung die Hälfte des Wertes nicht übersteigen, also 1 000 Euro. Stimmen die Berechtigten zu, gilt diese Grenze
     nicht. Ob „soll“ hier eine feste Grenze ist, sagt der Text nicht. -/
 theorem frage_vlbg_halb : deckel 200000 .ja .nein = .halb 100000 := rfl
 
@@ -48,16 +48,17 @@ theorem frage_vlbg_erbabfindung :
 
 /-- **Frage:** Ich bin Eigentümer eines Waldes in Tirol. Die Erträge des belasteten Grundes reichen nicht, weil ein Elementarereignis
 (Lawine) den Bestand zerstört hat, und ich habe daran keine Schuld. Kann der Berechtigte die Ablösung in Geld verlangen?
-    **Antwort:** Nein. Nach § 26 Abs 2 des Wald- und Weideservitutengesetzes kann die Ablösung nicht begehrt werden, wenn die Unfähigkeit
-    des Grundes ausschließlich auf Ursachen beruht, die der Verpflichtete nicht verschuldet hat, zum Beispiel auf Elementarereignisse. -/
+    **Antwort:** Nicht wegen der Unfähigkeit des Grundes: Nach § 26 Abs 2 des Wald- und Weideservitutengesetzes kann die Ablösung dann
+    nicht begehrt werden, wenn die Ursachen ausschließlich unverschuldet sind, zum Beispiel Elementarereignisse. Sind die Rechte dauernd
+    entbehrlich oder ersetzt (§ 26 Abs 1 lit b und c), gilt diese Sperre nicht. -/
 theorem frage_tirol_elementar :
     AustrianLawLean.TirWWSG.Ablosung.zulaessig .nein .ja ⟨.ja, .nein, .nein⟩ = .nein := rfl
 
 /-- **Frage:** Der Jahresertrag eines Weiderechts in Tirol ist 1 000 Euro, der Aufwand für die Ausübung 200 Euro. Wie viel ist das
 Recht wert, wenn man mit vier Prozent kapitalisiert?
-    **Antwort:** Ja, das Recht ist 20 000 Euro wert, wenn der Zinsfuß vier Prozent ist. Vorbehalte: Der Wert nach § 27 Abs 1 gilt nur ohne
-    Übereinkommen, der Zinsfuß richtet sich nach den allgemeinen wirtschaftlichen Verhältnissen, und abweichende Kriterien (§ 27 Abs 2 Satz 2) sind nicht berücksichtigt: Nach § 27 Abs 2 zählt der Jahresertrag abzüglich des Aufwands (800 Euro), kapitalisiert
-    mit dem Zinsfuß. Das Gesetz nennt keinen Zinsfuß; der Wert ist hier nur für vier Prozent berechnet. -/
+    **Antwort:** 20 000 Euro. Nach § 27 Abs 2 zählt der Jahreswert abzüglich des Aufwands (800 Euro), kapitalisiert mit einem Zinsfuß.
+    Das Gesetz nennt keine Zahl: Er richtet sich nach den allgemeinen wirtschaftlichen Verhältnissen; die vier Prozent sind die Annahme
+    der Frage. Abweichende wertbestimmende Kriterien (§ 27 Abs 2 Satz 2) sind nicht berücksichtigt. -/
 theorem frage_tirol_wert : wert 100000 20000 400 = some 2000000 := by decide
 
 end AustrianLawLean.Fragen.WaldWeide

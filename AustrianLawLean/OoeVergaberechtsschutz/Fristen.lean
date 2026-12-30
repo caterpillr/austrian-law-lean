@@ -31,8 +31,12 @@ Mutwillensstrafe hat keine Datumseingabe: § 21 steht seit 21. Dezember 2006 in 
 
 ## Lesarten
 
-* **Antragstag** ist der Tag der Einbringung oder der Postaufgabe (Postlauf, § 33 Abs 3 AVG, über § 17 VwGVG). Elektronisch außerhalb der kundgemachten Amtsstunden
-  Eingebrachtes gilt erst mit deren Wiederbeginn als eingebracht (so für Tirol LVwG Tirol, LVwG-2023/S1/1681-5).
+* **Antragstag** ist der Tag der Einbringung oder der Postaufgabe (Postlauf, § 33 Abs 3 AVG, über § 17 VwGVG). Per E-Mail, Fax oder ERV außerhalb der
+  kundgemachten Amtsstunden Eingebrachtes gilt erst mit deren Wiederbeginn als eingebracht (LVwG Tirol, LVwG-2023/S1/1681-5; für dieses Land Analogie); nicht für elektronische Zustelldienste.
+  § 33 Abs 3 AVG betrifft nur Fristen: Liegt der Zuschlag oder Widerruf zwischen Postaufgabe und Einlangen, entscheidet das Modell nicht,
+  ob der Antrag noch zulässig war.
+* **Entscheidungsfristen:** Zwischen rechnerischem und verschobenem Ende `offen`. Die 15 Tage nach Zurückstellung zur Verbesserung
+  zählen ab dem ersten Einlangen (Lesart; ab dem Wiedereinlangen wäre auch lesbar).
 * **Entscheidung = Absendung** (§ 20): Ausdrücklich sagt das nur § 20 Abs 2 für die einstweilige Verfügung; für Abs 1 und 3 wird
   dasselbe gelesen.
 * **Verschiebung am freien Tag** nach § 33 Abs 2 AVG (`Fristende.endeAvgOderArt5`); wo AVG und Art 5 EuFrÜb nicht auf denselben Tag
@@ -52,8 +56,8 @@ erschöpfende Suche. Die Lesarten sind, wo nichts anderes steht, solche des Mode
 
 ## Befunde
 
-* Ein verbliebener Bieter hat für die Folgen am Vertrag nur 30 Tage ab der Mitteilung, ein nicht verbliebener mit Z 3 oder 4 sechs
-  Monate (`oo_abs9_bieter_kuerzer`).
+* Die Frist eines verbliebenen Bieters sind 30 Tage ab der Mitteilung, die eines nicht verbliebenen mit Z 3 oder 4 sechs Monate
+  (Lesart des Satzes 2). Bei Mitteilung am Tag des Zuschlags endet die erste früher, zum Beispiel `oo_abs9_bieter_beispiel`.
 * Die Entscheidungsfristen des § 20 nennen keine Rechtsfolge; das Modell sagt nur, ob rechtzeitig abgesendet wurde.
 
 ## Nicht modelliert
@@ -91,7 +95,7 @@ erschöpfende Suche. Die Lesarten sind, wo nichts anderes steht, solche des Mode
 
 -/
 
--- Modultabelle: §§ 3, 4 Abs 1 und 2, 6 Abs 3, 13, 16 Abs 9 und 10, 20, 21, 21a Abs 2 OÖ Vergaberechtsschutzgesetz 2006: Antrags-, Einwendungs-, Feststellungs- und Entscheidungsfristen, Mutwillensstrafe | `oo_feststellung_sechs_monate`, `oo_abs9_bieter_kuerzer`, `oo_mutwillen_deckel`
+-- Modultabelle: §§ 3, 4 Abs 1 und 2, 6 Abs 3, 13, 16 Abs 9 und 10, 20, 21, 21a Abs 2 OÖ Vergaberechtsschutzgesetz 2006: Antrags-, Einwendungs-, Feststellungs- und Entscheidungsfristen, Mutwillensstrafe | `oo_feststellung_sechs_monate`, `oo_abs9_bieter_beispiel`
 
 namespace AustrianLawLean.OoeVergaberechtsschutz.Fristen
 
@@ -188,7 +192,7 @@ def mutwillenstrafeImRahmen (verfahren : Verfahrensart) (auftragswertCent strafe
   | .feststellung => none
   | _ => some (imDeckel auftragswertCent strafeCent 2000000)
 
-/-- § 21: Die Strafe ist im Rahmen nie höher als 20.000 Euro. -/
+/-- § 21: Die Strafe ist im Rahmen nie höher als 20.000 Euro. (Ausgewiesen: folgt aus der Definition.) -/
 theorem oo_mutwillen_deckel (v : Verfahrensart) (a s : Nat) (h : mutwillenstrafeImRahmen v a s = some true) : s ≤ 2000000 := by
   cases v
   · exact LandesVergabe.Fristkern.imDeckel_hoechstens a s _ (Option.some.inj h)
@@ -237,7 +241,7 @@ example : feststellungsEnde ⟨2020, 4, 20⟩ .nichtBeantragt = none := by decid
 
 /-- § 16 Abs 9 Satz 2 Z 1: Zuschlag und Mitteilung am 2. März 2026. Am 1. April ist der Antrag des verbliebenen Bieters rechtzeitig,
 am 2. April nicht; wer nicht verblieben ist und Z 3 beantragt, hat am 2. April noch Zeit. -/
-theorem oo_abs9_bieter_kuerzer :
+theorem oo_abs9_bieter_beispiel :
     abs9Rechtzeitig .z3 true .nein ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) (some ⟨2026, 3, 2⟩) ⟨2026, 4, 1⟩ = .ja ∧
     abs9Rechtzeitig .z3 true .nein ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) (some ⟨2026, 3, 2⟩) ⟨2026, 4, 2⟩ = .nein ∧
     abs9Rechtzeitig .z3 false .nein ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) (some ⟨2026, 3, 2⟩) ⟨2026, 4, 2⟩ = .ja := by

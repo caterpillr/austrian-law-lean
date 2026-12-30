@@ -2,7 +2,7 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Vorarlberg, Servituten-Ablösungsgesetz: Ablösung in Geld, Gegenleistung und Deckel (§§ 2, 5, 8, 14, 15)
+# Vorarlberg, Servituten-Ablösungsgesetz: Ablösung in Geld, Gegenleistung und Deckel (§§ 2, 5, 8, 15)
 
 Servituten-Ablösungsgesetz (Vorarlberg), Wortlaut aus dem RIS, Fassung vom 30. Dezember 2026 (Gesetzesnummer 20000778),
 CC BY 4.0.
@@ -28,19 +28,20 @@ Fassung: § 2 (`LVB40010114`); § 5 (`LVB40010117`); § 8 (`LVB40010136`); § 15
 
 ## Geltungsbeginn
 
-Das Modell antwortet ab dem 1. Jänner 2014 (`none` davor). Die Fassungen von § 8 und § 15 gelten seit 1. Jänner 2014, § 2 und § 5
-seit 1921 (`LVB40010114`, `LVB40010117`). Die älteren Fassungen von § 8 und § 15 (1921 bis 2013) sind nicht verglichen; für Fälle
-vor dem 1. Jänner 2014 antwortet das Modell nicht. § 14 (seit 1. April 2017) ist nicht modelliert.
+`zulaessigAm` antwortet ab dem 1. Jänner 2014 (`none` davor); die übrigen Funktionen (`deckel`, `verwendung`,
+`kapitalAusJahreswert`) haben kein Datum und gelten für die geltende Fassung. Die Fassungen von § 8 und § 15 gelten seit 1. Jänner 2014,
+§ 2 und § 5 seit 1921 (`LVB40010114`, `LVB40010117`). In den früheren Fassungen (1921 bis 2013) lauten § 8 Abs 3 und 6 gleich und
+§ 15 Abs 1 bis auf die Bezeichnung der Behörde; modelliert sind sie nicht. § 14 (seit 1. April 2017) ist nicht modelliert.
 
 ## Rechtsprechung
 
 Suche im RIS am 30. Dezember 2026 (Justiz nach ‚Servituten-Ablösungsgesetz‘ und den Paragraphen 5, 8, 14, 15; VwGH, VfGH und LVwG
-nach dem Gesetzesnamen). Keine Entscheidung zu § 14; keine im VwGH, VfGH und LVwG.
+nach dem Gesetzesnamen). Die Suche ergab keinen Treffer bei VwGH, VfGH und LVwG (LVwG ab 2014).
 
 * OGH 5 Ob 192/01y (12. März 2002), Entscheidungstext, Ersitzung einer Weidedienstbarkeit: das Gesetz wird nur erwähnt (§ 28 Abs 1,
-  grundbücherliche Ersichtlichmachung von Amts wegen). Kein Rechtssatz zu den modellierten Paragraphen.
+  grundbücherliche Einverleibung von Amts wegen, in einer wiedergegebenen Argumentation). Kein Rechtssatz zu den modellierten Paragraphen.
 
-Zu den Paragraphen 2, 5, 8 Abs 3 und 6 und 15 Abs 2 gibt es keine Entscheidung im RIS. Die Lesarten (‚soll‘ in § 8 Abs 3, Alternativen
+Die Suche ergab zu den Paragraphen 2, 5, 8 Abs 3 und 6 und 15 Abs 2 keine Entscheidung. Die Lesarten (‚soll‘ in § 8 Abs 3, Alternativen
 in § 5, Gruppen in § 15) sind deshalb Lesarten und keine Rechtsprechung.
 
 ## Annahmen
@@ -50,18 +51,16 @@ in § 5, Gruppen in § 15) sind deshalb Lesarten und keine Rechtsprechung.
 * „soll“ in § 8 Abs 3 wird als Obergrenze gelesen (Lesart). Ob die Behörde bei einem Überschreiten die Grenze trotzdem anwenden
   muss, sagt der Text nicht; das Modell nennt nur den Wert.
 * Der Deckel des § 8 Abs 3 greift nur, wenn auf dem Ablösungsgrundstück Nutzungen möglich sind, die das urkundlich festgesetzte
-  Maß übersteigen (Eingabe `mehr`); sonst gibt es keinen Deckel.
+  Maß übersteigen (Eingabe `mehr`); sonst gibt § 8 Abs 3 keine Geldentschädigung und nennt keine Grenze (`abs3GreiftNicht`).
 * Die vier Ziffern des § 5 sind Alternativen (Lesart; siehe `notwendig`).
 
 ## Befunde
 
-* **Die Ablösung in Geld ist nie ohne die Prüfung der Voraussetzungen ‚ja‘**: § 5 nennt nur eine notwendige Bedingung
-  (`vlbgsag_zulaessig_nie_ja`). Ein einzelnes Ja aus den Ziffern 1 bis 4 genügt nicht (`ein_ja_reicht_nicht`).
-* **Eine Gefährdung nach § 2 sperrt die Ablösung** (`gefaehrdung_sperrt`), auch wenn § 5 erfüllt wäre.
-* **Die Gegenleistung wird mit 4 Prozent kapitalisiert**: das Kapital ist das 25-fache des Jahreswerts, ohne Rundung
-  (`vier_prozent`).
-* **Der Deckel des § 8 Abs 3 liegt bei der halben Cent-Zahl**, aber nur bei Mehrnutzung des Grundstücks; ist die halbe Zahl
-  ungerade, bleibt der letzte Cent unter der Hälfte (`halb_groesste`).
+* **Das Modell antwortet nie `ja`** (`vlbgsag_zulaessig_nie_ja`): § 5 nennt nur eine notwendige Bedingung.
+* **Bei mit dem Gutsbesitz verbundenen Rechten sperrt eine Gefährdung nach § 2 die Ablösung**, auch wenn § 5 erfüllt wäre.
+* **Die Gegenleistung wird mit 4 Prozent kapitalisiert**: das Kapital ist das 25-fache des Jahreswerts.
+* **Der Deckel des § 8 Abs 3 ist die größte ganze Cent-Zahl bis zur Hälfte des Werts** (`halb_groesste`), nur bei Mehrnutzung und ohne
+  Zustimmung zu mehr.
 
 ## Nicht modelliert
 
@@ -80,7 +79,7 @@ in § 5, Gruppen in § 15) sind deshalb Lesarten und keine Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 5, 8 Abs 3 und 6, 15 Abs 2 Servituten-Ablösungsgesetz (Vorarlberg): Ablösung in Geld, Kapitalisierung und Deckel | `ein_ja_reicht_nicht`, `vier_prozent`
+-- Modultabelle: §§ 2, 5, 8 Abs 3 und 6, 15 Abs 2 Servituten-Ablösungsgesetz (Vorarlberg): Ablösung in Geld, Kapitalisierung und Deckel | `vlbgsag_zulaessig_nie_ja`, `halb_groesste`
 
 namespace AustrianLawLean.VlbgSAG.Ablosung
 
@@ -102,19 +101,19 @@ def modellBeginn : Datum := ⟨2014, 1, 1⟩
 Die Division geht ohne Rest auf; eine Rundung ist nicht nötig. Beispiel: 1 000 Euro im Jahr ergeben 25 000 Euro. @key p8/abs6 -/
 def kapitalAusJahreswert (j : Nat) : Nat := j * 25
 
-/-- § 8 Abs 6: Vier Prozent des Kapitals ergeben wieder den Jahreswert (in Cent mal 100). @key p8/abs6 -/
+/-- § 8 Abs 6: Vier Prozent des Kapitals ergeben wieder den Jahreswert, in Cent mal 100 (ausgewiesen: folgt aus der Definition). @key p8/abs6 -/
 theorem vier_prozent (j : Nat) : kapitalAusJahreswert j * 4 = j * 100 := by
   unfold kapitalAusJahreswert; omega
 
 /-- Ein Jahreswert von 1 000 Euro (100 000 Cent) ergibt 25 000 Euro (2 500 000 Cent), und vier Prozent davon sind wieder 1 000 Euro. -/
 example : kapitalAusJahreswert 100000 = 2500000 ∧ 2500000 * 4 / 100 = 100000 := by decide
 
-/-- Der Deckel des § 8 Abs 3: die Hälfte, eine höhere Ausgleichung, die die Berechtigten zustimmen, kein Deckel (keine Mehrnutzung)
-oder offen. -/
+/-- Der Deckel des § 8 Abs 3: die Hälfte, eine höhere Ausgleichung, die die Berechtigten zustimmen, § 8 Abs 3 greift nicht (keine
+Mehrnutzung) oder offen. -/
 inductive Deckel where
   | halb (betrag : Nat)
   | hoehereAusgleichung
-  | keinDeckel
+  | abs3GreiftNicht
   | offen
   deriving DecidableEq, Repr
 
@@ -125,7 +124,7 @@ Mehrheit. `wert` ist der Wert in Cent (Gutachten, § 8 Abs 5). Der Deckel rundet
 Hälfte liegt, ist `wert / 2`. Lesart: „soll“ als Obergrenze (siehe Annahmen). @key p8/abs3 -/
 def deckel (wert : Nat) (mehr zustimmung : Wertung) : Deckel :=
   match mehr with
-  | .nein => .keinDeckel
+  | .nein => .abs3GreiftNicht
   | .offen => .offen
   | .ja =>
     match zustimmung with
@@ -136,16 +135,17 @@ def deckel (wert : Nat) (mehr zustimmung : Wertung) : Deckel :=
 /-- § 8 Abs 3: Stimmen die Berechtigten einer höheren Ausgleichung zu, gilt der Deckel nicht. @key p8/abs3 -/
 theorem zustimmung_hebt_deckel (wert : Nat) : deckel wert .ja .ja = .hoehereAusgleichung := rfl
 
-/-- § 8 Abs 3: Ohne Mehrnutzung gibt es keinen Deckel. @key p8/abs3 -/
-theorem ohne_mehrnutzung_kein_deckel (wert : Nat) (z : Wertung) : deckel wert .nein z = .keinDeckel := by
+/-- § 8 Abs 3: Ohne Mehrnutzung greift der Absatz nicht. @key p8/abs3 -/
+theorem ohne_mehrnutzung_kein_deckel (wert : Nat) (z : Wertung) : deckel wert .nein z = .abs3GreiftNicht := by
   cases z <;> rfl
 
 /-- § 8 Abs 3: Der Deckel ist scharf: Die halbe Cent-Zahl wird nicht überschritten, und ein Cent mehr wäre zu viel.
 Beispiel: Bei 101 Cent liegt die Grenze bei 50 Cent. @key p8/abs3 -/
-theorem halb_groesste (w : Nat) : 2 * (w / 2) ≤ w ∧ w < 2 * (w / 2 + 1) := by
+theorem halb_groesste (w h : Nat) (e : deckel w .ja .nein = .halb h) : 2 * h ≤ w ∧ w < 2 * (h + 1) := by
+  simp only [deckel, Deckel.halb.injEq] at e
   constructor <;> omega
 
-example : deckel 101 .ja .nein = .halb 50 ∧ deckel 101 .nein .nein = .keinDeckel ∧ deckel 101 .ja .offen = .offen := by
+example : deckel 101 .ja .nein = .halb 50 ∧ deckel 101 .nein .nein = .abs3GreiftNicht ∧ deckel 101 .ja .offen = .offen := by
   decide
 
 /-- Die Fälle des § 5 Z 1 bis 4 für ein Nutzungsrecht. Jede Ziffer ist eine Wertung, weil die Tatsachen (Kulturzustand, Betriebsaufgabe,
@@ -177,7 +177,7 @@ theorem alle_nein (z1 z2 z3 z4 : Wertung) (h : z1 = .nein ∧ z2 = .nein ∧ z3 
   obtain ⟨rfl, rfl, rfl, rfl⟩ := h
   rfl
 
-/-- § 5: Ein Ja bei Ziffer 1 allein reicht nicht; die Frage bleibt offen, bis die übrigen Voraussetzungen geprüft sind. @key p5 -/
+/-- § 5: Ein Ja bei Ziffer 1 allein reicht nicht; die Frage bleibt offen (ausgewiesen: folgt aus der Definition). @key p5 -/
 theorem ein_ja_reicht_nicht : notwendig ⟨.ja, .nein, .nein, .nein⟩ = .offen := rfl
 
 /-- Verknüpfung nach Kleene: Ist `und x y` ja, dann ist auch `y` ja. -/
@@ -193,7 +193,7 @@ def zulaessig (mitGut gefaehrdet : Wertung) (a : Ausloesung) : Wertung :=
 /-- § 2: Ist das Gut betroffen und die Gefährdung festgestellt, ist die Ablösung ausgeschlossen. @key p2 -/
 theorem gefaehrdung_sperrt (a : Ausloesung) : zulaessig .ja .ja a = .nein := rfl
 
-/-- Die Ablösung in Geld ist nie ohne Prüfung der Voraussetzungen ‚ja‘. @key p2 -/
+/-- Das Modell antwortet nie `ja`: § 5 nennt nur notwendige Voraussetzungen. Die Ablösung nach § 4 Abs 2 ist nicht erfasst. @key p2 -/
 theorem vlbgsag_zulaessig_nie_ja (m g : Wertung) (a : Ausloesung) : zulaessig m g a ≠ .ja := by
   intro h
   exact notwendig_nie_ja a (und_ja_rechts _ _ h)
@@ -229,14 +229,15 @@ inductive Verwendung where
   deriving DecidableEq, Repr
 
 /-- § 15 Abs 2: Ist die Verwendung für die Gruppe erlaubt? Z 2 sagt „aber ausschließlich nur“: Gruppe 14 darf nur
-Z 2 lit a bis c, Gruppe 23 nur Z 1 lit a bis e. Die Zwecke der Gruppe 14 sind nur zulässig, wenn sie den Bedingungen des Textes genügen
+Z 2 lit a bis c; Gruppe 23 nennt Z 1 lit a bis e. Die Zwecke der Gruppe 14 sind nur zulässig, wenn sie den Bedingungen des Textes genügen
 („demselben Zwecke dienen“, „geeignet sind“, „dauernden Ersatz“): das ist eine Wertung (`offen`), kein Ja. Die Anschaffung dauernden Charakters (Z 1 lit e) hängt davon ab, dass der Betrieb
-„erleichtert, verbessert oder ertragreicher gemacht“ wird: das ist eine Wertung (`offen`). @key p15/abs2 -/
+„erleichtert, verbessert oder ertragreicher gemacht“ wird: das ist eine Wertung (`offen`). `ja` heißt nur: ein zulässiger Zweck; die
+Bewilligung (Zustimmung des Realgerichtes, Abs 3; „Geschwister des Übernehmers“, „bereits“ lastende Hypotheken) ist nicht geprüft.
+Z 1 hat kein „ausschließlich“: ein Zukauf für das Gut und eine Melioration (Verbesserung) fallen auch in Gruppe 23; der sonstige
+dauernde Ersatz bleibt dort offen. @key p15/abs2 -/
 def verwendung : Gruppe → Verwendung → Wertung
   | .punkt23, .anschaffung => .offen
-  | .punkt23, .zukaufGleicherZweck => .nein
-  | .punkt23, .melioration => .nein
-  | .punkt23, .sonstigerErsatz => .nein
+  | .punkt23, .sonstigerErsatz => .offen
   | .punkt23, _ => .ja
   | .punkt14, .zukaufGleicherZweck => .offen
   | .punkt14, .melioration => .offen

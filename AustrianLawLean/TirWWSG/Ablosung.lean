@@ -26,25 +26,27 @@ Fassung: § 26 (`LTI40020923`); § 27 (`LTI40020924`); § 29 (`LTI40020925`); Ge
 
 ## Geltungsbeginn
 
-Das Modell antwortet ab dem 5. September 2007 (`none` davor), der Fassung von § 27 (`LTI40020924`, seit 5. September 2007). Die
-Fassung von 2001 bis 2007 ist nicht verglichen und nicht modelliert. § 26 und § 29 gelten seit 1952 in der
-Fassung dieses Volltexts; für sie ist das Datum des Modells ebenfalls der 5. September 2007.
+`zulaessigAm` antwortet ab dem 5. September 2007 (`none` davor), dem Beginn der modellierten Fassung von § 27 (`LTI40020924`). Die
+übrigen Funktionen (`zulaessig`, `wert`, `gegenleistungKapital`) haben kein Datum und gelten für die geltende Fassung. Die frühere
+Fassung von § 27 (2001 bis 2007) enthält Abs 2 Satz 2 (abweichende wertbestimmende Kriterien) noch nicht und ist nicht modelliert.
 
 ## Rechtsprechung
 
-Suche im RIS am 30. Dezember 2026 (Justiz, VwGH, VfGH und LVwG nach ‚Wald- und Weideservitutengesetz‘ mit den Paragraphen 26, 27 und 29;
-die Trefferliste ist nicht vollständig ausgewertet, nur die folgenden Entscheidungen sind gelesen).
+Suche im RIS am 30. Dezember 2026 nach ‚Wald- und Weideservitutengesetz‘ (Justiz, VwGH, VfGH, LVwG ab 2014), zu §§ 27 und 29 eigens
+nur Justiz und VwGH, zu § 26 nicht eigens. Die Trefferlisten sind nicht vollständig ausgewertet; gelesen sind nur die folgenden
+Entscheidungen.
 
-* VwGH Ro 2022/07/0012 (21. Dezember 2023), Entscheidungstext: Aufhebung, weil das Verwaltungsgericht die dauernde Entbehrlichkeit nach
-  § 26 Abs 1 lit b nicht an der Regulierungsurkunde, ihrer Zweckbestimmung und den seither eingetretenen Veränderungen geprüft hatte.
-  Der Sachverhalt gibt die Auffassung der Behörde wieder, bei erfülltem lit b scheide § 26 Abs 2 aus; der VwGH verwirft das nicht
-  ausdrücklich. Kein Rechtssatz, Entscheidungstext.
-* VwGH Ra 2026/07/0127 (21. September 2026): Revision zurückgewiesen. Nach der Begründung ist der Wert des Nutzungsrechts nach § 27 Abs 2
-  der Jahreswert, nicht der Verkehrswert des belasteten Grundes; abweichende Kriterien heben den Wert nicht durch eine Umwidmung. Kein
-  Rechtssatz, Bestätigung des Wortlauts.
-* OGH 5 Ob 81/25k (5. August 2025), Entscheidungstext: Abgrenzung der Nutzungsrechte nach § 1 WWSG und Zuständigkeit der Agrarbehörde nach
-  § 38 Abs 2 WWSG; die modellierten Paragraphen sind nicht betroffen.
-* OGH 4 Ob 528/78 und 4 Ob 609/75: Ersitzung von Waldgrund unter dem WWSG; nicht die Ablösung.
+* VwGH Ro 2022/07/0012 (21. Dezember 2023), Entscheidungstext: Die drei Fälle des § 26 Abs 1 sind Alternativen; lit a und lit b dürfen
+  nicht vermengt werden, weil sie verschiedene Folgen haben, und § 26 Abs 2 ist beim Fall der lit a zu beachten. Die Nichtausübung
+  lässt die Rechte nicht erlöschen (§ 2 Abs 2). Die Aufhebung erging, weil das Verwaltungsgericht die dauernde Entbehrlichkeit (lit b)
+  aus der Veränderung des belasteten Grundes abgeleitet hatte, statt sie an der Regulierungsurkunde, ihrer Zweckbestimmung und den
+  seither eingetretenen Änderungen zu messen. Kein Rechtssatz.
+* VwGH Ra 2026/07/0127 (21. September 2026): Revision zurückgewiesen; es ging um das Erlöschen nach § 4 Abs 4, nicht um die Ablösung.
+  Dass § 27 Abs 2 nicht auf den Verkehrswert des belasteten Grundes abstellt, steht in der wiedergegebenen Begründung des
+  Verwaltungsgerichts, nicht in eigenen Erwägungen des VwGH.
+* OGH 5 Ob 81/25k (5. August 2025), Entscheidungstext: Grundbuchssache über die Löschung von Weidedienstbarkeiten; die modellierten
+  Paragraphen sind nicht betroffen.
+* OGH 4 Ob 528/78 (Ersitzung eines Holzbringungsrechts) und 4 Ob 609/75: nicht die Ablösung.
 
 Die dauernde Entbehrlichkeit (lit b) und die Zweckbestimmung der Urkunde sind deshalb Eingaben, nicht berechnet (siehe Annahmen).
 
@@ -59,10 +61,12 @@ Die dauernde Entbehrlichkeit (lit b) und die Zweckbestimmung der Urkunde sind de
 
 ## Befunde
 
-* **Ausschließlich unverschuldete Ursachen sperren die Ablösung nur bei lit a, und nur, wenn sie feststehen** (`ausschluss_26_2`,
-  `ohne_ausschluss_bei_b`). Eine feststehende Sperre des § 18 Abs 2 schlägt alles (`sperre_schlaegt_durch`).
-* **Die Ablösung in Geld ist nie ohne die Voraussetzungen des § 26 Abs 1 ‚ja‘** (`tirwwsg_zulaessig_nie_ja`): die drei Fälle sind notwendig.
-* **Der Wert ist der kapitalisierte Reinertrag** (`wert_beispiel`): Aufwand über dem Jahreswert ergibt keinen Wert (`none`).
+* **Ausschließlich unverschuldete Ursachen nehmen nur lit a weg** (`ausschluss_26_2`): Stehen lit b oder c im Raum, bleibt die
+  Ablösung offen (`ohne_ausschluss_bei_b`). Eine feststehende Sperre schlägt alles (`sperre_schlaegt_durch`).
+* **Ohne einen der Fälle des § 26 Abs 1 ist die Antwort `nein`** (`ohne_fall_nein`); `ja` antwortet das Modell nie
+  (`tirwwsg_zulaessig_nie_ja`).
+* **Bei 4 Prozent ist der Wert das 25-fache des Reinertrags** (`wert_beispiel`); übersteigt der Aufwand den Jahreswert, gibt es keinen
+  Wert (`wert_none_bei_aufwand`).
 
 ## Nicht modelliert
 
@@ -74,12 +78,13 @@ Die dauernde Entbehrlichkeit (lit b) und die Zweckbestimmung der Urkunde sind de
 * § 29 (Geldentwertung seit 1914): der Jahresbeitrag ist eine Eingabe, die Aufwertung ist nicht gerechnet (siehe `gegenleistungKapital`).
 * § 27 Abs 1 (Ablösungsbetrag nach dem Wert, wenn keine Einigung zustande kommt) und die Gutachtenfrage (§ 27 Abs 2 Satz 2:
   abweichende wertbestimmende Kriterien).
-* § 30 (Gewerbeholz, freies Ermessen) und die übrigen Bestimmungen der Ablösung und Neuregulierung.
+* § 26 Abs 2 schließt nur das Begehren aus; eine Ablösung von Amts wegen ist nicht modelliert.
+* § 30 (Gewerbeholz, freies Ermessen; das Modell gilt nicht für Gewerbeholz) und die übrigen Bestimmungen der Ablösung und Neuregulierung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 26, 27 Abs 2 und 29 Wald- und Weideservitutengesetz (Tirol): Ablösung in Geld, Wert und Gegenleistung | `wert_beispiel`, `ausschluss_26_2`
+-- Modultabelle: §§ 26, 27 Abs 2 und 29 Wald- und Weideservitutengesetz (Tirol): Ablösung in Geld, Wert und Gegenleistung | `ohne_fall_nein`, `sperre_schlaegt_durch`
 
 namespace AustrianLawLean.TirWWSG.Ablosung
 
@@ -115,26 +120,34 @@ theorem und_ja_rechts_26 (x y : Wertung) (h : und x y = .ja) : y = .ja := by
 
 /-- § 18 Abs 2 und 3 und § 26 Abs 2 als Eingaben. `sperre`: eine Sperre des § 18 Abs 2 oder 3 (Landeskultur, volkswirtschaftliche
 Interessen, Gefährdung des Betriebes, übereinstimmende Ablehnung, Abrundung, untragbare Wertausgleichung) liegt vor. `s`: § 26 Abs 2, die
-Unfähigkeit des Grundes ist ausschließlich unverschuldet verursacht. Die Ausschlussregel des § 26 Abs 2 greift nur bei lit a, der
-Unfähigkeit des Grundes zur Deckung (`f.a`). Ergebnis `nein` nur, wenn eine Sperre oder der Ausschluss feststeht; sonst bleibt es offen
-oder folgt aus § 26 Abs 1. @key p26/abs2 -/
+Unfähigkeit des Grundes ist ausschließlich unverschuldet verursacht. § 26 Abs 2 nimmt nur den Fall der lit a (`f.a`) weg; die Fälle b
+und c bleiben (Lesart nach VwGH Ro 2022/07/0012: Alternativen). @key p26/abs2 -/
 def zulaessig (sperre s : Wertung) (f : Fall) : Wertung :=
-  und (nicht (und s f.a)) (und (nicht sperre) (notwendig f))
+  und (nicht sperre) (notwendig { f with a := und f.a (nicht s) })
 
-/-- § 26 Abs 2: Feststehend ausschließlich unverschuldete Unfähigkeit bei lit a: die Ablösung ist nicht begehrbar (`nein`), gleich
-welche Fälle b und c stehen. @key p26/abs2 -/
-theorem ausschluss_26_2 (b c : Wertung) : zulaessig .nein .ja ⟨.ja, b, c⟩ = .nein := rfl
+/-- § 26 Abs 2: Trifft nur lit a zu und ist die Unfähigkeit feststehend ausschließlich unverschuldet, ist die Ablösung nicht begehrbar.
+@key p26/abs2 -/
+theorem ausschluss_26_2 : zulaessig .nein .ja ⟨.ja, .nein, .nein⟩ = .nein := rfl
 
-/-- § 26 Abs 2 gilt nicht für die Fälle b und c: Ist nur lit b gegeben, bleibt die Ablösung offen. @key p26/abs2 -/
-theorem ohne_ausschluss_bei_b : zulaessig .nein .ja ⟨.nein, .ja, .nein⟩ = .offen := rfl
+/-- § 26 Abs 2 gilt nicht für die Fälle b und c: Mit lit b bleibt die Ablösung offen, auch wenn daneben lit a gegeben ist.
+@key p26/abs2 -/
+theorem ohne_ausschluss_bei_b :
+    zulaessig .nein .ja ⟨.nein, .ja, .nein⟩ = .offen ∧ zulaessig .nein .ja ⟨.ja, .ja, .nein⟩ = .offen := ⟨rfl, rfl⟩
 
-/-- § 18 Abs 2: Feststehende Sperre ist `nein`, auch wenn alle übrigen Voraussetzungen erfüllt sind. -/
-theorem sperre_schlaegt_durch : zulaessig .ja .nein ⟨.ja, .ja, .ja⟩ = .nein := rfl
+/-- § 18 Abs 2: Eine feststehende Sperre ist `nein`, gleich was sonst gilt. -/
+theorem sperre_schlaegt_durch (s : Wertung) (f : Fall) : zulaessig .ja s f = .nein := by
+  unfold zulaessig
+  generalize notwendig { f with a := und f.a (nicht s) } = y
+  cases y <;> rfl
 
-/-- § 26 Abs 1 und 2: Die Ablösung ist nie ohne Prüfung ‚ja‘. @key p26/abs1 -/
+/-- § 26 Abs 1: Trifft keiner der drei Fälle zu, ist die Antwort `nein`. @key p26/abs1 -/
+theorem ohne_fall_nein (sp s : Wertung) : zulaessig sp s ⟨.nein, .nein, .nein⟩ = .nein := by
+  cases sp <;> cases s <;> rfl
+
+/-- Das Modell antwortet nie `ja`: § 26 Abs 1 nennt nur notwendige Voraussetzungen. @key p26/abs1 -/
 theorem tirwwsg_zulaessig_nie_ja (sp s : Wertung) (f : Fall) : zulaessig sp s f ≠ .ja := by
   intro h
-  exact notwendig_nie_ja_26 f (und_ja_rechts_26 _ _ (und_ja_rechts_26 _ _ h))
+  exact notwendig_nie_ja_26 _ (und_ja_rechts_26 _ _ h)
 
 /-- § 27 Abs 2: Der Wert in Cent ist der Jahreswert `j` abzüglich des Aufwandes `a`, kapitalisiert nach dem Zinsfuß `z` in
 Hundertstelprozent (400 für 4 Prozent): `(j - a) · 10000 / z`. Das Ergebnis ist `none`, wenn der Aufwand den Jahreswert übersteigt
@@ -154,7 +167,11 @@ aufgewertete Betrag (Eingabe): die Aufwertung „unter Berücksichtigung der Gel
 allein ergibt also nicht die Gegenleistung. @key p29 -/
 def gegenleistungKapital (jahresbeitrag z : Nat) : Option Nat := wert jahresbeitrag 0 z
 
-/-- Der Wert ist der kapitalisierte Reinertrag; bei vier Prozent ist das Kapital das 25-fache des Nettojahreswerts, ohne Rest. -/
+/-- § 27 Abs 2: Übersteigt der Aufwand den Jahreswert, gibt das Modell keinen Wert an (ausgewiesen: folgt aus der Definition). -/
+theorem wert_none_bei_aufwand (j a z : Nat) (h : j < a) : wert j a z = none := by
+  simp [wert, h]
+
+/-- Bei vier Prozent ist das Kapital das 25-fache des Nettojahreswerts, ohne Rest. -/
 theorem wert_beispiel (j a : Nat) (h : a ≤ j) : wert j a 400 = some ((j - a) * 25) := by
   unfold wert
   have hz : ¬ (400 = 0 ∨ a > j) := by omega

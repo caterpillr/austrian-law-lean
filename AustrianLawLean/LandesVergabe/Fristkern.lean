@@ -24,7 +24,7 @@ Baustein ohne eigene Vorschrift und ohne Fassung: Ab wann eine Regel gilt, steht
   Feststellungsantrags mit der Zustellung des Bestellungsbeschlusses und der Unterlagen. Ist (noch) nichts zugestellt oder wurde
   der Antrag abgewiesen, gibt es hier kein Ende (`none`): Für die Abweisung nennt § 8a Abs 7 Satz 2 VwGVG eine Regel, die
   Oberösterreich und Tirol aber nicht in Bezug nehmen (sie verweisen auf den ersten Satz), und Wien nennt nur die Bestellung.
-* **COVID-19** (März und April 2020): Fristen in dieser Zeit werden nicht gerechnet (`covidBetroffen`, bis 30. April 2020). Bei den
+* **COVID-19** (März und April 2020): Fristen in dieser Zeit werden nicht gerechnet (`covidBetroffen`, bis 30. April 2020; beim Antrag auf Nachprüfung `covidBetroffenAntrag` mit dem Stichtag 5. April für den Beginn). Bei den
   Entscheidungsfristen bleibt `ja` stehen, wenn schon bis zum rechnerischen Ende entschieden wurde, denn eine Hemmung verlängert nur.
 
 ## Nicht modelliert
@@ -135,7 +135,8 @@ def einwendungsFrist (beginn : Datum) (verhandlung : Option Datum) (muss : Bool)
   match verhandlung with
   | none => some e
   | some v =>
-    if e.spaet < v.toTag then some e
+    if v.toTag < beginn.toTag then none
+    else if e.spaet < v.toTag then some e
     else if muss then some (Fristende.Ende.aus (min v.toTag e.frueh) (min v.toTag e.spaet))
     else some (Fristende.Ende.aus (min v.toTag e.frueh) e.spaet)
 

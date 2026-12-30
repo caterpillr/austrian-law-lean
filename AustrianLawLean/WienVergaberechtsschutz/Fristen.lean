@@ -33,8 +33,12 @@ Das Wiener Vergaberechtsschutzgesetz 2014 ist nicht modelliert.
 
 ## Lesarten
 
-* **Antragstag** ist der Tag der Einbringung oder der Postaufgabe (Postlauf, § 33 Abs 3 AVG, über § 17 VwGVG). Elektronisch außerhalb der kundgemachten Amtsstunden
-  Eingebrachtes gilt erst mit deren Wiederbeginn als eingebracht (so für Tirol LVwG Tirol, LVwG-2023/S1/1681-5).
+* **Antragstag** ist der Tag der Einbringung oder der Postaufgabe (Postlauf, § 33 Abs 3 AVG, über § 17 VwGVG). Per E-Mail, Fax oder ERV außerhalb der
+  kundgemachten Amtsstunden Eingebrachtes gilt erst mit deren Wiederbeginn als eingebracht (LVwG Tirol, LVwG-2023/S1/1681-5; für dieses Land Analogie); nicht für elektronische Zustelldienste.
+  § 33 Abs 3 AVG betrifft nur Fristen: Liegt der Zuschlag oder Widerruf zwischen Postaufgabe und Einlangen, entscheidet das Modell nicht,
+  ob der Antrag noch zulässig war.
+* **Entscheidungsfristen:** Zwischen rechnerischem und verschobenem Ende `offen`. Die 15 Tage nach Zurückstellung zur Verbesserung
+  zählen ab dem ersten Einlangen (Lesart; ab dem Wiedereinlangen wäre auch lesbar).
 * **Entscheidung = Absendung:** Ausdrücklich sagt das nur § 27 Abs 2; für § 24 und § 30 wird dasselbe gelesen.
 * **Verschiebung am freien Tag** nach § 33 Abs 2 AVG (`Fristende.endeAvgOderArt5`).
 * **Sechs Wochen nach Ablauf der Einwendungsfrist** (§ 24): 42 Tage ab dem letzten Tag dieser Frist (`einwendungsEnde`, Eingabe).
@@ -51,7 +55,8 @@ Abfragen am 30. Dezember 2026: ‚Wiener Vergaberechtsschutzgesetz‘ Vwgh 56 Tr
 Vfgh 9 (bei über 100 Treffern nur die erste Seite).
 
 * VwGH 5. 3. 2021, Ra 2018/04/0141: Nach § 36 Abs 2 WVRG 2014 lief die Frist von sechs Monaten ab der Zuschlagserteilung, nicht ab
-  der Kenntnis. § 29 Abs 2 WVRG 2020 knüpft an die Kenntnis an; für ältere Vergabeverfahren liefert das Modell kein Ergebnis.
+  der Kenntnis. § 29 Abs 2 WVRG 2020 knüpft an die Kenntnis an; für ältere Vergabeverfahren liefert das Modell kein Ergebnis. Die objektive Frist des alten Rechts stand
+  nach demselben Rechtssatz unter dem Vorbehalt des Unionsrechts (EuGH C-166/14, MedEval).
 
 Die Trefferlisten sind nur nach Schlagworten durchgesehen, die meisten Entscheidungen nicht gelesen; das ist keine
 erschöpfende Suche. Die Lesarten sind, wo nichts anderes steht, solche des Modells.
@@ -62,9 +67,10 @@ erschöpfende Suche. Die Lesarten sind, wo nichts anderes steht, solche des Mode
   auch ihm eine.
 * § 22 Abs 3 nennt die Bekanntmachung der Verfahrenseinleitung „nach § 21 Abs. 1“; die Bekanntmachung ist in § 21 Abs 2 geregelt. Das
   Modell nimmt den Tag der Bekanntmachung als Eingabe.
-* § 30 Abs 2 setzt für die Feststellung nach § 28 Abs 1 Z 1 keine Entscheidungsfrist (`wien_feststellung_z1_ohne_frist`).
-* Ein verbliebener Bieter hat für die Folgen am Vertrag nur 30 Tage ab der Mitteilung der Zuschlagserteilung
-  (`wien_abs6_bieter_kuerzer`).
+* § 30 Abs 2 setzt für die Feststellung nach § 28 Abs 1 Z 1 und für Z 5 außerhalb von Verfahren nach § 8 Abs 4 Z 3 keine
+  Entscheidungsfrist.
+* Die Frist eines verbliebenen Bieters sind 30 Tage ab der Mitteilung der Zuschlagserteilung; bei Mitteilung am Tag des Zuschlags
+  endet sie vor den sechs Monaten, zum Beispiel `wien_abs6_bieter_beispiel`.
 
 ## Nicht modelliert
 
@@ -105,7 +111,7 @@ erschöpfende Suche. Die Lesarten sind, wo nichts anderes steht, solche des Mode
 
 -/
 
--- Modultabelle: §§ 9 Abs 2, 17 Abs 1, 18 Abs 1, 19 Abs 1 und 2, 22 Abs 3, 24, 27 Abs 2, 29 Abs 2, 30 Abs 2, 31 Abs 6 und 7 WVRG 2020: Antrags-, Einwendungs-, Feststellungs- und Entscheidungsfristen, Mutwillensstrafe | `wien_abs6_bieter_kuerzer`, `wien_feststellung_z1_ohne_frist`, `wien_mutwillen_deckel`
+-- Modultabelle: §§ 9 Abs 2, 17 Abs 1, 18 Abs 1, 19 Abs 1 und 2, 22 Abs 3, 24, 27 Abs 2, 29 Abs 2, 30 Abs 2, 31 Abs 6 und 7 WVRG 2020: Antrags-, Einwendungs-, Feststellungs- und Entscheidungsfristen, Mutwillensstrafe | `wien_abs6_bieter_beispiel`
 
 namespace AustrianLawLean.WienVergaberechtsschutz.Fristen
 
@@ -227,14 +233,14 @@ Einleitung vor dem 12. August 2020.
 def mutwillenstrafeImRahmen (einleitung : Datum) (auftragswertCent strafeCent : Nat) : Option Bool :=
   if !inkraft2020 einleitung then none else some (imDeckel auftragswertCent strafeCent 2000000)
 
-/-- § 17 Abs 1: Die Strafe ist im Rahmen nie höher als 20 000 Euro. -/
+/-- § 17 Abs 1: Die Strafe ist im Rahmen nie höher als 20 000 Euro. (Ausgewiesen: folgt aus der Definition.) -/
 theorem wien_mutwillen_deckel (e : Datum) (a s : Nat) (h : mutwillenstrafeImRahmen e a s = some true) : s ≤ 2000000 := by
   unfold mutwillenstrafeImRahmen at h
   split at h
   · cases h
   · exact LandesVergabe.Fristkern.imDeckel_hoechstens a s _ (Option.some.inj h)
 
-/-- § 30 Abs 2 setzt für Z 1 keine Frist, gleich wann entschieden wird. -/
+/-- § 30 Abs 2 setzt für Z 1 keine Frist, gleich wann entschieden wird. (Ausgewiesen: folgt aus der Definition.) -/
 theorem wien_feststellung_z1_ohne_frist (e a b : Datum) : entscheidungFeststellung .z1 e a b = none := rfl
 
 /-- § 17 Abs 1: 25 000 Euro übersteigen den Deckel, 20 000 Euro nicht. -/
@@ -268,7 +274,7 @@ example : feststellungsEnde ⟨2026, 1, 5⟩ ⟨2026, 8, 31⟩ .nichtBeantragt =
 
 /-- § 31 Abs 6 Satz 2 Z 1: Zuschlag und Mitteilung am 2. März 2026; am 1. April rechtzeitig, am 2. April nicht; der nicht verbliebene
 Bieter mit Z 3 hat noch Zeit. -/
-theorem wien_abs6_bieter_kuerzer :
+theorem wien_abs6_bieter_beispiel :
     abs6Rechtzeitig .z3 true .nein ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) (some ⟨2026, 3, 2⟩) ⟨2026, 4, 1⟩ = .ja ∧
     abs6Rechtzeitig .z3 true .nein ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) (some ⟨2026, 3, 2⟩) ⟨2026, 4, 2⟩ = .nein ∧
     abs6Rechtzeitig .z3 false .nein ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) (some ⟨2026, 3, 2⟩) ⟨2026, 4, 2⟩ = .ja := by
@@ -284,5 +290,9 @@ example : entscheidungEinstweilig ⟨2026, 1, 5⟩ ⟨2026, 6, 2⟩ ⟨2026, 6, 
     entscheidungFeststellung (.z5 true) ⟨2026, 1, 5⟩ ⟨2026, 6, 2⟩ ⟨2026, 7, 15⟩ = some .nein ∧
     entscheidungFeststellung (.z5 false) ⟨2026, 1, 5⟩ ⟨2026, 6, 2⟩ ⟨2026, 9, 1⟩ = none := by
   decide +kernel
+
+/-- Bei 1 000 000 Euro Auftragswert entscheidet das eine Prozent: 10 000 Euro sind zulässig, ein Cent mehr nicht. -/
+example : mutwillenstrafeImRahmen ⟨2026, 1, 5⟩ 100000000 1000000 = some true ∧ mutwillenstrafeImRahmen ⟨2026, 1, 5⟩ 100000000 1000001 = some false := by
+  decide
 
 end AustrianLawLean.WienVergaberechtsschutz.Fristen

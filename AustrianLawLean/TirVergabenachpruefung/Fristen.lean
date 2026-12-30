@@ -31,8 +31,12 @@ verbliebenen Bieter mit Z 2 und einer früheren Bekanntgabe gibt es daher kein E
 
 ## Lesarten
 
-* **Antragstag** ist der Tag der Einbringung oder der Postaufgabe (Postlauf, § 33 Abs 3 AVG, über § 17 VwGVG). Elektronisch außerhalb der kundgemachten Amtsstunden
-  Eingebrachtes gilt erst mit deren Wiederbeginn als eingebracht (so für Tirol LVwG Tirol, LVwG-2023/S1/1681-5).
+* **Antragstag** ist der Tag der Einbringung oder der Postaufgabe (Postlauf, § 33 Abs 3 AVG, über § 17 VwGVG). Per E-Mail, Fax oder ERV außerhalb der
+  kundgemachten Amtsstunden Eingebrachtes gilt erst mit deren Wiederbeginn als eingebracht (LVwG Tirol, LVwG-2023/S1/1681-5); für elektronische Zustelldienste gilt das nicht.
+  § 33 Abs 3 AVG betrifft nur Fristen: Liegt der Zuschlag oder Widerruf zwischen Postaufgabe und Einlangen, entscheidet das Modell nicht,
+  ob der Antrag noch zulässig war.
+* **Entscheidungsfristen:** Zwischen rechnerischem und verschobenem Ende `offen`. Die 15 Tage nach Zurückstellung zur Verbesserung
+  zählen ab dem ersten Einlangen (Lesart; ab dem Wiedereinlangen wäre auch lesbar).
 * **Entscheidung = Absendung** (§ 23): Ausdrücklich sagt das nur § 23 Abs 2; für Abs 1 und 3 wird dasselbe gelesen.
 * **Verschiebung am freien Tag** nach § 33 Abs 2 AVG (`Fristende.endeAvgOderArt5`).
 * **§ 21 Abs 7 Satz 2** („Abweichend davon“): Die 30 Tage gelten nur in den beiden genannten Fällen; ein nicht verbliebener Bieter mit
@@ -56,8 +60,8 @@ erschöpfende Suche. Die Lesarten sind, wo nichts anderes steht, solche des Mode
 
 ## Befunde
 
-* Ein verbliebener Bieter hat für die Folgen am Vertrag nur 30 Tage ab der Mitteilung, ein nicht verbliebener mit Z 3 oder 4 sechs
-  Monate (`ti_abs7_bieter_kuerzer`).
+* Die Frist eines verbliebenen Bieters sind 30 Tage ab der Mitteilung, die eines nicht verbliebenen mit Z 3 oder 4 sechs Monate
+  (Lesart des Satzes 2). Bei Mitteilung am Tag des Zuschlags endet die erste früher, zum Beispiel `ti_abs7_bieter_beispiel`.
 * Die Entscheidungsfrist für Feststellungen ist in Tirol vier Monate.
 
 ## Nicht modelliert
@@ -105,7 +109,7 @@ erschöpfende Suche. Die Lesarten sind, wo nichts anderes steht, solche des Mode
 
 -/
 
--- Modultabelle: §§ 4 Abs 2, 9 Abs 1, 10 Abs 1 und 2, 13 Abs 3, 19 Abs 2, 21 Abs 7 und 8, 23 Tiroler Vergabenachprüfungsgesetz 2018: Antrags-, Einwendungs-, Feststellungs- und Entscheidungsfristen, Mutwillensstrafe | `ti_feststellung_sechs_monate`, `ti_abs7_bieter_kuerzer`, `ti_mutwillen_konzession`
+-- Modultabelle: §§ 4 Abs 2, 9 Abs 1, 10 Abs 1 und 2, 13 Abs 3, 19 Abs 2, 21 Abs 7 und 8, 23 Tiroler Vergabenachprüfungsgesetz 2018: Antrags-, Einwendungs-, Feststellungs- und Entscheidungsfristen, Mutwillensstrafe | `ti_feststellung_sechs_monate`, `ti_abs7_bieter_beispiel`, `ti_mutwillen_konzession`
 
 namespace AustrianLawLean.TirVergabenachpruefung.Fristen
 
@@ -220,7 +224,7 @@ def mutwillenstrafeImRahmen (einleitung : Datum) (verfahren : Verfahrensart) (au
   | .feststellung => none
   | _ => some (imDeckel auftragswertCent strafeCent (if konzession then 4000000 else 2000000))
 
-/-- § 23 Abs 4: Bei Konzessionsvergaben ist der Deckel doppelt so hoch. -/
+/-- § 23 Abs 4: Zum Beispiel übersteigen 25 000 Euro den Deckel, bei Konzessionsvergaben nicht. -/
 theorem ti_mutwillen_konzession :
     mutwillenstrafeImRahmen ⟨2026, 1, 5⟩ .nachpruefung 300000000 2500000 false = some false ∧
     mutwillenstrafeImRahmen ⟨2026, 1, 5⟩ .nachpruefung 300000000 2500000 true = some true ∧
@@ -257,7 +261,7 @@ theorem ti_feststellung_sechs_monate :
 
 /-- § 21 Abs 7 Satz 2 Z 1: Zuschlag und Mitteilung am 2. März 2026. Am 1. April ist der Antrag des verbliebenen Bieters rechtzeitig,
 am 2. April nicht; wer nicht verblieben ist und Z 3 beantragt, hat am 2. April noch Zeit. -/
-theorem ti_abs7_bieter_kuerzer :
+theorem ti_abs7_bieter_beispiel :
     abs7Rechtzeitig .z3 true .nein ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) (some ⟨2026, 3, 2⟩) ⟨2026, 4, 1⟩ = .ja ∧
     abs7Rechtzeitig .z3 true .nein ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) (some ⟨2026, 3, 2⟩) ⟨2026, 4, 2⟩ = .nein ∧
     abs7Rechtzeitig .z3 false .nein ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) (some ⟨2026, 3, 2⟩) ⟨2026, 4, 2⟩ = .ja := by
@@ -278,5 +282,9 @@ example : entscheidungNichtigerklaerung ⟨2026, 1, 5⟩ ⟨2026, 3, 4⟩ ⟨202
     entscheidungFeststellung ⟨2026, 1, 5⟩ ⟨2026, 6, 2⟩ ⟨2026, 10, 2⟩ = .ja ∧
     entscheidungFeststellung ⟨2026, 1, 5⟩ ⟨2026, 6, 2⟩ ⟨2026, 10, 6⟩ = .nein := by
   decide +kernel
+
+/-- Bei 1 000 000 Euro Auftragswert entscheidet das eine Prozent: 10 000 Euro sind zulässig, ein Cent mehr nicht. -/
+example : mutwillenstrafeImRahmen ⟨2026, 1, 5⟩ .nachpruefung 100000000 1000000 false = some true ∧ mutwillenstrafeImRahmen ⟨2026, 1, 5⟩ .nachpruefung 100000000 1000001 false = some false := by
+  decide
 
 end AustrianLawLean.TirVergabenachpruefung.Fristen
