@@ -65,6 +65,19 @@
       "kurz": "VOG 1972",
       "gesetzesnummer": "10008273",
       "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40278484",
+      "hash": "sha256:32b00b81dba4429e67cc8319e464aef2308b3f38963e611ab6ffbf8c561a4520",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StPO/DiagrammOpfer.lean"
+      ]
+    },
+    {
+      "kurz": "VOG 1972",
+      "gesetzesnummer": "10008273",
+      "art": "§",
       "nummer": "10",
       "dokumentnummer": "NOR40218028",
       "hash": "sha256:2b954a6912749399884d4cd86f070aaaeb6e9e08b0c37af97029f0ce2e35d96c",

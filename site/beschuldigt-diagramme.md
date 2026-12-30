@@ -11,3 +11,8 @@ Haben Sie eine Vorstrafe, eine Steuer nicht gemeldet oder sind Sie Opfer einer S
   <a class="entry-card" href="diagramme/selbstanzeige.html"><b>Steuer nicht gemeldet: Wirkt die Selbstanzeige noch?</b><span>Sperrgründe, Prüfung, Zahlung, Verjährung.</span></a>
   <a class="entry-card" href="diagramme/opfer.html"><b>Opfer einer Straftat: Welche Hilfe bekomme ich?</b><span>Schutz, Rechte im Strafverfahren, Geld vom Staat.</span></a>
 </div>
+
+## Passt auch dazu
+
+* Entscheidungsbaum: [Polizeikontrolle](polizeikontrolle-diagramm.md)
+* Beispielfragen mit Antworten: [Tilgung](AustrianLawLean/Fragen/Tilgung.lean), [Verbrechensopfer](AustrianLawLean/Fragen/Verbrechensopfer.lean), [Antrag nach dem Verbrechensopfergesetz](AustrianLawLean/Fragen/VerbrechensopferAntrag.lean), [Gewaltschutz](AustrianLawLean/Fragen/Gewaltschutz.lean), [Finanzstrafrecht](AustrianLawLean/Fragen/Finanzstrafrecht.lean)
