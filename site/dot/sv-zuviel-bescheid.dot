@@ -1,0 +1,23 @@
+digraph "Rückforderung: Bescheid und Klage\nLetzter Tag an Wochenende oder Feiertag:\nnächster Werktag. Nennt die Belehrung\nmehr Zeit, gilt diese." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Rückforderung: Bescheid und Klage\nLetzter Tag an Wochenende oder Feiertag:\nnächster Werktag. Nennt die Belehrung\nmehr Zeit, gilt diese."; labelloc=t; fontname="Helvetica";
+  "besch" [label="Haben Sie einen Bescheid über die\nRückzahlung?", URL="docs/AustrianLawLean/ASGG/Sozialklage67.html#AustrianLawLean.ASGG.Sozialklage67.klagefrist", tooltip="Haben Sie einen Bescheid über die Rückzahlung?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40190825/NOR40190825.html", fillcolor="#dbe9f7"];
+  "frist" [label="Ist der letzte Tag der Klagefrist vorbei?\n(Kranken-, Unfall: 4 Wochen, Pension:\n3 Monate ab Zustellung)", URL="docs/AustrianLawLean/ASGG/Sozialklage67.html#AustrianLawLean.ASGG.Sozialklage67.klagefrist", tooltip="Ist der letzte Tag der Klagefrist vorbei? (Kranken-, Unfall: 4 Wochen, Pension: 3 Monate ab Zustellung)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html", fillcolor="#f2f2f2"];
+  "haerte" [label="Sind Ihre Familien-, Einkommens- oder\nVermögensverhältnisse schwierig?", URL="docs/AustrianLawLean/ASGG/Sozialurteil89.html#AustrianLawLean.ASGG.Sozialurteil89.nachsichtMoeglich", tooltip="Sind Ihre Familien-, Einkommens- oder Vermögensverhältnisse schwierig?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40243581/NOR40243581.html", fillcolor="#f2f2f2"];
+  "b-spaet" [label="Klage zu spät. Höchstens ein kleines\nVersehen? Binnen 14 Tagen ab Wegfall\ndes Hindernisses Wiedereinsetzung\nbeantragen, Klage gleich mit. Sonst\nVerzicht oder Raten beim Träger erbitten.", URL="docs/AustrianLawLean/ASGG/Sozialklage67.html#AustrianLawLean.ASGG.Sozialklage67.klagefrist", tooltip="Klage zu spät. Höchstens ein kleines Versehen? Binnen 14 Tagen ab Wegfall des Hindernisses Wiedereinsetzung beantragen, Klage gleich mit. Sonst Verzicht oder Raten beim Träger erbitten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-nachsicht" [label="Klage beim Arbeits- und Sozialgericht.\nEs kann Raten erlauben oder die Schuld\nganz oder teilweise erlassen (§ 89\nAbs 4 ASGG). Verhältnisse belegen.", URL="docs/AustrianLawLean/ASGG/Sozialurteil89.html#AustrianLawLean.ASGG.Sozialurteil89.nachsichtMoeglich", tooltip="Klage beim Arbeits- und Sozialgericht. Es kann Raten erlauben oder die Schuld ganz oder teilweise erlassen (§ 89 Abs 4 ASGG). Verhältnisse belegen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40243581/NOR40243581.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-klage" [label="Klage beim Arbeits- und Sozialgericht,\nkostenfrei für Sie. Mit der Klage tritt\nder Bescheid im Umfang der Klage\naußer Kraft.", URL="docs/AustrianLawLean/ASGG/Sozialklage67.html#AustrianLawLean.ASGG.Sozialklage67.klagefrist", tooltip="Klage beim Arbeits- und Sozialgericht, kostenfrei für Sie. Mit der Klage tritt der Bescheid im Umfang der Klage außer Kraft.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-offen" [label="Offen: Lassen Sie den Bescheid sofort\nprüfen; die Frist läuft ab Zustellung.", URL="docs/AustrianLawLean/ASGG/Sozialklage67.html#AustrianLawLean.ASGG.Sozialklage67.klagefrist", tooltip="Offen: Lassen Sie den Bescheid sofort prüfen; die Frist läuft ab Zustellung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150743/NOR40150743.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-verlangen" [label="Verlangen Sie schriftlich einen Bescheid.\nErst dann läuft die Klagefrist.", URL="docs/AustrianLawLean/ASGG/Sozialklage67.html#AustrianLawLean.ASGG.Sozialklage67.klagefrist", tooltip="Verlangen Sie schriftlich einen Bescheid. Erst dann läuft die Klagefrist.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40190825/NOR40190825.html", fillcolor="#d0d0d0", peripheries=2];
+  "besch" -> "frist" [label="ja"];
+  "frist" -> "b-spaet" [label="ja"];
+  "frist" -> "haerte" [label="nein"];
+  "haerte" -> "b-nachsicht" [label="ja"];
+  "haerte" -> "b-klage" [label="nein"];
+  "haerte" -> "b-offen" [label="unklar"];
+  "frist" -> "b-offen" [label="unklar"];
+  "besch" -> "b-verlangen" [label="nein"];
+  "besch" -> "b-offen" [label="unklar"];
+}

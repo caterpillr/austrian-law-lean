@@ -1,0 +1,24 @@
+digraph "Wiedereingliederungsteilzeit: früher zurück,\nwieder krank, gekündigt?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Wiedereingliederungsteilzeit: früher zurück,\nwieder krank, gekündigt?"; labelloc=t; fontname="Helvetica";
+  "was" [label="Was ist in der Teilzeit passiert?", URL="docs/AustrianLawLean/ASVG/Wiedereingliederung143d.html#AustrianLawLean.ASVG.Wiedereingliederung143d.anspruch", tooltip="Was ist in der Teilzeit passiert?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268857/NOR40268857.html", fillcolor="#dbe9f7"];
+  "zw" [label="Ist die Teilzeit arbeitsmedizinisch nicht\nmehr zweckmäßig?", URL="docs/AustrianLawLean/ASVG/Wiedereingliederung143d.html#AustrianLawLean.ASVG.Wiedereingliederung143d.anspruch", tooltip="Ist die Teilzeit arbeitsmedizinisch nicht mehr zweckmäßig?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268857/NOR40268857.html", fillcolor="#f2f2f2"];
+  "fz" [label="Zahlt der Arbeitgeber noch mehr als die\nHälfte des vollen Entgelts weiter?", URL="docs/AustrianLawLean/ASVG/Wiedereingliederung143d.html#AustrianLawLean.ASVG.Wiedereingliederung143d.beiErkrankung", tooltip="Zahlt der Arbeitgeber noch mehr als die Hälfte des vollen Entgelts weiter?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270810/NOR40270810.html", fillcolor="#f2f2f2"];
+  "e-zurueck" [label="Schriftlich verlangen. Zurück\nfrühestens 3 Wochen danach. Das\nGeld endet mit der Teilzeit; Entgelt\nwird nicht zurückgefordert.", URL="docs/AustrianLawLean/ASVG/Wiedereingliederung143d.html#AustrianLawLean.ASVG.Wiedereingliederung143d.anspruch", tooltip="Schriftlich verlangen. Zurück frühestens 3 Wochen danach. Das Geld endet mit der Teilzeit; Entgelt wird nicht zurückgefordert.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268857/NOR40268857.html", fillcolor="#d0d0d0", peripheries=2];
+  "e-bleiben" [label="Kein Anspruch auf frühere Rückkehr;\nmit dem Arbeitgeber reden.\nÄnderungen höchstens zweimal.", URL="docs/AustrianLawLean/ASVG/Wiedereingliederung143d.html#AustrianLawLean.ASVG.Wiedereingliederung143d.anspruch", tooltip="Kein Anspruch auf frühere Rückkehr; mit dem Arbeitgeber reden. Änderungen höchstens zweimal.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268857/NOR40268857.html", fillcolor="#d0d0d0", peripheries=2];
+  "e-offen" [label="Offen: Fragen Sie die Kasse und die\nArbeiterkammer.", URL="docs/AustrianLawLean/ASVG/Wiedereingliederung143d.html#AustrianLawLean.ASVG.Wiedereingliederung143d.anspruch", tooltip="Offen: Fragen Sie die Kasse und die Arbeiterkammer.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270810/NOR40270810.html", fillcolor="#d0d0d0", peripheries=2];
+  "e-weiter" [label="Sofort krankmelden. Das Wieder-\neingliederungsgeld läuft unverändert\nweiter.", URL="docs/AustrianLawLean/ASVG/Wiedereingliederung143d.html#AustrianLawLean.ASVG.Wiedereingliederung143d.beiErkrankung", tooltip="Sofort krankmelden. Das Wieder- eingliederungsgeld läuft unverändert weiter.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270810/NOR40270810.html", fillcolor="#d0d0d0", peripheries=2];
+  "e-kg" [label="Sofort krankmelden. Dann Wiederein-\ngliederungsgeld in Höhe des erhöhten\nKrankengeldes; es ruht in Höhe des\nweitergezahlten Entgelts.", URL="docs/AustrianLawLean/ASVG/Wiedereingliederung143d.html#AustrianLawLean.ASVG.Wiedereingliederung143d.beiErkrankung", tooltip="Sofort krankmelden. Dann Wiederein- gliederungsgeld in Höhe des erhöhten Krankengeldes; es ruht in Höhe des weitergezahlten Entgelts.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270810/NOR40270810.html", fillcolor="#d0d0d0", peripheries=2];
+  "e-anf" [label="Wegen der Teilzeit, oder weil Sie sie\nwollten oder ablehnten, anfechtbar. Sofort zur\nArbeiterkammer, am sichersten binnen\n2 Wochen. Ersatz rechnet mit dem\nvollen Entgelt (§ 13a Abs 7).", URL="docs/AustrianLawLean/AVRAG/Kuendigungsschutz15.html#AustrianLawLean.AVRAG.Kuendigungsschutz15.anfechtung15", tooltip="Wegen der Teilzeit, oder weil Sie sie wollten oder ablehnten, anfechtbar. Sofort zur Arbeiterkammer, am sichersten binnen 2 Wochen. Ersatz rechnet mit dem vollen Entgelt (§ 13a Abs 7).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40260836/NOR40260836.html", fillcolor="#d0d0d0", peripheries=2];
+  "was" -> "zw" [label="früher zurück"];
+  "zw" -> "e-zurueck" [label="ja"];
+  "zw" -> "e-bleiben" [label="nein"];
+  "zw" -> "e-offen" [label="unklar"];
+  "was" -> "fz" [label="wieder krank"];
+  "fz" -> "e-weiter" [label="ja"];
+  "fz" -> "e-kg" [label="nein"];
+  "fz" -> "e-offen" [label="unklar"];
+  "was" -> "e-anf" [label="gekündigt"];
+}

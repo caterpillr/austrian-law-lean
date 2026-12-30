@@ -25,6 +25,10 @@ import AustrianLawLean.ABGB.DiagrammObsorge
 import AustrianLawLean.ASVG.DiagrammJobEnde
 import AustrianLawLean.ASVG.DiagrammGeringfuegig
 import AustrianLawLean.ASVG.DiagrammWahlarzt
+import AustrianLawLean.ASVG.DiagrammWiedereingliederung
+import AustrianLawLean.ASVG.DiagrammPflegeSv
+import AustrianLawLean.ASVG.DiagrammRueckforderung
+import AustrianLawLean.ASVG.DiagrammRehaKur
 import AustrianLawLean.ASVG.DiagrammWochengeld
 import AustrianLawLean.FAGG.DiagrammRuecktritt
 import AustrianLawLean.KSchG.DiagrammLieferung
@@ -257,6 +261,17 @@ def beispiele : List (String × Diagramm) :=
     ("sv-wochengeld-anspruch", ASVG.DiagrammWochengeld.anspruchDiagramm),
     ("sv-wochengeld-dauer", ASVG.DiagrammWochengeld.dauerDiagramm),
     ("sv-wochengeld-nachher", ASVG.DiagrammWochengeld.nachherDiagramm),
+    ("sv-wiedereingl-geht", ASVG.DiagrammWiedereingliederung.gehtDiagramm),
+    ("sv-wiedereingl-verlaengern", ASVG.DiagrammWiedereingliederung.verlaengernDiagramm),
+    ("sv-wiedereingl-ende", ASVG.DiagrammWiedereingliederung.endeDiagramm),
+    ("sv-pflege-pension", ASVG.DiagrammPflegeSv.pensionDiagramm),
+    ("sv-pflege-kranken", ASVG.DiagrammPflegeSv.krankenDiagramm),
+    ("sv-zuviel-grund", ASVG.DiagrammRueckforderung.grundDiagramm),
+    ("sv-zuviel-bescheid", ASVG.DiagrammRueckforderung.bescheidDiagramm),
+    ("sv-zuviel-abzug", ASVG.DiagrammRueckforderung.abzugDiagramm),
+    ("sv-reha-anspruch", ASVG.DiagrammRehaKur.anspruchDiagramm),
+    ("sv-reha-zuzahlung", ASVG.DiagrammRehaKur.zuzahlungDiagramm),
+    ("sv-reha-geld", ASVG.DiagrammRehaKur.geldDiagramm),
     ("sv-unfall-art", ASVG.DiagrammArbeitsunfall.artDiagramm),
     ("sv-unfall-unterwegs", ASVG.DiagrammArbeitsunfall.unterwegsDiagramm),
     ("sv-unfall-rente", ASVG.DiagrammArbeitsunfall.renteDiagramm),
