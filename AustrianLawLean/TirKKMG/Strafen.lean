@@ -29,6 +29,7 @@ Entscheidung.
   lit b und c „vorsätzlich oder grob fahrlässig“. Fehlt das Merkmal, ist es für diese Buchstaben `nein`. Für lit d bis n nennt der Text kein
   Verschulden; dort genügt das Verhalten (VStG § 5 nicht geprüft).
 * **Zwei Strafrahmen (`tir_hoechstbetrag_cent`)**: Abs 1 erlaubt bis 720 Euro, Abs 2 (Betreiber nach § 12 Abs 4) bis 3.700 Euro. Obergrenzen, keine Mindestbeträge.
+* **Nicht jede Pflicht ist strafbewehrt (`haushalt_vorrat_ohne_strafe`, `lagebild_ohne_strafe`)**: Für die Vorratspflicht der Haushalte (§ 24 Abs 4) und die Datenübermittlung zum Lagebild (§ 25 Abs 2) nennt § 28 keinen Tatbestand; die Vorratspflicht der Anstalten (§ 24 Abs 5) ist strafbar.
 * **Vor dem 1. September 2025 (`uebertretungAm`)**: Für Taten vor dem 1. September 2025 gilt die frühere Fassung von § 28, deren Inhalt das Modell nicht prüft; dort `offen`.
 
 ## Geltungsbeginn
@@ -47,7 +48,7 @@ Entscheidung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 28 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `vu_lit_a_ohne_grund_nein`, `tir_hoechstbetrag_cent`
+-- Modultabelle: § 28 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `vu_lit_a_ohne_grund_nein`, `tir_hoechstbetrag_cent`, `haushalt_vorrat_ohne_strafe`
 
 namespace AustrianLawLean.TirKKMG.Strafen
 
@@ -123,5 +124,62 @@ theorem tir_hoechstbetrag_cent :
 /-- Grenze: 720 Euro sind der Höchstbetrag nach Abs 1, 721 Euro nicht. -/
 theorem tir_hoechstbetrag_grenze :
     72000 ≤ hoechstbetragCent .ohneGrund ∧ ¬ (72001 ≤ hoechstbetragCent .ohneGrund) := by decide
+
+/-! ## Welche Pflicht ist strafbewehrt? -/
+
+/-- Pflichten des Gesetzes, die die Module dieses Verzeichnisses behandeln. -/
+inductive Pflicht where
+  /-- § 12 Abs 4: Informationen des Betreibers für den externen Notfallplan. -/
+  | externePlanInformation
+  /-- § 13 Abs 1 und 5: Vorlage des internen Notfallplanes. -/
+  | interneVorlage
+  /-- § 13 Abs 4: Überprüfung des internen Notfallplanes. -/
+  | interneUeberpruefung
+  /-- § 14 Abs 1: Notfallplan für Krankenanstalt, Heim, Schule, Kindergarten, Hort. -/
+  | gebaeudePlan
+  /-- § 17 Abs 3: unentgeltliche Hilfeleistung. -/
+  | hilfeleistung
+  /-- § 24 Abs 1 bis 3: Verständigung, Weiterleitung, Auskunft. -/
+  | meldenWeiterleitenAuskunft
+  /-- § 24 Abs 4: Vorräte und Sofortmaßnahmen der Haushalte. -/
+  | haushaltsvorrat
+  /-- § 24 Abs 5: dieselbe Vorratspflicht für Krankenanstalten und Heime. -/
+  | vorratAnstalt
+  /-- § 25 Abs 2: Übermittlung der Lagebild-Daten. -/
+  | lagebildDaten
+  deriving DecidableEq, Repr
+
+/-- § 28 Abs 1 und 2: Unter welche Gruppe fällt die Verletzung der Pflicht? `none`: § 28 nennt keinen Tatbestand (das heißt nicht „erlaubt“
+    und sagt nichts über andere Gesetze). -/
+def tatbestand : Pflicht → Option Art
+  | .externePlanInformation => some .betreiberNotfallplan
+  | .interneVorlage => some .sonst
+  | .interneUeberpruefung => some .sonst
+  | .gebaeudePlan => some .sonst
+  | .hilfeleistung => some .sonst
+  | .meldenWeiterleitenAuskunft => some .sonst
+  | .vorratAnstalt => some .sonst
+  | .haushaltsvorrat => none
+  | .lagebildDaten => none
+
+/-- § 28 nennt für die Vorratspflicht der Haushalte (§ 24 Abs 4) keine Strafe, für dieselbe Pflicht der Anstalten (§ 24 Abs 5) schon
+    (Abs 1 lit n). -/
+theorem haushalt_vorrat_ohne_strafe : tatbestand .haushaltsvorrat = none ∧ tatbestand .vorratAnstalt = some .sonst := by decide
+
+/-- Die Pflicht zur Übermittlung der Lagebild-Daten (§ 25 Abs 2) kommt in § 28 nicht vor. -/
+theorem lagebild_ohne_strafe : tatbestand .lagebildDaten = none := rfl
+
+/-- Die Informationspflicht nach § 12 Abs 4 ist die einzige mit dem höheren Strafrahmen. -/
+theorem hoher_rahmen_nur_betreiberinformation (p : Pflicht) (h : tatbestand p = some .betreiberNotfallplan) :
+    p = .externePlanInformation := by
+  cases p <;> simp [tatbestand] at h ⊢
+
+/-- Anwendung: Wer die Informationen nach § 12 Abs 4 nicht übermittelt, riskiert bis zu 3.700 Euro, wer den internen Plan nicht vorlegt,
+    bis zu 720 Euro. -/
+example : (tatbestand .externePlanInformation).map hoechstbetragCent = some 370000 ∧
+    (tatbestand .interneVorlage).map hoechstbetragCent = some 72000 := by decide
+
+example : Pflicht.externePlanInformation = .externePlanInformation :=
+  hoher_rahmen_nur_betreiberinformation .externePlanInformation rfl
 
 end AustrianLawLean.TirKKMG.Strafen
