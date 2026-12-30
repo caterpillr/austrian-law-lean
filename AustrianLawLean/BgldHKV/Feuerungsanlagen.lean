@@ -217,7 +217,7 @@ theorem unter_fuenfzig_nicht_jaehrlich (a : Anlage) (d : Datum) (hb : a.bhkw = f
 example : einfachAbstand musterGasheizung ⟨2027, 1, 1⟩ ≠ .jahre 1 := unter_fuenfzig_nicht_jaehrlich musterGasheizung _ rfl (by decide)
 
 /-- Die Grenzen des § 28 Abs 1 Z 2 und 3: 1 MW und 20 MW gehören zur Dreijahresstufe. -/
-theorem umfassend_grenzen :
+theorem bgldhkv_umfassend_grenzen :
     umfassendAbstand { musterGasheizung with brennstoffwaermeW := 999999 } ⟨2027, 1, 1⟩ = .keiner ∧
     umfassendAbstand { musterGasheizung with brennstoffwaermeW := 1000000 } ⟨2027, 1, 1⟩ = .jahre 3 ∧
     umfassendAbstand { musterGasheizung with brennstoffwaermeW := 20000000 } ⟨2027, 1, 1⟩ = .jahre 3 ∧
@@ -226,7 +226,7 @@ theorem umfassend_grenzen :
 
 /-- § 28 Abs 1 Z 1: über 400 kW (nicht bei genau 400 kW), bei nicht standardisierten Brennstoffen und beim BHKW ist schon die erste
 Überprüfung umfassend. -/
-theorem erst_umfassend_grenzen :
+theorem bgldhkv_erst_umfassend_grenzen :
     erstUmfassend { musterGasheizung with nennwaermeW := 400000 } ⟨2027, 1, 1⟩ = .nein ∧
     erstUmfassend { musterGasheizung with nennwaermeW := 400001 } ⟨2027, 1, 1⟩ = .ja ∧
     erstUmfassend { musterGasheizung with nichtStandardisiert := true } ⟨2027, 1, 1⟩ = .ja ∧
