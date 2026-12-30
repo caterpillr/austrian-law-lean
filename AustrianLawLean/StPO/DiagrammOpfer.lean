@@ -16,7 +16,7 @@ import AustrianLawLean.EO.Gewaltschutz
 Fassung: RIS, geltende Fassung am 30. Dezember 2026, verglichen mit dem 1. Jänner 2027 (die verwendeten Paragraphen gleich),
 CC BY 4.0. StPO §§ 66 (`NOR40267162`), 66a (`NOR40250148`), 66b (`NOR40267163`), 67 (`NOR40229378`), 68 (`NOR40217875`),
 172 (`NOR40181047`), 87 (`NOR40050546`), 88 (`NOR40124599`), 194 (`NOR40164027`), 195 (`NOR40267189`), 196
-(`NOR40181051`), 373a (`NOR40093435`), 491 (`NOR40164043`); VOG §§ 1 (`NOR40218026`), 2, 6a (`NOR40149735`), 7 (`NOR40149736`), 16, 8
+(`NOR40181051`), 366 (`NOR40093422`), 373a (`NOR40093435`), 491 (`NOR40164043`); VOG §§ 1 (`NOR40218026`), 2, 6a (`NOR40149735`), 7 (`NOR40149736`), 16, 8
 (`NOR40218027`), 9 (`NOR40278484`), 10 (`NOR40218028`); SPG § 38a (`NOR40235793`); EO §§ 382b (`NOR40233896`), 382c
 (`NOR40233899`), 382d (`NOR40233901`), 382e (`NOR40233916`), 387 (`NOR40233907`); ABGB § 211 (`NOR40233200`).
 
@@ -325,10 +325,10 @@ def Blatt.kasten : Blatt → Kasten
   | .pbVerlangen => ⟨"k-pb", "Verlangen Sie psychosoziale\nund juristische\nProzessbegleitung, am\nbesten schon vor der ersten\nEinvernahme. Sie wird\ngewährt, soweit sie zur\nWahrung Ihrer Rechte nötig\nist. Für Anspruchs-\nberechtigte kostenlos\n(Auskunft des\nBundeskanzleramts).", .ende, p66b, linkOs `prozessbegleitungZuGewaehren⟩
   | .pbNein => ⟨"k-pb-nein", "Keine Prozessbegleitung\nnach diesen Fragen. Im\nZweifel trotzdem fragen.\nAls Privatbeteiligte kann\nVerfahrenshilfe möglich\nsein (Bild 4).", .ende, p66b, linkOs `gehoertZurGruppe⟩
   | .pbUnklar => ⟨"k-pb-unklar", "Offen. Fragen Sie bei einer\nOpferschutzeinrichtung und\nverlangen Sie die\nProzessbegleitung trotzdem.", .ende, p66b, linkOs `gehoertZurGruppe⟩
-  | .pvErklaert => ⟨"k-pv-erklaert", "Rechtzeitig. Das\nGericht entscheidet\nmit dem Urteil. Bei\nFreispruch, oder wenn\nes Sie auf den\nZivilweg verweist:\nsofort beraten lassen\nund rasch klagen.", .ende, p366, linkR `zurueckweisung⟩
-  | .pvSpaet => ⟨"k-pv-spaet", "Im Strafverfahren zu\nspät. Ansprüche nur\nnoch mit Klage beim\nZivilgericht. Sofort\nberaten lassen und\nrasch klagen:\nVerjährung beachten.", .ende, p67, linkR `zurueckweisung⟩
+  | .pvErklaert => ⟨"k-pv-erklaert", "Rechtzeitig. Das\nGericht entscheidet\nmit dem Urteil. Bei\nFreispruch, oder\nwenn es Sie auf den\nZivilweg verweist:\nsofort beraten\nlassen und rasch\nklagen.", .ende, p366, linkR `zurueckweisung⟩
+  | .pvSpaet => ⟨"k-pv-spaet", "Im Strafverfahren\nzu spät. Ansprüche\nnur noch mit Klage\nbeim Zivilgericht.\nSofort beraten\nlassen und rasch\nklagen: Verjährung\nbeachten.", .ende, p67, linkR `zurueckweisung⟩
   | .pvJetzt => ⟨"k-pv-jetzt", "Erklären Sie sich jetzt als\nPrivatbeteiligte: bei\nPolizei oder\nStaatsanwaltschaft, nach\nder Anklage beim Gericht.\nHöhe spätestens bis zum\nSchluss des Beweis-\nverfahrens nennen.\nJederzeit zurückziehbar.\nOhne juristische Prozess-\nbegleitung: Verfahrenshilfe\n(Anwalt ohne Kosten), wenn\nnötig und Sie ihn nicht\nbezahlen können. Verweist\ndas Gericht Sie auf den\nZivilweg: rasch klagen.", .ende, p67, linkR `zurueckweisung⟩
-  | .pvSofort => ⟨"k-pv-sofort", "Offen, ob noch Zeit ist:\nErklären Sie sich sofort\nals Privatbeteiligte und\nnennen Sie die Höhe.\nFragen Sie beim Gericht\nnach.", .ende, p67, linkR `zurueckweisung⟩
+  | .pvSofort => ⟨"k-pv-sofort", "Offen, ob noch Zeit\nist: Erklären Sie\nsich sofort als\nPrivatbeteiligte und\nnennen Sie die Höhe.\nFragen Sie beim\nGericht nach.", .ende, p67, linkR `zurueckweisung⟩
   | .pvNein => ⟨"k-pv-nein", "Ohne Erklärung\nbekommen Sie im\nStrafverfahren keinen\nErsatz. Nicht warten:\nDas Verfahren kann\nohne Verhandlung enden\n(Diversion,\nEinstellung,\nStrafverfügung).", .ende, p67, linkR `zurueckweisung⟩
   | .vsVog => ⟨"k-vs-vog", "Kein Vorschuss, soweit\nIhnen Hilfe nach dem\nVerbrechensopfergesetz\nzusteht (Bilder 9 bis 12).", .ende, p373a, linkVs `vorschussGewaehrbar⟩
   | .vsAntrag => ⟨"k-vs-antrag", "Beantragen Sie beim\nVorsitzenden des\nStrafgerichts einen\nVorschuss des Bundes. Er\nist möglich, wenn die\nZahlung offenbar an der\nStrafe scheitert. Kein\nVorschuss, wenn Ihnen das\nHinnehmen offenbar zumutbar\nist, bei Gründen wie in\nBild 10 oder soweit ein\nDritter zahlen muss (außer\ndas durchzusetzen ist\nunzumutbar oder offenbar\naussichtslos). Höchstens,\nwas ohne Strafvollzug in\n1 Jahr gezahlt worden wäre.", .ende, p373a, linkVs `vorschussGewaehrbar⟩
