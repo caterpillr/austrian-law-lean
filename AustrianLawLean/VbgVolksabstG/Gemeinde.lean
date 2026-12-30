@@ -6,9 +6,9 @@ import AustrianLawLean.VbgVolksabstG.Abstimmung
 Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Landes-Volksabstimmungsgesetz Vorarlberg (Gesetzesnummer 20000076), Gesamtfassung in Kraft am 29. Dezember 2026, abgerufen am
-29. Dezember 2026, CC BY 4.0. Fassung je Bestimmung: § 24 `LVB40001060`, § 25 `LVB40001061`, § 26 `LVB40035775`, § 28 `LVB40042147`,
-§ 29 `LVB40001065`, § 58 `LVB40042394`, § 59 `LVB40042395`, § 60 `LVB40042396`, § 61 `LVB40042397`, § 62 `LVB40042398`,
-§ 64 `LVB40041157`, § 66 `LVB40042399`, § 69a `LVB40042401`.
+29. Dezember 2026, CC BY 4.0. Fassung: § 24 (`LVB40001060`), § 25 (`LVB40001061`), § 26 (`LVB40035775`), § 28 (`LVB40042147`),
+§ 29 (`LVB40001065`), § 58 (`LVB40042394`), § 59 (`LVB40042395`), § 60 (`LVB40042396`), § 61 (`LVB40042397`), § 62 (`LVB40042398`),
+§ 64 (`LVB40041157`), § 66 (`LVB40042399`), § 69a (`LVB40042401`).
 
 Wortlaut (Auszug):
 
