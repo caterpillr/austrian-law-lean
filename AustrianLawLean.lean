@@ -1328,6 +1328,7 @@ import AustrianLawLean.BgldGO.Mandate
 import AustrianLawLean.BgldGO.Sitzung
 import AustrianLawLean.BgldGO.Volksrechte
 import AustrianLawLean.BgldGO.Vorstand
+import AustrianLawLean.BgldGtVG.Vorsorge
 import AustrianLawLean.BgldGWO.Wahlrecht
 import AustrianLawLean.BgldGWO.Wahlvorschlag
 import AustrianLawLean.BgldHKG.Maengel
@@ -2731,6 +2732,7 @@ import AustrianLawLean.Fragen.GemischterZweck
 import AustrianLawLean.Fragen.Genossenschaften
 import AustrianLawLean.Fragen.GenossenschaftenSpaltungInsolvenz
 import AustrianLawLean.Fragen.Genossenschaftswohnung
+import AustrianLawLean.Fragen.GentechnikVorsorge
 import AustrianLawLean.Fragen.Genussmittelsteuern
 import AustrianLawLean.Fragen.GenVerschG
 import AustrianLawLean.Fragen.Gerichte
@@ -3623,6 +3625,7 @@ import AustrianLawLean.GenG.VereinWirdGenossenschaft
 import AustrianLawLean.GenG.Vorstand
 import AustrianLawLean.GenInsG.Beitraege
 import AustrianLawLean.GenSpaltG.Spaltung
+import AustrianLawLean.GentechnikVorsorge.Fristen
 import AustrianLawLean.GenVerschG.Austritt
 import AustrianLawLean.GenVerschG.Beschluss
 import AustrianLawLean.Gerichte.Diagramm
@@ -4452,6 +4455,7 @@ import AustrianLawLean.KGEG.Anspruch
 import AustrianLawLean.KGEG.Hoehe
 import AustrianLawLean.KGG.Konsulargebuehren
 import AustrianLawLean.KGrvG.Gesetz
+import AustrianLawLean.KGtVG.Vorsorge
 import AustrianLawLean.KGVG.Auslaender
 import AustrianLawLean.KGVG.Ausnahmen
 import AustrianLawLean.KGVG.DiagrammKauf
