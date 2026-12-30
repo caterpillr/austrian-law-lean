@@ -24,7 +24,7 @@ Sechs Bilder: (1) Vorfragen (Unternehmer, Inland, andere Befreiungen), (2) Befre
 ## Nicht modelliert
 
 * Andere Steuerbefreiungen neben Z 27 (Bild 1 endet dann bei ‚Offen‘), die Sonderfälle des § 19 Abs 1b bis 1e und die Verordnungen dazu, der Kauf für das Unternehmen und die Befreiung des Verkäufers nach
-  Art 1 Abs 2, pauschalierte Landwirtschaft (Art 1 Abs 4 Z 1 lit b).
+  Art 1 Abs 2, pauschalierte Landwirtschaft und juristische Personen (Art 1 Abs 4 Z 1 lit b und c).
 * Unternehmen in anderen Mitgliedstaaten, Einkommensteuer, Buchführung, Aufzeichnungspflichten, Voranmeldung (Verordnung), Vorsteuerberichtigung beim Wechsel.
 
 Keine Rechtsauskunft. Siehe README.
@@ -145,11 +145,11 @@ def bild3 : Baum Lage3 Blatt :=
 structure Lage4 where
   /-- Neues Fahrzeug oder verbrauchsteuerpflichtige Ware (Alkohol, Tabak, Energie). -/
   sonderware : Wertung
-  /-- Art 1 Abs 2 Z 2 lit a und Z 3 lit a: Sie kaufen für Ihr Unternehmen von einem Unternehmen (nicht im Modell). -/
+  /-- Art 1 Abs 2 Z 2 und Z 3 lit a: Kauf von einem Unternehmen, für das eigene Unternehmen (lit a) oder durch eine juristische Person, auch außerhalb eines Unternehmens (lit b) (nicht im Modell). -/
   fuerUnternehmen : Wertung
   /-- Art 1 Abs 2 Z 3 lit b: Der Verkäufer ist in seinem Staat als Kleinunternehmer befreit (nicht im Modell). -/
   liefererKlein : Wertung
-  /-- Art 1 Abs 4 Z 1 lit a und b: nur steuerfreie Umsätze ohne Vorsteuerabzug, oder Einkauf für eine pauschalierte Landwirtschaft. -/
+  /-- Art 1 Abs 4 Z 1 lit a bis c: nur steuerfreie Umsätze ohne Vorsteuerabzug, Einkauf für eine pauschalierte Landwirtschaft, oder juristische Person, die nicht für ein Unternehmen kauft. -/
   nurSteuerfrei : Wertung
   /-- Art 1 Abs 5: auf die Erwerbsschwelle verzichtet (auch durch Verwendung der UID), auch früher, solange nicht widerrufen. -/
   verzichtet : Wertung
@@ -158,10 +158,10 @@ structure Lage4 where
 def bild4 : Baum Lage4 Blatt :=
   .fragen2 "sonder" "Neues Fahrzeug, Alkohol,\nTabak oder Energie aus\neinem EU-Staat?" Lage4.sonderware "NOR40254357" (linkH `unterErwerbsschwelle) .offen
     (.blatt .warenSonder)
-    (.fragen2 "unternehmen" "Kaufen Sie für Ihr\nUnternehmen bei einem\nUnternehmen?" Lage4.fuerUnternehmen "NOR40254357" (linkH `unterErwerbsschwelle) .offen
+    (.fragen2 "unternehmen" "Kauf bei einem Unternehmen,\nund zwar für Ihr Unternehmen\noder für einen Verein, eine\nGmbH oder eine andere\njuristische Person?" Lage4.fuerUnternehmen "NOR40254357" (linkH `unterErwerbsschwelle) .offen
       (.fragen2 "lieferer" "Ist der Verkäufer in seinem\nStaat selbst als\nKleinunternehmer befreit?" Lage4.liefererKlein "NOR40254357" (linkH `unterErwerbsschwelle) .offen
         (.blatt .warenLiefererKlein)
-        (.fragen3 "frei" "Nur steuerfreie Umsätze ohne\nVorsteuerabzug (Kleinunter-\nnehmer, Arzt), oder für Ihre\npauschalierte Landwirtschaft?" Lage4.nurSteuerfrei "NOR40254357" (linkH `unterErwerbsschwelle)
+        (.fragen3 "frei" "Nur steuerfreie Umsätze ohne\nVorsteuerabzug (Kleinunter-\nnehmer, Arzt), für pauschalierte\nLandwirtschaft, oder Verein, GmbH\nusw. nicht für ein Unternehmen?" Lage4.nurSteuerfrei "NOR40254357" (linkH `unterErwerbsschwelle)
           (.fragen2 "uid" "Mit UID-Nummer gekauft oder\nauf die Schwelle verzichtet,\ndiesmal oder früher und\nnicht widerrufen?" Lage4.verzichtet "NOR40254357" (linkH `unterErwerbsschwelle) .offen
             (.blatt .warenSelbst)
             (.fragen2 "elf" "EU-Einkäufe voriges Jahr\noder heuer (samt diesem)\nüber 11 000 Euro?" Lage4.ueber11000 "NOR40254357" (linkH `unterErwerbsschwelle) .offen
@@ -290,13 +290,13 @@ theorem bezug_sonder :
 def lage4 (sonder verzicht ueber : Bool) (lieferer : Bool := false) (frei : Bool := true) (unternehmen : Bool := true) : Lage4 :=
   ⟨.ofBool sonder, .ofBool unternehmen, .ofBool lieferer, .ofBool frei, .ofBool verzicht, .ofBool ueber⟩
 
-/-- **Satz:** Beim Kauf für das Unternehmen von einem Unternehmen, ohne befreiten Verkäufer und ohne Sonderware sagt Bild 5 ‚keine Erwerbsteuer‘ genau dann, wenn der Erwerb nach dem Modell unter der Erwerbsschwelle liegt. -/
+/-- **Satz:** Beim Kauf von einem Unternehmen für das eigene Unternehmen oder durch eine juristische Person, ohne befreiten Verkäufer und ohne Sonderware sagt Bild 5 ‚keine Erwerbsteuer‘ genau dann, wenn der Erwerb nach dem Modell unter der Erwerbsschwelle liegt. -/
 theorem waren_wie_modell : ∀ sonder verzicht ueber frei : Bool,
     auswerten (lage4 sonder verzicht ueber false frei) bild4 = .warenKein ↔
       Handelsfaelle.unterErwerbsschwelle frei verzicht sonder 0 0 (if ueber then 1100001 else 1100000) = true := by
   decide +kernel
 
-/-- **Satz:** Ein Einkauf, der nicht für das Unternehmen oder nicht bei einem Unternehmen geschieht, endet ohne Erwerbsteuer (Art 1 Abs 2); ‚weiß nicht‘ endet bei ‚Offen‘, auch bei den Fragen zur UID. -/
+/-- **Satz:** Ein Einkauf, den eine Privatperson nicht für ein Unternehmen macht oder der nicht bei einem Unternehmen geschieht, endet ohne Erwerbsteuer (Art 1 Abs 2); ‚weiß nicht‘ endet bei ‚Offen‘, auch bei den Fragen zur UID. -/
 theorem waren_privat : ∀ verzicht ueber lieferer frei : Bool,
     auswerten (lage4 false verzicht ueber lieferer frei false) bild4 = .warenKein ∧
     auswerten (⟨.nein, .offen, .ofBool lieferer, .ofBool frei, .ofBool verzicht, .ofBool ueber⟩ : Lage4) bild4 = .offen ∧

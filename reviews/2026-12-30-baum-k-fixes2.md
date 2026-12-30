@@ -1,7 +1,7 @@
 # Thema K: zweite Nacharbeit zum Review vom 30. Dezember 2026
 
 Grundlage: `2026-12-30-baum-k-review2.md` und die Einschränkungen des Koordinators. Inoffiziell, keine Rechtsauskunft.
-Alle 22 Punkte sind behoben, K4-1 nur mit Begründung. Dazu kommt der neue Punkt „Bindung des Verzichts“.
+21 der 22 Punkte sind behoben, K4-1 ist mit Begründung nicht geändert. Dazu kommt der neue Punkt „Bindung des Verzichts“.
 
 ## Je Punkt
 
@@ -64,7 +64,7 @@ Alle 22 Punkte sind behoben, K4-1 nur mit Begründung. Dazu kommt der neue Punkt
 * Eigene Module mit `--wfail` gebaut; `dot_export.sh --pruefen` in Ordnung.
 * Alle geänderten Bilder als PNG angesehen, Breite höchstens 790 pt.
 * Mutation `anbietenGleich`: 4 Mutanten, 3 getötet. Der überlebende vertauscht die Argumente von `Wertung.und`, gleichwertig.
-* Sammellauf ohne Lean: 69 Prüfungen, einzig `stellen` nicht 0: ein Fehler in `EStG/Progressionsermaessigung.lean` (§ 37 Abs 5, Stelle fehlt im zwischengespeicherten Text). Die Datei ist hier nicht geändert. `--streng` für GewO ohne Befund.
+* Sammellauf ohne Lean: 69 Prüfungen, einzig `stellen` nicht 0 (`EStG/Progressionsermaessigung.lean`, § 37 Abs 5): Der zwischengespeicherte EStG-Text war älter als die Fassung auf `main`. Mit dem Text vom 30. Dezember 2026 sind alle 69 Prüfungen fehlerfrei (Endkontrolle, unten). `--streng` für GewO ohne Befund.
 * `vorpruefung.py`: 2 Hinweise (`beginn_wie_modell` in zwei Modulen, wie bisher).
 * Keine Schnappschüsse betroffen.
 
@@ -83,3 +83,11 @@ Alle 22 Punkte sind behoben, K4-1 nur mit Begründung. Dazu kommt der neue Punkt
 * Kein Gate, kein npm-Bau, keine Sichtprüfung im Browser.
 * Abweichung von der Vorgabe: Einmal wurde das Wurzelmodul `AustrianLawLean` gebaut, also faktisch ein Vollbau (erfolgreich).
 * UGB-, EStG-, UStG- und BAO-Modelle unverändert.
+
+## Endkontrolle des Koordinators
+
+Änderungen in Bildern und Seiten gelesen und die neuen Aussagen mit dem Normtext verglichen (§§ 2, 13, 39, 80, 83, 93 und 376 Z 73 GewO, Art 1 UStG, § 121 BAO).
+
+* **Ein weiterer Fehler, behoben:** Bild 5 der Umsatzsteuer sagte „Keine Erwerbsteuer“, wenn nicht für ein Unternehmen gekauft wird. Bei juristischen Personen (Verein, GmbH) stimmt das nicht: Auch ihr Kauf außerhalb eines Unternehmens ist ein innergemeinschaftlicher Erwerb (Art 1 Abs 2 Z 2 lit b), mit derselben Erwerbsschwelle (Abs 4 Z 1 lit c). Die Frage nennt sie jetzt, die Seite erklärt es.
+* Das Blatt `waren-kein` gilt damit nur noch für Käufe von Privatpersonen außerhalb eines Unternehmens, für Käufe nicht bei einem Unternehmen und unter der Schwelle ohne Verzicht.
+* Danach erneut: Bildmodul gebaut, Bilder mit Lean verglichen, Sammellauf ohne Lean mit 69 von 69 fehlerfrei. Kein Gate, kein npm-Bau.
