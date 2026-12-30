@@ -5143,6 +5143,16 @@
 | [`StmkBauG/Querschnitt.lean`](AustrianLawLean/StmkBauG/Querschnitt.lean) | §§ 19, 20, 21 Stmk. BauG, VwGH Ra 2016/06/0149 | `pv_randfaelle`, `melden_nur_mit_abstaenden`, `gartenhaus_randfaelle` |
 | [`StmkBaumSchG/Schutz.lean`](AustrianLawLean/StmkBaumSchG/Schutz.lean) | Baumschutz in der Steiermark nur in einer Baumschutzzone der Gemeinde (§§ 1, 2 Stmk. BaumschutzG) | `stmk_ohne_verordnung`, `stmk_obstbaum` |
 | [`StmkBauprodG/Strafen.lean`](AustrianLawLean/StmkBauprodG/Strafen.lean) | § 23 Stmk. Bauprodukte- und Marktüberwachungsgesetz 2013 (Strafrahmen zweistufig, Zufluss, Verfall, Dauerdelikt; Fassung ab 15. 7. 2023) | `rahmen_z24_und_rest`, `stmkbauprodg_zufluss_geteilt` |
+| [`StmkBSG/Abberufung.lean`](AustrianLawLean/StmkBSG/Abberufung.lean) | § 9 Abs 3 Stmk BSG (Abberufung einer Sicherheitsvertrauensperson) | `pflichtZurAbberufung`, `rechtAusWichtigemGrund`, `disziplinarstrafe_abberufung_und_mitgliedschaft` |
+| [`StmkBSG/Arbeitsplatz.lean`](AustrianLawLean/StmkBSG/Arbeitsplatz.lean) | § 24 Abs 2, § 40 Abs 3 und 4 Stmk BSG (Rauchverbot, Pausen bei Bildschirmarbeit) | `rauchverbot`, `bildschirmpause`, `verlegungZulaessig` |
+| [`StmkBSG/Aufzeichnungen.lean`](AustrianLawLean/StmkBSG/Aufzeichnungen.lean) | § 14 und § 46 Abs 6 Stmk BSG (Aufzeichnung von Dienstunfällen, 5 und 40 Jahre) | `aufzeichnungsPflicht`, `aufzeichnungenBis`, `unterlagenBis` |
+| [`StmkBSG/Baubestand.lean`](AustrianLawLean/StmkBSG/Baubestand.lean) | § 64 Abs 1 bis 3 Stmk BSG (Kostenausnahme für bauliche Veränderungen) | `anwendung`, `neubau_immer_voll` |
+| [`StmkBSG/Begehung.lean`](AustrianLawLean/StmkBSG/Begehung.lean) | § 51 Abs 2 Stmk BSG (wiederholte Begehung) | `begehungBuero`, `begehungUebrige` |
+| [`StmkBSG/Einwand.lean`](AustrianLawLean/StmkBSG/Einwand.lean) | § 9 Abs 1 und 2 Stmk BSG (Einwand der Hälfte der Bediensteten) | `andereBestellen`, `bestellungZulaessig` |
+| [`StmkBSG/Geltungsbereich.lean`](AustrianLawLean/StmkBSG/Geltungsbereich.lean) | § 1 Abs 2 Stmk BSG (Geltungsbereich und Ausnahmen) | `erfasst` |
+| [`StmkBSG/Kommission.lean`](AustrianLawLean/StmkBSG/Kommission.lean) | §§ 53, 55, 56 Abs 4 und 5, 57 Abs 3 Stmk BSG (Beschluss, Ruhen und Erlöschen der Mitgliedschaft, sechs Monate für das Gutachten) | `beschlussGueltig`, `innerhalbSechsMonaten`, `mitgliedschaftErlischt`, `mitgliedschaftRuht` |
+| [`StmkBSG/Sanitaer.lean`](AustrianLawLean/StmkBSG/Sanitaer.lean) | § 22 Abs 3 Stmk BSG (Trennung nach Geschlecht ab fünf und fünf gleichzeitig Anwesenden) | `geschlechtertrennung` |
+| [`StmkBSG/Untersuchungen.lean`](AustrianLawLean/StmkBSG/Untersuchungen.lean) | §§ 42, 43 Abs 1, 45 Abs 4 und 5 Stmk BSG (Untersuchungen, Beschäftigungsverbot, Kosten) | `beschaeftigung`, `dienstgeberTraegtKosten` |
 | [`StmkBuG/Ausschank.lean`](AustrianLawLean/StmkBuG/Ausschank.lean) | §§ 2, 3, 4 StBuG 1979 | `beginn_braucht_vier_wochen`, `zeit_grenzen` |
 | [`StmkBuG/Betrieb.lean`](AustrianLawLean/StmkBuG/Betrieb.lean) | §§ 1, 3 bis 7 StBuG 1979 | `kastanien_und_warm`, `untersagung_stufen` |
 | [`StmkBZG/Bienenstand.lean`](AustrianLawLean/StmkBZG/Bienenstand.lean) | §§ 4, 12, 13, 16 Stmk. Bienenzuchtgesetz | `stmk_wander_mono` |

@@ -1,0 +1,260 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000224",
+  "indizes": [
+    "2070 Bedienstetenschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk BSG",
+      "gesetzesnummer": "20000224",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40003585",
+      "hash": "sha256:6e23f1e28b454b7726b34af067db4e79416f59caa66032a8466aad4b96380e2a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkBSG/Geltungsbereich.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk BSG",
+      "gesetzesnummer": "20000224",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LST40003594",
+      "hash": "sha256:7da329b9cb40d5ac4b28e1dce247a6b3e98b71355893283bbac41e46bb726dba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkBSG/Einwand.lean",
+        "AustrianLawLean/StmkBSG/Abberufung.lean"
+      ],
+      "historisch": [
+        "LST40003593"
+      ]
+    },
+    {
+      "kurz": "Stmk BSG",
+      "gesetzesnummer": "20000224",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LST40003600",
+      "hash": "sha256:dc67e3315b6841fb77ea1050a459debc4be17ae16a83581078148c37697b757e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkBSG/Aufzeichnungen.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk BSG",
+      "gesetzesnummer": "20000224",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LST40003608",
+      "hash": "sha256:c7bcc661473deba5c34c72848d72369c38f530855b0113309c066fd839a37965",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkBSG/Sanitaer.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk BSG",
+      "gesetzesnummer": "20000224",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LST40003610",
+      "hash": "sha256:28092ae694fed37dd841e1f9637d4a1120743ee4620da1f5218c38d62cadf3be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkBSG/Arbeitsplatz.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk BSG",
+      "gesetzesnummer": "20000224",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LST40003626",
+      "hash": "sha256:8bc407b85ef18e4528144573022edcbbe322f77325e0245a930c14353ff931a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkBSG/Arbeitsplatz.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk BSG",
+      "gesetzesnummer": "20000224",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LST40003628",
+      "hash": "sha256:cec4dea7c3a58fea08bdd001370919aa3096e7025914e96dcc188fa9fba86790",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkBSG/Untersuchungen.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk BSG",
+      "gesetzesnummer": "20000224",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LST40003629",
+      "hash": "sha256:cb2b4693d5c6f86b0a717e0df8c6bb4019c3c7c2c10c3fe2e7430a837bd80f38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkBSG/Untersuchungen.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk BSG",
+      "gesetzesnummer": "20000224",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LST40003631",
+      "hash": "sha256:d2698bdde038d5a5238defa84ed4057ecc24f6774f6094479cbde97eba9c53b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkBSG/Untersuchungen.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk BSG",
+      "gesetzesnummer": "20000224",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LST40003632",
+      "hash": "sha256:7ae180bfb753c8171a36b623d1a77704350793cae89a0298f800a0e7a3fd4c1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkBSG/Aufzeichnungen.lean",
+        "AustrianLawLean/StmkBSG/Untersuchungen.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk BSG",
+      "gesetzesnummer": "20000224",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LST40003637",
+      "hash": "sha256:747af01d14f905aeb912a55f2ffd041054699e62c211e7e9dbadbed2e65fba39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkBSG/Begehung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk BSG",
+      "gesetzesnummer": "20000224",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "LST40003639",
+      "hash": "sha256:165f1a3d48989760177769ab2f3e56ca6803136e83ec2a0dc6fe51d4e32afe0d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkBSG/Kommission.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk BSG",
+      "gesetzesnummer": "20000224",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "LST40003641",
+      "hash": "sha256:7a6d1ae6cc7cf296b814945a84fbaface4ec22081cf955f9e4d17cfc31e5755a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkBSG/Kommission.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk BSG",
+      "gesetzesnummer": "20000224",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LST40036210",
+      "hash": "sha256:26d69c8803e899b9e6f23cb31498978fc92830c67e5ad892e369aabe635eb851",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkBSG/Kommission.lean",
+        "AustrianLawLean/StmkBSG/Abberufung.lean"
+      ],
+      "historisch": [
+        "LST40003642",
+        "LST40003643"
+      ]
+    },
+    {
+      "kurz": "Stmk BSG",
+      "gesetzesnummer": "20000224",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "LST40003644",
+      "hash": "sha256:55383cafaa42d455018d7830d67944473649fd0952dc867bd21519b39206c009",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkBSG/Kommission.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk BSG",
+      "gesetzesnummer": "20000224",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "LST40003651",
+      "hash": "sha256:e884f8e02cc1575a8a3de742aa196d6b55592d14141f91ec13d96fa255750e95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkBSG/Baubestand.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk BSG",
+      "gesetzesnummer": "20000224",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "LST40036209",
+      "hash": "sha256:73de64a4405111f5dfd724bb600a132a9b6be1a542d04fd6dc22ffd328806626",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkBSG/Kommission.lean"
+      ],
+      "historisch": [
+        "LST40003640"
+      ]
+    }
+  ]
+}
