@@ -3,8 +3,8 @@ import AustrianLawLean.Grundlagen.GrundverkehrFrist
 /-!
 # Forstgesetz 1975: Anmeldepflichtige Rodung bis 1 000 m² (§ 17a)
 
-Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0. Forstgesetz 1975 (ForstG), BGBl. Nr. 440/1975, Gesetzesnummer 10010371:
-§ 17a (`NOR40152118`, seit 21. Juni 2013). Frühere Fassungen: `NOR40044343` (27. August 2003 bis 20. Juni 2013, Abs 1 bis 3 gleich
+Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0. Forstgesetz 1975 (ForstG), BGBl. Nr. 440/1975, Gesetzesnummer `10010371`:
+§ 17a (`NOR40152118`), seit 21. Juni 2013. Frühere Fassungen: `NOR40044343` (27. August 2003 bis 20. Juni 2013, Abs 1 bis 3 gleich
 lautend, ohne Abs 4) und `NOR40029314` (bis 26. August 2003, Abs 1 Z 3 nennt „§ 17 Abs. 3“), beide gelesen. § 91 Abs 2
 (`NOR12132222`).
 
@@ -59,7 +59,8 @@ Zu den Lesarten 1 bis 4 wurde in den gelesenen Texten nichts gefunden.
 ## Nicht modelliert
 
 Die Unterlagen nach § 19 Abs 2 im Einzelnen und die Antragsberechtigten nach § 19 Abs 1 (Eingaben), die Wiederbewaldung nach § 13
-selbst, die Ersatzleistung, Strafen (§ 174 Abs 1 lit a Z 6a), andere Bewilligungen (Raumordnung, Naturschutz).
+selbst, die Ersatzleistung, Strafen (§ 174 Abs 1 lit a Z 6a), andere Bewilligungen (Raumordnung, Naturschutz), in der Kampfzone des Waldes die
+Bewilligung nach § 25 Abs 2.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -90,7 +91,7 @@ inductive Status where
   | bewilligungNoetig
   /-- Die sechs Wochen laufen noch. -/
   | abwarten
-  /-- Keine Rodungsbewilligung nötig (andere Verbote bleiben). -/
+  /-- Keine Rodungsbewilligung nötig (andere Verbote bleiben; in der Kampfzone die Bewilligung nach § 25 Abs 2). -/
   | ohneBewilligung
   /-- Das Jahr ist vorbei, ohne dass gerodet wurde (nach der Frist zur Entscheidung). -/
   | erloschen
@@ -125,7 +126,10 @@ def anmeldung (a : Anmeldung) (tag : Datum) : Option Status :=
     match a.ordnungsgemaess with
     | .nein => some .bewilligungNoetig
     | o =>
-      let ende := a.verlaengertBis.getD (Datum.plusTage a.einlangen 42)
+      let basis := Datum.plusTage a.einlangen 42
+      let ende := match a.verlaengertBis with
+        | some v => if Datum.lt v basis then basis else v
+        | none => basis
       let nach : Status :=
         match behoerdenfrist a.einlangen ende tag with
         | .ja => .abwarten
@@ -170,7 +174,8 @@ theorem mitteilung_sperrt :
 /-- Verlängert die Behörde die Frist bis zum 29. Mai 2026, muss bis dahin gewartet werden. -/
 theorem verlaengerung_wartet :
     anmeldung { beispiel with verlaengertBis := some ⟨2026, 5, 29⟩ } ⟨2026, 5, 29⟩ = some .abwarten ∧
-    anmeldung { beispiel with verlaengertBis := some ⟨2026, 5, 29⟩ } ⟨2026, 5, 30⟩ = some .ohneBewilligung := by decide +kernel
+    anmeldung { beispiel with verlaengertBis := some ⟨2026, 5, 29⟩ } ⟨2026, 5, 30⟩ = some .ohneBewilligung ∧
+    anmeldung { beispiel with verlaengertBis := some ⟨2026, 3, 9⟩ } ⟨2026, 3, 10⟩ = some .abwarten := by decide +kernel
 
 /-- Die Anmeldung gilt ein Jahr: am 2. März 2027 (Dienstag) noch, am 3. März nicht mehr. -/
 theorem ein_jahr :

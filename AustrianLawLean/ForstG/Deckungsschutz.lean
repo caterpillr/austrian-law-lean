@@ -4,8 +4,8 @@ import AustrianLawLean.Grundlagen.DatumZurueck
 /-!
 # Forstgesetz 1975: Nachbarwald, Überhang und Deckungsschutz (§ 14)
 
-Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0. Forstgesetz 1975 (ForstG), BGBl. Nr. 440/1975, Gesetzesnummer 10010371:
-§ 14 (`NOR40029311`, seit 1. Juni 2002).
+Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0. Forstgesetz 1975 (ForstG), BGBl. Nr. 440/1975, Gesetzesnummer `10010371`:
+§ 14 (`NOR40029311`), seit 1. Juni 2002 (Fassung bis 31. Mai 2002: `NOR12132143`).
 
 ## Geltungsbeginn
 
@@ -59,7 +59,8 @@ Zu den Lesarten 1 bis 3 wurde in den gelesenen Texten nichts gefunden.
 ## Lesarten
 
 1. **Ausdehnung auf bis zu 80 Meter** (Abs 4): In der ausgedehnten Zone gilt wie nach Abs 2 „weniger als“; genau im ausgedehnten
-   Abstand ist das Ergebnis offen.
+   Abstand ist das Ergebnis offen. Der Abstand ist der des Fällorts von der Grenze. Ob ein Bescheid auch einen Wald schützt,
+   der selbst 40 Meter oder weiter entfernt liegt, sagt Abs 3 nicht: bis zum ausgedehnten Abstand offen.
 2. **Entschädigung für den Überhang** (Abs 1 Satz 2) setzt die Duldungspflicht voraus; wer den Überhang nicht dulden muss, für den
    sagt der Text nichts (offen). 25 Jahre ab dem 1. Jänner 1976 enden mit dem 1. Jänner 2001: an diesem Tag offen, davor nein.
 3. **Außerkrafttreten des Bescheids** (Abs 1 Satz 4): Fällt das Jahresende auf einen freien Tag, ist der Zeitraum bis zum nächsten
@@ -71,7 +72,8 @@ Zu den Lesarten 1 bis 3 wurde in den gelesenen Texten nichts gefunden.
 ## Nicht modelliert
 
 Das gerichtliche Verfahren und die Höhe der Entschädigung (Abs 1 Sätze 5 und 6); die Behördenzuständigkeit; § 422 ABGB; die
-Maßnahmen und die Entschädigung des Leitungsberechtigten nach Abs 6; die Anordnung nach § 44 Abs 2 (Eingabe); die Strafen (siehe
+Maßnahmen und die Entschädigung des Leitungsberechtigten nach Abs 6; die Anordnung nach § 44 Abs 2 (Eingabe); fortgeltende Windmantel-Bescheide nach § 5 Forstgesetz 1852
+(§ 184 Z 2); die Strafen (siehe
 `ForstG.Strafen`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -109,12 +111,13 @@ def entschaedigung (duldung beeintraechtigt : Wertung) (stichtag : Datum) : Wert
   | b, d => if stichtag = ⟨2001, 1, 1⟩ then .offen else Wertung.und b d
 
 /-- § 14 Abs 1 Satz 4 ForstG: Tritt der Bemessungsbescheid durch den am Tag `antrag` beim Bezirksgericht gestellten Antrag
-    außer Kraft?
+    außer Kraft? Ein Antrag vor der Rechtskraft ist offen (der Text nennt die Zeit danach).
     @key 10010371/p14/abs1/satz4
     @nicht-modelliert 10010371/p14/abs1/satz5: Außerstreitverfahren.
     @nicht-modelliert 10010371/p14/abs1/satz6: Verweis auf das Eisenbahnenteignungsgesetz. -/
 def bescheidAusserKraft (rechtskraft antrag : Datum) : Wertung :=
-  (endeAvgOderArt5 (Datum.plusJahre rechtskraft 1)).rechtzeitig antrag.toTag
+  if Datum.lt antrag rechtskraft then .offen
+  else (endeAvgOderArt5 (Datum.plusJahre rechtskraft 1)).rechtzeitig antrag.toTag
 
 /-! ## Deckungsschutz (Abs 2 bis 5) -/
 
@@ -174,6 +177,14 @@ def inZone (z : Zone) (abstandM : Nat) : Option Wertung :=
     if m ≤ 40 || 80 < m then none
     else some (if abstandM < m then .ja else if abstandM = m then .offen else .nein)
 
+/-- § 14 Abs 2 bis 4 ForstG: Ist ein nachbarlicher Wald in der Entfernung `d` geschützt? Unter 40 m ja. Ist der
+    Deckungsschutz durch Bescheid auf `m` Meter ausgedehnt, ist er bis `m` offen (Lesart 1). -/
+def nachbarGeschuetzt (z : Zone) (d : Nat) : Wertung :=
+  if d < 40 then .ja
+  else match z with
+    | .gesetzlich => .nein
+    | .ausgedehnt m => if d ≤ m then .offen else .nein
+
 /-- Die Lage bei einer beabsichtigten Fällung an der Grenze. -/
 structure Faellvorhaben where
   stichtag : Datum
@@ -188,6 +199,8 @@ structure Faellvorhaben where
   art : Baumart
   landesgrenze : Option Nat
   nachbarAlter : Nat
+  /-- Tag, an dem die Fällungsabsicht dem Eigentümer des nachbarlichen Waldes nachweislich angezeigt wurde; `none`: keine
+      solche Anzeige (auch eine nicht nachweisliche oder an jemand anderen gerichtete). -/
   angezeigt : Option Datum
   angeordnet44 : Bool
   ausnahme81bOder82d : Bool
@@ -204,7 +217,7 @@ def faellungUnterlassen (v : Faellvorhaben) : Option Wertung :=
   else
     match inZone v.zone v.abstandGrenzeM, anzurechnendeEntfernung v.nachbarEntfernungM v.nichtWaldStreifenM with
     | some z, some d =>
-      let grund := Wertung.und (Wertung.und z (Wertung.ofBool (decide (d < 40)))) v.windgefaehrdung
+      let grund := Wertung.und (Wertung.und z (nachbarGeschuetzt v.zone d)) v.windgefaehrdung
       match grund, ausnahmeLitA v.stichtag v.art v.landesgrenze v.nachbarAlter v.angezeigt with
       | .nein, _ => some .nein
       | g, some a => some (Wertung.und g (Wertung.nicht a))
@@ -238,8 +251,8 @@ theorem ohne_windgefahr_kein_verbot (v : Faellvorhaben) (h : Datum.lt v.stichtag
     (hw : v.windgefaehrdung = .nein) (z : Wertung) (hz : inZone v.zone v.abstandGrenzeM = some z) (d : Nat)
     (hd : anzurechnendeEntfernung v.nachbarEntfernungM v.nichtWaldStreifenM = some d) :
     faellungUnterlassen v = some .nein := by
-  have : Wertung.und (Wertung.und z (Wertung.ofBool (decide (d < 40)))) .nein = .nein := by
-    cases z <;> cases decide (d < 40) <;> rfl
+  have : Wertung.und (Wertung.und z (nachbarGeschuetzt v.zone d)) .nein = .nein := by
+    cases z <;> cases nachbarGeschuetzt v.zone d <;> rfl
   simp [faellungUnterlassen, h, hz, hd, hw, this]
 
 /-- Abs 5 lit a: Die alte Fichte (80 Jahre, also 50 + 30) mit Anzeige sechs Monate vorher hebt den Deckungsschutz auf, mit 79
@@ -255,7 +268,8 @@ theorem lit_a_grenzen :
 theorem zone_grenzen :
     inZone (.ausgedehnt 80) 79 = some .ja ∧ inZone (.ausgedehnt 80) 80 = some .offen ∧ inZone (.ausgedehnt 80) 81 = some .nein ∧
     inZone (.ausgedehnt 81) 50 = none ∧ inZone (.ausgedehnt 40) 30 = none ∧ inZone .gesetzlich 39 = some .ja ∧
-    anzurechnendeEntfernung 5 [9] = none := by decide
+    anzurechnendeEntfernung 5 [9] = none ∧ nachbarGeschuetzt (.ausgedehnt 80) 50 = .offen ∧
+    nachbarGeschuetzt (.ausgedehnt 80) 81 = .nein ∧ nachbarGeschuetzt .gesetzlich 40 = .nein := by decide
 
 /-- Die Entschädigung für Überhang gibt es nicht vor 2001, am 1. Jänner 2001 ist sie offen, danach folgt sie aus den
     Voraussetzungen. -/
@@ -267,7 +281,8 @@ theorem entschaedigung_ab_2001 :
 
 /-- Der Antrag beim Bezirksgericht binnen eines Jahres: Rechtskraft am 2. März 2026, Jahrestag Dienstag, 2. März 2027. -/
 theorem bescheid_jahr :
-    bescheidAusserKraft ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ = .ja ∧ bescheidAusserKraft ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ = .nein := by
+    bescheidAusserKraft ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ = .ja ∧ bescheidAusserKraft ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ = .nein ∧
+    bescheidAusserKraft ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = .offen := by
   decide +kernel
 
 end AustrianLawLean.ForstG.Deckungsschutz

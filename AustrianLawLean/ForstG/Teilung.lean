@@ -3,13 +3,13 @@ import AustrianLawLean.Grundlagen.GrundverkehrFrist
 /-!
 # Forstgesetz 1975: Teilungsverbot für Waldgrundstücke (§§ 15 und 15a)
 
-Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0. Forstgesetz 1975 (ForstG), BGBl. Nr. 440/1975, Gesetzesnummer 10010371:
+Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0. Forstgesetz 1975 (ForstG), BGBl. Nr. 440/1975, Gesetzesnummer `10010371`:
 § 15 (`NOR40152116`), § 15a (`NOR40152117`), beide seit 21. Juni 2013 (frühere Fassungen nicht modelliert).
 
 ## Geltungsbeginn
 
-Die Funktionen nehmen einen `stichtag` (Tag der Teilung bzw. der Eintragung) und geben vor dem 21. Juni 2013 `none`
-bzw. `offen`.
+`verboten` (Stichtag: Tag der Teilung) und `antragRechtzeitig` (Tag der Eintragung) geben vor dem 21. Juni 2013 `none`;
+`grundbuchHindertNicht` prüft keinen Stichtag.
 
 Zitate:
 * **§ 15 Abs 1 ForstG:** „Die Teilung von Grundstücken, die zumindest teilweise die Benützungsart Wald aufweisen, ist verboten,
@@ -49,7 +49,8 @@ Zu den Lesarten 1 bis 3 wurde in den gelesenen Texten nichts gefunden.
    offen (`GrundverkehrFrist.endeAvgOderArt5`).
 4. Die Frist des § 15a Abs 2 ist eine Antragsfrist der Behörde beim Grundbuchsgericht. Für 2020 (Unterbrechungen durch das
    COVID-19-Justizrecht) ist sie nicht gerechnet: sie konnte erst für Eintragungen ab 21. Juni 2013 zwischen 2016 und 2020 enden,
-   und ob die Unterbrechung sie erfasst, wurde nicht gelesen; ein `nein` für ein Ende im Frühjahr 2020 ist deshalb `offen`.
+   und ob die Unterbrechung sie erfasst, wurde nicht gelesen; ein `nein` für ein Ende im Frühjahr 2020 ist deshalb für Anträge bis 2. Mai 2023 `offen` (so weit reichte ein Neubeginn der
+   drei Jahre am 1. Mai 2020).
 
 ## Nicht modelliert
 
@@ -112,17 +113,19 @@ def grundbuchHindertNicht (waldGeteilt bescheinigung ausnahme15 : Bool) : Bool :
   ausnahme15 || !waldGeteilt || bescheinigung
 
 /-- § 15a Abs 2 ForstG: Ist der Antrag der Behörde auf Wiederherstellung des früheren Grundbuchstandes am Tag `antrag` innerhalb
-    von drei Jahren nach der Eintragung? `none`: Eintragung vor dem 21. Juni 2013.
+    von drei Jahren nach der Eintragung? `none`: Eintragung vor dem 21. Juni 2013. Ein Antrag
+    vor der Eintragung ist offen.
     @key 10010371/p15a/abs2/satz3
     @nicht-modelliert 10010371/p15a/abs2/satz1: Feststellung durch Bescheid.
     @nicht-modelliert 10010371/p15a/abs2/satz2: Wiederherstellung und Rechte Dritter.
     @nicht-modelliert 10010371/p15a/abs3: Anmerkung im Grundbuch. -/
 def antragRechtzeitig (eintragung antrag : Datum) : Option Wertung :=
   if Datum.lt eintragung ⟨2013, 6, 21⟩ then none
+  else if Datum.lt antrag eintragung then some .offen
   else
     let ende := Datum.plusJahre eintragung 3
     let x := (endeAvgOderArt5 ende).rechtzeitig antrag.toTag
-    some (if x = .nein && Datum.le ⟨2020, 3, 22⟩ ende && Datum.le ende ⟨2020, 4, 30⟩ then .offen else x)
+    some (if x = .nein && Datum.le ⟨2020, 3, 22⟩ ende && Datum.le ende ⟨2020, 4, 30⟩ && Datum.le antrag ⟨2023, 5, 2⟩ then .offen else x)
 
 /-- Eine Teilung in zwei Waldstücke, das kleinere unter dem Mindestausmaß von 3 000 m². -/
 def beispiel : Teilung := ⟨⟨2026, 12, 30⟩, true, [2999, 8000], some 3000, .nein, false⟩
@@ -154,6 +157,8 @@ theorem grundbuch_ohne_wald :
 theorem antrag_drei_jahre :
     antragRechtzeitig ⟨2026, 3, 2⟩ ⟨2029, 3, 2⟩ = some .ja ∧ antragRechtzeitig ⟨2026, 3, 2⟩ ⟨2029, 3, 3⟩ = some .nein ∧
     antragRechtzeitig ⟨2013, 6, 20⟩ ⟨2014, 1, 1⟩ = none ∧
-    antragRechtzeitig ⟨2017, 4, 1⟩ ⟨2020, 6, 1⟩ = some .offen := by decide +kernel
+    antragRechtzeitig ⟨2017, 4, 1⟩ ⟨2020, 6, 1⟩ = some .offen ∧
+    antragRechtzeitig ⟨2017, 4, 1⟩ ⟨2023, 5, 3⟩ = some .nein ∧
+    antragRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = some .offen := by decide +kernel
 
 end AustrianLawLean.ForstG.Teilung
