@@ -1,0 +1,25 @@
+digraph "Grunderwerbsteuer: Land und Forst" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Grunderwerbsteuer: Land und Forst"; labelloc=t; fontname="Helvetica";
+  "luf" [label="Ist es land- oder\nforstwirtschaftlicher\nGrund?", URL="docs/AustrianLawLean/GrEStG/Steuer.html#AustrianLawLean.GrEStG.Steuer.betrag", tooltip="Ist es land- oder forstwirtschaftlicher Grund?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273537/NOR40273537.html", fillcolor="#dbe9f7"];
+  "ehe" [label="Sind Sie Ehe- oder einge-\ntragener Partner der Person,\ndie überträgt (während der\nEhe oder bei ihrer Auflösung)?", URL="docs/AustrianLawLean/GGG/Eintragungsgebuehr.html#AustrianLawLean.GGG.Eintragungsgebuehr.beguenstigt", tooltip="Sind Sie Ehe- oder einge- tragener Partner der Person, die überträgt (während der Ehe oder bei ihrer Auflösung)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273538/NOR40273538.html", fillcolor="#f2f2f2"];
+  "lg" [label="Sind Sie mit ihr Lebens-\ngefährten und haben oder\nhatten einen gemeinsamen\nHauptwohnsitz?", URL="docs/AustrianLawLean/GGG/Eintragungsgebuehr.html#AustrianLawLean.GGG.Eintragungsgebuehr.beguenstigt", tooltip="Sind Sie mit ihr Lebens- gefährten und haben oder hatten einen gemeinsamen Hauptwohnsitz?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273538/NOR40273538.html", fillcolor="#f2f2f2"];
+  "verwandt" [label="Sind Sie, von der übertragenden\nPerson aus gesehen: Vorfahr\noder Nachkomme (auch ver-\nschwägert), Stief-, Wahl- oder\nPflegekind (auch dessen Kind\noder Partner), Geschwister,\nNichte oder Neffe?", URL="docs/AustrianLawLean/GGG/Eintragungsgebuehr.html#AustrianLawLean.GGG.Eintragungsgebuehr.beguenstigt", tooltip="Sind Sie, von der übertragenden Person aus gesehen: Vorfahr oder Nachkomme (auch ver- schwägert), Stief-, Wahl- oder Pflegekind (auch dessen Kind oder Partner), Geschwister, Nichte oder Neffe?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273538/NOR40273538.html", fillcolor="#f2f2f2"];
+  "t-einheit" [label="2 % vom Einheitswert\n(Familie, Land- und\nForstwirtschaft).", URL="docs/AustrianLawLean/GrEStG/Steuer.html#AustrianLawLean.GrEStG.Steuer.betrag", tooltip="2 % vom Einheitswert (Familie, Land- und Forstwirtschaft).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273537/NOR40273537.html", fillcolor="#d0d0d0", peripheries=2];
+  "t-zutarif" [label="Weiter mit Bild 5\n(Tarif).", URL="docs/AustrianLawLean/GrEStG/Steuer.html#AustrianLawLean.GrEStG.Steuer.betrag", tooltip="Weiter mit Bild 5 (Tarif).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273537/NOR40273537.html", fillcolor="#d0d0d0", peripheries=2];
+  "t-offen" [label="Offen: Vorher klären\n(Notar, Finanzamt).\nNicht mit dem günstigen\nTarif rechnen.", URL="docs/AustrianLawLean/GrEStG/Steuer.html#AustrianLawLean.GrEStG.Steuer.betrag", tooltip="Offen: Vorher klären (Notar, Finanzamt). Nicht mit dem günstigen Tarif rechnen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273538/NOR40273538.html", fillcolor="#d0d0d0", peripheries=2];
+  "luf" -> "ehe" [label="ja"];
+  "ehe" -> "t-einheit" [label="ja"];
+  "ehe" -> "lg" [label="nein"];
+  "lg" -> "t-einheit" [label="ja"];
+  "lg" -> "verwandt" [label="nein"];
+  "verwandt" -> "t-einheit" [label="ja"];
+  "verwandt" -> "t-zutarif" [label="nein"];
+  "verwandt" -> "t-offen" [label="unklar"];
+  "lg" -> "t-offen" [label="unklar"];
+  "ehe" -> "t-offen" [label="unklar"];
+  "luf" -> "t-zutarif" [label="nein"];
+  "luf" -> "t-offen" [label="unklar"];
+}

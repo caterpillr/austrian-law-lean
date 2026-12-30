@@ -7,6 +7,10 @@ import AustrianLawLean.AVG.Fristen
 
 Fassung: RIS, geltende Fassung vom 16. Dezember 2026, CC BY 4.0, Arbeitslosenversicherungsgesetz 1977 (AlVG, Gesetzesnummer `10008407`): Art. 2 § 39 (`NOR40138037`), Art. 2 § 39b (`NOR40269862`).
 
+Zum 1. Jänner 2027 (BGBl. I Nr. 62/2026, `NOR40280224`, § 79 Abs 193) verlängert § 39b Abs 6 Satz 2 die Aussetzung der
+Valorisierung: „In den Jahren 2026 bis einschließlich 2028 erfolgt keine Valorisierung mit dem Anpassungsfaktor (§ 108f
+ASVG).“
+
 § 39 AlVG gibt Personen mit einer Altersteilzeitvereinbarung nach § 27, die vor dem 1. Jänner 2013 wirksam geworden ist, ein Übergangsgeld in Höhe des Arbeitslosengeldes, wenn sie nach dem Ende des Dienstverhältnisses arbeitslos sind und wegen geänderter pensionsrechtlicher Voraussetzungen noch keine Pensionsleistung erhalten; die regionale Geschäftsstelle kann sie für eine bestimmte Zeit von der ständigen Arbeitsbereitschaft befreien. § 39b AlVG gibt Personen mit bescheidmäßig festgestelltem Rechtsanspruch auf berufliche Rehabilitation (§ 253e ASVG) das Umschulungsgeld: Anspruchsbeginn nach vier Wochen, Höhe (Arbeitslosengeld in der Planung, um 22 vH erhöhter Grundbetrag ab der ersten Maßnahme, Mindestbetrag), Mitwirkungspflicht mit der Sanktion des § 10 Abs 1 Z 2, die ausgeschlossenen Bestimmungen und die Valorisierung. Die Verweise auf Bestimmungen des Abschnitts 1 (etwa § 23 Abs 6, § 10) sind nicht nachgebildet; das Arbeitslosengeld selbst steht im Modul `AlVG.Arbeitslosengeld`, die übrigen Module des Pakets 1 (Zumutbarkeit, Sanktionen, Pensionsleistungen, Altersteilzeitgeld) gehören zum AlVG-Paket 1 und sind hier weder importiert noch verlinkt; sie werden nur im Text genannt.
 
 Zitate:
@@ -61,7 +65,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 * § 39b Abs 1 Satz 3: „bis zur neuerlichen Entscheidung“: Das Modell lässt den Anspruch am Tag der Entscheidung enden (letzter Anspruchstag ist der Vortag).
 * § 39b Abs 3 Satz 4: „auch dann“ ist eine hinreichende Bedingung; für andere Fälle gilt § 10 Abs 3 unverändert, das Modell gibt dann `offen`, nicht `nein` (`UebergangsgeldUmschulungsgeld.beruecksichtigung_beispiele`).
 * § 39b Abs 4 Satz 1: „mindestens jedoch in der Höhe eines Dreißigstels des monatlichen Existenzminimums“ steht im Satzteil zur Teilnahme; das Modell wendet den Mindestbetrag nur in der Stufe der Teilnahme an (nicht in der Planungsphase und nicht nach Satz 3; Satz 2 behält die bisherige Höhe, also auch den bisherigen Mindestbetrag); die Gegenlesart bezöge ihn auf den ganzen Satz (`UebergangsgeldUmschulungsgeld.mindestbetrag_greift`).
-* § 39b Abs 6 Satz 1: Die Valorisierung vervielfacht nur den um 22 vH erhöhten Grundbetrag, nicht die Familienzuschläge und nicht den Mindestbetrag; der Anpassungsfaktor ist der für das Jahr wirksame (Eingabe, in Tausendsteln), in den Jahren 2026 und 2027 gilt der Faktor 1 (`UebergangsgeldUmschulungsgeld.valorisierung_beispiele`).
+* § 39b Abs 6 Satz 1: Die Valorisierung vervielfacht nur den um 22 vH erhöhten Grundbetrag, nicht die Familienzuschläge und nicht den Mindestbetrag; der Anpassungsfaktor ist der für das Jahr wirksame (Eingabe, in Tausendsteln), in den Jahren 2026 bis 2028 gilt der Faktor 1 (`UebergangsgeldUmschulungsgeld.valorisierung_beispiele`).
 * § 39b Abs 4 Satz 1: „in der Höhe des Arbeitslosengeldes“: Das Modell rechnet Grundbetrag und Familienzuschläge zusammen. „Kaufmännisch gerundet auf einen Cent“ bezieht das Modell auf den Gesamtbetrag am Ende (`UebergangsgeldUmschulungsgeld.hoehe_beispiele`).
 * § 39b Abs 6 Satz 1: Eine Rundung des vervielfachten Betrags nennt der Text nicht; das Modell gibt das Ergebnis in Tausendstel Cent (`UebergangsgeldUmschulungsgeld.valorisierung_beispiele`). Der Anpassungsfaktor (§ 108f ASVG) ist Eingabe.
 
@@ -72,13 +76,15 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 * **Anspruch auf Umschulungsgeld: Beginn mit Frist von vier Wochen, Ende mit Monatsende, Fortzahlung bis zur neuen Entscheidung (`UebergangsgeldUmschulungsgeld.beginn_beispiele`, `UebergangsgeldUmschulungsgeld.anspruch39b_beispiele`).**
 * **Höhe in den Stufen Planung, Teilnahme, Unterbrechung und nach Pflichtverletzung, mit Mindestbetrag (`UebergangsgeldUmschulungsgeld.hoehe_beispiele`, `UebergangsgeldUmschulungsgeld.mindestbetrag_greift`).**
 * **Ausgeschlossene Bestimmungen (§ 23 Abs 1 bis 5, nicht Abs 6) (`UebergangsgeldUmschulungsgeld.ausschluss_beispiele`).**
-* **Valorisierung mit Aussetzung 2026 und 2027 (`UebergangsgeldUmschulungsgeld.valorisierung_beispiele`).**
+* **Valorisierung mit Aussetzung 2026 bis 2028 (`UebergangsgeldUmschulungsgeld.valorisierung_beispiele`).**
 
 **Annahmen:** (1) Beträge sind Cent je Tag, der Anpassungsfaktor steht in Tausendsteln. (2) Ob eine Altersteilzeitvereinbarung nach § 27 vorliegt, ob die Person arbeitslos nach § 12 ist, ob der pensionsrechtliche Hinderungsgrund auf einer Rechtsänderung beruht und ob Bereitschaft zur Teilnahme besteht, ist Wertung. (3) Die Frist des § 39b Abs 1 Satz 2 ist eine Verfahrensfrist (Verschiebung nach § 33 Abs 2 AVG); das Monatsende des Satzes 1 und der Stichtag 1. Jänner 2013 sind feste Tage ohne Verschiebung. (4) Das Existenzminimum nach § 291a Abs 2 Z 1 EO ist Eingabe (monatlich, Cent).
 
 ## Mutationstest
 
 Geprüft am 16. Dezember 2026 mit tools/mutiere.py (feste Mutationsarten in den Definitionen), nach der Überarbeitung aus der Prüfung: 256 Mutanten, 209 gültig, 204 getötet, 5 überlebt, 47 ungültig (Fehler in einer Definition). Die Tabelle `ausgeschlosseneStellen` ist in `ausschluss_tabelle` ein zweites Mal aus dem Wortlaut abgeschrieben und bindet so jede Zahl und Teilbezeichnung; große Eingaben (`hoehe_grosse_eingaben`) binden die Zahlen von `erhoehterBetragMit`. Sätze ohne brechenden Mutanten: `uebergangsgeld_wie_arbeitslosengeld`, `monatsende_beispiele`; Definitionen ohne gültigen Mutanten: `uebergangsgeldTag`, `wiederVerfuegbarkeitGeboten`, `monatsende`, `nichtAnzuwenden`; alle von Hand mutiert (Betrag plus 1, Wertung verneint, Tag auf 28 gesetzt, „alle“ statt „irgendeine“): getötet. Definitionen ohne Killer: keine. Überlebende: `befreiungZulaessig`, `anspruchAm`, `abweichungZulaessig`, `beruecksichtigungswuerdigNachSatz4`, Argumente von `Wertung.und` vertauscht: gleichwertig, weil `Wertung.und` kommutativ ist; `erhoehterBetragMit`, 150000 zu 150001: gleichwertig, weil der Zähler vor der Rundung immer gerade ist (366 mal Grundbetrag mal Faktor plus 300000 mal Zuschläge bzw. 10000 mal Existenzminimum, dazu 150000), die beiden Rundungen sich nur bei einem Zähler mit Rest 149999 modulo 300000 unterscheiden würden.
+
+Geprüft am 30. Dezember 2026 mit tools/mutiere.py für die geänderte Definition `anpassungsfaktor`: 10 Mutanten, 10 gültig, 10 getötet, 0 überlebt.
 
 ## Nicht modelliert
 
@@ -396,10 +402,10 @@ inductive Stufe where
 def erhoehterBetragMit (grundbetrag zuschlaege existenzminimum faktorTausendstel : Nat) : Nat :=
   (max (366 * grundbetrag * faktorTausendstel + 300000 * zuschlaege) (10000 * existenzminimum) + 150000) / 300000
 
-/-- Abs 6 Satz 2: In den Jahren 2026 und 2027 erfolgt keine Valorisierung mit dem Anpassungsfaktor (der Faktor ist dann 1, in Tausendsteln 1000);
+/-- Abs 6 Satz 2 (in der Fassung ab 1. Jänner 2027): In den Jahren 2026 bis einschließlich 2028 erfolgt keine Valorisierung mit dem Anpassungsfaktor (der Faktor ist dann 1, in Tausendsteln 1000);
     sonst gilt der für das Jahr wirksame Anpassungsfaktor (Eingabe, in Tausendsteln).
     @key art2p39b/abs6/satz2 -/
-def anpassungsfaktor (jahr faktorTausendstel : Nat) : Nat := if jahr = 2026 || jahr = 2027 then 1000 else faktorTausendstel
+def anpassungsfaktor (jahr faktorTausendstel : Nat) : Nat := if 2026 ≤ jahr && jahr ≤ 2028 then 1000 else faktorTausendstel
 
 /-- Abs 4 Satz 1: Der um 22 vH erhöhte Grundbetrag des Arbeitslosengeldes zuzüglich der Familienzuschläge, mindestens ein Dreißigstel des monatlichen
     Existenzminimums nach § 291a Abs 2 Z 1 EO, kaufmännisch auf einen Cent gerundet (Tagesbetrag in Cent; gerechnet in Dreihundertsteln Cent und am Ende
@@ -513,8 +519,8 @@ theorem paragraph12_beispiele :
   decide
 
 theorem valorisierung_beispiele :
-    anpassungsfaktor 2025 1033 = 1033 ∧ anpassungsfaktor 2026 1033 = 1000 ∧ anpassungsfaktor 2027 1033 = 1000 ∧ anpassungsfaktor 2028 1033 = 1033 ∧
-    -- 2025 und 2028 mit Faktor 1,033, 2026 und 2027 ohne Valorisierung (nur der Grundbetrag wird vervielfacht)
+    anpassungsfaktor 2025 1033 = 1033 ∧ anpassungsfaktor 2026 1033 = 1000 ∧ anpassungsfaktor 2027 1033 = 1000 ∧ anpassungsfaktor 2028 1033 = 1000 ∧ anpassungsfaktor 2029 1033 = 1033 ∧
+    -- 2025 und 2029 mit Faktor 1,033, 2026 bis 2028 ohne Valorisierung (nur der Grundbetrag wird vervielfacht)
     erhoehterBetragMit 3000 0 0 1033 = 3781 ∧ erhoehterBetragMit 3000 0 0 1000 = 3660 ∧
     erhoehterBetragMit 3000 100 0 1033 = 3881 ∧ erhoehterBetragMit 3000 100 0 (anpassungsfaktor 2026 1033) = 3760 := by
   decide

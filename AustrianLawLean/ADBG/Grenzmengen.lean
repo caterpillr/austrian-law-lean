@@ -1,9 +1,10 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.ADBG.GrenzmengenDaten
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.ADBG.Uebergang
 
 /-!
-# Anti-Doping-Bundesgesetz 2021: Grenzmenge beim Besitz (§ 28 Abs 2), mit Anlage 1 der Grenzmengenverordnung 2015
+# Anti-Doping: Grenzmenge beim Besitz (§ 28 Abs 2 ADBG 2021 und 2027), mit Anlage 1 der Grenzmengenverordnung 2015
 
 Fassung: RIS, Anti-Doping-Bundesgesetz 2021 (Gesetzesnummer `20011421`), geltende Fassung am 29. Dezember 2026.
 § 28 (`NOR40271030`, Fassung ab 25. Juli 2025; davor `NOR40229477`, 1. Jänner 2021 bis 24. Juli 2025). Die Absätze 1 bis 6 lauten in beiden
@@ -16,6 +17,10 @@ Daten in `ADBG/GrenzmengenDaten.lean`.
 ## Geltungsbeginn
 
 Die Verordnung gilt seit 1. Jänner 2015. § 28 gilt in der jetzigen Fassung seit 25. Juli 2025; BGBl. I Nr. 50/2025 hat in § 28 nur Abs 7 geändert (§ 35 Abs 3), und dort nur die Bezeichnung der zuständigen Ministerinnen und Minister. Ob der Besitz vor 2015 nach einer anderen Verordnung zu prüfen wäre (Grenzmengenverordnung 2010, außer Kraft mit Ablauf des 31. Dezember 2014), ist hier nicht modelliert: Das Modell gibt für Fälle davor nichts an.
+
+## ADBG 2027 (ab 1. Jänner 2027)
+
+§ 28 Abs 2 (BGBl. I Nr. 132/2026, Kundmachung, kursiv): *Ebenso ist zu bestrafen, wer in der Verbotsliste genannte anabole Wirkstoffe, Peptidhormone, Wachstumsfaktoren, verwandte Substanzen und Mimetika, Hormone und Stoffwechsel-Modulatoren in einer die Grenzmenge (Abs. 7) übersteigenden Menge mit dem Vorsatz besitzt, dass sie zu Zwecken des Dopings im Zusammenhang mit jeglicher sportlichen Aktivität in Verkehr gesetzt oder bei Sportlerinnen und Sportlern oder anderen angewendet werden.* Gegenüber dem ADBG 2021 fehlt das Wort „vorschriftswidrig“. Für Taten ab 2027 hängt das Ergebnis deshalb nicht von der Eingabe `vorschriftswidrig` ab; für Taten bis 2026 gilt das alte, für den Täter günstigere Recht (§§ 1, 61 StGB). Ob die Verordnung von 2015 nach dem Außerkrafttreten des ADBG 2021 weitergilt, ist weiter die Eingabe `verordnungGilt`.
 
 ## Was der Text sagt
 
@@ -32,6 +37,7 @@ Die Verordnung gilt seit 1. Jänner 2015. § 28 gilt in der jetzigen Fassung sei
 * **Vorschriftswidrig:** Eingabe (Tatfrage). Ist der Besitz erlaubt, scheidet Abs 2 aus.
 * **Verbotsliste:** Eingabe (Tatsache): Der Stoff gehört zu den in der Verbotsliste genannten Gruppen. Ist er es nicht, scheidet Abs 2 aus.
 * **Mengen je Stoff:** Die Menge ist die Reinsubstanz des Wirkstoffes (§ 28 Abs 7). Die Eingabe muss in der Einheit der Anlage kommen (Mikrogramm oder IE). Ein Umrechnen von Ester oder Zubereitung ist Sache des Aufrufers (Anlage 1, Gruppe 1.1.a: Ester auf die freie Verbindung).
+* **Stichtag 2027:** Der Tattag entscheidet zwischen den beiden Wortlauten.
 * **Stichtag:** Für Taten vor 1. Jänner 2021 gibt das Modell `offen`: dann gilt das ADBG 2007, dessen Wortlaut hier nicht gelesen ist.
 * **Verordnung gilt:** Die Verordnung von 2015 nennt in § 1 „die Grenzmenge … nach § 22a Abs. 7 des Anti-Doping-Bundesgesetzes 2007“. Dieses Gesetz ist mit Ablauf des 31. Dezember 2020 außer Kraft getreten (§ 35 Abs 1 ADBG 2021). § 22a Abs 7 gibt es im ADBG 2021 nicht; das richtige Ziel ist § 28 Abs 7. Ob die Verordnung auf dieser Grundlage weitergilt, ist eine Lesart, die der Aufrufer als Eingabe `verordnungGilt` setzt. Voreinstellung: `offen`. Das RIS führt die Verordnung als geltend, und § 36 enthält keine Regel dazu. Das Modell rechnet nur, wenn die Eingabe `ja` ist.
 * **Auffangzeile:** „Andere exogene anabol-androgen wirkende Steroide 100 mg“ gilt für nicht genannte exogene anabol-androgene Steroide. Ob ein Stoff dieser Gruppe angehört, ist nicht als Eingabe modelliert; das Modell nennt nur namentlich genannte Stoffe. Für einen nicht genannten Stoff ist das Ergebnis `nichtGeregelt` (nicht „nein“), auch wenn die Auffangzeile gelten könnte.
@@ -89,18 +95,18 @@ def pruefe (name : String) (form : Form) (einheit : Einheit) (menge : Nat) : Erg
     else if menge > e.menge then .ueberschritten
     else .nichtUeberschritten
 
-/-- Beginn der Fassung des § 28 Abs 2 (ADBG 2021, § 35 Abs 1). Für Taten davor gilt das ADBG 2007, nicht modelliert. -/
+/-- Beginn der Fassung des § 28 Abs 2 (ADBG 2021, § 35 Abs 1; ab 2027 ADBG 2027). Für Taten davor gilt das ADBG 2007, nicht modelliert. -/
 def fassungBeginn : Datum := { jahr := 2021, monat := 1, tag := 1 }
 
 /-- Besitz in einer die Grenzmenge übersteigenden Menge, § 28 Abs 2 (nur dieser Absatz). Der Stichtag ist der Tag der Tat.
-    Die Eingaben: `vorschriftswidrig` (Tatfrage), `inVerbotsliste` (Tatsache), `vorsatz` (der ganze Vorsatz: Besitz,
+    Die Eingaben: `vorschriftswidrig` (Tatfrage, nur für Taten bis 2026), `inVerbotsliste` (Tatsache), `vorsatz` (der ganze Vorsatz: Besitz,
     Menge und Verwendungszweck, siehe Kopf), `strengerAndere` (§ 28 Abs 6),
     `verordnungGilt` (Lesart, siehe Kopf). Ergebnis `ja` heißt: Abs 2 ist erfüllt; `nein`: Abs 2 scheidet aus;
     `offen`: die Lage hängt an einer offenen Frage. -/
 def besitzStrafbar (stichtag : Datum) (name : String) (form : Form) (einheit : Einheit) (menge : Nat)
     (vorschriftswidrig inVerbotsliste : Bool) (vorsatz strengerAndere verordnungGilt : Wertung) : Wertung :=
   if Datum.lt stichtag fassungBeginn then offen
-  else if vorschriftswidrig = false then nein
+  else if !Uebergang.neuesRecht stichtag && vorschriftswidrig = false then nein
   else if inVerbotsliste = false then nein
   else if vorsatz = nein then nein
   else if strengerAndere = ja then nein
@@ -152,6 +158,16 @@ example :
     besitzStrafbar ⟨2020, 12, 31⟩ "Testosteron" .pflaster .mikrogramm 80000 false false ja nein ja = offen := by
   decide
 
+/-- Erlaubter Besitz mit Dopingvorsatz: am 31. Dezember 2026 scheidet Abs 2 aus, ab 1. Jänner 2027 zählt das Wort „vorschriftswidrig“ nicht mehr. -/
+theorem vorschriftswidrig_ab_2027_unerheblich (menge : Nat) (v a b : Wertung) (l : Bool) :
+    besitzStrafbar ⟨2027, 1, 1⟩ "Testosteron" .pflaster .mikrogramm menge false l v a b =
+      besitzStrafbar ⟨2027, 1, 1⟩ "Testosteron" .pflaster .mikrogramm menge true l v a b := by
+  simp [besitzStrafbar, Uebergang.neuesRecht, Uebergang.inkraft2027, Datum.le, Datum.lt, fassungBeginn]
+
+example : besitzStrafbar ⟨2026, 12, 31⟩ "Testosteron" .pflaster .mikrogramm 67001 false true ja nein ja = nein ∧
+    besitzStrafbar ⟨2027, 1, 1⟩ "Testosteron" .pflaster .mikrogramm 67001 false true ja nein ja = ja := by
+  decide
+
 /-- Ohne Vorsatz scheidet Abs 2 aus (`nein`), auch bei übersteigender Menge. -/
 theorem ohne_vorsatz_nein :
     besitzStrafbar ⟨2025, 1, 1⟩ "Testosteron" .pflaster .mikrogramm 67001 true true nein nein ja = nein := by
@@ -171,5 +187,13 @@ example :
 example :
     besitzStrafbar ⟨2025, 1, 1⟩ "Testosteron" .pflaster .mikrogramm 67000 true true offen nein ja = nein := by
   decide
+
+/-- Die Ausschlussgründe des § 28 Abs 2 je für sich, und eine nicht geregelte Einheit. -/
+example :
+    besitzStrafbar fassungBeginn "Testosteron" .pflaster .mikrogramm 67001 true true ja nein ja = ja ∧
+    besitzStrafbar ⟨2025, 1, 1⟩ "Testosteron" .pflaster .mikrogramm 67001 true false ja nein ja = nein ∧
+    besitzStrafbar ⟨2025, 1, 1⟩ "Testosteron" .pflaster .mikrogramm 67001 true true ja ja ja = nein ∧
+    besitzStrafbar ⟨2025, 1, 1⟩ "Testosteron" .pflaster .mikrogramm 67001 true true ja offen ja = offen ∧
+    besitzStrafbar ⟨2025, 1, 1⟩ "Insulin" .pflaster .mikrogramm 67001 true true ja nein ja = offen := by decide +kernel
 
 end AustrianLawLean.ADBG.Grenzmengen

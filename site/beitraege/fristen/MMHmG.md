@@ -1,0 +1,2 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Heilmasseur freiberuflich anmelden: Strafregisterbescheinigung und ärztliches Zeugnis dürfen bei der Meldung höchstens so alt sein | 3 Monate | Ausstellung der Bescheinigung und des Zeugnisses | rückt nicht | Die Behörde kann die Tätigkeit untersagen | [§ 46 Abs 1 und 2 MMHmG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150050/NOR40150050.html) · [Modell](AustrianLawLean/MMHmG/Ergaenzung.lean) |

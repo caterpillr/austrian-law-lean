@@ -848,6 +848,7 @@
       "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/ASVG/Beitragsgrundlage.lean",
+        "AustrianLawLean/ASVG/Hoeherversicherung248.lean",
         "AustrianLawLean/Aenderungen.lean"
       ],
       "notiz": "Abs 1 zitiert (Inkrafttreten § 51 Abs 7 ab 2027-01-01, BGBl. I Nr. 88/2026)"
@@ -4045,7 +4046,9 @@
       "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/ASVG/Hoeherversicherung248.lean"
-      ]
+      ],
+      "befristet": "2026-12-31",
+      "notiz": "tritt mit Ablauf des 31.12.2026 außer Kraft (§ 828 Abs 2); weiter anzuwenden auf Beiträge für Zeiten vor 2027 (§ 828 Abs 3)"
     },
     {
       "kurz": "ASVG",

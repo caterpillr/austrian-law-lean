@@ -174,8 +174,8 @@ def Anschaffung.massgebend : Anschaffung → Nat
   | .unentgeltlich _ r => r.massgebend
 
 /-- Ermittlungsart der Einkünfte (§ 30 Abs 3, 4): Nicht steuerverfangene Grundstücke am 31. März 2012
-    (Altvermögen) mit pauschalem Ansatz, bei Umwidmung nach dem 31. Dezember 1987 mit 30 Prozent, sonst
-    mit 80 Prozent des Erlöses; steuerverfangene nach Abs 3. Die Frage, ob ein Anschaffungsmonat
+    (Altvermögen) mit pauschalem Ansatz, bei Veräußerung ab 2027 bei Umwidmung nach dem 31. Dezember 1987
+    mit 30 Prozent, sonst mit 80 Prozent des Erlöses (bis 2026: 40 und 86 Prozent, § 124b Z 498); steuerverfangene nach Abs 3. Die Frage, ob ein Anschaffungsmonat
     „steuerverfangen“ war, beantwortet der Parameter `steuerverfangen`; maßgebend ist der
     Anschaffungszeitpunkt nach § 30 Abs 1 Satz 3. -/
 def ermittlung (steuerverfangen : Nat → Bool) (umgewidmet : Bool) (a : Anschaffung) : Ermittlung :=
@@ -241,7 +241,7 @@ theorem verlaengerung_vfgh_fall :
   decide
 
 /-- Nicht-Leerheit: Hat der Vorgänger 1995 gekauft, ist das Grundstück beim Erben (2026) Altvermögen
-    (pauschal, 80 Prozent); bei Umwidmung 30 Prozent. Hat der Vorgänger 2010 gekauft, ermittelt der Erbe
+    (pauschal, bei Veräußerung ab 2027 80 Prozent, bis 2026 86); bei Umwidmung 30 Prozent (bis 2026 40). Hat der Vorgänger 2010 gekauft, ermittelt der Erbe
     nach Abs 3. Kauft der Erbe selbst 2026 das Grundstück vom Vorgänger aus 1995, zählt sein eigener Kauf. -/
 theorem beispiel_erbe :
     ermittlung beispielStichtag false (.unentgeltlich (monatNr 2026 3) (.entgeltlich (monatNr 1995 6)))
