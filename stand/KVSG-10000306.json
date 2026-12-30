@@ -1,0 +1,18 @@
+{
+  "gesetzesnummer": "10000306",
+  "normen": [
+    {
+      "kurz": "KVSG",
+      "gesetzesnummer": "10000306",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12005709",
+      "hash": "sha256:7111094d5112f658db7a4b2f1d55ad2f76c54afad78571ec2e1cb320fe14182d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KVSG/Hausrat.lean"
+      ]
+    }
+  ]
+}

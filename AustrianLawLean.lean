@@ -1604,6 +1604,7 @@ import AustrianLawLean.EMRK.Wahlen
 import AustrianLawLean.EMRK.Zwangsarbeit
 import AustrianLawLean.EnAbgVergG.Verguetung
 import AustrianLawLean.Energieabgaben.Gemeinsam
+import AustrianLawLean.EntschFG.Fristen
 import AustrianLawLean.EO.Abbruch277b
 import AustrianLawLean.EO.Anfechtungsbefugnis443
 import AustrianLawLean.EO.Anfechtungsfolgen447
@@ -2856,6 +2857,7 @@ import AustrianLawLean.Fragen.OoeLandesdienstBezuege
 import AustrianLawLean.Fragen.OoeLuftreinhaltung
 import AustrianLawLean.Fragen.OoeSozialhilfeTraeger
 import AustrianLawLean.Fragen.OoeUferschutz
+import AustrianLawLean.Fragen.OpferFondsKVSG
 import AustrianLawLean.Fragen.Opferfuersorge
 import AustrianLawLean.Fragen.OpferfuersorgeLeistungen
 import AustrianLawLean.Fragen.ORFBeitrag
@@ -4501,6 +4503,7 @@ import AustrianLawLean.KtnWBFG.Sanierung
 import AustrianLawLean.KtnWBFG.Vergabe
 import AustrianLawLean.KtnWBHG.Beihilfe
 import AustrianLawLean.KTZG.Strafen
+import AustrianLawLean.KVSG.Hausrat
 import AustrianLawLean.LAG.Abfertigung
 import AustrianLawLean.LAG.Arbeitszeit
 import AustrianLawLean.LAG.Dienstwohnung
