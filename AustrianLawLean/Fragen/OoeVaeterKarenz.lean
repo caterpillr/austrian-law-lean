@@ -15,18 +15,19 @@ namespace AustrianLawLean.Fragen.OoeVaeterKarenz
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.OoeVaeKG
 
-/-- **Frage:** Sie sind Beamter des Landes Oberösterreich und Ihr Kind ist am 1. März 2027 geboren. Sie nehmen keine Karenz und möchten in
-Teilzeit arbeiten. Bis wann geht das?
-    **Antwort:** Bis zum 28. Februar 2031, also bis das Kind vier Jahre alt wird. Arbeitet die Mutter gleichzeitig Teilzeit, nur bis zum
-    28. Februar 2029 (§ 9 Abs 1 Oö. VKG). -/
+/-- **Frage:** Sie sind Beamter des Landes Oberösterreich und Ihr Kind ist am 1. März 2027 geboren. Weder Sie noch die Mutter waren in Karenz,
+und Sie möchten in Teilzeit arbeiten. Bis wann geht das?
+    **Antwort:** Bis zum 28. Februar 2031, also bis das Kind vier Jahre alt wird. Arbeitet die Mutter gleichzeitig Teilzeit, grundsätzlich nur bis zum
+    28. Februar 2029, länger um die Monate, um die die Mutter ihre Teilzeit vorher verkürzt (§ 9 Abs 1 und 2 Oö. VKG). -/
 theorem frage_oo_teilzeit_ohne_karenz :
     Teilzeit.anspruchBisMonat false .alleinOderAbwechselnd 0 0 0 = some 48 ∧ Teilzeit.anspruchEnde ⟨2027, 3, 1⟩ 48 = some ⟨2031, 2, 28⟩ ∧
     Teilzeit.anspruchBisMonat false .gleichzeitig 0 0 0 = some 24 ∧ Teilzeit.anspruchEnde ⟨2027, 3, 1⟩ 24 = some ⟨2029, 2, 28⟩ := by
   decide +kernel
 
-/-- **Frage:** Sie sind Beamter in Oberösterreich und waren nur im ersten Lebensjahr Ihres Kindes in Karenz. Bis zu welchem Geburtstag
+/-- **Frage:** Sie sind Beamter in Oberösterreich und Karenz gab es, bei Ihnen oder der Mutter, nur im ersten
+Lebensjahr Ihres Kindes. Bis zu welchem Geburtstag
 dürfen Sie dann in Teilzeit arbeiten, wenn Sie allein oder abwechselnd mit der Mutter Teilzeit nehmen?
-    **Antwort:** Das ist bis zum dritten Geburtstag möglich. Haben Sie die Karenz schon vor dem ersten Geburtstag beendet, verlängert sich die
+    **Antwort:** Das ist bis zum dritten Geburtstag möglich. Endete jede Karenz schon vor dem ersten Geburtstag, verlängert sich die
     Zeit um die nicht genommenen Monate; ging die Karenz über den ersten Geburtstag hinaus, wird sie kürzer (§ 9 Abs 3 und 4 Oö. VKG). -/
 theorem frage_oo_teilzeit_nach_karenz :
     Teilzeit.anspruchBisMonat true .alleinOderAbwechselnd 0 0 0 = some 36 ∧
@@ -35,8 +36,8 @@ theorem frage_oo_teilzeit_nach_karenz :
 
 /-- **Frage:** Sie sind Beamter in Oberösterreich mit 40 Wochenstunden und möchten auf 16 Stunden reduzieren. Ihr Kind wird am 1. März 2030
 drei Jahre alt. Geht das an diesem Tag noch?
-    **Antwort:** Nein. Weniger als die halbe Zeit ist nur bis zum 36. Lebensmonat erlaubt, also bis 28. Februar 2030. Mit 20 Stunden geht es
-    weiterhin (§ 9 Abs 1 und 1a Oö. VKG). -/
+    **Antwort:** Nein. Weniger als die halbe Zeit ist nur bis zum 36. Lebensmonat erlaubt, also bis 28. Februar 2030. Bei 20 Stunden steht das Ausmaß nicht
+    entgegen; ob Sie dann noch Anspruch haben, hängt von der Karenz und der Teilzeit der Mutter ab (§ 9 Abs 1 und 1a Oö. VKG). -/
 theorem frage_oo_teilzeit_sechzehn_stunden :
     Teilzeit.ausmassZulaessig ⟨2027, 3, 1⟩ ⟨2030, 3, 1⟩ 2400 960 = some false ∧
     Teilzeit.ausmassZulaessig ⟨2027, 3, 1⟩ ⟨2030, 2, 28⟩ 2400 960 = some true ∧
@@ -66,10 +67,11 @@ theorem frage_oo_nach_ablehnung :
     Teilzeit.nachAblehnung .art5 Fristende.kalender2026 ⟨2027, 4, 1⟩ ⟨2027, 4, 8⟩ ⟨2027, 4, 30⟩ = some .nein := by decide +kernel
 
 /-- **Frage:** Sie sind Beamter in Oberösterreich und nehmen ein Kind im Alter von 20 Monaten an. Wie lange können Sie Karenz nehmen?
-    **Antwort:** Das ist bis zu sechs Monate möglich, auch über den zweiten Geburtstag des Kindes hinaus (§ 5 Abs 4 Oö. VKG). -/
+    **Antwort:** Das ist bis zu sechs Monate möglich, auch über den zweiten Geburtstag des Kindes hinaus, wenn die übrigen Voraussetzungen wie der
+    gemeinsame Haushalt erfüllt sind (§ 5 Abs 4 Oö. VKG). -/
 theorem frage_oo_adoption_zwanzig_monate :
     Adoption.karenzStufe ⟨2027, 3, 1⟩ ⟨2028, 11, 1⟩ = some .bisSechsMonate ∧
-    Adoption.spaetestesEnde ⟨2027, 3, 1⟩ ⟨2028, 11, 1⟩ = some ⟨2029, 4, 30⟩ := by decide +kernel
+    Adoption.endeBeiBeginnMitUebernahme ⟨2027, 3, 1⟩ ⟨2028, 11, 1⟩ = some ⟨2029, 4, 30⟩ := by decide +kernel
 
 /-- **Frage:** Gibt es in Oberösterreich eine Väter-Karenz, wenn Sie als Beamter ein fünfjähriges Kind in Pflege nehmen, um es zu adoptieren?
     **Antwort:** Ja, sechs Monate aus Anlass der Übernahme, wenn die übrigen Voraussetzungen erfüllt sind. Ab dem siebten Geburtstag gibt
@@ -81,9 +83,9 @@ theorem frage_oo_pflegekind_fuenf :
 /-- **Frage:** Die Mutter Ihres Kindes muss für längere Zeit ins Krankenhaus und Sie sind Beamter in Oberösterreich. Bekommen Sie dann Karenz,
 auch wenn Sie schon Ihre Karenz verbraucht haben?
     **Antwort:** Ja, wenn Sie mit dem Kind im gemeinsamen Haushalt leben, für die Dauer der Verhinderung, längstens bis zum zweiten
-    Geburtstag. Dass Sie schon Karenz hatten, schadet nicht (§ 6 Oö. VKG). -/
+    Geburtstag, wenn die Mutter nicht selbst noch danach in Karenz ist. Dass Sie schon Karenz hatten, schadet nicht (§ 6 Oö. VKG). -/
 theorem frage_oo_verhinderung_spital :
-    Adoption.verhinderungsAnspruch ⟨.heilanstalt, .ja, true, true⟩ = .ja := by decide +kernel
+    Adoption.verhinderungsAnspruch ⟨.heilanstalt, .ja, .ja, true, true, true⟩ = .ja := by decide +kernel
 
 /-- **Frage:** Sie sind als Beamter in Oberösterreich das ganze Jahr in Karenz und möchten daneben mehr als geringfügig arbeiten. Wie viele
 Wochen sind höchstens möglich?

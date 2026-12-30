@@ -54,8 +54,9 @@ gerechnet.
   ab dem Ablauf der ersten zwei Wochen laufen; dazwischen ist das Ergebnis `offen` (`nachAblehnung`). Die Frist läuft gegenüber der
   Dienstbehörde in einem Dienstverhältnis; die COVID-19-Gesetze des Frühjahrs 2020 (Fristen in Verfahren vor Behörden und Gerichten)
   sind nicht angewendet (Lesart).
-* **Verweis ins Leere?** § 9 Abs 5 Z 2 nennt die ‚Fälle des § 2 Abs. 1 Z 2‘; § 2 Abs 1 der geltenden Fassung hat keine Ziffern. Das
-  Modell rechnet Z 2 nach dem sichtbaren Inhalt (Mutter nicht Arbeitnehmerin).
+* **Veralteter Verweis.** § 9 Abs 5 Z 2 nennt die ‚Fälle des § 2 Abs. 1 Z 2‘; § 2 Abs 1 der geltenden Fassung hat keine Ziffern. In der
+  Fassung von 2002 (`LOO40002683`) war Z 2 der Fall, dass die Mutter keinen Anspruch auf Karenz hat. Das Modell rechnet Z 2 nach dem
+  Wortlaut des § 9 (Mutter nicht Arbeitnehmerin).
 
 ## Nicht modelliert
 
@@ -79,10 +80,13 @@ def geltungsbeginn : Datum := ⟨2011, 1, 1⟩
 
 /-! ## Dauer (§ 9 Abs 1 bis 4) -/
 
-/-- § 9 Abs 1 bis 4: Bis zum Ablauf welchen Lebensmonats besteht der Anspruch? Die Staffel ist wortgleich mit dem NÖ VKUG, daher dieselbe
-Rechnung: ohne Karenz 48 Monate, gleichzeitig mit der Mutter 24 (Abs 1); Karenz nur im ersten Lebensjahr 36 bzw. 24 (Abs 3);
+/-- § 9 Abs 1 bis 4: Bis zum Ablauf welchen Lebensmonats besteht der Anspruch? Die Staffel hat dieselben Monatszahlen wie im NÖ VKUG, daher
+dieselbe Rechnung: ohne Karenz 48 Monate, gleichzeitig mit der Mutter 24 (Abs 1); Karenz nur im ersten Lebensjahr 36 bzw. 24 (Abs 3);
 verschoben um die nicht genommenen (`unterMonate`) bzw. über das erste Jahr hinaus genommenen Monate (`ueberMonate`, Abs 4);
 gleichzeitig kommen die Monate dazu, um die die Mutter verkürzt (Abs 2, Abs 3 Z 1). `none` für unmögliche Eingaben.
+
+‚Karenz‘ meint die Karenz beider Elternteile: Abs 3 nennt ausdrücklich auch die Karenz nach dem Oö. MSchG und gleichartigen Vorschriften,
+also auch die der Mutter. `karenzGenommen`, `unterMonate` und `ueberMonate` zählen daher die Karenz beider (Lesart für Abs 1 und 4).
 
 Lesart zu Abs 1 mit Karenz: Abs 1 setzt ‚keine Karenz‘ voraus; die Fälle mit Karenz im ersten Lebensjahr regelt Abs 3.
 
@@ -137,7 +141,8 @@ theorem unter_haelfte_grenze :
     ausmassZulaessig ⟨2010, 12, 31⟩ ⟨2012, 1, 1⟩ 2400 1200 = none ∧
     ausmassZulaessig ⟨2011, 1, 1⟩ ⟨2012, 1, 1⟩ 2400 1200 = some true := by decide +kernel
 
-/-- Mindestens die Hälfte ist an jedem Tag zulässig: Die Grenze von 36 Monaten gilt nur darunter. -/
+/-- Bei mindestens der Hälfte steht das Ausmaß an keinem Tag entgegen: Die Grenze von 36 Monaten gilt nur darunter. Wie lange der Anspruch
+dauert, sagt `anspruchEnde`. -/
 theorem haelfte_immer (geburt tag : Datum) (voll rest : Nat) (hg : Datum.lt geburt geltungsbeginn = false)
     (hr : rest < voll) (h0 : 0 < rest) (h : voll ≤ 2 * rest) : ausmassZulaessig geburt tag voll rest = some true := by
   unfold ausmassZulaessig
@@ -237,7 +242,7 @@ def nachAblehnung (r : Fristende.Regel) (k : Fristende.Fristkalender) (meldung a
     else if erste.frueh < ablehnung.toTag then some .offen
     else
       let frueh := (r.ende k (ablehnung.plusTage 14).toTag).frueh
-      let spaet := (r.ende k (meldung.plusTage 28).toTag).spaet
+      let spaet := (r.ende k (erste.spaet + 14)).spaet
       some ((Fristende.Ende.aus frueh spaet).rechtzeitig tag.toTag)
 
 /- Meldung am 1. April 2027, Ablehnung am 8. April: bis 22. April sicher rechtzeitig, nach dem 29. April (Donnerstag) sicher nicht. -/
@@ -249,7 +254,9 @@ theorem nachAblehnung_grenzen :
     nachAblehnung .art5 Fristende.kalender2026 ⟨2027, 4, 1⟩ ⟨2027, 4, 15⟩ ⟨2027, 4, 29⟩ = some .ja ∧
     nachAblehnung .art5 Fristende.kalender2026 ⟨2027, 4, 1⟩ ⟨2027, 4, 16⟩ ⟨2027, 4, 29⟩ = none ∧
     nachAblehnung .art5 Fristende.kalender2026 ⟨2027, 4, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 4, 29⟩ = none ∧
-    nachAblehnung .art5 Fristende.kalender2026 ⟨2027, 4, 1⟩ ⟨2027, 4, 8⟩ ⟨1999, 4, 29⟩ = some .offen := by decide +kernel
+    nachAblehnung .art5 Fristende.kalender2026 ⟨2027, 4, 1⟩ ⟨2027, 4, 8⟩ ⟨1999, 4, 29⟩ = some .offen ∧
+    nachAblehnung .art5 Fristende.kalender2026 ⟨2027, 5, 13⟩ ⟨2027, 5, 14⟩ ⟨2027, 6, 11⟩ = some .offen ∧
+    nachAblehnung .art5 Fristende.kalender2026 ⟨2027, 5, 13⟩ ⟨2027, 5, 14⟩ ⟨2027, 6, 12⟩ = some .nein := by decide +kernel
 
 /-! ## Beide im Landesdienst und Ablehnung (§ 9 Abs 7 und 8) -/
 
@@ -276,6 +283,7 @@ theorem ablehnung_braucht_beide : ablehnungNichtAusgeschlossen .nein .offen = .n
 
 /-! @nicht-modelliert 20000108/p9/abs9: Bestätigung auf Verlangen, keine Rechenregel.
 @nicht-modelliert 20000108/p9/abs10: Die Bezüge ‚in dem […] entsprechenden Ausmaß‘; den Rechenweg (nach Tagen, Monaten, Stunden) nennt der Text nicht.
+@nicht-modelliert 20000108/p10/abs2: Die Zeitpunkte des Beginns sind nicht gerechnet, nur die Meldefrist im Anschluss (Abs 3).
 @nicht-modelliert 20000108/p10/abs4: Verweis auf § 9; dessen Regeln stehen oben. -/
 
 /-! ## Adoptiv- und Pflegevater (§ 10) -/
@@ -294,7 +302,6 @@ example : adoptivTeilzeitMonate ⟨2027, 3, 1⟩ 4 = some 8 ∧ adoptivTeilzeitM
 /-- § 10 Abs 3 Fälle des Abs 2 Z 2 und 3: im Anschluss an eine Karenz oder Teilzeit der Mutter spätestens drei Monate vor deren Ende, bei einer
 kürzeren Zeit der Mutter spätestens zwei Monate davor. Dieselbe Rechnung wie § 9 Abs 6 Satz 2.
 
-@key 20000108/p10/abs2
 @key 20000108/p10/abs3 -/
 def adoptivMeldungImAnschluss (mutterBeginn mutterEnde tag : Datum) : Wertung.Wertung :=
   meldungImAnschluss mutterBeginn mutterEnde tag
