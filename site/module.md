@@ -1244,6 +1244,7 @@
 | [`BFAVG/Privatleben.lean`](AustrianLawLean/BFAVG/Privatleben.lean) | § 9 BFA-VG (Schutz des Privat- und Familienlebens: Ausspruch, Folge, Sperre), VwGH Ra 2022/17/0201, Ra 2026/20/0426, Ra 2023/17/0076 | `ausspruch_nie_offen`, `dringend_geboten_zulaessig`, `dauerhaft_fuehrt_zu_titel`, `unter_fuenf_jahren_keine_sperre`, `acht_jahre_ohne_abs53_gesperrt`, `emrk_anschluss` |
 | [`BFAVG/Schubhaftkontrolle.lean`](AustrianLawLean/BFAVG/Schubhaftkontrolle.lean) | § 22a BFA-VG (Überprüfung der Schubhaft durch das Bundesverwaltungsgericht: Termine, Aktenvorlage) | `entscheidung_nie_frueher`, `termine_abstand_vier_wochen`, `vorlage_eine_woche_vor_termin` |
 | [`BgldBauG/Querschnitt.lean`](AustrianLawLean/BgldBauG/Querschnitt.lean) | §§ 16, 17 Bgld. BauG 1997 | `gartenhaus_randfaelle`, `ueber_schwelle_none`, `mitteilungsfrist_tage` |
+| [`BgldBauprodG/Strafen.lean`](AustrianLawLean/BgldBauprodG/Strafen.lean) | § 26 Bgld. Bauprodukte- und Marktüberwachungsgesetz 2016 (Strafrahmen, Verfall, Dauerdelikt; Fassung ab 26. 9. 2024) | `bgldbauprodg_rahmen_alle_ziffern`, `bgldbauprodg_verfall_nur_faehige` |
 | [`BgldBodSchG/Bodenschutz.lean`](AustrianLawLean/BgldBodSchG/Bodenschutz.lean) | §§ 5, 7, 15 Burgenländisches Bodenschutzgesetz | `befristung_drei_jahre`, `wiese_ohne_hygienisierung_verboten`, `kompost_frost_nicht_verboten`, `bgldbodschg_strafe_grenzen` |
 | [`BgldBuG/Ausschank.lean`](AustrianLawLean/BgldBuG/Ausschank.lean) | §§ 6, 8, 9 Bgld BuG | `dauer_grenzen`, `dauer_sechs_monate`, `rechtzeitig_schliesst_frist` |
 | [`BgldBuG/Betrieb.lean`](AustrianLawLean/BgldBuG/Betrieb.lean) | §§ 2, 3, 4, 7, 8, 10 Bgld BuG | `zukaufHoechstmengeKg_le`, `aenderungsanzeige_grenzen` |
@@ -3977,6 +3978,7 @@
 | [`NOeAufzO/Pruefung.lean`](AustrianLawLean/NOeAufzO/Pruefung.lean) | § 12 NÖ Aufzugstechnikverordnung 2017, § 7 NÖ Aufzugsordnung 2016 (Abstände, Toleranz) | `intervall`, `rechtzeitig` |
 | [`NOeAufzO/Sicherheitspruefung.lean`](AustrianLawLean/NOeAufzO/Sicherheitspruefung.lean) | § 9 NÖ Aufzugsordnung 2016, § 13 NÖ ATV 2017 (Fristen nach Baujahr) | `baujahrTermin`, `pruefungRechtzeitig` |
 | [`NOeAufzO/Verfahren.lean`](AustrianLawLean/NOeAufzO/Verfahren.lean) | §§ 4, 6, 12, 15, 20 NÖ Aufzugsordnung 2016 (Bewilligung, Abnahme, Betriebsanlagen, Inspektionsstellen) | `bewilligungspflichtig`, `betriebsregelnGelten`, `betriebsanlage_vorher_nachher` |
+| [`NOeBauprodG/Strafen.lean`](AustrianLawLean/NOeBauprodG/Strafen.lean) | § 24 NÖ Bauprodukte- und Marktüberwachungsgesetz 2013 (Strafrahmen ohne Mindestbetrag, gerichtliche Subsidiarität, Zufluss, Verfall; Fassung ab 29. 6. 2023) | `noebauprodg_rahmen_alle_ziffern`, `noebauprodg_zufluss_geteilt` |
 | [`NOeBestG/Anlagen.lean`](AustrianLawLean/NOeBestG/Anlagen.lean) | §§ 20, 20a, 21, 22, 22a, 23, 24, 25 NÖ Bestattungsgesetz 2007 (Bestattungsanlagen) | `ohne_dauerhaftes_recht_keine_bewilligung`, `private_ueber_acht_nie_ja` |
 | [`NOeBestG/Bestimmung.lean`](AustrianLawLean/NOeBestG/Bestimmung.lean) | §§ 12, 17 Abs 2 NÖ Bestattungsgesetz 2007 (Bestimmungsrecht, Urne außerhalb des Friedhofs) | `lebensgefaehrte_vor_kindern` |
 | [`NOeBestG/Fristen.lean`](AustrianLawLean/NOeBestG/Fristen.lean) | §§ 6 Abs 1, 11 Abs 1 und 2 NÖ BestG 2007: Totenbeschau-Frist, Bestattungsfrist mit und ohne Kühlung, Aufschub | `kuehlung_verlaengert`, `bestattung_grenze_mit_kuehlung`, `offen_nur_nach_zehn` |
@@ -5023,6 +5025,7 @@
 | [`StmkAWG/Tatbestaende.lean`](AustrianLawLean/StmkAWG/Tatbestaende.lean) | §§ 12 Abs 1 bis 4, 18 Abs 1 Steiermärkisches AWG 2004 | `strafbar`, `eigentumsUebergang`, `vorbesitzerHaftet` |
 | [`StmkBauG/Querschnitt.lean`](AustrianLawLean/StmkBauG/Querschnitt.lean) | §§ 19, 20, 21 Stmk. BauG, VwGH Ra 2016/06/0149 | `pv_randfaelle`, `melden_nur_mit_abstaenden`, `gartenhaus_randfaelle` |
 | [`StmkBaumSchG/Schutz.lean`](AustrianLawLean/StmkBaumSchG/Schutz.lean) | Baumschutz in der Steiermark nur in einer Baumschutzzone der Gemeinde (§§ 1, 2 Stmk. BaumschutzG) | `stmk_ohne_verordnung`, `stmk_obstbaum` |
+| [`StmkBauprodG/Strafen.lean`](AustrianLawLean/StmkBauprodG/Strafen.lean) | § 23 Stmk. Bauprodukte- und Marktüberwachungsgesetz 2013 (Strafrahmen zweistufig, Zufluss, Verfall, Dauerdelikt; Fassung ab 15. 7. 2023) | `rahmen_z24_und_rest`, `stmkbauprodg_zufluss_geteilt` |
 | [`StmkBuG/Ausschank.lean`](AustrianLawLean/StmkBuG/Ausschank.lean) | §§ 2, 3, 4 StBuG 1979 | `beginn_braucht_vier_wochen`, `zeit_grenzen` |
 | [`StmkBuG/Betrieb.lean`](AustrianLawLean/StmkBuG/Betrieb.lean) | §§ 1, 3 bis 7 StBuG 1979 | `kastanien_und_warm`, `untersagung_stufen` |
 | [`StmkBZG/Bienenstand.lean`](AustrianLawLean/StmkBZG/Bienenstand.lean) | §§ 4, 12, 13, 16 Stmk. Bienenzuchtgesetz | `stmk_wander_mono` |
