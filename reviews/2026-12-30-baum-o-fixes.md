@@ -1,6 +1,6 @@
 # Thema O: Nacharbeit zum Review
 
-Stand 30. Dezember 2026. Inoffiziell, keine Rechtsauskunft. Branch `baum-o`, nicht gepusht, kein PR. Bezug: `reviews/2026-12-30-baum-o-review.md`.
+Stand 30. Dezember 2026. Inoffiziell, keine Rechtsauskunft. Branch `baum-o`. Bezug: `reviews/2026-12-30-baum-o-review.md`.
 
 Alle 36 Punkte und E1 bis E9 sind bearbeitet. Keine Aussage auf `main` ändert sich (die Bäume, `StbG.Erwerb` und die neuen Funktionen gibt es dort nicht), daher kein Eintrag in `CORRECTIONS.md`.
 
@@ -169,3 +169,4 @@ Voller `lake build`, Gate, npm-Build, Ansicht der Seiten im Browser.
 * `vorpruefung --gegen origin/main`: 3 Hinweise zu gleichen Satznamen in mehreren Baum-Modulen (`jedes_blatt`, `wohlgeformt` und andere, je eigener Namensraum).
 * Schnappschuss `abgabenliste` (einziger betroffener): stimmt.
 * `stand/ZDG`: Eintrag zu § 76a von Hand angelegt; `stand/StbG`: § 64a ebenso, Hash jeweils mit `ris.py` nachgetragen.
+* Nach dem Nachtrag des Koordinators und dem Einmischen von `main` wiederholt: Diagramm-Module mit `--wfail`, `dot_export.sh --pruefen`, `abgabenliste`, alle 69 Prüfungen ohne Lean fehlerfrei; `stellen` 0 Fehler, 217 Warnungen (vorher 240), keine in StbG, ZDG, WG.
