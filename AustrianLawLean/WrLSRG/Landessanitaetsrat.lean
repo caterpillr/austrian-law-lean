@@ -38,9 +38,7 @@ modelliert. § 11 Abs 2 hebt die §§ 9 bis 13 des Reichssanitätsgesetzes 1870 
 
 ## Rechtsprechung
 
-Noch nicht abgefragt: Die Anfrage nach „Landessanitätsrat“ und „Landessanitätsratsgesetz“ (Justiz, Vwgh, Vfgh, Lvwg) steht im
-Arbeitsauftrag und ist offen. Bis zur Antwort ist jedes Ergebnis mit `offen` oder `nein` vorläufig, und das Modul stützt sich auf keine
-Entscheidung.
+Abfragen am 30. Dezember 2026 beim RIS (Justiz, Vwgh, Vfgh, Lvwg) nach „Landessanitätsrat“ und „Landessanitätsratsgesetz“: keine Entscheidung betrifft das Wiener Landessanitätsratsgesetz. Die Treffer zum Landessanitätsrat betreffen Tirol, Steiermark und Kärnten (Krankenanstaltenrecht, Anhörung und Gutachten). Das Modul stützt sich auf keine Entscheidung.
 
 ## Annahmen
 
