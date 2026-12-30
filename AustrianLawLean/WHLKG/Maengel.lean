@@ -23,8 +23,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 Modelliert ist der Rechtsstand ab dem 5. Juni 2016; für die Feststellung eines Mangels davor liefert `sanierungEnde` `none`.
-Das Frühjahr 2020 ändert hier nichts: Die Sanierungsfrist ist eine Frist des Gesetzes für den Zustand der Anlage und keine
-Verfahrensfrist.
+Die Sanierungsfrist ist eine Frist des Gesetzes für den Zustand der Anlage und keine Verfahrensfrist; die COVID-19-Regeln zu
+Verfahrensfristen erfassen sie nicht. Ob Wiener Landesrecht im Frühjahr 2020 solche Fristen verlängert hat, wurde nicht
+geprüft.
 
 ## Rechtsprechung
 
@@ -38,7 +39,15 @@ Dieses Modul trifft keine Rechtsprechungsaussage.
 * **Höchstfristen.** „längstens“ und „höchstens“ sind Obergrenzen: Die Frist im Prüfbericht (Abs 1) kann kürzer sein.
   `innerhalbHoechstfrist` sagt deshalb nur, ob die gesetzliche Obergrenze gewahrt ist.
 * **Grenzwerte.** „um nicht mehr als 100 %“ liest das Modell als Messwert höchstens das Doppelte des Grenzwerts, „um nicht mehr
-  als 20 %“ als Abgasverlust höchstens das 1,2-fache.
+  als 20 %“ als Abgasverlust höchstens das 1,2-fache (relativ wie bei den Emissionen, nicht als 20 Prozentpunkte).
+* **Ohne Überschreitung keine Sanierungsfrist.** Abs 3 gilt nur, wenn Grenzwerte nicht eingehalten werden; sonst
+  `nichtErfasst`.
+
+## Befunde
+
+* Lässt sich der Mangel durch Wartung oder Reparatur beheben, bleibt es bei längstens acht Wochen
+  (`wartbar_nur_acht_wochen`); länger ist die Frist nur, wenn zudem keine unzumutbaren Belästigungen entstehen und erneuert
+  werden muss.
 
 ## Nicht modelliert
 
@@ -81,12 +90,21 @@ inductive Frist where
   | zweiJahre
   | fuenfJahre
   | offen
+  /-- Kein Grenzwert überschritten: § 25 Abs 3 gilt nicht. -/
+  | nichtErfasst
   deriving DecidableEq, Repr
 
 /-- § 25 Abs 3: acht Wochen; verlängert nur, wenn die Behebung nicht durch Wartung oder Reparatur möglich ist und es zu keinen
 unzumutbaren Belästigungen kommt und eine Erneuerung nötig ist. Feststehende Ausschlüsse gehen offenen Wertungen vor.
-@key 20000505/p25/abs3 -/
+@key 20000505/p25/abs3
+@nicht-modelliert 20000505/p25/abs1: Bekanntgabe und Vermerk im Prüfbericht
+@nicht-modelliert 20000505/p25/abs2: Meldung an die Behörde beim Inverkehrbringen
+@nicht-modelliert 20000505/p25/abs4: andere Mängel: die Frist setzt das Prüforgan fest
+@nicht-modelliert 20000505/p26/abs1: Kontrolle durch die Überwachungsstelle, Brennstofflager
+@nicht-modelliert 20000505/p26/abs4: Aufträge der Behörde außerhalb von Überprüfungen
+@nicht-modelliert 20000505/p26/abs5: Bescheidform -/
 def hoechstfrist (l : Mangellage) : Frist :=
+  if l.emissionMess ≤ l.emissionGrenz ∧ l.verlustMess ≤ l.verlustGrenz then .nichtErfasst else
   match l.wartungOderReparaturMoeglich, l.unzumutbareBelaestigung, l.erneuerungNoetig with
   | .ja, _, _ => .achtWochen
   | _, .ja, _ => .achtWochen
@@ -105,6 +123,7 @@ def sanierungEnde (festgestellt : Datum) (f : Frist) : Option Datum :=
     | .zweiJahre => some (festgestellt.plusJahre 2)
     | .fuenfJahre => some (festgestellt.plusJahre 5)
     | .offen => none
+    | .nichtErfasst => none
 
 /-- Ist die Sanierung am Tag `saniert` innerhalb der gesetzlichen Höchstfrist? `offen`, wenn der letzte Tag auf einen freien Tag
 fällt und erst am nächsten Werktag saniert wird. -/
@@ -114,6 +133,10 @@ def innerhalbHoechstfrist (festgestellt : Datum) (f : Frist) (saniert : Datum) :
 /-- § 25 Abs 5: letzter Tag der neuerlichen Überprüfung nach der Behebung.
 @key 20000505/p25/abs5/satz1 -/
 def nachpruefungBis (behoben : Datum) : Datum := behoben.plusTage 28
+
+/-- Ist die neuerliche Überprüfung am `tag` rechtzeitig? `offen` über ein Ende an einem freien Tag. -/
+def nachpruefungRechtzeitig (behoben tag : Datum) : Wertung :=
+  rechtzeitigMitOderOhneVerschiebung (nachpruefungBis behoben) tag
 
 /-- Die Gründe, aus denen die Überwachungsstelle nach § 26 Abs 2 anzeigen muss. -/
 structure Feststellungen where
@@ -129,26 +152,29 @@ def anzeigepflicht (f : Feststellungen) : Bool :=
 
 /-- § 26 Abs 3 Satz 2: Ist die Stilllegung aufzutragen? Nur nach fruchtlosem Ablauf einer Frist nach § 25 Abs 3.
 @key 20000505/p26/abs3/satz2 -/
-def stilllegungAufzutragen (fristAbgelaufen behoben : Bool) : Bool := fristAbgelaufen && !behoben
+def stilllegungAufzutragen (fristAbgelaufen behobenBisFristende : Bool) : Bool := fristAbgelaufen && !behobenBisFristende
 
 /-! ## Sätze -/
 
 /-- Lässt sich der Mangel durch Wartung oder Reparatur beheben, bleibt es bei acht Wochen, auch wenn alles andere offen ist. -/
-theorem wartbar_nur_acht_wochen (l : Mangellage) (h : l.wartungOderReparaturMoeglich = .ja) : hoechstfrist l = .achtWochen := by
-  simp [hoechstfrist, h]
+theorem wartbar_nur_acht_wochen (l : Mangellage) (hu : l.emissionGrenz < l.emissionMess)
+    (h : l.wartungOderReparaturMoeglich = .ja) : hoechstfrist l = .achtWochen := by
+  have : ¬ l.emissionMess ≤ l.emissionGrenz := by omega
+  simp [hoechstfrist, this, h]
 
 /-- Bei Überschreitung über die Grenzen der Z 2 hinaus, sonst feststehenden Verlängerungsgründen, sind es höchstens zwei Jahre. -/
 theorem grosse_ueberschreitung_zwei_jahre (l : Mangellage) (h1 : l.wartungOderReparaturMoeglich = .nein)
     (h2 : l.unzumutbareBelaestigung = .nein) (h3 : l.erneuerungNoetig = .ja)
     (h4 : 2 * l.emissionGrenz < l.emissionMess) : hoechstfrist l = .zweiJahre := by
   have : ¬ l.emissionMess ≤ 2 * l.emissionGrenz := by omega
-  simp [hoechstfrist, h1, h2, h3, geringeUeberschreitung, this]
+  have : ¬ l.emissionMess ≤ l.emissionGrenz := by omega
+  simp [hoechstfrist, geringeUeberschreitung, *]
 
 /-- Muster: nicht reparierbar, keine Belästigung, Erneuerung nötig; Grenzwert 100, Abgasverlustgrenze 10,0 %. -/
 def musterSanierung (emission verlust : Nat) : Mangellage := ⟨.nein, .nein, .ja, emission, 100, verlust, 100⟩
 
 example : hoechstfrist { musterSanierung 250 100 with wartungOderReparaturMoeglich := .ja, erneuerungNoetig := .offen } = .achtWochen :=
-  wartbar_nur_acht_wochen _ rfl
+  wartbar_nur_acht_wochen _ (by decide) rfl
 example : hoechstfrist (musterSanierung 201 100) = .zweiJahre :=
   grosse_ueberschreitung_zwei_jahre _ rfl rfl rfl (by decide)
 
@@ -167,6 +193,12 @@ theorem acht_wochen_oder_offen :
     hoechstfrist { musterSanierung 150 100 with wartungOderReparaturMoeglich := .offen } = .offen := by
   decide
 
+/-- Ohne Überschreitung (auch genau am Grenzwert) gibt es keine Sanierungsfrist nach Abs 3; ein Punkt darüber genügt. -/
+theorem grenzwert_eingehalten :
+    hoechstfrist (musterSanierung 90 90) = .nichtErfasst ∧ hoechstfrist (musterSanierung 100 100) = .nichtErfasst ∧
+    hoechstfrist (musterSanierung 101 100) = .fuenfJahre ∧ hoechstfrist (musterSanierung 100 101) = .fuenfJahre := by
+  decide
+
 /-- Feststellung am 4. Februar 2026: acht Wochen enden am 1. April, zwei und fünf Jahre am Jahrestag. -/
 theorem sanierung_fristen :
     sanierungEnde ⟨2026, 2, 4⟩ .achtWochen = some ⟨2026, 4, 1⟩ ∧ sanierungEnde ⟨2026, 2, 4⟩ .zweiJahre = some ⟨2028, 2, 4⟩ ∧
@@ -182,7 +214,9 @@ theorem sanierung_rechtzeitig :
   decide +kernel
 
 /-- Vier Wochen nach der Behebung am 1. April 2026 endet die Frist zur neuerlichen Überprüfung am 29. April. -/
-theorem nachpruefung_beispiel : nachpruefungBis ⟨2026, 4, 1⟩ = ⟨2026, 4, 29⟩ := by decide +kernel
+theorem nachpruefung_beispiel : nachpruefungBis ⟨2026, 4, 1⟩ = ⟨2026, 4, 29⟩ ∧
+    nachpruefungRechtzeitig ⟨2026, 4, 1⟩ ⟨2026, 4, 29⟩ = .ja ∧ nachpruefungRechtzeitig ⟨2026, 4, 1⟩ ⟨2026, 4, 30⟩ = .nein := by
+  decide +kernel
 
 /-- Jeder der drei Gründe des § 26 Abs 2 genügt für die Anzeige, ohne Grund keine. -/
 theorem whlkg_anzeige_faelle :

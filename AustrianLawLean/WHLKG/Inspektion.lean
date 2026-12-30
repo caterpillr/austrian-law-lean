@@ -25,7 +25,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 Der Stichtag ist der Tag, für den die Pflicht gefragt wird. Ab 15. Juli 2026 gilt die Fassung `LWI40018232`, vom 14. Juli 2021
-bis 14. Juli 2026 die Fassung `LWI40014759`. Davor nennt der Text („regelmäßig“, `LWI40012105`) keinen Abstand: `nichtModelliert`.
+bis 14. Juli 2026 die Fassung `LWI40014759`. Die frühere Fassung (`LWI40012105`) nennt für Heizkessel über 100 kW mindestens alle zwei
+Jahre (bei Gasheizkesseln auf vier verlängerbar) und von 20 bis 100 kW nur „regelmäßig“; sie ist nicht modelliert:
+`nichtModelliert`.
 Ob sich der erste Abstand nach neuem Recht ab der letzten Inspektion nach altem Recht rechnet, sagt die gelesene Fassung nicht;
 das Modell rechnet keine nächste Fälligkeit.
 
@@ -40,6 +42,11 @@ Dieses Modul trifft keine Rechtsprechungsaussage.
   kein einzelner Erzeuger, ist offen, ob die Summe oder der einzelne Generator gemeint ist: `offen`.
 * **Befreiungen.** Abs 7 (Energieleistungsvertrag oder Versorger, gleichwertig) und Abs 8 sind Wertungen; `ja` befreit, `offen`
   lässt die Pflicht offen.
+
+## Befunde
+
+* Seit 15. Juli 2026 beginnt die Inspektion erst über 70 kW (davor bei Heizungen über 20 kW, `alt_und_neu`), erfasst dafür
+  auch Lüftungs- und Klimaanlagen.
 
 ## Nicht modelliert
 
@@ -80,6 +87,8 @@ inductive Ergebnis where
   | befreit
   | offen
   | nichtModelliert
+  /-- Unmögliche Eingabe: ein Erzeuger größer als die Summe. -/
+  | unmoeglich
   deriving DecidableEq, Repr
 
 /-- Die Befreiungen auf das Ergebnis angewandt: feststehende Befreiung schlägt offen. -/
@@ -98,15 +107,17 @@ def befreiung (a : Anlage) (e : Ergebnis) : Ergebnis :=
 @key 20000505/p23a/abs7
 @key 20000505/p23a/abs8 -/
 def abNeu (a : Anlage) : Ergebnis :=
-  if a.summeW ≤ 70000 then .nichtErfasst
+  if a.summeW < a.groessterErzeugerW then .unmoeglich
+  else if a.summeW ≤ 70000 then .nichtErfasst
   else befreiung a
     (if 290000 < a.groessterErzeugerW then .alle 3
      else if 290000 < a.summeW then .offen
      else .alle 5)
 
 /-- § 23a Abs 1 in der Fassung `LWI40014759` (14. Juli 2021 bis 14. Juli 2026): Heizungsanlagen und kombinierte Raumheizungs- und
-Lüftungsanlagen über 20 kW alle zwei Jahre. -/
+Lüftungsanlagen über 20 kW alle zwei Jahre. `summeW` ist hier die Nennwärmeleistung (ohne Kälteerzeuger). -/
 def abAlt (a : Anlage) : Ergebnis :=
+  if a.summeW < a.groessterErzeugerW then .unmoeglich else
   match a.art with
   | .heizung | .heizungLueftung => if a.summeW ≤ 20000 then .nichtErfasst else befreiung a (.alle 2)
   | _ => .nichtErfasst
@@ -124,10 +135,11 @@ def muster (art : Art) (watt : Nat) : Anlage := ⟨art, watt, watt, .nein, .nein
 
 /-- Bis 70 kW erfasst § 23a die Anlage seit 15. Juli 2026 nicht, gleich welcher Art. -/
 theorem whlkg_siebzig_kw_grenze (a : Anlage) (s : Datum) (h1 : Datum.lt s ⟨2021, 7, 14⟩ = false)
-    (h2 : Datum.lt s ⟨2026, 7, 15⟩ = false) (h : a.summeW ≤ 70000) : inspektion s a = .nichtErfasst := by
-  simp [inspektion, h1, h2, abNeu, h]
+    (h2 : Datum.lt s ⟨2026, 7, 15⟩ = false) (h : a.summeW ≤ 70000) (hm : a.groessterErzeugerW ≤ a.summeW) : inspektion s a = .nichtErfasst := by
+  have : ¬ a.summeW < a.groessterErzeugerW := by omega
+  simp [inspektion, h1, h2, abNeu, h, this]
 
-example : inspektion ⟨2026, 12, 29⟩ (muster .klima 70000) = .nichtErfasst := whlkg_siebzig_kw_grenze _ _ (by decide) (by decide) (by decide)
+example : inspektion ⟨2026, 12, 29⟩ (muster .klima 70000) = .nichtErfasst := whlkg_siebzig_kw_grenze _ _ (by decide) (by decide) (by decide) (by decide)
 
 /-- Eine feststehende Befreiung geht vor, gleich wie groß die Anlage ist. -/
 theorem befreiung_entfaellt (a : Anlage) (e : Ergebnis) (h : a.kriterien14b = .ja) : befreiung a e = .befreit := by
@@ -152,7 +164,13 @@ theorem alt_und_neu :
     inspektion ⟨2026, 7, 15⟩ (muster .heizung 20001) = .nichtErfasst := by
   decide
 
-/-- Vor dem 14. Juli 2021 nennt der Text keinen Abstand. -/
+/-- Ein Erzeuger über der Summe ist keine Anlage. -/
+theorem erzeuger_ueber_summe :
+    inspektion ⟨2026, 12, 29⟩ { muster .heizung 100000 with groessterErzeugerW := 100001 } = .unmoeglich ∧
+    inspektion ⟨2025, 1, 1⟩ { muster .heizung 100000 with groessterErzeugerW := 100001 } = .unmoeglich := by
+  decide
+
+/-- Vor dem 14. Juli 2021 rechnet das Modell nicht. -/
 theorem vor_2021_nichts :
     inspektion ⟨2021, 7, 13⟩ (muster .heizung 100000) = .nichtModelliert ∧
     inspektion ⟨2021, 7, 14⟩ (muster .heizung 100000) = .alle 2 := by
