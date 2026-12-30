@@ -36,7 +36,7 @@ In Kärnten braucht Land- und Forstgrund eine Genehmigung. Ausländer brauchen s
 
 ## Nicht im Baum
 
-Ob genehmigt wird, Interessenten, Pfandrechte, Gesellschaftsanteile und Mitbenützungsrechte (§ 13 Abs 1 lit f und g). Österreicher haben außerhalb von Land- und Forstwirtschaft keine Regel.
+Ob genehmigt wird, Interessenten, Pfandrechte, Gesellschaftsanteile und Mitbenützungsrechte (§ 13 Abs 1 lit f und g). Österreicher haben außerhalb von Land- und Forstwirtschaft keine Regel. Auch nicht: Erwerb bei einer Versteigerung, dafür gelten eigene Verfahrensregeln.
 
 ## Was bewiesen ist
 

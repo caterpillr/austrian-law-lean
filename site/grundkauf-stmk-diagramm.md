@@ -44,7 +44,7 @@ In der Steiermark braucht Land- und Forstgrund eine Genehmigung. Bauland braucht
 
 ## Nicht im Baum
 
-Ob genehmigt wird, die Liste der Gemeinden, und das Verfahren beim Erwerb von Todes wegen.
+Ob genehmigt wird, die Liste der Gemeinden, und das Verfahren beim Erwerb von Todes wegen. Auch nicht: Erwerb bei einer Versteigerung, dafür gelten eigene Verfahrensregeln.
 
 ## Was bewiesen ist
 

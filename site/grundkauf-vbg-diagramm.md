@@ -55,7 +55,7 @@ In Vorarlberg braucht Land- und Forstgrund eine Genehmigung, unbebautes Bauland 
 
 ## Nicht im Baum
 
-Ob genehmigt wird, die Kundmachung für Nichtlandwirte (§ 5), Anteile an Firmen und Pfandrechte.
+Ob genehmigt wird, die Kundmachung für Nichtlandwirte (§ 5), Anteile an Firmen und Pfandrechte. Auch nicht: Erwerb bei einer Versteigerung, dafür gelten eigene Verfahrensregeln.
 
 ## Was bewiesen ist
 

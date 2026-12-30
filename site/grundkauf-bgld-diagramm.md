@@ -42,7 +42,7 @@ Wer im Burgenland Grund erwirbt, braucht je nach Grund und Person eine Genehmigu
 
 ## Nicht im Baum
 
-Ob die Genehmigung erteilt wird. Welche Gemeinden Vorbehaltsgemeinden sind, steht in einer Verordnung.
+Ob die Genehmigung erteilt wird. Welche Gemeinden Vorbehaltsgemeinden sind, steht in einer Verordnung. Auch nicht: Erwerb bei einer Versteigerung, dafür gelten eigene Verfahrensregeln.
 
 ## Was bewiesen ist
 

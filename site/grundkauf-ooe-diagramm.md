@@ -45,7 +45,7 @@ In Oberösterreich braucht Land- und Forstgrund beim Kauf oder Geschenk eine Gen
 
 ## Nicht im Baum
 
-Ob genehmigt wird. Die Gründe für die Versagung ändern sich zum 1. Jänner 2027 (LGBl. Nr. 62/2026), die Pflicht und die Frist nicht. Anteile an Gesellschaften.
+Ob genehmigt wird. Die Gründe für die Versagung ändern sich zum 1. Jänner 2027 (LGBl. Nr. 62/2026), die Pflicht und die Frist nicht. Anteile an Gesellschaften. Auch nicht: Erwerb bei einer Versteigerung, dafür gelten eigene Verfahrensregeln.
 
 ## Was bewiesen ist
 

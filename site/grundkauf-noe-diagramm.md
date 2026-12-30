@@ -48,7 +48,7 @@ In Niederösterreich braucht Land- und Forstgrund eine Genehmigung. Ausländer b
 
 ## Nicht im Baum
 
-Ob die Genehmigung erteilt wird, die Kundmachung und Interessenten. Umgehungsgeschäfte zählen wie das umgangene Geschäft.
+Ob die Genehmigung erteilt wird, die Kundmachung und Interessenten. Umgehungsgeschäfte zählen wie das umgangene Geschäft. Auch nicht: Erwerb bei einer Versteigerung, dafür gelten eigene Verfahrensregeln.
 
 ## Was bewiesen ist
 

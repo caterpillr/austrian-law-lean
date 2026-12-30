@@ -590,11 +590,11 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
   - [x] Muss ich Bücher führen und bilanzieren? §§ 189, 221 UGB (`UGB.Rechnungslegung`). Module vorhanden.
 
   **R. Grund und Jagd**
-  - [ ] Grundstück kaufen: Brauche ich eine Genehmigung? Grundverkehrsgesetze der Länder (`BglGVG`, `KGVG`, `NoeGVG`, `OoeGVG`
-    Genehmigung und Ausländer; `TGVG.Pflichten`; `SbgGVG`, `StmkGVG`, `VGVG.Genehmigung`). Module vorhanden, Umfang je Land
-    verschieden (für Salzburg nur die land- und forstwirtschaftlichen Grundstücke); für Wien fehlt ein Modul.
-  - [ ] Wildschaden auf meinem Grund: Wer zahlt, bis wann melden? Jagdgesetze der Länder (`…JagdG.Wildschaden`, `NOeJagdG.Wild`,
-    `OoeJagdG.Wild`, `Jagd.wildschadenErsetzt`). Module vorhanden; Fristen je Land beim Bau prüfen.
+  - [x] Grundstück kaufen: Brauche ich eine Genehmigung? Grundverkehrsgesetze der Länder (`…GVG.DiagrammKauf`, `WrAGEG`).
+    Ein Baum je Land; Wien nur für Ausländer (`WrAGEG.Genehmigung` neu), Salzburg und Steiermark um Bauland und Ausländer
+    ergänzt (`SbgGVG.Bauland`, `StmkGVG.Bauland`).
+  - [x] Wildschaden auf meinem Grund: Wer zahlt, bis wann melden? (`Fragen.DiagrammWildschaden`) Gemeinsames Bild und je
+    eine Tabelle zu Frist und Ausnahmen der neun Länder.
 
   **S. Ergänzungen zu den Themen C und H**
   - [ ] Beschluss der Eigentümergemeinschaft: Kann ich ihn anfechten, bis wann? (zu C) §§ 24, 29 WEG (`WEG.Frist.anfechtungInFrist`,

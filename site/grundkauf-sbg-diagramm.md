@@ -43,7 +43,7 @@ In Salzburg gibt es drei Regeln: Land- und Forstgrund braucht eine Zustimmung, B
 
 ## Nicht im Baum
 
-Ob zugestimmt wird und wie lange Sie bis zur Nutzung Zeit haben. Die 17 Ausnahmen beim Land- und Forstgrund stehen nur in Kurzform, die Baugrundbegriffe nur grob.
+Ob zugestimmt wird und wie lange Sie bis zur Nutzung Zeit haben. Die 17 Ausnahmen beim Land- und Forstgrund stehen nur in Kurzform, die Baugrundbegriffe nur grob. Auch nicht: Erwerb bei einer Versteigerung, dafür gelten eigene Verfahrensregeln.
 
 ## Was bewiesen ist
 

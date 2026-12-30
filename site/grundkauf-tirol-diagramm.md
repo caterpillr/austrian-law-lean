@@ -47,7 +47,7 @@ In Tirol braucht Land- und Forstgrund eine Genehmigung, unbebautes Bauland eine 
 
 ## Nicht im Baum
 
-Ob genehmigt wird, Teilungen, Sacheinlagen und Gesellschaftsanteile.
+Ob genehmigt wird, Teilungen, Sacheinlagen und Gesellschaftsanteile. Auch nicht: Erwerb bei einer Versteigerung, dafür gelten eigene Verfahrensregeln.
 
 ## Was bewiesen ist
 
