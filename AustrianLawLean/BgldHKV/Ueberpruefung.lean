@@ -114,7 +114,8 @@ def wiederkehrendeImFenster (spaetester tag : Datum) : Wertung :=
   else if Datum.le tag b1 then .ja
   else if rechtzeitigMitOderOhneVerschiebung b2 tag = .nein then .nein else .offen
 
-/-- Inbetriebnahme am 1. März 2027: vier Wochen später ist Montag, der 29. März (Ostermontag): offen bis zum Dienstag danach. -/
+/-- Inbetriebnahme am 8. März 2027: vier Wochen später ist Montag, der 5. April; am 6. April ist es zu spät. Unter 12 kW `none`, eine
+Prüfung vor der Inbetriebnahme `offen`. -/
 theorem erstpruefung_grenze :
     erstpruefungRechtzeitig 12000 ⟨2027, 3, 8⟩ ⟨2027, 4, 5⟩ = some .ja ∧
     erstpruefungRechtzeitig 12000 ⟨2027, 3, 8⟩ ⟨2027, 4, 6⟩ = some .nein ∧

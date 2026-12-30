@@ -8,7 +8,7 @@ import AustrianLawLean.Grundlagen.Fassungsstichtag
 Keine Rechtsauskunft. Siehe README.
 
 Gesetz: Kollegialorgane-Sitzungsentschädigungsgesetz (Salzburg), LGBl. Nr. 40/1975, Gesetzesnummer 10000250. Fassung: RIS,
-Stand 30. Dezember 2026 (zuletzt geändert durch LGBl. Nr. 16/2025). Fassungen, die das Modell unterscheidet:
+Stand 30. Dezember 2026 (zuletzt geändert durch LGBl. Nr. 16/2025): § 1 (`LSB40029179`), § 2 (`LSB40029180`). Fassungen, die das Modell unterscheidet:
 
 * § 2 ab 18. 2. 2025 (Abs 4: Auszahlungsbetrag auf volle Cent).
 * § 2 vom 28. 8. 2018 bis 17. 2. 2025 (Abs 4 wortgleich mit 2002: Sitzungsgeld auf den nächsten durch 10 teilbaren Centbetrag).
@@ -27,7 +27,7 @@ Annahmen und Lesarten:
   ob die Rundung auf die Summe mehrerer Tage zielt, sagt der Text nicht). Die Eingabe `tagesgebuehrCent` ist der Betrag für einen Tag.
 * Ob ein Mitglied teilnimmt und nicht nach § 1 Abs 4 ausgeschlossen ist, prüft die Funktion nicht; `ausgeschlossen` ist vorher zu rechnen.
 * „Dienststand“ (§ 1 Abs 4 Z 2 ab 2025) wird als aktives Dienstverhältnis gelesen (Lesart; der Wortlaut sagt es nicht).
-* Der Vergabekontrollsenat ist seit 28. 8. 2018 weder in § 2 Abs 2 lit a noch lit b genannt. Ob er als „sonstiges Kollegialorgan“
+* Der Vergabekontrollsenat ist seit 28. 8. 2018 weder in § 2 Abs 2 lit a noch lit b genannt. Ob er als ‚sonstiges Kollegialorgan‘
   (65 v.H.) gilt, ist offen; die Funktion gibt dafür `none`.
 * Ein Richter als Vorsitzender: § 2 Abs 3 Satz 2 nennt „Mitglieder, die dem richterlichen Stand angehören und als solche zu Mitgliedern
   bestellt worden sind“; „eine Erhöhung nach dem ersten Satz findet nicht statt“. Die Vorsitzenden sind Mitglieder, deshalb gilt 200 v.H.
@@ -35,7 +35,7 @@ Annahmen und Lesarten:
   Grundverkehrslandeskommission (statt des Sitzungsgeldes eine Entschädigung nach dem Grundverkehrsgesetz) und der dem Richterstand
   angehörende Vorsitzende (Stellvertreter) des Vergabekontrollsenates (Landesvergabegesetz): `none`.
 * Die Grundverkehrskommissionen nennt § 2 Abs 2 lit a nicht (dort nur die Grundverkehrslandeskommission). Lesart: Sie sind eine
-  „andere Landesbehörde“ nach lit b (100 v.H.).
+  ‚andere Landesbehörde‘ nach lit b (100 v.H.).
   Wie der Landesagrarsenat zu behandeln ist, nennt der Text nicht; hier wie die übrigen Behörden (Lesart).
 
 Rechtsprechung: im RIS nach dem Titel des Gesetzes gesucht (Justiz, Vwgh, Lvwg, Vfgh, 30. 12. 2026): keine Treffer in den
@@ -46,7 +46,7 @@ Befunde:
   neu gefasst; Abs 1, 3 und 5 blieben gleich. Am 28. 8. 2018 änderte sich nur lit a (Vergabekontrollsenat). `kosb_grenze_2025`
   zeigt die Änderung am Tag.
 * Wer im Ruhestand ist (kein Dienststand), ist seit 18. 2. 2025 nach § 1 Abs 4 Z 2 nicht ausgeschlossen (Z 1, der Bezug nach
-  bezügerechtlichen Regelungen des Landes oder Bundes, kann trotzdem greifen), vorher schon, sofern „Bediensteten des Landes“ auch
+  bezügerechtlichen Regelungen des Landes oder Bundes, kann trotzdem greifen), vorher schon, sofern ‚Bedienstete des Landes‘ auch
   Ruheständler umfasst (Lesart; `kosb_ausschluss_vorher`, `kosb_ausschluss_nachher`).
 * Richter als Vorsitzende bekommen 200 v.H. ohne Drittel (`kosb_richter_vorsitz`), außer bei den Grundverkehrskommissionen, der
   Grundverkehrslandeskommission und dem Vergabekontrollsenat.
