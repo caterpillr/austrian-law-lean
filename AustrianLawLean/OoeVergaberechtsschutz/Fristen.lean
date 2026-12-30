@@ -31,7 +31,8 @@ Mutwillensstrafe hat keine Datumseingabe: § 21 steht seit 21. Dezember 2006 in 
 
 ## Lesarten
 
-* **Antragstag** ist der Tag der Einbringung oder der Postaufgabe (Postlauf, § 33 Abs 3 AVG, über § 17 VwGVG).
+* **Antragstag** ist der Tag der Einbringung oder der Postaufgabe (Postlauf, § 33 Abs 3 AVG, über § 17 VwGVG). Elektronisch außerhalb der kundgemachten Amtsstunden
+  Eingebrachtes gilt erst mit deren Wiederbeginn als eingebracht (so für Tirol LVwG Tirol, LVwG-2023/S1/1681-5).
 * **Entscheidung = Absendung** (§ 20): Ausdrücklich sagt das nur § 20 Abs 2 für die einstweilige Verfügung; für Abs 1 und 3 wird
   dasselbe gelesen.
 * **Verschiebung am freien Tag** nach § 33 Abs 2 AVG (`Fristende.endeAvgOderArt5`); wo AVG und Art 5 EuFrÜb nicht auf denselben Tag
@@ -44,8 +45,10 @@ Mutwillensstrafe hat keine Datumseingabe: § 21 steht seit 21. Dezember 2006 in 
 
 ## Rechtsprechung
 
-Abfragen über den Reader am 30. Dezember 2026 nach dem Gesetzestitel (Vwgh, Vfgh, Lvwg): kein Rechtssatz gefunden. Das ist keine
-erschöpfende Suche; die Lesarten sind solche des Modells.
+Abfragen am 30. Dezember 2026 nach dem Gesetzestitel: ‚Vergaberechtsschutzgesetz 2006‘ Vwgh 11 Treffer, Lvwg 4 (ab 2014), Vfgh 0;
+Vorgänger ‚Oö. Vergabenachprüfungsgesetz‘ Vwgh 12, Lvwg 0, Vfgh 2.
+Die Trefferlisten sind nur nach Schlagworten durchgesehen, die meisten Entscheidungen nicht gelesen; das ist keine
+erschöpfende Suche. Die Lesarten sind, wo nichts anderes steht, solche des Modells.
 
 ## Befunde
 

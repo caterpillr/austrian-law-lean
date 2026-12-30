@@ -31,7 +31,8 @@ verbliebenen Bieter mit Z 2 und einer früheren Bekanntgabe gibt es daher kein E
 
 ## Lesarten
 
-* **Antragstag** ist der Tag der Einbringung oder der Postaufgabe (Postlauf, § 33 Abs 3 AVG, über § 17 VwGVG).
+* **Antragstag** ist der Tag der Einbringung oder der Postaufgabe (Postlauf, § 33 Abs 3 AVG, über § 17 VwGVG). Elektronisch außerhalb der kundgemachten Amtsstunden
+  Eingebrachtes gilt erst mit deren Wiederbeginn als eingebracht (so für Tirol LVwG Tirol, LVwG-2023/S1/1681-5).
 * **Entscheidung = Absendung** (§ 23): Ausdrücklich sagt das nur § 23 Abs 2; für Abs 1 und 3 wird dasselbe gelesen.
 * **Verschiebung am freien Tag** nach § 33 Abs 2 AVG (`Fristende.endeAvgOderArt5`).
 * **§ 21 Abs 7 Satz 2** („Abweichend davon“): Die 30 Tage gelten nur in den beiden genannten Fällen; ein nicht verbliebener Bieter mit
@@ -44,8 +45,14 @@ verbliebenen Bieter mit Z 2 und einer früheren Bekanntgabe gibt es daher kein E
 
 ## Rechtsprechung
 
-Abfragen über den Reader am 30. Dezember 2026 nach dem Gesetzestitel (Vwgh, Vfgh, Lvwg): kein Rechtssatz gefunden. Das ist keine
-erschöpfende Suche; die Lesarten sind solche des Modells.
+Abfragen am 30. Dezember 2026 nach ‚Tiroler Vergabenachprüfungsgesetz‘ (2018 und 2006): Vwgh 34 Treffer, Lvwg 39, Vfgh 2.
+
+* LVwG Tirol 10. 7. 2023, LVwG-2023/S1/1681-5: Ein im elektronischen Rechtsverkehr außerhalb der kundgemachten Amtsstunden
+  eingebrachter Nachprüfungsantrag gilt erst mit deren Wiederbeginn als eingebracht; die Aufgabe zur Post hätte die Frist gewahrt. Der
+  Fall betraf die Anfechtung der Ausschreibung (nicht modelliert); für den Antragstag gilt dasselbe in diesem Modell.
+
+Die Trefferlisten sind nur nach Schlagworten durchgesehen, die meisten Entscheidungen nicht gelesen; das ist keine
+erschöpfende Suche. Die Lesarten sind, wo nichts anderes steht, solche des Modells.
 
 ## Befunde
 
