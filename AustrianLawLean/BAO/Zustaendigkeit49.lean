@@ -24,6 +24,9 @@ Zitate:
 * **§ 57 Abs 1:** „Ein Finanzamt kann aus Gründen der Zweckmäßigkeit, insbesondere zur Vereinfachung oder Beschleunigung des Verfahrens, die
   Erhebung einer Abgabe auf das andere Finanzamt mit Bescheid befristet oder unbefristet übertragen, sofern nicht überwiegende Interessen der
   Partei entgegenstehen.“
+* **§ 57 Abs 4 BAO** (BGBl. I Nr. 129/2026, § 323 Abs 93 BAO, ab 1. Jänner 2027; die RIS-Gesamtfassung zeigte das am 30. Dezember 2026 noch nicht, gelesen ist die Kundmachung; Art 13 Z 4): *Das aufgrund eines Bescheides gemäß Abs. 1 oder 2 zuständige Finanzamt kann auf Antrag oder von Amts wegen den Bescheid gemäß Abs. 1 oder 2, der zu seiner Zuständigkeit geführt hat, aufheben, wenn die Gründe für die Übertragung der Zuständigkeit weggefallen sind.*
+* **§ 48 Abs 1 Satz 1 BAO ab 2027** (Art 13 Z 1): Statt „für Zwecke der Festsetzung von Beschwerdezinsen (§ 205a) oder“ heißt es „zum Zweck“: der Antrag dient nur noch der Aussetzung der Einhebung (§ 212a).
+* **§ 63 Abs 1 und 2 BAO ab 2027** (Art 13 Z 5): In Z 10 entfällt „im Zeitraum der Fixpreisphase gemäß § 9 Z 1 NEHG 2022,“, Z 11 nennt § 7 CBAM-VG 2023, neu ist Z 12 *die Vollziehung der in § 49 Abs. 2 des Emissionszertifikategesetzes 2011 – EZG 2011, BGBl. I Nr. 118/2011 in der Fassung des Bundesgesetzes BGBl. I Nr. 196/2023, genannten Aufgaben durch das Amt für den nationalen Emissionszertifikatehandel.* Abs 2 Satz 2 nennt neben dem Altlastenbeitrag auch die Vollziehung des CO2-Grenzausgleichssystems.
 * **§ 58 Satz 1:** „Die Zuständigkeit des einen Finanzamtes endet in dem Zeitpunkt, in dem das andere Finanzamt von den seine Zuständigkeit
   begründenden Voraussetzungen Kenntnis erlangt.“
 * **§ 58 Satz 3:** „Solange er nicht verständigt worden ist, kann er Anbringen an jedes Finanzamt richten.“
@@ -110,6 +113,22 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
     @key p48/abs1, p48/abs1/z1, p48/abs1/z2, p48/abs1/s1 -/
 def antragsbescheid (antrag streitbeilegungsbeschwerde verstaendigungAndereGrundlage sachverhaltVerwirklicht : Bool) : Bool :=
   antrag && (streitbeilegungsbeschwerde || (verstaendigungAndereGrundlage && sachverhaltVerwirklicht))
+
+/-- Wozu der Antrag nach § 48 Abs 1 dient. -/
+inductive Zweck48 where
+  | beschwerdezinsen
+  | aussetzung
+  deriving DecidableEq, Repr
+
+/-- § 48 Abs 1: Nennt der Absatz den Zweck? Bis 2026 Beschwerdezinsen (§ 205a) oder Aussetzung (§ 212a), ab 2027 nur
+    die Aussetzung. -/
+def zweckGenannt (tag : Datum) : Zweck48 → Bool
+  | .aussetzung => true
+  | .beschwerdezinsen => Datum.lt tag ⟨2027, 1, 1⟩
+
+theorem bao_zweck48 :
+    zweckGenannt ⟨2026, 12, 31⟩ .beschwerdezinsen = true ∧ zweckGenannt ⟨2027, 1, 1⟩ .beschwerdezinsen = false ∧
+    zweckGenannt ⟨2027, 1, 1⟩ .aussetzung = true := by decide
 
 /-- § 48 Abs 2: Feststellung der Einigung, abschließenden Entscheidung oder des Schiedsergebnisses von Amts wegen, solange noch kein
     Erkenntnis des Verwaltungsgerichts vorliegt.
@@ -353,6 +372,15 @@ inductive Amtswechsel where
   | anderes
   deriving DecidableEq, Repr
 
+/-- § 57 Abs 4 (ab 2027): Kann das aufgrund der Übertragung zuständige Finanzamt den Übertragungsbescheid aufheben?
+    Nur, wenn die Gründe weggefallen sind, dann im Ermessen (`offen`); sonst nein. Vor 2027 gibt es Abs 4 nicht (`none`). -/
+def uebertragungAufheben (tag : Datum) (gruendeWeggefallen : Bool) : Option Wertung :=
+  if Datum.lt tag ⟨2027, 1, 1⟩ then none else some (if gruendeWeggefallen then .offen else .nein)
+
+theorem bao_uebertragung_aufheben :
+    uebertragungAufheben ⟨2027, 1, 1⟩ true = some .offen ∧ uebertragungAufheben ⟨2027, 1, 1⟩ false = some .nein ∧
+    uebertragungAufheben ⟨2026, 12, 31⟩ true = none := by decide
+
 /-- § 57 Abs 3 und § 58 Satz 1: Bei Übertragung geht die Zuständigkeit mit der Bekanntgabe des Bescheids über (§ 58 gilt nicht),
     sonst mit der Kenntnis des anderen Amtes von den Voraussetzungen.
     @key p57/abs3, p58/t1/satz1 -/
@@ -503,6 +531,8 @@ inductive ZollAufgabe where
   | emissionszertifikate (inFixpreisphase : Bool)
   /-- Z 11: CO2-Grenzausgleich. -/
   | co2Grenzausgleich
+  /-- Z 12 (ab 2027): Aufgaben nach § 49 Abs 2 EZG 2011. -/
+  | emissionszertifikategesetz
   deriving DecidableEq, Repr
 
 /-- Die Abgabe oder Aufgabe, um die es geht (§§ 60 bis 63). -/
@@ -570,19 +600,22 @@ inductive Aufgabe where
   | zoll (z : ZollAufgabe)
   deriving DecidableEq, Repr
 
-/-- § 63 Abs 1: Ist es eine Aufgabe, die das Zollamt nach Z 1 bis 11 hat? Eine Z mit ‚soweit nicht‘ oder Zeitraum gilt nur ohne die
-    Einschränkung.
+/-- § 63 Abs 1: Ist es eine Aufgabe, die das Zollamt nach Z 1 bis 12 hat? Eine Z mit ‚soweit nicht‘ oder Zeitraum gilt nur ohne
+    die Einschränkung. Ab 2027 gilt Z 10 ohne die Fixpreisphase und gibt es Z 12.
     @key p63/abs1/satz1, p63/abs1/z1, p63/abs1/z2, p63/abs1/z3, p63/abs1/z4, p63/abs1/z5, p63/abs1/z6, p63/abs1/z7, p63/abs1/z8, p63/abs1/z9,
     @key p63/abs1/z10, p63/abs1/z11 -/
-def zollamtAufgabe : ZollAufgabe → Bool
+def zollamtAufgabe (tag : Datum) : ZollAufgabe → Bool
   | .marktordnung andere => !andere
   | .tnrsg bmf | .tabakmonopol bmf => !bmf
-  | .emissionszertifikate fix => fix
+  | .emissionszertifikate fix => fix || !Datum.lt tag ⟨2027, 1, 1⟩
+  | .emissionszertifikategesetz => !Datum.lt tag ⟨2027, 1, 1⟩
   | _ => true
 
-/-- § 63 Abs 2: Jungholz und Mittelberg gehören außer beim Altlastenbeitrag nicht zum Zollamt Österreich.
+/-- § 63 Abs 2: Jungholz und Mittelberg gehören nicht zum Zollamt Österreich, außer beim Altlastenbeitrag und ab 2027 auch
+    beim CO2-Grenzausgleichssystem.
     @key p63/abs2 -/
-def imZollgebiet (jungholzOderMittelberg : Bool) (z : ZollAufgabe) : Bool := !jungholzOderMittelberg || z = .altlasten
+def imZollgebiet (tag : Datum) (jungholzOderMittelberg : Bool) (z : ZollAufgabe) : Bool :=
+  !jungholzOderMittelberg || z = .altlasten || (z = .co2Grenzausgleich && !Datum.lt tag ⟨2027, 1, 1⟩)
 
 /-- § 61 Abs 1 Z 5 bis 8 (für § 60 Abs 2 Z 5). -/
 def istZiffer5Bis8 (p : Pflichtiger) : Bool :=
@@ -605,7 +638,7 @@ def amt (tag : Datum) (p : Pflichtiger) (jungholzOderMittelberg : Bool) (a : Auf
     let nachGroesse : Option Einrichtung :=
       (grossbetrieb tag p).map fun g => if g then .finanzamtGrossbetriebe else .finanzamtOesterreich
     match a with
-    | .zoll z => if zollamtAufgabe z && imZollgebiet jungholzOderMittelberg z then some .zollamt else none
+    | .zoll z => if zollamtAufgabe tag z && imZollgebiet tag jungholzOderMittelberg z then some .zollamt else none
     | .allgemein | .abzugsteuern | .kontrolleAufzeichnungen18a => nachGroesse
     | .anzeigeOderUid keine => if keine && istZiffer5Bis8 p then some .finanzamtOesterreich else nachGroesse
     | .voelkerrechtlicheRueckzahlung | .kestRueckzahlung | .koestPensionskassenAusland | .mittelstandsfinanzierung
@@ -651,8 +684,14 @@ theorem bao_zollamt :
     amt ⟨2026, 3, 1⟩ musterPflichtiger false (.zoll (.tnrsg true)) = none ∧
     amt ⟨2026, 3, 1⟩ musterPflichtiger false (.zoll (.tabakmonopol false)) = some .zollamt ∧
     amt ⟨2026, 3, 1⟩ musterPflichtiger false (.zoll (.emissionszertifikate false)) = none ∧
-    zollamtAufgabe .co2Grenzausgleich = true ∧ imZollgebiet false .zollrecht = true ∧ imZollgebiet true .zollrecht = false ∧
-    imZollgebiet true .altlasten = true := by decide
+    zollamtAufgabe ⟨2026, 3, 1⟩ .co2Grenzausgleich = true ∧ imZollgebiet ⟨2026, 3, 1⟩ false .zollrecht = true ∧
+    imZollgebiet ⟨2026, 3, 1⟩ true .zollrecht = false ∧ imZollgebiet ⟨2026, 3, 1⟩ true .altlasten = true ∧
+    imZollgebiet ⟨2026, 12, 31⟩ true .co2Grenzausgleich = false ∧ imZollgebiet ⟨2027, 1, 1⟩ true .co2Grenzausgleich = true ∧
+    zollamtAufgabe ⟨2026, 12, 31⟩ (.emissionszertifikate false) = false ∧
+    zollamtAufgabe ⟨2027, 1, 1⟩ (.emissionszertifikate false) = true ∧
+    zollamtAufgabe ⟨2026, 12, 31⟩ .emissionszertifikategesetz = false ∧
+    zollamtAufgabe ⟨2027, 1, 1⟩ .emissionszertifikategesetz = true ∧
+    amt ⟨2027, 1, 1⟩ musterPflichtiger true (.zoll .co2Grenzausgleich) = some .zollamt := by decide
 
 /-- § 61 Abs 7: Änderungen in der Liste der Bauvereinigungen sind innerhalb einer Woche zu übermitteln. Ist die Übermittlung
     rechtzeitig?

@@ -31,6 +31,8 @@ Zitate:
 * **§ 307 Abs 1 BAO:** „Mit dem die Wiederaufnahme des Verfahrens bewilligenden oder verfügenden Bescheid ist unter
   gleichzeitiger Aufhebung des früheren Bescheides die das wiederaufgenommene Verfahren abschließende Sachentscheidung zu
   verbinden.“ „Dies gilt nur, wenn dieselbe Abgabenbehörde zur Erlassung beider Bescheide zuständig ist.“
+* **§ 307 Abs 2 BAO** (BGBl. I Nr. 129/2026 (§ 323 Abs 93 BAO), ab 1. Jänner 2027; die RIS-Gesamtfassung zeigte das am 30. Dezember 2026 noch nicht, gelesen ist die Kundmachung; Art 13 Z 22): derselbe Wortlaut wie § 299 Abs 2a, mit dem „die Wiederaufnahme des Verfahrens bewilligenden oder verfügenden Bescheid“ und dem früheren Bescheid; gerechnet von `Aufhebung299.fristlaufGleichzeitig`.
+* **§ 300 Abs 1 BAO ab 2027** (Art 13 Z 21): statt „§ 262 Abs. 2 bis 4“ verweist der Satz auf „§ 262 Abs. 2 bis 5“.
 * **§ 307 Abs 3 BAO:** „Durch die Aufhebung des die Wiederaufnahme des Verfahrens bewilligenden oder verfügenden
   Bescheides tritt das Verfahren in die Lage zurück, in der es sich vor seiner Wiederaufnahme befunden hat.“
 
@@ -98,7 +100,7 @@ structure Beschwerdestand where
   vorlageAm : Option Tag
   /-- Einbringung einer Vorlageerinnerung (§ 264 Abs 6). -/
   erinnerungAm : Option Tag
-  /-- Fall des § 262 Abs 2 bis 4: Es ergeht keine Beschwerdevorentscheidung. -/
+  /-- Fall des § 262 Abs 2 bis 4 (ab 2027: Abs 2 bis 5): Es ergeht keine Beschwerdevorentscheidung. -/
   keineBveNach262 : Bool
   /-- Tag, an dem das Verwaltungsgericht die Beschwerde erledigt hat; `none`: noch anhängig. -/
   erledigtAm : Option Tag
