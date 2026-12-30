@@ -21,15 +21,15 @@ theorem frage_gvg_haftung_2026 :
     paragraf1Erlaubt ⟨2024, 6, 1⟩ .beschraenkt .unbeschraenkt = .nein := by
   decide
 
-/-- **Frage:** Stimmen in Österreich in Ihrer Generalversammlung 60 von 90 abgegebenen Stimmen für die Verschmelzung. Reicht das, wenn kein Revisor sich dagegen ausgesprochen hat?
-    **Antwort:** Ja. Zwei Drittel genau reichen für den Beschluss (§ 2 Abs 1). Hat der Revisor sich dagegen ausgesprochen, braucht es zusätzlich eine zweite Versammlung mit mindestens einem Monat Abstand (§ 2 Abs 2); und die Genossenschaft der anderen Seite muss ebenfalls beschließen. Mit 59 Ja-Stimmen von 90 reicht es nicht. Ob Enthaltungen zu den abgegebenen Stimmen zählen, regelt das Gesetz nicht; hier ist angenommen, dass sie nicht zählen.
+/-- **Frage:** In Österreich stimmen in Ihrer Generalversammlung 60 von 90 abgegebenen Stimmen für die Verschmelzung, und der Revisor hat sich nicht dagegen ausgesprochen. Reicht das?
+    **Antwort:** Ja, genau zwei Drittel genügen (§ 2 Abs 1), 59 von 90 genügen nicht. Ob Enthaltungen mitzählen, regelt das Gesetz nicht. Hat der Revisor sich dagegen ausgesprochen, braucht es eine zweite Versammlung mit mindestens einem Monat Abstand (§ 2 Abs 2). Auch die andere Genossenschaft muss beschließen.
     -/
 theorem frage_gvg_zwei_drittel :
     zweiDrittel 60 90 = some .ja ∧ zweiDrittel 59 90 = some .nein := by
   decide
 
 /-- **Frage:** Ihre Genossenschaft in Österreich wurde von einer anderen übernommen, und Sie wurden zur Generalversammlung darüber zu Unrecht nicht zugelassen. Dürfen Sie die neue Mitgliedschaft kündigen?
-    **Antwort:** Ja (§ 9 Abs 1 Z 2). Wer nicht erschienen ist, kann kündigen, wenn er zu Unrecht nicht zugelassen wurde oder die Versammlung nicht gehörig berufen oder der Gegenstand nicht gehörig angekündigt war. Ohne einen dieser Mängel nein. Hat eine Versammlung aus abgeordneten Genossenschaftern beschlossen, kann jeder Genossenschafter kündigen (§ 9 Abs 2). Wer schon vorher Mitglied der übernehmenden Genossenschaft war, hat dieses Recht nicht.
+    **Antwort:** Ja (§ 9 Abs 1 Z 2), außer Sie waren schon vorher Mitglied der übernehmenden Genossenschaft. Kündigen Sie schriftlich bei der übernehmenden Genossenschaft, binnen eines Monats ab Zugang der Mitteilung und höchstens sechs Monate nach der Eintragung (§ 9 Abs 3). Ohne einen der im Gesetz genannten Mängel dürfen Sie als nicht Erschienener nicht kündigen, anders bei einer Versammlung von Abgeordneten (Abs 2).
     -/
 theorem frage_gvg_nichtzugelassen :
     kuendigungsrecht ⟨true, false, false, false, true, false, false⟩ = true ∧
@@ -38,7 +38,7 @@ theorem frage_gvg_nichtzugelassen :
   decide
 
 /-- **Frage:** Die Mitteilung des Vorstands ist Ihnen in Österreich am 15. März 2026 zugegangen, die Verschmelzung wurde am 1. Februar 2026 eingetragen. Können Sie am 16. April 2026 noch kündigen?
-    **Antwort:** Nein. Die Monatsfrist seit dem Zugang der Mitteilung ist am 15. April abgelaufen (§ 9 Abs 3). Am 15. April 2026 wäre die Kündigung noch rechtzeitig gewesen, weil die Frist von sechs Monaten seit der Eintragung später endet.
+    **Antwort:** Nein, die Monatsfrist seit dem Zugang ist am 15. April abgelaufen (§ 9 Abs 3). Am 15. April 2026 wäre die Kündigung noch rechtzeitig gewesen, weil die sechs Monate seit der Eintragung später enden. Kündigen Sie schriftlich bei der übernehmenden Genossenschaft und heben Sie den Nachweis auf.
     -/
 theorem frage_gvg_kuendigungsfrist :
     kuendigungRechtzeitig ⟨2026, 3, 15⟩ ⟨2026, 2, 1⟩ ⟨2026, 4, 16⟩ = .nein ∧

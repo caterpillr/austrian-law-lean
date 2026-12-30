@@ -452,6 +452,7 @@ import AustrianLawLean.Alltagsfristen.HeimAufG
 import AustrianLawLean.Alltagsfristen.IO
 import AustrianLawLean.Alltagsfristen.KBGG
 import AustrianLawLean.Alltagsfristen.KKBBG
+import AustrianLawLean.Alltagsfristen.KrntHSchG
 import AustrianLawLean.Alltagsfristen.KrntLPMG
 import AustrianLawLean.Alltagsfristen.KSchG
 import AustrianLawLean.Alltagsfristen.KtnFLG
@@ -463,6 +464,7 @@ import AustrianLawLean.Alltagsfristen.NoeMSchLG
 import AustrianLawLean.Alltagsfristen.NOePPAG
 import AustrianLawLean.Alltagsfristen.NOeWVTriesting
 import AustrianLawLean.Alltagsfristen.OoeAbgG
+import AustrianLawLean.Alltagsfristen.OoeHSchG
 import AustrianLawLean.Alltagsfristen.OoeVaeKG
 import AustrianLawLean.Alltagsfristen.RPflG
 import AustrianLawLean.Alltagsfristen.SbgHebV
@@ -864,6 +866,7 @@ import AustrianLawLean.AUeG.Pflichten
 import AustrianLawLean.AUeG.Vereinbarung
 import AustrianLawLean.Aufbewahrung.DiagrammDarfDasWeg
 import AustrianLawLean.Aufbewahrung.FMG1999
+import AustrianLawLean.Aufbewahrung.StHSchG
 import AustrianLawLean.Aufbewahrung.Uebersicht
 import AustrianLawLean.AUG.Verfahren
 import AustrianLawLean.AuslBG.Punkte

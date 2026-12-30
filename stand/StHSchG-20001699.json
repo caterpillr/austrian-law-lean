@@ -102,6 +102,34 @@
       "dateien": [
         "AustrianLawLean/StmkHSchG/Hinweisgeber.lean"
       ]
+    },
+    {
+      "kurz": "StHSchG",
+      "gesetzesnummer": "20001699",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40029378",
+      "hash": "sha256:2b60a5151401da2cf206151d10aa24f6d84956d5c0ccd424eb7269c4f4d6ce6b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkHSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "StHSchG",
+      "gesetzesnummer": "20001699",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40029380",
+      "hash": "sha256:61f5e85e2d94ba730148d65c357efb3a10184e2ea0c5c907df5e002eabb0f200",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkHSchG/Hinweisgeber.lean"
+      ]
     }
   ]
 }

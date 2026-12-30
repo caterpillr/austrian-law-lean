@@ -74,6 +74,48 @@
       "dateien": [
         "AustrianLawLean/KrntHSchG/Hinweisgeber.lean"
       ]
+    },
+    {
+      "kurz": "K-HSchG",
+      "gesetzesnummer": "20000454",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40020709",
+      "hash": "sha256:8018be6840b7263cc1ded53262671bf9c11f2e33ecd81c3588a6c92e90bb596d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KrntHSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "K-HSchG",
+      "gesetzesnummer": "20000454",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40017051",
+      "hash": "sha256:defcc812f99a86de966c1ff39c93d06756183bf8c0363b6b0ba9ba2dc4b62e63",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KrntHSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "K-HSchG",
+      "gesetzesnummer": "20000454",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40017052",
+      "hash": "sha256:0a7362c0350511d2dd4c3d2b38cd053695ff3885ffd3391df343244fd1749525",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KrntHSchG/Hinweisgeber.lean"
+      ]
     }
   ]
 }

@@ -9,6 +9,8 @@ Fassung: RIS, Landesrecht Kärnten, Gesetzesnummer 20000454, Stand 30. Dezember 
 §§ 10 und 14 gelten unverändert seit 11. November 2022; § 17 Abs 3 hat die Fassung vom 18. November 2025 (`LKT40020710`), die
 frühere Fassung (11. November 2022 bis 17. November 2025) ist nicht gelesen.
 
+Fassung: Gesetzesnummer `20000454`, § 2 (`LKT40020709`), § 3 (`LKT40017051`), § 4 (`LKT40017052`).
+
 Zitate (Auszüge, im RIS geprüft):
 * § 7 Abs 1 lit b (`LKT40017055`): „mit Ausnahme von Gemeinden mit weniger als 10.000 Einwohnern oder weniger als 50 Dienstnehmern“.
 * § 10 Abs 2 (`LKT40017058`): „Das Einlangen einer Meldung ist binnen sieben Tagen ab ihrem Einlangen schriftlich zu bestätigen.“
@@ -18,6 +20,10 @@ Zitate (Auszüge, im RIS geprüft):
 * § 19 Abs 1 (`LKT40017067`): „mit einer Geldstrafe bis zu 5.000,- Euro, im Wiederholungsfall bis zu 10.000.- Euro“.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+**Abgrenzung zum Bund:** Ein privater Arbeitgeber, der nicht zu den hier genannten Rechtsträgern gehört, und Bundesstellen fallen nicht unter
+dieses Landesgesetz; für sie gilt das HinweisgeberInnenschutzgesetz (HSchG) des Bundes (§ 2 und § 3 Abs 1: Unternehmen und juristische Personen
+des öffentlichen Sektors, siehe `HSchG`).
 
 ## Geltungsbeginn
 
@@ -50,12 +56,15 @@ Abgefragt am 30. Dezember 2026 über den Titel des Gesetzes (Vwgh, Lvwg, Vfgh): 
 ## Nicht modelliert
 
 § 2 (Geltungsbereich, Abs 4 Landesvorrang, Abs 6 Ausnahmen für Verschlusssachen, Anwaltsgeheimnis, Beratungsgeheimnis, Strafprozess),
-§ 3 (Begriffe), § 4 (Schutzvoraussetzungen: eine Wertung), § 5 (Vertraulichkeit), § 6 und § 6a (Dokumentation und Offenlegung: die
+§ 3 (Begriffe), § 4 Abs 2 (Meldung an die Union), § 5 (Vertraulichkeit), § 6 und § 6a (Dokumentation und Offenlegung: die
 Folgemaßnahmen der Stelle sind nicht als Eingabe geführt), § 8 und § 12 (Zugang), § 9 und § 13 (Anforderungen an die Kanäle), § 11 (Leiter
-der externen Meldestelle, Bestellung, Ruhen), § 14 Abs 1 bis 6 und 8 bis 10 (externe Bestätigung nach Abs 4, Folgemaßnahmen, Weiterleitung), § 15 (Informationspflicht), § 16 (Evaluierung), § 17 Abs 1, 2, 4 und 5 (Vergeltung und ihr Kreis; nach Abs 5 nicht für Benachteiligungsverbote anderer Gesetze),
+der externen Meldestelle, Bestellung, Ruhen), § 14 Abs 1 bis 3, 5, 6 und 8 bis 10 (Folgemaßnahmen, Weiterleitung), § 15 (Informationspflicht), § 16 (Evaluierung), § 17 Abs 1, 4 und 5 (Verbot der Vergeltung und geschützte Personen; nach Abs 5 nicht für Benachteiligungsverbote anderer Gesetze),
 § 18 (Beweislast, Haftungsbefreiung), § 19 Abs 2 (Versuch), § 20 (Datenschutz, Aufbewahrung ‚so lange … erforderlich‘ ohne feste Frist), § 21 (Verweisungen),
 § 22 (eigener Wirkungsbereich). § 23 Abs 3 (Einrichtung binnen zwei Monaten) liegt vor 2026 und ist nicht mehr zu prüfen.
 
+@nicht-modelliert 20000454/p2/abs1-4: Sachlicher Geltungsbereich (Unionsrechtsbereiche); geht als Wertung in `schutzberechtigt` ein
+@nicht-modelliert 20000454/p2/abs6-8: Ausnahmen vom Geltungsbereich, Personenbezeichnungen und Auslegungsregel
+@nicht-modelliert 20000454/p4/abs2: Meldung an Stellen der Union unter den gleichen Voraussetzungen
 @nicht-modelliert 20000454/p7/abs2: Heranziehung Dritter als Organisationsfrage, ohne Folge für die gerechneten Fristen und die Pflicht
 @nicht-modelliert 20000454/p7/abs3: Einrichtung der Organisationseinheit nach Organisations- und Arbeitsrecht
 @nicht-modelliert 20000454/p7/abs4: Zuweisung der internen Stelle des Landes an das Amt der Landesregierung; die Pflicht des Landes steht in Abs 1
@@ -63,17 +72,21 @@ der externen Meldestelle, Bestellung, Ruhen), § 14 Abs 1 bis 6 und 8 bis 10 (ex
 @nicht-modelliert 20000454/p10/abs1: Aufgaben der Stelle ohne Frist und Schwelle
 @nicht-modelliert 20000454/p10/abs3: Ersuchen um weitere Angaben ohne Frist
 @nicht-modelliert 20000454/p14/abs1-3: Aufgaben, Weiterleitung eingelangter Meldungen und Schulung, ohne die hier gerechnete Rückmeldefrist
-@nicht-modelliert 20000454/p14/abs4: externe Bestätigung mit Ausnahmen; offen für eine Vertiefung
 @nicht-modelliert 20000454/p14/abs5-6: Prüfung der Meldung und Geheimnisschutz als Verfahrensregeln
 @nicht-modelliert 20000454/p14/abs8-10: Mitteilung des Ergebnisses, Weiterleitung und Unterstützung ohne Frist in Tagen
-@nicht-modelliert 20000454/p17@LKT40020710/abs1-2: Verbot und Geltungsbereich der Vergeltungsmaßnahmen (Wertungen)
+@nicht-modelliert 20000454/p17@LKT40020710/abs1: Verbot der Vergeltungsmaßnahmen und sein Katalog (Wertungen)
 @nicht-modelliert 20000454/p17@LKT40020710/abs4-5: Personenkreis und Vorrang anderer Benachteiligungsverbote
 @nicht-modelliert 20000454/p19/abs2: Strafbarkeit des Versuchs ohne Betrag
+
+## Mutationstest (Nacharbeit)
+
+`tools/mutiere.py` über die geänderten Funktionen: Der einzige Überlebende vertauscht die Argumente von `Wertung.und` in `schutzberechtigt`
+(kommutativ, gleichwertig).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 7, 10, 14, 17 Abs 3, 19 K-HSchG | `krnt_gemeinde_grenze`, `krnt_rueckmeldung_grenze`, `krnt_bestaetigung_karfreitag`
+-- Modultabelle: §§ 4, 7, 10, 14, 17 Abs 2 und 3, 19 K-HSchG | `krnt_gemeinde_grenze`, `krnt_rueckmeldung_grenze`, `krnt_bestaetigung_karfreitag`
 
 namespace AustrianLawLean.KrntHSchG.Hinweisgeber
 
@@ -217,6 +230,117 @@ theorem krnt_extern_nicht_geregelt :
     externeRueckmeldungEnde ⟨⟨2026, 3, 2⟩, true⟩ .nein = none ∧
     externeRueckmeldungEnde ⟨⟨2021, 3, 2⟩, false⟩ .nein = none := by decide +kernel
 
+/-! ## Externe Eingangsbestätigung -/
+
+/-- § 14 Abs 4: Das Einlangen der Meldung bei der externen Meldestelle ist binnen sieben Tagen zu bestätigen, außer die hinweisgebende Person hat sich
+    ausdrücklich dagegen ausgesprochen (`verzicht`) oder es besteht hinreichender Grund zur Annahme, dass die Bestätigung den Schutz ihrer
+    Identität beeinträchtigen würde (`identitaetGefaehrdet`). `ja`: zu bestätigen; `nein`: davon ist abzusehen; `none`: nicht geregelt (anonyme
+    Meldung oder Eingang vor dem Inkrafttreten).
+    @key 20000454/p14/abs4 -/
+def externeBestaetigungPflicht (m : Meldung) (verzicht : Bool) (identitaetGefaehrdet : Wertung) : Option Wertung :=
+  if m.anonym || not (zaehlbar m.einlangen) || m.einlangen.toTag < inkrafttreten.toTag then none
+  else some (Wertung.und (Wertung.ofBool (!verzicht)) (Wertung.nicht identitaetGefaehrdet))
+
+/-- § 14 Abs 4: Ende der sieben Tage ab dem Einlangen (nur die Obergrenze; „unverzüglich“ prüft das Modell nicht). `none`, wenn nicht zu bestätigen oder
+    nicht geregelt; warum, sagt `externeBestaetigungPflicht`.
+    @key 20000454/p14/abs4 -/
+def externeBestaetigungEnde (m : Meldung) (verzicht : Bool) (identitaetGefaehrdet : Wertung) : Option Ende :=
+  match externeBestaetigungPflicht m verzicht identitaetGefaehrdet with
+  | some .ja | some .offen => some (fristEnde (m.einlangen.plusTage 7))
+  | _ => none
+
+/-- Eingang am 2. März 2026: zu bestätigen, bis 9. März; mit Verzicht oder Gefahr für die Identität nicht; ist die Gefahr offen, ist offen. -/
+theorem krnt_externe_bestaetigung :
+    externeBestaetigungPflicht ⟨⟨2026, 3, 2⟩, false⟩ false .nein = some .ja ∧
+    externeBestaetigungPflicht ⟨⟨2026, 3, 2⟩, false⟩ true .nein = some .nein ∧
+    externeBestaetigungPflicht ⟨⟨2026, 3, 2⟩, false⟩ false .ja = some .nein ∧
+    externeBestaetigungPflicht ⟨⟨2026, 3, 2⟩, false⟩ false .offen = some .offen ∧
+    externeBestaetigungPflicht ⟨⟨2026, 3, 2⟩, true⟩ false .nein = none ∧
+    externeBestaetigungPflicht ⟨⟨2022, 11, 10⟩, false⟩ false .nein = none ∧
+    externeBestaetigungPflicht ⟨⟨2022, 11, 11⟩, false⟩ false .nein = some .ja ∧
+    (externeBestaetigungEnde ⟨⟨2026, 3, 2⟩, false⟩ false .nein).map (fun e => e.rechtzeitig (⟨2026, 3, 9⟩ : Datum).toTag) = some .ja ∧
+    (externeBestaetigungEnde ⟨⟨2026, 3, 2⟩, false⟩ false .nein).map (fun e => e.rechtzeitig (⟨2026, 3, 10⟩ : Datum).toTag) = some .nein ∧
+    (externeBestaetigungEnde ⟨⟨2026, 3, 2⟩, false⟩ false .offen).map (fun e => e.rechtzeitig (⟨2026, 3, 9⟩ : Datum).toTag) = some .ja ∧
+    externeBestaetigungEnde ⟨⟨2026, 3, 2⟩, false⟩ true .nein = none := by decide +kernel
+
+/-! ## Voraussetzungen des Schutzes -/
+
+/-- § 4 Abs 1 mit § 3 Abs 5 und § 2 Abs 5: Ist die Person bei einer Meldung schutzberechtigt? Nötig sind Informationen aus dem beruflichen Zusammenhang (`beruflich`) und zum
+    Zeitpunkt der Meldung hinreichender Grund zur Annahme, dass sie wahr sind (`wahrAnzunehmen`) und Verstöße im Geltungsbereich des Gesetzes
+    betreffen (`geltungAnzunehmen`). Anonyme Meldende sind es nur, wenn ihre Identität ohne ihr Zutun bekannt wird (§ 2 Abs 5). Offenlegungen haben weitere Voraussetzungen und sind hier nicht gemeint.
+    @key 20000454/p4/abs1
+    @key 20000454/p2/abs5 -/
+def schutzberechtigt (beruflich wahrAnzunehmen geltungAnzunehmen : Wertung) (anonym identitaetBekannt : Bool) : Wertung :=
+  if anonym && !identitaetBekannt then .nein
+  else Wertung.und beruflich (Wertung.und wahrAnzunehmen geltungAnzunehmen)
+
+/-- Alle drei Voraussetzungen tragen den Schutz, jede fehlende verneint ihn; anonym gilt das erst, wenn die Identität ohne eigenes Zutun bekannt
+    wird. -/
+theorem krnt_schutz :
+    schutzberechtigt .ja .ja .ja false false = .ja ∧
+    schutzberechtigt .nein .ja .ja false false = .nein ∧
+    schutzberechtigt .ja .nein .ja false false = .nein ∧
+    schutzberechtigt .ja .ja .nein false false = .nein ∧
+    schutzberechtigt .ja .offen .ja false false = .offen ∧
+    schutzberechtigt .ja .ja .ja true false = .nein ∧
+    schutzberechtigt .nein .ja .ja true false = .nein ∧
+    schutzberechtigt .ja .ja .ja true true = .ja ∧
+    schutzberechtigt .ja .nein .ja true true = .nein := by decide +kernel
+
+/-! ## Wer an das Vergeltungsverbot gebunden ist (§ 17 Abs 2) -/
+
+/-- Wer die Maßnahme setzt. -/
+inductive Handelnder where
+  /-- Organe des Landes (lit a). -/
+  | landesorgan
+  /-- Organe der Gemeinden und Gemeindeverbände (lit b). -/
+  | gemeindeorgan
+  /-- Mit Landes- oder Gemeindeverwaltung beauftragte Organe eines Selbstverwaltungskörpers, einer Anstalt, eines Fonds oder einer Körperschaft
+      (lit c); `imRahmen`: im Rahmen der Beauftragung. -/
+  | beauftragtesOrgan (imRahmen : Bool)
+  /-- Mit Landes- oder Gemeindeverwaltung beauftragte Personen des Privatrechts (lit d). -/
+  | beauftragtePrivate (imRahmen : Bool)
+  /-- Alle anderen, etwa private Arbeitgeber ohne solchen Auftrag. -/
+  | sonstige
+
+/-- Die Art der Aufgabe, bei deren Besorgung die Maßnahme gesetzt wird. -/
+inductive Aufgabe where
+  /-- Hoheitsverwaltung in Angelegenheiten der Landesgesetzgebung. -/
+  | hoheitLandessache
+  /-- Hoheitsverwaltung in anderen Angelegenheiten. -/
+  | hoheitSonst
+  /-- Privatwirtschaftsverwaltung. -/
+  | privatwirtschaft
+
+/-- § 17 Abs 2: Gilt das Verbot der Vergeltungsmaßnahmen nach diesem Gesetz? Lesart: „durch“ a bis d bezieht sich auf Hoheits- und
+    Privatwirtschaftsverwaltung. `ja`: es gilt; `nein`: nicht nach diesem Gesetz; bei Hoheitsverwaltung in Landessachen durch andere `offen`
+    (dort ließe sich „durch“ auch nur auf die Privatwirtschaftsverwaltung beziehen). Andere Benachteiligungsverbote bleiben unberührt (Abs 5).
+    @key 20000454/p17@LKT40020710/abs2 -/
+def vergeltungsverbotGilt (h : Handelnder) (a : Aufgabe) : Wertung :=
+  match h with
+  | .landesorgan | .gemeindeorgan | .beauftragtesOrgan true | .beauftragtePrivate true =>
+    match a with
+    | .hoheitSonst => .nein
+    | _ => .ja
+  | _ =>
+    match a with
+    | .hoheitLandessache => .offen
+    | _ => .nein
+
+/-- Organe von Land und Gemeinde und Beauftragte im Rahmen ihres Auftrags sind gebunden, ein privater Arbeitgeber ohne Auftrag nach diesem Gesetz
+    nicht. -/
+theorem krnt_vergeltung_kreis :
+    vergeltungsverbotGilt .landesorgan .privatwirtschaft = .ja ∧
+    vergeltungsverbotGilt .gemeindeorgan .hoheitLandessache = .ja ∧
+    vergeltungsverbotGilt .landesorgan .hoheitSonst = .nein ∧
+    vergeltungsverbotGilt (.beauftragtesOrgan true) .privatwirtschaft = .ja ∧
+    vergeltungsverbotGilt (.beauftragtesOrgan false) .privatwirtschaft = .nein ∧
+    vergeltungsverbotGilt (.beauftragtePrivate true) .privatwirtschaft = .ja ∧
+    vergeltungsverbotGilt (.beauftragtePrivate false) .privatwirtschaft = .nein ∧
+    vergeltungsverbotGilt .sonstige .privatwirtschaft = .nein ∧
+    vergeltungsverbotGilt .sonstige .hoheitSonst = .nein ∧
+    vergeltungsverbotGilt .sonstige .hoheitLandessache = .offen := by decide
+
 /-! ## Schutz vor Vergeltung (§ 17) und Strafen (§ 19) -/
 
 /-- Die Fassung vom 18. November 2025 von § 17 Abs 3 ist gelesen; für eine Kenntnis davor ist die frühere Fassung nicht geprüft. -/
@@ -224,7 +348,8 @@ def fassungStichtag : Datum := ⟨2025, 11, 18⟩
 
 /-- § 17 Abs 3: Die Ansprüche sind binnen sechs Monaten ab Kenntnis der Vergeltungsmaßnahme geltend zu machen. Der Tag der Kenntnis zählt nicht mit
     (Lesart). Vor dem 18. November 2025 `offen`: dort gilt die frühere Fassung, die nicht gelesen ist. Nur für Ansprüche nach diesem
-    Abschnitt: spezifische Benachteiligungsverbote anderer Gesetze bleiben unberührt (Abs 5).
+    Abschnitt: spezifische Benachteiligungsverbote anderer Gesetze bleiben unberührt (Abs 5). Ansprüche gibt es nur, soweit das Verbot gilt
+    (`vergeltungsverbotGilt`, Abs 2: etwa nicht gegen einen privaten Arbeitgeber ohne Auftrag der Verwaltung).
     @key 20000454/p17@LKT40020710/abs3 -/
 def anspruchRechtzeitig (kenntnis tag : Datum) : Wertung :=
   if !(zaehlbar kenntnis && zaehlbar tag) || kenntnis.toTag < fassungStichtag.toTag then .offen

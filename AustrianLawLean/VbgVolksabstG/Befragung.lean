@@ -180,10 +180,12 @@ theorem vbgBefr_kaution_grenze :
 
 /-! ## Volksbefragung in der Gemeinde -/
 
-/-- § 85 Abs 1 mit § 59 Abs 2: Kaution der Volksbefragung in der Gemeinde (360 Euro), sinngemäß wie bei der Volksabstimmung.
+/-- § 85 Abs 1 mit § 59 Abs 2: Kaution der Volksbefragung in der Gemeinde (360 Euro), sinngemäß wie bei der Volksabstimmung. `festgestellt`: Die
+    Gemeindewahlbehörde hat nach § 85 Abs 2 entschieden, dass die Befragung durchzuführen ist (auch mit Nachreichung nach § 62 Abs 2);
+    `vorgelegtInFrist` sind nur die innerhalb der Frist vorgelegten Erklärungen. Unzulässig und zugleich festgestellt: `none`.
     @key 20000076/p85/abs1 -/
-def kautionErstattungBefragungGemeinde (stimmberechtigte vorgelegt : Nat) (zurueckgezogen unzulaessig : Bool) : Nat :=
-  kautionErstattungAbstimmungGemeinde stimmberechtigte vorgelegt zurueckgezogen unzulaessig false
+def kautionErstattungBefragungGemeinde (stimmberechtigte vorgelegtInFrist : Nat) (festgestellt zurueckgezogen unzulaessig : Bool) : Option Nat :=
+  kautionErstattungAbstimmungGemeinde stimmberechtigte vorgelegtInFrist festgestellt zurueckgezogen unzulaessig false
 
 /-- § 85 Abs 2: Die Volksbefragung ist durchzuführen, wenn die Staffel des § 61 Abs 1 (sinngemäß) innerhalb der Frist erreicht ist; die
     Nachreichung des § 62 Abs 2 gilt sinngemäß.
@@ -191,8 +193,13 @@ def kautionErstattungBefragungGemeinde (stimmberechtigte vorgelegt : Nat) (zurue
 def befragungGemeindeDurchzufuehren (stimmberechtigte vorgelegt : Nat) (beginn vorlage : Datum) (nachreichungMoeglich : Bool) : Wertung :=
   durchfuehrungFestzustellen stimmberechtigte vorgelegt beginn vorlage nachreichungMoeglich
 
-/-- § 85 Abs 1: bei 2 000 Stimmberechtigten halbe Kaution (180 Euro) bei 188 Erklärungen. -/
-example : kautionErstattungBefragungGemeinde 2000 188 false false = 180 := by decide
+/-- § 85 Abs 1: bei 2 000 Stimmberechtigten halbe Kaution (180 Euro) bei 188 rechtzeitigen Erklärungen, die ganze (360 Euro) erst mit der
+    Entscheidung, dass die Befragung durchzuführen ist, auch bei 371 rechtzeitigen und 5 nachgereichten. -/
+theorem vbgBefr_kaution_gemeinde :
+    kautionErstattungBefragungGemeinde 2000 188 false false false = some 180 ∧
+      kautionErstattungBefragungGemeinde 2000 371 true false false = some 360 ∧
+      kautionErstattungBefragungGemeinde 2000 371 false false false = some 180 ∧
+      kautionErstattungBefragungGemeinde 2000 371 true false true = none := by decide
 
 /-- § 86 Abs 1: Gründe, aus denen der Bürgermeister eine Volksbefragung anzuordnen hat. -/
 structure BefragungsGrund where

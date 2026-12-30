@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
 
 /-!
 # Genossenschaftsverschmelzung: Zulässigkeit, Beschluss und Schlussbilanz (§§ 1, 2, 4 Abs 3 GenVG)
@@ -17,6 +18,9 @@ Vergleichsfassungen: § 1 Abs 1 bis 31. Dezember 2024 (`NOR12032177`), § 4 Abs 
 * § 2 ist seit 1980 unverändert.
 * § 4 Abs 3: Lesart: die neun Monate werden vom Tag der Anmeldung zurückgerechnet. Läse man sie vom Stichtag vorwärts, rückte ein Ende am freien Tag auf den nächsten Werktag; wo nur das die Antwort ändert, ist sie `offen`.
 * § 4 Abs 3 gilt in dieser Fassung seit 1. Juli 1993. Für einen Stichtag davor gibt das Modell kein Ergebnis (`none`).
+* Frühjahr 2020: Ob die Zeit vom 22. März bis 30. April 2020 (§ 2 1. COVID-19-JuBG, `NOR40221458`) bei den neun Monaten nicht mitzählt, ist
+  ungeklärt, weil die Frist als Höchstalter der Bilanz formuliert ist. Bis zum so verlängerten Ende ist das Ergebnis `offen` (wie bei der
+  gleichlautenden Frist in `GmbHG/Verschmelzung96`).
 
 ## Befunde
 
@@ -26,10 +30,16 @@ Vergleichsfassungen: § 1 Abs 1 bis 31. Dezember 2024 (`NOR12032177`), § 4 Abs 
 
 ## Rechtsprechung
 
-Abfrage nach „GenVG“ in der Justiz (6 Treffer) und im VwGH (4 Treffer), gelesen als Rechtssätze. Zu §§ 1, 2 und 4 Abs 3 gibt es keinen Rechtssatz.
+Abfrage nach „GenVG“ (30. Dezember 2026): Justiz 6, VwGH 4 Treffer, gelesen als Rechtssätze. Zu §§ 2 und 4 Abs 3 ist darunter keiner. Zu § 1:
 
-* **OGH RS0134059** (5 Ob 215/21k, ECLI:AT:OGH0002:2022:RS0134059, 23. Juni 2022): Bei der Verschmelzung durch Aufnahme nach § 1 Abs 1 Z 1 geht ein Vorkaufsrecht der übertragenden Genossenschaft im Weg der Gesamtrechtsnachfolge auf die übernehmende über. Das ist ein Rechtssatz über die Wirkung (§ 5), nicht über dieses Modul; er ist im Abschnitt „Nicht modelliert“ von `GenVerschG/Austritt` aufgeführt.
-* **OGH RS0049487** (6 Ob 1/86, 23. Jänner 1986): Verschmelzung ist nur in den vom Gesetz geregelten Fällen zulässig. Das bestätigt den Wortlaut von § 1 und ist hier nur Quelle, kein Rechtssatz über die Auslegung.
+* **OGH RS0049487** (6 Ob 1/86, 23. Jänner 1986): Verschmelzung ist nur in den vom Gesetz geregelten Fällen zulässig. Bestätigt den Wortlaut.
+* **OGH RS0059294** (6 Ob 1/86): Verschmelzungen von Genossenschaften mit anderen Rechtsformen sind dem Privatrecht fremd.
+* **OGH RS0059268** (6 Ob 1/86, 1 Ob 567/93): Die Einbringung des Unternehmens in eine Aktiengesellschaft nach dem StruktVG ist keine
+  Gesamtrechtsnachfolge; betrifft nicht die Verschmelzung nach diesem Gesetz.
+* **OGH RS0134059** (5 Ob 215/21k, ECLI:AT:OGH0002:2022:RS0134059, 23. Juni 2022): Bei der Verschmelzung durch Aufnahme nach § 1 Abs 1 Z 1 geht ein
+  Vorkaufsrecht der übertragenden Genossenschaft im Weg der Gesamtrechtsnachfolge auf die übernehmende über. Betrifft die Wirkung (§ 5).
+* VwGH 83/08/0179 (21. März 1985) und VwGH Ro 2025/07/0002 (22. April 2026) sind ebenfalls zu § 1 verzeichnet; sie handeln von der Wirkung der
+  Verschmelzung (siehe „Nicht modelliert“ in `GenVerschG/Austritt`).
 
 ## Nicht modelliert
 
@@ -47,6 +57,12 @@ Abfrage nach „GenVG“ in der Justiz (6 Treffer) und im VwGH (4 Treffer), gele
 * @nicht-modelliert p16: Schlussbilanz nach dem Strukturverbesserungsgesetz, für dessen Geltung es keine Daten im Modell gibt.
 * @nicht-modelliert p13: Verschmelzung durch Neubildung (§§ 2 bis 4, § 5 Abs 2 und §§ 6 bis 12 gelten dort sinngemäß): Die Verweise auf das Gesetz von 1873 und die Eintragung der neuen Genossenschaft vor der Verschmelzung sind nicht geprüft.
 * @nicht-modelliert p18: Außerkrafttreten einer deutschen Verordnung von 1939.
+
+## Mutationstest (Nacharbeit)
+
+`tools/mutiere.py` über `schlussbilanzRechtzeitig` und `gehemmtSpaet`: drei Überlebende, alle gleichwertig. Die Kalenderangabe in beiden
+wirkt in den Jahren 2019 bis 2028 an keinem Tag (nachgerechnet); im Klemmzweig ist bei Anmeldetag gleich Monatslänge das offene Ende gleich dem
+einfachen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -130,11 +146,16 @@ def rueckwaertsRechtzeitig (e : Ende) (tag : Nat) : Wertung :=
 def vorwaertsSpaet (stichtag : Datum) : Nat :=
   (Regel.zivilrecht.ende (argKalender .offen) (monatsGrenze stichtag 9).2.toTag).spaet
 
+/-- Das Ende der neun Monate seit dem Stichtag, wenn die Tage vom 22. März bis 30. April 2020 nicht mitzählen (Gegenlesart, spätester Tag). -/
+def gehemmtSpaet (stichtag : Datum) : Nat :=
+  (AustrianLawLean.Grundlagen.HemmungFruehjahr2020.endeMonate .art5 (argKalender .offen) stichtag (fun d => Datum.plusMonate d 9)).spaet
+
 /-- **§ 4 Abs 3 Satz 1 (Schlussbilanz):** Ist die Schlussbilanz für einen höchstens neun Monate vor der Anmeldung liegenden Zeitpunkt aufgestellt?
     Die Grenze ist zurückgerechnet (`Fristfunktion.rueckwaerts`). Fällt sie auf einen freien Tag, ist das Ergebnis dazwischen `offen`, weil der
     Wortlaut keine Verschiebung anordnet. Hat der Monat neun Monate vorher den Tag der Anmeldung nicht, liegt die Grenze zwischen seinem letzten Tag
     und dem Tag ohne Klemme (dazwischen `offen`). Wäre die Anmeldung nur nach der vorwärts gelesenen Frist rechtzeitig, ist es `offen`. Ein
-    Stichtag nach der Anmeldung ist `nein`. Für Stichtage vor dem 1. Juli 1993 gibt es kein Ergebnis (`none`); vor 2000 rechnet der
+    Stichtag nach der Anmeldung ist `nein`. Liegt die Anmeldung nur dann innerhalb der Frist, wenn die Tage vom 22. März bis 30. April 2020 nicht
+    mitzählen (§ 2 1. COVID-19-JuBG), ist es `offen`. Für Stichtage vor dem 1. Juli 1993 gibt es kein Ergebnis (`none`); vor 2000 rechnet der
     Kalenderbaustein nicht (`offen`).
     * @key p4/abs3/satz1 -/
 def schlussbilanzRechtzeitig (stichtag anmeldung : Datum) : Option Wertung :=
@@ -151,7 +172,7 @@ def schlussbilanzRechtzeitig (stichtag anmeldung : Datum) : Option Wertung :=
         let letzter : Datum := ⟨g.jahr, g.monat, l⟩
         Ende.offen (ende letzter).frueh (ende (letzter.plusTage (anmeldung.tag - l))).spaet
     match rueckwaertsRechtzeitig e stichtag.toTag with
-    | .nein => some (if anmeldung.toTag ≤ vorwaertsSpaet stichtag then .offen else .nein)
+    | .nein => some (if anmeldung.toTag ≤ vorwaertsSpaet stichtag || decide (anmeldung.toTag ≤ gehemmtSpaet stichtag) then .offen else .nein)
     | w => some w
 
 /-! ## Beispiele und Sätze -/
@@ -174,6 +195,15 @@ theorem zweiDrittel_grenze :
     zweiDrittel 1 2 = some .nein ∧ zweiDrittel 0 0 = none ∧ zweiDrittel 3 2 = none := by
   decide
 
+/-- Stichtag 30. Juni 2019: Die neun Monate wären am 31. März 2020 abgelaufen. Ob die Tage vom 22. März bis 30. April 2020 mitzählen, ist offen: bis
+    zum 11. Mai 2020 `offen`, am 12. Mai `nein`; am 30. März noch `ja`. -/
+theorem schlussbilanz_fruehjahr_2020 :
+    schlussbilanzRechtzeitig ⟨2019, 6, 30⟩ ⟨2020, 3, 30⟩ = some .ja ∧
+    schlussbilanzRechtzeitig ⟨2019, 6, 30⟩ ⟨2020, 4, 30⟩ = some .offen ∧
+    schlussbilanzRechtzeitig ⟨2019, 6, 30⟩ ⟨2020, 5, 11⟩ = some .offen ∧
+    schlussbilanzRechtzeitig ⟨2019, 6, 30⟩ ⟨2020, 5, 12⟩ = some .nein := by
+  decide +kernel
+
 /-- Beispiele für das Revisor-Veto: ein Monat genau reicht, einen Tag weniger nicht, und ein Tag im Monatsende ist offen. -/
 theorem veto_abstand :
     vetoBeschluss ⟨2026, 3, 10⟩ ⟨2026, 4, 10⟩ 2 3 2 3 = some .ja ∧
@@ -194,7 +224,14 @@ theorem schlussbilanz_neun_monate :
     schlussbilanzRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 11, 30⟩ = some .offen ∧
     schlussbilanzRechtzeitig ⟨2026, 1, 31⟩ ⟨2026, 12, 31⟩ = some .nein ∧
     schlussbilanzRechtzeitig ⟨2026, 9, 1⟩ ⟨2026, 8, 31⟩ = some .nein ∧
-    schlussbilanzRechtzeitig ⟨1993, 6, 30⟩ ⟨1993, 7, 1⟩ = none := by
+    schlussbilanzRechtzeitig ⟨1993, 6, 30⟩ ⟨1993, 7, 1⟩ = none ∧
+    schlussbilanzRechtzeitig ⟨1993, 7, 1⟩ ⟨1993, 8, 1⟩ = some .offen ∧
+    schlussbilanzRechtzeitig ⟨1999, 12, 31⟩ ⟨2000, 1, 3⟩ = some .offen ∧
+    schlussbilanzRechtzeitig ⟨2000, 1, 3⟩ ⟨2000, 2, 1⟩ = some .ja ∧
+    schlussbilanzRechtzeitig ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ = some .ja ∧
+    schlussbilanzRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 11, 30⟩ = some .ja ∧
+    schlussbilanzRechtzeitig ⟨2026, 5, 31⟩ ⟨2027, 3, 3⟩ = some .offen ∧
+    schlussbilanzRechtzeitig ⟨2026, 5, 31⟩ ⟨2027, 3, 4⟩ = some .nein := by
   decide
 
 end AustrianLawLean.GenVerschG.Beschluss

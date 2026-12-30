@@ -9,6 +9,8 @@ Fassung: RIS, Landesrecht Steiermark, Gesetzesnummer 20001699, Stand 30. Dezembe
 §§ 8, 11, 16 und 25 stehen seit 21. Juni 2022 unverändert in der gelesenen Fassung. § 20 hat die Fassung LGBl. Nr. 19/2026
 (`LST40035814`); § 20 Abs 7 gilt seit 27. Februar 2026 (§ 27 Abs 2). Die frühere Fassung von § 20 (bis 26. Februar 2026) ist nicht gelesen.
 
+Fassung: Gesetzesnummer `20001699`, § 2 (`LST40029378`), § 3 (`LST40029379`), § 4 (`LST40029380`).
+
 Zitate (Auszüge, im RIS geprüft):
 * § 8 Abs 1 Z 2 (`LST40029384`): „Gemeinden mit mindestens 10 000 Einwohnerinnen/Einwohnern“.
 * § 8 Abs 1 Z 3 und 4 (`LST40029384`): „Gemeindeverbände mit mindestens 50 Dienstnehmerinnen/Dienstnehmern“ und „mit mindestens 50 Arbeitnehmerinnen/Arbeitnehmern“.
@@ -22,6 +24,10 @@ Zitate (Auszüge, im RIS geprüft):
 * § 25 Abs 2 (`LST40029401`): „mit einer Geldstrafe bis zu 5 000 Euro, im Wiederholungsfall mit 10 000 Euro“.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+**Abgrenzung zum Bund:** Ein privater Arbeitgeber, der nicht zu den hier genannten Rechtsträgern gehört, und Bundesstellen fallen nicht unter
+dieses Landesgesetz; für sie gilt das HinweisgeberInnenschutzgesetz (HSchG) des Bundes (§ 2 und § 3 Abs 1: Unternehmen und juristische Personen
+des öffentlichen Sektors, siehe `HSchG`).
 
 ## Geltungsbeginn
 
@@ -49,24 +55,30 @@ Abgefragt am 30. Dezember 2026 über den Titel des Gesetzes (Vwgh, Lvwg, Vfgh): 
   dazwischen `offen` (`fristEnde`).
 * *Lesart (§ 21 Abs 9):* die dreißig Jahre laufen ab der letztmaligen Verarbeitung oder Übermittlung (`letzteVerarbeitung` meint beides) und enden am gleichen Tag des dreißigsten Jahres (`plusJahre`); die
   Erforderlichkeit ist eine Wertung.
+* *Lesart (§ 21):* Beide Absätze mit der Nummer 9 stehen so im Landesgesetzblatt (LGBl. Nr. 42/2022); der erste schließt Rechte der betroffenen
+  Personen aus, der zweite regelt die Aufbewahrung.
 * *Lesart (Gemeinden):* Die Einwohnerzahl nach § 15 Abs 2 und 2a der Gemeindeordnung 1967 ist eine Eingabe.
 * *Lesart (anonyme Meldungen):* Nach § 3 Abs 6 gilt das Gesetz für anonyme Meldungen nur für den Schutz, wenn die Identität ohne eigenes Zutun bekannt wird
   und Schutzwürdigkeit nach § 4 besteht; § 11 Abs 1 Satz 2 nennt sie für die Folgemaßnahmen. Bestätigung und Rückmeldung sind für sie `none` (nicht geregelt).
 
 ## Nicht modelliert
 
-§ 1 (Ziel), § 2 (Begriffe), § 3 Abs 1 bis 4 und 6 (Sachlicher Geltungsbereich; Abs 5 ist eine Eingabe von `geheimhaltungsfreiheit`), § 4 (Voraussetzungen des Schutzes, Abs 3 Haftung), § 5 (Vertraulichkeit),
+§ 1 (Ziel), § 2 (Begriffe), § 3 Abs 1 bis 4 (Sachlicher Geltungsbereich als Eingabe; Abs 5 ist eine Eingabe von `geheimhaltungsfreiheit`), § 4 Abs 2 (Meldung an die Union) und Abs 3 (Ablehnung falscher Meldungen), § 5 (Vertraulichkeit),
 § 6 (Dokumentation), § 7 (Offenlegung: nur mittelbar, über die Fristen), § 9 (Zugang), § 10 (Anforderungen, Abs 3 Vertraulichkeit), § 11 Abs 3
 und 4 (Prüfung, Ablehnung), § 12 (Informationspflicht), § 13 (Externe Meldestelle: Bestellung, Ruhen), § 14 (Zugang zum externen Kanal),
-§ 15 (Aufgaben), § 16 Abs 1 bis 6 (Prüfung, Geringfügigkeit, wiederholte Meldungen), § 17 (Informationspflicht), § 18 (Evaluierung), § 19
-(Benachteiligungsverbot: Katalog), § 20 Abs 3 bis 6 und 8 (Beweislast, Dienstbehörde, Höhe der Entschädigung, Haftung), § 21 Abs 1 bis 8 (Verarbeitung, Datenkategorien,
-Betroffenenrechte), § 22 bis § 25a (Verweise, Eigener Wirkungsbereich, Personenbezeichnungen). Die Wirkung von § 20 Abs 9 (Verzicht auf die
+§ 15 (Aufgaben), § 16 Abs 1 und 3 bis 6 (Form, Prüfung, Geringfügigkeit, wiederholte Meldungen), § 17 (Informationspflicht), § 18 (Evaluierung), § 19
+(Benachteiligungsverbot: Katalog), § 20 Abs 3 bis 6 und 8 (Beweislast, Dienstbehörde, Höhe der Entschädigung, Haftung), § 21 Abs 1 bis 8 (Verarbeitung, Datenkategorien), § 22 bis § 25a (Verweise, Eigener Wirkungsbereich, Personenbezeichnungen). Die Wirkung von § 20 Abs 9 (Verzicht auf die
 Rechte durch Vertrag ausgeschlossen) ist nicht modelliert.
 
+@nicht-modelliert 20001699/p3/abs1-4: Sachlicher Geltungsbereich (Unionsrechtsbereiche); geht als Wertung in `schutzberechtigt` ein
+@nicht-modelliert 20001699/p3/abs5: unberührte Vorschriften, als Eingabe von `geheimhaltungsfreiheit`
+@nicht-modelliert 20001699/p4/abs2: Meldung an Stellen der Union unter den gleichen Voraussetzungen
+@nicht-modelliert 20001699/p4/abs3: Ablehnung offenkundig falscher Meldungen mit Hinweis auf Haftung und Strafe
 @nicht-modelliert 20001699/p8/abs2: Organisation der internen Systeme, gemeinsamer Betrieb und Dritte, ohne Schwelle für die Pflicht
 @nicht-modelliert 20001699/p11/abs1: Aufgaben der Stelle ohne Frist
 @nicht-modelliert 20001699/p11/abs3-4: Rückfragen und Prüfung der Meldung (Ermessen)
-@nicht-modelliert 20001699/p16/abs1-6: Form, externe Bestätigung und Prüfung; die externe Bestätigung ist offen für eine Vertiefung
+@nicht-modelliert 20001699/p16/abs1: Form der Meldung
+@nicht-modelliert 20001699/p16/abs3-6: Prüfung der Meldung (Verfahren und Ermessen)
 @nicht-modelliert 20001699/p16/abs8-9: Weiterleitung und Unterstützung ohne Frist
 @nicht-modelliert 20001699/p20/abs3-4: Beweislast und Zuständigkeit der Dienstbehörde
 @nicht-modelliert 20001699/p20/abs6: Höhe der Entschädigung ist eine Wertung
@@ -75,10 +87,15 @@ Rechte durch Vertrag ausgeschlossen) ist nicht modelliert.
 @nicht-modelliert 20001699/p21/abs1-8: Datenschutzrechtliche Verantwortlichkeit und Datenarten
 @nicht-modelliert 20001699/p25/abs1: Tatbestände der Verwaltungsübertretung (Wertungen)
 
+## Mutationstest (Nacharbeit)
+
+`tools/mutiere.py` über die geänderten Funktionen: Überlebende vertauschen nur die Argumente von `Wertung.und` oder `Wertung.oder`
+(`schutzberechtigt`, `geheimhaltungsfreiheit`, `betroffenenrechteAusgeschlossen`; kommutativ, gleichwertig).
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 8, 11, 16, 20, 21 Abs 9, 25 Steiermärkisches Hinweisgeberschutzgesetz | `stmk_gemeinde_ohne_dienstnehmerklausel`, `stmk_rueckmeldung_grenze`, `stmk_anspruch_beispiel`, `stmk_loeschen_beispiel`
+-- Modultabelle: §§ 4, 8, 11, 16, 20, 21 Abs 9, 25 Steiermärkisches Hinweisgeberschutzgesetz | `stmk_gemeinde_ohne_dienstnehmerklausel`, `stmk_rueckmeldung_grenze`, `stmk_anspruch_beispiel`, `stmk_loeschen_beispiel`
 
 namespace AustrianLawLean.StmkHSchG.Hinweisgeber
 
@@ -191,6 +208,63 @@ theorem stmk_externe_rueckmeldung :
     externeRueckmeldungEnde ⟨⟨2026, 3, 2⟩, true⟩ .nein = none ∧
     externeRueckmeldungEnde ⟨⟨2021, 3, 2⟩, false⟩ .nein = none := by decide +kernel
 
+/-! ## Externe Eingangsbestätigung -/
+
+/-- § 16 Abs 2: Das Einlangen der Meldung bei der externen Meldestelle ist binnen sieben Tagen zu bestätigen, außer die hinweisgebende Person hat sich
+    ausdrücklich dagegen ausgesprochen (`verzicht`) oder es besteht hinreichender Grund zur Annahme, dass die Bestätigung den Schutz ihrer
+    Identität beeinträchtigen würde (`identitaetGefaehrdet`). `ja`: zu bestätigen; `nein`: davon ist abzusehen; `none`: nicht geregelt (anonyme
+    Meldung oder Eingang vor dem Inkrafttreten).
+    @key 20001699/p16/abs2 -/
+def externeBestaetigungPflicht (m : Meldung) (verzicht : Bool) (identitaetGefaehrdet : Wertung) : Option Wertung :=
+  if m.anonym || not (zaehlbar m.einlangen) || m.einlangen.toTag < inkrafttreten.toTag then none
+  else some (Wertung.und (Wertung.ofBool (!verzicht)) (Wertung.nicht identitaetGefaehrdet))
+
+/-- § 16 Abs 2: Ende der sieben Tage ab dem Einlangen (nur die Obergrenze; „unverzüglich“ prüft das Modell nicht). `none`, wenn nicht zu bestätigen oder
+    nicht geregelt; warum, sagt `externeBestaetigungPflicht`.
+    @key 20001699/p16/abs2 -/
+def externeBestaetigungEnde (m : Meldung) (verzicht : Bool) (identitaetGefaehrdet : Wertung) : Option Ende :=
+  match externeBestaetigungPflicht m verzicht identitaetGefaehrdet with
+  | some .ja | some .offen => some (fristEnde (m.einlangen.plusTage 7))
+  | _ => none
+
+/-- Eingang am 2. März 2026: zu bestätigen, bis 9. März; mit Verzicht oder Gefahr für die Identität nicht; ist die Gefahr offen, ist offen. -/
+theorem stmk_externe_bestaetigung :
+    externeBestaetigungPflicht ⟨⟨2026, 3, 2⟩, false⟩ false .nein = some .ja ∧
+    externeBestaetigungPflicht ⟨⟨2026, 3, 2⟩, false⟩ true .nein = some .nein ∧
+    externeBestaetigungPflicht ⟨⟨2026, 3, 2⟩, false⟩ false .ja = some .nein ∧
+    externeBestaetigungPflicht ⟨⟨2026, 3, 2⟩, false⟩ false .offen = some .offen ∧
+    externeBestaetigungPflicht ⟨⟨2026, 3, 2⟩, true⟩ false .nein = none ∧
+    externeBestaetigungPflicht ⟨⟨2022, 6, 20⟩, false⟩ false .nein = none ∧
+    externeBestaetigungPflicht ⟨⟨2022, 6, 21⟩, false⟩ false .nein = some .ja ∧
+    (externeBestaetigungEnde ⟨⟨2026, 3, 2⟩, false⟩ false .nein).map (fun e => e.rechtzeitig (⟨2026, 3, 9⟩ : Datum).toTag) = some .ja ∧
+    (externeBestaetigungEnde ⟨⟨2026, 3, 2⟩, false⟩ false .nein).map (fun e => e.rechtzeitig (⟨2026, 3, 10⟩ : Datum).toTag) = some .nein ∧
+    (externeBestaetigungEnde ⟨⟨2026, 3, 2⟩, false⟩ false .offen).map (fun e => e.rechtzeitig (⟨2026, 3, 9⟩ : Datum).toTag) = some .ja ∧
+    externeBestaetigungEnde ⟨⟨2026, 3, 2⟩, false⟩ true .nein = none := by decide +kernel
+
+/-! ## Voraussetzungen des Schutzes -/
+
+/-- § 4 Abs 1 mit § 2 Z 4 und § 3 Abs 6: Ist die Person bei einer Meldung schutzberechtigt? Nötig sind Informationen aus dem beruflichen Zusammenhang (`beruflich`) und zum
+    Zeitpunkt der Meldung hinreichender Grund zur Annahme, dass sie wahr sind (`wahrAnzunehmen`) und Verstöße im Geltungsbereich des Gesetzes
+    betreffen (`geltungAnzunehmen`). Anonyme Meldende sind es nur, wenn ihre Identität ohne ihr Zutun bekannt wird (§ 3 Abs 6). Offenlegungen haben weitere Voraussetzungen und sind hier nicht gemeint.
+    @key 20001699/p4/abs1
+    @key 20001699/p3/abs6 -/
+def schutzberechtigt (beruflich wahrAnzunehmen geltungAnzunehmen : Wertung) (anonym identitaetBekannt : Bool) : Wertung :=
+  if anonym && !identitaetBekannt then .nein
+  else Wertung.und beruflich (Wertung.und wahrAnzunehmen geltungAnzunehmen)
+
+/-- Alle drei Voraussetzungen tragen den Schutz, jede fehlende verneint ihn; anonym gilt das erst, wenn die Identität ohne eigenes Zutun bekannt
+    wird. -/
+theorem stmk_schutz :
+    schutzberechtigt .ja .ja .ja false false = .ja ∧
+    schutzberechtigt .nein .ja .ja false false = .nein ∧
+    schutzberechtigt .ja .nein .ja false false = .nein ∧
+    schutzberechtigt .ja .ja .nein false false = .nein ∧
+    schutzberechtigt .ja .offen .ja false false = .offen ∧
+    schutzberechtigt .ja .ja .ja true false = .nein ∧
+    schutzberechtigt .nein .ja .ja true false = .nein ∧
+    schutzberechtigt .ja .ja .ja true true = .ja ∧
+    schutzberechtigt .ja .nein .ja true true = .nein := by decide +kernel
+
 /-! ## Benachteiligung (§ 20) und Aufbewahrung (§ 21 Abs 9) -/
 
 /-- Die Fassung 2026 (§ 27 Abs 2) gilt ab dem 27. Februar 2026. Für eine Kenntnis davor ist die frühere Fassung nicht gelesen: `offen`. -/
@@ -224,23 +298,25 @@ theorem stmk_anspruch_beispiel :
 /-- § 20 Abs 7 (seit 27. Februar 2026) mit § 3 Abs 5: Hinweisgeber verletzen keine Geheimhaltungspflicht, wenn sie hinreichenden Grund zur
     Annahme haben, dass die Meldung notwendig war (`notwendig`). § 3 Abs 5 lässt aber unberührt: den Schutz von Verschlusssachen, die anwaltliche
     und notarielle Verschwiegenheit, die Verschwiegenheit der Gesundheitsberufe, das richterliche Beratungsergebnis und die StPO (`ausgenommen`).
-    `ja`: keine Verletzung; `nein`: die Befreiung greift nicht; vor dem Stichtag `offen`.
+    Sie steht im Abschnitt über den Schutz und setzt die Schutzberechtigung nach § 4 voraus (`berechtigt`, siehe `schutzberechtigt`): damit auch,
+    dass hinreichender Grund zur Annahme besteht, der Verstoß falle in den Geltungsbereich (Unionsrecht, § 1 Abs 2 und § 3 Abs 1 bis 3). Andere
+    Gesetze sind damit nicht geprüft. `ja`: keine Verletzung; `nein`: die Befreiung dieses Gesetzes greift
+    nicht; vor dem Stichtag `offen`.
     @key 20001699/p20/abs7 -/
-def geheimhaltungsfreiheit (tat : Datum) (notwendig ausgenommen : Wertung) : Wertung :=
+def geheimhaltungsfreiheit (tat : Datum) (berechtigt notwendig ausgenommen : Wertung) : Wertung :=
   if !(zaehlbar tat) || tat.toTag < fassungStichtag.toTag then .offen
-  else match ausgenommen, notwendig with
-    | .ja, _ => .nein
-    | _, .nein => .nein
-    | .nein, n => n
-    | .offen, _ => .offen
+  else Wertung.und berechtigt (Wertung.und (Wertung.nicht ausgenommen) notwendig)
 
 /-- Eine Ärztin, deren Meldung der Verschwiegenheit der Gesundheitsberufe unterliegt, ist nicht befreit, auch wenn die Meldung notwendig schien. -/
 theorem stmk_geheimhaltung_ausnahme :
-    geheimhaltungsfreiheit ⟨2026, 3, 1⟩ .ja .nein = .ja ∧
-    geheimhaltungsfreiheit ⟨2026, 3, 1⟩ .ja .ja = .nein ∧
-    geheimhaltungsfreiheit ⟨2026, 3, 1⟩ .ja .offen = .offen ∧
-    geheimhaltungsfreiheit ⟨2026, 3, 1⟩ .nein .nein = .nein ∧
-    geheimhaltungsfreiheit ⟨2026, 2, 26⟩ .ja .nein = .offen := by decide +kernel
+    geheimhaltungsfreiheit ⟨2026, 3, 1⟩ .ja .ja .nein = .ja ∧
+    geheimhaltungsfreiheit ⟨2026, 3, 1⟩ .ja .ja .ja = .nein ∧
+    geheimhaltungsfreiheit ⟨2026, 3, 1⟩ .ja .ja .offen = .offen ∧
+    geheimhaltungsfreiheit ⟨2026, 3, 1⟩ .ja .nein .nein = .nein ∧
+    geheimhaltungsfreiheit ⟨2026, 3, 1⟩ .nein .ja .nein = .nein ∧
+    geheimhaltungsfreiheit ⟨2026, 3, 1⟩ .offen .ja .nein = .offen ∧
+    geheimhaltungsfreiheit ⟨2026, 2, 26⟩ .ja .ja .nein = .offen ∧
+    geheimhaltungsfreiheit ⟨2026, 2, 27⟩ .ja .ja .nein = .ja := by decide +kernel
 
 /-- § 21 Abs 9: Personenbezogene Daten sind ab der letztmaligen Verarbeitung dreißig Jahre und darüber hinaus so lange aufzubewahren, als es
     erforderlich und verhältnismäßig ist. Bis einschließlich zum dreißigsten Jahrestag ist Löschen unzulässig (Lesart). Danach gilt die Erforderlichkeit (Wertung):
@@ -262,6 +338,26 @@ theorem stmk_loeschen_beispiel :
     loeschenZulaessig ⟨2026, 3, 2⟩ ⟨2056, 3, 3⟩ .nein = .ja ∧
     loeschenZulaessig ⟨2026, 3, 2⟩ ⟨2056, 3, 3⟩ .ja = .nein ∧
     loeschenZulaessig ⟨2026, 3, 2⟩ ⟨2056, 3, 3⟩ .offen = .offen := by decide +kernel
+
+/-- § 21 Abs 9 (erster der beiden Absätze mit dieser Nummer): Soweit es zum Schutz der Identität der hinweisgebenden Personen
+    (`identitaetsschutz`) oder zum Zweck der Folgemaßnahmen (`folgemassnahmen`) erforderlich ist, finden diese Rechte der betroffenen Personen keine
+    Anwendung: Information, Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Widerspruch und Benachrichtigung von einer
+    Datenschutzverletzung (Z 1 bis 7). `ja` heißt: im erforderlichen Umfang ausgeschlossen; `nein`: aus diesem Absatz nicht.
+    @key 20001699/p21/abs9/satz1
+    @key 20001699/p21/abs9/z1
+    @key 20001699/p21/abs9/z2
+    @key 20001699/p21/abs9/z3
+    @key 20001699/p21/abs9/z4
+    @key 20001699/p21/abs9/z5
+    @key 20001699/p21/abs9/z6
+    @key 20001699/p21/abs9/z7 -/
+def betroffenenrechteAusgeschlossen (identitaetsschutz folgemassnahmen : Wertung) : Wertung :=
+  Wertung.oder identitaetsschutz folgemassnahmen
+
+/-- Schon einer der beiden Zwecke genügt; ohne beide gilt der Ausschluss nicht. -/
+theorem stmk_betroffenenrechte :
+    betroffenenrechteAusgeschlossen .ja .nein = .ja ∧ betroffenenrechteAusgeschlossen .nein .ja = .ja ∧
+    betroffenenrechteAusgeschlossen .nein .nein = .nein ∧ betroffenenrechteAusgeschlossen .offen .nein = .offen := by decide
 
 /-! ## Strafen (§ 25 Abs 2) -/
 

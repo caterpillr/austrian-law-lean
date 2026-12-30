@@ -32,7 +32,7 @@ Abfrage nach Norm „GenVG“ (Justiz, VwGH): Zu §§ 7 bis 12 keine Rechtssätz
 
 ## Nicht modelliert
 
-* @nicht-modelliert p7/abs1: Der Erwerb der Mitgliedschaft mit der Eintragung ist eine Rechtsfolge ohne Zahl. Die Rechtsprechung sieht darin Gesamtrechtsnachfolge (OGH RS0035032, 1 Ob 757/83; VwGH 83/08/0179).
+* @nicht-modelliert p7/abs1: Der Erwerb der Mitgliedschaft mit der Eintragung ist eine Rechtsfolge ohne Zahl.
 * @nicht-modelliert p7/abs2: Die Zahl der Geschäftsanteile beim Übergang hängt von Einzahlungen, Gewinn und Abschreibungen ab; das Gesetz sagt nicht eindeutig, wie aus dem Betrag eine Anzahl wird. Lesart offen, nicht gerechnet.
 * @nicht-modelliert p7/abs4: Die Schlussbilanz als Maßstab für die Geschäftsanteile ist Tatsache der Eingabe.
 * @nicht-modelliert p5/abs2: Das Gericht übersendet die Urkunden nach der Eintragung von Amts wegen; kein Fristenrechnen.
@@ -50,7 +50,10 @@ Abfrage nach Norm „GenVG“ (Justiz, VwGH): Zu §§ 7 bis 12 keine Rechtssätz
 * @nicht-modelliert p3: Schriftform des Vertrags; Formfrage ohne Rechtsfolge im Modell.
 * @nicht-modelliert p8/abs2/z1: Inhalt der Benachrichtigung Z 1 bis 5 (Beträge der Anteile) ist Tatsache der Eingabe.
 * @nicht-modelliert p13/abs4: Verschmelzung durch Neubildung. Zur Haftung der neuen Genossenschaft für die Verbindlichkeiten der verschmolzenen gibt es OGH RS0059302 (9 ObA 131/91): Gesamtrechtsnachfolge, auch für vertragliche Verbindlichkeiten.
-* @nicht-modelliert p5/abs1: Das Vorkaufsrecht geht im Weg der Gesamtrechtsnachfolge über (OGH RS0134059, 5 Ob 215/21k). Dieser Rechtssatz betrifft § 5 und nicht dieses Modul.
+* @nicht-modelliert p5/abs1: Übergang des Vermögens samt Schulden und Erlöschen der übertragenden Genossenschaft, eine Rechtsfolge ohne Zahl.
+  Rechtsprechung dazu: Die Verschmelzung ist Gesamtrechtsnachfolge (OGH RS0035032, 1 Ob 757/83, Norm § 5: die Parteibezeichnung ist auf die
+  aufnehmende Genossenschaft richtigzustellen; VwGH 83/08/0179, Norm § 1); ein Vorkaufsrecht geht mit über (OGH RS0134059, 5 Ob 215/21k).
+  Zur Mitgliedschaft sagen diese Entscheidungen nichts.
 
 Keine Rechtsauskunft. Siehe README.
 -/

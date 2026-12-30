@@ -88,6 +88,34 @@
       "dateien": [
         "AustrianLawLean/OoeHSchG/Hinweisgeber.lean"
       ]
+    },
+    {
+      "kurz": "Ooe-HSchG",
+      "gesetzesnummer": "20001208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LOO40023665",
+      "hash": "sha256:6d6733a4295d1dc4e40c716d67956a1f902659413117c160e8a69a2f6a513684",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeHSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "Ooe-HSchG",
+      "gesetzesnummer": "20001208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LOO40023678",
+      "hash": "sha256:2e1c37f6c208c3862c95735bcb904c7ba13059e56a88ac69d4aec36a80f3afba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeHSchG/Hinweisgeber.lean"
+      ]
     }
   ]
 }

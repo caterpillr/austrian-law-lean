@@ -81,7 +81,7 @@ Verfahren nach diesen Fassungen.
 * § 58 (Inhalt, Form und Zulässigkeit der Frage), § 59 Abs 3, § 60 Abs 3 (Veröffentlichung), § 61 Abs 2, Abs 4 (Bestätigung binnen zwei Wochen, lit b und c), Abs 5, § 62 Abs 1 Satz 3 (Entscheidung binnen zwei Wochen), Abs 3, 4 und
   Abs 5 Satz 1 und 2 (Tagesordnung, Anhörung).
 * § 69a Abs 1 Voraussetzung der wesentlich geänderten Lage und Entscheidungsfrist von drei Tagen, § 64 Abs 1 (Anordnung binnen einer Woche; lit a: obligatorische Volksabstimmung nach dem Gemeindegesetz, nicht gelesen), Abs 2 und 3, Abs 5 nur als Eingabe
-  `ausserordentlich`; § 65 (nicht in Kraft), § 66 Abs 1 und 2, §§ 67 bis 69, § 69a Abs 2.
+  `ausserordentlich`; § 65 (nicht in Kraft), § 66 Abs 1 und 2, §§ 67 bis 69.
 * @nicht-modelliert 20000076/p28/abs1: Ermittlung der Summen aus Wählerkartei und Eintragungen (Zählvorgang).
 * @nicht-modelliert 20000076/p28/abs2: Ungültigkeit von Eintragungen nach § 14 Abs 2 sinngemäß (nicht gelesen).
 * @nicht-modelliert 20000076/p28/abs3: Versiegelung und Aufbewahrung der Eintragungen.
@@ -103,6 +103,7 @@ Verfahren nach diesen Fassungen.
 * @nicht-modelliert 20000076/p59/abs3: Verfall wie bei § 25 Abs 3.
 * @nicht-modelliert 20000076/p66/abs1: Stimmzettel und Abstimmungsverfahren.
 * @nicht-modelliert 20000076/p66/abs2: Inhalt der Abstimmungsbroschüre.
+* @nicht-modelliert 20000076/p69a/abs2/satz4: Fassungsvermerk (LGBl.), kein Normtext.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -192,23 +193,43 @@ theorem vbgGem_unterstuetzer_werte :
     unterstuetzerErforderlich 1500 = 300 ∧ unterstuetzerErforderlich 1501 = 301 ∧ unterstuetzerErforderlich 3000 = 525 ∧
       unterstuetzerErforderlich 10000 = 1225 ∧ unterstuetzerErforderlich 0 = 0 := by decide
 
-/-- § 59 Abs 2 und § 69a Abs 2 Satz 2: Rückerstattung bei der Volksabstimmung: ganz, wenn die Gemeindewahlbehörde die erforderliche Zahl samt
-    Bestätigung feststellt, der Antrag zurückgezogen wird oder dem Antrag auf Absage nach § 69a stattgegeben wird (`abgesagt`), halb, wenn der Antrag für unzulässig erklärt wird oder innerhalb der Frist wenigstens die
-    Hälfte der erforderlichen Erklärungen vorgelegt wurde, sonst nichts. `vorgelegt` sind die innerhalb der Frist vorgelegten Erklärungen.
+/-- § 59 Abs 2 und § 69a Abs 2 Satz 2: Rückerstattung bei der Volksabstimmung: ganz, wenn die Gemeindewahlbehörde nach § 62 festgestellt hat,
+    dass die erforderliche Zahl samt Bestätigung vorliegt (`festgestellt`; dazu zählen auch nach § 62 Abs 2 Satz 3 Nachgereichte), der Antrag
+    zurückgezogen wird oder dem Antrag auf Absage nach § 69a stattgegeben wird (`abgesagt`), halb, wenn der Antrag für unzulässig erklärt wird oder
+    innerhalb der Frist des § 60 Abs 2 wenigstens die Hälfte der erforderlichen Erklärungen vorgelegt wurde, sonst nichts. `vorgelegtInFrist` sind
+    nur die innerhalb dieser Frist vorgelegten Erklärungen; sie tragen die volle Kaution nie. Ein für unzulässig erklärter Antrag, zu dem zugleich
+    die erforderliche Zahl festgestellt oder eine Absage bewilligt wäre, ist eine widersprüchliche Eingabe (`none`).
     @key 20000076/p59/abs2
     @key 20000076/p69a/abs2/satz2 -/
-def kautionErstattungAbstimmungGemeinde (stimmberechtigte vorgelegt : Nat) (zurueckgezogen unzulaessig abgesagt : Bool) : Nat :=
-  if unterstuetzungGenuegt stimmberechtigte vorgelegt || zurueckgezogen || abgesagt then kautionGemeinde
-  else if unzulaessig || halbeErreicht (unterstuetzerErforderlich stimmberechtigte) vorgelegt then kautionGemeinde / 2
-  else 0
+def kautionErstattungAbstimmungGemeinde (stimmberechtigte vorgelegtInFrist : Nat) (festgestellt zurueckgezogen unzulaessig abgesagt : Bool) :
+    Option Nat :=
+  if unzulaessig && (festgestellt || abgesagt) then none
+  else some (if festgestellt || zurueckgezogen || abgesagt then kautionGemeinde
+    else if unzulaessig || halbeErreicht (unterstuetzerErforderlich stimmberechtigte) vorgelegtInFrist then kautionGemeinde / 2
+    else 0)
 
-/-- § 59 Abs 2 und 3: bei 2 000 Stimmberechtigten (375 erforderlich) wird mit 375 Erklärungen alles zurückerstattet, mit 188 die Hälfte, mit 187
-    nichts. -/
+/-- § 59 Abs 2 und 3: bei 2 000 Stimmberechtigten (375 erforderlich) gibt es mit 188 rechtzeitigen Erklärungen die Hälfte, mit 187 nichts. Die volle
+    Kaution hängt an der Feststellung, nicht an der Zahl der rechtzeitigen. -/
 theorem vbgGem_kaution_grenze :
-    kautionErstattungAbstimmungGemeinde 2000 375 false false false = 360 ∧ kautionErstattungAbstimmungGemeinde 2000 374 false false false = 180 ∧
-      kautionErstattungAbstimmungGemeinde 2000 188 false false false = 180 ∧ kautionErstattungAbstimmungGemeinde 2000 187 false false false = 0 ∧
-      kautionErstattungAbstimmungGemeinde 2000 0 true false false = 360 ∧ kautionErstattungAbstimmungGemeinde 2000 0 false true false = 180 ∧
-      kautionErstattungAbstimmungGemeinde 2000 0 false false true = 360 := by decide
+    kautionErstattungAbstimmungGemeinde 2000 375 false false false false = some 180 ∧
+      kautionErstattungAbstimmungGemeinde 2000 188 false false false false = some 180 ∧
+      kautionErstattungAbstimmungGemeinde 2000 187 false false false false = some 0 ∧
+      kautionErstattungAbstimmungGemeinde 2000 375 true false false false = some 360 ∧
+      kautionErstattungAbstimmungGemeinde 2000 0 false true false false = some 360 ∧
+      kautionErstattungAbstimmungGemeinde 2000 0 false false true false = some 180 ∧
+      kautionErstattungAbstimmungGemeinde 2000 0 false false false true = some 360 := by decide
+
+/-- § 62 Abs 2 Satz 3 mit § 59 Abs 2: 2 000 Stimmberechtigte, 371 gültige Erklärungen in der Frist, 5 nachgereicht: Stellt die Gemeindewahlbehörde
+    nach § 62 fest, dass die 375 vorliegen, gibt es die ganze Kaution (360 Euro), ohne Feststellung die Hälfte. -/
+theorem vbgGem_kaution_nachreichung :
+    kautionErstattungAbstimmungGemeinde 2000 371 true false false false = some 360 ∧
+      kautionErstattungAbstimmungGemeinde 2000 371 false false false false = some 180 := by decide
+
+/-- Unzulässig und zugleich festgestellt oder abgesagt: keine Antwort; unzulässig und zurückgezogen: die ganze Kaution. -/
+theorem vbgGem_kaution_widerspruch :
+    kautionErstattungAbstimmungGemeinde 2000 375 true false true false = none ∧
+      kautionErstattungAbstimmungGemeinde 2000 375 false false true true = none ∧
+      kautionErstattungAbstimmungGemeinde 2000 0 false true true false = some 360 := by decide
 
 /-! ## Fristen der Unterstützungserklärungen -/
 
@@ -368,6 +389,31 @@ theorem vbgGem_absage_grenze :
       absageAntragRechtzeitig ⟨2027, 6, 6⟩ ⟨2027, 5, 26⟩ = .ja ∧ absageAntragRechtzeitig ⟨2027, 6, 6⟩ ⟨2027, 5, 27⟩ = .offen ∧
       absageAntragRechtzeitig ⟨2027, 6, 6⟩ ⟨2027, 5, 28⟩ = .nein := by
   decide +kernel
+
+/-- Was nach der Entscheidung über den Antrag auf Absage geschieht. -/
+inductive AbsageFolge where
+  /-- Keine weiteren Verfahrensschritte nach den §§ 61 bis 69. -/
+  | keineWeiterenSchritte
+  /-- Keine weiteren Schritte, und der Bürgermeister sagt die schon mit Verordnung angeordnete Abstimmung mit Verordnung ab. -/
+  | absageDurchVerordnung
+  /-- Der Antrag wurde nicht bewilligt: Für diesen Fall ordnet § 69a Abs 2 nichts an. -/
+  | nichtGeregelt
+  deriving DecidableEq, Repr
+
+/-- § 69a Abs 2 Satz 1 und 3: Wird dem Antrag auf Absage stattgegeben, finden keine weiteren Verfahrensschritte nach den §§ 61 bis 69 statt; war die
+    Abstimmung schon mit Verordnung nach § 64 angeordnet (`angeordnet`), hat der Bürgermeister sie unverzüglich mit Verordnung abzusagen. (Die
+    Rückerstattung der Kaution, Satz 2, rechnet `kautionErstattungAbstimmungGemeinde`.)
+    @key 20000076/p69a/abs2/satz1
+    @key 20000076/p69a/abs2/satz3 -/
+def absageFolge (stattgegeben angeordnet : Bool) : AbsageFolge :=
+  if !stattgegeben then .nichtGeregelt
+  else if angeordnet then .absageDurchVerordnung
+  else .keineWeiterenSchritte
+
+/-- § 69a Abs 2: nach bewilligtem Antrag nichts mehr, bei schon angeordneter Abstimmung zusätzlich die Absage; ohne Bewilligung schweigt der Absatz. -/
+theorem vbgGem_absage_folge :
+    absageFolge true false = .keineWeiterenSchritte ∧ absageFolge true true = .absageDurchVerordnung ∧
+      absageFolge false false = .nichtGeregelt ∧ absageFolge false true = .nichtGeregelt := by decide
 
 /-! ## Parteistellung im Zulässigkeitsverfahren -/
 

@@ -9,6 +9,8 @@ Fassung: RIS, Landesrecht Oberösterreich, Gesetzesnummer 20001208, Stand 30. De
 Moduls stehen seit 23. November 2022 unverändert im Wortlaut der gelesenen Fassung; § 22 (Verweise) hat die Fassung LGBl. Nr. 59/2024
 (`LOO40025111`) und ist hier nicht Gegenstand.
 
+Fassung: Gesetzesnummer `20001208`, § 4 (`LOO40023665`), § 17 (`LOO40023678`).
+
 Zitate (Auszüge, im RIS geprüft):
 * § 5 Abs 2 Z 1 (`LOO40023666`): „mit Ausnahme jener Gemeinden mit weniger als 10.000 Einwohnerinnen bzw. Einwohnern oder weniger als 50 Dienstnehmerinnen bzw. Dienstnehmern“.
 * § 5 Abs 2 Z 2 (`LOO40023666`): „mit Ausnahme jener Gemeindeverbände mit weniger als 50 Dienstnehmerinnen bzw. Dienstnehmer“.
@@ -19,6 +21,10 @@ Zitate (Auszüge, im RIS geprüft):
 * § 20 Abs 1 (`LOO40023681`): „mit einer Geldstrafe bis zu 5.000 Euro, im Wiederholungsfall bis zu 10.000 Euro“.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+**Abgrenzung zum Bund:** Ein privater Arbeitgeber, der nicht zu den hier genannten Rechtsträgern gehört, und Bundesstellen fallen nicht unter
+dieses Landesgesetz; für sie gilt das HinweisgeberInnenschutzgesetz (HSchG) des Bundes (§ 2 und § 3 Abs 1: Unternehmen und juristische Personen
+des öffentlichen Sektors, siehe `HSchG`).
 
 ## Geltungsbeginn
 
@@ -43,6 +49,8 @@ Abgefragt am 30. Dezember 2026 über den Titel des Gesetzes (Vwgh, Lvwg, Vfgh): 
 **Annahmen und Lesarten:**
 * *Lesart (Fristen):* Der Tag des Eingangs wird nicht mitgerechnet; eine Frist in Monaten endet am gleichen Tag des Zielmonats, fehlt er, am
   letzten Tag dieses Monats (`plusMonate`). Ob ein Feiertag das Ende verschiebt, lässt die Lesart offen: beide Enden gelten, dazwischen `offen`.
+* *Lesart (§ 9 Abs 2 Z 2):* Der Satz knüpft die Ausnahme bei Gefahr für die Identität wörtlich mit „oder wenn“ an; gelesen ist sie als Ausnahme von der
+  Bestätigung wie beim Verzicht (so auch Kärnten und Steiermark). Wörtlich gelesen wäre gerade dann zu bestätigen.
 * *Lesart (Einwohner und Dienstnehmer):* Die Zahlen sind Eingaben; § 5 Abs 2 Z 1 nennt keine Zählung und der Durchschnitt nach dem Stichtag
   ist nicht modelliert.
 
@@ -50,16 +58,18 @@ Abgefragt am 30. Dezember 2026 über den Titel des Gesetzes (Vwgh, Lvwg, Vfgh): 
 
 § 1 (Gegenstand), § 2 (Begriffe), § 3 (Sachlicher Geltungsbereich, Landesrecht), § 4 (Persönlicher Geltungsbereich, acht Gruppen), § 5 Abs 1
 (Land: immer, hier als `land` geführt), § 5 Abs 3 bis 6 (Zugang, Dritte, Landtag, Landesrechnungshof, Landesverwaltungsgericht mit eigenem
-System), § 6 Abs 1, 2, 5 (Vertraulichkeit, Benennung, Information), § 7 (Kanäle), § 8 (Zugang zum externen Kanal), § 9 Abs 1, 3, 4 und Abs 2 Z 1 bis 5, 7 bis 11 (darunter die externe Bestätigung nach Z 2, Folgemaßnahmen, Weiterleitung), § 10 (externer Kanal), § 11 (Information), § 12 (Evaluierung), § 13 (Offenlegung: nur die Fristen, die hier
-gerechnet werden), § 14 (Vertraulichkeit), § 15 (Datenschutz), § 16 (Dokumentation), § 17 Abs 1 (Schutzvoraussetzungen), § 18 (Haftungsbefreiung,
+System), § 6 Abs 1, 2, 5 (Vertraulichkeit, Benennung, Information), § 7 (Kanäle), § 8 (Zugang zum externen Kanal), § 9 Abs 1, 3, 4 und Abs 2 Z 1, 3 bis 5, 7 bis 11 (Folgemaßnahmen, Weiterleitung), § 10 (externer Kanal), § 11 (Information), § 12 (Evaluierung), § 13 (Offenlegung: nur die Fristen, die hier
+gerechnet werden), § 14 (Vertraulichkeit), § 15 (Datenschutz), § 16 (Dokumentation), § 17 Abs 3 (Meldung an die Union), § 18 (Haftungsbefreiung,
 Beweislast), § 19 Abs 1 und 3 (Benachteiligungsverbot, Katalog, andere Vorschriften), § 20 Abs 2 (Zuständigkeit der Bezirksverwaltungsbehörde),
 § 21 (eigener Wirkungsbereich der Gemeinden). Die Frist des § 19 Abs 2 ist hier als Anspruch nach Kenntnis geführt (`ooe_anspruch_beispiel`).
 
+@nicht-modelliert 20001208/p17/abs3: Meldung an Stellen der Union unter den gleichen Bedingungen
 @nicht-modelliert 20001208/p5/abs3-6: Zugang, Dritte, gemeinsamer Betrieb und eigene Systeme einzelner Organe, ohne Schwelle oder Frist
 @nicht-modelliert 20001208/p6/abs1-2: Anforderungen an die Stelle und ihre Besetzung
 @nicht-modelliert 20001208/p6/abs5: Informationspflicht ohne Frist
 @nicht-modelliert 20001208/p9/abs1: Weisungsfreiheit der externen Stelle
-@nicht-modelliert 20001208/p9/abs2/z1-5: Aufgaben der externen Stelle; die Bestätigung nach Z 2 ist offen für eine Vertiefung
+@nicht-modelliert 20001208/p9/abs2/z1: Entgegennahme und Dokumentation, ohne Frist
+@nicht-modelliert 20001208/p9/abs2/z3-5: Rückfragen, Folgemaßnahmen und Kontakt ohne Frist
 @nicht-modelliert 20001208/p9/abs2/satz1: Einleitungssatz der Aufgabenliste, ohne eigene Regel
 @nicht-modelliert 20001208/p9/abs2/z7-11: Folgemaßnahmen, Mitteilung und Weiterleitung ohne die hier gerechnete Frist
 @nicht-modelliert 20001208/p9/abs3-4: Ermessen bei Geringfügigkeit und Schulung
@@ -67,10 +77,15 @@ Beweislast), § 19 Abs 1 und 3 (Benachteiligungsverbot, Katalog, andere Vorschri
 @nicht-modelliert 20001208/p19/abs3: Vorrang anderer Benachteiligungsverbote
 @nicht-modelliert 20001208/p20/abs2: örtliche Zuständigkeit der Behörde
 
+## Mutationstest (Nacharbeit)
+
+`tools/mutiere.py` über die geänderten Funktionen: Der einzige Überlebende vertauscht die Argumente von `Wertung.und` in `schutzberechtigt`
+(kommutativ, gleichwertig).
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5, 6, 9, 19 Abs 2, 20 Oö. Hinweis-Schutzgesetz | `ooe_rueckmeldung_beginn`, `ooe_gemeindeverband_grenze`, `ooe_bestaetigung_grenze`
+-- Modultabelle: §§ 5, 6, 9, 17, 19 Abs 2, 20 Oö. Hinweis-Schutzgesetz | `ooe_rueckmeldung_beginn`, `ooe_gemeindeverband_grenze`, `ooe_bestaetigung_grenze`
 
 namespace AustrianLawLean.OoeHSchG.Hinweisgeber
 
@@ -220,6 +235,63 @@ theorem ooe_externe_rueckmeldung :
 theorem ooe_extern_nicht_geregelt :
     externeRueckmeldungEnde ⟨⟨2026, 3, 2⟩, true, none⟩ .nein = none ∧
     externeRueckmeldungEnde ⟨⟨2021, 3, 2⟩, false, none⟩ .nein = none := by decide +kernel
+
+/-! ## Externe Eingangsbestätigung -/
+
+/-- § 9 Abs 2 Z 2: Das Einlangen der Meldung bei der externen Meldestelle ist binnen sieben Tagen zu bestätigen, außer die hinweisgebende Person hat sich
+    ausdrücklich dagegen ausgesprochen (`verzicht`) oder es besteht hinreichender Grund zur Annahme, dass die Bestätigung den Schutz ihrer
+    Identität beeinträchtigen würde (`identitaetGefaehrdet`). `ja`: zu bestätigen; `nein`: davon ist abzusehen; `none`: nicht geregelt (anonyme
+    Meldung oder Eingang vor dem Inkrafttreten).
+    @key 20001208/p9/abs2/z2 -/
+def externeBestaetigungPflicht (m : Meldung) (verzicht : Bool) (identitaetGefaehrdet : Wertung) : Option Wertung :=
+  if m.anonym || not (zaehlbar m.einlangen) || m.einlangen.toTag < inkrafttreten.toTag then none
+  else some (Wertung.und (Wertung.ofBool (!verzicht)) (Wertung.nicht identitaetGefaehrdet))
+
+/-- § 9 Abs 2 Z 2: Ende der sieben Tage ab dem Einlangen (nur die Obergrenze; „unverzüglich“ prüft das Modell nicht). `none`, wenn nicht zu bestätigen oder
+    nicht geregelt; warum, sagt `externeBestaetigungPflicht`.
+    @key 20001208/p9/abs2/z2 -/
+def externeBestaetigungEnde (m : Meldung) (verzicht : Bool) (identitaetGefaehrdet : Wertung) : Option Ende :=
+  match externeBestaetigungPflicht m verzicht identitaetGefaehrdet with
+  | some .ja | some .offen => some (fristEnde (m.einlangen.plusTage 7))
+  | _ => none
+
+/-- Eingang am 2. März 2026: zu bestätigen, bis 9. März; mit Verzicht oder Gefahr für die Identität nicht; ist die Gefahr offen, ist offen. -/
+theorem ooe_externe_bestaetigung :
+    externeBestaetigungPflicht ⟨⟨2026, 3, 2⟩, false, none⟩ false .nein = some .ja ∧
+    externeBestaetigungPflicht ⟨⟨2026, 3, 2⟩, false, none⟩ true .nein = some .nein ∧
+    externeBestaetigungPflicht ⟨⟨2026, 3, 2⟩, false, none⟩ false .ja = some .nein ∧
+    externeBestaetigungPflicht ⟨⟨2026, 3, 2⟩, false, none⟩ false .offen = some .offen ∧
+    externeBestaetigungPflicht ⟨⟨2026, 3, 2⟩, true, none⟩ false .nein = none ∧
+    externeBestaetigungPflicht ⟨⟨2022, 11, 22⟩, false, none⟩ false .nein = none ∧
+    externeBestaetigungPflicht ⟨⟨2022, 11, 23⟩, false, none⟩ false .nein = some .ja ∧
+    (externeBestaetigungEnde ⟨⟨2026, 3, 2⟩, false, none⟩ false .nein).map (fun e => e.rechtzeitig (⟨2026, 3, 9⟩ : Datum).toTag) = some .ja ∧
+    (externeBestaetigungEnde ⟨⟨2026, 3, 2⟩, false, none⟩ false .nein).map (fun e => e.rechtzeitig (⟨2026, 3, 10⟩ : Datum).toTag) = some .nein ∧
+    (externeBestaetigungEnde ⟨⟨2026, 3, 2⟩, false, none⟩ false .offen).map (fun e => e.rechtzeitig (⟨2026, 3, 9⟩ : Datum).toTag) = some .ja ∧
+    externeBestaetigungEnde ⟨⟨2026, 3, 2⟩, false, none⟩ true .nein = none := by decide +kernel
+
+/-! ## Voraussetzungen des Schutzes -/
+
+/-- § 17 Abs 1 und 2 mit § 4 Abs 1: Ist die Person bei einer Meldung schutzberechtigt? Nötig sind Informationen aus dem beruflichen Zusammenhang (`beruflich`) und zum
+    Zeitpunkt der Meldung hinreichender Grund zur Annahme, dass sie wahr sind (`wahrAnzunehmen`) und Verstöße im Geltungsbereich des Gesetzes
+    betreffen (`geltungAnzunehmen`). Anonyme haben den Schutz, wenn ihre Identität ohne ihr Zutun bekannt wird (§ 17 Abs 2); für den anderen Fall sagt der Text nicht „nur dann“, deshalb `offen`. Offenlegungen haben weitere Voraussetzungen und sind hier nicht gemeint.
+    @key 20001208/p17/abs1
+    @key 20001208/p17/abs2 -/
+def schutzberechtigt (beruflich wahrAnzunehmen geltungAnzunehmen : Wertung) (anonym identitaetBekannt : Bool) : Wertung :=
+  let grund := Wertung.und beruflich (Wertung.und wahrAnzunehmen geltungAnzunehmen)
+  if anonym && !identitaetBekannt then (if grund = .nein then .nein else .offen) else grund
+
+/-- Alle drei Voraussetzungen tragen den Schutz, jede fehlende verneint ihn; anonym gilt das erst, wenn die Identität ohne eigenes Zutun bekannt
+    wird. -/
+theorem ooe_schutz :
+    schutzberechtigt .ja .ja .ja false false = .ja ∧
+    schutzberechtigt .nein .ja .ja false false = .nein ∧
+    schutzberechtigt .ja .nein .ja false false = .nein ∧
+    schutzberechtigt .ja .ja .nein false false = .nein ∧
+    schutzberechtigt .ja .offen .ja false false = .offen ∧
+    schutzberechtigt .ja .ja .ja true false = .offen ∧
+    schutzberechtigt .nein .ja .ja true false = .nein ∧
+    schutzberechtigt .ja .ja .ja true true = .ja ∧
+    schutzberechtigt .ja .nein .ja true true = .nein := by decide +kernel
 
 /-! ## Schutz (§ 19 Abs 2) und Strafen (§ 20 Abs 1) -/
 

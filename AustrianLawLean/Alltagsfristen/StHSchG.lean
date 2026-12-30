@@ -2,9 +2,10 @@ import AustrianLawLean.Alltagsfristen.Uebersicht
 import AustrianLawLean.StmkHSchG.Hinweisgeber
 
 /-!
-# Steiermark: Vergeltung nach einem Hinweis, Frist für die Fristen-Seite (§ 20 Abs 1 StHSchG)
+# Steiermark: Hinweisgeber, Fristen für die Fristen-Seite (§§ 11, 20 StHSchG)
 
-Eine Zeile der Fristen-Seite, für Landes-, Gemeinde- und Gemeindeverbandsbedienstete.
+Zwei Zeilen der Fristen-Seite: die Rückmeldung der internen Meldestelle und, für Landes-, Gemeinde- und Gemeindeverbandsbedienstete, die Unwirksamkeit
+einer Vergeltungsmaßnahme.
 
 ## Geltungsbeginn
 
@@ -12,7 +13,7 @@ Eine Zeile der Fristen-Seite, für Landes-, Gemeinde- und Gemeindeverbandsbedien
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: Übersichtsseite Fristen: Steiermark, Maßnahme wegen eines Hinweises bekämpfen (§ 20 StHSchG) | `sthschg_fristen_uebersicht`
+-- Modultabelle: Übersichtsseite Fristen: Steiermark, Meldestelle und Vergeltung nach einem Hinweis (§§ 11, 20 StHSchG) | `sthschg_fristen_uebersicht`
 
 namespace AustrianLawLean.Alltagsfristen.StHSchG
 
@@ -20,24 +21,32 @@ open AustrianLawLean.Alltagsfristen.Uebersicht (Dauer Beginn Frei)
 
 /-- Die Zeilen dieses Gesetzes. -/
 inductive Zeile where
+  /-- Rückmeldung der internen Meldestelle (§ 11 Abs 5). -/
+  | rueckmeldung
   /-- Unwirksamkeit einer Vergeltungsmaßnahme geltend machen (§ 20 Abs 1). -/
   | vergeltungUnwirksam
   deriving DecidableEq, Repr
 
 def dauer : Zeile → Dauer
+  | .rueckmeldung => .monate 3
   | .vergeltungUnwirksam => .monate 3
 
 def beginn : Zeile → Beginn
+  | .rueckmeldung => .eintrittEreignis
   | .vergeltungUnwirksam => .kenntnisEreignis
 
 def frei : Zeile → Frei
+  | .rueckmeldung => .offen
   | .vergeltungUnwirksam => .offen
 
-/-- Kenntnis am 2. März 2026: bis 2. Juni rechtzeitig, am 3. Juni nicht mehr. -/
+/-- Meldung beziehungsweise Kenntnis am 2. März 2026: Rückmeldung und Unwirksamkeit bis 2. Juni, Schadenersatz bis 2. September. -/
 theorem sthschg_fristen_uebersicht :
     dauer .vergeltungUnwirksam = .monate 3 ∧
     AustrianLawLean.StmkHSchG.Hinweisgeber.unwirksamkeitRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = .ja ∧
-    AustrianLawLean.StmkHSchG.Hinweisgeber.unwirksamkeitRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ = .nein := by
+    AustrianLawLean.StmkHSchG.Hinweisgeber.unwirksamkeitRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ = .nein ∧
+    AustrianLawLean.StmkHSchG.Hinweisgeber.schadenersatzRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 9, 2⟩ = .ja ∧
+    AustrianLawLean.StmkHSchG.Hinweisgeber.rueckmeldungRechtzeitig ⟨⟨2026, 3, 2⟩, false⟩ ⟨2026, 6, 3⟩ = some .nein ∧
+    dauer .rueckmeldung = .monate 3 := by
   decide +kernel
 
 end AustrianLawLean.Alltagsfristen.StHSchG
