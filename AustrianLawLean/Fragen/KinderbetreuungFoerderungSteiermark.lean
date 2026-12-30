@@ -18,8 +18,8 @@ open AustrianLawLean.Grundlagen.Wertung
 
 /-- **Frage:** Ihr Kindergarten in der Steiermark bietet die Sozialstaffel an, und Sie haben neben diesem Kind zwei weitere Kinder mit
 Familienbeihilfe. Zahlen Sie dann weniger als eine Familie mit einem Kind und gleichem Einkommen?
-**Antwort:** Ja, außer Ihr Einkommen liegt ohnehin in der untersten Stufe oder so hoch, dass auch nach der Rückstufung noch die
-höchste Stufe gilt. Mit 2 500 Euro netto im Monat sind es nach den Beträgen des Gesetzes von 2023 höchstens 20,05 statt 30,11 Euro
+**Antwort:** Ja, im Regelfall: Je weiteres Kind zählt eine Einkommensstufe weniger. Nichts ändert sich, wenn Sie schon in der
+untersten Stufe sind oder so viel verdienen, dass auch danach die höchste gilt, oder wenn im Pflichtjahr ohnehin kein Beitrag anfällt. Mit 2 500 Euro netto im Monat sind es nach den Beträgen im Gesetzestext von 2023, die jährlich angepasst werden, höchstens 20,05 statt 30,11 Euro
 für je zwei tägliche Betreuungsstunden (§ 9 Abs 3 Steiermärkisches Kinderbetreuungsförderungsgesetz 2019). -/
 theorem frage_stmk_geschwister :
     tarif kindergartenStaffel 250000 2 = 2005 ∧ tarif kindergartenStaffel 250000 0 = 3011 := by decide
@@ -29,13 +29,14 @@ trotzdem den ermäßigten Beitrag verrechnen?
 **Antwort:** Nein, Sie haben darauf keinen Anspruch: Er kann höchstens den Beitrag der höchsten Stufe verlangen, und vom Land gibt es
 dafür keinen Ersatz (§ 9 Abs 6 Steiermärkisches Kinderbetreuungsförderungsgesetz 2019). -/
 theorem frage_stmk_ohne_nachweis :
-    hoechstbeitragMonat kindergartenStaffel { musterFall with unterlagen := false } 100000 0 8 = some 20072 ∧
-      ersatzMonat kindergartenStaffel { musterFall with unterlagen := false } 100000 0 8 true = some 0 := by decide
+    hoechstbeitragMonat kindergartenStaffel { musterFall with unterlagen := false } 100000 0 8 false false = some 20072 ∧
+      ersatzMonat kindergartenStaffel { musterFall with unterlagen := false } 100000 0 8 false false true = some 0 := by decide
 
 /-- **Frage:** Sie sind Tagesmutter in der Steiermark mit 120 vereinbarten Betreuungsstunden im Monat und wollen die
 Überbrückungshilfe. Werden dafür alle 407 Stunden gefördert?
-**Antwort:** Nein. Gefördert wird die Differenz zu 407 Stunden, hier also 287 Stunden, und das nur, wenn mindestens 100 und höchstens
-407 Stunden vereinbart sind (§ 3 Abs 6 Steiermärkisches Kinderbetreuungsförderungsgesetz 2019). -/
+**Antwort:** Nein. Gefördert wird die Differenz zu 407 Stunden, hier also 287 Stunden. Dafür müssen mindestens 100 und höchstens 407
+Stunden vereinbart sein, die Hilfe läuft mindestens drei Monate und es gelten weitere Voraussetzungen, etwa sechs Monate
+Beschäftigung (§ 3 Abs 5 und 6 Steiermärkisches Kinderbetreuungsförderungsgesetz 2019). -/
 theorem frage_stmk_ueberbrueckung : foerderStunden 120 = some 287 := by decide
 
 /-- **Frage:** Sie wählen als Tagesmutter in der Steiermark den Vormonat für die Überbrückungshilfe erst am 25. des Folgemonats, obwohl
@@ -49,12 +50,12 @@ hat, und die Fehlzeit dauert in den vierten Monat ab September 2026. Bleibt ihm 
 Förderung?
 **Antwort:** Nein. Im vierten angefangenen Betriebsmonat wird um 70 Prozent gekürzt, ab dem fünften ganz (§ 4 Abs 4 Steiermärkisches
 Kinderbetreuungsförderungsgesetz 2019). -/
-theorem frage_stmk_kuerzung : kuerzungSpaetAm ⟨2027, 1, 1⟩ 4 = some 70 := by decide
+theorem frage_stmk_kuerzung : kuerzungSpaetAm ⟨2026, 12, 1⟩ 4 = some 70 := by decide
 
 /-- **Frage:** Ihr Kindergarten in der Steiermark sperrt drei Wochen Ferien direkt neben den Weihnachtsferien. Zählen diese drei Wochen
 als Betriebszeit für den Förderbeitrag des Landes?
 **Antwort:** Das ist offen. Ferien bis drei Wochen zählen, in Verbindung mit den Weihnachtsferien nennt das Gesetz aber nur zwei
 Wochen (§ 1 Abs 4 Z 4 Steiermärkisches Kinderbetreuungsförderungsgesetz 2019). -/
-theorem frage_stmk_ferien : ferienAlsBetriebszeit 3 true = .offen := by decide
+theorem frage_stmk_ferien : ferienBetriebswochen 3 true = none := by decide
 
 end AustrianLawLean.Fragen.KinderbetreuungFoerderungSteiermark
