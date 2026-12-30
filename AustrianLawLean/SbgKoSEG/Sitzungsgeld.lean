@@ -10,11 +10,11 @@ Keine Rechtsauskunft. Siehe README.
 Gesetz: Kollegialorgane-Sitzungsentschädigungsgesetz (Salzburg), LGBl. Nr. 40/1975, Gesetzesnummer 10000250. Fassung: RIS,
 Stand 30. Dezember 2026 (zuletzt geändert durch LGBl. Nr. 16/2025). Fassungen, die das Modell unterscheidet:
 
-* § 2 ab 18. 2. 2025: `LSB40029180` (Abs 4: Auszahlungsbetrag auf volle Cent).
-* § 2 vom 28. 8. 2018 bis 17. 2. 2025: `LSB40021377` (Abs 4 wortgleich mit 2002: Sitzungsgeld auf den nächsten durch 10 teilbaren Centbetrag).
-* § 2 vom 1. 1. 2002 bis 27. 8. 2018: `LSB40002286` (Abs 2 lit a nennt noch den Vergabekontrollsenat; Abs 4 wie oben).
-* § 1 Abs 4 vom 1. 7. 1998 bis 17. 2. 2025: `LSB12012486` (Landesbedienstete ohne Einschränkung).
-* § 1 Abs 4 ab 18. 2. 2025: `LSB40029179` (nur Landesbedienstete des Dienststandes in dienstlicher Funktion).
+* § 2 ab 18. 2. 2025 (Abs 4: Auszahlungsbetrag auf volle Cent).
+* § 2 vom 28. 8. 2018 bis 17. 2. 2025 (Abs 4 wortgleich mit 2002: Sitzungsgeld auf den nächsten durch 10 teilbaren Centbetrag).
+* § 2 vom 1. 1. 2002 bis 27. 8. 2018 (Abs 2 lit a nennt noch den Vergabekontrollsenat; Abs 4 wie oben).
+* § 1 Abs 4 vom 1. 7. 1998 bis 17. 2. 2025 (Landesbedienstete ohne Einschränkung).
+* § 1 Abs 4 ab 18. 2. 2025 (nur Landesbedienstete des Dienststandes in dienstlicher Funktion).
 * § 2 Abs 2 und 3 und § 1 Abs 4 vor 1. 1. 2002 und die Fassung 1975 bis 1998 sind nicht gelesen; die Funktionen geben dafür `none`.
 
 Eingaben (Tatsachen, keine Voreinstellung): die volle Tagesgebühr für Landesbeamte nach den reisegebührenrechtlichen Vorschriften in

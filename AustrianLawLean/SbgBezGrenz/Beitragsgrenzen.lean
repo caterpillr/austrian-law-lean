@@ -10,8 +10,8 @@ Grundlage: Salzburger Bezügegesetz 1992, § 23a Abs 1 (`LSB40018689`, Fassung v
 Landesregierung durch Verordnung jährlich fest (‚Erhöhung der Grenzwerte gemäß § 23a Abs 1 … – 2026‘). Die Tabellen dieses Moduls
 sind die Verordnungen (Gesetzesnummern 20001583 für 2026 und die Fassungen 2024, 2025, 2027):
 
-* 2024: `LSB40027654` (ab 1. 1. 2024), 2025: `LSB40028680` (ab 1. 1. 2025), 2026: `LSB40030108` (§ 1, 1. 1. bis 31. 12. 2026,
-  Verordnung LGBl. Nr. 120/2025, durch LGBl. Nr. 145/2026 aufgehoben), 2027: `LSB40032263` (ab 1. 1. 2027, Ende nicht im RIS vermerkt).
+* 2024 und 2025 (je ab 1. 1.), 2026: `LSB40030108` (§ 1, 1. 1. bis 31. 12. 2026,
+  Verordnung LGBl. Nr. 120/2025, durch LGBl. Nr. 145/2026 aufgehoben), 2027 (ab 1. 1. 2027, Ende nicht im RIS vermerkt). Die Fassungen 2024, 2025 und 2027 sind im Stand nicht eingetragen (nur die geltende Fassung je Bestimmung).
 * Die Verordnungen gelten je für ein Kalenderjahr: das Modell kennt nur die Tabellen 2024 bis 2027; ein Betrag aus 2028 hat keine Tabelle (`none`). Das ist eine Grenze des Modells, kein Befund des Gesetzes.
 * § 23a Abs 1 Satz 3 des Gesetzes: die Eurobeträge werden jährlich zu Jahresanfang im Ausmaß der ASVG-Höchstbeitragsgrundlage
   erhöht; die Verordnung „kann auch rückwirkend in Kraft gesetzt werden“; der Zeitraum der Rückwirkung darf drei Monate nicht übersteigen. Ein Betrag für Jänner,
@@ -72,16 +72,16 @@ structure Tabelle where
   g3 : Nat
   deriving DecidableEq, Repr
 
-/-- Verordnung 2024 (`LSB40027654`): 5.566,15 Euro, 12.120,00 Euro, 18.180,00 Euro. -/
+/-- Verordnung 2024: 5.566,15 Euro, 12.120,00 Euro, 18.180,00 Euro. -/
 def tab2024 : Tabelle := ⟨2024, 556615, 1212000, 1818000⟩
 
-/-- Verordnung 2025 (`LSB40028680`): 5.924,37 Euro, 12.900,00 Euro, 19.350,00 Euro. -/
+/-- Verordnung 2025: 5.924,37 Euro, 12.900,00 Euro, 19.350,00 Euro. -/
 def tab2025 : Tabelle := ⟨2025, 592437, 1290000, 1935000⟩
 
 /-- Verordnung 2026 (`LSB40030108`, aufgehoben mit Wirkung zum 31. 12. 2026): 6.365,25 Euro, 13.860,00 Euro, 20.790,00 Euro. -/
 def tab2026 : Tabelle := ⟨2026, 636525, 1386000, 2079000⟩
 
-/-- Verordnung 2027 (`LSB40032263`): 6.806,13 Euro, 14.820,00 Euro, 22.230,00 Euro. -/
+/-- Verordnung 2027: 6.806,13 Euro, 14.820,00 Euro, 22.230,00 Euro. -/
 def tab2027 : Tabelle := ⟨2027, 680613, 1482000, 2223000⟩
 
 /-- Die Tabelle des Kalenderjahres `j`. `none`: nur 2024 bis 2027 sind gelesen. -/
