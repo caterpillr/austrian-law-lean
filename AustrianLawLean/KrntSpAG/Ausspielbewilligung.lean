@@ -31,7 +31,8 @@ sind nicht modelliert.
 * **Abs 7, Reihenfolge:** Der erste Verstoß führt zum Auftrag (lit a), der Wiederholungsfall zur Untersagung der Geschäftsleitung
   (lit b), wird trotz dieser Untersagung der Zustand nicht hergestellt, wird der Betrieb an der Betriebsstätte untersagt
   (lit c), der Entzug nur, wenn andere Maßnahmen nicht reichen (lit d). Ob mehrere Stufen zugleich gesetzt werden dürfen, sagt
-  der Text nicht; das Modell nennt die höchste Stufe, die die Eingaben tragen. Die Eingabe zum Entzug ist eine Wertung
+  der Text nicht; das Modell nennt die höchste Stufe, die die Eingaben tragen. Ob der Entzug ohne die früheren Stufen
+  zulässig ist, wenn andere Maßnahmen nicht reichen („in nachstehender Reihenfolge“ gegenüber lit d), ist offen. Die Eingabe zum Entzug ist eine Wertung
   (`andereReichenNicht`).
 
 ## Befunde
@@ -158,11 +159,11 @@ structure Verstoss where
   /-- Andere Maßnahmen können die Einhaltung nicht sicherstellen. -/
   andereReichenNicht : Wertung
 
-/-- § 9 Abs 7: Die höchste Stufe, die die Eingaben tragen; `none`, wenn der Entzug offen ist. -/
+/-- § 9 Abs 7: Die höchste Stufe, die die Eingaben tragen; `none`, wenn offen ist, ob entzogen werden darf. -/
 def Verstoss.massnahme (v : Verstoss) : Option Massnahme :=
   if ¬ v.vorhanden then some .keine
   else match v.andereReichenNicht with
-    | .ja => some .entzug
+    | .ja => if v.wiederholt ∧ v.trotzUntersagungNichtHergestellt then some .entzug else none
     | .offen => none
     | .nein =>
       if v.trotzUntersagungNichtHergestellt then some .betriebsstaetteUntersagen
@@ -176,14 +177,15 @@ theorem krnt_entzug_nur_wenn_andere_nicht_reichen (v : Verstoss) (h : v.massnahm
   cases hv : v.vorhanden <;> cases ha : v.andereReichenNicht <;>
     cases ht : v.trotzUntersagungNichtHergestellt <;> cases hw : v.wiederholt <;> simp_all
 
-example : (Verstoss.mk true false false .ja).massnahme = some .entzug ∧
+example : (Verstoss.mk true true true .ja).massnahme = some .entzug ∧
+    (Verstoss.mk true false false .ja).massnahme = none ∧
     (Verstoss.mk true false false .nein).massnahme = some .auftragMitZwangsstrafe ∧
     (Verstoss.mk true true false .nein).massnahme = some .geschaeftsleitungUntersagen ∧
     (Verstoss.mk true true true .nein).massnahme = some .betriebsstaetteUntersagen ∧
     (Verstoss.mk true true true .offen).massnahme = none ∧ (Verstoss.mk false true true .ja).massnahme = some .keine := by
   decide
 
-example : (Verstoss.mk true false false .ja).andereReichenNicht = .ja :=
+example : (Verstoss.mk true true true .ja).andereReichenNicht = .ja :=
   krnt_entzug_nur_wenn_andere_nicht_reichen _ rfl
 
 end AustrianLawLean.KrntSpAG.Ausspielbewilligung

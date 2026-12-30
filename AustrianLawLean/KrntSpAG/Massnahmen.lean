@@ -30,8 +30,8 @@ Jede Funktion mit einem Tag antwortet `none` für Tage, an denen die modellierte
   Sonntag, Feiertag, Karfreitag oder 24. Dezember am nächsten Werktag (§ 33 Abs 2 AVG). Selbständig erkannt werden kann erst
   danach. Berührt der Zeitraum den 22. März bis 30. April 2020 (COVID-19-VwBG), antwortet das Modell `none`.
 * **„geringfügig“** (§ 26 Abs 1) ist eine Wertung.
-* **„binnen Jahresfrist“** (§ 26 Abs 3): bis zum Jahrestag der Rechtskraft; eine Verschiebung auf einen Werktag wird nicht
-  gerechnet, weil die Behörde handelt und die Pflicht zum Vernichten danach fortbesteht.
+* **„binnen Jahresfrist“** (§ 26 Abs 3): bis zum Jahrestag der Rechtskraft; ob er sich von einem freien Tag auf den nächsten
+  Werktag verschiebt, ist offen. Die Pflicht zum Vernichten besteht danach fort.
 * **„innerhalb der letzten fünf Jahre“** (§ 27 Abs 1): vom Tag der Entscheidung über die Herausgabe zurück; eine Bestrafung
   am Tag genau fünf Jahre davor zählt noch mit.
 * **„nicht … für verfallen erklärt werden können“** (§ 27 Abs 1): Eingabe.
@@ -51,7 +51,7 @@ Zu §§ 25 bis 27 K-SGAG ist noch keine Entscheidung herangezogen; die Lesarten 
 
 ## Nicht modelliert
 
-* § 25 Abs 2 Satz 2 bis 4 (Bescheinigung, Anzeige, Hinweise), Abs 3 Satz 1 und 3 (Verfahren, öffentliche Bekanntmachung),
+* § 25 Abs 2 (vorläufige Beschlagnahme aus eigener Macht, Bescheinigung, Anzeige, Hinweise), Abs 3 Satz 1 und 3 (Verfahren, öffentliche Bekanntmachung),
   Abs 4 (amtliche Verwahrung).
 * § 26 Abs 2 (selbständiger Bescheid, Zustellung, Berufung).
 * § 27 Abs 1 Satz 2 (Hinweis bei der Herausgabe).
@@ -87,7 +87,7 @@ example : beschlagnahmeZulaessig ⟨2025, 1, 1⟩ .nein = some .nein ∧ beschla
 
 /-- Berührt die vierwöchige Frist den Zeitraum des COVID-19-VwBG (22. März bis 30. April 2020)? -/
 def beruehrt2020 (beschlagnahme : Datum) : Bool :=
-  Datum.le beschlagnahme ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ (Datum.plusTage beschlagnahme 28)
+  Datum.le beschlagnahme ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ (fristendeAvg33 (Datum.plusTage beschlagnahme 28))
 
 /-- Letzter Tag der vier Wochen nach der vorläufigen Beschlagnahme. -/
 def meldefristEnde (beschlagnahme : Datum) : Datum :=
@@ -108,7 +108,7 @@ structure Lage where
 /-- § 25 Abs 3: Kann am Tag `tag` selbständig auf die Beschlagnahme erkannt werden? Nicht ermittelbar oder nicht gemeldet gilt
 erst, wenn die vier Wochen abgelaufen sind; der unbekannte Aufenthalt braucht keine Frist. -/
 def Lage.selbstaendigErkennbar (l : Lage) (tag : Datum) : Option Wertung :=
-  if ¬ Datum.le giltAb25 l.beschlagnahme ∨ beruehrt2020 l.beschlagnahme then none
+  if ¬ Datum.le giltAb25 l.beschlagnahme ∨ beruehrt2020 l.beschlagnahme ∨ Datum.lt tag l.beschlagnahme then none
   else
     let abgelaufen := Datum.lt (meldefristEnde l.beschlagnahme) tag
     let grund := l.unbekannterAufenthalt || (abgelaufen && (!l.ermittelt || !l.gemeldet))
@@ -127,9 +127,12 @@ example :
 Ostermontag ist, also am Dienstag, 7. April. -/
 example : meldefristEnde ⟨2026, 3, 7⟩ = ⟨2026, 4, 7⟩ := by decide +kernel
 
-/-- Im Frühjahr 2020 rechnet das Modell nicht. -/
+/-- Im Frühjahr 2020 rechnet das Modell nicht, auch nicht, wenn der 28. Tag (Samstag, 21. März 2020) erst durch die Verschiebung
+in die Zeit ab 22. März fällt. Ein Tag vor der Beschlagnahme ist keine Lage. -/
 example : (Lage.mk ⟨2020, 3, 10⟩ false false false .ja).selbstaendigErkennbar ⟨2020, 8, 1⟩ = none ∧
-    (Lage.mk ⟨2020, 5, 4⟩ false false false .ja).selbstaendigErkennbar ⟨2020, 8, 1⟩ = some .ja := by
+    (Lage.mk ⟨2020, 2, 22⟩ false false false .ja).selbstaendigErkennbar ⟨2020, 3, 24⟩ = none ∧
+    (Lage.mk ⟨2020, 5, 4⟩ false false false .ja).selbstaendigErkennbar ⟨2020, 8, 1⟩ = some .ja ∧
+    (Lage.mk ⟨2020, 5, 4⟩ false false true .ja).selbstaendigErkennbar ⟨2020, 5, 3⟩ = none := by
   decide +kernel
 
 /-! ## § 26: Einziehung -/
@@ -150,11 +153,20 @@ example : einzuziehen ⟨2025, 1, 1⟩ .ja .nein = some .ja ∧ einzuziehen ⟨2
     einzuziehen ⟨2014, 6, 24⟩ .ja .nein = none := by
   decide +kernel
 
-/-- § 26 Abs 3: Letzter Tag, bis zu dem eingezogene Automaten zu vernichten sind. -/
-def vernichtenBis (rechtskraft : Datum) : Option Datum :=
-  if Datum.le giltAb26 rechtskraft then some (Datum.plusJahre rechtskraft 1) else none
+/-- § 26 Abs 3: Ist eine Vernichtung am Tag `tag` noch innerhalb der Jahresfrist nach Rechtskraft der Einziehung? Fällt der
+Jahrestag auf einen freien Tag, ist bis zum nächsten Werktag `offen`. -/
+def vernichtungInFrist (k : Fristkalender) (rechtskraft tag : Datum) : Option Wertung :=
+  if Datum.le giltAb26 rechtskraft then
+    let rechnerisch := (Datum.plusJahre rechtskraft 1).toTag
+    some ((Ende.aus rechnerisch (Regel.avg33.ende k rechnerisch).spaet).rechtzeitig tag.toTag)
+  else none
 
-example : vernichtenBis ⟨2025, 3, 10⟩ = some ⟨2026, 3, 10⟩ ∧ vernichtenBis ⟨2024, 2, 29⟩ = some ⟨2025, 2, 28⟩ := by
+/-- Rechtskraft 10. März 2025: Der 10. März 2026 (Dienstag) ist der letzte Tag. Rechtskraft 14. März 2025: Der Jahrestag ist ein
+Samstag, am Montag ist es `offen`. -/
+example : vernichtungInFrist (argKalender .offen) ⟨2025, 3, 10⟩ ⟨2026, 3, 10⟩ = some .ja ∧
+    vernichtungInFrist (argKalender .offen) ⟨2025, 3, 10⟩ ⟨2026, 3, 11⟩ = some .nein ∧
+    vernichtungInFrist (argKalender .offen) ⟨2025, 3, 14⟩ ⟨2026, 3, 16⟩ = some .offen ∧
+    vernichtungInFrist (argKalender .offen) ⟨2014, 6, 24⟩ ⟨2015, 1, 1⟩ = none := by
   decide +kernel
 
 /-! ## § 27: Herausgabe -/

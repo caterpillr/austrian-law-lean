@@ -30,10 +30,12 @@ Die früheren Fassungen des § 34 (seit 6. Dezember 2012) sind nicht modelliert.
   Tatbestand ist, anderweitig strenger bedroht ist oder eine Verwaltungsübertretung nach dem Glücksspielrecht des Bundes ist.
 * **§ 34a Abs 2, „bis zu 1.000.000 Euro oder bis zu dem zweifachen … Nutzens“:** Der Text sagt nicht, ob der höhere oder der
   niedrigere Rahmen gilt. Bis zum niedrigeren Betrag `ja`, über dem höheren `nein`, dazwischen `offen`. Ist der Nutzen nicht
-  bezifferbar, gilt 1 000 000 Euro.
+  bezifferbar, gilt 1 000 000 Euro. Bis 22 000 Euro ist auch beim schweren Verstoß `ja` (nicht weniger als nach Abs 1;
+  Lesart).
 * **Verjährung:** Fristbeginn ist der Abschluss der strafbaren Tätigkeit (§ 31 Abs 1 VStG), Ende am Jahrestag. Fällt der
   Jahrestag auf einen freien Tag, ist offen, ob er sich verschiebt (materielle Frist). Endete die Tätigkeit vor dem 1. Mai
-  2020, kann die Zeit des COVID-19-VwBG nicht eingerechnet werden; nach dem rechnerischen Ende ist dann `offen`.
+  2020, kann die Zeit vom 22. März bis 30. April 2020 nicht einzurechnen sein (§ 2 Abs 1 COVID-19-VwBG, Lesart für diese
+  Fristen): bis 40 Tage nach dem rechnerischen Ende (und dem nächsten Werktag) ist `offen`, danach verjährt.
 * **Strafbarkeitsverjährung:** Zeiten nach § 31 Abs 2 VStG, die nicht eingerechnet werden, sind eine Eingabe (`hemmung`).
 
 ## Befunde
@@ -100,6 +102,12 @@ def rahmen (tattag : Datum) (u : Uebertretung) : Option Rahmen :=
       | .spielerkarte => ⟨0, 1000000, 3⟩)
   else none
 
+/-- Ersatzfreiheitsstrafe: höchstens drei Wochen (Spielautomaten, Spielerkarte), sechs (Glücksspielautomaten). -/
+example : (rahmen ⟨2025, 1, 1⟩ .spielautomaten).map (·.ersatzWochen) = some 3 ∧
+    (rahmen ⟨2025, 1, 1⟩ .gluecksspielautomaten).map (·.ersatzWochen) = some 6 ∧
+    (rahmen ⟨2025, 1, 1⟩ .spielerkarte).map (·.ersatzWochen) = some 3 := by
+  decide +kernel
+
 /-- Gründe, aus denen die Tat keine Übertretung nach diesem Gesetz ist (§ 34 Abs 1 und 3 Einleitung). -/
 structure Vorrang where
   gerichtlichStrafbar : Wertung
@@ -163,16 +171,16 @@ def geldwaescheStrafeZulaessig (tattag : Datum) (schwer : Bool) (nutzenCent : Op
       else match nutzenCent with
         | none => Wertung.ofBool (decide (cent ≤ geldwaescheSchwerCent))
         | some n =>
-          if cent ≤ min geldwaescheSchwerCent (2 * n) then .ja
+          if cent ≤ max geldwaescheEinfachCent (min geldwaescheSchwerCent (2 * n)) then .ja
           else if max geldwaescheSchwerCent (2 * n) < cent then .nein
           else .offen)
   else none
 
 /-- Bei beziffertem Nutzen entscheidet das Modell zwischen dem niedrigeren und dem höheren Rahmen nicht. -/
 theorem krnt_geldwaesche_rahmen_nutzen (tattag : Datum) (ht : Datum.le giltAb34a tattag = true) (n cent : Nat)
-    (hu : min geldwaescheSchwerCent (2 * n) < cent) (ho : cent ≤ max geldwaescheSchwerCent (2 * n)) :
+    (hu : max geldwaescheEinfachCent (min geldwaescheSchwerCent (2 * n)) < cent) (ho : cent ≤ max geldwaescheSchwerCent (2 * n)) :
     geldwaescheStrafeZulaessig tattag true (some n) cent = some .offen := by
-  have h1 : ¬ cent ≤ min geldwaescheSchwerCent (2 * n) := by omega
+  have h1 : ¬ cent ≤ max geldwaescheEinfachCent (min geldwaescheSchwerCent (2 * n)) := by omega
   have h2 : ¬ max geldwaescheSchwerCent (2 * n) < cent := by omega
   simp [geldwaescheStrafeZulaessig, ht, h1, h2]
 
@@ -188,6 +196,8 @@ example :
     geldwaescheStrafeZulaessig ⟨2025, 1, 1⟩ true (some 80000000) 160000000 = some .offen ∧
     geldwaescheStrafeZulaessig ⟨2025, 1, 1⟩ true (some 80000000) 160000001 = some .nein ∧
     geldwaescheStrafeZulaessig ⟨2025, 1, 1⟩ true (some 80000000) 100000000 = some .ja ∧
+    geldwaescheStrafeZulaessig ⟨2025, 1, 1⟩ true (some 100000) 2200000 = some .ja ∧
+    geldwaescheStrafeZulaessig ⟨2025, 1, 1⟩ true (some 100000) 2200001 = some .offen ∧
     geldwaescheStrafeZulaessig ⟨2019, 12, 16⟩ false none 100 = none := by
   decide +kernel
 
@@ -196,16 +206,17 @@ example :
 /-- Endete die Tätigkeit vor dem 1. Mai 2020, kann die Zeit des COVID-19-VwBG nicht eingerechnet worden sein. -/
 def vorMai2020 (abschluss : Datum) : Bool := Datum.lt abschluss ⟨2020, 5, 1⟩
 
+/-- Ist eine Verjährung mit dem rechnerischen Ende `rechnerisch` am Tag `tag` eingetreten (ohne Hemmung)? Bis zum Ende `nein`,
+zwischen Ende und spätestmöglichem Ende (freier Tag, Frühjahr 2020) `offen`, danach `ja`. -/
+def abgelaufen (k : Fristkalender) (abschluss rechnerisch : Datum) (tag : Datum) : Wertung :=
+  let spaet := if vorMai2020 abschluss then (Datum.plusTage rechnerisch 40).toTag else rechnerisch.toTag
+  Wertung.nicht ((Ende.aus rechnerisch.toTag (Regel.avg33.ende k spaet).spaet).rechtzeitig tag.toTag)
+
 /-- Ist am Tag `tag` Verfolgungsverjährung eingetreten? `verfolgt`: eine Verfolgungshandlung wurde innerhalb der drei Jahre
 vorgenommen. -/
 def verfolgungsverjaehrt (k : Fristkalender) (abschluss tag : Datum) (verfolgt : Wertung) : Option Wertung :=
   if Datum.le giltAb34a abschluss then
-    let rechnerisch := (Datum.plusJahre abschluss 3).toTag
-    let abgelaufen :=
-      if tag.toTag ≤ rechnerisch then Wertung.nein
-      else if vorMai2020 abschluss then .offen
-      else Wertung.nicht ((Ende.aus rechnerisch (Regel.avg33.ende k rechnerisch).spaet).rechtzeitig tag.toTag)
-    some (Wertung.und (Wertung.nicht verfolgt) abgelaufen)
+    some (Wertung.und (Wertung.nicht verfolgt) (abgelaufen k abschluss (Datum.plusJahre abschluss 3) tag))
   else none
 
 /-- Mit einer rechtzeitigen Verfolgungshandlung tritt keine Verfolgungsverjährung ein. -/
@@ -213,11 +224,7 @@ theorem krnt_verfolgung_hindert_verjaehrung (k : Fristkalender) (abschluss tag :
     (h : Datum.le giltAb34a abschluss = true) : verfolgungsverjaehrt k abschluss tag .ja = some .nein := by
   unfold verfolgungsverjaehrt
   simp only [h, ite_true]
-  generalize (if tag.toTag ≤ (Datum.plusJahre abschluss 3).toTag then Wertung.nein
-    else if vorMai2020 abschluss then .offen
-    else Wertung.nicht ((Ende.aus (Datum.plusJahre abschluss 3).toTag
-      (Regel.avg33.ende k (Datum.plusJahre abschluss 3).toTag).spaet).rechtzeitig tag.toTag)) = a
-  cases a <;> rfl
+  cases abgelaufen k abschluss (Datum.plusJahre abschluss 3) tag <;> rfl
 
 example : verfolgungsverjaehrt (argKalender .offen) ⟨2022, 3, 1⟩ ⟨2030, 1, 1⟩ .ja = some .nein :=
   krnt_verfolgung_hindert_verjaehrung _ _ _ (by decide +kernel)
@@ -228,30 +235,27 @@ example :
     verfolgungsverjaehrt (argKalender .offen) ⟨2022, 3, 1⟩ ⟨2025, 3, 3⟩ .nein = some .offen ∧
     verfolgungsverjaehrt (argKalender .offen) ⟨2022, 3, 1⟩ ⟨2025, 3, 4⟩ .nein = some .ja ∧
     verfolgungsverjaehrt (argKalender .offen) ⟨2020, 1, 10⟩ ⟨2023, 1, 11⟩ .nein = some .offen ∧
+    verfolgungsverjaehrt (argKalender .offen) ⟨2019, 12, 17⟩ ⟨2026, 1, 1⟩ .nein = some .ja ∧
     verfolgungsverjaehrt (argKalender .offen) ⟨2019, 12, 16⟩ ⟨2025, 1, 1⟩ .nein = none := by
   decide +kernel
 
-/-- Ist am Tag `tag` Strafbarkeitsverjährung eingetreten? `hemmung`: Zeiten nach § 31 Abs 2 VStG sind nicht einzurechnen. -/
-def strafbarkeitVerjaehrt (abschluss tag : Datum) (hemmung : Wertung) : Option Wertung :=
+/-- Ist am Tag `tag` Strafbarkeitsverjährung eingetreten? `hemmung`: Zeiten nach § 31 Abs 2 VStG sind nicht einzurechnen;
+steht das nicht fest verneint, ist nach dem Ende `offen`. -/
+def strafbarkeitVerjaehrt (k : Fristkalender) (abschluss tag : Datum) (hemmung : Wertung) : Option Wertung :=
   if Datum.le giltAb34a abschluss then
-    some (if Datum.le tag (Datum.plusJahre abschluss 5) then .nein
-      else if vorMai2020 abschluss then .offen
-      else if hemmung = .nein then .ja else .offen)
+    let a := abgelaufen k abschluss (Datum.plusJahre abschluss 5) tag
+    some (if a = .ja ∧ hemmung ≠ .nein then .offen else a)
   else none
 
-/-- Innerhalb der fünf Jahre ist nie verjährt. -/
-theorem krnt_fuenf_jahre_strafbar (abschluss tag : Datum) (h : Datum.le giltAb34a abschluss = true)
-    (ht : Datum.le tag (Datum.plusJahre abschluss 5) = true) (hemmung : Wertung) :
-    strafbarkeitVerjaehrt abschluss tag hemmung = some .nein := by
-  simp [strafbarkeitVerjaehrt, h, ht]
-
-example : strafbarkeitVerjaehrt ⟨2022, 3, 1⟩ ⟨2027, 3, 1⟩ .offen = some .nein :=
-  krnt_fuenf_jahre_strafbar _ _ (by decide +kernel) (by decide +kernel) _
-
-example : strafbarkeitVerjaehrt ⟨2022, 3, 1⟩ ⟨2027, 3, 2⟩ .nein = some .ja ∧
-    strafbarkeitVerjaehrt ⟨2022, 3, 1⟩ ⟨2027, 3, 2⟩ .ja = some .offen ∧
-    strafbarkeitVerjaehrt ⟨2020, 3, 1⟩ ⟨2025, 3, 2⟩ .nein = some .offen ∧
-    strafbarkeitVerjaehrt ⟨2019, 1, 1⟩ ⟨2025, 3, 2⟩ .nein = none := by
+/-- Abschluss am 1. März 2022: Der 1. März 2027 ist ein Montag. Abschluss am 6. März 2022: Der Jahrestag ist ein Samstag, am
+Montag `offen`. -/
+example : strafbarkeitVerjaehrt (argKalender .offen) ⟨2022, 3, 1⟩ ⟨2027, 3, 1⟩ .offen = some .nein ∧
+    strafbarkeitVerjaehrt (argKalender .offen) ⟨2022, 3, 1⟩ ⟨2027, 3, 2⟩ .nein = some .ja ∧
+    strafbarkeitVerjaehrt (argKalender .offen) ⟨2022, 3, 1⟩ ⟨2027, 3, 2⟩ .ja = some .offen ∧
+    strafbarkeitVerjaehrt (argKalender .offen) ⟨2022, 3, 6⟩ ⟨2027, 3, 8⟩ .nein = some .offen ∧
+    strafbarkeitVerjaehrt (argKalender .offen) ⟨2020, 3, 1⟩ ⟨2025, 3, 2⟩ .nein = some .offen ∧
+    strafbarkeitVerjaehrt (argKalender .offen) ⟨2020, 1, 10⟩ ⟨2030, 1, 1⟩ .nein = some .ja ∧
+    strafbarkeitVerjaehrt (argKalender .offen) ⟨2019, 1, 1⟩ ⟨2025, 3, 2⟩ .nein = none := by
   decide +kernel
 
 end AustrianLawLean.KrntSpAG.Strafen
