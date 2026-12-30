@@ -56,7 +56,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
-        "AustrianLawLean/MusThG/Berechtigung.lean"
+        "AustrianLawLean/MusThG/Berechtigung.lean",
+        "AustrianLawLean/MusThG/Eintragung.lean"
       ]
     },
     {
@@ -95,7 +96,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
-        "AustrianLawLean/MusThG/Berechtigung.lean"
+        "AustrianLawLean/MusThG/Berechtigung.lean",
+        "AustrianLawLean/MusThG/Eintragung.lean",
+        "AustrianLawLean/MusThG/Strafen.lean"
       ]
     },
     {
@@ -108,7 +111,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
-        "AustrianLawLean/MusThG/Berechtigung.lean"
+        "AustrianLawLean/MusThG/Berechtigung.lean",
+        "AustrianLawLean/MusThG/Strafen.lean"
       ]
     },
     {
@@ -121,7 +125,219 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
-        "AustrianLawLean/MusThG/Berechtigung.lean"
+        "AustrianLawLean/MusThG/Berechtigung.lean",
+        "AustrianLawLean/MusThG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "MusThG",
+      "gesetzesnummer": "20005868",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40099592",
+      "hash": "sha256:5d3c8598686ca857a183714136a4eba956e59f6f12aaea9a8c3cf9d354d864e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MusThG/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "MusThG",
+      "gesetzesnummer": "20005868",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40099593",
+      "hash": "sha256:dee53e19256a79e48167fd5d7b7657b6833131fd09733a284949a504890a91a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MusThG/Ausbildung.lean"
+      ]
+    },
+    {
+      "kurz": "MusThG",
+      "gesetzesnummer": "20005868",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40261851",
+      "hash": "sha256:d89babf98019bc5421adc6d56698a3ffd2620bf5965c8a9fa9a06558501a1172",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MusThG/Eintragung.lean"
+      ]
+    },
+    {
+      "kurz": "MusThG",
+      "gesetzesnummer": "20005868",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40099605",
+      "hash": "sha256:ffeb909fc01c77961b5d8512b3f5dfa8ec0f23362efd7743721e2e1ea175f0cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MusThG/Eintragung.lean"
+      ]
+    },
+    {
+      "kurz": "MusThG",
+      "gesetzesnummer": "20005868",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40099606",
+      "hash": "sha256:8ad6372060be9bbe59f312851a93d1e52b40c57703324e0f48d05f862b8cf8d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MusThG/Eintragung.lean"
+      ]
+    },
+    {
+      "kurz": "MusThG",
+      "gesetzesnummer": "20005868",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40099607",
+      "hash": "sha256:a4a535b63164a422faa3beccd5af6ad27d2895c63e3e4419268b072abc9a2944",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MusThG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "MusThG",
+      "gesetzesnummer": "20005868",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40099611",
+      "hash": "sha256:0f1a4c22062e7636adb091d8fae6e500b5209aacfd554f9c7a71609f6aac8a9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MusThG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "MusThG",
+      "gesetzesnummer": "20005868",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40161762",
+      "hash": "sha256:df634bfcf5dcd9a75d40a0a20300b5fe42747557a34098c80a15aa3b8bd77fe3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MusThG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "MusThG",
+      "gesetzesnummer": "20005868",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40205099",
+      "hash": "sha256:c58ecd7bf154cbef880352e6126277ad65e0d413899afbda3c7b0d62dd446a98",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MusThG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "MusThG",
+      "gesetzesnummer": "20005868",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40205100",
+      "hash": "sha256:f6b72712c2e788975860a8c22c4f43fd5b69da57cdd1e45d26428fcc735cfee7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MusThG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "MusThG",
+      "gesetzesnummer": "20005868",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40099616",
+      "hash": "sha256:b45496a039a83c465f3082d5fe892ce98858affd5ff79f87f341f0771f290b12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MusThG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "MusThG",
+      "gesetzesnummer": "20005868",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40205102",
+      "hash": "sha256:156f2695d8184a819e5a8f8adc2d95ccb3b31bd014144c62cda087b3023a7a61",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MusThG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "MusThG",
+      "gesetzesnummer": "20005868",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40261853",
+      "hash": "sha256:17a030434286f23f433c823aa0bdcab0975ecd3f8d1e637797a081d360c7cf47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MusThG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "MusThG",
+      "gesetzesnummer": "20005868",
+      "art": "§",
+      "nummer": "27a",
+      "dokumentnummer": "NOR40261860",
+      "hash": "sha256:3dd2879f3d5a467222417bcc60773cd6a9d8c7c49bb25a29c8f58eeef084208e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MusThG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "MusThG",
+      "gesetzesnummer": "20005868",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40205104",
+      "hash": "sha256:7c4e8345c2e54d9dcb6bdcf8c2c315578818f622da155005c05f91b3590b2e5a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MusThG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "MusThG",
+      "gesetzesnummer": "20005868",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40261854",
+      "hash": "sha256:adc958dc3f7480089fb6f7e17f7fb48516feb7f775c6b0d392542b1d02d99c70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/MusThG/Verschwiegenheit.lean"
+      ],
+      "historisch": [
+        "NOR40261760"
       ]
     }
   ]
