@@ -2911,6 +2911,7 @@ import AustrianLawLean.Fragen.LandesVeranstaltungen
 import AustrianLawLean.Fragen.LandesVeranstaltungenRest
 import AustrianLawLean.Fragen.Landesverfassungen
 import AustrianLawLean.Fragen.LandesVergaberechtsschutz
+import AustrianLawLean.Fragen.LandesverwaltungsrichterRuhestand
 import AustrianLawLean.Fragen.LandesVolksbegehren
 import AustrianLawLean.Fragen.Landtagswahl
 import AustrianLawLean.Fragen.LandtagswahlVerfahren
@@ -4598,6 +4599,7 @@ import AustrianLawLean.KtnLGlBG.Entschaedigung
 import AustrianLawLean.KtnLGlBG.Verfahren
 import AustrianLawLean.KtnLSiG.Draussen
 import AustrianLawLean.KtnLSiG.Hundehaltung
+import AustrianLawLean.KtnLVwG.Ruhestand
 import AustrianLawLean.KtnLWO.Wahlrecht
 import AustrianLawLean.KtnMSchG.Finanzierung
 import AustrianLawLean.KtnMSchG.Schulgeld
@@ -5093,6 +5095,7 @@ import AustrianLawLean.NOeLVBG.Laufbahn
 import AustrianLawLean.NOeLVBG.Sonderurlaub
 import AustrianLawLean.NOeLVBG.Urlaub
 import AustrianLawLean.NOeLVBG.Vorrueckung
+import AustrianLawLean.NOeLVwG.Ruhestand
 import AustrianLawLean.NOeMSchG.Foerderung
 import AustrianLawLean.NOeMSchG.Foerderung2027
 import AustrianLawLean.NOeMSchG.Schulgeld
@@ -6167,6 +6170,7 @@ import AustrianLawLean.StmkLBG.Ueberfuehrung
 import AustrianLawLean.StmkLDHG.Kommissionen
 import AustrianLawLean.StmkLKlubFinVG.Zuwendung
 import AustrianLawLean.StmkLTWO.Wahlrecht
+import AustrianLawLean.StmkLVwG.Ruhestand
 import AustrianLawLean.StmkOBG.Bewilligung
 import AustrianLawLean.StmkOBG.Strafen
 import AustrianLawLean.StmkOeffnV.Ergaenzung
@@ -6685,6 +6689,7 @@ import AustrianLawLean.TirLFG.Mitglieder
 import AustrianLawLean.TirLPG.Draussen
 import AustrianLawLean.TirLPG.Hundehaltung
 import AustrianLawLean.TirLTWO.Wahlrecht
+import AustrianLawLean.TirLVwG.Ruhestand
 import AustrianLawLean.TirMSchG.Foerderung
 import AustrianLawLean.TirMSchG.Schulgeld
 import AustrianLawLean.TirNSchG.Baeume

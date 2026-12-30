@@ -3577,6 +3577,7 @@
 | [`KtnLGlBG/Verfahren.lean`](AustrianLawLean/KtnLGlBG/Verfahren.lean) | §§ 22, 23, 32 Abs 2 Z 1, 33 Abs 3, 34, 35 Abs 2, 56 K-LGlBG 2022 | `aufstiegErsatzKtn`, `antragKommissionKtn`, `beamtenRechtzeitigKtn`, `fristNachZustellung` |
 | [`KtnLSiG/Draussen.lean`](AustrianLawLean/KtnLSiG/Draussen.lean) | Lärm (§ 2) und Betteln (§ 27) im K-LSiG | `ktn_stilles_gewerbsmaessig`, `ktn_kind` |
 | [`KtnLSiG/Hundehaltung.lean`](AustrianLawLean/KtnLSiG/Hundehaltung.lean) | § 8 Kärntner Landessicherheitsgesetz | `ktn_leine_maulkorb_pflicht` |
+| [`KtnLVwG/Ruhestand.lean`](AustrianLawLean/KtnLVwG/Ruhestand.lean) | § 21 Abs 5, § 5 Abs 2 lit b Kärntner LVwGG | `ruhestandEnde`, `ruhestandJahr` |
 | [`KtnLWO/Wahlrecht.lean`](AustrianLawLean/KtnLWO/Wahlrecht.lean) | §§ 1, 17, 39 Kärntner Landtagswahlordnung: Wahlrecht und Wählbarkeit, Stichtag, Übergang | `ktn_zuzug_nach_stichtag`, `ktn_alte_tat`, `ktn_waehlbar_ja_wahlberechtigt` |
 | [`KtnMSchG/Finanzierung.lean`](AustrianLawLean/KtnMSchG/Finanzierung.lean) | §§ 4 und 9 K-MSchG 2012 (Aufnahme, Vorzug, Sachaufwand der Gemeinden, Beitragsschüler) | `nichtBeigetreten_hoechstens`, `ueber_grenze_befreit` |
 | [`KtnMSchG/Schulgeld.lean`](AustrianLawLean/KtnMSchG/Schulgeld.lean) | § 12 K-MSchG 2012 (Schulgeld, Ermäßigung, Rückerstattung) | ausgewiesene Sätze zu Anhörung und voller Zahlung |
@@ -4063,6 +4064,7 @@
 | [`NOeLVBG/Sonderurlaub.lean`](AustrianLawLean/NOeLVBG/Sonderurlaub.lean) | §§ 27 Abs 1 und 2, 49 Abs 1, 2, 5 und 6 NÖ LVBG (Teilfreistellung, Sonderurlaub, Frühkarenz) | `sorge_anspruch`, `halbe_dienstzeit_unterbricht` |
 | [`NOeLVBG/Urlaub.lean`](AustrianLawLean/NOeLVBG/Urlaub.lean) | §§ 43, 44, 71 Abs 11 NÖ LVBG (Erholungsurlaub: Ausmaß, Eintrittsjahr, Kürzung) | `hoehe_grenze_43`, `eintrittsjahr_beispiel`, `kuerzung_nie_unter_verbraucht` |
 | [`NOeLVBG/Vorrueckung.lean`](AustrianLawLean/NOeLVBG/Vorrueckung.lean) | §§ 23 Abs 3, 29, 30, 31 Abs 6 bis 8 NÖ LVBG (Vorrückung, Höchststufenzulage, Ergänzungszulage) | `noe_stufe_monoton`, `termin_nach_vortag` |
+| [`NOeLVwG/Ruhestand.lean`](AustrianLawLean/NOeLVwG/Ruhestand.lean) | § 5 Abs 2 Z 1, 3, 4, § 27 Abs 2, § 38 NÖ LVwGG | `ruhestandEnde`, `endetDurchVerurteilung`, `ruhestandWirksam` |
 | [`NOeMSchG/Foerderung.lean`](AustrianLawLean/NOeMSchG/Foerderung.lean) | §§ 12 und 13 NÖ MSchG 2000 bis 2026 (Basis-, Wochenstunden-, Strukturförderung, Kürzung) | `basis_monoton`, `punkte_steigt_mit_stufe` |
 | [`NOeMSchG/Foerderung2027.lean`](AustrianLawLean/NOeMSchG/Foerderung2027.lean) | §§ 12, 13 und 15 NÖ MSchG 2000 ab 2027 (Altersgrenze 24, Fördersätze 30 und 15 %, Übergang 2027 bis 2030) | `foerderung_hoechstens_45`, `uebergang_kleine_hoechstens_2026` |
 | [`NOeMSchG/Schulgeld.lean`](AustrianLawLean/NOeMSchG/Schulgeld.lean) | § 6 NÖ MSchG 2000 (Schulgeld, erhöhtes Schulgeld, Ermäßigung bis 50 %), Rechtsprechung: keine Treffer | `ermaessigung_hoechst_genau` |
@@ -5124,6 +5126,7 @@
 | [`StmkLBG/Ueberfuehrung.lean`](AustrianLawLean/StmkLBG/Ueberfuehrung.lean) | §§ 19, 20, 22, 26, 27, 28, 31 StLBG (Steiermark) | `bewilligung_gebunden`, `sarg_erde_gruft_feuer`, `metallsarg_erde_gruft` (ausgewiesen) |
 | [`StmkLDHG/Kommissionen.lean`](AustrianLawLean/StmkLDHG/Kommissionen.lean) | §§ 12, 14, 18, 22 Steiermärkisches Landeslehrer-Diensthoheitsgesetz 1966 | `lfGleichstandVorsitz` |
 | [`StmkLTWO/Wahlrecht.lean`](AustrianLawLean/StmkLTWO/Wahlrecht.lean) | §§ 20, 37 LTWO Steiermark, Art 3 L-VG (Wahlrecht) | `stmk_lt_ohne_hauptwohnsitz_nichts` |
+| [`StmkLVwG/Ruhestand.lean`](AustrianLawLean/StmkLVwG/Ruhestand.lean) | § 34 Abs 2 Z 6, § 7 Abs 1 Z 3 Stmk LVwGG | `ruhestandStmk`, `stmk_ende_monatsletzter` |
 | [`StmkOBG/Bewilligung.lean`](AustrianLawLean/StmkOBG/Bewilligung.lean) | §§ 1, 3, 5, 7, 8 Steiermärkisches Ortsbildgesetz 1977 | `unzulaessiger_eingriff_wird_rueckgaengig`, `erteilung_ja_gdw` |
 | [`StmkOBG/Strafen.lean`](AustrianLawLean/StmkOBG/Strafen.lean) | § 18 Steiermärkisches Ortsbildgesetz 1977 | `StmkOBG.Strafen.hoechststrafe` |
 | [`StmkOeffnV/Ergaenzung.lean`](AustrianLawLean/StmkOeffnV/Ergaenzung.lean) | § 1 Abs 1 bis 3 und § 10 Steiermärkische Öffnungszeitenverordnung 2008 | `stmk_suesswaren_voller_rahmen_ja`, `stmk_baeckerei_90_stunden_nein` |
@@ -5636,6 +5639,7 @@
 | [`TirLPG/Draussen.lean`](AustrianLawLean/TirLPG/Draussen.lean) | Lärm (§§ 1, 2) und Betteln (§ 10) im Tir. LPolG | `tir_stilles_betteln` |
 | [`TirLPG/Hundehaltung.lean`](AustrianLawLean/TirLPG/Hundehaltung.lean) | § 6a Tiroler Landes-Polizeigesetz, Sachkunde-Verordnung | `tir_ortschaft_leine_oder_maulkorb` |
 | [`TirLTWO/Wahlrecht.lean`](AustrianLawLean/TirLTWO/Wahlrecht.lean) | §§ 2 bis 4 Tiroler Landtagswahlordnung 2017, Art 17 Landesordnung: Wahlrecht und Wählbarkeit | `tir_ohne_wohnsitz_nicht_waehlbar`, `tir_waehlbar_ja_wahlberechtigt` |
+| [`TirLVwG/Ruhestand.lean`](AustrianLawLean/TirLVwG/Ruhestand.lean) | § 31, § 6 Abs 2 lit b Tiroler LVwGG | `ruhestandTirol`, `tir_ende_monatsletzter` |
 | [`TirMSchG/Foerderung.lean`](AustrianLawLean/TirMSchG/Foerderung.lean) | §§ 4, 6, 12 bis 14 TMG 2024 (Gemeindevertrag, 45 % Personalersatz, Förderung bis 50 %) | `ohne_vertrag_keine_errichtung`, `ohne_gleiches_schulgeld_unzulaessig` |
 | [`TirMSchG/Schulgeld.lean`](AustrianLawLean/TirMSchG/Schulgeld.lean) | § 9 TMG (Schulgeld, Aufteilung der Einnahmen), Rechtsprechung: keine Treffer | `anteil_le_einnahme` |
 | [`TirNSchG/Baeume.lean`](AustrianLawLean/TirNSchG/Baeume.lean) | Einzelne Bäume als Naturdenkmal (§ 27 TNSchG) | `tir_nicht_erklaert`, `tir_erklaert` |
