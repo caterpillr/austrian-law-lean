@@ -4651,6 +4651,7 @@ import AustrianLawLean.MedienG.Impressum
 import AustrianLawLean.MeldeG.Amtswege
 import AustrianLawLean.MeldeG.Meldepflicht
 import AustrianLawLean.Meldepflichten.ASVG16
+import AustrianLawLean.Meldepflichten.Bauen
 import AustrianLawLean.Meldepflichten.BgldHKG
 import AustrianLawLean.Meldepflichten.BgldJagdG
 import AustrianLawLean.Meldepflichten.HeizVSbg

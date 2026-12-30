@@ -77,7 +77,7 @@ def poolBaum : Baum Antworten Kasten :=
     (nurJa "pool1" "Liegt Ihr Grundstück im\nBauland (Flächenwidmungsplan)?" (fun a => a 1) "LWI40018196" linkWrBO
       (nurJa "pool2" "Liegt das Becken in der Höhe\ndes umgebenden Geländes?" (fun a => a 2) "LWI40018196" linkWrBO
         (nurJa "pool3" "Mindestens 3 m Abstand zu\njeder Nachbargrenze?" (fun a => a 3) "LWI40018196" linkWrBO
-          (nurJa "pool4" "Höchstens 60 m³ Wasser?" (fun a => a 4) "LWI40018196" linkWrBO
+          (nurJa "pool4" "Höchstens 60 m³ Rauminhalt?" (fun a => a 4) "LWI40018196" linkWrBO
             (nurJa "pool5" "Oberer Rand höchstens 1,50 m\nüber dem Gelände?" (fun a => a 5) "LWI40018196" linkWrBO
               (.blatt pool_frei)
               (.blatt pool_bew))
@@ -120,7 +120,7 @@ def cp_bew2 : Kasten := ⟨"cp-bew2", "Baubewilligung nötig.\nErst beginnen, we
 /-- Carport in Wien. -/
 def cpBaum : Baum Antworten Kasten :=
   (nurJa "cp0" "Höchstens die Hälfte des\nUmfangs mit Wänden\ngeschlossen?" (fun a => a 0) "LWI40018196" linkWrBO
-    (nurJa "cp1" "Grundfläche höchstens 25 m²?" (fun a => a 1) "LWI40018196" linkWrBO
+    (nurJa "cp1" "Bebaute Fläche höchstens\n25 m²?" (fun a => a 1) "LWI40018196" linkWrBO
       (nurJa "cp2" "Höhe höchstens 2,50 m?" (fun a => a 2) "LWI40018196" linkWrBO
         (nurJa "cp3" "Ist die Fläche unmittelbar\nbebaubar (Bauamt,\nBebauungsplan)?" (fun a => a 3) "LWI40018196" linkWrBO
           (nurJa "cp4" "Sicher keine Schutzzone und\nkein geschütztes Ortsbild?" (fun a => a 4) "LWI40018196" linkWrBO
@@ -148,7 +148,7 @@ def znBaum : Baum Antworten Kasten :=
           (.blatt zn_bew))
         (.blatt zn_bew))
       (.blatt zn_offen))
-    (nurJa "zn4" "Trockensteinmauer, wegen des\nHangs nötig, mindestens 1,5 m\nvon der Grenze, höchstens 1 m\nhoch und ohne Einfluss auf\nBauwerke?" (fun a => a 4) "LWI40018196" linkWrBO
+    (nurJa "zn4" "Trockensteinmauer ohne Zaun\ndarauf, wegen des Hangs nötig,\nmindestens 1,5 m von der\nGrenze, höchstens 1 m hoch, ohne\nEinfluss auf Bauwerke?" (fun a => a 4) "LWI40018196" linkWrBO
       (.blatt zn_frei)
       (.blatt zn_offen2)))
 def znDiagramm : Diagramm := zeichnen "Zaun oder Mauer in Wien" id znBaum

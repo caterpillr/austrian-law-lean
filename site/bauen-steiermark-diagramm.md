@@ -29,10 +29,11 @@ Gartenhaus, Pool, Solaranlage, Carport oder Zaun auf dem eigenen Grund: Die Bild
 ## Was Sie wissen sollten
 
 * **Mitteilung heißt nicht warten,** aber sie muss schriftlich vor dem Bau bei der Gemeinde sein (§ 21 Abs 3). Niemand prüft vorab; Abstände und Bauvorschriften müssen eingehalten sein (§ 21 Abs 4). Bei einer Garage braucht es Pläne und die Bestätigung eines Planverfassers.
-* **Die Grenzen gelten zusammen:** alle Nebengebäude höchstens 40 m², alle Schutzdächer höchstens 40 m², alle Becken höchstens 100 m³ (§ 21 Abs 1 Z 2).
+* **Die Grenzen gelten zusammen:** alle Nebengebäude höchstens 40 m², alle Stellplätze (Abstellflächen) höchstens 40 m², alle Schutzdächer höchstens 40 m², alle Becken höchstens 100 m³ Rauminhalt (§ 21 Abs 1 Z 2).
+* **Gartenhaus als Nebengebäude:** ein Geschoß zu ebener Erde, Raum höchstens 3 m hoch, First höchstens 5 m (§ 4 Z 47).
 * **Vereinfachtes Verfahren:** Die Behörde hat drei Monate ab vollständigen Unterlagen. Oft braucht es die Unterschrift der Nachbarn auf den Plänen; fehlt sie, läuft das ordentliche Verfahren (§ 33).
 * **Gelände** verändern kann im vereinfachten Verfahren bewilligungspflichtig sein (§ 20 Z 3).
-* **Offen** bleiben unter anderem Schutzzonen, Vorhaben ohne eingehaltene Abstände und ein Gartenhaus im Bauland bis 40 m² mit mehr als 5 m Firsthöhe.
+* **Offen** bleiben unter anderem Schutzzonen, Vorhaben ohne eingehaltene Abstände und ein Gartenhaus im Bauland bis 40 m², das mehr als ein Geschoß, einen Raum über 3 m oder einen First über 5 m hat.
 * **„Weiß nicht“ zählt wie nein.** Klären Sie die Frage dann beim Bauamt, bevor Sie irgendetwas tun.
 * **„Frei“ heißt nur: kein Verfahren nach der Bauordnung.** Bebauungsplan, Abstände, Widmung, Orts-, Natur- und Denkmalschutz, Wasser- und Elektrizitätsrecht und die Zustimmung von Miteigentümern, Vermieter oder Kleingartenverein gelten weiter.
 * **Schon gebaut ohne Bewilligung oder Anzeige?** Das Bild gibt keine Entwarnung. Lassen Sie sich beraten und klären Sie mit dem Bauamt, ob Sie nachträglich ansuchen können.

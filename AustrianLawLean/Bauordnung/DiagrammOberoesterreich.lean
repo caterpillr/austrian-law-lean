@@ -59,17 +59,19 @@ def ghBaum : Baum Antworten Kasten :=
   (nurJa "gh0" "Sicher keine Schutzzone und\nkein geschütztes Ortsbild?" (fun a => a 0) "LOO40025040" linkOoeBauO
     (nurJa "gh1" "Nicht zum Wohnen oder\nSchlafen?" (fun a => a 1) "LOO40025040" linkOoeBauO
       (nurJa "gh2" "Ohne Sauna und Ofen?" (fun a => a 2) "LOO40025040" linkOoeBauO
-        (nurJa "gh3" "Bebaute Fläche (Außenmaße)\nhöchstens 15 m²?" (fun a => a 3) "LOO40025040" linkOoeBauO
-          (nurJa "gh4" "Liegt Ihr Grundstück im\nBauland (Flächenwidmungsplan)?" (fun a => a 4) "LOO40025040" linkOoeBauO
-            (nurJa "gh5" "Halten Sie sicher alle\nAbstände zu Grenzen und\nGebäuden ein?" (fun a => a 5) "LOO40025040" linkOoeBauO
-              (nurJa "gh6" "Steht es frei (nicht an ein\nGebäude angebaut)?" (fun a => a 6) "LOO40025040" linkOoeBauO
-                (.blatt gh_frei)
+        (nurJa "gh8" "Nur ein Geschoß, also kein\nKeller und kein Obergeschoß?" (fun a => a 8) "LOO40025040" linkOoeBauO
+          (nurJa "gh3" "Bebaute Fläche (Außenmaße)\nhöchstens 15 m²?" (fun a => a 3) "LOO40025040" linkOoeBauO
+            (nurJa "gh4" "Liegt Ihr Grundstück im\nBauland (Flächenwidmungsplan)?" (fun a => a 4) "LOO40025040" linkOoeBauO
+              (nurJa "gh5" "Halten Sie sicher alle\nAbstände zu Grenzen und\nGebäuden ein?" (fun a => a 5) "LOO40025040" linkOoeBauO
+                (nurJa "gh6" "Steht es frei und zu ebener\nErde (nicht angebaut, nicht\nangehoben)?" (fun a => a 6) "LOO40025040" linkOoeBauO
+                  (.blatt gh_frei)
+                  (.blatt gh_anz))
                 (.blatt gh_anz))
               (.blatt gh_anz))
-            (.blatt gh_anz))
-          (nurJa "gh7" "Bebaute Fläche höchstens\n35 m²?" (fun a => a 7) "LOO40025040" linkOoeBauO
-            (.blatt gh_anz)
-            (.blatt gh_bew)))
+            (nurJa "gh7" "Bebaute Fläche höchstens\n35 m²?" (fun a => a 7) "LOO40025040" linkOoeBauO
+              (.blatt gh_anz)
+              (.blatt gh_bew)))
+          (.blatt gh_bew))
         (.blatt gh_offen))
       (.blatt gh_bew2))
     (.blatt gh_offen2))
@@ -103,20 +105,20 @@ def pvDiagramm : Diagramm := zeichnen "Solaranlage (Photovoltaik) in Oberösterr
 def cp_frei : Kasten := ⟨"cp-frei", "Frei: ohne Antrag\nsofort beginnen.\nWidmung, Abstände,\nBebauungsplan und\nandere Gesetze gelten\ntrotzdem.", .ende, "LOO40025040", linkOoeBauO⟩
 def cp_anz : Kasten := ⟨"cp-anz", "Bauanzeige. 8 Wochen\nab vollständiger\nAnzeige warten. Früher\nnur mit schriftlicher\nMitteilung; bei\nAuflagen erst ab\nRechtskraft.", .ende, "LOO40025038", linkOoeBauO⟩
 def cp_offen : Kasten := ⟨"cp-offen", "Offen: Noch nicht\nbeginnen, erst\ndas Bauamt fragen.", .ende, "LOO40025040", linkOoeBauO⟩
-def cp_offen2 : Kasten := ⟨"cp-offen2", "Offen: Noch nicht\nbeginnen.\nMit Wänden ist es eine\nGarage: andere Grenzen,\nbis 35 m² Anzeige,\ndarüber Bewilligung.", .ende, "LOO40025040", linkOoeBauO⟩
+def cp_offen2 : Kasten := ⟨"cp-offen2", "Offen: Noch nicht\nbeginnen.\nMit Wänden ist es eine\nGarage: andere Grenzen,\nmit einem Geschoß bis\n35 m² Anzeige, sonst\nBewilligung.", .ende, "LOO40025040", linkOoeBauO⟩
 /-- Carport in Oberösterreich. -/
 def cpBaum : Baum Antworten Kasten :=
   (nurJa "cp0" "Sicher keine Schutzzone und\nkein geschütztes Ortsbild?" (fun a => a 0) "LOO40025040" linkOoeBauO
     (nurJa "cp1" "Nur Dach und Stützen, an den\nSeiten offen?" (fun a => a 1) "LOO40025040" linkOoeBauO
-      (nurJa "cp2" "Grundfläche höchstens 15 m²?" (fun a => a 2) "LOO40025040" linkOoeBauO
+      (nurJa "cp2" "Bebaute Fläche (Außenmaße)\nhöchstens 15 m²?" (fun a => a 2) "LOO40025040" linkOoeBauO
         (nurJa "cp3" "Liegt Ihr Grundstück im\nBauland (Flächenwidmungsplan)?" (fun a => a 3) "LOO40025040" linkOoeBauO
           (nurJa "cp4" "Halten Sie sicher alle\nAbstände zu Grenzen und\nGebäuden ein?" (fun a => a 4) "LOO40025040" linkOoeBauO
-            (nurJa "cp5" "Steht es frei (nicht an ein\nGebäude angebaut)?" (fun a => a 5) "LOO40025040" linkOoeBauO
+            (nurJa "cp5" "Frei stehend, ein Geschoß, zu\nebener Erde (nicht angebaut,\nnicht angehoben)?" (fun a => a 5) "LOO40025040" linkOoeBauO
               (.blatt cp_frei)
               (.blatt cp_anz))
             (.blatt cp_anz))
           (.blatt cp_anz))
-        (nurJa "cp6" "Grundfläche höchstens 50 m²?" (fun a => a 6) "LOO40025040" linkOoeBauO
+        (nurJa "cp6" "Bebaute Fläche höchstens\n50 m²?" (fun a => a 6) "LOO40025040" linkOoeBauO
           (.blatt cp_anz)
           (.blatt cp_offen)))
       (.blatt cp_offen2))
@@ -147,40 +149,40 @@ def znDiagramm : Diagramm := zeichnen "Zaun oder Mauer in Oberösterreich" id zn
 local macro "modell" "[" hs:Lean.Parser.Tactic.simpLemma,* "]" : tactic =>
   `(tactic| (simp [Bauordnung.verfahren, OoeBauO.verfahren, OoeBauO.kleinbauFrei, OoeBauO.beckenFrei, $hs,*] <;> (try (repeat' split)) <;> (try simp_all [meter, qm, kubikmeter, kilowatt]) <;> (try omega)))
 
-theorem ooe_gh_weg1 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h4 : a 4 = true) (h5 : a 5 = true) (h6 : a 6 = true) (H0 : l.schutzzone = false) (H3 : f ≤ qm 15) (H4 : l.widmung.istBauland = true) (H5 : l.abstandsflaechenEingehalten = true) (H6 : l.angebaut = false) :
+theorem ooe_gh_weg1 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h8 : a 8 = true) (h3 : a 3 = true) (h4 : a 4 = true) (h5 : a 5 = true) (h6 : a 6 = true) (H0 : l.schutzzone = false) (H3 : f ≤ qm 15) (H4 : l.widmung.istBauland = true) (H5 : l.abstandsflaechenEingehalten = true) (H6 : l.angebaut = false) (H7 : l.eingeschossig = true) (H8 : l.ebenerdig = true) :
     auswerten a ghBaum = gh_frei ∧
       verfahren .oberoesterreich (.gartenhaus f h s d) l = some .frei ∧ start .oberoesterreich .frei = some .sofort := by
-  refine ⟨by simp [ghBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h5, h6], ?_, by decide⟩
-  modell [H0, H3, H4, H5, H6]
+  refine ⟨by simp [ghBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h5, h6, h8], ?_, by decide⟩
+  modell [H0, H3, H4, H5, H6, H7, H8]
 
-theorem ooe_gh_weg2 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h4 : a 4 = true) (h5 : a 5 = true) (h6 : a 6 = false) (H0 : l.schutzzone = false) (H3 : f ≤ qm 15) (H4 : l.widmung.istBauland = true) (H5 : l.abstandsflaechenEingehalten = true) (H6 : l.angebaut = true) :
+theorem ooe_gh_weg2 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h8 : a 8 = true) (h3 : a 3 = true) (h4 : a 4 = true) (h5 : a 5 = true) (h6 : a 6 = false) (H0 : l.schutzzone = false) (H3 : f ≤ qm 15) (H4 : l.widmung.istBauland = true) (H5 : l.abstandsflaechenEingehalten = true) (H6 : l.angebaut = true ∨ l.ebenerdig = false) (H7 : l.eingeschossig = true) :
     auswerten a ghBaum = gh_anz ∧
       verfahren .oberoesterreich (.gartenhaus f h s d) l = some .anzeige ∧ start .oberoesterreich .anzeige = some (.wochenNachAnzeige 8) := by
-  refine ⟨by simp [ghBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h5, h6], ?_, by decide⟩
-  modell [H0, H3, H4, H5, H6]
+  refine ⟨by simp [ghBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h5, h6, h8], ?_, by decide⟩
+  rcases H6 with H6 | H6 <;> modell [H0, H3, H4, H5, H6, H7]
 
-theorem ooe_gh_weg3 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h4 : a 4 = true) (h5 : a 5 = false) (H0 : l.schutzzone = false) (H3 : f ≤ qm 15) (H4 : l.widmung.istBauland = true) (H5 : l.abstandsflaechenEingehalten = false) :
+theorem ooe_gh_weg3 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h8 : a 8 = true) (h3 : a 3 = true) (h4 : a 4 = true) (h5 : a 5 = false) (H0 : l.schutzzone = false) (H3 : f ≤ qm 15) (H4 : l.widmung.istBauland = true) (H5 : l.abstandsflaechenEingehalten = false) (H7 : l.eingeschossig = true) :
     auswerten a ghBaum = gh_anz ∧
       verfahren .oberoesterreich (.gartenhaus f h s d) l = some .anzeige ∧ start .oberoesterreich .anzeige = some (.wochenNachAnzeige 8) := by
-  refine ⟨by simp [ghBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h5], ?_, by decide⟩
-  modell [H0, H3, H4, H5]
+  refine ⟨by simp [ghBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h5, h8], ?_, by decide⟩
+  modell [H0, H3, H4, H5, H7]
 
-theorem ooe_gh_weg4 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h4 : a 4 = false) (H0 : l.schutzzone = false) (H3 : f ≤ qm 15) (H4 : l.widmung.istBauland = false) :
+theorem ooe_gh_weg4 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h8 : a 8 = true) (h3 : a 3 = true) (h4 : a 4 = false) (H0 : l.schutzzone = false) (H3 : f ≤ qm 15) (H4 : l.widmung.istBauland = false) (H7 : l.eingeschossig = true) :
     auswerten a ghBaum = gh_anz ∧
       verfahren .oberoesterreich (.gartenhaus f h s d) l = some .anzeige ∧ start .oberoesterreich .anzeige = some (.wochenNachAnzeige 8) := by
-  refine ⟨by simp [ghBaum, nurJa, auswerten, h0, h1, h2, h3, h4], ?_, by decide⟩
-  modell [H0, H3, H4]
+  refine ⟨by simp [ghBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h8], ?_, by decide⟩
+  modell [H0, H3, H4, H7]
 
-theorem ooe_gh_weg5 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = false) (h4 : a 7 = true) (H0 : l.schutzzone = false) (H3 : ¬ f ≤ qm 15) (H4 : f ≤ qm 35) :
+theorem ooe_gh_weg5 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h8 : a 8 = true) (h3 : a 3 = false) (h4 : a 7 = true) (H0 : l.schutzzone = false) (H3 : ¬ f ≤ qm 15) (H4 : f ≤ qm 35) (H7 : l.eingeschossig = true) :
     auswerten a ghBaum = gh_anz ∧
       verfahren .oberoesterreich (.gartenhaus f h s d) l = some .anzeige ∧ start .oberoesterreich .anzeige = some (.wochenNachAnzeige 8) := by
-  refine ⟨by simp [ghBaum, nurJa, auswerten, h0, h1, h2, h3, h4], ?_, by decide⟩
-  modell [H0, H3, H4]
+  refine ⟨by simp [ghBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h8], ?_, by decide⟩
+  modell [H0, H3, H4, H7]
 
-theorem ooe_gh_weg6 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = false) (h4 : a 7 = false) (H0 : l.schutzzone = false) (H3 : ¬ f ≤ qm 15) (H4 : ¬ f ≤ qm 35) :
+theorem ooe_gh_weg6 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h8 : a 8 = true) (h3 : a 3 = false) (h4 : a 7 = false) (H0 : l.schutzzone = false) (H3 : ¬ f ≤ qm 15) (H4 : ¬ f ≤ qm 35) :
     auswerten a ghBaum = gh_bew ∧
       verfahren .oberoesterreich (.gartenhaus f h s d) l = some .bewilligung ∧ start .oberoesterreich .bewilligung = some .nachRechtskraft := by
-  refine ⟨by simp [ghBaum, nurJa, auswerten, h0, h1, h2, h3, h4], ?_, by decide⟩
+  refine ⟨by simp [ghBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h8], ?_, by decide⟩
   modell [H0, H3, H4]
 
 theorem ooe_gh_weg7 (a : Antworten) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = false) :
@@ -196,6 +198,12 @@ theorem ooe_gh_weg9 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 
       verfahren .oberoesterreich (.gartenhaus f h s d) l = none := by
   refine ⟨by simp [ghBaum, nurJa, auswerten, h0], ?_⟩
   modell [H0]
+
+theorem ooe_gh_weg10 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h8 : a 8 = false) (H0 : l.schutzzone = false) (H7 : l.eingeschossig = false) :
+    auswerten a ghBaum = gh_bew ∧
+      verfahren .oberoesterreich (.gartenhaus f h s d) l = some .bewilligung ∧ start .oberoesterreich .bewilligung = some .nachRechtskraft := by
+  refine ⟨by simp [ghBaum, nurJa, auswerten, h0, h1, h2, h8], ?_, by decide⟩
+  modell [H0, H7]
 
 theorem ooe_pool_weg1 (a : Antworten) (vol w t u : Nat) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (H0 : l.schutzzone = false) (H1 : t ≤ 150) (H2 : w ≤ qm 50) :
     auswerten a poolBaum = pool_frei ∧
@@ -239,17 +247,17 @@ theorem ooe_pv_weg3 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = fa
   refine ⟨by simp [pvBaum, nurJa, auswerten, h0], ?_⟩
   modell [H0]
 
-theorem ooe_cp_weg1 (a : Antworten) (f h : Nat) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h4 : a 4 = true) (h5 : a 5 = true) (H0 : l.schutzzone = false) (H2 : f ≤ qm 15) (H3 : l.widmung.istBauland = true) (H4 : l.abstandsflaechenEingehalten = true) (H5 : l.angebaut = false) :
+theorem ooe_cp_weg1 (a : Antworten) (f h : Nat) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h4 : a 4 = true) (h5 : a 5 = true) (H0 : l.schutzzone = false) (H2 : f ≤ qm 15) (H3 : l.widmung.istBauland = true) (H4 : l.abstandsflaechenEingehalten = true) (H5 : l.angebaut = false) (H6 : l.eingeschossig = true) (H7 : l.ebenerdig = true) :
     auswerten a cpBaum = cp_frei ∧
       verfahren .oberoesterreich (.carport f h) l = some .frei ∧ start .oberoesterreich .frei = some .sofort := by
   refine ⟨by simp [cpBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h5], ?_, by decide⟩
-  modell [H0, H2, H3, H4, H5]
+  modell [H0, H2, H3, H4, H5, H6, H7]
 
-theorem ooe_cp_weg2 (a : Antworten) (f h : Nat) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h4 : a 4 = true) (h5 : a 5 = false) (H0 : l.schutzzone = false) (H2 : f ≤ qm 15) (H3 : l.widmung.istBauland = true) (H4 : l.abstandsflaechenEingehalten = true) (H5 : l.angebaut = true) :
+theorem ooe_cp_weg2 (a : Antworten) (f h : Nat) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h4 : a 4 = true) (h5 : a 5 = false) (H0 : l.schutzzone = false) (H2 : f ≤ qm 15) (H3 : l.widmung.istBauland = true) (H4 : l.abstandsflaechenEingehalten = true) (H5 : l.angebaut = true ∨ l.ebenerdig = false ∨ l.eingeschossig = false) :
     auswerten a cpBaum = cp_anz ∧
       verfahren .oberoesterreich (.carport f h) l = some .anzeige ∧ start .oberoesterreich .anzeige = some (.wochenNachAnzeige 8) := by
   refine ⟨by simp [cpBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h5], ?_, by decide⟩
-  modell [H0, H2, H3, H4, H5]
+  rcases H5 with H5 | H5 | H5 <;> modell [H0, H2, H3, H4, H5]
 
 theorem ooe_cp_weg3 (a : Antworten) (f h : Nat) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h4 : a 4 = false) (H0 : l.schutzzone = false) (H2 : f ≤ qm 15) (H3 : l.widmung.istBauland = true) (H4 : l.abstandsflaechenEingehalten = false) :
     auswerten a cpBaum = cp_anz ∧
