@@ -1,0 +1,2 @@
+## Wohnen
+| Salzburg: Die Heizung hält die Grenzwerte nicht ein: sanieren (unter 100 kW unter Voraussetzungen länger, ab 100 kW und bei Blockheizkraftwerken gelten andere Regeln) | 8 Wochen | Feststellung des Mangels | nicht sicher, früher handeln | Die Stilllegung der Anlage ist aufzutragen | [§ 29 HeizV 2010](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40022789/LSB40022789.html) · [Modell](AustrianLawLean/SbgHeizV/Ueberpruefungen.lean) |

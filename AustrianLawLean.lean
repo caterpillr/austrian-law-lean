@@ -448,6 +448,7 @@ import AustrianLawLean.Alltagsfristen.GutsAngG
 import AustrianLawLean.Alltagsfristen.HDG
 import AustrianLawLean.Alltagsfristen.HEG
 import AustrianLawLean.Alltagsfristen.HeimAufG
+import AustrianLawLean.Alltagsfristen.HeizVSbg
 import AustrianLawLean.Alltagsfristen.IO
 import AustrianLawLean.Alltagsfristen.KBGG
 import AustrianLawLean.Alltagsfristen.KKBBG
@@ -466,6 +467,7 @@ import AustrianLawLean.Alltagsfristen.OoeVaeKG
 import AustrianLawLean.Alltagsfristen.RPflG
 import AustrianLawLean.Alltagsfristen.SbgHebV
 import AustrianLawLean.Alltagsfristen.SchFG
+import AustrianLawLean.Alltagsfristen.SOHAG
 import AustrianLawLean.Alltagsfristen.StHebAG
 import AustrianLawLean.Alltagsfristen.StmkKSG
 import AustrianLawLean.Alltagsfristen.StmkStrG
@@ -4574,9 +4576,12 @@ import AustrianLawLean.MeldeG.Amtswege
 import AustrianLawLean.MeldeG.Meldepflicht
 import AustrianLawLean.Meldepflichten.ASVG16
 import AustrianLawLean.Meldepflichten.BgldJagdG
+import AustrianLawLean.Meldepflichten.HeizVSbg
 import AustrianLawLean.Meldepflichten.KrntWegfreiheitG
+import AustrianLawLean.Meldepflichten.OoeLuftEG
 import AustrianLawLean.Meldepflichten.SchFG
 import AustrianLawLean.Meldepflichten.SlbgFiakerG
+import AustrianLawLean.Meldepflichten.SOHAG
 import AustrianLawLean.Meldepflichten.StHebAG
 import AustrianLawLean.Meldepflichten.Uebersicht
 import AustrianLawLean.Meldepflichten.VlbgPflSchG

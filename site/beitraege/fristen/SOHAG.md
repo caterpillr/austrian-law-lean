@@ -1,0 +1,2 @@
+## Arbeitslos, Studium, Kind und Pflege
+| Sozialhilfe in Oberösterreich: Zweifel an der ausbezahlten Höhe oder eine Änderung: einen Bescheid darüber beantragen | 14 Tage | Empfang der Leistung | nächster Werktag, auch nach dem 24.12. | Die Bestimmung nennt keine eigene Folge | [§ 24 Oö. SOHAG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40026614/LOO40026614.html) + [§ 27](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40020529/LOO40020529.html) · [Modell](AustrianLawLean/SOHAG/Verfahren.lean) |
