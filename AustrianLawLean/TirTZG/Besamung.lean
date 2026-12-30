@@ -104,19 +104,20 @@ def abgabeStehtNichtEntgegen (s : Samen) (tag : Datum) : Option Bool :=
   else some (anforderungen s && !(s.verbotBescheid && s.gewinnendeStation) && !s.verbotVerordnung)
 
 /-- § 8 Abs 1 und 5: Verwendung zur künstlichen Besamung. Der Bescheid nach § 9 Abs 2 verbietet die Verwendung nicht, erst die
-    Verordnung nach Abs 5; die Ausnahme für denselben Betrieb weicht nur von § 8 Abs 1 ab.
+    Verordnung nach Abs 5; die Ausnahme für denselben Betrieb weicht nur von § 8 Abs 1 ab. Sie verlangt, dass der Samen „unter
+    Einhaltung der veterinärrechtlichen Vorschriften gewonnen worden ist“ (`rechtmaessigGewonnen`).
     @key p8/abs1
     @key p8/abs5
     @nicht-modelliert p8/abs4: Tierzuchtbescheinigung auf Verlangen, Dokumentenpflicht -/
-def verwendungStehtNichtEntgegen (s : Samen) (selberBetrieb : Bool) (tag : Datum) : Option Bool :=
+def verwendungStehtNichtEntgegen (s : Samen) (selberBetrieb rechtmaessigGewonnen : Bool) (tag : Datum) : Option Bool :=
   if Datum.lt tag inkraft then none
   else if s.verbotVerordnung && Datum.lt tag inkraftErbfehler then none
-  else some ((selberBetrieb || anforderungen s) && !s.verbotVerordnung)
+  else some (((selberBetrieb && rechtmaessigGewonnen) || anforderungen s) && !s.verbotVerordnung)
 
 /-- Die Verordnung nach § 9 Abs 5 schließt Abgabe und Verwendung aus, auch im selben Betrieb. -/
-theorem verbot_schliesst_aus (s : Samen) (b : Bool) (tag : Datum) (h : Datum.lt tag inkraftErbfehler = false)
+theorem verbot_schliesst_aus (s : Samen) (b g : Bool) (tag : Datum) (h : Datum.lt tag inkraftErbfehler = false)
     (h0 : Datum.lt tag inkraft = false) (hv : s.verbotVerordnung = true) :
-    abgabeStehtNichtEntgegen s tag = some false ∧ verwendungStehtNichtEntgegen s b tag = some false := by
+    abgabeStehtNichtEntgegen s tag = some false ∧ verwendungStehtNichtEntgegen s b g tag = some false := by
   simp [verwendungStehtNichtEntgegen, abgabeStehtNichtEntgegen, h, h0, hv]
 
 /-- Ein Stiersamen aus der zugelassenen Station. -/
@@ -125,12 +126,14 @@ def beispielStiersamen : Samen := ⟨true, .rind, ⟨false, true, false, true⟩
 example : abgabeStehtNichtEntgegen beispielStiersamen ⟨2026, 3, 1⟩ = some true
     ∧ abgabeStehtNichtEntgegen { beispielStiersamen with zugelasseneStelle := false } ⟨2026, 3, 1⟩ = some false
     ∧ abgabeStehtNichtEntgegen { beispielStiersamen with spender := .schwein, identifiziert := false } ⟨2026, 3, 1⟩ = some false
-    ∧ verwendungStehtNichtEntgegen { beispielStiersamen with zugelasseneStelle := false } true ⟨2026, 3, 1⟩ = some true
+    ∧ verwendungStehtNichtEntgegen { beispielStiersamen with zugelasseneStelle := false } true true ⟨2026, 3, 1⟩ = some true
+    ∧ verwendungStehtNichtEntgegen { beispielStiersamen with zugelasseneStelle := false } true false ⟨2026, 3, 1⟩ = some false
+    ∧ verwendungStehtNichtEntgegen { beispielStiersamen with zugelasseneStelle := false } false true ⟨2026, 3, 1⟩ = some false
     ∧ abgabeStehtNichtEntgegen { beispielStiersamen with verbotVerordnung := true } ⟨2021, 12, 31⟩ = none
     ∧ abgabeStehtNichtEntgegen { beispielStiersamen with verbotVerordnung := true } ⟨2022, 1, 1⟩ = some false
     ∧ abgabeStehtNichtEntgegen { beispielStiersamen with verbotBescheid := true, gewinnendeStation := true } ⟨2026, 3, 1⟩ = some false
     ∧ abgabeStehtNichtEntgegen { beispielStiersamen with verbotBescheid := true } ⟨2026, 3, 1⟩ = some true
-    ∧ verwendungStehtNichtEntgegen { beispielStiersamen with verbotBescheid := true, gewinnendeStation := true } false ⟨2026, 3, 1⟩ = some true
+    ∧ verwendungStehtNichtEntgegen { beispielStiersamen with verbotBescheid := true, gewinnendeStation := true } false false ⟨2026, 3, 1⟩ = some true
     ∧ abgabeStehtNichtEntgegen beispielStiersamen ⟨2019, 4, 30⟩ = none := by
   decide +kernel
 

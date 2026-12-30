@@ -19,6 +19,8 @@ Inkrafttreten nach dem Gesetz 2009 rechtmäßig tätigen Zuchtverbände mit Sitz
 
 ## Lesarten
 
+* § 2 Abs 5 Z 1: „mit dem in der Verständigung angegebenen Stichtag“ heißt im Modell, dass die Anerkennung schon am Stichtag nicht mehr
+  besteht, wie am folgenden Tag im zweiten Fall (Gegenlesart: erst mit Ablauf des Stichtags).
 * § 2 Abs 5 Z 2: „mit Ablauf des sechsten auf die Sitzverlegung folgenden Monats“ sind die sechs Kalendermonate nach dem Monat der
   Verlegung; die Anerkennung besteht bis zum letzten Tag des sechsten. Ein beim neuen Sitz gestellter Antrag hält sie bis zur
   rechtskräftigen Entscheidung; am Tag der Rechtskraft ist das Ergebnis `offen`.

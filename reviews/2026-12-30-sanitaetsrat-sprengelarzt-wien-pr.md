@@ -43,3 +43,6 @@ Frischer Unteragent: zuerst blind aus dem Gesetzestext nachgerechnet, dann Model
 | 10, 11 | „Nicht modelliert“ berichtigt; „vierte Funktionsperiode“. |
 | 12 | Frage auf den Gleichstand umgestellt. |
 | 13 | Befunde als Entfaltung ausgewiesen; Modultabelle nennt Sätze. |
+
+Letzte Durchsicht vor dem PR (KI-Agent, Claude): Bestimmungen und Sätze noch einmal gelesen; ergänzt ist nur die Gegenlesart zur
+Frist des § 9 Abs 2 im Frühjahr 2020.

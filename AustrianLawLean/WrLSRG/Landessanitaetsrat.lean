@@ -51,7 +51,9 @@ Abfragen am 30. Dezember 2026 beim RIS (Justiz, Vwgh, Vfgh, Lvwg) nach „Landes
 * **Stimmen (§ 6 Abs 2)** (Lesart): Die Ja- und Nein-Stimmen zählen die stimmberechtigten Anwesenden ohne den Vorsitzenden; er gibt seine
   Stimme nur bei Gleichstand ab. Das Gesetz kennt keine Stimmenthaltung, daher zählen nur diese beiden Stimmen. Die
   Beschlussfähigkeit (§ 6 Abs 1) ist vorausgesetzt; wer den Vorsitz nach § 3 Abs 2 übernimmt, gilt als Vorsitzender.
-* **COVID-19 (2020)**: Einberufung und Geschäftsordnungsfrist sind keine Verfahrensfristen vor einer Behörde oder einem Gericht; die Fristenunterbrechung 2020 erfasst sie nicht (Lesart).
+* **COVID-19 (2020)**: Einberufung und Geschäftsordnungsfrist sind keine Verfahrensfristen vor einer Behörde oder einem Gericht; die Fristenunterbrechung 2020 erfasst sie nicht (Lesart;
+  Gegenlesart: Die drei Monate des § 9 Abs 2 laufen der Landesregierung als Behörde, dann endeten sie für Anzeigen aus dem Frühjahr
+  2020 später, als das Modell rechnet).
 * **Befangenheit (§ 6 Abs 5)** ist eine Tatfrage nach § 7 AVG und nicht modelliert: Die Zählwerte sind schon ohne befangene Mitglieder.
 * **Anlass (§ 5 Abs 4)**: Die Frist gilt für dringende Fälle und für den Antrag von drei ordentlichen Mitgliedern. Dass ein
   solcher Anlass vorliegt, ist vorausgesetzt; Eingabe ist der Tag, an dem er entsteht.

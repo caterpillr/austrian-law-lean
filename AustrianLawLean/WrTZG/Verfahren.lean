@@ -15,13 +15,14 @@ Gesetzesnummer `20000666`. Fassung: RIS, geltende Fassung am 29. Dezember 2026: 
 ## Geltungsbeginn
 
 Die Fassungen gelten laut RIS seit 5. November 2022 (§ 22 Abs 1: Ablauf des Tages der Kundmachung). Die Funktionen mit Ereignistag antworten davor
-Modell `none`. Zuchtprogramme der beim Inkrafttreten nach dem Gesetz LGBl. Nr. 9/2010 rechtmäßig tätigen Zuchtverbände gelten als
+`none`. Zuchtprogramme der beim Inkrafttreten nach dem Gesetz LGBl. Nr. 9/2010 rechtmäßig tätigen Zuchtverbände gelten als
 genehmigt (§ 20 Abs 1).
 
 ## Befunde
 
 * § 22 Abs 2 lässt die Wiener Tierzuchtverordnung LGBl. Nr. 30/2010 als Verordnung im Sinne des § 18 weiter gelten; § 18 regelt die
   Datenverarbeitung, die Verordnungsermächtigung steht in § 17 (Vermutung eines Redaktionsversehens, nicht in den Materialien geprüft).
+* § 2 Abs 2 und § 3 Abs 1 nennen den Tierzuchtrat mit dem Verweis „(§ 16)“; er steht in § 15 (dieselbe Vermutung).
 
 ## Lesarten
 

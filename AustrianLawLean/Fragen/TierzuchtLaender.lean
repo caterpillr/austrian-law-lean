@@ -67,10 +67,11 @@ theorem salzburg_verwaltungsstrafe (p : SlbgTZG.Besamung.Person) (tag : Grundlag
   rw [h]
   cases p.verlaesslich <;> rfl
 
-/-- **Frage:** Ihr Zuchtverband sitzt in einem anderen Bundesland. Sie haben in Wien am 2. März 2026 angezeigt, dort tätig zu werden,
+/-- **Frage:** Ihr Zuchtverband sitzt in einem anderen Bundesland und führt dort ein Zuchtprogramm rechtmäßig durch. Sie haben in Wien
+    am 2. März 2026 angezeigt, dort tätig zu werden,
     alle Unterlagen beigelegt, und die Behörde hat keine Einwände erhoben. Gilt die Durchführung am 31. März als genehmigt?
-    **Antwort:** Ja, sofern auch kein Grund zur Verweigerung wegen eines Programms für dieselbe Rasse besteht. Die Behörde hatte vier
-    Wochen Zeit (§ 3 Abs 6 Wr. TZG 2021). -/
+    **Antwort:** Ja, sofern das Programm ganz Wien umfasst und kein Grund zur Verweigerung wegen eines Programms für dieselbe Rasse
+    besteht. Die Behörde hatte vier Wochen Zeit (§ 3 Abs 6 Wr. TZG 2021). -/
 theorem wien_schweigen :
     WrTZG.Verfahren.anzeige Tierzucht.Verfahren.beispielAnzeige ⟨2026, 3, 31⟩ = some .giltAlsGenehmigt := by
   decide +kernel

@@ -29,6 +29,9 @@ Form weiter) oder der Stichtag vor dem Beginn.
   eingetragen werden sollen; bei Samen (§ 8 Z 4) wird sie „auf Verlangen“ der Übernehmerin oder des Übernehmers übergeben.
 * § 20 Abs 3 Satz 2 verweist auf „§ 13 Abs. 2 Z 1“ und „§ 13 Abs. 2 Z 2“; § 13 hat keine Absätze. Gemeint ist offenbar § 12 Abs 2
   (Vermutung eines Redaktionsversehens, nicht in den Materialien geprüft). Das Modell führt die alte Ausbildung als Fachkunde (`ausbildung`).
+* § 9 Abs 2 lässt die Besamung „nach Maßgabe der §§ 13 und 14“ zu; die Voraussetzungen für Besamungstechniker und
+  Eigenbestandsbesamer stehen in § 12, § 14 regelt die Behörden. Das Modell wendet § 12 an, der nach seinem Abs 1 ohnehin für beide gilt
+  (dieselbe Vermutung).
 
 ## Lesarten
 

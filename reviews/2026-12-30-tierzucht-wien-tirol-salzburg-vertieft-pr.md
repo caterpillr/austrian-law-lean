@@ -40,3 +40,12 @@ Klasse 1 = falsches Ergebnis oder falsche Aussage, 2 = fehlende oder unklare Les
 
 Dazu: `@key` und `@nicht-modelliert` in den neuen Modulen.
 
+## Letzte Durchsicht vor dem PR
+
+Alle Definitionen und Fragen noch einmal gegen die Gesetzestexte gelesen (KI-Agent, Claude). Geändert:
+
+* `TirTZG.Besamung.verwendungStehtNichtEntgegen`: Die Ausnahme des § 8 Abs 5 gilt nur für Samen, der unter Einhaltung der
+  veterinärrechtlichen Vorschriften gewonnen wurde; das ist jetzt eine Eingabe (Klasse 2).
+* `Fragen.wien_schweigen` nennt die Annahmen (Programm im Herkunftsland rechtmäßig, ganz Wien).
+* Köpfe: weitere Verweise des Wiener Textes, die nicht passen (§ 9 Abs 2, § 2 Abs 2, § 3 Abs 1); Lesart zum Stichtag in Salzburg
+  (§ 2 Abs 5 Z 1).
