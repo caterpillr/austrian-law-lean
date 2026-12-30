@@ -26,13 +26,13 @@ theorem frage_wien_wiederbestellung :
     **Antwort:** Der Vorsitzende oder sein Stellvertreter muss dabei sein, dazu mindestens acht weitere ordentliche Mitglieder. Ohne den Vorsitz
     geht es nicht (§ 6 Abs 1 Wiener Landessanitätsratsgesetz). -/
 theorem frage_wien_beschlussfaehig :
-    WrLSRG.Landessanitaetsrat.beschlussfaehig true 8 = true ∧
-    WrLSRG.Landessanitaetsrat.beschlussfaehig true 7 = false ∧
-    WrLSRG.Landessanitaetsrat.beschlussfaehig false 20 = false := by
+    WrLSRG.Landessanitaetsrat.beschlussfaehig true false 8 = .ja ∧
+    WrLSRG.Landessanitaetsrat.beschlussfaehig true false 7 = .nein ∧
+    WrLSRG.Landessanitaetsrat.beschlussfaehig false false 20 = .nein := by
   exact ⟨rfl, rfl, rfl⟩
 
-/-- **Frage:** Darf sich ein Mitglied des Wiener Landessanitätsrats bei einer Abstimmung der Stimme enthalten?
-    **Antwort:** Nein, Stimmenthaltungen sind unzulässig. Bei Stimmengleichheit entscheidet die Stimme des Vorsitzenden (§ 6 Abs 2 Wiener
+/-- **Frage:** Im Wiener Landessanitätsrat steht es bei einer Abstimmung unentschieden. Gibt die Stimme des Vorsitzenden den Ausschlag?
+    **Antwort:** Ja. Bei Stimmengleichheit entscheidet die Stimme des Vorsitzenden, der sonst nicht mitstimmt (§ 6 Abs 2 Wiener
     Landessanitätsratsgesetz). -/
 theorem frage_wien_gleichstand :
     WrLSRG.Landessanitaetsrat.beschluss 4 4 true = .angenommen ∧

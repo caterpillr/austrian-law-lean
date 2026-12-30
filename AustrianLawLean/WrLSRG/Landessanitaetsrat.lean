@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Wiener Landessanitätsratsgesetz: Wiederbestellung, Beschlussfähigkeit, Abstimmung, Einberufung und Geschäftsordnung (§§ 2, 5, 6, 9)
@@ -33,7 +34,7 @@ Fassung: § 2 (`LWI40005486`), § 5 (`LWI40005489`), § 6 (`LWI40005490`), § 9 
 
 Das Gesetz ist seit 1. März 2004 in Kraft (§ 11 Abs 1, Monatserster nach der Kundmachung). Die Abschnitte, die das Modell rechnet, sind
 seither unverändert (RIS: keine früheren Fassungen für §§ 2, 5, 6, 9). Die Übergangsregel des § 11 Abs 3 (Bestellung innerhalb von drei
-Monaten; bis zur Konstituierung bleiben die bisherigen Mitglieder im Amt) ist eine Ordnungsvorschrift ohne Rechtsfolge und wird nicht
+Monaten; bis zur Konstituierung bleiben die bisherigen Mitglieder im Amt) betrifft nur die erste Bestellung 2004 und wird nicht
 modelliert. § 11 Abs 2 hebt die §§ 9 bis 13 des Reichssanitätsgesetzes 1870 als Landesrecht auf; das Modell rechnet damit nicht.
 
 ## Rechtsprechung
@@ -44,60 +45,63 @@ Abfragen am 30. Dezember 2026 beim RIS (Justiz, Vwgh, Vfgh, Lvwg) nach „Landes
 
 * **Zählwerte sind Eingaben.** Anzahl der aufeinanderfolgenden Funktionsperioden und der Pausen, Anzahl der anwesenden Mitglieder,
   Stimmenzahlen und Tage sind Eingaben, keine Voreinstellungen.
-* **„Weitere“ Mitglieder (§ 6 Abs 1)** (Lesart): Vorsitzender und Stellvertreter zählen nicht mit, auch wenn nur einer von beiden
-  anwesend ist.
+* **„Weitere“ Mitglieder (§ 6 Abs 1)** (Lesart): Wer die erste Voraussetzung erfüllt (Vorsitz oder Stellvertretung), zählt nicht
+  unter den acht. Sind beide anwesend, lässt sich „weiteren“ so lesen, dass der Stellvertreter mitzählt, oder so, dass er nicht
+  mitzählt: Wo es darauf ankommt (sieben übrige Mitglieder), antwortet das Modell `offen`.
 * **Stimmen (§ 6 Abs 2)** (Lesart): Die Ja- und Nein-Stimmen zählen die stimmberechtigten Anwesenden ohne den Vorsitzenden; er gibt seine
-  Stimme nur bei Gleichstand ab. Das Gesetz kennt keine Stimmenthaltung, daher zählen nur diese beiden Stimmen.
+  Stimme nur bei Gleichstand ab. Das Gesetz kennt keine Stimmenthaltung, daher zählen nur diese beiden Stimmen. Die
+  Beschlussfähigkeit (§ 6 Abs 1) ist vorausgesetzt; wer den Vorsitz nach § 3 Abs 2 übernimmt, gilt als Vorsitzender.
 * **COVID-19 (2020)**: Einberufung und Geschäftsordnungsfrist sind keine Verfahrensfristen vor einer Behörde oder einem Gericht; die Fristenunterbrechung 2020 erfasst sie nicht (Lesart).
 * **Befangenheit (§ 6 Abs 5)** ist eine Tatfrage nach § 7 AVG und nicht modelliert: Die Zählwerte sind schon ohne befangene Mitglieder.
-* **Antrag (§ 5 Abs 4)**: Die Einberufung folgt auf einen Antrag von drei ordentlichen Mitgliedern oder in dringenden Fällen; welcher
-  Fall vorliegt, ist Eingabe (nicht modelliert). Ob eine spätere Einberufung an einem Werktag verspätet ist, sagt das Gesetz nicht:
-  das Modell antwortet `offen`, nie `nein`.
-* **Einberufungsfrist (§ 5 Abs 4)** (Lesart): Die Frist läuft vom Tag des Antrags; ein Ablauf an einem Samstag, Sonntag oder Feiertag ist im
-  Landesrecht nicht geregelt, daher bleibt jede spätere Einberufung `offen` und wird nicht als verspätet gewertet.
-* **Fiktive Genehmigung (§ 9 Abs 2)** (Lesart): „Ab Einlangen“ zählt der Tag des Einlangens nicht mit, die drei Monate enden mit dem
-  gleichnamigen Tag des dritten Monats danach; ob die Frist sich verschiebt, sagt das Gesetz nicht (keine Verschiebung im Modell).
+* **Anlass (§ 5 Abs 4)**: Die Frist gilt für dringende Fälle und für den Antrag von drei ordentlichen Mitgliedern. Dass ein
+  solcher Anlass vorliegt, ist vorausgesetzt; Eingabe ist der Tag, an dem er entsteht.
+* **Einberufungsfrist (§ 5 Abs 4)** (Lesart): „Einzuberufen“ meint den Tag der Einberufung, nicht den Tag der Sitzung. Der Tag des
+  Anlasses zählt nicht mit. Ob ein Ablauf an einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt, sagt das Gesetz
+  nicht: beide Enden werden gerechnet, dazwischen `offen`.
+* **Fiktive Genehmigung (§ 9 Abs 2)** (Lesart): Die drei Monate enden mit dem gleichnamigen Tag des dritten Monats nach dem
+  Einlangen. Ob ein Ablauf an einem freien Tag auf den nächsten Werktag rückt, sagt das Gesetz nicht: beide Enden werden gerechnet.
+  Die Eingabe `untersagt` meint nur eine Untersagung innerhalb der Frist.
 
 ## Befunde
 
-* **Vierte Wiederbestellung nur nach Pause (`wiederbestellbar`)**: Nach drei aufeinanderfolgenden Funktionsperioden ist eine weitere
+Die Sätze entfalten die Definitionen (ausgewiesen); sie halten die Grenzen fest.
+
+* **Vierte Funktionsperiode nur nach Pause (`wiederbestellbar`)**: Nach drei aufeinanderfolgenden Funktionsperioden ist eine weitere
   Bestellung ohne Pause ausgeschlossen. Nach einer Pause von mindestens einer Funktionsperiode beginnt eine neue Reihe mit bis zu drei
-  Funktionsperioden. Das Modell zählt die Reihe nach der Pause neu.
-* **Beschlussfähigkeit verlangt beides (`beschlussfaehig`)**: Ohne Vorsitz oder Stellvertreter ist der Landessanitätsrat nicht
-  beschlussfähig, auch mit beliebig vielen anwesenden Mitgliedern (§ 6 Abs 1). Acht weitere ordentliche Mitglieder genügen dazu.
-* **Gleichstand entscheidet allein der Vorsitz (`beschluss`)**: Bei gleicher Zahl von Ja- und Nein-Stimmen hängt der Ausgang allein an der
-  Stimme des Vorsitzenden; sonst entscheidet die Mehrheit. Stimmenthaltungen gibt es nicht.
-* **Geheime Abstimmung als Ausnahme (`geheimAbstimmung`)**: Die Abstimmung geschieht in der Regel durch Handzeichen; geheim ist sie bei
-  Angelegenheiten des § 1 Abs 2 auf Verlangen von drei stimmberechtigten Mitgliedern. Die Wahl des Vorsitzes nach § 3 Abs 1 ist geheim und
-  nicht modelliert.
-* **Einberufung innerhalb von zwei Wochen (`einberufungRechtzeitig`)**: Der Tag des Antrags zählt nicht mit; der vierzehnte Tag danach ist der
-  letzte rechtzeitige Tag. Späteres Einberufen ist nicht als verspätet, sondern `offen` beantwortet (siehe Annahmen).
-* **Fiktive Genehmigung der Geschäftsordnung (`geschaeftsordnungFiktiv`)**: Die Geschäftsordnung gilt erst nach Ablauf der drei Monate
-  als genehmigt, wenn bis dahin keine Untersagung erfolgt ist. Eine Untersagung innerhalb der Frist verhindert die Fiktion, eine Untersagung
-  nach dem Ende der Frist ist ohne Wirkung. Das Modell gibt bis zum Ende der Frist und noch sieben Tage danach `offen` aus.
+  Funktionsperioden.
+* **Beschlussfähigkeit verlangt den Vorsitz (`beschlussfaehig`)**: Ohne Vorsitz und Stellvertreter ist der Landessanitätsrat bei keiner
+  Zahl von übrigen Mitgliedern beschlussfähig (§ 6 Abs 1).
+* **Gleichstand entscheidet der Vorsitz (`beschluss`)**: Bei gleicher Zahl von Ja- und Nein-Stimmen entscheidet die Stimme des
+  Vorsitzenden, sonst die Mehrheit.
+* **Geheime Abstimmung (`geheimAbstimmung`)**: Zwingend geheim ist sie nach § 6 Abs 3 nur in Angelegenheiten des § 1 Abs 2 auf
+  Verlangen von drei stimmberechtigten Mitgliedern. Die Wahl des Vorsitzes nach § 3 Abs 1 ist geheim und nicht modelliert.
+* **Einberufung binnen zwei Wochen (`einberufungRechtzeitig`)**: Bis zum vierzehnten Tag nach dem Anlass rechtzeitig, danach
+  verspätet; fällt dieser Tag auf einen freien Tag, ist es bis zum nächsten Werktag `offen`.
+* **Fiktive Genehmigung der Geschäftsordnung (`geschaeftsordnungFiktiv`)**: Ohne Untersagung innerhalb der drei Monate gilt die
+  Geschäftsordnung nach deren Ablauf als genehmigt.
 
 ## Nicht modelliert
 
 * **§ 1 Abs 1 bis 3 (Aufgaben, Gutachten, Anträge):** Keine Rechtsfolge, die eine Rechnung verlangt; die Gutachten über Reihungen
   von Bewerbern sind Wertungen.
 * **§ 2 Abs 1 (Zusammensetzung):** Die Zahl von fünfzehn ordentlichen Mitgliedern und dem Landessanitätsdirektor ist im Modell nicht
-  festgelegt (außerordentliche Mitglieder sind eigene Gremien ohne Zahl).
+  festgelegt; für außerordentliche Mitglieder nennt das Gesetz keine Zahl.
 * **§ 2 Abs 2 (Vorschlagsrecht der Körperschaften), § 2 Abs 4 und 5 (Angelobung, Beiziehung):** Verfahren ohne Zahl oder Frist.
 * **§ 2 Abs 6 (Geschlechterparität):** Zusammensetzung, kein Zähler in diesem Modell.
-* **§ 3 (Vorsitz und Stellvertretung):** Die Reihung nach Dienst- und Lebensjahren bei Gleichstand ist eine eigene Liste; nicht modelliert.
+* **§ 3 (Vorsitz):** Die Wahl und die Nachfolge im Vorsitz nach Dienst- und Lebensjahren sind nicht modelliert.
 * **§ 4 (Rechte und Pflichten, Geheimhaltung):** Geheimhaltung nach Art 22a Abs 2 B-VG ist eine Wertung; die Stimmrechte der
-  außerordentlichen Mitglieder sind ein eigener Zuschnitt.
+  außerordentlichen Mitglieder (§ 4 Abs 3) sind nicht modelliert; `beschluss` erhält nur die Zahl der abgegebenen Stimmen.
 * **§ 5 Abs 1 bis 3 (Teilnahme, Beiziehung, Einladung):** Verfahren ohne Rechnung.
 * **§ 6 Abs 4 (Meinung zu Protokoll), § 6 Abs 5 (Befangenheit):** Siehe Annahmen.
 * **§ 7 und § 8 (Schriftführer, Geschäftsführung):** Organisation.
 * **§ 9 Abs 1 und 3 (Inhalt der Geschäftsordnung, Untersagung bei Widerspruch):** Die Prüfung auf Widerspruch zu Gesetzen ist eine
   Wertung und nicht modelliert.
 * **§ 10 (sprachliche Gleichbehandlung):** Auslegungsregel ohne Rechtsfolge.
-* **§ 11 Abs 2 und 3:** siehe Geltungsbeginn.
+* **§ 11 Abs 2 und 3** (Aufhebung alten Rechts, erste Bestellung, Weiteramtieren bis zur Konstituierung): siehe Geltungsbeginn.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 2, 5, 6, 9 Wiener Landessanitätsratsgesetz | `wiederbestellbar`, `beschluss`, `geschaeftsordnungFiktiv`
+-- Modultabelle: §§ 2, 5, 6, 9 Wiener Landessanitätsratsgesetz | `wiederbestellbar_ohne_pause`, `beschluss_gleichstand_nur_vorsitz`
 
 namespace AustrianLawLean.WrLSRG.Landessanitaetsrat
 
@@ -134,14 +138,23 @@ theorem wiederbestellbar_nach_pause_neu : wiederbestellbar 3 1 = true ∧ wieder
 theorem wiederbestellbar_ohne_pause (l : Nat) : wiederbestellbar l 0 = decide (l < 3) := by
   simp [wiederbestellbar, laufendeReihe]
 
-/-- Beschlussfähigkeit (§ 6 Abs 1): Vorsitz oder Stellvertreter anwesend und mindestens acht weitere ordentliche Mitglieder
-    (Lesart: ohne den Vorsitzenden und seinen Stellvertreter). @key 20000302/p6/abs1 -/
-def beschlussfaehig (vorsitzOderStellvertreter : Bool) (weitere : Nat) : Bool :=
-  vorsitzOderStellvertreter && decide (8 ≤ weitere)
+/-- Beschlussfähigkeit (§ 6 Abs 1): Vorsitz oder Stellvertreter anwesend und mindestens acht weitere ordentliche Mitglieder.
+    `uebrige` zählt die anwesenden ordentlichen Mitglieder ohne Vorsitzenden und Stellvertreter. Sind beide anwesend und genau
+    sieben übrige da, hängt das Ergebnis an der Lesart von „weiteren“: `offen`. @key 20000302/p6/abs1 -/
+def beschlussfaehig (vorsitz stellvertreter : Bool) (uebrige : Nat) : Wertung :=
+  if !(vorsitz || stellvertreter) then .nein
+  else if 8 ≤ uebrige then .ja
+  else if vorsitz && stellvertreter && uebrige == 7 then .offen
+  else .nein
 
-theorem beschlussfaehig_acht_weitere : beschlussfaehig true 8 = true ∧ beschlussfaehig true 7 = false := by decide
+theorem beschlussfaehig_grenze : beschlussfaehig true false 8 = .ja ∧ beschlussfaehig true false 7 = .nein ∧
+    beschlussfaehig true true 7 = .offen ∧ beschlussfaehig true true 6 = .nein ∧ beschlussfaehig false true 8 = .ja := by
+  decide
 
-theorem wrlsrg_beschlussfaehig_ohne_vorsitz : beschlussfaehig false 20 = false := by decide
+theorem wrlsrg_beschlussfaehig_ohne_vorsitz (n : Nat) : beschlussfaehig false false n = .nein := by
+  simp [beschlussfaehig]
+
+example : beschlussfaehig false false 20 = .nein := by decide
 
 /-- Ausgang einer Abstimmung. Stimmenthaltungen gibt es nicht (§ 6 Abs 2 Satz 2). -/
 inductive Ergebnis where
@@ -159,7 +172,13 @@ def beschluss (ja nein : Nat) (vorsitzJa : Bool) : Ergebnis :=
   else if ja < nein then .abgelehnt
   else if vorsitzJa then .angenommen else .abgelehnt
 
-theorem beschluss_mehrheit : beschluss 4 3 false = .angenommen ∧ beschluss 3 4 true = .abgelehnt := by decide
+theorem beschluss_mehrheit (j n : Nat) (v : Bool) :
+    (n < j → beschluss j n v = .angenommen) ∧ (j < n → beschluss j n v = .abgelehnt) := by
+  refine ⟨fun h => by simp [beschluss, h], fun h => ?_⟩
+  have h' : ¬ n < j := by omega
+  simp [beschluss, h, h']
+
+example : beschluss 4 3 false = .angenommen ∧ beschluss 3 4 true = .abgelehnt := by decide
 
 /-- Bei Gleichstand hängt der Ausgang allein an der Stimme des Vorsitzenden. Beispiel: vier zu vier. -/
 theorem beschluss_gleichstand_nur_vorsitz (n : Nat) :
@@ -175,58 +194,58 @@ def geheimAbstimmung (personal : Bool) (verlangen : Nat) : Bool :=
 
 theorem geheim_drei_personal : geheimAbstimmung true 3 = true ∧ geheimAbstimmung true 2 = false := by decide
 
-theorem geheim_nie_ohne_personal (n : Nat) : geheimAbstimmung false n = false := by
+/-- Außerhalb der Angelegenheiten des § 1 Abs 2 ist die geheime Abstimmung nicht zwingend. -/
+theorem geheim_nicht_zwingend_ohne_personal (n : Nat) : geheimAbstimmung false n = false := by
   simp [geheimAbstimmung]
 
-/-- Letzter rechtzeitiger Tag der Einberufung einer außerordentlichen Sitzung (§ 5 Abs 4): der vierzehnte Tag nach dem Antrag. Der
-    Antragstag zählt nicht mit (Lesart). @key 20000302/p5/abs4 -/
-def einberufungsFrist (antrag : Datum) : Datum :=
-  antrag.plusTage 14
+/-- Rechnerisch letzter Tag der Einberufung einer außerordentlichen Sitzung (§ 5 Abs 4): der vierzehnte Tag nach dem Anlass.
+    Der Tag des Anlasses zählt nicht mit (Lesart). @key 20000302/p5/abs4 -/
+def einberufungsFrist (anlass : Datum) : Datum :=
+  anlass.plusTage 14
 
-/-- Einberufung nach § 5 Abs 4: rechtzeitig bis zum letzten Tag der Frist. Später ist das nicht als verspätet festgestellt, sondern
-    `offen`, weil das Landesrecht den Ablauf an einem Samstag, Sonntag oder Feiertag nicht regelt. @key 20000302/p5/abs4
+/-- Einberufung nach § 5 Abs 4: rechtzeitig bis zum vierzehnten Tag, verspätet danach. Fällt dieser Tag auf einen freien Tag, ist
+    die Zeit bis zum nächsten Werktag `offen`, weil das Gesetz die Verschiebung nicht regelt. Ein Tag vor dem Anlass ist keine
+    Einberufung aus diesem Anlass: `offen`. @key 20000302/p5/abs4
     @nicht-modelliert 20000302/p5/abs1: Teilnahme an den Sitzungen, keine Frist und keine Rechtsfolge im Modell
-    @nicht-modelliert 20000302/p5/abs2: Beiziehung sachkundiger Personen, Rechtsfolge fehlt
+    @nicht-modelliert 20000302/p5/abs2: Beiziehung sachkundiger Personen, Befugnis ohne Rechnung
     @nicht-modelliert 20000302/p5/abs3: Einladung und Tagesordnung, keine Frist im Gesetz -/
-def einberufungRechtzeitig (antrag einberufung : Datum) : Wertung :=
-  if Datum.le einberufung (einberufungsFrist antrag) then .ja else .offen
+def einberufungRechtzeitig (anlass einberufung : Datum) : Wertung :=
+  if Datum.lt einberufung anlass then .offen
+  else Fristende.rechtzeitigMitOderOhneVerschiebung (einberufungsFrist anlass) einberufung
 
-theorem einberufung_am_vierzehnten_tag : einberufungRechtzeitig ⟨2026, 12, 1⟩ ⟨2026, 12, 15⟩ = .ja := by decide
+theorem einberufung_am_vierzehnten_tag : einberufungRechtzeitig ⟨2026, 12, 1⟩ ⟨2026, 12, 15⟩ = .ja := by decide +kernel
 
-theorem einberufung_am_fuenfzehnten_tag : einberufungRechtzeitig ⟨2026, 12, 1⟩ ⟨2026, 12, 16⟩ = .offen := by decide
+theorem einberufung_am_fuenfzehnten_tag : einberufungRechtzeitig ⟨2026, 12, 1⟩ ⟨2026, 12, 16⟩ = .nein := by decide +kernel
 
-/-- Eine Einberufung wird nie als verspätet beantwortet: die Antwort ist nie `nein`. -/
-theorem einberufung_nie_nein (antrag einberufung : Datum) : einberufungRechtzeitig antrag einberufung ≠ .nein := by
-  unfold einberufungRechtzeitig
-  split <;> simp
+/-- Der vierzehnte Tag ist ein Samstag (19. Dezember 2026): am Montag `offen`, am Dienstag verspätet. -/
+theorem einberufung_ende_am_samstag : einberufungRechtzeitig ⟨2026, 12, 5⟩ ⟨2026, 12, 21⟩ = .offen ∧
+    einberufungRechtzeitig ⟨2026, 12, 5⟩ ⟨2026, 12, 22⟩ = .nein := by decide +kernel
+
+example : einberufungRechtzeitig ⟨2026, 12, 5⟩ ⟨2026, 12, 4⟩ = .offen := by decide +kernel
 
 /-- Fiktive Genehmigung der Geschäftsordnung (§ 9 Abs 2): gilt als genehmigt, wenn sie nicht innerhalb von drei Monaten ab Einlangen
     untersagt wird. Die Frist endet mit dem gleichnamigen Tag des dritten Monats danach (Lesart; fehlt er, der Monatsletzte). Ob ein
-    Wochenende oder ein Feiertag das Ende verschiebt, regelt das Landesrecht nicht: bis sieben Tage nach dem Ende ist die Antwort `offen`.
-    `untersagt` (Eingabe): ob bis zum Ende der Frist eine Untersagung erfolgt ist. `.nein` der Antwort heißt hier nur: die Fiktion
-    tritt nicht ein. @key 20000302/p9/abs2
+    freier Tag das Ende verschiebt, regelt das Gesetz nicht: zwischen beiden Enden `offen`. `untersagt` (Eingabe): ob innerhalb
+    der Frist untersagt wurde. Solange die Frist läuft, ist die Antwort `offen`. `.nein` heißt: die Fiktion tritt nicht ein.
+    @key 20000302/p9/abs2
     @nicht-modelliert 20000302/p9/abs1: Inhalt der Geschäftsordnung, Organisation ohne Rechnung
     @nicht-modelliert 20000302/p9/abs3: Untersagung wegen Widerspruchs zu Gesetzen ist eine Wertung, als Eingabe nicht modelliert -/
 def geschaeftsordnungFiktiv (einlangen heute : Datum) (untersagt : Wertung) : Wertung :=
   match untersagt with
   | .ja => .nein
-  | .nein => if Datum.lt ((einlangen.plusMonate 3).plusTage 7) heute then .ja else .offen
+  | .nein => if Fristende.rechtzeitigMitOderOhneVerschiebung (einlangen.plusMonate 3) heute = .nein then .ja else .offen
   | .offen => .offen
 
-example : geschaeftsordnungFiktiv ⟨2026, 1, 10⟩ ⟨2026, 4, 10⟩ .nein = .offen := by decide
+/-- Ende an einem Freitag (10. April 2026): ab dem nächsten Tag genehmigt. -/
+theorem geschaeftsordnung_ende_freitag : geschaeftsordnungFiktiv ⟨2026, 1, 10⟩ ⟨2026, 4, 10⟩ .nein = .offen ∧
+    geschaeftsordnungFiktiv ⟨2026, 1, 10⟩ ⟨2026, 4, 11⟩ .nein = .ja := by decide +kernel
 
-example : geschaeftsordnungFiktiv ⟨2026, 1, 10⟩ ⟨2026, 4, 11⟩ .nein = .offen := by decide
+/-- Monatsletzter: Einlangen am 30. November, das Ende ist Sonntag, der 28. Februar 2027: am 1. März noch `offen`. -/
+theorem geschaeftsordnung_ende_sonntag : geschaeftsordnungFiktiv ⟨2026, 11, 30⟩ ⟨2027, 3, 1⟩ .nein = .offen ∧
+    geschaeftsordnungFiktiv ⟨2026, 11, 30⟩ ⟨2027, 3, 2⟩ .nein = .ja := by decide +kernel
 
-example : geschaeftsordnungFiktiv ⟨2026, 1, 10⟩ ⟨2026, 4, 17⟩ .nein = .offen := by decide
+example : geschaeftsordnungFiktiv ⟨2026, 1, 10⟩ ⟨2026, 4, 11⟩ .ja = .nein := by decide +kernel
 
-example : geschaeftsordnungFiktiv ⟨2026, 1, 10⟩ ⟨2026, 4, 18⟩ .nein = .ja := by decide
-
-example : geschaeftsordnungFiktiv ⟨2026, 1, 10⟩ ⟨2026, 4, 11⟩ .ja = .nein := by decide
-
-example : geschaeftsordnungFiktiv ⟨2026, 1, 10⟩ ⟨2026, 4, 11⟩ .offen = .offen := by decide
-
-/-- Monatsletzter: Einlangen am 30. November, die Frist endet am 28. Februar (Lesart, Klemmregel des Datums). -/
-example : geschaeftsordnungFiktiv ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ .nein = .offen ∧
-    geschaeftsordnungFiktiv ⟨2026, 11, 30⟩ ⟨2027, 3, 8⟩ .nein = .ja := by decide
+example : geschaeftsordnungFiktiv ⟨2026, 1, 10⟩ ⟨2026, 4, 11⟩ .offen = .offen := by decide +kernel
 
 end AustrianLawLean.WrLSRG.Landessanitaetsrat
