@@ -3241,6 +3241,7 @@ import AustrianLawLean.Fragen.TirBSFG
 import AustrianLawLean.Fragen.TirGemeindedienst
 import AustrianLawLean.Fragen.TirGemeindeVerband
 import AustrianLawLean.Fragen.TirGVBGBesoldung
+import AustrianLawLean.Fragen.TirGVBGDienst
 import AustrianLawLean.Fragen.TirGVBGEntlohnungssystem
 import AustrianLawLean.Fragen.TirGVBGTeilzeit
 import AustrianLawLean.Fragen.TirMindestsicherungVerfahren
@@ -6675,14 +6676,19 @@ import AustrianLawLean.TirGVBG.Entgeltfortzahlung
 import AustrianLawLean.TirGVBG.Erfahrungsanstieg
 import AustrianLawLean.TirGVBG.Fahrtkosten
 import AustrianLawLean.TirGVBG.Freistellung
+import AustrianLawLean.TirGVBG.Grundausbildung
 import AustrianLawLean.TirGVBG.Herabsetzung
 import AustrianLawLean.TirGVBG.Jahreszuwendung
 import AustrianLawLean.TirGVBG.Karenz
 import AustrianLawLean.TirGVBG.Kinderbetreuungszulagen
 import AustrianLawLean.TirGVBG.Mehrleistung
+import AustrianLawLean.TirGVBG.Paedagogik
+import AustrianLawLean.TirGVBG.Sabbatical
 import AustrianLawLean.TirGVBG.Stufenwechsel
+import AustrianLawLean.TirGVBG.Ueberstundenpauschale
 import AustrianLawLean.TirGVBG.Urlaub
 import AustrianLawLean.TirGVBG.Vorrueckung
+import AustrianLawLean.TirGVBG.Wohnungsdienst
 import AustrianLawLean.TirGVBG.Zulagen
 import AustrianLawLean.TirGVBG.Zuwendungen
 import AustrianLawLean.TirGWO.Wahlrecht
