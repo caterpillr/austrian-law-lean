@@ -3,11 +3,11 @@ import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# NÖ Sportgesetz: Schischulbewilligung, Schilehrerzulassung, Bergführerbefugnis und Helmpflicht (§§ 15, 26, 26b, 28)
+# NÖ Sportgesetz: Schischulbewilligung, Schilehrerzulassung, Bergführerbefugnis und Helmpflicht (§§ 15, 26, 26b, 26c, 28)
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Landesrecht Niederösterreich, Stand 29. Dezember 2026 (Gesetzesnummer 20000652, Zitat „NÖ SportG“).
+Fassung: RIS, Landesrecht Niederösterreich, Stand 29. Dezember 2026 (Gesetzesnummer `20000652`, Zitat „NÖ SportG“).
 Modelliert ist die Fassung ab 18. November 2020 für § 15 (`LNO40052094`) und § 28 (`LNO40020086`, seit 8. Juni 2016; die
 Verweise in § 28 Abs 1 zielen auf die Gliederung des § 15 ab 18. November 2020). § 26 (`LNO40005859`), § 26b (`LNO40005861`) und
 § 26c (`LNO40005862`) gelten seit 1. Jänner 2015 in diesem Wortlaut. Für Stichtage vor dem 18. November 2020 gibt das Modell
@@ -25,6 +25,8 @@ Zitate (wörtlich, Fassung 29. Dezember 2026):
 * **§ 26b**: „Die Erziehungsberechtigten und Begleitpersonen müssen sicherstellen, dass Minderjährige bis zum vollendeten 15.
   Lebensjahr beim Befahren von Schipisten und pistenähnlichem freien Gelände beim Wintersport einen handelsüblichen Wintersporthelm
   tragen.“
+* **§ 26c**: „Die Erziehungsberechtigten und Begleitpersonen müssen sicherstellen, dass Minderjährige bis zum vollendeten 15.
+  Lebensjahr, wenn sie im Freien außerhalb von Hausgärten auf Landflächen, die keine Straßen mit öffentlichem Verkehr sind,“
 * **§ 28 Abs 1**: „Die Bezirksverwaltungsbehörde hat einer Person auf ihren Antrag die Befugnis als Bergführer zu verleihen, wenn
   sie die Bestimmungen des § 15 Abs. 2 Z 1, 2 sowie 4 - 7 erfüllt.“
 
@@ -64,21 +66,19 @@ Schischulbewilligungen; sie wären eine Eingabe.
 ## Nicht modelliert
 
 * § 14 (Begriff der Erwerbsmäßigkeit; nur mittelbar über § 27 genannt).
-* § 15a (Gesellschaften, Geschäftsführer), § 16 (Schischulgebiet), § 17 (Verfahren, Unterlagen nicht älter als drei Monate, Anhörung
-  der Gemeinden), § 18 (Anzeigepflichten, Verantwortung, Befähigung der Schilehrer), § 19 (Vertreter), § 21 (Erlöschen und Entziehung der Bewilligung).
-* § 20 (Fortbetriebsrecht nach dem Tod, Fristen von zwei Monaten und fünf Wintersaisonen, Geschäftsführer-Monat): Fristen sind nicht über den
-  Fristen-Baustein gerechnet; Modellierung ausstehend.
+* § 15a (Gesellschaften, Geschäftsführer), § 16 (Schischulgebiet). §§ 17 bis 21 (Verfahren, Anzeigen, Vertreter, Fortbetrieb,
+  Entziehung) stehen in `NOeSportG.Fortbetrieb`.
 * § 26 Abs 2 (Ausbildungsinhalte, Katalog) und Abs 3 (Verordnung der Landesregierung, nicht gelesen); § 26 Abs 1 nur als notwendige Bedingung (siehe `schilehrerNichtAusgeschlossen`).
-* § 26a (Sorgfalt im Wintersport, allgemein), § 26c (Helmpflicht Radsport).
-* §§ 22 bis 25 (NÖ Schilehrerverband), § 27 (Begriff der Bergführertätigkeit), § 28 Abs 2 bis 5 (Anlage A.7, Niederlassung in anderen Staaten), §§ 29, 30 (Fortbildung, Erlöschen).
-* §§ 30a bis 30i (Berufsanerkennung nach EU-Recht), § 31 (Ehrungen), § 32 (Strafen bis 2.200 Euro), § 35, § 36 (Schlussbestimmungen).
+* § 26a (Sorgfalt im Wintersport, allgemein).
+* §§ 22 bis 25 (NÖ Schilehrerverband), § 27 (Begriff der Bergführertätigkeit), § 28 Abs 2 und 3 (Anlage A.7), § 29 (Fortbildung), § 30 Abs 1 (Erlöschen). § 28 Abs 4 und 5 sowie §§ 30a, 30b stehen in `NOeSportG.Anerkennung`, §§ 30c bis 30h in `NOeSportG.Berufsausweis`.
+* § 30i (Abwicklung über IMI), § 31 (Ehrungen), § 32 (Strafen bis 2.200 Euro), § 35, § 36 (Schlussbestimmungen).
 
 ## Gleichheit der Gründe
 
 Die Bergführerbefugnis verlangt die Eingaben der Schischulbewilligung, bis auf den Sammelplatz und das Alter. Das Modell führt beide
 Funktionen mit demselben Eingabetyp (`Bewerber`); die Funktion für Bergführer liest das Geburtsdatum nicht.
 -/
--- Modultabelle: §§ 15, 26, 26b, 28 NÖ Sportgesetz (Schischule, Schilehrer, Helm, Bergführer) | `alter_schlaegt_offen`, `haftpflicht_schlaegt_offen`
+-- Modultabelle: §§ 15, 26, 26b, 26c, 28 NÖ Sportgesetz (Schischule, Schilehrer, Helm, Bergführer) | `alter_schlaegt_offen`, `haftpflicht_schlaegt_offen`
 
 namespace AustrianLawLean.NOeSportG.Befugnisse
 
@@ -115,7 +115,7 @@ structure Bewerber where
   /-- § 15 Abs 2 Z 5: körperliche Eignung. -/
   koerperlichGeeignet : Wertung
   /-- § 15 Abs 2 Z 6 und Abs 3: fachliche Befähigung durch die Abschlussprüfung nach Anlage A.8 (Bergführer: Anlage A.7, § 28 Abs 2).
-  `ja` auch, wenn die Ausübung nach den §§ 30a, 30b wegen anerkannter Ausbildungsnachweise zu gestatten ist (nicht modelliert). -/
+  `ja` auch, wenn die Ausübung nach den §§ 30a, 30b wegen anerkannter Ausbildungsnachweise zu gestatten ist (siehe `NOeSportG.Anerkennung`, hier nicht verknüpft). -/
   fachlichBefaehigt : Wertung
   /-- § 15 Abs 2 Z 6: „praktische Betätigung“ (Wortlaut: „fachliche Befähigung und praktische Betätigung“). -/
   praktischeBetaetigung : Wertung
@@ -166,6 +166,21 @@ def schilehrerNichtAusgeschlossen (geburt stichtag : Datum) (verlaesslich : Wert
 15 beim Befahren von Schipisten und pistenähnlichem freien Gelände einen Helm tragen. Ergebnis: die Pflicht besteht. -/
 def helmWinter (geburt stichtag : Datum) (befaehrt : Bool) : Option Bool :=
   if Datum.lt stichtag ab2015 then none else some (befaehrt && !Datum.vollendetAmAnfang geburt stichtag 15)
+
+/-- § 26c (wie § 26b eine Pflicht der Erziehungsberechtigten und Begleitpersonen): Helm beim Radfahren für Minderjährige unter 15, im
+Freien außerhalb von Hausgärten auf Landflächen, die keine Straßen mit öffentlichem Verkehr sind. `faehrtOderMitgenommen`: das
+Kind fährt selbst Rad oder wird von einem Radfahrer mitgenommen. Die Pflicht auf öffentlichen Straßen folgt nicht aus dieser
+Bestimmung: `none` heißt „nicht hier geregelt“. Eine Strafe nennt § 32 weder für § 26b noch für § 26c. -/
+def helmRad (geburt stichtag : Datum) (faehrtOderMitgenommen imFreienAusserHausgarten strasseMitOeffentlichemVerkehr : Bool) :
+    Option Bool :=
+  if Datum.lt stichtag ab2015 || strasseMitOeffentlichemVerkehr then none
+  else some (faehrtOderMitgenommen && imFreienAusserHausgarten && !Datum.vollendetAmAnfang geburt stichtag 15)
+
+/-- § 30 Abs 2: Ist die Befugnis als Bergführer zu entziehen? Wenn eine Voraussetzung für die Verleihung nach § 28 nachträglich
+weggefallen ist oder die körperliche Sicherheit der Gäste auf Grund erwiesener Tatsachen nicht mehr gewährleistet erscheint.
+`offen` vor dem 1. Jänner 2015. -/
+def bergfuehrerEntzug (stichtag : Datum) (voraussetzungWeggefallen sicherheitNichtGewaehrleistet : Wertung) : Wertung :=
+  if Datum.lt stichtag ab2015 then offen else oder voraussetzungWeggefallen sicherheitNichtGewaehrleistet
 
 /-! ## Sätze -/
 
@@ -254,5 +269,27 @@ example : helmWinter ⟨2011, 6, 15⟩ ⟨2026, 6, 14⟩ true = some true := by 
 
 /-- Beispiel (Schischule, Vortag des 24. Geburtstags): 2002-06-02 Geborene sind am 1. Juni 2026 noch 23 Jahre alt. -/
 example : bewilligung (musterBewerber ⟨2002, 6, 2⟩) ⟨2026, 6, 1⟩ = .nein := by decide
+
+/-- Beispiel (Rad): ein 10-jähriges Kind im Wald (keine Straße mit öffentlichem Verkehr) braucht den Helm, im Hausgarten nicht; auf
+einer öffentlichen Straße gibt diese Bestimmung keine Antwort. -/
+example : helmRad ⟨2016, 3, 1⟩ ⟨2026, 6, 1⟩ true true false = some true := by decide
+
+example : helmRad ⟨2016, 3, 1⟩ ⟨2026, 6, 1⟩ true false false = some false := by decide
+
+example : helmRad ⟨2016, 3, 1⟩ ⟨2026, 6, 1⟩ false true false = some false := by decide
+
+example : helmRad ⟨2016, 3, 1⟩ ⟨2026, 6, 1⟩ true true true = none := by decide
+
+example : helmRad ⟨2011, 6, 1⟩ ⟨2026, 6, 1⟩ true true false = some false := by decide
+
+example : helmRad ⟨2016, 3, 1⟩ ⟨2014, 6, 1⟩ true true false = none := by decide
+
+example : bergfuehrerEntzug ⟨2026, 6, 1⟩ ja nein = ja := by decide
+example : bergfuehrerEntzug ⟨2026, 6, 1⟩ nein nein = nein := by decide
+example : bergfuehrerEntzug ⟨2026, 6, 1⟩ offen nein = offen := by decide
+example : bergfuehrerEntzug ⟨2014, 6, 1⟩ ja ja = offen := by decide
+
+/-- Beispiel (Rad, Vortag des 15. Geburtstags): die Pflicht besteht noch. -/
+example : helmRad ⟨2011, 6, 2⟩ ⟨2026, 6, 1⟩ true true false = some true := by decide
 
 end AustrianLawLean.NOeSportG.Befugnisse
