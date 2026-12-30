@@ -445,6 +445,7 @@ import AustrianLawLean.Alltagsfristen.GutsAngG
 import AustrianLawLean.Alltagsfristen.HEG
 import AustrianLawLean.Alltagsfristen.IO
 import AustrianLawLean.Alltagsfristen.KKBBG
+import AustrianLawLean.Alltagsfristen.KrntLPMG
 import AustrianLawLean.Alltagsfristen.KSchG
 import AustrianLawLean.Alltagsfristen.KtnStrG
 import AustrianLawLean.Alltagsfristen.MRG
@@ -465,6 +466,7 @@ import AustrianLawLean.Alltagsfristen.Uebersicht
 import AustrianLawLean.Alltagsfristen.UrhG
 import AustrianLawLean.Alltagsfristen.VbgLDBG
 import AustrianLawLean.Alltagsfristen.VfGG
+import AustrianLawLean.Alltagsfristen.VlbgPflSchG
 import AustrianLawLean.Alltagsfristen.VwGG
 import AustrianLawLean.Alltagsfristen.ZPO
 import AustrianLawLean.Alltagsfristen.ZPOASRUN
@@ -1098,6 +1100,7 @@ import AustrianLawLean.Betraege.ASVG51d
 import AustrianLawLean.Betraege.ASVGLuecken
 import AustrianLawLean.Betraege.BgldJagdG
 import AustrianLawLean.Betraege.EUVollstrAHG
+import AustrianLawLean.Betraege.GebAG
 import AustrianLawLean.Betraege.PatientenEntschaedigung
 import AustrianLawLean.Betraege.RPflG
 import AustrianLawLean.Betraege.Uebersicht
@@ -4492,6 +4495,7 @@ import AustrianLawLean.Meldepflichten.ASVG16
 import AustrianLawLean.Meldepflichten.BgldJagdG
 import AustrianLawLean.Meldepflichten.SchFG
 import AustrianLawLean.Meldepflichten.Uebersicht
+import AustrianLawLean.Meldepflichten.VlbgPflSchG
 import AustrianLawLean.MilStG.Strafrahmen
 import AustrianLawLean.MinBestG.Ergaenzungssteuer
 import AustrianLawLean.MinStG.Agrardiesel

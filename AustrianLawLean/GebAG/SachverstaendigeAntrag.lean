@@ -103,7 +103,16 @@ def inkraftVierWochen : Tag := tagNr 2022 7 1
 
 /-- **§ 38 Abs 1 mit § 67:** Ist der Antrag rechtzeitig? `abschluss` ist der Tag des Abschlusses der Tätigkeit. Vier Wochen ab dem 1. 7. 2022,
     davor 14 Tage; Verschiebung des Endes wie in `GebAG.Frist`. Im Frühjahr 2020 bis zum späteren der Enden nach § 1 (Neubeginn) und § 2 (Hemmung) 1. COVID-19-JuBG `offen`. `none`: vor 2008 oder
-    unmögliche Eingabe. -/
+    unmögliche Eingabe.
+
+@key 10002337/p38/abs1/satz1
+@key 10002337/p67/t1
+@nicht-modelliert 10002337/p38/abs1/satz2: Zahl der Ausfertigungen: Formvorschrift ohne eigene Rechtsfolge in diesem Paragraphen
+@nicht-modelliert 10002337/p38/abs1/satz3: Belehrungspflicht des Gerichts, kein Anspruch und keine Frist
+@nicht-modelliert 10002337/p38/abs1/satz4: nur die Klarstellung, dass es keine Anwaltsunterschrift braucht
+@nicht-modelliert 10002337/p38/abs2: Bescheinigungspflicht, eine Beweisfrage im Einzelfall
+@nicht-modelliert 10002337/p38/abs3: Belehrungspflicht des Gerichts in der Ladung
+@nicht-modelliert 10002337/p39/abs1: Zuständigkeit für die Bestimmung, Vorschuss und Aufforderung zur Äußerung: Befugnisse des Gerichts ohne Rechengröße -/
 def rechtzeitig (k : Fristkalender) (abschluss : Tag) (einbringung : Frist.Einbringung) : Option Wertung :=
   if abschluss < inkraftAntrag then none
   else
@@ -135,7 +144,12 @@ def inkraftAeusserung : Tag := tagNr 2009 4 1
 def inkraftRechtsmittel : Tag := tagNr 2009 7 1
 
 /-- **§ 39 Abs 1a Satz 2:** Eine schriftlich eingeräumte Äußerungsfrist unter sieben Tagen ist zu kurz. Ab sieben Tagen ist sie nicht schon deshalb
-    angemessen (im Regelfall 14): `offen` bis 13 Tage, ab 14 `ja`. `none` vor dem 1. 4. 2009. -/
+    angemessen (im Regelfall 14): `offen` bis 13 Tage, ab 14 `ja`. `none` vor dem 1. 4. 2009.
+
+@key 10002337/p39/abs1a/satz2
+@nicht-modelliert 10002337/p39/abs1a/satz1: Anhörungsrecht der Parteien; die Frist regelt Satz 2
+@nicht-modelliert 10002337/p39/abs3: das Gericht „kann“ ohne Beschluss auszahlen oder auf den Antrag verweisen; Ermessen und Nachholung des Beschlusses
+@nicht-modelliert 10002337/p39/abs4: Folgen nachträglicher Verfahrenshilfe (Aufhebung, neue Geltendmachung binnen 14 Tagen ab Aufforderung); das Fristende ist hier nicht berechnet -/
 def aeusserungsfristAusreichend (stichtag : Tag) (tage : Nat) : Option Wertung :=
   if stichtag < inkraftAeusserung then none
   else some (if tage < 7 then .nein else if tage < 14 then .offen else .ja)
@@ -152,7 +166,9 @@ def aufEuro (cent : Nat) : Nat := (cent + 50) / 100 * 100
 
 /-- **§ 39 Abs 2 je nach Zeit:** kaufmännisch auf volle Euro für Tätigkeiten ab dem 1. 7. 2022 (§ 69a Abs 4); für ältere Tätigkeiten auf volle
     Euro abgerundet, wenn der Anspruch ab dem 1. 1. 2011 geltend gemacht wird (Art 39 BGBl. I Nr. 111/2010, `NOR40124522`); davor `none` (nicht
-    modelliert: die Fassung ab April 2009 rundete auf volle 10 Cent auf). -/
+    modelliert: die Fassung ab April 2009 rundete auf volle 10 Cent auf).
+
+@key 10002337/p39/abs2 -/
 def gebuehrenRundung (taetigkeit geltendmachung : Tag) (cent : Nat) : Option Nat :=
   if inkraftVierWochen ≤ taetigkeit then some (aufEuro cent)
   else if inkraftAbrunden ≤ geltendmachung then some (cent / 100 * 100)
@@ -173,7 +189,15 @@ example : aufEuro 1049 = 1000 ∧ aufEuro 1050 = 1100 := by decide
 /-- **§ 40 Abs 1 Z 3:** Ist der Revisor Partei der Gebührenbestimmung (in Zivil- und Strafsachen)? Nein, wenn die Gebühr ganz aus einem erlegten
     Vorschuss bezahlt werden kann, wirksam auf Auszahlung aus Amtsgeldern verzichtet ist oder der verzeichnete Betrag die Grenze nicht übersteigt
     (300 Euro seit 1. 9. 2013, davor 200 Euro). `antrag` ist der Tag, an dem der Anspruch geltend gemacht wird (Art XIV Abs 3 BGBl. I Nr. 30/2009; für den Wechsel
-    2013 **Lesart**); `none` vor dem 1. 4. 2009. -/
+    2013 **Lesart**); `none` vor dem 1. 4. 2009.
+
+@key 10002337/p40/abs1/z3
+@nicht-modelliert 10002337/p40/abs1/satz1: Zustellpflicht des Gerichts
+@nicht-modelliert 10002337/p40/abs1/satz2: Einleitung der Aufzählung; die Stellung als Partei ist beim Rechtsmittel Eingabe
+@nicht-modelliert 10002337/p40/abs1/z1: in Zivilsachen die Verfahrensparteien: die Stellung ist Eingabe
+@nicht-modelliert 10002337/p40/abs1/z2: in Strafsachen Anklagevertretung und Beschuldigte: die Stellung ist Eingabe
+@nicht-modelliert 10002337/p40/abs1/z4: die Sachverständigen selbst: die Stellung ist Eingabe
+@nicht-modelliert 10002337/p40/abs2: Zustellung des Vorschussbeschlusses nur an die Sachverständigen -/
 def revisorPartei (antrag : Tag) (ausVorschussGedeckt verzichtet : Bool) (verzeichnetCent : Nat) : Option Bool :=
   if antrag < tagNr 2009 4 1 then none
   else
@@ -181,7 +205,13 @@ def revisorPartei (antrag : Tag) (ausVorschussGedeckt verzichtet : Bool) (verzei
     some (!ausVorschussGedeckt && !verzichtet && decide (grenze < verzeichnetCent))
 
 /-- **§ 52 Abs 2:** Im Ermittlungsverfahren hat der Revisor Gelegenheit zur Äußerung, wenn mehr als 300 Euro verzeichnet sind. `none` vor dem
-    1. 9. 2013. -/
+    1. 9. 2013.
+
+@key 10002337/p52/abs2/satz1
+@nicht-modelliert 10002337/p52/abs1: Verweis: die Staatsanwaltschaft tritt an die Stelle des Gerichts
+@nicht-modelliert 10002337/p52/abs2/satz2: Befugnis zur Aufforderung, ohne gesetzliche Frist
+@nicht-modelliert 10002337/p52/abs3: Verfahrensgang nach der Äußerung: Anordnung der Auszahlung oder Antrag an das Gericht
+@nicht-modelliert 10002337/p52/abs4: Vorschuss auf Antrag nach Ermessen („kann“) -/
 def revisorAeusserungStA (antrag : Tag) (verzeichnetCent : Nat) : Option Bool :=
   if antrag < tagNr 2013 9 1 then none else some (decide (30000 < verzeichnetCent))
 
@@ -203,7 +233,11 @@ inductive Rechtsmittelwerber where
   deriving DecidableEq, Repr
 
 /-- **§ 41 Abs 1 Satz 1:** Steht das Rechtsmittel zu? Der Revisor nur, wenn sie im § 40 genannt sind und der Betrag, dessen Aberkennung beantragt wird, 50 Euro übersteigt.
-    `beschluss`: Tag der Entscheidung; `none` vor dem 1. 7. 2009. -/
+    `beschluss`: Tag der Entscheidung; `none` vor dem 1. 7. 2009.
+
+@key 10002337/p41/abs1/satz1
+@nicht-modelliert 10002337/p41/abs2: Rechtsmittel gegen den Vorschussbeschluss: nur gegen die Abweisung und nur durch die Sachverständigen; Vorschüsse sind nicht modelliert
+@nicht-modelliert 10002337/p41/abs3: Protokollarform ohne Anwalt und kein Kostenersatz -/
 def rechtsmittelZusteht (beschluss : Tag) (w : Rechtsmittelwerber) : Option Bool :=
   if beschluss < inkraftRechtsmittel then none
   else some (match w with
@@ -223,7 +257,9 @@ inductive Gebuehrenverfahren where
 /-- **§ 41 Abs 1 Satz 1:** Letzter Tag der 14 Tage ab der Zustellung an den Werber. Im Zivilprozess mit der Hemmung nach § 222 ZPO (15. 7. bis
     17. 8. und 24. 12. bis 6. 1.) samt Ausnahmen; Unterbrechung im Frühjahr 2020 nach § 1 1. COVID-19-JuBG. Für Strafsachen ohne Hemmung mit der
     Verschiebung des § 126 Abs 2 ZPO (**Lesart**); für das Frühjahr 2020 dort `none` (eigene Verordnung). `none` für Zustellungen vor dem
-    1. 7. 2009. -/
+    1. 7. 2009.
+
+@key 10002337/p41/abs1/satz3 -/
 def rechtsmittelEnde (k : Fristkalender) (v : Gebuehrenverfahren) (zustellung : Tag) : Option Tag :=
   if zustellung < inkraftRechtsmittel then none
   else
@@ -234,7 +270,9 @@ def rechtsmittelEnde (k : Fristkalender) (v : Gebuehrenverfahren) (zustellung : 
     | .strafsache =>
         if Grundlagen.GerichtsfristFruehjahr2020.unterbrochen zustellung (ende zustellung) then none else some (ende zustellung)
 
-/-- **§ 41 Abs 1 Satz 2:** Ist die Rechtsmittelschrift den Personen des § 40 Abs 1 zuzustellen (dann Beantwortung binnen 14 Tagen)? -/
+/-- **§ 41 Abs 1 Satz 2:** Ist die Rechtsmittelschrift den Personen des § 40 Abs 1 zuzustellen (dann Beantwortung binnen 14 Tagen)?
+
+@key 10002337/p41/abs1/satz2 -/
 def schriftZustellen (beschluss : Tag) (beantragterBetragCent : Nat) : Option Bool :=
   if beschluss < inkraftRechtsmittel then none else some (decide (30000 < beantragterBetragCent))
 
@@ -261,9 +299,17 @@ example : rechtsmittelEnde Frist.kal (.zivil .gewoehnlich) (tagNr 2026 12 7) = s
 /-! ## § 42 Abs 3 -/
 
 /-- **§ 42 Abs 3:** Was der Sachverständige zurückzuzahlen hat: das über der rechtskräftig bestimmten Gebühr Gezahlte (vorzeitige Zahlung oder
-    Vorschuss). Die Frist in der Aufforderung beträgt 14 Tage. -/
+    Vorschuss). Die Frist in der Aufforderung beträgt 14 Tage.
+
+@key 10002337/p42/abs3/satz1
+@nicht-modelliert 10002337/p42/abs1: wer die Gebühr zahlt und wann: Ausspruch des Gerichts mit Verweis auf § 2 GEG, Rekurs ohne eigene Frist, Auszahlung nach Rechtskraft
+@nicht-modelliert 10002337/p42/abs2: Nachzahlung des Mehrbetrags: Differenz ohne weitere Bedingung
+@nicht-modelliert 10002337/p42/abs3/satz3: Einbringung nach den Vorschriften über Gerichtsgebühren -/
 def zurueckzuzahlen (gezahltCent bestimmtCent : Nat) : Nat := gezahltCent - bestimmtCent
 
+/-- Stellen.
+
+@key 10002337/p42/abs3/satz2 -/
 def rueckzahlungsfristTage : Nat := 14
 
 /-- Zurückzahlen und bestimmte Gebühr ergeben bei Überzahlung das Gezahlte. -/

@@ -71,13 +71,24 @@ inductive Umwelt where
   | a | b | c | d | e
   deriving DecidableEq, Repr
 
-/-- Höchstbetrag der Geldstrafe in Cent nach § 13 Abs 2. Nur lit b kennt den Wiederholungsfall (3.500 auf 7.000 Euro). -/
+/-- Höchstbetrag der Geldstrafe in Cent nach § 13 Abs 2. Nur lit b kennt den Wiederholungsfall (3.500 auf 7.000 Euro).
+
+@key 10000134/p13/abs1
+@key 10000134/p13/abs2
+@nicht-modelliert 10000134/p13/abs3: Versuchsstrafbarkeit ohne eigenen Strafrahmen
+@nicht-modelliert 10000134/p13/abs4: entfallen
+@nicht-modelliert 10000134/p13/abs5: entfallen
+@nicht-modelliert 10000134/p13/abs6: Verfall kann erklärt werden: Ermessen nach § 17 VStG
+@nicht-modelliert 10000134/p13/abs7: Informationspflicht der Behörden an die Landesregierung -/
 def hoechstbetrag1 (p : Punkt) (wiederholt : Bool) : Nat :=
   match p with
   | .b => if wiederholt then 700000 else 350000
   | _ => 250000
 
-/-- Höchstbetrag der Geldstrafe in Cent nach § 13 Abs 2b: lit a 15.000 Euro, lit b bis e 35.000 Euro. -/
+/-- Höchstbetrag der Geldstrafe in Cent nach § 13 Abs 2b: lit a 15.000 Euro, lit b bis e 35.000 Euro.
+
+@key 10000134/p13/abs2a
+@key 10000134/p13/abs2b -/
 def hoechstbetragUmwelt : Umwelt → Nat
   | .a => 1500000
   | _ => 3500000

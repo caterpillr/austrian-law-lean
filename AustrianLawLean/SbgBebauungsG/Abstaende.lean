@@ -121,7 +121,18 @@ def grenzabstandReicht (abstandCm hoeheCm breiteCm : Nat) : Bool :=
   decide (400 ≤ abstandCm) && decide (3 * hoeheCm ≤ 4 * abstandCm + 2 * breiteCm)
 
 /-- Das Ergebnis für den Abstand zur Grundgrenze (Abs 3). Vor dem Beginn der Fassung, bei Bebauungsplan und bei einer Front
-    gegen eine Verkehrsfläche ist die Antwort `offen`. -/
+    gegen eine Verkehrsfläche ist die Antwort `offen`.
+
+@key 10000162/p25/abs3/satz2
+@key 10000162/p25/abs3/satz3
+@nicht-modelliert 10000162/p25/abs1: Ziele der Lage der Bauten (Besonnung, Belichtung), ohne Maß
+@nicht-modelliert 10000162/p25/abs2: Vorrang des Bebauungsplans und größerer Abstände anderer Vorschriften: dann ist die Antwort offen (Eingabe)
+@nicht-modelliert 10000162/p25/abs3/satz1: an der Verkehrsfläche gilt die Baufluchtlinie oder Baulinie aus dem Plan; dafür ist die Antwort offen
+@nicht-modelliert 10000162/p25/abs3/satz4: welche Traufe von bloß geringfügiger Länge ist, ist eine Wertung; die maßgebliche Höhe ist Eingabe
+@nicht-modelliert 10000162/p25/abs4: Abstand zwischen zwei Bauten: braucht die Grenzabstände beider, die Gruppen nach § 58 ROG 2009 (nicht gelesen) und die Verwendungsart
+@nicht-modelliert 10000162/p25/abs6: Grenze des Planungsgebietes bei Bebauungsplänen; die Lage aus dem Plan ist nicht Teil der Eingaben
+@nicht-modelliert 10000162/p25/abs7: Ortsbild, Betriebs- und Sonderbauten nach der Widmung: ob eine Ausnahme vorliegt, ist Eingabe
+@nicht-modelliert 10000162/p25/abs8: Ausnahme durch Bescheid nach Wertungen (unbillige Härte, Beeinträchtigung, Vorteil); ihr Vorliegen ist Eingabe -/
 def grenzabstand (v : Grenzfall) : Ergebnis :=
   if v.stichtag.lt fassungBeginn then .offen
   else if v.bebauungsplanRegelt || v.gegenVerkehrsflaeche then .offen
@@ -135,7 +146,11 @@ def grenzabstand (v : Grenzfall) : Ergebnis :=
     Bewilligung möglich (Satz 2: wenn der Bau anderswo nicht errichtet werden kann); das Modell gibt dafür `nurMitBewilligung` und
     prüft die Voraussetzungen des Satzes 2 nicht. Der Bebauungsplan, eine andere Vorschrift (Satz 3, größerer Abstand) und die
     Ausnahmen nach Abs 7 (`ausnahme`) gehen vor. Ob der Bau oder Teil unterirdisch ist, wird vor dem Aufruf nach der Bauführung festgestellt (VwGH
-    Ra 2025/06/0197). -/
+    Ra 2025/06/0197).
+
+@key 10000162/p25/abs5/satz1
+@key 10000162/p25/abs5/satz2
+@nicht-modelliert 10000162/p25/abs5/satz3: ein größerer Abstand kann vorgeschrieben werden: Ermessen der Behörde ohne Maß -/
 def unterirdisch (stichtag : Datum) (anderesRegelt : Bool) (ausnahme : Wertung) (abstandCm : Nat) : Ergebnis :=
   if stichtag.lt fassungBeginn then .offen
   else if anderesRegelt then .offen
@@ -178,7 +193,10 @@ structure Nebenanlage where
 
 /-- Darf die Nebenanlage nach Abs 7a im seitlichen Mindestabstand oder vor der Baufluchtlinie stehen? `ja`: Abs 7a erlaubt es.
     `nein`: Abs 7a erlaubt es nicht (die Abstände nach Abs 3 gelten dann weiter). `offen`: nicht zu Wohnbauten, vor dem Beginn der
-    Fassung, oder die Nebenanlage gehört zu einer anderen Regel (Abs 7b). -/
+    Fassung, oder die Nebenanlage gehört zu einer anderen Regel (Abs 7b).
+
+@key 10000162/p25/abs7a
+@nicht-modelliert 10000162/p25/abs7b: sinngemäße Anwendung auf Fahrrad-Abstellplätze anderer Bauten; dafür ist die Antwort offen -/
 def nebenanlageDarf (v : Nebenanlage) : Wertung :=
   if v.stichtag.lt fassungBeginn then .offen
   else if !v.zuWohnbau then .offen

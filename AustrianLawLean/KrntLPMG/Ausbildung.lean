@@ -30,7 +30,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 Die Fassung seit 18. Oktober 2019 (RIS, § 6 `LKT40013311`) hat diese Absätze. Vor diesem Tag galten frühere Fassungen
-(2014 und 2012, nicht modelliert); die Funktion `neuausstellungAm` gibt dafür `none` aus. Für § 6 nennt die Versionsliste des RIS
+(2014 und 2012, nicht modelliert); `neuausstellungAm` und `verlaengerungAbs9` geben dafür `none` aus. Für § 6 nennt die Versionsliste des RIS
 keine spätere Fassung; das ist die Annahme des Moduls für Abs 9 und 9a.
 
 ## Lesarten und Annahmen
@@ -64,7 +64,7 @@ keine spätere Fassung; das ist die Annahme des Moduls für Abs 9 und 9a.
 
 ## Nicht modelliert
 
-* **Abs 1 bis 3 (Tätigkeiten, Anwendungen unter Aufsicht, Voraussetzungen der Fachkenntnis):** nur die Verlässlichkeit und die Fristen sind
+* **Abs 1 bis 3 (Tätigkeiten, Anwendungen unter Aufsicht, Voraussetzungen der Fachkenntnis):** nur Verlässlichkeit, Dauer und Fristen sind
   hier modelliert. Die Nachweise des Abs 3 sind Eingabe.
 * **Abs 1a (Anerkennung der Bescheinigungen anderer Länder):** nicht modelliert.
 * **Abs 5 (Nachweis durch schriftliche Erklärung, Fortbildung bei jedem weiteren Antrag):** nicht modelliert.
@@ -112,7 +112,26 @@ def Verlaesslichkeit.litB (v : Verlaesslichkeit) : Option Wertung :=
     let innen := (v.bestrafungen.filter (fun d => innerhalbFuenfJahre d v.pruefTag)).length
     if 2 ≤ innen then some (Wertung.und .ja v.nichtUnverhaeltnismaessig) else some .nein
 
-/-- Nicht verlässlich nach § 6 Abs 4 (`ja`), verlässlich (`nein`), offen. `none` bei einem Tag nach dem Prüftag. -/
+/-- Nicht verlässlich nach § 6 Abs 4 (`ja`), verlässlich (`nein`), offen. `none` bei einem Tag nach dem Prüftag.
+
+@key 10000134/p6/abs2/litb
+@key 10000134/p6/abs4
+@nicht-modelliert 10000134/p6/abs1: Pflicht zur Bescheinigung und Verwendung unter Aufsicht; wer sie braucht, behandelt dieses Modul nicht (nur Verlässlichkeit, Ausstellung und Fristen)
+@nicht-modelliert 10000134/p6/abs1a: Bescheinigungen anderer Länder gelten bis zum Ablauf; bei Entziehungsgründen Verbot durch Bescheid
+@nicht-modelliert 10000134/p6/abs2/satz1: Ausstellung auf Antrag; geprüft wird die Verlässlichkeit, die Kenntnisse sind Tatsache
+@nicht-modelliert 10000134/p6/abs2/lita: Kenntnisse nach den Nachweisen des Abs 3, die Tatsachen sind
+@nicht-modelliert 10000134/p6/abs3: Liste der Nachweise; ob einer vorliegt, ist eine Tatsache
+@nicht-modelliert 10000134/p6/abs5: Beilagen zum Antrag: Formvorschrift
+@nicht-modelliert 10000134/p6/abs6: Veranstalter und Inhalt der Ausbildungskurse
+@nicht-modelliert 10000134/p6/abs7/satz2: Genehmigung des Lehrplans durch die Landesregierung
+@nicht-modelliert 10000134/p6/abs7/satz3: Verordnungsermächtigung zur Gleichwertigkeit
+@nicht-modelliert 10000134/p6/abs7/satz4: Anhörung vor der Verordnung
+@nicht-modelliert 10000134/p6/abs8: Anerkennung von Ausbildungen nach dem K-BQAG, nicht gelesen
+@nicht-modelliert 10000134/p6/abs9/satz3: Veranstalter und Inhalt der Fortbildungskurse
+@nicht-modelliert 10000134/p6/abs9/satz4: sinngemäße Geltung der Abs 6 bis 8 für Fortbildungskurse
+@nicht-modelliert 10000134/p6/abs10: Entziehung durch Bescheid und Rückgabe
+@nicht-modelliert 10000134/p6/abs11: Verordnungsermächtigung zur Zuständigkeit
+@nicht-modelliert 10000134/p6/abs12: kostendeckendes Kursentgelt ohne Betrag -/
 def Verlaesslichkeit.unverlaesslich (v : Verlaesslichkeit) : Option Wertung :=
   match v.litA, v.litB with
   | some a, some b => some (Wertung.oder a b)
@@ -144,28 +163,56 @@ example : innerhalbFuenfJahre ⟨2021, 12, 29⟩ ⟨2026, 12, 29⟩ = true := by
 /-- Einen Tag früher liegt sie nicht mehr darin. -/
 example : innerhalbFuenfJahre ⟨2021, 12, 28⟩ ⟨2026, 12, 29⟩ = false := by decide
 
-/-- Verlängerung nach § 6 Abs 9 (Teilnahme nachgewiesen, mindestens fünf Stunden, nicht mehr als vier Jahre vor Ablauf absolviert).
-    `ja`: die Bescheinigung verlängert sich kraft Gesetzes. Ohne einen solchen Kurs: `offen` (der Text nennt für diesen Weg keine
-    Folge der Nichterfüllung). Die Entziehung nach Abs 10 ist nicht modelliert. -/
-def verlaengerungAbs9 (ablauf teilnahme : Datum) (stunden : Nat) : Wertung :=
-  if 5 ≤ stunden && Datum.le teilnahme ablauf && Datum.le ablauf (teilnahme.plusJahre 4) then .ja
-  else .offen
+/-- § 6 Abs 7 Satz 1: Ein Ausbildungskurs muss mindestens 20 Stunden dauern.
+
+@key 10000134/p6/abs7/satz1 -/
+def ausbildungskursDauerReicht (stunden : Nat) : Bool := 20 ≤ stunden
+
+example : ausbildungskursDauerReicht 20 = true ∧ ausbildungskursDauerReicht 19 = false := by decide
+
+/-- § 6 Abs 9 Satz 1: Die erste Bescheinigung gilt sechs Jahre; das Ende ist als Jahrestag gerechnet (**Annahme**, siehe Kopf).
+
+@key 10000134/p6/abs9/satz1 -/
+def ablaufErstmalig (ausstellung : Datum) : Datum := ausstellung.plusJahre 6
+
+example : ablaufErstmalig ⟨2027, 3, 10⟩ = ⟨2033, 3, 10⟩ ∧ ablaufErstmalig ⟨2028, 2, 29⟩ = ⟨2034, 2, 28⟩ := by decide
+
+/-- Verlängerung nach § 6 Abs 9 Satz 2: Teilnahme an einem Fortbildungskurs, nachgewiesen (`nachgewiesen`), mindestens fünf Stunden, nicht
+    mehr als vier Jahre vor Ablauf absolviert. `ja`: die Bescheinigung verlängert sich kraft Gesetzes. Ohne einen solchen Kurs: `offen` (der
+    Text nennt für diesen Weg keine Folge der Nichterfüllung). Die Entziehung nach Abs 10 ist nicht modelliert. `none` vor der Fassung seit
+    18. 10. 2019 (`stichtag`).
+
+@key 10000134/p6/abs9/satz2 -/
+def verlaengerungAbs9 (stichtag ablauf teilnahme : Datum) (stunden : Nat) (nachgewiesen : Bool) : Option Wertung :=
+  if Datum.le geltungsbeginn stichtag then
+    some (if nachgewiesen && decide (5 ≤ stunden) && Datum.le teilnahme ablauf && Datum.le ablauf (teilnahme.plusJahre 4) then .ja
+      else .offen)
+  else none
 
 /-- Beispiel: Kurs drei Jahre vor Ablauf, sechs Stunden: die Bescheinigung verlängert sich. -/
-example : verlaengerungAbs9 ⟨2030, 6, 1⟩ ⟨2027, 6, 1⟩ 6 = .ja := by decide
+example : verlaengerungAbs9 ⟨2027, 7, 1⟩ ⟨2030, 6, 1⟩ ⟨2027, 6, 1⟩ 6 true = some .ja := by decide
 
-/-- Beispiel: Kurs nach dem Ablauf: offen (der Text sagt „vor Ablauf“). -/
-example : verlaengerungAbs9 ⟨2030, 6, 1⟩ ⟨2030, 7, 1⟩ 6 = .offen := by decide
-
-/-- Beispiel: vier Stunden genügen nicht. -/
-example : verlaengerungAbs9 ⟨2030, 6, 1⟩ ⟨2027, 6, 1⟩ 4 = .offen := by decide
+/-- Beispiel: ohne Nachweis, mit vier Stunden oder nach dem Ablauf: offen. -/
+example : verlaengerungAbs9 ⟨2027, 7, 1⟩ ⟨2030, 6, 1⟩ ⟨2027, 6, 1⟩ 6 false = some .offen ∧
+    verlaengerungAbs9 ⟨2027, 7, 1⟩ ⟨2030, 6, 1⟩ ⟨2027, 6, 1⟩ 4 true = some .offen ∧
+    verlaengerungAbs9 ⟨2027, 7, 1⟩ ⟨2030, 6, 1⟩ ⟨2030, 7, 1⟩ 6 true = some .offen := by decide
 
 /-- Beispiel: genau vier Jahre vor Ablauf genügt, ein Tag mehr nicht. -/
-example : verlaengerungAbs9 ⟨2030, 6, 1⟩ ⟨2026, 6, 1⟩ 5 = .ja ∧ verlaengerungAbs9 ⟨2030, 6, 1⟩ ⟨2026, 5, 31⟩ 5 = .offen := by decide
+example : verlaengerungAbs9 ⟨2027, 7, 1⟩ ⟨2030, 6, 1⟩ ⟨2026, 6, 1⟩ 5 true = some .ja ∧
+    verlaengerungAbs9 ⟨2027, 7, 1⟩ ⟨2030, 6, 1⟩ ⟨2026, 5, 31⟩ 5 true = some .offen := by decide
+
+/-- Beispiel: Ein Kurs am Tag des Ablaufs zählt noch. -/
+example : verlaengerungAbs9 ⟨2027, 7, 1⟩ ⟨2030, 6, 1⟩ ⟨2030, 6, 1⟩ 6 true = some .ja := by decide
+
+/-- Am Tag vor dem Beginn der Fassung wird nichts gesagt. -/
+example : verlaengerungAbs9 ⟨2019, 10, 17⟩ ⟨2022, 1, 1⟩ ⟨2019, 1, 1⟩ 6 true = none ∧
+    verlaengerungAbs9 ⟨2019, 10, 18⟩ ⟨2022, 1, 1⟩ ⟨2019, 1, 1⟩ 6 true = some .ja := by decide
 
 /-- Neuausstellung nach Ablauf (§ 6 Abs 9a): Antrag nach dem Ablauf, Kurs mit mindestens fünf Stunden, nicht mehr als zwei Jahre
     vor dem Antrag, und Verlässlichkeit (Abs 2 lit b, Eingabe). Ein Antrag vor dem Ablauf oder ein Kurs nach dem Antrag: `offen`.
-    `nein` heißt nur: dieser Weg ist nicht offen. -/
+    `nein` heißt nur: dieser Weg ist nicht offen.
+
+@key 10000134/p6/abs9a -/
 def neuausstellung (ablauf antrag teilnahme : Datum) (stunden : Nat) (verlaesslich : Wertung) : Wertung :=
   if !(Datum.lt ablauf antrag) then .offen
   else if !(Datum.le teilnahme antrag) then .offen

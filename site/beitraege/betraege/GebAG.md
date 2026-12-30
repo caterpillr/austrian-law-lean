@@ -1,0 +1,3 @@
+## Arbeit und Versicherung
+| Dolmetschen bei Gericht in Strafsachen und anderen Tariffällen: erste, zweite und jede weitere halbe Stunde, ohne Zuschläge | 40 €, dann 30 €, dann je 25 € | unverändert | [§ 54 GebAG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40238971/NOR40238971.html) · [Modell](AustrianLawLean/GebAG/Dolmetscher.lean) |
+| Sachverständigengutachten samt Gebührenantrag elektronisch an das Gericht senden; jede weitere notwendige Sendung | 13,20 €, je weitere 2,30 € | unverändert | [§ 31 GebAG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40214135/NOR40214135.html) · [Modell](AustrianLawLean/GebAG/Sachverstaendige.lean) |

@@ -50,6 +50,10 @@ Nr. 430/2023. Frühere Fassungen des § 54 (ab 1. 7. 2014 und davor) sind nicht 
 Die festen Gebühren des § 54 gelten, wenn nach Tarif zu bestimmen ist (Eingabe `nachTarif`, etwa in Strafsachen). Sonst, etwa im Zivilprozess
 ohne Verfahrenshilfe bei Verzicht auf Amtsgelder, gilt der Rahmen des § 53 Abs 1 Z 1.
 
+Die Rahmenprüfungen (`zeilensatzImRahmen`, `stundensatzImRahmen`) nehmen dafür `nachTarif` (dann `none`) und `abschlag`: Wird in einem
+Tarifverfahren eine nicht tarifierte Leistung bemessen, gilt der Rahmen zu 80 vH (§ 34 Abs 2 Satz 2 sinngemäß, § 53 Abs 1). Der Mindestsatz
+des § 34 Abs 1 (29 Euro, vor 2024 20 Euro) bindet beim Stundensatz auch bei nachgewiesenen anderen Einkünften.
+
 ## Rechtsprechung
 
 Abgefragt am 29. 12. 2026 (`ris.py judikatur "GebAG §54"`: beim VwGH 12 Treffer, die ersten zehn gelesen; beim OGH und den Gerichten zweiter
@@ -134,7 +138,19 @@ def dolmetschHundertstel (z : Zuziehung) : Nat :=
   if z.erschwerteZeit then h / 100 * 130 else h
 
 /-- **Die Gebühr in Cent**, kaufmännisch auf volle Euro (§ 39 Abs 2), samt 12 Euro je Rückübersetzung ohne Zuschläge. `none` vor dem 1. 7. 2022 und wenn nicht nach Tarif
-    zu bestimmen ist (dann der Rahmen des § 53 Abs 1 Z 1). -/
+    zu bestimmen ist (dann der Rahmen des § 53 Abs 1 Z 1).
+
+@key 10002337/p54/abs1/z2
+@key 10002337/p54/abs2
+@key 10002337/p54/abs3
+@key 10002337/p69a/abs4
+@nicht-modelliert 10002337/p54/abs5: Verweis auf die Gebühr für Aktenstudium des § 36, die im Modul der Sachverständigen berechnet wird
+@nicht-modelliert 10002337/p53/abs1/satz1: Verweis auf die Bestimmungen für Sachverständige, die in den Modulen Sachverstaendige und SachverstaendigeAntrag stehen
+@nicht-modelliert 10002337/p53/abs1/z2: der Anspruch kann auch schon am Ende jedes Verhandlungstages geltend gemacht werden: eine zusätzliche Möglichkeit ohne eigene Frist
+@nicht-modelliert 10002337/p53/abs2: Begriffsbestimmung (Dolmetscher umfasst Übersetzer); Satz 2 ist die Anmerkung zum Betrag
+@nicht-modelliert 10002337/p69a/abs1: Inkrafttreten der Änderungen von 2019; die Funktionen beginnen erst 2022 oder später
+@nicht-modelliert 10002337/p69a/abs2: Übergang für die Änderungen von 2019; die Funktionen beginnen erst 2022 oder später
+@nicht-modelliert 10002337/p69a/abs3: betrifft Gebühren nach § 43 (Ärzte), nicht diese Module -/
 def dolmetschGebuehr (z : Zuziehung) : Option Nat :=
   if z.tag < inkraftFassung ∨ z.nachTarif = false then none
   else some ((dolmetschHundertstel z + 5000) / 10000 * 100 + z.rueckuebersetzungen * 1200)
@@ -192,7 +208,10 @@ theorem dolmetschen_monoton (z : Zuziehung) (n : Nat) :
 /-! ## § 54 Abs 1 Z 1, Abs 4: Übersetzung und Überprüfung -/
 
 /-- **§ 54 Abs 1 Z 1 lit a und b, Abs 3:** 1,50 Euro je Zeile, mindestens 20 Euro je Auftrag, 4 Euro je Beurkundung, in erschwerter Zeit 30 vH
-    mehr; in Cent, kaufmännisch auf volle Euro. Ohne Zeile keine Übersetzung. `none` vor dem 1. 7. 2022. -/
+    mehr; in Cent, kaufmännisch auf volle Euro. Ohne Zeile keine Übersetzung. `none` vor dem 1. 7. 2022.
+
+@key 10002337/p54/abs1/satz1
+@key 10002337/p54/abs1/z1 -/
 def uebersetzungsGebuehr (tag : Tag) (nachTarif : Bool) (zeilen beurkundungen : Nat) (erschwerteZeit : Bool) : Option Nat :=
   if tag < inkraftFassung ∨ nachTarif = false then none
   else
@@ -206,7 +225,9 @@ example : uebersetzungsGebuehr (tagNr 2026 1 1) true 100 0 false = some 15000 �
     uebersetzungsGebuehr (tagNr 2022 6 30) true 100 0 false = none ∧
     uebersetzungsGebuehr (tagNr 2026 1 1) false 100 0 false = none := by decide
 
-/-- **§ 54 Abs 4:** Überprüfung von Unterlagen ohne schriftliche Übersetzung: 25 Euro je begonnene halbe Stunde. -/
+/-- **§ 54 Abs 4:** Überprüfung von Unterlagen ohne schriftliche Übersetzung: 25 Euro je begonnene halbe Stunde.
+
+@key 10002337/p54/abs4 -/
 def ueberpruefungGebuehr (tag : Tag) (nachTarif : Bool) (minuten : Nat) : Option Nat :=
   if tag < inkraftFassung ∨ nachTarif = false then none else some (halbeStunden minuten * 2500)
 
@@ -215,27 +236,71 @@ example : ueberpruefungGebuehr (tagNr 2026 1 1) true 31 = some 5000 ∧ ueberpru
 
 /-! ## § 53 Abs 1: außerhalb des Tarifs und elektronischer Rechtsverkehr -/
 
-/-- **§ 53 Abs 1 Z 1** gilt nur, soweit nicht nach Tarif zu bestimmen ist (`Sachverstaendige.nachTarif`). Ist der Satz je Zeile zulässig? Ein
-    Satz außerhalb des Rahmens nur mit Nachweis (`offen`). Die Rahmen hat die Verordnung nicht erhöht. -/
-def zeilensatzImRahmen (stichtag : Tag) (nachweisAnderes : Bool) (satzCent : Nat) : Option Wertung :=
-  if stichtag < inkraftFassung then none
-  else some (if 150 ≤ satzCent ∧ satzCent ≤ 210 then .ja else if nachweisAnderes then .offen else .nein)
+/-- **§ 53 Abs 1 Z 1 lit a:** Ist der Satz je Zeile zulässig? `nachTarif`: die Leistung ist nach dem Tarif des § 54 zu entlohnen, dann gilt der
+    Rahmen nicht (`none`). `abschlag`: In einem Tarifverfahren wird eine nicht tarifierte Leistung nach dem Rahmen bemessen und um 20 vH gekürzt
+    (§ 34 Abs 2 Satz 2, sinngemäß); der Rahmen gilt dann zu 80 vH. Ein Satz außerhalb nur mit Nachweis (`offen`). Die Verordnung hat die Rahmen
+    nicht erhöht. `none` vor dem 1. 7. 2022.
 
-/-- Dasselbe für die begonnene Stunde bei Vernehmung oder Verhandlung: 50 bis 150 Euro. Unter 23,20 Euro (29 Euro abzüglich 20 Prozent,
-    § 34 Abs 1 und 2 sinngemäß) hilft auch ein Nachweis nicht. -/
-def stundensatzImRahmen (stichtag : Tag) (nachweisAnderes : Bool) (satzCent : Nat) : Option Wertung :=
-  if stichtag < inkraftFassung then none
-  else some (if 5000 ≤ satzCent ∧ satzCent ≤ 15000 then .ja
-    else if nachweisAnderes && decide (2320 ≤ satzCent) then .offen else .nein)
+@key 10002337/p53/abs1/z1/lita -/
+def zeilensatzImRahmen (stichtag : Tag) (nachTarif abschlag nachweisAnderes : Bool) (satzCent : Nat) : Option Wertung :=
+  if stichtag < inkraftFassung ∨ nachTarif = true then none
+  else
+    let faktor := if abschlag then 4 else 5
+    some (if 150 * faktor ≤ satzCent * 5 ∧ satzCent * 5 ≤ 210 * faktor then .ja else if nachweisAnderes then .offen else .nein)
 
-example : zeilensatzImRahmen (tagNr 2026 1 1) false 150 = some .ja ∧ zeilensatzImRahmen (tagNr 2026 1 1) false 210 = some .ja ∧
-    zeilensatzImRahmen (tagNr 2026 1 1) false 149 = some .nein ∧ zeilensatzImRahmen (tagNr 2026 1 1) false 211 = some .nein ∧
-    zeilensatzImRahmen (tagNr 2026 1 1) true 250 = some .offen ∧ stundensatzImRahmen (tagNr 2026 1 1) false 5000 = some .ja ∧
-    stundensatzImRahmen (tagNr 2026 1 1) false 15000 = some .ja ∧ stundensatzImRahmen (tagNr 2026 1 1) false 4999 = some .nein ∧
-    stundensatzImRahmen (tagNr 2026 1 1) false 15001 = some .nein ∧ stundensatzImRahmen (tagNr 2026 1 1) true 20000 = some .offen ∧
-    zeilensatzImRahmen (tagNr 2022 6 30) false 150 = none ∧ stundensatzImRahmen (tagNr 2022 6 30) false 5000 = none := by decide
+/-- Mindestsatz je begonnene Stunde (§ 34 Abs 1 Satz 2, über § 53 Abs 1): 20 Euro, für Tätigkeiten ab dem 1. 1. 2024 29 Euro. -/
+def mindestsatzStunde (stichtag : Tag) : Nat := if stichtag < Sachverstaendige.inkraftBetraege then 2000 else 2900
 
-/-- **§ 53 Abs 1 Z 3** (ab 2024): 3,30 Euro Erhöhung der ERV-Gebühr je beglaubigter Übersetzung. -/
+/-- **§ 53 Abs 1 Z 1 lit b:** Dasselbe für die begonnene Stunde bei Vernehmung oder Verhandlung: 50 bis 150 Euro. Der Mindestsatz des § 34
+    Abs 1 gilt auch mit Nachweis; mit Abschlag gelten Rahmen und Mindestsatz zu 80 vH. `none` vor dem 1. 7. 2022 oder wenn nach Tarif.
+
+@key 10002337/p53/abs1/z1/litb
+@key 10002337/p53/abs1/z1/satz1
+
+@nicht-modelliert 10002337/p53/abs1/z1/s1: Bemessung nach richterlichem Ermessen nach Zeit, Mühe, Schwierigkeit und Qualifikation; nur der Rahmen ist prüfbar -/
+def stundensatzImRahmen (stichtag : Tag) (nachTarif abschlag nachweisAnderes : Bool) (satzCent : Nat) : Option Wertung :=
+  if stichtag < inkraftFassung ∨ nachTarif = true then none
+  else
+    let faktor := if abschlag then 4 else 5
+    if satzCent * 5 < mindestsatzStunde stichtag * faktor then some .nein
+    else if 5000 * faktor ≤ satzCent * 5 ∧ satzCent * 5 ≤ 15000 * faktor then some .ja
+    else some (if nachweisAnderes then .offen else .nein)
+
+example : zeilensatzImRahmen (tagNr 2026 1 1) false false false 150 = some .ja ∧ zeilensatzImRahmen (tagNr 2026 1 1) false false false 210 = some .ja ∧
+    zeilensatzImRahmen (tagNr 2026 1 1) false false false 149 = some .nein ∧ zeilensatzImRahmen (tagNr 2026 1 1) false false false 211 = some .nein ∧
+    zeilensatzImRahmen (tagNr 2026 1 1) false false true 250 = some .offen ∧
+    zeilensatzImRahmen (tagNr 2026 1 1) false true false 120 = some .ja ∧ zeilensatzImRahmen (tagNr 2026 1 1) false true false 168 = some .ja ∧
+    zeilensatzImRahmen (tagNr 2026 1 1) false true false 119 = some .nein ∧ zeilensatzImRahmen (tagNr 2026 1 1) false true false 169 = some .nein ∧
+    zeilensatzImRahmen (tagNr 2026 1 1) true false false 200 = none ∧ zeilensatzImRahmen (tagNr 2022 6 30) false false false 150 = none := by decide
+
+example : zeilensatzImRahmen (tagNr 2022 7 1) false false false 150 = some .ja ∧
+    stundensatzImRahmen (tagNr 2022 7 1) false false false 5000 = some .ja ∧ mindestsatzStunde (tagNr 2024 1 1) = 2900 := by decide
+
+example : stundensatzImRahmen (tagNr 2026 1 1) false false false 5000 = some .ja ∧
+    stundensatzImRahmen (tagNr 2026 1 1) false false false 15000 = some .ja ∧ stundensatzImRahmen (tagNr 2026 1 1) false false false 4999 = some .nein ∧
+    stundensatzImRahmen (tagNr 2026 1 1) false false false 15001 = some .nein ∧ stundensatzImRahmen (tagNr 2026 1 1) false false true 20000 = some .offen ∧
+    stundensatzImRahmen (tagNr 2026 1 1) false false true 2899 = some .nein ∧ stundensatzImRahmen (tagNr 2026 1 1) false false true 2900 = some .offen ∧
+    stundensatzImRahmen (tagNr 2023 12 31) false false true 2000 = some .offen ∧ stundensatzImRahmen (tagNr 2023 12 31) false false true 1999 = some .nein ∧
+    stundensatzImRahmen (tagNr 2026 1 1) false true false 4000 = some .ja ∧ stundensatzImRahmen (tagNr 2026 1 1) false true false 12000 = some .ja ∧
+    stundensatzImRahmen (tagNr 2026 1 1) false true false 12001 = some .nein ∧ stundensatzImRahmen (tagNr 2026 1 1) false true true 2319 = some .nein ∧
+    stundensatzImRahmen (tagNr 2026 1 1) false true true 2320 = some .offen ∧ stundensatzImRahmen (tagNr 2026 1 1) true false false 6000 = none ∧
+    stundensatzImRahmen (tagNr 2022 6 30) false false false 5000 = none := by decide
+
+/-- **Kein Widerspruch zum Mindestsatz der Sachverständigen:** Ohne Abschlag ist ein Stundensatz unter 29 Euro (ab 2024) auch mit Nachweis
+    unzulässig, wie nach `Sachverstaendige.satzZulaessig`. -/
+theorem stundensatz_wie_sachverstaendige (n : Bool) (s : Nat) (hs : s < 2900) (q : Sachverstaendige.Qualifikation) :
+    stundensatzImRahmen (tagNr 2026 1 1) false false n s = Sachverstaendige.satzZulaessig (tagNr 2026 1 1) q false n s := by
+  rw [Sachverstaendige.mindestsatz _ (by decide) q n s hs]
+  unfold stundensatzImRahmen
+  have h : s * 5 < mindestsatzStunde (tagNr 2026 1 1) * 5 := by
+    have : mindestsatzStunde (tagNr 2026 1 1) = 2900 := by decide
+    omega
+  rw [ite_eq_right (by decide)]
+  simp [h]
+
+/-- **§ 53 Abs 1 Z 3** (ab 2024): 3,30 Euro Erhöhung der ERV-Gebühr je beglaubigter Übersetzung.
+
+@key 10002337/p53/abs1/z3 -/
 def ervZuschlagBeglaubigt (beginn : Tag) (uebersetzungen : Nat) : Option Nat :=
   if beginn < Sachverstaendige.inkraftBetraege then none else some (330 * uebersetzungen)
 

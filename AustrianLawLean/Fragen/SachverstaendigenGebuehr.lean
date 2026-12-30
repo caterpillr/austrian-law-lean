@@ -66,7 +66,7 @@ open AustrianLawLean.GebAG.Laienrichter in
 /-- **Frage:** Sie sind in Österreich als Schöffin in einer Verhandlung. Ist Ihre Pauschale für die versäumte Zeit höher als die eines Zeugen?
     **Antwort:** Ja, um die Hälfte: 30,90 statt 20,60 Euro je begonnener Stunde; wer die Pflichten nicht erfüllt oder keinen Vermögensnachteil bescheinigt, bekommt dafür aber nichts (§§ 55 und 57 GebAG). -/
 theorem frage_schoeffen :
-    pauschaleJeStunde (tagNr 2026 1 1) = some 3090 ∧ zeitentschaedigung (tagNr 2026 1 1) false true false 120 = some 0 := by
+    pauschaleJeStunde (tagNr 2026 1 1) = some 3090 ∧ zeitentschaedigung (tagNr 2026 1 1) false true false .pauschale none 120 = .nichts := by
   decide
 
 end AustrianLawLean.Fragen.SachverstaendigenGebuehr

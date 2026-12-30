@@ -99,15 +99,26 @@ inductive Ausscheiden where
 def fassungBeginn : Tag := tagNr 2015 11 28
 
 /-- Beginn der Fristen für Ermittlungsakten, Tagebücher, Behelfe und Unterlagen (Abs 2 Satz 2, Lesart): der 1. Jänner des auf die
-Abgabe an das Aktenlager folgenden Jahres. -/
+Abgabe an das Aktenlager folgenden Jahres.
+
+@key 10000872/art1p27/abs2/satz2 -/
 def beginnAktenlager (abgabe : Datum) : Datum := ⟨abgabe.jahr + 1, 1, 1⟩
 
 /-- Die Ausnahme des § 28 Abs 1: `historisch` ist Z 1 (Interesse, Wertung), `ausgenommen` die Tatfragen der Z 2 bis 4 (Weisungen, Register,
-Standesausweise). Feststehend schlägt offen: ein `ja` entscheidet. -/
+Standesausweise). Feststehend schlägt offen: ein `ja` entscheidet.
+
+@key 10000872/art1p28/abs1 -/
 def ausnahme (historisch : Wertung) (ausgenommen : Bool) : Wertung :=
   Wertung.oder historisch (Wertung.ofBool ausgenommen)
 
-/-- Das Ergebnis der Aufbewahrungsregel für eine Unterlage der Art `a` mit dem Beginn `beginn` (Eingabe) am Stichtag `stichtag`. -/
+/-- Das Ergebnis der Aufbewahrungsregel für eine Unterlage der Art `a` mit dem Beginn `beginn` (Eingabe) am Stichtag `stichtag`.
+
+@key 10000872/art1p27/abs1
+@key 10000872/art1p27/abs3
+@nicht-modelliert 10000872/art1p27/abs2/satz1: bei Personalakten beginnt die Frist mit dem Ausscheiden aus dem Dienst; der Beginn ist Eingabe
+@nicht-modelliert 10000872/art1p27/abs2/satz3: wann Unterlagen über bedingte Entlassungen abgegeben werden: Ordnungsvorschrift ohne Frist
+@nicht-modelliert 10000872/art1p27/abs4: betrifft die Papierfassung neben einer elektronischen Aufbewahrung; an der Dauer der Aufbewahrung ändert sich nichts
+@nicht-modelliert 10000872/art1p28/abs2: Sperre der Abgabe an das Aktenlager bei Vermerken nach § 8a: Tatsachenfrage vor Fristbeginn -/
 def ausscheiden (stichtag : Tag) (a : Art) (beginn : Datum) (historisch : Wertung) (ausgenommen : Bool) : Ausscheiden :=
   if stichtag < fassungBeginn then .fassungNichtModelliert
   else match ausnahme historisch ausgenommen with

@@ -169,7 +169,11 @@ def einberufungHoechstMonate (art : Einberufung) (tage dauer : Nat) : Nat :=
 
 /-- § 7 Abs 1 bis 3 mit Tag der Tat; `offen` vor dem Geltungsbeginn und bei Tätern unter 21. `wirksam`: die Einberufung ist wirksam
     geworden (mit Zustellung des Einberufungsbefehls, RS0049628; andere Wege des Wehrgesetzes sind nicht gelesen); `vorsaetzlich`: die Nichtbefolgung geschieht vorsätzlich, bedingter Vorsatz genügt (RS0087170). Fehlt eines, erfasst § 7
-    die Tat nicht. -/
+    die Tat nicht.
+
+@key 10005361/p7/abs1
+@key 10005361/p7/abs2
+@key 10005361/p7/abs3 -/
 def einberufungRahmen (tat : Datum) (art : Einberufung) (tage dauer : Nat) (wirksam vorsaetzlich unter21 : Bool) : Ergebnis :=
   if Datum.lt tat geltungsbeginn then .offen
   else if !wirksam || !vorsaetzlich then .keinTatbestand
@@ -178,7 +182,9 @@ def einberufungRahmen (tat : Datum) (art : Einberufung) (tage dauer : Nat) (wirk
 
 /-- § 8 unerlaubte Abwesenheit. `verlassen`: der Soldat hat die Truppe oder den Aufenthaltsort verlassen oder ist ferngeblieben
     (Tatsache); `vorsaetzlich`: das geschieht vorsätzlich; `unter21`: Täter unter 21 (dann `offen`). `stunden`: Dauer der Entziehung vom Dienst in Stunden, angebrochene aufgerundet (Lesart: ein Tag hat 24 Stunden).
-    Länger als 24 Stunden: bis zu sechs Monate; länger als acht Tage (192 Stunden): bis zu einem Jahr. -/
+    Länger als 24 Stunden: bis zu sechs Monate; länger als acht Tage (192 Stunden): bis zu einem Jahr.
+
+@key 10005361/p8/t1 -/
 def abwesenheitRahmen (tat : Datum) (verlassen vorsaetzlich unter21 : Bool) (stunden : Nat) : Ergebnis :=
   if Datum.lt tat geltungsbeginn then .offen
   else if !verlassen || !vorsaetzlich || decide (stunden ≤ 24) then .keinTatbestand
@@ -190,7 +196,10 @@ def abwesenheitRahmen (tat : Datum) (verlassen vorsaetzlich unter21 : Bool) (stu
     (Absicht, Tatsache); `aufWeiseDesParagraph8`: er tut das auf die in § 8 angeführte Weise, verlässt also die Truppe oder den Aufenthaltsort
     oder bleibt fern. `ohneEinsatzBezug`: ohne Beziehung auf einen Einsatz nach § 2 Abs 1 lit a WG. Die Eingaben des Abs 2 müssen alle zutreffen: `erstmals` (das erste Mal desertiert), `ohneEinsatzBezug`,
     `gestelltInSechsWochen` (aus freien Stücken binnen sechs Wochen gestellt; die Frist ist nicht gerechnet), `bereit` (bereit, die Dienstpflicht zu erfüllen).
-    Sonst sechs Monate bis zu fünf Jahre. Die Dauer der restlichen Dienstzeit ist nicht Eingabe (RS0087180). -/
+    Sonst sechs Monate bis zu fünf Jahre. Die Dauer der restlichen Dienstzeit ist nicht Eingabe (RS0087180).
+
+@key 10005361/p9/abs1
+@key 10005361/p9/abs2 -/
 def desertionRahmen (tat : Datum) (zuEntziehenSucht aufWeiseDesParagraph8 erstmals ohneEinsatzBezug gestelltInSechsWochen bereit unter21 : Bool) :
     Ergebnis :=
   if Datum.lt tat geltungsbeginn then .offen
@@ -238,7 +247,10 @@ def wirkungFuer (v : Verurteilung) : Grundlagen.Wertung.Wertung :=
 
 /-- § 6 Abs 1 Z 1 bis 3 und Abs 2 für eine Verurteilung. `bundesdienst`: Soldat in einem Dienstverhältnis zum Bund (Z 1);
     `charge`: Offizier, Unteroffizier oder Charge (Z 2). Die Beförderungsunfähigkeit (Z 3, Abs 2) gilt auch für Nichtsoldaten.
-    Vor dem Geltungsbeginn der Verurteilung ist alles `offen`. -/
+    Vor dem Geltungsbeginn der Verurteilung ist alles `offen`.
+
+@key 10005361/p6/abs1
+@key 10005361/p6/abs2 -/
 def wirkungen (bundesdienst charge : Bool) (v : Verurteilung) : Wirkungen :=
   if Datum.lt v.datum geltungsbeginn then
     { entlassung := .offen, degradierung := .offen, befoerderungsunfaehig := .offen }
@@ -257,7 +269,15 @@ structure BefehlMangel where
   ordnetStrafbareHandlungAn : Bool
   deriving DecidableEq, Repr
 
-/-- Ein Grund des § 17 Z 1 bis 6 trifft zu. Dann bleibt die Handlung nach §§ 12 bis 16 straflos (der Befehl selbst ist nicht straflos). -/
+/-- Ein Grund des § 17 Z 1 bis 6 trifft zu. Dann bleibt die Handlung nach §§ 12 bis 16 straflos (der Befehl selbst ist nicht straflos).
+
+@key 10005361/p17/t1
+@key 10005361/p17/z1
+@key 10005361/p17/z2
+@key 10005361/p17/z3
+@key 10005361/p17/z4
+@key 10005361/p17/z5
+@key 10005361/p17/z6 -/
 def befehlStraflosFestgestellt (m : BefehlMangel) : Bool :=
   m.menschenwuerdeVerletzt || m.unzustaendig || m.durchAnderenBefehlUnwirksam || m.ueberholtMitGefahr
     || m.ohneDienstbezug || m.ordnetStrafbareHandlungAn
@@ -265,7 +285,11 @@ def befehlStraflosFestgestellt (m : BefehlMangel) : Bool :=
 /-- §§ 12 und 14 (Ungehorsam, schwerer Ungehorsam). `ungehorsamFestgestellt`: der Soldat hat den Befehl nicht befolgt, nach § 12 Abs 1
     (Auflehnung oder Verharren trotz Abmahnung) oder Abs 2 (Gefahr), und zwar vorsätzlich; `gemeinschaftOderEinsatz`: in Gemeinschaft mit mehreren anderen
     Soldaten oder im Einsatz (§ 14). Bis zu zwei Jahre (§ 12), sechs Monate bis zu fünf Jahre (§ 14). Trifft ein Grund des § 17 zu,
-    erfasst der Paragraph die Tat nicht. -/
+    erfasst der Paragraph die Tat nicht.
+
+@key 10005361/p12/abs1
+@key 10005361/p12/abs2
+@key 10005361/p14/t1 -/
 def ungehorsamRahmen (tat : Datum) (ungehorsamFestgestellt gemeinschaftOderEinsatz unter21 : Bool) (m : BefehlMangel) :
     Ergebnis :=
   if Datum.lt tat geltungsbeginn then .offen

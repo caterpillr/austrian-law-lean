@@ -103,6 +103,8 @@ OLG Graz RG0000084: Die Kürzung setzt voraus, dass nach einer (allenfalls auch 
 
 ## Nicht modelliert
 
+* **Lesart zur Deckung:** Bei Zeitversäumnis und Teilnahme werden Minuten, für die Mühewaltung zusteht, zuerst abgezogen; dann zählt die
+  begonnene Stunde.
 * RWZ0000200 (LG für ZRS Wien 46R118/16t): keine Warnpflicht bei der Schätzung im Zwangsversteigerungsverfahren, wenn die betreibende Partei
   Verfahrenshilfe genießt; `warnpflicht` kennt diese Ausnahme nicht.
 * Die Tarife der §§ 43 bis 51 (ärztliche, anthropologische und andere Leistungen) und die Vorschüsse (§ 26).
@@ -127,7 +129,9 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 /-! ## Geltungsbeginn -/
 
 /-- Die Beträge der Verordnung BGBl. II Nr. 430/2023 gelten für Tätigkeiten, die ab dem 1. 1. 2024 begonnen wurden (§ 2 Abs 2; Beginn am Tag des
-    Inkrafttretens wie in `Zeuge.stufeAm`, Lesart). -/
+    Inkrafttretens wie in `Zeuge.stufeAm`, Lesart).
+
+@key 20012489/p2 -/
 def inkraftBetraege : Tag := tagNr 2024 1 1
 
 /-- § 25 Abs 1a gilt in dieser Gestalt für Aufträge ab dem 1. 1. 2008. -/
@@ -184,7 +188,11 @@ inductive Warnergebnis where
   deriving DecidableEq, Repr
 
 /-- **§ 25 Abs 1a:** Bis zum Richtwert keine Folge; darüber kommt es auf den Hinweis an. Für Aufträge bis 31. 12. 2014 (`NOR40095135`) bestand die
-    Pflicht nicht, wenn das Gericht oder die Staatsanwaltschaft beim Auftrag davon befreit hatte. -/
+    Pflicht nicht, wenn das Gericht oder die Staatsanwaltschaft beim Auftrag davon befreit hatte.
+
+@key 10002337/p25/abs1a
+@nicht-modelliert 10002337/p25/abs1: Auftrag, Weisung und Zweck der Untersuchung: was darüber hinausgeht, ist eine Frage des Einzelfalls ohne Rechengröße
+@nicht-modelliert 10002337/p25/abs2: jeder zugezogene Sachverständige hat Anspruch auf die volle Gebühr; die Funktionen rechnen je Person und teilen nichts auf -/
 def warnpflicht (l : Warnlage) (gebuehrCent : Nat) : Warnergebnis :=
   if l.auftrag < inkraftWarnpflicht then .nichtModelliert
   else if gebuehrCent ≤ richtwert l ∨ (l.auftrag < inkraftViertel ∧ l.befreit = true) then .voll
@@ -232,13 +240,17 @@ example : warnpflicht beispielLandesgericht 400000 = .voll ∧ warnpflicht beisp
 
 /-! ## § 25 Abs 3: unvollendet, verspätet, mangelhaft -/
 
-/-- **§ 25 Abs 3 Satz 1:** Bei Unvollendung aus Verschulden gibt es nichts, sonst den der Tätigkeit entsprechenden Teil (Eingabe). -/
+/-- **§ 25 Abs 3 Satz 1:** Bei Unvollendung aus Verschulden gibt es nichts, sonst den der Tätigkeit entsprechenden Teil (Eingabe).
+
+@key 10002337/p25/abs3/satz1 -/
 def unvollendet (ausVerschulden : Bool) (entsprechenderTeilCent : Nat) : Nat :=
   if ausVerschulden then 0 else entsprechenderTeilCent
 
 /-- **§ 25 Abs 3 Satz 2:** Die Gebühr für Mühewaltung ist bei verschuldeter Fristüberschreitung oder bei einem Gutachten, das nur deshalb einer
     Erörterung bedarf, um ein Viertel zu mindern. `none`: Auftrag vor dem 1. 1. 2015 oder ein Viertel nicht in ganzen Cent (die Rundung auf volle
-    Euro nach § 39 Abs 2 gilt für den Gebührenbetrag, nicht für diesen Zwischenschritt). -/
+    Euro nach § 39 Abs 2 gilt für den Gebührenbetrag, nicht für diesen Zwischenschritt).
+
+@key 10002337/p25/abs3/satz2 -/
 def muehewaltungGemindert (auftrag : Tag) (mangel : Bool) (muehewaltungCent : Nat) : Option Nat :=
   if !mangel then some muehewaltungCent
   else if auftrag < inkraftViertel then none
@@ -260,7 +272,16 @@ example : muehewaltungGemindert (tagNr 2026 1 1) true 40000 = some 30000 ∧
 /-! ## § 31: Schreibkosten und elektronischer Rechtsverkehr -/
 
 /-- **§ 31 Abs 1 Z 3** (ab 2024: 2,90 Euro je 1 000 Zeichen der Urschrift, 0,90 Euro je 1 000 Zeichen einer Ausfertigung), nur für Texte.
-    `ausfertigungZeichen` zählt alle Ausfertigungen zusammen. `none`: vor 2024 begonnen oder nicht in ganzen Tausendern. -/
+    `ausfertigungZeichen` zählt alle Ausfertigungen zusammen. `none`: vor 2024 begonnen oder nicht in ganzen Tausendern.
+
+@key 10002337/p31/abs1/z3
+@nicht-modelliert 10002337/p31/abs1/satz1: Einleitung der Aufzählung: welche Kosten notwendig und variabel sind, ist eine Frage des Einzelfalls
+@nicht-modelliert 10002337/p31/abs1/z1: Materialkosten in tatsächlicher Höhe; der Betrag folgt aus den Belegen, nicht aus dem Gesetz
+@nicht-modelliert 10002337/p31/abs1/z2: Verbrauchsmaterial in tatsächlicher Höhe; der Betrag folgt aus den Belegen
+@nicht-modelliert 10002337/p31/abs1/z4: Benützung besonderer Geräte in tatsächlicher Höhe; der Betrag folgt aus den Belegen
+@nicht-modelliert 10002337/p31/abs1/z5: Fremdleistungen und Entgelte in tatsächlicher Höhe; der Betrag folgt aus den Belegen
+@nicht-modelliert 10002337/p31/abs1/z6: die Umsatzsteuer richtet sich nach dem UStG 1994, dessen Satz hier nicht geprüft ist
+@nicht-modelliert 10002337/p31/abs2: alle anderen Aufwendungen sind mit der Mühewaltung abgegolten, ohne eigenen Betrag; Satz 2 ist die Anmerkung zu den Beträgen -/
 def schreibkosten (beginn : Tag) (urschriftZeichen ausfertigungZeichen : Nat) : Option Nat :=
   if beginn < inkraftBetraege then none
   else if urschriftZeichen % 1000 = 0 ∧ ausfertigungZeichen % 1000 = 0 then
@@ -268,7 +289,9 @@ def schreibkosten (beginn : Tag) (urschriftZeichen ausfertigungZeichen : Nat) : 
   else none
 
 /-- **§ 31 Abs 1a** (ab 2024: 13,20 Euro für Gutachten samt Gebührenantrag im elektronischen Rechtsverkehr, 2,30 Euro je weiterer notwendiger
-    Übersendung). Übersendungen zum Gebührenbestimmungsantrag zählen nicht mit (Satz 2). -/
+    Übersendung). Übersendungen zum Gebührenbestimmungsantrag zählen nicht mit (Satz 2).
+
+@key 10002337/p31/abs1a -/
 def ervGebuehr (beginn : Tag) (gutachtenPerErv : Bool) (weitereSendungen : Nat) : Option Nat :=
   if beginn < inkraftBetraege then none
   else some ((if gutachtenPerErv then 1320 else 0) + weitereSendungen * 230)
@@ -280,22 +303,34 @@ example : schreibkosten (tagNr 2026 1 1) 10000 20000 = some (2900 + 1800) ∧ sc
 /-! ## § 32: Entschädigung für Zeitversäumnis -/
 
 /-- **§ 32 Abs 1 und 2** (ab 2024: 32,90 Euro je begonnene Stunde). `minutenAusserNacht` und `minutenNacht` (22 bis 6 Uhr) sind die versäumten
-    Zeiten; `nachtVergeben`: Für die Nacht steht ein Schlafwagen oder die Nächtigungsgebühr zu (Z 2). Für Zeiten mit Anspruch auf Mühewaltung (Z 1)
-    ist `muehewaltungAnspruch` die Eingabe für die ganze Zeit. Die Minuten sind alle Zeitversäumnisse eines Tages in derselben Rechtssache zusammen (RS0059145). -/
-def zeitversaeumnis (beginn : Tag) (muehewaltungAnspruch nachtVergeben : Bool) (minutenAusserNacht minutenNacht : Nat) : Option Nat :=
+    Zeiten; `nachtVergeben`: Für die Nacht steht ein Schlafwagen oder die Nächtigungsgebühr zu (Z 2). `gedecktAusserNacht`, `gedecktNacht`: davon
+    die Minuten, für die Anspruch auf Gebühr für Mühewaltung besteht („so weit nicht“, Z 1); sie werden abgezogen, dann zählt die begonnene
+    Stunde (**Lesart**). Die Minuten sind alle Zeitversäumnisse eines Tages in derselben Rechtssache zusammen (RS0059145). `none`: vor 2024
+    begonnen oder mehr gedeckte als versäumte Minuten.
+
+@key 10002337/p32/abs1
+@key 10002337/p32/abs2 -/
+def zeitversaeumnis (beginn : Tag) (nachtVergeben : Bool) (minutenAusserNacht minutenNacht gedecktAusserNacht gedecktNacht : Nat) : Option Nat :=
   if beginn < inkraftBetraege then none
-  else if muehewaltungAnspruch then some 0
-  else some (Zeuge.begonneneStunden (minutenAusserNacht + (if nachtVergeben then 0 else minutenNacht)) * 3290)
+  else if minutenAusserNacht < gedecktAusserNacht ∨ minutenNacht < gedecktNacht then none
+  else some (Zeuge.begonneneStunden
+    ((minutenAusserNacht - gedecktAusserNacht) + (if nachtVergeben then 0 else minutenNacht - gedecktNacht)) * 3290)
 
 /-- **§ 32 Abs 3:** Bei `faelle` Verhandlungen an einem Tag in Zusammenhang wird die versäumte Zeit zu gleichen Teilen aufgeteilt; je Fall zählt
-    die begonnene Stunde (**Lesart**: erst teilen, dann je Fall aufrunden). -/
+    die begonnene Stunde (**Lesart**: erst teilen, dann je Fall aufrunden).
+
+@key 10002337/p32/abs3 -/
 def stundenJeFall (gesamtMinuten faelle : Nat) : Option Nat :=
   if faelle = 0 then none else some ((gesamtMinuten + (60 * faelle - 1)) / (60 * faelle))
 
-example : zeitversaeumnis (tagNr 2026 1 1) false false 61 0 = some 6580 ∧ zeitversaeumnis (tagNr 2026 1 1) false false 60 0 = some 3290 ∧
-    zeitversaeumnis (tagNr 2026 1 1) false false 30 31 = some 6580 ∧ zeitversaeumnis (tagNr 2026 1 1) false true 30 31 = some 3290 ∧
-    zeitversaeumnis (tagNr 2026 1 1) true false 61 0 = some 0 ∧ zeitversaeumnis (tagNr 2023 12 31) false false 61 0 = none ∧
+example : zeitversaeumnis (tagNr 2026 1 1) false 61 0 0 0 = some 6580 ∧ zeitversaeumnis (tagNr 2026 1 1) false 60 0 0 0 = some 3290 ∧
+    zeitversaeumnis (tagNr 2026 1 1) false 30 31 0 0 = some 6580 ∧ zeitversaeumnis (tagNr 2026 1 1) true 30 31 0 0 = some 3290 ∧
+    zeitversaeumnis (tagNr 2026 1 1) false 120 0 60 0 = some 3290 ∧ zeitversaeumnis (tagNr 2026 1 1) false 61 0 61 0 = some 0 ∧
+    zeitversaeumnis (tagNr 2026 1 1) false 30 60 0 30 = some 3290 ∧ zeitversaeumnis (tagNr 2026 1 1) false 30 0 31 0 = none ∧
+    zeitversaeumnis (tagNr 2026 1 1) false 0 30 0 31 = none ∧ zeitversaeumnis (tagNr 2023 12 31) false 61 0 0 0 = none ∧
     stundenJeFall 120 2 = some 1 ∧ stundenJeFall 121 2 = some 2 ∧ stundenJeFall 121 0 = none := by decide
+
+example : zeitversaeumnis (tagNr 2024 1 1) true 60 30 0 0 = some 3290 := by decide
 
 /-! ## § 34: Gebühr für Mühewaltung -/
 
@@ -323,12 +358,16 @@ def tarifMerkmal (v : Verfahrensart) : Bool :=
   v.verfahrenshilfeEinerPartei || !v.verzichtAufAmtsgelder || v.strafsache || v.arbeitsrechtssacheNach50Abs2 || v.sozialrechtssache ||
     v.insolvenz || (v.ausserStreit && !v.erbrechtsverfahren) || v.verweisAndererVorschrift
 
-/-- **§ 34 Abs 2 Satz 1:** Nach den Tarifen zu bestimmen (sonst nach Abs 1 nach den außergerichtlichen Einkünften). `none` vor 2008. -/
+/-- **§ 34 Abs 2 Satz 1:** Nach den Tarifen zu bestimmen (sonst nach Abs 1 nach den außergerichtlichen Einkünften). `none` vor 2008.
+
+@key 10002337/p34/abs2/satz1 -/
 def nachTarif (stichtag : Tag) (v : Verfahrensart) : Option Bool :=
   if stichtag < inkraftMuehewaltung then none else some (tarifMerkmal v)
 
 /-- **§ 34 Abs 2 Satz 2:** Bei Leistungen, die nicht nach Tarif zu entlohnen sind, aber in einem Tarifverfahren erbracht werden, ist von der nach
-    Abs 1 bemessenen Gebühr ein Abschlag von 20 vH vorzunehmen. `none` vor 2008 oder wenn 20 vH nicht in ganzen Cent sind. -/
+    Abs 1 bemessenen Gebühr ein Abschlag von 20 vH vorzunehmen. `none` vor 2008 oder wenn 20 vH nicht in ganzen Cent sind.
+
+@key 10002337/p34/abs2/satz2 -/
 def mitAbschlag (stichtag : Tag) (v : Verfahrensart) (gebuehrNachAbs1Cent : Nat) : Option Nat :=
   match nachTarif stichtag v with
   | none => none
@@ -367,7 +406,13 @@ def rahmen : Qualifikation → Nat × Nat
 /-- **§ 34 Abs 1 bis 3:** Ist ein Stundensatz zulässig? `abschlag`: In einem Tarifverfahren wird eine nicht tarifierte Leistung nach Abs 1 bemessen
     und um 20 vH gekürzt (Abs 2 Satz 2; VwGH 2012/03/0061). Ohne Abschlag: `nein` unter dem Mindestsatz; im Rahmen `ja`; außerhalb nur mit Nachweis
     (`offen`), sonst `nein`. Mit Abschlag gelten Rahmen und Mindestsatz zu 80 vH; ob der Abschlag unter 29 Euro führen darf, ist **offen**.
-    `none` vor 2024. Die Bemessung im Rahmen bleibt richterliches Ermessen. -/
+    `none` vor 2024. Die Bemessung im Rahmen bleibt richterliches Ermessen.
+
+@key 10002337/p34/abs1/satz2
+@key 10002337/p34/abs3
+@nicht-modelliert 10002337/p34/abs1/satz1: beschreibt, was die Mühewaltung deckt; der Betrag folgt aus Satz 2
+@nicht-modelliert 10002337/p34/abs4: Sätze einer gesetzlichen Gebührenordnung gelten als üblich bezogene Einkünfte; die Einkünfte sind nicht Teil der Eingaben
+@nicht-modelliert 10002337/p34/abs5: Verweis auf § 273 ZPO (Schätzung nach freier Überzeugung des Gerichts) und die Anmerkungen zu den Beträgen -/
 def satzZulaessig (beginn : Tag) (q : Qualifikation) (abschlag nachweisAnderes : Bool) (satzCent : Nat) : Option Wertung :=
   if beginn < inkraftBetraege then none
   else if abschlag then
@@ -418,20 +463,31 @@ def teilnahmeSatz (beginn : Tag) (q : Qualifikation) (zeitraumErhoeht : Bool) : 
     | _, false => 4900
     | _, true => 7610)
 
-/-- **§ 35 Abs 1:** Gebühr für die Teilnahme; nichts, soweit für dieselbe Zeit Mühewaltung nach § 34 oder § 35 Abs 2 geltend gemacht wird. -/
-def teilnahmeGebuehr (beginn : Tag) (q : Qualifikation) (zeitraumErhoeht muehewaltungGeltend : Bool) (minuten : Nat) : Option Nat :=
-  if muehewaltungGeltend then some 0
-  else (teilnahmeSatz beginn q zeitraumErhoeht).map (· * Zeuge.begonneneStunden minuten)
+/-- **§ 35 Abs 1:** Gebühr für die Teilnahme. `muehewaltungMinuten`: Minuten der Teilnahme, für die Mühewaltung nach § 34 oder § 35 Abs 2
+    geltend gemacht wird; „soweit“ sie das tut, entfällt die Teilnahmegebühr. Sie werden abgezogen, dann zählt die begonnene Stunde
+    (**Lesart**). `none` vor 2024 oder wenn mehr Minuten gedeckt sind als teilgenommen wurde.
 
-example : teilnahmeGebuehr (tagNr 2026 1 1) .universitaet false false 90 = some 9800 ∧
-    teilnahmeGebuehr (tagNr 2026 1 1) .universitaet true false 60 = some 7610 ∧
-    teilnahmeGebuehr (tagNr 2026 1 1) .keineQualifizierte false false 61 = some 6580 ∧
-    teilnahmeGebuehr (tagNr 2026 1 1) .keineQualifizierte true false 1 = some 5420 ∧
-    teilnahmeGebuehr (tagNr 2026 1 1) .hoeherSchule false true 90 = some 0 ∧
-    teilnahmeGebuehr (tagNr 2023 1 1) .hoeherSchule false false 90 = none := by decide
+@key 10002337/p35/abs1
+
+@nicht-modelliert 10002337/p35/abs2: weitere Gebühr für Ergänzung oder Erläuterung: Höhe nach richterlichem Ermessen im Verhältnis zur Grundleistung, ohne Betrag; Satz 2 ist die Anmerkung zu den Beträgen -/
+def teilnahmeGebuehr (beginn : Tag) (q : Qualifikation) (zeitraumErhoeht : Bool) (minuten muehewaltungMinuten : Nat) : Option Nat :=
+  if minuten < muehewaltungMinuten then none
+  else (teilnahmeSatz beginn q zeitraumErhoeht).map (· * Zeuge.begonneneStunden (minuten - muehewaltungMinuten))
+
+example : teilnahmeGebuehr (tagNr 2026 1 1) .universitaet false 90 0 = some 9800 ∧
+    teilnahmeGebuehr (tagNr 2026 1 1) .universitaet true 60 0 = some 7610 ∧
+    teilnahmeGebuehr (tagNr 2026 1 1) .keineQualifizierte false 61 0 = some 6580 ∧
+    teilnahmeGebuehr (tagNr 2026 1 1) .keineQualifizierte true 1 0 = some 5420 ∧
+    teilnahmeGebuehr (tagNr 2026 1 1) .hoeherSchule false 90 90 = some 0 ∧
+    teilnahmeGebuehr (tagNr 2026 1 1) .hoeherSchule false 90 30 = some 4900 ∧
+    teilnahmeGebuehr (tagNr 2026 1 1) .hoeherSchule false 90 29 = some 9800 ∧
+    teilnahmeGebuehr (tagNr 2026 1 1) .hoeherSchule false 90 91 = none ∧
+    teilnahmeGebuehr (tagNr 2023 1 1) .hoeherSchule false 90 0 = none := by decide
 
 /-- **§ 36** (ab 2024): Rahmen der Gebühr für das Studium von `baende` Aktenbänden in Cent: 11 bis 65,10 Euro für den ersten Band, für jeden
-    weiteren bis zu 57,60 Euro mehr. `none` ohne Band oder vor 2024. -/
+    weiteren bis zu 57,60 Euro mehr. `none` ohne Band oder vor 2024.
+
+@key 10002337/p36/t1 -/
 def aktenstudium (beginn : Tag) (baende : Nat) : Option (Nat × Nat) :=
   if beginn < inkraftBetraege ∨ baende = 0 then none else some (1100, 6510 + (baende - 1) * 5760)
 
@@ -448,7 +504,10 @@ example : aktenstudium (tagNr 2026 1 1) 1 = some (1100, 6510) ∧ aktenstudium (
 /-! ## § 37 Abs 1: Überprüfung eines anderen Gutachtens -/
 
 /-- **§ 37 Abs 1:** Doppelte Gebühr des überprüften Gutachtens, bei einander widersprechenden die des höher vergebührten (samt Befund), in Cent.
-    `none` ohne Gutachten oder vor 1995. Die Eingaben sind die nach dem Gesetz vorgesehenen Gebühren. -/
+    `none` ohne Gutachten oder vor 1995. Die Eingaben sind die nach dem Gesetz vorgesehenen Gebühren.
+
+@key 10002337/p37/abs1
+@nicht-modelliert 10002337/p37/abs2: höhere Gebühr nach Verzicht, wenn die Parteien zustimmen oder als Vertretene nicht widersprechen: es gilt der verzeichnete Betrag, nichts zu berechnen -/
 def ueberpruefungsGebuehr (stichtag : Tag) (gebuehren : List Nat) : Option Nat :=
   if stichtag < inkraftUeberpruefung ∨ gebuehren = [] then none else some (2 * gebuehren.foldl Nat.max 0)
 
@@ -459,7 +518,9 @@ example : ueberpruefungsGebuehr (tagNr 2026 1 1) [100000] = some 200000 ∧ uebe
 /-! ## Die Beträge und die Verordnungen -/
 
 /-- **Die Werte ab 2024 aus dem Gesetzestext:** Wo die Verordnung von 2007 noch nicht erfasst hatte (§ 31 und § 34), ist es der Grundbetrag mit
-    45 vH (§ 31 Abs 1a: 10 vH), sonst zuerst 17 vH, dann 45 vH, jeweils auf volle 10 Cent. Prüft die Zahlen des Modells am Rechenweg. -/
+    45 vH (§ 31 Abs 1a: 10 vH), sonst zuerst 17 vH, dann 45 vH, jeweils auf volle 10 Cent. Prüft die Zahlen des Modells am Rechenweg.
+
+@key 20012489/p1 -/
 theorem saetze_aus_verordnung :
     Zeuge.aufgewertet 200 45 = 290 ∧ Zeuge.aufgewertet 60 45 = 90 ∧ Zeuge.aufgewertet 1200 10 = 1320 ∧ Zeuge.aufgewertet 210 10 = 230 ∧
     Zeuge.aufgewertet 2000 45 = 2900 ∧ Zeuge.aufgewertet 6000 45 = 8700 ∧ Zeuge.aufgewertet 5000 45 = 7250 ∧

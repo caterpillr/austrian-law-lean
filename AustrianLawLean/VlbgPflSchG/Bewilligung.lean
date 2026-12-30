@@ -2,16 +2,17 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Vorarlberger Pflanzenschutzgesetz: Verwendung, Ausweis und Verlässlichkeit (§ 15 Abs 1 und 4, § 16 Abs 1, 4 und 8)
+# Vorarlberger Pflanzenschutzgesetz: Verwendung, Ausweis und Verlässlichkeit (§ 11 Abs 2, § 15 Abs 1 und 4, § 16 Abs 1, 4 und 8)
 
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Vorarlberg, Pflanzenschutzgesetz (Gesetzesnummer `20001630`), LGBl. Nr. 11/2021, in Kraft seit
-1. April 2021 (§ 33 Abs 1). Dokumentnummern: § 15 `LVB40041458`, § 16 `LVB40041459`. Die Novelle LGBl. Nr. 4/2022 hat diese
+1. April 2021 (§ 33 Abs 1). Dokumentnummern: § 11 (`LVB40041454`), § 15 (`LVB40041458`), § 16 (`LVB40041459`). Die Novelle LGBl. Nr. 4/2022 hat diese
 Paragraphen nicht geändert (§ 34 Abs 2 nennt nur Verfahren nach den §§ 13, 14, 28 und 29). Vorgängerrecht (LGBl. Nr. 58/2007 in der Fassung
 LGBl. Nr. 41/2020) ist nicht modelliert; § 33 Abs 4 und 5 lassen alte Ausweise weiter gelten.
 
 Zitate (wörtlich, Fassung vom 1. 4. 2021):
+* **§ 11 Abs 2 Satz 2:** „Im Falle eines atypischen Auftretens oder Verdachts des Auftretens eines solchen Pflanzenschädlings, der sich in gefahrdrohender Weise vermehrt, sind sie verpflichtet, dies der Behörde ohne unnötigen Aufschub mündlich oder schriftlich zu melden.“
 * **§ 15 Abs 1:** „Es dürfen nur Pflanzenschutzmittel verwendet werden, die zugelassen und im Pflanzenschutzmittelregister gemäß § 4 Abs. 2 des Pflanzenschutzmittelgesetzes 2011 eingetragen sind oder für die eine Zulassung in Notfallsituationen nach Abs. 2 erteilt wurde. Andere Pflanzenschutzmittel dürfen nur innerhalb der in bundes- oder unionsrechtlichen Vorschriften festgelegten Aufbrauchfristen verwendet werden.“
 * **§ 15 Abs 4:** „Andere Personen als solche, die Pflanzenschutzmittel beruflich verwenden (§ 2 Abs. 2 lit. b), dürfen nur Pflanzenschutzmittel verwenden, die für den Haus- und Kleingartenbereich zugelassen sind und a) Pflanzenschutzmittel mit geringem Risiko gemäß Art. 47 der Verordnung (EG) 1107/2009 sind, oder b) ausschließlich Substanzen enthalten, die gemäß Anhang II der Verordnung (EG) 889/2008 […] zugelassen sind.“
 * **§ 16 Abs 1:** „Personen, die Pflanzenschutzmittel beruflich verwenden, müssen über einen Pflanzenschutzmittelausweis nach Abs. 2 oder über eine in einem anderen Land oder Mitgliedstaat der Europäischen Union nach den dort geltenden Vorschriften ausgestellte Bescheinigung nach Art. 5 der Richtlinie 2009/128/EG verfügen.“
@@ -46,6 +47,8 @@ Abgefragt am 29. 12. 2026 im RIS (Norm ‚Pflanzenschutzgesetz Vlbg‘ beim Lvwg
 
 ## Befunde
 
+* **Meldepflicht (`meldepflicht11`):** Wer über Grundstück, Gebäude oder Transportmittel verfügt, muss ein atypisches Auftreten oder den
+  Verdacht eines gefahrdrohend vermehrten Schädlings melden, wenn er nicht unter das EU-Pflanzengesundheitsrecht fällt.
 * **Verwendung nur mit Zulassung (`Mittel.abs1`):** Ohne Zulassung im Register und ohne Notfallzulassung ist die Verwendung nur
   in der Aufbrauchfrist erlaubt. Ob eine Aufbrauchfrist läuft, ist Eingabe.
 * **Haus- und Kleingarten (`Privat.abs4`):** Wer nicht beruflich spritzt, braucht ein Mittel mit Zulassung für den Haus- und
@@ -76,7 +79,9 @@ Abgefragt am 29. 12. 2026 im RIS (Norm ‚Pflanzenschutzgesetz Vlbg‘ beim Lvwg
 * **§ 17 (Kurse, Anerkennung von Ausbildungen, Fristen für Anpassungslehrgang und Eignungsprüfung):** Die Fristen des § 17 Abs 4 und 5
   laufen ab dem Bescheid und enden an einem Tag, für den die Verschiebung nach dem Verwaltungsverfahrensrecht noch nicht geprüft
   ist. Keine Berechnung hier.
-* **§ 16 Abs 5 und 6 (Unionsbürger und Drittstaaten; Nachweise nicht älter als drei Monate):** nicht modelliert.
+* **§ 16 Abs 5 und 6 (Unionsbürger und Drittstaaten):** Nur das Höchstalter der Nachweise (drei Monate, `nachweisZeitgerecht`) ist
+  geprüft.
+* **§ 11 Abs 1, 3 und 4 (Halteverbot, Maßnahmen und Anordnungen):** Entscheidungen der Behörde.
 * **§ 20 (Beratung):** Verweist auf § 16 Abs 1; die Verwendung nach diesem Satz ist nicht gesondert modelliert.
 
 ## Ausprobieren
@@ -107,7 +112,12 @@ structure Mittel where
   aufbrauchfrist : Bool
   deriving DecidableEq, Repr
 
-/-- § 15 Abs 1: Verwendung nur bei Zulassung oder Notfallzulassung; andere Mittel nur in der Aufbrauchfrist. -/
+/-- § 15 Abs 1: Verwendung nur bei Zulassung oder Notfallzulassung; andere Mittel nur in der Aufbrauchfrist.
+
+@key 20001630/p15/abs1
+@nicht-modelliert 20001630/p15/abs2: Notfallzulassung durch Bescheid; ihr Vorliegen ist Eingabe
+@nicht-modelliert 20001630/p15/abs3: sachgemäße Verwendung und Grundsätze des integrierten Pflanzenschutzes: Verweis auf EU-Recht ohne Maß
+@nicht-modelliert 20001630/p15/abs5: Verordnungsermächtigung; keine Verordnung geprüft -/
 def Mittel.abs1 (m : Mittel) : Ergebnis :=
   if m.zugelassenEingetragen || m.notfallzulassung || m.aufbrauchfrist then .stehtNichtEntgegen else .verboten
 
@@ -138,7 +148,9 @@ structure Privat where
   nurBiosubstanzen : Bool
   deriving DecidableEq, Repr
 
-/-- § 15 Abs 4: Haus- und Kleingartenzulassung und (lit a oder lit b). Die Bedingungen sind notwendig. -/
+/-- § 15 Abs 4: Haus- und Kleingartenzulassung und (lit a oder lit b). Die Bedingungen sind notwendig.
+
+@key 20001630/p15/abs4 -/
 def Privat.abs4 (p : Privat) : Ergebnis :=
   if p.beruflich || p.beruflichZugelassen then .nichtErfasst
   else if p.zugelassenHausKleingarten && (p.geringesRisiko || p.nurBiosubstanzen) then .stehtNichtEntgegen
@@ -179,7 +191,9 @@ structure Berufsverwender where
   anleitung : Bool
   deriving DecidableEq, Repr
 
-/-- § 16 Abs 1: Ausweis nötig, außer in den Fällen lit a und lit b (jeweils unter Anleitung). -/
+/-- § 16 Abs 1: Ausweis nötig, außer in den Fällen lit a und lit b (jeweils unter Anleitung).
+
+@key 20001630/p16/abs1 -/
 def Berufsverwender.abs1 (b : Berufsverwender) : Ergebnis :=
   let ausnahme := (b.ausbildung && b.anleitungUndAufsicht) ||
     (b.einzelpflanzenGruenland && b.handgeraet && b.anleitung)
@@ -232,7 +246,22 @@ def Strafregister.litB (s : Strafregister) : Option Wertung :=
   else if fuenfJahreSeit s.juengste s.heute then some .offen
   else some .nein
 
-/-- Unzuverlässig (§ 16 Abs 2 lit b, Abs 4): `ja` heißt, der Grund liegt vor. `none` nur bei unmöglichen Daten, wenn nicht schon lit a entscheidet. -/
+/-- Unzuverlässig (§ 16 Abs 2 lit b, Abs 4): `ja` heißt, der Grund liegt vor. `none` nur bei unmöglichen Daten, wenn nicht schon lit a entscheidet.
+
+@key 20001630/p16/abs2/litb
+@key 20001630/p16/abs4
+@nicht-modelliert 20001630/p16/abs2/satz1: Ausstellung auf Antrag; geprüft werden nur die Voraussetzungen, die unten genannt sind
+@nicht-modelliert 20001630/p16/abs2/lita: Kenntnisse nach Anhang I der Richtlinie 2009/128/EG: Nachweise nach Abs 3, die Tatsachen sind
+@nicht-modelliert 20001630/p16/abs3: Liste der Nachweise; ob einer vorliegt, ist eine Tatsache
+@nicht-modelliert 20001630/p16/abs5/satz1: Pflicht der Behörde, eine Auskunft einzuholen
+@nicht-modelliert 20001630/p16/abs5/satz2: Anerkennung ausländischer Nachweise durch die Behörde
+@nicht-modelliert 20001630/p16/abs5/satz3: Ersatz durch eidesstattliche Erklärung im Ausland: Verfahrensfrage der Beweise
+@nicht-modelliert 20001630/p16/abs6: sinngemäße Geltung für Drittstaaten nach Berufsqualifikationsrecht, nicht gelesen
+@nicht-modelliert 20001630/p16/abs7: Gültigkeitsdauer nach einer Verordnung, die nicht geprüft ist
+@nicht-modelliert 20001630/p16/abs8/satz1: Verlängerung auf Antrag; die Frist des Satzes 2 ist in `fortbildungAktuell` geprüft, die Teilnahme ist Tatsache
+@nicht-modelliert 20001630/p16/abs9: Versagung durch Bescheid
+@nicht-modelliert 20001630/p16/abs10: Entziehung durch Bescheid
+@nicht-modelliert 20001630/p16/abs11: Verordnungsermächtigung zu Inhalt und Form des Ausweises -/
 def Strafregister.unzuverlaessig (s : Strafregister) : Option Wertung :=
   if s.verurteiltNichtGetilgt then some .ja else s.litB
 
@@ -264,7 +293,45 @@ def unzuverlaessigAm (stichtag : Datum) (s : Strafregister) : Option (Option Wer
 example : unzuverlaessigAm ⟨2021, 3, 31⟩ ⟨false, 2, ⟨2020, 1, 1⟩, ⟨2020, 6, 1⟩, ⟨2026, 12, 29⟩⟩ = none := by
   decide
 
-/-- Die Fortbildung ist aktuell, wenn der Antrag nicht nach dem Tag der Teilnahme plus zwei Jahre liegt (§ 16 Abs 8). -/
+/-- § 11 Abs 2 Satz 2: Meldepflicht der Eigentümer und sonstigen Verfügungsberechtigten von Grundstücken, Baulichkeiten und
+    Transportmitteln (`verfuegungsberechtigt`) für Schädlinge, die nicht unter den 1. Unterabschnitt fallen (`ersterUnterabschnitt`,
+    das EU-Regime). Verlangt werden ein atypisches Auftreten oder der Verdacht des Auftretens (`atypischOderVerdacht`) und eine
+    gefahrdrohende Vermehrung (`gefahrdrohend`). `none` vor dem Geltungsbeginn.
+
+@key 20001630/p11/abs2/satz2
+
+@nicht-modelliert 20001630/p11/abs1: Halteverbot mit Bewilligung auf Antrag für Züchtung und Forschung: Behördenentscheidung nach Wertungen
+@nicht-modelliert 20001630/p11/abs2/satz1: Überwachungspflicht ohne Maß und ohne Frist
+@nicht-modelliert 20001630/p11/abs3: Maßnahmen, die die Behörde anordnen kann: Ermessen
+@nicht-modelliert 20001630/p11/abs4: Form der Anordnungen (Bescheid oder Verordnung) und Anhörung: Verfahren der Behörde -/
+def meldepflicht11 (stichtag : Datum) (verfuegungsberechtigt ersterUnterabschnitt : Bool)
+    (atypischOderVerdacht gefahrdrohend : Wertung) : Option Wertung :=
+  if Datum.le ⟨2021, 4, 1⟩ stichtag then
+    some (if !verfuegungsberechtigt || ersterUnterabschnitt then .nein else Wertung.und atypischOderVerdacht gefahrdrohend)
+  else none
+
+example : meldepflicht11 ⟨2027, 1, 12⟩ true false .ja .ja = some .ja ∧ meldepflicht11 ⟨2027, 1, 12⟩ false false .ja .ja = some .nein ∧
+    meldepflicht11 ⟨2027, 1, 12⟩ true true .ja .ja = some .nein ∧ meldepflicht11 ⟨2027, 1, 12⟩ true false .ja .nein = some .nein ∧
+    meldepflicht11 ⟨2027, 1, 12⟩ true false .offen .ja = some .offen ∧ meldepflicht11 ⟨2021, 4, 1⟩ true false .ja .ja = some .ja ∧
+    meldepflicht11 ⟨2021, 3, 31⟩ true false .ja .ja = none := by decide
+
+example : meldepflicht11 ⟨2027, 1, 12⟩ true false .nein .ja = some .nein := by decide
+
+/-- § 16 Abs 5 Satz 4: Die Nachweise zur Verlässlichkeit dürfen bei der Vorlage nicht älter als drei Monate sein. Die Zählweise
+    ist die der Jahresfristen (`Datum.plusMonate`); ein Nachweis mit einem Datum nach der Vorlage zählt nicht.
+
+@key 20001630/p16/abs5/satz4 -/
+def nachweisZeitgerecht (ausgestellt vorgelegt : Datum) : Bool :=
+  Datum.le ausgestellt vorgelegt && Datum.le vorgelegt (ausgestellt.plusMonate 3)
+
+example : nachweisZeitgerecht ⟨2027, 1, 10⟩ ⟨2027, 4, 10⟩ = true ∧ nachweisZeitgerecht ⟨2027, 1, 10⟩ ⟨2027, 4, 11⟩ = false ∧
+    nachweisZeitgerecht ⟨2027, 1, 10⟩ ⟨2027, 1, 9⟩ = false := by decide
+
+example : nachweisZeitgerecht ⟨2027, 1, 10⟩ ⟨2027, 1, 10⟩ = true := by decide
+
+/-- Die Fortbildung ist aktuell, wenn der Antrag nicht nach dem Tag der Teilnahme plus zwei Jahre liegt (§ 16 Abs 8).
+
+@key 20001630/p16/abs8/satz2 -/
 def fortbildungAktuell (teilnahme antrag : Datum) : Bool :=
   Datum.le teilnahme antrag && Datum.le antrag (teilnahme.plusJahre 2)
 

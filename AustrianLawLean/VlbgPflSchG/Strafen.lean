@@ -77,7 +77,13 @@ def gruppe : Uebertretung → Gruppe
 end Uebertretung
 
 /-- Höchstbetrag der Geldstrafe in Cent (§ 32 Abs 2). `wiederholt` ist eine Tatsache des Aufrufers: ob ein
-    Wiederholungsfall vorliegt, sagt dieses Gesetz nicht. Nur die hohe Gruppe steigt im Wiederholungsfall auf 60.000 Euro. -/
+    Wiederholungsfall vorliegt, sagt dieses Gesetz nicht. Nur die hohe Gruppe steigt im Wiederholungsfall auf 60.000 Euro.
+
+@key 20001630/p32/abs1
+@key 20001630/p32/abs2
+@nicht-modelliert 20001630/p32/abs3: Verfall kann erklärt werden: Ermessen der Strafbehörde
+@nicht-modelliert 20001630/p32/abs4: Sicherung des Verfalls und Anzeige durch Kontrollorgane: Behördenpflichten
+@nicht-modelliert 20001630/p32/abs5: Versuch ist strafbar; ein eigener Strafrahmen steht nicht da -/
 def hoechstbetrag (u : Uebertretung) (wiederholt : Bool) : Nat :=
   match u.gruppe with
   | .hoch => if wiederholt then 6000000 else 3000000

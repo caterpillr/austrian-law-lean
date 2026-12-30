@@ -24,8 +24,11 @@ Zitate (wörtlich):
 
 ## Annahmen und Lesarten
 
-1. **Z 3 ersetzt Z 1.** Der Wortlaut von Z 1 beginnt mit „sofern sich aus den folgenden Ziffern nichts anderes ergibt“. Ist der
-   Tatbestand von Z 3 erfüllt, gilt die Hälfte der Höhe, sonst Z 1. Lesart.
+1. **Z 3 und die 3 m der Z 1.** Der Wortlaut von Z 1 beginnt mit „sofern sich aus den folgenden Ziffern nichts anderes ergibt“. Ist der
+   Tatbestand von Z 3 erfüllt, muss der Abstand die Hälfte der Höhe betragen; die 3 m der Z 1 bleiben als Untergrenze stehen (Lesart: Z 3
+   ergibt nichts anderes zu den 3 m, sie hebt nur das Maß an). „ihrer Höhe“ in Z 3 kann die Höhe des Gebäudes oder des Gebäudeteils meinen.
+   Darum sind beide Höhen Eingaben (`gebaeudeHoeheCm`, `hoeheCm`); gehen die Lesarten auseinander oder ist der Teil höher als das Gebäude
+   (unmögliche Eingabe), ist das Ergebnis `offen`.
 2. **Fluchtniveau.** Das Gesetz erklärt den Begriff „Fluchtniveau“ nicht. Der Tatbestand ist eine Tatsache, die der Eingabe
    `hochhausTatbestand` zugrunde liegt (nach den Plänen), nicht eine Auslegung.
 3. **Höhe und Abstand** sind in cm eingegeben (ganze Zahlen). Die Grenze liegt bei höher als 9 m (900 cm nicht erreicht, 901 cm
@@ -120,6 +123,8 @@ structure Vorhaben where
   abstandCm : Nat
   /-- Fluchtniveau über 22 m oder allseitige Traufenhöhe über 25 m (§ 40 Z 3), nach den Plänen festgestellt. -/
   hochhausTatbestand : Bool
+  /-- Höhe des ganzen Gebäudes in cm, nach § 40 Z 6 gemessen; wird nur bei `hochhausTatbestand` gelesen (Z 3 „ihrer Höhe“). -/
+  gebaeudeHoeheCm : Nat
   /-- Ein Bauteil nach § 41 Abs 2 (Keller, Verputz, Erker, Balkon und dergleichen) liegt im Abstand. -/
   unterschreitungAbs2 : Bool
   /-- Aufstockung eines Altbestands nach § 41 Abs 1 Z 6. -/
@@ -153,14 +158,29 @@ structure Vorhaben where
   Pultdach besteht. -/
   pultdachFirstCm : Option Nat
 
-/-- § 40 Z 1 und Z 3: reicht der Abstand, ohne Ausnahme? Z 3 ersetzt Z 1 (Lesart). -/
-def mindestabstandReicht (v : Vorhaben) : Bool :=
-  if v.hochhausTatbestand then
-    decide (v.hoeheCm ≤ 2 * v.abstandCm)
-  else
-    decide (300 ≤ v.abstandCm) && (decide (v.hoeheCm ≤ 900) || decide (v.hoeheCm ≤ 3 * v.abstandCm))
+/-- § 40 Z 3 für eine Höhe: die Hälfte der Höhe und mindestens 3 m.
 
-/-- § 41 Abs 1 Z 5 lit a bis f: alle Voraussetzungen zugleich („unter folgenden Voraussetzungen“, Schlussteil). -/
+@key 20000726/p40/z3 -/
+def hochhausReichtBei (abstandCm hoeheCm : Nat) : Bool :=
+  decide (300 ≤ abstandCm) && decide (hoeheCm ≤ 2 * abstandCm)
+
+/-- § 40 Z 1 und Z 3: reicht der Abstand, ohne Ausnahme? Im Hochhauszweig werden beide Lesarten von „ihrer Höhe“ (Gebäude oder Teil)
+    gerechnet; gehen sie auseinander oder ist der Teil höher als das Gebäude, ist die Antwort `offen`.
+
+@key 20000726/p40/z1/satz1
+@key 20000726/p40/z1/satz2 -/
+def mindestabstandReicht (v : Vorhaben) : Wertung :=
+  if v.hochhausTatbestand then
+    if v.gebaeudeHoeheCm < v.hoeheCm then .offen
+    else if hochhausReichtBei v.abstandCm v.hoeheCm = hochhausReichtBei v.abstandCm v.gebaeudeHoeheCm then
+      Wertung.ofBool (hochhausReichtBei v.abstandCm v.hoeheCm)
+    else .offen
+  else
+    Wertung.ofBool (decide (300 ≤ v.abstandCm) && (decide (v.hoeheCm ≤ 900) || decide (v.hoeheCm ≤ 3 * v.abstandCm)))
+
+/-- § 41 Abs 1 Z 5 lit a bis f: alle Voraussetzungen zugleich („unter folgenden Voraussetzungen“, Schlussteil).
+
+@key 20000726/p41/abs1/z5 -/
 def z5Erfuellt (v : Vorhaben) : Bool :=
   decide (0 < v.laengeSummeCm) && !v.betriebOderTiere && !v.oeffnungUnter2m && !v.anschlussOeffnungUnter1m
     && decide (v.laengeSummeCm ≤ 1500) && decide (v.traufeCm ≤ 300)
@@ -169,12 +189,17 @@ def z5Erfuellt (v : Vorhaben) : Bool :=
         | none => true
         | some f => decide (f ≤ 300))
 
-/-- § 41 Abs 1 Z 2: die Maße müssen stimmen; sonst hilft die Wertung nicht. -/
+/-- § 41 Abs 1 Z 2: die Maße müssen stimmen; sonst hilft die Wertung nicht.
+
+@key 20000726/p41/abs1/z2 -/
 def widmungsneutralMasse (v : Vorhaben) : Wertung :=
   if decide (v.flaecheCm2 ≤ 500000) && decide (v.seiteCm ≤ 1500) then v.widmungsneutral else .nein
 
 /-- Die Ausnahmen nach § 41 Abs 1 (Z 1, Z 2, Z 3, Z 5) zusammen. Ein sicheres „ja“ genügt; ein `offen` bleibt `offen`, wenn kein
-    „ja“ gesichert ist. -/
+    „ja“ gesichert ist.
+
+@key 20000726/p41/abs1/z1
+@key 20000726/p41/abs1/z3 -/
 def ausnahme (v : Vorhaben) : Wertung :=
   if v.gegenErholungsflaeche || z5Erfuellt v then .ja
   else Wertung.oder v.geschlossenBebaut (widmungsneutralMasse v)
@@ -184,26 +209,44 @@ def ausnahme (v : Vorhaben) : Wertung :=
     Reihenfolge: Fassung vor dem 1. September 2021 und ein Bebauungsplan geben `offen`. Reicht der Abstand nach § 40 Z 1 und Z 3,
     ist das Ergebnis `eingehalten`. Sonst entscheiden die Ausnahmen: ein `ja` gibt `keinAbstandNoetig`, ein `nein` gibt
     `unterschritten`, und ein `offen` (oder ein Bauteil nach § 41 Abs 2, eine Aufstockung) gibt `offen`. Ein nach § 40 Z 4
-    vorgeschriebener größerer Abstand lässt weder `eingehalten` noch `keinAbstandNoetig` zu. -/
+    vorgeschriebener größerer Abstand lässt weder `eingehalten` noch `keinAbstandNoetig` zu.
+
+@key 20000726/p40/t1/satz1
+@key 20000726/p40/z4/satz1
+@key 20000726/p41/abs1/satz1
+@nicht-modelliert 20000726/p40/z2: Schutzdächer haben einen eigenen Abstand (2 m, Höhenregel); die Eingabe `schutzdach` gibt `offen`
+@nicht-modelliert 20000726/p40/z4/satz2: Gutachten als Voraussetzung der Vorschreibung prüft das Modell nicht; die Vorschreibung ist Eingabe
+@nicht-modelliert 20000726/p40/z5, 20000726/p40/z5a: Abstände zu Verkehrsflächen und Bahnanlagen folgen aus Straßen-, Eisenbahn- und Seilbahnrecht
+@nicht-modelliert 20000726/p40/z6: Messung der Höhe vom Gelände ist Sachverhalt; die gemessene Höhe ist Eingabe
+@nicht-modelliert 20000726/p40/z7: Grundteilung nach § 9 Oö. BauO 1994 hängt am künftigen Grundstückszuschnitt, nicht an der Lage des Vorhabens
+@nicht-modelliert 20000726/p40/s1: nur die Anmerkung zur Kundmachung
+@nicht-modelliert 20000726/p41/abs1/z4, 20000726/p41/abs1/z4a: Gewässerbauten und Almgebäude als Eingabe `weitereAusnahmen` (Ergebnis `offen`)
+@nicht-modelliert 20000726/p41/abs1/z6: Aufstockung von Altbestand hängt an der Rechtslage vor 1976; Eingabe `aufstockung` (Ergebnis `offen`)
+@nicht-modelliert 20000726/p41/abs1/s1: nur die Anmerkung zur Kundmachung
+@nicht-modelliert 20000726/p41/abs2: Unterschreitungen durch Bauteile; Eingabe `unterschreitungAbs2` (Ergebnis `offen`)
+@nicht-modelliert 20000726/p41/abs3, 20000726/p41/abs4: Bebauungsplanabstände und Vorbauten über Fluchtlinien betreffen andere Grenzen als die hier gefragten
+@nicht-modelliert 20000726/p41/abs5, 20000726/p41/abs6, 20000726/p41/abs7, 20000726/p41/abs8: Überbauung von Verkehrsflächen und Gewässern, keine Frage des Abstands zur Nachbargrenze -/
 def ergebnis (v : Vorhaben) : Ergebnis :=
   if v.stichtag.lt fassungBeginn then .offen
   else if v.bebauungsplanRegelt then .offen
   else if !v.neuOderZubau || v.schutzdach then .offen
-  else if mindestabstandReicht v then (if v.groessererAbstandVorgeschrieben then .offen else .eingehalten)
+  else if mindestabstandReicht v = .ja then (if v.groessererAbstandVorgeschrieben then .offen else .eingehalten)
   else if v.unterschreitungAbs2 || v.aufstockung || v.weitereAusnahmen then .offen
   else match ausnahme v with
     | .ja => if v.groessererAbstandVorgeschrieben then .offen else .keinAbstandNoetig
-    | .nein => .unterschritten
+    | .nein => if mindestabstandReicht v = .offen then .offen else .unterschritten
     | .offen => .offen
 
 /-- Muster: ein freistehendes Wohnhaus, Tag im Geltungsbereich, kein Bebauungsplan, keine Ausnahme. Die Werte sind nur Beispiele. -/
 def muster : Vorhaben :=
   { stichtag := ⟨2026, 6, 1⟩, bebauungsplanRegelt := false, neuOderZubau := true, schutzdach := false,
     weitereAusnahmen := false, groessererAbstandVorgeschrieben := false, hoeheCm := 800, abstandCm := 300, hochhausTatbestand := false,
-    unterschreitungAbs2 := false, aufstockung := false, geschlossenBebaut := .nein, gegenErholungsflaeche := false,
+    gebaeudeHoeheCm := 800, unterschreitungAbs2 := false, aufstockung := false, geschlossenBebaut := .nein, gegenErholungsflaeche := false,
     widmungsneutral := .nein, flaecheCm2 := 0, seiteCm := 0, betriebOderTiere := false, oeffnungUnter2m := false,
     anschlussOeffnungUnter1m := false, laengeSummeCm := 0, traufeCm := 0, gesamthoeheCm := 0, mansarddach := false,
     pultdachFirstCm := none }
+
+example : hochhausReichtBei 300 600 = true ∧ hochhausReichtBei 299 500 = false := by decide
 
 /-! ## Sätze -/
 
@@ -212,14 +255,14 @@ example : ergebnis { muster with groessererAbstandVorgeschrieben := true } = .of
 
 /-- **Satz (Drittelregel):** Über 9 m Höhe reicht der Abstand genau dann, wenn er ein Drittel der Höhe erreicht (Z 1 Satz 2). -/
 theorem ooe_drittel_genau (v : Vorhaben) (h : v.hochhausTatbestand = false) (hoch : 900 < v.hoeheCm) (ab : 300 ≤ v.abstandCm) :
-    mindestabstandReicht v = true ↔ v.hoeheCm ≤ 3 * v.abstandCm := by
+    mindestabstandReicht v = .ja ↔ v.hoeheCm ≤ 3 * v.abstandCm := by
   have hn : ¬ v.hoeheCm ≤ 900 := by omega
-  simp [mindestabstandReicht, h, ab, hn]
+  by_cases hx : v.hoeheCm ≤ 3 * v.abstandCm <;> simp [mindestabstandReicht, h, ab, hn, hx, Wertung.ofBool]
 
 /-- **Satz (Grenze 9 m):** Bis 9 m Höhe genügt der Mindestabstand von 3 m allein (ein Drittel von höchstens 9 m ist höchstens 3 m). -/
 theorem bis_neun_meter_drei_meter (v : Vorhaben) (h : v.hochhausTatbestand = false) (hoch : v.hoeheCm ≤ 900)
-    (ab : 300 ≤ v.abstandCm) : mindestabstandReicht v = true := by
-  simp [mindestabstandReicht, h, ab, hoch]
+    (ab : 300 ≤ v.abstandCm) : mindestabstandReicht v = .ja := by
+  simp [mindestabstandReicht, h, ab, hoch, Wertung.ofBool]
 
 /-- **Satz (Vor dem Stichtag):** Vor dem 1. September 2021 gibt das Modell `offen`. -/
 theorem ooe_vor_fassung_offen (v : Vorhaben) (h : v.stichtag.lt fassungBeginn = true) : ergebnis v = .offen := by
@@ -239,9 +282,30 @@ example : ergebnis { muster with abstandCm := 290 } = .unterschritten := by deci
 example : ergebnis { muster with hoeheCm := 1000, abstandCm := 334 } = .eingehalten := by decide
 example : ergebnis { muster with hoeheCm := 1000, abstandCm := 333 } = .unterschritten := by decide
 
-/-- **Nicht-Leerheit (Fluchtniveau):** Bei mehr als 22 m Fluchtniveau braucht das 10 m hohe Gebäude die Hälfte der Höhe, also 5 m. -/
-example : ergebnis { muster with hoeheCm := 1000, abstandCm := 400, hochhausTatbestand := true } = .unterschritten := by decide
-example : ergebnis { muster with hoeheCm := 1000, abstandCm := 500, hochhausTatbestand := true } = .eingehalten := by decide
+/-- **Nicht-Leerheit (Fluchtniveau):** Bei einem 10 m hohen Gebäude mit mehr als 22 m Fluchtniveau-Tatbestand braucht der Abstand die
+    Hälfte der Höhe, also 5 m. -/
+example : ergebnis { muster with hoeheCm := 1000, gebaeudeHoeheCm := 1000, abstandCm := 400, hochhausTatbestand := true } = .unterschritten := by
+  decide
+example : ergebnis { muster with hoeheCm := 1000, gebaeudeHoeheCm := 1000, abstandCm := 500, hochhausTatbestand := true } = .eingehalten := by
+  decide
+
+/-- **Die 3 m gelten auch im Hochhauszweig:** Ein 4 m hoher Teil eines Gebäudes mit 2 m Abstand hält den Mindestabstand nicht, obwohl 4 m
+    das Doppelte von 2 m ist. -/
+theorem hochhaus_vier_meter_teil_zwei_meter_abstand :
+    ergebnis { muster with hoeheCm := 400, gebaeudeHoeheCm := 3000, abstandCm := 200, hochhausTatbestand := true } = .unterschritten := by
+  decide
+
+/-- **Die Lesarten von „ihrer Höhe“ gehen auseinander:** Der Teil (4 m) verlangt 3 m, das ganze Gebäude (30 m) 15 m. Bei 4 m Abstand ist
+    die Antwort offen, ab 15 m eingehalten. -/
+theorem hochhaus_lesarten :
+    ergebnis { muster with hoeheCm := 400, gebaeudeHoeheCm := 3000, abstandCm := 400, hochhausTatbestand := true } = .offen ∧
+    ergebnis { muster with hoeheCm := 400, gebaeudeHoeheCm := 3000, abstandCm := 1499, hochhausTatbestand := true } = .offen ∧
+    ergebnis { muster with hoeheCm := 400, gebaeudeHoeheCm := 3000, abstandCm := 1500, hochhausTatbestand := true } = .eingehalten := by
+  decide
+
+/-- Ein Teil, der höher als das Gebäude wäre, ist unmöglich: offen. -/
+example : mindestabstandReicht { muster with hoeheCm := 1000, gebaeudeHoeheCm := 900, abstandCm := 600, hochhausTatbestand := true } = .offen := by
+  decide
 
 /-- **Nicht-Leerheit (Ausnahme Erholungsfläche):** Gegenüber einer öffentlichen Erholungsfläche ist kein Abstand nötig (Z 3 des
     § 41 Abs 1). -/
@@ -258,5 +322,11 @@ example : ergebnis { muster with abstandCm := 100, laengeSummeCm := 1501, traufe
 
 /-- **Nicht-Leerheit (offene Lesart):** Ist das geschlossen bebaute Gebiet eine offene Wertung, bleibt das Ergebnis offen. -/
 example : ergebnis { muster with abstandCm := 100, geschlossenBebaut := .offen } = .offen := by decide
+
+/-- Jede Sperre für sich gibt `offen`: kein Neu- oder Zubau, ein Schutzdach, ein Bauteil im Abstand, eine Aufstockung. -/
+example : ergebnis { muster with neuOderZubau := false } = .offen ∧ ergebnis { muster with schutzdach := true } = .offen ∧
+    ergebnis { muster with abstandCm := 290, unterschreitungAbs2 := true } = .offen ∧
+    ergebnis { muster with abstandCm := 290, aufstockung := true } = .offen ∧
+    ergebnis { muster with abstandCm := 290, weitereAusnahmen := true } = .offen := by decide
 
 end AustrianLawLean.OoeBauTG.Abstaende

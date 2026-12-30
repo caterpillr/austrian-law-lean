@@ -65,10 +65,8 @@ früheren Fassung des § 19 Abs 2. Keine dieser Entscheidungen betrifft eine der
 
 ## Nicht modelliert
 
-* § 17 (Zivilprozess- und Exekutionssachen) und § 16 Abs 1 (die gemeinsamen Geschäfte, etwa Mahnverfahren).
-* § 19 Abs 1 Z 2, 3 und 5 (Exekution zur Sicherstellung, einstweilige Verfügungen, Anträge nach den §§ 35 und 36 EO).
-* § 20 Abs 1 (Gerichtserlag nach § 1425 ABGB) und die Verfügungen zur Einziehung nach dem VerwEinzG.
-* § 21 Abs 1 Z 2 und Abs 2 (Anlegung des Grundbuchs, Schiffsregister).
+* § 17 (Zivilprozess- und Exekutionssachen). Die gemeinsamen Geschäfte des § 16 Abs 1 und § 18 stehen im Modul Verlassenschaft.
+* Die Verfügungen zur Einziehung nach dem VerwEinzG.
 * §§ 9 und 10: Der Richter kann eine Sache an sich ziehen, der Rechtspfleger muss in Fällen vorlegen. Das Modell sagt, wer nach dem
   Wirkungskreis zuständig ist.
 * § 18 Abs 3 und § 19 Abs 2 Z 4: die Ermittlung des Wertes; der Wert ist Eingabe.
@@ -82,34 +80,10 @@ namespace AustrianLawLean.RPflG.Wirkungskreis
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.RPflG.Verlassenschaft (Zustaendigkeit)
+open AustrianLawLean.RPflG.Verlassenschaft (Zustaendigkeit AllgemeineVorbehalte musterOhneVorbehalt)
 
 /-- Die Wertgrenze des § 19 Abs 2 Z 4: 150 000 Euro in Cent. -/
 def vermoegensgrenzeCent : Nat := 15000000
-
-/-- Die Vorbehalte, die in jedem Wirkungskreis gelten (§ 16 Abs 2; Z 2 ist aufgehoben). -/
-structure AllgemeineVorbehalte where
-  /-- Ein Bericht an eine vorgesetzte Behörde (Z 1). -/
-  bericht : Bool
-  /-- Die Erledigung einer Beschwerde (Z 3). -/
-  beschwerde : Bool
-  /-- Die Anordnung oder Abnahme eines Eides (Z 4). -/
-  eid : Bool
-  /-- Die Anordnung der Haft oder die Umwandlung einer Geldstrafe in Haft (Z 5). -/
-  haft : Bool
-  /-- Eine Entscheidung, bei der ausländisches Recht anzuwenden ist (Z 6). -/
-  auslaendischesRecht : Bool
-  deriving Repr, DecidableEq
-
-/-- Ein Geschäft ohne jeden Vorbehalt des § 16 Abs 2. -/
-def musterOhneVorbehalt : AllgemeineVorbehalte := ⟨false, false, false, false, false⟩
-
-/-- Greift einer der Vorbehalte des § 16 Abs 2?
-
-@key 10002703/p16/abs2
-@nicht-modelliert 10002703/p16/abs1: die gemeinsamen Geschäfte (Mahnverfahren, Bestätigungen, Ordnungsstrafen) sind nicht modelliert -/
-def AllgemeineVorbehalte.greift (v : AllgemeineVorbehalte) : Bool :=
-  v.bericht || v.beschwerde || v.eid || v.haft || v.auslaendischesRecht
 
 /-- Aus dem Richtervorbehalt wird die Zuständigkeit; vor dem Beginn der modellierten Fassung gibt es kein Ergebnis. -/
 def ausVorbehalt (stichtag beginn : Tag) (vorbehalt : Wertung) : Zustaendigkeit :=
@@ -150,6 +124,12 @@ inductive PflegschaftsSache where
   | belehrungMinderjaehriger
   /-- Angelegenheiten nach dem UbG oder dem HeimAufG (Abs 2 Z 8 und 9). -/
   | unterbringungOderHeimaufenthalt
+  /-- Exekution zur Sicherstellung (Abs 1 Z 2): auf einen Titel des Pflegschaftsgerichts über Unterhalt, ohne Zwangsverwaltung. -/
+  | exekutionZurSicherstellung (titelPflegschaftsgericht zwangsverwaltung : Bool)
+  /-- Einstweilige Verfügung nach § 382a oder § 382 Z 8 lit a EO (Abs 1 Z 3); fällt die Hauptsache in den Wirkungskreis des Rechtspflegers? -/
+  | einstweiligeVerfuegung (hauptsacheBeimRechtspfleger : Bool)
+  /-- Antrag nach § 35 oder § 36 EO (Abs 1 Z 5); betrifft er eine Unterhaltssache nach Z 1 oder 4? -/
+  | antragNach35oder36EO (unterhaltssache : Bool)
   deriving Repr, DecidableEq
 
 /-- Der Vorbehalt, der sich aus der Art der Sache ergibt (§ 19 Abs 2 Z 1 bis 5 und 7 bis 9). -/
@@ -165,6 +145,9 @@ def sacheVorbehalten : PflegschaftsSache → Wertung
   | .kuratorUnbekannteTeilnehmer => .ja
   | .belehrungMinderjaehriger => .ja
   | .unterbringungOderHeimaufenthalt => .ja
+  | .exekutionZurSicherstellung t z => if t && !z then .nein else .offen
+  | .einstweiligeVerfuegung h => if h then .nein else .offen
+  | .antragNach35oder36EO u => if u then .nein else .offen
 
 /-- Ein Fall in Kindschafts-, Erwachsenenschutz- oder Kuratelsangelegenheiten. -/
 structure Pflegschaftsfall where
@@ -190,9 +173,12 @@ wegen (§ 46 Abs 4 und 5).
 @key 10002703/p19/abs1/z1
 @key 10002703/p19/abs1/z4
 @key 10002703/p19/abs2
-@nicht-modelliert 10002703/p19/abs1/z2: Exekution zur Sicherstellung
-@nicht-modelliert 10002703/p19/abs1/z3: einstweilige Verfügungen, mit eigener Bedingung
-@nicht-modelliert 10002703/p19/abs1/z5: Anträge nach den §§ 35 und 36 EO -/
+@key 10002703/p19/abs1/z2
+@key 10002703/p19/abs1/z3
+@key 10002703/p19/abs1/z5
+
+Wo die Bedingung der Z 2, 3 oder 5 fehlt, nennt Abs 1 die Sache nicht: `offen`. Bei Z 3 bezieht das Modell das „sofern“ auf beide
+Verfügungen (**Lesart**); ohne Hauptsache beim Rechtspfleger bleibt auch die nach § 382a `offen`. -/
 def zustaendigPflegschaft (stichtag : Tag) (f : Pflegschaftsfall) : Zustaendigkeit :=
   ausVorbehalt stichtag beginnPflegschaft
     (Wertung.oder (Wertung.oder (Wertung.ofBool f.vorbehalte.greift) (sacheVorbehalten f.sache)) (auslandsVorbehalt f))
@@ -285,21 +271,61 @@ def zustaendigInsolvenz (stichtag : Tag) (vorBezirksgericht : Bool) (v : Allgeme
 
 /-- Einziehung eines gerichtlichen Verwahrnisses; `eingeleitet` ist der Tag der Einleitung des Einziehungsverfahrens, der Wert in Cent.
 
-@key 10002703/p20/abs2
-@nicht-modelliert 10002703/p20/abs1: die Geschäfte der Hinterlegung nach § 1425 ABGB haben keine Grenze und keinen Vorbehalt -/
+@key 10002703/p20/abs2 -/
 def zustaendigVerwahrnis (eingeleitet : Tag) (wertCent : Option Nat) (v : AllgemeineVorbehalte) : Zustaendigkeit :=
   ausVorbehalt eingeleitet (tagNr 2011 5 1) (Wertung.oder (Wertung.ofBool v.greift) (uebersteigt 1000000 wertCent))
 
 /-- Geschäfte des Grundbuchsverfahrens und der Urkundenhinterlegung (§ 21 Abs 1 Z 1): Dem Richter bleiben die Anträge nach § 6b GUG
-(Abs 3). Das Anlegungs- und Ergänzungsverfahren (Abs 1 Z 2) ist nicht erfasst.
+(Abs 3).
 
 @key 10002703/p21/abs1/satz1
 @key 10002703/p21/abs1/z1
-@key 10002703/p21/abs3
-@nicht-modelliert 10002703/p21/abs1/z2: Anlegung und Ergänzung des Grundbuchs, mit eigener Bedingung
-@nicht-modelliert 10002703/p21/abs2: Schiffsregister ohne Grenze und Vorbehalt -/
+@key 10002703/p21/abs3 -/
 def zustaendigGrundbuch (stichtag : Tag) (antragNach6bGUG : Bool) (v : AllgemeineVorbehalte) : Zustaendigkeit :=
   ausVorbehalt stichtag (tagNr 2024 9 1) (Wertung.ofBool (v.greift || antragNach6bGUG))
+
+/-- Gerichtliche Hinterlegung nach § 1425 ABGB im Außerstreitverfahren.
+
+@key 10002703/p20/abs1 -/
+def zustaendigErlag (stichtag : Tag) (v : AllgemeineVorbehalte) : Zustaendigkeit :=
+  ausVorbehalt stichtag (tagNr 2011 5 1) (Wertung.ofBool v.greift)
+
+/-- Die Schritte im Anlegungs- und Ergänzungsverfahren (§ 21 Abs 1 Z 2). -/
+inductive AnlegungsSchritt where
+  /-- Verzeichnisse, Entwürfe und Einlagen verfassen. -/
+  | verfassen
+  /-- Einwendungen, Anmeldungen und Widersprüche; wird nur die Berichtigung offenbarer Unrichtigkeiten begehrt? -/
+  | einwendung (nurOffenbareUnrichtigkeit : Bool)
+  deriving DecidableEq, Repr
+
+/-- § 21 Abs 1 Z 2: Anlegung und Ergänzung des Grundbuchs. Das „sofern“ bezieht das Modell auf die Einwendungen, Anmeldungen und
+    Widersprüche (**Lesart**); geht das Begehren weiter, nennt der Text es nicht (`offen`).
+
+@key 10002703/p21/abs1/z2 -/
+def zustaendigAnlegung (stichtag : Tag) (s : AnlegungsSchritt) (v : AllgemeineVorbehalte) : Zustaendigkeit :=
+  ausVorbehalt stichtag (tagNr 2024 9 1) (Wertung.oder (Wertung.ofBool v.greift)
+    (match s with
+      | .verfassen => .nein
+      | .einwendung nur => if nur then .nein else .offen))
+
+/-- § 21 Abs 2: die Geschäfte der Schiffsregister.
+
+@key 10002703/p21/abs2 -/
+def zustaendigSchiffsregister (stichtag : Tag) (v : AllgemeineVorbehalte) : Zustaendigkeit :=
+  ausVorbehalt stichtag (tagNr 2024 9 1) (Wertung.ofBool v.greift)
+
+example : zustaendigErlag (tagNr 2026 6 1) musterOhneVorbehalt = .rechtspfleger ∧
+    zustaendigAnlegung (tagNr 2026 6 1) .verfassen musterOhneVorbehalt = .rechtspfleger ∧
+    zustaendigAnlegung (tagNr 2026 6 1) (.einwendung false) musterOhneVorbehalt = .offen ∧
+    zustaendigSchiffsregister (tagNr 2026 6 1) ⟨false, false, true, false, false⟩ = .richter := by decide
+
+example : zustaendigErlag (tagNr 2011 4 30) musterOhneVorbehalt = .fassungNichtModelliert ∧
+    zustaendigErlag (tagNr 2011 5 1) musterOhneVorbehalt = .rechtspfleger ∧
+    zustaendigAnlegung (tagNr 2024 8 31) .verfassen musterOhneVorbehalt = .fassungNichtModelliert ∧
+    zustaendigAnlegung (tagNr 2024 9 1) (.einwendung true) musterOhneVorbehalt = .rechtspfleger ∧
+    zustaendigSchiffsregister (tagNr 2024 8 31) musterOhneVorbehalt = .fassungNichtModelliert ∧
+    zustaendigSchiffsregister (tagNr 2024 9 1) musterOhneVorbehalt = .rechtspfleger ∧
+    sacheVorbehalten (.antragNach35oder36EO false) = .offen := by decide
 
 /-! ## Sätze und Beispiele -/
 
@@ -394,7 +420,10 @@ theorem beispiel_pflegschaft_ziffern :
     z (.vermoegensueberwachung none) = .offen ∧ z .erwachsenenvertreterOderUngeborenenkurator = .richter ∧
     z (.abwesenheitskurator false false) = .rechtspfleger ∧ z (.abwesenheitskurator true false) = .richter ∧
     z (.abwesenheitskurator false true) = .richter ∧ z .kuratorUnbekannteTeilnehmer = .richter ∧
-    z .belehrungMinderjaehriger = .richter ∧ z .unterbringungOderHeimaufenthalt = .richter := by
+    z .belehrungMinderjaehriger = .richter ∧ z .unterbringungOderHeimaufenthalt = .richter ∧
+    z (.exekutionZurSicherstellung true false) = .rechtspfleger ∧ z (.exekutionZurSicherstellung true true) = .offen ∧
+    z (.einstweiligeVerfuegung true) = .rechtspfleger ∧ z (.einstweiligeVerfuegung false) = .offen ∧
+    z (.antragNach35oder36EO true) = .rechtspfleger := by
   decide
 
 /-- Mit Auslandsbezug entscheidet die Frage, ob die Entscheidung rein vermögensrechtlich ist (§ 19 Abs 2 Z 6). -/

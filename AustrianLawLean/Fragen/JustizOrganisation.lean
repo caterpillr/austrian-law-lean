@@ -16,26 +16,27 @@ open AustrianLawLean.AVG.Fristen (tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (kalender2026)
 open AustrianLawLean.RPflG.Vorstellung (vorstellungRechtzeitig)
-open AustrianLawLean.RPflG.Verlassenschaft (Verlassenschaft Zustaendigkeit zustaendigkeit)
-open AustrianLawLean.RPflG.Wirkungskreis (musterOhneVorbehalt zustaendigPflegschaft zustaendigFirmenbuch zustaendigVerwahrnis)
+open AustrianLawLean.RPflG.Verlassenschaft (Verlassenschaft Zustaendigkeit zustaendigkeit musterOhneVorbehalt)
+open AustrianLawLean.RPflG.Wirkungskreis (zustaendigPflegschaft zustaendigFirmenbuch zustaendigVerwahrnis)
 open AustrianLawLean.StAGDV.Aufbewahrung (Art Ausscheiden ausscheiden beginnAktenlager)
 
-/-- **Frage:** Der Rechtspfleger hat in Österreich am Montag, 2. März 2026, eine Entscheidung zugestellt. Kann ich dagegen am Montag, 16. März 2026,
-noch Vorstellung an den Richter erheben, wenn die Entscheidung wegen des Streitwerts nicht anfechtbar ist?
-    **Antwort:** Ja, sofern die Entscheidung nach dem Streitwert nicht anfechtbar ist. Die Vorstellung ist binnen vierzehn Tagen ab Zustellung zu erheben (§ 12 Abs 2 RPflG). Am 17. März ist sie verspätet: Nein.
+/-- **Frage:** Ein Rechtspfleger hat Ihnen in Österreich am Montag, 2. März 2026, eine wegen des Streitwerts nicht anfechtbare Entscheidung zugestellt.
+Können Sie am Montag, 16. März 2026, noch Vorstellung an den Richter erheben?
+    **Antwort:** Ja, die Vorstellung ist binnen vierzehn Tagen ab Zustellung zu erheben (§ 12 Abs 2 RPflG), am 17. März wäre sie verspätet. Das gilt nur, wenn die
+Entscheidung wegen des Streitwerts nicht oder nur beschränkt anfechtbar ist. Bringen Sie sie bei dem Gericht ein, das entschieden hat.
 -/
 theorem frage_vorstellung_frist :
     vorstellungRechtzeitig kalender2026 (tagNr 2026 3 2) (tagNr 2026 3 16) = .ja ∧
     vorstellungRechtzeitig kalender2026 (tagNr 2026 3 2) (tagNr 2026 3 17) = .nein := by
   decide
 
-/-- **Frage:** In Österreich hat die Verlassenschaft meines Vaters (Nachlass) Aktiven von voraussichtlich 250 000 Euro. Entscheidet dann der Rechtspfleger?
+/-- **Frage:** In Österreich hat die Verlassenschaft Ihres Vaters (Nachlass) Aktiven von voraussichtlich 250 000 Euro. Entscheidet dann der Rechtspfleger?
     **Antwort:** Nein, der Rechtspfleger entscheidet nicht; der Richter entscheidet, weil die Aktiven über 200 000 Euro liegen (§ 18 Abs 2 Z 1
     lit a RPflG). Liegen sie bei genau 200 000 Euro, bleibt es beim Rechtspfleger, wenn kein anderer Vorbehalt greift.
 -/
 theorem frage_verlassenschaft_wert :
-    zustaendigkeit (tagNr 2026 6 1) ⟨some 25000000, false, false, .nein⟩ = .richter ∧
-    zustaendigkeit (tagNr 2026 6 1) ⟨some 20000000, false, false, .nein⟩ = .rechtspfleger := by
+    zustaendigkeit (tagNr 2026 6 1) ⟨some 25000000, false, musterOhneVorbehalt, .nein⟩ = .richter ∧
+    zustaendigkeit (tagNr 2026 6 1) ⟨some 20000000, false, musterOhneVorbehalt, .nein⟩ = .rechtspfleger := by
   decide
 
 /-- **Frage:** In Österreich gehört die Verlassenschaft einem protokollierten Einzelunternehmer, die Aktiven sind klein. Entscheidet dann der Rechtspfleger?
@@ -43,8 +44,8 @@ theorem frage_verlassenschaft_wert :
     Nachlass offen, wer entscheidet, solange nicht geklärt ist, ob eine bäuerliche Liegenschaft mit besonderen Erbteilungsvorschriften dazugehört.
 -/
 theorem frage_verlassenschaft_unternehmer :
-    zustaendigkeit (tagNr 2026 6 1) ⟨some 1000000, true, false, .offen⟩ = .richter ∧
-    zustaendigkeit (tagNr 2026 6 1) ⟨some 1000000, false, false, .offen⟩ = .offen := by
+    zustaendigkeit (tagNr 2026 6 1) ⟨some 1000000, true, musterOhneVorbehalt, .offen⟩ = .richter ∧
+    zustaendigkeit (tagNr 2026 6 1) ⟨some 1000000, false, musterOhneVorbehalt, .offen⟩ = .offen := by
   decide
 
 /-- **Frage:** Hebt eine Staatsanwaltschaft in Österreich ihre Akten dreißig Jahre lang auf?

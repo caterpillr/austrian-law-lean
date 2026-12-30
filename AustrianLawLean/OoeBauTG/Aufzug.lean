@@ -76,7 +76,11 @@ inductive Vorhabensart where
 
 /-- Ist ein Personenaufzug nach § 25 Abs 3 vorgeschrieben? Die Wertung `ja` heißt: diese Vorschrift verlangt einen Aufzug.
     `nein` heißt: dieser Absatz verlangt keinen Aufzug (der Tatbestand fehlt; andere Vorschriften sind nicht geprüft).
-    `offen` heißt: die Frage ist nach dem Wortlaut offen (Gleichkommen). Vor dem 1. Juli 2013 ist die Antwort `offen`. -/
+    `offen` heißt: die Frage ist nach dem Wortlaut offen (Gleichkommen). Vor dem 1. Juli 2013 ist die Antwort `offen`.
+
+@key 20000726/p25/abs3
+@nicht-modelliert 20000726/p25/abs1: Anforderung an Zugänglichkeit und Durchgangshöhen „entsprechend dem Verwendungszweck“, ohne Maß
+@nicht-modelliert 20000726/p25/abs2: Treppen oder Rampen und Treppenhäuser, soweit nach Verwendungszweck und Bauwerkshöhe erforderlich: Wertung ohne Schwelle -/
 def aufzugsPflicht (stichtag : Datum) (wohnGebaeude : Bool) (art : Vorhabensart) (geschosse : Nat) : Wertung :=
   if stichtag.lt fassungBeginn then .offen
   else if !wohnGebaeude then .nein

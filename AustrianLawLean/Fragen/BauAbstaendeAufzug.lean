@@ -15,15 +15,16 @@ namespace AustrianLawLean.Fragen.BauAbstaendeAufzug
 /-! ## Oberösterreich -/
 
 open AustrianLawLean.OoeBauTG.Aufzug in
-/-- **Frage:** Ich möchte in Oberösterreich ein Wohnhaus mit vier Geschoßen über dem Erdboden neu bauen. Muss es einen
+/-- **Frage:** Sie möchten in Oberösterreich ein Wohnhaus mit vier Geschoßen über dem Erdboden neu bauen. Muss es einen
     Personenaufzug haben?
     **Antwort:** Ja. Nach § 25 Abs 3 Satz 1 des Oö. Bautechnikgesetzes 2013 ist bei einem Neubau eines Wohngebäudes mit mehr als
-    drei Geschoßen über dem Erdboden mindestens ein Personenaufzug zu errichten. -/
+    drei Geschoßen über dem Erdboden mindestens ein Personenaufzug zu errichten. Die Baubehörde kann im Einzelfall Erleichterungen
+    zulassen (§ 53); klären Sie das vor der Einreichung. -/
 theorem frage_ooe_aufzug_vier_geschosse :
     aufzugsPflicht ⟨2026, 6, 1⟩ true .neubau 4 = .ja := by decide
 
 open AustrianLawLean.OoeBauTG.Abstaende in
-/-- **Frage:** Mein neues Haus in Oberösterreich wird 10 m hoch. Reichen 3,34 m Abstand zur Nachbargrenze?
+/-- **Frage:** Ihr neues Haus in Oberösterreich wird 10 m hoch. Reichen 3,34 m Abstand zur Nachbargrenze?
     **Antwort:** Ja, bei einer Höhe von über 9 m muss der Abstand ein Drittel der Höhe betragen (§ 40 Z 1 Satz 2), 3,34 m reichen.
     Mit 3,33 m wird er unterschritten, außer es greift eine Ausnahme nach § 41 Abs 1. Das gilt für einen Neubau, wenn kein Bebauungsplan
     etwas anderes festlegt, das Fluchtniveau nicht über 22 m und die Traufenhöhe nicht allseits über 25 m liegt (§ 40 Z 3), kein
