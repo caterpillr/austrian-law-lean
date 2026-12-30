@@ -102,8 +102,8 @@ def venenzugangStunden (s : Stunden) : Bool := decide (10 ≤ s.theorie) && deci
 def intubationStunden (s : Stunden) : Bool := decide (30 ≤ s.theorie) && decide (80 ≤ s.krankenanstalt)
 
 /-- § 43 Abs 2: Berufsmodul (Theorie); erst ab 22. März 2020 (Fassung `NOR40221521`). -/
-def berufsmodulStunden (tag : Datum) (theorie : Nat) : Option Bool :=
-  if Datum.lt tag ⟨2020, 3, 22⟩ then none else some (decide (40 ≤ theorie))
+def berufsmodulStunden (stichtag : Datum) (theorie : Nat) : Option Bool :=
+  if Datum.lt stichtag ⟨2020, 3, 22⟩ then none else some (decide (40 ≤ theorie))
 
 /-- § 34 Abs 1: die Vorbildungen, die zur verkürzten Ausbildung zum Rettungssanitäter berechtigen. -/
 inductive Vorbildung where
@@ -135,9 +135,9 @@ def berufsmodul (gesundheitsberuf : Bool) (alle haelfte : Wertung.Wertung) : Ber
   else if alle = .nein && haelfte = .nein then .ganz
   else .offen
 
-/-- § 47 Abs 2: Lehrsanitäter. `praxisJahre` in ganzen vollendeten Jahren. -/
-def lehrsanitaeter (ausbildungInDerStufe : Bool) (praxisJahre fortbildungFuenfJahre : Nat) : Bool :=
-  ausbildungInDerStufe && decide (2 ≤ praxisJahre) && decide (40 ≤ fortbildungFuenfJahre)
+/-- § 47 Abs 2: Lehrsanitäter. `praxisMonate` = Praxis im Tätigkeitsbereich in Monaten. -/
+def lehrsanitaeter (ausbildungInDerStufe : Bool) (praxisMonate fortbildungStunden : Nat) : Bool :=
+  ausbildungInDerStufe && decide (24 ≤ praxisMonate) && decide (40 ≤ fortbildungStunden)
 
 /-! ## Prüfungskommission (§ 30) -/
 
@@ -202,10 +202,10 @@ example : berufsmodul true .nein .nein = .ganz := by decide
 example : berufsmodul true .offen .ja = .offen := by decide
 example : berufsmodul false .ja .ja = .ganz := by decide
 
-example : lehrsanitaeter true 2 40 = true := by decide
-example : lehrsanitaeter true 1 40 = false := by decide
-example : lehrsanitaeter true 2 39 = false := by decide
-example : lehrsanitaeter false 9 99 = false := by decide
+example : lehrsanitaeter true 24 40 = true := by decide
+example : lehrsanitaeter true 23 40 = false := by decide
+example : lehrsanitaeter true 24 39 = false := by decide
+example : lehrsanitaeter false 99 99 = false := by decide
 
 example : beschlussfaehig ⟨true, true, 1⟩ = some true := by decide
 example : beschlussfaehig ⟨true, true, 0⟩ = some false := by decide

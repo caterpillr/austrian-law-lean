@@ -61,7 +61,7 @@ Verschwiegenheit `none`. Die Aufbewahrungsfristen der §§ 5 und 60 gelten seit 
 ## Befunde
 
 * **Bei unmittelbarer Gefahr hilft der Wille des Patienten nicht** (`gefahr_hebt_willen_auf`).
-* **Aufzeichnungen ab 2012 sind zehn, ältere sieben Jahre aufzubewahren** (§ 60; `aufbewahrung_grenze`).
+* **Aufzeichnungen ab 2012 sind zehn, ältere sieben Jahre aufzubewahren** (§ 60; `sang_aufbewahrung_grenze`).
 
 ## Nicht modelliert
 
@@ -71,7 +71,7 @@ Verschwiegenheit `none`. Die Aufbewahrungsfristen der §§ 5 und 60 gelten seit 
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 5 Abs 3, 5a, 6, 7 Abs 1, 60 SanG (Anzeige, Verschwiegenheit) | `gefahr_hebt_willen_auf`, `aufbewahrung_grenze`
+-- Modultabelle: §§ 5 Abs 3, 5a, 6, 7 Abs 1, 60 SanG (Anzeige, Verschwiegenheit) | `gefahr_hebt_willen_auf`, `sang_aufbewahrung_grenze`
 
 namespace AustrianLawLean.SanG.Pflichten
 
@@ -135,8 +135,8 @@ def unterbleibenAbs3 (l : Lage) : Wertung.Wertung :=
     l.kindeswohlErfordert
 
 /-- § 5a: Anzeigepflicht. Seit 30. Oktober 2019. -/
-def anzeigepflicht (tag : Datum) (l : Lage) : Option Anzeige :=
-  if Datum.lt tag ⟨2019, 10, 30⟩ then none
+def anzeigepflicht (stichtag : Datum) (l : Lage) : Option Anzeige :=
+  if Datum.lt stichtag ⟨2019, 10, 30⟩ then none
   else some <|
     if l.verdacht = .keiner || l.begruendet = .nein then .keinePflicht
     else match ausnahmeAbs2 l with
@@ -157,8 +157,8 @@ structure Offenlegung where
 
 /-- § 6: Besteht für diese Offenlegung keine Verschwiegenheitspflicht? `ja` = darf offengelegt werden.
 `none` vor dem 30. Oktober 2019 (Abs 3 lautete anders). -/
-def offenlegungZulaessig (tag : Datum) (o : Offenlegung) : Option Wertung.Wertung :=
-  if Datum.lt tag ⟨2019, 10, 30⟩ then none
+def offenlegungZulaessig (stichtag : Datum) (o : Offenlegung) : Option Wertung.Wertung :=
+  if Datum.lt stichtag ⟨2019, 10, 30⟩ then none
   else some <| Wertung.Wertung.oder
     (Wertung.Wertung.ofBool (o.gesetzlicheMeldung || o.kostentraeger || o.entbunden || o.anzeigeOderMitteilung))
     o.hoeherwertigeInteressen
@@ -217,8 +217,8 @@ example : auskunftsberechtigt .andere = none := by decide
 
 /-- § 5a Abs 2 Z 1: Besteht unmittelbare Gefahr, befreit der ausdrückliche Wille des Patienten nicht von der Anzeige
 (ohne die anderen Ausnahmen). -/
-theorem gefahr_hebt_willen_auf (tag : Datum) (h : Datum.lt tag ⟨2019, 10, 30⟩ = false) (f w : Bool) :
-    anzeigepflicht tag ⟨.schwereFolge, .ja, f, w, .ja, .nein, false, false, false, .nein, false⟩ = some .pflicht := by
+theorem gefahr_hebt_willen_auf (stichtag : Datum) (h : Datum.lt stichtag ⟨2019, 10, 30⟩ = false) (f w : Bool) :
+    anzeigepflicht stichtag ⟨.schwereFolge, .ja, f, w, .ja, .nein, false, false, false, .nein, false⟩ = some .pflicht := by
   cases f <;> cases w <;> simp [anzeigepflicht, h, ausnahmeAbs2, unterbleibenAbs3, Wertung.Wertung.ofBool, Wertung.Wertung.oder,
     Wertung.Wertung.und, Wertung.Wertung.nicht]
 
@@ -227,11 +227,11 @@ example : anzeigepflicht ⟨2027, 1, 1⟩ ⟨.schwereFolge, .ja, true, true, .ja
   gefahr_hebt_willen_auf ⟨2027, 1, 1⟩ (by decide) true true
 
 /-- § 60: die Grenze zwischen sieben und zehn Jahren liegt am Jahreswechsel 2011/2012. -/
-theorem aufbewahrung_grenze (t : Datum) (h1 : Datum.lt t ⟨2002, 7, 1⟩ = false) :
+theorem sang_aufbewahrung_grenze (t : Datum) (h1 : Datum.lt t ⟨2002, 7, 1⟩ = false) :
     aufbewahrungJahre t = some (if Datum.le t ⟨2011, 12, 31⟩ then 7 else 10) := by
   unfold aufbewahrungJahre
   cases h2 : Datum.le t ⟨2011, 12, 31⟩ <;> simp [h1]
 
-example : aufbewahrungJahre ⟨2008, 3, 3⟩ = some 7 := aufbewahrung_grenze ⟨2008, 3, 3⟩ (by decide)
+example : aufbewahrungJahre ⟨2008, 3, 3⟩ = some 7 := sang_aufbewahrung_grenze ⟨2008, 3, 3⟩ (by decide)
 
 end AustrianLawLean.SanG.Pflichten

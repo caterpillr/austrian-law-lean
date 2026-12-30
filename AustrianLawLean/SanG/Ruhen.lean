@@ -118,8 +118,8 @@ structure Voraussetzungen where
   rezertifizierungen : Bool
 
 /-- § 16 Abs 1: alle sechs Voraussetzungen (Fassung seit 1. Juli 2018). -/
-def voraussetzungen (tag : Datum) (v : Voraussetzungen) : Option Wertung.Wertung :=
-  if Datum.lt tag ⟨2018, 7, 1⟩ then none
+def voraussetzungen (stichtag : Datum) (v : Voraussetzungen) : Option Wertung.Wertung :=
+  if Datum.lt stichtag ⟨2018, 7, 1⟩ then none
   else some <| Wertung.Wertung.und (Wertung.Wertung.und (Wertung.Wertung.und v.handlungsfaehig v.gesundheit) (Wertung.Wertung.und v.vertrauen v.sprache))
     (Wertung.Wertung.ofBool (v.qualifikationsnachweis && v.fortbildungen && v.rezertifizierungen))
 
@@ -132,8 +132,8 @@ inductive Entzug where
   deriving DecidableEq, Repr
 
 /-- § 25 Abs 1: fehlt die Vertrauenswürdigkeit anfänglich oder ist sie weggefallen? -/
-def entziehung (tag : Datum) (vertrauenGegeben : Wertung.Wertung) : Option Entzug :=
-  if Datum.lt tag ⟨2018, 7, 1⟩ then none
+def entziehung (stichtag : Datum) (vertrauenGegeben : Wertung.Wertung) : Option Entzug :=
+  if Datum.lt stichtag ⟨2018, 7, 1⟩ then none
   else some <| match vertrauenGegeben with
     | .ja => .keinEntzugsgrund
     | .nein => .zuEntziehen
@@ -146,14 +146,14 @@ structure Ruhensgruende where
   eignungWeggefallen : Wertung.Wertung
 
 /-- § 26 Abs 4 und § 64 Abs 9: Einsatz bei der COVID-19-Pandemie bis 31. März 2021. -/
-def pandemieAusnahme (tag : Datum) (einsatzBeiPandemie : Bool) : Bool :=
-  einsatzBeiPandemie && Datum.le ⟨2020, 3, 22⟩ tag && Datum.le tag ⟨2021, 3, 31⟩
+def pandemieAusnahme (stichtag : Datum) (einsatzBeiPandemie : Bool) : Bool :=
+  einsatzBeiPandemie && Datum.le ⟨2020, 3, 22⟩ stichtag && Datum.le stichtag ⟨2021, 3, 31⟩
 
-/-- § 26 Abs 1 und 4: Ruht die Berechtigung am Tag `tag` für den Einsatz? Vor dem 1. Juli 2002 `none`. -/
-def ruht (tag : Datum) (einsatzBeiPandemie : Bool) (g : Ruhensgruende) : Option Wertung.Wertung :=
-  if Datum.lt tag ⟨2002, 7, 1⟩ then none
+/-- § 26 Abs 1 und 4: Ruht die Berechtigung am Tag `stichtag` für den Einsatz? Vor dem 1. Juli 2002 `none`. -/
+def ruht (stichtag : Datum) (einsatzBeiPandemie : Bool) (g : Ruhensgruende) : Option Wertung.Wertung :=
+  if Datum.lt stichtag ⟨2002, 7, 1⟩ then none
   else
-    let aus := pandemieAusnahme tag einsatzBeiPandemie
+    let aus := pandemieAusnahme stichtag einsatzBeiPandemie
     some <| Wertung.Wertung.oder
       (Wertung.Wertung.ofBool (!aus && (g.fortbildungVersaeumt || g.rezertifizierungNichtRechtzeitig)))
       g.eignungWeggefallen
@@ -177,9 +177,9 @@ def nachzuholen (besuchtJeZeitraum : List Nat) : Nat := (besuchtJeZeitraum.map f
 
 /-- § 26 Abs 3 und 4: Erlischt die Berechtigung? Mehr als 100 nachzuholende Stunden. Der Pandemie-Einsatz (Abs 4) ist
 als Parameter berücksichtigt. -/
-def erloschen (tag : Datum) (einsatzBeiPandemie : Bool) (stunden : Nat) : Option Bool :=
-  if Datum.lt tag ⟨2002, 7, 1⟩ then none
-  else some (!pandemieAusnahme tag einsatzBeiPandemie && decide (100 < stunden))
+def erloschen (stichtag : Datum) (einsatzBeiPandemie : Bool) (stunden : Nat) : Option Bool :=
+  if Datum.lt stichtag ⟨2002, 7, 1⟩ then none
+  else some (!pandemieAusnahme stichtag einsatzBeiPandemie && decide (100 < stunden))
 
 /-- § 51 Abs 5: Ruht die Berechtigung zur Intubation? `ueberprueft` ist rechtzeitig überprüft, `bestanden` bestanden. -/
 def intubationRuht (rechtzeitigUeberprueft bestanden : Bool) : Bool := !rechtzeitigUeberprueft || !bestanden
@@ -239,8 +239,8 @@ example : intubationRuht true false = true := by decide
 
 /-- § 26 Abs 3: Wer höchstens sechs Zeiträume hat, hat höchstens 96 nachzuholende Stunden; wegen Fortbildung erlischt
 die Berechtigung dann nicht. -/
-theorem erloschen_erst_ab_sieben (tag : Datum) (h : Datum.lt tag ⟨2002, 7, 1⟩ = false) (p : Bool) (l : List Nat)
-    (hl : l.length ≤ 6) : erloschen tag p (nachzuholen l) = some false := by
+theorem erloschen_erst_ab_sieben (stichtag : Datum) (h : Datum.lt stichtag ⟨2002, 7, 1⟩ = false) (p : Bool) (l : List Nat)
+    (hl : l.length ≤ 6) : erloschen stichtag p (nachzuholen l) = some false := by
   have key : ∀ m : List Nat, nachzuholen m ≤ 16 * m.length := by
     intro m
     induction m with
@@ -259,8 +259,8 @@ example : erloschen ⟨2027, 1, 1⟩ false (nachzuholen [0, 0, 0, 0, 0, 0]) = so
 example : erloschen ⟨2027, 1, 1⟩ false (nachzuholen [0, 0, 0, 0, 0, 0, 0]) = some true := by decide
 
 /-- § 26 Abs 1: Ohne Versäumnis und mit erhaltener Eignung ruht nichts, an keinem Tag seit dem 1. Juli 2002. -/
-theorem ruht_nie_ohne_grund (tag : Datum) (h : Datum.lt tag ⟨2002, 7, 1⟩ = false) (p : Bool) :
-    ruht tag p ⟨false, false, .nein⟩ = some .nein := by
+theorem ruht_nie_ohne_grund (stichtag : Datum) (h : Datum.lt stichtag ⟨2002, 7, 1⟩ = false) (p : Bool) :
+    ruht stichtag p ⟨false, false, .nein⟩ = some .nein := by
   simp [ruht, h, Wertung.Wertung.ofBool, Wertung.Wertung.oder]
 
 example : ruht ⟨2030, 1, 1⟩ true ⟨false, false, .nein⟩ = some .nein := ruht_nie_ohne_grund ⟨2030, 1, 1⟩ (by decide) true
