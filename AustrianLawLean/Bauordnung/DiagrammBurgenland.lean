@@ -48,13 +48,13 @@ abbrev Antworten := Nat → Bool
 
 def linkBgldBauG : String := docs `AustrianLawLean.BgldBauG.Querschnitt `AustrianLawLean.BgldBauG.verfahren
 
-def gh_mit : Kasten := ⟨"gh-mit", "Schriftliche\nMitteilung an die\nBaubehörde, mindestens\n14 Tage vor Baubeginn.\nNur wenn baupolizeiliche\nInteressen nicht\nwesentlich betroffen\nsind.", .ende, "LBG40020734", linkBgldBauG⟩
+def gh_mit : Kasten := ⟨"gh-mit", "Schriftliche\nMitteilung samt\nUnterlagen an die\nBaubehörde, mindestens\n14 Tage vor Baubeginn.\nNur wenn baupolizeiliche\nInteressen nicht\nwesentlich betroffen\nsind.", .ende, "LBG40020734", linkBgldBauG⟩
 def gh_offen : Kasten := ⟨"gh-offen", "Offen: Noch nicht\nbeginnen, erst\ndas Bauamt fragen.", .ende, "LBG40020734", linkBgldBauG⟩
 /-- Gartenhaus im Burgenland. -/
 def ghBaum : Baum Antworten Kasten :=
   (nurJa "gh0" "Sicher keine Schutzzone und\nkein geschütztes Ortsbild?" (fun a => a 0) "LBG40020734" linkBgldBauG
     (nurJa "gh1" "Bauland oder Grünfläche-\nHausgärten?" (fun a => a 1) "LBG40020734" linkBgldBauG
-      (nurJa "gh2" "Grundfläche höchstens 20 m²?" (fun a => a 2) "LBG40020734" linkBgldBauG
+      (nurJa "gh2" "Grundfläche aller Geschoße\nzusammen höchstens 20 m²?" (fun a => a 2) "LBG40020734" linkBgldBauG
         (nurJa "gh3" "Steht es frei (nicht an ein\nGebäude angebaut)?" (fun a => a 3) "LBG40020734" linkBgldBauG
           (.blatt gh_mit)
           (.blatt gh_offen))
@@ -63,7 +63,7 @@ def ghBaum : Baum Antworten Kasten :=
     (.blatt gh_offen))
 def ghDiagramm : Diagramm := zeichnen "Gartenhaus im Burgenland" id ghBaum
 
-def pool_mit : Kasten := ⟨"pool-mit", "Schriftliche\nMitteilung an die\nBaubehörde, mindestens\n14 Tage vor Baubeginn.\nNur wenn baupolizeiliche\nInteressen nicht\nwesentlich betroffen\nsind.", .ende, "LBG40020734", linkBgldBauG⟩
+def pool_mit : Kasten := ⟨"pool-mit", "Schriftliche\nMitteilung samt\nUnterlagen an die\nBaubehörde, mindestens\n14 Tage vor Baubeginn.\nNur wenn baupolizeiliche\nInteressen nicht\nwesentlich betroffen\nsind.", .ende, "LBG40020734", linkBgldBauG⟩
 def pool_offen : Kasten := ⟨"pool-offen", "Offen: Noch nicht\nbeginnen, erst\ndas Bauamt fragen.", .ende, "LBG40020734", linkBgldBauG⟩
 /-- Schwimmbecken im Burgenland. -/
 def poolBaum : Baum Antworten Kasten :=
@@ -77,7 +77,7 @@ def poolBaum : Baum Antworten Kasten :=
 def poolDiagramm : Diagramm := zeichnen "Schwimmbecken im Burgenland" id poolBaum
 
 def pv_frei : Kasten := ⟨"pv-frei", "Kein Bauverfahren.\nElektrizitätsrecht und\nNetzbetreiber extra\nprüfen.", .ende, "LBG40027879", linkBgldBauG⟩
-def pv_offen : Kasten := ⟨"pv-offen", "Kein Bauverfahren.\nAber die Genehmigung\nnach dem Elektrizitäts-\nwesengesetz.", .ende, "LBG40027879", linkBgldBauG⟩
+def pv_offen : Kasten := ⟨"pv-offen", "Kein Bauverfahren.\nAber die Genehmigung\nnach dem Elektrizitäts-\nwesengesetz, erst\ngenehmigen lassen,\ndann bauen.", .ende, "LBG40027879", linkBgldBauG⟩
 def pv_offen2 : Kasten := ⟨"pv-offen2", "Offen: Noch nicht\nbeginnen.\nErst das Bauamt fragen.", .ende, "LBG40027879", linkBgldBauG⟩
 /-- Solaranlage (Photovoltaik) im Burgenland. -/
 def pvBaum : Baum Antworten Kasten :=
@@ -96,13 +96,13 @@ def pvBaum : Baum Antworten Kasten :=
       (.blatt pv_offen2)))
 def pvDiagramm : Diagramm := zeichnen "Solaranlage (Photovoltaik) im Burgenland" id pvBaum
 
-def cp_mit : Kasten := ⟨"cp-mit", "Schriftliche\nMitteilung an die\nBaubehörde, mindestens\n14 Tage vor Baubeginn.\nNur wenn baupolizeiliche\nInteressen nicht\nwesentlich betroffen\nsind.", .ende, "LBG40020734", linkBgldBauG⟩
+def cp_mit : Kasten := ⟨"cp-mit", "Schriftliche\nMitteilung samt\nUnterlagen an die\nBaubehörde, mindestens\n14 Tage vor Baubeginn.\nNur wenn baupolizeiliche\nInteressen nicht\nwesentlich betroffen\nsind.", .ende, "LBG40020734", linkBgldBauG⟩
 def cp_offen : Kasten := ⟨"cp-offen", "Offen: Noch nicht\nbeginnen, erst\ndas Bauamt fragen.", .ende, "LBG40020734", linkBgldBauG⟩
 /-- Carport im Burgenland. -/
 def cpBaum : Baum Antworten Kasten :=
   (nurJa "cp0" "Sicher keine Schutzzone und\nkein geschütztes Ortsbild?" (fun a => a 0) "LBG40020734" linkBgldBauG
     (nurJa "cp1" "Bauland oder Grünfläche-\nHausgärten?" (fun a => a 1) "LBG40020734" linkBgldBauG
-      (nurJa "cp2" "Grundfläche höchstens 20 m²?" (fun a => a 2) "LBG40020734" linkBgldBauG
+      (nurJa "cp2" "Grundfläche aller Geschoße\nzusammen höchstens 20 m²?" (fun a => a 2) "LBG40020734" linkBgldBauG
         (nurJa "cp3" "Steht es frei (nicht an ein\nGebäude angebaut)?" (fun a => a 3) "LBG40020734" linkBgldBauG
           (.blatt cp_mit)
           (.blatt cp_offen))
@@ -111,7 +111,7 @@ def cpBaum : Baum Antworten Kasten :=
     (.blatt cp_offen))
 def cpDiagramm : Diagramm := zeichnen "Carport im Burgenland" id cpBaum
 
-def zn_mit : Kasten := ⟨"zn-mit", "Schriftliche\nMitteilung an die\nBaubehörde, mindestens\n14 Tage vor Baubeginn.\nNur wenn baupolizeiliche\nInteressen nicht\nwesentlich betroffen\nsind.", .ende, "LBG40020734", linkBgldBauG⟩
+def zn_mit : Kasten := ⟨"zn-mit", "Schriftliche\nMitteilung samt\nUnterlagen an die\nBaubehörde, mindestens\n14 Tage vor Baubeginn.\nNur wenn baupolizeiliche\nInteressen nicht\nwesentlich betroffen\nsind.", .ende, "LBG40020734", linkBgldBauG⟩
 def zn_offen : Kasten := ⟨"zn-offen", "Offen: Noch nicht\nbeginnen, erst\ndas Bauamt fragen.", .ende, "LBG40020734", linkBgldBauG⟩
 def zn_offen2 : Kasten := ⟨"zn-offen2", "Offen: Noch nicht\nbeginnen.\nErst das Bauamt fragen.", .ende, "LBG40020734", linkBgldBauG⟩
 /-- Zaun oder Mauer im Burgenland. -/
@@ -119,7 +119,9 @@ def znBaum : Baum Antworten Kasten :=
   (nurJa "zn0" "Sicher keine Schutzzone und\nkein geschütztes Ortsbild?" (fun a => a 0) "LBG40020734" linkBgldBauG
     (nurJa "zn1" "Hält es sicher keine Erde\nzurück (keine Stützmauer)?" (fun a => a 1) "LBG40020734" linkBgldBauG
       (nurJa "zn2" "Höhe höchstens 2 m?" (fun a => a 2) "LBG40020734" linkBgldBauG
-        (.blatt zn_mit)
+        (nurJa "zn3" "Gemauerter Sockel höchstens\n1 m hoch (auch: kein Sockel)?" (fun a => a 3) "LBG40020734" linkBgldBauG
+          (.blatt zn_mit)
+          (.blatt zn_offen))
         (.blatt zn_offen))
       (.blatt zn_offen2))
     (.blatt zn_offen))
@@ -241,11 +243,17 @@ theorem bgld_cp_weg5 (a : Antworten) (f h : Nat) (l : Lage) (h0 : a 0 = false) (
   refine ⟨by simp [cpBaum, nurJa, auswerten, h0], ?_⟩
   modell [H0]
 
-theorem bgld_zn_weg1 (a : Antworten) (h sk : Nat) (m : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (H0 : l.schutzzone = false) (H2 : h ≤ meter 2) :
+theorem bgld_zn_weg1 (a : Antworten) (h sk : Nat) (m : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (H0 : l.schutzzone = false) (H2 : h ≤ meter 2) (H3 : sk ≤ meter 1) :
     auswerten a znBaum = zn_mit ∧
       verfahren .burgenland (.einfriedung h sk m) l = some .mitteilung ∧ start .burgenland .mitteilung = some (.tageNachMitteilung 14) := by
-  refine ⟨by simp [znBaum, nurJa, auswerten, h0, h1, h2], ?_, by decide⟩
-  modell [H0, H2]
+  refine ⟨by simp [znBaum, nurJa, auswerten, h0, h1, h2, h3], ?_, by decide⟩
+  modell [H0, H2, H3]
+
+theorem bgld_zn_weg5 (a : Antworten) (h sk : Nat) (m : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = false) (H0 : l.schutzzone = false) (H3 : ¬ sk ≤ meter 1) :
+    auswerten a znBaum = zn_offen ∧
+      verfahren .burgenland (.einfriedung h sk m) l = none := by
+  refine ⟨by simp [znBaum, nurJa, auswerten, h0, h1, h2, h3], ?_⟩
+  modell [H0, H3]
 
 theorem bgld_zn_weg2 (a : Antworten) (h sk : Nat) (m : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = false) (H0 : l.schutzzone = false) (H2 : ¬ h ≤ meter 2) :
     auswerten a znBaum = zn_offen ∧

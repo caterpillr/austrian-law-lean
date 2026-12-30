@@ -61,8 +61,8 @@ def ghBaum : Baum Antworten Kasten :=
     (nurJa "gh1" "Halten Sie sicher alle\nAbstände zu Grenzen und\nGebäuden ein?" (fun a => a 1) "LVB40009319" linkVbgBauG
       (nurJa "gh2" "Nicht zum Wohnen oder\nSchlafen?" (fun a => a 2) "LVB40009319" linkVbgBauG
         (nurJa "gh3" "Ohne Sauna und Ofen?" (fun a => a 3) "LVB40009319" linkVbgBauG
-          (nurJa "gh4" "Steht auf demselben Grundstück\nschon Ihr Wohnhaus?" (fun a => a 4) "LVB40009319" linkVbgBauG
-            (nurJa "gh5" "Liegt Ihr Grundstück im\nBauland (Flächenwidmungsplan)?" (fun a => a 5) "LVB40009319" linkVbgBauG
+          (nurJa "gh4" "Steht auf demselben Grundstück\nschon ein Wohnhaus?" (fun a => a 4) "LVB40009319" linkVbgBauG
+            (nurJa "gh5" "Liegt der Platz in einer\nBaufläche (Flächenwidmungsplan)?" (fun a => a 5) "LVB40009319" linkVbgBauG
               (nurJa "gh6" "Überbaute Fläche samt\nDachvorsprung höchstens 25 m²?" (fun a => a 6) "LVB40009319" linkVbgBauG
                 (nurJa "gh7" "Höhe höchstens 3,50 m?" (fun a => a 7) "LVB40009319" linkVbgBauG
                   (.blatt gh_anz)

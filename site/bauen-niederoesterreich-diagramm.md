@@ -30,7 +30,7 @@ Gartenhaus, Pool, Solaranlage, Carport oder Zaun auf dem eigenen Grund: Die Bild
 
 * **Bewilligung heißt warten.** Erst mit dem Bescheid dürfen Sie bauen (§ 23). Eine Beschwerde eines Nachbarn hält den Bau in der Regel nicht auf, außer die Behörde erkennt ihr aufschiebende Wirkung zu (§ 5 Abs 3). Melden Sie den Beginn vorher; beginnen Sie nicht binnen vier Wochen ab dem genannten Tag, verfällt die Meldung (§ 26).
 * **Carport und Stützmauer** brauchen eine Bewilligung, oft im vereinfachten Verfahren. Welches gilt, fragen Sie beim Bauamt.
-* **Freie Gartenhütte** nur bei einem Wohngebäude, einmal je Wohnung mit Gartenfläche, höchstens 10 m² überdachte Fläche samt Dachvorsprung; die Widmung muss trotzdem passen. Zum Wohnen, mit Sauna oder Ofen ist es offen.
+* **Freie Gartenhütte** nur in einer Gartenfläche, die zu einer Wohnung gehört, eine je Wohnung, höchstens 10 m² überbaute Fläche samt Dachvorsprung; die Widmung muss trotzdem passen. Steht zur Wohnung schon eine Hütte, auch von früheren Bewohnern, ist die nächste nicht frei. Zum Wohnen, mit Sauna oder Ofen ist es offen.
 * **„Weiß nicht“ zählt wie nein.** Klären Sie die Frage dann beim Bauamt, bevor Sie irgendetwas tun.
 * **„Frei“ heißt nur: kein Verfahren nach der Bauordnung.** Bebauungsplan, Abstände, Widmung, Orts-, Natur- und Denkmalschutz, Wasser- und Elektrizitätsrecht und die Zustimmung von Miteigentümern, Vermieter oder Kleingartenverein gelten weiter.
 * **Schon gebaut ohne Bewilligung oder Anzeige?** Das Bild gibt keine Entwarnung. Lassen Sie sich beraten und klären Sie mit dem Bauamt, ob Sie nachträglich ansuchen können.

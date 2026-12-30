@@ -57,6 +57,9 @@
       "hash_stand": "2026-12-20",
       "dateien": [
         "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean"
+      ],
+      "bekannt": [
+        "NOR40282582"
       ]
     },
     {

@@ -55,13 +55,13 @@ def gh_offen : Kasten := ⟨"gh-offen", "Offen: Noch nicht\nbeginnen.\nDie Ausna
 /-- Gartenhaus in Niederösterreich. -/
 def ghBaum : Baum Antworten Kasten :=
   (nurJa "gh0" "Nur für Geräte, Holz oder zum\nSitzen (nicht zum Wohnen oder\nSchlafen, ohne Sauna und\nOfen)?" (fun a => a 0) "LNO40085455" linkNOeBO
-    (nurJa "gh1" "Überdachte Fläche samt\nDachvorsprung höchstens 10 m²?" (fun a => a 1) "LNO40085455" linkNOeBO
+    (nurJa "gh1" "Überbaute Fläche samt\nDachvorsprung höchstens 10 m²?" (fun a => a 1) "LNO40085455" linkNOeBO
       (nurJa "gh2" "Höhe höchstens 3 m?" (fun a => a 2) "LNO40085455" linkNOeBO
         (nurJa "gh3" "Sicher keine Schutzzone und\nkein geschütztes Ortsbild?" (fun a => a 3) "LNO40085455" linkNOeBO
           (nurJa "gh4" "Nicht im vorderen Bauwich\n(Streifen zwischen Straße und\nHaus)?" (fun a => a 4) "LNO40085455" linkNOeBO
             (nurJa "gh5" "Kein Bauland-Sondergebiet?" (fun a => a 5) "LNO40085455" linkNOeBO
-              (nurJa "gh6" "Steht dort schon Ihr Wohnhaus,\nund gehört eine Gartenfläche\nzu Ihrer Wohnung?" (fun a => a 6) "LNO40085455" linkNOeBO
-                (nurJa "gh7" "Ist es Ihre erste Gartenhütte\nzu dieser Wohnung?" (fun a => a 7) "LNO40085455" linkNOeBO
+              (nurJa "gh6" "Steht sie in der Gartenfläche,\ndie zu einer Wohnung gehört?" (fun a => a 6) "LNO40085455" linkNOeBO
+                (nurJa "gh7" "Steht zu dieser Wohnung noch\nkeine Gartenhütte?" (fun a => a 7) "LNO40085455" linkNOeBO
                   (.blatt gh_frei)
                   (.blatt gh_vereinf))
                 (.blatt gh_vereinf))
@@ -77,7 +77,7 @@ def pool_frei : Kasten := ⟨"pool-frei", "Frei: ohne Antrag\nsofort beginnen.\n
 def pool_bew : Kasten := ⟨"pool-bew", "Baubewilligung nötig.\nErst beginnen, wenn\nsie da ist, am besten\nrechtskräftig.\nBaubeginn vorher\nmelden.", .ende, "LNO40085452", linkNOeBO⟩
 /-- Schwimmbecken in Niederösterreich. -/
 def poolBaum : Baum Antworten Kasten :=
-  (nurJa "pool0" "Höchstens 50 m³ Wasser?" (fun a => a 0) "LNO40085455" linkNOeBO
+  (nurJa "pool0" "Fassungsvermögen (Rauminhalt\nbis zum Rand) höchstens 50 m³?" (fun a => a 0) "LNO40085455" linkNOeBO
     (.blatt pool_frei)
     (.blatt pool_bew))
 def poolDiagramm : Diagramm := zeichnen "Schwimmbecken in Niederösterreich" id poolBaum
@@ -105,18 +105,18 @@ def pvBaum : Baum Antworten Kasten :=
       (.blatt pv_vereinf)))
 def pvDiagramm : Diagramm := zeichnen "Solaranlage (Photovoltaik) in Niederösterreich" id pvBaum
 
-def cp_bew : Kasten := ⟨"cp-bew", "Baubewilligung nötig,\nvielleicht im\nvereinfachten\nVerfahren. Erst\nbeginnen, wenn sie\nda ist.", .ende, "LNO40085453", linkNOeBO⟩
+def cp_bew : Kasten := ⟨"cp-bew", "Baubewilligung nötig,\nvielleicht im\nvereinfachten\nVerfahren. Erst\nbeginnen, wenn sie\nda ist.\nBaubeginn vorher\nmelden.", .ende, "LNO40085453", linkNOeBO⟩
 def cp_bew2 : Kasten := ⟨"cp-bew2", "Baubewilligung nötig.\nErst beginnen, wenn\nsie da ist, am besten\nrechtskräftig.\nBaubeginn vorher\nmelden.", .ende, "LNO40085452", linkNOeBO⟩
 /-- Carport in Niederösterreich. -/
 def cpBaum : Baum Antworten Kasten :=
-  (nurJa "cp0" "Überdachte Fläche höchstens\n50 m² und Höhe höchstens 3 m?" (fun a => a 0) "LNO40085455" linkNOeBO
+  (nurJa "cp0" "Überbaute Fläche höchstens\n50 m² und Höhe höchstens 3 m?" (fun a => a 0) "LNO40085455" linkNOeBO
     (.blatt cp_bew)
     (.blatt cp_bew2))
 def cpDiagramm : Diagramm := zeichnen "Carport in Niederösterreich" id cpBaum
 
 def zn_vereinf : Kasten := ⟨"zn-vereinf", "Bewilligung im\nvereinfachten\nVerfahren.\nErst beginnen, wenn\nsie da ist.\nBaubeginn vorher\nmelden.", .ende, "LNO40085453", linkNOeBO⟩
 def zn_bew : Kasten := ⟨"zn-bew", "Baubewilligung nötig.\nErst beginnen, wenn\nsie da ist, am besten\nrechtskräftig.\nBaubeginn vorher\nmelden.", .ende, "LNO40085452", linkNOeBO⟩
-def zn_bew2 : Kasten := ⟨"zn-bew2", "Baubewilligung nötig,\nvielleicht im\nvereinfachten\nVerfahren. Erst\nbeginnen, wenn sie\nda ist.", .ende, "LNO40085453", linkNOeBO⟩
+def zn_bew2 : Kasten := ⟨"zn-bew2", "Baubewilligung nötig,\nvielleicht im\nvereinfachten\nVerfahren. Erst\nbeginnen, wenn sie\nda ist.\nBaubeginn vorher\nmelden.", .ende, "LNO40085453", linkNOeBO⟩
 /-- Zaun oder Mauer in Niederösterreich. -/
 def znBaum : Baum Antworten Kasten :=
   (nurJa "zn0" "Hält es sicher keine Erde\nzurück (keine Stützmauer)?" (fun a => a 0) "LNO40085455" linkNOeBO

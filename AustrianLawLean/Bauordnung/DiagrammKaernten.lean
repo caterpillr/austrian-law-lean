@@ -12,7 +12,7 @@ Stand 30. Dezember 2026. Fundstellen: §§ 6, 7 K-BO 1996 (`LKT40015646`, `LKT40
 
 Jede Frage hat die Antworten ‚ja‘ und ‚nein oder weiß nicht‘. ‚Weiß nicht‘ geht denselben Weg wie ‚nein‘. Manchmal folgt darauf noch eine Frage, deren ‚ja‘ allein genügt (etwa für ‚Frei‘). Zu jedem Weg gibt es
 einen Satz (`_wegN`). Er setzt bei ‚nein oder weiß nicht‘ die Tatsache als nicht erfüllt voraus; wer ‚weiß nicht‘ sagt, obwohl sie erfüllt ist, ist damit nicht bewiesen (das Bild ist dann eher strenger).
-Vorfragen, die das Modell nicht kennt (Nutzung, Wohnhaus, Stützmauer, Wände, Erhaltungsgebot, Summen), führen bei ‚nein oder weiß nicht‘ aus dem Modell hinaus. Die Sätze solcher Wege sagen nur, welcher
+Vorfragen, die das Modell nicht kennt (Nutzung, Wohnhaus, Becken in einem Gebäude, Stützmauer, Wände, Erhaltungsgebot, Summen), führen bei ‚nein oder weiß nicht‘ aus dem Modell hinaus. Die Sätze solcher Wege sagen nur, welcher
 Kasten erreicht wird. Alle anderen sagen: Unter den Voraussetzungen der gegebenen Antworten rechnet das Modell das Verfahren im Kasten und den Beginn. Der Beginn ist der nach der Bauordnung;
 andere Gesetze (Elektrizitätsrecht) stehen nur im Kasten.
 
@@ -70,9 +70,11 @@ def pool_offen2 : Kasten := ⟨"pool-offen2", "Offen: vielleicht\nkein Verfahren
 def poolBaum : Baum Antworten Kasten :=
   (nurJa "pool0" "Ist es ein fest eingebautes\nBecken (kein Planschbecken zum\nAbbauen)?" (fun a => a 0) "LKT40020954" linkKBO
     (nurJa "pool1" "Sicher keine Schutzzone und\nkein geschütztes Ortsbild?" (fun a => a 1) "LKT40020954" linkKBO
-      (nurJa "pool2" "Höchstens 80 m³ Wasser?" (fun a => a 2) "LKT40020954" linkKBO
-        (.blatt pool_mit)
-        (.blatt pool_bew))
+      (nurJa "pool3" "Steht das Becken im Freien\n(nicht in einem Gebäude)?" (fun a => a 3) "LKT40020954" linkKBO
+        (nurJa "pool2" "Höchstens 80 m³ Rauminhalt?" (fun a => a 2) "LKT40020954" linkKBO
+          (.blatt pool_mit)
+          (.blatt pool_bew))
+        (.blatt pool_offen))
       (.blatt pool_offen))
     (.blatt pool_offen2))
 def poolDiagramm : Diagramm := zeichnen "Schwimmbecken in Kärnten" id poolBaum
@@ -94,7 +96,7 @@ def cpBaum : Baum Antworten Kasten :=
   (nurJa "cp0" "Sicher keine Schutzzone und\nkein geschütztes Ortsbild?" (fun a => a 0) "LKT40020954" linkKBO
     (nurJa "cp1" "Grundfläche höchstens 40 m²?" (fun a => a 1) "LKT40020954" linkKBO
       (nurJa "cp2" "Höhe höchstens 3,50 m?" (fun a => a 2) "LKT40020954" linkKBO
-        (nurJa "cp3" "Ist es der erste überdachte\nStellplatz zu diesem\nWohngebäude?" (fun a => a 3) "LKT40020954" linkKBO
+        (nurJa "cp3" "Hat das Wohngebäude noch\nkeinen überdachten Stellplatz?" (fun a => a 3) "LKT40020954" linkKBO
           (.blatt cp_mit)
           (.blatt cp_bew))
         (.blatt cp_bew))
@@ -150,17 +152,21 @@ theorem ktn_gh_weg4 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 
   refine ⟨by simp [ghBaum, nurJa, auswerten, h0], ?_⟩
   modell [H0]
 
-theorem ktn_pool_weg1 (a : Antworten) (vol w t u : Nat) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (H1 : l.schutzzone = false) (H2 : vol ≤ kubikmeter 80) :
+theorem ktn_pool_weg1 (a : Antworten) (vol w t u : Nat) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h3 : a 3 = true) (h2 : a 2 = true) (H1 : l.schutzzone = false) (H2 : vol ≤ kubikmeter 80) :
     auswerten a poolBaum = pool_mit ∧
       verfahren .kaernten (.schwimmbecken vol w t u) l = some .mitteilung ∧ start .kaernten .mitteilung = some .nachMitteilung := by
-  refine ⟨by simp [poolBaum, nurJa, auswerten, h0, h1, h2], ?_, by decide⟩
+  refine ⟨by simp [poolBaum, nurJa, auswerten, h0, h1, h2, h3], ?_, by decide⟩
   modell [H1, H2]
 
-theorem ktn_pool_weg2 (a : Antworten) (vol w t u : Nat) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = false) (H1 : l.schutzzone = false) (H2 : ¬ vol ≤ kubikmeter 80) :
+theorem ktn_pool_weg2 (a : Antworten) (vol w t u : Nat) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h3 : a 3 = true) (h2 : a 2 = false) (H1 : l.schutzzone = false) (H2 : ¬ vol ≤ kubikmeter 80) :
     auswerten a poolBaum = pool_bew ∧
       verfahren .kaernten (.schwimmbecken vol w t u) l = some .bewilligung ∧ start .kaernten .bewilligung = some .nachRechtskraft := by
-  refine ⟨by simp [poolBaum, nurJa, auswerten, h0, h1, h2], ?_, by decide⟩
+  refine ⟨by simp [poolBaum, nurJa, auswerten, h0, h1, h2, h3], ?_, by decide⟩
   modell [H1, H2]
+
+theorem ktn_pool_weg5 (a : Antworten) (h0 : a 0 = true) (h1 : a 1 = true) (h3 : a 3 = false) :
+    auswerten a poolBaum = pool_offen := by
+  simp [poolBaum, nurJa, auswerten, h0, h1, h3]
 
 theorem ktn_pool_weg3 (a : Antworten) (vol w t u : Nat) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = false) (H1 : l.schutzzone = true) :
     auswerten a poolBaum = pool_offen ∧

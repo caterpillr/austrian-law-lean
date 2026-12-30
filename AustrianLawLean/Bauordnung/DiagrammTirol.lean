@@ -23,6 +23,8 @@ andere Gesetze (Elektrizitätsrecht) stehen nur im Kasten.
 ## Zweifel
 
 * Die Grenzen des Querschnitts gelten auch für das Bild (siehe den Kopf von `TBO.Querschnitt`): unbestimmte Begriffe (Ortsbild, Schutzzone, Abstände) sind Antworten der fragenden Person.
+* Stützmauer mit Zaun darauf: § 28 Abs 2 lit b und Abs 3 lit c TBO 2022 sprechen von ‚insgesamt‘. Ob damit Mauer und Zaun zusammen gemeint sind, lässt der Text offen. Das Bild nimmt die strengere
+  Lesart: ohne Antrag und ohne Anzeige nur, wenn auch beide zusammen höchstens 1,50 m erreichen.
 
 ## Nicht modelliert
 
@@ -96,7 +98,7 @@ def znBaum : Baum Antworten Kasten :=
         (nurJa "zn4" "Höhe höchstens 2 m?" (fun a => a 4) "LTI40055071" linkTBO
           (.blatt zn_anz)
           (.blatt zn_offen)))
-      (nurJa "zn5" "Stützmauer höchstens 1 m hoch?" (fun a => a 5) "LTI40055071" linkTBO
+      (nurJa "zn5" "Mauer höchstens 1 m, mit Zaun\ndarauf zusammen höchstens\n1,50 m?" (fun a => a 5) "LTI40055071" linkTBO
         (nurJa "zn6" "Nicht gegenüber einer\nVerkehrsfläche?" (fun a => a 6) "LTI40055071" linkTBO
           (.blatt zn_frei)
           (.blatt zn_anz))

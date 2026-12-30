@@ -5,7 +5,10 @@ digraph "Solaranlage (Photovoltaik) in Salzburg" {
   label="Solaranlage (Photovoltaik) in Salzburg"; labelloc=t; fontname="Helvetica";
   "pv0" [label="Wird die Anlage auf Dach oder\nWand montiert?", URL="docs/AustrianLawLean/SbgBauPolG/Querschnitt.html#AustrianLawLean.SbgBauPolG.verfahren", tooltip="Wird die Anlage auf Dach oder Wand montiert?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029650/LSB40029650.html", fillcolor="#dbe9f7"];
   "pv1" [label="Sicher keine Schutzzone, kein\ngeschütztes Ortsbild und kein\nErhaltungsgebot für das Haus?", URL="docs/AustrianLawLean/SbgBauPolG/Querschnitt.html#AustrianLawLean.SbgBauPolG.verfahren", tooltip="Sicher keine Schutzzone, kein geschütztes Ortsbild und kein Erhaltungsgebot für das Haus?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029650/LSB40029650.html", fillcolor="#f2f2f2"];
-  "pv2" [label="Flach in Dach oder Wand, oder\nhöchstens 30 cm parallel dazu\n(Dach: nicht über den First)?", URL="docs/AustrianLawLean/SbgBauPolG/Querschnitt.html#AustrianLawLean.SbgBauPolG.verfahren", tooltip="Flach in Dach oder Wand, oder höchstens 30 cm parallel dazu (Dach: nicht über den First)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029650/LSB40029650.html", fillcolor="#f2f2f2"];
+  "pv2" [label="Flach in die Dach- oder\nWandfläche eingefügt?", URL="docs/AustrianLawLean/SbgBauPolG/Querschnitt.html#AustrianLawLean.SbgBauPolG.verfahren", tooltip="Flach in die Dach- oder Wandfläche eingefügt?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029650/LSB40029650.html", fillcolor="#f2f2f2"];
+  "pv6" [label="Liegt die Anlage auf einem\nFlachdach?", URL="docs/AustrianLawLean/SbgBauPolG/Querschnitt.html#AustrianLawLean.SbgBauPolG.verfahren", tooltip="Liegt die Anlage auf einem Flachdach?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029650/LSB40029650.html", fillcolor="#f2f2f2"];
+  "pv7" [label="Mindestens 1 m vom aufgehenden\nMauerwerk zurück und höchstens\n1 m hoch?", URL="docs/AustrianLawLean/SbgBauPolG/Querschnitt.html#AustrianLawLean.SbgBauPolG.verfahren", tooltip="Mindestens 1 m vom aufgehenden Mauerwerk zurück und höchstens 1 m hoch?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029650/LSB40029650.html", fillcolor="#f2f2f2"];
+  "pv8" [label="Schrägdach, Wand oder Geländer:\nhöchstens 30 cm parallel dazu\n(Dach: nicht über den First)?", URL="docs/AustrianLawLean/SbgBauPolG/Querschnitt.html#AustrianLawLean.SbgBauPolG.verfahren", tooltip="Schrägdach, Wand oder Geländer: höchstens 30 cm parallel dazu (Dach: nicht über den First)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029650/LSB40029650.html", fillcolor="#f2f2f2"];
   "pv3" [label="Liegt das Grundstück sicher in\neiner Schutzzone oder im\ngeschützten Ortsbild?", URL="docs/AustrianLawLean/SbgBauPolG/Querschnitt.html#AustrianLawLean.SbgBauPolG.verfahren", tooltip="Liegt das Grundstück sicher in einer Schutzzone oder im geschützten Ortsbild?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029650/LSB40029650.html", fillcolor="#f2f2f2"];
   "pv4" [label="Sicher keine Schutzzone und\nkein geschütztes Ortsbild?", URL="docs/AustrianLawLean/SbgBauPolG/Querschnitt.html#AustrianLawLean.SbgBauPolG.verfahren", tooltip="Sicher keine Schutzzone und kein geschütztes Ortsbild?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029650/LSB40029650.html", fillcolor="#f2f2f2"];
   "pv5" [label="Unter der 45-Grad-Linie ab 1 m\ninnerhalb der Grundgrenze und\nhöchstens 200 m²\nKollektorfläche?", URL="docs/AustrianLawLean/SbgBauPolG/Querschnitt.html#AustrianLawLean.SbgBauPolG.verfahren", tooltip="Unter der 45-Grad-Linie ab 1 m innerhalb der Grundgrenze und höchstens 200 m² Kollektorfläche?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029650/LSB40029650.html", fillcolor="#f2f2f2"];
@@ -15,7 +18,13 @@ digraph "Solaranlage (Photovoltaik) in Salzburg" {
   "pv0" -> "pv1" [label="ja"];
   "pv1" -> "pv2" [label="ja"];
   "pv2" -> "pv-frei" [label="ja"];
-  "pv2" -> "pv-offen" [label="nein oder\nweiß nicht"];
+  "pv2" -> "pv6" [label="nein oder\nweiß nicht"];
+  "pv6" -> "pv7" [label="ja"];
+  "pv7" -> "pv-frei" [label="ja"];
+  "pv7" -> "pv-offen" [label="nein oder\nweiß nicht"];
+  "pv6" -> "pv8" [label="nein oder\nweiß nicht"];
+  "pv8" -> "pv-frei" [label="ja"];
+  "pv8" -> "pv-offen" [label="nein oder\nweiß nicht"];
   "pv1" -> "pv-offen" [label="nein oder\nweiß nicht"];
   "pv0" -> "pv3" [label="nein oder\nweiß nicht"];
   "pv3" -> "pv-bew" [label="ja"];

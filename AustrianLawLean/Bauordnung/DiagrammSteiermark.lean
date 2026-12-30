@@ -59,16 +59,20 @@ def ghBaum : Baum Antworten Kasten :=
   (nurJa "gh0" "Sicher keine Schutzzone und\nkein geschütztes Ortsbild?" (fun a => a 0) "LST40035841" linkStmkBauG
     (nurJa "gh1" "Nicht zum Wohnen oder\nSchlafen?" (fun a => a 1) "LST40035841" linkStmkBauG
       (nurJa "gh2" "Ohne Sauna und Ofen?" (fun a => a 2) "LST40035841" linkStmkBauG
-        (nurJa "gh3" "Grundfläche höchstens 40 m²?" (fun a => a 3) "LST40035841" linkStmkBauG
-          (nurJa "gh4" "Höhe (First) höchstens 5 m?" (fun a => a 4) "LST40035841" linkStmkBauG
-            (nurJa "gh5" "Liegt Ihr Grundstück im\nBauland (Flächenwidmungsplan)?" (fun a => a 5) "LST40035841" linkStmkBauG
-              (nurJa "gh6" "Alle Nebengebäude zusammen\nhöchstens 40 m²?" (fun a => a 6) "LST40035841" linkStmkBauG
-                (nurJa "gh7" "Halten Sie sicher alle\nAbstände zu Grenzen und\nGebäuden ein?" (fun a => a 7) "LST40035841" linkStmkBauG
-                  (.blatt gh_mit)
-                  (.blatt gh_offen))
+        (nurJa "gh3" "Bebaute Fläche höchstens\n40 m²?" (fun a => a 3) "LST40035841" linkStmkBauG
+          (nurJa "gh9" "Nur ein Geschoß zu ebener\nErde, Raum höchstens 3 m hoch?" (fun a => a 9) "LST40035841" linkStmkBauG
+            (nurJa "gh4" "Höhe (First) höchstens 5 m?" (fun a => a 4) "LST40035841" linkStmkBauG
+              (nurJa "gh5" "Liegt Ihr Grundstück im\nBauland (Flächenwidmungsplan)?" (fun a => a 5) "LST40035841" linkStmkBauG
+                (nurJa "gh6" "Alle Nebengebäude zusammen\nhöchstens 40 m²?" (fun a => a 6) "LST40035841" linkStmkBauG
+                  (nurJa "gh7" "Halten Sie sicher alle\nAbstände zu Grenzen und\nGebäuden ein?" (fun a => a 7) "LST40035841" linkStmkBauG
+                    (.blatt gh_mit)
+                    (.blatt gh_offen))
+                  (.blatt gh_vereinf))
                 (.blatt gh_vereinf))
-              (.blatt gh_vereinf))
-            (nurJa "gh8" "Liegt Ihr Grundstück im\nBauland (Flächenwidmungsplan)?" (fun a => a 8) "LST40035841" linkStmkBauG
+              (nurJa "gh8" "Liegt Ihr Grundstück im\nBauland (Flächenwidmungsplan)?" (fun a => a 8) "LST40035841" linkStmkBauG
+                (.blatt gh_offen)
+                (.blatt gh_bew)))
+            (nurJa "gh10" "Liegt Ihr Grundstück im\nBauland (Flächenwidmungsplan)?" (fun a => a 10) "LST40035841" linkStmkBauG
               (.blatt gh_offen)
               (.blatt gh_bew)))
           (.blatt gh_bew))
@@ -83,8 +87,8 @@ def pool_bew : Kasten := ⟨"pool-bew", "Baubewilligung nötig.\nErst beginnen, 
 /-- Schwimmbecken in der Steiermark. -/
 def poolBaum : Baum Antworten Kasten :=
   (nurJa "pool0" "Sicher keine Schutzzone und\nkein geschütztes Ortsbild?" (fun a => a 0) "LST40035841" linkStmkBauG
-    (nurJa "pool1" "Höchstens 100 m³ Wasser?" (fun a => a 1) "LST40035841" linkStmkBauG
-      (nurJa "pool2" "Alle Becken zusammen höchstens\n100 m³?" (fun a => a 2) "LST40035841" linkStmkBauG
+    (nurJa "pool1" "Rauminhalt höchstens 100 m³?" (fun a => a 1) "LST40035841" linkStmkBauG
+      (nurJa "pool2" "Alle Becken zusammen höchstens\n100 m³ Rauminhalt?" (fun a => a 2) "LST40035841" linkStmkBauG
         (nurJa "pool3" "Halten Sie sicher alle\nAbstände zu Grenzen und\nGebäuden ein?" (fun a => a 3) "LST40035841" linkStmkBauG
           (.blatt pool_mit)
           (.blatt pool_offen))
@@ -120,7 +124,7 @@ def pvDiagramm : Diagramm := zeichnen "Solaranlage (Photovoltaik) in der Steierm
 
 def cp_mit : Kasten := ⟨"cp-mit", "Zuerst schriftlich der\nGemeinde mitteilen\n(Lage, Beschreibung),\ndann beginnen. Niemand\nprüft vorab; Abstände\nund Widmung gelten.", .ende, "LST40035841", linkStmkBauG⟩
 def cp_offen : Kasten := ⟨"cp-offen", "Offen: Noch nicht\nbeginnen, erst\ndas Bauamt fragen.", .ende, "LST40035841", linkStmkBauG⟩
-def cp_vereinf : Kasten := ⟨"cp-vereinf", "Bewilligung im\nvereinfachten\nVerfahren.\nErst beginnen, wenn\ndie Bewilligung\nrechtskräftig ist.", .ende, "LST40035775", linkStmkBauG⟩
+def cp_vereinf : Kasten := ⟨"cp-vereinf", "Bewilligung im\nvereinfachten\nVerfahren.\nErst beginnen, wenn\ndie Bewilligung\nrechtskräftig ist.\nBis 250 m² Stellplätze;\ndarüber Bauamt fragen.", .ende, "LST40035775", linkStmkBauG⟩
 def cp_mit2 : Kasten := ⟨"cp-mit2", "Mitteilung an die\nGemeinde, mit Plänen\nund Bestätigung eines\nPlanverfassers. Dann\nbeginnen; niemand\nprüft vorab.", .ende, "LST40035841", linkStmkBauG⟩
 def cp_offen2 : Kasten := ⟨"cp-offen2", "Offen: Noch nicht\nbeginnen.\nErst das Bauamt fragen.", .ende, "LST40035841", linkStmkBauG⟩
 def cp_vereinf2 : Kasten := ⟨"cp-vereinf2", "Bewilligung im\nvereinfachten\nVerfahren.\nErst beginnen, wenn\ndie Bewilligung\nrechtskräftig ist.\nBis 250 m²; darüber\nBauamt fragen.", .ende, "LST40035775", linkStmkBauG⟩
@@ -128,14 +132,16 @@ def cp_vereinf2 : Kasten := ⟨"cp-vereinf2", "Bewilligung im\nvereinfachten\nVe
 def cpBaum : Baum Antworten Kasten :=
   (nurJa "cp0" "Sicher keine Schutzzone und\nkein geschütztes Ortsbild?" (fun a => a 0) "LST40035841" linkStmkBauG
     (nurJa "cp1" "Keine Wände, die daraus ein\nGebäude machen?" (fun a => a 1) "LST40035841" linkStmkBauG
-      (nurJa "cp2" "Grundfläche höchstens 40 m²?" (fun a => a 2) "LST40035841" linkStmkBauG
+      (nurJa "cp2" "Überdachte Fläche höchstens\n40 m²?" (fun a => a 2) "LST40035841" linkStmkBauG
         (nurJa "cp3" "Alle Flugdächer zusammen\nhöchstens 40 m²?" (fun a => a 3) "LST40035841" linkStmkBauG
-          (nurJa "cp4" "Halten Sie sicher alle\nAbstände zu Grenzen und\nGebäuden ein?" (fun a => a 4) "LST40035841" linkStmkBauG
-            (.blatt cp_mit)
-            (.blatt cp_offen))
+          (nurJa "cp7" "Alle Stellplätze zusammen\nhöchstens 40 m²?" (fun a => a 7) "LST40035841" linkStmkBauG
+            (nurJa "cp4" "Halten Sie sicher alle\nAbstände zu Grenzen und\nGebäuden ein?" (fun a => a 4) "LST40035841" linkStmkBauG
+              (.blatt cp_mit)
+              (.blatt cp_offen))
+            (.blatt cp_vereinf))
           (.blatt cp_vereinf))
         (.blatt cp_vereinf))
-      (nurJa "cp5" "Garage: alle Garagen zusammen\nhöchstens 40 m²?" (fun a => a 5) "LST40035841" linkStmkBauG
+      (nurJa "cp5" "Garage: alle Garagen zusammen\nhöchstens 40 m² bebaute\nFläche?" (fun a => a 5) "LST40035841" linkStmkBauG
         (nurJa "cp6" "Halten Sie sicher alle\nAbstände zu Grenzen und\nGebäuden ein?" (fun a => a 6) "LST40035841" linkStmkBauG
           (.blatt cp_mit2)
           (.blatt cp_offen2))
@@ -156,7 +162,7 @@ def znBaum : Baum Antworten Kasten :=
           (.blatt zn_mit)
           (.blatt zn_offen))
         (.blatt zn_vereinf))
-      (nurJa "zn4" "Sichtbar höchstens 50 cm über\ndem Gelände, ein Zaun darauf\nhöchstens 1,50 m?" (fun a => a 4) "LST40035841" linkStmkBauG
+      (nurJa "zn4" "Sichtbar höchstens 50 cm über\ndem Gelände, ein Zaun darauf\nhöchstens 1,50 m?" (fun a => a 4) "LST40035841" linkStmkBauG
         (nurJa "zn5" "Halten Sie sicher alle\nAbstände zu Grenzen und\nGebäuden ein?" (fun a => a 5) "LST40035841" linkStmkBauG
           (.blatt zn_mit)
           (.blatt zn_offen2))
@@ -168,39 +174,39 @@ def znDiagramm : Diagramm := zeichnen "Zaun oder Mauer in der Steiermark" id znB
 local macro "modell" "[" hs:Lean.Parser.Tactic.simpLemma,* "]" : tactic =>
   `(tactic| (simp [Bauordnung.verfahren, StmkBauG.verfahren, StmkBauG.meldung, StmkBauG.hoeheUngeklaert, $hs,*] <;> (try (repeat' split)) <;> (try simp_all [meter, qm, kubikmeter, kilowatt]) <;> (try omega)))
 
-theorem stmk_gh_weg1 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h4 : a 4 = true) (h5 : a 5 = true) (h6 : a 6 = true) (h7 : a 7 = true) (H0 : l.schutzzone = false) (H3 : f ≤ qm 40) (H4 : h ≤ 500) (H5 : l.widmung.istBauland = true) (H7 : l.abstandsflaechenEingehalten = true) :
+theorem stmk_gh_weg1 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h9 : a 9 = true) (h4 : a 4 = true) (h5 : a 5 = true) (h6 : a 6 = true) (h7 : a 7 = true) (H0 : l.schutzzone = false) (H3 : f ≤ qm 40) (_H4 : h ≤ 500) (H8 : StmkBauG.nebengebaeudeMasse h l = true) (H5 : l.widmung.istBauland = true) (H7 : l.abstandsflaechenEingehalten = true) :
     auswerten a ghBaum = gh_mit ∧
       verfahren .steiermark (.gartenhaus f h s d) l = some .mitteilung ∧ start .steiermark .mitteilung = some .nachMitteilung := by
-  refine ⟨by simp [ghBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h5, h6, h7], ?_, by decide⟩
-  modell [H0, H3, H4, H5, H7]
+  refine ⟨by simp [ghBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h5, h6, h7, h9], ?_, by decide⟩
+  modell [H0, H3, H5, H7, H8]
 
-theorem stmk_gh_weg2 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h4 : a 4 = true) (h5 : a 5 = true) (h6 : a 6 = true) (h7 : a 7 = false) (H0 : l.schutzzone = false) (H3 : f ≤ qm 40) (H4 : h ≤ 500) (H5 : l.widmung.istBauland = true) (H7 : l.abstandsflaechenEingehalten = false) :
+theorem stmk_gh_weg2 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h9 : a 9 = true) (h4 : a 4 = true) (h5 : a 5 = true) (h6 : a 6 = true) (h7 : a 7 = false) (H0 : l.schutzzone = false) (H3 : f ≤ qm 40) (_H4 : h ≤ 500) (H8 : StmkBauG.nebengebaeudeMasse h l = true) (H5 : l.widmung.istBauland = true) (H7 : l.abstandsflaechenEingehalten = false) :
     auswerten a ghBaum = gh_offen ∧
       verfahren .steiermark (.gartenhaus f h s d) l = none := by
-  refine ⟨by simp [ghBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h5, h6, h7], ?_⟩
-  modell [H0, H3, H4, H5, H7]
+  refine ⟨by simp [ghBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h5, h6, h7, h9], ?_⟩
+  modell [H0, H3, H5, H7, H8]
 
-theorem stmk_gh_weg3 (a : Antworten) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h4 : a 4 = true) (h5 : a 5 = true) (h6 : a 6 = false) :
+theorem stmk_gh_weg3 (a : Antworten) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h9 : a 9 = true) (h4 : a 4 = true) (h5 : a 5 = true) (h6 : a 6 = false) :
     auswerten a ghBaum = gh_vereinf := by
-  simp [ghBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h5, h6]
+  simp [ghBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h5, h6, h9]
 
-theorem stmk_gh_weg4 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h4 : a 4 = true) (h5 : a 5 = false) (H0 : l.schutzzone = false) (H3 : f ≤ qm 40) (H4 : h ≤ 500) (H5 : l.widmung.istBauland = false) :
+theorem stmk_gh_weg4 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h9 : a 9 = true) (h4 : a 4 = true) (h5 : a 5 = false) (H0 : l.schutzzone = false) (H3 : f ≤ qm 40) (_H4 : h ≤ 500) (H8 : StmkBauG.nebengebaeudeMasse h l = true) (H5 : l.widmung.istBauland = false) :
     auswerten a ghBaum = gh_vereinf ∧
       verfahren .steiermark (.gartenhaus f h s d) l = some .bewilligungVereinfacht ∧ start .steiermark .bewilligungVereinfacht = some .nachRechtskraft := by
-  refine ⟨by simp [ghBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h5], ?_, by decide⟩
-  modell [H0, H3, H4, H5]
+  refine ⟨by simp [ghBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h5, h9], ?_, by decide⟩
+  modell [H0, H3, H5, H8]
 
-theorem stmk_gh_weg5 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h4 : a 4 = false) (h5 : a 8 = true) (H0 : l.schutzzone = false) (H3 : f ≤ qm 40) (H4 : 500 < h) (H5 : l.widmung.istBauland = true) :
+theorem stmk_gh_weg5 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h9 : a 9 = true) (h4 : a 4 = false) (h5 : a 8 = true) (H0 : l.schutzzone = false) (H3 : f ≤ qm 40) (_H4 : 500 < h) (H8 : StmkBauG.nebengebaeudeMasse h l = false) (H5 : l.widmung.istBauland = true) :
     auswerten a ghBaum = gh_offen ∧
       verfahren .steiermark (.gartenhaus f h s d) l = none := by
-  refine ⟨by simp [ghBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h5], ?_⟩
-  modell [H0, H3, H4, H5]
+  refine ⟨by simp [ghBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h5, h9], ?_⟩
+  modell [H0, H3, H5, H8]
 
-theorem stmk_gh_weg6 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h4 : a 4 = false) (h5 : a 8 = false) (H0 : l.schutzzone = false) (H3 : f ≤ qm 40) (H4 : 500 < h) (H5 : l.widmung.istBauland = false) :
+theorem stmk_gh_weg6 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h9 : a 9 = true) (h4 : a 4 = false) (h5 : a 8 = false) (H0 : l.schutzzone = false) (H3 : f ≤ qm 40) (_H4 : 500 < h) (H8 : StmkBauG.nebengebaeudeMasse h l = false) (H5 : l.widmung.istBauland = false) :
     auswerten a ghBaum = gh_bew ∧
       verfahren .steiermark (.gartenhaus f h s d) l = some .bewilligung ∧ start .steiermark .bewilligung = some .nachRechtskraft := by
-  refine ⟨by simp [ghBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h5], ?_, by decide⟩
-  modell [H0, H3, H4, H5]
+  refine ⟨by simp [ghBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h5, h9], ?_, by decide⟩
+  modell [H0, H3, H5, H8]
 
 theorem stmk_gh_weg7 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = false) (H0 : l.schutzzone = false) (H3 : ¬ f ≤ qm 40) :
     auswerten a ghBaum = gh_bew ∧
@@ -221,6 +227,18 @@ theorem stmk_gh_weg10 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : 
       verfahren .steiermark (.gartenhaus f h s d) l = none := by
   refine ⟨by simp [ghBaum, nurJa, auswerten, h0], ?_⟩
   modell [H0]
+
+theorem stmk_gh_weg11 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h9 : a 9 = false) (h10 : a 10 = true) (H0 : l.schutzzone = false) (H3 : f ≤ qm 40) (H5 : l.widmung.istBauland = true) (H8 : StmkBauG.nebengebaeudeMasse h l = false) :
+    auswerten a ghBaum = gh_offen ∧
+      verfahren .steiermark (.gartenhaus f h s d) l = none := by
+  refine ⟨by simp [ghBaum, nurJa, auswerten, h0, h1, h2, h3, h9, h10], ?_⟩
+  modell [H0, H3, H5, H8]
+
+theorem stmk_gh_weg12 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h9 : a 9 = false) (h10 : a 10 = false) (H0 : l.schutzzone = false) (H3 : f ≤ qm 40) (H5 : l.widmung.istBauland = false) (H8 : StmkBauG.nebengebaeudeMasse h l = false) :
+    auswerten a ghBaum = gh_bew ∧
+      verfahren .steiermark (.gartenhaus f h s d) l = some .bewilligung ∧ start .steiermark .bewilligung = some .nachRechtskraft := by
+  refine ⟨by simp [ghBaum, nurJa, auswerten, h0, h1, h2, h3, h9, h10], ?_, by decide⟩
+  modell [H0, H3, H5, H8]
 
 theorem stmk_pool_weg1 (a : Antworten) (vol w t u : Nat) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (H0 : l.schutzzone = false) (H1 : vol ≤ kubikmeter 100) (H3 : l.abstandsflaechenEingehalten = true) :
     auswerten a poolBaum = pool_mit ∧
@@ -304,27 +322,33 @@ theorem stmk_pv_weg9 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = f
   refine ⟨by simp [pvBaum, nurJa, auswerten, h0], ?_⟩
   modell [H0]
 
-theorem stmk_cp_weg1 (a : Antworten) (f h : Nat) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h4 : a 4 = true) (H0 : l.schutzzone = false) (H2 : f ≤ qm 40) (H4 : l.abstandsflaechenEingehalten = true) :
+theorem stmk_cp_weg1 (a : Antworten) (f h : Nat) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h7 : a 7 = true) (h4 : a 4 = true) (H0 : l.schutzzone = false) (H2 : f ≤ qm 40) (H3 : l.abstellflaechenGesamt ≤ qm 40) (H4 : l.abstandsflaechenEingehalten = true) :
     auswerten a cpBaum = cp_mit ∧
       verfahren .steiermark (.carport f h) l = some .mitteilung ∧ start .steiermark .mitteilung = some .nachMitteilung := by
-  refine ⟨by simp [cpBaum, nurJa, auswerten, h0, h1, h2, h3, h4], ?_, by decide⟩
-  modell [H0, H2, H4]
+  refine ⟨by simp [cpBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h7], ?_, by decide⟩
+  modell [H0, H2, H4, H3]
 
-theorem stmk_cp_weg2 (a : Antworten) (f h : Nat) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h4 : a 4 = false) (H0 : l.schutzzone = false) (H2 : f ≤ qm 40) (H4 : l.abstandsflaechenEingehalten = false) :
+theorem stmk_cp_weg2 (a : Antworten) (f h : Nat) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h7 : a 7 = true) (h4 : a 4 = false) (H0 : l.schutzzone = false) (H2 : f ≤ qm 40) (H3 : l.abstellflaechenGesamt ≤ qm 40) (H4 : l.abstandsflaechenEingehalten = false) :
     auswerten a cpBaum = cp_offen ∧
       verfahren .steiermark (.carport f h) l = none := by
-  refine ⟨by simp [cpBaum, nurJa, auswerten, h0, h1, h2, h3, h4], ?_⟩
-  modell [H0, H2, H4]
+  refine ⟨by simp [cpBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h7], ?_⟩
+  modell [H0, H2, H4, H3]
+
+theorem stmk_cp_weg9 (a : Antworten) (f h : Nat) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h7 : a 7 = false) (H0 : l.schutzzone = false) (H2 : f ≤ qm 40) (H3 : qm 40 < l.abstellflaechenGesamt) (H4 : l.abstellflaechenGesamt ≤ qm 250) :
+    auswerten a cpBaum = cp_vereinf ∧
+      verfahren .steiermark (.carport f h) l = some .bewilligungVereinfacht ∧ start .steiermark .bewilligungVereinfacht = some .nachRechtskraft := by
+  refine ⟨by simp [cpBaum, nurJa, auswerten, h0, h1, h2, h3, h7], ?_, by decide⟩
+  modell [H0, H2, H3, H4]
 
 theorem stmk_cp_weg3 (a : Antworten) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = false) :
     auswerten a cpBaum = cp_vereinf := by
   simp [cpBaum, nurJa, auswerten, h0, h1, h2, h3]
 
-theorem stmk_cp_weg4 (a : Antworten) (f h : Nat) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = false) (H0 : l.schutzzone = false) (H2 : ¬ f ≤ qm 40) :
+theorem stmk_cp_weg4 (a : Antworten) (f h : Nat) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = false) (H0 : l.schutzzone = false) (H2 : ¬ f ≤ qm 40) (H3 : l.abstellflaechenGesamt ≤ qm 250) :
     auswerten a cpBaum = cp_vereinf ∧
       verfahren .steiermark (.carport f h) l = some .bewilligungVereinfacht ∧ start .steiermark .bewilligungVereinfacht = some .nachRechtskraft := by
   refine ⟨by simp [cpBaum, nurJa, auswerten, h0, h1, h2], ?_, by decide⟩
-  modell [H0, H2]
+  modell [H0, H2, H3]
 
 theorem stmk_cp_weg5 (a : Antworten) (h0 : a 0 = true) (h1 : a 1 = false) (h2 : a 5 = true) (h3 : a 6 = true) :
     auswerten a cpBaum = cp_mit2 := by

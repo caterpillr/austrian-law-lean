@@ -14,27 +14,27 @@
 <g id="node1" class="node">
 <title>pool0</title>
 <g id="a_node1"><a xlink:href="docs/AustrianLawLean/StmkBauG/Querschnitt.html#AustrianLawLean.StmkBauG.verfahren" xlink:title="Sicher keine Schutzzone und kein geschütztes Ortsbild?">
-<path fill="#dbe9f7" stroke="black" d="M367.38,-482C367.38,-482 217.88,-482 217.88,-482 211.88,-482 205.88,-476 205.88,-470 205.88,-470 205.88,-458 205.88,-458 205.88,-452 211.88,-446 217.88,-446 217.88,-446 367.38,-446 367.38,-446 373.38,-446 379.38,-452 379.38,-458 379.38,-458 379.38,-470 379.38,-470 379.38,-476 373.38,-482 367.38,-482"/>
-<text xml:space="preserve" text-anchor="middle" x="292.62" y="-467.05" font-family="Helvetica,sans-Serif" font-size="11.00">Sicher keine Schutzzone und</text>
-<text xml:space="preserve" text-anchor="middle" x="292.62" y="-453.55" font-family="Helvetica,sans-Serif" font-size="11.00">kein geschütztes Ortsbild?</text>
+<path fill="#dbe9f7" stroke="black" d="M361.38,-482C361.38,-482 211.88,-482 211.88,-482 205.88,-482 199.88,-476 199.88,-470 199.88,-470 199.88,-458 199.88,-458 199.88,-452 205.88,-446 211.88,-446 211.88,-446 361.38,-446 361.38,-446 367.38,-446 373.38,-452 373.38,-458 373.38,-458 373.38,-470 373.38,-470 373.38,-476 367.38,-482 361.38,-482"/>
+<text xml:space="preserve" text-anchor="middle" x="286.62" y="-467.05" font-family="Helvetica,sans-Serif" font-size="11.00">Sicher keine Schutzzone und</text>
+<text xml:space="preserve" text-anchor="middle" x="286.62" y="-453.55" font-family="Helvetica,sans-Serif" font-size="11.00">kein geschütztes Ortsbild?</text>
 </a>
 </g>
 </g>
 <!-- pool1 -->
 <g id="node2" class="node">
 <title>pool1</title>
-<g id="a_node2"><a xlink:href="docs/AustrianLawLean/StmkBauG/Querschnitt.html#AustrianLawLean.StmkBauG.verfahren" xlink:title="Höchstens 100 m³ Wasser?">
-<path fill="#f2f2f2" stroke="black" d="M308,-397.25C308,-397.25 165.25,-397.25 165.25,-397.25 159.25,-397.25 153.25,-391.25 153.25,-385.25 153.25,-385.25 153.25,-373.25 153.25,-373.25 153.25,-367.25 159.25,-361.25 165.25,-361.25 165.25,-361.25 308,-361.25 308,-361.25 314,-361.25 320,-367.25 320,-373.25 320,-373.25 320,-385.25 320,-385.25 320,-391.25 314,-397.25 308,-397.25"/>
-<text xml:space="preserve" text-anchor="middle" x="236.62" y="-375.55" font-family="Helvetica,sans-Serif" font-size="11.00">Höchstens 100 m³ Wasser?</text>
+<g id="a_node2"><a xlink:href="docs/AustrianLawLean/StmkBauG/Querschnitt.html#AustrianLawLean.StmkBauG.verfahren" xlink:title="Rauminhalt höchstens 100 m³?">
+<path fill="#f2f2f2" stroke="black" d="M307.12,-397.25C307.12,-397.25 144.12,-397.25 144.12,-397.25 138.12,-397.25 132.12,-391.25 132.12,-385.25 132.12,-385.25 132.12,-373.25 132.12,-373.25 132.12,-367.25 138.12,-361.25 144.12,-361.25 144.12,-361.25 307.12,-361.25 307.12,-361.25 313.12,-361.25 319.12,-367.25 319.12,-373.25 319.12,-373.25 319.12,-385.25 319.12,-385.25 319.12,-391.25 313.12,-397.25 307.12,-397.25"/>
+<text xml:space="preserve" text-anchor="middle" x="225.62" y="-375.55" font-family="Helvetica,sans-Serif" font-size="11.00">Rauminhalt höchstens 100 m³?</text>
 </a>
 </g>
 </g>
 <!-- pool0&#45;&gt;pool1 -->
 <g id="edge1" class="edge">
 <title>pool0&#45;&gt;pool1</title>
-<path fill="none" stroke="black" d="M281.02,-445.85C273.41,-434.61 263.31,-419.69 254.67,-406.91"/>
-<polygon fill="black" stroke="black" points="257.76,-405.23 249.25,-398.91 251.96,-409.16 257.76,-405.23"/>
-<text xml:space="preserve" text-anchor="middle" x="272.48" y="-418.5" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
+<path fill="none" stroke="black" d="M273.99,-445.85C265.7,-434.61 254.7,-419.69 245.28,-406.91"/>
+<polygon fill="black" stroke="black" points="248.11,-404.85 239.36,-398.88 242.47,-409 248.11,-404.85"/>
+<text xml:space="preserve" text-anchor="middle" x="264.28" y="-418.5" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
 </g>
 <!-- pool&#45;offen -->
 <g id="node6" class="node">
@@ -51,7 +51,7 @@
 <!-- pool0&#45;&gt;pool&#45;offen -->
 <g id="edge8" class="edge">
 <title>pool0&#45;&gt;pool&#45;offen</title>
-<path fill="none" stroke="black" d="M312.79,-445.8C328.49,-430.41 347.62,-406.3 347.62,-380.25 347.62,-380.25 347.62,-380.25 347.62,-185.75 347.62,-150.74 332.68,-113.7 318.96,-87.09"/>
+<path fill="none" stroke="black" d="M309.69,-445.65C326.96,-430.51 347.62,-406.84 347.62,-380.25 347.62,-380.25 347.62,-380.25 347.62,-185.75 347.62,-150.74 332.68,-113.7 318.96,-87.09"/>
 <polygon fill="black" stroke="black" points="322.12,-85.58 314.32,-78.41 315.95,-88.88 322.12,-85.58"/>
 <text xml:space="preserve" text-anchor="middle" x="372.75" y="-297.75" font-family="Helvetica,sans-Serif" font-size="10.00">nein oder</text>
 <text xml:space="preserve" text-anchor="middle" x="372.75" y="-285" font-family="Helvetica,sans-Serif" font-size="10.00">weiß nicht</text>
@@ -59,19 +59,19 @@
 <!-- pool2 -->
 <g id="node3" class="node">
 <title>pool2</title>
-<g id="a_node3"><a xlink:href="docs/AustrianLawLean/StmkBauG/Querschnitt.html#AustrianLawLean.StmkBauG.verfahren" xlink:title="Alle Becken zusammen höchstens 100 m³?">
+<g id="a_node3"><a xlink:href="docs/AustrianLawLean/StmkBauG/Querschnitt.html#AustrianLawLean.StmkBauG.verfahren" xlink:title="Alle Becken zusammen höchstens 100 m³ Rauminhalt?">
 <path fill="#f2f2f2" stroke="black" d="M200.38,-312.5C200.38,-312.5 20.88,-312.5 20.88,-312.5 14.88,-312.5 8.88,-306.5 8.88,-300.5 8.88,-300.5 8.88,-288.5 8.88,-288.5 8.88,-282.5 14.88,-276.5 20.88,-276.5 20.88,-276.5 200.38,-276.5 200.38,-276.5 206.38,-276.5 212.38,-282.5 212.38,-288.5 212.38,-288.5 212.38,-300.5 212.38,-300.5 212.38,-306.5 206.38,-312.5 200.38,-312.5"/>
 <text xml:space="preserve" text-anchor="middle" x="110.62" y="-297.55" font-family="Helvetica,sans-Serif" font-size="11.00">Alle Becken zusammen höchstens</text>
-<text xml:space="preserve" text-anchor="middle" x="110.62" y="-284.05" font-family="Helvetica,sans-Serif" font-size="11.00">100 m³?</text>
+<text xml:space="preserve" text-anchor="middle" x="110.62" y="-284.05" font-family="Helvetica,sans-Serif" font-size="11.00">100 m³ Rauminhalt?</text>
 </a>
 </g>
 </g>
 <!-- pool1&#45;&gt;pool2 -->
 <g id="edge2" class="edge">
 <title>pool1&#45;&gt;pool2</title>
-<path fill="none" stroke="black" d="M210.21,-360.9C191.73,-348.77 166.82,-332.41 146.54,-319.09"/>
-<polygon fill="black" stroke="black" points="148.55,-316.22 138.27,-313.66 144.71,-322.07 148.55,-316.22"/>
-<text xml:space="preserve" text-anchor="middle" x="185.67" y="-333.75" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
+<path fill="none" stroke="black" d="M201.52,-360.9C184.8,-348.88 162.33,-332.7 143.91,-319.45"/>
+<polygon fill="black" stroke="black" points="146.09,-316.71 135.93,-313.71 142,-322.39 146.09,-316.71"/>
+<text xml:space="preserve" text-anchor="middle" x="179.51" y="-333.75" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
 </g>
 <!-- pool&#45;bew -->
 <g id="node7" class="node">
@@ -88,10 +88,10 @@
 <!-- pool1&#45;&gt;pool&#45;bew -->
 <g id="edge7" class="edge">
 <title>pool1&#45;&gt;pool&#45;bew</title>
-<path fill="none" stroke="black" d="M237.71,-361.01C239.61,-330.85 243.58,-267.82 246.17,-226.68"/>
-<polygon fill="black" stroke="black" points="249.65,-227.15 246.79,-216.95 242.66,-226.71 249.65,-227.15"/>
-<text xml:space="preserve" text-anchor="middle" x="268.15" y="-297.75" font-family="Helvetica,sans-Serif" font-size="10.00">nein oder</text>
-<text xml:space="preserve" text-anchor="middle" x="268.15" y="-285" font-family="Helvetica,sans-Serif" font-size="10.00">weiß nicht</text>
+<path fill="none" stroke="black" d="M227.71,-361.01C231.35,-330.85 238.96,-267.82 243.92,-226.68"/>
+<polygon fill="black" stroke="black" points="247.38,-227.29 245.1,-216.95 240.43,-226.45 247.38,-227.29"/>
+<text xml:space="preserve" text-anchor="middle" x="263.02" y="-297.75" font-family="Helvetica,sans-Serif" font-size="10.00">nein oder</text>
+<text xml:space="preserve" text-anchor="middle" x="263.02" y="-285" font-family="Helvetica,sans-Serif" font-size="10.00">weiß nicht</text>
 </g>
 <!-- pool3 -->
 <g id="node4" class="node">

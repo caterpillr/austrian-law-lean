@@ -1,0 +1,2 @@
+## Schaden und Verjährung
+| Haftentschädigung verlangen (mindestens ein Jahr ab Rechtskraft der zugrunde liegenden Entscheidung; ohne Kenntnis oder nach einer schweren Straftat 10 Jahre ab der Festnahme) | 3 Jahre | Kenntnis der maßgebenden Tatsachen | nächster Werktag, der 24.12. zählt | Der Anspruch ist verjährt | [§ 8 StEG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40057731/NOR40057731.html) · [Modell](AustrianLawLean/StEG/Verfahren.lean) |

@@ -31,6 +31,7 @@ Gartenhaus, Pool, Solaranlage, Carport oder Zaun auf dem eigenen Grund: Die Bild
 * **Mitteilung 14 Tage vorher.** Sie muss schriftlich samt Unterlagen spätestens 14 Tage vor Baubeginn bei der Behörde sein (§ 16 Abs 1).
 * **Nur für geringfügige Vorhaben.** Beeinträchtigt das Vorhaben baupolizeiliche Interessen wesentlich, braucht es die Baubewilligung. Im Zweifel stellt die Behörde das fest; Nachbarn ohne Zustimmung können das noch bis vier Wochen nach Baubeginn verlangen (§ 16 Abs 2).
 * **Gartenhaus:** Das Gesetz nennt keine Nutzung. Zum Wohnen oder Schlafen können aber Widmung und bautechnische Regeln entgegenstehen.
+* **Fläche und Sockel:** Bei Gartenhaus und Carport zählt die Fläche aller Geschoße zusammen (bis 20 m²). Beim Zaun darf ein gemauerter Sockel höchstens 1 m hoch sein, die Einfriedung höchstens 2 m (§ 16 Abs 3 Z 3 und 4).
 * **Solaranlagen** bis 20 kW peak, flach auf Gebäuden der Klasse 1 bis 3, fallen nicht unter das Baugesetz (§ 1 Abs 2 Z 7); Anlagen mit Genehmigung nach dem Elektrizitätswesengesetz auch nicht (Z 8).
 * **Offen** bleiben unter anderem Stützmauern, Schutzzonen und alles über den Grenzen der Bilder.
 * **„Weiß nicht“ zählt wie nein.** Klären Sie die Frage dann beim Bauamt, bevor Sie irgendetwas tun.

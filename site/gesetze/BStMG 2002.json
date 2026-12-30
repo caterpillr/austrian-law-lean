@@ -1,4 +1,4 @@
-{"kurz": "BStMG 2002", "gesetzesnummer": "20002090", "titel": "Bundesstraßen-Mautgesetz 2002", "stand": "2026-12-21", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation BrKons, Fassung.FassungVom", "anzahl": 48,"eintraege":[
+{"kurz": "BStMG 2002", "gesetzesnummer": "20002090", "titel": "Bundesstraßen-Mautgesetz 2002", "stand": "2026-12-30", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation BrKons, Fassung.FassungVom", "anzahl": 48,"eintraege":[
 ["§ 0","NOR40256511","Norm","",[]],
 ["§ 1","NOR40272732","Paragraph","Mautstrecken",[["g1","1. Teil"],["g2","Mautpflicht auf Bundesstraßen"]]],
 ["§ 2","NOR40033297","Paragraph","Arten der Mauteinhebung",[]],
@@ -15,7 +15,7 @@
 ["§ 9","NOR40272737","Paragraph","Mauttarife",[]],
 ["§ 10","NOR40256520","Paragraph","Mautpflicht",[["g1","3. Teil"],["g2","Zeitabhängige Maut"]]],
 ["§ 11","NOR40272738","Paragraph","Mautentrichtung",[]],
-["§ 12","NOR40272739","Paragraph","Vignettenpreise",[]],
+["§ 12","NOR40282979","Paragraph","Vignettenpreise",[]],
 ["§ 13","NOR40272740","Paragraph","Ausnahmen und Erleichterungen",[]],
 ["§ 14","NOR40272741","Paragraph","Erlassung",[["g1","4. Teil"],["g2","Mautordnung und Datenverarbeitung"]]],
 ["§ 15","NOR40256964","Paragraph","Inhalt",[]],
@@ -41,7 +41,7 @@
 ["§ 30b","NOR40272744","Paragraph","Grenzüberschreitende Aufforderung zur Zahlung der Ersatzmaut und Verfolgung von Mautprellerei",[]],
 ["§ 31","NOR40272745","Paragraph","Übergang zur fahrleistungsabhängigen Maut",[["g1","8. Teil"],["g2","Übergangs- und Schlussbestimmungen"]]],
 ["§ 32","NOR40256533","Paragraph","Straßensonderfinanzierungsgesetze",[]],
-["§ 33","NOR40272746","Paragraph","Inkrafttreten",[]],
+["§ 33","NOR40282980","Paragraph","Inkrafttreten",[]],
 ["§ 34","NOR40256535","Paragraph","Außerkrafttreten",[]],
 ["§ 35","NOR40272747","Paragraph","Verweisungen",[]],
 ["§ 36","NOR40256537","Paragraph","Sprachliche Gleichbehandlung",[]],

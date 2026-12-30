@@ -12,7 +12,7 @@ Stand 30. Dezember 2026. Fundstellen: § 2 BauPolG 1997 (`LSB40029650`), § 12; 
 
 Jede Frage hat die Antworten ‚ja‘ und ‚nein oder weiß nicht‘. ‚Weiß nicht‘ geht denselben Weg wie ‚nein‘. Manchmal folgt darauf noch eine Frage, deren ‚ja‘ allein genügt (etwa für ‚Frei‘). Zu jedem Weg gibt es
 einen Satz (`_wegN`). Er setzt bei ‚nein oder weiß nicht‘ die Tatsache als nicht erfüllt voraus; wer ‚weiß nicht‘ sagt, obwohl sie erfüllt ist, ist damit nicht bewiesen (das Bild ist dann eher strenger).
-Vorfragen, die das Modell nicht kennt (Nutzung, Wohnhaus, Stützmauer, Wände, Erhaltungsgebot, Summen), führen bei ‚nein oder weiß nicht‘ aus dem Modell hinaus. Die Sätze solcher Wege sagen nur, welcher
+Vorfragen, die das Modell nicht kennt (Nutzung, Wohnhaus, Lage innerhalb des Bauplatzes, Stützmauer, Wände, Erhaltungsgebot, Summen), führen bei ‚nein oder weiß nicht‘ aus dem Modell hinaus. Die Sätze solcher Wege sagen nur, welcher
 Kasten erreicht wird. Alle anderen sagen: Unter den Voraussetzungen der gegebenen Antworten rechnet das Modell das Verfahren im Kasten und den Beginn. Der Beginn ist der nach der Bauordnung;
 andere Gesetze (Elektrizitätsrecht) stehen nur im Kasten.
 
@@ -57,12 +57,14 @@ def gh_offen2 : Kasten := ⟨"gh-offen2", "Offen: Noch nicht\nbeginnen, erst\nda
 def ghBaum : Baum Antworten Kasten :=
   (nurJa "gh0" "Liegt Ihr Grundstück im\nBauland (Flächenwidmungsplan)?" (fun a => a 0) "LSB40029650" linkSbgBauPolG
     (nurJa "gh1" "Nur für Geräte, Holz oder zum\nSitzen (nicht zum Wohnen oder\nSchlafen, ohne Sauna und\nOfen)?" (fun a => a 1) "LSB40029650" linkSbgBauPolG
-      (nurJa "gh2" "Steht auf dem Grundstück schon\nIhr Wohnhaus?" (fun a => a 2) "LSB40029650" linkSbgBauPolG
+      (nurJa "gh2" "Steht auf dem Grundstück schon\nein Wohnhaus?" (fun a => a 2) "LSB40029650" linkSbgBauPolG
         (nurJa "gh3" "Überdachte Fläche samt\nDachvorsprung höchstens 12 m²?" (fun a => a 3) "LSB40029650" linkSbgBauPolG
           (nurJa "gh4" "Keine Seite länger als 4 m?" (fun a => a 4) "LSB40029650" linkSbgBauPolG
             (nurJa "gh5" "Höhe höchstens 2,50 m?" (fun a => a 5) "LSB40029650" linkSbgBauPolG
-              (nurJa "gh6" "Haben Sie diese Freistellung\nnoch nicht genutzt?" (fun a => a 6) "LSB40029650" linkSbgBauPolG
-                (.blatt gh_frei)
+              (nurJa "gh7" "Nur ein Geschoß, also kein\nKeller und kein Obergeschoß?" (fun a => a 7) "LSB40029650" linkSbgBauPolG
+                (nurJa "gh6" "Wurde diese Ausnahme für das\nWohnhaus (Wohnungseigentum mit\nHausgarten: für Ihre Wohnung)\nnoch nie genutzt?" (fun a => a 6) "LSB40029650" linkSbgBauPolG
+                  (.blatt gh_frei)
+                  (.blatt gh_bew))
                 (.blatt gh_bew))
               (.blatt gh_bew))
             (.blatt gh_bew))
@@ -79,9 +81,15 @@ def pv_bew : Kasten := ⟨"pv-bew", "Baubewilligung nötig.\nErst beginnen, wenn
 def pvBaum : Baum Antworten Kasten :=
   (nurJa "pv0" "Wird die Anlage auf Dach oder\nWand montiert?" (fun a => a 0) "LSB40029650" linkSbgBauPolG
     (nurJa "pv1" "Sicher keine Schutzzone, kein\ngeschütztes Ortsbild und kein\nErhaltungsgebot für das Haus?" (fun a => a 1) "LSB40029650" linkSbgBauPolG
-      (nurJa "pv2" "Flach in Dach oder Wand, oder\nhöchstens 30 cm parallel dazu\n(Dach: nicht über den First)?" (fun a => a 2) "LSB40029650" linkSbgBauPolG
+      (nurJa "pv2" "Flach in die Dach- oder\nWandfläche eingefügt?" (fun a => a 2) "LSB40029650" linkSbgBauPolG
         (.blatt pv_frei)
-        (.blatt pv_offen))
+        (nurJa "pv6" "Liegt die Anlage auf einem\nFlachdach?" (fun a => a 6) "LSB40029650" linkSbgBauPolG
+          (nurJa "pv7" "Mindestens 1 m vom aufgehenden\nMauerwerk zurück und höchstens\n1 m hoch?" (fun a => a 7) "LSB40029650" linkSbgBauPolG
+            (.blatt pv_frei)
+            (.blatt pv_offen))
+          (nurJa "pv8" "Schrägdach, Wand oder Geländer:\nhöchstens 30 cm parallel dazu\n(Dach: nicht über den First)?" (fun a => a 8) "LSB40029650" linkSbgBauPolG
+            (.blatt pv_frei)
+            (.blatt pv_offen))))
       (.blatt pv_offen))
     (nurJa "pv3" "Liegt das Grundstück sicher in\neiner Schutzzone oder im\ngeschützten Ortsbild?" (fun a => a 3) "LSB40029650" linkSbgBauPolG
       (.blatt pv_bew)
@@ -106,15 +114,17 @@ def znBaum : Baum Antworten Kasten :=
           (.blatt zn_frei)
           (.blatt zn_bew)))
       (nurJa "zn4" "Liegt Ihr Grundstück im\nBauland (Flächenwidmungsplan)?" (fun a => a 4) "LSB40029650" linkSbgBauPolG
-        (nurJa "zn5" "Sockel höchstens 80 cm hoch?" (fun a => a 5) "LSB40029650" linkSbgBauPolG
-          (nurJa "zn6" "Höhe höchstens 1,50 m?" (fun a => a 6) "LSB40029650" linkSbgBauPolG
-            (nurJa "zn7" "Ist es sicher keine Mauer oder\ngeschlossene Wand (Zaun,\nHecke)?" (fun a => a 7) "LSB40029650" linkSbgBauPolG
-              (.blatt zn_frei)
-              (nurJa "zn8" "Höhe höchstens 80 cm?" (fun a => a 8) "LSB40029650" linkSbgBauPolG
+        (nurJa "zn10" "Liegt der Zaun innerhalb\nIhres Bauplatzes?" (fun a => a 10) "LSB40029650" linkSbgBauPolG
+          (nurJa "zn5" "Sockel höchstens 80 cm hoch?" (fun a => a 5) "LSB40029650" linkSbgBauPolG
+            (nurJa "zn6" "Höhe höchstens 1,50 m?" (fun a => a 6) "LSB40029650" linkSbgBauPolG
+              (nurJa "zn7" "Ist es sicher keine Mauer oder\ngeschlossene Wand (Zaun,\nHecke)?" (fun a => a 7) "LSB40029650" linkSbgBauPolG
                 (.blatt zn_frei)
-                (.blatt zn_bew)))
+                (nurJa "zn8" "Höhe höchstens 80 cm?" (fun a => a 8) "LSB40029650" linkSbgBauPolG
+                  (.blatt zn_frei)
+                  (.blatt zn_bew)))
+              (.blatt zn_bew))
             (.blatt zn_bew))
-          (.blatt zn_bew))
+          (.blatt zn_offen))
         (.blatt zn_offen)))
     (nurJa "zn9" "Höchstens 1,50 m hoch?" (fun a => a 9) "LSB40029650" linkSbgBauPolG
       (.blatt zn_offen2)
@@ -123,18 +133,18 @@ def znDiagramm : Diagramm := zeichnen "Zaun oder Mauer in Salzburg" id znBaum
 
 -- Rechnet die Weiche im Modell des Landes mit den Antworten des Weges.
 local macro "modell" "[" hs:Lean.Parser.Tactic.simpLemma,* "]" : tactic =>
-  `(tactic| (simp [Bauordnung.verfahren, SbgBauPolG.verfahren, SbgBauPolG.nebenanlageFrei, SbgBauPolG.einfriedungOeffentlichFrei, $hs,*] <;> (try (repeat' split)) <;> (try simp_all [meter, qm, kubikmeter, kilowatt]) <;> (try omega)))
+  `(tactic| (simp [Bauordnung.verfahren, SbgBauPolG.verfahren, SbgBauPolG.nebenanlageFrei, SbgBauPolG.einfriedungOeffentlichFrei, SbgBauPolG.solarFrei, $hs,*] <;> (try (repeat' split)) <;> (try simp_all [meter, qm, kubikmeter, kilowatt]) <;> (try omega)))
 
-theorem sbg_gh_weg1 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h4 : a 4 = true) (h5 : a 5 = true) (h6 : a 6 = true) (H0 : l.widmung.istBauland = true) (H3 : f ≤ qm 12) (H4 : s ≤ meter 4) (H5 : h ≤ 250) (H6 : l.erleichterungSchonGenutzt = false) :
+theorem sbg_gh_weg1 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h4 : a 4 = true) (h5 : a 5 = true) (h7 : a 7 = true) (h6 : a 6 = true) (H0 : l.widmung.istBauland = true) (H3 : f ≤ qm 12) (H4 : s ≤ meter 4) (H5 : h ≤ 250) (H6 : l.erleichterungSchonGenutzt = false) (H7 : l.eingeschossig = true) :
     auswerten a ghBaum = gh_frei ∧
       verfahren .salzburg (.gartenhaus f h s d) l = some .frei ∧ start .salzburg .frei = some .sofort := by
-  refine ⟨by simp [ghBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h5, h6], ?_, by decide⟩
-  modell [H0, H3, H4, H5, H6]
+  refine ⟨by simp [ghBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h5, h6, h7], ?_, by decide⟩
+  modell [H0, H3, H4, H5, H6, H7]
 
-theorem sbg_gh_weg2 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h4 : a 4 = true) (h5 : a 5 = true) (h6 : a 6 = false) (H0 : l.widmung.istBauland = true) (H3 : f ≤ qm 12) (H4 : s ≤ meter 4) (H5 : h ≤ 250) (H6 : l.erleichterungSchonGenutzt = true) :
+theorem sbg_gh_weg2 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h4 : a 4 = true) (h5 : a 5 = true) (h7 : a 7 = true) (h6 : a 6 = false) (H0 : l.widmung.istBauland = true) (H3 : f ≤ qm 12) (H4 : s ≤ meter 4) (H5 : h ≤ 250) (H6 : l.erleichterungSchonGenutzt = true) :
     auswerten a ghBaum = gh_bew ∧
       verfahren .salzburg (.gartenhaus f h s d) l = some .bewilligung ∧ start .salzburg .bewilligung = some .nachRechtskraft := by
-  refine ⟨by simp [ghBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h5, h6], ?_, by decide⟩
+  refine ⟨by simp [ghBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h5, h6, h7], ?_, by decide⟩
   modell [H0, H3, H4, H5, H6]
 
 theorem sbg_gh_weg3 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h4 : a 4 = true) (h5 : a 5 = false) (H0 : l.widmung.istBauland = true) (H3 : f ≤ qm 12) (H4 : s ≤ meter 4) (H5 : ¬ h ≤ 250) :
@@ -169,17 +179,23 @@ theorem sbg_gh_weg8 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 
   refine ⟨by simp [ghBaum, nurJa, auswerten, h0], ?_⟩
   modell [H0]
 
-theorem sbg_pv_weg1 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (H0 : p.aufBauwerk = true) (H1 : l.schutzzone = false) (H2 : p.dachparallel = true) :
+theorem sbg_gh_weg9 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h4 : a 4 = true) (h5 : a 5 = true) (h7 : a 7 = false) (H0 : l.widmung.istBauland = true) (H7 : l.eingeschossig = false) :
+    auswerten a ghBaum = gh_bew ∧
+      verfahren .salzburg (.gartenhaus f h s d) l = some .bewilligung ∧ start .salzburg .bewilligung = some .nachRechtskraft := by
+  refine ⟨by simp [ghBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h5, h7], ?_, by decide⟩
+  modell [H0, H7]
+
+theorem sbg_pv_weg1 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (H0 : p.aufBauwerk = true) (H1 : l.schutzzone = false) (H2 : l.eingefuegt = true) :
     auswerten a pvBaum = pv_frei ∧
       verfahren .salzburg (.photovoltaik p) l = some .frei ∧ start .salzburg .frei = some .sofort := by
   refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2], ?_, by decide⟩
   modell [H0, H1, H2]
 
-theorem sbg_pv_weg2 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = false) (H0 : p.aufBauwerk = true) (H1 : l.schutzzone = false) (H2 : p.dachparallel = false) :
+theorem sbg_pv_weg2 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = false) (h3 : a 6 = false) (h4 : a 8 = false) (H0 : p.aufBauwerk = true) (H1 : l.schutzzone = false) (H2 : l.eingefuegt = false) (H3 : l.aufFlachdach = false) (H4 : p.dachparallel = false) :
     auswerten a pvBaum = pv_offen ∧
       verfahren .salzburg (.photovoltaik p) l = none := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2], ?_⟩
-  modell [H0, H1, H2]
+  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2, h3, h4], ?_⟩
+  modell [H0, H1, H2, H3, H4]
 
 theorem sbg_pv_weg3 (a : Antworten) (h0 : a 0 = true) (h1 : a 1 = false) :
     auswerten a pvBaum = pv_offen := by
@@ -203,6 +219,24 @@ theorem sbg_pv_weg7 (a : Antworten) (h0 : a 0 = false) (h1 : a 3 = false) (h2 : 
     auswerten a pvBaum = pv_offen := by
   simp [pvBaum, nurJa, auswerten, h0, h1, h2]
 
+theorem sbg_pv_weg8 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = false) (h3 : a 6 = false) (h4 : a 8 = true) (H0 : p.aufBauwerk = true) (H1 : l.schutzzone = false) (H2 : l.eingefuegt = false) (H3 : l.aufFlachdach = false) (H4 : p.dachparallel = true) :
+    auswerten a pvBaum = pv_frei ∧
+      verfahren .salzburg (.photovoltaik p) l = some .frei ∧ start .salzburg .frei = some .sofort := by
+  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2, h3, h4], ?_, by decide⟩
+  modell [H0, H1, H2, H3, H4]
+
+theorem sbg_pv_weg9 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = false) (h3 : a 6 = true) (h4 : a 7 = true) (H0 : p.aufBauwerk = true) (H1 : l.schutzzone = false) (H3 : l.aufFlachdach = true) (H4 : 100 ≤ l.mauerabstand) (H5 : p.hoehe ≤ 100) :
+    auswerten a pvBaum = pv_frei ∧
+      verfahren .salzburg (.photovoltaik p) l = some .frei ∧ start .salzburg .frei = some .sofort := by
+  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2, h3, h4], ?_, by decide⟩
+  modell [H0, H1, H3, H4, H5]
+
+theorem sbg_pv_weg10 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = false) (h3 : a 6 = true) (h4 : a 7 = false) (H0 : p.aufBauwerk = true) (H1 : l.schutzzone = false) (H2 : l.eingefuegt = false) (H3 : l.aufFlachdach = true) (H4 : ¬ (100 ≤ l.mauerabstand ∧ p.hoehe ≤ 100)) :
+    auswerten a pvBaum = pv_offen ∧
+      verfahren .salzburg (.photovoltaik p) l = none := by
+  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2, h3, h4], ?_⟩
+  modell [H0, H1, H2, H3, H4]
+
 theorem sbg_zn_weg1 (a : Antworten) (h sk : Nat) (m : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (H1 : l.gegenOeffentlicheFlaeche = false) (H2 : h ≤ 150) :
     auswerten a znBaum = zn_frei ∧
       verfahren .salzburg (.einfriedung h sk m) l = some .frei ∧ start .salzburg .frei = some .sofort := by
@@ -221,34 +255,34 @@ theorem sbg_zn_weg3 (a : Antworten) (h sk : Nat) (m : Bool) (l : Lage) (h0 : a 0
   refine ⟨by simp [znBaum, nurJa, auswerten, h0, h1, h2, h3], ?_, by decide⟩
   modell [H1, H2, H3]
 
-theorem sbg_zn_weg4 (a : Antworten) (h sk : Nat) (m : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = false) (h2 : a 4 = true) (h3 : a 5 = true) (h4 : a 6 = true) (h5 : a 7 = true) (H1 : l.gegenOeffentlicheFlaeche = true) (H2 : l.widmung.istBauland = true) (H3 : sk ≤ 80) (H4 : h ≤ 150) (H5 : m = false) :
+theorem sbg_zn_weg4 (a : Antworten) (h sk : Nat) (m : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = false) (h2 : a 4 = true) (h10 : a 10 = true) (h3 : a 5 = true) (h4 : a 6 = true) (h5 : a 7 = true) (H1 : l.gegenOeffentlicheFlaeche = true) (H2 : l.widmung.istBauland = true) (H3 : sk ≤ 80) (H4 : h ≤ 150) (H5 : m = false) :
     auswerten a znBaum = zn_frei ∧
       verfahren .salzburg (.einfriedung h sk m) l = some .frei ∧ start .salzburg .frei = some .sofort := by
-  refine ⟨by simp [znBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h5], ?_, by decide⟩
+  refine ⟨by simp [znBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h5, h10], ?_, by decide⟩
   modell [H1, H2, H3, H4, H5]
 
-theorem sbg_zn_weg5 (a : Antworten) (h sk : Nat) (m : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = false) (h2 : a 4 = true) (h3 : a 5 = true) (h4 : a 6 = true) (h5 : a 7 = false) (h6 : a 8 = true) (H1 : l.gegenOeffentlicheFlaeche = true) (H2 : l.widmung.istBauland = true) (H3 : sk ≤ 80) (H4 : h ≤ 150) (H5 : m = true) (H6 : h ≤ 80) :
+theorem sbg_zn_weg5 (a : Antworten) (h sk : Nat) (m : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = false) (h2 : a 4 = true) (h10 : a 10 = true) (h3 : a 5 = true) (h4 : a 6 = true) (h5 : a 7 = false) (h6 : a 8 = true) (H1 : l.gegenOeffentlicheFlaeche = true) (H2 : l.widmung.istBauland = true) (H3 : sk ≤ 80) (H4 : h ≤ 150) (H5 : m = true) (H6 : h ≤ 80) :
     auswerten a znBaum = zn_frei ∧
       verfahren .salzburg (.einfriedung h sk m) l = some .frei ∧ start .salzburg .frei = some .sofort := by
-  refine ⟨by simp [znBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h5, h6], ?_, by decide⟩
+  refine ⟨by simp [znBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h5, h6, h10], ?_, by decide⟩
   modell [H1, H2, H3, H4, H5, H6]
 
-theorem sbg_zn_weg6 (a : Antworten) (h sk : Nat) (m : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = false) (h2 : a 4 = true) (h3 : a 5 = true) (h4 : a 6 = true) (h5 : a 7 = false) (h6 : a 8 = false) (H1 : l.gegenOeffentlicheFlaeche = true) (H2 : l.widmung.istBauland = true) (H3 : sk ≤ 80) (H4 : h ≤ 150) (H5 : m = true) (H6 : 80 < h) :
+theorem sbg_zn_weg6 (a : Antworten) (h sk : Nat) (m : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = false) (h2 : a 4 = true) (h10 : a 10 = true) (h3 : a 5 = true) (h4 : a 6 = true) (h5 : a 7 = false) (h6 : a 8 = false) (H1 : l.gegenOeffentlicheFlaeche = true) (H2 : l.widmung.istBauland = true) (H3 : sk ≤ 80) (H4 : h ≤ 150) (H5 : m = true) (H6 : 80 < h) :
     auswerten a znBaum = zn_bew ∧
       verfahren .salzburg (.einfriedung h sk m) l = some .bewilligung ∧ start .salzburg .bewilligung = some .nachRechtskraft := by
-  refine ⟨by simp [znBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h5, h6], ?_, by decide⟩
+  refine ⟨by simp [znBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h5, h6, h10], ?_, by decide⟩
   modell [H1, H2, H3, H4, H5, H6]
 
-theorem sbg_zn_weg7 (a : Antworten) (h sk : Nat) (m : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = false) (h2 : a 4 = true) (h3 : a 5 = true) (h4 : a 6 = false) (H1 : l.gegenOeffentlicheFlaeche = true) (H2 : l.widmung.istBauland = true) (H3 : sk ≤ 80) (H4 : ¬ h ≤ 150) :
+theorem sbg_zn_weg7 (a : Antworten) (h sk : Nat) (m : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = false) (h2 : a 4 = true) (h10 : a 10 = true) (h3 : a 5 = true) (h4 : a 6 = false) (H1 : l.gegenOeffentlicheFlaeche = true) (H2 : l.widmung.istBauland = true) (H3 : sk ≤ 80) (H4 : ¬ h ≤ 150) :
     auswerten a znBaum = zn_bew ∧
       verfahren .salzburg (.einfriedung h sk m) l = some .bewilligung ∧ start .salzburg .bewilligung = some .nachRechtskraft := by
-  refine ⟨by simp [znBaum, nurJa, auswerten, h0, h1, h2, h3, h4], ?_, by decide⟩
+  refine ⟨by simp [znBaum, nurJa, auswerten, h0, h1, h2, h3, h4, h10], ?_, by decide⟩
   modell [H1, H2, H3, H4]
 
-theorem sbg_zn_weg8 (a : Antworten) (h sk : Nat) (m : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = false) (h2 : a 4 = true) (h3 : a 5 = false) (H1 : l.gegenOeffentlicheFlaeche = true) (H2 : l.widmung.istBauland = true) (H3 : ¬ sk ≤ 80) :
+theorem sbg_zn_weg8 (a : Antworten) (h sk : Nat) (m : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = false) (h2 : a 4 = true) (h10 : a 10 = true) (h3 : a 5 = false) (H1 : l.gegenOeffentlicheFlaeche = true) (H2 : l.widmung.istBauland = true) (H3 : ¬ sk ≤ 80) :
     auswerten a znBaum = zn_bew ∧
       verfahren .salzburg (.einfriedung h sk m) l = some .bewilligung ∧ start .salzburg .bewilligung = some .nachRechtskraft := by
-  refine ⟨by simp [znBaum, nurJa, auswerten, h0, h1, h2, h3], ?_, by decide⟩
+  refine ⟨by simp [znBaum, nurJa, auswerten, h0, h1, h2, h3, h10], ?_, by decide⟩
   modell [H1, H2, H3]
 
 theorem sbg_zn_weg9 (a : Antworten) (h sk : Nat) (m : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = false) (h2 : a 4 = false) (H1 : l.gegenOeffentlicheFlaeche = true) (H2 : l.widmung.istBauland = false) :
@@ -256,6 +290,10 @@ theorem sbg_zn_weg9 (a : Antworten) (h sk : Nat) (m : Bool) (l : Lage) (h0 : a 0
       verfahren .salzburg (.einfriedung h sk m) l = none := by
   refine ⟨by simp [znBaum, nurJa, auswerten, h0, h1, h2], ?_⟩
   modell [H1, H2]
+
+theorem sbg_zn_weg12 (a : Antworten) (h0 : a 0 = true) (h1 : a 1 = false) (h2 : a 4 = true) (h10 : a 10 = false) :
+    auswerten a znBaum = zn_offen := by
+  simp [znBaum, nurJa, auswerten, h0, h1, h2, h10]
 
 theorem sbg_zn_weg10 (a : Antworten) (h0 : a 0 = false) (h1 : a 9 = true) :
     auswerten a znBaum = zn_offen2 := by
