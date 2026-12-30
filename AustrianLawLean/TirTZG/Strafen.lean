@@ -19,8 +19,8 @@ Diese Fassung von § 19 gilt seit 1. Mai 2019 (RIS-Verzeichnis, Fassung am 29. D
 
 ## Nicht modelliert
 
-* Die Tatbestände des Abs 1 (Anerkennung, Zuchtprogramme, Anzeigepflichten, Besamung, Verpflichtungen nach der Verordnung (EU) 2016/1012).
-  Hier nicht gelesen.
+* Die Tatbestände des Abs 1 (Ziffern 1 bis 27) als Straftatbestände. Die zugrunde liegenden Pflichten stehen teilweise in
+  `TirTZG.Besamung` und `TirTZG.Verfahren`.
 * Strafbemessung im Einzelfall und Verjährung.
 * Die Vorschreibung von Kosten für Maßnahmen nach Art. 47 der Verordnung (EU) 2016/1012 neben der Verwaltungsstrafe (§ 17).
 
