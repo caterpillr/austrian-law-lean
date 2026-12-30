@@ -28,6 +28,8 @@ Wer ein Auto aus dem Ausland holt oder mit einem ausländischen Kennzeichen hier
 * **Reihenfolge.** Erst die Genehmigung und die Daten in der Datenbank, dann Versicherung und Zulassung, dann binnen eines Monats die NoVA.
 * **Erst zahlen, dann Geld zurück.** Taxi, Fahrschule und andere gewerbliche Zwecke zahlen die NoVA und beantragen die Vergütung.
 * **Wieder ins Ausland.** Wird ein Auto nach höchstens 48 Monaten ins Ausland gebracht, kann ein Teil der NoVA auf Antrag zurückgezahlt werden (fünf Jahre Zeit).
+* **Übersiedlung mit neuem Auto.** Österreichische Umsatzsteuer fällt nur an, wenn das Auto beim Kauf aus dem anderen EU-Staat hierher kommt. Wer es dort zugelassen und benutzt hat und später umzieht, zahlt keine. War der Umzug beim Kauf schon geplant, ist das offen.
+* **Zulassungssperre.** Die Finanzverwaltung kann die Zulassung sperren, bis die Abgaben geklärt sind.
 * **Was sich 2027 ändert.** Die Befreiungen für Private bleiben gleich. Neu geregelt sind die Einsatzfahrzeuge von Feuerwehren und Behörden.
 
 ## Nicht im Baum
@@ -36,4 +38,4 @@ Unternehmer und Händler, Feuerwehr, Diplomaten, ukrainische Kennzeichen, Zoll i
 
 ## Was bewiesen ist
 
-‚NoVA fällt an‘ erscheint in Bild 3 genau dann, wenn das [Modell](AustrianLawLean/NoVAG/Abgabe.lean) für das Fahrzeug steuerpflichtig rechnet. Der Kasten ‚höchstens ein Jahr‘ erscheint mit Wohnsitz in Österreich nur, wenn der Auslandsstandort nachgewiesen ist. ‚Keine NoVA‘ und ‚keine Erwerbsteuer‘ brauchen die genannten Antworten ([Sätze zum Baum](AustrianLawLean/KFG/DiagrammAutoimport.lean)). Nicht bewiesen ist, dass die Texte in den Kästen das Gesetz richtig wiedergeben.
+Für einen noch nicht hier zugelassenen Pkw (0 oder 133 g CO2, mit oder ohne Behindertenbescheinigung) erscheint ‚NoVA fällt an‘ in Bild 3 genau dann, wenn das [Modell](AustrianLawLean/NoVAG/Abgabe.lean) steuerpflichtig rechnet. Der Kasten ‚höchstens ein Jahr‘ erscheint mit Wohnsitz in Österreich nur, wenn der Auslandsstandort nachgewiesen ist. ‚Keine NoVA‘ und ‚keine Erwerbsteuer‘ brauchen die genannten Antworten ([Sätze zum Baum](AustrianLawLean/KFG/DiagrammAutoimport.lean)). Nicht bewiesen ist, dass die Texte in den Kästen das Gesetz richtig wiedergeben.

@@ -14,6 +14,9 @@ gleich.
 ## Befunde
 
 * **Befund:** Eine Übersiedlung allein befreit nicht von der NoVA; das Gesetz kennt dafür keine Befreiung.
+* **Befund:** Österreichische Erwerbsteuer setzt voraus, dass das neue Fahrzeug bei der Lieferung aus dem anderen Mitgliedstaat herkommt (Art 1
+  Abs 2 Z 1 und Abs 7 UStG). Wer es dort zugelassen und benutzt hat und erst später übersiedelt, erwirbt hier nichts; war Österreich schon beim
+  Kauf das Ziel, bleibt es offen.
 
 ## Zweifel
 
@@ -63,6 +66,8 @@ structure Lage where
   behindert : Wertung
   /-- In einem EU-Staat gekauft und beim Kauf neu (höchstens 6 Monate oder 6 000 km). -/
   neuEU : Wertung
+  /-- ja: mit dem Kauf hergekommen; nein: dort zugelassen und benutzt, später übersiedelt, Österreich nie geplant; offen: anders oder unklar. -/
+  hergebracht : Wertung
 
 def link (m n : Lean.Name) : String := docs m (m ++ n)
 def urlStandort : String := link `AustrianLawLean.KFG.AuslaendischesKennzeichen `standortHier
@@ -75,6 +80,9 @@ def nor37 : String := "NOR40279585"
 def nor1 : String := "NOR40273764"
 def nor3 : String := "NOR40273766"
 def norUst : String := "NOR40254357"
+def nor31a : String := "NOR40251897"
+def nor79 : String := "NOR40279592"
+def nor11 : String := "NOR40273773"
 
 def jn (id text : String) (wert : Lage → Wertung) (nor url : String) (ja nein offen : Baum Lage Blatt) : Baum Lage Blatt :=
   let antwort : Nat → String := fun i => if i = 0 then "ja" else if i = 1 then "nein" else "unklar"
@@ -106,23 +114,30 @@ def novaBaum : Baum Lage Blatt :=
       (.blatt .novaOffen))
     (.blatt .artOffen) (.blatt .novaOffen)
 
+def herkunftFrage : Baum Lage Blatt :=
+  let antwort : Nat → String := fun i => if i = 0 then "ja" else if i = 1 then "nein: dort\nbenutzt, später\nübersiedelt, nie\ngeplant" else "anders,\nunklar oder\nschon geplant"
+  let wert : Lage → Fin 3 := fun l => stelle l.hergebracht
+  .frage { id := "herkunft", text := "Kam es gleich mit dem Kauf\nhierher (geliefert oder\nselbst hergebracht)?", nor := norUst, url := urlUst, zahl := 3, antwort := fun i => antwort i, wert := wert }
+    (drei (.blatt .ust) (.blatt .keineUst) (.blatt .ustOffen))
+
 /-- Bild 4: Umsatzsteuer beim neuen Fahrzeug. -/
 def ustBaum : Baum Lage Blatt :=
   jn "neuEU" "In einem EU-Staat gekauft\nund beim Kauf neu (seit\nErstinbetriebnahme höchstens\n6 Monate oder höchstens\n6 000 km)?" Lage.neuEU norUst urlUst
-    (.blatt .ust) (.blatt .keineUst) (.blatt .ustOffen)
+    herkunftFrage
+    (.blatt .keineUst) (.blatt .ustOffen)
 
 def Blatt.text : Blatt → String
   | .standortOffen => "Offen: Höchstens ein Jahr\nab Einreise, mit Ver-\nsicherung und Unter-\nscheidungszeichen. Im\nZweifel bei der Behörde\nfragen."
   | .monat => "Nur ein Monat ab der\nersten Einreise (Ausreise\nunterbricht nicht); zweiter\nMonat nur, wenn Anmelden\nnicht möglich war. Danach\nSchein und Tafeln bei der\nBehörde abgeben."
-  | .zoll => "Zuerst beim Zoll einführen\n(Abgaben, Einfuhrumsatz-\nsteuer). Dann Genehmigung\n(ohne EU-Typgenehmigung:\nEinzelgenehmigung), Zulassung\nund NoVA (Bild 3)."
-  | .schritte => "1. Daten in die Genehmigungs-\ndatenbank (Hersteller-\nVertreter, höchstens 180 Euro,\nsonst Landeshauptmann).\n2. Pickerl, wenn fällig.\n3. Versicherung. 4. Zulassen.\n5. NoVA (Bild 3)."
+  | .zoll => "Zuerst beim Zoll einführen\n(Abgaben, Einfuhrumsatz-\nsteuer; beim Umzug kann das\nabgabenfrei sein, vorher\nfragen). Dann Genehmigung\n(ohne EU-Typgenehmigung:\nEinzelgenehmigung), Zulassung\nund NoVA (Bild 3)."
+  | .schritte => "1. Daten in die Genehmigungs-\ndatenbank (Hersteller-\nVertreter, höchstens 180 Euro,\nsonst Landeshauptmann).\n2. Pickerl, wenn fällig.\n3. Versicherung. 4. Zulassen\n(gesperrt? Dann zuerst zum\nFinanzamt). 5. NoVA (Bild 3)."
   | .einzeln => "Offen: Einzelgenehmigung\nbeim Landeshauptmann\nbeantragen. Die auslän-\ndische wird nur unter\nBedingungen anerkannt."
   | .papierOffen => "Offen: Hersteller oder\nLandeshauptmann fragen,\nwelche Bescheinigung\nnötig ist, vor der\nZulassung."
   | .artOffen => "Offen: Etwa Lkw\noder kleines Motor-\nrad. Vor dem\nZulassen beim\nFinanzamt fragen."
-  | .keineSchon => "Keine NoVA.\nZahlungsnachweis\naufheben. Neu aus der\nEU gekauft? Dann beim\nFinanzamt fragen (NoVA,\nUmsatzsteuer)."
-  | .keineElektro => "Keine NoVA.\nZulassen wie in\nBild 2. Neu aus der\nEU: trotzdem 20 %\nUmsatzsteuer\n(Bild 4)."
+  | .keineSchon => "Keine NoVA.\nZahlungsnachweis\naufheben. Neu in der\nEU gekauft und gleich\nhergebracht? Beim\nFinanzamt fragen (NoVA,\nUmsatzsteuer)."
+  | .keineElektro => "Keine NoVA.\nZulassen wie in\nBild 2. Neu in der EU\ngekauft und gleich\nhergebracht: 20 %\nUmsatzsteuer\n(Bild 4)."
   | .behindert => "Befreit, wenn die\nBescheinigung in\nzwei Wochen ab\nZulassung beim\nFinanzamt ist und\ndas Auto gesperrt\nwird. Sonst NoVA."
-  | .nova => "NoVA fällt an, auch\nbeim Übersiedeln.\nAnmelden, zahlen:\nFinanzamt Österreich,\nein Monat nach der\nZulassung (ohne:\nab Hereinbringen)."
+  | .nova => "NoVA fällt an, auch\nbeim Übersiedeln.\nAnmelden, zahlen:\nFinanzamt Österreich,\nein Monat nach der\nZulassung. Ohne Zu-\nlassung benutzt: Die\nSchuld entsteht schon\nbeim Hereinbringen."
   | .novaOffen => "Offen: Vorher beim\nFinanzamt fragen.\nNicht mit Befreiung\nrechnen."
   | .ust => "20 % Umsatzsteuer selbst\nerklären und zahlen, binnen\neinem Monat nach Entstehen\nder Schuld. Der Verkäufer\nverrechnet sie nicht."
   | .keineUst => "Keine österreichische\nErwerbsteuer. Aus einem\nLand außerhalb der EU:\nAbgaben beim Zoll."
@@ -134,10 +149,13 @@ def Blatt.kennung : Blatt → String
   | .nova => "n-nova" | .novaOffen => "n-offen" | .ust => "u-ja" | .keineUst => "u-nein" | .ustOffen => "u-offen"
 
 def Blatt.norm : Blatt → String
-  | .standortOffen | .monat => nor82
-  | .zoll | .schritte | .einzeln | .papierOffen => nor37
+  | .standortOffen => nor79
+  | .monat => nor82
+  | .zoll | .schritte | .papierOffen => nor37
+  | .einzeln => nor31a
   | .artOffen | .keineSchon => nor1
-  | .keineElektro | .behindert | .nova | .novaOffen => nor3
+  | .keineElektro | .behindert | .novaOffen => nor3
+  | .nova => nor11
   | .ust | .keineUst | .ustOffen => norUst
 
 def Blatt.url : Blatt → String
@@ -157,10 +175,10 @@ def ustDiagramm : Diagramm := zeichnen "Umsatzsteuer bei Neufahrzeugen (für Pri
 
 def lageAus (elektro behindert : Bool) : Lage :=
   { wohnsitz := .ja, gegenbeweis := .nein, drittland := .nein, coc := .ja, einzeln := .nein, art := .ja, schonBezahlt := .nein,
-    elektro := .ofBool elektro, behindert := .ofBool behindert, neuEU := .nein }
+    elektro := .ofBool elektro, behindert := .ofBool behindert, neuEU := .nein, hergebracht := .nein }
 
-/-- **Satz (§ 3 NoVAG):** ‚NoVA fällt an‘ erscheint genau dann, wenn das Modell für das Fahrzeug steuerpflichtig rechnet (133 g CO2 oder 0 g,
-    mit und ohne Behindertenbescheinigung). -/
+/-- **Satz (§ 3 NoVAG):** Für einen noch nicht hier zugelassenen Pkw (133 oder 0 g CO2, mit und ohne Behindertenbescheinigung) erscheint ‚NoVA fällt
+    an‘ genau dann, wenn das Modell steuerpflichtig rechnet. -/
 theorem auto_nova_wie_modell (e b : Bool) :
     auswerten (lageAus e b) novaBaum = .nova ↔
       NoVAG.Abgabe.ergebnis 2026 { klasse := .pkw, co2 := some (if e then 0 else 133), bemessungsgrundlage := 3000000 }
@@ -183,9 +201,9 @@ theorem auto_betraege_wie_modell :
 theorem auto_entwarnung_nur_mit_merkmalen (l : Lage) :
     (auswerten l novaBaum = .keineSchon → l.art = .ja ∧ l.schonBezahlt = .ja) ∧
     (auswerten l novaBaum = .keineElektro → l.art = .ja ∧ l.schonBezahlt = .nein ∧ l.elektro = .ja) ∧
-    (auswerten l ustBaum = .keineUst → l.neuEU = .nein) := by
-  obtain ⟨wohnsitz, gegen, dritt, coc, einzeln, art, schon, elektro, beh, neu⟩ := l
-  cases art <;> cases schon <;> cases elektro <;> cases beh <;> cases neu <;> simp [novaBaum, ustBaum, jn, auswerten, drei, stelle]
+    (auswerten l ustBaum = .keineUst → l.neuEU = .nein ∨ (l.neuEU = .ja ∧ l.hergebracht = .nein)) := by
+  obtain ⟨wohnsitz, gegen, dritt, coc, einzeln, art, schon, elektro, beh, neu, her⟩ := l
+  cases art <;> cases schon <;> cases elektro <;> cases beh <;> cases neu <;> cases her <;> simp [novaBaum, ustBaum, herkunftFrage, jn, auswerten, drei, stelle]
 
 theorem auto_jedes_blatt :
     [Blatt.standortOffen, .monat].all (kennzeichenBaum.alleBlaetter.contains ·) = true ∧
