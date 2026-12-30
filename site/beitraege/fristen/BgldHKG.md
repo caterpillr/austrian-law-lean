@@ -1,0 +1,3 @@
+## Wohnen
+| Burgenland: neu errichtete Heizungsanlage erstmals überprüfen lassen | 4 Wochen | Inbetriebnahme | nicht sicher, früher handeln | Geldstrafe möglich | [§ 25 Abs 1 Bgld. HKG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40023951/LBG40023951.html) · [Modell](AustrianLawLean/BgldHKG/Ueberpruefung.lean) |
+| Burgenland: Gasheizung unter 26 kW einfach überprüfen lassen (andere Anlagen haben kürzere Abstände) | 4 Jahre | letzte Überprüfung | nicht sicher, früher handeln | Geldstrafe möglich | [§ 27 Abs 1 Bgld. HKG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40023953/LBG40023953.html) · [Modell](AustrianLawLean/BgldHKG/Ueberpruefung.lean) |

@@ -18,6 +18,136 @@
       "dateien": [
         "AustrianLawLean/BgldHKV/Ueberpruefung.lean"
       ]
+    },
+    {
+      "kurz": "Bgld. HKG",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001217",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LBG40023949",
+      "hash": "sha256:6835c9db23a768f80e0cab2fe645cad08b563eebceada63f30df52bb1787f32d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldHKG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. HKG",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001217",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LBG40023951",
+      "hash": "sha256:6ac28dff2d46394fc1f6596f7b7a04a9f6b858e40ef4f3cdf7faa568b6831e40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldHKG/Ueberpruefung.lean"
+      ],
+      "historisch": [
+        "LBG40020914"
+      ]
+    },
+    {
+      "kurz": "Bgld. HKG",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001217",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LBG40023953",
+      "hash": "sha256:fb50c0e52c3afadbd008f254cd1b04859f0b18c19194d141d9a738c09252c89e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldHKG/Ueberpruefung.lean"
+      ],
+      "historisch": [
+        "LBG40020916",
+        "LBG40022285",
+        "LBG40023129"
+      ]
+    },
+    {
+      "kurz": "Bgld. HKG",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001217",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LBG40023954",
+      "hash": "sha256:59987f8db4f8cbc17f8f44cee9e813c5146da74d373527eb8c538bd3ee46358e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldHKG/Ueberpruefung.lean"
+      ],
+      "historisch": [
+        "LBG40020917",
+        "LBG40022286"
+      ]
+    },
+    {
+      "kurz": "Bgld. HKG",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001217",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LBG40023956",
+      "hash": "sha256:bbfc3e196e5ec8e404d98820fabf5358ce6b58bd8d8541ccee3a0480363e1000",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldHKG/Ueberpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. HKG",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001217",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LBG40023957",
+      "hash": "sha256:c2c70cdc981de5e18f44ac3c382880b0c082e64c9240627f9dd1ffa4e6c04d49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldHKG/Maengel.lean"
+      ],
+      "historisch": [
+        "LBG40020921"
+      ]
+    },
+    {
+      "kurz": "Bgld. HKG",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001217",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LBG40023960",
+      "hash": "sha256:7b70e72d7e3cb7aadf831414fcb57c648b1ed3b990ea5dee03b2f4466fef2cec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldHKG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. HKG",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001217",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LBG40023971",
+      "hash": "sha256:d7d59eaecf13f8ccdd62b490eea7620a2720ed41897d037819a5d12dd46672ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldHKG/Strafen.lean"
+      ],
+      "historisch": [
+        "LBG40020940"
+      ]
     }
   ]
 }
