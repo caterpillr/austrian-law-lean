@@ -20,7 +20,7 @@ theorem frage_stmk_vertreter :
     vertreterZahl 5000 = 2 ∧ vertreterZahl 5001 = 3 ∧ vertreterZahlAm ⟨2015, 1, 1⟩ false 5000 = none := by
   decide
 
-/-- **Frage:** Ihre Gemeinde in der Steiermark will aus einem durch Vereinbarung gebildeten Gemeindeverband austreten. Der Sie erklären den Austritt schriftlich. Der Verband verliert dadurch nicht seinen Zweck, und Ihre Gemeinde kann die Aufgaben selbst erledigen. Muss der Verband den Austritt annehmen?
+/-- **Frage:** Ihre Gemeinde in der Steiermark will aus einem durch Vereinbarung gebildeten Gemeindeverband austreten und erklärt das schriftlich. Der Verband verliert dadurch nicht seinen Zweck, und Ihre Gemeinde kann die Aufgaben selbst erledigen. Muss der Verband den Austritt annehmen?
 **Antwort:** Ja, er kann die Annahme dann nicht verweigern. Ist eine der beiden Bedingungen nicht erfüllt, sagt das Gesetz nichts Bestimmtes: Das ist offen, nicht nein (§ 4 Abs 2). Die Genehmigung der Aufsichtsbehörde bleibt nötig (§ 4 Abs 4). -/
 theorem frage_stmk_austritt :
     ausscheidenNichtVerweigerbar .ja .ja = .ja ∧ ausscheidenNichtVerweigerbar .nein .ja = .offen := by
