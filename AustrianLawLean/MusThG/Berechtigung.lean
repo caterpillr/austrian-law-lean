@@ -67,8 +67,6 @@ Abgefragt am 29. Dezember 2026: `ris.py judikatur "MusThG §12"` bei Vwgh, je al
   postsekundären Ausbildung (nur als Eingabe gleichgehalten).
 * @nicht-modelliert 20005868/p14: EWR-Anerkennung, Anpassungslehrgang und Eignungsprüfung (Verfahren, nicht Voraussetzung im Modell).
 * @nicht-modelliert 20005868/p13: die mitverantwortliche Berufsausübung (eigene Voraussetzungen, eigener Abschnitt).
-* @nicht-modelliert 20005868/p35: Verwaltungsübertretungen (Geldstrafen bis 4 000, 25 000 und 2 500 Euro; Verjährungsfrist nach
-  § 35 Abs 5 ein Jahr).
 * @nicht-modelliert 20005868/p16a/abs2: Verzicht und sein Wirksamwerden mit Eintreffen der Meldung: ob die Berechtigung am
   Stichtag ruht, ist die Eingabe `ruht`.
 * @nicht-modelliert 20005868/p16a/abs3: Wiederausübung nach Rücknahme oder Ablauf des Verzichts: ebenfalls in der Eingabe `ruht`.
@@ -77,7 +75,6 @@ Abgefragt am 29. Dezember 2026: `ris.py judikatur "MusThG §12"` bei Vwgh, je al
 * @nicht-modelliert 20005868/p15a/abs1: Voraussetzungen der Lehrtätigkeit (Sitz im Ausland, anerkannte Ausbildungseinrichtung):
   nur über die Eingabe `voruebergehend` (`offen`).
 * @nicht-modelliert 20005868/p15a/abs2: Meldepflicht der Ausbildungseinrichtung eine Woche vor Aufnahme der Tätigkeit.
-* @nicht-modelliert 20005868/p17: Entziehung der Berufsberechtigung (Verfahren).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -119,6 +116,10 @@ def spracheW (p : Person) : Wertung :=
   if p.sprachkenntnisse then ja else if p.eingetragenNach36 then offen else nein
 
 /-- @key 20005868/p12/abs1
+@key 20005868/p12/abs2/satz1
+@key 20005868/p12/abs2/z2/satz1
+@key 20005868/p12/abs3/satz1
+@key 20005868/p12/abs3/z2/satz1
 @key 20005868/p12/abs2/z1
 @key 20005868/p12/abs2/z2/litb
 @key 20005868/p12/abs2/z3

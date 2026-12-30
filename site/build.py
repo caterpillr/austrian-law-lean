@@ -2002,6 +2002,10 @@ def sortier_schluessel(titel: str) -> tuple:
 # deren Seite. Die Gruppen sind dieselben wie bei den Fällen.
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
+    "MesswesenTechnikRest": 6,  # AustrianLawLean/Fragen/MesswesenTechnikRest.lean (Akkreditierung, Normung, Beschuß)
+    "StiftungenLaender": 3,  # AustrianLawLean/Fragen/StiftungenLaender.lean (Stiftungsfristen Kärnten und Wien, Prüfgrenze)
+    "Kultur": 5,  # AustrianLawLean/Fragen/Kultur.lean (Kulturförderung, Archive und Museen: Steiermark, Kärnten)
+    "Landesarchive": 5,  # AustrianLawLean/Fragen/Landesarchive.lean (Schutzfristen: Kärnten, Niederösterreich, Oberösterreich, Wien)
     "SbgBezuegeKollegialorgane": 3,  # AustrianLawLean/Fragen/SbgBezuegeKollegialorgane.lean (Salzburg: Sitzungsgeld, Beitrag § 23a Bezügegesetz 1992)
     "FoerdertransparenzFristen": 5,  # AustrianLawLean/Fragen/FoerdertransparenzFristen.lean (Förderungen: Meldefristen und Löschung in NÖ und Wien)
     "Objektivierung": 2,  # AustrianLawLean/Fragen/Objektivierung.lean (K-OG Kärnten: Aufnahme in den Landesdienst)
@@ -2011,9 +2015,13 @@ FRAGEN_GRUPPE = {
     "DPMG": 5,  # AustrianLawLean/Fragen/DPMG.lean (Digitale Plattformen-Meldepflichtgesetz)
     "ArbeitBesondereBerufeAusbau": 2,  # AustrianLawLean/Fragen/ArbeitBesondereBerufeAusbau.lean (KA-AZG, BäckAG)
     "StmkGemVerbOG": 6,  # AustrianLawLean/Fragen/StmkGemVerbOG.lean (Steiermärkisches Gemeindeverbandsorganisationsgesetz: Vertreter, Ausscheiden, Beiträge, Fristen)
+    "ParteienLaender": 7,  # AustrianLawLean/Fragen/ParteienLaender.lean (Parteienförderung Burgenland und Steiermark)
+    "Gemeindeverbaende": 7,  # AustrianLawLean/Fragen/Gemeindeverbaende.lean (Gemeindeverbände Oö. und Bgld.: Fristen, Vertretung)
+    "MesswesenTechnik": 2,  # AustrianLawLean/Fragen/MesswesenTechnik.lean (Ingenieurgesetz 2017 und DV 2018)
     "TiereFutter": 6,  # AustrianLawLean/Fragen/TiereFutter.lean (Futtermittel und Tiermaterialien: Strafen)
     "BerufsanerkennungKrntOoe": 7,  # AustrianLawLean/Fragen/BerufsanerkennungKrntOoe.lean (Berufsanerkennung Kärnten und Oberösterreich: Fristen)
     "SozialbetreuungsberufeTirol": 2,  # AustrianLawLean/Fragen/SozialbetreuungsberufeTirol.lean (Tiroler Sozialbetreuungsberufe)
+    "StatistikGeodaten1": 7,  # AustrianLawLean/Fragen/StatistikGeodaten1.lean (Umweltinformation in Salzburg: Fristen)
     "AnlagenStrafen": 6,  # AustrianLawLean/Fragen/AnlagenStrafen.lean (IPPC-Anlagengesetze Burgenland, Kärnten, Wien: Strafen)
     "BgldGemeindebezuege": 6,  # AustrianLawLean/Fragen/BgldGemeindebezuege.lean (Bezüge der Gemeindeorgane im Burgenland)
     "OeffisBahn1Rest": 6,  # AustrianLawLean/Fragen/OeffisBahn1Rest.lean (Unfalluntersuchung Schiene, Eisenbahnbuchanlegung)
@@ -2041,6 +2049,7 @@ FRAGEN_GRUPPE = {
     "MedienZugang": 7,  # AustrianLawLean/Fragen/MedienZugang.lean (FernsehExklG, ZugKG)
     "PatientenEntschaedigungLaender": 2,  # AustrianLawLean/Fragen/PatientenEntschaedigungLaender.lean
     "PatientenEntschaedigungAnwaltschaften": 2,  # AustrianLawLean/Fragen/PatientenEntschaedigungAnwaltschaften.lean
+    "KunstRG": 4,  # AustrianLawLean/Fragen/KunstRG.lean (Kunstrückgabegesetz: Rückgabe, Beirat, Denkmalschutz)
     "ChancengleichheitLaender": 2,  # AustrianLawLean/Fragen/ChancengleichheitLaender.lean (K-ChG §§ 5, 7, 8 Abs 2; Wegzug)
     "AntidiskriminierungLaender": 2,  # AustrianLawLean/Fragen/AntidiskriminierungLaender.lean (Bgld. GADG, K-LGlBG 2022, ADG Vbg, Tir. GlBG: Entschädigung, Fristen, Beweislast)
     "Berufspruefungen": 7,  # AustrianLawLean/Fragen/Berufspruefungen.lean (NPG, ABAG)
@@ -2079,6 +2088,8 @@ FRAGEN_GRUPPE = {
     "Pflichtversicherung": 2,  # AustrianLawLean/Fragen/Pflichtversicherung.lean (ASVG §§ 1 bis 22a)
     "NsVerfolgte": 2,  # AustrianLawLean/Fragen/NsVerfolgte.lean (ASVG §§ 500 bis 506b)
     "Sanitaetsberufe": 1,  # AustrianLawLean/Fragen/Sanitaetsberufe.lean (MMHmG, MABG, MusThG)
+    "MusiktherapiePflichten": 2,  # AustrianLawLean/Fragen/MusiktherapiePflichten.lean
+    "MusiktherapieVerschwiegenheit": 2,  # AustrianLawLean/Fragen/MusiktherapieVerschwiegenheit.lean
     "AntiDoping": 1,  # AustrianLawLean/Fragen/AntiDoping.lean (ADBG 2021: Verjährung, Grenzmengen)
     "RehabilitationUnfall": 2,  # AustrianLawLean/Fragen/RehabilitationUnfall.lean (ASVG §§ 172 bis 202)
     "UnfallHinterbliebene": 2,  # AustrianLawLean/Fragen/UnfallHinterbliebene.lean (ASVG §§ 204 bis 220)
