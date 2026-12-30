@@ -10,7 +10,7 @@ Keine Rechtsauskunft. Siehe README.
 Fassung: RIS, Lehrer-Diensthoheitsgesetz 2014, Tiroler (Gesetzesnummer 20000562), geltende Fassung am 30. Dezember 2026 (Text aus dem
 Zwischenspeicher des Projekts, Sammelabruf der Gruppe, 30. Dezember 2026). Dokumentnummern der modellierten Paragraphen (geltende
 Fassung): § 13 `LTI40041349` (seit 1. 1. 2019), § 14 `LTI40041350` (seit 1. 1. 2019), § 15 `LTI40036440` (seit 1. 1. 2015), § 17
-`LTI40054385` (seit 1. 6. 2026; die Fassung 1. 1. 2024 bis 31. 5. 2026, `LTI40049888`, ist im Text von § 17 Abs 1 bis 6 gleich, abgesehen von der Zitierung in Abs 4).
+`LTI40054385` (seit 1. 6. 2026; die Fassung 1. 1. 2024 bis 31. 5. 2026 ist im Text von § 17 Abs 1 bis 6 gleich, abgesehen von der Zitierung in Abs 4.)
 
 ## Geltungsbeginn
 
@@ -20,7 +20,7 @@ Fassung): § 13 `LTI40041349` (seit 1. 1. 2019), § 14 `LTI40041350` (seit 1. 1.
 * **Übergang (§ 35 Abs 2 und § 37 Abs 2):** Die Funktionsdauer der nach dem Tiroler Landeslehrer-Diensthoheitsgesetz 1998 bestellten Mitglieder
   endete am 31. Dezember 2014. Für Bestellungen von vor 2015 gibt das Modell kein Ergebnis; `ruhtFestgestellt`, `endetFestgestellt` und `funktionsdauerEndeLesart` rechnen ohne
   Datum und gelten nur für Bestellungen ab 2019.
-* **§ 17** gilt in der Fassung seit 1. Jänner 2024 (`LTI40049888`); der Text von Abs 1 bis 6 ist bis heute gleich. Vor dem 1. Jänner 2024 ist nichts
+* **§ 17** gilt in der Fassung seit 1. Jänner 2024; der Text von Abs 1 bis 6 ist bis heute gleich. Vor dem 1. Jänner 2024 ist nichts
   abgeglichen: Die Funktionen `beschlussfaehigAlleTir`, `beschlussMehrheitTir`, `umlaufLfGiltAlsAblehnung` und `entlassungEinstimmigTir`
   geben vor diesem Tag `offen` aus.
 
@@ -98,7 +98,7 @@ open AustrianLawLean.Grundlagen.Wertung
 /-- Beginn der Fassung von § 13 und § 14 (seit 1. Jänner 2019; Dokumentnummern `LTI40041349`, `LTI40041350`). -/
 def geltungsbeginnBis2019 : Datum := ⟨2019, 1, 1⟩
 
-/-- Beginn der Fassung von § 17 (seit 1. Jänner 2024; Dokumentnummern `LTI40049888`, `LTI40054385`). -/
+/-- Beginn der Fassung von § 17 (seit 1. Jänner 2024; Dokumentnummer `LTI40054385`). -/
 def geltungsbeginn17 : Datum := ⟨2024, 1, 1⟩
 
 /-- Strafsperre nach § 13 Abs 1 (Fassung seit 1. 1. 2019): vor diesem Tag `offen`, sonst die gemeinsame Sperre aus `Sperren`. -/
