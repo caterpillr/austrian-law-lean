@@ -2762,6 +2762,7 @@ import AustrianLawLean.Fragen.KtnStrassenErhaltung
 import AustrianLawLean.Fragen.KuendigungDauerschuld
 import AustrianLawLean.Fragen.Kuendigungsverfahren
 import AustrianLawLean.Fragen.Kuenstler
+import AustrianLawLean.Fragen.Kultur
 import AustrianLawLean.Fragen.Kundgebung
 import AustrianLawLean.Fragen.Kurabgabe
 import AustrianLawLean.Fragen.LandarbeitsG
@@ -4240,6 +4241,7 @@ import AustrianLawLean.KKBBG.Kinderschutz
 import AustrianLawLean.KKBBG.Personal
 import AustrianLawLean.KKBBG.Tagesbetreuung
 import AustrianLawLean.KKBBG.Versorgung
+import AustrianLawLean.KKFG.Foerderung
 import AustrianLawLean.KKJHG.Einrichtungen
 import AustrianLawLean.KKJHG.JungeErwachsene
 import AustrianLawLean.KKJHG.Pflege
@@ -4257,6 +4259,7 @@ import AustrianLawLean.KlGG.Uebergang
 import AustrianLawLean.KlGG.Uebertragung
 import AustrianLawLean.KliBG.Anspruch
 import AustrianLawLean.KliBG.Hoehe
+import AustrianLawLean.KLMG.Museum
 import AustrianLawLean.KMG.Prospektpflicht
 import AustrianLawLean.KMG.Prospektverfahren
 import AustrianLawLean.KMG.ProspektVO
@@ -5904,6 +5907,7 @@ import AustrianLawLean.StmkKBBG.Personal
 import AustrianLawLean.StmkKBBG.Tageseltern
 import AustrianLawLean.StmkKSG.Entschaedigung
 import AustrianLawLean.StmkKSG.Strafen
+import AustrianLawLean.StmkKuKuFG.Foerderung
 import AustrianLawLean.StmkLBG.Angehoerige
 import AustrianLawLean.StmkLBG.Anzeige
 import AustrianLawLean.StmkLBG.Friedhof
