@@ -2379,6 +2379,7 @@ FRAGEN_GRUPPE = {
     "TirGVBGTeilzeit": 2,  # AustrianLawLean/Fragen/TirGVBGTeilzeit.lean (Landesrecht: Gemeinde-Vertragsbedienstete Tirol)
     "VertragsbediensteteBeendigung": 2,  # AustrianLawLean/Fragen/VertragsbediensteteBeendigung.lean (Landes-Vertragsbedienstete)
     "VertragsbediensteteBezuege": 2,  # AustrianLawLean/Fragen/VertragsbediensteteBezuege.lean (NÖ Landes-Vertragsbedienstete)
+    "VertragsbediensteteOoeZeit": 2,  # AustrianLawLean/Fragen/VertragsbediensteteOoeZeit.lean (Landesrecht: Vertragsbedienstete Oberösterreich)
     "Psychologenberuf": 1,  # AustrianLawLean/Fragen/Psychologenberuf.lean
     "PsychologenAnerkennung": 1,  # AustrianLawLean/Fragen/PsychologenAnerkennung.lean (PsychG §§ 12a bis 12j)
     "PsychotherapieAusbildung": 1,

@@ -3288,6 +3288,7 @@ import AustrianLawLean.Fragen.VersicherungUnfall
 import AustrianLawLean.Fragen.Vertragsbedienstete
 import AustrianLawLean.Fragen.VertragsbediensteteBeendigung
 import AustrianLawLean.Fragen.VertragsbediensteteBezuege
+import AustrianLawLean.Fragen.VertragsbediensteteOoeZeit
 import AustrianLawLean.Fragen.Verwaltungsabgaben
 import AustrianLawLean.Fragen.VerwaltungspraxisWegzug
 import AustrianLawLean.Fragen.VerwaltungspraxisWertpapiere
@@ -5299,12 +5300,15 @@ import AustrianLawLean.OoeLuftEG.Ueberpruefung
 import AustrianLawLean.OoeLuftEG.Verfahren
 import AustrianLawLean.OoeLVBG.Abfertigung
 import AustrianLawLean.OoeLVBG.Arbeitszeit
+import AustrianLawLean.OoeLVBG.Aufnahme
 import AustrianLawLean.OoeLVBG.Ausbildungskosten
 import AustrianLawLean.OoeLVBG.Auszahlung
 import AustrianLawLean.OoeLVBG.Beendigung
 import AustrianLawLean.OoeLVBG.Bezuege
+import AustrianLawLean.OoeLVBG.Bildungskarenz
 import AustrianLawLean.OoeLVBG.Dienstverhinderung
 import AustrianLawLean.OoeLVBG.Familienfreistellung
+import AustrianLawLean.OoeLVBG.Folgebeschaeftigung
 import AustrianLawLean.OoeLVBG.Freijahr
 import AustrianLawLean.OoeLVBG.Freistellungen
 import AustrianLawLean.OoeLVBG.Geschenke
@@ -5314,9 +5318,11 @@ import AustrianLawLean.OoeLVBG.Kuendigung
 import AustrianLawLean.OoeLVBG.Mandat
 import AustrianLawLean.OoeLVBG.Nebenbeschaeftigung
 import AustrianLawLean.OoeLVBG.Praktikum
+import AustrianLawLean.OoeLVBG.Teilzeit
 import AustrianLawLean.OoeLVBG.Ueberstunden
 import AustrianLawLean.OoeLVBG.Urlaub
 import AustrianLawLean.OoeLVBG.Urlaubsvorgriff
+import AustrianLawLean.OoeLVBG.Zeitwertkonto
 import AustrianLawLean.OoeLVBG.Zuteilung
 import AustrianLawLean.OoeMSchG.Foerderung
 import AustrianLawLean.OoeMSchG.Schulgeld
