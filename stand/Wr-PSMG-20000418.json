@@ -1,0 +1,64 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000418",
+  "indizes": [
+    "50 Landwirtschaft (L)",
+    "50/30 Landeskultur, Natur- und Landschaftsschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Wr. PSMG",
+      "gesetzesnummer": "20000418",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40017156",
+      "hash": "sha256:938e55feadee6c639ef2ba1df7bbce9a49d5832552cb58bc9ea0efdaff876c3c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrPSMG/Verwendung.lean"
+      ],
+      "historisch": [
+        "LWI40010729"
+      ],
+      "notiz": "Abs 1 bis 3 zitiert"
+    },
+    {
+      "kurz": "Wr. PSMG",
+      "gesetzesnummer": "20000418",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "LWI40017159",
+      "hash": "sha256:c0b83ba20f10fd1066875dca5ce8fc3f084e0b91376ccc58785ee95b75307f87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrPSMG/Verwendung.lean"
+      ],
+      "historisch": [
+        "LWI40007418"
+      ],
+      "notiz": "Abs 2 und 3 zitiert"
+    },
+    {
+      "kurz": "Wr. PSMG",
+      "gesetzesnummer": "20000418",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LWI40017163",
+      "hash": "sha256:fb1b574829aca3940d3cbec0afccaab59fc7bd58cbefe52f910b5ffd1f957a1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrPSMG/Strafen.lean"
+      ],
+      "historisch": [
+        "LWI40010731"
+      ],
+      "notiz": "Abs 1 bis 4; Fassung seit 14. 12. 2024"
+    }
+  ]
+}

@@ -2812,6 +2812,7 @@ import AustrianLawLean.Fragen.PensionskasseErtrag
 import AustrianLawLean.Fragen.PensionsleistungenAllaussagen
 import AustrianLawLean.Fragen.PensionZeiten
 import AustrianLawLean.Fragen.Personenstand
+import AustrianLawLean.Fragen.PflanzenschutzLaender
 import AustrianLawLean.Fragen.Pflege
 import AustrianLawLean.Fragen.Pflegegeld
 import AustrianLawLean.Fragen.PflegegeldUeberleitung1993
@@ -5289,6 +5290,8 @@ import AustrianLawLean.SbgPatEG.Entschaedigung
 import AustrianLawLean.SbgPFG.Foerderung
 import AustrianLawLean.SbgPFG.Fraktionen
 import AustrianLawLean.SbgPFG.Verwendung
+import AustrianLawLean.SbgPSMG.Strafen
+import AustrianLawLean.SbgPSMG.Verwendung
 import AustrianLawLean.SbgSBG.Zulassung
 import AustrianLawLean.SbgSG.Pflichten
 import AustrianLawLean.SbgSG.Sammlung
@@ -5787,6 +5790,8 @@ import AustrianLawLean.StmkPatEG.Entschaedigung
 import AustrianLawLean.StmkProstG.Betrieb
 import AustrianLawLean.StmkProstG.Querschnitt
 import AustrianLawLean.StmkProstG.Verfahren
+import AustrianLawLean.StmkPSMG.Ausbildung
+import AustrianLawLean.StmkPSMG.Strafen
 import AustrianLawLean.StmkRDG.Rettungsdienst
 import AustrianLawLean.StmkRDG.Verfahren
 import AustrianLawLean.StmkSG.Pflichten
@@ -7317,6 +7322,8 @@ import AustrianLawLean.WrParkG.Parkometer
 import AustrianLawLean.WrProstG.Betrieb
 import AustrianLawLean.WrProstG.Querschnitt
 import AustrianLawLean.WrProstG.Verfahren
+import AustrianLawLean.WrPSMG.Strafen
+import AustrianLawLean.WrPSMG.Verwendung
 import AustrianLawLean.WrSG.Pflichten
 import AustrianLawLean.WrSG.Sammlung
 import AustrianLawLean.WrTanzG.Anerkennung
