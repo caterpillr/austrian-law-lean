@@ -216,6 +216,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammPflegeSv.lean",
         "AustrianLawLean/ASVG/Pflichtversicherung.lean",
         "AustrianLawLean/ASVG/Selbstversicherung77.lean",
         "AustrianLawLean/Faelle/Pflegegeld.lean"
@@ -1050,6 +1051,7 @@
         "AustrianLawLean/ASVG/DiagrammGeringfuegig.lean",
         "AustrianLawLean/ASVG/DiagrammJobEnde.lean",
         "AustrianLawLean/ASVG/DiagrammMitversicherung.lean",
+        "AustrianLawLean/ASVG/DiagrammPflegeSv.lean",
         "AustrianLawLean/ASVG/Kindeseigenschaft.lean"
       ],
       "notiz": "Abs 4 (Angehörige: Altersgrenzen)"
@@ -1118,6 +1120,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammPflegeSv.lean",
         "AustrianLawLean/ASVG/Pflichtversicherung.lean",
         "AustrianLawLean/ASVG/Selbstversicherung77.lean"
       ]
@@ -1164,7 +1167,8 @@
       "dateien": [
         "AustrianLawLean/ASGG/Sozialklage67.lean",
         "AustrianLawLean/ASVG/Bescheid367.lean",
-        "AustrianLawLean/ASVG/DiagrammBescheidSv.lean"
+        "AustrianLawLean/ASVG/DiagrammBescheidSv.lean",
+        "AustrianLawLean/ASVG/DiagrammRueckforderung.lean"
       ]
     },
     {
@@ -1376,6 +1380,7 @@
       "dateien": [
         "AustrianLawLean/ASVG/DiagrammJobEnde.lean",
         "AustrianLawLean/ASVG/DiagrammMitversicherung.lean",
+        "AustrianLawLean/ASVG/DiagrammPflegeSv.lean",
         "AustrianLawLean/ASVG/FreiwilligeVersicherung16.lean"
       ]
     },
@@ -1428,6 +1433,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammPflegeSv.lean",
         "AustrianLawLean/ASVG/FreiwilligeVersicherung16.lean"
       ]
     },
@@ -2064,6 +2070,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammRehaKur.lean",
         "AustrianLawLean/ASVG/RehaKur154a.lean"
       ]
     },
@@ -2090,6 +2097,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammRehaKur.lean",
         "AustrianLawLean/ASVG/RehaKur154a.lean"
       ]
     },
@@ -2207,6 +2215,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammWiedereingliederung.lean",
         "AustrianLawLean/ASVG/Wiedereingliederung143d.lean"
       ]
     },
@@ -2220,6 +2229,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammPflegeSv.lean",
         "AustrianLawLean/ASVG/Rehabilitationsgeld143a.lean"
       ]
     },
@@ -3452,6 +3462,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammRehaKur.lean",
         "AustrianLawLean/ASVG/Unfallheilbehandlung189.lean"
       ]
     },
@@ -4066,6 +4077,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammRehaKur.lean",
         "AustrianLawLean/ASVG/Invaliditaetspension254.lean"
       ]
     },
@@ -4079,6 +4091,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammRehaKur.lean",
         "AustrianLawLean/ASVG/Invaliditaetspension254.lean"
       ]
     },
@@ -4642,7 +4655,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
-        "AustrianLawLean/ASVG/Auszahlung104.lean"
+        "AustrianLawLean/ASVG/Auszahlung104.lean",
+        "AustrianLawLean/ASVG/DiagrammRueckforderung.lean"
       ]
     },
     {
@@ -4655,7 +4669,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
-        "AustrianLawLean/ASVG/Auszahlung104.lean"
+        "AustrianLawLean/ASVG/Auszahlung104.lean",
+        "AustrianLawLean/ASVG/DiagrammRueckforderung.lean"
       ]
     },
     {
@@ -5089,7 +5104,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
-        "AustrianLawLean/ASVG/Berufsunfaehigkeit273.lean"
+        "AustrianLawLean/ASVG/Berufsunfaehigkeit273.lean",
+        "AustrianLawLean/ASVG/DiagrammRehaKur.lean"
       ]
     },
     {
@@ -5522,6 +5538,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammRehaKur.lean",
         "AustrianLawLean/ASVG/PensionRehabilitation300.lean"
       ]
     },
@@ -5574,6 +5591,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammRehaKur.lean",
         "AustrianLawLean/ASVG/PensionRehabilitation300.lean"
       ]
     },
@@ -5652,6 +5670,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammRehaKur.lean",
         "AustrianLawLean/ASVG/PensionRehabilitation300.lean"
       ]
     },
@@ -8448,7 +8467,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
-        "AustrianLawLean/ASVG/Bedienstete460.lean"
+        "AustrianLawLean/ASVG/Bedienstete460.lean",
+        "AustrianLawLean/ASVG/NachantraegeAltfaelle547.lean"
       ]
     },
     {
@@ -8840,6 +8860,766 @@
       "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/ASVG/Uebergang507.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "539",
+      "dokumentnummer": "NOR12094156",
+      "hash": "sha256:b21d78e1b4b4f11f9c84214913c14a34c0661f7a5d1429eafc67e152e76a8d2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Sachverhalt539a.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "539a",
+      "dokumentnummer": "NOR12094157",
+      "hash": "sha256:ee8ca19907c3a3cfdbcb36b61d4b67fc4e92a9b7c09f2fa7ecb3667d874302ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Sachverhalt539a.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "540",
+      "dokumentnummer": "NOR12094158",
+      "hash": "sha256:e11d8c2be4eb2d2203e9836d0f087ffaa14ad46b3fb75713b46d568558e8d022",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Sachverhalt539a.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "541",
+      "dokumentnummer": "NOR12094159",
+      "hash": "sha256:5b38db2af6a11448294416d1a3f3d5f299ab03581f42a66db36177c006385129",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Sachverhalt539a.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "542",
+      "dokumentnummer": "NOR12094160",
+      "hash": "sha256:e7eadbe73b976017ae19e3d77f5aa111afd6f329e0645a9be737d4d4d9a03630",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Sachverhalt539a.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "543",
+      "dokumentnummer": "NOR12094161",
+      "hash": "sha256:27535d5de37537656680911e374a5a0479a2d65fc460ceadcec703484243903e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Sachverhalt539a.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "544",
+      "dokumentnummer": "NOR12094162",
+      "hash": "sha256:22966885213c691cf993ebd0b98f071468d4e2ee6c6c0582d17747c08ec53f68",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Sachverhalt539a.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "545",
+      "dokumentnummer": "NOR40260733",
+      "hash": "sha256:221d17b1f4a7a068fdba9fe56fb3eb94dfc3eb78613289fe0a0f148223a58c55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Sachverhalt539a.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "545a",
+      "dokumentnummer": "NOR40151869",
+      "hash": "sha256:b2a4673c90774058b58ae1809a43b93ff07c29168274ee6e7a319ee60eb7f0da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Sachverhalt539a.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "546",
+      "dokumentnummer": "NOR12094164",
+      "hash": "sha256:a19bc562a8533536e586cf562ae5c328f57f7a3ee60596cc0dfb501b20ab0c0d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Sachverhalt539a.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "547",
+      "dokumentnummer": "NOR12115963",
+      "hash": "sha256:41facdbaa4aca0dc2fe883fd4fa7116b3191a551f0273a77a8f193dcdc587384",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean",
+        "AustrianLawLean/ASVG/NachantraegeAltfaelle547.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "564",
+      "dokumentnummer": "NOR12115980",
+      "hash": "sha256:bfc2e35d5b36a70140c8f32cf1680dbea03d8f982b7892ece224274ec37ff372",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean",
+        "AustrianLawLean/ASVG/NachantraegeAltfaelle547.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "575",
+      "dokumentnummer": "NOR40146961",
+      "hash": "sha256:734cce2f137f75c823531be45bcad806f9a5dd81ca9c9675df03518e7ec48be4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean",
+        "AustrianLawLean/ASVG/NachantraegeAltfaelle547.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "592",
+      "dokumentnummer": "NOR40097541",
+      "hash": "sha256:87175a6651138f30848537c38fbfbeeea90bf3099caa78159687b4a44957e750",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/NachantraegeAltfaelle547.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "551",
+      "dokumentnummer": "NOR40027974",
+      "hash": "sha256:f9f2093304ec1fdd709a67ae6f5427b6db5999d52040c668b577b2143046ea82",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean",
+        "AustrianLawLean/ASVG/NachantraegeAltfaelle547.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "572",
+      "dokumentnummer": "NOR40122508",
+      "hash": "sha256:6e10a3a9b62dbaac8de89604e79f85e718d6488d056e38e6f936b8faf3167eee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean",
+        "AustrianLawLean/ASVG/NachantraegeAltfaelle547.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "588",
+      "dokumentnummer": "NOR40043275",
+      "hash": "sha256:bf3d10c8b1aaf3cc111283e2b66322a62edb4b0f7d2356a9fe9fe832691d1260",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean",
+        "AustrianLawLean/ASVG/NachantraegeAltfaelle547.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "548",
+      "dokumentnummer": "NOR12115964",
+      "hash": "sha256:92450b66d25c645adeac9273b2df3d586c98f7f8fa682cecee2e70ea3562d37b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "549",
+      "dokumentnummer": "NOR12115965",
+      "hash": "sha256:01617a30f948a9d02f1aec165d2f358455c9d03a51394752f2f970d9d8107f44",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "550",
+      "dokumentnummer": "NOR12115966",
+      "hash": "sha256:50eba16c906592566eaef5b09725026e20cd12721e03710352db4c2fc81843bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "552",
+      "dokumentnummer": "NOR12115968",
+      "hash": "sha256:93f6297eef221ca5d5b339420ede23e055bc382f8aded53d19db7728462a502b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "553",
+      "dokumentnummer": "NOR40043272",
+      "hash": "sha256:cb8db86ffc3a417ffc9c6835de6d23517f495e3a115213d06dc4dc21b15c623f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "554",
+      "dokumentnummer": "NOR12115970",
+      "hash": "sha256:cca4d9bb567a14ba822b7f87d92095633cce174e3eb046b2cee92424b5e1c130",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "555",
+      "dokumentnummer": "NOR12115971",
+      "hash": "sha256:38c8e891b04b8a69478023772bb56e68325c31fb82ed7124d17788fef3a5688d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "557",
+      "dokumentnummer": "NOR12115972",
+      "hash": "sha256:252f29e52daf178e77ce547c703f4f9bc56e5fc425c8d7fd0d8d617050eae889",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "558",
+      "dokumentnummer": "NOR12115973",
+      "hash": "sha256:b1220dce9bf46e6004186c9e03b2239f7889ab587381154da8f38f1eeb6ef62e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "559",
+      "dokumentnummer": "NOR12115974",
+      "hash": "sha256:772828ef8c6216d96cba239c1d14a8183369cb4b72880d5b5aa135d39dea1829",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "560",
+      "dokumentnummer": "NOR12115975",
+      "hash": "sha256:21f788b83c06056b8c823a77db535c0d3c4751375289440dea19c6eb362bb510",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "560a",
+      "dokumentnummer": "NOR12115976",
+      "hash": "sha256:8ae20ca06c9e36e5bd4b0c4bedde6e6830809c3886d7a4ff6a37cf927a138972",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "561",
+      "dokumentnummer": "NOR12094180",
+      "hash": "sha256:7a0e1314cf9a74c3d5b3ef393d7caebd3533aaf9952a1603158f04dde6947c2c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "562",
+      "dokumentnummer": "NOR12115977",
+      "hash": "sha256:63eb3ef9b46e4b94781aa5758fffe0746fa8be4035731dee9c41f8dd8989278a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "563",
+      "dokumentnummer": "NOR40023776",
+      "hash": "sha256:53adfadc9a9ecfa8346cbfa686795a08b1e6d4479d6dfc22d802baba4bc24e0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "565",
+      "dokumentnummer": "NOR12115981",
+      "hash": "sha256:28b5276588a73afe4a79bf86e703c08ba8be450de26ec3874940de5b9b968c38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "566",
+      "dokumentnummer": "NOR12115982",
+      "hash": "sha256:510b6392cb0edfab50c25c2cd7a9eb58efff6337ec57fb6ec01f6dc0fb2253cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "567",
+      "dokumentnummer": "NOR40034327",
+      "hash": "sha256:f809168128179b57aa1c1c01a10ef504e7b69f5582a32288a2195699e010d038",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "568",
+      "dokumentnummer": "NOR12115985",
+      "hash": "sha256:f0a3f635e9253938e8df071ddbef9b7a5de8248856f1d75cb9c55628c2583395",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "569",
+      "dokumentnummer": "NOR12115987",
+      "hash": "sha256:3ca5d0f6211270e8234b1b693a2ab2daa2ea85c39e76dcaffa3ea6df7668e387",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "570",
+      "dokumentnummer": "NOR12115988",
+      "hash": "sha256:99a6996b6cea1ded2a7e307825b1546f644185b2fea11dfd4c4927950556831e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "571",
+      "dokumentnummer": "NOR12115989",
+      "hash": "sha256:5151543998a08e1cbb6faceb57961a3a24b4aa9dab4e62a0079c6c4bd4bb3498",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "573",
+      "dokumentnummer": "NOR12115992",
+      "hash": "sha256:4240ee807ec3eb1e8b66542398d601fd11131a5fbb4b2a2493c16dc88fe7c52f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "574",
+      "dokumentnummer": "NOR12115993",
+      "hash": "sha256:ac9c86097494f8cf7875f280ba6ae93bee1f526a6d6c94fbc50007ca2a93adc6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "576",
+      "dokumentnummer": "NOR12116981",
+      "hash": "sha256:0b5408b731170447530be3df48e77b78b22f6aa65b8299994f51d0ce9977c70e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "577",
+      "dokumentnummer": "NOR12117012",
+      "hash": "sha256:c13fabb6f8924dff860623681522a1bf7b78fe78a651e965aec7572d3582907a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "578",
+      "dokumentnummer": "NOR12117013",
+      "hash": "sha256:510a96a81628843a7913e32bd88ab1640d2ec9d288e02cec1b023767530f27a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "579",
+      "dokumentnummer": "NOR12116959",
+      "hash": "sha256:2eb235c2568dca98438f14f67db6d763ef879c4d5adb04c88636516002b12696",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "580",
+      "dokumentnummer": "NOR40049915",
+      "hash": "sha256:be239382274da2199704689ed24c14606e9ad87aa02c099fb2c95d6a9285e735",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "581",
+      "dokumentnummer": "NOR40027976",
+      "hash": "sha256:1b300a30f6d9c7327d9b1c85ddb5cb76a97fb694bd19c176f64732e77e211907",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "582",
+      "dokumentnummer": "NOR40024580",
+      "hash": "sha256:24754ea6473521c58f733ee4019bca87cc9b4acd3692c3439a1de052c7d98edc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "583",
+      "dokumentnummer": "NOR40003884",
+      "hash": "sha256:107f3a1ad32aa756235e3dfe9dc705363024e8bf7d73e470c2e4aa5be36628b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "584",
+      "dokumentnummer": "NOR40003910",
+      "hash": "sha256:86871ca8363c6addf6f32fcf4157aef2affeb01a1cd21197ffbc7dc02d6c8719",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "585",
+      "dokumentnummer": "NOR40110559",
+      "hash": "sha256:470c0edf7558379c2df8edce3fb7e3407dac0368c142c98a71843a3f2a8135d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "585a",
+      "dokumentnummer": "NOR40018104",
+      "hash": "sha256:ca6478fbcbf3c9b00950097e3d387128d8817212f51ecf29c887de2b02cba72d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "585b",
+      "dokumentnummer": "NOR40023780",
+      "hash": "sha256:a2d30c24118e7d5758c8cbfe74ef0bc2c68b87311cc1186983d18b423ffca541",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "586",
+      "dokumentnummer": "NOR40011866",
+      "hash": "sha256:6e48f6cfbe29bba4dc14f9dc49875c9377ed2e38f95d220fbc185f18bdafd41b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "587",
+      "dokumentnummer": "NOR40016425",
+      "hash": "sha256:bba3a9c7b1999c43df8a3b090201182fd6c8dcd4dfff743d18319e1ab5cf5f70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "590",
+      "dokumentnummer": "NOR40061181",
+      "hash": "sha256:36de9e7eaa5b8577d665174ea014c55f031f9e826c33f751b7578fe7291371de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "591",
+      "dokumentnummer": "NOR40016752",
+      "hash": "sha256:97ca6bfedce03f3615e1583231e8c2b16b2f1672d277a0c3cfcfeac8866de0fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "593",
+      "dokumentnummer": "NOR40137771",
+      "hash": "sha256:6c6b579d360d9deaad0a6a0373513dff967d13da9a9a57cc9a39071e3fb1c604",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/FortgeltungAltrecht551.lean"
       ]
     }
   ],

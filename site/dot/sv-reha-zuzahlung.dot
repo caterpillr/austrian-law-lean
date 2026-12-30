@@ -1,0 +1,24 @@
+digraph "Reha und Kur: Was zahle ich selbst?\nUnterbringung auf Rechnung der Kranken-\noder Pensionsversicherung. Unfallversicherung\n(AUVA): keine Zuzahlung nach diesen Regeln." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Reha und Kur: Was zahle ich selbst?\nUnterbringung auf Rechnung der Kranken-\noder Pensionsversicherung. Unfallversicherung\n(AUVA): keine Zuzahlung nach diesen Regeln."; labelloc=t; fontname="Helvetica";
+  "zus" [label="Zahlt der Träger nur einen Zuschuss (Sie\nsuchen die Unterkunft selbst)?", URL="docs/AustrianLawLean/ASVG/RehaKur154a.html#AustrianLawLean.ASVG.RehaKur154a.zuzahlung", tooltip="Zahlt der Träger nur einen Zuschuss (Sie suchen die Unterkunft selbst)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264347/NOR40264347.html", fillcolor="#dbe9f7"];
+  "schutz" [label="Sind Sie sozial besonders schutzbedürftig\n(geringes Einkommen)?", URL="docs/AustrianLawLean/ASVG/RehaKur154a.html#AustrianLawLean.ASVG.RehaKur154a.zuzahlung", tooltip="Sind Sie sozial besonders schutzbedürftig (geringes Einkommen)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264346/NOR40264346.html", fillcolor="#f2f2f2"];
+  "ein" [label="Wie viel verdienen Sie im Monat, oder wie\nhoch ist Ihre Pension? (2027 in Klammern)", URL="docs/AustrianLawLean/ASVG/RehaKur154a.html#AustrianLawLean.ASVG.RehaKur154a.zuzahlung", tooltip="Wie viel verdienen Sie im Monat, oder wie hoch ist Ihre Pension? (2027 in Klammern)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264346/NOR40264346.html", fillcolor="#f2f2f2"];
+  "z-keine" [label="Keine Zuzahlung. Den Rest der Kosten\ntragen Sie selbst. Höhe des Zuschusses\nbeim Träger fragen.", URL="docs/AustrianLawLean/ASVG/RehaKur154a.html#AustrianLawLean.ASVG.RehaKur154a.zuzahlung", tooltip="Keine Zuzahlung. Den Rest der Kosten tragen Sie selbst. Höhe des Zuschusses beim Träger fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264347/NOR40264347.html", fillcolor="#d0d0d0", peripheries=2];
+  "z-befreit" [label="Der Träger muss absehen oder\nherabsetzen (nach Richtlinien).\nVor Antritt schriftlich beantragen\nund Einkommen belegen.", URL="docs/AustrianLawLean/ASVG/RehaKur154a.html#AustrianLawLean.ASVG.RehaKur154a.zuzahlung", tooltip="Der Träger muss absehen oder herabsetzen (nach Richtlinien). Vor Antritt schriftlich beantragen und Einkommen belegen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264346/NOR40264346.html", fillcolor="#d0d0d0", peripheries=2];
+  "z-s1" [label="11,06 € je Tag (2027: 11,57 €), im\nVoraus. Höchstens 28 Tage je Jahr\n(bei Kur offen).", URL="docs/AustrianLawLean/ASVG/RehaKur154a.html#AustrianLawLean.ASVG.RehaKur154a.zuzahlungTag", tooltip="11,06 € je Tag (2027: 11,57 €), im Voraus. Höchstens 28 Tage je Jahr (bei Kur offen).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264346/NOR40264346.html", fillcolor="#d0d0d0", peripheries=2];
+  "z-s2" [label="18,96 € je Tag (2027: 19,83 €), im\nVoraus. Höchstens 28 Tage je Jahr\n(bei Kur offen).", URL="docs/AustrianLawLean/ASVG/RehaKur154a.html#AustrianLawLean.ASVG.RehaKur154a.zuzahlungTag", tooltip="18,96 € je Tag (2027: 19,83 €), im Voraus. Höchstens 28 Tage je Jahr (bei Kur offen).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264346/NOR40264346.html", fillcolor="#d0d0d0", peripheries=2];
+  "z-s3" [label="26,87 € je Tag (2027: 28,11 €), im\nVoraus. Höchstens 28 Tage je Jahr\n(bei Kur offen).", URL="docs/AustrianLawLean/ASVG/RehaKur154a.html#AustrianLawLean.ASVG.RehaKur154a.zuzahlungTag", tooltip="26,87 € je Tag (2027: 28,11 €), im Voraus. Höchstens 28 Tage je Jahr (bei Kur offen).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264346/NOR40264346.html", fillcolor="#d0d0d0", peripheries=2];
+  "z-offen" [label="Offen: Fragen Sie vor Antritt den\nTräger nach Höhe und Befreiung.", URL="docs/AustrianLawLean/ASVG/RehaKur154a.html#AustrianLawLean.ASVG.RehaKur154a.zuzahlung", tooltip="Offen: Fragen Sie vor Antritt den Träger nach Höhe und Befreiung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264346/NOR40264346.html", fillcolor="#d0d0d0", peripheries=2];
+  "zus" -> "z-keine" [label="ja"];
+  "zus" -> "schutz" [label="nein"];
+  "schutz" -> "z-befreit" [label="ja"];
+  "schutz" -> "ein" [label="nein"];
+  "ein" -> "z-s1" [label="bis 1.889,77 €\n(1.932,95)"];
+  "ein" -> "z-s2" [label="bis 2.471,16 €\n(2.514,34)"];
+  "ein" -> "z-s3" [label="darüber"];
+  "schutz" -> "z-offen" [label="unklar"];
+  "zus" -> "z-offen" [label="unklar"];
+}

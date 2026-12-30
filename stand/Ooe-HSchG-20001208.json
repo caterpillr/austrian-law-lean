@@ -1,0 +1,121 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20001208",
+  "indizes": [
+    "09 Sonstiges (Verfassung, Organisationsrecht, Wahlen)"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. HSchG",
+      "gesetzesnummer": "20001208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LOO40023666",
+      "hash": "sha256:c97c4c9656c26157f258e6ec15b4a81ffe60708a6199681a5e699114f5b840ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeHSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. HSchG",
+      "gesetzesnummer": "20001208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LOO40023667",
+      "hash": "sha256:a88e2c3248677e36c1b18725cd2528558f3f2099cc965f8dba85627c28b86bd3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeHSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. HSchG",
+      "gesetzesnummer": "20001208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LOO40023670",
+      "hash": "sha256:246654b0963ef453ec20dc4e9d7f9fd7d6d2be626571d93afa4b600e16294ef5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeHSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. HSchG",
+      "gesetzesnummer": "20001208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LOO40023680",
+      "hash": "sha256:717a55f1b5014ee59553a28be0d3052f52784609052c465e47c48f1328c77b1e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeHSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. HSchG",
+      "gesetzesnummer": "20001208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LOO40023681",
+      "hash": "sha256:87740e9ea23d996a6fe9e831620a8cc2cdf120af7c06d1a312c0e968a4679b5c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeHSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. HSchG",
+      "gesetzesnummer": "20001208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LOO40025111",
+      "hash": "sha256:6d94168b001f5b5c75a7ce1df75f9153280d5108b04e4364d59e6c7c415e57fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeHSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "Ooe-HSchG",
+      "gesetzesnummer": "20001208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LOO40023665",
+      "hash": "sha256:6d6733a4295d1dc4e40c716d67956a1f902659413117c160e8a69a2f6a513684",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeHSchG/Hinweisgeber.lean"
+      ]
+    },
+    {
+      "kurz": "Ooe-HSchG",
+      "gesetzesnummer": "20001208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LOO40023678",
+      "hash": "sha256:2e1c37f6c208c3862c95735bcb904c7ba13059e56a88ac69d4aec36a80f3afba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeHSchG/Hinweisgeber.lean"
+      ]
+    }
+  ]
+}
