@@ -1881,12 +1881,18 @@ def fragen_abschnitte(hat_docs: bool, datei: Path | None = None, basis: str = ""
 
     def hilfen_ausgeben() -> None:
         if hilfen:
-            if not all(re.match(r"(?:open|set_option) ", h) for h in hilfen):
+            if not all(re.match(r"(?:open|set_option|namespace|end) ", h) for h in hilfen):
                 aus.append('<details class="hilfen lean-code"><summary>Lean-Code: Begriffe zu den folgenden Fragen</summary>'
                            + lean_html("\n\n".join(hilfen)) + "</details>")
             hilfen.clear()
 
+    innen: list[str] = []  # offene innere Namensräume; sie gehören zum vollen Namen der Frage
     for t in teile:
+        for wort, raum in re.findall(r"^(namespace|end) (\S+)", t, re.M):
+            if wort == "namespace":
+                innen.append(raum)
+            elif innen and innen[-1] == raum:
+                innen.pop()
         m = re.match(r"/-!\s*#{2,}\s*(.*?)\s*-/", t, re.S)
         if m and m.group(1).partition("\n")[0].strip() == "Hinweis":
             text = " ".join(m.group(1).partition("\n")[2].split())
@@ -1908,8 +1914,9 @@ def fragen_abschnitte(hat_docs: bool, datei: Path | None = None, basis: str = ""
             code = DOC.sub("", t).replace("\n\n", "\n").strip()
             code = re.sub(r"\n\s*\n", "\n", code)
             api = ""
-            if hat_docs and name:
-                api = (f' <a class="api" href="{basis}docs/{modul}.html#{ns}.'
+            # auch ohne gebaute docs/, wenn der Index da ist: sonst sähe verify/check_links.sh lokal diese Links nicht
+            if (hat_docs or API is not None) and name:
+                api = (f' <a class="api" href="{basis}docs/{modul}.html#{".".join([ns, *innen])}.'
                        f'{html.escape(name.group(1))}">Nachschlagen</a>')
             bild = ""
             if name and name.group(1) in FRAGE_BILDER:
