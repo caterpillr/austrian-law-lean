@@ -1,0 +1,18 @@
+{
+  "gesetzesnummer": "20000339",
+  "indizes": [
+    "89/08 Tier- und Pflanzenschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "StmkLVwG",
+      "gesetzesnummer": "20000339",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LST40036207",
+      "dateien": [
+        "AustrianLawLean/StmkLVwG/Ruhestand.lean"
+      ]
+    }
+  ]
+}

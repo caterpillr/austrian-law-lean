@@ -1,0 +1,38 @@
+{
+  "gesetzesnummer": "20000253",
+  "indizes": [
+    "50/01 Gewerbeordnung"
+  ],
+  "normen": [
+    {
+      "kurz": "KtnLVwG",
+      "gesetzesnummer": "20000253",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LKT40020699",
+      "dateien": [
+        "AustrianLawLean/KtnLVwG/Bezuege.lean"
+      ]
+    },
+    {
+      "kurz": "KtnLVwG",
+      "gesetzesnummer": "20000253",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LKT40008769",
+      "dateien": [
+        "AustrianLawLean/KtnLVwG/Ruhestand.lean"
+      ]
+    },
+    {
+      "kurz": "KtnLVwG",
+      "gesetzesnummer": "20000253",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40015250",
+      "dateien": [
+        "AustrianLawLean/KtnLVwG/Ruhestand.lean"
+      ]
+    }
+  ]
+}

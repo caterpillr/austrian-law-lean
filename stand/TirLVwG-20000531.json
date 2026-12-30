@@ -1,0 +1,26 @@
+{
+  "gesetzesnummer": "20000531",
+  "indizes": [],
+  "normen": [
+    {
+      "kurz": "TirLVwG",
+      "gesetzesnummer": "20000531",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LTI40049072",
+      "dateien": [
+        "AustrianLawLean/TirLVwG/Ruhestand.lean"
+      ]
+    },
+    {
+      "kurz": "TirLVwG",
+      "gesetzesnummer": "20000531",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40043105",
+      "dateien": [
+        "AustrianLawLean/TirLVwG/Ruhestand.lean"
+      ]
+    }
+  ]
+}

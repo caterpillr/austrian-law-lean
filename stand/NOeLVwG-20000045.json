@@ -1,0 +1,36 @@
+{
+  "gesetzesnummer": "20000045",
+  "indizes": [],
+  "normen": [
+    {
+      "kurz": "NOeLVwG",
+      "gesetzesnummer": "20000045",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40000480",
+      "dateien": [
+        "AustrianLawLean/NOeLVwG/Ruhestand.lean"
+      ]
+    },
+    {
+      "kurz": "NOeLVwG",
+      "gesetzesnummer": "20000045",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LNO40000502",
+      "dateien": [
+        "AustrianLawLean/NOeLVwG/Ruhestand.lean"
+      ]
+    },
+    {
+      "kurz": "NOeLVwG",
+      "gesetzesnummer": "20000045",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LNO40000513",
+      "dateien": [
+        "AustrianLawLean/NOeLVwG/Ruhestand.lean"
+      ]
+    }
+  ]
+}

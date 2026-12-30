@@ -1,0 +1,28 @@
+{
+  "gesetzesnummer": "20000946",
+  "indizes": [
+    "79/03 Kooperationsabkommen (Kultur, Wissenschaft, Technik)"
+  ],
+  "normen": [
+    {
+      "kurz": "BgldLVwG",
+      "gesetzesnummer": "20000946",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LBG40029543",
+      "dateien": [
+        "AustrianLawLean/BgldLVwG/Bezugsanpassung.lean"
+      ]
+    },
+    {
+      "kurz": "BgldLVwG",
+      "gesetzesnummer": "20000946",
+      "art": "§",
+      "nummer": "37a",
+      "dokumentnummer": "LBG40029547",
+      "dateien": [
+        "AustrianLawLean/BgldLVwG/Bezugsanpassung.lean"
+      ]
+    }
+  ]
+}

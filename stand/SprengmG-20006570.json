@@ -1,0 +1,69 @@
+{
+  "gesetzesnummer": "20006570",
+  "indizes": [
+    "41/04 Sprengmittel, Waffen, Munition"
+  ],
+  "normen": [
+    {
+      "kurz": "SprengmG",
+      "gesetzesnummer": "20006570",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40112189",
+      "dateien": [
+        "AustrianLawLean/SprengmG/Besitz.lean"
+      ]
+    },
+    {
+      "kurz": "SprengmG",
+      "gesetzesnummer": "20006570",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40175950",
+      "historisch": [
+        "NOR40112206"
+      ],
+      "dateien": [
+        "AustrianLawLean/SprengmG/Besitz.lean"
+      ]
+    },
+    {
+      "kurz": "SprengmG",
+      "gesetzesnummer": "20006570",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40112208",
+      "dateien": [
+        "AustrianLawLean/SprengmG/Besitz.lean"
+      ]
+    },
+    {
+      "kurz": "SprengmG",
+      "gesetzesnummer": "20006570",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40154759",
+      "historisch": [
+        "NOR40112227"
+      ],
+      "dateien": [
+        "AustrianLawLean/SprengmG/Besitz.lean"
+      ]
+    },
+    {
+      "kurz": "SprengmG",
+      "gesetzesnummer": "20006570",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40189721",
+      "historisch": [
+        "NOR40175980",
+        "NOR40154760",
+        "NOR40139058"
+      ],
+      "dateien": [
+        "AustrianLawLean/SprengmG/Besitz.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000161",
+  "indizes": [
+    "33 Wirtschaftsförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "K-WFG",
+      "gesetzesnummer": "10000161",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT12002530",
+      "dateien": [
+        "AustrianLawLean/KrntWFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "K-WFG",
+      "gesetzesnummer": "10000161",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LKT40020086",
+      "dateien": [
+        "AustrianLawLean/KrntWFG/Foerderung.lean"
+      ]
+    }
+  ]
+}

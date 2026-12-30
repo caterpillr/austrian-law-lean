@@ -497,6 +497,7 @@
 | [`Alltagsfristen/NOePartFinG.lean`](AustrianLawLean/Alltagsfristen/NOePartFinG.lean) | Übersichtsseite Fristen: NÖ Parteienförderung, Antrag (§ 4 Abs 1) | `noe_partei_antrag_sechs_monate` |
 | [`Alltagsfristen/NOePPAG.lean`](AustrianLawLean/Alltagsfristen/NOePPAG.lean) | Übersichtsseite Fristen: Niederösterreich, Begehren beim Patienten-Entschädigungsfonds (§ 11 Abs 3 und 4 NÖ PPAG) | `noe_fonds_ein_jahr`, `noe_fonds_entgegennahme_drei_jahre` |
 | [`Alltagsfristen/NOeSportG.lean`](AustrianLawLean/Alltagsfristen/NOeSportG.lean) | Übersichtsseite Fristen: Niederösterreich, Fortbetrieb einer Schischule (§§ 18 und 20 NÖ Sportgesetz) | `noe_sport_fortbetrieb_zwei_monate`, `noe_sport_betrieb_zwei_wochen`, `noe_sport_geschaeftsfuehrer_ein_monat` |
+| [`Alltagsfristen/NoeVergNG.lean`](AustrianLawLean/Alltagsfristen/NoeVergNG.lean) | Übersichtsseite Fristen: Anfechtung und Feststellung bei Vergaben in Niederösterreich | `noe_vergabe_frist_anfechtung` |
 | [`Alltagsfristen/NOeWVTriesting.lean`](AustrianLawLean/Alltagsfristen/NOeWVTriesting.lean) | Übersichtsseite Fristen: Veränderungsanzeige an den Triestingtal-Wasserverband (§ 29) | `triestingtal_zwei_wochen` |
 | [`Alltagsfristen/OoeAbgG.lean`](AustrianLawLean/Alltagsfristen/OoeAbgG.lean) | Übersichtsseite Fristen: Selbst zu berechnende Abgaben in Oberösterreich (§ 12 Oö. AbgG) | `ooeabgg_fuenf_tage` |
 | [`Alltagsfristen/OoeHSchG.lean`](AustrianLawLean/Alltagsfristen/OoeHSchG.lean) | Übersichtsseite Fristen: Oberösterreich, Meldestelle und Vergeltung nach einem Hinweis (§§ 6, 19 Oö. HSchG) | `ooe_fristen_uebersicht` |
@@ -1249,6 +1250,7 @@
 | [`Betraege/KoGeV.lean`](AustrianLawLean/Betraege/KoGeV.lean) | Übersichtsseite Beträge: ausgefallene Schlachtung im Großbetrieb (§§ 2 und 5 LMSVG-KoGeV) | `zeileAbsageSchlachtung` |
 | [`Betraege/KtnWBHG.lean`](AustrianLawLean/Betraege/KtnWBHG.lean) | Übersichtsseite Beträge: Wohnbeihilfe Kärnten, Höchstbetrag und Mietzinsgrenze (§ 6 K-WBHG) | `zeileWohnbeihilfeKtnHoechst`, `zeileWohnbeihilfeKtnMietzins` |
 | [`Betraege/MusThG.lean`](AustrianLawLean/Betraege/MusThG.lean) | Übersichtsseite Beträge: Mindestversicherungssumme der Haftpflicht in der Musiktherapie (§ 34 Abs 2 MusThG) | `zeileMusiktherapieHaftpflicht` |
+| [`Betraege/NoeVergNG.lean`](AustrianLawLean/Betraege/NoeVergNG.lean) | Übersichtsseite Beträge: Niederösterreich, Höchstbetrag der Mutwillensstrafe bei Vergaben (§ 20) | `zeileMutwillenNoe` |
 | [`Betraege/OoeWBVO.lean`](AustrianLawLean/Betraege/OoeWBVO.lean) | Übersichtsseite Beträge: Wohnbeihilfe Oberösterreich, Mindestbetrag der Auszahlung (§ 2 Abs 2) | `zeileWohnbeihilfeOoeMindest` |
 | [`Betraege/PatientenEntschaedigung.lean`](AustrianLawLean/Betraege/PatientenEntschaedigung.lean) | Übersichtsseite Beträge: Grenzen der Patientenentschädigung in Niederösterreich, Vorarlberg und im Burgenland | `zeileEntschaedigungNoe`, `betraege_entschaedigung_grenzen` |
 | [`Betraege/PHG.lean`](AustrianLawLean/Betraege/PHG.lean) | Übersichtsseite Beträge: Selbstbehalt bei Sachschäden nach § 2 PHG | `zeileSelbstbehalt` |
@@ -2235,6 +2237,7 @@
 | [`FernsehExklG/Exklusivrechte.lean`](AustrianLawLean/FernsehExklG/Exklusivrechte.lean) | §§ 1, 3, 4, 5 und 8 FernsehExklG | `reichweite_monoton`, `istNochZeitversetzt`, `kurzberichtObergrenze`, `bereitstellungFrist`, `paragraph3Anwendbar`, `geldstrafeImRahmen`, `zweiVoraussetzungenErfuellt` |
 | [`FeZG/Zuschuss.lean`](AustrianLawLean/FeZG/Zuschuss.lean) | § 3 Abs 1 und 2, § 5, § 10 Abs 2, § 13 FeZG, Verwaltungsgerichtshof 2. 9. 2026 (Richtsatz) | `doppelbezug_schliesst_aus`, `befristung_hoechstens_fuenf_jahre` |
 | [`FeZGV/Hoehe.lean`](AustrianLawLean/FeZGV/Hoehe.lean) | §§ 1 und 2 FeZGV, § 10 Abs 2 FeZG | `deckel_ueberschritten_ab`, `abgeltung_linear` |
+| [`FGasG/Strafen.lean`](AustrianLawLean/FGasG/Strafen.lean) | §§ 6b, 7 Fluorierte Treibhausgase-Gesetz 2009 (Strafrahmen, Verkaufsverbot) | `strafrahmen`, `verkaufsverbot` |
 | [`FHG/Abschluss.lean`](AustrianLawLean/FHG/Abschluss.lean) | § 3 Abs 2 Z 6, §§ 17, 19 FHG: Abschlussvoraussetzungen, Noten, Sperre der Masterarbeit | `ohne_approbation_nein`, `sperre_grenze`, `sperre_stattgeben_gdw`, `gesamtnote_monoton` |
 | [`FHG/Akkreditierung.lean`](AustrianLawLean/FHG/Akkreditierung.lean) | §§ 7, 8, 27 Abs 16 FHG: nebenberufliches Lehrpersonal, Akkreditierung (zwei plus zwei Studiengänge, Entwicklungsteam) | `nebenberuflich_grenze`, `team_doppelt_offen`, `studiengaenge_gdw`, `voraussetzung_fehlt_nein` |
 | [`FHG/Anerkennung.lean`](AustrianLawLean/FHG/Anerkennung.lean) | § 12 FHG, § 78 UG: Anerkennung bis 60, 60 und insgesamt 90 ECTS | `hoechstausmass_summe`, `gesamt_hoechstens_90`, `postsekundaer_zaehlt_nicht`, `pflicht_monoton` |
@@ -3609,6 +3612,7 @@
 | [`KtnLGlBG/Verfahren.lean`](AustrianLawLean/KtnLGlBG/Verfahren.lean) | §§ 22, 23, 32 Abs 2 Z 1, 33 Abs 3, 34, 35 Abs 2, 56 K-LGlBG 2022 | `aufstiegErsatzKtn`, `antragKommissionKtn`, `beamtenRechtzeitigKtn`, `fristNachZustellung` |
 | [`KtnLSiG/Draussen.lean`](AustrianLawLean/KtnLSiG/Draussen.lean) | Lärm (§ 2) und Betteln (§ 27) im K-LSiG | `ktn_stilles_gewerbsmaessig`, `ktn_kind` |
 | [`KtnLSiG/Hundehaltung.lean`](AustrianLawLean/KtnLSiG/Hundehaltung.lean) | § 8 Kärntner Landessicherheitsgesetz | `ktn_leine_maulkorb_pflicht` |
+| [`KtnLVwG/Ruhestand.lean`](AustrianLawLean/KtnLVwG/Ruhestand.lean) | § 21 Abs 5, § 5 Abs 2 lit b Kärntner LVwGG | `ruhestandEnde`, `ruhestandJahr` |
 | [`KtnLWO/Wahlrecht.lean`](AustrianLawLean/KtnLWO/Wahlrecht.lean) | §§ 1, 17, 39 Kärntner Landtagswahlordnung: Wahlrecht und Wählbarkeit, Stichtag, Übergang | `ktn_zuzug_nach_stichtag`, `ktn_alte_tat`, `ktn_waehlbar_ja_wahlberechtigt` |
 | [`KtnMSchG/Finanzierung.lean`](AustrianLawLean/KtnMSchG/Finanzierung.lean) | §§ 4 und 9 K-MSchG 2012 (Aufnahme, Vorzug, Sachaufwand der Gemeinden, Beitragsschüler) | `nichtBeigetreten_hoechstens`, `ueber_grenze_befreit` |
 | [`KtnMSchG/Schulgeld.lean`](AustrianLawLean/KtnMSchG/Schulgeld.lean) | § 12 K-MSchG 2012 (Schulgeld, Ermäßigung, Rückerstattung) | ausgewiesene Sätze zu Anhörung und voller Zahlung |
@@ -4099,6 +4103,7 @@
 | [`NOeLVBG/Sonderurlaub.lean`](AustrianLawLean/NOeLVBG/Sonderurlaub.lean) | §§ 27 Abs 1 und 2, 49 Abs 1, 2, 5 und 6 NÖ LVBG (Teilfreistellung, Sonderurlaub, Frühkarenz) | `sorge_anspruch`, `halbe_dienstzeit_unterbricht` |
 | [`NOeLVBG/Urlaub.lean`](AustrianLawLean/NOeLVBG/Urlaub.lean) | §§ 43, 44, 71 Abs 11 NÖ LVBG (Erholungsurlaub: Ausmaß, Eintrittsjahr, Kürzung) | `hoehe_grenze_43`, `eintrittsjahr_beispiel`, `kuerzung_nie_unter_verbraucht` |
 | [`NOeLVBG/Vorrueckung.lean`](AustrianLawLean/NOeLVBG/Vorrueckung.lean) | §§ 23 Abs 3, 29, 30, 31 Abs 6 bis 8 NÖ LVBG (Vorrückung, Höchststufenzulage, Ergänzungszulage) | `noe_stufe_monoton`, `termin_nach_vortag` |
+| [`NOeLVwG/Ruhestand.lean`](AustrianLawLean/NOeLVwG/Ruhestand.lean) | § 5 Abs 2 Z 1, 3, 4, § 27 Abs 2, § 38 NÖ LVwGG | `ruhestandEnde`, `endetDurchVerurteilung`, `ruhestandWirksam` |
 | [`NOeMSchG/Foerderung.lean`](AustrianLawLean/NOeMSchG/Foerderung.lean) | §§ 12 und 13 NÖ MSchG 2000 bis 2026 (Basis-, Wochenstunden-, Strukturförderung, Kürzung) | `basis_monoton`, `punkte_steigt_mit_stufe` |
 | [`NOeMSchG/Foerderung2027.lean`](AustrianLawLean/NOeMSchG/Foerderung2027.lean) | §§ 12, 13 und 15 NÖ MSchG 2000 ab 2027 (Altersgrenze 24, Fördersätze 30 und 15 %, Übergang 2027 bis 2030) | `foerderung_hoechstens_45`, `uebergang_kleine_hoechstens_2026` |
 | [`NOeMSchG/Schulgeld.lean`](AustrianLawLean/NOeMSchG/Schulgeld.lean) | § 6 NÖ MSchG 2000 (Schulgeld, erhöhtes Schulgeld, Ermäßigung bis 50 %), Rechtsprechung: keine Treffer | `ermaessigung_hoechst_genau` |
@@ -4146,6 +4151,7 @@
 | [`NOeVAG/Betrieb.lean`](AustrianLawLean/NOeVAG/Betrieb.lean) | §§ 3, 5, 9, 10, 11, 14, 15, 19 NÖ Veranstaltungsgesetz | `ankuendigungAm`, `staetteBehoerde`, `raeumungErlaubt`, `strafnorm` |
 | [`NOeVAG/Geltung.lean`](AustrianLawLean/NOeVAG/Geltung.lean) | §§ 1, 2, 13 NÖ Veranstaltungsgesetz | `ausnahme`, `verboten`, `filmbesuch`, `begleitung_grenze_14` |
 | [`NOeVAG/Verfahren.lean`](AustrianLawLean/NOeVAG/Verfahren.lean) | §§ 3, 7, 8, 8a, 10, 12 NÖ Veranstaltungsgesetz | `unterbrechungspflicht`, `untersagungZulaessig`, `verlaesslich7`, `staetteBewilligungsfrei` |
+| [`NoeVergNG/Fristen.lean`](AustrianLawLean/NoeVergNG/Fristen.lean) | § 12 Abs 1 und 5, § 17 Abs 7, § 19 Abs 2 bis 4, § 20, § 21 Abs 10 NÖ Vergabe-Nachprüfungsgesetz: Antragsfristen, Abweichung der 30 Tage, Entscheidungsfristen, Mutwillensstrafe, Frist des Gebührenersatzes | `noe_abs7_bieter_kuerzer`, `noe_mutwillen_deckel`, `noe_feststellung_sechs_monate` |
 | [`NOeVKG/Karenzurlaub.lean`](AustrianLawLean/NOeVKG/Karenzurlaub.lean) | §§ 2, 3, 4, 5 Abs 1, 6, 7, 10 NÖ VKUG (Vater-Karenzurlaub), keine Entscheidung | `frueheste_karenz_beispiele`, `dauer_grenze_zwei_monate`, `aufschub_frist_beispiele` |
 | [`NOeVKG/Teilzeit.lean`](AustrianLawLean/NOeVKG/Teilzeit.lean) | §§ 8, 11 bis 13 NÖ VKUG (Adoption, Teilzeit, Meldung, spätere Karenz), keine Entscheidung | `adoption_grenzen`, `teilzeit_monate_beispiele` |
 | [`NOeWettG/Strafen.lean`](AustrianLawLean/NOeWettG/Strafen.lean) | § 28 NÖ Wettgesetz | `schwer_hoeher_gdw` |
@@ -4906,6 +4912,7 @@
 | [`SPG/VorbeugenderSchutz.lean`](AustrianLawLean/SPG/VorbeugenderSchutz.lean) | §§ 22, 26 SPG, VwGH Ra 2016/01/0008 | `spg_besonderer_schutz`, `spg_vorbeugen`, `spg_fallkonferenz`, `spg_warnen_und_schuetzen`, `spg_streit_schlichten` |
 | [`SPG/Wegweisung.lean`](AustrianLawLean/SPG/Wegweisung.lean) | § 38 SPG, VwGH 96/01/0596, Ra 2025/01/0173, Ra 2018/01/0402 | `spg_wegweisung_stoerung`, `spg_wegweisung_gaffer`, `spg_wegweisung_gefahr`, `spg_wegweisung_besitzer`, `spg_wegweisung_zurueckkommen`, `spg_wegweisung_verhaeltnismaessig` |
 | [`SPG/Zwang.lean`](AustrianLawLean/SPG/Zwang.lean) | § 50 SPG, VwGH 2006/01/0182, 2003/09/0040 | `spg_zwang`, `spg_zwang_androhen`, `spg_zwang_sachen` |
+| [`SprengmG/Besitz.lean`](AustrianLawLean/SprengmG/Besitz.lean) | §§ 5, 22, 24, 43, 44 Sprengmittelgesetz 2010 (Verlässlichkeit, Schein, Strafen) | `verlaesslichkeit`, `anspruchSprengmittelschein`, `gerichtlich`, `verwaltung` |
 | [`StabAbgG/Abgabe.lean`](AustrianLawLean/StabAbgG/Abgabe.lean) | §§ 1 bis 6, 9 StabAbgG (Bemessung, Tarif 2025 bis 2029 und ab 2030, Begrenzung, Mindestbeitrag, Sonderzahlung 2025 bis 2029, Fassung ab 1. 1. 2027), VwGH Ro 2025/13/0009, Ro 2023/13/0016, Ro 2024/13/0019, VfGH G64/2025 | `unter_300_mio_nichts`, `staffel_monoton`, `beide_grenzen_zusammen`, `verlust_nur_mindestbeitrag`, `fassung_2030_nie_teurer`, `fonds_nicht_abziehbar`, `sonderzahlung_ohne_begrenzung`, `sonderzahlung_laeuft_aus` |
 | [`StAGDV/Aufbewahrung.lean`](AustrianLawLean/StAGDV/Aufbewahrung.lean) | Art. 1 § 27 und § 28 StAG-DV (Aufbewahrungsfristen der Staatsanwaltschaften: 30 Jahre, vorzeitig nach 10 oder 6 Jahren; dauernd aufzubewahrende Unterlagen) | `beispiel_abs1`, `beispiel_abs3`, `beispiel_ausnahme`, `beispiel_fassung_aufbewahrung` |
 | [`StartWG/Kern.lean`](AustrianLawLean/StartWG/Kern.lean) | § 5 Abs 4 und § 13 Abs 2 StartWG | `kuendigung_grenzen`, `gebuehr_grenze` |
@@ -5104,6 +5111,8 @@
 | [`StmkBZG/Strafen.lean`](AustrianLawLean/StmkBZG/Strafen.lean) | §§ 22, 24 Stmk. Bienenzuchtgesetz, VwGH 2008/07/0130 | `stmk_strafe_fremde_rasse` |
 | [`StmkBZG/Wanderung.lean`](AustrianLawLean/StmkBZG/Wanderung.lean) | §§ 11, 14, 15, 16, 19 Stmk. Bienenzuchtgesetz | `stmk_untersagung_gruende`, `stmk_trachtschutz_grenzen` |
 | [`StmkBZG/Zucht.lean`](AustrianLawLean/StmkBZG/Zucht.lean) | §§ 21, 23 Stmk. Bienenzuchtgesetz (Schutzgebiet, Spritzen) | `stmk_schutzgebiet`, `stmk_erweiterung_und_umweiselung`, `stmk_spritzverbot` |
+| [`StmkDWG/Entgelt.lean`](AustrianLawLean/StmkDWG/Entgelt.lean) | § 3 Z 10, § 6 Abs 3, § 8 Abs 1 bis 3, § 16a Stmk. Dokumenten-Weiterverwendungsgesetz | `gewinnspanneZulaessig`, `einnahmenObergrenze`, `ausnahme_ohne_erforderlichkeit_stmk`, `kulturdigitalisierungImAllgemeinen` |
+| [`StmkDWG/Verfahren.lean`](AustrianLawLean/StmkDWG/Verfahren.lean) | §§ 9 Abs 3, 10 Abs 1, 12 Abs 2 Stmk. Dokumenten-Weiterverwendungsgesetz | `bearbeitungsfrist`, `verbesserungsfristZulaessig`, `rechtsschutz_kuerzer_als_bearbeitung` |
 | [`StmkEinfG/Ablosung.lean`](AustrianLawLean/StmkEinfG/Ablosung.lean) | §§ 7, 11, 16, 22, 27, 30, 34 und 37 Steiermärkisches Einforstungs-Landesgesetz 1983: Brennholz, Vorausbezug, Preis, Gegenleistung, Geldausgleich, Zustimmung, Ablösung in Geld | `gegenleistung_ohne_entwertung_vier_prozent_stmk`, `abloesungInGeldStmk_nie_ja` |
 | [`StmkFischG/Fangregeln.lean`](AustrianLawLean/StmkFischG/Fangregeln.lean) | §§ 12, 26, 26a Stmk. FischG 2000, Schonzeiten-Verordnung LGBl. Nr. 81/2000 | `entnahme_kein_verbot_gdw`, `schonzeit_grenzen`, `bachforelle_schonzeit_gdw`, `salmoniden_schonzeit_gleich`, `regenbogenforelle_schonzeit_nur_fruehjahr` |
 | [`StmkFischG/Fischerkarte.lean`](AustrianLawLean/StmkFischG/Fischerkarte.lean) | §§ 9, 10, 26, 30 Stmk. FischG 2000, VwGH 2000/03/0319 | `unter14_begleitet_ohne_karte`, `stimmt_mit_landesabgaben`, `verweigern_unter14`, `sperreZ2_nach_drei_jahren`, `verweigern_monoton`, `gastkarte_lesarten_unterscheiden_sich_nur_am_letzten_tag` |
@@ -5174,6 +5183,7 @@
 | [`StmkLBG/Ueberfuehrung.lean`](AustrianLawLean/StmkLBG/Ueberfuehrung.lean) | §§ 19, 20, 22, 26, 27, 28, 31 StLBG (Steiermark) | `bewilligung_gebunden`, `sarg_erde_gruft_feuer`, `metallsarg_erde_gruft` (ausgewiesen) |
 | [`StmkLDHG/Kommissionen.lean`](AustrianLawLean/StmkLDHG/Kommissionen.lean) | §§ 12, 14, 18, 22 Steiermärkisches Landeslehrer-Diensthoheitsgesetz 1966 | `lfGleichstandVorsitz` |
 | [`StmkLTWO/Wahlrecht.lean`](AustrianLawLean/StmkLTWO/Wahlrecht.lean) | §§ 20, 37 LTWO Steiermark, Art 3 L-VG (Wahlrecht) | `stmk_lt_ohne_hauptwohnsitz_nichts` |
+| [`StmkLVwG/Ruhestand.lean`](AustrianLawLean/StmkLVwG/Ruhestand.lean) | § 34 Abs 2 Z 6, § 7 Abs 1 Z 3 Stmk LVwGG | `ruhestandStmk`, `stmk_ende_monatsletzter` |
 | [`StmkOBG/Bewilligung.lean`](AustrianLawLean/StmkOBG/Bewilligung.lean) | §§ 1, 3, 5, 7, 8 Steiermärkisches Ortsbildgesetz 1977 | `unzulaessiger_eingriff_wird_rueckgaengig`, `erteilung_ja_gdw` |
 | [`StmkOBG/Strafen.lean`](AustrianLawLean/StmkOBG/Strafen.lean) | § 18 Steiermärkisches Ortsbildgesetz 1977 | `StmkOBG.Strafen.hoechststrafe` |
 | [`StmkOeffnV/Ergaenzung.lean`](AustrianLawLean/StmkOeffnV/Ergaenzung.lean) | § 1 Abs 1 bis 3 und § 10 Steiermärkische Öffnungszeitenverordnung 2008 | `stmk_suesswaren_voller_rahmen_ja`, `stmk_baeckerei_90_stunden_nein` |
@@ -5686,6 +5696,7 @@
 | [`TirLPG/Draussen.lean`](AustrianLawLean/TirLPG/Draussen.lean) | Lärm (§§ 1, 2) und Betteln (§ 10) im Tir. LPolG | `tir_stilles_betteln` |
 | [`TirLPG/Hundehaltung.lean`](AustrianLawLean/TirLPG/Hundehaltung.lean) | § 6a Tiroler Landes-Polizeigesetz, Sachkunde-Verordnung | `tir_ortschaft_leine_oder_maulkorb` |
 | [`TirLTWO/Wahlrecht.lean`](AustrianLawLean/TirLTWO/Wahlrecht.lean) | §§ 2 bis 4 Tiroler Landtagswahlordnung 2017, Art 17 Landesordnung: Wahlrecht und Wählbarkeit | `tir_ohne_wohnsitz_nicht_waehlbar`, `tir_waehlbar_ja_wahlberechtigt` |
+| [`TirLVwG/Ruhestand.lean`](AustrianLawLean/TirLVwG/Ruhestand.lean) | § 31, § 6 Abs 2 lit b Tiroler LVwGG | `ruhestandTirol`, `tir_ende_monatsletzter` |
 | [`TirMSchG/Foerderung.lean`](AustrianLawLean/TirMSchG/Foerderung.lean) | §§ 4, 6, 12 bis 14 TMG 2024 (Gemeindevertrag, 45 % Personalersatz, Förderung bis 50 %) | `ohne_vertrag_keine_errichtung`, `ohne_gleiches_schulgeld_unzulaessig` |
 | [`TirMSchG/Schulgeld.lean`](AustrianLawLean/TirMSchG/Schulgeld.lean) | § 9 TMG (Schulgeld, Aufteilung der Einnahmen), Rechtsprechung: keine Treffer | `anteil_le_einnahme` |
 | [`TirNSchG/Baeume.lean`](AustrianLawLean/TirNSchG/Baeume.lean) | Einzelne Bäume als Naturdenkmal (§ 27 TNSchG) | `tir_nicht_erklaert`, `tir_erklaert` |

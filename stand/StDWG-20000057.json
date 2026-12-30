@@ -1,0 +1,86 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000057",
+  "indizes": [
+    "0020 Auskunft, Informationsweiterverwendung"
+  ],
+  "normen": [
+    {
+      "kurz": "StDWG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000057",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40028891",
+      "dateien": [
+        "AustrianLawLean/StmkDWG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "StDWG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000057",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40028894",
+      "dateien": [
+        "AustrianLawLean/StmkDWG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "StDWG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000057",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40028897",
+      "dateien": [
+        "AustrianLawLean/StmkDWG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "StDWG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000057",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LST40028898",
+      "dateien": [
+        "AustrianLawLean/StmkDWG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StDWG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000057",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LST40028899",
+      "dateien": [
+        "AustrianLawLean/StmkDWG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StDWG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000057",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LST40011193",
+      "dateien": [
+        "AustrianLawLean/StmkDWG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "StDWG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000057",
+      "art": "§",
+      "nummer": "16a",
+      "dokumentnummer": "LST40018727",
+      "dateien": [
+        "AustrianLawLean/StmkDWG/Entgelt.lean"
+      ]
+    }
+  ]
+}

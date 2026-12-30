@@ -1,0 +1,31 @@
+{
+  "gesetzesnummer": "20006451",
+  "indizes": [
+    "83 Natur-, Umwelt- und Klimaschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "FGasG",
+      "gesetzesnummer": "20006451",
+      "art": "§",
+      "nummer": "6b",
+      "dokumentnummer": "NOR40228369",
+      "dateien": [
+        "AustrianLawLean/FGasG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "FGasG",
+      "gesetzesnummer": "20006451",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40228366",
+      "historisch": [
+        "NOR40194107"
+      ],
+      "dateien": [
+        "AustrianLawLean/FGasG/Strafen.lean"
+      ]
+    }
+  ]
+}

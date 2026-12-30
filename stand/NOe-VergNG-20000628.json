@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20000628",
+  "indizes": [
+    "72 Vergaberecht"
+  ],
   "normen": [
     {
       "kurz": "NÖ VergNG",

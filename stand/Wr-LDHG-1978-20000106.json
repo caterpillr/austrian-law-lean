@@ -1,0 +1,66 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000106",
+  "indizes": [
+    "20 Dienstrecht (D)",
+    "20/10 Dienst-, Besoldungs- und Pensionsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Wr LDHG 1978",
+      "gesetzesnummer": "20000106",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40017686",
+      "dateien": [
+        "AustrianLawLean/WrLDHG/Kommissionen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr LDHG 1978",
+      "gesetzesnummer": "20000106",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LWI40013066",
+      "dateien": [
+        "AustrianLawLean/WrLDHG/Kommissionen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr LDHG 1978",
+      "gesetzesnummer": "20000106",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LWI40013068",
+      "dateien": [
+        "AustrianLawLean/WrLDHG/Kommissionen.lean",
+        "AustrianLawLean/Fragen/LehrerDiensthoheit.lean"
+      ]
+    },
+    {
+      "kurz": "Wr LDHG 1978",
+      "gesetzesnummer": "20000106",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LWI40013069",
+      "dateien": [
+        "AustrianLawLean/WrLDHG/Kommissionen.lean"
+      ]
+    },
+    {
+      "kurz": "Wr LDHG 1978",
+      "gesetzesnummer": "20000106",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "18a",
+      "dokumentnummer": "LWI40015535",
+      "dateien": [
+        "AustrianLawLean/WrLDHG/Kommissionen.lean"
+      ]
+    }
+  ]
+}

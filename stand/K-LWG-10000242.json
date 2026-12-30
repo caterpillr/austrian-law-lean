@@ -1,0 +1,20 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000242",
+  "indizes": [
+    "72 Förderung der Landwirtschaft"
+  ],
+  "normen": [
+    {
+      "kurz": "K-LWG",
+      "gesetzesnummer": "10000242",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "6b",
+      "dokumentnummer": "LKT40015134",
+      "dateien": [
+        "AustrianLawLean/KrntLWG/Alm.lean"
+      ]
+    }
+  ]
+}
