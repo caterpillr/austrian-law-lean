@@ -1245,7 +1245,9 @@ import AustrianLawLean.Betraege.StEG
 import AustrianLawLean.Betraege.TirSBBG
 import AustrianLawLean.Betraege.Uebersicht
 import AustrianLawLean.Betraege.UGB
+import AustrianLawLean.Betraege.VbgBauprodG
 import AustrianLawLean.Betraege.WHLKG
+import AustrianLawLean.Betraege.WrBauprodG
 import AustrianLawLean.BewHG.Anordnung
 import AustrianLawLean.BewHG.Bewaehrungshelfer
 import AustrianLawLean.BezugeG.Anfall
@@ -2476,6 +2478,7 @@ import AustrianLawLean.Fragen.BauenZaunPv
 import AustrianLawLean.Fragen.Bauernbeitraege
 import AustrianLawLean.Fragen.Baulaerm
 import AustrianLawLean.Fragen.Baumschutz
+import AustrianLawLean.Fragen.Bauprodukte
 import AustrianLawLean.Fragen.Baurecht
 import AustrianLawLean.Fragen.Bausparen
 import AustrianLawLean.Fragen.BausparkassenAufsicht
@@ -2701,6 +2704,7 @@ import AustrianLawLean.Fragen.GesundheitsberufeMmhmgMabg
 import AustrianLawLean.Fragen.GesundheitsberufePflichten
 import AustrianLawLean.Fragen.GesundheitsberuferegisterZeugnis
 import AustrianLawLean.Fragen.GesundheitsberufeSanKardio
+import AustrianLawLean.Fragen.Gesundheitsfonds
 import AustrianLawLean.Fragen.Gewaehrleistung
 import AustrianLawLean.Fragen.GewaesserReinhalten
 import AustrianLawLean.Fragen.GewaesserUndWasserrecht
@@ -3827,6 +3831,7 @@ import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.FristendeWerktag
 import AustrianLawLean.Grundlagen.Geregelt
 import AustrianLawLean.Grundlagen.GerichtsfristFruehjahr2020
+import AustrianLawLean.Grundlagen.Gremienbeschluss
 import AustrianLawLean.Grundlagen.GrundverkehrFrist
 import AustrianLawLean.Grundlagen.GrundverkehrNeutermin
 import AustrianLawLean.Grundlagen.HemmungFruehjahr2020
@@ -5354,6 +5359,7 @@ import AustrianLawLean.OoeWBFG.Voraussetzungen
 import AustrianLawLean.OoeWBVO.Beihilfe
 import AustrianLawLean.OoeWVG.Anschluss
 import AustrianLawLean.OoeWVG.Ausnahmen
+import AustrianLawLean.OoGFG2013.Beschlussfassung
 import AustrianLawLean.ORFBeitrG.Befreiung
 import AustrianLawLean.ORFBeitrG.Beitragspflicht
 import AustrianLawLean.ORFBeitrG.DiagrammBeitrag
@@ -6047,6 +6053,7 @@ import AustrianLawLean.StGB.Widerruf
 import AustrianLawLean.StGB.Wilderei
 import AustrianLawLean.StGB.Wucher
 import AustrianLawLean.StGB.ZusammentreffenVorhaft
+import AustrianLawLean.StGFG2017.Beschlussfassung
 import AustrianLawLean.StGG.Aemter
 import AustrianLawLean.StGG.Art12
 import AustrianLawLean.StGG.Eigentum
@@ -7151,6 +7158,7 @@ import AustrianLawLean.VBG.Beendigung
 import AustrianLawLean.VBG.Entlohnung
 import AustrianLawLean.VbgADG.Entschaedigung
 import AustrianLawLean.VbgBauG.Querschnitt
+import AustrianLawLean.VbgBauprodG.Strafen
 import AustrianLawLean.VbgBergfG.Anerkennung
 import AustrianLawLean.VbgBergfG.Ausflugsverkehr
 import AustrianLawLean.VbgBergfG.Befugnis
@@ -7651,6 +7659,7 @@ import AustrianLawLean.WrBaumSchG.Ersatz
 import AustrianLawLean.WrBaumSchG.Schutz
 import AustrianLawLean.WrBaumSchG.Strafen
 import AustrianLawLean.WrBaumSchG.Verfahren
+import AustrianLawLean.WrBauprodG.Strafen
 import AustrianLawLean.WrBO.DiagrammKurzzeitvermietung
 import AustrianLawLean.WrBO.KurzfristigeVermietung
 import AustrianLawLean.WrBO.Querschnitt
