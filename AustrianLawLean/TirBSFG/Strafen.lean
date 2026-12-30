@@ -1,0 +1,161 @@
+import AustrianLawLean.TirBSFG.Befugnis
+
+/-!
+# Tiroler Bergsportführergesetz: Verwaltungsstrafen und Disziplinarstrafen (§§ 35, 37)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, Tiroler Landesrecht, Stand 30. Dezember 2026 (Gesetzesnummer 10000261). Modelliert: § 37 Abs 1 lit a und Abs 2
+(`LTI40049900`, ab 1. Jänner 2024; gleicher Inhalt in `LTI40046095`, 3. Juli 2021 bis 31. Dezember 2023), § 35 Abs 1, 6 und 9
+(`LTI40053630`, ab 3. Jänner 2026; gleicher Inhalt in `LTI40034891`, 1. Jänner 2014 bis 2. Jänner 2026).
+(CC BY 4.0)
+
+Zitate (wörtlich):
+* **§ 37 Abs 1 lit a**: „Tätigkeiten nach § 1 Abs. 1 ausübt, ohne dazu nach § 2 Abs. 1, 2 oder 3 oder nach § 2a Abs. 1 oder 3 befugt
+  zu sein, wobei das Anbieten von Bergsportführertätigkeiten der Ausübung dieser Tätigkeiten gleichzuhalten ist,“
+* **§ 37 Abs 2**: „Verwaltungsübertretungen nach Abs. 1 sind von der Bezirksverwaltungsbehörde mit Geldstrafe bis zu 3.000,– Euro zu
+  ahnden.“
+* **§ 35 Abs 1**: „Der Disziplinarausschuß hat über Mitglieder des Tiroler Bergsportführerverbandes, die durch ihr Verhalten das Ansehen
+  ihres Standes schädigen oder die ihre Pflichten gegenüber dem Verband verletzen, eine Disziplinarstrafe zu verhängen.“
+* **§ 35 Abs 6**: „a) der Verweis,“ „b) Geldstrafen bis zu 1.000,– Euro und“ „c) der Ausschluß aus dem Tiroler Bergsportführerverband.“
+* **§ 35 Abs 9**: „Wenn seit der Begehung der Tat mehr als drei Jahre verstrichen sind, darf eine Disziplinarstrafe nicht mehr verhängt
+  oder eine verhängte Disziplinarstrafe nicht mehr vollstreckt werden.“
+
+## Annahmen und Lesarten
+
+1. **§ 37 Abs 1 lit a**: Ob jemand befugt ist, kommt aus `Befugnis.ausuebung` (§§ 1, 2, 2a). `ausgeschlossen` erfüllt lit a, auch wenn
+   die Tätigkeit nur angeboten wird; `nichtAusgeschlossen` erfüllt ihn nicht, `offen` bleibt offen. Verschulden (§ 5 VStG),
+   Verjährung (§ 31 VStG) und andere Ausschlussgründe sind nicht geprüft.
+2. **Drei Jahre (§ 35 Abs 9)**: Am Tag, an dem drei Jahre seit der Tat vollendet sind, sind noch nicht ‚mehr als drei Jahre‘
+   verstrichen; ab dem Folgetag sind sie es (Lesart, 29. Februar: Klemmregel). Ein Ende am Wochenende wird nicht verschoben
+   (keine fristgebundene Handlung einer Partei, der Text ordnet nichts an).
+3. **Stichtag**: Bei § 37 ist `tatzeit` der Tag der Tat (§ 1 Abs 1 VStG), bei § 35 Abs 9 der Tag, an dem verhängt oder vollstreckt
+   werden soll. Für Handlungstage vor dem 1. Jänner 2024 gibt das Modell kein Urteil: Dreijahresfristen, die durch das Frühjahr
+   2020 laufen, können verlängert sein; ab 2024 sind sie in jedem Fall abgelaufen oder begannen danach.
+
+## Geltungsbeginn
+
+§ 37 Abs 1 lit a und Abs 2 lauten seit 3. Juli 2021 gleich; davor `nichtGeregelt`. § 35 Abs 1, 6 und 9 lauten seit 1. Jänner 2014
+gleich (die Novelle LGBl. Nr. 3/2026 betrifft den Ausschuss); das Modell urteilt ab dem 1. Jänner 2024 (Annahme 3).
+
+## Rechtsprechung
+
+Zu § 37 Abs 1 lit a nennt die Liste der Rechtssätze (Abfrage `judikatur "BergsportführerG Tir 1998"`, Lvwg) mehrere Entscheidungen
+(etwa LVwG-2025/28/2329-8, LVwG-2019/24/1093-3, LVwG-2018/24/2571-5, LVwG-2018/27/2570-4); ihr Wortlaut ist hier nicht
+ausgewertet. Zu § 35 nennt die Liste keine.
+
+## Nicht modelliert
+
+* **§ 37 Abs 1 lit b bis g**: Bezeichnungen, Abzeichen, Ausweise und Pflichten (Sachverhalte sind Eingaben ohne eigene Rechtsfolge
+  außer der Strafe); lit h und i betreffen die Heranziehung von Helfern.
+* **§ 35 Abs 2 bis 5, 7 und 8**: Zusammensetzung des Ausschusses, Disziplinaranwalt, Verfahren.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 35, 37 Tiroler Bergsportführergesetz | `anbieten_gleich_ausueben`, `disziplin_verjaehrt_ab_tag_nach_drei_jahren`
+
+namespace AustrianLawLean.TirBSFG.Strafen
+
+open AustrianLawLean.Grundlagen
+
+/-! ## § 37: Verwaltungsstrafen -/
+
+/-- Erster Tag der modellierten Fassung von § 37. -/
+def strafAb : Datum := ⟨2021, 7, 3⟩
+
+/-- § 37 Abs 2: Höchststrafe in Cent (3 000 Euro). -/
+def hoechststrafeCent : Nat := 300000
+
+/-- Ergebnis für den Tatbestand des § 37 Abs 1 lit a. -/
+inductive Tatbestand where
+  | nichtGeregelt
+  | erfuellt
+  | nichtErfuellt
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 37 Abs 1 lit a: `a` ist das Ergebnis von `Befugnis.ausuebung`; `ausgeuebt` oder `angeboten` sind die Tathandlungen. -/
+def tatbestandA (tatzeit : Datum) (a : Befugnis.Ausuebung) (ausgeuebt angeboten : Bool) : Tatbestand :=
+  if tatzeit.lt strafAb then .nichtGeregelt
+  else if !(ausgeuebt || angeboten) then .nichtErfuellt
+  else match a with
+    | .ausgeschlossen => .erfuellt
+    | .nichtAusgeschlossen => .nichtErfuellt
+    | .offen => .offen
+
+/-- § 37 Abs 2: Zulässige Geldstrafe für eine Übertretung nach Abs 1 (`none`: vor dem 3. Juli 2021). -/
+def geldstrafeZulaessig (tatzeit : Datum) (cent : Nat) : Option Bool :=
+  if tatzeit.lt strafAb then none else some (decide (cent ≤ hoechststrafeCent))
+
+/-- Das Anbieten wird wie die Ausübung behandelt. -/
+theorem anbieten_gleich_ausueben (s : Datum) (a : Befugnis.Ausuebung) :
+    tatbestandA s a false true = tatbestandA s a true false := by
+  simp [tatbestandA]
+
+example : tatbestandA ⟨2026, 3, 1⟩ .ausgeschlossen false true = .erfuellt := by decide
+
+/-- Die Höchststrafe ist eingeschlossen, ein Cent mehr nicht. -/
+theorem strafe_grenze :
+    geldstrafeZulaessig ⟨2026, 1, 1⟩ 300000 = some true ∧ geldstrafeZulaessig ⟨2026, 1, 1⟩ 300001 = some false := by
+  decide
+
+/-- Vor dem 3. Juli 2021 gibt das Modell kein Urteil, weder über Tatbestand oder Strafrahmen. -/
+theorem straf_fassung_grenze :
+    tatbestandA ⟨2021, 7, 2⟩ .ausgeschlossen true false = .nichtGeregelt
+    ∧ tatbestandA ⟨2021, 7, 3⟩ .ausgeschlossen true false = .erfuellt
+    ∧ geldstrafeZulaessig ⟨2021, 7, 2⟩ 100 = none := by
+  decide
+
+/-- Ohne Tathandlung kein Tatbestand, auch wenn die Befugnis fehlt oder offen ist. -/
+theorem ohne_handlung (s : Datum) (a : Befugnis.Ausuebung) (h : s.lt strafAb = false) :
+    tatbestandA s a false false = .nichtErfuellt := by
+  simp [tatbestandA, h]
+
+/-! ## § 35: Disziplinarstrafen -/
+
+/-- Die drei Disziplinarstrafen des § 35 Abs 6. -/
+inductive Disziplinarstrafe where
+  | verweis
+  | geldstrafe (cent : Nat)
+  | ausschluss
+  deriving DecidableEq, Repr
+
+/-- § 35 Abs 6 lit b: Höchstbetrag in Cent (1 000 Euro). -/
+def disziplinarHoechstCent : Nat := 100000
+
+/-- Erster Tag der modellierten Fassung von § 35. -/
+def disziplinarAb : Datum := ⟨2024, 1, 1⟩
+
+/-- § 35 Abs 9: Darf am `handlungstag` noch verhängt oder vollstreckt werden? Nur bis einschließlich dem Tag, an dem drei Jahre
+seit der Tat vollendet sind. -/
+def nichtVerjaehrt (tat handlungstag : Datum) : Bool :=
+  handlungstag.le (tat.plusJahre 3)
+
+/-- § 35 Abs 1, 6 und 9: Ist die Strafe zulässig? `verstoss` ist die Feststellung eines Verhaltens nach Abs 1
+(Ansehen des Standes oder Pflichten gegenüber dem Verband). `none`: vor der Fassung. -/
+def disziplinarZulaessig (tat handlungstag : Datum) (verstoss : Bool) (s : Disziplinarstrafe) : Option Bool :=
+  if handlungstag.lt disziplinarAb then none
+  else
+    let hoehe : Bool := match s with
+      | .geldstrafe c => decide (c ≤ disziplinarHoechstCent)
+      | _ => true
+    some (verstoss && hoehe && tat.le handlungstag && nichtVerjaehrt tat handlungstag)
+
+/-- § 35 Abs 9, Grenze: am Jahrestag noch, am Folgetag nicht mehr, ohne Rücksicht auf die Art der Strafe. -/
+theorem disziplin_verjaehrt_ab_tag_nach_drei_jahren (s : Disziplinarstrafe) :
+    disziplinarZulaessig ⟨2023, 6, 15⟩ ⟨2026, 6, 16⟩ true s = some false := by
+  have h : nichtVerjaehrt ⟨2023, 6, 15⟩ ⟨2026, 6, 16⟩ = false := by decide
+  have h' : Datum.lt ⟨2026, 6, 16⟩ disziplinarAb = false := by decide
+  cases s <;> simp [disziplinarZulaessig, h, h']
+
+/-- Am Jahrestag ist der Ausschluss noch zulässig, die Geldstrafe bis einschließlich 1 000 Euro. -/
+theorem disziplin_grenzen :
+    disziplinarZulaessig ⟨2023, 6, 15⟩ ⟨2026, 6, 15⟩ true .ausschluss = some true
+    ∧ disziplinarZulaessig ⟨2025, 6, 15⟩ ⟨2026, 6, 15⟩ true (.geldstrafe 100000) = some true
+    ∧ disziplinarZulaessig ⟨2025, 6, 15⟩ ⟨2026, 6, 15⟩ true (.geldstrafe 100001) = some false
+    ∧ disziplinarZulaessig ⟨2025, 6, 15⟩ ⟨2026, 6, 15⟩ false .verweis = some false
+    ∧ disziplinarZulaessig ⟨2023, 6, 15⟩ ⟨2023, 12, 31⟩ true .verweis = none := by
+  decide
+
+end AustrianLawLean.TirBSFG.Strafen
