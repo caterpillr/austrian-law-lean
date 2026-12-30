@@ -34,8 +34,10 @@ Gesucht am 30. Dezember 2026 nach dem Gesetz in Justiz, Vwgh, Vfgh und Lvwg. Erg
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* „in diese Frist einzurechnen“ (§ 20 Abs 8, § 23 Abs 4) kann auch als Versehen für „nicht einzurechnen“ verstanden werden; das Modell folgt dem Wortlaut.
+* „in diese Frist einzurechnen“ (§ 20 Abs 8, § 23 Abs 4) kann auch als Versehen für ‚nicht einzurechnen‘ verstanden werden; das Modell folgt dem Wortlaut.
 * § 23 Abs 8 Satz 1 nennt nur ein Verfahren auf Antrag der Dopingkontrolleinrichtung, Abs 7 nennt keinen Antragsteller, spricht aber vom vorab geleisteten Betrag. Wer die Kosten trägt, wenn eine andere berechtigte Person den Antrag gestellt hat, ist nicht geregelt.
+
+* § 23 Abs 10 Z 2 nennt für die Nichtgewährung der Ausnahmegenehmigung „§ 12 Abs. 7“, geregelt ist sie in § 12 Abs 6 (mutmaßlicher Verweisfehler); das Modell liest Abs 6.
 
 ## Befunde
 
@@ -48,6 +50,8 @@ Gesucht am 30. Dezember 2026 nach dem Gesetz in Justiz, Vwgh, Vfgh und Lvwg. Erg
 * § 23 Abs 1 Satz 2 (Prüfungsmaßstab), Abs 3 (sinngemäße Anwendung der ZPO, Verfahrensordnung, Öffentlichkeit), Abs 4 Satz 6 ff (Berufung an den CAS, Zivilrechtsweg), Abs 12 und 13 (Verfahrensordnung, Zustellung).
 * Die Höhe der Einbringungsgebühr nach Tarifpost 2 GGG: Eingabe.
 * Bestellung, Qualifikation und Funktionsgebühren der Mitglieder (§§ 7, 8).
+* § 19 (einvernehmliche Beilegung): Nach Abs 4 gibt es dann keine Überprüfung nach § 23. `antragsberechtigt` setzt voraus, dass nicht so beigelegt wurde.
+* § 23 Abs 1 Satz 3 (aufschiebende Wirkung), Abs 5 Satz 1 und 4 (Vertretungskosten, Ersatz bei Zurückziehung).
 * § 21 Abs 2 und 5 (Offenlegung der Kosten, Übermittlung von Mitteilungen).
 
 Keine Rechtsauskunft. Siehe README.
@@ -210,13 +214,14 @@ def uskHoechstdauerTage (g : Gegenstand) (vereinbartTage : Option Nat) : Option 
 
 /-- @key p23/abs7
     @key p23/abs8/satz1
+    @key p23/abs8/satz2
     @key p23/abs10
     Höchstbetrag des auferlegten Kostenersatzes in Cent: 6 500 Euro, in den Angelegenheiten des Abs 10 3 250 Euro. -/
 def kostenhoechstbetrag : Gegenstand → Nat
   | .entscheidungOeadr => 650000
   | _ => 325000
 
-/-- Streitwertstufe der Einbringungsgebühr, die die betroffene Person vorab entrichtet (Tarifpost 2 GGG), als Untergrenze und Obergrenze in Cent.
+/-- Streitwertstufe der Einbringungsgebühr, die vorab zu entrichten ist (Tarifpost 2 GGG), als Untergrenze und Obergrenze in Cent.
     @key p23/abs5/satz2
     @key p23/abs10 -/
 def streitwertstufe : Gegenstand → Nat × Nat
@@ -233,8 +238,10 @@ structure Kostenfall where
   bestaetigt : Wertung
   /-- Kosten des Verfahrens nach § 23 Abs 6, in Cent. -/
   kosten : Nat
-  /-- Von der betroffenen Person vorab entrichtete Einbringungsgebühr, in Cent. -/
+  /-- Vorab entrichtete Einbringungsgebühr, in Cent (beim reinen Kostenbegehren zahlt sie der Verband). -/
   vorschuss : Nat
+  /-- Der Bundes-Sportfachverband beantragt unter Abtretung seines Ersatzanspruches, die Kosten der betroffenen Person aufzuerlegen (§ 23 Abs 8 Satz 2). -/
+  verbandsantrag : Bool
 
 /-- Wer die Kosten trägt. -/
 inductive Kostentragung where
@@ -252,7 +259,7 @@ inductive Kostentragung where
     @key p23/abs7
     @key p23/abs8/satz1
     @key p23/abs9
-    Die Kostenentscheidung nach dem Ausgang. Ohne Verstoß werden die Kosten rückerstattet (Abs 9). Bei bestätigtem Verstoß zahlt die betroffene Person, die selbst den Antrag stellte, die um den Vorschuss verminderten Kosten bis zum Höchstbetrag; beim Antrag der Dopingkontrolleinrichtung zahlt sie der Bundes-Sportfachverband bis zum Höchstbetrag. -/
+    Die Kostenentscheidung nach dem Ausgang. Ohne Verstoß werden die Kosten rückerstattet (Abs 9). Bei bestätigtem Verstoß zahlt die betroffene Person, die selbst den Antrag stellte, die um den Vorschuss verminderten Kosten bis zum Höchstbetrag; beim Antrag der Dopingkontrolleinrichtung zahlt sie der Bundes-Sportfachverband bis zum Höchstbetrag, auf seinen Antrag die betroffene Person. Beim reinen Kostenbegehren des Verbandes ist die sinngemäße Anwendung offen. -/
 def kostentragung (f : Kostenfall) : Kostentragung :=
   if altesVerfahrensrecht f.verstoss then .offen
   else match f.bestaetigt with
@@ -261,14 +268,18 @@ def kostentragung (f : Kostenfall) : Kostentragung :=
   | .ja =>
     match f.antragVon with
     | .betroffene => .betroffene (min (f.kosten - f.vorschuss) (kostenhoechstbetrag f.gegenstand))
-    | .dopingkontrolleinrichtung => .fachverband (min f.kosten (kostenhoechstbetrag f.gegenstand))
-    | _ => .nichtGeregelt
+    | .dopingkontrolleinrichtung =>
+      if f.verbandsantrag then .betroffene (min f.kosten (kostenhoechstbetrag f.gegenstand))
+      else .fachverband (min f.kosten (kostenhoechstbetrag f.gegenstand))
+    | .bundesSportfachverband => if f.gegenstand = .versaeumnisKosten then .offen else .nichtGeregelt
+    | .fachverbandBerechtigte => .nichtGeregelt
 
 /-! ## Kostenersatz an die Dopingkontrolleinrichtung (§ 10) -/
 
 /-- @key p10/abs3
     Zahlung binnen vier Wochen nach Zahlungsaufforderung durch Bundes-Sportfachverband oder Organisation. -/
 def kostenersatzRechtzeitig (aufforderung zahlung : Datum) : Wertung :=
+  if Datum.lt aufforderung adbgInkraft then offen else
   Fristende.rechtzeitigMitOderOhneVerschiebung (aufforderung.plusTage 28) zahlung
 
 /-- @key p10/abs2/satz2
@@ -289,17 +300,21 @@ structure Verhandlungslage where
   verweigert : Wertung
   /-- Sie bekämpft den Vorwurf oder die Folgen. -/
   bekaempft : Bool
+  /-- Sie hat auf die mündliche Verhandlung verzichtet (§ 20 Abs 4 Z 2). -/
+  verzichtet : Bool
 
 /-- @key p20/abs4
     @key p20/abs5/satz1
     Darf die Verhandlung unterbleiben? Wer die Verhandlung beantragt hat, bekommt sie; die beharrliche Verweigerung erlaubt zwar das Unterbleiben, ob sie dem Antrag vorgeht, sagt der Text nicht (dann `offen`).
-    Ohne Antrag darf sie unterbleiben, wenn die Partei den Vorwurf und die Folgen nicht bekämpft oder die Mitwirkung beharrlich verweigert. -/
+    Ohne Antrag darf sie unterbleiben, wenn die Partei den Vorwurf und die Folgen nicht bekämpft oder die Mitwirkung beharrlich verweigert.
+    Hat sie verzichtet, bekämpft aber den Vorwurf, sagt der Text nicht, ob der Verzicht allein genügt (§ 20 Abs 5 Satz 1 verlangt die Verhandlung unbeschadet des Abs 4): offen. -/
 def verhandlungDarfUnterbleiben (l : Verhandlungslage) : Wertung :=
   if l.beantragt then
     match l.verweigert with
     | .nein => nein
     | _ => offen
-  else if l.bekaempft then l.verweigert
+  else if l.bekaempft then
+    if l.verzichtet && l.verweigert = .nein then offen else l.verweigert
   else ja
 
 /-- @key p20/abs4/satz1
@@ -354,6 +369,7 @@ def umlaufZulaessig (klareSachlage : Wertung) (widerspruch : Bool) : Wertung :=
     @key p8/abs4/satz1
     Der Bundes-Sportfachverband kann binnen zwei Wochen ab Kenntnis des Prüfantrages eine Vertretung ohne Stimmrecht entsenden. -/
 def vertreterEntsendungRechtzeitig (kenntnis entsendung : Datum) : Wertung :=
+  if Datum.lt kenntnis adbgInkraft then offen else
   Fristende.rechtzeitigMitOderOhneVerschiebung (kenntnis.plusTage 14) entsendung
 
 /-! ## Sätze -/
@@ -364,32 +380,34 @@ theorem doping_ueberpruefung_vier_wochen (g : Gegenstand) (n : Nat) (h : begehre
 
 example : begehrensfristTage .entscheidungOeadr = some 28 := by decide
 
-/-- Der auferlegte Ersatz der betroffenen Person ist nie höher als der Höchstbetrag und nie höher als die Kosten über dem Vorschuss. -/
+/-- Der auferlegte Ersatz der betroffenen Person ist nie höher als der Höchstbetrag und nie höher als die Kosten. -/
 theorem usk_ersatz_hoechstens (f : Kostenfall) (c : Nat) (h : kostentragung f = .betroffene c) :
-    c ≤ kostenhoechstbetrag f.gegenstand ∧ c ≤ f.kosten - f.vorschuss := by
+    c ≤ kostenhoechstbetrag f.gegenstand ∧ c ≤ f.kosten := by
   unfold kostentragung at h
-  split at h
-  · cases h
-  split at h <;> try simp at h
-  split at h <;> simp at h
-  subst h
-  exact ⟨Nat.min_le_right _ _, Nat.min_le_left _ _⟩
+  repeat' split at h
+  all_goals first
+    | (cases h; done)
+    | (cases h; exact ⟨Nat.min_le_right _ _, Nat.le_trans (Nat.min_le_left _ _) (by omega)⟩)
 
 /-- Kosten 10 000 Euro, Vorschuss 700 Euro: auferlegt werden 6 500 Euro. -/
-example : kostentragung ⟨⟨2027, 1, 1⟩, .entscheidungOeadr, .betroffene, ja, 1000000, 70000⟩ = .betroffene 650000 := by decide
+example : kostentragung ⟨⟨2027, 1, 1⟩, .entscheidungOeadr, .betroffene, ja, 1000000, 70000, false⟩ = .betroffene 650000 := by decide
 
 /-- Kosten 7 200 Euro, Vorschuss 700 Euro: auferlegt werden 6 500 Euro, genau der Höchstbetrag; ein Cent weniger Kosten, ein Cent weniger. -/
-example : kostentragung ⟨⟨2027, 1, 1⟩, .entscheidungOeadr, .betroffene, ja, 720000, 70000⟩ = .betroffene 650000 ∧
-    kostentragung ⟨⟨2027, 1, 1⟩, .entscheidungOeadr, .betroffene, ja, 719999, 70000⟩ = .betroffene 649999 := by decide
+example : kostentragung ⟨⟨2027, 1, 1⟩, .entscheidungOeadr, .betroffene, ja, 720000, 70000, false⟩ = .betroffene 650000 ∧
+    kostentragung ⟨⟨2027, 1, 1⟩, .entscheidungOeadr, .betroffene, ja, 719999, 70000, false⟩ = .betroffene 649999 := by decide
+
+/-- Auf Antrag des Verbandes trägt die betroffene Person die Kosten; beim reinen Kostenbegehren des Verbandes ist es offen. -/
+example : kostentragung ⟨⟨2027, 1, 1⟩, .entscheidungOeadr, .dopingkontrolleinrichtung, ja, 400000, 0, true⟩ = .betroffene 400000 ∧
+    kostentragung ⟨⟨2027, 1, 1⟩, .versaeumnisKosten, .bundesSportfachverband, ja, 400000, 0, false⟩ = .offen := by decide
 
 /-- Verstoß am 31. Dezember 2020: offen. -/
-example : kostentragung ⟨⟨2020, 12, 31⟩, .entscheidungOeadr, .betroffene, ja, 1000000, 70000⟩ = .offen := by decide
+example : kostentragung ⟨⟨2020, 12, 31⟩, .entscheidungOeadr, .betroffene, ja, 1000000, 70000, false⟩ = .offen := by decide
 
 /-- Deckel bei der Ausnahmegenehmigung: 3 250 Euro. -/
-example : kostentragung ⟨⟨2027, 1, 1⟩, .ausnahmegenehmigung, .dopingkontrolleinrichtung, ja, 400000, 0⟩ = .fachverband 325000 ∧
-    kostentragung ⟨⟨2027, 1, 1⟩, .ausnahmegenehmigung, .betroffene, nein, 400000, 30000⟩ = .rueckerstattung ∧
-    kostentragung ⟨⟨2027, 1, 1⟩, .ausnahmegenehmigung, .betroffene, offen, 400000, 30000⟩ = .offen ∧
-    kostentragung ⟨⟨2027, 1, 1⟩, .entscheidungOeadr, .fachverbandBerechtigte, ja, 400000, 0⟩ = .nichtGeregelt := by decide
+example : kostentragung ⟨⟨2027, 1, 1⟩, .ausnahmegenehmigung, .dopingkontrolleinrichtung, ja, 400000, 0, false⟩ = .fachverband 325000 ∧
+    kostentragung ⟨⟨2027, 1, 1⟩, .ausnahmegenehmigung, .betroffene, nein, 400000, 30000, false⟩ = .rueckerstattung ∧
+    kostentragung ⟨⟨2027, 1, 1⟩, .ausnahmegenehmigung, .betroffene, offen, 400000, 30000, false⟩ = .offen ∧
+    kostentragung ⟨⟨2027, 1, 1⟩, .entscheidungOeadr, .fachverbandBerechtigte, ja, 400000, 0, false⟩ = .nichtGeregelt := by decide
 
 /-- Zustellung am 1. März 2027 (Montag): der 29. März ist Ostermontag, also bis zum 30. März offen, am 31. März verspätet. -/
 example : begehrenRechtzeitig .entscheidungOeadr ⟨2026, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 29⟩ = ja ∧
@@ -444,11 +462,12 @@ example : entscheidungNachVerhandlungRechtzeitig ⟨2027, 6, 2⟩ ⟨2027, 6, 30
 example : bProbeKostenRueck nein 30000 = some 30000 ∧ bProbeKostenRueck ja 30000 = some 0 ∧
     bProbeKostenRueck offen 30000 = none := by decide
 
-example : verhandlungDarfUnterbleiben ⟨true, nein, false⟩ = nein ∧
-    verhandlungDarfUnterbleiben ⟨true, ja, false⟩ = offen ∧
-    verhandlungDarfUnterbleiben ⟨false, nein, true⟩ = nein ∧
-    verhandlungDarfUnterbleiben ⟨false, ja, true⟩ = ja ∧
-    verhandlungDarfUnterbleiben ⟨false, nein, false⟩ = ja := by decide
+example : verhandlungDarfUnterbleiben ⟨true, nein, false, false⟩ = nein ∧
+    verhandlungDarfUnterbleiben ⟨true, ja, false, false⟩ = offen ∧
+    verhandlungDarfUnterbleiben ⟨false, nein, true, false⟩ = nein ∧
+    verhandlungDarfUnterbleiben ⟨false, ja, true, false⟩ = ja ∧
+    verhandlungDarfUnterbleiben ⟨false, nein, false, false⟩ = ja ∧
+    verhandlungDarfUnterbleiben ⟨false, nein, true, true⟩ = offen := by decide
 
 example : aeusserungRechtzeitig ⟨2027, 1, 1⟩ ⟨2027, 3, 3⟩ ⟨2027, 3, 31⟩ = ja ∧
     aeusserungRechtzeitig ⟨2027, 1, 1⟩ ⟨2027, 3, 3⟩ ⟨2027, 4, 1⟩ = nein ∧
@@ -491,7 +510,7 @@ def informationDarfUnterbleiben (schutzbeduerftig freizeitsport hinweisgeber : B
   else nein
 
 /-- @key p10/abs5
-    Muss die Dopingkontrolleinrichtung den nach § 10 Abs 3 oder 4 erhaltenen Kostenersatz rückerstatten? `angerufen`: Die Schiedskommission oder der CAS wurde angerufen. -/
+    Muss die Dopingkontrolleinrichtung den nach § 10 Abs 3 oder 4 erhaltenen Kostenersatz rückerstatten? `angerufen`: Die Schiedskommission, der CAS oder ein Zivilgericht wurde angerufen (dessen Feststellung genügt in dieser Lesart auch allein). -/
 def verbandsersatzRueckzuerstatten (verstoss : Datum) (angerufen : Bool) (keinVerstossFestgestellt : Wertung) : Wertung :=
   if altesVerfahrensrecht verstoss then offen
   else if angerufen then keinVerstossFestgestellt

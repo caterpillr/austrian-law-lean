@@ -25,7 +25,7 @@ theorem frage_ueberpruefung_frist :
 /-- **Frage:** Sie haben in Österreich selbst die Überprüfung Ihrer Dopingsperre verlangt und 700 Euro Gebühr vorausbezahlt, der Verstoß wird bestätigt, die Verfahrenskosten sind 10 000 Euro. Müssen Sie den ganzen Rest von 9 300 Euro bezahlen?
     **Antwort:** Nein. Zusätzlich zum Vorschuss werden Ihnen höchstens 6 500 Euro auferlegt (§ 23 Abs 7 ADBG 2021). -/
 theorem frage_kosten_deckel :
-    Verfahren.kostentragung ⟨⟨2027, 1, 1⟩, .entscheidungOeadr, .betroffene, ja, 1000000, 70000⟩ = .betroffene 650000 := by
+    Verfahren.kostentragung ⟨⟨2027, 1, 1⟩, .entscheidungOeadr, .betroffene, ja, 1000000, 70000, false⟩ = .betroffene 650000 := by
   decide
 
 /-- **Frage:** Sie spielen in Österreich Freizeitsport, gehören nicht zum Testpool und brauchen ein Medikament mit einem verbotenen Wirkstoff. Müssen Sie die Ausnahmegenehmigung schon vorher beantragen?
@@ -35,7 +35,7 @@ theorem frage_ausnahme_hobby :
   decide
 
 /-- **Frage:** Sie haben in Österreich eine medizinische Ausnahmegenehmigung. Schützt Sie diese auch, wenn Sie eine Dopingkontrolle ohne zwingenden Grund verweigern?
-    **Antwort:** Nein. Die Genehmigung schließt nur die Verstöße aus, bei denen es um den Wirkstoff oder die Methode selbst geht, nicht das Verweigern einer Kontrolle (§ 1 Abs 3 ADBG 2021). -/
+    **Antwort:** Nein. Die Genehmigung schließt nur den Nachweis im Körper, die Anwendung an sich selbst, die Verabreichung und den Besitz als Verstoß aus, nicht das Verweigern einer Kontrolle (§ 1 Abs 3 ADBG 2021). -/
 theorem frage_ausnahme_kontrolle :
     Ausnahmegenehmigung.ausnahmeSchliesstVerstossAus ⟨2027, 1, 1⟩ 5 ja = nein := by
   decide
@@ -43,13 +43,13 @@ theorem frage_ausnahme_kontrolle :
 /-- **Frage:** Sie waren in Österreich im Nationalen Testpool, haben Ihre Laufbahn beendet und wollen am 1. September 2027 wieder bei einem Wettkampf starten. Reicht es, wenn Sie das am 2. März 2027 melden?
     **Antwort:** Nein. Sie müssen die Rückkehr sechs Monate vor dem Wettkampf schriftlich melden, die Verpflichtungserklärung neu abgeben und für Kontrollen zur Verfügung stehen. Vom 2. März aus ist erst ab dem 2. September ein Start möglich (§ 25 Abs 7 ADBG 2021). -/
 theorem frage_rueckkehr_testpool :
-    Pflichten.rueckkehrNachLaufbahnende true ⟨2027, 3, 2⟩ ⟨2027, 9, 1⟩ true true = nein := by
+    Pflichten.rueckkehrNachLaufbahnende true ⟨2027, 3, 2⟩ ⟨2027, 9, 1⟩ true true true = nein := by
   decide +kernel
 
 /-- **Frage:** Ein Trainer in Österreich wurde für mehr als zwei Jahre wegen Dopings gesperrt, die Sperre begann am 1. März 2027 und endete am 1. März 2029. Darf Ihr Verein ihn am 2. März 2029 wieder einsetzen?
     **Antwort:** Nein. Bei mehr als 24 Monaten Sperre darf er insgesamt sechs Jahre ab Beginn der Sperre nicht eingesetzt werden (§ 24 Abs 4 ADBG 2021). -/
 theorem frage_betreuer_nach_sperre :
-    Pflichten.einsatzNachSperre ⟨⟨2027, 3, 1⟩, some ⟨2029, 3, 1⟩⟩ ⟨2029, 3, 2⟩ = nein := by
+    Pflichten.nachSperreNichtAusgeschlossen ⟨⟨2027, 3, 1⟩, some ⟨2029, 3, 1⟩⟩ ⟨2029, 3, 2⟩ = nein := by
   decide +kernel
 
 /-- **Frage:** Sie sind in Österreich im Basissegment des Nationalen Testpools. Müssen Sie wie die Topathleten für jeden Tag ein 60-Minuten-Fenster angeben, in dem Sie für Kontrollen erreichbar sind?
