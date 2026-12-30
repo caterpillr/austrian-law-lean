@@ -9,20 +9,22 @@ Dokumentnummern: § 16 `NOR40179763`, § 26f `NOR40242703`, § 29h `NOR40264099`
 § 40 `NOR40264089`, § 41 `NOR40264090`.
 
 Zitate (am 30. Dezember 2026 gegen den RIS-Text gelesen):
+* **§ 22 Abs 1 VStG (`NOR40147707`):** „Soweit die Verwaltungsvorschriften nicht anderes bestimmen, ist eine Tat als Verwaltungsübertretung nur dann strafbar, wenn sie nicht den Tatbestand einer in die Zuständigkeit der Gerichte fallenden strafbaren Handlung bildet.“
 * **§ 16 Abs 2 Z 2:** „dass er/sie drei Jahre den entsprechenden medizinischen Assistenzberuf im Hoheitsgebiet dieses Staates ausgeübt hat.“; **Abs 4:** „Nachweise gemäß Z 3 und 4 dürfen bei ihrer Vorlage nicht älter als drei Monate sein.“; **Abs 5:** „innerhalb eines Monats den Empfang der Unterlagen zu bestätigen“ und „innerhalb von vier Monaten nach vollständiger Vorlage“.
 * **§ 26f Abs 1:** „Die Ausbildung in der Operationstechnischen Assistenz dauert drei Jahre und umfasst 4 600 Stunden, von denen 1 600 Stunden auf die theoretische Ausbildung und 3 000 Stunden auf die praktische Ausbildung entfallen.“
 * **§ 29h Abs 1:** „innerhalb von jeweils fünf Jahren Fortbildungen im Ausmaß von mindestens 60 Stunden zu besuchen.“
 * **§ 36 Abs 1 Z 2:** „in den letzten fünf Jahren vor Inkrafttreten dieses Bundesgesetzes mindestens 36 Monate vollbeschäftigt oder entsprechend länger bei Teilzeitbeschäftigung Tätigkeiten der Gipsassistenz ausgeübt haben,“; **Abs 3:** „sind bis spätestens 31. Dezember 2014, hinsichtlich Personen gemäß Abs. 1a bis spätestens 30. Juni 2015,“.
-* **§ 38 Abs 1:** „in den letzten acht Jahren mindestens 36 Monate“ und „bis 31. Dezember 2014 weiterhin auszuüben.“; **Abs 3:** „in den letzten acht Jahren mindestens 30 Monate“ und „bis 31. Dezember 2016 weiterhin auszuüben.“; **Abs 6:** „bis spätestens 31. Dezember 2016 durchzuführen.“; **Abs 10:** „Das Mindestmaß dieser Fortbildungsverpflichtung beträgt 40 Stunden innerhalb von fünf Jahren.“
+* **§ 38 Abs 1:** „in den letzten acht Jahren mindestens 36 Monate“, „nach ärztlicher Anordnung in einem Dienstverhältnis gemäß § 52 Abs. 3 MTF-SHD-G“ und „bis 31. Dezember 2014 weiterhin auszuüben.“; **Abs 3:** „in den letzten acht Jahren mindestens 30 Monate“ und „bis 31. Dezember 2016 weiterhin auszuüben.“; **Abs 6:** „bis spätestens 31. Dezember 2016 durchzuführen.“; **Abs 10:** „Das Mindestmaß dieser Fortbildungsverpflichtung beträgt 40 Stunden innerhalb von fünf Jahren.“
 * **§ 40 Abs 3:** „Anträge gemäß Abs. 2 sind bis spätestens 30. Juni 2014“; **Abs 4:** „bis zum Ablauf des 31. Dezember 2015 weiterhin ausüben.“
 * **§ 41 Abs 1:** „ist mit einer Geldstrafe bis zu 5 000 Euro zu bestrafen“; **Abs 3:** „Auch der Versuch gemäß Abs. 1 und 2 ist strafbar.“
+* **§ 16 Abs 11:** „Sofern im Rahmen des Verfahrens festgestellt wird, dass der/die Antragsteller/in gefälschte Berufsqualifikationsnachweise verwendet hat“ und „binnen drei Tagen nach rechtskräftiger gerichtlicher Entscheidung“.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Keine Rechtsauskunft. Siehe README.
 
 ## Geltungsbeginn
 
 Das Gesetz trat mit 1. 1. 2013 in Kraft (§ 42 Abs 1); § 40 gilt schon seit dem 26. 9. 2012 (`NOR40142513`). Die Funktionen mit `stichtag` geben für einen Tag vor dem Beginn der
-gelesenen Fassung `offen` oder `none`: § 26f seit 1. 7. 2022, § 29h seit 1. 1. 2025, § 41 seit 1. 1. 2025.
+gelesenen Fassung `offen` oder `none`: § 16 seit 18. 1. 2016, § 26f seit 1. 7. 2022, § 29h seit 1. 1. 2025, § 41 seit 1. 1. 2025.
 
 ## Rechtsprechung
 
@@ -33,12 +35,20 @@ die beiden VfGH-Beschlüsse (G 76/2021, G 325/2021) wurden nicht gelesen.
 
 ## Lesarten
 
+* **Fristenden am Wochenende:** Die Übergangsfristen beenden ein Recht zur Tätigkeit (etwa § 38 Abs 3: 31. 12. 2016, ein
+  Samstag); sie werden nicht verschoben.
+* **§ 38 Abs 2, 4 und 5:** Ob die ärztliche Anordnung und das Dienstverhältnis auch für die ausgestellte Berechtigung gelten,
+  sagt der Text dort nicht; fehlt eines davon, ist das Ergebnis `offen`.
+
 * **§ 38:** Abs 1 verlangt 36 Monate und erlaubt die Tätigkeiten bis 31. 12. 2014, Abs 3 verlangt 30 Monate und erlaubt sie bis
   31. 12. 2016. Wer 36 Monate hat, hat auch 30: Das Modell wendet Abs 3 auch auf sie an.
 * **§ 36, § 40:** „entsprechend länger bei Teilzeitbeschäftigung“ wird als Eingabe in Monaten Vollzeit geführt (die Umrechnung ist
   nicht modelliert).
 * **§ 16 Abs 5:** „innerhalb eines Monats“ und „innerhalb von vier Monaten“ sind Fristen der Behörde; die Funktion gibt nur den
   rechnerischen letzten Tag, keine Verschiebung.
+
+* **Verwaltungsstrafe und Gericht:** § 41 nennt keinen Vorrang der gerichtlichen Strafbarkeit; er folgt aus § 22 Abs 1 VStG
+  (`NOR40147707`), soweit die Verwaltungsvorschrift nicht anderes bestimmt.
 
 ## Befunde
 
@@ -81,73 +91,94 @@ namespace AustrianLawLean.MABG.Ergaenzung
 § 16 Abs 2: Ein Drittlanddiplom ist gleichgestellt, wenn die Person in einem EWR-Staat oder der Schweiz zum Beruf berechtigt ist und
 bescheinigt, dort drei Jahre ausgeübt zu haben. `von` und `bis` sind erster und letzter Tag der bescheinigten Ausübung; endet
 sie am Vortag des dritten Jahrestags oder am Jahrestag, sind die drei Jahre je nach Zählweise voll, deshalb `offen` am Vortag
-und `ja` ab dem Jahrestag. -/
-def drittlandGleichgestelltW (berechtigt bescheinigt : Bool) (von bis : Datum) : Wertung :=
-  if ¬ (berechtigt && bescheinigt) then nein
+und `ja` ab dem Jahrestag. Vor dem 18. 1. 2016 `offen`. -/
+def drittlandGleichgestelltW (stichtag : Datum) (berechtigt bescheinigt : Bool) (von bis : Datum) : Wertung :=
+  if Datum.lt stichtag ⟨2016, 1, 18⟩ then offen
+  else if ¬ (berechtigt && bescheinigt) then nein
   else if Datum.le (von.plusJahre 3) bis then ja
   else if Datum.plusTage bis 1 = von.plusJahre 3 then offen
   else nein
 
-example : drittlandGleichgestelltW true true ⟨2020, 1, 1⟩ ⟨2023, 1, 1⟩ = ja ∧
-    drittlandGleichgestelltW true true ⟨2020, 1, 1⟩ ⟨2022, 12, 31⟩ = offen ∧
-    drittlandGleichgestelltW true true ⟨2020, 1, 1⟩ ⟨2022, 12, 30⟩ = nein ∧
-    drittlandGleichgestelltW false true ⟨2020, 1, 1⟩ ⟨2026, 1, 1⟩ = nein ∧
-    drittlandGleichgestelltW true false ⟨2020, 1, 1⟩ ⟨2026, 1, 1⟩ = nein := by decide +kernel
+example : drittlandGleichgestelltW ⟨2026, 12, 30⟩ true true ⟨2020, 1, 1⟩ ⟨2023, 1, 1⟩ = ja ∧
+    drittlandGleichgestelltW ⟨2026, 12, 30⟩ true true ⟨2020, 1, 1⟩ ⟨2022, 12, 31⟩ = offen ∧
+    drittlandGleichgestelltW ⟨2026, 12, 30⟩ true true ⟨2020, 1, 1⟩ ⟨2022, 12, 30⟩ = nein ∧
+    drittlandGleichgestelltW ⟨2026, 12, 30⟩ false true ⟨2020, 1, 1⟩ ⟨2026, 1, 1⟩ = nein ∧
+    drittlandGleichgestelltW ⟨2026, 12, 30⟩ true false ⟨2020, 1, 1⟩ ⟨2026, 1, 1⟩ = nein ∧
+    drittlandGleichgestelltW ⟨2016, 1, 17⟩ true true ⟨2010, 1, 1⟩ ⟨2015, 1, 1⟩ = offen := by decide +kernel
 
 /-- @key 20007997/p16/abs4
 
-§ 16 Abs 4 letzter Satz: Nachweise der Gesundheit und Vertrauenswürdigkeit sind bei der Vorlage nicht älter als drei Monate. -/
-def nachweisAktuell (ausgestellt vorlage : Datum) : Bool := Datum.le vorlage (ausgestellt.plusMonate 3)
+§ 16 Abs 4 letzter Satz: Nachweise der Gesundheit und Vertrauenswürdigkeit sind bei der Vorlage nicht älter als drei Monate. Vorlage vor dem 18. 1. 2016: `offen`. -/
+def nachweisAktuell (ausgestellt vorlage : Datum) : Wertung :=
+  if Datum.lt vorlage ⟨2016, 1, 18⟩ then offen else ofBool (Datum.le vorlage (ausgestellt.plusMonate 3))
 
-example : nachweisAktuell ⟨2027, 1, 15⟩ ⟨2027, 4, 15⟩ = true ∧ nachweisAktuell ⟨2027, 1, 15⟩ ⟨2027, 4, 16⟩ = false := by
-  decide +kernel
+example : nachweisAktuell ⟨2027, 1, 15⟩ ⟨2027, 4, 15⟩ = ja ∧ nachweisAktuell ⟨2027, 1, 15⟩ ⟨2027, 4, 16⟩ = nein ∧
+    nachweisAktuell ⟨2015, 12, 1⟩ ⟨2016, 1, 17⟩ = offen := by decide +kernel
 
 /-- @key 20007997/p16/abs5
 
 § 16 Abs 5: rechnerisch letzter Tag der Empfangsbestätigung (ein Monat ab Empfang) und der Entscheidung (vier Monate ab der
-vollständigen Vorlage). -/
-def bestaetigungBis (empfang : Datum) : Datum := empfang.plusMonate 1
+vollständigen Vorlage). Vor dem 18. 1. 2016 `none`. -/
+def bestaetigungBis (empfang : Datum) : Option Datum :=
+  if Datum.lt empfang ⟨2016, 1, 18⟩ then none else some (empfang.plusMonate 1)
 
 /-- Rechnerisch letzter Tag der Entscheidung. -/
-def entscheidungBis (vollstaendig : Datum) : Datum := vollstaendig.plusMonate 4
+def entscheidungBis (vollstaendig : Datum) : Option Datum :=
+  if Datum.lt vollstaendig ⟨2016, 1, 18⟩ then none else some (vollstaendig.plusMonate 4)
 
-example : bestaetigungBis ⟨2027, 1, 31⟩ = ⟨2027, 2, 28⟩ ∧ entscheidungBis ⟨2027, 1, 15⟩ = ⟨2027, 5, 15⟩ := by decide +kernel
+example : bestaetigungBis ⟨2027, 1, 31⟩ = some ⟨2027, 2, 28⟩ ∧ entscheidungBis ⟨2027, 1, 15⟩ = some ⟨2027, 5, 15⟩ ∧
+    bestaetigungBis ⟨2016, 1, 17⟩ = none ∧ entscheidungBis ⟨2016, 1, 17⟩ = none := by decide +kernel
 
 /-- @key 20007997/p16/abs1
 
 § 16 Abs 1: Die Anerkennung ist zu erteilen, sofern die erworbene Qualifikation gleichwertig ist (Wertung); ein Nachweis eines
-EWR-Staats oder der Schweiz oder ein gleichgestelltes Drittlanddiplom ist vorausgesetzt. -/
-def anerkennungW (nachweisEwrOderGleichgestellt : Bool) (gleichwertig : Wertung) : Wertung :=
-  und (ofBool nachweisEwrOderGleichgestellt) gleichwertig
+EWR-Staats oder der Schweiz oder ein gleichgestelltes Drittlanddiplom ist vorausgesetzt. Vor dem 18. 1. 2016 `offen`. -/
+def anerkennungW (stichtag : Datum) (nachweisEwrOderGleichgestellt : Bool) (gleichwertig : Wertung) : Wertung :=
+  if Datum.lt stichtag ⟨2016, 1, 18⟩ then offen else und (ofBool nachweisEwrOderGleichgestellt) gleichwertig
 
-example : anerkennungW true ja = ja ∧ anerkennungW true offen = offen ∧ anerkennungW false ja = nein := by decide
+example : anerkennungW ⟨2026, 12, 30⟩ true ja = ja ∧ anerkennungW ⟨2026, 12, 30⟩ true offen = offen ∧
+    anerkennungW ⟨2026, 12, 30⟩ false ja = nein ∧ anerkennungW ⟨2016, 1, 17⟩ true ja = offen := by decide
 
 /-- @key 20007997/p16/abs10
 
-§ 16 Abs 10: Ist eine Ausgleichsmaßnahme vorgeschrieben, entsteht die Berechtigung erst mit der Eintragung ihrer Erfüllung. -/
-def berechtigungEntstanden (anerkannt ausgleichVorgeschrieben eingetragen : Bool) : Bool :=
-  anerkannt && (!ausgleichVorgeschrieben || eingetragen)
+§ 16 Abs 10: Ist eine Ausgleichsmaßnahme vorgeschrieben, entsteht die Berechtigung erst mit der Eintragung ihrer Erfüllung.
+Vor dem 18. 1. 2016 `offen`. -/
+def berechtigungEntstanden (stichtag : Datum) (anerkannt ausgleichVorgeschrieben eingetragen : Bool) : Wertung :=
+  if Datum.lt stichtag ⟨2016, 1, 18⟩ then offen
+  else ofBool (anerkannt && (!ausgleichVorgeschrieben || eingetragen))
 
-example : berechtigungEntstanden true true false = false ∧ berechtigungEntstanden true true true = true ∧
-    berechtigungEntstanden true false false = true ∧ berechtigungEntstanden false false true = false := by decide
+example : berechtigungEntstanden ⟨2026, 12, 30⟩ true true false = nein ∧
+    berechtigungEntstanden ⟨2026, 12, 30⟩ true true true = ja ∧
+    berechtigungEntstanden ⟨2026, 12, 30⟩ true false false = ja ∧
+    berechtigungEntstanden ⟨2026, 12, 30⟩ false false true = nein ∧
+    berechtigungEntstanden ⟨2016, 1, 17⟩ true false false = offen := by decide
+
+/-- Beginn der gelesenen Fassung des § 16 (`NOR40179763`). -/
+def anerkennungFassungAb : Datum := ⟨2016, 1, 18⟩
 
 /-- @key 20007997/p16/abs11
 
-§ 16 Abs 11: Information der anderen EWR-Staaten binnen drei Tagen nach der rechtskräftigen Entscheidung (rechnerisch letzter
-Tag, ohne Verschiebung). -/
-def imiMeldungBis (rechtskraft : Datum) : Datum := rechtskraft.plusTage 3
+§ 16 Abs 11: Nur wenn gefälschte Berufsqualifikationsnachweise verwendet wurden, sind die anderen EWR-Staaten binnen drei
+Tagen nach der rechtskräftigen gerichtlichen Entscheidung zu informieren (rechnerisch letzter Tag, ohne Verschiebung). `none`,
+wenn keine Fälschung festgestellt ist oder die Entscheidung vor dem 18. 1. 2016 rechtskräftig wurde. -/
+def imiMeldungBis (gefaelschtVerwendet : Bool) (rechtskraft : Datum) : Option Datum :=
+  if gefaelschtVerwendet && !Datum.lt rechtskraft anerkennungFassungAb then some (rechtskraft.plusTage 3) else none
 
-example : imiMeldungBis ⟨2027, 2, 27⟩ = ⟨2027, 3, 2⟩ := by decide +kernel
+example : imiMeldungBis true ⟨2027, 2, 27⟩ = some ⟨2027, 3, 2⟩ ∧ imiMeldungBis false ⟨2027, 2, 27⟩ = none ∧
+    imiMeldungBis true ⟨2016, 1, 17⟩ = none := by decide +kernel
 
 /-- @key 20007997/p26f/abs2
 
 § 26f Abs 2: Auszubildende dürfen in der praktischen Ausbildung nach Anordnung und unter Anleitung und Aufsicht tätig sein;
-`true` heißt, dass Abs 2 nicht entgegensteht. -/
-def otaAuszubildendeNichtEntgegen (praktischeAusbildung anordnung anleitungUndAufsicht : Bool) : Bool :=
-  praktischeAusbildung && anordnung && anleitungUndAufsicht
+`ja` heißt, dass Abs 2 nicht entgegensteht. Vor dem 1. 7. 2022 `offen`. -/
+def otaAuszubildendeNichtEntgegen (stichtag : Datum) (praktischeAusbildung anordnung anleitungUndAufsicht : Bool) : Wertung :=
+  if Datum.lt stichtag ⟨2022, 7, 1⟩ then offen else ofBool (praktischeAusbildung && anordnung && anleitungUndAufsicht)
 
-example : otaAuszubildendeNichtEntgegen true true true = true ∧ otaAuszubildendeNichtEntgegen true false true = false ∧
-    otaAuszubildendeNichtEntgegen true true false = false ∧ otaAuszubildendeNichtEntgegen false true true = false := by decide
+example : otaAuszubildendeNichtEntgegen ⟨2026, 12, 30⟩ true true true = ja ∧
+    otaAuszubildendeNichtEntgegen ⟨2026, 12, 30⟩ true false true = nein ∧
+    otaAuszubildendeNichtEntgegen ⟨2026, 12, 30⟩ true true false = nein ∧
+    otaAuszubildendeNichtEntgegen ⟨2026, 12, 30⟩ false true true = nein ∧
+    otaAuszubildendeNichtEntgegen ⟨2022, 6, 30⟩ true true true = offen := by decide
 
 /-! ## Operationstechnische Assistenz (§ 26f) und Fortbildung (§§ 29h, 38 Abs 10) -/
 
@@ -230,7 +261,7 @@ example : gipsAntragW ⟨2014, 12, 31⟩ musterGips = ja ∧ gipsAntragW ⟨2015
 
 /-! ## Fachdienst: Tätigkeiten des Labors und der Radiologie (§ 38) -/
 
-/-- Die Voraussetzungen des § 38 Abs 1 und 3. -/
+/-- Die Voraussetzungen des § 38 Abs 1 bis 4. -/
 structure Fachdienst where
   /-- Berufsberechtigung im medizinisch-technischen Fachdienst beim Inkrafttreten. -/
   berechtigt2013 : Bool
@@ -238,6 +269,10 @@ structure Fachdienst where
   monate : Nat
   /-- Abs 2 oder 4: ausgestellte Berechtigung des Landeshauptmanns für die Zeit danach. -/
   bewilligung : Bool
+  /-- Abs 1 bis 4: Tätigkeit nach ärztlicher Anordnung. -/
+  aerztlicheAnordnung : Bool
+  /-- Abs 1 bis 4: in einem Dienstverhältnis nach § 52 Abs 3 MTF-SHD-G. -/
+  dienstverhaeltnis : Bool
 
 /-- @key 20007997/p38/abs1
 
@@ -261,10 +296,12 @@ def weiterBis (p : Fachdienst) : Option Datum :=
 /-- @key 20007997/p38/abs2
 @key 20007997/p38/abs4
 
-Durften die Tätigkeiten am `stichtag` ausgeübt werden? Mit Bewilligung (Abs 2, 4 oder 5) auch danach; das Modell prüft nur,
-dass sie ausgestellt wurde, nicht ihre Voraussetzungen. -/
+Steht § 38 der Tätigkeit am `stichtag` nicht entgegen? Ohne ärztliche Anordnung oder außerhalb eines solchen
+Dienstverhältnisses `nein`, mit Bewilligung (Abs 2, 4 oder 5) `offen`. Mit Bewilligung auch nach den Übergangsfristen; das
+Modell prüft nur, dass sie ausgestellt wurde, nicht ihre Voraussetzungen. -/
 def fachdienstTaetigW (stichtag : Datum) (p : Fachdienst) : Wertung :=
   if Datum.lt stichtag ⟨2013, 1, 1⟩ then offen
+  else if !(p.aerztlicheAnordnung && p.dienstverhaeltnis) then (if p.bewilligung then offen else nein)
   else if p.bewilligung then ja
   else match weiterBis p with
     | some e => ofBool (Datum.le stichtag e)
@@ -277,7 +314,8 @@ def fachdienstTaetigW (stichtag : Datum) (p : Fachdienst) : Wertung :=
 def pruefungNochW (stichtag : Datum) : Wertung :=
   if Datum.lt stichtag ⟨2013, 1, 1⟩ then offen else ofBool (Datum.le stichtag ⟨2016, 12, 31⟩)
 
-def musterFachdienst : Fachdienst := { berechtigt2013 := true, monate := 36, bewilligung := false }
+def musterFachdienst : Fachdienst :=
+  { berechtigt2013 := true, monate := 36, bewilligung := false, aerztlicheAnordnung := true, dienstverhaeltnis := true }
 
 example : fachdienstTaetigW ⟨2015, 1, 1⟩ musterFachdienst = ja ∧ fachdienstTaetigW ⟨2016, 12, 31⟩ musterFachdienst = ja ∧
     fachdienstTaetigW ⟨2017, 1, 1⟩ musterFachdienst = nein ∧
@@ -285,6 +323,9 @@ example : fachdienstTaetigW ⟨2015, 1, 1⟩ musterFachdienst = ja ∧ fachdiens
     fachdienstTaetigW ⟨2014, 6, 1⟩ { musterFachdienst with monate := 29 } = nein ∧
     fachdienstTaetigW ⟨2026, 12, 30⟩ { musterFachdienst with bewilligung := true } = ja ∧
     fachdienstTaetigW ⟨2012, 12, 31⟩ musterFachdienst = offen ∧
+    fachdienstTaetigW ⟨2015, 1, 1⟩ { musterFachdienst with aerztlicheAnordnung := false } = nein ∧
+    fachdienstTaetigW ⟨2015, 1, 1⟩ { musterFachdienst with dienstverhaeltnis := false } = nein ∧
+    fachdienstTaetigW ⟨2026, 12, 30⟩ { musterFachdienst with bewilligung := true, dienstverhaeltnis := false } = offen ∧
     fachdienstTaetigW ⟨2015, 1, 1⟩ { musterFachdienst with berechtigt2013 := false } = nein := by decide +kernel
 
 example : pruefungNochW ⟨2016, 12, 31⟩ = ja ∧ pruefungNochW ⟨2017, 1, 1⟩ = nein := by decide
@@ -364,8 +405,8 @@ def strafFassungAb : Datum := ⟨2025, 1, 1⟩
 @key 20007997/p41/abs3
 
 Höchste Geldstrafe in Cent am `tattag`: 5 000 Euro, auch für den Versuch (`versuch` ändert den Rahmen nicht). `none` vor dem
-1. 1. 2025 und wenn die Tat gerichtlich strafbar sein könnte (`gerichtlichStrafbar` nicht `nein`), denn dann trifft § 41 sie
-nicht oder es steht offen. -/
+1. 1. 2025 und wenn die Tat gerichtlich strafbar sein könnte (`gerichtlichStrafbar` nicht `nein`): § 41 sagt dazu nichts, aber
+nach § 22 Abs 1 VStG (`NOR40147707`) ist sie dann keine Verwaltungsübertretung oder es steht offen. -/
 def hoechststrafe (tattag : Datum) (gerichtlichStrafbar : Wertung) (_t : Tat) (_versuch : Bool) : Option Int :=
   if Datum.lt tattag strafFassungAb then none
   else if gerichtlichStrafbar = nein then some 500000 else none

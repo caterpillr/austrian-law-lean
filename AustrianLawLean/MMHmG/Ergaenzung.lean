@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 Fassung: RIS, geltende Fassung am 30. Dezember 2026. Medizinischer Masseur- und Heilmasseurgesetz (MMHmG), Gesetzesnummer
 `20002351`. Dokumentnummern: § 2 `NOR40037412`, § 3 `NOR40203380`, § 36 `NOR40204909`, § 44 `NOR40150049`, § 46 `NOR40150050`,
-§ 46a `NOR40179786`, § 52 `NOR40037462`, § 62 `NOR40168334`, § 67 `NOR40150054`, § 69 `NOR40037479`, § 70 `NOR40037480`,
+§ 46a `NOR40179786`, § 45 `NOR40196038`, § 52 `NOR40037462`, § 62 `NOR40168334`, § 67 `NOR40150054`, § 69 `NOR40037479`, § 70 `NOR40037480`,
 § 70a `NOR40168337`, § 78 `NOR40179790`, § 80 `NOR40037490`, § 81 `NOR40097336`, § 84 `NOR40076151`, § 85 `NOR40168338`,
 § 86 `NOR40037496`, § 89 `NOR40204911`.
 
@@ -35,7 +35,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Keine
 
 Das Gesetz trat am 1. April 2003 in Kraft (§ 89 Abs 1; die §§ tragen dieses Datum im RIS). Die Funktionen mit `stichtag` geben
 für einen Tag vor dem Beginn der gelesenen Fassung `offen` oder `none`: § 3 seit 25. 5. 2018, § 36 seit 1. 7. 2018, § 46a seit
-18. 1. 2016, §§ 62 und 70a seit 1. 9. 2015, § 78 seit 27. 2. 2016. Die Übergangsfristen der §§ 81, 84 und 86 laufen ab dem
+18. 1. 2016, §§ 44 und 46 seit 1. 1. 2014, § 45 seit 3. 8. 2017, §§ 62 und 70a seit 1. 9. 2015, § 78 seit 27. 2. 2016. Die Übergangsfristen der §§ 81, 84 und 86 laufen ab dem
 Inkrafttreten: Das dritte folgende Jahr ist 2006, das vierte 2007, das zweite 2005.
 
 Ältere Fassungen (am 30. Dezember 2026 gelesen): § 84 verlangte die Aufschulung bis zum 30. März 2006 noch bis zum Ablauf
@@ -77,6 +77,9 @@ Voraussetzungen des § 84 Abs. 1 bzw. Abs. 2 MMHmG erfüllen«
 
 ## Lesarten
 
+* **Fristenden am Wochenende:** Die Übergangsfristen beenden ein Recht (§ 81: 31. 12. 2006, ein Sonntag); sie werden nicht
+  verschoben.
+
 * **Aufbewahrung (§ 3 Abs 3):** Der Beginn der zehn Jahre ist nicht genannt. Vor zehn Jahren ab dem Eintrag ist sicher
   aufzubewahren, nach zehn Jahren ab dem Ende der Behandlung nicht mehr; dazwischen `offen`.
 * **§ 44:** Die Dauer einer Bewilligung läuft bis zum gleich bezeichneten Tag; dieser Tag selbst ist `offen`.
@@ -93,6 +96,9 @@ Voraussetzungen des § 84 Abs. 1 bzw. Abs. 2 MMHmG erfüllen«
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20002351/p46/abs1/satz1: Meldung an die Bezirksverwaltungsbehörde als solche (Verfahrensschritt).
+* @nicht-modelliert 20002351/p46/abs1/z1: Qualifikationsnachweis: in `heilmasseurTaetigW` die Eingabe `qualifikationsnachweis`.
+* @nicht-modelliert 20002351/p46/abs1/z4: Vorlage des Berufsausweises (§ 49), Urkunde ohne Zahl.
 * @nicht-modelliert 20002351/p46/abs5: Meldung einer Änderung des Berufssitzes (unverzüglich, ohne Zahl).
 * @nicht-modelliert 20002351/p46/abs7: Sperre des Berufssitzes (Behördenentscheidung).
 * @nicht-modelliert 20002351/p46a/abs3: jährliche Erneuerung der Meldung (Zählweise des Jahres nicht genannt).
@@ -355,9 +361,15 @@ def spezialStunden : Spezial → Nat × Nat
   | .hydro => (55, 65)
   | .basismobilisation => (40, 40)
 
-/-- Ist der Umfang beider Teile erreicht? -/
-def spezialUmfangGenug (s : Spezial) (theorie praxis : Nat) : Bool :=
-  decide ((spezialStunden s).1 ≤ theorie) && decide ((spezialStunden s).2 ≤ praxis)
+/-- Beginn der gelesenen Fassung des § 69, § 70 oder § 70a. -/
+def ausbildungFassungAb : Spezial → Datum
+  | .basismobilisation => ⟨2015, 9, 1⟩
+  | _ => ⟨2003, 4, 1⟩
+
+/-- Ist der Umfang beider Teile erreicht? Vor der gelesenen Fassung `offen`. -/
+def spezialUmfangGenug (stichtag : Datum) (s : Spezial) (theorie praxis : Nat) : Wertung :=
+  if Datum.lt stichtag (ausbildungFassungAb s) then offen
+  else ofBool (decide ((spezialStunden s).1 ≤ theorie) && decide ((spezialStunden s).2 ≤ praxis))
 
 /-- Die Gesamtstunden sind 140, 120 und 80. -/
 theorem spezial_gesamt :
@@ -365,20 +377,26 @@ theorem spezial_gesamt :
     (spezialStunden .hydro).1 + (spezialStunden .hydro).2 = 120 ∧
     (spezialStunden .basismobilisation).1 + (spezialStunden .basismobilisation).2 = 80 := by decide
 
-example : spezialUmfangGenug .elektro 80 60 = true ∧ spezialUmfangGenug .elektro 79 61 = false ∧
-    spezialUmfangGenug .hydro 55 65 = true ∧ spezialUmfangGenug .hydro 55 64 = false ∧
-    spezialUmfangGenug .basismobilisation 40 40 = true ∧ spezialUmfangGenug .basismobilisation 39 40 = false := by decide
+example : spezialUmfangGenug ⟨2026, 12, 30⟩ .elektro 80 60 = ja ∧ spezialUmfangGenug ⟨2026, 12, 30⟩ .elektro 79 61 = nein ∧
+    spezialUmfangGenug ⟨2026, 12, 30⟩ .hydro 55 65 = ja ∧ spezialUmfangGenug ⟨2026, 12, 30⟩ .hydro 55 64 = nein ∧
+    spezialUmfangGenug ⟨2026, 12, 30⟩ .basismobilisation 40 40 = ja ∧
+    spezialUmfangGenug ⟨2026, 12, 30⟩ .basismobilisation 39 40 = nein ∧
+    spezialUmfangGenug ⟨2015, 8, 31⟩ .basismobilisation 40 40 = offen ∧
+    spezialUmfangGenug ⟨2003, 3, 31⟩ .hydro 55 65 = offen := by decide
 
 /-- @key 20002351/p69/abs3
 @key 20002351/p70/abs3
 @key 20002351/p70a/abs3
 
-Abs 3: Beginn frühestens nach Modul A (bzw. dessen Inhalten), Praxis erst nach der Theorie. -/
-def spezialBeginnZulaessig (modulA : Bool) (praxis theorieAbsolviert : Bool) : Bool :=
-  modulA && (!praxis || theorieAbsolviert)
+Abs 3: Beginn frühestens nach Modul A (bzw. dessen Inhalten), Praxis erst nach der Theorie. Vor der gelesenen Fassung `offen`. -/
+def spezialBeginnZulaessig (stichtag : Datum) (s : Spezial) (modulA : Bool) (praxis theorieAbsolviert : Bool) : Wertung :=
+  if Datum.lt stichtag (ausbildungFassungAb s) then offen else ofBool (modulA && (!praxis || theorieAbsolviert))
 
-example : spezialBeginnZulaessig true false false = true ∧ spezialBeginnZulaessig false false false = false ∧
-    spezialBeginnZulaessig true true false = false ∧ spezialBeginnZulaessig true true true = true := by decide
+example : spezialBeginnZulaessig ⟨2026, 12, 30⟩ .hydro true false false = ja ∧
+    spezialBeginnZulaessig ⟨2026, 12, 30⟩ .hydro false false false = nein ∧
+    spezialBeginnZulaessig ⟨2026, 12, 30⟩ .elektro true true false = nein ∧
+    spezialBeginnZulaessig ⟨2026, 12, 30⟩ .elektro true true true = ja ∧
+    spezialBeginnZulaessig ⟨2015, 8, 31⟩ .basismobilisation true false false = offen := by decide
 
 /-- Die Nachweise nach § 62 Abs 1 bis 2a sowie §§ 80 Abs 2 und 85 Abs 2 und 3. -/
 structure Spezialist where
@@ -448,9 +466,10 @@ inductive Durchfuehrung where
 @key 20002351/p62/abs4
 
 Heilmasseure führen eigenverantwortlich durch, medizinische Masseure unter Anleitung und Aufsicht; ärztliche Anordnung ist in
-beiden Fällen nötig. `none`, wenn die Person weder das eine noch das andere ist oder keine Anordnung vorliegt. -/
-def durchfuehrung (p : Spezialist) (aerztlicheAnordnung : Bool) : Option Durchfuehrung :=
-  if ¬ aerztlicheAnordnung then none
+beiden Fällen nötig. `none` vor dem 1. 9. 2015, wenn die Person weder das eine noch das andere ist oder keine Anordnung
+vorliegt. -/
+def durchfuehrung (stichtag : Datum) (p : Spezialist) (aerztlicheAnordnung : Bool) : Option Durchfuehrung :=
+  if Datum.lt stichtag spezialFassungAb ∨ ¬ aerztlicheAnordnung then none
   else if p.heilmasseur then some .eigenverantwortlich
   else if p.medMasseur then some .unterAnleitungUndAufsicht
   else none
@@ -474,22 +493,25 @@ example : spezialW ⟨2026, 12, 30⟩ .hydro { musterSpezialist with medMasseur 
     spezialW ⟨2026, 12, 30⟩ .basismobilisation { musterSpezialist with nachweis := false, diplomierteFachkraft := true } = nein := by
   decide +kernel
 
-example : durchfuehrung musterSpezialist true = some .unterAnleitungUndAufsicht ∧
-    durchfuehrung { musterSpezialist with heilmasseur := true } true = some .eigenverantwortlich ∧
-    durchfuehrung musterSpezialist false = none ∧ durchfuehrung { musterSpezialist with medMasseur := false } true = none := by
-  decide
+example : durchfuehrung ⟨2026, 12, 30⟩ musterSpezialist true = some .unterAnleitungUndAufsicht ∧
+    durchfuehrung ⟨2026, 12, 30⟩ { musterSpezialist with heilmasseur := true } true = some .eigenverantwortlich ∧
+    durchfuehrung ⟨2026, 12, 30⟩ musterSpezialist false = none ∧
+    durchfuehrung ⟨2026, 12, 30⟩ { musterSpezialist with medMasseur := false } true = none ∧
+    durchfuehrung ⟨2015, 8, 31⟩ musterSpezialist true = none := by decide
 
 /-- @key 20002351/p69/abs4
 @key 20002351/p70/abs4
 @key 20002351/p70a/abs4
 
 Auszubildende dürfen die zu erlernenden Tätigkeiten an Patienten nur in der praktischen Ausbildung unter Anleitung und Aufsicht
-durchführen; `true` heißt, dass Abs 4 nicht entgegensteht. -/
-def auszubildendeNichtEntgegen (praktischeAusbildung anleitungUndAufsicht : Bool) : Bool :=
-  praktischeAusbildung && anleitungUndAufsicht
+durchführen; `ja` heißt, dass Abs 4 nicht entgegensteht. Vor der gelesenen Fassung `offen`. -/
+def auszubildendeNichtEntgegen (stichtag : Datum) (s : Spezial) (praktischeAusbildung anleitungUndAufsicht : Bool) : Wertung :=
+  if Datum.lt stichtag (ausbildungFassungAb s) then offen else ofBool (praktischeAusbildung && anleitungUndAufsicht)
 
-example : auszubildendeNichtEntgegen true true = true ∧ auszubildendeNichtEntgegen true false = false ∧
-    auszubildendeNichtEntgegen false true = false := by decide
+example : auszubildendeNichtEntgegen ⟨2026, 12, 30⟩ .hydro true true = ja ∧
+    auszubildendeNichtEntgegen ⟨2026, 12, 30⟩ .hydro true false = nein ∧
+    auszubildendeNichtEntgegen ⟨2026, 12, 30⟩ .elektro false true = nein ∧
+    auszubildendeNichtEntgegen ⟨2015, 8, 31⟩ .basismobilisation true true = offen := by decide
 
 /-! ## Elektrotherapie der Heilbademeister: Übergang bis Ende 2006 (§§ 81, 86) -/
 
@@ -550,10 +572,11 @@ structure Auslandsfortbildung where
 @key 20002351/p44/abs6
 
 Darf eine (weitere) Fortbildung bewilligt werden, die am `beginn` anfängt? Nach einer früheren (`fruehereEnde = some ende`)
-frühestens fünf Jahre nach dem `ende`; der Tag des Ablaufs selbst ist `offen`. „ja“ heißt nur, dass die Voraussetzungen des § 44
+frühestens fünf Jahre nach dem `ende`; ein `beginn` vor dem 1. 1. 2014 ist `offen`, der Tag des Ablaufs selbst ist `offen`. „ja“ heißt nur, dass die Voraussetzungen des § 44
 nicht entgegenstehen; die Bewilligung erteilt der Landeshauptmann. -/
 def fortbildungNichtEntgegenW (beginn : Datum) (p : Auslandsfortbildung) : Wertung :=
-  if p.gleichwertigMitBerechtigung && p.grundwissen && p.sprachkenntnisse then
+  if Datum.lt beginn ⟨2014, 1, 1⟩ then offen
+  else if p.gleichwertigMitBerechtigung && p.grundwissen && p.sprachkenntnisse then
     match p.fruehereEnde with
     | none => ja
     | some ende =>
@@ -568,7 +591,8 @@ Liegt der Tag noch in einer Fortbildung, die am `beginn` anfing (`verlaengert`: 
 bezeichnete Tag nach Ablauf der Dauer ist `offen`. -/
 def fortbildungLaeuftW (beginn : Datum) (verlaengert : Bool) (tag : Datum) : Wertung :=
   let ende := beginn.plusMonate (if verlaengert then 12 else 6)
-  if Datum.lt tag beginn then nein
+  if Datum.lt beginn ⟨2014, 1, 1⟩ then offen
+  else if Datum.lt tag beginn then nein
   else if Datum.lt tag ende then ja
   else if tag = ende then offen
   else nein
@@ -581,7 +605,9 @@ example : fortbildungNichtEntgegenW ⟨2026, 3, 1⟩ musterAusland = ja ∧
     fortbildungNichtEntgegenW ⟨2026, 3, 1⟩ { musterAusland with grundwissen := false } = nein ∧
     fortbildungNichtEntgegenW ⟨2026, 8, 31⟩ { musterAusland with fruehereEnde := some ⟨2021, 9, 1⟩ } = nein ∧
     fortbildungNichtEntgegenW ⟨2026, 9, 1⟩ { musterAusland with fruehereEnde := some ⟨2021, 9, 1⟩ } = offen ∧
-    fortbildungNichtEntgegenW ⟨2026, 9, 2⟩ { musterAusland with fruehereEnde := some ⟨2021, 9, 1⟩ } = ja := by
+    fortbildungNichtEntgegenW ⟨2026, 9, 2⟩ { musterAusland with fruehereEnde := some ⟨2021, 9, 1⟩ } = ja ∧
+    fortbildungNichtEntgegenW ⟨2013, 12, 31⟩ musterAusland = offen ∧
+    fortbildungLaeuftW ⟨2013, 12, 31⟩ false ⟨2014, 1, 2⟩ = offen := by
   decide +kernel
 
 example : fortbildungLaeuftW ⟨2026, 3, 1⟩ false ⟨2026, 8, 31⟩ = ja ∧ fortbildungLaeuftW ⟨2026, 3, 1⟩ false ⟨2026, 9, 1⟩ = offen ∧
@@ -594,31 +620,36 @@ example : fortbildungLaeuftW ⟨2026, 3, 1⟩ false ⟨2026, 8, 31⟩ = ja ∧ f
 /-- @key 20002351/p46/abs1/z2
 @key 20002351/p46/abs1/z3
 
-§ 46 Abs 1 Z 2 und 3: Strafregisterbescheinigung und ärztliches Zeugnis sind bei der Meldung nicht älter als drei Monate. -/
-def nachweisAktuell (ausgestellt meldung : Datum) : Bool :=
-  Datum.le meldung (ausgestellt.plusMonate 3)
+§ 46 Abs 1 Z 2 und 3: Strafregisterbescheinigung und ärztliches Zeugnis sind bei der Meldung nicht älter als drei Monate.
+Meldung vor dem 1. 1. 2014: `offen`. -/
+def nachweisAktuell (ausgestellt meldung : Datum) : Wertung :=
+  if Datum.lt meldung ⟨2014, 1, 1⟩ then offen else ofBool (Datum.le meldung (ausgestellt.plusMonate 3))
 
-example : nachweisAktuell ⟨2027, 1, 15⟩ ⟨2027, 4, 15⟩ = true ∧ nachweisAktuell ⟨2027, 1, 15⟩ ⟨2027, 4, 16⟩ = false ∧
-    nachweisAktuell ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ = true ∧ nachweisAktuell ⟨2026, 11, 30⟩ ⟨2027, 3, 1⟩ = false := by decide +kernel
+example : nachweisAktuell ⟨2027, 1, 15⟩ ⟨2027, 4, 15⟩ = ja ∧ nachweisAktuell ⟨2027, 1, 15⟩ ⟨2027, 4, 16⟩ = nein ∧
+    nachweisAktuell ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ = ja ∧ nachweisAktuell ⟨2026, 11, 30⟩ ⟨2027, 3, 1⟩ = nein ∧
+    nachweisAktuell ⟨2013, 12, 1⟩ ⟨2013, 12, 31⟩ = offen := by decide +kernel
 
 /-- @key 20002351/p46/abs2
 
 § 46 Abs 2: Läuft am `tag` noch die Frist von drei Monaten, in der die Bezirksverwaltungsbehörde untersagen muss, wenn
-Voraussetzungen fehlen? Verschiebung am freien Tag und Frühjahr 2020 `offen`. -/
+Voraussetzungen fehlen? Verschiebung am freien Tag und Frühjahr 2020 `offen`; Meldung vor dem 1. 1. 2014 `offen`. -/
 def untersagungsfristLaeuftW (meldung tag : Datum) : Wertung :=
-  behoerdenfrist meldung (meldung.plusMonate 3) tag
+  if Datum.lt meldung ⟨2014, 1, 1⟩ then offen else behoerdenfrist meldung (meldung.plusMonate 3) tag
 
 example : untersagungsfristLaeuftW ⟨2027, 2, 10⟩ ⟨2027, 5, 10⟩ = ja ∧ untersagungsfristLaeuftW ⟨2027, 2, 10⟩ ⟨2027, 5, 11⟩ = nein := by
   decide +kernel
 
 /-- @key 20002351/p46/abs4
 
-§ 46 Abs 4: ein oder höchstens zwei Berufssitze; für vorübergehende Dienstleistungen nach § 46a braucht es keinen. -/
-def berufssitzeZulaessig (voruebergehend : Bool) (anzahl : Nat) : Bool :=
-  decide (anzahl ≤ 2) && (voruebergehend || decide (1 ≤ anzahl))
+§ 46 Abs 4: ein oder höchstens zwei Berufssitze; für vorübergehende Dienstleistungen nach § 46a braucht es keinen.
+Vor dem 1. 1. 2014 `offen`. -/
+def berufssitzeZulaessig (stichtag : Datum) (voruebergehend : Bool) (anzahl : Nat) : Wertung :=
+  if Datum.lt stichtag ⟨2014, 1, 1⟩ then offen
+  else ofBool (decide (anzahl ≤ 2) && (voruebergehend || decide (1 ≤ anzahl)))
 
-example : berufssitzeZulaessig false 0 = false ∧ berufssitzeZulaessig false 1 = true ∧ berufssitzeZulaessig false 2 = true ∧
-    berufssitzeZulaessig false 3 = false ∧ berufssitzeZulaessig true 0 = true := by decide
+example : berufssitzeZulaessig ⟨2026, 12, 30⟩ false 0 = nein ∧ berufssitzeZulaessig ⟨2026, 12, 30⟩ false 1 = ja ∧
+    berufssitzeZulaessig ⟨2026, 12, 30⟩ false 2 = ja ∧ berufssitzeZulaessig ⟨2026, 12, 30⟩ false 3 = nein ∧
+    berufssitzeZulaessig ⟨2026, 12, 30⟩ true 0 = ja ∧ berufssitzeZulaessig ⟨2013, 12, 31⟩ false 1 = offen := by decide
 
 /-- @key 20002351/p45
 
@@ -638,13 +669,15 @@ inductive Form where
   | sonstiges
   deriving DecidableEq, Repr
 
-/-- § 45: Steht § 45 der Form nicht entgegen? -/
-def formZulaessig : Form → Bool
-  | .sonstiges => false
-  | _ => true
+/-- § 45: Steht § 45 der Form nicht entgegen? Vor dem 3. 8. 2017 `offen`. -/
+def formZulaessig (stichtag : Datum) (f : Form) : Wertung :=
+  if Datum.lt stichtag ⟨2017, 8, 3⟩ then offen
+  else match f with
+    | .sonstiges => nein
+    | _ => ja
 
-example : formZulaessig .freiberuflich = true ∧ formZulaessig .dienstPhysiotherapeut = true ∧ formZulaessig .sonstiges = false := by
-  decide
+example : formZulaessig ⟨2026, 12, 30⟩ .freiberuflich = ja ∧ formZulaessig ⟨2026, 12, 30⟩ .dienstPhysiotherapeut = ja ∧
+    formZulaessig ⟨2026, 12, 30⟩ .sonstiges = nein ∧ formZulaessig ⟨2017, 8, 2⟩ .freiberuflich = offen := by decide
 
 /-- @key 20002351/p46/abs4
 
@@ -655,7 +688,7 @@ def heilmasseureAnstellenW (freiberuflich : Bool) : Wertung := if freiberuflich 
 /-- Rechtsprechungssatz (VfGH G22/2024): Die freiberufliche Ausübung ist eine erlaubte Form nach § 45, umfasst aber nicht
 das Anstellen von Heilmasseuren. -/
 theorem freiberuflich_ohne_angestellte_heilmasseure :
-    formZulaessig .freiberuflich = true ∧ heilmasseureAnstellenW true = nein := by decide
+    formZulaessig ⟨2026, 12, 30⟩ .freiberuflich = ja ∧ heilmasseureAnstellenW true = nein := by decide
 
 example : heilmasseureAnstellenW false = offen := by decide
 
@@ -675,22 +708,30 @@ structure Dienstleister where
 /-- @key 20002351/p46a/abs1
 @key 20002351/p46a/abs2
 
-Stehen Abs 1 und 2 der vorübergehenden Dienstleistung nicht entgegen? -/
-def dienstleisterNichtEntgegen (p : Dienstleister) : Bool :=
-  p.ewrOderSchweiz && p.rechtmaessigImAusland && (!p.aufenthaltNoetig || p.meldungMitUrkunden)
+Stehen Abs 1 und 2 der vorübergehenden Dienstleistung nicht entgegen? Vor dem 18. 1. 2016 `offen`. -/
+def dienstleisterNichtEntgegen (stichtag : Datum) (p : Dienstleister) : Wertung :=
+  if Datum.lt stichtag ⟨2016, 1, 18⟩ then offen
+  else ofBool (p.ewrOderSchweiz && p.rechtmaessigImAusland && (!p.aufenthaltNoetig || p.meldungMitUrkunden))
 
-example : dienstleisterNichtEntgegen ⟨true, true, true, true⟩ = true ∧ dienstleisterNichtEntgegen ⟨true, true, true, false⟩ = false ∧
-    dienstleisterNichtEntgegen ⟨true, true, false, false⟩ = true ∧ dienstleisterNichtEntgegen ⟨false, true, false, true⟩ = false ∧
-    dienstleisterNichtEntgegen ⟨true, false, false, true⟩ = false := by decide
+example : dienstleisterNichtEntgegen ⟨2026, 12, 30⟩ ⟨true, true, true, true⟩ = ja ∧
+    dienstleisterNichtEntgegen ⟨2026, 12, 30⟩ ⟨true, true, true, false⟩ = nein ∧
+    dienstleisterNichtEntgegen ⟨2026, 12, 30⟩ ⟨true, true, false, false⟩ = ja ∧
+    dienstleisterNichtEntgegen ⟨2026, 12, 30⟩ ⟨false, true, false, true⟩ = nein ∧
+    dienstleisterNichtEntgegen ⟨2026, 12, 30⟩ ⟨true, false, false, true⟩ = nein ∧
+    dienstleisterNichtEntgegen ⟨2016, 1, 17⟩ ⟨true, true, true, true⟩ = offen := by decide
 
 /-- @key 20002351/p46a/abs9
 
 § 46a Abs 9: Die Bescheinigung für die Dienstleistung im Ausland ist auf Antrag auszustellen, wenn der Beruf in Österreich
-rechtmäßig ausgeübt wird und die Berechtigung nicht entzogen ist. -/
-def bescheinigungAuszustellen (antrag rechtmaessig entzogen : Bool) : Bool := antrag && rechtmaessig && !entzogen
+rechtmäßig ausgeübt wird und die Berechtigung nicht entzogen ist. Vor dem 18. 1. 2016 `offen`. -/
+def bescheinigungAuszustellen (stichtag : Datum) (antrag rechtmaessig entzogen : Bool) : Wertung :=
+  if Datum.lt stichtag ⟨2016, 1, 18⟩ then offen else ofBool (antrag && rechtmaessig && !entzogen)
 
-example : bescheinigungAuszustellen true true false = true ∧ bescheinigungAuszustellen true true true = false ∧
-    bescheinigungAuszustellen true false false = false ∧ bescheinigungAuszustellen false true false = false := by decide
+example : bescheinigungAuszustellen ⟨2026, 12, 30⟩ true true false = ja ∧
+    bescheinigungAuszustellen ⟨2026, 12, 30⟩ true true true = nein ∧
+    bescheinigungAuszustellen ⟨2026, 12, 30⟩ true false false = nein ∧
+    bescheinigungAuszustellen ⟨2026, 12, 30⟩ false true false = nein ∧
+    bescheinigungAuszustellen ⟨2016, 1, 17⟩ true true false = offen := by decide
 
 /-- Die Entscheidung des Landeshauptmanns über die Nachprüfung nach § 46a Abs 4. -/
 inductive Nachpruefung where
