@@ -1,0 +1,2 @@
+## Wohnen
+| Den Zuschuss für einen Stromspeicher beantragen (Förderung nach dem Erneuerbaren-Ausbau-Gesetz ab 2027) | 12 Monate | Inbetriebnahme des Speichers | rückt nicht | Danach gibt es keinen Zuschuss; für Speicher ab 1. November 2026 bis zur Förderverordnung 2027 gilt eine eigene Frist von 3 Monaten ab dem Start der elektronischen Anträge | [§ 56a EAG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283150/NOR40283150.html) · [Modell](AustrianLawLean/EAG/Investitionszuschuss.lean) |
