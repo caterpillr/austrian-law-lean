@@ -1,0 +1,27 @@
+digraph "Wahlkarte: nicht ins Wahllokal" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Wahlkarte: nicht ins Wahllokal"; labelloc=t; fontname="Helvetica";
+  "ausland" [label="Sind Sie am Wahltag\nim Ausland?", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.antragRechtzeitig", tooltip="Sind Sie am Wahltag im Ausland?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html", fillcolor="#dbe9f7"];
+  "einrichtung" [label="Sind Sie in einem Spital,\nPflegeheim, Wohnheim oder\nin Haft?", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.anspruch", tooltip="Sind Sie in einem Spital, Pflegeheim, Wohnheim oder in Haft?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250854/NOR40250854.html", fillcolor="#f2f2f2"];
+  "anstaltslokal" [label="Gibt es dort ein eigenes\nWahllokal (besonderer\nSprengel)?", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.anspruch", tooltip="Gibt es dort ein eigenes Wahllokal (besonderer Sprengel)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250854/NOR40250854.html", fillcolor="#f2f2f2"];
+  "gebunden" [label="Können Sie wegen Krankheit,\nAlter oder Behinderung nicht\nins Wahllokal?", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.anspruch", tooltip="Können Sie wegen Krankheit, Alter oder Behinderung nicht ins Wahllokal?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250833/NOR40250833.html", fillcolor="#f2f2f2"];
+  "o-ausland" [label="Wahlkarte beantragen,\nauch bei der Botschaft.\nStimme: Briefwahl, Ankunft\nWahltag 17 Uhr (Bild 5).\nAuslandsösterreicher:\nDauerantrag möglich.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.antragRechtzeitig", tooltip="Wahlkarte beantragen, auch bei der Botschaft. Stimme: Briefwahl, Ankunft Wahltag 17 Uhr (Bild 5). Auslandsösterreicher: Dauerantrag möglich.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html", fillcolor="#d0d0d0", peripheries=2];
+  "o-anstalt" [label="Dort wählen. Mobile\nmüssen dorthin. Wer im\nVerzeichnis einer anderen\nGemeinde steht, braucht\neine Wahlkarte (Bild 2).", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.anspruch", tooltip="Dort wählen. Mobile müssen dorthin. Wer im Verzeichnis einer anderen Gemeinde steht, braucht eine Wahlkarte (Bild 2).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250854/NOR40250854.html", fillcolor="#d0d0d0", peripheries=2];
+  "o-fragen" [label="Offen: Leitung und Gemeinde\nfragen. Sonst Wahlkarte\nbeantragen (Bild 2) und\num Besuch der besonderen\nWahlbehörde ersuchen.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.anspruch", tooltip="Offen: Leitung und Gemeinde fragen. Sonst Wahlkarte beantragen (Bild 2) und um Besuch der besonderen Wahlbehörde ersuchen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250854/NOR40250854.html", fillcolor="#d0d0d0", peripheries=2];
+  "o-besuch" [label="Wahlkarte beantragen und\num Besuch der besonderen\nWahlbehörde ersuchen\n(Räume genau angeben),\nauch nachträglich bis\nFreitag, 12 Uhr. Oder\nBriefwahl.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.anspruch", tooltip="Wahlkarte beantragen und um Besuch der besonderen Wahlbehörde ersuchen (Räume genau angeben), auch nachträglich bis Freitag, 12 Uhr. Oder Briefwahl.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250833/NOR40250833.html", fillcolor="#d0d0d0", peripheries=2];
+  "o-gewoehnlich" [label="Wahlkarte wie\nüblich: Bild 1 und 2.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.anspruch", tooltip="Wahlkarte wie üblich: Bild 1 und 2.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250834/NOR40250834.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausland" -> "o-ausland" [label="ja"];
+  "ausland" -> "einrichtung" [label="nein"];
+  "einrichtung" -> "anstaltslokal" [label="ja"];
+  "anstaltslokal" -> "o-anstalt" [label="ja"];
+  "anstaltslokal" -> "o-fragen" [label="nein"];
+  "anstaltslokal" -> "o-fragen" [label="unklar"];
+  "einrichtung" -> "gebunden" [label="nein"];
+  "gebunden" -> "o-besuch" [label="ja"];
+  "gebunden" -> "o-gewoehnlich" [label="nein"];
+  "gebunden" -> "o-besuch" [label="unklar"];
+  "einrichtung" -> "o-fragen" [label="unklar"];
+  "ausland" -> "o-ausland" [label="unklar"];
+}

@@ -576,8 +576,8 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
     Module vorhanden.
 
   **P. Wahlen und Versammlung**
-  - [ ] Wahlkarte: Wie bekomme ich sie, und bis wann muss sie zurück? (`Wahlen.Wahlkarte`, Landtags- und Gemeinderatswahlen).
-    Module vorhanden; Nationalratswahl beim Bau ergänzen. Passt zu den vorhandenen Wahlbäumen.
+  - [x] Wahlkarte: Wie bekomme ich sie, und bis wann muss sie zurück? Fünf Bilder zur Nationalratswahl (`NRWO.DiagrammWahlkarte`,
+    Seite `site/wahlkarte-diagramm.md`); Landtags- und Gemeinderatswahlen als Tabelle (`Wahlen.Wahlkarte`).
   - [ ] Demonstration: Muss ich anmelden, darf sie untersagt werden? §§ 2, 6 VersG (`VersG.Anzeige`, `Untersagung`). Module
     vorhanden; die Untersagungsgründe sind Wertungen.
 

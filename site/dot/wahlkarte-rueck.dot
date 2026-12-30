@@ -1,0 +1,27 @@
+digraph "Wahlkarte: zurück oder ins Wahllokal" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Wahlkarte: zurück oder ins Wahllokal"; labelloc=t; fontname="Helvetica";
+  "lokal" [label="Wollen Sie am Wahltag im\nWahllokal wählen (Karte noch\nnicht benützt)?", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.rechtzeitig", tooltip="Wollen Sie am Wahltag im Wahllokal wählen (Karte noch nicht benützt)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250851/NOR40250851.html", fillcolor="#dbe9f7"];
+  "fertig" [label="Ist die Karte ausgefüllt,\nunterschrieben und zugeklebt?", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.rechtzeitig", tooltip="Ist die Karte ausgefüllt, unterschrieben und zugeklebt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250843/NOR40250843.html", fillcolor="#f2f2f2"];
+  "botschaft" [label="Sind Sie im Ausland und geben\nsie bei Botschaft, Konsulat\noder Truppe ab?", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.weiterleitungPflicht", tooltip="Sind Sie im Ausland und geben sie bei Botschaft, Konsulat oder Truppe ab?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250843/NOR40250843.html", fillcolor="#f2f2f2"];
+  "post" [label="Geht die Karte noch vor dem\nTag vor der Wahl, 9 Uhr, in\nÖsterreich zur Post?", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.postZusage", tooltip="Geht die Karte noch vor dem Tag vor der Wahl, 9 Uhr, in Österreich zur Post?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250843/NOR40250843.html", fillcolor="#f2f2f2"];
+  "r-lokal" [label="Karte unbenützt und\nAusweis mitnehmen. In\njedem Wahllokal für\nKartenwähler, während\nder Öffnungszeit.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.rechtzeitig", tooltip="Karte unbenützt und Ausweis mitnehmen. In jedem Wahllokal für Kartenwähler, während der Öffnungszeit.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250851/NOR40250851.html", fillcolor="#d0d0d0", peripheries=2];
+  "r-botschaft" [label="Bis zum 6. Tag vor dem\nWahltag dort abgeben\n(außerhalb EWR und\nSchweiz: 9. Tag). Später\nnicht sicher rechtzeitig.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.weiterleitungPflicht", tooltip="Bis zum 6. Tag vor dem Wahltag dort abgeben (außerhalb EWR und Schweiz: 9. Tag). Später nicht sicher rechtzeitig.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250843/NOR40250843.html", fillcolor="#d0d0d0", peripheries=2];
+  "r-post" [label="Absenden. Es zählt das\nEinlangen: am Wahltag\nbis 17 Uhr bei der\nBezirkswahlbehörde, nicht\nder Poststempel.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.postZusage", tooltip="Absenden. Es zählt das Einlangen: am Wahltag bis 17 Uhr bei der Bezirkswahlbehörde, nicht der Poststempel.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250843/NOR40250843.html", fillcolor="#d0d0d0", peripheries=2];
+  "r-abgeben" [label="Am Wahltag selbst oder\ndurch jemanden abgeben:\nim Wahllokal (Öffnungs-\nzeit) oder bei der\nBezirkswahlbehörde\nbis 17 Uhr.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.rechtzeitig", tooltip="Am Wahltag selbst oder durch jemanden abgeben: im Wahllokal (Öffnungs- zeit) oder bei der Bezirkswahlbehörde bis 17 Uhr.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250843/NOR40250843.html", fillcolor="#d0d0d0", peripheries=2];
+  "r-unfertig" [label="Erst Stimmzettel ins\nKuvert, Kuvert in die\nKarte, unterschreiben,\nzukleben. Ohne das ist\ndie Stimme ungültig.", URL="docs/AustrianLawLean/NRWO/Wahlkarte.html#AustrianLawLean.NRWO.Wahlkarte.rechtzeitig", tooltip="Erst Stimmzettel ins Kuvert, Kuvert in die Karte, unterschreiben, zukleben. Ohne das ist die Stimme ungültig.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40250843/NOR40250843.html", fillcolor="#d0d0d0", peripheries=2];
+  "lokal" -> "r-lokal" [label="ja"];
+  "lokal" -> "fertig" [label="nein"];
+  "fertig" -> "botschaft" [label="ja"];
+  "botschaft" -> "r-botschaft" [label="ja"];
+  "botschaft" -> "post" [label="nein"];
+  "post" -> "r-post" [label="ja"];
+  "post" -> "r-abgeben" [label="nein"];
+  "post" -> "r-abgeben" [label="unklar"];
+  "botschaft" -> "r-abgeben" [label="unklar"];
+  "fertig" -> "r-unfertig" [label="nein"];
+  "fertig" -> "r-unfertig" [label="unklar"];
+  "lokal" -> "r-unfertig" [label="unklar"];
+}
