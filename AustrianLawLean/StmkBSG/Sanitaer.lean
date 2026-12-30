@@ -17,9 +17,13 @@ Geltungsbeginn: Seit 1. Mai 2000 unverändert (das RIS führt keine Vorfassung).
 Landesbediensteten-Schutzgesetz (LSG); es ist nicht modelliert, daher `none`.
 
 Lesarten (das Gesetz sagt dazu nichts):
-* „regelmäßig“ ist eine Wertung und Eingabe (`regelmaessig : Wertung`, Voreinstellung `offen`): Wie oft eine Lage eintritt,
+* „regelmäßig“ ist eine Wertung und Eingabe (`regelmaessig : Wertung`): Wie oft eine Lage eintritt,
   entscheidet das Modell nicht.
 * „Arbeitsstätte“ ist die Einheit, für die die Zahlen gelten (Annahme).
+* § 22 steht unter der Überschrift ‚Sanitäre Vorkehrungen in Amtsgebäuden‘, Abs 3 nennt die Arbeitsstätte (§ 2 Abs 1 Z 5 erfasst
+  auch Orte im Freien). Gerechnet wird für eine Arbeitsstätte in einem Amtsgebäude (Lesart; `amtsgebaeude`), sonst `offen`.
+* § 64 kann die Anwendung anderer Paragraphen einschränken, § 22 nennt er nicht.
+* Die Bediensteten fallen unter das Gesetz (`Geltungsbereich.erfasst`).
 
 Umkehrschluss: Der Satz sagt: Bei mindestens fünf und fünf gleichzeitig Anwesenden ist getrennt. Er sagt nicht, dass bei
 weniger keine Trennung nötig ist; andere Pflichten (etwa die Ausstattung nach § 22 Abs 1 und 5) können sie verlangen. Darum
@@ -35,8 +39,7 @@ Für ein Datum vor dem 1. Mai 2000 gibt `geschlechtertrennung` `none` zurück.
 
 * **Beide Schwellen gelten getrennt:** Vier Männer und acht Frauen lösen die Pflicht nicht aus; die Schwelle gilt für jedes
   Geschlecht (`5 ≤ maenner` und `5 ≤ frauen`).
-* **Nur die Regelmäßigkeit macht den Satz wirksam:** Gleichzeitige Anwesenheit an einem einzelnen Tag genügt nicht, sofern
-  „regelmäßig“ nicht als `ja` eingegeben wird.
+* **Eine einmalige Anwesenheit genügt im Modell nicht:** Neben den beiden Zahlen muss die Wertung „regelmäßig“ `ja` sein.
 
 ## Nicht modelliert
 
@@ -58,19 +61,22 @@ mindestens fünf männliche und mindestens fünf weibliche Bedienstete gleichzei
 nur hinreichend. `none` vor dem 1. Mai 2000.
 
 @key 20000224/p22/abs3 -/
-def geschlechtertrennung (stichtag : Datum) (maenner frauen : Nat) (regelmaessig : Wertung.Wertung) : Option Wertung.Wertung :=
+def geschlechtertrennung (stichtag : Datum) (amtsgebaeude : Bool) (maenner frauen : Nat) (regelmaessig : Wertung.Wertung) : Option Wertung.Wertung :=
   if Datum.lt stichtag geltungsbeginn then none
   else match regelmaessig with
-    | .ja => if 5 ≤ maenner && 5 ≤ frauen then some .ja else some .offen
+    | .ja => if amtsgebaeude && decide (5 ≤ maenner) && decide (5 ≤ frauen) then some .ja else some .offen
     | _ => some .offen
 
-example : geschlechtertrennung ⟨2026, 12, 31⟩ 5 5 .ja = some .ja ∧ geschlechtertrennung ⟨2026, 12, 31⟩ 5 4 .ja = some .offen := by
+example : geschlechtertrennung ⟨2026, 12, 31⟩ true 5 5 .ja = some .ja ∧ geschlechtertrennung ⟨2026, 12, 31⟩ true 5 4 .ja = some .offen := by
   decide
 
-example : geschlechtertrennung ⟨2026, 12, 31⟩ 12 9 .offen = some .offen ∧ geschlechtertrennung ⟨2026, 12, 31⟩ 9 12 .nein = some .offen := by
+example : geschlechtertrennung ⟨2026, 12, 31⟩ true 12 9 .offen = some .offen ∧ geschlechtertrennung ⟨2026, 12, 31⟩ true 9 12 .nein = some .offen := by
   decide
 
-example : geschlechtertrennung ⟨1999, 12, 31⟩ 6 6 .ja = none := by
+example : geschlechtertrennung ⟨2026, 12, 31⟩ false 6 6 .ja = some .offen := by
+  decide
+
+example : geschlechtertrennung ⟨1999, 12, 31⟩ true 6 6 .ja = none := by
   decide
 
 end AustrianLawLean.StmkBSG.Sanitaer
