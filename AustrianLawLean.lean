@@ -6888,6 +6888,7 @@ import AustrianLawLean.UGB.BewertungGrundsaetze
 import AustrianLawLean.UGB.BilanzAnsatzInhalt
 import AustrianLawLean.UGB.BuchfuehrungInventar
 import AustrianLawLean.UGB.BuecherVorlageGericht
+import AustrianLawLean.UGB.DiagrammRuege
 import AustrianLawLean.UGB.DistanzfrachtZusammengesetzteReise
 import AustrianLawLean.UGB.EigenkapitalGuV
 import AustrianLawLean.UGB.EntgeltKontokorrent

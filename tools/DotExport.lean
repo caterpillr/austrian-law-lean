@@ -9,6 +9,7 @@ import AustrianLawLean.ZPO.DiagrammVerfahrensgang
 import AustrianLawLean.ZPO.DiagrammVerweise
 import AustrianLawLean.ZPO.DiagrammWiedereinsetzung
 import AustrianLawLean.SPG.DiagrammAusweis
+import AustrianLawLean.UGB.DiagrammRuege
 import AustrianLawLean.ORFBeitrG.DiagrammBeitrag
 import AustrianLawLean.KFG.DiagrammAutoimport
 import AustrianLawLean.GrEStG.DiagrammGrundstueck
@@ -226,6 +227,9 @@ def beispiele : List (String × Diagramm) :=
     ("urne-zuhause", Bestattung.Diagramm.diagramm),
     ("wahlen-gemeinde", Wahlen.DiagrammGemeinde.diagramm),
     ("polizeikontrolle", SPG.DiagrammAusweis.diagramm),
+    ("ware-ruegen", UGB.DiagrammRuege.diagramm),
+    ("ware-ruegen-spaet", UGB.DiagrammRuege.spaetDiagramm),
+    ("ware-aufbewahren", UGB.DiagrammRuege.aufbewahrenDiagramm),
     ("vorstrafe-eingang", TilgG.DiagrammTilgung.eingangDiagramm),
     ("vorstrafe-beginn", TilgG.DiagrammTilgung.beginnDiagramm),
     ("vorstrafe-dauer", TilgG.DiagrammTilgung.dauerDiagramm),

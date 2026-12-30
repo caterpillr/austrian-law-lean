@@ -1,0 +1,30 @@
+digraph "Beanstandete Ware: aufbewahren oder verkaufen?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Beanstandete Ware: aufbewahren oder verkaufen?"; labelloc=t; fontname="Helvetica";
+  "beide" [label="Haben beide Seiten das Geschäft\nfür ihr Unternehmen gemacht?", URL="docs/AustrianLawLean/UGB/RuegeAliudAufbewahrung.html#AustrianLawLean.UGB.RuegeAliudAufbewahrung.aufbewahrungspflicht", tooltip="Haben beide Seiten das Geschäft für ihr Unternehmen gemacht?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40069984/NOR40069984.html", fillcolor="#dbe9f7"];
+  "ort" [label="Wurde Ihnen die Ware von\neinem anderen Ort geschickt?", URL="docs/AustrianLawLean/UGB/RuegeAliudAufbewahrung.html#AustrianLawLean.UGB.RuegeAliudAufbewahrung.aufbewahrungspflicht", tooltip="Wurde Ihnen die Ware von einem anderen Ort geschickt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40069984/NOR40069984.html", fillcolor="#f2f2f2"];
+  "beanstandet" [label="Beanstanden Sie die Ware\n(etwa wegen eines Mangels)?", URL="docs/AustrianLawLean/UGB/RuegeAliudAufbewahrung.html#AustrianLawLean.UGB.RuegeAliudAufbewahrung.aufbewahrungspflicht", tooltip="Beanstanden Sie die Ware (etwa wegen eines Mangels)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40069984/NOR40069984.html", fillcolor="#f2f2f2"];
+  "verderb" [label="Droht die Ware zu verderben\nund muss sofort\ngehandelt werden?", URL="docs/AustrianLawLean/UGB/RuegeAliudAufbewahrung.html#AustrianLawLean.UGB.RuegeAliudAufbewahrung.notverkaufBefugt", tooltip="Droht die Ware zu verderben und muss sofort gehandelt werden?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40069984/NOR40069984.html", fillcolor="#f2f2f2"];
+  "weg" [label="Versteigerung, oder freihändig\nzum laufenden Börsen- oder\nMarktpreis, durch befugten\nUnternehmer?", URL="docs/AustrianLawLean/UGB/RuegeAliudAufbewahrung.html#AustrianLawLean.UGB.RuegeAliudAufbewahrung.notverkaufBefugt", tooltip="Versteigerung, oder freihändig zum laufenden Börsen- oder Marktpreis, durch befugten Unternehmer?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40069984/NOR40069984.html", fillcolor="#f2f2f2"];
+  "b-verkaufen" [label="Sie dürfen die Ware\nverkaufen lassen (§ 373).\nEine Androhung braucht es\nwegen des Verderbs nicht.", URL="docs/AustrianLawLean/UGB/RuegeAliudAufbewahrung.html#AustrianLawLean.UGB.RuegeAliudAufbewahrung.notverkaufBefugt", tooltip="Sie dürfen die Ware verkaufen lassen (§ 373). Eine Androhung braucht es wegen des Verderbs nicht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40069984/NOR40069984.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-aufbewahren" [label="Bewahren Sie die Ware\neinstweilen auf oder sorgen\nSie dafür.", URL="docs/AustrianLawLean/UGB/RuegeAliudAufbewahrung.html#AustrianLawLean.UGB.RuegeAliudAufbewahrung.aufbewahrungspflicht", tooltip="Bewahren Sie die Ware einstweilen auf oder sorgen Sie dafür.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40069984/NOR40069984.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-verkaufoffen" [label="Offen: Bewahren Sie die Ware\nauf. Einen Notverkauf\nerlaubt § 379 nur bei\ndrohendem Verderb, auf dem\nvorgeschriebenen Weg.", URL="docs/AustrianLawLean/UGB/RuegeAliudAufbewahrung.html#AustrianLawLean.UGB.RuegeAliudAufbewahrung.notverkaufBefugt", tooltip="Offen: Bewahren Sie die Ware auf. Einen Notverkauf erlaubt § 379 nur bei drohendem Verderb, auf dem vorgeschriebenen Weg.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40069984/NOR40069984.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-nichtgeregelt" [label="§ 379 verlangt hier nichts.\nLassen Sie die Ware trotzdem\nnicht verkommen.", URL="docs/AustrianLawLean/UGB/RuegeAliudAufbewahrung.html#AustrianLawLean.UGB.RuegeAliudAufbewahrung.aufbewahrungspflicht", tooltip="§ 379 verlangt hier nichts. Lassen Sie die Ware trotzdem nicht verkommen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40069984/NOR40069984.html", fillcolor="#d0d0d0", peripheries=2];
+  "beide" -> "ort" [label="ja"];
+  "ort" -> "beanstandet" [label="ja"];
+  "beanstandet" -> "verderb" [label="ja"];
+  "verderb" -> "weg" [label="ja"];
+  "weg" -> "b-verkaufen" [label="ja"];
+  "weg" -> "b-aufbewahren" [label="nein"];
+  "weg" -> "b-verkaufoffen" [label="unklar"];
+  "verderb" -> "b-aufbewahren" [label="nein"];
+  "verderb" -> "b-verkaufoffen" [label="unklar"];
+  "beanstandet" -> "b-nichtgeregelt" [label="nein"];
+  "beanstandet" -> "verderb" [label="unklar"];
+  "ort" -> "b-nichtgeregelt" [label="nein"];
+  "ort" -> "beanstandet" [label="unklar"];
+  "beide" -> "b-nichtgeregelt" [label="nein"];
+  "beide" -> "ort" [label="unklar"];
+}
