@@ -29,13 +29,16 @@ keine Aussage. Übergangsbestimmungen enthält die Verordnung nicht; wann die Vo
 ## Annahmen und Lesarten
 
 1. **„ersetzt“** bedeutet, dass die genannte Teilnahme oder Prüfung nicht mehr nötig ist. Die weiteren Zulassungsvoraussetzungen bleiben.
-2. **§ 34 Abs 2 Satz 2** (Freeride-Kurs) und **§ 35 Abs 3** (Freeride-Nachweis): Ohne den Nachweis, dass die Ausbildung den Freeridekurs beinhaltet
+2. **§ 34 Abs 2 Satz 1** gilt auch für die Schiführerausbildung der Diplomschilehrer (Anwendung). **§ 34 Abs 2 Satz 2** (Freeride-Kurs) und **§ 35 Abs 3** (Freeride-Nachweis): Ohne den Nachweis, dass die Ausbildung den Freeridekurs beinhaltet
    hat, ersetzt die Ausbildung den Freeridekurs nicht. Bei § 35 Abs 3 lässt der Satzbau offen, ob die Bedingung nur den Teil „Freeriden“ oder die
    ganze Aufzählung trifft: dort sind die anderen Teile ohne den Nachweis `offen`.
 3. **§ 36 Abs 3** ist eine Kann-Anerkennung („können … anerkannt werden“): sind die Voraussetzungen erfüllt, `offen`; fehlt eine, `nein`.
 4. **§ 41 Abs 2** verweist auf die in ‚§ 27f‘ festgelegten Ausbildungsziele (als §§ 27 und folgende gelesen); der Nachweis durch die
    Ergänzungsprüfung ist Eingabe.
-5. **Nicht geregelt** (`none`): eine Vorbildung, die für die Leistung nirgends genannt ist.
+5. **Ersetzt das Ganze, so auch die Teile** (§ 34 Abs 1 und 3, § 35 Abs 1 und 4): einzelne Kurse und Prüfungsteile (Anwendung).
+6. **Instruktoren:** §§ 38 Abs 2 und 39 Abs 1 (Lehrauftritt) nennen Instruktoren und Trainer nach der Verordnung über die Bundessportakademien,
+   §§ 39 Abs 2 und 3 Instruktoren nach der Verordnung über die Lehrpläne für Leibeserzieher und Sportlehrer: zwei verschiedene Abschlüsse.
+7. **Nicht geregelt** (`none`): eine Vorbildung, die für die Leistung nirgends genannt ist.
 
 ## Nicht modelliert
 
@@ -60,7 +63,7 @@ inductive Vorbildung where
   | bspaBergfuehrer
   /-- Schiführerausbildung nach dem Steiermärkischen Schischulgesetz 1997 (§ 34 Abs 2 Satz 1). -/
   | stmkSchifuehrer
-  /-- Schiführerausbildung für Diplomschilehrer nach diesem Gesetz (§ 34 Abs 2 Satz 2, § 35 Abs 3). -/
+  /-- Schiführerausbildung für Diplomschilehrer nach dem Steiermärkischen Schischulgesetz 1997 (§ 34 Abs 2 Satz 2, § 35 Abs 3). -/
   | stmkDiplomschilehrer
   /-- Diplomschilehrerausbildung nach dem Schischulgesetz (§ 35 Abs 2). -/
   | diplomschilehrer
@@ -85,23 +88,28 @@ structure Nachweise34 where
 
 /-- §§ 34 und 35: ersetzt die Vorbildung die Leistung? `none`: nicht geregelt. -/
 def ersetztBergfuehrer (n : Nachweise34) : Vorbildung → Teil → Option Wertung
-  | .bspaBergfuehrer, .ganzeAusbildung => some .ja
-  | .bspaBergfuehrer, .ganzePruefung => some .ja
+  | .bspaBergfuehrer, t => match t with
+    | .schisportlicherAufnahmeteil => none
+    | _ => some .ja
   | .stmkSchifuehrer, t => match t with
     | .schisportlicherAufnahmeteil | .kursSchitouren | .kursSchitechnik1 | .kursSchitechnik2 => some .ja
     | _ => none
   | .stmkDiplomschilehrer, t => match t with
+    | .schisportlicherAufnahmeteil | .kursSchitouren | .kursSchitechnik1 | .kursSchitechnik2 => some .ja
     | .kursFreeriden => some (if n.freerideEnthalten then .ja else .nein)
     | .pruefungFreeriden => some (if n.freerideEnthalten then .ja else .nein)
-    | .schisportlicherAufnahmeteil | .pruefungSchitouren | .pruefungSchitechnik1 | .pruefungSchitechnik2 =>
+    | .pruefungSchitouren | .pruefungSchitechnik1 | .pruefungSchitechnik2 =>
       some (if n.freerideEnthalten then .ja else .offen)
     | _ => none
   | .diplomschilehrer, t => match t with
     | .schisportlicherAufnahmeteil | .pruefungSchitechnik1 | .pruefungSchitechnik2 => some .ja
     | _ => none
-  | .ivbv, .ganzeAusbildung => some (if n.alleWinterSommer then .ja else .nein)
-  | .ivbv, .ganzePruefung => some (if n.alleWinterSommer && n.staatlicheInstitution then .ja else .nein)
-  | _, _ => none
+  | .ivbv, t => match t with
+    | .schisportlicherAufnahmeteil => none
+    | .ganzeAusbildung | .kursSchitouren | .kursSchitechnik1 | .kursSchitechnik2 | .kursFreeriden =>
+      some (if n.alleWinterSommer then .ja else .nein)
+    | .ganzePruefung | .pruefungSchitouren | .pruefungSchitechnik1 | .pruefungSchitechnik2 | .pruefungFreeriden =>
+      some (if n.alleWinterSommer && n.staatlicheInstitution then .ja else .nein)
 
 /-- § 34 und § 35 mit Stichtag: vor dem 13. November 2023 keine Aussage. -/
 def ersetztBergfuehrerAm (stichtag : Datum) (n : Nachweise34) (v : Vorbildung) (t : Teil) : Option Wertung :=
@@ -153,8 +161,10 @@ def canyoningPruefungErsetzt : CanyoningPruefungsweg → Wertung
 inductive SkVorbildung where
   /-- Lehrgang Berg- und Schiführer nach dem Bundessportakademiengesetz (§ 38 Abs 1; Abschlussprüfung § 39 Abs 1). -/
   | bspaBergfuehrer (lehrplanAb2018 : Bool)
-  /-- Instruktor bzw. Trainer für Sportklettern (§ 38 Abs 2, § 39 Abs 2). -/
-  | instruktorSportklettern
+  /-- Instruktor bzw. Trainer für Sportklettern nach der Verordnung über die Bundessportakademien (§ 38 Abs 2). -/
+  | instruktorBspa
+  /-- Instruktor für Sportklettern nach der Verordnung über die Lehrpläne für Leibeserzieher und Sportlehrer (§ 39 Abs 2). -/
+  | instruktorLeibeserzieher
   /-- Sportkletterlehrerausbildung bzw. -prüfung nach der Regelung der Internationalen Vereinigung der Bergführerverbände (§ 38 Abs 3, § 39 Abs 4). -/
   | ivbvSportklettern (staatlichAnerkannt : Bool)
   /-- Prüfung zum Berg- und Schiführer nach der Regelung der Internationalen Vereinigung der Bergführerverbände (§ 39 Abs 3). -/
@@ -164,8 +174,10 @@ inductive SkVorbildung where
 /-- Die Folge der Anerkennung: ganz, mit Zusatz oder gar nicht geregelt. -/
 inductive Ersatz where
   | ganz
-  /-- Ersetzt außer fünf Gegenstände (Berufskunde, Natur- und Umweltkunde, Ethik und Konfliktmanagement, Rettungstechniken, Erste Hilfe). -/
-  | ohneFuenfGegenstaende (ergaenzungspruefungKlettern lehrauftritt : Bool)
+  /-- Ersetzt außer vier Gegenstände (Berufskunde, Natur- und Umweltkunde, Ethik und Konfliktmanagement, Rettungstechniken und Erste Hilfe).
+  Bei der Ausbildung (§ 38 Abs 2) sind diese in einem dreitägigen Modul zu lernen; bei der Prüfung (§ 39 Abs 2) kommt die eintägige
+  Ergänzungsprüfung zum Kletterniveau dazu. -/
+  | ohneVierGegenstaende (ergaenzungspruefungKlettern : Bool)
   /-- Ersetzt, wenn eine eintägige Ergänzungsprüfung bestanden wird (Klettertechnik des § 21, gegebenenfalls Lehrauftritt). -/
   | mitErgaenzungspruefung (lehrauftritt : Bool)
   | nichtErsetzt
@@ -175,26 +187,27 @@ inductive Ersatz where
 /-- § 38: was die Ausbildung ersetzt. -/
 def skAusbildung : SkVorbildung → Ersatz
   | .bspaBergfuehrer _ => .ganz
-  | .instruktorSportklettern => .ohneFuenfGegenstaende false false
+  | .instruktorBspa => .ohneVierGegenstaende false
+  | .instruktorLeibeserzieher => .nichtGeregelt
   | .ivbvSportklettern _ => .ganz
   | .ivbvBergfuehrer => .nichtGeregelt
   | .anderesBundesland => .ganz
 
-/-- § 39: was die Prüfung ersetzt. `instruktorPruefung`: die Abschlussprüfung als Instruktor oder Trainer für Sportklettern ist nachgewiesen (dann
-entfällt der Lehrauftritt bei § 39 Abs 1 und 3). -/
-def skPruefung (v : SkVorbildung) (instruktorPruefung : Bool) : Ersatz :=
+/-- § 39: was die Prüfung ersetzt. `instruktorBspaPruefung` lässt den Lehrauftritt bei Abs 1 entfallen, `instruktorLeibPruefung` bei Abs 3. -/
+def skPruefung (v : SkVorbildung) (instruktorBspaPruefung instruktorLeibPruefung : Bool) : Ersatz :=
   match v with
-  | .bspaBergfuehrer ab2018 => if ab2018 then .ganz else .mitErgaenzungspruefung (!instruktorPruefung)
-  | .instruktorSportklettern => .ohneFuenfGegenstaende true false
-  | .ivbvBergfuehrer => .mitErgaenzungspruefung (!instruktorPruefung)
+  | .bspaBergfuehrer ab2018 => if ab2018 then .ganz else .mitErgaenzungspruefung (!instruktorBspaPruefung)
+  | .instruktorBspa => .nichtGeregelt
+  | .instruktorLeibeserzieher => .ohneVierGegenstaende true
+  | .ivbvBergfuehrer => .mitErgaenzungspruefung (!instruktorLeibPruefung)
   | .ivbvSportklettern s => if s then .ganz else .nichtErsetzt
   | .anderesBundesland => .ganz
 
-/-- **Satz (Ausbildung ist leichter anerkannt als Prüfung):** Wer die Berg- und Schiführerausbildung an der Bundessportakademie absolviert hat,
-braucht den Sportkletterlehrgang nie, die Sportkletterlehrerprüfung aber nur dann nicht ohne Weiteres, wenn der Lehrplan ab 1. Oktober 2018 galt. -/
-theorem stmk_bspa_ausbildung_ganz_pruefung_je_lehrplan (p i : Bool) :
-    skAusbildung (.bspaBergfuehrer p) = .ganz ∧ (skPruefung (.bspaBergfuehrer p) i = .ganz ↔ p = true) := by
-  cases p <;> cases i <;> decide
+/-- **Satz (Ausbildung und Prüfung an der Bundessportakademie):** Die Berg- und Schiführerausbildung ersetzt den Sportkletterlehrgang immer, die
+Abschlussprüfung die Sportkletterlehrerprüfung ohne Zusatz genau dann, wenn der Lehrplan ab 1. Oktober 2018 zugrunde lag. -/
+theorem stmk_bspa_ausbildung_ganz_pruefung_je_lehrplan (p i j : Bool) :
+    skAusbildung (.bspaBergfuehrer p) = .ganz ∧ (skPruefung (.bspaBergfuehrer p) i j = .ganz ↔ p = true) := by
+  cases p <;> cases i <;> cases j <;> decide
 
 /-! ## Bergwanderführer -/
 
@@ -233,11 +246,20 @@ example : ersetztBergfuehrerAm ⟨2023, 11, 13⟩ alleNachweise .bspaBergfuehrer
 example : canyoningAusbildungErsetzt (.andere 9 true) = .offen ∧ canyoningAusbildungErsetzt (.andere 8 true) = .nein := by decide
 example : canyoningAusbildungErsetzt (.andere 9 false) = .nein := by decide
 example : canyoningPruefungErsetzt (.ivbvPruefung false) = .nein ∧ canyoningPruefungErsetzt .anderesBundesland = .ja := by decide
-example : skPruefung (.bspaBergfuehrer false) false = .mitErgaenzungspruefung true := by decide
-example : skPruefung (.bspaBergfuehrer false) true = .mitErgaenzungspruefung false := by decide
-example : skPruefung (.ivbvSportklettern false) false = .nichtErsetzt := by decide
-example : skPruefung .instruktorSportklettern false = .ohneFuenfGegenstaende true false := by decide
-example : skAusbildung .instruktorSportklettern = .ohneFuenfGegenstaende false false := by decide
+example : skPruefung (.bspaBergfuehrer false) false false = .mitErgaenzungspruefung true := by decide
+example : skPruefung (.bspaBergfuehrer false) true false = .mitErgaenzungspruefung false := by decide
+example : skPruefung (.bspaBergfuehrer false) false true = .mitErgaenzungspruefung true := by decide
+example : skPruefung .ivbvBergfuehrer true false = .mitErgaenzungspruefung true := by decide
+example : skPruefung .ivbvBergfuehrer false true = .mitErgaenzungspruefung false := by decide
+example : skPruefung (.ivbvSportklettern false) false false = .nichtErsetzt := by decide
+example : skPruefung .instruktorLeibeserzieher false false = .ohneVierGegenstaende true := by decide
+example : skPruefung .instruktorBspa false false = .nichtGeregelt := by decide
+example : skAusbildung .instruktorBspa = .ohneVierGegenstaende false := by decide
+example : skAusbildung .instruktorLeibeserzieher = .nichtGeregelt := by decide
+example : ersetztBergfuehrer ⟨false, false, false⟩ .stmkDiplomschilehrer .kursSchitouren = some .ja := by decide
+example : ersetztBergfuehrer alleNachweise .bspaBergfuehrer .kursFreeriden = some .ja := by decide
+example : ersetztBergfuehrer alleNachweise .bspaBergfuehrer .schisportlicherAufnahmeteil = none := by decide
+example : ersetztBergfuehrer ⟨true, false, true⟩ .ivbv .kursSchitouren = some .nein := by decide
 example : wanderAusbildungErsetzt (.vavoe false true) = false ∧ wanderAusbildungErsetzt (.vavoe true false) = true := by decide
 example : wanderPruefungErsetzt (.vavoe true false) = false ∧ wanderPruefungErsetzt (.vavoe false true) = true := by decide
 

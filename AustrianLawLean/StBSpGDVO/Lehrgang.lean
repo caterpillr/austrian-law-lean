@@ -37,8 +37,9 @@ Wortlaut dieser Fassung; einen Stichtag führt `lehrgangEinhaltAm`, davor keine 
    Durchquerung, „Freeriden“ zum Freeride. Der Theoriekurs und der Kurs „Schitouren“ zählen bei keinem dieser Mindestmaße mit.
 2. **„Tage“** sind Ausbildungstage, als ganze Zahlen geliefert (Eingabe).
 3. **§ 6 Abs 2 „zur Hälfte im Sommer und im Winter“**: Bei genau gleichen Teilen (mindestens 14 Tage zusammen) ist das Erfordernis erfüllt;
-   sind Sommer oder Winter unter sieben Tagen oder ist die Summe unter 14, nicht. Ungleiche Teile mit je mindestens sieben Tagen lässt der
-   Wortlaut offen (`offen`).
+   sind Sommer oder Winter unter sieben Tagen, nicht. Ungleiche Teile mit je mindestens sieben Tagen lässt der
+   Wortlaut offen (`offen`), ebenso eine noch fehlende Bestätigung.
+6. **„im Ausmaß von“ (§ 6 Abs 1 Z 2 bis 5)** ohne „mindestens“ wird wie Z 1 und § 5 als Mindestmaß gelesen (§ 7 spricht von mindestens).
 4. **§ 22 Abs 4** nennt nur eine hinreichende Bedingung („gilt dieser Ausbildungsabschnitt als erfolgreich besucht“); fehlt eine
    Voraussetzung, sagt der Satz nichts (`offen`). Die Mindestdauer des Abschnitts (neun Tage) ist als Voraussetzung mitgezählt (Lesart).
 5. **§ 15 Abs 1** knüpft den Status an die erfolgreiche Absolvierung des ersten, 8 Tage umfassenden Kursteiles.
@@ -47,7 +48,8 @@ Wortlaut dieser Fassung; einen Stichtag führt `lehrgangEinhaltAm`, davor keine 
 
 * Die Lehrstoffe der §§ 3, 4 Abs 1 und 2, 13, 14, 20, 21, 27, 28 (Katalog: was gelernt wird).
 * § 5 Z 1 bis 8 und § 6 Abs 1: Prüfungsinhalte und Schwierigkeitsgrade je Kurs (Prüfungsaufgaben), die Reihenfolge der Kurse.
-* § 4 Abs 3 (positiver Abschluss der praktischen Ausbildung als Zulassungsvoraussetzung) steht in `StBSpGDVO/Pruefung.lean` nur als Eingabe.
+* § 4 Abs 3 (positiver Abschluss der praktischen Ausbildung als Zulassungsvoraussetzung) steht in `StBSpGDVO/Pruefung.lean` als Eingabe.
+* § 29 Abs 2 (Aufteilung des Lehrstoffs auf Winter- und Sommerteil, soweit zweckmäßig).
 -/
 -- Modultabelle: §§ 4 bis 6, 15, 22, 29 StBSpG-DVO (Kurse, Mindestdauern, Praxis) | `stmk_fachmindestmasse_gedeckt`, `stmk_plan_reicht_fuer_dauern`
 
@@ -176,11 +178,11 @@ theorem stmk_plan_reicht_fuer_dauern (plan : Kurs → Nat) (h : planEinhaelt pla
 /-! ## Praxis -/
 
 /-- § 6 Abs 2: die Praxis ab dem Anwärterstatus. `aufsicht` meint die Leitung und Aufsicht einer Berg- und Schiführerin oder eines
-Berg- und Schiführers, `bestaetigt` die ausgestellte Bestätigung. -/
+Berg- und Schiführers, `bestaetigt` die ausgestellte Bestätigung; fehlt sie, ist der Nachweis noch offen. -/
 def bergfuehrerPraxis (sommerTage winterTage : Nat) (abAnwaerter aufsicht bestaetigt : Bool) : Wertung :=
-  if !abAnwaerter || !aufsicht || !bestaetigt then .nein
+  if !abAnwaerter || !aufsicht then .nein
   else if sommerTage < 7 || winterTage < 7 then .nein
-  else if sommerTage == winterTage then .ja
+  else if sommerTage == winterTage && bestaetigt then .ja
   else .offen
 
 /-- § 15 Abs 2: Canyoningpraxis, mindestens 14 Tage unter unmittelbarer Leitung und Aufsicht. -/
@@ -190,7 +192,7 @@ def canyoningPraxisOk (tage : Nat) (unmittelbareAufsicht : Bool) : Bool := 14 �
 def canyoningLehrgangOk (tage : Nat) : Bool := 18 ≤ tage
 
 /-- § 15 Abs 1: den Status Canyoningführeranwärter erwirbt, wer den ersten, 8 Tage umfassenden Kursteil erfolgreich absolviert hat. Die Zahl
-der Tage ist die dieses ersten Teils; ein kürzerer erster Teil ist nicht der vorgesehene (keine Aussage). -/
+der Tage ist die dieses ersten Teils; hat er nicht 8 Tage, ist er nicht der vorgesehene (keine Aussage). -/
 def canyoningAnwaerterStatus (ersterTeilTage : Nat) (erfolgreich : Bool) : Option Bool :=
   if ersterTeilTage == 8 then some erfolgreich else none
 
