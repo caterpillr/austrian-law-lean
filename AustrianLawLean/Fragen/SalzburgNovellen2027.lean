@@ -37,7 +37,7 @@ theorem frage_bewirtschafter :
 drei Wochen vorher nur mündlich Bescheid. Genügt das?
 **Antwort:** Nein, ab 2027 müssen Sie ihn schriftlich und nachweislich verständigen (§ 14 Abs 1 Salzburger
 Fischereigesetz). -/
-theorem frage_muendlich :
+theorem frage_salzburgnovellen2027_muendlich :
     AustrianLawLean.SbgFischG.Bewirtschaftung.verstaendigungRechtzeitig2027 ⟨2027, 3, 1⟩ ⟨2027, 3, 22⟩ false offen ja
       false true = some nein := by decide +kernel
 
@@ -52,7 +52,7 @@ theorem frage_notabfischung :
 2027 rechtskräftig widerrufen. Tritt damit der Ausschluss von der Wählbarkeit in den Landtag ein?
 **Antwort:** Ja, mit dem Tag, an dem der Widerruf rechtskräftig wird, außer die Rechtsfolgen sind nach einem anderen Gesetz
 ausgeschlossen oder nachgesehen (§ 37 Abs 2 Salzburger Landtagswahlordnung). -/
-theorem frage_widerruf :
+theorem frage_salzburgnovellen2027_widerruf :
     AustrianLawLean.SbgLTWO.ausschlussNachWiderrufEingetreten ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩
       (AustrianLawLean.LTWO.strafe .bedingt 8) false = some .ja := by decide
 

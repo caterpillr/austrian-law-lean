@@ -9,6 +9,11 @@ LGBl. Nr. 133/2026 (kundgemacht am 22. Dezember 2026) ändert das Fischereigeset
 § 57 Abs 17 (`LSB40032309`) treten die geänderten Bestimmungen mit 1. Jänner 2027 in Kraft; eine Übergangsbestimmung für
 laufende Fristen, Anzeigen oder Karten enthält die Novelle nicht.
 
+## Geltungsbeginn
+
+1. Jänner 2027 (§ 57 Abs 17). Die Fachfunktionen nehmen den maßgeblichen Tag entgegen; vor ihrem Beginn antworten die neuen
+`none`, die alten ab ihrem Ende.
+
 ## Wo die neue Fassung steht
 
 * §§ 8 (Bewirtschafter): `SbgFischG/Pacht.lean`.
