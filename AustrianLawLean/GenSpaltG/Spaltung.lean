@@ -19,7 +19,10 @@ unverändert, nur § 2 Abs 1 Z 4 (Anm. ergänzt), § 7 Abs 1 Satz 2 und § 8 Abs
 
 ## Lesarten (nicht vom Gesetz angeordnet)
 
-* **COVID-Hemmung 2020 (22. März bis 30. April 2020)**: Sie betrifft Verfahrensfristen vor Gerichten und Behörden. Die Gesellschaftsfristen (Kündigung, Befriedigung, Mitteilung, Meldung der Gläubiger nach § 18 Abs 2) werden hier nicht als gehemmt behandelt; ob die Hemmung auf sie wirkt, ist nicht im RIS nachgelesen (offen). Die Verjährung (§ 3 Abs 4) ist `offen`, sobald die Frist den Zeitraum berührt.
+* **COVID-Hemmung 2020 (22. März bis 30. April 2020)**: § 2 1. COVID-19-JuBG rechnet diese Zeit nicht ein, wenn bei einem Gericht eine Klage oder ein Antrag zu
+  erheben oder eine Erklärung abzugeben ist. Die Verjährung (§ 3 Abs 4) und die Schlussbilanz (§ 2 Abs 3, Anmeldung beim Firmenbuchgericht) sind darum `offen`, soweit nur
+  die Hemmung sie retten könnte. Kündigung, Befriedigung, Mitteilung und Meldung der Gläubiger gehen an die Genossenschaft oder von ihr aus, nicht an ein Gericht;
+  sie werden nicht als gehemmt behandelt.
 
 * **Fristen: der Verschiebungsrahmen ist ein Parameter** (Beispiele mit `Regel.zivilrecht`, das ist Art 5 EuFrÜb; ob § 903 ABGB, Art 5 EuFrÜb oder die Verfahrensregel § 126 Abs 2 ZPO gilt, ist nicht nachgelesen und offen). Das Gesetz nennt weder einen Rahmen für Verschiebungen noch
   eine Zählweise. Die Monatsfrist endet am gleichen Tag des letzten Monats, am Monatsende am letzten Tag des Monats. Bei Handlungsfristen (Kündigung,
@@ -183,14 +186,17 @@ def neunMonateZurueckKlemme (a : Datum) : Datum :=
 /-- **§ 2 Abs 3 Satz 3 (Schlussbilanz):** Der Stichtag liegt „höchstens neun Monate vor der Anmeldung“. Die Grenze ist „neun Monate vor“ der
     Anmeldung, fehlt der Tag im Zielmonat, der Monatsletzte (Lesart, Kopf). Stichtag auf oder nach der Grenze `ja`, nach der Anmeldung `nein`. Liegt
     der Stichtag vor der Grenze, ist es `offen`, wenn die Anmeldung noch bis zum verschobenen Ende der neun Monate ab Stichtag erfolgt ist
-    (Gegenlesart der Vorwärtsfrist), sonst `nein`. Vor dem 1. Jänner 2019 angemeldet gibt es kein Ergebnis (`none`).
+    (Gegenlesart der Vorwärtsfrist), sonst `nein`. Berühren die neun Monate das Frühjahr 2020, ist es bis zu 40 Tage länger `offen` (Hemmung, Kopf). Vor dem 1. Jänner 2019 angemeldet gibt es kein Ergebnis (`none`).
     * @key p2/abs3/satz3 -/
 def schlussbilanzRechtzeitig (stichtag anmeldung : Datum) : Option Wertung :=
   if Datum.lt anmeldung inkrafttreten then none
   else if Datum.lt anmeldung stichtag then some .nein
   else if Datum.le (neunMonateZurueckKlemme anmeldung) stichtag then some .ja
   else match (Regel.zivilrecht.ende (argKalender .offen) (stichtag.plusMonate 9).toTag).rechtzeitig anmeldung.toTag with
-    | .nein => some .nein
+    | .nein =>
+      if Datum.le stichtag ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 21⟩ (stichtag.plusMonate 9) &&
+          (Regel.zivilrecht.ende (argKalender .offen) ((stichtag.plusMonate 9).plusTage 40).toTag).rechtzeitig anmeldung.toTag != .nein then some .offen
+      else some .nein
     | _ => some .offen
 
 /-- **§ 10 Abs 2 Satz 4 (Auszahlung) und § 2 Abs 2 Satz 3 (bare Zuzahlung, siehe `barZuzahlungZulaessig`):** Keine Auszahlung vor Ablauf von sechs Monaten seit der
@@ -199,7 +205,7 @@ def schlussbilanzRechtzeitig (stichtag anmeldung : Datum) : Option Wertung :=
 def nichtVorSechsMonaten (veroeffentlichung t : Datum) : Wertung :=
   Wertung.nicht (innerhalbMonate Regel.keine veroeffentlichung t 6)
 
-/-- **§ 10 Abs 2 Satz 2 (Auszahlung an ein kündigendes Mitglied):** Die Auszahlung ist nur zulässig, wenn die Gläubiger nach § 18 befriedigt oder
+/-- **§ 10 Abs 2 Satz 4 (Auszahlung an ein kündigendes Mitglied):** Die Auszahlung ist nur zulässig, wenn die Gläubiger nach § 18 befriedigt oder
     sichergestellt sind (Eingabe `glaeubigerBefriedigt`) und nicht vor Ablauf von sechs Monaten seit der Veröffentlichung (§ 18 Abs 2).
     * @key p10/abs2/satz4 -/
 def auszahlungZulaessig (veroeffentlichung t : Datum) (glaeubigerBefriedigt : Wertung) : Wertung :=
@@ -236,7 +242,7 @@ def glaeubigerMeldungRechtzeitig (r : Regel) (veroeffentlichung t : Datum) : Wer
     nicht geprüft: `ja` bis zum ungehemmten Ende, `nein` erst nach 63 Monaten, dazwischen `offen`. Vor 2019 `offen`.
     * @key p3/abs4 -/
 def klageNichtVerjaehrt (r : Regel) (bekanntmachung t : Datum) : Wertung :=
-  if Datum.le bekanntmachung ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ((bekanntmachung.plusJahre 5)) then
+  if Datum.le bekanntmachung ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 21⟩ ((bekanntmachung.plusJahre 5)) then
     if innerhalbMonate r bekanntmachung t 60 = .ja then .ja
     else if innerhalbMonate r bekanntmachung t 63 = .nein then .nein
     else .offen
@@ -265,6 +271,13 @@ theorem schlussbilanz_neun_monate :
     schlussbilanzRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 11, 30⟩ = some .nein ∧
     schlussbilanzRechtzeitig ⟨2026, 2, 27⟩ ⟨2026, 11, 30⟩ = some .nein ∧
     schlussbilanzRechtzeitig ⟨2026, 2, 28⟩ ⟨2026, 11, 30⟩ = some .ja := by
+  decide
+
+/-- Schlussbilanz zum 31. Juli 2019: Die neun Monate enden am 30. April 2020; wegen der Hemmung ist eine Anmeldung bis zum 9. Juni 2020 `offen`, danach `nein`. -/
+theorem schlussbilanz_hemmung_2020 :
+    schlussbilanzRechtzeitig ⟨2019, 7, 31⟩ ⟨2020, 4, 30⟩ = some .ja ∧
+    schlussbilanzRechtzeitig ⟨2019, 7, 31⟩ ⟨2020, 6, 9⟩ = some .offen ∧
+    schlussbilanzRechtzeitig ⟨2019, 7, 31⟩ ⟨2020, 6, 10⟩ = some .nein := by
   decide
 
 /-- Beispiele für die Einreichung: einen Monat vor dem 27. März ist der 27. Februar die letzte Grenze; einen Monat vor dem 31. März ist es der 28. Februar

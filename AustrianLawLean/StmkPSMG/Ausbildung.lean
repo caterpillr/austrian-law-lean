@@ -62,7 +62,7 @@ ausgefüllt; sie sind Eingaben des Modells.
   (`hk_ja`):** Dann steht Abs 1 nicht entgegen, sofern die Person nicht beruflich verwendet und keine Bescheinigung hat.
 * **Ohne Bescheinigung und mit beruflicher Verwendung ist kein „ja“ (`berufliche_ohne_bescheinigung_kein_ja`):** Abs 2 nennt die
   Bescheinigung als notwendige Bedingung. Fehlt sie, und trifft keine Ausnahme zu, ist das Ergebnis `nein`.
-* **Nicht beruflich und ohne Ausnahme: nein.** Wer nicht beruflich verwendet, nicht nur Haus- und Kleingartenmittel verwendet
+* **Nicht beruflich und ohne Ausnahme: nein.** Wer nicht beruflich verwendet, nicht nur Haus- und Kleingartenmittel verwendet,
   keine Ausbildungsbescheinigung und keine Ausnahme nach Z 2 oder Z 3 hat, verstößt gegen Abs 1 (§ 20 Abs 1 Z 1).
 
 ## Nicht modelliert

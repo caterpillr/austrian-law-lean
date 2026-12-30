@@ -21,8 +21,8 @@ Die Fassung von 2010 gilt nach § 18 Abs 3 seit 1. August 2010; davor gibt das M
 
 * **Fristen: der Rahmen ist ein Parameter** (Erinnerung nach § 6 Abs 1, Vollstreckbarkeit nach § 8 Abs 3). Das Gesetz nennt keinen Rahmen für
   Verschiebungen; der Rahmen ist ein Parameter `r`, die Aufrufer setzen ihn (hier beispielhaft `Regel.zivilrecht`). Fällt das Ende auf einen freien Tag,
-  rückt es nach `r`. Bei § 8 Abs 3 („nach Ablauf des 14. Tages“) ist auch die Gegenlesart ohne Verschiebung denkbar; dann wäre die Berechnung früher
-  vollstreckbar.
+  rückt es nach `r`. Bei § 8 Abs 3 („nach Ablauf des 14. Tages“) sagt der Text nicht, ob ein freier Tag das Ende hinausschiebt: Zwischen dem 14. Tag und dem
+  verschobenen Ende ist die Vollstreckbarkeit `offen`.
 * **Haftung bei Auflösung** (§ 3 Abs 3): Angenommen ist, dass die Haftung bei der Auflösung nicht erloschen war und kein Ausscheiden durch Übertragung
   vorliegt. Das Ergebnis steht vor der Anrechnung nach Abs 4.
 * **Der Tag der öffentlichen Bekanntmachung** ist der Tag, an dem die Insolvenzdatei die Berechnung zeigt. Die Erinnerungsfrist des § 6 Abs 1 und die
@@ -38,7 +38,7 @@ Die Fassung von 2010 gilt nach § 18 Abs 3 seit 1. August 2010; davor gibt das M
 * **Das Unterbleiben des Verfahrens ist nur eine notwendige Bedingung** (`unterbleibenMoeglich`, § 15 Abs 2): Das Verfahren darf nur dann unterbleiben,
   wenn die Nachschüsse die Kosten nicht decken. Ist das erfüllt, ist das Ergebnis trotzdem `offen`, weil die Bedingungen der §§ 71 und
   123a IO nicht geprüft sind. Gedeckte Kosten sind `nein`.
-* **Die Erinnerung und die Vollstreckbarkeit rechnen gleich, mit verschiedenen Daten** (`erinnerungRechtzeitig`, `vollstreckbarAb`): Die Erinnerungsfrist
+* **Die Erinnerung und die Vollstreckbarkeit zählen beide 14 Tage, aber ab verschiedenen Tagen** (`erinnerungRechtzeitig`, `vollstreckbarAb`): Die Erinnerungsfrist
   hängt an der Bekanntmachung der Berechnung, die Vollstreckbarkeit an der des Genehmigungsbeschlusses; beide Daten sind Eingaben. Eine Erinnerung oder eine Beschwerde hemmt die Vollstreckbarkeit nach dem Text nicht; § 9 Abs 2 gibt dafür
   nur die Möglichkeit eines Aufschubs durch das Gericht, und das ist eine Eingabe, nicht modelliert.
 
@@ -95,16 +95,20 @@ def inkrafttretenFassung : Datum := ⟨2010, 8, 1⟩
 def erinnerungRechtzeitig (r : Regel) (bekanntmachung t : Datum) : Wertung :=
   let ende := bekanntmachung.plusTage 14
   if Datum.lt bekanntmachung inkrafttretenFassung then .offen
-  else if Datum.le bekanntmachung ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende then
+  else if Datum.le bekanntmachung ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 21⟩ ende then
     if Datum.le t ende then .ja else .offen
   else (r.ende (argKalender .offen) ende.toTag).rechtzeitig t.toTag
 
 /-- **§ 8 Abs 3 (Vollstreckbarkeit der genehmigten Beitragsberechnung):** „nach Ablauf des 14. Tages, von der öffentlichen Bekanntmachung an“. Das
     Datum ist die Bekanntmachung des Genehmigungsbeschlusses (§ 8 Abs 2), nicht die Bekanntmachung der Berechnung nach § 6 Abs 1, auch wenn beide
-    Fristen gleich lang sind. Nach dem Ende ist sie `ja`, bis dahin `nein`, bei einem offenen Ende `offen`.
+    Fristen gleich lang sind. Bis zum 14. Tag `nein`, nach dem Ende samt Verschiebung nach `r` `ja`. Dazwischen `offen`: ob ein freier Tag den bloßen
+    Zeitablauf verlängert, sagt das Gesetz nicht. Ebenso `offen` bei einem offenen Ende.
     * @key p8/abs3 -/
 def vollstreckbarAb (r : Regel) (genehmigungBekanntmachung t : Datum) : Wertung :=
-  Wertung.nicht (erinnerungRechtzeitig r genehmigungBekanntmachung t)
+  match erinnerungRechtzeitig r genehmigungBekanntmachung t with
+  | .nein => .ja
+  | .offen => .offen
+  | .ja => if Datum.le t (genehmigungBekanntmachung.plusTage 14) then .nein else .offen
 
 /-- **§ 3 Abs 2 (Nachschuss nach dem Verhältnis der Geschäftsanteile):** Der Anteil eines Genossenschafters am Restabgang (der Abgang nach der
     Volleinzahlung des § 3 Abs 1, Eingabe `abgang`) ist `abgang · anteil / summe`. Er wird auf die Haftung begrenzt („bis zur vollen Höhe ihrer Haftung“).
@@ -138,6 +142,14 @@ theorem erinnerung_beispiel :
     erinnerungRechtzeitig Regel.zivilrecht ⟨2010, 7, 1⟩ ⟨2010, 7, 2⟩ = .offen ∧
     vollstreckbarAb Regel.zivilrecht ⟨2026, 3, 9⟩ ⟨2026, 3, 23⟩ = .nein ∧
     vollstreckbarAb Regel.zivilrecht ⟨2026, 3, 9⟩ ⟨2026, 3, 24⟩ = .ja := by
+  decide
+
+/-- Der 14. Tag ist der 25. Dezember 2026: An diesem Tag ist die Berechnung noch nicht vollstreckbar, am 28. Dezember (Montag, das verschobene Ende) ist es
+    `offen`, ab dem 29. Dezember `ja`. -/
+theorem vollstreckbar_feiertag_offen :
+    vollstreckbarAb Regel.zivilrecht ⟨2026, 12, 11⟩ ⟨2026, 12, 25⟩ = .nein ∧
+    vollstreckbarAb Regel.zivilrecht ⟨2026, 12, 11⟩ ⟨2026, 12, 28⟩ = .offen ∧
+    vollstreckbarAb Regel.zivilrecht ⟨2026, 12, 11⟩ ⟨2026, 12, 29⟩ = .ja := by
   decide
 
 /-- Beispiele für den Nachschuss: ein Drittel von 900 Cent sind 300 Cent; die Haftung von 200 Cent begrenzt den Betrag, auch bei einem Rest
@@ -185,6 +197,7 @@ theorem vollstreckbar_schliesst_erinnerung_aus (r : Regel) (b t : Datum) :
   intro h hj
   unfold vollstreckbarAb at h
   rw [hj] at h
-  simp [Wertung.nicht] at h
+  dsimp only at h
+  split at h <;> cases h
 
 end AustrianLawLean.GenInsG.Beitraege

@@ -45,3 +45,9 @@ Nicht geprüft: Rechtsprechungsabfragen, COVID- und IO-Texte, alte Fassungen au�
 | 9 | Behoben: Anteil über der Summe gibt `none`. |
 | 10 | Behoben: Annahmen im Docstring. |
 | 11 | Behoben. |
+
+## Nachtrag: letzte Durchsicht
+
+* § 8 Abs 3 GenInsG: Zwischen dem 14. Tag und dem verschobenen Ende ist `vollstreckbarAb` jetzt `offen` statt `nein`; Satz `vollstreckbar_feiertag_offen`.
+* § 2 Abs 3 GenSpaltG: Berühren die neun Monate das Frühjahr 2020, ist `schlussbilanzRechtzeitig` bis zu 40 Tage länger `offen` statt `nein` (§ 2 1. COVID-19-JuBG); Satz `schlussbilanz_hemmung_2020`.
+* Kopf GenSpaltG: Die Hemmung nennt nur Schritte bei einem Gericht; für Kündigung und Gläubigermeldung steht das jetzt als Grund da.
