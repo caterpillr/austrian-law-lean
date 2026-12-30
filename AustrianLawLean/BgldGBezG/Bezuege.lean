@@ -29,11 +29,11 @@ dem zweiten Vizebürgermeister ein Bezug in der Höhe von 20% des Bezuges des B�
 * **Anspruch bei § 7 und § 8:** Er ist vorausgesetzt (Vizebürgermeister, übriges Vorstandsmitglied oder Kassenführer, „der
   Mitglied des Gemeinderates ist“); die Funktionen prüfen das nicht.
 * **Bezugsgrundlage von § 7 und § 8:** Gerechnet wird vom Bezug des Bürgermeisters nach § 6 **ohne** den Zuschlag des
-  § 25b (nicht modelliert). Der Text sagt „des Bezuges des Bürgermeisters“ und nennt den Zuschlag dort nicht; diese Lesart ist eine Annahme.
+  § 25b (hier nicht eingerechnet). Der Text sagt „des Bezuges des Bürgermeisters“ und nennt den Zuschlag dort nicht; diese Lesart ist eine Annahme.
 * **Einwohnerzahl (§ 25):** Sie ist eine Eingabe. Die Zählung zum Stichtag 31. Oktober gilt erst ab dem übernächsten
   Kalenderjahr; das Modell prüft das nicht.
 * **Rundung:** Der Bruttobezug wird nicht gerundet (die Rundung des § 5 Abs 3 betrifft nur den Nettobetrag der
-  Auszahlung, nicht modelliert). Beträge sind `Rat` in Cent.
+  Auszahlung, `nettoGerundet`). Beträge sind `Rat` in Cent.
 * **Prozentsatz als Bruch:** Ein Prozentsatz in Hundertstelprozent `p` bedeutet `p / 10000` des Ausgangsbetrags.
 
 ## Rechtsprechung

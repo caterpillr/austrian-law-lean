@@ -47,7 +47,8 @@ Abgefragt am 30. Dezember 2026: RIS-Normsuche „K-SGAG“ bei OGH, VwGH und VfG
 bei VwGH (14 Treffer, die zehn neuesten gelesen oder durchsucht) und nach „K-SGAG“ beim LVwG (5 Treffer).
 
 * **VwGH 31. 7. 2014, Ro 2014/02/0026** (ECLI:AT:VWGH:2014:RO2014020026.L00), zur Stammfassung LGBl. Nr. 110/2012: Die Nachweise
-  nach § 9 Abs 2 lit e müssen vor der Erteilung vorliegen; wer die Anforderungen des Abs 2 nicht erfüllt, kommt nicht in die
+  nach § 9 Abs 2 lit e müssen mit den in § 9 Abs 3 vorgesehenen Ausnahmen (Konzepte für Z 6 bis 12 bei erstmaliger Erteilung) vor
+  der Erteilung vorliegen; wer die Anforderungen des Abs 2 nicht erfüllt, kommt nicht in die
   Auswahl nach Abs 4. Zur Sicherstellung (Z 4) genügt bei der Bewerbung der Nachweis, sie leisten zu können; Art und Höhe
   setzt erst der Bewilligungsbescheid fest. Die Eingabe `sicherstellungCent` ist deshalb der nachgewiesene Betrag, keine schon
   geleistete Sicherheit. Ein eigener Satz folgt daraus nicht.

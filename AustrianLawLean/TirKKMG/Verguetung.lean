@@ -185,7 +185,7 @@ def antragJahrRechtzeitig (posten : KommissionPosten) (entstehen antrag : Datum)
     if posten = .muehewaltung then (match w with | .ja => .ja | _ => .offen) else w
 
 /-- § 26 Abs 4 Satz 3: Entstehen am 1. März 2027: der 1. März 2028 (Mittwoch) ist rechtzeitig, der 2. nicht; Entstehen am 29. Februar 2028
-    endet am 28. Februar 2029 (Klemmregel); für die Mühewaltung wird daraus kein „zu spät“. -/
+    endet am 28. Februar 2029 (Klemmregel); für die Mühewaltung wird daraus kein ‚zu spät‘. -/
 theorem antrag_jahr_grenze :
     antragJahrRechtzeitig .barauslagen ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = .ja ∧
     antragJahrRechtzeitig .barauslagen ⟨2027, 3, 1⟩ ⟨2028, 3, 2⟩ = .nein ∧

@@ -34,7 +34,7 @@ sagt; ob die Steiermark es ebenso meint, steht im Wortlaut nicht.
 
 * **Ausschuss strenger als Landtag (`ausschuss_strenger`):** Jeder Ausschuss, der mit „mehr als die Hälfte“ beschlussfähig
   ist, ist es auch mit „wenigstens die Hälfte“; die Umkehrung gilt nicht (Beispiel: 6 Mitglieder, 3 anwesend).
-* **Untersuchungsausschuss mit einem Drittel der Mitglieder (`untersuchung_drittel`):** Bei 36 Mitgliedern genügen 12
+* **Untersuchungsausschuss mit einem Drittel der Mitglieder (`untersuchungsEinsetzbar`):** Bei 36 Mitgliedern genügen 12
   Antragsteller, 11 reichen nicht. Das Gesetz sagt „eines Drittels“ ohne Rundung; das Modell rechnet die Grenze genau
   (`m ≤ 3 n`).
 
@@ -44,6 +44,8 @@ sagt; ob die Steiermark es ebenso meint, steht im Wortlaut nicht.
 
 * Wahlen und die Bundesratsmandate: Wahlrecht, nicht hier.
 * § 34 Abs 13 (namentliche Abstimmung im Ausschuss): nicht hier.
+* Sondermehrheiten von zwei Dritteln der anwesenden Mitglieder: § 34 Abs 8 (Redezeit im Ausschuss), § 37 Abs 2 (Ausschluss
+  der Öffentlichkeit), § 39 Abs 5 (Tagesordnung), dazu die Abänderung eines schon gefassten Ausschussbeschlusses.
 * § 31 Abs 1 Sperre und Schriftform beim Untersuchungsausschuss: Bedingungen, nicht modelliert.
 * § 38 (Beschlussfähigkeit des Hauses bei Abstimmungen und Wahlen): nur der Grundsatz im Kopf; die Stimmabgabe regelt § 59.
 * Stimmenthaltung ist nach § 59 Abs 2 unzulässig; Stimmengleichheit gilt als Ablehnung (§ 59 Abs 3).
@@ -60,11 +62,11 @@ open AustrianLawLean.Landtag.Mehrheit
 
 /-- Beschluss des Landtages nach § 58 Abs 1: Anwesenheit der Hälfte, unbedingte Mehrheit der abgegebenen Stimmen. -/
 def landtagGueltig (m a ja nein : Nat) : Bool :=
-  anwesendMindestensHaelfte m a && mehrheitErreicht .mehrAlsHaelfte ja nein
+  anwesendMindestensHaelfte m a && mehrheitErreicht .mehrAlsHaelfte ja nein && moeglich m a ja nein
 
 /-- Landesverfassungsgesetz oder Geschäftsordnung nach § 58 Abs 2: zwei Drittel der abgegebenen Stimmen (Lesart: Anwesenheit nach Abs 1). -/
 def verfassungGueltig (m a ja nein : Nat) : Bool :=
-  anwesendMindestensHaelfte m a && mehrheitErreicht .zweiDrittel ja nein
+  anwesendMindestensHaelfte m a && mehrheitErreicht .zweiDrittel ja nein && moeglich m a ja nein
 
 /-- Beschlussfähigkeit des Ausschusses nach § 34 Abs 2: mehr als die Hälfte der Mitglieder anwesend. -/
 def ausschussBeschlussfaehig (m a : Nat) : Bool := anwesendMehrAlsHaelfte m a
@@ -79,8 +81,8 @@ theorem verfassung_impl_landtag (m a ja nein : Nat) (h : verfassungGueltig m a j
     landtagGueltig m a ja nein = true := by
   unfold verfassungGueltig at h
   unfold landtagGueltig
-  rw [Bool.and_eq_true] at h ⊢
-  exact ⟨h.1, zweiDrittel_impl_mehrAlsHaelfte ja nein h.2⟩
+  simp only [Bool.and_eq_true] at h ⊢
+  exact ⟨⟨h.1.1, zweiDrittel_impl_mehrAlsHaelfte ja nein h.1.2⟩, h.2⟩
 
 /-- Der Ausschuss ist strenger: mehr als die Hälfte anwesend heißt wenigstens die Hälfte anwesend. -/
 theorem ausschuss_strenger (m a : Nat) (h : ausschussBeschlussfaehig m a = true) :
@@ -88,12 +90,13 @@ theorem ausschuss_strenger (m a : Nat) (h : ausschussBeschlussfaehig m a = true)
   mehrAlsHaelfte_anwesend_impl_mindestensHaelfte m a h
 
 /-- Beschluss des Ausschusses nach § 34 Abs 11: Beschlussfähigkeit nach § 34 Abs 2, dann Mehrheit der anwesenden
-    Mitglieder (mehr Ja- als Nein-Stimmen); Stimmengleichheit gilt als abgelehnt. -/
+    Mitglieder, also mehr Ja-Stimmen als die Hälfte der Anwesenden; Stimmengleichheit gilt damit als abgelehnt. -/
 def ausschussGueltig (m a ja nein : Nat) : Bool :=
-  ausschussBeschlussfaehig m a && mehrheitErreicht .mehrAlsHaelfte ja nein
+  ausschussBeschlussfaehig m a && decide (a < 2 * ja) && moeglich m a ja nein
 
 -- Beispiele: Grenzfälle auf beiden Seiten.
 example : ausschussGueltig 6 4 3 1 = true ∧ ausschussGueltig 6 4 2 2 = false := by decide
+example : ausschussGueltig 6 6 1 0 = false ∧ ausschussGueltig 6 6 4 0 = true ∧ ausschussGueltig 6 4 5 0 = false := by decide
 example : anwesendMindestensHaelfte 6 3 = true ∧ ausschussBeschlussfaehig 6 3 = false := by decide
 example : ausschussBeschlussfaehig 6 4 = true := by decide
 example : landtagGueltig 10 5 2 3 = false := by decide

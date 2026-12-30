@@ -482,6 +482,7 @@ import AustrianLawLean.Alltagsfristen.KHVG
 import AustrianLawLean.Alltagsfristen.KKBBG
 import AustrianLawLean.Alltagsfristen.KrntHSchG
 import AustrianLawLean.Alltagsfristen.KrntLPMG
+import AustrianLawLean.Alltagsfristen.KrntSpAG
 import AustrianLawLean.Alltagsfristen.KrntTBWG
 import AustrianLawLean.Alltagsfristen.KSchG
 import AustrianLawLean.Alltagsfristen.KtnFLG
@@ -523,6 +524,7 @@ import AustrianLawLean.Alltagsfristen.TAG
 import AustrianLawLean.Alltagsfristen.TirAbgG
 import AustrianLawLean.Alltagsfristen.TirEUBAG
 import AustrianLawLean.Alltagsfristen.TirFeldSchG
+import AustrianLawLean.Alltagsfristen.TirKKMG
 import AustrianLawLean.Alltagsfristen.TirVergNG
 import AustrianLawLean.Alltagsfristen.TirWFG
 import AustrianLawLean.Alltagsfristen.UbG
@@ -552,6 +554,7 @@ import AustrianLawLean.Altersgrenzen.BaeckAG
 import AustrianLawLean.Altersgrenzen.BgldJagdG
 import AustrianLawLean.Altersgrenzen.BgldJFG
 import AustrianLawLean.Altersgrenzen.EStG
+import AustrianLawLean.Altersgrenzen.KrntSpAG
 import AustrianLawLean.Altersgrenzen.NOeSportG
 import AustrianLawLean.Altersgrenzen.SanG
 import AustrianLawLean.Altersgrenzen.SbgPSMG

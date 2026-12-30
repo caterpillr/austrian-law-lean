@@ -484,6 +484,7 @@
 | [`Alltagsfristen/KKBBG.lean`](AustrianLawLean/Alltagsfristen/KKBBG.lean) | Übersichtsseite Fristen: Kärnten, Antrag, Anzeige und Auflassung einer Kinderbetreuung (§§ 6, 8, 9 K-KBBG) | `kkbbg_antrag_vier_monate`, `kkbbg_auflassung_vier_wochen` |
 | [`Alltagsfristen/KrntHSchG.lean`](AustrianLawLean/Alltagsfristen/KrntHSchG.lean) | Übersichtsseite Fristen: Kärnten, Meldestelle und Vergeltung nach einem Hinweis (§§ 10, 17 K-HSchG) | `krnt_fristen_uebersicht` |
 | [`Alltagsfristen/KrntLPMG.lean`](AustrianLawLean/Alltagsfristen/KrntLPMG.lean) | Übersichtsseite Fristen: Kärnten, Kurs vor Ablauf und vor Neuausstellung (§ 6 Abs 9, 9a K-LPG) | `ktn_lpmg_verlaengerungsfrist`, `ktn_lpmg_neuausstellungsfrist` |
+| [`Alltagsfristen/KrntSpAG.lean`](AustrianLawLean/Alltagsfristen/KrntSpAG.lean) | Übersichtsseite Fristen: Haftungsklage je Verlust binnen drei Jahren, Meldung nach Beschlagnahme binnen vier Wochen (§§ 14, 25 K-SGAG) | `krnt_spag_fristen` |
 | [`Alltagsfristen/KrntTBWG.lean`](AustrianLawLean/Alltagsfristen/KrntTBWG.lean) | Übersichtsseite Fristen: Bankbestätigung und Anzeige für Wettunternehmen in Kärnten (§§ 1 Abs 4, 5 Abs 2 K-TBWG) | `ktbwg_bankbestaetigung_frist`, `ktbwg_anzeige_frist` |
 | [`Alltagsfristen/KSchG.lean`](AustrianLawLean/Alltagsfristen/KSchG.lean) | Übersichtsseite Fristen: Ware ohne Vereinbarung binnen 30 Tagen (§ 7a KSchG) | `kschg_lieferung_dreissig_tage` |
 | [`Alltagsfristen/KtnFLG.lean`](AustrianLawLean/Alltagsfristen/KtnFLG.lean) | Übersichtsseite Fristen: Kärnten, Kostenbeitrag bestreiten und Entschädigung beantragen (§§ 116, 17 K-FLG) | `ktnflg_fristen_uebersicht` |
@@ -525,6 +526,7 @@
 | [`Alltagsfristen/TirAbgG.lean`](AustrianLawLean/Alltagsfristen/TirAbgG.lean) | Übersichtsseite Fristen: Selbst zu berechnende Abgaben in Tirol (§ 9 Abs 1 Tir. AbgG) | `tirabgg_fuenf_tage` |
 | [`Alltagsfristen/TirEUBAG.lean`](AustrianLawLean/Alltagsfristen/TirEUBAG.lean) | Übersichtsseite Fristen: Anpassungslehrgang oder Ergänzungsprüfung nach der Anerkennung (§ 9 Abs 4 Tir. EU-BAG) | `tireubag_ausgleich_vier_jahre` |
 | [`Alltagsfristen/TirFeldSchG.lean`](AustrianLawLean/Alltagsfristen/TirFeldSchG.lean) | Übersichtsseite Fristen: Tirol, Beseitigungsauftrag nur vor Ablauf von fünf Jahren (§ 7 FSchG) | `tirfschg_auftrag_fuenf_jahre` |
+| [`Alltagsfristen/TirKKMG.lean`](AustrianLawLean/Alltagsfristen/TirKKMG.lean) | Übersichtsseite Fristen: Antrag der Lawinenkommission binnen eines Jahres, interner Notfallplan drei Monate vorher (§§ 13, 26 Tir. KKMG 2025) | `tir_kkmg_fristen` |
 | [`Alltagsfristen/TirVergNG.lean`](AustrianLawLean/Alltagsfristen/TirVergNG.lean) | Übersichtsseite Fristen: Anfechtung, Feststellung, Folgen für den Vertrag, Einwendungen und Ausschreibung bei Vergaben in Tirol | `tir_vergabe_frist_anfechtung` |
 | [`Alltagsfristen/TirWFG.lean`](AustrianLawLean/Alltagsfristen/TirWFG.lean) | Übersichtsseite Fristen: Tirol, Ansuchen um Wohnbauförderung (§ 19 Abs 3 TWFG 1991) | `tirwfg_ansuchen_fristen`, `tirwfg_eigenheim_frist` |
 | [`Alltagsfristen/UbG.lean`](AustrianLawLean/Alltagsfristen/UbG.lean) | Übersichtsseite Fristen: Rekurs und nachträgliche Prüfung der Unterbringung (§§ 28, 38a UbG) | `ubg_fristen_uebersicht` |
@@ -549,6 +551,7 @@
 | [`Altersgrenzen/BgldJagdG.lean`](AustrianLawLean/Altersgrenzen/BgldJagdG.lean) | Übersichtsseite Altersgrenzen: Jagdprüfung im Burgenland ab 16 (§ 63 Bgld. JagdG 2017) | `bgld_jagdpruefung_ab_sechzehn` |
 | [`Altersgrenzen/BgldJFG.lean`](AustrianLawLean/Altersgrenzen/BgldJFG.lean) | Übersichtsseite Altersgrenzen: Jugendförderung im Burgenland (§ 2 Bgld. JFG) | `bgld_jfg_alter` |
 | [`Altersgrenzen/EStG.lean`](AustrianLawLean/Altersgrenzen/EStG.lean) | Übersichtsseite Altersgrenzen: Einkommensteuer (§ 37 Abs 5 Z 3, § 105a) | `estg_betriebsaufgabe_alter_zeile`, `estg_aktivitaetsfreibetrag_alter_zeile` |
+| [`Altersgrenzen/KrntSpAG.lean`](AustrianLawLean/Altersgrenzen/KrntSpAG.lean) | Übersichtsseite Altersgrenzen: Automatensalon in Kärnten ab 18 (§ 14 K-SGAG) | `krnt_automatensalon_ab_18` |
 | [`Altersgrenzen/NOeSportG.lean`](AustrianLawLean/Altersgrenzen/NOeSportG.lean) | Übersichtsseite Altersgrenzen: NÖ Sportgesetz (§§ 15, 26, 26b, 26c) | `noe_sport_helm_alter`, `noe_sport_schilehrer_alter`, `noe_sport_schischule_alter`, `noe_sport_radhelm_alter` |
 | [`Altersgrenzen/SanG.lean`](AustrianLawLean/Altersgrenzen/SanG.lean) | Übersichtsseite Altersgrenzen: Sanitäter (§ 27 Abs 1 Z 1) | `sang_ausbildung_alter_zeile` |
 | [`Altersgrenzen/SbgPSMG.lean`](AustrianLawLean/Altersgrenzen/SbgPSMG.lean) | Übersichtsseite Altersgrenzen: Salzburger Pflanzenschutzmittelgesetz (§ 6 Abs 1) | `sbg_pflanzenschutz_alter_zeile` |

@@ -63,7 +63,7 @@ theorem fuenfzehn_jahre_nein : Ausspielbewilligung.dauerZulaessig ⟨2026, 3, 1�
     **Antwort:** Nein. Herausgegeben wird nur, wenn Sie in den letzten fünf Jahren nicht wegen einer Übertretung nach § 34 Abs 1
     bestraft wurden (§ 27 Abs 1 K-SGAG). -/
 theorem automat_nach_strafe :
-    (Massnahmen.Automat.mk false .nein (some ⟨2023, 3, 1⟩)).herauszugeben ⟨2026, 3, 1⟩ = some .nein := by
+    (Massnahmen.Automat.mk .nein .nein (some ⟨2023, 3, 1⟩)).herauszugeben ⟨2026, 3, 1⟩ = some .nein := by
   decide +kernel
 
 /-- **Frage:** In einem in Kärnten beschlagnahmten Automaten liegen 500 Euro. Sie schulden dem Land 300 Euro Abgaben und 400 Euro

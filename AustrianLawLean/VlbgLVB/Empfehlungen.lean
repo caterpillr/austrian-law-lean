@@ -23,10 +23,9 @@ gerechnet.
 obersten weisungsberechtigten Organ zugegangen ist (Eingabe `zugang`). Die Monatsfrist endet am gleichen Tag des übernächsten Monats
 (`Datum.plusMonate`, mit Klemmregel für Monatsenden).
 
-**Verschiebung (Lesart).** § 3 Abs 6 nennt §§ 32 und 33 AVG nicht. Ein Ende auf einen Samstag, Sonntag oder Feiertag verschiebt die
-Frist hier über Art 5 EuFrÜb (`Fristende.rechtzeitigAvgOderArt5`). Gegenlesart ohne jede Verschiebung: ein Entsprechen am Montag nach
-dem Samstag wäre dann zu spät. Das Modell folgt Art 5 EuFrÜb. Am 24. Dezember und am Karfreitag, wo die Regeln auseinandergehen, ist die
-Antwort `offen`.
+**Verschiebung (offene Lesart).** § 3 Abs 6 nennt §§ 32 und 33 AVG nicht, und die Frist ist eine Höchstfrist. Das Modell rechnet beide Enden
+(`Fristende.rechtzeitigMitOderOhneVerschiebung`): bis zum rechnerischen Tag `ja`, nach dem auf einen Werktag verschobenen `nein`,
+dazwischen `offen`.
 
 **Rechtsfolge.** Der Text nennt für das nicht fristgerechte Entsprechen genau eine Folge: das Organ muss schriftlich begründen, warum
 nicht fristgerecht entsprochen wird. `nein` heißt deshalb: nicht fristgerecht entsprochen, also Begründungspflicht. Eine weitere Folge
@@ -49,8 +48,8 @@ Entsprechen vor dem Zugang liegt (unmögliche Eingabe), antworten sie `offen`.
 ## Befunde
 
 * **Die Frist bindet an eine Begründung, nicht an eine Sanktion:** `nein` verlangt eine schriftliche Begründung (`empfehlungsfrist`).
-* **Kein § 33 AVG in § 3 Abs 6:** Das Wochenende verschiebt die Frist nach Art 5 EuFrÜb, nicht nach § 33 AVG; das Ergebnis am Samstag
-  ist in beiden Lesarten gleich, am 24. Dezember und am Karfreitag nicht (`offen`).
+* **Endet die Frist am Wochenende, bleibt der Montag offen:** § 3 Abs 6 nennt § 33 AVG nicht, und kein Rechtssatz ordnet eine
+  Verschiebung an.
 
 ## Nicht modelliert
 
@@ -83,19 +82,21 @@ wurde). `ja`: fristgerecht; `nein`: nicht fristgerecht, dann ist nach dem Text s
 Text nicht. Ein Entsprechen vor dem Zugang ist eine unmögliche Eingabe (`offen`). Stelle: § 3 Abs 2 Satz 2. -/
 def empfehlungsfrist (zugang entsprechung : Datum) : Wertung :=
   if Datum.lt zugang fassungStichtag || Datum.lt entsprechung zugang then .offen
-  else Fristende.rechtzeitigAvgOderArt5 (zugang.plusMonate 2) entsprechung
+  else Fristende.rechtzeitigMitOderOhneVerschiebung (zugang.plusMonate 2) entsprechung
 
-/-- **Beispiel (Samstag):** Zugang am Montag, 2. März 2026. Die Frist endet am Samstag, 2. Mai 2026, und verschiebt sich nach Art 5
-EuFrÜb auf Montag, 4. Mai 2026. Ein Entsprechen am 4. Mai ist fristgerecht, am 5. Mai nicht. -/
+/-- **Beispiel (Samstag):** Zugang am Montag, 2. März 2026. Die zwei Monate enden am Samstag, 2. Mai 2026: bis dahin `ja`, am Montag,
+4. Mai, `offen` (Verschiebung nicht angeordnet), am 5. Mai `nein`. -/
 theorem beispiel_lvb_frist_samstag :
-    empfehlungsfrist ⟨2026, 3, 2⟩ ⟨2026, 5, 4⟩ = .ja ∧
+    empfehlungsfrist ⟨2026, 3, 2⟩ ⟨2026, 5, 2⟩ = .ja ∧
+      empfehlungsfrist ⟨2026, 3, 2⟩ ⟨2026, 5, 4⟩ = .offen ∧
       empfehlungsfrist ⟨2026, 3, 2⟩ ⟨2026, 5, 5⟩ = .nein := by
   decide +kernel
 
 /-- **Beispiel (Monatsende):** Zugang am 31. Dezember 2025. Zwei Monate später fehlt der 31. Februar; die Frist endet mit dem letzten Tag
-des Februars 2026 (Samstag), also Montag, 2. März 2026. -/
+des Februars 2026 (Samstag). Am Montag, 2. März, ist es `offen`, am 3. März `nein`. -/
 theorem beispiel_lvb_frist_klemme :
-    empfehlungsfrist ⟨2025, 12, 31⟩ ⟨2026, 3, 2⟩ = .ja ∧
+    empfehlungsfrist ⟨2025, 12, 31⟩ ⟨2026, 2, 28⟩ = .ja ∧
+      empfehlungsfrist ⟨2025, 12, 31⟩ ⟨2026, 3, 2⟩ = .offen ∧
       empfehlungsfrist ⟨2025, 12, 31⟩ ⟨2026, 3, 3⟩ = .nein := by
   decide +kernel
 

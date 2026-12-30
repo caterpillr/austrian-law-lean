@@ -33,7 +33,8 @@ mit dem Ablauf des Tages vor dem Geburtstag vollendet; `nach Ablauf` des n-ten L
 ## Geltungsbeginn
 
 § 5 gilt in der gerechneten Fassung seit 1. Juli 2006, § 6 seit 1. Jänner 2002, § 8a seit 1. Jänner 2003, §§ 11 und 12 seit 1. Oktober 2024.
-Vor dem jeweiligen Tag geben die Funktionen `none`; die Vorfassungen sind nicht gerechnet. Die Fristen und Zeiträume hier (Sperre der Definitivstellung,
+Vor dem jeweiligen Tag geben die Funktionen der §§ 5, 8a, 11 und 12 `none`; bei § 6 prüft nur `verhinderungsEnde` die Geburt (vor 2002),
+`verhinderungsAnspruch` hat keinen Tag. Die Vorfassungen sind nicht gerechnet. Die Fristen und Zeiträume hier (Sperre der Definitivstellung,
 Karenzdauer) sind materielle Fristen des Dienstrechts und keine Verfahrensfristen; die COVID-19-Gesetze des Frühjahrs 2020 sind nicht
 angewendet, und §§ 11 und 12 rechnen erst ab 2024.
 
@@ -50,7 +51,8 @@ angewendet, und §§ 11 und 12 rechnen erst ab 2024.
   die Voraussetzungen der §§ 2 bis 4 (Haushalt) bleiben Eingaben.
 * § 5 Abs 2 (Beginn: Tag der Annahme oder Übernahme) und Abs 3 (‚unverzüglich‘).
 * § 6 Abs 4 (‚unverzüglich‘), Abs 5 (§ 12 ist anzuwenden).
-* § 8 und § 8a Abs 1 Betrag: die Geringfügigkeitsgrenze nach § 5 Abs 2 Z 2 ASVG ist Eingabe.
+* § 8 (sonstige Bezüge und Urlaub): Verweise auf das Oö. MSchG, keine eigene Rechenregel.
+* § 8a Abs 1: Die Geringfügigkeitsgrenze nach § 5 Abs 2 Z 2 ASVG ist Eingabe, nicht als Betrag gerechnet.
 * § 11 Abs 1 und 2: die übrigen Voraussetzungen der §§ 2 und 3 (gemeinsamer Haushalt, Mindestdauer) und ‚unverzüglich‘.
 * § 12 Abs 1 Z 1 bis 3 im Einzelnen (siehe `OoeVaeKG.Karenz`).
 -/

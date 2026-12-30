@@ -166,41 +166,49 @@ def geldwaescheEinfachCent : Nat := 2200000
 def geldwaescheSchwerCent : Nat := 100000000
 
 /-- Ist eine Geldstrafe von `cent` nach § 34a zulässig? `schwer`: schwerwiegender, wiederholter oder systematischer Verstoß gegen
-die in Abs 2 genannten Bestimmungen; `nutzenCent`: bezifferter Nutzen, sonst `none`. -/
-def geldwaescheStrafeZulaessig (tattag : Datum) (schwer : Bool) (nutzenCent : Option Nat) (cent : Nat) : Option Wertung :=
+die in Abs 2 genannten Bestimmungen (Wertung; bei `offen` ist alles bis zum Fixbetrag des Abs 1 zulässig, darüber bleibt es offen, außer
+auch der höhere Rahmen wäre überschritten); `nutzenCent`: bezifferter Nutzen, sonst `none`. -/
+def geldwaescheStrafeZulaessig (tattag : Datum) (schwer : Wertung) (nutzenCent : Option Nat) (cent : Nat) : Option Wertung :=
+  let einfach := Wertung.ofBool (decide (cent ≤ geldwaescheEinfachCent))
+  let hoch : Wertung := match nutzenCent with
+    | none => Wertung.ofBool (decide (cent ≤ geldwaescheSchwerCent))
+    | some n =>
+      if cent ≤ max geldwaescheEinfachCent (min geldwaescheSchwerCent (2 * n)) then .ja
+      else if max geldwaescheSchwerCent (2 * n) < cent then .nein
+      else .offen
   if Datum.le giltAb34a tattag then
-    some (if !schwer then Wertung.ofBool (decide (cent ≤ geldwaescheEinfachCent))
-      else match nutzenCent with
-        | none => Wertung.ofBool (decide (cent ≤ geldwaescheSchwerCent))
-        | some n =>
-          if cent ≤ max geldwaescheEinfachCent (min geldwaescheSchwerCent (2 * n)) then .ja
-          else if max geldwaescheSchwerCent (2 * n) < cent then .nein
-          else .offen)
+    some (match schwer with
+      | .nein => einfach
+      | .ja => hoch
+      | .offen => if cent ≤ geldwaescheEinfachCent then .ja else if hoch = .nein then .nein else .offen)
   else none
 
 /-- Bei beziffertem Nutzen entscheidet das Modell zwischen dem niedrigeren und dem höheren Rahmen nicht. -/
 theorem krnt_geldwaesche_rahmen_nutzen (tattag : Datum) (ht : Datum.le giltAb34a tattag = true) (n cent : Nat)
     (hu : max geldwaescheEinfachCent (min geldwaescheSchwerCent (2 * n)) < cent) (ho : cent ≤ max geldwaescheSchwerCent (2 * n)) :
-    geldwaescheStrafeZulaessig tattag true (some n) cent = some .offen := by
+    geldwaescheStrafeZulaessig tattag .ja (some n) cent = some .offen := by
   have h1 : ¬ cent ≤ max geldwaescheEinfachCent (min geldwaescheSchwerCent (2 * n)) := by omega
   have h2 : ¬ max geldwaescheSchwerCent (2 * n) < cent := by omega
   simp [geldwaescheStrafeZulaessig, ht, h1, h2]
 
-example : geldwaescheStrafeZulaessig ⟨2025, 1, 1⟩ true (some 100000000) 150000000 = some .offen :=
+example : geldwaescheStrafeZulaessig ⟨2025, 1, 1⟩ .ja (some 100000000) 150000000 = some .offen :=
   krnt_geldwaesche_rahmen_nutzen _ (by decide +kernel) _ _ (by decide) (by decide)
 
 /-- Grenzen: 22 000 Euro ohne Schwere; 1 000 000 Euro oder das Zweifache des Nutzens. -/
 example :
-    geldwaescheStrafeZulaessig ⟨2025, 1, 1⟩ false none 2200000 = some .ja ∧
-    geldwaescheStrafeZulaessig ⟨2025, 1, 1⟩ false none 2200001 = some .nein ∧
-    geldwaescheStrafeZulaessig ⟨2025, 1, 1⟩ true none 100000000 = some .ja ∧
-    geldwaescheStrafeZulaessig ⟨2025, 1, 1⟩ true none 100000001 = some .nein ∧
-    geldwaescheStrafeZulaessig ⟨2025, 1, 1⟩ true (some 80000000) 160000000 = some .offen ∧
-    geldwaescheStrafeZulaessig ⟨2025, 1, 1⟩ true (some 80000000) 160000001 = some .nein ∧
-    geldwaescheStrafeZulaessig ⟨2025, 1, 1⟩ true (some 80000000) 100000000 = some .ja ∧
-    geldwaescheStrafeZulaessig ⟨2025, 1, 1⟩ true (some 100000) 2200000 = some .ja ∧
-    geldwaescheStrafeZulaessig ⟨2025, 1, 1⟩ true (some 100000) 2200001 = some .offen ∧
-    geldwaescheStrafeZulaessig ⟨2019, 12, 16⟩ false none 100 = none := by
+    geldwaescheStrafeZulaessig ⟨2025, 1, 1⟩ .nein none 2200000 = some .ja ∧
+    geldwaescheStrafeZulaessig ⟨2025, 1, 1⟩ .nein none 2200001 = some .nein ∧
+    geldwaescheStrafeZulaessig ⟨2025, 1, 1⟩ .ja none 100000000 = some .ja ∧
+    geldwaescheStrafeZulaessig ⟨2025, 1, 1⟩ .ja none 100000001 = some .nein ∧
+    geldwaescheStrafeZulaessig ⟨2025, 1, 1⟩ .ja (some 80000000) 160000000 = some .offen ∧
+    geldwaescheStrafeZulaessig ⟨2025, 1, 1⟩ .ja (some 80000000) 160000001 = some .nein ∧
+    geldwaescheStrafeZulaessig ⟨2025, 1, 1⟩ .ja (some 80000000) 100000000 = some .ja ∧
+    geldwaescheStrafeZulaessig ⟨2025, 1, 1⟩ .ja (some 100000) 2200000 = some .ja ∧
+    geldwaescheStrafeZulaessig ⟨2025, 1, 1⟩ .ja (some 100000) 2200001 = some .offen ∧
+    geldwaescheStrafeZulaessig ⟨2025, 1, 1⟩ .offen none 2200000 = some .ja ∧
+    geldwaescheStrafeZulaessig ⟨2025, 1, 1⟩ .offen none 2200001 = some .offen ∧
+    geldwaescheStrafeZulaessig ⟨2025, 1, 1⟩ .offen none 100000001 = some .nein ∧
+    geldwaescheStrafeZulaessig ⟨2019, 12, 16⟩ .nein none 100 = none := by
   decide +kernel
 
 /-! ## § 34c: Verjährung -/

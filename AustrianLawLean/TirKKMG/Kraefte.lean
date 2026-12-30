@@ -173,8 +173,20 @@ def imAmt (neubestellt : Bool) (widerrufen : Bool) : Bool := !neubestellt && !wi
 /-- § 6 Abs 2: Ohne Neubestellung und Widerruf bleibt das Mitglied im Amt. -/
 example : imAmt false false = true ∧ imAmt true false = false ∧ imAmt false true = false := by decide
 
-/-- § 6 Abs 3: Die Bestellung ist zu widerrufen, wenn eine Voraussetzung nachträglich weggefallen ist. -/
-def widerrufPflicht (g : Gremium) (p : Person) : Wertung := (bestellbar g p).nicht
+/-- § 6 Abs 3: Die Bestellung ist zu widerrufen, wenn eine Voraussetzung nachträglich weggefallen ist. Gehört ein Mitglied der
+    Einsatzleitung auch einer anderen an, sagt der Text nicht, welche Bestellung zu widerrufen ist (§ 4 Abs 4 verbietet nur die
+    weitere): dann `offen`, außer eine andere Voraussetzung fehlt. -/
+def widerrufPflicht (g : Gremium) (p : Person) : Wertung :=
+  match g with
+  | .einsatzleitung =>
+    if p.bundespolizei then .ja
+    else if p.andereEinsatzleitung then (p.geeignet.und p.zumutbar).nicht.oder .offen
+    else (p.geeignet.und p.zumutbar).nicht
+  | .lawinenkommission => (bestellbar g p).nicht
+
+/-- § 6 Abs 3 und § 4 Abs 4: Bei zwei Einsatzleitungen bleibt offen, welche Bestellung fällt. -/
+example : widerrufPflicht .einsatzleitung ⟨.ja, .ja, false, false, true⟩ = .offen ∧
+    widerrufPflicht .einsatzleitung ⟨.nein, .ja, false, false, true⟩ = .ja := by decide
 
 /-- § 6 Abs 3: Wer in die Bundespolizei eintritt, dessen Bestellung zur Einsatzleitung ist zu widerrufen. -/
 example : widerrufPflicht .einsatzleitung ⟨.ja, .ja, true, false, false⟩ = .ja ∧ widerrufPflicht .einsatzleitung ⟨.ja, .ja, false, false, false⟩ = .nein := by

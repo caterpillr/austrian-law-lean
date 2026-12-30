@@ -20,7 +20,7 @@ Anwesenheit von mindestens zwei Dritteln der Mitglieder erforderlich.“
 Wortlaut § 19 Abs 6: „Zur Annahme eines Antrages auf Zuerkennung der Dringlichkeit ist die Mehrheit von zwei Dritteln der
 abgegebenen Stimmen erforderlich.“
 
-Abs 5 verlangt die Anwesenheit nur bei der Abstimmung. Das Modell prüft beides im Augenblick der Abstimmung.
+§ 68a Abs 5 verlangt die Anwesenheit nur bei der Abstimmung. Das Modell prüft beides im Augenblick der Abstimmung.
 
 **Modelliert:** die Beschlussarten, die § 68a Abs 1 bis 3 ausdrücklich nennt und die Menschen im Alltag des Landtages
 begegnen (Auswahl, siehe unten). Die Zählregeln stehen in `AustrianLawLean.Landtag.Mehrheit`.
@@ -28,7 +28,7 @@ begegnen (Auswahl, siehe unten). Die Zählregeln stehen in `AustrianLawLean.Land
 **Ausschüsse:** § 68a Abs 1 gilt unmittelbar auch für die Ausschüsse. Abs 4 nennt vier Beschlüsse mit zwei Dritteln
 (vertrauliche Sitzung, Redezeit, Tagesordnung, Änderung vor der Verteilung des Berichtes); sie sind hier nicht gesondert modelliert.
 
-**Enthaltungen:** § 65 Abs 2 K-LTGO: „Stimmenthaltung gilt als Gegenstimme.“ Der Aufrufer rechnet Enthaltungen zu `nein`.
+**Enthaltungen:** § 65 Abs 2 K-LTGO (`LKT12004117`): „Stimmenthaltung gilt als Gegenstimme.“ Der Aufrufer rechnet Enthaltungen zu `nein`.
 
 ## Geltungsbeginn
 
@@ -92,12 +92,13 @@ def anwesenheitReicht : Beschluss → Nat → Nat → Bool
 
 /-- Ein Beschluss ist gültig, wenn Anwesenheit und Mehrheit reichen (`m` Mitglieder, `a` anwesend, `ja`/`nein` Stimmen). -/
 def gueltig (b : Beschluss) (m a ja nein : Nat) : Bool :=
-  anwesenheitReicht b m a && mehrheitErreicht (art b) ja nein
+  anwesenheitReicht b m a && mehrheitErreicht (art b) ja nein && moeglich m a ja nein
 
 /-- Die Dringlichkeit (§ 19 Abs 6) braucht zwei Drittel der abgegebenen Stimmen; die Anwesenheit bleibt die Hälfte. -/
 theorem dringlichkeit_zwei_drittel (m a ja nein : Nat) :
     art .dringlichkeit = .zweiDrittel ∧
-    gueltig .dringlichkeit m a ja nein = (anwesendMindestensHaelfte m a && mehrheitErreicht .zweiDrittel ja nein) := by
+    gueltig .dringlichkeit m a ja nein =
+      (anwesendMindestensHaelfte m a && mehrheitErreicht .zweiDrittel ja nein && moeglich m a ja nein) := by
   constructor <;> rfl
 
 /-- Eine Mehrheit von zwei Dritteln erfüllt auch die einfache Mehrheit: bei jedem Beschluss mit zwei Dritteln
@@ -105,15 +106,16 @@ theorem dringlichkeit_zwei_drittel (m a ja nein : Nat) :
 theorem zweiDrittel_gueltig_impl_mehrheit (b : Beschluss) (hb : art b = .zweiDrittel) (m a ja nein : Nat)
     (h : gueltig b m a ja nein = true) : mehrheitErreicht .mehrAlsHaelfte ja nein = true := by
   unfold gueltig at h
-  rw [Bool.and_eq_true, hb] at h
-  exact zweiDrittel_impl_mehrAlsHaelfte ja nein h.2
+  rw [hb] at h
+  simp only [Bool.and_eq_true] at h
+  exact zweiDrittel_impl_mehrAlsHaelfte ja nein h.1.2
 
 /-- Der Gesetzesvorschlag mit Frist unter zwei Tagen ist strenger als der gewöhnliche Beschluss. -/
 theorem gesetzVerteiltAnders_strenger (m a ja nein : Nat)
     (h : gueltig .gesetzVerteiltAnders m a ja nein = true) : gueltig .gewoehnlich m a ja nein = true := by
   unfold gueltig anwesenheitReicht art at h ⊢
-  rw [Bool.and_eq_true] at h ⊢
-  exact ⟨zweiDrittel_anwesend_impl_haelfte m a h.1, h.2⟩
+  simp only [Bool.and_eq_true] at h ⊢
+  exact ⟨⟨zweiDrittel_anwesend_impl_haelfte m a h.1.1, h.1.2⟩, h.2⟩
 
 -- Beispiele: beide Seiten der Grenzen.
 example : gueltig .gewoehnlich 10 6 2 (0 + 2) = false := by decide

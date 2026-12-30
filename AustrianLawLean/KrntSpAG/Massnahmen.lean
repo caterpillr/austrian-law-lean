@@ -175,7 +175,8 @@ example : vernichtungInFrist (argKalender .offen) ⟨2025, 3, 10⟩ ⟨2026, 3, 
 
 /-- Ein beschlagnahmter Automat. -/
 structure Automat where
-  eingezogen : Bool
+  /-- Wird oder ist der Automat eingezogen (§ 27 Abs 1: herauszugeben sind nur Automaten, ‚die nicht eingezogen werden‘)? -/
+  eingezogen : Wertung
   /-- Kann nach § 17 Abs 1 oder 2 VStG für verfallen erklärt werden. -/
   verfallMoeglich : Wertung
   /-- Letzte Bestrafung des Aufstellers und Betreibers nach § 34 Abs 1, sonst `none`. -/
@@ -190,7 +191,7 @@ def bestraftInDenLetztenFuenfJahren (a : Automat) (tag : Datum) : Bool :=
 /-- § 27 Abs 1: Ist der Automat am Tag `tag` dem Aufsteller und Betreiber herauszugeben? -/
 def Automat.herauszugeben (a : Automat) (tag : Datum) : Option Wertung :=
   if Datum.le giltAb25 tag then
-    some (Wertung.und (Wertung.ofBool (!a.eingezogen)) (Wertung.und (Wertung.nicht a.verfallMoeglich)
+    some (Wertung.und (Wertung.nicht a.eingezogen) (Wertung.und (Wertung.nicht a.verfallMoeglich)
       (Wertung.ofBool (!bestraftInDenLetztenFuenfJahren a tag))))
   else none
 
@@ -200,15 +201,15 @@ theorem krnt_keine_herausgabe_nach_strafe (a : Automat) (tag : Datum) (ht : Datu
   cases he : a.eingezogen <;> cases hv : a.verfallMoeglich <;>
     simp [Automat.herauszugeben, ht, h, he, hv, Wertung.und, Wertung.nicht, Wertung.ofBool]
 
-example : (Automat.mk false .nein (some ⟨2022, 1, 1⟩)).herauszugeben ⟨2026, 1, 1⟩ = some .nein :=
+example : (Automat.mk .nein .nein (some ⟨2022, 1, 1⟩)).herauszugeben ⟨2026, 1, 1⟩ = some .nein :=
   krnt_keine_herausgabe_nach_strafe _ _ (by decide +kernel) (by decide +kernel)
 
 /-- Bestraft am 3. Mai 2021: am 3. Mai 2026 noch nicht, am 4. Mai 2026 wieder herauszugeben. -/
 example :
-    let a : Automat := ⟨false, .nein, some ⟨2021, 5, 3⟩⟩
+    let a : Automat := ⟨.nein, .nein, some ⟨2021, 5, 3⟩⟩
     a.herauszugeben ⟨2026, 5, 3⟩ = some .nein ∧ a.herauszugeben ⟨2026, 5, 4⟩ = some .ja ∧
-    (Automat.mk true .nein none).herauszugeben ⟨2026, 5, 4⟩ = some .nein ∧
-    (Automat.mk false .offen none).herauszugeben ⟨2026, 5, 4⟩ = some .offen ∧
+    (Automat.mk .ja .nein none).herauszugeben ⟨2026, 5, 4⟩ = some .nein ∧
+    (Automat.mk .nein .offen none).herauszugeben ⟨2026, 5, 4⟩ = some .offen ∧
     a.herauszugeben ⟨2012, 1, 1⟩ = none := by
   decide +kernel
 

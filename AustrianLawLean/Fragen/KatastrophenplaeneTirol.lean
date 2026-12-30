@@ -27,7 +27,8 @@ open AustrianLawLean.TirKKMG.Stufen in
 /-- **Frage:** In Tirol dauert ein Einsatz neun Stunden, und dafür sind insgesamt 100 Personen nötig. Ist das ein
     Großschadensereignis?
     **Antwort:** Nein. Nötig sind mehr als 100 Personen während eines durchgehenden Zeitraums von mindestens acht Stunden (§ 2 Abs 3
-    Tiroler Krisen- und Katastrophenmanagementgesetz 2025). Mit 101 Personen wäre es eines. -/
+    Tiroler Krisen- und Katastrophenmanagementgesetz 2025). Mit 101 Personen wäre es eines,
+    wenn der Einsatz einer Katastrophe gilt (§ 2 Abs 3). -/
 theorem frage_tir_grossschaden :
     grossschadensereignis .ja 9 100 = .nein ∧ grossschadensereignis .ja 9 101 = .ja := by decide
 
@@ -59,7 +60,7 @@ theorem frage_tir_sperre_ablauf :
 
 open AustrianLawLean.TirKKMG.Kraefte in
 /-- **Frage:** Sie sind Polizistin in Tirol. Kann man Sie in die Einsatzleitung Ihrer Gemeinde bestellen?
-    **Antwort:** Nein. Angehörige der Bundespolizei dürfen nicht zu Mitgliedern einer behördlichen Einsatzleitung bestellt werden
+    **Antwort:** Nein. Nach der Lesart des Modells dürfen Angehörige der Bundespolizei nicht zu Mitgliedern einer behördlichen Einsatzleitung bestellt werden
     (§ 4 Abs 4 Tiroler Krisen- und Katastrophenmanagementgesetz 2025). In die Lawinenkommission ist es mit Zustimmung Ihrer
     Dienstbehörde möglich (§ 5 Abs 6). -/
 theorem frage_tir_polizei :
@@ -76,7 +77,8 @@ theorem frage_tir_vorrat_strafe :
 open AustrianLawLean.TirKKMG.Verguetung in
 /-- **Frage:** Sie sind in Tirol Mitglied einer Lawinenkommission, ohne bei der Gemeinde angestellt zu sein, und hatten am 1. März
     2027 Fahrtkosten. Kommt Ihr Antrag auf Ersatz am 2. März 2028 noch rechtzeitig?
-    **Antwort:** Nein. Den Ersatz schuldet die Gemeinde, aber der Antrag muss längstens innerhalb eines Jahres nach dem Entstehen
+    **Antwort:** Nein. Den Ersatz schuldet die Gemeinde (nicht bei einem Dienstverhältnis zu ihr oder zu einem Unternehmen in
+    ihrem Eigentum, § 26 Abs 2), aber der Antrag muss längstens innerhalb eines Jahres nach dem Entstehen
     der Auslagen eingebracht werden, sonst geht der Anspruch verloren (§ 26 Abs 2 und 4 Tiroler Krisen- und
     Katastrophenmanagementgesetz 2025). -/
 theorem frage_tir_lawinenkommission_antrag :

@@ -51,10 +51,10 @@ theorem frage_steiermark_untersuchung :
     StmkLTGO.untersuchungsEinsetzbar 36 12 = true ∧ StmkLTGO.untersuchungsEinsetzbar 36 11 = false := by
   decide
 
-/-- **Frage:** Im Kärntner Landtag stimmen sechs von zehn Mitgliedern ab: zwei dafür, zwei enthalten sich. Ist der Antrag angenommen?
-    **Antwort:** Nein. Nach § 65 Abs 2 K-LTGO gilt Stimmenthaltung als Gegenstimme; zwei von vier abgegebenen Stimmen sind nicht mehr als die Hälfte (§ 68a Abs 1). In Salzburg (§ 38 Abs 4) und in der Steiermark (§ 59 Abs 2) ist Stimmenthaltung unzulässig. -/
+/-- **Frage:** Im Kärntner Landtag sind sechs von zehn Mitgliedern anwesend: zwei stimmen dafür, vier enthalten sich. Ist der Antrag angenommen?
+    **Antwort:** Nein. Nach § 65 Abs 2 K-LTGO gilt Stimmenthaltung als Gegenstimme; zwei von sechs abgegebenen Stimmen sind nicht mehr als die Hälfte (§ 68a Abs 1). In Salzburg (§ 38 Abs 4) und in der Steiermark (§ 59 Abs 2) ist Stimmenthaltung unzulässig. -/
 theorem frage_kaernten_enthaltung :
-    KLTGO.gueltig .gewoehnlich 10 6 2 (0 + 2) = false := by
+    KLTGO.gueltig .gewoehnlich 10 6 2 (0 + 4) = false := by
   decide
 
 

@@ -35,8 +35,8 @@ theorem frage_sitzungsgeld_mit_bezug :
   decide +kernel
 
 /-- **Frage:** Ich war als Bürgermeister im Burgenland hauptberuflich tätig. Bekomme ich 25 % mehr, wenn ich daneben Einkünfte
-über der Geringfügigkeitsgrenze habe? **Antwort:** Das ist offen. Die hauptberufliche Ausübung ist dann unzulässig, was Ihnen
-in diesem Fall gebührt, sagt das Gesetz aber nicht (§ 25b Abs 2 Bgld. GBezG). -/
+über der Geringfügigkeitsgrenze habe? **Antwort:** Offen. Die hauptberufliche Ausübung ist dann unzulässig; ob der Zuschlag (zum
+Bezug nach § 6, nicht in Eisenstadt und Rust) trotzdem gebührt, ist nach dem Modell nicht entschieden (§ 25b Abs 2 Bgld. GBezG). -/
 theorem frage_hauptberuflich_einkuenfte : zuschlag .hauptberuflich .nein .ja = .offen := by
   decide
 

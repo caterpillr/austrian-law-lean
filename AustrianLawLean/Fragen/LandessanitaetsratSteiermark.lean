@@ -33,8 +33,8 @@ theorem frage_stmk_umlauf :
     umlaufBeschlossen true 10 10 true = some false ∧ umlaufBeschlossen true 11 10 true = some true := by
   decide
 
-/-- **Frage:** In der Steiermark ist die Gesetzgebungsperiode des Landtages am 30. Juni 2026 zu Ende. Wie lange bleibt ein Mitglied des Landessanitätsrates ohne Neubestellung im Amt, und wie lange, wenn die neuen Mitglieder am 1. Oktober 2026 bestellt sind?
-    **Antwort:** Ohne Neubestellung höchstens sechs Monate, also bis zum 30. Dezember 2026; danach nicht mehr (§ 3 Abs 1 Satz 3 Steiermärkisches Landessanitätsratsgesetz). Mit der Bestellung der Nachfolger endet die Weiterausübung früher. Das Beispieldatum ist frei gewählt. Das Gesetz gilt seit 21. März 2019. -/
+/-- **Frage:** In der Steiermark ist die Gesetzgebungsperiode des Landtages am 30. Juni 2026 zu Ende. Wie lange bleibt ein bestelltes Mitglied des Landessanitätsrates ohne Neubestellung im Amt, und wie lange, wenn die neuen Mitglieder am 1. Oktober 2026 bestellt sind?
+    **Antwort:** Ohne Neubestellung höchstens sechs Monate, also nach der Zählweise des Modells bis zum 30. Dezember 2026; danach nicht mehr (§ 3 Abs 1 Satz 3 Steiermärkisches Landessanitätsratsgesetz). Mit der Bestellung der Nachfolger endet die Weiterausübung früher. Das Beispieldatum ist frei gewählt. Das Gesetz gilt seit 21. März 2019. -/
 theorem frage_stmk_weiterausueben :
     weiterAusuebungZulaessig { jahr := 2026, monat := 6, tag := 30 } { jahr := 2026, monat := 12, tag := 30 } false = some true ∧
     weiterAusuebungZulaessig { jahr := 2026, monat := 6, tag := 30 } { jahr := 2026, monat := 12, tag := 31 } false = some false ∧

@@ -53,6 +53,8 @@ anzuwenden; `Lage.stufeAm` antwortet dort `none`. Gelesen: §§ 2, 3, 33 im RIS-
   `istKatastrophe` angenommen. Abs 4 bis 8 (Abwehr, Bekämpfung, Maßnahmen): Begriffe ohne eigene Rechtsfolge.
 * § 2 Abs 12 (Krise) und Abs 13 bis 23 (Begriffe zu Notfallplan-Betrieben): Wertungen und Verweise auf Unionsrecht.
 * § 3 Abs 5 (Krisenmanagement) und § 4 (Einsatzleitung).
+* § 21 Abs 4: Bei Gefahr im Verzug können Bezirkshauptmannschaft bzw. Landesregierung bis zum Einschreiten der zuständigen Behörde
+  selbst Maßnahmen verfügen; die Funktion `behoerde` gibt nur die ordentliche Zuständigkeit.
 
 Keine Rechtsauskunft. Siehe README.
 -/

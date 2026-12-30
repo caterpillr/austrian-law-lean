@@ -29,15 +29,15 @@ Mitglieder bleiben längstens sechs Monate) ist nicht modelliert; im Modell steh
 ## Rechtsprechung
 
 Abfrage am 30. Dezember 2026 beim RIS nach „Landessanitätsrat“ (Justiz, Vwgh, Vfgh, BVwG, Lvwg; Rechtssätze und Text):
-keine Entscheidung legt §§ 3, 5, 6 oder 7 dieses Gesetzes aus. Der OGH (12 Ob 197/97b) und der VwGH (2013/11/0263) erwähnen den
+unter den gelesenen Entscheidungen legt keine §§ 3, 5, 6 oder 7 dieses Gesetzes aus. Der OGH (12 Ob 197/97b) und der VwGH (2013/11/0263) erwähnen den
 steirischen Landessanitätsrat nur als Gutachter im Krankenanstaltenrecht; der VfGH (G 178/2014, V 90/2014) betrifft Tirol. Nicht
 gelesen sind die übrigen Treffer der VfGH- und VwGH-Listen sowie die Lvwg-Treffer. Das Modell stützt sich auf keine Entscheidung;
 Lesarten sind unten als solche genannt.
 
 ## Annahmen
 
-* **Zählwerte sind Eingaben.** Anwesende, Stimmen, Verlangende, Monate und die Tatsachen „Bestellung erfolgt“, „Beschlussfähigkeit
-  gegeben“ und „dringend und begründet“ sind Eingaben ohne Voreinstellung. Die Zahl der Mitglieder ist eine Eigenschaft des Gesetzes (§ 2 Abs 1).
+* **Zählwerte sind Eingaben.** Anwesende, Stimmen, Verlangende, Monate und die Tatsachen „Bestellung erfolgt“, ‚Beschlussfähigkeit
+  gegeben‘ und „dringend und begründet“ sind Eingaben ohne Voreinstellung. Die Zahl der Mitglieder ist eine Eigenschaft des Gesetzes (§ 2 Abs 1).
 * **Mitgliederzahl (§ 2 Abs 1) (Lesart):** Es zählen die Sitze: der Leiter der Organisationseinheit (Z 1), eine Person des
   Gesundheitsfonds (Z 2) und neun Mitglieder (Z 3), zusammen elf. Ersatzmitglieder (§ 3 Abs 7) zählen nicht mit. Ein unbesetzter
   Sitz verändert die Zahl nicht.
@@ -48,12 +48,15 @@ Lesarten sind unten als solche genannt.
 * **„Stimmen“ bei der Wahl (§ 5 Satz 3) (Lesart):** Gezählt werden die abgegebenen Stimmen.
 * **Vorsitz bei Abstimmung (§ 7 Abs 2 und 3) (Lesart):** Der Vorsitz zählt zu den Anwesenden und den Stimmen dafür. Bei Gleichstand
   entscheidet seine Stimme; gibt er sie dafür ab, ist der Antrag angenommen. Vertritt die Stellvertretung den Vorsitz, gilt die
-  Regel für den Vorsitz nicht ausdrücklich; das Modell rechnet sie nicht.
+  Regel für den Vorsitz nicht ausdrücklich; das Modell gibt beim Gleichstand `none`
+  (`beschlossenUnterStellvertretung`).
 * **Umlauf (§ 7 Abs 5) (Lesart):** Die Mehrheit wird wie in einer Sitzung über alle Mitglieder gerechnet. Dringlichkeit und ein
   begründeter Antrag sind Voraussetzungen, die das Modell als Eingabe nimmt, nicht prüft.
 * **Einberufung (§ 6 Abs 2): Tagesordnung und Pflicht.** „Dem Verlangen … ist der Vorschlag einer Tagesordnung anzuschließen“ ist
   eine Ordnungsvorschrift ohne Rechtsfolge; kein Ausschlussgrund. Die Pflicht „zumindest zweimal jährlich“ ist nicht modelliert.
-* **Frist für die Einberufung** nennt das Gesetz nicht. Die Geschäftsordnung (Verordnung 20000060 § 5 Abs 3) sagt „binnen angemessener Frist“.
+* **Frist für die Einberufung** nennt das Gesetz nicht. Die Geschäftsordnung (Verordnung 20000060 § 5 Abs 3) sagt
+  ‚binnen angemessener Frist‘ und verlangt für dieses Verlangen drei Mitglieder; § 6 Abs 2 des Gesetzes lässt zwei genügen. Das Modell
+  folgt dem Gesetz; der Widerspruch ist offen.
 * **Drei-Tage-Frist des Umlaufs (§ 7 Abs 5):** nicht modelliert; kein Fristende gerechnet.
 * **Unmögliche Eingaben** (mehr Stimmen als Anwesende, mehr Stimmen als abgegeben) ergeben `none`, nie eine Antwort.
 
@@ -179,10 +182,18 @@ def beschlossen (quorum : Bool) (anwesend dafuer : Nat) (vorsitzDafuer : Bool) :
     some (quorum && (decide (anwesend < 2 * dafuer) || (decide (2 * dafuer = anwesend) && vorsitzDafuer)))
   else none
 
+/-- Führt die Stellvertretung den Vorsitz, sagt der Text nicht, ob ihre Stimme den Gleichstand entscheidet: beim Gleichstand `none`,
+    sonst wie `beschlossen`. -/
+def beschlossenUnterStellvertretung (quorum : Bool) (anwesend dafuer : Nat) : Option Bool :=
+  if quorum && decide (2 * dafuer = anwesend) then none else beschlossen quorum anwesend dafuer false
+
+example : beschlossenUnterStellvertretung true 8 4 = none ∧ beschlossenUnterStellvertretung true 8 5 = some true ∧
+    beschlossenUnterStellvertretung true 8 3 = some false := by decide
+
 /-- Umlaufbeschluss (§ 7 Abs 5): nur wenn alle Mitglieder ihre Stimme abgegeben haben; die Mehrheit wird über alle Mitglieder gerechnet
     (Lesart). Dringlichkeit und begründeter Antrag sind Eingaben. @key 20001466/p7/abs5 -/
 def umlaufBeschlossen (dringlichBegruendet : Bool) (abgegeben dafuer : Nat) (vorsitzDafuer : Bool) : Option Bool :=
-  if abgegeben ≤ mitgliederZahl then
+  if abgegeben ≤ mitgliederZahl ∧ dafuer ≤ abgegeben then
     match beschlossen true mitgliederZahl dafuer vorsitzDafuer with
     | none => none
     | some b => some (dringlichBegruendet && decide (abgegeben = mitgliederZahl) && b)
@@ -257,16 +268,17 @@ theorem beschlossen_ohne_quorum (anwesend dafuer : Nat) (v : Bool) (hd : dafuer 
   simp [beschlossen, hd]
 
 /-- Ein Umlauf ohne die Stimme eines Mitglieds kommt nicht zustande, auch bei klarer Mehrheit (§ 7 Abs 5 Satz 3). -/
-theorem umlauf_ohne_alle_stimmen (dafuer : Nat) (v : Bool) (hd : dafuer ≤ mitgliederZahl) :
+theorem umlauf_ohne_alle_stimmen (dafuer : Nat) (v : Bool) (hd : dafuer ≤ mitgliederZahl - 1) :
     umlaufBeschlossen true (mitgliederZahl - 1) dafuer v = some false := by
   have h : mitgliederZahl - 1 ≠ mitgliederZahl := by
     simp only [mitgliederZahl]
     omega
   have hle : mitgliederZahl - 1 ≤ mitgliederZahl := by omega
+  have hd' : dafuer ≤ mitgliederZahl := by omega
   unfold umlaufBeschlossen
-  simp only [hle, ite_true]
+  simp only [hle, hd, and_self, ite_true]
   cases hb : beschlossen true mitgliederZahl dafuer v with
-  | none => simp [beschlossen, hd] at hb
+  | none => simp [beschlossen, hd'] at hb
   | some b => simp [h]
 
 end AustrianLawLean.StmkLSRG.Landessanitaetsrat

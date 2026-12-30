@@ -48,13 +48,16 @@ def mehrheitErreicht : Art → Nat → Nat → Bool
     Salzburg § 37 Abs 1, Steiermark § 58 Abs 1). -/
 def anwesendMindestensHaelfte (m a : Nat) : Bool := decide (m ≤ 2 * a)
 
+/-- Mögliche Zählung: nicht mehr Anwesende als Mitglieder, nicht mehr abgegebene Stimmen als Anwesende. -/
+def moeglich (m a ja nein : Nat) : Bool := decide (a ≤ m) && decide (ja + nein ≤ a)
+
 /-- Anwesenheit von ‚mehr als der Hälfte‘ der `m` Mitglieder (Steiermark § 34 Abs 2 für Ausschüsse). -/
 def anwesendMehrAlsHaelfte (m a : Nat) : Bool := decide (m < 2 * a)
 
 /-- Anwesenheit von „mindestens zwei Dritteln“ der `m` Mitglieder (K-LTGO § 68a Abs 2). -/
 def anwesendZweiDrittel (m a : Nat) : Bool := decide (2 * m ≤ 3 * a)
 
-/-- ‚nicht weniger als einem Drittel‘ (K-LTGO § 41 Abs 1) und ‚auf schriftlichen Antrag eines Drittels‘ (Steiermark § 31 Abs 1): `n` der `m` Mitglieder reichen. -/
+/-- ‚nicht weniger als einem Drittel‘ (K-LTGO § 41 Abs 1, dort eine Regel für Ausschussmitglieder) und ‚auf schriftlichen Antrag eines Drittels‘ (Steiermark § 31 Abs 1): `n` der `m` Mitglieder reichen. -/
 def mindestensDrittel (m n : Nat) : Bool := decide (m ≤ 3 * n)
 
 /-- Ein Beschluss mit zwei Dritteln der abgegebenen Stimmen erfüllt auch die einfache Mehrheit. -/

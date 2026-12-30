@@ -24,7 +24,7 @@ Entscheidung.
 ## Befunde
 
 * **Schweigen ist nicht Straflosigkeit (`vu_ohne_verhalten_nein`)**: Liegt das Verhalten keiner Ziffer des Abs 1 oder 2 vor, ist es `nein` für
-  diese Ziffern. Das heißt nicht „erlaubt“.
+  diese Ziffern. Das heißt nicht ‚erlaubt‘.
 * **Verschulden, wo der Text es nennt (`vu_lit_a_ohne_grund_nein`, `vu_lit_b_ohne_verschulden_nein`)**: Lit a verlangt „ohne hinreichenden Grund“,
   lit b und c „vorsätzlich oder grob fahrlässig“. Fehlt das Merkmal, ist es für diese Buchstaben `nein`. Für lit d bis n nennt der Text kein
   Verschulden; dort genügt das Verhalten (VStG § 5 nicht geprüft).
@@ -78,7 +78,7 @@ structure Tat where
   merkmal : Wertung
 
 /-- Ob eine Verwaltungsübertretung nach § 28 Abs 1 oder 2 vorliegt. Fehlt das Verhalten, ist es `nein`. Verlangt der Buchstabe ein Merkmal,
-    fehlt es: `nein`. Sonst `ja` (VStG § 5 nicht geprüft). `nein` heißt nicht „erlaubt“. -/
+    fehlt es: `nein`. Sonst `ja` (VStG § 5 nicht geprüft). `nein` heißt nicht ‚erlaubt‘. -/
 def Tat.uebertretung (t : Tat) : Wertung :=
   if !t.verhaltenLiegtVor then .nein
   else match t.art with
@@ -149,7 +149,7 @@ inductive Pflicht where
   | lagebildDaten
   deriving DecidableEq, Repr
 
-/-- § 28 Abs 1 und 2: Unter welche Gruppe fällt die Verletzung der Pflicht? `none`: § 28 nennt keinen Tatbestand (das heißt nicht „erlaubt“
+/-- § 28 Abs 1 und 2: Unter welche Gruppe fällt die Verletzung der Pflicht? `none`: § 28 nennt keinen Tatbestand (das heißt nicht ‚erlaubt‘
     und sagt nichts über andere Gesetze). -/
 def tatbestand : Pflicht → Option Art
   | .externePlanInformation => some .betreiberNotfallplan

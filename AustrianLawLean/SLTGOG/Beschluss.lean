@@ -71,11 +71,11 @@ def art : Beschluss → Art
 
 /-- Ein Beschluss ist gültig, wenn die Hälfte der `m` Mitglieder anwesend ist (§ 37 Abs 1) und die Mehrheit erreicht ist. -/
 def gueltig (b : Beschluss) (m a ja nein : Nat) : Bool :=
-  anwesendMindestensHaelfte m a && mehrheitErreicht (art b) ja nein
+  anwesendMindestensHaelfte m a && mehrheitErreicht (art b) ja nein && moeglich m a ja nein
 
 /-- Verfassungsgesetze und die Geschäftsordnung (§ 37 Abs 6), ausdrücklich mit Anwesenheit der Hälfte. -/
 def verfassungGueltig (m a ja nein : Nat) : Bool :=
-  anwesendMindestensHaelfte m a && mehrheitErreicht .zweiDrittel ja nein
+  anwesendMindestensHaelfte m a && mehrheitErreicht .zweiDrittel ja nein && moeglich m a ja nein
 
 /-- Auf Verlangen eines Viertels der `m` Mitglieder ist die geheime Abstimmung durchzuführen (§ 41 Abs 1): `n` Verlangen. -/
 def geheimVerlangen (m n : Nat) : Bool := decide (m ≤ 4 * n)
@@ -90,8 +90,8 @@ theorem sltgog_gleichstand_abgelehnt (m a n : Nat) : gueltig .gewoehnlich m a n 
 theorem verfassung_impl_mehrAlsHaelfte (m a ja nein : Nat) (h : verfassungGueltig m a ja nein = true) :
     mehrheitErreicht .mehrAlsHaelfte ja nein = true := by
   unfold verfassungGueltig at h
-  rw [Bool.and_eq_true] at h
-  exact zweiDrittel_impl_mehrAlsHaelfte ja nein h.2
+  simp only [Bool.and_eq_true] at h
+  exact zweiDrittel_impl_mehrAlsHaelfte ja nein h.1.2
 
 -- Beispiele: Grenzfälle auf beiden Seiten.
 example : gueltig .gewoehnlich 10 5 3 2 = true := by decide

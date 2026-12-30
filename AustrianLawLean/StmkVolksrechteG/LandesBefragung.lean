@@ -35,7 +35,7 @@ Wortlaut (Auszug):
 ## Geltungsbeginn
 
 Modelliert ist die Fassung vom 29. Dezember 2026. Laut RIS gilt § 82 in dieser Form seit 1. Jänner 2015 (Abs 4 lit f nennt seither 50
-Gemeinden laut LGBl. Nr. 98/2014), § 84 seit 14. Oktober 2005, § 85 seit 1. September 2017, § 95 seit 5. September 2014, § 90 und § 94 seit 14. Oktober 2005 (§ 195 Abs 5), die übrigen hier modellierten seit 1. Jänner
+Gemeinden laut LGBl. Nr. 98/2014), § 84 seit 14. Oktober 2005, § 85 seit 1. September 2017, § 95 seit 5. September 2014, § 90, § 94 und § 190 seit 14. Oktober 2005 (§ 195 Abs 5), die übrigen hier modellierten seit 1. Jänner
 1987. Die mit `…Ab` gekennzeichneten Funktionen geben vor dem
 Datum `none`; die übrigen rechnen nach der heutigen Fassung. Verglichen: § 82 Abs 4 lit f verlangte bis 31. Dezember 2014 80 Gemeinden
 (`LST40009050`).
@@ -51,7 +51,7 @@ Datum `none`; die übrigen rechnen nach der heutigen Fassung. Verglichen: § 82 
 * **Mehrere Fragen (§ 83 Abs 2):** „Eine Gliederung der Frage in mehrere Unterfragen ist zulässig“; ob zwei selbständige Fragen in einem
   Antrag stehen dürfen, sagt der Text nicht (die Rechtsprechung zu § 156 Abs 2 betrifft die Gemeinde und wird nicht übertragen).
 * **Fristen:** wie im Modul `Volksrechte` (§ 190). Die sechs Monate des § 89 Abs 1 werden mit `Datum.plusMonate` und `fristende`
-  gerechnet; fällt das Ende in das Frühjahr 2020, ist nach dem rechnerischen Ende `offen`.
+  gerechnet; berührt die Frist das Frühjahr 2020 (auch wenn sie es nur durchläuft), ist nach dem rechnerischen Ende `offen`.
 * **Unterstützung nach § 89:** Gezählt werden verschiedene Gemeinden; ein Beschluss der antragstellenden Gemeinden zählt mit (Abs 3).
   Die Landesregierung stellt fest, sobald 50 Gemeinden unterstützen oder die sechs Monate abgelaufen sind.
 * **Auflage (§ 91) und Blätter (§ 96 Abs 3):** Rückwärtsfristen (`spaetestensVor`); fällt der letzte Tag auf einen freien Tag, bleibt zwischen dem Werktag davor
@@ -222,8 +222,9 @@ def gemeindeAntragZulaessig (antragstellende : List Nat) (gleichlautend : Bool) 
     @key 20000542/p89/abs3 -/
 def unterstuetzendeGemeinden (antragstellende weitere : List Nat) : Nat := (antragstellende ++ weitere).eraseDups.length
 
-/-- § 89 Abs 1: ein Unterstützungsbeschluss ist innerhalb von sechs Monaten nach der Entscheidung zu fassen; davor `offen`, nach dem
-    Frühjahr 2020 statt `nein` bis zum verlängerten Ende `offen`.
+/-- § 89 Abs 1: ein Unterstützungsbeschluss ist innerhalb von sechs Monaten nach der Entscheidung zu fassen; für Entscheidungen vor
+    2000 `offen`. Berührt die Frist das Frühjahr 2020, ist die Antwort nach dem rechnerischen Ende bis zum verlängerten Ende `offen`
+    statt `nein`.
     @key 20000542/p89/abs1 -/
 def unterstuetzungRechtzeitig (entscheidung beschluss : Datum) : Wertung :=
   if entscheidung.jahr < 2000 then .offen

@@ -112,7 +112,8 @@ open AustrianLawLean.Grundlagen.Fristende
 
 /-! ## § 3: Anfall und Einstellung -/
 
-/-- Beginn des Anspruchs (§ 3 Abs 1): der Tag der Angelobung; ist keine vorgesehen, der Tag der Bestellung.
+/-- Beginn des Anspruchs (§ 3 Abs 1): der Tag der Angelobung; ist keine vorgesehen (`angelobung = none`, nicht: noch nicht erfolgt), der Tag der
+Bestellung.
 @key 10000510/p3/abs1 -/
 def anspruchsbeginn (angelobung : Option Datum) (bestellung : Datum) : Datum :=
   angelobung.getD bestellung
@@ -140,7 +141,11 @@ example : monatsBezug 30000 2026 6 1 31 false = none ∧ monatsBezug 30000 2026 
     monatsBezug 30000 1998 6 1 30 false = none ∧ (monatsBezug 30000 1998 7 1 31 false).isSome = true := by
   decide +kernel
 
-/-- § 3 Abs 2: Wer in einem 31-tägigen Monat vom 1. bis zum 30. oder vom 2. bis zum 31. im Amt ist, hat 30 Tage und bekommt
+/-- Lesart § 3 Abs 2 und 3: Stirbt jemand im Monat des Amtsantritts, bleibt der Anfang gekürzt und nur das Ende reicht bis Monatsende
+(Gegenlesart wegen ‚außer im Fall des Abs. 3‘: voller Monatsbezug). -/
+example : monatsBezug 30000 2026 6 16 20 true = some 15000 := by decide +kernel
+
+/-- § 3 Abs 2, am Juli 2026 gezeigt: Wer in einem 31-tägigen Monat vom 1. bis zum 30. oder vom 2. bis zum 31. im Amt ist, hat 30 Tage und bekommt
 den vollen Bezug. -/
 theorem dreissigTage_voll (bezug : Rat) :
     monatsBezug bezug 2026 7 1 30 false = some bezug ∧ monatsBezug bezug 2026 7 2 31 false = some bezug := by
@@ -496,7 +501,7 @@ example : grenzurteil .besondereBgo 100000 10000 = .grenzeEingehalten ∧
     grenzurteil .sonstigeRust 100000 2000 = .grenzeEingehalten ∧
     grenzurteil .sonstigeRust 100000 2001 = .ueberschreitet := by decide +kernel
 
-/-- §§ 15 und 21: Der Bezug der sonstigen Gemeinderatsmitglieder ist ein „einheitlicher“: Alle bekommen denselben Betrag.
+/-- §§ 15 und 21: Der Bezug der sonstigen Gemeinderatsmitglieder ist ein ‚einheitlicher‘: Alle bekommen denselben Betrag.
 @key 10000510/p15/t1/satz1
 @key 10000510/p21/t1/satz1 -/
 def einheitlich (betraege : List Rat) : Bool :=

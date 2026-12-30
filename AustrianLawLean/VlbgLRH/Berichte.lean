@@ -25,13 +25,13 @@ Zitate:
 
 **Zählweise (Lesart).** Monate werden als Kalendermonate gezählt (`Datum.plusMonate`, Monatsende mit Klemmregel).
 
-**Beginn (Lesart, wo der Text ihn nicht nennt).** § 5 Abs 3 und § 5a Abs 4 zählen ab der Behandlung, § 5a Abs 3 ab der Übermittlung. Bei
-der Veröffentlichung nach § 5 Abs 2 nennt der Text nur „nach der Übermittlung an den Landtag“ als Ausgangspunkt für „mindestens sechs
-Monate“; das Modell zählt ab der Übermittlung an den Landtag, ausgewiesen als Lesart.
+**Beginn (Lesart, wo der Text ihn nicht nennt).** § 5 Abs 3 und § 5a Abs 4 zählen ab der Behandlung, § 5a Abs 3 ab der Übermittlung. § 5 Abs 2
+verlangt, den Bericht nach der Übermittlung „mindestens sechs Monate“ zu veröffentlichen; das Modell zählt die sechs Monate ab dem Tag, ab
+dem der Bericht tatsächlich online steht (Eingabe), weil der Text die Dauer der Veröffentlichung verlangt.
 
-**Verschiebung (Lesart).** Die Berichts- und Behandlungsfristen sind keine Verfahrensfristen, für die § 33 AVG unmittelbar gälte. Gerechnet
-wird über Art 5 EuFrÜb (`Fristende.rechtzeitigAvgOderArt5`). Gegenlesart ohne Verschiebung: der Montag nach einem Samstagsende wäre zu
-spät. Das Modell folgt Art 5 EuFrÜb. Am 24. Dezember und am Karfreitag, wo die Regeln auseinandergehen, ist die Antwort `offen`.
+**Verschiebung (offene Lesart).** Die Berichts- und Behandlungsfristen sind Höchstfristen; weder der Text noch ein Rechtssatz ordnet an, dass
+ein Ende an einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt. Das Modell rechnet beide Enden
+(`Fristende.rechtzeitigMitOderOhneVerschiebung`): bis zum rechnerischen Tag `ja`, nach dem verschobenen `nein`, dazwischen `offen`.
 
 **Rechtsfolge.** Der Text nennt für die Berichtsfristen keine Folge. Das Gesetz verlangt nur, dass der Rechtsträger begründet, warum er
 Empfehlungen nicht entsprochen hat (§ 5 Abs 3 Satz 2, § 5a Abs 4 Satz 2); das knüpft an das Nichtentsprechen, nicht an die Verspätung.
@@ -55,7 +55,7 @@ nach der Fassung ab 2024 gerechnet. Ein Ereignis vor dem 17. Jänner 2024 ist `o
 
 ## Befunde
 
-* **Die Veröffentlichungsdauer ist ein Mindestmaß, keine Obergrenze:** Vor dem Tag, der sechs Monate nach der Übermittlung ist, ist die
+* **Die Veröffentlichungsdauer ist ein Mindestmaß, keine Obergrenze:** Vor dem Tag, der sechs Monate nach Beginn der Veröffentlichung ist, ist die
   Entfernung `nein`; am Tag selbst `offen` (Lesart zur Zählweise), danach `ja` (`veroeffentlichungMindestens`).
 * **Zwei Tage zwischen Gemeinde und Landtag:** Der Bericht über eine Gemeindeprüfung darf den Landtag frühestens zwei Tage nach dem
   Bürgermeister erreichen (`landtagNachBuergermeister`). Bei einem Antrag nach Art 67a Abs 3 Landesverfassung gilt die Gleichzeitigkeit.
@@ -94,10 +94,9 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 /-- Die geltenden Fassungen von § 5 und § 5a gelten seit dem 17. Jänner 2024 (`LVB40043825`, `LVB40043826`). Davor `offen`. -/
 def fassungStichtag : Datum := ⟨2024, 1, 17⟩
 
-/-- § 5 Abs 2 Satz 1: Der Bericht ist „mindestens sechs Monate“ auf der Homepage zu veröffentlichen. Der Beginn `beginn` ist nach der
-Lesart die Übermittlung an den Landtag. `entfernung` ist der Tag, an dem der Bericht von der Homepage genommen wird. `nein`: vor dem Tag
-sechs Monate später; `offen`: am Tag selbst (Zählweise, Lesart); `ja`: danach. Eine Entfernung vor dem Beginn ist unmöglich (`offen`).
-Stelle: § 5 Abs 2 Satz 1. -/
+/-- § 5 Abs 2 Satz 1: Der Bericht ist „mindestens sechs Monate“ auf der Homepage zu veröffentlichen. `beginn` ist nach der Lesart der Tag, ab dem
+er online steht; `entfernung` der Tag, an dem er von der Homepage genommen wird. `nein`: vor dem Tag sechs Monate später; `offen`: am Tag
+selbst (Zählweise, Lesart); `ja`: danach. Eine Entfernung vor dem Beginn ist unmöglich (`offen`). Stelle: § 5 Abs 2 Satz 1. -/
 def veroeffentlichungMindestens (beginn entfernung : Datum) : Wertung :=
   if Datum.lt beginn fassungStichtag || Datum.lt entfernung beginn then .offen
   else
@@ -114,14 +113,14 @@ Stelle: § 5 Abs 3; § 5a Abs 4. -/
 def rechtstraegerBericht (empfehlungen : Wertung) (behandlung meldung : Datum) : Wertung :=
   if empfehlungen ≠ .ja then .offen
   else if Datum.lt behandlung fassungStichtag || Datum.lt meldung behandlung then .offen
-  else Fristende.rechtzeitigAvgOderArt5 (behandlung.plusMonate 12) meldung
+  else Fristende.rechtzeitigMitOderOhneVerschiebung (behandlung.plusMonate 12) meldung
 
 /-- § 5a Abs 3: Die Gemeindevertretung behandelt den Bericht „spätestens innerhalb von zwei Monaten ab der Übermittlung“ an den
 Bürgermeister (`uebermittlung`). Der Bürgermeister hat dafür zu sorgen; eine Folge nennt der Text nicht. Nur die Zwei-Monats-Grenze
 wird gerechnet (ohne unnötigen Aufschub nicht). Stelle: § 5a Abs 3. -/
 def gemeindeBehandlung (uebermittlung behandlung : Datum) : Wertung :=
   if Datum.lt uebermittlung fassungStichtag || Datum.lt behandlung uebermittlung then .offen
-  else Fristende.rechtzeitigAvgOderArt5 (uebermittlung.plusMonate 2) behandlung
+  else Fristende.rechtzeitigMitOderOhneVerschiebung (uebermittlung.plusMonate 2) behandlung
 
 /-- § 5a Abs 2 Satz 1 und 2: Die Übermittlung an Landesregierung und Landtag erfolgt „frühestens jedoch zwei Tage“ nach der Übermittlung an
 den Bürgermeister (`buergermeister`). Erfolgte die Prüfung auf Antrag nach Art 67a Abs 3 Landesverfassung (`antrag67a` ja), ist sie
@@ -134,7 +133,7 @@ def landtagNachBuergermeister (buergermeister landtag : Datum) (antrag67a : Wert
     | .ja => if Datum.lt buergermeister landtag || Datum.lt landtag buergermeister then .nein else .ja
     | .offen => .offen
 
-/-- **Beispiel (Veröffentlichung):** Übermittlung am 31. August 2026. Sechs Monate später fehlt der 31. Februar; der früheste Tag ist
+/-- **Beispiel (Veröffentlichung):** Der Bericht steht seit 31. August 2026 online. Sechs Monate später fehlt der 31. Februar; der früheste Tag ist
 Sonntag, 28. Februar 2027. Am 27. Februar ist die Entfernung zu früh, am 28. Februar gilt die Zählweise als offen, ab 1. März ist sie
 zulässig. -/
 theorem beispiel_vlrh_veroeffentlichung :
@@ -161,10 +160,11 @@ theorem beispiel_vlrh_bericht_zwoelf :
       rechtstraegerBericht .nein ⟨2026, 3, 10⟩ ⟨2027, 3, 11⟩ = .offen := by
   decide +kernel
 
-/-- **Beispiel (Wochenende):** Übermittlung am 1. Juni 2026. Zwei Monate später ist der 1. August ein Samstag; die Frist verschiebt sich
-auf Montag, 3. August 2026. Am 4. August ist die Behandlung zu spät. -/
+/-- **Beispiel (Wochenende):** Übermittlung am 1. Juni 2026. Zwei Monate später ist der 1. August, ein Samstag: bis dahin `ja`, am Montag,
+3. August, `offen` (Verschiebung nicht angeordnet), am 4. August `nein`. -/
 theorem beispiel_vlrh_gemeinde_zwei_monate :
-    gemeindeBehandlung ⟨2026, 6, 1⟩ ⟨2026, 8, 3⟩ = .ja ∧
+    gemeindeBehandlung ⟨2026, 6, 1⟩ ⟨2026, 8, 1⟩ = .ja ∧
+      gemeindeBehandlung ⟨2026, 6, 1⟩ ⟨2026, 8, 3⟩ = .offen ∧
       gemeindeBehandlung ⟨2026, 6, 1⟩ ⟨2026, 8, 4⟩ = .nein := by
   decide +kernel
 

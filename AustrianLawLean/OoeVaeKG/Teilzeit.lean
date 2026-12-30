@@ -83,7 +83,8 @@ def geltungsbeginn : Datum := ⟨2011, 1, 1⟩
 /-- § 9 Abs 1 bis 4: Bis zum Ablauf welchen Lebensmonats besteht der Anspruch? Die Staffel hat dieselben Monatszahlen wie im NÖ VKUG, daher
 dieselbe Rechnung: ohne Karenz 48 Monate, gleichzeitig mit der Mutter 24 (Abs 1); Karenz nur im ersten Lebensjahr 36 bzw. 24 (Abs 3);
 verschoben um die nicht genommenen (`unterMonate`) bzw. über das erste Jahr hinaus genommenen Monate (`ueberMonate`, Abs 4);
-gleichzeitig kommen die Monate dazu, um die die Mutter verkürzt (Abs 2, Abs 3 Z 1). `none` für unmögliche Eingaben.
+gleichzeitig kommen die Monate dazu, um die die Mutter verkürzt (Abs 2, Abs 3 Z 1). `none` für unmögliche Eingaben und wenn `unterMonate` und
+`ueberMonate` beide größer als null sind: Die Eingabe ist der Saldo, unsaldiert rechnet die Funktion nicht.
 
 ‚Karenz‘ meint die Karenz beider Elternteile: Abs 3 nennt ausdrücklich auch die Karenz nach dem Oö. MSchG und gleichartigen Vorschriften,
 also auch die der Mutter. `karenzGenommen`, `unterMonate` und `ueberMonate` zählen daher die Karenz beider (Lesart für Abs 1 und 4).
@@ -289,7 +290,8 @@ theorem ablehnung_braucht_beide : ablehnungNichtAusgeschlossen .nein .offen = .n
 /-! ## Adoptiv- und Pflegevater (§ 10) -/
 
 /-- § 10 Abs 1: zulässige Dauer in Monaten, das Doppelte der nicht genommenen Karenzmonate nach § 5. `none` für eine Übernahme vor dem
-1. Jänner 2011 oder mehr als 24 nicht genommene Monate (mehr Karenz gibt § 5 nicht).
+1. Jänner 2011 oder mehr als 24 nicht genommene Monate (mehr Karenz gibt § 5 nicht). Die kürzere Stufe des § 5 (etwa sechs Monate bei
+älteren Kindern) prüft die Funktion nicht; die Eingabe darf sie nicht überschreiten.
 
 @key 20000108/p10/abs1 -/
 def adoptivTeilzeitMonate (uebernahme : Datum) (nichtGenommeneMonate : Nat) : Option Nat :=

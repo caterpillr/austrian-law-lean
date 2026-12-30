@@ -36,6 +36,20 @@
         "AustrianLawLean/KLTGO/Beschluss.lean"
       ],
       "land": "Kärnten"
+    },
+    {
+      "kurz": "K-LTGO",
+      "gesetzesnummer": "10000212",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "LKT12004117",
+      "hash": "sha256:dca30c5fe6c5d32b410da3a2b0256e01d6451f5050e2aae28244c87b3f9fc588",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KLTGO/Beschluss.lean"
+      ]
     }
   ]
 }
