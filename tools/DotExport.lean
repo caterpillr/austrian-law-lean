@@ -48,6 +48,7 @@ import AustrianLawLean.MRG.DiagrammAbloese
 import AustrianLawLean.MRG.DiagrammSchimmel
 import AustrianLawLean.MRG.DiagrammNachfolge
 import AustrianLawLean.MRG.DiagrammUmbau
+import AustrianLawLean.ABGB.DiagrammNachbar
 import AustrianLawLean.VStG.DiagrammStrafzettel
 import AustrianLawLean.AVG.DiagrammBescheid
 import AustrianLawLean.ZustG.DiagrammHinterlegung
@@ -335,6 +336,11 @@ def beispiele : List (String × Diagramm) :=
     ("umbau-miete", MRG.DiagrammUmbau.umbauDiagramm),
     ("umbau-eigentum", MRG.DiagrammUmbau.eigentumDiagramm),
     ("umbau-untervermieten", MRG.DiagrammUmbau.untervermietDiagramm),
+    ("nachbar-start", ABGB.DiagrammNachbar.startDiagramm),
+    ("nachbar-aeste", ABGB.DiagrammNachbar.aesteDiagramm),
+    ("nachbar-baum", ABGB.DiagrammNachbar.baumDiagramm),
+    ("nachbar-licht", ABGB.DiagrammNachbar.lichtDiagramm),
+    ("nachbar-laerm", ABGB.DiagrammNachbar.laermDiagramm),
     ("bau-wien-gh", Bauordnung.DiagrammWien.ghDiagramm),
     ("bau-wien-pool", Bauordnung.DiagrammWien.poolDiagramm),
     ("bau-wien-pv", Bauordnung.DiagrammWien.pvDiagramm),

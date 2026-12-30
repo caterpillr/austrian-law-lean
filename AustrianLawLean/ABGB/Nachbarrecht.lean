@@ -139,6 +139,10 @@ eine unzulässige unmittelbare Zuleitung `unterlassung` unabhängig von den Wert
   `kostenAnteilBeeintraechtigter` (`schadenEntstandenOderDroht`), `eigentumsausuebungZulaessig`
   (`greiftInRechteDritterEin`, `uebertrittGesetzlicheSchranke`).
 
+## Schlichtung (Art III ZivRÄG 2004)
+
+Gelesen am 30. Dezember 2026 im Bundesgesetzblatt (BGBl I Nr. 91/2003, Art III und IV, keine NOR in `stand/`, weil die Bestimmung nicht als konsolidierte Fassung im RIS gefunden wurde). Z 1 (eigene Wiedergabe): ‚Vor einer Klage wegen Entzugs von Licht oder Luft durch fremde Bäume oder Pflanzen ist zur gütlichen Einigung eine Schlichtungsstelle zu befassen, ein Antrag nach § 433 Abs 1 ZPO zu stellen oder, wenn der Eigentümer der Pflanzen einverstanden ist, ein Mediator zu befassen; die Klage ist nur zulässig, wenn nicht längstens binnen drei Monaten ab Einleitung eine Einigung erzielt worden ist.‘ Die Kosten trägt nach Z 3 zunächst, wer die Einigung angestrebt hat; nach Z 4 hat der Kläger die Bestätigung beizulegen (`klageLichtZulaessig`, `klageLicht_braucht_schlichtung`).
+
 ## Nicht modelliert
 
 * Die Maßstäbe selbst (örtlich gewöhnliches Maß, ortsübliche Benutzung, Unzumutbarkeit), die
@@ -562,6 +566,28 @@ theorem haftung_ausgaenge :
     eigentumsausuebungZulaessig false false = true ∧
     eigentumsausuebungZulaessig true false = false ∧
     eigentumsausuebungZulaessig false true = false := by
+  decide
+
+/-! ## Schlichtung vor der Klage wegen Licht oder Luft (Art III ZivRÄG 2004) -/
+
+/-- Art III Z 1 ZivRÄG 2004 (BGBl I Nr. 91/2003, in Kraft seit 1. Juli 2004): die Zeitspanne nach der Einleitung von Schlichtung, Antrag nach § 433 Abs 1 ZPO oder Mediation, in der eine gütliche Einigung erzielt worden sein kann: „drei Monate“. -/
+def schlichtungMonate : Nat := 3
+
+/-- Art III Z 1 ZivRÄG 2004: Ist die Klage wegen Entzugs von Licht oder Luft (§ 364 Abs 3) zulässig? Vorausgesetzt ist, dass ein Schlichtungsweg eingeleitet wurde (Schlichtungsstelle, Antrag nach § 433 Abs 1 ZPO oder, mit Einverständnis des Pflanzeneigentümers, Mediator), dass seither mindestens `schlichtungMonate` volle Monate vergangen sind (so OGH 4 Ob 196/07p, ECLI:AT:OGH0002:2007:RS0122901: »das Verstreichen eines Zeitraums von drei Monaten seither ohne eine gütliche Einigung«) und dass keine Einigung erzielt wurde. Ob schon ein früher gescheiterter Versuch genügt, ist nicht entschieden (Lesart: nein). -/
+def klageLichtZulaessig (schlichtungEingeleitet einigungErzielt : Bool) (monateSeitEinleitung : Nat) : Bool :=
+  schlichtungEingeleitet && !einigungErzielt && decide (schlichtungMonate ≤ monateSeitEinleitung)
+
+/-- **Satz:** Ohne eingeleiteten Schlichtungsweg und nach weniger als drei Monaten ist die Klage nie zulässig, mit Einigung auch nicht. -/
+theorem klageLicht_braucht_schlichtung (e : Bool) (m : Nat) :
+    klageLichtZulaessig false e m = false ∧ klageLichtZulaessig true true m = false ∧
+    (m < schlichtungMonate → klageLichtZulaessig true e m = false) := by
+  refine ⟨by simp [klageLichtZulaessig], by simp [klageLichtZulaessig], fun h => ?_⟩
+  have : ¬ schlichtungMonate ≤ m := by omega
+  simp [klageLichtZulaessig, this]
+
+/-- **Beispiel:** Genau drei Monate ohne Einigung genügen, zwei nicht. -/
+theorem klageLicht_grenze :
+    klageLichtZulaessig true false 3 = true ∧ klageLichtZulaessig true false 2 = false ∧ schlichtungMonate = 3 := by
   decide
 
 end AustrianLawLean.ABGB.Nachbarrecht

@@ -45,6 +45,7 @@ import AustrianLawLean.ABGB.Darlehen
 import AustrianLawLean.ABGB.Deliktsunfaehigkeit
 import AustrianLawLean.ABGB.DiagrammErbfolge
 import AustrianLawLean.ABGB.DiagrammErbschaft
+import AustrianLawLean.ABGB.DiagrammNachbar
 import AustrianLawLean.ABGB.DiagrammObsorge
 import AustrianLawLean.ABGB.DiagrammPflichtteil
 import AustrianLawLean.ABGB.DiagrammVertretung
