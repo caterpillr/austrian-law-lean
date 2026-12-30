@@ -22,8 +22,8 @@ Zitate (Wortlaut der Fassung):
 Uhrzeiten sind Minuten ab Mitternacht (0 bis 1439), Dauern Minuten. Die Funktionen prüfen nur, ob diese Bestimmungen
 entgegenstehen; andere Verbote sind die Eingabe `andereVerbieten`.
 
-Rechtsprechung: RIS-Abfragen am 30. Dezember 2026 nach „NÖ Mutterschutz-Landesgesetz“ (VwGH) und „MSchLG“ (VwGH, LVwG, VfGH) sowie
-„Mutterschutz-Landesgesetz“ (LVwG): Die Treffer betreffen den Geltungsbereich (§ 1) und eine Regelung über den Rückersatz von
+Rechtsprechung: RIS-Abfragen am 30. Dezember 2026 nach ‚NÖ Mutterschutz-Landesgesetz‘ (VwGH) und ‚MSchLG‘ (VwGH, LVwG, VfGH) sowie
+‚Mutterschutz-Landesgesetz‘ (LVwG): Die Treffer betreffen den Geltungsbereich (§ 1) und eine Regelung über den Rückersatz von
 Ausbildungskosten, keine der hier gerechneten Bestimmungen. Der VfGH wurde nach dem vollen Titel nicht abgefragt.
 
 ## Geltungsbeginn

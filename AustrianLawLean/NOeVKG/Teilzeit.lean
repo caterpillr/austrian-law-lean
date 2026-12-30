@@ -25,7 +25,7 @@ Zählweise (Annahmen, nicht im Wortlaut): Monate und Lebensmonate wie in `NOeVKG
 siebenten Geburtstag. Die COVID-19-Gesetze des Frühjahrs 2020 betreffen Fristen vor Behörden und Gerichten; die Meldefristen
 hier sind an den Dienstgeber gerichtet.
 
-Rechtsprechung: RIS-Abfragen (30. Dezember 2026) nach „Teilzeitbeschäftigung“, „Karenzurlaub“ und „Vater“ bei VwGH und LVwG: kein
+Rechtsprechung: RIS-Abfragen (30. Dezember 2026) nach ‚Teilzeitbeschäftigung‘, ‚Karenzurlaub‘ und ‚Vater‘ bei VwGH und LVwG: kein
 Treffer zum NÖ Vater-Karenzurlaubsgesetz.
 
 ## Geltungsbeginn
@@ -47,7 +47,7 @@ Absicht der Annahme an Kindes statt; Fristen und Zahlen sind gleich. Sie werden 
 * § 11 Abs 4: Ob der Karenzurlaub auch nach dem ersten Lebensjahr in diesen Absatz fällt, obwohl Abs 3 nur die Karenz im ersten
   Lebensjahr nennt, sagt der Wortlaut nicht eindeutig; gerechnet ist die Lesart, dass Abs 4 die Dauer nach Abs 3 verschiebt.
 * § 11 Abs 6 Z 2 (Nachweis, dass die Mutter keinen Karenzurlaub nimmt) ist nur eine Eingabe in `meldungTeilzeitFruehestens`.
-* § 12 Abs 2 (Zeitpunkte des Beginns), Abs 3 „unverzüglich“ beim Beginn mit der Annahme, Abs 4 (Verweis auf § 11).
+* § 12 Abs 2 (Zeitpunkte des Beginns), Abs 3 ‚unverzüglich‘ beim Beginn mit der Annahme, Abs 4 (Verweis auf § 11).
 * § 14 (einmalige Bezüge), § 15, § 16: keine Rechnung.
 -/
 
@@ -104,7 +104,7 @@ example : adoptivKarenzBeginnMoeglich ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = true �
 
 /-! ## Dauer der Teilzeit (§ 11 Abs 2 bis 4)
 
-@nicht-modelliert 20000467/p8/abs4: „unverzüglich“ ist eine Wertung, die Folge der Versäumung Ermessen.
+@nicht-modelliert 20000467/p8/abs4: ‚unverzüglich‘ ist eine Wertung, die Folge der Versäumung Ermessen.
 @nicht-modelliert 20000467/p8/abs5: Verweis auf die §§ 6 und 7 mit geänderter Bezeichnung; deren Rechnung steht in `NOeVKG.Karenzurlaub`.
 @nicht-modelliert 20000467/p11/abs1: günstigere Regelungen bleiben unberührt; welche, ist Sache anderer Vorschriften.
 -/
@@ -252,7 +252,7 @@ example : adoptivTeilzeitMonate ⟨2027, 3, 1⟩ 4 = some 8 ∧ adoptivTeilzeitM
 
 /-- § 12 Abs 3: Im Anschluss an einen Karenzurlaub oder eine Teilzeit des anderen Elternteils spätestens drei Monate vor deren
 Ende, bei kurzem Zeitraum nach der Frist des § 11 Abs 5 spätestens acht Wochen nach der Geburt: wortgleich mit § 11 Abs 6, daher
-dieselbe Rechnung. Der Beginn unmittelbar mit der Annahme („unverzüglich“) ist eine Wertung und nicht gerechnet.
+dieselbe Rechnung. Der Beginn unmittelbar mit der Annahme (‚unverzüglich‘) ist eine Wertung und nicht gerechnet.
 
 @key 20000467/p12/abs3 -/
 def meldungAdoptivAnschluss (r : Fristende.Regel) (k : Fristende.Fristkalender) (geburt fristEndeAbs5 vorherEnde beginn tag : Datum) :
@@ -265,8 +265,8 @@ example : meldungAdoptivAnschluss .art5 Fristende.kalender2026 ⟨2027, 3, 1⟩ 
 /-! ## Spätere Geltendmachung (§ 13 Abs 1)
 
 @nicht-modelliert 20000467/p12/abs2: nur die möglichen Zeitpunkte des Beginns, keine Frist und kein Betrag.
-@nicht-modelliert 20000467/p12/abs4: „im Übrigen ist § 11 anzuwenden“; Mindestdauer und Schutz von § 11 sind für das Adoptivkind nicht eigens geprüft.
-@nicht-modelliert 20000467/p13/abs2: „unverzüglich“ ist eine Wertung, der Nachweis Tatsache.
+@nicht-modelliert 20000467/p12/abs4: ‚im Übrigen ist § 11 anzuwenden‘; Mindestdauer und Schutz von § 11 sind für das Adoptivkind nicht eigens geprüft.
+@nicht-modelliert 20000467/p13/abs2: ‚unverzüglich‘ ist eine Wertung, der Nachweis Tatsache.
 -/
 
 /-- § 13 Abs 1: Lehnt der Dienstgeber des anderen Elternteils eine Teilzeit ab und nimmt der andere für diese Zeit keinen

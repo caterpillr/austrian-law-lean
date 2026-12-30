@@ -21,11 +21,11 @@ Zitate (Wortlaut der Fassung):
 
 Zählweise: Monate wie in `NOeVKG.Karenzurlaub.fristEnde`. Die Monate, die von der möglichen Dauer abgezogen oder dazugezählt
 werden, verschieben das Ende (Lesart). Die COVID-19-Gesetze des Frühjahrs 2020 betreffen Fristen vor Behörden und Gerichten, nicht die Meldungen an den
-Dienstgeber. Welche Monate „nicht in Anspruch genommen“ sind, ob also auch die Monate des
+Dienstgeber. Welche Monate ‚nicht in Anspruch genommen‘ sind, ob also auch die Monate des
 Beschäftigungsverbotes nach der Geburt dazu zählen, sagt Abs 5 nicht; die Zahl ist eine Eingabe.
 
-Rechtsprechung: RIS-Abfragen am 30. Dezember 2026 nach „NÖ Mutterschutz-Landesgesetz“ (VwGH) und „MSchLG“ (VwGH, LVwG, VfGH) sowie
-„Mutterschutz-Landesgesetz“ (LVwG): Die Treffer betreffen den Geltungsbereich (§ 1) und eine Regelung über den Rückersatz von
+Rechtsprechung: RIS-Abfragen am 30. Dezember 2026 nach ‚NÖ Mutterschutz-Landesgesetz‘ (VwGH) und ‚MSchLG‘ (VwGH, LVwG, VfGH) sowie
+‚Mutterschutz-Landesgesetz‘ (LVwG): Die Treffer betreffen den Geltungsbereich (§ 1) und eine Regelung über den Rückersatz von
 Ausbildungskosten, keine der hier gerechneten Bestimmungen. Der VfGH wurde nach dem vollen Titel nicht abgefragt.
 
 ## Geltungsbeginn
@@ -45,7 +45,7 @@ davor `none`; Dauer, Teilung, Meldung und Kündigungsschutz kennen kein Datum.
 
 * § 15f Abs 1 (günstigere Regelungen), Abs 8 (einmalige Bezüge).
 * § 15f Abs 7 Satz 1 Nachweis, dass der andere Elternteil keinen Karenzurlaub nimmt: nur als Eingabe.
-* § 15g Abs 2 (Beginnzeitpunkte), Abs 3 „unverzüglich“ beim Beginn mit der Annahme, Abs 4 (Verweis auf § 15f).
+* § 15g Abs 2 (Beginnzeitpunkte), Abs 3 ‚unverzüglich‘ beim Beginn mit der Annahme, Abs 4 (Verweis auf § 15f).
 -/
 
 -- Modultabelle: §§ 15f Abs 2 bis 7, 9, 10 und 15g Abs 1 NÖ MSchLG (Teilzeit), keine Entscheidung | `teilzeit_dauer_beispiele`, `teilzeitEndeMit_ohne_anrechnung`
@@ -109,7 +109,7 @@ example : teilzeitAusmassReicht 16 40 = true ∧ teilzeitAusmassReicht 15 40 = f
 
 /-- § 15f Abs 6 Satz 1 und 2: Die Teilzeit kann einmal mit dem anderen Elternteil geteilt werden und muss mindestens zwei Monate
 dauern. Die Liste sind die Teile der Mutter in ganzen Monaten. Ein Teil: entscheidet die Mindestdauer. Zwei Teile der Mutter:
-`offen` (ob „einmal geteilt“ auch Mutter, Vater, Mutter meint, sagt der Wortlaut nicht); drei und mehr: `nein`.
+`offen` (ob ‚einmal geteilt‘ auch Mutter, Vater, Mutter meint, sagt der Wortlaut nicht); drei und mehr: `nein`.
 
 @key 20000554/p15f/abs6 -/
 def teilungTeilzeit (teileMonate : List Nat) : Wertung.Wertung :=
@@ -187,7 +187,7 @@ example : adoptivmutterTeilzeitMonate ⟨2027, 3, 1⟩ 6 = some 12 ∧ adoptivmu
 
 /-- § 15g Abs 3: Im Anschluss an einen Karenzurlaub oder eine Teilzeit des anderen spätestens drei Monate, bei einem Karenzurlaub
 unter drei Monaten spätestens zwei Monate vor dessen Ende: wortgleich mit § 15f Abs 7 Satz 2, daher dieselbe Rechnung. Der Beginn
-mit der Annahme („unverzüglich“) ist eine Wertung und nicht gerechnet.
+mit der Annahme (‚unverzüglich‘) ist eine Wertung und nicht gerechnet.
 
 @key 20000554/p15g/abs3 -/
 def meldungAdoptivmutterAnschluss (karenzBeginn : Option Datum) (vorherEnde tag : Datum) : Wertung.Wertung :=
@@ -197,7 +197,7 @@ example : meldungAdoptivmutterAnschluss none ⟨2027, 6, 1⟩ ⟨2027, 3, 2⟩ =
 
 /-!
 @nicht-modelliert 20000554/p15g/abs2: nur die möglichen Zeitpunkte des Beginns, keine Frist und kein Betrag.
-@nicht-modelliert 20000554/p15g/abs4: „im Übrigen ist § 15f anzuwenden“; Schutz und Teilung sind für das Adoptivkind nicht eigens geprüft.
+@nicht-modelliert 20000554/p15g/abs4: ‚im Übrigen ist § 15f anzuwenden‘; Schutz und Teilung sind für das Adoptivkind nicht eigens geprüft.
 -/
 
 end AustrianLawLean.NoeMSchLG.Teilzeit
