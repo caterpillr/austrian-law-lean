@@ -29,3 +29,7 @@ Kündigungsklausel `offen` mit Satz `ausnahme_ohne_klausel_offen` (3); Einnahmen
 offene Lesart in `rechtsschutzantragRechtzeitig` (5); Geltungsbereich als Annahme (6); EZB-Satz als `Int` mit Annahme (7); Köpfe zu
 Rechtsprechung, Nicht modelliert, Geltungsbeginn und Zitatform berichtigt (8 bis 11); der Arithmetik-Satz ist gestrichen (13);
 Art 5 EuFrÜb als Lesart genannt (14). Befund 15: Es werden keine Stellen-Tags behauptet.
+
+Nachtrag der Schlusskontrolle (30. Dezember 2026): Zu Befund 5 bleibt jetzt auch das Ende der achtwöchigen Bescheidfrist an einem freien
+Tag `offen` (`bescheidFrist`), weil nicht belegt ist, dass § 33 Abs 2 AVG die Entscheidungsfrist der Behörde verschiebt; und auch bei der
+Verbesserung nach § 9 Abs 3 ist der Postlauf `offen` (`eingabeRechtzeitig`).

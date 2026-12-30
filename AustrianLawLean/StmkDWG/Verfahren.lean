@@ -35,14 +35,14 @@ Keine.
 
 * Die vier Wochen des § 10 Abs 1 sind eine Frist nach Wochen. § 10 nennt keine Regel für ein Ende auf einem Samstag, Sonntag oder Feiertag. Für eine Verschiebung sprechen als Lesarten § 33 Abs 2 AVG und Art 5 EuFrÜb (Verlängerung von Fristen, vor deren Ablauf zu handeln ist). Fällt der rechnerische Tag auf einen solchen Tag, ist das Ende deshalb `offen` zwischen ihm und dem nächsten Werktag (Kalender 2026/2027).
 * Bei der Antragsfrist des § 12 Abs 2 lässt das Modell auch den Postlauf offen: Kommt der Antrag nach dem Ende an, wurde er aber vorher zur Post gegeben, hängt es davon ab, ob § 33 Abs 3 AVG gilt.
-* § 12 Abs 2 verweist für das Verfahren ausdrücklich auf das AVG. Der Bescheid ist deshalb nach § 33 Abs 2 AVG gerechnet, ohne offene Lesart.
+* § 12 Abs 2 verweist für das Verfahren ausdrücklich auf das AVG. Ob § 33 Abs 2 AVG auch die Entscheidungsfrist der Behörde (acht Wochen) verschiebt, ist nicht belegt; an einem freien Tag bleibt das Ende `offen`.
 
 ## Annahmen
 
 * Der Tag des Einlangens (§ 10 Abs 1) wird nicht mitgerechnet; die Frist endet am gleichen Wochentag, vier Wochen später (Lesart nach § 32 AVG und Art 3 EuFrÜb; das Gesetz sagt es nicht ausdrücklich).
-* Das Einlangen zählt, nicht der Postlauf: Ob § 33 Abs 3 AVG hier gilt, sagt das Gesetz nicht; das Modell rechnet nur das Einlangen.
+* Postlauf: Ob § 33 Abs 3 AVG für die Verbesserung (§ 9 Abs 3) und den Antrag nach § 12 Abs 2 gilt, sagt das Gesetz nicht ausdrücklich. Rechtzeitig aufgegeben, aber verspätet eingelangt ist deshalb `offen` (`eingabeRechtzeitig`).
 * Eine besondere Frist der geltenden Zugangsregelungen (§ 10 Abs 1 Satz 1) ist eine Eingabe (`vorrang`), keine Rechtsfolge dieses Gesetzes.
-* Der Kalender ist der Kalender 2026/2027 (`AVG.Fristen.kalender2026`); für andere Jahre ist die Verschiebung nicht berechnet, und `bescheidFrist` gibt dann ohne Prüfung einen festen Tag.
+* Der Kalender ist der Kalender 2026/2027 (`AVG.Fristen.kalender2026`); für andere Jahre muss der Aufrufer einen eigenen Kalender angeben, sonst fehlen die Feiertage (Samstag und Sonntag erkennt das Modell immer).
 
 ## Nicht modelliert
 
@@ -82,9 +82,18 @@ def bearbeitungsfrist (k : AustrianLawLean.AVG.Fristen.Kalender) (einlangen : Ta
     in Tagen ab dem Zugang des Verbesserungsauftrags. -/
 def verbesserungsfristZulaessig (tage : Nat) : Bool := decide (tage ≤ 14)
 
-/-- § 9 Abs 3 Satz 3: Wird der Antrag nicht fristgerecht verbessert, gilt er als nicht eingebracht. Die Verbesserung ist fristgerecht, wenn sie
-    am Tag des Endes oder früher einlangt. -/
-def verbesserungFristgerecht (frist : Ende) (einlangen : Tag) : Wertung := frist.rechtzeitig einlangen
+/-- Rechtzeitigkeit einer Eingabe: Langt sie bis zum Ende ein, `ja`. War sie auch bei der Aufgabe zur Post schon zu spät, `nein`.
+    Dazwischen `offen`: ob der Postlauf nicht zählt (§ 33 Abs 3 AVG), sagt das Gesetz nicht ausdrücklich. -/
+def eingabeRechtzeitig (frist : Ende) (postaufgabe einlangen : Tag) : Wertung :=
+  match frist.rechtzeitig einlangen with
+  | .ja => .ja
+  | _ => match frist.rechtzeitig postaufgabe with
+    | .nein => .nein
+    | _ => .offen
+
+/-- § 9 Abs 3 Satz 3: Wird der Antrag nicht fristgerecht verbessert, gilt er als nicht eingebracht. Der Postlauf bleibt offen
+    (`eingabeRechtzeitig`). -/
+def verbesserungFristgerecht (frist : Ende) (postaufgabe einlangen : Tag) : Wertung := eingabeRechtzeitig frist postaufgabe einlangen
 
 /-- § 12 Abs 2 Satz 1: Der Antrag auf Bescheid (bei Ablehnung) ist binnen zwei Wochen nach Zugang der ablehnenden Mitteilung einzubringen. -/
 def rechtsschutzantragFrist (k : AustrianLawLean.AVG.Fristen.Kalender) (zugang : Tag) : Ende :=
@@ -92,17 +101,13 @@ def rechtsschutzantragFrist (k : AustrianLawLean.AVG.Fristen.Kalender) (zugang :
 
 /-- § 12 Abs 2: Rechtzeitigkeit des Antrags auf Bescheid. Langt er bis zum Ende ein, `ja`. War er auch bei der Aufgabe zur Post
     schon zu spät, `nein`. Dazwischen `offen`: Ob der Postlauf nicht zählt (§ 33 Abs 3 AVG), sagt § 12 Abs 2 nicht ausdrücklich. -/
-def rechtsschutzantragRechtzeitig (frist : Ende) (postaufgabe einlangen : Tag) : Wertung :=
-  match frist.rechtzeitig einlangen with
-  | .ja => .ja
-  | _ => match frist.rechtzeitig postaufgabe with
-    | .nein => .nein
-    | _ => .offen
+def rechtsschutzantragRechtzeitig (frist : Ende) (postaufgabe einlangen : Tag) : Wertung := eingabeRechtzeitig frist postaufgabe einlangen
 
 /-- § 12 Abs 2 Satz 2 (Abweichung vom AVG): Der Bescheid ist spätestens acht Wochen nach Einlangen des Antrags zu erlassen. Auf das Verfahren
-    ist das AVG anzuwenden, dessen § 33 Abs 2 die Verschiebung regelt; das Ende ist deshalb ein Tag. -/
+    ist das AVG anzuwenden. Ob § 33 Abs 2 AVG auch diese Entscheidungsfrist der Behörde verschiebt, ist nicht belegt: fällt das rechnerische
+    Ende auf einen freien Tag, ist es `offen` zwischen beiden Tagen. -/
 def bescheidFrist (k : AustrianLawLean.AVG.Fristen.Kalender) (einlangen : Tag) : Ende :=
-  Ende.am (AustrianLawLean.AVG.Fristen.fristEndeWochen k einlangen 8)
+  wochenEnde k einlangen 8
 
 /-- Geltungsbeginn (§ 18 Abs 3 Stmk.: 29. Jänner 2022): Antrag vor diesem Tag, dann keine Antwort (`none`), weil die Fassung nicht geprüft ist. -/
 def bearbeitungsfristAb (k : AustrianLawLean.AVG.Fristen.Kalender) (einlangen : Tag) (vorrang : Option Ende) : Option Ende :=
@@ -151,6 +156,17 @@ example :
 
 /-- Der Bescheid nach acht Wochen: 1. Dezember 2026 plus acht Wochen ist Dienstag, 26. Jänner 2027. -/
 example : bescheidFrist AustrianLawLean.AVG.Fristen.kalender2026 (tagNr 2026 12 1) = .am (tagNr 2027 1 26) := by
+  decide
+
+/-- Fällt das Ende der acht Wochen auf einen Sonntag (Einlangen am Sonntag, 6. Dezember 2026), bleibt es `offen` bis Montag. -/
+example : bescheidFrist AustrianLawLean.AVG.Fristen.kalender2026 (tagNr 2026 12 6) = .offen (tagNr 2027 1 31) (tagNr 2027 2 1) := by
+  decide
+
+/-- Verbesserung bis 15. Dezember 2026: am 15. eingelangt `ja`, am 15. aufgegeben und am 17. eingelangt `offen`, am 16. aufgegeben `nein`. -/
+example :
+    verbesserungFristgerecht (.am (tagNr 2026 12 15)) (tagNr 2026 12 14) (tagNr 2026 12 15) = .ja ∧
+    verbesserungFristgerecht (.am (tagNr 2026 12 15)) (tagNr 2026 12 15) (tagNr 2026 12 17) = .offen ∧
+    verbesserungFristgerecht (.am (tagNr 2026 12 15)) (tagNr 2026 12 16) (tagNr 2026 12 17) = .nein := by
   decide
 
 end AustrianLawLean.StmkDWG
