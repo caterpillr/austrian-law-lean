@@ -65,7 +65,7 @@ Keine belegten Spannungen zwischen Wortlaut und Rechtsprechung (keine Rechtsprec
   zählt der Freibetrag nach § 35 für den (Ehe-)Partner nur mit Erklärung.
 * **Feststehend schlägt offen (`nettolohn_ausnahme_schlaegt_offen`):** Sind die Meldepflichten für die erhaltenen Bezüge erfüllt, gilt
   kein Nettoarbeitslohn, auch wenn die Wertung „weiß oder wissen musste“ (Z 2) offen ist.
-* **Welche Posten „auf das gesamte Jahr bezogen“ sind** (§ 66 Abs 2 Satz 2), sagt weder § 62 noch § 66; das Modell weist die Posten nicht zu
+* **Welche Posten sich auf das ganze Jahr beziehen** (§ 66 Abs 2 Satz 2), sagt weder § 62 noch § 66; das Modell weist die Posten nicht zu
   (Aufrufer).
 
 **Annahmen:** Beträge in Cent. Die Pauschbeträge, Beiträge und Freibeträge sind Eingaben (ihre Höhe regeln §§ 16, 18, 35, 103, 105 und die
@@ -79,7 +79,7 @@ ab; das Gesetz sagt dazu nichts (`bemessungsgrundlage`). § 62a Z 1 „nicht vor
 
 ## Mutationstest
 
-`tools/mutiere.py`: 44 Mutanten, 41 gültig, 38 getötet. Überlebende (3), äquivalent: `abzugZ4` und `abzugZ5` sind gleich gebaut (§ 62 Z 4 und Z 5 haben dieselbe Struktur „soweit nicht auf Bezüge mit festem Steuersatz entfallend“); ihre Vertauschung ändert kein Ergebnis.
+`tools/mutiere.py`: 44 Mutanten, 41 gültig, 38 getötet. Überlebende (3), äquivalent: `abzugZ4` und `abzugZ5` sind gleich gebaut (§ 62 Z 4 und Z 5 haben dieselbe Struktur: Abzug nur, soweit sie nicht auf Bezüge mit festem Steuersatz entfallen); ihre Vertauschung ändert kein Ergebnis.
 `nettolohnZ3` hat keinen gültigen Mutanten (Typfehler bei jeder Änderung).
 
 Keine Rechtsauskunft. Siehe README.

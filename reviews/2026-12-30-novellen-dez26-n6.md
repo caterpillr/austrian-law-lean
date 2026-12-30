@@ -65,3 +65,9 @@ einhalten müssen. Der Wegfall der Altersgrenze in § 1 Abs 2 lit e AlVG betriff
 * Kein Gesamtbuild und kein Gate, kein Seitenbau und kein Linkcheck.
 * Rechtsprechung zu den neuen Fassungen wurde nicht abgefragt.
 * Die Verweisdiagramme und die Fälle wurden nur gebaut, nicht neu gegen den Wortlaut gelesen.
+
+## Endkontrolle
+
+Der ganze Unterschied wurde gelesen und am Normtext verglichen: AlVG § 1 Abs 2 lit e, § 22, § 39b Abs 6, § 79 Abs 193, § 80 Abs 20; AMPFG § 2a;
+ASVG § 828; dazu die Kundmachungen BGBl. I Nr. 137/2026 und 138/2026 ganz und § 54 IG-L 2027. Keine Änderung nötig.
+Nicht nachgelesen: AlVG §§ 3, 42, 70, IG-L 2027 § 50 und § 55, ASVG § 31d.
