@@ -16,6 +16,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/TirEUBAG/Anerkennung.lean",
         "AustrianLawLean/TirEUBAG/Fristen.lean"
       ]
     },
@@ -30,6 +31,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/TirEUBAG/Anerkennung.lean",
         "AustrianLawLean/TirEUBAG/Fristen.lean"
       ]
     },
@@ -45,6 +47,7 @@
       "hash_stand": "2026-12-29",
       "notiz": "nur im Modulkopf genannt (Abs 2, Verweis für § 17 Abs 3)",
       "dateien": [
+        "AustrianLawLean/TirEUBAG/Berufsausweis.lean",
         "AustrianLawLean/TirEUBAG/Fristen.lean"
       ]
     },
@@ -59,7 +62,106 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/TirEUBAG/Berufsausweis.lean",
         "AustrianLawLean/TirEUBAG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "TirEUBAG",
+      "gesetzesnummer": "20000613",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40037770",
+      "hash": "sha256:8eada17804f86e79ac7e306fb7075efffc341fedd8ac75ea81316862b098809b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirEUBAG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "TirEUBAG",
+      "gesetzesnummer": "20000613",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LTI40037773",
+      "hash": "sha256:e50938b50b0267864478c02dc38e05e54b910d8dd641aa4581018f9766befefe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirEUBAG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "TirEUBAG",
+      "gesetzesnummer": "20000613",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LTI40037774",
+      "hash": "sha256:af6d4b87d2526b058ea694aae18dc507bc9cf7a364eabddcf7fd10b52491adfd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirEUBAG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "TirEUBAG",
+      "gesetzesnummer": "20000613",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LTI40037776",
+      "hash": "sha256:e114958b0897b3c421a47ddbad28ccabd1c44a2184fef41888848b1789bd4735",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirEUBAG/Berufsausweis.lean"
+      ]
+    },
+    {
+      "kurz": "TirEUBAG",
+      "gesetzesnummer": "20000613",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LTI40037780",
+      "hash": "sha256:5fa6456585935c311ac493e8817ce5be89c91c80572da505dccfcdf497d45d34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirEUBAG/Berufsausweis.lean"
+      ]
+    },
+    {
+      "kurz": "TirEUBAG",
+      "gesetzesnummer": "20000613",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LTI40037782",
+      "hash": "sha256:b322d9e96ee4d2e3bc8efd98e58d661211095d0131b45c7e3cee03f95461a6e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirEUBAG/Berufsausweis.lean"
+      ]
+    },
+    {
+      "kurz": "TirEUBAG",
+      "gesetzesnummer": "20000613",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LTI40037785",
+      "hash": "sha256:bbb5f156de45e524ea9b3f85d6fa83cca96ada2cb77951fb6cebcdb2511eb22b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirEUBAG/Berufsausweis.lean"
       ]
     }
   ]

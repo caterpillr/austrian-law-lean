@@ -1,0 +1,2 @@
+## Unternehmen, Vermietung, Vereine
+| Kärnten, Decken im Natursprung: Belegschein (Deckbescheinigung) und Aufzeichnungen zur Belegung (Vatertierhalter und Halter des belegten Tieres; nicht bei Haltung in gemeinsamer Herde) | mindestens 5 Jahre aufheben | Belegung | Pflicht | [§ 7 K-TZG 2020](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40014839/LKT40014839.html) · [Modell](AustrianLawLean/KTZG/Zucht.lean) |

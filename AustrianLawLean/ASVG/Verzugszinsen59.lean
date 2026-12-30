@@ -5,6 +5,7 @@ import AustrianLawLean.ASVG.Faelligkeit58
 
 Fassung: RIS, geltende Fassung vom 28. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 59 (`NOR40172551`), Vorfassungen `NOR40124929` (2011 bis 2016, historisch) und `NOR40185259` (2017 bis 2018).
 Den Aufschlag der Fassungen vor 2011 rechnet das Modell nicht.
+Fassung: RIS, geltende Fassung vom 30. Dezember 2026: § 746 (`NOR40253583`).
 
 Ergänzt `ASVG.Faelligkeit58`, das die Frist von 15 Tagen, die drei Nachtage und die Vorschreibung (Abs 3) rechnet.
 
@@ -15,6 +16,7 @@ Zitate:
   abgerundet werden.“
 * **§ 59 Abs 2 Satz 2:** „Die Verzugszinsen können überdies nachgesehen werden, wenn es sich um einen kurzfristigen
   Zahlungsverzug handelt und der Beitragsschuldner ansonsten regelmäßig seine Beitragspflicht erfüllt hat.“
+* **§ 746 Abs 4 ASVG:** „Abweichend von § 59 Abs. 1 dritter Satz berechnet sich der Hundertsatz der rückständigen Beiträge im Zeitraum vom 1. Juli 2021 bis zum 30. September 2022 aus dem Basiszinssatz zuzüglich zwei Prozentpunkten.“
 
 ## Rechtsprechung
 
@@ -25,15 +27,24 @@ Zu § 59 nicht abgefragt.
 **Wortlaut:**
 * Der Hundertsatz wird für ein Kalenderjahr aus dem Basiszinssatz des 31. Oktober berechnet; der Text regelt daneben die
   Neuberechnung bei einer Änderung des Hundertsatzes. Das Modell verlangt den Basiszinssatz jedes Stichtags als Eingabe.
+* § 746 Abs 4 bestimmt den Hundertsatz nach dem Zeitraum, in dem er gilt, für rückständige Beiträge ohne Einschränkung auf
+  Beitragszeiträume. § 59 Abs 1 Schlussteil Satz 4 rechnet noch nicht vorgeschriebene Zinsen aus älteren Beitragszeiträumen mit dem
+  geänderten Hundertsatz. Wie beides bei einer Zinsrechnung nach dem 30. September 2022 für Tage im Fenster zusammentrifft, sagt der
+  Text nicht.
 
 ## Annahmen
 
-Der Basiszinssatz ist Eingabe in Basispunkten (er ändert sich außerhalb des ASVG).
+Der Basiszinssatz ist Eingabe in Basispunkten (er ändert sich außerhalb des ASVG). Auch im Zeitraum des § 746 Abs 4 zählt der
+Stand vom 31. Oktober des Vorjahres: Abs 4 nennt keinen Stichtag, das Modell liest die Stichtagsregel des § 59 weiter (Lesart).
+
+## Mutation
+
+Überleben muss die Vertauschung der zwei Voraussetzungen des Satzes 2 in `nachlass`: die Verknüpfung ist symmetrisch.
 
 ## Nicht modelliert
 
 Die verzugszinsenfreie Stundung der Beiträge für Februar bis April 2020 (§ 733 ASVG, befristet) rechnet `verzugszinsenGeschuldet`
-nicht: für diese Zeiträume vorher prüfen. Die Zinsrechnung nach Tagen (der Text nennt nur den Hundertsatz), die Aufteilung zwischen den Trägern (Abs 4) und der
+nicht: für diese Zeiträume vorher prüfen (`ASVG.BeitragsrueckstandCorona733`). Die Zinsrechnung nach Tagen (der Text nennt nur den Hundertsatz), die Aufteilung zwischen den Trägern (Abs 4) und der
 Verweis auf § 108 Abs 3 BAO.
 
 ## Stellen
@@ -44,7 +55,7 @@ Verweis auf § 108 Abs 3 BAO.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 59 ASVG (Verzugszinsen) | `asvg_verzugszinsenGeschuldet59`, `asvg_nachsicht59`
+-- Modultabelle: §§ 59, 746 Abs 4 ASVG (Verzugszinsen) | `asvg_verzugszinsenGeschuldet59`, `asvg_nachsicht59`, `asvg_zinssatz746_fenster`
 
 namespace AustrianLawLean.ASVG.Verzugszinsen59
 
@@ -71,21 +82,24 @@ def fristbeginn (freierDienstnehmer : Bool) (faellig : Datum) (entgeltZahlung : 
 def verzugszinsenGeschuldet (folgenlos : Wertung) (beitragszuschlag113 saeumniszuschlag114 : Bool) : Wertung :=
   if beitragszuschlag113 || saeumniszuschlag114 then .nein else folgenlos.nicht
 
-/-- § 59 Abs 1 Schlussteil Satz 3: Aufschlag auf den Basiszinssatz in Basispunkten je Kalenderjahr: vier Prozentpunkte ab 2017
+/-- § 59 Abs 1 Schlussteil Satz 3: Aufschlag auf den Basiszinssatz in Basispunkten je Kalenderjahr, ohne § 746 Abs 4: vier Prozentpunkte ab 2017
     (§ 689 Abs 1 Z 1 ASVG), acht Prozentpunkte für 2011 bis 2016 (Fassung des Budgetbegleitgesetzes 2011, § 658 Abs 1 Z 1;
     `NOR40124929`, historisch). Davor ist keine Fassung gelesen (`none`). -/
 def aufschlagBp (jahr : Nat) : Option Int :=
   if jahr < 2011 then none else if jahr < 2017 then some 800 else some 400
 
-/-- § 59 Abs 1 Schlussteil Satz 3: Hundertsatz eines Kalenderjahres in Basispunkten: Basiszinssatz vom 31. Oktober des Vorjahres
-    plus Aufschlag. Ohne diesen Basiszinssatz oder vor 2011 `none`. Für Zinsen aus alten Zeiträumen, die bei einer Änderung noch
-    nicht vorgeschrieben waren, gilt nach `geaenderterSatzBp` der geänderte Satz.
+/-- § 59 Abs 1 Schlussteil Satz 3 und § 746 Abs 4: Hundertsatz am Tag in Basispunkten: Basiszinssatz vom 31. Oktober des Vorjahres
+    plus Aufschlag; vom 1. Juli 2021 bis 30. September 2022 zwei Prozentpunkte statt vier. Ohne diesen Basiszinssatz oder vor 2011
+    `none`. Für Zinsen aus alten Zeiträumen, die bei einer Änderung noch nicht vorgeschrieben waren, gilt nach `geaenderterSatzBp`
+    der geänderte Satz.
 
-    @key p59/abs1/s1/satz3 -/
-def zinssatzBp (jahr : Nat) (basisBpAm : Datum → Option Int) : Option Int :=
-  match aufschlagBp jahr with
+    @key p59/abs1/s1/satz3
+    @key 10008147/p746/abs4 -/
+def zinssatzBp (tag : Datum) (basisBpAm : Datum → Option Int) : Option Int :=
+  let aufschlag := if Datum.le ⟨2021, 7, 1⟩ tag && Datum.le tag ⟨2022, 9, 30⟩ then some 200 else aufschlagBp tag.jahr
+  match aufschlag with
   | none => none
-  | some a => (basisBpAm ⟨jahr - 1, 10, 31⟩).map (· + a)
+  | some a => (basisBpAm ⟨tag.jahr - 1, 10, 31⟩).map (· + a)
 
 /-- § 59 Abs 1 Schlussteil Satz 4: Für Beitragszeiträume vor der Änderung gilt der neue Hundertsatz, soweit die Zinsen zum
     Änderungszeitpunkt nicht schon vorgeschrieben sind; für vorgeschriebene sagt der Satz nichts (`none`), ebenso für
@@ -132,10 +146,20 @@ theorem asvg_verzugszinsenGeschuldet59 :
 
 /-- Für 2027 zählt der Basiszinssatz vom 31. Oktober 2026, nicht der spätere. -/
 theorem asvg_zinssatz59 :
-    zinssatzBp 2027 (fun d => if d = ⟨2026, 10, 31⟩ then some 153 else if d = ⟨2026, 12, 31⟩ then some 203 else none) =
-      some 553 ∧ zinssatzBp 2027 (fun _ => none) = none ∧
-    zinssatzBp 2010 (fun _ => some 0) = none ∧ zinssatzBp 2011 (fun _ => some 0) = some 800 ∧
-    zinssatzBp 2016 (fun _ => some 0) = some 800 ∧ zinssatzBp 2017 (fun _ => some 0) = some 400 := by decide +kernel
+    zinssatzBp ⟨2027, 1, 1⟩ (fun d => if d = ⟨2026, 10, 31⟩ then some 153 else if d = ⟨2026, 12, 31⟩ then some 203 else none) =
+      some 553 ∧ zinssatzBp ⟨2027, 1, 1⟩ (fun _ => none) = none ∧
+    zinssatzBp ⟨2010, 12, 31⟩ (fun _ => some 0) = none ∧ zinssatzBp ⟨2011, 1, 1⟩ (fun _ => some 0) = some 800 ∧
+    zinssatzBp ⟨2016, 12, 31⟩ (fun _ => some 0) = some 800 ∧ zinssatzBp ⟨2017, 1, 1⟩ (fun _ => some 0) = some 400 := by
+  decide +kernel
+
+/-- § 746 Abs 4: Mit Basiszinssatz −0,62 % (Beispielwert) gilt im Fenster 1,38 %, davor und danach 3,38 %. -/
+theorem asvg_zinssatz746_fenster :
+    zinssatzBp ⟨2021, 6, 30⟩ (fun _ => some (-62)) = some 338 ∧
+    zinssatzBp ⟨2021, 7, 1⟩ (fun _ => some (-62)) = some 138 ∧
+    zinssatzBp ⟨2022, 9, 30⟩ (fun _ => some (-62)) = some 138 ∧
+    zinssatzBp ⟨2022, 10, 1⟩ (fun _ => some (-62)) = some 338 ∧
+    zinssatzBp ⟨2022, 1, 1⟩ (fun d => if d = ⟨2021, 10, 31⟩ then some 0 else none) = some 200 ∧
+    zinssatzBp ⟨2022, 1, 1⟩ (fun _ => none) = none := by decide +kernel
 
 /-- Änderung des Hundertsatzes: nur noch nicht vorgeschriebene Zinsen früherer Zeiträume. -/
 theorem asvg_aenderungZinssatz59 (neu : Int) :
