@@ -1,10 +1,15 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # Höherversicherung in der Pensionsversicherung (§§ 248 bis 250 ASVG)
 
 Fassung: RIS, geltende Fassung vom 29. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 248 (`NOR40043191`), § 248a
-(`NOR40167626`), § 248b (`NOR12115907`), § 248c (`NOR40167627`), § 249 (`NOR40021979`), § 250 (`NOR40021980`).
+(`NOR40167626`), § 248b (`NOR12115907`), § 248c (`NOR40167627`), § 249 (`NOR40021979`), § 250 (`NOR40021980`), § 828
+(`NOR40280818`).
+
+§ 248c tritt mit Ablauf des 31. Dezember 2026 außer Kraft (BGBl. I Nr. 88/2026), gilt aber für Beiträge aus Zeiten davor
+weiter. `gebuehrtBetrag` rechnet nach dem Tag der Beitragszeit.
 
 Zitate:
 * **§ 248 Abs 1 ASVG:** „Bei der Knappschaftspension gebührt der besondere Steigerungsbetrag in halber Höhe.“
@@ -20,6 +25,10 @@ Zitate:
 * **§ 248c Abs 3 ASVG:** „Der besondere Höherversicherungsbetrag gebührt ab jenem Kalenderjahr, das dem Kalenderjahr der Aufnahme der
   Erwerbstätigkeit folgt;“
 
+* **§ 828 Abs 2 ASVG:** „§ 248c samt Überschrift tritt mit Ablauf des 31. Dezember 2026 außer Kraft.“
+* **§ 828 Abs 3 ASVG:** „§ 248c in der am 31. Dezember 2026 geltenden Fassung ist auf Beiträge, die für Zeiten vor dem
+  1. Jänner 2027 geleistet werden, weiterhin anzuwenden.“
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
@@ -33,8 +42,14 @@ Zu §§ 248 bis 250 nicht abgefragt.
 
 Keine Rechtsauskunft. Siehe README.
 
+## Mutationstest
+
+Geprüft am 30. Dezember 2026 mit tools/mutiere.py für das ganze Modul: 46 Mutanten, 44 gültig, 44 getötet, 0 überlebt, 2 ungültig (Fehler in einer Definition).
+
 ## Nicht modelliert
 
+* @nicht-modelliert 10008147/p828@NOR40280818/abs1: Inkrafttreten anderer Bestimmungen, siehe `ASVG.Beitragsgrundlage`.
+* @nicht-modelliert 10008147/p828@NOR40280818/abs4: Evaluierungsbericht an den Nationalrat; kein Anspruch.
 * @nicht-modelliert 10008147/p248/abs1/satz2: Geltungsbereich der Abs 2 bis 5; die Regeln stehen in diesen.
 * @nicht-modelliert 10008147/p248/abs2/satz1: Beträge nach den Anlagen 3 und 4 für Zeiten vor 1956, Katalog alter Beitragsklassen.
 * @nicht-modelliert 10008147/p248/abs2/lita: Katalog (Anlage 3).
@@ -127,17 +142,24 @@ theorem asvg_knappschaft_5_5 :
 
 /-- § 248c Abs 1: Besonderer Höherversicherungsbetrag bei Erwerbstätigkeit neben der Alterspension ab dem Monatsersten nach dem
     Regelpensionsalter, bei versicherungspflichtiger Erwerbstätigkeit oder einem Anrechnungsbetrag nach § 13 Bundesbezügegesetz (Satz 2: ist der Tag selbst ein Monatserster, gilt er; der Aufrufer prüft `abMonatserstem` so).
+    § 828 Abs 2 und 3: Die Bestimmung ist mit Ablauf des 31. Dezember 2026 außer Kraft, gilt aber für Beiträge weiter, die für
+    Zeiten vor dem 1. Jänner 2027 geleistet werden (`beitragszeit`: ein Tag der Zeit, für die der Beitrag geleistet wird).
     @key 10008147/p248c/abs1/satz1
-    @key 10008147/p248c/abs1/satz2 -/
-def gebuehrtBetrag (alterspensionBezug abMonatserstem pflichtversicherteTaetigkeit anrechnungsbetragBezG : Bool) : Bool :=
-  alterspensionBezug && abMonatserstem && (pflichtversicherteTaetigkeit || anrechnungsbetragBezG)
+    @key 10008147/p248c/abs1/satz2
+    @key 10008147/p828@NOR40280818/abs2
+    @key 10008147/p828@NOR40280818/abs3 -/
+def gebuehrtBetrag (beitragszeit : Grundlagen.Datum)
+    (alterspensionBezug abMonatserstem pflichtversicherteTaetigkeit anrechnungsbetragBezG : Bool) : Bool :=
+  Grundlagen.Datum.le beitragszeit ⟨2026, 12, 31⟩ && alterspensionBezug && abMonatserstem
+    && (pflichtversicherteTaetigkeit || anrechnungsbetragBezG)
 
 theorem asvg_hoeherversicherungsbetrag_voraussetzungen :
-    gebuehrtBetrag true true true false = true ∧ gebuehrtBetrag true true false true = true ∧
-    gebuehrtBetrag false true true true = false ∧ gebuehrtBetrag true false true true = false ∧
-    gebuehrtBetrag true true false false = false := by decide
+    gebuehrtBetrag ⟨2026, 6, 1⟩ true true true false = true ∧ gebuehrtBetrag ⟨2026, 6, 1⟩ true true false true = true ∧
+    gebuehrtBetrag ⟨2026, 6, 1⟩ false true true true = false ∧ gebuehrtBetrag ⟨2026, 6, 1⟩ true false true true = false ∧
+    gebuehrtBetrag ⟨2026, 6, 1⟩ true true false false = false ∧
+    gebuehrtBetrag ⟨2026, 12, 31⟩ true true true false = true ∧ gebuehrtBetrag ⟨2027, 1, 1⟩ true true true false = false := by decide
 
-/-- § 248c Abs 2: Betrag = nach 2003 geleistete Beiträge mal Faktor (Millionstel; `none` unbekannt), in Cent mal 1 000 000.
+/-- § 248c Abs 2 (nur Beiträge für Zeiten vor 2027, § 828 Abs 3): Betrag = nach 2003 geleistete Beiträge mal Faktor (Millionstel; `none` unbekannt), in Cent mal 1 000 000.
     @key 10008147/p248c/abs2/satz1 -/
 def besondererBetrag (beitraegeNach2003 : Nat) (faktor : Option Nat) : Option Nat := faktor.map (fun f => beitraegeNach2003 * f)
 
