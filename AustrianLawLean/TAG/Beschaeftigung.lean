@@ -92,12 +92,12 @@ def anwendbar (vertragsbeginn : Datum) (schauspielerVertrag : Bool) : Bool :=
 
 /-- **§ 8 Abs 2 und 3:** als monatlich gewährleistet geltende Spielgelder. `vereinbart = none`: Spielgeld ohne Gewährleistung
     eines Mindestmaßes (15). `some (zahl, monate)`: Gewährleistung von `zahl` Spielgeldern für `monate` Monate (Abs 3 rechnet das
-    Verhältnis). `stichtag` ist der vertragliche Beginn; `none`, wenn das Gesetz nicht gilt, und bei null Monaten.
+    Verhältnis). Bei Gastverträgen gilt Abs 2 und 3 nicht (§ 41 Abs 4): `gastvertrag` gibt `none`. `stichtag` ist der vertragliche Beginn; `none`, wenn das Gesetz nicht gilt, und bei null Monaten.
     * @key 20007012/p8/abs2
     * @key 20007012/p8/abs3 -/
-def monatlicheGewaehrleistung (stichtag : Datum) (schauspielerVertrag : Bool) (vereinbart : Option (Nat × Nat)) :
-    Option Rat :=
-  if !anwendbar stichtag schauspielerVertrag then none else
+def monatlicheGewaehrleistung (stichtag : Datum) (schauspielerVertrag : Bool) (vereinbart : Option (Nat × Nat))
+    (gastvertrag : Bool) : Option Rat :=
+  if gastvertrag || !anwendbar stichtag schauspielerVertrag then none else
   match vereinbart with
   | none => some 15
   | some (zahl, monate) => if monate = 0 then none else some ((zahl : Rat) / (monate : Rat))
@@ -110,16 +110,16 @@ def spielgeldCent (mitwirkungen gewaehrleistet satzCent : Nat) : Nat :=
 
 /-- **§ 18 Abs 2 und 3:** ist die vorzeitige Auflösung wegen Nichtbeschäftigung zulässig? `aufforderungen`: das Mitglied hat
     wiederholt zur angemessenen Beschäftigung aufgefordert (Pflichtfeld). `ohneWichtigenGrund`: Wertung. `fristSchriftlich`,
-    `fristAngemessen`, `fristAbgelaufen`: Abs 3. Alle Bedingungen sind notwendig; ist eine sicher nicht erfüllt, `nein`. `stichtag` ist der vertragliche Beginn; `none`,
+    `fristAngemessen`, `fristFruchtlosAbgelaufen` (Wertung: ob in der Frist angemessen beschäftigt wurde): Abs 3. Bei Gastverträgen gilt § 18 nicht (§ 41 Abs 4): `gastvertrag` gibt `none`. Alle Bedingungen sind notwendig; ist eine sicher nicht erfüllt, `nein`. `stichtag` ist der vertragliche Beginn; `none`,
     wenn das Gesetz nicht gilt.
     * @key 20007012/p18/abs2/satz1
     * @key 20007012/p18/abs3 -/
 def aufloesungZulaessig (stichtag : Datum) (schauspielerVertrag aufforderungWiederholt : Bool)
-    (ohneWichtigenGrund : Wertung) (fristSchriftlich : Bool) (fristAngemessen : Wertung) (fristFruchtlosAbgelaufen : Bool) :
+    (ohneWichtigenGrund : Wertung) (fristSchriftlich : Bool) (fristAngemessen fristFruchtlosAbgelaufen : Wertung) (gastvertrag : Bool) :
     Option Wertung :=
-  if !anwendbar stichtag schauspielerVertrag then none else some <|
-  if !aufforderungWiederholt || !fristSchriftlich || !fristFruchtlosAbgelaufen then .nein
-  else Wertung.und ohneWichtigenGrund fristAngemessen
+  if gastvertrag || !anwendbar stichtag schauspielerVertrag then none else some <|
+  if !aufforderungWiederholt || !fristSchriftlich then .nein
+  else Wertung.und ohneWichtigenGrund (Wertung.und fristAngemessen fristFruchtlosAbgelaufen)
 
 /-- **§ 18 Abs 2 Satz 1:** die Vergütung darf die festen Bezüge eines Jahres nicht übersteigen; `festgesetzt` ist der Betrag des
     Gerichts (Eingabe), gekappt auf den Höchstbetrag.
@@ -128,17 +128,19 @@ def verguetungCent (festgesetzt jahresbezuegeCent : Nat) : Nat :=
   min festgesetzt jahresbezuegeCent
 
 /-- **§ 18 Abs 2 Satz 2:** zusätzliche Entschädigung in Höhe der Vergütung, gekürzt um das im zweiten Jahr Ersparte oder Erworbene;
-    nur bei einer Restdauer von mindestens fünf Jahren (60 Monate). `none`, wenn die Restdauer darunter liegt.
+    „in dem gleichen Betrag“ wird als die festgesetzte Vergütung gelesen (Lesart; die andere Lesart wäre der
+    Höchstbetrag eines Jahresbezugs); nur bei einer Restdauer von mindestens fünf Jahren (60 Monate). `none`, wenn die Restdauer darunter liegt.
     * @key 20007012/p18/abs2/satz2 -/
 def entschaedigungCent (restMonate verguetung anrechnungCent : Nat) : Option Nat :=
   if restMonate < 60 then none else some (verguetung - anrechnungCent)
 
 /-- **§ 21 Abs 2:** Haftung für Gegenstände von besonderem Wert: nur bei Anordnung zur Verwendung in der Aufführung oder
     Übernahme durch die bestimmte Person in Kenntnis des Werts (`uebernommenInKenntnis`; ohne Bestimmung gilt der/die
-    Garderobier/e, wenn das Mitglied ihn informiert hat). Die Haftung im Übrigen richtet sich nach Abs 1.
+    Garderobier/e, wenn das Mitglied ihn informiert hat). Die Haftung im Übrigen richtet sich nach Abs 1; der Text
+    nennt nur eine notwendige Bedingung („nur, wenn“), daher nie `ja`.
     * @key 20007012/p21/abs2 -/
-def haftungBesondererWert (anordnungZurVerwendung uebernommenInKenntnis : Bool) : Bool :=
-  anordnungZurVerwendung || uebernommenInKenntnis
+def haftungBesondererWert (anordnungZurVerwendung uebernommenInKenntnis : Bool) : Wertung :=
+  if anordnungZurVerwendung || uebernommenInKenntnis then .offen else .nein
 
 /-- **§ 21 Abs 3:** letzter Tag, an dem die Abholung die Haftung erhält (sieben Tage nach der letzten Aufführung).
     * @key 20007012/p21/abs3 -/
@@ -170,8 +172,8 @@ theorem zusammen_hoechstens_zwei_jahre (r f j a e : Nat) (h : entschaedigungCent
   · injection h with h; omega
 
 /-- Ohne schriftliche Fristsetzung ist die Auflösung nie zulässig, auch wenn alle Wertungen „ja“ sind. -/
-theorem ohne_schriftform_nein (t : Datum) (p a : Bool) (w v : Wertung) (f : Bool) (h : anwendbar t p = true) :
-    aufloesungZulaessig t p a w false v f = some .nein := by
+theorem ohne_schriftform_nein (t : Datum) (p a : Bool) (w v f : Wertung) (h : anwendbar t p = true) :
+    aufloesungZulaessig t p a w false v f false = some .nein := by
   cases a <;> simp [aufloesungZulaessig, h]
 
 /-- Mehr Mitwirkungen geben nie weniger Spielgeld. -/
@@ -185,24 +187,25 @@ example : anwendbar ⟨2010, 12, 31⟩ false = false := by decide
 example : anwendbar ⟨2011, 1, 1⟩ false = true := by decide
 example : anwendbar ⟨2005, 1, 1⟩ true = true := by decide
 
-example : monatlicheGewaehrleistung ⟨2026, 9, 1⟩ false none = some 15 := by decide +kernel
-example : monatlicheGewaehrleistung ⟨2026, 9, 1⟩ false (some (150, 12)) = some (25 / 2) := by decide +kernel
-example : monatlicheGewaehrleistung ⟨2026, 9, 1⟩ false (some (15, 0)) = none := by decide
+example : monatlicheGewaehrleistung ⟨2026, 9, 1⟩ false none false = some 15 := by decide +kernel
+example : monatlicheGewaehrleistung ⟨2026, 9, 1⟩ false (some (150, 12)) false = some (25 / 2) := by decide +kernel
+example : monatlicheGewaehrleistung ⟨2026, 9, 1⟩ false (some (15, 0)) false = none := by decide
 example : spielgeldCent 10 15 5000 = 75000 := by decide
 example : spielgeldCent 16 15 5000 = 80000 := by decide
 example : spielgeldCent 0 15 5000 = 75000 := by decide
 example : spielgeldCent 4 15 5000 ≤ spielgeldCent 20 15 5000 := spielgeld_monoton 4 20 15 5000 (by decide)
 
-example : aufloesungZulaessig ⟨2026, 9, 1⟩ false true .ja true .ja true = some .ja := by decide
-example : aufloesungZulaessig ⟨2026, 9, 1⟩ false true .ja false .ja true = some .nein := by decide
-example : aufloesungZulaessig ⟨2026, 9, 1⟩ false true .offen true .ja true = some .offen := by decide
-example : aufloesungZulaessig ⟨2026, 9, 1⟩ false false .ja true .ja true = some .nein := by decide
-example : aufloesungZulaessig ⟨2026, 9, 1⟩ false true .nein true .ja true = some .nein := by decide
-example : aufloesungZulaessig ⟨2026, 9, 1⟩ false true .ja true .ja false = some .nein := by decide
-example : aufloesungZulaessig ⟨2026, 9, 1⟩ false true .ja false .ja true = some .nein :=
-  ohne_schriftform_nein ⟨2026, 9, 1⟩ false true .ja .ja true (by decide)
-example : aufloesungZulaessig ⟨2010, 9, 1⟩ false true .ja true .ja true = none := by decide
-example : monatlicheGewaehrleistung ⟨2010, 9, 1⟩ false none = none := by decide +kernel
+example : aufloesungZulaessig ⟨2026, 9, 1⟩ false true .ja true .ja .ja false = some .ja := by decide
+example : aufloesungZulaessig ⟨2026, 9, 1⟩ false true .ja false .ja .ja false = some .nein := by decide
+example : aufloesungZulaessig ⟨2026, 9, 1⟩ false true .offen true .ja .ja false = some .offen := by decide
+example : aufloesungZulaessig ⟨2026, 9, 1⟩ false false .ja true .ja .ja false = some .nein := by decide
+example : aufloesungZulaessig ⟨2026, 9, 1⟩ false true .nein true .ja .ja false = some .nein := by decide
+example : aufloesungZulaessig ⟨2026, 9, 1⟩ false true .ja true .ja .nein false = some .nein := by decide
+example : aufloesungZulaessig ⟨2026, 9, 1⟩ false true .ja false .ja .ja false = some .nein :=
+  ohne_schriftform_nein ⟨2026, 9, 1⟩ false true .ja .ja .ja (by decide)
+example : aufloesungZulaessig ⟨2010, 9, 1⟩ false true .ja true .ja .ja false = none := by decide
+example : monatlicheGewaehrleistung ⟨2026, 9, 1⟩ false none true = none := by decide +kernel
+example : monatlicheGewaehrleistung ⟨2010, 9, 1⟩ false none false = none := by decide +kernel
 
 example : verguetungCent 5000000 3600000 = 3600000 := by decide
 example : verguetungCent 1000000 3600000 = 1000000 := by decide
@@ -214,9 +217,9 @@ example : verguetungCent 5000000 3600000 + 3600000 ≤ 2 * 3600000 :=
   zusammen_hoechstens_zwei_jahre 60 5000000 3600000 0 3600000 (by decide)
 example : verguetungCent 7 3 ≤ 3 := verguetung_hoechstens_jahr 7 3
 
-example : haftungBesondererWert false false = false := by decide
-example : haftungBesondererWert true false = true := by decide
-example : haftungBesondererWert false true = true := by decide
+example : haftungBesondererWert false false = .nein := by decide
+example : haftungBesondererWert true false = .offen := by decide
+example : haftungBesondererWert false true = .offen := by decide
 
 /-- Letzte Aufführung Montag, 2. März 2026: Abholung bis Montag, 9. März. -/
 example : rechtzeitigAbgeholt ⟨2026, 3, 2⟩ ⟨2026, 3, 9⟩ = some .ja := by decide +kernel

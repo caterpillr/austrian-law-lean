@@ -24,14 +24,14 @@ example : TAG.Gastvertrag.gastvertrag ⟨2026, 9, 1⟩ 1 true true .ja .ja = som
 
 /-- **Frage:** Ihr Theater in Österreich beschäftigt Sie trotz wiederholter Bitten nicht angemessen; dürfen Sie den Vertrag sofort auflösen, ohne schriftlich eine Frist gesetzt zu haben?
     **Antwort:** Nein. Zuerst müssen Sie schriftlich eine Frist zur Nachholung setzen und diese muss ohne Erfolg ablaufen (§ 18 Abs 3 Theaterarbeitsgesetz). -/
-example : TAG.Beschaeftigung.aufloesungZulaessig ⟨2025, 9, 1⟩ false true .ja false .ja true = some .nein := by decide
+example : TAG.Beschaeftigung.aufloesungZulaessig ⟨2025, 9, 1⟩ false true .ja false .ja .ja false = some .nein := by decide
 
 /-- **Frage:** Sie haben bei der letzten Aufführung am 2. März 2026 in Österreich eigene Sachen auf der Bühne gebraucht und holen sie am 10. März ab; haftet das Theater noch dafür?
     **Antwort:** Nein. Die Haftung erlischt, wenn die Sachen nicht binnen sieben Tagen nach der letzten Aufführung abgeholt werden (§ 21 Abs 3 Theaterarbeitsgesetz). -/
 example : TAG.Beschaeftigung.rechtzeitigAbgeholt ⟨2026, 3, 2⟩ ⟨2026, 3, 10⟩ = some .nein := by decide +kernel
 
 /-- **Frage:** Eine Angestellte eines Gutsbetriebs in Österreich mit eigenem Haushalt stirbt am 9. März 2026; müssen Sie als Angehörige die Dienstwohnung bis 9. April räumen?
-    **Antwort:** Ja, bei eigenem Haushalt beträgt die Frist einen Monat ab dem Tod. Das Gericht kann sie auf Antrag verlängern, wenn Ihnen sonst Obdachlosigkeit droht (§ 23 Abs 1 und 2 Gutsangestelltengesetz). -/
+    **Antwort:** Ja, bei eigenem Haushalt beträgt die Frist einen Monat ab dem Tod. Das Gericht kann sie auf Antrag verlängern, wenn Ihnen sonst Obdachlosigkeit droht (§ 23 Abs 1 und 2 Gutsangestelltengesetz). Haben Sie mit der verstorbenen Person im gemeinsamen Haushalt gelebt und droht Obdachlosigkeit, kann das Bezirksgericht auf Antrag verlängern; für Kranke und Wöchnerinnen gilt ein Schutz, und einen Teil für die Nachfolge kann der Betrieb früher verlangen, soweit das zumutbar ist (§ 23 Abs 2 bis 4). -/
 example : GutsAG.Dienstwohnung.raeumungNachTod ⟨2026, 3, 9⟩ true = some (.am (Datum.toTag ⟨2026, 4, 9⟩)) := by decide +kernel
 
 /-- **Frage:** Ihr Dienstverhältnis auf einem Gut in Österreich wird am 9. März 2026 vorzeitig aufgelöst und Sie führen keinen eigenen Haushalt; haben Sie zwei Wochen Zeit für die Dienstwohnung?
@@ -43,7 +43,7 @@ example : GutsAG.Dienstwohnung.raeumungNachAufloesung ⟨2026, 3, 9⟩ false = s
 example : GutsAG.Selbstkuendigung.anspruchAbs1 ⟨2027, 3, 31⟩ true .alter 144
     (GutsAG.Selbstkuendigung.altersfall false ⟨1966, 1, 10⟩ ⟨2027, 3, 31⟩) = some .ja := by decide +kernel
 
-/-- **Frage:** Ihre Karenz als Angestellte eines Guts in Österreich endet am 15. September 2026 und Sie wollen mit Abfertigung austreten; reicht eine Erklärung am 1. Juli?
+/-- **Frage:** Ihre mindestens dreimonatige Karenz als Angestellte eines Guts in Österreich endet am 15. September 2026 und Sie wollen mit Abfertigung austreten; reicht eine Erklärung am 1. Juli?
     **Antwort:** Nein. Bei einer Karenz ab drei Monaten muss der Austritt spätestens drei Monate vor deren Ende erklärt sein, hier bis 15. Juni (§ 22a Abs 3 Gutsangestelltengesetz). -/
 example : GutsAG.Selbstkuendigung.austrittRechtzeitig ⟨2026, 9, 15⟩ false ⟨2026, 7, 1⟩ = some .nein := by decide +kernel
 

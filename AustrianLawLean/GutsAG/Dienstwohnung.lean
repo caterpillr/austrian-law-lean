@@ -32,7 +32,7 @@ Zitate (Wortlaut der Fassung):
 * Die Verlängerung des Abs 2 schließt an das Ende der ursprünglichen Frist an. Bei eigenem Haushalt lässt sich das höchste Ende als
   drei bzw. vier Monate ab dem Todestag oder als zwei bzw. drei Monate ab dem Fristende nach einem Monat rechnen; an
   Monatsenden kommt nicht dasselbe heraus (`hoechstesEnde_monatsende`). Dort ist das Ergebnis `offen` zwischen den beiden.
-  Ein bereits verschobenes Fristende wird nicht als Ausgang der Verlängerung genommen.
+  Ebenso ist offen, ob sie am rechnerischen oder am auf den Werktag verschobenen Ende anschließt.
 * § 27 nennt die Fristen „bei vorzeitiger Auflösung“; gezählt wird ab dem Tag der Auflösung.
 
 ## Rechtsprechung
@@ -113,17 +113,17 @@ def hoechstMonate (besondereUmstaende : Wertung) : Nat × Nat :=
   | .nein => (2, 2)
   | .offen => (2, 3)
 
-/-- **§ 23 Abs 2:** das späteste Ende, bis zu dem das Gericht verlängern darf, bei einer Zahl `n` von Verlängerungsmonaten. Bei
-    eigenem Haushalt liegen beide Rechenwege zugrunde (Lesart); ohne eigenen Haushalt schließt die Verlängerung an die vierzehn
-    Tage an.
+/-- **§ 23 Abs 2:** das späteste Ende, bis zu dem das Gericht verlängern darf, bei `n` Verlängerungsmonaten (höchstens drei,
+    sonst `none`). Ob die Verlängerung am rechnerischen oder am verschobenen Ende der Frist anschließt, ist offen (beide
+    Rechenwege); bei eigenem Haushalt kommt das Zählen ab dem Todestag dazu (Lesart).
     * @key 10008073/p23/abs2 -/
 def hoechstesEnde (stichtag : Datum) (eigenerHaushalt : Bool) (n : Nat) : Option Ende :=
-  if Datum.lt stichtag ⟨2000, 1, 1⟩ then none else some <|
-  let anschluss := verschoben (Datum.plusMonate (todRechnerisch stichtag eigenerHaushalt) n)
-  if eigenerHaushalt then
-    let direkt := verschoben (Datum.plusMonate stichtag (1 + n))
-    Ende.aus (min anschluss.frueh direkt.frueh) (max anschluss.spaet direkt.spaet)
-  else anschluss
+  if Datum.lt stichtag ⟨2000, 1, 1⟩ || decide (3 < n) then none else some <|
+  let frist := todRechnerisch stichtag eigenerHaushalt
+  let anschluss := verschoben (Datum.plusMonate frist n)
+  let spaeter := verschoben (Datum.plusMonate (Datum.plusTage frist ((verschoben frist).spaet - frist.toTag)) n)
+  let direkt := if eigenerHaushalt then verschoben (Datum.plusMonate stichtag (1 + n)) else anschluss
+  Ende.aus (min anschluss.frueh (min spaeter.frueh direkt.frueh)) (max anschluss.spaet (max spaeter.spaet direkt.spaet))
 
 /-- **§ 23 Abs 5:** Entgelt für einen Monat vom Todestag an die gesetzlichen Erben, zu deren Erhaltung die verstorbene Person
     verpflichtet war; sonst nichts.
@@ -164,12 +164,16 @@ example : raeumungNachAufloesung ⟨2026, 3, 11⟩ false = some (.am (Datum.toTa
 
 /-- Tod am 31. Jänner 2027 (Sonntag): ein Monat endet am 28. Februar (Sonntag), verschoben 1. März. -/
 example : raeumungNachTod ⟨2027, 1, 31⟩ true = some (.am (Datum.toTag ⟨2027, 3, 1⟩)) := by decide +kernel
-/-- Monatsende: die Verlängerung um zwei Monate vom Ende des ersten Monats reicht nur bis 28. April, drei Monate ab dem
+/-- Monatsende: die Verlängerung um zwei Monate vom Ende des ersten Monats reicht bis 28. April (bei Anschluss am verschobenen 1. März bis 3. Mai), drei Monate ab dem
     Todestag bis 30. April. Das Ergebnis ist offen. -/
 theorem hoechstesEnde_monatsende :
-    hoechstesEnde ⟨2027, 1, 31⟩ true 2 = some (.offen (Datum.toTag ⟨2027, 4, 28⟩) (Datum.toTag ⟨2027, 4, 30⟩)) := by decide +kernel
+    hoechstesEnde ⟨2027, 1, 31⟩ true 2 = some (.offen (Datum.toTag ⟨2027, 4, 28⟩) (Datum.toTag ⟨2027, 5, 3⟩)) := by decide +kernel
 example : hoechstesEnde ⟨2026, 3, 9⟩ true 2 = some (.am (Datum.toTag ⟨2026, 6, 9⟩)) := by decide +kernel
 example : hoechstesEnde ⟨2026, 3, 9⟩ false 2 = some (.am (Datum.toTag ⟨2026, 5, 26⟩)) := by decide +kernel
+/-- Vierzehn Tage enden am Samstag, 21. 3. 2026: ob zwei Monate dort oder am Montag anschließen, ist offen. -/
+example : hoechstesEnde ⟨2026, 3, 7⟩ false 2 = some (.offen (Datum.toTag ⟨2026, 5, 21⟩) (Datum.toTag ⟨2026, 5, 26⟩)) := by
+  decide +kernel
+example : hoechstesEnde ⟨2026, 3, 9⟩ true 4 = none := by decide
 example : raeumungNachTod ⟨1999, 12, 31⟩ true = none := by decide
 example : raeumungNachAufloesung ⟨1999, 12, 31⟩ true = none := by decide
 example : hoechstesEnde ⟨1999, 12, 31⟩ true 2 = none := by decide
