@@ -6,7 +6,8 @@ import AustrianLawLean.NoeMSchLG.Arbeitszeit
 # Fragen: Elternschutz, Karenz und Teilzeit im niederösterreichischen Landes- und Gemeindedienst
 
 Beispielfragen an die Module `AustrianLawLean.NoeMSchLG.Arbeitszeit`, `.Karenz`, `.Teilzeit` und `AustrianLawLean.NOeVKG.Teilzeit`.
-Die Antworten gelten im Modell (siehe die Dateiköpfe), für die Fassung am 29. Dezember 2026. Keine Rechtsauskunft. Siehe README.
+Die Antworten gelten im Modell (siehe die Dateiköpfe), für die Fassung am 29. Dezember 2026, und nur für Bedienstete, auf die die
+Gesetze anwendbar sind: beim NÖ Mutterschutz-Landesgesetz also nicht für Beschäftigte in Betrieben (§ 1). Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.NoeElternkarenz
@@ -15,7 +16,7 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.NoeMSchLG
 open AustrianLawLean.NOeVKG.Teilzeit
 
-/-- **Frage:** Sie sind schwanger und arbeiten in Niederösterreich im Landesdienst in der Krankenpflege. Dürfen Sie bis 21 Uhr arbeiten,
+/-- **Frage:** Sie sind schwanger und arbeiten in Niederösterreich im Landesdienst in der Krankenpflege, nicht in einem Betrieb. Dürfen Sie bis 21 Uhr arbeiten,
 wenn Sie danach elf Stunden durchgehend frei haben?
 **Antwort:** Ja, die Nachtarbeitsregel dieses Gesetzes steht bis 22 Uhr nicht entgegen, wenn keine andere Vorschrift Nachtarbeit
 verbietet (§ 5 NÖ MSchLG). -/
@@ -26,13 +27,13 @@ so lange arbeiten?
 **Antwort:** Nein, mehr als neun Stunden am Tag und 40 in der Woche sind nicht erlaubt (§ 7 NÖ MSchLG). -/
 theorem frage_noeelternkarenz_zehn_stunden : Arbeitszeit.arbeitszeitVerboten true 600 600 2400 = true := by decide +kernel
 
-/-- **Frage:** Sie stillen noch und arbeiten in Niederösterreich im Landesdienst acht Stunden. Wie viel Zeit bekommen Sie zum Stillen?
+/-- **Frage:** Sie stillen noch und arbeiten in Niederösterreich im Landesdienst acht Stunden. Haben Sie Anspruch auf Zeit zum Stillen?
 **Antwort:** Ja, Sie haben Anspruch: auf Verlangen zweimal 45 Minuten, oder einmal 90 Minuten, wenn in der Nähe keine
 Stillgelegenheit ist (§ 8 NÖ MSchLG). -/
 theorem frage_noeelternkarenz_stillzeit : Arbeitszeit.stillzeitMinuten true 480 = some 90 := by decide +kernel
 
-/-- **Frage:** Sie nehmen in Niederösterreich als Mutter im Landesdienst keinen Karenzurlaub, und der Vater arbeitet ebenfalls
-ein Jahr lang in Teilzeit. Haben Sie selbst bis zum vierten Geburtstag Ihres Kindes Teilzeitanspruch?
+/-- **Frage:** Sie nehmen in Niederösterreich als Mutter im Landesdienst keinen Karenzurlaub. Der Vater nimmt auch keinen,
+sondern arbeitet ein Jahr lang in Teilzeit. Haben Sie selbst bis zum vierten Geburtstag Ihres Kindes Teilzeitanspruch?
 **Antwort:** Nein, die Teilzeit des Vaters wird abgezogen: statt bis zum Ende des vierten nur bis zum Ende des dritten Lebensjahres,
 wenn er zwölf Monate Teilzeit nimmt (§ 15f Abs 4 NÖ MSchLG). -/
 theorem frage_teilzeit_vater : Teilzeit.dauerBisMonat false 12 0 0 = some 36 := by decide +kernel
@@ -55,8 +56,9 @@ theorem frage_verhinderung : Karenz.verhinderungsAnspruch ⟨2027, 3, 1⟩ .aufe
 
 /-- **Frage:** Der Vater Ihres Kindes ist für ein halbes Jahr auf Dienstreise im Ausland. Haben Sie in Niederösterreich im Landesdienst
 deshalb Anspruch auf Karenzurlaub wegen Verhinderung?
-**Antwort:** Nein, eine Reise gehört nicht zu den abschließend aufgezählten Ereignissen wie Tod, Krankenhaus, Haft, schwere
-Krankheit oder Wegfall des gemeinsamen Haushalts (§ 15d Abs 2 NÖ MSchLG). -/
-theorem frage_dienstreise : Karenz.verhinderungsAnspruch ⟨2027, 3, 1⟩ .sonstiges .ja = some .nein := by decide +kernel
+**Antwort:** Das ist offen: Eine Reise steht nicht in der abschließenden Liste; in Betracht kommt nur, dass dadurch seine Betreuung
+des Kindes wegfällt und das unvorhersehbar und unabwendbar ist (§ 15d Abs 1 und 2 NÖ MSchLG). -/
+theorem frage_dienstreise : Karenz.verhinderungsAnspruch ⟨2027, 3, 1⟩ .wegfallDesHaushaltsOderDerBetreuung .offen = some .offen := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.NoeElternkarenz

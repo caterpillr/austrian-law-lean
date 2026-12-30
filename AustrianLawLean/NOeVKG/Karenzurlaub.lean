@@ -92,10 +92,9 @@ Funktionen rechnen ohne diesen Vorbehalt. Die Dokumentnummern von § 3, § 4, §
 * § 7 Abs 2 (Schuleintritt nach dem siebenten Lebensjahr): Ob seine Voraussetzungen vorliegen, ist Eingabe.
 * Folgen einer versäumten Meldung: Das Gesetz sagt nur, dass der Karenzurlaub gewährt werden kann (§ 5 Abs 1, § 6 Abs 3, § 7 Abs 5);
   wie der Dienstgeber sein Ermessen übt, ist nicht modelliert.
-* § 8 (Adoptiv- und Pflegevater): nicht modelliert.
+* §§ 8 und 11 bis 13 stehen in `NOeVKG.Teilzeit`.
 * § 10 Abs 3 Z 2 und 3 (Ende durch andere Karenzen oder Teilzeit): nicht gerechnet. § 10 Abs 4 (sinngemäße Anwendung des NÖ
   Mutterschutz-Landesgesetzes): nicht geprüft.
-* § 11 bis § 13 (Teilzeitbeschäftigung, Adoptiv- und Pflegevater, spätere Geltendmachung): nicht modelliert.
 * § 14 (einmalige Bezüge und Urlaubsanspruch nach dem NÖ Mutterschutz-Landesgesetz): nicht modelliert.
 * § 15 (eigener Wirkungsbereich der Gemeinden) und § 16 (umgesetzte Richtlinien): keine Rechtsfolge für die Rechnung.
 * § 17 Abs 1 und 3 (Inkrafttreten, Außerkrafttreten des NÖ EKUG): ohne Rechnung; Abs 2 ist in `gilt_fuer_geburt`.

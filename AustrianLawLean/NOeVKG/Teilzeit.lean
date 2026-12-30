@@ -32,7 +32,8 @@ Treffer zum NÖ Vater-Karenzurlaubsgesetz.
 
 §§ 8, 12 und 13 stehen in der gerechneten Fassung seit 18. August 2021, § 11 seit 1. Jänner 2015. Die Vorfassungen bis 17. August 2021
 (`LNO40003192`, `LNO40003196`, `LNO40003197`) nennen die Mutter statt des anderen Elternteils, § 8 verlangte bei der Pflege die
-Absicht der Annahme an Kindes statt; Fristen und Zahlen sind gleich. Sie werden nicht gerechnet: Für eine Übernahme, eine Geburt oder einen Antritt davor ist das Ergebnis `none`.
+Absicht der Annahme an Kindes statt; Fristen und Zahlen sind gleich. Sie werden nicht gerechnet: `adoptivstufe`, `adoptivTeilzeitMonate` und `spaetereKarenzBis` geben für eine Übernahme
+bzw. Geburt davor `none`; die übrigen Funktionen prüfen den 18. August 2021 nicht.
 
 ## Befunde
 
@@ -77,6 +78,8 @@ inductive Adoptivstufe where
 /-- § 8 Abs 1 und 2: Die Stufe nach dem Alter am Tag der Übernahme. `none` für eine Übernahme vor dem 18. August 2021 (Vorfassung
 nicht gerechnet) und für eine Übernahme vor der Geburt. Kindschaft, Unentgeltlichkeit der Pflege und gemeinsamer Haushalt sind
 nicht Teil dieser Funktion.
+
+Lesart zu Abs 2: Der Satz nennt den „Adoptiv- oder Pflegevater“, sagt dann aber nur „angenommen hat“; das Modell liest die Pflege mit.
 
 @key 20000467/p8/abs1
 @key 20000467/p8/abs2 -/
