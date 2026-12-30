@@ -1,0 +1,155 @@
+{
+  "gesetzesnummer": "10005361",
+  "indizes": [
+    "43/01 Wehrrecht allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40095506",
+      "hash": "sha256:405d2688b6bb9f60a723ad61a94460e46ada622d633d74b5c8684eb77e3ca92c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "NOR12059520"
+      ],
+      "dateien": [
+        "AustrianLawLean/MilStG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40095507",
+      "hash": "sha256:723731530405be01f47fd07b7b2c06a854f20b211622c1dc07225d195e2f8ae2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "historisch": [
+        "NOR12059521"
+      ],
+      "dateien": [
+        "AustrianLawLean/MilStG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12059522",
+      "hash": "sha256:85003bcb3a9155f6abb66a9dfc48dc57cad7e8c561335ca90a0083d4069be3a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MilStG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12059523",
+      "hash": "sha256:206c16afcf6482f1881ba0d8e3ee5269cc856bcfaf83b406775df86eef3be0b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MilStG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12059526",
+      "hash": "sha256:af3725f6ea6a3713382de0a1e41dcec7932a405196306db47271bfade6250ea3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MilStG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR12059528",
+      "hash": "sha256:f0423b01cdd99e9fb50bf6040c5886a938617603cd75f2319addf3a840aba168",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MilStG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "MilStG 1970",
+      "gesetzesnummer": "10005361",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12059531",
+      "hash": "sha256:a1794e7987fab981774a70109623af5cf7a9cc4a01c9e6b42da3ff11f4ef7af4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-29",
+      "dateien": [
+        "AustrianLawLean/MilStG/Strafrahmen.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "MilStG 1970 §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MilStG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MilStG 1970 §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/MilStG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MilStG 1970 §8",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MilStG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MilStG 1970 §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MilStG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MilStG 1970 §12",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MilStG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MilStG 1970 §17",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MilStG/Strafrahmen.lean"
+      ]
+    }
+  ]
+}

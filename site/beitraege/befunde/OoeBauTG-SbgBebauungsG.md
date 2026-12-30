@@ -1,0 +1,2 @@
+## Neu, noch nicht eingeordnet
+- **Abstände und Aufzug in zwei Ländern.** Oberösterreich verlangt 3 m Abstand zur Grundgrenze, bei Gebäudeteilen über 9 m ein Drittel ihrer Höhe und bei Hochhäusern die Hälfte, auch dort mindestens 3 m. Salzburg verlangt drei Viertel der Höhe, jedenfalls 4 m; unbebaubare Flächen an der Grenze können den Abstand verringern, aber nicht unter 4 m. Ein Personenaufzug ist in Oberösterreich bei mehr als drei Geschoßen im Neubau eines Wohngebäudes vorgeschrieben (§ 25 Abs 3). In beiden Ländern gehen Bebauungspläne vor.
