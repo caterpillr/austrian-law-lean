@@ -1,0 +1,14 @@
+digraph "Bild 3: Studienzeit" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 3: Studienzeit"; labelloc=t; fontname="Helvetica";
+  "zeit" [label="Mehr als zwei Semester über\nder Studienzeit? (Bachelor\nmit 6 Semestern: ab dem 9.,\nDiplom: je Abschnitt)", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.ueberschritten", tooltip="Mehr als zwei Semester über der Studienzeit? (Bachelor mit 6 Semestern: ab dem 9., Diplom: je Abschnitt)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269698/NOR40269698.html", fillcolor="#dbe9f7"];
+  "k-weiter4" [label="Weiter mit Bild 4.", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.hatErlassgrund", tooltip="Weiter mit Bild 4.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269699/NOR40269699.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-zeit-offen" [label="Offen: Fragen Sie die\nStudienabteilung nach Ihrer\nSemesterzahl, bei mehreren\nStudien auch, ob eines\nschon genügt. Zahlen Sie bis\nzur Frist, was die Uni\nvorschreibt.", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.ueberschritten", tooltip="Offen: Fragen Sie die Studienabteilung nach Ihrer Semesterzahl, bei mehreren Studien auch, ob eines schon genügt. Zahlen Sie bis zur Frist, was die Uni vorschreibt.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269698/NOR40269698.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-kein" [label="Kein Studienbeitrag. Den\nÖH-Beitrag zahlen Sie trotzdem\n(26,20 Euro, 2026/27).\nWeiter mit Bild 7.", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.ueberschritten", tooltip="Kein Studienbeitrag. Den ÖH-Beitrag zahlen Sie trotzdem (26,20 Euro, 2026/27). Weiter mit Bild 7.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269698/NOR40269698.html", fillcolor="#d0d0d0", peripheries=2];
+  "zeit" -> "k-weiter4" [label="ja"];
+  "zeit" -> "k-zeit-offen" [label="nur in manchen Studien"];
+  "zeit" -> "k-kein" [label="nein"];
+  "zeit" -> "k-zeit-offen" [label="unklar"];
+}

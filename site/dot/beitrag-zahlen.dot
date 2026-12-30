@@ -1,0 +1,18 @@
+digraph "Bild 7: Zahlen und melden" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 7: Zahlen und melden"; labelloc=t; fontname="Helvetica";
+  "bez" [label="Sind alle Beiträge schon\nbei der Universität\neingelangt?", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.meldungWirksam", tooltip="Sind alle Beiträge schon bei der Universität eingelangt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269710/NOR40269710.html", fillcolor="#dbe9f7"];
+  "noch" [label="Ist der 31. Oktober (Winter)\noder der 31. März (Sommer)\nnoch nicht vorbei?", URL="docs/AustrianLawLean/UG/Studium.html#AustrianLawLean.UG.Studium.nachfristEnde", tooltip="Ist der 31. Oktober (Winter) oder der 31. März (Sommer) noch nicht vorbei?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269710/NOR40269710.html", fillcolor="#f2f2f2"];
+  "k-gemeldet" [label="Gemeldet, wenn die Frist\neingehalten ist. Prüfen Sie\ndie Studienbestätigung.", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.meldungWirksam", tooltip="Gemeldet, wenn die Frist eingehalten ist. Prüfen Sie die Studienbestätigung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269710/NOR40269710.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-sofort" [label="Sofort zahlen. Das Geld muss\nrechtzeitig ankommen. Fragen\nSie die Universität: Ihre\nFrist kann früher enden.", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.meldungWirksam", tooltip="Sofort zahlen. Das Geld muss rechtzeitig ankommen. Fragen Sie die Universität: Ihre Frist kann früher enden.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269710/NOR40269710.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-erloschen" [label="Die Zulassung erlischt ohne\nMeldung. Sie können sich neu\nzulassen lassen. Fragen Sie\ndie Studienabteilung.", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.meldungWirksam", tooltip="Die Zulassung erlischt ohne Meldung. Sie können sich neu zulassen lassen. Fragen Sie die Studienabteilung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40261569/NOR40261569.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-frist-offen" [label="Offen: Fragen Sie heute die\nStudienabteilung und zahlen\nSie sofort.", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.meldungWirksam", tooltip="Offen: Fragen Sie heute die Studienabteilung und zahlen Sie sofort.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269710/NOR40269710.html", fillcolor="#d0d0d0", peripheries=2];
+  "bez" -> "k-gemeldet" [label="ja"];
+  "bez" -> "noch" [label="nein"];
+  "noch" -> "k-sofort" [label="ja"];
+  "noch" -> "k-erloschen" [label="nein"];
+  "noch" -> "k-frist-offen" [label="unklar"];
+  "bez" -> "k-frist-offen" [label="unklar"];
+}
