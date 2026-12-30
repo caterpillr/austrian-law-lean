@@ -301,6 +301,8 @@ DIAGRAMM_SEITEN = [
     ("site/ohne-bewilligung-am-wasser-diagramm.md", "diagramme/ohne-bewilligung-am-wasser.html"),
     ("site/oelunfall-diagramm.md", "diagramme/oelunfall.html"),
     ("site/fristlos-diagramm.md", "diagramme/fristlos.html"),
+    ("site/schaden-diagramme.md", "diagramme/schaden.html"),
+    ("site/schaden-wer-diagramm.md", "diagramme/schaden-wer.html"),
     ("site/arbeit-diagramme.md", "diagramme/arbeit.html"),
     ("site/kuendigung-anfechten-diagramm.md", "diagramme/kuendigung-anfechten.html"),
     ("site/kuendigungsschutz-diagramm.md", "diagramme/kuendigungsschutz.html"),

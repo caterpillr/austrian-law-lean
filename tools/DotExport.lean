@@ -11,6 +11,8 @@ import AustrianLawLean.ZPO.DiagrammWiedereinsetzung
 import AustrianLawLean.SPG.DiagrammAusweis
 import AustrianLawLean.VGG.DiagrammMangel
 import AustrianLawLean.ASVG.DiagrammArbeitsunfall
+import AustrianLawLean.ABGB.DiagrammSchaden
+import AustrianLawLean.ABGB.DiagrammSchadenSonder
 import AustrianLawLean.ASVG.DiagrammKrankengeld
 import AustrianLawLean.ASVG.DiagrammHinterbliebene
 import AustrianLawLean.ASVG.DiagrammAnmeldung
@@ -211,6 +213,17 @@ def beispiele : List (String × Diagramm) :=
     ("sv-job-weiter", ASVG.DiagrammJobEnde.weiterDiagramm),
     ("sv-job-schutz", ASVG.DiagrammJobEnde.schutzDiagramm),
     ("sv-job-danach", ASVG.DiagrammJobEnde.danachDiagramm),
+    ("schaden-wer", ABGB.DiagrammSchaden.startDiagramm),
+    ("schaden-verschulden", ABGB.DiagrammSchaden.verschuldenDiagramm),
+    ("schaden-helfer", ABGB.DiagrammSchaden.helferDiagramm),
+    ("schaden-kinder", ABGB.DiagrammSchaden.kinderDiagramm),
+    ("schaden-tier", ABGB.DiagrammSchaden.tierDiagramm),
+    ("schaden-gebaeude", ABGB.DiagrammSchaden.gebaeudeDiagramm),
+    ("schaden-weg", ABGB.DiagrammSchaden.wegDiagramm),
+    ("schaden-kfz", ABGB.DiagrammSchadenSonder.kfzDiagramm),
+    ("schaden-anzeige", ABGB.DiagrammSchadenSonder.anzeigeDiagramm),
+    ("schaden-produkt", ABGB.DiagrammSchadenSonder.produktDiagramm),
+    ("schaden-amt", ABGB.DiagrammSchadenSonder.amtDiagramm),
     ("sv-unfall-art", ASVG.DiagrammArbeitsunfall.artDiagramm),
     ("sv-unfall-unterwegs", ASVG.DiagrammArbeitsunfall.unterwegsDiagramm),
     ("sv-unfall-rente", ASVG.DiagrammArbeitsunfall.renteDiagramm),
