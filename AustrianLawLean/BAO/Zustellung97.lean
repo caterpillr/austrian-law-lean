@@ -9,7 +9,8 @@ Fassung: RIS, geltende Fassung am 26. Dezember 2026 und Fassung ab 1. Jänner 20
 `NOR40274634`, ab 2027), § 98 (`NOR40269939`; `NOR40274635`, ab 2027), § 98a (`NOR40124289`; `NOR40274636`, ab 2027),
 § 99 (`NOR40274642`, erst ab 2027), § 99a (`NOR40274643`, erst ab 2027), § 100 (`NOR40211807`; `NOR40274637`, ab 2027),
 § 101 (`NOR40263543`), § 102 (`NOR40211774`), § 102a (`NOR40104651`), § 103 (`NOR40205332`), § 104 (`NOR40145055`),
-§ 105 (`NOR40246289`).
+§ 105 (`NOR40246289`). **BGBl. I Nr. 129/2026** (Art 13 Z 6 und 7, § 323 Abs 93 BAO, ab 1. Jänner 2027) ändert § 99 Abs 2
+und fügt § 99b ein; die RIS-Gesamtfassung zeigte das am 30. Dezember 2026 noch nicht, gelesen ist die Kundmachung.
 
 Zitate:
 * **§ 97 Abs 1 BAO:** „Erledigungen werden dadurch wirksam, daß sie demjenigen bekanntgegeben werden, für den sie ihrem Inhalt nach bestimmt sind.“ „bei schriftlichen Erledigungen, wenn nicht in besonderen Vorschriften die öffentliche Bekanntmachung oder die Auflegung von Listen vorgesehen ist, durch Zustellung;“ „bei mündlichen Erledigungen durch deren Verkündung.“
@@ -17,8 +18,10 @@ Zitate:
 * **§ 97 Abs 3 BAO** (bis 31. 12. 2026): „An Stelle der Zustellung der schriftlichen Ausfertigung einer behördlichen Erledigung kann deren Inhalt auch telegraphisch oder fernschriftlich mitgeteilt werden.“
 * **§ 97a BAO:** „Für Landes- und Gemeindeabgaben gilt abweichend von § 97 Abs. 3 Folgendes:“ „Schriftliche Erledigungen können im Weg automationsunterstützter Datenübertragung oder in jeder anderen technisch möglichen Weise dann übermittelt werden, wenn die Partei (§ 78) dieser Übermittlungsart ausdrücklich zugestimmt hat.“ „Eine Übermittlung im Weg automationsunterstützter Datenübertragung oder in jeder anderen technischen Form ist weiters zulässig, wenn die Partei ein Anbringen in derselben Art eingebracht und dieser Übermittlungsart nicht gegenüber der Behörde ausdrücklich widersprochen hat, sofern die Übermittlung spätestens zwei Werktage nach Einlangen des Anbringens erfolgt.“
 * **§ 98 Abs 1 und 1a BAO** (bis 31. 12. 2026): „Soweit in diesem Bundesgesetz nicht anderes bestimmt ist, sind Zustellungen nach dem Zustellgesetz, BGBl. Nr. 200/1982, vorzunehmen; das gilt nicht für den 3. Abschnitt des ZustG (Elektronische Zustellung).“ „Die Finanzämter haben nach Maßgabe ihrer technischen Möglichkeiten Zustellungen an Empfänger, die Teilnehmer an FinanzOnline sind, elektronisch vorzunehmen. Teilnehmer, die nicht zur Einreichung einer Umsatzsteuererklärung verpflichtet sind, können auf die elektronische Zustellung im Verfahren FinanzOnline verzichten.“
-* **§ 98 Abs 2 BAO** (bis 31. 12. 2026), **§ 99 Abs 4 BAO** (ab 1. 1. 2027): „Elektronisch zugestellte Dokumente gelten als zugestellt, sobald sie in den elektronischen Verfügungsbereich des Empfängers gelangt sind. Im Zweifel hat die Behörde die Tatsache und den Zeitpunkt des Einlangens von Amts wegen festzustellen. Die Zustellung gilt als nicht bewirkt, wenn sich ergibt, dass der Empfänger wegen Abwesenheit von der Abgabestelle nicht rechtzeitig vom Zustellvorgang Kenntnis erlangen konnte, doch wird die Zustellung mit dem der Rückkehr an die Abgabestelle folgenden Tag wirksam.“
-* **§ 99 Abs 2 BAO** (ab 1. 1. 2027, Auszug): „Teilnehmer, die zur Einreichung einer Umsatzsteuererklärung verpflichtet sind, haben an der elektronischen Zustellung über FinanzOnline teilzunehmen und können auf diese nicht verzichten.“ „Teilnehmer, die“ „nicht, oder“ „ausschließlich infolge des Übergangs der Steuerschuld gemäß § 19 Abs. 1 zweiter Satz, oder Abs. 1a bis 1e UStG 1994, oder“ „ausschließlich aufgrund der Anwendung des § 11 Abs. 12 oder 14 UStG 1994“ „zur Einreichung einer Umsatzsteuererklärung verpflichtet sind, können in FinanzOnline auf die elektronische Form der Zustellung verzichten.“ „Wenn sie nicht zur Teilnahme an der elektronischen Zustellung verpflichtet sind, können berufsmäßige Parteienvertreter den Verzicht für die Zustellungen in ihren eigenen Angelegenheiten und davon getrennt für die Zustellungen in den Angelegenheiten als Parteienvertreter erklären.“
+* **§ 98 Abs 2 BAO** (bis 31. 12. 2026), **§ 99 Abs 4 BAO** (ab 1. 1. 2027): *Elektronisch zugestellte Dokumente gelten als zugestellt, sobald sie in den elektronischen Verfügungsbereich des Empfängers gelangt sind. Im Zweifel hat die Behörde die Tatsache und den Zeitpunkt des Einlangens von Amts wegen festzustellen. Die Zustellung gilt als nicht bewirkt, wenn sich ergibt, dass der Empfänger wegen Abwesenheit von der Abgabestelle nicht rechtzeitig vom Zustellvorgang Kenntnis erlangen konnte, doch wird die Zustellung mit dem der Rückkehr an die Abgabestelle folgenden Tag wirksam.*
+* **§ 99 Abs 2 BAO** (ab 1. 1. 2027, Auszug): „Teilnehmer, die zur Einreichung einer Umsatzsteuererklärung verpflichtet sind, haben an der elektronischen Zustellung über FinanzOnline teilzunehmen und können auf diese nicht verzichten.“ „Teilnehmer, die“ „nicht, oder“ „ausschließlich infolge des Übergangs der Steuerschuld gemäß § 19 Abs. 1 zweiter Satz, oder Abs. 1a bis 1e UStG 1994, oder“ „ausschließlich aufgrund der Anwendung des § 11 Abs. 12 oder 14 UStG 1994“ *zur Einreichung einer Umsatzsteuererklärung verpflichtet sind, können in FinanzOnline auf die elektronische Form der Zustellung verzichten.* „Wenn sie nicht zur Teilnahme an der elektronischen Zustellung verpflichtet sind, können berufsmäßige Parteienvertreter den Verzicht für die Zustellungen in ihren eigenen Angelegenheiten und davon getrennt für die Zustellungen in den Angelegenheiten als Parteienvertreter erklären.“
+* **§ 99 Abs 2 Satz 2 BAO** (ab 1. 1. 2027, in der Fassung BGBl. I Nr. 129/2026, Auszug): *zur Einreichung einer Umsatzsteuererklärung verpflichtet sind, können in FinanzOnline, postalisch oder persönlich auf die elektronische Form der Zustellung verzichten.*
+* **§ 99b BAO** (ab 1. 1. 2027): *Für elektronische Zustellungen über FinanzOnline an eine Person, die einen unentgeltlichen Vertreter (§ 83a) hat, gilt Folgendes:* *Elektronisch zugestellte Dokumente gelten als zugestellt, sobald sie in den elektronischen Verfügungsbereich der vertretenen Person gelangt sind.* *Das gilt auch dann, wenn die vertretene Person selbst nicht Teilnehmerin an FinanzOnline gemäß § 1 Abs. 2 der FinanzOnline-Verordnung 2027 – FOnV 2027, BGBl. II Nr. 274/2026, ist.* *Abweichend von § 99 Abs. 4 letzter Satz gilt die Zustellung als nicht bewirkt, wenn sich ergibt, dass der unentgeltliche Vertreter wegen Abwesenheit von seiner eigenen Abgabestelle nicht rechtzeitig vom Zustellvorgang Kenntnis erlangen konnte.* *In diesem Fall wird die Zustellung mit dem Tag wirksam, der auf die Rückkehr des unentgeltlichen Vertreters an seine eigene Abgabestelle folgt.* *Die Abwesenheit der vertretenen Person hat für den Zustellvorgang keine Bedeutung.* *Anstelle der vertretenen Person kann der unentgeltliche Vertreter der Abgabenbehörde eine E-Mail-Adresse bekanntgeben oder auf die Benachrichtigung über die elektronische Zustellung verzichten.*
 * **§ 99a BAO** (ab 1. 1. 2027): „Für Landes- und Gemeindeabgaben gilt § 99 nicht.“
 * **§ 101 Abs 1 BAO:** „Ist eine schriftliche Ausfertigung an mehrere Personen gerichtet, die dieselbe abgabenrechtliche Leistung schulden oder die gemeinsam zu einer Abgabe heranzuziehen sind, und haben diese der Abgabenbehörde keinen gemeinsamen Zustellungsbevollmächtigten bekanntgegeben, so gilt mit der Zustellung einer einzigen Ausfertigung an eine dieser Personen die Zustellung an alle als vollzogen, wenn auf diese Rechtsfolge in der Ausfertigung hingewiesen wird.“
 * **§ 101 Abs 3 BAO** (Auszug): „Mit der Zustellung einer einzigen Ausfertigung an diese Person gilt die Zustellung an alle Mitglieder der Personenvereinigung oder Personengemeinschaft als vollzogen, wenn auf diese Rechtsfolge in der Ausfertigung hingewiesen wird.“
@@ -49,6 +52,11 @@ die ersten zehn Treffer (von 115, 56 und 15). Zu §§ 97, 97a, 100, 102, 104 und
 * **Ein Dokument in der Databox ist zugestellt, sobald es dort ankommt, ob man nachsieht oder nicht; bei Abwesenheit wirkt die Zustellung erst am Tag nach der Rückkehr (`bao_elektronisch_zugestellt`).**
 * **Befund:** Ab 1. Jänner 2027 wird an FinanzOnline-Teilnehmer ohne wirksamen Verzicht elektronisch über FinanzOnline zugestellt; für Landes- und Gemeindeabgaben gilt das
   nicht (`bao_zustellweg_fassungen`).
+
+* **Befund:** Ab 1. Jänner 2027 kommt es bei einem unentgeltlichen Vertreter (etwa in der Familie) auf dessen Abwesenheit an, nicht auf die der
+  vertretenen Person (`bao_zustellung_vertreten`).
+* **Befund:** Der Verzicht auf die Zustellung über FinanzOnline kann ab 2027 auch per Post oder persönlich erklärt werden
+  (`bao_verzicht_wege`).
 
 ## Annahmen und Lesarten
 
@@ -165,6 +173,27 @@ structure Empfaenger where
   verzichtet : Bool
   deriving DecidableEq, Repr
 
+/-- Auf welchem Weg der Verzicht auf die elektronische Zustellung erklärt wird. -/
+inductive Verzichtsweg where
+  | finanzOnline
+  | post
+  | persoenlich
+  /-- Ein anderer Weg, etwa telefonisch oder per E-Mail. -/
+  | anderer
+  deriving DecidableEq, Repr
+
+/-- § 99 Abs 2 Satz 2 (ab 2027): Ist der Verzicht auf diesem Weg erklärbar? Genannt sind FinanzOnline, Post und
+    persönlich; über andere Wege sagt der Satz nichts. Bis 2026 nennt § 98 Abs 1a den Weg nicht. -/
+def verzichtsweg (f : Fassung) (w : Verzichtsweg) : Wertung :=
+  match f, w with
+  | .ab2027, .anderer => .offen
+  | .ab2027, _ => .ja
+  | .bis2026, _ => .offen
+
+theorem bao_verzicht_wege :
+    verzichtsweg .ab2027 .finanzOnline = .ja ∧ verzichtsweg .ab2027 .post = .ja ∧ verzichtsweg .ab2027 .persoenlich = .ja ∧
+    verzichtsweg .ab2027 .anderer = .offen ∧ verzichtsweg .bis2026 .post = .offen := by decide
+
 /-- § 98 Abs 1a Satz 2 (bis 2026), § 99 Abs 2 (ab 2027): Kann auf die elektronische Zustellung verzichtet werden? Wer zur
     Umsatzsteuererklärung verpflichtet ist, nicht; ab 2027 doch, wenn die Pflicht nur aus dem Übergang der Steuerschuld oder aus
     § 11 Abs 12 oder 14 UStG stammt.
@@ -236,6 +265,20 @@ def zustellTag (einlangen : Tag) (rueckkehr : Option Tag) : Tag :=
 /-- **Befund:** Ohne Abwesenheit zählt das Einlangen; die Rückkehr verschiebt auf den Folgetag, aber nie vor das Einlangen. -/
 theorem bao_elektronisch_zugestellt (d r : Tag) : zustellTag d none = d ∧ zustellTag d (some r) = Nat.max d (r + 1) ∧
     d ≤ zustellTag d (some r) := ⟨rfl, rfl, Nat.le_max_left _ _⟩
+
+/-- § 99b (ab 2027): Zustellung über FinanzOnline an eine Person mit unentgeltlichem Vertreter (§ 83a): Sie wirkt wie nach
+    § 99 Abs 4, aber auf die Abwesenheit des Vertreters kommt es an (`rueckkehrVertreter`: er konnte wegen Abwesenheit von
+    seiner eigenen Abgabestelle nicht rechtzeitig Kenntnis erlangen); die Abwesenheit der vertretenen Person ist darum keine
+    Eingabe. Vor 2027 gibt es § 99b nicht (`none`). -/
+def zustellTagVertreten (tag : Datum) (einlangen : Tag) (rueckkehrVertreter : Option Tag) : Option Tag :=
+  if Datum.lt tag ⟨2027, 1, 1⟩ then none else some (zustellTag einlangen rueckkehrVertreter)
+
+/-- War der Vertreter nicht abwesend, zählt der Tag des Einlangens; sonst frühestens der Tag nach seiner Rückkehr. -/
+theorem bao_zustellung_vertreten (d : Tag) :
+    zustellTagVertreten ⟨2027, 1, 1⟩ d none = some d ∧
+    zustellTagVertreten ⟨2027, 1, 1⟩ d (some d) = some (Nat.max d (d + 1)) ∧
+    zustellTagVertreten ⟨2026, 12, 31⟩ d none = none := by
+  refine ⟨rfl, rfl, rfl⟩
 
 /-- § 98 Abs 1 und § 98a, § 100 Abs 1: Wann gilt der 3. Abschnitt des Zustellgesetzes (elektronische Zustellung)? Für Landes- und
     Gemeindeabgaben immer; für das Bundesministerium und die Finanzämter, wenn FinanzOnline nicht möglich ist oder mit
