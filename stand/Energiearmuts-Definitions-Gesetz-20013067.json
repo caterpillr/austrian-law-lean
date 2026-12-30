@@ -1,0 +1,48 @@
+{
+  "gesetzesnummer": "20013067",
+  "indizes": [
+    "58/02 Energierecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Energiearmuts-Definitions-Gesetz",
+      "gesetzesnummer": "20013067",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40274139",
+      "hash": "sha256:12ed74b030fe5d549ec9df7885e047355df44fc7f6cd4e94dba155ff1b14c94a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/EnergiearmutsG/Schutz.lean"
+      ]
+    },
+    {
+      "kurz": "Energiearmuts-Definitions-Gesetz",
+      "gesetzesnummer": "20013067",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40274127",
+      "hash": "sha256:c57f1ce1293b233aa5fb2f8235bf411700b27f000990d678f99337c63712d2f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/EnergiearmutsG/Indikatoren.lean"
+      ]
+    },
+    {
+      "kurz": "Energiearmuts-Definitions-Gesetz",
+      "gesetzesnummer": "20013067",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40274136",
+      "hash": "sha256:08c17f96bb1eb6891e8a913471a9b24da3668c9fa2878ce28bb9899b12b25fc0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/EnergiearmutsG/Schutz.lean",
+        "AustrianLawLean/EnergiearmutsG/Indikatoren.lean"
+      ]
+    }
+  ]
+}
