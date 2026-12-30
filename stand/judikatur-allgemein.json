@@ -3467,6 +3467,14 @@
       "dateien": [
         "AustrianLawLean/RHPG/Haftung.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Einsatzzulagengesetz",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EZulG/Einsatzzulage.lean"
+      ]
     }
   ]
 }
