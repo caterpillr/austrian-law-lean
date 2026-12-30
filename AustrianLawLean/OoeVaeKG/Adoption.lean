@@ -40,7 +40,7 @@ angewendet, und §§ 11 und 12 rechnen erst ab 2024.
 ## Befunde
 
 * **Adoption zwischen 18 Monaten und zwei Jahren: bis zu sechs Monate auch über den zweiten Geburtstag hinaus** (`karenzStufe_grenzen`,
-  `spaetestesEnde_beispiele`); zwischen zwei und sieben Jahren sechs Monate, ab sieben Jahren nichts aus § 5.
+  `endeBeiBeginnMitUebernahme_beispiele` für einen Beginn mit der Übernahme); zwischen zwei und sieben Jahren sechs Monate, ab sieben Jahren nichts aus § 5.
 * **Beschäftigung über der Geringfügigkeitsgrenze: 13 Wochen nur bei Karenz im ganzen Kalenderjahr** (`beschaeftigungNichtUeberAliquot`);
   anteilig wird ohne Rundung verglichen.
 
@@ -51,11 +51,11 @@ angewendet, und §§ 11 und 12 rechnen erst ab 2024.
 * § 5 Abs 2 (Beginn: Tag der Annahme oder Übernahme) und Abs 3 (‚unverzüglich‘).
 * § 6 Abs 4 (‚unverzüglich‘), Abs 5 (§ 12 ist anzuwenden).
 * § 8 und § 8a Abs 1 Betrag: die Geringfügigkeitsgrenze nach § 5 Abs 2 Z 2 ASVG ist Eingabe.
-* § 11 Abs 2 (‚unverzüglich‘).
+* § 11 Abs 1 und 2: die übrigen Voraussetzungen der §§ 2 und 3 (gemeinsamer Haushalt, Mindestdauer) und ‚unverzüglich‘.
 * § 12 Abs 1 Z 1 bis 3 im Einzelnen (siehe `OoeVaeKG.Karenz`).
 -/
 
--- Modultabelle: §§ 5, 6, 8a, 11, 12 Abs 3 und 4 Oö. VKG (Adoption, Verhinderung, Beschäftigung, Definitivstellung), keine Entscheidung | `karenzStufe_grenzen`, `spaetestesEnde_beispiele`, `beschaeftigungNichtUeberAliquot`
+-- Modultabelle: §§ 5, 6, 8a, 11, 12 Abs 3 und 4 Oö. VKG (Adoption, Verhinderung, Beschäftigung, Definitivstellung), keine Entscheidung | `karenzStufe_grenzen`, `endeBeiBeginnMitUebernahme_beispiele`, `beschaeftigungNichtUeberAliquot`
 
 namespace AustrianLawLean.OoeVaeKG.Adoption
 
@@ -103,23 +103,22 @@ theorem karenzStufe_grenzen :
     karenzStufe ⟨2005, 3, 1⟩ ⟨2006, 6, 30⟩ = none ∧
     karenzStufe ⟨2005, 3, 1⟩ ⟨2006, 7, 1⟩ = some .wieBeiGeburt := by decide +kernel
 
-/-- Letzter Tag der Karenz in den Stufen mit sechs Monaten: sechs Monate ab der Übernahme, die Karenz nach Abs 4 und 5 also auch über den
-zweiten Geburtstag hinaus. `none` für die Stufe ‚wie bei der Geburt‘ (Ende nach §§ 2 und 3) und ohne Anspruch.
-
-Lesart: Die Karenz beginnt mit dem Tag der Übernahme (Abs 2); beginnt sie später, verschiebt sich auch ihr Ende.
+/-- Letzter Tag der Karenz in den Stufen mit sechs Monaten, wenn sie mit dem Tag der Übernahme beginnt: sechs Monate ab diesem Tag, nach
+Abs 4 und 5 also auch über den zweiten Geburtstag hinaus. Kein spätestmögliches Ende: Nach Abs 2 kann die Karenz auch im Anschluss an eine
+Karenz der Mutter beginnen und endet dann später. `none` für die Stufe ‚wie bei der Geburt‘ (Ende nach §§ 2 und 3) und ohne Anspruch.
 
 @key 20000108/p5/abs4
 @key 20000108/p5/abs5 -/
-def spaetestesEnde (geburt uebernahme : Datum) : Option Datum :=
+def endeBeiBeginnMitUebernahme (geburt uebernahme : Datum) : Option Datum :=
   match karenzStufe geburt uebernahme with
   | some .bisSechsMonate | some .sechsMonate => some (fristEnde uebernahme 6)
   | _ => none
 
-theorem spaetestesEnde_beispiele :
-    spaetestesEnde ⟨2027, 3, 1⟩ ⟨2029, 1, 1⟩ = some ⟨2029, 6, 30⟩ ∧
-    spaetestesEnde ⟨2027, 3, 1⟩ ⟨2030, 5, 15⟩ = some ⟨2030, 11, 14⟩ ∧
-    spaetestesEnde ⟨2027, 3, 1⟩ ⟨2028, 8, 31⟩ = none ∧
-    spaetestesEnde ⟨2027, 3, 1⟩ ⟨2035, 1, 1⟩ = none := by decide +kernel
+theorem endeBeiBeginnMitUebernahme_beispiele :
+    endeBeiBeginnMitUebernahme ⟨2027, 3, 1⟩ ⟨2029, 1, 1⟩ = some ⟨2029, 6, 30⟩ ∧
+    endeBeiBeginnMitUebernahme ⟨2027, 3, 1⟩ ⟨2030, 5, 15⟩ = some ⟨2030, 11, 14⟩ ∧
+    endeBeiBeginnMitUebernahme ⟨2027, 3, 1⟩ ⟨2028, 8, 31⟩ = none ∧
+    endeBeiBeginnMitUebernahme ⟨2027, 3, 1⟩ ⟨2035, 1, 1⟩ = none := by decide +kernel
 
 /-- § 5 Abs 2: Die Karenz beginnt mit dem Tag der Annahme oder Übernahme oder im Anschluss an eine Karenz der Mutter; früher nicht. `false` für
 einen Beginn vor der Übernahme, `true` heißt nur, dass Abs 2 nicht entgegensteht.
@@ -156,6 +155,10 @@ structure Verhinderung where
   ereignis : Ereignis
   /-- ‚für eine nicht bloß verhältnismäßig kurze Zeit‘. -/
   nichtNurKurz : Wertung.Wertung
+  /-- ‚verhindert, das Kind selbst zu betreuen‘. -/
+  kannNichtSelbstBetreuen : Wertung.Wertung
+  /-- Satz 1 und 2: Das Kind hat das zweite Lebensjahr nicht vollendet, oder die Mutter nimmt zulässigerweise danach Karenz. -/
+  innerhalbAltersgrenze : Bool
   /-- Der Vater lebt mit dem Kind im gemeinsamen Haushalt. -/
   gemeinsamerHaushalt : Bool
   /-- § 6 Abs 3: bereits Karenz verbraucht oder Teilzeit angetreten, beendet oder angesucht. -/
@@ -167,18 +170,21 @@ structure Verhinderung where
 @key 20000108/p6/abs2
 @key 20000108/p6/abs3 -/
 def verhinderungsAnspruch (v : Verhinderung) : Wertung.Wertung :=
-  if !v.ereignis.genannt || !v.gemeinsamerHaushalt then .nein else v.nichtNurKurz
+  if !v.ereignis.genannt || !v.gemeinsamerHaushalt || !v.innerhalbAltersgrenze then .nein
+  else Wertung.Wertung.und v.nichtNurKurz v.kannNichtSelbstBetreuen
 
 /-- § 6 Abs 3: Verbrauchte Karenz oder angesuchte Teilzeit schadet nicht. -/
-theorem karenz_oder_teilzeit_unerheblich (e : Ereignis) (w : Wertung.Wertung) (h : Bool) :
-    verhinderungsAnspruch ⟨e, w, h, true⟩ = verhinderungsAnspruch ⟨e, w, h, false⟩ := rfl
+theorem karenz_oder_teilzeit_unerheblich (e : Ereignis) (w b : Wertung.Wertung) (a h : Bool) :
+    verhinderungsAnspruch ⟨e, w, b, a, h, true⟩ = verhinderungsAnspruch ⟨e, w, b, a, h, false⟩ := rfl
 
 /-- Muster: Die Mutter ist für längere Zeit im Spital, der Vater lebt mit dem Kind. -/
-def musterSpital : Verhinderung := ⟨.heilanstalt, .ja, true, false⟩
+def musterSpital : Verhinderung := ⟨.heilanstalt, .ja, .ja, true, true, false⟩
 
 example : verhinderungsAnspruch musterSpital = .ja ∧ verhinderungsAnspruch { musterSpital with ereignis := .anderes } = .nein ∧
     verhinderungsAnspruch { musterSpital with gemeinsamerHaushalt := false } = .nein ∧
     verhinderungsAnspruch { musterSpital with nichtNurKurz := .offen } = .offen ∧
+    verhinderungsAnspruch { musterSpital with kannNichtSelbstBetreuen := .nein } = .nein ∧
+    verhinderungsAnspruch { musterSpital with innerhalbAltersgrenze := false } = .nein ∧
     (∀ e ∈ [Ereignis.tod, .haft, .schwereErkrankung, .wegfallHaushaltOderBetreuung],
       verhinderungsAnspruch { musterSpital with ereignis := e } = .ja) := by decide +kernel
 
