@@ -47,6 +47,34 @@
       "dateien": [
         "AustrianLawLean/SbgHebV/Pruefintervalle.lean"
       ]
+    },
+    {
+      "kurz": "HebV Sbg 2016",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001048",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LSB40018861",
+      "hash": "sha256:08bb19a0b6c456a31af0279e023fb59c37476acca180983f72006731637f85ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SbgHebV/Pruefintervalle.lean"
+      ]
+    },
+    {
+      "kurz": "HebV Sbg 2016",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001048",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40018858",
+      "hash": "sha256:31f296bdf3e38de09ca36ad940ca5549210db8a15e827b961ebd2e10ea6cf7ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SbgHebV/Pruefintervalle.lean"
+      ]
     }
   ]
 }

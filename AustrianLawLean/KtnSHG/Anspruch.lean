@@ -54,6 +54,8 @@ Kein Rechtssatz ist hier zitiert.
 
 ## Nicht modelliert
 
+* **Sozialhilfe-Grundsatzgesetz:** Das Verhältnis des § 6 (besonders Abs 7 für die Leistungen der §§ 12 bis 17) zum
+  Sozialhilfe-Grundsatzgesetz des Bundes ist nicht geprüft; das Modell gibt den Wortlaut des Landesgesetzes wieder.
 * Die Leistungen der §§ 15 bis 20 stehen in `KtnSHG.Sonderleistungen` (§§ 12 und 13: `KtnSHG.Lebensunterhalt` und `KtnSHG.Zuschlaege`).
 * Frühere Fassungen und die Übergangsregel für subsidiär Schutzberechtigte bis 31. Mai 2021 (§ 44 Abs 7): `KtnSHG.Verfahren.anspruchAm`
   (dieses Modul bildet die Fassung seit 1. Jänner 2025 ab).

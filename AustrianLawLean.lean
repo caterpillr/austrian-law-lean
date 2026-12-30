@@ -441,6 +441,7 @@ import AustrianLawLean.Alltagsfristen.EO
 import AustrianLawLean.Alltagsfristen.FAGG
 import AustrianLawLean.Alltagsfristen.GBRG
 import AustrianLawLean.Alltagsfristen.GutsAngG
+import AustrianLawLean.Alltagsfristen.HDG
 import AustrianLawLean.Alltagsfristen.HEG
 import AustrianLawLean.Alltagsfristen.IO
 import AustrianLawLean.Alltagsfristen.KKBBG
@@ -456,6 +457,7 @@ import AustrianLawLean.Alltagsfristen.OoeVaeKG
 import AustrianLawLean.Alltagsfristen.SbgHebV
 import AustrianLawLean.Alltagsfristen.SchFG
 import AustrianLawLean.Alltagsfristen.StHebAG
+import AustrianLawLean.Alltagsfristen.StmkStrG
 import AustrianLawLean.Alltagsfristen.StmkVolksrechteG
 import AustrianLawLean.Alltagsfristen.StWG
 import AustrianLawLean.Alltagsfristen.TAG
@@ -4490,6 +4492,8 @@ import AustrianLawLean.MeldeG.Meldepflicht
 import AustrianLawLean.Meldepflichten.ASVG16
 import AustrianLawLean.Meldepflichten.BgldJagdG
 import AustrianLawLean.Meldepflichten.SchFG
+import AustrianLawLean.Meldepflichten.SlbgFiakerG
+import AustrianLawLean.Meldepflichten.StHebAG
 import AustrianLawLean.Meldepflichten.Uebersicht
 import AustrianLawLean.MinBestG.Ergaenzungssteuer
 import AustrianLawLean.MinStG.Agrardiesel

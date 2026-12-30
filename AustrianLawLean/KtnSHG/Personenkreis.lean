@@ -66,6 +66,8 @@ KLVwG-118/2/2024, KLVwG-1961/8/2022, KLVwG-1037/5/2021; laut Normenfeld zu § 6 
 
 ## Nicht modelliert
 
+* **Sozialhilfe-Grundsatzgesetz:** Das Verhältnis des § 6 (besonders Abs 7 für die Leistungen der §§ 12 bis 17) zum
+  Sozialhilfe-Grundsatzgesetz des Bundes ist nicht geprüft; das Modell gibt den Wortlaut des Landesgesetzes wieder.
 * Ob eine Unterbringung ‚kurzzeitig‘ ist, ein Aufenthalt medizinisch indiziert, bewilligt oder notwendig, eine Härte besteht oder eine
   Gewaltbedrohung zu verhindern ist: Wertungen.
 * Die Leistungen selbst (`KtnSHG.Sonderleistungen`) und die Form der Zuerkennung nach Abs 8 (`KtnSHG.Sonderleistungen.rechtsanspruch`).

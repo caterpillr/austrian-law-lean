@@ -2,12 +2,12 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Steiermärkisches Landes-Straßenverwaltungsgesetz 1964: wer Straßen erklärt, verwaltet und bezahlt (§§ 8, 10 bis 12, 35, 37 bis 39, 43, 45, 46 und 57)
+# Steiermärkisches Landes-Straßenverwaltungsgesetz 1964: wer Straßen erklärt, verwaltet und bezahlt (§§ 8, 10 bis 12, 14 Abs 2, 35, 37 bis 39, 43, 45, 46 und 57)
 
 Fassung: RIS, Landesrecht Steiermark, Stichtag 29. Dezember 2026 (CC BY 4.0), Gesetzesnummer 20000068.
 Geltende Dokumente: § 8 `LST40028093` und § 37 `LST40028094` (seit 17. 7. 2021), § 45 `LST40020476` (seit 26. 11. 2016),
 § 57 `LST40015419` (seit 1. 1. 2014), sonst seit 5. 7. 2008: § 10 `LST40000916`, § 11 `LST40000917`, § 12 `LST40000918`,
-§ 35 `LST40000942`, § 38 `LST40000945`, § 39 `LST40000946`, § 43 `LST40000949`, § 46 `LST40000951`.
+§ 14 `LST40000920`, § 35 `LST40000942`, § 38 `LST40000945`, § 39 `LST40000946`, § 43 `LST40000949`, § 46 `LST40000951`.
 
 Zitate (RIS, Landesrecht Steiermark, Gesetzesnummer 20000068):
 * **§ 8 Abs 1:** „Die Einreihung (Erklärung) und Neuanlage, sowie die Auflassung einer Straße als Landesstraße (§ 7 Abs. 1 Z 1) beschließt der Landtag über Antrag der Landesregierung. Die Einreihung (Erklärung) und Neuanlage sowie die Auflassung einer Zufahrtstraße, einer Eisenbahn-Zufahrtstraße oder einer Konkurrenzstraße (§ 7 Abs. 1 Z 2, 2a und 3) beschließt die Landesregierung.“
@@ -16,6 +16,7 @@ Zitate (RIS, Landesrecht Steiermark, Gesetzesnummer 20000068):
 * **§ 8 Abs 5:** „Durch die Auflassung von Gemeindestraßen darf das Recht der Anlieger auf Wahrung des Zuganges nicht beeinträchtigt werden.“
 * **§ 10 Satz 1:** „Brücken und andere Straßenbauwerke sind als Teile jener öffentlichen Straßen anzusehen, in derem Zuge sie liegen, wenn nicht ein anderes Eigentumsverhältnis nachgewiesen ist.“
 * **§ 12:** „Die Verwaltung der Gemeindestraßen und öffentlichen Interessentenwege obliegt den Gemeinden.“
+* **§ 14 Abs 2:** „Vor Durchführung größerer Neuanlagen, Verlegungen oder Umbauten einer Straße oder vor dem Neubau oder der Wiederherstellung einer Straßenbrücke von mindestens 6 m Lichtweite ist zur Wahrnehmung der Interessen der Landesverteidigung das Einvernehmen mit der zuständigen Militärbehörde zu pflegen. Den Militärbehörden steht insbesondere das Recht zu, den Einbau beständiger Sicherungsanlagen zu verlangen.“
 * **§ 35 Satz 2:** „Rückständige Konkurrenzbeiträge können nach erfolgloser Mahnung seitens der Landesregierung im Verwaltungswege eingebracht werden.“
 * **§ 37:** „Auf Zufahrtstraßen gemäß § 7 Abs. 1 Z 2a sind die Bestimmungen über Eisenbahn-Zufahrtstraßen sinngemäß anzuwenden, wobei hinsichtlich der Kostentragung und Erhaltung abweichend von § 33 Abs. 2 und § 36 eine vertragliche Vereinbarung zu treffen ist.“
 * **§ 38 Abs 2:** „Den Ausbaukosten werden auch die Projektierungs- und Reisekosten sowie die Kosten des erforderlichen Personals und die bis zur Bauabnahme anfallenden Kosten der Erhaltung bereits fertiggestellter Teilstrecken zugeschlagen. Die ständigen Bezüge der mit den einschlägigen Arbeiten betrauten Staatsbediensteten fallen jedoch der Konkurrenz nicht zur Last.“
@@ -49,6 +50,9 @@ nicht gelesen. Die Bestimmungen haben keine Fristen; die COVID-Fristenunterbrech
   Möglichkeiten, sagt das Gesetz nicht.
 * **§ 46:** ‚kann‘ gibt der Gemeinde Ermessen; ohne weggefallenes Bedürfnis nein, sonst offen.
 
+* **§ 14 Abs 2:** Fehlt eine der beiden Voraussetzungen, sagt der Text nichts über ein Einvernehmen; das Ergebnis ist dann `offen`,
+  nicht `nein`. Ob ein Vorhaben ‚größer‘ ist, ist eine Wertung. Gemessen wird die Lichtweite in Zentimetern.
+
 ## Rechtsprechung
 
 VwGH-Rechtssätze, RIS-Normsuche vom 29. 12. 2026: § 8 26 Treffer, § 45 36 Treffer (je die 20 neuesten gelesen). Für die übrigen
@@ -64,7 +68,8 @@ Bestimmungen nicht abgefragt. OGH, VfGH und LVwG nicht abgefragt.
 
 ## Nicht modelliert
 
-* § 14 Abs 2 (Einvernehmen mit der Militärbehörde vor größeren Vorhaben und bei Brücken ab 6 m Lichtweite) ist nicht gerechnet.
+* @nicht-modelliert 20000068/p14/abs1: Ausbaugrundsätze der Straßen (Ordnungsvorschrift ohne Rechtsfolge)
+* @nicht-modelliert 20000068/p14/abs3: Bedachtnahme auf Landschafts-, Orts- und Denkmalschutz und Einvernehmen mit den Fachstellen (ohne Maßstab)
 * @nicht-modelliert 20000068/p8/abs4/satz2: Zuführung zu anderen Zwecken oder Überlassung an Gemeinden im Verhandlungsweg (‚können‘)
 * @nicht-modelliert 20000068/p10/t1/satz2-3: Erklärung als selbständiges Straßenbauwerk oder Konkurrenzobjekt (‚können‘)
 * @nicht-modelliert 20000068/p35/t1/satz1: Vorschreibung von Vorschüssen und Anteilen (‚kann‘, Höhe nach Kostenvoranschlag)
@@ -79,7 +84,7 @@ Bestimmungen nicht abgefragt. OGH, VfGH und LVwG nicht abgefragt.
 * @nicht-modelliert 20000068/p45/abs6: entfallen
 -/
 
--- Modultabelle: §§ 8, 10 bis 12, 35, 37 bis 39, 43, 45, 46, 57 Stmk. Landes-Straßenverwaltungsgesetz 1964 (Erklärung, Verwaltung, Kosten und Pflichten je Straßengattung) | `landtag_gdw`
+-- Modultabelle: §§ 8, 10 bis 12, 14 Abs 2, 35, 37 bis 39, 43, 45, 46, 57 Stmk. Landes-Straßenverwaltungsgesetz 1964 (Erklärung, Verwaltung, Kosten und Pflichten je Straßengattung) | `landtag_gdw`, `militaer_lichtweite_grenze`
 
 namespace AustrianLawLean.StmkStrG.Traeger
 
@@ -106,6 +111,32 @@ inductive Organ where
 
 /-- Seit diesem Tag gilt die modellierte Fassung von § 8 und § 37. -/
 def giltAb2021 : Datum := ⟨2021, 7, 17⟩
+
+/-! ## § 14 Abs 2: Landesverteidigung -/
+
+/-- **§ 14 Abs 2 Satz 1**: Muss vor dem Vorhaben das Einvernehmen mit der zuständigen Militärbehörde gepflegt werden? `ja` bei
+    größeren Neuanlagen, Verlegungen oder Umbauten einer Straße und beim Neubau oder der Wiederherstellung einer Straßenbrücke mit
+    mindestens 600 cm Lichtweite; sonst `offen`.
+    @key 20000068/p14/abs2/satz1 -/
+def militaerEinvernehmen (groesseresStrassenvorhaben : Wertung) (brueckeNeubauOderWiederherstellung : Bool) (lichtweiteCm : Nat) :
+    Wertung :=
+  if brueckeNeubauOderWiederherstellung && decide (600 ≤ lichtweiteCm) then ja
+  else match groesseresStrassenvorhaben with
+    | .ja => ja
+    | _ => offen
+
+/-- **§ 14 Abs 2 Satz 2**: Haben die Militärbehörden das Recht, den Einbau beständiger Sicherungsanlagen zu verlangen? Ausgewiesen:
+    gibt nur den Satz wieder.
+    @key 20000068/p14/abs2/satz2 -/
+def militaerDarfSicherungsanlagenVerlangen : Bool := true
+
+/-- Brücken: ab 600 cm Lichtweite ja, darunter allein nicht entschieden. -/
+theorem militaer_lichtweite_grenze :
+    militaerEinvernehmen nein true 600 = ja ∧ militaerEinvernehmen nein true 599 = offen ∧
+      militaerEinvernehmen nein false 600 = offen ∧ militaerEinvernehmen ja false 0 = ja ∧
+      militaerEinvernehmen offen true 599 = offen := by decide
+
+example : militaerDarfSicherungsanlagenVerlangen = true := by decide
 
 /-- **§ 8 Abs 1 bis 3**: welches Organ über die Maßnahme beschließt.
     @key 20000068/p8/abs1

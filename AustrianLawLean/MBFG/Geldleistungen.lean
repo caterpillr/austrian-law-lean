@@ -44,6 +44,9 @@ Keine Entscheidung zu § 6 MBFG 2004 ist abgefragt; die Rechnung folgt dem Wortl
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20003064/p6/abs3: verhältnismäßiger Teil je Kalendertag, Nenner nicht genannt (Lesart offen)
+* @nicht-modelliert 20003064/p6/abs4: Erhöhung mit den Beamtenbezügen (Beträge nicht als Tabelle modelliert)
+* @nicht-modelliert 20003064/p6/abs5/satz2: Begriff des entgeltlichen Dienstverhältnisses (Eingabe `entgeltlich`)
 * **§ 6 Abs 3 MBFG:** Teilmonate und Änderungen im Monat: der verhältnismäßige Teil je Kalendertag. Das Gesetz nennt den Nenner
   nicht (Monatslänge oder 30 Tage); Lesart offen, daher nicht gerechnet.
 * **§ 6 Abs 4 MBFG:** Erhöhung im Ausmaß der Erhöhung der Monatsbezüge vergleichbarer Beamter. Der Zeitpunkt jeder Erhöhung
@@ -68,22 +71,28 @@ namespace AustrianLawLean.MBFG.Geldleistungen
 
 open AustrianLawLean.Grundlagen
 
-/-- Beihilfe nach § 6 Abs 1 MBFG 2004: 75 vH des letzten Monatsbezuges, in ganzen Cent; `none`, wenn nicht ganz. -/
+/-- Beihilfe nach § 6 Abs 1 MBFG 2004: 75 vH des letzten Monatsbezuges, in ganzen Cent; `none`, wenn nicht ganz.
+    @key 20003064/p6/abs1 -/
 def beihilfe (bezug : Nat) : Option Nat :=
   if (75 * bezug) % 100 = 0 then some (75 * bezug / 100) else none
 
-/-- Zuschuss nach § 6 Abs 2 MBFG 2004: 20 vH des letzten Monatsbezuges, in ganzen Cent; `none`, wenn nicht ganz. -/
+/-- Zuschuss nach § 6 Abs 2 MBFG 2004: 20 vH des letzten Monatsbezuges, in ganzen Cent; `none`, wenn nicht ganz.
+    @key 20003064/p6/abs2/z1
+    @key 20003064/p6/abs2/z2
+    @key 20003064/p6/abs2/s1 -/
 def zuschuss (bezug : Nat) : Option Nat :=
   if (20 * bezug) % 100 = 0 then some (20 * bezug / 100) else none
 
 
 /-- Anspruch auf die Beihilfe nach § 6 Abs 1 MBFG 2004 (und Abs 5): Berufsförderung nach § 3 läuft, und sie wird nicht im Rahmen
-    eines entgeltlichen Dienstverhältnisses durchgeführt. -/
+    eines entgeltlichen Dienstverhältnisses durchgeführt.
+    @key 20003064/p6/abs5/satz1 -/
 def beihilfeAnspruch (berufsfoerderung entgeltlich : Grundlagen.Wertung.Wertung) : Grundlagen.Wertung.Wertung :=
   Grundlagen.Wertung.Wertung.und berufsfoerderung (Grundlagen.Wertung.Wertung.nicht entgeltlich)
 
 /-- Anspruch auf den Zuschuss nach § 6 Abs 2 MBFG 2004: ein Anspruch nach Abs 1 (der Zuschuss gebührt „neben der Beihilfe“, Abs 5),
-    und Entfernung über 50 km **und** (regelmäßige Strecke **oder** Wohnen am Ort). -/
+    und Entfernung über 50 km **und** (regelmäßige Strecke **oder** Wohnen am Ort).
+    @key 20003064/p6/abs2/satz1 -/
 def zuschussAnspruch (berufsfoerderung entgeltlich entfernung regelmaessig wohnt : Grundlagen.Wertung.Wertung) :
     Grundlagen.Wertung.Wertung :=
   Grundlagen.Wertung.Wertung.und (beihilfeAnspruch berufsfoerderung entgeltlich)

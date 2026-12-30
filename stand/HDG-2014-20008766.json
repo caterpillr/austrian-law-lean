@@ -48,6 +48,58 @@
       "dateien": [
         "AustrianLawLean/HDG/Strafrahmen.lean"
       ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR40235232",
+      "hash": "sha256:02a8c6b9c55031cbe7b4ff2eb5d0b70fec889e31cce91ebf9f9f9946ff1f179a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/HDG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40160903",
+      "hash": "sha256:7c2f39c57910bf21f3511aad7a613307e0575f6646b20ba756e37332c2f85fdc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/HDG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40215965",
+      "hash": "sha256:9ac90bb3a7a65bf7b2b5ff966416f7a77b17e2f0b1adcfae4205ab1c01a91f59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/HDG/Verjaehrung.lean"
+      ]
+    },
+    {
+      "kurz": "HDG 2014",
+      "gesetzesnummer": "20008766",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR40215988",
+      "hash": "sha256:e97aba8383d023de994b73c20097e5ccd6233b08e4c037b28d62a0443b33aa7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/HDG/Verjaehrung.lean"
+      ]
     }
   ],
   "judikatur": [

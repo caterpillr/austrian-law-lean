@@ -50,8 +50,9 @@ theorem frage_behandlung_auswaerts :
 
 /-- **Frage:** Sie sind EU-Bürgerin, leben seit einem Jahr in Kärnten und brauchen Hilfe, um der Gewalt eines Angehörigen oder
     Lebensgefährten zu entkommen. Kann Ihnen Geld für den Lebensunterhalt gewährt werden?
-    **Antwort:** Ja, im Einzelfall, wenn Sie rechtmäßig in Österreich sind, Ihren Hauptwohnsitz und tatsächlichen Aufenthalt in Kärnten
-    haben und kein anderer Ausschlussgrund vorliegt. Ein Rechtsanspruch ist das nicht. Asylwerber und subsidiär Schutzberechtigte bekommen dieses Geld auf diesem Weg nicht (§ 6 Abs 5, 7 und 8 K-SHG
+    **Antwort:** Ja, im Einzelfall, wenn die Hilfe nötig ist, um die Gewalt zu verhindern, und Sie rechtmäßig in Österreich sind, Ihren
+    Hauptwohnsitz und tatsächlichen Aufenthalt in Kärnten haben und kein anderer Ausschlussgrund vorliegt. Ein Rechtsanspruch ist das
+    nicht. Asylwerber und subsidiär Schutzberechtigte bekommen dieses Geld auf diesem Weg nicht (§ 6 Abs 5, 7 und 8 K-SHG
     2021). -/
 theorem frage_gewalt_lebensunterhalt :
     persoenlich ⟨2026, 3, 1⟩ .paragraphen12bis17 (Anspruch.musterFremd 12) musterKtn musterOhne ja = some ja ∧

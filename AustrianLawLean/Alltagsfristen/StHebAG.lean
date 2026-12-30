@@ -12,7 +12,7 @@ Das Steiermärkische Hebeanlagengesetz 2015 ist in der seit 1. Mai 2016 geltende
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: Übersichtsseite Fristen: Überprüfungen von Aufzügen in der Steiermark (§ 9 Hebeanlagengesetz 2015) | `stmk_aufzug_ein_tragmittel`
+-- Modultabelle: Übersichtsseite Fristen: Überprüfungen von Aufzügen in der Steiermark (§ 9 Hebeanlagengesetz 2015) | `stmk_aufzug_ein_tragmittel`, `stmk_aufzug_nachruestung`, `stmk_aufzug_feststellungsbescheid`
 
 namespace AustrianLawLean.Alltagsfristen.StHebAG
 
@@ -25,17 +25,28 @@ inductive Zeile where
   | einTragmittel
   /-- Nicht betretbarer Kleingüteraufzug (§ 9 Abs 3). -/
   | kleingueter
+  /-- Nachrüstung bei hohem Risiko (§ 20 Abs 5). -/
+  | nachruestungHoch
+  /-- Nachrüstung bei mittlerem Risiko (§ 20 Abs 5). -/
+  | nachruestungMittel
+  /-- Bescheid über die von Gesetzes wegen erteilte Genehmigung begehren (§ 18 Abs 5). -/
+  | feststellungsbescheid
   deriving DecidableEq, Repr
 
 def dauer : Zeile → Dauer
   | .einTragmittel => .monate 6
   | .kleingueter => .jahre 3
+  | .nachruestungHoch => .jahre 5
+  | .nachruestungMittel => .jahre 7
+  | .feststellungsbescheid => .wochen 4
 
 def beginn : Zeile → Beginn
   | .einTragmittel | .kleingueter => .stichtag
+  | .nachruestungHoch | .nachruestungMittel => .letztePruefung
+  | .feststellungsbescheid => .zustellungMitteilung
 
 def frei : Zeile → Frei
-  | .einTragmittel | .kleingueter => .offen
+  | .einTragmittel | .kleingueter | .nachruestungHoch | .nachruestungMittel | .feststellungsbescheid => .offen
 
 /-- Ein Tragmittel: sechs Monate, mit drei Monaten Verlängerung ab dem Stichtag 10. August 2026 bis 10. November. -/
 theorem stmk_aufzug_ein_tragmittel :
@@ -50,6 +61,20 @@ theorem stmk_aufzug_kleingueter :
     AustrianLawLean.StmkHebAG.Pruefintervalle.intervallMonate (.gueterNichtBetretbar true) = some 36 ∧
     AustrianLawLean.StmkHebAG.Pruefintervalle.rechtzeitig (.gueterNichtBetretbar true) ⟨2026, 8, 10⟩ ⟨2026, 8, 10⟩ = ja ∧
     AustrianLawLean.StmkHebAG.Pruefintervalle.rechtzeitig (.gueterNichtBetretbar true) ⟨2026, 8, 10⟩ ⟨2026, 8, 11⟩ = nein := by decide +kernel
+
+/-- Sicherheitsprüfung am 2. März 2026: hohes Risiko bis 3. März 2031 (2. März ist ein Sonntag), mittleres bis 2. März 2033. -/
+theorem stmk_aufzug_nachruestung :
+    dauer .nachruestungHoch = .jahre 5 ∧ dauer .nachruestungMittel = .jahre 7 ∧
+    AustrianLawLean.StmkHebAG.Pruefintervalle.nachruestungRechtzeitig .hoch ⟨2026, 3, 2⟩ ⟨2031, 3, 2⟩ = ja ∧
+    AustrianLawLean.StmkHebAG.Pruefintervalle.nachruestungRechtzeitig .hoch ⟨2026, 3, 2⟩ ⟨2031, 3, 4⟩ = nein ∧
+    AustrianLawLean.StmkHebAG.Pruefintervalle.nachruestungRechtzeitig .mittel ⟨2026, 3, 2⟩ ⟨2033, 3, 2⟩ = ja ∧
+    AustrianLawLean.StmkHebAG.Pruefintervalle.nachruestungRechtzeitig .mittel ⟨2026, 3, 2⟩ ⟨2033, 3, 4⟩ = nein := by decide +kernel
+
+/-- Mitteilung am 2. März 2026 zugestellt: am 30. März rechtzeitig, am 31. März nicht mehr. -/
+theorem stmk_aufzug_feststellungsbescheid :
+    dauer .feststellungsbescheid = .wochen 4 ∧
+    AustrianLawLean.StmkHebAG.Pruefintervalle.feststellungsbescheidRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = ja ∧
+    AustrianLawLean.StmkHebAG.Pruefintervalle.feststellungsbescheidRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 31⟩ = nein := by decide +kernel
 
 /-- Vor dem 1. Mai 2016: `offen`. -/
 example : AustrianLawLean.StmkHebAG.Pruefintervalle.rechtzeitig (.aufzug true) ⟨2016, 4, 30⟩ ⟨2016, 4, 30⟩ = offen := by decide +kernel

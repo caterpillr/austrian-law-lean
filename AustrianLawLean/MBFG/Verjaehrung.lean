@@ -41,6 +41,8 @@ Keine Entscheidung zu § 13a MBFG 2004 ist abgefragt; die Regel ist nach dem Wor
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20003064/p13a/abs3: keine Rückforderung des trotz Verjährung Geleisteten (kein ‚verjährt‘ im Modell)
+* @nicht-modelliert 20003064/p13a/abs4: Hemmung und Unterbrechung nach bürgerlichem Recht (Eingaben fehlen, Ergebnis `offen`)
 * **Hemmung und Unterbrechung (§ 13a Abs 4 MBFG, §§ 1494 ff ABGB):** Eingabe fehlt; Ergebnis bei Verstreichen `offen`.
 * **Feststellung des ‚anspruchsbegründenden Tatbestandes‘ und der Leistungserbringung:** Eingabe.
 * **§ 13a Abs 3 MBFG** (keine Rückforderung dessen, was trotz Verjährung geleistet worden ist): nicht als Ausgang modelliert.
@@ -65,13 +67,15 @@ def geltungsbeginn : Datum := ⟨2015, 6, 30⟩
 def dreijahresfristEnde (ereignis : Datum) : Datum := Datum.plusJahre ereignis 3
 
 /-- Anspruch nach § 13a Abs 1 MBFG 2004: geltend gemacht innerhalb von drei Jahren nach dem früheren der beiden Ereignisse (Leistung
-    oder Tatbestand, Eingabe `entstanden`). `ja`, wenn rechtzeitig; sonst `offen` (Hemmung nicht gerechnet). Vor dem 30. Juni 2015 `offen`. -/
+    oder Tatbestand, Eingabe `entstanden`). `ja`, wenn rechtzeitig; sonst `offen` (Hemmung nicht gerechnet). Vor dem 30. Juni 2015 `offen`.
+    @key 20003064/p13a/abs1 -/
 def anspruchGeltendGemacht (entstanden geltendGemacht : Datum) : Grundlagen.Wertung.Wertung :=
   if Datum.le entstanden geltendGemacht && Datum.le geltungsbeginn entstanden &&
       Datum.le geltendGemacht (dreijahresfristEnde entstanden) then .ja
   else .offen
 
-/-- Rückforderung nach § 13a Abs 2 MBFG 2004: innerhalb von drei Jahren ab Entrichtung. -/
+/-- Rückforderung nach § 13a Abs 2 MBFG 2004: innerhalb von drei Jahren ab Entrichtung.
+    @key 20003064/p13a/abs2 -/
 def rueckforderungRechtzeitig (entrichtet verlangt : Datum) : Grundlagen.Wertung.Wertung :=
   if Datum.le entrichtet verlangt && Datum.le geltungsbeginn entrichtet &&
       Datum.le verlangt (dreijahresfristEnde entrichtet) then .ja

@@ -1,13 +1,13 @@
 import AustrianLawLean.Grundlagen.Pruefabstand
 
 /-!
-# Salzburg: Prüfintervalle und Erstprüfung von Hebeanlagen (Salzburger Hebeanlagenverordnung)
+# Salzburg: Prüfintervalle, Erstprüfung und Abhilfefristen bei Hebeanlagen (Salzburger Hebeanlagenverordnung)
 
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Salzburger Landesrecht, geltende Fassung am 30. Dezember 2026, CC BY 4.0. Salzburger Hebeanlagenverordnung
 (Gesetzesnummer 20001048): § 5 (`LSB40018856`, seit 20. Oktober 2016 unverändert), § 8 (`LSB40018859`, seit 20. Oktober 2016
-unverändert), § 17 Abs 1 (`LSB40031532`; Inkrafttreten: 20. Oktober 2016; Abs 2 betrifft §§ 1 Abs 3, 2 Abs 1, 9, 14 und 15, nicht hier).
+unverändert), § 10 (`LSB40018861`), § 7 (`LSB40018858`), § 17 Abs 1 (`LSB40031532`; Inkrafttreten: 20. Oktober 2016; Abs 2 betrifft §§ 1 Abs 3, 2 Abs 1, 9, 14 und 15, nicht hier).
 
 Zitate:
 * **§ 5 Abs 1:** „Bei Aufzügen, Hebeeinrichtungen für Personen, Treppenschrägaufzügen und Hubtischen für die Beförderung von
@@ -24,6 +24,13 @@ Zitate:
   „innerhalb von zwei Jahren ab Inkrafttreten dieser Verordnung“; „1984 bis 1999“: „innerhalb von drei Jahren ab Inkrafttreten dieser
   Verordnung“; für Hebeanlagen, die nach den dort genannten ÖNORM-Positionen umgebaut wurden: „innerhalb von drei Jahren ab
   Inkrafttreten dieser Verordnung“.
+* **§ 10 Abs 1 Z 3 (Auszug):** „… innerhalb eines den Maßnahmen entsprechenden und im Prüfbericht angeführten Zeitrahmens, jedenfalls aber
+  innerhalb von sechs Monaten nach Aushändigung des Prüfberichts, zu planen und die Inspektionsstelle … nachweislich zu informieren.“
+* **§ 10 Abs 1 Z 4 (Auszug):** Der Betreiber kann „innerhalb von zwei Monaten nach Verweigerung der Ergänzung des Prüfberichtes durch die
+  Prüfstelle für Aufzüge die Behörde zur Entscheidung befassen, welche Abhilfemaßnahmen durchgeführt werden müssen.“
+* **§ 10 Abs 3 Satz 1:** „Sofern der Betreiber die Planung der Abhilfemaßnahmen nicht rechtzeitig einleitet (Abs. 1 Z 3) oder die
+  Abhilfemaßnahmen nicht rechtzeitig durchführt (Abs. 1 Z 5), hat die Inspektionsstelle nach Setzung einer Nachfrist von zwei Monaten
+  die Behörde zu befassen.“
 * **§ 17 Abs 1** (`LSB40031532`, Fassung LGBl. Nr. 83/2026): „Diese Verordnung tritt mit 20. Oktober 2016 in Kraft.“
 
 ## Geltungsbeginn
@@ -73,12 +80,19 @@ die Titelsuche im Zwischenspeicher ergab ebenfalls nichts. Keine Rechtssätze zi
 
 * § 4 und § 6 (Betriebskontrolle nach § 7 HBV 2009, nicht gelesen; Befreiung von Personen mit der Frist von 30 Minuten nach dem Notruf),
   § 3 (wesentliche Änderung), § 9 bis § 16 (sicherheitstechnische Prüfung, Prüfbereich, Abhilfemaßnahmen, Prüfstellen,
-  Übergang). Die Abhilfefristen des § 10 (sechs Monate nach Aushändigung des Prüfberichts, Nachfristen von zwei Monaten)
-  sind nicht formalisiert; sie sind im Paket offen benannt. Die Vorschriften für CE-gekennzeichnete Aufzüge (§ 8 Abs 1) sind nicht
-  modelliert.
+  Übergang). Die Vorschriften für CE-gekennzeichnete Aufzüge (§ 8 Abs 1) sind nicht modelliert.
+* @nicht-modelliert 20001048/p10/abs1/satz1: Einleitung der Aufzählung der Schritte
+* @nicht-modelliert 20001048/p10/abs2/satz2: Bescheid der Behörde nach weiterer Nachfrist
+* @nicht-modelliert 20001048/p10/abs3/satz2: Entscheidung der Behörde über die Abhilfemaßnahmen
+* @nicht-modelliert 20001048/p5/abs4: Prüfumfang nach ÖNORM B 2476-1
+* @nicht-modelliert 20001048/p17/abs1-2: Inkrafttreten (`fassungAb`) und spätere Novellen
+* @nicht-modelliert 20001048/p10/abs1/z1: Betrauung der Prüfstelle (Frist siehe `erstpruefungRechtzeitig`)
+* @nicht-modelliert 20001048/p10/abs1/z2: Inhalt des Prüfberichts
+* @nicht-modelliert 20001048/p10/abs1/z4/satz1-5: Prüfung der Maßnahmen durch Inspektionsstelle und Prüfstelle
+* @nicht-modelliert 20001048/p10/abs1/z5: Kontrolle der Durchführung durch die Inspektionsstelle
 * § 1 und § 2 (Stand der Technik, Brandschutz, Triebwerksräume): keine Fristen.
 -/
--- Modultabelle: §§ 5, 8, 17 Salzburger Hebeanlagenverordnung (Prüfintervalle, Erstprüfung) | `dreimonatsfrist_nie_nein`, `sbg_hubtisch_nur_gueter_offen`
+-- Modultabelle: §§ 5, 8, 10, 17 Salzburger Hebeanlagenverordnung (Prüfintervalle, Erstprüfung, Abhilfefristen) | `dreimonatsfrist_nie_nein`, `sbg_hubtisch_nur_gueter_offen`, `abhilfe_planung_sechs_monate`
 
 namespace AustrianLawLean.SbgHebV.Pruefintervalle
 
@@ -103,7 +117,9 @@ inductive Anlage where
 /-- Fassung ab dem Inkrafttreten (§ 17 Abs 1). -/
 def fassungAb : Datum := ⟨2016, 10, 20⟩
 
-/-- Abstand der regelmäßigen Überprüfung in Monaten nach § 5; `none`: keine Gruppe des Paragraphen. -/
+/-- Abstand der regelmäßigen Überprüfung in Monaten nach § 5; `none`: keine Gruppe des Paragraphen.
+    @key 20001048/p5/abs1
+    @key 20001048/p5/abs2 -/
 def intervallMonate : Anlage → Option Nat
   | .jaehrlich => some 12
   | .nichtBetretbar => some 24
@@ -112,7 +128,8 @@ def intervallMonate : Anlage → Option Nat
 
 /-- Ist die regelmäßige Überprüfung am Tag `tag` zum Stichtag `stichtag` rechtzeitig? Vor dem Inkrafttreten `offen`; ohne Gruppe
     `offen`; sonst bis drei Monate nach dem Stichtag „ja“ (§ 5 Abs 3), nach dem rechnerischen Ende „nein“ und dazwischen `offen`,
-    wenn die Verschiebung auf den Werktag eine Lesart ist (`Grundlagen/Fristende`). -/
+    wenn die Verschiebung auf den Werktag eine Lesart ist (`Grundlagen/Fristende`).
+    @key 20001048/p5/abs3 -/
 def rechtzeitig (anlage : Anlage) (stichtag tag : Datum) : Wertung :=
   if stichtag.lt fassungAb || tag.lt fassungAb then .offen
   else match intervallMonate anlage with
@@ -135,7 +152,9 @@ def fristUmbau : Datum := fassungAb.plusJahre 3
 
 /-- Ist die Erstprüfung nach § 8 Abs 2 am Tag `tag` rechtzeitig? `erfasst` sind §§ 7 und 8 Abs 1 (Aufzug oder Hebeeinrichtung für Personen ohne CE-Inverkehrbringen nach ASV; sonst `offen`),
     `umgebaut` der Umbau nach den ÖNORM-Positionen. Gibt es zwei Lesarten mit verschiedenem Ergebnis, ist es `offen`. Vor dem
-    Inkrafttreten `offen`; ohne Frist im Text (Baujahr ab 2000 ohne Umbau) `offen`. -/
+    Inkrafttreten `offen`; ohne Frist im Text (Baujahr ab 2000 ohne Umbau) `offen`.
+    @key 20001048/p8/abs1
+    @key 20001048/p8/abs2 -/
 def erstpruefungRechtzeitig (baujahr : Nat) (umgebaut erfasst : Bool) (tag : Datum) : Wertung :=
   if !erfasst || tag.lt fassungAb then .offen
   else if umgebaut then
@@ -149,7 +168,52 @@ def erstpruefungRechtzeitig (baujahr : Nat) (umgebaut erfasst : Bool) (tag : Dat
     | none => .offen
     | some f => rechtzeitigMitOderOhneVerschiebung f tag
 
+/-! ## § 10: Abhilfemaßnahmen -/
+
+/-- **§ 10 Abs 1 Z 3**: Ist am Tag `tag` die Planung der Abhilfemaßnahmen samt Information der Inspektionsstelle rechtzeitig?
+    `ausgehaendigt`: Aushändigung des Prüfberichts; `rahmenEnde`: Ende des im Bericht angeführten Zeitrahmens. Es gilt das frühere von
+    Rahmen und sechs Monaten; das rechnerische Ende wird auf den Werktag verschoben (dazwischen `offen`).
+    @key 20001048/p10/abs1/z3 -/
+def planungRechtzeitig (ausgehaendigt rahmenEnde tag : Datum) : Wertung :=
+  if ausgehaendigt.lt fassungAb || tag.lt ausgehaendigt then .offen
+  else
+    let sechs := ausgehaendigt.plusMonate 6
+    rechtzeitigMitOderOhneVerschiebung (if rahmenEnde.lt sechs then rahmenEnde else sechs) tag
+
+/-- **§ 10 Abs 1 Z 4**: Kann der Betreiber die Behörde noch befassen (zwei Monate nach Verweigerung der Ergänzung des Prüfberichts)?
+    @key 20001048/p10/abs1/z4/satz6 -/
+def behoerdeBefassenRechtzeitig (verweigert befasst : Datum) : Wertung :=
+  if verweigert.lt fassungAb || befasst.lt verweigert then .offen
+  else rechtzeitigMitOderOhneVerschiebung (verweigert.plusMonate 2) befasst
+
+/-- **§ 10 Abs 2 und 3**: Muss die Inspektionsstelle die Behörde befassen? Nach einer Nachfrist von zwei Monaten ab `gesetzt`, wenn
+    die Pflicht (Betrauung, Planung oder Durchführung) nicht erfüllt ist. Vor dem Ablauf `nein`.
+    @key 20001048/p10/abs2/satz1
+    @key 20001048/p10/abs3/satz1 -/
+def inspektionsstelleMussBefassen (gesetzt tag : Datum) (erfuellt : Bool) : Wertung :=
+  if gesetzt.lt fassungAb || tag.lt gesetzt then .offen
+  else if erfuellt then .nein
+  else match rechtzeitigMitOderOhneVerschiebung (gesetzt.plusMonate 2) tag with
+    | .ja => .nein
+    | .offen => .offen
+    | .nein => .ja
+
 /-! ## Sätze und Beispiele -/
+
+/-- Aushändigung 2. März 2026: Planung bis 2. September 2026, auch wenn der Zeitrahmen länger ist; ein kürzerer Rahmen geht vor. -/
+theorem abhilfe_planung_sechs_monate :
+    planungRechtzeitig ⟨2026, 3, 2⟩ ⟨2027, 1, 4⟩ ⟨2026, 9, 2⟩ = .ja ∧
+      planungRechtzeitig ⟨2026, 3, 2⟩ ⟨2027, 1, 4⟩ ⟨2026, 9, 3⟩ = .nein ∧
+      planungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ ⟨2026, 4, 3⟩ = .nein := by decide +kernel
+
+example : planungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ ⟨2026, 3, 1⟩ = .offen := by decide +kernel
+example : behoerdeBefassenRechtzeitig ⟨2026, 4, 2⟩ ⟨2026, 6, 2⟩ = .ja ∧ behoerdeBefassenRechtzeitig ⟨2026, 4, 2⟩ ⟨2026, 6, 3⟩ = .nein ∧
+    behoerdeBefassenRechtzeitig ⟨2026, 4, 2⟩ ⟨2026, 4, 1⟩ = .offen := by decide +kernel
+example : inspektionsstelleMussBefassen ⟨2026, 4, 2⟩ ⟨2026, 6, 2⟩ false = .nein ∧
+    inspektionsstelleMussBefassen ⟨2026, 4, 2⟩ ⟨2026, 6, 3⟩ false = .ja ∧
+    inspektionsstelleMussBefassen ⟨2026, 4, 2⟩ ⟨2026, 6, 3⟩ true = .nein ∧
+    inspektionsstelleMussBefassen ⟨2026, 4, 2⟩ ⟨2026, 4, 1⟩ false = .offen := by decide +kernel
+
 
 /-- Ohne Frist im Text (Hubtisch nur für Güter) ist nie etwas „nein“. -/
 theorem sbg_hubtisch_nur_gueter_offen (s t : Datum) : rechtzeitig .hubtischNurGueter s t = .offen := by
@@ -216,5 +280,11 @@ example : erstpruefungRechtzeitig 1966 true true ⟨2018, 10, 21⟩ = .offen := 
 /-- Keine Erstprüfung nach § 8 für eine CE-Anlage (`erfasst` falsch): `offen`. Baujahr ab 2000 ohne Umbau: `offen`. -/
 example : erstpruefungRechtzeitig 1966 false false ⟨2017, 10, 20⟩ = .offen := by decide +kernel
 example : erstpruefungRechtzeitig 2005 false true ⟨2026, 1, 1⟩ = .offen := by decide +kernel
+
+/-- Fristen kurz nach dem Inkrafttreten und ein Ende am Sonntag (`offen` am Montag). -/
+example : planungRechtzeitig ⟨2016, 11, 2⟩ ⟨2018, 1, 2⟩ ⟨2017, 1, 2⟩ = .ja ∧
+    behoerdeBefassenRechtzeitig ⟨2017, 1, 2⟩ ⟨2017, 2, 2⟩ = .ja ∧
+    inspektionsstelleMussBefassen ⟨2017, 1, 2⟩ ⟨2017, 1, 9⟩ false = .nein ∧
+    inspektionsstelleMussBefassen ⟨2026, 7, 13⟩ ⟨2026, 9, 14⟩ false = .offen := by decide +kernel
 
 end AustrianLawLean.SbgHebV.Pruefintervalle

@@ -7,7 +7,7 @@ import AustrianLawLean.MBFG.Verjaehrung
 # Fragen: Bundesheer, Disziplin und Geldleistungen
 
 Beispielfragen an die Module `HDG.Verjaehrung`, `HDG.Strafrahmen`, `MBFG.Geldleistungen` und `MBFG.Verjaehrung` (Fassung am 30. Dezember
-2026). Die Antworten gelten im Modell; die Fassungsgrenzen stehen in den Köpfen der Module. Keine Rechtsauskunft. Siehe README.
+2026). Die Fassungsgrenzen stehen in den Köpfen der Module. Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.Heer1
@@ -37,19 +37,31 @@ theorem frage_geldbusse_oktober_2024 :
       geldbusseZulaessig .grundwehr ⟨2024, 10, 15⟩ 100000 15001 = Grundlagen.Wertung.Wertung.nein := by
   decide
 
-/-- **Frage:** Wie hoch ist die Beihilfe in Österreich nach dem Militärberufsförderungsgesetz, wenn der letzte Monatsbezug 2.000 Euro war?
-    **Antwort:** 1.500 Euro im Monat, das sind 75 vH nach § 6 Abs 1 MBFG 2004, solange die Berufsförderung läuft und kein entgeltliches Dienstverhältnis besteht; Erhöhungen nach § 6 Abs 4 sind nicht berücksichtigt. Ein Zuschuss von 20 vH (400 Euro) kommt nur bei mehr als 50 km
-    Entfernung und regelmäßiger Fahrt oder Wohnen am Ort hinzu (§ 6 Abs 2). -/
+/-- **Frage:** Ihr letzter Monatsbezug als Militärperson auf Zeit war 2.000 Euro. Wie hoch ist Ihre Beihilfe nach dem
+    Militärberufsförderungsgesetz?
+    **Antwort:** 1.500 Euro im Monat, das sind 75 vH (§ 6 Abs 1 MBFG 2004), solange die Berufsförderung läuft und kein entgeltliches
+    Dienstverhältnis besteht. Bei Erhöhungen der Bezüge vergleichbarer Beamter steigt der Betrag mit (§ 6 Abs 4). Ein Zuschuss von 20 vH
+    (400 Euro) kommt nur bei mehr als 50 km Entfernung und regelmäßiger Fahrt oder Wohnen am Ort hinzu (§ 6 Abs 2). -/
 theorem frage_beihilfe_2000 :
     beihilfe 200000 = some 150000 ∧ zuschuss 200000 = some 40000 := by
   decide
 
-/-- **Frage:** Ich habe in Österreich am 1. März 2016 einen Anspruch nach dem Militärberufsförderungsgesetz erworben und mache ihn am
-    1. März 2019 geltend. Ist das rechtzeitig?
-    **Antwort:** Ja. Die Dreijahresfrist des § 13a Abs 1 MBFG 2004 ist eingehalten. Wird der Anspruch später geltend
-    gemacht, ist das offen, weil Hemmung und Unterbrechung nicht gerechnet sind. -/
+/-- **Frage:** Ihr Anspruch nach dem Militärberufsförderungsgesetz ist am 1. März 2016 entstanden, und Sie machen ihn am 1. März 2019
+    geltend. Ist das rechtzeitig?
+    **Antwort:** Ja. Die Dreijahresfrist des § 13a Abs 1 MBFG 2004 ist eingehalten. Wenn Sie später kommen, ist das offen: Hemmung und
+    Unterbrechung der Verjährung können die Frist verlängern (§ 13a Abs 4). Machen Sie den Anspruch daher schriftlich und rechtzeitig geltend. -/
 theorem frage_verjaehrung_2019 :
     anspruchGeltendGemacht ⟨2016, 3, 1⟩ ⟨2019, 3, 1⟩ = Grundlagen.Wertung.Wertung.ja := by
   decide
+
+/-- **Frage:** Während eines Einsatzes wurde gegen Sie als Soldat eine Strafe rechtskräftig verhängt, die nur im Einsatz zulässig ist.
+    Der Einsatz endete am 1. März 2021. Bis wann können Sie die Überprüfung beantragen?
+    **Antwort:** Bis 29. März 2021, also binnen vier Wochen nach Ende des Einsatzes (§ 82 Abs 5 und 6 HDG 2014). Bringen Sie den Antrag
+    bei der zuständigen Disziplinarbehörde ein. -/
+theorem frage_ueberpruefung_einsatz :
+    ueberpruefbar true true true false false = true ∧
+      ueberpruefungsantragRechtzeitig ⟨2021, 3, 1⟩ ⟨2021, 3, 29⟩ = Grundlagen.Wertung.Wertung.ja ∧
+      ueberpruefungsantragRechtzeitig ⟨2021, 3, 1⟩ ⟨2021, 3, 30⟩ = Grundlagen.Wertung.Wertung.nein := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.Heer1

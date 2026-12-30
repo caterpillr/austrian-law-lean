@@ -257,7 +257,8 @@ def ersitzungDurchInanspruchnahme (aufGrundBewilligung : Bool) : Option Bool :=
 def verpflichtet (mitBewilligungVerbunden benuetztBeguenstigteLiegenschaft : Bool) : Bool :=
   mitBewilligungVerbunden && benuetztBeguenstigteLiegenschaft
 
-/-- **§ 54 Abs 2 Satz 2**: Von jeder von mehreren Verpflichteten kann der ganze offene Betrag (in Cent) verlangt werden.
+/-- **§ 54 Abs 2 Satz 2**: Von jeder von mehreren Verpflichteten kann der ganze offene Betrag (in Cent) verlangt werden. Ausgewiesen:
+    gibt den offenen Betrag unverändert zurück; bei null Verpflichteten `none` (unmögliche Eingabe).
     @key 20000068/p54/abs2/satz2 -/
 def vonEinemForderbar (offenCent verpflichtete : Nat) : Option Nat := if verpflichtete = 0 then none else some offenCent
 

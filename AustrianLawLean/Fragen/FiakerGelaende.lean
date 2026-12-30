@@ -56,9 +56,10 @@ theorem frage_fiaker_strafe :
     geldstrafeFiakerInRahmen 370000 = true ∧ geldstrafeFiakerInRahmen 370001 = false := by
   decide
 
-/-- **Frage:** Darf ich in der Steiermark mit einem Motorschlitten auf dem Weg zu meinem Wohnhaus im freien Gelände fahren?
+/-- **Frage:** Dürfen Sie in der Steiermark mit einem Motorschlitten auf dem Weg zu Ihrem Wohnhaus im freien Gelände fahren?
     **Antwort:** Nein. Die Ausnahme für Anrainer (§ 2 Abs 3 lit c des Steiermärkischen Geländefahrzeugegesetzes) gilt für
-    Motorschlitten nicht. Eine Ausnahmebewilligung nach § 4 oder eine Regel nach § 10 (Veranstaltungen) ist hier nicht geprüft. -/
+    Motorschlitten nicht. Anderes gilt nur mit einer Ausnahmebewilligung (§ 4) oder für Veranstaltungen (§ 10); fragen Sie dafür bei
+    der Behörde nach. -/
 theorem frage_gelaende_motorschlitten :
     verbotGreiftNicht true false .motorschlitten (.abs3 (.anrainer true)) = nein := by
   decide

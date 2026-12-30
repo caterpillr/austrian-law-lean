@@ -32,6 +32,20 @@
       "dateien": [
         "AustrianLawLean/StmkGelaendefahrzeugG/Verwendung.lean"
       ]
+    },
+    {
+      "kurz": "Stmk. GeländefahrzeugeG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000964",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LST40025415",
+      "hash": "sha256:97bc12451a9d9380c16d56a91a5221846d43394625a0b4253cd850600970595f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkGelaendefahrzeugG/Verwendung.lean"
+      ]
     }
   ]
 }

@@ -45,10 +45,22 @@ theorem frage_auflassung : Traeger.auflassungGemeindestrasseZulaessig ja = nein 
 
 /-- **Frage:** Für eine neue Landesstraße in der Steiermark soll Ihr Grund enteignet werden. Zählt bei der Entschädigung, dass Sie an dem
     Grund besonders hängen?
-    **Antwort:** Nein. Der Wert der besonderen Vorliebe bleibt außer Betracht, ebenso die Werterhöhung durch die neue Straße (§ 50 Abs 2). -/
+    **Antwort:** Nein. Der Wert der besonderen Vorliebe bleibt außer Betracht, ebenso die Werterhöhung durch die neue Straße (§ 50 Abs 2
+    des Steiermärkischen Landes-Straßenverwaltungsgesetzes). Halten Sie die Entschädigung für zu niedrig, rufen Sie binnen drei Monaten
+    das Landesgericht an. -/
 theorem frage_vorliebe (wert vorliebe werterhoehung : Nat) :
-    Enteignungsverfahren.massgeblicherWert (wert + vorliebe + werterhoehung) vorliebe werterhoehung = wert :=
+    Enteignungsverfahren.massgeblicherWert (wert + vorliebe + werterhoehung) vorliebe werterhoehung = some wert :=
   Enteignungsverfahren.vorliebe_unerheblich _ _ _
+
+/-- **Frage:** Ihr Grund in der Steiermark wurde für eine Landes- oder Gemeindestraße enteignet, und Sie halten die Entschädigung für zu
+    niedrig. Was können Sie tun und bis wann?
+    **Antwort:** Sie können die Festsetzung der Entschädigung beim Landesgericht begehren, in dessen Sprengel der Grund liegt. Dafür haben
+    Sie drei Monate ab der Rechtskraft des Enteignungsbescheides (§ 50 Abs 1 des Landes-Straßenverwaltungsgesetzes mit § 18 Abs 1 und 2
+    des Eisenbahn-Enteignungsentschädigungsgesetzes). Mit dem Antrag tritt die Entscheidung der Behörde über die Höhe außer Kraft. -/
+theorem frage_entschaedigung_gericht :
+    Enteignungsverfahren.anrufungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = ja ∧
+      Enteignungsverfahren.anrufungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ = nein ∧
+      Enteignungsverfahren.bescheidEntschaedigungGilt true = nein := by decide +kernel
 
 /-- **Frage:** Der Verkehr auf einer Landesstraße in der Steiermark stört Sie. Haben Sie als Nachbar aus den Vorsorgepflichten beim
     Straßenbau einen Anspruch auf Lärmschutz?

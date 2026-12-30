@@ -75,6 +75,48 @@
       "dateien": [
         "AustrianLawLean/StmkHebAG/Pruefintervalle.lean"
       ]
+    },
+    {
+      "kurz": "StHebAG Stmk 2015",
+      "land": "Steiermark",
+      "gesetzesnummer": "20001290",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LST40019651",
+      "hash": "sha256:047191a98d86cae41c755d75fbbd76a98c8fc77717e0087c0777ccebf0f69f0c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkHebAG/Pruefintervalle.lean"
+      ]
+    },
+    {
+      "kurz": "StHebAG Stmk 2015",
+      "land": "Steiermark",
+      "gesetzesnummer": "20001290",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LST40019653",
+      "hash": "sha256:a296fa20c60c28fb10c7e40be1648c386057a79913b97d7580d1defe4e445857",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkHebAG/Pruefintervalle.lean"
+      ]
+    },
+    {
+      "kurz": "StHebAG Stmk 2015",
+      "land": "Steiermark",
+      "gesetzesnummer": "20001290",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LST40019654",
+      "hash": "sha256:9d5bad470b039ca913ee4917544860b25574e58e1d7d7bdcffc7197136acd35e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkHebAG/Pruefintervalle.lean"
+      ]
     }
   ]
 }

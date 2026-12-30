@@ -123,6 +123,9 @@
       "art": "§",
       "nummer": "50",
       "dokumentnummer": "LST40015417",
+      "bekannt": [
+        "LST40000955"
+      ],
       "hash": "sha256:0a63ebeac17b35cb7b0b608a87fa0d2a346a32116bdc4baf13a5a4950bd5ae01",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
@@ -637,6 +640,20 @@
       "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/StmkStrG/Enteignungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "LStVG. 1964",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000068",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LST40000920",
+      "hash": "sha256:d6a1d41f7bb02191c60eb6fad5652287c12a758d4706d9aeb0bf5c8901a967a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Traeger.lean"
       ]
     }
   ],

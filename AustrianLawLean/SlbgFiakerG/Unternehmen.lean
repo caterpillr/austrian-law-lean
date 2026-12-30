@@ -39,10 +39,22 @@ nicht besondere Umstände anzunehmen sind.
 * **Ausschlussgründe der Verlässlichkeit (Lesart):** § 4 Abs 2 nennt Fälle, in denen die Verlässlichkeit „nicht gegeben“ ist.
   Ob die Liste abschließend ist, sagt der Paragraph nicht. `nein` heißt daher nur: kein Ausschlussgrund aus lit a bis d steht fest.
 
+* **Anzeige (§ 3 Abs 2 Satz 2, Lesart):** Die Anzeige an die Landesregierung ist spätestens eine Woche vor Beginn fällig
+  (`anzeigeRechtzeitig`). Der Satz nennt keine Folge für die Ausnahme; `gastregelGreift` hängt deshalb nicht von ihr ab.
+  Liegt der letzte Tag an einem Wochenende, rückt er nach keiner Lesart näher an den Beginn.
+
 ## Nicht modelliert
 
-* § 3 Abs 2 Satz 2: Anzeige spätestens eine Woche vor Beginn der Tätigkeit. Der Text knüpft an die Anzeige keine Rechtsfolge
-  für die Ausnahme; sie ist eine Pflicht ohne Folge und kein Ausschlussgrund. Im Modell daher nicht geprüft.
+* @nicht-modelliert 10000905/p3/abs1: Bewilligungspflicht selbst (nur die Ausnahme ist gerechnet)
+* @nicht-modelliert 10000905/p3/abs2/satz3: Anwendung des § 5
+* @nicht-modelliert 10000905/p3/abs3/satz2: Anwendung des BQ-AnerG bei Dienstleistungsfreiheit
+* @nicht-modelliert 10000905/p3/abs4: Pferdemietwagen als landwirtschaftliches Nebengewerbe (eigene Ausnahme)
+* @nicht-modelliert 10000905/p4/abs1: Voraussetzungen der Bewilligung außer der Verlässlichkeit
+* @nicht-modelliert 10000905/p4/abs3-5: sachliche Voraussetzungen, Anhörung, Zahl der Fuhrwerke
+* @nicht-modelliert 10000905/p5/abs1-2: Voraussetzungen und Prüfung der Lenker
+* @nicht-modelliert 10000905/p5/abs3/s1/satz2: Nachschulung als Bedingung des Fristablaufs (‚kann‘)
+* @nicht-modelliert 10000905/p5/abs4: Mitteilung der Strafen an die Behörde
+* @nicht-modelliert 10000905/p12/abs1: Tatbestände der Verwaltungsübertretung
 * § 3 Abs 2 Satz 3: Die Ausübung ist nach § 5 zu behandeln (Lenker, Kenntnisse); nicht modelliert.
 * § 3 Abs 3 Satz 2: bei Ausübung im Rahmen der Dienstleistungsfreiheit gilt der 3. Abschnitt des BQ-AnerG; nicht modelliert.
 * § 3 Abs 4: Pferdemietwagenunternehmen als landwirtschaftliches Nebengewerbe brauchen keine Bewilligung nach Abs 1; nicht
@@ -81,7 +93,7 @@ Das Modell folgt dem Wortlaut.
   Umstände ausdrücklich nicht anzunehmen sind (`wiedererlangt = nein`); bei `ja` oder `offen` bleibt die Dauer offen.
 -/
 
--- Modultabelle: § 3 Abs 2 und 3 Salzburger Fiakergesetz (vorübergehende Tätigkeit), § 4 Abs 2 (Ausschluss der Verlässlichkeit), § 5 Abs 3 (Untersagung des Lenkens), § 12 Abs 2 (Geldstrafe bis 3.700 Euro) | `fiaker_gast_grenze_14_15`, `gast_ueber_14_nie`, `verl_getilgt_kein_ausschluss`, `fiaker_untersagung_grenze`, `fiaker_geldstrafe_grenze`
+-- Modultabelle: § 3 Abs 2 und 3 Salzburger Fiakergesetz (vorübergehende Tätigkeit), § 4 Abs 2 (Ausschluss der Verlässlichkeit), § 5 Abs 3 (Untersagung des Lenkens), § 12 Abs 2 (Geldstrafe bis 3.700 Euro) | `fiaker_gast_grenze_14_15`, `gast_ueber_14_nie`, `verl_getilgt_kein_ausschluss`, `fiaker_untersagung_grenze`, `fiaker_geldstrafe_grenze`, `fiaker_anzeige_eine_woche`
 
 namespace AustrianLawLean.SlbgFiakerG.Unternehmen
 
@@ -103,7 +115,9 @@ structure Gastfall where
 
 /-- § 3 Abs 2 und 3: Greift die Ausnahme von der Bewilligungspflicht nach § 4 Abs 1? `nein`: die Ausnahme greift nicht (die
 Bewilligung bleibt nötig, soweit nichts anderes gilt). Feststehende Gründe gehen vor: über 14 Tage ist es `nein`; sonst gilt
-die Konjunktion aus auswärtiger Bewilligung und Gegenseitigkeit; bei nicht zusammenhängenden Tagen höchstens `offen`. -/
+die Konjunktion aus auswärtiger Bewilligung und Gegenseitigkeit; bei nicht zusammenhängenden Tagen höchstens `offen`.
+    @key 10000905/p3/abs2/satz1
+    @key 10000905/p3/abs3/satz1 -/
 def gastregelGreift (g : Gastfall) : Wertung :=
   if 14 < g.tageImJahr then nein
   else if g.einZeitraum then und g.auswaertigeBewilligung g.gegenseitigkeit
@@ -163,7 +177,12 @@ structure Verlaesslichkeitsfakten where
 
 /-- § 4 Abs 2: Ausschlussgrund der Verlässlichkeit aus lit a bis d. `ja`: ein Ausschlussgrund steht fest. `nein`: kein Ausschlussgrund
 aus diesen Buchstaben steht fest (Lesart, siehe Kopf: der Text sagt nicht, ob die Liste abschließend ist). `offen`: nur eine
-Wertung ist offen. -/
+Wertung ist offen.
+    @key 10000905/p4/abs2/satz1
+    @key 10000905/p4/abs2/lita
+    @key 10000905/p4/abs2/litb
+    @key 10000905/p4/abs2/litc
+    @key 10000905/p4/abs2/litd -/
 def verlaesslichkeitAusgeschlossen (f : Verlaesslichkeitsfakten) : Wertung :=
   oder (ofBool (f.nichtGetilgt && (f.freiheitsstrafeUeber3Monate || f.tagessaetzeUeber180 || f.tierquaelerei)))
     (oder (ofBool f.entzug) (oder f.verwaltungsstrafen f.auslaendisch))
@@ -191,7 +210,10 @@ structure Lenkerfall where
   verurteilungAlsLenker : Bool
 
 /-- § 5 Abs 3: Die Untersagung ist vorgeschrieben (`ja`), wenn lit a oder lit b vorliegt. Das ist nur ein hinreichender Grund
-(„wenn“, Lesart); sonst sagt der Text nichts, daher `offen`, nicht `nein`. -/
+(„wenn“, Lesart); sonst sagt der Text nichts, daher `offen`, nicht `nein`.
+    @key 10000905/p5/abs3/satz1
+    @key 10000905/p5/abs3/lita
+    @key 10000905/p5/abs3/litb -/
 def untersagungVorgeschrieben (f : Lenkerfall) : Wertung :=
   if (decide (2 ≤ f.verwaltungsstrafen) || f.verurteilungAlsLenker) = true then ja else offen
 
@@ -215,7 +237,9 @@ instance : Verfeinerbar Dauer := Verfeinerbar.flach .offen
 
 /-- § 5 Abs 3 Schlussteil: Die erstmalige Untersagung ist zu befristen. Nach einer neuerlichen Bestrafung ist sie unbefristet,
 wenn nicht besondere Umstände anzunehmen sind, dass die Person wieder zuverlässig wird. `wiedererlangt` ist diese Wertung:
-nur `nein` (es ist nicht anzunehmen) ergibt „unbefristet“; `ja` oder `offen` lassen die Dauer offen. -/
+nur `nein` (es ist nicht anzunehmen) ergibt „unbefristet“; `ja` oder `offen` lassen die Dauer offen.
+    @key 10000905/p5/abs3/s1/satz1
+    @key 10000905/p5/abs3/s1/satz3 -/
 def untersagungsDauer (neuerlicheBestrafung : Bool) (wiedererlangt : Wertung) : Dauer :=
   if neuerlicheBestrafung = false then .befristet
   else match wiedererlangt with
@@ -236,7 +260,8 @@ theorem untersagungsDauer_beispiele :
   decide
 
 /-- § 12 Abs 2: Die Geldstrafe für eine Verwaltungsübertretung nach Abs 1 ist höchstens 3.700 Euro, in Cent: 370 000.
-Die Vorschrift nennt keine Wertsicherung; der Betrag gilt für die Fassung seit 1. Jänner 2002. -/
+Die Vorschrift nennt keine Wertsicherung; der Betrag gilt für die Fassung seit 1. Jänner 2002.
+    @key 10000905/p12/abs2 -/
 def geldstrafeFiakerInRahmen (cent : Nat) : Bool := decide (cent ≤ 370000)
 
 /-- Grenze beidseitig: 3.700 Euro sind noch im Rahmen, 3.700,01 Euro nicht mehr. -/
@@ -246,6 +271,17 @@ theorem fiaker_geldstrafe_grenze : geldstrafeFiakerInRahmen 370000 = true ∧ ge
 /-! ## Fassungen nach Datum
 
 Vor dem Geltungsbeginn der geprüften Fassung steht nichts fest (`offen`), nicht die heutige Regel. -/
+
+/-- § 3 Abs 2 Satz 2: Ist die Anzeige an die Landesregierung spätestens eine Woche vor Beginn der Tätigkeit erfolgt? Vor dem
+1. August 2010 `offen`.
+    @key 10000905/p3/abs2/satz2 -/
+def anzeigeRechtzeitig (angezeigt beginn : Datum) : Wertung :=
+  if Datum.lt beginn ⟨2010, 8, 1⟩ then offen else ofBool (Datum.le (angezeigt.plusTage 7) beginn)
+
+/-- Beginn 15. Juni 2026: die Anzeige am 8. Juni ist rechtzeitig, am 9. Juni nicht mehr. -/
+theorem fiaker_anzeige_eine_woche :
+    anzeigeRechtzeitig ⟨2026, 6, 8⟩ ⟨2026, 6, 15⟩ = ja ∧ anzeigeRechtzeitig ⟨2026, 6, 9⟩ ⟨2026, 6, 15⟩ = nein ∧
+    anzeigeRechtzeitig ⟨2010, 7, 1⟩ ⟨2010, 7, 31⟩ = offen := by decide +kernel
 
 /-- § 3 Abs 2 in der Fassung seit 1. August 2010 (siehe Kopf; § 3 Abs 3 wurde 2017 neu gefasst, die Funktion hängt nicht davon ab). -/
 def gastregelGreiftAm (stichtag : Datum) (g : Gastfall) : Wertung :=
@@ -278,5 +314,8 @@ theorem fiaker_geltungsbeginn :
     geldstrafeFiakerAm ⟨2001, 12, 31⟩ 370000 = offen ∧
     geldstrafeFiakerAm ⟨2002, 1, 1⟩ 370001 = nein := by
   decide
+
+/-- Beginn am 1. August 2010: die Regel gilt schon. -/
+example : anzeigeRechtzeitig ⟨2010, 7, 24⟩ ⟨2010, 8, 1⟩ = ja := by decide +kernel
 
 end AustrianLawLean.SlbgFiakerG.Unternehmen

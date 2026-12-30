@@ -1,13 +1,18 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.StmkStrG.Traeger
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Steiermärkisches Landes-Straßenverwaltungsgesetz 1964: Lärmschutz, Bewilligung, Enteignung und Betretung (§§ 16a, 47 Abs 3, 48 bis 51)
 
 Fassung: RIS, Landesrecht Steiermark, Stichtag 29. Dezember 2026 (CC BY 4.0), Gesetzesnummer 20000068.
 Geltende Dokumente: § 16a `LST40000923` und § 48 `LST40000953` (seit 5. 7. 2008), § 50 `LST40015417` (seit 1. 1. 2014), § 47
-`LST40028095`, § 49 `LST40028098` und § 51 `LST40028096` (seit 17. 7. 2021).
+`LST40028095`, § 49 `LST40028098` und § 51 `LST40028096` (seit 17. 7. 2021), § 58b `LST40015420` (seit 1. 1. 2014).
+
+Fassung: RIS, Bundesrecht, Eisenbahn-Enteignungsentschädigungsgesetz (EisbEG), Gesetzesnummer `10001929`: § 18 (`NOR40046976`),
+§ 33 (`NOR40046992`). § 58b Abs 2 LStVG verweist auf das EisbEG in der Fassung BGBl. I Nr. 111/2010; an diesem Stichtag galten beide
+Dokumente in derselben Fassung wie heute.
 
 Zitate (RIS, Landesrecht Steiermark, Gesetzesnummer 20000068):
 * **§ 16a Abs 1:** „Bei der Planung und beim Bau von Landesstraßen ist vorzusorgen, dass Beeinträchtigungen der Nachbarn durch den zu erwartenden Verkehr auf der Landesstraße so weit herabgesetzt werden, als dies durch einen im Hinblick auf den erzielbaren Zweck wirtschaftlich vertretbaren Aufwand erreicht werden kann, sofern nicht die Beeinträchtigung wegen der Art der Nutzung des der Landesstraße benachbarten Geländes zumutbar ist. Subjektive Rechte werden hiedurch nicht begründet.“
@@ -19,6 +24,10 @@ Zitate (RIS, Landesrecht Steiermark, Gesetzesnummer 20000068):
 * **§ 49 Abs 2:** „Die Behörde hat die Einleitung des Verfahrens dem zuständigen Grundbuchgericht im Sinne des § 13 Abs. 1 Eisenbahn-Enteignungsentschädigungsgesetz zur Anmerkung anzuzeigen.“
 * **§ 50 Abs 2 Satz 1 und 3:** „Das Enteignungserkenntnis hat zugleich eine Bestimmung über die Höhe der Entschädigung zu enthalten.“ … „Insbesondere hat der Wert der besonderen Vorliebe sowie die Werterhöhung, welche der Gegenstand der Enteignung infolge der Anlage der Straße erfährt, bei der Berechnung der Entschädigung außer Betracht zu bleiben.“
 * **§ 51 Satz 1 und 2:** „Über Ansuchen der Straßenverwaltung kann die im § 47 Abs. 3 genannte Behörde, um Vorarbeiten für den Bau einer im § 7 Abs. 1 Z 1 bis 5 genannten Straße oder für deren Umgestaltung zu ermöglichen, die Bewilligung erteilen, fremde Grundstücke zu betreten und auf diesen die nötigen Grunduntersuchungen sowie sonstige technische Arbeiten gegen Ersatz des hiedurch verursachten Schadens auszuführen.“ … „entscheidet die Bezirksverwaltungsbehörde.“
+* **§ 50 Abs 1 Satz 1:** „Über die Notwendigkeit, den Gegenstand und Umfang der Enteignung entscheidet die im § 49 genannte Behörde unter sinngemäßer Anwendung der Abschnitte I., II., III. A. mit Ausnahme des § 13 Abs. 2, III. C., IV. und VII. Eisenbahn-Enteignungsentschädigungsgesetz, wobei auch auf die Wirtschaftlichkeit der Bauausführung Rücksicht zu nehmen ist.“
+* **§ 18 Abs 1 Satz 2 bis 4 EisbEG:** „Eine Berufung gegen die Entscheidung über die Entschädigung ist aber unzulässig. Dem Enteigneten und dem Eisenbahnunternehmen steht es frei, binnen drei Monaten nach Eintritt der Rechtskraft des Enteignungsbescheides die Festsetzung der Entschädigung bei dem zuständigen Landesgericht (Abs. 2) zu begehren. Mit der Anrufung des Gerichtes tritt die verwaltungsbehördliche Entscheidung über die Entschädigung außer Kraft.“
+* **§ 18 Abs 2 EisbEG:** „Für die Entscheidung über die Entschädigung ist in erster Instanz das mit der Ausübung der Gerichtsbarkeit in bürgerlichen Rechtssachen betraute Landesgericht zuständig, in dessen Sprengel der Gegenstand der Enteignung liegt.“
+* **§ 33 Satz 1 EisbEG:** „Die Leistungsfrist für die vom Eisenbahnunternehmen zu leistende Entschädigung (§§ 8 und 9) beträgt 14 Tage.“
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -28,9 +37,13 @@ Annahme aller Funktionen: Die Straße ist keine Bundesstraße (§ 1 Abs 1 nimmt 
 
 `enteignungsbehoerdeAm` nimmt den Stichtag und sagt `none` vor der modellierten Fassung des § 49 (17. 7. 2021; an diesem Tag wurden auch
 §§ 47 und 51 neu gefasst). Die übrigen
-Funktionen geben den Inhalt der geltenden Fassung wieder. Die früheren Fassungen sind nicht gelesen. Fristen enthalten die Bestimmungen
-nicht (die Verhandlungsfrist des § 47 Abs 1 steht in `AustrianLawLean.StmkStrG.Pflichten`); die COVID-Fristenunterbrechung 2020 berührt
-dieses Modul daher nicht.
+Funktionen geben den Inhalt der geltenden Fassung wieder.
+
+Die Anrufung des Gerichts wird für Enteignungsbescheide gerechnet, die ab dem 1. Jänner 2014 rechtskräftig werden (§ 50 in der Fassung
+LGBl. Nr. 87/2013). Davor stand in § 50 Abs 3 eine eigene Frist von acht Wochen (Fassung 2012 gelesen, `LST40000955`); Übergangsfälle
+sind nicht geprüft, darum ist das Ergebnis davor `offen`. Die übrigen früheren Fassungen sind nicht gelesen. Die Verhandlungsfrist des
+§ 47 Abs 1 steht in `AustrianLawLean.StmkStrG.Pflichten`. COVID-Fristenregeln 2020: Berührt die Frist die Zeit vom 22. März bis
+30. April 2020, ist nach dem rechnerischen Ende `offen` (die Regeln sind nicht geprüft).
 
 ## Lesarten
 
@@ -48,13 +61,26 @@ dieses Modul daher nicht.
 * **§ 50 Abs 2:** Die Entschädigung ist nach Sachverständigengutachten zu ermitteln; das Modell zieht vom Schätzwert die besondere Vorliebe
   und die durch die Straße verursachte Werterhöhung ab, soweit sie darin enthalten sind. Die übrigen Grundsätze des EisbEG sind nicht
   gerechnet.
+* **§ 18 EisbEG für Landesstraßen (§ 50 Abs 1):** § 18 steht im verwiesenen Abschnitt III. A.; ausgenommen ist dort nur § 13 Abs 2.
+  Abschnitt III. B. (Verfahren des Gerichts, §§ 22 ff EisbEG) ist nicht verwiesen; Recht, Frist, Gericht und Wirkung der Anrufung
+  stehen aber schon in § 18, und § 33 (verwiesen in III. C.) setzt die dreimonatige Frist des § 18 Abs 1 voraus. Wie das Gericht
+  verfährt, ist damit nicht beantwortet.
+* **Ende der drei Monate:** Die Frist endet mit dem Tag gleicher Zahl drei Monate nach der Rechtskraft. Ob ein freier Tag am Ende sie
+  verschiebt, sagt der Text nicht; das Modell rechnet `offen` zwischen rechnerischem und verschobenem Ende. Welcher Tag bei einer
+  Eingabe per Post zählt (Aufgabe oder Einlangen), ist nicht geprüft: Die Eingabe `angerufen` ist der Tag, der dafür zählt.
 * **§ 51 Satz 2:** Über Einwendungen gegen die Zulässigkeit entscheidet die Bezirksverwaltungsbehörde nur bei Straßen der Z 1, 2, 2a und 3;
   für die anderen Gattungen sagt der Satz dazu nichts.
 
 ## Rechtsprechung
 
 VwGH-Rechtssätze, RIS-Normsuche vom 29. 12. 2026: § 16a 3 Treffer, § 47 67 Treffer (die 50 neuesten gelesen), § 48 36, § 50 30 Treffer (alle
-gesichtet). OGH, VfGH und LVwG nicht abgefragt.
+gesichtet). Am 30. 12. 2026 zusätzlich zur Entschädigung: VwGH zur Norm § 50 des Gesetzes (30 Treffer, die Rechtssätze zu
+Verweis und Gerichtszuständigkeit gelesen) und Volltextsuchen bei der Justiz (je 0 Treffer zum Verweis auf § 18 EisbEG). VfGH und LVwG
+nicht abgefragt.
+* **VwGH 19. 12. 1996, 96/06/0202** (`ECLI:AT:VWGH:1996:1996060202.X02`): § 50 Abs 1 verweist statisch auf das EisbEG, damals in der
+  Stammfassung; seit LGBl. Nr. 60/2008 nennt § 58b Abs 2 die Fassung des Bundesgesetzes.
+* **VwGH 31. 1. 2008, 2007/06/0283** (`ECLI:AT:VWGH:2008:2007060283.X02`): Die Höhe der Entschädigung gehört vor die Gerichte (zur
+  damaligen Regelung des § 50 Abs 3), nicht vor den VwGH.
 * **VwGH 16. 10. 2014, Ro 2014/06/0041** (`ECLI:AT:VWGH:2014:RO2014060041.J01`): § 16a begründet keine subjektiven Rechte des Nachbarn.
 * **VwGH 12. 10. 1995, 94/06/0248** (`ECLI:AT:VWGH:1995:1994060248.X04`): Bei der Antragstellung auf Enteignung muss ein rechtskräftiger
   Bewilligungsbescheid nach § 47 Abs 3 vorliegen.
@@ -74,20 +100,21 @@ gesichtet). OGH, VfGH und LVwG nicht abgefragt.
 
 * **Für die Erhaltung einer Landesstraße schließt ein fehlender Bescheid den Anspruch nicht aus (`erhaltung_nein_nur_ohne_notwendigkeit`).**
 * **Vorliebe und Werterhöhung zählen nicht (`vorliebe_unerheblich`).**
+* **Die Höhe der Entschädigung kommt binnen drei Monaten vor das Landesgericht (`anrufung_grenze_2026`).**
 
 ## Nicht modelliert
 
 * @nicht-modelliert 20000068/p16a/abs4: Die Abs 1 bis 3 gelten auch für bestehende Landesstraßen; das Modell unterscheidet nicht
 * @nicht-modelliert 20000068/p16a/abs5: Ersatzmaßnahmen in der Umgebung (‚können‘)
 * @nicht-modelliert 20000068/p16a/abs6: Bedachtnahme auf Aktionspläne, ohne Maßstab
-* @nicht-modelliert 20000068/p48/abs1/satz2: Anspruch bei übernommenen Bundesstraßen, Übergangsrecht zum Bundesstraßen-Übernahmegesetz 2002
 * @nicht-modelliert 20000068/p48/abs1/satz3: Aufzählung der Rechte, die durch Enteignung beansprucht werden können (‚kann‘)
 * @nicht-modelliert 20000068/p48/abs1/satz4: Aufzählung der Verwendungen der zu erwerbenden Grundstücke
 * @nicht-modelliert 20000068/p48/abs1/strich1-3: die einzelnen Verwendungen dieser Aufzählung
 * @nicht-modelliert 20000068/p48/abs2/satz2: Novellenvermerk des RIS, kein Normtext
 * @nicht-modelliert 20000068/p51/t1/satz3: Novellenvermerk des RIS, kein Normtext
 * @nicht-modelliert 20000068/p47/abs3/satz5: Novellenvermerk des RIS (‚Anm‘), kein Normtext
-* @nicht-modelliert 20000068/p50/abs1: Verfahren nach den genannten Abschnitten des EisbEG (außer den hier gerechneten Punkten)
+* Das Verfahren nach den verwiesenen Abschnitten des EisbEG außer § 18 Abs 1 und 2 und § 33 Satz 1 (etwa die Kosten nach § 44, die
+  Verzugszinsen des § 33 Satz 3, das gerichtliche Verfahren).
 * @nicht-modelliert 20000068/p50/abs3: entfallen
 * @nicht-modelliert 20000068/p50/abs4: entfallen
 * @nicht-modelliert 20000068/p50/abs5: entfallen
@@ -95,7 +122,7 @@ gesichtet). OGH, VfGH und LVwG nicht abgefragt.
   unmittelbar aus der Verfassung, außer aus dem Enteignungsbescheid ist ein anderer Enteignungszweck ableitbar).
 -/
 
--- Modultabelle: §§ 16a, 47 Abs 3, 48 bis 51 Stmk. Landes-Straßenverwaltungsgesetz 1964 (Lärmschutz an Landesstraßen, Straßenbaubewilligung, Enteignung, Entschädigung, Betretung) | `erhaltung_nein_nur_ohne_notwendigkeit`, `vorliebe_unerheblich`
+-- Modultabelle: §§ 16a, 47 Abs 3, 48 bis 51 Stmk. Landes-Straßenverwaltungsgesetz 1964 (Lärmschutz an Landesstraßen, Straßenbaubewilligung, Enteignung, Entschädigung, Gerichtsweg nach § 18 EisbEG, Betretung) | `erhaltung_nein_nur_ohne_notwendigkeit`, `vorliebe_unerheblich`, `anrufung_grenze_2026`
 
 namespace AustrianLawLean.StmkStrG.Enteignungsverfahren
 
@@ -103,6 +130,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.StmkStrG.Traeger (Gattung giltAb2021)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 
 /-! ## § 16a: Beeinträchtigung der Nachbarn an Landesstraßen -/
 
@@ -241,9 +269,10 @@ def voraussetzungUngeklaert (a : Antrag) : Bool :=
     (a.anlass == .erhaltung && brauchtVerordnung a.gattung && !a.verordnung) ||
     (!a.bewilligungRechtskraeftig && a.gattung == .landesstrasse && a.uebernommeneBundesstrasse)
 
-/-- **§ 48 Abs 1 Satz 1 und Abs 2**: Besteht Anspruch auf Enteignung (bei Interessentenwegen: kann die Gemeinde sie beanspruchen)?
+/-- **§ 48 Abs 1 Satz 1 und 2 und Abs 2**: Besteht Anspruch auf Enteignung (bei Interessentenwegen: kann die Gemeinde sie beanspruchen)?
     Fehlt eine feststehende Voraussetzung, nein; sonst hängt es an der erwiesenen Notwendigkeit, in den ungeklärten Fällen höchstens offen.
     @key 20000068/p48/abs1/satz1
+    @key 20000068/p48/abs1/satz2
     @key 20000068/p48/abs2 -/
 def enteignungsanspruch (a : Antrag) : Wertung :=
   und (ofBool (!voraussetzungFehltFeststehend a))
@@ -297,7 +326,7 @@ def anzeigePflichtErfuellt (verfahrenEingeleitet angezeigt : Bool) : Bool := !ve
 
 /-- **§ 50 Abs 1 Satz 2**: Wurde richtig vorgegangen? Dient das Grundstück öffentlichen Zwecken, braucht es das Einvernehmen mit der
     zuständigen Behörde.
-    @key 20000068/p50/abs1 -/
+    @key 20000068/p50/abs1/satz5 -/
 def einvernehmenGewahrt (grundstueckDientOeffentlichenZwecken einvernehmenHergestellt : Bool) : Bool :=
   !grundstueckDientOeffentlichenZwecken || einvernehmenHergestellt
 
@@ -309,21 +338,26 @@ def erkenntnisBestimmtEntschaedigung (bestimmtEntschaedigung sachverstaendigeBee
   bestimmtEntschaedigung && sachverstaendigeBeeidet && sachverstaendigeUnparteiisch
 
 /-- **§ 50 Abs 1** (VwGH 96/06/0217): Hält sich die beantragte Fläche (Quadratmeter) im Rahmen der für die Baumaßnahme
-    erforderlichen? Nur diese eine Schranke, nicht die übrige Zulässigkeit.
-    @key 20000068/p50/abs1 -/
+    erforderlichen? Nur diese eine Schranke (Rechtsprechung, kein eigener Satz), nicht die übrige Zulässigkeit. -/
 def flaecheImErforderlichen (beantragt erforderlich : Nat) : Bool := decide (beantragt ≤ erforderlich)
 
 /-- **§ 50 Abs 2 Satz 3**: Der für die Entschädigung maßgebliche Wert in Cent: der Schätzwert ohne die darin enthaltene besondere Vorliebe
-    und ohne die Werterhöhung durch die Straße.
+    und ohne die Werterhöhung durch die Straße. Sind beide zusammen größer als der Schätzwert (unmögliche Eingabe), `none`.
     @key 20000068/p50/abs2/satz3 -/
-def massgeblicherWert (schaetzwert vorliebe werterhoehungDurchStrasse : Nat) : Nat := schaetzwert - vorliebe - werterhoehungDurchStrasse
+def massgeblicherWert (schaetzwert vorliebe werterhoehungDurchStrasse : Nat) : Option Nat :=
+  if vorliebe + werterhoehungDurchStrasse ≤ schaetzwert then some (schaetzwert - vorliebe - werterhoehungDurchStrasse) else none
 
 /-- Vorliebe und Werterhöhung ändern den maßgeblichen Wert nicht, gleich wie hoch sie sind. -/
-theorem vorliebe_unerheblich (wert v e : Nat) : massgeblicherWert (wert + v + e) v e = wert := by
-  unfold massgeblicherWert; omega
+theorem vorliebe_unerheblich (wert v e : Nat) : massgeblicherWert (wert + v + e) v e = some wert := by
+  unfold massgeblicherWert
+  split
+  · congr 1; omega
+  · omega
 
-example : massgeblicherWert (10000000 + 500000 + 300000) 500000 300000 = 10000000 := vorliebe_unerheblich _ _ _
-example : massgeblicherWert 10800000 500000 300000 = 10000000 := by decide
+example : massgeblicherWert (10000000 + 500000 + 300000) 500000 300000 = some 10000000 := vorliebe_unerheblich _ _ _
+example : massgeblicherWert 10800000 500000 300000 = some 10000000 := by decide
+example : massgeblicherWert 800000 500000 300000 = some 0 := by decide
+example : massgeblicherWert 799999 500000 300000 = none := by decide
 example : antragBelegt ⟨true, true, true, true, true⟩ = true := by decide
 example : antragBelegt ⟨true, true, true, true, false⟩ = false := by decide
 example : anzeigePflichtErfuellt true false = false := by decide
@@ -338,6 +372,60 @@ example : erkenntnisBestimmtEntschaedigung true false true = false := by decide
 example : erkenntnisBestimmtEntschaedigung true true false = false := by decide
 example : flaecheImErforderlichen 200 200 = true := by decide
 example : flaecheImErforderlichen 201 200 = false := by decide
+
+/-! ## § 50 Abs 1 mit §§ 18 und 33 EisbEG: Entschädigung vor Gericht und Leistungsfrist -/
+
+/-- Seit diesem Tag verweist § 50 Abs 1 auf § 18 EisbEG (LGBl. Nr. 87/2013). -/
+def anrufungAb : Datum := ⟨2014, 1, 1⟩
+
+/-- Rechnerisches Ende der drei Monate ab der Rechtskraft des Enteignungsbescheides. -/
+def anrufungsfristEnde (rechtskraft : Datum) : Datum := Datum.plusMonate rechtskraft 3
+
+/-- Berührt die Frist die Zeit der COVID-Fristenregeln vom 22. März bis 30. April 2020? -/
+def covidBeruehrt (beginn ende : Datum) : Bool := Datum.le beginn ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende
+
+/-- **§ 50 Abs 1 Satz 1 mit § 18 Abs 1 Satz 3 EisbEG**: Wird die Festsetzung der Entschädigung beim Landesgericht rechtzeitig begehrt?
+    `ja` bis zum Ende der drei Monate, `nein` nach dem auf den Werktag verschobenen Ende, dazwischen `offen`. Vor dem 1. Jänner 2014,
+    vor der Rechtskraft und bei berührten COVID-Regeln nach dem Ende `offen`.
+    @key 20000068/p50/abs1/satz1
+    @key 20000068/p50/abs1/satz2
+    @key 20000068/p50/abs1/satz3
+    @key 20000068/p50/abs1/satz4 -/
+def anrufungRechtzeitig (rechtskraft angerufen : Datum) : Wertung :=
+  if Datum.lt rechtskraft anrufungAb || Datum.lt angerufen rechtskraft then offen
+  else if covidBeruehrt rechtskraft (anrufungsfristEnde rechtskraft) && Datum.lt (anrufungsfristEnde rechtskraft) angerufen then offen
+  else rechtzeitigMitOderOhneVerschiebung (anrufungsfristEnde rechtskraft) angerufen
+
+/-- **§ 18 Abs 1 Satz 4 EisbEG**: Gilt die Entschädigung aus dem Bescheid noch? Mit der Anrufung des Gerichts tritt sie außer Kraft,
+    ohne Anrufung nennt der Satz nichts Gegenteiliges (`offen`). -/
+def bescheidEntschaedigungGilt (gerichtAngerufen : Bool) : Wertung := if gerichtAngerufen then nein else offen
+
+/-- **§ 33 Satz 1 und 2 EisbEG**: Leistet der Zahlungspflichtige rechtzeitig? 14 Tage ab dem Beginn der Leistungsfrist (ungenützter
+    Ablauf der Anrufungsfrist, Rechtskraft der Gerichtsentscheidung oder Vergleich; der Tag ist Eingabe). -/
+def leistungRechtzeitig (beginn geleistet : Datum) : Wertung :=
+  if Datum.lt beginn anrufungAb then offen
+  else rechtzeitigMitOderOhneVerschiebung (Datum.plusTage beginn 14) geleistet
+
+/-- Beispiel: Rechtskraft Montag, 2. März 2026; drei Monate bis Dienstag, 2. Juni 2026. -/
+theorem anrufung_grenze_2026 :
+    anrufungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = ja ∧ anrufungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ = nein := by
+  decide +kernel
+
+/-- Ende am Sonntag, 14. Juni 2026: am Montag danach `offen`, am Dienstag `nein`. -/
+example : anrufungRechtzeitig ⟨2026, 3, 14⟩ ⟨2026, 6, 14⟩ = ja ∧ anrufungRechtzeitig ⟨2026, 3, 14⟩ ⟨2026, 6, 15⟩ = offen ∧
+    anrufungRechtzeitig ⟨2026, 3, 14⟩ ⟨2026, 6, 16⟩ = nein := by decide +kernel
+/-- Vor 2014 und vor der Rechtskraft nichts entschieden. -/
+example : anrufungRechtzeitig ⟨2013, 12, 31⟩ ⟨2014, 1, 2⟩ = offen ∧ anrufungRechtzeitig ⟨2014, 1, 1⟩ ⟨2014, 1, 2⟩ = ja ∧
+    anrufungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = offen ∧ anrufungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = ja := by decide +kernel
+/-- COVID 2020: Rechtskraft 3. Februar 2020, Ende 3. Mai 2020; danach `offen`. Rechtskraft 1. Mai 2020 ist nicht berührt. -/
+example : anrufungRechtzeitig ⟨2020, 2, 3⟩ ⟨2020, 6, 1⟩ = offen ∧ anrufungRechtzeitig ⟨2020, 5, 1⟩ ⟨2020, 8, 4⟩ = nein := by
+  decide +kernel
+/-- Beginn 22. Dezember 2019 (Ende 22. März 2020) ist berührt, 21. Dezember 2019 nicht. -/
+example : anrufungRechtzeitig ⟨2019, 12, 22⟩ ⟨2020, 6, 1⟩ = offen ∧ anrufungRechtzeitig ⟨2019, 12, 20⟩ ⟨2020, 6, 1⟩ = nein := by
+  decide +kernel
+example : bescheidEntschaedigungGilt true = nein ∧ bescheidEntschaedigungGilt false = offen := by decide
+example : leistungRechtzeitig ⟨2026, 6, 3⟩ ⟨2026, 6, 17⟩ = ja ∧ leistungRechtzeitig ⟨2026, 6, 3⟩ ⟨2026, 6, 18⟩ = nein ∧
+    leistungRechtzeitig ⟨2013, 12, 1⟩ ⟨2013, 12, 2⟩ = offen := by decide +kernel
 
 /-! ## § 51: Betretungsbewilligung -/
 
@@ -386,5 +474,10 @@ example : betretungEinvernehmenGewahrt true false = false := by decide
 example : betretungEinvernehmenGewahrt true true = true := by decide
 example : betretungEinvernehmenGewahrt false false = true := by decide
 example : nachbarrechtAusVorsorge = false := by decide
+
+/-- Ränder der COVID-Regeln (30. April und 22. März), Ende der Frist am Ende selbst und Beginn der Leistungsfrist am 1. Jänner 2014. -/
+example : anrufungRechtzeitig ⟨2020, 4, 30⟩ ⟨2020, 8, 4⟩ = offen ∧ anrufungRechtzeitig ⟨2020, 2, 3⟩ ⟨2020, 5, 3⟩ = ja ∧
+    leistungRechtzeitig ⟨2014, 1, 1⟩ ⟨2014, 1, 2⟩ = ja ∧ covidBeruehrt ⟨2020, 1, 1⟩ ⟨2020, 3, 22⟩ = true ∧
+    covidBeruehrt ⟨2020, 1, 1⟩ ⟨2020, 3, 21⟩ = false := by decide +kernel
 
 end AustrianLawLean.StmkStrG.Enteignungsverfahren
