@@ -32,7 +32,7 @@ wirksames Kontrollsystem einzurichten (VwGH 17. 6. 2013, 2010/11/0079, ECLI:AT:V
 ECLI:AT:VWGH:2014:2010110193.X05). Der jüngste (VwGH 12. 2. 2026, Ra 2025/11/0035, ECLI:AT:VWGH:2026:RA2025110035.L01) betrifft die
 Stechuhr als Messung der Arbeitszeit.
 Eine Aussage zu den Grenzen der heutigen §§ 3 und 4 ist darin nicht enthalten. Die Lesarten unten sind eigene
-Lesarten, keine Rechtsprechung. Strafen nach § 12 sind nicht modelliert.
+Lesarten, keine Rechtsprechung. Strafen nach § 12 stehen im Modul `Ausnahmen`.
 
 ## Geltungsbeginn
 
@@ -47,25 +47,14 @@ vor dem 1. 7. 2021 `none`.
 ## Nicht modelliert
 
 * § 3 Abs 4 (Durchrechnungszeitraum bis 26 Wochen; Z 2: bis 52 Wochen für § 4 Abs 4 Z 2 bei Ärzten und Apothekern aus objektiven
-  Gründen): nur die 26 Wochen sind modelliert.
-* § 3 Abs 4a (gerechtfertigte Abwesenheitszeiten im Durchrechnungszeitraum): Rechenregel, aber mit Wahl der Bezugsgröße (Diensteinteilung oder tatsächliche Zeiten), keine Eingabe dafür.
+  Gründen): nur die 26 Wochen sind modelliert. § 3 Abs 4a: siehe `Ausnahmen`.
 * § 4 Abs 1 bis 1c (verlängerte Dienste mit Betriebsvereinbarung und Schutzregeln, Benachteiligungsverbot): Verfahren und Wertung.
 * § 4 Abs 4a (ausgelaufene Ausnahmen für Ärzte und Apotheker bis 31. 12. 2020).
-* § 4 Abs 5 letzter Satz (eine durchgehende Arbeitszeit von mehr als 32 Stunden zählt als zwei verlängerte Dienste): Die Eingabe
-  `anzahl` muss das schon berücksichtigen.
 * § 4 Abs 6 (abweichender Wochenzeitraum durch Betriebsvereinbarung).
-* § 8 Abs 1 (außergewöhnliche und unvorhersehbare Fälle: §§ 3, 4, 6, 7 gelten nicht), Abs 2 (bestimmte Tätigkeiten im Bereich der
-  Landesverteidigung), Abs 3 bis 5 (Ausnahmen durch Betriebsvereinbarung, Anzeige, Verbot durch das Arbeitsinspektorat): Die Werte
-  25 Stunden, 72 Wochenstunden und die Zahl der verlängerten Dienste gelten nur ohne diese Ausnahmen.
-* § 1 Abs 2, 3 und 4 (Berufsgruppen, leitende Dienstnehmer, Jugendliche nach dem KJBG): Die Modelle gelten nur für
-  Dienstnehmer/innen im Geltungsbereich des § 1 Abs 1; das ist nicht eingegeben.
 * § 1 Abs 1 Z 11 und § 2 (Begriffe): die Eingaben in Minuten sind Arbeitszeit ohne Pausen.
-* § 5 (Überstunden, Zuschlag), § 7 Abs 2 (Verlängerung der Ruhezeit um vier Stunden innerhalb von zehn Kalendertagen): Die Frist wird
-  nicht gerechnet. § 7 Abs 3 ist nur als Lesart modelliert (`ruheNachVerlaengertemDienst`).
-* § 5a bis 5d (Nachtdienstnehmer mit eigener Begriffsbestimmung, Untersuchungen, Versetzung, Information).
-* § 6 Abs 3 (Verlängerung bei fehlender Pause); Abs 2 ist nur als Schwelle modelliert (`zweiPausenNoetig`).
-* § 7a (wöchentliche Ruhe und Feiertagsruhe nach dem ARG).
-* § 11 (Aufzeichnung), § 11b (Zustimmung und Widerruf), § 12 (Strafen), § 13 bis § 15 (Günstigkeit, Verweisungen, Inkrafttreten).
+* § 6 Abs 2 ist nur als Schwelle modelliert (`zweiPausenNoetig`), § 7 Abs 3 nur als Lesart (`ruheNachVerlaengertemDienst`).
+* §§ 5, 5a bis 5c, 6 Abs 3, 7 Abs 2, 7a, 8, 11b, 12 und die Zählung nach § 4 Abs 5 stehen im Modul `Ausnahmen`; dort auch, was
+  davon fehlt.
 
 ## Befunde
 

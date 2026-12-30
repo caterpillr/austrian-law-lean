@@ -29,7 +29,7 @@ Am 28. Dezember 2026 abgefragt: `ris.py judikatur --suchworte "Salzburg Heizungs
 
 * § 28 Abs 2 (Inhalt der Inspektion: Überdimensionierung über 50 %, Umwälzpumpe der Energieeffizienzklasse A bei Errichtung vor 1. Jänner 2013, elektronisch gesteuerte Wärmeverteilung) und die Gleichwertigkeit einer anderen Überprüfung („ist anzuerkennen“, Wertung).
 * § 28 Abs 4 (Eintrag in die Heizungsanlagendatenbank).
-* § 23 Abs 4 (Aufbewahrung der Ergebnisse für mindestens sechs Jahre bei Anlagen ab 1 MW) und die Überprüfungen der §§ 24 bis 27 (Fristen von zwei Jahren bis jährlich, Jahrestag und Verschiebung um drei Monate).
+* § 23 Abs 4 steht in `SbgHeizV.Errichtung`, die Überprüfungen der §§ 24 bis 27 in `SbgHeizV.Ueberpruefungen`.
 * § 38 Abs 3 (Stichjahr für Altanlagen): es nennt die §§ 25 und 26, nicht § 28; wie § 28 auf Altanlagen wirkt, ist offen.
 * Die Richtlinie (EU) 2018/844 selbst (Art 14 Abs 4 ist eine Anforderung an das Gebäudeautomationssystem, nicht geprüft).
 

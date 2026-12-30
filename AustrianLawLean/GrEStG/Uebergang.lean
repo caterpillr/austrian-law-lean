@@ -3,8 +3,8 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Grunderwerbsteuer: Übergangs- und Inkrafttretensrecht (§ 18, Art 1, Art 5 § 1, Art 79)
 
-Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0, Grunderwerbsteuergesetz 1987 (Gesetzesnummer `10004531`): § 18
-(`NOR40273550`), § 0 (`NOR30000020`, Kopfdokument), Art 1 (`NOR12160709`, BGBl. Nr. 682/1994), Art 5 § 1 (`NOR40144768`, BGBl. I Nr. 1/2013), Art 79 (`NOR40112944`,
+Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0, Grunderwerbsteuergesetz 1987 (Gesetzesnummer `10004531`): § 18
+(`NOR40282691`, seit 29. Dezember 2026), § 0 (`NOR30000020`, Kopfdokument), Art 1 (`NOR12160709`, BGBl. Nr. 682/1994), Art 5 § 1 (`NOR40144768`, BGBl. I Nr. 1/2013), Art 79 (`NOR40112944`,
 BGBl. I Nr. 135/2009).
 
 Zitate:
@@ -12,8 +12,10 @@ Zitate:
 * **§ 18 Abs 2 Satz 1 GrEStG:** „Auf vor dem 1. Juli 1987 verwirklichte Erwerbsvorgänge sind die bis zum Inkrafttreten dieses Gesetzes in Geltung stehenden gesetzlichen Vorschriften anzuwenden.“
 * **§ 18 Abs 2e Satz 2 GrEStG:** „Erwerbsvorgänge, für die die Steuerschuld im Jänner 2002 entsteht und für die von der Möglichkeit der Selbstberechnung Gebrauch gemacht wird, sind spätestens in die am 15. April 2002 vorzulegende Anmeldung aufzunehmen; wird von der Möglichkeit der Selbstberechnung nicht Gebrauch gemacht, so ist die Abgabenerklärung für diese Erwerbsvorgänge spätestens am 15. April 2002 elektronisch zu übermitteln.“
 * **§ 18 Abs 2m Satz 1 GrEStG:** „§ 3 Abs. 1 Z 2, 7, 8 und 9, § 4 Abs. 1 und Abs. 2 Z 1, 3 und 4, §§ 6 und 7 und § 8 Abs. 4 jeweils in der Fassung des Bundesgesetzes BGBl. I Nr. 36/2014 sind auf alle Erwerbsvorgänge anzuwenden, die nach dem 31. Mai 2014 verwirklicht werden oder für die die Steuerschuld oder ein Erhebungsgrund für die Steuer nach dem 31. Mai 2014 entsteht.“
-* **§ 18 Abs 2x GrEStG:** „§ 7 Abs. 3, § 10, § 11 samt Überschrift, § 12, § 13, § 15, § 16 samt Titel, jeweils in der Fassung des Bundesgesetzes BGBl. I Nr. 97/2025, treten mit 1. April 2026 in Kraft, wobei der Bundesminister für Finanzen ermächtigt wird, durch Verordnung das Inkrafttreten dieser Bestimmungen bis zum 1. Jänner 2027 zu verschieben“
-* **§ 18 Anm. 1 (RIS-Anmerkung):** „wird auf den 1. Jänner 2027 verschoben (vgl. § 1, BGBl. II Nr. 75/2026).“
+* **§ 18 Abs 2x GrEStG** (seit 29. Dezember 2026, BGBl. I Nr. 129/2026): „§ 7 Abs. 3, § 10, § 11 samt Überschrift, § 12, § 13, § 15, § 16 samt Titel, jeweils in der Fassung des Bundesgesetzes BGBl. I Nr. 97/2025, treten mit 1. Oktober 2027 in Kraft.“
+* **§ 18 Abs 2x GrEStG** (davor, `NOR40273550`): ‚… treten mit 1. April 2026 in Kraft‘, mit der Ermächtigung, das Inkrafttreten durch Verordnung bis zum 1. Jänner 2027 zu verschieben (verschoben durch BGBl. II Nr. 75/2026 § 1).
+* **§ 18 Abs 2y Satz 1 GrEStG:** „Mit 1. Oktober 2027 tritt § 13 Abs. 4 in der Fassung vor dem Bundesgesetz BGBl. I Nr. 97/2025 wieder in Kraft.“ (gerechnet in `GrEStG/Selbstberechnung.haftet`)
+* **§ 18 Abs 2y Satz 2 GrEStG:** „§ 18 Abs. 2x in der Fassung des Abgabenänderungsgesetzes 2026, BGBl. I Nr. 129/2026, tritt mit dem der Kundmachung folgenden Tag in Kraft.“ (kundgemacht am 28. Dezember 2026)
 * **§ 18 Abs 3 Satz 2 GrEStG:** „Soweit in diesem Bundesgesetz auf das Gerichtsgebührengesetz (GGG), BGBl. Nr. 501/1984, verwiesen wird, ist dieses in der jeweils geltenden Fassung anzuwenden.“
 * **Art 1 Z 6 Satz 1 und 2 (BGBl. Nr. 682/1994):** „Art I Z 1, 2, 4 und 5 ist auf Erwerbsvorgänge anzuwenden, die nach dem 30. Juni 1995 verwirklicht worden sind.“ und „Art I Z 3 ist anzuwenden, wenn das Ereignis, das den Anspruch auf Nichtfestsetzung oder Abänderung der Steuer begründet, nach dem 31. Dezember 1993 eingetreten ist.“
 * **Art 5 § 1 (BGBl. I Nr. 1/2013):** „Verordnungen zur Vollziehung dieses Bundesgesetzes können bereits von dem der Kundmachung dieses Bundesgesetzes folgenden Tag an erlassen werden.“ und „Die Verordnungen und Richtlinien dürfen jedoch nicht vor den durchzuführenden Gesetzesbestimmungen in Wirksamkeit gesetzt werden.“
@@ -37,14 +39,17 @@ die Verfahrensbestimmungen der §§ 10 bis 16 (Abs 2x Satz 3) an den Tag der Han
 ## Spannungen
 
 **Wortlautfragen:**
-* Abs 2x Satz 3 nennt für § 7 Abs 3 und §§ 10 bis 16 den 1. April 2026; verschoben (BGBl. II Nr. 75/2026 § 1) sind nur §§ 10 bis 13, 15 und 16,
-  die Aufhebung des § 7 Abs 3 wirkt seit 1. April 2026 (`Regel.jahresbetraege2026`). Abs 2x nennt für §§ 10 bis 16 nur ein Inkrafttreten, keine Anwendungsregel. `verfahrensfassung` folgt der Rechtsprechung zum Verfahrensrecht (Tag der Handlung).
-* § 15 Abs 1 in der Fassung ab 2027 verweist weiter auf die Bestätigung »gemäß § 11 Abs. 3«; in der neuen Fassung steht die Bestätigung in § 11 Abs 4 (Befund in
+* **§ 7 Abs 3 im Fenster 1. April bis 28. Dezember 2026:** Die Aufhebung wirkte seit 1. April 2026 (die Verordnung BGBl. II Nr. 75/2026 verschob nur §§ 10 bis 13, 15
+  und 16). Seit 29. Dezember 2026 nennt Abs 2x den 1. Oktober 2027, und das RIS führt § 7 wieder in der Fassung mit Abs 3 (`NOR40273538`). Eine Rückwirkung ordnet
+  Abs 2y nicht an; ob Anträge aus dem Fenster, die erst danach erledigt werden, Jahresbeträge bekommen, ist offen. Das Modell knüpft am Tag der
+  Erklärung an (`Regel.jahresbetraege2026`, `jahresbetraegeWieder`, `jahresbetraege2027`) und gibt für das Fenster `offen` (`GrEStG/Tarif.jahresbetrag`). Für §§ 10 bis 16 nennt Abs 2x nur ein Inkrafttreten, keine Anwendungsregel;
+  `verfahrensfassung` folgt der Rechtsprechung zum Verfahrensrecht (Tag der Handlung).
+* § 15 Abs 1 in der Fassung ab Oktober 2027 verweist weiter auf die Bestätigung »gemäß § 11 Abs. 3«; in der neuen Fassung steht die Bestätigung in § 11 Abs 4 (Befund in
   `GrEStG/Selbstberechnung`).
 
 ## Befunde
 
-* **Eine Funktion für das Verfahren (`verfahrensfassung_alt_nur_vor_2027`):** Alte Fassung genau dann, wenn die Handlung vor dem 1. Jänner 2027 liegt, unabhängig vom Tag der Steuerschuld.
+* **Eine Funktion für das Verfahren (`verfahrensfassung_alt_nur_vor_2027`):** Alte Fassung genau dann, wenn die Handlung vor dem 1. Oktober 2027 liegt, unabhängig vom Tag der Steuerschuld.
 * **Befreiung und Schuldner nach der Entstehung (`inkrafttreten_materiell_nach_entstehung`):** Ein Erwerb von 2019, erklärt 2020, fällt nicht unter die neue Befreiung des § 3 Abs 1 Z 4.
 * **Der Jänner 2002 hat eine eigene Frist (`jaenner_2002_frist`):** 15. April 2002 statt 15. März.
 * **Die Novelle 1994 knüpft zweifach an (`art_eins_beide_anknuepfungen`).**
@@ -152,10 +157,13 @@ inductive Regel where
   /-- Abs 2x Satz 1: § 4 Abs 4 und § 7 Abs 2 idF BGBl. I Nr. 97/2025, „mit dem der Kundmachung folgenden Tag“; das Datum steht nicht im Text,
       sondern als Inkrafttreten am Dokument `NOR40273537` (§ 4) im RIS. -/
   | novelle2025
-  /-- Abs 2x Satz 3: § 7 Abs 3 idF BGBl. I Nr. 97/2025 (aufgehoben) ab 1. April 2026. Die GV-Verfahrensverordnung (BGBl. II Nr. 75/2026 § 1)
-      verschiebt nur §§ 10 bis 13, 15 und 16, nicht § 7 Abs 3. -/
+  /-- Abs 2x Satz 3 in der Fassung vor BGBl. I Nr. 129/2026: § 7 Abs 3 war ab 1. April 2026 aufgehoben. -/
   | jahresbetraege2026
-  /-- Abs 2x Satz 3 und Anm. 1: §§ 10 bis 16 idF BGBl. I Nr. 97/2025, verschoben (nur Inkrafttreten). -/
+  /-- Abs 2y Satz 2: seit 29. Dezember 2026 ist die Aufhebung auf den 1. Oktober 2027 verschoben, § 7 Abs 3 gilt wieder. -/
+  | jahresbetraegeWieder
+  /-- Abs 2x Satz 3 in der Fassung BGBl. I Nr. 129/2026: § 7 Abs 3 ist ab 1. Oktober 2027 aufgehoben. -/
+  | jahresbetraege2027
+  /-- Abs 2x Satz 3: §§ 10 bis 16 idF BGBl. I Nr. 97/2025, in Kraft ab 1. Oktober 2027 (nur Inkrafttreten). -/
   | verfahren2027
   deriving DecidableEq, Repr
 
@@ -188,7 +196,9 @@ def stichtag : Regel → Datum
   | .schuldner2026 => ⟨2026, 1, 1⟩
   | .novelle2025 => ⟨2025, 12, 24⟩
   | .jahresbetraege2026 => ⟨2026, 4, 1⟩
-  | .verfahren2027 => ⟨2027, 1, 1⟩
+  | .jahresbetraegeWieder => ⟨2026, 12, 29⟩
+  | .jahresbetraege2027 => ⟨2027, 10, 1⟩
+  | .verfahren2027 => ⟨2027, 10, 1⟩
 
 /-- Woran die Regel anknüpft. -/
 def anknuepfung : Regel → Anknuepfung
@@ -199,7 +209,8 @@ def anknuepfung : Regel → Anknuepfung
   | .reform2014 | .landwirtschaft2015 => .verwirklichungOderSteuerschuld
   | .reform2016 => .verwirklichungOderTod
   | .erbschaft2008 | .befreiungZ7a2016 => .tod
-  | .verfahrensaenderung2011 | .organisationsreform2020 | .jahresbetraege2026 | .verfahren2027 => .inkrafttreten
+  | .verfahrensaenderung2011 | .organisationsreform2020 | .jahresbetraege2026 | .jahresbetraegeWieder | .jahresbetraege2027
+  | .verfahren2027 => .inkrafttreten
 
 /-- Die Ereignistage eines Falls; `none`: nicht angegeben oder nicht eingetreten. -/
 structure Fall where
@@ -222,7 +233,7 @@ private def oder (a b : Option Bool) : Option Bool :=
 /-- Gilt die neue Regel für diesen Fall? `none`: der maßgebliche Tag fehlt. Die Übergangsregeln des § 18; weitere Stichtage
     stehen an ihrem Tatbestand (`Steuerschuld.entstehung`, `Erklaerung.erklaerungsFrist`, `Rueckabwicklung.nichtfestsetzung`). §§ 10 bis 16 über
     `verfahrensfassung`.
-    @key 10004531/p18/abs1/satz1, 10004531/p18/abs2/satz1, 10004531/p18/abs2a, 10004531/p18/abs2b, 10004531/p18/abs2c, 10004531/p18/abs2d, 10004531/p18/abs2e/satz1, 10004531/p18/abs2f/satz1, 10004531/p18/abs2f/satz3, 10004531/p18/abs2h/satz1, 10004531/p18/abs2r, 10004531/p18/abs2i/satz1, 10004531/p18/abs2i/satz2, 10004531/p18/abs2l/satz2, 10004531/p18/abs2p/satz2, 10004531/p18/abs2s, 10004531/p18/abs2t/satz1, 10004531/p18/abs2t/z2, 10004531/p18/abs2j, 10004531/p18/abs2k, 10004531/p18/abs2l/satz1, 10004531/p18/abs2m/satz1, 10004531/p18/abs2n/satz1, 10004531/p18/abs2o, 10004531/p18/abs2p/satz1, 10004531/p18/abs2q, 10004531/p18/abs2u/satz1, 10004531/p18/abs2v, 10004531/p18/abs2w/satz1, 10004531/p18/abs2x/satz1, 10004531/p18/abs2x/satz2, 10004531/p18/abs2x/satz3, 10004531/p18/abs2e/satz3, 10004531/p18/abs2f/satz2, 10004531/p18/abs2h/satz2, 10004531/p18/abs2w/satz2 -/
+    @key 10004531/p18/abs1/satz1, 10004531/p18/abs2/satz1, 10004531/p18/abs2a, 10004531/p18/abs2b, 10004531/p18/abs2c, 10004531/p18/abs2d, 10004531/p18/abs2e/satz1, 10004531/p18/abs2f/satz1, 10004531/p18/abs2f/satz3, 10004531/p18/abs2h/satz1, 10004531/p18/abs2r, 10004531/p18/abs2i/satz1, 10004531/p18/abs2i/satz2, 10004531/p18/abs2l/satz2, 10004531/p18/abs2p/satz2, 10004531/p18/abs2s, 10004531/p18/abs2t/satz1, 10004531/p18/abs2t/z2, 10004531/p18/abs2j, 10004531/p18/abs2k, 10004531/p18/abs2l/satz1, 10004531/p18/abs2m/satz1, 10004531/p18/abs2n/satz1, 10004531/p18/abs2o, 10004531/p18/abs2p/satz1, 10004531/p18/abs2q, 10004531/p18/abs2u/satz1, 10004531/p18/abs2v, 10004531/p18/abs2w/satz1, 10004531/p18/abs2x/satz1, 10004531/p18/abs2x/satz2, 10004531/p18/abs2x/satz3, 10004531/p18/abs2y, 10004531/p18/abs2e/satz3, 10004531/p18/abs2f/satz2, 10004531/p18/abs2h/satz2, 10004531/p18/abs2w/satz2 -/
 def neu (r : Regel) (f : Fall) : Option Bool :=
   match anknuepfung r with
   | .verwirklichung => ab (stichtag r) f.verwirklicht
@@ -237,25 +248,25 @@ def neu (r : Regel) (f : Fall) : Option Bool :=
 
 /-- Die zwei Fassungen der §§ 10 bis 16. -/
 inductive Fassung where
-  /-- Fassungen vor BGBl. I Nr. 97/2025 (bis 31. Dezember 2026). -/
+  /-- Fassungen vor BGBl. I Nr. 97/2025 (bis 30. September 2027). -/
   | alt
-  /-- Fassungen nach BGBl. I Nr. 97/2025 (ab 1. Jänner 2027). -/
+  /-- Fassungen nach BGBl. I Nr. 97/2025 (ab 1. Oktober 2027). -/
   | neuAb2027
   deriving DecidableEq, Repr
 
-/-- § 18 Abs 2x mit Anm. 1: die Fassung der §§ 10 bis 16 nach dem Tag der Handlung (Folgerung aus VwGH Ra 2019/13/0111: Verfahrensrecht gilt ab
+/-- § 18 Abs 2x: die Fassung der §§ 10 bis 16 nach dem Tag der Handlung (Folgerung aus VwGH Ra 2019/13/0111: Verfahrensrecht gilt ab
     seinem Inkrafttreten auch für frühere Vorgänge). Entschieden über `neu .verfahren2027`; der Tag der Steuerschuld spielt keine Rolle. -/
 def verfahrensfassung (handlung : Datum) : Fassung :=
   if neu .verfahren2027 ⟨none, none, none, none, some handlung⟩ = some true then .neuAb2027 else .alt
 
-/-- Befund: Die alte Fassung gilt genau dann, wenn die Handlung vor dem 1. Jänner 2027 liegt. -/
+/-- Befund: Die alte Fassung gilt genau dann, wenn die Handlung vor dem 1. Oktober 2027 liegt. -/
 theorem verfahrensfassung_alt_nur_vor_2027 (h : Datum) :
     verfahrensfassung h = .alt ↔ Datum.lt h (stichtag .verfahren2027) = true := by
   cases hh : Datum.lt h (stichtag .verfahren2027) <;> simp [verfahrensfassung, neu, anknuepfung, ab, hh]
 
 /-- Nicht-Leerheit zum Verfahren: beide Grenztage. -/
 theorem verfahrensfassung_beispiele :
-    verfahrensfassung ⟨2026, 12, 31⟩ = .alt ∧ verfahrensfassung ⟨2027, 1, 1⟩ = .neuAb2027 := by
+    verfahrensfassung ⟨2027, 9, 30⟩ = .alt ∧ verfahrensfassung ⟨2027, 10, 1⟩ = .neuAb2027 := by
   decide
 
 private def nurVerwirklicht (d : Datum) : Fall := ⟨some d, none, none, none, none⟩
@@ -278,8 +289,8 @@ theorem grestg_uebergang_grenztage :
     neu .reform2014 ⟨some ⟨2014, 5, 31⟩, some ⟨2014, 6, 1⟩, none, none, none⟩ = some true ∧
     neu .reform2014 ⟨some ⟨2014, 5, 31⟩, some ⟨2014, 5, 31⟩, none, none, none⟩ = some false ∧
     neu .reform2016 ⟨some ⟨2015, 12, 31⟩, none, none, some ⟨2016, 1, 1⟩, none⟩ = some true ∧
-    neu .verfahren2027 ⟨none, none, none, none, some ⟨2026, 12, 31⟩⟩ = some false ∧
-    neu .verfahren2027 ⟨none, none, none, none, some ⟨2027, 1, 1⟩⟩ = some true ∧
+    neu .verfahren2027 ⟨none, none, none, none, some ⟨2027, 9, 30⟩⟩ = some false ∧
+    neu .verfahren2027 ⟨none, none, none, none, some ⟨2027, 10, 1⟩⟩ = some true ∧
     neu .novelle2025 (nurSchuld ⟨2025, 12, 23⟩) = some false ∧ neu .novelle2025 (nurSchuld ⟨2025, 12, 24⟩) = some true ∧
     neu .jahresbetraege2026 ⟨none, none, none, none, some ⟨2026, 3, 31⟩⟩ = some false ∧
     neu .jahresbetraege2026 ⟨none, none, none, none, some ⟨2026, 4, 1⟩⟩ = some true ∧
@@ -494,7 +505,7 @@ theorem stichtage_laut_text :
     stichtag .reform2016 = ⟨2016, 1, 1⟩ ∧ stichtag .befreiungZ7a2016 = ⟨2016, 1, 1⟩ ∧ stichtag .gemeinnuetzigkeit2016 = ⟨2016, 1, 1⟩ ∧
     stichtag .befreiungZ4ab2020 = ⟨2020, 1, 1⟩ ∧ stichtag .jahressteuergesetz2018 = ⟨2018, 8, 15⟩ ∧ stichtag .organisationsreform2020 = ⟨2020, 7, 1⟩ ∧
     stichtag .abgabenaenderung2024 = ⟨2024, 1, 1⟩ ∧ stichtag .stiftungen2026 = ⟨2026, 1, 1⟩ ∧ stichtag .schuldner2026 = ⟨2026, 1, 1⟩ ∧
-    stichtag .novelle2025 = ⟨2025, 12, 24⟩ ∧ stichtag .jahresbetraege2026 = ⟨2026, 4, 1⟩ ∧ stichtag .verfahren2027 = ⟨2027, 1, 1⟩ := by
+    stichtag .novelle2025 = ⟨2025, 12, 24⟩ ∧ stichtag .jahresbetraege2026 = ⟨2026, 4, 1⟩ ∧ stichtag .verfahren2027 = ⟨2027, 10, 1⟩ := by
   decide
 
 /-- Grenzen der Wahlrechte und des offenen Falls: ein fehlender Tag entscheidet nicht, der Stichtag selbst ist kein alter Vorfall. -/
@@ -580,7 +591,7 @@ theorem strafbestimmung_beispiele :
     @nicht-modelliert 10004531/p18/abs2x/satz4: Verordnungen dürfen ab der Kundmachung erlassen werden; Verordnungsrecht.
     @nicht-modelliert 10004531/p18/abs2x/satz5: Frühester Anwendungstag der Verordnungen; Verordnungsrecht.
     @nicht-modelliert 10004531/p18/abs3: Verweisungen anderer Gesetze auf das GrEStG 1955 und dynamische Verweisung auf das GGG.
-    @nicht-modelliert 10004531/p18/abs4: Vollziehung und Anmerkung zur Verschiebung (verrechnet in `verfahrensfassung`).
+    @nicht-modelliert 10004531/p18/abs4: Vollziehung und Anmerkung zur Verschiebung (überholt durch Abs 2x in der Fassung BGBl. I Nr. 129/2026).
     @nicht-modelliert 10004531/p0: Kopfdokument ohne Rechtsfolge (Titel, Fundstellen, Vermerke). -/
 
 /-! @nicht-modelliert 10004531/art1/t1: Änderungsanordnung des Art I BGBl. Nr. 682/1994; gerechnet ist die Anwendungsregel in Z 6.

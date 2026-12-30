@@ -70,9 +70,10 @@ Ausnahme für 20 % je Person vor (siehe unten).
 
 * Die Ausnahme von der Kürzung nach § 8 letzter Satz („20 % des Netto-Ausgleichszulagenrichtsatzes für
   Alleinstehende pro Person sind von der anteiligen Kürzung ausgenommen“): Das Modell kürzt strenger.
-* Die Kürzung um 50 % bei fehlender Glaubhaftmachung (§ 7 Abs 4a), stationäre Einrichtungen (§ 7 Abs 7),
-  Begriff der Haushaltsgemeinschaft (§ 7 Abs 5 und 6), Wohnaufwand nur teilweise (§ 7 Abs 9 Satz 2 ff),
-  Zusatzleistungen für Härtefälle (§ 9), Einsatz der Arbeitskraft (§ 12), Pflichten und Sanktionen.
+* Stationäre Einrichtungen (§ 7 Abs 7), Begriff der Haushaltsgemeinschaft (§ 7 Abs 5 und 6), Wohnaufwand nur
+  teilweise (§ 7 Abs 9 Satz 2 ff), Zusatzleistungen für Härtefälle (§ 9). Die Kürzung um 50 % bei fehlender
+  Glaubhaftmachung (§ 7 Abs 4a) steht in `SOHAG/Sanktionen.lean`, der Einsatz der Arbeitskraft (§ 12) in
+  `SOHAG/Arbeitskraft.lean`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

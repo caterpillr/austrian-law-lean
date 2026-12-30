@@ -45,7 +45,7 @@ Bleibt die Einbringung steuerneutral, bei welcher Anmeldung wäre sie es nicht m
 ## Verwendete Normen
 
 RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten Modulen: Umgründungssteuergesetz § 9 (`NOR40241741`, ab 1. Jänner 2028 `NOR40279852`), § 12 (`NOR40254340`), § 13 (`NOR40254341`), § 19 (`NOR40254344`),
-§ 23 (`NOR40072175`), § 32 (`NOR40254346`), § 37 (`NOR40254350`); Umwandlungsgesetz § 2 (`NOR40254320`); GrEStG § 4 (`NOR40273537`), § 7 (`NOR40273540`).
+§ 23 (`NOR40072175`), § 32 (`NOR40254346`), § 37 (`NOR40254350`); Umwandlungsgesetz § 2 (`NOR40254320`); GrEStG § 4 (`NOR40273537`), § 7 (`NOR40273538`).
 
 ## Nicht modelliert
 

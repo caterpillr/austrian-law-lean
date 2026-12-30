@@ -1,0 +1,3 @@
+## Wohnen
+
+* **Oberösterreich, neue Heizung:** Lassen Sie eine neu errichtete oder wesentlich geänderte Heizungsanlage vor der ersten Inbetriebnahme überprüfen, auch wenn sie nicht anzeigepflichtig ist. Das gilt nicht für elektrische Widerstandsheizungen, die nicht die Hauptheizung sind. In Betrieb gehen darf sie erst mit Abnahmebefund oder vorläufiger Bestätigung, am Erdgasnetz erst mit positivem Befund (davor nur Probebetrieb). Neu prüfen müssen Sie auch nach mehr als einem Jahr Stillstand, bei Festbrennstoffen unter 50 kW nach mehr als drei Jahren ([§ 22 Oö. LuftEG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40026796/LOO40026796.html) · [Modell](AustrianLawLean/OoeLuftEG/Abnahme.lean)).

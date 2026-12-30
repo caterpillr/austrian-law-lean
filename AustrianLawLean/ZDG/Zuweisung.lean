@@ -1,12 +1,14 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.ZDG.Verlaengerung
 
 /-!
 # Zuweisung zum Zivildienst: Fristen und Hindernisse (§§ 8, 9, 12, 12a, 22 Abs 1a, 56 Abs 2 ZDG)
 
-Fassung: RIS, geltende Fassung am 24. Dezember 2026, CC BY 4.0, Gesetzesnummer `10005603`. ZDG § 8 (`NOR40263250`), § 9 (`NOR40122079`),
-§ 12 (`NOR40122080`), § 12a (`NOR40068156`), § 22 (`NOR40263253`), § 56 (`NOR40068481`).
+Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0, Gesetzesnummer `10005603`. ZDG § 8 (`NOR40282452`), § 9 (`NOR40282453`),
+§ 12 (`NOR40282454`), § 12a (`NOR40282455`), § 22 (`NOR40282459`), § 56 (`NOR40068481`). Zum Vergleich: § 12a Abs 1 in der bis 28. Dezember
+2026 geltenden Fassung (`NOR40068156`, aufgehoben durch BGBl. I Nr. 126/2026; zum Inkrafttreten siehe `ZDG.Verlaengerung`).
 
 Zitate:
 * **§ 8 Abs 2 ZDG:** „Zivildienstpflichtige, die zum ordentlichen Zivildienst zugewiesen werden sollen, haben einen Anspruch darauf, dass der
@@ -26,7 +28,7 @@ Zitate:
   Anhaltung,“ und Z 2 „Zivildienstpflichtige, die, erforderlichenfalls nach der Feststellung des gemäß § 19 Abs. 2 zuständigen Amtsarztes
   geistig oder körperlich zu jedem Zivildienst dauernd oder vorübergehend unfähig sind und bei denen die Herstellung der Dienstfähigkeit in
   absehbarer Zeit nicht zu erwarten ist, für die Dauer der Dienstunfähigkeit.“
-* **§ 12a Abs 1 ZDG:** „Zivildienstpflichtige sind zur Leistung des ordentlichen Zivildienstes nicht mehr heranzuziehen, wenn sie im Ausland
+* **§ 12a Abs 1 ZDG (bis 28. Dezember 2026):** „Zivildienstpflichtige sind zur Leistung des ordentlichen Zivildienstes nicht mehr heranzuziehen, wenn sie im Ausland
   mindestens zwei Jahre Entwicklungshilfedienst im Sinne des Entwicklungshelfergesetzes, BGBl. Nr. 574/1983, geleistet haben und ihnen dies von
   dem für Angelegenheiten der Entwicklungszusammenarbeit zuständigen Bundesminister bestätigt wird.“ **Abs 2:** „Zivildienstpflichtige, die
   neben der österreichischen Staatsbürgerschaft auch die Staatsangehörigkeit eines anderen Staates besitzen und in dem anderen Staat ihren
@@ -69,6 +71,8 @@ Abgefragt beim VwGH (nur Rechtssätze): „ZDG 1986 §8“ (16 Treffer), „§9�
 
 ## Befunde
 
+* **Entwicklungshilfedienst befreit nicht mehr (`nichtMehrHeranzuziehen`).** § 12a Abs 1 ist aufgehoben. Ob jemand, der die zwei Jahre samt
+  Bestätigung schon vorher geleistet hat, befreit bleibt, sagt der Text nicht: das Ergebnis ist dann `none`.
 * **Sechs Wochen, rückwärts gerechnet (`genehmigung_offen_nur_am_freien_tag`).** Der letzte Tag der Frist liegt 42 Tage vor dem Dienstantritt.
   Fällt er auf einen freien Tag, ist zwischen dem vorangehenden Arbeitstag und ihm offen, ob die Genehmigung noch rechtzeitig ist (Lesart: der
   Text ordnet weder eine Vor- noch eine Nachverlegung an).
@@ -77,7 +81,8 @@ Abgefragt beim VwGH (nur Rechtssätze): „ZDG 1986 §8“ (16 Treffer), „§9�
 
 ## Nicht modelliert
 
-* § 8 Abs 1 und Abs 3 Satz 2 bis 7, § 8a: Auswahl der Einrichtung, Bedarfsanmeldung; § 9 Abs 1 (Fähigkeiten, Gutachten), § 10 Abs 3 und 4 (Zuweisung
+* § 8 Abs 1 und Abs 3 Satz 2 bis 7, § 8a: Auswahl der Einrichtung, Bedarfsanmeldung; § 9 Abs 1 (Fähigkeiten, Gutachten; seit BGBl. I Nr. 126/2026 auch Weitergabe an
+  Führerschein- und Waffenbehörde und Pflicht zur Untersuchung), § 8 Abs 1 (bevorzugte Zuweisung, Ermessen), § 12 letzter Satz (Beschwerde), § 10 Abs 3 und 4 (Zuweisung
   ‚möglichst innerhalb von sechs Monaten‘ und Pflicht der Bundesregierung zu genügend Plätzen: kein Anspruch und keine Rechtsfolge im Text,
   siehe `ZDG.Dauer`), § 11 (Inhalt des Bescheids).
 * Die Fiktion des § 22 Abs 1a Satz 2 (keine gesonderte Feststellung der nicht einrechenbaren Zeit).
@@ -315,12 +320,15 @@ def ausgeschlossen (h : Hindernisse) : Wertung :=
 
 /-- § 12a Abs 1 und 2: Ist der Pflichtige am Tag `stichtag` zum ordentlichen Zivildienst **nicht mehr** heranzuziehen? Zwei Jahre
     Entwicklungshilfedienst mit Bestätigung, oder Doppelstaatsbürger mit abgeleistetem Dienst im anderen Staat. Zwischenstaatliche
-    Vereinbarungen bleiben unberührt. Vor dem 1. Jänner 2006 `none` (andere Regel, `NOR12063477`).
-    @key 10005603/p12a/abs1
+    Vereinbarungen bleiben unberührt. Vor dem 1. Jänner 2006 `none` (andere Regel, `NOR12063477`). Seit 29. Dezember 2026 gibt es Abs 1
+    nicht mehr; wer nur dessen Voraussetzungen erfüllt, erhält `none` (Übergang nicht geregelt).
     @key 10005603/p12a/abs2 -/
 def nichtMehrHeranzuziehen (stichtag : Datum) (h : Hindernisse) : Option Bool :=
+  let abs1 := decide (24 ≤ h.entwicklungshilfeMonate) && h.ministerBestaetigung
+  let abs2 := h.zweiteStaatsangehoerigkeit && h.dienstImAnderenStaat
   if Datum.lt stichtag ⟨2006, 1, 1⟩ then none
-  else some ((decide (24 ≤ h.entwicklungshilfeMonate) && h.ministerBestaetigung) || (h.zweiteStaatsangehoerigkeit && h.dienstImAnderenStaat))
+  else if Datum.lt stichtag Verlaengerung.abNovelle2026 then some (abs1 || abs2)
+  else if abs2 then some true else if abs1 then none else some false
 
 /-- Muster: kein Hindernis. -/
 def musterHindernisse : Hindernisse :=
@@ -328,19 +336,22 @@ def musterHindernisse : Hindernisse :=
     ministerBestaetigung := false, zweiteStaatsangehoerigkeit := false, dienstImAnderenStaat := false }
 
 /-- Beispiele: ohne Umstände weder ausgeschlossen noch befreit; in Haft ausgeschlossen; dienstunfähig mit offener Prognose offen; 24 Monate mit
-    Bestätigung befreit, 23 nicht, ohne Bestätigung nicht; die Staatsangehörigkeit allein genügt nicht. -/
+    Bestätigung befreit (vor dem 29. Dezember 2026), 23 nicht, ohne Bestätigung nicht; die Staatsangehörigkeit allein genügt nicht. -/
 example :
     ausgeschlossen musterHindernisse = .nein ∧
     ausgeschlossen { musterHindernisse with angehalten := true } = .ja ∧
     ausgeschlossen { musterHindernisse with strafaufschub := true } = .ja ∧
     ausgeschlossen { musterHindernisse with dienstunfaehig := true, keineBaldigeHerstellung := .offen } = .offen ∧
     ausgeschlossen { musterHindernisse with dienstunfaehig := true, keineBaldigeHerstellung := .ja } = .ja ∧
-    nichtMehrHeranzuziehen ⟨2027, 3, 1⟩ { musterHindernisse with entwicklungshilfeMonate := 24, ministerBestaetigung := true } = some true ∧
-    nichtMehrHeranzuziehen ⟨2027, 3, 1⟩ { musterHindernisse with entwicklungshilfeMonate := 23, ministerBestaetigung := true } = some false ∧
-    nichtMehrHeranzuziehen ⟨2027, 3, 1⟩ { musterHindernisse with entwicklungshilfeMonate := 24 } = some false ∧
+    nichtMehrHeranzuziehen ⟨2026, 3, 1⟩ { musterHindernisse with entwicklungshilfeMonate := 24, ministerBestaetigung := true } = some true ∧
+    nichtMehrHeranzuziehen ⟨2026, 3, 1⟩ { musterHindernisse with entwicklungshilfeMonate := 23, ministerBestaetigung := true } = some false ∧
+    nichtMehrHeranzuziehen ⟨2026, 3, 1⟩ { musterHindernisse with entwicklungshilfeMonate := 24 } = some false ∧
     nichtMehrHeranzuziehen ⟨2027, 3, 1⟩ { musterHindernisse with zweiteStaatsangehoerigkeit := true } = some false ∧
     nichtMehrHeranzuziehen ⟨2027, 3, 1⟩ { musterHindernisse with zweiteStaatsangehoerigkeit := true, dienstImAnderenStaat := true } = some true
-    ∧ nichtMehrHeranzuziehen ⟨2005, 12, 31⟩ musterHindernisse = none ∧ nichtMehrHeranzuziehen ⟨2006, 1, 1⟩ musterHindernisse = some false := by
+    ∧ nichtMehrHeranzuziehen ⟨2005, 12, 31⟩ musterHindernisse = none ∧ nichtMehrHeranzuziehen ⟨2006, 1, 1⟩ musterHindernisse = some false ∧
+    nichtMehrHeranzuziehen ⟨2026, 12, 29⟩ { musterHindernisse with entwicklungshilfeMonate := 24, ministerBestaetigung := true } = none ∧
+    nichtMehrHeranzuziehen ⟨2026, 12, 28⟩ { musterHindernisse with entwicklungshilfeMonate := 24, ministerBestaetigung := true } = some true ∧
+    nichtMehrHeranzuziehen ⟨2027, 3, 1⟩ musterHindernisse = some false := by
   decide +kernel
 
 /-! ## Nichtantritt: Behebung des Bescheids (§ 22 Abs 1a) -/
@@ -354,7 +365,9 @@ def abNichtantritt : Datum := ⟨2010, 11, 1⟩
     Abs 2 AVG): dazwischen `offen`. `keinHindernis` ist die Wertung, dass keine Krankheit, Beeinträchtigung oder sonstiges begründetes
     Hindernis vorliegt. Vor dem 1. November 2010 `none`.
     @key 10005603/p22/abs1a/satz1
-    @nicht-modelliert 10005603/p22/abs1: Pflicht zum Antritt; die Folge des Nichtantritts steht in Abs 1a und in den §§ 60 und 63.
+    @nicht-modelliert 10005603/p12a/t1: Abs 1 ist aufgehoben (BGBl. I Nr. 126/2026); für die Zeit davor siehe die Funktion zum Stichtag.
+    @nicht-modelliert 10005603/p22/abs6: Nachweisfristen beim Freiwilligendienst, siehe `ZDG.Freiwilligendienst.nachweisRechtzeitig`.
+    @nicht-modelliert 10005603/p22/abs1: Pflicht zum Antritt; die Folge des Nichtantritts steht in Abs 1a und in § 60 (bis 28. Dezember 2026 auch § 63).
     @nicht-modelliert 10005603/p22/abs1a/satz2: Verfahrensregel zur Feststellung nicht einrechenbarer Zeiten.
     @nicht-modelliert 10005603/p22/abs2/satz1-2: Allgemeine Dienstpflichten; die Grenze der Weisung steht in `ZDG.Strafen` (§ 22 Abs 2 Satz 3, § 64).
     @nicht-modelliert 10005603/p22/abs3: Schulungspflicht ‚soweit nötig‘.

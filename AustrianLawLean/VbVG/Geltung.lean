@@ -5,8 +5,8 @@ import AustrianLawLean.StGB.Geltungsbereich
 /-!
 # Inkrafttreten, Fassungen und Übergang (§§ 28 bis 31, Art. 24 VbVG)
 
-Fassung: RIS, geltende Fassung am 24. Dezember 2026. Verbandsverantwortlichkeitsgesetz (Gesetzesnummer `20004425`): § 28
-(`NOR40254277`), § 29 (`NOR40071360`), § 30 (`NOR40071361`), § 31 (`NOR40270752`), Art. 24 (`NOR40095500`).
+Fassung: RIS, geltende Fassung am 30. Dezember 2026. Verbandsverantwortlichkeitsgesetz (Gesetzesnummer `20004425`): § 28
+(`NOR40283201`), § 29 (`NOR40071360`), § 30 (`NOR40071361`), § 31 (`NOR40270752`), Art. 24 (`NOR40095500`).
 
 Zitate:
 * **§ 28 VbVG:**
@@ -14,6 +14,7 @@ Zitate:
   * § 28 Abs 2 VbVG: „Die Bestimmungen der §§ 1 Abs. 2, 13 Abs. 2, 14 Abs. 3, 15 Abs. 1 und 2, 16 Abs. 1, 17 Abs. 1, 19 Abs. 1 und 2, 20, 21 Abs. 2, 23, 25 und 26 Abs. 1 und 2 in der Fassung des Bundesgesetzes BGBl. I Nr. 112/2007 treten mit 1. Jänner 2008 in Kraft.“
   * § 28 Abs 3 VbVG: „§ 27 Abs. 1 in der Fassung des Bundesgesetzes BGBl. I Nr. 26/2016 tritt mit 1. August 2016 in Kraft.“
   * § 28 Abs 4 VbVG: „§ 4 Abs. 4 in der Fassung des Bundesgesetzes BGBl. I Nr. 100/2023 tritt mit 1. September 2023 in Kraft.“
+  * § 28 Abs 5 VbVG: „§ 4 Abs. 3 und 4, § 4a sowie § 4b samt Überschriften in der Fassung des Bundesgesetzes BGBl. I Nr. 109/2026 treten mit dem der Kundmachung folgenden Tag in Kraft.“ (Ausgegeben am 23. Dezember 2026, also seit 24. Dezember 2026.)
 * **§ 29 VbVG:**
   * § 29 Abs 1 VbVG: „Verweisungen in diesem Gesetz auf andere Rechtsvorschriften des Bundes sind als Verweisungen auf die jeweils geltende Fassung zu verstehen.“
   * § 29 Abs 2 Satz 1 VbVG: „Soweit in diesem Gesetz personenbezogene Bezeichnungen nur in männlicher Form angeführt sind, beziehen sie sich auf Frauen und Männer in gleicher Weise.“
@@ -47,7 +48,7 @@ Abgefragt am 24. Dezember 2026 (Rechtssätze zur Norm): § 28 0 Treffer, § 29 0
   Strafbestimmung angenommen werden.
 
 **Annahmen:** Die Fassungsgrenzen folgen § 28: Stammgesetz seit 1. Jänner 2006, die Änderungen nach Abs 2 seit 1. Jänner 2008,
-§ 27 Abs 1 seit 1. August 2016, § 4 Abs 4 seit 1. September 2023. Vor 2006 gibt es das Gesetz nicht; für eine frühere Tat ist es
+§ 27 Abs 1 seit 1. August 2016, § 4 Abs 4 (früher die Tagessatzgrenzen, heute § 4b Abs 2) seit 1. September 2023, die zwei Modelle (§ 4 Abs 3 und 4, §§ 4a, 4b) seit 24. Dezember 2026. Vor 2006 gibt es das Gesetz nicht; für eine frühere Tat ist es
 nach § 12 Abs 1 VbVG mit §§ 1, 61 StGB nicht günstiger als das frühere Recht und gilt daher nicht.
 
 ## Nicht modelliert
@@ -73,15 +74,18 @@ inductive Teil where
   | bgbl26_2016
   /-- BGBl I 100/2023 (§ 28 Abs 4). -/
   | bgbl100_2023
+  /-- BGBl I 109/2026 (§ 28 Abs 5): §§ 4 Abs 3 und 4, 4a, 4b. -/
+  | bgbl109_2026
   deriving DecidableEq, Repr
 
 /-- § 28: der Tag, ab dem der Fassungsschritt gilt.
-    @key 20004425/p28/abs1, 20004425/p28/abs2, 20004425/p28/abs3, 20004425/p28/abs4 -/
+    @key 20004425/p28/abs1, 20004425/p28/abs2, 20004425/p28/abs3, 20004425/p28/abs4, 20004425/p28/abs5 -/
 def ab : Teil → Datum
   | .stamm => ⟨2006, 1, 1⟩
   | .bgbl112_2007 => ⟨2008, 1, 1⟩
   | .bgbl26_2016 => ⟨2016, 8, 1⟩
   | .bgbl100_2023 => ⟨2023, 9, 1⟩
+  | .bgbl109_2026 => ⟨2026, 12, 24⟩
 
 /-- Gilt der Fassungsschritt am Tag? -/
 def gilt (f : Teil) (tag : Datum) : Bool := Datum.le (ab f) tag
@@ -91,7 +95,8 @@ theorem vbvg_fassungsgrenzen :
     gilt .stamm ⟨2005, 12, 31⟩ = false ∧ gilt .stamm ⟨2006, 1, 1⟩ = true ∧
     gilt .bgbl112_2007 ⟨2007, 12, 31⟩ = false ∧ gilt .bgbl112_2007 ⟨2008, 1, 1⟩ = true ∧
     gilt .bgbl26_2016 ⟨2016, 7, 31⟩ = false ∧ gilt .bgbl26_2016 ⟨2016, 8, 1⟩ = true ∧
-    gilt .bgbl100_2023 ⟨2023, 8, 31⟩ = false ∧ gilt .bgbl100_2023 ⟨2023, 9, 1⟩ = true := by
+    gilt .bgbl100_2023 ⟨2023, 8, 31⟩ = false ∧ gilt .bgbl100_2023 ⟨2023, 9, 1⟩ = true ∧
+    gilt .bgbl109_2026 ⟨2026, 12, 23⟩ = false ∧ gilt .bgbl109_2026 ⟨2026, 12, 24⟩ = true := by
   decide
 
 /-- § 12 Abs 1 VbVG mit §§ 1 und 61 StGB: Kann der Verband wegen dieser Tat nach dem VbVG belangt werden? Vor dem 1. Jänner 2006

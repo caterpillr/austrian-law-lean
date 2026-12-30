@@ -1,7 +1,7 @@
-{"kurz": "GewO 1994", "gesetzesnummer": "10007517", "titel": "Gewerbeordnung 1994", "stand": "2026-12-21", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation BrKons, Fassung.FassungVom", "anzahl": 358,"eintraege":[
+{"kurz": "GewO 1994", "gesetzesnummer": "10007517", "titel": "Gewerbeordnung 1994", "stand": "2026-12-30", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation BrKons, Fassung.FassungVom", "anzahl": 358,"eintraege":[
 ["§ 0","NOR11007641","Norm","",[]],
 ["§ 1","NOR40204188","Paragraph","",[["g1","I. Hauptstück"],["g2","Allgemeine Bestimmungen"],["g1min","1. Geltungsbereich"]]],
-["§ 2","NOR40281307","Paragraph","",[]],
+["§ 2","NOR40282671","Paragraph","",[]],
 ["§ 3","NOR40140937","Paragraph","",[]],
 ["§ 4","NOR40032547","Paragraph","",[]],
 ["§ 5","NOR40194266","Paragraph","",[["g1","2. Einteilung der Gewerbe"]]],
@@ -340,7 +340,7 @@
 ["§ 379","NOR40212636","Paragraph","Anhängige Verfahren",[]],
 ["§ 380","NOR12082661","Paragraph","Anwendbarkeit der Bestimmungen dieses Bundesgesetzes",[]],
 ["§ 381","NOR40246242","Paragraph","",[["g1","2. Vollziehung"]]],
-["§ 382","NOR40281317","Paragraph","",[]],
+["§ 382","NOR40282672","Paragraph","",[]],
 ["Anl. 1","NOR40096391","Paragraph","",[["anlage","Anlage 1"],["g1","Richtlinien des Rates sowie des Europäischen Parlaments und des Rates der Europäischen Wirtschaftsgemeinschaft sowie der europäischen Kommission über die Verwirklichung der Niederlassungsfreiheit und des freien Dienstleistungsverkehrs"]]],
 ["Anl. 3","NOR40152952","Paragraph","",[["anlage","Anlage 3"],["anlage","(§ 2 Abs. 16, § 71b Z 1)"],["g1","IPPC-Anlagen"],["erll","Energiewirtschaft"],["erll","Herstellung und Verarbeitung von Metallen"],["erll","Mineralverarbeitende Industrie"],["erll","Chemische Industrie"],["erll","Abfallbehandlung"],["erll","Sonstige Industriezweige"]]],
 ["Anl. 4","NOR40152953","Paragraph","",[["anlage","Anlage 4"],["g1","Schadstoffe gemäß § 77a Abs. 2 Z 1 (Aufzählung in Frage kommender Einzelschadstoffe und Schadstoffgruppen; die Liste ist demonstrativ und nach den jeweiligen betrieblichen Bedingungen anzuwenden)"]]],

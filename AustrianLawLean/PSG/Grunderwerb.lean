@@ -4,7 +4,7 @@ import AustrianLawLean.GrEStG.Tarif
 # Widmung eines Grundstücks an eine Privatstiftung: Grunderwerbsteuer mit Stiftungseingangssteueräquivalent (GrEStG § 7 Abs 2)
 
 Fassung: RIS, geltende Fassung am 23. Dezember 2026, Grunderwerbsteuergesetz 1987 (Gesetzesnummer
-10004531). § 7 (`NOR40273540`); der Zuschlag je Fassung steht in `GrEStG/Tarif` (bis 2025 2,5 Prozent, seit 2026 3,5 Prozent; seit
+10004531). § 7 (`NOR40273538`); der Zuschlag je Fassung steht in `GrEStG/Tarif` (bis 2025 2,5 Prozent, seit 2026 3,5 Prozent; seit
 24. Dezember 2025 nur ohne Stiftungseingangssteuer).
 
 Zitate:
