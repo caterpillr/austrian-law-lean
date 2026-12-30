@@ -89,19 +89,25 @@ inductive Ergebnis where
   deriving DecidableEq, Repr
 
 /-- § 2 Abs 1 Satz 1: Die jährliche Förderung ist die Zahl der Wahlberechtigten zum Landtag mal dem Betrag von 11 Euro.
-Der Betrag wird in Cent übergeben (der Ausgangsbetrag des Gesetzes sind 1 100 Cent); die Valorisierung nach § 11 ist nicht gerechnet. -/
+Der Betrag wird in Cent übergeben (der Ausgangsbetrag des Gesetzes sind 1 100 Cent); die Valorisierung nach § 11 ist nicht gerechnet.
+@key 20001470/p2/abs1 -/
 def jahresbetragCent (satzCent wahlberechtigte : Nat) : Nat :=
   satzCent * wahlberechtigte
 
 /-- § 2 Abs 2: Der Betrag wird nach dem prozentuellen Anteil an den gültigen Stimmen aufgeteilt. Das Gesetz rundet dabei nicht:
-ein Anteil, der nicht glatt in Cent aufgeht, ist `offen`. Eine Partei mit mehr Stimmen als die Summe ist `unmoeglich`. -/
+ein Anteil, der nicht glatt in Cent aufgeht, ist `offen`. Eine Partei mit mehr Stimmen als die Summe ist `unmoeglich`.
+@key 20001470/p2/abs2 -/
 def anteilCent (betrag stimmen summe : Nat) : Ergebnis :=
   if summe = 0 ∨ summe < stimmen then .unmoeglich
   else if (betrag * stimmen) % summe = 0 then .cent ((betrag * stimmen) / summe)
   else .offen
 
 /-- § 2 Abs 3, außerhalb eines Wahljahres: Der Jahresbetrag wird in vier gleich großen Raten ausgezahlt. Geht er nicht durch vier, ist die Rate
-`offen`. Im Wahljahr gelten verschiedene Prozentanteile (§ 2 Abs 4). -/
+`offen`. Im Wahljahr gelten verschiedene Prozentanteile (§ 2 Abs 4).
+@key 20001470/p2/abs3/satz1
+@nicht-modelliert 20001470/p2/abs3/satz2: Überweisung auf das angegebene Konto; Zahlungsweg ohne Rechenregel
+@nicht-modelliert 20001470/p2/abs4: Prozentanteil der Raten vor und nach dem Wahltag; die Zuordnung der Raten zu den Wahlergebnissen fehlt
+@nicht-modelliert 20001470/p2/abs5: Rücklage ist zulässig; Befugnis ohne Betrag -/
 def rateCent (jahresbetrag : Nat) : Ergebnis :=
   if jahresbetrag % 4 = 0 then .cent (jahresbetrag / 4) else .offen
 
@@ -112,7 +118,13 @@ def hoechstsummeCent : Nat := 30000000
 def aussenHoechstCent : Nat := 10000000
 
 /-- § 4 Abs 1 Satz 1 (Schranken): Die Gesamtsumme und die Außenwerbung halten die beiden Grenzen ein.
-Ein Betrag genau an der Grenze ist eingehalten. -/
+Ein Betrag genau an der Grenze ist eingehalten.
+@key 20001470/p4/abs1/satz1
+@nicht-modelliert 20001470/p4/abs1/satz3: Zusammenrechnung mehrerer Parteien; die Summe ist Eingabe
+@nicht-modelliert 20001470/p4/abs1/satz4: Einrechnung der Personenkomitees; die Summe ist Eingabe
+@nicht-modelliert 20001470/p4/abs2: Liste der Wahlwerbungsaufwendungen und anteilige Einrechnung; die Summe ist Eingabe
+@nicht-modelliert 20001470/p4/abs3: Begriff des Personenkomitees
+@nicht-modelliert 20001470/p4/abs4: Beginn der öffentlichen Wahlwerbung ab dem Stichtag; das Datum der Wahl ist keine Eingabe -/
 abbrev grenzeEingehaltenMit (hoechst aussenHoechst gesamt aussen : Nat) : Prop :=
   gesamt ≤ hoechst ∧ aussen ≤ aussenHoechst
 
@@ -120,13 +132,16 @@ abbrev grenzeEingehaltenMit (hoechst aussenHoechst gesamt aussen : Nat) : Prop :
 abbrev grenzeEingehalten (gesamt aussen : Nat) : Prop :=
   grenzeEingehaltenMit hoechstsummeCent aussenHoechstCent gesamt aussen
 
-/-- § 4 Abs 1 Satz 3: Ausgaben eines Wahlwerbers für die auf seine Person abgestimmte Wahlwerbung bleiben bis zu 5 000 Euro außer Betracht.
-Die Funktion gibt den Teil zurück, der angerechnet wird (in Cent). -/
+/-- § 4 Abs 1 Satz 2: Ausgaben eines Wahlwerbers für die auf seine Person abgestimmte Wahlwerbung bleiben bis zu 5 000 Euro außer Betracht.
+Die Funktion gibt den Teil zurück, der angerechnet wird (in Cent).
+@key 20001470/p4/abs1/satz2 -/
 def personenAnrechenbarCent (ausgabe : Nat) : Nat :=
   ausgabe - min ausgabe 500000
 
 /-- § 11 Satz 2: Die valorisierten Beträge werden auf volle Euro gerundet; bis einschließlich 50 Cent ab, über 50 Cent auf.
-Eingabe und Ergebnis in Cent; Rohwerte mit Bruchteilen eines Cents sind nicht erfasst. Beispiel: 1 250 Cent ergibt 1 200 Cent, 1 251 Cent ergibt 1 300 Cent. -/
+Eingabe und Ergebnis in Cent; Rohwerte mit Bruchteilen eines Cents sind nicht erfasst. Beispiel: 1 250 Cent ergibt 1 200 Cent, 1 251 Cent ergibt 1 300 Cent.
+@key 20001470/p11/t1/satz2
+@nicht-modelliert 20001470/p11/t1/satz1: Valorisierung nach dem Index; der Index ist nicht Teil des Modells -/
 def valorisiertRundetCent (cent : Nat) : Nat :=
   (cent + 49) / 100 * 100
 
@@ -141,7 +156,7 @@ theorem valorisiert_ganze_euro (c : Nat) : valorisiertRundetCent c % 100 = 0 := 
   unfold valorisiertRundetCent
   omega
 
-/-- Art der Spende nach § 5 Abs 2 (zweiter bis vierter Satz). `beides` ist die Verbindung von neu antretend und nicht im Landtag vertreten:
+/-- Art der Spende nach § 5 Abs 2 (Satz 1 bis 3) und Abs 3. `beides` ist die Verbindung von neu antretend und nicht im Landtag vertreten:
 der Text nennt zwei Faktoren und keine Regel für ihr Zusammentreffen. -/
 inductive Spendenart where
   | gewoehnlich
@@ -154,7 +169,11 @@ inductive Spendenart where
 /-- § 5 Abs 2: Höchstbetrag je Spender und Kalenderjahr: `grund` (100 Euro in Cent) mal Faktor. Das Fünffache für neu antretende Parteien,
 das Doppelte für nicht im Landtag vertretene Parteien bei zweckgewidmeten Spenden (`nichtImLandtag`). `beides` ist offen.
 Annahme: `neuAntretend` gibt der Aufrufer an, wenn das Kalenderjahr der Spende das Wahljahr oder das Jahr davor ist.
-`mandatarOderMitglied` (§ 5 Abs 3: der Partei zuordenbarer Mandatar oder zuordenbares Mitglied) ist fest 1 000 Euro. -/
+`mandatarOderMitglied` (§ 5 Abs 3: der Partei zuordenbarer Mandatar oder zuordenbares Mitglied) ist fest 1 000 Euro.
+@key 20001470/p5/abs2
+@key 20001470/p5/abs3
+@nicht-modelliert 20001470/p5/abs1: Verweis auf § 6 PartG (Spendenverbote); nur der Höchstbetrag ist geprüft
+@nicht-modelliert 20001470/p5/abs4: ortsübliche Sachzuwendungen zählen nicht; die Summe ist Eingabe -/
 def spendenHoechstCent (grund : Nat) : Spendenart → Ergebnis
   | .gewoehnlich => .cent grund
   | .neuAntretend => .cent (5 * grund)

@@ -91,31 +91,42 @@ inductive Ergebnis where
   deriving DecidableEq, Repr
 
 /-- § 3 Abs 1: Der Jahresbetrag ist die Zahl der Wahlberechtigten zur letzten Landtagswahl mal dem Betrag. Der Betrag wird in Cent
-übergeben (12,70 Euro sind 1 270 Cent); die Wertsicherung nach § 11 Abs 2 ist nicht gerechnet. -/
+übergeben (12,70 Euro sind 1 270 Cent); die Wertsicherung nach § 11 Abs 2 ist nicht gerechnet.
+@key 20000209/p3/abs1/satz1 -/
 def jahresbetragCent (satzCent wahlberechtigte : Nat) : Nat :=
   satzCent * wahlberechtigte
 
-/-- § 3 Abs 2 Satz 1: Der Sockelbetrag ist die Zahl der Landtagsparteien mal 50 000 Euro (in Cent). -/
+/-- § 3 Abs 2 Satz 1: Der Sockelbetrag ist die Zahl der Landtagsparteien mal 50 000 Euro (in Cent).
+@key 20000209/p3/abs2/satz1 -/
 def sockelCent (parteien : Nat) : Nat :=
   parteien * 5000000
 
-/-- § 3 Abs 2 Satz 2: Der Sockel wird gleichmäßig auf alle Landtagsparteien verteilt, unabhängig von den Mandaten: je Partei 50 000 Euro. -/
+/-- § 3 Abs 2 Satz 2: Der Sockel wird gleichmäßig auf alle Landtagsparteien verteilt, unabhängig von den Mandaten: je Partei 50 000 Euro.
+@key 20000209/p3/abs2/satz2 -/
 def sockelJeParteiCent : Nat := 5000000
 
 /-- § 3 Abs 3 Satz 1: Der Steigerungsbetrag ist die Differenz zwischen Jahresbetrag und Sockelbetrag. Liegt der Jahresbetrag unter dem Sockel,
-schweigt der Text: `offen`. -/
+schweigt der Text: `offen`.
+@key 20000209/p3/abs3/satz1 -/
 def steigerungCent (gesamt sockel : Nat) : Ergebnis :=
   if sockel ≤ gesamt then .cent (gesamt - sockel) else .offen
 
 /-- § 3 Abs 3 Satz 2: Anteil am Steigerungsbetrag nach gültigen Stimmen. Das Gesetz rundet nicht: ein Anteil, der nicht glatt in Cent
-aufgeht, ist `offen`. Eine Partei mit mehr Stimmen als die Summe ist `unmoeglich`. -/
+aufgeht, ist `offen`. Eine Partei mit mehr Stimmen als die Summe ist `unmoeglich`.
+@key 20000209/p3/abs3/satz2 -/
 def anteilStimmenCent (betrag stimmen summe : Nat) : Ergebnis :=
   if summe = 0 ∨ summe < stimmen then .unmoeglich
   else if (betrag * stimmen) % summe = 0 then .cent ((betrag * stimmen) / summe)
   else .offen
 
 /-- § 12 Abs 1: Im Jänner kommt die Hälfte des Jahresbetrags des Vorjahres zur Auszahlung. Geht die Hälfte nicht glatt auf, ist sie `offen`.
-Für die Auszahlung zum 31. Jänner 2026 gilt die Ausnahme des § 17 Abs 9 (Multiplikator 12,70 Euro); diese Funktion gilt dafür nicht. -/
+Für die Auszahlung zum 31. Jänner 2026 gilt die Ausnahme des § 17 Abs 9 (Multiplikator 12,70 Euro); diese Funktion gilt dafür nicht.
+@key 20000209/p12/abs1/satz2
+@nicht-modelliert 20000209/p12/abs1/satz1: Fälligkeit der Halbjahresbeträge am 31. Jänner und 31. Juli; Termine ohne Rechnung
+@nicht-modelliert 20000209/p12/abs1/satz3: Wertsicherung bei der Auszahlung im Juli; der Index ist nicht Teil des Modells
+@nicht-modelliert 20000209/p12/abs1/satz4: Halbjahresbetrag ohne Vorjahresbetrag
+@nicht-modelliert 20000209/p12/abs1/satz5: Ausnahme für den 2. Abschnitt des 2. Teiles (Gemeinden), der nicht modelliert ist
+@nicht-modelliert 20000209/p12/abs2: Zahlung auf das im Antrag genannte Konto -/
 def januarBetragCent (vorjahrCent : Nat) : Ergebnis :=
   if vorjahrCent % 2 = 0 then .cent (vorjahrCent / 2) else .offen
 
@@ -143,7 +154,8 @@ theorem aufHundertEuro_nah (c n : Nat) (h : aufHundertEuro c = .cent n) :
         omega
 
 /-- § 13 (Lesart wie `aufHundertEuro`) für den genauen Bruch `zaehler / nenner` Cent: Rundung auf volle 100 Euro ohne vorheriges Runden
-auf Cent. Genau in der Mitte `offen`. -/
+auf Cent. Genau in der Mitte `offen`.
+@key 20000209/p13 -/
 def bruchAufHundertEuro (zaehler nenner : Nat) : Ergebnis :=
   if nenner = 0 then .unmoeglich
   else if 2 * (zaehler % (10000 * nenner)) < 10000 * nenner then .cent (zaehler / (10000 * nenner) * 10000)
@@ -151,7 +163,10 @@ def bruchAufHundertEuro (zaehler nenner : Nat) : Ergebnis :=
   else .cent ((zaehler / (10000 * nenner) + 1) * 10000)
 
 /-- § 3 Abs 2 bis 4 und § 13: der Jahresanteil einer Landtagspartei in Cent, mit Satz je Wahlberechtigtem, Zahl der Wahlberechtigten,
-Zahl der Landtagsparteien und Stimmen der Partei und aller Landtagsparteien. Gerundet wird die Summe aus Sockelanteil und Steigerungsanteil. -/
+Zahl der Landtagsparteien und Stimmen der Partei und aller Landtagsparteien. Gerundet wird die Summe aus Sockelanteil und Steigerungsanteil.
+@key 20000209/p3/abs1/satz2
+@nicht-modelliert 20000209/p3/abs4: Antragsberechtigung; der Anteil, auf den sie sich bezieht, ist hier gerechnet
+@nicht-modelliert 20000209/p3/abs5: Aufteilung des Halbjahresbetrags im Wahljahr; die Tage vor und nach der Wahl sind keine Eingabe -/
 def parteiJahresanteil (satzCent wahlber parteien stimmenPartei stimmenAlle : Nat) : Ergebnis :=
   if parteien = 0 then .unmoeglich else
   match steigerungCent (jahresbetragCent satzCent wahlber) (sockelCent parteien) with
@@ -161,7 +176,11 @@ def parteiJahresanteil (satzCent wahlber parteien stimmenPartei stimmenAlle : Na
   | e => e
 
 /-- § 15a Abs 1: Höchstbetrag für Wahlwerbung in Cent, je nach Wahl: eine Million Euro für die Landtagswahl, 400 000 Euro für die
-Gemeinderatswahl in Graz. -/
+Gemeinderatswahl in Graz.
+@key 20000209/p15a/abs1/satz1
+@nicht-modelliert 20000209/p15a/abs1/satz2: Zeitraum der Wahlwerbungsausgaben; die Summe ist Eingabe
+@nicht-modelliert 20000209/p15a/abs1/satz3: Zusammenrechnung mehrerer Parteien; die Summe ist Eingabe
+@nicht-modelliert 20000209/p15a/abs2: Liste der Wahlwerbungsausgaben; die Summe ist Eingabe -/
 inductive Wahl where
   | landtag
   | grazGemeinderat
@@ -172,7 +191,8 @@ def hoechstCent : Wahl → Nat
   | .grazGemeinderat => 40000000
 
 /-- § 15a Abs 1 Satz 4: Ausgaben einzelner Wahlwerber für die auf ihre Person abgestimmte Wahlwerbung bleiben außer Betracht: bis 2 500 Euro
-(Landtagswahl) und bis 1 500 Euro (Gemeinderatswahl in Graz). Angaben in Cent. -/
+(Landtagswahl) und bis 1 500 Euro (Gemeinderatswahl in Graz). Angaben in Cent.
+@key 20000209/p15a/abs1/satz4 -/
 def ausnahmeCent : Wahl → Nat
   | .landtag => 250000
   | .grazGemeinderat => 150000
@@ -196,7 +216,10 @@ inductive Busse where
   deriving DecidableEq, Repr
 
 /-- § 17a Abs 1: Bis zu 25 % über dem Höchstbetrag ist die Buße die Hälfte des Überschreitungsbetrags (Z 1); mehr als 25 % der ganze
-Überschreitungsbetrag (Z 2). Ein Betrag von genau 25 % ist noch „bis zu 25 %“ und gilt nach Z 1 (`u * 4 ≤ Höchstbetrag`). -/
+Überschreitungsbetrag (Z 2). Ein Betrag von genau 25 % ist noch „bis zu 25 %“ und gilt nach Z 1 (`u * 4 ≤ Höchstbetrag`).
+@key 20000209/p17a/abs1
+@nicht-modelliert 20000209/p17a/abs2: Abzug von der nächsten Förderung oder Vorschreibung; Einhebung ohne eigene Rechnung
+@nicht-modelliert 20000209/p17a/abs3: Verlust der Förderung bei fehlender Aufstellung; die Frist des § 15b ist nicht gerechnet -/
 def busse (w : Wahl) (ausgaben : Nat) : Busse :=
   if ausgaben ≤ hoechstCent w then .keine
   else if (ausgaben - hoechstCent w) * 4 ≤ hoechstCent w then
