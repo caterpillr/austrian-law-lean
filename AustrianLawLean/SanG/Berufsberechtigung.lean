@@ -25,7 +25,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Zitat
 
 Modelliert ist die Fassung vom 28. Dezember 2026. Abruf der Fassung vom 1. Jänner 2020 (RIS, `ris.py Sanitätergesetz § 14 --datum 2020-01-01`):
 § 14 Abs 2 lautet dort gleich, die Dokumentnummer ist eine andere (`NOR40027455`), weil § 14 Abs 4 (Pandemie) später kam und nicht
-modelliert ist. § 15 (`NOR40027456`) hat dieselbe Dokumentnummer wie heute, also unverändert. Die abweichenden Stichtage der Übergangsfälle (§§ 54, 55, 57, 58) stehen in `SanG.Uebergang`; `toleranzRechtzeitig` rechnet nur mit dem Stichtag nach § 15 Abs 1.
+modelliert ist. § 15 (`NOR40027456`) hat dieselbe Dokumentnummer wie heute, also unverändert. § 54 Abs 2 (abweichender Stichtag für Übergangsfälle) ist im Modell nicht umgesetzt.
 Das Gesetz trat am 1. Juli 2002 in Kraft (§ 64 Abs 1). Für eine Erlangung davor gibt `toleranzRechtzeitig` `offen`.
 
 **§ 64 Abs 9 Satz 3** (`NOR40253491`, in Kraft seit 1. Juli 2023): In die Fristen zur Aufrechterhaltung der Berufs- und Tätigkeitsberechtigungen wird der
@@ -58,8 +58,8 @@ Zeitraum vom 22. März 2020 bis zum 21. März 2021 nicht eingerechnet. Die Verl�
 
 ## Rechtsprechung
 
-Keine Entscheidung zu den hier modellierten Bestimmungen angeführt. Die Voraussetzung der Vertrauenswürdigkeit (§ 16) ist nicht
-modelliert. Abfragen am 28. 12. 2026 unter ‚SanG‘: VwGH 3 Rechtssätze, LVwG 12 Treffer, Justiz (§ 53) 0. Die Modelle sind aus dem
+Keine Entscheidung zu den hier modellierten Bestimmungen angeführt. Die Voraussetzung der Vertrauenswürdigkeit (§ 16) steht in
+`SanG.Ruhen`. Abfragen am 28. 12. 2026 unter ‚SanG‘: VwGH 3 Rechtssätze, LVwG 12 Treffer, Justiz (§ 53) 0. Die Modelle sind aus dem
 Wortlaut gebildet.
 
 ## Befunde
@@ -73,13 +73,15 @@ Wortlaut gebildet.
 * **§ 14 Abs 1 (ehrenamtlich, berufsmäßig, Soldaten und andere Sonderfälle), § 14 Abs 3 und 4 (Berufsmodul; Pandemie):** nicht modelliert.
 * **§ 15 Abs 3 (andere Stichtage durch die Einrichtung):** nicht modelliert, weil die Einvernehmensregel keine Zahl enthält. Ob der Stichtag
   nach § 15 Abs 1 gilt, ist eine Eingabe von `toleranzRechtzeitig`; sonst `offen`.
-* **§ 54 Abs 2, § 55 Abs 3, § 57 Abs 2 und § 58 Abs 3 (abweichende Stichtage):** `SanG.Uebergang` rechnet sie; `toleranzRechtzeitig` gibt bei
-  anderem Stichtag `offen`, wenn die Eingabe `stichtagNachAbs1` `false` ist.
-* **§§ 55 bis 59 (Übergangsberechtigungen):** in `SanG.Uebergang`, soweit dort genannt.
-* **§ 16 (Voraussetzungen), § 25 und § 26 (Entziehung, Ruhen, Erlöschen):** in `SanG.Ruhen`. Dort ist die Rechtzeitigkeit von
-  Fortbildung und Rezertifizierung eine Eingabe; die Toleranzfrist dieses Moduls wird nicht automatisch eingesetzt.
-* **§ 54 Abs 1 (Sanitätsgehilfen):** in `SanG.Uebergang`, auch die abweichenden Stichtage.
+* **§ 54 Abs 2 und § 55 Abs 3 (abweichende Stichtage für Sanitätsgehilfen):** nicht modelliert; `stichtag` gilt für diese Personen
+  nicht (sie haben einen eigenen Stichtag: Rezertifizierung bzw. In-Kraft-Treten).
+* **§ 57 Abs 2 und § 58 Abs 3 (eigene Stichtage), §§ 55 bis 59 (Übergangsberechtigungen):** nicht modelliert; `stichtag` gilt für diese
+  Personen nicht.
+* **§ 16 (Voraussetzungen: Handlungsfähigkeit, Eignung, Sprache, Vertrauenswürdigkeit):** nicht hier, siehe `SanG.Ruhen`.
+* **§ 54 Abs 1 (Sanitätsgehilfen mit Defibrillationsberechtigung):** nicht modelliert; nur der Stichtag des Absatzes 2 ist hier.
 * **§§ 17 bis 21 (Qualifikationsnachweis, EWR, Nostrifikation):** nicht modelliert.
+* **§ 25 und § 26 (Entziehung, Ruhen, Erlöschen):** nicht hier, siehe `SanG.Ruhen`. Ruhen nach § 26 Abs 1 Z 1 und 2 (Fortbildung oder
+  Rezertifizierung nicht rechtzeitig) hängt an derselben Frist, wie die Toleranzfrist; die Module verbinden beides nicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -121,7 +123,7 @@ def toleranzEndeNachPeriode (sticht : Datum) : Datum :=
 kein anderer Stichtag gilt (§ 15 Abs 3, § 54 Abs 2, § 55 Abs 3, § 57 Abs 2, § 58 Abs 3). `offen` ohne diese Bestätigung, bei Erlangung
 vor dem 1. Juli 2002 (§ 64 Abs 1) und bei einem Nachweis vor der Erlangung. Sonst `ja` bis zum strengen Ende (`toleranzEndeStreng`); danach
 `offen`, wenn die Erlangung bis zum 21. März 2021 liegt (§ 64 Abs 9 Satz 3, nicht berechnet) oder das späte Ende der Gegenlesart samt
-Verschiebung noch nicht vorbei ist; erst dann `nein`. `nein` sagt nichts über die Folge (§ 26: Ruhen, nicht modelliert). -/
+Verschiebung noch nicht vorbei ist; erst dann `nein`. `nein` sagt nichts über die Folge (§ 26: Ruhen, siehe `SanG.Ruhen`). -/
 def toleranzRechtzeitig (stichtagNachAbs1 : Bool) (erlangt t : Datum) : Wertung.Wertung :=
   if !stichtagNachAbs1 || Datum.lt erlangt ⟨2002, 7, 1⟩ || Datum.lt t erlangt then .offen
   else if Datum.le t (toleranzEndeStreng (stichtag erlangt)) then .ja

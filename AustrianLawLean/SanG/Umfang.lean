@@ -43,7 +43,8 @@ Fassung: RIS, Bundesrecht, Sanitätergesetz (SanG), Gesetzesnummer 20001744, Fas
 
 Modelliert ist die Fassung vom 30. Dezember 2026; die Stundenzahlen der §§ 32 bis 44 und die Kommission haben seit dem 1. Juli 2002 die
 genannten Dokumentnummern (§ 43 seit 22. März 2020 `NOR40221521`, Abs 2 davor `NOR40027484`, nicht verglichen; das Modell gilt für § 43 erst ab dem
-22. März 2020).
+22. März 2020). Die Funktionen ohne Tag (Ja-Nein-Prüfungen zu Verkürzung, Berufsmodul, Lehrsanitäter, Kommission) gelten für die heutige
+Fassung.
 
 ## Lesarten
 
@@ -56,18 +57,19 @@ genannten Dokumentnummern (§ 43 seit 22. März 2020 `NOR40221521`, Abs 2 davor 
 
 ## Rechtsprechung
 
-Abgefragt am 30. 12. 2026 unter ‚SanG‘: keine Entscheidung zu den Stundenzahlen und zur Prüfungskommission.
+Abgefragt am 30. 12. 2026 unter ‚SanG‘ (VwGH 3 Rechtssätze, LVwG 12 Treffer, davon 10 gezeigt, Justiz 0):
+keine Entscheidung zu den Stundenzahlen und zur Prüfungskommission.
 
 ## Befunde
 
 * **Die Summen des Gesetzes stimmen** (`stundensummen`): Modul 2 160 + 40 + 280 = 480, Venenzugang 10 + 40 = 50, Intubation 30 + 80 = 110.
 * **Zwei von drei Mitgliedern genügen nur, wenn alle geladen wurden und der Vorsitz (oder sein Stellvertreter) dabei ist**
-  (`ohne_vorsitz_nicht_beschlussfaehig`).
+  (`ohne_vorsitz_nicht_beschlussfaehig`, `ungeladen_nicht_beschlussfaehig`).
 
 ## Nicht modelliert
 
 * **§ 30 Abs 1 und 4 (Zusammensetzung, Beobachter), § 31 (Zeugnisse), § 33, § 37, § 34 Abs 2 und 3 (Fächer und Verordnung), § 45, § 46.**
-* **§ 47 Abs 1** (fachliche und pädagogische Eignung) ist nicht als eigene Funktion modelliert.
+* **§ 47 Abs 1** (fachliche und pädagogische Eignung) ist nicht modelliert; `lehrsanitaeterMindestens` prüft nur notwendige Bedingungen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -127,7 +129,7 @@ inductive Berufsmodul where
   deriving DecidableEq, Repr
 
 /-- § 44 Abs 1 und 2: `alle` = die Ausbildung umfasst die Inhalte des § 43 Abs 2, `haelfte` = mindestens die Hälfte.
-Wer keinem Gesundheitsberuf angehört, muss das ganze Berufsmodul machen. -/
+Wer keinem Gesundheitsberuf angehört, hat für die berufsmäßige Ausübung (§ 43 Abs 1) das ganze Berufsmodul zu machen. -/
 def berufsmodul (gesundheitsberuf : Bool) (alle haelfte : Wertung.Wertung) : Berufsmodul :=
   if !gesundheitsberuf then .ganz
   else if alle = .ja then .befreit
@@ -135,8 +137,9 @@ def berufsmodul (gesundheitsberuf : Bool) (alle haelfte : Wertung.Wertung) : Ber
   else if alle = .nein && haelfte = .nein then .ganz
   else .offen
 
-/-- § 47 Abs 2: Lehrsanitäter. `praxisMonate` = Praxis im Tätigkeitsbereich in Monaten. -/
-def lehrsanitaeter (ausbildungInDerStufe : Bool) (praxisMonate fortbildungStunden : Nat) : Bool :=
+/-- § 47 Abs 2: die Mindestvoraussetzungen für Lehrsanitäter; `true` heißt nicht, dass die Person geeignet ist
+(§ 47 Abs 1). `praxisMonate` = Praxis im Tätigkeitsbereich in Monaten. -/
+def lehrsanitaeterMindestens (ausbildungInDerStufe : Bool) (praxisMonate fortbildungStunden : Nat) : Bool :=
   ausbildungInDerStufe && decide (24 ≤ praxisMonate) && decide (40 ≤ fortbildungStunden)
 
 /-! ## Prüfungskommission (§ 30) -/
@@ -160,9 +163,10 @@ inductive Beschluss where
   deriving DecidableEq, Repr
 
 /-- § 30 Abs 3: einfache Mehrheit, bei Gleichstand die Stimme des Vorsitzes. `vorsitzJa` ist seine Stimme.
-Die Zahlen enthalten die Stimme des Vorsitzes; `none`, wenn dessen Stimme nicht gezählt sein kann. -/
+Die Zahlen enthalten die Stimme des Vorsitzes; `none`, wenn dessen Stimme nicht gezählt sein kann oder mehr als
+drei Stimmen gezählt werden (§ 30 Abs 1: drei Mitglieder). -/
 def abstimmen (ja nein : Nat) (vorsitzJa : Bool) : Option Beschluss :=
-  if (vorsitzJa && ja = 0) || (!vorsitzJa && nein = 0) then none
+  if (vorsitzJa && ja = 0) || (!vorsitzJa && nein = 0) || 3 < ja + nein then none
   else some <|
     if nein < ja then .angenommen
     else if ja < nein then .abgelehnt
@@ -202,10 +206,10 @@ example : berufsmodul true .nein .nein = .ganz := by decide
 example : berufsmodul true .offen .ja = .offen := by decide
 example : berufsmodul false .ja .ja = .ganz := by decide
 
-example : lehrsanitaeter true 24 40 = true := by decide
-example : lehrsanitaeter true 23 40 = false := by decide
-example : lehrsanitaeter true 24 39 = false := by decide
-example : lehrsanitaeter false 99 99 = false := by decide
+example : lehrsanitaeterMindestens true 24 40 = true := by decide
+example : lehrsanitaeterMindestens true 23 40 = false := by decide
+example : lehrsanitaeterMindestens true 24 39 = false := by decide
+example : lehrsanitaeterMindestens false 99 99 = false := by decide
 
 example : beschlussfaehig ⟨true, true, 1⟩ = some true := by decide
 example : beschlussfaehig ⟨true, true, 0⟩ = some false := by decide
@@ -216,6 +220,8 @@ example : abstimmen 1 1 false = some .abgelehnt := by decide
 example : abstimmen 2 1 false = some .angenommen := by decide
 example : abstimmen 1 2 true = some .abgelehnt := by decide
 example : abstimmen 0 2 true = none := by decide
+example : abstimmen 3 0 true = some .angenommen := by decide
+example : abstimmen 4 0 true = none := by decide
 
 /-! ## Sätze -/
 
@@ -234,12 +240,20 @@ theorem ohne_vorsitz_nicht_beschlussfaehig (g : Bool) (w : Nat) (h : w ≤ 2) :
 
 example : beschlussfaehig ⟨true, false, 2⟩ = some false := ohne_vorsitz_nicht_beschlussfaehig true 2 (by decide)
 
+/-- § 30 Abs 2 Z 1: Sind nicht alle geladen, ist die Kommission nicht beschlussfähig, gleich wer anwesend ist. -/
+theorem ungeladen_nicht_beschlussfaehig (v : Bool) (w : Nat) (h : w ≤ 2) :
+    beschlussfaehig ⟨false, v, w⟩ = some false := by
+  simp [beschlussfaehig, show ¬ 2 < w from by omega]
+
+example : beschlussfaehig ⟨false, true, 2⟩ = some false := ungeladen_nicht_beschlussfaehig true 2 (by decide)
+
 /-- § 30 Abs 3: Bei Stimmengleichheit geht es so aus, wie der Vorsitz gestimmt hat. -/
-theorem gleichstand_folgt_vorsitz (n : Nat) (h : 0 < n) (v : Bool) :
+theorem gleichstand_folgt_vorsitz (n : Nat) (h : 0 < n) (h2 : n + n ≤ 3) (v : Bool) :
     abstimmen n n v = some (if v then .angenommen else .abgelehnt) := by
   have hn : n ≠ 0 := by omega
-  cases v <;> simp [abstimmen, hn]
+  have h3 : ¬ 3 < n + n := by omega
+  cases v <;> simp [abstimmen, hn, h3]
 
-example : abstimmen 1 1 true = some .angenommen := gleichstand_folgt_vorsitz 1 (by decide) true
+example : abstimmen 1 1 true = some .angenommen := gleichstand_folgt_vorsitz 1 (by decide) (by decide) true
 
 end AustrianLawLean.SanG.Umfang

@@ -57,8 +57,8 @@ Fassung: RIS, Bundesrecht, Sanitätergesetz (SanG), Gesetzesnummer 20001744, Fas
 ## Rechtsprechung
 
 * **VwGH 25. 2. 2026, Ra 2024/11/0199** (ECLI:AT:VWGH:2026:RA2024110199.L01, zu § 16 Abs 1 Z 2 und Abs 2, § 25 Abs 1 SanG): »Der Tatbestand der "Vertrauenswürdigkeit" in § 16 Abs. 1 Z 2 und Abs. 2 SanG gleicht im Wesentlichen den genannten berufsrechtlichen Bestimmungen über die Vertrauenswürdigkeit«.
-* **LVwG Niederösterreich 18. 11. 2024, LVwG-AV-1141/001-2024** (ECLI:AT:LVWGNI:2024:LVwG.AV.1141.001.2024, zu §§ 16 und 25 SanG): »Es sind demnach insbesondere strafbare Handlungen bei der Ausübung des Berufes, aber auch sonstige Straftaten geeignet, die Vertrauenswürdigkeit zu erschüttern«.
-* Abfragen am 30. 12. 2026 unter ‚SanG‘ (VwGH 3 Rechtssätze, LVwG, Justiz 0): nichts zu § 26, § 50 und § 51.
+* **LVwG Niederösterreich 18. 11. 2024, LVwG-AV-1141/001-2024** (ECLI:AT:LVWGNI:2024:LVwG.AV.1141.001.2024, zu §§ 16 und 25 SanG): »Es sind demnach insbesondere strafbare Handlungen bei der Ausübung des Berufes, aber auch sonstige Straftaten geeignet, die Vertrauenswürdigkeit zu erschüttern, sofern sich darin ein Charakter manifestiert, der die Begehung strafbarer Handlungen bei der Ausübung des Berufes auch in Zukunft befürchten lässt«.
+* Abfragen am 30. 12. 2026 unter ‚SanG‘ (VwGH 3 Rechtssätze, LVwG 12 Treffer, davon 10 gezeigt, Justiz 0): nichts zu § 26, § 50 und § 51.
 
 ## Spannungen
 
@@ -69,7 +69,8 @@ Fassung: RIS, Bundesrecht, Sanitätergesetz (SanG), Gesetzesnummer 20001744, Fas
 Wiederholung bei der Tätigkeit zu befürchten ist.
 
 **Rechtsprechung:** LVwG Niederösterreich 18. 11. 2024, LVwG-AV-1141/001-2024: »Nach der stRsp des VwGH bedeutet Vertrauenswürdigkeit«, dass sich
-die Patienten auf die Erfüllung der Berufspflichten verlassen können; auch sonstige Straftaten können sie erschüttern.
+die Patienten auf die Erfüllung der Berufspflichten verlassen können; auch sonstige Straftaten können sie erschüttern, wenn sich darin ein Charakter
+zeigt, der solche Handlungen bei der Berufsausübung befürchten lässt.
 
 **Modell:** `vertrauenAbs2` prüft nur den Fall des Abs 2 und nennt sein Fehlen nicht „vertrauenswürdig“; die Gesamtbeurteilung ist eine
 Wertung (`entziehung`).
@@ -77,11 +78,12 @@ Wertung (`entziehung`).
 ## Befunde
 
 * **Vor dem siebten versäumten Zeitraum kann die Berechtigung wegen Fortbildungsstunden nicht erlöschen** (`erloschen_erst_ab_sieben`):
-  Sechs ganz versäumte Zeiträume ergeben 96 Stunden, erst 112 übersteigen 100.
+  Sechs ganz versäumte Zeiträume ergeben 96 Stunden, erst 112 übersteigen 100. Das gilt in der Lesart, dass je Zeitraum die zu
+  16 fehlenden Stunden summiert werden.
 
 ## Nicht modelliert
 
-* **§ 25 Abs 2 bis 7** (Ausweis, Verständigungen, IMI), außer dass die Wiedererteilung auf Antrag erfolgt.
+* **§ 25 Abs 2 bis 7** (Ausweis, Wiedererteilung auf Antrag, Verständigungen, IMI).
 * **§ 50 Abs 2 und 3, § 51 Abs 2, 4 und 6** (Bestätigung im Fortbildungspass, Ermöglichung der Überprüfung); **§ 51 Abs 3** ist die
   Überprüfung, auf die `intubationRuht` abstellt.
 * **Die Zeiträume selbst** (wann ein Zweijahreszeitraum beginnt und endet): siehe `SanG.Berufsberechtigung`.
@@ -158,12 +160,15 @@ def ruht (stichtag : Datum) (einsatzBeiPandemie : Bool) (g : Ruhensgruende) : Op
       (Wertung.Wertung.ofBool (!aus && (g.fortbildungVersaeumt || g.rezertifizierungNichtRechtzeitig)))
       g.eignungWeggefallen
 
-/-- § 26 Abs 2: Lebt die ruhende Berechtigung wieder auf? `nachgeholt` = im fehlenden Ausmaß nachgekommen (oder nichts
+/-- § 26 Abs 2 und 3: Lebt die ruhende Berechtigung wieder auf? Bei mehr als 100 nachzuholenden Stunden ist sie
+erloschen (Abs 3) und lebt nicht auf; die Ausnahme des Abs 4 betrifft nur den Pandemie-Einsatz bis 31. März 2021 und ist
+hier nicht berücksichtigt. `nachgeholt` = im fehlenden Ausmaß nachgekommen (oder nichts
 nachzuholen), `erfolgskontrolle` = durch die Einrichtung durchgeführt (nur nötig, wenn nachzuholen war). -/
 def lebtWiederAuf (nachzuholen : Nat) (nachgeholtStunden : Nat) (erfolgskontrolle rezertifiziert : Bool)
     (eignungGegeben : Wertung.Wertung) : Wertung.Wertung :=
   Wertung.Wertung.und
-    (Wertung.Wertung.ofBool ((nachzuholen = 0 || (decide (nachzuholen ≤ nachgeholtStunden) && erfolgskontrolle)) && rezertifiziert))
+    (Wertung.Wertung.ofBool (decide (nachzuholen ≤ 100) &&
+      (nachzuholen = 0 || (decide (nachzuholen ≤ nachgeholtStunden) && erfolgskontrolle)) && rezertifiziert))
     eignungGegeben
 
 /-- § 50 Abs 1: in einem Zweijahreszeitraum fehlende Stunden. -/
@@ -217,6 +222,8 @@ example : ruht ⟨2020, 3, 21⟩ true ⟨true, true, .nein⟩ = some .ja := by d
 example : ruht ⟨2021, 3, 31⟩ true ⟨true, true, .ja⟩ = some .ja := by decide
 
 example : lebtWiederAuf 16 16 true true .ja = .ja := by decide
+example : lebtWiederAuf 100 100 true true .ja = .ja := by decide
+example : lebtWiederAuf 101 101 true true .ja = .nein := by decide
 example : lebtWiederAuf 16 15 true true .ja = .nein := by decide
 example : lebtWiederAuf 16 16 false true .ja = .nein := by decide
 example : lebtWiederAuf 16 16 true false .ja = .nein := by decide

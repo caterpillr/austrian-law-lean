@@ -2,13 +2,13 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Sanitätergesetz: Was Sanitäter tun dürfen (§§ 9 bis 12, 14, 23, 43)
+# Sanitätergesetz: Tätigkeitsbereich und Aufsicht (§§ 9 bis 12, 23)
 
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Bundesrecht, Sanitätergesetz (SanG), Gesetzesnummer 20001744, Fassung vom 30. Dezember 2026
 (Abruf 30. 12. 2026): § 9 (`NOR40253490`), § 10 (`NOR40027451`), § 11 (`NOR40027452`), § 12 (`NOR40027453`),
-§ 14 (`NOR40221519`), § 23 (`NOR40027464`), § 43 (`NOR40221521`), § 64 (`NOR40253491`). Quelle aller Zitate:
+§ 23 (`NOR40027464`), § 64 (`NOR40253491`). Quelle aller Zitate:
 Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 * **§ 9 Abs 1 Z 1**: „die selbständige und eigenverantwortliche Versorgung und Betreuung kranker, verletzter und sonstiger hilfsbedürftiger
@@ -32,21 +32,15 @@ Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   ärztliche Versorgung zuständigen Vertreter der jeweiligen Einrichtung gemäß § 23 Abs. 1 und 2. eine entsprechende Anweisung eines
   anwesenden Arztes oder 3. sofern ein Arzt nicht anwesend ist, die vorangehende Verständigung des Notarztes oder die Veranlassung
   derselben.“
-* **§ 14 Abs 3**: „Die berufsmäßige Ausübung von Tätigkeiten des Sanitäters gemäß Abs. 1 Z 2 setzt die erfolgreiche Absolvierung der
-  Ausbildung zum Rettungssanitäter gemäß §§ 32 bis 34 bzw. zum Notfallsanitäter gemäß §§ 35 bis 37 und des Berufsmoduls gemäß §§ 43 und 44
-  voraus.“
 * **§ 23 Abs 1** (Schlussteil zu allen Einrichtungen): „sofern die Aufsicht durch einen Notarzt oder einen sonstigen fachlich geeigneten Arzt
   mit mindestens jeweils fünfjähriger einschlägiger Berufserfahrung gewährleistet ist.“
-* **§ 23 Abs 2**: „Die Berufsausübung darf nur im Rahmen eines Dienstverhältnisses erfolgen.“
-* **§ 64 Abs 10**: § 14 Abs 4 und § 43 Abs 3 „gelten nur im Rahmen der Bekämpfung der Ausbreitung des Erregers SARS-CoV-2 (COVID-19);
-  Berechtigungen auf Grund dieser Bestimmungen bestehen noch weiter, längstens bis zum Ablauf des 31. Dezember 2021.“
 
 ## Geltungsbeginn
 
 § 9 Abs 1 Z 3a und 3b (Abstriche, Blut für Antikörpertests) stehen seit dem 1. Juli 2023 unbefristet im Gesetz (§ 64 Abs 12); vorher
-galten sie nur befristet im Rahmen der Pandemie, für diese Tage gibt `taetigkeit` `none`. Alles Übrige: seit dem 1. Juli 2002
-(§ 64 Abs 1). Vor diesem Tag `none`. Die Ausnahme vom Berufsmodul bei einer Pandemie (§ 14 Abs 4) stand vom 22. März 2020
-an im Gesetz und wirkt nach § 64 Abs 10 längstens bis zum 31. Dezember 2021.
+galten sie nur befristet im Rahmen der Pandemie, für diese Tage gibt `taetigkeit` `none`. Die übrigen Tätigkeiten gelten seit dem
+1. Juli 2002 (§ 64 Abs 1); vorher gibt `taetigkeit` `none`. Die Blutentnahme aus der Kapillare (§ 9 Abs 1 Z 1) kam später in das Gesetz und ist
+nicht als eigene Tätigkeit geführt. `allgemeine`, `besondere` und `aufsichtAusreichend` kennen keinen Tag und gelten für heute.
 
 ## Lesarten
 
@@ -55,7 +49,8 @@ an im Gesetz und wirkt nach § 64 Abs 10 längstens bis zum 31. Dezember 2021.
 * **§ 9 Abs 2:** „insbesondere“ lässt weitere Maßnahmen offen; die Grenze „solange und soweit ein … Arzt nicht zur Verfügung steht“ wird für die
   lebensrettenden Sofortmaßnahmen nach Abs 1 Z 4 angewandt. Dass der Notarzt anzufordern ist, ist eine Pflicht, keine Bedingung.
 * **§ 12 Abs 2, Ende der zwei Jahre:** der zahlengleiche Tag (§ 902 Abs 2 ABGB, am 29. Februar der 28.) ist `offen`, davor ja, danach nein.
-  Lief die Berechtigung während des 22. März 2020 bis 21. März 2021, ist wegen § 64 Abs 9 (nicht gerechnet) `offen` statt `nein`.
+  Lief die Berechtigung während des 22. März 2020 bis 21. März 2021, ist wegen § 64 Abs 9 (nicht gerechnet) bis ein Jahr nach dem
+  rechnerischen Ende `offen` statt `nein` (länger als die ausgenommene Zeit kann die Frist nicht werden).
 * **Qualifikation ist nicht Berechtigung:** `taetigkeit` fragt nur, ob die Tätigkeit vom Tätigkeitsbereich gedeckt ist. Ruhen, Entziehung und
   Befristung (§§ 14, 25, 26) sind gesondert zu prüfen (`SanG.Ruhen`, `SanG.Berufsberechtigung`).
 
@@ -66,7 +61,7 @@ an im Gesetz und wirkt nach § 64 Abs 10 längstens bis zum 31. Dezember 2021.
   Disziplinarverfahren und ändert am Modell nichts.
 * **VwGH 21. 8. 2014, Ro 2014/11/0068** (ECLI:AT:VWGH:2014:RO2014110068.J01) nennt § 23 Abs 1 Z 1 SanG im Zusammenhang mit Blaulicht; nichts zur
   Aufsicht.
-* Abfragen am 30. 12. 2026 unter ‚SanG‘ (VwGH 3 Rechtssätze, LVwG, Justiz 0): sonst nichts zu den §§ 9 bis 12 und 23.
+* Abfragen am 30. 12. 2026 unter ‚SanG‘ (VwGH 3 Rechtssätze, LVwG 12 Treffer, davon 10 gezeigt, Justiz 0): sonst nichts zu den §§ 9 bis 12 und 23.
 
 ## Befunde
 
@@ -77,11 +72,11 @@ an im Gesetz und wirkt nach § 64 Abs 10 längstens bis zum 31. Dezember 2021.
 
 * **§ 9 Abs 1 Z 2 und 5** (Übernahme, Sondertransporte) sind nur als Tätigkeiten ohne besondere Voraussetzungen geführt.
 * **§ 10 Abs 2** (Begriff Notfallpatient) ist eine Wertung `notfallpatient` des Aufrufers; **§ 13** (Verordnung über weitere Kompetenzen).
-* **§ 14 Abs 1** (ehrenamtlich, berufsmäßig, Bundesheer und andere) und **§ 26a** (Großereignisse).
+* **§ 14** (ehrenamtlich oder berufsmäßig, Berufsmodul), **§ 23 Abs 1** (Liste der Einrichtungen) und **Abs 2** (Dienstverhältnis), **§ 26a**.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 9 bis 12, 14 Abs 3, 23 SanG (Tätigkeitsbereich) | `sofortmassnahme_mit_arzt`, `ohne_berechtigung_nie_allgemein`
+-- Modultabelle: §§ 9 bis 12, 23 Abs 1 SanG (Tätigkeitsbereich) | `sofortmassnahme_mit_arzt`, `ohne_berechtigung_nie_allgemein`
 
 namespace AustrianLawLean.SanG.Kompetenzen
 
@@ -99,6 +94,8 @@ structure Sanitaeter where
   notfall : Bool
   nka : Bool
   nkv : Bool
+  /-- Nach § 55 Abs 1 oder § 58 Abs 1 ohne Defibrillation berechtigt. -/
+  ohneDefibrillation : Bool
 
 /-- Tätigkeiten nach §§ 9 und 10. -/
 inductive Grundtaetigkeit where
@@ -108,7 +105,10 @@ inductive Grundtaetigkeit where
   | sauerstoff
   | abstrich
   | antikoerperBlut
+  /-- Lebensrettende Sofortmaßnahmen außer der Defibrillation. -/
   | sofortmassnahme
+  /-- Defibrillation mit halbautomatischen Geräten (§ 9 Abs 2 Z 2). -/
+  | defibrillation
   | sondertransport
   | arztUnterstuetzung
   | arzneimittelListe1
@@ -136,6 +136,7 @@ def taetigkeit (stichtag : Datum) (s : Sanitaeter) (l : Lage) : Grundtaetigkeit 
     | .abstrich => if Datum.lt stichtag ⟨2023, 7, 1⟩ then none else some .gedeckt
     | .antikoerperBlut => if Datum.lt stichtag ⟨2023, 7, 1⟩ then none else some .gedeckt
     | .sofortmassnahme => some (j (!l.arztVerfuegbar))
+    | .defibrillation => some (j (!l.arztVerfuegbar && !s.ohneDefibrillation))
     | .arztUnterstuetzung => some (j s.notfall)
     | .arzneimittelListe1 => some (j (s.notfall && l.freigegeben))
 
@@ -174,7 +175,8 @@ def besondereBefristet (abschluss stichtag : Datum) : Wertung.Wertung :=
   if Datum.lt stichtag abschluss then .nein
   else if Datum.lt stichtag ende then .ja
   else if stichtag = ende then .offen
-  else if Datum.le abschluss ⟨2021, 3, 21⟩ && Datum.le ⟨2020, 3, 22⟩ ende then .offen
+  else if Datum.le abschluss ⟨2021, 3, 21⟩ && Datum.le ⟨2020, 3, 22⟩ ende &&
+      Datum.le stichtag (Datum.plusJahre ende 1) then .offen
   else .nein
 
 /-- § 12 Abs 3: Durchführung der Tätigkeiten der besonderen Notfallkompetenz. `berechtigung` ist die nach § 12 Abs 2
@@ -185,36 +187,18 @@ def besondere (s : Sanitaeter) (berechtigung : Wertung.Wertung) (ermaechtigungSc
   else if berechtigung = .ja then .gedeckt
   else .offen
 
-/-! ## Einrichtung, Dienstverhältnis, Berufsmodul -/
+/-! ## Aufsicht -/
 
-/-- § 23 Abs 1: die Einrichtungen. -/
-inductive Einrichtung where
-  | samariterbund
-  | johanniter
-  | malteser
-  | rotesKreuz
-  | bundesheer
-  | gebietskoerperschaft
-  | sonstige
-  deriving DecidableEq, Repr
-
-/-- § 23 Abs 1 Schlussteil: In jeder Einrichtung nur, wenn die Aufsicht eines Notarztes oder geeigneten Arztes mit
-mindestens fünfjähriger Berufserfahrung gewährleistet ist. `erfahrungMonate` = einschlägige Berufserfahrung in Monaten. -/
-def inEinrichtungZulaessig (_ : Einrichtung) (aufsichtGewaehrleistet : Bool) (erfahrungMonate : Nat) : Bool :=
+/-- § 23 Abs 1 Schlussteil, eine notwendige Bedingung für jede Einrichtung: Die Aufsicht eines Notarztes oder
+geeigneten Arztes mit mindestens fünfjähriger einschlägiger Berufserfahrung ist gewährleistet. `erfahrungMonate`:
+einschlägige Berufserfahrung in Monaten. `true` heißt nicht, dass die Tätigkeit zulässig ist. -/
+def aufsichtAusreichend (aufsichtGewaehrleistet : Bool) (erfahrungMonate : Nat) : Bool :=
   aufsichtGewaehrleistet && decide (60 ≤ erfahrungMonate)
-
-/-- § 14 Abs 3 und § 23 Abs 2: berufsmäßige Ausübung. `berufsmodul` = absolviert oder nach § 44 befreit;
-`pandemie` = Einsatz bei einer Pandemie (§ 14 Abs 4, § 64 Abs 10: nur COVID-19, längstens bis 31. 12. 2021). -/
-def berufsmaessig (stichtag : Datum) (ausbildung berufsmodul dienstverhaeltnis pandemie : Bool) : Option Bool :=
-  if Datum.lt stichtag ⟨2002, 7, 1⟩ then none
-  else
-    let ausnahme := pandemie && Datum.le ⟨2020, 3, 22⟩ stichtag && Datum.le stichtag ⟨2021, 12, 31⟩
-    some (ausbildung && (berufsmodul || ausnahme) && dienstverhaeltnis)
 
 /-! ## Beispiele an beiden Seiten der Grenzen -/
 
-def rettungssanitaeter : Sanitaeter := ⟨false, false, false⟩
-def notfallsanitaeter : Sanitaeter := ⟨true, true, true⟩
+def rettungssanitaeter : Sanitaeter := ⟨false, false, false, false⟩
+def notfallsanitaeter : Sanitaeter := ⟨true, true, true, false⟩
 
 example : taetigkeit ⟨2027, 1, 1⟩ rettungssanitaeter ⟨false, false, false⟩ .versorgung = some .gedeckt := by decide
 example : taetigkeit ⟨2027, 1, 1⟩ rettungssanitaeter ⟨true, false, false⟩ .infusionWeiterfuehren = some .gedeckt := by decide
@@ -242,8 +226,8 @@ example : allgemeine notfallsanitaeter .arzneimittel
     { beispielEinsatz with arztAnwesend := false, arztWeistAn := false, notarztVerstaendigtOderVeranlasst := true } = .gedeckt := by decide
 example : allgemeine notfallsanitaeter .arzneimittel
     { beispielEinsatz with arztAnwesend := false, arztWeistAn := false } = .nichtGedeckt := by decide
-example : allgemeine ⟨true, false, true⟩ .arzneimittel beispielEinsatz = .nichtGedeckt := by decide
-example : allgemeine ⟨true, true, false⟩ .venenzugang beispielEinsatz = .nichtGedeckt := by decide
+example : allgemeine ⟨true, false, true, false⟩ .arzneimittel beispielEinsatz = .nichtGedeckt := by decide
+example : allgemeine ⟨true, true, false, false⟩ .venenzugang beispielEinsatz = .nichtGedeckt := by decide
 example : allgemeine notfallsanitaeter .venenzugang { beispielEinsatz with erforderlich := .offen } = .offen := by decide
 example : allgemeine notfallsanitaeter .venenzugang { beispielEinsatz with notfallpatient := .nein } = .nichtGedeckt := by decide
 
@@ -258,6 +242,12 @@ example : besondereBefristet ⟨2024, 2, 29⟩ ⟨2026, 2, 28⟩ = .offen := by 
 example : besondereBefristet ⟨2024, 2, 29⟩ ⟨2026, 3, 1⟩ = .nein := by decide
 /-- Abschluss 2019: die Zeit 2020/2021 wird nicht gerechnet (`offen` statt `nein`). -/
 example : besondereBefristet ⟨2019, 1, 1⟩ ⟨2021, 6, 1⟩ = .offen := by decide
+/-- Abschluss 2019, ein Jahr nach dem Ende vorbei: `nein`. -/
+example : besondereBefristet ⟨2019, 1, 1⟩ ⟨2022, 1, 2⟩ = .nein := by decide
+example : besondereBefristet ⟨2019, 1, 1⟩ ⟨2030, 1, 1⟩ = .nein := by decide
+/-- § 55, § 58: ohne Defibrillationsberechtigung nicht. -/
+example : taetigkeit ⟨2027, 1, 1⟩ ⟨false, false, false, true⟩ ⟨false, false, false⟩ .defibrillation = some .nichtGedeckt := by decide
+example : taetigkeit ⟨2027, 1, 1⟩ rettungssanitaeter ⟨false, false, false⟩ .defibrillation = some .gedeckt := by decide
 /-- Ende 1. März 2020, vor dem 22. März 2020: kein Aufschub. -/
 example : besondereBefristet ⟨2018, 3, 1⟩ ⟨2021, 6, 1⟩ = .nein := by decide
 
@@ -265,19 +255,11 @@ example : besondere notfallsanitaeter .ja true beispielEinsatz = .gedeckt := by 
 example : besondere notfallsanitaeter .ja false beispielEinsatz = .nichtGedeckt := by decide
 example : besondere notfallsanitaeter .offen true beispielEinsatz = .offen := by decide
 example : besondere notfallsanitaeter .nein true beispielEinsatz = .nichtGedeckt := by decide
-example : besondere ⟨true, true, false⟩ .ja true beispielEinsatz = .nichtGedeckt := by decide
+example : besondere ⟨true, true, false, false⟩ .ja true beispielEinsatz = .nichtGedeckt := by decide
 
-example : inEinrichtungZulaessig .rotesKreuz true 60 = true := by decide
-example : inEinrichtungZulaessig .rotesKreuz true 59 = false := by decide
-example : inEinrichtungZulaessig .sonstige false 240 = false := by decide
-
-example : berufsmaessig ⟨2027, 1, 1⟩ true true true false = some true := by decide
-example : berufsmaessig ⟨2027, 1, 1⟩ true false true true = some false := by decide
-example : berufsmaessig ⟨2021, 12, 31⟩ true false true true = some true := by decide
-example : berufsmaessig ⟨2022, 1, 1⟩ true false true true = some false := by decide
-example : berufsmaessig ⟨2020, 3, 21⟩ true false true true = some false := by decide
-example : berufsmaessig ⟨2027, 1, 1⟩ true true false false = some false := by decide
-example : berufsmaessig ⟨2002, 6, 30⟩ true true true false = none := by decide
+example : aufsichtAusreichend true 60 = true := by decide
+example : aufsichtAusreichend true 59 = false := by decide
+example : aufsichtAusreichend false 240 = false := by decide
 
 /-! ## Sätze -/
 
@@ -292,12 +274,12 @@ example : taetigkeit ⟨2027, 5, 5⟩ notfallsanitaeter ⟨true, true, true⟩ .
 
 /-- § 11 Abs 2 Z 1: Ohne die eigene Berechtigung zur jeweiligen Kompetenz ist sie nie gedeckt, gleich wie der
 ärztliche Rahmen und die Wertungen aussehen. -/
-theorem ohne_berechtigung_nie_allgemein (e : Einsatz) (nkv nka : Bool) (nf : Bool) :
-    allgemeine ⟨nf, false, nkv⟩ .arzneimittel e = .nichtGedeckt ∧
-      allgemeine ⟨nf, nka, false⟩ .venenzugang e = .nichtGedeckt := by
+theorem ohne_berechtigung_nie_allgemein (e : Einsatz) (nkv nka nf od : Bool) :
+    allgemeine ⟨nf, false, nkv, od⟩ .arzneimittel e = .nichtGedeckt ∧
+      allgemeine ⟨nf, nka, false, od⟩ .venenzugang e = .nichtGedeckt := by
   simp [allgemeine]
 
-example : allgemeine ⟨true, false, true⟩ .arzneimittel beispielEinsatz = .nichtGedeckt :=
-  (ohne_berechtigung_nie_allgemein beispielEinsatz true true true).1
+example : allgemeine ⟨true, false, true, false⟩ .arzneimittel beispielEinsatz = .nichtGedeckt :=
+  (ohne_berechtigung_nie_allgemein beispielEinsatz true true true false).1
 
 end AustrianLawLean.SanG.Kompetenzen

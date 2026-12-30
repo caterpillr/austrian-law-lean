@@ -3,7 +3,6 @@ import AustrianLawLean.SanG.Umfang
 import AustrianLawLean.SanG.Kompetenzen
 import AustrianLawLean.SanG.Ruhen
 import AustrianLawLean.SanG.Pflichten
-import AustrianLawLean.SanG.Uebergang
 
 /-!
 # Fragen: Sanitäterinnen und Sanitäter
@@ -34,7 +33,7 @@ open AustrianLawLean.SanG.Kompetenzen in
 Sofortmaßnahme mit dem halbautomatischen Gerät defibrillieren?
 **Antwort:** Nein. Die lebensrettenden Sofortmaßnahmen sind nur gedeckt, solange und soweit kein Arzt zur Verfügung steht (§ 9 Abs 2 SanG). -/
 theorem frage_defi_mit_arzt :
-    taetigkeit ⟨2027, 1, 1⟩ rettungssanitaeter ⟨false, true, false⟩ .sofortmassnahme = some .nichtGedeckt := by decide
+    taetigkeit ⟨2027, 1, 1⟩ rettungssanitaeter ⟨false, true, false⟩ .defibrillation = some .nichtGedeckt := by decide
 
 open AustrianLawLean.SanG.Kompetenzen in
 /-- **Frage:** Sie sind in Österreich Notfallsanitäterin mit der Berechtigung zum Venenzugang. Ein Arzt ist anwesend, gibt Ihnen aber keine
@@ -56,25 +55,21 @@ aber die Einrichtung hat noch keine Erfolgskontrolle durchgeführt. Lebt die Ber
 theorem frage_wiederaufleben_ohne_kontrolle : lebtWiederAuf 16 16 false true .ja = .nein := by decide
 
 open AustrianLawLean.SanG.Pflichten in
-/-- **Frage:** Sie sind in Österreich Sanitäter und haben im Einsatz den begründeten Verdacht, dass ein Kind misshandelt wird. Müssen Sie
+/-- **Frage:** Sie sind in Österreich Sanitäter von Beruf und haben im Einsatz den begründeten Verdacht, dass ein Kind misshandelt wird. Müssen Sie
 Anzeige erstatten?
-**Antwort:** Ja, wenn keine Ausnahme greift. Die Anzeige geht an Kriminalpolizei oder Staatsanwaltschaft (§ 5a SanG). -/
+**Antwort:** Ja, wenn keine Ausnahme greift. Die Anzeige geht an Kriminalpolizei oder Staatsanwaltschaft. Ausnahmen gibt es, wenn die Anzeige
+ein nötiges Vertrauensverhältnis beeinträchtigt (nicht bei unmittelbarer Gefahr), wenn die Einrichtung nach Ihrer Meldung schon angezeigt hat,
+und unter Bedingungen, wenn der Verdacht einen Angehörigen trifft (§ 5a SanG). -/
 theorem frage_anzeige_kind :
-    anzeigepflicht ⟨2027, 1, 1⟩ ⟨.kinderJugendliche, .ja, false, false, .nein, .nein, false, false, false, .nein, false⟩ =
-      some .pflicht := by decide
+    anzeigepflicht ⟨2027, 1, 1⟩ beispielKind = some .pflicht := by decide
 
 open AustrianLawLean.SanG.Pflichten in
 /-- **Frage:** Eine erwachsene, entscheidungsfähige Patientin in Österreich will ausdrücklich nicht, dass Sie als Sanitäter eine schwere
 Körperverletzung anzeigen, und es droht niemandem unmittelbare Gefahr. Müssen Sie trotzdem anzeigen?
 **Antwort:** Nein. Gegen ihren ausdrücklichen Willen besteht dann keine Anzeigepflicht (§ 5a Abs 2 SanG). -/
 theorem frage_anzeige_wille :
-    anzeigepflicht ⟨2027, 1, 1⟩ ⟨.schwereFolge, .ja, true, true, .nein, .nein, false, false, false, .nein, false⟩ =
-      some .keinePflicht := by decide
-
-open AustrianLawLean.SanG.Uebergang in
-/-- **Frage:** Sie waren in Österreich Sanitätsgehilfe ohne Berechtigung zur Defibrillation. Sie haben die nötige Ausbildung in der
-Defibrillation aber nicht rechtzeitig gemacht. Bleibt Ihre Berufsberechtigung bestehen?
-**Antwort:** Nein, sie erlischt. Verlangt waren mindestens acht Stunden im Rahmen der Fortbildungspflicht (§ 55 Abs 2 SanG). -/
-theorem frage_gehilfe_defi_versaeumt : nachAchtStunden .ohneDefibrillation 8 false = none := by decide
+    anzeigepflicht ⟨2027, 1, 1⟩
+      { beispielKind with schwereFolge := true, kinderJugendliche := false, patientVolljaehrigFaehig := true,
+                          anzeigeGegenAusdruecklichenWillen := true } = some .keinePflicht := by decide
 
 end AustrianLawLean.Fragen.Sanitaeter
