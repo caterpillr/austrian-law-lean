@@ -223,7 +223,7 @@ def spaeteWeiterleitungZulaessig (einlangenGewaehrleistet waehlerInformiert : Bo
 def besuchsersuchenRechtzeitig (wahltag : Nat) (t : Zeitpunkt) : Option Bool :=
   if wahltag < geltungsbeginn then none else bisUhr ⟨wahltag - 2, 720⟩ t
 
-/-- § 60 Abs 4 Satz 5: „bis zum Tag vor dem Wahltag, 9.00 Uhr, im Inland im Postweg versendete“ Wahlkarten sollen nach der
+/-- § 60 Abs 4 Satz 5: Wahlkarten, die „bis zum Tag vor dem Wahltag, 9.00 Uhr, im Inland im Postweg versendet worden sind“, sollen nach der
     Vereinbarung mit der Post am Wahltag bis 17.00 Uhr zugestellt werden. `imInland = false`: keine Zusage. Das ist keine Frist für die
     Gültigkeit: Dafür zählt das Einlangen (`rechtzeitig`). `none` in der Minute 9:00 und für Wahltage vor 2024.
     @key 10001199/p60/abs4/satz5 -/
