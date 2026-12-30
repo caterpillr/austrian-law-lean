@@ -193,6 +193,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Fragen/Kopftuchverbot.lean",
+        "AustrianLawLean/SchUG/DiagrammAufsteigen.lean",
         "AustrianLawLean/SchUG/Kopftuchverbot.lean",
         "AustrianLawLean/SchUG/Unterricht.lean"
       ],

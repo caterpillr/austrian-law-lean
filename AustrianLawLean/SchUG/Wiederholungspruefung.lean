@@ -9,6 +9,8 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 Fassung: RIS, Schulunterrichtsgesetz (Gesetzesnummer `10009600`), geltende Fassung am 27. Dezember 2026. § 23 (`NOR40281990`, seit 3. Dezember 2026), § 23a (`NOR40244999`), § 23b (`NOR40264627`).
 
+Fassung: RIS, Leistungsbeurteilungsverordnung (Gesetzesnummer `10009375`), geltende Fassung am 30. Dezember 2026: § 22 (`NOR40189095`).
+
 Ab 1. August 2027 gilt § 23a neu (`NOR40275509`, hier ohne Änderung in der Sache), ab 1. September 2027 § 23b (`NOR40281991`).
 
 * **Höchstens zwei Fünfer:** Mit einem oder zwei „Nicht genügend“ gibt es Wiederholungsprüfungen. In der Mittelschule zählt ein Fünfer im höheren Leistungsniveau vor der letzten Klasse nicht mit. Bei mehr als zwei Fünfern geht es auch dann, wenn höchstens zwei davon einem Übertritt in eine andere Schulart oder dem Abschluss der 8. Schulstufe entgegenstehen, und zwar in diesen Fächern.
@@ -213,6 +215,14 @@ def vorKlausurMoeglich (tag : Datum) (letzteStufeMitAbschlusspruefung : Bool) (z
 /-- § 23 Abs 1a Satz 2: Darf der Schüler die nicht bestandene Wiederholungsprüfung noch einmal machen? Nur wenn sie vor der Klausur stattfand, einmal und auf Antrag, zum Termin im Herbst. Sonst schließt § 22 Abs 13 der Leistungsbeurteilungsverordnung eine zweite Prüfung aus.
     * @key 10009600/p23/abs1a/satz2 -/
 def zweiterVersuchImHerbst (ersteVorKlausur schonWiederholt antrag : Bool) : Bool := ersteVorKlausur && !schonWiederholt && antrag
+
+/-- § 22 Abs 10 der Leistungsbeurteilungsverordnung: Darf der neue Termin nach gerechtfertigter Verhinderung an diesem Tag liegen? Er darf nicht nach dem 30. November des Jahres `jahr` liegen (Jahr des folgenden Unterrichtsjahres). Ob jemand ohne Rechtfertigung einen Termin bekommt, sagt der Absatz nicht: `offen`. `lehrgang`: An lehrgangs- und saisonmäßigen Berufsschulen gilt die erste Unterrichtswoche der nächsten Stufe; das Modell rechnet sie nicht.
+    * @key 10009375/p22/abs10/satz1
+    * @key 10009375/p22/abs10/satz2 -/
+def neuerTerminZulaessig (gerechtfertigt : Wertung) (lehrgang : Bool) (jahr : Nat) (termin : Datum) : Wertung :=
+  match gerechtfertigt with
+  | .ja => if lehrgang then .offen else ofBool (Datum.le termin ⟨jahr, 11, 30⟩)
+  | _ => .offen
 
 /-! ### Semesterprüfung in der semestrierten Oberstufe (§ 23a) -/
 

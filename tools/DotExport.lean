@@ -119,6 +119,7 @@ import AustrianLawLean.Bauordnung.DiagrammTirol
 import AustrianLawLean.Bauordnung.DiagrammVorarlberg
 import AustrianLawLean.Bauordnung.DiagrammKaernten
 import AustrianLawLean.Bauordnung.DiagrammBurgenland
+import AustrianLawLean.SchUG.DiagrammAufsteigen
 
 /-!
 # Schreibt die DOT-Dateien der Beispiele (AP 200)
@@ -415,6 +416,22 @@ def beispiele : List (String × Diagramm) :=
     ("gewerbe-ausnahmen", GewO.DiagrammGewerbe.diagramm1b),
     ("gewerbe-anmelden", GewO.DiagrammGewerbe.diagramm2),
     ("gewerbe-beginn", GewO.DiagrammGewerbe.diagramm3),
+    ("aufsteigen-schule", SchUG.DiagrammAufsteigen.diagramm1a),
+    ("aufsteigen-sonderfaelle", SchUG.DiagrammAufsteigen.diagramm1b),
+    ("aufsteigen-zeugnis", SchUG.DiagrammAufsteigen.diagramm2a),
+    ("aufsteigen-niveau", SchUG.DiagrammAufsteigen.diagramm2b),
+    ("aufsteigen-fuenfer", SchUG.DiagrammAufsteigen.diagramm2c),
+    ("aufsteigen-semester", SchUG.DiagrammAufsteigen.diagramm3a),
+    ("aufsteigen-semester-eins", SchUG.DiagrammAufsteigen.diagramm3b),
+    ("aufsteigen-semester-zwei", SchUG.DiagrammAufsteigen.diagramm3c),
+    ("aufsteigen-pruefung", SchUG.DiagrammAufsteigen.diagramm4a),
+    ("aufsteigen-termin", SchUG.DiagrammAufsteigen.diagramm4b),
+    ("aufsteigen-matura", SchUG.DiagrammAufsteigen.diagramm4c),
+    ("aufsteigen-wiederholen", SchUG.DiagrammAufsteigen.diagramm5a),
+    ("aufsteigen-hoechstdauer", SchUG.DiagrammAufsteigen.diagramm5b),
+    ("aufsteigen-freiwillig", SchUG.DiagrammAufsteigen.diagramm6),
+    ("aufsteigen-widerspruch", SchUG.DiagrammAufsteigen.diagramm7a),
+    ("aufsteigen-frist", SchUG.DiagrammAufsteigen.diagramm7b),
     ("betrieb-neu", GewO.DiagrammBetriebsanlage.diagramm1),
     ("betrieb-uebernehmen", GewO.DiagrammBetriebsanlage.diagramm2),
     ("betrieb-aendern", GewO.DiagrammBetriebsanlage.diagramm2b),

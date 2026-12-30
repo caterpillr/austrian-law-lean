@@ -5585,6 +5585,7 @@ import AustrianLawLean.SchUG.AufsteigenSonderfaelle
 import AustrianLawLean.SchUG.Aufzeichnungen
 import AustrianLawLean.SchUG.Ausschluss
 import AustrianLawLean.SchUG.AusserordentlicheAufnahme
+import AustrianLawLean.SchUG.DiagrammAufsteigen
 import AustrianLawLean.SchUG.Eltern
 import AustrianLawLean.SchUG.Elternpflichten
 import AustrianLawLean.SchUG.Entscheidungsfristen

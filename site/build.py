@@ -310,6 +310,8 @@ DIAGRAMM_SEITEN = [
     ("site/gewerbe-diagramm.md", "diagramme/gewerbe.html"),
     ("site/betriebsanlage-diagramm.md", "diagramme/betriebsanlage.html"),
     ("site/kleinunternehmer-diagramm.md", "diagramme/kleinunternehmer.html"),
+    ("site/schule-diagramme.md", "diagramme/schule.html"),
+    ("site/aufsteigen-diagramm.md", "diagramme/aufsteigen.html"),
     ("site/kuendigung-anfechten-diagramm.md", "diagramme/kuendigung-anfechten.html"),
     ("site/kuendigungsschutz-diagramm.md", "diagramme/kuendigungsschutz.html"),
     ("site/kuendigungsfrist-diagramm.md", "diagramme/kuendigungsfrist.html"),
