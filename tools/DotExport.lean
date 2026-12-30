@@ -580,6 +580,7 @@ def beispiele : List (String × Diagramm) :=
     ("grunderwerbsteuer", AustrianLawLean.GrEStG.DiagrammGrundstueck.befreiungDiagramm),
     ("grunderwerbsteuer-tod", AustrianLawLean.GrEStG.DiagrammGrundstueck.todDiagramm),
     ("grunderwerbsteuer-ehe", AustrianLawLean.GrEStG.DiagrammGrundstueck.eheDiagramm),
+    ("grunderwerbsteuer-luf", AustrianLawLean.GrEStG.DiagrammGrundstueck.lufDiagramm),
     ("grunderwerbsteuer-tarif", AustrianLawLean.GrEStG.DiagrammGrundstueck.tarifDiagramm),
     ("grunderwerbsteuer-zahlen", AustrianLawLean.GrEStG.DiagrammGrundstueck.zahlenDiagramm),
     ("autoimport", AustrianLawLean.KFG.DiagrammAutoimport.kennzeichenDiagramm),
