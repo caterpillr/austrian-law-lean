@@ -166,7 +166,7 @@ theorem lena_verkauft :
     let a : Unentgeltlich.Anschaffung :=
       .unentgeltlich (Unentgeltlich.monatNr 2027 3) (.entgeltlich (Unentgeltlich.monatNr 1995 6))
     let v : Immobilienertragsteuer.Veraeusserung :=
-      { privat := true, erloes := 50000000, anschaffungskosten := 0,
+      { privat := true, verkaufNach2026 := true, erloes := 50000000, anschaffungskosten := 0,
         hauptwohnsitz := ⟨false, false, 0, 0, false⟩,
         ermittlung := Unentgeltlich.ermittlung Unentgeltlich.beispielStichtag false a }
     v.ermittlung = .altPauschal ∧
