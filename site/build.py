@@ -2375,6 +2375,7 @@ FRAGEN_GRUPPE = {
     "Sanitaeter": 1,  # AustrianLawLean/Fragen/Sanitaeter.lean (SanG: Zulassung, Tätigkeit, Ruhen, Anzeige)
     "Hebammengremium": 1,  # AustrianLawLean/Fragen/Hebammengremium.lean
     "StrassenPflichten": 3,  # AustrianLawLean/Fragen/StrassenPflichten.lean (Anrainerpflichten, Maut, Enteignungsverfahren)
+    "StrassenInteressentschaft": 3,  # AustrianLawLean/Fragen/StrassenInteressentschaft.lean (Straßeninteressentschaft und Bewilligung in Tirol)
     "StrassengesetzeAnrainer": 3,  # AustrianLawLean/Fragen/StrassengesetzeAnrainer.lean (Bausperre, Zufahrten, Veräußerung, Behördenfrist)
     "StrassenVbgKtnRest": 3,  # AustrianLawLean/Fragen/StrassenVbgKtnRest.lean (Zufahrt, Zaun, Wanderweg, Straßenbeitrag)
     "TirGVBGTeilzeit": 2,  # AustrianLawLean/Fragen/TirGVBGTeilzeit.lean (Landesrecht: Gemeinde-Vertragsbedienstete Tirol)

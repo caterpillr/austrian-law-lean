@@ -3188,6 +3188,7 @@ import AustrianLawLean.Fragen.StrassenAnrainerOst
 import AustrianLawLean.Fragen.StrassenEnteignung
 import AustrianLawLean.Fragen.StrassengesetzeAnrainer
 import AustrianLawLean.Fragen.StrassengesetzeRest
+import AustrianLawLean.Fragen.StrassenInteressentschaft
 import AustrianLawLean.Fragen.StrassenKosten
 import AustrianLawLean.Fragen.StrassenKtnVbg
 import AustrianLawLean.Fragen.StrassenlaermBgld
@@ -6714,8 +6715,10 @@ import AustrianLawLean.TirSG.Sammlung
 import AustrianLawLean.TirStrG.Anrainer
 import AustrianLawLean.TirStrG.Bauabstand
 import AustrianLawLean.TirStrG.Bausperre
+import AustrianLawLean.TirStrG.Bewilligung
 import AustrianLawLean.TirStrG.Enteignung
 import AustrianLawLean.TirStrG.Enteignungsverfahren
+import AustrianLawLean.TirStrG.Interessentschaft
 import AustrianLawLean.TirStrG.Pflichten
 import AustrianLawLean.TirStrG.Strafen
 import AustrianLawLean.TirTZG.Strafen
