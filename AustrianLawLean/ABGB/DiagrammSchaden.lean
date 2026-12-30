@@ -542,9 +542,9 @@ theorem haftung_weg_wie_modell (verb m : Bool) (g : Schadenersatz.Verschuldensgr
 /-- **Satz:** Beim Arbeitsunfall mit Körperverletzung durch den Arbeitgeber ohne Vorsatz (kein Verkehrsmittel) verneint das Modell den Ersatz (§ 333 ASVG), bei Sachschaden nicht, bei erhöhter Haftpflicht (Verkehrsmittel) gilt das allgemeine Recht bis zur Versicherungssumme; der Baum nennt alle drei im selben Kasten. -/
 theorem haftung_arbeit_wie_modell :
     auswerten ⟨.ja, .nein, .nein, .nein, .nein, .nein⟩ startBaum = .arbeit ∧
-    ASVG.Dienstgeberhaftung.ergebnis ⟨.koerper, true, .dienstgeber, .leicht, false⟩ 1000 0 0 = .keinErsatz ∧
-    ASVG.Dienstgeberhaftung.ergebnis ⟨.sache, true, .dienstgeber, .leicht, false⟩ 1000 0 0 = .allgemeineRegeln none ∧
-    ASVG.Dienstgeberhaftung.ergebnis ⟨.koerper, true, .dienstgeber, .leicht, true⟩ 1000 0 500 = .allgemeineRegeln (some 500) := by
+    ASVG.Dienstgeberhaftung.ergebnis ⟨.koerper, true, .dienstgeber, .leicht, false, .versicherter⟩ 1000 0 0 = .keinErsatz ∧
+    ASVG.Dienstgeberhaftung.ergebnis ⟨.sache, true, .dienstgeber, .leicht, false, .versicherter⟩ 1000 0 0 = .allgemeineRegeln none ∧
+    ASVG.Dienstgeberhaftung.ergebnis ⟨.koerper, true, .dienstgeber, .leicht, true, .versicherter⟩ 1000 0 500 = .allgemeineRegeln (some 500) := by
   decide
 
 /-! ## Pflichtsätze -/

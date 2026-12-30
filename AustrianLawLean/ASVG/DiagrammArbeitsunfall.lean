@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Entscheidungsbaum
 import AustrianLawLean.ASVG.Arbeitsunfall
+import AustrianLawLean.ASVG.Gleichgestellt176
 import AustrianLawLean.ASVG.Versehrtenrente
 import AustrianLawLean.ASVG.Unfallheilbehandlung189
 
@@ -27,7 +28,7 @@ Keine eigenen; die gemischten Wege sind in `ASVG.Arbeitsunfall` behandelt, das B
 
 ## Nicht modelliert
 
-Berufskrankheiten im Einzelnen, § 176 (gleichgestellte Unfälle) als eigener Weg, Höhe der Rente, Integritätsabgeltung, Übergangsgeld, Rehabilitation, Hilfsmittel.
+Berufskrankheiten im Einzelnen, § 176 (gleichgestellte Unfälle, `ASVG.Gleichgestellt176`) als eigener Weg, Alkohol und Unterbrechung als eigene Fragen (nur Vorbehalt im Kasten), Höhe der Rente, Integritätsabgeltung, Übergangsgeld, Rehabilitation, Hilfsmittel.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -97,6 +98,7 @@ inductive Blatt where
   deriving DecidableEq, Repr
 
 def l175 (n : Lean.Name) : String := docs `AustrianLawLean.ASVG.Arbeitsunfall (`AustrianLawLean.ASVG.Arbeitsunfall ++ n)
+def l176 (n : Lean.Name) : String := docs `AustrianLawLean.ASVG.Gleichgestellt176 (`AustrianLawLean.ASVG.Gleichgestellt176 ++ n)
 def l203 (n : Lean.Name) : String := docs `AustrianLawLean.ASVG.Versehrtenrente (`AustrianLawLean.ASVG.Versehrtenrente ++ n)
 def l189 (n : Lean.Name) : String := docs `AustrianLawLean.ASVG.Unfallheilbehandlung189 (`AustrianLawLean.ASVG.Unfallheilbehandlung189 ++ n)
 
@@ -158,14 +160,14 @@ def unterwegsBaum : Baum Lage Blatt :=
     | ⟨_, _⟩ => .blatt .nachfragen
 
 def Blatt.kasten : Blatt → Kasten
-  | .ja => ⟨"au", "Meist Arbeitsunfall. Sofort dem\nArbeitgeber und dem Arzt sagen.\nIm dritten Bild: Was steht mir zu?", .ende, "NOR40264390", l175 `arbeitsunfall⟩
+  | .ja => ⟨"au", "Meist Arbeitsunfall. Nicht, wenn Alkohol\nder wesentliche Grund war; nach längerer\nprivater Pause am Weg prüfen lassen.\nSofort Arbeitgeber und Arzt sagen.\nIm dritten Bild: Was steht mir zu?", .ende, "NOR40264390", l175 `arbeitsunfall⟩
   | .keinDienstlich => ⟨"nicht-dienst", "Meist kein Arbeitsunfall. Er kann\ntrotzdem zählen: Klo oder Essen (zweites\nBild), Auftrag der Firma, Arbeitsgerät,\nBetriebsrat, beruflicher Kurs, Rettung.\nMelden Sie den Unfall trotzdem.", .ende, "NOR40264390", l175 `sondertatbestand⟩
   | .wegPrivat => ⟨"weg-privat", "Auf dem privaten Umweg meist kein\nSchutz. Ausnahmen: Arzt, Bank zum\nAbheben des Lohns, Fahrgemeinschaft.\nBei Zweifel trotzdem melden.", .ende, "NOR40264390", l175 `privates_wegstueck_ungeschuetzt⟩
   | .arztNein => ⟨"arzt-nein", "Meist kein Schutz. Ausnahme: Die\nUntersuchung ist vorgeschrieben oder\nvon Versicherung oder Firma angeordnet.\nBei Zweifel trotzdem melden.", .ende, "NOR40264390", l175 `sondertatbestand⟩
   | .pauseNein => ⟨"pause-nein", "Meist kein Arbeitsunfall: Nur der Weg\n(auch heim) und das Essen nahe der\nArbeit zählen.\nMelden Sie ihn trotzdem.", .ende, "NOR40264390", l175 `sondertatbestand⟩
   | .telWege => ⟨"tel-wege", "Offen: Dort zählen Wege wie bei\neiner Arbeitsstätte (Kind, Arzt, Essen).\nMelden Sie den Unfall und lassen Sie\nprüfen.", .ende, "NOR40264390", l175 `wegGeschuetztTelearbeit⟩
   | .telWeit => ⟨"tel-weit", "Anderswo (Café, Urlaubsort) zählen\nWege und Pausen meist nicht.\nBei Zweifel trotzdem melden.", .ende, "NOR40264390", l175 `weites_telearbeit_ohne_wegschutz⟩
-  | .freizeit => ⟨"freizeit", "Meist kein Arbeitsunfall. Ausnahmen (§ 176):\netwa Freiwillige bei Feuerwehr oder\nRettung, Rettung eines Menschen, Blut-\nspende, berufliche Kurse, Betriebsrat.\nBehandlung: Krankenkasse.", .ende, "NOR40264390", l175 `gleichgestellt⟩
+  | .freizeit => ⟨"freizeit", "Meist kein Arbeitsunfall. Ausnahmen (§ 176):\netwa Freiwillige bei Feuerwehr oder\nRettung, Rettung eines Menschen, Blut-\nspende, berufliche Kurse, Betriebsrat.\nBehandlung: Krankenkasse.", .ende, "NOR40264349", l176 `gleichstellung⟩
   | .weiter => ⟨"weg-pause", "Unfall am Weg oder in der Pause:\nweiter im zweiten Bild.", .ende, "NOR40264390", l175 `wegGeschuetzt⟩
   | .nachfragen => ⟨"offen", "Offen: Melden Sie den Unfall sofort\n(Firma, Arzt) und stellen Sie den\nAntrag bei der Unfallversicherung\n(AUVA). Arbeiterkammer fragen.", .ende, "NOR40264390", l175 `arbeitsunfall⟩
 
@@ -272,6 +274,14 @@ theorem au_schwelle_wie_modell :
 theorem au_heilbehandlung_wie_modell :
     Unfallheilbehandlung189.anspruchUV ⟨2026, 12, 29⟩ .keine = .anspruch ∧ Unfallheilbehandlung189.anspruchUV ⟨2026, 12, 29⟩ .voll = .ausgeschlossen := by
   decide
+
+/-- **Satz:** Der Kasten ‚Meist Arbeitsunfall‘ nennt (Wortlaut festgehalten) die zwei Vorbehalte, bei denen die Weichen selbst nein sagen:
+    Alkohol als rechtlich erhebliche Ursache und ein Unfall während einer erheblichen privaten Unterbrechung. -/
+theorem au_ja_vorbehalte :
+    (Blatt.kasten .ja).text = "Meist Arbeitsunfall. Nicht, wenn Alkohol\nder wesentliche Grund war; nach längerer\nprivater Pause am Weg prüfen lassen.\nSofort Arbeitgeber und Arzt sagen.\nIm dritten Bild: Was steht mir zu?" ∧
+    Arbeitsunfall.alkoholStehtNichtEntgegen true .ja .nein = .nein ∧
+    Arbeitsunfall.unterbrechungStehtNichtEntgegen true .ja .offen = .nein :=
+  ⟨rfl, rfl, rfl⟩
 
 theorem au_offen_sichtbar : offeneGezeichnet Blatt.kasten [auBaum] = true ∧ offeneGezeichnet Blatt.kasten [unterwegsBaum] = true ∧ offeneGezeichnet BlattR.kasten [renteBaum] = true := by decide +kernel
 
