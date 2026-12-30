@@ -1,9 +1,12 @@
 import AustrianLawLean.NOeSportG.Befugnisse
+import AustrianLawLean.NOeSportG.Fortbetrieb
+import AustrianLawLean.NOeSportG.Anerkennung
+import AustrianLawLean.NOeSportG.Berufsausweis
 
 /-!
-# Fragen: NÖ Sportgesetz (Schischulen, Bergführer, Helmpflicht)
+# Fragen: NÖ Sportgesetz (Schischulen, Bergführer, Helmpflicht, Fortbetrieb, Anerkennung)
 
-Beispielfragen an die Module von `AustrianLawLean.NOeSportG.Befugnisse`. Fassung und Lesarten: siehe Dateikopf des Moduls.
+Beispielfragen an die Module unter `AustrianLawLean.NOeSportG`. Fassung und Lesarten: siehe Dateikopf des Moduls.
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -13,6 +16,9 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.NOeSportG.Befugnisse
+open AustrianLawLean.NOeSportG.Fortbetrieb
+open AustrianLawLean.NOeSportG.Anerkennung
+open AustrianLawLean.NOeSportG.Berufsausweis
 
 /-- **Frage:** Sie sind 22 Jahre alt und möchten in Niederösterreich eine Schischule betreiben. Alle anderen Voraussetzungen sind erfüllt.
 Bekommen Sie die Bewilligung am 1. Juni 2026?
@@ -32,6 +38,67 @@ theorem frage_bergfuehrer_20 :
 **Antwort:** Ja. Erziehungsberechtigte und Begleitpersonen müssen sicherstellen, dass Minderjährige bis zum vollendeten 15. Lebensjahr
 einen Helm tragen (§ 26b NÖ Sportgesetz). Ob die Pflicht am Geburtstag selbst endet, ist eine Lesart (siehe Modul). -/
 theorem frage_helm_14 : helmWinter ⟨2012, 6, 14⟩ ⟨2026, 6, 14⟩ true = some true := by
+  decide
+
+/-- **Frage:** Ihr Vater hatte eine Schischule in Niederösterreich und ist am 3. März 2026 gestorben. Sie sind sein Kind und erbberechtigt.
+Ist Ihre Anzeige am 4. Mai 2026 bei der Bezirksverwaltungsbehörde noch rechtzeitig, um die Schischule weiterzuführen?
+**Antwort:** Ja. Sie haben zwei Monate Zeit; weil der 3. Mai 2026 ein Sonntag ist, reicht der folgende Montag (§ 20 Abs 1 NÖ Sportgesetz). -/
+theorem frage_fortbetrieb_anzeige :
+    fortbetriebsberechtigt .kindOderWahlkind true = true ∧
+      fortbetriebsanzeigeRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 5, 4⟩ = ja := by
+  decide
+
+/-- **Frage:** Sie waren mit dem Inhaber einer Schischule in Niederösterreich nicht verheiratet und nicht verpartnert, aber sein
+Lebensgefährte. Er ist gestorben. Dürfen Sie die Schischule aus eigenem Recht weiterführen?
+**Antwort:** Nein. Genannt sind die Verlassenschaft, der erbberechtigte Ehegatte oder eingetragene Partner und die erbberechtigten
+Kinder und Wahlkinder (§ 20 Abs 1 NÖ Sportgesetz). -/
+theorem frage_fortbetrieb_lebensgefaehrte : fortbetriebsberechtigt .andere true = false := by
+  decide
+
+/-- **Frage:** Der Geschäftsführer Ihrer Schischule in Niederösterreich geht am 15. Juni 2026. Haben Sie bis 1. Dezember 2026 Zeit, einen
+neuen zu bestellen?
+**Antwort:** Ja. Wer zwischen Mai und Oktober ausscheidet, muss bis 1. Dezember ersetzt werden, und für Juni gilt das eindeutig (§ 20
+Abs 4 NÖ Sportgesetz). -/
+theorem frage_geschaeftsfuehrer_sommer :
+    ohneGeschaeftsfuehrer ⟨2026, 6, 15⟩ ⟨2026, 12, 1⟩ false = ja := by
+  decide
+
+/-- **Frage:** Sie möchten in Ihrer Schischule in Niederösterreich wegen einer längeren Krankheit einen Vertreter arbeiten lassen. Er ist
+23 Jahre alt. Geht das?
+**Antwort:** Nein. Der Vertreter muss dieselben persönlichen Voraussetzungen erfüllen wie ein Inhaber, darunter das vollendete 24.
+Lebensjahr (§ 19 NÖ Sportgesetz). -/
+theorem frage_vertreter_23 :
+    vertretungZulaessig ja (musterBewerber ⟨2003, 1, 1⟩) ⟨2026, 1, 1⟩ = nein := by
+  decide
+
+/-- **Frage:** Sie sind in einem anderen EU-Staat als Bergführer niedergelassen, der Beruf ist dort nicht geregelt, und Sie haben in den
+letzten zehn Jahren 18 Monate dort gearbeitet. Dürfen Sie gelegentlich in Niederösterreich führen, ohne eine niederösterreichische Befugnis?
+**Antwort:** Nein, nicht nach dieser Bestimmung. Ohne Berufsreglementierung braucht es mindestens zwei Jahre Tätigkeit in den letzten zehn
+Jahren (§ 28 Abs 4 NÖ Sportgesetz). -/
+theorem frage_bergfuehrer_auswaerts :
+    bergfuehrerAuswaerts ⟨2026, 7, 1⟩ true false ja 18 = some nein := by
+  decide
+
+/-- **Frage:** Sie haben in Niederösterreich am 2. März 2026 die Anerkennung Ihrer ausländischen Schilehrerausbildung beantragt. Muss die
+Behörde bis 3. Juli 2026 entschieden haben?
+**Antwort:** Ja. Sie hat ohne unnötigen Aufschub, spätestens aber nach vier Monaten zu entscheiden, also bis 2. Juli (§ 30a Abs 5 NÖ
+Sportgesetz). -/
+theorem frage_anerkennung_frist : entscheidungsfristOffen ⟨2026, 3, 2⟩ ⟨2026, 7, 3⟩ = nein := by
+  decide
+
+/-- **Frage:** Sie bekommen in Niederösterreich nach der Anerkennung Ihrer Ausbildung eine Prüfung vorgeschrieben, obwohl Ihre
+Berufserfahrung den Unterschied ganz ausgleicht. Darf die Behörde das?
+**Antwort:** Nein. Sie muss prüfen, ob die erworbenen Kenntnisse den Unterschied ausgleichen, und dabei verhältnismäßig vorgehen (§ 30a
+Abs 8 NÖ Sportgesetz). -/
+theorem frage_noesportg_ausgleich : massnahmeZulaessig ja ja .voll = nein := by
+  decide
+
+/-- **Frage:** Sie haben in Niederösterreich den Europäischen Berufsausweis als Bergführer beantragt, der gemeinsame Ausbildungsrahmen passt,
+Ihre Unterlagen sind vollständig, und nach einem Monat und einem Tag ist nichts geschehen. Gilt der Ausweis als ausgestellt?
+**Antwort:** Ja, wenn die Frist nicht verlängert wurde. Dann gilt er nach Ablauf des Monats als ausgestellt (§ 30f Abs 6 und 7 NÖ
+Sportgesetz). -/
+theorem frage_ausweis_fiktion :
+    fiktion .abs3 ⟨2026, 6, 1⟩ ⟨2026, 7, 2⟩ keine none ja = ja := by
   decide
 
 end AustrianLawLean.Fragen.NOeSportG
