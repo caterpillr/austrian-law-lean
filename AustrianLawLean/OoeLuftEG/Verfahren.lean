@@ -32,7 +32,7 @@ Am 30. Dezember 2026 abgefragt mit `ris.py judikatur` (‚LuftREnTG OÖ 2002‘ 
 ## Befunde
 
 * **100 kW mit großem Öltank: zwei Fristen für dieselbe Anzeige.** § 21 Abs 3 Z 1 (50 bis 400 kW, acht Wochen) und Z 2 (mehr als 5.000 l flüssiger Brennstoffe, drei Monate) treffen beide zu; der Text ordnet keinen Vorrang an (`ueberschneidung_beide`).
-* **Schweigen erlaubt den Beginn, wenn die Anzeige vollständig war.** Nach Ablauf der Untersagungsfrist darf begonnen werden; bei unvollständiger Anzeige beginnt die Frist gar nicht (`beginn_unvollstaendig`).
+* **Schweigen erlaubt den Beginn, wenn die Anzeige vollständig war.** Nach Ablauf der Untersagungsfrist darf begonnen werden; bei unvollständiger Anzeige beginnt die Frist gar nicht. Die Mitteilung, nicht zu untersagen, hilft nur, wenn sie vor Fristablauf erging (`beginn_unvollstaendig`).
 
 ## Nicht modelliert
 
@@ -81,28 +81,42 @@ def gehemmt (rechtskraft : Datum) (jahre : Nat) (ansuchen : Datum) : Wertung :=
   if Datum.lt rechtskraft inkraft20 then .offen
   else bisEnde rechtskraft (Datum.plusJahre rechtskraft jahre) ansuchen
 
-/-- Verbindet den Fristablauf mit einem anhängigen Verlängerungsansuchen. -/
-def mitAnsuchen (status : Erloeschen) (hemmung : Option Wertung) : Erloeschen :=
-  match status, hemmung with
+/-- Ansuchen um Fristverlängerung (§ 20 Abs 2): `eingebracht` ist der Tag des Ansuchens, `abgewiesen` der Tag, an dem es rechtskräftig ohne Verlängerung erledigt wurde (`none`: noch anhängig). Eine bewilligte Verlängerung steht in den Jahren der Frist. -/
+structure Verlaengerungsantrag where
+  eingebracht : Datum
+  abgewiesen : Option Datum
+  deriving DecidableEq, Repr
+
+/-- Verbindet den Fristablauf mit einem Verlängerungsansuchen (§ 20 Abs 2 zweiter Satz). Ein rechtzeitiges Ansuchen hemmt den Ablauf bis zur rechtskräftigen Entscheidung: Bis zu diesem Tag (`tag`) ist nicht erloschen. Wie viel von der Frist danach noch übrig ist, ist nicht gerechnet (`offen`), längstens aber eine ganze Frist ab der Entscheidung; danach gilt wieder der Stand ohne Hemmung. -/
+def mitAnsuchen (status : Erloeschen) (rechtskraft : Datum) (jahre : Nat) (tag : Datum)
+    (antrag : Option Verlaengerungsantrag) : Erloeschen :=
+  match status, antrag with
   | .nicht, _ => .nicht
   | s, none => s
-  | _, some .ja => .nicht
-  | _, some .offen => .offen
-  | s, some .nein => s
+  | s, some a =>
+    match gehemmt rechtskraft jahre a.eingebracht with
+    | .nein => s
+    | .offen => .offen
+    | .ja => match a.abgewiesen with
+      | none => .nicht
+      | some d =>
+        if !Datum.lt d tag then .nicht
+        else if Datum.lt (Datum.plusJahre d jahre) tag then s
+        else .offen
 
-/-- § 20 Abs 1 Z 1 und Abs 2: Beginn der Errichtung oder Änderung binnen drei Jahren, höchstens um drei Jahre verlängert. `anhaengig` ist der Tag eines noch nicht rechtskräftig erledigten Verlängerungsansuchens. Eine Verlängerung über drei Jahre gibt es nicht (`none`). -/
+/-- § 20 Abs 1 Z 1 und Abs 2: Beginn der Errichtung oder Änderung binnen drei Jahren, höchstens um drei Jahre verlängert. `antrag` ist ein anhängiges oder abgewiesenes Verlängerungsansuchen. Eine Verlängerung über drei Jahre gibt es nicht (`none`). -/
 def beginnErloschen (rechtskraft : Datum) (verlaengerung : Nat) (begonnen : Option Datum) (heute : Datum)
-    (anhaengig : Option Datum) : Option Erloeschen :=
+    (antrag : Option Verlaengerungsantrag) : Option Erloeschen :=
   if 3 < verlaengerung then none
   else some (mitAnsuchen (fristStatus rechtskraft (3 + verlaengerung) begonnen heute)
-    (anhaengig.map (gehemmt rechtskraft (3 + verlaengerung))))
+    rechtskraft (3 + verlaengerung) (begonnen.getD heute) antrag)
 
 /-- § 20 Abs 1 Z 2 und Abs 2: Übermittlung eines Abnahmebefunds, der die Voraussetzungen bestätigt, binnen fünf Jahren. -/
 def abnahmeErloschen (rechtskraft : Datum) (verlaengerung : Nat) (uebermittelt : Option Datum) (heute : Datum)
-    (anhaengig : Option Datum) : Option Erloeschen :=
+    (antrag : Option Verlaengerungsantrag) : Option Erloeschen :=
   if 3 < verlaengerung then none
   else some (mitAnsuchen (fristStatus rechtskraft (5 + verlaengerung) uebermittelt heute)
-    (anhaengig.map (gehemmt rechtskraft (5 + verlaengerung))))
+    rechtskraft (5 + verlaengerung) (uebermittelt.getD heute) antrag)
 
 /-- § 20 Abs 1 Z 1: Am dritten Jahrestag (15. 3. 2027, Montag) begonnen ist rechtzeitig, am Tag danach ist die Bewilligung erloschen. -/
 theorem ooelufteg_beginn_grenze :
@@ -120,7 +134,7 @@ theorem abnahme_wochenende :
   decide +kernel
 
 /-- § 20 Abs 2: höchstens drei Jahre Verlängerung. -/
-theorem verlaengerung_hoechstens_drei (rk : Datum) (e : Option Datum) (h : Datum) (v : Nat) (hv : 3 < v) (a : Option Datum) :
+theorem verlaengerung_hoechstens_drei (rk : Datum) (e : Option Datum) (h : Datum) (v : Nat) (hv : 3 < v) (a : Option Verlaengerungsantrag) :
     beginnErloschen rk v e h a = none ∧ abnahmeErloschen rk v e h a = none := by
   simp [beginnErloschen, abnahmeErloschen, hv]
 
@@ -131,8 +145,14 @@ example : beginnErloschen ⟨2002, 12, 31⟩ 0 none ⟨2027, 1, 1⟩ none = some
 example : beginnErloschen ⟨2017, 4, 3⟩ 0 none ⟨2020, 5, 4⟩ none = some .offen := by decide +kernel
 example : beginnErloschen ⟨2017, 4, 3⟩ 0 none ⟨2027, 1, 1⟩ none = some .erloschen := by decide +kernel
 /-- § 20 Abs 2: Ein rechtzeitiges, anhängiges Ansuchen hemmt den Ablauf. -/
-example : beginnErloschen ⟨2024, 3, 15⟩ 0 none ⟨2028, 1, 1⟩ (some ⟨2027, 3, 1⟩) = some .nicht := by decide +kernel
-example : beginnErloschen ⟨2024, 3, 15⟩ 0 none ⟨2028, 1, 1⟩ (some ⟨2027, 4, 1⟩) = some .erloschen := by decide +kernel
+example : beginnErloschen ⟨2024, 3, 15⟩ 0 none ⟨2028, 1, 1⟩ (some ⟨⟨2027, 3, 1⟩, none⟩) = some .nicht := by decide +kernel
+example : beginnErloschen ⟨2024, 3, 15⟩ 0 none ⟨2028, 1, 1⟩ (some ⟨⟨2027, 4, 1⟩, none⟩) = some .erloschen := by decide +kernel
+/-- § 20 Abs 2: Wird das Ansuchen später abgewiesen, bleibt ein Baubeginn während der Hemmung rechtzeitig; was danach von der Frist übrig ist, ist offen. -/
+theorem hemmung_bis_entscheidung :
+    beginnErloschen ⟨2024, 3, 15⟩ 0 (some ⟨2027, 4, 1⟩) ⟨2027, 7, 1⟩ (some ⟨⟨2027, 3, 1⟩, some ⟨2027, 6, 1⟩⟩) = some .nicht ∧
+    beginnErloschen ⟨2024, 3, 15⟩ 0 none ⟨2027, 6, 2⟩ (some ⟨⟨2027, 3, 1⟩, some ⟨2027, 6, 1⟩⟩) = some .offen ∧
+    beginnErloschen ⟨2024, 3, 15⟩ 0 none ⟨2030, 6, 2⟩ (some ⟨⟨2027, 3, 1⟩, some ⟨2027, 6, 1⟩⟩) = some .erloschen := by
+  decide +kernel
 example : gehemmt ⟨2024, 3, 15⟩ 3 ⟨2027, 3, 15⟩ = .ja := by decide +kernel
 example : gehemmt ⟨2024, 3, 15⟩ 3 ⟨2027, 3, 16⟩ = .nein := by decide +kernel
 
@@ -190,28 +210,38 @@ theorem ooelufteg_acht_wochen_grenze :
     untersagungRechtzeitig ⟨2026, 6, 1⟩ .ueberschneidung ⟨2026, 8, 3⟩ = some .offen := by
   decide +kernel
 
-/-- § 21 Abs 5: Darf mit der Ausführung begonnen werden? `mitteilung`: die Behörde hat schriftlich mitgeteilt, nicht zu untersagen. `untersagt`: Tag der Abfertigung eines Untersagungsbescheids (`none`: kein Bescheid). `vollstaendig`: die Anzeige war vollständig (nur dann läuft die Frist). Begonnen werden darf erst, wenn die Frist am Tag `heute` abgelaufen ist und kein rechtzeitiger Untersagungsbescheid vorliegt. -/
-def darfBeginnen (einlangen heute : Datum) (f : Untersagungsfrist) (mitteilung : Bool)
+/-- § 21 Abs 5: Darf mit der Ausführung begonnen werden? `mitteilungAm`: Tag, an dem die Behörde schriftlich mitgeteilt hat, nicht zu untersagen; sie zählt nur, wenn das „vor Ablauf der genannten Frist“ geschah, bei unvollständiger oder zweifelhafter Anzeige ist das offen. `untersagt`: Tag der Abfertigung eines Untersagungsbescheids (`none`: kein Bescheid). `vollstaendig`: die Anzeige war vollständig (nur dann läuft die Frist). Ohne wirksame Mitteilung darf erst begonnen werden, wenn die Frist am Tag `heute` abgelaufen ist; ein rechtzeitiger Untersagungsbescheid steht immer entgegen. -/
+def darfBeginnen (einlangen heute : Datum) (f : Untersagungsfrist) (mitteilungAm : Option Datum)
     (untersagt : Option Datum) (vollstaendig : Wertung) : Option Wertung :=
   if Datum.lt einlangen fassung21 then none
-  else if mitteilung then some .ja
   else
     (untersagungRechtzeitig einlangen f heute).bind fun amTag =>
-      let abgelaufen := Wertung.und vollstaendig (Wertung.nicht amTag)
-      match untersagt with
-      | none => some abgelaufen
-      | some d => (untersagungRechtzeitig einlangen f d).map fun w => Wertung.und abgelaufen (Wertung.nicht w)
+      (match untersagt with
+        | none => some Wertung.nein
+        | some d => untersagungRechtzeitig einlangen f d).bind fun verboten =>
+      (match mitteilungAm with
+        | none => some Wertung.nein
+        | some m =>
+          if Datum.lt heute m then some .nein
+          else (untersagungRechtzeitig einlangen f m).map fun w =>
+            match vollstaendig with
+            | .ja => w
+            | _ => .offen).map fun mitgeteilt =>
+      Wertung.und (Wertung.nicht verboten)
+        (Wertung.oder mitgeteilt (Wertung.und vollstaendig (Wertung.nicht amTag)))
 
-/-- § 21 Abs 3 und 5: Ist die Anzeige nicht vollständig, läuft die Frist nicht, also darf auch nach acht Wochen nicht begonnen werden; die schriftliche Mitteilung der Behörde erlaubt es immer. Ein verspäteter Untersagungsbescheid ändert daran nichts, eine unvollständige Anzeige oder ein laufende Frist bleiben ein Hindernis. -/
+/-- § 21 Abs 3 und 5: Ist die Anzeige nicht vollständig, läuft die Frist nicht, also darf auch nach acht Wochen nicht begonnen werden. Die schriftliche Mitteilung erlaubt den Beginn nur, wenn sie innerhalb der Frist erging. Ein rechtzeitiger Untersagungsbescheid steht auch dann entgegen, ein verspäteter nicht. -/
 theorem beginn_unvollstaendig :
-    darfBeginnen ⟨2026, 6, 1⟩ ⟨2026, 12, 1⟩ .achtWochen false none .nein = some .nein ∧
-    darfBeginnen ⟨2026, 6, 1⟩ ⟨2026, 12, 1⟩ .achtWochen false none .ja = some .ja ∧
-    darfBeginnen ⟨2026, 6, 1⟩ ⟨2026, 7, 27⟩ .achtWochen false none .ja = some .nein ∧
-    darfBeginnen ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ .achtWochen true none .offen = some .ja ∧
-    darfBeginnen ⟨2026, 6, 1⟩ ⟨2026, 12, 1⟩ .achtWochen false (some ⟨2026, 7, 27⟩) .ja = some .nein ∧
-    darfBeginnen ⟨2026, 6, 1⟩ ⟨2026, 12, 1⟩ .achtWochen false (some ⟨2026, 7, 28⟩) .ja = some .ja ∧
-    darfBeginnen ⟨2026, 6, 1⟩ ⟨2026, 12, 1⟩ .achtWochen false (some ⟨2026, 7, 28⟩) .nein = some .nein ∧
-    darfBeginnen ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ .achtWochen false (some ⟨2026, 7, 28⟩) .ja = some .nein := by
+    darfBeginnen ⟨2026, 6, 1⟩ ⟨2026, 12, 1⟩ .achtWochen none none .nein = some .nein ∧
+    darfBeginnen ⟨2026, 6, 1⟩ ⟨2026, 12, 1⟩ .achtWochen none none .ja = some .ja ∧
+    darfBeginnen ⟨2026, 6, 1⟩ ⟨2026, 7, 27⟩ .achtWochen none none .ja = some .nein ∧
+    darfBeginnen ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ .achtWochen (some ⟨2026, 6, 2⟩) none .ja = some .ja ∧
+    darfBeginnen ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ .achtWochen (some ⟨2026, 6, 2⟩) none .offen = some .offen ∧
+    darfBeginnen ⟨2026, 6, 1⟩ ⟨2026, 12, 1⟩ .achtWochen (some ⟨2026, 8, 10⟩) (some ⟨2026, 7, 27⟩) .ja = some .nein ∧
+    darfBeginnen ⟨2026, 6, 1⟩ ⟨2026, 12, 1⟩ .achtWochen none (some ⟨2026, 7, 27⟩) .ja = some .nein ∧
+    darfBeginnen ⟨2026, 6, 1⟩ ⟨2026, 12, 1⟩ .achtWochen none (some ⟨2026, 7, 28⟩) .ja = some .ja ∧
+    darfBeginnen ⟨2026, 6, 1⟩ ⟨2026, 12, 1⟩ .achtWochen none (some ⟨2026, 7, 28⟩) .nein = some .nein ∧
+    darfBeginnen ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ .achtWochen none (some ⟨2026, 7, 28⟩) .ja = some .nein := by
   decide +kernel
 
 /-- § 24 Abs 1: Die Auflassung ist vor der Ausführung anzuzeigen, wenn die Anlage bewilligungs- oder anzeigepflichtig war. -/
@@ -233,15 +263,15 @@ theorem ooelufteg_auflassung_beispiele :
 inductive Antragsstand where
   | keinerInDerFrist
   | anhaengig
-  | zurueckgezogenOderAbgewiesen
+  | erledigtOhneBewilligung
   | bewilligt
   deriving DecidableEq, Repr
 
-/-- § 29 Abs 2: Ist der Beseitigungsauftrag vollstreckbar? `keinerInDerFrist` heißt: die gesetzte Frist ist abgelaufen, ohne dass ein Antrag gestellt wurde. Nach Zurückziehung oder Abweisung beginnt die gesetzte Beseitigungsfrist erst, der Auftrag wird also mit dieser Maßgabe vollstreckbar; diese Frist ist nicht modelliert. -/
+/-- § 29 Abs 2: Ist der Beseitigungsauftrag vollstreckbar? `keinerInDerFrist` heißt: die gesetzte Frist ist abgelaufen, ohne dass ein Antrag gestellt wurde. `erledigtOhneBewilligung`: der Antrag wurde zurückgezogen, zurückgewiesen oder abgewiesen. Dann die gesetzte Beseitigungsfrist erst, der Auftrag wird also mit dieser Maßgabe vollstreckbar; diese Frist ist nicht modelliert. -/
 def beseitigungsauftragVollstreckbar : Antragsstand → Bool
   | .keinerInDerFrist => true
   | .anhaengig => false
-  | .zurueckgezogenOderAbgewiesen => true
+  | .erledigtOhneBewilligung => true
   | .bewilligt => false
 
 /-- § 29 Abs 2: Während des Verfahrens und nach Bewilligung ruht der Auftrag. -/
@@ -249,7 +279,7 @@ theorem ooelufteg_vollstreckbar_beispiele :
     beseitigungsauftragVollstreckbar .anhaengig = false ∧
     beseitigungsauftragVollstreckbar .bewilligt = false ∧
     beseitigungsauftragVollstreckbar .keinerInDerFrist = true ∧
-    beseitigungsauftragVollstreckbar .zurueckgezogenOderAbgewiesen = true := by
+    beseitigungsauftragVollstreckbar .erledigtOhneBewilligung = true := by
   decide
 
 end AustrianLawLean.OoeLuftEG.Verfahren

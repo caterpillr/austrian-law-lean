@@ -209,9 +209,10 @@ inductive Lagerfrist where
 def imBereich (s : Lagerstaette) : Bool :=
   decide (100 < s.kat2 ∧ s.kat2 ≤ 200) || decide (600 < s.kat3 ∧ s.kat3 ≤ 750) || decide (1000 < s.kat4 ∧ s.kat4 ≤ 5000)
 
-/-- § 42 Abs 3: acht Wochen für eine Lagerstätte mit nur einer Kategorie im genannten Bereich; fällt keine Kategorie in einen Bereich, sind es drei Monate („alle anderen übrigen“). Liegt eine Menge im Bereich und es lagern weitere Kategorien, sagt der Text nicht, welche Menge zählt: offen. `keine` ohne Anzeigepflicht nach Abs 1 oder 2. -/
+/-- § 42 Abs 3: acht Wochen für eine Lagerstätte mit nur einer Kategorie im genannten Bereich; fällt keine Kategorie in einen Bereich, sind es drei Monate („alle anderen übrigen“). Liegt eine Menge im Bereich und es lagern weitere Kategorien, sagt der Text nicht, welche Menge zählt: offen. `keine` ohne Anzeigepflicht nach Abs 1 oder 2; ist die Anzeigepflicht nach Abs 2 offen, ist auch die Frist offen. Vorausgesetzt ist, dass keine Ausnahme nach § 2 Abs 3 oder § 3 Z 24 greift (siehe `lagerAnzeige`). -/
 def lagerEntscheidungsfrist (s : Lagerstaette) : Lagerfrist :=
   if !abs1Schwelle s && gemeinsamLagerung s == .nein then .keine
+  else if !abs1Schwelle s && gemeinsamLagerung s == .offen then .offen
   else if !imBereich s then .dreiMonate
   else if (if 0 < s.kat1 then 1 else 0) + (if 0 < s.kat2 then 1 else 0) + (if 0 < s.kat3 then 1 else 0)
       + (if 0 < s.kat4 then 1 else 0) = 1 then .achtWochen
@@ -223,7 +224,8 @@ theorem ooelufteg_abs3_grenzen :
     lagerEntscheidungsfrist ⟨0, 0, 750, 0⟩ = .achtWochen ∧ lagerEntscheidungsfrist ⟨0, 0, 751, 0⟩ = .dreiMonate ∧
     lagerEntscheidungsfrist ⟨0, 0, 0, 5000⟩ = .achtWochen ∧ lagerEntscheidungsfrist ⟨0, 0, 0, 5001⟩ = .dreiMonate ∧
     lagerEntscheidungsfrist ⟨5, 0, 0, 0⟩ = .dreiMonate ∧ lagerEntscheidungsfrist ⟨0, 150, 700, 0⟩ = .offen ∧
-    lagerEntscheidungsfrist ⟨0, 80, 0, 400⟩ = .dreiMonate ∧ lagerEntscheidungsfrist ⟨0, 100, 0, 0⟩ = .keine := by
+    lagerEntscheidungsfrist ⟨0, 80, 0, 400⟩ = .dreiMonate ∧ lagerEntscheidungsfrist ⟨0, 100, 0, 0⟩ = .keine ∧
+    lagerEntscheidungsfrist ⟨0, 26, 26, 301⟩ = .offen := by
   decide
 
 example : lagerAnzeige ⟨2026, 12, 30⟩ musterKeineAusnahme ⟨0, 101, 0, 0⟩ = some .ja := by decide

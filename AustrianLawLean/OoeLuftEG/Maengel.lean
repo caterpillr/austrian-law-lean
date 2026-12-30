@@ -14,7 +14,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-§ 28 ist in der Fassung seit 1. September 2018 geprüft (`LOO40019065`); Prüfungen davor liefern `none`. Die Vierwochenfrist des Abs 1 ist eine Pflicht der Prüfstelle, keine Frist in einem Verfahren vor einer Behörde oder einem Gericht; die Hemmung im Frühjahr 2020 (COVID-19-VwBG) ist deshalb nicht angewandt.
+§ 28 ist in der Fassung seit 1. September 2018 geprüft (`LOO40019065`); `hoechstfrist` liefert für frühere Tage `none`; die übrigen Funktionen haben keinen Stichtag und setzen diese Fassung voraus. Die Vierwochenfrist des Abs 1 ist eine Pflicht der Prüfstelle, keine Frist in einem Verfahren vor einer Behörde oder einem Gericht; die Hemmung im Frühjahr 2020 (COVID-19-VwBG) ist deshalb nicht angewandt.
 
 ## Rechtsprechung
 
@@ -22,7 +22,7 @@ Am 30. Dezember 2026 abgefragt mit `ris.py judikatur` (‚LuftREnTG OÖ 2002‘ 
 
 ## Befunde
 
-* **Acht Wochen sind die Obergrenze, keine feste Frist.** Die Frist ist angemessen zu setzen und darf acht Wochen nicht übersteigen; nur wenn bloß ein Austausch der Anlage hilft und die Feuerung höchstens 1 MW hat, bis zu zwei oder fünf Jahre (`ooelufteg_frist_grenzen`).
+* **Acht Wochen sind die Obergrenze, keine feste Frist.** Die Frist ist angemessen zu setzen und darf acht Wochen nicht übersteigen; nur wenn vorgeschriebene Emissionsgrenzwerte und Abgasverluste nicht eingehalten werden, nur die Erneuerung der Anlage oder eines wesentlichen Bauteils hilft und die Feuerung höchstens 1 MW hat, bis zu zwei oder fünf Jahre (`ooelufteg_frist_grenzen`).
 * **Die Fünfjahresfrist braucht beide Grenzen.** Emissionsüberschreitung bis 100 % und Verlustüberschreitung bis 20 %; ist eine darüber, bleibt es bei zwei Jahren (`ueber_hundert`).
 
 ## Nicht modelliert

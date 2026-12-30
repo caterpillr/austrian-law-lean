@@ -30,11 +30,12 @@ Am 30. Dezember 2026 abgefragt mit `ris.py judikatur` (‚LuftREnTG OÖ 2002‘,
 ## Befunde
 
 * **Kleine Holzheizungen dürfen länger stehen.** Feste Brennstoffe unter 50 kW: erst nach mehr als drei Jahren Stillstand neu überprüfen, sonst nach mehr als einem Jahr (`ooelufteg_stillstand_grenze`).
-* **Ohne Befund genügt seit Mai 2026 die vorläufige Bestätigung** (`vorlaeufig_seit_2026`).
+* **Statt des Abnahmebefunds genügt seit Mai 2026 die vorläufige Bestätigung** (`vorlaeufig_seit_2026`), außer bei Anschluss an das Netz eines Erdgasunternehmens: Dort braucht die Versorgung über den Probebetrieb hinaus einen positiven Befund (§ 30 Abs 2, `erdgas_braucht_befund`).
 
 ## Nicht modelliert
 
 * § 22 Abs 2 (Inhalt der Abnahme, Probebetrieb), Abs 3 (wer berechtigt ist), Abs 4 (Verordnung); § 43 (Lagerstätten, sinngemäß).
+* Ob § 22 Abs 5 auch für die nach Abs 1a ausgenommenen elektrischen Nebenheizungen gilt (Abs 1a nimmt nur Abs 1 aus; `betriebZulaessigNachNachweis` beantwortet das nicht).
 * Die Einhaltung der Auflagen aus Bewilligung oder Anzeige (Eingabe `Befund`).
 * Annahme: Die Anlage unterliegt nicht der Industrieemissionsrichtlinie 2010/75/EU; für solche Anlagen gilt dieses Gesetz nicht (§ 2 Abs 5).
 
@@ -102,7 +103,7 @@ inductive Nachweis where
   | befundMangelhaft
   deriving DecidableEq, Repr
 
-/-- § 22 Abs 5 und § 30 Abs 2 dritter Satz: Darf die neu errichtete oder wesentlich geänderte Heizungsanlage in Betrieb genommen werden, soweit es auf den Nachweis ankommt? `erdgasNetz`: an die Leitungen eines Erdgasunternehmens angeschlossen; dann darf vor einem positiven Abnahmebefund nur zum Probebetrieb versorgt werden. Ein Befund, der Mängel ausweist, ist sonst nach dem neuen Wortlaut offen (er spricht nur vom erstellten Befund). `none` vor dem 1. August 2014. -/
+/-- § 22 Abs 5 und § 30 Abs 2 dritter Satz: Darf die neu errichtete oder wesentlich geänderte Heizungsanlage in Betrieb genommen werden, soweit es auf den Nachweis ankommt (für elektrische Nebenheizungen nach Abs 1a nicht entschieden)? `erdgasNetz`: an die Leitungen eines Erdgasunternehmens angeschlossen; dann darf vor einem positiven Abnahmebefund nur zum Probebetrieb versorgt werden. Ein Befund, der Mängel ausweist, ist sonst nach dem neuen Wortlaut offen (er spricht nur vom erstellten Befund). `none` vor dem 1. August 2014. -/
 def betriebZulaessigNachNachweis (tag : Datum) (erdgasNetz : Bool) (n : Nachweis) : Option Wertung :=
   if Datum.lt tag inkraftAbs1 then none
   else if erdgasNetz then some (if n = .befundEntspricht then .ja else .nein)

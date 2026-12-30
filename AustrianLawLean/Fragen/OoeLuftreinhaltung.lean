@@ -29,10 +29,10 @@ theorem frage_holzkessel_60kw :
 /-- **Frage:** Sie haben in Oberösterreich einen Holzkessel mit 60 kW ohne großen Öltank vollständig angezeigt, und die Behörde hat innerhalb von acht Wochen keinen Untersagungsbescheid abgeschickt. Dürfen Sie mit dem Einbau beginnen?
     **Antwort:** Ja. Wird innerhalb der Frist nicht untersagt, darf begonnen werden; bei einer Anlage mit 50 bis 400 kW beträgt die Frist acht Wochen (§ 21 Abs 3 und 5 Oö. LuftEG 2002). -/
 theorem frage_schweigen :
-    AustrianLawLean.OoeLuftEG.Verfahren.darfBeginnen ⟨2026, 6, 1⟩ ⟨2026, 8, 3⟩ .achtWochen false none .ja = some .ja := by
+    AustrianLawLean.OoeLuftEG.Verfahren.darfBeginnen ⟨2026, 6, 1⟩ ⟨2026, 8, 3⟩ .achtWochen none none .ja = some .ja := by
   decide +kernel
 
-/-- **Frage:** Sie haben in Oberösterreich eine Bewilligung für eine Gasanlage und noch nicht zu bauen begonnen. Die Bewilligung wurde am 15. März 2024 rechtskräftig. Ist sie am 16. März 2027 erloschen, wenn Sie keine Verlängerung beantragt haben?
+/-- **Frage:** Sie haben in Oberösterreich eine Bewilligung nach § 19 für eine Gasfeuerung und noch nicht zu bauen begonnen. Die Bewilligung wurde am 15. März 2024 rechtskräftig. Ist sie am 16. März 2027 erloschen, wenn Sie keine Verlängerung beantragt haben?
     **Antwort:** Ja. Mit der Errichtung muss binnen drei Jahren nach der Rechtskraft begonnen werden (§ 20 Abs 1 Z 1 Oö. LuftEG 2002). -/
 theorem frage_ooeluftreinhaltung_erloschen :
     AustrianLawLean.OoeLuftEG.Verfahren.beginnErloschen ⟨2024, 3, 15⟩ 0 none ⟨2027, 3, 16⟩ none = some .erloschen := by
@@ -68,7 +68,7 @@ theorem frage_ooeluftreinhaltung_verfall :
     AustrianLawLean.OoeLuftEG.Strafen.verfallMoeglich ⟨2026, 12, 30⟩ .brennstoffVerbot47Z2 true = some true := by
   decide
 
-/-- **Frage:** Sie lagern in Oberösterreich in einem Raum 80 l einer brennbaren Flüssigkeit der Gefahrenkategorie 2 und 400 l einer Flüssigkeit der Kategorie 4. Sie ist nicht mit einer Heizung verbunden und braucht keine Genehmigung nach Gewerbe- oder Abfallrecht. Müssen Sie diese Lagerstätte anzeigen?
+/-- **Frage:** Sie lagern in Oberösterreich in einem Raum 80 l einer brennbaren Flüssigkeit der Gefahrenkategorie 2 und 400 l einer Flüssigkeit der Kategorie 4. Sie ist nicht mit einer Heizung verbunden und braucht keine Genehmigung nach Gewerbe- oder Abfallrecht; auch anderes Landesrecht stellt die Einhaltung der Lagervorschriften nicht schon sicher. Müssen Sie diese Lagerstätte anzeigen?
     **Antwort:** Ja. Mehr als 50 l der Kategorie 2 zusammen mit mehr als 300 l der Kategorie 4 sind anzeigepflichtig (§ 42 Abs 2 Oö. LuftEG 2002). -/
 theorem frage_lagerung :
     AustrianLawLean.OoeLuftEG.Bewilligung.lagerAnzeige ⟨2026, 12, 30⟩ AustrianLawLean.OoeLuftEG.Bewilligung.musterKeineAusnahme ⟨0, 80, 0, 400⟩ = some .ja := by

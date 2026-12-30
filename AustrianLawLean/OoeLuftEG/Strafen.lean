@@ -29,7 +29,7 @@ Am 30. Dezember 2026 abgefragt mit `ris.py judikatur` (‚LuftREnTG OÖ 2002‘ 
 
 ## Befunde
 
-* **Ab 1 MW wird aus 3.000 Euro 10.000 Euro** (Abs 3 Z 4), für jede Übertretung nach Abs 2, die mit der Anlage zusammenhängt (`ab_1MW_hoeher`).
+* **Ab 1 MW wird aus 3.000 Euro 10.000 Euro** (Abs 3 Z 4), für die Übertretungen nach Abs 2, die mit der Anlage zusammenhängen; ausgenommen sind hier Z 23b (Verweis ins Leere) und die erste verspätete Registrierung, für die das Modell keinen Betrag nennt (`ab_1MW_hoeher`).
 * **Verfall nur bei Brennstoff- und Prüfbericht-Übertretungen** (Abs 2 Z 1, 2 und 4).
 
 ## Nicht modelliert
@@ -88,11 +88,17 @@ def strafbar (tattag : Datum) : Tat → Option Wertung
     | .inspektionNichtVeranlasst47Z23b => .offen
     | _ => .ja)
 
-/-- § 47 Abs 3 Z 4: Bei einer Anlage ab 1 MW gilt für die Abs-2-Tatbestände der höhere Rahmen. -/
-theorem ab_1MW_hoeher :
-    hoechststrafeCent ⟨2026, 12, 30⟩ .brennstoffe47Z1 false = some 300000 ∧
-    hoechststrafeCent ⟨2026, 12, 30⟩ .brennstoffe47Z1 true = some 1000000 := by
-  decide
+/-- § 47 Abs 3 Z 4: Bei einer Anlage ab 1 MW gilt für jede modellierte Tat der höhere Rahmen, außer für Z 23b (Verweis ins Leere) und die erste verspätete Registrierung. -/
+theorem ab_1MW_hoeher (t : Tat) (h1 : t ≠ .inspektionNichtVeranlasst47Z23b) (h2 : t ≠ .registerNichtEingetragen false) :
+    hoechststrafeCent ⟨2026, 12, 30⟩ t true = some 1000000 := by
+  cases t with
+  | registerNichtEingetragen w => cases w <;> first | exact absurd rfl h2 | decide
+  | inspektionNichtVeranlasst47Z23b => exact absurd rfl h1
+  | _ => decide
+
+example : hoechststrafeCent ⟨2026, 12, 30⟩ .brennstoffe47Z1 false = some 300000 ∧
+    hoechststrafeCent ⟨2026, 12, 30⟩ .brennstoffe47Z1 true = some 1000000 :=
+  ⟨by decide, ab_1MW_hoeher _ (by decide) (by decide)⟩
 
 /-- § 47 Abs 3 Z 1 und Z 4: Im Wiederholungsfall bis 10.000 Euro; für die erste Unterlassung ist der Rahmen offen (siehe Wortlautfragen). -/
 theorem register_wiederholung (ab1 : Bool) :
