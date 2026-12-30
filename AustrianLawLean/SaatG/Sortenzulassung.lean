@@ -105,7 +105,7 @@ inductive Ausgang where
   | offen
   deriving DecidableEq, Repr
 
-/-- Ausgang einer Eingabe mit Fristende `ende` (ein Tag nach dem Ereignis, Fristende vorwärts gezählt) und Eingang am
+/-- Ausgang einer Eingabe mit Fristende `ende` (vorwärts gezählte Frist) und Eingang am
     Tag `eingang`. Liegt der Stichtag `stichtag` vor dem Beginn der Fassung, ist der Ausgang `offen`. -/
 def ausgang (stichtag ende eingang : Datum) : Ausgang :=
   if Datum.lt stichtag fassungBeginn then .offen
@@ -170,10 +170,11 @@ inductive ErloeschenGrund where
   | aufhebungVonAmtsWegen
   deriving DecidableEq, Repr
 
-/-- § 59 Abs 3, Schlussteil („zu allen Punkten davor“): Erlischt die Sortenzulassung durch Zeitablauf, Abweisung eines
+/-- § 59 Abs 3 samt Schlussteil: Erlischt die Sortenzulassung durch Zeitablauf, Abweisung eines
     Verlängerungsantrags oder Verzicht, so ist die Anerkennung oder Zulassung und das Inverkehrbringen von Saatgut dieser
     Sorte „bis längstens 30. Juni des dritten Jahres nach Erlöschen der Sortenzulassung“ zulässig. Bei Aufhebung von
-    Amts wegen sagt der Text nichts: `none`.
+    Amts wegen sagt der Text nichts: `none`. Annahme: Die Zulassung erlischt unter dem geltenden Gesetz (ab 1. Juli
+    1997); ein früheres Jahr weist die Funktion nicht ab.
 
     @key 10011033/p59/abs2
     @key 10011033/p59/abs3 -/
@@ -206,7 +207,7 @@ def einwendungAusgang (veroeffentlicht eingang : Datum) : Ausgang :=
   else if covidBeruehrt veroeffentlicht && Datum.lt (einwendungsEnde veroeffentlicht) eingang then .offen
   else ausgang eingang (einwendungsEnde veroeffentlicht) eingang
 
-/-- Beispiel zur Definition: zehn Jahre Verlängerung sind zulässig, elf nicht. -/
+/-- Beispiel zur Definition: Zehn Jahre Verlängerung sind zulässig, elf nicht. -/
 theorem verlaengerung_hoechstens_zehn :
     verlaengerungZulaessig 10 = true ∧ verlaengerungZulaessig 11 = false := by
   decide

@@ -21,7 +21,7 @@ Fassung: § 19 (`NOR40234820`), Düngemittelgesetz 2021 (Gesetzesnummer `2001156
 Fassung: § 22 (`NOR40234823`), Düngemittelgesetz 2021 (Gesetzesnummer `20011560`), seit 1. Oktober 2021.
 
 Eine frühere Fassung (Düngemittelgesetz 1994) ist nicht modelliert. Bei `meldungVorAufnahme`, `altzulassungInVerkehr` und
-`egDuengemittelInVerkehr` gibt ein Stichtag vor dem 1. Oktober 2021 `offen`; `zulassungsEnde` gibt dort `none`, und
+`egDuengemittelInVerkehr` gibt ein Stichtag vor dem 1. Oktober 2021 `offen`; `zulassungsEnde` gibt dort `vorFassung`, und
 `zulassungPflicht` sowie `StrafZiffer.hoechstbetrag` kennen keinen Stichtag.
 
 ## Anwendungsbereich
@@ -237,7 +237,7 @@ theorem strafrahmen_beispiel :
   decide
 
 /-- § 22 Abs 2: Am 1. Jänner 2025 darf eine Altzulassung noch in Verkehr gebracht werden, am 2. Jänner 2025 nicht
-    mehr; sind die Tatsachen nicht gegeben, ist es `offen`. -/
+    mehr aufgrund der Altzulassung; sind die Tatsachen nicht gegeben, ist es `offen`. -/
 theorem altzulassung_bis_2025 :
     altzulassungInVerkehr true true true ⟨2025, 1, 1⟩ = .ja ∧
     altzulassungInVerkehr true true true ⟨2025, 1, 2⟩ = .nein ∧

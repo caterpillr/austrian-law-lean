@@ -2,7 +2,7 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Saatgutgesetz 1997: Verwaltungsstrafen (§ 71 Abs 1 bis 2)
+# Saatgutgesetz 1997: Verwaltungsstrafen (§ 71 Abs 1)
 
 RIS, Saatgutgesetz 1997 (Gesetzesnummer `10011033`), geltende Fassung am 30. Dezember 2026.
 
@@ -21,6 +21,7 @@ keine Wertanpassung.
 ## Nicht modelliert
 
 * Verfolgungsverjährung (§ 71 Abs 3, zwei Jahre): ihr Beginn richtet sich nach dem VStG und ist nicht geprüft.
+* Das Zusammentreffen mehrerer Tatbestände (Konsumtion, siehe ‚Rechtsprechung‘): Der Höchstbetrag gilt je Tat.
 * Verfall (§ 72) und die Strafbarkeit des Versuchs (§ 71 Abs 2): kein Einfluss auf den Betrag hier.
 * Die Tatbestände sind nur als Gruppen eingegeben; ob eine Tat einen Tatbestand erfüllt, wird nicht geprüft.
 
@@ -31,7 +32,9 @@ keine Wertanpassung.
 ## Rechtsprechung
 
 Norm- und Wortsuche im RIS am 30. Dezember 2026: VwGH 16. 9. 1999, 99/07/0086, hebt einen Bescheid auf, soweit er nach
-§ 71 Abs 1 Z 2 lit c in Verbindung mit § 15 Abs 1 (Stammfassung) bestraft hat. VwGH 15. 7. 1999, 99/07/0083, nennt § 71
+§ 71 Abs 1 Z 2 lit c in Verbindung mit § 15 Abs 1 (Stammfassung) bestraft hat: Wer Senf, der von vornherein kein Saatgut
+im Sinn des Gesetzes sein kann, als Saatgut in Verkehr bringt (Z 1 lit a), verletzt damit zwingend auch die
+Kennzeichnungspflicht und ist dafür nicht zusätzlich zu bestrafen (Konsumtion). VwGH 15. 7. 1999, 99/07/0083, nennt § 71
 bei der Einordnung des Verfalls. Zu den Beträgen der geltenden Fassung wurde keine Entscheidung gefunden.
 
 Keine Rechtsauskunft. Siehe README.

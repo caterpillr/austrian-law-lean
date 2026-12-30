@@ -136,3 +136,11 @@ Aus einer zweiten Durchsicht nur der Lean-Aussagen: `zulassungsEnde` hat einen e
 Befristung noch Verlängerung, Beispielsätze sind als „Beispiel zur Definition“ gekennzeichnet, die Fragen belegen ihre Antworten mit
 dem Satz, § 9 Abs 5 „spätestens jedoch nach zehn Jahren“ ist Satz 3 und nicht mehr als offene Frage geführt. Alle modellierten
 Paragraphen haben Stellen-Schlüssel (`tools/stellen.py` ohne Befund für diese Module).
+
+## Schlussdurchsicht vor dem PR
+
+Eine weitere frische KI-Instanz hat alle Definitionen und Satzaussagen nach den Korrekturen mit dem Gesetzestext verglichen.
+Kein falsches Ergebnis. Geändert sind nur Texte: Der DMG-Kopf nannte für `zulassungsEnde` noch `none` statt `vorFassung`; im
+Docstring von `letzteAbgabe` stand eine Wendung in Anführungszeichen, die nicht im Gesetz steht, und die Annahme zum
+Zeitpunkt des Erlöschens fehlte; im Kopf von `SaatG/Strafen.lean` fehlte der Grund der Aufhebung in VwGH 99/07/0086
+(Konsumtion).
