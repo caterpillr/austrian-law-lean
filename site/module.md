@@ -1010,6 +1010,7 @@
 | [`AZG/UnionsLenkzeiten13a.lean`](AustrianLawLean/AZG/UnionsLenkzeiten13a.lean) | §§ 13a AZG, VO (EG) 561/2006 Art 4, 6 bis 10, 12 | `azg_vo_lenkzeit`, `azg_vo_pausen`, `azg_vo_ruhezeit`, `azg_vo_gelegenheit_offen`, `azg_vo_wochenruhe_spaetestens` |
 | [`AZG/Zeitguthaben19e.lean`](AustrianLawLean/AZG/Zeitguthaben19e.lean) | §§ 19e, 19f AZG, OGH RS0119870, RS0119871, RS0121637 | `azg_austritt_grundbetrag_bleibt`, `azg_wahlrecht_nach_frist`, `azg_abbau_durchrechnung`, `azg_abbau_freier_tag` |
 | [`AZG/Zugpersonal18f.lean`](AustrianLawLean/AZG/Zugpersonal18f.lean) | §§ 18f, 18g, 18h, 18i, 18j, 18k AZG | `azg_grenzueberschreitend`, `azg_ruhefolge`, `azg_bahn_pausen`, `azg_fahrzeit` |
+| [`AZHG/Auslandszulage.lean`](AustrianLawLean/AZHG/Auslandszulage.lean) | §§ 1 bis 13, 27 und 28 AZHG, VwGH Ra 2015/12/0007 | `inlandsVorbereitung_ohne_zuschlag`, `praemie_ruht_kein_betrag` |
 | [`BaeckAG/Arbeitszeit.lean`](AustrianLawLean/BaeckAG/Arbeitszeit.lean) | §§ 2, 3, 5, 7, 8a, 8b, 9 BäckAG | `nachtNach8a`, `nachtNach8b`, `wochenendruheEingehalten`, `wochenende_frueh_nach_sonntag` |
 | [`BAG/Aufloesung.lean`](AustrianLawLean/BAG/Aufloesung.lean) | §§ 15, 15a BAG | `ohne_schriftform_nie_wirksam`, `minderjaehriger_braucht_zustimmung`, `termin15a_nur_12_und_24`, `lehrberechtigter_ohne_mediation` |
 | [`BAG/Lehrvertrag.lean`](AustrianLawLean/BAG/Lehrvertrag.lean) | § 12 Abs 1 und 7 BAG (Lehrvertrag schriftlich; ohne Schriftform nicht nichtig) | `formmangel_nicht_nichtig`, `zustimmung_nur_minderjaehrig` |
@@ -1182,6 +1183,7 @@
 | [`BgldFLG/Wirkungen.lean`](AustrianLawLean/BgldFLG/Wirkungen.lean) | §§ 4 bis 6, 27 Abs 4, 28, 55 bis 57, 62, 98 Abs 3, 105 Abs 2, 106 Bgld. FLG (Vorbehalte, Verkauf, Anteile, Teilung, Fristen, Strafen) | `bgld_schwelle_grenze`, `bgld_zweidrittel_grenze`, `vorkauf_frist_grenze`, `erklaerung_ohne_angebot_genuegt_nicht`, `stoerung_niedriger_rahmen` |
 | [`BgldFwG/Kosten.lean`](AustrianLawLean/BgldFwG/Kosten.lean) | §§ 64, 65, 82 Bgld. FwG 2019 | `antrag_feiertag_offen`, `antrag_fristen_grenzen` |
 | [`BgldFwG/Mitglieder.lean`](AustrianLawLean/BgldFwG/Mitglieder.lean) | §§ 24, 41, 68, 69, 89 Bgld. FwG 2019 | `aufnahme_verurteilung_schlaegt_offen`, `kein_regelwahljahr_schaltjahr`, `periodenende_lesarten` |
+| [`BgldGBezG/Bezuege.lean`](AustrianLawLean/BgldGBezG/Bezuege.lean) | §§ 4, 6–8, 10, 11, 17, 22 Bgld. GBezG | `buergermeisterProzentBgo_monoton`, `sitzungsgeldAnspruch` |
 | [`BgldGlBG/Entschaedigung.lean`](AustrianLawLean/BgldGlBG/Entschaedigung.lean) | § 22 Abs 2, § 30 Abs 3, § 32 Abs 1 bis 9, § 33 und § 40 Bgld. GADG, § 39 Abs 2 und 4 | `fristFuer`, `mindestEntschaedigung`, `ersatzBewerbung`, `beweisfolgeEntgelt` |
 | [`BgldGO/Aufsicht.lean`](AustrianLawLean/BgldGO/Aufsicht.lean) | §§ 86, 86b, 87 und 89 bis 93 Bgld. GemO (Burgenland, Aufsicht) | `innehalten_braucht_beides`, `nichtigkeit_ohne_frist_der_gemo`, `unter_haelfte_muss` |
 | [`BgldGO/Gemeinderat.lean`](AustrianLawLean/BgldGO/Gemeinderat.lean) | §§ 36 Abs 2 und 3, 41 Abs 1 und 2, 42 Abs 1 BgldGO (Burgenland) | `vorlauf_acht_tage`, `vorlauf_erschienen_heilt`, `beschluss_gleichstand_bescheid`, `beschluss_gleichstand_ohne_bescheid` |
@@ -1194,6 +1196,9 @@
 | [`BgldGO/Vorstand.lean`](AustrianLawLean/BgldGO/Vorstand.lean) | §§ 17 Abs 1, 26, 41 Abs 1 und 2 BgldGO 2003 | `bgld_absetzung_braucht_beteiligung`, `bgld_absetzung_grenzen_beispiel`, `bgld_vorstand_groesse`, `bgld_misstrauen_vorstandsmitglied_offen` |
 | [`BgldGWO/Wahlrecht.lean`](AustrianLawLean/BgldGWO/Wahlrecht.lean) | §§ 16 bis 19a GWO Bgld (Wahlrecht, Wohnsitz, Ausschluss, Wählbarkeit) | `wohnsitz_mittelpunkt`, `hauptwohnsitz_und_ausschlussgrund`, `ausschluss_grenzen` |
 | [`BgldGWO/Wahlvorschlag.lean`](AustrianLawLean/BgldGWO/Wahlvorschlag.lean) | §§ 3, 31, 106 GWO Bgld (Stichtag, Frist 58 Tage mit Verschiebung, Unterschriften) | `bgld_frist_karfreitag`, `fristEnde_nie_frueher`, `bgld_stichtag_grenzen` |
+| [`BgldHKV/Feuerungsanlagen.lean`](AustrianLawLean/BgldHKV/Feuerungsanlagen.lean) | §§ 23 Abs 2, 25 Abs 2, 27 Abs 1, 28 Abs 1 und 2, 36a, 36b Bgld. HKG | `gas_klein_vier_jahre`, `bgldhkv_meldung_grenze`, `umfassend_fenster` |
+| [`BgldHKV/Maengel.lean`](AustrianLawLean/BgldHKV/Maengel.lean) | §§ 32 Abs 1, 2, 4, 5a, 5b, 6, 35a Abs 4 und 6, 36 Abs 1 Bgld. HKG | `bgldhkv_erneuerung_grenzen`, `sanierung_grenze`, `heizsaison_kein_verbot` |
+| [`BgldHKV/Strafen.lean`](AustrianLawLean/BgldHKV/Strafen.lean) | § 51 Abs 1 Z 19, 20, 27, 30 Bgld. HKG | `genau_zwoelf_kw`, `meldung_strafbar_grenze` |
 | [`BgldHKV/Ueberpruefung.lean`](AustrianLawLean/BgldHKV/Ueberpruefung.lean) | §§ 39 Abs 1, 42a Abs 1 Bgld. HKV 2019 | `zwoelf_kw_grenze`, `fassungsgrenze_offen`, `verordnung_gegen_gesetz` |
 | [`BgldIPPC/Strafen.lean`](AustrianLawLean/BgldIPPC/Strafen.lean) | § 29 Bgld. IPPC-Anlagengesetz (Strafrahmen 3 500 Euro, Gerichtsvorbehalt, Geltung ab 27. April 2021) | `BgldIPPC.Strafen.bgld_geldstrafe_nur_wenn` |
 | [`BgldJagdG/Abschuss.lean`](AustrianLawLean/BgldJagdG/Abschuss.lean) | §§ 82, 84, 85, 162 Burgenländisches Jagdgesetz 2017: Rehwildplan bis 1. Februar, Schweigen bis 1. April, 20 % Toleranz, Strafen | `toleranz_aufgerundet`, `plan_gilt_nur_rehwild` |
@@ -3916,7 +3921,10 @@
 | [`NOeSHAG/Ruhen.lean`](AustrianLawLean/NOeSHAG/Ruhen.lean) | § 28 NÖ SAG (Ruhen bei Spital, Haft, Ausland) | `zwei_monate_nie_ruhen` |
 | [`NOeSHAG/Verfahren.lean`](AustrianLawLean/NOeSHAG/Verfahren.lean) | §§ 21, 25, 27, 39 bis 42 NÖ SAG | `bescheidpflicht_dauerleistung`, `minderjaehrig_kein_eigener_antrag` |
 | [`NOeSHAG/Zusatzleistungen.lean`](AustrianLawLean/NOeSHAG/Zusatzleistungen.lean) | §§ 18 bis 20 NÖ SAG | `bestattungAnteilLand_deckt`, `krankenschutz_bezug` |
-| [`NOeSportG/Befugnisse.lean`](AustrianLawLean/NOeSportG/Befugnisse.lean) | §§ 15, 26, 26b, 28 NÖ Sportgesetz (Schischule, Schilehrer, Helm, Bergführer) | `alter_schlaegt_offen`, `haftpflicht_schlaegt_offen` |
+| [`NOeSportG/Anerkennung.lean`](AustrianLawLean/NOeSportG/Anerkennung.lean) | § 28 Abs 4 und 5, §§ 30a, 30b NÖ Sportgesetz (Bergführer aus anderen Staaten, Anerkennung) | `ausgleich_voll_schliesst_massnahme_aus`, `zwingende_gruende_gehen_vor` |
+| [`NOeSportG/Befugnisse.lean`](AustrianLawLean/NOeSportG/Befugnisse.lean) | §§ 15, 26, 26b, 26c, 28 NÖ Sportgesetz (Schischule, Schilehrer, Helm, Bergführer) | `alter_schlaegt_offen`, `haftpflicht_schlaegt_offen` |
+| [`NOeSportG/Berufsausweis.lean`](AustrianLawLean/NOeSportG/Berufsausweis.lean) | §§ 30c bis 30h NÖ Sportgesetz (Europäischer Berufsausweis, Fristen, Fiktion) | `ausgestellt_in_der_frist_keine_fiktion`, `unvollstaendig_keine_sichere_fiktion` |
+| [`NOeSportG/Fortbetrieb.lean`](AustrianLawLean/NOeSportG/Fortbetrieb.lean) | §§ 16 bis 22 NÖ Sportgesetz (Unterlagen, Anzeigen, Vertreter, Fortbetrieb, Entziehung) | `stellvertreter_gemischt_offen`, `gf_sommer_bis_dezember` |
 | [`NOeStrG/Anrainer.lean`](AustrianLawLean/NOeStrG/Anrainer.lean) | §§ 6, 7, 14 NÖ StraßenG 1999 (Privatstraße als Gemeindestraße, Planungsgebiet, Duldungspflichten) | `dreissig_jahre_grenze`, `schutz_genuegt` |
 | [`NOeStrG/Bauabstand.lean`](AustrianLawLean/NOeStrG/Bauabstand.lean) | § 13b NÖ StraßenG 1999 (Bauten an Landesstraßen, 10 m, Ortsbereich, Zustimmungsfiktion) | `noe_pflicht_ja_gdw`, `noe_pflicht_nein_gdw`, `noe_ueber_oder_unter_jeder_abstand`, `noe_fiktion_schweigen` |
 | [`NOeStrG/Enteignung.lean`](AustrianLawLean/NOeStrG/Enteignung.lean) | §§ 11, 11a NÖ Straßengesetz 1999 (Neufestsetzung beim Landesgericht, Einverleibung, Rückübereignung nach drei bis zehn Jahren) | `frueheAufforderung_nie_moeglich`, `erloschen_im_elften_jahr_2032` |
@@ -6297,6 +6305,9 @@
 | [`WKJHG/JungeErwachsene.lean`](AustrianLawLean/WKJHG/JungeErwachsene.lean) | §§ 33, 36 WKJHG 2013 | `wkjhg_ohne_erziehungshilfe`, `wkjhg_hilfe_monoton`, `rueckwirkend_schalttag` |
 | [`WKJHG/Pflege.lean`](AustrianLawLean/WKJHG/Pflege.lean) | §§ 38, 41, 44a WKJHG 2013 | `verwandte_ohne_bewilligung`, `krise_braucht_ausbildung`, `wkjhg_ausschluss_schlaegt_offen` |
 | [`WKJHG/Strafen.lean`](AustrianLawLean/WKJHG/Strafen.lean) | § 53 WKJHG 2013 | `betraege_nach_absatz` |
+| [`WKLAG/Foerderhoehe.lean`](AustrianLawLean/WKLAG/Foerderhoehe.lean) | §§ 5 Abs 2 und 5, 6 Abs 2 Wärme- und Kälteleitungsausbaugesetz | `hoechstgrenzenAm`, `hoechstgrenzen_monoton`, `landGrenzeOk` |
+| [`WKLAG/Fristen.lean`](AustrianLawLean/WKLAG/Fristen.lean) | §§ 8 Abs 2, 15 Abs 3 Wärme- und Kälteleitungsausbaugesetz | `beginnRechtzeitig`, `abschlussInFrist`, `umstellungsplanRueckzug` |
+| [`WKLAG/Voraussetzungen.lean`](AustrianLawLean/WKLAG/Voraussetzungen.lean) | §§ 2 Abs 1, 4 Abs 3 und 4, 15 Abs 4 Wärme- und Kälteleitungsausbaugesetz | `beginnFoerderfaehig`, `kompressorAnteilOk`, `kumulierungOk`, `mittelFuerAnsuchen` |
 | [`WKlG/Altbestand.lean`](AustrianLawLean/WKlG/Altbestand.lean) | § 23 Abs 1, 4, 5 und 9 Wiener Kleingartengesetz 1996, VwGH 2001/05/1212, LVwG Wien VGW-112/067/10792/2024 | `nur_kleingartenhaeuser`, `nachbarabstand_braucht_zustimmung`, `zubau_nach_1991_nicht_erfasst`, `daemmung_abs9_grenzen` |
 | [`WKlG/Anlagen.lean`](AustrianLawLean/WKlG/Anlagen.lean) | §§ 12 Abs 5, 14 Abs 1 und 2, 15 Wiener Kleingartengesetz 1996, VwGH 2013/05/0169 | `dach_waende_grenzen`, `wegabstand_breit_lesarten`, `senkgrube_grenzen` |
 | [`WKlG/Bebauung.lean`](AustrianLawLean/WKlG/Bebauung.lean) | §§ 1, 2, 3, 5, 7, 12 bis 16 Wiener Kleingartengesetz 1996, VwGH 2003/05/0032, 2009/05/0012, 2013/05/0043, 2005/05/0316 | `flaeche_zulaessig_gdw`, `volle_flaeche_ab`, `plan_erhoeht_nie`, `balkon_freibetrag`, `abstand_sprung_10m`, `haus_terrasse_drittel`, `grenzen_reichen_nicht` |
