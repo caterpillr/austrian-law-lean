@@ -199,7 +199,7 @@ def monatsgebuehr (zahlungsMonat : Monat) (wetten : List Wette) : Nat :=
 
 /-- Eine Sportwette beim Wettbüro: kein Zufallsspiel im Sinn des § 1, Anbieter ist Unternehmer, 100 Euro Einsatz, im Inland abgeschlossen. -/
 def sportwette : Wette :=
-  { spiel := { zufallVorwiegend := false, anbieter := { selbststaendigNachhaltig := true }, einsatzCent := 10000, gewinnInAussicht := true },
+  { spiel := { spielAm := ⟨2025, 5, 1⟩, zufallVorwiegend := false, anbieter := { selbststaendigNachhaltig := true }, einsatzCent := 10000, gewinnInAussicht := true },
     gegeneinsatzCent := 20000, abschlussImInland := true, vermitteltInsAusland := false, teilnahmeVomInland := false,
     anleiheTreffer := false, differenzgeschaeft := false }
 

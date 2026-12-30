@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Begriff der Invalidität (§§ 255 und 255a ASVG)
 
-Fassung: RIS, geltende Fassung vom 29. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 255 (`NOR40178781`), § 255a (`NOR40190816`);
+Fassung: RIS, geltende Fassung vom 29. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 255 (`NOR40178781`), § 255a (`NOR40190816`), § 666 (`NOR40137778`);
 § 255 gilt in dieser Fassung seit 1. Jänner 2016. Das Modell antwortet für Stichtage ab 1. Jänner 2016, davor `offen` (ältere Fassungen nicht
 modelliert). Für Angestellte gilt § 273 (Berufsunfähigkeit), hier nicht modelliert.
 
@@ -172,7 +172,8 @@ theorem asvg_haertefall_schwellen :
     haertefall ⟨2026, 5, 1⟩ { musterHaertefall with keinArbeitsplatzInEinemJahr := offen } = offen ∧
     haertefall ⟨2021, 3, 1⟩ musterHaertefall = nein ∧ haertefall ⟨2021, 4, 1⟩ musterHaertefall = ja := by decide
 
-/-- § 666 Abs 4: Alter beim Tätigkeitsschutz nach dem Stichtagsjahr (`none` vor 2013). -/
+/-- § 666 Abs 4: Alter beim Tätigkeitsschutz nach dem Stichtagsjahr (`none` vor 2013).
+    @key 10008147/p666/abs4 -/
 def schutzalter (jahr : Nat) : Option Nat :=
   if jahr < 2013 then none else if jahr ≤ 2014 then some 58 else if jahr ≤ 2016 then some 59 else some 60
 

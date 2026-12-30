@@ -1,0 +1,27 @@
+digraph "Bild 1b: Staatsbürgerschaft" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 1b: Staatsbürgerschaft"; labelloc=t; fontname="Helvetica";
+  "oest" [label="Österreichische\nStaatsbürgerschaft oder\nanerkannter Flüchtling?", URL="docs/AustrianLawLean/StudFG/DiagrammStudienbeihilfe.html#AustrianLawLean.StudFG.DiagrammStudienbeihilfe.Lage1", tooltip="Österreichische Staatsbürgerschaft oder anerkannter Flüchtling?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244258/NOR40244258.html", fillcolor="#dbe9f7"];
+  "ewr" [label="Staatsbürgerschaft eines\nEU- oder EWR-Landes?", URL="docs/AustrianLawLean/StudFG/DiagrammStudienbeihilfe.html#AustrianLawLean.StudFG.DiagrammStudienbeihilfe.Lage1", tooltip="Staatsbürgerschaft eines EU- oder EWR-Landes?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244258/NOR40244258.html", fillcolor="#f2f2f2"];
+  "verb" [label="Arbeiten Sie oder Ihre\nFamilie in Österreich,\nhaben Sie hier das\nDaueraufenthaltsrecht oder\neine echt enge Verbindung\nzu Österreich?", URL="docs/AustrianLawLean/StudFG/DiagrammStudienbeihilfe.html#AustrianLawLean.StudFG.DiagrammStudienbeihilfe.Lage1", tooltip="Arbeiten Sie oder Ihre Familie in Österreich, haben Sie hier das Daueraufenthaltsrecht oder eine echt enge Verbindung zu Österreich?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244258/NOR40244258.html", fillcolor="#f2f2f2"];
+  "dritt" [label="Aufenthaltstitel\n„Daueraufenthalt-EU“,\noder Familie eines\nÖsterreichers oder eines\nin Österreich arbeitenden\nEU-Bürgers?", URL="docs/AustrianLawLean/StudFG/DiagrammStudienbeihilfe.html#AustrianLawLean.StudFG.DiagrammStudienbeihilfe.Lage1", tooltip="Aufenthaltstitel „Daueraufenthalt-EU“, oder Familie eines Österreichers oder eines in Österreich arbeitenden EU-Bürgers?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244258/NOR40244258.html", fillcolor="#f2f2f2"];
+  "k-weiter2" [label="Weiter mit Bild 2a.", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.Antrag", tooltip="Weiter mit Bild 2a.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244259/NOR40244259.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-ewr-nein" [label="Wahrscheinlich nicht\ngleichgestellt. Fragen Sie\ndennoch bei der\nStipendienstelle: Verträge\nder EU können mehr\ngewähren.", URL="docs/AustrianLawLean/StudFG/DiagrammStudienbeihilfe.html#AustrianLawLean.StudFG.DiagrammStudienbeihilfe.Lage1", tooltip="Wahrscheinlich nicht gleichgestellt. Fragen Sie dennoch bei der Stipendienstelle: Verträge der EU können mehr gewähren.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244258/NOR40244258.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-gleich-offen" [label="Offen: Ob Sie\ngleichgestellt sind,\nentscheidet die\nStipendienstelle. Stellen\nSie den Antrag trotzdem.", URL="docs/AustrianLawLean/StudFG/DiagrammStudienbeihilfe.html#AustrianLawLean.StudFG.DiagrammStudienbeihilfe.Lage1", tooltip="Offen: Ob Sie gleichgestellt sind, entscheidet die Stipendienstelle. Stellen Sie den Antrag trotzdem.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244258/NOR40244258.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-dritt-nein" [label="Wahrscheinlich nicht\ngleichgestellt. Abkommen\nkönnen anderes vorsehen.\nFragen Sie bei der\nStipendienstelle.", URL="docs/AustrianLawLean/StudFG/DiagrammStudienbeihilfe.html#AustrianLawLean.StudFG.DiagrammStudienbeihilfe.Lage1", tooltip="Wahrscheinlich nicht gleichgestellt. Abkommen können anderes vorsehen. Fragen Sie bei der Stipendienstelle.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244258/NOR40244258.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-gleich-frage" [label="Offen: Fragen Sie mit\nIhrem Pass und\nAufenthaltstitel bei der\nStipendienstelle.", URL="docs/AustrianLawLean/StudFG/DiagrammStudienbeihilfe.html#AustrianLawLean.StudFG.DiagrammStudienbeihilfe.Lage1", tooltip="Offen: Fragen Sie mit Ihrem Pass und Aufenthaltstitel bei der Stipendienstelle.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244258/NOR40244258.html", fillcolor="#d0d0d0", peripheries=2];
+  "oest" -> "k-weiter2" [label="ja"];
+  "oest" -> "ewr" [label="nein"];
+  "ewr" -> "verb" [label="ja"];
+  "verb" -> "k-weiter2" [label="ja"];
+  "verb" -> "k-ewr-nein" [label="nein"];
+  "verb" -> "k-gleich-offen" [label="unklar"];
+  "ewr" -> "dritt" [label="nein"];
+  "dritt" -> "k-weiter2" [label="ja"];
+  "dritt" -> "k-dritt-nein" [label="nein"];
+  "dritt" -> "k-gleich-offen" [label="unklar"];
+  "ewr" -> "k-gleich-frage" [label="unklar"];
+  "oest" -> "k-gleich-frage" [label="unklar"];
+}

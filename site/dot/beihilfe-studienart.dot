@@ -1,0 +1,17 @@
+digraph "Bild 4c: Welches Studium?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 4c: Welches Studium?"; labelloc=t; fontname="Helvetica";
+  "art" [label="Welches Studium?", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.nachweisFuer", tooltip="Welches Studium?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244266/NOR40244266.html", fillcolor="#dbe9f7"];
+  "k-weiter4d" [label="Weiter mit Bild 4d.", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.nachweisFuer", tooltip="Weiter mit Bild 4d.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244266/NOR40244266.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-weiter4e" [label="Weiter mit Bild 4e.", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.nachweisAbschnitt", tooltip="Weiter mit Bild 4e.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244266/NOR40244266.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-weiter4f" [label="Weiter mit Bild 4f.", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.nachweisFuer", tooltip="Weiter mit Bild 4f.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244266/NOR40244266.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-weiter4g" [label="Weiter mit Bild 4g.", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.nachweisFuer", tooltip="Weiter mit Bild 4g.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244266/NOR40244266.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-erfolg-offen" [label="Offen: Sammeln Sie Ihre\nZeugnisse und fragen Sie\nbei der Stipendienstelle.\nAntragsfrist beachten\n(Bild 6).", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.nachweisFuer", tooltip="Offen: Sammeln Sie Ihre Zeugnisse und fragen Sie bei der Stipendienstelle. Antragsfrist beachten (Bild 6).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244266/NOR40244266.html", fillcolor="#d0d0d0", peripheries=2];
+  "art" -> "k-weiter4d" [label="Bachelor, oder\nDiplom ohne\nAbschnitte"];
+  "art" -> "k-weiter4e" [label="Diplom mit\nAbschnitten"];
+  "art" -> "k-weiter4f" [label="Master (auch\nkombiniert mit\nDoktorat)"];
+  "art" -> "k-weiter4g" [label="Doktorat"];
+  "art" -> "k-erfolg-offen" [label="unklar"];
+}

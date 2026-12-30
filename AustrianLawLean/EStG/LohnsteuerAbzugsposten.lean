@@ -8,7 +8,7 @@ Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, EStG 1988 (Gese
 
 Ab 1. Jänner 2027 gilt § 62 in der Fassung `NOR40280836` (RIS, abgerufen am 15. Dezember 2026 mit Stichtag 1. Jänner 2027): Der
 Text bis Z 11 ist gleich, dazu kommt als Z 12 „ein gemäß § 105a zustehender Aktivitätsfreibetrag, wenn der Steuerpflichtige erklärt, dass die
-Voraussetzungen vorliegen und entsprechende Nachweise vorlegt“; Z 12 ist nicht modelliert, die Rechenkette der Z 1 bis 11 bleibt gleich.
+Voraussetzungen vorliegen und entsprechende Nachweise vorlegt“; Z 12 steht in `Aktivitaetsfreibetrag.lohnabzugCent`, die Rechenkette der Z 1 bis 11 bleibt gleich.
 
 § 62 zählt auf, was beim Steuerabzug vom Arbeitslohn **vor Anwendung des Lohnsteuertarifes** (`Lohnsteuertarif`) abzuziehen ist
 (Z 1 bis 11); § 62a lässt in bestimmten Fällen einen Nettoarbeitslohn als vereinbart gelten. Die Freibeträge aus dem Bescheid
@@ -74,7 +74,7 @@ ab; das Gesetz sagt dazu nichts (`bemessungsgrundlage`). § 62a Z 1 „nicht vor
 
 ## Nicht modelliert
 
-* Z 12 ab 1. Jänner 2027 (Aktivitätsfreibetrag nach § 105a) und die Höhe der in Z 1, 2, 6, 9, 11 genannten Beträge (Verweise auf andere Bestimmungen).
+* Die Höhe der in Z 1, 2, 6, 9, 11 genannten Beträge (Verweise auf andere Bestimmungen).
 * § 62a: Wie hoch der Bruttolohn bei einem Nettoarbeitslohn ist (Hochrechnung), nennt der Text nicht; das Modell sagt nur, ob die Fiktion gilt.
 
 ## Mutationstest

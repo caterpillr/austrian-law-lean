@@ -1,9 +1,11 @@
+import AustrianLawLean.Grundlagen.Datum
+
 /-!
 # Glücksspiel, Ausspielung und Monopol (§§ 1 bis 4 GSpG)
 
-Fassung: RIS, geltende Fassung am 5. Dezember 2026 (Abfrage mit `--datum 2028-01-01` liefert dieselben
-Dokumente, keine künftige Fassung kundgemacht). GSpG § 1 (`NOR40161340`), § 2 (`NOR40217893`), § 3
-(`NOR12050525`), § 4 (`NOR40217894`).
+Fassung: RIS, geltende Fassung am 30. Dezember 2026 (nach BGBl. I Nr. 128/2026; §§ 2 Abs 3 Satz 1
+und weitere Teile ändern sich erst mit 1. Oktober 2027). GSpG § 1 (`NOR40161340`), § 2 (`NOR40282719`), § 3
+(`NOR12050525`), § 4 (`NOR40282720`).
 
 Zitate:
 * **§ 1 Abs 1 GSpG:** „Ein Glücksspiel im Sinne dieses Bundesgesetzes ist ein Spiel, bei dem die
@@ -42,8 +44,9 @@ Zitate:
   handelt. Eine Warenausspielung liegt nicht vor, wenn die Einlösung des Gewinns in Geld möglich ist.“
 * **§ 4 Abs 5 GSpG:** „Glückshäfen, Juxausspielungen und Tombolaspiele unterliegen nicht dem
   Glücksspielmonopol, solange das zusammengerechnete Spielkapital solcher Ausspielungen desselben
-  Veranstalters 4 000 Euro im Kalenderjahr nicht übersteigt und wenn mit der Ausspielung nicht
-  persönliche Interessen der Veranstalter oder Erwerbszwecke verfolgt werden.“
+  Veranstalters 10 000 Euro im Kalenderjahr nicht übersteigt und wenn mit der Ausspielung nicht
+  persönliche Interessen der Veranstalter oder Erwerbszwecke verfolgt werden.“ Bis 28. Dezember 2026
+  stand hier „4 000 Euro“ (§ 60 Abs 53: in Kraft mit Ablauf des Tages der Kundmachung).
 * **§ 4 Abs 6 GSpG** (Auszug): „Ausspielungen mit Kartenspielen in Turnierform zum bloßen Zeitvertreib
   unterliegen nicht dem Glücksspielmonopol des Bundes, wenn 1. die Einsätze (alle vermögenswerten
   Leistungen) pro Teilnehmer und Turnier insgesamt höchstens 10 Euro betragen und 2. nicht mehr als
@@ -95,7 +98,8 @@ Abgefragt: `ris.py judikatur "GSpG §1"`, `"GSpG §2"` (Vwgh, Vfgh, Justiz), 5. 
   Bewilligung ist nie verboten.
 * **Grenzen der Ausnahmen (`turnier_grenzen`, `tombola_grenzen`, `warenausspielung_grenzen`):** Das
   Kartenturnier im Gasthaus fällt mit 10 Euro Einsatz und 100 Spielern aus dem Monopol, nicht mit 11
-  Euro oder 101 Spielern; die Tombola bis 4 000 Euro Spielkapital im Kalenderjahr; die Warenausspielung
+  Euro oder 101 Spielern; die Tombola bis 10 000 Euro Spielkapital im Kalenderjahr (bis 28. Dezember 2026: 4 000 Euro); die
+  Warenausspielung
   nur bis 1 Euro Einsatz und nur, wenn der Gewinn nicht in Geld einlösbar ist.
 * **Monopol ohne Ausspielung bleibt Monopol (`Einordnung.monopolOhneAusspielung`):** Ein Glücksspiel,
   das keine Ausspielung ist und nicht bloß zum Zeitvertreib um geringe Beträge läuft, ist nach § 3
@@ -103,7 +107,8 @@ Abgefragt: `ris.py judikatur "GSpG §1"`, `"GSpG §2"` (Vwgh, Vfgh, Justiz), 5. 
 
 **Annahmen:** „Vorwiegend Zufall“, „bloß zum Zeitvertreib und um geringe Beträge“, „persönliche
 Interessen oder Erwerbszwecke“ und „selbstständig, nachhaltig“ sind Wertungen und kommen als Parameter
-herein. Beträge in Cent.
+herein. Beträge in Cent. Für die Tombolagrenze gilt die Fassung am Tag der Ausspielung (§ 60 Abs 53
+enthält dafür keine Übergangsregel); das Spielkapital zählt das ganze Kalenderjahr.
 
 ## Nicht modelliert
 
@@ -114,6 +119,8 @@ herein. Beträge in Cent.
   Konzessionen (§§ 14 ff, Lotterien, Spielbanken, elektronische Lotterien), Verordnungsermächtigung
   des § 1 Abs 2 Satz 2 (nur als `benannt`), Automatenbegriff des § 2 Abs 3, Sportwetten
   (Landesrecht), Einfluss des Unionsrechts.
+* § 4 Abs 6 letzter Satz: Die Anzeige geht seit 29. Dezember 2026 an die Glücksspielaufsichtsbehörde
+  (Finanzamt Österreich); wie bisher nur der Wortlaut, keine Bedingung der Ausnahme.
 * § 2 Abs 2 Satz 2 nur als eine Bedingung (`inAbspracheMitAnderen`, `unmittelbarBeteiligt`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -122,6 +129,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 1 bis 4 GSpG, VwGH Ro 2025/12/0027, Ra 2025/12/0008 | `ohne_unternehmer_keine_verbotene_ausspielung`, `mit_konzession_nie_verboten`, `turnier_grenzen`, `tombola_grenzen`
 
 namespace AustrianLawLean.GSpG.Begriffe
+
+open AustrianLawLean.Grundlagen
 
 /-- Wer das Spiel anbietet (§ 2 Abs 2). -/
 structure Anbieter where
@@ -176,8 +185,15 @@ structure Ausnahmeangaben where
   hoechstensEineImMonatAmOrt : Bool := false
   deriving DecidableEq, Repr
 
+/-- § 4 Abs 5: Höchstes zusammengerechnetes Spielkapital im Kalenderjahr, Cent. Seit 29. Dezember 2026
+    10 000 Euro (BGBl. I Nr. 128/2026, § 60 Abs 53), davor 4 000 Euro. -/
+def tombolaGrenzeCent (tag : Datum) : Nat :=
+  if Datum.lt tag ⟨2026, 12, 29⟩ then 400000 else 1000000
+
 /-- Ein Spiel mit allem, was §§ 1 bis 4 verlangen. -/
 structure Spiel where
+  /-- Tag der Ausspielung (für die Fassung, etwa die Grenze der Tombola nach § 4 Abs 5). -/
+  spielAm : Datum
   /-- § 1 Abs 1: Die Entscheidung über das Spielergebnis hängt ausschließlich oder vorwiegend vom
       Zufall ab (Wertung im Einzelfall, VwGH Ro 2025/12/0027). -/
   zufallVorwiegend : Bool
@@ -230,7 +246,7 @@ def Spiel.ausnahme (s : Spiel) : Option Ausnahme :=
   else if s.istAusspielung && a.landesbewilligung then some .landesausspielung
   else if s.istAusspielung && a.schaustellerspiel && decide (s.einsatzCent ≤ 100)
       && !a.gewinnInGeldEinloesbar then some .warenausspielung
-  else if s.istAusspielung && a.tombolaart && decide (a.spielkapitalImJahrCent ≤ 400000)
+  else if s.istAusspielung && a.tombolaart && decide (a.spielkapitalImJahrCent ≤ tombolaGrenzeCent s.spielAm)
       && !a.persoenlicheOderErwerb then some .tombola
   else if s.istAusspielung && s.turnierErfuellt then some .kartenturnier
   else none
@@ -263,26 +279,27 @@ def Spiel.einordnung (s : Spiel) : Einordnung :=
 /-- Beispiel: Ein Wirt betreibt gegen Einsatz von 1 Euro einen Spielautomaten mit Gewinnchance, ohne
     Bewilligung. -/
 def automatImWirtshaus : Spiel :=
-  { zufallVorwiegend := true, anbieter := { selbststaendigNachhaltig := true }, einsatzCent := 100,
-    gewinnInAussicht := true }
+  { spielAm := ⟨2026, 12, 30⟩, zufallVorwiegend := true, anbieter := { selbststaendigNachhaltig := true },
+    einsatzCent := 100, gewinnInAussicht := true }
 
 /-- Beispiel: Pokerrunde unter Freunden, Einsatz 20 Euro, niemand ist Unternehmer. -/
 def pokerrunde : Spiel :=
-  { zufallVorwiegend := false, benannt := true, einsatzCent := 2000, gewinnInAussicht := true }
+  { spielAm := ⟨2026, 12, 30⟩, zufallVorwiegend := false, benannt := true, einsatzCent := 2000,
+    gewinnInAussicht := true }
 
 /-- Beispiel: Gasthauskartenturnier, 10 Euro Einsatz, 40 Spieler, Gewinne 400 Euro. -/
 def kartenturnier : Spiel :=
-  { zufallVorwiegend := false, benannt := true, anbieter := { selbststaendigNachhaltig := true },
-    einsatzCent := 1000, gewinnInAussicht := true,
+  { spielAm := ⟨2026, 12, 30⟩, zufallVorwiegend := false, benannt := true,
+    anbieter := { selbststaendigNachhaltig := true }, einsatzCent := 1000, gewinnInAussicht := true,
     angaben := { kartenturnier := true, spieler := 40, gewinnsummeCent := 40000, imGastgewerbe := true,
                  hoechstensEinmalImQuartal := true, ortsfestNichtElektronisch := true,
                  hoechstensEineImMonatAmOrt := true } }
 
 /-- Beispiel: Geschicklichkeitsspiel ohne Zufallsanteil. -/
-def geschicklichkeit : Spiel := { zufallVorwiegend := false }
+def geschicklichkeit : Spiel := { spielAm := ⟨2026, 12, 30⟩, zufallVorwiegend := false }
 
 /-- Beispiel: Glücksspiel ohne Einsatz, das keine Ausspielung ist und nicht bloß zum Zeitvertreib läuft. -/
-def spielOhneEinsatz : Spiel := { zufallVorwiegend := true }
+def spielOhneEinsatz : Spiel := { spielAm := ⟨2026, 12, 30⟩, zufallVorwiegend := true }
 
 /-- Jeder Ausgang von `einordnung` kommt vor (Nicht-Leerheit). -/
 theorem einordnung_beispiele :
@@ -331,25 +348,37 @@ theorem turnier_grenzen :
     (turnierMit 1000 40 40001).turnierErfuellt = false := by
   decide
 
-/-- Die Grenze der Tombola nach § 4 Abs 5: 4 000 Euro Spielkapital im Kalenderjahr sind noch
-    ausgenommen, 4 001 Euro nicht; Erwerbszwecke schließen die Ausnahme aus. -/
+/-- Die Grenze der Tombola nach § 4 Abs 5: seit 29. Dezember 2026 sind 10 000 Euro Spielkapital im
+    Kalenderjahr noch ausgenommen (bis 28. Dezember 2026: 4 000 Euro), 1 Euro mehr nicht; Erwerbszwecke
+    schließen die Ausnahme aus. -/
 theorem tombola_grenzen :
-    let t : Spiel := { zufallVorwiegend := true, anbieter := { selbststaendigNachhaltig := true },
-                       einsatzCent := 200, gewinnInAussicht := true,
-                       angaben := { tombolaart := true, spielkapitalImJahrCent := 400000 } }
+    let t : Spiel := { spielAm := ⟨2026, 12, 29⟩, zufallVorwiegend := true,
+                       anbieter := { selbststaendigNachhaltig := true }, einsatzCent := 200,
+                       gewinnInAussicht := true,
+                       angaben := { tombolaart := true, spielkapitalImJahrCent := 1000000 } }
     t.ausnahme = some .tombola ∧
-    { t with angaben := { (t.angaben) with spielkapitalImJahrCent := 400100 } }.ausnahme = none ∧
+    { t with angaben := { (t.angaben) with spielkapitalImJahrCent := 1000100 } }.ausnahme = none ∧
+    { t with spielAm := ⟨2026, 12, 28⟩ }.ausnahme = none ∧
+    { t with spielAm := ⟨2026, 12, 28⟩,
+             angaben := { (t.angaben) with spielkapitalImJahrCent := 400000 } }.ausnahme = some .tombola ∧
+    { t with spielAm := ⟨2026, 12, 28⟩,
+             angaben := { (t.angaben) with spielkapitalImJahrCent := 400100 } }.ausnahme = none ∧
     { t with angaben := { (t.angaben) with persoenlicheOderErwerb := true } }.ausnahme = none := by
   decide
 
 /-- Die Warenausspielung nach § 4 Abs 3: höchstens 1 Euro Einsatz und Gewinn nicht in Geld einlösbar. -/
 theorem warenausspielung_grenzen :
-    let w : Spiel := { zufallVorwiegend := true, anbieter := { selbststaendigNachhaltig := true },
+    let w : Spiel := { spielAm := ⟨2026, 12, 30⟩, zufallVorwiegend := true, anbieter := { selbststaendigNachhaltig := true },
                        einsatzCent := 100, gewinnInAussicht := true,
                        angaben := { schaustellerspiel := true } }
     w.ausnahme = some .warenausspielung ∧
     { w with einsatzCent := 101 }.ausnahme = none ∧
     { w with angaben := { (w.angaben) with gewinnInGeldEinloesbar := true } }.ausnahme = none := by
+  decide
+
+/-- § 4 Abs 5: die beiden Grenzen auf den Cent und der Stichtag. -/
+theorem tombolaGrenze_stichtag :
+    tombolaGrenzeCent ⟨2026, 12, 28⟩ = 400000 ∧ tombolaGrenzeCent ⟨2026, 12, 29⟩ = 1000000 := by
   decide
 
 end AustrianLawLean.GSpG.Begriffe

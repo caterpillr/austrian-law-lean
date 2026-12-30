@@ -44,6 +44,7 @@
       "dateien": [
         "AustrianLawLean/Faelle/ZweiFuenfer.lean",
         "AustrianLawLean/SchUG/Aufsteigen.lean",
+        "AustrianLawLean/SchUG/DiagrammAufsteigen.lean",
         "AustrianLawLean/SchUG/Jahresbeurteilung.lean",
         "AustrianLawLean/SchUG/Widerspruch.lean"
       ],
@@ -64,6 +65,7 @@
       "dateien": [
         "AustrianLawLean/Faelle/ZweiFuenfer.lean",
         "AustrianLawLean/SchUG/Aufsteigen.lean",
+        "AustrianLawLean/SchUG/DiagrammAufsteigen.lean",
         "AustrianLawLean/SchUG/Zeugnisse.lean"
       ]
     },
@@ -79,6 +81,7 @@
       "dateien": [
         "AustrianLawLean/Faelle/ZweiFuenfer.lean",
         "AustrianLawLean/SchUG/Aufsteigen.lean",
+        "AustrianLawLean/SchUG/DiagrammAufsteigen.lean",
         "AustrianLawLean/SchUG/Wiederholungspruefung.lean"
       ],
       "notiz": "geltend seit 3. Dezember 2026 (BGBl. I Nr. 105/2026, § 82 Abs 31 Z 1): Abs 1a Satz 2 „zwei Pflichtgegenständen“ statt „einem Pflichtgegenstand“ (Wiederholungsprüfung in der letzten Stufe von Schulen mit abschließender Prüfung), gerechnet in SchUG/Wiederholungspruefung.lean."
@@ -95,7 +98,8 @@
       "dateien": [
         "AustrianLawLean/Faelle/ZweiFuenfer.lean",
         "AustrianLawLean/SchUG/Aufsteigen.lean",
-        "AustrianLawLean/SchUG/AufsteigenSonderfaelle.lean"
+        "AustrianLawLean/SchUG/AufsteigenSonderfaelle.lean",
+        "AustrianLawLean/SchUG/DiagrammAufsteigen.lean"
       ]
     },
     {
@@ -110,6 +114,7 @@
       "dateien": [
         "AustrianLawLean/Faelle/ZweiFuenfer.lean",
         "AustrianLawLean/SchUG/Aufsteigen.lean",
+        "AustrianLawLean/SchUG/DiagrammAufsteigen.lean",
         "AustrianLawLean/SchUG/Wiederholen.lean"
       ]
     },
@@ -139,6 +144,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/BRPG/Widerspruch.lean",
+        "AustrianLawLean/SchUG/DiagrammAufsteigen.lean",
         "AustrianLawLean/SchUG/Entscheidungsfristen.lean",
         "AustrianLawLean/SchUG/Widerspruch.lean"
       ]
@@ -152,6 +158,7 @@
       "dateien": [
         "AustrianLawLean/BRPG/Widerspruch.lean",
         "AustrianLawLean/Faelle/ZweiFuenfer.lean",
+        "AustrianLawLean/SchUG/DiagrammAufsteigen.lean",
         "AustrianLawLean/SchUG/Widerspruch.lean"
       ],
       "bekannt": [
@@ -193,6 +200,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Fragen/Kopftuchverbot.lean",
+        "AustrianLawLean/SchUG/DiagrammAufsteigen.lean",
         "AustrianLawLean/SchUG/Kopftuchverbot.lean",
         "AustrianLawLean/SchUG/Unterricht.lean"
       ],
@@ -297,6 +305,7 @@
       "hash_stand": "2026-12-26",
       "dateien": [
         "AustrianLawLean/BRPG/Widerspruch.lean",
+        "AustrianLawLean/SchUG/DiagrammAufsteigen.lean",
         "AustrianLawLean/SchUG/Widerspruch.lean"
       ]
     },
@@ -695,6 +704,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
+        "AustrianLawLean/SchUG/DiagrammAufsteigen.lean",
         "AustrianLawLean/SchUG/Wiederholungspruefung.lean"
       ],
       "bekannt": [
@@ -729,6 +739,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
+        "AustrianLawLean/SchUG/DiagrammAufsteigen.lean",
         "AustrianLawLean/SchUG/Wiederholen.lean"
       ]
     },
@@ -768,6 +779,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
+        "AustrianLawLean/SchUG/DiagrammAufsteigen.lean",
         "AustrianLawLean/SchUG/Schuldauer.lean"
       ],
       "bekannt": [
@@ -785,6 +797,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
+        "AustrianLawLean/SchUG/DiagrammAufsteigen.lean",
         "AustrianLawLean/SchUG/Schuldauer.lean"
       ],
       "bekannt": [
@@ -1354,6 +1367,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
+        "AustrianLawLean/SchUG/DiagrammAufsteigen.lean",
         "AustrianLawLean/SchUG/Schuldauer.lean"
       ]
     },
@@ -1396,6 +1410,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-27",
       "dateien": [
+        "AustrianLawLean/SchUG/DiagrammAufsteigen.lean",
         "AustrianLawLean/SchUG/Entscheidungsfristen.lean"
       ],
       "historisch": [

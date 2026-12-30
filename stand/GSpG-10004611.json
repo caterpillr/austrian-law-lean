@@ -23,14 +23,21 @@
       "gesetzesnummer": "10004611",
       "art": "§",
       "nummer": "2",
-      "dokumentnummer": "NOR40217893",
-      "hash": "sha256:2e2704a2a1c8aceeeba38ae8151aab88865d5fdb1c4a92623bc6073c5338762c",
+      "dokumentnummer": "NOR40282719",
+      "hash": "sha256:bab0295eee3d531ccd84eca311efbb1751d6e3f46be0906a43e2b1c2fc8f593f",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2026-12-30",
       "dateien": [
+        "AustrianLawLean/Faelle/Wirtshausautomat.lean",
         "AustrianLawLean/GSpG/Begriffe.lean"
       ],
-      "notiz": "Abs 1, 2 und 4 zitiert"
+      "notiz": "Abs 1, 2 und 4 zitiert",
+      "historisch": [
+        "NOR40217893"
+      ],
+      "bekannt": [
+        "NOR40282785"
+      ]
     },
     {
       "kurz": "GSpG",
@@ -50,25 +57,30 @@
       "gesetzesnummer": "10004611",
       "art": "§",
       "nummer": "4",
-      "dokumentnummer": "NOR40217894",
-      "hash": "sha256:da605d092a26955705995021026e62f933abafc6a3fb69db52ad8e1d2b445397",
+      "dokumentnummer": "NOR40282720",
+      "hash": "sha256:7136c03e3b61d34d4c8a3472586acf2060487ca2bf4317e63113a7928dc5dea4",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2026-12-30",
       "dateien": [
+        "AustrianLawLean/Faelle/Wirtshausautomat.lean",
         "AustrianLawLean/GSpG/Begriffe.lean"
       ],
-      "notiz": "Abs 1 bis 3, 5 und 6 zitiert"
+      "notiz": "Abs 1 bis 3, 5 und 6 zitiert",
+      "historisch": [
+        "NOR40217894"
+      ]
     },
     {
       "kurz": "GSpG",
       "gesetzesnummer": "10004611",
       "art": "§",
       "nummer": "25",
-      "dokumentnummer": "NOR40250726",
-      "hash": "sha256:1ba69db069373709173b165e9017a2c09420c4a89055cd96c5a205bcc57da15b",
+      "dokumentnummer": "NOR40282738",
+      "hash": "sha256:76ebe617f3a52aaf82fa18d6d2d7a93fe66670d15872d3ee3c4debc6338af5aa",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2026-12-30",
       "dateien": [
+        "AustrianLawLean/Faelle/Wirtshausautomat.lean",
         "AustrianLawLean/GSpG/Spielbank.lean"
       ],
       "notiz": "Abs 3 mit den vom VfGH aufgehobenen Teilen gekürzt. Altfassungen in GSpG/Spielbank.lean zitiert: NOR40068713 (sechs Monate, vom VfGH aufgehoben), NOR40101228 (ab 1. 1. 2009) und NOR40118587 (bis 19. 7. 2010), beide mit sechs Monaten, NOR40119838 (ab 20. 7. 2010, drei Jahre).",
@@ -76,7 +88,8 @@
         "NOR40068713",
         "NOR40101228",
         "NOR40118587",
-        "NOR40119838"
+        "NOR40119838",
+        "NOR40250726"
       ]
     },
     {
@@ -84,14 +97,18 @@
       "gesetzesnummer": "10004611",
       "art": "§",
       "nummer": "52",
-      "dokumentnummer": "NOR40217913",
-      "hash": "sha256:a48c3fe69a09306a1afe2340b040b9ea752acbf3cc72c742987e1d2dd937802a",
+      "dokumentnummer": "NOR40282754",
+      "hash": "sha256:9e6cc9ac43ea6df1d0a9ae495ce636b9b167c5ad8129712678fab85aeaa47d4b",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2026-12-30",
       "dateien": [
+        "AustrianLawLean/Faelle/Wirtshausautomat.lean",
         "AustrianLawLean/GSpG/Strafen.lean"
       ],
-      "notiz": "Abs 1 (Z 1, 2, 6, 7, 9), Abs 2, 3, 4 Satz 2 und 5 zitiert"
+      "notiz": "Abs 1 (Z 1, 2, 6, 7, 9), Abs 2, 3, 4 Satz 2 und 5 zitiert",
+      "historisch": [
+        "NOR40217913"
+      ]
     },
     {
       "kurz": "GSpG",
@@ -112,24 +129,28 @@
       "gesetzesnummer": "10004611",
       "art": "§",
       "nummer": "54",
-      "dokumentnummer": "NOR40149195",
-      "hash": "sha256:33fbdd089d8c6d8f0423a4a590f38deb3c04394f09d7c4572210ac094944b149",
+      "dokumentnummer": "NOR40282760",
+      "hash": "sha256:102bcd0013317e50df25d9d53f0f0ca06c8f9a908ac3b8b97cc8a9af7b6880f2",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2026-12-30",
       "dateien": [
+        "AustrianLawLean/Faelle/Wirtshausautomat.lean",
         "AustrianLawLean/GSpG/Strafen.lean"
       ],
-      "notiz": "Abs 1 und 3 zitiert"
+      "notiz": "Abs 1 und 3 zitiert",
+      "historisch": [
+        "NOR40149195"
+      ]
     },
     {
       "kurz": "GSpG",
       "gesetzesnummer": "10004611",
       "art": "§",
       "nummer": "57",
-      "dokumentnummer": "NOR40269942",
-      "hash": "sha256:656b020e91e1f810846a92b1084b58825449f397dcaeb52e73f5b150acd92f5f",
+      "dokumentnummer": "NOR40282765",
+      "hash": "sha256:15b36d2e9779e8bf1455de0fc0d092a0495f9c7e35afb31b26b09bbfb88a0b6a",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/Faelle/Wettanbieter.lean",
         "AustrianLawLean/GSpG/Abgabenschuld.lean",
@@ -140,7 +161,8 @@
       ],
       "historisch": [
         "NOR40217920",
-        "NOR40269944"
+        "NOR40269944",
+        "NOR40269942"
       ],
       "notiz": "Fassung ab 1.1.2026 (Abs 1 17,5 vH, Abs 2 45 vH, Abs 3 30 vH, Abs 4 11 vH, Abs 6 Befreiungen, Abs 7 Verwaltungskostenbeitrag); Altfassungen für die Entstehung der Abgabenschuld davor (§ 60 Abs 47)"
     },
@@ -165,46 +187,55 @@
       "gesetzesnummer": "10004611",
       "art": "§",
       "nummer": "59",
-      "dokumentnummer": "NOR40217922",
-      "hash": "sha256:0e3b3fb77c074fcfa907fe88c65cf5b0b5fa8a325859d7098db8f203969030b5",
+      "dokumentnummer": "NOR40282766",
+      "hash": "sha256:6435e5f5d7b816e5c3d66cf31ad74394b8165dfdab15b64647f5f534e15ff5b5",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/Faelle/Wettanbieter.lean",
         "AustrianLawLean/GSpG/Abgabenschuld.lean"
       ],
-      "notiz": "Schuldner, Haftung (Abs 4), Vermittler (Abs 5), Fälligkeit am 20. des Folgemonats"
+      "notiz": "Schuldner, Haftung (Abs 4), Vermittler (Abs 5), Fälligkeit am 20. des Folgemonats",
+      "historisch": [
+        "NOR40217922"
+      ]
     },
     {
       "kurz": "GSpG",
       "gesetzesnummer": "10004611",
       "art": "§",
       "nummer": "60",
-      "dokumentnummer": "NOR40279918",
-      "hash": "sha256:fc902464d64095e80f60cad27af954864d303459150020f6791537d816cad889",
+      "dokumentnummer": "NOR40282768",
+      "hash": "sha256:961d118bf79c952908e8bbce27beabc85621b739560f10ebd9fce0b84dfaef77",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/GSpG/Gluecksspielabgabe.lean",
-        "AustrianLawLean/GSpG/Spielbank.lean"
+        "AustrianLawLean/GSpG/OnlineSpielerschutz.lean",
+        "AustrianLawLean/GSpG/Spielbank.lean",
+        "AustrianLawLean/GSpG/Strafen.lean"
       ],
-      "notiz": "Abs 47: Fassung nach dem Zeitpunkt der Entstehung der Abgabenschuld"
+      "notiz": "Abs 47: Fassung nach dem Zeitpunkt der Entstehung der Abgabenschuld",
+      "historisch": [
+        "NOR40279918"
+      ]
     },
     {
       "kurz": "GSpG",
       "gesetzesnummer": "10004611",
       "art": "§",
       "nummer": "17",
-      "dokumentnummer": "NOR40269941",
-      "hash": "sha256:25b48d77b31afd1f8d3c348c33439539cdf94e1a80db52c5cdebe504ecda7fdc",
+      "dokumentnummer": "NOR40282730",
+      "hash": "sha256:f648f026ad95ea545c86525de7a64d9016f0136d29c75d67ebcb902654186c3f",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/GSpG/Abgabenschuld.lean",
         "AustrianLawLean/GSpG/Konzessionsabgabe.lean"
       ],
       "historisch": [
-        "NOR40248331"
+        "NOR40248331",
+        "NOR40269941"
       ],
       "notiz": "Konzessionsabgabe (Lotto 18,5 und 27,5 vH, elektronische Lotterien 45 vH) ab 1.7.2025"
     },
@@ -213,28 +244,58 @@
       "gesetzesnummer": "10004611",
       "art": "§",
       "nummer": "28",
-      "dokumentnummer": "NOR40217904",
-      "hash": "sha256:f97dc0f71082412381d9bd221eb804618c1634ef2fa1603153e3dd9f9f418506",
+      "dokumentnummer": "NOR40282740",
+      "hash": "sha256:6a884e481321512156ad8350b48cbaf9c999e6ad9ecbbbe434526a7a713393be",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/GSpG/Spielbankabgabe.lean"
       ],
-      "notiz": "Spielbankabgabe (30 vH der Jahresbruttospieleinnahmen je Betrieb, Abzug Sonderjetons oder Besuchsbetrag)"
+      "notiz": "Spielbankabgabe (30 vH der Jahresbruttospieleinnahmen je Betrieb, Abzug Sonderjetons oder Besuchsbetrag)",
+      "historisch": [
+        "NOR40217904"
+      ]
     },
     {
       "kurz": "GSpG",
       "gesetzesnummer": "10004611",
       "art": "§",
       "nummer": "29",
-      "dokumentnummer": "NOR40248334",
-      "hash": "sha256:eb6a5674d7cf88a92fecb3a0b447797c78272b4f691fbec52333fc04e35b0acd",
+      "dokumentnummer": "NOR40282741",
+      "hash": "sha256:4b9e33180ece4b8395ba389975008a87f2ad85f2a5e609b0f0c80df35e8b14c6",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/GSpG/Spielbankabgabe.lean"
       ],
-      "notiz": "Fälligkeit der Spielbankabgabe (15. des zweitfolgenden Monats)"
+      "notiz": "Fälligkeit der Spielbankabgabe (15. des zweitfolgenden Monats)",
+      "historisch": [
+        "NOR40248334"
+      ]
+    },
+    {
+      "kurz": "GSpG",
+      "gesetzesnummer": "10004611",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40282725",
+      "hash": "sha256:e9c481ecf87e80ffa66332e690abded3b24953d41adb2607f59cb9ea20c34b19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/GSpG/OnlineSpielerschutz.lean"
+      ]
+    },
+    {
+      "kurz": "GSpG",
+      "gesetzesnummer": "10004611",
+      "art": "§",
+      "nummer": "57a",
+      "dokumentnummer": "NOR40282783",
+      "dateien": [
+        "AustrianLawLean/GSpG/Gluecksspielabgabe.lean"
+      ],
+      "gilt_ab": "2027-01-01"
     }
   ],
   "judikatur": [

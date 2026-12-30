@@ -4,6 +4,8 @@
 
 Unfall, Krankheit, Tod eines Angehörigen, kleiner Job, Wahlarzt, Baby, Reha, Pflege zu Hause, Job zu Ende, Rückforderung oder ein Bescheid: Mit wenigen Fragen sehen Sie, worauf Sie Anspruch haben und was zu tun ist.
 
+Sie arbeiten nach dem Regelpensionsalter neben oder statt der Pension? Ab 2027 gibt es dafür steuerlich den Aktivitätsfreibetrag: bis 1 250 € im Monat, die Voraussetzungen stehen bei den [Altersgrenzen](altersgrenzen.md).
+
 <p class="hinweiszeile">Keine Rechtsauskunft (<a href="index.html#haftungsausschluss">Haftungsausschluss</a>).</p>
 
 <div class="entry">

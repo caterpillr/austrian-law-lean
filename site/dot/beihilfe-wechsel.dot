@@ -1,0 +1,22 @@
+digraph "Bild 5a: Studienwechsel" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 5a: Studienwechsel"; labelloc=t; fontname="Helvetica";
+  "gew" [label="Haben Sie das Studium\ngewechselt (auch die\nEinrichtung)?", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.gruende", tooltip="Haben Sie das Studium gewechselt (auch die Einrichtung)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244263/NOR40244263.html", fillcolor="#dbe9f7"];
+  "voll" [label="Wird die ganze Zeit des\nalten Studiums für die\nAnspruchsdauer des neuen\nangerechnet?", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.Ausnahmen.liegtVorW", tooltip="Wird die ganze Zeit des alten Studiums für die Anspruchsdauer des neuen angerechnet?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244263/NOR40244263.html", fillcolor="#f2f2f2"];
+  "mat" [label="Das alte Studium schon\nwährend der Schulzeit\nbetrieben, gleich nach der\nMatura gewechselt und dafür\nnie Beihilfe bekommen?", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.Ausnahmen.liegtVorW", tooltip="Das alte Studium schon während der Schulzeit betrieben, gleich nach der Matura gewechselt und dafür nie Beihilfe bekommen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244263/NOR40244263.html", fillcolor="#f2f2f2"];
+  "k-kein-wechsel" [label="Das zählt nicht als\nStudienwechsel. Weiter mit\nBild 6.", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.Ausnahmen.liegtVorW", tooltip="Das zählt nicht als Studienwechsel. Weiter mit Bild 6.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244263/NOR40244263.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-weiter5a2" [label="Weiter mit Bild 5a, Teil 2.", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.gruende", tooltip="Weiter mit Bild 5a, Teil 2.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244263/NOR40244263.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-wechsel-offen" [label="Offen: Fragen Sie bei der\nStipendienstelle, bevor\nSie weiter wechseln, und\nmelden Sie jeden Wechsel\nbinnen 2 Wochen.", URL="docs/AustrianLawLean/StudFG/Studienwechsel.html#AustrianLawLean.StudFG.Studienwechsel.gruende", tooltip="Offen: Fragen Sie bei der Stipendienstelle, bevor Sie weiter wechseln, und melden Sie jeden Wechsel binnen 2 Wochen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244263/NOR40244263.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-weiter6" [label="Weiter mit Bild 6.", URL="docs/AustrianLawLean/StudFG/Antrag.html#AustrianLawLean.StudFG.Antrag.inAntragsfrist", tooltip="Weiter mit Bild 6.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244275/NOR40244275.html", fillcolor="#d0d0d0", peripheries=2];
+  "gew" -> "voll" [label="ja"];
+  "voll" -> "k-kein-wechsel" [label="ja"];
+  "voll" -> "mat" [label="nein"];
+  "mat" -> "k-kein-wechsel" [label="ja"];
+  "mat" -> "k-weiter5a2" [label="nein"];
+  "mat" -> "k-wechsel-offen" [label="unklar"];
+  "voll" -> "k-wechsel-offen" [label="unklar"];
+  "gew" -> "k-weiter6" [label="nein"];
+  "gew" -> "k-wechsel-offen" [label="unklar"];
+}

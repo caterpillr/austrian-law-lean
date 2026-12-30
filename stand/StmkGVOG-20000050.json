@@ -1,0 +1,129 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000050",
+  "indizes": [
+    "1600 Gemeindeverbände"
+  ],
+  "normen": [
+    {
+      "kurz": "StmkGVOG",
+      "gesetzesnummer": "20000050",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40000650",
+      "hash": "sha256:31ffb9b8ef95497dc84ae866e890360e788d24155ada15ede476b39bed0be5a5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkGemVerbOG/Organe.lean"
+      ],
+      "notiz": "Landesrecht Steiermark; Fassung laut RIS-Übersicht, siehe Kopf des Moduls"
+    },
+    {
+      "kurz": "StmkGVOG",
+      "gesetzesnummer": "20000050",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40000651",
+      "hash": "sha256:021b360a852686e7b254e37304e883cf7bddd8e626b0cf113ae25efd9b7c5053",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkGemVerbOG/Organe.lean"
+      ],
+      "notiz": "Landesrecht Steiermark; Fassung laut RIS-Übersicht, siehe Kopf des Moduls"
+    },
+    {
+      "kurz": "StmkGVOG",
+      "gesetzesnummer": "20000050",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40000655",
+      "hash": "sha256:b2ac8145dd9ee7544840625d321a78fc24c2f8d65917895e561e667d103610fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkGemVerbOG/Kosten.lean"
+      ],
+      "notiz": "Landesrecht Steiermark; Fassung laut RIS-Übersicht, siehe Kopf des Moduls"
+    },
+    {
+      "kurz": "StmkGVOG",
+      "gesetzesnummer": "20000050",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LST40000656",
+      "hash": "sha256:b8a32ae2e0f5c3efa55420be612784319916dd899c37e53fe0174a78181fd173",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkGemVerbOG/Kosten.lean"
+      ],
+      "notiz": "Landesrecht Steiermark; Fassung laut RIS-Übersicht, siehe Kopf des Moduls"
+    },
+    {
+      "kurz": "StmkGVOG",
+      "gesetzesnummer": "20000050",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LST40017817",
+      "hash": "sha256:d5da2d682d20207951ae56d91c346accc826ebd337ab7a328579397b95876e8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkGemVerbOG/Organe.lean"
+      ],
+      "notiz": "Landesrecht Steiermark; Fassung laut RIS-Übersicht, siehe Kopf des Moduls"
+    },
+    {
+      "kurz": "StmkGVOG",
+      "gesetzesnummer": "20000050",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LST40000662",
+      "hash": "sha256:4a43eb23ed337110b63a8dbe58b2dd2610ff9640e9f2b6890451a00138d53125",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkGemVerbOG/Organe.lean"
+      ],
+      "notiz": "Landesrecht Steiermark; Fassung laut RIS-Übersicht, siehe Kopf des Moduls"
+    },
+    {
+      "kurz": "StmkGVOG",
+      "gesetzesnummer": "20000050",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LST40000663",
+      "hash": "sha256:062c4d57d11a9d016051332d9bd5ea1395ca8116ddeb016e7161e6ef678c3e6a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkGemVerbOG/Organe.lean"
+      ],
+      "notiz": "Landesrecht Steiermark; Fassung laut RIS-Übersicht, siehe Kopf des Moduls"
+    },
+    {
+      "kurz": "StmkGVOG",
+      "gesetzesnummer": "20000050",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "21a",
+      "dokumentnummer": "LST40000667",
+      "hash": "sha256:0996ef838f8748ba71dfb587c3b2e9b6e9cc9095f96ad50ec6045ba49a68b870",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkGemVerbOG/Organe.lean"
+      ],
+      "notiz": "Landesrecht Steiermark; Fassung laut RIS-Übersicht, siehe Kopf des Moduls"
+    }
+  ]
+}
