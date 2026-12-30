@@ -59,7 +59,8 @@ Keine Rechtsauskunft. Siehe README.
 -- @nicht-modelliert p321/abs1: Verweisungen auf Aufgehobenes treten sinngemäß an die Stelle (ohne Voraussetzung)
 -- @nicht-modelliert p321/abs2: Befugnisse der Wirtschaftstreuhänder bleiben unverändert
 -- @nicht-modelliert p322/t1: Anmerkung zur Änderung des Finanzstrafgesetzes von 1958
--- @nicht-modelliert p324/t1: Vollziehungsklausel (ab 2027 mit § 158 Abs 4h)
+-- @nicht-modelliert p324/t1: Vollziehungsklausel (ab 2027 neu gefasst, BGBl. I Nr. 129/2026, Art 13 Z 24: mit § 158 Abs 4h beim
+-- Bundesminister für Justiz und Abs 4i beim für Wirtschaft zuständigen Bundesminister)
 -- @nicht-modelliert art1@NOR40196813: Hinweis auf die Umsetzung von EU-Richtlinien
 -- @nicht-modelliert art1@NOR40230873: Hinweis auf die Umsetzung von EU-Richtlinien
 -- @nicht-modelliert art2@NOR12160476/t1: Fiktion, dass Verordnungen als auf neuer Grundlage erlassen gelten

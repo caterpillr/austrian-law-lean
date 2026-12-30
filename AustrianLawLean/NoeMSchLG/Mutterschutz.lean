@@ -80,8 +80,8 @@ die Übergangsfälle selbst sind nicht modelliert.
 * § 1a und § 1b (Gefährdungsbeurteilung, Maßnahmen): nicht modelliert.
 * § 2 Abs 1 und 2 (Achtwochenfrist vor der Geburt): nur der Beginn in Tagen, `achtwochenfristBeginn`. Die Verkürzung oder Verlängerung nach
   dem tatsächlichen Termin ist eine Eingabe.
-* § 2 Abs 3 und 3a (Amtsarzt, Freistellungszeugnis), § 3 (Beschäftigungsverbote, Arbeitsarten), § 4a (stillende Mütter), § 5 und § 6
-  (Nacht- und Sonntagsarbeit), § 7 (Überstunden), § 7a bis § 8 (Ruhe, Stillzeit): nicht gerechnet.
+* § 2 Abs 3 und 3a (Amtsarzt, Freistellungszeugnis), § 3 (Beschäftigungsverbote, Arbeitsarten), § 4a (stillende Mütter),
+  § 7a (Ruhemöglichkeit): nicht gerechnet. §§ 5 bis 8 stehen in `NoeMSchLG.Arbeitszeit`.
 * § 4 Abs 2 bis 4 (Arbeitsunfähigkeit nach der Entbindung, Landesregierung): nicht modelliert.
 * § 9 Abs 2 (Bekanntgabe innerhalb von fünf Arbeitstagen): die Frist ist nicht gerechnet, weil sie Arbeitstage zählt.
 * § 9a (befristete Dienstverhältnisse), § 10 (einvernehmliche Auflösung), § 11 (ausländische Bedienstete): nicht modelliert.
@@ -89,18 +89,13 @@ die Übergangsfälle selbst sind nicht modelliert.
 * § 13 (Entlassungsschutz, gerichtliche Zustimmung): nicht modelliert; § 13 Abs 5 nimmt Landes- und Gemeindebeamte aus.
 * § 14 (Weiterzahlung des Entgelts, Durchschnittsverdienst, einmalige Bezüge): nicht modelliert.
 * § 15 Abs 2 Z 2 (Gebührenurlaub, Krankheit vor dem Karenzbeginn) und § 15 Abs 5 (Verlängerung, Bekanntgabe): nicht gerechnet.
-* § 15a Abs 2 (gemeinsamer Monat: der Anspruch endet einen Monat früher): keine Eingabe. `aufschubZeitlichMoeglich` und `karenzEndeSpaetestens`
-  gelten nur ohne diesen Monat.
+* `aufschubZeitlichMoeglich` und `karenzEndeSpaetestens` gelten ohne gemeinsamen Monat (§ 15a Abs 2); mit ihm rechnen
+  `NoeMSchLG.Karenz.karenzEndeMitMonat` und `.aufschubNachGemeinsamemMonat`.
 * § 15 Abs 1 und 5 (Verlangen, Bekanntgabe): die Bekanntgabe der Dauer bis zum Ende der Frist nach § 4 Abs 1 ist nicht gerechnet.
   Versäumte Fristen: Der Karenzurlaub kann gewährt werden, sofern nicht zwingende dienstliche Gründe entgegenstehen; wie der Dienstgeber
   entscheidet, ist nicht modelliert.
-* § 15a Abs 1 (Teilung mit dem Vater): nicht modelliert.
-* § 15b Abs 2 bis 4 (Schuleintritt, weitere Kinder, Ankündigung): nicht modelliert.
-* § 15c bis § 15e (Adoptiv- und Pflegemutter, Verhinderung des anderen Elternteils, Vorschriften zu Bezügen und Dienstzeit): nicht modelliert.
-* § 15f Abs 1 und 6 bis 10 (günstigere Regeln für Teilzeit, Teilung, Bezüge, Kündigungsschutz): nicht gerechnet.
-* § 15f Abs 4 und 5 (Anrechnung von Monaten des anderen Elternteils und der Zeiten vor und nach dem ersten Lebensjahr): nicht gerechnet.
-  Die Dauer der Teilzeit ist die Grenze nach Abs 3, ohne Verlängerung oder Verkürzung.
-* § 15g bis § 15h (Adoptiv- und Pflegemutter, spätere Geltendmachung): nicht modelliert.
+* §§ 15a bis 15d und 15h stehen in `NoeMSchLG.Karenz`, §§ 15f und 15g in `NoeMSchLG.Teilzeit` (dort, was offen bleibt).
+* § 15e (Vorschriften zu Bezügen und Dienstzeit): nicht modelliert.
 * § 17 (Zuwiderhandlungen), § 19 (eigener Wirkungsbereich der Gemeinde), § 20 (umgesetzte Richtlinien): keine Rechtsfolge für die Rechnung.
 -/
 

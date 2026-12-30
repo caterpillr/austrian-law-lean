@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Anti-Doping-Bundesgesetz 2021: Verjährung des Anti-Doping-Verfahrens (§ 22)
+# Anti-Doping: Verjährung des Anti-Doping-Verfahrens (§ 22 ADBG 2021, § 20 ADBG 2027)
 
 Fassung: RIS, Anti-Doping-Bundesgesetz 2021 (Gesetzesnummer `20011421`), geltende Fassung am 29. Dezember 2026.
 § 22 (`NOR40229471`, in Kraft seit 1. Jänner 2021, keine frühere Fassung im RIS). Wortlaut im Zwischenspeicher
@@ -12,6 +12,8 @@ Fassung: RIS, Anti-Doping-Bundesgesetz 2021 (Gesetzesnummer `20011421`), geltend
 ## Geltungsbeginn
 
 § 22 gilt seit 1. Jänner 2021 (§ 35 Abs 1). Für Verstöße davor steht hier `vorFassung`. Ob § 22 für sie gilt, ist offen. § 36 Abs 1 sagt: Verfahren, die am 31. Dezember 2020 anhängig waren, richten sich nach dem Recht zur Zeit des Verstoßes, es sei denn, das Recht zur Zeit der Entscheidung ist für die betroffene Person günstiger. § 36 Abs 2 sagt dasselbe für Verfahren nach dem ADBG 2007, nicht nur für anhängige. Eine Lesart für neue Verfahren zu älteren Verstößen ist hier nicht festgelegt.
+
+Das ADBG 2021 tritt mit Ablauf des 31. Dezember 2026 außer Kraft. § 20 ADBG 2027 (BGBl. I Nr. 132/2026; Kundmachung, kursiv) hat dieselben zehn Jahre und denselben Wortlaut, nennt aber dazu Verstöße *gegen § 25 Abs. 8 bis 10* (Rückkehr- und Teilnahmeverbote): *nur dann eingeleitet werden, wenn die betroffene Person innerhalb von zehn Jahren ab dem Zeitpunkt des zur Last gelegten Verstoßes über diesen benachrichtigt wurde oder ein angemessener Versuch unternommen wurde, die betroffene Person zu benachrichtigen.* Die Rechnung ändert sich deshalb nicht; Verstöße bis 31. Dezember 2026 richten sich nach dem alten Recht (§ 36 ADBG 2027).
 
 ## Was der Text sagt
 
@@ -111,6 +113,12 @@ def einleitungFristgerecht (stichtag verstoss : Datum) (benachrichtigt : Option 
 theorem benachrichtigungRechtzeitig_jahrestag :
     benachrichtigungRechtzeitig fassungBeginn ⟨2022, 3, 10⟩ ⟨2032, 3, 10⟩ = .rechtzeitig := by
   decide
+
+/-- Verstoß am 31. Dezember 2026 (letzter Tag des ADBG 2021) und am 1. Jänner 2027 (erster Tag des ADBG 2027): dieselben zehn Jahre. -/
+example : benachrichtigungRechtzeitig fassungBeginn ⟨2026, 12, 31⟩ ⟨2036, 12, 31⟩ = .rechtzeitig ∧
+    benachrichtigungRechtzeitig fassungBeginn ⟨2027, 1, 1⟩ ⟨2037, 1, 1⟩ = .rechtzeitig ∧
+    benachrichtigungRechtzeitig fassungBeginn ⟨2027, 1, 8⟩ ⟨2037, 1, 9⟩ = .verspaetet := by
+  decide +kernel
 
 /-- Am Tag nach dem Jahrestag (Werktag, kein Feiertag) ist die Benachrichtigung verspätet. -/
 theorem benachrichtigungVerspaetet_werktag :

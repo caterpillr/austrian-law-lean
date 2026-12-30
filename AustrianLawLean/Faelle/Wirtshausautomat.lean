@@ -49,9 +49,9 @@ GSpG, § 168 StGB), Spielbank (§ 25 GSpG) und Jugendschutz (§ 9 WrJSchG).
 
 ## Verwendete Normen
 
-RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten Modulen:
-GSpG §§ 1 bis 4 (`NOR40161340`, `NOR40217893`, `NOR12050525`, `NOR40217894`), § 25 (`NOR40250726`),
-§§ 52 bis 54 (`NOR40217913`, `NOR40124347`, `NOR40149195`); StGB § 168 (`NOR12029714`); WrJSchG 2002 § 9
+RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten Modulen:
+GSpG §§ 1 bis 4 (`NOR40161340`, `NOR40282719`, `NOR12050525`, `NOR40282720`), § 25 (`NOR40282738`),
+§§ 52 bis 54 (`NOR40282754`, `NOR40124347`, `NOR40282760`); StGB § 168 (`NOR12029714`); WrJSchG 2002 § 9
 (im Modul `WrJSchG.Verbote`).
 
 ## Nicht modelliert
@@ -78,7 +78,7 @@ open GSpG GSpG.Begriffe
 /-- Die zwei Automaten im Extrazimmer: Franz ist Unternehmer, Einsatz 1 Euro, Gewinn in Geld, keine
     Bewilligung. -/
 def automat : Spiel :=
-  { zufallVorwiegend := true, anbieter := { selbststaendigNachhaltig := true }, einsatzCent := 100,
+  { spielAm := ⟨2026, 12, 30⟩, zufallVorwiegend := true, anbieter := { selbststaendigNachhaltig := true }, einsatzCent := 100,
     gewinnInAussicht := true }
 
 /-- Teil 1: verbotene Ausspielung, Verwaltungsübertretung nach § 52 Abs 1 Z 1 GSpG; Rahmen je Gerät

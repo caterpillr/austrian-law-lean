@@ -1,3 +1,7 @@
+import AustrianLawLean.ADBG.Ausnahmegenehmigung
+import AustrianLawLean.ADBG.Grenzmengen
+import AustrianLawLean.ADBG.Pflichten
+import AustrianLawLean.ADBG.Verfahren
 import AustrianLawLean.EStG.Aktivitaetsfreibetrag
 import AustrianLawLean.EStG.SonstigeEinkuenfte
 import AustrianLawLean.EStG.Arbeitgeberleistungen
@@ -45,6 +49,25 @@ import AustrianLawLean.ZDG.Bezuege
 import AustrianLawLean.FreiwG.Sozialjahr
 import AustrianLawLean.WG.Grundwehrdienst
 import AustrianLawLean.HGG.Bezuege
+import AustrianLawLean.BAO.AufzeichnungenUndKasse
+import AustrianLawLean.BAO.Zustaendigkeit49
+import AustrianLawLean.BAO.Geheimhaltung48a
+import AustrianLawLean.BAO.Rueckzahlung239
+import AustrianLawLean.BAO.Aufhebung299
+import AustrianLawLean.BAO.Zahlungsfolgen
+import AustrianLawLean.BAO.Schenkungsmeldung
+import AustrianLawLean.BAO.Gebarung213
+import AustrianLawLean.BAO.BegleitendeKontrolle153a
+import AustrianLawLean.BAO.Zustellung97
+import AustrianLawLean.AbgEO.Vollstreckbarkeit
+import AustrianLawLean.BAO.Uebergang323
+import AustrianLawLean.GSpG.Begriffe
+import AustrianLawLean.GSpG.Strafen
+import AustrianLawLean.GSpG.Abgabenschuld
+import AustrianLawLean.GSpG.Gluecksspielabgabe
+import AustrianLawLean.EAG.Foerdermittel
+import AustrianLawLean.EAG.Marktpraemie
+import AustrianLawLean.EAG.Investitionszuschuss
 
 /-!
 # Änderungs- und Regressionstests für Gesetzesnovellen
@@ -881,5 +904,134 @@ theorem test_estg105a_2027 :
     EStG.Aktivitaetsfreibetrag.voraussetzungen ⟨.maennlich, ⟨1960, 1⟩, true⟩ .aufschub (APG.Pension.datum 2027 1) 0 = true ∧
     EStG.Aktivitaetsfreibetrag.pflichtveranlagung 2026 { gleichzeitigGesondert := true } true false [1] = true ∧
     EStG.Aktivitaetsfreibetrag.pflichtveranlagung 2027 { gleichzeitigGesondert := true } true false [1] = false := by decide
+
+/-! ## BAO, Abgabenänderungsgesetz 2026 (BGBl. I Nr. 129/2026) und BGBl. I Nr. 97/2025 -/
+
+/-- § 323 Abs 45: Alte Warenautomaten sind erst ab 2029 aufzeichnungs- und belegpflichtig (bisher ab 2027). -/
+theorem test_bao_323_automaten_2029 :
+    BAO.Uebergang323.automatenregelGilt ⟨2027, 1, 1⟩ ⟨2015, 12, 31⟩ false = false ∧
+    BAO.Uebergang323.automatenregelGilt ⟨2028, 12, 31⟩ ⟨2015, 12, 31⟩ false = false ∧
+    BAO.Uebergang323.automatenregelGilt ⟨2029, 1, 1⟩ ⟨2015, 12, 31⟩ false = true := by decide
+
+/-- § 49, § 48, § 63 ab 2027: Beschwerdezinsen sind kein eigener Zweck der Mitteilung mehr; das Amt kann die Übertragung aufheben. -/
+theorem test_bao_zustaendigkeit_2027 :
+    BAO.Zustaendigkeit49.zweckGenannt ⟨2026, 12, 31⟩ .beschwerdezinsen = true ∧
+    BAO.Zustaendigkeit49.zweckGenannt ⟨2027, 1, 1⟩ .beschwerdezinsen = false ∧
+    BAO.Zustaendigkeit49.uebertragungAufheben ⟨2026, 12, 31⟩ true = none ∧
+    BAO.Zustaendigkeit49.uebertragungAufheben ⟨2027, 1, 1⟩ true = some .offen := by decide
+
+/-- § 48d: Ab 2027 kommt es für die Übermittlung nicht mehr darauf an, ob es eine Landesabgabe ist. -/
+theorem test_bao_48d_aufzeichnungen_2027 :
+    BAO.Geheimhaltung48a.darfAufzeichnungenUebermitteln ⟨2026, 12, 31⟩ true true true = false ∧
+    BAO.Geheimhaltung48a.darfAufzeichnungenUebermitteln ⟨2027, 1, 1⟩ true true true = true := by decide
+
+/-- § 299 Abs 2a ab 2027: Bei gleichzeitig gewollten Aufhebungen läuft die Frist ab der späteren Bekanntgabe. -/
+theorem test_bao_299_abs2a_2027 :
+    BAO.Aufhebung299.fristlaufGleichzeitig true true ⟨2026, 12, 31⟩ 10 12 = none ∧
+    BAO.Aufhebung299.fristlaufGleichzeitig true true ⟨2027, 1, 1⟩ 10 12 = some 12 := by decide
+
+/-- § 211 Abs 3a, § 121a Abs 5, § 215a ab 2027: elektronischer Zahlungsauftrag, Anzeige über FinanzOnline, keine Legalzession. -/
+theorem test_bao_elektronisch_2027 :
+    BAO.Zahlungsfolgen.auftragsweg ⟨2027, 1, 1⟩ true false = .eps ∧
+    BAO.Zahlungsfolgen.auftragsweg ⟨2026, 12, 31⟩ true false = .nichtGeregelt ∧
+    BAO.Schenkungsmeldung.anzeigeform ⟨2027, 1, 1⟩ true = .finanzOnline ∧
+    BAO.Schenkungsmeldung.anzeigeform ⟨2026, 12, 31⟩ true = .nichtGeregelt ∧
+    BAO.Gebarung213.legalzessionAufGutschrift ⟨2026, 12, 31⟩ = none ∧
+    BAO.Gebarung213.legalzessionAufGutschrift ⟨2027, 1, 1⟩ = some false := by decide
+
+/-- § 239 Abs 2 ab 2028: Rückzahlung nur durch Überweisung, außer beim Verbraucher ohne Zahlungskonto und ohne Anspruch darauf. -/
+theorem test_bao_239_ueberweisung_2028 :
+    BAO.Rueckzahlung239.rueckzahlungsweg ⟨2027, 12, 31⟩ true false false true = .nichtGeregelt ∧
+    BAO.Rueckzahlung239.rueckzahlungsweg ⟨2028, 1, 1⟩ true false false true = .ohneUeberweisungspflicht ∧
+    BAO.Rueckzahlung239.rueckzahlungsweg ⟨2028, 1, 1⟩ false false false true = .ueberweisung := by decide
+
+/-- § 153b ab 2027: Ein bestraftes Verbundmitglied macht den Antrag nicht mehr unzulässig, sondern wird selbst ausgeschieden (§ 153d). -/
+theorem test_bao_153b_2027 :
+    let a := { BAO.BegleitendeKontrolle153a.bao_antragMuster with
+      verbund := [BAO.BegleitendeKontrolle153a.bao_unternehmerMuster, BAO.BegleitendeKontrolle153a.bao_bestraft] }
+    BAO.BegleitendeKontrolle153a.bao_voraussetzungen153b { a with tag := ⟨2026, 12, 31⟩ } = .nein ∧
+    BAO.BegleitendeKontrolle153a.bao_voraussetzungen153b { a with tag := ⟨2027, 1, 1⟩ } = .ja := by decide
+
+/-- § 99b (neu ab 2027): Zustellung an die vertretene Person; vorher gab es die Regel nicht. -/
+theorem test_bao_99b_2027 :
+    BAO.Zustellung97.zustellTagVertreten ⟨2026, 12, 31⟩ 100 (some 105) = none ∧
+    BAO.Zustellung97.zustellTagVertreten ⟨2027, 1, 1⟩ 100 (some 105) = some 106 := by decide
+
+/-- § 227 Abs 4 lit a ab 2027: Verweis auf § 99 Abs 4 und § 99b. -/
+theorem test_abgeo_227_verweis_2027 :
+    AbgEO.Vollstreckbarkeit.verweisLitA .bis2026 = [.p98abs2] ∧
+    AbgEO.Vollstreckbarkeit.verweisLitA .ab2027 = [.p99abs4, .p99b] := by decide
+/-- GSpG (BGBl I 128/2026), § 4 Abs 3: Die Tombolagrenze steigt am 29. 12. 2026 von 4 000 auf 10 000 Euro. -/
+theorem test_gspg4_tombola :
+    GSpG.Begriffe.tombolaGrenzeCent ⟨2026, 12, 28⟩ = 400000 ∧
+    GSpG.Begriffe.tombolaGrenzeCent ⟨2026, 12, 29⟩ = 1000000 := by decide
+
+/-- GSpG § 52 Abs 2 und 5: Online-Höchststrafe und Teilnehmerstrafe ab 29. 12. 2026. -/
+theorem test_gspg52 :
+    GSpG.Strafen.hoechststrafeOnlineEuro ⟨2026, 12, 28⟩ = 60000 ∧
+    GSpG.Strafen.hoechststrafeOnlineEuro ⟨2026, 12, 29⟩ = 1000000 ∧
+    GSpG.Strafen.teilnehmerHoechststrafe ⟨2026, 12, 28⟩ ⟨2026, 12, 28⟩ (.elektronischeLotterieOhneKonzession true) = some 7500 ∧
+    GSpG.Strafen.teilnehmerHoechststrafe ⟨2026, 12, 28⟩ ⟨2026, 12, 29⟩ (.elektronischeLotterieOhneKonzession true) = none := by decide
+
+/-- GSpG § 59 Abs 4: Der Vermittler haftet nach neuem Recht nicht mehr als solcher. -/
+theorem test_gspg59_haftung :
+    GSpG.Abgabenschuld.haftet ⟨2026, 12, 28⟩ true .vermittler = true ∧
+    GSpG.Abgabenschuld.haftet ⟨2026, 12, 29⟩ true .vermittler = false := by decide
+
+/-- GSpG § 57a: Ab Jänner 2027 mindern Boni und Freispiele den Einsatz nicht mehr wie bisher. -/
+theorem test_gspg57a_boni :
+    GSpG.Gluecksspielabgabe.einsatzCentNach 202612 ⟨1000, 400, false⟩ false 0 = 600 ∧
+    GSpG.Gluecksspielabgabe.einsatzCentNach 202701 ⟨1000, 400, false⟩ false 0 = 1000 := by decide
+
+/-- EAG § 73 Abs 1 (BGBl I 112/2026): Für 2027 gibt es keine Erneuerbaren-Förderpauschale. -/
+theorem test_eag73_pauschale (ne : EAG.Foerdermittel.Netzebene) :
+    EAG.Foerdermittel.pauschaleCent 2027 ne = some 0 := by
+  simp [EAG.Foerdermittel.pauschaleCent]
+
+/-- EAG § 10 Abs 2 und § 14 Abs 2: Zähler und Akontierung ab 2027. -/
+theorem test_eag_marktpraemie_2027 :
+    EAG.Marktpraemie.zaehlerOk ⟨2026, 12, 31⟩ false true false true = false ∧
+    EAG.Marktpraemie.zaehlerOk ⟨2027, 1, 1⟩ false true false true = true ∧
+    EAG.Marktpraemie.akontierungsbasis 2026 = .referenzmarktpreisVorjahr ∧
+    EAG.Marktpraemie.akontierungsbasis 2027 = .referenzmarktpreisKalendermonat := by decide
+
+/-- EAG § 56 neu und § 103 Abs 15 Z 2: Das neue Recht gilt für Förderverträge ab 2027. -/
+theorem test_eag56_neu :
+    EAG.Investitionszuschuss.neuesRecht ⟨2026, 12, 31⟩ = false ∧
+    EAG.Investitionszuschuss.neuesRecht ⟨2027, 1, 1⟩ = true := by decide
+
+/-- ADBG 2027 (BGBl I 132/2026), Stichtag 1. 1. 2027: Überprüfung binnen 21 statt 28 Tagen. -/
+theorem test_adbg_ueberpruefung :
+    ADBG.Verfahren.begehrensfristTage .entscheidungOeadr ⟨2026, 12, 31⟩ = some 28 ∧
+    ADBG.Verfahren.begehrensfristTage .entscheidungOeadr ⟨2027, 1, 1⟩ = some 21 := by decide
+
+/-- ADBG 2027: Äußerung binnen zwei statt vier Wochen. -/
+theorem test_adbg_aeusserung :
+    ADBG.Verfahren.aeusserungRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 3, 3⟩ ⟨2027, 3, 31⟩ = Grundlagen.Wertung.Wertung.ja ∧
+    ADBG.Verfahren.aeusserungRechtzeitig ⟨2027, 1, 1⟩ ⟨2027, 3, 3⟩ ⟨2027, 3, 31⟩ = Grundlagen.Wertung.Wertung.nein := by decide +kernel
+
+/-- ADBG 2027: erster Verfahrensschritt der Rechtskommission binnen 56 statt 42 Tagen. -/
+theorem test_adbg_erster_schritt :
+    ADBG.Verfahren.ersterSchrittRechtzeitig .rechtskommission ⟨2026, 12, 31⟩ ⟨2027, 3, 1⟩ ⟨2027, 4, 20⟩ ≠
+    ADBG.Verfahren.ersterSchrittRechtzeitig .rechtskommission ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 4, 20⟩ := by decide +kernel
+
+/-- ADBG 2027: neue Ziffern, die eine Ausnahmegenehmigung als Verstoß ausschließt. -/
+theorem test_adbg_ziffern :
+    ADBG.Ausnahmegenehmigung.ausnahmeZiffern ⟨2026, 12, 31⟩ ≠
+    ADBG.Ausnahmegenehmigung.ausnahmeZiffern ⟨2027, 1, 1⟩ := by decide
+
+/-- ADBG 2027: Mannschaftstraining während der Sperre ab 2027 auch ohne Prognose. -/
+theorem test_adbg_training :
+    ADBG.Pflichten.trainingGestattungZulaessig true ⟨2026, 12, 31⟩ ⟨2027, 1, 1⟩ ⟨2027, 12, 31⟩ ⟨2027, 11, 1⟩ false Grundlagen.Wertung.Wertung.offen ≠
+    ADBG.Pflichten.trainingGestattungZulaessig true ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 12, 31⟩ ⟨2027, 11, 1⟩ false Grundlagen.Wertung.Wertung.offen := by decide +kernel
+
+/-- ADBG 2027: Rückkehrmeldung im Basissegment entfällt. -/
+theorem test_adbg_rueckkehr :
+    ADBG.Pflichten.rueckkehrMeldungNoetig (some .basis) ⟨2026, 1, 1⟩ ⟨2026, 12, 31⟩ = Grundlagen.Wertung.Wertung.ja ∧
+    ADBG.Pflichten.rueckkehrMeldungNoetig (some .basis) ⟨2027, 1, 1⟩ ⟨2027, 9, 1⟩ = Grundlagen.Wertung.Wertung.nein := by decide
+
+/-- ADBG 2027 § 28 Abs 2: Vorschriftswidrigkeit ab 2027 unerheblich. -/
+theorem test_adbg_uebergang :
+    ADBG.Uebergang.neuesRecht ⟨2026, 12, 31⟩ = false ∧ ADBG.Uebergang.neuesRecht ⟨2027, 1, 1⟩ = true := by decide
 
 end AustrianLawLean.Aenderungen
