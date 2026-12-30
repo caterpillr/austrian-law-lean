@@ -73,8 +73,8 @@ inductive Strasse where
 
 /-- Die informationspflichtigen Stellen mit dem, was ihr Buchstabe verlangt. -/
 inductive Ereignis where
-  /-- lit a: Krankenanstalt, Bereitschaftsdaten (laufend, wöchentlich). -/
-  | krankenanstalt
+  /-- lit a: Träger einer Krankenanstalt, Bereitschaftsdaten (wöchentlich); der Buchstabe nennt nur öffentliche. -/
+  | krankenanstalt (oeffentlich : Bool)
   /-- lit b. -/
   | strasse (s : Strasse)
   /-- lit c: Auswirkungen auf den Betrieb im Schienennetz in Tirol. -/
@@ -94,7 +94,7 @@ inductive Ereignis where
 def meldepflichtigRecht (e : Ereignis) (minuten : Nat) : Bool :=
   let lang := decide (60 < minuten)
   match e with
-  | .krankenanstalt => true
+  | .krankenanstalt oeffentlich => oeffentlich
   | .strasse (.gemeindestrasse a) => lang && a
   | .strasse _ => lang
   | .eisenbahn w => lang && w
@@ -132,9 +132,12 @@ theorem gas_ohne_dauer (k t : Bool) (m n : Nat) : meldepflichtigRecht (.gas k t)
 
 example : meldepflichtigRecht (.gas true true) 0 = true ∧ meldepflichtigRecht (.gas true false) 600 = false := by decide
 
+/-- § 25 Abs 2 lit a: nur öffentliche Krankenanstalten. -/
+example : meldepflichtigRecht (.krankenanstalt true) 0 = true ∧ meldepflichtigRecht (.krankenanstalt false) 0 = false := by decide
+
 /-- § 30 Abs 5: Bis 31. Juli 2025 offen, ab 1. August 2025 gilt der Buchstabe. -/
 theorem meldepflicht_vor_august :
     meldepflicht ⟨2025, 7, 31⟩ (.strasse .autobahn) 90 = .offen ∧ meldepflicht ⟨2025, 8, 1⟩ (.strasse .autobahn) 90 = .ja ∧
-    meldepflicht ⟨2025, 8, 1⟩ (.strasse .autobahn) 60 = .nein ∧ meldepflicht ⟨2025, 4, 30⟩ .krankenanstalt 0 = .offen := by decide
+    meldepflicht ⟨2025, 8, 1⟩ (.strasse .autobahn) 60 = .nein ∧ meldepflicht ⟨2025, 4, 30⟩ (.krankenanstalt true) 0 = .offen := by decide
 
 end AustrianLawLean.TirKKMG.Lagebild

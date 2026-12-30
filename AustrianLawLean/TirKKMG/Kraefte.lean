@@ -56,8 +56,8 @@ bleiben bis zum Ablauf ihrer Funktionsdauer im Amt) beurteilt das Modell nicht.
 
 * § 4 Abs 1, 2, 3, 5 bis 7 (Einrichtung, Zusammensetzung, Geschäftsordnung, Kennzeichnung), § 5 Abs 2 und 3 (Aufgabenkatalog, angemessenes
   Entgelt), Abs 7 (Teilkommissionen) und Abs 8, § 6 Abs 1 (Form: schriftlicher Bescheid).
-* § 15 Abs 1, 2, 3 und 5 (Schulungsangebot, Übungen), § 17 Abs 2, 4 und 5, § 19 Abs 2 und 3 (Zutritt, Verhältnismäßigkeit).
-* § 24 Abs 1 Kreis der Meldestellen (Katalog), Abs 3 (Auskunftspflicht) und Abs 4 lit b.
+* § 15 (Schulungsangebot, Teilnahmepflicht, Übungen), § 17 Abs 1, 2, 4 und 5, § 19 Abs 1 bis 3 (Zutritt, Verhältnismäßigkeit).
+* § 24 Abs 1 Kreis der Meldestellen (Katalog), Abs 3 (Auskunftspflicht), Abs 4 und 5 (nur ihre Strafbarkeit steht in `TirKKMG.Strafen`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -132,14 +132,14 @@ structure Person where
   bundespolizei : Bool
   /-- Zustimmung der Dienstbehörde (nur für die Lawinenkommission erheblich). -/
   zustimmungDienstbehoerde : Bool
-  /-- Gehört schon einer behördlichen Einsatzleitung an (nur für die Einsatzleitung erheblich). -/
-  schonEinsatzleitung : Bool
+  /-- Gehört bereits einer anderen behördlichen Einsatzleitung an (§ 4 Abs 4: keine Bestellung zu einer weiteren). -/
+  andereEinsatzleitung : Bool
 
 /-- §§ 4 Abs 3 und 4, 5 Abs 5 und 6: Darf die Person bestellt werden? Die Ausschlüsse der Tatsachen gehen den Wertungen vor. -/
 def bestellbar (g : Gremium) (p : Person) : Wertung :=
   match g with
   | .einsatzleitung =>
-    if p.bundespolizei || p.schonEinsatzleitung then .nein else p.geeignet.und p.zumutbar
+    if p.bundespolizei || p.andereEinsatzleitung then .nein else p.geeignet.und p.zumutbar
   | .lawinenkommission =>
     if p.bundespolizei && !p.zustimmungDienstbehoerde then .nein else p.geeignet.und p.zumutbar
 
@@ -149,6 +149,15 @@ theorem polizei_nicht_einsatzleitung (e z : Wertung) (d s : Bool) :
     bestellbar .einsatzleitung ⟨e, z, true, d, s⟩ = .nein := by
   cases e <;> cases z <;> cases d <;> cases s <;> decide
 
+/-- Gegenlesart zu § 4 Abs 4: ‚weiteren‘ gilt auch für die Bundespolizei; dann wäre eine erste Bestellung in eine Einsatzleitung nicht
+    ausgeschlossen. Das Modell folgt ihr nicht, weil der Satz die Bundespolizei als eigene Gruppe nennt (Lesart). -/
+def bestellbarGegenlesart (p : Person) : Wertung :=
+  if p.andereEinsatzleitung then .nein else p.geeignet.und p.zumutbar
+
+/-- § 4 Abs 4: Die beiden Lesarten gehen bei der Bundespolizei ohne andere Einsatzleitung auseinander. -/
+example : bestellbar .einsatzleitung ⟨.ja, .ja, true, true, false⟩ = .nein ∧ bestellbarGegenlesart ⟨.ja, .ja, true, true, false⟩ = .ja := by
+  decide
+
 /-- § 4 Abs 4 und § 5 Abs 6: Die Dienstbehörde kann die Lawinenkommission öffnen, die Einsatzleitung nicht. -/
 example : bestellbar .lawinenkommission ⟨.ja, .ja, true, true, false⟩ = .ja ∧ bestellbar .lawinenkommission ⟨.ja, .ja, true, false, false⟩ = .nein ∧
     bestellbar .einsatzleitung ⟨.ja, .ja, false, false, false⟩ = .ja ∧ bestellbar .einsatzleitung ⟨.ja, .ja, false, false, true⟩ = .nein := by decide
@@ -157,6 +166,9 @@ example : bestellbar .einsatzleitung ⟨.ja, .ja, true, true, false⟩ = .nein :
 
 /-- § 6 Abs 2: Ein Mitglied ist im Amt, solange nicht neu bestellt wurde, auch nach Ablauf der Funktionsdauer. -/
 def imAmt (neubestellt : Bool) (widerrufen : Bool) : Bool := !neubestellt && !widerrufen
+
+/-- § 6 Abs 2: Ohne Neubestellung und Widerruf bleibt das Mitglied im Amt. -/
+example : imAmt false false = true ∧ imAmt true false = false ∧ imAmt false true = false := by decide
 
 /-- § 6 Abs 3: Die Bestellung ist zu widerrufen, wenn eine Voraussetzung nachträglich weggefallen ist. -/
 def widerrufPflicht (g : Gremium) (p : Person) : Wertung := (bestellbar g p).nicht

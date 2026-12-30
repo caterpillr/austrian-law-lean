@@ -42,8 +42,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Pflichten außerhalb eines Verfahrens): bis zum rechnerischen Tag `ja`, nach dem nach § 33 Abs 2 AVG verschobenen `nein`, dazwischen `offen`.
 * **Rückwärtsfristen** („spätestens drei Monate vor“): Der letzte Tag liegt drei Monate vor dem Stichtag. Fällt er auf einen freien Tag,
   ist offen, ob er auf den vorangehenden Werktag rückt: `ja` bis zu diesem, `nein` nach dem rechnerischen Tag, dazwischen `offen`. Ist der
-  rechnerische Tag der letzte seines Monats, ist auch offen, ob ein späterer Tag des Monats noch genügt (31. Mai minus drei Monate): `nein`
-  erst nach dem Monatsende.
+  Stichtag der letzte seines Monats, ist auch offen, ob ein späterer Tag des Vormonats-Endes noch genügt (30. Juni: rechnerisch 30. März,
+  vorwärts gezählt genügt auch der 31. März): `nein` erst nach dem Monatsende.
 * **Frist der Auflage** (sechs Wochen): Der erste Tag der Auflage ist Tag 1; ob er mitzählt, ist offen, ebenso die Verschiebung.
 
 ## Rechtsprechung
@@ -131,12 +131,12 @@ example : externerPlanRechtzeitig ⟨2025, 9, 1⟩ ⟨2027, 9, 1⟩ = .ja ∧ ex
 
 /-! ## Der Vorlauf von drei Monaten (§ 12 Abs 4, § 13 Abs 1) -/
 
-/-- Die Grenzen für ‚spätestens drei Monate vor `d`‘: sicher rechtzeitig bis `frueh`, sicher zu spät nach `spaet`. Ist der rechnerische Tag der
+/-- Die Grenzen für ‚spätestens drei Monate vor `d`‘: sicher rechtzeitig bis `frueh`, sicher zu spät nach `spaet`. Ist `d` der
     Monatsletzte, reicht `spaet` bis zum Ende des Monats; `frueh` rückt über freie Tage zurück. -/
 def vorlaufGrenzen (d : Datum) : Datum × Datum :=
   let r := monateZurueck d 3
   let letzter := Datum.tageImMonat r.jahr r.monat
-  let spaet : Datum := if r.tag = d.tag ∨ r.tag ≠ letzter then r else ⟨r.jahr, r.monat, letzter⟩
+  let spaet : Datum := if d.tag = Datum.tageImMonat d.jahr d.monat then ⟨r.jahr, r.monat, letzter⟩ else r
   (Datum.ofTag (vorangehenderTagAvg (argKalender .offen) r.toTag), spaet)
 
 /-- § 12 Abs 4 und § 13 Abs 1: Ist die Übermittlung am Tag `tag` vor der Inbetriebnahme oder Änderung am Tag `start` rechtzeitig? -/
@@ -158,6 +158,19 @@ theorem notfallplan_vorlauf_grenzen :
     Vor dem 31. Mai 2026 ist der Freitag, 27. Februar, sicher rechtzeitig, der 28. Februar offen, der 1. März (Sonntag) zu spät. -/
 example : monateZurueck ⟨2026, 9, 30⟩ 3 = ⟨2026, 6, 30⟩ ∧ vorlaufRechtzeitig ⟨2026, 5, 31⟩ ⟨2026, 2, 27⟩ = .ja ∧
     vorlaufRechtzeitig ⟨2026, 5, 31⟩ ⟨2026, 2, 28⟩ = .offen ∧ vorlaufRechtzeitig ⟨2026, 5, 31⟩ ⟨2026, 3, 1⟩ = .nein := by decide +kernel
+
+/-- Stichtag Monatsletzter: vor dem 30. Juni 2026 ist der 30. März sicher rechtzeitig, der 31. März offen, der 1. April zu spät. -/
+example : vorlaufRechtzeitig ⟨2026, 6, 30⟩ ⟨2026, 3, 30⟩ = .ja ∧ vorlaufRechtzeitig ⟨2026, 6, 30⟩ ⟨2026, 3, 31⟩ = .offen ∧
+    vorlaufRechtzeitig ⟨2026, 6, 30⟩ ⟨2026, 4, 1⟩ = .nein := by decide +kernel
+
+/-- § 13 Abs 1: der interne Notfallplan. Fällt der Betrieb in die Gesetzgebungszuständigkeit des Bundes, verlangt dieses Gesetz keinen
+    (`none`, keine Aussage über Bundesrecht). -/
+def internerPlanRechtzeitig (bundeszustaendig : Bool) (start tag : Datum) : Option Wertung :=
+  if bundeszustaendig then none else some (vorlaufRechtzeitig start tag)
+
+/-- § 13 Abs 1: Betrieb in Bundeszuständigkeit, keine Pflicht nach diesem Gesetz. -/
+example : internerPlanRechtzeitig true ⟨2026, 7, 1⟩ ⟨2026, 4, 2⟩ = none ∧
+    internerPlanRechtzeitig false ⟨2026, 7, 1⟩ ⟨2026, 4, 2⟩ = some .nein := by decide +kernel
 
 /-! ## § 13 Abs 5 und § 14 Abs 1: Vorlage nach einem Ereignis -/
 
@@ -211,9 +224,10 @@ example : gebaeudePlanRechtzeitig ⟨2025, 9, 1⟩ ⟨2025, 12, 1⟩ = .ja ∧ g
 /-- Ist die Überprüfung des Notfallplans (§ 12 Abs 8 extern, § 13 Abs 4 intern) überfällig? `ja` bei wesentlicher Änderung ohne
     Überprüfung seither oder wenn mehr als drei Jahre seit der letzten Überprüfung vergangen sind; am rechnerischen Tag selbst noch
     nicht (Lesart: „mindestens alle drei Jahre“ lässt den Jahrestag zu), an einem freien Tag danach offen. -/
-def ueberpruefungUeberfaellig (letzte stichtag : Datum) (wesentlicheAenderungOhnePruefung : Bool) : Wertung :=
-  if wesentlicheAenderungOhnePruefung then .ja
-  else (rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre letzte 3) stichtag).nicht
+def ueberpruefungUeberfaellig (letzte heute : Datum) (wesentlicheAenderungOhnePruefung : Bool) : Wertung :=
+  if vorBeginn heute then .offen
+  else if wesentlicheAenderungOhnePruefung then .ja
+  else (rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre letzte 3) heute).nicht
 
 /-- § 12 Abs 8: Überprüft am 1. Juni 2026: am 1. Juni 2029 (Freitag) nicht überfällig, am 2. Juni schon; eine wesentliche Änderung macht
     die Prüfung sofort fällig. -/
