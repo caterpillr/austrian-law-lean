@@ -133,13 +133,14 @@ structure Untersagungsgruende where
   /-- Z 3: Gefahr einer Minderung der Organisationsform in der Schule, deren Sprengel das Kind angehört. -/
   minderungOrganisation : Wertung.Wertung := .offen
 
-/-- Ein Untersagungsgrund steht fest (ja), wenn einer feststeht; offen, wenn keiner feststeht und einer offen ist. -/
+/-- Ein Untersagungsgrund steht fest (ja), wenn einer feststeht; offen, wenn keiner feststeht und einer offen ist.
+    § 35a Abs 4 Satz 3 Z 1 bis 3.
+    @key p35a/abs4/satz3 @key p35a/abs4/z1 @key p35a/abs4/z2 @key p35a/abs4/z3 -/
 def Untersagungsgruende.gesamt (g : Untersagungsgruende) : Wertung.Wertung :=
   Wertung.Wertung.oder g.personalressourcen (Wertung.Wertung.oder g.ueberfuellung g.minderungOrganisation)
 
 /-- § 35a Abs 4 Satz 3: die Bildungsdirektion hat zu untersagen, wenn ein Grund feststeht. Das ist eine Pflicht der Behörde
-(`ja`), keine Voraussetzung der Fiktion (siehe Lesarten). Ausgewiesen: dieselbe Wertung wie `Untersagungsgruende.gesamt`.
-    @key p35a/abs4/satz3 @key p35a/abs4/z1 @key p35a/abs4/z2 @key p35a/abs4/z3 -/
+(`ja`), keine Voraussetzung der Fiktion (siehe Lesarten). Ausgewiesen: dieselbe Wertung wie `Untersagungsgruende.gesamt`. -/
 def untersagungGeboten (g : Untersagungsgruende) : Wertung.Wertung := g.gesamt
 
 /-- § 35a Abs 4 Satz 1: die Bewilligung gilt als erteilt, wenn eine Zustimmung nach Abs 1 Z 1 vorliegt und die Bildungsdirektion
