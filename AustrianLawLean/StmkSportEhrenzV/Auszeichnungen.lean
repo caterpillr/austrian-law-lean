@@ -12,12 +12,11 @@ Fassung von § 6 Abs 5 und § 9 (LGBl. Nr. 67/2024) berührt dieses Modul nicht.
 5. Mai 2016 `none`; die frühere Verordnung über die Ehrung für sportliche Leistungen (LGBl. Nr. 76/2010) ist nicht geprüft.
 
 Modelliert: Die Stufen der Leistungsauszeichnungen nach den Bewerben der Tabellen in § 3 Abs 1 bis 3 (jeder Bewerb mit seinem
-höchsten Platz), die Zeitgrenzen der Verdienstauszeichnungen (§ 4 Abs 1 bis 3), die Ehrengabe-Stufe Landessportehrenring
+höchsten Platz), die Zeitgrenzen der Verdienstauszeichnungen (§ 4 Abs 1 bis 3), die Landessportehrenring (höchste Auszeichnung)
 (§ 4 Abs 5), der Kreis für Sportleistungsmedaillen (§ 5 Abs 2), die einmalige Verleihung je Verdienststufe (§ 5 Abs 3) und die
 Frist der Einladung zu Vorschlägen (§ 7 Abs 2).
 
-Nicht modelliert: § 4 Abs 4 (Ehrengabe: Art und Wert hängen vom Ermessen ab), § 5 Abs 1 (Ausnahme ohne Kriterium, nur als
-Hinweis unten), § 7 Abs 1 und 3 (jährlicher Termin, Maßstab der Leistungen seit dem letzten Termin), § 8 (Sportlerin, Trainer
+Nicht modelliert: § 4 Abs 4 (Ehrengabe: Art und Wert hängen vom Ermessen ab), § 5 Abs 1 (Ausnahme ohne Kriterium im Text; sie ist nicht gerechnet), § 7 Abs 1 und 3 (jährlicher Termin, Maßstab der Leistungen seit dem letzten Termin), § 8 (Sportlerin, Trainer
 und Mannschaft des Jahres: eine Kategorie, keine Frist), § 6 (Aussehen: Beschreibung der Dekorationen, Katalog), § 9 (Trophäe).
 
 ## Lesarten (nicht im Wortlaut entschieden)
@@ -25,8 +24,10 @@ und Mannschaft des Jahres: eine Kategorie, keine Frist), § 6 (Aussehen: Beschre
 * **Jede Leistungsstufe nach ihrer eigenen Liste.** § 3 nennt für Bronze, Silber und Gold je eine Liste. Die Funktion
   `leistungsStufe?` ordnet jeden Bewerb nur seiner Stufe zu; dass ein Gold-Ergebnis auch Silber und Bronze „mitbringt“, sagt der
   Text nicht.
-* **Zeiten werden nicht zusammengezählt.** § 4 Abs 2 Z 1 bis 3 nennen drei getrennte Zeiten, die je für sich den Ausschlag geben.
-  Ob Verein- und Verbandszeit zusammen zu 15 Jahren reichen, sagt der Text nicht; die Funktion rechnet sie nicht zusammen.
+* **Zeiten werden nicht zusammengezählt, aber die Summe ist offen.** § 4 Abs 2 Z 1 bis 3 nennen drei getrennte Zeiten. Reicht eine
+  allein, ist das Ergebnis `ja`; reicht keine allein, die Summe aber schon, ist es `offen`; sonst `nein`.
+* **Verbands- und Bundeszeit bei Bronze.** Ob sie „Sportorganisation“ ist, sagt der Text nicht: Ohne Vereinszeit allein ist Bronze
+  `offen`, wenn die Summe reicht.
 * **Monate statt Jahre.** „10 Jahre“ sind 120 volle Monate; ein angefangener Monat zählt nicht. Das ist eine Zählweise,
   keine Auskunft des Wortlauts.
 * **Medaillen-Kreis.** § 5 Abs 2 setzt „dessen Sportzweig … geführt ist“ an den Verein. Die Funktion liest die Bedingung nur
@@ -52,7 +53,7 @@ Keine Entscheidung im RIS gefunden: Die Suche nach dem Titel „Verordnung über
 ## Befunde
 
 * Die Leistungstabellen sind vollständig in Stufen gegliedert: Ein Platz führt zu höchstens einer Stufe, und zwar der des Bewerbs.
-* Kein Bewerb verlangt einen Platz unter 1: `leistung_platz_null_reicht_nicht` gilt für alle Bewerbe.
+* Kein Bewerb verlangt einen Platz unter 1: `stmkSportVO_leistung_platz_null_reicht_nicht` gilt für alle Bewerbe.
 * Die Einladungsfrist von acht Wochen ist eine Mindestfrist: Eine Einladung 55 Tage vor dem Termin ist nicht rechtzeitig; die
   Folge (Ausschluss oder Nachfrist) nennt die Verordnung nicht.
 * Die Frist wird vom Termin rückwärts gezählt. Die Verordnung sagt nicht, ob der Tag, der 56 Tage vor dem Termin liegt, auf einen
@@ -175,24 +176,34 @@ structure Funktionszeit where
   deriving Repr
 
 /-- § 4 Abs 1: Sportverdienstzeichen in Bronze, mindestens 10 Jahre (120 Monate) Funktionärin oder Funktionär in einem
-    Sportverein oder in einer Sportorganisation. @key p4/abs1 -/
-def verdienstBronze (f : Funktionszeit) : Bool :=
-  decide (120 ≤ f.verein)
+    Sportverein oder in einer Sportorganisation. Reicht allein die Vereinszeit, ist die Antwort `ja`. Reichen nur die
+    Verbands- und Bundeszeiten zusammen mit der Vereinszeit, ist sie `offen`: ob Verbands- und Bundeszeit
+    Sportorganisation sind und ob Zeiten zusammenzählen, sagt der Text nicht. @key p4/abs1 -/
+def verdienstBronze (f : Funktionszeit) : Wertung :=
+  if decide (120 ≤ f.verein) then .ja
+  else if decide (120 ≤ f.verein + f.verbandLand + f.bundIntl) then .offen
+  else .nein
 
 /-- § 4 Abs 2: Sportverdienstzeichen in Silber, eine der drei Zeiten: 15 Jahre im Verein (180 Monate) oder je 10 Jahre
-    (120 Monate) auf Verbands- oder Landesebene oder auf Bundes- oder internationaler Ebene. @key p4/abs2 -/
-def verdienstSilber (f : Funktionszeit) : Bool :=
-  decide (180 ≤ f.verein) || decide (120 ≤ f.verbandLand) || decide (120 ≤ f.bundIntl)
+    (120 Monate) auf Verbands- oder Landesebene oder auf Bundes- oder internationaler Ebene. Reicht keine davon allein, aber
+    die Summe, ist die Antwort `offen` (Zusammenzählen nicht im Wortlaut). @key p4/abs2 -/
+def verdienstSilber (f : Funktionszeit) : Wertung :=
+  if decide (180 ≤ f.verein) || decide (120 ≤ f.verbandLand) || decide (120 ≤ f.bundIntl) then .ja
+  else if decide (120 ≤ f.verein + f.verbandLand + f.bundIntl) then .offen
+  else .nein
 
-/-- § 4 Abs 3: Sportverdienstzeichen in Gold. Die vier Gründe stehen durch „oder“ nebeneinander; der Landessportrat
-    (Z 1) zählt mindestens zwei Perioden. Z 2 (nachhaltige Förderung des Ansehens) ist eine Wertung. Lesart: jeder
-    Grund reicht für sich. @key p4/abs3 -/
+/-- § 4 Abs 3: Sportverdienstzeichen in Gold. Nach dem Wortlaut sind die Gründe Alternativen: Z 1 (dem Landessportrat oder
+    Landessportfachrat mindestens zwei Perioden angehört), Z 2 (nachhaltige Förderung, eine Wertung), Z 3 (Silber erhalten),
+    Z 4 (Vorschlag des Landessportrates). „oder“ steht nur zwischen Z 3 und Z 4; dass alle vier Alternativen sind, ist eine
+    Lesart. Eine Periode allein reicht nicht; fehlt jeder andere Grund, ist die Antwort `nein`. @key p4/abs3 -/
 def verdienstGold (perioden : Nat) (nachhaltig silberErhalten vorgeschlagen : Wertung) : Wertung :=
   Wertung.oder (if decide (2 ≤ perioden) then .ja else .nein)
     (Wertung.oder nachhaltig (Wertung.oder silberErhalten vorgeschlagen))
 
-/-- § 4 Abs 5: Landessportehrenring. Für Mitglieder des Landessportrates ist Voraussetzung, dass die Mitgliedschaft mindestens
-    zwei Perioden dauerte; sonst entscheidet das Wirken (Wertung). @key p4/abs5 -/
+/-- § 4 Abs 5: Landessportehrenring („besonders herausragende Verdienste um den Sport in der Steiermark“, „höchste
+    Auszeichnung“). Die Eingabe `wirkung` ist die Wertung, dass diese Verdienste und das Wirken vorliegen. Für Mitglieder des
+    Landessportrates ist Voraussetzung, dass die Mitgliedschaft mindestens zwei Perioden dauerte; sonst entscheidet `wirkung`.
+    @key p4/abs5 -/
 def ringVoraussetzung (mitglied : Bool) (perioden : Nat) (wirkung : Wertung) : Wertung :=
   if mitglied then (if decide (2 ≤ perioden) then wirkung else .nein) else wirkung
 
@@ -227,28 +238,29 @@ example : leistungsStufe? .olympiaUndParalympics 6 = some .gold ∧
 /-- Die Youth Olympic Games stehen in Silber (§ 3 Abs 2 Z 3), obwohl der Platz 1 bis 6 ist. -/
 example : leistungsStufe? .youthOlympicGames 6 = some .silber := by decide
 
-/-- Zwölf Jahre Funktionärin im Verein: Bronze ja, Silber nein (15 Jahre nötig, § 4 Abs 2 Z 1). -/
-example : verdienstBronze ⟨144, 0, 0⟩ = true ∧ verdienstSilber ⟨144, 0, 0⟩ = false := by decide
+/-- Zwölf Jahre Funktionärin im Verein: Bronze ja; Silber offen, denn 15 Jahre im Verein fehlen, und die Summe reicht nur,
+    wenn Zeiten zusammengezählt werden dürfen (§ 4 Abs 2). -/
+example : verdienstBronze ⟨144, 0, 0⟩ = .ja ∧ verdienstSilber ⟨144, 0, 0⟩ = .offen := ⟨rfl, rfl⟩
 
-/-- Genau 120 Monate im Verein reichen für Bronze, 119 nicht. -/
-example : verdienstBronze ⟨120, 0, 0⟩ = true ∧ verdienstBronze ⟨119, 0, 0⟩ = false := by decide
+/-- Genau 120 Monate im Verein reichen für Bronze; 119 allein sind nein. -/
+example : verdienstBronze ⟨120, 0, 0⟩ = .ja ∧ verdienstBronze ⟨119, 0, 0⟩ = .nein := ⟨rfl, rfl⟩
 
 /-- Zehn Jahre auf Bundesebene reichen für Silber, ohne Vereinszeit. -/
-example : verdienstSilber ⟨0, 0, 120⟩ = true := by decide
+example : verdienstSilber ⟨0, 0, 120⟩ = .ja := rfl
 
-/-- Gold ohne Periode im Landessportrat, nicht vorgeschlagen und ohne Silber: nein. -/
+/-- Gold mit einer Periode im Landessportrat und sonst nichts: nein; mit einer offenen Wirkung: offen. -/
 example : verdienstGold 1 .offen .nein .nein = .offen ∧ verdienstGold 1 .nein .nein .nein = .nein := ⟨rfl, rfl⟩
 
 /-- Gold: Eine Silber-Auszeichnung oder ein Vorschlag des Landessportrates reichen. -/
 example : verdienstGold 0 .nein .ja .nein = .ja ∧ verdienstGold 0 .nein .nein .ja = .ja := ⟨rfl, rfl⟩
 
-/-- Mitglied des Landessportrates mit einer Periode bekommt den Ring nicht, auch bei gutem Wirken. -/
+/-- Mitglied des Landessportrates mit einer Periode erfüllt die Voraussetzung des Rings nicht, auch bei gutem Wirken. -/
 example : ringVoraussetzung true 1 .ja = .nein ∧ ringVoraussetzung true 2 .ja = .ja := ⟨rfl, rfl⟩
 
 /-- Ohne Mitgliedschaft entscheidet nur das Wirken. -/
 example : ringVoraussetzung false 0 .offen = .offen := rfl
 
-/-- Eine Medaille bekommt, wer im Fachverband ist; wer nur im Verein tätig ist, braucht einen registrierten Sportzweig. -/
+/-- Notwendige Bedingung: Wer nur im Verein tätig ist, braucht einen registrierten Sportzweig; wer im Fachverband ist, erfüllt den Kreis. -/
 example : medaillenKreis true false false = true ∧ medaillenKreis false true false = false
     ∧ medaillenKreis false true true = true := by decide
 

@@ -18,25 +18,26 @@ open AustrianLawLean.StmkEhrenzG.Ehrenzeichen
 
 /-- **Frage:** Sie sind seit zwölf Jahren Funktionärin in einem Sportverein in der Steiermark. Bekommen Sie ein
     Sportverdienstzeichen?
-    **Antwort:** Ja, in Bronze: Dafür genügen zehn Jahre im Verein (§ 4 Abs 1). In Silber bräuchten Sie 15 Jahre im Verein
-    (§ 4 Abs 2 Z 1), zwölf Jahre reichen dort nicht. -/
+    **Antwort:** In Bronze ja: Dafür genügen zehn Jahre im Verein (§ 4 Abs 1). Das ist eine Voraussetzung; verliehen wird die
+    Auszeichnung nur auf Vorschlag und durch die Landesregierung (§ 1 Abs 2, § 7). In Silber bräuchten Sie 15 Jahre im Verein
+    (§ 4 Abs 2 Z 1); ob Ihre zwölf Jahre mit anderen Zeiten zusammengezählt werden dürfen, sagt der Text nicht: das ist offen. -/
 theorem frage_stmk_sport_verdienst :
-    verdienstBronze ⟨144, 0, 0⟩ = true ∧ verdienstSilber ⟨144, 0, 0⟩ = false := by
-  decide
+    verdienstBronze ⟨144, 0, 0⟩ = .ja ∧ verdienstSilber ⟨144, 0, 0⟩ = .offen := ⟨rfl, rfl⟩
 
-/-- **Frage:** Ihre Sportlerin ist bei den Olympischen Spielen Sechste geworden. Erhält sie in der Steiermark eine
-    Sportleistungsmedaille, und welche Stufe?
-    **Antwort:** Ja, in Gold. Olympische Spiele und Paralympics stehen in § 3 Abs 3 Z 1 mit „1.–6. Platz“. Ein siebter Platz
-    reicht nicht. -/
+/-- **Frage:** Ihre Sportlerin ist in der Steiermark bei den Olympischen Spielen Sechste geworden. Erfüllt das die Voraussetzung
+    für eine Sportleistungsmedaille in Gold?
+    **Antwort:** Ja, die Platzvorgabe der Tabelle ist erfüllt: Olympische Spiele und Paralympics stehen in § 3 Abs 3 Z 1 mit
+    „1.–6. Platz“. Ein siebter Platz reicht nicht. Ob die Medaille verliehen wird, entscheidet die Landesregierung, und der Kreis
+    des § 5 Abs 2 (Mitglied eines steirischen Fachverbandes) ist noch zu prüfen. -/
 theorem frage_stmk_sport_olympia :
     leistungsStufe? .olympiaUndParalympics 6 = some .gold ∧
     leistungsStufe? .olympiaUndParalympics 7 = none := by
   decide
 
 /-- **Frage:** Sie wollen in der Steiermark einen Verein für eine Sportehrung vorschlagen. Wann muss die Einladung dazu spätestens
-    bei der Stelle sein, wenn der Ehrungstermin am 26. Februar 2026 ist?
-    **Antwort:** Spätestens am 1. Jänner 2026, also acht Wochen vorher (§ 7 Abs 2). Eine Einladung am 2. Jänner wäre zu spät;
-    welche Folge das hat, sagt die Verordnung nicht. -/
+    bei den Dach- und Fachverbänden bzw. dem Landessportbüro sein, wenn der Ehrungstermin am 26. Februar 2026 ist?
+    **Antwort:** Das ist offen. Acht Wochen vorher sind 56 Tage, also der 1. Jänner 2026 (§ 7 Abs 2); das ist ein Feiertag. Ob die
+    Frist auf einen Werktag verschoben wird, sagt die Verordnung nicht. Eine Einladung am 2. Jänner 2026 ist jedenfalls zu spät. -/
 theorem frage_stmk_sport_einladung :
     einladungRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 2, 26⟩ = true ∧
     einladungRechtzeitig ⟨2026, 1, 2⟩ ⟨2026, 2, 26⟩ = false := by

@@ -28,12 +28,15 @@ und Stufen; die Verleihung liegt bei der Landesregierung, Wertungen wie „beson
   verlangt also einen Punkt, nicht alle.
 * **Freiheitsstrafe: „nicht bedingt nachgesehen“ gilt nur für die sechs Monate.** Die Ein-Jahres-Grenze nennt keine Bedingung.
   Die Funktion `z1Erfuellt` nimmt deshalb eine über ein Jahr hinausgehende Strafe auch dann, wenn sie bedingt nachgesehen wurde.
+  Teilbedingte Strafen (unbedingter Teil nicht eingegeben) zwischen sechs und zwölf Monaten geben `offen`.
 * **Dauer in Monaten und Tagen.** Über sechs Monate heißt: mehr als sechs volle Monate, oder genau sechs Monate und ein Tag
   oder mehr (Lesart: Kalendermonate, angefangene Tage zählen). `laengerAls` ist die einzige Stelle, die das entscheidet.
 * **Mehrere Delikte.** Das Gesetz sagt „wegen einer oder mehrerer … Handlungen“. Für Punkt 1 genügt ein Delikt, das mit Vorsatz
-  begangen wurde und von Amts wegen zu verfolgen ist; die Freiheitsstrafe muss auf dieses Delikt zurückgehen, was die Eingabe nicht prüft.
+  begangen wurde und von Amts wegen zu verfolgen ist. Sind nur einige der Delikte so, ist die Antwort `offen`, weil nicht feststeht,
+  ob die Strafe auf sie zurückgeht.
 * **§ 4b Abs 1 Z 1 übernimmt den Maßstab des § 4a.** „Im Sinne des § 4a Abs 1“ liest die Funktion als dieselben Ausloeser für ein
-  ausländisches Urteil. Ob die ausländische Tat in Österreich strafbar wäre, ist mit der Eingabe der Delikte gemeint.
+  ausländisches Urteil. Dass die Tat in Österreich strafbar wäre, ist eine eigene Wertung (`inOesterreichStrafbar`), die mit der
+  EMRK-Wertung verknüpft wird.
 * **Gericht und Rechtskraft.** „Durch ein inländisches Gericht“ ist eine Eingabe; eine ausländische Verurteilung kommt nur über § 4b.
 
 ## Annahmen
@@ -54,9 +57,9 @@ Keine Entscheidung im RIS gefunden: Die Suche nach dem Titel „Ehrenzeichen des
 ## Befunde
 
 * Der Widerruf nach § 4a Abs 1 ist eine Rechtsfolge kraft Gesetzes: Ein inländisches Urteil mit einem Ausloeser macht das Ehrenzeichen
-  unwirksam, ohne dass die Landesregierung entscheidet (`widerruf_ja_bei_ausloeser`).
-* Der Höchstbetrag der Geldstrafe nach § 4d ist 220 Euro (22 000 Cent), und § 4d sieht den Verfall zwingend vor. Die Eingabe der
-  Strafe prüft nur den Betrag.
+  unwirksam, ohne dass die Landesregierung entscheidet (`stmkEhrenzG_einzelner_ausloeser_reicht`).
+* Der Höchstbetrag der Geldstrafe nach § 4d ist 220 Euro (22 000 Cent). Die Subsidiaritätsklausel und der Verfall werden nicht
+  gerechnet.
 
 ## Stand der Suche
 
@@ -85,14 +88,22 @@ Nicht gerechnet:
 @nicht-modelliert p4d/t1/satz2: Verfall, eine Rechtsfolge ohne Zahl. -/
 def inFassung (stichtag : Datum) : Bool := Datum.le fassungBeginn stichtag
 
+/-- Der Vollzug einer Freiheitsstrafe: ganz unbedingt, ganz bedingt nachgesehen oder teils bedingt (der unbedingte Teil ist nicht
+    eingegeben). -/
+inductive Vollzug where
+  | unbedingt
+  | bedingt
+  | teilbedingt
+  deriving DecidableEq, Repr
+
 /-- Eine verhängte Freiheitsstrafe (§ 4a Abs 1 Z 1). `monate` und `tage` sind die volle Dauer. -/
 structure Freiheitsstrafe where
   /-- Volle Monate. -/
   monate : Nat
   /-- Zusätzliche Tage. -/
   tage : Nat
-  /-- Die Strafe ist bedingt nachgesehen. -/
-  bedingtNachgesehen : Bool
+  /-- Vollzug: unbedingt, bedingt oder teilbedingt. -/
+  vollzug : Vollzug
   deriving Repr
 
 /-- Ist die Dauer länger als `n` Monate? Lesart: mehr als `n` volle Monate, oder genau `n` Monate und mindestens ein Tag.
@@ -147,7 +158,19 @@ def z1Erfuellt (v : Verurteilung) : Bool :=
   | none => false
   | some f =>
     v.delikte.any (fun d => d.vorsatz && d.vonAmtsWegen) &&
-      ((!f.bedingtNachgesehen && laengerAls f.monate f.tage 6) || laengerAls f.monate f.tage 12)
+      ((f.vollzug == .unbedingt && laengerAls f.monate f.tage 6) || laengerAls f.monate f.tage 12)
+
+/-- Die Freiheitsstrafe nach § 4a Abs 1 Z 1 allein, mit den Grenzen der Lesarten: Liegt eine Delikt-Mischung vor (nur ein Teil
+    der Delikte ist mit Vorsatz und von Amts wegen zu verfolgen), oder ist die Strafe teilbedingt und liegt zwischen sechs und
+    zwölf Monaten, ist die Antwort `offen`, weil der Text nicht entscheidet. `@key p4a/abs1 -/
+def widerrufAusFreiheit (v : Verurteilung) : Wertung :=
+  match v.freiheitsstrafe with
+  | none => .nein
+  | some f =>
+    let qualifiziert := fun (d : Delikt) => d.vorsatz && d.vonAmtsWegen
+    if v.delikte.any qualifiziert && !v.delikte.all qualifiziert then .offen
+    else if f.vollzug == .teilbedingt && laengerAls f.monate f.tage 6 && !laengerAls f.monate f.tage 12 then .offen
+    else if z1Erfuellt v then .ja else .nein
 
 /-- § 4a Abs 1 Z 2 bis 4: ein Delikt gegen Leib und Leben, Freiheit oder sexuelle Integrität (mit Vorsatz), gegen die Republik
     (mit Vorsatz) oder ein Delikt nach dem Verbotsgesetz 1947. @key p4a/abs1 -/
@@ -157,7 +180,8 @@ def z234Erfuellt (v : Verurteilung) : Bool :=
       || d.gruppe == .sexualitaet || d.gruppe == .republik))
     || d.gruppe == .verbotsgesetz)
 
-/-- Die Ausloeser des § 4a Abs 1 (Z 1 bis 4), ohne Gericht und Rechtskraft. -/
+/-- Die Ausloeser des § 4a Abs 1 (Z 1 bis 4), ohne Gericht und Rechtskraft (ob Z 1 bei gemischten Delikten greift, siehe
+    `widerrufAusFreiheit`). -/
 def ausloeser (v : Verurteilung) : Bool :=
   z1Erfuellt v || z234Erfuellt v
 
@@ -167,15 +191,17 @@ def ausloeser (v : Verurteilung) : Bool :=
 def widerruf (v : Verurteilung) : Wertung :=
   if !inFassung v.rechtskraftAm then .offen
   else if !v.inlaendisch || !v.rechtskraeftig then .nein
-  else if ausloeser v then .ja else .nein
+  else if z234Erfuellt v then .ja
+  else widerrufAusFreiheit v
 
-/-- § 4b Abs 1 Z 1: Aberkennung nach einem ausländischen oder internationalen Urteil, das die Grundsätze der EMRK beachtet
-    (Wertung `emrkGericht`), wegen Handlungen, die dem § 4a Abs 1 entsprechen. Ohne ausländisches Urteil oder ohne Ausloeser
-    `nein`. Vor der Fassung von 2024 `offen`. @key p4b/abs1 -/
-def aberkennungAuslaendisch (v : Verurteilung) (emrkGericht : Wertung) : Wertung :=
+/-- § 4b Abs 1 Z 1: Aberkennung nach einem ausländischen oder internationalen Urteil, das „die Grundsätze der Europäischen
+    Menschenrechtskonvention oder vergleichbare Grundsätze beachtet“ (Wertung `emrkGericht`), wegen Handlungen, die „auch in
+    Österreich gerichtlich strafbar wären“ (Wertung `inOesterreichStrafbar`) und im Sinne des § 4a Abs 1 sind. Die Verknüpfung ist
+    „und“. Ohne ausländisches Urteil oder ohne Ausloeser `nein`. Vor der Fassung von 2024 `offen`. @key p4b/abs1 -/
+def aberkennungAuslaendisch (v : Verurteilung) (emrkGericht inOesterreichStrafbar : Wertung) : Wertung :=
   if !inFassung v.rechtskraftAm then .offen
   else if v.inlaendisch || !v.rechtskraeftig || !ausloeser v then .nein
-  else emrkGericht
+  else Wertung.und emrkGericht inOesterreichStrafbar
 
 /-- § 4b Abs 1 Z 2: führende Rolle in der NSDAP oder einer anderen Organisation und aktive Beteiligung an nationalsozialistischen
     Verbrechen gegen die Menschlichkeit. Beide Merkmale müssen zutreffen: die Verknüpfung ist „und“. @key p4b/abs1 -/
@@ -183,8 +209,9 @@ def aberkennungNs (fuehrendeRolle aktiveBeteiligung : Wertung) : Wertung :=
   Wertung.und fuehrendeRolle aktiveBeteiligung
 
 /-- § 4d: Die Geldstrafe für das unbefugte Tragen, das Nichtzurückstellen oder das unbefugte Herstellen beträgt höchstens
-    220 Euro, in Cent: 22 000. Die Funktion gibt `none` vor der Fassung von 2024 (dort sind Betrag und Datum nicht geprüft).
-    @key p4d/t1/satz1 -/
+    220 Euro, in Cent: 22 000. Nur diese Obergrenze wird gerechnet. Die Klausel „sofern die Tat nicht nach anderen Bestimmungen
+    mit strengerer Strafe bedroht ist“ ist nicht geprüft; ob sie greift, ist offen. Die Funktion gibt `none` vor der Fassung von
+    2024 (dort sind Betrag und Datum nicht geprüft). @key p4d/t1/satz1 -/
 def geldstrafeZulaessigAm (stichtag : Datum) (betragCent : Nat) : Option Bool :=
   if inFassung stichtag then some (decide (betragCent ≤ 22000)) else none
 
@@ -193,21 +220,29 @@ def geldstrafeZulaessigAm (stichtag : Datum) (betragCent : Nat) : Option Bool :=
 /-- Muster: ein inländisches Urteil über sieben Monate, unbedingt, wegen eines vorsätzlichen Offizialdelikts. -/
 def beispielSiebenMonate : Verurteilung :=
   { inlaendisch := true, rechtskraeftig := true, rechtskraftAm := ⟨2025, 1, 10⟩,
-    freiheitsstrafe := some { monate := 7, tage := 0, bedingtNachgesehen := false },
+    freiheitsstrafe := some { monate := 7, tage := 0, vollzug := .unbedingt },
     delikte := [{ gruppe := .andere, vorsatz := true, vonAmtsWegen := true }] }
 
 /-- Derselbe Fall, aber sieben Monate bedingt nachgesehen: Die Sechs-Monats-Grenze gilt nur für die unbedingte Strafe. -/
 def beispielSiebenMonateBedingt : Verurteilung :=
   { beispielSiebenMonate with
-    freiheitsstrafe := some { monate := 7, tage := 0, bedingtNachgesehen := true } }
+    freiheitsstrafe := some { monate := 7, tage := 0, vollzug := .bedingt } }
 
 /-- Dasselbe mit 13 Monaten bedingt: über ein Jahr (Lesart, siehe Kopf). -/
 def beispielDreizehnBedingt : Verurteilung :=
   { beispielSiebenMonate with
-    freiheitsstrafe := some { monate := 13, tage := 0, bedingtNachgesehen := true } }
+    freiheitsstrafe := some { monate := 13, tage := 0, vollzug := .bedingt } }
 
 example : widerruf beispielSiebenMonate = .ja ∧ widerruf beispielSiebenMonateBedingt = .nein
     ∧ widerruf beispielDreizehnBedingt = .ja := ⟨rfl, rfl, rfl⟩
+
+/-- Teilbedingt, zwölf Monate: die unbedingte Strafe ist nicht eingegeben, also `offen`. -/
+example : widerruf { beispielSiebenMonate with freiheitsstrafe := some { monate := 12, tage := 0, vollzug := .teilbedingt } }
+    = .offen := rfl
+
+/-- Gemischte Delikte: nur ein Teil ist mit Vorsatz und von Amts wegen zu verfolgen, also `offen`. -/
+example : widerruf { beispielSiebenMonate with delikte := [{ gruppe := .andere, vorsatz := true, vonAmtsWegen := true },
+    { gruppe := .andere, vorsatz := false, vonAmtsWegen := false }] } = .offen := rfl
 
 /-- Genau sechs Monate unbedingt reichen nicht; sechs Monate und ein Tag schon. -/
 example : laengerAls 6 0 6 = false ∧ laengerAls 6 1 6 = true := by decide
@@ -219,12 +254,12 @@ def beispielNurLeibUndLeben : Verurteilung :=
 
 example : widerruf beispielNurLeibUndLeben = .ja := rfl
 
-/-- Satz: Ein einzelner Ausloeser reicht. Ist ein inländisches, rechtskräftiges Urteil in der Fassung von 2024 mit einem
-    Ausloeser gegeben, ist der Widerruf `ja`; eine Freiheitsstrafe ist dafür nicht nötig. -/
+/-- Satz: Ein einzelner Ausloeser nach Z 2 bis 4 reicht. Ist ein inländisches, rechtskräftiges Urteil in der Fassung von 2024
+    mit einem solchen Delikt gegeben, ist der Widerruf `ja`; eine Freiheitsstrafe ist dafür nicht nötig. -/
 theorem stmkEhrenzG_einzelner_ausloeser_reicht (v : Verurteilung) (hf : inFassung v.rechtskraftAm = true)
-    (hi : v.inlaendisch = true) (hr : v.rechtskraeftig = true) (ha : ausloeser v = true) :
+    (hi : v.inlaendisch = true) (hr : v.rechtskraeftig = true) (hz : z234Erfuellt v = true) :
     widerruf v = .ja := by
-  simp [widerruf, hf, hi, hr, ha]
+  simp [widerruf, hf, hi, hr, hz]
 
 /-- Satz: Sechs Monate sind die Grenze für die unbedingte Strafe; die Grenze ist nicht erreicht, wenn die Strafe genau sechs
     Monate dauert. -/
@@ -239,8 +274,8 @@ example : widerruf { beispielSiebenMonate with rechtskraftAm := ⟨2024, 3, 28�
 example : widerruf { beispielSiebenMonate with inlaendisch := false } = .nein := rfl
 
 /-- Aberkennung nach ausländischem Urteil: Die EMRK-Wertung entscheidet. -/
-example : aberkennungAuslaendisch { beispielSiebenMonate with inlaendisch := false } .ja = .ja ∧
-    aberkennungAuslaendisch { beispielSiebenMonate with inlaendisch := false } .offen = .offen := ⟨rfl, rfl⟩
+example : aberkennungAuslaendisch { beispielSiebenMonate with inlaendisch := false } .ja .ja = .ja ∧
+    aberkennungAuslaendisch { beispielSiebenMonate with inlaendisch := false } .ja .offen = .offen := ⟨rfl, rfl⟩
 
 /-- Die NS-Aberkennung braucht beide Merkmale. -/
 example : aberkennungNs .ja .offen = .offen ∧ aberkennungNs .nein .ja = .nein := ⟨rfl, rfl⟩
