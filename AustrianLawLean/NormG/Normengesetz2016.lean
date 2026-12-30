@@ -48,8 +48,8 @@ nicht modelliert.
 
 ## Rechtsprechung
 
-Der Index enthält zu den Normen des Normengesetzes 2016 keine Entscheidung. Die Treffer zu „NormenG 1971“ und „NormenG BGBl 1954/64“ betreffen
-das frühere Gesetz und sind hier nicht verwendet. Die Abfrage zum Gesetz von 2016 steht im Antrag an den Leser (RIS-WANT.md).
+Keine Entscheidung zum Normengesetz 2016 gefunden (Abfragen im RIS am 30. Dezember 2026 nach der Norm „NormG 2016“ bei den
+ordentlichen Gerichten, VwGH, VfGH und BVwG, keine Treffer). Entscheidungen zum Normengesetz 1971 sind nicht verwendet.
 
 ## Befunde
 

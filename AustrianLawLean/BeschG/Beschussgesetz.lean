@@ -41,9 +41,9 @@ die Fassung bis 2001 ist nicht gelesen. Die übrigen Funktionen gelten nach der 
 
 ## Rechtsprechung
 
-Im Index ist eine Entscheidung zum Beschußgesetz gefunden (Vwgh 18. 11. 2025, Ra 2025/03/0036, ECLI:AT:VWGH:2025:RA2025030036.L04).
-Sie ist in der Suche mit dem Gesetzesnamen gefunden und wurde im Volltext nicht gelesen; die Abfrage steht im Antrag an den Leser
-(angefordert, Antwort offen). Bis dahin nennt das Modell sie nicht als Stütze.
+Keine Entscheidung zu den hier modellierten Paragraphen gefunden (Abfragen im RIS am 30. Dezember 2026 nach der Norm „BeschG“ bei den
+ordentlichen Gerichten, VwGH, VfGH und BVwG, keine Treffer). VwGH 18. 11. 2025, Ra 2025/03/0036 (ECLI:AT:VWGH:2025:RA2025030036.L04),
+betrifft das Waffengesetz; das Beschußgesetz kommt darin nur als Zweck einer Fahrt vor.
 
 ## Befunde
 

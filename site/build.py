@@ -1978,6 +1978,7 @@ FRAGEN_GRUPPE = {
     "MesswesenTechnikRest": 6,  # AustrianLawLean/Fragen/MesswesenTechnikRest.lean (Akkreditierung, Normung, Beschuß)
     "StiftungenLaender": 3,  # AustrianLawLean/Fragen/StiftungenLaender.lean (Stiftungsfristen Kärnten und Wien, Prüfgrenze)
     "Kultur": 5,  # AustrianLawLean/Fragen/Kultur.lean (Kulturförderung, Archive und Museen: Steiermark, Kärnten)
+    "Landesarchive": 5,  # AustrianLawLean/Fragen/Landesarchive.lean (Schutzfristen: Kärnten, Niederösterreich, Oberösterreich, Wien)
     "TiereFutter": 6,  # AustrianLawLean/Fragen/TiereFutter.lean (Futtermittel und Tiermaterialien: Strafen)
     "BerufsanerkennungKrntOoe": 7,  # AustrianLawLean/Fragen/BerufsanerkennungKrntOoe.lean (Berufsanerkennung Kärnten und Oberösterreich: Fristen)
     "SozialbetreuungsberufeTirol": 2,  # AustrianLawLean/Fragen/SozialbetreuungsberufeTirol.lean (Tiroler Sozialbetreuungsberufe)

@@ -1156,6 +1156,7 @@ import AustrianLawLean.Betraege.ASVG18
 import AustrianLawLean.Betraege.ASVG20
 import AustrianLawLean.Betraege.ASVG51d
 import AustrianLawLean.Betraege.ASVGLuecken
+import AustrianLawLean.Betraege.BeschG
 import AustrianLawLean.Betraege.BgldJagdG
 import AustrianLawLean.Betraege.EUVollstrAHG
 import AustrianLawLean.Betraege.GebAG
@@ -4638,6 +4639,7 @@ import AustrianLawLean.Meldepflichten.SOHAG
 import AustrianLawLean.Meldepflichten.StHebAG
 import AustrianLawLean.Meldepflichten.Uebersicht
 import AustrianLawLean.Meldepflichten.VlbgPflSchG
+import AustrianLawLean.Meldepflichten.WHLKG
 import AustrianLawLean.MilStG.Strafrahmen
 import AustrianLawLean.MinBestG.Ergaenzungssteuer
 import AustrianLawLean.MinStG.Agrardiesel

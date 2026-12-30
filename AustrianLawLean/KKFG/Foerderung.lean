@@ -64,8 +64,9 @@ zwischen dem letzten Tag des Zielmonats und dem Überlauftag. „Ein Jahr ab der
 
 ## Rechtsprechung
 
-Abfrage nach dem Titel des Gesetzes in den Rechtssätzen von Justiz, VwGH, VfGH und LVwG Kärnten: keine Treffer (30. Dezember 2026).
-Abfragen nach § 4 Abs 2, § 8 Abs 1 und § 14 sind beantragt (`state/work/kultur-archive-1-rest/RIS-WANT.md`).
+Keine Entscheidung zu den modellierten Paragraphen gefunden (Abfragen im RIS am 30. Dezember 2026: VwGH und LVwG nach dem Wort
+Kulturförderungsgesetz, Treffer nur zu anderen Ländern; VwGH nach dem Wort Immunitätszusage und LVwG nach den Worten Kunst am Bau, keine
+Treffer).
 
 ## Geltungsbeginn
 

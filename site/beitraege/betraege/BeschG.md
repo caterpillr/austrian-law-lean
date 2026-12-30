@@ -1,0 +1,2 @@
+## Zwang durch Behörden
+| Handfeuerwaffen: Geldstrafe, wenn die vorgeschriebene Vorlage zur Erprobung oder die Vorschriften über Patronen verletzt werden (höchstens; statt dessen auch Arrest bis vier Wochen, und nur, wenn die Tat nicht gerichtlich strafbar ist) | 218 € | unverändert | [§ 18 Abs 1 Beschußgesetz](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40023541/NOR40023541.html) · [Modell](AustrianLawLean/BeschG/Beschussgesetz.lean) |

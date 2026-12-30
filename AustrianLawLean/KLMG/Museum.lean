@@ -64,14 +64,13 @@ Keine Verschiebung auf einen Werktag: das Modell gibt den rechnerischen Tag. Die
 
 ## Rechtsprechung
 
-Abfrage nach dem Titel des Gesetzes in den Rechtssätzen von Justiz, VwGH, VfGH und LVwG Kärnten: keine Treffer (30. Dezember 2026).
-Abfragen nach § 8 und § 35 sind beantragt (`state/work/kultur-archive-1-rest/RIS-WANT.md`).
+Keine Entscheidung zu den modellierten Paragraphen gefunden (Abfragen im RIS am 30. Dezember 2026 in Rechtssätzen und Texten bei VwGH und
+LVwG nach dem Wort Landesmuseumsgesetz, keine Treffer).
 
 ## Geltungsbeginn
 
 Stichtag 2018-01-01 für §§ 8, 16, 29, 35 und 37 (Fassungen seit 2018). Davor: `nichtGeregelt` bzw. `offen`. Die Betragsgrenze
-36.500 Euro stammt aus dieser Fassung; ob sie seither durch eine Verordnung angepasst wurde, ist mit der Fassungsgeschichte zu klären
-(RIS-WANT).
+36.500 Euro stand schon in der Fassung von 1999 und steht im geltenden Text; eine Verordnung, die sie anpasst, wurde nicht gesucht.
 -/
 
 -- Modultabelle: § 8 Abs 3 und 4 (Entlehnung ein Jahr, Verlängerung, Ausstellung ohne Höchstdauer), § 35 Abs 1 lit b (36.500 Euro), § 29 Abs 3 (Zwölftel), § 16 Abs 1 (fünf Jahre), § 37 Abs 5 (drei Wochen), Fristkalender der Anstalt | `beispielZweiJahre`, `beispielAbs4`, `beispielErwerb`

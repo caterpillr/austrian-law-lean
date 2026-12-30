@@ -49,9 +49,10 @@ modelliert.
 
 ## Rechtsprechung
 
-Der Index enthält für das Akkreditierungsgesetz 2012 keine Entscheidung, die zu diesen Paragraphen passt. Die Treffer zu „AkkG 1992“
-betreffen das Gesetz von 1992 und sind hier nicht verwendet. Die direkte Abfrage „Akkreditierungsgesetz 2012“ steht im Antrag an den
-Leser (angefordert, Antwort offen); bis ihre Antwort da ist, ist die Frage nach Rechtsprechung zu den Fristen und zur Aussetzung `offen`.
+Keine Entscheidung zu den hier modellierten Paragraphen gefunden (Abfragen im RIS am 30. Dezember 2026 nach der Norm „AkkG 2012“ bei den
+ordentlichen Gerichten, VwGH, VfGH und BVwG; bei OGH und VfGH zusätzlich nach dem Wort Akkreditierungsgesetz, dort nur die Fundstellen
+des Wortes gesichtet). VwGH Ra 2023/04/0022 vom 10. 12. 2024 betrifft die vergaberechtliche Befugnis und keinen dieser Paragraphen.
+Die Treffer zum Gesetz von 1992 sind nicht verwendet.
 
 ## Befunde
 

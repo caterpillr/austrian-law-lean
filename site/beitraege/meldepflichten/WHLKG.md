@@ -1,0 +1,2 @@
+## Haus und Wohnung
+| Sie tauschen in Wien den Wärme- oder Kälteerzeuger und bauen selbstregulierende Einrichtungen ein oder, weil technisch oder wirtschaftlich nicht machbar, keine. | Behörde | Pflicht: vor der Inbetriebnahme des neuen Erzeugers anzeigen. | Gebäudeeigentümerin oder Gebäudeeigentümer | [§ 14a Abs 3 WHLKG 2015](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40018230/LWI40018230.html) · [Modell](AustrianLawLean/WHLKG/Effizienz.lean) |

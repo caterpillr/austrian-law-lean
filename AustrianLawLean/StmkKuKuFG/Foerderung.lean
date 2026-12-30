@@ -56,8 +56,9 @@ sagt der Text nicht; das Modell gibt den rechnerischen Tag und verschiebt nicht.
 
 ## Rechtsprechung
 
-Abfrage nach dem Titel des Gesetzes in den Rechtssätzen von Justiz, VwGH, VfGH und LVwG Steiermark: keine Treffer (30. Dezember 2026).
-Die Abfrage nach § 5 Abs 7 und § 6 Abs 1 ist beantragt (`state/work/kultur-archive-1-rest/RIS-WANT.md`).
+Keine Entscheidung zu § 5 Abs 7 oder § 6 gefunden (Abfragen im RIS am 30. Dezember 2026: VwGH nach dem Wort Kulturkuratorium, keine
+Treffer; VwGH und VfGH nach dem Wort Kunstförderungsgesetz, die Treffer nach ihren Schlagworten nicht zum Gesetz gehörig und nicht im
+Volltext gelesen).
 
 ## Geltungsbeginn
 
