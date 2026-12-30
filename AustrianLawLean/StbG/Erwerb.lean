@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Staatsbürgerschaft: Erwerb außerhalb der Verleihung nach Aufenthaltsjahren (§§ 7, 10a, 16, 17, 57, 58c StbG)
 
-Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0; bis zum 1. Jänner 2030 keine weitere kundgemachte Fassung. StbG 1985 § 7 (`NOR40154227`),
+Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0; bis zum 1. Jänner 2030 keine weitere kundgemachte Fassung, Gesetzesnummer `10005579`. StbG 1985 § 7 (`NOR40154227`),
 § 10a (`NOR40193317`), § 16 (`NOR40278076`), § 17 (`NOR40154206`), § 57 (`NOR40154285`), § 58c (`NOR40243224`).
 
 Zitate:
@@ -70,8 +70,8 @@ def schuelerNachweise (minderjaehrig primarschule sekundarschule deutschPositiv 
     Lebensgemeinschaft nicht aufgehoben, keine Fremdheit durch Entziehung (§§ 32, 33), Ehe seit fünf Jahren. Die §§ 10 Abs 1 Z 2 bis 8, Abs 2 und 3 sind
     zusätzlich nötig.
     @key 10005579/p16/abs1/satz1 -/
-def erstreckungEhegatte (haushalt aufenthaltMonate : Nat) (statusNachAbs1Z2 aufgehoben entzogen : Bool) (eheJahre : Nat) : Bool :=
-  haushalt > 0 && 72 ≤ aufenthaltMonate && statusNachAbs1Z2 && !aufgehoben && !entzogen && 5 ≤ eheJahre
+def erstreckungEhegatte (haushalt : Bool) (aufenthaltMonate : Nat) (statusNachAbs1Z2 aufgehoben entzogen : Bool) (eheJahre : Nat) : Bool :=
+  haushalt && 72 ≤ aufenthaltMonate && statusNachAbs1Z2 && !aufgehoben && !entzogen && 5 ≤ eheJahre
 
 /-- § 17 Abs 1 und 3: Erstreckung auf Kinder: minderjährig (bei erheblicher Behinderung entfällt das), ledig, nicht durch Entziehung Fremde; dazu § 16 Abs 1
     Z 2 (Status).
@@ -93,10 +93,10 @@ example : abstammung true false false = true ∧ abstammung false true true = tr
 example : schuelerNachweise true true false false = true ∧ schuelerNachweise true false true true = true ∧
     schuelerNachweise true false true false = false ∧ schuelerNachweise false true true true = false := by decide
 
-example : erstreckungEhegatte 1 72 true false false 5 = true ∧ erstreckungEhegatte 0 72 true false false 5 = false ∧
-    erstreckungEhegatte 1 71 true false false 5 = false ∧ erstreckungEhegatte 1 72 false false false 5 = false ∧
-    erstreckungEhegatte 1 72 true true false 5 = false ∧ erstreckungEhegatte 1 72 true false true 5 = false ∧
-    erstreckungEhegatte 1 72 true false false 4 = false := by decide
+example : erstreckungEhegatte true 72 true false false 5 = true ∧ erstreckungEhegatte false 72 true false false 5 = false ∧
+    erstreckungEhegatte true 71 true false false 5 = false ∧ erstreckungEhegatte true 72 false false false 5 = false ∧
+    erstreckungEhegatte true 72 true true false 5 = false ∧ erstreckungEhegatte true 72 true false true 5 = false ∧
+    erstreckungEhegatte true 72 true false false 4 = false := by decide
 
 example : erstreckungKind true false true false true = true ∧ erstreckungKind false true true false true = true ∧
     erstreckungKind false false true false true = false ∧ erstreckungKind true false false false true = false ∧

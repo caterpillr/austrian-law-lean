@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Staatsbürgerschaft: Verlust durch Erwerb einer fremden Staatsangehörigkeit (§ 27 StbG)
 
-Fassung: RIS, geltende Fassung am 30. Dezember 2026. StbG 1985 § 27 (`NOR40205578`), § 28 (`NOR40205579`), § 29 (`NOR40154209`), § 32 (`NOR40128738`).
+Fassung: RIS, geltende Fassung am 30. Dezember 2026, Gesetzesnummer `10005579`. StbG 1985 § 27 (`NOR40205578`), § 28 (`NOR40205579`), § 29 (`NOR40154209`), § 32 (`NOR40128738`).
 
 Zitate:
 * **§ 27 Abs 1 StbG:** „Die Staatsbürgerschaft verliert, wer auf Grund seines Antrages, seiner

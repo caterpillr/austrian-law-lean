@@ -4,7 +4,7 @@ import AustrianLawLean.ZDG.Verlaengerung
 /-!
 # Zivildiensterklärung: Recht, Ruhen, Mängel, Wirksamkeit (§§ 1, 5, 5a ZDG)
 
-Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0. ZDG § 1 (`NOR40282446`), § 5
+Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0, Gesetzesnummer `10005603`. ZDG § 1 (`NOR40282446`), § 5
 (`NOR40282449`), § 5a (`NOR40211678`), § 6 Abs 6 (`NOR40211696`). Die Änderungen des § 1 durch BGBl. I Nr. 126/2026 (Verlängerung,
 Teilung: Abs 5a bis 7) stehen in `ZDG.Verlaengerung`. Zum Vergleich: § 5 in der bis 28. Dezember 2026
 geltenden Fassung (`NOR40263248`, Waffenverbot 15 Jahre).
