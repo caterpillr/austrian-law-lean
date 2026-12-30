@@ -42,8 +42,8 @@ genannten Fassungsdaten (`fassungGemeinde`, 1. Juli 2022, für die Befragung; 1.
   mit).
 * **Sechs Monate (§ 76 Abs 4):** Die ersten und zehnten Anträge liegen sicher im Zeitraum, wenn der zehnte vor dem Tag sechs Monate nach dem ersten
   eingebracht wird; an diesem Tag und, wenn er ein freier Tag ist, bis zum nächsten Werktag ist `offen`, danach `nein`, bei mehr als zehn
-  Anträgen `offen`. Ob die zehn Anträge zur gleichen Zeit für zulässig erklärt sein müssen, sagt der
-  Text nicht.
+  Anträgen `offen`. Ob auch die Zulässigkeitserklärungen in die sechs Monate fallen müssen, sagt der Text nicht eindeutig: Liegt eine
+  danach oder ist das offen (`zulaessigImZeitraum` nicht `.ja`), ist das Ergebnis statt `ja` nur `offen`.
 * **Pauschale (§ 93 Abs 3):** Der Betrag folgt dem Verbraucherpreisindex erst, wenn die Änderung zehn Prozent übersteigt. Ob und wann das seit 2025
   geschehen ist, ist nicht gelesen; die Nennbeträge gelten nur, solange `angepasst` `.nein` ist. Die neuen Beträge sind auf ganze Cent zu runden,
   eine Rundungsrichtung nennt der Text nicht (nicht modelliert).
@@ -134,25 +134,31 @@ def befragungDurchzufuehren (vorgelegt : Nat) (beginn vorlage : Datum) (nachreic
 /-- § 76 Abs 4: Haben mindestens zehn Gemeinden inhaltlich gleiche, für zulässig erklärte Anträge eingebracht, wobei `erster` und `zehnter` die
     Einbringungstage des ersten und des zehnten sind, so ist die Volksbefragung durchzuführen. Weniger als zehn: `nein`. Sind es mehr als zehn und
     liegen der erste und der zehnte nicht sicher im Zeitraum, können spätere zehn darin liegen: `offen`. `zehnter` vor `erster` ist eine unmögliche
-    Eingabe (`none`).
+    Eingabe (`none`). `zulaessigImZeitraum`: Wurden auch alle zehn Anträge innerhalb der sechs Monate für zulässig erklärt? Wenn nicht, ist offen,
+    ob die rechtzeitige Einbringung genügt.
     @key 20000076/p76/abs4 -/
-def zehnGemeinden (anzahl : Nat) (erster zehnter : Datum) : Option Wertung :=
+def zehnGemeinden (anzahl : Nat) (erster zehnter : Datum) (zulaessigImZeitraum : Wertung) : Option Wertung :=
   if Datum.lt zehnter erster then none
   else some <|
     if anzahl < 10 then .nein
-    else if Datum.lt zehnter (Datum.plusMonate erster 6) then .ja
+    else if Datum.lt zehnter (Datum.plusMonate erster 6) then
+      match zulaessigImZeitraum with
+      | .ja => .ja
+      | _ => .offen
     else if 10 < anzahl then .offen
     else match rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate erster 6) zehnter with
       | .nein => .nein
       | _ => .offen
 
 /-- § 76 Abs 4: erster Antrag am 1. März 2027: der zehnte am 31. August `ja`, am 1. September `offen`, am 2. September `nein`; neun genügen nie, bei
-    elf ist es offen. Erster Antrag am 2. April 2027: Der 2. Oktober ist ein Samstag, am Montag danach noch `offen`. -/
+    elf ist es offen. Erster Antrag am 2. April 2027: Der 2. Oktober ist ein Samstag, am Montag danach noch `offen`.
+    Wurde der zehnte Antrag erst nach den sechs Monaten für zulässig erklärt, ist auch der 31. August `offen`. -/
 theorem vbgBefr_zehn_gemeinden_grenze :
-    zehnGemeinden 10 ⟨2027, 3, 1⟩ ⟨2027, 8, 31⟩ = some .ja ∧ zehnGemeinden 10 ⟨2027, 3, 1⟩ ⟨2027, 9, 1⟩ = some .offen ∧
-      zehnGemeinden 10 ⟨2027, 3, 1⟩ ⟨2027, 9, 2⟩ = some .nein ∧ zehnGemeinden 9 ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = some .nein ∧
-      zehnGemeinden 11 ⟨2027, 3, 1⟩ ⟨2027, 9, 2⟩ = some .offen ∧ zehnGemeinden 10 ⟨2027, 4, 2⟩ ⟨2027, 10, 4⟩ = some .offen ∧
-      zehnGemeinden 10 ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = none := by decide +kernel
+    zehnGemeinden 10 ⟨2027, 3, 1⟩ ⟨2027, 8, 31⟩ .ja = some .ja ∧ zehnGemeinden 10 ⟨2027, 3, 1⟩ ⟨2027, 9, 1⟩ .ja = some .offen ∧
+      zehnGemeinden 10 ⟨2027, 3, 1⟩ ⟨2027, 9, 2⟩ .ja = some .nein ∧ zehnGemeinden 9 ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ .ja = some .nein ∧
+      zehnGemeinden 11 ⟨2027, 3, 1⟩ ⟨2027, 9, 2⟩ .ja = some .offen ∧ zehnGemeinden 10 ⟨2027, 4, 2⟩ ⟨2027, 10, 4⟩ .ja = some .offen ∧
+      zehnGemeinden 10 ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ .ja = none ∧
+      zehnGemeinden 10 ⟨2027, 3, 1⟩ ⟨2027, 8, 31⟩ .nein = some .offen := by decide +kernel
 
 /-- § 74 Abs 1, § 75 Abs 1 und 2: Beginn am 1. März 2027: 5 000 Erklärungen bis 9. Mai genügen, 4 999 nicht (außer die Nachreichung läuft);
     Vorlage am 1. Juni führt nicht zur Durchführung. -/
@@ -271,8 +277,8 @@ theorem vbgBefr_pauschale_beispiel :
 /-! ## Fassungsgrenzen -/
 
 /-- § 76 Abs 4 ab `fassungGemeinde` (1. Juli 2022). -/
-def zehnGemeindenAb (stichtag : Datum) (anzahl : Nat) (erster zehnter : Datum) : Option Wertung :=
-  if Datum.le fassungGemeinde stichtag then zehnGemeinden anzahl erster zehnter else none
+def zehnGemeindenAb (stichtag : Datum) (anzahl : Nat) (erster zehnter : Datum) (zulaessigImZeitraum : Wertung) : Option Wertung :=
+  if Datum.le fassungGemeinde stichtag then zehnGemeinden anzahl erster zehnter zulaessigImZeitraum else none
 
 /-- §§ 74 und 75 ab `fassungGemeinde` (1. Juli 2022). -/
 def befragungDurchzufuehrenAb (stichtag : Datum) (vorgelegt : Nat) (beginn vorlage : Datum) (nachreichungMoeglich : Bool) : Option Wertung :=

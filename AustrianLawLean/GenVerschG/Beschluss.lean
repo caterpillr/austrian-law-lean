@@ -34,9 +34,9 @@ Abfrage nach „GenVG“ in der Justiz (6 Treffer) und im VwGH (4 Treffer), gele
 ## Nicht modelliert
 
 * Die Auflösung der übertragenden Genossenschaft (§§ 36 ff GenG) gehört zu einem anderen Modul; `aufgeloesteVerschmelzbar` nimmt nur den Umstand „Verteilung begonnen“ als Eingabe.
-* @nicht-modelliert p2/abs1: Ob die Generalversammlung jeder der beteiligten Genossenschaften beschließt (Satz 1), ist eine Eingabe; das Modell rechnet nur eine Versammlung.
-* @nicht-modelliert p2/abs2/satz2: Die Verpflichtung, einen Revisor zu hören, und das Verlesen seines Gutachtens sind Tatsachen der Eingabe; die Güte des Gutachtens prüft das Modell nicht.
-* @nicht-modelliert p2/abs2/satz4: Die Versammlung ist eine Tatsache; eine Anwesenheit des Revisors ist nicht geprüft.
+* @nicht-modelliert p2/abs1/satz1: Ob die Generalversammlung jeder der beteiligten Genossenschaften beschließt (Satz 1), ist eine Eingabe; das Modell rechnet nur eine Versammlung.
+* @nicht-modelliert p2/abs2/satz1-2: Die Verpflichtung, einen Revisor zu hören, und das Verlesen seines Gutachtens sind Tatsachen der Eingabe; die Güte des Gutachtens prüft das Modell nicht.
+* @nicht-modelliert p2/abs2/satz3: Das Recht des Revisors, beratend teilzunehmen, hat keine Zahl und keine genannte Folge.
 * @nicht-modelliert p3: Schriftform des Verschmelzungsvertrags: Eine Formfrage, die das Modell nicht prüft.
 * @nicht-modelliert p5/abs1: Mit der Eintragung geht das Vermögen einschließlich der Schulden über und die übertragende Genossenschaft erlischt; das ist eine Rechtsfolge ohne Zahl (OGH RS0035032 bestätigt den Wortlaut).
 * @nicht-modelliert p6: Gläubigerschutz sinngemäß nach § 226 AktG 1965; das Modell nimmt die Veröffentlichung als Eingabe (siehe `GenVerschG/Austritt`).
@@ -87,7 +87,7 @@ def aufgeloesteVerschmelzbar (verteilungBegonnen : Bool) : Wertung :=
 /-- **§ 2 Abs 1:** Hat der Beschluss einer Generalversammlung zwei Drittel der abgegebenen Stimmen, also `2 · abgegeben ≤ 3 · ja`?
     Ohne abgegebene Stimmen und bei mehr Ja-Stimmen als abgegebenen gibt es kein Ergebnis (`none`).
     Ob Enthaltungen zu den abgegebenen Stimmen zählen, regelt das Gesetz nicht: Die Eingabe `abgegeben` ist die Zahl, die man ansetzt.
-    * @key p2/abs1 -/
+    * @key p2/abs1/satz2 -/
 def zweiDrittel (ja abgegeben : Nat) : Option Wertung :=
   if abgegeben = 0 ∨ abgegeben < ja then none
   else some (Wertung.ofBool (decide (2 * abgegeben ≤ 3 * ja)))
@@ -102,11 +102,11 @@ def monatsGrenze (beginn : Datum) (n : Nat) : Datum × Datum :=
   if beginn.tag ≤ l then (⟨j, m, beginn.tag⟩, ⟨j, m, beginn.tag⟩)
   else ((⟨j, m, l⟩ : Datum), (⟨j, m, l⟩ : Datum).plusTage (beginn.tag - l))
 
-/-- **§ 2 Abs 2 Satz 3 (Revisor spricht sich gegen die Verschmelzung aus):** Der Beschluss braucht zwei Drittel in zwei Generalversammlungen,
+/-- **§ 2 Abs 2 Satz 4 (Revisor spricht sich gegen die Verschmelzung aus):** Der Beschluss braucht zwei Drittel in zwei Generalversammlungen,
     zwischen denen mindestens ein Monat liegt. Lesart: zwei Drittel in jeder der beiden. Vorausgesetzt ist, dass die beiden Versammlungen aufeinanderfolgen. Der zweite Tag ist mindestens der Tag ein Monat nach dem ersten
     (`monatsGrenze`). Ein zu kurzer Abstand ist `nein`, denn die Bedingung fehlt. Liegt der zweite Tag im Klemmfenster (erster Tag am 29. bis 31.),
     ist es `offen`.
-    * @key p2/abs2/satz3 -/
+    * @key p2/abs2/satz4 -/
 def vetoBeschluss (erste zweite : Datum) (ja1 abg1 ja2 abg2 : Nat) : Option Wertung :=
   let (f, s) := monatsGrenze erste 1
   if Datum.lt zweite f then some .nein

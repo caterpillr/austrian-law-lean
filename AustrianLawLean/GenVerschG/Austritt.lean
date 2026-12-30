@@ -103,7 +103,7 @@ def nachMonaten (beginn tag : Datum) (n : Nat) : Wertung :=
     | none => .offen
     | some e => if e.spaet < tag.toTag then .ja else if tag.toTag ≤ (monatsGrenze beginn n).1.toTag then .nein else .offen
 
-/-- **§ 7 Abs 3 Satz 2 und § 10 Abs 2 Satz 2 (Auszahlung):** Darf der Betrag am Tag `tag` ausgezahlt werden? Nach Ablauf von sechs Monaten seit der Veröffentlichung (§ 6)
+/-- **§ 7 Abs 3 und § 10 Abs 2 Satz 4 (Auszahlung):** Darf der Betrag am Tag `tag` ausgezahlt werden? Nach Ablauf von sechs Monaten seit der Veröffentlichung (§ 6)
     und erst, wenn die Gläubiger, die sich gemeldet haben, befriedigt oder sichergestellt sind (Eingabe `glaeubiger`).
     * @key p7/abs3
     * @key p10/abs2 -/

@@ -71,3 +71,6 @@ Nochmals gelesen, als ohne Rechnung eingestuft: §§ 27 und 69 (zu Recht nicht g
 | 7 | Zweig vor 2000 auch bei `absageAntragRechtzeitig` genannt. |
 
 Dazu: `@key` und `@nicht-modelliert` in beiden neuen Modulen ergänzt.
+
+Nachtrag aus der Schlussdurchsicht: § 76 Abs 4 kann auch so gelesen werden, dass die Zulässigkeitserklärungen in die sechs Monate fallen
+müssen. `zehnGemeinden` nimmt das jetzt als Eingabe und gibt sonst `offen` statt `ja`.
