@@ -102,7 +102,7 @@ Voraussetzungen des § 84 Abs. 1 bzw. Abs. 2 MMHmG erfüllen«
 * @nicht-modelliert 20002351/p46/abs5: Meldung einer Änderung des Berufssitzes (unverzüglich, ohne Zahl).
 * @nicht-modelliert 20002351/p46/abs7: Sperre des Berufssitzes (Behördenentscheidung).
 * @nicht-modelliert 20002351/p46a/abs3: jährliche Erneuerung der Meldung (Zählweise des Jahres nicht genannt).
-* @nicht-modelliert 20002351/p47: Entziehung der Berufsberechtigung als Heilmasseur: Verfahren; ob sie vorliegt, ist Eingabe.
+* @nicht-modelliert 20002351/p47: Entziehung der Berufsberechtigung als Heilmasseur: Verfahren; ob sie vorliegt, ist die Eingabe `berechtigungEntzogen`.
 * @nicht-modelliert 20002351/p48: Einschränkung bei Erblindung als Umfang.
 * @nicht-modelliert 20002351/p81/abs4: Wiederholungen der Prüfung Elektrotherapie (abgelaufen).
 * @nicht-modelliert 20002351/p84/abs5: Wiederholungen der Aufschulung (abgelaufen).
@@ -237,6 +237,8 @@ structure Heilmasseur where
   /-- § 84 Abs 7: `some g`, wenn die qualifizierte Leistungserbringung als gewerblicher Masseur zum Inkrafttreten nachgewiesen
   ist (`g`: die Befähigung nach Abs 1 oder 2), sonst `none`. -/
   leistungNachgewiesen : Option Gewerblich
+  /-- § 47: Die Berufsberechtigung als Heilmasseur ist entzogen (Akt der Behörde). -/
+  berechtigungEntzogen : Bool
 
 /-- Inkrafttreten der gelesenen Fassung des § 36 (`NOR40204909`). -/
 def heilmasseurFassungAb : Datum := ⟨2018, 7, 1⟩
@@ -252,6 +254,7 @@ def persoenlichW (p : Heilmasseur) : Wertung :=
 für Personen, die auch die Voraussetzungen des § 84 Abs 1 oder 2 erfüllen. -/
 def heilmasseurTaetigW (stichtag : Datum) (p : Heilmasseur) : Wertung :=
   if Datum.lt stichtag heilmasseurFassungAb then offen
+  else if p.berechtigungEntzogen then nein
   else
     let nach36 := und (persoenlichW p) (ofBool (p.qualifikationsnachweis || p.physiotherapie))
     let nach84 := match p.leistungNachgewiesen with
@@ -261,15 +264,18 @@ def heilmasseurTaetigW (stichtag : Datum) (p : Heilmasseur) : Wertung :=
 
 /-- Die Gegenlesart allein nach dem Wortlaut des § 84 Abs 7: Der Nachweis der Leistungserbringung genügt. -/
 def abs7Wortlaut (p : Heilmasseur) : Wertung :=
-  if p.leistungNachgewiesen.isSome then (if persoenlichW p = ja then ja else offen) else nein
+  if p.berechtigungEntzogen then nein
+  else if p.leistungNachgewiesen.isSome then (if persoenlichW p = ja then ja else offen) else nein
 
 /-- Muster: alles erfüllt, Weg § 36 Z 4. -/
 def musterHeilmasseur : Heilmasseur :=
   { handlungsfaehig := true, gesundheitlichGeeignet := true, vertrauenswuerdig := ja, sprachkenntnisse := true,
-    qualifikationsnachweis := true, physiotherapie := false, leistungNachgewiesen := none }
+    qualifikationsnachweis := true, physiotherapie := false, leistungNachgewiesen := none,
+    berechtigungEntzogen := false }
 
 example : heilmasseurTaetigW ⟨2026, 12, 30⟩ musterHeilmasseur = ja ∧
     heilmasseurTaetigW ⟨2018, 6, 30⟩ musterHeilmasseur = offen ∧
+    heilmasseurTaetigW ⟨2026, 12, 30⟩ { musterHeilmasseur with berechtigungEntzogen := true } = nein ∧
     heilmasseurTaetigW ⟨2026, 12, 30⟩ { musterHeilmasseur with qualifikationsnachweis := false } = nein ∧
     heilmasseurTaetigW ⟨2026, 12, 30⟩ { musterHeilmasseur with qualifikationsnachweis := false, physiotherapie := true } = ja ∧
     heilmasseurTaetigW ⟨2026, 12, 30⟩ { musterHeilmasseur with qualifikationsnachweis := false, leistungNachgewiesen := some musterGewerblich } = ja ∧
@@ -466,10 +472,10 @@ inductive Durchfuehrung where
 @key 20002351/p62/abs4
 
 Heilmasseure führen eigenverantwortlich durch, medizinische Masseure unter Anleitung und Aufsicht; ärztliche Anordnung ist in
-beiden Fällen nötig. `none` vor dem 1. 9. 2015, wenn die Person weder das eine noch das andere ist oder keine Anordnung
+beiden Fällen nötig. `none` vor dem 1. 9. 2015, nach einer Entziehung der Spezialqualifikation, wenn die Person weder das eine noch das andere ist oder keine Anordnung
 vorliegt. -/
 def durchfuehrung (stichtag : Datum) (p : Spezialist) (aerztlicheAnordnung : Bool) : Option Durchfuehrung :=
-  if Datum.lt stichtag spezialFassungAb ∨ ¬ aerztlicheAnordnung then none
+  if Datum.lt stichtag spezialFassungAb ∨ ¬ aerztlicheAnordnung ∨ p.entzogen then none
   else if p.heilmasseur then some .eigenverantwortlich
   else if p.medMasseur then some .unterAnleitungUndAufsicht
   else none
