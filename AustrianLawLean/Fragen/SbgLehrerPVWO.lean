@@ -33,9 +33,9 @@ theorem frage_frist_karfreitag : fristende ⟨2027, 3, 26⟩ = some ⟨2027, 3, 
   decide
 
 /-- **Frage:** Bei einer Wahl der Salzburger Lehrer-Personalvertretung sind drei Sitze zu vergeben. Liste A hat 400 Stimmen, die Listen B und C je 200.
-Wer bekommt den dritten Sitz?
-**Antwort:** Das Los entscheidet unter den gleich guten Ansprüchen (§ 25 Abs 1 lit c der Wahlordnung). Nach dem Modell gibt es vier Quotienten mit
-Wahlzahl 200 oder mehr und einen darüber (`sbg_frage_gleichstand`); wie das Los gezogen wird, regelt der Text nicht. -/
+Wer bekommt die Sitze?
+**Antwort:** Das ist offen, soweit es um zwei der drei Sitze geht: Sicher ist nur ein Sitz für Liste A. Um die beiden anderen gibt es drei gleich
+gute Ansprüche (je 200, auch den zweiten von Liste A), darüber entscheidet das Los (§ 25 Abs 1 lit c der Wahlordnung). -/
 theorem sbg_frage_gleichstand : anzahlQuotienten [400, 200, 200] 3 200 1 false = 4 ∧ anzahlQuotienten [400, 200, 200] 3 200 1 true = 1 := by
   decide
 

@@ -28,8 +28,7 @@ antwortet für einen Stichtag davor mit `none`: Die Fassung vor diesem Tag ist n
 
 ## Rechtsprechung
 
-Keine. Suche nach dem Gesetzestitel im RIS (Vwgh, Lvwg, Vfgh) ohne Rechtssatz (Stand 29. 12. 2026, Abruf des Lesers,
-`state/topics/energie-bund-1/INDEX.md`). Der Wortlaut ist die einzige Grundlage.
+Keine. Suche nach dem Gesetzestitel im RIS (Vwgh, Lvwg, Vfgh) ohne Rechtssatz (Stand 29. 12. 2026). Der Wortlaut ist die einzige Grundlage.
 
 ## Befunde
 

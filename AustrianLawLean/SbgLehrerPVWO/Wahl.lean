@@ -16,6 +16,7 @@ Abgerufen über den Zwischenspeicher des Projekts (Sammelabruf der Gruppe, 29. D
 
 * **§ 2 und § 8** gelten in der Fassung ab 26. Oktober 2004. Die frühere Fassung (bis 25. Oktober 2004) ist nicht abgeglichen: Vor diesem Tag geben
   `wahlausschussGroesse` (`none`) und `monatsfristErfuellt` (`offen`) nichts aus.
+  Das ist vorsichtig: § 8 Abs 1 dürfte seit 1975 unverändert sein (2004 wurde nach § 47 nur Abs 3 geändert), abgeglichen ist das nicht.
 * **Die Änderungen ab 1. Jänner 2027** (LGBl. Nr. 110/2026) betreffen § 6 Abs 2, § 7 Abs 1, § 9 Abs 1 und § 33 Abs 2 und sind hier **nicht** modelliert.
   Diese Paragraphen fehlen in diesem Modul; die übrigen Paragraphen ändern sich dort nicht.
 * **§ 25** gilt in der Fassung seit 12. November 1975 (§ 47 Abs 1 nennt die Novelle LGBl. 96/1975). Eine ältere Fassung ist im Index nicht gelistet und nicht
@@ -72,6 +73,7 @@ Einzelne Paragraphen wurden nicht einzeln abgefragt. Ohne Judikatur ist jede Les
 ## Nicht modelliert
 
 * § 2, Schwelle unter 20 Landeslehrern: `none`, nicht geregelt (Befund oben). Stichtag vor 2004: `none` (Geltungsbeginn).
+* Zurückgerechnete Fristen (§ 6 Abs 2, § 7 Abs 1, § 9 Abs 1, § 11 Abs 5, § 34): ob sich ihr Ende an freien Tagen verschiebt, ist offen; `fristende` rechnet nur vorwärts.
 * § 3 (Sitzverteilung im Wahlausschuss nach Ermittlungszahl mit zwei Dezimalstellen und Restquotienten), § 3a (Sprengelkommission, drei Mitglieder),
   § 4 (erste Sitzung binnen zwei Arbeitstagen), § 5 bis § 7, § 9 (Einwendungen; Beschwerde binnen drei Arbeitstagen und sechs Wochen, Abs 3), § 10.
 * § 6 (Fristen für Ausschreibung und Wahlkundmachung), § 7 und § 9 Abs 1 und § 33 Abs 2: Änderungen ab 1. Jänner 2027 (siehe Geltungsbeginn).
@@ -120,7 +122,7 @@ theorem wahlausschuss_grenzen :
 theorem wahlausschuss_vor_2004 : wahlausschussGroesse ⟨2004, 10, 25⟩ 350 = none := by
   decide
 
-/-- Jede geregelte Größe ist ungerade: der Wahlausschuss hat eine Mehrheit, die eindeutig ist. -/
+/-- Jede geregelte Größe des Wahlausschusses ist ungerade. -/
 theorem wahlausschuss_ungerade (stichtag : Datum) (n m : Nat) (h : wahlausschussGroesse stichtag n = some m) : m % 2 = 1 := by
   unfold wahlausschussGroesse at h
   split at h <;> (try split at h) <;> (try split at h) <;> (try split at h) <;> cases h <;> omega
@@ -217,8 +219,9 @@ theorem mandate_mono (v w p q : Nat) (h : v ≤ w) : mandate v p q ≤ mandate w
 
 /-- Das Ende einer Frist nach Tagen (§ 45 Abs 1) nach § 45 Abs 4: fällt der rechnerische letzte Tag auf Sonntag, Feiertag, Samstag oder Karfreitag,
     endet die Frist am nächsten Tag, der kein solcher ist. Gerechnet wie `Regel.art5` mit dem Karfreitag als freiem Tag (Gleichheit an den Beispielen,
-    im Kopf). Fristen nach Wochen (§ 45 Abs 2) sind nicht gerechnet. `none` für Daten aus einem Jahr unter 2000: die Tageszahl ist dort nicht geprüft
-    (Gate Z2). -/
+    im Kopf). Fristen nach Wochen (§ 45 Abs 2) sind nicht gerechnet. Gemeint sind nur vorwärts laufende
+    Fristen; zurückgerechnete (etwa bis zum zehnten Tag vor dem Wahltag, § 11 Abs 5) entscheidet diese Funktion nicht. `none` für Daten aus einem Jahr unter 2000: die Tageszahl ist dort nicht geprüft
+ -/
 def fristende (rechnerisch : Datum) : Option Datum :=
   if rechnerisch.jahr < 2000 then none
   else some (Datum.ofTag (Regel.verschiebe Regel.art5 (argKalender .ja) true rechnerisch.toTag))

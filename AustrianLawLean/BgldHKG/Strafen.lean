@@ -27,6 +27,8 @@ Am 30. Dezember 2026 abgefragt wie in den Modulen `Ueberpruefung` und `Maengel`:
 
 **Nicht als Spannung geführt:**
 * **Z 20 nennt Absätze, die eine Veranlassungspflicht so nicht enthalten.** § 25 Abs 5 betrifft in der geltenden Fassung die Empfehlung einer Energieberatung durch das Prüforgan, die Veranlassungspflicht steht in § 25 Abs 4; § 26 hat keinen Abs 5; § 27 Abs 4 betrifft die Beurteilung des Abgasverlusts. Eindeutig erfasst sind die erstmalige Überprüfung von Einzelraumheizgeräten (§ 26 Abs 1), die einfache Überprüfung (§ 27 Abs 1) und die umfassende Überprüfung über 400 kW und bei Blockheizkraftwerken (§ 28 Abs 5). Wird nur die umfassende Überprüfung einer Anlage bis 400 kW mit nicht standardisierten biogenen Brennstoffen (§ 28 Abs 1 Z 1 lit a) nicht veranlasst, sagt das Modell `offen`.
+* **Verspätet veranlasst.** Z 20 nennt nur das Nichtveranlassen, Z 30 auch das nicht rechtzeitige. Ob eine verspätete Veranlassung unter Z 20 fällt, bleibt `offen`.
+* **Welche Frist meint Z 27?** ‚Innerhalb der festgesetzten Frist‘ kann die Frist der oder des Prüfberechtigten (§ 32 Abs 1 und 2), die Nachfrist (§ 32 Abs 4 Z 2) oder die Bescheidfrist (§ 32 Abs 5a) sein. Saniert nach der ersten, aber innerhalb einer späteren Frist, ist `offen`.
 * **§ 51 Abs 1 Z 30 gilt erst über 12 kW, die Pflicht schon ab 12 kW.** Für eine Anlage mit genau 12 kW besteht die Pflicht nach § 35 Abs 1, Z 30 erfasst sie dem Wortlaut nach nicht.
 
 ## Befunde
@@ -76,25 +78,30 @@ inductive Pflichtgrundlage where
   deriving DecidableEq, Repr
 
 /-- § 51 Abs 1 Z 20: Trifft die Ziffer das Nichtveranlassen dieser Überprüfung? Bei nicht standardisierten Brennstoffen bis 400 kW
-`offen`, weil Z 20 § 28 Abs 1 nicht nennt. -/
-def pruefungUebertretung (p : Pflichtgrundlage) (veranlasst : Bool) (versaeumtAm : Datum) : Wertung :=
-  if veranlasst then .nein
+`offen`, weil Z 20 § 28 Abs 1 nicht nennt. `veranlasst`: die Überprüfung wurde überhaupt veranlasst; `verspaetet`: erst nach Ablauf der
+Frist. Verspätet veranlasst ist `offen`: Z 20 sagt nur ‚nicht veranlasst‘, Z 30 dagegen ‚nicht oder nicht rechtzeitig‘. -/
+def pruefungUebertretung (p : Pflichtgrundlage) (veranlasst verspaetet : Bool) (versaeumtAm : Datum) : Wertung :=
+  if veranlasst && !verspaetet then .nein
+  else if veranlasst then .offen
   else if Datum.lt versaeumtAm stichtag2021 then .offen
   else match p with
     | .umfassendNichtStandard => .offen
     | _ => .ja
 
 /-- § 51 Abs 1 Z 27: ein nach § 32 Abs 1 oder 2 aufgezeigter Mangel (nicht Mängel nach § 47 an mittelgroßen Anlagen, die Z 36 nennt). `frist = none`: es wurde keine Frist gesetzt; `saniertAm = none`:
-nicht saniert. Ohne gesetzte Frist `offen`: Der Wortlaut ‚nicht oder nicht innerhalb der festgesetzten Frist saniert‘ sagt nicht, wann dann nicht saniert ist. -/
-def mangelUebertretung (frist : Option Datum) (saniertAm : Option Datum) (heute : Datum) : Wertung :=
+nicht saniert. `frist` ist die erste Frist (§ 32 Abs 1 oder 2), `spaetereFrist` eine Nachfrist (Abs 4 Z 2) oder
+Bescheidfrist (Abs 5a); wer nach der ersten, aber innerhalb der späteren saniert, bekommt `offen`. Ohne gesetzte erste Frist `offen`: Der Wortlaut ‚nicht oder nicht innerhalb der festgesetzten Frist saniert‘ sagt nicht, wann dann nicht saniert ist. -/
+def mangelUebertretung (frist spaetereFrist : Option Datum) (saniertAm : Option Datum) (heute : Datum) : Wertung :=
   match frist with
   | none => .offen
   | some f =>
     if Datum.lt f stichtag2021 then .offen
-    else match rechtzeitigMitOderOhneVerschiebung f (saniertAm.getD heute), saniertAm with
-      | .ja, _ => .nein
-      | .nein, _ => .ja
-      | .offen, _ => .offen
+    else match rechtzeitigMitOderOhneVerschiebung f (saniertAm.getD heute) with
+      | .ja => .nein
+      | .offen => .offen
+      | .nein => match spaetereFrist with
+        | none => .ja
+        | some g => if rechtzeitigMitOderOhneVerschiebung g (saniertAm.getD heute) = .nein then .ja else .offen
 
 /-- § 51 Abs 1 Z 30: Klimaanlage oder Wärmepumpe über 12 kW (`leistungW` in Watt); `rechtzeitigVeranlasst` nach § 35 Abs 1. -/
 def klimaUebertretung (leistungW : Nat) (rechtzeitigVeranlasst : Bool) (versaeumtAm : Datum) : Wertung :=
@@ -105,12 +112,21 @@ def klimaUebertretung (leistungW : Nat) (rechtzeitigVeranlasst : Bool) (versaeum
 /-- § 35 Abs 1: Die Überprüfungspflicht beginnt bei 12 000 W (eingeschlossen). -/
 def klimaPflichtig (leistungW : Nat) : Bool := decide (12000 ≤ leistungW)
 
+/-- Ergebnis zum Strafrahmen. -/
+inductive Strafrahmen where
+  /-- Geldstrafe bis zum genannten Betrag in Cent. -/
+  | bis (cent : Nat)
+  /-- Keine Strafe nach den modellierten Ziffern. -/
+  | keine
+  | offen
+  deriving DecidableEq, Repr
+
 /-- § 51 Abs 2: Der Versuch ist strafbar; die Höchststrafe ist auch für ihn 7 200 Euro. `versuchLiegtVor`: die Tat ist nicht vollendet, aber versucht. -/
-def strafrahmenCent (uebertretung : Wertung) (versuchLiegtVor : Bool) : Option Nat :=
+def strafrahmenCent (uebertretung : Wertung) (versuchLiegtVor : Bool) : Strafrahmen :=
   match uebertretung with
-  | .ja => some hoechststrafeCent
-  | .nein => if versuchLiegtVor then some hoechststrafeCent else none
-  | .offen => none
+  | .ja => .bis hoechststrafeCent
+  | .nein => if versuchLiegtVor then .bis hoechststrafeCent else .keine
+  | .offen => .offen
 
 /-! ## Sätze -/
 
@@ -124,23 +140,26 @@ theorem melden_grenze :
   decide +kernel
 
 theorem bgldhkg_pruefung_faelle :
-    pruefungUebertretung .einfach false ⟨2027, 1, 1⟩ = .ja ∧
-    pruefungUebertretung .einzelraum false ⟨2027, 1, 1⟩ = .ja ∧
-    pruefungUebertretung .umfassendUeber400OderBhkw false ⟨2027, 1, 1⟩ = .ja ∧
-    pruefungUebertretung .umfassendNichtStandard false ⟨2027, 1, 1⟩ = .offen ∧
-    pruefungUebertretung .einfach true ⟨2027, 1, 1⟩ = .nein ∧
-    pruefungUebertretung .einfach false ⟨2021, 9, 28⟩ = .offen := by
+    pruefungUebertretung .einfach false false ⟨2027, 1, 1⟩ = .ja ∧
+    pruefungUebertretung .einzelraum false false ⟨2027, 1, 1⟩ = .ja ∧
+    pruefungUebertretung .umfassendUeber400OderBhkw false false ⟨2027, 1, 1⟩ = .ja ∧
+    pruefungUebertretung .umfassendNichtStandard false false ⟨2027, 1, 1⟩ = .offen ∧
+    pruefungUebertretung .einfach true false ⟨2027, 1, 1⟩ = .nein ∧
+    pruefungUebertretung .einfach true true ⟨2027, 1, 1⟩ = .offen ∧
+    pruefungUebertretung .einfach false false ⟨2021, 9, 28⟩ = .offen := by
   decide
 
 /-- Frist 1. März 2027 (Montag): am selben Tag saniert keine Übertretung, am 2. März schon; ohne Frist offen. -/
 theorem mangel_grenze :
-    mangelUebertretung (some ⟨2027, 3, 1⟩) (some ⟨2027, 3, 1⟩) ⟨2027, 6, 1⟩ = .nein ∧
-    mangelUebertretung (some ⟨2027, 3, 1⟩) (some ⟨2027, 3, 2⟩) ⟨2027, 6, 1⟩ = .ja ∧
-    mangelUebertretung (some ⟨2027, 3, 1⟩) none ⟨2027, 3, 1⟩ = .nein ∧
-    mangelUebertretung (some ⟨2027, 3, 1⟩) none ⟨2027, 3, 2⟩ = .ja ∧
-    mangelUebertretung none none ⟨2027, 3, 2⟩ = .offen ∧
-    mangelUebertretung none (some ⟨2029, 1, 1⟩) ⟨2029, 1, 2⟩ = .offen ∧
-    mangelUebertretung (some ⟨2021, 9, 28⟩) none ⟨2027, 1, 1⟩ = .offen := by
+    mangelUebertretung (some ⟨2027, 3, 1⟩) none (some ⟨2027, 3, 1⟩) ⟨2027, 6, 1⟩ = .nein ∧
+    mangelUebertretung (some ⟨2027, 3, 1⟩) none (some ⟨2027, 3, 2⟩) ⟨2027, 6, 1⟩ = .ja ∧
+    mangelUebertretung (some ⟨2027, 3, 1⟩) none none ⟨2027, 3, 1⟩ = .nein ∧
+    mangelUebertretung (some ⟨2027, 3, 1⟩) none none ⟨2027, 3, 2⟩ = .ja ∧
+    mangelUebertretung none none none ⟨2027, 3, 2⟩ = .offen ∧
+    mangelUebertretung none none (some ⟨2029, 1, 1⟩) ⟨2029, 1, 2⟩ = .offen ∧
+    mangelUebertretung (some ⟨2021, 9, 28⟩) none none ⟨2027, 1, 1⟩ = .offen ∧
+    mangelUebertretung (some ⟨2027, 3, 1⟩) (some ⟨2027, 3, 29⟩) (some ⟨2027, 3, 22⟩) ⟨2027, 6, 1⟩ = .offen ∧
+    mangelUebertretung (some ⟨2027, 3, 1⟩) (some ⟨2027, 3, 29⟩) (some ⟨2027, 4, 6⟩) ⟨2027, 6, 1⟩ = .ja := by
   decide +kernel
 
 /-- Genau 12 000 W: pflichtig, aber von Z 30 nicht erfasst. -/
@@ -152,14 +171,14 @@ theorem zwoelf_kw_ohne_strafe :
 example : klimaUebertretung 20000 true ⟨2027, 1, 1⟩ = .nein ∧ klimaUebertretung 20000 false ⟨2021, 9, 28⟩ = .offen := by decide
 
 /-- Jede Geldstrafe, die das Modell angibt, ist der Höchstbetrag von 7 200 Euro. -/
-theorem bgldhkg_strafrahmen_hoechstens (u : Wertung) (v : Bool) (n : Nat) (h : strafrahmenCent u v = some n) : n = hoechststrafeCent := by
+theorem bgldhkg_strafrahmen_hoechstens (u : Wertung) (v : Bool) (n : Nat) (h : strafrahmenCent u v = .bis n) : n = hoechststrafeCent := by
   cases u <;> cases v <;> simp [strafrahmenCent] at h <;> omega
 
 example : (720000 : Nat) = hoechststrafeCent := bgldhkg_strafrahmen_hoechstens .ja false 720000 (by decide)
 
 theorem bgldhkg_strafrahmen_faelle :
-    strafrahmenCent .ja false = some 720000 ∧ strafrahmenCent .nein true = some 720000 ∧ strafrahmenCent .nein false = none ∧
-    strafrahmenCent .offen true = none := by
+    strafrahmenCent .ja false = .bis 720000 ∧ strafrahmenCent .nein true = .bis 720000 ∧ strafrahmenCent .nein false = .keine ∧
+    strafrahmenCent .offen true = .offen := by
   decide
 
 end AustrianLawLean.BgldHKG.Strafen

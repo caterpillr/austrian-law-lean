@@ -23,13 +23,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Die Begriffe des § 7 Abs 1 gelten in der Fassung ab 1. 4. 2026. Die Funktion `schutzbeduerftigAm` antwortet
+Die Begriffe des § 7 Abs 1 gelten in der Fassung ab 1. 4. 2026. Die Funktionen `schutzbeduerftigAm` und `foerderungswuerdigAm` antworten
 für einen Tag davor mit `none`: Für die Zeit davor ist die Fassung nicht gelesen.
 
 ## Rechtsprechung
 
 Keine. Suche nach dem Gesetzestitel im RIS (Vwgh, Lvwg, Vfgh): kein Rechtssatz zu diesem Gesetz gefunden
-(Stand 29. 12. 2026, Abruf des Lesers, `state/topics/energie-bund-1/INDEX.md`).
+(Stand 29. 12. 2026).
 
 ## Befunde
 
@@ -90,6 +90,10 @@ def geltungsbeginn : Datum := ⟨2026, 4, 1⟩
 def schutzbeduerftigAm (d : Datum) (h : Haushalt) : Option Bool :=
   if d.lt geltungsbeginn then none else some (schutzbeduerftig h)
 
+/-- § 7 Abs 1 Z 2 am Tag `d`: vor dem Geltungsbeginn `none`, danach das Ergebnis. -/
+def foerderungswuerdigAm (d : Datum) (h : Haushalt) : Option Bool :=
+  if d.lt geltungsbeginn then none else some (foerderungswuerdig h)
+
 /-- Ist ein Haushalt schutzbedürftig, ist er auch förderungswürdig (der zweifache Richtsatz ist größer). -/
 theorem schutz_impl_foerderung (h : Haushalt) (hs : schutzbeduerftig h = true) :
     foerderungswuerdig h = true := by
@@ -113,7 +117,9 @@ theorem grenze_foerderung :
 
 /-- Am 31. 3. 2026 ist die Fassung nicht gelesen: `none`, nicht `false`. -/
 theorem vor_geltungsbeginn_offen :
-    schutzbeduerftigAm ⟨2026, 3, 31⟩ ⟨0, 100000⟩ = none := by
+    schutzbeduerftigAm ⟨2026, 3, 31⟩ ⟨0, 100000⟩ = none ∧
+    foerderungswuerdigAm ⟨2026, 3, 31⟩ ⟨0, 100000⟩ = none ∧
+    foerderungswuerdigAm ⟨2026, 4, 1⟩ ⟨224000, 100000⟩ = some true := by
   decide
 
 end AustrianLawLean.EnergiearmutsG.Schutz

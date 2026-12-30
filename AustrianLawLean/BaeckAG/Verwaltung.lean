@@ -46,7 +46,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abfragen in den Rechtssätzen (30. 12. 2026): „BäckAG“ 36 Treffer (VwGH, zum größten Teil zum BäckAG 1955) und 5 (Justiz);
-„Bäckereiarbeiter/innengesetz“ 0. Keiner entscheidet eine der Lesarten unten. OGH 17. 10. 2006, 4 Ob 170/06p (RS0121499):
+„Bäckereiarbeiter/innengesetz“ 0. Von den gelesenen (10 der 36 und die 5) entscheidet keiner eine der Lesarten unten. OGH 17. 10. 2006, 4 Ob 170/06p (RS0121499):
 »Die Manipulation an bereits vollendetem Backgut, insbesondere daher die Auslieferung, ist keine Tätigkeit bei dessen«
 ‚Erzeugung‘.
 Das betrifft den Geltungsbereich (§ 1), der hier als Eingabe vorausgesetzt ist.
@@ -438,7 +438,9 @@ example : sonntagsregelnGelten ⟨2026, 11, 8⟩ = none := by decide
 
 /-- § 14a Abs 1 Satz 2 und § 22b Abs 2: War der Zeitpunkt rechtzeitig bekannt gegeben? Drei Monate im Vorhinein; am Tag, an dem
     genau drei Monate fehlen, `offen`, ebenso wenn nur freie Tage dazwischen liegen. In den drei Monaten ab 22. 3. 2019 genügten zwei
-    Wochen (§ 22b Abs 2, Zählung: ab 15 Tagen ja, 14 offen). Verlangt ist die schriftliche Bekanntgabe. `none` vor dem 22. 3. 2019.
+    Wochen (§ 22b Abs 2, Zählung: ab 15 Tagen ja, 14 offen); liegt der Urlaubstag nach dem 22. 6. 2019, ist diese Erleichterung `offen`,
+    weil der Text nicht sagt, ob die drei Monate für die Wahl oder für den gewählten Tag gelten. Annahme im Übergang: Die Bekanntgabe
+    war „frühestmöglich“ (§ 22b Abs 2), das prüft die Funktion nicht. Verlangt ist die schriftliche Bekanntgabe. `none` vor dem 22. 3. 2019.
     @key 10009018/p14a/abs1/satz2
     @key 10009018/p22b/abs2 -/
 def urlaubstagAngekuendigt (schriftlich : Bool) (bekanntgabe urlaubstag : Datum) : Option Wertung :=
@@ -455,7 +457,8 @@ def urlaubstagAngekuendigt (schriftlich : Bool) (bekanntgabe urlaubstag : Datum)
       else .nein
     some (
       if Datum.le bekanntgabe ⟨2019, 6, 22⟩ then
-        (if bekanntgabe.toTag + 15 ≤ urlaubstag.toTag then .ja
+        (if bekanntgabe.toTag + 15 ≤ urlaubstag.toTag then
+           (if Datum.le urlaubstag ⟨2019, 6, 22⟩ then .ja else Wertung.oder regel .offen)
          else if bekanntgabe.toTag + 14 = urlaubstag.toTag then Wertung.oder regel .offen else regel)
       else regel)
 
@@ -468,6 +471,8 @@ example : urlaubstagAngekuendigt true ⟨2026, 12, 16⟩ ⟨2027, 3, 15⟩ = som
 /-- 2019, Übergang: zwei Wochen genügen. -/
 example : urlaubstagAngekuendigt true ⟨2019, 4, 1⟩ ⟨2019, 4, 16⟩ = some .ja := by decide +kernel
 example : urlaubstagAngekuendigt true ⟨2019, 4, 1⟩ ⟨2019, 4, 14⟩ = some .nein := by decide +kernel
+/-- Urlaubstag nach dem 22. 6. 2019, Bekanntgabe knapp vorher: offen. -/
+example : urlaubstagAngekuendigt true ⟨2019, 6, 20⟩ ⟨2019, 7, 10⟩ = some .offen := by decide +kernel
 example : urlaubstagAngekuendigt false ⟨2026, 12, 9⟩ ⟨2027, 3, 10⟩ = some .nein := by decide +kernel
 example : urlaubstagAngekuendigt true ⟨2019, 3, 21⟩ ⟨2019, 9, 1⟩ = none := by decide +kernel
 
@@ -505,7 +510,7 @@ example : nochMoeglich ⟨2027, 1, 1⟩ 1 true = some false := by decide
 /-! ## Religiöse Pflichten (§ 15) -/
 
 /-- § 15 Abs 2: Wurde der Anspruch rechtzeitig geltend gemacht? Bei der Vereinbarung, spätestens aber zwei Tage vor dem Einsatz; bei
-    späterer Vereinbarung sofort (Lesart: am Tag der Vereinbarung). Fällt der zweite Tag vor dem Einsatz auf einen freien Tag, ist es
+    späterer Vereinbarung sofort (Lesart: spätestens am Tag der Vereinbarung). Fällt der zweite Tag vor dem Einsatz auf einen freien Tag, ist es
     zwischen dem vorangehenden Werktag (der Samstag bleibt) und diesem Tag `offen`. `offen` auch für Vereinbarungen vor dem Jahr 2000.
     @key 10009018/p15/abs2 -/
 def freizeitRechtzeitig (vereinbart geltend einsatz : Datum) : Wertung :=
@@ -513,12 +518,14 @@ def freizeitRechtzeitig (vereinbart geltend einsatz : Datum) : Wertung :=
   else if vereinbart.toTag + 2 ≤ einsatz.toTag then
     (if Datum.le geltend vereinbart then .ja
      else (Fristende.Fristfunktion.rueckwaerts.ende (Fristende.argKalender .offen) (einsatz.toTag - 2)).rechtzeitig geltend.toTag)
-  else Wertung.ofBool (geltend.toTag == vereinbart.toTag)
+  else Wertung.ofBool (Datum.le geltend vereinbart)
 
 example : freizeitRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 8⟩ ⟨2027, 1, 10⟩ = .ja := by decide +kernel
 example : freizeitRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 9⟩ ⟨2027, 1, 10⟩ = .nein := by decide +kernel
 example : freizeitRechtzeitig ⟨2027, 1, 9⟩ ⟨2027, 1, 9⟩ ⟨2027, 1, 10⟩ = .ja := by decide +kernel
 example : freizeitRechtzeitig ⟨2027, 1, 9⟩ ⟨2027, 1, 10⟩ ⟨2027, 1, 10⟩ = .nein := by decide +kernel
+/-- Schon vor der späten Vereinbarung geltend gemacht: rechtzeitig. -/
+example : freizeitRechtzeitig ⟨2027, 1, 9⟩ ⟨2027, 1, 8⟩ ⟨2027, 1, 10⟩ = .ja := by decide +kernel
 /-- Einsatz Dienstag, 12. 1. 2027: zwei Tage vorher ist Sonntag. -/
 example : freizeitRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 9⟩ ⟨2027, 1, 12⟩ = .ja := by decide +kernel
 example : freizeitRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 10⟩ ⟨2027, 1, 12⟩ = .offen := by decide +kernel

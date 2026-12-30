@@ -24,7 +24,7 @@ Die übrigen Funktionen (§§ 5, 8, 10, 11) rechnen mit dem Wortlaut seit 1992 b
 gestrichen, ohne Einfluss auf die Fristen); sie brauchen keinen Stichtag.
 Übergangsrecht: Für die Ausnahme lit h gilt die Novelle erst für Ausschreibungen ab ihrem Inkrafttreten (1. 9. 2022); das Modell stellt bei
 jeder Ausnahme auf den Ausschreibungstag ab. Nicht gelesen sind die Übergangsregeln der Novellen 2020 (LGBl 117/2020, Verlängerung nach
-§ 4 Abs 5 lit b) und 2025 (LGBl 26/2025); sie betreffen § 4 Abs 5, der nicht modelliert ist.
+§ 4 Abs 5 lit b; sie betrifft § 4 Abs 5, der nicht modelliert ist) und 2025 (LGBl 26/2025).
 
 ## Wortlaut
 
@@ -83,7 +83,7 @@ Die Suche nach der Norm kann Entscheidungen übersehen, die den Paragraphen nur 
   Endtag oder davor ist rechtzeitig. Ist das Ende ein Werktag, ist eine spätere Handlung `nein`. Ist es Samstag, Sonntag oder ein Feiertag
   nach ARG § 7 (ohne Karfreitag und 24. Dezember), ist eine Handlung bis zum nächsten Werktag `offen` (die Verschiebung ist nicht gelesen)
   und danach `nein`, denn jede Verschiebung reicht höchstens bis zum nächsten Werktag. Karfreitag und 24. Dezember sind als unsicher
-  behandelt (`offen`). Landesfeiertage sind nicht geprüft. Die Tageszählung ist für Ereignisse ab 2000 geprüft; davor ist das Ergebnis `offen`.
+  behandelt: auch hier `offen` nur bis zum nächsten sicheren Werktag. Landesfeiertage sind nicht geprüft. Die Tageszählung ist für Ereignisse ab 2000 geprüft; davor ist das Ergebnis `offen`.
 * **Vorauswahl (`vorauswahlNoetig`):** Die Schwelle ab 1. 1. 2022 ist „mehr als zehn“ und bei Sammelausschreibungen „mehr als zwanzig“.
   Die Ausnahme „es sei denn, dass einer der … Verfahrensschritte … mit der Note 5 bewertet worden ist“ (§ 6 Abs 3 Satz 2) ist nicht
   modelliert: ihr Bezug ist im Wortlaut nicht eindeutig.
@@ -94,8 +94,11 @@ Die Suche nach der Norm kann Entscheidungen übersehen, die den Paragraphen nur 
   Verfahrensschritt (Tatsache, nicht geprüft).
 * **Aufnahmeempfehlung (`aufnahmeempfehlung`):** § 11 Abs 2 fragt nach „allen Bewerbern“. Eine Empfehlung fehlt nur, wenn der beste
   Durchschnitt schlechter als 3 ist. Ein Durchschnitt von genau 3,00 ist nicht „schlechter als die Note 3“ und gilt als Empfehlung.
-  Durchschnittswerte sind in Hundertsteln angegeben; wie die Verordnung rundet, ist nicht gelesen. § 11 Abs 1 (Empfehlung für den an erster
+  Durchschnittswerte sind in Hundertsteln angegeben; § 3 der Kärntner Objektivierungsverordnung verlangt zwei Dezimalstellen
+  („Errechnete Durchschnittsnoten sind mit zwei Dezimalstellen zu ermitteln“). § 11 Abs 1 (Empfehlung für den an erster
   Stelle Gereihten) ist nur über den Ausschluss in Abs 2 gerechnet.
+* **„Mindestens 3“ bei Noten (`ueberpruefungBegehrbar`):** § 10 Abs 3 lässt offen, ob der Zahlenwert ab 3,00 oder mindestens die
+  Note 3 gemeint ist. Sicher `ja` ist nur der Durchschnitt 3,00; andere Werte sind innerhalb der Frist `offen`.
 * **Verfahrensschritte:** Ob das Verfahren die Verordnung nach § 6 Abs 5 eingehalten hat, ist keine Eingabe dieses Moduls.
 
 ## Nicht modelliert
@@ -149,7 +152,7 @@ def werktagStatus (d : Datum) : Wertung :=
   else if unsicherTag d then offen
   else ja
 
-/-- Der erste Werktag nach `d` innerhalb von `k` Tagen; `none`, wenn vorher ein unsicherer Tag liegt oder keiner kommt. -/
+/-- Der erste sichere Werktag nach `d` innerhalb von `k` Tagen; unsichere Tage werden übergangen, `none`, wenn keiner kommt. -/
 def naechsterWerktag (d : Datum) : Nat → Option Datum
   | 0 => none
   | k + 1 =>
@@ -157,11 +160,11 @@ def naechsterWerktag (d : Datum) : Nat → Option Datum
     match werktagStatus e with
     | ja => some e
     | nein => naechsterWerktag e k
-    | offen => none
+    | offen => naechsterWerktag e k
 
 /-- Eine Frist von `tage` Kalendertagen ab `ereignis` ist für eine Handlung am `tag` gewahrt. Der Tag des Ereignisses zählt nicht.
     Liegt `tag` am oder vor dem rechnerischen Ende, ist es `ja`. Ist das Ende ein Werktag, ist eine spätere Handlung `nein`. Ist es
-    kein Werktag, reicht die Verschiebung höchstens bis zum nächsten Werktag: bis dahin `offen`, danach `nein`.
+    kein oder ein unsicherer Werktag, reicht eine Verschiebung höchstens bis zum nächsten sicheren Werktag: bis dahin `offen`, danach `nein`.
     Ereignisse vor 2000 sind nicht gerechnet (`offen`). -/
 def fristGewahrt (ereignis tag : Datum) (tage : Nat) : Wertung :=
   let ende := Datum.plusTage ereignis tage
@@ -169,8 +172,7 @@ def fristGewahrt (ereignis tag : Datum) (tage : Nat) : Wertung :=
   else if Datum.le tag ende then ja
   else match werktagStatus ende with
     | ja => nein
-    | offen => offen
-    | nein =>
+    | _ =>
       match naechsterWerktag ende 14 with
       | some nw => if Datum.le tag nw then offen else nein
       | none => offen
@@ -267,7 +269,8 @@ def vorauswahlSchwelle (sammel : Bool) : Nat := if sammel then 20 else 10
 def vorauswahlNoetig (stichtag : Datum) (sammel : Bool) (bewerber : Nat) (mehrereSchritte : Bool) : Option Bool :=
   if inFassung stichtag then some (mehrereSchritte && decide (vorauswahlSchwelle sammel < bewerber)) else none
 
-/-- § 6 Abs 3 Satz 2: Zahl der weiter beteiligten Bewerber: zehn, bei Sammelausschreibungen die Zahl der Planstellen vermehrt um zehn.
+/-- § 6 Abs 3 Satz 2: Höchstzahl der besten Bewerber, die weiter beteiligt werden, ohne die Ausnahme der Note 5 gerechnet (mit ihr können
+    es weniger sein; Gleichstand ist nicht gerechnet): zehn, bei Sammelausschreibungen die Zahl der Planstellen vermehrt um zehn.
     `none` vor der modellierten Fassung. -/
 def weiterBeteiligte (stichtag : Datum) (sammel : Bool) (planstellen : Nat) : Option Nat :=
   if inFassung stichtag then some (if sammel then planstellen + 10 else 10) else none
@@ -290,12 +293,15 @@ def mitteilungInHoechstfrist (letzterSchritt mitteilung : Datum) : Wertung :=
 def informationsbegehrenRechtzeitig (erhalt begehren : Datum) : Wertung :=
   fristGewahrt erhalt begehren 3
 
-/-- § 10 Abs 3: Die amtswegige Überprüfung ist zu begehren nur, wenn der Bewerber nicht in Betracht kommt, Information nach Abs 1
-    begehrt hat und der Durchschnittswert mindestens 3 (300 Hundertstel) ist, binnen drei Tagen nach der Antwort.
-    Sonst gibt es das Recht nicht (`nein`). -/
+/-- § 10 Abs 3: Die amtswegige Überprüfung kann begehrt werden, wenn der Bewerber nicht in Betracht kommt, Information nach Abs 1
+    begehrt hat und der Durchschnittswert „mindestens 3“ ist, binnen drei Tagen nach der Antwort. Die Werte sind Noten: „mindestens 3“
+    kann den Zahlenwert ab 3,00 oder mindestens die Note 3 (Zahlenwert bis 3,00) meinen. Nur bei genau 3,00 (300 Hundertstel) stimmen
+    beide Lesarten überein; sonst ist das Ergebnis innerhalb der Frist `offen`. Ohne die beiden Tatsachen und nach der Frist `nein`. -/
 def ueberpruefungBegehrbar (nichtInBetracht informationBegehrt : Bool) (durchschnittHundertstel : Nat)
     (antwort begehren : Datum) : Wertung :=
-  if nichtInBetracht && informationBegehrt && decide (300 ≤ durchschnittHundertstel) then fristGewahrt antwort begehren 3
+  if nichtInBetracht && informationBegehrt then
+    if durchschnittHundertstel = 300 then fristGewahrt antwort begehren 3
+    else und offen (fristGewahrt antwort begehren 3)
   else nein
 
 /-! ## § 11 Abs 2: Aufnahmeempfehlung -/
@@ -351,6 +357,9 @@ example : fristGewahrt ⟨2026, 12, 30⟩ ⟨2027, 1, 6⟩ 7 = ja := by decide
 /-- Das Ende fällt auf Samstag, 26. Dezember 2026: Montag, 28. Dezember, ist die letzte Möglichkeit, danach `nein`. -/
 example : fristGewahrt ⟨2026, 12, 23⟩ ⟨2026, 12, 28⟩ 3 = offen := by decide
 example : fristGewahrt ⟨2026, 12, 23⟩ ⟨2026, 12, 29⟩ 3 = nein := by decide
+/-- Ende am 24. Dezember (unsicher): bis zum nächsten sicheren Werktag, Montag, 28. Dezember, `offen`, danach `nein`. -/
+example : fristGewahrt ⟨2026, 12, 21⟩ ⟨2026, 12, 28⟩ 3 = offen := by decide
+example : fristGewahrt ⟨2026, 12, 21⟩ ⟨2027, 3, 1⟩ 3 = nein := by decide
 
 example : bewerbungsfristMindestens ⟨2026, 6, 1⟩ ⟨2026, 6, 14⟩ = false := by decide
 example : bewerbungsfristMindestens ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ = true := by decide
@@ -372,7 +381,9 @@ example : mitteilungInHoechstfrist ⟨2026, 12, 22⟩ ⟨2026, 12, 29⟩ = ja :=
 example : mitteilungInHoechstfrist ⟨2026, 12, 22⟩ ⟨2026, 12, 30⟩ = nein := by decide
 
 example : informationsbegehrenRechtzeitig ⟨2026, 12, 22⟩ ⟨2026, 12, 25⟩ = ja := by decide
-example : ueberpruefungBegehrbar true true 299 ⟨2026, 12, 22⟩ ⟨2026, 12, 23⟩ = nein := by decide
+example : ueberpruefungBegehrbar true true 299 ⟨2026, 12, 22⟩ ⟨2026, 12, 23⟩ = offen := by decide
+example : ueberpruefungBegehrbar true true 450 ⟨2026, 12, 22⟩ ⟨2026, 12, 23⟩ = offen := by decide
+example : ueberpruefungBegehrbar true true 450 ⟨2026, 12, 22⟩ ⟨2026, 12, 30⟩ = nein := by decide
 example : ueberpruefungBegehrbar true true 300 ⟨2026, 12, 22⟩ ⟨2026, 12, 23⟩ = ja := by decide
 example : ueberpruefungBegehrbar false true 300 ⟨2026, 12, 22⟩ ⟨2026, 12, 23⟩ = nein := by decide
 

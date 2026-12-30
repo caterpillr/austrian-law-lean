@@ -170,18 +170,20 @@ example : zuschlagGenuegt false 2000 120 1999 = some false := by decide
 example : zuschlagGenuegt true 2000 120 0 = none := by decide
 
 /-- § 5 Abs 2: Außerhalb der festgelegten Einteilung darf zu Überstunden nur herangezogen werden, wenn keine berücksichtigungswürdigen
-    Interessen entgegenstehen. `nein`, wenn solche entgegenstehen; sonst `offen`, denn die Bestimmung ist nur eine Schranke. `none` für
-    Dienstverhältnisse zu einer Gebietskörperschaft (Abs 5).
+    Interessen entgegenstehen. `nein`, wenn solche entgegenstehen; sonst `offen`, denn die Bestimmung ist nur eine Schranke. `none`, wenn
+    die Überstunde eingeteilt ist (`ausserhalbEinteilung = false`, dazu sagt Abs 2 nichts) und für Dienstverhältnisse zu einer
+    Gebietskörperschaft (Abs 5).
     @key 10009051/p5/abs2 -/
-def heranziehungSperre (gebietskoerperschaft : Bool) (interessenStehenEntgegen : Wertung) : Option Wertung :=
-  if gebietskoerperschaft then none
+def heranziehungSperre (gebietskoerperschaft ausserhalbEinteilung : Bool) (interessenStehenEntgegen : Wertung) : Option Wertung :=
+  if gebietskoerperschaft || !ausserhalbEinteilung then none
   else some (match interessenStehenEntgegen with
     | .ja => .nein
     | _ => .offen)
 
-example : heranziehungSperre false .ja = some .nein := by decide
-example : heranziehungSperre false .nein = some .offen := by decide
-example : heranziehungSperre true .ja = none := by decide
+example : heranziehungSperre false true .ja = some .nein := by decide
+example : heranziehungSperre false true .nein = some .offen := by decide
+example : heranziehungSperre false false .ja = none := by decide
+example : heranziehungSperre true true .ja = none := by decide
 
 /-! ## Nachtarbeit (§§ 5a bis 5c) -/
 
@@ -342,7 +344,8 @@ theorem geplant_nie_aussergewoehnlich (a b : Bool) (f u m : Wertung) : aussergew
 example : aussergewoehnlich true true true .ja .ja .nein = .nein := geplant_nie_aussergewoehnlich _ _ _ _ _
 
 /-- § 8 Abs 1 letzter Satz: Die durchschnittliche Wochenarbeitszeit darf auch im außergewöhnlichen Fall nur mit schriftlicher Zustimmung
-    der einzelnen Person verlängert werden. `nein` ohne diese Zustimmung.
+    der einzelnen Person verlängert werden. `nein` ohne diese Zustimmung. Annahme: Die Zustimmung ist wirksam, also nicht im
+    Zusammenhang mit der Begründung des Dienstverhältnisses erteilt (`zustimmungWirksam`) und nicht wirksam widerrufen (`widerrufWirksam`, § 11b).
     @key 10009051/p8/abs1/s1/satz2 -/
 def wochenschnittVerlaengerbar (fall : Wertung) (schriftlicheZustimmung : Bool) : Wertung :=
   if schriftlicheZustimmung then fall else .nein
@@ -352,7 +355,8 @@ example : wochenschnittVerlaengerbar .ja true = .ja := by decide
 
 /-- § 8 Abs 3: Vorübergehende Ausnahmen von § 4 Abs 4 Z 1 und 3 sowie Abs 5 durch Betriebsvereinbarung oder Einvernehmen, wenn
     Patienteninteressen oder der Betrieb es nötig machen (Z 1), Sicherheit und Gesundheitsschutz eingehalten sind (Z 2) und keinem
-    Nachteile entstehen, der nicht bereit ist (Z 3).
+    Nachteile entstehen, der nicht bereit ist (Z 3). Annahme: Die Ausnahme ist nur vorübergehend; eine unbefristete deckt Abs 3 nicht,
+    das prüft die Funktion nicht.
     @key 10009051/p8/abs3 -/
 def ausnahmeVereinbar (vereinbartMitVertretung : Bool) (notwendig schutzEingehalten keineNachteile : Wertung) : Wertung :=
   if !vereinbartMitVertretung then .nein
@@ -365,15 +369,15 @@ example : ausnahmeVereinbar false .ja .ja .ja = .nein := by decide
 
 /-- § 8 Abs 4: Die Anzeige an das Arbeitsinspektorat ist „ehestens, längstens aber binnen vier Tagen nach Beginn der Arbeiten“ zu
     erstatten. Fällt der vierte Tag auf einen freien Tag, ist der Zeitraum bis zum nächsten Werktag `offen` (Lesart zu § 33 Abs 2 AVG).
-    Ob die Anzeige „ehestens“ war, bleibt offen: `ja` heißt nur, dass die Höchstfrist eingehalten ist. Lag das Fristende zwischen dem
-    22. 3. und dem 30. 4. 2020, ist eine verspätete Anzeige `offen` (Unterbrechungen der COVID-19-Gesetze). `none` vor dem 1. 1. 2015.
+    Ob die Anzeige „ehestens“ war, bleibt offen: `ja` heißt nur, dass die Höchstfrist eingehalten ist. Berührte die Frist den Zeitraum vom
+    22. 3. bis 30. 4. 2020, ist eine verspätete Anzeige `offen` (Unterbrechungen der COVID-19-Gesetze). `none` vor dem 1. 1. 2015.
     @key 10009051/p8/abs4 -/
 def anzeigeHoechstfrist (beginn anzeige : Datum) : Option Wertung :=
   if !Datum.le ⟨2015, 1, 1⟩ beginn then none
   else
     let ende := Datum.plusTage beginn 4
     let w := Fristende.rechtzeitigMitOderOhneVerschiebung ende anzeige
-    some (if Datum.le ⟨2020, 3, 22⟩ ende && Datum.le ende ⟨2020, 4, 30⟩ && w == .nein then .offen else w)
+    some (if Datum.le ⟨2020, 3, 22⟩ ende && Datum.le beginn ⟨2020, 4, 30⟩ && w == .nein then .offen else w)
 
 /-- Beginn Mittwoch, 4. 11. 2026: der vierte Tag ist Sonntag, 8. 11.; am Montag, 9. 11., ist es offen. -/
 example : anzeigeHoechstfrist ⟨2026, 11, 4⟩ ⟨2026, 11, 8⟩ = some .ja := by decide
@@ -382,6 +386,8 @@ example : anzeigeHoechstfrist ⟨2026, 11, 4⟩ ⟨2026, 11, 10⟩ = some .nein 
 example : anzeigeHoechstfrist ⟨2014, 12, 31⟩ ⟨2015, 1, 2⟩ = none := by decide
 /-- Frühjahr 2020: die verspätete Anzeige ist offen. -/
 example : anzeigeHoechstfrist ⟨2020, 4, 1⟩ ⟨2020, 5, 8⟩ = some .offen := by decide +kernel
+/-- Beginn am 27. 4. 2020: das rechnerische Ende liegt im Mai, die Frist lief aber noch im April. -/
+example : anzeigeHoechstfrist ⟨2020, 4, 27⟩ ⟨2020, 5, 5⟩ = some .offen := by decide +kernel
 
 /-! ## Widerruf der Zustimmung (§ 11b Abs 1) -/
 
@@ -487,7 +493,7 @@ example : strafeP12 ⟨2026, 12, 29⟩ .anzeige false false true = .nurAnzeige :
 example : strafeP12 ⟨2014, 12, 31⟩ .arbeitszeit false false false = .nichtModelliert := by decide
 example : strafeP12 ⟨2015, 1, 1⟩ .aufzeichnung false false false = .rahmen 218 2180 := by decide
 
-/-- Der Rahmen ist für alle sechs Übertretungen derselbe. -/
+/-- Der Rahmen ist für alle sechs Übertretungen derselbe. Ausgewiesen: folgt durch Entfalten der Definition (`rfl`). -/
 theorem strafe_unabhaengig_von_der_ziffer (t : Datum) (u v : Uebertretung) (w s o : Bool) :
     strafeP12 t u w s o = strafeP12 t v w s o := rfl
 

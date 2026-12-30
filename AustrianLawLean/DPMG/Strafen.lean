@@ -11,7 +11,7 @@ je Schuldform. Die Beträge stehen in Cent (Geld in ganzen Cent). Für die Schul
 (`nichtNachDiesemGesetz`) und gibt keine Zahl aus.
 
 **Nicht gerechnet:** Ob eine Tat nach anderen Gesetzen (etwa Finanzstrafgesetz) doch geahndet wird, und die Strafbemessung im Einzelfall
-(Geldstrafe „bis zu“ einer Höchstgrenze, keine Mindeststrafe). Die Höchstgrenze ist eine Grenze, kein fester Betrag.
+(Geldstrafe ‚bis zu‘ einer Höchstgrenze, keine Mindeststrafe). Die Höchstgrenze ist eine Grenze, kein fester Betrag.
 
 **Gerichte ahnden nie** die Finanzvergehen nach §§ 29 und 30 (§ 32). § 31 ist eine Finanzordnungswidrigkeit und fällt nicht unter diese
 Regel. Das Modul gibt die Folge nicht als Funktion aus; sie steht im Kopf.
@@ -28,7 +28,7 @@ sind seit dem Inkrafttreten unverändert.
 
 ## Nicht modelliert
 
-* Die Bemessung innerhalb der Höchstgrenze (§ 29 bis 31: „bis zu“, keine Untergrenze) und die Verjährung.
+* Die Bemessung innerhalb der Höchstgrenze (§ 29 bis 31: ‚bis zu‘, keine Untergrenze) und die Verjährung.
 * Die Subsidiarität des § 31 Abs 1 („ohne den Tatbestand des § 29 oder des § 30 zu verwirklichen“): nicht geprüft.
 * Das Finanzstrafgesetz: § 29 FinStrG ist nach § 29 Abs 3 und § 30 Abs 3 nicht anzuwenden; was er regelt, ist nicht gelesen.
 * Strafen nach anderen Gesetzen für dieselbe Tat.

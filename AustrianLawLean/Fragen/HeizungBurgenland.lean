@@ -30,8 +30,10 @@ theorem frueher : einfachImFenster ⟨2027, 6, 15⟩ ⟨2027, 4, 1⟩ = .ja ∧ 
   decide +kernel
 
 /-- **Ihr Heizkessel im Burgenland mit 30 kW überschreitet die Abgaswerte und muss ausgetauscht werden. Kann die Frist länger als
-acht Wochen sein?** Ja, aber nicht von selbst: Zunächst gelten acht Wochen. Kommt es zu einem Bescheid der Behörde, kann sie bis zu
-drei Jahre setzen, wenn Wartung oder Reparatur nicht genügen und die Werte nur mäßig überschritten sind (§ 32 Abs 1 und 5a Bgld. HKG). -/
+acht Wochen sein?** Ja, aber nicht von selbst: Zunächst gelten acht Wochen. Kommt es zu einem Bescheid der Behörde und genügen Wartung
+oder Reparatur nicht, kann sie bis zu drei Jahre setzen, wenn die Emissionsgrenzwerte um höchstens 100 % und die Abgasverluste um höchstens
+20 % überschritten sind oder besondere persönliche Gründe nachgewiesen werden; einen Anspruch darauf haben Sie nicht (§ 32 Abs 1 und 5a
+Bgld. HKG). -/
 theorem erneuern : hoechstfrist ⟨.emissionen, 30000, false, .nein, .ja, 50, 10, .nein, ⟨2027, 1, 4⟩⟩ = .dreiJahre := by decide
 
 /-- **Darf die Behörde Ihre Heizung im Burgenland mitten in der Heizsaison sperren, wenn keine Gefahr droht?** Nein. Solange die

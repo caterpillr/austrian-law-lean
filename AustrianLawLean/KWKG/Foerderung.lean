@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # KWK-Gesetz: Investitionszuschuss, erneuerte Anlagen und Fristen (§§ 2, 5, 11, 13 KWK-Gesetz)
@@ -27,14 +28,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Die Fassungen von §§ 2, 5 und 11 gelten seit 1. 2. 2015, § 13 Abs 4 seit 8. 1. 2021. `verfallenAm` gilt für den
 Beurteilungstag: vor dem 1. 2. 2015 antwortet die Funktion `none`; die Fassung davor ist nicht gelesen. `paragraph7Am`
-antwortet vor dem 8. 1. 2021 mit `none`. Die Hemmung nach den COVID-19-Gesetzen (2020-03-22 bis 2020-04-30,
-COVID-19-VwBG, 1. COVID-19-JuBG) ist nicht geprüft: § 11 Abs 4 ist eine Frist des materiellen Rechts (Inbetriebnahme),
-keine Verfahrensfrist; ein Fristende in diesem Zeitraum ist deshalb als offen zu behandeln und hier nicht entschieden.
+antwortet vor dem 8. 1. 2021 mit `none`. Die COVID-19-Gesetze 2020 zur Hemmung von Fristen: § 11 Abs 4 verlangt die
+Inbetriebnahme einer Anlage, keine Verfahrenshandlung vor Behörde oder Gericht. Eine Hemmung dafür ist nicht geprüft und
+nicht modelliert; `verfallen` rechnet ohne sie.
 
 ## Rechtsprechung
 
 Keine. Suche im RIS nach dem Gesetzestitel (Vwgh, Lvwg, Vfgh, Rechtssätze aller Gerichte) sowie nach § 5, § 8 und § 11
-ohne Treffer; Entscheidungstexte für Vwgh ohne Treffer (Stand 30. 12. 2026, `state/topics/energie-bund-1/INDEX.md`).
+ohne Treffer; Entscheidungstexte für Vwgh ohne Treffer (Stand 30. 12. 2026).
 
 ## Befunde
 
@@ -45,16 +46,16 @@ ohne Treffer; Entscheidungstexte für Vwgh ohne Treffer (Stand 30. 12. 2026, `st
   nach § 7 in der Fassung von 2009. Für alle anderen sagt § 11 Abs 4 nichts: `none` (nicht geregelt), nicht `nein`.
 * **Vier Jahre eingehalten ist sicher nicht verfallen (`verfallen_nicht_bis_vier_jahre`):** Bis zum Jahrestag `nein`.
   Danach hängt es an Verlängerung und Verschiebung: Der Jahrestag kann auf einen Samstag, Sonntag oder Feiertag fallen,
-  und § 903 ABGB könnte das Ende verschieben (Eingabe `verschiebung` in Tagen). Innerhalb dieses Spielraums bleibt es
-  `offen`, danach `ja` (`kwk_beispiel_verschiebung`).
-* **Die Verlängerung ist eine Wertung:** „besonders berücksichtigungswürdige Gründe“ sind ein Ermessen der
-  Abwicklungsstelle; das Modell nimmt sie als Eingabe mit dem Wert `offen` an, nie als `ja`.
+  und § 903 ABGB könnte das Ende verschieben. Bis zum nächsten Werktag (`Grundlagen.Fristende`, Kalender der Feiertage)
+  bleibt es `offen`, danach `ja` (`kwk_beispiel_verschiebung`).
+* **Die Verlängerung ist eine Eingabe:** Die Frist „kann“ verlängert werden. `verl = ja` heißt, dass die
+  Abwicklungsstelle tatsächlich verlängert hat; das Vorliegen „besonders berücksichtigungswürdiger Gründe“ allein genügt nicht.
 * **Erneuert nur bei mindestens halber Neuinvestition (`erneuert50_grenze`):** Genau 50 % genügen; ganzzahlig:
   Neuinvestition ≤ 2 · Erneuerung. Mehr Erneuerungskosten machen die Anlage nie weniger erneuert (`erneuert50_monoton`).
 
 **Annahmen:** (1) Die Zusicherung ist das Datum, mit dem der Bundesminister sie erteilt hat (Eingabe). (2) Der Jahrestag
-ist das Fristende (`Datum.plusJahre`). (3) Der spätestmögliche Endtag nach einer Verschiebung ist Eingabe in Tagen; das
-Modell kennt keinen Feiertagskalender. (4) Kosten in Cent; Erneuerung und Neuinvestition ohne Grundstückskosten.
+ist das Fristende (`Datum.plusJahre`). (3) Ob sich ein Ende am freien Tag verschiebt, ist als Lesart offen: Zwischen Jahrestag
+und nächstem Werktag antwortet das Modell `offen`. (4) Kosten in Cent; Erneuerung und Neuinvestition ohne Grundstückskosten.
 (5) Lesart zu § 2: Die Eingabe `neu` gilt für neue und erneuerte Anlagen (§ 5 Abs 1 Z 6 und Z 8); bestehende Anlagen
 ohne Erneuerung sind nicht gefördert (`neu = nein`). Das folgt nicht aus dem Wortlaut von § 2 allein, sondern aus § 4
 (Erneuerung) und § 8 Abs 1 („bestehender, neuer oder erneuerter“); deshalb ist es eine Lesart.
@@ -83,17 +84,21 @@ namespace AustrianLawLean.KWKG.Foerderung
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- § 5 Abs 1 Z 8: erneuerte Anlage, wenn die Kosten der Erneuerung mindestens die Hälfte der Neuinvestition betragen
-    (ganzzahlig: Neuinvestition ≤ 2 · Erneuerung; Beträge in Cent). Die Neuinvestition ist größer als null (Eingabe). -/
+/-- Kostenschwelle des § 5 Abs 1 Z 8: Die Kosten der Erneuerung betragen mindestens die Hälfte der Neuinvestition
+    (ganzzahlig: Neuinvestition ≤ 2 · Erneuerung; Beträge in Cent; ohne Neuinvestition `false`). Notwendig, nicht
+    hinreichend: Der Baubeginn nach der KWK-Novelle 2014 gehört nicht zu dieser Funktion. -/
 def erneuert50 (erneuerungCent neuinvestCent : Nat) : Bool :=
-  neuinvestCent ≤ 2 * erneuerungCent
+  decide (0 < neuinvestCent) && decide (neuinvestCent ≤ 2 * erneuerungCent)
+
+/-- Das späteste mögliche Ende, wenn sich ein Jahrestag am freien Tag verschiebt (Wochenende, Feiertag, Karfreitag). -/
+def spaetestesEnde (jahrestag : Datum) : AustrianLawLean.AVG.Fristen.Tag :=
+  (Fristende.Regel.zivilrecht.ende Fristende.argKalender jahrestag.toTag).spaet
 
 /-- § 11 Abs 4 für eine Zusicherung. `unter2009`: Eingabe, ob die Zusicherung nach § 7 Fassung BGBl. I Nr. 13/2009
     erteilt wurde. `nein`: die Regel gilt nicht, `none` (nicht geregelt). Sonst `nein` (nicht verfallen), `ja`
     (verfallen) oder `offen`. Ein Ende am Jahrestag selbst oder davor ist `nein`. Mit Verlängerung (`verl = ja`) gilt
-    das Ende nach sechs Jahren, ohne Verlängerung nach vier. `verschiebung` (Tage, Eingabe) ist das Spiel für § 903 ABGB:
-    innerhalb davon `offen`. -/
-def verfallen (zusicherung inbetrieb : Datum) (verl unter2009 : Wertung) (verschiebung : Nat) : Option Wertung :=
+    das Ende nach sechs Jahren, ohne Verlängerung nach vier. Vom Jahrestag bis zum nächsten Werktag `offen`. -/
+def verfallen (zusicherung inbetrieb : Datum) (verl unter2009 : Wertung) : Option Wertung :=
   let e4 := zusicherung.plusJahre 4
   let e6 := zusicherung.plusJahre 6
   let r : Wertung :=
@@ -101,14 +106,13 @@ def verfallen (zusicherung inbetrieb : Datum) (verl unter2009 : Wertung) (versch
     else match verl with
       | .ja =>
         if Datum.le inbetrieb e6 then .nein
-        else if Datum.le inbetrieb (e6.plusTage verschiebung) then .offen
+        else if inbetrieb.toTag ≤ spaetestesEnde e6 then .offen
         else .ja
       | .nein =>
-        if Datum.le inbetrieb (e4.plusTage verschiebung) then .offen
+        if inbetrieb.toTag ≤ spaetestesEnde e4 then .offen
         else .ja
       | .offen =>
-        if Datum.le inbetrieb (e4.plusTage verschiebung) then .offen
-        else if Datum.le inbetrieb (e6.plusTage verschiebung) then .offen
+        if inbetrieb.toTag ≤ spaetestesEnde e6 then .offen
         else .ja
   match unter2009 with
   | .nein => none
@@ -119,10 +123,10 @@ def verfallen (zusicherung inbetrieb : Datum) (verl unter2009 : Wertung) (versch
 def geltungsbeginn : Datum := ⟨2015, 2, 1⟩
 
 /-- Die Fassung von § 11 Abs 4 gilt für den Beurteilungstag `beurteilung` ab 1. 2. 2015; davor `none`. -/
-def verfallenAm (beurteilung zusicherung inbetrieb : Datum) (verl unter2009 : Wertung) (verschiebung : Nat) :
+def verfallenAm (beurteilung zusicherung inbetrieb : Datum) (verl unter2009 : Wertung) :
     Option (Option Wertung) :=
   if beurteilung.lt geltungsbeginn then none
-  else some (verfallen zusicherung inbetrieb verl unter2009 verschiebung)
+  else some (verfallen zusicherung inbetrieb verl unter2009)
 
 /-- § 13 Abs 4: auf Förderungen, die bis zum 31. 12. 2020 gewährt wurden, bleibt § 7 (alte Fassung) anwendbar. -/
 def paragraph7 (gewaehrt : Datum) : Wertung :=
@@ -134,51 +138,54 @@ def paragraph7Am (s : Datum) (gewaehrt : Datum) : Option Wertung :=
 
 /-- § 2 mit § 5 Abs 1 Z 8 (`neu`: neue oder erneuerte Anlage), § 8 (`effizienz`) und der Nichtförderung
     (`anderweitig` ja: ganz anderweitig gefördert). Alle drei müssen gelten. Sagt nichts zu § 7 (siehe
-    `rahmenFuerGewaehrung`). -/
+    `rahmenFuerGewaehrung`). `ja` heißt nur: Diese notwendigen Voraussetzungen (§ 8 Abs 1: „nur zulässig, wenn“) stehen
+    nicht entgegen; die weiteren Voraussetzungen des außer Kraft getretenen § 7 sind nicht modelliert. -/
 def rahmen (neu effizienz anderweitig : Wertung) : Wertung :=
   Wertung.und (Wertung.und neu effizienz) (Wertung.nicht anderweitig)
 
 /-- Der Rahmen für eine am Tag `gewaehrt` bewilligte Förderung: nach dem 31. 12. 2020 `nein` (§ 7 außer Kraft),
-    sonst `rahmen`. -/
+    sonst `rahmen`. Vor dem 1. 2. 2015 ist die Fassung nicht gelesen: `offen`. -/
 def rahmenFuerGewaehrung (gewaehrt : Datum) (neu effizienz anderweitig : Wertung) : Wertung :=
-  Wertung.und (paragraph7 gewaehrt) (rahmen neu effizienz anderweitig)
+  if gewaehrt.lt geltungsbeginn then .offen
+  else Wertung.und (paragraph7 gewaehrt) (rahmen neu effizienz anderweitig)
 
 theorem erneuert50_grenze :
-    erneuert50 50 100 = true ∧ erneuert50 4999 10000 = false ∧ erneuert50 5000 10000 = true := by
+    erneuert50 50 100 = true ∧ erneuert50 4999 10000 = false ∧ erneuert50 5000 10000 = true ∧
+    erneuert50 0 0 = false := by
   decide
 
 theorem erneuert50_monoton (e e' n : Nat) (h : e ≤ e') (hn : erneuert50 e n = true) :
     erneuert50 e' n = true := by
-  simp only [erneuert50, decide_eq_true_eq] at hn ⊢
+  simp only [erneuert50, Bool.and_eq_true, decide_eq_true_eq] at hn ⊢
   omega
 
 /-- Geht die Anlage bis zum Jahrestag in Betrieb, ist die Zusicherung nicht verfallen; die Verlängerung und die
     Verschiebung spielen dann keine Rolle. -/
-theorem verfallen_nicht_bis_vier_jahre (z inb : Datum) (verl unter2009 : Wertung) (v : Nat)
+theorem verfallen_nicht_bis_vier_jahre (z inb : Datum) (verl unter2009 : Wertung)
     (h : Datum.le inb (z.plusJahre 4) = true) :
-    verfallen z inb verl unter2009 v = if unter2009 = .nein then none else some .nein := by
+    verfallen z inb verl unter2009 = if unter2009 = .nein then none else some .nein := by
   cases unter2009 <;> simp [verfallen, h]
 
-/-- Beispiel Verschiebung: Zusicherung am 1. 3. 2010, Jahrestag 1. 3. 2014 (ein Samstag), Verschiebung 2 Tage (Eingabe).
-    Am Jahrestag `nein`; am Sonntag und am Montag (Ende der Verschiebung) `offen`; ab 4. 3. 2014 `ja`
+/-- Beispiel Verschiebung: Zusicherung am 1. 3. 2010, Jahrestag 1. 3. 2014 (ein Samstag).
+    Am Jahrestag `nein`; am Sonntag und am Montag (nächster Werktag) `offen`; ab 4. 3. 2014 `ja`
     (Zusicherung nach der Fassung 2009, keine Verlängerung). -/
 theorem kwk_beispiel_verschiebung :
-    verfallen ⟨2010, 3, 1⟩ ⟨2014, 3, 1⟩ .nein .ja 2 = some .nein ∧
-    verfallen ⟨2010, 3, 1⟩ ⟨2014, 3, 2⟩ .nein .ja 2 = some .offen ∧
-    verfallen ⟨2010, 3, 1⟩ ⟨2014, 3, 3⟩ .nein .ja 2 = some .offen ∧
-    verfallen ⟨2010, 3, 1⟩ ⟨2014, 3, 4⟩ .nein .ja 2 = some .ja := by
+    verfallen ⟨2010, 3, 1⟩ ⟨2014, 3, 1⟩ .nein .ja = some .nein ∧
+    verfallen ⟨2010, 3, 1⟩ ⟨2014, 3, 2⟩ .nein .ja = some .offen ∧
+    verfallen ⟨2010, 3, 1⟩ ⟨2014, 3, 3⟩ .nein .ja = some .offen ∧
+    verfallen ⟨2010, 3, 1⟩ ⟨2014, 3, 4⟩ .nein .ja = some .ja := by
   decide
 
 /-- Verlängerung um zwei Jahre (Eingabe `ja`): bis zum Jahrestag nach sechs Jahren (1. 3. 2016 nach 2010) `nein`. -/
 theorem kwk_beispiel_verlaengerung :
-    verfallen ⟨2010, 3, 1⟩ ⟨2015, 1, 1⟩ .ja .ja 0 = some .nein ∧
-    verfallen ⟨2010, 3, 1⟩ ⟨2016, 3, 1⟩ .ja .ja 0 = some .nein ∧
-    verfallen ⟨2010, 3, 1⟩ ⟨2016, 3, 2⟩ .ja .ja 0 = some .ja := by
+    verfallen ⟨2010, 3, 1⟩ ⟨2015, 1, 1⟩ .ja .ja = some .nein ∧
+    verfallen ⟨2010, 3, 1⟩ ⟨2016, 3, 1⟩ .ja .ja = some .nein ∧
+    verfallen ⟨2010, 3, 1⟩ ⟨2016, 3, 2⟩ .ja .ja = some .ja := by
   decide
 
 /-- Zusicherung nicht nach der Fassung 2009: keine Regel, `none` (nicht geregelt), auch bei spätem Betrieb. -/
 theorem kwk_beispiel_nicht_geregelt :
-    verfallen ⟨2016, 3, 1⟩ ⟨2030, 1, 1⟩ .nein .nein 0 = none := by
+    verfallen ⟨2016, 3, 1⟩ ⟨2030, 1, 1⟩ .nein .nein = none := by
   decide
 
 theorem kwk_beispiel_paragraph7 :
@@ -193,6 +200,7 @@ theorem rahmen_nein_schlaegt_offen :
 
 /-- Nach dem 31. 12. 2020 gibt es keinen Zuschuss mehr, auch bei sonst erfüllten Voraussetzungen. -/
 theorem kwk_beispiel_nach_2020 :
+    rahmenFuerGewaehrung ⟨2000, 1, 1⟩ .ja .ja .nein = .offen ∧
     rahmenFuerGewaehrung ⟨2026, 12, 30⟩ .ja .ja .nein = .nein ∧
     rahmenFuerGewaehrung ⟨2020, 6, 1⟩ .ja .ja .nein = .ja := by
   decide

@@ -29,6 +29,7 @@ Am 30. Dezember 2026 abgefragt wie im Modul `Ueberpruefung`, dazu `ris.py judika
 ## Wortlautfragen ohne eigenen Rechtssatz
 
 **Nicht als Spannung geführt:**
+* **Beginn der Frist für andere Mängel.** § 32 Abs 2 nennt nur ‚eine acht Wochen nicht überschreitende Frist‘, keinen Beginn; ‚ab dem Zeitpunkt der Feststellung‘ steht in Abs 1. Das Modell rechnet als **Lesart** auch bei Abs 2 ab der Feststellung: Eine erst später gesetzte Frist, die nach dem 56. Tag endet, gilt dann als unzulässig, obwohl der Wortlaut des Abs 2 auch eine Zählung ab der Setzung trägt.
 * **Fristen an freien Tagen.** Ob die acht und zwölf Wochen an einem freien Tag rücken, sagt das Gesetz nicht: bis zum rechnerischen Tag `ja`, nach dem verschobenen `nein`, dazwischen `offen`.
 * **Verweigerung ohne gesetzte Frist.** § 32 Abs 4 Z 1 (Aufforderung binnen bis zu acht Wochen) und Z 3 (Verständigung der Behörde ohne Frist) treffen beide zu; welcher Schritt gilt, bleibt `offen`.
 * **Abs 5b nennt nur die Emissionsgrenzwerte.** Sind bei einer Anlage ab 100 kW nur die Abgasverluste überschritten, sagt das Modell `offen`.
@@ -86,7 +87,8 @@ inductive Sanierung where
   deriving DecidableEq, Repr
 
 /-- § 32 Abs 1, 2 und 5b: Welche Frist hat die Betreiberin oder der Betreiber? `brennW` ist die Brennstoffwärmeleistung in Watt,
-`bhkw` sagt, ob es ein Blockheizkraftwerk ist. Acht Wochen sind 56 Tage. -/
+`bhkw` sagt, ob es ein Blockheizkraftwerk ist. Acht Wochen sind 56 Tage. Dass auch die Frist für andere Mängel (Abs 2) ab der Feststellung
+läuft, ist eine **Lesart** (siehe Wortlautfragen). -/
 def sanierungsfrist (m : Mangel) (brennW : Nat) (bhkw : Bool) (festgestellt : Datum) : Sanierung :=
   if Datum.lt festgestellt stichtag2021 then .offen
   else match m with
@@ -94,6 +96,9 @@ def sanierungsfrist (m : Mangel) (brennW : Nat) (bhkw : Bool) (festgestellt : Da
     | .nurAbgasverlust => if 100000 ≤ brennW then .offen else .hoechstensBis (festgestellt.plusTage 56)
     | .sonstiger => if bhkw || decide (brennW < 1000000) then .hoechstensBis (festgestellt.plusTage 56)
       else if brennW < 50000000 then .angemesseneFrist else .nichtGeregelt
+
+/-- Die Lesart zu Abs 2 am Beispiel: Feststellung am 4. Jänner 2027, eine Frist bis 2. März gilt als unzulässig (ab Feststellung gezählt). -/
+example : sanierungsfrist .sonstiger 20000 false ⟨2027, 1, 4⟩ = .hoechstensBis ⟨2027, 3, 1⟩ := by decide +kernel
 
 /-- Ist die Frist, die die oder der Prüfberechtigte setzt, zulässig? Höchstens 56 Tage ab Feststellung, bei den in Abs 1 und 2
 erfassten Fällen (Abs 1 Satz 1, Abs 2). `none`, wo keine feste Höchstfrist gilt. -/

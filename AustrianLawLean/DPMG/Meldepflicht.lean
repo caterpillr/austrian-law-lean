@@ -11,7 +11,7 @@ Außerdem sagt es für § 14 Abs 1, ob die Meldepflicht an den Tatsachen scheite
 zustande gekommen, Vergütung nicht bezahlt).
 
 **Eingaben** sind Tatsachen (Pflichtfelder ohne Voreinstellung) und eine Wertung für die Börsennotierung (Z 2), deren Begriffe das Gesetz nicht
-festlegt. Die Zahlen sind ganze Zahlen und Cent (`vergutungCent`).
+festlegt. Die Zahlen sind ganze Zahlen und Cent (`vergutungCent`, `vergutungWarenCent`).
 
 **Lesart Z 3:** „mehr als 2 000 relevante Tätigkeiten … im Zusammenhang mit einer inserierten Immobilieneinheit“ wird je Einheit
 gezählt (Feld `taetigkeitenJeEinheit`); der Text sagt nicht eindeutig, ob die Zahl über alle Einheiten zusammen gilt. Hier steht die
@@ -26,8 +26,10 @@ Die Freistellung und die Meldepflicht gelten für Meldezeiträume ab 2023 (§ 35
 
 Die Fassung seit 1. 1. 2023 (§ 35 Abs 1) gilt für § 5 und § 14 unverändert; `meldepflichtigFuer` gibt für Meldezeiträume vor 2023 `none` aus.
 
-**Lesart Z 4 (offen):** Ob Z 4 nur den Verkauf von Waren betrifft, sagt der Wortlaut nicht. Das Modul folgt dem Wortlaut (Summe aller
-Vergütungen); das ist eine Frage für die Auslegung, nicht entschieden.
+**Z 4 (offene Lesarten):** Nur die Zahl ist ausdrücklich auf den Verkauf von Waren beschränkt. Ob der „Gesamtbetrag der … Vergütung“ nur die
+Verkäufe oder alle relevanten Tätigkeiten zählt und ob Z 4 ganz ohne Verkauf greift, sagt der Wortlaut nicht. Wo die Lesarten verschieden
+ausgehen, ist das Ergebnis `offen` (`kleinAusnahme`). Nicht als Lesart geführt: dass ein Anbieter ohne Verkauf schon wegen 0 Euro aus Verkäufen
+trotz höherer anderer Vergütung frei wäre.
 
 ## Nicht modelliert
 
@@ -64,6 +66,8 @@ structure AnbieterLage where
   /-- § 5 Abs 4 Z 4: Gesamtbetrag der gezahlten oder gutgeschriebenen Vergütung im Meldezeitraum, in Cent (nach § 3 Abs 3 abzüglich der
       einbehaltenen Gebühren, Provisionen und Steuern). -/
   vergutungCent : Nat
+  /-- Der Teil von `vergutungCent`, der aus dem Verkauf von Waren (§ 3 Abs 1 Z 3) stammt, in Cent. -/
+  vergutungWarenCent : Nat
   /-- § 5 Abs 2: im Meldezeitraum aktiv (eine relevante Tätigkeit ausgeübt oder eine Vergütung gezahlt oder gutgeschrieben). -/
   aktiv : Bool
 
@@ -71,19 +75,20 @@ structure AnbieterLage where
 def immobilienAusnahme (a : AnbieterLage) : Bool := decide (2000 < a.taetigkeitenJeEinheit)
 
 /-- § 5 Abs 4 Z 4: weniger als 30 relevante Tätigkeiten nach § 3 Abs 1 Z 3 **und** höchstens 2 000 Euro (200 000 Cent) Gesamtbetrag der
-    Vergütung. Beide Bedingungen gelten zusammen (das Wort „und“ im Gesetz).
-    **Lesart:** „Gesamtbetrag der … Vergütung“ wird wörtlich als Summe aller Vergütungen des Anbieters gelesen. Der Wortlaut sagt nicht, ob Z 4
-    nur für den Verkauf von Waren gilt. Nach dieser Lesart ist ein Vermieter ohne Verkauf (0 Tätigkeiten, bis 2 000 Euro) freigestellt. Ob das
-    so gemeint ist, ist offen (siehe Kopf). -/
-def kleinAusnahme (a : AnbieterLage) : Bool :=
-  decide (a.warenTaetigkeiten < 30) && decide (a.vergutungCent ≤ 200000)
+    Vergütung. Ab 30 Verkäufen `nein`. Gesamtbetrag bis 2 000 Euro: `ja`, ohne jeden Verkauf `offen`. Gesamtbetrag über 2 000 Euro: `offen`,
+    wenn es Verkäufe gibt und die Vergütung aus ihnen höchstens 2 000 Euro beträgt (Lesartenfrage, siehe Kopf), sonst `nein`. -/
+def kleinAusnahme (a : AnbieterLage) : Wertung.Wertung :=
+  if 30 ≤ a.warenTaetigkeiten then .nein
+  else if a.vergutungCent ≤ 200000 then (if a.warenTaetigkeiten = 0 then .offen else .ja)
+  else if 0 < a.warenTaetigkeiten ∧ a.vergutungWarenCent ≤ 200000 then .offen
+  else .nein
 
-/-- § 5 Abs 4: freigestellt ist, wer eine der vier Nummern erfüllt. `ja`, sobald eine Nummer feststeht; `nein`, wenn Z 2 verneint und
-    die Tatsachen keine Ausnahme tragen; sonst `offen` (nur Z 2 ist offen). -/
+/-- § 5 Abs 4: freigestellt ist, wer eine der vier Nummern erfüllt. `ja`, sobald eine Nummer feststeht; `nein`, wenn keine greifen kann;
+    sonst `offen` (Z 2 oder Z 4 offen). -/
 def freigestelltW (a : AnbieterLage) : Wertung.Wertung :=
   oder (ofBool a.staatlich)
     (oder (und (ofBool a.rechtstraeger) a.boerse)
-      (ofBool ((a.rechtstraeger && immobilienAusnahme a) || kleinAusnahme a)))
+      (oder (ofBool (a.rechtstraeger && immobilienAusnahme a)) (kleinAusnahme a)))
 
 /-- § 5 Abs 3: meldepflichtig ist, wer aktiv und nicht freigestellt ist. -/
 def meldepflichtigW (a : AnbieterLage) : Wertung.Wertung :=
@@ -122,7 +127,7 @@ set_option linter.unusedSimpArgs false in
     dann meldepflichtig, wenn er aktiv ist. Das ist der Umkehrschluss aus der Definition in § 5 Abs 4 (‚freigestellt ist jeder Anbieter, bei dem eine der Nummern erfüllt ist‘) und
     gilt nur, weil alle Nummern als Tatsachen feststehen. -/
 theorem ohne_ausnahme_meldepflichtig (a : AnbieterLage) (h1 : a.staatlich = false) (h2 : a.boerse = Wertung.Wertung.nein)
-    (h3 : immobilienAusnahme a = false) (h4 : kleinAusnahme a = false) (h5 : a.aktiv = true) :
+    (h3 : immobilienAusnahme a = false) (h4 : kleinAusnahme a = Wertung.Wertung.nein) (h5 : a.aktiv = true) :
     meldepflichtigW a = Wertung.Wertung.ja := by
   unfold meldepflichtigW freigestelltW
   cases hr : a.rechtstraeger <;> simp [h1, h2, h3, h4, h5, hr, ofBool, oder, und, nicht]
@@ -130,7 +135,7 @@ theorem ohne_ausnahme_meldepflichtig (a : AnbieterLage) (h1 : a.staatlich = fals
 /-- Ein Muster für Beispiele: ein Rechtsträger ohne Börsennotierung, aktiv, mit den genannten Zahlen. -/
 def beispielAnbieter (waren cent je : Nat) : AnbieterLage :=
   { staatlich := false, rechtstraeger := true, boerse := .nein, taetigkeitenJeEinheit := je, warenTaetigkeiten := waren,
-    vergutungCent := cent, aktiv := true }
+    vergutungCent := cent, vergutungWarenCent := if waren = 0 then 0 else cent, aktiv := true }
 
 /-- **Beispiel:** Verkauf von 29 Waren für 2 000 Euro (200 000 Cent): Nummer 4 greift, also ist der Anbieter freigestellt. -/
 
@@ -150,8 +155,9 @@ example : freigestelltW (beispielAnbieter 30 200001 2001) = Wertung.Wertung.ja :
 /-- **Beispiel (natürliche Person):** Z 3 gilt nur für Rechtsträger: 2 001 Vermietungen einer Einheit machen eine natürliche Person nicht frei. -/
 example : freigestelltW { beispielAnbieter 30 200001 2001 with rechtstraeger := false } = Wertung.Wertung.nein := by decide
 
-/-- **Beispiel (Lesart Z 4):** ein Vermieter ohne Verkauf mit 1 500 Euro ist nach dem Wortlaut von Z 4 freigestellt (siehe Lesart). -/
-example : freigestelltW { beispielAnbieter 0 150000 0 with rechtstraeger := false } = Wertung.Wertung.ja := by decide
+/-- **Beispiel (Z 4 offen):** ein Vermieter ohne Verkauf mit 1 500 Euro; ein Verkauf zu 50 Euro neben 5 000 Euro aus Dienstleistungen. -/
+example : freigestelltW { beispielAnbieter 0 150000 0 with rechtstraeger := false } = Wertung.Wertung.offen := by decide
+example : freigestelltW { beispielAnbieter 1 505000 0 with vergutungWarenCent := 5000 } = Wertung.Wertung.offen := by decide
 
 /-- **Beispiel (Börse offen):** Ohne Tatsache zu Z 2 bleibt die Freistellung offen, wenn Z 3 und Z 4 nicht greifen. -/
 example : freigestelltW { beispielAnbieter 30 200001 0 with boerse := .offen } = Wertung.Wertung.offen := by decide

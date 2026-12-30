@@ -15,15 +15,15 @@ namespace AustrianLawLean.Fragen.ArbeitBesondereBerufeAusbau
 open AustrianLawLean
 
 /-- **Frage:** Sie arbeiten in Österreich in einem privaten Spital und haben an einem Tag achteinhalb Stunden gearbeitet, bei gewöhnlicher Verteilung der Woche. Sind die letzten 30 Minuten Überstunden?
-    **Antwort:** Ja, wenn kein Kollektivvertrag oder keine Betriebsvereinbarung etwas anderes regelt: Überstunden beginnen über acht Stunden am Tag, bei anderer Verteilung der Woche über neun (§ 5 Abs 1 KA-AZG). -/
+    **Antwort:** Ja, wenn kein Kollektivvertrag etwas anderes regelt (oder eine Betriebsvereinbarung, wo kein Kollektivvertrag möglich ist): Überstunden beginnen über acht Stunden am Tag, bei anderer Verteilung der Woche über neun (§ 5 Abs 1 KA-AZG). -/
 example : KAAZG.ueberstunde ⟨2026, 12, 29⟩ false false false 510 510 = some true := by decide
 
 /-- **Frage:** Sie arbeiten in Österreich in einem Spital und stehen in einem Dienstverhältnis zum Land. Bekommen Sie für Überstunden den Zuschlag von 50 Prozent nach dem Krankenanstalten-Arbeitszeitgesetz?
     **Antwort:** Nein, diese Regeln gelten nicht für Bedienstete einer Gebietskörperschaft. Ob Sie einen Zuschlag bekommen, steht im Dienstrecht (§ 5 Abs 5 KA-AZG). -/
 example : KAAZG.ueberstunde ⟨2026, 12, 29⟩ true false false 600 600 = none := by decide
 
-/-- **Frage:** Sie arbeiten in Österreich regelmäßig oder in mindestens 30 Nächten im Jahr im Nachtdienst eines Krankenhauses und sind gerade 50 geworden. Wie oft haben Sie Anspruch auf die Gesundheitsuntersuchung?
-    **Antwort:** Ja, jedes Jahr, denn ab dem 50. Geburtstag oder nach zehn Jahren Nachtarbeit sind die Abstände ein Jahr statt zwei (§ 5b Abs 1 KA-AZG). -/
+/-- **Frage:** Sie arbeiten in Österreich regelmäßig oder in mindestens 30 Nächten im Jahr im Nachtdienst eines Krankenhauses und sind gerade 50 geworden. Haben Sie jetzt jedes Jahr Anspruch auf die Gesundheitsuntersuchung?
+    **Antwort:** Ja, denn ab dem 50. Geburtstag oder nach zehn Jahren Nachtarbeit sind die Abstände ein Jahr statt zwei (§ 5b Abs 1 KA-AZG). -/
 example : KAAZG.untersuchungsAbstandJahre ⟨1976, 12, 30⟩ ⟨2024, 3, 1⟩ ⟨2026, 12, 30⟩ = some 1 := by decide
 
 /-- **Frage:** Sie arbeiten in einem österreichischen Spital und haben 2026 Ihr Einverständnis zu längeren Wochen gegeben. Sie widerrufen es am 3. Jänner 2027 schriftlich; der nächste Durchrechnungszeitraum beginnt am 1. März 2027. Gilt der Widerruf schon für diesen Zeitraum?
@@ -34,8 +34,8 @@ example : KAAZG.widerrufWirksam true ⟨2027, 1, 3⟩ ⟨2027, 3, 1⟩ = .ja := 
     **Antwort:** Nein. Überschreitungen, die aus der regulären Dienstplanung kommen, sind kein solcher Fall (§ 8 Abs 1 KA-AZG). -/
 example : KAAZG.aussergewoehnlich true true true .ja .ja .nein = .nein := by decide
 
-/-- **Frage:** Eine private Klinik in Österreich lässt Sie 2026 ohne Grund zu lange arbeiten. Was droht dem Dienstgeber beim ersten Mal?
-    **Antwort:** Ja, es droht eine Geldstrafe von 218 bis 2 180 Euro, im Wiederholungsfall von 360 bis 3 600 Euro, wenn keine andere Vorschrift strenger straft (§ 12 Abs 1 KA-AZG). -/
+/-- **Frage:** Eine private Klinik in Österreich lässt Sie 2026 ohne Grund zu lange arbeiten. Kann der Dienstgeber dafür bestraft werden?
+    **Antwort:** Ja, beim ersten Mal mit einer Geldstrafe von 218 bis 2 180 Euro, im Wiederholungsfall von 360 bis 3 600 Euro, wenn keine andere Vorschrift strenger straft (§ 12 Abs 1 KA-AZG). -/
 example : KAAZG.strafeP12 ⟨2026, 12, 29⟩ .arbeitszeit false false false = .rahmen 218 2180 := by decide
 
 /-- **Frage:** Sie arbeiten in einer österreichischen Bäckerei und haben eine Überstunde bei 15 Euro Stundenlohn. Genügen 7 Euro Zuschlag?

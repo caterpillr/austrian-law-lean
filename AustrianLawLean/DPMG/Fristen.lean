@@ -10,7 +10,7 @@ Fassung: RIS, geltende Fassung am 30. Dezember 2026. Die hier gerechneten Paragr
 § 14 `NOR40246133`, § 16 `NOR40246135`, § 22 `NOR40246141`) stehen seit 1. 1. 2023 unverändert. Das Gesetz ist die Umsetzung der
 Richtlinie (EU) 2021/514 (§ 1 Abs 1).
 
-Das Modul rechnet **bis wann** ein Plattformbetreiber sich registrieren muss (§ 7 Abs 1), bis wann eine Änderung zu melden ist
+Das Modul rechnet **bis wann** ein Plattformbetreiber sich registrieren muss (§ 7 Abs 1; nur Betreiber nach § 4 Abs 4 Z 2, die sich im Inland registrieren), bis wann eine Änderung zu melden ist
 (§ 8 Abs 2), bis wann die Meldung eines Meldezeitraums beim Finanzamt eingehen muss (§ 14 Abs 3), bis wann der Nachweis einer
 Befreiung kommt (§ 16 Abs 1) und bis wann die Sorgfaltspflichten abgeschlossen sind (§ 22).
 
@@ -68,7 +68,8 @@ def monatsfrist (ab : Datum) : Datum := Datum.plusMonate ab 1
 
 /-! ## § 7 Abs 1 und § 8 Abs 2: Registrierung und Änderung -/
 
-/-- § 7 Abs 1 Satz 1: rechnerischer letzter Tag der Registrierung für einen Plattformbetreiber, dessen Tätigkeit am `aufnahme` begann.
+/-- § 7 Abs 1 Satz 2: rechnerischer letzter Tag der Registrierung für einen Plattformbetreiber nach § 4 Abs 4 Z 2, der sich im Inland
+    registriert (beides vorausgesetzt) und dessen Tätigkeit am `aufnahme` begann.
     Bis einschließlich 31. 12. 2022 gilt der 31. 1. 2023; bei einer Aufnahme nach dem 31. 12. 2022 ein Monat ab der Aufnahme. -/
 def registrierungRechnerisch (aufnahme : Datum) : Datum :=
   if Datum.le aufnahme (dat 2022 12 31) then dat 2023 1 31 else monatsfrist aufnahme
@@ -125,7 +126,7 @@ def sorgfaltRechnerisch (beginnJahr zeitraum : Nat) (bestand : Bool) : Datum :=
 /-- Das Ende der Frist für die Verfahren nach §§ 17, 18 Abs 2 und 3, 19 bis 21 (§ 22). Für die Erhebung nach § 18 Abs 1 `bestand := false`
     eingeben: sie bleibt beim 31. 12. des ersten Meldezeitraums. `none` für Meldezeiträume vor 2023 und vor dem Beginn. -/
 def sorgfaltEnde (beginnJahr zeitraum : Nat) (bestand : Bool) : Option Ende :=
-  if decide (2023 ≤ zeitraum && beginnJahr ≤ zeitraum) then endeBao108 (sorgfaltRechnerisch beginnJahr zeitraum bestand) else none
+  if decide (2023 ≤ beginnJahr && 2023 ≤ zeitraum && beginnJahr ≤ zeitraum) then endeBao108 (sorgfaltRechnerisch beginnJahr zeitraum bestand) else none
 
 /-! ## Sätze und Beispiele -/
 
@@ -171,6 +172,9 @@ example : sorgfaltJahr 2023 2025 true = 2025 := rfl
 
 /-- **Beispiel:** Der 31. 12. 2028 ist ein Sonntag; die Frist endet am Dienstag, 2. 1. 2029 (1. 1. ist Feiertag). -/
 example : sorgfaltEnde 2023 2028 false = some (Ende.am (dat 2029 1 2).toTag) := by decide
+
+/-- **Beispiel:** Ein Beginn vor 2023 ist unmöglich: `none`. -/
+example : sorgfaltEnde 2020 2023 true = none := by decide
 
 /-- **Satz:** Für Meldezeiträume ab dem dritten eines Bestandsanbieters ist die Frist der 31. 12. des Meldezeitraums (Abs 1), ganz gleich,
     ob der Anbieter am Stichtag bereits registriert war. -/

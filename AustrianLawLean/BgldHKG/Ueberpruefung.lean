@@ -101,9 +101,10 @@ def umfassendIntervall (brennW : Nat) (am : Datum) : Option (Option Nat) :=
 
 /-- § 28 Abs 1 Z 1: spätestens vier Wochen nach Inbetriebnahme ist statt der einfachen eine umfassende Überprüfung erforderlich für
 Feuerungsanlagen bis 400 kW mit nicht standardisierten biogenen Brennstoffen (`biogenNichtStandard`), Feuerungsanlagen über 400 kW
-und Blockheizkraftwerke. -/
+und Blockheizkraftwerke. Einzelraumheizgeräte: `none`; § 26 regelt ihre Erstprüfung eigens (Abs 2, ohne Emissionsmessung), und §§ 28
+und 29 gelten nach § 26 Abs 3 nur für Geräte, die mehrere Aufstellungsräume beheizen, was das Modell nicht unterscheidet. -/
 def erstUmfassend (a : Anlage) (nennW : Nat) (biogenNichtStandard : Bool) (am : Datum) : Option Bool :=
-  if Datum.lt am stichtag2021 then none
+  if Datum.lt am stichtag2021 || decide (a = .einzelraum) then none
   else some (decide (a = .bhkw) || decide (400000 < nennW) || biogenNichtStandard)
 
 /-- § 28 Abs 2 mit § 27 Abs 1: Fällt in diesem Jahr eine einfache Überprüfung an, wenn sie nach dem Abstand fällig wäre?
@@ -236,7 +237,8 @@ theorem erst_umfassend_grenzen :
     erstUmfassend .feuerung 400001 false ⟨2027, 1, 1⟩ = some true ∧
     erstUmfassend .bhkw 5000 false ⟨2027, 1, 1⟩ = some true ∧
     erstUmfassend .feuerung 30000 true ⟨2027, 1, 1⟩ = some true ∧
-    erstUmfassend .feuerung 30000 true ⟨2021, 9, 28⟩ = none := by
+    erstUmfassend .feuerung 30000 true ⟨2021, 9, 28⟩ = none ∧
+    erstUmfassend .einzelraum 8000 true ⟨2027, 1, 1⟩ = none := by
   decide
 
 /-- In einem Jahr mit umfassender Überprüfung ist nie eine einfache fällig. -/

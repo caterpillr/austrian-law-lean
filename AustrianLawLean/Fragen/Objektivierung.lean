@@ -20,19 +20,19 @@ theorem frage_ktnog_bewerbungsfrist :
   decide
 
 /-- **Frage:** Eine Person war im Mai 2023 in einem Objektivierungsverfahren des Landes Kärnten, es kam zu keinem Dienstverhältnis. Im Juni 2026 bewirbt sie sich um eine vergleichbare Stelle aus wichtigen dienstlichen Gründen. Darf das Land nach § 4 Abs 3 K-OG ohne neue Ausschreibung aufnehmen?
-    **Antwort:** Nach § 4 Abs 3 nein. Die Zwei-Jahres-Frist der lit b ist abgelaufen. Ob die Ausnahmen des § 4 Abs 4 bis 6 greifen, ist hier nicht geprüft. -/
+    **Antwort:** Nein, nicht nach § 4 Abs 3 K-OG: Die Zwei-Jahres-Frist der lit b ist abgelaufen. Ob eine andere Ausnahme des § 4 Abs 4 bis 6 greift, ist eine eigene Frage. -/
 theorem frage_ktnog_wiederverwendung :
     unterbleibenAbs3 ⟨true, ⟨2023, 5, 31⟩, none, .ja, .ja⟩ ⟨2026, 6, 1⟩ = some nein := by
   decide
 
 /-- **Frage:** Ein Bewerber, der im Objektivierungsverfahren des Landes Kärnten einen Durchschnitt von 3,00 erreicht hat, ist der einzige Bewerber. Gilt das Ergebnis als Aufnahmeempfehlung?
-    **Antwort:** Ja. Nach § 11 Abs 2 K-OG fehlt die Empfehlung nur, wenn die Durchschnittsnote schlechter als 3 ist; 3,00 ist nicht schlechter. Ob die Verordnung den Durchschnitt anders rundet, ist im Modell nicht berücksichtigt. -/
+    **Antwort:** Ja. Nach § 11 Abs 2 K-OG fehlt die Empfehlung nur, wenn die Durchschnittsnote schlechter als 3 ist; 3,00 ist nicht schlechter. Durchschnittsnoten werden in Kärnten mit zwei Dezimalstellen ermittelt. -/
 theorem frage_ktnog_empfehlung_drei :
     aufnahmeempfehlung [300] = some ja ∧ aufnahmeempfehlung [301] = some nein := by
   decide
 
-/-- **Frage:** Die Mitteilung, nicht berücksichtigt worden zu sein, geht am Mittwoch, 23. Dezember 2026 ein. Bis wann können Sie in Kärnten Auskunft über Ihre Beurteilung verlangen, wenn Sie am Montag, 28. Dezember 2026 fragen?
-    **Antwort:** Das ist offen. Die Frist von drei Tagen (§ 10 Abs 1 K-OG) endet am Samstag, 26. Dezember 2026, einem Feiertag. Ob und wie sie sich auf den nächsten Werktag verschiebt, ist nicht geprüft; spätestens bis Montag, 28. Dezember, reicht die Verschiebung, danach ist eine Anfrage nicht mehr rechtzeitig. Bis einschließlich 26. Dezember ist sie rechtzeitig. -/
+/-- **Frage:** Die Mitteilung, dass Sie bei der Aufnahme in den Kärntner Landesdienst nicht in Betracht kommen, geht Ihnen am Mittwoch, 23. Dezember 2026, zu. Ist Ihr Begehren um Information am Montag, 28. Dezember 2026, noch rechtzeitig?
+    **Antwort:** Das ist offen. Die Frist von drei Tagen endet am Samstag, 26. Dezember 2026, einem Feiertag, und ob sie sich auf Montag verschiebt, ist nicht geklärt. Bis 26. Dezember sind Sie sicher rechtzeitig, ab 29. Dezember nicht mehr (§ 10 Abs 1 K-OG). -/
 theorem frage_ktnog_auskunft_wochenende :
     informationsbegehrenRechtzeitig ⟨2026, 12, 23⟩ ⟨2026, 12, 26⟩ = ja ∧ informationsbegehrenRechtzeitig ⟨2026, 12, 23⟩ ⟨2026, 12, 28⟩ = offen ∧
       informationsbegehrenRechtzeitig ⟨2026, 12, 23⟩ ⟨2026, 12, 29⟩ = nein := by

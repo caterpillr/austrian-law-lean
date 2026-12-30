@@ -26,8 +26,7 @@ Stichtag davor mit `none`: die Fassung davor (2009 bis 31. 1. 2015) ist nicht ge
 
 ## Rechtsprechung
 
-Keine. Suche nach dem Gesetzestitel im RIS (Vwgh, Lvwg, Vfgh) ohne Rechtssatz (Stand 29. 12. 2026, Abruf des Lesers,
-`state/topics/energie-bund-1/INDEX.md`).
+Keine. Suche nach dem Gesetzestitel im RIS (Vwgh, Lvwg, Vfgh) ohne Rechtssatz (Stand 29. 12. 2026).
 
 ## Befunde
 
@@ -89,8 +88,7 @@ def summe : List Monat → Monat
   | m :: ms => ⟨m.waerme + (summe ms).waerme, m.brennstoff + (summe ms).brennstoff, m.strom + (summe ms).strom⟩
 
 /-- Die Lesarten zum Betrachtungszeitraum (Monat oder Jahr) zusammen: `ja`, wenn jeder Monat erfüllt ist (dann auch die
-    Summe), `nein`, wenn die Summe nicht erfüllt ist und jeder Monat Brennstoff hat (dann ist ein Monat nicht erfüllt),
-    sonst `offen`. Eine leere Liste ist `offen`. -/
+    Summe), `nein`, wenn die Summe nicht erfüllt ist (dann ist ein Monat mit Brennstoff nicht erfüllt), sonst `offen`. Eine leere Liste ist `offen`. -/
 def kriterium (ms : List Monat) : Wertung :=
   if ms.isEmpty then .offen
   else if ms.all (fun m => m.brennstoff != 0 && m.bedingung) then .ja
@@ -139,9 +137,9 @@ theorem kwk_beispiel_grenze :
     (Monat.mk 0 15 9).erfuellt = some true ∧ (Monat.mk 0 15 8).erfuellt = some false := by
   decide
 
-/-- Beispiel mit Wärme: Brennstoff 30, Wärme 15, Strom 0: 1/3 < 0,6, nicht erfüllt; Wärme 30, Strom 3: erfüllt. -/
+/-- Beispiel mit Wärme: Brennstoff 30, Wärme 15, Strom 0: 1/3 < 0,6, nicht erfüllt; Wärme 20, Strom 6: erfüllt. -/
 theorem beispiel_waerme :
-    (Monat.mk 15 30 0).erfuellt = some false ∧ (Monat.mk 30 30 3).erfuellt = some true := by
+    (Monat.mk 15 30 0).erfuellt = some false ∧ (Monat.mk 20 30 6).erfuellt = some true := by
   decide
 
 /-- Zwei Monate, der zweite ohne Wärme und Strom: Die Summe ist nicht erfüllt, beide Monate haben Brennstoff: `nein`. -/
