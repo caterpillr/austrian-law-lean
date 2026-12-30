@@ -63,9 +63,7 @@ inductive Verband where
   | gesetz (materiengesetzRegelt : Bool)
   deriving DecidableEq, Repr
 
-/-- § 14: § 8 gilt für Verbände durch Vereinbarung und, sinngemäß, für Verbände durch Gesetz ohne eigene Regelung.
-
-@key p14 -/
+/-- § 14: § 8 gilt für Verbände durch Vereinbarung und, sinngemäß, für Verbände durch Gesetz ohne eigene Regelung. -/
 def par8Gilt : Verband → Bool
   | .vereinbarung => true
   | .gesetz regelt => !regelt
