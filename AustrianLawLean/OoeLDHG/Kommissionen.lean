@@ -8,7 +8,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Oö. Lehrpersonen-Diensthoheitsgesetz (Gesetzesnummer 10000238), geltende Fassung am 30. Dezember 2026 (Text aus dem
 Zwischenspeicher des Projekts, Sammelabruf der Gruppe, 30. Dezember 2026). Dokumentnummern der modellierten Paragraphen (geltende
-Fassung): § 7a `LOO40020810` (seit 13. 12. 2019), § 10 `LOO40019552` (seit 1. 1. 2019), § 11 `LOO40019553` (seit 1. 1. 2019; zitiert im Abschnitt Nicht modelliert).
+Fassung): § 7a `LOO40020810` (seit 13. 12. 2019), § 10 `LOO40019552` (seit 1. 1. 2019).
 
 ## Geltungsbeginn
 
