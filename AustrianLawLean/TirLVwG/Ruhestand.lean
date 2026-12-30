@@ -1,0 +1,105 @@
+import AustrianLawLean.Grundlagen.Vollendung
+import AustrianLawLean.Grundlagen.Kuendigungstermin
+
+/-!
+# Tiroler Landesverwaltungsgerichtsgesetz: Altersgrenze der Landesverwaltungsrichter (§ 31) und Ende des Amtes (§ 6 Abs 2 lit b)
+
+Keine Rechtsauskunft. Siehe README.
+
+## Geltungsbeginn
+
+Fassung: RIS, Gesetzesnummer 20000531, geltende Fassung am 30. Dezember 2026. § 31 steht in LTI40049072, seit
+25. März 2023. Die frühere Fassung (LTI40034525, 1. Jänner 2014 bis 24. März 2023) ist nicht gelesen. Das Modell gibt
+deshalb für alle Monatsenden vor dem 25. März 2023 `none`: ob die frühere Fassung dieselbe Altersgrenze hatte, ist offen.
+§ 6 steht in LTI40043105, seit 1. Jänner 2020; die frühere
+Fassung (LTI40041659 für 2019, LTI40034500 für 2014 bis 2018) ist nicht gelesen. Der Ende-Tatbestand des § 6 Abs 2 lit b
+ist nur im Wortlaut der heutigen Fassung gelesen.
+
+## Quellen
+
+§ 31: „Landesverwaltungsrichter treten mit dem Ablauf des Monats, in dem sie ihr 65. Lebensjahr vollenden, in den Ruhestand.“
+§ 6 Abs 2 lit b: „mit der Versetzung oder dem Übertritt in den Ruhestand,“
+§ 32 Abs 1 (nur zur Kenntnis): Eine Versetzung wegen Dienstunfähigkeit ist nur nach der Enthebung nach § 6 Abs 3 lit d zulässig.
+
+## Lesarten
+
+* **Vollendung des 65. Lebensjahres (Lesart).** Die Regel knüpft an den Monat an, in dem das 65. Lebensjahr vollendet
+  wird. Dafür gibt es zwei Lesarten (`Grundlagen/Vollendung`): am Geburtstag (VwGH 84/03/0354) oder mit Ablauf des Tages vor
+  dem Geburtstag (VwGH 95/08/0240). Das Modell gibt nur dann ein Datum, wenn beide Lesarten denselben Monat nennen.
+* **Ende am Monatsende.** Das Amt endet mit Ablauf des Monats, also mit dem letzten Tag dieses Monats (§ 6 Abs 2 lit b).
+
+## Befunde
+
+* **Geburt am 1. eines Monats.** Wer am 1. März 1958 geboren ist, vollendet das 65. Lebensjahr am 1. März 2023 (Lesart am
+  Geburtstag: Ende 31. März 2023) oder am 28. Februar 2023 (Lesart Vortag: Ende 28. Februar 2023). Das Modell gibt dafür
+  kein Datum. Das betrifft jede Geburt am Ersten eines Monats.
+
+## Modell
+
+`ruhestandMonatsende` gibt das Monatsende der Vollendung an (oder `none`, wenn die Lesarten nicht übereinstimmen);
+`ruhestandTirol` wendet die Fassung ab 25. März 2023 an. Beispiele und Sätze unten.
+
+## Nicht modelliert
+
+* § 32 (Versetzung wegen Dienstunfähigkeit, Wiederaufnahme in den Dienststand nach § 18e Landesbeamtengesetz 1998): Verfahren.
+* § 6 Abs 2 lit a und c, Abs 3 bis 6 (Auflösung des Dienstverhältnisses, Enthebung, Unvereinbarkeit): keine Altersregel.
+* Das Besoldungsrecht (§ 27 Zulagen, § 28 Beförderung), auf das die Ruhestandsregel nicht wirkt.
+* Die Fassung vor dem 25. März 2023: ungelesen.
+
+## Rechtsprechung
+
+Noch nicht abgefragt.
+
+## Stand der Suche
+
+Keine Entscheidung zur Altersgrenze gelesen.
+-/
+-- Modultabelle: § 31, § 6 Abs 2 lit b Tiroler LVwGG | `ruhestandTirol`, `tir_ende_monatsletzter`
+
+namespace AustrianLawLean.TirLVwG.Ruhestand
+
+open AustrianLawLean.Grundlagen
+
+/-- Die Fassung, die das Modell kennt: ab 25. März 2023 (LTI40049072). -/
+def fassungBeginn : Datum := ⟨2023, 3, 25⟩
+
+/-- § 31: Ende des Monats, in dem das 65. Lebensjahr vollendet wird. Beide Lesarten (`Vollendung.Lesart`) müssen
+denselben Monat ergeben, sonst `none`. -/
+def ruhestandMonatsende (geb : Datum) : Option Datum :=
+  Vollendung.eindeutig (fun l => Kuendigungstermin.monatsende (Vollendung.tag l geb 65))
+
+/-- Die Regel nach der Fassung ab 25. März 2023. Ein Ende vor diesem Tag gilt nach einer Fassung, die das Modell nicht
+gelesen hat: `none`. -/
+def ruhestandTirol (geb : Datum) : Option Datum :=
+  match ruhestandMonatsende geb with
+  | some e => if Datum.lt e fassungBeginn then none else some e
+  | none => none
+
+/-- Das Ende für einen Stichtag `stichtag`: vor dem Beginn der Fassung (25. März 2023) `none`, sonst `ruhestandTirol`. -/
+def ruhestandTirolAm (stichtag geb : Datum) : Option Datum :=
+  if Datum.lt stichtag fassungBeginn then none else ruhestandTirol geb
+
+/-! ## Sätze -/
+
+/-- Das Ende liegt immer am letzten Tag des Monats (wo das Modell ein Ende nennt). -/
+theorem tir_ende_monatsletzter (geb e : Datum) (h : ruhestandMonatsende geb = some e) :
+    e.tag = Datum.tageImMonat e.jahr e.monat := by
+  unfold ruhestandMonatsende Vollendung.eindeutig at h
+  split at h
+  · rw [← Option.some.inj h]
+    rfl
+  · cases h
+
+/-- Wer am 15. März 1958 geboren ist, geht mit Ablauf des 31. März 2023 in den Ruhestand. -/
+example : ruhestandTirol ⟨1958, 3, 15⟩ = some ⟨2023, 3, 31⟩ := by decide
+
+/-- Wer am 1. März 1958 geboren ist, hat kein eindeutiges Ende: die Lesarten nennen den März und den Februar 2023. -/
+example : ruhestandTirol ⟨1958, 3, 1⟩ = none := by decide
+
+/-- Wer am 15. Juni 1950 geboren ist, endet 2015, also vor der Fassung ab 25. März 2023: `none`. -/
+example : ruhestandTirol ⟨1950, 6, 15⟩ = none := by decide
+
+/-- Der Ende-Monat ist der Geburtsmonat; die Vollendung liegt 65 Jahre später im gleichen Monat. -/
+example : ruhestandMonatsende ⟨1958, 11, 20⟩ = some ⟨2023, 11, 30⟩ := by decide
+
+end AustrianLawLean.TirLVwG.Ruhestand
