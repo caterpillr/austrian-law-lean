@@ -2050,6 +2050,7 @@ FRAGEN_GRUPPE = {
     "NoeVaterKarenzurlaub": 2,  # AustrianLawLean/Fragen/NoeVaterKarenzurlaub.lean (NÖ VKUG 2000)
     "FeZG": 3,  # AustrianLawLean/Fragen/FeZG.lean (FeZG §§ 3, 5, 10 und FeZGV §§ 1, 2: Telefonzuschuss)
     "HebammenZugang": 1,  # AustrianLawLean/Fragen/HebammenZugang.lean
+    "BgldHeizung": 3,  # AustrianLawLean/Fragen/BgldHeizung.lean (Fristen und Strafen nach dem Bgld. HKG)
     "FeuerpolizeiHeizung": 3,  # AustrianLawLean/Fragen/FeuerpolizeiHeizung.lean (Heizungs- und Klimaanlagen, Kehrpflicht in Bgld., Oö., Sbg., Wien)
     "StrassenMautVbg": 3,  # AustrianLawLean/Fragen/StrassenMautVbg.lean (Maut, Genossenschaft, öffentlicher Weg in Vorarlberg)
     "GemeindedienstSbgPflichten": 2,  # AustrianLawLean/Fragen/GemeindedienstSbgPflichten.lean

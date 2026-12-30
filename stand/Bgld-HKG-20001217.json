@@ -16,7 +16,166 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
+        "AustrianLawLean/BgldHKV/Feuerungsanlagen.lean",
         "AustrianLawLean/BgldHKV/Ueberpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. HKG",
+      "gesetzesnummer": "20001217",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40024973",
+      "hash": "sha256:73da905aba49c837bdb93799eb99d03e203c59266b9c4725150c8745e7f1fef9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldHKV/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. HKG",
+      "gesetzesnummer": "20001217",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LBG40023949",
+      "hash": "sha256:6835c9db23a768f80e0cab2fe645cad08b563eebceada63f30df52bb1787f32d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldHKV/Feuerungsanlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. HKG",
+      "gesetzesnummer": "20001217",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LBG40023951",
+      "hash": "sha256:6ac28dff2d46394fc1f6596f7b7a04a9f6b858e40ef4f3cdf7faa568b6831e40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldHKV/Feuerungsanlagen.lean"
+      ],
+      "historisch": [
+        "LBG40020914"
+      ]
+    },
+    {
+      "kurz": "Bgld. HKG",
+      "gesetzesnummer": "20001217",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LBG40023953",
+      "hash": "sha256:fb50c0e52c3afadbd008f254cd1b04859f0b18c19194d141d9a738c09252c89e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldHKV/Feuerungsanlagen.lean"
+      ],
+      "historisch": [
+        "LBG40020916",
+        "LBG40022285",
+        "LBG40023129"
+      ]
+    },
+    {
+      "kurz": "Bgld. HKG",
+      "gesetzesnummer": "20001217",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LBG40023954",
+      "hash": "sha256:59987f8db4f8cbc17f8f44cee9e813c5146da74d373527eb8c538bd3ee46358e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldHKV/Feuerungsanlagen.lean"
+      ],
+      "historisch": [
+        "LBG40020917",
+        "LBG40022291"
+      ]
+    },
+    {
+      "kurz": "Bgld. HKG",
+      "gesetzesnummer": "20001217",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LBG40023957",
+      "hash": "sha256:c2c70cdc981de5e18f44ac3c382880b0c082e64c9240627f9dd1ffa4e6c04d49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldHKV/Maengel.lean"
+      ],
+      "historisch": [
+        "LBG40020921"
+      ]
+    },
+    {
+      "kurz": "Bgld. HKG",
+      "gesetzesnummer": "20001217",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "35a",
+      "dokumentnummer": "LBG40023976",
+      "hash": "sha256:6c7175019ac332fa9a0926a5d3097b561d64052c083cd2dd8ad2278f9e96ccf9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldHKV/Maengel.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. HKG",
+      "gesetzesnummer": "20001217",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LBG40023961",
+      "hash": "sha256:93b10897458fdb0d53cfb3293ef142af228e3ef3651d076f80cc350f528528ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldHKV/Maengel.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. HKG",
+      "gesetzesnummer": "20001217",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "36b",
+      "dokumentnummer": "LBG40029806",
+      "hash": "sha256:de3b960235d9d8692b2b35699b668701df18fd9d046cb8265e609b023a0d8e13",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldHKV/Feuerungsanlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. HKG",
+      "gesetzesnummer": "20001217",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LBG40023971",
+      "hash": "sha256:d7d59eaecf13f8ccdd62b490eea7620a2720ed41897d037819a5d12dd46672ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldHKV/Strafen.lean"
+      ],
+      "historisch": [
+        "LBG40020940"
       ]
     }
   ]
