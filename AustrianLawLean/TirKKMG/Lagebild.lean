@@ -30,7 +30,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfrage am 29. 12. 2026 beim RIS nach der Norm ‚Krisen- und Katastrophenmanagementgesetz‘: keine Treffer. Keine Entscheidung.
+Suche am 30. 12. 2026 in den Rechtssätzen des RIS (VwGH, VfGH, Justiz, Landesverwaltungsgerichte) nach den Worten ‚Krisen- und
+Katastrophenmanagementgesetz‘ und ‚Tiroler Katastrophenmanagementgesetz‘ (Vorgängergesetz): Treffer nur bei Entscheidungstexten des LVwG
+Tirol, deren angeführte Normen andere Gesetze sind; eine (LVwG-2024/35/1422-6) nennt daneben ‚TKKMG §2 Abs2‘ aus der Zeit vor diesem Gesetz
+(Entscheidungstext nicht gelesen). Entscheidungstexte des VwGH nicht durchsucht. Das Modul stützt sich auf keine Entscheidung.
 
 ## Befunde
 
