@@ -29,3 +29,7 @@ die Zahl der Bestimmungen in `site/umfang.json` ist von Hand gesetzt.
 ## Offen
 * „Nach Ablauf von sechs Monaten ab Inkrafttreten“ (§ 56a Abs 2 EAG) ist als „ab 1. Juli 2027“ gelesen.
 * Ob das Dach eines Einfamilienhauses eine weitere Funktion nach § 56 Abs 1 EAG ist, bleibt im Modell `offen`.
+
+## Gate
+
+Volles Gate am 30. Dezember 2026 auf `6244941cb`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
