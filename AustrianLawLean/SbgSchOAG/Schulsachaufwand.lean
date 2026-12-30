@@ -26,6 +26,9 @@ Vereinbarungen). Die Höhe des Beitrags ist nicht Gegenstand dieser Datei.
   liegende allgemeine Schule“ und „deshalb“; das sind Eingaben (`besuchtAusserhalb`), die mit dem Tatbestand verbunden werden.
 * **Wohnsitzwechsel nur nach der Aufnahme.** § 40b Abs 1 erfasst den Wechsel „nach der Aufnahme“. Ein Wechsel davor schweigt; das
   Ergebnis ist `none`.
+* **„Wohnsitz“ als Hauptwohnsitz (Analogie).** Der VwGH (18. 4. 2012, 2009/10/0079, Volltext gelesen) versteht den Begriff „Wohnsitz“ im
+  Salzburger Gesetz als Hauptwohnsitz, für die Fassung 2007 von § 35 und § 41. Dass § 40b denselben Begriff so meint, ist eine Analogie und
+  als solche gekennzeichnet.
 * **`some false` bei § 40b.** Ein Kind, für das § 40b gilt, ohne Wechsel: der Beitrag nach Abs 1 wird nicht ausgelöst. Das liest das
   Modell aus dem Wort „wenn“ als Bedingung (Umkehrschluss, Lesart).
 

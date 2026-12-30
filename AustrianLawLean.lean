@@ -2940,6 +2940,7 @@ import AustrianLawLean.Fragen.PflegeverhaeltnisseStmkTirol
 import AustrianLawLean.Fragen.PflegeverhaeltnisseWienKaernten
 import AustrianLawLean.Fragen.Pflichten
 import AustrianLawLean.Fragen.Pflichtexemplare
+import AustrianLawLean.Fragen.PflichtschulenLaender
 import AustrianLawLean.Fragen.Pflichtversicherung
 import AustrianLawLean.Fragen.Pickerl
 import AustrianLawLean.Fragen.PickerlUndAusland
@@ -5490,6 +5491,8 @@ import AustrianLawLean.SbgPFG.Verwendung
 import AustrianLawLean.SbgPSMG.Strafen
 import AustrianLawLean.SbgPSMG.Verwendung
 import AustrianLawLean.SbgSBG.Zulassung
+import AustrianLawLean.SbgSchOAG.Schulsachaufwand
+import AustrianLawLean.SbgSchOAG.Sprengel
 import AustrianLawLean.SbgSG.Pflichten
 import AustrianLawLean.SbgSG.Sammlung
 import AustrianLawLean.SbgSHG.Ansprueche
@@ -5995,6 +5998,8 @@ import AustrianLawLean.StmkOBG.Strafen
 import AustrianLawLean.StmkOeffnV.Ergaenzung
 import AustrianLawLean.StmkOeffnV.Offenhaltezeiten
 import AustrianLawLean.StmkPatEG.Entschaedigung
+import AustrianLawLean.StmkPflSchErhG.Beitraege
+import AustrianLawLean.StmkPflSchErhG.Gastschulbeitraege
 import AustrianLawLean.StmkProstG.Betrieb
 import AustrianLawLean.StmkProstG.Querschnitt
 import AustrianLawLean.StmkProstG.Verfahren

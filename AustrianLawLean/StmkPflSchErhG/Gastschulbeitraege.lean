@@ -5,19 +5,19 @@ import AustrianLawLean.Grundlagen.Datum
 
 Keine Rechtsauskunft. Siehe README.
 
-Gesetzesnummer `20000173` (Landesrecht Steiermark). Wortlaut aus dem RIS, Stand 2026-12-30: § 35 in der Fassung
+Fassung: § 35 (`LST40031286`), Gesetzesnummer `20000173` (Landesrecht Steiermark). Wortlaut aus dem RIS, Stand 2026-12-30: § 35 in der Fassung
 `LST40031286`, in Kraft seit 5. Oktober 2023 (LGBl. Nr. 93/2023). Die früheren Fassungen (ab 1. Jänner 2022 und ab 1. September 2006)
 sind nicht modelliert: Die Funktionen mit einem Stichtag geben vor dem 5. Oktober 2023 `none`.
 
 Modelliert: § 35 Abs 1 (Auslöser Z 1 bis 3), Abs 2 (Vereinbarung nach § 30 Abs 5 entfällt die Vorschreibung), Abs 3
 (Beitrag je Schulpflichtigem, die Kopfquote), Abs 4 (Tagesbetreuung, Differenz zum Betreuungsbeitrag der Schulerhaltergemeinde).
 
-Nicht modelliert: die Zustimmung nach § 23 Abs 2 bis 4 (die Eingaben „Zustimmung erteilt“ und „ohne Zustimmung nach § 23 Abs 4“
+Nicht modelliert: die Zustimmung nach § 23 Abs 2 bis 4 (die Eingaben „Zustimmung erteilt“ und ‚ohne Zustimmung nach § 23 Abs 4‘
 sind dem Aufrufer überlassen), die Schülerzahlen (Eingaben) und die Vorschreibung nach § 37 (siehe `Beitraege.lean`).
 
 ## Lesarten (nicht im Wortlaut entschieden)
 
-* **„Außerhalb des Schulsprengels Hauptwohnsitz“.** § 35 Abs 1 setzt voraus, dass die Schülerin oder der Schüler außerhalb des
+* **‚Außerhalb des Schulsprengels Hauptwohnsitz‘.** § 35 Abs 1 setzt voraus, dass die Schülerin oder der Schüler außerhalb des
   Schulsprengels den Hauptwohnsitz hat. Das ist eine Eingabe.
 * **Die Zustimmung in Z 1.** Z 1 verlangt die Zustimmung des Erhalters der sprengelmäßig zuständigen Schule, außer in den Fällen des
   § 23 Abs 4. Ob die Zustimmung vorliegt oder entfällt, ist eine Eingabe (`z1`).

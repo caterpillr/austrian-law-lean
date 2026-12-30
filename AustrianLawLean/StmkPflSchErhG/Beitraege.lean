@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Keine Rechtsauskunft. Siehe README.
 
-Gesetzesnummer `20000173` (Landesrecht Steiermark). Wortlaut aus dem RIS, Stand 2026-12-30: § 30 (`LST40031282`),
+Fassung: § 30 (`LST40031282`), § 37 (`LST40031288`), Gesetzesnummer `20000173` (Landesrecht Steiermark). Wortlaut aus dem RIS, Stand 2026-12-30: § 30 (`LST40031282`),
 § 37 (`LST40031288`), beide in Kraft seit 5. Oktober 2023 (LGBl. Nr. 93/2023). Die früheren Fassungen (§ 30 ab
 1. September 2006 bzw. 12. November 2004, § 37 ab 1. Jänner 2014 bzw. 2004) sind nicht modelliert: Die Funktionen mit
 einem Stichtag geben vor dem 5. Oktober 2023 `none`.
