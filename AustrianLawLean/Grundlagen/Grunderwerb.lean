@@ -51,6 +51,8 @@ structure Lage where
   nahe : Wertung := .nein
   /-- Eine andere Ausnahme. -/
   sonst : Wertung := .nein
+  /-- Nutzung als Freizeitwohnsitz. -/
+  freizeit : Wertung := .nein
   /-- Ausnahme von der Erklärung oder Anzeige. -/
   erkl : Wertung := .nein
 
