@@ -17,6 +17,8 @@ ist nur im Wortlaut der heutigen Fassung gelesen.
 
 ## Quellen
 
+Art 134 Abs 7 B-VG (Wortlaut nach VfGH G 396/2018, ECLI:AT:VFGH:2019:G396.2018, und G 29/2018 ua, ECLI:AT:VFGH:2018:G29.2018): »… dass die Altersgrenze, mit deren Erreichung die Mitglieder der Verwaltungsgerichte der Länder in den dauernden Ruhestand treten oder ihr Dienstverhältnis endet, durch Landesgesetz bestimmt wird.« Die Altersgrenze steht also im Landesgesetz; die Verfassung nennt sie nicht.
+
 § 31: „Landesverwaltungsrichter treten mit dem Ablauf des Monats, in dem sie ihr 65. Lebensjahr vollenden, in den Ruhestand.“
 § 6 Abs 2 lit b: „mit der Versetzung oder dem Übertritt in den Ruhestand,“
 § 32 Abs 1 (nur zur Kenntnis): Eine Versetzung wegen Dienstunfähigkeit ist nur nach der Enthebung nach § 6 Abs 3 lit d zulässig.
@@ -48,7 +50,7 @@ ist nur im Wortlaut der heutigen Fassung gelesen.
 
 ## Rechtsprechung
 
-Noch nicht abgefragt.
+RIS-Suche am 30. Dezember 2026: Vfgh und Vwgh ohne Entscheidung zu dieser Regel (Treffer betreffen andere Gesetze, zum Beispiel Wien, G 29/2018); keine Entscheidung zur Altersgrenze gelesen.
 
 ## Stand der Suche
 
