@@ -3237,6 +3237,7 @@ import AustrianLawLean.Fragen.TirGVBGBesoldung
 import AustrianLawLean.Fragen.TirGVBGEntlohnungssystem
 import AustrianLawLean.Fragen.TirGVBGTeilzeit
 import AustrianLawLean.Fragen.TirMindestsicherungVerfahren
+import AustrianLawLean.Fragen.TirolRGV
 import AustrianLawLean.Fragen.TirWFGAlt
 import AustrianLawLean.Fragen.TirWFGMiete
 import AustrianLawLean.Fragen.Todeserklaerung
@@ -6714,6 +6715,7 @@ import AustrianLawLean.TirNSchG.Baeume
 import AustrianLawLean.TirOBG.Bewilligung
 import AustrianLawLean.TirOBG.Strafen
 import AustrianLawLean.TirOBG.Verfahren
+import AustrianLawLean.TirolRGV.Reisegebuehr
 import AustrianLawLean.TirPatEG.Entschaedigung
 import AustrianLawLean.TirSBBAV.Ausbildung
 import AustrianLawLean.TirSBBG.Zulassung
