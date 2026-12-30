@@ -6326,10 +6326,14 @@
 | [`WGG/ZustimmungSitzverlegung.lean`](AustrianLawLean/WGG/ZustimmungSitzverlegung.lean) | §§ 10a, 10b WGG | `litD_schwelle_beidseitig`, `plaetze_lesarten`, `jeder_grund_allein`, `ohne_erfordernis_nie_untersagt`, `sitzverlegung_beispiele` |
 | [`WGG/ZuverlaessigkeitBezuege.lean`](AustrianLawLean/WGG/ZuverlaessigkeitBezuege.lean) | §§ 24, 24a, 25, 26 WGG | `betrauung24_grenzen`, `sicherheitsbehoerde24a_faelle`, `verguetung25_faelle`, `schablonen26_faelle`, `regime26_faelle` |
 | [`WHKZG/Zuschuss.lean`](AustrianLawLean/WHKZG/Zuschuss.lean) | §§ 1, 2, 4a WHKZG (Zweckzuschuss 2023 und Länderanteile) | `anteile_summe_100`, `kappung_lesarten` |
+| [`WHLKG/Betreiber.lean`](AustrianLawLean/WHLKG/Betreiber.lean) | §§ 12, 20a, 22a WHLKG 2015 | `messabstand_grenzen`, `anzeige_bestand_feiertag`, `aussetzung_braucht_beides` |
+| [`WHLKG/Effizienz.lean`](AustrianLawLean/WHLKG/Effizienz.lean) | §§ 14a, 14b WHLKG 2015 | `automatisierung_stufen`, `kostengrenze_erneuerbar_strenger` |
+| [`WHLKG/Grenzwerte.lean`](AustrianLawLean/WHLKG/Grenzwerte.lean) | §§ 16 bis 18, § 22 Abs 3 WHLKG 2015 | `gas_co_warmwasser_doppelt`, `einzelofen_15kw_offen`, `bhkw_oel_nox_sinkt` |
 | [`WHLKG/Heizanlagen.lean`](AustrianLawLean/WHLKG/Heizanlagen.lean) | §§ 21 bis 24 WHLKG 2015 | `pruefplan_gas_klein`, `ausnahme_schlaegt_plan`, `zeitraum_ende_monatsende` |
 | [`WHLKG/Inspektion.lean`](AustrianLawLean/WHLKG/Inspektion.lean) | § 23a Abs 1, 7 und 8 WHLKG 2015 (samt Fassung 2021) | `whlkg_siebzig_kw_grenze`, `befreiung_entfaellt` |
 | [`WHLKG/Maengel.lean`](AustrianLawLean/WHLKG/Maengel.lean) | § 25 Abs 3 und 5, § 26 Abs 2 und 3 WHLKG 2015 | `wartbar_nur_acht_wochen`, `grosse_ueberschreitung_zwei_jahre` |
-| [`WHLKG/Strafen.lean`](AustrianLawLean/WHLKG/Strafen.lean) | § 34 Abs 2 und 3 WHLKG 2015 | `whlkg_strafe_hoechstens`, `verwaltung_an_stelle` |
+| [`WHLKG/Mittelgross.lean`](AustrianLawLean/WHLKG/Mittelgross.lean) | § 18a WHLKG 2015 | `bestehend_beginn`, `abs4_neu_offen`, `misch_zwischen` |
+| [`WHLKG/Strafen.lean`](AustrianLawLean/WHLKG/Strafen.lean) | § 34 Abs 1 bis 3 WHLKG 2015 | `whlkg_strafe_hoechstens`, `verwaltung_an_stelle`, `ungenannte_pflichten` |
 | [`WHLKG/Ueberpruefung.lean`](AustrianLawLean/WHLKG/Ueberpruefung.lean) | § 30 Abs 1 und 3 WHLKG 2015 | `grenze_12kw`, `zwoelf_ueber_drei`, `abs7_entfaellt` |
 | [`WiEReG/Eigentuemer.lean`](AustrianLawLean/WiEReG/Eigentuemer.lean) | §§ 2, 5 WiEReG | `grenze_25_prozent`, `vier_mal_25_niemand`, `direkt_monoton` |
 | [`WKG/Grundumlage.lean`](AustrianLawLean/WKG/Grundumlage.lean) | § 123 WKG (Grundumlage, Teiljahr, juristische Personen, Deckel), VwGH 2009/04/0170, Ra 2020/04/0107 | `entfaellt_31_tage`, `halb_bei_halbjahr`, `ganz_ueber_halbjahr`, `jur_doppelt`, `erstjahr_befreit`, `ueber_6500_nur_mit_deckel`, `variabel_lohn_deckel` |
