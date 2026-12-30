@@ -86,7 +86,7 @@ für Zweijährige in alterserweiterten Gruppen und Kinderhäusern (‚ab dem 3. 
 
 * Die Aufwertung der Beträge (§ 9 Abs 9, § 10 Abs 7).
 * Die Berechnung des Familiennettoeinkommens (§ 9 Abs 4; StKBFG-Durchführungsverordnung 2023 §§ 4 und 5, `LST40031090`,
-  `LST40031091`): das Einkommen ist eine Eingabe.
+  `LST40031091`): das Einkommen ist eine Eingabe. § 6 der Verordnung (Frist für Einkommensnachweise) ist nicht gelesen.
 * Die wochenweise Rechnung bei stillgelegten Hauptferien (§ 9 Abs 2 zweiter Satz, Abs 5 dritter und vierter Satz: ein Viertel).
 * Nachzahlung und Rückerstattung bei falschen Unterlagen (§ 9 Abs 6 zweiter Satz), Aufbewahrung und Kontrolle.
 * Verfahren, Bescheid und Auszahlung (§ 9 Abs 7 und 8, § 10 Abs 5 und 6).
