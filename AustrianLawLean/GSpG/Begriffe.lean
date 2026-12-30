@@ -376,7 +376,7 @@ theorem warenausspielung_grenzen :
     { w with angaben := { (w.angaben) with gewinnInGeldEinloesbar := true } }.ausnahme = none := by
   decide
 
-/-- § 4 Abs 3: die beiden Grenzen auf den Cent und der Stichtag. -/
+/-- § 4 Abs 5: die beiden Grenzen auf den Cent und der Stichtag. -/
 theorem tombolaGrenze_stichtag :
     tombolaGrenzeCent ⟨2026, 12, 28⟩ = 400000 ∧ tombolaGrenzeCent ⟨2026, 12, 29⟩ = 1000000 := by
   decide
