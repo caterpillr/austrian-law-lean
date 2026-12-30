@@ -52,7 +52,7 @@ Keine Entscheidung zu § 5 Abs 6, § 9 Abs 2 und § 12 gefunden, die das Modell 
 
 ## Nicht modelliert
 
-* § 5 Abs 1 bis 4, 7 bis 8 (Antrag, Einladung, Zusammensetzung der Kommission, Bescheid und Beschwerde): Verfahrensregeln ohne eigene Rechtsfolge in diesem Modul.
+* § 5 Abs 1 bis 4, 7 bis 8 (Antrag, Einladung, Zusammensetzung der Kommission, Bescheid und Beschwerde): Verfahrensregeln; sie ändern die hier modellierten Ergebnisse nicht, aber § 5 Abs 8 (Bescheid über die fehlenden Voraussetzungen) ist eine eigene Rechtsfolge, die das Modul nicht ausspricht.
 * § 5 Abs 9 und 10 (Gebührenfreiheit und Bundesverwaltungsabgaben): Befreiung nach dem Gebührengesetz 1957 und der Bundesverwaltungsabgabenverordnung 1983, nicht geprüft.
 * § 6 (land- und forstwirtschaftliche Zertifizierung durch den Bundesminister und die Hochschule für Agrar- und Umweltpädagogik): eigenes Verfahren, nicht modelliert.
 * § 9 Abs 1 und 3 (Höhe der Taxe und der Funktionsentschädigung): Verordnungen; Höhe und Aufteilung in `Durchfuehrung2018.taxe`.
@@ -71,7 +71,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Die Ausbildung nach § 2 Z 1 bis 3. Jede Alternative trägt ihre Wertung: Zweig, Gleichwertigkeit oder Vergleichbarkeit sind Rechtsfragen. -/
 inductive Ausbildung where
-  /-- § 2 Z 1 lit a: Reife- und Diplomprüfung an einer inländischen höheren technischen, land- und forstwirtschaftlichen oder umweltbezogenen Lehranstalt (Wertung: der Ausbildungszweig passt). -/
+  /-- § 2 Z 1 lit a: Reife- und Diplomprüfung an einer inländischen höheren technischen, gewerblichen, land- und forstwirtschaftlichen oder umweltbezogenen Lehranstalt oder einer vergleichbaren berufsbildenden höheren Schule (Wertung: der Ausbildungszweig passt; die Schulliste der IngG-DV 2018 § 1 ist nicht modelliert). -/
   | reifeDiplom (zweig : Wertung)
   /-- § 2 Z 2 lit a: Abschlussprüfung im Ausland, die einer Reife- und Diplomprüfung nach Z 1 lit a entspricht (Wertung). -/
   | ausland (entspricht : Wertung)

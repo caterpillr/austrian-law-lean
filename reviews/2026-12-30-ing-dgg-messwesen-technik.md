@@ -32,3 +32,24 @@ Abkürzungen: G = `IngG/Ingenieurgesetz2017.lean`, V = `IngG/Durchfuehrung2018.l
 (h) IngG ab 1. 5. 2017, DV ab 19. 6. 2018 (Datum laut INDEX). Gleich.
 
 Sonst stimmen Zahlen und Grenzen (36/72 Monate, 20 Stunden inklusiv, 7 Tage inklusiv, 24 Monate als genannte Lesart, Strafrahmen). Die zitierten Rechtssätze stehen in der Auszugsdatei.
+
+## Erledigung
+
+| Nr | Erledigung |
+|---|---|
+| 1 | Nicht geändert: Die Praxis vor der Reifeprüfung bleibt `offen` (Wortlaut „nachfolgend“ gegen VwGH 2013 zum IngG 2006). Der Kopf nennt den Widerspruch jetzt; Entscheidung offen, siehe PR.md. |
+| 2 | Kopf korrigiert: Der Wortlaut der Fassung 2006 ist nicht geprüft; Übertragung als Analogie; Rechtssatz zitiert wie in der Auszugsdatei. |
+| 3 | Behoben: Die Taxe nach § 3 DV gilt für das Verfahren nach § 6 (Hochschule); `rueckzahlung` nimmt den Anteil als Eingabe; das Modell rechnet die Taxe für § 5 nicht. |
+| 4 | Behoben: Antwort „Nein“. |
+| 5 | Behoben: `wiederholungZulaessig` nimmt `bestanden` auf. |
+| 6 | Behoben: Fragen fragen nach dem Beginn des Verfahrens, nicht nach dem Antrag. |
+| 7 | Teilweise: § 2 DV Abs 1 und 2 im Kopf genannt; die Fachbezogenheit bleibt Wertung. |
+| 8 | Behoben: Altfälle vor 1. 5. 2017 und die Übergangsregel des § 5 Abs 2 Satz 2 sind als `none` angegeben. |
+| 9 | Behoben: „Tatbestand erfüllt“, Verschulden nicht geprüft. |
+| 10 | Behoben: „nächsthöheren“; Frage als Antwort mit Wert. |
+| 11 | Behoben: Antworten beginnen mit Ja, Nein oder Offen. |
+| 12 | Behoben: Namen in Befunden und Modultabelle geändert; geprüft mit dem Namensprüfer. |
+| 13 | Behoben: Grenzfall-Kommentar auf die Lesart beschränkt. |
+| 14 | Behoben: Satz 7 (Wiederholung), Satz 2 (§ 5 Abs 6), Satz 2 und 3 (§ 9 Abs 2). |
+| 15 | Behoben: Docstrings angepasst; fünf Tatbestände mit Beispiel. |
+| 16 | Teilweise: Gleichzeitiges Fachgespräch und Versäumnis ist als unsinnig benannt; § 5 Abs 8 als eigene Rechtsfolge genannt; „gewerblich“ und Schulliste ergänzt. |
