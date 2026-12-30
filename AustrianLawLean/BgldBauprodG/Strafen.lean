@@ -1,0 +1,139 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.BauprodukteLaender.Gemeinsam
+
+/-!
+# Burgenländisches Bauprodukte- und Marktüberwachungsgesetz 2016: Strafbestimmungen (§ 26)
+
+Keine Rechtsauskunft. Siehe README.
+
+Gesetzesnummer `20001084` (RIS, Landesrecht Burgenland). Modelliert ist § 26 in der Fassung `LBG40026951`, in Kraft seit
+26. 9. 2024 (Kopf des RIS-Dokuments). Frühere Fassungen (8. 11. 2016 bis 25. 9. 2024, drei Änderungen) sind nicht gelesen und nicht modelliert:
+`ergebnis` gibt für Taten vor dem 26. 9. 2024 `nichtGeregelt` aus.
+
+Wortlaut (§ 26, Fassung `LBG40026951`):
+* Abs 1, Eingang: „Eine Verwaltungsübertretung begeht, wer“; es folgen die Ziffern 1 bis 23. Eine gerichtliche
+  Subsidiarität (wie in NÖ) enthält dieser Absatz nicht.
+* Abs 3: „Eine Verwaltungsübertretung ist von der Bezirksverwaltungsbehörde mit einer Geldstrafe von mindestens 2 500 Euro
+  bis höchstens 50 000 Euro, im Fall der Uneinbringlichkeit der Geldstrafe mit einer Ersatzfreiheitsstrafe bis zu sechs
+  Wochen, zu bestrafen.“
+* Abs 4: „Übertretungen nach Abs. 1 sind, soweit der dadurch geschaffene rechtswidrige Zustand anhält, Dauerdelikte.“
+* Abs 5: „Geldstrafen nach Abs. 1 fließen dem Österreichischen Institut für Bautechnik zu“.
+* Abs 6: „Bauprodukte, auf die sich eine Verwaltungsübertretung nach Abs. 1 Z 1, 3 bis 14, 18, 19 und 21 bezieht, können
+  für verfallen erklärt werden, wenn die Wirtschaftsakteurin oder der Wirtschaftsakteur nicht sicherstellt, dass diese
+  Bauprodukte nicht auf dem Markt bereitgestellt werden.“
+
+Annahmen: Die Tatzeit ist der Tag, an dem die Tat beginnt (Eingabe). Eine Tat, die vor dem 26. 9. 2024 beginnt und danach
+andauert (Dauerdelikt, Abs 4), ist `nichtGeregelt` (Lesart), nicht die neue Fassung. Die Ziffer ist die Nummer des Abs 1;
+andere Zahlen sind keine Tatbestände. Ob die Tat den Tatbestand der Ziffer erfüllt, ist eine Tatfrage (Eingabe, nicht geprüft).
+
+## Rechtsprechung
+
+Die Suche nach dem Titel „Burgenländisches Bauprodukte- und Marktüberwachungsgesetz“ (Vwgh, Lvwg, Vfgh) fand keinen Rechtssatz.
+Die Abfrage nach § 26 ist beim Reader.
+
+## Geltungsbeginn
+
+Die Ziffern des Abs 1 verweisen auf Vorschriften des Gesetzes selbst (etwa § 2a, §§ 16b bis 17e) und auf Verordnungen der
+EU. Das Modell prüft nur, ob die Ziffer den Rahmen auslöst; ob die Verweisziele in der Fassung von damals gleich lauteten,
+ist nicht geprüft. Taten vor dem 26. 9. 2024 gibt das Modell nicht nach der neueren Fassung aus.
+
+## Befunde
+
+* Der Strafrahmen ist für alle 23 Ziffern gleich: mindestens 2.500 Euro, höchstens 50.000 Euro (`bgldbauprodg_rahmen_alle_ziffern`).
+  Anders als in Niederösterreich und in der Steiermark gibt es hier einen Mindestbetrag.
+* Verfall ist nur bei den Ziffern 1, 3 bis 14, 18, 19 und 21 möglich; bei den übrigen Ziffern nie (`bgldbauprodg_verfall_nur_faehige`).
+* Der Verfall ist eine Befugnis: Er entfällt, sobald die Wirtschaftsakteurin oder der Wirtschaftsakteur sicherstellt,
+  dass die Bauprodukte nicht auf den Markt kommen (`bgldbauprodg_verfall_nach_sicherung`; die Verknüpfung steht im Gemeinsamen Modul
+  `BauprodukteLaender.verfallMoeglichWertung`).
+
+## Nicht modelliert
+
+* Abs 1 Z 22 (Baustoffliste ÖE und ETA) und Z 23 (Anordnungen der Behörde, ausgenommen Entscheidungen nach § 25a): die
+  Ziffern sind als Tatbestand gezählt, ihr Inhalt wird nicht geprüft.
+* Abs 2 (Gleichstellung von Datenplakette, Verpackung und Begleitunterlagen mit der Kennzeichnung).
+* Abs 4 Satz 2 (Verjährungsbeginn ab Herstellung des rechtskonformen Zustands) und § 31 VStG: nur als Text.
+* Abs 5: Zweck der Geldstrafen (Marktüberwachung), ohne Rechtsfolge für den Betroffenen.
+* Strafbemessung innerhalb des Rahmens (VStG § 19); Ersatzfreiheitsstrafe nur als Text (sechs Wochen).
+-/
+
+-- Modultabelle: § 26 Bgld. Bauprodukte- und Marktüberwachungsgesetz 2016 (Strafrahmen, Verfall, Dauerdelikt; Fassung ab 26. 9. 2024) | `bgldbauprodg_rahmen_alle_ziffern`, `bgldbauprodg_verfall_nur_faehige`
+
+namespace AustrianLawLean.BgldBauprodG.Strafen
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.BauprodukteLaender (Strafrahmen Zufluss Ergebnis verfallMoeglichWertung)
+
+/-- Erster Tag der modellierten Fassung von § 26 (`LBG40026951`). -/
+def inkraft : Datum := ⟨2024, 9, 26⟩
+
+/-- Die Ziffern des Abs 1 sind 1 bis 23. -/
+def zifferGueltig (z : Nat) : Bool := decide (1 ≤ z ∧ z ≤ 23)
+
+/-- Abs 3: Strafrahmen 2.500 bis 50.000 Euro für alle Ziffern 1 bis 23; für andere Zahlen gibt es keinen Rahmen. -/
+def rahmenZ (z : Nat) : Option Strafrahmen :=
+  if zifferGueltig z then some ⟨some 2500, 50000⟩ else none
+
+/-- Abs 6: Ziffern, bei denen Verfall in Frage kommt: 1, 3 bis 14, 18, 19 und 21. -/
+def verfallFaehig (z : Nat) : Bool :=
+  decide (z = 1 ∨ (3 ≤ z ∧ z ≤ 14) ∨ z = 18 ∨ z = 19 ∨ z = 21)
+
+/-- Abs 5: Geldstrafen fließen dem Österreichischen Institut für Bautechnik zu. -/
+def zufluss : Zufluss := .institut
+
+/-- Ergebnis für eine Tat, die am `tatbeginn` beginnt, Ziffer `z`. Vor `inkraft` gibt es kein Modell (`nichtGeregelt`). -/
+def ergebnis (tatbeginn : Datum) (z : Nat) : Ergebnis :=
+  if Datum.lt tatbeginn inkraft then .nichtGeregelt
+  else match rahmenZ z with
+    | some r => .rahmen r
+    | none => .nichtGeregelt
+
+/-- Verfall nach Abs 6 als Wertung; `sichergestellt` ist die Eingabe, ob die Wirtschaftsakteurin oder der Wirtschaftsakteur
+    sicherstellt, dass die Bauprodukte nicht auf den Markt kommen. -/
+def verfall (z : Nat) (sichergestellt : AustrianLawLean.Grundlagen.Wertung.Wertung) :
+    AustrianLawLean.Grundlagen.Wertung.Wertung :=
+  verfallMoeglichWertung (verfallFaehig z) sichergestellt
+
+/-! ## Sätze und Beispiele -/
+
+/-- Für alle Ziffern 1 bis 23 ist der Rahmen 2.500 bis 50.000 Euro (Abs 3). Der Mindestbetrag gilt hier für alle Ziffern. -/
+theorem bgldbauprodg_rahmen_alle_ziffern :
+    ∀ z : Fin 24, zifferGueltig z.val = true → rahmenZ z.val = some ⟨some 2500, 50000⟩ := by
+  decide
+
+/-- Ohne Ziffer (0, 24) gibt es keinen Rahmen, und das Ergebnis ist „nicht geregelt“, nie eine Strafe: Schweigen ist nicht „nein“. -/
+theorem bgldbauprodg_keine_ziffer_nicht_geregelt :
+    rahmenZ 0 = none ∧ rahmenZ 24 = none ∧ ergebnis ⟨2026, 1, 1⟩ 24 = .nichtGeregelt := by
+  decide
+
+/-- Verfall kommt nur bei den Ziffern von Abs 6 in Frage: für alle anderen Ziffern bleibt er aus, auch bei offener Sicherung. -/
+theorem bgldbauprodg_verfall_nur_faehige :
+    ∀ z : Fin 24, verfallFaehig z.val = false → verfall z.val .ja = .nein ∧ verfall z.val .offen = .nein := by
+  decide
+
+/-- Die Sicherung schließt den Verfall aus; ohne Sicherung ist er (als Befugnis) möglich; bei offener Sicherung bleibt er offen. -/
+theorem bgldbauprodg_verfall_nach_sicherung :
+    verfall 5 .ja = .nein ∧ verfall 5 .nein = .ja ∧ verfall 5 .offen = .offen := by
+  decide
+
+/-- Beispiel Z 2 (Einbauzeichen ÜA, Abs 1 Z 2): kein Verfall, auch wenn nichts sichergestellt ist. -/
+theorem beispiel_z2_kein_verfall :
+    verfall 2 .nein = .nein := by
+  decide
+
+/-- Beispiel Z 5, Tat am 1. 3. 2026: Rahmen 2.500 bis 50.000 Euro. -/
+theorem beispiel_z5_2026 :
+    ergebnis ⟨2026, 3, 1⟩ 5 = .rahmen ⟨some 2500, 50000⟩ := by
+  decide
+
+/-- Grenze zum Geltungsbeginn: am 25. 9. 2024 nichts Geregeltes, am 26. 9. 2024 der Rahmen der Ziffer 4. -/
+theorem bgldbauprodg_grenze_geltungsbeginn :
+    ergebnis ⟨2024, 9, 25⟩ 4 = .nichtGeregelt ∧
+    ergebnis ⟨2024, 9, 26⟩ 4 = .rahmen ⟨some 2500, 50000⟩ := by
+  decide
+
+/-- Die Liste der Ziffern mit Verfallsmöglichkeit ist genau 1, 3 bis 14, 18, 19 und 21 (Abs 6), zwischen 0 und 24. -/
+theorem bgld_verfall_liste :
+    (List.range 24).filter verfallFaehig = [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 18, 19, 21] := by
+  decide
+
+end AustrianLawLean.BgldBauprodG.Strafen
