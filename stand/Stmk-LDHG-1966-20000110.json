@@ -1,0 +1,53 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000110",
+  "normen": [
+    {
+      "kurz": "Stmk LDHG 1966",
+      "gesetzesnummer": "20000110",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LST40028708",
+      "dateien": [
+        "AustrianLawLean/StmkLDHG/Kommissionen.lean",
+        "AustrianLawLean/LehrerDiensthoheit/Sperren.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk LDHG 1966",
+      "gesetzesnummer": "20000110",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LST40017079",
+      "dateien": [
+        "AustrianLawLean/StmkLDHG/Kommissionen.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk LDHG 1966",
+      "gesetzesnummer": "20000110",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LST40028712",
+      "dateien": [
+        "AustrianLawLean/StmkLDHG/Kommissionen.lean",
+        "AustrianLawLean/LehrerDiensthoheit/Sperren.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk LDHG 1966",
+      "gesetzesnummer": "20000110",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LST40013398",
+      "dateien": [
+        "AustrianLawLean/StmkLDHG/Kommissionen.lean",
+        "AustrianLawLean/LehrerDiensthoheit/Sperren.lean"
+      ]
+    }
+  ]
+}

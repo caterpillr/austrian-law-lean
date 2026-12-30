@@ -1991,6 +1991,7 @@ FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "SbgBezuegeKollegialorgane": 3,  # AustrianLawLean/Fragen/SbgBezuegeKollegialorgane.lean (Salzburg: Sitzungsgeld, Beitrag § 23a Bezügegesetz 1992)
     "Objektivierung": 2,  # AustrianLawLean/Fragen/Objektivierung.lean (K-OG Kärnten: Aufnahme in den Landesdienst)
+    "LehrerDiensthoheitRest": 2,  # AustrianLawLean/Fragen/LehrerDiensthoheitRest.lean (Diensthoheit Landeslehrpersonen Oberösterreich, Steiermark, Tirol)
     "SbgLehrerPVWO": 2,  # AustrianLawLean/Fragen/SbgLehrerPVWO.lean (Lehrer-Personalvertretungswahl Salzburg)
     "HeizungBurgenland": 3,  # AustrianLawLean/Fragen/HeizungBurgenland.lean (Heizungen: Überprüfung, Mängel, Strafen)
     "EnergiearmutKwk": 3,  # AustrianLawLean/Fragen/EnergiearmutKwk.lean (Energiearmuts-Definitions-Gesetz, KWK-Gesetz)

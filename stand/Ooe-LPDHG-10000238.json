@@ -1,0 +1,28 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000238",
+  "normen": [
+    {
+      "kurz": "Oö LPDHG",
+      "gesetzesnummer": "10000238",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "7a",
+      "dokumentnummer": "LOO40020810",
+      "dateien": [
+        "AustrianLawLean/OoeLDHG/Kommissionen.lean"
+      ]
+    },
+    {
+      "kurz": "Oö LPDHG",
+      "gesetzesnummer": "10000238",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LOO40019552",
+      "dateien": [
+        "AustrianLawLean/OoeLDHG/Kommissionen.lean"
+      ]
+    }
+  ]
+}

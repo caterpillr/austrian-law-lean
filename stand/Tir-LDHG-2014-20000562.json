@@ -1,0 +1,51 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000562",
+  "normen": [
+    {
+      "kurz": "Tir LDHG 2014",
+      "gesetzesnummer": "20000562",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LTI40041349",
+      "dateien": [
+        "AustrianLawLean/TirLDHG/Kommissionen.lean",
+        "AustrianLawLean/LehrerDiensthoheit/Sperren.lean"
+      ]
+    },
+    {
+      "kurz": "Tir LDHG 2014",
+      "gesetzesnummer": "20000562",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LTI40041350",
+      "dateien": [
+        "AustrianLawLean/TirLDHG/Kommissionen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir LDHG 2014",
+      "gesetzesnummer": "20000562",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LTI40036440",
+      "dateien": [
+        "AustrianLawLean/TirLDHG/Kommissionen.lean"
+      ]
+    },
+    {
+      "kurz": "Tir LDHG 2014",
+      "gesetzesnummer": "20000562",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LTI40054385",
+      "dateien": [
+        "AustrianLawLean/TirLDHG/Kommissionen.lean"
+      ]
+    }
+  ]
+}

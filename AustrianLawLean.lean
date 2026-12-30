@@ -2838,6 +2838,7 @@ import AustrianLawLean.Fragen.Landtagswahl
 import AustrianLawLean.Fragen.LandtagswahlVerfahren
 import AustrianLawLean.Fragen.Lebensalter
 import AustrianLawLean.Fragen.Lebensmittel
+import AustrianLawLean.Fragen.LehrerDiensthoheitRest
 import AustrianLawLean.Fragen.Lehrerdienstrecht
 import AustrianLawLean.Fragen.Leiharbeit
 import AustrianLawLean.Fragen.Leistungsbezug
@@ -4618,6 +4619,7 @@ import AustrianLawLean.LDG.Freistellung
 import AustrianLawLean.LDG.Lehrverpflichtung
 import AustrianLawLean.LDG.Mehrdienst
 import AustrianLawLean.LDG.Ruhestand
+import AustrianLawLean.LehrerDiensthoheit.Sperren
 import AustrianLawLean.LFAbgabe.Betriebe
 import AustrianLawLean.LFG.Betrieb
 import AustrianLawLean.LFG.Gebiete
@@ -5126,6 +5128,7 @@ import AustrianLawLean.OoeLBG.Pflicht
 import AustrianLawLean.OoeLBG.Strafen
 import AustrianLawLean.OoeLBG.Totenbeschau
 import AustrianLawLean.OoeLBG.Ueberfuehrung
+import AustrianLawLean.OoeLDHG.Kommissionen
 import AustrianLawLean.OoeLTWO.Wahlrecht
 import AustrianLawLean.OoeLuftEG.Abnahme
 import AustrianLawLean.OoeLuftEG.Bewilligung
@@ -5988,6 +5991,7 @@ import AustrianLawLean.StmkLBG.Grab
 import AustrianLawLean.StmkLBG.Strafen
 import AustrianLawLean.StmkLBG.Totenbeschau
 import AustrianLawLean.StmkLBG.Ueberfuehrung
+import AustrianLawLean.StmkLDHG.Kommissionen
 import AustrianLawLean.StmkLKlubFinVG.Zuwendung
 import AustrianLawLean.StmkLTWO.Wahlrecht
 import AustrianLawLean.StmkOBG.Bewilligung
@@ -6488,6 +6492,7 @@ import AustrianLawLean.TirKAG.Kostenbeitrag
 import AustrianLawLean.TirKAG.Patient
 import AustrianLawLean.TirKKMG.Strafen
 import AustrianLawLean.TirKKMG.Verguetung
+import AustrianLawLean.TirLDHG.Kommissionen
 import AustrianLawLean.TirLFG.Kosten
 import AustrianLawLean.TirLFG.Mitglieder
 import AustrianLawLean.TirLPG.Draussen
