@@ -123,7 +123,7 @@ def bild1 : Baum Lage Blatt :=
 def bild2 : Baum Lage Blatt :=
   .fragen3 "kindv" "Verloren, als Sie noch nicht\nvoll handlungsfähig waren\n(meist: Kind), nicht durch\nEntziehung, seither fremd,\nrechtmäßig hier, und seit der\nVolljährigkeit höchstens\n2 Jahre?" Lage.alsKind "NOR40205575" (linkE `anspruchAlsKindVerloren)
     (.blatt .a12z2)
-    (.fragen3 "ehev" "Verloren durch Heirat mit einem\nAusländer, Annahme seiner oder,\ngleichzeitig mit dem Partner,\neiner anderen Staatsangehörigkeit\n(auch eingetragene Partner), Ehe seit höchstens 5 Jahren\naufgelöst, seither fremd?" Lage.durchEhe "NOR40076030" (linkE `anspruchNachEhe)
+    (.fragen3 "ehev" "Verloren durch Heirat mit einem\nAusländer, durch Annahme seiner\nStaatsangehörigkeit oder weil Sie\nbeide zugleich dieselbe annahmen\n(auch eingetragene Partner), Ehe seit höchstens 5 Jahren\naufgelöst, seither fremd?" Lage.durchEhe "NOR40076030" (linkE `anspruchNachEhe)
       (.blatt .a13)
       (.fragen3 "zehnj" "Waren Sie mindestens 10 Jahre\nununterbrochen Österreicher,\nnicht durch Entziehung\nverloren, und leben Sie jetzt\nin Österreich?" Lage.zehnJahreStb "NOR40278073" (linkE `ohneWartezeit)
         (.blatt .ohneWarten) (.blatt .weiter3) (.blatt .frueherOffen))
@@ -196,7 +196,7 @@ def bild8 : Baum Lage Blatt :=
 def bild9 : Baum Lage Blatt :=
   .fragen3 "koerp" "Sind Sie unter 14, laut\namtsärztlichem Gutachten\ndauerhaft zu krank dafür, oder\naus anderem Grund als dem Alter\nnicht selbst handlungsfähig?" Lage.koerper "NOR40193317" (linkE `ausnahme10a)
     (.blatt .weiter10)
-    (.fragen3 "sch" "Sind Sie minderjährig und in\nder Schulpflicht: Volksschule (auch\nim Semester davor) oder höhere Schule mit positiver\nDeutschnote?" Lage.schule "NOR40193317" (linkE `schuelerNachweise)
+    (.fragen3 "sch" "Sind Sie minderjährig und in\nder Schulpflicht: Volksschule\n(auch im Semester davor), oder\nMittelschule, Gymnasium oder\nähnliche Schule mit positiver\nDeutschnote?" Lage.schule "NOR40193317" (linkE `schuelerNachweise)
       (.blatt .weiter10)
       (.fragen3 "sonder" "Gilt ein Sonderfall: früher\nmindestens 10 Jahre ununter-\nbrochen Österreicher, nicht\ndurch Entziehung verloren,\njetzt hier; 1945 verfolgt\n(Wiedererwerb); Wiedererwerb\nnach Ehe; Anzeige (Verfolgte,\nIrrtum, Vaterschaft); Bundes-\nregierung; oder Ehe mit einem\nStaatsbediensteten im Ausland?" Lage.sonderfall "NOR40193317" (linkE `ausnahme10a)
         (.blatt .weiter10)

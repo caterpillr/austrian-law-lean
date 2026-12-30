@@ -64,7 +64,7 @@ Alle 25 Bilder und die drei Seiten am Normtext gelesen (StbG §§ 7, 10 bis 17, 
 * Falsche Verneinung: Frühere Staatsbürger kommen aus Bild 2 zu Bild 6 und lasen dort nach langem Auslandsaufenthalt „Die Frist läuft neu“. Ihre Wege haben keine Wartezeit; die Frage und die Seite sagen das jetzt.
 * Lücke: § 13 Z 1 lit b (gleichzeitig mit dem Ehegatten dieselbe fremde Staatsangehörigkeit erworben) fehlte in Bild 2.
 * Zu weit: „Kinder unter 14 nach § 12“ beim Lebensunterhalt gilt nur für § 12 Abs 2, also das Kind aus Bild 1.
-* § 10a Abs 3 Z 1: Volksschule auch im vorangegangenen Semester.
+* Falsche Verneinung: Bild 9 fragte bei der Deutschnote nach der „höheren Schule“. § 10a Abs 3 Z 2 gilt für jede Sekundarschule, also auch die Mittelschule. Zu Z 1: Volksschule auch im vorangegangenen Semester.
 * Zivildienstseite: Der Absatz zu § 76a ZDG hieß irrtümlich „Verurteilung“.
 
 ## Bilder
