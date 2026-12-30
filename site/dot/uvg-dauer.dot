@@ -1,0 +1,21 @@
+digraph "Ab wann und wie lange?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Ab wann und wie lange?"; labelloc=t; fontname="Helvetica";
+  "lauf" [label="Gibt oder gab es schon\neinen Vorschuss?", URL="docs/AustrianLawLean/UVG/Hoehe.html#AustrianLawLean.UVG.Hoehe.gewaehrungsmonate", tooltip="Gibt oder gab es schon einen Vorschuss?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108915/NOR40108915.html", fillcolor="#dbe9f7"];
+  "bald" [label="Läuft er bald aus\noder ist er schon\nzu Ende?", URL="docs/AustrianLawLean/UVG/Hoehe.html#AustrianLawLean.UVG.Hoehe.weitergewaehrung", tooltip="Läuft er bald aus oder ist er schon zu Ende?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108921/NOR40108921.html", fillcolor="#f2f2f2"];
+  "drei" [label="Höchstens 3 Monate\nseit Ende des letzten\nZahlmonats?", URL="docs/AustrianLawLean/UVG/Hoehe.html#AustrianLawLean.UVG.Hoehe.weitergewaehrung", tooltip="Höchstens 3 Monate seit Ende des letzten Zahlmonats?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108921/NOR40108921.html", fillcolor="#f2f2f2"];
+  "d-verl" [label="Weitergewährung jetzt\nbeantragen: bis 5 weitere\nJahre. Nicht, wenn wohl\nvoll gezahlt wird oder\nVoraussetzungen fehlen.", URL="docs/AustrianLawLean/UVG/Hoehe.html#AustrianLawLean.UVG.Hoehe.weitergewaehrung", tooltip="Weitergewährung jetzt beantragen: bis 5 weitere Jahre. Nicht, wenn wohl voll gezahlt wird oder Voraussetzungen fehlen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108921/NOR40108921.html", fillcolor="#d0d0d0", peripheries=2];
+  "d-spaet" [label="Verlängerung zu spät.\nNeuer Antrag: gilt ab\nseinem Monat.", URL="docs/AustrianLawLean/UVG/Hoehe.html#AustrianLawLean.UVG.Hoehe.gewaehrungsmonate", tooltip="Verlängerung zu spät. Neuer Antrag: gilt ab seinem Monat.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108915/NOR40108915.html", fillcolor="#d0d0d0", peripheries=2];
+  "d-offen" [label="Offen: Sofort\nWeitergewährung\nbeantragen.", URL="docs/AustrianLawLean/UVG/Hoehe.html#AustrianLawLean.UVG.Hoehe.weitergewaehrung", tooltip="Offen: Sofort Weitergewährung beantragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108921/NOR40108921.html", fillcolor="#d0d0d0", peripheries=2];
+  "d-weiter" [label="Er läuft. Änderungen\n(Heim, Einzug beim\nElternteil) dem\nGericht melden.", URL="docs/AustrianLawLean/UVG/Voraussetzungen.html#AustrianLawLean.UVG.Voraussetzungen.bestehtWeiter", tooltip="Er läuft. Änderungen (Heim, Einzug beim Elternteil) dem Gericht melden.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108923/NOR40108923.html", fillcolor="#d0d0d0", peripheries=2];
+  "d-neu" [label="Ab dem Monat des\nAntrags, längstens\n5 Jahre, nie über den\nMonat des 18. Geburts-\ntags hinaus.", URL="docs/AustrianLawLean/UVG/Hoehe.html#AustrianLawLean.UVG.Hoehe.gewaehrungsmonate", tooltip="Ab dem Monat des Antrags, längstens 5 Jahre, nie über den Monat des 18. Geburts- tags hinaus.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108915/NOR40108915.html", fillcolor="#d0d0d0", peripheries=2];
+  "lauf" -> "bald" [label="ja"];
+  "bald" -> "drei" [label="ja"];
+  "drei" -> "d-verl" [label="ja"];
+  "drei" -> "d-spaet" [label="nein"];
+  "drei" -> "d-offen" [label="unklar"];
+  "bald" -> "d-weiter" [label="nein"];
+  "lauf" -> "d-neu" [label="nein"];
+}
