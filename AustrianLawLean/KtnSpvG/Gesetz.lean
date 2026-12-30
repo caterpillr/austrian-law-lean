@@ -471,7 +471,11 @@ def berichtFrist (geschaeftsjahr : Nat) : Datum :=
 Z 1 und 3 und die sichergestellten Rechtsträger; Gemeinden leiten die Angaben mit dem Rechnungsabschluss weiter (Abs 6), dafür nennt die
 Bestimmung kein Datum (`none`). Zum freien Tag siehe die Annahmen (Lesart).
 @key 20000315/p12/abs1
-@key 20000315/p12/abs6 -/
+@key 20000315/p12/abs6
+@nicht-modelliert 20000315/p12/abs2: Veröffentlichung auf der Homepage; Pflicht ohne eigene Frist.
+@nicht-modelliert 20000315/p12/abs3: Übermittlung des Landesberichts an Landtag und Landesrechnungshof; Empfänger, keine Rechenregel.
+@nicht-modelliert 20000315/p12/abs4: Empfänger des Berichts landesnaher Rechtsträger; keine eigene Frist.
+@nicht-modelliert 20000315/p12/abs5: Empfänger des Berichts der übrigen Rechtsträger; keine eigene Frist. -/
 def berichtRechtzeitig (t : Traeger) (geschaeftsjahr : Nat) (tag : Datum) : Option Wertung :=
   if t = .gemeinde then none
   else some (rechtzeitigMitOderOhneVerschiebung (berichtFrist geschaeftsjahr) tag)
@@ -491,7 +495,8 @@ theorem ktnspvg_bericht_grenzen :
     berichtRechtzeitig .sichergestellt 2023 ⟨2024, 6, 1⟩ = some nein := by decide
 
 /-- § 12 Abs 7 K-SpvG (eingefügt durch LGBl. Nr. 39/2025; Anlage 1 Art II Abs 2: erstmals für das Geschäftsjahr 2025): Bestätigung der Einhaltung
-durch den Abschlussprüfer, wenn der Jahresabschluss zwingend zu prüfen ist. Vor dem Geschäftsjahr 2025 gilt die Pflicht nicht. -/
+durch den Abschlussprüfer, wenn der Jahresabschluss zwingend zu prüfen ist. Vor dem Geschäftsjahr 2025 gilt die Pflicht nicht.
+@key 20000315/p12/abs7 -/
 def abschlusspruefungBestaetigungFestgestellt (geschaeftsjahrBeginn : Datum) (pruefungspflicht : Bool) : Bool :=
   Datum.le { jahr := 2025, monat := 1, tag := 1 } geschaeftsjahrBeginn && pruefungspflicht
 
