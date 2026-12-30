@@ -30,7 +30,7 @@ theorem salzburg_embryo_selbst :
     **Antwort:** Ja, das Tierzuchtgesetz steht dem nicht entgegen: Für Tiere desselben Betriebs gilt die Ausnahme. Die
     veterinärrechtlichen Regeln bleiben, und besamen dürfen nur die dafür vorgesehenen Personen (§ 9 Abs 2 und 5 Wr. TZG 2021). -/
 theorem wien_samen_selber_betrieb (s : WrTZG.Besamung.Samen) :
-    WrTZG.Besamung.verwendungStehtNichtEntgegen s true ⟨2026, 3, 1⟩ = some true :=
+    WrTZG.Besamung.verwendungStehtNichtEntgegen s true ⟨2026, 3, 1⟩ = some .ja :=
   WrTZG.Besamung.selber_betrieb_immer s _ (by decide)
 
 /-- **Frage:** Sie wollen in Tirol Samen eines Zuchtstiers abgeben, der nur eine Leistungsprüfung hat. Reicht das?
@@ -47,7 +47,7 @@ theorem tirol_pferdeembryo :
     TirTZG.Besamung.embryoAbgabeStehtNichtEntgegen TirTZG.Besamung.beispielPferdeembryo ⟨2026, 3, 1⟩ = some true := by
   decide +kernel
 
-/-- **Frage:** Sie wurden in Wien innerhalb von fünf Jahren zweimal von der Verwaltungsbehörde wegen Verstößen gegen
+/-- **Frage:** Sie wurden in Wien in den letzten fünf Jahren zweimal von der Verwaltungsbehörde wegen Verstößen gegen
     Tierschutzvorschriften rechtskräftig bestraft. Dürfen Sie als Eigenbestandsbesamerin oder Eigenbestandsbesamer beginnen?
     **Antwort:** Nein, dann fehlt die Verlässlichkeit. Eine einzige Verwaltungsstrafe genügt dafür nicht, eine Verurteilung durch ein
     Gericht schon (§ 12 Abs 3 Wr. TZG 2021). -/
@@ -59,10 +59,10 @@ theorem wien_zwei_strafen :
 
 /-- **Frage:** Sie wurden in Salzburg 2025 nur mit einer Verwaltungsstrafe nach dem Tierschutzrecht belegt. Schließt Sie das als
     Besamungstechnikerin oder Besamungstechniker aus?
-    **Antwort:** Nein. In Salzburg zählt dafür nur die Verurteilung durch ein ordentliches Gericht (§ 15 Abs 3 Sbg. TZG 2021). Ausbildung
-    und Anzeige brauchen Sie trotzdem. -/
+    **Antwort:** Das ist offen. Ein gesetzlicher Ausschlussgrund ist nur die Verurteilung durch ein ordentliches Gericht; verlässlich
+    müssen Sie trotzdem sein, und das beurteilt die Behörde im Einzelfall (§ 15 Abs 1 und 3 Sbg. TZG 2021). -/
 theorem salzburg_verwaltungsstrafe :
-    SlbgTZG.Besamung.taetigkeit SlbgTZG.Besamung.beispielPerson ⟨2026, 3, 1⟩ = some .keinHindernis := by
+    SlbgTZG.Besamung.taetigkeit { SlbgTZG.Besamung.beispielPerson with verlaesslich := .offen } ⟨2026, 3, 1⟩ = some .offen := by
   decide +kernel
 
 /-- **Frage:** Ihr Zuchtverband sitzt in einem anderen Bundesland. Sie haben in Wien am 2. März 2026 angezeigt, dort tätig zu werden,
@@ -78,7 +78,7 @@ theorem wien_schweigen :
     **Antwort:** Nein. Die Anerkennung endet mit Ablauf des sechsten auf die Verlegung folgenden Monats, hier am 30. September
     (§ 2 Abs 5 Z 2 Sbg. TZG 2021). -/
 theorem salzburg_sitzverlegung :
-    SlbgTZG.Verfahren.anerkennungBesteht SlbgTZG.Verfahren.beispielVerlegung ⟨2026, 10, 1⟩ = some .nein := by
+    SlbgTZG.Verfahren.nichtDurchVerlegungErloschen SlbgTZG.Verfahren.beispielVerlegung ⟨2026, 10, 1⟩ = some .nein := by
   decide +kernel
 
 /-- **Frage:** In Tirol wurde Ihrem Zuchtverband ein Zuchtprogramm verweigert, die Unterrichtung kam am 2. März 2026. Ist ein
@@ -88,10 +88,10 @@ theorem tirol_ueberpruefung :
     TirTZG.Verfahren.bescheidAusserKraft { Tierzucht.Verfahren.beispielAntrag with eingebracht := ⟨2026, 3, 31⟩ } = some .nein := by
   decide +kernel
 
-/-- **Frage:** Sie haben in Wien am 10. März 2026 ein weibliches Tier decken lassen. Müssen Sie den Belegschein am 10. März 2031 noch
-    aufbewahren?
-    **Antwort:** Ja, mindestens fünf Jahre ab der Belegung (§ 7 Abs 1 Wr. TZG 2021). -/
-theorem wien_belegschein : WrTZG.Besamung.aufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 10⟩ = true := by
+/-- **Frage:** Sie haben in Wien am 10. März 2026 ein weibliches Tier zum Decken zu einem Vatertier gebracht (keine gemeinsame Herde).
+    Müssen Sie den Belegschein am 10. März 2031 noch aufbewahren?
+    **Antwort:** Ja, mindestens fünf Jahre ab der Belegung (§ 7 Abs 1 und 2 Wr. TZG 2021). -/
+theorem wien_belegschein : WrTZG.Besamung.belegAufzubewahren false ⟨2026, 3, 10⟩ ⟨2031, 3, 10⟩ = true := by
   decide +kernel
 
 end AustrianLawLean.Fragen.TierzuchtLaender

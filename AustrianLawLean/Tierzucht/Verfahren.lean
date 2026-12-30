@@ -13,6 +13,8 @@ nach längstens sieben Jahren (§ 18 Abs 5 Wr. TZG 2021, § 20 Abs 5 Tir. TZG 20
 
 * Die vier Wochen für den Überprüfungsantrag sind eine Verfahrensfrist: Fällt ihr Ende auf einen freien Tag, rückt es nach § 33 Abs 2
   AVG; im Frühjahr 2020 galt die Unterbrechung nach dem COVID-19-VwBG (`Grundlagen.GrundverkehrFrist.antragsfrist`).
+* Ob die Tage im Postlauf nach § 33 Abs 3 AVG mitzählen, entscheidet der Aufrufer: `eingebracht` ist der für die Frist maßgebliche
+  Tag (bei Postaufgabe der Tag der Übergabe an den Zustelldienst).
 * Fehlen dem Antrag die Gründe oder die Übersetzung, ist er nicht schon unwirksam: Die Behörde kann die Verbesserung auftragen
   (§ 13 Abs 3 AVG). Das Ergebnis ist `offen`.
 * Die vier Wochen der Behörde nach einer Anzeige laufen ab deren Einlangen (§ 5 Abs 3 Sbg. nennt keinen Beginn). Ob ihr Ende an
@@ -74,6 +76,9 @@ structure Anzeige where
   einlangen : Datum
   /-- Die verlangten Unterlagen (genehmigtes Zuchtprogramm, gegebenenfalls Nachweis) liegen vollständig vor. -/
   unterlagenVollstaendig : Wertung
+  /-- Der Zuchtverband führt das Programm dort, woher er kommt, rechtmäßig durch (Wien, Tirol) bzw. es ist dort genehmigt
+      (Salzburg). -/
+  berechtigtImHerkunftsland : Wertung
   /-- Tag, an dem die Behörde Einwände erhoben bzw. die Prüfung mitgeteilt hat. -/
   einwandAm : Option Datum
   /-- Ob dieser Einwand den Anforderungen des Gesetzes genügt (Wien, Tirol: begründet). -/
@@ -110,26 +115,30 @@ def anzeigestand (a : Anzeige) (tag : Datum) : Option Anzeigestand :=
       | .ja => .fristLaeuft
       | .offen => .offen
       | .nein =>
-        if einwandWirkt a == .nein && a.unterlagenVollstaendig == .ja && a.verweigerungsgrund == .nein then .giltAlsGenehmigt
+        if einwandWirkt a == .nein && a.unterlagenVollstaendig == .ja && a.berechtigtImHerkunftsland == .ja
+            && a.verweigerungsgrund == .nein then .giltAlsGenehmigt
         else .offen
 
-/-- Die Genehmigung durch Schweigen tritt nie ein, wenn die Unterlagen nicht sicher vollständig sind, ein Einwand möglicherweise wirkt
+/-- Die Genehmigung durch Schweigen tritt nie ein, wenn die Unterlagen nicht sicher vollständig sind, die Berechtigung im
+    Herkunftsland nicht feststeht, ein Einwand möglicherweise wirkt
     oder ein Verweigerungsgrund nicht ausgeschlossen ist. -/
 theorem nie_ohne_voraussetzungen (a : Anzeige) (tag : Datum)
-    (h : a.unterlagenVollstaendig ≠ .ja ∨ einwandWirkt a ≠ .nein ∨ a.verweigerungsgrund ≠ .nein) :
+    (h : a.unterlagenVollstaendig ≠ .ja ∨ a.berechtigtImHerkunftsland ≠ .ja ∨ einwandWirkt a ≠ .nein
+      ∨ a.verweigerungsgrund ≠ .nein) :
     anzeigestand a tag ≠ some .giltAlsGenehmigt := by
   unfold anzeigestand
   generalize einwandWirkt a = w at h ⊢
   generalize behoerdenfrist a.einlangen (Datum.plusTage a.einlangen 28) tag = b
   generalize a.unterlagenVollstaendig = u at h ⊢
   generalize a.verweigerungsgrund = v at h ⊢
+  generalize a.berechtigtImHerkunftsland = x at h ⊢
   generalize Datum.lt tag a.einlangen = l
   generalize (match a.einwandAm with | some d => Datum.le d tag | none => false) = e
   revert h
-  cases w <;> cases b <;> cases u <;> cases v <;> cases l <;> cases e <;> decide
+  cases w <;> cases b <;> cases u <;> cases v <;> cases x <;> cases l <;> cases e <;> decide
 
 /-- Anzeige am 2. März 2026, vollständig, ohne Einwand: Frist bis 30. März. -/
-def beispielAnzeige : Anzeige := ⟨⟨2026, 3, 2⟩, .ja, none, .nein, .nein⟩
+def beispielAnzeige : Anzeige := ⟨⟨2026, 3, 2⟩, .ja, .ja, none, .nein, .nein⟩
 
 example : anzeigestand beispielAnzeige ⟨2026, 3, 30⟩ = some .fristLaeuft
     ∧ anzeigestand beispielAnzeige ⟨2026, 3, 31⟩ = some .giltAlsGenehmigt
@@ -139,21 +148,26 @@ example : anzeigestand beispielAnzeige ⟨2026, 3, 30⟩ = some .fristLaeuft
     ∧ anzeigestand { beispielAnzeige with einwandAm := some ⟨2026, 3, 10⟩, einwandTraegt := .nein } ⟨2026, 4, 15⟩ = some .giltAlsGenehmigt
     ∧ anzeigestand { beispielAnzeige with einwandAm := some ⟨2026, 3, 10⟩, einwandTraegt := .offen } ⟨2026, 4, 15⟩ = some .offen
     ∧ anzeigestand { beispielAnzeige with unterlagenVollstaendig := .nein } ⟨2026, 4, 15⟩ = some .offen
+    ∧ anzeigestand { beispielAnzeige with berechtigtImHerkunftsland := .offen } ⟨2026, 4, 15⟩ = some .offen
     ∧ anzeigestand { beispielAnzeige with verweigerungsgrund := .ja } ⟨2026, 4, 15⟩ = some .offen := by
   decide +kernel
 
-/-- Löschung personenbezogener Daten: Muss gelöscht sein? „längstens sieben Jahre nach der letzten inhaltlichen Verarbeitung“, soweit
-    nicht ein anhängiges Verfahren oder eine längere gesetzliche Aufbewahrungspflicht entgegensteht. Der Tag genau sieben Jahre danach
-    zählt noch zur Frist. -/
-def loeschpflicht (letzteVerarbeitung tag : Datum) (verfahrenAnhaengig laengerePflicht : Bool) : Bool :=
-  Datum.lt (Datum.plusJahre letzteVerarbeitung 7) tag && !verfahrenAnhaengig && !laengerePflicht
+/-- Löschung personenbezogener Daten: Muss die Stelle löschen? `verpflichtet`: Sie gehört zu denen, die das jeweilige Gesetz bindet
+    (Wien: die nach § 18 Abs 1 und 2 Ermächtigten; Tirol: die nach § 20 Abs 1 und 2 Verantwortlichen; Salzburg: die nach § 24 Abs 1
+    Ermächtigten, nicht die Zuchtverbände). „längstens sieben Jahre nach der letzten inhaltlichen Verarbeitung“, soweit nicht ein
+    anhängiges Verfahren oder eine längere gesetzliche Aufbewahrungspflicht entgegensteht. -/
+def loeschpflicht (verpflichtet : Bool) (letzteVerarbeitung tag : Datum) (verfahrenAnhaengig laengerePflicht : Bool) : Bool :=
+  verpflichtet && Datum.lt (Datum.plusJahre letzteVerarbeitung 7) tag && !verfahrenAnhaengig && !laengerePflicht
 
 /-- Solange ein Verfahren anhängig ist, besteht die Löschpflicht nie. -/
-theorem keine_loeschpflicht_im_verfahren (l tag : Datum) (p : Bool) : loeschpflicht l tag true p = false := by
+theorem keine_loeschpflicht_im_verfahren (v : Bool) (l tag : Datum) (p : Bool) : loeschpflicht v l tag true p = false := by
   simp [loeschpflicht]
 
-example : loeschpflicht ⟨2026, 3, 10⟩ ⟨2033, 3, 10⟩ false false = false ∧ loeschpflicht ⟨2026, 3, 10⟩ ⟨2033, 3, 11⟩ false false = true
-    ∧ loeschpflicht ⟨2026, 3, 10⟩ ⟨2033, 3, 11⟩ true false = false ∧ loeschpflicht ⟨2026, 3, 10⟩ ⟨2033, 3, 11⟩ false true = false := by
+example : loeschpflicht true ⟨2026, 3, 10⟩ ⟨2033, 3, 10⟩ false false = false
+    ∧ loeschpflicht true ⟨2026, 3, 10⟩ ⟨2033, 3, 11⟩ false false = true
+    ∧ loeschpflicht false ⟨2026, 3, 10⟩ ⟨2033, 3, 11⟩ false false = false
+    ∧ loeschpflicht true ⟨2026, 3, 10⟩ ⟨2033, 3, 11⟩ true false = false
+    ∧ loeschpflicht true ⟨2026, 3, 10⟩ ⟨2033, 3, 11⟩ false true = false := by
   decide +kernel
 
 end AustrianLawLean.Tierzucht.Verfahren

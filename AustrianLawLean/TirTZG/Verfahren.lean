@@ -75,14 +75,14 @@ example : anzeige beispielAnzeige ⟨2026, 3, 31⟩ = some .giltAlsGenehmigt
     ∧ anzeige { beispielAnzeige with einlangen := ⟨2019, 4, 30⟩ } ⟨2026, 3, 31⟩ = none := by
   decide +kernel
 
-/-- § 3 Abs 7: Mit dem Widerruf oder der endgültigen Einstellung im Hauptsitzland erlischt das Recht, das Programm in Tirol
-    durchzuführen. -/
-def rechtInTirol (widerrufen endgueltigEingestellt : Bool) : Bool := !(widerrufen || endgueltigEingestellt)
+/-- § 3 Abs 7: Mit dem Widerruf oder der endgültigen Einstellung im Hauptsitzland geht das Recht verloren, das Programm in Tirol
+    durchzuführen. `false` heißt nur, dass Abs 7 es nicht nimmt. -/
+def rechtVerlorenNachAbs7 (widerrufen endgueltigEingestellt : Bool) : Bool := widerrufen || endgueltigEingestellt
 
 /-- § 20 Abs 8: Die Aufbewahrung des Zuchtbuchs ist am Tag `tag` noch sicherzustellen. -/
 def zuchtbuchAufzubewahren (einstellung tag : Datum) : Bool := fuenfJahreLaufen einstellung tag
 
-example : rechtInTirol false false = true ∧ rechtInTirol true false = false ∧ rechtInTirol false true = false
+example : rechtVerlorenNachAbs7 false false = false ∧ rechtVerlorenNachAbs7 true false = true ∧ rechtVerlorenNachAbs7 false true = true
     ∧ zuchtbuchAufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 10⟩ = true ∧ zuchtbuchAufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 11⟩ = false := by
   decide +kernel
 

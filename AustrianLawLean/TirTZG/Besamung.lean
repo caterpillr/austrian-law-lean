@@ -22,7 +22,7 @@ ausüben (§ 21 Abs 5).
 
 ## Befunde
 
-* Nach § 10 lit. b müssen Embryonen und Eizellen von Zuchtequiden und Hybridzuchtschweinen nie geprüfte Spendertiere haben, auch dann
+* Nach § 10 lit. b brauchen Embryonen und Eizellen von Zuchtequiden und Hybridzuchtschweinen keine geprüften Spendertiere, auch dann
   nicht, wenn das Zuchtprogramm eine Prüfung fordert. Der Text schreibt „Hybridzuchtscheinen“; gemeint sind offenbar die
   Hybridzuchtschweine (Schreibfehler).
 * § 7 verlangt auch bei Zuchtschweinen die Identifizierung des Spendertieres durch Blutgruppe oder gleich verlässliche Methode, ohne
@@ -33,13 +33,17 @@ ausüben (§ 21 Abs 5).
 * „rechtskräftig verurteilt“ in § 12 Abs 3: Eine gerichtliche Verurteilung zählt. Ob eine rechtskräftige Verwaltungsstrafe auch eine
   Verurteilung ist, lässt der Text offen.
 * „schwere“ Übertretungen ist eine Wertung.
-* Aus dem Fehlen des Grundes folgt nicht, dass die Person verlässlich ist; das Ergebnis heißt `keinAusschlussgrund`.
+* Aus dem Fehlen des gesetzlichen Grundes folgt nicht, dass die Person verlässlich ist; das ist die Eingabe `verlaesslich`.
 * Ob für die nach § 21 Abs 5 Weiterberechtigten die Verlässlichkeit weiter verlangt ist, lässt der Text offen.
 
 ## Nicht modelliert
 
 * Die Inhalte von Belegschein, Besamungsschein, Embryoübertragungsschein und Aufzeichnungen.
 * Das Verfahren zum Samenverbot (§ 9 Abs 3, 4 und 6) und die Verordnungsermächtigungen (§§ 13, 18).
+
+* Tierzuchtbescheinigungen nach Belegung und Besamung (§ 6 Abs 3, § 8 Abs 4, § 11 Abs 3), die Vorsorge gegen unbeabsichtigtes Decken
+  (§ 6 Abs 4).
+* Die fortgeltenden Aufbewahrungspflichten aus dem Gesetz 2008 (§ 21 Abs 3).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -70,38 +74,52 @@ structure Samen where
   /-- Der Abnehmer verlangt die Bescheinigung, weil die Nachkommen in ein anderes Zuchtbuch sollen. -/
   bescheinigungVerlangt : Bool
   bescheinigungMit : Bool
-  /-- § 9 Abs 2 oder 5: Für das Spendertier besteht ein Bescheid oder eine Verordnung mit Verbot. -/
-  verbot : Bool
+  /-- § 9 Abs 2: Ein Bescheid verbietet der gewinnenden Besamungsstation die Abgabe von Samen dieses Spendertieres. -/
+  verbotBescheid : Bool
+  /-- Die abgebende Stelle ist die gewinnende Besamungsstation. -/
+  gewinnendeStation : Bool
+  /-- § 9 Abs 5: Eine Verordnung verbietet Abgabe und Verwendung des Samens. -/
+  verbotVerordnung : Bool
   deriving DecidableEq, Repr
 
-/-- § 7 Tir. TZG 2019, dazu das Verbot nach § 9 Abs 2 und 5 (§ 19 Abs 1 Z 18): notwendige Voraussetzungen der Abgabe. `none` vor
-    dem Geltungsbeginn (bei bestehendem Verbot vor dem 1. Jänner 2022). -/
+/-- Die Voraussetzungen des § 7 lit. a bis e. -/
+def anforderungen (s : Samen) : Bool :=
+  s.zugelasseneStelle && s.identifiziert && samenPruefungErfuellt s.spender s.pruefung && s.gekennzeichnet
+    && (!s.bescheinigungVerlangt || s.bescheinigungMit)
+
+/-- § 7 Tir. TZG 2019 mit den Verboten nach § 9 Abs 2 und 5 (§ 19 Abs 1 Z 18): notwendige Voraussetzungen der Abgabe. Der Bescheid
+    trifft nur die gewinnende Station, die Verordnung jede Abgabe. `none` vor dem Geltungsbeginn (bei behauptetem Verbot vor dem
+    1. Jänner 2022). -/
 def abgabeStehtNichtEntgegen (s : Samen) (tag : Datum) : Option Bool :=
   if Datum.lt tag inkraft then none
-  else if s.verbot && Datum.lt tag inkraftErbfehler then none
-  else some (s.zugelasseneStelle && s.identifiziert && samenPruefungErfuellt s.spender s.pruefung && s.gekennzeichnet
-    && (!s.bescheinigungVerlangt || s.bescheinigungMit) && !s.verbot)
+  else if (s.verbotBescheid || s.verbotVerordnung) && Datum.lt tag inkraftErbfehler then none
+  else some (anforderungen s && !(s.verbotBescheid && s.gewinnendeStation) && !s.verbotVerordnung)
 
-/-- § 8 Abs 1 und 5: Verwendung zur künstlichen Besamung. Die Ausnahme für den selben Betrieb hebt ein Verbot nach § 9 nicht auf
-    (Lesart: § 8 Abs 5 weicht nur von Abs 1 ab). -/
+/-- § 8 Abs 1 und 5: Verwendung zur künstlichen Besamung. Der Bescheid nach § 9 Abs 2 verbietet die Verwendung nicht, erst die
+    Verordnung nach Abs 5; die Ausnahme für denselben Betrieb weicht nur von § 8 Abs 1 ab. -/
 def verwendungStehtNichtEntgegen (s : Samen) (selberBetrieb : Bool) (tag : Datum) : Option Bool :=
-  (abgabeStehtNichtEntgegen s tag).map (fun a => (selberBetrieb && !s.verbot) || a)
+  if Datum.lt tag inkraft then none
+  else if s.verbotVerordnung && Datum.lt tag inkraftErbfehler then none
+  else some ((selberBetrieb || anforderungen s) && !s.verbotVerordnung)
 
-/-- Ein Verbot nach § 9 schließt Abgabe und Verwendung aus, auch im selben Betrieb. -/
+/-- Die Verordnung nach § 9 Abs 5 schließt Abgabe und Verwendung aus, auch im selben Betrieb. -/
 theorem verbot_schliesst_aus (s : Samen) (b : Bool) (tag : Datum) (h : Datum.lt tag inkraftErbfehler = false)
-    (h0 : Datum.lt tag inkraft = false) (hv : s.verbot = true) :
+    (h0 : Datum.lt tag inkraft = false) (hv : s.verbotVerordnung = true) :
     abgabeStehtNichtEntgegen s tag = some false ∧ verwendungStehtNichtEntgegen s b tag = some false := by
   simp [verwendungStehtNichtEntgegen, abgabeStehtNichtEntgegen, h, h0, hv]
 
 /-- Ein Stiersamen aus der zugelassenen Station. -/
-def beispielStiersamen : Samen := ⟨true, .rind, ⟨false, true, false, true⟩, true, true, false, false, false⟩
+def beispielStiersamen : Samen := ⟨true, .rind, ⟨false, true, false, true⟩, true, true, false, false, false, false, false⟩
 
 example : abgabeStehtNichtEntgegen beispielStiersamen ⟨2026, 3, 1⟩ = some true
     ∧ abgabeStehtNichtEntgegen { beispielStiersamen with zugelasseneStelle := false } ⟨2026, 3, 1⟩ = some false
     ∧ abgabeStehtNichtEntgegen { beispielStiersamen with spender := .schwein, identifiziert := false } ⟨2026, 3, 1⟩ = some false
     ∧ verwendungStehtNichtEntgegen { beispielStiersamen with zugelasseneStelle := false } true ⟨2026, 3, 1⟩ = some true
-    ∧ abgabeStehtNichtEntgegen { beispielStiersamen with verbot := true } ⟨2021, 12, 31⟩ = none
-    ∧ abgabeStehtNichtEntgegen { beispielStiersamen with verbot := true } ⟨2022, 1, 1⟩ = some false
+    ∧ abgabeStehtNichtEntgegen { beispielStiersamen with verbotVerordnung := true } ⟨2021, 12, 31⟩ = none
+    ∧ abgabeStehtNichtEntgegen { beispielStiersamen with verbotVerordnung := true } ⟨2022, 1, 1⟩ = some false
+    ∧ abgabeStehtNichtEntgegen { beispielStiersamen with verbotBescheid := true, gewinnendeStation := true } ⟨2026, 3, 1⟩ = some false
+    ∧ abgabeStehtNichtEntgegen { beispielStiersamen with verbotBescheid := true } ⟨2026, 3, 1⟩ = some true
+    ∧ verwendungStehtNichtEntgegen { beispielStiersamen with verbotBescheid := true, gewinnendeStation := true } false ⟨2026, 3, 1⟩ = some true
     ∧ abgabeStehtNichtEntgegen beispielStiersamen ⟨2019, 4, 30⟩ = none := by
   decide +kernel
 
@@ -169,6 +187,8 @@ structure Person where
   verwaltungsstrafe : Option Datum
   /-- § 12 Abs 4: Die Aufnahme der Tätigkeit wurde der Behörde angezeigt. -/
   angezeigt : Bool
+  /-- Ob die Person im Übrigen verlässlich ist (Abs 1). Die gesetzlichen Ausschlussgründe gehen vor. -/
+  verlaesslich : Wertung
   /-- § 12 Abs 7: mit Bescheid untersagt. -/
   untersagt : Bool
   /-- § 21 Abs 5: beim Inkrafttreten rechtmäßig nach dem Gesetz 2008 tätig. -/
@@ -189,15 +209,33 @@ inductive Taetigkeit where
   | offen
   deriving DecidableEq, Repr
 
+/-- § 12 Abs 1 und 3: Die Verlässlichkeit. Der Grund des Abs 3 verneint sie; sonst entscheidet die Wertung. -/
+def zuverlaessig (p : Person) (tag : Datum) : Wertung :=
+  Wertung.und (Wertung.nicht (unzuverlaessig p tag)) p.verlaesslich
+
 /-- § 12 Abs 1, 4 und 7, § 21 Abs 5: steht § 12 der Tätigkeit am Tag `tag` entgegen? `none` vor dem 1. Jänner 2024. -/
 def taetigkeit (p : Person) (tag : Datum) : Option Taetigkeit :=
   if Datum.lt tag inkraftBesamer then none
   else some <|
     if p.untersagt then .unzulaessig
-    else if p.altberechtigt then (if unzuverlaessig p tag == .nein then .keinHindernis else .offen)
-    else if p.ausbildung == .nein || unzuverlaessig p tag == .ja || !p.angezeigt then .unzulaessig
-    else if p.ausbildung == .offen || unzuverlaessig p tag == .offen then .offen
+    else if p.altberechtigt then (if zuverlaessig p tag == .ja then .keinHindernis else .offen)
+    else if p.ausbildung == .nein || zuverlaessig p tag == .nein || !p.angezeigt then .unzulaessig
+    else if p.ausbildung == .offen || zuverlaessig p tag == .offen then .offen
     else .keinHindernis
+
+/-- Ohne feststehende Verlässlichkeit steht § 12 nie sicher nicht entgegen. -/
+theorem ohne_verlaesslichkeit_nie_frei (p : Person) (tag : Datum) (h : zuverlaessig p tag ≠ .ja) :
+    taetigkeit p tag ≠ some .keinHindernis := by
+  unfold taetigkeit
+  generalize zuverlaessig p tag = w at h ⊢
+  generalize p.ausbildung = a
+  generalize p.untersagt = u
+  generalize p.altberechtigt = b
+  generalize p.angezeigt = z
+  split
+  · simp
+  · revert h
+    cases w <;> cases a <;> cases u <;> cases b <;> cases z <;> decide
 
 /-- § 8 Abs 2: Tierärzte brauchen § 12 nicht. -/
 def besamen (wer : Besamer) (p : Person) (tag : Datum) : Option Taetigkeit :=
@@ -207,7 +245,7 @@ def besamen (wer : Besamer) (p : Person) (tag : Datum) : Option Taetigkeit :=
     | .techniker | .eigenbestand => taetigkeit p tag
 
 /-- Eine ausgebildete, angezeigte Person ohne Vorstrafen. -/
-def beispielPerson : Person := ⟨.ja, none, none, true, false, false⟩
+def beispielPerson : Person := ⟨.ja, none, none, true, .ja, false, false⟩
 
 example : taetigkeit beispielPerson ⟨2026, 3, 1⟩ = some .keinHindernis
     ∧ taetigkeit { beispielPerson with gerichtsurteil := some ⟨2025, 1, 1⟩ } ⟨2026, 3, 1⟩ = some .unzulaessig
@@ -226,6 +264,13 @@ example : taetigkeit beispielPerson ⟨2026, 3, 1⟩ = some .keinHindernis
 def aufzubewahren (beginn tag : Datum) : Bool := fuenfJahreLaufen beginn tag
 
 example : aufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 10⟩ = true ∧ aufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 11⟩ = false := by
+  decide +kernel
+
+/-- § 6 Abs 1 und 2: Belegschein und Aufzeichnung über die Belegung sind am Tag `tag` noch aufzubewahren; in der gemeinsamen Herde gibt es sie
+    nicht. -/
+def belegAufzubewahren (gemeinsameHerde : Bool) (belegung tag : Datum) : Bool := !gemeinsameHerde && fuenfJahreLaufen belegung tag
+
+example : belegAufzubewahren false ⟨2026, 3, 10⟩ ⟨2031, 3, 10⟩ = true ∧ belegAufzubewahren true ⟨2026, 3, 10⟩ ⟨2027, 1, 1⟩ = false := by
   decide +kernel
 
 end AustrianLawLean.TirTZG.Besamung
