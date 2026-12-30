@@ -190,7 +190,9 @@ nichts; Satz 2 (ähnliche Fälle) ist nicht ausgeschlossen: `offen`.
 @nicht-modelliert p11@LST40013597/abs1/satz2: „ähnliche Fälle“ ohne Grenze; Hartbauweise; die Bewilligung ist eine Ermessensfrage.
 @nicht-modelliert p11@LST40013597/abs1/satz3: Veräußerung der Vorausbezüge zur Deckung der Kosten.
 @nicht-modelliert p11@LST40013597/abs1/satz4: Brennholz bis zu drei Jahren in besonders berücksichtigungswürdigen Fällen.
-@nicht-modelliert p11@LST40013597/abs3: Abzug bei Unzulänglichkeit ohne Verschulden des Verpflichteten; Wertung. -/
+@nicht-modelliert p11@LST40013597/abs3: Abzug bei Unzulänglichkeit ohne Verschulden des Verpflichteten; Wertung. 
+@nicht-modelliert p11@LST40013597/abs1/satz5: Vorausbezug aus Schadholz (Abs 1a); Eingaben ohne Zahl.
+-/
 def dachholzVorausbezug (stichtag : Datum) (feuersicher : Wertung) (monate : Nat) : Option Wertung :=
   if Datum.le modellBeginnVorausbezug stichtag then
     some (match feuersicher with
@@ -249,7 +251,13 @@ example : preisAntragStmk ⟨2024, 1, 1⟩ 150 60 = some .nein := by decide
 /-- § 22 Abs 2 Satz 1: Gegenleistungen werden mit der Maßgabe festgesetzt, dass ein Kreuzer österreichischer Währung zwei Cent
 gleichzustellen ist. Ergebnis in Cent; `none` vor dem Geltungsbeginn.
 @key p22/abs2/satz1
-@nicht-modelliert p22/abs2/satz2: Ablösung der Gegenleistungen auf Antrag nach § 37; ein Verfahren. -/
+@nicht-modelliert p22/abs2/satz2: Ablösung der Gegenleistungen auf Antrag nach § 37; ein Verfahren. 
+@nicht-modelliert p22/abs1: Gruppenbildung und Verweisung auf Teile des belasteten Gebietes; Zweckmäßigkeit, keine Zahl.
+@nicht-modelliert p22/abs3/satz1: Kostenaufteilung nach dem Vorteil; Wertung.
+@nicht-modelliert p22/abs3/satz2: Aufteilung nach dem Vorteil durch Übereinkommen; Wertung.
+@nicht-modelliert p22/abs3/satz3: Aufteilung der Arbeitsleistung für die Verpflockung; Wertung.
+@nicht-modelliert p22/abs3/satz4: Anmerkung zur Fassung, kein Normtext.
+-/
 def gegenleistungCentStmk (stichtag : Datum) (kreuzer : Nat) : Option Nat :=
   if Datum.le modellBeginnGegenleistung stichtag then some (kreuzer * 2) else none
 
@@ -272,8 +280,14 @@ example : gegenleistungKapitalStmk ⟨2024, 1, 1⟩ 10 40 = some 500 := by decid
 /-- § 27 Abs 3 Satz 2: Die Geldausgleichung darf ein Zehntel des Wertes des abgelösten Nutzungsrechtes nicht übersteigen, es sei denn,
 die Berechtigten stimmen einer höheren zu. Ist die Ausgleichung größer als ein Zehntel, ist die Zustimmung der Berechtigten erforderlich
 (`erforderlich`); sonst gibt der Satz nichts vor (`nichtGeregelt`). Beträge in Cent.
-@key p27/abs3/satz2
-@nicht-modelliert p27/abs3/satz1: Verbindung der Abtretung mit der Abrundung der Güter; Wertung. -/
+@key p27/abs3/satz3
+@nicht-modelliert p27/abs3/satz2: Unvermeidbarer Unterschied wird in Geld ausgeglichen; Wertung der Höhe.
+@nicht-modelliert p27/abs3/satz1: Verbindung der Abtretung mit der Abrundung der Güter; Wertung. 
+@nicht-modelliert p27/abs1: Auswahl des Ablösungsgrundstücks aus dem belasteten Besitz; Wertung.
+@nicht-modelliert p27/abs2: Auswahl aus dem nichtbelasteten Besitz gegen den Willen des Verpflichteten; Wertung.
+@nicht-modelliert p27/abs4/satz1: Bewirtschaftung des Ablösungsgrundstücks; Wertung.
+@nicht-modelliert p27/abs4/satz2: Anmerkung zur Fassung, kein Normtext.
+-/
 def geldausgleichZustimmung (stichtag : Datum) (ausgleich wert : Nat) : Option Zustimmung :=
   if Datum.le modellBeginnGeldausgleich stichtag then
     some (if wert < 10 * ausgleich then Zustimmung.erforderlich else Zustimmung.nichtGeregelt)
@@ -292,7 +306,14 @@ def zustimmungBerechtigterStmk (stichtag : Datum) (differenz wert : Nat) : Optio
 /-- Ablösung nur mit Zustimmung des Verpflichteten, wenn die Grundflächen das Zweifache übersteigen (§ 30 Abs 4 Satz 2). Der
 Text sagt „nur mit Zustimmung“; das Ergebnis `erforderlich` ist derselbe Fall wie in Salzburg.
 @key p30/abs4/satz2
-@nicht-modelliert p30/abs4/satz3: Geldentschädigung direkt an den Verpflichteten bei gemeinschaftlicher Ablösung; Zahlung ohne Zahl. -/
+@nicht-modelliert p30/abs4/satz3: Geldentschädigung direkt an den Verpflichteten bei gemeinschaftlicher Ablösung; Zahlung ohne Zahl. 
+@nicht-modelliert p30/abs1/satz1: Feststellung des Wertes der abzutretenden Grundflächen; Eingabe.
+@nicht-modelliert p30/abs1/satz2: Differenz in Geld; Rechenschritt, Eingabe.
+@nicht-modelliert p30/abs2/satz1: Bewertung nach Nutzungsmöglichkeiten und Ertragsfähigkeit; Wertung.
+@nicht-modelliert p30/abs2/satz2: Ermittlung des Wertes der Nutzungsrechte nach § 35; Verweis.
+@nicht-modelliert p30/abs3: Einlösung der Restfläche, wenn keine ordentliche Wirtschaft mehr möglich ist; Verlangen, keine Zahl.
+@nicht-modelliert p30/abs4/satz4: Anmerkung zur Fassung, kein Normtext.
+-/
 def zustimmungVerpflichteterStmk (stichtag : Datum) (abgetreten wert : Nat) : Option Zustimmung :=
   if Datum.le modellBeginnAblosung stichtag then
     some (AustrianLawLean.Einforstung.zustimmungVerpflichteter abgetreten wert)
@@ -303,7 +324,12 @@ example : zustimmungBerechtigterStmk ⟨2024, 1, 1⟩ 50 100 = some Zustimmung.n
 
 /-- Ablösung in Geld „nur dann zulässig, wenn und insoweit“ (§ 34 Satz 1). Die drei Gründe nach der Lesart der Einforstung; Ergebnis
 `none` vor dem Geltungsbeginn.
-@key p34/t1 -/
+@key p34/t1 
+@key p34/z1/satz1
+@key p34/z1/satz2
+@key p34/z2
+@key p34/z3
+-/
 def abloesungInGeldStmk (stichtag : Datum) (a b c : Wertung) : Option Wertung :=
   if Datum.le modellBeginnZulaessigkeit stichtag then
     some (AustrianLawLean.Einforstung.zulaessigkeitInGeld a b c)
