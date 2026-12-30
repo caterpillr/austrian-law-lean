@@ -1,0 +1,97 @@
+{
+  "gesetzesnummer": "20010364",
+  "indizes": [
+    "21/04 Genossenschaftsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "GenSpaltG",
+      "gesetzesnummer": "20010364",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40263729",
+      "dateien": [
+        "AustrianLawLean/GenSpaltG/Spaltung.lean"
+      ],
+      "historisch": [
+        "NOR40208729"
+      ]
+    },
+    {
+      "kurz": "GenSpaltG",
+      "gesetzesnummer": "20010364",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40208730",
+      "dateien": [
+        "AustrianLawLean/GenSpaltG/Spaltung.lean"
+      ]
+    },
+    {
+      "kurz": "GenSpaltG",
+      "gesetzesnummer": "20010364",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40263730",
+      "dateien": [
+        "AustrianLawLean/GenSpaltG/Spaltung.lean"
+      ],
+      "historisch": [
+        "NOR40208734"
+      ]
+    },
+    {
+      "kurz": "GenSpaltG",
+      "gesetzesnummer": "20010364",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40263731",
+      "dateien": [
+        "AustrianLawLean/GenSpaltG/Spaltung.lean"
+      ],
+      "historisch": [
+        "NOR40208735"
+      ]
+    },
+    {
+      "kurz": "GenSpaltG",
+      "gesetzesnummer": "20010364",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40208736",
+      "dateien": [
+        "AustrianLawLean/GenSpaltG/Spaltung.lean"
+      ]
+    },
+    {
+      "kurz": "GenSpaltG",
+      "gesetzesnummer": "20010364",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40208737",
+      "dateien": [
+        "AustrianLawLean/GenSpaltG/Spaltung.lean"
+      ]
+    },
+    {
+      "kurz": "GenSpaltG",
+      "gesetzesnummer": "20010364",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40208744",
+      "dateien": [
+        "AustrianLawLean/GenSpaltG/Spaltung.lean"
+      ]
+    },
+    {
+      "kurz": "GenSpaltG",
+      "gesetzesnummer": "20010364",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40208745",
+      "dateien": [
+        "AustrianLawLean/GenSpaltG/Spaltung.lean"
+      ]
+    }
+  ]
+}

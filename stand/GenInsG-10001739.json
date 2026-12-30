@@ -1,0 +1,51 @@
+{
+  "gesetzesnummer": "10001739",
+  "indizes": [
+    "23/03 Sonstiges Insolvenzrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "GenInsG",
+      "gesetzesnummer": "10001739",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40263715",
+      "dateien": [
+        "AustrianLawLean/GenInsG/Beitraege.lean"
+      ],
+      "historisch": [
+        "NOR40120709"
+      ]
+    },
+    {
+      "kurz": "GenInsG",
+      "gesetzesnummer": "10001739",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40120710",
+      "dateien": [
+        "AustrianLawLean/GenInsG/Beitraege.lean"
+      ]
+    },
+    {
+      "kurz": "GenInsG",
+      "gesetzesnummer": "10001739",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40120712",
+      "dateien": [
+        "AustrianLawLean/GenInsG/Beitraege.lean"
+      ]
+    },
+    {
+      "kurz": "GenInsG",
+      "gesetzesnummer": "10001739",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40120714",
+      "dateien": [
+        "AustrianLawLean/GenInsG/Beitraege.lean"
+      ]
+    }
+  ]
+}
