@@ -3282,6 +3282,7 @@ import AustrianLawLean.Fragen.Volksbegehren
 import AustrianLawLean.Fragen.Volksrechte
 import AustrianLawLean.Fragen.VolksrechteLaender
 import AustrianLawLean.Fragen.VolksrechteSteiermarkGemeinde
+import AustrianLawLean.Fragen.VolksrechteSteiermarkLand
 import AustrianLawLean.Fragen.VolksrechteVbg
 import AustrianLawLean.Fragen.Vormerkungen
 import AustrianLawLean.Fragen.Vorsorgekasse
@@ -6173,6 +6174,9 @@ import AustrianLawLean.StmkVergRSG.Nachpruefung
 import AustrianLawLean.StmkVolksrechteG.GemeindeAbstimmung
 import AustrianLawLean.StmkVolksrechteG.GemeindeBefragung
 import AustrianLawLean.StmkVolksrechteG.Initiative
+import AustrianLawLean.StmkVolksrechteG.LandesBefragung
+import AustrianLawLean.StmkVolksrechteG.LandesEingaben
+import AustrianLawLean.StmkVolksrechteG.LandesEinspruch
 import AustrianLawLean.StmkVolksrechteG.Versammlung
 import AustrianLawLean.StmkVolksrechteG.Volksrechte
 import AustrianLawLean.StmkWFG.Beguenstigte
