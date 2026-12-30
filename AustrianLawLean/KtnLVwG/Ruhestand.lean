@@ -27,7 +27,7 @@ Art 134 Abs 7 B-VG (Wortlaut nach VfGH G 396/2018, ECLI:AT:VFGH:2019:G396.2018, 
 
 ## Lesarten
 
-* **Jahre nach dem Geburtsjahr (Wortlaut).** Der Text zählt „Jahre nach dem Jahr ihrer Geburt“,
+* **Jahre nach dem Geburtsjahr (Wortlaut).** Der Text zählt ‚Jahre nach dem Jahr ihrer Geburt‘,
   nicht vollendete Lebensjahre. Das Modell rechnet deshalb mit Kalenderjahren: Das Jahr des Ruhestands ist das
   Geburtsjahr plus 65, unabhängig vom Geburtstag. Das ist ein anderer Zähler als das 65. Lebensjahr (in Niederösterreich,
   Steiermark und Tirol), der für Geburten am ersten Tag eines Jahres anders ausgeht. Der Unterschied steht im Befund

@@ -20,7 +20,7 @@ Art 134 Abs 7 B-VG (Wortlaut nach VfGH G 396/2018, ECLI:AT:VFGH:2019:G396.2018, 
 
 § 34 Abs 2 Z 6 erster Satz: „Landesverwaltungsrichterinnen/Landesverwaltungsrichter treten mit Ablauf des Monats, in dem sie das 65. Lebensjahr vollendet haben, in den Ruhestand.“
 § 34 Abs 2 Z 6 dritter Satz: „Eine amtswegige Versetzung in den Ruhestand gemäß § 143 Stmk. L-DBR ist ausgeschlossen.“
-§ 7 Abs 1 Z 3: das Amt endet „mit der Versetzung oder dem Übertritt in den Ruhestand“.
+§ 7 Abs 1 Z 3: das Amt endet ‚mit der Versetzung oder dem Übertritt in den Ruhestand‘.
 
 ## Lesarten
 
@@ -55,7 +55,7 @@ Art 134 Abs 7 B-VG (Wortlaut nach VfGH G 396/2018, ECLI:AT:VFGH:2019:G396.2018, 
 
 ## Rechtsprechung
 
-RIS-Suche am 30. Dezember 2026 (Vwgh, „Landesverwaltungsrichter Altersgrenze Steiermark“): keine Treffer. Zur verfassungsrechtlichen Grundlage siehe Quellen (Art 134 Abs 7 B-VG).
+RIS-Suche am 30. Dezember 2026 (Vwgh, ‚Landesverwaltungsrichter Altersgrenze Steiermark‘): keine Treffer. Zur verfassungsrechtlichen Grundlage siehe Quellen (Art 134 Abs 7 B-VG).
 
 ## Stand der Suche
 
