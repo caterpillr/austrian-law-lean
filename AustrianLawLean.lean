@@ -469,6 +469,7 @@ import AustrianLawLean.Alltagsfristen.GenSpaltG
 import AustrianLawLean.Alltagsfristen.GenVG
 import AustrianLawLean.Alltagsfristen.GewO
 import AustrianLawLean.Alltagsfristen.GlBGLaender
+import AustrianLawLean.Alltagsfristen.GutsAG
 import AustrianLawLean.Alltagsfristen.GutsAngG
 import AustrianLawLean.Alltagsfristen.HDG
 import AustrianLawLean.Alltagsfristen.HEG
@@ -524,6 +525,7 @@ import AustrianLawLean.Alltagsfristen.TAG
 import AustrianLawLean.Alltagsfristen.TirAbgG
 import AustrianLawLean.Alltagsfristen.TirEUBAG
 import AustrianLawLean.Alltagsfristen.TirFeldSchG
+import AustrianLawLean.Alltagsfristen.TirStrG
 import AustrianLawLean.Alltagsfristen.TirVergNG
 import AustrianLawLean.Alltagsfristen.TirWFG
 import AustrianLawLean.Alltagsfristen.UbG
