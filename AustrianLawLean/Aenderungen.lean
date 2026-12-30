@@ -27,6 +27,9 @@ import AustrianLawLean.VbVG.Geldbusse
 import AustrianLawLean.GrEStG.Tarif
 import AustrianLawLean.UGB.Rechnungslegung
 import AustrianLawLean.BAO.Pflichten120
+import AustrianLawLean.UGB.BilanzAnsatzInhalt
+import AustrianLawLean.UGB.PassivpostenWertansaetze
+import AustrianLawLean.UGB.UebergangNachhaltigkeitsbericht
 
 /-!
 # Änderungs- und Regressionstests für Gesetzesnovellen
@@ -96,6 +99,7 @@ Zitierte Fassungen (alle in `stand.json` erfasst):
   KStG § 24 (`NOR40269397` vs. `NOR40279876`, ab 1. Jänner 2028), BAO § 211 (`NOR40274683` vs. `NOR40274685`, ab
   1. Jänner 2027) und die Verordnung über Mitteilungen nach § 109a EStG (BGBl. II Nr. 336/2026, in keinem Modul)
 * UGB § 189 (`NOR40275554` vs. `NOR40283046`, ab Geschäftsjahren ab 1. Jänner 2027, BGBl. I Nr. 130/2026, § 906 Abs 58)
+* UGB § 198 (`NOR40258759` vs. `NOR40275557`, Abs 7 entfällt) und § 211 (`NOR40214163` vs. `NOR40275558`), Geschäftsjahre nach dem 31. Dezember 2026, BGBl. I Nr. 6/2026
 * BAO § 125 Abs 1 (`NOR40225602` vs. BGBl. I Nr. 129/2026 Art 13 Z 7a, ab Kalenderjahr 2027, § 323 Abs 93; die
   RIS-Gesamtfassung zeigte die neue Zahl am 30. Dezember 2026 noch nicht)
 
@@ -753,5 +757,22 @@ theorem test_ugb_189_grenze_2027 :
 theorem test_bao_125_grenze_2027 :
     BAO.Pflichten120.pflicht (fun _ => 80000000) 2026 = some true ∧
     BAO.Pflichten120.pflicht (fun _ => 80000000) 2027 = some false := by decide
+
+/-- Änderungstest §§ 198, 211 UGB (BGBl. I Nr. 6/2026): Für Geschäftsjahre ab 2027 gibt es kein aktiviertes Disagio mehr; der
+    wesentliche Finanzierungsaufwand wirkt im Erfüllungsbetrag. -/
+theorem test_ugb_198_211_disagio_2027 :
+    UGB.BilanzAnsatzInhalt.disagio ⟨2026, 1, 1⟩ 100000 95000 = some 5000 ∧
+    UGB.BilanzAnsatzInhalt.disagio ⟨2027, 1, 1⟩ 100000 95000 = none ∧
+    UGB.PassivpostenWertansaetze.aufwandUeberLaufzeit ⟨2026, 1, 1⟩ .ja .ja = none ∧
+    UGB.PassivpostenWertansaetze.aufwandUeberLaufzeit ⟨2027, 1, 1⟩ .ja .ja = some .ja := by decide
+
+/-- Die Datumsgrenzen in den beiden Fachmodulen stimmen mit § 908 Abs 11 UGB überein. -/
+theorem test_ugb_198_211_uebergang_908 (d : Grundlagen.Datum) :
+    ((UGB.BilanzAnsatzInhalt.disagio d 2 1).isSome = UGB.UebergangNachhaltigkeitsbericht.paragraf198Abs7Anzuwenden d) ∧
+    ((UGB.PassivpostenWertansaetze.aufwandUeberLaufzeit d .ja .ja).isSome =
+      UGB.UebergangNachhaltigkeitsbericht.paragraf211Neu d) := by
+  unfold UGB.BilanzAnsatzInhalt.disagio UGB.PassivpostenWertansaetze.aufwandUeberLaufzeit
+    UGB.UebergangNachhaltigkeitsbericht.paragraf198Abs7Anzuwenden UGB.UebergangNachhaltigkeitsbericht.paragraf211Neu
+  constructor <;> split <;> simp_all
 
 end AustrianLawLean.Aenderungen

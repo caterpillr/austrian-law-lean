@@ -1987,6 +1987,9 @@
       "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/UGB/BilanzAnsatzInhalt.lean"
+      ],
+      "bekannt": [
+        "NOR40275557"
       ]
     },
     {
@@ -2134,6 +2137,9 @@
       "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/UGB/PassivpostenWertansaetze.lean"
+      ],
+      "bekannt": [
+        "NOR40275558"
       ]
     },
     {
@@ -9512,6 +9518,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/UGB/BilanzAnsatzInhalt.lean",
+        "AustrianLawLean/UGB/PassivpostenWertansaetze.lean",
         "AustrianLawLean/UGB/UebergangNachhaltigkeitsbericht.lean"
       ]
     },
