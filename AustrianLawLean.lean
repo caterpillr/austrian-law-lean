@@ -496,6 +496,8 @@ import AustrianLawLean.Altersgrenzen.ASVG16
 import AustrianLawLean.Altersgrenzen.ASVG18
 import AustrianLawLean.Altersgrenzen.BgldJagdG
 import AustrianLawLean.Altersgrenzen.NOeSportG
+import AustrianLawLean.Altersgrenzen.SanG
+import AustrianLawLean.Altersgrenzen.SbgPSMG
 import AustrianLawLean.Altersgrenzen.TirSBBG
 import AustrianLawLean.Altersgrenzen.Uebersicht
 import AustrianLawLean.AlVG.Altersteilzeit82
@@ -4577,6 +4579,7 @@ import AustrianLawLean.MeldeG.Meldepflicht
 import AustrianLawLean.Meldepflichten.ASVG16
 import AustrianLawLean.Meldepflichten.BgldJagdG
 import AustrianLawLean.Meldepflichten.KrntWegfreiheitG
+import AustrianLawLean.Meldepflichten.SanG
 import AustrianLawLean.Meldepflichten.SchFG
 import AustrianLawLean.Meldepflichten.SlbgFiakerG
 import AustrianLawLean.Meldepflichten.StHebAG
