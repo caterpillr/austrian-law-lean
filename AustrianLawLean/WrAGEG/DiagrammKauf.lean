@@ -21,7 +21,7 @@ Die Weichen kommen aus `WrAGEG.Genehmigung`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Grunderwerb in Wien als Entscheidungsbaum | `wien_wie_modell`, `wien_jedes_blatt`
+-- Modultabelle: Grunderwerb in Wien als Entscheidungsbaum | `wien_kauf_wie_modell`, `wien_jedes_blatt`
 
 set_option autoImplicit false
 
@@ -90,7 +90,7 @@ def personDiagramm : Diagramm :=
 open Genehmigung (Art Ausnahmen Erwerber)
 
 /-- **Satz:** Der Baum sagt ‚Genehmigung‘ genau, wenn das Modell sie verlangt: Eigentum, Baurecht und Miete mit Grundbuch. -/
-theorem wien_wie_modell (ausl ausn buch : Bool) :
+theorem wien_kauf_wie_modell (ausl ausn buch : Bool) :
     (gesamt { leer with ausl := .ofBool ausl, nahe := .ofBool ausn } = .genehmigung ↔
       Genehmigung.genehmigungNoetig true (.mensch (!ausl)) .eigentum ⟨ausn, .nein, .nein, false⟩ = .ja) ∧
     (gesamt { leer with was := .miete, miete := .ofBool buch, ausl := .ja, nahe := .ofBool ausn } = .genehmigung ↔
