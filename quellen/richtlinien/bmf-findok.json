@@ -217,6 +217,42 @@
     ]
   },
   {
+    "id": "bmf-findok/estr-2000/rz-430c",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "EStR 2000",
+    "titel": "Einkommensteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "430c",
+      "kapitel": "4.1.6.2.2 Gewinnermittlung nach § 5 EStG 1988 idF StruktAnpG 2006 ab 2007"
+    },
+    "fassung": {
+      "nr": 24,
+      "gilt_ab": "2026-04-21",
+      "gz": "2026-0.265.879",
+      "in_findok_seit": "2026-04-27"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-01-31",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "84151ffc-ddf3-43d5-8f8a-85a18102226f",
+      "segment": "3b075265-5ce8-44a7-a729-99bec45dc584"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=3b075265-5ce8-44a7-a729-99bec45dc584#RZ_430c",
+    "abgerufen": "2026-12-30",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:1b3393a5648e9d77b2eebdc3d0c2f3babf04bbb4377c5a494853bbde1e123587",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Die Fortführungsoption ist für das Jahr auszuüben, in dem das Wirtschaftsjahr endet, für das erstmals die Pflicht zur Gewinnermittlung nach § 5 EStG 1988 wegfällt. Der Entfall der Rechnungslegungspflicht kann sich - zB auf Grund einer Wiederaufnahme des Verfahrens im Rahmen einer abgabenbehördlichen Prüfung - auch erst nach Einreichung einer Steuererklärung ergeben. Für die Ausübung der Fortführungsoption in der Steuererklärung gilt die allgemeine Regelung über die Ausübung von Besteuerungswahlrechten und Anträgen gemäß § 39 Abs. 4 EStG 1988. Daher kann sie nach Maßgabe der allgemeinen verfahrensrechtlichen Vorschriften der BAO auch nach erstmaligem Eintritt der Rechtskraft des Bescheides ausgeübt werden (vgl. Rz 7511a ff), zB wenn sich im Rahmen einer Außenprüfung eine Unterschreitung der Umsatzgrenze ergibt. Im Fall einer Gewinnfeststellung (§ 188 BAO) ist der Antrag in der Feststellungserklärung für alle Beteiligten einheitlich zu stellen. Mit der Fortführungsoption unterwirft sich der Steuerpflichtige allen Besonderheiten der Gewinnermittlung nach § 5 EStG 1988. Wird bei Entfall der zwingenden Gewinnermittlung nach § 5 EStG 1988 keine Fortführungsoption ausgeübt, gilt gewillkürtes Betriebsvermögen mit Beginn des Wirtschaftsjahres, für das erstmals keine Gewinnermittlung nach § 5 EStG 1988 erfolgt, als entnommen, entfällt die Bindung an die unternehmensrechtlichen Grundsätze ordnungsmäßiger Buchführung, bei Gewinnermittlung nach § 4 Abs. 1 EStG 1988 kann sich aber aus dem Grundsatz der Bewertungsstetigkeit (Rz 431 und Rz 2126 ff) eine Bindung an die bisher angewendeten Bewertungsgrundsätze ergeben. entfällt für Gewerbetreibende die Berechtigung zur Gewinnermittlung nach einem abweichenden Wirtschaftsjahr. In diesem Fall wirkt das Nichtausüben der Fortführungsoption insoweit zurück, als zum 31. Dezember des jeweiligen Jahres ein Rumpfwirtschaftsjahr eingeschaltet werden muss. Der Antrag bindet den Steuerpflichtigen und dessen den Betrieb auf Grund (zumindest steuerlicher) Gesamtrechtsnachfolge übernehmenden Rechtsnachfolger so lange, als er nicht in einer Steuererklärung für das jeweils zu veranlagende Wirtschaftsjahr mit Wirkung für dieses und die folgenden Wirtschaftsjahre widerrufen wird. Ein bloß vorübergehender Widerruf ist nicht vorgesehen. Für die Ausübung des Widerrufs gilt § 39 Abs. 4 EStG 1988 (vgl. Rz 7511a ff). Im Fall einer Gewinnfeststellung (§ 188 BAO) ist der gestellte Antrag in der Feststellungserklärung für alle Beteiligten einheitlich zu widerrufen. Sollte der Steuerpflichtige oder dessen den Betrieb auf Grund Gesamtrechtsnachfolge übernehmender Rechtsnachfolger nach erfolgter Option wegen Überschreitung des Schwellenwerts des § 189 UGB wieder in die verpflichtende Gewinnermittlung nach § 5 EStG 1988 \"hineinwachsen\", erlischt damit der Antrag. Im Falle eines sodann eintretenden neuerlichen Unterschreitens der Umsatzschwelle des § 189 UGB kann neuerlich in die Gewinnermittlung nach § 5 EStG 1988 optiert werden.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/Fragen/Gewerbe.lean"
+    ]
+  },
+  {
     "id": "bmf-findok/estr-2000/rz-5254c",
     "gruppe": "bmf-findok",
     "art": "richtlinie",

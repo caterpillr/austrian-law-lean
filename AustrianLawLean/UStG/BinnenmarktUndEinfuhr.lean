@@ -16,7 +16,7 @@ Art 19 Abs 2 Z 1 (Auszug): „für den innergemeinschaftlichen Erwerb im Sinne d
 
 Weitere Rechtsgrundlagen und Abgrenzungen (Auswahl, keine Vollabdeckung):
 * UStG 1994 Art 1 (NOR40254357)
-* UStG 1994 Art 3 (NOR40273706)
+* UStG 1994 Art 3 (NOR40273706; ab 1. Jänner 2027 NOR40282582: Abs 6 fingiert den Verzicht bei Inanspruchnahme einer Sonderregelung; nicht modelliert)
 * UStG 1994 Art 6 (NOR40263812)
 * UStG 1994 Art 7 (NOR40219087)
 * UStG 1994 Art 12 (NOR40263813)
@@ -24,7 +24,7 @@ Weitere Rechtsgrundlagen und Abgrenzungen (Auswahl, keine Vollabdeckung):
 * UStG 1994 § 12 (NOR40263528)
 * UStG 1994 § 20 (NOR40218715)
 * UStG 1994 § 26 (NOR40254355)
-* UStG 1994 § 28 (NOR40279898)
+* UStG 1994 § 28 (NOR40282579; Fassung mit BGBl. I Nr. 129/2026)
 * BAO § 108 (NOR12043881)
 * BAO § 210 (NOR40013957)
 * NachweisVO ig Lieferung § 2 (NOR12055211)
@@ -38,7 +38,7 @@ Die Zeit der Zusammenfassenden Meldung (Art 21 Abs 3, 7 und 8) rechnet Meldepfli
 
 ## Rechtsprechung
 
-§ 28 Abs. 70 UStG ist doppelt vergeben. Hier gilt der Verweis auf BGBl. I Nr. 62/2026, Art. 31 (Satz 2 betrifft § 26 Abs 3 Z 2). ErläutRV 523 BlgNR XXVIII. GP klären den Übergang zwischen Einfuhr und Schuldentstehung nicht. Keine abschließende Entscheidung belegt.
+Der Stichtag zu § 26 Abs 3 Z 2 (BGBl. I Nr. 62/2026, Art. 31) stand in der Fassung bis 28. Dezember 2026 als zweiter Abs 70; seit BGBl. I Nr. 129/2026 steht er wortgleich in § 28 Abs 71. ErläutRV 523 BlgNR XXVIII. GP klären den Übergang zwischen Einfuhr und Schuldentstehung nicht. Keine abschließende Entscheidung belegt.
 
 ## Stellen außerhalb der Kernregel
 
@@ -51,7 +51,7 @@ Die Zeit der Zusammenfassenden Meldung (Art 21 Abs 3, 7 und 8) rechnet Meldepfli
 @nicht-modelliert 10004929/art7/abs1/z1/satz2, 10004929/art7/abs1/z2/litb, 10004929/art7/abs1/z2/litc, 10004929/art7/abs1/s1, 10004929/art7/abs2, 10004929/art7/abs3/satz2, 10004929/art7/abs4: Konsignationslager, neue Fahrzeuge, Bearbeitung, Verbringen, die Ermächtigung selbst und der Vertrauensschutz sind nicht gerechnet.
 @nicht-modelliert 10004929/art12/abs1/satz1, 10004929/art12/abs1/z2, 10004929/art12/abs2-3, 10004929/art12/abs5: Nur der Abzug der Erwerbsteuer nach Abs 1 Z 1 und Abs 4. Die übrigen Abzugsregeln sind vorgelagert zu prüfen.
 @nicht-modelliert 10004873/p26/abs1-2, 10004873/p26/abs4, 10004873/p26/abs5/litb, 10004873/p26/abs5/litc, 10004873/p26/abs5/litd, 10004873/p26/abs5/lite/satz1, 10004873/p26/abs5/lite/satz2: Nur Zuständigkeit (Abs 3) und Fälligkeit (Abs 5 lit a). Die übrigen Regeln der Einfuhrumsatzsteuer sind nicht gerechnet.
-@nicht-modelliert 10004873/p28/abs1-69, 10004873/p28/abs10a, 10004873/p28/abs10b, 10004873/p28/abs70/satz1, 10004873/p28/abs70/satz3: Nur der Stichtag des § 26 Abs 3 Z 2 (Abs 70 Satz 2). Die übrigen Inkrafttretensregeln sind nicht Gegenstand.
+@nicht-modelliert 10004873/p28/abs1-69, 10004873/p28/abs10a, 10004873/p28/abs10b, 10004873/p28/abs70, 10004873/p28/abs72: Nur der Stichtag des § 26 Abs 3 Z 2 (Abs 71). Die übrigen Inkrafttretensregeln sind nicht Gegenstand (Abs 70 betrifft Art 21, Abs 72 die Änderungen durch BGBl. I Nr. 129/2026).
 
 ## Befunde
 
@@ -61,7 +61,7 @@ Die Zeit der Zusammenfassenden Meldung (Art 21 Abs 3, 7 und 8) rechnet Meldepfli
 
 ## Spannungen
 
-* **Wortlautfrage** (konto) — § 28 Abs 70 Satz 2 und § 26 Abs 3 Z 2: Die Neufassung gilt „erstmals auf Umsätze und sonstige Sachverhalte im Zusammenhang mit Einfuhren anzuwenden, die nach dem 31. Dezember 2026 ausgeführt werden bzw. sich ereignen“. Der Relativsatz kann sich auf die Einfuhr beziehen (Stichtag ist der Tag der Einfuhr) oder auf die Umsätze und Sachverhalte (Stichtag ist der Tag der Schuldentstehung, ‚sich ereignen‘); für die Einfuhr spricht das Wort ‚ausgeführt‘ nicht eindeutig. Bei Einfuhr am 20. Dezember 2026 und Schuldentstehung am 10. Jänner 2027 mit einschlägigem Bescheid gehen beide Lesarten verschieden aus. Das Modell entscheidet nicht und weist den Übergang als offen aus; ErläutRV 523 BlgNR XXVIII. GP sind dazu nicht gelesen.
+* **Wortlautfrage** (konto) — § 28 Abs 71 und § 26 Abs 3 Z 2: Die Neufassung gilt „erstmals auf Umsätze und sonstige Sachverhalte im Zusammenhang mit Einfuhren anzuwenden, die nach dem 31. Dezember 2026 ausgeführt werden bzw. sich ereignen“. Der Relativsatz kann sich auf die Einfuhr beziehen (Stichtag ist der Tag der Einfuhr) oder auf die Umsätze und Sachverhalte (Stichtag ist der Tag der Schuldentstehung, ‚sich ereignen‘); für die Einfuhr spricht das Wort ‚ausgeführt‘ nicht eindeutig. Bei Einfuhr am 20. Dezember 2026 und Schuldentstehung am 10. Jänner 2027 mit einschlägigem Bescheid gehen beide Lesarten verschieden aus. Das Modell entscheidet nicht und weist den Übergang als offen aus; ErläutRV 523 BlgNR XXVIII. GP sind dazu nicht gelesen.
 
 ## Mutationstest
 
@@ -344,7 +344,7 @@ example : standardwegFestgestellt musterVorgang musterNachweis = true ∧
 
 end AustrianLawLean.UStG.LieferungEU
 
-/- UStG §§ 26 Abs. 3 und Abs. 5 lit. a, § 28 Abs. 70 (BGBl. I 62/2026) sowie § 12 Abs. 1 Z 2 und § 20 Abs. 2 Z 2 für den
+/- UStG §§ 26 Abs. 3 und Abs. 5 lit. a, § 28 Abs. 71 (BGBl. I 62/2026) sowie § 12 Abs. 1 Z 2 und § 20 Abs. 2 Z 2 für den
    Abzug (dort gerechnet). Nur dem Grunde nach abzugsfähige EUSt.
    Keine Entscheidung über Wochenendverschiebung für Eingangsabgaben.
    Ab 2026. VA nach Schuldentstehung, nur monatlich oder Kalenderquartal. -/
@@ -372,13 +372,13 @@ structure Einfuhrfall where
   /-- Tatsächliche Fälligkeit von außen bestätigt, keine Zahlungsfrist. -/
   bestaetigt : Option Datum
 
-/-- Wortlautfrage — § 28 Abs 70 Satz 2 und § 26 Abs 3 Z 2. Bei Einfuhr am 20. Dezember 2026 und
+/-- Wortlautfrage — § 28 Abs 71 und § 26 Abs 3 Z 2. Bei Einfuhr am 20. Dezember 2026 und
     Schuldentstehung am 10. Jänner 2027 mit einschlägigem Sperrbescheid ist der maßgebliche
     Übergangsstichtag zu klären. Bei abweichender Zuständigkeit nach den beiden Fassungen bleibt der Übergang offen
     (BGBl. I Nr. 62/2026); beide Lesarten sind im Kopf begründet. Sonst Zuständigkeit nach § 26 Abs 3 und Fälligkeit nach
     § 26 Abs 5 lit a.
     @key 10004873/p26/abs3/z1, 10004873/p26/abs3/z2/satz1, 10004873/p26/abs3/z2/strich1, 10004873/p26/abs3/z2/strich2
-    @key 10004873/p26/abs3/z2/strich3, 10004873/p26/abs5/satz1, 10004873/p26/abs5/lita, 10004873/p28/abs70/satz2
+    @key 10004873/p26/abs3/z2/strich3, 10004873/p26/abs5/satz1, 10004873/p26/abs5/lita, 10004873/p28/abs71
     -/
 def konto (e : Einfuhrfall) : Ergebnis :=
   let d := e.schuld

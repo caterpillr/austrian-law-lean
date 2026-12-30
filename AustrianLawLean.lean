@@ -1171,6 +1171,7 @@ import AustrianLawLean.Betraege.PatientenEntschaedigung
 import AustrianLawLean.Betraege.RPflG
 import AustrianLawLean.Betraege.TirSBBG
 import AustrianLawLean.Betraege.Uebersicht
+import AustrianLawLean.Betraege.UGB
 import AustrianLawLean.BewHG.Anordnung
 import AustrianLawLean.BewHG.Bewaehrungshelfer
 import AustrianLawLean.BezugeG.Anfall
