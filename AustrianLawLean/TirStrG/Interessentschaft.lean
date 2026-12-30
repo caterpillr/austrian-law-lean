@@ -29,11 +29,22 @@ Keine Rechtsauskunft. Siehe README.
 ## Rechtsprechung
 
 VwGH-Rechtssätze, RIS-Normsuche vom 30. 12. 2026 (`LStG Tir §…`): § 18 3 Treffer, § 20 25 (zehn gesehen), § 23 4, § 26 2, § 28 6, § 29 5, § 32 0; OGH (Justiz) zu §§ 20, 23, 26, 28: 0.
-* VwGH 22. 10. 2026, Ra 2026/07/0122, ECLI:AT:VWGH:2026:RA2026070122.L02: Die Bedingung des § 20 Abs 9 hat grundsätzlich keinen Einfluss auf die Rechtskraft, schiebt aber die Wirksamkeit hinaus, sodass erst nach Bedingungseintritt eine wirksame Bildung vorliegt (`interessentschaft_erst_mit_bedingung`).
+* VwGH 22. 10. 2026, Ra 2026/07/0122, ECLI:AT:VWGH:2026:RA2026070122.L02: Die Bedingung des § 20 Abs 9 hat grundsätzlich keinen Einfluss auf die Rechtskraft, schiebt aber die Wirksamkeit hinaus, sodass erst nach Bedingungseintritt eine wirksame Bildung vorliegt (`interessentschaft_erst_mit_bedingung`); zum Beginn des Jahres siehe `## Spannungen`.
 * VwGH 18. 10. 2012, 2010/06/0060: Vor § 20 Abs 9 war die bedingte Bildung über einen Güterweg unzulässig; deshalb antwortet das Modell vor der Fassung mit Abs 9 nicht.
 * VwGH 19. 12. 2005, 2004/06/0085, ECLI:AT:VWGH:2005:2004060085.X01: Eine Vorschreibung nach § 23 Abs 4 braucht eine den Voranschlag übersteigende Jahresrechnung.
 * VwGH 4. 8. 2015, 2013/06/0050, ECLI:AT:VWGH:2015:2013060050.X01: Die Beiträge sind grundsätzlich auf Basis des Voranschlags zu rechnen; wird er bestritten, ist er Vorfrage.
 * VwGH 26. 9. 2002, 2002/06/0103, ECLI:AT:VWGH:2002:2002060103.X02 (zur früheren Gliederung, damals Abs 6): Die Zustimmung aller Interessenten betrifft Änderungen der Beitragsanteile.
+
+## Spannungen
+
+### Beginn der Jahresfrist bei Güter- und Seilwegen
+**Art:** Höchstgericht
+
+**Wortlaut:** § 20 Abs 9 Satz 1 TirStrG: „dass innerhalb eines Jahres nach der Erlassung des Bescheides die Aufhebung der Bringungsrechte durch die Agrarbehörde erfolgt.“ (LTI40050628)
+
+**Rechtsprechung:** VwGH 22. 10. 2026, Ra 2026/07/0122, L02: »nicht innerhalb eines Jahres ab Rechtskraft des straßenbehördlichen Bescheides erlassen«.
+
+**Modell:** beide Zählungen; liegt die Aufhebung nur nach einer rechtzeitig, `offen` (`gueterwegWirksam`).
 
 ## Geltungsbeginn und Stichtage
 
@@ -47,15 +58,15 @@ gelesenen Fassungen von 2016, 2023 und heute; die Funktionen sagen vor dem 1. 4.
 Alle Funktionen, die ein Fristende mit Kalender rechnen, sagen für Ereignisse vor dem 1. 1. 2000 `none`.
 
 Die Vorstellung nach § 23 Abs 2 ist ein Anbringen in einem Verfahren: Ende an einem freien Tag nach § 33 Abs 2 AVG oder Art 5 EuFrÜb, dazwischen `offen`; Frühjahr 2020
-nach `Grundlagen.GrundverkehrFrist.antragsfrist`. Die übrigen Fristen binden Organe der Interessentschaft oder die Behörde (Lesart: ob ein Ende an einem freien Tag rückt,
-ist offen). Die Jahresfrist des § 20 Abs 9 ist eine Frist für den Eintritt einer Bedingung; die Zeiten eines Verfahrens vor LVwG, VwGH oder VfGH zählen nicht (Eingabe in Tagen).
+nach `Grundlagen.GrundverkehrFrist.antragsfristAnhaengig` (Neubeginn am 1. Mai). Die übrigen Fristen binden Organe der Interessentschaft oder die Behörde (Lesart: ob ein Ende an einem freien Tag rückt,
+ist offen; berührt die Frist das Frühjahr 2020, wird wie für Behördenfristen bis zum verlängerten Ende `offen`, Lesart). Die Jahresfrist des § 20 Abs 9 ist eine Frist für den Eintritt einer Bedingung; die Zeiten eines Verfahrens vor LVwG, VwGH oder VfGH zählen nicht (Eingabe in Tagen).
 
 ## Befunde
 
 * **Bei der Bildung auf Antrag braucht die Zustimmung zwei Mehrheiten zugleich (`antrag_braucht_beide`):** mehr als die Hälfte der Köpfe, und auf diese
   Zustimmenden müssen mindestens 75 v.H. der Beitragsanteile entfallen. Die Lesart, dass die Anteile der Mehrheit gemeint sind, ist ausgewiesen.
 * **Ein Güterweg-Bescheid bildet die Interessentschaft erst mit der Aufhebung der Bringungsrechte (`interessentschaft_erst_mit_bedingung`).**
-* **Ausgeschiedene erhalten nach zehn Jahren nichts zurück (`erstattung_nach_zehn_jahren`);** bei angebrochenem Jahr lässt der Text offen, ob es zählt, das Modell gibt beide Grenzen.
+* **Zum Beispiel: Wer im elften Jahr nach der Zahlung ausscheidet, erhält nichts zurück (`erstattung_nach_zehn_jahren`);** bei angebrochenem Jahr lässt der Text offen, ob es zählt, das Modell gibt beide Grenzen.
 * **Eine halbe Stunde nach dem Beginn zählen die Anteile nicht mehr (`halbe_stunde_ohne_anteile`),** die Einladung aller und der Obmann bleiben nötig.
 
 ## Nicht modelliert
@@ -102,7 +113,7 @@ namespace AustrianLawLean.TirStrG.Interessentschaft
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
-open AustrianLawLean.Grundlagen.GrundverkehrFrist (antragsfrist endeMitOderOhne)
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (antragsfristAnhaengig behoerdenfrist)
 
 /-- Inkrafttreten des Gesetzes (§ 84 Abs 1). -/
 def giltAb : Datum := ⟨1989, 4, 1⟩
@@ -153,14 +164,15 @@ def zustimmungGenuegt (gesamt zustimmend anteilHundertstel : Nat) : Option Bool 
   else some (decide (gesamt < 2 * zustimmend ∧ 7500 ≤ anteilHundertstel))
 
 /-- **§ 20 Abs 3**: Ist auf Antrag eine Interessentschaft zu bilden? Antragsberechtigt ist nur, wer nach Abs 5 als Interessent in Betracht kommt (Abs 6).
+    Der Bescheid muss die Straße zur Interessentenstraße erklären (Abs 8 lit a); Landes- und Gemeindestraßen dürfen das nicht werden (§ 16 Abs 4).
     @key 20000250/p20/abs3 -/
-def aufAntragZuBilden (d : Datum) (antragstellerInteressent : Bool) (verkehrsbedeutung vorteilAlle : Wertung) (gesamt zustimmend anteil : Nat) : Option Wertung :=
+def aufAntragZuBilden (d : Datum) (antragstellerInteressent landesOderGemeindestrasse : Bool) (verkehrsbedeutung vorteilAlle : Wertung) (gesamt zustimmend anteil : Nat) : Option Wertung :=
   if d.lt giltAb then none
   else (zustimmungGenuegt gesamt zustimmend anteil).map fun m =>
-    if !antragstellerInteressent then nein else und (und verkehrsbedeutung vorteilAlle) (Wertung.ofBool m)
+    if !antragstellerInteressent || landesOderGemeindestrasse then nein else und (und verkehrsbedeutung vorteilAlle) (Wertung.ofBool m)
 
 /-- **Ohne beide Mehrheiten keine Bildung auf Antrag.** -/
-theorem antrag_braucht_beide (d : Datum) (a : Bool) (v w : Wertung) (g z p : Nat) (h : aufAntragZuBilden d a v w g z p = some ja) :
+theorem antrag_braucht_beide (d : Datum) (a l : Bool) (v w : Wertung) (g z p : Nat) (h : aufAntragZuBilden d a l v w g z p = some ja) :
     g < 2 * z ∧ 7500 ≤ p := by
   by_cases hm : g < 2 * z ∧ 7500 ≤ p
   · exact hm
@@ -171,55 +183,65 @@ theorem antrag_braucht_beide (d : Datum) (a : Bool) (v w : Wertung) (g z p : Nat
     · simp at h
     · split at h
       · simp at h
-      · cases a <;> cases v <;> cases w <;> simp [und, Wertung.ofBool] at h
+      · cases a <;> cases l <;> cases v <;> cases w <;> simp [und, Wertung.ofBool] at h
 
 /-- **§ 20 Abs 4**: Die Behörde *kann* von Amts wegen bilden (`ja` = Befugnis besteht, keine Pflicht), wenn (dringendes Verkehrsbedürfnis eines bestimmten
-    Benützerkreises oder dringend nötige Verbindung zu einer öffentlichen Verkehrseinrichtung) und Vorteil für alle.
+    Benützerkreises oder dringend nötige Verbindung zu einer öffentlichen Verkehrseinrichtung) und Vorteil für alle. Nicht für Landes- und Gemeindestraßen (§ 16 Abs 4).
     @key 20000250/p20/abs4 -/
-def vonAmtsWegenMoeglich (d : Datum) (dringendesBeduerfnis dringendeVerbindung vorteilAlle : Wertung) : Option Wertung :=
-  if d.lt giltAb then none else some (und (oder dringendesBeduerfnis dringendeVerbindung) vorteilAlle)
+def vonAmtsWegenMoeglich (d : Datum) (landesOderGemeindestrasse : Bool) (dringendesBeduerfnis dringendeVerbindung vorteilAlle : Wertung) : Option Wertung :=
+  if d.lt giltAb then none
+  else some (if landesOderGemeindestrasse then nein else und (oder dringendesBeduerfnis dringendeVerbindung) vorteilAlle)
 
 example : vertragZuGenehmigen ⟨2026, 1, 1⟩ true ja ja = some ja ∧ vertragZuGenehmigen ⟨2026, 1, 1⟩ false ja ja = some nein ∧
     vertragZuGenehmigen ⟨2026, 1, 1⟩ true ja nein = some nein ∧ vertragZuGenehmigen ⟨1989, 3, 31⟩ true ja ja = none := by decide
 /-- Zehn Interessenten: sechs mit 75,00 v.H. genügen, fünf nicht (keine Mehrheit), sechs mit 74,99 v.H. nicht. -/
 example : zustimmungGenuegt 10 6 7500 = some true ∧ zustimmungGenuegt 10 5 9000 = some false ∧ zustimmungGenuegt 10 6 7499 = some false ∧
     zustimmungGenuegt 0 0 0 = none ∧ zustimmungGenuegt 3 4 8000 = none ∧ zustimmungGenuegt 3 2 10001 = none := by decide
-example : aufAntragZuBilden ⟨2026, 1, 1⟩ true ja ja 10 6 7500 = some ja ∧ aufAntragZuBilden ⟨2026, 1, 1⟩ false ja ja 10 6 7500 = some nein ∧
-    aufAntragZuBilden ⟨2026, 1, 1⟩ true offen ja 10 6 7500 = some offen ∧ aufAntragZuBilden ⟨2026, 1, 1⟩ true offen ja 10 5 7500 = some nein := by decide
-example : (10 < 2 * 6) ∧ 7500 ≤ 7500 := antrag_braucht_beide ⟨2026, 1, 1⟩ true ja ja 10 6 7500 (by decide)
-example : vonAmtsWegenMoeglich ⟨2026, 1, 1⟩ nein ja ja = some ja ∧ vonAmtsWegenMoeglich ⟨2026, 1, 1⟩ nein nein ja = some nein ∧
-    vonAmtsWegenMoeglich ⟨2026, 1, 1⟩ ja nein nein = some nein := by decide
+example : aufAntragZuBilden ⟨2026, 1, 1⟩ true false ja ja 10 6 7500 = some ja ∧ aufAntragZuBilden ⟨2026, 1, 1⟩ false false ja ja 10 6 7500 = some nein ∧
+    aufAntragZuBilden ⟨2026, 1, 1⟩ true true ja ja 10 6 7500 = some nein ∧
+    aufAntragZuBilden ⟨2026, 1, 1⟩ true false offen ja 10 6 7500 = some offen ∧ aufAntragZuBilden ⟨2026, 1, 1⟩ true false offen ja 10 5 7500 = some nein := by decide
+example : (10 < 2 * 6) ∧ 7500 ≤ 7500 := antrag_braucht_beide ⟨2026, 1, 1⟩ true false ja ja 10 6 7500 (by decide)
+example : vonAmtsWegenMoeglich ⟨2026, 1, 1⟩ false nein ja ja = some ja ∧ vonAmtsWegenMoeglich ⟨2026, 1, 1⟩ false nein nein ja = some nein ∧
+    vonAmtsWegenMoeglich ⟨2026, 1, 1⟩ false ja nein nein = some nein ∧ vonAmtsWegenMoeglich ⟨2026, 1, 1⟩ true ja ja ja = some nein := by decide
 
 /-! ## § 20 Abs 9: Güter- und Seilweg -/
 
 /-- **§ 20 Abs 9 Satz 1 und 2**: Ist am Tag `tag` die Interessentschaft aus einem Bescheid über einen Güter- und Seilweg wirksam gebildet? `aufgehoben`: Tag, an dem die
     Agrarbehörde die Bringungsrechte aufgehoben hat; `gerichtsTage`: Tage eines Verfahrens vor LVwG, VwGH oder VfGH, die nicht einzurechnen sind.
-    `none`: Bescheid vor der gelesenen Fassung. `offen`: Aufhebung am Fristende an einem freien Tag, oder Frühjahr 2020.
+    Der Wortlaut zählt das Jahr ab der Erlassung des Bescheides, VwGH Ra 2026/07/0122 L02 ab seiner Rechtskraft: Liegt die Aufhebung nur nach einer der beiden
+    Zählungen rechtzeitig, ist die Antwort `offen`. Endet ein Jahr an einem freien Tag oder im Frühjahr 2020, ebenso.
+    `none`: Bescheid vor der gelesenen Fassung oder Rechtskraft vor der Erlassung.
     @key 20000250/p20/abs9 -/
-def gueterwegWirksam (erlassen : Datum) (aufgehoben : Option Datum) (gerichtsTage : Nat) (tag : Datum) : Option Wertung :=
-  if erlassen.lt giltAbAbs9 then none
-  else
-    let ende := Datum.plusTage (erlassen.plusJahre 1) gerichtsTage
-    some <| match aufgehoben with
-      | none => nein
-      | some a => if tag.lt a then nein
-                  else if a.lt erlassen then offen
-                  else (endeMitOderOhne ende).rechtzeitig a.toTag
+def gueterwegWirksam (erlassen rechtskraft : Datum) (aufgehoben : Option Datum) (gerichtsTage : Nat) (tag : Datum) : Option Wertung :=
+  if erlassen.lt giltAbAbs9 ∨ rechtskraft.lt erlassen then none
+  else some <| match aufgehoben with
+    | none => nein
+    | some a =>
+      if tag.lt a then nein
+      else if a.lt erlassen then offen
+      else
+        let abErlassung := behoerdenfrist erlassen (Datum.plusTage (erlassen.plusJahre 1) gerichtsTage) a
+        let abRechtskraft := behoerdenfrist rechtskraft (Datum.plusTage (rechtskraft.plusJahre 1) gerichtsTage) a
+        if abErlassung == abRechtskraft then abErlassung else offen
 
 /-- **Ohne Aufhebung der Bringungsrechte ist die Interessentschaft nie wirksam gebildet** (VwGH Ra 2026/07/0122 L02: erst nach Bedingungseintritt). -/
-theorem interessentschaft_erst_mit_bedingung (e t : Datum) (n : Nat) (h : e.lt giltAbAbs9 = false) :
-    gueterwegWirksam e none n t = some nein := by
-  simp [gueterwegWirksam, h]
+theorem interessentschaft_erst_mit_bedingung (e r t : Datum) (n : Nat) (h : e.lt giltAbAbs9 = false) (hr : r.lt e = false) :
+    gueterwegWirksam e r none n t = some nein := by
+  simp [gueterwegWirksam, h, hr]
 
-/-- Bescheid vom Montag 8. Juni 2026, ein Jahr endet Dienstag 8. Juni 2027. -/
-example : gueterwegWirksam ⟨2026, 6, 8⟩ (some ⟨2027, 6, 8⟩) 0 ⟨2027, 7, 1⟩ = some ja ∧
-    gueterwegWirksam ⟨2026, 6, 8⟩ (some ⟨2027, 6, 9⟩) 0 ⟨2027, 7, 1⟩ = some nein ∧
-    gueterwegWirksam ⟨2026, 6, 8⟩ (some ⟨2027, 6, 9⟩) 1 ⟨2027, 7, 1⟩ = some ja ∧
-    gueterwegWirksam ⟨2026, 6, 8⟩ (some ⟨2027, 3, 1⟩) 0 ⟨2027, 2, 28⟩ = some nein ∧
-    gueterwegWirksam ⟨2026, 6, 8⟩ none 0 ⟨2030, 1, 1⟩ = some nein ∧ gueterwegWirksam ⟨2017, 3, 30⟩ none 0 ⟨2030, 1, 1⟩ = none := by decide +kernel
-/-- Fällt das Jahresende auf Sonntag 6. Juni 2027, ist eine Aufhebung am Montag 7. Juni `offen`. -/
-example : gueterwegWirksam ⟨2026, 6, 6⟩ (some ⟨2027, 6, 7⟩) 0 ⟨2027, 7, 1⟩ = some offen := by decide +kernel
-example : gueterwegWirksam ⟨2026, 6, 8⟩ none 0 ⟨2027, 1, 1⟩ = some nein := interessentschaft_erst_mit_bedingung _ _ _ (by decide)
+/-- Erlassen Montag 8. Juni 2026, rechtskräftig Montag 6. Juli 2026: bis 8. Juni 2027 nach beiden Zählungen rechtzeitig, dazwischen `offen`, nach dem 6. Juli 2027 zu spät. -/
+example : gueterwegWirksam ⟨2026, 6, 8⟩ ⟨2026, 7, 6⟩ (some ⟨2027, 6, 8⟩) 0 ⟨2027, 8, 1⟩ = some ja ∧
+    gueterwegWirksam ⟨2026, 6, 8⟩ ⟨2026, 7, 6⟩ (some ⟨2027, 6, 15⟩) 0 ⟨2027, 8, 1⟩ = some offen ∧
+    gueterwegWirksam ⟨2026, 6, 8⟩ ⟨2026, 7, 6⟩ (some ⟨2027, 7, 7⟩) 0 ⟨2027, 8, 1⟩ = some nein ∧
+    gueterwegWirksam ⟨2026, 6, 8⟩ ⟨2026, 6, 8⟩ (some ⟨2027, 6, 9⟩) 0 ⟨2027, 8, 1⟩ = some nein ∧
+    gueterwegWirksam ⟨2026, 6, 8⟩ ⟨2026, 6, 8⟩ (some ⟨2027, 6, 9⟩) 1 ⟨2027, 8, 1⟩ = some ja ∧
+    gueterwegWirksam ⟨2026, 6, 8⟩ ⟨2026, 7, 6⟩ (some ⟨2027, 3, 1⟩) 0 ⟨2027, 2, 28⟩ = some nein ∧
+    gueterwegWirksam ⟨2026, 6, 8⟩ ⟨2026, 6, 7⟩ none 0 ⟨2027, 8, 1⟩ = none ∧
+    gueterwegWirksam ⟨2017, 3, 30⟩ ⟨2017, 4, 30⟩ none 0 ⟨2030, 1, 1⟩ = none := by decide +kernel
+/-- Fällt das Jahresende auf Sonntag 6. Juni 2027, ist eine Aufhebung am Montag 7. Juni `offen`; ebenso im Frühjahr 2020. -/
+example : gueterwegWirksam ⟨2026, 6, 6⟩ ⟨2026, 6, 6⟩ (some ⟨2027, 6, 7⟩) 0 ⟨2027, 7, 1⟩ = some offen ∧
+    gueterwegWirksam ⟨2019, 4, 1⟩ ⟨2019, 4, 1⟩ (some ⟨2020, 4, 15⟩) 0 ⟨2021, 1, 1⟩ = some offen := by decide +kernel
+example : gueterwegWirksam ⟨2026, 6, 8⟩ ⟨2026, 7, 6⟩ none 0 ⟨2027, 1, 1⟩ = some nein := interessentschaft_erst_mit_bedingung _ _ _ _ (by decide) (by decide)
 
 /-! ## § 23: Beiträge -/
 
@@ -231,16 +253,17 @@ def beitragCent (aufwandCent gemeindeCent anteil : Nat) : Option Nat :=
   else if (aufwandCent - gemeindeCent) * anteil % 10000 ≠ 0 then none
   else some ((aufwandCent - gemeindeCent) * anteil / 10000)
 
-/-- **§ 23 Abs 2 Satz 3**: Ist die Vorstellung am Tag `eingabe` rechtzeitig? Frist: zwei Wochen ab Zustellung.
+/-- **§ 23 Abs 2 Satz 3**: Ist die Vorstellung am Tag `eingabe` rechtzeitig? Frist: zwei Wochen ab Zustellung. Sie läuft in einem anhängigen Verfahren; im Frühjahr 2020
+    daher auch Neubeginn am 1. Mai 2020 (dann bis 15. Mai).
     @key 20000250/p23/abs2/satz3 -/
 def vorstellungRechtzeitig (zustellung eingabe : Datum) : Option Wertung :=
   if zustellung.lt ab2000 then none
-  else some (antragsfrist zustellung (Datum.plusTage zustellung 14) eingabe)
+  else some (antragsfristAnhaengig zustellung (Datum.plusTage zustellung 14) ⟨2020, 5, 15⟩ eingabe)
 
 /-- **§ 23 Abs 4 Satz 1**: Ist die Jahresrechnung für das Jahr `jahr` am Tag `erstellt` rechtzeitig erstellt (bis 1. Juni des Folgejahres, ‚abgelaufenen Jahr‘ Satz 2)?
     @key 20000250/p23/abs4/satz1 -/
 def jahresrechnungRechtzeitig (jahr : Nat) (erstellt : Datum) : Option Wertung :=
-  if jahr < 2000 then none else some ((endeMitOderOhne ⟨jahr + 1, 6, 1⟩).rechtzeitig erstellt.toTag)
+  if jahr < 2000 then none else some (behoerdenfrist ⟨jahr + 1, 1, 1⟩ ⟨jahr + 1, 6, 1⟩ erstellt)
 
 /-- 1 000 Euro Aufwand, 500 Euro Gemeindebeitrag, 25 v.H. Anteil: 125 Euro. -/
 example : beitragCent 100000 50000 2500 = some 12500 ∧ beitragCent 100000 100001 2500 = none ∧ beitragCent 100000 0 10001 = none ∧
@@ -250,6 +273,8 @@ example : vorstellungRechtzeitig ⟨2026, 6, 5⟩ ⟨2026, 6, 19⟩ = some ja �
     vorstellungRechtzeitig ⟨1999, 12, 31⟩ ⟨2000, 1, 3⟩ = none := by decide +kernel
 /-- Zustellung Samstag 6. Juni 2026: Ende Samstag 20. Juni, rückt auf Montag 22. Juni. -/
 example : vorstellungRechtzeitig ⟨2026, 6, 6⟩ ⟨2026, 6, 22⟩ = some ja ∧ vorstellungRechtzeitig ⟨2026, 6, 6⟩ ⟨2026, 6, 23⟩ = some nein := by decide +kernel
+/-- Zustellung 20. März 2020: Eine Vorstellung am 11. Mai 2020 ist nicht sicher verspätet. -/
+example : vorstellungRechtzeitig ⟨2020, 3, 20⟩ ⟨2020, 5, 11⟩ = some offen := by decide +kernel
 example : jahresrechnungRechtzeitig 2025 ⟨2026, 6, 1⟩ = some ja ∧ jahresrechnungRechtzeitig 2025 ⟨2026, 6, 2⟩ = some nein ∧
     jahresrechnungRechtzeitig 1999 ⟨2000, 6, 1⟩ = none := by decide +kernel
 
@@ -311,7 +336,7 @@ def neuwahl (mitglieder verlangen ausgeschieden : Nat) : Option Bool :=
     @key 20000250/p29/abs4 -/
 def sitzungRechtzeitigEinberufen (mitglieder verlangen : Nat) (verlangtAm einberufen : Datum) : Option Wertung :=
   if mitglieder = 0 ∨ mitglieder < verlangen ∨ 3 * verlangen < mitglieder ∨ verlangtAm.lt ab2000 then none
-  else some ((endeMitOderOhne (Datum.plusTage verlangtAm 14)).rechtzeitig einberufen.toTag)
+  else some (behoerdenfrist verlangtAm (Datum.plusTage verlangtAm 14) einberufen)
 
 /-- **§ 29 Abs 6 Satz 1**: Beschlussfähig, wenn alle eingeladen sind, Obmann oder Stellvertreter anwesend ist und mindestens die Hälfte der weiteren Mitglieder.
     @key 20000250/p29/abs6/satz1 -/
@@ -342,7 +367,8 @@ example : ausschussBeschluss 6 4 false = some true ∧ ausschussBeschluss 6 3 tr
 
 /-- **§ 28 Abs 5**: Beschlussfähigkeit. `obmann` und `weitere` sind die Beitragsanteile (Hundertstelprozent) des anwesenden Obmanns bzw. Stellvertreters und der
     weiteren Anwesenden. Ob ‚auf sie‘ den Obmann einschließt, ist offen: Überschreiten erst beide zusammen 50 v.H., antwortet das Modell `offen`. Ab 30 Minuten
-    nach dem Beginn kommt es auf die Anteile nicht mehr an. `none` bei mehr als 100 v.H. oder vor 1989.
+    nach dem Beginn kommt es auf die Anteile nicht mehr an. Gilt nicht für die erste Sitzung nach einer Bildung durch Bescheid (Abs 10: noch kein Obmann,
+    die Behörde leitet). `none` bei mehr als 100 v.H. oder vor 1989.
     @key 20000250/p28/abs5 -/
 def vollversammlungBeschlussfaehig (stichtag : Datum) (alleGeladen obmannAnwesend : Bool) (obmann weitere minutenNachBeginn : Nat) : Option Wertung :=
   if stichtag.lt giltAb ∨ 10000 < obmann + weitere then none
@@ -392,7 +418,8 @@ def Abstimmung.moeglich (a : Abstimmung) : Bool :=
   decide (0 < a.anwesend ∧ a.anwesend ≤ a.alle ∧ a.jaKoepfe ≤ a.anwesend ∧ a.anteilAnwesend ≤ 10000 ∧ a.anteilJa ≤ a.anteilAnwesend)
 
 /-- **§ 28 Abs 7**: Ist der Beschluss angenommen? Sonstiges: mehr als 50 v.H. der Anteile der Anwesenden. Erklärung oder Anteilsänderung: Zustimmung aller Interessenten.
-    Wahl: einfache Mehrheit der Stimmen (Köpfe) der Anwesenden. `none` bei unmöglichen Zahlen oder vor 1989.
+    Wahl: einfache Mehrheit der Stimmen (Köpfe) der Anwesenden. `some true` heißt nur, dass die Mehrheit nach Abs 7 erreicht ist: Berührt der Beschluss die
+    Straßenbaulast, braucht er dazu die Zustimmung der beitragspflichtigen Gemeinden (§ 18 Abs 3). `none` bei unmöglichen Zahlen oder vor 1989.
     @key 20000250/p28/abs7 -/
 def angenommen (stichtag : Datum) (g : Gegenstand) (a : Abstimmung) : Option Bool :=
   if stichtag.lt giltAb ∨ !a.moeglich then none
@@ -446,10 +473,10 @@ def aufloesungZuGenehmigen (aufgelassen pflichtenNach47 verbindlichkeitenGesiche
 def vonAmtsWegenAufzuloesen (aufgelassen : Datum) (beschluss : Option Datum) (tag : Datum) : Option Wertung :=
   if aufgelassen.lt ab2000 then none
   else
-    let ende := endeMitOderOhne (aufgelassen.plusJahre 1)
+    let frist := behoerdenfrist aufgelassen (aufgelassen.plusJahre 1)
     some <| match beschluss with
-      | some b => if b.le tag then nicht (ende.rechtzeitig b.toTag) else nicht (ende.rechtzeitig tag.toTag)
-      | none => nicht (ende.rechtzeitig tag.toTag)
+      | some b => if b.le tag then nicht (frist b) else nicht (frist tag)
+      | none => nicht (frist tag)
 
 example : pruefungNichtAusgeschlossen false false false = true ∧ pruefungNichtAusgeschlossen true false false = false ∧
     pruefungNichtAusgeschlossen false true false = false ∧ pruefungNichtAusgeschlossen false false true = false := by decide

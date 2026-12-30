@@ -40,14 +40,14 @@ dahin nicht begonnen wurde: Ob ein Ende an einem freien Tag rückt, ist offen (L
 
 ## Befunde
 
-* **Die Straßenbaubewilligung erlischt frühestens nach fünf, mit Verlängerung nach höchstens acht Jahren; eine private Straße nach drei bzw. vier (`bewilligung_braucht_beginn`).**
+* **Zum Beispiel: Eine am 10. Juni 2026 rechtskräftige Straßenbaubewilligung ohne Baubeginn ist am 11. Juni 2031 erloschen (`bewilligung_braucht_beginn`); verlängert werden kann um höchstens drei Jahre, bei privaten Straßen um eines.**
 * **Eine nachträglich rechtzeitig beantragte Bewilligung hindert die Beseitigung, solange sie nicht versagt ist (`rechtzeitig_hindert_beseitigung`).**
 * **Ein Sondergebrauch, der die Straße wesentlich beeinträchtigt, ist auch mit Zustimmung des Straßenverwalters zu unterlassen (`zustimmung_hilft_nicht`).**
 
 ## Nicht modelliert
 
 * @nicht-modelliert 20000250/p44/abs1: Entscheidung durch schriftlichen Bescheid
-* @nicht-modelliert 20000250/p44/abs5: Bindung an den Flächenwidmungs- und Bebauungsplan, ohne eigenes Ergebnis
+* @nicht-modelliert 20000250/p44/abs5: Bindung an den Flächenwidmungs- und Bebauungsplan; `zuErteilen` setzt sie als eingehalten voraus
 * @nicht-modelliert 20000250/p44/abs7: andere oder zusätzliche Auflagen bei Gefährdung der Nachbarn
 * @nicht-modelliert 20000250/p44/abs8: Anzeige der Fertigstellung ohne Frist
 * @nicht-modelliert 20000250/p46/abs1: Zustand ‚angemessen und zumutbar‘, ohne Maßstab
@@ -94,7 +94,8 @@ structure Ansuchen where
 
 /-- **§ 44 Abs 2 bis 4**: Ist die Bewilligung (entsprechend dem Ansuchen, allenfalls mit Auflagen) zu erteilen? `ja`: kein Zurückweisungs- und kein Abweisungsgrund.
     `nein`: abzuweisen (Abs 2) bzw. nicht zu erteilen (Abs 3, ‚darf nur erteilt werden, wenn‘). `none`: Zurückweisungsgrund (dann nicht über die Bewilligung zu
-    entscheiden) oder vor 1989.
+    entscheiden) oder vor 1989. Angenommen ist, dass das Ansuchen die durch Flächenwidmungs- oder Bebauungsplan bestimmte Trasse einhält: An sie ist die
+    Behörde gebunden (§ 44 Abs 5); eine Abweichung prüft das Modell nicht.
     @key 20000250/p44/abs2
     @key 20000250/p44/abs3
     @key 20000250/p44/abs4 -/
