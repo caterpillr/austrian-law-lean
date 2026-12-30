@@ -2335,6 +2335,7 @@ FRAGEN_GRUPPE = {
     "GemeindeBediensteteBezug": 2,  # AustrianLawLean/Fragen/GemeindeBediensteteBezug.lean
     "GemeindeBediensteteTirol": 2,  # AustrianLawLean/Fragen/GemeindeBediensteteTirol.lean
     "TirGemeindedienst": 2,  # AustrianLawLean/Fragen/TirGemeindedienst.lean
+    "TirGVBGDienst": 2,  # AustrianLawLean/Fragen/TirGVBGDienst.lean (Gemeinde-Vertragsbedienstete Tirol)
     "TirGVBGBesoldung": 2,  # AustrianLawLean/Fragen/TirGVBGBesoldung.lean
     "TirGVBGEntlohnungssystem": 2,  # AustrianLawLean/Fragen/TirGVBGEntlohnungssystem.lean
     "Todeserklaerung": 1,  # AustrianLawLean/Fragen/Todeserklaerung.lean
