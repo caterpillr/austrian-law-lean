@@ -2832,6 +2832,7 @@ import AustrianLawLean.Fragen.RuecktrittFreieTage
 import AustrianLawLean.Fragen.RufbereitschaftUndStundenaufzeichnung
 import AustrianLawLean.Fragen.Sammlungen
 import AustrianLawLean.Fragen.SammlungenPflichten
+import AustrianLawLean.Fragen.Sanitaeter
 import AustrianLawLean.Fragen.Sanitaetsberufe
 import AustrianLawLean.Fragen.SbgLandesbedienstete
 import AustrianLawLean.Fragen.SbgLandesdienstAuszeiten
@@ -5137,7 +5138,12 @@ import AustrianLawLean.RUG.Religionsunterricht
 import AustrianLawLean.Rundfunkabgabe
 import AustrianLawLean.SanG.Ausbildung
 import AustrianLawLean.SanG.Berufsberechtigung
+import AustrianLawLean.SanG.Kompetenzen
+import AustrianLawLean.SanG.Pflichten
+import AustrianLawLean.SanG.Ruhen
 import AustrianLawLean.SanG.Strafen
+import AustrianLawLean.SanG.Umfang
+import AustrianLawLean.SanG.Zulassung
 import AustrianLawLean.SBBG.Sozialbetrug
 import AustrianLawLean.SbgBauPolG.Querschnitt
 import AustrianLawLean.SbgBSFG.Ausbildung
