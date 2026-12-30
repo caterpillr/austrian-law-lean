@@ -1,0 +1,18 @@
+digraph "Befreiung: Ehewohnung" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Befreiung: Ehewohnung"; labelloc=t; fontname="Helvetica";
+  "ehewohnung" [label="Bekommen Sie vom Ehe-\noder eingetr. Partner\n(nicht gemeinsam von\nDritten gekauft) die\nHälfte, damit beide zu\ngleichen Teilen die\ngemeinsame Wohnung\nhaben?", URL="docs/AustrianLawLean/GrEStG/Ehewohnung.html#AustrianLawLean.GrEStG.Ehewohnung.z7", tooltip="Bekommen Sie vom Ehe- oder eingetr. Partner (nicht gemeinsam von Dritten gekauft) die Hälfte, damit beide zu gleichen Teilen die gemeinsame Wohnung haben?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269927/NOR40269927.html", fillcolor="#dbe9f7"];
+  "flaecheEhe" [label="Wohnfläche\nhöchstens 150 m²?", URL="docs/AustrianLawLean/GrEStG/Ehewohnung.html#AustrianLawLean.GrEStG.Ehewohnung.z7", tooltip="Wohnfläche höchstens 150 m²?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269927/NOR40269927.html", fillcolor="#f2f2f2"];
+  "b-ehe" [label="Befreit. Aber: binnen\n3 Monaten einziehen\n(Neubau: ab Fertigstel-\nlung, spätestens nach\n8 Jahren), alte Wohn-\nrechte aufgeben, 5 Jahre\nohne Änderung des Eigen-\ntums nutzen, sonst\nNachzahlung (binnen\n1 Monat melden).\nSchon bewohnte Wohnung:\nsiehe Text. Anzeigen;\nGrundbuchgebühr extra.", URL="docs/AustrianLawLean/GrEStG/Ehewohnung.html#AustrianLawLean.GrEStG.Ehewohnung.z7", tooltip="Befreit. Aber: binnen 3 Monaten einziehen (Neubau: ab Fertigstel- lung, spätestens nach 8 Jahren), alte Wohn- rechte aufgeben, 5 Jahre ohne Änderung des Eigen- tums nutzen, sonst Nachzahlung (binnen 1 Monat melden). Schon bewohnte Wohnung: siehe Text. Anzeigen; Grundbuchgebühr extra.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269927/NOR40269927.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-eheanteil" [label="Befreit ist der Anteil\nbis 150 m² (Einzug,\n5 Jahre ohne Eigentums-\nwechsel, alte Rechte\naufgeben; Wegfall binnen\n1 Monat melden). Rest:\nBild 4. Anzeigen;\nGrundbuchgebühr extra.", URL="docs/AustrianLawLean/GrEStG/Ehewohnung.html#AustrianLawLean.GrEStG.Ehewohnung.z7", tooltip="Befreit ist der Anteil bis 150 m² (Einzug, 5 Jahre ohne Eigentums- wechsel, alte Rechte aufgeben; Wegfall binnen 1 Monat melden). Rest: Bild 4. Anzeigen; Grundbuchgebühr extra.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269927/NOR40269927.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-offen" [label="Offen: Nicht mit einer\nBefreiung rechnen.\nNotar oder Anwalt\nfragen. Anzeigefrist\nbeachten (Bild 6).", URL="docs/AustrianLawLean/GrEStG/Steuer.html#AustrianLawLean.GrEStG.Steuer.betrag", tooltip="Offen: Nicht mit einer Befreiung rechnen. Notar oder Anwalt fragen. Anzeigefrist beachten (Bild 6).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269927/NOR40269927.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-weiter" [label="Keine dieser Befreiun-\ngen (weitere im Text):\nweiter mit Bild 4.", URL="docs/AustrianLawLean/GrEStG/Steuer.html#AustrianLawLean.GrEStG.Steuer.betrag", tooltip="Keine dieser Befreiun- gen (weitere im Text): weiter mit Bild 4.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269927/NOR40269927.html", fillcolor="#d0d0d0", peripheries=2];
+  "ehewohnung" -> "flaecheEhe" [label="ja"];
+  "flaecheEhe" -> "b-ehe" [label="ja"];
+  "flaecheEhe" -> "b-eheanteil" [label="nein"];
+  "flaecheEhe" -> "b-offen" [label="unklar"];
+  "ehewohnung" -> "b-weiter" [label="nein"];
+  "ehewohnung" -> "b-offen" [label="unklar"];
+}

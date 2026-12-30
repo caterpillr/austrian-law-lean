@@ -768,6 +768,7 @@ import AustrianLawLean.AStG.Verjaehrungshemmung
 import AustrianLawLean.ASVG.Alterspension253
 import AustrianLawLean.ASVG.Angehoerige123
 import AustrianLawLean.ASVG.Anstaltspflege144
+import AustrianLawLean.ASVG.Anwendungsregeln718
 import AustrianLawLean.ASVG.Arbeitsunfall
 import AustrianLawLean.ASVG.Aufsicht448
 import AustrianLawLean.ASVG.Auftraggeberhaftung67a
@@ -781,6 +782,7 @@ import AustrianLawLean.ASVG.BeitraegeFreiwillig76
 import AustrianLawLean.ASVG.Beitragsgrundlage
 import AustrianLawLean.ASVG.BeitragsgrundlageAllaussagen
 import AustrianLawLean.ASVG.Beitragshaftung67
+import AustrianLawLean.ASVG.BeitragsrueckstandCorona733
 import AustrianLawLean.ASVG.Beitragssaetze51
 import AustrianLawLean.ASVG.Beitragszeiten225
 import AustrianLawLean.ASVG.Bemessung181a
@@ -866,6 +868,7 @@ import AustrianLawLean.ASVG.Pensionsanfall86
 import AustrianLawLean.ASVG.Pensionsanpassung2027
 import AustrianLawLean.ASVG.Pensionsbonus299a
 import AustrianLawLean.ASVG.Pensionsinstitut479
+import AustrianLawLean.ASVG.PensionStichtag745
 import AustrianLawLean.ASVG.PflegeKindNachtraeglich669
 import AustrianLawLean.ASVG.Pflichtversicherung
 import AustrianLawLean.ASVG.Rehabilitationsgeld143a
@@ -1889,6 +1892,8 @@ import AustrianLawLean.EStG.Arbeitgeberleistungen
 import AustrianLawLean.EStG.Bausparpraemie
 import AustrianLawLean.EStG.Belastung
 import AustrianLawLean.EStG.BetrieblicheMeldung
+import AustrianLawLean.EStG.DiagrammImmoEst
+import AustrianLawLean.EStG.DiagrammSteuererklaerung
 import AustrianLawLean.EStG.Dienstverhaeltnis
 import AustrianLawLean.EStG.EinkuenfteUndVermietung
 import AustrianLawLean.EStG.Einkunftsarten
@@ -3009,6 +3014,7 @@ import AustrianLawLean.Fragen.PensionImHeimUndRegress
 import AustrianLawLean.Fragen.Pensionskasse
 import AustrianLawLean.Fragen.PensionskasseErtrag
 import AustrianLawLean.Fragen.PensionsleistungenAllaussagen
+import AustrianLawLean.Fragen.PensionUebergang745
 import AustrianLawLean.Fragen.PensionZeiten
 import AustrianLawLean.Fragen.PersonalvertretungGemeinde
 import AustrianLawLean.Fragen.Personenstand
@@ -3778,6 +3784,7 @@ import AustrianLawLean.GrEStG.Anteile
 import AustrianLawLean.GrEStG.Befreiungen
 import AustrianLawLean.GrEStG.Bemessungsgrundlage
 import AustrianLawLean.GrEStG.Betriebsfreibetrag
+import AustrianLawLean.GrEStG.DiagrammGrundstueck
 import AustrianLawLean.GrEStG.Ehewohnung
 import AustrianLawLean.GrEStG.Erklaerung
 import AustrianLawLean.GrEStG.Gegenleistung
@@ -4303,6 +4310,7 @@ import AustrianLawLean.KFG.Beladung
 import AustrianLawLean.KFG.Beleuchtung
 import AustrianLawLean.KFG.Blaulicht
 import AustrianLawLean.KFG.Bremsen
+import AustrianLawLean.KFG.DiagrammAutoimport
 import AustrianLawLean.KFG.Einzelgenehmigung
 import AustrianLawLean.KFG.Fahrlehrer
 import AustrianLawLean.KFG.Fahrschulbetrieb
@@ -5347,6 +5355,7 @@ import AustrianLawLean.OoeWVG.Anschluss
 import AustrianLawLean.OoeWVG.Ausnahmen
 import AustrianLawLean.ORFBeitrG.Befreiung
 import AustrianLawLean.ORFBeitrG.Beitragspflicht
+import AustrianLawLean.ORFBeitrG.DiagrammBeitrag
 import AustrianLawLean.ORFBeitrG.Meldung
 import AustrianLawLean.ORFBeitrG.Verfahren
 import AustrianLawLean.OrgHG.Haftung

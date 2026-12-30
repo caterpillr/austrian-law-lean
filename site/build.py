@@ -321,6 +321,12 @@ DIAGRAMM_SEITEN = [
     ("site/sperre-diagramm.md", "diagramme/sperre.html"),
     ("site/diskriminierung-diagramm.md", "diagramme/diskriminierung.html"),
     ("site/polizeikontrolle-diagramm.md", "diagramme/polizeikontrolle.html"),
+    ("site/orf-beitrag-diagramm.md", "diagramme/orf-beitrag.html"),
+    ("site/autoimport-diagramm.md", "diagramme/autoimport.html"),
+    ("site/grunderwerbsteuer-diagramm.md", "diagramme/grunderwerbsteuer.html"),
+    ("site/steuererklaerung-diagramm.md", "diagramme/steuererklaerung.html"),
+    ("site/steuern-diagramme.md", "diagramme/steuern.html"),
+    ("site/immobilienertragsteuer-diagramm.md", "diagramme/immobilienertragsteuer.html"),
     ("site/beschuldigt-diagramme.md", "diagramme/beschuldigt.html"),
     ("site/vorstrafe-diagramm.md", "diagramme/vorstrafe.html"),
     ("site/selbstanzeige-diagramm.md", "diagramme/selbstanzeige.html"),
@@ -2042,6 +2048,7 @@ FRAGEN_GRUPPE = {
     "StiftungUmwelthaftung": 4,  # AustrianLawLean/Fragen/StiftungUmwelthaftung.lean (BUHG §§ 2 bis 18, BStFG §§ 8 bis 27)
     "StiftungenOoeVbg": 4,  # AustrianLawLean/Fragen/StiftungenOoeVbg.lean (Oö. Stiftungs- und Fondsgesetz, Stiftungs- und Fondsgesetz Vorarlberg: Fristen)
     "VerfahrenSozialversicherung": 2,  # AustrianLawLean/Fragen/VerfahrenSozialversicherung.lean (ASVG §§ 361 bis 416)
+    "PensionUebergang745": 2,  # AustrianLawLean/Fragen/PensionUebergang745.lean (ASVG §§ 736, 745, 747)
     "AsvgAltfaelle": 2,  # AustrianLawLean/Fragen/AsvgAltfaelle.lean (alte Ansprüche aus der Sozialversicherung)
     "MehrfachGeringfuegigDienstordnung": 2,  # AustrianLawLean/Fragen/MehrfachGeringfuegigDienstordnung.lean (ASVG §§ 460c, 471g bis 471m)
     "KassenGremienAufsicht": 2,  # AustrianLawLean/Fragen/KassenGremienAufsicht.lean (ASVG §§ 418 bis 459i)

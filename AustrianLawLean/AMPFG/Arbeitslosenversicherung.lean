@@ -6,7 +6,11 @@ import AustrianLawLean.GSVG.Beitragsgrundlage
 Fassung: RIS, geltende Fassung am 7. Dezember 2026, CC BY 4.0. AMPFG § 2 (`NOR40257466`, ab 1. Jänner 2027 im RIS
 gleichlautend), § 2a (`NOR40227682`, tritt mit Ablauf des 31. Dezember 2026 außer Kraft, ab 1. Jänner 2027 im RIS nicht mehr
 abrufbar), § 11 Abs 6 (`NOR40280212`, Übergang). Beide Rechtslagen sind modelliert: 2026 die Staffel nach § 2a, ab 2027
-die Übergangsregel nach § 11 Abs 6 (Muster `Aenderungen`). Der Zuschlag zum Dienstgeberanteil nach dem IESG steht in
+die Übergangsregel nach § 11 Abs 6 (Muster `Aenderungen`). Dazu kommt § 11 Abs 7 aus BGBl. I Nr. 138/2026 (kundgemacht am
+29. Dezember 2026, am 30. Dezember 2026 im RIS noch nicht konsolidiert, in Kraft 1. Jänner 2027 nach § 10 Abs 89), Wortlaut
+der Kundmachung: *§ 2a Abs. 5 in Verbindung mit § 2a Abs. 1 und 2 in der Fassung vor dem Budgetbegleitgesetz 2027-2028,
+BGBl. I Nr. 62/2026, ist in den Jahren 2027 bis einschließlich 2030 mit der Maßgabe anzuwenden, dass der
+Arbeitslosenversicherungsbeitrag 4,43 % beträgt.* Der Zuschlag zum Dienstgeberanteil nach dem IESG steht in
 `IESG.Zuschlag`.
 
 Zitate:
@@ -103,12 +107,13 @@ Abs 6: Abfrage `ris.py judikatur "AMPFG §11" --gericht Vwgh` am 10. 12. 2026, 0
   haben 2031 noch eine Sprungstelle (erste Grenze, 2,5 auf 2,95 Prozent), neue 2028 (erste Grenze, 2,0 auf 2,95 Prozent); ab 2032
   bzw. 2029 gilt in jeder Stufe 2,95 Prozent und mehr Beitragsgrundlage lässt nie weniger übrig (Lesart für nicht genannte Jahre,
   Annahme (7)).
-* **Selbständige verlieren die Staffel schon 2027 (`selbstaendig_ab_2027_voll`, `selbstaendig_2026_2027`, Lesart):** § 11 Abs 6
-  lässt nur § 2a Abs 1 bis 4 und 7 für Dienstverhältnisse weiter gelten, nicht Abs 5. Ab 2027 zahlen nach § 3 AlVG Versicherte daher
-  für jede Beitragsgrundlage 5,9 Prozent, nie weniger als 2026. Ob 2026 überhaupt eine Minderung bestand, hängt von den Grenzen
-  des Jahres ab: Die kleinste wählbare Beitragsgrundlage (ein Viertel, 2 021,25 Euro) liegt über den Grundbeträgen des
-  Gesetzestextes; liegt sie nicht über der aufgewerteten ersten Grenze, zahlt sie 2026 59,62 Euro und 2027 119,25 Euro
-  (`selbstaendig_viertel`).
+* **Selbständige: 4,43 Prozent von 2027 bis 2030, ab 2031 voll (`selbstaendig_2027_bis_2030`, `selbstaendig_ab_2031_voll`,
+  `selbstaendig_viertel`):** Liegt die Beitragsgrundlage innerhalb der aufgewerteten Grenzen des § 2a, beträgt der Beitrag
+  2027 bis 2030 4,43 Prozent statt 2026 weniger (in den unteren Stufen) und ab 2031 5,9 Prozent. Beim Viertel der
+  Höchstbeitragsgrundlage (2 021,25 Euro) sind das 59,62, 89,54 und 119,25 Euro im Monat, wenn das Viertel 2026 in der ersten
+  Stufe liegt. Über den Grenzen gilt 5,9 Prozent. In der zweiten und dritten Stufe kann der einheitliche Satz niedriger sein
+  als 2026 (`selbstaendig_dritte_stufe_billiger`). Die Begründung zum Antrag 1197/A nennt den Zweck: keine Verdopplung für
+  die Beitragsgrundlage von einem Viertel, ‚rund drei Viertel statt bisher der Hälfte des vollen Beitragssatzes‘.
 
 **Annahmen:** (1) Beträge in Cent, Sätze in Hundertstel Prozent. (2) Der Beitrag wird auf Cent abgerundet (der Normtext regelt die
 Rundung nicht, Annahme). (3) Die Beitragsgrundlage ist die allgemeine Beitragsgrundlage bis zur Höchstbeitragsgrundlage (30 mal
@@ -142,14 +147,23 @@ unterste Gruppe der bestehenden Dienstverhältnisse; für die übrigen Stufen is
 Abschaffung) gefolgert, für die Stufe nach Z 2 neuer Dienstverhältnisse auch aus den Worten ‚noch für das Jahr 2027‘. Zur
 Stufe nach Z 3 neuer Dienstverhältnisse nennen weder § 11 Abs 6 noch der Bericht etwas; dort bleibt nur der Zweck der Regel. Keine Rechtsprechung: VwGH-Abfrage „AMPFG §11“ am 10. 12. 2026 ohne Treffer. Aus dieser Lesart folgt,
 dass die Sprungstellen 2032 (bestehende) bzw. 2029 (neue Dienstverhältnisse) ganz verschwinden (`keine_sprungstelle_spaet`).
-(8) **Lesart:** Für nach § 3 AlVG
-Versicherte gilt ab 2027 keine Staffel mehr, weil § 11 Abs 6 § 2a Abs 5 nicht nennt und nur von Dienstverhältnissen spricht
-(`beitragSelbstJahr`); keine Rechtsprechung (VwGH-Abfrage „AMPFG §11“ ohne Treffer). **Stand der Suche (Issue #865,
+(8) **Lesart:** Die 4,43 Prozent nach § 11 Abs 7 gelten für die Beitragsgrundlagen, bei denen § 2a Abs 5 in Verbindung mit
+Abs 1 und 2 überhaupt wirkt, also innerhalb der aufgewerteten Grenzen (bis zur dritten), für alle Stufen gleich; die Grenzen
+der Jahre 2027 bis 2030 sind Parameter. Darüber 5,9 Prozent. Man könnte den Satz auch als für alle nach § 3 AlVG
+Versicherten gemeint lesen; dagegen spricht die Verweisung auf Abs 5 mit den Betragsgrenzen. Ab 2031 gilt keine Staffel mehr,
+weil § 11 Abs 6 § 2a Abs 5 nicht nennt (`beitragSelbstJahr`); keine Rechtsprechung (VwGH-Abfrage „AMPFG §11“ ohne Treffer).
+Materialien: IA 1197/A und AB 820 BlgNR XXVIII. GP (Begründung, gelesen auf parlament.gv.at am 30. 12. 2026;
+Auslegungsbehelf): ‚Für § 2a Abs. 5 AMPFG (Regelung für selbständig Erwerbstätige) ist im Gegensatz zur Regelung betreffend
+unselbständig Beschäftigte keine Übergangsregelung vorgesehen.‘ **Stand der Suche (Issue #865,
 teilweise):** Am 23. 12. 2026 auf parlament.gv.at die Erläuterungen der RV 523 und den Bericht AB 561 (beide 28. GP) nach
 ‚§ 2a‘ durchsucht. Zu § 2a Abs 5 und zur Staffel der nach § 3 AlVG Versicherten wurde nichts gefunden.
 (9) `nachAlv` ist die Beitragsgrundlage nach Abzug nur des
 Arbeitslosenversicherungsbeitrags des Dienstnehmers, kein Nettolohn. (10) Die Sätze zu Sprungstellen gelten für übrige Versicherte
 (5,9 Prozent), nicht für Lehrlinge (§ 2a Abs 6 und die Lehrlingsregel des § 11 Abs 6 sind nicht modelliert).
+
+## Mutationstest
+
+Geprüft am 30. Dezember 2026 mit tools/mutiere.py für die geänderten Definitionen `beitragSelbstJahr` und `satzSelbstUebergang`: 19 Mutanten, 17 gültig, 17 getötet, 0 überlebt, 2 ungültig (Fehler in einer Definition).
 
 ## Nicht modelliert
 
@@ -164,7 +178,7 @@ Arbeitslosenversicherungsbeitrags des Dienstnehmers, kein Nettolohn. (10) Die S�
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 2a, 11 Abs 6 AMPFG (Sätze, Staffel bis 2026, Übergang ab 2027, Sprungstellen der Staffel allgemein, Selbständige mit Wahl nach § 3 AlVG), VwGH Ra 2023/08/0148, Ro 2022/08/0014 | `satz_summe`, `beispiel_3000`, `hoechst2026`, `staffel_monoton`, `uebergang_bestehend_stufen`, `uebergang_hoeher_als_2026`, `uebergang_nie_sinkend`, `nicht_genannt_normal`, `selbstaendig_wahl`, `selbstaendig_staffel`, `sprung_weniger_uebrig`, `beitragDn_monoton`, `falle_eins_2026`, `keine_sprungstelle_spaet`, `selbstaendig_ab_2027_voll`, `selbstaendig_viertel`
+-- Modultabelle: §§ 2, 2a, 11 Abs 6 und 7 AMPFG (Sätze, Staffel bis 2026, Übergang ab 2027, Sprungstellen der Staffel allgemein, Selbständige mit Wahl nach § 3 AlVG), VwGH Ra 2023/08/0148, Ro 2022/08/0014 | `satz_summe`, `beispiel_3000`, `hoechst2026`, `staffel_monoton`, `uebergang_bestehend_stufen`, `uebergang_hoeher_als_2026`, `uebergang_nie_sinkend`, `nicht_genannt_normal`, `selbstaendig_wahl`, `selbstaendig_staffel`, `sprung_weniger_uebrig`, `beitragDn_monoton`, `falle_eins_2026`, `keine_sprungstelle_spaet`, `selbstaendig_ab_2031_voll`, `selbstaendig_viertel`
 
 namespace AustrianLawLean.AMPFG.Arbeitslosenversicherung
 
@@ -787,21 +801,30 @@ example : nachAlv grundbetraege .bestehend 2032 164800 ≤ nachAlv grundbetraege
 
 /-! ## Selbständige nach dem 31. Dezember 2026 -/
 
-/-- Der Beitrag der nach § 3 AlVG Versicherten (Cent) im Jahr `jahr`: 2026 mit der Staffel nach § 2a Abs 5 (Lesart,
-    `beitragSelbstStaffel`), ab 2027 voll 5,9 vH. § 11 Abs 6 lässt nur § 2a Abs 1 bis 4 und 7 für Dienstverhältnisse
-    weiter gelten, nicht Abs 5 (Lesart nach dem Wortlaut, keine Rechtsprechung: VwGH-Abfrage „AMPFG §11“ ohne Treffer). Für
-    Jahre vor 2026 gilt das Modell nicht (frühere Fassungen nicht modelliert). -/
-def beitragSelbstJahr (g : Grenzen) (jahr : Nat) (b : Nat) : Nat :=
-  if jahr ≤ 2026 then beitragSelbstStaffel g b else beitrag b (satz .uebrige)
+/-- § 11 Abs 7 (BGBl. I Nr. 138/2026): der Satz für Selbständige mit Beitragsgrundlage innerhalb der Grenzen in den Jahren
+    2027 bis 2030, 4,43 vH, in Hundertstel Prozent. -/
+def satzSelbstUebergang : Nat := 443
 
-/-- Befund (Lesart): Ab 2027 zahlen Selbständige mit freiwilliger Arbeitslosenversicherung für jede Beitragsgrundlage und
-    alle Grenzen den vollen Satz von 5,9 vH, also nie weniger als 2026. (Dienstnehmer behalten nach § 11 Abs 6 noch eine
-    Ermäßigung; das ist nicht Teil dieses Satzes.) -/
-theorem selbstaendig_ab_2027_voll (g : Grenzen) (jahr b : Nat) (h : 2027 ≤ jahr) :
+/-- Der Beitrag der nach § 3 AlVG Versicherten (Cent) im Jahr `jahr`; `g` sind die für das Jahr aufgewerteten Grenzen
+    (§ 2a Abs 2, Parameter). 2026 die Staffel nach § 2a Abs 5 (Lesart, `beitragSelbstStaffel`); 2027 bis 2030 nach § 11
+    Abs 7 innerhalb der Grenzen 4,43 vH, darüber 5,9 vH; ab 2031 voll 5,9 vH, weil § 2a außer Kraft ist und § 11 Abs 6
+    Abs 5 nicht nennt. Für Jahre vor 2026 gilt das Modell nicht (frühere Fassungen nicht modelliert). -/
+def beitragSelbstJahr (g : Grenzen) (jahr : Nat) (b : Nat) : Nat :=
+  if jahr ≤ 2026 then beitragSelbstStaffel g b
+  else if jahr ≤ 2030 then
+    match stufe g b with
+    | .keine => beitrag b (satz .uebrige)
+    | _ => beitrag b satzSelbstUebergang
+  else beitrag b (satz .uebrige)
+
+/-- Befund: Ab 2031 zahlen Selbständige mit freiwilliger Arbeitslosenversicherung für jede Beitragsgrundlage und alle
+    Grenzen den vollen Satz von 5,9 vH, also nie weniger als 2026. -/
+theorem selbstaendig_ab_2031_voll (g : Grenzen) (jahr b : Nat) (h : 2031 ≤ jahr) :
     beitragSelbstJahr g jahr b = beitrag b (satz .uebrige) ∧ beitragSelbstJahr g 2026 b ≤ beitragSelbstJahr g jahr b := by
-  have hj : ¬ jahr ≤ 2026 := by omega
-  refine ⟨by simp only [beitragSelbstJahr, hj, ↓reduceIte], ?_⟩
-  simp only [beitragSelbstJahr, hj, ↓reduceIte, Nat.le_refl, beitragSelbstStaffel]
+  have h1 : ¬ jahr ≤ 2026 := by omega
+  have h2 : ¬ jahr ≤ 2030 := by omega
+  refine ⟨by simp only [beitragSelbstJahr, h1, h2, ↓reduceIte], ?_⟩
+  simp only [beitragSelbstJahr, h1, h2, ↓reduceIte, Nat.le_refl, beitragSelbstStaffel]
   split
   · exact Nat.le_refl _
   · apply beitrag_monoton (Nat.le_refl _)
@@ -809,13 +832,22 @@ theorem selbstaendig_ab_2027_voll (g : Grenzen) (jahr b : Nat) (h : 2027 ≤ jah
     generalize stufe g b = st at *
     cases st <;> simp_all [anteilDn2026, satzHaelfte, satz]
 
-/-- Befund (Lesart): Wählt ein Selbständiger die kleinste Beitragsgrundlage (ein Viertel der Höchstbeitragsgrundlage nach
-    § 48 GSVG 2026, 2 021,25 Euro) und liegt sie nicht über der ersten Grenze (Annahme, die Grenzen sind Parameter), zahlt er
-    2026 59,62 Euro (2,95 vH, § 2a Abs 5) und 2027 119,25 Euro (5,9 vH): der Beitrag verdoppelt sich fast. (Für 2027 ist mit
-    der Höchstbeitragsgrundlage 2026 gerechnet.) -/
+/-- Befund: 2027 bis 2030 liegt der Beitrag innerhalb der Grenzen bei 4,43 vH, darüber bei 5,9 vH. -/
+theorem selbstaendig_2027_bis_2030 (g : Grenzen) (jahr b : Nat) (h1 : 2027 ≤ jahr) (h2 : jahr ≤ 2030) :
+    (stufe g b ≠ .keine → beitragSelbstJahr g jahr b = beitrag b satzSelbstUebergang) ∧
+    (stufe g b = .keine → beitragSelbstJahr g jahr b = beitrag b (satz .uebrige)) := by
+  have h3 : ¬ jahr ≤ 2026 := by omega
+  simp only [beitragSelbstJahr, h3, h2, ↓reduceIte]
+  cases stufe g b <;> simp
+
+/-- Befund: Wählt ein Selbständiger die kleinste Beitragsgrundlage (ein Viertel der Höchstbeitragsgrundlage nach § 48 GSVG
+    2026, 2 021,25 Euro) und liegt sie nicht über der ersten Grenze (Annahme, die Grenzen sind Parameter; die Begründung zum
+    Antrag 1197/A geht für 2026 davon aus), zahlt er 2026 59,62 Euro (2,95 vH), 2027 89,54 Euro (4,43 vH) und 2031 119,25
+    Euro (5,9 vH). (Für 2027 und 2031 ist mit der Höchstbeitragsgrundlage 2026 gerechnet.) -/
 theorem selbstaendig_viertel (g : Grenzen) (h : bglSelbst .viertel GSVG.Beitragsgrundlage.hbgMonat2026 ≤ 100 * g.g1) :
     beitragSelbstJahr g 2026 (bglSelbst .viertel GSVG.Beitragsgrundlage.hbgMonat2026) = 5962 ∧
-    beitragSelbstJahr g 2027 (bglSelbst .viertel GSVG.Beitragsgrundlage.hbgMonat2026) = 11925 := by
+    beitragSelbstJahr g 2027 (bglSelbst .viertel GSVG.Beitragsgrundlage.hbgMonat2026) = 8954 ∧
+    beitragSelbstJahr g 2031 (bglSelbst .viertel GSVG.Beitragsgrundlage.hbgMonat2026) = 11925 := by
   have hv : bglSelbst .viertel GSVG.Beitragsgrundlage.hbgMonat2026 = 202125 := by decide
   rw [hv] at h ⊢
   have hs : stufe g 202125 = .eins := by
@@ -826,10 +858,18 @@ theorem selbstaendig_viertel (g : Grenzen) (h : bglSelbst .viertel GSVG.Beitrags
 
 /-- Beispiel (Nicht-Leerheit, beide Ausgänge): Mit frei gewählten Grenzen von 2 100, 2 300 und 2 500 Euro (kein
     Kalenderjahr) liegt das Viertel in der ersten Stufe und `selbstaendig_viertel` greift; mit den Grundbeträgen des
-    Gesetzestextes als Grenzen liegt es über der Staffel und kostet 2026 wie 2027 119,25 Euro. -/
+    Gesetzestextes als Grenzen liegt es über der Staffel und kostet in jedem Jahr 119,25 Euro. Die Grenzen 2030 und 2031. -/
 theorem selbstaendig_2026_2027 :
-    beitragSelbstJahr ⟨2100, 2300, 2500⟩ 2026 202125 = 5962 ∧ beitragSelbstJahr ⟨2100, 2300, 2500⟩ 2027 202125 = 11925 ∧
+    beitragSelbstJahr ⟨2100, 2300, 2500⟩ 2026 202125 = 5962 ∧ beitragSelbstJahr ⟨2100, 2300, 2500⟩ 2027 202125 = 8954 ∧
+    beitragSelbstJahr ⟨2100, 2300, 2500⟩ 2030 202125 = 8954 ∧ beitragSelbstJahr ⟨2100, 2300, 2500⟩ 2031 202125 = 11925 ∧
+    beitragSelbstJahr ⟨2100, 2300, 2500⟩ 2030 250000 = 11075 ∧ beitragSelbstJahr ⟨2100, 2300, 2500⟩ 2030 250001 = 14750 ∧
     beitragSelbstJahr grundbetraege 2026 202125 = 11925 ∧ beitragSelbstJahr grundbetraege 2027 202125 = 11925 := by
+  decide
+
+/-- Befund: In der dritten Stufe (2026 bei den Grenzen 2 100/2 300/2 500 ein Satz von 4,95 vH) wird es 2027 billiger, nicht
+    teurer: Der Satz von § 11 Abs 7 ist für alle Stufen derselbe. -/
+theorem selbstaendig_dritte_stufe_billiger :
+    beitragSelbstJahr ⟨2100, 2300, 2500⟩ 2027 240000 < beitragSelbstJahr ⟨2100, 2300, 2500⟩ 2026 240000 := by
   decide
 
 end AustrianLawLean.AMPFG.Arbeitslosenversicherung

@@ -9,6 +9,8 @@ die beiden Maßstäbe, die Luftschadstoffregel, die Abfälle, das Recht, vor Rec
 Fassung: RIS, geltende Fassung am 25. Dezember 2026, CC BY 4.0, Gewerbeordnung 1994 (Gesetzesnummer `10007517`): § 77 (`NOR40124685`) seit 1. Jänner 2011, § 78 (`NOR40150218`) seit 1. Jänner 2014.
 Vor dem jeweiligen Beginn gibt das Modul keine Antwort.
 
+**Hinweis (Dezember 2026):** Das hier genannte Immissionsschutzgesetz – Luft ist seit 29. Dezember 2026 durch das IG-L 2027 (BGBl. I Nr. 125/2026) ersetzt. Nach dessen § 50 Abs 2 sind Verweisungen auf ersetzte Bestimmungen *auf die entsprechenden neuen Bestimmungen zu beziehen*. Der Wortlaut der GewO ist unverändert zitiert; welche neue Bestimmung jeweils entspricht, ist hier nicht geprüft.
+
 Zitate:
 * **§ 77 GewO** (`NOR40124685`):
   * § 77 Abs 1 Satz 1: „Die Betriebsanlage ist zu genehmigen, wenn nach dem Stand der Technik (§ 71a) und dem Stand der medizinischen und der sonst in Betracht kommenden Wissenschaften zu erwarten ist, daß überhaupt oder bei Einhaltung der erforderlichenfalls vorzuschreibenden bestimmten geeigneten Auflagen die nach den Umständen des Einzelfalles voraussehbaren Gefährdungen im Sinne des § 74 Abs. 2 Z 1 vermieden und Belästigungen, Beeinträchtigungen oder nachteilige Einwirkungen im Sinne des § 74 Abs. 2 Z 2 bis 5 auf ein zumutbares Maß beschränkt werden.“

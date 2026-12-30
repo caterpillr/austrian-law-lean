@@ -1,0 +1,18 @@
+digraph "Grunderwerbsteuer: Wer meldet und zahlt?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Grunderwerbsteuer: Wer meldet und zahlt?"; labelloc=t; fontname="Helvetica";
+  "selbst" [label="Berechnet ein Notar\noder Anwalt die Steuer\nselbst?", URL="docs/AustrianLawLean/GrEStG/Steuerschuld.html#AustrianLawLean.GrEStG.Steuerschuld.entstehung", tooltip="Berechnet ein Notar oder Anwalt die Steuer selbst?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269933/NOR40269933.html", fillcolor="#dbe9f7"];
+  "todesZahlen" [label="Erwerb von Todes wegen\n(Erbschaft, Vermächtnis,\nSchenkung auf den\nTodesfall)?", URL="docs/AustrianLawLean/GrEStG/Steuerschuld.html#AustrianLawLean.GrEStG.Steuerschuld.entstehung", tooltip="Erwerb von Todes wegen (Erbschaft, Vermächtnis, Schenkung auf den Todesfall)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269933/NOR40269933.html", fillcolor="#f2f2f2"];
+  "z-selbst" [label="Notar oder Anwalt: Er\nberechnet bis 15. des\nzweitfolgenden Monats nach\ndem Monat, in dem die\nSteuerschuld entstand.\nZahlung bis 15. des zweit-\nfolgenden Monats nach dem\nMonat der Berechnung.\nEr haftet.", URL="docs/AustrianLawLean/GrEStG/Steuerschuld.html#AustrianLawLean.GrEStG.Steuerschuld.entstehung", tooltip="Notar oder Anwalt: Er berechnet bis 15. des zweitfolgenden Monats nach dem Monat, in dem die Steuerschuld entstand. Zahlung bis 15. des zweit- folgenden Monats nach dem Monat der Berechnung. Er haftet.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269935/NOR40269935.html", fillcolor="#d0d0d0", peripheries=2];
+  "z-tod" [label="Anzeige durch Notar\noder Anwalt bis 15. des\nzweitfolgenden Monats\nnach Einantwortung,\nBestätigung des Vermächt-\nnisses oder Tod. Zahlen\nSie (Erwerber) ein Monat\nnach dem Bescheid.", URL="docs/AustrianLawLean/GrEStG/Steuerschuld.html#AustrianLawLean.GrEStG.Steuerschuld.entstehung", tooltip="Anzeige durch Notar oder Anwalt bis 15. des zweitfolgenden Monats nach Einantwortung, Bestätigung des Vermächt- nisses oder Tod. Zahlen Sie (Erwerber) ein Monat nach dem Bescheid.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269933/NOR40269933.html", fillcolor="#d0d0d0", peripheries=2];
+  "z-vertrag" [label="Anzeige durch Notar oder\nAnwalt bis 15. des zweit-\nfolgenden Monats nach dem\nVertrag (bei Genehmigung\noder Bedingung: danach).\nBeide Seiten schulden.\nZahlen ein Monat nach\ndem Bescheid.", URL="docs/AustrianLawLean/GrEStG/Steuerschuld.html#AustrianLawLean.GrEStG.Steuerschuld.entstehung", tooltip="Anzeige durch Notar oder Anwalt bis 15. des zweit- folgenden Monats nach dem Vertrag (bei Genehmigung oder Bedingung: danach). Beide Seiten schulden. Zahlen ein Monat nach dem Bescheid.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269933/NOR40269933.html", fillcolor="#d0d0d0", peripheries=2];
+  "z-offen" [label="Offen: Notar oder Anwalt\nfragen. Frist: 15. des\nzweitfolgenden Monats\nnach dem Ereignis; sie\nläuft schon.", URL="docs/AustrianLawLean/GrEStG/Steuerschuld.html#AustrianLawLean.GrEStG.Steuerschuld.entstehung", tooltip="Offen: Notar oder Anwalt fragen. Frist: 15. des zweitfolgenden Monats nach dem Ereignis; sie läuft schon.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269933/NOR40269933.html", fillcolor="#d0d0d0", peripheries=2];
+  "selbst" -> "z-selbst" [label="ja"];
+  "selbst" -> "todesZahlen" [label="nein"];
+  "todesZahlen" -> "z-tod" [label="ja"];
+  "todesZahlen" -> "z-vertrag" [label="nein"];
+  "todesZahlen" -> "z-offen" [label="unklar"];
+  "selbst" -> "z-offen" [label="unklar"];
+}

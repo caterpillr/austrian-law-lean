@@ -11,7 +11,8 @@ Was hier **für alle Eingaben** bewiesen ist (mit `∀`):
 * Korridorausnahme (§ 22 Abs 1 Satz 2): Sie setzt eine begünstigte Beendigung voraus, und eine nicht begünstigte Beendigung schließt sie aus, gleich wie die übrigen
   Eingaben; vor dem Beginn und nach dem Ende des Jahres gilt sie nie, am Beginn gilt sie bei begünstigter Beendigung unter den Hypothesen des Satzes, am letzten Tag zeigen es Beispiele
   (`korridor_ja_gdw`, `korridor_unbegruenstigt_nein`, `korridor_grenzen`).
-* Ausländische Leistungen (§ 22 Abs 3): Bei fehlender Gleichstellung genau dann, wenn der Richtsatz erreicht ist (`ausland_schwelle`).
+* Ausländische Leistungen (§ 22 Abs 3): Bis 31. Dezember 2026 bei fehlender Gleichstellung genau dann, wenn der Richtsatz erreicht ist (`ausland_schwelle`); ab 2027 schließt jeder Bezug
+  oder erfüllte Anspruch aus (`ausland_ab_2027`).
 * Zuerkennung zu rechnen und Vorschuss möglich (§ 23 Abs 2 und 3): Fehlt die Wartezeit, so ist das Ergebnis `nein`, auch wenn die Umstände offen sind; `offen` ergibt
   sich nur aus offenen Umständen (`zuerkennung_ohne_wartezeit_nein`, `zuerkennung_offen_nur_umstaende`, `vorschuss_ohne_antrag_nein`, `vorschuss_ja_gdw`,
   `vorschuss_bestaetigung_nur_alterspension`, `vorschuss_monoton`).
@@ -32,10 +33,8 @@ Abs 5 festgelegte Satz (7,5 bis 7,65 vH, also 750 bis 765); das Grundmodul führ
 Wer nur die ausbezahlte Leistung eingibt, gibt `krankenversicherungsbeitraege` mit null ein; der Text sagt „mit Ausnahme der Krankenversicherungsbeiträge“, und diese werden nach Abs 7
 gesondert erstattet.
 
-**Geltung, Änderung mit 1. Jänner 2027:** Die Sätze betreffen § 22 in der Fassung `NOR40144548`, die bis 31. Dezember 2026 gilt. Die Fassung danach
-(`NOR40280221`, BGBl. I Nr. 62/2026) ist nicht modelliert: Die Korridorausnahme (letzter Satz des Abs 1) tritt mit Ablauf des 31. Dezember 2026 außer
-Kraft und gilt nur für Ansprüche weiter, deren Leistungsbezug bis dahin begonnen hat und keine Unterbrechung von mehr als 62 Tagen aufweist (§ 80 Abs 20);
-nach dem neuen Abs 3 gilt der Ausschluss auch bei Erfüllung der Anspruchsvoraussetzungen oder bei Bezug vergleichbarer ausländischer Pensionsleistungen, ohne die Schwelle des Richtsatzes.
+**Geltung, Änderung mit 1. Jänner 2027:** Die Sätze rechnen beide Fassungen (`NOR40144548` bis 31. Dezember 2026, `NOR40280221` danach, BGBl. I Nr. 62/2026)
+nach dem Tag: Die Korridorausnahme gilt ab 2027 nur für Altfälle nach § 80 Abs 20 weiter (Eingabe `altfall`), und § 22 Abs 3 hat ab 2027 keine Schwelle mehr.
 
 ## Befunde
 
@@ -64,89 +63,104 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 /-! ## § 22 Abs 1 Satz 2: Korridorausnahme -/
 
 /-- Das Jahresfenster der Korridorausnahme als `Bool`: nicht vor dem Beginn, nicht nach dem Vortag des Jahrestages, vor dem Tag der langen Versicherungsdauer (falls bekannt). -/
-def inFenster (beginn : Datum) (langeVersicherung : Option Datum) (tag : Datum) : Bool :=
-  Datum.le beginn tag && Datum.le tag (Datum.vortag (Datum.plusJahre beginn 1))
+def inFenster (beginn : Datum) (langeVersicherung : Option Datum) (tag : Datum) (altfall : Bool) : Bool :=
+  korridorNochAnwendbar tag altfall && Datum.le beginn tag && Datum.le tag (Datum.vortag (Datum.plusJahre beginn 1))
     && match langeVersicherung with
        | none => true
        | some d => Datum.lt tag d
 
 /-- Ausgewiesen (Entfaltung): Die Korridorausnahme ist die Kleene-Verbindung der Beendigungswertung mit dem Fenster. -/
-theorem korridor_eq (b : Beendigung) (beginn : Datum) (lv : Option Datum) (tag : Datum) :
-    korridorAusnahme b beginn lv tag = Wertung.und (beendigungBegruenstigt b) (Wertung.ofBool (inFenster beginn lv tag)) := rfl
+theorem korridor_eq (b : Beendigung) (beginn : Datum) (lv : Option Datum) (tag : Datum) (alt : Bool) :
+    korridorAusnahme b beginn lv tag alt = Wertung.und (beendigungBegruenstigt b) (Wertung.ofBool (inFenster beginn lv tag alt)) := rfl
 
 /-- **Satz (für alle Eingaben):** Die Korridorausnahme ist genau dann `ja`, wenn die Beendigung begünstigt ist (`ja`) und der Tag im Fenster liegt. Gegenüber der Definition
     ausgewiesen als Umformung: ohne begünstigte Beendigung ist `ja` unmöglich, mit ihr braucht es zusätzlich das Fenster. -/
-theorem korridor_ja_gdw (b : Beendigung) (beginn : Datum) (lv : Option Datum) (tag : Datum) :
-    korridorAusnahme b beginn lv tag = .ja ↔ beendigungBegruenstigt b = .ja ∧ inFenster beginn lv tag = true := by
+theorem korridor_ja_gdw (b : Beendigung) (beginn : Datum) (lv : Option Datum) (tag : Datum) (alt : Bool) :
+    korridorAusnahme b beginn lv tag alt = .ja ↔ beendigungBegruenstigt b = .ja ∧ inFenster beginn lv tag alt = true := by
   rw [korridor_eq]
   generalize beendigungBegruenstigt b = w
-  generalize inFenster beginn lv tag = f
+  generalize inFenster beginn lv tag alt = f
   cases w <;> cases f <;> simp [Wertung.und, Wertung.ofBool]
 
 /-- **Satz (für alle Eingaben):** Ist die Beendigung nicht begünstigt, gilt die Ausnahme nicht, gleich wie Beginn, lange Versicherungsdauer und Tag liegen. -/
-theorem korridor_unbegruenstigt_nein (b : Beendigung) (hb : beendigungBegruenstigt b = .nein) (beginn : Datum) (lv : Option Datum) (tag : Datum) :
-    korridorAusnahme b beginn lv tag = .nein := by
+theorem korridor_unbegruenstigt_nein (b : Beendigung) (hb : beendigungBegruenstigt b = .nein) (beginn : Datum) (lv : Option Datum) (tag : Datum) (alt : Bool) :
+    korridorAusnahme b beginn lv tag alt = .nein := by
   rw [korridor_eq, hb]
   rfl
 
 /-- **Satz (für alle Eingaben):** Liegt der Tag nicht im Fenster, so ist die Ausnahme `nein`, auch wenn die Beendigung offen ist (feststehend schlägt offen). -/
-theorem korridor_ausserhalb_nein (b : Beendigung) (beginn : Datum) (lv : Option Datum) (tag : Datum) (h : inFenster beginn lv tag = false) :
-    korridorAusnahme b beginn lv tag = .nein := by
+theorem korridor_ausserhalb_nein (b : Beendigung) (beginn : Datum) (lv : Option Datum) (tag : Datum) (alt : Bool) (h : inFenster beginn lv tag alt = false) :
+    korridorAusnahme b beginn lv tag alt = .nein := by
   rw [korridor_eq, h]
   cases beendigungBegruenstigt b <;> rfl
 
 /-- **Satz (für alle Eingaben, Grenzen):** Vor dem Beginn gilt die Ausnahme nicht (`nein`), auch nicht bei offener Beendigung. -/
-theorem korridor_vor_beginn_nein (b : Beendigung) (beginn : Datum) (lv : Option Datum) (tag : Datum) (h : Datum.le beginn tag = false) :
-    korridorAusnahme b beginn lv tag = .nein :=
-  korridor_ausserhalb_nein b beginn lv tag (by simp [inFenster, h])
+theorem korridor_vor_beginn_nein (b : Beendigung) (beginn : Datum) (lv : Option Datum) (tag : Datum) (alt : Bool) (h : Datum.le beginn tag = false) :
+    korridorAusnahme b beginn lv tag alt = .nein :=
+  korridor_ausserhalb_nein b beginn lv tag alt (by simp [inFenster, h])
 
 /-- **Satz (für alle Eingaben, Grenzen):** Nach dem Vortag des Jahrestages gilt die Ausnahme nicht (`nein`), auch nicht bei offener Beendigung. -/
-theorem korridor_nach_ende_nein (b : Beendigung) (beginn : Datum) (lv : Option Datum) (tag : Datum)
+theorem korridor_nach_ende_nein (b : Beendigung) (beginn : Datum) (lv : Option Datum) (tag : Datum) (alt : Bool)
     (h : Datum.le tag (Datum.vortag (Datum.plusJahre beginn 1)) = false) :
-    korridorAusnahme b beginn lv tag = .nein :=
-  korridor_ausserhalb_nein b beginn lv tag (by simp [inFenster, h])
+    korridorAusnahme b beginn lv tag alt = .nein :=
+  korridor_ausserhalb_nein b beginn lv tag alt (by simp [inFenster, h])
 
 /-- **Satz (für alle Eingaben, Grenzen):** Bei begünstigter Beendigung gilt die Ausnahme am Beginn selbst, sofern die lange Versicherungsdauer nicht schon erreicht ist
     (Tag des Beginns ist im Fenster, wenn der Vortag des Jahrestages nicht vor dem Beginn liegt). -/
 theorem korridor_grenzen (b : Beendigung) (hb : beendigungBegruenstigt b = .ja) (beginn : Datum) (lv : Option Datum)
     (h1 : Datum.le beginn beginn = true) (h2 : Datum.le beginn (Datum.vortag (Datum.plusJahre beginn 1)) = true)
-    (h3 : match lv with | none => true | some d => Datum.lt beginn d) :
-    korridorAusnahme b beginn lv beginn = .ja := by
+    (h3 : match lv with | none => true | some d => Datum.lt beginn d) (alt : Bool)
+    (h4 : korridorNochAnwendbar beginn alt = true) :
+    korridorAusnahme b beginn lv beginn alt = .ja := by
   rw [korridor_ja_gdw]
   refine ⟨hb, ?_⟩
-  simp only [inFenster, h1, h2, Bool.true_and]
+  simp only [inFenster, h1, h2, h4, Bool.true_and]
   cases lv <;> simp_all
 
 /-- **Beispiel zu `korridor_ja_gdw`:** Kündigung durch den Arbeitgeber, Beginn 1. 3. 2026: ja am 28. 2. 2027, nein am 1. 3. 2027. -/
-example : korridorAusnahme .kuendigungArbeitgeber ⟨2026, 3, 1⟩ none ⟨2027, 2, 28⟩ = .ja ∧
-    korridorAusnahme .kuendigungArbeitgeber ⟨2026, 3, 1⟩ none ⟨2027, 3, 1⟩ = .nein := by decide +kernel
+example : korridorAusnahme .kuendigungArbeitgeber ⟨2026, 3, 1⟩ none ⟨2027, 2, 28⟩ true = .ja ∧
+    korridorAusnahme .kuendigungArbeitgeber ⟨2026, 3, 1⟩ none ⟨2027, 3, 1⟩ true = .nein := by decide +kernel
 
 /-- **Beispiel der Lesart des Modells:** Beginnt das Jahr am 29. 2. 2024, endet das Fenster im Modell am 27. 2. 2025 (Klemmung auf den 28. 2. 2025 als Jahrestag, davon der
     Vortag); beginnt es am 28. 2. 2024, ist das Ende dasselbe. Der Text sagt zum Jahresende bei fehlendem Jahrestag nichts; der 28. 2. 2025 liegt im Modell nicht mehr im Fenster
     des 29. 2. 2024; läse man den Monatsletzten als letzten Tag, läge er darin. Das Modell entscheidet diese Lesart (wie `Grundlagen.Datum.plusJahre`); der Text lässt sie offen. -/
 theorem korridor_schalttag_beispiel :
-    korridorAusnahme .kuendigungArbeitgeber ⟨2024, 2, 29⟩ none ⟨2025, 2, 27⟩ = .ja ∧
-    korridorAusnahme .kuendigungArbeitgeber ⟨2024, 2, 29⟩ none ⟨2025, 2, 28⟩ = .nein ∧
-    korridorAusnahme .kuendigungArbeitgeber ⟨2024, 2, 28⟩ none ⟨2025, 2, 27⟩ = .ja ∧
-    korridorAusnahme .kuendigungArbeitgeber ⟨2024, 2, 28⟩ none ⟨2025, 2, 28⟩ = .nein := by decide +kernel
+    korridorAusnahme .kuendigungArbeitgeber ⟨2024, 2, 29⟩ none ⟨2025, 2, 27⟩ false = .ja ∧
+    korridorAusnahme .kuendigungArbeitgeber ⟨2024, 2, 29⟩ none ⟨2025, 2, 28⟩ false = .nein ∧
+    korridorAusnahme .kuendigungArbeitgeber ⟨2024, 2, 28⟩ none ⟨2025, 2, 27⟩ false = .ja ∧
+    korridorAusnahme .kuendigungArbeitgeber ⟨2024, 2, 28⟩ none ⟨2025, 2, 28⟩ false = .nein := by decide +kernel
 
 /-! ## § 22 Abs 3: Ausländische Leistungen -/
 
-/-- **Satz (für alle Beträge):** Ohne Gleichstellung schließt eine ausländische Leistung genau dann aus, wenn sie den Richtsatz erreicht (der Richtsatz selbst genügt). -/
-theorem ausland_schwelle (m r : Nat) : auslandsleistungSchliesstAus false m r = true ↔ r ≤ m := by
-  simp [auslandsleistungSchliesstAus]
+/-- **Satz (für alle Beträge, bis 2026):** Ohne Gleichstellung schließt eine bezogene ausländische Leistung genau dann aus, wenn sie den Richtsatz erreicht. -/
+theorem ausland_schwelle (tag : Datum) (ht : Datum.le ⟨2027, 1, 1⟩ tag = false) (a : Bool) (m r : Nat) :
+    auslandsleistungSchliesstAus tag true a false m r = true ↔ r ≤ m := by
+  simp [auslandsleistungSchliesstAus, ht]
 
-/-- Ausgewiesen (Entfaltung): Bei Gleichstellung schließt die Leistung aus, gleich wie hoch sie ist. -/
-theorem ausland_gleichgestellt (m r : Nat) : auslandsleistungSchliesstAus true m r = true := rfl
+/-- **Satz (für alle Beträge, ab 2027):** Der Bezug schließt aus, gleich wie hoch die Leistung ist und ob sie gleichgestellt ist. -/
+theorem ausland_ab_2027 (tag : Datum) (ht : Datum.le ⟨2027, 1, 1⟩ tag = true) (a g : Bool) (m r : Nat) :
+    auslandsleistungSchliesstAus tag true a g m r = true := by
+  simp [auslandsleistungSchliesstAus, ht]
+
+/-- **Satz (bis 2026):** Bei Gleichstellung schließt die bezogene Leistung aus, gleich wie hoch sie ist. -/
+theorem ausland_gleichgestellt (tag : Datum) (ht : Datum.le ⟨2027, 1, 1⟩ tag = false) (a : Bool) (m r : Nat) :
+    auslandsleistungSchliesstAus tag true a true m r = true := by
+  simp [auslandsleistungSchliesstAus, ht]
 
 /-- **Satz (Monotonie):** Eine höhere ausländische Leistung schließt aus, wenn es die niedrigere tut. -/
-theorem ausland_mono (g : Bool) (m m' r : Nat) (h : m ≤ m') (h1 : auslandsleistungSchliesstAus g m r = true) :
-    auslandsleistungSchliesstAus g m' r = true := by
+theorem ausland_mono (tag : Datum) (b a g : Bool) (m m' r : Nat) (h : m ≤ m') (h1 : auslandsleistungSchliesstAus tag b a g m r = true) :
+    auslandsleistungSchliesstAus tag b a g m' r = true := by
   unfold auslandsleistungSchliesstAus at *
-  cases g <;> simp at * <;> omega
+  split at h1
+  · rename_i hc; simp [hc, h1]
+  · rename_i hc; simp [hc] at h1 ⊢; refine ⟨h1.1, ?_⟩; rcases h1.2 with h2 | h2
+    · exact Or.inl h2
+    · exact Or.inr (Nat.le_trans h2 h)
 
-/-- **Beispiel zu `ausland_schwelle`:** Richtsatz 1 000 €: 999,99 € schließen nicht aus, 1 000 € schon. -/
-example : auslandsleistungSchliesstAus false 99999 100000 = false ∧ auslandsleistungSchliesstAus false 100000 100000 = true := by decide
+/-- **Beispiel zu `ausland_schwelle`:** Richtsatz 1 000 €: 999,99 € schließen 2026 nicht aus, 1 000 € schon; 2027 auch 999,99 €. -/
+example : auslandsleistungSchliesstAus ⟨2026, 6, 1⟩ true false false 99999 100000 = false ∧
+    auslandsleistungSchliesstAus ⟨2026, 6, 1⟩ true false false 100000 100000 = true ∧
+    auslandsleistungSchliesstAus ⟨2027, 6, 1⟩ true false false 99999 100000 = true := by decide +kernel
 
 /-! ## § 23 Abs 2 und 3: Zuerkennung und Vorschuss -/
 
@@ -291,17 +305,18 @@ example : uebergang true 5000 500 10000 = 4500 ∧ uebergang true 500 500 10000 
 
 Jeder allgemeine Satz wird hier mit konkreten Werten angewandt; so sind auch seine Voraussetzungen erfüllbar. -/
 
-example := korridor_eq .kuendigungArbeitgeber ⟨2026, 3, 1⟩ none ⟨2026, 6, 1⟩
-example := korridor_ja_gdw .berechtigterAustritt ⟨2026, 3, 1⟩ none ⟨2026, 6, 1⟩
-example := korridor_unbegruenstigt_nein (.fristablauf true) (by decide) ⟨2026, 3, 1⟩ none ⟨2026, 6, 1⟩
-example := korridor_ausserhalb_nein .probezeit ⟨2026, 3, 1⟩ none ⟨2028, 1, 1⟩ (by decide +kernel)
-example := korridor_vor_beginn_nein .probezeit ⟨2026, 3, 1⟩ none ⟨2026, 2, 28⟩ (by decide +kernel)
-example := korridor_nach_ende_nein .probezeit ⟨2026, 3, 1⟩ none ⟨2027, 3, 1⟩ (by decide +kernel)
-example := korridor_grenzen .kuendigungArbeitgeber (by decide) ⟨2026, 3, 1⟩ none (by decide +kernel) (by decide +kernel) (by decide)
+example := korridor_eq .kuendigungArbeitgeber ⟨2026, 3, 1⟩ none ⟨2026, 6, 1⟩ false
+example := korridor_ja_gdw .berechtigterAustritt ⟨2026, 3, 1⟩ none ⟨2026, 6, 1⟩ false
+example := korridor_unbegruenstigt_nein (.fristablauf true) (by decide) ⟨2026, 3, 1⟩ none ⟨2026, 6, 1⟩ false
+example := korridor_ausserhalb_nein .probezeit ⟨2026, 3, 1⟩ none ⟨2028, 1, 1⟩ true (by decide +kernel)
+example := korridor_vor_beginn_nein .probezeit ⟨2026, 3, 1⟩ none ⟨2026, 2, 28⟩ false (by decide +kernel)
+example := korridor_nach_ende_nein .probezeit ⟨2026, 3, 1⟩ none ⟨2027, 3, 1⟩ true (by decide +kernel)
+example := korridor_grenzen .kuendigungArbeitgeber (by decide) ⟨2026, 3, 1⟩ none (by decide +kernel) (by decide +kernel) (by decide) false (by decide +kernel)
 example := korridor_schalttag_beispiel.1
-example := ausland_schwelle 150000 130000
-example := ausland_gleichgestellt 90000 130000
-example := ausland_mono false 140000 150000 130000 (by decide) (by decide)
+example := ausland_schwelle ⟨2026, 6, 1⟩ (by decide +kernel) false 150000 130000
+example := ausland_ab_2027 ⟨2027, 6, 1⟩ (by decide +kernel) false false 1 130000
+example := ausland_gleichgestellt ⟨2026, 6, 1⟩ (by decide +kernel) false 90000 130000
+example := ausland_mono ⟨2026, 6, 1⟩ true false false 140000 150000 130000 (by decide) (by decide +kernel)
 example := zuerkennung_ohne_wartezeit_nein .offen true false
 example := zuerkennung_offen_nur_umstaende .offen true false false (by decide)
 example := zuerkennung_minderung_ohne_feststellung_nein .ja true

@@ -8,7 +8,17 @@ import AustrianLawLean.Grundlagen.Fristende
 
 Fassung: RIS, geltende Fassung vom 16. Dezember 2026, CC BY 4.0, Arbeitslosenversicherungsgesetz 1977 (AlVG, Gesetzesnummer `10008407`): Art. 2 § 22 (`NOR40144548`), Art. 2 § 23 (`NOR40210700`).
 
-§ 22 AlVG schließt den Anspruch auf Arbeitslosengeld aus, wenn eine Alterspension, ein Sonderruhegeld oder ein Ruhegenuss bezogen wird oder die Voraussetzungen dafür erfüllt sind, mit einer Ausnahme für die Korridorpension bei bestimmten Beendigungen und einer vorläufigen Leistung während des Verfahrens. § 23 regelt den Vorschuss auf Arbeitslosengeld oder Notstandshilfe, solange über einen Antrag auf Pension wegen geminderter Arbeitsfähigkeit oder Alter oder auf Übergangsgeld noch nicht entschieden ist, und den Übergang des Anspruchs auf den Bund. Die Ruhensgründe stehen in `AlVG.Ruhen`; hier nur die Abweichungen für den Vorschuss. Abs 7 (Erstattung der Krankenversicherungsbeiträge) bleibt außen.
+Zum 1. Jänner 2027 (BGBl. I Nr. 62/2026, RIS-Fassung vom 1. Jänner 2027, `NOR40280221`): § 22 Abs 1 Satz 2 (Korridorausnahme)
+entfällt, Abs 3 ist neu; die Funktionen rechnen nach dem Tag. Die Übergangsregel steht in § 80 Abs 20 (`NOR40280227`),
+in Kraft nach § 79 Abs 193 (`NOR40280226`):
+  * § 22 Abs 3 ab 2027: „Der Ausschluss des Anspruches gemäß Abs. 1 gilt auch bei Erfüllung der Anspruchsvoraussetzungen oder
+    bei Bezug vergleichbarer ausländischer Pensionsleistungen oder vergleichbarer Pensionsleistungen internationaler
+    Organisationen.“
+  * § 80 Abs 20: „§ 22 Abs. 1 letzter Satz tritt mit Ablauf des 31. Dezember 2026 außer Kraft. Für Ansprüche, deren
+    Leistungsbezug bis Ablauf des 31. Dezember 2026 begonnen hat und keine Unterbrechungen von mehr als 62 Tagen aufweist, ist
+    § 22 Abs. 1 letzter Satz weiterhin anzuwenden.“
+
+§ 22 AlVG schließt den Anspruch auf Arbeitslosengeld aus, wenn eine Alterspension, ein Sonderruhegeld oder ein Ruhegenuss bezogen wird oder die Voraussetzungen dafür erfüllt sind, mit einer Ausnahme für die Korridorpension bei bestimmten Beendigungen (ab 2027 nur noch für Bezüge, die bis Ende 2026 begonnen haben) und einer vorläufigen Leistung während des Verfahrens. § 23 regelt den Vorschuss auf Arbeitslosengeld oder Notstandshilfe, solange über einen Antrag auf Pension wegen geminderter Arbeitsfähigkeit oder Alter oder auf Übergangsgeld noch nicht entschieden ist, und den Übergang des Anspruchs auf den Bund. Die Ruhensgründe stehen in `AlVG.Ruhen`; hier nur die Abweichungen für den Vorschuss. Abs 7 (Erstattung der Krankenversicherungsbeiträge) bleibt außen.
 
 Zitate:
 * **Art. 2 § 22 AlVG:**
@@ -68,17 +78,19 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 
 ## Befunde
 
-* **Ausschluss und Beendigungsarten der Korridorausnahme (`Pensionsleistungen.ausschluss_beispiele`, `Pensionsleistungen.beendigung_beispiele`, `Pensionsleistungen.korridor_beispiele`).**
+* **Ausschluss und Beendigungsarten der Korridorausnahme (`Pensionsleistungen.ausschluss_beispiele`, `Pensionsleistungen.beendigung_beispiele`, `Pensionsleistungen.korridor_beispiele`, `Pensionsleistungen.korridor_altfall_beispiele`).**
 * **Vorläufige Leistung und Auslandsleistungen (`Pensionsleistungen.vorlaeufig_beispiele`, `Pensionsleistungen.ausland_beispiele`).**
 * **Arbeitslosigkeit und Arbeitsfähigkeit beim Vorschuss (`Pensionsleistungen.angenommen_beispiele`, `Pensionsleistungen.vermutung_beispiele`, `Pensionsleistungen.zuerkennung_beispiele`, `Pensionsleistungen.vorschuss_moeglich_beispiele`).**
 * **Ruhen, Höhe und Rückwirkung des Vorschusses (`Pensionsleistungen.ruht_beispiele`, `Pensionsleistungen.hoehe_beispiele`, `Pensionsleistungen.rueckwirkend_beispiele`, `Pensionsleistungen.erstattung_beispiele`).**
 * **Legalzession (`Pensionsleistungen.uebergang_beispiele`, `Pensionsleistungen.uebergang_hoechstens`, `Pensionsleistungen.giltAlsLeistung_beispiele`).**
 
-**Annahmen:** (1) Beträge sind Cent; der Ausgleichszulagenrichtsatz ist Eingabe. (2) Das Jahr der Korridorausnahme beginnt an einem Tag, den der Aufrufer nennt. (3) Gutachten und Bestätigungen des Pensionsversicherungsträgers sind feststehende Eingaben. (4) Die Zuerkennung (Abs 3) hängt notwendig an der Wartezeit und beim Versicherungsfall der geminderten Arbeitsfähigkeit an einem Gutachten.
+**Annahmen:** (1) Beträge sind Cent; der Ausgleichszulagenrichtsatz ist Eingabe. (2) Das Jahr der Korridorausnahme beginnt an einem Tag, den der Aufrufer nennt. (3) Gutachten und Bestätigungen des Pensionsversicherungsträgers sind feststehende Eingaben. (4) Die Zuerkennung (Abs 3) hängt notwendig an der Wartezeit und beim Versicherungsfall der geminderten Arbeitsfähigkeit an einem Gutachten. (5) Für die Übergangsregel des § 80 Abs 20 sind der Tag des Leistungsbezugsbeginns und die längste Unterbrechung in Tagen Eingaben.
 
 ## Mutationstest
 
 Geprüft am 16. Dezember 2026 und erneut am 22. Dezember 2026 (Sätze in Hundertstel Prozent, umbenannte Eingaben; gleiche Zahlen) mit tools/mutiere.py (feste Mutationsarten in den Definitionen): 75 Mutanten, 74 gültig, 73 getötet, 1 überlebt, 1 ungültig (Fehler in einer Definition). Sätze ohne brechenden Mutanten: keine. Definitionen ohne Killer: keine. Überlebender (1), gleichwertig: vertauschte Argumente einer Kleene-Disjunktion in beendigungBegruenstigt. Die Kleene-Verknüpfungen der Wertungen sind nach ihrer Tabelle (Grundlagen/Wertung.lean) in beiden Argumenten vertauschbar.
+
+Geprüft am 30. Dezember 2026 mit tools/mutiere.py für die geänderten Definitionen der Korridorausnahme und der Auslandsleistungen: 47 Mutanten, 45 gültig, 45 getötet, 0 überlebt, 2 ungültig (Fehler in einer Definition).
 
 ## Nicht modelliert
 
@@ -135,14 +147,25 @@ def beendigungBegruenstigt : Beendigung → Wertung
   | .einvernehmlich a b => Wertung.oder a b
   | .sonstige => .nein
 
-/-- Abs 1 Satz 2: Die Erfüllung der Anspruchsvoraussetzungen für eine Korridorpension steht dem Anspruch für den Zeitraum von einem Jahr nicht entgegen,
+/-- § 80 Abs 20 Satz 2: Die Korridorausnahme gilt weiter für Ansprüche, deren Leistungsbezug bis Ablauf des 31. Dezember 2026
+    begonnen hat und keine Unterbrechungen von mehr als 62 Tagen aufweist. `laengsteUnterbrechung` in Tagen (0 ohne
+    Unterbrechung). -/
+def korridorAltfall (bezugsbeginn : Datum) (laengsteUnterbrechung : Nat) : Bool :=
+  Datum.le bezugsbeginn ⟨2026, 12, 31⟩ && decide (laengsteUnterbrechung ≤ 62)
+
+/-- § 80 Abs 20: Ob § 22 Abs 1 Satz 2 am Tag `tag` anzuwenden ist: bis 31. Dezember 2026 immer, danach nur für Altfälle. -/
+def korridorNochAnwendbar (tag : Datum) (altfall : Bool) : Bool := Datum.le tag ⟨2026, 12, 31⟩ || altfall
+
+/-- Abs 1 Satz 2 (bis 31. Dezember 2026, für Altfälle nach § 80 Abs 20 weiter): Die Erfüllung der Anspruchsvoraussetzungen für eine Korridorpension steht dem Anspruch für den Zeitraum von einem Jahr nicht entgegen,
     längstens bis zur Erreichung der Anspruchsvoraussetzungen für eine vorzeitige Alterspension bei langer Versicherungsdauer, wenn die letzte
     Beschäftigung auf eine der Arten der Z 1 bis 6 beendet wurde. `beginn` ist der Beginn des Jahres (der Text nennt ihn nicht), `langeVersicherung` der Tag,
     an dem die Voraussetzungen der langen Versicherungsdauer erreicht werden (falls bekannt).
     @key art2p22/abs1/satz2 -/
-def korridorAusnahme (beendigung : Beendigung) (beginn : Datum) (langeVersicherung : Option Datum) (tag : Datum) : Wertung :=
+def korridorAusnahme (beendigung : Beendigung) (beginn : Datum) (langeVersicherung : Option Datum) (tag : Datum) (altfall : Bool) :
+    Wertung :=
   Wertung.und (beendigungBegruenstigt beendigung)
-    (Wertung.ofBool (Datum.le beginn tag && Datum.le tag (Datum.vortag (Datum.plusJahre beginn 1))
+    (Wertung.ofBool (korridorNochAnwendbar tag altfall && Datum.le beginn tag
+      && Datum.le tag (Datum.vortag (Datum.plusJahre beginn 1))
       && match langeVersicherung with
          | none => true
          | some d => Datum.lt tag d))
@@ -153,11 +176,15 @@ def korridorAusnahme (beendigung : Beendigung) (beginn : Datum) (langeVersicheru
     @key art2p22/abs2/satz1, art2p22/abs2/satz2 -/
 def vorlaeufigGebuehrt (verfahrenLaeuft bestaetigung : Bool) : Bool := verfahrenLaeuft && bestaetigung
 
-/-- Abs 3: Der Ausschluss gilt auch bei vergleichbaren ausländischen Leistungen oder Leistungen internationaler Organisationen, wenn sie der Ausgleichszulage
-    nach inländischen Leistungen gleichgestellt sind oder insgesamt monatlich mindestens den Ausgleichszulagenrichtsatz erreichen (Beträge in Cent).
+/-- Abs 3, nach dem Tag: Bis 31. Dezember 2026 schließen vergleichbare ausländische Leistungen oder Leistungen
+    internationaler Organisationen beim Bezug aus, wenn sie der Ausgleichszulage nach inländischen Leistungen gleichgestellt
+    sind oder insgesamt monatlich mindestens den Ausgleichszulagenrichtsatz erreichen (Beträge in Cent). Ab 1. Jänner 2027
+    genügt der Bezug oder schon die Erfüllung der Anspruchsvoraussetzungen für eine vergleichbare Pensionsleistung, gleich
+    wie hoch sie ist.
     @key art2p22/abs3 -/
-def auslandsleistungSchliesstAus (gleichgestellt : Bool) (monatlich richtsatz : Nat) : Bool :=
-  gleichgestellt || richtsatz ≤ monatlich
+def auslandsleistungSchliesstAus (tag : Datum) (bezug anspruchErfuellt gleichgestellt : Bool) (monatlich richtsatz : Nat) : Bool :=
+  if Datum.le ⟨2027, 1, 1⟩ tag then bezug || anspruchErfuellt
+  else bezug && (gleichgestellt || richtsatz ≤ monatlich)
 
 /-! ## § 23: Vorschuss auf Pensionsleistungen und Legalzession -/
 
@@ -251,27 +278,43 @@ theorem beendigung_beispiele :
     beendigungBegruenstigt (.einvernehmlich .nein .nein) = .nein ∧ beendigungBegruenstigt (.einvernehmlich .offen .nein) = .offen ∧
     beendigungBegruenstigt (.einvernehmlich .offen .ja) = .ja ∧ beendigungBegruenstigt .sonstige = .nein := by decide
 
-/-- Befund: Die Korridorausnahme gilt ein Jahr ab dem Beginn, längstens bis zur langen Versicherungsdauer, nur bei begünstigter Beendigung. -/
+/-- Befund: Die Korridorausnahme gilt ein Jahr ab dem Beginn, längstens bis zur langen Versicherungsdauer, nur bei begünstigter Beendigung;
+    ab 2027 nur noch für Altfälle. -/
 theorem korridor_beispiele :
-    korridorAusnahme .kuendigungArbeitgeber ⟨2026, 3, 1⟩ none ⟨2026, 3, 1⟩ = .ja ∧
-    korridorAusnahme .kuendigungArbeitgeber ⟨2026, 3, 1⟩ none ⟨2027, 2, 28⟩ = .ja ∧
-    korridorAusnahme .kuendigungArbeitgeber ⟨2026, 3, 1⟩ none ⟨2027, 3, 1⟩ = .nein ∧
-    korridorAusnahme .kuendigungArbeitgeber ⟨2026, 3, 1⟩ none ⟨2026, 2, 28⟩ = .nein ∧
-    korridorAusnahme .kuendigungArbeitgeber ⟨2026, 3, 1⟩ (some ⟨2026, 9, 1⟩) ⟨2026, 8, 31⟩ = .ja ∧
-    korridorAusnahme .kuendigungArbeitgeber ⟨2026, 3, 1⟩ (some ⟨2026, 9, 1⟩) ⟨2026, 9, 1⟩ = .nein ∧
-    korridorAusnahme .sonstige ⟨2026, 3, 1⟩ none ⟨2026, 6, 1⟩ = .nein ∧
-    korridorAusnahme (.einvernehmlich .offen .nein) ⟨2026, 3, 1⟩ none ⟨2026, 6, 1⟩ = .offen ∧
-    korridorAusnahme (.einvernehmlich .offen .nein) ⟨2026, 3, 1⟩ none ⟨2028, 6, 1⟩ = .nein := by decide +kernel
+    korridorAusnahme .kuendigungArbeitgeber ⟨2026, 3, 1⟩ none ⟨2026, 3, 1⟩ false = .ja ∧
+    korridorAusnahme .kuendigungArbeitgeber ⟨2026, 3, 1⟩ none ⟨2027, 2, 28⟩ true = .ja ∧
+    korridorAusnahme .kuendigungArbeitgeber ⟨2026, 3, 1⟩ none ⟨2027, 2, 28⟩ false = .nein ∧
+    korridorAusnahme .kuendigungArbeitgeber ⟨2026, 3, 1⟩ none ⟨2027, 3, 1⟩ true = .nein ∧
+    korridorAusnahme .kuendigungArbeitgeber ⟨2026, 3, 1⟩ none ⟨2026, 2, 28⟩ true = .nein ∧
+    korridorAusnahme .kuendigungArbeitgeber ⟨2026, 3, 1⟩ (some ⟨2026, 9, 1⟩) ⟨2026, 8, 31⟩ false = .ja ∧
+    korridorAusnahme .kuendigungArbeitgeber ⟨2026, 3, 1⟩ (some ⟨2026, 9, 1⟩) ⟨2026, 9, 1⟩ false = .nein ∧
+    korridorAusnahme .sonstige ⟨2026, 3, 1⟩ none ⟨2026, 6, 1⟩ true = .nein ∧
+    korridorAusnahme (.einvernehmlich .offen .nein) ⟨2026, 3, 1⟩ none ⟨2026, 6, 1⟩ false = .offen ∧
+    korridorAusnahme (.einvernehmlich .offen .nein) ⟨2026, 3, 1⟩ none ⟨2028, 6, 1⟩ true = .nein := by decide +kernel
+
+/-- Befund (§ 80 Abs 20): Altfall ist, wessen Leistungsbezug bis 31. Dezember 2026 begonnen hat und höchstens 62 Tage
+    unterbrochen war; ab 1. Jänner 2027 gilt die Ausnahme nur noch für ihn. -/
+theorem korridor_altfall_beispiele :
+    korridorAltfall ⟨2026, 12, 31⟩ 0 = true ∧ korridorAltfall ⟨2027, 1, 1⟩ 0 = false ∧
+    korridorAltfall ⟨2026, 5, 1⟩ 62 = true ∧ korridorAltfall ⟨2026, 5, 1⟩ 63 = false ∧
+    korridorNochAnwendbar ⟨2026, 12, 31⟩ false = true ∧ korridorNochAnwendbar ⟨2027, 1, 1⟩ false = false ∧
+    korridorNochAnwendbar ⟨2027, 1, 1⟩ true = true := by decide +kernel
 
 /-- Befund: Die vorläufige Leistung braucht das laufende Verfahren und die Bestätigung. -/
 theorem vorlaeufig_beispiele :
     vorlaeufigGebuehrt true true = true ∧ vorlaeufigGebuehrt true false = false ∧
     vorlaeufigGebuehrt false true = false ∧ vorlaeufigGebuehrt false false = false := by decide
 
-/-- Befund: Ausländische Leistungen schließen aus, wenn sie gleichgestellt sind oder den Richtsatz erreichen. -/
+/-- Befund: Bis 2026 schließen ausländische Leistungen beim Bezug aus, wenn sie gleichgestellt sind oder den Richtsatz
+    erreichen; ab 2027 schon Bezug oder erfüllte Voraussetzungen, auch bei einem Cent. -/
 theorem ausland_beispiele :
-    auslandsleistungSchliesstAus true 0 100000 = true ∧ auslandsleistungSchliesstAus false 100000 100000 = true ∧
-    auslandsleistungSchliesstAus false 99999 100000 = false ∧ auslandsleistungSchliesstAus false 100001 100000 = true := by decide
+    auslandsleistungSchliesstAus ⟨2026, 12, 31⟩ true false true 0 100000 = true ∧
+    auslandsleistungSchliesstAus ⟨2026, 12, 31⟩ true false false 100000 100000 = true ∧
+    auslandsleistungSchliesstAus ⟨2026, 12, 31⟩ true false false 99999 100000 = false ∧
+    auslandsleistungSchliesstAus ⟨2026, 12, 31⟩ false true true 100001 100000 = false ∧
+    auslandsleistungSchliesstAus ⟨2027, 1, 1⟩ true false false 1 100000 = true ∧
+    auslandsleistungSchliesstAus ⟨2027, 1, 1⟩ false true false 0 100000 = true ∧
+    auslandsleistungSchliesstAus ⟨2027, 1, 1⟩ false false true 200000 100000 = false := by decide +kernel
 
 /-- Befund: Arbeitslosigkeit gilt als angenommen nur bei allen drei Voraussetzungen. -/
 theorem angenommen_beispiele :

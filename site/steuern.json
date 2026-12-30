@@ -1860,7 +1860,7 @@
    "AustrianLawLean/AMPFG/Arbeitslosenversicherung.lean"
   ],
   "satzname": "satz",
-  "anmerkung": "Die Beitragsgrundlage entspricht der allgemeinen Beitragsgrundlage nach dem ASVG bis zur Höchstbeitragsgrundlage (§ 2). Bis 31. 12. 2026 mindert § 2a den Anteil der Dienstnehmer mit niedrigem Entgelt (0, 1 oder 2 vH je Stufe); § 2a tritt mit Ablauf des 31. 12. 2026 außer Kraft, § 11 Abs 6 regelt einen Übergang. Selbständige können sich nach § 3 AlVG für die Arbeitslosenversicherung entscheiden (Viertel, Hälfte oder drei Viertel der Höchstbeitragsgrundlage nach dem GSVG; Lesart im Modul).",
+  "anmerkung": "Die Beitragsgrundlage entspricht der allgemeinen Beitragsgrundlage nach dem ASVG bis zur Höchstbeitragsgrundlage (§ 2). Bis 31. 12. 2026 mindert § 2a den Anteil der Dienstnehmer mit niedrigem Entgelt (0, 1 oder 2 vH je Stufe); § 2a tritt mit Ablauf des 31. 12. 2026 außer Kraft, § 11 Abs 6 regelt einen Übergang. Selbständige können sich nach § 3 AlVG für die Arbeitslosenversicherung entscheiden (Viertel, Hälfte oder drei Viertel der Höchstbeitragsgrundlage nach dem GSVG; Lesart im Modul). Für 2027 bis 2030 beträgt der Beitragssatz nach § 11 Abs 7 (BGBl. I Nr. 138/2026) in den dort genannten Fällen 4,43 %.",
   "quelle": "AMPFG § 2 (RIS NOR40257466); AMPFG § 2a (RIS NOR40227682); AMPFG § 11 (RIS NOR40280212)"
  },
  {
