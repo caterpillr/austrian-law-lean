@@ -8,8 +8,8 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Niederösterreich, NÖ Mutterschutz-Landesgesetz, Gesetzesnummer 20000554, Abruf am 28. Dezember 2026,
 Fassung am 29. Dezember 2026. Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Dokumentnummern:
-§ 15a `LNO40003732` und § 15b `LNO40003733` (seit 1. Jänner 2015), § 15c `LNO40057641`, § 15d `LNO40057642` und § 15h
-`LNO40057646` (seit 18. August 2021).
+§ 15a (`LNO40003732`), § 15b (`LNO40003733`), § 15c (`LNO40057641`), § 15d (`LNO40057642`), § 15h (`LNO40057646`).
+§§ 15a und 15b gelten seit 1. Jänner 2015, die übrigen seit 18. August 2021.
 
 Zitate (Wortlaut der Fassung):
 * **§ 15a Abs 2**: „wobei in diesem Fall der Anspruch auf Karenzurlaub ein Monat vor dem in § 15 Abs. 3 bzw. § 15b Abs. 1 genannten
@@ -29,7 +29,8 @@ Ausbildungskosten, keine der hier gerechneten Bestimmungen. Der VfGH wurde nach 
 
 §§ 15a und 15b stehen in der gerechneten Fassung seit 1. Jänner 2015, §§ 15c, 15d und 15h seit 18. August 2021; die
 Vorfassungen von §§ 15c, 15d und 15h bis 17. August 2021 (`LNO40003734`, `LNO40003735`, `LNO40003739`) nennen den Vater statt
-des anderen Elternteils, § 15c verlangte bei der Pflege die Absicht der Annahme an Kindes statt. Sie sind nicht gerechnet. Die Funktionen geben davor `none` oder `offen`.
+des anderen Elternteils, § 15c verlangte bei der Pflege die Absicht der Annahme an Kindes statt. Sie sind nicht gerechnet. Die Funktionen zu Adoption und Verhinderung geben davor `none`; die Teilung,
+Meldungen und Schutzfristen kennen dort kein Datum.
 
 ## Befunde
 
@@ -100,13 +101,20 @@ example : teilschutzEnde ⟨2027, 8, 31⟩ (some ⟨2028, 8, 31⟩) true = ⟨20
     teilschutzEnde ⟨2027, 8, 31⟩ (some ⟨2028, 8, 31⟩) false = ⟨2027, 9, 28⟩ ∧
     teilschutzEnde ⟨2027, 8, 31⟩ none true = ⟨2027, 9, 28⟩ := by decide +kernel
 
-/-! ## Aufschub (§ 15b Abs 2 und 4) -/
+/-! ## Aufschub (§ 15b Abs 1, 2 und 4)
+
+Die Voraussetzung des § 15b Abs 1 (Ende des Karenzurlaubes mit dem 21. bzw. 18. Monat) rechnet `Mutterschutz.aufschubZeitlichMoeglich`.
+
+@nicht-modelliert 20000554/p15b/abs3: Die Geburt eines weiteren Kindes hindert den Verbrauch nicht; keine Funktion hier fragt
+nach weiteren Geburten.
+-/
 
 /-- § 15b Abs 1 und 2: Der aufgeschobene Teil (höchstens drei Monate) muss bis zum Ablauf des siebenten Lebensjahres verbraucht
 sein; darüber hinaus nur, wenn der Schuleintritt später als drei Monate vor diesem Ablauf erfolgt und der Teil spätestens am Tag
 des Schuleintritts angetreten wird. Die Grenze „drei Monate vor dem Ablauf“ kennt am Monatsletzten zwei Zählweisen; dazwischen
 `offen`. `none` für Geburten vor dem 1. Jänner 2015.
 
+@key 20000554/p15b/abs1
 @key 20000554/p15b/abs2 -/
 def aufgeschobenerTeilZulaessig (geburt beginn ende : Datum) (schuleintritt : Option Datum) : Option Wertung.Wertung :=
   if Datum.lt geburt ⟨2015, 1, 1⟩ then none
@@ -154,13 +162,29 @@ die Stufe nach dem Alter ist dieselbe wie für den Vater (`adoptivstufe`). `none
 @key 20000554/p15c/abs3 -/
 def adoptivAnspruch (geburt uebernahme : Datum) (angenommenOderPflege imHaushalt : Bool) : Option Adoptivstufe :=
   if angenommenOderPflege && imHaushalt then adoptivstufe geburt uebernahme
-  else if Datum.lt uebernahme ⟨2021, 8, 18⟩ then none else some .keiner
+  else if Datum.lt uebernahme geltungsbeginnElternteil then none else some .keiner
 
 example : adoptivAnspruch ⟨2027, 3, 1⟩ ⟨2028, 8, 31⟩ true true = some .wieBeiGeburt ∧
     adoptivAnspruch ⟨2027, 3, 1⟩ ⟨2029, 1, 1⟩ true true = some .sechsMonate ∧
     adoptivAnspruch ⟨2027, 3, 1⟩ ⟨2029, 1, 1⟩ true false = some .keiner := by decide +kernel
 
-/-! ## Verhinderung des anderen Elternteils (§ 15d) -/
+/-- § 15c Abs 2 Z 1: Der Karenzurlaub der Adoptiv- oder Pflegemutter beginnt mit der Annahme oder Übernahme oder im Anschluss an
+den des anderen, also nicht früher als an diesem Tag.
+
+@key 20000554/p15c/abs2 -/
+def adoptivmutterBeginnMoeglich (uebernahme beginn : Datum) : Bool := adoptivKarenzBeginnMoeglich uebernahme beginn
+
+example : adoptivmutterBeginnMoeglich ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = false := by decide +kernel
+
+/-! ## Verhinderung des anderen Elternteils (§ 15d)
+
+@nicht-modelliert 20000554/p15a/abs4: Der Schutz beginnt im Fall des Abs 3 mit der Bekanntgabe; es ist nichts zu rechnen.
+@nicht-modelliert 20000554/p15c/abs4: Verweis auf die §§ 9, 10, 11 und 13 mit geänderter Mitteilung; hier nicht geprüft.
+@nicht-modelliert 20000554/p15d/abs4: Der Anspruch besteht auch nach genommener oder angemeldeter Karenz oder Teilzeit; keine
+Funktion fragt danach.
+@nicht-modelliert 20000554/p15d/abs5: „unverzüglich“ ist eine Wertung, der Nachweis Tatsache.
+@nicht-modelliert 20000554/p15h/abs2: „unverzüglich“ ist eine Wertung, der Nachweis Tatsache.
+-/
 
 /-- Die Ereignisse des § 15d Abs 2; `sonstiges` ist jedes andere. -/
 inductive Ereignis where
@@ -178,13 +202,13 @@ bloß verhältnismäßig kurz“ ist (Wertung). `none` für Ereignisse vor dem 1
 @key 20000554/p15d/abs1
 @key 20000554/p15d/abs2 -/
 def verhinderungsAnspruch (tag : Datum) (e : Ereignis) (nichtBlossKurz : Wertung.Wertung) : Option Wertung.Wertung :=
-  if Datum.lt tag ⟨2021, 8, 18⟩ then none
+  if Datum.lt tag geltungsbeginnElternteil then none
   else match e with
     | .sonstiges => some .nein
     | _ => some nichtBlossKurz
 
 /-- Ein anderes Ereignis als die fünf genannten gibt nie den Anspruch, gleich wie lang es dauert. -/
-theorem verhinderung_nur_aufgezaehlt (tag : Datum) (w : Wertung.Wertung) (h : Datum.lt tag ⟨2021, 8, 18⟩ = false) :
+theorem verhinderung_nur_aufgezaehlt (tag : Datum) (w : Wertung.Wertung) (h : Datum.lt tag geltungsbeginnElternteil = false) :
     verhinderungsAnspruch tag .sonstiges w = some .nein := by
   unfold verhinderungsAnspruch
   simp [h]

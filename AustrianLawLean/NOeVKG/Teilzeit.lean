@@ -7,8 +7,8 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Niederösterreich, NÖ Vater-Karenzurlaubsgesetz 2000, Gesetzesnummer 20000467, Abruf am
 28. Dezember 2026, Fassung am 29. Dezember 2026. Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
-Dokumentnummern: § 8 `LNO40057685` (seit 18. August 2021), § 11 `LNO40003195` (seit 1. Jänner 2015), § 12 `LNO40057689`
-(seit 18. August 2021), § 13 `LNO40057690` (seit 18. August 2021).
+Dokumentnummern: § 8 (`LNO40057685`), § 11 (`LNO40003195`), § 12 (`LNO40057689`), § 13 (`LNO40057690`). § 11 gilt seit
+1. Jänner 2015, die übrigen seit 18. August 2021.
 
 Zitate (Wortlaut der Fassung):
 * **§ 8 Abs 2**: „Der Adoptiv- oder Pflegevater, der ein Kind nach Ablauf des 18. Lebensmonates jedoch vor Ablauf des siebenten
@@ -47,16 +47,19 @@ Absicht der Annahme an Kindes statt; Fristen und Zahlen sind gleich. Sie werden 
 * § 11 Abs 4: Ob der Karenzurlaub auch nach dem ersten Lebensjahr in diesen Absatz fällt, obwohl Abs 3 nur die Karenz im ersten
   Lebensjahr nennt, sagt der Wortlaut nicht eindeutig; gerechnet ist die Lesart, dass Abs 4 die Dauer nach Abs 3 verschiebt.
 * § 11 Abs 6 Z 2 (Nachweis, dass die Mutter keinen Karenzurlaub nimmt) ist nur eine Eingabe in `meldungTeilzeitFruehestens`.
-* § 12 Abs 2 (Zeitpunkte des Beginns) und Abs 3 erster Satz (Meldung): nicht gerechnet, der Verweis auf § 11 (Abs 4) bleibt Verweis.
+* § 12 Abs 2 (Zeitpunkte des Beginns), Abs 3 „unverzüglich“ beim Beginn mit der Annahme, Abs 4 (Verweis auf § 11).
 * § 14 (einmalige Bezüge), § 15, § 16: keine Rechnung.
 -/
 
--- Modultabelle: §§ 8, 11 bis 13 NÖ VKUG (Adoption, Teilzeit, spätere Karenz), keine Entscheidung | `adoption_grenzen`, `teilzeit_monate_beispiele`
+-- Modultabelle: §§ 8, 11 bis 13 NÖ VKUG (Adoption, Teilzeit, Meldung, spätere Karenz), keine Entscheidung | `adoption_grenzen`, `teilzeit_monate_beispiele`
 
 namespace AustrianLawLean.NOeVKG.Teilzeit
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.NOeVKG.Karenzurlaub
+
+/-- Geltungsbeginn der gerechneten Fassung der §§ 8, 12 und 13 NÖ VKUG (und der §§ 6, 15c, 15d, 15f bis 15h NÖ MSchLG). -/
+def geltungsbeginnElternteil : Datum := ⟨2021, 8, 18⟩
 
 /-! ## Adoptiv- und Pflegekind (§ 8; dieselbe Stufung in § 15c NÖ MSchLG) -/
 
@@ -77,7 +80,7 @@ nicht Teil dieser Funktion.
 @key 20000467/p8/abs1
 @key 20000467/p8/abs2 -/
 def adoptivstufe (geburt uebernahme : Datum) : Option Adoptivstufe :=
-  if Datum.lt uebernahme ⟨2021, 8, 18⟩ || Datum.lt uebernahme geburt then none
+  if Datum.lt uebernahme geltungsbeginnElternteil || Datum.lt uebernahme geburt then none
   else if Datum.le uebernahme (fristEnde geburt 18) then some .wieBeiGeburt
   else if Datum.le uebernahme (fristEnde geburt 84) then some .sechsMonate
   else some .keiner
@@ -90,7 +93,21 @@ theorem adoption_grenzen :
     adoptivstufe ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = none ∧
     adoptivstufe ⟨2020, 3, 1⟩ ⟨2021, 8, 17⟩ = none := by decide +kernel
 
-/-! ## Dauer der Teilzeit (§ 11 Abs 2 bis 4) -/
+/-- § 8 Abs 3: Der Karenzurlaub beginnt frühestens mit dem Tag der Annahme oder Übernahme (die im Absatz genannten späteren
+Zeitpunkte liegen danach). `nein` für einen früheren Beginn; `ja` heißt nur, dass Abs 3 nicht entgegensteht.
+
+@key 20000467/p8/abs3 -/
+def adoptivKarenzBeginnMoeglich (uebernahme beginn : Datum) : Bool := Datum.le uebernahme beginn
+
+example : adoptivKarenzBeginnMoeglich ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = true ∧ adoptivKarenzBeginnMoeglich ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = false := by
+  decide +kernel
+
+/-! ## Dauer der Teilzeit (§ 11 Abs 2 bis 4)
+
+@nicht-modelliert 20000467/p8/abs4: „unverzüglich“ ist eine Wertung, die Folge der Versäumung Ermessen.
+@nicht-modelliert 20000467/p8/abs5: Verweis auf die §§ 6 und 7 mit geänderter Bezeichnung; deren Rechnung steht in `NOeVKG.Karenzurlaub`.
+@nicht-modelliert 20000467/p11/abs1: günstigere Regelungen bleiben unberührt; welche, ist Sache anderer Vorschriften.
+-/
 
 /-- Wie sich die Eltern die Teilzeit teilen. -/
 inductive Teilzeitform where
@@ -162,20 +179,24 @@ example : mindestdauerTeilzeit ⟨2027, 5, 1⟩ ⟨2027, 6, 30⟩ = true ∧ min
   decide +kernel
 
 /-- § 11 Abs 6 erster Satz: Bei frühestmöglichem Beginn spätestens acht Wochen nach der Geburt und mit dem Nachweis, dass die
-Mutter keinen Karenzurlaub nimmt. Ob ein freier letzter Tag nach hinten rückt, bleibt offen: bis drei Tage nach dem rechnerischen
-Ende `offen`, danach `nein`. Ohne Nachweis `nein`.
+Mutter keinen Karenzurlaub nimmt. Ob und wie ein freier letzter Tag nach hinten rückt, hängt am Rahmen `r` (Eingabe, wie in
+`meldefristEnde`): zwischen den Lesarten `offen`. Vor 2000 `offen` (Tageszählung). Ohne Nachweis `nein`.
 
 @key 20000467/p11/abs6 -/
-def meldungTeilzeitFruehestens (geburt tag : Datum) (nachweisKeinKarenz : Bool) : Wertung.Wertung :=
+def meldungTeilzeitFruehestens (r : Fristende.Regel) (k : Fristende.Fristkalender) (geburt tag : Datum)
+    (nachweisKeinKarenz : Bool) : Wertung.Wertung :=
   if !nachweisKeinKarenz then .nein
-  else if Datum.le tag (meldefristFruehesterBeginn geburt) then .ja
-  else if Datum.le tag ((meldefristFruehesterBeginn geburt).plusTage 3) then .offen
-  else .nein
+  else if tag.jahr < 2000 then .offen
+  else match meldefristEnde r k geburt with
+    | some e => e.rechtzeitig tag.toTag
+    | none => .offen
 
-example : meldungTeilzeitFruehestens ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ true = .ja ∧
-    meldungTeilzeitFruehestens ⟨2027, 3, 1⟩ ⟨2027, 4, 27⟩ true = .offen ∧
-    meldungTeilzeitFruehestens ⟨2027, 3, 1⟩ ⟨2027, 4, 30⟩ true = .nein ∧
-    meldungTeilzeitFruehestens ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ false = .nein := by decide +kernel
+/- Geburt am 6. März 2027: Der 56. Tag ist Samstag, der 1. Mai; nach Art 5 EuFrÜb ist Montag, der 3. Mai, noch rechtzeitig. -/
+example : meldungTeilzeitFruehestens .art5 Fristende.kalender2026 ⟨2027, 3, 6⟩ ⟨2027, 5, 3⟩ true = .ja ∧
+    meldungTeilzeitFruehestens .art5 Fristende.kalender2026 ⟨2027, 3, 6⟩ ⟨2027, 5, 4⟩ true = .nein ∧
+    meldungTeilzeitFruehestens .art5 Fristende.kalender2026 ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ true = .ja ∧
+    meldungTeilzeitFruehestens .art5 Fristende.kalender2026 ⟨2027, 3, 1⟩ ⟨2027, 4, 27⟩ true = .nein ∧
+    meldungTeilzeitFruehestens .art5 Fristende.kalender2026 ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ false = .nein := by decide +kernel
 
 /-- § 11 Abs 6 Schlussteil: Im Anschluss an einen Karenzurlaub oder eine Teilzeit der Mutter spätestens drei Monate vor deren Ende.
 Liegen zwischen dem Ende der Frist nach Abs 5 Z 1 oder 2 (`fristEndeAbs5`) und dem Beginn der beabsichtigten Teilzeit weniger als
@@ -183,15 +204,16 @@ drei Monate (Lesart: der Beginn liegt nicht nach dem letzten Tag der Dreimonatsf
 acht Wochen nach der Geburt.
 
 @key 20000467/p11/abs6 -/
-def meldungTeilzeitAnschluss (geburt fristEndeAbs5 vorherEnde beginn tag : Datum) : Wertung.Wertung :=
-  if Datum.le beginn (fristEnde (fristEndeAbs5.plusTage 1) 3) then
-    Wertung.Wertung.ofBool (Datum.le tag (meldefristFruehesterBeginn geburt))
+def meldungTeilzeitAnschluss (r : Fristende.Regel) (k : Fristende.Fristkalender) (geburt fristEndeAbs5 vorherEnde beginn tag : Datum) :
+    Wertung.Wertung :=
+  if Datum.le beginn (fristEnde (fristEndeAbs5.plusTage 1) 3) then meldungTeilzeitFruehestens r k geburt tag true
   else spaetestensMonateVor 3 vorherEnde tag
 
-example : meldungTeilzeitAnschluss ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ ⟨2028, 2, 29⟩ ⟨2028, 3, 1⟩ ⟨2027, 11, 29⟩ = .ja ∧
-    meldungTeilzeitAnschluss ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ ⟨2028, 2, 29⟩ ⟨2028, 3, 1⟩ ⟨2027, 12, 1⟩ = .nein ∧
-    meldungTeilzeitAnschluss ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ ⟨2027, 5, 31⟩ ⟨2027, 6, 1⟩ ⟨2027, 4, 26⟩ = .ja ∧
-    meldungTeilzeitAnschluss ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ ⟨2027, 5, 31⟩ ⟨2027, 6, 1⟩ ⟨2027, 4, 27⟩ = .nein := by decide +kernel
+example : meldungTeilzeitAnschluss .art5 Fristende.kalender2026 ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ ⟨2028, 2, 29⟩ ⟨2028, 3, 1⟩ ⟨2027, 11, 29⟩ = .ja ∧
+    meldungTeilzeitAnschluss .art5 Fristende.kalender2026 ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ ⟨2028, 2, 29⟩ ⟨2028, 3, 1⟩ ⟨2027, 12, 1⟩ = .nein ∧
+    meldungTeilzeitAnschluss .art5 Fristende.kalender2026 ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ ⟨2027, 5, 31⟩ ⟨2027, 6, 1⟩ ⟨2027, 4, 26⟩ = .ja ∧
+    meldungTeilzeitAnschluss .art5 Fristende.kalender2026 ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ ⟨2027, 5, 31⟩ ⟨2027, 6, 1⟩ ⟨2027, 4, 27⟩ = .nein := by
+  decide +kernel
 
 /-! ## Kündigungsschutz bei Teilzeit (§ 11 Abs 7) -/
 
@@ -223,12 +245,29 @@ sechs Monate) und für eine Übernahme vor dem 18. August 2021.
 
 @key 20000467/p12/abs1 -/
 def adoptivTeilzeitMonate (uebernahme : Datum) (nichtGenommeneMonate : Nat) : Option Nat :=
-  if Datum.lt uebernahme ⟨2021, 8, 18⟩ || 24 < nichtGenommeneMonate then none else some (2 * nichtGenommeneMonate)
+  if Datum.lt uebernahme geltungsbeginnElternteil || 24 < nichtGenommeneMonate then none else some (2 * nichtGenommeneMonate)
 
 example : adoptivTeilzeitMonate ⟨2027, 3, 1⟩ 4 = some 8 ∧ adoptivTeilzeitMonate ⟨2027, 3, 1⟩ 25 = none ∧
     adoptivTeilzeitMonate ⟨2021, 8, 17⟩ 4 = none := by decide +kernel
 
-/-! ## Spätere Geltendmachung (§ 13 Abs 1) -/
+/-- § 12 Abs 3: Im Anschluss an einen Karenzurlaub oder eine Teilzeit des anderen Elternteils spätestens drei Monate vor deren
+Ende, bei kurzem Zeitraum nach der Frist des § 11 Abs 5 spätestens acht Wochen nach der Geburt: wortgleich mit § 11 Abs 6, daher
+dieselbe Rechnung. Der Beginn unmittelbar mit der Annahme („unverzüglich“) ist eine Wertung und nicht gerechnet.
+
+@key 20000467/p12/abs3 -/
+def meldungAdoptivAnschluss (r : Fristende.Regel) (k : Fristende.Fristkalender) (geburt fristEndeAbs5 vorherEnde beginn tag : Datum) :
+    Wertung.Wertung :=
+  meldungTeilzeitAnschluss r k geburt fristEndeAbs5 vorherEnde beginn tag
+
+example : meldungAdoptivAnschluss .art5 Fristende.kalender2026 ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ ⟨2028, 2, 29⟩ ⟨2028, 3, 1⟩ ⟨2027, 12, 1⟩ = .nein := by
+  decide +kernel
+
+/-! ## Spätere Geltendmachung (§ 13 Abs 1)
+
+@nicht-modelliert 20000467/p12/abs2: nur die möglichen Zeitpunkte des Beginns, keine Frist und kein Betrag.
+@nicht-modelliert 20000467/p12/abs4: „im Übrigen ist § 11 anzuwenden“; Mindestdauer und Schutz von § 11 sind für das Adoptivkind nicht eigens geprüft.
+@nicht-modelliert 20000467/p13/abs2: „unverzüglich“ ist eine Wertung, der Nachweis Tatsache.
+-/
 
 /-- § 13 Abs 1: Lehnt der Dienstgeber des anderen Elternteils eine Teilzeit ab und nimmt der andere für diese Zeit keinen
 Karenzurlaub, kann der Bedienstete längstens bis zum Ablauf des zweiten Lebensjahres Karenzurlaub nehmen. Der Wert ist der letzte
@@ -236,7 +275,7 @@ mögliche Tag, `none`, wenn eine Voraussetzung fehlt oder das Kind vor dem 18. A
 
 @key 20000467/p13/abs1 -/
 def spaetereKarenzBis (geburt : Datum) (abgelehnt andererKeineKarenz : Bool) : Option Datum :=
-  if abgelehnt && andererKeineKarenz && Datum.le ⟨2021, 8, 18⟩ geburt then some (fristEnde geburt 24) else none
+  if abgelehnt && andererKeineKarenz && Datum.le geltungsbeginnElternteil geburt then some (fristEnde geburt 24) else none
 
 example : spaetereKarenzBis ⟨2027, 3, 1⟩ true true = some ⟨2029, 2, 28⟩ ∧ spaetereKarenzBis ⟨2027, 3, 1⟩ false true = none ∧
     spaetereKarenzBis ⟨2027, 3, 1⟩ true false = none ∧ spaetereKarenzBis ⟨2021, 8, 17⟩ true true = none := by decide +kernel

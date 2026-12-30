@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.NOeVKG.Teilzeit
 
 /-!
 # NÖ Mutterschutz-Landesgesetz: Nachtarbeit, Sonn- und Feiertage, Überstunden, Stillzeit (§§ 5 bis 8)
@@ -8,7 +9,8 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Niederösterreich, NÖ Mutterschutz-Landesgesetz, Gesetzesnummer 20000554, Abruf am 28. Dezember 2026,
 Fassung am 29. Dezember 2026. Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Dokumentnummern:
-§ 5 `LNO40003719`, § 7 `LNO40003721`, § 8 `LNO40003723` (seit 1. Jänner 2015), § 6 `LNO40057627` (seit 18. August 2021).
+§ 5 (`LNO40003719`), § 6 (`LNO40057627`), § 7 (`LNO40003721`), § 8 (`LNO40003723`). § 6 gilt seit 18. August 2021, die
+übrigen seit 1. Jänner 2015.
 
 Zitate (Wortlaut der Fassung):
 * **§ 5 Abs 1**: „Werdende und stillende Mütter dürfen – abgesehen von den durch die Abs. 2 und 3 zugelassenen Ausnahmen – in der Zeit
@@ -32,7 +34,7 @@ Ausbildungskosten, keine der hier gerechneten Bestimmungen. Der VfGH wurde nach 
 ## Befunde
 
 * **Nachtarbeit: Die Ausnahme für Theater und Pflege reicht nur bis 22 Uhr, nicht in die Frühstunden** (§ 5 Abs 2,
-  `nachtarbeit_grenzen`).
+  `noemschlg_nachtarbeit_grenzen`).
 * **Überstunden: Nie mehr als neun Stunden am Tag, auch wenn die Normalarbeitszeit länger ist** (§ 7, `ueberstunden_neun`).
 
 ## Nicht modelliert
@@ -41,11 +43,12 @@ Ausbildungskosten, keine der hier gerechneten Bestimmungen. Der VfGH wurde nach 
 * § 8 Abs 2 und 3 (Verdienstausfall, Anrechnung, Anordnungen der Landesregierung): keine Rechnung.
 -/
 
--- Modultabelle: §§ 5 bis 8 NÖ MSchLG (Nachtarbeit, Sonn- und Feiertagsarbeit, Überstunden, Stillzeit), keine Entscheidung | `nachtarbeit_grenzen`, `ueberstunden_neun`
+-- Modultabelle: §§ 5 bis 8 NÖ MSchLG (Nachtarbeit, Sonn- und Feiertagsarbeit, Überstunden, Stillzeit), keine Entscheidung | `noemschlg_nachtarbeit_grenzen`, `ueberstunden_neun`
 
 namespace AustrianLawLean.NoeMSchLG.Arbeitszeit
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.NOeVKG.Teilzeit (geltungsbeginnElternteil)
 
 /-! ## Nachtarbeit (§ 5) -/
 
@@ -81,7 +84,7 @@ def nachtarbeitVerboten (d : Nachtdienst) (minute : Nat) : Option Wertung.Wertun
 /-- Krankenpflege mit elf Stunden Ruhe danach, keine Katastrophe, keine anderen Verbote. -/
 def musterPflege : Nachtdienst := ⟨true, true, 660, false, false, .nein⟩
 
-theorem nachtarbeit_grenzen :
+theorem noemschlg_nachtarbeit_grenzen :
     nachtarbeitVerboten musterPflege 1199 = some .nein ∧
     nachtarbeitVerboten musterPflege 1319 = some .nein ∧
     nachtarbeitVerboten musterPflege 1320 = some .ja ∧
@@ -121,7 +124,7 @@ structure Sonntagsdienst where
 @key 20000554/p6/abs3
 @key 20000554/p6/abs5 -/
 def sonntagsarbeitVerboten (d : Sonntagsdienst) (tag : Datum) : Option Wertung.Wertung :=
-  if Datum.lt tag ⟨2021, 8, 18⟩ then none
+  if Datum.lt tag geltungsbeginnElternteil then none
   else if !d.werdendOderStillend || !d.sonnOderFeiertag then some .nein
   else if d.abs2Z1 || (d.katastropheOderGefahr && d.keinAnderer) || d.nurSonnUndFeiertagImBisherigenAusmass || d.bewilligt then
     some d.andereVerbieten
@@ -173,7 +176,11 @@ example : arbeitszeitVerboten true 600 540 2400 = false ∧ arbeitszeitVerboten 
     arbeitszeitVerboten true 480 481 2400 = true ∧ arbeitszeitVerboten true 480 480 2401 = true ∧
     arbeitszeitVerboten false 480 600 3000 = false := by decide +kernel
 
-/-! ## Stillzeit (§ 8 Abs 1) -/
+/-! ## Stillzeit (§ 8 Abs 1)
+
+@nicht-modelliert 20000554/p8/abs2: kein Verdienstausfall, nicht vor- oder nacharbeiten, nicht auf Pausen anrechnen; Besoldung.
+@nicht-modelliert 20000554/p8/abs3: Anordnungen der Landesregierung im Einzelfall, Ermessen.
+-/
 
 /-- § 8 Abs 1: Stillzeit in Minuten an einem Arbeitstag, wenn die Mutter sie verlangt: mehr als viereinhalb Stunden Arbeit 45,
 ab acht Stunden 90 (zweimal 45 oder, ohne Stillgelegenheit in der Nähe, einmal 90). Bis viereinhalb Stunden sagt der Satz keine
