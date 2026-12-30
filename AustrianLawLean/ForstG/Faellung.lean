@@ -4,8 +4,8 @@ import AustrianLawLean.Grundlagen.GrundverkehrFrist
 /-!
 # Forstgesetz 1975: Schutz hiebsunreifer Bestände und Fällungsbewilligung (§§ 80, 81, 85, 86, 91 und 92)
 
-Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0. Forstgesetz 1975 (ForstG), BGBl. Nr. 440/1975, Gesetzesnummer 10010371:
-§ 80 (`NOR40256552`, seit 17. November 2023; frühere Fassungen `NOR40152130`, `NOR40029339`), § 81 (`NOR40029340`), § 85
+Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0. Forstgesetz 1975 (ForstG), BGBl. Nr. 440/1975, Gesetzesnummer `10010371`:
+§ 80 (`NOR40256552`) (seit 17. November 2023; frühere Fassungen `NOR40152130`, `NOR40029339`), § 81 (`NOR40029340`), § 85
 (`NOR40029341`), § 86 (`NOR12132217`), § 91 (`NOR12132222`), § 92 (`NOR40029343`). Außerdem gelesen: die Fassungen bis 31. Mai
 2002 (`NOR12132211`, `NOR12132212`, `NOR12132216`, `NOR12132223`).
 
@@ -16,8 +16,8 @@ Altersgrenze 50 Jahre für die Fichte (§ 80 Abs 3a) gilt seit 17. November 2023
 (`NOR40152130`, gleich lautend bis auf Abs 3a). Die Ausnahme für Kurzumtriebsflächen (§ 80 Abs 6 lit b) gilt seit 21. Juni
 2013; davor nannte lit b nur die Christbaumzucht (`NOR40029339`). Bis 31. Mai 2002 galt für die Gleichhaltung mit dem
 Kahlhieb (§ 85 Abs 2) die Grenze von sechs statt fünf Zehnteln (`NOR12132216`) und für die Fällungsbewilligung eine Dauer von
-drei statt fünf Jahren (§ 92 Abs 1, `NOR12132223`). Die Funktionen geben für Zeitpunkte bzw. Bewilligungen vor dem 1. Juni 2002
-`none`; ob eine damals noch laufende Dreijahresbewilligung durch die Novelle länger gilt, sagt der gelesene Text nicht.
+drei statt fünf Jahren (§ 92 Abs 1, `NOR12132223`). `altersgrenzeJahre`, `verbotenNach80`, `ausnahme81`, `bewilligungspflichtig` und `bewilligungGilt` geben für Zeitpunkte bzw.
+Bewilligungen vor dem 1. Juni 2002 `none`; die übrigen Funktionen prüfen keinen Stichtag. ob eine damals noch laufende Dreijahresbewilligung durch die Novelle länger gilt, sagt der gelesene Text nicht.
 
 Zitate:
 * **§ 80 Abs 1 ForstG:** „In hiebsunreifen Hochwaldbeständen sind Kahlhiebe sowie über das pflegliche Ausmaß hinausgehende
@@ -74,21 +74,25 @@ Gelesen wurden nicht alle Treffer, sondern die neueren Rechtssätze zu §§ 80 u
 * VwGH 2012/05/0073 (`ECLI:AT:VWGH:2015:2012050073.X06`): Die Ausnahme nach § 81 Abs 1 lit b schließt nicht aus, dass ein
   Trassenaufhieb zugleich eine Rodung ist.
 
-Keine der gelesenen Entscheidungen beantwortet die Lesarten 1 bis 4.
+Keine der gelesenen Entscheidungen beantwortet die Lesarten 1 bis 5.
 
 ## Lesarten
 
 1. **Freie Fällungen zuerst.** Fällungen nach § 86 Abs 1 lit a bis c (Räumung, höhere Gewalt, Bringungsrecht) sind hier auch ab
-   einem halben Hektar nicht bewilligungspflichtig; nur lit d stellt ausdrücklich auf § 85 Abs 1 ab. Eine Meldung nach Abs 2 kann
-   trotzdem nötig sein.
+   einem halben Hektar nicht nach § 85 Abs 1 lit a und b bewilligungspflichtig; nur lit d stellt ausdrücklich auf § 85 Abs 1 ab.
+   Unter besonderer Überwachung (lit c) ist es offen. Eine Meldung nach Abs 2 kann trotzdem nötig sein.
 2. **Zustimmung durch Schweigen** (§ 91 Abs 1) setzt einen Antrag mit den Angaben nach § 87 Abs 4 voraus; ist offen, ob er
    vollständig war, ist das Ergebnis offen. Die sechs Wochen sind eine Frist der Behörde; fällt ihr Ende auf einen freien Tag, ist
    der Zeitraum bis zum nächsten Werktag offen. Berührt sie den Zeitraum vom 22. März bis 30. April 2020, rechnet
-   `Grundlagen.GrundverkehrFrist.behoerdenfrist`.
+   `Grundlagen.GrundverkehrFrist.behoerdenfrist`. Entscheidet die Behörde erst nach Fristablauf, sagt § 91 nicht, was das für eine
+   noch nicht durchgeführte Fällung bedeutet: ab diesem Tag offen.
 3. **Geltungsdauer** (§ 92 Abs 1) ist ein bloßer Zeitablauf ohne Verschiebung an freien Tagen (Gegenlesart: letzter Tag rückt auf
    den nächsten Werktag, weil bis dahin gefällt werden muss). Am Jahrestag der Rechtskraft gilt die Bewilligung noch.
 4. **Meldefrist rückwärts** (§ 86 Abs 2): Ist der siebente Tag vor dem Beginn frei, ist eine Meldung zwischen dem vorangehenden
    Werktag und diesem Tag offen.
+5. **Pflegeeingriff bei Landesgrenze** (§ 80 Abs 2 lit a): Die „Hälfte des in den Abs. 3 und 4 angegebenen Alters“ wird von
+   der im Land geltenden Obergrenze genommen, weil § 95 Abs 1 lit a die Obergrenze des Abs 3 selbst verschiebt (bei 80 Jahren:
+   bis 40 Jahre). Gegenlesart: die Hälfte der 60 Jahre.
 
 ## Nicht modelliert
 
@@ -96,7 +100,8 @@ Die Verordnung nach § 80 Abs 4 (raschwüchsige Baumarten, Mindestdurchmesser na
 bis auf die Altersgrenze als Eingabe; die Widmung nach § 80 Abs 6 lit b und Abs 7 (Anzeige- und Untersagungsfristen) als Eingabe
 `gewidmet`; die Inhalte von Anträgen, Bescheiden und Auflagen (§§ 87 bis 89, § 81 Abs 5 und 6); die Sicherheitsleistung; die
 Verpflichtung sonstiger Personen (§ 90); zivilrechtliche Einwendungen (§ 91 Abs 3); die Dauer nach § 92 Abs 3 (Leitungsanlagen);
-die Strafen (siehe `ForstG.Strafen`); die Ausnahmen vom Großkahlhiebverbot (§ 82 Abs 3).
+die Strafen (siehe `ForstG.Strafen`); die Ausnahmen vom Großkahlhiebverbot (§ 82 Abs 3); wie lange die Berechtigung aus dem Schweigen
+(§ 91 Abs 1) besteht (ob § 92 sinngemäß gilt, sagt der Text nicht).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -199,8 +204,8 @@ def ausgenommenNach80Abs6 (stichtag : Datum) (a : Ausnahmen80) : Bool :=
     (match a.aufhiebBreiteM with | some b => decide (b ≤ 10) | none => false)
 
 /-- § 80 Abs 1 ForstG: Ist der Hieb verboten? `none`: Stichtag vor dem 1. Juni 2002 oder Altersgrenze nicht modelliert. Außerhalb des Hochwalds und in einem
-    hiebsreifen Bestand verbietet Abs 1 nichts (andere Verbote, etwa § 82, bleiben unberührt). `ausnahmeBewilligt` ist eine
-    Bewilligung nach § 81.
+    hiebsreifen Bestand verbietet Abs 1 nichts (andere Verbote, etwa § 82, bleiben unberührt). `ausnahmeBewilligt` heißt: eine
+    Bewilligung nach § 81 liegt vor oder ist nach § 81 Abs 7 nicht erforderlich (`ausnahme81` liefert `.nichtErforderlich`).
     @key 10010371/p80/abs1 -/
 def verbotenNach80 (stichtag : Datum) (hochwald : Bool) (art : Baumart) (landesgrenze : Option Nat) (b : Bestand) (hieb : Hieb)
     (pflege erholung : Wertung) (a : Ausnahmen80) (ausnahmeBewilligt : Bool) : Option Wertung :=
@@ -264,7 +269,8 @@ def ausnahme81 (stichtag : Datum) (schutz foerderprojekt : Bool) (g : Grund81) :
   | .aufhieb b e => if b ≤ 10 then .nicht else ausWertung e
   | .leitungsanlage e => ausWertung e
   | .missverhaeltnis v =>
-    if schutz then .nicht else if foerderprojekt then .nichtErforderlich else ausWertung v
+    if schutz then .nicht
+    else if foerderprojekt && decide (v = .ja) then .nichtErforderlich else ausWertung v
   | .zuwachssteigerung d k => if schutz then .nicht else ausWertung (Wertung.und d k)
   | .notlage v =>
     if schutz then .nicht else
@@ -315,14 +321,21 @@ def litB (h : Hiebsflaeche) : Bool :=
   (decide (0 < h.angrenzendKahlM2) || decide (0 < h.angrenzendUngesichertM2)) &&
     (decide (5000 ≤ h.flaecheM2 + h.angrenzendKahlM2) || decide (5000 ≤ h.flaecheM2 + h.angrenzendUngesichertM2))
 
-/-- § 85 Abs 1 ForstG: Braucht die Fällung eine Bewilligung? `ueberwacht`: Der Wald steht durch Bescheid unter besonderer
-    Überwachung (lit c). `none`: Fällung vor dem 1. Juni 2002 (Abs 2 nannte sechs Zehntel).
+/-- § 85 Abs 1 ForstG samt den vorbehaltenen Sonderregeln: Braucht die Fällung eine Bewilligung? `ueberwacht`: Der Wald steht
+    durch Bescheid unter besonderer Überwachung (lit c). `sonderregel`: Eine andere Vorschrift verlangt eine Bewilligung (§ 22
+    Abs 4 lit a Schutzwaldverordnung, § 25 Abs 1 Kampfzone, § 28 Abs 3 lit a Bannlegung, Landesrecht nach §§ 96 und 97). Ob
+    lit c auch eine freie Fällung nach § 86 Abs 1 lit a bis c erfasst, ist offen. `none`: Fällung vor dem 1. Juni 2002 (Abs 2
+    nannte sechs Zehntel).
     @key 10010371/p85/abs1/litc
     @key 10010371/p86/abs1/litd -/
-def bewilligungspflichtig (stichtag : Datum) (grund : Freigrund) (ueberwacht : Bool) (hieb : Hieb) (h : Hiebsflaeche) :
-    Option Bool :=
+def bewilligungspflichtig (stichtag : Datum) (grund : Freigrund) (ueberwacht : Bool) (sonderregel : Wertung) (hieb : Hieb)
+    (h : Hiebsflaeche) : Option Wertung :=
   if Datum.lt stichtag ⟨2002, 6, 1⟩ then none
-  else some (decide (grund = .keiner) && (ueberwacht || (kahlhiebGleich hieb && (litA h || litB h))))
+  else
+    let nach85 : Wertung :=
+      if grund = .keiner then Wertung.ofBool (ueberwacht || (kahlhiebGleich hieb && (litA h || litB h)))
+      else if ueberwacht then .offen else .nein
+    some (Wertung.oder nach85 sonderregel)
 
 /-- § 85 Abs 3 ForstG: Zählt ein rechtskräftiges Straferkenntnis noch? Es darf nicht länger als fünf Jahre vor dem Beginn der
     beabsichtigten Fällung liegen.
@@ -354,7 +367,9 @@ def meldungRechtzeitig (meldung beginn : Datum) : Wertung :=
 
 /-- § 91 Abs 1 und 2 ForstG: Darf am Tag `tag` gefällt werden, weil die Behörde nicht rechtzeitig entschieden hat?
     `verlaengertBis`: durch Bescheid nach Abs 2 bis zum Wegfallen der Verhinderung verlängerte Frist. `entschieden`: Die Behörde
-    hat entschieden (am Tag `e`). `vollstaendig`: Der Antrag enthielt die Angaben nach § 87 Abs 4.
+    hat entschieden (am Tag `e`). `vollstaendig`: Der Antrag enthielt die Angaben nach § 87 Abs 4. Ein Tag in
+    `verlaengertBis` vor dem Ablauf der sechs Wochen verkürzt nichts. Ab dem Tag einer verspäteten Entscheidung ist das
+    Ergebnis offen (Lesart 2).
     @key 10010371/p91/abs1/satz1
     @key 10010371/p91/abs1/satz2
     @key 10010371/p91/abs2/satz1
@@ -362,14 +377,19 @@ def meldungRechtzeitig (meldung beginn : Datum) : Wertung :=
     @nicht-modelliert 10010371/p91/abs3: zivilrechtliche Einwendungen. -/
 def fiktionNach91 (vollstaendig : Wertung) (einlangen : Datum) (verlaengertBis entschieden : Option Datum) (tag : Datum) :
     Wertung :=
-  let ende := verlaengertBis.getD (Datum.plusTage einlangen 42)
+  let basis := Datum.plusTage einlangen 42
+  let ende := match verlaengertBis with
+    | some v => if Datum.lt v basis then basis else v
+    | none => basis
   let abgelaufen := Wertung.nicht (behoerdenfrist einlangen ende tag)
   match entschieden with
   | some e =>
     match behoerdenfrist einlangen ende e with
     | .ja => .nein
     | .offen => Wertung.und .offen abgelaufen
-    | .nein => Wertung.und vollstaendigOderOffen abgelaufen
+    | .nein =>
+      let r := Wertung.und vollstaendigOderOffen abgelaufen
+      if Datum.le e tag then Wertung.und .offen r else r
   | none => Wertung.und vollstaendigOderOffen abgelaufen
 where
   /-- Ein nicht oder nicht sicher vollständiger Antrag führt nie zu `ja`; ob er trotzdem die Frist in Lauf setzt, ist offen. -/
@@ -384,13 +404,15 @@ inductive Wechsel where
   | sonstiger
   deriving DecidableEq, Repr
 
-/-- § 92 Abs 1 und 2 ForstG: Gilt die Fällungsbewilligung am Tag `tag` noch? `none`: Rechtskraft vor dem 1. Juni 2002.
+/-- § 92 Abs 1 und 2 ForstG: Gilt die Fällungsbewilligung am Tag `tag` noch? `jahre` ist die Dauer
+    im Land: 5, wenn das Landesgesetz sie nicht nach § 95 Abs 1 lit c herabgesetzt hat (bis auf ein Jahr). `none`: Rechtskraft
+    vor dem 1. Juni 2002 oder eine Dauer außerhalb von einem bis fünf Jahren.
     @key 10010371/p92/abs1
     @key 10010371/p92/abs2
     @nicht-modelliert 10010371/p92/abs3: Dauer bei Leitungsanlagen. -/
-def bewilligungGilt (rechtskraft tag : Datum) (wechsel : Wechsel) : Option Bool :=
-  if Datum.lt rechtskraft ⟨2002, 6, 1⟩ then none
-  else some (Datum.le rechtskraft tag && Datum.le tag (Datum.plusJahre rechtskraft 5) && decide (wechsel ≠ .sonstiger))
+def bewilligungGilt (jahre : Nat) (rechtskraft tag : Datum) (wechsel : Wechsel) : Option Bool :=
+  if Datum.lt rechtskraft ⟨2002, 6, 1⟩ || jahre < 1 || 5 < jahre then none
+  else some (Datum.le rechtskraft tag && Datum.le tag (Datum.plusJahre rechtskraft jahre) && decide (wechsel ≠ .sonstiger))
 
 /-! ## Sätze -/
 
@@ -438,19 +460,27 @@ theorem schutzwald_keine_ausnahme (s : Datum) (hs : Datum.lt s ⟨2002, 6, 1⟩ 
     ausnahme81 s true f (.notlage n) = some .nicht := by
   simp [ausnahme81, hs]
 
-/-- Ein Kahlhieb von genau einem halben Hektar ist bewilligungspflichtig, einer von 4 999 m² ohne Nachbarflächen nicht. -/
+/-- Ein Kahlhieb von genau einem halben Hektar ist bewilligungspflichtig, einer von 4 999 m² ohne Nachbarflächen nach § 85
+    nicht; eine Sonderregel kann die Bewilligung trotzdem verlangen. -/
 theorem halbes_hektar :
-    bewilligungspflichtig ⟨2026, 12, 30⟩ .keiner false .kahlhieb ⟨5000, 0, 0⟩ = some true ∧
-    bewilligungspflichtig ⟨2026, 12, 30⟩ .keiner false .kahlhieb ⟨4999, 0, 0⟩ = some false ∧
-    bewilligungspflichtig ⟨2026, 12, 30⟩ .keiner false .kahlhieb ⟨3000, 2000, 0⟩ = some true ∧
-    bewilligungspflichtig ⟨2026, 12, 30⟩ .keiner false .kahlhieb ⟨3000, 1999, 1999⟩ = some false ∧
-    bewilligungspflichtig ⟨2026, 12, 30⟩ .keiner false (.einzelstammentnahme 50) ⟨9000, 0, 0⟩ = some false ∧
-    bewilligungspflichtig ⟨2002, 5, 31⟩ .keiner false .kahlhieb ⟨9000, 0, 0⟩ = none := by decide +kernel
+    bewilligungspflichtig ⟨2026, 12, 30⟩ .keiner false .nein .kahlhieb ⟨5000, 0, 0⟩ = some .ja ∧
+    bewilligungspflichtig ⟨2026, 12, 30⟩ .keiner false .nein .kahlhieb ⟨4999, 0, 0⟩ = some .nein ∧
+    bewilligungspflichtig ⟨2026, 12, 30⟩ .keiner false .ja .kahlhieb ⟨4999, 0, 0⟩ = some .ja ∧
+    bewilligungspflichtig ⟨2026, 12, 30⟩ .keiner false .offen .kahlhieb ⟨4999, 0, 0⟩ = some .offen ∧
+    bewilligungspflichtig ⟨2026, 12, 30⟩ .keiner false .nein .kahlhieb ⟨3000, 2000, 0⟩ = some .ja ∧
+    bewilligungspflichtig ⟨2026, 12, 30⟩ .keiner false .nein .kahlhieb ⟨3000, 1999, 1999⟩ = some .nein ∧
+    bewilligungspflichtig ⟨2026, 12, 30⟩ .keiner false .nein (.einzelstammentnahme 50) ⟨9000, 0, 0⟩ = some .nein ∧
+    bewilligungspflichtig ⟨2002, 5, 31⟩ .keiner false .nein .kahlhieb ⟨9000, 0, 0⟩ = none := by decide +kernel
 
-/-- Freie Fällungen nach § 86 Abs 1 lit a bis c brauchen nie eine Bewilligung (Lesart 1). -/
-theorem frei_ohne_bewilligung (s : Datum) (hs : Datum.lt s ⟨2002, 6, 1⟩ = false) (g : Freigrund) (hg : g ≠ .keiner) (u : Bool)
-    (hieb : Hieb) (h : Hiebsflaeche) : bewilligungspflichtig s g u hieb h = some false := by
-  simp [bewilligungspflichtig, hs, hg]
+/-- Freie Fällungen nach § 86 Abs 1 lit a bis c brauchen ohne besondere Überwachung und ohne Sonderregel keine Bewilligung
+    (Lesart 1). -/
+theorem frei_ohne_bewilligung (s : Datum) (hs : Datum.lt s ⟨2002, 6, 1⟩ = false) (g : Freigrund) (hg : g ≠ .keiner)
+    (hieb : Hieb) (h : Hiebsflaeche) : bewilligungspflichtig s g false .nein hieb h = some .nein := by
+  simp [bewilligungspflichtig, hs, hg, Wertung.oder]
+
+/-- Unter besonderer Überwachung ist für eine freie Fällung offen, ob § 85 Abs 1 lit c greift. -/
+theorem frei_ueberwacht_offen :
+    bewilligungspflichtig ⟨2026, 12, 30⟩ .raeumung true .nein .kahlhieb ⟨100, 0, 0⟩ = some .offen := by decide +kernel
 
 /-- Schweigt die Behörde, so darf erst nach Ablauf der sechs Wochen gefällt werden: Antrag am 2. März 2026 (Montag), die Frist
     endet am 13. April 2026 (Montag); am 13. April noch nicht, ab dem 14. April. -/
@@ -460,15 +490,20 @@ theorem fiktion_fruehestens_tag_43 :
 
 /-- Eine Entscheidung innerhalb der Frist schließt die Zustimmung durch Schweigen aus. -/
 theorem entscheidung_schliesst_aus :
-    fiktionNach91 .ja ⟨2026, 3, 2⟩ none (some ⟨2026, 4, 13⟩) ⟨2026, 6, 1⟩ = .nein := by decide +kernel
+    fiktionNach91 .ja ⟨2026, 3, 2⟩ none (some ⟨2026, 4, 13⟩) ⟨2026, 6, 1⟩ = .nein ∧
+    fiktionNach91 .ja ⟨2026, 3, 2⟩ none (some ⟨2026, 4, 20⟩) ⟨2026, 4, 17⟩ = .ja ∧
+    fiktionNach91 .ja ⟨2026, 3, 2⟩ none (some ⟨2026, 4, 20⟩) ⟨2026, 6, 1⟩ = .offen ∧
+    fiktionNach91 .ja ⟨2026, 3, 2⟩ (some ⟨2026, 3, 9⟩) none ⟨2026, 3, 10⟩ = .nein := by decide +kernel
 
 /-- Die Bewilligung gilt bis zum fünften Jahrestag der Rechtskraft, danach nicht; ein Verkauf beendet sie, der Erbfall nicht. -/
 theorem bewilligung_fuenf_jahre :
-    bewilligungGilt ⟨2026, 3, 2⟩ ⟨2031, 3, 2⟩ .keiner = some true ∧
-    bewilligungGilt ⟨2026, 3, 2⟩ ⟨2031, 3, 3⟩ .keiner = some false ∧
-    bewilligungGilt ⟨2026, 3, 2⟩ ⟨2027, 1, 1⟩ .sonstiger = some false ∧
-    bewilligungGilt ⟨2026, 3, 2⟩ ⟨2027, 1, 1⟩ .vonTodesWegen = some true ∧
-    bewilligungGilt ⟨2002, 5, 31⟩ ⟨2003, 1, 1⟩ .keiner = none := by
+    bewilligungGilt 5 ⟨2026, 3, 2⟩ ⟨2031, 3, 2⟩ .keiner = some true ∧
+    bewilligungGilt 5 ⟨2026, 3, 2⟩ ⟨2031, 3, 3⟩ .keiner = some false ∧
+    bewilligungGilt 5 ⟨2026, 3, 2⟩ ⟨2027, 1, 1⟩ .sonstiger = some false ∧
+    bewilligungGilt 5 ⟨2026, 3, 2⟩ ⟨2027, 1, 1⟩ .vonTodesWegen = some true ∧
+    bewilligungGilt 5 ⟨2002, 5, 31⟩ ⟨2003, 1, 1⟩ .keiner = none ∧
+    bewilligungGilt 1 ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ .keiner = some false ∧
+    bewilligungGilt 6 ⟨2026, 3, 2⟩ ⟨2027, 1, 1⟩ .keiner = none := by
   decide +kernel
 
 /-- Die übrigen Ausgänge: die Meldung eine Woche vorher, mit freiem siebentem Tag (Sonntag, 8. März 2026) offen. -/
