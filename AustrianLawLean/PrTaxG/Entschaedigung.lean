@@ -1,7 +1,21 @@
 import AustrianLawLean.Grundlagen.Datum
 
 /-!
-# Bund: Prüfungstaxengesetz (Gesetzesnummer 10009421): Teilung der Prüfungstaxe, Zuschlag nach § 11 SchPflG, Rundung
+# Bund: Prüfungstaxengesetz (Gesetzesnummer `10009421`): Teilung der Prüfungstaxe, Zuschlag nach § 11 SchPflG, Rundung
+
+@nicht-modelliert p1: Anspruch auf die Beträge der Anlage I, die das Modul nicht führt
+@nicht-modelliert p3/abs1/satz1: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Entschädigung je Kandidatin, Teilprüfungen
+@nicht-modelliert p3/abs1/satz3: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Teilung nach Zeitanteil
+@nicht-modelliert p3/abs2: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Festsetzung durch die Bundesministerin
+@nicht-modelliert p3/abs3: nicht gerechnet, offen (siehe Bericht der Nacharbeit): aliquote Entschädigung je Monat (ein Sechstel)
+@nicht-modelliert p3/abs4: nicht gerechnet, offen (siehe Bericht der Nacharbeit): aliquote Entschädigung bei Abbruch
+@nicht-modelliert p3/abs6: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Ausschluss bei Vergütung nach § 63b GehG
+@nicht-modelliert p4: Verweis auf Beträge für Gutachterkommissionen
+@nicht-modelliert p5/abs1: nicht gerechnet, offen (siehe Bericht der Nacharbeit): jährliche Erhöhung mit dem Referenzbetrag
+@nicht-modelliert p5/abs2/satz2: der Aufrufer von `runde10` übergibt den ungerundeten Betrag
+@nicht-modelliert p6: Inkrafttreten und Übergang
+@nicht-modelliert p6a: Anwendung der Anlage auf Reifeprüfungen ab 2014 bis 2016, Übergang
+@nicht-modelliert p6b: Anwendung der Anlage auf das Schuljahr 2015/16, Übergang
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -47,14 +61,16 @@ inductive Rolle where
 
 /-- Teilung der Prüfungstaxe nach der Anzahl der beteiligten Personen in Cent: § 3 Abs 1 Satz 2 für mündliche Prüfungen ohne Sonderbestimmung der Anlage I oder Ia,
 Abs 5 für die Korrektur abschließender Arbeiten. Die Zeitteilung des § 3 Abs 1 Satz 3 ist nicht hier.
-`none`, wenn die Teilung nicht in ganzen Cent aufgeht oder keine Person beteiligt ist: das Gesetz ordnet keine Rundung an. -/
+`none`, wenn die Teilung nicht in ganzen Cent aufgeht oder keine Person beteiligt ist: das Gesetz ordnet keine Rundung an.
+    @key p3/abs1/satz2 @key p3/abs5 -/
 def teilen (taxe n : Nat) : Option Nat :=
   if 0 < n ∧ taxe % n = 0 then some (taxe / n) else none
 
 /-- Grundbetrag des Zuschlags nach § 3 Abs 7 in Cent, Stand 1976: 130 Cent für die Prüferin oder den Prüfer, 20 Cent für
 Vorsitz und Schriftführung. Der gebührende Betrag ist nach § 5 Abs 1 erhöht (§ 6 Abs 19 Satz 2) und wird nicht gerechnet.
 `stichtag` ist der Tag der Prüfung (Geltung seit 1. 11. 2022). `schulpflichtPruefung` ist das Tatbestandsmerkmal ‚Prüfungen gemäß § 11 Abs 4 und 5 SchPflG‘ (Tatsache, ohne Voreinstellung).
-`none`: der Absatz regelt diese Prüfung nicht. -/
+`none`: der Absatz regelt diese Prüfung nicht.
+    @key p3/abs7 -/
 def zuschlagGrundbetragCent (stichtag : AustrianLawLean.Grundlagen.Datum) (schulpflichtPruefung : Bool) (r : Rolle) : Option Nat :=
   if AustrianLawLean.Grundlagen.Datum.lt stichtag ⟨2022, 11, 1⟩ then none
   else if schulpflichtPruefung then
@@ -64,7 +80,8 @@ def zuschlagGrundbetragCent (stichtag : AustrianLawLean.Grundlagen.Datum) (schul
       | .schriftfuehrung => 20)
   else none
 
-/-- Kaufmännische Rundung auf volle 10 Cent nach § 5 Abs 2 Satz 1: Rest unter 5 Cent fällt weg, ab 5 Cent wird aufgerundet. -/
+/-- Kaufmännische Rundung auf volle 10 Cent nach § 5 Abs 2 Satz 1: Rest unter 5 Cent fällt weg, ab 5 Cent wird aufgerundet.
+    @key p5/abs2/satz1 -/
 def runde10 (c : Nat) : Nat := ((c + 5) / 10) * 10
 
 /-- Die gerundete Summe ist durch 10 teilbar. -/

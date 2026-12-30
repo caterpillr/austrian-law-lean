@@ -170,7 +170,7 @@ def helmWinter (geburt stichtag : Datum) (befaehrt : Bool) : Option Bool :=
 /-- § 26c (wie § 26b eine Pflicht der Erziehungsberechtigten und Begleitpersonen): Helm beim Radfahren für Minderjährige unter 15, im
 Freien außerhalb von Hausgärten auf Landflächen, die keine Straßen mit öffentlichem Verkehr sind. `faehrtOderMitgenommen`: das
 Kind fährt selbst Rad oder wird von einem Radfahrer mitgenommen. Die Pflicht auf öffentlichen Straßen folgt nicht aus dieser
-Bestimmung: `none` heißt „nicht hier geregelt“. -/
+Bestimmung: `none` heißt „nicht hier geregelt“. Eine Strafe nennt § 32 weder für § 26b noch für § 26c. -/
 def helmRad (geburt stichtag : Datum) (faehrtOderMitgenommen imFreienAusserHausgarten strasseMitOeffentlichemVerkehr : Bool) :
     Option Bool :=
   if Datum.lt stichtag ab2015 || strasseMitOeffentlichemVerkehr then none

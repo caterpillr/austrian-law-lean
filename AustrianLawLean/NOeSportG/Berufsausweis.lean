@@ -3,6 +3,23 @@ import AustrianLawLean.Grundlagen.GrundverkehrFrist
 /-!
 # NÖ Sportgesetz: Europäischer Berufsausweis für Bergführer (§§ 30c bis 30h)
 
+@nicht-modelliert 20000652/p30c@LNO40020097/abs1: Inhalt des Ausweises, ohne Rechtsfolge
+@nicht-modelliert 20000652/p30c@LNO40020097/abs3: Wahl zwischen Ausweis und Anerkennung, ohne Bedingung
+@nicht-modelliert 20000652/p30d@LNO40020098/abs1: Ausstellung nach Unionsrecht und Berechtigungsumfang: nicht gerechnet, offen (siehe Bericht der Nacharbeit)
+@nicht-modelliert 20000652/p30d@LNO40020098/abs2: Berechtigung ohne Weiteres nur ohne weitere Voraussetzungen: nicht gerechnet, offen (siehe Bericht der Nacharbeit)
+@nicht-modelliert 20000652/p30e@LNO40020099/abs1: Form des Antrags und IMI-Datei
+@nicht-modelliert 20000652/p30e@LNO40020099/abs3: Verweis auf die Durchführungsverordnung (EU) 2015/983, nicht gelesen
+@nicht-modelliert 20000652/p30f@LNO40020100/abs2: Antragsweg über den Herkunftsstaat
+@nicht-modelliert 20000652/p30f@LNO40020100/abs6/satz5: Mitteilung der Verlängerung ist Eingabe `mitgeteilt`
+@nicht-modelliert 20000652/p30f@LNO40020100/abs7/satz2: Übermittlung über das IMI
+@nicht-modelliert 20000652/p30f@LNO40020100/abs8: Ersatz sonstiger Anträge: nicht gerechnet, offen (siehe Bericht der Nacharbeit)
+@nicht-modelliert 20000652/p30g@LNO40020101/abs2: Angaben und Unterlagen des Antrags
+@nicht-modelliert 20000652/p30g@LNO40020101/abs5/satz2: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Feststellung durch das Gericht
+@nicht-modelliert 20000652/p30g@LNO40020101/abs6: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Ausstellung nach der Feststellung
+@nicht-modelliert 20000652/p30g@LNO40020101/abs7: Mitteilung an den Aufnahmestaat
+@nicht-modelliert 20000652/p30g@LNO40020101/abs8: Erweiterung des Ausweises: nicht gerechnet, offen (siehe Bericht der Nacharbeit)
+@nicht-modelliert 20000652/p30h@LNO40020102/abs2: Auskunfts- und Beglaubigungspflicht auf Ersuchen
+
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Niederösterreich, Stand 29. Dezember 2026 (Gesetzesnummer `20000652`). §§ 30c (`LNO40020097`), 30d
@@ -76,17 +93,20 @@ def ab2016 : Datum := ⟨2016, 6, 8⟩
 
 /-- § 30c Abs 2: Steht der Kreis oder der Beruf dem Ausweis am `stichtag` nicht entgegen? „darf nur“: nur notwendig.
 `unionsbuerger`: Unionsbürger oder gleichgestellt; `durchfuehrungsrechtsakt`: die Kommission hat für den Beruf
-Durchführungsrechtsakte erlassen. Vor dem 8. Juni 2016 `offen`. -/
+Durchführungsrechtsakte erlassen. Vor dem 8. Juni 2016 `offen`.
+    @key 20000652/p30c@LNO40020097/abs2 -/
 def ausstellungNichtAusgeschlossen (stichtag : Datum) (unionsbuerger durchfuehrungsrechtsakt : Bool) : Wertung :=
   if Datum.lt stichtag ab2016 then offen else ofBool (unionsbuerger && durchfuehrungsrechtsakt)
 
 /-- § 30e Abs 2: Läuft am Tag `tag` noch die Wochenfrist zur Bestätigung des Einlangens? Abs 2 betrifft nur Anträge nach § 30g
-Abs 2 und § 30h Abs 1, nicht den Antrag auf den Ausweis für die Niederlassung (§ 30f). -/
+Abs 2 und § 30h Abs 1, nicht den Antrag auf den Ausweis für die Niederlassung (§ 30f).
+    @key 20000652/p30e@LNO40020099/abs2 -/
 def bestaetigungsfristOffen (einlangen tag : Datum) : Wertung :=
   if Datum.lt einlangen ab2016 then offen
   else behoerdenfrist einlangen (Datum.plusTage einlangen 7) tag
 
-/-- § 30h Abs 1: Läuft am Tag `tag` noch die Monatsfrist zur Prüfung der Echtheit der Dokumente? -/
+/-- § 30h Abs 1: Läuft am Tag `tag` noch die Monatsfrist zur Prüfung der Echtheit der Dokumente?
+    @key 20000652/p30h@LNO40020102/abs1 -/
 def echtheitsfristOffen (einlangen tag : Datum) : Wertung :=
   if Datum.lt einlangen ab2016 then offen
   else behoerdenfrist einlangen (Datum.plusMonate einlangen 1) tag
@@ -105,7 +125,8 @@ inductive Weg where
 des § 30a (Lesart: eine Ausbildung nach § 30a Abs 1, auch wenn noch wesentliche Unterschiede auszugleichen sind); `rahmen`: ein
 gemeinsamer Ausbildungsrahmen oder eine gemeinsame Prüfung besteht und die Ausbildung entspricht ihm; `anerkennung`: die
 Voraussetzungen nach § 30a sind erfüllt. Fehlt die Voraussetzung des Abs 1 fest, ist abzuweisen (Abs 5 letzter Satz); ist sie
-offen, ist alles offen. -/
+offen, ist alles offen.
+    @key 20000652/p30f@LNO40020100/abs1 @key 20000652/p30f@LNO40020100/abs3 @key 20000652/p30f@LNO40020100/abs4 -/
 def weg (ausbildungAnerkannt rahmen anerkennung : Wertung) : Weg :=
   match ausbildungAnerkannt with
   | nein => .abweisen
@@ -121,7 +142,8 @@ def weg (ausbildungAnerkannt rahmen anerkennung : Wertung) : Weg :=
       | _ => .offen
 
 /-- § 30f Abs 5: Ist der Antrag abzuweisen? Entweder fehlen die Voraussetzungen nach Abs 1 oder 2, oder es bestehen Zweifel, das
-Ersuchen an den Herkunftsstaat wird nicht beantwortet und sie können auch sonst nicht festgestellt werden. -/
+Ersuchen an den Herkunftsstaat wird nicht beantwortet und sie können auch sonst nicht festgestellt werden.
+    @key 20000652/p30f@LNO40020100/abs5 -/
 def abzuweisen (voraussetzungen : Wertung) (zweifel unbeantwortet : Bool) (sonstFeststellbar : Wertung) : Wertung :=
   oder (nicht voraussetzungen) (und (und (ofBool zweifel) (ofBool unbeantwortet)) (nicht sonstFeststellbar))
 
@@ -172,7 +194,8 @@ def enden (fall : Fall) (einlangen : Datum) (v : Verlaengerung) : Datum × Datum
   let spaet := if zweiteWirkt v = nein then e else Datum.plusTage e v.zweite
   (frueh, spaet)
 
-/-- Läuft am Tag `tag` noch die (verlängerte) Frist zur Ausstellung? `offen`, wenn die möglichen Enden verschieden urteilen. -/
+/-- Läuft am Tag `tag` noch die (verlängerte) Frist zur Ausstellung? `offen`, wenn die möglichen Enden verschieden urteilen.
+    @key 20000652/p30f@LNO40020100/abs6/satz1 @key 20000652/p30f@LNO40020100/abs6/satz2 @key 20000652/p30f@LNO40020100/abs6/satz3 @key 20000652/p30f@LNO40020100/abs6/satz4 -/
 def ausstellungsfristOffen (fall : Fall) (einlangen tag : Datum) (v : Verlaengerung) : Wertung :=
   if Datum.lt einlangen ab2016 then offen
   else
@@ -191,7 +214,8 @@ inductive Erledigung where
   deriving DecidableEq, Repr
 
 /-- § 30f Abs 7: Gilt der Europäische Berufsausweis am Tag `tag` durch Fristablauf als ausgestellt? `erledigt`: Tag und Art der
-Erledigung, falls es eine gibt. -/
+Erledigung, falls es eine gibt.
+    @key 20000652/p30f@LNO40020100/abs7/satz1 -/
 def fiktion (fall : Fall) (einlangen tag : Datum) (v : Verlaengerung) (erledigt : Option (Datum × Erledigung))
     (unterlagenVollstaendig : Wertung) : Wertung :=
   if Datum.lt einlangen ab2016 then offen
@@ -215,17 +239,20 @@ def fiktion (fall : Fall) (einlangen tag : Datum) (v : Verlaengerung) (erledigt 
         | Wertung.offen => offen
 
 /-- § 30g Abs 1: Den Ausweis für vorübergehende Dienstleistungen „darf nur“ erhalten, wer in Niederösterreich zur Ausübung
-berechtigt ist: nur eine notwendige Bedingung. Vor dem 8. Juni 2016 `offen`. -/
+berechtigt ist: nur eine notwendige Bedingung. Vor dem 8. Juni 2016 `offen`.
+    @key 20000652/p30g@LNO40020101/abs1 -/
 def dienstleistungNichtAusgeschlossen (stichtag : Datum) (inNoeBerechtigt : Bool) : Wertung :=
   if Datum.lt stichtag ab2016 then offen else ofBool inNoeBerechtigt
 
 /-- § 30g Abs 3: rechnerisches Ende der Frist zur Ausstellung oder Abweisung. `maengelfristEnde`: Ende der im Mängelbehebungsauftrag
-gesetzten Frist, `none` ohne Auftrag. -/
+gesetzten Frist, `none` ohne Auftrag.
+    @key 20000652/p30g@LNO40020101/abs3 -/
 def entscheidungsEnde (einlangen : Datum) (maengelfristEnde : Option Datum) : Datum :=
   Datum.plusTage (maengelfristEnde.getD (Datum.plusTage einlangen 7)) 21
 
 /-- § 30g Abs 4: Darf die Person am `tag` wegen der Nichtausstellung Beschwerde an das Landesverwaltungsgericht erheben?
-`entschieden`: der Ausweis ist ausgestellt oder mit Bescheid abgewiesen. -/
+`entschieden`: der Ausweis ist ausgestellt oder mit Bescheid abgewiesen.
+    @key 20000652/p30g@LNO40020101/abs4 -/
 def saeumnisbeschwerde (einlangen tag : Datum) (maengelfristEnde : Option Datum) (entschieden : Bool) : Wertung :=
   if entschieden then nein
   else if Datum.lt einlangen ab2016 then offen
@@ -235,7 +262,8 @@ def saeumnisbeschwerde (einlangen tag : Datum) (maengelfristEnde : Option Datum)
     | nein => ja
     | Wertung.offen => offen
 
-/-- § 30g Abs 5: Läuft am Tag `tag` noch die Frist von sechs Wochen des Landesverwaltungsgerichts? -/
+/-- § 30g Abs 5: Läuft am Tag `tag` noch die Frist von sechs Wochen des Landesverwaltungsgerichts?
+    @key 20000652/p30g@LNO40020101/abs5/satz1 -/
 def gerichtsfristOffen (beschwerde tag : Datum) : Wertung :=
   if Datum.lt beschwerde ab2016 then offen
   else behoerdenfrist beschwerde (Datum.plusTage beschwerde 42) tag

@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
+
 /-!
 # NÖ Parteienfinanzierungsgesetz 2012: Förderung der politischen Parteien
 
@@ -39,8 +41,8 @@ Die Suche nach einzelnen Paragraphen ist nicht gemacht. Keine Rechtssatzaussage 
 * ‚Abgegebene gültige Stimmen‘ im Sinne des § 2 Z 2 ist die Summe aller gültigen Stimmen der Wahl.
 * Der Prüfbericht nach § 4 Abs 1 ist eine Tatsache (Eingabe, ob er vorliegt und ob er bestätigt, dass die
   Mittel ausschließlich für Wahlwerbung verwendet wurden). Die Prüfung selbst ist nicht modelliert.
-* Die Frist des § 4 Abs 1 (sechs Monate ab dem Tag der Landtagswahl) ist als Eingabe ‚Antrag rechtzeitig‘
-  geführt; die Frist selbst wird nicht gerechnet.
+* Die Frist des § 4 Abs 1 rechnet `antragRechtzeitigW`; `wahlwerbendeFoerderung` nimmt ihr Ergebnis als Eingabe ‚Antrag
+  rechtzeitig‘ (bei offen liegt die Beurteilung beim Aufrufer).
 * Ob die Partei im Landtag vertreten ist, ist eine Eingabe (`imLandtag`, ohne Voreinstellung).
 * Die Stimmen je Wahlkreis gehen nicht ein; nur die Zahl der Wahlkreise mit gültigem Wahlvorschlag.
 
@@ -49,9 +51,7 @@ Die Suche nach einzelnen Paragraphen ist nicht gemacht. Keine Rechtssatzaussage 
 * § 2 Z 1 (im Landtag vertretene Parteien): als Voraussetzung von § 3 nicht eigens geprüft; für § 4 ist es eine Eingabe.
 * § 3 Abs 2 (Verteilung des Organisationsbeitrags von 116 432,14 Euro): das Gesetz sagt nicht, wie er auf die
   Parteien verteilt wird; nicht gerechnet.
-* § 3 Abs 3 bis 5 (Beginn und Ende der Förderung nach Quartalen, Vierteljahreszahlungen, Ausgleich): nicht modelliert.
-* § 4 Abs 1 (Antragsfrist von sechs Monaten): Frist in Monaten, Zählweise und Verschiebung nicht gerechnet.
-* § 4 Abs 3 (einmalige Zahlung innerhalb von drei Monaten): nicht modelliert.
+* § 3 Abs 3 und 4 (Beginn und Ende der Förderung nach Quartalen): nicht modelliert.
 * § 5 Abs 1 (Kontrolle durch Wirtschaftsprüfer): Pflicht ohne Betragsregel.
 * § 5 Abs 2 (Einstellung bei Auflösung, Weitergewährung an Rechtsnachfolger im bisherigen Umfang, Stimmenschlüssel
   bei Vereinigung): nicht gerechnet; ändert den Betrag nach § 3, die Funktionen gelten nur für eine Partei ohne Nachfolge.
@@ -59,10 +59,21 @@ Die Suche nach einzelnen Paragraphen ist nicht gemacht. Keine Rechtssatzaussage 
 * § 7 und § 8 (Spenden, Sponsoring und Inserate): verweisen auf § 6 und § 7 des Bundesgesetzes über die
   Finanzierung politischer Parteien (BGBl. I Nr. 56/2012); dort nicht Gegenstand dieses Moduls.
 
+@nicht-modelliert 20000010/p2/z1: Vertretung im Landtag ist Eingabe `imLandtag`
+@nicht-modelliert 20000010/p3/abs3: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Beginn und Ende nach Quartalen
+@nicht-modelliert 20000010/p3/abs4: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Berücksichtigung von Änderungen ab dem Quartalsbeginn
+@nicht-modelliert 20000010/p3/abs5/satz3: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Neuberechnung der Teilbeträge
+@nicht-modelliert 20000010/p4/abs3/satz1: einmalig: die Funktion rechnet die Gesamtsumme, keine Wiederholung
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.NOePartFinG
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (antragsfrist behoerdenfrist)
 
 /-- Ergebnis der letzten Landtagswahl für eine wahlwerbende Partei (§ 2 Z 2). Alle Felder sind
 Tatsachen (Eingaben). -/
@@ -88,7 +99,8 @@ inductive Gilt where
 Stimmen erreicht (also `100 · Partei > 2 · Gesamt`) und in „mindestens 15 Wahlkreisen“ einen gültigen
 Wahlvorschlag eingereicht hat (`15 ≤ Wahlkreise`). Im Landtag vertretene Parteien sind nach der
 authentischen Interpretation (`LNO40000073`) nicht erfasst. Mehr Stimmen der Partei als gültige Stimmen insgesamt
-ist unmöglich. -/
+ist unmöglich.
+    @key 20000010/p2/t1 @key 20000010/p2/z2 @key 20000011/p1@LNO40000073/t1 -/
 def wahlwerbendGilt (e : Wahlergebnis) : Gilt :=
   if e.stimmenGesamt < e.stimmenPartei then .unmoeglich
   else if e.imLandtag then .nein
@@ -113,7 +125,8 @@ ab dem Tag der Landtagswahl“ gestellt sein (Eingabe `antragRechtzeitig`; sonst
 ist ein Prüfbericht beizulegen, aus dem die ausschließliche Verwendung für die Wahlwerbung hervorgeht
 (Eingabe `pruefberichtBestaetigt`: `false`, wenn er fehlt oder das nicht bestätigt; das Modell führt beides als
 `antragUnvollstaendig`, die Rechtsfolge nennt das Gesetz nicht). Das Ergebnis ist der Grundbetrag zum
-1. Juli 2012 (ohne Valorisierung). -/
+1. Juli 2012 (ohne Valorisierung).
+    @key 20000010/p4/abs1/satz1 @key 20000010/p4/abs1/satz2 @key 20000010/p4/abs2 -/
 def wahlwerbendeFoerderung (e : Wahlergebnis) (pruefberichtBestaetigt antragRechtzeitig : Bool) : Ergebnis :=
   match wahlwerbendGilt e with
   | .unmoeglich => .unmoeglich
@@ -124,7 +137,8 @@ def wahlwerbendeFoerderung (e : Wahlergebnis) (pruefberichtBestaetigt antragRech
     else .antragUnvollstaendig
 
 /-- § 3 Abs 1 Satz 1 (`LNO40000065`): „€ 11,16 zum 1. Juli 2012 je Wahlberechtigten“, in Cent,
-als Jahresbetrag der Förderung für die Landtagsparteien. Grundbetrag zum 1. Juli 2012 (ohne § 6). -/
+als Jahresbetrag der Förderung für die Landtagsparteien. Grundbetrag zum 1. Juli 2012 (ohne § 6).
+    @key 20000010/p3/abs1/satz1 -/
 def grundbetragJahrCent (wahlberechtigte : Nat) : Nat := 1116 * wahlberechtigte
 
 /-- Anteil einer Landtagspartei am Jahresbetrag. -/
@@ -137,11 +151,49 @@ inductive Anteil where
 /-- § 3 Abs 1 Satz 2 (`LNO40000065`): Jede Partei erhält den Anteil einer gültigen Stimme am Jahresbetrag,
 also `Jahresbetrag · Stimmen / Summe`. Das Gesetz rundet nicht: Ergibt sich kein ganzer Cent-Betrag,
 ist das Ergebnis `nichtGanzzahlig` (Rundung nicht geregelt, nicht gerundet). Die Summe ist die Zahl
-der gültigen Stimmen aller Landtagsparteien; mehr Stimmen der Partei als die Summe ist unmöglich. -/
+der gültigen Stimmen aller Landtagsparteien; mehr Stimmen der Partei als die Summe ist unmöglich.
+    @key 20000010/p3/abs1/satz2 -/
 def anteilCent (gesamtbetrag stimmen summe : Nat) : Anteil :=
   if summe = 0 ∨ summe < stimmen then .unmoeglich
   else if (gesamtbetrag * stimmen) % summe = 0 then .cent (gesamtbetrag * stimmen / summe)
   else .nichtGanzzahlig
+
+/-- § 3 Abs 2 (`LNO40000065`): jährlicher Beitrag zum Organisationsaufwand aller Landtagsparteien, 116.432,14 Euro zum
+1. Juli 2012, in Cent. Wie er auf die Parteien verteilt wird, sagt der Absatz nicht.
+    @key 20000010/p3/abs2 -/
+def organisationsbeitragCent : Nat := 11643214
+
+/-- § 3 Abs 5 Satz 1 und 2: vierteljährliche Teilbeträge. Ergebnis: (erster Teilbetrag, jeder weitere); geht der Jahresbetrag
+nicht durch vier auf, wird der Rest beim ersten Teilbetrag ausgeglichen.
+    @key 20000010/p3/abs5/satz1 @key 20000010/p3/abs5/satz2 -/
+def vierteljahresbetraege (jahresbetragCent : Nat) : Nat × Nat :=
+  (jahresbetragCent / 4 + jahresbetragCent % 4, jahresbetragCent / 4)
+
+/-- § 4 Abs 1 Satz 3: Ist der Antrag am Tag `antrag` rechtzeitig, innerhalb von sechs Monaten ab dem Tag der Landtagswahl? Bei
+Fristende an einem arbeitsfreien Tag offen zwischen den Verschiebungsregeln. Vor dem 1. Juli 2012 `offen`.
+    @key 20000010/p4/abs1/satz3 -/
+def antragRechtzeitigW (wahltag antrag : Datum) : Wertung :=
+  if Datum.lt wahltag ⟨2012, 7, 1⟩ then offen else antragsfrist wahltag (Datum.plusMonate wahltag 6) antrag
+
+/-- § 4 Abs 3 Satz 2: Ist die Überweisung am Tag `zahlung` noch innerhalb von drei Monaten ab dem Vorliegen sämtlicher
+Voraussetzungen (`vollstaendig`)?
+    @key 20000010/p4/abs3/satz2 -/
+def zahlungRechtzeitig (vollstaendig zahlung : Datum) : Wertung :=
+  if Datum.lt vollstaendig ⟨2012, 7, 1⟩ then offen else behoerdenfrist vollstaendig (Datum.plusMonate vollstaendig 3) zahlung
+
+/-- Sechs Monate ab der Wahl am 29. 1. 2023 (Sonntag): 29. 7. 2023 ist ein Samstag, das Ende rückt auf Montag, 31. 7. -/
+theorem noe_partfing_antrag_sechs_monate :
+    antragRechtzeitigW ⟨2023, 1, 29⟩ ⟨2023, 7, 28⟩ = ja ∧ antragRechtzeitigW ⟨2023, 1, 29⟩ ⟨2023, 8, 1⟩ = nein ∧
+    antragRechtzeitigW ⟨2012, 6, 30⟩ ⟨2012, 7, 1⟩ = offen := by decide +kernel
+
+theorem noe_partfing_zahlung_und_raten :
+    zahlungRechtzeitig ⟨2023, 3, 2⟩ ⟨2023, 6, 2⟩ = ja ∧ zahlungRechtzeitig ⟨2023, 3, 2⟩ ⟨2023, 6, 6⟩ = nein ∧
+    zahlungRechtzeitig ⟨2012, 6, 30⟩ ⟨2012, 7, 1⟩ = offen ∧
+    vierteljahresbetraege organisationsbeitragCent = (2910805, 2910803) := by decide +kernel
+
+/-- Am 1. Juli 2012 selbst rechnet das Modul schon. -/
+example : antragRechtzeitigW ⟨2012, 7, 1⟩ ⟨2012, 8, 1⟩ = ja ∧ zahlungRechtzeitig ⟨2012, 7, 1⟩ ⟨2012, 8, 1⟩ = ja := by
+  decide +kernel
 
 /-- Der Anteil einer Partei ist höchstens der Jahresbetrag, wenn ihre Stimmen höchstens die Summe sind. -/
 theorem anteil_hoechstens_jahresbetrag (j s t n : Nat) (h : anteilCent j s t = .cent n) :

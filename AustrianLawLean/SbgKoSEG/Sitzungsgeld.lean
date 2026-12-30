@@ -5,9 +5,18 @@ import AustrianLawLean.Grundlagen.Fassungsstichtag
 /-!
 # Salzburger Kollegialorgane-Sitzungsentschädigungsgesetz: Sitzungsgeld und Ausschluss (§§ 1 Abs 4, 2)
 
+@nicht-modelliert p1/abs1: Umschreibung des Kreises der Kollegialorgane
+@nicht-modelliert p1/abs2: Bestandteile der Entschädigung
+@nicht-modelliert p1/abs3: Kostentragung durch das Land
+@nicht-modelliert p2/abs1/satz1: Teilnahme und Sitzungstag sind Tatsachen; die Funktion rechnet den Betrag je Sitzungstag
+@nicht-modelliert p2/abs1/satz2: Begriff der Sitzung
+@nicht-modelliert p2/abs3/satz3: Entschädigung nach dem Grundverkehrsgesetz, nicht gelesen; die Funktion gibt kein Ergebnis
+@nicht-modelliert p2/abs3/satz4: Sitzungsgeld nach dem Landesvergabegesetz, nicht gelesen; die Funktion gibt kein Ergebnis
+@nicht-modelliert p2/abs5: Anweisung von Amts wegen
+
 Keine Rechtsauskunft. Siehe README.
 
-Gesetz: Kollegialorgane-Sitzungsentschädigungsgesetz (Salzburg), LGBl. Nr. 40/1975, Gesetzesnummer 10000250. Fassung: RIS,
+Gesetz: Kollegialorgane-Sitzungsentschädigungsgesetz (Salzburg), LGBl. Nr. 40/1975, Gesetzesnummer `10000250`. Fassung: RIS,
 Stand 30. Dezember 2026 (zuletzt geändert durch LGBl. Nr. 16/2025): § 1 (`LSB40029179`), § 2 (`LSB40029180`). Fassungen, die das Modell unterscheidet:
 
 * § 2 ab 18. 2. 2025 (Abs 4: Auszahlungsbetrag auf volle Cent).
@@ -131,7 +140,8 @@ def prozentOrgan (d : Datum) : Organ → Option Nat
 
 /-- Rundung eines Betrags `n / den` (in Cent) zum Stichtag `d`: bis 27. 8. 2018 und vom 28. 8. 2018 bis 17. 2. 2025 auf
 den nächsten durch 10 teilbaren Centbetrag (ab 5 Cent aufwärts), ab 18. 2. 2025 auf volle Cent (ab 0,5 Cent aufwärts).
-Vor 2002 nicht gelesen. -/
+Vor 2002 nicht gelesen.
+    @key p2/abs4 -/
 def rundenCent (d : Datum) (n den : Nat) : Option Nat :=
   if d.lt ⟨2002, 1, 1⟩ then none
   else if d.lt ⟨2025, 2, 18⟩ then some (rundeKaufmaennisch n den 10)
@@ -139,7 +149,8 @@ def rundenCent (d : Datum) (n den : Nat) : Option Nat :=
 
 /-- Sitzungsgeld in Cent nach § 2 Abs 2 und 3 für den Sitzungstag `d`. `none`: nicht geregelt oder Stellung offen.
 Nicht für den Wohnbauförderungsbeirat und die Organe landesgesetzlich eingerichteter Körperschaften, Fonds, Stiftungen und
-Anstalten (§ 5); das prüft die Funktion nicht. -/
+Anstalten (§ 5); das prüft die Funktion nicht.
+    @key p2/abs2 @key p2/abs3/satz1 @key p2/abs3/satz2 -/
 def sitzungsgeldCent (d : Datum) (tagesgebuehrCent : Nat) (o : Organ) (s : Stellung) : Option Nat :=
   match s with
   | .richterVorsitz =>
@@ -152,7 +163,8 @@ def sitzungsgeldCent (d : Datum) (tagesgebuehrCent : Nat) (o : Organ) (s : Stell
   | .mitglied => (prozentOrgan d o).bind fun p => rundenCent d (tagesgebuehrCent * p) 100
   | .vorsitz => (prozentOrgan d o).bind fun p => rundenCent d (tagesgebuehrCent * p * 4) 300
 
-/-- Ausschluss nach § 1 Abs 4 zum Stichtag `d`. `none`: vor 1. 7. 1998 nicht gelesen. -/
+/-- Ausschluss nach § 1 Abs 4 zum Stichtag `d`. `none`: vor 1. 7. 1998 nicht gelesen.
+    @key p1/abs4 -/
 def ausgeschlossen (d : Datum) (p : Person) : Option Bool :=
   if d.lt ⟨1998, 7, 1⟩ then none
   else if d.lt ⟨2025, 2, 18⟩ then some (p.bezuegeBezogen || p.landesbediensteter)

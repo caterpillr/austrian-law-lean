@@ -299,6 +299,20 @@
       "dateien": [
         "AustrianLawLean/NOeSportG/Befugnisse.lean"
       ]
+    },
+    {
+      "kurz": "SportG NÖ 1997",
+      "gesetzesnummer": "20000652",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LNO40027969",
+      "hash": "sha256:3d4d1c67b94cb08ad21eb0aceb9898da77495186494e6d077976515e49987640",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeSportG/Fortbetrieb.lean"
+      ]
     }
   ]
 }

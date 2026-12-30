@@ -2,7 +2,17 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Bund: Einsatzzulagengesetz (Gesetzesnummer 10005814): Einsatzzulage, Gefahrenzuschlag, Vorbereitung, Kürzung je Kalendertag
+# Bund: Einsatzzulagengesetz (Gesetzesnummer `10005814`): Einsatzzulage, Gefahrenzuschlag, Vorbereitung, Kürzung je Kalendertag
+
+@nicht-modelliert p1/abs2: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Ersatz der Nebengebühren, Reisegebühren und des Freizeitausgleichs
+@nicht-modelliert p1/abs3: nicht gerechnet, offen (siehe Bericht der Nacharbeit): pauschalierte Nebengebühren bleiben
+@nicht-modelliert p2/abs2: Vertragsbedienstete: `bezug` ist das Monatsentgelt samt Zulagen
+@nicht-modelliert p3/abs2: Beginn der Vorbereitung ist die Alarmierung; Eingabe `stichtag`
+@nicht-modelliert p4/abs1: monatliche Auszahlung im Nachhinein, kein Tag bestimmt
+@nicht-modelliert p5/abs2: Dauer des Gefahrenzuschlags: Eingabe
+@nicht-modelliert p7a/abs3: nicht gerechnet, offen (siehe Bericht der Nacharbeit): keine Rückforderung des trotz Verjährung Geleisteten
+@nicht-modelliert p8: Übergangsrecht 2001, abgelaufen
+@nicht-modelliert p9: Inkrafttreten
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -33,8 +43,8 @@ der Anmerkung zu § 3 Abs 4 GehG von 1. 1. bis 30. 6. 2026 3 409,83 Euro (340983
 
 **Nicht modelliert:** § 2 Abs 2 (Vertragsbedienstete: an die Stelle des Monatsbezugs tritt das Monatsentgelt zuzüglich Zulagen nach § 8a VBG; `bezug` ist hier der Monatsbezug des Beamten, Vertragsbedienstete sind nicht gesondert gerechnet); § 1 Abs 2 und 3 (Ersatz der Nebengebühren nach §§ 16 bis 20 GehG, Reisegebühren und Freizeitausgleich;
 Fortbestand pauschalierter Nebengebühren); § 4 Abs 1 (monatliche Auszahlung im Nachhinein); § 5 Abs 1 (Tag der Verfügung
-als Anspruchsbeginn: der Beginn ist Eingabe); § 6 (Verpflegung); § 7 (Verweisungen); § 7a (Verjährung von drei Jahren
-und Rückforderung: Fristen werden nicht selbst gerechnet, siehe `Grundlagen/Fristende`); § 8 Abs 2 (verlängerte Einsätze);
+als Anspruchsbeginn: der Beginn ist Eingabe); § 6 (Verpflegung); § 7 (Verweisungen); § 7a Abs 3 (keine Rückforderung des trotz
+Verjährung Geleisteten; Abs 1, 2 und 4 rechnet `verjaehrt`); § 8 Abs 2 (verlängerte Einsätze);
 § 9 (Inkrafttreten); § 10 (Vollziehung). Die Voraussetzung „außergewöhnliche Gefährdung“ des § 2a Abs 1 ist eine Wertung
 (Eingabe, Voreinstellung offen), keine Rechenregel.
 -/
@@ -89,14 +99,17 @@ def faktor : Einsatzart → Nat
 def obergrenze (ref : Nat) : Nat := 4 * ref
 
 /-- Zulage für einen vollen Monat im Einsatz in Cent: Faktor mal Monatsbezug, höchstens die Obergrenze.
-Der Deckel gilt für beide Punkte des § 2 Abs 1, denn der Schlussteil steht „zu allen Punkten davor“. -/
+Der Deckel gilt für beide Punkte des § 2 Abs 1, denn der Schlussteil steht „zu allen Punkten davor“.
+    @key p2/abs1 -/
 def volleZulage (art : Einsatzart) (bezug ref : Nat) : Nat :=
   min (faktor art * bezug) (obergrenze ref)
 
-/-- Hälfte in Cent, kaufmännisch gerundet (§ 3 Abs 1 und § 4 Abs 2; Lesart der Rundung). -/
+/-- Hälfte in Cent, kaufmännisch gerundet (§ 3 Abs 1 und § 4 Abs 2; Lesart der Rundung).
+    @key p4/abs2 -/
 def halb (x : Nat) : Nat := (x + 1) / 2
 
-/-- Zulage nach der Verwendung: im Einsatz die volle Zulage, in der Vorbereitung deren Hälfte (§ 3 Abs 1), sonst nichts. -/
+/-- Zulage nach der Verwendung: im Einsatz die volle Zulage, in der Vorbereitung deren Hälfte (§ 3 Abs 1), sonst nichts.
+    @key p3/abs1 -/
 def zulageNachVerwendung (v : Verwendung) (bezug ref : Nat) : Option Nat :=
   match v with
   | .einsatz art => some (volleZulage art bezug ref)
@@ -111,12 +124,14 @@ inductive Gefahr where
   | offen
   deriving DecidableEq, Repr
 
-/-- Gefahrenzuschlag in Cent: 40 % des Referenzbetrages (§ 2a Abs 2), kaufmännisch gerundet (Lesart nach § 4 Abs 2). -/
+/-- Gefahrenzuschlag in Cent: 40 % des Referenzbetrages (§ 2a Abs 2), kaufmännisch gerundet (Lesart nach § 4 Abs 2).
+    @key p2a/abs2 -/
 def gefahrenzuschlagBetrag (ref : Nat) : Nat := (40 * ref + 50) / 100
 
 /-- Gefahrenzuschlag nach § 2a Abs 1. Die außergewöhnliche Gefährdung ist eine Wertung (Eingabe), keine Rechenregel.
 Die übrigen Voraussetzungen (Personenkreis nach § 1 Abs 1, keine Krisenvorsorge nach § 1 Abs 4, Einsatz statt Vorbereitung, Dauer nach § 5 Abs 2)
-prüft das Modell hier nicht; sie sind Annahmen des Aufrufers. -/
+prüft das Modell hier nicht; sie sind Annahmen des Aufrufers.
+    @key p2a/abs1 -/
 def gefahrenzuschlag (art : Einsatzart) (gefaehrdung : Grundlagen.Wertung.Wertung) (ref : Nat) : Gefahr :=
   match art with
   | .litA => .nichtGeregelt
@@ -128,12 +143,14 @@ def gefahrenzuschlag (art : Einsatzart) (gefaehrdung : Grundlagen.Wertung.Wertun
 
 /-- Abzug in Cent für Kalendertage ohne Anspruch nach § 5 Abs 3 (Lesart: je Tag 1/Kalendertage des Monats, kaufmännisch
 gerundet). Welcher `monatsbetrag` einzusetzen ist (Monatsbezug oder Zulage bzw. Gefahrenzuschlag), ist offen.
-`none`, wenn der Monat kein Kalendermonat mit 28 bis 31 Tagen ist oder mehr Tage ohne Anspruch als Tage im Monat genannt werden. -/
+`none`, wenn der Monat kein Kalendermonat mit 28 bis 31 Tagen ist oder mehr Tage ohne Anspruch als Tage im Monat genannt werden.
+    @key p5/abs3 -/
 def tagesabzug (monatsbetrag tageOhne tage : Nat) : Option Nat :=
   if tage < 28 ∨ 31 < tage ∨ tage < tageOhne then none
   else some ((2 * monatsbetrag * tageOhne + tage) / (2 * tage))
 
-/-- Anspruch auf die Einsatzzulage nach den Tatsachen der Lage. Vor dem 1. Jänner 2026 gibt das Modell kein Ergebnis aus. -/
+/-- Anspruch auf die Einsatzzulage nach den Tatsachen der Lage. Vor dem 1. Jänner 2026 gibt das Modell kein Ergebnis aus.
+    @key p1/abs1 @key p1/abs4 @key p5/abs1 -/
 def ergebnis (l : Lage) : Ergebnis :=
   if Datum.lt l.stichtag ⟨2026, 1, 1⟩ then .nichtModelliert
   else if !l.bundesheer then .nichtGebuehrt
@@ -141,6 +158,20 @@ def ergebnis (l : Lage) : Ergebnis :=
   else match zulageNachVerwendung l.verwendung l.bezug l.referenzbetrag with
     | none => .nichtGebuehrt
     | some c => .betrag c
+
+/-- § 7a Abs 1 und 2: Verjährung eines Anspruchs (ab Leistung oder Entstehen) oder eines Rückforderungsrechts (ab
+Entrichtung) nach drei Jahren. `ja`: verjährt; `nein`: innerhalb der drei Jahre nicht verjährt; `offen`: drei Jahre sind um, aber
+Hemmung und Unterbrechung nach bürgerlichem Recht (Abs 4) sind möglich (`ohneHemmung` nicht festgestellt).
+    @key p7a/abs1 @key p7a/abs2 @key p7a/abs4 -/
+def verjaehrt (beginn geltendMachung : Datum) (ohneHemmung : Grundlagen.Wertung.Wertung) : Grundlagen.Wertung.Wertung :=
+  if Datum.le geltendMachung (Datum.plusJahre beginn 3) then .nein
+  else if ohneHemmung = .ja then .ja else .offen
+
+/-- Genau drei Jahre nach dem 1. März 2026 noch nicht, einen Tag später ja (ohne Hemmung) oder offen. -/
+theorem ezulg_verjaehrung :
+    verjaehrt ⟨2026, 3, 1⟩ ⟨2029, 3, 1⟩ .offen = .nein ∧ verjaehrt ⟨2026, 3, 1⟩ ⟨2029, 3, 2⟩ .ja = .ja ∧
+    verjaehrt ⟨2026, 3, 1⟩ ⟨2029, 3, 2⟩ .offen = .offen ∧ verjaehrt ⟨2026, 3, 1⟩ ⟨2029, 3, 2⟩ .nein = .offen := by
+  decide
 
 /-- Die Obergrenze gilt für die volle Zulage, auch für lit b und c (Schlussteil des § 2 Abs 1). -/
 theorem ezulg_zulage_gedeckelt (art : Einsatzart) (bezug ref : Nat) :

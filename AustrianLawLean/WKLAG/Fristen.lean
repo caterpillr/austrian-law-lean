@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Wärme- und Kälteleitungsausbaugesetz: Bau- und Umstellungsfristen (§ 8 Abs 2, § 15 Abs 3)
 
-Fassung: RIS, Gesetzesnummer 20005917, geltende Fassung am 30. Dezember 2026. § 8 `NOR40236547` (seit 28. 7. 2021),
+Fassung: RIS, Gesetzesnummer `20005917`, geltende Fassung am 30. Dezember 2026. § 8 `NOR40236547` (seit 28. 7. 2021),
 § 15 `NOR40236554` (seit 28. 7. 2021). Die Fassungen davor sind nicht gelesen.
 
 Zitate:
@@ -59,6 +59,8 @@ modelliert).
 * § 13 Abs 2 Z 2 (Rückzahlung samt Zinsen, wenn das Vorhaben aus Verschulden nicht oder nicht rechtzeitig durchgeführt wird):
   neben dem Ausschluss nach § 8 Abs 2 eine eigene Folge, hier nicht gerechnet; § 12 Abs 3 (Anzeigepflicht) ebenso.
 
+@nicht-modelliert p8/abs1: Entscheidung der Ministerin unter Bedachtnahme auf den Beirat; kein Rechtsanspruch, Verfahren ohne Zahl oder Frist
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -88,13 +90,15 @@ def wklagEnde (d : Datum) : Ende :=
   Ende.aus d.toTag (Regel.zivilrecht.ende (argKalender .offen) d.toTag).spaet
 
 /-- § 8 Abs 2 erster Satz: der Beginn ist rechtzeitig (`ja`) bis zur Beginnfrist, `offen` bis zum verschobenen Tag, danach `nein`.
-    Fassung seit 28. 7. 2021: davor `none`. Zusagen vor dem Jahr 2000 rechnet das Modell nicht (`none`). -/
+    Fassung seit 28. 7. 2021: davor `none`. Zusagen vor dem Jahr 2000 rechnet das Modell nicht (`none`).
+    @key p8/abs2/satz1 -/
 def beginnRechtzeitig (stichtag zusage beginn : Datum) : Option Wertung :=
   if Datum.le ⟨2021, 7, 28⟩ stichtag ∧ 2000 ≤ zusage.jahr ∧ 2000 ≤ beginn.jahr then some ((wklagEnde (beginnFrist zusage)).rechtzeitig beginn.toTag)
   else none
 
 /-- § 8 Abs 2 zweiter Satz: der Abschluss. `ja` bis zur Lesart A, `offen` bis zum (gegebenenfalls verschobenen) Ende der
-    Lesart B, danach `nein`: das Projekt ist ausgeschlossen. Fassung seit 28. 7. 2021: davor `none`. -/
+    Lesart B, danach `nein`: das Projekt ist ausgeschlossen. Fassung seit 28. 7. 2021: davor `none`.
+    @key p8/abs2/satz1 -/
 def abschlussInFrist (stichtag zusage ende : Datum) : Option Wertung :=
   if Datum.le ⟨2021, 7, 28⟩ stichtag ∧ 2000 ≤ zusage.jahr ∧ 2000 ≤ ende.jahr then
     if Datum.le ende (abschlussFristA zusage) then some .ja
@@ -103,6 +107,23 @@ def abschlussInFrist (stichtag zusage ende : Datum) : Option Wertung :=
       if (wklagEnde (Datum.plusMonate spaetesterBeginn 36)).rechtzeitig ende.toTag = .nein then some .nein
       else some .offen
   else none
+
+/-- § 8 Abs 2: Beide Fristen zusammen. „Sofern Projekte diese Fristen nicht erfüllen, sind sie von einer Förderung ausgeschlossen“:
+    `nein`, sobald Beginn oder Abschluss zu spät sind; `ja` nur, wenn beide sicher rechtzeitig sind.
+    @key p8/abs2/satz2 -/
+def fristenEingehalten (stichtag zusage beginn ende : Datum) : Option Wertung :=
+  (beginnRechtzeitig stichtag zusage beginn).bind fun a =>
+    (abschlussInFrist stichtag zusage ende).map fun b => Wertung.und a b
+
+/-- Ein Beginn nach mehr als zwölf Monaten schließt aus, auch wenn der Bau rechtzeitig fertig ist (Zusage 31. 1. 2022). -/
+theorem wklag_spaeter_beginn_schliesst_aus :
+    fristenEingehalten ⟨2026, 12, 30⟩ ⟨2022, 1, 31⟩ ⟨2023, 3, 1⟩ ⟨2024, 12, 1⟩ = some .nein ∧
+    abschlussInFrist ⟨2026, 12, 30⟩ ⟨2022, 1, 31⟩ ⟨2024, 12, 1⟩ = some .ja ∧
+    fristenEingehalten ⟨2026, 12, 30⟩ ⟨2022, 1, 31⟩ ⟨2023, 1, 31⟩ ⟨2024, 12, 1⟩ = some .ja ∧
+    fristenEingehalten ⟨2020, 1, 1⟩ ⟨2022, 1, 31⟩ ⟨2023, 1, 31⟩ ⟨2024, 12, 1⟩ = none := by decide
+
+/-- Ein rechtzeitiger Beginn hilft nicht, wenn der Abschluss sicher zu spät ist. -/
+example : fristenEingehalten ⟨2026, 12, 30⟩ ⟨2022, 1, 31⟩ ⟨2022, 3, 1⟩ ⟨2028, 1, 1⟩ = some .nein := by decide
 
 /-- Ein Beginn bis zum rechnerischen Fristtag ist immer rechtzeitig, ob ein freier Tag verschiebt oder nicht. -/
 theorem wklag_beginn_bis_fristtag (stichtag zusage beginn : Datum) (hf : Datum.le ⟨2021, 7, 28⟩ stichtag = true)
@@ -118,7 +139,8 @@ def umstellungsplanFrist : Datum :=
 
 /-- § 15 Abs 3 (Lesarten: nur Ansuchen vor dem 28. 7. 2021, nur nicht erledigte). `ja`: gilt als zurückgezogen; `nein`:
     nicht zurückgezogen; `offen`: die Frist läuft noch und es liegt kein Plan vor. `none` vor dem 28. 7. 2021, für Ansuchen
-    ab dem 28. 7. 2021 und für erledigte Ansuchen. -/
+    ab dem 28. 7. 2021 und für erledigte Ansuchen.
+    @key p15/abs3 -/
 def umstellungsplanRueckzug (eingereicht : Datum) (erledigt : Bool) (planVorgelegt : Option Datum) (stichtag : Datum) :
     Option Wertung :=
   if !Datum.le ⟨2021, 7, 28⟩ stichtag then none

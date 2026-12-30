@@ -3,6 +3,26 @@ import AustrianLawLean.Grundlagen.GrundverkehrFrist
 /-!
 # NÖ Sportgesetz: Bergführer aus anderen Staaten und Anerkennung von Berufsqualifikationen (§ 28 Abs 4 und 5, §§ 30a, 30b)
 
+@nicht-modelliert 20000652/p28@LNO40020086/abs1: in `NOeSportG.Befugnisse.bergfuehrer` gerechnet
+@nicht-modelliert 20000652/p28@LNO40020086/abs2: Prüfung nach Verordnung; die fachliche Befähigung ist Eingabe
+@nicht-modelliert 20000652/p28@LNO40020086/abs3: sinngemäße Geltung von § 15 Abs 4: nicht gerechnet, offen (siehe Bericht der Nacharbeit)
+@nicht-modelliert 20000652/p28@LNO40020086/abs5/satz1: schriftliche Meldung im Vorhinein: nicht gerechnet, offen (siehe Bericht der Nacharbeit); eine Rechtsfolge nennt das Gesetz nicht
+@nicht-modelliert 20000652/p30a@LNO40020089/abs1/satz2: Zuordnung der Ausbildungsniveaus zu Art 11 der Richtlinie, deren Text nicht gelesen ist
+@nicht-modelliert 20000652/p30a@LNO40020089/abs2/satz1: die Unterlagen sind Eingabe `unterlagenAbs2`
+@nicht-modelliert 20000652/p30a@LNO40020089/abs2/z1: Unterlage, in `anerkennung` als Sammeleingabe
+@nicht-modelliert 20000652/p30a@LNO40020089/abs2/z2: Unterlage, in `anerkennung` als Sammeleingabe
+@nicht-modelliert 20000652/p30a@LNO40020089/abs2/z3: Unterlage, in `anerkennung` als Sammeleingabe
+@nicht-modelliert 20000652/p30a@LNO40020089/abs2/z4: Unterlage, in `anerkennung` als Sammeleingabe
+@nicht-modelliert 20000652/p30a@LNO40020089/abs3: Ermessen der Behörde bei Zweifeln an der Echtheit
+@nicht-modelliert 20000652/p30a@LNO40020089/abs6/z2/satz2: Begriffsbestimmung der wesentlich verschiedenen Fächer: Wertung
+@nicht-modelliert 20000652/p30a@LNO40020089/abs7: Inhalt der Vorschreibung
+@nicht-modelliert 20000652/p30a@LNO40020089/abs8/satz2: Verhältnismäßigkeit: Wertung
+@nicht-modelliert 20000652/p30a@LNO40020089/abs8a: Begründungs- und Mitteilungspflicht der Behörde
+@nicht-modelliert 20000652/p30a@LNO40020089/abs9/satz1: Wahlrecht zwischen Lehrgang und Prüfung: nicht gerechnet, offen (siehe Bericht der Nacharbeit)
+@nicht-modelliert 20000652/p30a@LNO40020089/abs11: Sprachkenntnisse als Voraussetzung der Berufsausübung: nicht gerechnet, offen (siehe Bericht der Nacharbeit)
+@nicht-modelliert 20000652/p30b@LNO40020096/abs3: sinngemäße Geltung des § 30a: nicht gerechnet, offen (siehe Bericht der Nacharbeit)
+@nicht-modelliert 20000652/p30b@LNO40020096/abs4: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Berufsbezeichnung und Erkennbarkeit des Umfangs
+
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Niederösterreich, Stand 29. Dezember 2026 (Gesetzesnummer `20000652`). § 28 (`LNO40020086`), § 30a
@@ -60,10 +80,11 @@ Bestimmungen; VwGH 99/10/0155 betrifft § 28 Abs 2 in der Fassung LGBl. 5710-1.
 
 **Materialien:** Art 5 Abs 1 lit b der Richtlinie 2005/36/EG in der Fassung der Richtlinie 2013/55/EU (CELEX 32013L0055, Art 1 Z 6): ‚mindestens ein Jahr während der vorhergehenden zehn Jahre‘, ‚sofern der Beruf im Niederlassungsmitgliedstaat nicht reglementiert ist‘; die Bedingung ‚gilt nicht, wenn der Beruf oder die Ausbildung zu diesem Beruf reglementiert ist‘. Keine Entscheidung dazu gefunden (Abfragen zum NÖ Sportgesetz bei VwGH, LVwG, VfGH und OGH).
 
-**Modell:** folgt dem Wortlaut des Landesgesetzes. `bergfuehrerAuswaerts` gibt bei 18 Monaten ohne Reglementierung `nein`. Ein
-zweiter Unterschied: Ist nur der Beruf oder nur die Ausbildung reglementiert, verlangt das Landesgesetz (‚Beruf oder Ausbildung …
-nicht reglementiert‘) die Erfahrung, nach dem wiedergegebenen Richtlinientext entfällt sie; das Modell gibt dort bei 0 Monaten
-`nein`.
+**Modell:** `bergfuehrerAuswaerts` entscheidet den Vorrang nicht. Verlangt das Landesgesetz mehr als der wiedergegebene
+Richtlinientext, ist das Ergebnis `offen`: ohne Reglementierung bei 12 bis 23 Monaten, und bei nur einem reglementierten Teil (Beruf
+oder Ausbildung), wo die Richtlinie keine Erfahrung verlangt, bei unter 24 Monaten. Unter 12 Monaten ohne Reglementierung bleibt es
+beim `nein` des Landesgesetzes. Die Richtlinie zählt die Tätigkeit ‚in einem oder mehreren Mitgliedstaaten‘, das Landesgesetz die
+‚dort‘ ausgeübte; die Eingabe zählt die Monate am Niederlassungsort.
 
 ## Nicht modelliert
 
@@ -90,16 +111,23 @@ def ab2016 : Datum := ⟨2016, 6, 8⟩
 /-- § 28 Abs 4: Darf ein in einem anderen Staat niedergelassener Bergführer am `stichtag` vorübergehend und gelegentlich in
 Niederösterreich tätig sein? `niedergelassen`: rechtmäßig als Bergführer in einem Mitgliedstaat oder gleichgestellten Staat
 niedergelassen; `monateInZehnJahren`: Monate der Tätigkeit dort in den zehn Jahren davor. Die zwei Jahre sind verlangt, wenn der
-Beruf oder die Ausbildung nicht reglementiert ist. Zum Unionsrecht siehe Kopf, Spannungen. `none` bei mehr als 120 Monaten. -/
+Beruf oder die Ausbildung nicht reglementiert ist. Wo die Richtlinie 2005/36/EG (Art 5 Abs 1 lit b) weniger verlangt als das
+Landesgesetz (12 Monate ohne Reglementierung, keine Erfahrung bei reglementiertem Beruf oder reglementierter Ausbildung), ist das
+Ergebnis `offen` (Vorrang nicht entschieden, siehe Spannungen). `none` bei mehr als 120 Monaten.
+    @key 20000652/p28@LNO40020086/abs4 -/
 def bergfuehrerAuswaerts (stichtag : Datum) (niedergelassen berufReglementiert ausbildungReglementiert : Bool)
     (gelegentlich : Wertung) (monateInZehnJahren : Nat) : Option Wertung :=
   if 120 < monateInZehnJahren then none
   else if Datum.lt stichtag ab2016 then some offen
-  else some (und (und (ofBool niedergelassen)
-    (ofBool ((berufReglementiert && ausbildungReglementiert) || decide (24 ≤ monateInZehnJahren)))) gelegentlich)
+  else
+    let landesgesetz := (berufReglementiert && ausbildungReglementiert) || decide (24 ≤ monateInZehnJahren)
+    let richtlinie := berufReglementiert || ausbildungReglementiert || decide (12 ≤ monateInZehnJahren)
+    let erfahrung : Wertung := if landesgesetz then ja else if richtlinie then offen else nein
+    some (und (und (ofBool niedergelassen) erfahrung) gelegentlich)
 
 /-- § 28 Abs 5: die Nachweise, die der erstmaligen Meldung anzuschließen sind; Nummern der Ziffern. Z 4 (Berufserfahrung) nur, wenn
-der Beruf am Niederlassungsort nicht reglementiert ist. -/
+der Beruf am Niederlassungsort nicht reglementiert ist.
+    @key 20000652/p28@LNO40020086/abs5/satz2 @key 20000652/p28@LNO40020086/abs5/z1 @key 20000652/p28@LNO40020086/abs5/z2 @key 20000652/p28@LNO40020086/abs5/z3 @key 20000652/p28@LNO40020086/abs5/z4 -/
 def meldungsNachweise (reglementiert : Bool) : List Nat :=
   if reglementiert then [1, 2, 3] else [1, 2, 3, 4]
 
@@ -117,7 +145,8 @@ inductive Angehoerigkeit where
   | drittstaatSonst
   deriving DecidableEq, Repr
 
-/-- § 30a Abs 1 (Schlussteil): Gehört die Person zum Kreis der Z 1 bis 4? -/
+/-- § 30a Abs 1 (Schlussteil): Gehört die Person zum Kreis der Z 1 bis 4?
+    @key 20000652/p30a@LNO40020089/abs1/satz3 @key 20000652/p30a@LNO40020089/abs1/z1 @key 20000652/p30a@LNO40020089/abs1/z2 @key 20000652/p30a@LNO40020089/abs1/z3 @key 20000652/p30a@LNO40020089/abs1/z4 -/
 def imAnwendungsbereich : Angehoerigkeit → Bool
   | .drittstaatSonst => false
   | _ => true
@@ -133,7 +162,8 @@ inductive Ausgleich where
 
 /-- § 30a Abs 6 und 8: Darf ein Anpassungslehrgang oder eine Eignungsprüfung vorgeschrieben werden? `faecherUnterschied` (Z 1),
 `umfangUnterschied` (Z 2: der Beruf im Herkunftsstaat umfasst nicht alle Tätigkeiten, und der Unterschied liegt in wesentlich
-anderen Fächern). -/
+anderen Fächern).
+    @key 20000652/p30a@LNO40020089/abs6/z1 @key 20000652/p30a@LNO40020089/abs6/z2/satz1 @key 20000652/p30a@LNO40020089/abs8/satz1 -/
 def massnahmeZulaessig (faecherUnterschied umfangUnterschied : Wertung) (ausgleich : Ausgleich) : Wertung :=
   match ausgleich with
   | .voll => nein
@@ -142,7 +172,8 @@ def massnahmeZulaessig (faecherUnterschied umfangUnterschied : Wertung) (ausglei
   | .keiner => oder faecherUnterschied umfangUnterschied
 
 /-- § 30a Abs 6: Ein Anpassungslehrgang darf höchstens ein Jahr dauern (letzter zulässiger Tag: der Jahrestag des Beginns,
-Lesart). `none`, wenn das Ende vor dem Beginn oder der Beginn vor dem 8. Juni 2016 liegt. -/
+Lesart). `none`, wenn das Ende vor dem Beginn oder der Beginn vor dem 8. Juni 2016 liegt.
+    @key 20000652/p30a@LNO40020089/abs6/satz1 -/
 def lehrgangsdauerZulaessig (beginn ende : Datum) : Option Bool :=
   if Datum.lt beginn ab2016 || Datum.lt ende beginn then none
   else some (Datum.le ende (Datum.plusJahre beginn 1))
@@ -160,7 +191,8 @@ inductive Anerkennung where
 
 /-- § 30a Abs 1, 6, 8 und 10: Bescheid über die Gestattung. `andereLandAnerkannt` (Abs 10), `nachweise`: Ausbildungsnachweise nach
 Art. 13 der Richtlinie, `unterlagenAbs2`: die weiteren Unterlagen nach Abs 2 liegen vor oder ihre Vorlage entfällt nach § 31a
-(fehlen sie, nennt das Gesetz keine Rechtsfolge: `offen`), `massnahme`: das Ergebnis von `massnahmeZulaessig`. Vor dem 8. Juni 2016 `offen`. -/
+(fehlen sie, nennt das Gesetz keine Rechtsfolge: `offen`), `massnahme`: das Ergebnis von `massnahmeZulaessig`. Vor dem 8. Juni 2016 `offen`.
+    @key 20000652/p30a@LNO40020089/abs1/satz1 @key 20000652/p30a@LNO40020089/abs10 -/
 def anerkennung (stichtag : Datum) (person : Angehoerigkeit) (andereLandAnerkannt nachweise unterlagenAbs2 massnahme : Wertung) :
     Anerkennung :=
   if Datum.lt stichtag ab2016 then .offen
@@ -177,23 +209,27 @@ def anerkennung (stichtag : Datum) (person : Angehoerigkeit) (andereLandAnerkann
     if andereLandAnerkannt = Wertung.offen ∧ basis ≠ .gestatten then .offen else basis
 
 /-- § 30a Abs 2 (Schlussteil): Ist ein Nachweis der körperlichen Eignung oder der Vertrauenswürdigkeit bei der Vorlage nicht älter
-als drei Monate? `none`, wenn die Vorlage vor der Ausstellung liegt. -/
+als drei Monate? `none`, wenn die Vorlage vor der Ausstellung liegt.
+    @key 20000652/p30a@LNO40020089/abs2/s1 -/
 def nachweisJungGenug (ausgestellt vorlage : Datum) : Option Bool :=
   if Datum.lt vorlage ausgestellt || Datum.lt vorlage ab2016 then none
   else some (Datum.le vorlage (Datum.plusMonate ausgestellt 3))
 
-/-- § 30a Abs 4: Läuft am Tag `tag` noch die Monatsfrist für die Empfangsbestätigung? -/
+/-- § 30a Abs 4: Läuft am Tag `tag` noch die Monatsfrist für die Empfangsbestätigung?
+    @key 20000652/p30a@LNO40020089/abs4 -/
 def bestaetigungsfristOffen (eingang tag : Datum) : Wertung :=
   if Datum.lt eingang ab2016 then Wertung.offen
   else behoerdenfrist eingang (Datum.plusMonate eingang 1) tag
 
-/-- § 30a Abs 5: Läuft am Tag `tag` noch die Entscheidungsfrist von vier Monaten? -/
+/-- § 30a Abs 5: Läuft am Tag `tag` noch die Entscheidungsfrist von vier Monaten?
+    @key 20000652/p30a@LNO40020089/abs5 -/
 def entscheidungsfristOffen (eingang tag : Datum) : Wertung :=
   if Datum.lt eingang ab2016 then Wertung.offen
   else behoerdenfrist eingang (Datum.plusMonate eingang 4) tag
 
 /-- § 30a Abs 9 Satz 2: Liegt der angebotene Prüfungstermin `tag` noch innerhalb von sechs Monaten nach der Entscheidung, eine
-Eignungsprüfung aufzuerlegen? -/
+Eignungsprüfung aufzuerlegen?
+    @key 20000652/p30a@LNO40020089/abs9/satz2 -/
 def pruefungsterminRechtzeitig (entscheidung tag : Datum) : Wertung :=
   if Datum.lt entscheidung ab2016 then Wertung.offen
   else behoerdenfrist entscheidung (Datum.plusMonate entscheidung 6) tag
@@ -201,7 +237,8 @@ def pruefungsterminRechtzeitig (entscheidung tag : Datum) : Wertung :=
 /-- § 30b Abs 1 und 2: Ist eine Ausbildung für einen partiellen Berufszugang anzuerkennen? `imStaat`: in einem EU- oder
 EWR-Staat oder der Schweiz; Z 1 `voraussetzungenDort`, Z 2 `unterschiedZuGross`, Z 3 `trennbar`; `zwingendeGruende` nach Abs 2.
 Vor dem 8. Juni 2016 `offen`. Für `person` außerhalb des Kreises des § 30a Abs 1 höchstens `offen` (§ 30b Abs 3 wendet § 30a
-sinngemäß an). -/
+sinngemäß an).
+    @key 20000652/p30b@LNO40020096/abs1 @key 20000652/p30b@LNO40020096/abs2 -/
 def partiellerZugang (stichtag : Datum) (person : Angehoerigkeit) (imStaat : Bool)
     (voraussetzungenDort unterschiedZuGross trennbar zwingendeGruende : Wertung) : Wertung :=
   if Datum.lt stichtag ab2016 then Wertung.offen
@@ -244,10 +281,22 @@ theorem reglementiert_ohne_erfahrung (s : Datum) (n : Bool) (g : Wertung) (m : N
 /-! ## Beispiele -/
 
 example : bergfuehrerAuswaerts ⟨2026, 7, 1⟩ true false false ja 24 = some ja := by decide
-example : bergfuehrerAuswaerts ⟨2026, 7, 1⟩ true false false ja 23 = some nein := by decide
+/-- Ohne Reglementierung: unter einem Jahr `nein`, von 12 bis 23 Monaten `offen` (Richtlinie), ab zwei Jahren `ja`. -/
+theorem bergfuehrer_richtlinie_grenzen :
+    bergfuehrerAuswaerts ⟨2026, 7, 1⟩ true false false ja 11 = some nein ∧
+    bergfuehrerAuswaerts ⟨2026, 7, 1⟩ true false false ja 12 = some offen ∧
+    bergfuehrerAuswaerts ⟨2026, 7, 1⟩ true false false ja 23 = some offen ∧
+    bergfuehrerAuswaerts ⟨2026, 7, 1⟩ true false false ja 24 = some ja := by decide
+
+/-- Nur der Beruf oder nur die Ausbildung reglementiert: die Richtlinie verlangt keine Erfahrung, das Gesetz schon: `offen`. -/
+theorem bergfuehrer_ein_teil_reglementiert_offen :
+    bergfuehrerAuswaerts ⟨2026, 7, 1⟩ true true false ja 0 = some offen ∧
+    bergfuehrerAuswaerts ⟨2026, 7, 1⟩ true false true ja 23 = some offen := by decide
+
+example : bergfuehrerAuswaerts ab2016 true true true ja 30 = some ja := by decide
 example : bergfuehrerAuswaerts ⟨2026, 7, 1⟩ true true true ja 0 = some ja := by decide
-/-- Beruf reglementiert, Ausbildung nicht: die zwei Jahre gelten (Wortlaut „oder“). -/
-example : bergfuehrerAuswaerts ⟨2026, 7, 1⟩ true true false ja 0 = some nein := by decide
+/-- Ein feststehender Mangel (nicht gelegentlich) schlägt die offene Richtlinienfrage. -/
+example : bergfuehrerAuswaerts ⟨2026, 7, 1⟩ true false false nein 18 = some nein := by decide
 example : bergfuehrerAuswaerts ⟨2026, 7, 1⟩ false true true ja 120 = some nein := by decide
 example : bergfuehrerAuswaerts ⟨2026, 7, 1⟩ true true true offen 0 = some offen := by decide
 example : bergfuehrerAuswaerts ⟨2016, 6, 7⟩ true true true ja 0 = some offen := by decide

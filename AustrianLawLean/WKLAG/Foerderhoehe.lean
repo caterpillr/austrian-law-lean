@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Wärme- und Kälteleitungsausbaugesetz: Höchstgrenzen der Förderung (§ 5 Abs 2 und 5, § 6 Abs 2)
 
-Fassung: RIS, Gesetzesnummer 20005917, geltende Fassung am 30. Dezember 2026. § 5 `NOR40164167` und § 6 `NOR40164168`,
+Fassung: RIS, Gesetzesnummer `20005917`, geltende Fassung am 30. Dezember 2026. § 5 `NOR40164167` und § 6 `NOR40164168`,
 jeweils seit 12. 8. 2014. Die Fassung von 2009 bis 11. 8. 2014 ist nicht gelesen.
 
 Zitate:
@@ -62,13 +62,22 @@ Infrastruktur, Abwärme oder Geothermie.
   oben; die Einstufung „besonders belastet“ und der Beitrag zur Luftreinhaltung sind Wertungen außerhalb des Moduls.
 * § 6 Abs 3 (kumulierte Förderung je Teil eines Projekts aus Fernwärmeausbau, Infrastruktur und Leitung): `eingehalten` prüft
   einen Betrag mit einer Leistung; die Summe über mehrere Teile wird nicht geprüft.
-* § 5 Abs 4 Satz 1 (Kürzung, wenn andere Förderungen die Grenzen überschreiten): Die Kürzung ist eine Rechenregel mit den
-  Fremdförderungen als Eingabe; das Modell rechnet sie nicht. Der Ausschluss der Kürzung für Infrastruktur (§ 5 Abs 4 Satz 2)
-  steht nicht im Modell.
+* § 5 Abs 4 Satz 2 und 3 (Kürzung wegen anderer Förderungen): `gekuerzteFoerderung` rechnet mit den Fremdförderungen und der Grenze als
+  Eingaben; welche Grenze überschritten ist, bestimmt das Modul nicht.
 * § 6 Abs 4 und 5 (Berechnung der Investitionsmehrkosten): Die Alternativkosten und die Einsparungen sind Eingaben.
 * § 6 Abs 2 Z 1 (Höhe „50 vH der Mehrkosten“ oder „35 vH der gesamten Kosten“ je nach Alternativen): Das Modell kennt keine
   exakte Höhe, nur die Obergrenzen; ob „keine Alternativen bestehen“, ist eine Wertung.
 * § 7 Abs 1 (60 Millionen Euro jährlich aus Bundesmitteln): Budgetrahmen ohne Rechtsanspruch (§ 8 Abs 1).
+
+@nicht-modelliert p5/abs1: Form (einmaliger Zuschuss nach Abschluss, Akontierung bei Sicherheiten) ist Auszahlungsweise ohne Betragsregel
+@nicht-modelliert p5/abs2/satz2: Verweis auf das Gemeinschaftsrecht, dessen Höchstausmaß das Modell nicht kennt
+@nicht-modelliert p5/abs3: nicht gerechnet, offen (siehe Bericht der Nacharbeit): förderfähige Kosten, samt den Bedingungen für immaterielle Werte
+@nicht-modelliert p6/abs1: Gegenstände der Förderung; welche Projektart vorliegt, ist Eingabe (Schalter `fernkaelte`, `sanierung`)
+@nicht-modelliert p6/abs2/z5/satz2: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Alternativen bei Fernkälte im Sanierungsgebiet außer Betracht
+@nicht-modelliert p6/abs3: nicht gerechnet, offen (siehe Bericht der Nacharbeit): getrennte Förderung je Teil eines Projekts
+@nicht-modelliert p6/abs4: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Ermittlung der Mehrkosten; die Mehrkosten sind Eingabe
+@nicht-modelliert p6/abs5: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Abzug der Einsparungen und Erlöse über fünf Jahre
+@nicht-modelliert p6/abs6: nicht gerechnet, offen (siehe Bericht der Nacharbeit): förderfähige Investitionskosten
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -94,7 +103,8 @@ def leistungsGrenze (foerderungCent kW : Nat) : Bool :=
   foerderungCent ≤ 20000 * kW
 
 /-- Die Höchstgrenzen eines Projekts: beide Prozentgrenzen des § 5 Abs 2 und, außer bei Fernkälte (§ 6 Abs 2 Z 5), die
-    Leistungsgrenze. -/
+    Leistungsgrenze.
+    @key p5/abs2/satz1 @key p6/abs2/z2 @key p6/abs2/z3 @key p6/abs2/z4 @key p6/abs2/z5/satz1 -/
 def eingehalten (foerderungCent gesamtCent mehrkostenCent kW : Nat) (fernkaelte : Bool) : Bool :=
   hoechstens35Gesamt foerderungCent gesamtCent && hoechstens50Mehrkosten foerderungCent mehrkostenCent &&
     (fernkaelte || leistungsGrenze foerderungCent kW)
@@ -102,7 +112,8 @@ def eingehalten (foerderungCent gesamtCent mehrkostenCent kW : Nat) (fernkaelte 
 /-- Die Höchstgrenzen mit dem Sanierungsschalter. `sanierung` nur für Fernwärme- oder Fernkälteausbauprojekte nach § 6 Abs 2
     Z 1 in einem Sanierungsgebiet, nicht für Infrastruktur, Abwärme oder Geothermie. Ohne Schalter gilt `eingehalten`
     (`ja`/`nein`). Mit Schalter: `nein` bei verletzter Leistungsgrenze (außer Fernkälte) oder über 50 vH der Gesamtkosten;
-    `ja` bis 35 vH der Gesamtkosten, wenn auch 50 vH der Mehrkosten halten; sonst `offen`. -/
+    `ja` bis 35 vH der Gesamtkosten, wenn auch 50 vH der Mehrkosten halten; sonst `offen`.
+    @key p5/abs4/satz1 @key p6/abs2/satz1 @key p6/abs2/z1 -/
 def hoechstgrenzenW (sanierung : Bool) (foerderungCent gesamtCent mehrkostenCent kW : Nat) (fernkaelte : Bool) :
     Wertung :=
   if !sanierung then
@@ -128,7 +139,27 @@ def hoechstgrenzenAm (stichtag : Datum) (sanierung : Bool) (foerderungCent gesam
   if Datum.le ⟨2014, 8, 12⟩ stichtag then some (hoechstgrenzenW sanierung foerderungCent gesamtCent mehrkostenCent kW fernkaelte)
   else none
 
-/-- § 5 Abs 5: die jährliche Summe der Förderungen je Bundesland, höchstens 24 Millionen Euro (2 400 000 000 Cent). -/
+/-- § 5 Abs 4 Satz 2 und 3: Überschreiten andere Förderungen zusammen mit dieser die Grenze, wird die Förderung nach diesem
+    Gesetz um so viel reduziert, dass die Grenze eingehalten ist (nicht unter 0); bei Infrastrukturanlagen und -projekten wird nicht
+    reduziert. Ergebnis ist die Förderung nach diesem Gesetz in Cent. Vor dem 12. 8. 2014 `none`.
+    @key p5/abs4/satz2 @key p5/abs4/satz3 -/
+def gekuerzteFoerderung (stichtag : Datum) (infrastruktur : Bool) (andereCent bundCent grenzeCent : Nat) : Option Nat :=
+  if Datum.le ⟨2014, 8, 12⟩ stichtag then
+    some (if infrastruktur then bundCent else min bundCent (grenzeCent - andereCent))
+  else none
+
+/-- Die Kürzung: genau bis zur Grenze, nie unter 0, nicht für Infrastruktur. -/
+theorem wklag_kuerzung_beispiele :
+    gekuerzteFoerderung ⟨2026, 1, 1⟩ false 300 500 700 = some 400 ∧
+    gekuerzteFoerderung ⟨2026, 1, 1⟩ false 800 500 700 = some 0 ∧
+    gekuerzteFoerderung ⟨2026, 1, 1⟩ false 100 500 700 = some 500 ∧
+    gekuerzteFoerderung ⟨2026, 1, 1⟩ true 800 500 700 = some 500 ∧
+    gekuerzteFoerderung ⟨2014, 8, 11⟩ false 300 500 700 = none := by decide
+
+example : gekuerzteFoerderung ⟨2014, 8, 12⟩ false 300 500 700 = some 400 := by decide
+
+/-- § 5 Abs 5: die jährliche Summe der Förderungen je Bundesland, höchstens 24 Millionen Euro (2 400 000 000 Cent).
+    @key p5/abs5 -/
 def landGrenzeOk (summeCent : Nat) : Bool :=
   summeCent ≤ 2400000000
 

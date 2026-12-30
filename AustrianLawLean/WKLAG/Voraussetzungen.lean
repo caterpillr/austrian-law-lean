@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Wärme- und Kälteleitungsausbaugesetz: Beginn, Kälteprojekte, Kumulierung, Antragsstichtag (§ 2 Abs 1, § 4 Abs 3 und 4, § 15 Abs 4)
 
-Fassung: RIS, Gesetzesnummer 20005917, geltende Fassung am 30. Dezember 2026. § 2 `NOR40164164` (seit 12. 8. 2014),
+Fassung: RIS, Gesetzesnummer `20005917`, geltende Fassung am 30. Dezember 2026. § 2 `NOR40164164` (seit 12. 8. 2014),
 § 4 `NOR40236545` (seit 28. 7. 2021), § 13 `NOR40236552` (seit 28. 7. 2021), § 15 `NOR40236554` (seit 28. 7. 2021). Die Fassungen davor sind nicht gelesen.
 
 Zitate:
@@ -65,7 +65,8 @@ das Ansuchen entschieden wird (Eingabe `stichtag`).
 * § 4 Abs 1 und 1a (finanzielle Sicherung; Umstellungsplan mit Dekarbonisierungspfad, 1,5 vH jährlich, 60 vH bis 2030,
   80 vH bis 2035): Ziele und Plan sind Wertungen und Inhalte des Antrags; keine Rechnung im Modell.
 * § 4 Abs 2 (Gemeinschaftsrahmen, energieeffiziente Fernwärme, Endverbraucher): Die Kriterien verweisen auf den Gemeinschaftsrahmen
-  und die Entscheidung 2007/74/EG und bleiben außerhalb des Moduls.
+  und die Entscheidung 2007/74/EG und bleiben außerhalb des Moduls; gerechnet ist nur der Schlussteil (anteilige Förderung,
+  `anteiligeFoerderung`, mit den konformen Kilowattstunden als Eingabe).
 * § 4 Abs 5 (Verordnung über Fernwärmeanschlussgebiete): Eine Verordnung, die das Modell nicht kennt.
 * § 15 Abs 1 (Umweltförderungsgesetz 2007 bis 2008: Übergang): Fristen von zwei Monaten nach einem Inkrafttreten, dessen Datum
   im Gesetz nicht steht (§ 15 Abs 2: Entscheidung der Kommission).
@@ -75,6 +76,25 @@ das Ansuchen entschieden wird (Eingabe `stichtag`).
   Verfahrensnachweis; § 1 Abs 2 (Ausbau „nur dann zu fördern, wenn“ die Erzeugung nachweislich zu wenig ...) ist eine
   notwendige Bedingung, die als Eingabe zu führen wäre und hier fehlt.
 * § 15 Abs 5 (Dotierung für Ansuchen bis 31. 12. 2020): Verwaltungspflicht des Ministeriums, keine Rechtsfolge für einen Antragsteller.
+
+@nicht-modelliert p4/abs1: finanzielle Sicherung der Durchführbarkeit: Wertung
+@nicht-modelliert p4/abs1a: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Umstellungsplan mit Zielwerten 2030 und 2035
+@nicht-modelliert p4/abs2/satz1: Eingang der Aufzählung
+@nicht-modelliert p4/abs2/z1: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Endverbraucher und Gemeinschaftsrahmen
+@nicht-modelliert p4/abs2/z2: Infrastrukturprojekt außerhalb des Gemeinschaftsrahmens: Tatsache, nicht gerechnet
+@nicht-modelliert p4/abs2/z3: Kriterien energieeffizienter Fernwärme verweisen auf EU-Recht
+@nicht-modelliert p4/abs5: Verordnungsermächtigung; die Verordnung ist nicht gelesen
+@nicht-modelliert p4/abs6: Nachweis der Primärenergie- und CO2-Einsparung im Verfahren
+@nicht-modelliert p13/abs1: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Anspruch erst mit Fördervertrag
+@nicht-modelliert p13/abs2/satz1: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Rückzahlung samt 5 vH Zinsen über dem Leitzins
+@nicht-modelliert p13/abs2/z1: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Täuschung
+@nicht-modelliert p13/abs2/z2: nicht gerechnet, offen (siehe Bericht der Nacharbeit): nicht rechtzeitige Durchführung aus Verschulden
+@nicht-modelliert p13/abs2/z3: nicht gerechnet, offen (siehe Bericht der Nacharbeit): unterlassene Anzeige
+@nicht-modelliert p13/abs2/z4: nicht gerechnet, offen (siehe Bericht der Nacharbeit): widmungswidrige Verwendung, Auflagen, Mahnung
+@nicht-modelliert p13/abs3: schriftliche Verständigung mit Gründen: Verfahrenspflicht der Abwicklungsstelle
+@nicht-modelliert p15/abs1: Übergang vom Umweltförderungsgesetz mit einer Zweimonatsfrist ab einem Inkrafttreten, dessen Tag das Gesetz nicht nennt
+@nicht-modelliert p15/abs2: Inkrafttreten nach Entscheidung der Kommission
+@nicht-modelliert p15/abs5: Pflicht zur Bereitstellung der Mittel an das Ministerium, Frist längst abgelaufen
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -86,38 +106,61 @@ namespace AustrianLawLean.WKLAG.Voraussetzungen
 open AustrianLawLean.Grundlagen
 
 /-- § 2 Abs 1: der Beginn der Verwirklichung liegt nach dem 1. Jänner 2008 (der Tag selbst zählt nicht). Fassung seit
-    12. 8. 2014: davor `none`. -/
+    12. 8. 2014: davor `none`.
+    @key p2/abs1 -/
 def beginnFoerderfaehig (stichtag beginn : Datum) : Option Bool :=
   if Datum.le ⟨2014, 8, 12⟩ stichtag then some (Datum.lt ⟨2008, 1, 1⟩ beginn) else none
 
 /-- § 2 Abs 1 und 2: anwendbar ist das Gesetz auf Investitionen, mit deren Verwirklichung nach dem 1. Jänner 2008 begonnen
     wurde, außer bei innerbetrieblicher Abwärmenutzung und bei Projekten, die im Rahmen des Umweltförderungsgesetzes
-    gefördert werden. Beide Umstände sind Eingaben. Davor (Fassung) `none`. -/
+    gefördert werden. Beide Umstände sind Eingaben. Davor (Fassung) `none`.
+    @key p2/abs2 -/
 def anwendbar (stichtag beginn : Datum) (innerbetrieblicheAbwaerme umweltfoerderung : Bool) : Option Bool :=
   (beginnFoerderfaehig stichtag beginn).map (fun b => b && !innerbetrieblicheAbwaerme && !umweltfoerderung)
 
 /-- § 13 Abs 2 Z 5: Ist für ein Fernwärmeausbauprojekt eine andere Förderung durch den Bund gewährt worden (`andereBundesfoerderung`),
     ist die Rückzahlung samt Zinsen auszubedingen, außer die andere Förderung betrifft Heizwerke, Heizkraftwerke oder
     Leitungsinvestitionen auf Basis Biomasse (`biomasse`). `some false` sagt nur, dass Z 5 nicht greift (nicht Z 1 bis 4).
-    Fassung seit 28. 7. 2021: davor `none`. -/
+    Fassung seit 28. 7. 2021: davor `none`.
+    @key p13/abs2/z5 -/
 def wklagRueckzahlungBundesfoerderung (stichtag : Datum) (andereBundesfoerderung biomasse : Bool) : Option Bool :=
   if Datum.le ⟨2021, 7, 28⟩ stichtag then some (andereBundesfoerderung && !biomasse) else none
 
 /-- § 4 Abs 3: Kälteprojekte sind nicht förderfähig, wenn mehr als 50 vH der Kältearbeit durch Kompressoren erzeugt werden
-    (100 · Kompressorarbeit ≤ 50 · Gesamtkältearbeit ist zulässig). Fassung seit 28. 7. 2021: davor `none`. -/
+    (100 · Kompressorarbeit ≤ 50 · Gesamtkältearbeit ist zulässig). Fassung seit 28. 7. 2021: davor `none`.
+    @key p4/abs3 -/
 def kompressorAnteilOk (stichtag : Datum) (kompressorKWh gesamtKWh : Nat) : Option Bool :=
   if Datum.le ⟨2021, 7, 28⟩ stichtag then some (100 * kompressorKWh ≤ 50 * gesamtKWh) else none
 
 /-- § 4 Abs 4: die Fördergrenzen werden durch alle Förderungen zusammen nicht überschritten. Für Infrastrukturanlagen und
     -projekte gilt das nicht (`infrastruktur`). Fassung seit 28. 7. 2021: davor `none`.
-    `some true` sagt nichts über die Rückzahlung nach § 13 Abs 2 Z 5 (`wklagRueckzahlungBundesfoerderung`). -/
+    `some true` sagt nichts über die Rückzahlung nach § 13 Abs 2 Z 5 (`wklagRueckzahlungBundesfoerderung`).
+    @key p4/abs4 -/
 def kumulierungOk (stichtag : Datum) (infrastruktur : Bool) (andereCent bundCent grenzeCent : Nat) : Option Bool :=
   if Datum.le ⟨2021, 7, 28⟩ stichtag then some (infrastruktur || andereCent + bundCent ≤ grenzeCent) else none
 
 /-- § 15 Abs 4: Ansuchen, die nach dem 31. 12. 2020 eingereicht wurden, bekommen keine Fördermittel. `some false` heißt
-    „keine Mittel“; für Ansuchen bis 31. 12. 2020 steht die Regel nicht entgegen (`some true`). Fassung seit 28. 7. 2021. -/
+    „keine Mittel“; für Ansuchen bis 31. 12. 2020 steht die Regel nicht entgegen (`some true`). Fassung seit 28. 7. 2021.
+    @key p15/abs4 -/
 def mittelFuerAnsuchen (stichtag eingereicht : Datum) : Option Bool :=
   if Datum.le ⟨2021, 7, 28⟩ stichtag then some (Datum.le eingereicht ⟨2020, 12, 31⟩) else none
+
+/-- § 4 Abs 2 Schlussteil: Entsprechen nicht alle Erzeugungsanlagen dem Erfordernis der Z 1 lit b, wird die Förderung nur in dem
+    Ausmaß gewährt, das dem Anteil der Jahreserzeugung der entsprechenden Anlagen (`konformKWh`) an der Jahreserzeugung
+    (`gesamtKWh`) entspricht. `none`: unmögliche Eingabe, kein ganzer Cent (Rundung nicht geregelt) oder vor dem 28. 7. 2021.
+    @key p4/abs2/s1 -/
+def anteiligeFoerderung (stichtag : Datum) (foerderungCent konformKWh gesamtKWh : Nat) : Option Nat :=
+  if !Datum.le ⟨2021, 7, 28⟩ stichtag || gesamtKWh == 0 || decide (gesamtKWh < konformKWh)
+      || (foerderungCent * konformKWh) % gesamtKWh != 0 then none
+  else some (foerderungCent * konformKWh / gesamtKWh)
+
+/-- Die Hälfte der Erzeugung entspricht: die Hälfte der Förderung; alle entsprechen: alles. -/
+theorem wklag_anteilige_foerderung :
+    anteiligeFoerderung ⟨2026, 1, 1⟩ 1000 1 2 = some 500 ∧ anteiligeFoerderung ⟨2026, 1, 1⟩ 1000 2 2 = some 1000 ∧
+    anteiligeFoerderung ⟨2026, 1, 1⟩ 1000 1 3 = none ∧ anteiligeFoerderung ⟨2026, 1, 1⟩ 1000 3 2 = none ∧
+    anteiligeFoerderung ⟨2026, 1, 1⟩ 1000 0 0 = none ∧ anteiligeFoerderung ⟨2021, 7, 27⟩ 1000 1 2 = none := by decide
+
+example : (anteiligeFoerderung ⟨2021, 7, 28⟩ 1000 1 2).isSome = true := by decide
 
 /-- § 4 Abs 4 Satz 2: Für Infrastrukturanlagen und -projekte gibt es keine Zusammenrechnung, bei keinem Betrag. -/
 theorem wklag_infrastruktur_keine_zusammenrechnung (andere bund grenze : Nat) :

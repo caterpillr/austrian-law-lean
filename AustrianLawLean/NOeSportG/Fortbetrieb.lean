@@ -4,10 +4,41 @@ import AustrianLawLean.Grundlagen.GrundverkehrFrist
 /-!
 # NÖ Sportgesetz: Schischule im laufenden Betrieb, Vertretung, Fortbetrieb und Entziehung (§§ 16 bis 22)
 
+@nicht-modelliert 20000652/p16@LNO40005849/abs1: Bestimmung des Schischulgebiets durch die Behörde nach Ermessen
+@nicht-modelliert 20000652/p22@LNO40005855/abs1: Organisationsnorm
+@nicht-modelliert 20000652/p22@LNO40005855/abs2: Organisationsnorm
+@nicht-modelliert 20000652/p22@LNO40005855/abs3: Sitz des Verbands
+@nicht-modelliert 20000652/p22@LNO40005855/abs5: freiwillige Mitgliedschaft auf Antrag: nicht gerechnet, offen (siehe Bericht der Nacharbeit)
+@nicht-modelliert 20000652/p22@LNO40005855/abs6: Pflichtbeitrag, Höhe nicht im Gesetz
+@nicht-modelliert 20000652/p17@LNO40005850/abs1/satz1: Schriftform
+@nicht-modelliert 20000652/p17@LNO40005850/abs1/satz3: Beilagen der Gesellschaften: nicht gerechnet, offen (siehe Bericht der Nacharbeit)
+@nicht-modelliert 20000652/p17@LNO40005850/abs1/lita: Beilage
+@nicht-modelliert 20000652/p17@LNO40005850/abs1/litb: Beilage
+@nicht-modelliert 20000652/p17@LNO40005850/abs1/litc: Beilage
+@nicht-modelliert 20000652/p17@LNO40005850/abs2/satz2: Information der Kammer und des Verbands
+@nicht-modelliert 20000652/p17@LNO40005850/abs3: Form und Inhalt des Bescheids
+@nicht-modelliert 20000652/p17@LNO40005850/abs4: Übermittlung und Verlautbarung
+@nicht-modelliert 20000652/p18@LNO40005851/abs2: Befähigung der beschäftigten Schilehrer: nicht gerechnet, offen (siehe Bericht der Nacharbeit)
+@nicht-modelliert 20000652/p18@LNO40005851/abs3: Leitungs- und Fortbildungspflicht ohne eigene Rechtsfolge hier
+@nicht-modelliert 20000652/p18@LNO40005851/abs4: Auskunftspflicht
+@nicht-modelliert 20000652/p19@LNO40005852/t1/satz2: Anzeige der Vertretung: nicht gerechnet, offen (siehe Bericht der Nacharbeit)
+@nicht-modelliert 20000652/p20@LNO40005853/abs1/satz2: gemeinschaftliche Ausübung mehrerer Berechtigter: nicht gerechnet, offen (siehe Bericht der Nacharbeit)
+@nicht-modelliert 20000652/p20@LNO40005853/abs3/satz1: Verweis auf §§ 41 bis 43 GewO 1994, nicht gelesen
+@nicht-modelliert 20000652/p21@LNO40005854/abs1: Zurücklegung jederzeit, samt Anzeige: nicht gerechnet, offen (siehe Bericht der Nacharbeit)
+@nicht-modelliert 20000652/p21@LNO40005854/abs3: Anhörungsrechte
+@nicht-modelliert 20000652/p21@LNO40005854/abs4: Erlöschen juristischer Personen: nicht gerechnet, offen (siehe Bericht der Nacharbeit)
+@nicht-modelliert 20000652/p21@LNO40005854/abs5: Mitteilungspflicht
+@nicht-modelliert 20000652/p32@LNO40027969/z1: anderes Thema (§§ 12, 18 Abs 2, Schiunterricht, Bergführer), hier nur der Strafrahmen
+@nicht-modelliert 20000652/p32@LNO40027969/z2: anderes Thema (§§ 12, 18 Abs 2, Schiunterricht, Bergführer), hier nur der Strafrahmen
+@nicht-modelliert 20000652/p32@LNO40027969/z3: Tatbestand der Übertretung; ob er vorliegt, ist Tatsache
+@nicht-modelliert 20000652/p32@LNO40027969/z4: Tatbestand der Übertretung; ob er vorliegt, ist Tatsache
+@nicht-modelliert 20000652/p32@LNO40027969/z5: anderes Thema (§§ 12, 18 Abs 2, Schiunterricht, Bergführer), hier nur der Strafrahmen
+@nicht-modelliert 20000652/p32@LNO40027969/z6: anderes Thema (§§ 12, 18 Abs 2, Schiunterricht, Bergführer), hier nur der Strafrahmen
+
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Niederösterreich, Stand 29. Dezember 2026 (Gesetzesnummer `20000652`). § 16 (`LNO40005849`), § 22 (`LNO40005855`), § 17 (`LNO40005850`), § 18
-(`LNO40005851`), § 19 (`LNO40005852`), § 20 (`LNO40005853`) und § 21 (`LNO40005854`) gelten seit 1. Jänner 2015 in diesem Wortlaut.
+(`LNO40005851`), § 19 (`LNO40005852`), § 20 (`LNO40005853`) und § 21 (`LNO40005854`), dazu die Strafbestimmung § 32 (`LNO40027969`); §§ 16 bis 21 gelten seit 1. Jänner 2015 in diesem Wortlaut.
 
 Zitate (wörtlich):
 * **§ 17 Abs 1**: „Die zum Nachweis der Verlässlichkeit und der körperlichen und gesundheitlichen Eignung beizubringenden Unterlagen
@@ -31,6 +62,8 @@ Zitate (wörtlich):
 * **§ 20 Abs 4**: „Scheidet der Geschäftsführer (§ 15a) aus, so darf die Bewilligung bis zur Bestellung eines neuen
   Geschäftsführers, längstens jedoch einen Monat, ausgeübt werden. Scheidet der Geschäftsführer jedoch zwischen Mai und Oktober
   aus, ist der Geschäftsführer längstens bis 1. Dezember dieses Jahres zu bestellen.“
+* **§ 32** (Eingang): „Eine Verwaltungsübertretung begeht, welche mit einer Geldstrafe bis zu € 2.200,– zu ahnden ist, wer“; Z 3 nennt
+  die Anzeigepflichten ‚§ 18 Abs. 1 und 4, § 19, § 20 Abs. 1‘, Z 4 den verspätet bestellten Geschäftsführer.
 * **§ 21 Abs 2** (Eingang): „Die Bezirksverwaltungsbehörde hat die Schischulbewilligung zu entziehen, wenn der Bewilligungsinhaber“
 
 Rechtsprechung: Die gespeicherten Abfragen zu „SportG NÖ 1997“ (LVwG neun Treffer, VwGH, VfGH und OGH keine) und zu „SportG NÖ 1991“
@@ -75,7 +108,7 @@ Paragraphen nach den Fassungsnachweisen nicht. Die Verweise des § 19 und des §
 * § 15a (Gesellschaften), § 16 Abs 1 (Bestimmung des Schischulgebiets), § 22 Abs 6 (Höhe des Pflichtbeitrags), § 17 Abs 1 Satz 3 (Beilagen der Gesellschaften), Abs 3 und 4 (Form, Verlautbarung).
 * § 18 Abs 2 bis 4 (Befähigung der Schilehrer, Leitungs- und Auskunftspflicht).
 * § 20 Abs 1 Satz 2 (gemeinschaftliche Ausübung, abweichende Verfügung des Inhabers), Abs 3 (Verweis auf §§ 41 bis 43 GewO 1994).
-* § 21 Abs 1, 3 bis 5 (Zurücklegung, Anhörung, Erlöschen juristischer Personen, Mitteilungen); § 32 (Strafen).
+* § 21 Abs 1, 3 bis 5 (Zurücklegung, Anhörung, Erlöschen juristischer Personen, Mitteilungen). Aus § 32 nur der Strafrahmen.
 -/
 -- Modultabelle: §§ 16 bis 22 NÖ Sportgesetz (Unterlagen, Anzeigen, Vertreter, Fortbetrieb, Entziehung) | `stellvertreter_gemischt_offen`, `gf_sommer_bis_dezember`
 
@@ -91,19 +124,22 @@ open AustrianLawLean.NOeSportG.Befugnisse (Bewerber musterBewerber alter24 fassu
 def ab2015 : Datum := ⟨2015, 1, 1⟩
 
 /-- § 17 Abs 1: Ist eine am `ausgestellt` ausgestellte Unterlage bei der Einbringung noch nicht älter als drei Monate? `none`, wenn
-die Einbringung vor der Ausstellung oder vor dem 1. Jänner 2015 liegt. -/
+die Einbringung vor der Ausstellung oder vor dem 1. Jänner 2015 liegt.
+    @key 20000652/p17@LNO40005850/abs1/satz2 -/
 def unterlageJungGenug (ausgestellt einbringung : Datum) : Option Bool :=
   if Datum.lt einbringung ab2015 || Datum.lt einbringung ausgestellt then none
   else some (Datum.le einbringung (Datum.plusMonate ausgestellt 3))
 
 /-- § 17 Abs 2: Läuft am Tag `tag` noch die Frist von sechs Wochen, in der die Gemeinde Stellung nehmen soll, gerechnet ab der
-Verständigung? Nur die Frist; was ein späterer Einwand bewirkt, sagt der Absatz nicht. -/
+Verständigung? Nur die Frist; was ein späterer Einwand bewirkt, sagt der Absatz nicht.
+    @key 20000652/p17@LNO40005850/abs2/satz1 -/
 def gemeindefristOffen (verstaendigung tag : Datum) : Wertung :=
   if Datum.lt verstaendigung ab2015 then offen
   else behoerdenfrist verstaendigung (Datum.plusTage verstaendigung 42) tag
 
 /-- § 18 Abs 1: Ist die Anzeige (Aufnahme, Einstellung, Wiederaufnahme, Wechsel des Geschäftsführers, Gebiet, Sammelplatz, Büro,
-Name) am Tag `tag` rechtzeitig, binnen zwei Wochen ab dem Ereignis? -/
+Name) am Tag `tag` rechtzeitig, binnen zwei Wochen ab dem Ereignis?
+    @key 20000652/p18@LNO40005851/abs1 -/
 def anzeigeBetriebRechtzeitig (ereignis tag : Datum) : Wertung :=
   if Datum.lt ereignis ab2015 then offen
   else antragsfrist ereignis (Datum.plusTage ereignis 14) tag
@@ -117,12 +153,14 @@ def persoenlich (b : Bewerber) (stichtag : Datum) : Wertung :=
     b.praktischeBetaetigung].foldl und ja
 
 /-- § 19: Darf die Schischule am `stichtag` durch den Vertreter `vertreter` ausgeübt werden? `grund` ist die Wertung, ob ein
-Krankheitsfall oder eine rücksichtswürdige Verhinderung vorliegt; die Dauer prüft `vertretungInDerZeit`. -/
+Krankheitsfall oder eine rücksichtswürdige Verhinderung vorliegt; die Dauer prüft `vertretungInDerZeit`.
+    @key 20000652/p19@LNO40005852/t1/satz1 -/
 def vertretungZulaessig (grund : Wertung) (vertreter : Bewerber) (stichtag : Datum) : Wertung :=
   if Datum.lt stichtag fassungAb then offen else und grund (persoenlich vertreter stichtag)
 
 /-- § 19: „für längstens zwei Jahre“: Liegt `tag` noch in den zwei Jahren ab dem Beginn der Vertretung? `none` vor deren Beginn
-oder vor dem 1. Jänner 2015. -/
+oder vor dem 1. Jänner 2015.
+    @key 20000652/p19@LNO40005852/t1/satz1 -/
 def vertretungInDerZeit (beginn tag : Datum) : Option Bool :=
   if Datum.lt beginn ab2015 || Datum.lt tag beginn then none
   else some (Datum.le tag (Datum.plusJahre beginn 2))
@@ -141,7 +179,8 @@ inductive Person where
 
 /-- § 20 Abs 1: Nennt das Gesetz die Person als Fortbetriebsberechtigte? Für Ehegatten, Partner und Kinder ist die
 Erbberechtigung Voraussetzung; bei der Verlassenschaft spielt sie keine Rolle. Andere Personen sind nicht genannt (die
-sinngemäße Anwendung der GewO nach Abs 3 ist nicht modelliert). -/
+sinngemäße Anwendung der GewO nach Abs 3 ist nicht modelliert).
+    @key 20000652/p20@LNO40005853/abs1/satz1 -/
 def fortbetriebsberechtigt (p : Person) (erbberechtigt : Bool) : Bool :=
   match p with
   | .verlassenschaft => true
@@ -149,13 +188,15 @@ def fortbetriebsberechtigt (p : Person) (erbberechtigt : Bool) : Bool :=
   | .kindOderWahlkind => erbberechtigt
   | .andere => false
 
-/-- § 20 Abs 1: Ist die Anzeige des Fortbetriebs am Tag `tag` rechtzeitig, innerhalb von zwei Monaten ab dem Tod? -/
+/-- § 20 Abs 1: Ist die Anzeige des Fortbetriebs am Tag `tag` rechtzeitig, innerhalb von zwei Monaten ab dem Tod?
+    @key 20000652/p20@LNO40005853/abs1/satz1 -/
 def fortbetriebsanzeigeRechtzeitig (tod tag : Datum) : Wertung :=
   if Datum.lt tod ab2015 then offen
   else antragsfrist tod (Datum.plusMonate tod 2) tag
 
 /-- § 20 Abs 2: Ist ein Stellvertreter namhaft zu machen? Die Liste enthält je Fortbetriebsberechtigten, ob er die persönlichen
-Voraussetzungen selbst erfüllt. `none` bei leerer Liste. -/
+Voraussetzungen selbst erfüllt. `none` bei leerer Liste.
+    @key 20000652/p20@LNO40005853/abs2 -/
 def stellvertreterNoetig : List Wertung → Option Wertung
   | [] => none
   | l => some (if l.all (· == ja) then nein else if l.all (· == nein) then ja else offen)
@@ -165,7 +206,8 @@ def ersteSaisonJahr (tod : Datum) : Nat :=
   if Datum.lt tod ⟨tod.jahr, 12, 1⟩ then tod.jahr else tod.jahr + 1
 
 /-- § 20 Abs 3: Steht die Grenze „bis zum Ablauf der fünftfolgenden Wintersaison“ am Tag `tag` dem Fortbetrieb noch nicht
-entgegen? Nur eine notwendige Bedingung (siehe Kopf Nr. 5); `none` vor dem Tod oder vor dem 1. Jänner 2015. -/
+entgegen? Nur eine notwendige Bedingung (siehe Kopf Nr. 5); `none` vor dem Tod oder vor dem 1. Jänner 2015.
+    @key 20000652/p20@LNO40005853/abs3/satz2 -/
 def saisongrenzeNichtErreicht (tod tag : Datum) : Option Wertung :=
   if Datum.lt tod ab2015 || Datum.lt tag tod then none
   else some (if Datum.lt tag ⟨ersteSaisonJahr tod + 4, 12, 1⟩ then ja
@@ -186,7 +228,8 @@ def naechsteSaison (aus : Datum) : Datum :=
 
 /-- § 20 Abs 4: Darf die Schischule am Tag `tag` ohne neuen Geschäftsführer ausgeübt werden, wenn der alte am `aus` ausgeschieden
 ist? `verlaengert`: die Behörde hat die Frist bis zum Beginn der folgenden Schisaison verlängert. Vor dem Ausscheiden oder vor dem
-1. Jänner 2015 `offen`. -/
+1. Jänner 2015 `offen`.
+    @key 20000652/p20@LNO40005853/abs4 -/
 def ohneGeschaeftsfuehrer (aus tag : Datum) (verlaengert : Bool) : Wertung :=
   if Datum.lt aus ab2015 || Datum.lt tag aus then offen
   else
@@ -200,23 +243,31 @@ def ohneGeschaeftsfuehrer (aus tag : Datum) (verlaengert : Bool) : Wertung :=
 
 /-- § 21 Abs 2: Hat die Behörde die Bewilligung zu entziehen? Z 1: eine Voraussetzung nach § 15 Abs 2 ist nicht mehr erfüllt;
 Z 2: entgegen § 19 kein Vertreter, entgegen § 20 Abs 2 kein Stellvertreter oder entgegen § 20 Abs 4 kein Geschäftsführer bestellt;
-Z 3: festgestellte Mängel trotz Mahnung und angemessener Nachfrist nicht behoben. -/
+Z 3: festgestellte Mängel trotz Mahnung und angemessener Nachfrist nicht behoben.
+    @key 20000652/p21@LNO40005854/abs2 -/
 def entziehungsgrund (voraussetzungenErfuellt bestellungUnterblieben maengelNichtBehoben : Wertung) : Wertung :=
   oder (oder (nicht voraussetzungenErfuellt) bestellungUnterblieben) maengelNichtBehoben
 
 /-- § 16 Abs 2: Die Aufnahme von Schischülern durch eine Schischule in einem anderen als dem in ihrer Bewilligung bestimmten
 Schischulgebiet ist unzulässig. `nein` heißt unzulässig; `ja` heißt nur, dass dieses Verbot nicht entgegensteht. `offen` vor dem
-1. Jänner 2015. -/
+1. Jänner 2015.
+    @key 20000652/p16@LNO40005849/abs2 -/
 def aufnahmeNichtVerboten (stichtag : Datum) (imEigenenGebiet : Bool) : Wertung :=
   if Datum.lt stichtag ab2015 then offen else ofBool imEigenenGebiet
 
 /-- § 22 Abs 4: Die Zugehörigkeit zum NÖ Schilehrerverband endet mit Ablauf des Verbandsjahres (30. September), in dem letztmalig
 eine Tätigkeit an einer Schischule ausgeübt wurde. Ergebnis: der letzte Tag der Pflichtzugehörigkeit (die freiwillige
-Mitgliedschaft nach Abs 5 ist nicht gerechnet). `none` vor dem 1. Jänner 2015. -/
+Mitgliedschaft nach Abs 5 ist nicht gerechnet). `none` vor dem 1. Jänner 2015.
+    @key 20000652/p22@LNO40005855/abs4 -/
 def letzterZugehoerigkeitstag (letzteTaetigkeit : Datum) : Option Datum :=
   if Datum.lt letzteTaetigkeit ab2015 then none
   else some (if Datum.le letzteTaetigkeit ⟨letzteTaetigkeit.jahr, 9, 30⟩ then ⟨letzteTaetigkeit.jahr, 9, 30⟩
     else ⟨letzteTaetigkeit.jahr + 1, 9, 30⟩)
+
+/-- § 32: Höchststrafe in Cent für die dort genannten Verwaltungsübertretungen (etwa Z 3: Anzeigepflichten nach § 18 Abs 1,
+§ 19 und § 20 Abs 1; Z 4: Geschäftsführer verspätet bestellt). Ob ein Verstoß vorliegt, ist Tatsache.
+    @key 20000652/p32@LNO40027969/t1/satz1 -/
+def hoechststrafeCent : Nat := 220000
 
 /-! ## Sätze -/
 
@@ -343,6 +394,9 @@ example : entziehungsgrund ja nein ja = ja := by decide
 example : aufnahmeNichtVerboten ⟨2026, 1, 1⟩ false = nein := by decide
 example : aufnahmeNichtVerboten ⟨2026, 1, 1⟩ true = ja := by decide
 example : aufnahmeNichtVerboten ⟨2014, 1, 1⟩ false = offen := by decide
+
+/-- 2.200 Euro. -/
+example : hoechststrafeCent = 2200 * 100 := by decide
 
 example : letzterZugehoerigkeitstag ⟨2026, 9, 30⟩ = some ⟨2026, 9, 30⟩ := by decide +kernel
 example : letzterZugehoerigkeitstag ⟨2026, 10, 1⟩ = some ⟨2027, 9, 30⟩ := by decide +kernel

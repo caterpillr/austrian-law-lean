@@ -5,9 +5,26 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Steiermärkisches Gemeinde-Personalvertretungsgesetz 1994: Dienststellenausschuss, Wahlrecht, Wahltermine, Wahlzahl
 
+@nicht-modelliert p1/abs1: Geltungsbereich; ob jemand erfasst ist, ist Eingabe `erfasst`
+@nicht-modelliert p1/abs2: Begriff der Bediensteten; Eingabe `erfasst`
+@nicht-modelliert p1/abs3: Ausnahmen; Eingabe `erfasst`, nicht geprüft
+@nicht-modelliert p1/abs4: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Personalvertretung ab fünf Bediensteten
+@nicht-modelliert p1/abs5: Rechtspersönlichkeit und Vertretung nach außen
+@nicht-modelliert p9/abs1/satz1: Aufgabe der Personalvertreter
+@nicht-modelliert p9/abs2: Stichtag der Bedienstetenzahl und keine Änderung während der Funktionsperiode: Eingabe `n`
+@nicht-modelliert p9/abs3: Wirkungsbereich
+@nicht-modelliert p26/abs1/satz2: Kundmachung an der Anschlagtafel
+@nicht-modelliert p26/abs3: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Wahl unter Maßnahmen
+@nicht-modelliert p26/abs4: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Verlängerung der Wahlperiode
+@nicht-modelliert p28/abs2: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Prüfung innerhalb von drei Tagen
+@nicht-modelliert p28/abs3: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Kundmachung am siebenten Arbeitstag
+@nicht-modelliert p28/abs4: Mängel nach der Kundmachung: nicht gerechnet, offen (siehe Bericht der Nacharbeit)
+@nicht-modelliert p31/abs3: Kundmachung der Mandate
+@nicht-modelliert p31/abs4: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Öffnen der Wahlkuverts durch Wahlkommissionen
+
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Gemeinde-Personalvertretungsgesetz 1994 (Steiermark, Gesetzesnummer 20000442), geltende Fassung am 30. Dezember 2026.
+Fassung: RIS, Gemeinde-Personalvertretungsgesetz 1994 (Steiermark, Gesetzesnummer `20000442`), geltende Fassung am 30. Dezember 2026.
 Abgerufen über den Zwischenspeicher des Projekts (Sammelabruf der Gruppe „Personalvertretung“, 29. Dezember 2026). Dokumentnummern der
 modellierten Paragraphen: § 1 (`LST40034339`), § 9 (`LST40007179`, seit 18. 6. 1994), § 23 (`LST40007193`, seit 18. 6. 1994), § 26 (`LST40025965`, seit 8. 4. 2020),
 § 28 (`LST40020332`, seit 11. 8. 2016), § 31 (`LST40007201`, seit 18. 6. 1994).
@@ -106,7 +123,8 @@ def fassungSeit2020 : Datum := ⟨2020, 4, 8⟩
 /-- Zahl der Personalvertreter eines Dienststellenausschusses nach § 9 Abs 1 bei `n` Bediensteten am Stichtag (§ 9 Abs 2). `none` unter fünf
     Bediensteten (§ 5 Abs 6 ordnet solche Dienststellen zu; nicht geregelt, nie 0). Über 100 Bedienstete kommt je angefangene hundert ein
     Personalvertreter dazu („Bruchteile von hundert werden voll gerechnet“). Ein Personalvertreter bedeutet: Er übt die Funktion des
-    Dienststellenpersonalvertreters aus. -/
+    Dienststellenpersonalvertreters aus.
+    @key p9/abs1/satz2 @key p9/abs1/satz3 @key p9/abs1/satz4 @key p9/abs1/satz5 -/
 def anzahlPersonalvertreter (n : Nat) : Option Nat :=
   if n < 5 then none
   else if n ≤ 15 then some 1
@@ -146,7 +164,8 @@ def dienstfrist (start frueh stichtag : Datum) : Wertung :=
   if klemmfrist start frueh stichtag = .nein ∧ Datum.le frueh stichtag.folgetag = true then .offen
   else klemmfrist start frueh stichtag
 
-/-- § 23 Abs 1: aktives Wahlrecht nach der Dienstzeit (‚seit mindestens einem Monat am Stichtag‘). -/
+/-- § 23 Abs 1: aktives Wahlrecht nach der Dienstzeit (‚seit mindestens einem Monat am Stichtag‘).
+    @key p23/abs1 -/
 def dienstzeitEinMonat (dienstBeginn stichtag : Datum) : Wertung :=
   dienstfrist dienstBeginn (dienstBeginn.plusMonate 1) stichtag
 
@@ -162,12 +181,14 @@ def neunzehnJahre (geburt stichtag : Datum) : Wertung :=
     keine Ausnahme des § 1 Abs 3 greift (etwa ein Dienstverhältnis auf weniger als drei Monate). `ausgeschlossen` ist die
     Eingabe, ob der Ausschluss nach Abs 2 Z 1 (vom Wahlrecht in den Gemeinderat ausgeschlossen) oder Z 2 (über den Verweis
     hinausgehende Disziplinarstrafe während der Dauer) vorliegt. Nach Z 1 sind Staatsbürgerschaft, Wohnsitz außerhalb der
-    Gemeinde und Alter unerheblich; sie sind keine Ausschlussgründe. -/
+    Gemeinde und Alter unerheblich; sie sind keine Ausschlussgründe.
+    @key p23/abs2 -/
 def aktivesWahlrecht (dienstBeginn stichtag : Datum) (erfasst ausgeschlossen : Wertung) : Wertung :=
   Wertung.und (Wertung.und erfasst (dienstzeitEinMonat dienstBeginn stichtag)) (Wertung.nicht ausgeschlossen)
 
 /-- § 23 Abs 3 und 4: passives Wahlrecht. `wahlberechtigt` ist das aktive Wahlrecht (Abs 3 verlangt „die wahlberechtigten Bediensteten“, Eingabe
-    etwa über `aktivesWahlrecht`). `ausgeschlossen` fasst die Ausschlüsse des Abs 4 Z 1 bis 4 zusammen (Eingabe, nicht geprüft). -/
+    etwa über `aktivesWahlrecht`). `ausgeschlossen` fasst die Ausschlüsse des Abs 4 Z 1 bis 4 zusammen (Eingabe, nicht geprüft).
+    @key p23/abs3 @key p23/abs4 -/
 def passivesWahlrecht (geburt dienstBeginn stichtag : Datum) (wahlberechtigt ausgeschlossen : Wertung) : Wertung :=
   Wertung.und (Wertung.und (Wertung.und (neunzehnJahre geburt stichtag) (dienstzeitSechsMonate dienstBeginn stichtag)) wahlberechtigt)
     (Wertung.nicht ausgeschlossen)
@@ -215,7 +236,8 @@ def siebenWochen : Nat := 49
 def dreiWochen : Nat := 21
 
 /-- Stichtag (§ 26 Abs 2): der Tag, der sieben Wochen (49 Kalendertage) vor dem Wahltag liegt. Der Stichtag selbst verschiebt sich nicht (der
-    Text sagt es nicht). `none` für Wahltage vor der Fassung von 2020 (nicht abgeglichen). -/
+    Text sagt es nicht). `none` für Wahltage vor der Fassung von 2020 (nicht abgeglichen).
+    @key p26/abs2 -/
 def stichtag (wahltag : Datum) : Option Datum :=
   if Datum.lt wahltag fassungSeit2020 then none
   else some (Datum.ofTag (Datum.toTag wahltag - siebenWochen))
@@ -233,19 +255,22 @@ def spaetestensVor (wahltag ereignis : Datum) (tage : Nat) : Wertung :=
   else .nein
 
 /-- § 26 Abs 1: die Ausschreibung spätestens sieben Wochen vor dem Wahltag. `massnahmen` ist die Eingabe, ob die Wahl unter Maßnahmen nach § 26
-    Abs 3 steht (`nein`: nicht; `ja` oder `offen`: die Frist ist `offen`). `offen` für Wahltage vor 8. April 2020 (Fassung). -/
+    Abs 3 steht (`nein`: nicht; `ja` oder `offen`: die Frist ist `offen`). `offen` für Wahltage vor 8. April 2020 (Fassung).
+    @key p26/abs1/satz1 -/
 def ausschreibungSpaetestens (wahltag ausschreibung : Datum) (massnahmen : Wertung) : Wertung :=
   match massnahmen with
   | .nein => if Datum.lt wahltag fassungSeit2020 then .offen else spaetestensVor wahltag ausschreibung siebenWochen
   | _ => .offen
 
-/-- § 28 Abs 1: der Wahlvorschlag spätestens drei Wochen vor dem Wahltag. `offen` für Wahltage vor 11. August 2016 (Fassung). -/
+/-- § 28 Abs 1: der Wahlvorschlag spätestens drei Wochen vor dem Wahltag. `offen` für Wahltage vor 11. August 2016 (Fassung).
+    @key p28/abs1/satz1 -/
 def wahlvorschlagSpaetestens (wahltag einbringung : Datum) : Wertung :=
   if Datum.lt wahltag fassungSeit2016 then .offen
   else spaetestensVor wahltag einbringung dreiWochen
 
 /-- § 28 Abs 1: Unterschriften. `unterschriften` zählt auch die Unterschriften von Wahlwerbern (§ 28 Abs 1 zweiter Satz); `k` ist die Zahl der
-    zu wählenden Mitglieder. Die Eingabe, ob jede Unterschrift von einer wahlberechtigten Person stammt, liegt beim Aufrufer. -/
+    zu wählenden Mitglieder. Die Eingabe, ob jede Unterschrift von einer wahlberechtigten Person stammt, liegt beim Aufrufer.
+    @key p28/abs1/satz1 @key p28/abs1/satz2 -/
 def unterschriftenReichen (k unterschriften : Nat) : Bool :=
   decide (2 * k ≤ unterschriften)
 
@@ -289,7 +314,8 @@ def anzahlQuotienten (stimmen : List Nat) (n p q : Nat) (streng : Bool) : Nat :=
       if streng then decide (p * (j + 1) < v * q) else decide (p * (j + 1) ≤ v * q))).length) 0
 
 /-- `p/q` ist die Wahlzahl für `n` Mandate (§ 31 Abs 1 Z 2): Es gibt mindestens `n` Quotienten `≥ p/q`, aber weniger als `n` `> p/q`; also ist sie
-    die `n`-größte der angeschriebenen Zahlen (mit ihrer Vielfachheit). `p` und `q` sind positiv (Rundung auf zwei Dezimalen nicht modelliert). -/
+    die `n`-größte der angeschriebenen Zahlen (mit ihrer Vielfachheit). `p` und `q` sind positiv (Rundung auf zwei Dezimalen nicht modelliert).
+    @key p31/abs1/satz1 @key p31/abs1/satz2 @key p31/abs1/z1 @key p31/abs1/z2 -/
 def istWahlzahl (stimmen : List Nat) (n p q : Nat) : Bool :=
   decide (0 < p) && decide (0 < q) && decide (n ≤ anzahlQuotienten stimmen n p q false) &&
     decide (anzahlQuotienten stimmen n p q true < n)
@@ -298,14 +324,16 @@ def istWahlzahl (stimmen : List Nat) (n p q : Nat) : Bool :=
 def mandate (v p q : Nat) : Nat := v * q / p
 
 /-- Die Mandate einer Wählergruppe, soweit die nicht geregelte Rundung der Wahlzahl auf zwei Dezimalen (§ 31 Abs 1 Z 3) nichts
-    ändert: exakt, mit abgerundeter und mit aufgerundeter Wahlzahl `p/q` gerechnet; `none`, wenn die drei nicht übereinstimmen. -/
+    ändert: exakt, mit abgerundeter und mit aufgerundeter Wahlzahl `p/q` gerechnet; `none`, wenn die drei nicht übereinstimmen.
+    @key p31/abs1/z3 -/
 def mandateW (v p q : Nat) : Option Nat :=
   if mandate v p q = v * 100 / (p * 100 / q) ∧ mandate v p q = v * 100 / ((p * 100 + q - 1) / q) then some (mandate v p q)
   else none
 
 /-- Alle Wählergruppen bei `n` Sitzen und der Wahlzahl `p/q`: Ergibt die exakte Rechnung mehr Mandate als Sitze, entscheidet
     das Los (§ 31 Abs 2 Satz 2); die am Gleichstand beteiligten Gruppen (ein Quotient gleich der Wahlzahl) erhalten `none`.
-    Sonst je Gruppe `mandateW`. -/
+    Sonst je Gruppe `mandateW`.
+    @key p31/abs2 -/
 def mandateAlle (stimmen : List Nat) (n p q : Nat) : List (Option Nat) :=
   stimmen.map fun v =>
     if n < (stimmen.map (mandate · p q)).sum ∧ p ≤ v * q ∧ v * q % p = 0 then none else mandateW v p q

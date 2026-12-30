@@ -42,10 +42,14 @@ theorem frage_helm_14 : helmWinter ⟨2012, 6, 14⟩ ⟨2026, 6, 14⟩ true = so
 
 /-- **Frage:** Ihr Vater hatte eine Schischule in Niederösterreich und ist am 3. März 2026 gestorben. Sie sind sein Kind und erbberechtigt.
 Ist Ihre Anzeige am 4. Mai 2026 bei der Bezirksverwaltungsbehörde noch rechtzeitig, um die Schischule weiterzuführen?
-**Antwort:** Ja. Sie haben zwei Monate Zeit; weil der 3. Mai 2026 ein Sonntag ist, reicht der folgende Montag (§ 20 Abs 1 NÖ Sportgesetz). -/
+**Antwort:** Ja, die Anzeige ist rechtzeitig: Sie haben zwei Monate, und weil der 3. Mai 2026 ein Sonntag ist, reicht der Montag. Erfüllen
+Sie die persönlichen Voraussetzungen nicht selbst (etwa weil Sie noch nicht 24 sind), nennen Sie in der Anzeige einen Stellvertreter, der
+sie erfüllt (§ 20 Abs 2 NÖ Sportgesetz). Sonst muss die Behörde die Bewilligung entziehen (§ 21 Abs 2). -/
 theorem frage_fortbetrieb_anzeige :
     fortbetriebsberechtigt .kindOderWahlkind true = true ∧
-      fortbetriebsanzeigeRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 5, 4⟩ = ja := by
+      fortbetriebsanzeigeRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 5, 4⟩ = ja ∧
+      persoenlich (musterBewerber ⟨2005, 1, 1⟩) ⟨2026, 5, 4⟩ = nein ∧
+      stellvertreterNoetig [nein] = some ja ∧ entziehungsgrund ja ja nein = ja := by
   decide
 
 /-- **Frage:** Sie waren mit dem Inhaber einer Schischule in Niederösterreich nicht verheiratet und nicht verpartnert, aber sein
@@ -73,10 +77,12 @@ theorem frage_vertreter_23 :
 
 /-- **Frage:** Sie sind in einem anderen EU-Staat als Bergführer niedergelassen, der Beruf ist dort nicht geregelt, und Sie haben in den
 letzten zehn Jahren 18 Monate dort gearbeitet. Dürfen Sie gelegentlich in Niederösterreich führen, ohne eine niederösterreichische Befugnis?
-**Antwort:** Nein, nicht nach dieser Bestimmung. Ohne Berufsreglementierung braucht es mindestens zwei Jahre Tätigkeit in den letzten zehn
-Jahren; die EU-Richtlinie nennt allerdings nur ein Jahr, was hier vorgehen kann (§ 28 Abs 4 NÖ Sportgesetz). -/
+**Antwort:** Das ist offen. Nach dem niederösterreichischen Gesetz nein: Ohne Reglementierung braucht es zwei Jahre Tätigkeit in den
+letzten zehn Jahren (§ 28 Abs 4 NÖ Sportgesetz). Die EU-Richtlinie verlangt aber nur ein Jahr. Fragen Sie vorher bei der
+Bezirksverwaltungsbehörde. -/
 theorem frage_bergfuehrer_auswaerts :
-    bergfuehrerAuswaerts ⟨2026, 7, 1⟩ true false false ja 18 = some nein := by
+    bergfuehrerAuswaerts ⟨2026, 7, 1⟩ true false false ja 18 = some offen ∧
+    bergfuehrerAuswaerts ⟨2026, 7, 1⟩ true false false ja 11 = some nein := by
   decide
 
 /-- **Frage:** Sie haben in Niederösterreich am 2. März 2026 die Anerkennung Ihrer ausländischen Schilehrerausbildung beantragt. Muss die

@@ -3,7 +3,34 @@ import AustrianLawLean.Grundlagen.Rundung
 import AustrianLawLean.GehG.Gehaltsschema
 
 /-!
-# Bund: Auslandszulagen- und -hilfeleistungsgesetz (Gesetzesnummer 10001585): Auslandszulage und Bereitstellungsprämie
+# Bund: Auslandszulagen- und -hilfeleistungsgesetz (Gesetzesnummer `10001585`): Auslandszulage und Bereitstellungsprämie
+
+@nicht-modelliert p1/abs2: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Ausschluss der Nebengebühren und der Reisegebührenvorschrift
+@nicht-modelliert p1/abs3: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Ausschluss bei Z 4
+@nicht-modelliert p1/abs4: nicht gerechnet, offen (siehe Bericht der Nacharbeit): pauschalierte Nebengebühren
+@nicht-modelliert p1/abs5: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Abfuhr von Zuwendungen Dritter
+@nicht-modelliert p1/abs6: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Ausnahmen davon und Verzicht
+@nicht-modelliert p3/abs1/satz1: die Zulagengruppe ist Eingabe
+@nicht-modelliert p3/abs1/satz2: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Einreihung bei niedrigerer Gruppe
+@nicht-modelliert p3/abs2: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Tabelle der Verwendungsgruppen
+@nicht-modelliert p4: Arten der Zuschläge; die Höhe rechnen die §§ 5 bis 10
+@nicht-modelliert p6: Klimazuschlag als Eingabe `klima`; die Werteinheiten stecken in `zuschlagWE`
+@nicht-modelliert p7/abs3: mehrere Voraussetzungen: Eingabe ist die höchste Einsatzlage
+@nicht-modelliert p8/abs2: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Höchstdauer der Anlaufphase; Eingabe `ersteinsatz`
+@nicht-modelliert p9/abs2: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Erhöhung für Vorgesetzte
+@nicht-modelliert p9/abs3: nicht gerechnet, offen (siehe Bericht der Nacharbeit): weitere Funktionen
+@nicht-modelliert p9/abs4: nicht gerechnet, offen (siehe Bericht der Nacharbeit): höchste Funktion
+@nicht-modelliert p9/abs5: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Beobachtertätigkeit
+@nicht-modelliert p9/abs6: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Vorgesetzte eines Kontingents
+@nicht-modelliert p9/abs7: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Stellvertretung minus zwei Werteinheiten
+@nicht-modelliert p12/abs1: monatliche Auszahlung im Nachhinein, kein Tag bestimmt
+@nicht-modelliert p12/abs2: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Einkommensteuerfreiheit
+@nicht-modelliert p12/abs3: nicht gerechnet, offen (siehe Bericht der Nacharbeit): unpfändbare Teile
+@nicht-modelliert p27/abs2: monatliche Auszahlung
+@nicht-modelliert p27/abs3: Pfändbarkeit nach der Exekutionsordnung
+@nicht-modelliert p27/abs4/satz2: Anmerkung im Text
+@nicht-modelliert p28/abs1: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Beginn des Anspruchs
+@nicht-modelliert p28/abs3/satz2: Anmerkung im Text
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -103,7 +130,8 @@ inductive Anspruchsart where
   | uebung
   deriving DecidableEq, Repr
 
-/-- § 2 Abs 2: Prozentsatz des Sockelbetrages je Anspruchsart. -/
+/-- § 2 Abs 2: Prozentsatz des Sockelbetrages je Anspruchsart.
+    @key p2/abs2/satz1 @key p2/abs2/z1 @key p2/abs2/z2 @key p2/abs2/z3 @key p2/abs2/z4 -/
 def prozent : Anspruchsart → Rat
   | .einsatz => 1
   | .inlandsVorbereitung => 1 / 2
@@ -124,7 +152,8 @@ inductive Zulagengruppe where
   | g4
   deriving DecidableEq, Repr
 
-/-- § 3 Abs 3: Sockelbetrag in Werteinheiten je Zulagengruppe (13, 16, 21, 26). -/
+/-- § 3 Abs 3: Sockelbetrag in Werteinheiten je Zulagengruppe (13, 16, 21, 26).
+    @key p3/abs3 -/
 def sockelWE : Zulagengruppe → Nat
   | .g1 => 13
   | .g2 => 16
@@ -139,7 +168,8 @@ inductive Zone where
   | keine
   deriving DecidableEq, Repr
 
-/-- § 5: Zonenzuschlag in Werteinheiten (Zone 1: 6, Zone 2: 3, Zone 3: 2). -/
+/-- § 5: Zonenzuschlag in Werteinheiten (Zone 1: 6, Zone 2: 3, Zone 3: 2).
+    @key p5 -/
 def zoneWE : Zone → Nat
   | .zone1 => 6
   | .zone2 => 3
@@ -156,7 +186,8 @@ inductive Einsatzlage where
   | humanitaer
   deriving DecidableEq, Repr
 
-/-- § 7 Abs 1: Einsatzzuschlag in Werteinheiten (12, 9, 6, 5, 3, 2). -/
+/-- § 7 Abs 1: Einsatzzuschlag in Werteinheiten (12, 9, 6, 5, 3, 2).
+    @key p7/abs1 -/
 def einsatzWE : Einsatzlage → Nat
   | .anhaltendeKonflikte => 12
   | .aufflammendeKonflikte => 9
@@ -166,7 +197,8 @@ def einsatzWE : Einsatzlage → Nat
   | .humanitaer => 2
 
 /-- § 7 Abs 2: Bei gesteigerter Gewalt gegen die entsandten Personen erhöht sich der Zuschlag um eine Werteinheit,
-aber nur in den Fällen des § 7 Abs 1 Z 2 bis 6 (in der Einsatzlage des § 7 Abs 1 Z 1 bleibt er). -/
+aber nur in den Fällen des § 7 Abs 1 Z 2 bis 6 (in der Einsatzlage des § 7 Abs 1 Z 1 bleibt er).
+    @key p7/abs2 -/
 def steigerung (gesteigert : Bool) : Einsatzlage → Nat
   | .anhaltendeKonflikte => 0
   | _ => if gesteigert then 1 else 0
@@ -181,7 +213,8 @@ inductive Einsatzzweck where
   | katastrophenhilfe
   deriving DecidableEq, Repr
 
-/-- § 8 Abs 1 in Werteinheiten. -/
+/-- § 8 Abs 1 in Werteinheiten.
+    @key p8/abs1 -/
 def ersteinsatzWE : Einsatzzweck → Rat
   | .friedenssicherung => 3
   | .katastrophenhilfe => 3 / 2
@@ -198,7 +231,8 @@ inductive Gefahr where
   | militaerpolizei
   deriving DecidableEq, Repr
 
-/-- § 10 in Werteinheiten (5, 3, 3, 4, 4, 2). -/
+/-- § 10 in Werteinheiten (5, 3, 3, 4, 4, 2).
+    @key p10 -/
 def gefahrWE : Gefahr → Nat
   | .sprengmittel => 5
   | .radiologischChemisch => 3
@@ -220,7 +254,8 @@ inductive Funktion where
   | administrator
   deriving DecidableEq, Repr
 
-/-- § 9 Abs 1 in Werteinheiten (10, 8, 6, 4, 3, 2, 2, 3). -/
+/-- § 9 Abs 1 in Werteinheiten (10, 8, 6, 4, 3, 2, 2, 3).
+    @key p9/abs1 -/
 def funktionWE : Funktion → Nat
   | .grossVerband => 10
   | .kleinVerband => 8
@@ -231,7 +266,8 @@ def funktionWE : Funktion → Nat
   | .kommandogruppe => 2
   | .administrator => 3
 
-/-- § 9 Abs 8: Bei Entsendung nach Z 3 und 4 gebührt der Funktionszuschlag in halber Höhe. -/
+/-- § 9 Abs 8: Bei Entsendung nach Z 3 und 4 gebührt der Funktionszuschlag in halber Höhe.
+    @key p9/abs8 -/
 def funktionszuschlagWE (a : Anspruchsart) (f : Funktion) : Rat :=
   match a with
   | .sonstigeVorbereitung => (funktionWE f : Rat) / 2
@@ -276,20 +312,24 @@ def zuschlagWE (a : Anspruchsart) (z : Zuschlaege) : Rat :=
         | some g => if imEinsatz then (gefahrWE g : Rat) else 0
         | none => 0)
 
-/-- § 2 Abs 3: Eine Werteinheit entspricht 4,4 % des Referenzbetrages, in Cent (ungerundet). -/
+/-- § 2 Abs 3: Eine Werteinheit entspricht 4,4 % des Referenzbetrages, in Cent (ungerundet).
+    @key p2/abs3 -/
 def werteinheit (referenz : Nat) : Rat := (referenz : Rat) * 44 / 1000
 
 /-- Auslandszulage für einen vollen Kalendermonat in Cent, ungerundet (§ 2 Abs 1 und 2, § 12 Abs 5).
-Die Prozent gelten für den Sockelbetrag, die Zuschläge gehen voll ein (§ 2 Abs 2 Z 1, 3, 4). -/
+Die Prozent gelten für den Sockelbetrag, die Zuschläge gehen voll ein (§ 2 Abs 2 Z 1, 3, 4).
+    @key p2/abs1 @key p12/abs5 -/
 def monatExakt (a : Anspruchsart) (g : Zulagengruppe) (z : Zuschlaege) (referenz : Nat) (untaggeld : Bool) : Rat :=
   let we := werteinheit referenz
   let zu := if mitZuschlaegen a then zuschlagWE a z else 0
   (prozent a * (sockelWE g : Rat) + zu) * we - (if untaggeld && a == .einsatz then we / 8 else 0)
 
-/-- § 13: verhältnismäßiger Teil (Lesart: Kalendertage des Anspruchs geteilt durch Kalendertage des Monats). -/
+/-- § 13: verhältnismäßiger Teil (Lesart: Kalendertage des Anspruchs geteilt durch Kalendertage des Monats).
+    @key p13 -/
 def anteil (tage monatstage : Nat) : Rat := (tage : Rat) / (monatstage : Rat)
 
-/-- Kaufmännisch auf ganze Cent (§ 12 Abs 4: halbe Cent aufrunden). -/
+/-- Kaufmännisch auf ganze Cent (§ 12 Abs 4: halbe Cent aufrunden).
+    @key p12/abs4 @key p27/abs4/satz1 -/
 def auszahlung (x : Rat) : Nat := rundeKaufmaennisch x.num.toNat x.den 1
 
 /-- Ergebnis. `nichtGebuehrt`: kein Anspruchsgrund. `nichtModelliert`: der Monat fällt in die Zeit bis zum 30. Juni 2018 (Geltungsbeginn).
@@ -320,7 +360,8 @@ structure Lage where
   /-- Stichtag: der Monat, für den der Betrag berechnet wird (Fassung, siehe Geltungsbeginn). -/
   stichtag : Datum
 
-/-- Auslandszulage nach dem Stichtag und den Tatsachen (§ 1 bis § 13). -/
+/-- Auslandszulage nach dem Stichtag und den Tatsachen (§ 1 bis § 13).
+    @key p1/abs1 -/
 def ergebnis (l : Lage) : Ergebnis :=
   if Datum.lt l.stichtag ⟨2018, 7, 1⟩ then .nichtModelliert
   else match l.anspruch with
@@ -348,10 +389,12 @@ structure Praemie where
   /-- Stichtag: der Monat, für den der Betrag berechnet wird (Fassung, siehe Geltungsbeginn). -/
   stichtag : Datum
 
-/-- § 28 Abs 2: die Prämie ruht im ganzen Monat, wenn einer der drei Gründe den ganzen Monat vorliegt. -/
+/-- § 28 Abs 2: die Prämie ruht im ganzen Monat, wenn einer der drei Gründe den ganzen Monat vorliegt.
+    @key p28/abs2 -/
 def ruht (p : Praemie) : Bool := p.auslandszulageZ1 || p.krankheit || p.entfall
 
-/-- Bereitstellungsprämie nach dem Stichtag und den Tatsachen: vier Werteinheiten je Kalendermonat (§ 27 Abs 1). -/
+/-- Bereitstellungsprämie nach dem Stichtag und den Tatsachen: vier Werteinheiten je Kalendermonat (§ 27 Abs 1).
+    @key p27/abs1 @key p28/abs3/satz1 -/
 def praemienBetrag (p : Praemie) : Ergebnis :=
   if Datum.lt p.stichtag ⟨2018, 7, 1⟩ then .nichtModelliert
   else if p.tageMonat == 0 || p.tageAnspruch > p.tageMonat then .ungueltig

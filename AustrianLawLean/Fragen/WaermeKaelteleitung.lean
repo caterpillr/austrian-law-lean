@@ -44,11 +44,19 @@ theorem frage_kompressor :
 
 open AustrianLawLean.WKLAG.Fristen in
 /-- **Frage:** In Österreich habe ich am 31. Jänner 2022 eine Förderzusage erhalten. Wann muss ich mit dem Bau beginnen, und bis wann muss ich fertig sein?
-    **Antwort:** Beginnen müssen Sie spätestens am 31. Jänner 2023 (§ 8 Abs 2). Bis wann Sie fertig sein müssen, ist offen: Der Wortlaut „36 Monate danach“ kann vom Zeitpunkt der Zusage oder vom Ende der Beginnfrist zählen (bis 31. Jänner 2025 beziehungsweise 31. Jänner 2026, wegen des Wochenendes vielleicht bis 2. Februar 2026). Bis zum früheren Termin sind Sie rechtzeitig, wenn Sie nach der Zusage begonnen haben. -/
+    **Antwort:** Beginnen müssen Sie spätestens am 31. Jänner 2023 (§ 8 Abs 2). Bis wann Sie fertig sein müssen, ist offen: Der Wortlaut „36 Monate danach“ kann vom Zeitpunkt der Zusage oder vom Ende der Beginnfrist zählen (bis 31. Jänner 2025 beziehungsweise 31. Jänner 2026, wegen des Wochenendes vielleicht bis 2. Februar 2026). Fertig bis zum früheren Termin reicht, wenn Sie spätestens am 31. Jänner 2023 begonnen haben. -/
 theorem frage_bauzeit :
     beginnRechtzeitig ⟨2026, 12, 30⟩ ⟨2022, 1, 31⟩ ⟨2023, 1, 31⟩ = some .ja ∧
     abschlussInFrist ⟨2026, 12, 30⟩ ⟨2022, 1, 31⟩ ⟨2025, 1, 31⟩ = some .ja ∧
-    abschlussInFrist ⟨2026, 12, 30⟩ ⟨2022, 1, 31⟩ ⟨2025, 6, 1⟩ = some .offen := by
+    abschlussInFrist ⟨2026, 12, 30⟩ ⟨2022, 1, 31⟩ ⟨2025, 6, 1⟩ = some .offen ∧
+    (wklagEnde (beginnFrist ⟨2022, 1, 31⟩)).spaet = (⟨2023, 1, 31⟩ : AustrianLawLean.Grundlagen.Datum).toTag := by
+  decide
+
+open AustrianLawLean.WKLAG.Fristen in
+/-- **Frage:** In Österreich haben Sie am 31. Jänner 2022 eine Förderzusage erhalten, am 1. März 2023 mit dem Bau begonnen und sind am 1. Dezember 2024 fertig. Sind Sie noch gefördert?
+    **Antwort:** Nein. Sie hätten spätestens zwölf Monate nach der Zusage beginnen müssen. Wer eine der Fristen versäumt, ist von der Förderung ausgeschlossen, auch wenn er rechtzeitig fertig ist (§ 8 Abs 2). -/
+theorem frage_wklag_spaeter_beginn :
+    fristenEingehalten ⟨2026, 12, 30⟩ ⟨2022, 1, 31⟩ ⟨2023, 3, 1⟩ ⟨2024, 12, 1⟩ = some .nein := by
   decide
 
 open AustrianLawLean.WKLAG.Fristen in
