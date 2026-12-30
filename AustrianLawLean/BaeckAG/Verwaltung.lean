@@ -10,10 +10,11 @@ import AustrianLawLean.Grundlagen.Lebensalter
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Bäckereiarbeiter/innengesetz 1996 (Gesetzesnummer `10009018`), Stand 29. Dezember 2026, abgerufen am
-30. Dezember 2026. Dokumentnummern: § 4 (`NOR12112072`), § 6 (`NOR12112074`), § 10 (`NOR12112078`), § 11 (`NOR12112079`), § 12
-(`NOR12112080`), § 13 (`NOR12112081`), § 15 (`NOR12112083`), § 16 (`NOR12112084`), § 17 (`NOR12112085`), alle seit 1. 7. 1996;
-§ 8 (`NOR40044457`, seit 1. 7. 2003); § 8a (`NOR40034244`), § 8c (`NOR40034246`) und § 20 (`NOR40034253`), seit 1. 8. 2002;
-§ 14 (`NOR40213433`), § 14a (`NOR40213434`) und § 22b (`NOR40213435`), seit 22. 3. 2019.
+30. Dezember 2026. Dokumentnummern: § 4 (`NOR12112072`), § 6 (`NOR12112074`), § 8 (`NOR40044457`), § 8a (`NOR40034244`),
+§ 8c (`NOR40034246`), § 10 (`NOR12112078`), § 11 (`NOR12112079`), § 12 (`NOR12112080`), § 13 (`NOR12112081`),
+§ 14 (`NOR40213433`), § 14a (`NOR40213434`), § 15 (`NOR12112083`), § 16 (`NOR12112084`), § 17 (`NOR12112085`),
+§ 20 (`NOR40034253`), § 22b (`NOR40213435`). In Kraft: § 8 seit 1. 7. 2003; §§ 8a, 8c und 20 seit 1. 8. 2002; §§ 14, 14a und
+22b seit 22. 3. 2019; die übrigen seit 1. 7. 1996.
 
 Zeiten sind Minuten, Geld sind Cent.
 
@@ -39,6 +40,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 @nicht-modelliert 10009018/p16/abs3: der Durchschnitt nennt keine Bezugseinheit (Tag, Woche, Stunde).
 @nicht-modelliert 10009018/p17/abs1: Liste der erlaubten Arbeiten (Katalog).
 @nicht-modelliert 10009018/p17/abs4: nur die unbedingt erforderliche Zahl an Arbeitnehmern, Wertung ohne Maß.
+@nicht-modelliert 10009018/p19/abs1: Pflicht, Arbeitsstunden aufzuzeichnen; ohne Rechenregel.
 @nicht-modelliert 10009018/p22b/abs1: Unwirksamkeit kollektivvertraglicher Karfreitagsregeln, ohne Rechenregel.
 
 ## Rechtsprechung

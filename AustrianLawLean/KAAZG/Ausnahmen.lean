@@ -9,10 +9,10 @@ import AustrianLawLean.Grundlagen.Lebensalter
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Krankenanstalten-Arbeitszeitgesetz (Gesetzesnummer `10009051`), Stand 29. Dezember 2026, abgerufen am
-30. Dezember 2026. Dokumentnummern: § 4 (`NOR40234838`, seit 1. 7. 2021), § 5 (`NOR40101222`, seit
-1. 9. 2008), § 5a (`NOR40034259`), § 5b (`NOR40034260`) und § 5c (`NOR40034261`), seit 1. 8. 2002; § 6 (`NOR12113185`, seit
-1. 1. 1997), § 7 (`NOR40165329`), § 7a (`NOR40165330`), § 8 (`NOR40165331`), § 11b (`NOR40165334`) und § 12 (`NOR40165332`),
-seit 1. 1. 2015.
+30. Dezember 2026. Dokumentnummern: § 4 (`NOR40234838`), § 5 (`NOR40101222`), § 5a (`NOR40034259`), § 5b (`NOR40034260`),
+§ 5c (`NOR40034261`), § 6 (`NOR12113185`), § 7 (`NOR40165329`), § 7a (`NOR40165330`), § 8 (`NOR40165331`), § 11b (`NOR40165334`),
+§ 12 (`NOR40165332`). In Kraft: § 4 seit 1. 7. 2021, § 5 seit 1. 9. 2008, §§ 5a bis 5c seit 1. 8. 2002, § 6 seit 1. 1. 1997,
+§§ 7, 7a, 8, 11b und 12 seit 1. 1. 2015.
 
 Zeiten sind Minuten, Geld sind Cent. Die Funktionen setzen voraus, dass die Person nach § 1 erfasst ist (`erfasst`).
 
@@ -50,6 +50,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 @nicht-modelliert 10009051/p7a/abs4: abweichender Wochenzeitraum, folgt § 4 Abs 6.
 @nicht-modelliert 10009051/p8/abs2: Einsätze im Bereich der Landesverteidigung.
 @nicht-modelliert 10009051/p8/abs5: Verbot durch Bescheid des Arbeitsinspektorats.
+@nicht-modelliert 10009051/p11/abs1: Pflicht, Arbeitsstunden aufzuzeichnen; ohne Rechenregel.
+@nicht-modelliert 10009051/p11/abs2: gesonderte Aufzeichnung der Arbeiten nach § 8 Abs 1; ohne Rechenregel.
+@nicht-modelliert 10009051/p11/abs4: Hemmung von Verfallsfristen, wenn die Arbeitszeit wegen fehlender Aufzeichnungen nicht feststellbar ist; Wertung ohne Frist.
 @nicht-modelliert 10009051/p11b/abs2: Benachteiligungsverbot.
 @nicht-modelliert 10009051/p11b/abs3: Führung eines Verzeichnisses.
 @nicht-modelliert 10009051/p12/abs1b: Verweis auf die Strafen des ARG.
