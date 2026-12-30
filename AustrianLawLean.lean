@@ -2928,6 +2928,7 @@ import AustrianLawLean.Fragen.SozialhilfeLaender3
 import AustrianLawLean.Fragen.SozialhilfeNiederoesterreich
 import AustrianLawLean.Fragen.SozialhilfeNiederoesterreichVerfahren
 import AustrianLawLean.Fragen.SozialhilfeOberoesterreich
+import AustrianLawLean.Fragen.SozialhilfeOoe
 import AustrianLawLean.Fragen.SozialhilfeSalzburg
 import AustrianLawLean.Fragen.SozialunterstuetzungLaender
 import AustrianLawLean.Fragen.Sozialversicherung
@@ -5466,7 +5467,11 @@ import AustrianLawLean.SMG.Uebergang
 import AustrianLawLean.SMG.Ueberwachung
 import AustrianLawLean.SMG.Verwaltungsstrafen
 import AustrianLawLean.SOHAG.Anrechnung
+import AustrianLawLean.SOHAG.Arbeitskraft
 import AustrianLawLean.SOHAG.Richtsaetze
+import AustrianLawLean.SOHAG.Rueckerstattung
+import AustrianLawLean.SOHAG.Sanktionen
+import AustrianLawLean.SOHAG.Verfahren
 import AustrianLawLean.Sozialhilfe
 import AustrianLawLean.SpaltG.Aufnahme
 import AustrianLawLean.SpaltG.Barabfindung
