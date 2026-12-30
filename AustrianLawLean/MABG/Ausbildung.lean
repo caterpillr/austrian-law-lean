@@ -62,7 +62,7 @@ Abgefragt am 29. Dezember 2026: `ris.py judikatur "MABG §20"` bei Vwgh, je als 
 * Inhalt der Fachbereichsarbeit und Prüfungen.
 * Schulen (§ 22), Lehrgänge, Bewilligung durch den Landeshauptmann, berufliche Erstausbildung,
   Ausbildung im Dienstverhältnis, Ausbildungsverordnung.
-* Ausbildung in der Operationstechnischen Assistenz (eigener Beruf, eigene Stunden).
+* Ausbildung in der Operationstechnischen Assistenz (eigener Beruf; Dauer und Stunden in `MABG.Ergaenzung`).
 * Das Gesetz nennt die Pflegehilfe nach dem GuKG und die Ausbildung zum medizinischen Masseur nach dem MMHmG nur als Verweis; deren
   Stunden sind hier nicht gelesen.
 
