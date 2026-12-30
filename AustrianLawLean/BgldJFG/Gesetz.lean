@@ -1,0 +1,133 @@
+import AustrianLawLean.Grundlagen.Lebensalter
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Burgenländisches Jugendförderungsgesetz 2007 – Bgld. JFG (Altersgrenze, Beschlüsse des Jugendbeirats)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, Landesrecht Burgenland, Gesetzesnummer 20000637, abgerufen am 28. Dezember 2026 (Stand 29. Dezember 2026).
+Dokumentnummern (LBG…): § 2 LBG40025492 (ab 10. 3. 2023), § 5 LBG40025495 (ab 10. 3. 2023).
+Die Altersgrenze des § 2 Abs 1 Z 1 steht in dieser Fassung; die Fassungen davor sind nicht verglichen.
+
+Modelliert: § 2 Abs 1 Z 1 (junge Menschen „bis zum 30. Lebensjahr“) und § 5 Abs 9 (Beschlussfähigkeit, einfache Mehrheit,
+Stichentscheid des Vorsitzes).
+
+Nicht modelliert: § 1 (Zielsetzung), § 2 Abs 1 Z 2 bis 6 und Abs 2 bis 3 (Förderberechtigte und Förderzwecke: Wertungen, die
+das Gesetz den Richtlinien überlässt), § 3 (Antrag, Förderwürdigkeit; kein Rechtsanspruch nach Abs 3; Rückforderung nach
+Abs 5; Belegnachweis nach Abs 4), § 3a (Basisförderung; Richtlinie), § 4 (Jugendgemeinderäte), § 5 Abs 1 bis 8 und 10 bis 11
+(Bestellung, Vorschläge, Abberufung), § 7 (Landesjugendforum), § 8 (Jugendbericht), § 9 (In- und Außerkrafttreten; die
+Übergangsbestimmungen).
+
+## Geltungsbeginn
+
+Die Altersgrenze des § 2 Abs 1 Z 1 gilt in der Fassung ab 10. 3. 2023 (LBG40025492; § 9 Abs 7 nennt den 20/2023-Wortlaut).
+Die Regel gilt für Menschen jeden Alters, nicht nur für die Förderungen vor 2023; für frühere Fassungen ist das Modell nicht
+geprüft.
+
+## Rechtsprechung
+
+Abgefragt am 28. Dezember 2026: `judikatur "Burgenländisches Jugendförderungsgesetz"` in Vwgh, Lvwg, Vfgh: kein Treffer.
+
+## Befunde
+
+* Die Altersgrenze hängt an den vollendeten Lebensjahren. Die Zahl 30 ist zwiespältig: Gemeint kann sein, dass man im 30.
+  Lebensjahr noch gefördert wird (dann endet die Förderung mit dem 30. Geburtstag), oder dass man das 30. Lebensjahr
+  vollendet haben darf (dann endet sie mit dem 31. Geburtstag). Die beiden Lesarten geben am Tag des 30. Geburtstags
+  verschiedene Ergebnisse; das Modell gibt dort `offen`.
+* Ein Beschluss des Jugendbeirats ist nur bei Stimmengleichheit vom Vorsitz abhängig. Die einfache Mehrheit ist hier aus den
+  abgegebenen Ja- und Nein-Stimmen gerechnet (Lesart).
+
+## Verweise
+
+Keine Verweise auf andere Gesetzesmodule.
+-/
+
+-- Modultabelle: § 2 Abs 1 Z 1, § 5 Abs 9 Bgld. JFG 2007 | `jfg_altersgrenze_nein`, `jfg_unter_halb_nicht_beschlussfaehig`
+
+namespace AustrianLawLean.BgldJFG.Gesetz
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
+
+/-- Eine Wertung im Sinn von `Grundlagen.Wertung.Wertung`. -/
+abbrev W := Grundlagen.Wertung.Wertung
+
+/-- § 2 Abs 1 Z 1 („jungen Menschen bis zum 30. Lebensjahr“). Die vollendeten Lebensjahre (`Datum.lebensalter`) bestimmen das
+    Ergebnis. Bis 29 vollendete Jahre: `ja` (in beiden Lesarten, siehe Befunde). Mit 30 vollendeten Jahren: `offen`, denn die
+    Lesarten trennen sich. Ab 31 vollendeten Jahren: `nein` (in beiden Lesarten). Nicht gerechnet: ob die Förderung selbst
+    gewährt wird (§ 3). -/
+def altersgrenze (geb tag : Grundlagen.Datum) : W :=
+  if Grundlagen.Datum.lebensalter geb tag ≤ 29 then .ja
+  else if Grundlagen.Datum.lebensalter geb tag = 30 then .offen
+  else .nein
+
+/-- § 2 Abs 1 Z 1 am Stichtag `stichtag`: in der Fassung ab 10. 3. 2023 gilt die Altersgrenze; davor `offen` (Fassung nicht
+    verglichen). -/
+def altersgrenzeAm (stichtag geb tag : Grundlagen.Datum) : W :=
+  if Grundlagen.Datum.lt stichtag ⟨2023, 3, 10⟩ then .offen else altersgrenze geb tag
+
+/-- § 5 Abs 9 Satz 3: Der Jugendbeirat ist beschlussfähig bei Anwesenheit von mindestens der Hälfte seiner Mitglieder,
+    das heißt `mitglieder ≤ 2 * anwesend`. -/
+def beschlussfaehig (mitglieder anwesend : Nat) : Bool :=
+  decide (mitglieder ≤ 2 * anwesend)
+
+/-- Ergebnis eines Beschlusses nach § 5 Abs 9. -/
+inductive Beschluss where
+  /-- Angenommen. -/
+  | angenommen
+  /-- Abgelehnt. -/
+  | abgelehnt
+  deriving DecidableEq, Repr
+
+/-- § 5 Abs 9 Satz 4 und 5: einfache Mehrheit; bei Stimmengleichheit entscheidet die Stimme des Vorsitzes (`vorsitzJa`).
+    Lesart: die einfache Mehrheit wird aus den abgegebenen Ja- und Nein-Stimmen gerechnet; der Wortlaut sagt zu
+    Enthaltungen nichts. Die Stimme des Vorsitzes wirkt nur bei Gleichstand. -/
+def beschluss (ja nein : Nat) (vorsitzJa : Bool) : Beschluss :=
+  if nein < ja then .angenommen
+  else if ja < nein then .abgelehnt
+  else if vorsitzJa then .angenommen
+  else .abgelehnt
+
+/-! Beispiele und Sätze -/
+
+/-- Beispiel: Geboren am 1. 1. 1996, hat man am 31. 12. 2025 29 Jahre vollendet; die Altersgrenze gibt `ja`. -/
+example : altersgrenze ⟨1996, 1, 1⟩ ⟨2025, 12, 31⟩ = .ja := by decide
+
+/-- Grenzfall: Am 30. Geburtstag (1. 1. 2026) ist die Frage nach der Lesart offen. -/
+example : altersgrenze ⟨1996, 1, 1⟩ ⟨2026, 1, 1⟩ = .offen := by decide
+
+/-- Grenzfall: Mit 31 vollendeten Jahren (1. 1. 2027) ist die Förderung nach beiden Lesarten ausgeschlossen. -/
+example : altersgrenze ⟨1996, 1, 1⟩ ⟨2027, 1, 1⟩ = .nein := by decide
+
+/-- Satz: Mit 31 vollendeten Jahren kommt keine Lesart mehr auf ‚ja‘; die Altersgrenze gibt dann `nein`. -/
+theorem jfg_altersgrenze_nein (geb tag : Grundlagen.Datum)
+    (h : 31 ≤ Grundlagen.Datum.lebensalter geb tag) : altersgrenze geb tag = .nein := by
+  have h1 : ¬ (Grundlagen.Datum.lebensalter geb tag ≤ 29) := by omega
+  have h2 : ¬ (Grundlagen.Datum.lebensalter geb tag = 30) := by omega
+  simp [altersgrenze, h1, h2]
+
+/-- Beispiel: Am 1. 1. 2023 (vor der Fassung ab 10. 3. 2023) ist die Altersgrenze nicht geprüft: `offen`. -/
+example : altersgrenzeAm ⟨2023, 1, 1⟩ ⟨1996, 1, 1⟩ ⟨2025, 12, 31⟩ = .offen := by decide
+
+/-- Beispiel: Sieben Mitglieder, vier anwesend, ist beschlussfähig; drei anwesend nicht. -/
+example : beschlussfaehig 7 4 = true := by decide
+
+example : beschlussfaehig 7 3 = false := by decide
+
+/-- Satz: Unter der Hälfte der Mitglieder ist der Jugendbeirat nicht beschlussfähig. -/
+theorem jfg_unter_halb_nicht_beschlussfaehig (m a : Nat) (h : 2 * a < m) :
+    beschlussfaehig m a = false := by
+  unfold beschlussfaehig
+  simp only [decide_eq_false_iff_not]
+  omega
+
+/-- Beispiel: Gleichstand 3 zu 3 entscheidet die Vorsitzstimme. -/
+example : beschluss 3 3 true = .angenommen := by decide
+
+example : beschluss 3 3 false = .abgelehnt := by decide
+
+/-- Beispiel: Vier Ja gegen drei Nein sind angenommen, unabhängig von der Vorsitzstimme. -/
+example : beschluss 4 3 false = .angenommen := by decide
+
+end AustrianLawLean.BgldJFG.Gesetz
