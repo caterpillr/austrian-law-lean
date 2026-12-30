@@ -5,8 +5,8 @@ import AustrianLawLean.ARG.Feiertage
 /-!
 # Weingesetz 2009: Ernte-, Erzeugungs- und Bestandsmeldung (§ 29 Abs 1 bis 3)
 
-Fassung: RIS, Weingesetz 2009 (Gesetzesnummer `20006524`), geltende Fassung am 30. Dezember 2026.
-§ 29 in der Fassung `NOR40181275` (Fassung ab 14. Juni 2016). Frühere Fassungen hat der Reader gelesen: bis 6. August 2013 mit Meldung an die Gemeinde und ohne 3 000-Liter-Schwelle; bis 13. Juni 2016 mit der Schwelle wie heute. Das Modell rechnet nur die Fassung ab 14. Juni 2016; jeder Stichtag davor gibt `offen`.
+RIS, Weingesetz 2009 (Gesetzesnummer `20006524`), geltende Fassung am 30. Dezember 2026.
+Fassung: § 29 (`NOR40181275`), Weingesetz 2009 (Gesetzesnummer `20006524`), Fassung ab 14. Juni 2016. Frühere Fassungen hat der Reader gelesen: bis 6. August 2013 mit Meldung an die Gemeinde und ohne 3 000-Liter-Schwelle; bis 13. Juni 2016 mit der Schwelle wie heute. Das Modell rechnet nur die Fassung ab 14. Juni 2016; jeder Stichtag davor gibt `offen`.
 
 Feiertage: `ARG/Feiertage.lean` (Mariä Himmelfahrt, 15. August, ist ein Feiertag).
 
@@ -66,7 +66,7 @@ Keine Entscheidung erörtert eine Verschiebung des 15. August; das stützt die L
   gerechnet.
 * § 29 Abs 1 Satz 3 (wiederholte Zuwiderhandlung: kein Antrag auf Prüfnummer für Qualitätswein): nicht modelliert, weil
   es die Zahl der früheren Verstöße braucht.
-* § 61 Abs 1 Z 4 (Verwaltungsübertretung, Geldstrafe bis zu 1 820 €, wenn die Erntemeldung, die Bestandsmeldung oder das Stammdatenblatt „nicht bis zu einem vorgeschriebenen Stichtag“ abgegeben wird): nicht modelliert. Die Vorschrift erfasst nur § 29 Abs 1 und 2, nicht Abs 3 (LVwG Wien VGW-022/056/4185/2022 hat deshalb eingestellt).
+* § 61 Abs 1 Z 4 (Verwaltungsübertretung, Geldstrafe bis zu 1 820 €, wenn die Erntemeldung, die Bestandsmeldung oder das Stammdatenblatt ‚nicht bis zu einem vorgeschriebenen Stichtag‘ abgegeben wird): nicht modelliert. Die Vorschrift erfasst nur § 29 Abs 1 und 2, nicht Abs 3 (LVwG Wien VGW-022/056/4185/2022 hat deshalb eingestellt).
 * Die Pflicht der Weinhandelsbetriebe und Winzergenossenschaften (§ 29 Abs 2 Satz 4, Abs 3 Satz 4): nicht modelliert; das Modell rechnet nur Erzeuger und Lagerbesitzer nach Abs 1 bis 3 mit der Schwelle.
 * § 74 Abs 7: die Fassung von § 29 nach BGBl. I Nr. 91/2023 tritt erst mit einer Verordnung in Kraft; diese Fassung ist nicht modelliert. Offen ist, ob dieser
   Stichtag das Fristende des § 29 ist; die Erntemeldung nach Abs 1 Satz 1 hat keinen Stichtag im Text. Verfolgungsfristen
