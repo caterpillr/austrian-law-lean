@@ -2,27 +2,32 @@ import AustrianLawLean.Grundlagen.Entscheidungsbaum
 import AustrianLawLean.EKHG.Haftung
 import AustrianLawLean.PHG.Haftung
 import AustrianLawLean.AHG.Haftung
+import AustrianLawLean.StEG.Anspruch
+import AustrianLawLean.StEG.Hoehe
 
 /-!
-# Entscheidungsbaum ‚Wer haftet?‘, Teil 2: Kraftfahrzeug, Unfallanzeige, Produkt, Amt
+# Entscheidungsbaum ‚Wer haftet?‘, Teil 2: Kraftfahrzeug, Unfallanzeige, Produkt, Amt, Haft
 
 Fassung: RIS, geltende Fassung vom 30. Dezember 2026, CC BY 4.0. EKHG (Gesetzesnummer `10001981`): § 1 (`NOR12026251`), § 2 (`NOR40055770`), § 3
 (`NOR40055771`), § 5 (`NOR12026255`), § 6 (`NOR12026256`), § 9 (`NOR12026259`), § 15 (`NOR40241345`), § 16 (`NOR40241346`), § 18 (`NOR12026269`);
 PHG: § 1 (`NOR12036589`), § 2 (`NOR40022050`), § 8 (`NOR12041226`), § 13 (`NOR12036592`); AHG: § 1 (`NOR40148282`), § 2 (`NOR40148283`),
-§ 6 (`NOR40153328`), § 8 (`NOR40270761`).
+§ 6 (`NOR40153328`), § 8 (`NOR40270761`); StEG 2005 (Gesetzesnummer `20003749`): § 2 (`NOR40124551`), § 3
+(`NOR40124552`), § 4 (`NOR40057727`), § 5 (`NOR40124553`), § 8 (`NOR40057731`), § 9 (`NOR40057732`).
 
-Vier Bilder: (1) Kraftfahrzeug und Bahn, (2) die Unfallanzeige nach § 18 EKHG, (3) Produkt, (4) Amt. Sie gehören zum Startbaum in
-`ABGB.DiagrammSchaden`.
+Fünf Bilder (auf der Seite 11 bis 15): (10) Kraftfahrzeug und Bahn, (11) die Unfallanzeige nach § 18 EKHG, (12) Produkt, (13) Amt, (14) Haft. Sie gehören zum
+Startbaum in `ABGB.DiagrammSchaden`.
 
 ## Rechtsprechung
 
-Nur die Rechtssätze gelesen (abgefragt am 30. Dezember 2026): OGH RS0027565 (§ 2 Abs 2 AHG, siehe `AHG.Haftung`). Zu § 9 EKHG siehe `EKHG.Haftung`.
+Nur die Rechtssätze gelesen (abgefragt am 30. Dezember 2026): OGH RS0027565 (§ 2 Abs 2 AHG, siehe `AHG.Haftung`). Zu § 9 EKHG siehe `EKHG.Haftung`,
+zum StEG `StEG.Anspruch` und `StEG.Verfahren`.
 
 ## Befunde
 
 * **Befund:** Die Gefährdungshaftung nach dem EKHG braucht kein Verschulden; der Baum folgt `EKHG.Haftung.pruefe` (`sonder_kfz_wie_modell`).
 * **Befund:** Ohne Anzeige binnen drei Monaten gehen nur die Ansprüche nach dem EKHG verloren, außer eine Ausnahme greift (`sonder_anzeige_wie_modell`).
 * **Befund:** Nach dem PHG gibt es für das Produkt selbst, für Sachschäden eines Unternehmens und bis 500 Euro nichts (`sonder_produkt_wie_modell`).
+* **Befund:** Das Haftbild folgt `StEG.Anspruch.pruefeArt` in den Fällen ohne die Ausschlussgründe des § 3 Abs 1 Z 2 bis 4 (`sonder_haft_wie_modell`).
 * **Befund:** Wer ein Rechtsmittel versäumt, kann den Amtshaftungsanspruch verlieren, soweit er den Schaden damit abgewendet hätte (`sonder_amt_wie_modell`).
 
 ## Zweifel
@@ -32,12 +37,13 @@ Die Frage, ob für Produkte aus der Zeit nach dem 9. Dezember 2026 die Richtlini
 
 ## Nicht modelliert
 
-Höhe von Renten, Omnibusse und Gefahrgut (§ 15 Abs 3, § 16 EKHG), Haftungsausschlüsse nach § 8 PHG im Einzelnen, Rückgriff im Amt.
+Höhe von Renten, Omnibusse und Gefahrgut (§ 15 Abs 3, § 16 EKHG), Haftungsausschlüsse nach § 8 PHG im Einzelnen, Rückgriff im Amt, die Ausschlussgründe des
+§ 3 Abs 1 Z 2 bis 4 StEG im Baum (sie stehen im Kasten), Haft, die vor dem 1. Jänner 2011 begonnen hat.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Wer haftet? Kraftfahrzeug, Unfallanzeige, Produkt, Amt als Entscheidungsbäume (EKHG, PHG, AHG) | `sonder_kfz_wie_modell`, `sonder_anzeige_wie_modell`, `sonder_produkt_wie_modell`, `sonder_amt_wie_modell`, `sonder_zahlen_wie_modell`
+-- Modultabelle: Wer haftet? Kraftfahrzeug, Unfallanzeige, Produkt, Amt, Haft als Entscheidungsbäume (EKHG, PHG, AHG, StEG) | `sonder_kfz_wie_modell`, `sonder_anzeige_wie_modell`, `sonder_produkt_wie_modell`, `sonder_amt_wie_modell`, `sonder_haft_wie_modell`, `sonder_zahlen_wie_modell`
 
 set_option autoImplicit false
 
@@ -51,6 +57,7 @@ open Grundlagen.Entscheidungsbaum
 def lE (n : Lean.Name) : String := docs `AustrianLawLean.EKHG.Haftung (`AustrianLawLean.EKHG.Haftung ++ n)
 def lP (n : Lean.Name) : String := docs `AustrianLawLean.PHG.Haftung (`AustrianLawLean.PHG.Haftung ++ n)
 def lM (n : Lean.Name) : String := docs `AustrianLawLean.AHG.Haftung (`AustrianLawLean.AHG.Haftung ++ n)
+def lT (n : Lean.Name) : String := docs `AustrianLawLean.StEG.Anspruch (`AustrianLawLean.StEG.Anspruch ++ n)
 
 /-! ## Bild 1: Kraftfahrzeug und Bahn -/
 
@@ -58,7 +65,8 @@ structure LageK where
   betrieb : Wertung
   insasse : Wertung
   unbefugt : Wertung
-  entlastet : Wertung
+  sorgfalt : Wertung
+  ausgeloest : Wertung
 
 inductive BlattK where
   | nicht
@@ -71,17 +79,19 @@ inductive BlattK where
 
 def kfzBaum : Baum LageK BlattK :=
   .fragen3 "betrieb" "Passierte es beim\nBetrieb eines Autos,\nMotorrads (mehr als 10\nkm/h möglich), einer\nBahn oder Seilbahn?" LageK.betrieb "NOR12026251" (lE `anwendbar)
-    (.fragen2 "insasse" "Waren Sie verletzt als\nInsasse gegen den\nWillen des Halters,\noder haben Sie beim\nBetrieb mitgearbeitet\n(z. B. gelenkt)?" LageK.insasse "NOR40055771" (lE `insasseAusgenommen) .offen
+    (.fragen2 "insasse" "Geht es um Ihre\nVerletzung, und fuhren\nSie in diesem Fahrzeug\nmit: ohne Willen des\nHalters oder als\njemand, der dabei\narbeitete (z. B.\nlenkte)?" LageK.insasse "NOR40055771" (lE `insasseAusgenommen) .offen
       (.blatt .insasse)
       (.fragen2 "unbefugt" "Fuhr jemand ohne\nWillen des Halters,\nder weder angestellt\nwar noch das Fahrzeug\nüberlassen bekam (z.\nB. Dieb)?" LageK.unbefugt "NOR12026256" (lE `benuetzer) .offen
         (.blatt .benuetzer)
-        (.fragen3 "entlastet" "Beweist der Halter ein\nunabwendbares Ereignis\nohne Fehler am\nFahrzeug, trotz aller\ngebotenen Sorgfalt\naller Beteiligten?" LageK.entlastet "NOR12026259" (lE `haftungAusgeschlossen)
-          (.blatt .frei) (.blatt .haftet) (.blatt .offen))))
+        (.fragen3 "sorgfalt" "Beweist der Halter:\nkein Fehler oder\nVersagen am Fahrzeug,\nund er und seine Leute\nhaben alle gebotene\nSorgfalt angewandt\n(oder sonst ein\nunabwendbares\nEreignis)?" LageK.sorgfalt "NOR12026259" (lE `haftungAusgeschlossen)
+          (.fragen3 "ausgeloest" "Hat ein anderer (nicht\nSie) oder ein Tier ein\nSchleudern oder\nAußer-Kontrolle-\nGeraten ausgelöst?" LageK.ausgeloest "NOR12026259" (lE `unabwendbar)
+            (.blatt .haftet) (.blatt .frei) (.blatt .offen))
+          (.blatt .haftet) (.blatt .offen))))
     (.blatt .nicht) (.blatt .offen)
 
 def BlattK.kasten : BlattK → Kasten
   | .nicht => ⟨"k-nicht", "Diese Haftung ohne\nVerschulden passt\nnicht. Verschulden\n(Bild 2) und Verträge\nbleiben.", .ende, "NOR12026251", lE `anwendbar⟩
-  | .insasse => ⟨"k-insasse", "Gegen dieses Fahrzeug\ngilt das Gesetz so\nnicht. Verschulden,\nVertrag, ein zweites\nFahrzeug und\nVersicherungen bleiben\n(Seite Unfall).", .ende, "NOR40055771", lE `insasseAusgenommen⟩
+  | .insasse => ⟨"k-insasse", "Gegen dieses Fahrzeug\nhaften Sie so nicht\nfür Ihre Verletzung.\nGegen ein anderes\nbeteiligtes Fahrzeug\ngilt Bild 11 noch\neinmal: binnen 3\nMonaten anzeigen\n(Bild 12).\nVerschulden, Vertrag\nund Versicherung\nbleiben (Seite\nUnfall).", .ende, "NOR40055771", lE `insasseAusgenommen⟩
   | .benuetzer => ⟨"k-dieb", "Der Benützer haftet\nstatt des Halters. Der\nHalter haftet daneben\nnur, wenn er oder\nseine Leute die\nBenützung schuldhaft\nermöglicht haben.\nZeigen Sie den Unfall\nan (Frist 3 Monate).", .ende, "NOR12026256", lE `benuetzer⟩
   | .frei => ⟨"k-frei", "So haftet der Halter\nnicht. Verschulden\nanderer und Verträge\nbleiben.", .ende, "NOR12026259", lE `haftungAusgeschlossen⟩
   | .haftet => ⟨"k-haftet", "Der Halter haftet auch\nohne Verschulden.\nHöchstens 2.130.000 €\nKapital je Person,\nSachen zusammen\n1.340.000 €, Personen\nzusammen 6.450.000 €\nje Auto. Mitschuld\nkürzt. Anzeige binnen\n3 Monaten!", .ende, "NOR40241345", lE `kapitalHoechstCent⟩
@@ -164,21 +174,22 @@ def produktBaum : Baum LageP BlattP :=
         (.blatt .keinSchaden)))
 
 def BlattP.kasten : BlattP → Kasten
-  | .neuesRecht => ⟨"p-neu", "Offen: Jetzt gilt noch\ndas Gesetz von 1988,\ndie EU sieht aber\nneues Recht vor\n(Entwurf: ab April\n2027). Frist 3 Jahre\nbeachten und beraten.", .ende, "NOR12036589", lP `pruefe⟩
+  | .neuesRecht => ⟨"p-neu", "Offen: Jetzt gilt noch\ndas Gesetz von 1988,\ndie EU sieht aber\nneues Recht vor\n(Entwurf: ab April\n2027). Produkt\naufheben, Hersteller\noder Händler\nschriftlich anschreiben,\nFrist 3 Jahre ab\nKenntnis beachten,\nberaten.", .ende, "NOR12036589", lP `pruefe⟩
   | .keinSchaden => ⟨"p-selbst", "Für das Produkt selbst\ngibt es das nicht.\nGewährleistung (Baum\nReklamieren) und\nVerschulden bleiben.", .ende, "NOR12036589", lP `Schadenart.erfasst⟩
   | .sachausnahme => ⟨"p-sache", "Dafür gibt es hier\nkeinen Ersatz.\nVerschulden, Vertrag\nund Gewährleistung\nbleiben.", .ende, "NOR40022050", lP `sachschadenErsatz⟩
   | .erloschen => ⟨"p-weg", "Ansprüche nach dem\nProdukthaftungsgesetz\nsind erloschen.\nVerschulden (Bild 2)\nbleibt.", .ende, "NOR12036592", lP `erloschen⟩
   | .keinFehler => ⟨"p-kein", "So haftet der\nHersteller nicht.\nVerschulden und\nVerträge bleiben.", .ende, "NOR12036589", lP `pruefe⟩
-  | .haftet => ⟨"p-haftet", "Hersteller oder\nImporteur haften ohne\nVerschulden, außer sie\nbeweisen eine\nAusnahme. Sachen: nur\nüber 500 €. Klagen Sie binnen 3\nJahren ab Kenntnis,\nhöchstens 10 Jahre ab\nVerkauf.", .ende, "NOR12041226", lP `pruefe⟩
+  | .haftet => ⟨"p-haftet", "Hersteller oder\nImporteur haften ohne\nVerschulden, außer sie\nbeweisen eine\nAusnahme. Sachschäden:\nnur über 500 €, nicht\nbei Sachen, die ein\nUnternehmen vor allem\nim Betrieb verwendet.\nKlagen Sie binnen 3\nJahren ab Kenntnis,\nhöchstens 10 Jahre ab\nVerkauf.", .ende, "NOR12041226", lP `pruefe⟩
   | .haendler => ⟨"p-haendler", "Fragen Sie den Händler\nschriftlich nach\nHersteller, Importeur\noder Lieferant. Nennt\ner keinen in\nangemessener Frist,\nhaftet er selbst.", .ende, "NOR12036589", lP `haftetAls⟩
   | .offen => ⟨"p-offen", "Offen: Ob es ein\nFehler war, ist eine\nWertung. Produkt\naufheben, Fotos,\nRechnung, ärztliche\nBefunde sichern,\nberaten, Frist\nbeachten.", .ende, "NOR12036589", lP `pruefe⟩
 
 def produktDiagramm : Diagramm :=
   zeichnen "Schaden durch ein fehlerhaftes Produkt (Haftung ohne Verschulden).\nUnsicher bei einer Frage? Hersteller anschreiben, beraten." BlattP.kasten produktBaum
 
-/-! ## Bild 4: Amt -/
+/-! ## Bild 14: Amt -/
 
 structure LageM where
+  haft : Wertung
   vollziehung : Wertung
   hoechstgericht : Wertung
   laeuft : Wertung
@@ -186,6 +197,7 @@ structure LageM where
   rechtswidrig : Wertung
 
 inductive BlattM where
+  | haft
   | keinAmt
   | hoechst
   | rechtsmittel
@@ -196,55 +208,98 @@ inductive BlattM where
   deriving DecidableEq, Repr
 
 def amtBaum : Baum LageM BlattM :=
-  .fragen3 "voll" "Handelte die Behörde,\ndas Gericht, die\nPolizei oder die\nSchule hoheitlich\n(beim Vollzug der\nGesetze), nicht wie\nein Privater (z. B.\nVermieter)?" LageM.vollziehung "NOR40148282" (lM `pruefe)
-    (.fragen2 "hg" "Stammt der Schaden aus\neinem Erkenntnis des\nVfGH, des OGH oder des\nVwGH?" LageM.hoechstgericht "NOR40148283" (lM `pruefe) .offen
-      (.blatt .hoechst)
-      (.fragen2 "laeuft" "Läuft noch eine Frist\nfür ein Rechtsmittel\noder eine Beschwerde\ngegen den Bescheid\noder Beschluss?" LageM.laeuft "NOR40148283" (lM `rettungspflichtBefreit) .offen
-        (.blatt .rechtsmittel)
-        (.fragen2 "versaeumt" "Haben Sie ein\nRechtsmittel versäumt,\ndas den Schaden\nverhindert hätte?" LageM.versaeumt "NOR40148283" (lM `vermeidbar) .offen
-          (.blatt .versaeumt)
-          (.fragen3 "rw" "War das Verhalten\nrechtswidrig und hat\ndie Person schuldhaft\ngehandelt?" LageM.rechtswidrig "NOR40148282" (lM `pruefe)
-            (.blatt .fordern) (.blatt .nichts) (.blatt .fordern)))))
-    (.blatt .keinAmt) (.blatt .offen)
+  .fragen2 "haft" "Waren Sie in Haft\n(auch U-Haft), oder\nwurden Sie nach einer\nWiederaufnahme\nfreigesprochen oder\nmilder bestraft?" LageM.haft "NOR40124551" (lT `pruefeArt) .offen
+    (.blatt .haft)
+    (.fragen3 "voll" "Handelte die Behörde,\ndas Gericht, die\nPolizei oder die\nSchule hoheitlich\n(beim Vollzug der\nGesetze), nicht wie\nein Privater (z. B.\nVermieter)?" LageM.vollziehung "NOR40148282" (lM `pruefe)
+      (.fragen2 "hg" "Stammt der Schaden aus\neinem Erkenntnis des\nVfGH, des OGH oder des\nVwGH?" LageM.hoechstgericht "NOR40148283" (lM `pruefe) .offen
+        (.blatt .hoechst)
+        (.fragen2 "laeuft" "Läuft noch eine Frist\nfür ein Rechtsmittel\noder eine Beschwerde\ngegen den Bescheid\noder Beschluss?" LageM.laeuft "NOR40148283" (lM `rettungspflichtBefreit) .offen
+          (.blatt .rechtsmittel)
+          (.fragen2 "versaeumt" "Haben Sie ein\nRechtsmittel versäumt,\ndas den Schaden\nverhindert hätte?" LageM.versaeumt "NOR40148283" (lM `vermeidbar) .offen
+            (.blatt .versaeumt)
+            (.fragen3 "rw" "War das Verhalten\nrechtswidrig und hat\ndie Person schuldhaft\ngehandelt?" LageM.rechtswidrig "NOR40148282" (lM `pruefe)
+              (.blatt .fordern) (.blatt .nichts) (.blatt .fordern)))))
+      (.blatt .keinAmt) (.blatt .offen))
 
 def BlattM.kasten : BlattM → Kasten
+  | .haft => ⟨"m-haft", "Dafür gibt es eine\neigene Entschädigung\n(Bild 15). Die\nAmtshaftung kann\ndaneben bestehen:\nbeides prüfen.", .ende, "NOR40124551", lT `pruefeArt⟩
   | .keinAmt => ⟨"m-privat", "Dann keine\nAmtshaftung.\nVerschulden (Bild 2)\nund Verträge gelten.", .ende, "NOR40148282", lM `pruefe⟩
   | .hoechst => ⟨"m-hoechst", "Daraus gibt es keinen\nErsatz.", .ende, "NOR40148283", lM `pruefe⟩
   | .rechtsmittel => ⟨"m-rm", "Legen Sie das\nRechtsmittel jetzt\nein! Sonst verlieren\nSie Ersatz, soweit es\nden Schaden verhindert\nhätte. Baum Bescheid.", .ende, "NOR40148283", lM `rettungspflichtBefreit⟩
   | .versaeumt => ⟨"m-versaeumt", "Offen: Soweit das\nMittel den Schaden\nverhindert hätte, es\nnicht aussichtslos war\nund Sie sorglos waren,\ngibt es nichts. Lassen\nSie das prüfen; die\nFrist von 3 Jahren\nläuft.", .ende, "NOR40148283", lM `vermeidbar⟩
   | .nichts => ⟨"m-nichts", "So haftet der Staat\nnicht. Lassen Sie es\nprüfen, wenn Sie das\nanders sehen.", .ende, "NOR40148282", lM `pruefe⟩
-  | .fordern => ⟨"m-fordern", "Fordern Sie den\nRechtsträger (Bund,\nLand, Gemeinde)\nschriftlich zur\nZahlung auf. Antwort\nin 3 Monaten, dann\nKlage beim\nLandesgericht. Nur\nGeld, nie gegen die\nPerson. In 3 Jahren ab\nKenntnis.", .ende, "NOR40270761", lM `aufforderungsfristEnde⟩
+  | .fordern => ⟨"m-fordern", "Fordern Sie den\nRechtsträger (Bund,\nLand, Gemeinde)\nschriftlich zur\nZahlung auf; das soll\nvor der Klage sein,\nsonst droht ein\nKostenrisiko. Läuft\ndie Frist bald ab,\nklagen Sie trotzdem\nrechtzeitig. Klage\nbeim Landesgericht,\nnur Geld. 3 Jahre ab\nKenntnis.", .ende, "NOR40270761", lM `aufforderungsfristEnde⟩
   | .offen => ⟨"m-offen", "Offen: Fordern Sie den\nRechtsträger\nschriftlich auf und\nlassen Sie prüfen.\nLaufende\nRechtsmittelfristen\nzuerst!", .ende, "NOR40270761", lM `aufforderungsfristEnde⟩
 
 def amtDiagramm : Diagramm :=
   zeichnen "Schaden durch Behörde, Gericht oder Polizei (Amtshaftung).\nUnsicher bei einer Frage? Rechtsmittel einlegen und beraten." BlattM.kasten amtBaum
 
+/-! ## Bild 15: Haft -/
+
+structure LageH where
+  frei : Wertung
+  wieder : Wertung
+  gesetzwidrig : Wertung
+
+inductive BlattH where
+  | frei
+  | wieder
+  | gesetzwidrig
+  | nein
+  | offen
+  deriving DecidableEq, Repr
+
+def haftBaum : Baum LageH BlattH :=
+  .fragen3 "frei" "Wurden Sie nach der\nHaft freigesprochen\noder das Verfahren\neingestellt (nicht\ndurch Diversion)?" LageH.frei "NOR40124551" (lT `ungerechtfertigt)
+    (.blatt .frei)
+    (.fragen3 "wieder" "Wurden Sie nach einer\nWiederaufnahme (oder\nErneuerung)\nfreigesprochen, außer\nVerfolgung gesetzt\noder milder bestraft?" LageH.wieder "NOR40124551" (lT `wiederaufnahmeErfuellt)
+      (.blatt .wieder)
+      (.fragen3 "gw" "War die Festnahme oder\nHaft gesetzwidrig (z.\nB. ohne Grund oder zu\nlang)?" LageH.gesetzwidrig "NOR40124551" (lT `gesetzwidrigWirksam)
+        (.blatt .gesetzwidrig) (.blatt .nein) (.blatt .offen))
+      (.blatt .offen))
+    (.blatt .offen)
+
+def BlattH.kasten : BlattH → Kasten
+  | .frei => ⟨"h-frei", "Grundsätzlich Ersatz:\n20 bis 50 € je Tag für\ndie Haft, dazu\nSchäden wie\nentgangenen Verdienst.\nKein Ersatz für\nangerechnete Tage;\nAusnahmen und Kürzung\n(Verdacht, Mitschuld)\nmöglich. Frist 3\nJahre ab Kenntnis,\nnie vor 1 Jahr nach\nRechtskraft. Zuerst\nFinanzprokuratur\nauffordern.", .ende, "NOR40124553", lT `pruefeArt⟩
+  | .wieder => ⟨"h-wieder", "Ersatz möglich: 20 bis\n50 € je Hafttag und\nandere Schäden.\nAusnahmen und Kürzung\nmöglich. Frist 3\nJahre ab Kenntnis, nie\nvor 1 Jahr nach\nRechtskraft. Zuerst\nFinanzprokuratur\nauffordern.", .ende, "NOR40124553", lT `wiederaufnahmeErfuellt⟩
+  | .gesetzwidrig => ⟨"h-gw", "Ersatz: 20 bis 50 € je\nHafttag und andere\nSchäden, auch ohne\nFreispruch. Das\nGericht kann wegen\nMitschuld kürzen.\nFrist 3 Jahre ab\nKenntnis, nie vor 1\nJahr nach Rechtskraft.\nZuerst\nFinanzprokuratur\nauffordern.", .ende, "NOR40124553", lT `gesetzwidrigWirksam⟩
+  | .nein => ⟨"h-nein", "So gibt es keine\nHaftentschädigung\n(auch nicht nach\nDiversion). Prüfen Sie\ndie Amtshaftung (Bild\n14) und lassen Sie\nsich beraten.", .ende, "NOR40124551", lT `pruefeArt⟩
+  | .offen => ⟨"h-offen", "Offen: Machen Sie den\nAnspruch trotzdem\nbeim Bund\n(Finanzprokuratur)\ngeltend und lassen Sie\nsich beraten. Frist 3\nJahre ab Kenntnis.", .ende, "NOR40057732", lT `pruefeArt⟩
+
+def haftDiagramm : Diagramm :=
+  zeichnen "Haft: Haftentschädigung (StEG). Gilt für Haft, die ab 2011 begonnen hat.\nFrühere Haft: rasch beraten, Fristen laufen." BlattH.kasten haftBaum
+
 /-! ## Vergleich mit dem Modell -/
 
-/-- **Satz:** Ohne Ausnahme für Insassen und unbefugte Benützer folgt Bild 1 dem Modell `pruefe` für jeden Unfall und jede Entlastung: nicht anwendbar, frei oder haftet. -/
+/-- **Satz:** Ohne Ausnahme für Insassen und unbefugte Benützer folgt Bild 11 dem Modell `pruefe` für jeden Unfall und jede Entlastung: nicht anwendbar, frei oder haftet. Die Frage nach dem
+Auslösen durch einen Dritten oder ein Tier ist `außerordentliche Betriebsgefahr` ohne ein sonst unabwendbares Ereignis. -/
 theorem sonder_kfz_wie_modell (u : EKHG.Haftung.Unfall) (e : EKHG.Haftung.Entlastung) :
-    let l : LageK := ⟨.ofBool (EKHG.Haftung.anwendbar u), .nein, .nein, .ofBool (EKHG.Haftung.haftungAusgeschlossen e)⟩
+    let l : LageK := ⟨.ofBool (EKHG.Haftung.anwendbar u), .nein, .nein,
+      .ofBool (!e.fehlerOderVersagen && (e.sonstUnabwendbar || (e.verhaltenGeschaedigterDritterOderTier && e.gebotenSorgfaltBeachtet))),
+      .ofBool (e.ausserordentlicheBetriebsgefahr && !e.sonstUnabwendbar)⟩
     (auswerten l kfzBaum = .nicht ↔ EKHG.Haftung.pruefe u e = .nichtAnwendbar) ∧
     (auswerten l kfzBaum = .frei ↔ EKHG.Haftung.pruefe u e = .ausgeschlossen) ∧
     (auswerten l kfzBaum = .haftet ↔ EKHG.Haftung.pruefe u e = .haftet) := by
   intro l
-  unfold l EKHG.Haftung.pruefe
-  cases EKHG.Haftung.anwendbar u <;> cases EKHG.Haftung.haftungAusgeschlossen e <;> decide
+  unfold l EKHG.Haftung.pruefe EKHG.Haftung.haftungAusgeschlossen EKHG.Haftung.unabwendbar
+  obtain ⟨a, b, c, d, f⟩ := e
+  cases EKHG.Haftung.anwendbar u <;> cases a <;> cases b <;> cases c <;> cases d <;> cases f <;> decide
 
-/-- **Satz:** Die Kästen für Insassen und Benützer ohne Willen des Halters folgen `insasseAusgenommen` und `benuetzer`. -/
+/-- **Satz:** Der Kasten für Insassen folgt `insasseAusgenommen`: nur bei Verletzung oder Tod Beförderter, nicht bei Sachschäden; der Kasten für Benützer ohne Willen des Halters folgt `benuetzer`. -/
 theorem sonder_kfz_ausnahmen_wie_modell (w t : Bool) (e : Wertung) :
-    (auswerten ⟨.ja, .ofBool (EKHG.Haftung.insasseAusgenommen w t), .nein, e⟩ kfzBaum = .insasse ↔ w = true ∨ t = true) ∧
-    (auswerten ⟨.ja, .nein, .ja, e⟩ kfzBaum = .benuetzer ∧ (EKHG.Haftung.benuetzer true false t).benuetzerAnStelleDesHalters = true) := by
+    (auswerten ⟨.ja, .ofBool (EKHG.Haftung.insasseAusgenommen .verletzung true w t), .nein, e, .nein⟩ kfzBaum = .insasse ↔ w = true ∨ t = true) ∧
+    EKHG.Haftung.insasseAusgenommen .sache true w t = false ∧
+    (auswerten ⟨.ja, .nein, .ja, e, .nein⟩ kfzBaum = .benuetzer ∧ (EKHG.Haftung.benuetzer true false t).benuetzerAnStelleDesHalters = true) := by
   cases w <;> cases t <;> cases e <;> decide
 
-/-- **Satz:** Die Beträge im Kasten ‚Halter haftet‘ sind die des Modells (§§ 15, 16). -/
+/-- **Satz:** Die Beträge in den Kästen sind die des Modells (§§ 15, 16 EKHG, § 2 PHG, § 5 StEG). -/
 theorem sonder_zahlen_wie_modell :
     EKHG.Haftung.kapitalHoechstCent = 2130000 * 100 ∧ EKHG.Haftung.sachHoechstCent = 1340000 * 100 ∧
     EKHG.Haftung.gesamtHoechstPersonenCent = 6450000 * 100 ∧ PHG.Haftung.selbstbehaltCent = 500 * 100 ∧
-    PHG.Haftung.erloeschensfristJahre = 10 := by
+    PHG.Haftung.erloeschensfristJahre = 10 ∧ StEG.Hoehe.mindestProTagCent = 20 * 100 ∧ StEG.Hoehe.hoechstProTagCent = 50 * 100 := by
   decide
 
-/-- **Satz:** Bild 2 sagt ‚verloren‘ genau dann, wenn `anzeigeVerlust` bei abgelaufener Frist ‚ja‘ ergibt, und ‚offen‘ bei offener Ausnahme. -/
+/-- **Satz:** Bild 12 sagt ‚verloren‘ genau dann, wenn `anzeigeVerlust` bei abgelaufener Frist ‚ja‘ ergibt, und ‚offen‘ bei offener Ausnahme. -/
 theorem sonder_anzeige_wie_modell (a : Wertung) :
     (auswerten ⟨.nein, .ja, a⟩ anzeigeBaum = .verloren ↔ EKHG.Haftung.anzeigeVerlust false a .nein = .ja) ∧
     (auswerten ⟨.nein, .ja, a⟩ anzeigeBaum = .ausnahme ↔ EKHG.Haftung.anzeigeVerlust false a .nein = .nein) ∧
@@ -263,9 +318,52 @@ theorem sonder_produkt_wie_modell (schaden : Nat) (u : Bool) :
   · rw [decide_eq_true h]; exact ⟨fun _ => h, fun _ => rfl⟩
   · rw [decide_eq_false h]; exact ⟨fun hh => absurd hh (by decide), fun hh => absurd hh h⟩
 
-/-- **Satz:** Bild 4: Wer ein Rechtsmittel versäumt hat, landet im Offen-Kasten; dort sagt auch das Modell ‚Rettungspflicht offen‘, solange Aussicht und Sorgfalt nicht feststehen. -/
+/-- **Satz:** Bild 14 über alle Antworten: welche Kästen wann erreicht werden. -/
+theorem sonder_amt_kaesten (h v g l s r : Wertung) :
+    let b := auswerten ⟨h, v, g, l, s, r⟩ amtBaum
+    (b = .haft ↔ h = .ja) ∧ (b = .keinAmt ↔ h = .nein ∧ v = .nein) ∧ (b = .hoechst ↔ h = .nein ∧ v = .ja ∧ g = .ja) ∧
+    (b = .rechtsmittel ↔ h = .nein ∧ v = .ja ∧ g = .nein ∧ l = .ja) ∧ (b = .versaeumt ↔ h = .nein ∧ v = .ja ∧ g = .nein ∧ l = .nein ∧ s = .ja) ∧
+    (b = .nichts ↔ h = .nein ∧ v = .ja ∧ g = .nein ∧ l = .nein ∧ s = .nein ∧ r = .nein) ∧
+    (b = .fordern ↔ h = .nein ∧ v = .ja ∧ g = .nein ∧ l = .nein ∧ s = .nein ∧ r ≠ .nein) := by
+  cases h <;> cases v <;> cases g <;> cases l <;> cases s <;> cases r <;> decide
+
+/-- **Satz:** Die festen Ausschlüsse des Amtsbildes sind die des Modells (keine Vollziehung, Höchstgericht, nicht rechtswidrig). -/
+theorem sonder_amt_modell (schaden : Nat) :
+    AHG.Haftung.pruefe ⟨false, true, .leicht, schaden, 0, false, .offen, .offen, false⟩ = .keineVollziehung ∧
+    AHG.Haftung.pruefe ⟨true, true, .leicht, schaden, 0, false, .offen, .offen, true⟩ = .hoechstgerichtlichesErkenntnis ∧
+    AHG.Haftung.pruefe ⟨true, false, .leicht, schaden, 0, false, .offen, .offen, false⟩ = .nichtRechtswidrig := by
+  refine ⟨rfl, rfl, rfl⟩
+
+/-- Sachverhalt des Haftbildes im Modell: inländische Haft wegen Verdachts, ohne die Ausschlussgründe des § 3 Abs 1 Z 2 bis 4. -/
+def haftLage (ausgang : StEG.Anspruch.Ausgang) (neu : StEG.Anspruch.Neuentscheidung) (gw : Wertung) : StEG.Anspruch.Lage :=
+  { inlaendischeStelle := true, freiheitsentzug := true, gesetzwidrig := gw, bindend := false, verdacht := true, inlaendischeEntscheidung := true,
+    ausgang := ausgang, neuentscheidung := neu, ermaechtigungZurueck := false, zurechnungsunfaehig := false, gesetzesaenderung := false,
+    haftzeit := .strafhaft }
+
+/-- Steht in diesem Fall des Modells ein Anspruch dem Grunde nach fest? -/
+def istAnspruch : StEG.Anspruch.ArtErgebnis → Bool
+  | .anspruch _ => true
+  | _ => false
+
+/-- **Satz:** Die Kästen des Haftbildes folgen `pruefeArt`: Freispruch, Wiederaufnahme und Gesetzwidrigkeit führen zum Anspruch dem Grunde nach, Diversion nicht, ohne alle drei gibt es nichts. -/
+theorem sonder_haft_wie_modell (w g : Wertung) :
+    (auswerten ⟨.ja, w, g⟩ haftBaum = .frei ∧
+      istAnspruch (StEG.Anspruch.pruefeArt (haftLage .freispruch .keine g) .ungerechtfertigt) = true) ∧
+    (auswerten ⟨.nein, .ja, g⟩ haftBaum = .wieder ∧
+      istAnspruch (StEG.Anspruch.pruefeArt (haftLage .sonstiger .freispruchOderAusserVerfolgung g) .wiederaufnahme) = true) ∧
+    (auswerten ⟨.nein, .nein, g⟩ haftBaum = .gesetzwidrig ↔
+      istAnspruch (StEG.Anspruch.pruefeArt (haftLage .sonstiger .keine g) .gesetzwidrig) = true) ∧
+    (auswerten ⟨.nein, .nein, g⟩ haftBaum = .offen ↔ StEG.Anspruch.pruefeArt (haftLage .sonstiger .keine g) .gesetzwidrig = .offen) ∧
+    (auswerten ⟨.nein, .nein, g⟩ haftBaum = .nein ↔
+      StEG.Anspruch.pruefeArt (haftLage .sonstiger .keine g) .gesetzwidrig = .nichtErfuellt ∧
+      StEG.Anspruch.pruefeArt (haftLage .sonstiger .keine g) .ungerechtfertigt = .nichtErfuellt ∧
+      StEG.Anspruch.pruefeArt (haftLage .sonstiger .keine g) .wiederaufnahme = .nichtErfuellt) ∧
+    StEG.Anspruch.pruefeArt (haftLage .diversion .keine g) .ungerechtfertigt = .ausgeschlossen .diversion := by
+  cases w <;> cases g <;> decide
+
+/-- **Satz:** Bild 14: Wer ein Rechtsmittel versäumt hat, landet im Offen-Kasten; dort sagt auch das Modell ‚Rettungspflicht offen‘, solange Aussicht und Sorgfalt nicht feststehen. -/
 theorem sonder_amt_wie_modell (schaden : Nat) (h : 0 < schaden) :
-    auswerten ⟨.ja, .nein, .nein, .ja, .ja⟩ amtBaum = .versaeumt ∧
+    auswerten ⟨.nein, .ja, .nein, .nein, .ja, .ja⟩ amtBaum = .versaeumt ∧
     AHG.Haftung.pruefe ⟨true, true, .leicht, schaden, schaden, false, .offen, .offen, false⟩ = .rettungspflichtOffen := by
   refine ⟨rfl, ?_⟩
   have h0 : (schaden == 0) = false := by simp; omega
@@ -276,21 +374,21 @@ theorem sonder_amt_wie_modell (schaden : Nat) (h : 0 < schaden) :
 
 theorem sonder_offen_sichtbar :
     offeneGezeichnet BlattK.kasten [kfzBaum] = true ∧ offeneGezeichnet BlattA.kasten [anzeigeBaum] = true ∧
-    offeneGezeichnet BlattP.kasten [produktBaum] = true ∧ offeneGezeichnet BlattM.kasten [amtBaum] = true := by
+    offeneGezeichnet BlattP.kasten [produktBaum] = true ∧ offeneGezeichnet BlattM.kasten [amtBaum] = true ∧ offeneGezeichnet BlattH.kasten [haftBaum] = true := by
   decide +kernel
 
 theorem sonder_verlinkt :
     alleKnotenVerlinkt kfzDiagramm = true ∧ alleKnotenVerlinkt anzeigeDiagramm = true ∧ alleKnotenVerlinkt produktDiagramm = true ∧
-    alleKnotenVerlinkt amtDiagramm = true := by
+    alleKnotenVerlinkt amtDiagramm = true ∧ alleKnotenVerlinkt haftDiagramm = true := by
   decide +kernel
 
 theorem sonder_wohlgeformt :
-    kfzDiagramm.Wohlgeformt ∧ anzeigeDiagramm.Wohlgeformt ∧ produktDiagramm.Wohlgeformt ∧ amtDiagramm.Wohlgeformt := by
+    kfzDiagramm.Wohlgeformt ∧ anzeigeDiagramm.Wohlgeformt ∧ produktDiagramm.Wohlgeformt ∧ amtDiagramm.Wohlgeformt ∧ haftDiagramm.Wohlgeformt := by
   decide +kernel
 
 theorem sonder_blaetter_erreichbar :
-    [(⟨.nein, .nein, .nein, .nein⟩ : LageK), ⟨.ja, .ja, .nein, .nein⟩, ⟨.ja, .nein, .ja, .nein⟩, ⟨.ja, .nein, .nein, .ja⟩, ⟨.ja, .nein, .nein, .nein⟩,
-      ⟨.offen, .nein, .nein, .nein⟩, ⟨.ja, .nein, .nein, .offen⟩].map (auswerten · kfzBaum) =
+    [(⟨.nein, .nein, .nein, .nein, .nein⟩ : LageK), ⟨.ja, .ja, .nein, .nein, .nein⟩, ⟨.ja, .nein, .ja, .nein, .nein⟩, ⟨.ja, .nein, .nein, .ja, .nein⟩,
+      ⟨.ja, .nein, .nein, .nein, .nein⟩, ⟨.offen, .nein, .nein, .nein, .nein⟩, ⟨.ja, .nein, .nein, .offen, .nein⟩].map (auswerten · kfzBaum) =
       [.nicht, .insasse, .benuetzer, .frei, .haftet, .offen, .offen] ∧
     [(⟨.ja, .nein, .nein⟩ : LageA), ⟨.nein, .nein, .nein⟩, ⟨.nein, .ja, .ja⟩, ⟨.nein, .ja, .nein⟩, ⟨.nein, .ja, .offen⟩].map (auswerten · anzeigeBaum) =
       [.gewahrt, .jetzt, .ausnahme, .verloren, .offen] ∧
@@ -298,9 +396,12 @@ theorem sonder_blaetter_erreichbar :
       ⟨.nein, .nein, .ja, .ja, .nein, .nein, .nein⟩, ⟨.nein, .ja, .nein, .nein, .ja, .nein, .nein⟩, ⟨.nein, .ja, .nein, .nein, .nein, .nein, .nein⟩,
       ⟨.nein, .ja, .nein, .nein, .nein, .ja, .ja⟩, ⟨.nein, .ja, .nein, .nein, .nein, .ja, .nein⟩, ⟨.nein, .ja, .nein, .nein, .nein, .offen, .nein⟩].map (auswerten · produktBaum) =
       [.neuesRecht, .keinSchaden, .sachausnahme, .erloschen, .keinFehler, .haftet, .haendler, .offen] ∧
-    [(⟨.nein, .nein, .nein, .nein, .ja⟩ : LageM), ⟨.ja, .ja, .nein, .nein, .ja⟩, ⟨.ja, .nein, .ja, .nein, .ja⟩, ⟨.ja, .nein, .nein, .ja, .ja⟩,
-      ⟨.ja, .nein, .nein, .nein, .nein⟩, ⟨.ja, .nein, .nein, .nein, .ja⟩, ⟨.offen, .nein, .nein, .nein, .nein⟩].map (auswerten · amtBaum) =
-      [.keinAmt, .hoechst, .rechtsmittel, .versaeumt, .nichts, .fordern, .offen] := by
+    [(⟨.ja, .nein, .nein, .nein, .nein, .nein⟩ : LageM), ⟨.nein, .nein, .nein, .nein, .nein, .ja⟩, ⟨.nein, .ja, .ja, .nein, .nein, .ja⟩,
+      ⟨.nein, .ja, .nein, .ja, .nein, .ja⟩, ⟨.nein, .ja, .nein, .nein, .ja, .ja⟩, ⟨.nein, .ja, .nein, .nein, .nein, .nein⟩,
+      ⟨.nein, .ja, .nein, .nein, .nein, .ja⟩, ⟨.nein, .offen, .nein, .nein, .nein, .nein⟩].map (auswerten · amtBaum) =
+      [.haft, .keinAmt, .hoechst, .rechtsmittel, .versaeumt, .nichts, .fordern, .offen] ∧
+    [(⟨.ja, .nein, .nein⟩ : LageH), ⟨.nein, .ja, .nein⟩, ⟨.nein, .nein, .ja⟩, ⟨.nein, .nein, .nein⟩, ⟨.offen, .nein, .nein⟩].map (auswerten · haftBaum) =
+      [.frei, .wieder, .gesetzwidrig, .nein, .offen] := by
   decide
 
 end AustrianLawLean.ABGB.DiagrammSchadenSonder
