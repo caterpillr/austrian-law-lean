@@ -555,14 +555,14 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
   - [x] Muss ich Studienbeitrag zahlen? §§ 62, 91, 92 UG (`UG.Studienbeitrag`). Module vorhanden.
 
   **N. Steuern** (neben den Seiten „Steuern“)
-  - [ ] Haus oder Wohnung verkauft: Fällt Immobilienertragsteuer an? §§ 30, 30a EStG (`EStG.Immobilienertragsteuer`). Module vorhanden.
-  - [ ] Muss ich eine Steuererklärung machen, oder lohnt sich der Antrag? §§ 40 bis 46 EStG (`EStG.Veranlagung`,
+  - [x] Haus oder Wohnung verkauft: Fällt Immobilienertragsteuer an? §§ 30, 30a EStG (`EStG.Immobilienertragsteuer`). Module vorhanden.
+  - [x] Muss ich eine Steuererklärung machen, oder lohnt sich der Antrag? §§ 40 bis 46 EStG (`EStG.Veranlagung`,
     `Veranlagungsverfahren`). Module vorhanden.
-  - [ ] Haus geerbt, geschenkt oder gekauft: Wie viel Grunderwerbsteuer? §§ 3, 7 GrEStG (`GrEStG.Tarif`, `Befreiungen`,
+  - [x] Haus geerbt, geschenkt oder gekauft: Wie viel Grunderwerbsteuer? §§ 3, 7 GrEStG (`GrEStG.Tarif`, `Befreiungen`,
     `Ehewohnung`). Module vorhanden.
-  - [ ] Auto aus dem Ausland: Was muss ich tun, fällt NoVA an? §§ 28a bis 28d, 31a KFG, §§ 1 bis 6 NoVAG (`KFG.Autoimport`,
+  - [x] Auto aus dem Ausland: Was muss ich tun, fällt NoVA an? §§ 28a bis 28d, 31a KFG, §§ 1 bis 6 NoVAG (`KFG.Autoimport`,
     `NoVAG.Abgabe`). Module vorhanden.
-  - [ ] ORF-Beitrag: Muss ich zahlen, kann ich befreit werden? §§ 2 bis 6, 15 ORF-Beitrags-Gesetz (`ORFBeitrG.Beitragspflicht`,
+  - [x] ORF-Beitrag: Muss ich zahlen, kann ich befreit werden? §§ 2 bis 6, 15 ORF-Beitrags-Gesetz (`ORFBeitrG.Beitragspflicht`,
     `Befreiung`). Module vorhanden.
 
   **O. Aufenthalt, Staatsbürgerschaft, Wehrdienst**

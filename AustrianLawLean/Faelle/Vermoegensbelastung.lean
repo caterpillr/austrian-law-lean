@@ -258,7 +258,7 @@ theorem luecken :
       (depotVerkaufen .forderungswertpapier ⟨2005, 6, 1⟩ ⟨2026, 11, 20⟩ false 1500000 1000000)
       = some none ∧
     betragVon .immobilienertragsteuer
-      (verkaufen { privat := false, erloes := 1, anschaffungskosten := 1,
+      (verkaufen { privat := false, verkaufNach2026 := false, erloes := 1, anschaffungskosten := 1,
                    hauptwohnsitz :=
                      { eigenheimOderWohnung := false, durchgehendSeitAnschaffung := false,
                        monateSeitAnschaffung := 0, laengsterDurchgehenderInLetzten10Jahren := 0,

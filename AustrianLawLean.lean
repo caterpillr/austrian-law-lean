@@ -1882,6 +1882,8 @@ import AustrianLawLean.EStG.Arbeitgeberleistungen
 import AustrianLawLean.EStG.Bausparpraemie
 import AustrianLawLean.EStG.Belastung
 import AustrianLawLean.EStG.BetrieblicheMeldung
+import AustrianLawLean.EStG.DiagrammImmoEst
+import AustrianLawLean.EStG.DiagrammSteuererklaerung
 import AustrianLawLean.EStG.Dienstverhaeltnis
 import AustrianLawLean.EStG.EinkuenfteUndVermietung
 import AustrianLawLean.EStG.Einkunftsarten
@@ -3764,6 +3766,7 @@ import AustrianLawLean.GrEStG.Anteile
 import AustrianLawLean.GrEStG.Befreiungen
 import AustrianLawLean.GrEStG.Bemessungsgrundlage
 import AustrianLawLean.GrEStG.Betriebsfreibetrag
+import AustrianLawLean.GrEStG.DiagrammGrundstueck
 import AustrianLawLean.GrEStG.Ehewohnung
 import AustrianLawLean.GrEStG.Erklaerung
 import AustrianLawLean.GrEStG.Gegenleistung
@@ -4289,6 +4292,7 @@ import AustrianLawLean.KFG.Beladung
 import AustrianLawLean.KFG.Beleuchtung
 import AustrianLawLean.KFG.Blaulicht
 import AustrianLawLean.KFG.Bremsen
+import AustrianLawLean.KFG.DiagrammAutoimport
 import AustrianLawLean.KFG.Einzelgenehmigung
 import AustrianLawLean.KFG.Fahrlehrer
 import AustrianLawLean.KFG.Fahrschulbetrieb
@@ -5322,6 +5326,7 @@ import AustrianLawLean.OoeWVG.Anschluss
 import AustrianLawLean.OoeWVG.Ausnahmen
 import AustrianLawLean.ORFBeitrG.Befreiung
 import AustrianLawLean.ORFBeitrG.Beitragspflicht
+import AustrianLawLean.ORFBeitrG.DiagrammBeitrag
 import AustrianLawLean.ORFBeitrG.Meldung
 import AustrianLawLean.ORFBeitrG.Verfahren
 import AustrianLawLean.OrgHG.Haftung

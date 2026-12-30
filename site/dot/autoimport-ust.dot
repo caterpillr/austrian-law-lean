@@ -1,0 +1,17 @@
+digraph "Umsatzsteuer bei Neufahrzeugen (für Private)" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Umsatzsteuer bei Neufahrzeugen (für Private)"; labelloc=t; fontname="Helvetica";
+  "neuEU" [label="In einem EU-Staat gekauft\nund beim Kauf neu (seit\nErstinbetriebnahme höchstens\n6 Monate oder höchstens\n6 000 km)?", URL="docs/AustrianLawLean/NoVAG/Abgabe.html#AustrianLawLean.NoVAG.Abgabe.bruttoPreis", tooltip="In einem EU-Staat gekauft und beim Kauf neu (seit Erstinbetriebnahme höchstens 6 Monate oder höchstens 6 000 km)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254357/NOR40254357.html", fillcolor="#dbe9f7"];
+  "herkunft" [label="Kam es gleich mit dem Kauf\nhierher (geliefert oder\nselbst hergebracht)?", URL="docs/AustrianLawLean/NoVAG/Abgabe.html#AustrianLawLean.NoVAG.Abgabe.bruttoPreis", tooltip="Kam es gleich mit dem Kauf hierher (geliefert oder selbst hergebracht)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254357/NOR40254357.html", fillcolor="#f2f2f2"];
+  "u-ja" [label="20 % Umsatzsteuer selbst\nerklären und zahlen, binnen\neinem Monat nach Entstehen\nder Schuld. Der Verkäufer\nverrechnet sie nicht.", URL="docs/AustrianLawLean/NoVAG/Abgabe.html#AustrianLawLean.NoVAG.Abgabe.bruttoPreis", tooltip="20 % Umsatzsteuer selbst erklären und zahlen, binnen einem Monat nach Entstehen der Schuld. Der Verkäufer verrechnet sie nicht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254357/NOR40254357.html", fillcolor="#d0d0d0", peripheries=2];
+  "u-nein" [label="Keine österreichische\nErwerbsteuer. Aus einem\nLand außerhalb der EU:\nAbgaben beim Zoll.", URL="docs/AustrianLawLean/NoVAG/Abgabe.html#AustrianLawLean.NoVAG.Abgabe.bruttoPreis", tooltip="Keine österreichische Erwerbsteuer. Aus einem Land außerhalb der EU: Abgaben beim Zoll.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254357/NOR40254357.html", fillcolor="#d0d0d0", peripheries=2];
+  "u-offen" [label="Offen: Kaufbeleg, Erst-\nzulassung und Kilometer-\nstand prüfen. Im Zweifel\nbeim Finanzamt fragen.", URL="docs/AustrianLawLean/NoVAG/Abgabe.html#AustrianLawLean.NoVAG.Abgabe.bruttoPreis", tooltip="Offen: Kaufbeleg, Erst- zulassung und Kilometer- stand prüfen. Im Zweifel beim Finanzamt fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254357/NOR40254357.html", fillcolor="#d0d0d0", peripheries=2];
+  "neuEU" -> "herkunft" [label="ja"];
+  "herkunft" -> "u-ja" [label="ja"];
+  "herkunft" -> "u-nein" [label="nein: dort\nbenutzt, später\nübersiedelt, nie\ngeplant"];
+  "herkunft" -> "u-offen" [label="anders,\nunklar oder\nschon geplant"];
+  "neuEU" -> "u-nein" [label="nein"];
+  "neuEU" -> "u-offen" [label="unklar"];
+}
