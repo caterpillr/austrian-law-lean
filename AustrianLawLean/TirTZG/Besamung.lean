@@ -3,7 +3,7 @@ import AustrianLawLean.Tierzucht.Besamung
 /-!
 # Tiroler Tierzuchtgesetz 2019: Natursprung, Samen, Embryonen, Erbfehler, Besamungstechniker (§§ 6 bis 12)
 
-Gesetzesnummer 20000785. Fassung: RIS, geltende Fassung am 29. Dezember 2026: § 6 LTI40042362, § 7 LTI40042363, § 8 LTI40042364,
+Gesetzesnummer `20000785`. Fassung: RIS, geltende Fassung am 29. Dezember 2026: § 6 LTI40042362, § 7 LTI40042363, § 8 LTI40042364,
 § 10 LTI40042366, § 11 LTI40042367, § 21 LTI40042377 (seit 1. Mai 2019), § 9 LTI40046697 (seit 1. Jänner 2022), § 12 LTI40050121
 (seit 1. Jänner 2024).
 
@@ -20,10 +20,13 @@ für § 12 vor dem 1. Jänner 2024 ebenso; die früheren Fassungen dieser beiden
 rechtmäßig nach dem Tiroler Tierzuchtgesetz 2008 als Besamungstechniker oder Eigenbestandsbesamer tätig war, darf die Tätigkeit weiter
 ausüben (§ 21 Abs 5).
 
+Die Aufbewahrungsfunktionen antworten `none`, wenn der Beginn vor dem Inkrafttreten liegt (die alten Pflichten gelten in der bisherigen
+Form weiter) oder der Stichtag vor dem Beginn.
+
 ## Befunde
 
 * Nach § 10 lit. b brauchen Embryonen und Eizellen von Zuchtequiden und Hybridzuchtschweinen keine geprüften Spendertiere, auch dann
-  nicht, wenn das Zuchtprogramm eine Prüfung fordert. Der Text schreibt „Hybridzuchtscheinen“; gemeint sind offenbar die
+  nicht, wenn das Zuchtprogramm eine Prüfung fordert (§ 10 lit. b; die Bindung des Verbands an sein Zuchtprogramm nach § 3 Abs 2 bleibt). Der Text schreibt „Hybridzuchtscheinen“; gemeint sind offenbar die
   Hybridzuchtschweine (Schreibfehler).
 * § 7 verlangt auch bei Zuchtschweinen die Identifizierung des Spendertieres durch Blutgruppe oder gleich verlässliche Methode, ohne
   Rücksicht auf das Zuchtprogramm.
@@ -38,6 +41,8 @@ ausüben (§ 21 Abs 5).
 
 ## Nicht modelliert
 
+* Die Nachweise, die der Anzeige anzuschließen sind, und die Grenze von drei Monaten für ihr Alter (`hoechstensDreiMonateAlt` rechnet
+  nur das Alter); `angezeigt` meint die Anzeige mit den verlangten Nachweisen.
 * Die Inhalte von Belegschein, Besamungsschein, Embryoübertragungsschein und Aufzeichnungen.
 * Das Verfahren zum Samenverbot (§ 9 Abs 3, 4 und 6) und die Verordnungsermächtigungen (§§ 13, 18).
 
@@ -48,7 +53,7 @@ ausüben (§ 21 Abs 5).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 6 bis 12 Tir. TZG 2019 (Natursprung, Samen, Embryonen, Samenverbot, Besamungstechniker) | `equidenembryo_nie_pruefpflichtig`
+-- Modultabelle: §§ 6 bis 12 Tir. TZG 2019 (Natursprung, Samen, Embryonen, Samenverbot, Besamungstechniker) | `verbot_schliesst_aus`
 
 namespace AustrianLawLean.TirTZG.Besamung
 
@@ -82,21 +87,26 @@ structure Samen where
   verbotVerordnung : Bool
   deriving DecidableEq, Repr
 
-/-- Die Voraussetzungen des § 7 lit. a bis e. -/
+/-- Die Voraussetzungen des § 7 lit. a bis e.
+    @key p7 -/
 def anforderungen (s : Samen) : Bool :=
   s.zugelasseneStelle && s.identifiziert && samenPruefungErfuellt s.spender s.pruefung && s.gekennzeichnet
     && (!s.bescheinigungVerlangt || s.bescheinigungMit)
 
 /-- § 7 Tir. TZG 2019 mit den Verboten nach § 9 Abs 2 und 5 (§ 19 Abs 1 Z 18): notwendige Voraussetzungen der Abgabe. Der Bescheid
     trifft nur die gewinnende Station, die Verordnung jede Abgabe. `none` vor dem Geltungsbeginn (bei behauptetem Verbot vor dem
-    1. Jänner 2022). -/
+    1. Jänner 2022).
+    @key p7 -/
 def abgabeStehtNichtEntgegen (s : Samen) (tag : Datum) : Option Bool :=
   if Datum.lt tag inkraft then none
   else if (s.verbotBescheid || s.verbotVerordnung) && Datum.lt tag inkraftErbfehler then none
   else some (anforderungen s && !(s.verbotBescheid && s.gewinnendeStation) && !s.verbotVerordnung)
 
 /-- § 8 Abs 1 und 5: Verwendung zur künstlichen Besamung. Der Bescheid nach § 9 Abs 2 verbietet die Verwendung nicht, erst die
-    Verordnung nach Abs 5; die Ausnahme für denselben Betrieb weicht nur von § 8 Abs 1 ab. -/
+    Verordnung nach Abs 5; die Ausnahme für denselben Betrieb weicht nur von § 8 Abs 1 ab.
+    @key p8/abs1
+    @key p8/abs5
+    @nicht-modelliert p8/abs4: Tierzuchtbescheinigung auf Verlangen, Dokumentenpflicht -/
 def verwendungStehtNichtEntgegen (s : Samen) (selberBetrieb : Bool) (tag : Datum) : Option Bool :=
   if Datum.lt tag inkraft then none
   else if s.verbotVerordnung && Datum.lt tag inkraftErbfehler then none
@@ -153,13 +163,15 @@ def embryoPruefungErfuellt (e : Embryonen) : Bool :=
   | .rind | .schwein | .schaf | .ziege => e.geprueft
   | .equide | .hybridschwein => true
 
-/-- § 10 Tir. TZG 2019: notwendige Voraussetzungen der Abgabe; § 11 Abs 1 verlangt für die Verwendung dieselben. -/
+/-- § 10 Tir. TZG 2019: notwendige Voraussetzungen der Abgabe; § 11 Abs 1 verlangt für die Verwendung dieselben.
+    @key p11/abs1
+    @nicht-modelliert p11/abs3: Bescheinigung bei der Übertragung, Dokumentenpflicht -/
 def embryoAbgabeStehtNichtEntgegen (e : Embryonen) (tag : Datum) : Option Bool :=
   if Datum.lt tag inkraft then none
   else some (e.zugelasseneStelle && embryoPruefungErfuellt e && e.gekennzeichnet
     && (!e.bescheinigungVerlangt || e.bescheinigungMit))
 
-/-- § 10 lit. b: Ein Embryo eines Zuchtpferds wird an der fehlenden Prüfung nie gehindert. -/
+/-- § 10 lit. b: Ein Embryo eines Zuchtpferds wird an der fehlenden Prüfung nie gehindert (entfaltet die Definition). -/
 theorem equidenembryo_nie_pruefpflichtig (e : Embryonen) (b : Bool) (tag : Datum) (h : e.spender = .equide) :
     embryoAbgabeStehtNichtEntgegen { e with geprueft := b } tag = embryoAbgabeStehtNichtEntgegen { e with geprueft := true } tag := by
   obtain ⟨z, sp, g, k, v, m⟩ := e
@@ -195,7 +207,8 @@ structure Person where
   altberechtigt : Bool
   deriving DecidableEq, Repr
 
-/-- § 12 Abs 3: Ist die Verlässlichkeit am Tag `tag` verneint? Eine Verwaltungsstrafe allein lässt das offen. -/
+/-- § 12 Abs 3: Ist die Verlässlichkeit am Tag `tag` verneint? Eine Verwaltungsstrafe allein lässt das offen.
+    @key p12/abs3 -/
 def unzuverlaessig (p : Person) (tag : Datum) : Wertung :=
   let im (d : Option Datum) : Wertung := match d with
     | none => .nein
@@ -213,7 +226,24 @@ inductive Taetigkeit where
 def zuverlaessig (p : Person) (tag : Datum) : Wertung :=
   Wertung.und (Wertung.nicht (unzuverlaessig p tag)) p.verlaesslich
 
-/-- § 12 Abs 1, 4 und 7, § 21 Abs 5: steht § 12 der Tätigkeit am Tag `tag` entgegen? `none` vor dem 1. Jänner 2024. -/
+/-- § 12 Abs 1, 4 und 7, § 21 Abs 5: steht § 12 der Tätigkeit am Tag `tag` entgegen? `none` vor dem 1. Jänner 2024.
+    @key p12/abs1
+    @key p12/abs4
+    @key p12/abs7
+    @key p21/abs5
+    @nicht-modelliert p12/abs2: die Ausbildung ist eine Eingabe (Wertung `ausbildung`)
+    @nicht-modelliert p12/abs5: Art der Nachweise der Verlässlichkeit, nicht modelliert
+    @nicht-modelliert p12/abs6: sinngemäße Anwendung auf Angehörige anderer Staaten, als dieselbe Anzeige gerechnet
+    @nicht-modelliert p12/abs8: Weitergabe von Daten, Behördenpflicht
+    @nicht-modelliert p21/abs1: befristete Anerkennungen nach altem Recht, im Kopf des Verfahrensmoduls genannt
+    @nicht-modelliert p21/abs2: genehmigte Zuchtprogramme nach altem Recht, im Kopf des Verfahrensmoduls genannt
+    @nicht-modelliert p21/abs3: fortgeltende Aufbewahrungspflichten nach altem Recht, Fristbeginn steht im aufgehobenen Gesetz
+    @nicht-modelliert p21/abs4: erster Bericht nach altem Berichtstermin, Termin nicht gelesen
+    @nicht-modelliert p21/abs6: Fortgeltung von Leistungsprüfungen und Benennung dritter Stellen
+    @nicht-modelliert p21/abs7: Fortgeltung alter Eintragungen und Dokumente
+    @nicht-modelliert p21/abs8: anhängige Strafverfahren, Verfahrensrecht alter Fälle
+    @nicht-modelliert p21/abs9: Einstellung alter Verfahren, Verfahrensrecht alter Fälle
+    @nicht-modelliert p21/abs10: alte Ausbildungen gelten weiter, in der Eingabe `ausbildung` mitgedacht -/
 def taetigkeit (p : Person) (tag : Datum) : Option Taetigkeit :=
   if Datum.lt tag inkraftBesamer then none
   else some <|
@@ -223,7 +253,7 @@ def taetigkeit (p : Person) (tag : Datum) : Option Taetigkeit :=
     else if p.ausbildung == .offen || zuverlaessig p tag == .offen then .offen
     else .keinHindernis
 
-/-- Ohne feststehende Verlässlichkeit steht § 12 nie sicher nicht entgegen. -/
+/-- Ohne feststehende Verlässlichkeit steht § 12 nie sicher nicht entgegen (entfaltet die Definition). -/
 theorem tirtzg_ohne_verlaesslichkeit_nie_frei (p : Person) (tag : Datum) (h : zuverlaessig p tag ≠ .ja) :
     taetigkeit p tag ≠ some .keinHindernis := by
   unfold taetigkeit
@@ -237,7 +267,8 @@ theorem tirtzg_ohne_verlaesslichkeit_nie_frei (p : Person) (tag : Datum) (h : zu
   · revert h
     cases w <;> cases a <;> cases u <;> cases b <;> cases z <;> decide
 
-/-- § 8 Abs 2: Tierärzte brauchen § 12 nicht. -/
+/-- § 8 Abs 2: Tierärzte brauchen § 12 nicht.
+    @key p8/abs2 -/
 def besamen (wer : Besamer) (p : Person) (tag : Datum) : Option Taetigkeit :=
   if Datum.lt tag inkraft then none
   else match wer with
@@ -260,17 +291,27 @@ example : taetigkeit beispielPerson ⟨2026, 3, 1⟩ = some .keinHindernis
   decide +kernel
 
 /-- § 6 Abs 1, § 8 Abs 3 und § 11 Abs 2: Die Aufzeichnungen sind am Tag `tag` noch aufzubewahren (Beginn: Belegung, Verwendung des
-    Samens, Übertragung des Embryos). -/
-def aufzubewahren (beginn tag : Datum) : Bool := fuenfJahreLaufen beginn tag
+    Samens, Übertragung des Embryos).
+    @key p8/abs3
+    @key p11/abs2 -/
+def aufzubewahren (beginn tag : Datum) : Option Bool :=
+  if Datum.lt beginn inkraft || Datum.lt tag beginn then none else some (fuenfJahreLaufen beginn tag)
 
-example : aufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 10⟩ = true ∧ aufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 11⟩ = false := by
+example : aufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 10⟩ = some true ∧ aufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 11⟩ = some false
+    ∧ aufzubewahren ⟨2018, 3, 10⟩ ⟨2020, 1, 1⟩ = none ∧ aufzubewahren ⟨2026, 3, 10⟩ ⟨2026, 3, 9⟩ = none := by
   decide +kernel
 
 /-- § 6 Abs 1 und 2: Belegschein und Aufzeichnung über die Belegung sind am Tag `tag` noch aufzubewahren; in der gemeinsamen Herde gibt es sie
-    nicht. -/
-def belegAufzubewahren (gemeinsameHerde : Bool) (belegung tag : Datum) : Bool := !gemeinsameHerde && fuenfJahreLaufen belegung tag
+    nicht.
+    @key p6/abs1
+    @key p6/abs2
+    @nicht-modelliert p6/abs3: Tierzuchtbescheinigung auf Verlangen, Dokumentenpflicht
+    @nicht-modelliert p6/abs4: Vorsorge gegen unbeabsichtigtes Decken, unbestimmte Pflicht -/
+def belegAufzubewahren (gemeinsameHerde : Bool) (belegung tag : Datum) : Option Bool :=
+  if Datum.lt belegung inkraft || Datum.lt tag belegung then none else some (!gemeinsameHerde && fuenfJahreLaufen belegung tag)
 
-example : belegAufzubewahren false ⟨2026, 3, 10⟩ ⟨2031, 3, 10⟩ = true ∧ belegAufzubewahren true ⟨2026, 3, 10⟩ ⟨2027, 1, 1⟩ = false := by
+example : belegAufzubewahren false ⟨2026, 3, 10⟩ ⟨2031, 3, 10⟩ = some true
+    ∧ belegAufzubewahren true ⟨2026, 3, 10⟩ ⟨2027, 1, 1⟩ = some false ∧ belegAufzubewahren false ⟨2018, 3, 10⟩ ⟨2020, 1, 1⟩ = none := by
   decide +kernel
 
 end AustrianLawLean.TirTZG.Besamung

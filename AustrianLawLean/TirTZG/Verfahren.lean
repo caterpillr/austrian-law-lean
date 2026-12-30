@@ -3,7 +3,7 @@ import AustrianLawLean.Tierzucht.Verfahren
 /-!
 # Tiroler Tierzuchtgesetz 2019: Anerkennung, Zuchtprogramme, Daten (§§ 2, 3, 20)
 
-Gesetzesnummer 20000785. Fassung: RIS, geltende Fassung am 29. Dezember 2026: § 2 LTI40042358, § 3 LTI40042359, § 20 LTI40042376
+Gesetzesnummer `20000785`. Fassung: RIS, geltende Fassung am 29. Dezember 2026: § 2 LTI40042358, § 3 LTI40042359, § 20 LTI40042376
 (alle seit 1. Mai 2019).
 
 § 2 Abs 2 Tir. TZG 2019 (Auszug): „Die Anerkennung als Zuchtverband oder Zuchtunternehmen ist zu erteilen, wenn der Antragsteller seinen Sitz in Tirol hat“
@@ -32,7 +32,7 @@ berühren, sind nach dem COVID-19-VwBG verlängert oder unterbrochen; das Modell
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 3, 20 Tir. TZG 2019 (Anerkennung, Überprüfungsantrag, Genehmigung durch Schweigen, Daten) | `sitz_in_tirol_noetig`
+-- Modultabelle: §§ 2, 3, 20 Tir. TZG 2019 (Anerkennung, Überprüfungsantrag, Genehmigung durch Schweigen, Daten) | `bescheidAusserKraft`
 
 namespace AustrianLawLean.TirTZG.Verfahren
 
@@ -49,13 +49,19 @@ def inkraft : Datum := ⟨2019, 5, 1⟩
 def anerkennungZuErteilen (sitzInTirol : Bool) (verordnungsanforderungen : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool sitzInTirol) verordnungsanforderungen
 
-/-- Ohne Sitz in Tirol verlangt § 2 Abs 2 die Anerkennung nicht. -/
+/-- Ohne Sitz in Tirol verlangt § 2 Abs 2 die Anerkennung nicht (entfaltet die Definition). -/
 theorem sitz_in_tirol_noetig (w : Wertung) : anerkennungZuErteilen false w = .nein := by
   cases w <;> rfl
 
 example : anerkennungZuErteilen true .ja = .ja ∧ anerkennungZuErteilen true .offen = .offen := by decide
 
-/-- § 3 Abs 1 lit. e und f: Der rechtzeitige und vollständige Antrag lässt den Verweigerungsbescheid außer Kraft treten. -/
+/-- § 3 Abs 1 lit. e und f: Der rechtzeitige und vollständige Antrag lässt den Verweigerungsbescheid außer Kraft treten.
+    @key p3/abs1
+    @nicht-modelliert p3/abs2: Bindung an das Zuchtprogramm und räumliche Grenzen, Verhaltenspflicht
+    @nicht-modelliert p3/abs4: Benachrichtigung der Behörde, keine Frist
+    @nicht-modelliert p3/abs5: Genehmigungsvermerk auf Änderungen, Behördenhandlung
+    @nicht-modelliert p3/abs6: Anzeige genehmigter Änderungen, unverzüglich
+    @nicht-modelliert p3/abs8: Anzeige der Einstellung, unverzüglich -/
 def bescheidAusserKraft (a : Ueberpruefungsantrag) : Option Wertung :=
   if Datum.lt a.unterrichtet inkraft then none else some (wirksam a)
 
@@ -65,9 +71,11 @@ example : bescheidAusserKraft beispielAntrag = some .ja
     ∧ bescheidAusserKraft ⟨⟨2021, 3, 1⟩, ⟨2021, 5, 4⟩, true, true⟩ = some .nein := by
   decide +kernel
 
-/-- § 3 Abs 3: Anzeige eines Zuchtverbands aus einem anderen Bundesland. -/
+/-- § 3 Abs 3: Anzeige eines Zuchtverbands aus einem anderen Bundesland. Einen Verweigerungsgrund neben den begründeten Einwänden
+    nennt das Tiroler Gesetz nicht; die Eingabe `verweigerungsgrund` wird nicht gelesen.
+    @key p3/abs3 -/
 def anzeige (a : Anzeige) (tag : Datum) : Option Anzeigestand :=
-  if Datum.lt a.einlangen inkraft then none else anzeigestand a tag
+  if Datum.lt a.einlangen inkraft then none else anzeigestand { a with verweigerungsgrund := .nein } tag
 
 example : anzeige beispielAnzeige ⟨2026, 3, 31⟩ = some .giltAlsGenehmigt
     ∧ anzeige beispielAnzeige ⟨2026, 3, 30⟩ = some .fristLaeuft
@@ -76,14 +84,26 @@ example : anzeige beispielAnzeige ⟨2026, 3, 31⟩ = some .giltAlsGenehmigt
   decide +kernel
 
 /-- § 3 Abs 7: Mit dem Widerruf oder der endgültigen Einstellung im Hauptsitzland geht das Recht verloren, das Programm in Tirol
-    durchzuführen. `false` heißt nur, dass Abs 7 es nicht nimmt. -/
+    durchzuführen. `false` heißt nur, dass Abs 7 es nicht nimmt.
+    @key p3/abs7 -/
 def rechtVerlorenNachAbs7 (widerrufen endgueltigEingestellt : Bool) : Bool := widerrufen || endgueltigEingestellt
 
-/-- § 20 Abs 8: Die Aufbewahrung des Zuchtbuchs ist am Tag `tag` noch sicherzustellen. -/
-def zuchtbuchAufzubewahren (einstellung tag : Datum) : Bool := fuenfJahreLaufen einstellung tag
+/-- § 20 Abs 8: Die Aufbewahrung des Zuchtbuchs ist am Tag `tag` noch sicherzustellen.
+    @key p20/abs5
+    @key p20/abs8
+    @nicht-modelliert p20/abs1: Verantwortlicher nach der DSGVO, Zuweisung
+    @nicht-modelliert p20/abs2: Verantwortlicher nach der DSGVO, Zuweisung
+    @nicht-modelliert p20/abs3: Datenarten, Katalog
+    @nicht-modelliert p20/abs4: Übermittlungsbefugnisse
+    @nicht-modelliert p20/abs6: Begriff der Identifikationsdaten, Katalog
+    @nicht-modelliert p20/abs7: Begriff der Erreichbarkeitsdaten, Katalog
+    @nicht-modelliert p20/abs9: Übermittlung an Dritte, Wertung -/
+def zuchtbuchAufzubewahren (einstellung tag : Datum) : Option Bool :=
+  if Datum.lt einstellung inkraft || Datum.lt tag einstellung then none else some (fuenfJahreLaufen einstellung tag)
 
 example : rechtVerlorenNachAbs7 false false = false ∧ rechtVerlorenNachAbs7 true false = true ∧ rechtVerlorenNachAbs7 false true = true
-    ∧ zuchtbuchAufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 10⟩ = true ∧ zuchtbuchAufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 11⟩ = false := by
+    ∧ zuchtbuchAufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 10⟩ = some true ∧ zuchtbuchAufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 11⟩ = some false
+    ∧ zuchtbuchAufzubewahren ⟨2018, 3, 10⟩ ⟨2020, 1, 1⟩ = none := by
   decide +kernel
 
 end AustrianLawLean.TirTZG.Verfahren

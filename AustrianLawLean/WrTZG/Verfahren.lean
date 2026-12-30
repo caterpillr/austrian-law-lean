@@ -3,7 +3,7 @@ import AustrianLawLean.Tierzucht.Verfahren
 /-!
 # Wiener Tierzuchtgesetz 2021: Anerkennung, Zuchtprogramme, Daten (§§ 2, 3, 18)
 
-Gesetzesnummer 20000666. Fassung: RIS, geltende Fassung am 29. Dezember 2026: § 2 LWI40015603, § 3 LWI40015604, § 18 LWI40015619
+Gesetzesnummer `20000666`. Fassung: RIS, geltende Fassung am 29. Dezember 2026: § 2 LWI40015603, § 3 LWI40015604, § 18 LWI40015619
 (alle seit 5. November 2022).
 
 § 2 Abs 3 Wr. TZG 2021: „Die Frist zur Mitteilung der beabsichtigten Verweigerung der Anerkennung als Zuchtverband oder Zuchtunternehmen im Sinn des Art. 5 Abs. 1 der Verordnung (EU) 2016/1012 beträgt 60 Tage ab Antragstellung.“
@@ -38,7 +38,7 @@ genehmigt (§ 20 Abs 1).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 3, 18 Wr. TZG 2021 (Fristen der Anerkennung, Überprüfungsantrag, Genehmigung durch Schweigen, Daten) | `sitz_in_wien_noetig`
+-- Modultabelle: §§ 2, 3, 18 Wr. TZG 2021 (Fristen der Anerkennung, Überprüfungsantrag, Genehmigung durch Schweigen, Daten) | `bescheidAusserKraft`
 
 namespace AustrianLawLean.WrTZG.Verfahren
 
@@ -52,22 +52,29 @@ open AustrianLawLean.Tierzucht.Besamung (fuenfJahreLaufen)
 def inkraft : Datum := ⟨2022, 11, 5⟩
 
 /-- § 2 Abs 2: Zusätzlich zu den Anforderungen des Art. 4 Abs. 3 lit. b bis d der Verordnung muss der Sitz in Wien sein. `ja` heißt: § 2
-    Abs 2 steht der Anerkennung nicht entgegen. -/
+    Abs 2 steht der Anerkennung nicht entgegen.
+    @key p2/abs2
+    @nicht-modelliert p2/abs1: Stammdaten des Antrags, Formerfordernis ohne genannte Rechtsfolge
+    @nicht-modelliert p2/abs5: Entzug der Anerkennung, verweist auf Art 6 und 47 der Verordnung (EU) 2016/1012, nicht gelesen
+    @nicht-modelliert p2/abs6: Datenübermittlung an den Bund, Behördenpflicht
+    @nicht-modelliert p2/abs7: Meldung von Änderungen ohne Frist in Zahlen -/
 def anerkennungStehtNichtEntgegen (sitzInWien : Bool) (verordnungsanforderungen : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool sitzInWien) verordnungsanforderungen
 
-/-- Ohne Sitz in Wien ist die Anerkennung ausgeschlossen. -/
+/-- Ohne Sitz in Wien ist die Anerkennung ausgeschlossen (entfaltet die Definition). -/
 theorem sitz_in_wien_noetig (w : Wertung) : anerkennungStehtNichtEntgegen false w = .nein := by
   cases w <;> rfl
 
 example : anerkennungStehtNichtEntgegen true .ja = .ja ∧ anerkennungStehtNichtEntgegen true .offen = .offen := by decide
 
-/-- § 2 Abs 3: Ist die Mitteilung der beabsichtigten Verweigerung am Tag `mitteilung` innerhalb der 60 Tage ab Antragstellung? -/
+/-- § 2 Abs 3: Ist die Mitteilung der beabsichtigten Verweigerung am Tag `mitteilung` innerhalb der 60 Tage ab Antragstellung?
+    @key p2/abs3 -/
 def mitteilungRechtzeitig (antrag mitteilung : Datum) : Option Wertung :=
   if Datum.lt antrag inkraft || Datum.lt mitteilung antrag then none
   else some (behoerdenfrist antrag (Datum.plusTage antrag 60) mitteilung)
 
-/-- § 2 Abs 4: Ist die Entscheidung über den Überprüfungsantrag innerhalb von 90 Tagen nach dessen Einlangen? -/
+/-- § 2 Abs 4: Ist die Entscheidung über den Überprüfungsantrag innerhalb von 90 Tagen nach dessen Einlangen?
+    @key p2/abs4 -/
 def entscheidungRechtzeitig (einlangen entscheidung : Datum) : Option Wertung :=
   if Datum.lt einlangen inkraft || Datum.lt entscheidung einlangen then none
   else some (behoerdenfrist einlangen (Datum.plusTage einlangen 90) entscheidung)
@@ -81,7 +88,16 @@ example : mitteilungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 30⟩ = some .ja
     ∧ entscheidungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = none := by
   decide +kernel
 
-/-- § 3 Abs 4 und 5: Der rechtzeitige und vollständige Antrag lässt den Verweigerungsbescheid außer Kraft treten. -/
+/-- § 3 Abs 4 und 5: Der rechtzeitige und vollständige Antrag lässt den Verweigerungsbescheid außer Kraft treten.
+    @key p3/abs4
+    @key p3/abs5
+    @nicht-modelliert p3/abs1: Landesgebiet und Gutachten, Genehmigungsvoraussetzung nach der Verordnung (EU)
+    @nicht-modelliert p3/abs2: Genehmigung in den Fällen von Art 19 der Verordnung (EU), nicht gelesen
+    @nicht-modelliert p3/abs3: Form und Zustellung der Verweigerung
+    @nicht-modelliert p3/abs7: Bindung an das Zuchtprogramm und räumliche Grenzen, Verhaltenspflicht ohne Rechnung
+    @nicht-modelliert p3/abs8: Anzeige der Einstellung, unverzüglich ohne Frist in Zahlen
+    @nicht-modelliert p3/abs10: Entzug der Genehmigung, Wertung nach Art 47 der Verordnung (EU)
+    @nicht-modelliert p3/abs11: Parteistellung, keine Rechnung -/
 def bescheidAusserKraft (a : Ueberpruefungsantrag) : Option Wertung :=
   if Datum.lt a.unterrichtet inkraft then none else some (wirksam a)
 
@@ -89,7 +105,8 @@ example : bescheidAusserKraft beispielAntrag = some .ja
     ∧ bescheidAusserKraft { beispielAntrag with unterrichtet := ⟨2022, 1, 3⟩ } = none := by
   decide +kernel
 
-/-- § 3 Abs 6: Anzeige eines Zuchtverbands aus einem anderen Bundesland (Frist vier Wochen nach Einlangen, begründete Einwände). -/
+/-- § 3 Abs 6: Anzeige eines Zuchtverbands aus einem anderen Bundesland (Frist vier Wochen nach Einlangen, begründete Einwände).
+    @key p3/abs6 -/
 def anzeige (a : Anzeige) (tag : Datum) : Option Anzeigestand :=
   if Datum.lt a.einlangen inkraft then none else anzeigestand a tag
 
@@ -98,16 +115,24 @@ example : anzeige beispielAnzeige ⟨2026, 3, 31⟩ = some .giltAlsGenehmigt
   decide +kernel
 
 /-- § 3 Abs 9: Mit Aussetzung, Entziehung oder endgültiger Einstellung im Hauptsitzland geht das Recht verloren, das Programm in Wien
-    durchzuführen. `false` heißt nur, dass Abs 9 es nicht nimmt. -/
+    durchzuführen. `false` heißt nur, dass Abs 9 es nicht nimmt.
+    @key p3/abs9 -/
 def rechtVerlorenNachAbs9 (ausgesetztOderEntzogen endgueltigEingestellt : Bool) : Bool :=
   ausgesetztOderEntzogen || endgueltigEingestellt
 
-/-- § 18 Abs 4: Das Zuchtbuch ist nach Einstellung der Führung am Tag `tag` noch aufzubewahren. -/
-def zuchtbuchAufzubewahren (einstellung tag : Datum) : Bool := fuenfJahreLaufen einstellung tag
+/-- § 18 Abs 4: Das Zuchtbuch ist nach Einstellung der Führung am Tag `tag` noch aufzubewahren.
+    @key p18/abs4
+    @key p18/abs5
+    @nicht-modelliert p18/abs1: Ermächtigung zur Datenverarbeitung, Katalog
+    @nicht-modelliert p18/abs2: Ermächtigung zur Datenverarbeitung, Katalog
+    @nicht-modelliert p18/abs3: Übermittlungsbefugnisse, Wertung -/
+def zuchtbuchAufzubewahren (einstellung tag : Datum) : Option Bool :=
+  if Datum.lt einstellung inkraft || Datum.lt tag einstellung then none else some (fuenfJahreLaufen einstellung tag)
 
 example : rechtVerlorenNachAbs9 false false = false ∧ rechtVerlorenNachAbs9 true false = true
     ∧ rechtVerlorenNachAbs9 false true = true
-    ∧ zuchtbuchAufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 10⟩ = true ∧ zuchtbuchAufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 11⟩ = false := by
+    ∧ zuchtbuchAufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 10⟩ = some true ∧ zuchtbuchAufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 11⟩ = some false
+    ∧ zuchtbuchAufzubewahren ⟨2018, 3, 10⟩ ⟨2020, 1, 1⟩ = none := by
   decide +kernel
 
 end AustrianLawLean.WrTZG.Verfahren

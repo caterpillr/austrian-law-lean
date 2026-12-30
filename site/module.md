@@ -5677,9 +5677,9 @@
 | [`TirStrG/Enteignungsverfahren.lean`](AustrianLawLean/TirStrG/Enteignungsverfahren.lean) | §§ 61 bis 72 Tiroler Straßengesetz (Zulässigkeit, Bedarf, Restgrundstücke, Vergütung, Zahlungsfristen, Hinterlegung, Anmerkung) | `mittelbare_folgen_nicht`, `keine_verlaengerung_bei_verschulden`, `hypothek_braucht_zustimmung` |
 | [`TirStrG/Pflichten.lean`](AustrianLawLean/TirStrG/Pflichten.lean) | §§ 50 bis 58 Tiroler Straßengesetz (Gefahr im Verzug, Wasserableitung, Duldung und Vergütung, Unternehmensbeiträge, Maut- und Benutzungsgebühren, Vorarbeiten) | `schwer_strenger`, `senkung_bleibt_zulaessig`, `graeben_und_schutzanlagen_verguetet` |
 | [`TirStrG/Strafen.lean`](AustrianLawLean/TirStrG/Strafen.lean) | § 76 Tiroler Straßengesetz (Ableitung auf die Straße, Maut, Kennzeichnungen; bis 720 Euro; Haftung des Zulassungsbesitzers) | `haftung_nur_maut`, `hoechststrafe_einheitlich` |
-| [`TirTZG/Besamung.lean`](AustrianLawLean/TirTZG/Besamung.lean) | §§ 6 bis 12 Tir. TZG 2019 (Natursprung, Samen, Embryonen, Samenverbot, Besamungstechniker) | `equidenembryo_nie_pruefpflichtig` |
+| [`TirTZG/Besamung.lean`](AustrianLawLean/TirTZG/Besamung.lean) | §§ 6 bis 12 Tir. TZG 2019 (Natursprung, Samen, Embryonen, Samenverbot, Besamungstechniker) | `verbot_schliesst_aus` |
 | [`TirTZG/Strafen.lean`](AustrianLawLean/TirTZG/Strafen.lean) | § 19 Tir. TZG 2019 (Strafrahmen, Behörde, Verfall) | `strafparagraph` |
-| [`TirTZG/Verfahren.lean`](AustrianLawLean/TirTZG/Verfahren.lean) | §§ 2, 3, 20 Tir. TZG 2019 (Anerkennung, Überprüfungsantrag, Genehmigung durch Schweigen, Daten) | `sitz_in_tirol_noetig` |
+| [`TirTZG/Verfahren.lean`](AustrianLawLean/TirTZG/Verfahren.lean) | §§ 2, 3, 20 Tir. TZG 2019 (Anerkennung, Überprüfungsantrag, Genehmigung durch Schweigen, Daten) | `bescheidAusserKraft` |
 | [`TirVAG/Anmeldung.lean`](AustrianLawLean/TirVAG/Anmeldung.lean) | §§ 4, 6, 32 Tiroler Veranstaltungsgesetz 2003 | `schwelle_1000`, `anmeldefrist_vier_wochen`, `anmeldefrist_sechs_wochen` |
 | [`TirVAG/Begriffe.lean`](AustrianLawLean/TirVAG/Begriffe.lean) | §§ 2, 16 Abs 6, 33 Abs 8 Tiroler Veranstaltungsgesetz (Öffentlichkeit, Veranstalter, Automaten, Fahrdienst) | `zentrale_entscheidung_keiner`, `fahrdienst_altfall` |
 | [`TirVAG/Betriebsanlage.lean`](AustrianLawLean/TirVAG/Betriebsanlage.lean) | §§ 11 bis 15 Tiroler Veranstaltungsgesetz 2003 | `betrieb_beispiele`, `tirol_zwei_jahre_grenzen`, `nachkontrolle_grenzen` |
@@ -6749,7 +6749,7 @@
 | [`WrTHG/Strafen.lean`](AustrianLawLean/WrTHG/Strafen.lean) | § 13 Wiener Tierhaltegesetz | `mindest_nie_ueber_hoechst`, `hundefuehrschein_mindeststrafe`, `maulkorb_bissig_mindeststrafe_hoeher`, `organstrafverfuegung_nur_leichte` |
 | [`WrTZG/Besamung.lean`](AustrianLawLean/WrTZG/Besamung.lean) | §§ 7 bis 12 Wr. TZG 2021 (Natursprung, Samen, Embryonen, Besamungstechniker) | `samen_anderer_betrieb_ohne_pruefung` |
 | [`WrTZG/Strafen.lean`](AustrianLawLean/WrTZG/Strafen.lean) | § 19 Wr. TZG 2021 (Strafrahmen, Magistrat, Versuch) | `strafparagraph` |
-| [`WrTZG/Verfahren.lean`](AustrianLawLean/WrTZG/Verfahren.lean) | §§ 2, 3, 18 Wr. TZG 2021 (Fristen der Anerkennung, Überprüfungsantrag, Genehmigung durch Schweigen, Daten) | `sitz_in_wien_noetig` |
+| [`WrTZG/Verfahren.lean`](AustrianLawLean/WrTZG/Verfahren.lean) | §§ 2, 3, 18 Wr. TZG 2021 (Fristen der Anerkennung, Überprüfungsantrag, Genehmigung durch Schweigen, Daten) | `bescheidAusserKraft` |
 | [`WrVbegG/Antrag.lean`](AustrianLawLean/WrVbegG/Antrag.lean) | §§ 3, 4, 5, 7, 8 WVBegG (Antrag, Bestätigung, Einstellung) | `antrag_grenzen_wvbegg`, `eintragung_nachgeholt`, `bestaetigung_grenzen`, `einstellung_gdw_wvbegg` |
 | [`WrVbegG/Volksbegehren.lean`](AustrianLawLean/WrVbegG/Volksbegehren.lean) | §§ 3, 6, 10, 11, 12 WVBegG, § 131b Abs 1 WStV | `bevollmaechtigte_grenze`, `jahresfrist_grenze`, `jahrestag_am_sonntag_offen`, `jahresfrist_schaltjahr`, `pruefung_grenze`, `mindestanzahl_beispiel`, `wien_geltung_grenze` |
 | [`WrVG/Anmeldung.lean`](AustrianLawLean/WrVG/Anmeldung.lean) | §§ 1 bis 5 Wr. VG, VwGH Ra 2026/02/0041, Ra 2023/02/0015 | `anmeldepflichtW`, `anzeigepflichtW`, `anmeldepflicht_feststehend_schlaegt_offen` |

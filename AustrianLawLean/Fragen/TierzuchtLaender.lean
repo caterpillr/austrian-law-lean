@@ -61,9 +61,11 @@ theorem wien_zwei_strafen :
     Besamungstechnikerin oder Besamungstechniker aus?
     **Antwort:** Das ist offen. Ein gesetzlicher Ausschlussgrund ist nur die Verurteilung durch ein ordentliches Gericht; verlässlich
     müssen Sie trotzdem sein, und das beurteilt die Behörde im Einzelfall (§ 15 Abs 1 und 3 Sbg. TZG 2021). -/
-theorem salzburg_verwaltungsstrafe :
-    SlbgTZG.Besamung.taetigkeit { SlbgTZG.Besamung.beispielPerson with verlaesslich := .offen } ⟨2026, 3, 1⟩ = some .offen := by
-  decide +kernel
+theorem salzburg_verwaltungsstrafe (p : SlbgTZG.Besamung.Person) (tag : Grundlagen.Datum) (h : p.gerichtsurteil = none) :
+    SlbgTZG.Besamung.zuverlaessig p tag = p.verlaesslich := by
+  unfold SlbgTZG.Besamung.zuverlaessig SlbgTZG.Besamung.verurteilt
+  rw [h]
+  cases p.verlaesslich <;> rfl
 
 /-- **Frage:** Ihr Zuchtverband sitzt in einem anderen Bundesland. Sie haben in Wien am 2. März 2026 angezeigt, dort tätig zu werden,
     alle Unterlagen beigelegt, und die Behörde hat keine Einwände erhoben. Gilt die Durchführung am 31. März als genehmigt?
@@ -81,8 +83,9 @@ theorem salzburg_sitzverlegung :
     SlbgTZG.Verfahren.nichtDurchVerlegungErloschen SlbgTZG.Verfahren.beispielVerlegung ⟨2026, 10, 1⟩ = some .nein := by
   decide +kernel
 
-/-- **Frage:** In Tirol wurde Ihrem Zuchtverband ein Zuchtprogramm verweigert, die Unterrichtung kam am 2. März 2026. Ist ein
-    vollständiger Antrag auf Überprüfung am 31. März noch rechtzeitig?
+/-- **Frage:** Ihr Zuchtverband aus einem anderen Mitgliedstaat will in Tirol tätig sein, die Unterrichtung von der Verweigerung kam
+    am 2. März 2026. Ist ein vollständiger Antrag auf Überprüfung, den Sie am 31. März einbringen und nicht früher zur Post geben,
+    noch rechtzeitig?
     **Antwort:** Nein, die vier Wochen endeten am 30. März (§ 3 Abs 1 lit. e Tir. TZG 2019). -/
 theorem tirol_ueberpruefung :
     TirTZG.Verfahren.bescheidAusserKraft { Tierzucht.Verfahren.beispielAntrag with eingebracht := ⟨2026, 3, 31⟩ } = some .nein := by
@@ -91,7 +94,7 @@ theorem tirol_ueberpruefung :
 /-- **Frage:** Sie haben in Wien am 10. März 2026 ein weibliches Tier zum Decken zu einem Vatertier gebracht (keine gemeinsame Herde).
     Müssen Sie den Belegschein am 10. März 2031 noch aufbewahren?
     **Antwort:** Ja, mindestens fünf Jahre ab der Belegung (§ 7 Abs 1 und 2 Wr. TZG 2021). -/
-theorem wien_belegschein : WrTZG.Besamung.belegAufzubewahren false ⟨2026, 3, 10⟩ ⟨2031, 3, 10⟩ = true := by
+theorem wien_belegschein : WrTZG.Besamung.belegAufzubewahren false ⟨2026, 3, 10⟩ ⟨2031, 3, 10⟩ = some true := by
   decide +kernel
 
 end AustrianLawLean.Fragen.TierzuchtLaender

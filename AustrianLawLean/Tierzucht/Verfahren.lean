@@ -121,7 +121,7 @@ def anzeigestand (a : Anzeige) (tag : Datum) : Option Anzeigestand :=
 
 /-- Die Genehmigung durch Schweigen tritt nie ein, wenn die Unterlagen nicht sicher vollständig sind, die Berechtigung im
     Herkunftsland nicht feststeht, ein Einwand möglicherweise wirkt
-    oder ein Verweigerungsgrund nicht ausgeschlossen ist. -/
+    oder ein Verweigerungsgrund nicht ausgeschlossen ist (entfaltet die Definition). -/
 theorem nie_ohne_voraussetzungen (a : Anzeige) (tag : Datum)
     (h : a.unterlagenVollstaendig ≠ .ja ∨ a.berechtigtImHerkunftsland ≠ .ja ∨ einwandWirkt a ≠ .nein
       ∨ a.verweigerungsgrund ≠ .nein) :
@@ -155,11 +155,12 @@ example : anzeigestand beispielAnzeige ⟨2026, 3, 30⟩ = some .fristLaeuft
 /-- Löschung personenbezogener Daten: Muss die Stelle löschen? `verpflichtet`: Sie gehört zu denen, die das jeweilige Gesetz bindet
     (Wien: die nach § 18 Abs 1 und 2 Ermächtigten; Tirol: die nach § 20 Abs 1 und 2 Verantwortlichen; Salzburg: die nach § 24 Abs 1
     Ermächtigten, nicht die Zuchtverbände). „längstens sieben Jahre nach der letzten inhaltlichen Verarbeitung“, soweit nicht ein
-    anhängiges Verfahren oder eine längere gesetzliche Aufbewahrungspflicht entgegensteht. -/
+    anhängiges Verfahren oder eine längere gesetzliche Aufbewahrungspflicht entgegensteht. Für Strafregisterauskünfte gilt in Salzburg eine
+    frühere Löschung (§ 24 Abs 7), die hier nicht gerechnet wird; `false` heißt nicht „darf behalten“. -/
 def loeschpflicht (verpflichtet : Bool) (letzteVerarbeitung tag : Datum) (verfahrenAnhaengig laengerePflicht : Bool) : Bool :=
   verpflichtet && Datum.lt (Datum.plusJahre letzteVerarbeitung 7) tag && !verfahrenAnhaengig && !laengerePflicht
 
-/-- Solange ein Verfahren anhängig ist, besteht die Löschpflicht nie. -/
+/-- Solange ein Verfahren anhängig ist, besteht die Löschpflicht nie (entfaltet die Definition). -/
 theorem keine_loeschpflicht_im_verfahren (v : Bool) (l tag : Datum) (p : Bool) : loeschpflicht v l tag true p = false := by
   simp [loeschpflicht]
 
