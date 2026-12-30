@@ -32,7 +32,7 @@ setzen ihn.
 ## Befunde
 
 * **Die Sperre ist nie ein sicheres Ja.** `strafSperre_nie_ja` und `einstimmig_nie_ja`: Beide Sätze nennen nur notwendige Bedingungen
-  („darf nicht bestellt werden“, „darf nur einstimmig verhängt werden“). Für ein Ja fehlen weitere Voraussetzungen, die die Funktionen nicht
+  (‚darf nicht bestellt werden‘, „darf nur einstimmig verhängt werden“). Für ein Ja fehlen weitere Voraussetzungen, die die Funktionen nicht
   prüfen. Beide Sätze folgen aus den Definitionen (ausgewiesen).
 * **Die Frist ist nach dem Tag der Grenze nicht mehr gesperrt, aber auch nicht erlaubt.** Die Funktionen geben danach `offen`, weil andere
   Voraussetzungen (Dienststand, Zuweisung, Vorschlag) fehlen können.

@@ -64,6 +64,7 @@ def besamen (tag : Datum) (p : Halter.Person) : Halter.Taetigkeit := Halter.besa
 
 /-- § 9 Abs 1 und 5 Oö. Tierzuchtgesetz 2019: Darf der Samen verwendet werden? `selberBetrieb`: Das besamte Tier wird im selben Betrieb gehalten wie
     das Spendertier.
+    Annahme: Die veterinärrechtlichen Bestimmungen, die dabei nach Abs 5 einzuhalten sind, sind eingehalten (nicht geprüft).
     @key p9/abs5 @key p9/abs1 -/
 def samenVerwendbar (entspricht : Wertung) (selberBetrieb : Bool) : Wertung := Halter.samenVerwendbar entspricht selberBetrieb
 

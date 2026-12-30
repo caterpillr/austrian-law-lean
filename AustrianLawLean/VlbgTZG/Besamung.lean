@@ -72,6 +72,7 @@ def besamen (tag : Datum) : Halter.Person → Halter.Taetigkeit
 /-- § 12 Abs 1 und 7 Tierzuchtgesetz (Vorarlberg): Darf der Samen verwendet werden? `selberBetrieb`: Das besamte Tier wird im selben Betrieb gehalten wie
     das Spendertier. `verboten`: Die Landesregierung hat die Verwendung des Samens dieses Spendertieres wegen eines Erbfehlers
     mit Verordnung verboten (§ 15 Abs 5 und 6); das geht auch der Verwendung im eigenen Betrieb vor (Lesart).
+    Annahme: Die veterinärrechtlichen Bestimmungen, die dabei nach Abs 7 einzuhalten sind, sind eingehalten (nicht geprüft).
     @key p12/abs7 @key p12/abs1 @key p15/abs5 @key p15/abs6 -/
 def samenVerwendbar (verboten : Bool) (entspricht : Wertung) (selberBetrieb : Bool) : Wertung :=
   if verboten then .nein else Halter.samenVerwendbar entspricht selberBetrieb

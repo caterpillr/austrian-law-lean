@@ -50,7 +50,7 @@ inductive Zustimmung where
 
 /-- Zustimmung des Berechtigten zur Ablösung (Sbg § 28 Abs 3 erster Satz; Stmk § 30 Abs 4 erster Satz): erforderlich, wenn die in
 Geld zu entschädigende Differenz den halben Wert des Nutzungsrechtes übersteigt. Beträge in Cent; `wert < 2 * differenz` ist
-„übersteigt den halben Wert“ ohne Rundung. -/
+‚mehr als der halbe Wert‘ ohne Rundung. -/
 def zustimmungBerechtigter (differenz wert : Nat) : Zustimmung :=
   if wert < 2 * differenz then .erforderlich else .nichtGeregelt
 
