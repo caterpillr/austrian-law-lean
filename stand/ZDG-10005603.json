@@ -1012,6 +1012,19 @@
       "dateien": [
         "AustrianLawLean/ZDG/Aufschub.lean"
       ]
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "76a",
+      "dokumentnummer": "NOR40249168",
+      "hash": "sha256:eed949cee0e8331ed0d594120261480e2f7ab07903d94961f30737a9aec5a5b3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ZDG/DiagrammZivildienst.lean"
+      ]
     }
   ],
   "judikatur": [

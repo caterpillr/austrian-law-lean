@@ -126,7 +126,8 @@ structure Lage where
   vollstaendig : Bool := true
   /-- § 1 Abs 3 und § 5a Abs 3 Z 3: an Vorbehalte oder Bedingungen gebunden. -/
   mitVorbehalt : Bool := false
-  /-- § 5a Abs 1 Z 1: rechtskräftige, nicht getilgte Verurteilung wegen bestimmter Waffendelikte. -/
+  /-- § 5a Abs 1 Z 1: ein Ausschluss wegen Verurteilung liegt vor (siehe `waffenAusschluss`): rechtskräftig wegen bestimmter Waffendelikte verurteilt, die
+      Verurteilung weder getilgt noch in der Auskunft aus dem Strafregister beschränkt. -/
   verurteiltWaffendelikt : Bool := false
   /-- § 5a Abs 1 Z 2: gehört einem Wachkörper an. -/
   wachkoerper : Bool := false
@@ -141,6 +142,14 @@ structure Lage where
   /-- § 6 Abs 6: Tag, an dem eine Widerrufserklärung eingebracht oder die Zivildienstpflicht aufgehoben wurde. -/
   widerrufAm : Option Datum := none
   deriving DecidableEq, Repr
+
+/-- § 5a Abs 1 Z 1: Die Verurteilung wegen eines Waffendelikts schließt aus, außer sie ist getilgt oder unterliegt der Beschränkung der Auskunft aus dem
+    Strafregister.
+    @key 10005603/p5a/abs1/z1/satz1 -/
+def waffenAusschluss (verurteilt getilgt auskunftBeschraenkt : Bool) : Bool := verurteilt && !getilgt && !auskunftBeschraenkt
+
+example : waffenAusschluss true false false = true ∧ waffenAusschluss false false false = false ∧ waffenAusschluss true true false = false ∧
+    waffenAusschluss true false true = false := by decide
 
 /-- § 1 Abs 2 Satz 2: Ruhen vom zweiten Tag vor der Zustellung des Einberufungsbefehls bis zur
     Entlassung oder ersatzlosen Behebung. -/
