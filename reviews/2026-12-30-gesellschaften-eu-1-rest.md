@@ -27,3 +27,27 @@ Unabhängige Prüfung der Kopien in `/tmp/gf-review/`. Eigene Antworten zuerst: 
 Ohne Befund: Mehrheiten `zweiDrittel`/`neunZehntel` (Richtung und Grenzen), `mindestkapitalSteht`, `unterbleibenMoeglich`, Schlussbilanz 28./27. 3. 2026, Wochentage der Beispiele, § 3 Abs 2 und § 8 Abs 1 bis 3 alt gegen neu (Regel gleich).
 
 Gelesen: GenSpaltG §§ 1–26 und GenInsG §§ 1–18 (Kopien), § 8 GenSpaltG alt (`NOR40208735`), § 3 GenInsG alt und neu. Ausgelassen: übrige alte Fassungen (§§ 2 und 7 GenSpaltG, daher die Aussage „seit 2019 unverändert“ dort ungeprüft), Judikaturabfragen und IO/COVID-Texte (kein RIS-Zugriff).
+
+## Erledigung
+
+| Nr. | Was geschah |
+|---|---|
+| 1 | Behoben: `vollstreckbarAb` hängt am Datum des Genehmigungsbeschlusses; Frage und Beispiel nennen beide Daten (Berechnung 2. 3., Genehmigung 9. 3.). |
+| 2 | Behoben: Antwort sagt, dass die Frist gewahrt ist; ob das Kündigungsrecht besteht (§ 9 Abs 1 Schlussteil), ist nicht geprüft. |
+| 3 | Behoben: Einreichung wird mit Monatsende rückwärts gerechnet (Lesart im Kopf); 30. 3. für 31. 3. ist `nein`. Kein `offen`-Band mehr. |
+| 4 | Behoben: Schlussbilanz mit Monatsklemme; Stichtag vor der Grenze `nein`, auf oder nach der Grenze `ja`; Beispiel 27. 2./28. 2. zu 30. 11. |
+| 5 | Offen: Ob § 126 Abs 2 ZPO (über § 252 IO) für die Erinnerung gilt, ist nicht im RIS nachgelesen. Der Rahmen bleibt Parameter; die Beispiele nutzen `Regel.zivilrecht`. |
+| 6 | Teilweise: Beispiele und Fragen nutzen `Regel.zivilrecht` (Voreinstellung des Grundlagenmoduls). Ob Samstage verschoben werden, bleibt Rahmen-Frage (offen). |
+| 7 | Behoben: Auszahlung und Zuzahlung ohne `offen`-Band im Monatsende; `offen` nur bei ungeklärtem Rahmen. |
+| 8 | Behoben: Stimmen werden zuerst geprüft (`none`); Veto-Frist ist das Monatsende nach § 902 Abs 2 ABGB (31. 1. zu 28. 2.). |
+| 9 | Behoben: Geltungsbeginn (1. 1. 2019) bei Einreichung und Veto; 2018 gibt `offen`. |
+| 10 | Behoben: Schlussbilanz-Geltung hängt an der Anmeldung; Bilanz 31. 12. 2018 mit Anmeldung 29. 3. 2019 ist `ja`. |
+| 11 | Behoben: keine Gruppe (`neue = []`) ergibt `none`. |
+| 12 | Teilweise: COVID-Hemmung für die Verjährung ist `offen`, wenn die Frist den Zeitraum berührt; ob das Gesetz das so regelt, ist nicht im RIS nachgelesen (offen). |
+| 13 | Behoben: Parameter `abgang` als Restabgang nach Abs 1 benannt; Haftungsbestand ist Annahme des Aufrufers (Kopf). |
+| 14 | Behoben: abgerundeter Anteil ≥ Haftung gibt die Haftung; Beispiel 1000 · 1/3 gegen 200. |
+| 15 | Behoben: Befund neu gefasst (zwei Daten, gleiche Rechenweise). |
+| 16 | Behoben: `satz4` (§ 10 Abs 2), `satz3` (§ 2 Abs 2). |
+| 17 | Teilweise: Der Hinweis nach demselben Satz (Veröffentlichung) ist im Docstring als nicht modelliert genannt. |
+| 18 | Behoben: Verweis auf `genspaltg_mehrheit_grenzen`; Gutachten-Notiz und Befund zu § 15 Abs 2 berichtigt. |
+| 19 | Behoben: Bedingung „soweit sie nicht Befriedigung verlangen können“ und Gericht als Entscheider in den Fragen. |
