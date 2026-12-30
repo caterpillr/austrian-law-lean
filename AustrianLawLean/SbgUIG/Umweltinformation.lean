@@ -1,0 +1,276 @@
+import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.GrundverkehrFrist
+
+/-!
+# Salzburger Umweltschutz- und Umweltinformationsgesetz (UUIG): Begehren auf Umweltinformationen (§§ 26, 27, 28, 29, 30, 31)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, Landesrecht Salzburg, Umweltschutz- und Umweltinformationsgesetz (Gesetzesnummer 20000403), geltende Fassung am
+30. Dezember 2026 (LGBl. Nr. 59/2005, zuletzt geändert durch LGBl. Nr. 143/2026).
+Dokumentnummern: § 27 `LSB40032334` (Fassung ab 23. 12. 2026), § 27 alte Fassung `LSB40008804` (1. 10. 2007 bis 22. 12. 2026),
+§ 26 `LSB40018360` (ab 1. 1. 2016), § 28 `LSB40008805` (ab 1. 10. 2007), § 29 `LSB40021747` (ab 23. 11. 2018),
+§ 30 `LSB40008807` (ab 1. 10. 2007), § 31 `LSB40018362` (ab 1. 1. 2016), § 52 `LSB40032335` (Übergangsrecht).
+
+## Zitate (wörtlich, RIS)
+
+* **§ 27 Abs 1 (neu, LGBl. Nr. 143/2026):** „unverzüglich, längstens aber innerhalb eines Monats“
+* **§ 27 Abs 1 (alt, bis 22. 12. 2026):** „unverzüglich, längstens aber innerhalb von vier Wochen“
+* **§ 27 Abs 2 (neu):** „Bei Begehren, denen auf Grund ihres Umfanges oder ihrer Komplexität nicht innerhalb eines Monats entsprochen
+  werden kann, kann die Frist um einen weiteren Monat verlängert werden.“
+* **§ 27 Abs 2 (alt):** „Bei Begehren, denen auf Grund ihres Umfanges oder ihrer Komplexität nicht innerhalb von vier Wochen entsprochen
+  werden kann, kann die Frist um weitere vier Wochen verlängert werden.“
+* **§ 28 Abs 2 Schlussteil:** „wenn nicht ein Ablehnungsgrund gemäß § 29 Abs. 1 und bei Umweltinformationen gemäß Z 4 weiters ein
+  Ablehnungsgrund gemäß § 29 Abs. 2 Z 6 oder 7 vorliegt.“
+* **§ 28 Abs 3 Satz 2:** „dürfen sie nicht aus den im § 29 Abs. 2 Z 2, 3, 6, 7 und 8 enthaltenen Gründen abgelehnt werden.“
+* **§ 30 Abs 1:** „innerhalb von zwei Wochen“
+* **§ 31 Abs 1:** „spätestens aber zwei Monate nach Einlangen des Informationsbegehrens“
+* **§ 52 Abs 19 Z 2 (LGBl. Nr. 143/2026):** „Im Zeitpunkt des Inkrafttretens bereits laufende Verfahren sind nach den bisherigen
+  Bestimmungen weiterzuführen.“
+
+## Geltungsbeginn
+
+* § 27 Abs 1 und 2 in der Fassung LGBl. Nr. 143/2026 gelten nach § 52 Abs 19 Z 2 vom Tag nach der Kundmachung an; das RIS nennt
+  das Inkrafttretensdatum 23. 12. 2026. Das Kundmachungsdatum des LGBl. ist im Modell nicht gesondert nachgelesen. Begehren, die
+  vor dem 23. 12. 2026 eingelangt sind, bleiben bei den alten Fristen (`erledigungsfrist`, `verlaengerteFrist`).
+* Das Modell rechnet mit den Fassungen seit 23. 11. 2018 (`geltungsbeginn`, § 29 Abs 2 in der Fassung LGBl. Nr. 82/2018). Für
+  Begehren, die früher eingelangt sind, geben `rechtzeitigErledigung`, `rechtzeitigBescheid` und `rechtzeitigGeheimhaltung`
+  `offen`; `erledigungsfrist`, `verlaengerteFrist` und `mitzuteilen` rechnen ohne Datumsschranke. Diese Fassungen sind nicht geprüft.
+
+## Rechtsprechung
+
+Abgefragt im RIS (30. Dezember 2026) über den Kurztitel „UUIG Slbg“: VwGH (0 Treffer), VfGH (0), OGH (0) und LVwG (1). Der eine
+Treffer, LVwG Salzburg 15. 11. 2019, 405-2/174/1/6-2019 (ECLI:AT:LVWGSA:2019:405.2.174.1.6.2019), betrifft § 25; er ist hier nicht
+modelliert. Mit dieser Abfrage ist für §§ 27, 30 und 31 nichts gefunden; je Paragraph ist nicht abgefragt. Antworten mit „offen“
+oder „nein“ sind deshalb ohne Rechtsprechungsbeleg.
+
+## Befunde
+
+* `erledigungsfrist` (§ 27 Abs 1): Für ein Begehren vom 23. 12. 2026 an ist die Frist der Tag, der dem Einlangen im nächsten
+  Monat entspricht (Monatsende geklemmt: aus dem 31. Jänner wird der 28. Februar). Für ein Begehren vom 22. 12. 2026 ist sie vier
+  Wochen später (`beispiel_fassungsgrenze`: 19. 1. 2027 gegen 23. 1. 2027).
+* `rechtzeitigErledigung`: `ja` heißt: bis zur Höchstfrist gewahrt. Das Gesetz verlangt die Erledigung „unverzüglich“ (§ 27 Abs 1);
+  das Modell rechnet nur die Höchstfrist. Eine Erledigung, die auf einen Samstag, Sonntag oder Feiertag fällt, verschiebt das UUIG nicht selbst.
+  Ob § 33 Abs 2 AVG (auch das Landesverfahrensrecht) den letzten Tag auf den nächsten Werktag rückt, bleibt offen. Das Modell
+  nennt beide Enden und gibt dazwischen `offen` (`beispiel_samstag_frist`: Samstag 23. 1. 2027 ist bis zum Samstag `ja`,
+  Montag 25. 1. 2027 `offen`, Dienstag 26. 1. 2027 `nein`).
+* `covidOffen` (Frühjahr 2020): Berührt eine Frist vor der Stelle, vom Ereignis bis zu ihrem eigenen Ende, den Zeitraum vom 22. 3. bis 30. 4. 2020 (COVID-19-VwBG § 2,
+  Baustein `Grundlagen.GrundverkehrFrist`), ist ein `nein` bis zum verlängerten Ende `offen`; ein `ja` bleibt `ja`. Das gilt für
+  Erledigung, Bescheid und Geheimhaltungsfrist; ob das UUIG-Fristen unmittelbar trifft, ist eine Lesart.
+* `verlaengerung_kuerzt_nie`: Eine Verlängerung nach § 27 Abs 2 kann nur eine Frist verlängern. Steht die Erledigung nach der
+  Grundfrist schon fest als rechtzeitig, bleibt sie es, gleich was über die Verlängerung gilt.
+* `mitzuteilen` (§ 28 Abs 2 Schlussteil, Z 4): Ein `nein` heißt nur, dass keine Pflicht zur Mitteilung besteht; ob die Abwägung des
+  § 29 Abs 3 die Ablehnung trägt, geben `abs1` und `abs2` ein. Der Satz kann auf zwei Arten gelesen werden. Nach der einen genügt für die
+  Ablehnung ein Grund aus § 29 Abs 1 oder aus § 29 Abs 2 Z 6/7, nach der anderen braucht es beide. Ist nichts davon gegeben, ist
+  mitzuteilen; liegen beide Gründe vor, nicht. Dazwischen ist das Ergebnis `offen` (`uuig_ueberschreitung_beispiel`). Für die Kategorien
+  Z 1, 2, 3 und 5 kommt es nur auf § 29 Abs 1 an.
+* `emissionAblehnbar` (§ 28 Abs 3 Satz 2): Bei Informationen über Emissionen dürfen von den Gründen des § 29 Abs 2 nur Z 1, 4 und 5
+  herangezogen werden; die Gründe des § 29 Abs 1 bleiben unberührt.
+* `rechtzeitigBescheid` (§ 31 Abs 1): Der Bescheid ist „ohne unnötigen Aufschub, spätestens aber“ zwei Monate nach dem Einlangen
+  zu erlassen; das Modell rechnet die Höchstfrist, mit derselben Verschiebungsfrage wie oben.
+* `rechtzeitigGeheimhaltung` (§ 30 Abs 1): Die Frist von zwei Wochen läuft ab dem Zugang der Verständigung. Lesart: Der Satz nennt
+  keinen Anfangstag; das Modell nimmt den Tag der Verständigung.
+
+## Nicht modelliert
+
+* § 25 (Begriff der Umweltinformation, Abs 2 Besitz): Begriff ohne Frist und ohne Rechtsfolge; keine Rechnung.
+* § 26 Abs 1 bis 3: Form der Begehren; Abs 2 Frist für die Präzisierung ist „angemessen zu bestimmen“ und wird nicht berechnet.
+  Ihr Ende kommt als Einlangen der Präzisierung in die Funktionen (Eingabe `einlangen`).
+* § 27 Abs 2 Satz 3 (Mitteilung der Verlängerung: „binnen eines Monats“ neu, „binnen drei Wochen“ alt) und Abs 3 bis 5 (Form, Veröffentlichung, Entgelte): die
+  Mitteilung ist die Eingabe `verlaengert`; Entgelte und Kostenersatz sind „angemessen“ und werden nicht bewertet.
+* § 28 Abs 1 und 2 Z 1 bis 5 ohne Ablehnungsgrund: der Zugang selbst ist keine Frist.
+* § 28 Abs 3 Satz 1 (andere Umweltinformationen): die Mitteilung ist „soweit nicht ein Ablehnungsgrund … vorliegt“; die
+  Verbindung mit allen Gründen des § 29 wird nicht als Funktion geführt.
+* § 29 Abs 1 Z 1 bis 5 und Abs 2 Z 1 bis 8 (Ablehnungsgründe): Die Gründe sind Wertungen (missbräuchlich, „eng auszulegen“, Abwägung
+  nach § 29 Abs 3, Schutzwürdigkeit nach § 29 Abs 4). Sie kommen als Eingaben, nicht als Rechnung.
+* § 29 Abs 5 (Aussonderung und Auszug): tatsächlich, nicht berechenbar.
+* § 30 Abs 2 (Verständigung nach der Abwägung): keine Frist.
+* § 31 Abs 1a bis 4 (Antrag des Betroffenen, Weiterleitung, Zuständigkeit): keine Frist; die Zuständigkeitsregeln sind nicht
+  modelliert.
+* §§ 32 bis 34 (Veröffentlichung, Erleichterung, Amtshilfe): Pflichten ohne Frist.
+* § 26 Abs 2 und § 27 Abs 2 Satz 1 (Beginn bei Präzisierung): Das Modell nimmt als `einlangen` den Tag, an dem der Beginn liegt.
+  Ob eine Präzisierung nach dem 22. 12. 2026 ein vorher eingelangtes Begehren in das neue Recht bringt, ist nicht geregelt; der
+  Aufrufer wählt den Tag (Lesart).
+* § 31 Abs 4: Für Angelegenheiten des Datenschutzes im automationsunterstützten Datenverkehr gilt die Bescheidfrist des Abs 1
+  nicht. `rechtzeitigBescheid` rechnet sie dort trotzdem; der Aufrufer muss diesen Fall ausschließen.
+* § 52 Abs 2 bis 8 und 11 bis 18: andere Stellen (Umgebungslärm, Umweltschäden, Fassungen anderer Abschnitte). Abs 9 und 10
+  sind über `geltungsbeginn` eingebaut, Abs 19 über `inkraftNeuFrist`.
+-/
+
+-- Modultabelle: §§ 26, 27, 28, 29, 30, 31 UUIG Salzburg: Fristen für Umweltinformationen, Bescheidfrist, Schranken | `beispiel_fassungsgrenze`, `beispiel_samstag_frist`, `uuig_ueberschreitung_beispiel`
+
+namespace AustrianLawLean.SbgUIG
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Fristende (Ende)
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (beruehrt2020 offenBis verlaengertEntscheidung)
+
+/-- Beginn der Fassung, mit der das Modell rechnet: § 29 Abs 2 in der Fassung LGBl. Nr. 82/2018 (RIS: 23. 11. 2018). -/
+def geltungsbeginn : Datum := ⟨2018, 11, 23⟩
+
+/-- Inkrafttreten des § 27 Abs 1 und 2 in der Fassung LGBl. Nr. 143/2026 (RIS: 23. 12. 2026). Begehren, die früher eingelangt
+    sind, bleiben nach den bisherigen Bestimmungen (§ 52 Abs 19 Z 2). -/
+def inkraftNeuFrist : Datum := ⟨2026, 12, 23⟩
+
+/-- Liegt das Einlangen (oder der Zugang) im Zeitraum, den das Modell prüft? Sonst bleibt jede Antwort `offen`. -/
+def imModellzeitraum (einlangen : Datum) : Bool := Datum.le geltungsbeginn einlangen
+
+/-- Nur im geprüften Zeitraum gilt die Antwort; davor `offen`. -/
+def mitFassung (einlangen : Datum) (w : Wertung.Wertung) : Wertung.Wertung :=
+  if imModellzeitraum einlangen then w else .offen
+
+/-- § 27 Abs 1: die Frist für die Erledigung. Fassung ab 23. 12. 2026: „innerhalb eines Monats“, gerechnet als der Tag gleicher
+    Zahl im nächsten Monat (Lesart: wie § 32 Abs 2 AVG, Monatsende geklemmt). Vor dem 23. 12. 2026 eingelangte Begehren:
+    „innerhalb von vier Wochen“, gerechnet als 28 Tage (Lesart: gleicher Wochentag vier Wochen später). -/
+def erledigungsfrist (einlangen : Datum) : Datum :=
+  if Datum.le inkraftNeuFrist einlangen then einlangen.plusMonate 1 else einlangen.plusTage 28
+
+/-- § 27 Abs 2 Satz 2: die Frist nach einer Verlängerung. Neu: „um einen weiteren Monat“ auf die Grundfrist; alt: „um weitere
+    vier Wochen“, also 28 Tage auf die Grundfrist (56 Tage insgesamt). -/
+def verlaengerteFrist (einlangen : Datum) : Datum :=
+  if Datum.le inkraftNeuFrist einlangen then (erledigungsfrist einlangen).plusMonate 1
+  else (erledigungsfrist einlangen).plusTage 28
+
+/-- Corona-Hemmung (COVID-19-VwBG § 2, Baustein `Grundlagen.GrundverkehrFrist`): Berührt die Frist vom Einlangen bis zum
+    rechnerischen Ende den Zeitraum 22. 3. bis 30. 4. 2020, ist ein `nein` `offen` bis zum späteren, verlängerten Ende; ein `ja`
+    bleibt `ja`, denn eine Hemmung verlängert nur. `Ende.am` nimmt das verlängerte Ende als letzten Tag. Die Tageszählung
+    `toTag` ist für Daten ab 2000 richtig; `covidOffen` wird nur von Funktionen aufgerufen, die `mitFassung` vorschaltet
+    (Eingaben ab 23. 11. 2018). -/
+def covidOffen (ereignis ende tag : Datum) (r : Wertung.Wertung) : Wertung.Wertung :=
+  -- Eingaben ab 2000 (`toTag` zählt ab 2000); nur aus `mitFassung` aufgerufen, also Daten ab 23. 11. 2018.
+  offenBis r (beruehrt2020 ereignis ende)
+    (Ende.am (verlaengertEntscheidung ereignis ende).toTag) tag
+
+/-- § 27 Abs 1 und 2: ob die Erledigung am Tag `tag` rechtzeitig ist. `verlaengert` ist die Wertung, ob die Frist nach Abs 2
+    Satz 2 wirksam verlängert wurde (Mitteilung nach Satz 3 rechtzeitig): `ja` oder `nein` muss der Aufrufer angeben oder
+    `offen` lassen. Die Verlängerung kann die Grundfrist nur erweitern (`verlaengerung_kuerzt_nie`). -/
+def rechtzeitigErledigung (einlangen tag : Datum) (verlaengert : Wertung.Wertung) : Wertung.Wertung :=
+  mitFassung einlangen
+    (covidOffen einlangen (verlaengerteFrist einlangen) tag
+      (Wertung.Wertung.oder (Fristende.rechtzeitigMitOderOhneVerschiebung (erledigungsfrist einlangen) tag)
+        (Wertung.Wertung.und verlaengert (Fristende.rechtzeitigMitOderOhneVerschiebung (verlaengerteFrist einlangen) tag))))
+
+/-- § 31 Abs 1: der Bescheid, „spätestens aber zwei Monate nach Einlangen des Informationsbegehrens“. -/
+def rechtzeitigBescheid (einlangen tag : Datum) : Wertung.Wertung :=
+  mitFassung einlangen (covidOffen einlangen (einlangen.plusMonate 2) tag (Fristende.rechtzeitigMitOderOhneVerschiebung (einlangen.plusMonate 2) tag))
+
+/-- § 30 Abs 1: der Inhaber eines möglichen Geschäfts- und Betriebsgeheimnisses gibt „innerhalb von zwei Wochen“ bekannt, ob es geheim
+    bleiben soll. `zugang` ist der Tag, an dem die Verständigung zugeht. -/
+def rechtzeitigGeheimhaltung (zugang tag : Datum) : Wertung.Wertung :=
+  mitFassung zugang (covidOffen zugang (zugang.plusTage 14) tag (Fristende.rechtzeitigMitOderOhneVerschiebung (zugang.plusTage 14) tag))
+
+/-- Die Kategorien des § 28 Abs 2 Z 1 bis 5 (freier Zugang): Z 1 Zustand, Z 2 Lärm und Strahlung, Z 3 Emissionen in
+    zusammengefasster Form, Z 4 Überschreitungen von Emissionsgrenzwerten, Z 5 Verbrauch der Ressourcen. -/
+inductive Kategorie where
+  | zustand
+  | laermStrahlung
+  | emissionenZusammengefasst
+  | grenzwertUeberschreitung
+  | ressourcen
+  deriving DecidableEq, Repr
+
+/-- § 28 Abs 2 Schlussteil, Z 4: `abs1` ist ein Ablehnungsgrund nach § 29 Abs 1, `abs2` ein Grund nach § 29 Abs 2 Z 6 oder 7.
+    Zwei Lesarten des Satzes ergeben verschiedene Antworten; das Ergebnis ist `ja` (mitteilen) nur, wenn beide Lesarten es
+    sagen, `nein` nur, wenn beide es sagen. Ein Grund wirkt in der Lesart mit „oder“ allein, in der anderen nur mit dem anderen. -/
+def ueberschreitung : Wertung.Wertung → Wertung.Wertung → Wertung.Wertung
+  | .nein, .nein => .ja
+  | .ja, .ja => .nein
+  | _, _ => .offen
+
+/-- § 28 Abs 2 Schlussteil: ob eine Umweltinformation der Kategorie `k` mitzuteilen ist. Für Z 4 gilt `ueberschreitung`; für die
+    übrigen Kategorien genügt die Frage, ob ein Grund nach § 29 Abs 1 vorliegt (`nicht abs1`). -/
+def mitzuteilen (k : Kategorie) (abs1 abs2 : Wertung.Wertung) : Wertung.Wertung :=
+  match k with
+  | .grenzwertUeberschreitung => ueberschreitung abs1 abs2
+  | _ => Wertung.Wertung.nicht abs1
+
+/-- Die Ablehnungsgründe des § 29 Abs 2 Z 1 bis 8. -/
+inductive Grund2 where
+  | z1 | z2 | z3 | z4 | z5 | z6 | z7 | z8
+  deriving DecidableEq, Repr
+
+/-- § 28 Abs 3 Satz 2: Bei Informationen über Emissionen darf nicht aus den Gründen Z 2, 3, 6, 7 und 8 abgelehnt werden; `true`
+    heißt, der Grund bleibt als Ablehnung möglich. -/
+def emissionAblehnbar : Grund2 → Bool
+  | .z1 | .z4 | .z5 => true
+  | _ => false
+
+/-! ## Beispiele und Sätze -/
+
+/-- Die Fassungsgrenze: ein Begehren vom 22. 12. 2026 hat nach den alten Fristen bis zum 19. 1. 2027 (vier Wochen), ein
+    Begehren vom 23. 12. 2026 nach der neuen bis zum 23. 1. 2027 (ein Monat). -/
+theorem beispiel_fassungsgrenze :
+    erledigungsfrist ⟨2026, 12, 22⟩ = ⟨2027, 1, 19⟩ ∧ erledigungsfrist ⟨2026, 12, 23⟩ = ⟨2027, 1, 23⟩ := by
+  decide +kernel
+
+/-- Das Monatsende wird geklemmt: aus dem 31. Jänner 2027 wird der 28. Februar 2027. -/
+theorem beispiel_monatsende : erledigungsfrist ⟨2027, 1, 31⟩ = ⟨2027, 2, 28⟩ := by decide +kernel
+
+/-- Eine Frist, die am Samstag 23. 1. 2027 endet: bis Samstag rechtzeitig, am Sonntag und Montag offen (Verschiebung
+    nach § 33 Abs 2 AVG offen), am Dienstag nicht mehr. Ohne Verlängerung (`nein`). -/
+theorem beispiel_samstag_frist :
+    rechtzeitigErledigung ⟨2026, 12, 23⟩ ⟨2027, 1, 23⟩ .nein = .ja ∧
+    rechtzeitigErledigung ⟨2026, 12, 23⟩ ⟨2027, 1, 24⟩ .nein = .offen ∧
+    rechtzeitigErledigung ⟨2026, 12, 23⟩ ⟨2027, 1, 25⟩ .nein = .offen ∧
+    rechtzeitigErledigung ⟨2026, 12, 23⟩ ⟨2027, 1, 26⟩ .nein = .nein := by
+  decide +kernel
+
+/-- Eine Verlängerung kürzt nie: steht die Erledigung nach der Grundfrist schon als rechtzeitig fest, bleibt sie es bei jeder
+    Wertung der Verlängerung. -/
+theorem verlaengerung_kuerzt_nie_wertung (r1 v r2 : Wertung.Wertung)
+    (h : Wertung.Wertung.oder r1 (Wertung.Wertung.und Wertung.Wertung.nein r2) = .ja) :
+    Wertung.Wertung.oder r1 (Wertung.Wertung.und v r2) = .ja := by
+  cases r1 <;> cases v <;> cases r2 <;> simp_all [Wertung.Wertung.oder, Wertung.Wertung.und]
+
+theorem mitFassung_ja {e : Datum} {w : Wertung.Wertung} (h : imModellzeitraum e = true) : mitFassung e w = w := by
+  unfold mitFassung
+  simp [h]
+
+theorem mitFassung_nein {e : Datum} {w : Wertung.Wertung} (h : imModellzeitraum e = false) :
+    mitFassung e w = .offen := by
+  unfold mitFassung
+  simp [h]
+
+theorem covidOffen_ja_iff (a b t : Datum) (r : Wertung.Wertung) :
+    covidOffen a b t r = .ja ↔ r = .ja := by
+  cases r
+  · simp [covidOffen, offenBis]
+  · simp only [covidOffen, offenBis]
+    split <;> simp
+  · simp only [covidOffen, offenBis]
+    split <;> simp
+
+theorem verlaengerung_kuerzt_nie (einlangen tag : Datum) (v : Wertung.Wertung)
+    (h : rechtzeitigErledigung einlangen tag .nein = .ja) :
+    rechtzeitigErledigung einlangen tag v = .ja := by
+  unfold rechtzeitigErledigung at h ⊢
+  by_cases hm : imModellzeitraum einlangen = true
+  · rw [mitFassung_ja hm] at h ⊢
+    exact (covidOffen_ja_iff _ _ _ _).2 (verlaengerung_kuerzt_nie_wertung _ _ _ ((covidOffen_ja_iff _ _ _ _).1 h))
+  · rw [mitFassung_nein (by simpa using hm)] at h
+    cases h
+
+/-- Die Wertungen des § 28 Abs 2 Schlussteil, Z 4, in den vier Fällen: beide Gründe fehlen (mitteilen), beide liegen vor
+    (nicht mitteilen), sonst offen. -/
+theorem uuig_ueberschreitung_beispiel :
+    mitzuteilen .grenzwertUeberschreitung .nein .nein = .ja ∧
+    mitzuteilen .grenzwertUeberschreitung .ja .ja = .nein ∧
+    mitzuteilen .grenzwertUeberschreitung .ja .nein = .offen ∧
+    mitzuteilen .zustand .ja .nein = .nein := by
+  decide +kernel
+
+/-- Bei Emissionen bleiben als Ablehnungsgründe nur § 29 Abs 2 Z 1, 4 und 5. -/
+theorem emission_nur_z1_z4_z5 : ∀ g : Grund2, emissionAblehnbar g = true ↔ (g = .z1 ∨ g = .z4 ∨ g = .z5) := by
+  intro g
+  cases g <;> decide
+
+/-- Der Bescheid nach § 31 Abs 1: ein Einlangen am 15. 1. 2027 führt zum 15. 3. 2027 (Montag, ohne Verschiebung) `ja`. -/
+theorem beispiel_bescheid : rechtzeitigBescheid ⟨2027, 1, 15⟩ ⟨2027, 3, 15⟩ = .ja := by
+  decide +kernel
+
+/-- Die Geheimhaltungsfrist des § 30 Abs 1: Zugang am 1. 2. 2027, Frist bis Montag 15. 2. 2027. -/
+theorem beispiel_geheimhaltung : rechtzeitigGeheimhaltung ⟨2027, 2, 1⟩ ⟨2027, 2, 15⟩ = .ja := by
+  decide +kernel
+
+end AustrianLawLean.SbgUIG
