@@ -44,8 +44,8 @@ theorem frage_stillstand_holz :
     AustrianLawLean.OoeLuftEG.Abnahme.ueberpruefungNoetig ⟨2027, 6, 1⟩ ⟨true, false⟩ (.wiederinbetriebnahme ⟨2025, 6, 1⟩) = some .nein := by
   decide +kernel
 
-/-- **Frage:** In Oberösterreich liegt für Ihre neue Holzheizung (ohne Erdgasanschluss) noch kein Abnahmebefund vor, aber eine vorläufige Bestätigung. Dürfen Sie sie in Betrieb nehmen?
-    **Antwort:** Ja. Seit 1. Mai 2026 genügt dafür eine vorläufige Bestätigung der Voraussetzungen (§ 22 Abs 5 Oö. LuftEG 2002). -/
+/-- **Frage:** In Oberösterreich liegt für Ihre neue Holzheizung (ohne Erdgasanschluss) noch kein Abnahmebefund vor, aber eine vorläufige Bestätigung. Reicht das als Nachweis für die Inbetriebnahme?
+    **Antwort:** Ja. Seit 1. Mai 2026 genügt als Nachweis auch eine vorläufige Bestätigung der Voraussetzungen (§ 22 Abs 5 Oö. LuftEG 2002). Ob die Anlage sonst betrieben werden darf (etwa wegen einer nötigen Bewilligung oder Anzeige), ist hier nicht geprüft. -/
 theorem frage_vorlaeufig :
     AustrianLawLean.OoeLuftEG.Abnahme.betriebZulaessigNachNachweis ⟨2026, 12, 30⟩ false .vorlaeufigeBestaetigung = some .ja := by
   decide

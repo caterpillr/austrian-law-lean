@@ -55,7 +55,7 @@ Abgefragt am 30. 12. 2026 (`ris.py judikatur "SHG AusführungsG OÖ 2020 §17|23
 ## Spannungen
 
 ### Kein unbefristeter Bescheid trotz des Ausnahmesatzes für dauerhaft Erwerbsunfähige
-**Art:** Materialien
+**Art:** Einschränkung
 
 **Wortlaut:** § 24 Abs 1 Satz 2 „Bescheide über die Leistung der Sozialhilfe sind mit längstens zwölf
 Monaten zu befristen, es sei denn, die bezugsberechtigte Person ist dauerhaft erwerbsunfähig.“ (`LOO40026614`)
