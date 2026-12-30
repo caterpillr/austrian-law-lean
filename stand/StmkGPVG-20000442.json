@@ -1,0 +1,91 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000442",
+  "indizes": [],
+  "normen": [
+    {
+      "kurz": "StmkGPVG",
+      "gesetzesnummer": "20000442",
+      "art": "§",
+      "land": "Steiermark",
+      "nummer": "1",
+      "dokumentnummer": "LST40034339",
+      "hash": "sha256:82aeb8a36b59bf9848bcb38792c8bb9ac759e3b5835ea6bc8bc4ef6deb49b156",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkGPVG/Wahl.lean"
+      ]
+    },
+    {
+      "land": "Steiermark",
+      "kurz": "StmkGPVG",
+      "gesetzesnummer": "20000442",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LST40007179",
+      "hash": "sha256:7787515ddbee352919b8206b1349e6a71596dc67c13e28bdfcb113991e91fb57",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkGPVG/Wahl.lean"
+      ]
+    },
+    {
+      "land": "Steiermark",
+      "kurz": "StmkGPVG",
+      "gesetzesnummer": "20000442",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LST40007193",
+      "hash": "sha256:fe5a165304b1008e715fad682626dce12b7f8bdb9de15e5cf6b5b2eea02894c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkGPVG/Wahl.lean"
+      ]
+    },
+    {
+      "land": "Steiermark",
+      "kurz": "StmkGPVG",
+      "gesetzesnummer": "20000442",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LST40025965",
+      "hash": "sha256:b0ced9c766aecae50b0dc81ceaf2b3d3b82b436bf3c3e71407eaa98b0250a2ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkGPVG/Wahl.lean"
+      ]
+    },
+    {
+      "land": "Steiermark",
+      "kurz": "StmkGPVG",
+      "gesetzesnummer": "20000442",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LST40020332",
+      "hash": "sha256:d5e9ead7a26df190c11155efe79424eb898a853b40941ba605f90686fb2ff905",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkGPVG/Wahl.lean"
+      ]
+    },
+    {
+      "land": "Steiermark",
+      "kurz": "StmkGPVG",
+      "gesetzesnummer": "20000442",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LST40007201",
+      "hash": "sha256:304009d2e03c1b17488bebf848767670dc71302af53058d34e41d9b30b79f0f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkGPVG/Wahl.lean"
+      ]
+    }
+  ]
+}
