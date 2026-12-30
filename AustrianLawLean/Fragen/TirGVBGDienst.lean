@@ -27,16 +27,17 @@ theorem frage_sabbatical_frueher :
     Sabbatical.antrittZulaessig ⟨2027, 1, 1⟩ ⟨2029, 1, 1⟩ = some false ∧
       Sabbatical.antrittZulaessig ⟨2027, 1, 1⟩ ⟨2031, 1, 1⟩ = some true := by decide +kernel
 
-/-- **Frage:** Sie machen bei einer Tiroler Gemeinde ein Sabbatical mit einem freien Jahr in fünf Jahren. Werden Ihre Bezüge
-    auf 80 Prozent gekürzt? **Antwort:** Ja. Die Kürzung auf 80 Prozent gilt für die ganze Rahmenzeit von fünf Jahren
-    (§ 92a Abs 1 G-VBG). -/
+/-- **Frage:** Sie machen bei einer Tiroler Gemeinde ein Sabbatical mit einem freien Jahr in fünf Jahren. Bekommen Sie in den
+    fünf Jahren 80 Prozent Ihres Monatsentgelts samt Sonderzahlungen? **Antwort:** Ja, das gilt für die ganze Rahmenzeit,
+    auch in den Arbeitsjahren. Nebengebühren, Vergütungen und eine Kinderzulage werden in den Arbeitsjahren nicht gekürzt
+    (§§ 49b Abs 1 und 2, 92a Abs 1 G-VBG). -/
 theorem frage_sabbatical_bezuege : Sabbatical.bezugsanteil 12 60 = some (80 / 100) := Sabbatical.anteil_basis
 
-/-- **Frage:** Sie sind Ärztin oder Arzt an einer Tiroler Gemeinde-Krankenanstalt als Vertragsbedienstete und sind bereit und
+/-- **Frage:** Sie sind Ärztin oder Arzt an einer Tiroler Gemeinde-Krankenanstalt als Vertragsbedienstete, Ihr Dienstverhältnis hat 2022 begonnen, und Sie sind bereit und
     geeignet, zwei Bereitschaften von je 16 Stunden im Monat zu leisten. Bekommen Sie auf Ihr Ansuchen die
     Überstundenzuschlagspauschale? **Antwort:** Ja. Sie ist dann zu gewähren, zwölfmal im Jahr (§ 135 Abs 1 und 3 G-VBG). -/
 theorem frage_tirgvbgdienst_pauschale :
-    Ueberstundenpauschale.anspruch ⟨2027, 3, 1⟩ true true 2 .nein = some .ja := by decide
+    Ueberstundenpauschale.anspruch ⟨2027, 3, 1⟩ true true true 2 .nein = some .ja := by decide
 
 /-- **Frage:** Sie bekommen als Ärztin oder Arzt bei einer Tiroler Gemeinde die Überstundenzuschlagspauschale und fehlen ab
     dem 1. März 2027 wegen einer Krankheit, die kein Dienstunfall ist, bis Ende Mai. Läuft die Pauschale im Mai weiter?
@@ -66,8 +67,8 @@ theorem frage_tirgvbgdienst_vierter_antritt : Grundausbildung.antrittImRahmen �
     kann von der Schriftform abgewichen werden; die Datensicherheit müssen Sie trotzdem zusagen, und dienstliche oder
     öffentliche Interessen dürfen nicht entgegenstehen (§ 21a Abs 7 G-VBG). -/
 theorem frage_homeoffice_tageweise :
-    Wohnungsdienst.wohnungVoraussetzungen ⟨2027, 1, 1⟩ true false false true .nein = some .ja ∧
-      Wohnungsdienst.wohnungVoraussetzungen ⟨2027, 1, 1⟩ true false false false .nein = some .nein := by decide +kernel
+    Wohnungsdienst.wohnungVoraussetzungen ⟨2027, 1, 1⟩ true true false false true .nein = some .ja ∧
+      Wohnungsdienst.wohnungVoraussetzungen ⟨2027, 1, 1⟩ true true false false false .nein = some .nein := by decide +kernel
 
 /-- **Frage:** Sie leiten in Tirol eine Gemeinde-Kinderbetreuungseinrichtung mit vier Gruppen und sind vollbeschäftigte
     pädagogische Fachkraft. Bleiben von Ihren 40 Wochenstunden 30 für die Kinderbetreuung? **Antwort:** Ja. Fünf Stunden

@@ -33,12 +33,18 @@ LVwG) gesucht: keine Treffer. Die Entscheidungstexte sind nicht durchsucht.
 
 * **Aufteilung:** Die fünf Stunden Vor- und Nachbereitung und die Leitungsstunden liegen in den 40 Stunden; die
   Kinderbetreuung ist der Rest. „unbeschadet des Abs. 2“ heißt, dass die Leitungsstunden zu den fünf Stunden hinzukommen.
+* **Grenze bei Teilzeit (§ 104 Abs 4):** ‚Regelmäßige Wochendienstzeit nach § 103‘ kann die 40 Stunden oder die nach Abs 4
+  verringerte eigene Zeit meinen; die Stunden dazwischen sind `offen`.
 * **Teilzeit:** Alle drei Anteile werden im selben Verhältnis gekürzt, ohne Rundung.
 
 ## Geltungsbeginn
 
 Die Funktionen rechnen § 103 in der Fassung ab 19. August 2023; davor `none`. § 104 ab 1. Jänner 2025 (`LTI40051664`);
 frühere Fassungen sind nicht gelesen.
+
+**Übergang (§ 152):** Wer vor dem 1. Jänner 2017 als pädagogische Fachkraft begonnen hat, gilt als Fachkraft mit Ferien
+(§ 102 Abs 2, Eingabe `ferien`). Für Dienstverhältnisse von vor dem 20. September 2006 gelten die §§ 21, 23 und 29 in einer
+älteren Fassung weiter; für sie gibt `ausgleich` `none`.
 
 ## Befunde
 
@@ -50,8 +56,10 @@ frühere Fassungen sind nicht gelesen.
 * @nicht-modelliert 20000488/p103/abs2/satz1: Katalog der Aufgaben der Vor- und Nachbereitung.
 * @nicht-modelliert 20000488/p104/abs1: Urlaubsregeln nach Kinderbetreuungsjahr (ohne Ferien).
 * @nicht-modelliert 20000488/p104/abs2: Urlaubsregeln nach Kinderbetreuungsjahr (mit Ferien).
+* @nicht-modelliert 20000488/p104/abs4/litb/satz2: Grundvergütung nur für tatsächlich geleistete Stunden (Höhe nicht gerechnet).
+* @nicht-modelliert 20000488/p104/abs4/s1: § 29 Abs 3 gilt sinngemäß.
 * @nicht-modelliert 20000488/p104/abs5: Pflegefreistellung nach Kinderbetreuungsjahr (§ 89).
-* Die Höhe der Grundvergütung (§ 109) und die Ausnahme nach § 29 Abs 3.
+* Die Höhe der Grundvergütung (§ 109).
 -/
 
 -- Modultabelle: §§ 103, 104 Abs 3 und 4 G-VBG 2012 (Tirol): pädagogische Fachkräfte | `betreuung_mit_leitung`, `teile_ergeben_wochenzeit`
@@ -101,21 +109,32 @@ def anwesenheitspflicht (tag : Datum) (ferien : Bool) (interesse : Wertung) (tag
   if Datum.lt tag ⟨2025, 1, 1⟩ then none
   else some (und (ofBool (ferien && decide (tage ≤ 6))) interesse)
 
-/-- § 104 Abs 4: Wie sind zusätzliche Dienststunden außerhalb des Kindergartenjahres auszugleichen? -/
-inductive Ausgleich where
-  /-- Die Wochendienstzeit nach § 103 wird nicht überschritten: Freizeit 1:1 bis zum Ende des nächsten Kinderbetreuungsjahres
-      oder die Grundvergütung für Überstunden (Wahl). -/
-  | freizeitOderGrundverguetung
-  /-- Über der Wochendienstzeit gilt Abs 4 nicht (§ 109). -/
-  | nichtNachAbsatz4
+/-- § 104 Abs 4 Satz 1: Darf eine Fachkraft mit Ferien außerhalb des Kindergartenjahres herangezogen werden? `.ja` heißt
+    ‚kann‘.
+    @key 20000488/p104/abs4/satz1 -/
+def heranziehungZulaessig (tag : Datum) (ferien : Bool) (interesse : Wertung) : Option Wertung :=
+  if Datum.lt tag ⟨2025, 1, 1⟩ then none else some (und (ofBool ferien) interesse)
+
+/-- § 104 Abs 4: die Stunden einer Woche außerhalb des Kindergartenjahres in Minuten, geteilt nach ihrer Behandlung. -/
+structure Ausgleich where
+  /-- Freizeit 1:1 bis zum Ende des nächsten Kinderbetreuungsjahres oder Grundvergütung für Überstunden (Wahl). -/
+  nachAbsatz4 : Nat
+  /-- Zwischen der eigenen Teilzeit und 40 Stunden: offen, ob Abs 4 gilt. -/
+  offen : Nat
+  /-- Über 40 Stunden: nicht nach Abs 4. -/
+  nichtNachAbsatz4 : Nat
   deriving DecidableEq, Repr
 
-/-- § 104 Abs 4: `wochenMinuten` sind die Stunden der Woche samt der zusätzlichen. Ohne dienstliches Interesse keine
-    Heranziehung (`none`).
-    @key 20000488/p104/abs4 -/
-def heranziehung (tag : Datum) (ferien : Bool) (interesse : Bool) (wochenMinuten : Nat) : Option Ausgleich :=
-  if Datum.lt tag ⟨2025, 1, 1⟩ || !ferien || !interesse then none
-  else some (if wochenMinuten ≤ vollzeit then .freizeitOderGrundverguetung else .nichtNachAbsatz4)
+/-- § 104 Abs 4 Satz 2: ‚soweit‘ die Wochendienstzeit nach § 103 nicht überschritten wird. `beschaeftigung`: die eigene
+    Wochendienstzeit, `wochenMinuten`: die in dieser Woche herangezogenen Stunden. Für Dienstverhältnisse von vor dem
+    20. September 2006 (§ 152 Abs 2: andere Überstundenregel): `none`.
+    @key 20000488/p104/abs4/satz2
+    @key 20000488/p104/abs4/lita
+    @key 20000488/p104/abs4/litb/satz1 -/
+def ausgleich (tag dienstbeginn : Datum) (ferien : Bool) (beschaeftigung wochenMinuten : Nat) : Option Ausgleich :=
+  if Datum.lt tag ⟨2025, 1, 1⟩ || Datum.lt dienstbeginn ⟨2006, 9, 20⟩ || !ferien || decide (vollzeit < beschaeftigung)
+  then none
+  else some ⟨min wochenMinuten beschaeftigung, min wochenMinuten vollzeit - beschaeftigung, wochenMinuten - vollzeit⟩
 
 /-! ## Sätze -/
 
@@ -153,8 +172,14 @@ example : vollzeit = 40 * 60 := by decide
 
 example : anwesenheitspflicht ⟨2027, 7, 5⟩ true .ja 6 = some .ja ∧ anwesenheitspflicht ⟨2027, 7, 5⟩ true .ja 7 = some .nein ∧
     anwesenheitspflicht ⟨2027, 7, 5⟩ false .ja 3 = some .nein ∧ anwesenheitspflicht ⟨2027, 7, 5⟩ true .offen 6 = some .offen ∧
-    heranziehung ⟨2027, 8, 1⟩ true true 2400 = some .freizeitOderGrundverguetung ∧
-    heranziehung ⟨2027, 8, 1⟩ true true 2401 = some .nichtNachAbsatz4 ∧ heranziehung ⟨2027, 8, 1⟩ true false 100 = none := by
+    heranziehungZulaessig ⟨2027, 8, 1⟩ true .ja = some .ja ∧ heranziehungZulaessig ⟨2027, 8, 1⟩ true .offen = some .offen ∧
+    heranziehungZulaessig ⟨2027, 8, 1⟩ false .ja = some .nein := by
+  decide +kernel
+
+/-- Vollzeit mit 42 Stunden: 40 nach Abs 4, 2 nicht. Teilzeit 20 Stunden mit 30 Stunden: 20 nach Abs 4, 10 offen. -/
+example : ausgleich ⟨2027, 8, 1⟩ ⟨2020, 9, 1⟩ true 2400 2520 = some ⟨2400, 0, 120⟩ ∧
+    ausgleich ⟨2027, 8, 1⟩ ⟨2020, 9, 1⟩ true 1200 1800 = some ⟨1200, 600, 0⟩ ∧
+    ausgleich ⟨2027, 8, 1⟩ ⟨2006, 9, 19⟩ true 2400 100 = none ∧ ausgleich ⟨2027, 8, 1⟩ ⟨2020, 9, 1⟩ false 2400 100 = none := by
   decide +kernel
 
 end AustrianLawLean.TirGVBG.Paedagogik

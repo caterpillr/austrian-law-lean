@@ -6,7 +6,13 @@ import AustrianLawLean.Grundlagen.MaterielleFrist
 Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Tiroler Gemeinde-Vertragsbedienstetengesetz 2012 (Gesetzesnummer 20000488), Gesamtfassung zum
-31. Dezember 2026, gelesen am 30. Dezember 2026. Fassung: § 135 (`LTI40045392`, seit 1. Jänner 2021).
+31. Dezember 2026, gelesen am 30. Dezember 2026. Fassung: § 135 (`LTI40045392`, seit 1. Jänner 2021), § 115 (`LTI40053716`, seit 1. Jänner
+2026; die Fassung 2021 bis 2025, `LTI40045385`, verlangt in lit b dasselbe).
+
+**§ 115 G-VBG** (`LTI40053716`): § 135 steht im 8. Abschnitt. Dieser gilt für Angehörige eines Gesundheits- oder Sozialbetreuungsberufes an
+einer Krankenanstalt oder in einem Altenwohn- oder Pflegeheim, „dessen Dienstverhältnis nach dem 31. Dezember 2019
+begründet oder nach § 158 übergeführt wurde oder der nach § 45a das Entlohnungssystem gewechselt hat“. Das ist die Eingabe
+`fall115`; wer früher begonnen und nicht optiert oder gewechselt hat, fällt nicht darunter.
 
 **§ 135 Abs 1 G-VBG:** Dem Vertragsbediensteten, der Arzt im Sinn des Ärztegesetzes 1998 ist und an einer Krankenanstalt
 verwendet wird, „ist auf sein Ansuchen eine Überstundenzuschlagspauschale zu gewähren, wenn er bereit und geeignet ist, im
@@ -53,8 +59,8 @@ Die Funktionen rechnen die Fassung ab 1. Jänner 2021 (`LTI40045392`); davor reg
 
 ## Befunde
 
-* **Die Pauschale ist ein Anspruch, kein Ermessen („ist … zu gewähren“), wenn Ansuchen, Beruf, Verwendung und Bereitschaft
-  zusammenkommen (`tirgvbg_anspruch_gdw`).**
+* **Die Pauschale ist ein Anspruch, kein Ermessen („ist … zu gewähren“), wenn Ansuchen, Beruf, Verwendung, Bereitschaft
+  und ein Fall des § 115 lit b zusammenkommen (`tirgvbg_anspruch_gdw`).**
 * **Nach der Alternativberechnung bleibt insgesamt der höhere der beiden Beträge: Nachgezahlt wird nur ein Überschuss,
   zurückverlangt wird nichts (`alternative_nie_weniger`).**
 
@@ -81,12 +87,14 @@ def giltAb (tag : Datum) : Bool := Datum.le giltAbTag tag
 
 /-- § 135 Abs 1: Anspruch auf die Pauschale. `bereitschaften`: Zahl der Bereitschaften von mindestens 16 Stunden, die die
     Person im Kalendermonat zu leisten bereit und geeignet ist; `ueberstunden`: bereit und geeignet zu Überstunden in
-    erheblichem Ausmaß (Wertung).
+    erheblichem Ausmaß (Wertung). `fall115`: Dienstverhältnis nach dem 31. Dezember 2019 begründet, nach § 158 übergeführt oder
+    Wechsel nach § 45a (§ 115 lit b).
     @key 20000488/p135/abs1 -/
-def anspruch (tag : Datum) (ansuchen arztKrankenanstalt : Bool) (bereitschaften : Nat) (ueberstunden : Wertung) :
+def anspruch (tag : Datum) (ansuchen arztKrankenanstalt fall115 : Bool) (bereitschaften : Nat) (ueberstunden : Wertung) :
     Option Wertung :=
   if !giltAb tag then none
-  else some (und (ofBool ansuchen) (und (ofBool arztKrankenanstalt) (oder (ofBool (decide (2 ≤ bereitschaften))) ueberstunden)))
+  else some (und (ofBool ansuchen) (und (ofBool (arztKrankenanstalt && fall115))
+    (oder (ofBool (decide (2 ≤ bereitschaften))) ueberstunden)))
 
 /-- § 135 Abs 2: der letzte Tag, für den die Pauschale gewährt bleibt, wenn eine Voraussetzung am Tag `wegfall` nicht mehr
     vorliegt: der Monatsletzte. -/
@@ -127,11 +135,13 @@ def pauschale (tag : Datum) (f : Funktion) (basis ausmass : Nat) : Option Rat :=
   else some (((basis : Rat) * (satz f : Rat) / 10000) * (ausmass : Rat) / 10000)
 
 /-- § 135 Abs 5: ob die Pauschale am Tag `tag` ruht, wenn die Abwesenheit am `beginn` anfängt und am `letzter` Tag endet.
-    `urlaubOderDienstunfall`: dann ruht nichts. Sagt nichts über Tage außerhalb der Abwesenheit (`nein`).
+    `urlaubMitEntgeltOderDienstunfall`: Urlaub, während dessen das Monatsentgelt
+    weiter gebührt, oder Dienstunfall; dann ruht nichts (ein Karenzurlaub gehört nicht dazu). Außerhalb der Abwesenheit ruht
+    nichts.
     @key 20000488/p135/abs5 -/
-def ruht (urlaubOderDienstunfall : Bool) (beginn letzter tag : Datum) : Option Wertung :=
+def ruht (urlaubMitEntgeltOderDienstunfall : Bool) (beginn letzter tag : Datum) : Option Wertung :=
   if !giltAb beginn then none
-  else if urlaubOderDienstunfall then some .nein
+  else if urlaubMitEntgeltOderDienstunfall then some .nein
   else
     let spaet := beginn.plusMonate 1
     let frueh := Datum.vortag spaet
@@ -165,19 +175,20 @@ def nachzahlung (bisher alternativ : Nat) : Nat := alternativ - bisher
 /-! ## Sätze -/
 
 /-- Anspruch besteht genau dann sicher, wenn Ansuchen, ärztliche Verwendung an einer Krankenanstalt und die Bereitschaft
-    (zwei Dienste von 16 Stunden oder sicher erhebliche Überstunden) zusammentreffen. -/
-theorem tirgvbg_anspruch_gdw (tag : Datum) (h : giltAb tag = true) (an arzt : Bool) (n : Nat) (u : Wertung) :
-    anspruch tag an arzt n u = some .ja ↔ an = true ∧ arzt = true ∧ (2 ≤ n ∨ u = .ja) := by
+    (zwei Dienste von 16 Stunden oder sicher erhebliche Überstunden) und ein Fall des § 115 lit b zusammentreffen. -/
+theorem tirgvbg_anspruch_gdw (tag : Datum) (h : giltAb tag = true) (an arzt f : Bool) (n : Nat) (u : Wertung) :
+    anspruch tag an arzt f n u = some .ja ↔ an = true ∧ arzt = true ∧ f = true ∧ (2 ≤ n ∨ u = .ja) := by
   unfold anspruch
   rcases Nat.lt_or_ge n 2 with hn | hn
   · have h2 : decide (2 ≤ n) = false := by simp; omega
-    cases an <;> cases arzt <;> cases u <;> simp [h, h2, und, oder, ofBool] <;> omega
+    cases an <;> cases arzt <;> cases f <;> cases u <;> simp [h, h2, und, oder, ofBool] <;> omega
   · have h2 : decide (2 ≤ n) = true := by simpa
-    cases an <;> cases arzt <;> cases u <;> simp [h, hn, und, oder, ofBool]
+    cases an <;> cases arzt <;> cases f <;> cases u <;> simp [h, hn, und, oder, ofBool]
 
-example : anspruch ⟨2027, 3, 1⟩ true true 2 .nein = some .ja ∧ anspruch ⟨2027, 3, 1⟩ true true 1 .nein = some .nein ∧
-    anspruch ⟨2027, 3, 1⟩ true true 1 .offen = some .offen ∧ anspruch ⟨2027, 3, 1⟩ true true 0 .ja = some .ja ∧
-    anspruch ⟨2027, 3, 1⟩ false true 2 .ja = some .nein ∧ anspruch ⟨2020, 12, 31⟩ true true 2 .ja = none := by
+example : anspruch ⟨2027, 3, 1⟩ true true true 2 .nein = some .ja ∧ anspruch ⟨2027, 3, 1⟩ true true true 1 .nein = some .nein ∧
+    anspruch ⟨2027, 3, 1⟩ true true true 1 .offen = some .offen ∧ anspruch ⟨2027, 3, 1⟩ true true true 0 .ja = some .ja ∧
+    anspruch ⟨2027, 3, 1⟩ false true true 2 .ja = some .nein ∧ anspruch ⟨2027, 3, 1⟩ true true false 2 .ja = some .nein ∧
+    anspruch ⟨2020, 12, 31⟩ true true true 2 .ja = none := by
   decide +kernel
 
 /-- Die Hundertsätze steigen mit der Modellfunktion (AA, AM, FAA und höher). -/

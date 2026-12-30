@@ -31,7 +31,7 @@ die Wahrung der Datensicherheit und anderer Geheimhaltungspflichten erforderlich
 „Dienstleistung in der Wohnung kann für die Dauer von bis zu drei Jahren vereinbart werden. Verlängerungen um jeweils
 höchstens zwei Jahre sind zulässig.“ Abs 3: bei besonderem Grund „unter Einhaltung einer Frist von zwei Wochen zum Letzten
 eines Kalendermonats durch schriftliche Erklärung aufgelöst“. Abs 7: anlassbezogen tageweise, wobei „von den im Abs. 1
-genannten Voraussetzungen der Regelmäßigkeit und Schriftlichkeit“ abgewichen werden kann.
+genannten Voraussetzungen der Regelmäßigkeit und Schriftlichkeit sowie vom Abs. 4“ (Arbeitsmittel) abgewichen werden kann.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -58,11 +58,13 @@ Funktionen `none` (frühere Fassungen nicht gelesen).
 ## Befunde
 
 * **Auch tageweiser Dienst zu Hause setzt voraus, dass keine dienstlichen oder öffentlichen Interessen entgegenstehen und
-  die Datensicherheit zugesagt ist; nur Schriftform und Regelmäßigkeit fallen weg (`tageweise_nur_form_frei`).**
+  die Datensicherheit zugesagt ist; von den gerechneten Voraussetzungen fallen nur Schriftform und Regelmäßigkeit weg
+  (außerdem kann von der Regel über die Arbeitsmittel, Abs 4, abgewichen werden; `tageweise_nur_form_frei`).**
 * **Nach einer Erklärung bleiben mindestens 14 Tage bis zum Ende der Vereinbarung (`aufloesung_frist_eingehalten`).**
 
 ## Nicht modelliert
 
+* Bei § 19 Abs 7 die Information über Änderungen der Angaben (nach dem Strichpunkt).
 * @nicht-modelliert 20000488/p6a/abs1: Inhalt der Information (Katalog lit a bis j).
 * @nicht-modelliert 20000488/p6a/abs2: Hinweis statt Wiedergabe.
 * @nicht-modelliert 20000488/p6a/abs3/satz3: Informationen im Dienstvertrag.
@@ -99,12 +101,13 @@ def erstinformationRechtzeitig (beginn zugang : Datum) : Option Wertung :=
 
 /-- § 6a Abs 3 Satz 2: Wurde über eine Änderung, die am `wirksam` in Kraft tritt, am `zugang` rechtzeitig informiert?
     `nurDurchVerwieseneNormen`: Die Änderung folgt aus Änderungen der Rechtsvorschriften, auf die nur verwiesen wurde; dann
-    besteht keine Pflicht (`.ja`). „Unverzüglich“ ist nicht geprüft, nur der späteste Tag.
+    besteht keine Pflicht (`.ja`). `unverzueglich`: ob ohne unnötigen Aufschub informiert wurde (Wertung); beides ist
+    verlangt.
     @key 20000488/p6a/abs3/satz2 -/
-def aenderungRechtzeitig (nurDurchVerwieseneNormen : Bool) (wirksam zugang : Datum) : Option Wertung :=
+def aenderungRechtzeitig (nurDurchVerwieseneNormen : Bool) (unverzueglich : Wertung) (wirksam zugang : Datum) : Option Wertung :=
   if !informationGiltAb wirksam then none
   else if nurDurchVerwieseneNormen then some .ja
-  else some (MaterielleFrist.inFristVerschiebungOffen (argKalender .offen) wirksam zugang)
+  else some (und unverzueglich (MaterielleFrist.inFristVerschiebungOffen (argKalender .offen) wirksam zugang))
 
 /-- § 6a Abs 3 Satz 4: Darf elektronisch informiert werden?
     @key 20000488/p6a/abs3/satz4 -/
@@ -163,13 +166,14 @@ def wohnungGiltAbTag : Datum := ⟨2025, 9, 1⟩
 def wohnungGiltAb (tag : Datum) : Bool := Datum.le wohnungGiltAbTag tag
 
 /-- § 21a Abs 1 und 7: Sind die Voraussetzungen erfüllt? `.ja`: es *kann* vereinbart werden, kein Anspruch.
+    `nurEinTeil`: nur ein Teil der Dienstleistung wird in der Wohnung erbracht.
     `tageweise`: anlassbezogen für einzelne Tage; dann sind Schriftlichkeit und Regelmäßigkeit verzichtbar.
     @key 20000488/p21a/abs1
     @key 20000488/p21a/abs7 -/
-def wohnungVoraussetzungen (tag : Datum) (tageweise schriftlich regelmaessig datensicherheit : Bool) (interessenEntgegen : Wertung) :
+def wohnungVoraussetzungen (tag : Datum) (tageweise nurEinTeil schriftlich regelmaessig datensicherheit : Bool) (interessenEntgegen : Wertung) :
     Option Wertung :=
   if !wohnungGiltAb tag then none
-  else some (und (ofBool (tageweise || (schriftlich && regelmaessig)))
+  else some (und (ofBool (nurEinTeil && (tageweise || (schriftlich && regelmaessig))))
     (und (ofBool datensicherheit) (nicht interessenEntgegen)))
 
 /-- § 21a Abs 2: Hält eine Vereinbarung vom `beginn` bis `letzter` (einschließlich) die Höchstdauer ein? `verlaengerung`:
@@ -186,7 +190,8 @@ def wirksamZum (zugang : Datum) : Datum :=
   ⟨e.jahr, e.monat, Datum.tageImMonat e.jahr e.monat⟩
 
 /-- § 21a Abs 3: die Auflösung. `besondererGrund` ist eine Wertung, `schriftlich` eine Formvorschrift. `none`, wenn die Erklärung
-    vor dem 1. September 2025 zugeht oder nicht auflösen kann; `some (datum, w)`: mit welchem Monatsletzten, und ob.
+    vor dem 1. September 2025 zugeht; `some (datum, w)`: mit welchem Monatsletzten die Auflösung wirken würde, und ob sie
+    wirkt.
     @key 20000488/p21a/abs3 -/
 def aufloesung (zugang : Datum) (besondererGrund : Wertung) (schriftlich : Bool) : Option (Datum × Wertung) :=
   if !wohnungGiltAb zugang then none
@@ -196,16 +201,17 @@ def aufloesung (zugang : Datum) (besondererGrund : Wertung) (schriftlich : Bool)
 
 /-- Beim tageweisen Dienst zu Hause entscheiden nur noch Datensicherheit und entgegenstehende Interessen; Schriftform und
     Regelmäßigkeit ändern nichts. -/
-theorem tageweise_nur_form_frei (tag : Datum) (s r d : Bool) (i : Wertung) :
-    wohnungVoraussetzungen tag true s r d i = wohnungVoraussetzungen tag true true true d i := by
+theorem tageweise_nur_form_frei (tag : Datum) (t s r d : Bool) (i : Wertung) :
+    wohnungVoraussetzungen tag true t s r d i = wohnungVoraussetzungen tag true t true true d i := by
   simp [wohnungVoraussetzungen]
 
-example : wohnungVoraussetzungen ⟨2026, 1, 1⟩ true false false true .nein = some .ja ∧
-    wohnungVoraussetzungen ⟨2026, 1, 1⟩ true false false true .ja = some .nein ∧
-    wohnungVoraussetzungen ⟨2026, 1, 1⟩ false false true true .nein = some .nein ∧
-    wohnungVoraussetzungen ⟨2026, 1, 1⟩ false true true false .nein = some .nein ∧
-    wohnungVoraussetzungen ⟨2026, 1, 1⟩ false true true true .offen = some .offen ∧
-    wohnungVoraussetzungen ⟨2025, 8, 31⟩ false true true true .nein = none := by decide +kernel
+example : wohnungVoraussetzungen ⟨2026, 1, 1⟩ true true false false true .nein = some .ja ∧
+    wohnungVoraussetzungen ⟨2026, 1, 1⟩ true false false false true .nein = some .nein ∧
+    wohnungVoraussetzungen ⟨2026, 1, 1⟩ true true false false true .ja = some .nein ∧
+    wohnungVoraussetzungen ⟨2026, 1, 1⟩ false true false true true .nein = some .nein ∧
+    wohnungVoraussetzungen ⟨2026, 1, 1⟩ false true true true false .nein = some .nein ∧
+    wohnungVoraussetzungen ⟨2026, 1, 1⟩ false true true true true .offen = some .offen ∧
+    wohnungVoraussetzungen ⟨2025, 8, 31⟩ false true true true true .nein = none := by decide +kernel
 
 /-- Zwischen Zugang und Ende der Vereinbarung liegen mindestens 14 Tage. -/
 theorem aufloesung_frist_eingehalten (z : Datum) :
@@ -241,10 +247,12 @@ example : erstinformationRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 11⟩ = some .
     erstinformationRechtzeitig ⟨2027, 1, 2⟩ ⟨2027, 1, 11⟩ = some .ja ∧
     erstinformationRechtzeitig ⟨2023, 11, 17⟩ ⟨2023, 11, 20⟩ = none := by decide +kernel
 
-example : aenderungRechtzeitig false ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = some .ja ∧
-    aenderungRechtzeitig false ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = some .nein ∧
-    aenderungRechtzeitig false ⟨2027, 5, 1⟩ ⟨2027, 5, 3⟩ = some .offen ∧
-    aenderungRechtzeitig true ⟨2027, 3, 1⟩ ⟨2028, 1, 1⟩ = some .ja ∧
+example : aenderungRechtzeitig false .ja ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = some .ja ∧
+    aenderungRechtzeitig false .offen ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = some .offen ∧
+    aenderungRechtzeitig false .nein ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = some .nein ∧
+    aenderungRechtzeitig false .ja ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = some .nein ∧
+    aenderungRechtzeitig false .ja ⟨2027, 5, 1⟩ ⟨2027, 5, 3⟩ = some .offen ∧
+    aenderungRechtzeitig true .offen ⟨2027, 3, 1⟩ ⟨2028, 1, 1⟩ = some .ja ∧
     elektronischZulaessig true true = true ∧ elektronischZulaessig true false = false ∧
     elektronischZulaessig false true = false := by decide +kernel
 

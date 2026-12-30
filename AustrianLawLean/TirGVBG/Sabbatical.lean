@@ -40,6 +40,8 @@ gesucht: keine Treffer. Die Entscheidungstexte sind nicht durchsucht.
   des fünften Jahres; ein späterer Antritt ragt über die Rahmenzeit hinaus. Das ist gefolgert, nicht angeordnet.
 * **„Anteilige Kürzung“ (Abs 3):** Anteil der Dienstleistungszeit an der Rahmenzeit. Bei einem Jahr in fünf Jahren sind das
   die 80 v. H. des Abs 1.
+* **‚Vollen Jahren‘ (Abs 3):** Ob auch eine Rahmenzeit von zweieinhalb Jahren vereinbart werden darf, sagt der Wortlaut nicht
+  deutlich: `offen`.
 * **Monatsgrenze (Abs 2):** Endet der Anlass spätestens am Tag vor dem gleichbezeichneten Tag des Folgemonats, so
   überschreitet er einen Monat nicht; endet er nach diesem Tag, so überschreitet er ihn; am gleichbezeichneten Tag selbst
   ist das Ergebnis `offen`.
@@ -47,11 +49,12 @@ gesucht: keine Treffer. Die Entscheidungstexte sind nicht durchsucht.
 ## Geltungsbeginn
 
 Die Funktionen rechnen die Fassung ab 1. September 2016 (`LTI40038525`); für frühere Tage geben sie `none`. Frühere
-Fassungen sind nicht gelesen.
+Fassungen sind nicht gelesen. Die Fassung wurde nach ihrem ersten Geltungstag kundgemacht (LGBl. Nr. 83/2016) und gilt
+rückwirkend; das RIS führt keine frühere Fassung des Paragraphen.
 
 ## Befunde
 
-* **Ohne Betriebsvereinbarung sind es vier Jahre Arbeit und dann ein freies Jahr, bei 80 v. H. der Bezüge
+* **Ohne Betriebsvereinbarung sind es vier Jahre Arbeit und dann ein freies Jahr, bei 80 v. H. des Monatsentgelts samt Sonderzahlungen (§ 49b Abs 1)
   (`basis_antritt_genau`, `anteil_basis`).** Voraussetzung ist außerdem, dass das Dienstverhältnis schon fünf Jahre
   ununterbrochen gedauert hat und keine wichtigen dienstlichen Gründe entgegenstehen; einen Anspruch gibt das Gesetz nicht
   („kann“).
@@ -103,16 +106,23 @@ def antrittZulaessig (rahmenBeginn antritt : Datum) : Option Bool :=
     `freiNach` der erste Tag nach der Freistellung; ebenso `rahmenBeginn` und `rahmenNach`. `betriebsvereinbarung`: eine
     Betriebsvereinbarung sieht Abweichungen vor; dann nennt das Gesetz nur die Außengrenzen (mindestens 3 und höchstens 60
     Monate frei, Rahmenzeit von einem bis zu zehn vollen Jahren), was sie wirklich erlaubt, steht in ihr. Unmögliche Eingaben
-    (Freistellung außerhalb der Rahmenzeit): `none`.
+    (Freistellung außerhalb der Rahmenzeit): `none`. Ohne Betriebsvereinbarung beginnt das freie Jahr im fünften Jahr (Abs 1,
+    Lesart wie bei `antrittZulaessig`). Eine Rahmenzeit zwischen einem und zehn Jahren, die nicht aus vollen Jahren besteht:
+    `.offen`.
     @key 20000488/p92a/abs3 -/
 def imGesetzlichenRahmen (betriebsvereinbarung : Bool) (freiBeginn freiNach rahmenBeginn rahmenNach : Datum) :
-    Option Bool :=
+    Option Wertung :=
   if !giltAb rahmenBeginn || Datum.lt freiBeginn rahmenBeginn || Datum.lt rahmenNach freiNach || Datum.le freiNach freiBeginn
   then none
   else if betriebsvereinbarung then
-    some (Datum.le (freiBeginn.plusMonate 3) freiNach && Datum.le freiNach (freiBeginn.plusMonate 60) &&
-      (List.range 10).any (fun k => rahmenNach == rahmenBeginn.plusJahre (k + 1)))
-  else some (freiNach == freiBeginn.plusJahre 1 && rahmenNach == rahmenBeginn.plusJahre 5)
+    let frei := Datum.le (freiBeginn.plusMonate 3) freiNach && Datum.le freiNach (freiBeginn.plusMonate 60)
+    let rahmen : Wertung :=
+      if (List.range 10).any (fun k => rahmenNach == rahmenBeginn.plusJahre (k + 1)) then .ja
+      else if Datum.le (rahmenBeginn.plusJahre 1) rahmenNach && Datum.le rahmenNach (rahmenBeginn.plusJahre 10) then .offen
+      else .nein
+    some (und (ofBool frei) rahmen)
+  else some (ofBool (freiBeginn == rahmenBeginn.plusJahre 4 && freiNach == freiBeginn.plusJahre 1 &&
+    rahmenNach == rahmenBeginn.plusJahre 5))
 
 /-- § 92a Abs 1 und 3: der Anteil der Bezüge in der Rahmenzeit (‚anteilige Kürzung‘, Lesart). `frei` und `rahmen` sind die
     Dauer der Freistellung und der Rahmenzeit in derselben Einheit. -/
@@ -191,8 +201,8 @@ example : Anfall.sabbaticalEntgelt ⟨2027, 1, 1⟩ 300000 = some 240000 := by d
 
 /-- Die Außengrenzen der Betriebsvereinbarung enthalten den Grundfall: vier Jahre Dienst und ein freies Jahr ab 2031. -/
 theorem basis_im_rahmen_der_bv :
-    imGesetzlichenRahmen true ⟨2031, 1, 1⟩ ⟨2032, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2032, 1, 1⟩ = some true ∧
-      imGesetzlichenRahmen false ⟨2031, 1, 1⟩ ⟨2032, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2032, 1, 1⟩ = some true := by decide +kernel
+    imGesetzlichenRahmen true ⟨2031, 1, 1⟩ ⟨2032, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2032, 1, 1⟩ = some .ja ∧
+      imGesetzlichenRahmen false ⟨2031, 1, 1⟩ ⟨2032, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2032, 1, 1⟩ = some .ja := by decide +kernel
 
 /-- Ein Anlass von genau einem Monat (bis zum Vortag des gleichbezeichneten Tages) beendet das Sabbatical nicht. -/
 theorem ein_monat_beendet_nicht : ∀ a : Anlass, endetWegen a true ⟨2028, 3, 1⟩ ⟨2028, 3, 31⟩ = some .nein := by
@@ -216,14 +226,16 @@ example : vorzeitigZulaessig ⟨2028, 1, 1⟩ true .nein = some .ja ∧ vorzeiti
   decide +kernel
 
 /-- Grenzen mit Betriebsvereinbarung: drei Monate ja, ein Tag weniger nein; 60 Monate ja, ein Tag mehr nein; zehn volle Jahre
-    ja, elf nein, zweieinhalb nein. Ohne Betriebsvereinbarung sind sechs Monate nicht vorgesehen. -/
-example : imGesetzlichenRahmen true ⟨2027, 1, 1⟩ ⟨2027, 4, 1⟩ ⟨2027, 1, 1⟩ ⟨2028, 1, 1⟩ = some true ∧
-    imGesetzlichenRahmen true ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 1, 1⟩ ⟨2028, 1, 1⟩ = some false ∧
-    imGesetzlichenRahmen true ⟨2027, 1, 1⟩ ⟨2032, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2037, 1, 1⟩ = some true ∧
-    imGesetzlichenRahmen true ⟨2027, 1, 1⟩ ⟨2032, 1, 2⟩ ⟨2027, 1, 1⟩ ⟨2037, 1, 1⟩ = some false ∧
-    imGesetzlichenRahmen true ⟨2027, 1, 1⟩ ⟨2028, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2038, 1, 1⟩ = some false ∧
-    imGesetzlichenRahmen true ⟨2027, 1, 1⟩ ⟨2028, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2029, 7, 1⟩ = some false ∧
-    imGesetzlichenRahmen false ⟨2027, 1, 1⟩ ⟨2027, 7, 1⟩ ⟨2027, 1, 1⟩ ⟨2032, 1, 1⟩ = some false ∧
+    ja, elf nein, zweieinhalb offen. Ohne Betriebsvereinbarung sind sechs Monate und ein freies Jahr gleich zu Beginn nicht
+    vorgesehen. -/
+example : imGesetzlichenRahmen true ⟨2027, 1, 1⟩ ⟨2027, 4, 1⟩ ⟨2027, 1, 1⟩ ⟨2028, 1, 1⟩ = some .ja ∧
+    imGesetzlichenRahmen true ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 1, 1⟩ ⟨2028, 1, 1⟩ = some .nein ∧
+    imGesetzlichenRahmen true ⟨2027, 1, 1⟩ ⟨2032, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2037, 1, 1⟩ = some .ja ∧
+    imGesetzlichenRahmen true ⟨2027, 1, 1⟩ ⟨2032, 1, 2⟩ ⟨2027, 1, 1⟩ ⟨2037, 1, 1⟩ = some .nein ∧
+    imGesetzlichenRahmen true ⟨2027, 1, 1⟩ ⟨2028, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2038, 1, 1⟩ = some .nein ∧
+    imGesetzlichenRahmen true ⟨2027, 1, 1⟩ ⟨2028, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2029, 7, 1⟩ = some .offen ∧
+    imGesetzlichenRahmen false ⟨2031, 1, 1⟩ ⟨2031, 7, 1⟩ ⟨2027, 1, 1⟩ ⟨2032, 1, 1⟩ = some .nein ∧
+    imGesetzlichenRahmen false ⟨2027, 1, 1⟩ ⟨2028, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2032, 1, 1⟩ = some .nein ∧
     imGesetzlichenRahmen false ⟨2026, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ ⟨2032, 1, 1⟩ = none ∧
     bezugsanteil 6 24 = some (3 / 4) ∧ bezugsanteil 12 0 = none ∧ bezugsanteil 61 60 = none := by decide +kernel
 
