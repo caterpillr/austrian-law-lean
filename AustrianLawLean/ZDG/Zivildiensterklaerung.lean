@@ -5,7 +5,7 @@ import AustrianLawLean.ZDG.Verlaengerung
 # Zivildiensterklärung: Recht, Ruhen, Mängel, Wirksamkeit (§§ 1, 5, 5a ZDG)
 
 Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0. ZDG § 1 (`NOR40282446`), § 5
-(`NOR40282449`), § 5a (`NOR40211678`). Die Änderungen des § 1 durch BGBl. I Nr. 126/2026 (Verlängerung,
+(`NOR40282449`), § 5a (`NOR40211678`), § 6 Abs 6 (`NOR40211696`). Die Änderungen des § 1 durch BGBl. I Nr. 126/2026 (Verlängerung,
 Teilung: Abs 5a bis 7) stehen in `ZDG.Verlaengerung`. Zum Vergleich: § 5 in der bis 28. Dezember 2026
 geltenden Fassung (`NOR40263248`, Waffenverbot 15 Jahre).
 
@@ -101,7 +101,7 @@ Tag.
 
 * Verbesserungsauftrag bei unvollständiger Erklärung (§ 5a Abs 4 Satz 2, § 13 Abs 3 AVG), die
   Zuständigkeiten (§ 5 Abs 2, 3), Information im Stellungsverfahren (§ 5 Abs 1), Zuweisungswunsch,
-  Ruhen nach § 6 Abs 6 und § 76a, Widerruf der Befreiung (§ 6 ff).
+  Ruhen nach § 76a, Widerruf der Befreiung (§ 6 ff).
 * Ob die Gewissensgründe echt sind: nach § 1 Abs 1 wird die Erklärung nicht auf Gewissensgründe
   geprüft; das Modell tut es auch nicht.
 * Die Ausnahmen vom Waffenverbot (§ 5 Abs 5 Satz 3); die Meldung an das Militärkommando binnen zwei Wochen (§ 5 Abs 4).
@@ -138,6 +138,8 @@ structure Lage where
   /-- § 1 Abs 2 Satz 3: Tag, für den zum Grundwehrdienst einberufen war, wenn dieser vollständig
       geleistet wurde. -/
   gwdEinberufungstag : Option Datum := none
+  /-- § 6 Abs 6: Tag, an dem eine Widerrufserklärung eingebracht oder die Zivildienstpflicht aufgehoben wurde. -/
+  widerrufAm : Option Datum := none
   deriving DecidableEq, Repr
 
 /-- § 1 Abs 2 Satz 2: Ruhen vom zweiten Tag vor der Zustellung des Einberufungsbefehls bis zur
@@ -158,8 +160,15 @@ def ruhtNachGrundwehrdienst (l : Lage) (t : Datum) : Bool :=
   | some z, some d => Datum.toTag z ≤ Datum.toTag t + 2 && Datum.toTag t ≤ Datum.toTag (Datum.plusMonate d 36)
   | _, _ => false
 
-/-- § 1 Abs 2 Satz 2 und 3: Das Recht ruht am Tag `t`. -/
-def ruht (l : Lage) (t : Datum) : Bool := ruhtWegenEinberufung l t || ruhtNachGrundwehrdienst l t
+/-- § 6 Abs 6: Das Recht ruht ein Jahr lang nach Widerruf oder Aufhebung.
+    @key 10005603/p6/abs6 -/
+def ruhtNachWiderruf (l : Lage) (t : Datum) : Bool :=
+  match l.widerrufAm with
+  | none => false
+  | some w => Datum.toTag w ≤ Datum.toTag t && Datum.toTag t ≤ Datum.toTag (Datum.plusMonate w 12)
+
+/-- § 1 Abs 2 Satz 2 und 3 und § 6 Abs 6: Das Recht ruht am Tag `t`. -/
+def ruht (l : Lage) (t : Datum) : Bool := ruhtWegenEinberufung l t || ruhtNachGrundwehrdienst l t || ruhtNachWiderruf l t
 
 /-- § 1 Abs 2 Satz 1: Bis zu diesem Tag ist die Ausübung mindestens gewährleistet (sechs Monate nach
     Abschluss des Stellungsverfahrens, bei dem man erstmals tauglich befunden wurde), außer bei
@@ -310,6 +319,11 @@ example :
     informationRechtzeitig ⟨2027, 2, 8⟩ ⟨2027, 3, 1⟩ = true ∧
     informationRechtzeitig ⟨2027, 2, 9⟩ ⟨2027, 3, 1⟩ = false := by
   decide
+
+/-! Grenztage zum Ruhen nach Widerruf (§ 6 Abs 6). -/
+example : ruht { widerrufAm := some ⟨2027, 3, 1⟩ } ⟨2027, 2, 28⟩ = false ∧ ruht { widerrufAm := some ⟨2027, 3, 1⟩ } ⟨2027, 3, 1⟩ = true ∧
+    ruht { widerrufAm := some ⟨2027, 3, 1⟩ } ⟨2028, 3, 1⟩ = true ∧ ruht { widerrufAm := some ⟨2027, 3, 1⟩ } ⟨2028, 3, 2⟩ = false ∧
+    ausgang { widerrufAm := some ⟨2027, 3, 1⟩ } ⟨2027, 6, 1⟩ = .nichtEingetreten [.ausschlussRuhen] := by decide +kernel
 
 /-! Grenztage und Grenzzahlen (Gegenproben zur Mutationsprüfung). -/
 example : waffenverbot ⟨2026, 12, 29⟩ ⟨2020, 1, 1⟩ ⟨2020, 1, 1⟩ = .bis ⟨2040, 1, 1⟩ ∧

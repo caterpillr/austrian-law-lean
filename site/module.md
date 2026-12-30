@@ -6715,6 +6715,7 @@
 | [`ZDG/Aufschub.lean`](AustrianLawLean/ZDG/Aufschub.lean) | §§ 7 Abs 3, 13, 13a, 14, 21 Abs 3 ZDG | `aufschub_hoechstens`, `ausserKraft_nach_nachweis`, `ausserordentlich_bis_50` |
 | [`ZDG/Bezuege.lean`](AustrianLawLean/ZDG/Bezuege.lean) | §§ 25a, 26, 27, 28, 28a, 31, 32, 34, 34b, 76b Abs 8 ZDG | `tabelle_konsistent`, `rueckreise_ohne_nachweisfrist` |
 | [`ZDG/Dauer.lean`](AustrianLawLean/ZDG/Dauer.lean) | § 1 Abs 5, § 7 ZDG, VwGH Ra 2024/11/0124 | `praesenzdienst_nie_laenger`, `mindestens_sechs_monate_neu`, `ab_35_nur_nach_praesenzdienst` |
+| [`ZDG/DiagrammZivildienst.lean`](AustrianLawLean/ZDG/DiagrammZivildienst.lean) | §§ 1, 5a, 6, 13, 14 ZDG, §§ 25, 26 WG 2001 als Entscheidungsbaum | `erklaerung_wie_modell`, `wehrdienst_wie_modell`, `zivildienst_wie_modell` |
 | [`ZDG/Dienstfreistellung.lean`](AustrianLawLean/ZDG/Dienstfreistellung.lean) | §§ 15 Abs 2, 16 Abs 1, 3 und 4, 19a, 23a, 23b, 23c Abs 4 ZDG | `halbeSiebenterMonat_nur_ab_sieben`, `werktage_aufgerundet`, `dienstbedingt_zaehlt_nur_mit_zustimmung` |
 | [`ZDG/Einrichtung.lean`](AustrianLawLean/ZDG/Einrichtung.lean) | §§ 4, 38, 39 ZDG (Anerkennung und Widerruf der Einrichtungen, Vorgesetzte, Meldungen) | `grund_genuegt`, `siebzig_prozent_genau_keine_kuerzung` |
 | [`ZDG/Erloeschen.lean`](AustrianLawLean/ZDG/Erloeschen.lean) | § 6b ZDG (Erlöschen für den Dienst mit Waffe) | `soldat_ohne_eignungserklaerung`, `drittes_mal_nein`, `erloeschen_ohne_grundwehrdienst` |

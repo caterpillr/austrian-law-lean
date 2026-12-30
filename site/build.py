@@ -317,6 +317,7 @@ DIAGRAMM_SEITEN = [
     ("site/aufenthalt-diagramme.md", "diagramme/aufenthalt.html"),
     ("site/staatsbuergerschaft-diagramm.md", "diagramme/staatsbuergerschaft.html"),
     ("site/staatsbuergerschaft-verlust-diagramm.md", "diagramme/staatsbuergerschaft-verlust.html"),
+    ("site/zivildienst-diagramm.md", "diagramme/zivildienst.html"),
     ("site/kuendigung-anfechten-diagramm.md", "diagramme/kuendigung-anfechten.html"),
     ("site/kuendigungsschutz-diagramm.md", "diagramme/kuendigungsschutz.html"),
     ("site/kuendigungsfrist-diagramm.md", "diagramme/kuendigungsfrist.html"),

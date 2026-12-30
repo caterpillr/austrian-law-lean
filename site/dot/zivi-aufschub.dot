@@ -1,0 +1,23 @@
+digraph "Bild 7: Zivildienst später oder gar nicht?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 7: Zivildienst später oder gar nicht?"; labelloc=t; fontname="Helvetica";
+  "zaus" [label="Waren Sie am 1. Jänner des\nJahres Ihrer Stellung in einer\nAusbildung, die noch läuft?", URL="docs/AustrianLawLean/ZDG/Aufschub.html#AustrianLawLean.ZDG.Aufschub.aufschubEins", tooltip="Waren Sie am 1. Jänner des Jahres Ihrer Stellung in einer Ausbildung, die noch läuft?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40068160/NOR40068160.html", fillcolor="#dbe9f7"];
+  "zsp" [label="Würde der Zivildienst eine\nspäter begonnene Ausbildung\nunterbrechen, mit schwerem\nNachteil für Sie?", URL="docs/AustrianLawLean/ZDG/Aufschub.html#AustrianLawLean.ZDG.Aufschub.aufschubZwei", tooltip="Würde der Zivildienst eine später begonnene Ausbildung unterbrechen, mit schwerem Nachteil für Sie?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40068160/NOR40068160.html", fillcolor="#f2f2f2"];
+  "zgr" [label="Haben Sie besonders\nwirtschaftliche oder familiäre\nGründe gegen den Dienst jetzt?", URL="docs/AustrianLawLean/ZDG/Aufschub.html#AustrianLawLean.ZDG.Aufschub.zuBefreien", tooltip="Haben Sie besonders wirtschaftliche oder familiäre Gründe gegen den Dienst jetzt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263251/NOR40263251.html", fillcolor="#f2f2f2"];
+  "zauf" [label="Aufschub bei der Zivildienst-\nserviceagentur beantragen, bis\nzum Abschluss, längstens bis\n15. September im Jahr Ihres\n28. Geburtstags. Alle 2 Jahre\nnachweisen. Bis zum Bescheid\ngilt eine Zuweisung.", URL="docs/AustrianLawLean/ZDG/Aufschub.html#AustrianLawLean.ZDG.Aufschub.aufschubEins", tooltip="Aufschub bei der Zivildienst- serviceagentur beantragen, bis zum Abschluss, längstens bis 15. September im Jahr Ihres 28. Geburtstags. Alle 2 Jahre nachweisen. Bis zum Bescheid gilt eine Zuweisung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40068160/NOR40068160.html", fillcolor="#d0d0d0", peripheries=2];
+  "zaufs" [label="Aufschub beantragen, am besten\nbevor Sie zugewiesen sind. Ob\ndie Gründe reichen,\nentscheidet die Behörde. Bis\nzum Bescheid gilt eine\nZuweisung.", URL="docs/AustrianLawLean/ZDG/Aufschub.html#AustrianLawLean.ZDG.Aufschub.aufschubZwei", tooltip="Aufschub beantragen, am besten bevor Sie zugewiesen sind. Ob die Gründe reichen, entscheidet die Behörde. Bis zum Bescheid gilt eine Zuweisung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40068160/NOR40068160.html", fillcolor="#d0d0d0", peripheries=2];
+  "zbefr" [label="Befreiung beantragen. Jedes\n3. Jahr nachweisen. Bis zum\nBescheid gilt eine Zuweisung.", URL="docs/AustrianLawLean/ZDG/Aufschub.html#AustrianLawLean.ZDG.Aufschub.zuBefreien", tooltip="Befreiung beantragen. Jedes 3. Jahr nachweisen. Bis zum Bescheid gilt eine Zuweisung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263251/NOR40263251.html", fillcolor="#d0d0d0", peripheries=2];
+  "zkein" [label="Derzeit kein Grund. Folgen Sie\nder Zuweisung: Nichtfolgen ist\nstrafbar.", URL="docs/AustrianLawLean/ZDG/Aufschub.html#AustrianLawLean.ZDG.Aufschub.zuBefreien", tooltip="Derzeit kein Grund. Folgen Sie der Zuweisung: Nichtfolgen ist strafbar.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263251/NOR40263251.html", fillcolor="#d0d0d0", peripheries=2];
+  "zoffen" [label="Offen: Fragen Sie die\nZivildienstserviceagentur und\nstellen Sie den Antrag früh.\nEine Zuweisung gilt bis zum\nBescheid.", URL="docs/AustrianLawLean/ZDG/Aufschub.html#AustrianLawLean.ZDG.Aufschub.aufschubZwei", tooltip="Offen: Fragen Sie die Zivildienstserviceagentur und stellen Sie den Antrag früh. Eine Zuweisung gilt bis zum Bescheid.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40068160/NOR40068160.html", fillcolor="#d0d0d0", peripheries=2];
+  "zaus" -> "zauf" [label="ja"];
+  "zaus" -> "zsp" [label="nein"];
+  "zsp" -> "zaufs" [label="ja"];
+  "zsp" -> "zgr" [label="nein"];
+  "zgr" -> "zbefr" [label="ja"];
+  "zgr" -> "zkein" [label="nein"];
+  "zgr" -> "zoffen" [label="unklar"];
+  "zsp" -> "zoffen" [label="unklar"];
+  "zaus" -> "zoffen" [label="unklar"];
+}

@@ -1,0 +1,23 @@
+digraph "Bild 3: Ruht das Recht gerade?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 3: Ruht das Recht gerade?"; labelloc=t; fontname="Helvetica";
+  "einb" [label="Haben Sie einen Einberufungs-\nbefehl zum Präsenzdienst\nbekommen, der noch gilt\n(nicht entlassen, nicht\naufgehoben)?", URL="docs/AustrianLawLean/ZDG/Zivildiensterklaerung.html#AustrianLawLean.ZDG.Zivildiensterklaerung.ruhtWegenEinberufung", tooltip="Haben Sie einen Einberufungs- befehl zum Präsenzdienst bekommen, der noch gilt (nicht entlassen, nicht aufgehoben)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282446/NOR40282446.html", fillcolor="#dbe9f7"];
+  "gwd" [label="Haben Sie den Grundwehrdienst\nschon vollständig geleistet?", URL="docs/AustrianLawLean/ZDG/Zivildiensterklaerung.html#AustrianLawLean.ZDG.Zivildiensterklaerung.ruhtNachGrundwehrdienst", tooltip="Haben Sie den Grundwehrdienst schon vollständig geleistet?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282446/NOR40282446.html", fillcolor="#f2f2f2"];
+  "drei" [label="Sind seit dem Tag, für den Sie\neinberufen waren, schon drei\nJahre vergangen?", URL="docs/AustrianLawLean/ZDG/Zivildiensterklaerung.html#AustrianLawLean.ZDG.Zivildiensterklaerung.ruhtNachGrundwehrdienst", tooltip="Sind seit dem Tag, für den Sie einberufen waren, schon drei Jahre vergangen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282446/NOR40282446.html", fillcolor="#f2f2f2"];
+  "ruhte" [label="Derzeit nicht. Das Recht ruht\nvom 2. Tag vor der Zustellung\nbis zur Entlassung oder\nAufhebung. Ein neuer Termin\nhebt nicht auf. Hatten Sie\nschon früher eingebracht,\ngilt das. Folgen Sie dem\nBefehl.", URL="docs/AustrianLawLean/ZDG/Zivildiensterklaerung.html#AustrianLawLean.ZDG.Zivildiensterklaerung.ruhtWegenEinberufung", tooltip="Derzeit nicht. Das Recht ruht vom 2. Tag vor der Zustellung bis zur Entlassung oder Aufhebung. Ein neuer Termin hebt nicht auf. Hatten Sie schon früher eingebracht, gilt das. Folgen Sie dem Befehl.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282446/NOR40282446.html", fillcolor="#d0d0d0", peripheries=2];
+  "janach" [label="Ja. Die Erklärung wirkt aber\nerst ein Jahr nach der Abgabe.\nBis dahin bleiben Sie\nwehrpflichtig.\nWeiter mit Bild 4.", URL="docs/AustrianLawLean/ZDG/Zivildiensterklaerung.html#AustrianLawLean.ZDG.Zivildiensterklaerung.wirksamAb", tooltip="Ja. Die Erklärung wirkt aber erst ein Jahr nach der Abgabe. Bis dahin bleiben Sie wehrpflichtig. Weiter mit Bild 4.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282446/NOR40282446.html", fillcolor="#d0d0d0", peripheries=2];
+  "ruht3" [label="Derzeit nicht. Das Recht ruht\nnoch bis drei Jahre nach dem\nEinberufungstag.", URL="docs/AustrianLawLean/ZDG/Zivildiensterklaerung.html#AustrianLawLean.ZDG.Zivildiensterklaerung.ruhtNachGrundwehrdienst", tooltip="Derzeit nicht. Das Recht ruht noch bis drei Jahre nach dem Einberufungstag.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282446/NOR40282446.html", fillcolor="#d0d0d0", peripheries=2];
+  "ruhtof" [label="Offen: Rechnen Sie damit, dass\ndas Recht ruht. Fragen Sie\nsofort beim Militärkommando.\nFolgen Sie einem\nEinberufungsbefehl.", URL="docs/AustrianLawLean/ZDG/Zivildiensterklaerung.html#AustrianLawLean.ZDG.Zivildiensterklaerung.ruht", tooltip="Offen: Rechnen Sie damit, dass das Recht ruht. Fragen Sie sofort beim Militärkommando. Folgen Sie einem Einberufungsbefehl.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282446/NOR40282446.html", fillcolor="#d0d0d0", peripheries=2];
+  "jasof" [label="Ja, Sie können erklären, und\nzwar bis zum 3. Tag vor der\nZustellung eines Einberufungs-\nbefehls. Wirkt sofort.\nWeiter mit Bild 4.", URL="docs/AustrianLawLean/ZDG/Zivildiensterklaerung.html#AustrianLawLean.ZDG.Zivildiensterklaerung.gewaehrleistetBis", tooltip="Ja, Sie können erklären, und zwar bis zum 3. Tag vor der Zustellung eines Einberufungs- befehls. Wirkt sofort. Weiter mit Bild 4.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282446/NOR40282446.html", fillcolor="#d0d0d0", peripheries=2];
+  "einb" -> "ruhte" [label="ja"];
+  "einb" -> "gwd" [label="nein"];
+  "gwd" -> "drei" [label="ja"];
+  "drei" -> "janach" [label="ja"];
+  "drei" -> "ruht3" [label="nein"];
+  "drei" -> "ruhtof" [label="unklar"];
+  "gwd" -> "jasof" [label="nein"];
+  "gwd" -> "ruhtof" [label="unklar"];
+  "einb" -> "ruhtof" [label="unklar"];
+}

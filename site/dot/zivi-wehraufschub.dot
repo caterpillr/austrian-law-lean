@@ -1,0 +1,18 @@
+digraph "Bild 5: Wehrdienst später oder gar nicht? Teil 1" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 5: Wehrdienst später oder gar nicht? Teil 1"; labelloc=t; fontname="Helvetica";
+  "abk" [label="Befreit Sie ein Abkommen mit\neinem anderen Staat vom\nWehrdienst (Doppelstaatsbürger)?", URL="docs/AustrianLawLean/WG/Aufschub.html#AustrianLawLean.WG.Aufschub.Ergebnis", tooltip="Befreit Sie ein Abkommen mit einem anderen Staat vom Wehrdienst (Doppelstaatsbürger)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40032920/NOR40032920.html", fillcolor="#dbe9f7"];
+  "aus" [label="Waren Sie am 1. Jänner des\nJahres Ihrer Stellung in Schule,\nStudium oder Ausbildung?", URL="docs/AustrianLawLean/WG/Aufschub.html#AustrianLawLean.WG.Aufschub.Ergebnis", tooltip="Waren Sie am 1. Jänner des Jahres Ihrer Stellung in Schule, Studium oder Ausbildung?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40032920/NOR40032920.html", fillcolor="#f2f2f2"];
+  "abkommen" [label="Offen: Dann keine Einberufung\nohne Ihre Zustimmung. Belegen\nSie es beim Militärkommando und\nlassen Sie sich bestätigen,\ndass es für Sie gilt.", URL="docs/AustrianLawLean/WG/Aufschub.html#AustrianLawLean.WG.Aufschub.Ergebnis", tooltip="Offen: Dann keine Einberufung ohne Ihre Zustimmung. Belegen Sie es beim Militärkommando und lassen Sie sich bestätigen, dass es für Sie gilt.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40032920/NOR40032920.html", fillcolor="#d0d0d0", peripheries=2];
+  "gesperrt" [label="Keine Einberufung zum Grund-\nwehrdienst bis zum Abschluss,\nlängstens bis 15. September im\nJahr Ihres 28. Geburtstags (außer\nmit Zustimmung). Fortschritt\nalle 2 Jahre nachweisen.", URL="docs/AustrianLawLean/WG/Aufschub.html#AustrianLawLean.WG.Aufschub.aufschubGrenze", tooltip="Keine Einberufung zum Grund- wehrdienst bis zum Abschluss, längstens bis 15. September im Jahr Ihres 28. Geburtstags (außer mit Zustimmung). Fortschritt alle 2 Jahre nachweisen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40155284/NOR40155284.html", fillcolor="#d0d0d0", peripheries=2];
+  "w4b" [label="Weiter mit Bild 6.", URL="docs/AustrianLawLean/WG/Aufschub.html#AustrianLawLean.WG.Aufschub.aufschub", tooltip="Weiter mit Bild 6.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218189/NOR40218189.html", fillcolor="#d0d0d0", peripheries=2];
+  "wehrof" [label="Offen: Fragen Sie beim\nMilitärkommando und\nstellen Sie den Antrag\nfrüh. Eine Einberufung\ngilt bis zum Bescheid.", URL="docs/AustrianLawLean/WG/Aufschub.html#AustrianLawLean.WG.Aufschub.einberufungMoeglich", tooltip="Offen: Fragen Sie beim Militärkommando und stellen Sie den Antrag früh. Eine Einberufung gilt bis zum Bescheid.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40218189/NOR40218189.html", fillcolor="#d0d0d0", peripheries=2];
+  "abk" -> "abkommen" [label="ja"];
+  "abk" -> "aus" [label="nein"];
+  "aus" -> "gesperrt" [label="ja"];
+  "aus" -> "w4b" [label="nein"];
+  "aus" -> "wehrof" [label="unklar"];
+  "abk" -> "wehrof" [label="unklar"];
+}
