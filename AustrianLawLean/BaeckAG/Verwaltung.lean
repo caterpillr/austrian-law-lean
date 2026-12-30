@@ -28,6 +28,16 @@ Zitate (Wortlaut der Fassung):
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+@nicht-modelliert 10009018/p8a/abs1: im Modul `Arbeitszeit` (`nachtNach8a`).
+@nicht-modelliert 10009018/p8a/abs2: im Modul `Arbeitszeit` (`istNachtarbeitnehmer`).
+@nicht-modelliert 10009018/p8a/abs3: Begriff, der auf Art VII des Nachtschwerarbeitsgesetzes und Verordnungen verweist.
+@nicht-modelliert 10009018/p12/abs2: Beschäftigungsverbot während der Ersatzruhe, ohne Rechenregel.
+@nicht-modelliert 10009018/p14/abs4: Anrechnung auf die wöchentliche Ruhe nur, soweit sie zusammenfallen.
+@nicht-modelliert 10009018/p16/abs3: der Durchschnitt nennt keine Bezugseinheit (Tag, Woche, Stunde).
+@nicht-modelliert 10009018/p17/abs1: Liste der erlaubten Arbeiten (Katalog).
+@nicht-modelliert 10009018/p17/abs4: nur die unbedingt erforderliche Zahl an Arbeitnehmern, Wertung ohne Maß.
+@nicht-modelliert 10009018/p22b/abs1: Unwirksamkeit kollektivvertraglicher Karfreitagsregeln, ohne Rechenregel.
+
 ## Rechtsprechung
 
 Abfragen in den Rechtssätzen (30. 12. 2026): „BäckAG“ 36 Treffer (VwGH, zum größten Teil zum BäckAG 1955) und 5 (Justiz);
@@ -49,6 +59,8 @@ Die datierten Funktionen geben vor dem Tag, an dem die gelesene Fassung gilt, `n
 * § 16 Abs 3 (Durchschnitt der letzten 13 Wochen bei leistungsbezogenem Entgelt): der Text nennt nicht, je Tag, Woche oder Stunde.
 * § 17 Abs 1 Z 1 bis 6 (Liste der erlaubten Arbeiten), Abs 3 Z 1 und Abs 4; § 18, § 19, § 21, § 22, § 22a, § 23.
 * Verschulden, außerordentliche Milderung und Verjährung bei den Strafen (VStG).
+* Frühjahr 2020: Die Fristen des § 8a Abs 5 und des § 14a sind Fristen des Arbeitsrechts, keine Verfahrensfristen; die
+  Unterbrechungen der COVID-19-Gesetze sind auf sie nicht angewandt.
 
 ## Befunde
 
@@ -452,17 +464,26 @@ example : nochMoeglich ⟨2027, 1, 1⟩ 1 true = some false := by decide
 
 /-! ## Religiöse Pflichten (§ 15) -/
 
-/-- § 15 Abs 2: Wurde der Anspruch rechtzeitig geltend gemacht? Bei früher Vereinbarung bis spätestens zwei Tage vor dem Einsatz, bei
-    späterer sofort (Lesart: am Tag der Vereinbarung). `vereinbart`, `geltend` und `einsatz` sind Tage.
+/-- § 15 Abs 2: Wurde der Anspruch rechtzeitig geltend gemacht? Bei der Vereinbarung, spätestens aber zwei Tage vor dem Einsatz; bei
+    späterer Vereinbarung sofort (Lesart: am Tag der Vereinbarung). Fällt der zweite Tag vor dem Einsatz auf einen freien Tag, ist es
+    zwischen dem vorangehenden Werktag (der Samstag bleibt) und diesem Tag `offen`. `offen` auch für Vereinbarungen vor dem Jahr 2000.
     @key 10009018/p15/abs2 -/
-def freizeitRechtzeitig (vereinbart geltend einsatz : Datum) : Bool :=
-  if vereinbart.toTag + 2 ≤ einsatz.toTag then decide (geltend.toTag + 2 ≤ einsatz.toTag)
-  else geltend.toTag == vereinbart.toTag
+def freizeitRechtzeitig (vereinbart geltend einsatz : Datum) : Wertung :=
+  if vereinbart.jahr < 2000 then .offen
+  else if vereinbart.toTag + 2 ≤ einsatz.toTag then
+    (if Datum.le geltend vereinbart then .ja
+     else (Fristende.Fristfunktion.rueckwaerts.ende (Fristende.argKalender .offen) (einsatz.toTag - 2)).rechtzeitig geltend.toTag)
+  else Wertung.ofBool (geltend.toTag == vereinbart.toTag)
 
-example : freizeitRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 8⟩ ⟨2027, 1, 10⟩ = true := by decide
-example : freizeitRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 9⟩ ⟨2027, 1, 10⟩ = false := by decide
-example : freizeitRechtzeitig ⟨2027, 1, 9⟩ ⟨2027, 1, 9⟩ ⟨2027, 1, 10⟩ = true := by decide
-example : freizeitRechtzeitig ⟨2027, 1, 9⟩ ⟨2027, 1, 10⟩ ⟨2027, 1, 10⟩ = false := by decide
+example : freizeitRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 8⟩ ⟨2027, 1, 10⟩ = .ja := by decide +kernel
+example : freizeitRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 9⟩ ⟨2027, 1, 10⟩ = .nein := by decide +kernel
+example : freizeitRechtzeitig ⟨2027, 1, 9⟩ ⟨2027, 1, 9⟩ ⟨2027, 1, 10⟩ = .ja := by decide +kernel
+example : freizeitRechtzeitig ⟨2027, 1, 9⟩ ⟨2027, 1, 10⟩ ⟨2027, 1, 10⟩ = .nein := by decide +kernel
+/-- Einsatz Dienstag, 12. 1. 2027: zwei Tage vorher ist Sonntag. -/
+example : freizeitRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 9⟩ ⟨2027, 1, 12⟩ = .ja := by decide +kernel
+example : freizeitRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 10⟩ ⟨2027, 1, 12⟩ = .offen := by decide +kernel
+example : freizeitRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 11⟩ ⟨2027, 1, 12⟩ = .nein := by decide +kernel
+example : freizeitRechtzeitig ⟨1999, 1, 4⟩ ⟨1999, 1, 4⟩ ⟨1999, 1, 10⟩ = .offen := by decide
 
 /-- § 15 Abs 1: Anspruch auf die notwendige Freizeit, wenn die Pflichten nicht außerhalb der Arbeitszeit erfüllbar sind und die
     Freistellung mit den Erfordernissen des Betriebs vereinbar ist.
