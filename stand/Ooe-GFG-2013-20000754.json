@@ -1,0 +1,82 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000754",
+  "indizes": [
+    "50 Gesundheitswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. GFG 2013",
+      "gesetzesnummer": "20000754",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LOO40026286",
+      "hash": "sha256:2503e5cdbccc7bae3375b4ea3cdef2aa740db316ce9565f840dbd314d0e60f1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoGFG2013/Beschlussfassung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GFG 2013",
+      "gesetzesnummer": "20000754",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LOO40025875",
+      "hash": "sha256:b75b3de6359fae42ad03c0ad4bbbb2e3166375b3fa35ee5e63ba96d85fdce0a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoGFG2013/Beschlussfassung.lean"
+      ],
+      "historisch": [
+        "LOO40018245"
+      ]
+    },
+    {
+      "kurz": "Oö. GFG 2013",
+      "gesetzesnummer": "20000754",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LOO40025876",
+      "hash": "sha256:5b8c2d300d40a4f24b778b1731ec5aae33c96980546396a0ee246f635a79eaf5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoGFG2013/Beschlussfassung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GFG 2013",
+      "gesetzesnummer": "20000754",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LOO40025880",
+      "hash": "sha256:a9c539cfec58c04c71b0089618908a597a0d49010ca63eeae2e9e64cd79c675d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoGFG2013/Beschlussfassung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GFG 2013",
+      "gesetzesnummer": "20000754",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LOO40018248",
+      "hash": "sha256:759ffece6821f3a409e18cf38fad51e47479b7e3f03403a061450e960e64cad0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoGFG2013/Beschlussfassung.lean"
+      ]
+    }
+  ]
+}

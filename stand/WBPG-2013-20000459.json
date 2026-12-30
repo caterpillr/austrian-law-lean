@@ -1,0 +1,26 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000459",
+  "indizes": [
+    "10 Bau- und Bodenrecht sowie Recht der Technik (B)"
+  ],
+  "normen": [
+    {
+      "kurz": "WBPG 2013",
+      "gesetzesnummer": "20000459",
+      "land": "Wien",
+      "art": "Art. 1 §",
+      "nummer": "24",
+      "dokumentnummer": "LWI40015481",
+      "historisch": [
+        "LWI40014631"
+      ],
+      "hash": "sha256:59bd9a0fed360687ae7ff370c35f922b55e28bea184f7fa16ba38fac7c06b34e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrBauprodG/Strafen.lean"
+      ]
+    }
+  ]
+}
