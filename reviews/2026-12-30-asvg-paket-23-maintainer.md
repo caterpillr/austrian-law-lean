@@ -24,3 +24,7 @@ Alle neun Funde sind behoben. Dass die Witwenpension am Monatsende jetzt `offen`
 
 - Anspruch auf berufliche Rehabilitation als Hindernis der Weitergewährung.
 - Der maßgebliche Stichtag für § 669 Abs 3 nach einem abgewiesenen Pensionsantrag.
+
+## Gate
+
+Volles Gate am 30. Dezember 2026 auf `d4de7445d`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
