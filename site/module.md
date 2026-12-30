@@ -443,6 +443,7 @@
 | [`Alltagsfristen/BgldJagdG.lean`](AustrianLawLean/Alltagsfristen/BgldJagdG.lean) | Übersichtsseite Fristen: Burgenland, Hasen in der Baumschule selbst erlegen erst nach 48 Stunden (§ 101 Bgld. JagdG) | `bgld_baumschule_48_stunden` |
 | [`Alltagsfristen/BStFG.lean`](AustrianLawLean/Alltagsfristen/BStFG.lean) | Übersichtsseite Fristen: Rechnung einer Stiftung oder eines Fonds des Bundes (§ 20 BStFG) | `bstfg_rechnung_uebermitteln` |
 | [`Alltagsfristen/DVG.lean`](AustrianLawLean/Alltagsfristen/DVG.lean) | Übersichtsseite Fristen: Vorstellung gegen ein Dienstrechtsmandat (§ 9 Abs 3 DVG) | `dvg_vorstellung_zwei_wochen` |
+| [`Alltagsfristen/EKHG.lean`](AustrianLawLean/Alltagsfristen/EKHG.lean) | Übersichtsseite Fristen: Unfallanzeige beim Halter binnen drei Monaten (§ 18 EKHG) | `ekhg_anzeige_drei_monate` |
 | [`Alltagsfristen/EO.lean`](AustrianLawLean/Alltagsfristen/EO.lean) | Übersichtsseite Fristen: Vollzugsbeschwerde und Wartezeit der Bank (§§ 68, 292i EO) | `eo_beschwerde_vierzehn_tage`, `eo_bank_wartet_vierzehn_tage` |
 | [`Alltagsfristen/FAGG.lean`](AustrianLawLean/Alltagsfristen/FAGG.lean) | Übersichtsseite Fristen: Ware nach Rücktritt binnen 14 Tagen zurückschicken (§ 15 FAGG) | `fagg_ruecksendung_vierzehn_tage` |
 | [`Alltagsfristen/GBRG.lean`](AustrianLawLean/Alltagsfristen/GBRG.lean) | Übersichtsseite Fristen: Änderungen an das Gesundheitsberuferegister binnen eines Monats melden (§ 17 GBRG) | `gbrg_meldung_ein_monat` |
@@ -452,6 +453,7 @@
 | [`Alltagsfristen/HEG.lean`](AustrianLawLean/Alltagsfristen/HEG.lean) | Übersichtsseite Fristen: Einkommensänderungen bei Leistungen nach dem HEG binnen zwei Wochen anzeigen (§ 37 HEG) | `heg_anzeige_zwei_wochen` |
 | [`Alltagsfristen/HeimAufG.lean`](AustrianLawLean/Alltagsfristen/HeimAufG.lean) | Übersichtsseite Fristen: Rekurs gegen eine für zulässig erklärte Freiheitsbeschränkung (§ 16 HeimAufG) | `heimaufg_fristen_uebersicht` |
 | [`Alltagsfristen/IO.lean`](AustrianLawLean/Alltagsfristen/IO.lean) | Übersichtsseite Fristen: Antrag beim Tilgungsplan (§ 201 Abs 2 IO) | `io_tilgung_dreissig_tage` |
+| [`Alltagsfristen/KHVG.lean`](AustrianLawLean/Alltagsfristen/KHVG.lean) | Übersichtsseite Fristen: Unfall der gegnerischen Versicherung binnen vier Wochen schriftlich melden (§ 29 KHVG) | `khvg_meldung_vier_wochen` |
 | [`Alltagsfristen/KKBBG.lean`](AustrianLawLean/Alltagsfristen/KKBBG.lean) | Übersichtsseite Fristen: Kärnten, Antrag, Anzeige und Auflassung einer Kinderbetreuung (§§ 6, 8, 9 K-KBBG) | `kkbbg_antrag_vier_monate`, `kkbbg_auflassung_vier_wochen` |
 | [`Alltagsfristen/KrntLPMG.lean`](AustrianLawLean/Alltagsfristen/KrntLPMG.lean) | Übersichtsseite Fristen: Kärnten, Kurs vor Ablauf und vor Neuausstellung (§ 6 Abs 9, 9a K-LPG) | `ktn_lpmg_verlaengerungsfrist`, `ktn_lpmg_neuausstellungsfrist` |
 | [`Alltagsfristen/KSchG.lean`](AustrianLawLean/Alltagsfristen/KSchG.lean) | Übersichtsseite Fristen: Ware ohne Vereinbarung binnen 30 Tagen (§ 7a KSchG) | `kschg_lieferung_dreissig_tage` |

@@ -1,0 +1,2 @@
+### Auto und Führerschein
+| Nach einem Unfall mit Auto oder Bahn dem Halter den Unfall anzeigen, damit die Ansprüche ohne Verschulden nicht verloren gehen (nicht nötig, wenn er innerhalb der Frist sonst davon erfährt) | 3 Monate | Kenntnis von Schaden und Halter | nicht sicher, früher handeln | Ansprüche nach dem EKHG sind verloren | [§ 18 EKHG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12026269/NOR12026269.html) · [Modell](AustrianLawLean/EKHG/Haftung.lean) |
