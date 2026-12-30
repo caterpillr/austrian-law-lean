@@ -114,6 +114,15 @@ Ein Prozentsatz gilt nur für den Teil des Einkommens in seiner Stufe. Darüber 
 Absetzbeträge senken die Steuer, nicht das Einkommen. Der Familienbonus senkt die Steuer höchstens bis auf null; ab 2027 teilen Eltern ihn zum Teil anders auf.
 Alleinverdienende: Ihr Partner darf höchstens 7 411 € (2026) bzw. 7 579 € (2027) Einkünfte im Jahr haben. Alleinverdiener- und Alleinerzieherabsetzbetrag setzen ein Kind voraus. Mehr Steuerthemen auf der Seite [Steuern](steuern.html).
 
+## Selbständige und kleine Betriebe
+
+Die Beträge sind Jahresumsätze. 2027 gilt für Geschäftsjahre (Land- und Forstwirte: Kalenderjahre) ab 1. Jänner 2027.
+
+| Wofür | 2026 | 2027 | Quelle und Modell |
+|---|---|---|---|
+
+Ab 2027 zählen schon die Umsätze der zwei Geschäftsjahre davor (bei Kalenderjahr 2025 und 2026) an den neuen Beträgen. Für Einzelunternehmer, OG und KG mit Menschen als Vollhafter gilt: Lag der Umsatz in beiden Jahren höchstens bei einer Million Euro, endet eine bestehende Pflicht mit 2027; lag er in beiden darüber oder in einem bei mindestens 1 500 000 Euro, bleibt sie. Liegt sonst nur eines darüber, kann die Antwort offen sein. GmbH, AG und eingetragene Personengesellschaften ohne einen Menschen als Vollhafter (etwa GmbH & Co KG) bilanzieren immer. Freie Berufe und Land- und Forstwirte sind sonst ausgenommen ([§ 189 UGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283046/NOR40283046.html)).
+
 ## Schulden und Pfändung
 
 Beim Lohn pfändet man nie alles: Ein Teil bleibt Ihnen ([§ 291a EO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233792/NOR40233792.html)).

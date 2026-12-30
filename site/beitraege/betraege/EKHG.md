@@ -1,0 +1,2 @@
+## Unterwegs, Ausweise und Rundfunk
+| Haftung ohne Verschulden bei Auto und Bahn, höchstens: je Person Kapital oder Jahresrente; alle Personen zusammen je Kraftfahrzeug; Sachen zusammen (bei Gefahrgut und Omnibussen gibt es mehr) | 2 130 000 € oder 140 000 € im Jahr; 6 450 000 €; 1 340 000 € | unverändert | [§ 15 EKHG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40241345/NOR40241345.html), [§ 16](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40241346/NOR40241346.html) · [Modell](AustrianLawLean/EKHG/Haftung.lean) |
