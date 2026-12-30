@@ -112,7 +112,7 @@ def wienBaum : Baum LageW Blatt :=
   let gross : Baum LageW Blatt :=
     frag "ws" "Platz für 300 Besucher\nzugleich, oder 200 in\nRäumen oder Zelten, oder\n120 unter dem Erdgeschoß?"
       LageW.gross "LWI40017592" (lWr `Veranstaltung.schwelleAbs1) true (.blatt .wAnmelden) fest
-  frag "wa" "Ausnahme (Liste im\nText), Betriebsanlage,\ndie dafür genehmigt ist,\nBuschenschankmusik oder\nStraßenkunst?" LageW.ausnahme "LWI40014295"
+  frag "wa" "Ausnahme (Liste im\nText), gewerbliche\nBetriebsanlage, die\ndafür genehmigt ist,\nBuschenschankmusik oder\nStraßenkunst?" LageW.ausnahme "LWI40014295"
     (lWr `Veranstaltung.anmeldepflichtW) false (.blatt .wKeine) gross
 
 /-! ## Niederösterreich -/
@@ -141,8 +141,7 @@ structure LageS where
 def stmkBaum : Baum LageS Blatt :=
   frag "sa" "Fällt die Veranstaltung\nunter eine Ausnahme (Liste\nim Text)?" LageS.ausnahme "LST40035704"
     (link `AustrianLawLean.StmkVAG.Geltung `ausnahme) false (.blatt .sAusnahme)
-    (frag "sg" "Ist sie schon durch eine\nGenehmigung gedeckt\n(bewilligte Stätte,\nbewilligte mobile\nVeranstaltung, fremder\nVeranstalter im\ngenehmigten Gasthaus)?"
-      LageS.gedeckt "LST40004493" (lStmk `verfahrenMitStaette) false (.blatt .sMelden)
+    (frag "sg" "Ist sie schon durch eine\nGenehmigung gedeckt\n(von der\nStättenbewilligung\numfasst, bewilligte\nmobile Veranstaltung,\nfremder Veranstalter im\ndafür genehmigten\nGasthaus)?" LageS.gedeckt "LST40004493" (lStmk `verfahrenMitStaette) false (.blatt .sMelden)
       (frag "sr" "Mehr als 20.000 Personen,\ninsgesamt oder\ngleichzeitig?" LageS.gross "LST40013086"
         (lStmk `grossveranstaltung) true (.blatt .sAntrag)
         (frag "sk" "Höchstens 300 Personen, 8\nbis 23 Uhr, höchstens 3\nTage und keine Gefahr zu\nerwarten?" LageS.klein
@@ -208,8 +207,7 @@ structure LageV where
   fremd : Wertung
 
 def vbgBaum : Baum LageV Blatt :=
-  frag "va" "Religionsausübung,\nSpielapparate, oder eine\nSache allein des Bundes\n(Versammlung, Schule,\nGewerberecht, Bahn,\nLuftfahrt, Glücksspiel)?"
-    LageV.ausnahme "LVB40032982" (link `AustrianLawLean.VbgVAG.Verfahren `anwendbar) false (.blatt .vAusnahme)
+  frag "va" "Gottesdienst einer\nanerkannten Kirche,\nSpielapparate, oder eine\nSache allein des Bundes\n(Versammlung, Schule,\nGewerberecht, Bahn,\nLuftfahrt, Glücksspiel)?" LageV.ausnahme "LVB40032982" (link `AustrianLawLean.VbgVAG.Verfahren `anwendbar) false (.blatt .vAusnahme)
     (frag "vb" "Zieht sie von Ort zu Ort\n(Zirkus, Kino,\nSchaustellung,\nBelustigung, kein Vortrag,\nTheater, Musik), mit\nerheblicher Gefahr durch\nTechnik?"
       LageV.bewilligung "LVB40032984" (lVbg `bewilligungspflichtig) true
       (frag "vc" "Haben Sie schon eine\ngültige Bewilligung aus\neinem anderen Bundesland?" LageV.fremd "LVB40032984"

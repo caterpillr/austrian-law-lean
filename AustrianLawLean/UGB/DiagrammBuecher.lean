@@ -207,7 +207,7 @@ def Blatt.text : Blatt → String
   | .jaUmsatz => "Ja: Ab diesem\nGeschäftsjahr Bücher\nführen und bilanzieren.\nEinzelunternehmen\nmüssen ins Firmenbuch."
   | .weiterFuehren => "Offen: Führen Sie\nweiter Bücher und\nbilanzieren Sie, bis\neine Steuerberatung den\nWegfall bestätigt."
   | .neinUmsatz => "Nach dem UGB nein.\nSteuerlich Einnahmen\nund Ausgaben\naufzeichnen, Gewerbe\nauch ein\nWareneingangsbuch."
-  | .kleinst => "Kleinstkapitalgesellsch\naft."
+  | .kleinst => "Kleinst-\nkapitalgesellschaft."
   | .klein => "Kleine\nKapitalgesellschaft."
   | .mittel => "Mittelgroße\nKapitalgesellschaft."
   | .gross => "Große\nKapitalgesellschaft."

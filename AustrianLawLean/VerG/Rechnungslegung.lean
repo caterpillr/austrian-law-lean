@@ -63,6 +63,24 @@ theorem erweitert_grenzen :
     erweitert 0 0 100000001 300000000 300000000 100000000 = .nein := by
   decide
 
+/-- **Satz:** Liegt in einem Jahr jede Größe höchstens an ihrer Grenze, gibt es keinen erweiterten Abschluss, wie hoch das andere Jahr auch ist. -/
+theorem erweitert_ein_jahr_an_der_grenze :
+    [erweitert 300000000 0 0 400000000 400000000 200000000,
+    erweitert 400000000 400000000 200000000 300000000 0 0,
+    erweitert 0 300000000 0 400000000 400000000 200000000,
+    erweitert 400000000 400000000 200000000 0 300000000 0,
+    erweitert 0 0 100000000 400000000 400000000 200000000,
+    erweitert 400000000 400000000 200000000 0 0 100000000,
+    erweitert 200000000 0 0 400000000 400000000 200000000,
+    erweitert 400000000 400000000 200000000 200000000 0 0,
+    erweitert 0 200000000 0 400000000 400000000 200000000,
+    erweitert 400000000 400000000 200000000 0 200000000 0,
+    erweitert 0 0 1000 400000000 400000000 200000000,
+    erweitert 400000000 400000000 200000000 0 0 1000,
+    erweitert 300000000 300000000 100000000 400000000 400000000 200000000,
+    erweitert 400000000 400000000 200000000 300000000 300000000 100000000].all (· = .nein) = true := by
+  decide
+
 theorem ein_jahr_darunter_bleibt : pflichtBleibt true false = true ∧ pflichtBleibt false true = true ∧ pflichtBleibt false false = false ∧ erstellungsfristMonate = 5 := by decide
 
 end AustrianLawLean.VerG.Rechnungslegung
