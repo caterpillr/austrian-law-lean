@@ -19,6 +19,7 @@ Fassung: RIS, Anti-Doping-Bundesgesetz 2021 (Gesetzesnummer `20011421`), geltend
 ## Annahmen (Lesarten)
 
 * **Nationaler Testpool:** § 12 Abs 1 spricht von der Sportlerin oder dem Sportler und von Mannschaftsmitgliedern, die dem Testpool angehören. Wer nicht angehört, stellt den Antrag erst im Zusammenhang mit einem eingeleiteten Dopingkontrollverfahren (Abs 5); auch der Notfall führt dann nicht zu einem früheren Antrag.
+* **Wer den Antrag stellen muss:** § 12 Abs 1 verbindet „nicht dieser zuständig ist“ und „keine gültige Ausnahmegenehmigung“ mit „oder“; gelesen wird: Ein Antrag ist nur nötig, wenn weder der internationale Verband zuständig ist noch schon eine gültige Genehmigung vorliegt.
 * **21 Tage:** Die Frist beginnt mit dem Einlangen des vollständigen Antrags; ein unvollständiger Antrag setzt sie nicht in Gang. Fällt das Ende auf einen freien Tag, ist offen, ob es rückt.
 * **Kostenersatz:** 95 Euro ist der Betrag des Gesetzes. Er ändert sich ab 1. Jänner 2022 jährlich mit dem Verbraucherpreisindex; die geänderten Beträge stehen nicht im Text. Ab 2022 gibt das Modell deshalb nichts an.
 * **Zehn Jahre Aufbewahrung:** Ab wann die zehn Jahre laufen, sagt der Text nicht; sie sind nicht gerechnet.
@@ -33,6 +34,8 @@ Gesucht am 30. Dezember 2026 nach dem Gesetz in Justiz, Vwgh, Vfgh und Lvwg. Erg
 
 * § 12 Abs 2 nennt „Gesundsheitsdaten“ und „längsten“ (Schreibfehler im Text). Die zwölf Monate sind als Höchstdauer gelesen.
 * § 12 Abs 1 lässt offen, ob die Zugehörigkeit zum Testpool auch für eine Mannschaft als solche zählt.
+
+* § 12 Abs 2 begrenzt die Aufbewahrung der Gesundheitsdaten mit zwölf Monaten nach Ablauf; § 6 Abs 13 verlangt für zur Rechtsverfolgung und Dokumentation verarbeitete Daten zehn Jahre. Wie sich beides verhält, sagt der Text nicht.
 
 ## Befunde
 
@@ -129,8 +132,9 @@ def entscheidungRechtzeitig (a : Antrag) (einlangen tag : Datum) : Wertung :=
   else Fristende.rechtzeitigMitOderOhneVerschiebung (einlangen.plusTage 21) tag
 
 /-- @key p12/abs2/satz2
-    Die Genehmigung ist auf die Dauer der notwendigen Verabreichung oder Behandlung zu befristen: eine Genehmigung für länger ist nicht gedeckt. -/
-def befristungZulaessig (notwendigBis genehmigtBis : Datum) : Bool := Datum.le genehmigtBis notwendigBis
+    Die Genehmigung ist auf die Dauer der notwendigen Verabreichung oder Behandlung zu befristen: länger ist nicht gedeckt; ob eine kürzere Befristung genügt, ist offen. -/
+def befristungZulaessig (notwendigBis genehmigtBis : Datum) : Wertung :=
+  if Datum.lt notwendigBis genehmigtBis then nein else if genehmigtBis = notwendigBis then ja else offen
 
 /-- @key p12/abs2/satz3
     Gesundheitsdaten werden längstens bis zwölf Monate nach Ablauf der Genehmigung aufbewahrt. -/
@@ -209,7 +213,8 @@ example : entscheidungRechtzeitig ⟨true, true, true, true, true⟩ ⟨2027, 3,
 example : antragVollstaendig ⟨true, true, true, true, true⟩ = true ∧ antragVollstaendig ⟨true, false, true, true, true⟩ = false := by
   decide
 
-example : befristungZulaessig ⟨2027, 6, 30⟩ ⟨2027, 6, 30⟩ = true ∧ befristungZulaessig ⟨2027, 6, 30⟩ ⟨2027, 7, 1⟩ = false ∧
+example : befristungZulaessig ⟨2027, 6, 30⟩ ⟨2027, 6, 30⟩ = ja ∧ befristungZulaessig ⟨2027, 6, 30⟩ ⟨2027, 7, 1⟩ = nein ∧
+    befristungZulaessig ⟨2027, 6, 30⟩ ⟨2027, 1, 1⟩ = offen ∧
     gesundheitsdatenHoechstensBis ⟨2027, 6, 30⟩ = ⟨2028, 6, 30⟩ ∧
     gesundheitsdatenHoechstensBis ⟨2028, 2, 29⟩ = ⟨2029, 2, 28⟩ ∧
     kostenersatzCent 2021 = some 9500 ∧ kostenersatzCent 2022 = none ∧ kostenersatzCent 2020 = none := by decide +kernel

@@ -28,6 +28,8 @@ Fassung: RIS, Anti-Doping-Bundesgesetz 2021 (Gesetzesnummer `20011421`), geltend
 * **Zeitfenster** (§ 25 Abs 3 Z 4): Es liegt ganz zwischen 5.00 und 23.00 Uhr. Wird es verschoben und liegt die Änderung zwischen den beiden Grenzen (zwei Stunden vor dem früheren oder dem späteren Beginn), ist offen.
 * **Drei Versäumnisse in zwölf Monaten:** Liegt das dritte genau zwölf Monate nach dem ersten, ist offen.
 
+* **Meldepflichten entstanden:** Quartalsangaben, Versäumnisse und Mannschaftsmeldung setzen voraus, dass die Meldepflichten schon entstanden sind (Information durch den Bundes-Sportfachverband und Verpflichtungserklärung, § 9 Abs 8 letzter Satz).
+
 ## Rechtsprechung
 
 Gesucht am 30. Dezember 2026 nach dem Gesetz in Justiz, Vwgh, Vfgh und Lvwg. Ergebnis: siehe Prüfbericht; zu §§ 24 und 25 ist kein Rechtssatz bekannt.
@@ -74,7 +76,7 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
     @nicht-modelliert 20011421/p24/abs3/z3: Vorsorge für die Infrastruktur der Kontrollstation
     @nicht-modelliert 20011421/p24/abs3/z4: Zutrittsgewährung
     @nicht-modelliert 20011421/p24/abs6/satz2: Unterlassen des Anscheins der Unterstützung
-    @nicht-modelliert 20011421/p24/abs6/satz3: Unterstützungsverbot: Voraussetzungen wie in `einsatzNachSperre` und `einsatzNachSanktion`
+    @nicht-modelliert 20011421/p24/abs6/satz3: Unterstützungsverbot: Voraussetzungen wie in `nachSperreNichtAusgeschlossen` und `nachSanktionNichtAusgeschlossen`
     @nicht-modelliert 20011421/p24/abs8/satz2: Bekanntgabe von Daten ohne bezifferte Frist
     @nicht-modelliert 20011421/p25/abs2/satz1: Einleitung zu den Z 1 bis 3
     @nicht-modelliert 20011421/p25/abs2/z1: Meldung des Laufbahnendes „unverzüglich“
@@ -101,7 +103,8 @@ def meisterschaftMeldungRechtzeitig (beginn meldung : Datum) : Wertung :=
 /-- @key p24/abs3/satz2
     Bei einer Terminverschiebung: unverzüglich nach Kenntnis, spätestens einen Tag vor Beginn des Wettkampfes. -/
 def verschiebungMeldungRechtzeitig (beginn meldung : Datum) (unverzueglich : Wertung) : Wertung :=
-  if Datum.lt meldung beginn then unverzueglich else nein
+  if Datum.lt meldung adbgInkraft || !zaehlbar beginn then offen
+  else Wertung.und unverzueglich ((Fristende.Fristfunktion.rueckwaerts.ende Fristende.argKalender (beginn.toTag - 1)).rechtzeitig meldung.toTag)
 
 /-! ## Wer darf betreuen (§ 24 Abs 4) -/
 
@@ -126,11 +129,14 @@ def sperreLaeuft (s : Sperre) (tag : Datum) : Bool :=
 /-- @key p24/abs4/satz1
     @key p24/abs4/z1/satz1
     @key p24/abs4/z1/satz2
-    Darf eine gesperrte Betreuungsperson oder sonstige Person am Tag `tag` nach Z 1 eingesetzt werden? `nein` während der Sperre; bei mehr als 24 Monaten auch bis sechs Jahre ab Beginn. -/
-def einsatzNachSperre (s : Sperre) (tag : Datum) : Wertung :=
+    Steht Z 1 dem Einsatz einer gesperrten Betreuungsperson oder sonstigen Person am Tag `tag` entgegen? `nein` (ausgeschlossen) während der Sperre; bei mehr als 24 Monaten auch bis sechs Jahre ab Beginn.
+    `ja` heißt nur, dass Z 1 nicht entgegensteht; Z 2, Z 3 und § 24 Abs 2 Z 12 (laufende Sicherungs- oder Disziplinarmaßnahme) sind daneben zu prüfen. -/
+def nachSperreNichtAusgeschlossen (s : Sperre) (tag : Datum) : Wertung :=
   if Datum.lt tag adbgInkraft then offen
   else if sperreLaeuft s tag then nein
   else if Datum.lt tag s.beginn then ja
+  else if decide (s.ende = some (s.beginn.plusMonate 24)) && decide ((s.beginn.plusMonate 24).tag ≠ s.beginn.tag) then
+    if Datum.lt tag (s.beginn.plusJahre 6) then offen else ja
   else if sperreUeber24Monate s then
     if Datum.lt tag (s.beginn.plusJahre 6) then nein
     else if tag = s.beginn.plusJahre 6 then offen
@@ -138,12 +144,13 @@ def einsatzNachSperre (s : Sperre) (tag : Datum) : Wertung :=
   else ja
 
 /-- @key p24/abs4/z2
-    Z 2: nach einer straf- oder standesrechtlichen Sanktion für eine Handlung, die ein Verstoß gewesen wäre, nicht für die Dauer der Sanktion, mindestens sechs Jahre seit der Entscheidung. -/
-def einsatzNachSanktion (entscheidung : Datum) (sanktionsende : Option Datum) (tag : Datum) : Wertung :=
+    Z 2: nach einer straf- oder standesrechtlichen Sanktion für eine Handlung, die ein Verstoß gewesen wäre, nicht für die Dauer der Sanktion, mindestens sechs Jahre seit der Entscheidung.
+    `ja` heißt nur, dass Z 2 nicht entgegensteht. `sanktionsende = none`: Die Sanktion hat kein Ende (unbefristet oder ohne Dauer, etwa eine Geldstrafe); nach sechs Jahren ist dann offen. -/
+def nachSanktionNichtAusgeschlossen (entscheidung : Datum) (sanktionsende : Option Datum) (tag : Datum) : Wertung :=
   if Datum.lt tag adbgInkraft then offen
   else if Datum.lt tag entscheidung then offen
   else match sanktionsende with
-    | none => nein
+    | none => if Datum.lt tag (entscheidung.plusJahre 6) then nein else offen
     | some e =>
       if Datum.le tag e then nein
       else if Datum.lt tag (entscheidung.plusJahre 6) then nein
@@ -224,6 +231,7 @@ def fensterAenderungRechtzeitig (aenderung alt neu : Nat) : Wertung :=
 /-- @key p25/abs6/satz1
     Mannschaften im Testpool melden die Daten für die folgende Woche spätestens bis Sonntag, 23:59 Uhr. `wochenbeginn` ist der Montag der Woche; anderes Datum: `offen`. -/
 def mannschaftsMeldungRechtzeitig (wochenbeginn meldung : Datum) : Wertung :=
+  if Datum.lt meldung adbgInkraft then offen else
   if wochenbeginn.wochentag ≠ 0 then offen
   else if Datum.lt meldung wochenbeginn then ja else nein
 
@@ -256,17 +264,19 @@ def sechsMonateVorlauf (meldung wettkampf : Datum) : Wertung :=
 
 /-- @key p25/abs7
     Wer beim Laufbahnende im Testpool war, meldet die Wiederaufnahme sechs Monate vor dem ersten Wettkampf, gibt die Verpflichtungserklärung neu ab und steht für Kontrollen zur Verfügung. -/
-def rueckkehrNachLaufbahnende (warImTestpool : Bool) (meldung wettkampf : Datum) (erklaerung verfuegbar : Bool) : Wertung :=
+def rueckkehrNachLaufbahnende (warImTestpool : Bool) (meldung wettkampf : Datum) (schriftlichAnBeide erklaerung verfuegbar : Bool) : Wertung :=
   if !warImTestpool then offen
   else if Datum.lt meldung adbgInkraft then offen
-  else if !erklaerung || !verfuegbar then nein
+  else if !schriftlichAnBeide || !erklaerung || !verfuegbar then nein
   else sechsMonateVorlauf meldung wettkampf
 
 /-- @key p25/abs8
-    Karriereende während einer Sperre: Start erst nach einer Meldung mit sechs Monaten Vorlauf, oder, wenn länger, mit dem Vorlauf der beim Ausscheiden verbliebenen Sperre (`sperreEnde` letzter Sperrtag). Die Meldepflicht an die Stelle, die gesperrt hat, und das Auslaufen der Sperre sind nicht Teil dieser Prüfung. -/
-def startNachSperreVorlauf (ausscheiden sperreEnde meldung wettkampf : Datum) : Wertung :=
+    Karriereende während einer Sperre: Start erst nach einer Meldung mit sechs Monaten Vorlauf, oder, wenn länger, mit dem Vorlauf der beim Ausscheiden verbliebenen Sperre (`sperreEnde` letzter Sperrtag). `schriftlichAnBeide`: schriftliche Meldung an den internationalen Sportfachverband und die nationale Anti-Doping-Organisation; `verfuegbar`: steht für Kontrollen zur Verfügung.
+    Ein Wettkampf während der Sperre gibt `nein`. Die Meldung des Karriereendes an die Stelle, die gesperrt hat, ist nicht Teil dieser Prüfung. -/
+def startNachSperreVorlauf (ausscheiden sperreEnde meldung wettkampf : Datum) (schriftlichAnBeide verfuegbar : Bool) : Wertung :=
   if Datum.lt ausscheiden adbgInkraft || Datum.lt meldung adbgInkraft || Datum.lt wettkampf meldung || !zaehlbar ausscheiden then offen
-  else if Datum.lt sperreEnde ausscheiden then offen
+  else if Datum.lt sperreEnde ausscheiden || Datum.lt meldung ausscheiden then offen
+  else if !schriftlichAnBeide || !verfuegbar || Datum.le wettkampf sperreEnde then nein
   else
     let rest := sperreEnde.toTag + 1 - ausscheiden.toTag
     if Datum.lt (ausscheiden.plusMonate 6) sperreEnde.folgetag then
@@ -277,9 +287,11 @@ def startNachSperreVorlauf (ausscheiden sperreEnde meldung wettkampf : Datum) : 
 /-! ## Sätze -/
 
 /-- Wer nach einer Sperre wiederkommt, hat nie weniger Vorlauf als sechs Monate: Ein `ja` setzt den Vorlauf von sechs Monaten voraus. -/
-theorem rueckkehr_vorlauf_mindestens_sechs_monate (a e m w : Datum) (h : startNachSperreVorlauf a e m w = ja) :
+theorem rueckkehr_vorlauf_mindestens_sechs_monate (a e m w : Datum) (s v : Bool) (h : startNachSperreVorlauf a e m w s v = ja) :
     sechsMonateVorlauf m w = ja := by
   unfold startNachSperreVorlauf at h
+  split at h
+  · cases h
   split at h
   · cases h
   split at h
@@ -292,18 +304,18 @@ theorem rueckkehr_vorlauf_mindestens_sechs_monate (a e m w : Datum) (h : startNa
   · exact h
 
 /-- Sperre von 200 Tagen Rest beim Ausscheiden am 1. März 2027 (Sperre bis 16. September 2027): der Vorlauf ist 200 Tage, nicht nur sechs Monate. -/
-example : startNachSperreVorlauf ⟨2027, 3, 1⟩ ⟨2027, 9, 16⟩ ⟨2027, 3, 2⟩ ⟨2027, 9, 17⟩ = nein ∧
-    startNachSperreVorlauf ⟨2027, 3, 1⟩ ⟨2027, 9, 16⟩ ⟨2027, 3, 2⟩ ⟨2027, 9, 18⟩ = ja := by decide +kernel
+example : startNachSperreVorlauf ⟨2027, 3, 1⟩ ⟨2027, 9, 16⟩ ⟨2027, 3, 2⟩ ⟨2027, 9, 17⟩ true true = nein ∧
+    startNachSperreVorlauf ⟨2027, 3, 1⟩ ⟨2027, 9, 16⟩ ⟨2027, 3, 2⟩ ⟨2027, 9, 18⟩ true true = ja := by decide +kernel
 
 /-- Rest von höchstens sechs Monaten: es bleibt bei sechs Monaten Vorlauf. -/
-example : startNachSperreVorlauf ⟨2027, 3, 1⟩ ⟨2027, 4, 30⟩ ⟨2027, 3, 2⟩ ⟨2027, 9, 1⟩ = nein ∧
-    startNachSperreVorlauf ⟨2027, 3, 1⟩ ⟨2027, 4, 30⟩ ⟨2027, 3, 2⟩ ⟨2027, 9, 2⟩ = ja := by decide +kernel
+example : startNachSperreVorlauf ⟨2027, 3, 1⟩ ⟨2027, 4, 30⟩ ⟨2027, 3, 2⟩ ⟨2027, 9, 1⟩ true true = nein ∧
+    startNachSperreVorlauf ⟨2027, 3, 1⟩ ⟨2027, 4, 30⟩ ⟨2027, 3, 2⟩ ⟨2027, 9, 2⟩ true true = ja := by decide +kernel
 
-example : rueckkehrNachLaufbahnende true ⟨2027, 3, 2⟩ ⟨2027, 9, 2⟩ true true = ja ∧
-    rueckkehrNachLaufbahnende true ⟨2027, 3, 2⟩ ⟨2027, 9, 1⟩ true true = nein ∧
-    rueckkehrNachLaufbahnende true ⟨2027, 3, 2⟩ ⟨2027, 9, 2⟩ false true = nein ∧
-    rueckkehrNachLaufbahnende false ⟨2027, 3, 2⟩ ⟨2027, 9, 2⟩ true true = offen ∧
-    rueckkehrNachLaufbahnende true ⟨2027, 8, 31⟩ ⟨2028, 2, 29⟩ true true = offen := by decide +kernel
+example : rueckkehrNachLaufbahnende true ⟨2027, 3, 2⟩ ⟨2027, 9, 2⟩ true true true = ja ∧
+    rueckkehrNachLaufbahnende true ⟨2027, 3, 2⟩ ⟨2027, 9, 1⟩ true true true = nein ∧
+    rueckkehrNachLaufbahnende true ⟨2027, 3, 2⟩ ⟨2027, 9, 2⟩ true false true = nein ∧
+    rueckkehrNachLaufbahnende false ⟨2027, 3, 2⟩ ⟨2027, 9, 2⟩ true true true = offen ∧
+    rueckkehrNachLaufbahnende true ⟨2027, 8, 31⟩ ⟨2028, 2, 29⟩ true true true = offen := by decide +kernel
 
 /-- Die Angabe des Stundenfensters trifft nur das Topsegment. -/
 theorem basis_ohne_stundenfenster : quartalsangabeNoetig .basis 4 = false ∧ quartalsangabeNoetig .top 4 = true ∧
@@ -338,23 +350,25 @@ example : meisterschaftMeldungRechtzeitig ⟨2027, 5, 30⟩ ⟨2027, 4, 30⟩ = 
     meisterschaftMeldungRechtzeitig ⟨2027, 5, 30⟩ ⟨2027, 5, 2⟩ = offen ∧
     meisterschaftMeldungRechtzeitig ⟨2027, 5, 30⟩ ⟨2027, 5, 3⟩ = nein := by decide +kernel
 
-example : verschiebungMeldungRechtzeitig ⟨2027, 5, 30⟩ ⟨2027, 5, 29⟩ ja = ja ∧
-    verschiebungMeldungRechtzeitig ⟨2027, 5, 30⟩ ⟨2027, 5, 30⟩ ja = nein := by decide
+/-- Beginn Montag, 31. Mai 2027: der Tag davor ist Sonntag; bis Samstag rechtzeitig, am Sonntag offen, am Montag zu spät. -/
+example : verschiebungMeldungRechtzeitig ⟨2027, 5, 31⟩ ⟨2027, 5, 29⟩ ja = ja ∧
+    verschiebungMeldungRechtzeitig ⟨2027, 5, 31⟩ ⟨2027, 5, 30⟩ ja = offen ∧
+    verschiebungMeldungRechtzeitig ⟨2027, 5, 31⟩ ⟨2027, 5, 31⟩ ja = nein := by decide +kernel
 
 /-- Sperre vom 1. März 2027 bis 28. Februar 2029 (genau 24 Monate): nach ihrem Ende frei. -/
-example : einsatzNachSperre ⟨⟨2027, 3, 1⟩, some ⟨2029, 2, 28⟩⟩ ⟨2029, 2, 28⟩ = nein ∧
-    einsatzNachSperre ⟨⟨2027, 3, 1⟩, some ⟨2029, 2, 28⟩⟩ ⟨2029, 3, 1⟩ = ja := by decide +kernel
+example : nachSperreNichtAusgeschlossen ⟨⟨2027, 3, 1⟩, some ⟨2029, 2, 28⟩⟩ ⟨2029, 2, 28⟩ = nein ∧
+    nachSperreNichtAusgeschlossen ⟨⟨2027, 3, 1⟩, some ⟨2029, 2, 28⟩⟩ ⟨2029, 3, 1⟩ = ja := by decide +kernel
 
 /-- Einen Tag länger: gesperrt bis zum sechsten Jahrestag (1. März 2033). -/
-example : einsatzNachSperre ⟨⟨2027, 3, 1⟩, some ⟨2029, 3, 1⟩⟩ ⟨2029, 3, 2⟩ = nein ∧
-    einsatzNachSperre ⟨⟨2027, 3, 1⟩, some ⟨2029, 3, 1⟩⟩ ⟨2033, 2, 28⟩ = nein ∧
-    einsatzNachSperre ⟨⟨2027, 3, 1⟩, some ⟨2029, 3, 1⟩⟩ ⟨2033, 3, 1⟩ = offen ∧
-    einsatzNachSperre ⟨⟨2027, 3, 1⟩, some ⟨2029, 3, 1⟩⟩ ⟨2033, 3, 2⟩ = ja ∧
-    einsatzNachSperre ⟨⟨2027, 3, 1⟩, none⟩ ⟨2090, 1, 1⟩ = nein := by decide +kernel
+example : nachSperreNichtAusgeschlossen ⟨⟨2027, 3, 1⟩, some ⟨2029, 3, 1⟩⟩ ⟨2029, 3, 2⟩ = nein ∧
+    nachSperreNichtAusgeschlossen ⟨⟨2027, 3, 1⟩, some ⟨2029, 3, 1⟩⟩ ⟨2033, 2, 28⟩ = nein ∧
+    nachSperreNichtAusgeschlossen ⟨⟨2027, 3, 1⟩, some ⟨2029, 3, 1⟩⟩ ⟨2033, 3, 1⟩ = offen ∧
+    nachSperreNichtAusgeschlossen ⟨⟨2027, 3, 1⟩, some ⟨2029, 3, 1⟩⟩ ⟨2033, 3, 2⟩ = ja ∧
+    nachSperreNichtAusgeschlossen ⟨⟨2027, 3, 1⟩, none⟩ ⟨2090, 1, 1⟩ = nein := by decide +kernel
 
-example : einsatzNachSanktion ⟨2027, 3, 1⟩ (some ⟨2028, 1, 1⟩) ⟨2030, 1, 1⟩ = nein ∧
-    einsatzNachSanktion ⟨2027, 3, 1⟩ (some ⟨2028, 1, 1⟩) ⟨2033, 3, 2⟩ = ja ∧
-    einsatzNachSanktion ⟨2027, 3, 1⟩ (some ⟨2040, 1, 1⟩) ⟨2035, 1, 1⟩ = nein ∧
+example : nachSanktionNichtAusgeschlossen ⟨2027, 3, 1⟩ (some ⟨2028, 1, 1⟩) ⟨2030, 1, 1⟩ = nein ∧
+    nachSanktionNichtAusgeschlossen ⟨2027, 3, 1⟩ (some ⟨2028, 1, 1⟩) ⟨2033, 3, 2⟩ = ja ∧
+    nachSanktionNichtAusgeschlossen ⟨2027, 3, 1⟩ (some ⟨2040, 1, 1⟩) ⟨2035, 1, 1⟩ = nein ∧
     einsatzVerpflichtungAbgegeben true true false = false := by decide +kernel
 
 /-- Sperre 1. Jänner bis 31. Dezember 2027 (365 Tage): das letzte Viertel beginnt am 2. Oktober, die zwei Monate erst am 1. November (früheste Gestattung). -/
