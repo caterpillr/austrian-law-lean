@@ -19,7 +19,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Die Funktionen zu §§ 23 bis 28 antworten für Zeitpunkte vor dem 29. September 2021 mit `offen`, `andereFassung` oder `none`. Die Hemmung
+Zwischen April 2020 und September 2021 galten Zwischenfassungen der §§ 27 und 28 (`LBG40022285`, `LBG40023129`, `LBG40022291`: ein Monat
+vor bis drei Monate nach dem Zeitpunkt). Die Funktionen zu §§ 23 bis 28 antworten für Zeitpunkte vor dem 29. September 2021 mit `offen`, `andereFassung` oder `none`. Die Hemmung
 der Fristen im Frühjahr 2020 spielt damit keine Rolle. Die frühere Fassung
 (`LBG40020914`, `LBG40020916`, `LBG40020917`) ist anders: Gasfeuerungsanlagen unter 26 kW waren alle drei Jahre zu überprüfen, und
 die Ausnahme der Ausfallreserve setzte nicht voraus, dass auch höchstens 250 Stunden betrieben wird. § 36a gilt in der modellierten
@@ -30,7 +31,9 @@ Fassung seit dem 24. November 2026; Inspektionsjahre vor 2027 beantwortet `inspe
 Am 30. Dezember 2026 abgefragt: `ris.py judikatur "Burgenländisches Heizungs- und Klimaanlagengesetz" --gericht Lvwg --text` (0 Treffer),
 `ris.py judikatur --suchworte "Burgenland Feuerungsanlage Überprüfung Mangel Benützungsverbot" --gericht Vwgh --entscheidungstexte` (0 Treffer)
 und `ris.py judikatur --suchworte "Bgld HKG" --gericht Lvwg --entscheidungstexte` (0 Treffer). Der Justizbereich ist nicht abgefragt.
-Dieses Modul trifft keine Rechtsprechungsaussage.
+Eine weitere Abfrage (`--suchworte "Burgenland Feuerungsanlage" --gericht Lvwg --entscheidungstexte`) führt unter anderem zu LVwG Burgenland
+E 178/10/2023.001/002 (19. Oktober 2023); diese Entscheidung betrifft das Kehrgesetz 2022 und nicht das HKG. Dieses Modul trifft keine
+Rechtsprechungsaussage.
 
 ## Lesarten
 
@@ -49,6 +52,11 @@ Dieses Modul trifft keine Rechtsprechungsaussage.
   nach dem Zeitpunkt zu. `fensterUmfassend` sagt dazwischen `offen`.
 
 ## Nicht modelliert
+
+* Das Gesetz gilt nach § 2 Abs 2 für Heizungsanlagen und BHKW zur Beheizung und für Klimaanlagen; bei Anlagen mit Genehmigung nach
+  Bundesrecht ist es nach § 2 Abs 3 eingeschränkt. Beides ist vorausgesetzt.
+* § 27 Abs 1: das Zeitfenster der einfachen Überprüfung (drei Monate vor bis ein Monat nach dem Zeitpunkt; dieselbe Regel wie in
+  `Ueberpruefung.wiederkehrendeImFenster`).
 
 * § 23 Abs 1 und 2a, § 24 (Errichtung, Messöffnungen), § 25 Abs 3 bis 8 (Prüfinhalt, Prüfbericht), § 26 Abs 2 bis 4, § 27 Abs 2 bis 5,
   § 28 Abs 3 bis 6, § 29 (kontinuierliche Überwachung), § 30 (außerordentliche Überprüfung).
@@ -79,6 +87,8 @@ structure Anlage where
   brennstoffwaermeW : Nat
   /-- betrieben mit nicht standardisierten biogenen Brennstoffen (§ 28 Abs 1 Z 1 lit a) -/
   nichtStandardisiert : Bool
+  /-- Einzelraumheizgerät (§ 26) -/
+  einzelraumheizgeraet : Bool
   deriving DecidableEq, Repr
 
 /-- Abstand einer wiederkehrenden Überprüfung. -/
@@ -88,11 +98,16 @@ inductive Abstand where
   | keiner
   /-- Stichtag vor dem 29. September 2021: andere Fassung, nicht modelliert -/
   | andereFassung
+  /-- der Text entscheidet nicht -/
+  | offen
   deriving DecidableEq, Repr
 
-/-- § 27 Abs 1: Abstand der wiederkehrenden einfachen Überprüfung am `stichtag`. -/
+/-- § 27 Abs 1: Abstand der wiederkehrenden einfachen Überprüfung am `stichtag`. Für Einzelraumheizgeräte `offen`: § 26 verlangt nur eine
+erstmalige Überprüfung und nennt für Geräte über mehrere Räume „ebenfalls nur“ eine einfache bei der ersten; § 25 Abs 1 spricht allgemein von
+wiederkehrenden Überprüfungen. -/
 def einfachAbstand (a : Anlage) (stichtag : Datum) : Abstand :=
   if Datum.lt stichtag fassungAb then .andereFassung
+  else if a.einzelraumheizgeraet then .offen
   else .jahre
     (if a.bhkw then 1
      else if a.gasfeuerung && a.nennwaermeW < 26000 then 4
@@ -109,6 +124,7 @@ def umfassendAbstand (a : Anlage) (stichtag : Datum) : Abstand :=
 /-- § 28 Abs 1 Z 1: Ist die erste Überprüfung (Inbetriebnahme am `stichtag`) eine umfassende? Vor dem 29. September 2021 `offen`. -/
 def erstUmfassend (a : Anlage) (stichtag : Datum) : Wertung :=
   if Datum.lt stichtag fassungAb then .offen
+  else if a.einzelraumheizgeraet then .nein
   else Wertung.ofBool (a.bhkw || 400000 < a.nennwaermeW || a.nichtStandardisiert)
 
 /-- Welche Überprüfung in einem Jahr ansteht, in dem die einfache fällig wäre. -/
@@ -151,11 +167,13 @@ def fensterUmfassend (spaetester tag : Datum) : Wertung :=
   if Datum.lt spaetester fassungAb then .offen
   else
     let (a1, a2) := dreiMonateVor spaetester
-    let b := (einMonatNach spaetester).1
-    let c := spaetester.plusMonate 3
+    let b1 := (einMonatNach spaetester).1
+    let d := spaetester.plusMonate 3
+    let c := if spaetester.tag == Datum.tageImMonat spaetester.jahr spaetester.monat then
+      (⟨d.jahr, d.monat, Datum.tageImMonat d.jahr d.monat⟩ : Datum) else d
     if Datum.lt tag a1 then .nein
     else if Datum.lt tag a2 then .offen
-    else if Datum.le tag b then .ja
+    else if Datum.le tag b1 then .ja
     else if rechtzeitigMitOderOhneVerschiebung c tag = .nein then .nein else .offen
 
 /-- § 36b: die drei Ausnahmen von der Inspektionspflicht, jede ein hinreichender Grund. -/
@@ -171,7 +189,7 @@ def inspektionsjahr (leistungW baujahr jahr : Nat) : Option Bool :=
     some (baujahr < jahr && (jahr - baujahr) % n == 0)
 
 /-- Beispiel: Gasheizung für ein Einfamilienhaus. -/
-def musterGasheizung : Anlage := ⟨false, true, 15000, 16000, false⟩
+def musterGasheizung : Anlage := ⟨false, true, 15000, 16000, false, false⟩
 
 /-- Die Grenzen des § 27 Abs 1: 26 kW und 50 kW gehören jeweils zur nächsten Stufe; ein BHKW ist immer jährlich; davor eine andere Fassung. -/
 theorem gas_klein_vier_jahre :
@@ -182,7 +200,8 @@ theorem gas_klein_vier_jahre :
     einfachAbstand { musterGasheizung with gasfeuerung := false } ⟨2027, 1, 1⟩ = .jahre 2 ∧
     einfachAbstand { musterGasheizung with bhkw := true } ⟨2027, 1, 1⟩ = .jahre 1 ∧
     einfachAbstand musterGasheizung ⟨2021, 9, 29⟩ = .jahre 4 ∧
-    einfachAbstand musterGasheizung ⟨2021, 9, 28⟩ = .andereFassung := by decide
+    einfachAbstand musterGasheizung ⟨2021, 9, 28⟩ = .andereFassung ∧
+    einfachAbstand { musterGasheizung with einzelraumheizgeraet := true } ⟨2027, 1, 1⟩ = .offen := by decide
 
 /-- Eine Anlage unter 50 kW ist nie jährlich einfach zu überprüfen, außer sie ist ein BHKW. -/
 theorem unter_fuenfzig_nicht_jaehrlich (a : Anlage) (d : Datum) (hb : a.bhkw = false) (hw : a.nennwaermeW < 50000) :
@@ -190,8 +209,10 @@ theorem unter_fuenfzig_nicht_jaehrlich (a : Anlage) (d : Datum) (hb : a.bhkw = f
   unfold einfachAbstand
   split
   · simp
-  · cases hg : a.gasfeuerung <;> simp [hb]
-    split <;> omega
+  · split
+    · simp
+    · cases hg : a.gasfeuerung <;> simp [hb]
+      split <;> omega
 
 example : einfachAbstand musterGasheizung ⟨2027, 1, 1⟩ ≠ .jahre 1 := unter_fuenfzig_nicht_jaehrlich musterGasheizung _ rfl (by decide)
 
@@ -252,7 +273,9 @@ theorem umfassend_fenster :
     fensterUmfassend ⟨2027, 6, 15⟩ ⟨2027, 9, 15⟩ = .offen ∧
     fensterUmfassend ⟨2027, 6, 15⟩ ⟨2027, 9, 16⟩ = .nein ∧
     fensterUmfassend ⟨2021, 9, 28⟩ ⟨2021, 9, 28⟩ = .offen ∧
-    fensterUmfassend ⟨2027, 4, 30⟩ ⟨2027, 1, 30⟩ = .offen := by decide +kernel
+    fensterUmfassend ⟨2027, 4, 30⟩ ⟨2027, 1, 30⟩ = .offen ∧
+    fensterUmfassend ⟨2027, 4, 30⟩ ⟨2027, 7, 31⟩ = .offen ∧
+    fensterUmfassend ⟨2027, 2, 28⟩ ⟨2027, 5, 31⟩ = .offen := by decide +kernel
 
 /-- § 36a: Baujahr 2012, 80 kW: Inspektion 2027 (15 Jahre), nicht 2028; über 290 kW alle drei Jahre; genau 70 kW ist nicht erfasst. -/
 theorem inspektionsjahr_grenzen :
