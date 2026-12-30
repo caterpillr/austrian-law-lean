@@ -1244,7 +1244,6 @@
 | [`Betraege/EKHG.lean`](AustrianLawLean/Betraege/EKHG.lean) | Übersichtsseite Beträge: Höchstbeträge nach §§ 15, 16 EKHG | `zeileHoechstbetraege` |
 | [`Betraege/EStG.lean`](AustrianLawLean/Betraege/EStG.lean) | Übersichtsseite Beträge: Aktivitätsfreibetrag (§ 105a Abs 4 EStG) | `zeileAktivitaetsfreibetrag` |
 | [`Betraege/EUVollstrAHG.lean`](AustrianLawLean/Betraege/EUVollstrAHG.lean) | Übersichtsseite Beträge: Schwelle der Vollstreckungsamtshilfe in der EU (§ 15 Abs 3 EU-VollstrAHG) | `zeileAmtshilfeSchwelle` |
-| [`Betraege/FGasG.lean`](AustrianLawLean/Betraege/FGasG.lean) | Übersichtsseite Beträge: Geldstrafe nach § 7 Abs 1 Fluorierte Treibhausgase-Gesetz 2009 | `zeileFGasStrafe` |
 | [`Betraege/GebAG.lean`](AustrianLawLean/Betraege/GebAG.lean) | Übersichtsseite Beträge: Dolmetschgebühr je halbe Stunde (§ 54 Abs 1 Z 2 GebAG), Gebühr für die elektronische Übermittlung (§ 31 Abs 1a) | `zeileDolmetschen`, `zeileUebermittlung` |
 | [`Betraege/IGL2027.lean`](AustrianLawLean/Betraege/IGL2027.lean) | Übersichtsseite Beträge: Geldstrafe, Organmandat und vorläufige Sicherheit nach IG-L | `zeileIglStrafen` |
 | [`Betraege/IngG.lean`](AustrianLawLean/Betraege/IngG.lean) | Übersichtsseite Beträge: Strafrahmen für das Führen der Bezeichnung Ingenieur ohne Berechtigung (§ 12 IngG 2017) | `zeileIngTitel` |
@@ -1256,7 +1255,6 @@
 | [`Betraege/PatientenEntschaedigung.lean`](AustrianLawLean/Betraege/PatientenEntschaedigung.lean) | Übersichtsseite Beträge: Grenzen der Patientenentschädigung in Niederösterreich, Vorarlberg und im Burgenland | `zeileEntschaedigungNoe`, `betraege_entschaedigung_grenzen` |
 | [`Betraege/PHG.lean`](AustrianLawLean/Betraege/PHG.lean) | Übersichtsseite Beträge: Selbstbehalt bei Sachschäden nach § 2 PHG | `zeileSelbstbehalt` |
 | [`Betraege/RPflG.lean`](AustrianLawLean/Betraege/RPflG.lean) | Übersichtsseite Beträge: Wertgrenzen der Richterzuständigkeit (§§ 18, 19 RPflG) | `zeileVerlassenschaft`, `zeileVermoegen` |
-| [`Betraege/SprengmG.lean`](AustrianLawLean/Betraege/SprengmG.lean) | Übersichtsseite Beträge: Verwaltungsstrafe nach dem Sprengmittelgesetz 2010 (§ 44 Abs 1a) | `zeileSprengmittelStrafe` |
 | [`Betraege/StEG.lean`](AustrianLawLean/Betraege/StEG.lean) | Übersichtsseite Beträge: Haftentschädigung je Tag nach § 5 Abs 2 StEG | `zeileHafttag` |
 | [`Betraege/TirSBBG.lean`](AustrianLawLean/Betraege/TirSBBG.lean) | Übersichtsseite Beträge: Tirol, Berufsbezeichnung ohne Berechtigung (§ 59 Abs 1 Tiroler SBBG) | `zeileSozialbezeichnungTirol` |
 | [`Betraege/Uebersicht.lean`](AustrianLawLean/Betraege/Uebersicht.lean) | Jahreswerte 2026 und 2027 aus den Fachmodulen (ASVG, BPGG, EStG, EO, FLAG, KBGG, GebG, BStMG, ORF) | `zeileHoechstbeitragsgrundlage`, `zeileRichtsatzAlleinstehend`, `zeileExistenzminimumOhneSonderzahlung` |
@@ -2239,7 +2237,6 @@
 | [`FernsehExklG/Exklusivrechte.lean`](AustrianLawLean/FernsehExklG/Exklusivrechte.lean) | §§ 1, 3, 4, 5 und 8 FernsehExklG | `reichweite_monoton`, `istNochZeitversetzt`, `kurzberichtObergrenze`, `bereitstellungFrist`, `paragraph3Anwendbar`, `geldstrafeImRahmen`, `zweiVoraussetzungenErfuellt` |
 | [`FeZG/Zuschuss.lean`](AustrianLawLean/FeZG/Zuschuss.lean) | § 3 Abs 1 und 2, § 5, § 10 Abs 2, § 13 FeZG, Verwaltungsgerichtshof 2. 9. 2026 (Richtsatz) | `doppelbezug_schliesst_aus`, `befristung_hoechstens_fuenf_jahre` |
 | [`FeZGV/Hoehe.lean`](AustrianLawLean/FeZGV/Hoehe.lean) | §§ 1 und 2 FeZGV, § 10 Abs 2 FeZG | `deckel_ueberschritten_ab`, `abgeltung_linear` |
-| [`FGasG/Strafen.lean`](AustrianLawLean/FGasG/Strafen.lean) | §§ 6b, 7 Fluorierte Treibhausgase-Gesetz 2009 (Strafrahmen, Verkaufsverbot) | `strafrahmen`, `verkaufsverbot` |
 | [`FHG/Abschluss.lean`](AustrianLawLean/FHG/Abschluss.lean) | § 3 Abs 2 Z 6, §§ 17, 19 FHG: Abschlussvoraussetzungen, Noten, Sperre der Masterarbeit | `ohne_approbation_nein`, `sperre_grenze`, `sperre_stattgeben_gdw`, `gesamtnote_monoton` |
 | [`FHG/Akkreditierung.lean`](AustrianLawLean/FHG/Akkreditierung.lean) | §§ 7, 8, 27 Abs 16 FHG: nebenberufliches Lehrpersonal, Akkreditierung (zwei plus zwei Studiengänge, Entwicklungsteam) | `nebenberuflich_grenze`, `team_doppelt_offen`, `studiengaenge_gdw`, `voraussetzung_fehlt_nein` |
 | [`FHG/Anerkennung.lean`](AustrianLawLean/FHG/Anerkennung.lean) | § 12 FHG, § 78 UG: Anerkennung bis 60, 60 und insgesamt 90 ECTS | `hoechstausmass_summe`, `gesamt_hoechstens_90`, `postsekundaer_zaehlt_nicht`, `pflicht_monoton` |
@@ -4914,7 +4911,6 @@
 | [`SPG/VorbeugenderSchutz.lean`](AustrianLawLean/SPG/VorbeugenderSchutz.lean) | §§ 22, 26 SPG, VwGH Ra 2016/01/0008 | `spg_besonderer_schutz`, `spg_vorbeugen`, `spg_fallkonferenz`, `spg_warnen_und_schuetzen`, `spg_streit_schlichten` |
 | [`SPG/Wegweisung.lean`](AustrianLawLean/SPG/Wegweisung.lean) | § 38 SPG, VwGH 96/01/0596, Ra 2025/01/0173, Ra 2018/01/0402 | `spg_wegweisung_stoerung`, `spg_wegweisung_gaffer`, `spg_wegweisung_gefahr`, `spg_wegweisung_besitzer`, `spg_wegweisung_zurueckkommen`, `spg_wegweisung_verhaeltnismaessig` |
 | [`SPG/Zwang.lean`](AustrianLawLean/SPG/Zwang.lean) | § 50 SPG, VwGH 2006/01/0182, 2003/09/0040 | `spg_zwang`, `spg_zwang_androhen`, `spg_zwang_sachen` |
-| [`SprengmG/Besitz.lean`](AustrianLawLean/SprengmG/Besitz.lean) | §§ 5, 22, 24, 43, 44 Sprengmittelgesetz 2010 (Verlässlichkeit, Schein, Strafen) | `verlaesslichkeit`, `anspruchSprengmittelschein`, `gerichtlich`, `verwaltung` |
 | [`StabAbgG/Abgabe.lean`](AustrianLawLean/StabAbgG/Abgabe.lean) | §§ 1 bis 6, 9 StabAbgG (Bemessung, Tarif 2025 bis 2029 und ab 2030, Begrenzung, Mindestbeitrag, Sonderzahlung 2025 bis 2029, Fassung ab 1. 1. 2027), VwGH Ro 2025/13/0009, Ro 2023/13/0016, Ro 2024/13/0019, VfGH G64/2025 | `unter_300_mio_nichts`, `staffel_monoton`, `beide_grenzen_zusammen`, `verlust_nur_mindestbeitrag`, `fassung_2030_nie_teurer`, `fonds_nicht_abziehbar`, `sonderzahlung_ohne_begrenzung`, `sonderzahlung_laeuft_aus` |
 | [`StAGDV/Aufbewahrung.lean`](AustrianLawLean/StAGDV/Aufbewahrung.lean) | Art. 1 § 27 und § 28 StAG-DV (Aufbewahrungsfristen der Staatsanwaltschaften: 30 Jahre, vorzeitig nach 10 oder 6 Jahren; dauernd aufzubewahrende Unterlagen) | `beispiel_abs1`, `beispiel_abs3`, `beispiel_ausnahme`, `beispiel_fassung_aufbewahrung` |
 | [`StartWG/Kern.lean`](AustrianLawLean/StartWG/Kern.lean) | § 5 Abs 4 und § 13 Abs 2 StartWG | `kuendigung_grenzen`, `gebuehr_grenze` |
