@@ -1452,6 +1452,9 @@ import AustrianLawLean.DMSG.Bodenfunde
 import AustrianLawLean.DMSG.Strafen
 import AustrianLawLean.DMSG.Unterschutzstellung
 import AustrianLawLean.DMSG.Veraenderung
+import AustrianLawLean.DPMG.Fristen
+import AustrianLawLean.DPMG.Meldepflicht
+import AustrianLawLean.DPMG.Strafen
 import AustrianLawLean.Draussen.Begriffe
 import AustrianLawLean.Draussen.DiagrammBaum
 import AustrianLawLean.Draussen.Uebersicht
@@ -2397,6 +2400,7 @@ import AustrianLawLean.Fragen.Dienstleistungsscheck
 import AustrianLawLean.Fragen.Dienstnehmerhaftung
 import AustrianLawLean.Fragen.Dienstrecht
 import AustrianLawLean.Fragen.Digitales
+import AustrianLawLean.Fragen.DPMG
 import AustrianLawLean.Fragen.DraussenUebersicht
 import AustrianLawLean.Fragen.Drohnen
 import AustrianLawLean.Fragen.Eherecht
