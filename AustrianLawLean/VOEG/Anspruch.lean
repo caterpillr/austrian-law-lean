@@ -5,7 +5,8 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, Fassung vom 20. Dezember 2026, CC BY 4.0. Verkehrsopfer-Entschädigungsgesetz (VOEG), Gesetzesnummer `20005369`:
 § 10 (`NOR40088436`), § 4 (`NOR40256436`, in der Fassung des Kraftfahr-Versicherungsrechts-Änderungsgesetzes 2023, BGBl. I Nr. 129/2023, seit 23. 12. 2023;
-§ 19 Abs 6 regelt die Anwendung auf ältere Anträge). Zitate:
+§ 19 Abs 6 regelt die Anwendung auf ältere Anträge).
+Für §§ 6, 8 Abs 3 und 4 und 9 (Abfrage vom 30. Dezember 2026): § 6 (`NOR40256438`), § 8 (`NOR40190522`), § 9 (`NOR40088434`). Zitate:
 
 * **§ 4 Abs 1:** „Der Fachverband hat Entschädigung für Personen- und Sachschäden zu leisten, die im Inland durch ein nach den
   kraftfahrrechtlichen Bestimmungen versicherungspflichtiges Fahrzeug verursacht wurden, wenn 1. trotz bestehender Versicherungspflicht
@@ -373,6 +374,19 @@ example :
     fahrzeugNachParagraph6 true false false false 26 1 = true ∧ fahrzeugNachParagraph6 true false true false 30 40 = false ∧
     fahrzeugNachParagraph6 false false false true 25 20 = true ∧ paragraph8Ausgeschlossen true false = true ∧
     paragraph9 true true .ja .nein = .ja ∧ paragraph9 false true .ja .ja = .nein := by
+  decide
+
+/-- Die Grenzen des § 6 Abs 2: 25 km/h und 25 kg zählen noch nicht mit, 14 km/h auch nicht; Schienenfahrzeuge und nicht maschinell angetriebene Fahrzeuge scheiden aus. -/
+example :
+    fahrzeugNachParagraph6 true false false false 25 1 = false ∧ fahrzeugNachParagraph6 true false false false 15 26 = true ∧
+    fahrzeugNachParagraph6 true false false false 14 26 = false ∧ fahrzeugNachParagraph6 true false false false 15 25 = false ∧
+    fahrzeugNachParagraph6 true true false false 30 40 = false ∧ fahrzeugNachParagraph6 false false false false 30 40 = false := by
+  decide
+
+/-- § 8 Abs 3 und 4: drei Monate Antwortfrist, vier Wochen danach; ausgeschlossen ist, wer geklagt hat oder rechtzeitig eine Antwort bekam. -/
+example :
+    paragraph8AntwortMonate = 3 ∧ paragraph8FristWochen = 4 ∧ paragraph8Ausgeschlossen false false = false ∧
+    paragraph8Ausgeschlossen false true = true := by
   decide
 
 end AustrianLawLean.VOEG.Anspruch

@@ -121,6 +121,13 @@ def repraesentantenHaftung (juristischePerson leitendeStellung eigeneEntscheidun
     Grundlagen.Wertung.Wertung :=
   Grundlagen.Wertung.Wertung.und juristischePerson (Grundlagen.Wertung.Wertung.und leitendeStellung eigeneEntscheidung)
 
+/-- Repräsentantenhaftung nur, wenn alle drei Merkmale feststehen; fehlt eines, nicht; ist eines offen und keines verneint, offen. -/
+example :
+    repraesentantenHaftung .ja .ja .ja = .ja ∧ repraesentantenHaftung .nein .ja .ja = .nein ∧
+    repraesentantenHaftung .ja .nein .ja = .nein ∧ repraesentantenHaftung .ja .ja .nein = .nein ∧
+    repraesentantenHaftung .offen .ja .ja = .offen := by
+  decide
+
 /-- § 1313a: Wer einem anderen zu einer Leistung verpflichtet ist, haftet für das Verschulden seines
     gesetzlichen Vertreters und der Erfüllungsgehilfen wie für eigenes. `verpflichtet`: es besteht
     eine Verbindlichkeit gegenüber dem Geschädigten; `gehilfeVerschulden`: Grad des Verschuldens des
