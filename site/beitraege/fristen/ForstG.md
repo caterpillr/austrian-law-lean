@@ -1,0 +1,3 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Eine Fällungsbewilligung für den eigenen Wald ausnützen (das Land kann die Dauer bis auf 1 Jahr verkürzen; bei Verkauf oder Schenkung des Waldes erlischt sie früher) | 5 Jahre | Eintritt der Rechtskraft | rückt nicht | Die Bewilligung gilt nicht mehr | [§ 92 ForstG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40029343/NOR40029343.html) · [Modell](AustrianLawLean/ForstG/Faellung.lean) |
+| Eine bei der Forstbehörde angemeldete Rodung bis 1 000 m² durchführen | 1 Jahr | Einlangen Ihres Ansuchens | nicht sicher, früher handeln | Die Anmeldung erlischt | [§ 17a ForstG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40152118/NOR40152118.html) · [Modell](AustrianLawLean/ForstG/Rodungsanmeldung.lean) |

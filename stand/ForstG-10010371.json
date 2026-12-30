@@ -174,9 +174,148 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/ForstG/Faellung.lean",
         "AustrianLawLean/ForstG/Wiederbewaldung.lean"
       ],
-      "notiz": "nur Abs 1 lit a zitiert"
+      "notiz": "nur Abs 1 lit a zitiert",
+      "historisch": [
+        "NOR12132216"
+      ]
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR40029340",
+      "hash": "sha256:8b8e29d7cc5823ca1ac8fb26f239af5788ab152703edaf00cd45130a8b31cdff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ForstG/Faellung.lean"
+      ],
+      "historisch": [
+        "NOR12132212"
+      ]
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR12132217",
+      "hash": "sha256:8093bc71a4cae998e65eb0c32e8978836dcba7a1eca971856f41621539cf74c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ForstG/Faellung.lean"
+      ]
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "NOR12132222",
+      "hash": "sha256:47062f552fe8e20888d2a83cfadcf7f20d300f54fd5a40fd87a3b3f1547c22cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ForstG/Faellung.lean"
+      ]
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "NOR40029343",
+      "hash": "sha256:f6b8f089eeb0ad9b54e1cd795d86fe27b03aacd76edd218460b165078c151adf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ForstG/Faellung.lean"
+      ],
+      "historisch": [
+        "NOR12132223"
+      ]
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40152116",
+      "hash": "sha256:67199955f1e064b6df8d3ff18940dbfca7626966295fe727b0a3a9b74c7a98ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ForstG/Teilung.lean"
+      ]
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "15a",
+      "dokumentnummer": "NOR40152117",
+      "hash": "sha256:1dfdc68fc0f60dddcd4a267b195eceee837c92f6b8fb089b557a2b1111eb48e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ForstG/Teilung.lean"
+      ]
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40256552",
+      "hash": "sha256:3183e19abbe144495e0a7e1d5e7b8f6b355c1ee6251b5f3d485cb6d78d4236cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ForstG/Faellung.lean"
+      ],
+      "historisch": [
+        "NOR12132211",
+        "NOR40029339",
+        "NOR40152130"
+      ]
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40029311",
+      "hash": "sha256:b2850bc8d2cb9553bc5333fffd86e7b309feca4799a5a413e40d51aedae99fee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ForstG/Deckungsschutz.lean"
+      ],
+      "historisch": [
+        "NOR12132143"
+      ]
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "17a",
+      "dokumentnummer": "NOR40152118",
+      "hash": "sha256:442c62fe5616dfbcfb095e1664f51e4031ab5da07d1f01f38d85e5c8203e2677",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ForstG/Rodungsanmeldung.lean"
+      ],
+      "historisch": [
+        "NOR40029314",
+        "NOR40044343"
+      ]
     }
   ],
   "judikatur": [

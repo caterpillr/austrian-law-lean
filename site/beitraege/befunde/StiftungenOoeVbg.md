@@ -1,0 +1,2 @@
+## Neu, noch nicht eingeordnet
+- **Stiftungsfristen in Oberösterreich und Vorarlberg.** Der Stiftungskurator hat in Oberösterreich sechs Monate (§ 6 Abs 4 Z 3), in Vorarlberg drei Monate (§ 8 Abs 2 lit b); die Bekanntgabe weiterer Organbestellungen ist in beiden Ländern binnen zwei Wochen fällig (§ 10 Abs 4 OÖ, § 9 Abs 4 Vbg). Die Dauer der Umwandlung in einen Fonds ist in Oberösterreich nach dem Wortlaut „mindestens 15 bis 20 Jahre“ und nicht eindeutig; Vorarlberg verlangt zehn Jahre.

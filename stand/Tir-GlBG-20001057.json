@@ -48,7 +48,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
-        "AustrianLawLean/TirGlBG/Entschaedigung.lean"
+        "AustrianLawLean/TirGlBG/Entschaedigung.lean",
+        "AustrianLawLean/TirGlBG/Verfahren.lean"
       ],
       "historisch": [
         "LTI40054473"
@@ -96,7 +97,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
-        "AustrianLawLean/TirGlBG/Entschaedigung.lean"
+        "AustrianLawLean/TirGlBG/Entschaedigung.lean",
+        "AustrianLawLean/TirGlBG/Verfahren.lean"
+      ],
+      "historisch": [
+        "LTI40054506"
       ]
     },
     {
@@ -152,9 +157,114 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
-        "AustrianLawLean/TirGlBG/Entschaedigung.lean"
+        "AustrianLawLean/TirGlBG/Entschaedigung.lean",
+        "AustrianLawLean/TirGlBG/Verfahren.lean"
       ],
       "notiz": "nur Inkrafttreten genannt"
+    },
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "11b",
+      "dokumentnummer": "LTI40056159",
+      "hash": "sha256:c6b2f0d1b878805b89c8cde52dab49a499e58f6fe369b1a7f11405d5cd25ce88",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirGlBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "11c",
+      "dokumentnummer": "LTI40056160",
+      "hash": "sha256:cc5d88206e6f7cd4e94fdf71b2fe11615ef8cc753927aa80161e52e935bd6d8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirGlBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LTI40054466",
+      "hash": "sha256:ecc233b9e0214ebe9b0086ee2e43062ac0aae5d106fdf65c13fded90ca547ee0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirGlBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LTI40054467",
+      "hash": "sha256:a0b5e5fafdf69523dea2527d58b1189498307ebafd6c8a63f1a5b865dd1e9436",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirGlBG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LTI40056137",
+      "hash": "sha256:424732905f96a7c5d7f1c77013ede1cd5f79fea320aee5b398968a1648d1ba65",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirGlBG/Verfahren.lean"
+      ],
+      "historisch": [
+        "LTI40054492"
+      ]
+    },
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LTI40056141",
+      "hash": "sha256:e0d6722dd7139ada7ad0f2a549381e49d05c43d4704b01b33199cfaf881b255c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirGlBG/Verfahren.lean"
+      ],
+      "historisch": [
+        "LTI40054496"
+      ]
+    },
+    {
+      "kurz": "Tir. GlBG",
+      "gesetzesnummer": "20001057",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "LTI40054526",
+      "hash": "sha256:025bbc9c185632b35b24bc5cb55a3fdb51c2718d6f470ba406fd52673cb7a327",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/LandesWebzugang.lean"
+      ]
     }
   ]
 }
