@@ -1264,6 +1264,8 @@ import AustrianLawLean.BgldFLG.Wirkungen
 import AustrianLawLean.BgldFwG.Kosten
 import AustrianLawLean.BgldFwG.Mitglieder
 import AustrianLawLean.BgldGBezG.Bezuege
+import AustrianLawLean.BgldGBezG.Nebenansprueche
+import AustrianLawLean.BgldGBezG.Pension
 import AustrianLawLean.BgldGemVerbG.Organe
 import AustrianLawLean.BgldGlBG.Entschaedigung
 import AustrianLawLean.BgldGlBG.Verfahren

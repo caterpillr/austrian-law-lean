@@ -1259,6 +1259,8 @@
 | [`BgldFwG/Kosten.lean`](AustrianLawLean/BgldFwG/Kosten.lean) | §§ 64, 65, 82 Bgld. FwG 2019 | `antrag_feiertag_offen`, `antrag_fristen_grenzen` |
 | [`BgldFwG/Mitglieder.lean`](AustrianLawLean/BgldFwG/Mitglieder.lean) | §§ 24, 41, 68, 69, 89 Bgld. FwG 2019 | `aufnahme_verurteilung_schlaegt_offen`, `kein_regelwahljahr_schaltjahr`, `periodenende_lesarten` |
 | [`BgldGBezG/Bezuege.lean`](AustrianLawLean/BgldGBezG/Bezuege.lean) | §§ 4, 6–8, 10, 11, 17, 22 Bgld. GBezG | `buergermeisterProzentBgo_monoton` |
+| [`BgldGBezG/Nebenansprueche.lean`](AustrianLawLean/BgldGBezG/Nebenansprueche.lean) | §§ 3, 5, 9, 12–16, 18–21, 24, 25a–25c Bgld. GBezG | `zuschlag_erhoeht_gdw`, `dreissigTage_voll` |
+| [`BgldGBezG/Pension.lean`](AustrianLawLean/BgldGBezG/Pension.lean) | §§ 26, 27, 29, 35 Bgld. GBezG | `beitragssatz_nicht_steigend`, `vorsorge_summe` |
 | [`BgldGemVerbG/Organe.lean`](AustrianLawLean/BgldGemVerbG/Organe.lean) | §§ 1 Abs 3, 8, 9, 22 Bgld. Gemeindeverbandsgesetz: Mindestbesetzung der Verbandsversammlung, Wahlfristen, Beschwerdefrist | `beschwerdeFrist`, `versammlungMindestbesetzung` |
 | [`BgldGlBG/Entschaedigung.lean`](AustrianLawLean/BgldGlBG/Entschaedigung.lean) | § 22 Abs 2, § 30 Abs 3, § 32 Abs 1 bis 9, § 33 und § 40 Bgld. GADG, § 39 Abs 2 und 4 | `fristFuer`, `mindestEntschaedigung`, `ersatzBewerbung`, `beweisfolgeEntgelt` |
 | [`BgldGlBG/Verfahren.lean`](AustrianLawLean/BgldGlBG/Verfahren.lean) | §§ 14, 15, 26, 27, 32 Abs 2 und 6 bis 9, 50, 67 Abs 9 Bgld. GADG | `aufstiegErsatzBgld`, `antragKommissionBgld`, `beamtenRechtzeitigBgld`, `berichtPflichtBgld` |
