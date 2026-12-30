@@ -29,7 +29,7 @@ Zitate (wörtlich):
 2. **Drei Jahre (§ 35 Abs 9)**: Am Tag, an dem drei Jahre seit der Tat vollendet sind, sind noch nicht ‚mehr als drei Jahre‘
    verstrichen; ab dem Folgetag sind sie es (Lesart, 29. Februar: Klemmregel). Ein Ende am Wochenende wird nicht verschoben
    (keine fristgebundene Handlung einer Partei, der Text ordnet nichts an).
-3. **Stichtag**: Bei § 37 ist `tatzeit` der Tag der Tat (§ 1 Abs 1 VStG), bei § 35 Abs 9 der Tag, an dem verhängt oder vollstreckt
+3. **Stichtag**: Bei § 37 ist `stichtag` der Tag der Tat (§ 1 Abs 1 VStG), bei § 35 Abs 9 der Tag, an dem verhängt oder vollstreckt
    werden soll. Für Handlungstage vor dem 1. Jänner 2024 gibt das Modell kein Urteil: Dreijahresfristen, die durch das Frühjahr
    2020 laufen, können verlängert sein; ab 2024 sind sie in jedem Fall abgelaufen oder begannen danach.
 
@@ -53,7 +53,7 @@ ausgewertet. Zu § 35 nennt die Liste keine.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 35, 37 Tiroler Bergsportführergesetz | `anbieten_gleich_ausueben`, `disziplin_verjaehrt_ab_tag_nach_drei_jahren`
+-- Modultabelle: §§ 35, 37 Tiroler Bergsportführergesetz | `tirbsfg_anbieten_gleich_ausueben`, `disziplin_verjaehrt_nach_drei_jahren`
 
 namespace AustrianLawLean.TirBSFG.Strafen
 
@@ -76,8 +76,8 @@ inductive Tatbestand where
   deriving DecidableEq, Repr
 
 /-- § 37 Abs 1 lit a: `a` ist das Ergebnis von `Befugnis.ausuebung`; `ausgeuebt` oder `angeboten` sind die Tathandlungen. -/
-def tatbestandA (tatzeit : Datum) (a : Befugnis.Ausuebung) (ausgeuebt angeboten : Bool) : Tatbestand :=
-  if tatzeit.lt strafAb then .nichtGeregelt
+def tatbestandA (stichtag : Datum) (a : Befugnis.Ausuebung) (ausgeuebt angeboten : Bool) : Tatbestand :=
+  if stichtag.lt strafAb then .nichtGeregelt
   else if !(ausgeuebt || angeboten) then .nichtErfuellt
   else match a with
     | .ausgeschlossen => .erfuellt
@@ -85,18 +85,18 @@ def tatbestandA (tatzeit : Datum) (a : Befugnis.Ausuebung) (ausgeuebt angeboten 
     | .offen => .offen
 
 /-- § 37 Abs 2: Zulässige Geldstrafe für eine Übertretung nach Abs 1 (`none`: vor dem 3. Juli 2021). -/
-def geldstrafeZulaessig (tatzeit : Datum) (cent : Nat) : Option Bool :=
-  if tatzeit.lt strafAb then none else some (decide (cent ≤ hoechststrafeCent))
+def geldstrafeZulaessig (stichtag : Datum) (cent : Nat) : Option Bool :=
+  if stichtag.lt strafAb then none else some (decide (cent ≤ hoechststrafeCent))
 
 /-- Das Anbieten wird wie die Ausübung behandelt. -/
-theorem anbieten_gleich_ausueben (s : Datum) (a : Befugnis.Ausuebung) :
+theorem tirbsfg_anbieten_gleich_ausueben (s : Datum) (a : Befugnis.Ausuebung) :
     tatbestandA s a false true = tatbestandA s a true false := by
   simp [tatbestandA]
 
 example : tatbestandA ⟨2026, 3, 1⟩ .ausgeschlossen false true = .erfuellt := by decide
 
 /-- Die Höchststrafe ist eingeschlossen, ein Cent mehr nicht. -/
-theorem strafe_grenze :
+theorem tirbsfg_strafe_grenze :
     geldstrafeZulaessig ⟨2026, 1, 1⟩ 300000 = some true ∧ geldstrafeZulaessig ⟨2026, 1, 1⟩ 300001 = some false := by
   decide
 
@@ -132,30 +132,37 @@ seit der Tat vollendet sind. -/
 def nichtVerjaehrt (tat handlungstag : Datum) : Bool :=
   handlungstag.le (tat.plusJahre 3)
 
-/-- § 35 Abs 1, 6 und 9: Ist die Strafe zulässig? `verstoss` ist die Feststellung eines Verhaltens nach Abs 1
+/-- § 35 Abs 1, 6 und 9: Stehen die geprüften Voraussetzungen der Strafe nicht entgegen? `mitglied`: Mitglied des Verbands
+(Abs 1); `verhandelt`: das Erkenntnis beruht auf einer mündlichen Verhandlung (Abs 9 Satz 2). `verstoss` ist die Feststellung eines Verhaltens nach Abs 1
 (Ansehen des Standes oder Pflichten gegenüber dem Verband). `none`: vor der Fassung. -/
-def disziplinarZulaessig (tat handlungstag : Datum) (verstoss : Bool) (s : Disziplinarstrafe) : Option Bool :=
+def disziplinarZulaessig (tat handlungstag : Datum) (mitglied verstoss verhandelt : Bool) (s : Disziplinarstrafe) :
+    Option Bool :=
   if handlungstag.lt disziplinarAb then none
   else
     let hoehe : Bool := match s with
       | .geldstrafe c => decide (c ≤ disziplinarHoechstCent)
       | _ => true
-    some (verstoss && hoehe && tat.le handlungstag && nichtVerjaehrt tat handlungstag)
+    some (mitglied && verstoss && verhandelt && hoehe && tat.le handlungstag && nichtVerjaehrt tat handlungstag)
 
-/-- § 35 Abs 9, Grenze: am Jahrestag noch, am Folgetag nicht mehr, ohne Rücksicht auf die Art der Strafe. -/
-theorem disziplin_verjaehrt_ab_tag_nach_drei_jahren (s : Disziplinarstrafe) :
-    disziplinarZulaessig ⟨2023, 6, 15⟩ ⟨2026, 6, 16⟩ true s = some false := by
-  have h : nichtVerjaehrt ⟨2023, 6, 15⟩ ⟨2026, 6, 16⟩ = false := by decide
-  have h' : Datum.lt ⟨2026, 6, 16⟩ disziplinarAb = false := by decide
-  cases s <;> simp [disziplinarZulaessig, h, h']
+/-- § 35 Abs 9: Liegt der Handlungstag nach dem Jahrestag (drei Jahre nach der Tat), ist jede Strafe unzulässig. -/
+theorem disziplin_verjaehrt_nach_drei_jahren (tat h : Datum) (m v e : Bool) (s : Disziplinarstrafe)
+    (hf : h.lt disziplinarAb = false) (hv : nichtVerjaehrt tat h = false) :
+    disziplinarZulaessig tat h m v e s = some false := by
+  simp [disziplinarZulaessig, hf, hv]
 
-/-- Am Jahrestag ist der Ausschluss noch zulässig, die Geldstrafe bis einschließlich 1 000 Euro. -/
+example : disziplinarZulaessig ⟨2023, 6, 15⟩ ⟨2026, 6, 16⟩ true true true .verweis = some false :=
+  disziplin_verjaehrt_nach_drei_jahren _ _ _ _ _ _ (by decide) (by decide)
+
+/-- Am Jahrestag ist der Ausschluss noch zulässig, die Geldstrafe bis einschließlich 1 000 Euro; ohne Mitgliedschaft oder
+Verhandlung nicht. -/
 theorem disziplin_grenzen :
-    disziplinarZulaessig ⟨2023, 6, 15⟩ ⟨2026, 6, 15⟩ true .ausschluss = some true
-    ∧ disziplinarZulaessig ⟨2025, 6, 15⟩ ⟨2026, 6, 15⟩ true (.geldstrafe 100000) = some true
-    ∧ disziplinarZulaessig ⟨2025, 6, 15⟩ ⟨2026, 6, 15⟩ true (.geldstrafe 100001) = some false
-    ∧ disziplinarZulaessig ⟨2025, 6, 15⟩ ⟨2026, 6, 15⟩ false .verweis = some false
-    ∧ disziplinarZulaessig ⟨2023, 6, 15⟩ ⟨2023, 12, 31⟩ true .verweis = none := by
+    disziplinarZulaessig ⟨2023, 6, 15⟩ ⟨2026, 6, 15⟩ true true true .ausschluss = some true
+    ∧ disziplinarZulaessig ⟨2025, 6, 15⟩ ⟨2026, 6, 15⟩ true true true (.geldstrafe 100000) = some true
+    ∧ disziplinarZulaessig ⟨2025, 6, 15⟩ ⟨2026, 6, 15⟩ true true true (.geldstrafe 100001) = some false
+    ∧ disziplinarZulaessig ⟨2025, 6, 15⟩ ⟨2026, 6, 15⟩ true false true .verweis = some false
+    ∧ disziplinarZulaessig ⟨2025, 6, 15⟩ ⟨2026, 6, 15⟩ false true true .verweis = some false
+    ∧ disziplinarZulaessig ⟨2025, 6, 15⟩ ⟨2026, 6, 15⟩ true true false .verweis = some false
+    ∧ disziplinarZulaessig ⟨2023, 6, 15⟩ ⟨2023, 12, 31⟩ true true true .verweis = none := by
   decide
 
 end AustrianLawLean.TirBSFG.Strafen

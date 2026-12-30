@@ -58,7 +58,7 @@ theorem frage_schlucht_66 : pflicht .schluchtenfuehrer ⟨1960, 1, 1⟩ ⟨2026,
 
 /-- **Frage:** Sie führen als Bergwanderführer in Tirol im Winter eine Gruppe über einen Gletscher abseits der geöffneten
 Winterwanderwege. Ist das von Ihrer Befugnis gedeckt?
-**Antwort:** Nein. Auf Gletschern dürfen im Winter nur vom Wegehalter geöffnete Winterwanderwege begangen werden
+**Antwort:** Nein. Auf Gletschern nennt das Gesetz im Winter nur vom Wegehalter geöffnete Winterwanderwege
 (§ 15 Abs 1 Tiroler Bergsportführergesetz). -/
 theorem frage_winter_gletscher : bergwandern ⟨2027, 1, 15⟩ .winter (.gletscher false) .ja = .nichtErfasst := by
   decide
@@ -67,7 +67,7 @@ theorem frage_winter_gletscher : bergwandern ⟨2027, 1, 15⟩ .winter (.gletsch
 Sie dafür die Befugnis als Sportkletterlehrer?
 **Antwort:** Nein. Für das Führen und Begleiten an solchen Wänden mit automatischer Sicherung ist keine Befugnis nötig; das
 Unterweisen ist davon nicht erfasst (§ 25a Abs 5 Tiroler Bergsportführergesetz). -/
-theorem frage_sicherungsautomat : befugnisNachAbs5Noetig .fuehrenBegleiten (.kuenstlicheKletterwand true) = false := by
+theorem frage_sicherungsautomat : befugnisNachAbs5Noetig ⟨2027, 1, 1⟩ .fuehrenBegleiten (.kuenstlicheKletterwand true) = some false := by
   decide
 
 /-- **Frage:** Sie bieten in Tirol ohne Befugnis geführte Schitouren gegen Entgelt an, haben aber noch keine durchgeführt. Kann
@@ -81,7 +81,7 @@ theorem frage_nur_angeboten : tatbestandA ⟨2026, 3, 1⟩ .ausgeschlossen false
 eine Disziplinarstrafe verhängt werden?
 **Antwort:** Nein. Mehr als drei Jahre nach der Tat darf keine Disziplinarstrafe mehr verhängt werden (§ 35 Abs 9 Tiroler
 Bergsportführergesetz). -/
-theorem frage_disziplin_verjaehrt : disziplinarZulaessig ⟨2023, 1, 1⟩ ⟨2027, 1, 1⟩ true .ausschluss = some false := by
+theorem frage_disziplin_verjaehrt : disziplinarZulaessig ⟨2023, 1, 1⟩ ⟨2027, 1, 1⟩ true true true .ausschluss = some false := by
   decide
 
 end AustrianLawLean.Fragen.TirBSFG

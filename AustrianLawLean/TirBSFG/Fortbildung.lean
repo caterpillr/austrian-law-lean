@@ -33,7 +33,8 @@ Zitate (wörtlich):
 
 1. **Vier Jahre (§§ 13, 25, 25j)**: Der Text sagt nur ‚alle vier Jahre‘, nicht, wann die Reihe beginnt. Lesart: ab der letzten
    Teilnahme (Eingabe `letzte`); bis einschließlich zum Tag, an dem vier Jahre vollendet sind, ist die Pflicht erfüllt, danach nicht.
-   Ohne eine frühere Teilnahme ist der Beginn unbekannt (`offen`). Gegenlesarten (Reihe ab Prüfung oder ab Verleihung, oder
+   Ohne eine frühere Teilnahme ist der Beginn unbekannt (`offen`). `letzte` ist die letzte zählende Teilnahme: an der eigenen oder
+   an einer ersetzenden Veranstaltung (§§ 13 Abs 5, 25 Abs 4, 25j Abs 5). Gegenlesarten (Reihe ab Prüfung oder ab Verleihung, oder
    Teilnahme an jeder Veranstaltungsperiode) sind nicht ausgeschlossen. Ein Fristende an einem Samstag, Sonntag oder Feiertag wird
    nicht verschoben (Lesart: Zeitraum ohne Handlung an einem bestimmten Tag).
 2. **Verhinderung (§§ 13, 25, 25j Abs 2)**: Ob ein triftiger Grund vorliegt, ist eine Wertung. Liegt er vor, ist an der nächsten
@@ -83,26 +84,6 @@ inductive Beruf where
   | sportkletterlehrer
   | sportkletteranwaerter
   deriving DecidableEq, Repr
-
-/-- Art der besuchten Fortbildungsveranstaltung. -/
-inductive Veranstaltung where
-  | bergUndSchifuehrer
-  | schluchtenfuehrer
-  | sportkletterlehrer
-  deriving DecidableEq, Repr
-
-/-- §§ 13 Abs 5, 25 Abs 4, 25j Abs 5: Die Veranstaltung zählt für den Beruf, weil es die eigene ist oder eine ersetzende.
-Für Bergwanderführer nennt das Gesetz keine Fortbildungspflicht (`none`). -/
-def zaehlt : Beruf → Veranstaltung → Option Bool
-  | .bergwanderfuehrer, _ => none
-  | _, _ => some true
-
-/-- Für jeden Beruf mit Fortbildungspflicht zählt jede der drei Veranstaltungsarten. -/
-theorem ersatz_allgemein (b : Beruf) (v : Veranstaltung) (h : b ≠ .bergwanderfuehrer) : zaehlt b v = some true := by
-  cases b <;> cases v <;> first | rfl | exact absurd rfl h
-
-example : zaehlt .sportkletteranwaerter .schluchtenfuehrer = some true :=
-  ersatz_allgemein _ _ (by decide)
 
 /-- Ergebnis der Prüfung der Fortbildungspflicht an einem Stichtag. -/
 inductive Pflicht where
@@ -181,7 +162,7 @@ theorem ab65_je_beruf :
   decide
 
 /-- Vier-Jahres-Grenze: am Jahrestag noch erfüllt, einen Tag später bei fehlendem Hinderungsgrund versäumt. -/
-theorem vier_jahre_grenze :
+theorem tirbsfg_vier_jahre_grenze :
     pflicht .bergUndSchifuehrer ⟨1980, 1, 1⟩ ⟨2026, 6, 15⟩ (some ⟨2022, 6, 15⟩) .nein = .erfuellt
     ∧ pflicht .bergUndSchifuehrer ⟨1980, 1, 1⟩ ⟨2026, 6, 16⟩ (some ⟨2022, 6, 15⟩) .nein = .versaeumt
     ∧ pflicht .bergUndSchifuehrer ⟨1980, 1, 1⟩ ⟨2026, 6, 16⟩ (some ⟨2022, 6, 15⟩) .ja = .naechsteVeranstaltung
@@ -189,7 +170,7 @@ theorem vier_jahre_grenze :
   decide
 
 /-- Fassungsgrenzen: Bergführer ab 3. Juli 2021, Schluchtenführer schon ab 30. Juli 2020. -/
-theorem fassung_grenze :
+theorem tirbsfg_fassung_grenze :
     pflicht .bergUndSchifuehrer ⟨1980, 1, 1⟩ ⟨2021, 7, 2⟩ (some ⟨2020, 1, 1⟩) .nein = .nichtGeregelt
     ∧ pflicht .bergUndSchifuehrer ⟨1980, 1, 1⟩ ⟨2021, 7, 3⟩ (some ⟨2020, 1, 1⟩) .nein = .erfuellt
     ∧ pflicht .schluchtenfuehrer ⟨1980, 1, 1⟩ ⟨2020, 7, 29⟩ (some ⟨2020, 1, 1⟩) .nein = .nichtGeregelt
@@ -207,7 +188,7 @@ example : pflicht .bergUndSchifuehrer ⟨1950, 1, 1⟩ ⟨2026, 1, 1⟩ none .of
   befreit_schlaegt_alles _ _ _ _ (by decide) (by decide)
 
 /-- Ohne frühere Teilnahme bleibt es offen; Bergwanderführer haben keine genannte Pflicht. -/
-theorem ohne_teilnahme :
+theorem tirbsfg_ohne_teilnahme :
     pflicht .sportkletterlehrer ⟨1990, 1, 1⟩ ⟨2026, 1, 1⟩ none .nein = .offen
     ∧ pflicht .bergwanderfuehrer ⟨1990, 1, 1⟩ ⟨2026, 1, 1⟩ (some ⟨2000, 1, 1⟩) .nein = .keinePflichtGenannt := by
   decide
