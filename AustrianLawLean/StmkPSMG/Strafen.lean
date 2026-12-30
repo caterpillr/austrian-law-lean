@@ -52,7 +52,7 @@ Gesetz als Fundstelle. Es gibt also keine Entscheidung, die § 20 auslegt. Keine
   Paragraphen davor (§§ 3, 5, 6, 12, 15, 16 ff). Hier steht nur die Zuordnung zur Gruppe.
 * **Die Stufen der Strafbemessung** (§§ 19 ff VStG 1991): nicht im Gesetz; nicht modelliert.
 * **Der Versuch**: das Gesetz schweigt; nicht modelliert.
-* **Einzug und Verfall** (§ 14, § 20 Abs 1 Z 13 ff): keine Geldstrafe, nicht modelliert.
+* **Beschlagnahme und Verfall** (§§ 13, 14): keine Geldstrafe, nicht modelliert.
 * **Verfolgungsverjährung** (§ 20 Abs 2): nur benannt, nicht gerechnet.
 
 -/

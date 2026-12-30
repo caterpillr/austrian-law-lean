@@ -31,7 +31,9 @@ theorem frage_wien_stadt_chemisch :
       (⟨.sonstige, false, false, none, false⟩ : AustrianLawLean.WrPSMG.Verwendung.Fall) = .nein := rfl
 
 /-- **Frage:** Wie hoch kann in Wien die Strafe sein, wenn ich keinen gültigen Lichtbildausweis bei mir habe?
-    **Antwort:** Bis zu 1.000 Euro (§ 11 Abs 1 Z 2 lit d, § 4 Abs 3). -/
+    **Antwort:** Offen. Einen Lichtbildausweis muss ich nur mitführen, wenn meine Ausbildungsbescheinigung kein Lichtbild hat
+    (§ 4 Abs 4). Die Strafe nennt § 11 Abs 1 Z 2 lit d mit bis zu 1.000 Euro und verweist auf § 4 Abs 3; das Modell nimmt die
+    Strafe nur als Tatbestand, weil der Verweis nicht eindeutig ist. -/
 theorem frage_wien_lichtbild_strafe :
     AustrianLawLean.WrPSMG.Strafen.hoechstbetrag .lichtbild1000 = 100000 := rfl
 
@@ -53,7 +55,7 @@ theorem frage_salzburg_strafe :
     zugelassen (§ 3 Abs 1 und § 2 Z 15). -/
 theorem frage_stmk_garten_beruflich :
     AustrianLawLean.StmkPSMG.Ausbildung.erlaubt
-      (⟨false, false, none, false, .offen, false, false⟩ : AustrianLawLean.StmkPSMG.Ausbildung.Verwendung) = .nein := rfl
+      (⟨false, false, none, false, false, .offen, false, false⟩ : AustrianLawLean.StmkPSMG.Ausbildung.Verwendung) = .nein := rfl
 
 /-- **Frage:** Wie hoch kann in der Steiermark die Strafe sein, wenn ich beruflich Pflanzenschutzmittel verwende, ohne eine
     Ausbildungsbescheinigung zu besitzen?

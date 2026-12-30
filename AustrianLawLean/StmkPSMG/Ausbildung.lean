@@ -24,6 +24,9 @@ Zitate (wörtlich, geltende Fassung):
 * **§ 2 Z 15:** „Verwenderin/Verwender: jede Person, die nur für die Verwendung im Haus- und Kleingartenbereich zugelassene
   Pflanzenschutzmittel außerhalb der beruflichen Tätigkeit verwendet;“
 
+* **§ 2 Z 16 (Satz 2):** „Als berufliche Verwenderin/beruflicher Verwender gilt auch jede Person, die über eine Ausbildungsbescheinigung
+  gemäß § 6 verfügt;“
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
@@ -39,34 +42,39 @@ ausgefüllt; sie sind Eingaben des Modells.
 
 ## Lesarten
 
-* **„sofern dies nach den Ausbildungsvorschriften notwendig ist“ (§ 3 Abs 1 Z 2):** Der Satz sagt nicht, was gilt, wenn die
-  Anleitung nicht notwendig ist. Das Modell führt die Frage als Wertung (`ausbildungsNotwendig`). Ist sie `offen`, ist die
-  Ausnahme `offen`; sie ist nur `ja`, wenn der Eingabe ausdrücklich `ja` steht.
-* **Auszubildende und die Bescheinigungspflicht (§ 3 Abs 1 Z 2 und Abs 2):** Abs 2 verlangt die Bescheinigung von beruflichen
-  Verwendern; Z 2 erlaubt die Verwendung im Rahmen einer Ausbildung ohne eigene Bescheinigung. Wie beides zusammen gilt, sagt das
-  Gesetz nicht. Ein beruflich Tätiger ohne Bescheinigung, der nur die Ausnahme erfüllt, ergibt daher `offen`, nicht `nein`.
+* **„sofern dies nach den Ausbildungsvorschriften notwendig ist“ (§ 3 Abs 1 Z 2):** „dies“ kann die Anleitung und Aufsicht meinen
+  oder die Verwendung im Rahmen der Ausbildung. Beide Lesarten führen zu einer Wertung (`ausbildungsNotwendig`). Ist sie `offen`,
+  ist die Ausnahme `offen`; `ja` nur, wenn die Eingabe ausdrücklich `ja` sagt; `nein` nimmt die Ausnahme Z 2 weg.
+* **Gleichgestellte (§ 2 Z 16, Satz 2):** Wer eine Ausbildungsbescheinigung hat, gilt als beruflicher Verwender. Dann greift
+  Abs 2 mit der Bescheinigung: sie ist vorhanden, das Ergebnis ist `ja`.
+* **Auszubildende ohne Bescheinigung und die Pflicht des Abs 2:** Abs 2 verlangt die Bescheinigung von beruflichen Verwendern; Z 2
+  erlaubt die Verwendung im Rahmen einer Ausbildung ohne eigene Bescheinigung. Wie beides zusammen gilt, sagt das Gesetz nicht.
+  Ein beruflich Tätiger ohne Bescheinigung, der nur die Ausnahme Z 2 oder Z 3 erfüllt, ergibt daher `offen`, nicht `nein`.
+* **Haus- und Kleingarten-Mittel (Z 1) nur für nicht Berufliche:** Z 1 gilt nach § 2 Z 15 für die Verwendung außerhalb der
+  beruflichen Tätigkeit. Ein beruflich Tätiger ohne Bescheinigung kann sich darauf nicht berufen.
 * **Die Hilfstätigkeiten (§ 3 Abs 1 Z 3):** Die Liste lit a bis d ist abschließend im Wortlaut („nachstehenden“). Das Modell
   kennt genau diese vier.
 
 ## Befunde
 
+* **Wer eine Bescheinigung hat, verwendet als beruflicher Verwender (`erlaubt`):** Dann steht Abs 2 nicht entgegen.
 * **Die Verwendung ist nicht auf Berufliche beschränkt, wenn das Mittel für den Haus- und Kleingarten zugelassen ist
-  (`hk_ja`):** Dann steht Abs 1 nicht entgegen. Das Gesetz verlangt dafür keine Bescheinigung, weil die Person nach § 2 Z 15
-  nicht beruflich tätig ist.
-* **Beruflich ohne Bescheinigung ist kein „ja“ (`berufliche_ohne_bescheinigung_kein_ja`):** Abs 2 nennt die Bescheinigung als
-  notwendige Bedingung. Fehlt sie, und trifft keine Ausnahme zu, ist das Ergebnis `nein`.
+  (`hk_ja`):** Dann steht Abs 1 nicht entgegen, sofern die Person nicht beruflich verwendet und keine Bescheinigung hat.
+* **Ohne Bescheinigung und mit beruflicher Verwendung ist kein „ja“ (`berufliche_ohne_bescheinigung_kein_ja`):** Abs 2 nennt die
+  Bescheinigung als notwendige Bedingung. Fehlt sie, und trifft keine Ausnahme zu, ist das Ergebnis `nein`.
 * **Nicht beruflich und ohne Ausnahme: nein.** Wer nicht beruflich verwendet, nicht nur Haus- und Kleingartenmittel verwendet
   und keine Ausnahme nach Z 2 oder Z 3 hat, verstößt gegen Abs 1 (§ 20 Abs 1 Z 1).
 
 ## Nicht modelliert
 
+* **§ 1 Abs 4** (Ausnahme für jagdbare Tiere): der Geltungsbereich ist nicht modelliert; ein Fall, der dort liegt, fällt aus dem Modell.
 * **§ 3 Abs 3 bis 17** (Register, Kennzeichnung, Aufbrauchsfrist, Aufzeichnungen, Luftfahrzeuge): eigene Pflichten; sie stehen
   in den Strafen als Punkte und sind hier nicht gerechnet. Die Aufzeichnungspflicht des Abs 8 wurde mit Wirkung vom 10. 6. 2026
   geändert (§ 22b: Aufzeichnungen 2026 brauchen kein elektronisches Format).
 * **Die Ausbildungsbescheinigung selbst** (§ 6: Ausstellung, Gültigkeit, Verlängerung, Verlässlichkeit): nicht modelliert; das
   Modell nimmt den Besitz als Tatsache (`bescheinigung`).
-* **Der Begriff „berufliche Verwenderin“** (§ 2 Z 16) und „Beraterin“ (§ 2 Z 11): Das Modell nimmt die Eigenschaft als Tatsache
-  des Aufrufers (`beruflich`), die Definitionen selbst sind nicht übernommen.
+* **Die Begriffe selbst** (§ 2 Z 11 Beraterin, Z 15 und Z 16): Das Modell nimmt die Eigenschaften als Tatsachen des Aufrufers
+  (`beruflich`, `bescheinigung`) und übernimmt die Definitionen nur mit Z 16 Satz 2.
 * **Die Strafe** für jeden Verstoß: siehe `StmkPSMG.Strafen`.
 
 -/
@@ -96,6 +104,8 @@ structure Verwendung where
   hilfstaetigkeit : Option Hilfstaetigkeit
   /-- Tatsache: die anleitende Person ist berufliche Verwenderin mit Ausbildungsbescheinigung (§ 3 Abs 1 Z 2 und Z 3). -/
   anleiterMitBescheinigung : Bool
+  /-- Tatsache: die Anleitung erfolgt unter Aufsicht (§ 3 Abs 1 Z 2: „Anleitung und Aufsicht“). -/
+  aufsicht : Bool
   /-- Wertung: „sofern dies nach den Ausbildungsvorschriften notwendig ist“ (§ 3 Abs 1 Z 2, Lesart). -/
   ausbildungsNotwendig : Wertung
   /-- Tatsache: berufliche Verwenderin oder beruflicher Verwender bzw. Beraterin oder Berater (§ 3 Abs 2). -/
@@ -103,16 +113,18 @@ structure Verwendung where
   /-- Tatsache: gültige Ausbildungsbescheinigung der Person selbst (§ 3 Abs 2, § 6). -/
   bescheinigung : Bool
 
-/-- Ausnahme Z 2: Ausbildungsrahmen, Anleitung durch Bescheinigte, und die Ausbildungsvorschriften verlangen die Anleitung. -/
+/-- Ausnahme Z 2: Ausbildungsrahmen, Anleitung und Aufsicht durch Bescheinigte, und die Ausbildungsvorschriften verlangen sie. -/
 def ausnahmeZ2 (v : Verwendung) : Wertung :=
-  Wertung.und (Wertung.ofBool v.imAusbildungsrahmen) (Wertung.und (Wertung.ofBool v.anleiterMitBescheinigung) v.ausbildungsNotwendig)
+  Wertung.und (Wertung.ofBool v.imAusbildungsrahmen)
+    (Wertung.und (Wertung.ofBool v.anleiterMitBescheinigung)
+      (Wertung.und (Wertung.ofBool v.aufsicht) v.ausbildungsNotwendig))
 
 /-- Ausnahme Z 3: eine einfache Hilfstätigkeit unter Anleitung durch Bescheinigte. -/
 def ausnahmeZ3 (v : Verwendung) : Wertung :=
   Wertung.und (Wertung.ofBool v.hilfstaetigkeit.isSome) (Wertung.ofBool v.anleiterMitBescheinigung)
 
-/-- Ergebnis für Personen, die nicht beruflich verwenden und deren Mittel nicht nur für den Haus- und Kleingarten zugelassen
-    ist: nur eine der Ausnahmen Z 2 oder Z 3 macht die Verwendung zulässig. -/
+/-- Ergebnis für Personen ohne Bescheinigung, die nicht nur Haus- und Kleingartenmittel verwenden: nur eine der
+    Ausnahmen Z 2 oder Z 3 macht die Verwendung zulässig. -/
 def nichtBeruflich (v : Verwendung) : Wertung :=
   Wertung.oder (ausnahmeZ2 v) (ausnahmeZ3 v)
 
@@ -124,11 +136,11 @@ def beruflichOhneBescheinigung : Wertung → Wertung
   | .nein => .nein
 
 /-- Ob § 3 Abs 1 und 2 der Verwendung nicht entgegenstehen (Wertung: `ja` steht nicht entgegen, `nein` verboten,
-    `offen` Lesart). -/
+    `offen` Lesart). Wer eine Bescheinigung hat, gilt als beruflich (§ 2 Z 16 Satz 2). -/
 def erlaubt (v : Verwendung) : Wertung :=
-  if v.beruflich then
-    (if v.bescheinigung then .ja else beruflichOhneBescheinigung (nichtBeruflich v))
-  else if v.hausUndKleingarten then .ja
+  if v.bescheinigung = true then .ja
+  else if v.beruflich = true then beruflichOhneBescheinigung (nichtBeruflich v)
+  else if v.hausUndKleingarten = true then .ja
   else nichtBeruflich v
 
 /-- Geltungsbeginn der Bescheinigungspflicht des Abs 2 (§ 23 Abs 3: 26. November 2015). -/
@@ -138,10 +150,11 @@ def geltungsbeginn : Datum := ⟨2015, 11, 26⟩
 def erlaubtAm (stichtag : Datum) (v : Verwendung) : Option Wertung :=
   if Datum.le geltungsbeginn stichtag then some (erlaubt v) else none
 
-/-- Haus- und Kleingarten-Mittel: für nicht beruflich Verwendende steht Abs 1 nicht entgegen. -/
-theorem hk_ja (v : Verwendung) (hb : v.beruflich = false) (hk : v.hausUndKleingarten = true) :
+/-- Haus- und Kleingarten-Mittel: für eine nicht berufliche Person ohne Bescheinigung steht Abs 1 nicht entgegen. -/
+theorem hk_ja (v : Verwendung) (hb : v.beruflich = false) (hs : v.bescheinigung = false)
+    (hk : v.hausUndKleingarten = true) :
     erlaubt v = .ja := by
-  simp [erlaubt, hb, hk]
+  simp [erlaubt, hb, hs, hk]
 
 /-- Beruflich ohne Bescheinigung ist nie `ja`. -/
 theorem berufliche_ohne_bescheinigung_kein_ja (v : Verwendung) (hb : v.beruflich = true) (hs : v.bescheinigung = false) :
@@ -151,31 +164,37 @@ theorem berufliche_ohne_bescheinigung_kein_ja (v : Verwendung) (hb : v.beruflich
   generalize nichtBeruflich v = w
   cases w <;> decide
 
-/-- Vor dem 26. 11. 2015 gibt das Modell keine Antwort. -/
+/-- Am 25. 11. 2015 (Tag vor dem Geltungsbeginn) gibt das Modell keine Antwort. -/
 theorem vor_geltungsbeginn_keine_antwort (v : Verwendung) :
     erlaubtAm ⟨2015, 11, 25⟩ v = none := by
   have h : Datum.le geltungsbeginn ⟨2015, 11, 25⟩ = false := by decide
   simp [erlaubtAm, h]
 
-/-- Beispiel: Haus- und Kleingarten-Mittel, nicht beruflich: ja. -/
-example : erlaubt ⟨true, false, none, false, .offen, false, false⟩ = .ja := rfl
+/-- Beispiel: Haus- und Kleingarten-Mittel, nicht beruflich, ohne Bescheinigung: ja. -/
+example : erlaubt ⟨true, false, none, false, false, .offen, false, false⟩ = .ja := rfl
 
 /-- Beispiel: Gewerblich Spritzender mit Bescheinigung: ja. -/
-example : erlaubt ⟨false, false, none, false, .offen, true, true⟩ = .ja := rfl
+example : erlaubt ⟨false, false, none, false, false, .offen, true, true⟩ = .ja := rfl
 
 /-- Beispiel: Gewerblich Spritzender ohne Bescheinigung und ohne Ausnahme: nein. -/
-example : erlaubt ⟨false, false, none, false, .offen, true, false⟩ = .nein := rfl
+example : erlaubt ⟨false, false, none, false, false, .offen, true, false⟩ = .nein := rfl
 
-/-- Beispiel: Auszubildende unter Anleitung, Notwendigkeit noch nicht entschieden: offen. -/
-example : erlaubt ⟨false, true, none, true, .offen, false, false⟩ = .offen := rfl
+/-- Beispiel: Auszubildende unter Anleitung und Aufsicht, Notwendigkeit noch nicht entschieden: offen. -/
+example : erlaubt ⟨false, true, none, true, true, .offen, false, false⟩ = .offen := rfl
+
+/-- Beispiel: Angeleitete ohne Aufsicht, Notwendigkeit gegeben: nein (die Ausnahme Z 2 verlangt die Aufsicht). -/
+example : erlaubt ⟨false, true, none, true, false, .ja, false, false⟩ = .nein := rfl
 
 /-- Beispiel: Hilfstätigkeit Pheromonfallen unter Anleitung: ja. -/
-example : erlaubt ⟨false, false, some .pheromone, true, .offen, false, false⟩ = .ja := rfl
+example : erlaubt ⟨false, false, some .pheromone, true, false, .offen, false, false⟩ = .ja := rfl
+
+/-- Beispiel: Person mit Bescheinigung gilt als beruflich, auch ohne berufliche Tätigkeit: ja (§ 2 Z 16 Satz 2). -/
+example : erlaubt ⟨false, false, none, false, false, .offen, false, true⟩ = .ja := rfl
 
 /-- Beispiel: private Person ohne Haus- und Kleingarten-Zulassung und ohne Ausnahme: nein. -/
-example : erlaubt ⟨false, false, none, false, .offen, false, false⟩ = .nein := rfl
+example : erlaubt ⟨false, false, none, false, false, .offen, false, false⟩ = .nein := rfl
 
-/-- Beispiel: am 30. 12. 2026 gilt die Regel; am 1. 1. 2015 noch nicht modelliert. -/
-example : erlaubtAm ⟨2026, 12, 30⟩ ⟨false, false, none, false, .offen, false, false⟩ = some .nein := by decide
+/-- Beispiel: am 30. 12. 2026 gilt die Regel. -/
+example : erlaubtAm ⟨2026, 12, 30⟩ ⟨false, false, none, false, false, .offen, false, false⟩ = some .nein := by decide
 
 end AustrianLawLean.StmkPSMG.Ausbildung
