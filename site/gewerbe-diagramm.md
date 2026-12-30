@@ -2,7 +2,7 @@
 
 [← Selbstständig](selbstaendig-diagramme.md)
 
-Wer selbstständig Geld verdient, braucht oft eine Gewerbeberechtigung, auch neben einer Anstellung. Die vier Bilder folgen den §§ 1, 2, 5, 8, 13, 14, 16, 19, 39, 94, 95, 339 und 340 der Gewerbeordnung (GewO), Stand 30. Dezember 2026.
+Wer selbstständig Geld verdient, braucht oft eine Gewerbeberechtigung, auch neben einer Anstellung. Die vier Bilder folgen den §§ 1, 2, 5, 8, 13, 14, 16, 19, 39, 93, 94, 95, 339 und 340 der Gewerbeordnung (GewO), Stand 30. Dezember 2026.
 
 ## Bild 1: Ist die Tätigkeit gewerblich?
 
@@ -33,6 +33,14 @@ Wer selbstständig Geld verdient, braucht oft eine Gewerbeberechtigung, auch neb
 * Ein Gewerbe, das durch Urteil aberkannt oder wegen schwerer Verstöße oder fehlender Zuverlässigkeit entzogen wurde (§ 87 Abs 1 Z 3 und 4), oder ein Anlass zu Maßnahmen nach § 91, aber nur, soweit ein neues Gewerbe den Zweck der Entziehung vereiteln könnte. Nach einer Entziehung nach § 87 Abs 1 Z 3a oder einem Feststellungsbescheid nach § 344a gilt fünf Jahre lang ein Ausschluss ohne Nachsicht.
 
 Vergleichbare Taten im Ausland zählen auch. Von Strafen und Insolvenz kann die Behörde unter Bedingungen Nachsicht erteilen (§ 26).
+
+## Wann gelten Landwirtschaft, Nebengewerbe und Buschenschank? (§ 2 GewO)
+
+* **Land- und Forstwirtschaft** (Z 1): etwa Pflanzenbau, Tierhaltung, Jagd und Fischerei, höchstens 25 Einstellpferde bei höchstens 2 je Hektar. Zukaufen darf man nur begrenzt, meist höchstens bis 25 Prozent des Verkaufswerts eines Betriebszweigs; für Wein gelten eigene Mengen.
+* **Nebengewerbe** (Z 2): etwa überwiegend eigene Erzeugnisse verarbeiten, wenn der Betrieb landwirtschaftlich bleibt; Dienste, Fuhren und das Vermieten von Geräten für andere Höfe in der Nähe; Ausschank auf der Alm.
+* **Buschenschank** (Z 5): nur eigene Erzeugnisse (Wein, Most, Saft, Selbstgebranntes) von Wein- oder Obstgartenbesitzern, dazu kalte Speisen nach dem Brauch des Bundeslands. Warme Speisen sind nicht erlaubt.
+
+Wer diese Grenzen überschreitet, braucht meist eine Gewerbeberechtigung. Im Zweifel fragen Sie die Landwirtschaftskammer.
 
 ## Welche Gewerbe sind reglementiert?
 
@@ -139,8 +147,10 @@ Bei diesen reglementierten Gewerben prüft die Behörde zuerst Ihre Zuverlässig
 * **Fahrten mit dem Auto:** Die Beförderung von Personen (Taxi, Mietwagen) braucht eine Konzession (§ 2 Gelegenheitsverkehrs-Gesetz). Für Güter braucht es sie bei Kraftfahrzeugen über 3,5 Tonnen, im grenzüberschreitenden Verkehr schon über 2,5 Tonnen (§§ 1, 2 Güterbeförderungsgesetz), mit Ausnahmen (§ 4). Vorher bei der Wirtschaftskammer fragen.
 * **Anmelden:** bei der Bezirkshauptmannschaft oder beim Magistrat des Standorts, mit Ausweis und, wo nötig, Befähigungsbelegen. Ab der vollständigen Anmeldung zählt es, nicht ab dem ersten Schreiben. Fehlt eine Voraussetzung, stellt die Behörde das mit Bescheid fest und untersagt die Ausübung; eine Strafe wegen Arbeitens ohne Berechtigung bleibt daneben möglich (§ 340 Abs 3).
 * **Versicherung als Beilage:** Baumeister (§ 99 Abs 7 und 8) und Immobilientreuhänder (§ 117 Abs 7 und 8) müssen bei der Anmeldung eine Haftpflichtversicherung nachweisen.
-* **Befähigung fehlt:** Die Behörde kann Ihre individuelle Befähigung feststellen. Oder Sie bestellen einen gewerberechtlichen Geschäftsführer, der die Befähigung hat: Bei einem Gewerbe mit Befähigungsnachweis muss er bei Ihnen angestellt sein, mindestens mit der halben Normalarbeitszeit und voll versichert, und sich im Betrieb betätigen (§ 39 Abs 2). Ein befähigter Bekannter, der nur seinen Namen gibt, genügt nicht.
-* **Sozialversicherung und Finanzamt:** Als Gewerbetreibende sind Sie in der Regel bei der Sozialversicherung der Selbstständigen (SVS) pflichtversichert, und dem Finanzamt müssen Sie die Tätigkeit anzeigen (§ 120 der Bundesabgabenordnung). Beides ist eigene Arbeit neben der Anmeldung.
+* **Befähigung fehlt:** Die Behörde kann Ihre individuelle Befähigung feststellen. Oder Sie bestellen einen gewerberechtlichen Geschäftsführer, der die Befähigung hat: Bei einem Gewerbe mit Befähigungsnachweis muss er bei Ihnen angestellt sein, mindestens mit der halben Normalarbeitszeit und voll versichert, und sich im Betrieb betätigen (§ 39 Abs 2). Ein befähigter Bekannter, der nur seinen Namen gibt, genügt nicht. Beim Gewerbe der Rauchfangkehrer ersetzt ein Geschäftsführer die Befähigung nicht (§ 16 Abs 1).
+* **Wohnsitz:** Wer nicht in Österreich wohnt, braucht meist einen Geschäftsführer (§ 39 Abs 1). Ausnahmen gelten für EWR-Staatsangehörige mit Wohnsitz im EWR, für Schweizer Staatsangehörige mit Wohnsitz in der Schweiz oder im EWR, und wenn ein Abkommen die Zustellung und Vollstreckung von Verwaltungsstrafen sichert. Die Anstellung mit halber Arbeitszeit ist nur bei Gewerben mit Befähigungsnachweis vorgeschrieben.
+* **Pause:** Wer sein Gewerbe ruhen lässt oder wieder aufnimmt, meldet das **binnen drei Wochen** der Wirtschaftskammer. Versicherungsvermittler, Immobilientreuhänder, Baumeister und Vermögensberater müssen es **vorher** der Behörde anzeigen (§ 93).
+* **Sozialversicherung und Finanzamt:** Wer selbstständig wird, meldet das **binnen einem Monat** dem Finanzamt (§§ 120, 121 der Bundesabgabenordnung) und, wenn er dort pflichtversichert ist, der Sozialversicherung der Selbstständigen (SVS, § 18 GSVG). Beides ist eigene Arbeit neben der Anmeldung.
 * **Betriebsanlage:** Für eine Werkstatt, ein Lokal oder Maschinen kann vorher eine Genehmigung nötig sein.
 * **Ohne Berechtigung arbeiten** kann eine Verwaltungsstrafe bringen. Im Zweifel zuerst fragen.
 
@@ -153,7 +163,7 @@ Gesellschaften und Vereine, weitere Ausnahmen des § 2 (etwa Bergbau, Sprengmitt
 Die [Sätze zum Baum](AustrianLawLean/GewO/DiagrammGewerbe.lean) vergleichen:
 
 * Bild 1 und Bild 2 mit den Modellen zum [Geltungsbereich](AustrianLawLean/GewO/Geltungsbereich2.lean) und zur [Gewerbsmäßigkeit](AustrianLawLean/GewO/Gewerbe.lean), für alle Ja/Nein-Antworten der genannten Fragen. Ob eine Tätigkeit unter eine Ausnahme fällt, ist dort selbst eine Eingabe.
-* Bild 3 mit den [persönlichen Voraussetzungen](AustrianLawLean/GewO/Voraussetzungen8.lean) und den [Ausschlussgründen](AustrianLawLean/GewO/Gewerbe.lean), für alle Ja/Nein-Antworten, wobei eine Strafe und eine Insolvenz nur als ein Beispiel eingesetzt sind.
+* Bild 3 mit den [persönlichen Voraussetzungen](AustrianLawLean/GewO/Voraussetzungen8.lean) und den [Ausschlussgründen](AustrianLawLean/GewO/Gewerbe.lean), für alle Ja/Nein-Antworten, wobei Strafe, Insolvenz und Entziehung nur als je ein Beispiel eingesetzt sind. Den Wohnsitz mit den [Regeln zum Geschäftsführer](AustrianLawLean/GewO/Geschaeftsfuehrer39.lean), ohne Abkommen.
 * Bild 4 mit der Einordnung und dem [Beginn](AustrianLawLean/GewO/Anmeldung339.lean) nur an einzelnen Fällen. Die Vorfrage nach Fahrten mit dem Auto kennt das Modell nicht.
 
 Nicht bewiesen ist, dass die Texte in den Kästen das Gesetz richtig wiedergeben, und nicht, welche Antwort in Ihrem Fall stimmt.

@@ -41,7 +41,7 @@ Abfrage (30. Dezember 2026): `ris.py judikatur --gericht Vwgh --suchworte "häus
 * **VwGH Ro 2021/05/0012** (`ECLI:AT:VWGH:2022:RO2021050012.J04`): Zur häuslichen Nebenbeschäftigung: »Eine Tätigkeit ist somit nicht als häusliche Nebenbeschäftigung anzusehen,
   wenn die geübte Betriebsweise für eine häusliche Nebenbeschäftigung nicht typisch ist.«
 * **VwGH Ra 2023/05/0246** (`ECLI:AT:VWGH:2025:RA2023050246.L01`): Verglichen wird mit dem Haushalt: »Vergleichsmaßstab für die Unterordnung der Nebenbeschäftigung sind die anderen
-  häuslichen Tätigkeiten, nicht aber eine weitere Erwerbstätigkeit.«
+  häuslichen Tätigkeiten, nicht aber eine weitere Erwerbstätigkeit.« (Der Fall betraf eine Vermietung.)
 
 ## Befunde
 
@@ -116,7 +116,24 @@ Abfrage (30. Dezember 2026): `ris.py judikatur --gericht Vwgh --suchworte "häus
 * @nicht-modelliert 10007517/p2/abs15: Begriffsbestimmungen und Sonderregeln zu den Ausnahmen (etwa Landwirtschaft, Nebengewerbe, Haus); welche Tätigkeit darunterfällt, ist im Modell Eingabe.
 * @nicht-modelliert 10007517/p2/abs16/satz1: Begriffsbestimmungen und Sonderregeln zu den Ausnahmen (etwa Landwirtschaft, Nebengewerbe, Haus); welche Tätigkeit darunterfällt, ist im Modell Eingabe.
 * @nicht-modelliert 10007517/p2/abs16/satz2: Begriffsbestimmungen und Sonderregeln zu den Ausnahmen (etwa Landwirtschaft, Nebengewerbe, Haus); welche Tätigkeit darunterfällt, ist im Modell Eingabe.
-* @nicht-modelliert 10007517/p1/abs4/satz3: Ausnahme für Registereinträge aufgrund gesetzlicher Pflicht; für die Leitfrage ohne Bedeutung, das Anbieten ist eine Eingabe.
+* @nicht-modelliert 10007517/p2/abs1/satz1: Ob die Tätigkeit unter diese Stelle fällt, ist Eingabe von `ausnahme2`; an die Einordnung knüpft keine weitere Bedingung, die zu rechnen wäre.
+* @nicht-modelliert 10007517/p2/abs1/z1: Ob die Tätigkeit unter diese Stelle fällt, ist Eingabe von `ausnahme2`; an die Einordnung knüpft keine weitere Bedingung, die zu rechnen wäre.
+* @nicht-modelliert 10007517/p2/abs1/z2: Ob die Tätigkeit unter diese Stelle fällt, ist Eingabe von `ausnahme2`; an die Einordnung knüpft keine weitere Bedingung, die zu rechnen wäre.
+* @nicht-modelliert 10007517/p2/abs1/z5: Ob die Tätigkeit unter diese Stelle fällt, ist Eingabe von `ausnahme2`; an die Einordnung knüpft keine weitere Bedingung, die zu rechnen wäre.
+* @nicht-modelliert 10007517/p2/abs1/z7: Ob die Tätigkeit unter diese Stelle fällt, ist Eingabe von `ausnahme2`; an die Einordnung knüpft keine weitere Bedingung, die zu rechnen wäre.
+* @nicht-modelliert 10007517/p2/abs1/z8: Ob die Tätigkeit unter diese Stelle fällt, ist Eingabe von `ausnahme2`; an die Einordnung knüpft keine weitere Bedingung, die zu rechnen wäre.
+* @nicht-modelliert 10007517/p2/abs1/z10: Ob die Tätigkeit unter diese Stelle fällt, ist Eingabe von `ausnahme2`; an die Einordnung knüpft keine weitere Bedingung, die zu rechnen wäre.
+* @nicht-modelliert 10007517/p2/abs1/z11: Ob die Tätigkeit unter diese Stelle fällt, ist Eingabe von `ausnahme2`; an die Einordnung knüpft keine weitere Bedingung, die zu rechnen wäre.
+* @nicht-modelliert 10007517/p2/abs1/z12: Ob die Tätigkeit unter diese Stelle fällt, ist Eingabe von `ausnahme2`; an die Einordnung knüpft keine weitere Bedingung, die zu rechnen wäre.
+* @nicht-modelliert 10007517/p2/abs1/z14/satz1: Ob die Tätigkeit unter diese Stelle fällt, ist Eingabe von `ausnahme2`; an die Einordnung knüpft keine weitere Bedingung, die zu rechnen wäre.
+* @nicht-modelliert 10007517/p2/abs1/z15: Ob die Tätigkeit unter diese Stelle fällt, ist Eingabe von `ausnahme2`; an die Einordnung knüpft keine weitere Bedingung, die zu rechnen wäre.
+* @nicht-modelliert 10007517/p2/abs1/z16: Ob die Tätigkeit unter diese Stelle fällt, ist Eingabe von `ausnahme2`; an die Einordnung knüpft keine weitere Bedingung, die zu rechnen wäre.
+* @nicht-modelliert 10007517/p2/abs1/z17: Ob die Tätigkeit unter diese Stelle fällt, ist Eingabe von `ausnahme2`; an die Einordnung knüpft keine weitere Bedingung, die zu rechnen wäre.
+* @nicht-modelliert 10007517/p2/abs1/z18: Ob die Tätigkeit unter diese Stelle fällt, ist Eingabe von `ausnahme2`; an die Einordnung knüpft keine weitere Bedingung, die zu rechnen wäre.
+* @nicht-modelliert 10007517/p2/abs1/z19: Ob die Tätigkeit unter diese Stelle fällt, ist Eingabe von `ausnahme2`; an die Einordnung knüpft keine weitere Bedingung, die zu rechnen wäre.
+* @nicht-modelliert 10007517/p2/abs1/z20: Ob die Tätigkeit unter diese Stelle fällt, ist Eingabe von `ausnahme2`; an die Einordnung knüpft keine weitere Bedingung, die zu rechnen wäre.
+* @nicht-modelliert 10007517/p2/abs1/z22: Ob die Tätigkeit unter diese Stelle fällt, ist Eingabe von `ausnahme2`; an die Einordnung knüpft keine weitere Bedingung, die zu rechnen wäre.
+* @nicht-modelliert 10007517/p2/abs11/satz1: Begriff der schönen Künste; ob eine Tätigkeit eigenschöpferisch ist, ist eine Wertung und Eingabe von `ausnahme2`.
 * @nicht-modelliert 10007517/p2/abs11/satz2: Restaurierung von Kunstwerken; Wertung im Einzelfall, die nur die Kunst-Frage betrifft.
 
 Keine Rechtsauskunft. Siehe README.
@@ -137,11 +154,12 @@ def fassung1 : Datum := ⟨2018, 7, 13⟩
 /-- Beginn der gelesenen Fassung des § 2. -/
 def fassung2 : Datum := ⟨2026, 12, 29⟩
 
-/-- **§ 1 Abs 4 Satz 2:** Wird die Leistung eines Gewerbes einem größeren Kreis von Personen oder bei Ausschreibungen angeboten, ist das der Ausübung gleichgehalten. `ja` heißt: zählt als Ausübung;
-    `nein` heißt nur, dass dieser Satz nicht greift.
-    * @key 10007517/p1/abs4/satz2 -/
-def anbietenGleich (tag : Datum) (groessererKreisOderAusschreibung : Wertung) : Option Wertung :=
-  seit fassung1 tag groessererKreisOderAusschreibung
+/-- **§ 1 Abs 4 Sätze 2 und 3:** Gleichgehalten ist der Ausübung das Anbieten an einen größeren Kreis von Personen oder bei Ausschreibungen. Eine Registerveröffentlichung, die nur auf gesetzlicher
+    Pflicht beruht, zählt nicht als Angebot an den Kreis. `ja` heißt: zählt als Ausübung; `nein` heißt nur, dass diese Sätze nicht greifen.
+    * @key 10007517/p1/abs4/satz2
+    * @key 10007517/p1/abs4/satz3 -/
+def anbietenGleich (tag : Datum) (groessererKreis ausschreibung nurPflichtveroeffentlichung : Wertung) : Option Wertung :=
+  seit fassung1 tag (Wertung.oder (Wertung.und groessererKreis (Wertung.nicht nurPflichtveroeffentlichung)) ausschreibung)
 
 /-- Ein Fall des § 2 Abs 1 mit den Merkmalen, die er verlangt. -/
 inductive Fall2 where
@@ -166,36 +184,21 @@ inductive Fall2 where
   | eigenesRecht (faellt : Wertung)
   deriving DecidableEq, Repr
 
-/-- Ob der Fall von der Gewerbeordnung ausgenommen ist. `nein` heißt nur: diese Ziffer greift nicht.
-    * @key 10007517/p2/abs1/satz1
-    * @key 10007517/p2/abs1/z1
-    * @key 10007517/p2/abs1/z2
-    * @key 10007517/p2/abs1/z5
-    * @key 10007517/p2/abs1/z7
-    * @key 10007517/p2/abs1/z8
-    * @key 10007517/p2/abs1/z9
-    * @key 10007517/p2/abs1/z10
-    * @key 10007517/p2/abs1/z11
-    * @key 10007517/p2/abs1/z12
-    * @key 10007517/p2/abs1/z14/satz1
-    * @key 10007517/p2/abs1/z15
-    * @key 10007517/p2/abs1/z16
-    * @key 10007517/p2/abs1/z17
-    * @key 10007517/p2/abs1/z18
-    * @key 10007517/p2/abs1/z19
-    * @key 10007517/p2/abs1/z20
-    * @key 10007517/p2/abs1/z22
-    * @key 10007517/p2/abs11/satz1 -/
+/-- Ob der Fall von der Gewerbeordnung ausgenommen ist. `nein` heißt nur: diese Ziffer greift nicht. Gerechnet wird nur die Z 9 (zwei Merkmale zugleich); bei den übrigen Ziffern ist die Einordnung die Eingabe.
+    * @key 10007517/p2/abs1/z9 -/
 def ausnahme2 (tag : Datum) : Fall2 → Option Wertung
   | .landForst w | .nebengewerbe w | .buschenschank w | .kunst w | .einfachsteArbeit w | .freierBeruf w | .unterricht w | .eigenesRecht w => seit fassung2 tag w
   | .haeuslich art haushalt => seit fassung2 tag (Wertung.und art haushalt)
 
 /-! ## Sätze -/
 
-/-- **Satz:** Wer die Leistung vielen anbietet, übt aus. Vor dem Beginn der Fassung gibt es keine Antwort. -/
+/-- **Satz:** Vielen anbieten oder bei Ausschreibungen genügt; eine bloße Pflichtveröffentlichung zählt nicht. Vor dem Beginn der Fassung gibt es keine Antwort. -/
 theorem anbieten_zaehlt :
-    anbietenGleich ⟨2026, 12, 30⟩ .ja = some .ja ∧ anbietenGleich ⟨2026, 12, 30⟩ .nein = some .nein ∧ anbietenGleich ⟨2026, 12, 30⟩ .offen = some .offen ∧
-    anbietenGleich ⟨2018, 7, 13⟩ .ja = some .ja ∧ anbietenGleich ⟨2018, 7, 12⟩ .ja = none := by decide +kernel
+    anbietenGleich ⟨2026, 12, 30⟩ .ja .nein .nein = some .ja ∧ anbietenGleich ⟨2026, 12, 30⟩ .nein .ja .nein = some .ja ∧
+    anbietenGleich ⟨2026, 12, 30⟩ .ja .nein .ja = some .nein ∧ anbietenGleich ⟨2026, 12, 30⟩ .ja .ja .ja = some .ja ∧
+    anbietenGleich ⟨2026, 12, 30⟩ .nein .nein .nein = some .nein ∧ anbietenGleich ⟨2026, 12, 30⟩ .offen .nein .nein = some .offen ∧
+    anbietenGleich ⟨2026, 12, 30⟩ .ja .nein .offen = some .offen ∧ anbietenGleich ⟨2026, 12, 30⟩ .nein .offen .nein = some .offen ∧
+    anbietenGleich ⟨2018, 7, 13⟩ .ja .nein .nein = some .ja ∧ anbietenGleich ⟨2018, 7, 12⟩ .ja .nein .nein = none := by decide +kernel
 
 /-- **Satz:** Häusliche Nebenbeschäftigung ist nur ausgenommen, wenn Art und Betriebsweise passen und der Haushalt sie betreibt. -/
 theorem haeuslich_beides :

@@ -3,13 +3,14 @@ import AustrianLawLean.GewO.Geltungsbereich2
 import AustrianLawLean.GewO.Gewerbe
 import AustrianLawLean.GewO.Voraussetzungen8
 import AustrianLawLean.GewO.Anmeldung339
+import AustrianLawLean.GewO.Geschaeftsfuehrer39
 
 /-!
 # Entscheidungsbaum ‚Brauche ich eine Gewerbeberechtigung, und welche?‘
 
-Vier Bilder: (1) ob die Tätigkeit gewerblich ist (§ 1), (2) ob eine Ausnahme des § 2 greift, (3) ob die persönlichen Voraussetzungen passen (§§ 8, 13, 14), (4) welches Gewerbe es ist und ab wann man anfangen darf
+Vier Bilder: (1) ob die Tätigkeit gewerblich ist (§ 1), (2) ob eine Ausnahme des § 2 greift, (3) ob die persönlichen Voraussetzungen passen (§§ 8, 13, 14, 39 Abs 1 zum Wohnsitz), (4) welches Gewerbe es ist und ab wann man anfangen darf
 (§§ 5, 16, 94, 95, 339, 340 GewO). Fassung: RIS, Stand 30. Dezember 2026: § 1 (`NOR40204188`), § 2 (`NOR40282671`), § 5 (`NOR40194266`), § 8 (`NOR40032551`), § 13 (`NOR40263411`),
-§ 14 (`NOR40204189`), § 16 (`NOR40058312`), § 19 (`NOR40224716`), § 39 (`NOR40215009`), § 2 GütbefG (`NOR40242602`), § 2 GelverkG (`NOR40147505`), § 94 (`NOR40194282`), § 95 (`NOR40084840`), § 111 (`NOR40194284`), § 340 (`NOR40272180`).
+§ 14 (`NOR40204189`), § 16 (`NOR40058312`), § 19 (`NOR40224716`), § 39 (`NOR40215009`, auch Abs 1 zum Wohnsitz), § 2 GütbefG (`NOR40242602`), § 2 GelverkG (`NOR40147505`), § 94 (`NOR40194282`), § 95 (`NOR40084840`), § 111 (`NOR40194284`), § 340 (`NOR40272180`).
 Am 1. Jänner 2027 sind alle gelesenen Bestimmungen der Gewerbeordnung unverändert.
 
 ## Befunde
@@ -20,9 +21,10 @@ Am 1. Jänner 2027 sind alle gelesenen Bestimmungen der Gewerbeordnung unveränd
 ## Zweifel
 
 * **Zimmer vermieten:** Ob die Vermietung Vermögensverwaltung, häusliche Nebenbeschäftigung (Privatzimmervermietung, Landesrecht) oder Gastgewerbe ist, hängt von den Umständen ab. Der Baum endet
-  bei ‚Offen‘. Zur Abgrenzung wurden nur Rechtssätze zur häuslichen Nebenbeschäftigung gelesen (VwGH Ro 2021/05/0012, Ra 2023/05/0246), zur Vermögensverwaltung keine.
-* **Ausschlussgründe:** Die Frage nennt nur die häufigen Fälle; vergleichbare Taten im Ausland, maßgebender Einfluss (§ 13 Abs 5) und die Gewerbe mit Sonderausschlüssen stehen im Modell
-  (`Gewerbe.ausschlussW`), im Bild führt jeder Zweifel zu ‚Offen‘.
+  bei ‚Offen‘. Zur Abgrenzung wurden nur Rechtssätze zur häuslichen Nebenbeschäftigung gelesen (VwGH Ro 2021/05/0012, Ra 2023/05/0246), zur Vermögensverwaltung keine. Ra 2023/05/0246 erging zur Vermietung.
+* **Ausschlussgründe:** Die Fragen nennen Insolvenz mangels Vermögens und Entziehung; die übrigen Gründe (Versicherungs- und Kreditvermittlung, § 13 Abs 4; Feststellungsbescheid, Abs 8) stehen
+  in der Liste auf der Seite. Vergleichbare Taten im Ausland und die Gewerbe mit Sonderausschlüssen stehen im Modell (`Gewerbe.ausschlussW`), im Bild führt jeder Zweifel zu ‚Offen‘.
+* **Wohnsitz:** Wer nicht in Österreich wohnt und keine der Ausnahmen des § 39 Abs 1 Z 2 und 3 hat, endet bei ‚Offen‘, auch wenn ein Übereinkommen nach Z 1 die Vollstreckung sichert.
 * **Teilgewerbe (§ 31):** Die 1. Teilgewerbe-Verordnung ist außer Kraft (§ 376 Z 62). Eine andere Verordnung wurde nicht gefunden (Suche im RIS, nicht erschöpfend); das Bild fragt deshalb nicht danach.
 * **Güterbeförderung:** Die Konzessionspflicht des § 2 GütbefG greift bei Kraftfahrzeugen über 3,5 t, grenzüberschreitend ab über 2,5 t (§ 1 Abs 1), und hat Ausnahmen (§ 4). Die Frage trennt das nicht, der Kasten ist ‚Offen‘.
 
@@ -34,7 +36,7 @@ Am 1. Jänner 2027 sind alle gelesenen Bestimmungen der Gewerbeordnung unveränd
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Gewerbeberechtigung als Entscheidungsbaum | `gewerbsmaessig_wie_modell`, `ueberhaupt_weiss_nicht`, `ueberhaupt_wie_modell`, `voraussetzungen_wie_modell`, `beginn_wie_modell`, `beginn_p95`
+-- Modultabelle: Gewerbeberechtigung als Entscheidungsbaum | `gewerbsmaessig_wie_modell`, `ueberhaupt_weiss_nicht`, `ueberhaupt_wie_modell`, `voraussetzungen_wie_modell`, `voraussetzungen_wohnsitz`, `beginn_wie_modell`, `beginn_p95`
 
 set_option autoImplicit false
 
@@ -86,6 +88,7 @@ inductive Blatt where
   | auslandOffen
   | ausschlussOffen
   | voraussetzungenDa
+  | wohnsitzOffen
   /- Bild 3 -/
   | befoerderungOffen
   | listeOffen
@@ -97,8 +100,8 @@ inductive Blatt where
 
 def bild1 : Baum Lage1 Blatt :=
   .fragen3 "selbst" "Arbeiten Sie auf eigene\nRechnung und Gefahr?" Lage1.selbststaendig "NOR40204188" (linkG `gewerbsmaessig)
-    (.fragen3 "oft" "Öfter, länger, vielen\nangeboten (Inserat,\nWebsite), oder wollen\nSie es wieder tun?" Lage1.wiederholt "NOR40204188" (linkB `anbietenGleich)
-      (.fragen3 "ertrag" "Wollen Sie Ertrag oder\neinen wirtschaftlichen\nVorteil?" Lage1.ertrag "NOR40204188" (linkG `gewerbsmaessig)
+    (.fragen3 "oft" "Öfter, länger, vielen\nangeboten (Inserat, Website)\noder in einer Ausschreibung,\noder wollen Sie es\nwieder tun?" Lage1.wiederholt "NOR40204188" (linkB `anbietenGleich)
+      (.fragen3 "ertrag" "Wollen Sie Ertrag oder einen\nwirtschaftlichen Vorteil\n(auch für einen guten Zweck)?" Lage1.ertrag "NOR40204188" (linkG `gewerbsmaessig)
         (.blatt .gewerblich) (.blatt .keinGewerbe) (.blatt .nachfragen))
       (.blatt .keinGewerbe) (.blatt .nachfragen))
     (.blatt .keinGewerbe) (.blatt .nachfragen)
@@ -109,7 +112,7 @@ def bild1b : Baum Lage1 Blatt :=
     (.blatt .eigenesOffen)
     (.fragen3 "zimmer" "Geht es ums Vermieten\nvon Zimmern, Wohnungen\noder Ferienwohnungen?" Lage1.zimmer "NOR40194284" (linkB `ausnahme2)
       (.blatt .zimmerOffen)
-      (.fragen2 "land" "Land- oder Forstwirtschaft\n(auch Nebengewerbe,\nBuschenschank)?" Lage1.landForst "NOR40282671" (linkB `ausnahme2) .nachfragen
+      (.fragen2 "land" "Land- oder Forstwirtschaft,\nauch Nebengewerbe oder\nBuschenschank, und halten\nSie deren Grenzen ein\n(Liste unten)?" Lage1.landForst "NOR40282671" (linkB `ausnahme2) .nachfragen
         (.blatt .ausgenommen)
         (.fragen2 "beruf" "Gesetzlich geregelter\nGesundheitsberuf (etwa\nArzt, Psychotherapie, Pflege\nmit Ausbildung, Hebamme,\nTierarzt, Apotheke), Anwalt,\nNotar, Ziviltechniker,\nbestellte Steuerberatung\noder Buchhaltung?" Lage1.freierBeruf "NOR40282671" (linkB `ausnahme2) .nachfragen
           (.blatt .ausgenommen)
@@ -128,17 +131,28 @@ structure Lage2 where
   auslandPasst : Wertung
   /-- Nicht getilgte Gerichtsstrafe oder Finanzstrafe, die ausschließt. -/
   strafe : Wertung
-  /-- Insolvenz mangels Vermögens in der Insolvenzdatei, Entziehung oder Sperre. -/
+  /-- § 13 Abs 3 und 5: Insolvenz mangels Vermögens, noch in der Insolvenzdatei, auch bei einer Gesellschaft unter maßgebendem Einfluss. -/
   insolvenz : Wertung
+  /-- § 13 Abs 4, 6 und 8 und die übrigen Gründe der Liste: Entziehung, Aberkennung, Sperre. -/
+  entzug : Wertung
+  /-- § 39 Abs 1: Wohnsitz in Österreich. -/
+  inland : Wertung
+  /-- § 39 Abs 1 Z 2 und 3: EWR-Bürger mit Wohnsitz im EWR oder Schweizer mit Wohnsitz in der Schweiz oder im EWR. -/
+  ausnahme39 : Wertung
 
 def bild2 : Baum Lage2 Blatt :=
   .fragen3 "eigen" "Volljährig und Geschäfte\nselbst führen dürfen?" Lage2.eigenberechtigt "NOR40032551" (linkV `eigenberechtigung8)
-    (.fragen2 "ausland" "Österreich, EU, EWR, Schweiz\noder Staatsvertrag, Familie\nmit EU-Aufenthaltsrecht, oder\nAufenthalt (auch Asyl), der\nselbstständige Arbeit erlaubt?" Lage2.auslandPasst "NOR40204189" (linkV `auslaenderDarf) .auslandOffen
-      (.fragen3 "strafe" "Ausschließende Strafe,\nnicht getilgt\n(Liste unten)?" Lage2.strafe "NOR40263411" (linkG `ausschlussW)
+    (.fragen2 "ausland" "Österreich, EU, EWR,\nSchweiz oder Staatsvertrag,\nFamilie mit EU-Aufent-\nhaltsrecht, oder Aufent-\nhalt (auch Asyl), der\nselbstständige Arbeit\nerlaubt?" Lage2.auslandPasst "NOR40204189" (linkV `auslaenderDarf) .auslandOffen
+      (.fragen2 "strafe" "Ausschließende Strafe aus\nder Liste unten (Gericht:\nnicht getilgt, Finanzstrafe:\nkeine 5 Jahre her)?" Lage2.strafe "NOR40263411" (linkG `ausschlussW) .ausschlussOffen
         (.blatt .ausschlussOffen)
-        (.fragen3 "insolvenz" "Insolvenz mangels Vermögens\n(auch einer Firma, die Sie\nleiteten), oder Gewerbe\nwegen Verstößen entzogen?" Lage2.insolvenz "NOR40263411" (linkG `ausschlussW)
-          (.blatt .ausschlussOffen) (.blatt .voraussetzungenDa) (.blatt .ausschlussOffen))
-        (.blatt .ausschlussOffen))
+        (.fragen2 "insolvenz" "Insolvenz mangels Vermögens,\nnoch in der Insolvenzdatei,\nbei Ihnen oder einer Firma,\nauf die Sie maßgebend Einfluss\nhaben oder hatten?" Lage2.insolvenz "NOR40263411" (linkG `ausschlussW) .ausschlussOffen
+          (.blatt .ausschlussOffen)
+          (.fragen2 "entzug" "Gewerbe entzogen oder\naberkannt, oder ein anderer\nGrund aus der Liste unten\n(etwa Insolvenz bei Versiche-\nrungs-, Kreditvermittlung)?" Lage2.entzug "NOR40263411" (linkG `ausschlussW) .ausschlussOffen
+            (.blatt .ausschlussOffen)
+            (.fragen2 "wohnsitz" "Wohnen Sie in Österreich?" Lage2.inland "NOR40215009" (docs `AustrianLawLean.GewO.Geschaeftsfuehrer39 `AustrianLawLean.GewO.Geschaeftsfuehrer39.bestellpflicht) .wohnsitzOffen
+              (.blatt .voraussetzungenDa)
+              (.fragen2 "ausnahme39" "EWR-Staatsangehörigkeit und\nWohnsitz im EWR, oder\nSchweizer Staatsangehörigkeit\nund Wohnsitz in der Schweiz\noder im EWR?" Lage2.ausnahme39 "NOR40215009" (docs `AustrianLawLean.GewO.Geschaeftsfuehrer39 `AustrianLawLean.GewO.Geschaeftsfuehrer39.wohnsitzPflichtEntfaellt) .wohnsitzOffen
+                (.blatt .voraussetzungenDa) (.blatt .wohnsitzOffen))))))
       (.blatt .auslandOffen))
     (.blatt .nichtEigenberechtigt) (.blatt .nachfragen)
 
@@ -177,14 +191,15 @@ def Blatt.kasten : Blatt → Kasten
   | .gewerblich => ⟨"gewerblich", "Gewerblich. Jetzt die\nAusnahmen prüfen:\nBild 2.", .ende, "NOR40204188", linkG `gewerbsmaessig⟩
   | .eigenesOffen => ⟨"eigenes-offen", "Offen: Nicht nach der\nGewerbeordnung, aber eigene\nGesetze verlangen oft eine\nKonzession oder Erlaubnis.\nVor dem Anfangen klären.", .ende, "NOR40282671", linkB `ausnahme2⟩
   | .gewerbe => ⟨"gewerbe", "Gewerbeberechtigung nötig.\nWeiter mit Bild 3.", .ende, "NOR40204188", linkG `einordnung⟩
-  | .nachfragen => ⟨"nachfragen", "Offen: Vor dem\nAnfangen bei Behörde\noder Wirtschafts-\nkammer fragen.", .ende, "NOR40204188", linkG `einordnung⟩
-  | .nichtEigenberechtigt => ⟨"nichteigen", "Selbst anmelden geht nicht.\nIm Erbfall gibt es einen Weg\nmit Vertreter und\nGeschäftsführer.", .ende, "NOR40032551", linkV `anmeldungTrotzdem8⟩
-  | .auslandOffen => ⟨"ausland-offen", "Offen: Nicht anfangen.\nOb Aufenthalt oder Vertrag\nselbstständige Arbeit\nerlauben, bei der\nBehörde klären.", .ende, "NOR40204189", linkV `auslaenderDarf⟩
-  | .ausschlussOffen => ⟨"aus-offen", "Vermutlich ausgeschlossen.\nNicht anfangen. Bei der\nBehörde fragen, ob eine\nNachsicht möglich ist.", .ende, "NOR40263411", linkG `ausschlussW⟩
+  | .nachfragen => ⟨"nachfragen", "Offen: Vor dem\nAnfangen bei\nBehörde oder\nWirtschafts-\nkammer fragen.", .ende, "NOR40204188", linkG `einordnung⟩
+  | .nichtEigenberechtigt => ⟨"nichteigen", "Selbst anmelden\ngeht nicht. Im\nErbfall gibt es\neinen Weg mit\nVertreter und\nGeschäftsführer.", .ende, "NOR40032551", linkV `anmeldungTrotzdem8⟩
+  | .auslandOffen => ⟨"ausland-offen", "Offen: Nicht\nanfangen. Ob\nAufenthalt oder\nVertrag selbst-\nständige Arbeit\nerlauben, bei der\nBehörde klären.", .ende, "NOR40204189", linkV `auslaenderDarf⟩
+  | .ausschlussOffen => ⟨"aus-offen", "Vermutlich ausgeschlossen.\nNicht anfangen, bei der\nBehörde fragen. Nachsicht\ngibt es nicht bei jedem\nGrund.", .ende, "NOR40263411", linkG `ausschlussW⟩
   | .voraussetzungenDa => ⟨"voraus-ja", "Persönlich passt es.\nWeiter mit Bild 4.", .ende, "NOR40263411", linkG `ausschlussW⟩
+  | .wohnsitzOffen => ⟨"wohnsitz-offen", "Offen: Meist brauchen Sie\neinen Geschäftsführer. Vorher\nnicht anfangen, bei der\nBehörde fragen.", .ende, "NOR40215009", docs `AustrianLawLean.GewO.Geschaeftsfuehrer39 `AustrianLawLean.GewO.Geschaeftsfuehrer39.bestellpflicht⟩
   | .befoerderungOffen => ⟨"fahrten", "Offen: Eigene Gesetze.\nPersonen brauchen eine\nKonzession, Güter oft\n(Ausnahmen). Wirtschafts-\nkammer fragen, vorher\nnicht anfangen.", .ende, "NOR40147505", docs `AustrianLawLean.GewO.DiagrammGewerbe `AustrianLawLean.GewO.DiagrammGewerbe.bild3⟩
   | .listeOffen => ⟨"liste-offen", "Offen: Wirtschaftskammer\noder Behörde fragen. Bis\ndahin nicht anfangen.", .ende, "NOR40194282", linkG `einordnung⟩
-  | .befaehigungOffen => ⟨"befaeh-offen", "Noch nicht anfangen:\nBefähigung feststellen lassen\noder Geschäftsführer\nanstellen (mindestens halbe\nArbeitszeit, voll versichert;\nbei manchen Gewerben mit\nGenehmigung).", .ende, "NOR40224716", linkG `befaehigungsnachweis⟩
+  | .befaehigungOffen => ⟨"befaeh-offen", "Noch nicht anfangen:\nBefähigung feststellen lassen\noder Geschäftsführer\nanstellen (mindestens halbe\nArbeitszeit, voll versichert;\nbei manchen Gewerben mit\nGenehmigung). Nicht bei\nRauchfangkehrern.", .ende, "NOR40224716", linkG `befaehigungsnachweis⟩
   | .anfangen => ⟨"anfangen", "Anfangen, wenn alle Voraus-\nsetzungen wirklich erfüllt\nsind und Anmeldung samt\nNachweisen eingelangt ist.\nFehlt etwas: Untersagung,\nStrafe möglich. Lokal oder\nWerkstatt: erst Betriebs-\nanlage prüfen.", .ende, "NOR40272180", linkA `tagDerAnmeldung⟩
   | .bescheidAbwarten => ⟨"bescheid", "Erst anfangen, wenn der\nBescheid rechtskräftig ist.\nVermittlung und Reisen:\nauch die Eintragung abwarten.", .ende, "NOR40084840", linkA `darfBeginnen⟩
   | .eintragungAbwarten => ⟨"eintragung", "Erst anfangen, wenn die\nTätigkeit im Gewerberegister\neingetragen ist.\nVersicherung nötig.", .ende, "NOR40272180", linkA `darfBeginnen⟩
@@ -225,9 +240,10 @@ theorem ueberhaupt_wie_modell : ∀ eigenes land beruf kunst haus : Bool,
       Geltungsbereich2.ausnahme2 heute (.haeuslich (.ofBool haus) .ja) = some .nein := by
   decide +kernel
 
-/-- **Satz:** Wird die Leistung vielen angeboten, gilt das nach dem Modell als Ausübung; ein einmaliges, nicht angebotenes Geschäft endet bei ‚keine Gewerbeberechtigung‘. -/
+/-- **Satz:** Wird die Leistung vielen oder bei Ausschreibungen angeboten, gilt das nach dem Modell als Ausübung; ein einmaliges, nicht angebotenes Geschäft endet bei ‚keine Gewerbeberechtigung‘. -/
 theorem ueberhaupt_anbieten :
-    Geltungsbereich2.anbietenGleich heute .ja = some .ja ∧
+    Geltungsbereich2.anbietenGleich heute .ja .nein .nein = some .ja ∧
+    Geltungsbereich2.anbietenGleich heute .nein .ja .nein = some .ja ∧
     auswerten (lage1 true true true false false false false false) bild1 = .gewerblich ∧
     auswerten (lage1 true false true false false false false false) bild1 = .keinGewerbe := by
   decide +kernel
@@ -246,21 +262,35 @@ theorem ueberhaupt_weiss_nicht :
 theorem ueberhaupt_zimmer : ∀ land beruf kunst haus : Bool,
     auswerten (lage1 true true true true land beruf kunst haus) bild1b = .zimmerOffen := by decide +kernel
 
-def lage2 (eigen ausland strafe insolvenz : Bool) : Lage2 := ⟨.ofBool eigen, .ofBool ausland, .ofBool strafe, .ofBool insolvenz⟩
+def lage2 (eigen ausland strafe insolvenz : Bool) (entzug : Bool := false) (inland : Bool := true) (ausnahme : Bool := false) : Lage2 :=
+  ⟨.ofBool eigen, .ofBool ausland, .ofBool strafe, .ofBool insolvenz, .ofBool entzug, .ofBool inland, .ofBool ausnahme⟩
 
 /-- Die Eingaben des Modells zu den Antworten in Bild 2. -/
-def ausschlussZu (strafe insolvenz : Bool) : Gewerbe.Ausschluss :=
-  { verurteilungen := if strafe then [{ freiheitsstrafeTage := 91 }] else [], insolvenzMangelsVermoegenUndEinsichtLaeuft := insolvenz }
+def ausschlussZu (strafe insolvenz : Bool) (entzug : Bool := false) : Gewerbe.Ausschluss :=
+  { verurteilungen := if strafe then [{ freiheitsstrafeTage := 91 }] else [], insolvenzMangelsVermoegenUndEinsichtLaeuft := insolvenz,
+    weitere := if entzug then [⟨.entziehung, .jedesGewerbe, .ja⟩] else [] }
 
 def auslaenderZu (passt : Bool) : Voraussetzungen8.Auslaender14 :=
   { staatsvertrag := .ofBool passt, erwerbsaufenthalt := .nein, familie := none, eigenesAufenthaltsrechtImEwr := false }
 
 /-- **Satz:** Bild 2 führt genau dann zu ‚Persönlich passt es‘, wenn die Person eigenberechtigt ist (§ 8), als Ausländer wie ein Inländer ausüben darf (§ 14) und kein Ausschluss nach § 13 vorliegt. -/
-theorem voraussetzungen_wie_modell : ∀ eigen ausland strafe insolvenz : Bool,
-    auswerten (lage2 eigen ausland strafe insolvenz) bild2 = .voraussetzungenDa ↔
+theorem voraussetzungen_wie_modell : ∀ eigen ausland strafe insolvenz entzug : Bool,
+    auswerten (lage2 eigen ausland strafe insolvenz entzug) bild2 = .voraussetzungenDa ↔
       Voraussetzungen8.eigenberechtigung8 heute .natuerlich eigen = some .erfuellt ∧
       Voraussetzungen8.auslaenderDarf heute (auslaenderZu ausland) = some .wieInlaender ∧
-      Gewerbe.ausschlussW .freiesGewerbe (ausschlussZu strafe insolvenz) = .nein := by
+      Gewerbe.ausschlussW .freiesGewerbe (ausschlussZu strafe insolvenz entzug) = .nein := by
+  decide +kernel
+
+/-- Die Antworten zum Wohnsitz nach den Merkmalen des § 39 Abs 1. -/
+def wohnsitzZu (b : Geschaeftsfuehrer39.Buergerschaft) (w : Geschaeftsfuehrer39.Wohnsitz) : Lage2 :=
+  lage2 true true false false false (decide (w = .inland)) (Geschaeftsfuehrer39.wohnsitzPflichtEntfaellt false b w)
+
+/-- **Satz:** Ohne Übereinkommen sagt Bild 3 genau dann ‚Persönlich passt es‘, wenn wegen des Wohnsitzes kein Geschäftsführer zu bestellen ist (Befähigung vorausgesetzt), für jede Staatsangehörigkeit und jeden Wohnsitz;
+    sonst ‚Offen‘. -/
+theorem voraussetzungen_wohnsitz :
+    ([.ewr, .schweiz, .drittstaat true, .drittstaat false] : List Geschaeftsfuehrer39.Buergerschaft).all (fun b =>
+      ([.inland, .ewr, .schweiz, .anderswo] : List Geschaeftsfuehrer39.Wohnsitz).all fun w =>
+        auswerten (wohnsitzZu b w) bild2 == (if Geschaeftsfuehrer39.bestellpflichtig false false b w then .wohnsitzOffen else .voraussetzungenDa)) = true := by
   decide +kernel
 
 /-- **Satz:** Jeder der drei Wege, die die Ausländerfrage nennt (Staatsvertrag, erlaubter Erwerbsaufenthalt, Familie mit EU-Aufenthaltsrecht), genügt nach dem Modell. -/
@@ -322,8 +352,9 @@ theorem gewerbe_jedes_blatt :
     [lage1 true true true false false false false false true, lage1 true true true true false false false false, lage1 true true true false true false false false,
       lage1 true true true false false false false true, lage1 true true true false false false false false, ⟨.ja, .ja, .ja, .offen, .nein, .nein, .nein, .nein, .nein⟩].map (auswerten · bild1b) =
       [.eigenesOffen, .zimmerOffen, .ausgenommen, .hausOffen, .gewerbe, .nachfragen] ∧
-    [lage2 false true false false, lage2 true false false false, lage2 true true true false, lage2 true true false false, ⟨.offen, .ja, .nein, .nein⟩].map (auswerten · bild2) =
-      [.nichtEigenberechtigt, .auslandOffen, .ausschlussOffen, .voraussetzungenDa, .nachfragen] ∧
+    [lage2 false true false false, lage2 true false false false, lage2 true true true false, lage2 true true false false, ⟨.offen, .ja, .nein, .nein, .nein, .ja, .nein⟩,
+      lage2 true true false false false false false].map (auswerten · bild2) =
+      [.nichtEigenberechtigt, .auslandOffen, .ausschlussOffen, .voraussetzungenDa, .nachfragen, .wohnsitzOffen] ∧
     [lage3 false false false false true, ⟨.nein, .offen, .ja, .nein, .nein⟩, lage3 true false false false, lage3 false false false false, lage3 true true true false,
       lage3 true true false true].map (auswerten · bild3) =
       [.befoerderungOffen, .listeOffen, .befaehigungOffen, .anfangen, .bescheidAbwarten, .eintragungAbwarten] := by
