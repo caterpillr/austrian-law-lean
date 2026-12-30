@@ -1,0 +1,32 @@
+digraph "Salzburg: Anmeldung oder Bewilligung?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Salzburg: Anmeldung oder Bewilligung?"; labelloc=t; fontname="Helvetica";
+  "gp" [label="Allgemein zugänglich (auch\nVerein, wenn man Mitglied\nnur durch die Teilnahme\nwird)?", URL="docs/AustrianLawLean/SbgVAG/Anmeldung.html#AustrianLawLean.SbgVAG.Anmeldung.ausgenommen", tooltip="Allgemein zugänglich (auch Verein, wenn man Mitglied nur durch die Teilnahme wird)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40030545/LSB40030545.html", fillcolor="#dbe9f7"];
+  "ga" [label="Fällt die Veranstaltung\nunter eine Ausnahme (Liste\nim Text)?", URL="docs/AustrianLawLean/SbgVAG/Anmeldung.html#AustrianLawLean.SbgVAG.Anmeldung.ausgenommen", tooltip="Fällt die Veranstaltung unter eine Ausnahme (Liste im Text)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40030545/LSB40030545.html", fillcolor="#f2f2f2"];
+  "gu" [label="Zieht sie mit technischen\nAnlagen von Ort zu Ort und\nkönnen diese Menschen\ngefährden?", URL="docs/AustrianLawLean/SbgVAG/Bewilligung.html#AustrianLawLean.SbgVAG.Bewilligung.bewilligungspflichtig", tooltip="Zieht sie mit technischen Anlagen von Ort zu Ort und können diese Menschen gefährden?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40030548/LSB40030548.html", fillcolor="#f2f2f2"];
+  "gf" [label="Keine Gefahr, und Gasthaus\n(bis 500 genehmigte Plätze),\ngenehmigte Stätte oder\nAnstalt (bis 500, 7 bis 24\nUhr), oder im Freien ohne\ngefährliche oder laute\nAnlagen (bis 600, 7 bis 22\nUhr)? Ohne Motorsport,\nWaffen, Spielapparate.", URL="docs/AustrianLawLean/SbgVAG/Anmeldung.html#AustrianLawLean.SbgVAG.Anmeldung.ausgenommen", tooltip="Keine Gefahr, und Gasthaus (bis 500 genehmigte Plätze), genehmigte Stätte oder Anstalt (bis 500, 7 bis 24 Uhr), oder im Freien ohne gefährliche oder laute Anlagen (bis 600, 7 bis 22 Uhr)? Ohne Motorsport, Waffen, Spielapparate.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40030557/LSB40030557.html", fillcolor="#f2f2f2"];
+  "gg" [label="Mehr als 2.000 Personen\ngleichzeitig?", URL="docs/AustrianLawLean/SbgVAG/Anmeldung.html#AustrianLawLean.SbgVAG.Anmeldung.istGrossveranstaltung", tooltip="Mehr als 2.000 Personen gleichzeitig?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40030547/LSB40030547.html", fillcolor="#f2f2f2"];
+  "g-aus" [label="Dieses Gesetz gilt\ndafür nicht. Andere\nRegeln (Straße,\nGebäude, Gewerbe,\nJugendschutz) bleiben.", URL="docs/AustrianLawLean/SbgVAG/Anmeldung.html#AustrianLawLean.SbgVAG.Anmeldung.ausgenommen", tooltip="Dieses Gesetz gilt dafür nicht. Andere Regeln (Straße, Gebäude, Gewerbe, Jugendschutz) bleiben.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40030545/LSB40030545.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-bew" [label="Bewilligung der\nLandesregierung\nbeantragen, früh\n(Entscheidung bis 3\nMonate). Erst nach\nRechtskraft beginnen.", URL="docs/AustrianLawLean/SbgVAG/Bewilligung.html#AustrianLawLean.SbgVAG.Bewilligung.bewilligungspflichtig", tooltip="Bewilligung der Landesregierung beantragen, früh (Entscheidung bis 3 Monate). Erst nach Rechtskraft beginnen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40030548/LSB40030548.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-keine" [label="Keine Anmeldung, solange\nkeine Gefahr für die\nTeilnehmenden zu erwarten\nist. Nicht störend am\nKarfreitag und 24.12.", URL="docs/AustrianLawLean/SbgVAG/Anmeldung.html#AustrianLawLean.SbgVAG.Anmeldung.ausgenommen", tooltip="Keine Anmeldung, solange keine Gefahr für die Teilnehmenden zu erwarten ist. Nicht störend am Karfreitag und 24.12.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40030557/LSB40030557.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-gross" [label="Bei der Bezirksbehörde\nanmelden, 7 Werktage\nvorher (nur ausnahmsweise\n3), mit\nSicherheitskonzept. Ohne\nBescheinigung nicht\nbeginnen. Stadt mit\nPolizeidirektion: dort.", URL="docs/AustrianLawLean/SbgVAG/Anmeldung.html#AustrianLawLean.SbgVAG.Anmeldung.rechtzeitig", tooltip="Bei der Bezirksbehörde anmelden, 7 Werktage vorher (nur ausnahmsweise 3), mit Sicherheitskonzept. Ohne Bescheinigung nicht beginnen. Stadt mit Polizeidirektion: dort.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40030558/LSB40030558.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-bgm" [label="Beim Bürgermeister\nanmelden, 7 Werktage\nvorher (nur ausnahmsweise\n3). Ohne Bescheinigung\nnicht beginnen. Stadt mit\nPolizeidirektion: dort.", URL="docs/AustrianLawLean/SbgVAG/Anmeldung.html#AustrianLawLean.SbgVAG.Anmeldung.rechtzeitig", tooltip="Beim Bürgermeister anmelden, 7 Werktage vorher (nur ausnahmsweise 3). Ohne Bescheinigung nicht beginnen. Stadt mit Polizeidirektion: dort.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40030558/LSB40030558.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-nicht" [label="Nicht öffentlich: Dieses\nVeranstaltungsgesetz\ngilt dafür nicht. Andere\nRegeln bleiben.", URL="docs/AustrianLawLean/SbgVAG/Anmeldung.html#AustrianLawLean.SbgVAG.Anmeldung.ausgenommen", tooltip="Nicht öffentlich: Dieses Veranstaltungsgesetz gilt dafür nicht. Andere Regeln bleiben.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40030545/LSB40030545.html", fillcolor="#d0d0d0", peripheries=2];
+  "gp" -> "ga" [label="ja"];
+  "ga" -> "g-aus" [label="ja"];
+  "ga" -> "gu" [label="nein"];
+  "gu" -> "g-bew" [label="ja"];
+  "gu" -> "gf" [label="nein"];
+  "gf" -> "g-keine" [label="ja"];
+  "gf" -> "gg" [label="nein"];
+  "gg" -> "g-gross" [label="ja"];
+  "gg" -> "g-bgm" [label="nein"];
+  "gg" -> "g-gross" [label="unklar"];
+  "gf" -> "gg" [label="unklar"];
+  "gu" -> "g-bew" [label="unklar"];
+  "ga" -> "gu" [label="unklar"];
+  "gp" -> "g-nicht" [label="nein"];
+  "gp" -> "ga" [label="unklar"];
+}

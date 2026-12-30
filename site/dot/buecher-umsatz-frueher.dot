@@ -1,0 +1,26 @@
+digraph "Umsatz 2024 bis 2026 und die Pflicht 2027" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Umsatz 2024 bis 2026 und die Pflicht 2027"; labelloc=t; fontname="Helvetica";
+  "zwei" [label="Umsatz 2024 und auch\n2025 je mehr als\n1.000.000 Euro\n(je Betrieb)?", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.schwelleCent", tooltip="Umsatz 2024 und auch 2025 je mehr als 1.000.000 Euro (je Betrieb)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283046/NOR40283046.html", fillcolor="#dbe9f7"];
+  "unter" [label="Umsatz 2025 und auch\n2026 je höchstens\n1.000.000 Euro\n(je Betrieb)?", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.schwelleCent", tooltip="Umsatz 2025 und auch 2026 je höchstens 1.000.000 Euro (je Betrieb)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283046/NOR40283046.html", fillcolor="#f2f2f2"];
+  "bisher" [label="Mussten Sie 2026 schon\nbilanzieren?", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.pflicht", tooltip="Mussten Sie 2026 schon bilanzieren?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283046/NOR40283046.html", fillcolor="#f2f2f2"];
+  "ab28" [label="Umsatz 2025 und auch\n2026 je mehr als\n1.000.000 Euro\n(je Betrieb)?", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.schwelleCent", tooltip="Umsatz 2025 und auch 2026 je mehr als 1.000.000 Euro (je Betrieb)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283046/NOR40283046.html", fillcolor="#f2f2f2"];
+  "b-ja" [label="Ja: Ab diesem\nGeschäftsjahr Bücher\nführen und bilanzieren.\nEinzelunternehmen\nmüssen ins Firmenbuch,\neine GesbR als OG\noder KG.", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.pflicht", tooltip="Ja: Ab diesem Geschäftsjahr Bücher führen und bilanzieren. Einzelunternehmen müssen ins Firmenbuch, eine GesbR als OG oder KG.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283046/NOR40283046.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-nein" [label="Für 2027 nach dem\nUGB nein.\nSteuerlich Einnahmen\nund Ausgaben\naufzeichnen, Gewerbe\nauch ein\nWareneingangsbuch.", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.pflicht", tooltip="Für 2027 nach dem UGB nein. Steuerlich Einnahmen und Ausgaben aufzeichnen, Gewerbe auch ein Wareneingangsbuch.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283046/NOR40283046.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-weiter" [label="Offen: Führen Sie\nweiter Bücher und\nbilanzieren Sie, bis\neine Beratung den\nWegfall bestätigt.\nStrittig: ob eine Pflicht\nnach alten Grenzen\nweiterläuft.", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.pflicht", tooltip="Offen: Führen Sie weiter Bücher und bilanzieren Sie, bis eine Beratung den Wegfall bestätigt. Strittig: ob eine Pflicht nach alten Grenzen weiterläuft.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283046/NOR40283046.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-nein28" [label="Für 2027 nach dem\nUGB nein. Ab 2028 ja,\nwenn 2025 und 2026 je\nüber 1 Mio lagen:\njetzt vorbereiten.", URL="docs/AustrianLawLean/UGB/Rechnungslegung.html#AustrianLawLean.UGB.Rechnungslegung.pflicht", tooltip="Für 2027 nach dem UGB nein. Ab 2028 ja, wenn 2025 und 2026 je über 1 Mio lagen: jetzt vorbereiten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283046/NOR40283046.html", fillcolor="#d0d0d0", peripheries=2];
+  "zwei" -> "b-ja" [label="ja"];
+  "zwei" -> "unter" [label="nein"];
+  "unter" -> "b-nein" [label="ja"];
+  "unter" -> "bisher" [label="nein"];
+  "bisher" -> "b-weiter" [label="ja"];
+  "bisher" -> "ab28" [label="nein"];
+  "ab28" -> "b-nein28" [label="ja"];
+  "ab28" -> "b-nein" [label="nein"];
+  "ab28" -> "b-nein28" [label="unklar"];
+  "bisher" -> "b-weiter" [label="unklar"];
+  "unter" -> "b-weiter" [label="unklar"];
+  "zwei" -> "b-weiter" [label="unklar"];
+}
