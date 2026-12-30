@@ -36,7 +36,7 @@ Die Bilder folgen den §§ 7 bis 20 und 57 bis 58c des Staatsbürgerschaftsgeset
 
 * **Jahre zählen ununterbrochen:** Mehr als ein Fünftel der Zeit im Ausland, eine Rückkehrentscheidung, ein Aufenthaltsverbot oder mehr als sechs Monate Haft beginnen die Frist neu (§ 15).
 * **Lebensunterhalt:** Ihr Einkommen muss im Schnitt von 36 Monaten die Richtsätze erreichen. Miete bis zum Wert der freien Station zählt nicht. Beträge und Beispiele: [Lebensunterhalt bei der Einbürgerung](fragen/lebensunterhalt-bei-der-einbuergerung.html). Zeiten mit Kinderbetreuungsgeld gelten als gesichert.
-* **Deutsch und Prüfung:** Für den Weg mit B2 Deutsch brauchen Sie das B2-Zeugnis. Ausnahmen gelten etwa für Kinder unter 14 und für Schulkinder mit positivem Deutsch.
+* **Deutsch und Prüfung:** Für den Weg mit B2 Deutsch brauchen Sie das B2-Zeugnis. Ausgenommen sind etwa Kinder unter 14, Volksschulkinder, ältere Schulkinder mit positivem Deutsch und frühere Staatsbürger nach § 10 Abs 4.
 * **Frühere Staatsbürger:** Nach 10 Jahren Staatsbürgerschaft, als Kind verlorener Staatsbürgerschaft oder Verlust durch Heirat gibt es eigene Wege (§§ 10 Abs 4, 12 Abs 1 Z 2, 13).
 * **Kinder:** Ein Kind unter 14 eines österreichischen Vaters kann einen eigenen Anspruch haben (§ 12 Abs 2). Für Kinder stellt der gesetzliche Vertreter den Antrag.
 * **Danach:** Mit Bescheid können Sie einen [Reisepass](fragen/reisepass-und-personalausweis.html) beantragen. Was bei einem zweiten Pass passiert, zeigt [Verliere ich die Staatsbürgerschaft?](staatsbuergerschaft-verlust-diagramm.md)

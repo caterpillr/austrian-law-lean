@@ -125,7 +125,7 @@ def bild4 : Baum Lage Blatt :=
     (.blatt .ausschlussOffen)
 
 def bild5 : Baum Lage Blatt :=
-  .fragen3 "verbot" "Läuft ein Verfahren zur\nAufenthaltsbeendigung, oder\ngibt es eine Ausweisung, ein\nEinreiseverbot oder eine\nEU-Rückführung gegen Sie, oder\nein fremdenrechtliches\nHindernis?" Lage.aufenthaltsverbot "NOR40278073" (linkV `Allgemein)
+  .fragen3 "verbot" "Läuft ein Verfahren zur\nAufenthaltsbeendigung, oder\ngibt es ein Einreiseverbot, eine\nAusweisung (letzte 18 Monate),\neine EU-Rückführung oder ein\nanderes Hindernis?" Lage.aufenthaltsverbot "NOR40278073" (linkV `Allgemein)
           (.blatt .aufenthaltsverbot)
           (.fragen3 "verw" "Wurden Sie mehrmals wegen\nschwerer\nVerwaltungsübertretungen\nbestraft (etwa Alkohol am\nSteuer, ohne Führerschein,\nFremdenrecht)?" Lage.verwaltung "NOR40278073" (linkV `Allgemein)
             (.blatt .verwaltung)
@@ -135,9 +135,9 @@ def bild5 : Baum Lage Blatt :=
     (.blatt .ausschlussOffen)
 
 def bild6 : Baum Lage Blatt :=
-  .fragen3 "eink" "Reichten Ihre Einkünfte im\nSchnitt von 36 Monaten aus den\nletzten 6 Jahren (die letzten 6\nMonate dabei), ohne\nSozialhilfe?" Lage.einkommen "NOR40278073" linkU
+  .fragen3 "eink" "Reichten Erwerb, Unterhalt oder\nVersicherungsleistungen im\nSchnitt von 36 Monaten aus 6\nJahren (die letzten 6 dabei),\nohne Sozialhilfe?" Lage.einkommen "NOR40278073" linkU
     (.blatt .weiter7)
-    (.fragen3 "unv" "Können Sie wegen Behinderung\noder schwerer Dauerkrankheit\nnicht mehr verdienen\n(Gutachten)?" Lage.unverschuldet "NOR40278073" linkU
+    (.fragen3 "unv" "Können Sie ohne eigene Schuld\ndauerhaft nicht genug verdienen\n(etwa Behinderung, Krankheit)?" Lage.unverschuldet "NOR40278073" linkU
       (.blatt .weiter7) (.blatt .einkommen) (.blatt .unterhaltOffen))
     (.blatt .unterhaltOffen)
 
@@ -145,7 +145,7 @@ def bild7 : Baum Lage Blatt :=
   let pass : Baum Lage Blatt :=
     .fragen3 "pass" "Geben Sie Ihre bisherige\nStaatsangehörigkeit nicht auf,\nobwohl Sie könnten, oder\nbehalten Sie sie absichtlich?" Lage.passBehalten "NOR40278073" (linkV `Allgemein)
       (.blatt .pass) (.blatt .antrag) (.blatt .unterhaltOffen)
-  .fragen3 "ausn" "Sind Sie unter 14, nicht\nhandlungsfähig, laut Amtsarzt\nzu krank, im Pflichtschulalter\nin der Schule oder Nachkomme\nVerfolgter?" Lage.ausnahme "NOR40193317" (linkE `schuelerNachweise)
+  .fragen3 "ausn" "Sind Sie unter 14, nicht\nhandlungsfähig, laut Amtsarzt\nzu krank, Schulkind (Volksschule\noder mit Deutsch positiv) oder\nfrüher 10 Jahre Österreicher?" Lage.ausnahme "NOR40193317" (linkE `schuelerNachweise)
     pass
     (.fragen3 "deu" "Haben Sie ausreichende\nDeutschkenntnisse (oder\nMuttersprache) und die Prüfung\nüber Österreich (oder Abschluss\nin Geschichte)?" Lage.deutschPruefung "NOR40193317" (linkV `nachweiseErfuellt)
       pass (.blatt .deutsch) (.blatt .unterhaltOffen))
@@ -175,7 +175,7 @@ def Blatt.kasten : Blatt → Kasten
   | .derzeitNicht => k "derzeit" "Derzeit nicht über diese\nWege. Prüfen Sie später\nwieder. Auch möglich:\nEhepartner im Staatsdienst\nim Ausland, Kind eines\nÖsterreichers, Leistungen\n(Bundesregierung)." "NOR40278073" (linkV `kuerzesteFrist)
   | .dauerOffen => k "dauoffen" "Offen: Lassen Sie Ihre\nZeiten von der Behörde\nnachrechnen (Aufenthalt,\nNiederlassung, Wohnsitz)." "NOR40278073" (linkV `aufenthaltErfuellt)
   | .neueFrist => k "neufrist" "Die Frist läuft neu, ab der\nletzten rechtmäßigen Einreise.\nEine aufgehobene, unbegründete\nRückkehrentscheidung zählt\nnicht." "NOR40278075" (linkV `auslandUnterbricht)
-  | .strafe => k "strafe" "Derzeit nicht. Eine\nVerurteilung zählt nicht mehr,\nwenn sie nicht mehr in\nStrafregisterauskünfte an die\nBehörde aufgenommen werden\ndarf. Bei Jugendstraftaten\nfragen Sie nach." "NOR40278073" (linkV `Allgemein)
+  | .strafe => k "strafe" "Derzeit nicht. Eine Verurteilung\nzählt nicht mehr, wenn sie nicht\nmehr in Strafregisterauskünfte\nan die Behörde aufgenommen\nwird. Auslandsurteile nur, wenn\ndie Tat auch hier strafbar und\ndas Verfahren fair war." "NOR40278073" (linkV `Allgemein)
   | .verfahren => k "verfahren" "Warten Sie den Abschluss ab.\nSolange das Verfahren läuft,\nwird nicht verliehen." "NOR40278073" (linkV `Allgemein)
   | .aufenthaltsverbot => k "aufverbot" "Derzeit nicht. Fragen Sie eine\nRechtsberatung, was das\nHindernis beendet und wann." "NOR40278073" (linkV `Allgemein)
   | .verwaltung => k "verwaltung" "Derzeit nicht. Nach der Tilgung\nder Strafen wieder prüfen." "NOR40278073" (linkV `Allgemein)
@@ -185,9 +185,9 @@ def Blatt.kasten : Blatt → Kasten
   | .weiter5 => k "weiter5" "Weiter mit Bild 5." "NOR40278073" (linkV `allgemeinErfuellt)
   | .weiter6 => k "weiter6" "Weiter mit Bild 6." "NOR40278073" (linkV `allgemeinErfuellt)
   | .weiter7 => k "weiter7" "Weiter mit Bild 7." "NOR40278073" linkU
-  | .einkommen => k "einkommen" "Derzeit nicht. Prüfen Sie\nwieder, wenn Einkommen oder\nUnterhalt reichen, oder fragen\nSie, ob Ihr Grund als\nunverschuldet gilt." "NOR40278073" linkU
+  | .einkommen => k "einkommen" "Derzeit nicht. Prüfen Sie wieder,\nwenn Einkommen oder Unterhalt\nreichen. Zeiten mit\nKinderbetreuungsgeld zählen als\ngedeckt. Fragen Sie die Behörde." "NOR40278073" linkU
   | .deutsch => k "deutsch" "Noch nicht. Holen Sie den\nNachweis: Deutsch und die\nPrüfung (wiederholbar)." "NOR40193317" (linkV `nachweiseErfuellt)
-  | .pass => k "kpass" "Die Staatsbürgerschaft darf\ndann nicht verliehen werden.\nKlären Sie den Austritt vorher\nmit dem anderen Staat." "NOR40278073" (linkV `allgemeinErfuellt)
+  | .pass => k "kpass" "Die Staatsbürgerschaft darf dann\nnicht verliehen werden, wenn\nder Austritt möglich und\nzumutbar ist. Klären Sie ihn\nvorher mit dem anderen Staat." "NOR40278073" (linkV `allgemeinErfuellt)
   | .antrag => k "antrag" "Antrag persönlich bei der\nLandesregierung. Mit anderer\nStaatsangehörigkeit meist\nzuerst die Zusage, dann 2 Jahre\nfür den Austritt. Die Behörde\nprüft Ihr Gesamtverhalten." "NOR40112634" (linkV `pruefe)
   | .unterhaltOffen => k "unterhaltoffen" "Offen: Lassen Sie Einkommen,\nNachweise und Austritt von der\nBehörde prüfen, bevor Sie\nbeantragen." "NOR40278073" (linkV `pruefe)
 
