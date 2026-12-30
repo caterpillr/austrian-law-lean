@@ -532,7 +532,7 @@ THEMA_GESETZ = {
        "VbVG VerG WiEReG UWG KartG WettbG PSG StiftEG OeZG BVergG LandesVergabe KtnVergRSG SbgVergKG VbgVergNG BgldVergRSG StmkVergRSG GebG NoVAG MinStG NEHG ALSAG LFAbgabe LandesAbg Einfuhr PakStG FlugAbgG VersStG EKEG URG HAG BgldKFBG "
        "ElAbgG ErdgasAbgG KohleAbgG EnAbgVergG EKBSG EKBFG Energieabgaben TabStG AlkStG BierStG TabMG SchaumwStG KfzStG "
        "WrTanzG OoeTanzG StmkTanzG WKG AKG LWKammer WerbeAbgG KatFG DigiStG StabAbgG MinBestG ZuwAbgG VfGG VwGG BVwAbgV KGG PunzG TAeG ZTG FSchStG TourismusAbg GemeindeAbg AbgEO "
-       "BgldBuG KtnBuG NOeBuG StmkBuG WrBuG Tanzschulen TSchischG SbgSSchG KtnSSchG KtnMSchG NOeMSchG OoeMSchG TirMSchG VbgOeffnV NOeOeffnV StmkOeffnV SbgOeffnV",
+       "BgldBuG KtnBuG NOeBuG StmkBuG WrBuG Tanzschulen TSchischG SbgSSchG KtnSSchG NOeSportG KtnMSchG NOeMSchG OoeMSchG TirMSchG VbgOeffnV NOeOeffnV StmkOeffnV SbgOeffnV",
     6: "AGesVG AVG VStG VwGVG ZustG StGB StPO GSchG JGG SMG SPG WaffGG StVO FSG KFG WaffG PyroTG TSchG TTG TVG TilgG StRegG GSpG BStMG WrParkG WrVG "
        "NOeVAG StmkVAG KtnVAG TirVAG VbgVAG SbgVAG NOeHHG WrTHG TNRSG VOG LFG ZLPV GelverkG KflG GuetbefG SeilbG SchFG StVG BewHG EisbG WLSG StLSG OoePolStG Landespolizeistrafrecht OoeHHG BgldLSG KtnLSiG SbgLSG TirLPG VbgLSG "
        "FSGGV LandesProstitution OoeProstG KtnProstG NOeProstG StmkProstG WrProstG WrWettG StEG",
@@ -2042,7 +2042,7 @@ FRAGEN_GRUPPE = {
     "BeitragsschuldenUndHaftung": 2,  # AustrianLawLean/Fragen/BeitragsschuldenUndHaftung.lean (ASVG §§ 60 bis 70a)
     "KrankengeldUndSpital": 2,  # AustrianLawLean/Fragen/KrankengeldUndSpital.lean (ASVG §§ 137 bis 168)
     "TirBSFG": 2,  # AustrianLawLean/Fragen/TirBSFG.lean (Tiroler Bergsportführergesetz, TBSFG §§ 1, 2, 4, 9)
-    "NOeSportG": 2,  # AustrianLawLean/Fragen/NOeSportG.lean (NÖ Sportgesetz §§ 15, 26b, 28)
+    "NOeSportG": 2,  # AustrianLawLean/Fragen/NOeSportG.lean (NÖ Sportgesetz §§ 15 bis 30h)
     "StBSpGDVO": 2,  # AustrianLawLean/Fragen/StBSpGDVO.lean (StBSpG-DVO §§ 2, 7, 12, 42)
     "Feuerpolizei": 3,  # AustrianLawLean/Fragen/Feuerpolizei.lean (Rauchfangkehrer, Feuerbeschau, Brandschutz in NÖ und Vorarlberg)
     "Krankenbehandlung": 2,  # AustrianLawLean/Fragen/Krankenbehandlung.lean (ASVG §§ 116 bis 135)
