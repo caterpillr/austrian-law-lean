@@ -2757,6 +2757,7 @@ import AustrianLawLean.Fragen.Notargebuehren
 import AustrianLawLean.Fragen.Notariatstarif
 import AustrianLawLean.Fragen.NotariatstarifWeitere
 import AustrianLawLean.Fragen.NotstandshilfeAllaussagen
+import AustrianLawLean.Fragen.Objektivierung
 import AustrianLawLean.Fragen.OeffisBahn1
 import AustrianLawLean.Fragen.OeffisBahn1Rest
 import AustrianLawLean.Fragen.Oeffnungszeiten
@@ -4317,6 +4318,7 @@ import AustrianLawLean.KtnNSG.Draussen
 import AustrianLawLean.KtnOBG.Bewilligung
 import AustrianLawLean.KtnOBG.Strafen
 import AustrianLawLean.KtnOBG.Verfahren
+import AustrianLawLean.KtnOG.Objektivierung
 import AustrianLawLean.KtnPFG.Foerderung
 import AustrianLawLean.KtnPFG.Raten
 import AustrianLawLean.KtnPFG.Wahlwerbung

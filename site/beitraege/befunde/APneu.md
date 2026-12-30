@@ -1,0 +1,2 @@
+## Neu, noch nicht eingeordnet
+- **Kärnten: wer bei der Aufnahme in den Landesdienst ohne neue Ausschreibung eingestellt werden darf.** Die Ausnahme nach § 4 Abs 3 K-OG hängt an einer Zwei-Jahres-Frist, an vergleichbarer Planstelle und an wichtigen dienstlichen Gründen; die Vorauswahl ab zehn Bewerbern und die Aufnahmeempfehlung nach Durchschnitt 3 sind im Modell gerechnet, die Fristen nur bis zum Feiertag.
