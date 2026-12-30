@@ -7,6 +7,11 @@ import AustrianLawLean.TirKKMG.Notfallplaene
 
 Die Zeilen der Fristen-Seite; Dauer und Grenzfälle kommen aus den Fachmodulen.
 
+## Geltungsbeginn
+
+Die Antragszeile gilt für Auslagen ab dem 1. September 2025 (`TirKKMG.Verguetung.stichtag`), die Zeile zum Notfallplan für
+Inbetriebnahmen ab dem 1. Mai 2025 (`TirKKMG.Notfallplaene.stichtag`); davor antworten die Fachfunktionen `offen`.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: Übersichtsseite Fristen: Antrag der Lawinenkommission binnen eines Jahres, interner Notfallplan drei Monate vorher (§§ 13, 26 Tir. KKMG 2025) | `tir_kkmg_fristen`
@@ -42,5 +47,14 @@ theorem tir_kkmg_fristen :
     AustrianLawLean.TirKKMG.Verguetung.antragJahrRechtzeitig .barauslagen ⟨2027, 3, 1⟩ ⟨2028, 3, 2⟩ = .nein ∧
     AustrianLawLean.TirKKMG.Notfallplaene.vorlaufRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 4, 1⟩ = .ja ∧
     AustrianLawLean.TirKKMG.Notfallplaene.vorlaufRechtzeitig ⟨2026, 7, 1⟩ ⟨2026, 4, 2⟩ = .nein := by decide +kernel
+
+/-- Erster Tag der Fassung, die die Antragszeile beschreibt (§ 26 Tir. KKMG 2025). -/
+def giltAb : AustrianLawLean.Grundlagen.Datum := AustrianLawLean.TirKKMG.Verguetung.stichtag
+
+/-- Auslagen vor dem Geltungsbeginn beurteilt das Modell nicht. -/
+theorem tir_kkmg_fristen_vorher :
+    giltAb = ⟨2025, 9, 1⟩ ∧
+    AustrianLawLean.TirKKMG.Verguetung.antragJahrRechtzeitig .barauslagen ⟨2025, 8, 31⟩ ⟨2025, 9, 1⟩ = .offen := by
+  decide +kernel
 
 end AustrianLawLean.Alltagsfristen.TirKKMG

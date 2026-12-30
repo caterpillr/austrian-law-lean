@@ -7,6 +7,11 @@ import AustrianLawLean.KrntSpAG.Massnahmen
 
 Die Zeilen der Fristen-Seite; Dauer und Grenzfälle kommen aus den Fachmodulen.
 
+## Geltungsbeginn
+
+Die Haftungszeile gilt für Verluste ab dem 10. Dezember 2024 (`KrntSpAG.Salon.giltAb`), die Meldezeile für Beschlagnahmen ab dem
+6. Dezember 2012 (`KrntSpAG.Massnahmen.giltAb25`). Für frühere Fälle geben die Fachfunktionen `none`.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: Übersichtsseite Fristen: Haftungsklage je Verlust binnen drei Jahren, Meldung nach Beschlagnahme binnen vier Wochen (§§ 14, 25 K-SGAG) | `krnt_spag_fristen`
@@ -41,5 +46,14 @@ theorem krnt_spag_fristen :
     AustrianLawLean.KrntSpAG.Salon.klageRechtzeitig (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2025, 5, 5⟩ ⟨2028, 5, 5⟩ = some .ja ∧
     AustrianLawLean.KrntSpAG.Salon.klageRechtzeitig (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2025, 5, 4⟩ ⟨2028, 5, 5⟩ = some .nein ∧
     AustrianLawLean.KrntSpAG.Massnahmen.meldefristEnde ⟨2026, 3, 2⟩ = ⟨2026, 3, 30⟩ := by decide +kernel
+
+/-- Erster Tag der Fassung, die die Haftungszeile beschreibt (§ 14 K-SGAG). -/
+def giltAb : AustrianLawLean.Grundlagen.Datum := AustrianLawLean.KrntSpAG.Salon.giltAb
+
+/-- Ein Verlust vor dem Geltungsbeginn wird nicht beurteilt. -/
+theorem krnt_spag_fristen_vorher :
+    giltAb = ⟨2024, 12, 10⟩ ∧
+    AustrianLawLean.KrntSpAG.Salon.klageRechtzeitig (AustrianLawLean.Grundlagen.Fristende.argKalender .offen) ⟨2024, 12, 9⟩ ⟨2025, 1, 1⟩ = none := by
+  decide +kernel
 
 end AustrianLawLean.Alltagsfristen.KrntSpAG
