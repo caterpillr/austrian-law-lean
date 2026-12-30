@@ -1,0 +1,23 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000360",
+  "indizes": [
+    "21 Dienst- und Personalvertretungsrecht der Landesbediensteten"
+  ],
+  "normen": [
+    {
+      "kurz": "K-DRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000360",
+      "art": "§",
+      "nummer": "143",
+      "dokumentnummer": "LKT40013535",
+      "hash": "sha256:3d9bedea3aa09d039ddf23bff687565bf7920109e36dd27c0706a60163c862dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KtnLVwG/Bezuege.lean"
+      ]
+    }
+  ]
+}

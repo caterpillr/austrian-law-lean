@@ -21,8 +21,8 @@ eine Gesamtfläche von fünf Hektar oder zumindest eine Futterfläche von drei H
 * Die beiden Flächen sind Alternativen („oder“): eine davon genügt. Das Flächenmerkmal ist aber notwendig: Fehlt es, ist es nein,
   unabhängig von der Eignung.
 * Flächen in Quadratmetern (fünf Hektar = 50 000 m², drei Hektar = 30 000 m²), damit keine Rundung nötig ist.
-* Die Flächenmerkmale gelten für die Kulturfläche der Alm selbst. Die „sonstigen dazugehörigen Grundflächen, Gebäude und andere Anlagen“
-  des § 6b Abs 3 zählen nicht zu den fünf bzw. drei Hektar und werden nicht als eigene Alm geprüft; die Eingabe `gesamtM2` ist die
+* Die Flächenmerkmale gelten für die Kulturfläche der Alm selbst. Was § 6b Abs 3 als „sonstige dazugehörige Grundflächen, Gebäude und andere Anlagen“
+  nennt, zählt nicht zu den fünf bzw. drei Hektar und werden nicht als eigene Alm geprüft; die Eingabe `gesamtM2` ist die
   Kulturfläche ohne sie.
 * Die Eigenschaft als Kulturfläche (Kärntner Kulturflächenschutzgesetz § 2 Abs 3 und 4) und die Eignung (Entfernung, Höhenlage,
   Vegetationsperiode) sind Wertungseingaben, je ohne Voreinstellung. Das Kulturflächenschutzgesetz ist nicht modelliert.
@@ -36,7 +36,7 @@ die Texte sind nicht gelesen. Keine Rechtssätze eingebunden.
 ## Befunde
 
 * Eine Kulturfläche unter fünf Hektar Gesamtfläche und unter drei Hektar Futterfläche ist keine Alm im Sinne des § 6b Abs 3, auch wenn
-  Kulturfläche und Eignung feststehen (`alm_flaeche_fehlt_nein`).
+  Kulturfläche und Eignung feststehen.
 * An beiden Grenzen entscheidet der Wert: 49 999 m² Gesamtfläche (mit Futterfläche 29 999 m²) genügen nicht, 50 000 m² genügen
   (`alm_grenze_gesamt`, `alm_grenze_gesamt_unter`, `alm_grenze_futter`). Die Grenze gilt nur seit 16. Dezember 2020; für frühere Tage gibt `almNachAm` `none`.
 
@@ -78,7 +78,7 @@ def almNach (kulturflaeche eignung : Wertung) (gesamtM2 futterM2 : Nat) : Wertun
 def almNachAm (stichtag : Datum) (kulturflaeche eignung : Wertung) (gesamtM2 futterM2 : Nat) : Option Wertung :=
   if Datum.lt stichtag ⟨2020, 12, 16⟩ then none else some (almNach kulturflaeche eignung gesamtM2 futterM2)
 
-/-- Fehlt das Flächenmerkmal, ist es nein, auch wenn Kulturfläche und Eignung offen sind. -/
+/-- Ausgewiesen (entfaltet die Definition): Fehlt das Flächenmerkmal, ist es nein, auch wenn Kulturfläche und Eignung offen sind. -/
 theorem alm_flaeche_fehlt_nein (k e : Wertung) (g f : Nat) (h : flaecheReicht g f = false) :
     almNach k e g f = nein := by
   unfold almNach

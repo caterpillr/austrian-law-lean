@@ -26,7 +26,7 @@ Keine Rechtsauskunft. Siehe README.
 § 24 Abs 2: „Das Gehalt eines Landesverwaltungsrichters beträgt: […]“ (Gehaltsstufen 1 bis 11, Euro-Tabelle).
 
 § 24 Abs 3: „Dem Präsidenten und dem Vizepräsidenten gebührt eine Verwendungszulage in Prozentsätzen des
-Gehaltes eines Landesverwaltungsrichters der Gehaltsstufe 1: 1. Präsident 25 %; 2. Vizepräsident 15 %.“
+Gehaltes eines Landesverwaltungsrichters der Gehaltsstufe 1: 1. Präsident 25 % 2. Vizepräsident 15 %“.
 
 § 24 Abs 4: „Für die Vorrückung ist der Vorrückungsstichtag maßgebend. Der für die Vorrückung in die zweite
 Gehaltsstufe erforderliche Zeitraum beträgt abweichend von § 143 Abs. 1 K-DRG sieben Jahre, ansonsten vier
@@ -42,7 +42,7 @@ Landesverwaltungsrichters der Gehaltsstufe 1.“
 * **Vollendete Jahre (Lesart).** Für die Dienstalterszulage zählt das Modell die vier Jahre wie das Lebensalter nach
   § 903 ABGB (`lebensalter`).
 * **Rundung (Lesart, nicht geregelt).** Das Kärntner Gesetz enthält in § 24 keine Rundungsregel. Ergibt ein
-  Prozentsatz keinen ganzen Cent, ist der Betrag `none` („nicht in ganzen Cent und keine Rundungsregel gelesen“),
+  Prozentsatz keinen ganzen Cent, ist der Betrag `none` (‚nicht in ganzen Cent und keine Rundungsregel gelesen‘),
   nicht gerundet. Ob das K-DRG 1994 eine Rundung vorsieht, ist nicht geprüft.
 
 ## Rechtsprechung
