@@ -50,20 +50,21 @@ def genehmigtDurchSchweigen (eingelangt heute : Datum) (einwand : Option Datum) 
     Vier Wochen; ein Ende an einem freien Tag und das Frühjahr 2020 rechnet `Halter.ueberpruefungRechtzeitig`.
     @key p3/abs6/z3 -/
 def ueberpruefungRechtzeitig (unterrichtet antrag : Datum) : Wertung :=
-  Halter.ueberpruefungRechtzeitig unterrichtet antrag
+  Halter.ueberpruefungRechtzeitig ⟨2020, 7, 29⟩ unterrichtet antrag
 
 /-- § 2 Abs 6 K-TZG 2020: Verlangt die Antragstellerin die Überprüfung der beabsichtigten Verweigerung der Anerkennung
     rechtzeitig? 50 Tage ab Erhalt der begründeten Erklärung (`erhalten`).
     @key p2@LKT40014834/abs6 -/
 def verweigerungsUeberpruefungRechtzeitig (erhalten antrag : Datum) : Wertung :=
-  GrundverkehrFrist.antragsfristAnhaengig erhalten (Datum.plusTage erhalten 50)
-    (if Datum.le erhalten GrundverkehrFrist.covidEnde then ⟨2020, 6, 19⟩ else Datum.plusTage erhalten 50) antrag
+  if Datum.lt erhalten ⟨2020, 7, 29⟩ then .offen
+  else GrundverkehrFrist.antragsfristAnhaengig erhalten (Datum.plusTage erhalten 50) (Datum.plusTage erhalten 50) antrag
 
 /-- § 2 Abs 7 K-TZG 2020: Läuft die Frist der Behörde von 80 Tagen für die Entscheidung am Tag `heute` noch? Beginn mit dem
     Antrag auf Überprüfung (Lesart).
     @key p2@LKT40014834/abs7 -/
 def entscheidungsfristLaeuft (verlangt heute : Datum) : Wertung :=
-  GrundverkehrFrist.behoerdenfrist verlangt (Datum.plusTage verlangt 80) heute
+  if Datum.lt verlangt ⟨2020, 7, 29⟩ then .offen
+  else GrundverkehrFrist.behoerdenfrist verlangt (Datum.plusTage verlangt 80) heute
 
 /-- § 2 Abs 1 K-TZG 2020: Sitz in Kärnten und die Anforderungen der Verordnung (EU) 2016/1012.
     @key p2@LKT40014834/abs1 -/
@@ -94,6 +95,12 @@ example : genehmigtDurchSchweigen ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ none .ja = 
     verweigerungsUeberpruefungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 22⟩ = .nein ∧
     entscheidungsfristLaeuft ⟨2026, 3, 2⟩ ⟨2026, 5, 21⟩ = .ja ∧ entscheidungsfristLaeuft ⟨2026, 3, 2⟩ ⟨2026, 5, 22⟩ = .nein ∧
     anerkennung ⟨2026, 3, 2⟩ false .ja = .nein := by
+  decide +kernel
+
+/-- Vor dem Inkrafttreten rechnet keine der Fristen. -/
+example : ueberpruefungRechtzeitig ⟨2018, 3, 2⟩ ⟨2018, 3, 3⟩ = .offen ∧
+    entscheidungsfristLaeuft ⟨2018, 3, 2⟩ ⟨2018, 3, 3⟩ = .offen ∧
+    verweigerungsUeberpruefungRechtzeitig ⟨2018, 3, 2⟩ ⟨2018, 3, 3⟩ = .offen := by
   decide +kernel
 
 /-! Stellen ohne eigenes Modell:

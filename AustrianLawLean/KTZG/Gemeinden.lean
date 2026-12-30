@@ -42,7 +42,9 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 inductive Tier where
   | rind
   | pferd
-  | andere
+  | schweinSchafZiege
+  /-- Ein Tier außerhalb des Geltungsbereichs (§ 1 Abs 2: Rinder, Schweine, Schafe, Ziegen, Equiden). -/
+  | sonstiges
   deriving DecidableEq, Repr
 
 /-- § 21 Abs 1: seit diesem Tag gilt das Gesetz. -/
@@ -59,17 +61,20 @@ inductive Beitrag where
     Nicht in der Pferdezucht.
     @key p14/abs1 -/
 def vatertierPflicht (stichtag : Datum) (tier : Tier) : Wertung :=
-  if Datum.lt stichtag inkraft then .offen else if tier = .pferd then .nein else .ja
+  if Datum.lt stichtag inkraft then .offen else if tier = .pferd || tier = .sonstiges then .nein else .ja
 
 /-- § 14 Abs 2: Der Beitrag zu den Samenkosten je Samenportion bei einer Besamung am `stichtag`: 500 Cent bei Rindern, 450
-    bei allen anderen Tieren, keine Pflicht in der Pferdezucht.
+    bei Schweinen, Schafen und Ziegen, keine Pflicht in der Pferdezucht. Die Pflicht besteht gegenüber landwirtschaftlichen
+    Betrieben (`betrieb`); ob die Gemeinde stattdessen den Jahresbeitrag wählt, ist ihre Sache (`alternativeCent`).
     @key p14/abs2 -/
-def samenBeitrag (stichtag : Datum) (tier : Tier) : Beitrag :=
+def samenBeitrag (stichtag : Datum) (betrieb : Bool) (tier : Tier) : Beitrag :=
   if Datum.lt stichtag inkraft then .offen
+  else if !betrieb then .keinePflicht
   else match tier with
     | .rind => .cent 500
-    | .andere => .cent 450
+    | .schweinSchafZiege => .cent 450
     | .pferd => .keinePflicht
+    | .sonstiges => .keinePflicht
 
 /-- § 14 Abs 2 Satz 3: Der alternative Beitrag: 1 200 Cent je Kalenderjahr für jedes deckfähige weibliche Rind ab dem 18.
     Lebensmonat. Zählt das Rind mit dem Geburtsdatum `geburt` im Jahr `jahr`? Das Jahr 2020 und frühere: offen (das Gesetz
@@ -85,8 +90,8 @@ def rindZaehlt (deckfaehig : Bool) (geburt : Datum) (jahr : Nat) : Wertung :=
 /-- § 14 Abs 5: Die Gemeinden dürfen höhere Beiträge zu den Samenkosten leisten. Genügt `betrag` Cent je Portion? Ohne
     gesetzliche Pflicht ist nichts zu prüfen (`none`), ebenso vor dem Inkrafttreten.
     @key p14/abs5 -/
-def samenBeitragReicht (stichtag : Datum) (tier : Tier) (betrag : Nat) : Option Bool :=
-  match samenBeitrag stichtag tier with
+def samenBeitragReicht (stichtag : Datum) (betrieb : Bool) (tier : Tier) (betrag : Nat) : Option Bool :=
+  match samenBeitrag stichtag betrieb tier with
   | .cent c => some (c ≤ betrag)
   | _ => none
 
@@ -105,16 +110,20 @@ theorem alternative_hoechstens_zwoelf :
     alternativeCent 1 = 1200 ∧ 2 * 500 < alternativeCent 1 ∧ alternativeCent 1 < 3 * 500 := by
   decide
 
-example : samenBeitrag ⟨2026, 6, 1⟩ .rind = .cent 500 ∧ samenBeitrag ⟨2026, 6, 1⟩ .andere = .cent 450 ∧
-    samenBeitrag ⟨2026, 6, 1⟩ .pferd = .keinePflicht ∧ samenBeitrag ⟨2020, 7, 28⟩ .rind = .offen ∧
+example : samenBeitrag ⟨2026, 6, 1⟩ true .rind = .cent 500 ∧ samenBeitrag ⟨2026, 6, 1⟩ true .schweinSchafZiege = .cent 450 ∧
+    samenBeitrag ⟨2026, 6, 1⟩ true .pferd = .keinePflicht ∧ samenBeitrag ⟨2020, 7, 28⟩ true .rind = .offen ∧
     vatertierPflicht ⟨2026, 6, 1⟩ .pferd = .nein ∧ vatertierPflicht ⟨2026, 6, 1⟩ .rind = .ja ∧
-    samenBeitragReicht ⟨2026, 6, 1⟩ .rind 499 = some false ∧ samenBeitragReicht ⟨2026, 6, 1⟩ .rind 500 = some true ∧
-    samenBeitragReicht ⟨2026, 6, 1⟩ .pferd 0 = none ∧ stutenBeitragZulaessig 7200 = true ∧ stutenBeitragZulaessig 7201 = false := by
+    samenBeitragReicht ⟨2026, 6, 1⟩ true .rind 499 = some false ∧ samenBeitragReicht ⟨2026, 6, 1⟩ true .rind 500 = some true ∧
+    samenBeitragReicht ⟨2026, 6, 1⟩ true .pferd 0 = none ∧ stutenBeitragZulaessig 7200 = true ∧ stutenBeitragZulaessig 7201 = false := by
   decide +kernel
 
 example : rindZaehlt true ⟨2024, 8, 1⟩ 2026 = .ja ∧ rindZaehlt true ⟨2024, 9, 1⟩ 2026 = .offen ∧
     rindZaehlt true ⟨2025, 7, 31⟩ 2026 = .offen ∧ rindZaehlt true ⟨2025, 8, 1⟩ 2026 = .nein ∧
     rindZaehlt false ⟨2020, 1, 1⟩ 2026 = .nein ∧ rindZaehlt true ⟨2018, 1, 1⟩ 2020 = .offen := by
+  decide +kernel
+
+example : samenBeitrag ⟨2026, 6, 1⟩ false .rind = .keinePflicht ∧ samenBeitrag ⟨2026, 6, 1⟩ true .sonstiges = .keinePflicht ∧
+    vatertierPflicht ⟨2026, 6, 1⟩ .sonstiges = .nein := by
   decide +kernel
 
 /-! Stellen ohne eigenes Modell:

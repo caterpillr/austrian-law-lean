@@ -50,14 +50,15 @@ def genehmigtDurchSchweigen (eingelangt heute : Datum) (einwand : Option Datum) 
     Vier Wochen; ein Ende an einem freien Tag und das Frühjahr 2020 rechnet `Halter.ueberpruefungRechtzeitig`.
     @key p3/abs4 -/
 def ueberpruefungRechtzeitig (unterrichtet antrag : Datum) : Wertung :=
-  Halter.ueberpruefungRechtzeitig unterrichtet antrag
+  Halter.ueberpruefungRechtzeitig ⟨2020, 8, 18⟩ unterrichtet antrag
 
 /-- § 2 Abs 3 NÖ TZG 2020: Läuft die Frist der Behörde von 90 Tagen, über die Anerkennung zu entscheiden, am Tag `heute`
     noch? `verlangt`: Tag, an dem die Überprüfung der beabsichtigten Verweigerung beantragt wurde (Beginn der 90 Tage als
     Lesart; der Text nennt nur „innerhalb von 90 Tagen“). Ein Anspruch auf Anerkennung folgt aus dem Ablauf nicht.
     @key p2/abs3 -/
 def entscheidungsfristLaeuft (verlangt heute : Datum) : Wertung :=
-  GrundverkehrFrist.behoerdenfrist verlangt (Datum.plusTage verlangt 90) heute
+  if Datum.lt verlangt ⟨2020, 8, 18⟩ then .offen
+  else GrundverkehrFrist.behoerdenfrist verlangt (Datum.plusTage verlangt 90) heute
 
 /-- § 2 Abs 2 NÖ TZG 2020: Sitz in Niederösterreich (neben den Anforderungen der Verordnung (EU) 2016/1012,
     `unionsrechtErfuellt`). Ohne Sitz im Land keine Anerkennung; mit Sitz entscheidet das Unionsrecht.
@@ -99,6 +100,11 @@ example : genehmigtDurchSchweigen ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ (some ⟨202
   decide +kernel
 
 example : anerkennung ⟨2026, 3, 2⟩ false .ja = .nein ∧ anerkennung ⟨2020, 8, 17⟩ false .ja = .offen := by
+  decide +kernel
+
+/-- Vor dem Inkrafttreten rechnet keine der Fristen. -/
+example : ueberpruefungRechtzeitig ⟨2018, 3, 2⟩ ⟨2018, 3, 3⟩ = .offen ∧
+    entscheidungsfristLaeuft ⟨2018, 3, 2⟩ ⟨2018, 3, 3⟩ = .offen := by
   decide +kernel
 
 /-! Stellen ohne eigenes Modell:

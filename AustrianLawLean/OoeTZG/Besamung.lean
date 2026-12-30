@@ -18,6 +18,8 @@ tätig sein.
 
 ## Nicht modelliert
 
+* Ob das Tier überhaupt unter das Gesetz fällt (Rinder, Schweine, Schafe, Ziegen, Equiden).
+* Ob eine nach dem Tilgungsgesetz getilgte Verurteilung innerhalb der fünf Jahre noch zählt.
 * Die Anforderungen an den Samen selbst (§ 8, Parameter `entspricht`), § 9 Abs 3 Z 1 bis 4 und Abs 4, die Verwendung von
   Embryonen.
 * § 12 Abs 6 bis 8 (Bescheinigung oder Bescheid als Folge, Mitteilungen), § 13 (Anerkennung nach dem Oö.

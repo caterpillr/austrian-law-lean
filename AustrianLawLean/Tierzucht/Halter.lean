@@ -18,6 +18,9 @@ Lesarten: Am fünften Jahrestag der Rechtskraft ist `ausschlussgrund` offen (ob 
 fünf Jahren“ liegt, sagt der Text nicht). Drei Monate und fünf Jahre werden nach Kalendermonaten mit dem letzten Tag des
 Monats gerechnet (`Datum.plusMonate`) und nicht auf einen Werktag verschoben, weil an ihrem Ende keine Handlung hängt.
 
+Geltungsbereich: Die Gesetze gelten für die Zucht von Rindern, Schweinen, Schafen, Ziegen und Equiden. Ob ein Tier darunter
+fällt, prüfen die Funktionen zur Besamung nicht.
+
 ## Geltungsbeginn
 
 Jedes Land setzt seinen Tag des Inkrafttretens ein (`inkraft`, Fundstellen in den Modulen der Länder, dort auch das
@@ -159,8 +162,9 @@ example : aufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 10⟩ = true ∧ aufzubewa
   decide +kernel
 
 /-- Gilt ein Zuchtprogramm durch Schweigen der Behörde als genehmigt (Stand am Tag `heute`)? `eingelangt`: Tag, an dem die
-    Anzeige bei der Behörde einlangte; `ende`: rechnerisches Ende der Frist; `einwand`: Tag, an dem Einwände (oder die
-    Verweigerung) mitgeteilt wurden; `vollstaendig`: Lagen die Unterlagen vollständig vor? Ob die Frist der Behörde an einem
+    Anzeige bei der Behörde einlangte; `ende`: rechnerisches Ende der Frist; `einwand`: Tag, an dem **begründete** Einwände
+    (oder die Verweigerung) mitgeteilt wurden, unbegründete zählen nicht. Lesart: Die Frist wirkt nur bei vollständigen
+    Unterlagen, auch wo der Text das nicht sagt; `vollstaendig`: Lagen die Unterlagen vollständig vor? Ob die Frist der Behörde an einem
     freien Tag rückt und wie sie im Frühjahr 2020 lief, rechnet `GrundverkehrFrist.behoerdenfrist`. -/
 def durchSchweigen (eingelangt ende heute : Datum) (einwand : Option Datum) (vollstaendig : Wertung) : Wertung :=
   let abgelaufen := Wertung.nicht (GrundverkehrFrist.behoerdenfrist eingelangt ende heute)
@@ -181,8 +185,9 @@ theorem durchSchweigen_braucht_unterlagen (e ende heute : Datum) (einwand : Opti
 
 /-- Der Antrag auf Überprüfung einer verweigerten Genehmigung: vier Wochen ab der Unterrichtung bzw. Zustellung
     (Frist in einem anhängigen Verfahren; Frühjahr 2020 mit Neubeginn am 1. Mai 2020). -/
-def ueberpruefungRechtzeitig (unterrichtet antrag : Datum) : Wertung :=
-  GrundverkehrFrist.antragsfristAnhaengig unterrichtet (Datum.plusTage unterrichtet 28)
+def ueberpruefungRechtzeitig (inkraft unterrichtet antrag : Datum) : Wertung :=
+  if Datum.lt unterrichtet inkraft then .offen
+  else GrundverkehrFrist.antragsfristAnhaengig unterrichtet (Datum.plusTage unterrichtet 28)
     (if Datum.le unterrichtet GrundverkehrFrist.covidEnde then ⟨2020, 5, 29⟩ else Datum.plusTage unterrichtet 28) antrag
 
 /-- Fachlich geeignet: mit abgeschlossener (oder gleichgestellter) Ausbildung bzw. anerkanntem Nachweis
@@ -226,7 +231,8 @@ inductive Person where
   deriving DecidableEq, Repr
 
 /-- Darf diese Person ein Tier künstlich besamen? Tierärztinnen brauchen nur die Berufsberechtigung; die
-    Eigenbestandsbesamung ist auf Eigentümer, Halter und deren Betriebsangehörige für die eigenen Tiere beschränkt. -/
+    Eigenbestandsbesamung ist auf den eigenen Bestand beschränkt (je nach Land Eigentümer, Halter und
+    Betriebsangehörige; in Vorarlberg nur Tierhalter und deren Betriebsangehörige). -/
 def besamen (f : Fassung) (inkraft tag : Datum) : Person → Taetigkeit
   | .tierarzt b => if Datum.lt tag inkraft then .offen else if b then .keinHindernis else .hindernis
   | .besamungstechniker p => techniker f inkraft tag p
@@ -247,22 +253,26 @@ def samenVerwendbar (entspricht : Wertung) (selberBetrieb : Bool) : Wertung :=
 /-- Die vorübergehende Tätigkeit einer in einem anderen Land niedergelassenen Besamungstechnikerin (Niederösterreich,
     Vorarlberg). `monate`: Monate der Ausübung in den letzten zehn Jahren; `meldung`: letzte schriftliche Meldung;
     `andereMeldung`: eine Meldung in einem anderen Bundesland wurde der Behörde vorher bekannt gegeben bzw. vorgelegt.
+    `geeignet`, `verlaesslichW`: fachliche Eignung und Verlässlichkeit; Lesart: Das allgemeine Erfordernis beider gilt auch für
+    die vorübergehende Tätigkeit.
     Am Tag der Meldung selbst offen („im Vorhinein“), am zweiten Jahrestag noch gedeckt (Lesart). -/
 def voruebergehend (niedergelassen reglementiert : Bool) (monate : Nat) (meldung : Option Datum) (andereMeldung : Bool)
-    (tag : Datum) : Taetigkeit :=
-  if !niedergelassen || (!reglementiert && monate < 12) then .hindernis
-  else if andereMeldung then .keinHindernis
-  else match meldung with
+    (geeignet verlaesslichW : Wertung) (tag : Datum) : Taetigkeit :=
+  if !niedergelassen || (!reglementiert && monate < 12) || Wertung.und geeignet verlaesslichW = .nein then .hindernis
+  else
+    let ja : Taetigkeit := if Wertung.und geeignet verlaesslichW = .ja then .keinHindernis else .offen
+    if andereMeldung then ja
+    else match meldung with
     | none => .hindernis
     | some m =>
       if Datum.lt tag m then .hindernis
       else if tag = m then .offen
-      else if Datum.le tag (Datum.plusJahre m 2) then .keinHindernis
+      else if Datum.le tag (Datum.plusJahre m 2) then ja
       else .hindernis
 
 /-- Ohne Niederlassung in einem anderen Land gibt es die vorübergehende Tätigkeit nicht. -/
-theorem voruebergehend_ohne_niederlassung (r : Bool) (n : Nat) (m : Option Datum) (a : Bool) (t : Datum) :
-    voruebergehend false r n m a t = .hindernis := by
+theorem voruebergehend_ohne_niederlassung (r : Bool) (n : Nat) (m : Option Datum) (a : Bool) (g v : Wertung)
+    (t : Datum) : voruebergehend false r n m a g v t = .hindernis := by
   simp [voruebergehend]
 
 end AustrianLawLean.Tierzucht.Halter
