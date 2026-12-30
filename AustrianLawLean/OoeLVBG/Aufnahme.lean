@@ -8,7 +8,8 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Oberösterreich, Oö. Landes-Vertragsbedienstetengesetz, Gesetzesnummer `10000420`, abgerufen am
-30. Dezember 2026, CC BY 4.0. § 3 (`LOO40018938`, seit 25. Mai 2018), § 22 (`LOO40022559`, seit 1. August 2021).
+30. Dezember 2026, CC BY 4.0. § 3 (`LOO40018938`, seit 25. Mai 2018), § 22 (`LOO40022559`, seit 1. August 2021), § 11 (`LOO40022557`, seit 1. August
+2021), § 64a (`LOO40017454`, seit 1. Jänner 2017).
 
 Zitate:
 * **§ 3 Abs 1**: „ein Lebensalter von mindestens 17 Jahren.“
@@ -19,7 +20,7 @@ Zitate:
 
 ## Geltungsbeginn
 
-`aufnahme` gibt vor dem 25. Mai 2018 `none`; die Vorrückung nach zwei Jahren gilt ab dem 1. Jänner 2017.
+`aufnahme` gibt vor dem 25. Mai 2018 `none`, `vorrueckung` vor dem 1. Jänner 2017.
 
 ## Rechtsprechung
 
@@ -34,6 +35,7 @@ Treffer.
 
 ## Lesarten
 
+* Nach Ablauf der Frist vorgerückt ist man ab dem Jahrestag der letzten Vorrückung.
 * Ein Alter ist mit dem Beginn des Geburtstags vollendet (§ 902 ABGB).
 * Das Absehen nach Abs 4 Satz 1 ist Ermessen und nur möglich, wenn einer der genannten Gründe vorliegt (Eingabe `absehensGrund`).
 
@@ -43,10 +45,12 @@ Treffer.
 * § 3 Abs 2a (Arbeitsplatz für Menschen mit Behinderung), Abs 3 (Deutschkenntnisse: Teil der Eignung), Abs 3a und 3b
   (Strafregisterauskunft), Abs 5 und 6 (Zeiten vor dem 18. Lebensjahr, Übernahme).
 * § 22 Abs 1 Satz 2 (Präklusion nach dem Oö. GG 2001), Abs 2 (übrige Regeln des Besoldungsdienstalters) und die Beförderungsrichtlinien;
-  § 85 Oö. LVBG (Einstufung zum 1. Jänner 2017). `vorrueckungNachZwei` setzt voraus, dass § 22 gilt (kein Oö. GG 2001).
+  § 85 Oö. LVBG (Einstufung zum 1. Jänner 2017). `vorrueckung` setzt voraus, dass § 22 gilt (kein Oö. GG 2001).
+* § 11 Abs 2 und 3 (Naheverhältnisse), §§ 57 und 58 (Sonderverträge und Sonderregelungen können abweichen); die Anwendbarkeit des
+  Gesetzes (§ 2) ist vorausgesetzt.
 -/
 
--- Modultabelle: §§ 3, 22 Oö. LVBG (Aufnahmevoraussetzungen, Absehen, Vorrückung) | `handlungsfaehigkeit_ohne_nachsicht`, `ooelvbg_unter_fuenfzehn`
+-- Modultabelle: §§ 3, 11, 22, 64a Oö. LVBG (Aufnahme, Absehen, vorbehaltene Verwendung, Vorrückung) | `handlungsfaehigkeit_ohne_nachsicht`, `ooelvbg_unter_fuenfzehn`
 
 namespace AustrianLawLean.OoeLVBG.Aufnahme
 
@@ -73,6 +77,8 @@ structure Bewerbung where
   fuenfzehnFestgelegt : Bool
   /-- Keine geeigneten Bewerber, soziale Gründe oder eine gesetzliche Verpflichtung des Landes. -/
   absehensGrund : Wertung
+  /-- § 11 Abs 4: Von der Verwendungsbeschränkung wird abgesehen. Nur bei vorbehaltener Verwendung ohne Staatsbürgerschaft gelesen. -/
+  nachsicht11 : Wertung
   deriving Repr
 
 inductive Ergebnis where
@@ -96,7 +102,30 @@ def staatErfuellt (b : Bewerbung) : Wertung :=
 def alterErfuellt (b : Bewerbung) : Bool :=
   Datum.vollendetAmAnfang b.geburt b.stichtag (if b.fuenfzehnFestgelegt then 15 else 17)
 
-/-- § 3 Abs 1, 2 und 4: die Aufnahmevoraussetzungen.
+/-- § 11 Abs 1 und 4: ob die Person auf dem Arbeitsplatz verwendet werden darf. Vor dem 1. August 2021 ist die Nachsicht nicht
+nach der damaligen Fassung geprüft (`offen`).
+@key 10000420/p11/abs1
+@key 10000420/p11/abs4
+@nicht-modelliert 10000420/p11/abs2: Naheverhältnisse zwischen Bediensteten, in diesem Paket nicht ausgearbeitet
+@nicht-modelliert 10000420/p11/abs3: Ausnahmen von Abs 2, in diesem Paket nicht ausgearbeitet -/
+def verwendbar11 (b : Bewerbung) : Wertung :=
+  match b.staat with
+  | .oesterreich => .ja
+  | _ => b.vorbehalten.nicht.oder (if Datum.lt b.stichtag ⟨2021, 8, 1⟩ then .offen else b.nachsicht11)
+
+/-- § 3 Abs 1, 2 und 4: die Aufnahmevoraussetzungen ohne § 11. -/
+def aufnahme3 (b : Bewerbung) : Ergebnis :=
+  if !b.handlungsfaehig then .ausgeschlossen
+  else match (staatErfuellt b).und (b.eignung.und (Wertung.ofBool (alterErfuellt b))) with
+    | .ja => .voraussetzungenErfuellt
+    | .offen => .offen
+    | .nein =>
+      match b.absehensGrund with
+      | .ja => .nurMitAbsehen
+      | .nein => .ausgeschlossen
+      | .offen => .offen
+
+/-- § 3 mit § 11: die Aufnahme auf den vorgesehenen Arbeitsplatz.
 @key 10000420/p3/abs1
 @key 10000420/p3/abs4
 @nicht-modelliert 10000420/p3/abs2a: Bedachtnahme auf behindertengerechte Arbeitsplätze ohne eigene Rechtsfolge
@@ -108,25 +137,24 @@ def alterErfuellt (b : Bewerbung) : Bool :=
 def aufnahme (b : Bewerbung) : Option Ergebnis :=
   if Datum.lt b.stichtag ⟨2018, 5, 25⟩ then none
   else some <|
-    if !b.handlungsfaehig then .ausgeschlossen
-    else match (staatErfuellt b).und (b.eignung.und (Wertung.ofBool (alterErfuellt b))) with
-      | .ja => .voraussetzungenErfuellt
-      | .offen => .offen
-      | .nein =>
-        match b.absehensGrund with
-        | .ja => .nurMitAbsehen
-        | .nein => .ausgeschlossen
-        | .offen => .offen
+    match verwendbar11 b, aufnahme3 b with
+    | .nein, _ => .ausgeschlossen
+    | _, .ausgeschlossen => .ausgeschlossen
+    | .offen, _ => .offen
+    | .ja, .voraussetzungenErfuellt => if b.staat ≠ .oesterreich ∧ b.vorbehalten ≠ .nein then .nurMitAbsehen else .voraussetzungenErfuellt
+    | .ja, e => e
 
 /-- § 3 Abs 4: Ohne volle Handlungsfähigkeit hilft auch das Absehen nicht. -/
 theorem handlungsfaehigkeit_ohne_nachsicht (b : Bewerbung) (h : b.handlungsfaehig = false)
     (ht : Datum.lt b.stichtag ⟨2018, 5, 25⟩ = false) : aufnahme b = some .ausgeschlossen := by
-  simp [aufnahme, h, ht]
+  have h3 : aufnahme3 b = .ausgeschlossen := by simp [aufnahme3, h]
+  simp only [aufnahme, ht, h3, Bool.false_eq_true, ↓reduceIte]
+  cases verwendbar11 b <;> rfl
 
 /-- Österreicherin, geboren am 15. Jänner 2000, geeignet. -/
 def musterBewerbung : Bewerbung :=
   { stichtag := ⟨2027, 1, 15⟩, geburt := ⟨2000, 1, 15⟩, staat := .oesterreich, vorbehalten := .nein, handlungsfaehig := true,
-    eignung := .ja, fuenfzehnFestgelegt := false, absehensGrund := .nein }
+    eignung := .ja, fuenfzehnFestgelegt := false, absehensGrund := .nein, nachsicht11 := .nein }
 
 /-- Anwendung: ohne Handlungsfähigkeit, trotz Grund zum Absehen. -/
 example : aufnahme { musterBewerbung with handlungsfaehig := false, absehensGrund := .ja } = some .ausgeschlossen :=
@@ -138,13 +166,15 @@ theorem ooelvbg_unter_fuenfzehn (b : Bewerbung) (h : Datum.vollendetAmAnfang b.g
   have ha : alterErfuellt b = false := by
     unfold alterErfuellt
     split <;> assumption
+  have h3 : aufnahme3 b ≠ .voraussetzungenErfuellt := by
+    unfold aufnahme3
+    rw [ha]
+    cases b.handlungsfaehig <;> cases staatErfuellt b <;> cases b.eignung <;> cases b.absehensGrund <;> decide
   unfold aufnahme
   split
   · simp
-  · split
-    · simp
-    · rw [ha]
-      cases staatErfuellt b <;> cases b.eignung <;> cases b.absehensGrund <;> decide
+  · revert h3
+    cases verwendbar11 b <;> cases aufnahme3 b <;> simp
 
 /-- Anwendung: 14 Jahre alt, mit Verordnung. -/
 example : aufnahme { musterBewerbung with geburt := ⟨2013, 1, 15⟩, fuenfzehnFestgelegt := true } ≠ some .voraussetzungenErfuellt :=
@@ -161,18 +191,53 @@ theorem ooelvbg_aufnahme_beispiele :
     aufnahme { musterBewerbung with staat := .gleichgestellt, vorbehalten := .ja } = some .ausgeschlossen ∧
     aufnahme { musterBewerbung with staat := .gleichgestellt, vorbehalten := .offen } = some .offen ∧
     aufnahme { musterBewerbung with staat := .sonst, absehensGrund := .ja } = some .nurMitAbsehen ∧
+    aufnahme { musterBewerbung with staat := .sonst, vorbehalten := .ja, absehensGrund := .ja } = some .ausgeschlossen ∧
+    aufnahme { musterBewerbung with staat := .sonst, vorbehalten := .ja, absehensGrund := .ja, nachsicht11 := .ja } =
+      some .nurMitAbsehen ∧
+    aufnahme { musterBewerbung with staat := .gleichgestellt, vorbehalten := .ja, absehensGrund := .ja, nachsicht11 := .offen } =
+      some .offen ∧
     aufnahme { musterBewerbung with eignung := .offen } = some .offen ∧
     aufnahme { musterBewerbung with staat := .sonst, eignung := .offen } = some .ausgeschlossen ∧
     aufnahme { musterBewerbung with eignung := .nein, absehensGrund := .offen } = some .offen ∧
     aufnahme { musterBewerbung with stichtag := ⟨2018, 5, 24⟩ } = none := by
   decide +kernel
 
-/-- § 22 Abs 1a: ob nach dem Ablauf von zwei Jahren seit der letzten Vorrückung am Tag vorgerückt ist, wenn es keine
-Beförderungsrichtlinien gibt (mit Richtlinien: `none`, nicht modelliert).
+/-- Für wen die Vorrückung beurteilt wird. -/
+inductive Gruppe where
+  /-- Keine Vertragslehrkraft. -/
+  | bedienstete
+  /-- Vertragslehrkraft ohne eigene Dauern im 2. Abschnitt. -/
+  | lehrkraft
+  /-- Entlohnungsgruppe msl an Landesmusikschulen (§ 64a) in der Entlohnungsstufe `stufe`. -/
+  | msl (stufe : Nat)
+  deriving DecidableEq, Repr
+
+/-- § 64a Abs 4: die Dauer in Jahren bis zur nächsten Entlohnungsstufe; `none` ab der letzten Stufe 14 und für unmögliche Stufen. -/
+def mslJahre (stufe : Nat) : Option Nat :=
+  if stufe = 0 || 14 ≤ stufe then none
+  else if stufe ≤ 4 then some 2
+  else if stufe ≤ 9 then some 3
+  else if stufe ≤ 12 then some 4
+  else some 2
+
+/-- § 22 Abs 1a und 2, § 64a Abs 4: ob am Tag nach der letzten Vorrückung die nächste eingetreten ist. Mit Beförderungsrichtlinien
+(außer msl) `none`. Für Lehrkräfte ohne eigene Dauern sagt Abs 2 nur ‚frühestens‘: nach zwei Jahren ist es `offen`.
 @key 10000420/p22/abs1a/satz1
-@nicht-modelliert 10000420/p22/abs1: Geltung nur ohne Oö. GG 2001 (Annahme dieser Funktionen), Präklusion nicht ausgearbeitet -/
-def vorrueckungNachZwei (richtlinien : Bool) (letzte stichtag : Datum) : Option Bool :=
-  if richtlinien || Datum.lt stichtag ⟨2017, 1, 1⟩ then none else some (Datum.le (letzte.plusJahre 2) stichtag)
+@key 10000420/p64a/abs4
+@nicht-modelliert 10000420/p22/abs1: Geltung nur ohne Oö. GG 2001 (Annahme dieser Funktionen), Präklusion nicht ausgearbeitet
+@nicht-modelliert 10000420/p64a/abs1: Entlohnungsgruppen msl 1 bis 5, Aufzählung
+@nicht-modelliert 10000420/p64a/abs2: 14 Entlohnungsstufen, in `mslJahre` berücksichtigt
+@nicht-modelliert 10000420/p64a/abs3: entfallen
+@nicht-modelliert 10000420/p64a/abs5: Entgelttabelle, in diesem Paket nicht ausgearbeitet
+@nicht-modelliert 10000420/p64a/abs6: Ermächtigung zur Erhöhung der Beträge durch Verordnung
+@nicht-modelliert 10000420/p64a/abs7: Rückwirkung solcher Verordnungen -/
+def vorrueckung (gruppe : Gruppe) (richtlinien : Bool) (letzte stichtag : Datum) : Option Wertung :=
+  if Datum.lt stichtag ⟨2017, 1, 1⟩ then none
+  else match gruppe with
+    | .msl stufe => (mslJahre stufe).map fun n => Wertung.ofBool (Datum.le (letzte.plusJahre n) stichtag)
+    | .bedienstete => if richtlinien then none else some (Wertung.ofBool (Datum.le (letzte.plusJahre 2) stichtag))
+    | .lehrkraft =>
+      if richtlinien then none else some (if Datum.le (letzte.plusJahre 2) stichtag then .offen else .nein)
 
 /-- § 22 Abs 2: anrechenbare Erfahrungsmonate einer Vertragslehrkraft, die nach dem 31. Dezember 2016 eintritt.
 @key 10000420/p22/abs2/satz3-4 -/
@@ -180,9 +245,18 @@ def erfahrungsMonate (eintritt : Datum) (monate : Nat) : Option Nat :=
   if Datum.le eintritt ⟨2016, 12, 31⟩ then none else some (min monate 54)
 
 theorem vorrueckung_beispiele :
-    vorrueckungNachZwei false ⟨2025, 7, 1⟩ ⟨2027, 7, 1⟩ = some true ∧
-    vorrueckungNachZwei false ⟨2025, 7, 1⟩ ⟨2027, 6, 30⟩ = some false ∧
-    vorrueckungNachZwei true ⟨2025, 7, 1⟩ ⟨2027, 7, 1⟩ = none ∧
+    vorrueckung .bedienstete false ⟨2025, 7, 1⟩ ⟨2027, 7, 1⟩ = some .ja ∧
+    vorrueckung .bedienstete false ⟨2025, 7, 1⟩ ⟨2027, 6, 30⟩ = some .nein ∧
+    vorrueckung .bedienstete true ⟨2025, 7, 1⟩ ⟨2027, 7, 1⟩ = none ∧
+    vorrueckung .lehrkraft false ⟨2025, 7, 1⟩ ⟨2027, 7, 1⟩ = some .offen ∧
+    vorrueckung .lehrkraft false ⟨2025, 7, 1⟩ ⟨2027, 6, 30⟩ = some .nein ∧
+    vorrueckung (.msl 4) false ⟨2025, 7, 1⟩ ⟨2027, 7, 1⟩ = some .ja ∧
+    vorrueckung (.msl 7) false ⟨2025, 7, 1⟩ ⟨2027, 7, 1⟩ = some .nein ∧
+    vorrueckung (.msl 7) false ⟨2025, 7, 1⟩ ⟨2028, 7, 1⟩ = some .ja ∧
+    vorrueckung (.msl 10) false ⟨2025, 7, 1⟩ ⟨2029, 6, 30⟩ = some .nein ∧
+    vorrueckung (.msl 13) false ⟨2025, 7, 1⟩ ⟨2027, 7, 1⟩ = some .ja ∧
+    vorrueckung (.msl 14) false ⟨2025, 7, 1⟩ ⟨2040, 7, 1⟩ = none ∧
+    vorrueckung .bedienstete false ⟨2014, 1, 1⟩ ⟨2016, 12, 31⟩ = none ∧
     erfahrungsMonate ⟨2026, 9, 1⟩ 53 = some 53 ∧ erfahrungsMonate ⟨2026, 9, 1⟩ 55 = some 54 ∧
     erfahrungsMonate ⟨2016, 12, 31⟩ 55 = none ∧ erfahrungsMonate ⟨2017, 1, 1⟩ 120 = some 54 := by
   decide +kernel

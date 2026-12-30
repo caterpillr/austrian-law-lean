@@ -22,7 +22,8 @@ Zitate:
 
 ## Geltungsbeginn
 
-Die Funktionen mit einem Tag geben vor dem 1. August 2021 `none` (ältere Fassungen nicht gelesen). Vom 1. August 2021 bis zum
+Die Funktionen mit einem Ergebnis `Option` geben vor dem 1. August 2021 `none` (ältere Fassungen nicht gelesen); `karenzTag` ist eine
+reine Altersrechnung. Vom 1. August 2021 bis zum
 31. Juli 2022 galt das siebente statt des achten Lebensjahres. Die geltende Fassung (LGBl. Nr. 47/2023) wurde erst 2023
 kundgemacht, gilt aber ab 1. August 2022; der Tag der Kundmachung wurde nicht gelesen. Bis zum 31. Dezember 2023 ist das Ergebnis
 deshalb offen, wo alte und neue Altersgrenze verschieden antworten.
@@ -51,6 +52,8 @@ Abgefragt am 30. 12. 2026 (‚Oö. LVBG §25a‘ bei Justiz und VwGH, nur Rechts
 * § 25a Abs 1 und 2 (Befristung, Ermessen), Abs 4 (Rückkehr zum früheren Ausmaß), Abs 5 (Vereinbarung), Abs 6 Satz 2
   (schriftliche Begründung), Abs 8 (Bestätigung), Abs 10 (Kollektivvertrag), Abs 11 (§ 23 Abs 8 AngG).
 * Abs 9: Die Frage, wer zu den genannten Gruppen gehört, ist die Eingabe `gruppeAbs9`.
+* Die Anwendbarkeit des Gesetzes (§ 2) ist vorausgesetzt. `teilzeit` ist für Vertragsbedienstete nach § 2 Abs 1 geschrieben: Für die
+  Gruppen des Abs 9 gelten nur die Abs 2 bis 8, und Kollektivverträge können abweichen (Abs 10).
 -/
 
 -- Modultabelle: § 25a Oö. LVBG (Teilzeit zur Kinderbetreuung: Alter, Arbeitsplatz, Karenz statt Teilzeit, Kündigungsschutz) | `ohne_arbeitsplatz_nicht`, `schutz_hoechstens_bis_vier`
@@ -81,9 +84,9 @@ structure Lage where
 /-- Ob der Tag noch vor dem Ende des Zeitraums ‚bis zur Vollendung des `n`-ten Lebensjahres oder einem späteren Schuleintritt‘
 liegt. -/
 def imAlter (n : Nat) (stichtag geburt schuleintritt : Datum) : Wertung :=
-  if !Datum.vollendetAmAnfang geburt stichtag n then .ja
+  if Datum.lt stichtag schuleintritt then .ja
+  else if !Datum.vollendetAmAnfang geburt stichtag n then .ja
   else if !Datum.vollendetAmAnfang geburt stichtag.vortag n then .offen
-  else if Datum.lt stichtag schuleintritt then .ja
   else if stichtag = schuleintritt then .offen
   else .nein
 
@@ -153,6 +156,7 @@ theorem ooelvbg_alter_grenzen :
     teilzeit { musterLage with stichtag := ⟨2028, 3, 9⟩ } = some .zuGewaehren ∧
     teilzeit { musterLage with stichtag := ⟨2028, 3, 10⟩ } = some .offen ∧
     teilzeit { musterLage with stichtag := ⟨2028, 3, 11⟩ } = some .nachInteressen ∧
+    teilzeit { musterLage with stichtag := ⟨2028, 3, 10⟩, schuleintritt := ⟨2029, 9, 3⟩ } = some .zuGewaehren ∧
     teilzeit { musterLage with stichtag := ⟨2028, 9, 3⟩, schuleintritt := ⟨2028, 9, 4⟩ } = some .zuGewaehren ∧
     teilzeit { musterLage with stichtag := ⟨2028, 9, 4⟩, schuleintritt := ⟨2028, 9, 4⟩ } = some .offen ∧
     teilzeit { musterLage with stichtag := ⟨2028, 9, 5⟩, schuleintritt := ⟨2028, 9, 4⟩ } = some .nachInteressen ∧
@@ -166,10 +170,11 @@ theorem ooelvbg_alter_grenzen :
   decide +kernel
 
 /-- § 25a Abs 7: ob die Mitteilung, statt der Teilzeit Karenz zu nehmen, rechtzeitig ist. `gescheitert` ist der Tag, an dem keine
-Einigung zustande kam.
+Einigung zustande kam. Ist das zweite Lebensjahr am Tag der Meldung abgelaufen, gibt es keine Karenz mehr (`none`).
 @key 10000420/p25a/abs7/satz1 -/
-def karenzMeldung (gescheitert meldung : Datum) : Option Wertung :=
-  if Datum.lt gescheitert ⟨2021, 8, 1⟩ || Datum.lt meldung gescheitert then none
+def karenzMeldung (gescheitert meldung geburt : Datum) : Option Wertung :=
+  if Datum.lt gescheitert ⟨2021, 8, 1⟩ || Datum.lt meldung gescheitert ||
+      (Datum.vollendetAmAnfang geburt meldung 2 && Datum.vollendetAmAnfang geburt meldung.vortag 2) then none
   else some ((Regel.zivilrecht.ende (argKalender .offen) (gescheitert.plusTage 7).toTag).rechtzeitig meldung.toTag)
 
 /-- § 25a Abs 7: ob ein Tag noch in der Karenz liegen kann (längstens bis zum Ablauf des zweiten Lebensjahres).
@@ -179,10 +184,11 @@ def karenzTag (stichtag geburt : Datum) : Wertung :=
 
 /-- Beide Seiten der Wochenfrist (Freitag, 8. Jänner 2027, eine Woche später Freitag) und der Karenzgrenze. -/
 theorem ooelvbg_teilzeit_karenz_grenzen :
-    karenzMeldung ⟨2027, 1, 8⟩ ⟨2027, 1, 15⟩ = some .ja ∧
-    karenzMeldung ⟨2027, 1, 8⟩ ⟨2027, 1, 16⟩ = some .nein ∧
-    karenzMeldung ⟨2027, 1, 9⟩ ⟨2027, 1, 18⟩ = some .ja ∧
-    karenzMeldung ⟨2027, 1, 9⟩ ⟨2027, 1, 19⟩ = some .nein ∧
+    karenzMeldung ⟨2027, 1, 8⟩ ⟨2027, 1, 15⟩ ⟨2026, 3, 10⟩ = some .ja ∧
+    karenzMeldung ⟨2027, 1, 8⟩ ⟨2027, 1, 16⟩ ⟨2026, 3, 10⟩ = some .nein ∧
+    karenzMeldung ⟨2027, 1, 9⟩ ⟨2027, 1, 18⟩ ⟨2026, 3, 10⟩ = some .ja ∧
+    karenzMeldung ⟨2027, 1, 9⟩ ⟨2027, 1, 19⟩ ⟨2026, 3, 10⟩ = some .nein ∧
+    karenzMeldung ⟨2027, 1, 8⟩ ⟨2027, 1, 15⟩ ⟨2021, 3, 10⟩ = none ∧
     karenzTag ⟨2027, 3, 9⟩ ⟨2025, 3, 10⟩ = .ja ∧
     karenzTag ⟨2027, 3, 10⟩ ⟨2025, 3, 10⟩ = .offen ∧
     karenzTag ⟨2027, 3, 11⟩ ⟨2025, 3, 10⟩ = .nein := by
@@ -193,10 +199,13 @@ dem Ende, längstens vier Wochen nach dem Ablauf des vierten Lebensjahres. -/
 def schutzLetzterTag (ende geburt : Datum) : Nat :=
   min (ende.toTag + 28) (((geburt.plusJahre 4).vortag).toTag + 28)
 
-/-- § 25a Abs 9: ob der Schutz an einem Tag besteht. Für andere als die genannten Bediensteten regelt Abs 9 ihn nicht.
+/-- § 25a Abs 9: ob der Schutz an einem Tag besteht. Für andere als die genannten Bediensteten regelt Abs 9 ihn nicht; den Schutz vor
+dem Beginn der Teilzeit (MSchG, VKG) modelliert die Funktion nicht (`none`). Für ein vor 2000 geborenes Kind antwortet sie ebenfalls `none`: Der Schutz endete
+spätestens 2004, vor dem erfassten Zeitraum.
 @key 10000420/p25a/abs9/satz2 -/
-def geschuetzt (gruppeAbs9 : Bool) (stichtag ende geburt : Datum) : Option Bool :=
-  if Datum.lt ende ⟨2021, 8, 1⟩ || Datum.lt geburt ⟨2000, 1, 1⟩ || Datum.lt stichtag geburt || !gruppeAbs9 then none else some (stichtag.toTag ≤ schutzLetzterTag ende geburt)
+def geschuetzt (gruppeAbs9 : Bool) (stichtag beginn ende geburt : Datum) : Option Bool :=
+  if Datum.lt ende ⟨2021, 8, 1⟩ || Datum.lt geburt ⟨2000, 1, 1⟩ || Datum.lt stichtag beginn || Datum.lt beginn geburt || !gruppeAbs9 then none
+  else some (stichtag.toTag ≤ schutzLetzterTag ende geburt)
 
 /-- § 25a Abs 9: Der Schutz reicht nie weiter als vier Wochen nach dem Ablauf des vierten Lebensjahres, auch wenn die Teilzeit
 länger dauert. -/
@@ -210,25 +219,30 @@ example : schutzLetzterTag ⟨2031, 3, 9⟩ ⟨2023, 3, 10⟩ ≤ ((⟨2023, 3, 
 
 /-- Beide Grenzen des Schutzes: vier Wochen nach dem Ende der Teilzeit, und die Höchstgrenze nach dem vierten Lebensjahr. -/
 theorem schutz_grenzen :
-    geschuetzt true ⟨2026, 4, 28⟩ ⟨2026, 3, 31⟩ ⟨2023, 3, 10⟩ = some true ∧
-    geschuetzt true ⟨2026, 4, 29⟩ ⟨2026, 3, 31⟩ ⟨2023, 3, 10⟩ = some false ∧
-    geschuetzt true ⟨2027, 4, 6⟩ ⟨2031, 3, 9⟩ ⟨2023, 3, 10⟩ = some true ∧
-    geschuetzt true ⟨2027, 4, 7⟩ ⟨2031, 3, 9⟩ ⟨2023, 3, 10⟩ = some false ∧
-    geschuetzt false ⟨2026, 4, 1⟩ ⟨2026, 3, 31⟩ ⟨2023, 3, 10⟩ = none := by
+    geschuetzt true ⟨2026, 4, 28⟩ ⟨2025, 3, 10⟩ ⟨2026, 3, 31⟩ ⟨2023, 3, 10⟩ = some true ∧
+    geschuetzt true ⟨2026, 4, 29⟩ ⟨2025, 3, 10⟩ ⟨2026, 3, 31⟩ ⟨2023, 3, 10⟩ = some false ∧
+    geschuetzt true ⟨2027, 4, 6⟩ ⟨2025, 3, 10⟩ ⟨2031, 3, 9⟩ ⟨2023, 3, 10⟩ = some true ∧
+    geschuetzt true ⟨2027, 4, 7⟩ ⟨2025, 3, 10⟩ ⟨2031, 3, 9⟩ ⟨2023, 3, 10⟩ = some false ∧
+    geschuetzt false ⟨2026, 4, 1⟩ ⟨2025, 3, 10⟩ ⟨2026, 3, 31⟩ ⟨2023, 3, 10⟩ = none ∧
+    geschuetzt true ⟨2025, 3, 9⟩ ⟨2025, 3, 10⟩ ⟨2026, 3, 31⟩ ⟨2023, 3, 10⟩ = none := by
   decide +kernel
 
 /-- § 25a Abs 9 Satz 3: ob eine Kündigung wegen einer ohne Zustimmung aufgenommenen Erwerbstätigkeit während der Teilzeit noch in die
-acht Wochen ab Kenntnis fällt.
+acht Wochen ab Kenntnis fällt. Der Satz gilt nur für die in Abs 9 genannten Bediensteten, für eine Erwerbstätigkeit während der
+Teilzeit und ohne Zustimmung; sonst `none`.
 @key 10000420/p25a/abs9/satz3 -/
-def kuendigungRechtzeitig (kenntnis erklaerung : Datum) : Option Wertung :=
-  if Datum.lt kenntnis ⟨2021, 8, 1⟩ || Datum.lt erklaerung kenntnis then none
+def kuendigungRechtzeitig (gruppeAbs9 waehrendTeilzeit ohneZustimmung : Bool) (kenntnis erklaerung : Datum) : Option Wertung :=
+  if Datum.lt kenntnis ⟨2021, 8, 1⟩ || Datum.lt erklaerung kenntnis || !(gruppeAbs9 && waehrendTeilzeit && ohneZustimmung) then none
   else some ((Regel.zivilrecht.ende (argKalender .offen) (kenntnis.plusTage 56).toTag).rechtzeitig erklaerung.toTag)
 
 /-- Acht Wochen ab Montag, 1. März 2027, enden am Montag, 26. April 2027. -/
 theorem ooelvbg_kuendigung_grenzen :
-    kuendigungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = some .ja ∧
-    kuendigungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 27⟩ = some .nein ∧
-    kuendigungRechtzeitig ⟨2021, 7, 31⟩ ⟨2021, 8, 2⟩ = none := by
+    kuendigungRechtzeitig true true true ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = some .ja ∧
+    kuendigungRechtzeitig true true true ⟨2027, 3, 1⟩ ⟨2027, 4, 27⟩ = some .nein ∧
+    kuendigungRechtzeitig true true true ⟨2021, 7, 31⟩ ⟨2021, 8, 2⟩ = none ∧
+    kuendigungRechtzeitig false true true ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = none ∧
+    kuendigungRechtzeitig true false true ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = none ∧
+    kuendigungRechtzeitig true true false ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = none := by
   decide +kernel
 
 end AustrianLawLean.OoeLVBG.Teilzeit
