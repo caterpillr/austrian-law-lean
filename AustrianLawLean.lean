@@ -2267,6 +2267,7 @@ import AustrianLawLean.FMG1999.Aufbewahrung
 import AustrianLawLean.FMG1999.Strafen
 import AustrianLawLean.FMGwG.Meldung
 import AustrianLawLean.FMGwG.Sorgfaltspflichten
+import AustrianLawLean.Foerdertransparenz.Fristen
 import AustrianLawLean.Formvorschriften.DiagrammTestament
 import AustrianLawLean.Formvorschriften.Protokollanbringen
 import AustrianLawLean.Formvorschriften.Uebersicht
@@ -2517,6 +2518,7 @@ import AustrianLawLean.Fragen.Flurverfassung
 import AustrianLawLean.Fragen.FlurverfassungAbfindung
 import AustrianLawLean.Fragen.FlurverfassungWirkungen
 import AustrianLawLean.Fragen.FMedGVerfahren
+import AustrianLawLean.Fragen.FoerdertransparenzFristen
 import AustrianLawLean.Fragen.Formvorschriften
 import AustrianLawLean.Fragen.Freiberufler
 import AustrianLawLean.Fragen.FreieBerufeZugang
@@ -4828,6 +4830,7 @@ import AustrianLawLean.NOeCPG.Strafen
 import AustrianLawLean.NOeCPG.Verfahren
 import AustrianLawLean.NOeFischG.Fischereirecht
 import AustrianLawLean.NOeFischG.Fischerkarte
+import AustrianLawLean.NOeFTG.Fristen
 import AustrianLawLean.NOeFwG.Brandfall
 import AustrianLawLean.NOeFwG.Brandverhuetung
 import AustrianLawLean.NOeFwG.Dienstpflicht
@@ -7376,6 +7379,7 @@ import AustrianLawLean.WrFischG.Nachbarn
 import AustrianLawLean.WrFischG.Pacht
 import AustrianLawLean.WrFischG.Revierbildung
 import AustrianLawLean.WrFischG.Uebergang
+import AustrianLawLean.WrFTG.Fristen
 import AustrianLawLean.WrFwG.Betrieb
 import AustrianLawLean.WrFwG.Mitglieder
 import AustrianLawLean.WRG.Abaenderung21a
