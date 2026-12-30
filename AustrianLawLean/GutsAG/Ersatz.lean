@@ -44,6 +44,9 @@ Abfrage im RIS (28. 12. 2026): Rechtssätze zum Gutsangestelltengesetz.
 * RS0028477 (§ 22): »Die Ausschlussfrist der §§ 34 AngG und 22 GutsAngG gilt nicht für Ansprüche auf die Abfertigung.« Die Liste
   nennt dort „22 GutsAngG“, wo die Frist in § 34 steht; das Modell folgt der Aussage für Abfertigungen (Eingabe `abfertigung`).
 * RS0028184 (§ 30 Abs 1): »Ein Verzug des Dienstnehmers unter einem Tag berechtigt nicht zum fristlosen Rücktritt.«
+* RS0061191 (§ 29 Abs 1, nicht gerechnet): »Anspruch auf Kündigungsentschädigung bei plötzlicher Einstellung der Gutsbewirtschaftung
+  durch den Dienstgeber.«
+* RS0028193 (§ 31): Die Sonderregel ist nach diesem Rechtssatz nicht analogiefähig; das Modell überträgt sie nicht.
 
 ## Geltungsbeginn
 

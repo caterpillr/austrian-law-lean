@@ -148,7 +148,7 @@ theorem keine_verlaengerung (a o : Bool) (w : Wertung) (h : a = false ∨ o = fa
 theorem hoechstMonate_grenzen (w : Wertung) : 2 ≤ (hoechstMonate w).1 ∧ (hoechstMonate w).2 ≤ 3 := by
   cases w <;> decide
 
-/-- Ob die Person einen eigenen Haushalt führte, ändert das Sterbeentgelt nicht (es hängt nicht daran). -/
+/-- Ohne unterhaltsberechtigte Erben gibt es kein Sterbeentgelt, gleich wie hoch das Monatsentgelt war (folgt direkt aus der Definition). -/
 theorem sterbeEntgelt_ohne_erben (m : Nat) : sterbeEntgeltCent false m = 0 := rfl
 
 /-! ## Beispiele an den Grenzen -/
