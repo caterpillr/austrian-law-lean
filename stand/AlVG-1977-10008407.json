@@ -689,6 +689,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammWochengeld.lean",
         "AustrianLawLean/AlVG/KrankenversicherungLeistungsbezug.lean"
       ]
     },

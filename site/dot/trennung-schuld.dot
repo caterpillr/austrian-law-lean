@@ -1,0 +1,17 @@
+digraph "Unterhalt: die Schuld im Urteil" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Unterhalt: die Schuld im Urteil"; labelloc=t; fontname="Helvetica";
+  "schuld" [label="Wen nennt das Urteil\nals schuldig?", URL="docs/AustrianLawLean/EheG/UnterhaltGrundsatz.html#AustrianLawLean.EheG.UnterhaltGrundsatz.pflichtiger", tooltip="Wen nennt das Urteil als schuldig?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12024806/NOR12024806.html", fillcolor="#dbe9f7"];
+  "v-66" [label="Angemessener\nUnterhalt, soweit\neigene Einkünfte\nund zumutbare\nArbeit nicht\nreichen.", URL="docs/AustrianLawLean/EheG/UnterhaltGrundsatz.html#AustrianLawLean.EheG.UnterhaltGrundsatz.unterhaltsrest", tooltip="Angemessener Unterhalt, soweit eigene Einkünfte und zumutbare Arbeit nicht reichen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12024806/NOR12024806.html", fillcolor="#d0d0d0", peripheries=2];
+  "v-68" [label="Beitrag möglich,\nwenn Sie sich nicht\nerhalten können.\nDazu Bild 9.", URL="docs/AustrianLawLean/EheG/UnterhaltGrundsatz.html#AustrianLawLean.EheG.UnterhaltGrundsatz.ehegBeideSchuldigKein66", tooltip="Beitrag möglich, wenn Sie sich nicht erhalten können. Dazu Bild 9.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12041167/NOR12041167.html", fillcolor="#d0d0d0", peripheries=2];
+  "v-69" [label="Nach Billigkeit\nzahlt, wer die\nScheidung verlangt\nhat. Dazu Bild 9.", URL="docs/AustrianLawLean/EheG/UnterhaltGrundsatz.html#AustrianLawLean.EheG.UnterhaltGrundsatz.pflichtiger", tooltip="Nach Billigkeit zahlt, wer die Scheidung verlangt hat. Dazu Bild 9.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40192571/NOR40192571.html", fillcolor="#d0d0d0", peripheries=2];
+  "v-kein" [label="Nach Verschulden\nmeist kein\nUnterhalt. Aber\nKind oder Haushalt:\nBild 9.", URL="docs/AustrianLawLean/EheG/UnterhaltGrundsatz.html#AustrianLawLean.EheG.UnterhaltGrundsatz.ehegPflichtigerNachAusspruch", tooltip="Nach Verschulden meist kein Unterhalt. Aber Kind oder Haushalt: Bild 9.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12041168/NOR12041168.html", fillcolor="#d0d0d0", peripheries=2];
+  "v-offen" [label="Offen: beraten\nlassen. Nicht\nverzichten.", URL="docs/AustrianLawLean/EheG/UnterhaltGrundsatz.html#AustrianLawLean.EheG.UnterhaltGrundsatz.pflichtiger", tooltip="Offen: beraten lassen. Nicht verzichten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12024806/NOR12024806.html", fillcolor="#d0d0d0", peripheries=2];
+  "schuld" -> "v-66" [label="den anderen\n(mehr)"];
+  "schuld" -> "v-68" [label="beide\ngleich"];
+  "schuld" -> "v-69" [label="niemanden"];
+  "schuld" -> "v-kein" [label="mich\n(mehr)"];
+  "schuld" -> "v-offen" [label="weiß nicht"];
+}

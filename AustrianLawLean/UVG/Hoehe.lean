@@ -187,6 +187,10 @@ open AustrianLawLean.Grundlagen.MaterielleFrist (inFristVerschiebungOffen neinWi
     (Parameter). -/
 def hoechstbetrag2026 : Nat := 85516
 
+/-- Höchstbetrag 2027 in Cent: der Richtsatz 2027 (BGBl. II Nr. 386/2026): 883,38 Euro; so auch
+    `ASVG.Richtsatz293` (Aufwertung von 855,16 Euro). -/
+def hoechstbetrag2027 : Nat := 88338
+
 /-- Höchstbetrag 2025 (BGBl. II Nr. 417/2024): 832,68 Euro. -/
 def hoechstbetrag2025 : Nat := 83268
 
@@ -201,6 +205,16 @@ def staffelProzent (m : Nat) : Nat := if m < 72 then 35 else if m < 168 then 50 
 /-- § 6 Abs 2 UVG: Betrag der Stufe in Cent, aufgerundet auf volle Euro. `h` ist der Höchstbetrag in
     Cent: `h * p / 100` Cent, aufgerundet auf Vielfache von 100. -/
 def staffelbetrag (h m : Nat) : Nat := (h * staffelProzent m + 9999) / 10000 * 100
+
+/-- **Satz:** Die Stufenbeträge sind immer volle Euro (§ 6 Abs 2: aufgerundet). -/
+theorem staffelbetrag_volle_euro (h m : Nat) : staffelbetrag h m % 100 = 0 := by
+  unfold staffelbetrag
+  omega
+
+/-- **Satz:** Der Höchstbetrag 2027 ist 883,38 Euro, die Stufen 310, 442 und 575 Euro (2026: 300, 428 und 556 Euro). -/
+theorem staffel_2027 :
+    hoechstbetrag2027 = 88338 ∧ staffelbetrag hoechstbetrag2027 0 = 31000 ∧ staffelbetrag hoechstbetrag2027 72 = 44200 ∧
+    staffelbetrag hoechstbetrag2027 168 = 57500 := by decide
 
 /-- Eingaben für die Höhe: alle Beträge in Cent. -/
 structure Bemessung where

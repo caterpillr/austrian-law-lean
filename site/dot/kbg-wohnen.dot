@@ -1,0 +1,24 @@
+digraph "Anspruch auf Kinderbetreuungsgeld (2)" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Anspruch auf Kinderbetreuungsgeld (2)"; labelloc=t; fontname="Helvetica";
+  "getr" [label="Leben die Eltern getrennt?", URL="docs/AustrianLawLean/KBGG/PauschalesKinderbetreuungsgeldKonto.html#AustrianLawLean.KBGG.PauschalesKinderbetreuungsgeldKonto.getrenntLebenderAntrag", tooltip="Leben die Eltern getrennt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280960/NOR40280960.html", fillcolor="#dbe9f7"];
+  "obs" [label="Haben Sie die Obsorge, und steht\nIhnen selbst die Familienbeihilfe\nzu?", URL="docs/AustrianLawLean/KBGG/PauschalesKinderbetreuungsgeldKonto.html#AustrianLawLean.KBGG.PauschalesKinderbetreuungsgeldKonto.getrenntLebenderAntrag", tooltip="Haben Sie die Obsorge, und steht Ihnen selbst die Familienbeihilfe zu?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280960/NOR40280960.html", fillcolor="#f2f2f2"];
+  "inland" [label="Leben Sie und das Kind vor allem\nin Österreich?", URL="docs/AustrianLawLean/KBGG/PauschalesKinderbetreuungsgeldKonto.html#AustrianLawLean.KBGG.PauschalesKinderbetreuungsgeldKonto.voraussetzungen", tooltip="Leben Sie und das Kind vor allem in Österreich?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280960/NOR40280960.html", fillcolor="#f2f2f2"];
+  "auf" [label="Sie und das Kind rechtmäßig hier?\nJa bei Österreichern,\nAsyl, subsidiärem Schutz, Vertriebenen\nund mit Aufenthaltsrecht oder\nAnmeldebescheinigung (EU-Bürger)", URL="docs/AustrianLawLean/KBGG/PauschalesKinderbetreuungsgeldKonto.html#AustrianLawLean.KBGG.PauschalesKinderbetreuungsgeldKonto.aufenthaltGenuegt", tooltip="Sie und das Kind rechtmäßig hier? Ja bei Österreichern, Asyl, subsidiärem Schutz, Vertriebenen und mit Aufenthaltsrecht oder Anmeldebescheinigung (EU-Bürger)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280960/NOR40280960.html", fillcolor="#f2f2f2"];
+  "a-weiter" [label="Grundvoraussetzungen erfüllt (bei\nMehrlingen für jedes Kind).\nWeiter mit den Bildern zur Art.", URL="docs/AustrianLawLean/KBGG/PauschalesKinderbetreuungsgeldKonto.html#AustrianLawLean.KBGG.PauschalesKinderbetreuungsgeldKonto.voraussetzungen", tooltip="Grundvoraussetzungen erfüllt (bei Mehrlingen für jedes Kind). Weiter mit den Bildern zur Art.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280960/NOR40280960.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-auf" [label="Offen: Ohne Aufenthaltsrecht gibt es\nnichts. Status klären, Antrag trotzdem\nstellen.", URL="docs/AustrianLawLean/KBGG/PauschalesKinderbetreuungsgeldKonto.html#AustrianLawLean.KBGG.PauschalesKinderbetreuungsgeldKonto.aufenthaltGenuegt", tooltip="Offen: Ohne Aufenthaltsrecht gibt es nichts. Status klären, Antrag trotzdem stellen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280960/NOR40280960.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-offen" [label="Offen: Kasse oder Arbeiterkammer\nfragen. Antrag trotzdem stellen,\nrückwirkend nur 182 Tage.", URL="docs/AustrianLawLean/KBGG/PauschalesKinderbetreuungsgeldKonto.html#AustrianLawLean.KBGG.PauschalesKinderbetreuungsgeldKonto.fruehesterBeginn", tooltip="Offen: Kasse oder Arbeiterkammer fragen. Antrag trotzdem stellen, rückwirkend nur 182 Tage.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40182276/NOR40182276.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-inland" [label="Offen: Bei Arbeit in Österreich oder EU,\nEWR, Schweiz gibt EU-Recht oft doch\nAnspruch. Kasse fragen, Antrag stellen.", URL="docs/AustrianLawLean/KBGG/PauschalesKinderbetreuungsgeldKonto.html#AustrianLawLean.KBGG.PauschalesKinderbetreuungsgeldKonto.voraussetzungen", tooltip="Offen: Bei Arbeit in Österreich oder EU, EWR, Schweiz gibt EU-Recht oft doch Anspruch. Kasse fragen, Antrag stellen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280960/NOR40280960.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-getrennt" [label="Getrennt lebende Antragsteller brauchen\nObsorge und eigene Familienbeihilfe.\nBeides klären, dann Antrag stellen.\nRückwirkend nur 182 Tage.", URL="docs/AustrianLawLean/KBGG/PauschalesKinderbetreuungsgeldKonto.html#AustrianLawLean.KBGG.PauschalesKinderbetreuungsgeldKonto.getrenntLebenderAntrag", tooltip="Getrennt lebende Antragsteller brauchen Obsorge und eigene Familienbeihilfe. Beides klären, dann Antrag stellen. Rückwirkend nur 182 Tage.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280960/NOR40280960.html", fillcolor="#d0d0d0", peripheries=2];
+  "getr" -> "obs" [label="ja"];
+  "obs" -> "inland" [label="ja"];
+  "inland" -> "auf" [label="ja"];
+  "auf" -> "a-weiter" [label="ja"];
+  "auf" -> "a-auf" [label="nein"];
+  "auf" -> "a-offen" [label="unklar"];
+  "inland" -> "a-inland" [label="nein"];
+  "obs" -> "a-getrennt" [label="nein"];
+  "getr" -> "inland" [label="nein"];
+}

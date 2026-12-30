@@ -45,6 +45,7 @@ import AustrianLawLean.ABGB.Darlehen
 import AustrianLawLean.ABGB.Deliktsunfaehigkeit
 import AustrianLawLean.ABGB.DiagrammErbfolge
 import AustrianLawLean.ABGB.DiagrammErbschaft
+import AustrianLawLean.ABGB.DiagrammObsorge
 import AustrianLawLean.ABGB.DiagrammPflichtteil
 import AustrianLawLean.ABGB.DiagrammVertretung
 import AustrianLawLean.ABGB.DienstbarkeitArtenEinteilung
@@ -448,6 +449,7 @@ import AustrianLawLean.Alltagsfristen.HDG
 import AustrianLawLean.Alltagsfristen.HEG
 import AustrianLawLean.Alltagsfristen.HeimAufG
 import AustrianLawLean.Alltagsfristen.IO
+import AustrianLawLean.Alltagsfristen.KBGG
 import AustrianLawLean.Alltagsfristen.KKBBG
 import AustrianLawLean.Alltagsfristen.KrntLPMG
 import AustrianLawLean.Alltagsfristen.KSchG
@@ -477,6 +479,7 @@ import AustrianLawLean.Alltagsfristen.TirWFG
 import AustrianLawLean.Alltagsfristen.UbG
 import AustrianLawLean.Alltagsfristen.Uebersicht
 import AustrianLawLean.Alltagsfristen.UrhG
+import AustrianLawLean.Alltagsfristen.UVG
 import AustrianLawLean.Alltagsfristen.VbgLDBG
 import AustrianLawLean.Alltagsfristen.VfGG
 import AustrianLawLean.Alltagsfristen.VlbgPflSchG
@@ -733,12 +736,15 @@ import AustrianLawLean.ASVG.DachverbandRichtlinien
 import AustrianLawLean.ASVG.DiagrammAnmeldung
 import AustrianLawLean.ASVG.DiagrammArbeitsunfall
 import AustrianLawLean.ASVG.DiagrammBescheidSv
+import AustrianLawLean.ASVG.DiagrammGeringfuegig
 import AustrianLawLean.ASVG.DiagrammHinterbliebene
 import AustrianLawLean.ASVG.DiagrammInvaliditaet
 import AustrianLawLean.ASVG.DiagrammJobEnde
 import AustrianLawLean.ASVG.DiagrammKrankengeld
 import AustrianLawLean.ASVG.DiagrammMitversicherung
+import AustrianLawLean.ASVG.DiagrammWahlarzt
 import AustrianLawLean.ASVG.DiagrammWitwenpension
+import AustrianLawLean.ASVG.DiagrammWochengeld
 import AustrianLawLean.ASVG.Dienstgeber35
 import AustrianLawLean.ASVG.Dienstgeberhaftung
 import AustrianLawLean.ASVG.Dienstgebermeldung34
@@ -1493,6 +1499,7 @@ import AustrianLawLean.EheG.Aufteilung
 import AustrianLawLean.EheG.AufteilungAnordnungen
 import AustrianLawLean.EheG.AufteilungDurchfuehrung
 import AustrianLawLean.EheG.AufteilungVertraege
+import AustrianLawLean.EheG.DiagrammTrennung
 import AustrianLawLean.EheG.Ehefaehigkeit
 import AustrianLawLean.EheG.Eheschliessungsform
 import AustrianLawLean.EheG.Eheverbote
@@ -4053,6 +4060,7 @@ import AustrianLawLean.KatFG.Verteilung
 import AustrianLawLean.KBeglG.Vermerke
 import AustrianLawLean.KBGG.AuszahlungLeistungen
 import AustrianLawLean.KBGG.Beihilfe
+import AustrianLawLean.KBGG.DiagrammKinderbetreuungsgeld
 import AustrianLawLean.KBGG.ElternKindPass
 import AustrianLawLean.KBGG.FinanzierungAufwandsersatz
 import AustrianLawLean.KBGG.Gesetzeskopf
@@ -6767,6 +6775,7 @@ import AustrianLawLean.UStG.Vorsteuerwechsel
 import AustrianLawLean.UStG.Warenuebergang
 import AustrianLawLean.UStG.Zahlungsdienstleister
 import AustrianLawLean.UUG.Sicherheitsuntersuchung
+import AustrianLawLean.UVG.DiagrammVorschuss
 import AustrianLawLean.UVG.Hoehe
 import AustrianLawLean.UVG.Voraussetzungen
 import AustrianLawLean.UVPG.Abfallanlagen

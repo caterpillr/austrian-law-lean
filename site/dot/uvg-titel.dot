@@ -1,0 +1,23 @@
+digraph "Grund bei vorhandenem Titel" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Grund bei vorhandenem Titel"; labelloc=t; fontname="Helvetica";
+  "erh" [label="Titel über 3 Jahre alt,\nErhöhung scheitert am\nElternteil, obwohl er\nmehr zahlen könnte?", URL="docs/AustrianLawLean/UVG/Voraussetzungen.html#AustrianLawLean.UVG.Voraussetzungen.festsetzung_titelalter_grenze", tooltip="Titel über 3 Jahre alt, Erhöhung scheitert am Elternteil, obwohl er mehr zahlen könnte?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108912/NOR40108912.html", fillcolor="#dbe9f7"];
+  "voll" [label="Zahlt der Elternteil den\nlaufenden Unterhalt\nvollständig?", URL="docs/AustrianLawLean/UVG/Voraussetzungen.html#AustrianLawLean.UVG.Voraussetzungen.Grund.gilt", tooltip="Zahlt der Elternteil den laufenden Unterhalt vollständig?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108897/NOR40108897.html", fillcolor="#f2f2f2"];
+  "exek" [label="Exekution (Pfändung)\nfür diese Monate\nschon beantragt?", URL="docs/AustrianLawLean/UVG/Voraussetzungen.html#AustrianLawLean.UVG.Voraussetzungen.Grund.gilt", tooltip="Exekution (Pfändung) für diese Monate schon beantragt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108897/NOR40108897.html", fillcolor="#f2f2f2"];
+  "g-erh" [label="Möglich (Titel veraltet).\nFester Betrag, Bild 5.\nAntrag beim Gericht.", URL="docs/AustrianLawLean/UVG/Voraussetzungen.html#AustrianLawLean.UVG.Voraussetzungen.festsetzung_titelalter_grenze", tooltip="Möglich (Titel veraltet). Fester Betrag, Bild 5. Antrag beim Gericht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108912/NOR40108912.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-zahlt" [label="Derzeit kein Vorschuss.\nWird nicht voll gezahlt:\nExekution, dann den\nVorschuss beantragen.", URL="docs/AustrianLawLean/UVG/Voraussetzungen.html#AustrianLawLean.UVG.Voraussetzungen.Grund.gilt", tooltip="Derzeit kein Vorschuss. Wird nicht voll gezahlt: Exekution, dann den Vorschuss beantragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108897/NOR40108897.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-titel" [label="Möglich. Antrag beim\nGericht, Titel und\nExekution nennen.\nBetrag: Bild 5.", URL="docs/AustrianLawLean/UVG/Voraussetzungen.html#AustrianLawLean.UVG.Voraussetzungen.Grund.gilt", tooltip="Möglich. Antrag beim Gericht, Titel und Exekution nennen. Betrag: Bild 5.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108897/NOR40108897.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-auss" [label="Möglich ohne Exekution.\nAntrag beim Gericht,\nerklären, warum nichts\nzu holen ist.", URL="docs/AustrianLawLean/UVG/Voraussetzungen.html#AustrianLawLean.UVG.Voraussetzungen.Grund.gilt", tooltip="Möglich ohne Exekution. Antrag beim Gericht, erklären, warum nichts zu holen ist.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108912/NOR40108912.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-exek" [label="Zuerst Exekution\nbeantragen (Gehalt,\nsonst Sachen; im Ausland\nVollstreckung dort).\nDann gleich den Vorschuss.", URL="docs/AustrianLawLean/UVG/Voraussetzungen.html#AustrianLawLean.UVG.Voraussetzungen.Grund.gilt", tooltip="Zuerst Exekution beantragen (Gehalt, sonst Sachen; im Ausland Vollstreckung dort). Dann gleich den Vorschuss.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108897/NOR40108897.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-offen" [label="Offen: Jugendhilfe oder\nGericht fragen. Antrag\ntrotzdem stellen.", URL="docs/AustrianLawLean/UVG/Hoehe.html#AustrianLawLean.UVG.Hoehe.gewaehrungsmonate", tooltip="Offen: Jugendhilfe oder Gericht fragen. Antrag trotzdem stellen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40108915/NOR40108915.html", fillcolor="#d0d0d0", peripheries=2];
+  "erh" -> "g-erh" [label="ja"];
+  "erh" -> "voll" [label="nein"];
+  "voll" -> "g-zahlt" [label="ja"];
+  "voll" -> "exek" [label="nein"];
+  "exek" -> "g-titel" [label="ja"];
+  "exek" -> "g-auss" [label="aussichtslos"];
+  "exek" -> "g-exek" [label="nein"];
+  "erh" -> "g-offen" [label="unklar"];
+}
