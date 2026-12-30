@@ -26,6 +26,8 @@ inductive Zeile where
   | noeVergabeAnfechtung
   /-- Feststellungsantrag nach Zuschlag oder Widerruf (§ 12 Abs 5). -/
   | noeVergabeFeststellung
+  /-- Frist, damit der Vertrag noch für nichtig erklärt werden kann, für verbliebene Bieter (§ 17 Abs 7 Satz 2 Z 1). -/
+  | noeVergabeVertrag
   deriving DecidableEq, Repr
 
 /-- Erster Tag, für den die Zeilen gelten. -/
@@ -34,13 +36,15 @@ def geltungsbeginn : Datum := ⟨2019, 7, 9⟩
 def dauer : Zeile → Dauer
   | .noeVergabeAnfechtung => .tage 10
   | .noeVergabeFeststellung => .monate 6
+  | .noeVergabeVertrag => .tage 30
 
 def beginn : Zeile → Beginn
   | .noeVergabeAnfechtung => .bekanntgabe
   | .noeVergabeFeststellung => .kenntnisEreignis
+  | .noeVergabeVertrag => .zustellungMitteilung
 
 def frei : Zeile → Frei
-  | .noeVergabeAnfechtung | .noeVergabeFeststellung => .offen
+  | .noeVergabeAnfechtung | .noeVergabeFeststellung | .noeVergabeVertrag => .offen
 
 /-- § 12 Abs 1: zehn Tage ab der elektronischen Übermittlung oder Bekanntmachung. -/
 theorem noe_vergabe_frist_anfechtung :
@@ -52,6 +56,13 @@ theorem noe_vergabe_frist_anfechtung :
 theorem noe_vergabe_frist_feststellung :
     dauer .noeVergabeFeststellung = .monate 6 ∧
     AustrianLawLean.NoeVergNG.Fristen.feststellungsEnde ⟨2026, 3, 2⟩ = some (.am (Datum.toTag ⟨2026, 9, 2⟩)) := by
+  decide +kernel
+
+/-- § 17 Abs 7 Satz 2: Mitteilung am 2. März 2026, der 30. Tag ist der 1. April. -/
+theorem noe_vergabe_frist_vertrag :
+    dauer .noeVergabeVertrag = .tage 30 ∧
+    AustrianLawLean.NoeVergNG.Fristen.abs7Ende .bieterVerblieben ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ =
+      some (.am (Datum.toTag ⟨2026, 4, 1⟩)) := by
   decide +kernel
 
 /-- Am Tag vor dem Geltungsbeginn gibt es kein Ergebnis. -/

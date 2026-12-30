@@ -29,7 +29,8 @@ theorem frage_noe_post_frist :
     **Antwort:** Ja. Die Frist beträgt sechs Monate ab der Kenntnis; der 28. Februar 2027 ist ein Sonntag, daher endet sie am
     1. März 2027 (§ 33 Abs 2 AVG über § 4 Abs 15), am 2. März 2027 ist der Antrag verspätet. Die gewahrte Frist allein macht den
     Antrag nicht zulässig: Unzulässig ist er etwa, wenn der Verstoß in einer Nachprüfung hätte geltend gemacht werden können
-    (§ 11 Abs 2). -/
+    (§ 11 Abs 2). Lief schon eine Nachprüfung und wurde inzwischen zugeschlagen, gilt für die Fortsetzung eine kürzere Frist von sechs
+    Wochen (§ 7 Abs 5). -/
 theorem frage_noe_feststellung_frist :
     (feststellungsEnde ⟨2026, 8, 31⟩).map (fun e => e.rechtzeitig (Datum.toTag ⟨2027, 3, 1⟩)) = some .ja ∧
     (feststellungsEnde ⟨2026, 8, 31⟩).map (fun e => e.rechtzeitig (Datum.toTag ⟨2027, 3, 2⟩)) = some .nein := by

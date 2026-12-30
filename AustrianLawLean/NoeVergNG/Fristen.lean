@@ -2,6 +2,7 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.LandesVergabe.Nachpruefung
+import AustrianLawLean.LandesVergabe.Fristkern
 
 /-!
 # NÖ Vergabe-Nachprüfungsgesetz: Fristen, Entscheidungsfristen, Mutwillensstrafe
@@ -49,8 +50,9 @@ nicht den Tag der Einleitung.
   Karfreitag oder 24. Dezember, gibt das Modell `offen` zwischen den Enden. Ob sich auch die Entscheidungsfristen der §§ 19
   und 21 verschieben, lässt das Modell offen: zwischen dem rechnerischen und dem verschobenen Ende steht `offen`.
 * **Ausdruck „ab dem auf die Zuschlagserteilung folgenden Tag“** (§ 17 Abs 7 Satz 1): Das Ereignis ist der Zuschlag,
-  die Frist beginnt am folgenden Tag und endet nach § 32 Abs 2 AVG am gleichen Tag des sechsten Monats. Gegenlesart: Ende
-  einen Tag später, wenn erst der auf die Zuschlagserteilung folgende Tag das fristauslösende Ereignis ist; hier nicht gewählt (Zuschlag 2. 3. 2026: Ende 2. 9., Gegenlesart 3. 9.).
+  die Frist beginnt am folgenden Tag. Ob sie nach sechs Monaten ab dem Zuschlag oder erst einen Tag später endet (der
+  folgende Tag als fristauslösendes Ereignis), lässt der Wortlaut offen. Das Modell führt beide Enden
+  (`LandesVergabe.Fristkern.nachZuschlag`): Zuschlag 2. 3. 2026, am 3. 9. `offen`, ab dem 4. 9. verspätet.
 * **Abweichung in § 17 Abs 7 Satz 2** („Abweichend vom ersten Satz“): Für einen im Vergabeverfahren verbliebenen Bieter
   (Antrag nach § 7 Abs 1 Z 1, 4 oder 5) und für einen Antragsteller, der kein verbliebener Bieter ist und Z 1 beantragt,
   tritt die Frist von 30 Tagen an die Stelle der Sechs-Monats-Frist. Das ist die Lesart, dass die Abweichung für
@@ -89,6 +91,8 @@ sonst nach Worten (Lvwg, Vwgh, Vfgh, Justiz); die längeren Trefferlisten sind n
 
 ## Nicht modelliert
 
+* § 8 Abs 2 (Einwendungen binnen zehn Tagen ab der Verständigung, sonst geht die Parteistellung verloren) und § 15 Abs 4
+  (Antrag auf mündliche Verhandlung).
 * § 4 Abs 2 (Nachprüfung nur bis zur Zuschlagserteilung bzw. bis zum Widerruf): `antragsEnde` prüft diese Grenze nicht.
 * § 11 Abs 2 (Feststellungsantrag unzulässig, etwa wenn der Verstoß in einer Nachprüfung hätte geltend gemacht werden
   können) und § 7 Abs 5 (Weiterführung eines anhängigen Nachprüfungsverfahrens, eigene Frist von sechs Wochen):
@@ -161,9 +165,8 @@ def abs7Ende (a : Antragsart) (zuschlag mitteilung bekanntgabe : Datum) : Option
   | .bieterVerblieben => dreissig mitteilung
   | .nichtBieterZ1 => dreissig bekanntgabe
   | .sonst =>
-    let e := zuschlag.plusMonate 6
-    if !zaehlbar zuschlag || !inkraft2019 zuschlag || covidBetroffen zuschlag (e.toTag - zuschlag.toTag) then none
-    else some (Fristende.endeAvgOderArt5 e)
+    if !zaehlbar zuschlag || !inkraft2019 zuschlag then none
+    else AustrianLawLean.LandesVergabe.Fristkern.nachZuschlag zuschlag
 
 /-- Ob der Antrag die Frist des § 17 Abs 7 wahrt (`antragstag`; alle Daten liegen nach `inkraft2019`, nach 2000). `ja` heißt nur,
 dass die Frist nicht entgegensteht; ob Abs 2 bis 6 im Übrigen gelten, ist nicht geprüft. `nein` nach dem Ende ist die notwendige
@@ -247,7 +250,8 @@ theorem noe_abs7_bieter_kuerzer :
     abs7Rechtzeitig .bieterVerblieben ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 11⟩ = .nein ∧
     (abs7Ende .sonst ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩).map (fun e => e.rechtzeitig (Datum.toTag ⟨2026, 4, 11⟩)) = some .ja ∧
     abs7Rechtzeitig .sonst ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 11⟩ = .offen ∧
-    abs7Rechtzeitig .sonst ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ = .nein := by
+    abs7Rechtzeitig .sonst ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ = .offen ∧
+    abs7Rechtzeitig .sonst ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 9, 4⟩ = .nein := by
   decide
 
 /-- COVID: Eine Feststellungsfrist, die am 10. April 2020 beginnt, wird nicht gerechnet, eine Entscheidungsfrist aus dem März
@@ -256,6 +260,11 @@ example : feststellungsEnde ⟨2020, 4, 10⟩ = none ∧
     entscheidungGewahrt .achtWochen ⟨2020, 3, 2⟩ ⟨2020, 5, 20⟩ = .offen ∧
     entscheidungGewahrt .achtWochen ⟨2020, 3, 2⟩ ⟨2020, 4, 20⟩ = .ja ∧
     gebuehrenersatzGewahrt ⟨2020, 3, 16⟩ ⟨2020, 5, 20⟩ = .offen := by
+  decide
+
+/-- COVID: Auch die Fristen des § 17 Abs 7 werden bei einem Beginn am 10. April 2020 nicht gerechnet. -/
+example : abs7Ende .sonst ⟨2020, 4, 10⟩ ⟨2020, 4, 10⟩ ⟨2020, 4, 10⟩ = none ∧
+    abs7Ende .bieterVerblieben ⟨2020, 4, 10⟩ ⟨2020, 4, 10⟩ ⟨2020, 4, 10⟩ = none := by
   decide
 
 /-- Feststellungsantrag nach § 12 Abs 5 am Monatsende: Die Kenntnis am 31. August 2026 führt auf den 28. Februar 2027, einen
