@@ -4293,7 +4293,9 @@
 | [`SbgGVG/Genehmigung.lean`](AustrianLawLean/SbgGVG/Genehmigung.lean) | §§ 7 bis 9 S.GVG (Zustimmungspflicht, Voraussetzungen, Versagungsgründe) | `versagt_gdw`, `nicht_ueberwindbar_bleibt` |
 | [`SbgGWO/Wahlrecht.lean`](AustrianLawLean/SbgGWO/Wahlrecht.lean) | §§ 5, 19, 21, 36 SGWO (Wahlrecht, Wählbarkeit, Größe der Gemeindevertretung) | `mitgliederzahl_monoton`, `sbg_wahlalter_grenze`, `sbg_wahlbar_alter_grenze` |
 | [`SbgGWO/Wahlvorschlag.lean`](AustrianLawLean/SbgGWO/Wahlvorschlag.lean) | §§ 37, 88 SGWO (Einbringung 55 Tage vor der Wahl, Unterschriften) | `sbg_erforderlich_gdw`, `aufgerundet_oder_abgerundet`, `frist_ostermontag` |
+| [`SbgHeizV/Errichtung.lean`](AustrianLawLean/SbgHeizV/Errichtung.lean) | §§ 12, 14, 15, 20b, 21, 23, 38, 39 Salzburger HeizV 2010 | `bhkw_wechsel_grenzen`, `heizoel_leicht_grenze`, `sbgheizv_meldefrist` |
 | [`SbgHeizV/Inspektion.lean`](AustrianLawLean/SbgHeizV/Inspektion.lean) | § 28 Abs 1 und 3 Salzburger HeizV 2010 | `grenze_70kw`, `entfall_nichtwohn`, `entfall_wohn`, `wohn_ohne_monitoring` |
+| [`SbgHeizV/Ueberpruefungen.lean`](AustrianLawLean/SbgHeizV/Ueberpruefungen.lean) | §§ 24 bis 27, 29, 30 Salzburger HeizV 2010 | `ab_100kw_keine_hoechstfrist`, `imZeitraum_fenster`, `umfassend_ab_1mw` |
 | [`SbgHKG/Heilvorkommen.lean`](AustrianLawLean/SbgHKG/Heilvorkommen.lean) | §§ 6, 9, 10, 12, 13, 16, 26, 31, 35 Sbg. HKG | `fiktion_2020`, `nutzung_anerkennung_notwendig` |
 | [`SbgJagdG/Abschuss.lean`](AustrianLawLean/SbgJagdG/Abschuss.lean) | §§ 54, 56, 59 bis 64, 158, 159 Salzburger Jagdgesetz 1993: Schonzeiten, Abschussplan, Mindest- und Höchstabschuss, Abschussmeldung, Grünvorlage, Strafen, Verfall | `leicht_nur_rotwild`, `unmoeglich_nie_strafbar` |
 | [`SbgJagdG/Grund.lean`](AustrianLawLean/SbgJagdG/Grund.lean) | §§ 10 und 11 Salzburger Jagdgesetz 1993: Eigenjagd ab 115 Hektar, Ruhen der Jagd nach Verständigung des Jagdinhabers | `verstaendigung_genuegt` |
