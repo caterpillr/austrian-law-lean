@@ -28,6 +28,8 @@ vor Behörden und Gerichten; ob sie die Pflichten der Stiftungsorgane berühren,
   nicht. Der Ereignistag zählt nicht mit.
 * **Monate:** kalendermäßig (`Datum.plusMonate`, Monatsende bei fehlendem Tag). Wochen zählen als Tage (`Datum.plusTage`, 7 Tage je Woche).
 * **„Bis zum 30. Juni“ (§ 11 Abs 2)** ist der 30. Juni des Folgejahres für das abgelaufene Kalenderjahr.
+* **Art 5 EuFrÜb** (Europäisches Fristenübereinkommen): ob er Fristen der Stiftungsorgane erfasst, ist nicht geprüft; das Modell lässt die Frage
+  offen und rechnet nicht mit einer Verschiebung nach Art 5.
 * **Verschiebung:** Fällt ein rechnerisches Ende auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember, sagt das Gesetz nicht, ob es auf
   den nächsten Werktag rückt. Das Modell rechnet beide Enden (`rechtzeitigMitOderOhneVerschiebung`): `ja` bis zum rechnerischen Ende, `nein`
   nach dem verschobenen, dazwischen `offen`.
@@ -40,10 +42,13 @@ vor Behörden und Gerichten; ob sie die Pflichten der Stiftungsorgane berühren,
 * **Die Abschlussunterlagen sind bis 30. Juni fällig** (`abschluss_30_juni`, § 11 Abs 2): Am 30. Juni 2027 (Mittwoch) ist die Vorlage `ja`,
   am 1. Juli 2027 `nein`. Das Gesetz setzt keine Nachfrist.
 * **Die Vermögensgrenze der Errichtung ist eine Mindestgrenze** (`vbg_vermoegen_grenze`, § 5 Abs 1 lit c): Bei 49.999,99 Euro ist sie nicht erfüllt,
-  bei genau 50.000 Euro erfüllt. Die zweite Voraussetzung („hinreichend“) ist eine Wertung, die das Modell nicht trifft.
-* **Die Umwandlung in einen Fonds verlangt zehn Jahre Erfüllung, nicht fünf oder zwölf** (`umwandlung_zehn_jahre`, § 13 Abs 1): Bei neun Jahren
-  ist die Pflicht nach dem Wortlaut nicht gegeben. * **Zweckänderung nur bei einer der drei Bedingungen** (`zweckaenderung_alternativen`, § 12 Abs 4 lit a bis c): Ist keine erfüllt, ist die Änderung
-  nicht zulässig; ist eine erfüllt, ist die Bedingung erfüllt, aber nicht schon die Änderung selbst (die Genehmigung nach § 12 Abs 1 bleibt).
+  bei genau 50.000 Euro erfüllt. Sie gilt für Stiftungen; für Fonds ersetzt § 16 sie durch die Erwartung, dass das Vermögen den Fondszweck bei der
+  Gründung erfüllen lässt. Die zweite Voraussetzung („hinreichend“) ist eine Wertung, die das Modell nicht trifft.
+* **Die Umwandlung in einen Fonds verlangt zehn Jahre Erfüllung** (`umwandlung_zehn_jahre`, § 13 Abs 1): Bei neun Jahren ist die Pflicht nach dem
+  Wortlaut nicht gegeben.
+* **Zweckänderung nur bei einer der drei Bedingungen** (`zweckaenderung_alternativen`, § 12 Abs 4 lit a bis c): Ist keine erfüllt, ist die Änderung
+  nicht zulässig; ist eine erfüllt, steht sie nicht entgegen. Das Modell sagt nicht, dass die Änderung erfolgt: Organbeschluss und Genehmigung nach
+  § 12 Abs 1 bleiben.
 
 ## Rechtsprechung
 
@@ -59,6 +64,8 @@ Titelsuche „Stiftungs- und Fondsgesetz“ (Vorarlberg, Stand 30. 12. 2026): ke
 * § 9 Abs 3 Satz 3 („angemessene Frist“, Aufforderung an den Stifter): die Behörde setzt die Frist.
 * § 10 (Vermögensverwaltung, Verwendung der Erträge): Pflichten ohne Frist; die Grenze von 50.000 Euro („zu keiner Zeit unterschreitet“) ist
   nicht als Rechenregel modelliert, weil die Verwendung eine Wertung der Organe ist.
+* § 2 Abs 1 Satz 2 und § 10 Abs 3 (Verwendung des Vermögens, Grenze von 50 000 Euro „zu keiner Zeit“): Wertung der Verwendung, keine Frist.
+* § 12 Abs 1 und 3 (Genehmigung der Satzungsänderung, Name): Genehmigung ohne Frist; die Namensregel ist nicht als Frist modelliert.
 * § 11 Abs 3 bis 7 (Prüfung, Genehmigung von Immobiliengeschäften, Stiftungskommissär): Prüfung auf Kosten der Stiftung und die Genehmigung ohne
   Frist. Die Fristen der Behörde (§ 11 Abs 5) setzt sie selbst.
 * § 12 Abs 2 (Auftrag an die Organe, Frist „innerhalb der eingeräumten Frist“): die Behörde setzt die Frist.
@@ -111,9 +118,11 @@ def rechtzeitig (f : Frist) (ereignis tag : Datum) : Wertung :=
 /-- § 11 Abs 2: die Unterlagen für das abgelaufene Kalenderjahr „bis zum 30. Juni eines jeden Jahres“: der 30. Juni des Folgejahres. -/
 def abschlussEnde (jahr : Nat) : Datum := ⟨jahr + 1, 6, 30⟩
 
-/-- Ob die Unterlagen für das Kalenderjahr `jahr` am Tag `tag` rechtzeitig sind (mit oder ohne Verschiebung auf einen Werktag). Vor 4. August 2018 `offen`. -/
+/-- Ob die Unterlagen für das Kalenderjahr `jahr` am Tag `tag` rechtzeitig sind (mit oder ohne Verschiebung auf einen Werktag). Vor 4. August 2018 `offen`.
+    Die Frist läuft vom Jahresende bis zum 30. Juni; berührt sie die Zeit vom 22. März bis 30. April 2020, `offen` (wie `rechtzeitig`). -/
 def abschlussRechtzeitig (jahr : Nat) (tag : Datum) : Wertung :=
   if Datum.lt (abschlussEnde jahr) ⟨2018, 8, 4⟩ then .offen
+  else if Datum.le ⟨jahr, 12, 31⟩ ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ (abschlussEnde jahr) then .offen
   else rechtzeitigMitOderOhneVerschiebung (abschlussEnde jahr) tag
 
 /-- § 5 Abs 1 lit c: das Vermögen muss „einen Wert von mindestens 50.000 Euro hat“. Das Vermögen in Cent. `ja` ab 5 000 000 Cent, `nein` darunter,
@@ -133,8 +142,9 @@ def umwandlungPflicht (ertraegeReichen : Bool) (jahre : Nat) : Wertung :=
 
 /-- § 12 Abs 4: eine Änderung des Stiftungszwecks darf „nur dann erfolgen, wenn“ a) ohne Änderung die Aufgaben nicht oder nur unter geänderten
     Bedingungen erfüllbar sind, b) der Zweck nicht mehr gemeinnützig oder wohltätig wäre oder c) die Änderung dem Willen des Stifters offenkundig
-    besser entspricht. Eine der drei Bedingungen genügt (`ja`); keine (`nein`); sonst `offen`. Die Genehmigung nach § 12 Abs 1 bleibt offen. -/
-def zweckaenderungErlaubt (a b c : Wertung) : Wertung :=
+    besser entspricht. Eine der drei Bedingungen genügt (`ja`: die Änderung steht nicht entgegen); keine (`nein`); sonst `offen`. Organbeschluss und
+    Genehmigung nach § 12 Abs 1 sind nicht Teil des Ergebnisses. -/
+def zweckaenderungKeinHindernis (a b c : Wertung) : Wertung :=
   match a, b, c with
   | .ja, _, _ => .ja
   | _, .ja, _ => .ja
@@ -156,11 +166,13 @@ theorem vbg_bekanntgabe_zwei_wochen :
     rechtzeitig .organBekanntgabe ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = .nein := by
   decide +kernel
 
-/-- Die Unterlagen 2026 sind bis 30. Juni 2027 (Mittwoch) vorzulegen: `ja` am 30. Juni, `nein` am 1. Juli (Donnerstag); vor 2018 `offen`. -/
+/-- Die Unterlagen 2026 sind bis 30. Juni 2027 (Mittwoch) vorzulegen: `ja` am 30. Juni, `nein` am 1. Juli (Donnerstag); vor 2018 `offen`; die Frist
+    für 2019 läuft bis 30. Juni 2020 und berührt das Frühjahr 2020, deshalb `offen` am 1. Juli 2020. -/
 theorem abschluss_30_juni :
     abschlussRechtzeitig 2026 ⟨2027, 6, 30⟩ = .ja ∧
     abschlussRechtzeitig 2026 ⟨2027, 7, 1⟩ = .nein ∧
-    abschlussRechtzeitig 2010 ⟨2011, 6, 30⟩ = .offen := by
+    abschlussRechtzeitig 2010 ⟨2011, 6, 30⟩ = .offen ∧
+    abschlussRechtzeitig 2019 ⟨2020, 7, 1⟩ = .offen := by
   decide +kernel
 
 /-- Die Vermögensgrenze: genau 50.000 Euro (5 000 000 Cent) erfüllt sie, 49.999,99 Euro nicht; ohne Angabe `offen`. -/
@@ -177,11 +189,11 @@ theorem umwandlung_zehn_jahre :
     umwandlungPflicht true 25 = .nein := by
   decide +kernel
 
-/-- Die Zweckänderung: keine der drei Bedingungen `nein`, eine `ja`, und ohne Angabe `offen`. -/
+/-- Die Zweckänderung: keine der drei Bedingungen `nein`, eine `ja`, und ohne Angabe `offen`. Ein `ja` heißt nur „steht nicht entgegen“. -/
 theorem zweckaenderung_alternativen :
-    zweckaenderungErlaubt .nein .nein .nein = .nein ∧
-    zweckaenderungErlaubt .offen .ja .nein = .ja ∧
-    zweckaenderungErlaubt .nein .offen .nein = .offen := by
+    zweckaenderungKeinHindernis .nein .nein .nein = .nein ∧
+    zweckaenderungKeinHindernis .offen .ja .nein = .ja ∧
+    zweckaenderungKeinHindernis .nein .offen .nein = .offen := by
   decide +kernel
 
 end AustrianLawLean.VbgSFG.Fristen
