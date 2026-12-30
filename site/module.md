@@ -753,6 +753,7 @@
 | [`ASVG/Erstattungskodex351c.lean`](AustrianLawLean/ASVG/Erstattungskodex351c.lean) | §§ 351c bis 351j ASVG, VwGH Ra 2016/08/0090, OGH RS0133208 | `asvg_preisband_nie_unter_rezeptgebuehr`, `asvg_umsatzschwelle_ueber_750000` |
 | [`ASVG/Faelligkeit58.lean`](AustrianLawLean/ASVG/Faelligkeit58.lean) | §§ 54a bis 59 ASVG, VwGH Ra 2022/08/0146 | `asvg_einzahlungsfrist58`, `asvg_beitragsschuldner58` |
 | [`ASVG/Formalversicherung21.lean`](AustrianLawLean/ASVG/Formalversicherung21.lean) | §§ 21, 22 ASVG | `asvg_formalversicherung_vier_bedingungen` |
+| [`ASVG/FortgeltungAltrecht551.lean`](AustrianLawLean/ASVG/FortgeltungAltrecht551.lean) | §§ 547 bis 593 ASVG (fortgeltendes altes Recht), OGH RS0089482, RS0089950 | `asvg_551_10_altes_recht`, `asvg_581_5_beispiele`, `asvg_572_4_beispiele`, `asvg_563_8_beispiele` |
 | [`ASVG/FreiwilligeVersicherung16.lean`](AustrianLawLean/ASVG/FreiwilligeVersicherung16.lean) | §§ 16, 16a, 17, 18, 18a, 19, 20, 22a ASVG | `asvg_kv_sechs_monate_mindestdauer`, `asvg_weiterversicherung_bis_monatsende` |
 | [`ASVG/Gesamtrente210.lean`](AustrianLawLean/ASVG/Gesamtrente210.lean) | § 210 ASVG, OGH RS0123628, RS0130357 | `asvg_210_schwelle`, `asvg_210_abgefunden`, `asvg_210_rueckwirkend` |
 | [`ASVG/Gesamtvertrag341.lean`](AustrianLawLean/ASVG/Gesamtvertrag341.lean) | §§ 338, 341, 342, 342a, 342b, 343a, 343e ASVG, VfGH G48/10 | `asvg_altersgrenze_ohne_einigung`, `asvg_uebergangsvertrag_ab_zwei_ausschreibungen` |
@@ -783,6 +784,7 @@
 | [`ASVG/Meldungen.lean`](AustrianLawLean/ASVG/Meldungen.lean) | §§ 40 Abs 1, 298 Abs 1 ASVG | `asvg_meldefristen` |
 | [`ASVG/Mitwirkung457.lean`](AustrianLawLean/ASVG/Mitwirkung457.lean) | §§ 457 bis 459i ASVG | `asvg_mw_auslandsbehandlung`, `asvg_mw_ams_verwendung` |
 | [`ASVG/Mutterschaft157.lean`](AustrianLawLean/ASVG/Mutterschaft157.lean) | §§ 157 bis 168 ASVG (Mutterschaft, Sonderwochengeld, Ruhen), OGH RS0111539, RS0109553 | `asvg_302_tage`, `asvg_hebamme_ab_18_wochen`, `asvg_entbindung_zehn_tage` |
+| [`ASVG/NachantraegeAltfaelle547.lean`](AustrianLawLean/ASVG/NachantraegeAltfaelle547.lean) | §§ 547, 564, 575 Abs 11, 588 Abs 5, 592 ASVG (Anträge ohne Endfrist in Altfällen) | `asvg_575_11_spaet`, `asvg_nachanerkennung_beispiele`, `asvg_nachantrag_beispiele` |
 | [`ASVG/Nettoeinkommen292.lean`](AustrianLawLean/ASVG/Nettoeinkommen292.lean) | § 292 Abs 3 bis 13 ASVG, OGH RS0085360, RS0085296, RS0085238 | `asvg_pflegegeld_nicht_miete_schon`, `asvg_zinsen_schwelle`, `asvg_uebergabe_zehn_jahre` |
 | [`ASVG/NeutraleZeiten234.lean`](AustrianLawLean/ASVG/NeutraleZeiten234.lean) | §§ 234, 235 ASVG (neutrale Zeiten, Wartezeit), OGH RS0109687, RS0126135 | `asvg_wartezeit_entfaellt_unfall`, `asvg_neutraler_monat` |
 | [`ASVG/NsVerfolgte500.lean`](AustrianLawLean/ASVG/NsVerfolgte500.lean) | §§ 500 bis 506 ASVG (Begünstigung, Nachentrichtung, Verfahren), OGH RS0085654, RS0083178 | `asvg_502_beitrag_2027`, `asvg_506_ohne_bescheinigung_abs4`, `asvg_506_beginn_nicht_vor_mai_1945` |
@@ -802,6 +804,7 @@
 | [`ASVG/Richtsatz293.lean`](AustrianLawLean/ASVG/Richtsatz293.lean) | § 293 Abs 1 bis 3 ASVG, OGH RS0106543, RS0106544, RS0084854, RS0117967, RS0085269 | `asvg_kind_nur_eigene_pension`, `asvg_richtsatz_2027_aus_2026` |
 | [`ASVG/Rueckforderung69.lean`](AustrianLawLean/ASVG/Rueckforderung69.lean) | §§ 69 bis 70b ASVG (Rückforderung und Erstattung) | `asvg_rueckforderungsfrist69`, `asvg_pvErstattung70` |
 | [`ASVG/Ruhen89.lean`](AustrianLawLean/ASVG/Ruhen89.lean) | §§ 89 bis 96 ASVG (Ruhen bei Haft, Ausland, Wehrdienst, Krankengeld), OGH RS0086755, RS0108630 | `asvg_haft_ruhen_matrix`, `asvg_ruhen_reihenfolge_nie_mehr_als_krankengeld` |
+| [`ASVG/Sachverhalt539a.lean`](AustrianLawLean/ASVG/Sachverhalt539a.lean) | §§ 539, 539a, 544 ASVG, OGH RS0083890, RS0085691 (wahrer Gehalt, Schein, Missbrauch, unwirksame Vereinbarungen) | `asvg_539a_missbrauch_form_egal`, `asvg_539_beispiele`, `asvg_539a_massgeblich_beispiele` |
 | [`ASVG/Schiedskommissionen344.lean`](AustrianLawLean/ASVG/Schiedskommissionen344.lean) | §§ 344 bis 348g, 351 ASVG, OGH RS0085454, RS0116985 | `asvg_nach_festsetzung_erloschen`, `asvg_festsetzung_hoechstens_drei_monate` |
 | [`ASVG/Schutzfrist122.lean`](AustrianLawLean/ASVG/Schutzfrist122.lean) | § 122 ASVG (Schutzfristen nach Ende der Versicherung), OGH RS0111539, RS0119270, RS0126441 | `asvg_schutz_grenze_sechs_wochen`, `asvg_dreia_selbstversicherung_beendet` |
 | [`ASVG/Selbstversicherung77.lean`](AustrianLawLean/ASVG/Selbstversicherung77.lean) | §§ 18b, 77 ASVG, VwGH Ro 2014/08/0084, Ro 2014/08/0085 | `asvg_pflege_kostet_nichts`, `asvg_pflege_rueckwirkung` |
