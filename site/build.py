@@ -2047,6 +2047,7 @@ FRAGEN_GRUPPE = {
     "Pflichtversicherung": 2,  # AustrianLawLean/Fragen/Pflichtversicherung.lean (ASVG §§ 1 bis 22a)
     "NsVerfolgte": 2,  # AustrianLawLean/Fragen/NsVerfolgte.lean (ASVG §§ 500 bis 506b)
     "Sanitaetsberufe": 1,  # AustrianLawLean/Fragen/Sanitaetsberufe.lean (MMHmG, MABG, MusThG)
+    "MusiktherapiePflichten": 1,  # AustrianLawLean/Fragen/MusiktherapiePflichten.lean
     "AntiDoping": 1,  # AustrianLawLean/Fragen/AntiDoping.lean (ADBG 2021: Verjährung, Grenzmengen)
     "RehabilitationUnfall": 2,  # AustrianLawLean/Fragen/RehabilitationUnfall.lean (ASVG §§ 172 bis 202)
     "UnfallHinterbliebene": 2,  # AustrianLawLean/Fragen/UnfallHinterbliebene.lean (ASVG §§ 204 bis 220)
