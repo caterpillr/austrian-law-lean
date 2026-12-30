@@ -90,17 +90,16 @@ Steiermark‘ (10 Treffer, Normen des StKBBG, des BehindertenG und des SUG, kein
 
 ## Nicht modelliert
 
-* **Monatsbeiträge nach den Tabellen des § 1 Abs 2** (Gehaltsstufen, Gruppen, StKBBG-Personalschlüssel) und
-  die **Sozialstaffeln** der §§ 9 und 10 (Elternbeitrag nach Familiennettoeinkommen): Tabellenwerte, die
-  ein Schema brauchen; nicht in diesem Modul.
+* **Monatsbeiträge nach den Tabellen des § 1 Abs 2** (Gehaltsstufen, Gruppen, StKBBG-Personalschlüssel): Tabellenwerte,
+  die ein Schema brauchen. Die **Sozialstaffeln** der §§ 9 und 10 stehen in `StKBFG.Sozialstaffel`.
 * **Wertsicherung** der Beträge (§ 2 Abs 3, § 3 Abs 2, § 8 Abs 4, § 28 Abs 3): alle Beträge gelten
   nominal, wie im Gesetzestext genannt; Anpassungen sind nicht geprüft.
 * **Einnahmen-Ausgaben-Prüfung und Bedarf** (§ 4 Abs 1 lit a und d); **Ausnahmegenehmigungen** der Landesregierung
   (§ 4 Abs 1 lit b, Abs 4) sind nicht modelliert. Ebenso die Voraussetzungen des StKBBG
   (Personalausstattung, § 50 Abs 1 lit b) und die Stufen der Öffnungsform für Heilpädagogische Gruppen (§ 6 Abs 1 lit d
   nennt nur sechs Stunden).
-* **Überbrückungshilfe** der Tagesmütter (§ 3 Abs 5 und 6: 5,69 Euro je Stunde, 100 bis 407 Betreuungsstunden im Monat),
-  **Nachmittagsbetreuung** (§ 1 Abs 7: 190 Euro monatlich) und **Ausschluss, Rückzahlung und Kürzung** (§ 4 Abs 2 bis 5).
+* **Nachmittagsbetreuung** (§ 1 Abs 7: 190 Euro monatlich) und **Rückzahlung** (§ 4 Abs 3). Die Überbrückungshilfe steht in
+  `StKBFG.Ueberbrueckung`, Ausschluss und Kürzung stehen in `StKBFG.Kuerzung`.
 * **Baukosten-Förderung** (§§ 12 bis 15 ohne Rückzahlung): ohne Rechtsanspruch, nach Richtlinien.
 * **Fortbildung** (§ 23), **Modellversuche** (§ 23a), **Datenverarbeitung** (§ 24), **Übergangsbestimmungen**
   (§ 28, Entgelterhöhung 2020).

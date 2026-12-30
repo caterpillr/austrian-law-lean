@@ -1,0 +1,2 @@
+## Unternehmen, Vermietung, Vereine
+| Steiermark: Trägerinnen von Krippen, Kindergärten und ähnlichen Einrichtungen sowie Arbeitgeber von Tageseltern, die nach der Sozialstaffel ermäßigte Elternbeiträge einheben: Unterlagen für den Beitragsersatz | mindestens 3 Jahre aufheben | nennt das Gesetz nicht | Pflicht | [§ 9 Abs 6](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40036606/LST40036606.html), [§ 10 Abs 3 StKBFG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40031030/LST40031030.html) · [Modell](AustrianLawLean/StKBFG/Sozialstaffel.lean) |

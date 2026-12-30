@@ -64,3 +64,7 @@ Die Zuständigkeit der AUVA für Rettungsunfälle ist nicht am Text geprüft (Fr
 Die Nacharbeit ganz gelesen, verglichen mit § 176 (alle Absätze), § 363 Abs 1, § 644 Abs 4 und § 653 Abs 3 ASVG; kein Widerspruch, nichts geändert.
 Die Lesart, dass Z 13 die nicht Versicherten auffängt, ist im Modul ausgewiesen und bleibt ohne Rechtsprechung.
 Nicht nachgelesen: §§ 179, 181, 181b, 207, 252, 333 und die Rechtssätze (dazu das Review); die ersten Teile des Pakets nur über das Review.
+
+## Gate
+
+Volles Gate am 30. Dezember 2026 auf `3443de562`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).

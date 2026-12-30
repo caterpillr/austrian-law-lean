@@ -1,0 +1,30 @@
+digraph "Wien: Anmeldung, Anzeige oder nichts?\nBei „unklar“ gilt die Pflicht" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Wien: Anmeldung, Anzeige oder nichts?\nBei „unklar“ gilt die Pflicht"; labelloc=t; fontname="Helvetica";
+  "wp" [label="Frei zugänglich oder\nöffentlich beworben, oder\nMitglied nur zum Teilnehmen?\n(Nicht: Familienfeier,\nFirmenfeier im Betrieb, nur\nGeladene daheim)", URL="docs/AustrianLawLean/WrVG/Anmeldung.html#AustrianLawLean.WrVG.Anmeldung.Veranstaltung.oeffentlich", tooltip="Frei zugänglich oder öffentlich beworben, oder Mitglied nur zum Teilnehmen? (Nicht: Familienfeier, Firmenfeier im Betrieb, nur Geladene daheim)", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40014294/LWI40014294.html", fillcolor="#dbe9f7"];
+  "wa" [label="Ausnahme (Liste im\nText), gewerbliche\nBetriebsanlage, die\ndafür genehmigt ist,\nBuschenschankmusik oder\nStraßenkunst?", URL="docs/AustrianLawLean/WrVG/Anmeldung.html#AustrianLawLean.WrVG.Anmeldung.Veranstaltung.anmeldepflichtW", tooltip="Ausnahme (Liste im Text), gewerbliche Betriebsanlage, die dafür genehmigt ist, Buschenschankmusik oder Straßenkunst?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40014295/LWI40014295.html", fillcolor="#f2f2f2"];
+  "ws" [label="Platz für 300 Besucher\nzugleich, oder 200 in\nRäumen oder Zelten, oder\n120 unter dem Erdgeschoß?", URL="docs/AustrianLawLean/WrVG/Anmeldung.html#AustrianLawLean.WrVG.Anmeldung.Veranstaltung.schwelleAbs1", tooltip="Platz für 300 Besucher zugleich, oder 200 in Räumen oder Zelten, oder 120 unter dem Erdgeschoß?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40017592/LWI40017592.html", fillcolor="#f2f2f2"];
+  "wf" [label="Kino, Film im Freien,\nTheater ab 51 Plätzen,\nBetrieb einer Sportstätte\nfür regelmäßige Bewerbe\nvor Publikum,\nZirkus, Feuer, Laser,\nWaffen, Striptease,\nsehr laute Musik,\nSchausteller an festem\nOrt, besondere Gefahr\noder Technik?", URL="docs/AustrianLawLean/WrVG/Anmeldung.html#AustrianLawLean.WrVG.Anmeldung.Veranstaltung.festerFallAbs2", tooltip="Kino, Film im Freien, Theater ab 51 Plätzen, Betrieb einer Sportstätte für regelmäßige Bewerbe vor Publikum, Zirkus, Feuer, Laser, Waffen, Striptease, sehr laute Musik, Schausteller an festem Ort, besondere Gefahr oder Technik?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40017592/LWI40017592.html", fillcolor="#f2f2f2"];
+  "wz" [label="Musik im Freien oder im\nZelt (Ort noch nicht\ngeeignet), bewilligte\nmobile Anlage (Zelt, Bühne,\nKarussell), Spielapparate\noder einfacher Aufbau am\nVolksfestplatz?", URL="docs/AustrianLawLean/WrVG/Anmeldung.html#AustrianLawLean.WrVG.Anmeldung.Veranstaltung.anzeigepflichtW", tooltip="Musik im Freien oder im Zelt (Ort noch nicht geeignet), bewilligte mobile Anlage (Zelt, Bühne, Karussell), Spielapparate oder einfacher Aufbau am Volksfestplatz?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40017593/LWI40017593.html", fillcolor="#f2f2f2"];
+  "w-keine" [label="Nach dem Wiener\nVeranstaltungsgesetz\nkeine Anmeldung und\nkeine Anzeige. Es nennt\nkeine Verbotstage. Andere\nRegeln bleiben.", URL="docs/AustrianLawLean/WrVG/Anmeldung.html#AustrianLawLean.WrVG.Anmeldung.Veranstaltung.anmeldepflichtW", tooltip="Nach dem Wiener Veranstaltungsgesetz keine Anmeldung und keine Anzeige. Es nennt keine Verbotstage. Andere Regeln bleiben.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40017592/LWI40017592.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-anm" [label="Beim Magistrat anmelden.\nMobile Anlagen und\nApparate zusätzlich\nanzeigen.\nErst beginnen, wenn der\nOrt rechtskräftig als\ngeeignet festgestellt oder\ndie Kenntnisnahme da ist.\nSchweigen erlaubt nichts.\nFrüh einreichen: bis 3\nMonate Verfahren.", URL="docs/AustrianLawLean/WrVG/Anmeldung.html#AustrianLawLean.WrVG.Anmeldung.Veranstaltung.anmeldepflichtW", tooltip="Beim Magistrat anmelden. Mobile Anlagen und Apparate zusätzlich anzeigen. Erst beginnen, wenn der Ort rechtskräftig als geeignet festgestellt oder die Kenntnisnahme da ist. Schweigen erlaubt nichts. Früh einreichen: bis 3 Monate Verfahren.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40017592/LWI40017592.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-anz" [label="Beim Magistrat anzeigen:\nmobile Anlagen (auch\nZelte, Bühnen) 4 Wochen,\neinfache ungefährliche\nAufbauten am Volksfestplatz\n2 Wochen, Musik und\nApparate 1 Woche vorher.", URL="docs/AustrianLawLean/WrVG/Anmeldung.html#AustrianLawLean.WrVG.Anmeldung.Veranstaltung.anzeigepflichtW", tooltip="Beim Magistrat anzeigen: mobile Anlagen (auch Zelte, Bühnen) 4 Wochen, einfache ungefährliche Aufbauten am Volksfestplatz 2 Wochen, Musik und Apparate 1 Woche vorher.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40017593/LWI40017593.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-nicht" [label="Nicht öffentlich: Dieses\nVeranstaltungsgesetz\ngilt dafür nicht. Andere\nRegeln bleiben.", URL="docs/AustrianLawLean/WrVG/Anmeldung.html#AustrianLawLean.WrVG.Anmeldung.Veranstaltung.oeffentlich", tooltip="Nicht öffentlich: Dieses Veranstaltungsgesetz gilt dafür nicht. Andere Regeln bleiben.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40014294/LWI40014294.html", fillcolor="#d0d0d0", peripheries=2];
+  "wp" -> "wa" [label="ja"];
+  "wa" -> "w-keine" [label="ja"];
+  "wa" -> "ws" [label="nein"];
+  "ws" -> "w-anm" [label="ja"];
+  "ws" -> "wf" [label="nein"];
+  "wf" -> "w-anm" [label="ja"];
+  "wf" -> "wz" [label="nein"];
+  "wz" -> "w-anz" [label="ja"];
+  "wz" -> "w-keine" [label="nein"];
+  "wz" -> "w-anz" [label="unklar"];
+  "wf" -> "w-anm" [label="unklar"];
+  "ws" -> "w-anm" [label="unklar"];
+  "wa" -> "ws" [label="unklar"];
+  "wp" -> "w-nicht" [label="nein"];
+  "wp" -> "wa" [label="unklar"];
+}

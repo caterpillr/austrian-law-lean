@@ -1,0 +1,47 @@
+{
+  "gesetzesnummer": "10002854",
+  "indizes": [
+    "29/01 Zivilrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "UN-K",
+      "gesetzesnummer": "10002854",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR12034686",
+      "hash": "sha256:4422e35bfd59620eccb55fd875c4367151ff03a88cc4251e4be5d7fedf3d6584",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/UGB/DiagrammRuege.lean"
+      ]
+    },
+    {
+      "kurz": "UN-K",
+      "gesetzesnummer": "10002854",
+      "art": "Art",
+      "nummer": "39",
+      "dokumentnummer": "NOR12034724",
+      "hash": "sha256:d8adde58bb779f61d765c3e3c8610814190df65861895914468d7149f54db25d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/UGB/DiagrammRuege.lean"
+      ]
+    },
+    {
+      "kurz": "UN-K",
+      "gesetzesnummer": "10002854",
+      "art": "Art",
+      "nummer": "86",
+      "dokumentnummer": "NOR12034771",
+      "hash": "sha256:fbbed698cff4368205c5bc935beb73981cbbf41ac6b3951823647b7123e0677a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/UGB/DiagrammRuege.lean"
+      ]
+    }
+  ]
+}

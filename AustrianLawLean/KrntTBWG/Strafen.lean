@@ -55,7 +55,8 @@ hat der Zwischenspeicher keine Fassung von § 12e (die Fassungsliste zeigt keine
 * § 12 Abs 5 (Verfall von Wettterminals nach § 17 VStG): nicht modelliert.
 * § 12e Abs 1 und 2 zu den Pflichten nach § 9c (Verweise auf das FM-GwG): die Pflichten selbst nicht modelliert.
 * § 12e Abs 3 (Veröffentlichung nach § 37 Abs 2 bis 6 FM-GwG): nicht modelliert.
-* § 12 Abs 4 (Versuch), §§ 12f bis 12h (juristische Personen, Verjährung, Strafbemessung).
+* § 12 Abs 4 (Versuch), §§ 12f und 12h (juristische Personen, Strafbemessung). Die Verjährung nach § 12g steht in
+  `KrntTBWG.Terminals`.
 * § 12i (Verwendung der eingenommenen Geldstrafen): nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
