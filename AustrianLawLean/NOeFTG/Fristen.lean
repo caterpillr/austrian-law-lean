@@ -12,34 +12,39 @@ Wortlaut, auf den sich die Sätze stützen:
 * § 20 Abs 2: „Die Verpflichtungen zur Vornahme von Leistungsmitteilungen betreffend Leistungen gemäß § 4 Abs. 5 Z 1 und 2 sind ab
   28. Februar 2026 und jene gemäß § 4 Abs. 5 Z 3 sind ab 28. August 2026 zu erfüllen.“
 * § 12 Abs 1: „Die Mitteilung hat unverzüglich oder, wenn dies unzumutbar ist, spätestens innerhalb von 14 Tagen ab der Gewährung
-  bzw. ab Aus- oder Rückzahlung der Förderung elektronisch an den Bundesminister für Finanzen […] zu erfolgen.“
+  bzw. ab Aus- oder Rückzahlung der Förderung elektronisch an den Bundesminister für Finanzen […] zu erfolgen.“ Ausgenommen sind
+  „Entschädigungen gemäß § 4 Abs. 1 Z 6“ und Daten, die „gemäß § 23 Abs. 1 Z 3 TDBG 2012“ übermittelt werden.
 * § 12 Abs 4 und § 11 Abs 3: „bis spätestens 1. März eines jeden Kalenderjahres für das jeweils vorangegangene Kalenderjahr“ die
   Vollständigkeit bestätigen.
 * § 17 Abs 2: „Personenbezogene Daten, die aufgrund dieses Gesetzes verarbeitet werden, sind – sofern keine rechtliche Verpflichtung
   dem entgegensteht – sieben Jahre nach der Beendigung der vollständigen Abwicklung der Förderung zu löschen.“
+* § 18 Abs 2: „spätestens nach Ablauf von sieben Jahren“ (ohne Ausnahme für rechtliche Verpflichtungen).
+* § 18 Abs 3: „Protokolldaten sind drei Jahre lang aufzubewahren.“ Satz 2: Abweichung, „in jenem Ausmaß … als der […] Datenbestand
+  zulässigerweise früher gelöscht oder länger aufbewahrt wird“.
 * § 18 Abs 5: „Eine Veröffentlichung personenbezogener Daten gemäß Abs. 4 ist nach Ablauf von drei Jahren zu löschen.“
 
 ## Geltungsbeginn
 
-Die Fassung gilt ab dem 17. März 2026 (RIS, siehe Kopf). Für Tage davor antworten `leistungsmitteilungPflicht` und `mitteilungRechtzeitigNOe`
-nicht mit einem Ergebnis, das die Fassung trägt: Der Beginn der Pflicht nach § 20 Abs 2 (28. Februar 2026 für Z 1 und 2) liegt vor dem
-Inkrafttreten und gibt `offen`; vor dem Pflichtbeginn `nein`. Löschfristen (§ 17 Abs 2, § 18 Abs 2, 3 und 5) hängen am Ende der
-Abwicklung oder an der Veröffentlichung, nicht am Inkrafttreten; für Vorgänge vor dem Inkrafttreten gibt es keine Vorgängerfassung im RIS
-nachzulesen (die Fassung ist neu, `LNO40086015` bis `LNO40086024` seit 17. 3. 2026).
+Die Fassung gilt ab dem 17. März 2026 (RIS, siehe Kopf). Für Tage davor antworten `leistungsmitteilungPflicht` und
+`mitteilungRechtzeitigNOe` nicht mit einem Ergebnis, das die Fassung trägt: Der Beginn der Pflicht nach § 20 Abs 2 (28. Februar 2026 für Z 1
+und 2) liegt vor dem Inkrafttreten und gibt `offen`; vor dem Pflichtbeginn `nein`. Löschfristen (§ 17 Abs 2, § 18 Abs 2, 3 und 5) hängen am
+Ende der Abwicklung oder an der Veröffentlichung, nicht am Inkrafttreten. Die Vollständigkeitserklärung für ein Jahr vor 2026 ist nicht
+gerechnet (`none`).
 
 ## Geltungsbereich der Sätze
 
 * Die Leistungsmitteilung betrifft die Förderungen nach § 4 Abs 1. Die Kategorien des § 4 Abs 5 (Z 1 Privatwirtschaftsverwaltung,
-  Z 2 landesgesetzlich bestimmte Hoheitsverwaltung, Z 3 Rechtsträger unter der Kontrolle des Rechnungshofes) entscheiden über den
-  Beginn der Pflicht (§ 20 Abs 2). Ob eine Leistung in eine Kategorie fällt, ist eine Tatfrage; das Modell nimmt sie als Eingabe.
-* Die Meldefrist (§ 12 Abs 1) und die Vollständigkeitserklärung (§ 12 Abs 4, § 11 Abs 3) gelten nur, wo die Pflicht gilt.
+  Z 2 landesgesetzlich bestimmte Hoheitsverwaltung, Z 3 Rechtsträger unter der Kontrolle des Rechnungshofes) entscheiden über den Beginn
+  der Pflicht (§ 20 Abs 2). Ob eine Leistung in eine Kategorie fällt, ist eine Tatfrage; das Modell nimmt sie als Eingabe.
+* Die Ausnahmen des § 12 Abs 1 (Entschädigungen; Übermittlung nach § 23 Abs 1 Z 3 TDBG 2012) gehen als eine Eingabe `ausgenommen` ein.
 
 ## Annahmen
 
-* Inkrafttreten am 17. März 2026 nach RIS (siehe oben). Für Tage vor diesem Tag, aber nach dem Pflichtbeginn, antwortet das Modell
-  `offen`: Der Wortlaut lässt die Pflicht vor dem Inkrafttreten beginnen, das Gesetz selbst gilt dann noch nicht.
-* Löschung nach Jahren als Jahrestag (Datum.plusJahre); siehe `AustrianLawLean.Foerdertransparenz.Fristen`.
-* Der Beginn der Drei-Jahres-Frist des § 18 Abs 5 ist der Tag der Veröffentlichung: Der Wortlaut nennt keinen anderen.
+* Inkrafttreten am 17. März 2026 nach RIS (siehe oben).
+* Zählweise: Zeiträume in Jahren endenden am Tag vor dem Jahrestag (siehe `AustrianLawLean.Foerdertransparenz.Fristen`). Daher beginnt die
+  Löschpflicht des § 18 Abs 5 am Jahrestag der Veröffentlichung.
+* Der Beginn der sieben Jahre des § 18 Abs 2 ist nicht genannt; der Aufrufer gibt ihn an (in der Regel wie § 17 Abs 2: Ende der Abwicklung).
+* Der Beginn der drei Jahre des § 18 Abs 3 (Protokolldaten) ist nicht genannt; der Aufrufer gibt ihn an (Entstehen des Protokolls).
 
 ## Nicht modelliert
 
@@ -50,8 +55,8 @@ nachzulesen (die Fassung ist neu, `LNO40086015` bis `LNO40086024` seit 17. 3. 20
   Monatsfrist, nicht gerechnet).
 * § 13 (Transparenzportalabfrage vor Gewährung): keine Frist, nur „vor Gewährung“.
 * § 14 und § 15 (Förderbericht, Gemeindeförderbericht): jährlich, ab 2026; der Wortlaut nennt keinen Termin für die Veröffentlichung.
-* § 16 (Verarbeitung besonderer Daten, Datenkategorien), § 17 Abs 1 (Berichtigung „unverzüglich“), § 18 Abs 1 bis 4 (Kategorien,
-  Protokoll-Abweichung, Veröffentlichung im Internet als Befugnis).
+* § 16 (Verarbeitung besonderer Daten, Datenkategorien), § 17 Abs 1 (Berichtigung „unverzüglich“), § 18 Abs 1 und 4 (Kategorien,
+  Veröffentlichung im Internet als Befugnis); die Abweichung des § 18 Abs 3 Satz 2 „länger aufbewahrt“ ist keine Ausnahme von der Pflicht.
 * § 19 (Verweise auf Bundesrecht in der dort genannten Fassung): nur als Grundlage, nicht geprüft.
 
 Keine Rechtsauskunft. Siehe README.
@@ -83,39 +88,49 @@ def pflichtBeginn : Geltungsbereich → Datum
   | .hoheitlich => ⟨2026, 2, 28⟩
   | .rechnungshofRechtstraeger => ⟨2026, 8, 28⟩
 
-/-- Besteht am Tag `t` die Pflicht zur Leistungsmitteilung für die Kategorie `g` (§ 20 Abs 2 mit § 20 Abs 1)? `nein` vor dem Beginn;
-    `offen` zwischen dem Beginn und dem Inkrafttreten (der Wortlaut beginnt die Pflicht vor dem Inkrafttreten; ob sie davor gilt, ist nicht
-    geregelt); sonst `ja`. Die Tatfrage, ob eine Förderung in die Kategorie fällt, ist nicht hier. -/
-def leistungsmitteilungPflicht (g : Geltungsbereich) (t : Datum) : Wertung :=
+/-- Zeitlicher Teil der Pflicht: `nein` vor dem Beginn; `offen` zwischen dem Beginn und dem Inkrafttreten (der Wortlaut beginnt die Pflicht
+    vor dem Inkrafttreten; ob sie davor gilt, ist nicht geregelt); sonst `ja`. -/
+def zeitlichePflicht (g : Geltungsbereich) (t : Datum) : Wertung :=
   if t.toTag < (pflichtBeginn g).toTag then .nein
   else if t.toTag < inKrafttreten.toTag then .offen
   else .ja
 
-/-- Rechtzeitigkeit der Leistungsmitteilung nach § 12 Abs 1 (14 Tage ab Gewährung bzw. Aus- oder Rückzahlung; unverzüglich ist das
-    Maß, 14 Tage die äußerste Grenze). Siehe `mitteilungRechtzeitig` im gemeinsamen Modul. -/
+/-- Besteht am Tag `t` die Pflicht zur Leistungsmitteilung für die Kategorie `g` (§ 20 Abs 2 mit § 20 Abs 1)? Die Eingabe `ausgenommen` ist
+    eine Entschädigung nach § 4 Abs 1 Z 6 oder eine Übermittlung nach § 23 Abs 1 Z 3 TDBG 2012 (der Aufrufer fasst sie zusammen): `ja` schließt
+    die Pflicht aus (`nein`); `offen` bleibt `offen`, außer die Zeit schließt sie schon aus. -/
+def leistungsmitteilungPflicht (g : Geltungsbereich) (t : Datum) (ausgenommen : Wertung) : Wertung :=
+  match ausgenommen with
+  | .ja => .nein
+  | .nein => zeitlichePflicht g t
+  | .offen => match zeitlichePflicht g t with
+    | .nein => .nein
+    | _ => .offen
+
+/-- Rechtzeitigkeit der Leistungsmitteilung nach § 12 Abs 1 (14 Tage ab Gewährung bzw. Aus- oder Rückzahlung; unverzüglich ist das Maß,
+    14 Tage die äußerste Grenze). Vor dem Inkrafttreten `offen`. Siehe `mitteilungRechtzeitig` im gemeinsamen Modul. -/
 def mitteilungRechtzeitigNOe (ereignis meldung : Datum) (unverzueglich : Wertung) : Wertung :=
-  mitteilungRechtzeitig ereignis meldung unverzueglich
+  if ereignis.toTag < inKrafttreten.toTag then .offen
+  else mitteilungRechtzeitig ereignis meldung unverzueglich
 
 /-- Vollständigkeitserklärung für das Kalenderjahr `jahr`: § 12 Abs 4 (Mitteilungen) und § 11 Abs 3 (Leistungsangebote), beide bis 1. März
-    des Folgejahres. -/
-def vollstaendigkeitNOe (jahr : Nat) : Ende :=
-  vollstaendigkeitEnde jahr
+    des Folgejahres. Für Jahre vor 2026 gibt es keine Frist, die das Gesetz in Kraft gesetzt hat: `none`. -/
+def vollstaendigkeitNOe (jahr : Nat) : Option Ende :=
+  if jahr < 2026 then none else some (vollstaendigkeitEnde jahr)
 
 /-- Löschung personenbezogener Daten nach § 17 Abs 2: sieben Jahre nach der Beendigung der vollständigen Abwicklung. `ausnahme` ist eine
     rechtliche Verpflichtung, die dem entgegensteht (Wertung). -/
 def loeschungNachAbwicklung (beendet heute : Datum) (ausnahme : Wertung) : Wertung :=
   loeschpflichtFaellig beendet heute 7 ausnahme
 
-/-- Höchstfrist nach § 18 Abs 2 („spätestens nach Ablauf von sieben Jahren“, Daten der Verantwortlichen nach § 18 Abs 1): `ja`, wenn die
-    Frist überschritten und keine Ausnahme gilt. Früheres Löschen (§ 18 Abs 2 Satz 1, „sobald … nicht mehr benötigt“) wird nicht
-    gerechnet. -/
-def hoechstfristDaten (beendet heute : Datum) (ausnahme : Wertung) : Wertung :=
-  hoechstfristUeberschritten beendet heute 7 ausnahme
+/-- Höchstfrist nach § 18 Abs 2 („spätestens nach Ablauf von sieben Jahren“). Der Wortlaut kennt keine Ausnahme für rechtliche Verpflichtungen;
+    `beginn` ist die Eingabe des Aufrufers (nicht genannt, siehe Kopf). Früheres Löschen („sobald … nicht mehr benötigt“) wird nicht gerechnet. -/
+def hoechstfristDaten (beginn heute : Datum) : Wertung :=
+  hoechstfristUeberschritten beginn heute 7 .nein
 
-/-- Aufbewahrung der Protokolldaten nach § 18 Abs 3: drei Jahre. `abweichung` ist die Eingabe „zulässigerweise früher gelöscht oder länger
-    aufbewahrt“ (Satz 2). -/
-def protokollAufbewahrung (gespeichert heute : Datum) (abweichung : Wertung) : Wertung :=
-  aufbewahrungPflicht gespeichert heute 3 abweichung
+/-- Aufbewahrung der Protokolldaten nach § 18 Abs 3: drei Jahre (Beginn: Eingabe `gespeichert`). `frueherLoeschbar` ist der Satz „zulässigerweise
+    früher gelöscht“; ein längeres Aufbewahren ist keine Abweichung von der Pflicht. -/
+def protokollAufbewahrung (gespeichert heute : Datum) (frueherLoeschbar : Wertung) : Wertung :=
+  aufbewahrungPflicht gespeichert heute 3 frueherLoeschbar
 
 /-- Löschung einer Veröffentlichung personenbezogener Daten nach § 18 Abs 5: drei Jahre nach der Veröffentlichung. -/
 def loeschungVeroeffentlichung (veroeffentlicht heute : Datum) : Wertung :=
@@ -124,35 +139,39 @@ def loeschungVeroeffentlichung (veroeffentlicht heute : Datum) : Wertung :=
 /-! ## Beispiele und Gegenbeispiele -/
 
 /-- Die Pflicht für Z 1 und Z 2 beginnt am 28. Februar 2026 und gilt ab dem Inkrafttreten (17. März 2026); für Z 3 erst am 28. August 2026. -/
-example : leistungsmitteilungPflicht .privatwirtschaft ⟨2026, 2, 27⟩ = .nein := by decide +kernel
-example : leistungsmitteilungPflicht .hoheitlich ⟨2026, 3, 1⟩ = .offen := by decide +kernel
-example : leistungsmitteilungPflicht .privatwirtschaft ⟨2026, 3, 17⟩ = .ja := by decide +kernel
-example : leistungsmitteilungPflicht .rechnungshofRechtstraeger ⟨2026, 8, 27⟩ = .nein := by decide +kernel
-example : leistungsmitteilungPflicht .rechnungshofRechtstraeger ⟨2026, 8, 28⟩ = .ja := by decide +kernel
+example : leistungsmitteilungPflicht .privatwirtschaft ⟨2026, 2, 27⟩ .nein = .nein := by decide +kernel
+example : leistungsmitteilungPflicht .hoheitlich ⟨2026, 3, 1⟩ .nein = .offen := by decide +kernel
+example : leistungsmitteilungPflicht .privatwirtschaft ⟨2026, 3, 17⟩ .nein = .ja := by decide +kernel
+example : leistungsmitteilungPflicht .privatwirtschaft ⟨2026, 3, 17⟩ .ja = .nein := by decide +kernel
+example : leistungsmitteilungPflicht .rechnungshofRechtstraeger ⟨2026, 8, 27⟩ .nein = .nein := by decide +kernel
+example : leistungsmitteilungPflicht .rechnungshofRechtstraeger ⟨2026, 8, 28⟩ .nein = .ja := by decide +kernel
 
 /-- Eine Mitteilung am Dienstag, 15. September 2026, zum Ereignis am Dienstag, 1. September 2026: 14 Tage, Ende am 15. September (fest).
-    Am 16. September ist sie verspätet, auch wenn die Unzumutbarkeit geltend gemacht wird. -/
+    Am 16. September ist sie verspätet, auch wenn die Unzumutbarkeit geltend gemacht wird. Ein Ereignis vor dem Inkrafttreten ist `offen`. -/
 example : mitteilungRechtzeitigNOe ⟨2026, 9, 1⟩ ⟨2026, 9, 16⟩ .offen = .nein := by decide +kernel
 example : mitteilungRechtzeitigNOe ⟨2026, 9, 1⟩ ⟨2026, 9, 15⟩ .ja = .ja := by decide +kernel
 example : mitteilungRechtzeitigNOe ⟨2026, 9, 1⟩ ⟨2026, 9, 15⟩ .offen = .offen := by decide +kernel
+example : mitteilungRechtzeitigNOe ⟨2026, 1, 5⟩ ⟨2026, 1, 6⟩ .ja = .offen := by decide +kernel
 
-/-- Die Vollständigkeitserklärung für 2026 ist bis 1. März 2027 abzugeben (ein Montag). -/
-example : vollstaendigkeitNOe 2026 = Ende.am (AVG.Fristen.tagNr 2027 3 1) := by decide +kernel
+/-- Die Vollständigkeitserklärung für 2026 ist bis 1. März 2027 abzugeben (ein Montag); für 2025 gibt es keine Frist nach diesem Gesetz. -/
+example : vollstaendigkeitNOe 2026 = some (Ende.am (AVG.Fristen.tagNr 2027 3 1)) := by decide +kernel
+example : vollstaendigkeitNOe 2025 = none := by decide +kernel
 
-/-- Löschung sieben Jahre nach der Abwicklung am 1. Juni 2026: am 31. Mai 2033 noch nicht, am 1. Juni 2033 ja (ohne Ausnahme). -/
+/-- Löschung sieben Jahre nach dem 1. Juni 2026: am 31. Mai 2033 noch nicht, am 1. Juni 2033 ja (ohne Ausnahme). -/
 example : loeschungNachAbwicklung ⟨2026, 6, 1⟩ ⟨2033, 5, 31⟩ .nein = .nein := by decide +kernel
 example : loeschungNachAbwicklung ⟨2026, 6, 1⟩ ⟨2033, 6, 1⟩ .nein = .ja := by decide +kernel
 example : loeschungNachAbwicklung ⟨2026, 6, 1⟩ ⟨2033, 6, 1⟩ .ja = .nein := by decide +kernel
 
-/-- Höchstfrist nach § 18 Abs 2: nach dem 1. Juni 2033 `ja`, am Jahrestag selbst noch nicht. -/
-example : hoechstfristDaten ⟨2026, 6, 1⟩ ⟨2033, 6, 1⟩ .nein = .nein := by decide +kernel
-example : hoechstfristDaten ⟨2026, 6, 1⟩ ⟨2033, 6, 2⟩ .nein = .ja := by decide +kernel
+/-- Höchstfrist nach § 18 Abs 2: am 1. Juni 2033 erreicht, am Tag davor nicht. -/
+example : hoechstfristDaten ⟨2026, 6, 1⟩ ⟨2033, 5, 31⟩ = .nein := by decide +kernel
+example : hoechstfristDaten ⟨2026, 6, 1⟩ ⟨2033, 6, 1⟩ = .ja := by decide +kernel
 
 /-- Protokolldaten, die am 1. Juni 2026 entstanden: am 31. Mai 2029 noch aufzubewahren, am 1. Juni 2029 nicht mehr (ohne Abweichung). -/
 example : protokollAufbewahrung ⟨2026, 6, 1⟩ ⟨2029, 5, 31⟩ .nein = .ja := by decide +kernel
 example : protokollAufbewahrung ⟨2026, 6, 1⟩ ⟨2029, 6, 1⟩ .nein = .nein := by decide +kernel
+example : protokollAufbewahrung ⟨2026, 6, 1⟩ ⟨2029, 5, 31⟩ .ja = .nein := by decide +kernel
 
-/-- Veröffentlichung am 1. Juni 2026: Löschung am 1. Juni 2029 fällig. -/
+/-- Veröffentlichung am 1. Juni 2026: Löschung am 1. Juni 2029 fällig (nach Ablauf von drei Jahren). -/
 example : loeschungVeroeffentlichung ⟨2026, 6, 1⟩ ⟨2029, 6, 1⟩ = .ja := by decide +kernel
 example : loeschungVeroeffentlichung ⟨2026, 6, 1⟩ ⟨2029, 5, 31⟩ = .nein := by decide +kernel
 
