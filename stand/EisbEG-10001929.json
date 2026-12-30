@@ -17,6 +17,32 @@
         "AustrianLawLean/StmkStrG/Enteignung.lean",
         "AustrianLawLean/VbgStrG/Enteignung.lean"
       ]
+    },
+    {
+      "kurz": "EisbEG",
+      "gesetzesnummer": "10001929",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40046976",
+      "hash": "sha256:25713b0f32a8b893e06a35e17bb0fb294c0657ab9b2d365fa08c2265d4144015",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Enteignungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "EisbEG",
+      "gesetzesnummer": "10001929",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40046992",
+      "hash": "sha256:5327a5317b9f4698639f39b21f525330d12e89affd5d93fecdafae07c97dd806",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkStrG/Enteignungsverfahren.lean"
+      ]
     }
   ],
   "judikatur": [
