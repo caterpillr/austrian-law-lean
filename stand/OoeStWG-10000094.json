@@ -1,6 +1,9 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "10000094",
+  "indizes": [
+    "80 Elektrizität"
+  ],
   "normen": [
     {
       "kurz": "OoeStWG",

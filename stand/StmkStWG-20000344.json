@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000344",
+  "indizes": [
+    "7810 Starkstromwege"
+  ],
   "normen": [
     {
       "kurz": "StmkStWG",
