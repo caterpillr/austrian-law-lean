@@ -322,7 +322,9 @@ def beginnBestehend (a : Anlage) : Datum :=
 
 /-- § 18a Abs 2 und 5: der Grenzwert an einem Stichtag.
 @key 20000505/p18a/abs2
-@key 20000505/p18a/abs5 -/
+@key 20000505/p18a/abs5
+@nicht-modelliert 20000505/p18a/abs1: Bezugsbedingungen; die Messwerte sind darauf umgerechnet
+@nicht-modelliert 20000505/p18a/abs6: strengere Werte durch Verordnung der Landesregierung -/
 def grenze (stichtag : Datum) (a : Anlage) (s : Stoff) : Grenze :=
   if Datum.lt stichtag giltAb || decide (a.leistungKw < 1000) || decide (50000 ≤ a.leistungKw) then .nichtErfasst
   else if a.bauart != .sonstige && a.fest then .offen

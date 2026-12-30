@@ -281,7 +281,8 @@ def bhkw (l : BhkwLage) (k : Kraftstoff) (kw : Nat) (q : Groesse) : Grenze :=
 
 /-- § 22 Abs 3 Satz 1: Eingehalten, wenn keiner der drei Halbstundenmittelwerte (§ 22 Abs 2) den Grenzwert überschreitet; mit anderer
 Zahl von Werten sagt das Modell nichts.
-@key 20000505/p22/abs3/satz1 -/
+@key 20000505/p22/abs3/satz1
+@nicht-modelliert 20000505/p22/abs1/satz1: Zeitabstände der umfassenden Überprüfung, siehe `Heizanlagen` -/
 def halbstundenEingehalten (grenzwert : Nat) (werte : List Nat) : Option Bool :=
   if werte.length = 3 then some (werte.all (fun w => decide (w ≤ grenzwert))) else none
 
@@ -290,7 +291,7 @@ def amStichtag (stichtag : AustrianLawLean.Grundlagen.Datum) (g : Grenze) : Gren
   if AustrianLawLean.Grundlagen.Datum.lt stichtag ⟨2016, 6, 5⟩ then .nichtErfasst else g
 
 /-- Die Werte beginnen mit dem 5. Juni 2016. -/
-theorem stichtag_grenze :
+theorem whlkg_stichtag_grenze :
     amStichtag ⟨2016, 6, 4⟩ (klein .gas .uebrige 24000 .co) = .nichtErfasst ∧
     amStichtag ⟨2016, 6, 5⟩ (klein .gas .uebrige 24000 .co) = .hoechstens 100 := by decide
 

@@ -99,7 +99,8 @@ def anzeigeRechtzeitig (inbetriebnahme anzeige : Datum) : Option Wertung :=
   if Datum.lt inbetriebnahme giltAb then none else some
     (if Datum.lt anzeige inbetriebnahme then .ja else if anzeige = inbetriebnahme then .offen else .nein)
 
-/-- § 14b Abs 3: wirtschaftlich, wenn die Kosten geringer sind als die erwarteten Einsparungen über die Lebenszeit (beides in Cent). -/
+/-- § 14b Abs 3: wirtschaftlich, wenn die Kosten geringer sind als die erwarteten Einsparungen über die Lebenszeit (beides in Cent).
+@key 20000505/p14b/abs3 -/
 def automatisierungWirtschaftlich (kosten einsparungen : Nat) : Bool := decide (kosten < einsparungen)
 
 /-- Was § 14b Abs 1 und 1a für die beiden Ausstattungen verlangen. -/
@@ -125,7 +126,17 @@ inductive Ausstattung where
 /-- § 14b Abs 1 (über 290 kW) und Abs 1a (über 70 kW) für Nicht-Wohngebäude; `nennW` ist die Nennleistung der Anlage in Watt.
 `realisierbar` fasst die technische Wertung und die Rechnung nach Abs 3 zusammen.
 @key 20000505/p14b/abs1
-@key 20000505/p14b/abs1a -/
+@key 20000505/p14b/abs1a
+@nicht-modelliert 20000505/p14b/abs1b: Auslegungsziele für die Raumklimaqualität
+@nicht-modelliert 20000505/p14b/abs1c: Mess- und Kontrollvorrichtungen in Nullemissions- und renovierten Nicht-Wohngebäuden
+@nicht-modelliert 20000505/p14b/abs2: Fähigkeiten der Systeme
+@nicht-modelliert 20000505/p14b/abs2a: Ausführung der Beleuchtungssteuerung
+@nicht-modelliert 20000505/p14b/abs4: Ausstattung neuer und renovierter Wohngebäude
+@nicht-modelliert 20000505/p14b/abs5: Bewertung und Dokumentation
+@nicht-modelliert 20000505/p14b/abs6: Optimierung bei Einbau oder Ersatz
+@nicht-modelliert 20000505/p14b/abs7: hydraulischer Abgleich durch ein befugtes Unternehmen
+@nicht-modelliert 20000505/p14b/abs8: Systemanforderungen nach der Richtlinie (EU) 2024/1275
+@nicht-modelliert 20000505/p14b/abs9: Informationsangebot -/
 def ausruestung (stichtag : Datum) (wohngebaeude : Bool) (nennW : Nat) (realisierbar : Wertung) (a : Ausstattung) : Option Pflicht :=
   if Datum.lt stichtag giltAb then none else some
     (if wohngebaeude || decide (nennW ≤ 70000) then .keine

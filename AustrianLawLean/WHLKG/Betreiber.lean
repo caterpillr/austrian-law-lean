@@ -72,7 +72,10 @@ open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 def giltAb : Datum := ⟨2022, 7, 13⟩
 
 /-- § 12 Abs 1 Z 6: Braucht die Anlage ein Datenblatt? Raumheizgeräte nicht.
-@key 20000505/p12/abs1/z6 -/
+@key 20000505/p12/abs1/z6
+@nicht-modelliert 20000505/p12/abs2: Anzeige jeder Errichtung und jedes Austauschs an die Überwachungsstelle, ohne Frist
+@nicht-modelliert 20000505/p12/abs3: Anzeige mittelgroßer Anlagen mit der Inbetriebnahme und ihr Inhalt, ohne Zahl oder Frist
+@nicht-modelliert 20000505/p12/abs6: Registrierung; die Frist „sechs Monate nach Inkrafttreten“ für bestehende Anlagen steht neben Abs 4 -/
 def datenblattNoetig (stichtag : Datum) (raumheizgeraet : Bool) : Option Bool :=
   if Datum.lt stichtag giltAb then none else some (!raumheizgeraet)
 
@@ -88,7 +91,11 @@ def stilllegungsMeldung (eingestellt gemeldet : Datum) : Option Wertung :=
 
 /-- § 20a Abs 2: Darf ein Dokument nach Abs 1 Z 2 bis 5 nach `jahre` vollen Jahren vernichtet werden? Z 1 (Registrierungsnachweis) nennt
 der Abs 2 nicht.
-@key 20000505/p20a/abs2 -/
+@key 20000505/p20a/abs2
+@nicht-modelliert 20000505/p20a/abs1: Liste der aufzubewahrenden Dokumente; nur die Ziffer ist Eingabe
+@nicht-modelliert 20000505/p20a/abs3: Vorlage an die Behörde auf Aufforderung, ohne Frist in Tagen
+@nicht-modelliert 20000505/p20a/abs4: Mitwirkung bei Inspektionen
+@nicht-modelliert 20000505/p20a/abs5: An- und Abfahrzeiten kurz halten, kein Maß -/
 def vernichtbar (ziffer jahre : Nat) : Wertung :=
   if 2 ≤ ziffer && ziffer ≤ 5 && decide (jahre < 6) then .nein else .offen
 
@@ -137,7 +144,15 @@ def ersteMessungRechtzeitig (registrierung betriebsaufnahme tag : Datum) : Optio
 
 /-- § 22a Abs 6 Z 1: Bei regelmäßigen Messungen sind die Werte eingehalten, wenn jede einzelne Messreihe sie nicht überschreitet; ohne
 Messreihe `none`.
-@key 20000505/p22a/abs6/z1 -/
+@key 20000505/p22a/abs6/z1
+@nicht-modelliert 20000505/p22a/abs2: welche Schadstoffe zu messen sind (die mit Grenzwert, dazu CO)
+@nicht-modelliert 20000505/p22a/abs4: Messverfahren
+@nicht-modelliert 20000505/p22a/abs5: Messung beim Brennstoff mit der höchsten erwarteten Emission
+@nicht-modelliert 20000505/p22a/abs6/satz1: Aufzeichnungspflicht
+@nicht-modelliert 20000505/p22a/abs6/z2: An- und Abfahrzeiten bleiben unberücksichtigt; Eingabe sind bereinigte Messreihen
+@nicht-modelliert 20000505/p22a/abs7: Aufzeichnungen zur Minderungsvorrichtung
+@nicht-modelliert 20000505/p22a/abs8: Abhilfe und Meldung ohne Frist in Tagen
+@nicht-modelliert 20000505/p22a/abs9: Übermittlung der Befunde -/
 def reihenEingehalten (grenzwert : Nat) (reihen : List Nat) : Option Bool :=
   if reihen.isEmpty then none else some (reihen.all (fun w => decide (w ≤ grenzwert)))
 
