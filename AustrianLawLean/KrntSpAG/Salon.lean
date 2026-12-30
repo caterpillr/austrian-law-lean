@@ -59,7 +59,11 @@ schlösse der Satz auch bei richtigen Angaben die Haftung aus; das Modell folgt 
 
 ## Rechtsprechung
 
-Zu § 14 K-SGAG ist noch keine Entscheidung herangezogen; die Lesarten sind Lesarten des Wortlauts.
+Abgefragt am 30. Dezember 2026: RIS-Normsuche „K-SGAG“ bei OGH, VwGH und VfGH (je kein Treffer), Wortsuche nach dem Gesetzestitel
+bei VwGH (14 Treffer, die zehn neuesten gelesen oder durchsucht) und nach „K-SGAG“ beim LVwG (5 Treffer).
+Zu § 14 Abs 14 keine Entscheidung gefunden, auch nicht mit der Wortsuche „offensichtlich unrichtige Angaben“ (OGH, VwGH, VfGH kein
+Treffer; LVwG zwei Treffer ohne die Wendung). LVwG Kärnten 28. 10. 2015, KLVwG-1059/11/2015, nennt das Warnsystem nach Abs 9 und 10
+als Bewerbungsvoraussetzung; für die modellierten Regeln folgt daraus nichts. Die Lesarten sind Lesarten des Wortlauts.
 
 ## Nicht modelliert
 
