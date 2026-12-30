@@ -13,11 +13,11 @@ Das Gesetz tritt am 1. Juli 1997 in Kraft (§ 80 Abs 1).
 
 Fassung: § 59 (`NOR12140879`), Saatgutgesetz 1997 (Gesetzesnummer `10011033`), seit 1. Juli 1997 unverändert.
 
-Fassung: § 60 (`NOR40033481`), Saatgutgesetz 1997 (Gesetzesnummer `10011033`), seit 20. Juli 2002. Frühere Fassungen
-(2000, 1997) sind nicht gelesen; das Modell rechnet nur ab 20. Juli 2002, jeder Stichtag davor gibt `offen`.
+Fassung: § 60 (`NOR40033481`), Saatgutgesetz 1997 (Gesetzesnummer `10011033`), seit 20. Juli 2002. Die Fassungen 2000 und
+1997 sind gelesen (Abs 3: 2000 „zwei Jahre“, 1997 „ein Jahr“); das Modell rechnet nur ab 20. Juli 2002, jeder Stichtag davor gibt `offen`.
 
-Fassung: § 55 (`NOR40033476`), Saatgutgesetz 1997 (Gesetzesnummer `10011033`), seit 20. Juli 2002. Die Fassung 1997
-(`NOR12140875`) ist nicht gelesen; gleiche Regel.
+Fassung: § 55 (`NOR40033476`), Saatgutgesetz 1997 (Gesetzesnummer `10011033`), seit 20. Juli 2002. Die Fassung 1997 ist
+gelesen: derselbe Fristwortlaut, nur die Behörde heißt Sortenzulassungsbehörde; gleiche Regel wie bei § 60.
 
 Übergangsrecht: Das Gesetz enthält keine Übergangsregel für bestehende Sortenzulassungen; § 73 betrifft nur das
 Zuchtbuch und das Sortenverzeichnis, § 80 Abs 3 nur den Strafrahmen des § 71 (`SaatG/Strafen.lean`). Die Frühjahrs-
@@ -56,8 +56,9 @@ der Tag, der letzte des Monats, § 902 Abs 2 ABGB als Lesart).
 
 ## Rechtsprechung
 
-Abfrage über den Reader (`RIS-WANT.md`, Nr. 1 und 2 für § 59 und § 60, Nr. 3 für § 55) ausstehend; ohne Treffer kein
-Rechtssatz. Dieser Abschnitt wird nach dem Bericht des Readers ergänzt.
+Abfrage am 30. Dezember 2026 über den Reader (`RIS-WEB.md`, Nr. 1 bis 3): OGH, VwGH, VfGH, BVwG und LVwG enthalten keine
+Entscheidung zu §§ 55, 59 und 60 Saatgutgesetz 1997; die Treffer zum Gesetz betreffen andere Paragraphen (§ 42, § 71, § 72).
+Materialien und Fassungen: § 60 Abs 3 lautete in der Fassung 1997 „ein Jahr vor Ablauf“, ab 8. Juli 2000 „zwei Jahre vor Ablauf“.
 
 Keine Rechtsauskunft. Siehe README.
 -/

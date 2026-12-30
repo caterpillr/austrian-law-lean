@@ -48,7 +48,10 @@ Voraussetzungen des § 9 Abs 2 sind deshalb Eingaben.
 
 ## Rechtsprechung
 
-Abfrage über den Reader (`RIS-WANT.md`, Nr. 5 bis 7) ausstehend; ohne Treffer kein Rechtssatz.
+Abfrage am 30. Dezember 2026 über den Reader (`RIS-WEB.md`, Nr. 5 bis 7): keine Entscheidung zu § 16 und § 22
+Düngemittelgesetz 2021. Zu § 9 Abs 5 zitiert BVwG W127 2304544-1 (23. Juni 2025) den Wortlaut „befristet für höchstens zehn
+Jahre“, ohne Rechtssatz. Zu § 19 nennt LVwG Niederösterreich LVwG-S-2079/001-2025 (13. Februar 2026) drei Übertretungen,
+ohne Aussage zum Strafrahmen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
