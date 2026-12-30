@@ -109,25 +109,27 @@
 <!-- entlg -->
 <g id="node5" class="node">
 <title>entlg</title>
-<g id="a_node5"><a xlink:href="docs/AustrianLawLean/ABGB/Schadenersatz.html#AustrianLawLean.ABGB.Schadenersatz.verschuldenGiltNurGrob" xlink:title="Die andere Seite muss beweisen, dass es nicht grob fahrlässig war. Ob die Klausel gilt, hängt vom Vertrag ab (bei Verbrauchern oft nicht): prüfen lassen.">
-<path fill="#d0d0d0" stroke="black" d="M371.5,-306.25C371.5,-306.25 255,-306.25 255,-306.25 249,-306.25 243,-300.25 243,-294.25 243,-294.25 243,-202.25 243,-202.25 243,-196.25 249,-190.25 255,-190.25 255,-190.25 371.5,-190.25 371.5,-190.25 377.5,-190.25 383.5,-196.25 383.5,-202.25 383.5,-202.25 383.5,-294.25 383.5,-294.25 383.5,-300.25 377.5,-306.25 371.5,-306.25"/>
-<path fill="none" stroke="black" d="M375.5,-310.25C375.5,-310.25 251,-310.25 251,-310.25 245,-310.25 239,-304.25 239,-298.25 239,-298.25 239,-198.25 239,-198.25 239,-192.25 245,-186.25 251,-186.25 251,-186.25 375.5,-186.25 375.5,-186.25 381.5,-186.25 387.5,-192.25 387.5,-198.25 387.5,-198.25 387.5,-298.25 387.5,-298.25 387.5,-304.25 381.5,-310.25 375.5,-310.25"/>
-<text xml:space="preserve" text-anchor="middle" x="313.25" y="-291.8" font-family="Helvetica,sans-Serif" font-size="11.00">Die andere Seite muss</text>
-<text xml:space="preserve" text-anchor="middle" x="313.25" y="-278.3" font-family="Helvetica,sans-Serif" font-size="11.00">beweisen, dass es</text>
-<text xml:space="preserve" text-anchor="middle" x="313.25" y="-264.8" font-family="Helvetica,sans-Serif" font-size="11.00">nicht grob fahrlässig</text>
-<text xml:space="preserve" text-anchor="middle" x="313.25" y="-251.3" font-family="Helvetica,sans-Serif" font-size="11.00">war. Ob die Klausel</text>
-<text xml:space="preserve" text-anchor="middle" x="313.25" y="-237.8" font-family="Helvetica,sans-Serif" font-size="11.00">gilt, hängt vom</text>
-<text xml:space="preserve" text-anchor="middle" x="313.25" y="-224.3" font-family="Helvetica,sans-Serif" font-size="11.00">Vertrag ab (bei</text>
-<text xml:space="preserve" text-anchor="middle" x="313.25" y="-210.8" font-family="Helvetica,sans-Serif" font-size="11.00">Verbrauchern oft</text>
-<text xml:space="preserve" text-anchor="middle" x="313.25" y="-197.3" font-family="Helvetica,sans-Serif" font-size="11.00">nicht): prüfen lassen.</text>
+<g id="a_node5"><a xlink:href="docs/AustrianLawLean/ABGB/Schadenersatz.html#AustrianLawLean.ABGB.Schadenersatz.verschuldenGiltNurGrob" xlink:title="Die andere Seite muss beweisen, dass es nicht grob fahrlässig war. Ob die Klausel gilt, hängt vom Vertrag ab (bei Verbrauchern oft nicht): prüfen lassen. Ihre Mitschuld kann den Ersatz kürzen.">
+<path fill="#d0d0d0" stroke="black" d="M371.5,-319.75C371.5,-319.75 255,-319.75 255,-319.75 249,-319.75 243,-313.75 243,-307.75 243,-307.75 243,-188.75 243,-188.75 243,-182.75 249,-176.75 255,-176.75 255,-176.75 371.5,-176.75 371.5,-176.75 377.5,-176.75 383.5,-182.75 383.5,-188.75 383.5,-188.75 383.5,-307.75 383.5,-307.75 383.5,-313.75 377.5,-319.75 371.5,-319.75"/>
+<path fill="none" stroke="black" d="M375.5,-323.75C375.5,-323.75 251,-323.75 251,-323.75 245,-323.75 239,-317.75 239,-311.75 239,-311.75 239,-184.75 239,-184.75 239,-178.75 245,-172.75 251,-172.75 251,-172.75 375.5,-172.75 375.5,-172.75 381.5,-172.75 387.5,-178.75 387.5,-184.75 387.5,-184.75 387.5,-311.75 387.5,-311.75 387.5,-317.75 381.5,-323.75 375.5,-323.75"/>
+<text xml:space="preserve" text-anchor="middle" x="313.25" y="-305.3" font-family="Helvetica,sans-Serif" font-size="11.00">Die andere Seite muss</text>
+<text xml:space="preserve" text-anchor="middle" x="313.25" y="-291.8" font-family="Helvetica,sans-Serif" font-size="11.00">beweisen, dass es</text>
+<text xml:space="preserve" text-anchor="middle" x="313.25" y="-278.3" font-family="Helvetica,sans-Serif" font-size="11.00">nicht grob fahrlässig</text>
+<text xml:space="preserve" text-anchor="middle" x="313.25" y="-264.8" font-family="Helvetica,sans-Serif" font-size="11.00">war. Ob die Klausel</text>
+<text xml:space="preserve" text-anchor="middle" x="313.25" y="-251.3" font-family="Helvetica,sans-Serif" font-size="11.00">gilt, hängt vom</text>
+<text xml:space="preserve" text-anchor="middle" x="313.25" y="-237.8" font-family="Helvetica,sans-Serif" font-size="11.00">Vertrag ab (bei</text>
+<text xml:space="preserve" text-anchor="middle" x="313.25" y="-224.3" font-family="Helvetica,sans-Serif" font-size="11.00">Verbrauchern oft</text>
+<text xml:space="preserve" text-anchor="middle" x="313.25" y="-210.8" font-family="Helvetica,sans-Serif" font-size="11.00">nicht): prüfen lassen.</text>
+<text xml:space="preserve" text-anchor="middle" x="313.25" y="-197.3" font-family="Helvetica,sans-Serif" font-size="11.00">Ihre Mitschuld kann</text>
+<text xml:space="preserve" text-anchor="middle" x="313.25" y="-183.8" font-family="Helvetica,sans-Serif" font-size="11.00">den Ersatz kürzen.</text>
 </a>
 </g>
 </g>
 <!-- grob&#45;&gt;entlg -->
 <g id="edge2" class="edge">
 <title>grob&#45;&gt;entlg</title>
-<path fill="none" stroke="black" d="M313.25,-409.79C313.25,-387.54 313.25,-353.1 313.25,-321.82"/>
-<polygon fill="black" stroke="black" points="316.75,-321.98 313.25,-311.98 309.75,-321.98 316.75,-321.98"/>
+<path fill="none" stroke="black" d="M313.25,-409.79C313.25,-390.74 313.25,-362.75 313.25,-335.46"/>
+<polygon fill="black" stroke="black" points="316.75,-335.75 313.25,-325.75 309.75,-335.75 316.75,-335.75"/>
 <text xml:space="preserve" text-anchor="middle" x="317.75" y="-345" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
 </g>
 <!-- entlt -->

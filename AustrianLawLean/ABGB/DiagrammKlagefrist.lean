@@ -11,7 +11,7 @@ import AustrianLawLean.DHG.Fristen
 
 Fassung: RIS, geltende Fassung vom 30. Dezember 2026, CC BY 4.0. ABGB (Gesetzesnummer `10001622`): § 1486 (`NOR40108842`), § 1489 (`NOR12019236`), § 1111 (Frist von einem Jahr, siehe `ABGB.BestandGebrauch`),
 § 1494 (`NOR40217803`), § 1495 (`NOR40193085`), § 1497 (`NOR12019245`); EKHG § 17 (`NOR12026268`); PHG § 13 (`NOR12036592`); VersVG § 12
-(`NOR40138454`); AHG § 6 (`NOR40153328`); KHVG § 27; DHG §§ 2, 6 (`NOR12095209`, siehe `DHG.Fristen`); StEG § 8 (`NOR40057731`).
+(`NOR40138454`); AHG § 6 (`NOR40153328`); KHVG § 27; DHG §§ 2, 6 (`NOR12095209`, siehe `DHG.Fristen`); StEG § 8 (`NOR40057731`); ZivMediatG (`20002753`) § 22 (`NOR40041427`).
 
 Drei Bilder: (1) Welche Frist? (2) Die dreijährige Frist des § 1489. (3) Was die Frist aufhält und was nicht.
 
@@ -36,7 +36,7 @@ Ob eine Klage „gehörig fortgesetzt“ wird und wann nach Vergleichsgespräche
 
 ## Nicht modelliert
 
-Sonderfristen außerhalb der genannten Gesetze (etwa Mediengesetz, Reiserecht, Transport), Hemmung durch Schlichtung, Stundung.
+Sonderfristen außerhalb der genannten Gesetze (etwa Mediengesetz, Reiserecht, Transport), Hemmung durch Schlichtung, Stundung. Die Hemmung durch Mediation (§ 22 ZivMediatG) steht nur in den Texten, ohne eigenes Modell.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -81,7 +81,7 @@ inductive BlattW where
 def welcheBaum : Baum LageW BlattW :=
   .fragen2 "miete" "Will ein Vermieter\nErsatz, weil die\ngemietete Sache\nbeschädigt oder\nabgenutzt zurückkam?" LageW.miete "NOR12019236" (docs `AustrianLawLean.ABGB.BestandGebrauch `AustrianLawLean.ABGB.BestandGebrauch.fristende1111) .normal
     (.blatt .miete)
-    (.fragen2 "arbeit" "Verlangen Arbeitgeber\nund Arbeitnehmer\nvoneinander Ersatz für\neinen Schaden bei der\nArbeit (auch Rückgriff\nnach Zahlung an\nDritte)?" LageW.arbeit "NOR12095209" (docs `AustrianLawLean.DHG.Fristen `AustrianLawLean.DHG.Fristen.fristende) .normal
+    (.fragen2 "arbeit" "Schaden, den ein\nArbeitnehmer dem\nArbeitgeber bei der\nArbeit zugefügt hat,\noder Rückgriff nach\nZahlung an Dritte?\n(Eigene Sachen und\nAuslagen des\nArbeitnehmers: nein,\nandere Frist, beraten.)" LageW.arbeit "NOR12095209" (docs `AustrianLawLean.DHG.Fristen `AustrianLawLean.DHG.Fristen.fristende) .normal
       (.blatt .arbeit)
       (.fragen2 "amt" "Ersatz vom Staat\n(Amtshaftung oder\nHaftentschädigung)?" LageW.amt "NOR40153328" (docs `AustrianLawLean.AHG.Haftung `AustrianLawLean.AHG.Haftung.klagefrist) .normal
         (.blatt .amt)
@@ -97,12 +97,12 @@ def welcheBaum : Baum LageW BlattW :=
 def BlattW.kasten : BlattW → Kasten
   | .miete => ⟨"w-miete", "Nur 1 Jahr ab dem\nZurückgeben, und nur\ngerichtlich.\nVermieter: klagen,\nnicht nur mahnen.\nMieter: nichts\nanerkennen oder\nunterschreiben, erst\nberaten.", .ende, "NOR12019236", docs `AustrianLawLean.ABGB.BestandGebrauch `AustrianLawLean.ABGB.BestandGebrauch.fristende1111⟩
   | .arbeit => ⟨"w-arbeit", s!"Nur bei leichtem\nVersehen:\n{DHG.Fristen.fristMonate} Monate ab dem Tag,\nan dem man den\nAnspruch erheben kann,\nnur gerichtlich. Bei\ngrobem Verschulden\ngelten andere, längere\nFristen. Sollen Sie\nzahlen: Das Gericht\nkann kürzen; für eine\nentschuldbare\nFehlleistung haften\nSie nicht. Lohn: Die\nVerfallfrist kann viel\nkürzer sein\n(Kollektivvertrag und\nArbeitsvertrag\nprüfen).", .ende, "NOR12095209", docs `AustrianLawLean.DHG.Fristen `AustrianLawLean.DHG.Fristen.fristende⟩
-  | .amt => ⟨"w-amt", "3 Jahre ab Kenntnis\ndes Schadens\n(mindestens 1 Jahr\nnach Rechtskraft).\nSonst 10 Jahre.\nZuerst schriftlich\nauffordern. Haft:\nHaftentschädigung\nebenfalls 3 Jahre.", .ende, "NOR40153328", docs `AustrianLawLean.AHG.Haftung `AustrianLawLean.AHG.Haftung.klagefrist⟩
+  | .amt => ⟨"w-amt", "3 Jahre ab Kenntnis\ndes Schadens\n(mindestens 1 Jahr\nnach Rechtskraft).\nOhne Kenntnis oder\nnach schwerer\nStraftat: 10 Jahre ab\nSchaden. Zuerst\nschriftlich auffordern.\nHaft im Strafverfahren:\nebenfalls 3 Jahre.", .ende, "NOR40153328", docs `AustrianLawLean.AHG.Haftung `AustrianLawLean.AHG.Haftung.klagefrist⟩
   | .produkt => ⟨"w-prod", s!"3 Jahre ab Kenntnis.\nNach {PHG.Haftung.erloeschensfristJahre} Jahren ab\nVerkauf in den Handel\nist Schluss, auch ohne\nKenntnis. Daneben\nVerschulden (Bild 2).", .ende, "NOR12036592", docs `AustrianLawLean.PHG.Haftung `AustrianLawLean.PHG.Haftung.erloschen⟩
-  | .fahrzeug => ⟨"w-kfz", s!"{EKHG.Haftung.verjaehrungJahre} Jahre ab Kenntnis\nvon Schaden und\nHalter, höchstens {EKHG.Haftung.hoechstfristJahre}\nJahre ab Unfall.\nAußerdem Anzeige in 3\nMonaten! Daneben\nVerschulden (Bild 2).", .ende, "NOR12026268", docs `AustrianLawLean.EKHG.Haftung `AustrianLawLean.EKHG.Haftung.verjaehrungJahre⟩
+  | .fahrzeug => ⟨"w-kfz", s!"{EKHG.Haftung.verjaehrungJahre} Jahre ab Kenntnis\nvon Schaden und dem,\nder haftet, höchstens {EKHG.Haftung.hoechstfristJahre}\nJahre ab Unfall.\nAußerdem Anzeige in 3\nMonaten! Daneben\nVerschulden (Bild 2).", .ende, "NOR12026268", docs `AustrianLawLean.EKHG.Haftung `AustrianLawLean.EKHG.Haftung.verjaehrungJahre⟩
   | .eigene => ⟨"w-versvg", "3 Jahre. Lehnt Ihr\nVersicherer begründet\nab, oft nur noch 1\nJahr zum Klagen (bei\nAblehnungen bis Mai\n2027). Lesen Sie das\nAblehnungsschreiben!", .ende, "NOR40138454", lV⟩
-  | .rechnung => ⟨"w-rech", "3 Jahre ab Fälligkeit\n(bei Rechnungen: ab\ndem Tag, an dem man\nabrechnen konnte).", .ende, "NOR40108842", docs `AustrianLawLean.ABGB.Verjaehrung `AustrianLawLean.ABGB.Verjaehrung.Frist.jahre⟩
-  | .normal => ⟨"w-normal", "Allgemeine Frist für\nSchadenersatz: Bild 2.\nGegen die\nHaftpflicht-\nversicherung des\nanderen gilt\ndieselbe wie gegen\nihn.", .ende, "NOR12019236", lS `ende⟩
+  | .rechnung => ⟨"w-rech", "3 Jahre ab Fälligkeit\n(bei Rechnungen: ab\ndem Tag, an dem man\nabrechnen konnte).\nLohn und Überstunden:\nVertrag und Kollektiv-\nvertrag setzen oft viel\nkürzere Verfallfristen.\nSofort prüfen (Fristen-\nSeite, Arbeit).", .ende, "NOR40108842", docs `AustrianLawLean.ABGB.Verjaehrung `AustrianLawLean.ABGB.Verjaehrung.Frist.jahre⟩
+  | .normal => ⟨"w-normal", "Allgemeine Frist für\nSchadenersatz: Bild 2.\nGegen die Kfz-\nHaftpflicht des\nanderen gilt\ndieselbe, aber\nhöchstens 10 Jahre\nab dem Unfall.", .ende, "NOR12019236", lS `ende⟩
 
 def welcheDiagramm : Diagramm :=
   zeichnen "Welche Frist gilt für Ihren Anspruch?\nMehrere Ansprüche? Die kürzeste Frist zuerst beachten." BlattW.kasten welcheBaum
@@ -130,11 +130,11 @@ def dreiBaum : Baum LageD BlattD :=
   .fragen2 "tat" "Kommt der Schaden aus\neiner Straftat, die\nman nur vorsätzlich\nbegehen kann, mit mehr\nals 1 Jahr Haft\nbedroht?" LageD.straftat "NOR12019236" (lS `satz2Anwendbar) .offen
     (.blatt .straftat)
     (.fragen3 "kennt" "Kennen Sie Schaden,\nSchädiger und Ursache\nseit mehr als 3 Jahren\n(oder konnten Sie sie\nleicht erfahren)?" LageD.abgelaufen "NOR12019236" (lS `kenntnis)
-      (.fragen2 "hemm" "Gab es seither eine\nKlage, ein\nAnerkenntnis oder\nVergleichsgespräche?" LageD.prozess "NOR12019245" (lH `klageFolge) .offen
+      (.fragen2 "hemm" "Gab es seither eine\nKlage, ein\nAnerkenntnis,\nVergleichsgespräche\noder eine Mediation?" LageD.prozess "NOR12019245" (lH `klageFolge) .offen
         (.blatt .prozessprueft)
         (.fragen2 "meld" "Haben Sie den Schaden\nder Versicherung\ngemeldet oder den\nStaat zur Zahlung\naufgefordert, bevor\ndie Frist um war?" LageD.meldung "NOR40153328" (lH `klageFolge) .offen
           (.blatt .meldung)
-          (.fragen2 "pers" "Waren Sie seither\nminderjährig ohne\nVertreter, psychisch\nso beeinträchtigt,\ndass Sie nicht klagen\nkonnten, oder war der\nSchädiger Ihr\nEhepartner oder\nVertreter?" LageD.person "NOR40217803" (lH `klageFolge) .offen
+          (.fragen2 "pers" "Waren Sie seither\nminderjährig ohne\nVertreter, psychisch\nso beeinträchtigt,\ndass Sie nicht klagen\nkonnten, oder war der\nSchädiger Ehe- oder\neingetragener Partner\noder Ihr Vertreter?" LageD.person "NOR40217803" (lH `klageFolge) .offen
             (.blatt .person) (.blatt .verjaehrt))))
       (.blatt .zeit) (.blatt .offen))
 
@@ -143,7 +143,7 @@ def BlattD.kasten : BlattD → Kasten
   | .zeit => ⟨"d-zeit", "Klagen Sie vor Ablauf\nvon 3 Jahren ab\nKenntnis, spätestens\n30 Jahre nach der\nHandlung. Die Frist\ngenau berechnen und\nnicht ausreizen.", .ende, "NOR12019236", lS `ende⟩
   | .prozessprueft => ⟨"d-prozess", "Offen: Die Frist kann\nnoch laufen. Sofort\nberaten lassen und\nrasch klagen.", .ende, "NOR12019245", lH `klageFolge⟩
   | .meldung => ⟨"d-meld", "Offen: Die erste\nMeldung an die\nHaftpflicht-\nversicherung hemmt nur\nbis zur schriftlichen\nAblehnung, gegen sie\nhöchstens 10 Jahre ab\ndem Unfall. Die\nAufforderung an den\nStaat hemmt höchstens\n3 Monate. Sofort\nklagen.", .ende, "NOR12019245", lH `klageFolge⟩
-  | .person => ⟨"d-pers", "Offen: Die Frist kann\nspäter enden, bei\nsolchen Hindernissen\nfrühestens 2 Jahre\nnach deren Ende.\nSofort beraten lassen.", .ende, "NOR40217803", lH `klageFolge⟩
+  | .person => ⟨"d-pers", "Offen: Partner oder\nVertreter: Die Frist\nsteht still und läuft\ndanach mit dem Rest\nweiter. Minderjährig\nohne Vertreter oder\npsychisch gehindert:\nfrühestens 2 Jahre nach\nEnde des Hindernisses.\nSofort beraten lassen.", .ende, "NOR40217803", lH `klageFolge⟩
   | .verjaehrt => ⟨"d-verj", "Wahrscheinlich\nverjährt, wenn der\nSchuldner das einwendet.\nSollen Sie zahlen: nicht\nanerkennen. Wollen Sie\nklagen: nicht aufgeben,\nbevor Sie beraten\nwurden.", .ende, "NOR12019236", lS `ende⟩
   | .offen => ⟨"d-offen", "Offen: Rechnen Sie ab\ndem frühesten Tag, an\ndem Sie es wissen\nkonnten, und klagen\nSie rasch.", .ende, "NOR12019236", lS `kenntnis⟩
 
@@ -185,7 +185,7 @@ def BlattH.kasten : BlattH → Kasten
   | .neu => ⟨"h-neu", "Die Frist läuft neu.\nBeweis aufheben\n(Schreiben, Zahlung).\nZahlt eine\nVersicherung »ohne\nAnerkennung«, ändert\ndas nichts.", .ende, "NOR12019245", docs `AustrianLawLean.ABGB.Verjaehrung `AustrianLawLean.ABGB.Verjaehrung.lauf⟩
   | .meldung => ⟨"h-meld", "Das hemmt nur kurz und\nbegrenzt: die erste\nMeldung bis zur\nschriftlichen\nAblehnung (höchstens\n10 Jahre ab Unfall),\ndie Aufforderung an\nden Staat höchstens 3\nMonate. Nur solange\ndie Frist noch läuft.\nNicht darauf warten:\nrechtzeitig klagen,\nfür Spätfolgen auf\nFeststellung.", .ende, "NOR12019245", lH `klageFolge⟩
   | .klage => ⟨"h-klage", "Die Klage unterbricht\nnur, was Sie\neinklagen, und nur,\nwenn Sie das Verfahren\nohne ungewöhnliche\nUntätigkeit\nfortsetzen. Für\nkünftige Folgen\nFeststellung\nverlangen.", .ende, "NOR12019245", docs `AustrianLawLean.ABGB.Verjaehrung `AustrianLawLean.ABGB.Verjaehrung.klageWirkt⟩
-  | .vergleich => ⟨"h-vgl", "Gespräche verlängern\ndie Frist nicht.\nKlagen Sie vor Ablauf.\nBrechen sie ab, sofort\nklagen; liefen sie\nüber das Ende hinaus,\nkann eine sofortige\nKlage noch gehen.\nSpätfolgen mit\nFeststellungsklage\nsichern.", .ende, "NOR12019245", lH `klageFolge⟩
+  | .vergleich => ⟨"h-vgl", "Gespräche allein\nverlängern die Frist\nnicht (anders eine\nMediation bei einem\neingetragenen Mediator:\nsie hemmt, solange sie\nrichtig weitergeführt\nwird). Klagen Sie vor\nAblauf.\nBrechen sie ab, sofort\nklagen; liefen sie\nüber das Ende hinaus,\nkann eine sofortige\nKlage noch gehen.\nSpätfolgen mit\nFeststellungsklage\nsichern.", .ende, "NOR12019245", lH `klageFolge⟩
   | .nichts => ⟨"h-nichts", "Mahnungen, Briefe und\nE-Mails unterbrechen\nnichts. Klagen Sie\nrechtzeitig.", .ende, "NOR12019245", lH `klageFolge⟩
 
 def hemmungDiagramm : Diagramm :=

@@ -26,7 +26,7 @@ Nach einem Unfall mit einem Kraftfahrzeug können Sie sich meist direkt an die H
 
 * **Am Unfallort.** Anhalten, helfen, Unfall sichern, Daten tauschen. Bei Verletzten sofort die Polizei.
 * **Vier Wochen.** Melden Sie den Unfall der fremden Versicherung binnen vier Wochen schriftlich. Eine Woche haben Sie für die Meldung an die eigene.
-* **Drei Monate.** Gegen den Halter ohne Verschulden muss der Unfall binnen drei Monaten angezeigt werden ([Wer haftet?](schaden-wer-diagramm.md), Bild 12).
+* **Drei Monate.** Für die Haftung ohne Verschulden zeigen Sie den Unfall binnen drei Monaten dem an, der haftet (meist der Halter) ([Wer haftet?](schaden-wer-diagramm.md), Bild 12).
 * **Abfindung.** Unterschreiben Sie keine Abfindungserklärung, solange Folgen noch offen sind.
 * **Ablehnung.** Lesen Sie jedes Ablehnungsschreiben der Versicherung sofort und prüfen Sie die Fristen ([Bis wann klagen?](schaden-frist-diagramm.md)).
 

@@ -9,7 +9,7 @@ Die Zeile der Fristen-Seite zur Unfallanzeige. Sie zählt ab Kenntnis von Schade
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: Übersichtsseite Fristen: Unfallanzeige beim Halter binnen drei Monaten (§ 18 EKHG) | `ekhg_anzeige_drei_monate`
+-- Modultabelle: Übersichtsseite Fristen: Unfallanzeige beim Ersatzpflichtigen binnen drei Monaten (§ 18 EKHG) | `ekhg_anzeige_drei_monate`
 
 namespace AustrianLawLean.Alltagsfristen.EKHG
 

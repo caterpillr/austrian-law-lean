@@ -60,7 +60,7 @@ Beginnen Sie mit Bild 1 und folgen Sie der Ursache. Oft gelten mehrere Wege nebe
 
 <!-- SVG:schaden-amt|Entscheidungsbaum: Amtshaftung -->
 
-## Bild 15: Haft
+## Bild 15: Haft im Strafverfahren
 
 <!-- SVG:schaden-haft|Entscheidungsbaum: Haftentschädigung -->
 
@@ -72,7 +72,7 @@ Beginnen Sie mit Bild 1 und folgen Sie der Ursache. Oft gelten mehrere Wege nebe
 * **Beweise sichern.** Fotos, Namen von Zeugen, Arztbericht, Rechnungen und das beschädigte Produkt aufheben.
 * **Nichts vorschnell unterschreiben.** Eine Abfindungserklärung kann weitere Ansprüche beenden. Lassen Sie sie vorher prüfen.
 * **Sie sollen zahlen?** Erkennen Sie nichts an und melden Sie den Fall Ihrer Haftpflichtversicherung. Auch die Haushaltsversicherung enthält oft eine Haftpflicht.
-* **Fristen laufen.** Für Ansprüche bei Kraftfahrzeugen gilt eine Anzeige binnen drei Monaten, für Schadenersatz allgemein eine Verjährung von drei Jahren. Manche Fristen sind viel kürzer (Mietsache: ein Jahr, Arbeit: sechs Monate): [Bis wann klagen?](schaden-frist-diagramm.md)
+* **Fristen laufen.** Für Ansprüche bei Kraftfahrzeugen gilt eine Anzeige binnen drei Monaten, für Schadenersatz allgemein eine Verjährung von drei Jahren. Manche Fristen sind viel kürzer (Mietsache: ein Jahr; Schaden, den ein Arbeitnehmer dem Arbeitgeber zugefügt hat: sechs Monate): [Bis wann klagen?](schaden-frist-diagramm.md)
 * **Neues Produktrecht.** Eine EU-Richtlinie sieht für Produkte ab dem 9. Dezember 2026 neue Regeln vor. In Österreich liegt dazu erst ein Entwurf vor (Regierungsvorlage, noch nicht beschlossen).
 
 Siehe auch: [Bis wann klagen?](schaden-frist-diagramm.md), [Unfall und Versicherung](schaden-unfall-diagramm.md), [Arbeitsunfall](sv-arbeitsunfall-diagramm.md), [Bescheid](bescheid-diagramm.md), [Reklamieren](mangel-diagramm.md), [Hunde](hunde.md).

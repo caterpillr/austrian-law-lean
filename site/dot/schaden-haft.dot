@@ -1,8 +1,8 @@
-digraph "Haft: Haftentschädigung (StEG). Gilt für Haft, die ab 2011 begonnen hat.\nFrühere Haft: rasch beraten, Fristen laufen." {
+digraph "Haft im Strafverfahren: Haftentschädigung (StEG), ab 2011 begonnene Haft.\nSchubhaft, Verwaltungsstrafe, Unterbringung oder frühere Haft: rasch beraten." {
   rankdir=TB;
   node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
   edge [fontname="Helvetica", fontsize=10];
-  label="Haft: Haftentschädigung (StEG). Gilt für Haft, die ab 2011 begonnen hat.\nFrühere Haft: rasch beraten, Fristen laufen."; labelloc=t; fontname="Helvetica";
+  label="Haft im Strafverfahren: Haftentschädigung (StEG), ab 2011 begonnene Haft.\nSchubhaft, Verwaltungsstrafe, Unterbringung oder frühere Haft: rasch beraten."; labelloc=t; fontname="Helvetica";
   "frei" [label="Wurden Sie nach der\nHaft freigesprochen\noder das Verfahren\neingestellt (nicht\ndurch Diversion)?", URL="docs/AustrianLawLean/StEG/Anspruch.html#AustrianLawLean.StEG.Anspruch.ungerechtfertigt", tooltip="Wurden Sie nach der Haft freigesprochen oder das Verfahren eingestellt (nicht durch Diversion)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40124551/NOR40124551.html", fillcolor="#dbe9f7"];
   "wieder" [label="Wurden Sie nach einer\nWiederaufnahme (oder\nErneuerung)\nfreigesprochen, außer\nVerfolgung gesetzt\noder milder bestraft?", URL="docs/AustrianLawLean/StEG/Anspruch.html#AustrianLawLean.StEG.Anspruch.wiederaufnahmeErfuellt", tooltip="Wurden Sie nach einer Wiederaufnahme (oder Erneuerung) freigesprochen, außer Verfolgung gesetzt oder milder bestraft?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40124551/NOR40124551.html", fillcolor="#f2f2f2"];
   "gw" [label="War die Festnahme oder\nHaft gesetzwidrig (z.\nB. ohne Grund oder zu\nlang)?", URL="docs/AustrianLawLean/StEG/Anspruch.html#AustrianLawLean.StEG.Anspruch.gesetzwidrigWirksam", tooltip="War die Festnahme oder Haft gesetzwidrig (z. B. ohne Grund oder zu lang)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40124551/NOR40124551.html", fillcolor="#f2f2f2"];

@@ -89,7 +89,7 @@ inductive Blatt where
 def startBaum : Baum Lage Blatt :=
   .fragen2 "arbeit" "Verletzt bei der\nArbeit, und soll Ihr\nArbeitgeber, sein\nVertreter oder ein\nAufseher daran schuld\nsein?" Lage.arbeitgeber "NOR12093871" lA .verschulden
     (.blatt .arbeit)
-    (.fragen2 "kfz" "Passiert beim Fahren\neines Autos,\nMotorrads, Mopeds\n(oder Zugs)?" Lage.kfz "NOR12026255" (docs `AustrianLawLean.EKHG.Haftung `AustrianLawLean.EKHG.Haftung.anwendbar) .verschulden
+    (.fragen2 "kfz" "War ein Auto,\nMotorrad, Moped oder\nZug beteiligt (auch\nwenn Sie zu Fuß\nwaren)?" Lage.kfz "NOR12026255" (docs `AustrianLawLean.EKHG.Haftung `AustrianLawLean.EKHG.Haftung.anwendbar) .verschulden
       (.blatt .kfz)
       (.fragen2 "tier" "Hat ein Tier den\nSchaden verursacht?" Lage.tier "NOR40216683" (lH `haftungTier) .verschulden
         (.blatt .tier)
@@ -101,7 +101,7 @@ def startBaum : Baum Lage Blatt :=
               (.blatt .amt) (.blatt .verschulden))))))
 
 def Blatt.kasten : Blatt → Kasten
-  | .arbeit => ⟨"b-arbeit", "Körperschaden:\nArbeitgeber, Vertreter\nund Aufseher haften\nnur bei Vorsatz.\nVerkehrsunfall: Diese\nBeschränkung fällt weg\n(Arbeitgeber nur bis\nzur Versicherungs-\nsumme, außer Vorsatz).\nDann Bild 11 und 12\nprüfen. Wer selbst\ngelenkt hat, ist gegen\ndieses Fahrzeug nach\ndem EKHG\nausgeschlossen.\nSachschaden, Kollegen\nund Fremde: Bild 2 bis\n10. Siehe auch\nArbeitsunfall.", .ende, "NOR12093871", lA⟩
+  | .arbeit => ⟨"b-arbeit", "Körperschaden:\nArbeitgeber, Vertreter\nund Aufseher haften\nnur bei Vorsatz.\nUnfall durch Auto,\nMotorrad, Moped oder\nBahn: Beschränkung\nfällt weg\n(Arbeitgeber nur bis\nzur Versicherungs-\nsumme, außer Vorsatz).\nDann Bild 11 und 12\nprüfen. Wer selbst\ngelenkt hat, ist gegen\ndieses Fahrzeug nach\ndem EKHG\nausgeschlossen.\nSachschaden, Kollegen\nund Fremde: Bild 2 bis\n10. Siehe auch\nArbeitsunfall.", .ende, "NOR12093871", lA⟩
   | .kfz => ⟨"b-kfz", "Halter haftet ohne\nVerschulden: Bild 11\nund 12. Daneben immer\nVerschulden (Bild 2)\nund die Versicherung\n(Seite Unfall). Waren\nein Tier, der Weg oder\nein Produkt beteiligt,\nauch Bild 5, 10, 13\nlesen. Melden Sie den\nUnfall.", .ende, "NOR12026255", docs `AustrianLawLean.EKHG.Haftung `AustrianLawLean.EKHG.Haftung.haftender⟩
   | .tier => ⟨"b-tier", "Weiter: Bild Tier (5).\nAuch Verschulden (Bild\n2) kann gelten.", .ende, "NOR40216683", lH `haftungTier⟩
   | .sache => ⟨"b-sache", "Baum: Bild 6. Aus\neiner Wohnung: Bild 7.\nGebäude: Bild 8.\nSchnee und Eis: Bild\n9. Weg: Bild 10.\nMehreres kann gelten,\nauch Verschulden (Bild\n2) und ein Vertrag.", .ende, "NOR12019062", lH `haftungGebaeude⟩
@@ -140,7 +140,7 @@ def verschuldenBaum : Baum LageV BlattV :=
 
 def BlattV.kasten : BlattV → Kasten
   | .entlastung => ⟨"entl", "Sie beweisen Schaden\nund Verletzung der\nPflicht. Die andere\nSeite muss beweisen,\ndass sie nichts dafür\nkann. Ersatz\nverlangen,\nschriftlich mit Frist.", .ende, "NOR12039264", lS `verschuldenGilt⟩
-  | .entlastungGrob => ⟨"entlg", "Die andere Seite muss\nbeweisen, dass es\nnicht grob fahrlässig\nwar. Ob die Klausel\ngilt, hängt vom\nVertrag ab (bei\nVerbrauchern oft\nnicht): prüfen lassen.", .ende, "NOR12039264", lS `verschuldenGiltNurGrob⟩
+  | .entlastungGrob => ⟨"entlg", "Die andere Seite muss\nbeweisen, dass es\nnicht grob fahrlässig\nwar. Ob die Klausel\ngilt, hängt vom\nVertrag ab (bei\nVerbrauchern oft\nnicht): prüfen lassen.\nIhre Mitschuld kann\nden Ersatz kürzen.", .ende, "NOR12039264", lS `verschuldenGiltNurGrob⟩
   | .klaeger => ⟨"klaeger", "Sie müssen Schaden,\nUrsache,\nRechtswidrigkeit und\nVerschulden beweisen.\nNur Geld verloren,\nohne Vertrag? Dafür\ngibt es meist keinen\nErsatz. Sichern Sie\nFotos, Zeugen,\nArztbericht.", .ende, "NOR12019038", lS `verschuldenGilt⟩
   | .klaegerTeil => ⟨"klaegert", "Auch das Verschulden\nbeweisen Sie. Ihre\nMitschuld kürzt den\nErsatz. War fast alles\nIhre Schuld, kann er\nganz wegfallen.\nSollen Sie zahlen:\nnichts anerkennen.", .ende, "NOR12019045", lS `ersatz⟩
   | .entlastungTeil => ⟨"entlt", "Die andere Seite muss\nsich entlasten. Ihre\nMitschuld kürzt den\nErsatz. War fast alles\nIhre Schuld, kann er\nganz wegfallen.\nSollen Sie zahlen:\nnichts anerkennen.", .ende, "NOR12019045", lS `ersatz⟩
@@ -170,7 +170,7 @@ def helferBaum : Baum LageG BlattG :=
   .fragen2 "helfer" "Hat die Person, die\nden Schaden gemacht\nhat, für jemand\nanderen gearbeitet?" LageG.fuerAndere "NOR12019056" (lH `zugerechnetesVerschulden) .offen
     (.fragen3 "repr" "War es bei einer\nFirma, Gemeinde oder\neinem Verein jemand in\nleitender Stellung mit\neigener Entscheidungs-\nmacht (Vorstand,\nGeschäftsführer)?" LageG.repraesentant "NOR12019056" (lH `repraesentantenHaftung)
       (.blatt .repraesentant)
-      (.fragen2 "vpfl" "Schuldet dieser andere\neine Leistung (Vertrag,\nAuftrag) Ihnen oder\nIhrem Mitbewohner\n(etwa Vermieter,\nWinterdienst)? Bloße\nGäste zählen nicht." LageG.vertrag "NOR12019056" (lH `zugerechnetesVerschulden) .offen
+      (.fragen2 "vpfl" "Schuldet dieser andere\neine Leistung (Vertrag,\nAuftrag) Ihnen oder\nIhrem Mitbewohner, und\npassierte es, während\ndie Person diese\nLeistung erbrachte?\nBloße Gäste zählen\nnicht." LageG.vertrag "NOR12019056" (lH `zugerechnetesVerschulden) .offen
         (.blatt .wieEigenes)
         (.fragen3 "untuechtig" "War die Person\nuntüchtig, oder wusste\nder andere, dass sie\ngefährlich ist?" LageG.untuechtig "NOR12019058" (lH `haftungBesorgungsgehilfe)
           (.blatt .untuechtig) (.blatt .selbst) (.blatt .offen)))
@@ -275,7 +275,7 @@ def baumBaum : Baum LageBm BlattBm :=
     (.fragen2 "umsturz" "Ist ein Baum\numgestürzt oder ein\nAst herabgefallen, und\ndadurch entstand der\nSchaden?" LageBm.baum "NOR40261136" (lB `haftet1319b) .offen
       (.fragen2 "wald" "Stand der Baum im\nWald?" LageBm.wald "NOR40261136" (lB `haftet1319b) .offen
         (.blatt .wald)
-        (.fragen3 "sorg" "Hat der Halter eine\nnötige und zumutbare\nPrüfung oder Sicherung\nunterlassen, und kam\nder Schaden daher?\nDas müssen Sie\nbeweisen." LageBm.sorgfalt "NOR40261136" (lB `haftet1319b)
+        (.fragen3 "sorg" "Hat der Halter eine\nnötige und zumutbare\nPrüfung oder Sicherung\nunterlassen, und kam\nder Schaden daher?\nDas müssen meist Sie\nbeweisen (bei Vertrag\nkann es anders sein)." LageBm.sorgfalt "NOR40261136" (lB `haftet1319b)
           (.blatt .haftet) (.blatt .frei) (.blatt .offen)))
       (.blatt .kein))
     (.blatt .alt)
