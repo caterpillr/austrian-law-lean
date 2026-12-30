@@ -34,6 +34,7 @@ der Wortlaut des § 6 Abs 1 ist unverändert. Die Funktionen ohne Datum gelten f
 
 ## Annahmen
 
+* Die Funktionen zu Veranlagungen und zum Veranlagungszweck gelten nur für Veranlagungen im Sinn des Gesetzes: Strategische Unternehmensbeteiligungen aus wirtschafts-, struktur- oder realwirtschaftlichen Gründen sind keine (§ 2 Abs 1 Z 3 lit c und f).
 * Die Tatsachen (Währung, Nominale, Anleihenanteile, Gutachten, Prüferzahl, Zweck) sind Eingaben. Wertungen (gutes Rating, Bonität, Verhältnismäßigkeit, Zustimmung, Verordnung, Gutachten) sind `Wertung`, Voreinstellung nur `offen`.
 * Lesart zu § 6: Abs 2 („weitere Veranlagungsformen … für zulässig erklären“) setzt voraus, dass eine Form außerhalb der Liste eine Verordnung braucht (`andere`).
 * Lesart zu § 8 Abs 2: Anders als in Vorarlberg fehlt das Wort ‚nur‘. Ein Geschäft, das selbst unter Z 1 oder 2 fällt, neben anderen, die es nicht tun, ist `offen`.
@@ -64,6 +65,9 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.OoeFGSVG.Gesetz
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
+
+/-- § 14 Abs 1: Monatserster nach der Kundmachung (RIS: 1. August 2014). -/
+def inkraft : Datum := { jahr := 2014, monat := 8, tag := 1 }
 
 /-! ## § 4: Fremdfinanzierung -/
 
@@ -178,6 +182,7 @@ Voraussetzungen erfüllt sind. Bundesschatzscheine sind seit 12. Mai 2026 zuläs
 @key 20000783/p6/abs2
 @key 20001389/p1@LOO40026854 -/
 def veranlagungSteht (v : Veranlagung) (f : VeranlagungsFakten) (verordnung : Wertung) (stichtag : Datum) : Wertung :=
+  if Datum.lt stichtag inkraft then offen else
   match v with
   | .einlagen => ofBool f.euro
   | .anleihePfandbrief => und (ofBool f.euro) f.gutesRating
@@ -187,9 +192,9 @@ def veranlagungSteht (v : Veranlagung) (f : VeranlagungsFakten) (verordnung : We
   | .andere => verordnung
 
 /-- **Befund (§ 6 Abs 1 Z 1, „in Euro“):** Eine Einlage, die nicht auf Euro lautet, steht entgegen. -/
-theorem ooefgsvg_einlage_fremdwaehrung_nein (f : VeranlagungsFakten) (verordnung : Wertung) (s : Datum) (h : f.euro = false) :
-    veranlagungSteht .einlagen f verordnung s = nein := by
-  simp [veranlagungSteht, h, ofBool]
+theorem ooefgsvg_einlage_fremdwaehrung_nein (f : VeranlagungsFakten) (verordnung : Wertung) (s : Datum) (h : f.euro = false)
+    (hs : Datum.lt s inkraft = false) : veranlagungSteht .einlagen f verordnung s = nein := by
+  simp [veranlagungSteht, h, hs, ofBool]
 
 /-- Nicht-Leerheit: Ein Darlehen an eine Gebietskörperschaft zu Veranlagungszwecken steht nicht entgegen; eine Anleihe mit unbestimmtem Rating ist offen. -/
 theorem darlehen_und_rating :
@@ -201,11 +206,12 @@ theorem darlehen_und_rating :
 
 /-- **Befund (§ 1 Bundesschatz-Veranlagungsverordnung):** Seit 12. Mai 2026 stehen Bundesschatzscheine nicht entgegen. -/
 theorem ooefgsvg_bundesschatz_seit_mai_2026 (f : VeranlagungsFakten) (verordnung : Wertung) (s : Datum)
-    (h : Datum.le { jahr := 2026, monat := 5, tag := 12 } s = true) : veranlagungSteht .bundesschatz f verordnung s = ja := by
-  simp [veranlagungSteht, h]
+    (h : Datum.le { jahr := 2026, monat := 5, tag := 12 } s = true)
+    (hs : Datum.lt s inkraft = false) : veranlagungSteht .bundesschatz f verordnung s = ja := by
+  simp [veranlagungSteht, h, hs]
 
 example : veranlagungSteht .bundesschatz ⟨true, offen, true, false⟩ nein ⟨2026, 5, 12⟩ = ja :=
-  ooefgsvg_bundesschatz_seit_mai_2026 _ _ _ (by decide)
+  ooefgsvg_bundesschatz_seit_mai_2026 _ _ _ (by decide) (by decide)
 
 theorem ooefgsvg_bundesschatz_davor :
     veranlagungSteht .bundesschatz ⟨true, offen, true, false⟩ nein ⟨2026, 5, 11⟩ = nein ∧
@@ -284,23 +290,27 @@ structure SpaeterEndtermin where
 
 /-- § 13 Abs 1 und 2: Anschlussfinanzierung oder Absicherung entgegen dem Gesetz nur zu einem Geschäft aus der Zeit vor Inkrafttreten und mit rechtzeitig
 (bis 31. Mai 2015, ein Sonntag) übermittelter Strategie (`strategie`; ob eine am Montag, 1. Juni 2015 eingelangte Strategie genügt, lässt der
-Text offen, dann Eingabe `offen`). Bis 31. Dezember 2017 hängt es an der laufenden Anpassung (`offen`), danach nur mit einem späteren Endtermin.
+Text offen, dann Eingabe `offen`). Bis 31. Dezember 2017 genügt das mit der Anpassung, danach nur ein späterer Endtermin.
+`anschlussZuAltgeschaeft`: Es ist eine Anschlussfinanzierung oder risikoreduzierende Absicherung im direkten Zusammenhang mit einem vor
+Inkrafttreten abgeschlossenen Geschäft. `anpassung`: Die widersprechenden Geschäfte werden nach der Strategie bis zum Endtermin angepasst.
 @key 20000783/p13/abs1
 @key 20000783/p13/abs2 -/
-def uebergangRollierung (vorInkraft : Bool) (strategie : Wertung) (heute : Datum) (spaeter : Option SpaeterEndtermin) : Wertung :=
-  und (ofBool vorInkraft) (und strategie
-    (if Datum.le heute anpassungsEnde then offen
+def uebergangRollierung (anschlussZuAltgeschaeft strategie anpassung : Wertung) (heute : Datum) (spaeter : Option SpaeterEndtermin) :
+    Wertung :=
+  und anschlussZuAltgeschaeft (und strategie (und anpassung
+    (if Datum.le heute anpassungsEnde then ja
      else match spaeter with
        | none => nein
-       | some e => und e.zustimmung (und e.begruendet (ofBool (Datum.le heute e.datum)))))
+       | some e => und e.zustimmung (und e.begruendet (ofBool (Datum.le heute e.datum))))))
 
 theorem ooefgsvg_rollierung_grenzen :
-    uebergangRollierung true ja ⟨2017, 12, 31⟩ none = offen ∧
-    uebergangRollierung true ja ⟨2018, 1, 1⟩ none = nein ∧
-    uebergangRollierung true ja ⟨2019, 12, 31⟩ (some ⟨⟨2019, 12, 31⟩, ja, ja⟩) = ja ∧
-    uebergangRollierung true ja ⟨2020, 1, 1⟩ (some ⟨⟨2019, 12, 31⟩, ja, ja⟩) = nein ∧
-    uebergangRollierung true ja ⟨2018, 1, 1⟩ (some ⟨⟨2019, 12, 31⟩, ja, offen⟩) = offen ∧
-    uebergangRollierung true ja ⟨2018, 1, 1⟩ (some ⟨⟨2019, 12, 31⟩, nein, ja⟩) = nein ∧
-    uebergangRollierung false ja ⟨2017, 1, 1⟩ none = nein := by decide
+    uebergangRollierung ja ja ja ⟨2017, 12, 31⟩ none = ja ∧
+    uebergangRollierung ja ja ja ⟨2018, 1, 1⟩ none = nein ∧
+    uebergangRollierung ja ja ja ⟨2019, 12, 31⟩ (some ⟨⟨2019, 12, 31⟩, ja, ja⟩) = ja ∧
+    uebergangRollierung ja ja ja ⟨2020, 1, 1⟩ (some ⟨⟨2019, 12, 31⟩, ja, ja⟩) = nein ∧
+    uebergangRollierung ja ja ja ⟨2018, 1, 1⟩ (some ⟨⟨2019, 12, 31⟩, ja, offen⟩) = offen ∧
+    uebergangRollierung ja ja ja ⟨2018, 1, 1⟩ (some ⟨⟨2019, 12, 31⟩, nein, ja⟩) = nein ∧
+    uebergangRollierung nein ja ja ⟨2017, 1, 1⟩ none = nein ∧
+    uebergangRollierung ja ja nein ⟨2017, 1, 1⟩ none = nein := by decide
 
 end AustrianLawLean.OoeFGSVG.Gesetz

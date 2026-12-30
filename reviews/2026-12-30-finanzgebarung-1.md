@@ -144,3 +144,22 @@ legt die weite Lesart fest, ohne sie als Lesart zu nennen (auch `frage_vorarlber
 * K § 12 Abs 7 ab Geschäftsjahr 2025; § 12 Abs 1 Datum 31. 5. des Folgejahres (für den richtigen Adressatenkreis); 31. 5. 2026 ist ein Sonntag.
 * Zitate in „…“ stimmen, soweit verglichen, mit dem Wortlaut überein.
 * Übrige Fragen (`frage_kaernten_fremdwaehrung`, `frage_vorarlberg_zweck`, `frage_vorarlberg_gutachten`, `frage_ooe_einlage`) passen zu Gesetz und Modell.
+
+## Erledigung
+
+| Befund | Erledigt |
+|---|---|
+| 1, 18 | Frage und Funktion zum Bericht unterscheiden die Rechtsträger; Gemeinden nach § 12 Abs 6. |
+| 2 | Oberösterreich: `vierAugenSteht` verlangt nur die Einbindung zweier geeigneter Personen. |
+| 3, 4 | Ausnahme nach § 9 Abs 3 aus der Durchführungsverordnung 2021, nie für das Land; § 17 nur für Rechtsträger nach Z 2 und 3. |
+| 5 | Bescheidfrist und Versagung mit Jahresfrist als Eingaben. |
+| 6, 16 | `kurzfristig` als Wertung; Veranlagungszweck höchstens `offen`, als Lesart genannt. |
+| 7, 8, 13 | § 6: eigener Emittent nach lit b, Darlehensnehmer getrennt, Verordnungsformen nur in Euro. |
+| 9 | Anteil der Anleihen nach lit b. |
+| 10 | Vorarlberg: alle Geschäfte; Oberösterreich: Lesart mit `offen`. |
+| 11 | Befundzeile neu geschrieben. |
+| 12 | Endtermin mit Begründung, Anhörung bzw. Zustimmung. |
+| 14, 15 | Docstrings und Befunde zu Oö §§ 4 und 8. |
+| 17, 19 bis 22 | Beträge in Cent, Köpfe berichtigt, Bundesschatz-Verordnung gelesen und modelliert. |
+| 23 | Fristenbaustein mit Feiertagen. |
+| 24 | Leere Liste von Zeitpunkten `offen`. |

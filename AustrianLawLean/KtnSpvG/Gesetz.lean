@@ -80,11 +80,12 @@ namespace AustrianLawLean.KtnSpvG.Gesetz
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 
-/-- Rechtsträger nach § 1 Abs 1 K-SpvG: das Land (Z 1), Gemeinden und Gemeindeverbände (Z 2), sonstige Rechtsträger der Teilsektoren (Z 3) und
+/-- Rechtsträger nach § 1 Abs 1 K-SpvG: das Land (Z 1), Gemeinden (Z 2), Gemeindeverbände (Z 2), sonstige Rechtsträger der Teilsektoren (Z 3) und
 sonstige Rechtsträger, bei denen die Einhaltung der Vorgaben nach § 1 Abs 2 sichergestellt worden ist. -/
 inductive Traeger where
   | land
   | gemeinde
+  | gemeindeverband
   | sonstigerZ3
   | sichergestellt
   deriving DecidableEq, Repr
@@ -404,8 +405,8 @@ def inZ2 (d : DVFakten) : Geschaeft → Bool
   | .veranlagungRisikoarm => true
   | _ => false
 
-/-- § 3 Abs 1 K-SpvG-DV: Gemeinden „mit weniger als 5.000 Einwohnern“ nach Z 1, Gemeinden, sonstige Rechtsträger nach Z 3 und sichergestellte
-Rechtsträger nach Z 2; das Land nie. Vor dem 1. Mai 2021 und ohne genannte Geschäfte `offen`.
+/-- § 3 Abs 1 K-SpvG-DV: Gemeinden „mit weniger als 5.000 Einwohnern“ nach Z 1; Gemeinden, Gemeindeverbände, sonstige Rechtsträger nach Z 3 und
+sichergestellte Rechtsträger nach Z 2; das Land nie. Gemeindeverbände haben die Ausnahme der Z 1 nicht. Vor dem 1. Mai 2021 und ohne genannte Geschäfte `offen`.
 @key 20000521/p3/abs1
 @key 20000315/p9/abs3
 @nicht-modelliert 20000521/p3/abs2: In der Liste aller Geschäfte enthalten: ein anderes Geschäft schließt die Ausnahme aus. -/
@@ -445,6 +446,7 @@ theorem ktnspvg_dv_grenzen :
     dvAusnahme { beispielGemeinde with einwohner := 5000, marktTransaktionenImJahr := 4, vorabGenehmigt := true, zeitnahBerichtet := true } ⟨2026, 1, 1⟩ = nein ∧
     dvAusnahme { beispielGemeinde with geschaefte := [.darlehenMarktOderLeasing, .sonstig] } ⟨2026, 1, 1⟩ = nein ∧
     dvAusnahme { beispielGemeinde with geschaefte := [] } ⟨2026, 1, 1⟩ = offen ∧
+    dvAusnahme { beispielGemeinde with traeger := .gemeindeverband } ⟨2026, 1, 1⟩ = nein ∧
     dvAusnahme beispielGemeinde ⟨2021, 4, 30⟩ = offen ∧ dvAusnahme beispielGemeinde ⟨2021, 5, 1⟩ = ja := by decide
 
 theorem ktnspvg_vier_augen_front_office :
@@ -469,7 +471,7 @@ def berichtFrist (geschaeftsjahr : Nat) : Datum :=
 
 /-- § 12 Abs 1 und 6 K-SpvG: Ist der Bericht am Tag `tag` rechtzeitig übermittelt? Die Frist des Abs 1 trifft nur die Rechtsträger nach § 1 Abs 1
 Z 1 und 3 und die sichergestellten Rechtsträger; Gemeinden leiten die Angaben mit dem Rechnungsabschluss weiter (Abs 6), dafür nennt die
-Bestimmung kein Datum (`none`). Zum freien Tag siehe die Annahmen (Lesart).
+Bestimmung kein Datum (`none`). Für Geschäftsjahre vor 2018 (das Gesetz gilt seit 1. März 2018) `offen`. Zum freien Tag siehe die Annahmen (Lesart).
 @key 20000315/p12/abs1
 @key 20000315/p12/abs6
 @nicht-modelliert 20000315/p12/abs2: Veröffentlichung auf der Homepage; Pflicht ohne eigene Frist.
@@ -477,7 +479,8 @@ Bestimmung kein Datum (`none`). Zum freien Tag siehe die Annahmen (Lesart).
 @nicht-modelliert 20000315/p12/abs4: Empfänger des Berichts landesnaher Rechtsträger; keine eigene Frist.
 @nicht-modelliert 20000315/p12/abs5: Empfänger des Berichts der übrigen Rechtsträger; keine eigene Frist. -/
 def berichtRechtzeitig (t : Traeger) (geschaeftsjahr : Nat) (tag : Datum) : Option Wertung :=
-  if t = .gemeinde then none
+  if t = .gemeinde ∨ t = .gemeindeverband then none
+  else if geschaeftsjahr < 2018 then some offen
   else some (rechtzeitigMitOderOhneVerschiebung (berichtFrist geschaeftsjahr) tag)
 
 /-- **Befund (§ 12 Abs 6):** Für Gemeinden nennt § 12 kein Datum. -/
@@ -486,16 +489,18 @@ theorem ktnspvg_bericht_gemeinde_ohne_datum (j : Nat) (tag : Datum) : berichtRec
 
 example : berichtRechtzeitig .gemeinde 2025 ⟨2026, 5, 31⟩ = none := ktnspvg_bericht_gemeinde_ohne_datum _ _
 
-/-- Der 31. Mai 2026 ist ein Sonntag, der 31. Mai 2018 war Fronleichnam: Zwischen rechnerischem Tag und nächstem Werktag ist offen. -/
+/-- Der 31. Mai 2026 ist ein Sonntag, der 31. Mai 2029 ist Fronleichnam: Zwischen rechnerischem Tag und nächstem Werktag ist offen. -/
 theorem ktnspvg_bericht_grenzen :
     berichtRechtzeitig .land 2025 ⟨2026, 5, 31⟩ = some ja ∧
     berichtRechtzeitig .land 2025 ⟨2026, 6, 1⟩ = some offen ∧
     berichtRechtzeitig .land 2025 ⟨2026, 6, 2⟩ = some nein ∧
-    berichtRechtzeitig .sonstigerZ3 2017 ⟨2018, 6, 1⟩ = some offen ∧
+    berichtRechtzeitig .sonstigerZ3 2028 ⟨2029, 6, 1⟩ = some offen ∧
+    berichtRechtzeitig .land 2017 ⟨2019, 1, 1⟩ = some offen ∧
+    berichtRechtzeitig .gemeindeverband 2025 ⟨2026, 1, 1⟩ = none ∧
     berichtRechtzeitig .sichergestellt 2023 ⟨2024, 6, 1⟩ = some nein := by decide
 
 /-- § 12 Abs 7 K-SpvG (eingefügt durch LGBl. Nr. 39/2025; Anlage 1 Art II Abs 2: erstmals für das Geschäftsjahr 2025): Bestätigung der Einhaltung
-durch den Abschlussprüfer, wenn der Jahresabschluss zwingend zu prüfen ist. Vor dem Geschäftsjahr 2025 gilt die Pflicht nicht.
+durch den Abschlussprüfer, wenn der Jahresabschluss zwingend zu prüfen ist. Vor dem Geschäftsjahr 2025 gilt die Pflicht nicht. Lesart: „Geschäftsjahr 2025“ ist ein Geschäftsjahr, das ab dem 1. Jänner 2025 beginnt (bei abweichendem Geschäftsjahr sagt der Text das nicht).
 @key 20000315/p12/abs7 -/
 def abschlusspruefungBestaetigungFestgestellt (geschaeftsjahrBeginn : Datum) (pruefungspflicht : Bool) : Bool :=
   Datum.le { jahr := 2025, monat := 1, tag := 1 } geschaeftsjahrBeginn && pruefungspflicht
@@ -520,17 +525,20 @@ structure SpaeterEndtermin where
 
 /-- § 16 Abs 1 und 2 K-SpvG (Anschlussfinanzierung oder Absicherung zu einem Geschäft aus der Zeit vor Inkrafttreten, entgegen dem Gesetz): nur
 mit Zusammenhang und rechtzeitig mitgeteilter Strategie (`strategie`; ob eine am Montag, 2. Juli 2018 eingelangte Mitteilung genügt, lässt der
-Text offen, dann Eingabe `offen`). Bis 31. Dezember 2019 hängt es an der noch laufenden Anpassung (`offen`), danach an einem späteren Endtermin
+Text offen, dann Eingabe `offen`). Bis 31. Dezember 2019 genügt das mit der Anpassung, danach nur ein späterer Endtermin
 (Abs 2). Vor Inkrafttreten `offen`.
+`anschlussZuAltgeschaeft`: Es ist eine Anschlussfinanzierung oder risikoreduzierende Absicherung im direkten Zusammenhang mit einem vor
+Inkrafttreten abgeschlossenen Geschäft. `anpassung`: Die widersprechenden Geschäfte werden nach der Strategie bis zum Endtermin angepasst.
 @key 20000315/p16/abs1
 @key 20000315/p16/abs2 -/
-def uebergangRollierung (vorInkraft : Bool) (strategie : Wertung) (heute : Datum) (spaeter : Option SpaeterEndtermin) : Wertung :=
+def uebergangRollierung (anschlussZuAltgeschaeft strategie anpassung : Wertung) (heute : Datum) (spaeter : Option SpaeterEndtermin) :
+    Wertung :=
   if Datum.lt heute inkraft then offen else
-  und (ofBool vorInkraft) (und strategie
-    (if Datum.le heute anpassungsEnde then offen
+  und anschlussZuAltgeschaeft (und strategie (und anpassung
+    (if Datum.le heute anpassungsEnde then ja
      else match spaeter with
        | none => nein
-       | some e => und (ofBool e.angehoert) (und e.besserUndVertretbar (ofBool (Datum.le heute e.datum)))))
+       | some e => und (ofBool e.angehoert) (und e.besserUndVertretbar (ofBool (Datum.le heute e.datum))))))
 
 /-- Stand der Genehmigung nach § 17 Abs 2 und 3 K-SpvG. -/
 inductive Genehmigung where
@@ -565,14 +573,15 @@ def fortsetzungVeranlagungSteht (t : Traeger) (entsprichtPara6 bestandBeiInkraft
         | .unbekannt => offen
 
 theorem ktnspvg_rollierung_grenzen :
-    uebergangRollierung true nein ⟨2019, 1, 1⟩ none = nein ∧
-    uebergangRollierung true ja ⟨2019, 12, 31⟩ none = offen ∧
-    uebergangRollierung true ja ⟨2020, 1, 1⟩ none = nein ∧
-    uebergangRollierung true ja ⟨2021, 12, 31⟩ (some ⟨⟨2021, 12, 31⟩, true, ja⟩) = ja ∧
-    uebergangRollierung true ja ⟨2022, 1, 1⟩ (some ⟨⟨2021, 12, 31⟩, true, ja⟩) = nein ∧
-    uebergangRollierung true ja ⟨2020, 1, 1⟩ (some ⟨⟨2021, 12, 31⟩, false, ja⟩) = nein ∧
-    uebergangRollierung false ja ⟨2019, 1, 1⟩ none = nein ∧
-    uebergangRollierung true ja ⟨2018, 2, 28⟩ none = offen := by decide
+    uebergangRollierung ja nein ja ⟨2019, 1, 1⟩ none = nein ∧
+    uebergangRollierung ja ja ja ⟨2019, 12, 31⟩ none = ja ∧
+    uebergangRollierung ja ja ja ⟨2020, 1, 1⟩ none = nein ∧
+    uebergangRollierung ja ja ja ⟨2021, 12, 31⟩ (some ⟨⟨2021, 12, 31⟩, true, ja⟩) = ja ∧
+    uebergangRollierung ja ja ja ⟨2022, 1, 1⟩ (some ⟨⟨2021, 12, 31⟩, true, ja⟩) = nein ∧
+    uebergangRollierung ja ja ja ⟨2020, 1, 1⟩ (some ⟨⟨2021, 12, 31⟩, false, ja⟩) = nein ∧
+    uebergangRollierung nein ja ja ⟨2019, 1, 1⟩ none = nein ∧
+    uebergangRollierung ja ja ja ⟨2018, 2, 28⟩ none = offen ∧
+    uebergangRollierung ja ja nein ⟨2019, 1, 1⟩ none = nein := by decide
 
 theorem ktnspvg_fortsetzung_grenzen :
     fortsetzungVeranlagungSteht .gemeinde false true ⟨2019, 12, 31⟩ .nichtBeantragt = ja ∧
