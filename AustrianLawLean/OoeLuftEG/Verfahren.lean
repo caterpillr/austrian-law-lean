@@ -60,16 +60,17 @@ inductive Erloeschen where
   deriving DecidableEq, Repr
 
 /-- Beginn der geprüften Fassung des § 20. -/
-def fassung20 : Datum := ⟨2003, 1, 1⟩
+def inkraft20 : Datum := ⟨2003, 1, 1⟩
 
 /-- Ist `tag` noch innerhalb der Frist von `beginn` bis zum rechnerischen `ende`? Zwischen dem rechnerischen und dem nach § 33 Abs 2 AVG verschobenen Tag `offen` (das Gesetz ordnet keine Verschiebung an); berührt die Frist das Frühjahr 2020, bleibt sie bis zum längstmöglich verlängerten Ende `offen`. -/
 def bisEnde (beginn ende tag : Datum) : Wertung :=
-  offenBis ((endeMitOderOhne ende).rechtzeitig tag.toTag) (beruehrt2020 beginn ende)
+  if Datum.lt tag ⟨2000, 1, 1⟩ ∨ Datum.lt ende ⟨2000, 1, 1⟩ then .offen
+  else offenBis ((endeMitOderOhne ende).rechtzeitig tag.toTag) (beruehrt2020 beginn ende)
     (endeMitOderOhne (verlaengertEntscheidung beginn ende)) tag
 
 /-- Die Frage, ob eine der Fristen des § 20 Abs 1 versäumt ist. `jahre` ist die Grundfrist (3 oder 5) samt bewilligter Verlängerung, `erfuellt` der Tag, an dem begonnen bzw. der Befund übermittelt wurde (`none`: bisher nicht), `heute` der Beurteilungstag. Vor dem Ende nicht erloschen; zwischen rechnerischem und verschobenem Ende `offen`; ein Ablauf im Frühjahr 2020 ist `offen`. -/
 def fristStatus (rechtskraft : Datum) (jahre : Nat) (erfuellt : Option Datum) (heute : Datum) : Erloeschen :=
-  if Datum.lt rechtskraft fassung20 then .offen
+  if Datum.lt rechtskraft inkraft20 then .offen
   else match bisEnde rechtskraft (Datum.plusJahre rechtskraft jahre) (erfuellt.getD heute) with
     | .ja => .nicht
     | .offen => .offen
@@ -77,7 +78,7 @@ def fristStatus (rechtskraft : Datum) (jahre : Nat) (erfuellt : Option Datum) (h
 
 /-- § 20 Abs 2 zweiter Satz: Ein rechtzeitig gestelltes, noch nicht rechtskräftig erledigtes Verlängerungsansuchen hemmt den Ablauf. `ansuchen` ist der Tag des Ansuchens, `jahre` die Grundfrist. -/
 def gehemmt (rechtskraft : Datum) (jahre : Nat) (ansuchen : Datum) : Wertung :=
-  if Datum.lt rechtskraft fassung20 then .offen
+  if Datum.lt rechtskraft inkraft20 then .offen
   else bisEnde rechtskraft (Datum.plusJahre rechtskraft jahre) ansuchen
 
 /-- Verbindet den Fristablauf mit einem anhängigen Verlängerungsansuchen. -/
@@ -104,7 +105,7 @@ def abnahmeErloschen (rechtskraft : Datum) (verlaengerung : Nat) (uebermittelt :
     (anhaengig.map (gehemmt rechtskraft (5 + verlaengerung))))
 
 /-- § 20 Abs 1 Z 1: Am dritten Jahrestag (15. 3. 2027, Montag) begonnen ist rechtzeitig, am Tag danach ist die Bewilligung erloschen. -/
-theorem beginn_grenze :
+theorem ooelufteg_beginn_grenze :
     beginnErloschen ⟨2024, 3, 15⟩ 0 (some ⟨2027, 3, 15⟩) ⟨2027, 6, 1⟩ none = some .nicht ∧
     beginnErloschen ⟨2024, 3, 15⟩ 0 (some ⟨2027, 3, 16⟩) ⟨2027, 6, 1⟩ none = some .erloschen ∧
     beginnErloschen ⟨2024, 3, 15⟩ 0 none ⟨2027, 3, 15⟩ none = some .nicht ∧
@@ -151,7 +152,7 @@ def untersagungsfrist (nennW lagerL : Nat) : Untersagungsfrist :=
   else .keine
 
 /-- § 21 Abs 3: Die Grenzen 50 kW und 400 kW gehören zu Z 1, 400.001 W zu Z 2. -/
-theorem frist_grenzen :
+theorem ooelufteg_verfahren_frist_grenzen :
     untersagungsfrist 49999 0 = .keine ∧ untersagungsfrist 50000 0 = .achtWochen ∧
     untersagungsfrist 400000 0 = .achtWochen ∧ untersagungsfrist 400001 0 = .dreiMonate ∧
     untersagungsfrist 10000 5001 = .dreiMonate := by
@@ -181,7 +182,7 @@ def untersagungRechtzeitig (einlangen : Datum) (f : Untersagungsfrist) (abfertig
     | .keine => none
 
 /-- § 21 Abs 3 letzter Satz: Abfertigung am letzten Tag der acht Wochen wahrt die Frist (Einlangen Montag, 1. 6. 2026, Ende Montag, 27. 7. 2026), am Tag danach nicht. -/
-theorem acht_wochen_grenze :
+theorem ooelufteg_acht_wochen_grenze :
     untersagungRechtzeitig ⟨2026, 6, 1⟩ .achtWochen ⟨2026, 7, 27⟩ = some .ja ∧
     untersagungRechtzeitig ⟨2026, 6, 1⟩ .achtWochen ⟨2026, 7, 28⟩ = some .nein ∧
     untersagungRechtzeitig ⟨2026, 6, 1⟩ .dreiMonate ⟨2026, 9, 1⟩ = some .ja ∧
@@ -222,7 +223,7 @@ def meldungBuergermeister (bewilligungspflichtig gas : Bool) : Bool :=
   bewilligungspflichtig && gas
 
 /-- § 24 Abs 1 und 4: Anzeige auch ohne Gasbezug; die Meldung an den Bürgermeister nur bei bewilligungspflichtigen Gasanlagen. -/
-theorem auflassung_beispiele :
+theorem ooelufteg_auflassung_beispiele :
     auflassungAnzeigen false true = true ∧ auflassungAnzeigen false false = false ∧
     meldungBuergermeister true false = false ∧ meldungBuergermeister false true = false ∧
     meldungBuergermeister true true = true := by
@@ -244,7 +245,7 @@ def beseitigungsauftragVollstreckbar : Antragsstand → Bool
   | .bewilligt => false
 
 /-- § 29 Abs 2: Während des Verfahrens und nach Bewilligung ruht der Auftrag. -/
-theorem vollstreckbar_beispiele :
+theorem ooelufteg_vollstreckbar_beispiele :
     beseitigungsauftragVollstreckbar .anhaengig = false ∧
     beseitigungsauftragVollstreckbar .bewilligt = false ∧
     beseitigungsauftragVollstreckbar .keinerInDerFrist = true ∧

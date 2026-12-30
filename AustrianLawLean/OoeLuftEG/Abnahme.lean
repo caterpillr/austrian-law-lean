@@ -29,7 +29,7 @@ Am 30. Dezember 2026 abgefragt mit `ris.py judikatur` (‚LuftREnTG OÖ 2002‘,
 
 ## Befunde
 
-* **Kleine Holzheizungen dürfen länger stehen.** Feste Brennstoffe unter 50 kW: erst nach mehr als drei Jahren Stillstand neu überprüfen, sonst nach mehr als einem Jahr (`stillstand_grenze`).
+* **Kleine Holzheizungen dürfen länger stehen.** Feste Brennstoffe unter 50 kW: erst nach mehr als drei Jahren Stillstand neu überprüfen, sonst nach mehr als einem Jahr (`ooelufteg_stillstand_grenze`).
 * **Ohne Befund genügt seit Mai 2026 die vorläufige Bestätigung** (`vorlaeufig_seit_2026`).
 
 ## Nicht modelliert
@@ -40,7 +40,7 @@ Am 30. Dezember 2026 abgefragt mit `ris.py judikatur` (‚LuftREnTG OÖ 2002‘,
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 22 Oö. LuftEG 2002 (Abnahme) | `stillstand_grenze`, `vorlaeufig_seit_2026`
+-- Modultabelle: § 22 Oö. LuftEG 2002 (Abnahme) | `ooelufteg_stillstand_grenze`, `vorlaeufig_seit_2026`
 
 namespace AustrianLawLean.OoeLuftEG.Abnahme
 
@@ -81,7 +81,7 @@ def ueberpruefungNoetig (tag : Datum) (a : Anlage) (anlass : Anlass) : Option We
     else some .ja
 
 /-- § 22 Abs 1: Am ersten Jahrestag der Stilllegung ist keine Überprüfung nötig, am Tag danach schon; bei fester Kleinheizung dasselbe nach drei Jahren. -/
-theorem stillstand_grenze :
+theorem ooelufteg_stillstand_grenze :
     ueberpruefungNoetig ⟨2026, 6, 1⟩ ⟨false, false⟩ (.wiederinbetriebnahme ⟨2025, 6, 1⟩) = some .nein ∧
     ueberpruefungNoetig ⟨2026, 6, 2⟩ ⟨false, false⟩ (.wiederinbetriebnahme ⟨2025, 6, 1⟩) = some .ja ∧
     ueberpruefungNoetig ⟨2026, 6, 1⟩ ⟨true, false⟩ (.wiederinbetriebnahme ⟨2023, 6, 1⟩) = some .nein ∧

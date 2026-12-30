@@ -137,12 +137,12 @@ inductive Vorlage where
 
 /-- § 29a Abs 7: Der Prüfbericht ist der Landesregierung binnen vier Wochen nach der Berichterstellung vorzulegen, außer die Ergebnisse müssen schon in der Datenbank stehen (letzter Satz). Außerhalb der geprüften Fassung (vor dem 1. Mai 2026 und ab dem 1. Mai 2032, wo Abs 7 nach Art II Abs 5 der Novelle entfällt) `nichtGeprueft`. -/
 def vorlageRechtzeitig (bericht vorlage : Datum) (inDatenbank : Bool) : Vorlage :=
-  if Datum.lt bericht fassungAb ∨ Datum.le fassungBis bericht then .nichtGeprueft
+  if Datum.lt bericht fassungAb ∨ Datum.le fassungBis bericht ∨ Datum.lt vorlage ⟨2000, 1, 1⟩ then .nichtGeprueft
   else if inDatenbank then .keinePflicht
   else .rechtzeitig ((endeMitOderOhne (Datum.plusTage bericht 28)).rechtzeitig vorlage.toTag)
 
 /-- § 29a Abs 7: Bericht am 1. 6. 2026 (Montag): am 29. 6. 2026 noch rechtzeitig, am 30. nicht. -/
-theorem vorlage_grenze :
+theorem ooelufteg_vorlage_grenze :
     vorlageRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 29⟩ false = .rechtzeitig .ja ∧
     vorlageRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ false = .rechtzeitig .nein ∧
     vorlageRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ true = .keinePflicht ∧

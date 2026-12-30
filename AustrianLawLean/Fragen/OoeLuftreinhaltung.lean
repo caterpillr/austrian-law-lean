@@ -34,7 +34,7 @@ theorem frage_schweigen :
 
 /-- **Frage:** Sie haben in Oberösterreich eine Bewilligung für eine Gasanlage und noch nicht zu bauen begonnen. Die Bewilligung wurde am 15. März 2024 rechtskräftig. Ist sie am 16. März 2027 erloschen, wenn Sie keine Verlängerung beantragt haben?
     **Antwort:** Ja. Mit der Errichtung muss binnen drei Jahren nach der Rechtskraft begonnen werden (§ 20 Abs 1 Z 1 Oö. LuftEG 2002). -/
-theorem frage_erloschen :
+theorem frage_ooeluftreinhaltung_erloschen :
     AustrianLawLean.OoeLuftEG.Verfahren.beginnErloschen ⟨2024, 3, 15⟩ 0 none ⟨2027, 3, 16⟩ none = some .erloschen := by
   decide +kernel
 
@@ -64,7 +64,7 @@ theorem frage_hundert_kw :
 
 /-- **Frage:** Sie heizen in Oberösterreich verbotenen Brennstoff. Kann die Behörde den Brennstoff für verfallen erklären?
     **Antwort:** Ja. Bei einer Übertretung nach § 47 Abs 2 Z 1, 2 oder 4 kann der Verfall ausgesprochen werden (§ 47 Abs 4 Oö. LuftEG 2002). -/
-theorem frage_verfall :
+theorem frage_ooeluftreinhaltung_verfall :
     AustrianLawLean.OoeLuftEG.Strafen.verfallMoeglich ⟨2026, 12, 30⟩ .brennstoffVerbot47Z2 true = some true := by
   decide
 

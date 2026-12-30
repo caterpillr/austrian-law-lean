@@ -22,7 +22,7 @@ Am 30. Dezember 2026 abgefragt mit `ris.py judikatur` (‚LuftREnTG OÖ 2002‘ 
 
 ## Befunde
 
-* **Acht Wochen sind die Obergrenze, keine feste Frist.** Die Frist ist angemessen zu setzen und darf acht Wochen nicht übersteigen; nur wenn bloß ein Austausch der Anlage hilft und die Feuerung höchstens 1 MW hat, bis zu zwei oder fünf Jahre (`frist_grenzen`).
+* **Acht Wochen sind die Obergrenze, keine feste Frist.** Die Frist ist angemessen zu setzen und darf acht Wochen nicht übersteigen; nur wenn bloß ein Austausch der Anlage hilft und die Feuerung höchstens 1 MW hat, bis zu zwei oder fünf Jahre (`ooelufteg_frist_grenzen`).
 * **Die Fünfjahresfrist braucht beide Grenzen.** Emissionsüberschreitung bis 100 % und Verlustüberschreitung bis 20 %; ist eine darüber, bleibt es bei zwei Jahren (`ueber_hundert`).
 
 ## Nicht modelliert
@@ -34,7 +34,7 @@ Am 30. Dezember 2026 abgefragt mit `ris.py judikatur` (‚LuftREnTG OÖ 2002‘ 
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 28 Oö. LuftEG 2002 (Mängelbehebung, Kontrolle, Anzeige) | `frist_grenzen`, `ueber_hundert`
+-- Modultabelle: § 28 Oö. LuftEG 2002 (Mängelbehebung, Kontrolle, Anzeige) | `ooelufteg_frist_grenzen`, `ueber_hundert`
 
 namespace AustrianLawLean.OoeLuftEG.Maengel
 
@@ -43,7 +43,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.GrundverkehrFrist (endeMitOderOhne)
 
 /-- Beginn der geprüften Fassung des § 28. -/
-def fassung28 : Datum := ⟨2018, 9, 1⟩
+def inkraft28 : Datum := ⟨2018, 9, 1⟩
 
 /-- Die höchstzulässige Behebungsfrist. `keine`: bei Gefahr im Verzug ist keine Frist zu setzen. -/
 inductive Hoechstfrist where
@@ -64,7 +64,7 @@ structure Mangel where
 
 /-- § 28 Abs 1 und 1a. Abs 1a spricht davon, dass Emissionsgrenzwerte „und“ Abgasverluste nicht eingehalten werden: Ist nur eines überschritten, ist offen, ob die Verlängerung gilt. `none` vor dem 1. September 2018. -/
 def hoechstfrist (tag : Datum) (m : Mangel) : Option Hoechstfrist :=
-  if Datum.lt tag fassung28 then none
+  if Datum.lt tag inkraft28 then none
   else some (
     if m.gefahrImVerzug then .keine
     else if m.brennstoffW ≤ 1000000 ∧ m.nurAustausch then
@@ -78,7 +78,7 @@ def hoechstfrist (tag : Datum) (m : Mangel) : Option Hoechstfrist :=
 def musterKessel : Mangel := ⟨false, 100000, true, 100, 20⟩
 
 /-- § 28 Abs 1 und 1a: 100 % und 20 % sind noch fünf Jahre („nicht mehr als“); über 1 MW bleibt es bei acht Wochen; Gefahr im Verzug: keine Frist. -/
-theorem frist_grenzen :
+theorem ooelufteg_frist_grenzen :
     hoechstfrist ⟨2026, 12, 30⟩ musterKessel = some (.jahre 5) ∧
     hoechstfrist ⟨2026, 12, 30⟩ { musterKessel with brennstoffW := 1000000 } = some (.jahre 5) ∧
     hoechstfrist ⟨2026, 12, 30⟩ { musterKessel with brennstoffW := 1000001 } = some (.wochen 8) ∧
@@ -98,7 +98,8 @@ example : hoechstfrist ⟨2018, 8, 31⟩ musterKessel = none := by decide
 
 /-- § 28 Abs 1 letzter Satz: Ist die Kontrolle am Tag `kontrolle` rechtzeitig, das heißt innerhalb von vier Wochen nach Ablauf der gesetzten Frist (`fristende` als letzter Tag)? Zwischen dem rechnerischen und dem auf den Werktag verschobenen Ende `offen`. -/
 def kontrolleRechtzeitig (fristende kontrolle : Datum) : Wertung :=
-  if Datum.le kontrolle fristende then .nein
+  if Datum.lt fristende ⟨2000, 1, 1⟩ then .offen
+  else if Datum.le kontrolle fristende then .nein
   else (endeMitOderOhne (Datum.plusTage fristende 28)).rechtzeitig kontrolle.toTag
 
 /-- § 28 Abs 1: Frist bis 1. 7. 2026 (Mittwoch), Kontrolle bis 29. 7. 2026 (Mittwoch) rechtzeitig, danach nicht. -/
@@ -118,7 +119,7 @@ def erdgasunternehmenVerstaendigen (angeschlossen unmittelbareGefahr : Bool) : B
   angeschlossen && unmittelbareGefahr
 
 /-- § 28 Abs 2 und 3: Die Verständigung des Gasunternehmens braucht beides, die Anzeige an die Behörde nur eines. -/
-theorem pflichten_beispiele :
+theorem ooelufteg_pflichten_beispiele :
     anzeigePflicht false false = false ∧ anzeigePflicht true false = true ∧ anzeigePflicht false true = true ∧
     erdgasunternehmenVerstaendigen true false = false ∧ erdgasunternehmenVerstaendigen false true = false ∧
     erdgasunternehmenVerstaendigen true true = true := by

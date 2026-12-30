@@ -72,11 +72,11 @@ def abs3Tat : Tat → Bool
   | _ => false
 
 /-- Inkrafttreten der geprüften Fassung. -/
-def fassung47 : Datum := ⟨2026, 5, 1⟩
+def inkraft47 : Datum := ⟨2026, 5, 1⟩
 
 /-- § 47 Abs 2 und 3: Höchstbetrag der Geldstrafe in Cent. `anlageAb1MW`: die Tat steht im Zusammenhang mit einer Feuerungs- oder sonstigen Gasanlage von mindestens 1 MW Brennstoffwärmeleistung. `none` für Taten vor dem 1. Mai 2026, für Z 23b, wo der Verweis ins Leere geht (siehe `strafbar`), und für die erste verspätete Registrierung. -/
 def hoechststrafeCent (tattag : Datum) (tat : Tat) (anlageAb1MW : Bool) : Option Nat :=
-  if Datum.lt tattag fassung47 then none
+  if Datum.lt tattag inkraft47 then none
   else match tat with
     | .inspektionNichtVeranlasst47Z23b => none
     | .registerNichtEingetragen false => none
@@ -84,7 +84,7 @@ def hoechststrafeCent (tattag : Datum) (tat : Tat) (anlageAb1MW : Bool) : Option
 
 /-- Ist die Tat nach § 47 strafbar (soweit der Tatbestand feststeht)? Z 23b: offen, weil die Strafbestimmung auf § 29 Abs 5 verweist, den es nicht gibt. -/
 def strafbar (tattag : Datum) : Tat → Option Wertung
-  | t => if Datum.lt tattag fassung47 then none else some (match t with
+  | t => if Datum.lt tattag inkraft47 then none else some (match t with
     | .inspektionNichtVeranlasst47Z23b => .offen
     | _ => .ja)
 
@@ -126,7 +126,7 @@ example : hoechststrafeCent ⟨2026, 4, 30⟩ .brennstoffe47Z1 false = none := b
 
 /-- § 47 Abs 4: Verfall von Brennstoffen, Feuerstätten oder wesentlichen Bauteilen ist möglich, wenn die Gegenstände mit einer Übertretung nach Abs 2 Z 1, 2 oder 4 zusammenhängen (Befugnis: „kann“). -/
 def verfallMoeglich (tattag : Datum) (tat : Tat) (gegenstandZusammenhang : Bool) : Option Bool :=
-  if Datum.lt tattag fassung47 then none
+  if Datum.lt tattag inkraft47 then none
   else some (gegenstandZusammenhang && match tat with
     | .brennstoffe47Z1 => true
     | .brennstoffVerbot47Z2 => true
@@ -134,7 +134,7 @@ def verfallMoeglich (tattag : Datum) (tat : Tat) (gegenstandZusammenhang : Bool)
     | _ => false)
 
 /-- § 47 Abs 4: Für die unbewilligte Errichtung gibt es keinen Verfall, für verbotene Brennstoffe schon. -/
-theorem verfall_beispiele :
+theorem ooelufteg_verfall_beispiele :
     verfallMoeglich ⟨2026, 12, 30⟩ .brennstoffVerbot47Z2 true = some true ∧
     verfallMoeglich ⟨2026, 12, 30⟩ .brennstoffe47Z1 true = some true ∧
     verfallMoeglich ⟨2026, 12, 30⟩ .pruefberichtNichtUebermittelt47Z4 true = some true ∧
