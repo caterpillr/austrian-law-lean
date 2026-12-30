@@ -147,7 +147,9 @@ inductive Verbot where
 structure Erzeugnis where
   /-- Tag des Angebots oder Verkaufs. -/
   tag : Datum
-  /-- Das Erzeugnis gehört zu den Erzeugnissen der Verbotsliste, deren Verbot an einem festgelegten Datum wirksam ist (Tatfrage). -/
+  /-- Das Erzeugnis gehört zu den Erzeugnissen der Verbotsliste, deren Verbot an einem festgelegten Datum wirksam ist. Ab dem
+      11. 3. 2024: Steht es erst im neuen Anhang IV und stand es nicht im alten Anhang III, ist die Eingabe `.offen` (ob der Verweis
+      des § 6b so weit reicht, ist nicht entschieden). -/
   inVerbotsliste : Wertung
   /-- Nachweis, dass das Erzeugnis vor dem jeweils festgelegten Datum erstmals in Verkehr gebracht worden ist (`ja` = erbracht). -/
   nachweis : Wertung
@@ -183,6 +185,8 @@ example : verkaufsverbot ⟨⟨2021, 3, 1⟩, .ja, .nein⟩ = .verboten := by de
 example : verkaufsverbot ⟨⟨2021, 3, 1⟩, .ja, .ja⟩ = .nichtVerboten := by decide
 example : verkaufsverbot ⟨⟨2021, 3, 1⟩, .nein, .nein⟩ = .nichtVerboten := by decide
 example : verkaufsverbot ⟨⟨2021, 3, 1⟩, .ja, .offen⟩ = .offen := by decide
+/- Erst im neuen Anhang IV aufgeführt: offen. -/
+example : verkaufsverbot ⟨⟨2026, 3, 1⟩, .offen, .nein⟩ = .offen := by decide
 example : verkaufsverbot ⟨⟨2020, 12, 22⟩, .ja, .nein⟩ = .nichtModelliert := by decide
 example : verkaufsverbot ⟨⟨2020, 12, 23⟩, .ja, .nein⟩ = .verboten := by decide
 
