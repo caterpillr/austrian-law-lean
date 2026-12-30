@@ -14,6 +14,7 @@ Vorbild sind die öffentlichen Korrekturlisten von `lean-canadian-law` und `lean
 
 | Datum | Modul / Norm | Vorher | Nachher | Quelle / Commit |
 | --- | --- | --- | --- | --- |
+| 30. 12. 2026 | `NOeVKG.Karenzurlaub.meldungNachMutter` (§ 6 Abs 3 NÖ VKUG) | Meldung nach dem Ende des Beschäftigungsverbotes immer verspätet, auch am Montag nach einem Sonntag. | Am freien Tag danach bis zum nächsten Werktag offen, wie bei der Mutter (§ 15a Abs 3 NÖ MSchLG). | § 6 Abs 3 NÖ VKUG; `reviews/2026-12-30-pr-1586-fixes.md` |
 | 30. 12. 2026 | `BAO.Uebergang323.automatenregelGilt`, `BAO.AufzeichnungenUndKasse.erstmalig`, `Fragen.SteuerbescheidAufheben.frage_automaten_2029` (§ 323 Abs 45 BAO; Rechtsänderung) | Alte Warenautomaten waren ab 1. Jänner 2027 aufzeichnungs- und belegpflichtig. | Erst ab 1. Jänner 2029. | BGBl. I Nr. 129/2026; `reviews/2026-12-30-novellen-dez26-n4.md` |
 | 30. 12. 2026 | `AbgEO.Vollstreckbarkeit.verweisLitA` (§ 227 Abs 4 lit a BAO; Rechtsänderung vor Inkrafttreten) | Ab 2027 verwies die Stelle auf § 99 Abs 3 und damit am § 99 Abs 4 vorbei (als Spannung vermerkt). | Ab 2027 Verweis auf § 99 Abs 4 und § 99b; der Vermerk entfällt. | BGBl. I Nr. 129/2026, Art 13 Z 16, 17; `reviews/2026-12-30-novellen-dez26-n4.md` |
 | 30. 12. 2026 | `BAO.Schenkungsmeldung` (§ 121a Abs 5 BAO, Kopf) | Die neue Fassung wurde mit 2028 angenommen, das Inkrafttreten war nicht geprüft. | Sie gilt ab 1. Jänner 2027. | § 323 Abs 88 BAO; `reviews/2026-12-30-novellen-dez26-n4.md` |

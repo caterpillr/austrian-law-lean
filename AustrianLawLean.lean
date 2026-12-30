@@ -537,6 +537,7 @@ import AustrianLawLean.Altersgrenzen.ASVG18
 import AustrianLawLean.Altersgrenzen.ASVG22
 import AustrianLawLean.Altersgrenzen.BaeckAG
 import AustrianLawLean.Altersgrenzen.BgldJagdG
+import AustrianLawLean.Altersgrenzen.BgldJFG
 import AustrianLawLean.Altersgrenzen.EStG
 import AustrianLawLean.Altersgrenzen.NOeSportG
 import AustrianLawLean.Altersgrenzen.SanG
@@ -1298,6 +1299,7 @@ import AustrianLawLean.BgldJagdG.Verbote
 import AustrianLawLean.BgldJagdG.Versteigerung
 import AustrianLawLean.BgldJagdG.Wildfolge
 import AustrianLawLean.BgldJagdG.Wildschaden
+import AustrianLawLean.BgldJFG.Gesetz
 import AustrianLawLean.BgldJSchG.Querschnitt
 import AustrianLawLean.BgldKBBG.Besuchspflicht
 import AustrianLawLean.BgldKBBG.Betrieb
@@ -2559,6 +2561,7 @@ import AustrianLawLean.Fragen.FahrschuleUndUeben
 import AustrianLawLean.Fragen.FairesVerfahren
 import AustrianLawLean.Fragen.Familie
 import AustrianLawLean.Fragen.FamilieJugendLand
+import AustrianLawLean.Fragen.FamilieJugendRest
 import AustrianLawLean.Fragen.FamilienbeihilfeAnspruch
 import AustrianLawLean.Fragen.FamilienbeihilfeAntrag
 import AustrianLawLean.Fragen.FamilienbeihilfeVerlaengerung
@@ -2934,6 +2937,7 @@ import AustrianLawLean.Fragen.NationalratAnfragen
 import AustrianLawLean.Fragen.NationalratswahlBehoerden
 import AustrianLawLean.Fragen.NationalratswahlVorgang
 import AustrianLawLean.Fragen.Naturabgaben
+import AustrianLawLean.Fragen.NoeElternkarenz
 import AustrianLawLean.Fragen.NOeLandesbedienstete
 import AustrianLawLean.Fragen.NOeSportG
 import AustrianLawLean.Fragen.NoeVaterKarenzurlaub
@@ -4786,6 +4790,7 @@ import AustrianLawLean.Meldepflichten.VbgSFG
 import AustrianLawLean.Meldepflichten.VlbgPflSchG
 import AustrianLawLean.Meldepflichten.VOEG
 import AustrianLawLean.Meldepflichten.WHLKG
+import AustrianLawLean.Meldepflichten.WrTBG
 import AustrianLawLean.MilStG.Strafrahmen
 import AustrianLawLean.MinBestG.Ergaenzungssteuer
 import AustrianLawLean.MinStG.Agrardiesel
@@ -5051,7 +5056,10 @@ import AustrianLawLean.NOeMSchG.Foerderung
 import AustrianLawLean.NOeMSchG.Foerderung2027
 import AustrianLawLean.NOeMSchG.Schulgeld
 import AustrianLawLean.NOeMSchG.Statut
+import AustrianLawLean.NoeMSchLG.Arbeitszeit
+import AustrianLawLean.NoeMSchLG.Karenz
 import AustrianLawLean.NoeMSchLG.Mutterschutz
+import AustrianLawLean.NoeMSchLG.Teilzeit
 import AustrianLawLean.NOeNSchG.Draussen
 import AustrianLawLean.NOeOeffnV.Ergaenzung
 import AustrianLawLean.NOeOeffnV.Offenhaltezeiten
@@ -5090,6 +5098,7 @@ import AustrianLawLean.NOeVAG.Betrieb
 import AustrianLawLean.NOeVAG.Geltung
 import AustrianLawLean.NOeVAG.Verfahren
 import AustrianLawLean.NOeVKG.Karenzurlaub
+import AustrianLawLean.NOeVKG.Teilzeit
 import AustrianLawLean.NOeWettG.Strafen
 import AustrianLawLean.NOeWettG.Wettschutz
 import AustrianLawLean.NOeWettG.Wettterminalabgabe
@@ -7105,6 +7114,7 @@ import AustrianLawLean.VbgCampG.Bewilligung
 import AustrianLawLean.VbgCampG.Errichtung
 import AustrianLawLean.VbgCampG.Strafen
 import AustrianLawLean.VbgCampG.Verfahren
+import AustrianLawLean.VbgFFG.Gesetz
 import AustrianLawLean.VbgFischG.Aufseher
 import AustrianLawLean.VbgFischG.Aufsicht
 import AustrianLawLean.VbgFischG.Bewirtschaftung
@@ -7690,6 +7700,7 @@ import AustrianLawLean.WrTanzG.Anerkennung
 import AustrianLawLean.WrTanzG.Betrieb
 import AustrianLawLean.WrTanzG.Bewilligung
 import AustrianLawLean.WrTanzG.Erloeschen
+import AustrianLawLean.WrTBG.Gesetz
 import AustrianLawLean.WrTHG.Hundefuehrschein
 import AustrianLawLean.WrTHG.HundefuehrscheinFristen
 import AustrianLawLean.WrTHG.Leinenpflicht
