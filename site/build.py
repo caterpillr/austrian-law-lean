@@ -2014,6 +2014,7 @@ FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "NoeElternkarenz": 2,  # AustrianLawLean/Fragen/NoeElternkarenz.lean (NÖ MSchLG, NÖ VKUG 2000)
     "FamilieJugendRest": 2,  # AustrianLawLean/Fragen/FamilieJugendRest.lean (Wien, Burgenland, Vorarlberg)
+    "SaatgutDuenger": 5,  # AustrianLawLean/Fragen/SaatgutDuenger.lean (Sortenzulassung, Strafen, Düngemittelzulassung, Meldung)
     "MesswesenTechnikRest": 6,  # AustrianLawLean/Fragen/MesswesenTechnikRest.lean (Akkreditierung, Normung, Beschuß)
     "StiftungenLaender": 3,  # AustrianLawLean/Fragen/StiftungenLaender.lean (Stiftungsfristen Kärnten und Wien, Prüfgrenze)
     "Kultur": 5,  # AustrianLawLean/Fragen/Kultur.lean (Kulturförderung, Archive und Museen: Steiermark, Kärnten)
