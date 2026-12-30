@@ -1336,6 +1336,7 @@ import AustrianLawLean.BierStG.Steuer
 import AustrianLawLean.BierStG.SteuerAllaussagen
 import AustrianLawLean.BierStG.Steuerschuld
 import AustrianLawLean.BierStG.Zwischenerzeugnisse
+import AustrianLawLean.BiozidG.Strafen
 import AustrianLawLean.BKJHG.Mitteilung
 import AustrianLawLean.BKJHG.Verfahren
 import AustrianLawLean.BKUVG.Angehoerige
@@ -2461,6 +2462,7 @@ import AustrianLawLean.Fragen.BgldGemeindebezuege
 import AustrianLawLean.Fragen.Bienen
 import AustrianLawLean.Fragen.BienenWanderung
 import AustrianLawLean.Fragen.Biersteuer
+import AustrianLawLean.Fragen.BiozidG
 import AustrianLawLean.Fragen.BlutEinrichtungen
 import AustrianLawLean.Fragen.BPGGAnspruchsuebergang
 import AustrianLawLean.Fragen.BPraesStimmabgabe
