@@ -22,7 +22,7 @@ geprüft: „frühestens vier Monate“ nach § 35a Abs 5 ist keine Funktion); �
 
 ## Lesarten (nicht im Wortlaut entschieden)
 
-* **Die Fälle des § 23 Abs 2 Z 2 in § 35a Abs 1 und Abs 3.** § 35a Abs 3 nennt „die Fälle des § 23 Abs 2 Z 2“. Gemeint sind die
+* **Die Fälle des § 23 Abs 2 Z 2 in § 35a Abs 1 und Abs 3.** § 35a Abs 3 nennt ‚die Fälle des § 23 Abs 2 Z 2‘. Gemeint sind die
   Kinder, deren Aufnahme nicht abgelehnt werden darf: sprengelfremd, mit lit a oder lit b und ohne Erhöhung der Personalressourcen.
   Das Modell liest den Verweis so (`aufnahmeSprengelfremd`).
 * **Spannung bei Kindern nach lit a oder lit b.** § 23 Abs 2 Z 2 Satz 2 verpflichtet zur Aufnahme; § 35a Abs 1 sagt für dieselben Kinder,
@@ -88,7 +88,7 @@ inductive Aufnahme where
 /-- § 23 Abs 2 Z 2 Satz 2 mit lit a und lit b: ein sprengelfremdes Kind, das einen sonderpädagogischen Förderbedarf hat
 (lit a) oder nach § 49 Abs 1 SchUG vom Besuch ausgeschlossen wurde (lit b), muss aufgenommen werden, wenn die Aufnahme
 keine Erhöhung der zuzuweisenden Personalressourcen (§ 8a Abs 3 dritter Satz SchOG) bewirkt. `litAB` ist die Eingabe
-„fällt unter lit a oder lit b“; `personalErhoeht` ist eine Wertung (ja, nein, offen). -/
+‚fällt unter lit a oder lit b‘; `personalErhoeht` ist eine Wertung (ja, nein, offen). -/
 def aufnahmeSprengelfremd (litAB : Bool) (personalErhoeht : Wertung.Wertung) : Aufnahme :=
   if !litAB then .ablehnbar
   else match personalErhoeht with
@@ -130,7 +130,7 @@ def Untersagungsgruende.gesamt (g : Untersagungsgruende) : Wertung.Wertung :=
 def untersagungGeboten (g : Untersagungsgruende) : Wertung.Wertung := g.gesamt
 
 /-- § 35a Abs 4 Satz 1: die Bewilligung gilt als erteilt, wenn eine Zustimmung nach Abs 1 Z 1 vorliegt und die Bildungsdirektion
-innerhalb der Frist des Abs 5 nicht untersagt. `fristOhneUntersagung` ist die Tatsache „innerhalb der Frist nicht untersagt“
+innerhalb der Frist des Abs 5 nicht untersagt. `fristOhneUntersagung` ist die Tatsache ‚innerhalb der Frist nicht untersagt‘
 (`ja`), die Gegenteil-Tatsache (`nein`) oder offen (etwa bei einer Hemmung, siehe `fristOhneUntersagungMit2020`). Ohne Zustimmung
 `nein`. -/
 def bewilligungFiktiv (zustimmung : Bool) (fristOhneUntersagung : Wertung.Wertung) : Wertung.Wertung :=
