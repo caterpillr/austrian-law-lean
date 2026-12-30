@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Datum
 
 Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Immissionsschutzgesetz – Luft (IG-L, Gesetzesnummer 10011027) § 7 (`NOR40192301`), § 8 (`NOR40192302`), § 10 (`NOR40192304`). Diese Fassung ist die letzte.
 
-**Außer Kraft seit 29. Dezember 2026.** Das Immissionsschutzgesetz – Luft 2027 (IG-L 2027, BGBl. I Nr. 125/2026, kundgemacht am 28. Dezember 2026) ist seit dem Tag nach der Kundmachung in Kraft. Dieses Modul gilt für Sachverhalte bis 28. Dezember 2026; Es bleibt für diese Zeit und für § 55 Abs 4 IG-L 2027 (bestimmte Änderungsverfahren) von Bedeutung. Das neue Recht samt Übergang rechnen `IGL2027.Grenzwerte`, `IGL2027.Plaene`, `IGL2027.Massnahmen`, `IGL2027.Genehmigung`, `IGL2027.Strafen` und `IGL2027.Rechtsschutz` (RIS-Nummer 20013372). Wortlaut laut Kundmachung:
+**Außer Kraft seit 29. Dezember 2026.** Das Immissionsschutzgesetz – Luft 2027 (IG-L 2027, BGBl. I Nr. 125/2026, kundgemacht am 28. Dezember 2026) ist seit dem Tag nach der Kundmachung in Kraft. Dieses Modul gilt für Sachverhalte bis 28. Dezember 2026 und bleibt für diese Zeit von Bedeutung. Das neue Recht samt Übergang rechnen `IGL2027.Grenzwerte`, `IGL2027.Plaene`, `IGL2027.Massnahmen`, `IGL2027.Genehmigung`, `IGL2027.Strafen` und `IGL2027.Rechtsschutz` (RIS-Nummer 20013372). Wortlaut laut Kundmachung:
 * **§ 54 Abs 1 IG-L 2027:** *Dieses Bundesgesetz tritt mit dem der Kundmachung folgenden Tag in Kraft.* **Abs 2 Z 1:** außer Kraft treten *Art. I und Art. VII des Bundesgesetzes […] (Immissionsschutzgesetz – Luft, IG-L), BGBl. I Nr. 115/1997, in der Fassung BGBl. I Nr. 73/2018, unbeschadet § 55 Abs. 4*.
 * Geltung als Datum: `IGL.Grenzwerte.altesRechtGilt`.
 

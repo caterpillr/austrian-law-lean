@@ -1241,6 +1241,7 @@ import AustrianLawLean.Betraege.EKHG
 import AustrianLawLean.Betraege.EStG
 import AustrianLawLean.Betraege.EUVollstrAHG
 import AustrianLawLean.Betraege.GebAG
+import AustrianLawLean.Betraege.IGL2027
 import AustrianLawLean.Betraege.IngG
 import AustrianLawLean.Betraege.KoGeV
 import AustrianLawLean.Betraege.KtnWBHG
@@ -4057,6 +4058,7 @@ import AustrianLawLean.IGL.Verfahren
 import AustrianLawLean.IGL2027.Genehmigung
 import AustrianLawLean.IGL2027.Grenzwerte
 import AustrianLawLean.IGL2027.Massnahmen
+import AustrianLawLean.IGL2027.Messstellen
 import AustrianLawLean.IGL2027.Plaene
 import AustrianLawLean.IGL2027.Rechtsschutz
 import AustrianLawLean.IGL2027.Strafen

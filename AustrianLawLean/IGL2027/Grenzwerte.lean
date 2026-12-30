@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # IG-L 2027: Grenzwerte, Ozon, Exposition, Alarm- und Informationsschwellen (§§ 3, 36, 37, 38, Anlagen 1 bis 5 und 7)
 
-Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0. Immissionsschutzgesetz – Luft 2027 (IG-L 2027, BGBl. I Nr. 125/2026, Gesetzesnummer `20013372`): § 3 (`NOR40283347`), § 36 (`NOR40283380`), § 37 (`NOR40283381`), § 38 (`NOR40283382`), Anl. 1 (`NOR40283400`), Anl. 2 (`NOR40283401`), Anl. 3 (`NOR40283402`), Anl. 4 (`NOR40283403`), Anl. 5 (`NOR40283404`), Anl. 7 (`NOR40283406`). Kundgemacht am 28. Dezember 2026, in Kraft seit 29. Dezember 2026 (§ 54 Abs 1).
+Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0. Immissionsschutzgesetz – Luft 2027 (IG-L 2027, BGBl. I Nr. 125/2026, Gesetzesnummer `20013372`): § 3 (`NOR40283347`), § 5 Abs 1 (`NOR40283349`), § 36 (`NOR40283380`), § 37 (`NOR40283381`), § 38 (`NOR40283382`), Anl. 1 (`NOR40283400`), Anl. 2 (`NOR40283401`), Anl. 3 (`NOR40283402`), Anl. 4 (`NOR40283403`), Anl. 5 (`NOR40283404`), Anl. 7 (`NOR40283406`). Kundgemacht am 28. Dezember 2026, in Kraft seit 29. Dezember 2026 (§ 54 Abs 1).
 
 Geltung: seit 29. Dezember 2026. Die Tabelle 1.2 ist bis zum 1. Jänner 2030 zu erreichen, die Verpflichtungen der Anlage 3 gelten ab 2030. Für Tage davor gilt das alte IG-L (`IGL.Grenzwerte.altesRechtGilt`).
 
@@ -38,7 +38,8 @@ Das Gesetz ist seit 29. Dezember 2026 in Kraft. Zu seinen Grenzwerten, Schwellen
 **Modell:** `IGL2027.Grenzwerte.no2Jahresmittel` sagt bis 30 `nein`, über 35 `ja`, dazwischen `offen`. Ab 2030 ist die Marge ohne Bedeutung, weil der Wert von 20 der Tabelle 1.2 strenger ist.
 
 **Weitere Wortlautfragen:**
-* Nach dem 1. Jänner 2030 nennt Anlage 1 beide Tabellen. Beim Schwefeldioxid-Tagesmittel erlaubt Tabelle 1.2 an 18 Tagen über 50 µg/m³, Tabelle 1.1 keinen Tag über 120 µg/m³. Das Modell wendet ab 2030 beide an (Lesart: Ein erreichter Grenzwert darf nach § 2 Abs 10 nicht mehr überschritten werden); Gegenlesart: Tabelle 1.2 ersetzt 1.1.
+* Nach dem 1. Jänner 2030 nennt Anlage 1 beide Tabellen. Beim Schwefeldioxid-Tagesmittel erlaubt Tabelle 1.2 an 18 Tagen über 50 µg/m³, Tabelle 1.1 keinen Tag über 120 µg/m³. Ob beide gelten (ein erreichter Grenzwert darf nach § 2 Abs 10 nicht mehr überschritten werden) oder 1.2 die Tabelle 1.1 ersetzt, sagt der Text nicht; verletzt ein Wert nur 1.1, gibt das Modell `offen`.
+* Während einer Fristerstreckung nach § 5 sagt das Gesetz nicht, was an die Stelle des Wertes der Tabelle 1.2 tritt; verletzt ein Wert nur diesen, gibt das Modell `offen`.
 * Anlage 4 verlangt für Ozon drei aufeinanderfolgende Stunden nur ‚für die Zwecke der Durchführung von § 37‘; ob das auch für § 38 gilt, sagt der Text nicht.
 * § 2 Abs 9 zählt auch die Verpflichtungen zur Verringerung der Exposition zu den Luftqualitätsnormen. Wie die Rundungsregel der Anlage 7 auf einen errechneten AEI-Höchstwert anzuwenden ist, sagt der Text nicht; das Modell vergleicht die Zahlen ungerundet.
 
@@ -48,15 +49,15 @@ Das Gesetz ist seit 29. Dezember 2026 in Kraft. Zu seinen Grenzwerten, Schwellen
 * **Die Alarmschwelle verlangt Dauer (`igl27_alarm_dauer`):** bei Schwefel- und Stickstoffdioxid drei aufeinanderfolgende Stunden, bei Feinstaub drei aufeinanderfolgende Tage; die Informationsschwelle schon einen Wert. Wer eine Alarmschwelle überschreitet, hat auch die Informationsschwelle überschritten (`igl27_alarm_impliziert_information`).
 * **Ab 2030 zählt beim Stickstoffdioxid-Jahresmittel der Wert 20 (`igl27_no2_jahresmittel`).**
 
-**Annahmen:** (1) Messwerte sind Eingaben in der Einheit der letzten Stelle des Grenzwerts, um eine Stelle genauere in Zehnteln dieser Einheit. (2) Die Zahl der Überschreitungen je Kalenderjahr wird je Tabelle als Eingabe gezählt, weil die Schwellen verschieden sind. (3) Bei den Ozonzielwerten liefert der Aufrufer die Werte der letzten aufeinanderfolgenden gültigen Jahre; bis 2029 gilt die Zahl 25 (‚bis zum 1. Januar 2030‘, Lesart: nach dem letzten Jahr des Mittels). (4) Für die Jahre 2030 bis 2032 darf beim Referenz-AEI das Jahr 2020 ausgenommen werden; der Referenzwert ist Eingabe in Zehntel µg/m³. (5) Die Alarmschwellen werden in ganzen µg/m³ nach `IGL.Grenzwerte.ueberschreitet` verglichen (Anlage 7 lit a gilt für Luftqualitätsnormen, § 2 Abs 9).
+**Annahmen:** (1) Messwerte sind Eingaben in der Einheit der letzten Stelle des Grenzwerts, um eine Stelle genauere in Zehnteln dieser Einheit. (2) Die Zahl der Überschreitungen je Kalenderjahr wird je Tabelle als Eingabe gezählt, weil die Schwellen verschieden sind. (3) Bei den Ozonzielwerten liefert der Aufrufer die Werte der letzten aufeinanderfolgenden gültigen Jahre; bis 2029 gilt die Zahl 25 (‚bis zum 1. Januar 2030‘, Lesart: nach dem letzten Jahr des Mittels). (4) Für die Jahre 2030 bis 2032 darf beim Referenz-AEI das Jahr 2020 ausgenommen werden; der Referenzwert ist Eingabe in Zehntel µg/m³. (5) Die Werte zu den Alarm- und Informationsschwellen sind ganze µg/m³ und überschreiten erst, wenn sie größer als die Schwelle sind; die Rundungsregel für genauere Messwerte wird dort nicht angewendet. (6) Ob eine Fristerstreckung nach § 5 gewährt ist und das Jahr umfasst, ist Eingabe.
 
 ## Mutationstest
 
-Geprüft am 30. Dezember 2026 mit `tools/mutiere.py`: 350 gültige Mutanten, 343 getötet, 7 überlebt, alle ohne Wirkung: an den Stufengrenzen des AEI (10,0 und 20,0 µg/m³) liefern beide Zweige denselben Wert, und jeder Kennwert der Tabelle 1.1 steht auch in Tabelle 1.2. `messwertUeber`, `kritischUeber` und `igl27_gleich_keine_ueberschreitung` haben keinen gültigen Mutanten (sie reichen an `IGL.Grenzwerte.ueberschreitet` durch).
+Geprüft am 30. Dezember 2026 mit `tools/mutiere.py`: 412 gültige Mutanten, 403 getötet, 9 überlebt, alle ohne Wirkung: an den Stufengrenzen des AEI (10,0, 12,0 und 20,0 µg/m³) liefern beide Zweige denselben Wert, und jeder Kennwert der Tabelle 1.1 steht auch in Tabelle 1.2. `messwertUeber`, `kritischUeber` und `igl27_gleich_keine_ueberschreitung` haben keinen gültigen Mutanten (sie reichen an `IGL.Grenzwerte.ueberschreitet` durch).
 
 ## Nicht modelliert
 
-* Die Beurteilungsschwellen der Anlage 6: Sie bestimmen nur, mit welchem Verfahren gemessen wird (Verordnung nach § 6). Die Berechnung des AEI selbst und der Abzug natürlicher Quellen (Anlage 3 Punkt 1), die langfristigen Ozonziele bis 2050 (Anlage 2 Punkt 3), die Mittelungsregeln der Anlage 7 lit b und c (Messtechnik), die §§ 1, 2 (Ziele, Begriffe), 4 und 5 (Pflichten der Behörden, Fristerstreckung bei der Kommission), 6 bis 9, 14, 15, 39, 40, 42 (Messnetz, Daten, Berichte), 36 Abs 2 bis 4, 37 Abs 5 bis 8, 38 Abs 2 und 3 (Inhalt, Verfahren, Information).
+* Die Beurteilungsschwellen der Anlage 6: Sie bestimmen nur, mit welchem Verfahren gemessen wird (Verordnung nach § 6). Die Berechnung des AEI selbst und der Abzug natürlicher Quellen (Anlage 3 Punkt 1), die langfristigen Ozonziele bis 2050 (Anlage 2 Punkt 3), die Mittelungsregeln der Anlage 7 lit b und c (Messtechnik), die §§ 1, 2 (Ziele, Begriffe), 4 (Pflichten der Behörden), das Verfahren der Fristerstreckung nach § 5 (nur die gewährte Erstreckung ist Eingabe), 6 bis 9, 14, 15, 39, 40, 42 (Messnetz, Daten, Berichte), 36 Abs 2 bis 4, 37 Abs 5 bis 8, 38 Abs 2 und 3 (Inhalt, Verfahren, Information).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -142,25 +143,72 @@ def tabelle12 : Kennwert → Option Grenzwert
 @key anl7/lita/satz2 -/
 def messwertUeber (w : Grenzwert) (m : Nat) (gen : Genauigkeit) : Bool := ueberschreitet w.zahl m gen
 
-/-- Ist im Kalenderjahr `jahr` ein Grenzwert der Anlage 1 überschritten? `ueber11` und `ueber12` sind die Zahlen der Überschreitungen der Werte der jeweiligen Tabelle im Jahr (bei Jahresmittelwerten 0 oder 1). `none`: In diesem Jahr gilt für den Kennwert kein Wert (vor 2027 gilt das alte IG-L, vor 2030 gilt nur Tabelle 1.1), oder es ist der Stickstoffdioxid-Jahresmittelwert, den `no2Jahresmittel` beurteilt. -/
-def jahrUeberschritten (jahr : Nat) (kw : Kennwert) (ueber11 ueber12 : Nat) : Option Bool :=
-  if jahr < 2027 || kw = .no2Jmw then none
+/-- Die Kennwerte, die einen Jahresmittelwert meinen: Die Zahl der Überschreitungen ist dort 0 oder 1. -/
+def istJahresmittel : Kennwert → Bool
+  | .so2Jmw => true
+  | .no2Jmw => true
+  | .pm10Jmw => true
+  | .pm25Jmw => true
+  | .bleiJmw => true
+  | .benzolJmw => true
+  | .arsenJmw => true
+  | .cadmiumJmw => true
+  | .nickelJmw => true
+  | .bapJmw => true
+  | _ => false
+
+/-- § 5 Abs 1: Für PM 2,5, PM 10, Stickstoffdioxid, Benzol und Benzo(a)pyren der Tabelle 1.2 kann die Frist auf Antrag erstreckt werden. -/
+def erstreckbar : Kennwert → Bool
+  | .pm25Tmw => true
+  | .pm25Jmw => true
+  | .pm10Tmw => true
+  | .pm10Jmw => true
+  | .no2Mw1 => true
+  | .no2Tmw => true
+  | .no2Jmw => true
+  | .benzolJmw => true
+  | .bapJmw => true
+  | _ => false
+
+/-- Sind die Zahlen möglich? Ein Jahresmittel überschreitet höchstens einmal im Jahr. Wo beide Tabellen einen Wert nennen, ist der der Tabelle 1.2 nie höher: Jede Überschreitung des Wertes aus 1.1 ist auch eine des Wertes aus 1.2 (`ueber11 ≤ ueber12`). -/
+def eingabenMoeglich (kw : Kennwert) (ueber11 ueber12 : Nat) : Bool :=
+  (!istJahresmittel kw || (decide (ueber11 ≤ 1) && decide (ueber12 ≤ 1))) &&
+    (!((tabelle11 kw).isSome && (tabelle12 kw).isSome) || decide (ueber11 ≤ ueber12))
+
+/-- Ist im Kalenderjahr `jahr` ein Grenzwert der Anlage 1 überschritten? `ueber11` und `ueber12` sind die Zahlen der Überschreitungen der Werte der jeweiligen Tabelle im Jahr (bei Jahresmittelwerten 0 oder 1). `fristErstreckt`: Die Europäische Kommission hat für Schadstoff und Gebiet eine Fristerstreckung gewährt, die das Jahr umfasst (§ 5).
+
+Ab 2030 ist das Ergebnis `offen`, wenn nur der Wert der Tabelle 1.1 verletzt ist (die Lesarten ‚beide Tabellen‘ und ‚1.2 ersetzt 1.1‘ gehen auseinander) oder wenn die Frist erstreckt ist und nur der Wert der Tabelle 1.2 verletzt ist.
+
+`none`: unmögliche Zahlen (`eingabenMoeglich`); für den Kennwert gilt in diesem Jahr kein Wert; Jahre vor 2027 (vom 29. bis 31. Dezember 2026 gilt schon das neue Gesetz, ein Jahreswert 2026 wird hier nicht beurteilt); oder es ist der Stickstoffdioxid-Jahresmittelwert, den `no2Jahresmittel` beurteilt.
+
+@key p5/abs1 -/
+def jahrUeberschritten (jahr : Nat) (kw : Kennwert) (ueber11 ueber12 : Nat) (fristErstreckt : Bool) : Option Wertung :=
+  if jahr < 2027 || kw = .no2Jmw || !eingabenMoeglich kw ueber11 ueber12 then none
   else
     let a := (tabelle11 kw).map fun w => decide (w.zulaessig < ueber11)
-    if jahr < 2030 then a
+    if jahr < 2030 then a.map Wertung.ofBool
     else
+      let erstreckt := fristErstreckt && erstreckbar kw
+      let nur12 : Wertung := if erstreckt then .offen else .ja
       match a, (tabelle12 kw).map fun w => decide (w.zulaessig < ueber12) with
-      | some x, some y => some (x || y)
-      | some x, none => some x
-      | none, y => y
+      | some true, some true => some .ja
+      | some true, some false => some .offen
+      | some false, some true => some nur12
+      | some false, some false => some .nein
+      | some x, none => some (Wertung.ofBool x)
+      | none, some true => some nur12
+      | none, some false => some .nein
+      | none, none => none
 
-/-- Der Jahresmittelwert von Stickstoffdioxid in µg/m³: In den Jahren 2027 bis 2029 ist bei mehr als 30 und höchstens 35 µg/m³ offen, ob die Toleranzmarge die Überschreitung ausschließt; ab 2030 gilt der strengere Wert 20 der Tabelle 1.2.
+/-- Der Jahresmittelwert von Stickstoffdioxid in µg/m³: In den Jahren 2027 bis 2029 ist bei mehr als 30 und höchstens 35 µg/m³ offen, ob die Toleranzmarge die Überschreitung ausschließt; ab 2030 gilt der strengere Wert 20 der Tabelle 1.2. Ist die Frist erstreckt (§ 5), ist ab 2030 bei mehr als 20 und höchstens 35 µg/m³ offen.
 
 @key anl1/s1/satz4 -/
-def no2Jahresmittel (jahr m : Nat) (gen : Genauigkeit) : Option Wertung :=
+def no2Jahresmittel (jahr m : Nat) (gen : Genauigkeit) (fristErstreckt : Bool) : Option Wertung :=
   if jahr < 2027 then none
   else if jahr < 2030 then
     some (if ueberschreitet 35 m gen then .ja else if ueberschreitet 30 m gen then .offen else .nein)
+  else if fristErstreckt then
+    some (if ueberschreitet 35 m gen then .ja else if ueberschreitet 20 m gen then .offen else .nein)
   else some (if ueberschreitet 20 m gen then .ja else .nein)
 
 /-- Anlage 2 Punkt 2 (Zielwert für Ozon zum Schutz der Gesundheit): `tage` sind die Zahlen der Tage mit höchstem MW8 über 120 µg/m³ der letzten ein bis drei Jahre bis `letztesJahr`; eingehalten, wenn der Mittelwert höchstens 25 (bis 2029) bzw. 18 beträgt. `none`: keine oder mehr als drei Jahreswerte, oder vor 2027.
@@ -393,24 +441,48 @@ theorem igl27_tabellen :
     tabelle11 .no2Mw1 = some ⟨200, false, 18⟩ ∧ tabelle12 .no2Mw1 = some ⟨200, false, 3⟩ ∧
     tabelle11 .coTmw = none ∧ tabelle11 .so2Jmw = none := by decide
 
-/-- PM10 im Tagesmittel: 25 Überschreitungen sind 2029 noch zulässig, 26 nicht; ab 2030 sind es nur 18 (Tabelle 1.2, Zählung über 45 µg/m³). Vor 2027 gilt das alte Gesetz. -/
+/-- PM10 im Tagesmittel: 25 Überschreitungen sind 2029 noch zulässig, 26 nicht; ab 2030 sind es nur 18 (Tabelle 1.2, Zählung über 45 µg/m³). -/
 theorem igl27_jahr_pm10 :
-    jahrUeberschritten 2029 .pm10Tmw 25 40 = some false ∧ jahrUeberschritten 2029 .pm10Tmw 26 0 = some true ∧
-    jahrUeberschritten 2030 .pm10Tmw 0 18 = some false ∧ jahrUeberschritten 2030 .pm10Tmw 0 19 = some true ∧
-    jahrUeberschritten 2027 .pm10Tmw 26 0 = some true ∧ jahrUeberschritten 2026 .pm10Tmw 99 99 = none ∧
-    jahrUeberschritten 2029 .so2Jmw 1 1 = none ∧ jahrUeberschritten 2030 .so2Jmw 0 1 = some true := by decide
+    jahrUeberschritten 2029 .pm10Tmw 25 40 false = some .nein ∧ jahrUeberschritten 2029 .pm10Tmw 26 26 false = some .ja ∧
+    jahrUeberschritten 2030 .pm10Tmw 0 18 false = some .nein ∧ jahrUeberschritten 2030 .pm10Tmw 0 19 false = some .ja ∧
+    jahrUeberschritten 2030 .pm10Tmw 26 26 false = some .ja ∧ jahrUeberschritten 2027 .pm10Tmw 26 26 false = some .ja ∧
+    jahrUeberschritten 2026 .pm10Tmw 99 99 false = none ∧ jahrUeberschritten 2029 .so2Jmw 1 1 false = none ∧
+    jahrUeberschritten 2030 .so2Jmw 0 1 false = some .ja ∧ jahrUeberschritten 2030 .so2Jmw 0 0 false = some .nein := by decide
 
-/-- Lesart ‚beide Tabellen‘: Ein Tag mit mehr als 120 µg/m³ Schwefeldioxid verletzt auch ab 2030 den Wert der Tabelle 1.1, obwohl Tabelle 1.2 achtzehn Tage erlaubt. -/
+/-- Fristerstreckung nach § 5: Ist nur der Wert der Tabelle 1.2 verletzt, ist das Ergebnis offen; beim Wert der Tabelle 1.1 und bei Stoffen ohne Erstreckung ändert sie nichts. -/
+theorem igl27_fristerstreckung :
+    jahrUeberschritten 2030 .pm10Tmw 0 19 true = some .offen ∧ jahrUeberschritten 2030 .pm10Tmw 26 26 true = some .ja ∧
+    jahrUeberschritten 2030 .pm25Tmw 0 19 true = some .offen ∧ jahrUeberschritten 2030 .so2Jmw 0 1 true = some .ja ∧
+    jahrUeberschritten 2029 .pm10Tmw 25 40 true = some .nein ∧ jahrUeberschritten 2030 .pm10Tmw 0 18 true = some .nein ∧
+    no2Jahresmittel 2030 21 .gleich true = some .offen ∧ no2Jahresmittel 2030 36 .gleich true = some .ja ∧
+    no2Jahresmittel 2030 35 .gleich true = some .offen ∧ no2Jahresmittel 2030 20 .gleich true = some .nein := by decide
+
+/-- Unmögliche Zahlen ergeben kein Ergebnis: mehr Tage über dem höheren als über dem niedrigeren Wert, oder ein Jahresmittel mit mehr als einer Überschreitung. -/
+theorem igl27_unmoegliche_eingaben :
+    jahrUeberschritten 2030 .pm10Tmw 26 0 false = none ∧ jahrUeberschritten 2027 .pm10Tmw 26 0 false = none ∧
+    jahrUeberschritten 2030 .pm10Jmw 0 2 false = none ∧ jahrUeberschritten 2029 .pm25Jmw 2 2 false = none ∧
+    jahrUeberschritten 2030 .so2Tmw 1 1 false = some .offen := by decide
+
+/-- Welche Kennwerte Jahresmittel sind und bei welchen die Frist erstreckt werden kann, Wert für Wert. -/
+theorem igl27_jahresmittel_erstreckbar :
+    [Kennwert.so2Jmw, .no2Jmw, .pm10Jmw, .pm25Jmw, .bleiJmw, .benzolJmw, .arsenJmw, .cadmiumJmw, .nickelJmw, .bapJmw].all istJahresmittel = true ∧
+    [Kennwert.so2Mw1, .so2Tmw, .coMw8, .coTmw, .no2Mw1, .no2Tmw, .pm10Tmw, .pm25Tmw].any istJahresmittel = false ∧
+    [Kennwert.pm25Tmw, .pm25Jmw, .pm10Tmw, .pm10Jmw, .no2Mw1, .no2Tmw, .no2Jmw, .benzolJmw, .bapJmw].all erstreckbar = true ∧
+    [Kennwert.so2Mw1, .so2Tmw, .so2Jmw, .coMw8, .coTmw, .bleiJmw, .arsenJmw, .cadmiumJmw, .nickelJmw].any erstreckbar = false ∧
+    eingabenMoeglich .pm25Jmw 1 1 = true ∧ eingabenMoeglich .pm25Jmw 0 1 = true ∧ eingabenMoeglich .pm25Jmw 2 2 = false ∧
+    eingabenMoeglich .pm25Jmw 0 2 = false ∧ eingabenMoeglich .coTmw 1 0 = true := by decide
+
+/-- Nur der Wert der Tabelle 1.1 verletzt (ein Tag mit mehr als 120 µg/m³ Schwefeldioxid, 1.2 erlaubt 18 Tage über 50): ab 2030 offen. -/
 theorem igl27_so2_beide_tabellen :
-    jahrUeberschritten 2030 .so2Tmw 1 1 = some true ∧ jahrUeberschritten 2030 .so2Tmw 0 18 = some false ∧
-    jahrUeberschritten 2029 .so2Tmw 0 40 = some false := by decide
+    jahrUeberschritten 2030 .so2Tmw 1 1 false = some .offen ∧ jahrUeberschritten 2030 .so2Tmw 0 18 false = some .nein ∧
+    jahrUeberschritten 2030 .so2Tmw 1 19 false = some .ja ∧ jahrUeberschritten 2029 .so2Tmw 0 40 false = some .nein := by decide
 
 /-- Stickstoffdioxid-Jahresmittel 30: nein, 31 bis 35: offen, 36: ja (2029); ab 2030: 20 nein, 21 ja. -/
 theorem igl27_no2_jahresmittel :
-    no2Jahresmittel 2029 30 .gleich = some .nein ∧ no2Jahresmittel 2029 31 .gleich = some .offen ∧
-    no2Jahresmittel 2029 35 .gleich = some .offen ∧ no2Jahresmittel 2029 36 .gleich = some .ja ∧
-    no2Jahresmittel 2030 20 .gleich = some .nein ∧ no2Jahresmittel 2030 21 .gleich = some .ja ∧
-    no2Jahresmittel 2027 31 .gleich = some .offen ∧ no2Jahresmittel 2026 99 .gleich = none := by decide
+    no2Jahresmittel 2029 30 .gleich false = some .nein ∧ no2Jahresmittel 2029 31 .gleich false = some .offen ∧
+    no2Jahresmittel 2029 35 .gleich false = some .offen ∧ no2Jahresmittel 2029 36 .gleich false = some .ja ∧
+    no2Jahresmittel 2030 20 .gleich false = some .nein ∧ no2Jahresmittel 2030 21 .gleich false = some .ja ∧
+    no2Jahresmittel 2027 31 .gleich true = some .offen ∧ no2Jahresmittel 2026 99 .gleich false = none := by decide
 
 /-- Ozonzielwert: 25 Tage im Mittel bis 2029, 18 ab 2030; bei nur einem Jahr genügt dieses. -/
 theorem igl27_ozon :
@@ -563,6 +635,10 @@ theorem igl27_notfall :
 
 /-! ## Stellen ohne Rechenregel
 
+@nicht-modelliert p5/abs2: Vorbereitung und Übermittlung des Antrags; die Fristen (31. Jänner 2029 und 2034) binden die Behörden
+@nicht-modelliert p5/abs3: Pflichten der Behörde nach gewährter Erstreckung ohne rechenbares Ergebnis
+@nicht-modelliert p5/abs4: Zuständigkeit bei nur einem Untersuchungsgebiet
+@nicht-modelliert p5/abs5: Mitteilungen an die Europäische Kommission
 @nicht-modelliert p3/abs1: Verweis auf die Anlagen; deren Werte sind hier gerechnet, die Beurteilungsschwellen (Z 5) bestimmen nur das Messverfahren
 @nicht-modelliert p3/abs3: Überwachung der Einhaltung nach der Messnetzverordnung (§ 6)
 @nicht-modelliert p3/abs4: Beurteilung der Indikatoren; die Berechnung ist in `aeiAusJahresmitteln`, die Messstellen sind Messtechnik

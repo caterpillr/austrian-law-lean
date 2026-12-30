@@ -476,7 +476,7 @@
 | [`Alltagsfristen/HEG.lean`](AustrianLawLean/Alltagsfristen/HEG.lean) | Übersichtsseite Fristen: Einkommensänderungen bei Leistungen nach dem HEG binnen zwei Wochen anzeigen (§ 37 HEG) | `heg_anzeige_zwei_wochen` |
 | [`Alltagsfristen/HeimAufG.lean`](AustrianLawLean/Alltagsfristen/HeimAufG.lean) | Übersichtsseite Fristen: Rekurs gegen eine für zulässig erklärte Freiheitsbeschränkung (§ 16 HeimAufG) | `heimaufg_fristen_uebersicht` |
 | [`Alltagsfristen/HeizVSbg.lean`](AustrianLawLean/Alltagsfristen/HeizVSbg.lean) | Übersichtsseite Fristen: Sanierung und erste Überprüfung einer Heizung (§§ 25, 29 Abs 3 Salzburger HeizV 2010) | `heizvsbg_frist_sanierung`, `heizvsbg_frist_erstpruefung` |
-| [`Alltagsfristen/IGL2027.lean`](AustrianLawLean/Alltagsfristen/IGL2027.lean) | Übersichtsseite Fristen: Stellungnahme und Überprüfungsantrag zum Luftqualitätsplan (§§ 21 und 43 IG-L 2027) | `igl27_fristen_uebersicht` |
+| [`Alltagsfristen/IGL2027.lean`](AustrianLawLean/Alltagsfristen/IGL2027.lean) | Übersichtsseite Fristen: Stellungnahmen, Überprüfungsantrag und Messstellen-Vorbringen (§§ 12, 21, 37 und 43 IG-L 2027) | `igl27_fristen_uebersicht` |
 | [`Alltagsfristen/IngG.lean`](AustrianLawLean/Alltagsfristen/IngG.lean) | Übersichtsseite Fristen: Fachgespräch mindestens eine Woche vorher absagen (§ 9 Abs 2 IngG 2017) | `ing_absage_eine_woche` |
 | [`Alltagsfristen/IO.lean`](AustrianLawLean/Alltagsfristen/IO.lean) | Übersichtsseite Fristen: Antrag beim Tilgungsplan (§ 201 Abs 2 IO) | `io_tilgung_dreissig_tage` |
 | [`Alltagsfristen/KBGG.lean`](AustrianLawLean/Alltagsfristen/KBGG.lean) | Übersichtsseite Fristen: Antrag auf Kinderbetreuungsgeld und Partnerschaftsbonus (§§ 4, 5b KBGG) | `kbgg_fristen_uebersicht` |
@@ -1235,6 +1235,7 @@
 | [`Betraege/EStG.lean`](AustrianLawLean/Betraege/EStG.lean) | Übersichtsseite Beträge: Aktivitätsfreibetrag (§ 105a Abs 4 EStG) | `zeileAktivitaetsfreibetrag` |
 | [`Betraege/EUVollstrAHG.lean`](AustrianLawLean/Betraege/EUVollstrAHG.lean) | Übersichtsseite Beträge: Schwelle der Vollstreckungsamtshilfe in der EU (§ 15 Abs 3 EU-VollstrAHG) | `zeileAmtshilfeSchwelle` |
 | [`Betraege/GebAG.lean`](AustrianLawLean/Betraege/GebAG.lean) | Übersichtsseite Beträge: Dolmetschgebühr je halbe Stunde (§ 54 Abs 1 Z 2 GebAG), Gebühr für die elektronische Übermittlung (§ 31 Abs 1a) | `zeileDolmetschen`, `zeileUebermittlung` |
+| [`Betraege/IGL2027.lean`](AustrianLawLean/Betraege/IGL2027.lean) | Übersichtsseite Beträge: Geldstrafe, Organmandat und vorläufige Sicherheit nach IG-L | `zeileIglStrafen` |
 | [`Betraege/IngG.lean`](AustrianLawLean/Betraege/IngG.lean) | Übersichtsseite Beträge: Strafrahmen für das Führen der Bezeichnung Ingenieur ohne Berechtigung (§ 12 IngG 2017) | `zeileIngTitel` |
 | [`Betraege/KoGeV.lean`](AustrianLawLean/Betraege/KoGeV.lean) | Übersichtsseite Beträge: ausgefallene Schlachtung im Großbetrieb (§§ 2 und 5 LMSVG-KoGeV) | `zeileAbsageSchlachtung` |
 | [`Betraege/KtnWBHG.lean`](AustrianLawLean/Betraege/KtnWBHG.lean) | Übersichtsseite Beträge: Wohnbeihilfe Kärnten, Höchstbetrag und Mietzinsgrenze (§ 6 K-WBHG) | `zeileWohnbeihilfeKtnHoechst`, `zeileWohnbeihilfeKtnMietzins` |
@@ -3037,6 +3038,7 @@
 | [`IGL2027/Genehmigung.lean`](AustrianLawLean/IGL2027/Genehmigung.lean) | §§ 32, 33, 34, 55 Abs 4 IG-L 2027 | `igl27_genehmigung`, `igl27_no2_schwelle`, `igl27_gewo_nicht`, `igl27_uebergang_55` |
 | [`IGL2027/Grenzwerte.lean`](AustrianLawLean/IGL2027/Grenzwerte.lean) | §§ 3, 36, 37, 38 und Anlagen 1 bis 5 und 7 IG-L 2027 | `igl27_alarm_impliziert_information`, `igl27_alarm_dauer`, `igl27_no2_jahresmittel`, `igl27_gleich_keine_ueberschreitung`, `igl27_aei_grenzen` |
 | [`IGL2027/Massnahmen.lean`](AustrianLawLean/IGL2027/Massnahmen.lean) | §§ 25, 26, 27, 31, 48, 55 Abs 3 IG-L 2027 | `igl27_elektroauto`, `igl27_versorgungsfahrten`, `igl27_speed_ausnahmen`, `igl27_anlagen_ausnahme` |
+| [`IGL2027/Messstellen.lean`](AustrianLawLean/IGL2027/Messstellen.lean) | §§ 10, 11, 12 IG-L 2027 | `igl27_vorbringen`, `igl27_haftung`, `igl27_bescheid`, `igl27_inanspruchnahme` |
 | [`IGL2027/Plaene.lean`](AustrianLawLean/IGL2027/Plaene.lean) | §§ 13, 16, 17, 19, 20 Abs 5 und 6, 21, 54, 55 Abs 1 bis 3 und 5 IG-L 2027 | `igl27_plan_fristen`, `igl27_ursache_entfaellt`, `igl27_aufgehobene_verordnungen`, `igl27_lh_verordnung` |
 | [`IGL2027/Rechtsschutz.lean`](AustrianLawLean/IGL2027/Rechtsschutz.lean) | §§ 43, 44 IG-L 2027, § 6 AHG | `igl27_antrag`, `igl27_schadenersatz`, `igl27_verjaehrung`, `igl27_ueberpruefungsfrist` |
 | [`IGL2027/Strafen.lean`](AustrianLawLean/IGL2027/Strafen.lean) | § 45 IG-L 2027, § 22 VStG, VwGH 2007/07/0076 | `igl27_hoechststrafen`, `igl27_kundmachung`, `igl27_organstrafe`, `igl27_vorlaeufige_sicherheit` |

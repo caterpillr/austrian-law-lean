@@ -65,7 +65,7 @@ open IGL2027.Grenzwerte in
 theorem frage_pm10_50_komma_4 :
     (tabelle11 .pm10Tmw).map (fun w => messwertUeber w 504 .eineStelleMehr) = some false ∧
     (tabelle11 .pm10Tmw).map (fun w => messwertUeber w 505 .eineStelleMehr) = some true ∧
-    jahrUeberschritten 2027 .pm10Tmw 25 0 = some false ∧ jahrUeberschritten 2027 .pm10Tmw 26 0 = some true := by
+    jahrUeberschritten 2027 .pm10Tmw 25 25 false = some .nein ∧ jahrUeberschritten 2027 .pm10Tmw 26 26 false = some .ja := by
   decide
 
 end AustrianLawLean.Fragen.Abfall

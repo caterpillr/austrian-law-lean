@@ -36,11 +36,11 @@ Zum neuen Gesetz ist keine Entscheidung ausgewertet. Die Rechtsprechung zur Verj
 * **Schadenersatz nach § 44 gibt es nur für natürliche Personen, deren Gesundheit geschädigt wurde, und nur bei Verstößen gegen die genannten Bestimmungen (`igl27_schadenersatz`).**
 * **Die Verjährung beginnt nicht, solange der Verstoß andauert (`igl27_verjaehrung`).**
 
-**Annahmen:** (1) Die Überprüfungsfrist von acht Wochen läuft ab der Veröffentlichung (Eingabe), 56 Tage; ob ihr Ende nach § 33 AVG oder Art 5 EuFrÜb verschoben wird, bleibt offen. (2) Die übrigen Voraussetzungen des AHG (Kausalität, Rechtswidrigkeit, kein Ausschluss nach § 2) sind, soweit hier nicht Eingabe, mit ‚dem Grunde nach‘ nicht geprüft. (3) Der Tag, an dem der Verstoß endete, und der Tag der Kenntnis sind Eingaben.
+**Annahmen:** (1) ‚Innerhalb der letzten acht Wochen‘ zählt ab der Veröffentlichung (Eingabe); bis zum 56. Tag ist der Antrag rechtzeitig. Ob ein Ende an einem freien Tag nach § 33 AVG oder Art 5 EuFrÜb verschoben wird, ist offen. (2) Die übrigen Voraussetzungen des AHG (Kausalität, Rechtswidrigkeit, kein Ausschluss nach § 2) sind, soweit hier nicht Eingabe, mit ‚dem Grunde nach‘ nicht geprüft. (3) Der Tag, an dem der Verstoß endete, und der Tag der Kenntnis sind Eingaben.
 
 ## Mutationstest
 
-Geprüft am 30. Dezember 2026 mit `tools/mutiere.py`: 47 gültige Mutanten, 43 getötet. Drei überlebende sind ohne Wirkung (in `fristBeginn` und seinem Aufruf zählt der spätere der beiden Tage, das Beispiel `anwohnerin` ist auch mit Arbeitsplatz im Gebiet betroffen); für den vierten (Strafbarkeit) kam der Satz `igl27_verjaehrung_strafbar` dazu.
+Geprüft am 30. Dezember 2026 mit `tools/mutiere.py`: 55 gültige Mutanten, 52 getötet; die drei überlebenden sind ohne Wirkung (in `fristBeginn` und seinem Aufruf zählt der spätere der beiden Tage, das Beispiel `anwohnerin` ist auch mit Arbeitsplatz im Gebiet betroffen).
 
 ## Nicht modelliert
 
@@ -81,7 +81,7 @@ inductive Antrag where
   | probenahmestellen
   deriving DecidableEq, Repr
 
-/-- Die letzte rechtzeitige Antragstellung zur Überprüfung: 56 Tage nach der Veröffentlichung. -/
+/-- Das späteste denkbare Ende der acht Wochen für den Überprüfungsantrag: 56 Tage nach der Veröffentlichung, verschoben nach § 33 AVG oder Art 5 EuFrÜb. Ob eine Verschiebung gilt, sagt § 43 Abs 1 Z 2 (‚innerhalb der letzten acht Wochen‘) nicht; `antragZulaessig` sagt deshalb nach dem 56. Tag `offen`. -/
 def ueberpruefungsfristEnde (veroeffentlicht : Datum) : Ende := endeAvgOderArt5 (Datum.plusTage veroeffentlicht 56)
 
 /-- § 43 Abs 1 bis 3 und 5: Ist der Antrag zulässig? `glaubhaft`: die Betroffenheit ist glaubhaft gemacht; `begruendet`: der Antrag legt begründet dar, was Satz 2 und 3 verlangen. `planVorhanden`: ein Plan nach § 16 oder § 17 wurde schon erstellt (Z 3). `veroeffentlicht`: Veröffentlichung nach § 21 Abs 5 (Z 2).
@@ -105,7 +105,9 @@ def antragZulaessig (a : Antrag) (wer : Antragsteller) (glaubhaft begruendet : W
   | .planErstellen => person
   | .planUeberpruefen =>
     match veroeffentlicht with
-    | some v => person.und (if Datum.lt antragstag v then .nein else (ueberpruefungsfristEnde v).rechtzeitig antragstag.toTag)
+    | some v => person.und (if Datum.lt antragstag v then .nein
+      else if Datum.le antragstag (Datum.plusTage v 56) then .ja
+      else if (ueberpruefungsfristEnde v).rechtzeitig antragstag.toTag = .nein then .nein else .offen)
     | none => .nein
   | .aktualisierenOderMassnahmen => if planVorhanden then person else .nein
   | .aktionsplan => person
@@ -238,15 +240,16 @@ theorem igl27_antrag :
     antragZulaessig .planErstellen anwohnerin .ja .nein false none ⟨2030, 1, 7⟩ = .nein ∧
     antragZulaessig .planErstellen anwohnerin .ja .offen false none ⟨2030, 1, 7⟩ = .offen := by decide
 
-/-- Überprüfung innerhalb von acht Wochen: Veröffentlichung am 2. März 2030, 56. Tag ist Samstag, 27. April: nach beiden Verschiebungsregeln rückt das Ende auf Montag, 29. April (ja), ab 30. April nein; vor der Veröffentlichung und ohne sie nein. -/
+/-- Überprüfung innerhalb von acht Wochen: Veröffentlichung am 2. März 2030, der 56. Tag ist Samstag, 27. April: an diesem Tag ja, am Sonntag und am Montag, 29. April (verschobenes Ende) offen, ab 30. April nein; vor der Veröffentlichung und ohne sie nein. -/
 theorem igl27_ueberpruefungsfrist :
     antragZulaessig .planUeberpruefen anwohnerin .ja .ja true (some ⟨2030, 3, 2⟩) ⟨2030, 4, 27⟩ = .ja ∧
-    antragZulaessig .planUeberpruefen anwohnerin .ja .ja true (some ⟨2030, 3, 2⟩) ⟨2030, 4, 29⟩ = .ja ∧
+    antragZulaessig .planUeberpruefen anwohnerin .ja .ja true (some ⟨2030, 3, 2⟩) ⟨2030, 4, 28⟩ = .offen ∧
+    antragZulaessig .planUeberpruefen anwohnerin .ja .ja true (some ⟨2030, 3, 2⟩) ⟨2030, 4, 29⟩ = .offen ∧
     antragZulaessig .planUeberpruefen anwohnerin .ja .ja true (some ⟨2030, 3, 2⟩) ⟨2030, 4, 30⟩ = .nein ∧
     antragZulaessig .planUeberpruefen anwohnerin .ja .ja true (some ⟨2030, 3, 2⟩) ⟨2030, 3, 1⟩ = .nein ∧
     antragZulaessig .planUeberpruefen anwohnerin .ja .ja true none ⟨2030, 3, 5⟩ = .nein := by decide +kernel
 
-/-- Veröffentlichung am Montag, 4. März 2030: 56 Tage enden am Montag, 29. April; am Veröffentlichungstag selbst ist der Antrag möglich. -/
+/-- Veröffentlichung am Montag, 4. März 2030: 56 Tage enden am Montag, 29. April; am Veröffentlichungstag selbst ist der Antrag möglich, am 57. Tag nicht mehr. -/
 theorem igl27_ueberpruefung_stichtage :
     antragZulaessig .planUeberpruefen anwohnerin .ja .ja true (some ⟨2030, 3, 4⟩) ⟨2030, 3, 4⟩ = .ja ∧
     antragZulaessig .planUeberpruefen anwohnerin .ja .ja true (some ⟨2030, 3, 4⟩) ⟨2030, 4, 29⟩ = .ja ∧
@@ -287,6 +290,10 @@ theorem igl27_dreijahre :
 /-- Die Strafbarkeit des Verstoßes (§ 6 Abs 1 Satz 2 AHG) wird an die Frist weitergegeben: Sie ändert das Ergebnis. -/
 theorem igl27_verjaehrung_strafbar :
     verjaehrungsEnde (some ⟨2030, 1, 1⟩) (some ⟨2032, 3, 15⟩) .ja ≠ verjaehrungsEnde (some ⟨2030, 1, 1⟩) (some ⟨2032, 3, 15⟩) .nein := by decide +kernel
+
+/-- Fällt das Ende auf den Karfreitag 2035, bleibt offen, ob es auf den nächsten Werktag (Dienstag nach Ostern) rückt. -/
+theorem igl27_ende_karfreitag :
+    verjaehrungsEnde (some ⟨2030, 1, 1⟩) (some ⟨2032, 3, 23⟩) .nein = some (.offen (Datum.toTag ⟨2035, 3, 23⟩) (Datum.toTag ⟨2035, 3, 27⟩)) := by decide +kernel
 
 /-! ## Stellen ohne Rechenregel
 

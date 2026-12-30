@@ -170,10 +170,13 @@ def sanierungsfristImBescheid (tag : Datum) (bescheidNenntFrist : Bool) (fristEn
 def aenderungNach81NachSanierung (tag : Datum) (istGenehmigteSanierung : Bool) (nach81Abs1 : Wertung) : Option Wertung :=
   seit fassung79 tag (if istGenehmigteSanierung then .nein else nach81Abs1)
 
-/-- **§ 79 Abs 4 Satz 1:** Bei Anlagen in einem Sanierungsgebiet, die von einer Verordnung nach § 10 IG-L betroffen sind, ist erforderlichenfalls ein Sanierungskonzept aufzutragen.
+/-- **§ 79 Abs 4 Satz 1:** Bei Anlagen in einem Sanierungsgebiet, die von einer Verordnung nach § 10 IG-L betroffen sind, ist erforderlichenfalls ein Sanierungskonzept aufzutragen. Ab 29. Dezember 2026 gibt es das IG-L mit Sanierungsgebieten nicht mehr; ob die Pflicht weiterbesteht, ist offen (§ 50 Abs 2 IG-L 2027), außer die Anlage ist von keiner Verordnung betroffen oder ein Konzept nicht erforderlich.
     * @key 10007517/p79/abs4/satz1 -/
 def sanierungskonzeptNachIgl (tag : Datum) (imSanierungsgebiet vonVerordnungBetroffen : Bool) (erforderlich : Wertung) : Option Wertung :=
-  seit fassung79 tag (Wertung.und (Wertung.ofBool (imSanierungsgebiet && vonVerordnungBetroffen)) erforderlich)
+  seit fassung79 tag
+    (if Datum.le ⟨2026, 12, 29⟩ tag then
+       (if vonVerordnungBetroffen && erforderlich != .nein then .offen else .nein)
+     else Wertung.und (Wertung.ofBool (imSanierungsgebiet && vonVerordnungBetroffen)) erforderlich)
 
 /-- **§ 79 Abs 4 Satz 2:** Die Sanierungsfrist in Monaten ergibt sich aus der Verordnung nach § 10 IG-L oder aus dem Programm nach § 9a IG-L; nennen beide Verschiedenes, bleibt es offen.
     * @key 10007517/p79/abs4/satz2 -/
@@ -390,6 +393,10 @@ theorem grenze_sanierung :
     sanierungskonzeptNachIgl t true false .ja = some .nein ∧
     sanierungskonzeptNachIgl t true true .nein = some .nein ∧
     sanierungskonzeptNachIgl v true true .ja = none ∧
+    sanierungskonzeptNachIgl ⟨2026, 12, 28⟩ false true .ja = some .nein ∧
+    sanierungskonzeptNachIgl ⟨2026, 12, 29⟩ false true .ja = some .offen ∧
+    sanierungskonzeptNachIgl ⟨2027, 3, 1⟩ true false .ja = some .nein ∧
+    sanierungskonzeptNachIgl ⟨2027, 3, 1⟩ true true .nein = some .nein ∧
     iglSanierungsfrist t (some 3) (some 3) = some (some 3) ∧
     iglSanierungsfrist t (some 3) (some 4) = some none ∧
     iglSanierungsfrist t (some 3) none = some (some 3) ∧

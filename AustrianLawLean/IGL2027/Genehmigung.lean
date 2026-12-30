@@ -26,6 +26,7 @@ Zum neuen Gesetz ist keine Entscheidung ausgewertet. Die Rechtsprechung zu § 20
 
 **Offene Wortlautfragen:**
 * § 32 Abs 3 nennt ‚den um 10 µg/m³ erhöhten Jahresmittelwert gemäß Anlage 1‘ für Stickstoffdioxid. Anlage 1 hat zwei Werte: 30 (Tabelle 1.1) und 20 (Tabelle 1.2, erst bis 2030 zu erreichen). Das Modell liest bis 2029 die Tabelle 1.1 als geltend; zwischen 30 und 40 µg/m³ (2029: 25 und 35) ist offen. Ab 2030 gilt der Wert 20.
+* Ist eine Fristerstreckung nach § 5 gewährt, sagt der Text nicht, welcher Wert für § 32 Abs 3 an die Stelle des Wertes der Tabelle 1.2 tritt; verletzt ein Wert nur diesen, gibt das Modell `offen`.
 * Zum Tagesmittelwert für PM10 nennt Abs 3 bis 2029 nur die Zahl der Überschreitungen (35), nicht die Höhe; das Modell zählt die Tage über 50 µg/m³ (Tabelle 1.1) und gibt `offen`, wenn erst die Tage über 45 µg/m³ (Tabelle 1.2) 35 übersteigen.
 
 ## Befunde
@@ -38,7 +39,7 @@ Zum neuen Gesetz ist keine Entscheidung ausgewertet. Die Rechtsprechung zu § 20
 
 ## Mutationstest
 
-Geprüft am 30. Dezember 2026 mit `tools/mutiere.py`: 134 gültige Mutanten, alle getötet.
+Geprüft am 30. Dezember 2026 mit `tools/mutiere.py`: 147 gültige Mutanten, alle getötet.
 
 ## Nicht modelliert
 
@@ -54,22 +55,24 @@ namespace AustrianLawLean.IGL2027.Genehmigung
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- § 32 Abs 3 zum Stickstoffdioxid-Jahresmittelwert (µg/m³): Ist der für die Genehmigung maßgebliche Wert überschritten? `none` vor dem 29. Dezember 2026. -/
-def no2Belastet (tag : Datum) (jmw : Nat) : Option Wertung :=
+/-- § 32 Abs 3 zum Stickstoffdioxid-Jahresmittelwert (µg/m³): Ist der für die Genehmigung maßgebliche Wert überschritten? `fristErstreckt`: Fristerstreckung nach § 5 gewährt; dann ist ab 2030 zwischen 20 und 35 offen. `none` vor dem 29. Dezember 2026. -/
+def no2Belastet (tag : Datum) (jmw : Nat) (fristErstreckt : Bool) : Option Wertung :=
   if Datum.lt tag ⟨2026, 12, 29⟩ then none
   else
     let zuschlag : Option Nat :=
       if Datum.le tag ⟨2028, 12, 31⟩ then some 10 else if Datum.le tag ⟨2029, 12, 31⟩ then some 5 else none
     some (match zuschlag with
       | some z => if 30 + z < jmw then .ja else if 20 + z < jmw then .offen else .nein
-      | none => if 20 < jmw then .ja else .nein)
+      | none =>
+        if fristErstreckt then (if 35 < jmw then .ja else if 20 < jmw then .offen else .nein)
+        else if 20 < jmw then .ja else .nein)
 
-/-- § 32 Abs 3 zum Tagesmittelwert für PM10: `tage50` Tage über 50 µg/m³ (Tabelle 1.1), `tage45` Tage über 45 µg/m³ (Tabelle 1.2). -/
-def pm10Belastet (tag : Datum) (tage50 tage45 : Nat) : Option Wertung :=
-  if Datum.lt tag ⟨2026, 12, 29⟩ then none
+/-- § 32 Abs 3 zum Tagesmittelwert für PM10: `tage50` Tage über 50 µg/m³ (Tabelle 1.1), `tage45` Tage über 45 µg/m³ (Tabelle 1.2). Jeder Tag über 50 ist auch ein Tag über 45: Bei `tage45 < tage50` und vor dem 29. Dezember 2026 `none`. `fristErstreckt`: ab 2030 ist eine Verletzung nur der Werte der Tabelle 1.2 offen. -/
+def pm10Belastet (tag : Datum) (tage50 tage45 : Nat) (fristErstreckt : Bool) : Option Wertung :=
+  if Datum.lt tag ⟨2026, 12, 29⟩ || decide (tage45 < tage50) then none
   else if Datum.le tag ⟨2029, 12, 31⟩ then
     some (if 35 < tage50 then .ja else if 35 < tage45 then .offen else .nein)
-  else some (if 25 < tage50 || 18 < tage45 then .ja else .nein)
+  else some (if 25 < tage50 then .ja else if 18 < tage45 then (if fristErstreckt then .offen else .ja) else .nein)
 
 /-- Ergebnis der zusätzlichen Genehmigungsvoraussetzungen. -/
 inductive Befund32 where
@@ -158,18 +161,22 @@ def altesRechtImAenderungsverfahren (rechtskraft : Datum) (par20War par32Waere :
 
 /-- Grenztage 2028/2029/2030 beim Stickstoffdioxid: 40 (bis 2028), 35 (2029), 20 (ab 2030); dazwischen offen. -/
 theorem igl27_no2_schwelle :
-    no2Belastet ⟨2028, 12, 31⟩ 40 = some .offen ∧ no2Belastet ⟨2028, 12, 31⟩ 41 = some .ja ∧
-    no2Belastet ⟨2028, 12, 31⟩ 30 = some .nein ∧ no2Belastet ⟨2029, 1, 1⟩ 36 = some .ja ∧
-    no2Belastet ⟨2029, 12, 31⟩ 35 = some .offen ∧ no2Belastet ⟨2029, 12, 31⟩ 25 = some .nein ∧
-    no2Belastet ⟨2030, 1, 1⟩ 20 = some .nein ∧ no2Belastet ⟨2030, 1, 1⟩ 21 = some .ja ∧
-    no2Belastet ⟨2027, 6, 1⟩ 40 = some .offen ∧ no2Belastet ⟨2026, 12, 28⟩ 99 = none := by decide +kernel
+    no2Belastet ⟨2028, 12, 31⟩ 40 false = some .offen ∧ no2Belastet ⟨2028, 12, 31⟩ 41 false = some .ja ∧
+    no2Belastet ⟨2028, 12, 31⟩ 30 false = some .nein ∧ no2Belastet ⟨2029, 1, 1⟩ 36 false = some .ja ∧
+    no2Belastet ⟨2029, 12, 31⟩ 35 false = some .offen ∧ no2Belastet ⟨2029, 12, 31⟩ 25 false = some .nein ∧
+    no2Belastet ⟨2030, 1, 1⟩ 20 false = some .nein ∧ no2Belastet ⟨2030, 1, 1⟩ 21 false = some .ja ∧
+    no2Belastet ⟨2027, 6, 1⟩ 40 false = some .offen ∧ no2Belastet ⟨2026, 12, 28⟩ 99 false = none ∧
+    no2Belastet ⟨2030, 1, 1⟩ 21 true = some .offen ∧ no2Belastet ⟨2030, 1, 1⟩ 35 true = some .offen ∧
+    no2Belastet ⟨2030, 1, 1⟩ 36 true = some .ja ∧ no2Belastet ⟨2030, 1, 1⟩ 20 true = some .nein := by decide +kernel
 
-/-- PM10: bis 2029 mehr als 35 Tage; ab 2030 mehr als 18 Tage über 45 µg/m³ oder 25 über 50 µg/m³. -/
+/-- PM10: bis 2029 mehr als 35 Tage; ab 2030 mehr als 18 Tage über 45 µg/m³ oder 25 über 50 µg/m³. Mehr Tage über 50 als über 45 sind unmöglich. -/
 theorem igl27_pm10_schwelle :
-    pm10Belastet ⟨2029, 12, 31⟩ 35 35 = some .nein ∧ pm10Belastet ⟨2029, 12, 31⟩ 36 36 = some .ja ∧
-    pm10Belastet ⟨2029, 12, 31⟩ 35 36 = some .offen ∧ pm10Belastet ⟨2030, 1, 1⟩ 25 18 = some .nein ∧
-    pm10Belastet ⟨2030, 1, 1⟩ 0 19 = some .ja ∧ pm10Belastet ⟨2030, 1, 1⟩ 26 0 = some .ja ∧
-    pm10Belastet ⟨2026, 12, 28⟩ 99 99 = none := by decide +kernel
+    pm10Belastet ⟨2029, 12, 31⟩ 35 35 false = some .nein ∧ pm10Belastet ⟨2029, 12, 31⟩ 36 36 false = some .ja ∧
+    pm10Belastet ⟨2029, 12, 31⟩ 35 36 false = some .offen ∧ pm10Belastet ⟨2030, 1, 1⟩ 18 18 false = some .nein ∧
+    pm10Belastet ⟨2030, 1, 1⟩ 0 19 false = some .ja ∧ pm10Belastet ⟨2030, 1, 1⟩ 26 26 false = some .ja ∧
+    pm10Belastet ⟨2030, 1, 1⟩ 0 19 true = some .offen ∧ pm10Belastet ⟨2030, 1, 1⟩ 26 26 true = some .ja ∧
+    pm10Belastet ⟨2030, 1, 1⟩ 25 26 true = some .offen ∧ pm10Belastet ⟨2030, 1, 1⟩ 26 0 false = none ∧
+    pm10Belastet ⟨2027, 6, 1⟩ 36 35 false = none ∧ pm10Belastet ⟨2026, 12, 28⟩ 99 99 false = none := by decide +kernel
 
 private def neubau : Vorhaben := ⟨false, true, true, .ja, .ja, .nein, .nein, .nein⟩
 
@@ -200,8 +207,8 @@ theorem igl27_genehmigungspflicht :
 
 /-- Erster Tag des neuen Rechts, die untere Grenze des offenen Bereichs und die Einreichfrist am 2. Jänner 2028. -/
 theorem igl27_grenztage_genehmigung :
-    no2Belastet ⟨2026, 12, 29⟩ 41 = some .ja ∧ no2Belastet ⟨2028, 6, 1⟩ 31 = some .offen ∧
-    pm10Belastet ⟨2026, 12, 29⟩ 36 36 = some .ja ∧ pm10Belastet ⟨2027, 6, 1⟩ 36 36 = some .ja ∧
+    no2Belastet ⟨2026, 12, 29⟩ 41 false = some .ja ∧ no2Belastet ⟨2028, 6, 1⟩ 31 false = some .offen ∧
+    pm10Belastet ⟨2026, 12, 29⟩ 36 36 false = some .ja ∧ pm10Belastet ⟨2027, 6, 1⟩ 36 36 false = some .ja ∧
     altesRechtImAenderungsverfahren ⟨2024, 1, 1⟩ true true ⟨2028, 1, 2⟩ = .offen := by decide +kernel
 
 /-- § 33 Abs 3 verpflichtet zur Erteilung, wenn beide Absätze erfüllt sind; er sagt nicht, dass sonst zu versagen ist. -/

@@ -25,7 +25,13 @@ Zum neuen Gesetz ist keine Entscheidung ausgewertet.
 
 ## Spannungen
 
-**Offene Wortlautfragen:**
+### Alte Verordnung und neue Ausnahmen
+**Art:** Ergänzung.
+**Wortlaut:** § 55 Abs 2 lässt die Verordnungen des Landeshauptmanns auf Grund des alten IG-L weiter gelten, § 27 Abs 2 nennt Ausnahmen für Beschränkungen nach dem neuen Gesetz und § 14 Abs 2 alt ist außer Kraft (§ 54 Abs 2). Welche Ausnahmen bei den alten Verordnungen gelten, sagt der Text nicht.
+**Rechtsprechung:** Keine zum neuen Gesetz ausgewertet.
+**Modell:** `IGL2027.Massnahmen.ausgenommenFahrverbot` gibt bei alten Verordnungen die Antwort, wenn altes und neues Recht übereinstimmen, sonst `offen`.
+
+**Weitere Wortlautfragen:**
 * § 25 Abs 1 verlangt für die Maßnahmen nach § 27 einen Luftqualitätsplan; § 27 Abs 9 ermächtigt den Landeshauptmann zu Geschwindigkeitsbeschränkungen über Verkehrsbeeinflussungsanlagen ‚für den Fall zu erwartender Überschreitungen‘, ohne den Plan zu erwähnen. Ob Abs 9 einen Plan voraussetzt, sagt der Text nicht.
 * Die Euroklassen-Ausnahme verlangt den Nachweis durch Kennzeichnung oder Dokument. Ob ohne Nachweis die Ausnahme entfällt oder nur der Nachweis fehlt (§ 45 Abs 1 Z 4 bestraft auch die fehlende Kennzeichnung), ist offen; das Modell gibt dann `offen`.
 
@@ -33,13 +39,13 @@ Zum neuen Gesetz ist keine Entscheidung ausgewertet.
 
 * **Ein Elektroauto ist von Fahrverboten ausgenommen, vom Tempolimit nur auf Autobahnen und Schnellstraßen mit Kennzeichnung und Hinweisschildern (`igl27_elektroauto`).**
 * **Die Ausnahme für verderbliche Waren, Arzneien und Zeitungen gibt es nur für Fahrzeuge ab Euroklasse VI (`igl27_versorgungsfahrten`).**
-* **Die früheren Ausnahmen für Werkverkehr und für bestimmte Berufsfahrzeuge nennt § 27 Abs 2 nicht mehr (siehe `IGL.Fahrverbot`).**
+* **Beim Fahrverbot nennt § 27 Abs 2 den Plug-in-Hybrid (mindestens 50 km elektrisch) und das Methangasfahrzeug nicht mehr, auch nicht den Werkverkehr und die Berufsfahrzeuge (`igl27_altverordnung_ausnahmen`, siehe `IGL.Fahrverbot`).** Die Ausnahmen vom Tempolimit sind im Wesentlichen gleich geblieben (§ 14 Abs 2a alt, § 27 Abs 3 neu).
 
-**Annahmen:** (1) Ob ein Fahrzeug unter Z 1 fällt, ob die Fahrt dienstlich ist, das Einzelfallinteresse festgestellt ist und die übrigen Merkmale sind Eingaben. (2) ‚Innerhalb von fünf Jahren vor dem Inkrafttreten‘: Eine Genehmigung genau fünf Jahre vor dem Inkrafttreten liegt noch innerhalb. (3) ‚Höchstens 36 Monate ab Erteilung‘ endet kalendermäßig ohne Verschiebung.
+**Annahmen:** (1) Ob ein Fahrzeug unter Z 1 fällt, ob die Fahrt dienstlich ist, das Einzelfallinteresse festgestellt ist und die übrigen Merkmale sind Eingaben. (2) ‚Innerhalb von fünf Jahren vor dem Inkrafttreten‘: Eine Genehmigung genau fünf Jahre vor dem Inkrafttreten liegt noch innerhalb. (3) ‚Höchstens 36 Monate ab Erteilung‘ endet kalendermäßig ohne Verschiebung. (4) Bei alten Verordnungen wird die Ausnahme nach dem alten Recht aus `altAusnahme` abgeleitet; abweichende Ausnahmen im Wortlaut der einzelnen Verordnung sind über `lhAusnahme` anzugeben.
 
 ## Mutationstest
 
-Geprüft am 30. Dezember 2026 mit `tools/mutiere.py`: 85 gültige Mutanten, 84 getötet; der überlebende ändert im Beispiel `altAnlage` ein Merkmal, auf das es bei einer neuen Anlage nicht ankommt.
+Geprüft am 30. Dezember 2026 mit `tools/mutiere.py`: 112 gültige Mutanten, 110 getötet; die beiden überlebenden sind ohne Wirkung (gleichwertige Zweige in `ausgenommenFahrverbot`, ein Merkmal im Beispiel `altAnlage`).
 
 ## Nicht modelliert
 
@@ -69,13 +75,14 @@ def verordnungsGrundlage (luftqualitaetsplan programm9a verkehrsbeeinflussungAbs
 @key p25/abs1/satz2 -/
 def ueberPlanHinaus (widerspricht unverhaeltnismaessig : Wertung) : Wertung := widerspricht.nicht.und unverhaeltnismaessig.nicht
 
-/-- § 27 Abs 5: Ist das Fahrzeug nach Abs 2 Z 4 zu kennzeichnen? Überwiegendes öffentliches Interesse und glaubhaft gemacht, dass die Fahrt nicht anders vermeidbar ist; sonst wird der Antrag mit Bescheid abgelehnt.
+/-- § 27 Abs 5: Ist das Fahrzeug nach Abs 2 Z 4 zu kennzeichnen? Überwiegendes öffentliches Interesse und glaubhaft gemacht, dass die Fahrt nicht anders vermeidbar ist; sonst wird der Antrag mit Bescheid abgelehnt. Schließt die Verordnung die Gruppe aus (Abs 2 Z 4), gibt es die Ausnahme nicht.
 
 @key p27/abs5/satz1
 @key p27/abs5/satz4
 @key p27/abs5/satz5
 @key p27/abs5/satz7 -/
-def einzelfallKennzeichnung (interesse unvermeidbar : Wertung) : Wertung := interesse.und unvermeidbar
+def einzelfallKennzeichnung (interesse unvermeidbar : Wertung) (gruppeAusgeschlossen : Bool) : Wertung :=
+  if gruppeAusgeschlossen then .nein else interesse.und unvermeidbar
 
 /-- Die Behörde, die eine angeordnete Maßnahme vollzieht. -/
 inductive Vollzug where
@@ -137,6 +144,14 @@ def anlagenmassnahme (a : Anlage) (inkraft : Datum) (m : Anlagenmassnahme) (auss
 def abweichungZulassbar (antrag : Bool) (gleichwertig : Wertung) : Wertung :=
   if antrag then gleichwertig else .nein
 
+/-- Auf welcher Grundlage die Beschränkung beruht. -/
+inductive Grundlage where
+  /-- Verordnung nach § 25 des IG-L 2027. -/
+  | verordnung25
+  /-- Verordnung des Landeshauptmanns auf Grund des alten IG-L, die nach § 55 Abs 2 weiter gilt. -/
+  | altverordnung
+  deriving DecidableEq, Repr
+
 /-- Zweck der Fahrt für § 27 Abs 2 Z 2. -/
 inductive Zweck where
   | verderblicheWaren
@@ -178,6 +193,10 @@ structure Fahrt where
   hinweisschilder : Bool
   /-- Abs 4: vom Landeshauptmann festgelegte weitere Ausnahme erfüllt? -/
   lhAusnahme : Wertung
+  /-- Nur altes Recht (§ 14 Abs 2 Z 5 IG-L): monovalenter Methangasantrieb oder Plug-in-Hybrid mit mindestens 50 km elektrischer Reichweite. -/
+  methanOderPluginHybrid : Bool
+  /-- Nur altes Recht (§ 14 Abs 2 Z 4 und 6 IG-L): gekennzeichneter Werkverkehr kleiner Unternehmen oder eines der Berufsfahrzeuge ab Euroklasse 5, mit allen dortigen Voraussetzungen. -/
+  werkverkehrOderBerufsfahrzeug : Bool
   /-- § 48: spezifisch militärisches Gerät oder für Einsätze zwingend erforderlich? -/
   militaerisch : Wertung
   deriving DecidableEq, Repr
@@ -192,7 +211,7 @@ structure Fahrt where
 def versorgungsfahrt (f : Fahrt) : Wertung :=
   if f.euro6 && f.zweck != .sonstiger then (if f.nachweis then .ja else .offen) else .nein
 
-/-- Zeitliche und räumliche Beschränkungen: Ist die Fahrt ausgenommen (§ 27 Abs 2 und 4, § 48)?
+/-- Zeitliche und räumliche Beschränkungen: Ist die Fahrt nach dem neuen Gesetz ausgenommen (§ 27 Abs 2 und 4, § 48)?
 
 @key p27/abs2/satz1
 @key p27/abs2/z1
@@ -204,10 +223,25 @@ def versorgungsfahrt (f : Fahrt) : Wertung :=
 @key p27/abs2/z8
 @key p27/abs4
 @key p48/t1 -/
-def ausgenommenFahrverbot (f : Fahrt) : Wertung :=
+def ausgenommenFahrverbotNeu (f : Fahrt) : Wertung :=
   if f.dienstfahrt || f.hilfsdienst || (f.einzelfallGekennzeichnet && !f.gruppeAusgeschlossen) || f.landForstHaupttaetigkeit ||
       f.elektroOderWasserstoff || f.flugplatz || f.ausweis29b then .ja
   else (versorgungsfahrt f).oder (f.lhAusnahme.oder f.militaerisch)
+
+/-- Die Ausnahmen des alten IG-L (§ 14 Abs 2 und § 16 Abs 2) zur selben Fahrt, soweit die Merkmale reichen. `ja`: ein Merkmal, das beide Bestimmungen oder § 14 Abs 2 nennt; `offen`: Versorgung mit verderblichen Waren und Hilfsdienste nennt nur § 16 Abs 2, welche Bestimmung die Verordnung trägt, ist nicht Eingabe. -/
+def altAusnahme (f : Fahrt) : Wertung :=
+  if f.dienstfahrt || f.landForstHaupttaetigkeit || (f.einzelfallGekennzeichnet && !f.gruppeAusgeschlossen) || f.flugplatz || f.ausweis29b ||
+      f.elektroOderWasserstoff || f.methanOderPluginHybrid || f.werkverkehrOderBerufsfahrzeug then .ja
+  else if f.hilfsdienst || f.zweck == .verderblicheWaren then .offen
+  else f.lhAusnahme.oder (f.militaerisch.und .offen)
+
+/-- Fahrverbot: Bei einer Verordnung nach dem neuen Gesetz gilt § 27 Abs 2. Bei einer alten Verordnung sagt das Gesetz nicht, ob die neuen oder die alten Ausnahmen gelten: Antworten beide gleich, gilt diese Antwort, sonst `offen`.
+
+@key p55/abs2 -/
+def ausgenommenFahrverbot (g : Grundlage) (f : Fahrt) : Wertung :=
+  match g with
+  | .verordnung25 => ausgenommenFahrverbotNeu f
+  | .altverordnung => if altAusnahme f = ausgenommenFahrverbotNeu f then ausgenommenFahrverbotNeu f else .offen
 
 /-- Geschwindigkeitsbeschränkungen: Ist die Fahrt ausgenommen (§ 27 Abs 3 und 4, § 48)?
 
@@ -251,15 +285,17 @@ def privatPkw : Fahrt where
   autobahn := false
   hinweisschilder := false
   lhAusnahme := .nein
+  methanOderPluginHybrid := false
+  werkverkehrOderBerufsfahrzeug := false
   militaerisch := .nein
 
 /-- Der Privat-Pkw, auch mit Euro 6, ist weder vom Fahrverbot noch vom Tempolimit ausgenommen. -/
 theorem igl27_privatpkw :
-    ausgenommenFahrverbot privatPkw = .nein ∧ ausgenommenTempo privatPkw = .nein := by decide
+    ausgenommenFahrverbot .verordnung25 privatPkw = .nein ∧ ausgenommenTempo privatPkw = .nein := by decide
 
 /-- Elektroauto: vom Fahrverbot ausgenommen; vom Tempolimit nur mit Kennzeichen, auf Autobahn oder Schnellstraße und mit Schildern. -/
 theorem igl27_elektroauto :
-    ausgenommenFahrverbot { privatPkw with elektroOderWasserstoff := true } = .ja ∧
+    ausgenommenFahrverbot .verordnung25 { privatPkw with elektroOderWasserstoff := true } = .ja ∧
     ausgenommenTempo { privatPkw with elektroOderWasserstoff := true, elektroKennzeichen := true, autobahn := true, hinweisschilder := true } = .ja ∧
     ausgenommenTempo { privatPkw with elektroOderWasserstoff := true, autobahn := true, hinweisschilder := true } = .nein ∧
     ausgenommenTempo { privatPkw with elektroOderWasserstoff := true, elektroKennzeichen := true, hinweisschilder := true } = .nein ∧
@@ -267,24 +303,24 @@ theorem igl27_elektroauto :
 
 /-- Versorgungsfahrt: nur Euro 6 und einer der drei Zwecke; ohne Nachweis offen. -/
 theorem igl27_versorgungsfahrten :
-    ausgenommenFahrverbot { privatPkw with zweck := .verderblicheWaren } = .ja ∧
-    ausgenommenFahrverbot { privatPkw with zweck := .medizinischeVersorgung } = .ja ∧
-    ausgenommenFahrverbot { privatPkw with zweck := .druckwerke } = .ja ∧
-    ausgenommenFahrverbot { privatPkw with zweck := .druckwerke, euro6 := false } = .nein ∧
-    ausgenommenFahrverbot { privatPkw with zweck := .verderblicheWaren, nachweis := false } = .offen ∧
+    ausgenommenFahrverbot .verordnung25 { privatPkw with zweck := .verderblicheWaren } = .ja ∧
+    ausgenommenFahrverbot .verordnung25 { privatPkw with zweck := .medizinischeVersorgung } = .ja ∧
+    ausgenommenFahrverbot .verordnung25 { privatPkw with zweck := .druckwerke } = .ja ∧
+    ausgenommenFahrverbot .verordnung25 { privatPkw with zweck := .druckwerke, euro6 := false } = .nein ∧
+    ausgenommenFahrverbot .verordnung25 { privatPkw with zweck := .verderblicheWaren, nachweis := false } = .offen ∧
     ausgenommenTempo { privatPkw with zweck := .medizinischeVersorgung } = .nein := by decide
 
 /-- Die übrigen Ausnahmen vom Fahrverbot, eine nach der anderen; der Einzelfall fällt weg, wenn die Verordnung die Gruppe ausschließt. -/
 theorem igl27_fahrverbot_ausnahmen :
-    ausgenommenFahrverbot { privatPkw with dienstfahrt := true } = .ja ∧
-    ausgenommenFahrverbot { privatPkw with hilfsdienst := true } = .ja ∧
-    ausgenommenFahrverbot { privatPkw with einzelfallGekennzeichnet := true } = .ja ∧
-    ausgenommenFahrverbot { privatPkw with einzelfallGekennzeichnet := true, gruppeAusgeschlossen := true } = .nein ∧
-    ausgenommenFahrverbot { privatPkw with landForstHaupttaetigkeit := true } = .ja ∧
-    ausgenommenFahrverbot { privatPkw with flugplatz := true } = .ja ∧
-    ausgenommenFahrverbot { privatPkw with ausweis29b := true } = .ja ∧
-    ausgenommenFahrverbot { privatPkw with lhAusnahme := .ja } = .ja ∧
-    ausgenommenFahrverbot { privatPkw with militaerisch := .offen } = .offen := by decide
+    ausgenommenFahrverbot .verordnung25 { privatPkw with dienstfahrt := true } = .ja ∧
+    ausgenommenFahrverbot .verordnung25 { privatPkw with hilfsdienst := true } = .ja ∧
+    ausgenommenFahrverbot .verordnung25 { privatPkw with einzelfallGekennzeichnet := true } = .ja ∧
+    ausgenommenFahrverbot .verordnung25 { privatPkw with einzelfallGekennzeichnet := true, gruppeAusgeschlossen := true } = .nein ∧
+    ausgenommenFahrverbot .verordnung25 { privatPkw with landForstHaupttaetigkeit := true } = .ja ∧
+    ausgenommenFahrverbot .verordnung25 { privatPkw with flugplatz := true } = .ja ∧
+    ausgenommenFahrverbot .verordnung25 { privatPkw with ausweis29b := true } = .ja ∧
+    ausgenommenFahrverbot .verordnung25 { privatPkw with lhAusnahme := .ja } = .ja ∧
+    ausgenommenFahrverbot .verordnung25 { privatPkw with militaerisch := .offen } = .offen := by decide
 
 /-- Tempolimit: Einsatzfahrten sind ausgenommen, eine bloße Dienstfahrt nach Z 1 nicht. -/
 theorem igl27_speed_ausnahmen :
@@ -292,6 +328,36 @@ theorem igl27_speed_ausnahmen :
     ausgenommenTempo { privatPkw with dienstfahrt := true } = .nein ∧
     ausgenommenTempo { privatPkw with lhAusnahme := .ja } = .ja ∧
     ausgenommenTempo { privatPkw with lhAusnahme := .offen } = .offen := by decide
+
+/-- Alte Verordnung: Wo altes und neues Recht gleich antworten, gilt die Antwort; beim Plug-in-Hybrid, bei den Versorgungs- und Hilfsdienstfahrten und beim Werkverkehr ist sie offen. -/
+theorem igl27_altverordnung_ausnahmen :
+    ausgenommenFahrverbot .altverordnung privatPkw = .nein ∧
+    ausgenommenFahrverbot .altverordnung { privatPkw with elektroOderWasserstoff := true } = .ja ∧
+    ausgenommenFahrverbot .altverordnung { privatPkw with dienstfahrt := true } = .ja ∧
+    ausgenommenFahrverbot .altverordnung { privatPkw with methanOderPluginHybrid := true } = .offen ∧
+    ausgenommenFahrverbot .verordnung25 { privatPkw with methanOderPluginHybrid := true } = .nein ∧
+    ausgenommenFahrverbot .altverordnung { privatPkw with werkverkehrOderBerufsfahrzeug := true } = .offen ∧
+    ausgenommenFahrverbot .altverordnung { privatPkw with zweck := .medizinischeVersorgung } = .offen ∧
+    ausgenommenFahrverbot .altverordnung { privatPkw with zweck := .verderblicheWaren } = .offen ∧
+    ausgenommenFahrverbot .altverordnung { privatPkw with hilfsdienst := true } = .offen ∧
+    ausgenommenFahrverbot .altverordnung { privatPkw with militaerisch := .ja } = .offen ∧
+    ausgenommenFahrverbot .altverordnung { privatPkw with lhAusnahme := .ja } = .ja := by decide
+
+/-- Die Ausnahmen des alten Rechts, ein Merkmal nach dem anderen. -/
+theorem igl27_altausnahme :
+    altAusnahme privatPkw = .nein ∧
+    altAusnahme { privatPkw with dienstfahrt := true } = .ja ∧
+    altAusnahme { privatPkw with landForstHaupttaetigkeit := true } = .ja ∧
+    altAusnahme { privatPkw with einzelfallGekennzeichnet := true } = .ja ∧
+    altAusnahme { privatPkw with einzelfallGekennzeichnet := true, gruppeAusgeschlossen := true } = .nein ∧
+    altAusnahme { privatPkw with flugplatz := true } = .ja ∧
+    altAusnahme { privatPkw with ausweis29b := true } = .ja ∧
+    altAusnahme { privatPkw with elektroOderWasserstoff := true } = .ja ∧
+    altAusnahme { privatPkw with werkverkehrOderBerufsfahrzeug := true } = .ja ∧
+    altAusnahme { privatPkw with hilfsdienst := true } = .offen ∧
+    altAusnahme { privatPkw with zweck := .verderblicheWaren } = .offen ∧
+    altAusnahme { privatPkw with zweck := .medizinischeVersorgung } = .nein ∧
+    altAusnahme { privatPkw with militaerisch := .ja } = .offen := by decide
 
 /-- Die Verordnungsgrundlage. -/
 theorem igl27_grundlage :
@@ -328,8 +394,9 @@ theorem igl27_dauer :
 /-- Über den Plan hinaus, Einzelfallkennzeichnung und Vollzugsbehörde. -/
 theorem igl27_vollzug :
     ueberPlanHinaus .nein .nein = .ja ∧ ueberPlanHinaus .ja .nein = .nein ∧ ueberPlanHinaus .nein .ja = .nein ∧
-    ueberPlanHinaus .nein .offen = .offen ∧ einzelfallKennzeichnung .ja .ja = .ja ∧ einzelfallKennzeichnung .ja .nein = .nein ∧
-    einzelfallKennzeichnung .nein .ja = .nein ∧ einzelfallKennzeichnung .offen .ja = .offen ∧
+    ueberPlanHinaus .nein .offen = .offen ∧ einzelfallKennzeichnung .ja .ja false = .ja ∧ einzelfallKennzeichnung .ja .nein false = .nein ∧
+    einzelfallKennzeichnung .nein .ja false = .nein ∧ einzelfallKennzeichnung .offen .ja false = .offen ∧
+    einzelfallKennzeichnung .ja .ja true = .nein ∧
     vollzugsbehoerde true true true = .bezirksverwaltungsbehoerde ∧ vollzugsbehoerde false true true = .landeshauptmann ∧
     vollzugsbehoerde false true false = .bezirksverwaltungsbehoerde ∧ vollzugsbehoerde false false true = .fachbehoerde := by decide
 
