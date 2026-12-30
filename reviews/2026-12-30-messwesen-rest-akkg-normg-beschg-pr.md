@@ -60,3 +60,13 @@ Keine verdrehte Ungleichung oder Rundung (Klasse 1) gefunden.
 * 14, 15: Sätze für `nachfristEnde`, `ersteUeberweisungEnde` und Z 1 bis 3 ergänzt; ein eigenes Einfuhr-Beispiel für die Erprobung in `beschg_einfuhr`.
 * 16: nicht geändert. Beide Lesarten liegen im offenen Bereich 27. bis 28. 2., eine weitere Klemmung ändert kein Ergebnis am 28. 2.
 * 17: behoben.
+
+## Letzte Durchsicht des ganzen Beitrags (dritter Agent, Wortlaut gegen Modell)
+
+* `korrekturfristRechtzeitig` (AkkG), `mitteilungInFrist` (KuKuFöG) und `abschlussRechtzeitig` (WrLSFG): im Frühjahr 2020 nach dem rechnerischen
+  Ende jetzt `offen` statt `nein`; ob die COVID-19-Hemmung diese Fristen erfasst, ist nicht geprüft.
+* KuKuFöG: Anträge aus der Zeit vor 2017 ergeben `nichtGeregelt`.
+* `entlehnungLage` (K-LMG): Fehlt Abs 1 und ist die Reichweite von § 8 Abs 4 offen, ist auch eine kurze Entlehnung `offen`, nicht `nurReproduktion`.
+* `frage_akkg_entzug_aussetzung`: Die Antwort nannte auch Z 3; dort ist das Ergebnis `offen`.
+* Köpfe: falscher Verweis auf § 12 Abs 5 bis 8 NÖ AG (richtig § 13), Dokumentnummern bei K-SFG und WrLSFG ergänzt, zwei Umschreibungen im Modul zu
+  § 14b WHLKG nicht mehr als Wortlaut geführt, Befund zu den Archiven an das Modell angepasst.

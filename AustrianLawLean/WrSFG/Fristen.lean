@@ -12,6 +12,10 @@ vorzuschlagen“), den Vorschlag des Kommissärs (§ 13 Abs 2: „binnen acht Wo
 Aufforderung an Organe (§ 12 Abs 6: „einer vier Wochen nicht übersteigenden Frist“) und die Abschlussprüfung über einem Vermögen von mehr als einer
 Million Euro (§ 11 Abs 2a). Die Fonds-Fristen (§ 23 Abs 1, § 29 Abs 2, § 30 Abs 2) haben dieselben Zahlen wie die Stiftungsfristen; § 23 Abs 6 und § 24 Abs 2 haben die Zahlen von § 7 Abs 6 und § 8 Abs 2 und laufen über dieselben Fristfunktionen.
 
+Fassung: RIS, Landesrecht Wien, WrLSFG, Gesetzesnummer 20000164, Abruf vom 30. Dezember 2026. § 7 (`LWI40003150`), § 8 (`LWI40012560`), § 11
+(`LWI40003154`), § 12 (`LWI40003155`), § 13 (`LWI40003156`), § 14 (`LWI40003157`), § 23 (`LWI40003166`), § 24 (`LWI40012561`), § 27
+(`LWI40003170`), § 28 (`LWI40003171`), § 29 (`LWI40003172`), § 30 (`LWI40003173`).
+
 ## Geltungsbeginn
 
 Die Fristen gelten in der Fassung, die der RIS-Auszug seit 1. Jänner 2014 ausweist (§§ 7, 11, 12, 13, 14, 23, 27, 28, 29, 30). Für § 8 und § 24 (Vorschlag
@@ -20,7 +24,8 @@ der Organe) gilt die Fassung seit 14. April 2018. Die Fassungen davor sind nicht
 
 **Frühjahr 2020:** Reicht die Frist in die Zeit vom 22. März bis 30. April 2020, ist das Ergebnis nach dem rechnerischen Ende `offen`
 (`rechtzeitig`); bis dahin bleibt es `ja`. Die COVID-19-Gesetze
-hemmen Fristen vor Behörden und Gerichten; ob sie die Pflichten der Stiftungsorgane berühren, ist hier nicht geprüft.
+hemmen Fristen vor Behörden und Gerichten; ob sie die Pflichten der Stiftungsorgane berühren, ist hier nicht geprüft. Dasselbe gilt für den
+Rechnungsabschluss 2019, fällig am 30. Juni 2020 (`abschlussRechtzeitig`): danach `offen`.
 
 ## Annahmen (Zählweise, Ereignis, „Ende Juni“, Verschiebung)
 
@@ -123,9 +128,11 @@ def rechtzeitig (f : Frist) (ereignis tag : Datum) : Wertung :=
 /-- Die Rechnungslegung über das Kalenderjahr `jahr` ist „bis Ende Juni eines jeden Jahres“ vorzulegen (§ 11 Abs 3, § 27 Abs 3): der 30. Juni des Folgejahres. -/
 def abschlussEnde (jahr : Nat) : Datum := ⟨jahr + 1, 6, 30⟩
 
-/-- Ob der Rechnungsabschluss am Tag `tag` rechtzeitig ist (Stiftung § 11 Abs 3, Fonds § 27 Abs 3), mit oder ohne Verschiebung auf einen Werktag. -/
+/-- Ob der Rechnungsabschluss am Tag `tag` rechtzeitig ist (Stiftung § 11 Abs 3, Fonds § 27 Abs 3), mit oder ohne Verschiebung auf einen Werktag.
+    Für das Jahr 2019 (Frühjahr 2020, siehe Kopf) nach dem 30. Juni 2020 `offen`. -/
 def abschlussRechtzeitig (jahr : Nat) (tag : Datum) : Wertung :=
   if Datum.lt (abschlussEnde jahr) ⟨2014, 1, 1⟩ then .offen
+  else if jahr = 2019 then (if Datum.le tag (abschlussEnde jahr) then .ja else .offen)
   else rechtzeitigMitOderOhneVerschiebung (abschlussEnde jahr) tag
 
 /-- § 12 Abs 6 und § 28 Abs 6: die Frist, die die Behörde Organen setzt, darf „einer vier Wochen nicht übersteigenden Frist“ entsprechen, also höchstens 28 Tage. `ja` bis 28 Tage, `nein` darüber. -/
@@ -160,6 +167,9 @@ theorem abschluss_ende_juni :
     abschlussRechtzeitig 2026 ⟨2027, 7, 1⟩ = .nein ∧
     abschlussRechtzeitig 2027 ⟨2028, 6, 30⟩ = .ja ∧
     abschlussRechtzeitig 2027 ⟨2028, 7, 1⟩ = .nein ∧
+    abschlussRechtzeitig 2019 ⟨2020, 6, 30⟩ = .ja ∧
+    abschlussRechtzeitig 2019 ⟨2020, 7, 1⟩ = .offen ∧
+    abschlussRechtzeitig 2018 ⟨2019, 7, 2⟩ = .nein ∧
     abschlussRechtzeitig 2010 ⟨2011, 6, 30⟩ = .offen := by
   decide +kernel
 

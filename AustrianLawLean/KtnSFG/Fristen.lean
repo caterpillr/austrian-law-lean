@@ -11,6 +11,9 @@ den Vorschlag eines Stiftungskommissärs (§ 14 Abs 2: „binnen acht Wochen nac
 (§ 15 Abs 6: „nicht binnen acht Wochen nach“), den neuen Vorschlag für Stiftungsorgane (§ 10 Abs 3: „binnen drei Monaten andere geeignete Personen
 vorzuschlagen“) und die Satzung nach einer Versagung (§ 9 Abs 6: „binnen drei Monaten nach dem Eintritt der Rechtskraft des Versagungsbescheides“).
 
+Fassung: RIS, Landesrecht Kärnten, K-SFG, Gesetzesnummer 10000097, Abruf vom 30. Dezember 2026. § 6 (`LKT40014798`), § 9 (`LKT12000913`), § 10
+(`LKT40014799`), § 14 (`LKT12000918`), § 15 (`LKT12000919`).
+
 ## Geltungsbeginn
 
 Die Fristen stehen in der Fassung seit 19. Mai 1984 (LGBl. Nr. 27/1984). Die Fassung vom 23. Juli 2020 (LGBl. Nr. 59/2020) hat die Fristen nicht geändert;

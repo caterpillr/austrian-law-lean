@@ -37,9 +37,8 @@ Zitate (Wortlaut der Fassung LNO40079793):
 
 * § 12 Abs 4 (Archivgut nach § 9 Abs 2, Frist 30 Jahre ab dem Ausscheiden des Funktionsträgers): eigener Beginn; für solches
   Archivgut (Eingabe `funktionstraegerUnterlagen`) gibt `lage` `nichtGeregelt`.
-* § 12 Abs 5 bis 8 (Zugang vor Ablauf im Einzelfall, Versagung, Verständigung): nicht Teil der Lage.
-* § 9 (Verschluss bei Übergabe personenbezogener Daten nach der DSGVO), § 13 Abs 2, 4 bis 7 (Ausschluss und Nutzung auch nach
-  Ablauf der Frist) und § 13 Abs 6 (Nutzung unzulässig).
+* § 9 (Verschluss bei Übergabe personenbezogener Daten nach der DSGVO), § 13 (Nutzung: Zugang vor Ablauf der
+  Frist nach Abs 4 und 5, Ausschluss auch nach ihrem Ablauf, unzulässige Nutzung): nicht Teil der Lage.
 
 ## Rechtsprechung
 

@@ -30,6 +30,9 @@ sagt der Text nicht; das Modell gibt den rechnerischen Tag. Fällt er auf einen 
 Werktag `offen` (Lesart wie § 33 Abs 2 AVG). Die vierwöchige Gutachtenfrist läuft im Modell ab der Übertragung; der Text nennt keinen
 Beginn (Lesart).
 
+Frühjahr 2020 (Annahme): Reicht die Frist in die Zeit vom 22. März bis 30. April 2020, ist eine Mitteilung nach dem rechnerischen Ende
+`offen`. Ob die Fristenhemmung der COVID-19-Gesetze diese Entscheidungsfrist erfasst, ist nicht geprüft.
+
 ## Befunde
 
 * Ein Antrag, der am 2. März 2026 vollständig einlangt und keinen Einreichtermin hat, muss bis zum 8. Juni 2026 mitgeteilt
@@ -64,7 +67,7 @@ Volltext gelesen).
 
 ## Geltungsbeginn
 
-Stichtag vor 2017-01-01: `nichtGeregelt` (die Fassungen davor sind für die Fristfunktion nicht verglichen). Die Novelle LGBl. Nr. 19/2026
+Stichtag oder Einlangen des Antrags vor 2017-01-01: `nichtGeregelt` (die Fassungen davor sind für die Fristfunktion nicht verglichen). Die Novelle LGBl. Nr. 19/2026
 hat in § 5 nur Abs 5 Z 3 geändert, Abs 7 ist gleich geblieben.
 -/
 
@@ -99,7 +102,7 @@ inductive Entscheidungsfrist where
   | endetAm (tag : Datum)
   /-- Der Einreichtermin liegt nach dem vollständigen Antrag: der Beginn der Frist ist offen. -/
   | offen
-  /-- Vor dem Stichtag: nicht verglichen. -/
+  /-- Stichtag oder Einlangen vor dem 1. Jänner 2017: nicht verglichen. -/
   | nichtGeregelt
   deriving DecidableEq, Repr
 
@@ -110,7 +113,7 @@ inductive Entscheidungsfrist where
     @nicht-modelliert 20000802/p5/abs7/satz1: Schriftform und Begründung der Ablehnung; Form.
     @nicht-modelliert 20000802/p5/abs7/satz2: Beilage der Begründung des Kulturkuratoriums; Form. -/
 def entscheidungsfrist (a : Antrag) (stichtag : Datum) : Entscheidungsfrist :=
-  if Datum.lt stichtag gilt_ab_frist then .nichtGeregelt
+  if Datum.lt stichtag gilt_ab_frist || Datum.lt a.vollstaendigAm gilt_ab_frist then .nichtGeregelt
   else match a.einreichtermin with
     | none => .endetAm (Datum.plusTage a.vollstaendigAm 98)
     | some t => if Datum.le a.vollstaendigAm t then .endetAm (Datum.plusTage t 98) else .offen
@@ -124,13 +127,17 @@ def naechsterWerktag (d : Datum) : Nat → Datum
   | 0 => d
   | n + 1 => if frei d then naechsterWerktag (Datum.plusTage d 1) n else d
 
+/-- Reicht die Frist mit dem rechnerischen Ende `ende` (98 Tage) in die Zeit vom 22. März bis 30. April 2020? -/
+def fruehjahr2020 (ende : Datum) : Bool :=
+  Datum.le ⟨2020, 3, 22⟩ (naechsterWerktag ende 8) && Datum.le ende (Datum.plusTage ⟨2020, 4, 30⟩ 98)
+
 /-- Ob eine Mitteilung am Tag `mitteilung` innerhalb der Frist liegt. `nein` heißt nur „nicht rechtzeitig“: der Text nennt keine
     Rechtsfolge (kein „gilt als genehmigt“, kein Ausschluss). -/
 def mitteilungInFrist (a : Antrag) (mitteilung stichtag : Datum) : Wertung.Wertung :=
   match entscheidungsfrist a stichtag with
   | .endetAm t =>
     if Datum.le mitteilung t then .ja
-    else if Datum.le mitteilung (naechsterWerktag t 8) then .offen
+    else if fruehjahr2020 t || Datum.le mitteilung (naechsterWerktag t 8) then .offen
     else .nein
   | .offen => .offen
   | .nichtGeregelt => .offen
@@ -184,6 +191,13 @@ example : mitteilungInFrist beispielVollstaendig ⟨2026, 6, 8⟩ ⟨2026, 12, 3
 example : mitteilungInFrist beispielVollstaendig ⟨2026, 6, 9⟩ ⟨2026, 12, 30⟩ = .nein := by decide +kernel
 example : mitteilungInFrist ⟨⟨2031, 9, 1⟩, some ⟨2031, 9, 18⟩⟩ ⟨2031, 12, 29⟩ ⟨2031, 12, 30⟩ = .offen := by decide +kernel
 example : mitteilungInFrist ⟨⟨2031, 9, 1⟩, some ⟨2031, 9, 18⟩⟩ ⟨2031, 12, 30⟩ ⟨2031, 12, 30⟩ = .nein := by decide +kernel
+example : entscheidungsfrist ⟨⟨2016, 12, 31⟩, none⟩ ⟨2026, 12, 30⟩ = .nichtGeregelt := by decide +kernel
+-- Frühjahr 2020: Einlangen 3. 2. 2020, rechnerisches Ende 11. 5. 2020. Ränder: Ende 20. 3. 2020 (nein), Einlangen 30. 4. (offen) und 1. 5. 2020 (nein).
+example : mitteilungInFrist ⟨⟨2020, 2, 3⟩, none⟩ ⟨2020, 5, 11⟩ ⟨2026, 12, 30⟩ = .ja := by decide +kernel
+example : mitteilungInFrist ⟨⟨2020, 2, 3⟩, none⟩ ⟨2020, 6, 15⟩ ⟨2026, 12, 30⟩ = .offen := by decide +kernel
+example : mitteilungInFrist ⟨⟨2019, 12, 13⟩, none⟩ ⟨2020, 3, 23⟩ ⟨2026, 12, 30⟩ = .nein := by decide +kernel
+example : mitteilungInFrist ⟨⟨2020, 4, 30⟩, none⟩ ⟨2020, 9, 1⟩ ⟨2026, 12, 30⟩ = .offen := by decide +kernel
+example : mitteilungInFrist ⟨⟨2020, 5, 1⟩, none⟩ ⟨2020, 9, 1⟩ ⟨2026, 12, 30⟩ = .nein := by decide +kernel
 example : mitteilungInFrist beispielVollstaendig ⟨2026, 6, 15⟩ ⟨2026, 12, 30⟩ = .nein := by decide +kernel
 example : mitteilungInFrist beispielSpaet ⟨2026, 6, 9⟩ ⟨2026, 12, 30⟩ = .offen := by decide +kernel
 example : entscheidungsfrist beispielVollstaendig ⟨2026, 12, 30⟩ = .endetAm ⟨2026, 6, 8⟩ := by decide +kernel

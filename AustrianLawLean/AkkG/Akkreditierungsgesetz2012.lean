@@ -34,7 +34,8 @@ modelliert.
   Ende ist der Tag +55 (Lesart A). Nach § 32 Abs 2 AVG und § 902 ABGB zählt der Ereignistag nicht mit: das Ende ist der Tag +56
   (Lesart B). Das Modell rechnet beide und sagt `offen` zwischen den beiden Enden, wenn sie verschieden fallen.
 * **Hemmung durch COVID-19:** Die Hemmung der Fristen nach dem COVID-19-VwBG (22. 3. bis 30. 4. 2020) betrifft Fristen vor Behörden
-  und Gerichten. Die Frist des § 9 läuft gegenüber der Stelle und dem Sachverständigen; das Modell rechnet sie ohne Hemmung (Annahme).
+  und Gerichten. Ob sie die Frist des § 9 (gegenüber der Stelle und dem Sachverständigen) erfasst, ist nicht geprüft: Reicht die Frist in diese Zeit,
+  sagt `korrekturfristRechtzeitig` bis zum früheren Ende `ja`, danach `offen`.
 * **Verschiebung am freien Tag:** Die Frist ist vom Gesetz gesetzt (Art 1 Abs 1 lit a EuFrÜb). Es gilt Art 5 EuFrÜb, bei einem
   Ende am 24. Dezember oder Karfreitag die Lesart nach § 33 Abs 2 AVG; `endeAvgOderArt5` rechnet beide.
 * **Beginn der vierwöchigen Nachfrist (§ 9 Abs 4):** Der Text sagt nicht, ob sie mit der Mitteilung des Sachverständigen oder erst
@@ -124,9 +125,14 @@ def zusammen (a b : Ende) : Ende :=
 def korrekturfristEnde (letzterTag : Datum) : Ende :=
   zusammen (endeAvgOderArt5 (Datum.plusTage letzterTag 55)) (endeAvgOderArt5 (Datum.plusTage letzterTag 56))
 
-/-- **§ 9 Abs 2 (Wirkung):** Ob eine Korrekturmaßnahme am Tag `eingang` rechtzeitig vorgelegt wurde. -/
+/-- **§ 9 Abs 2 (Wirkung):** Ob eine Korrekturmaßnahme am Tag `eingang` rechtzeitig vorgelegt wurde. Reicht die Frist in die Zeit
+    vom 22. 3. bis 30. 4. 2020, ist ein Eingang nach dem früheren Ende `offen` (siehe Annahmen). -/
 def korrekturfristRechtzeitig (letzterTag eingang : Datum) : Wertung :=
-  if Datum.le ⟨2012, 4, 21⟩ letzterTag && Datum.le ⟨2000, 1, 1⟩ eingang then (korrekturfristEnde letzterTag).rechtzeitig eingang.toTag else offen
+  if Datum.le ⟨2012, 4, 21⟩ letzterTag && Datum.le ⟨2000, 1, 1⟩ eingang then
+    if Datum.le letzterTag ⟨2020, 4, 30⟩ && decide ((Datum.toTag ⟨2020, 3, 22⟩) ≤ (korrekturfristEnde letzterTag).spaet) then
+      (if eingang.toTag ≤ (korrekturfristEnde letzterTag).frueh then ja else offen)
+    else (korrekturfristEnde letzterTag).rechtzeitig eingang.toTag
+  else offen
 
 /-- **§ 9 Abs 4:** Das Ende der vier Wochen ab `beginn` (Lesart des Aufrufers, siehe Annahmen), in beiden Zählweisen.
     @key p9/abs4 -/
@@ -217,6 +223,12 @@ theorem akkg_korrekturfrist_offen : korrekturfristEnde ⟨2026, 1, 8⟩ = Ende.o
 
 /-- Eine Korrekturmaßnahme am 3. 3. 2026 kommt nach dem 2. 3. zu spät; am 2. 3. ist sie rechtzeitig. -/
 theorem akkg_korrekturfrist_rechtzeitig : korrekturfristRechtzeitig ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ = ja ∧ korrekturfristRechtzeitig ⟨2026, 1, 5⟩ ⟨2026, 3, 3⟩ = nein := by
+  decide
+
+/-- Frühjahr 2020: Nach einem Begutachtungsende am 3. 2. 2020 ist der 30. 3. 2020 rechtzeitig, der 15. 4. 2020 offen; endet die Frist vor dem
+    22. 3. 2020, bleibt es beim `nein`. -/
+theorem akkg_korrekturfrist_fruehjahr_2020 : korrekturfristRechtzeitig ⟨2020, 2, 3⟩ ⟨2020, 3, 30⟩ = ja ∧
+    korrekturfristRechtzeitig ⟨2020, 2, 3⟩ ⟨2020, 4, 15⟩ = offen ∧ korrekturfristRechtzeitig ⟨2020, 1, 6⟩ ⟨2020, 3, 10⟩ = nein := by
   decide
 
 /-- Der Jahresbericht für 2025 ist am 1. 3. 2026 (Sonntag) fällig und verschiebt sich auf Montag, 2. 3. 2026. -/

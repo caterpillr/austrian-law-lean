@@ -57,7 +57,7 @@ Keine Verschiebung auf einen Werktag: das Modell gibt den rechnerischen Tag. Die
   (Kostenersatz, Richtlinien, Verzeichnis): als Gesamteingabe `abs1Erfuellt` übergeben, sonst nicht geprüft.
 * § 6 (Verwaltung, Versicherung der Exponate), § 7 (Erwerb und Veräußerung, außer dem Genehmigungsfall des § 35), § 9 bis § 12
   (Reproduktionen, Beratung, Koordination): Pflichten der Anstalt ohne Zahl oder Frist.
-* § 14a bis § 15a (außer § 15 Abs 5) und § 16 Abs 2 bis 8 (Geschäftsführung, Vertretung, Kuratorium): Organisation. Der Ausschluss einer
+* § 14a bis § 15a (außer § 15 Abs 5) und § 16 Abs 2 bis 8 (Geschäftsführung, Vertretung, Kuratorium): Organisation. Einen Ausschluss einer
   Wiederbestellung gibt es nicht; das Gesetz lässt sie zu.
 * § 17 Abs 1 bis 3 (Stellvertreter): Organisation. § 17 Abs 4 ist mit einer Lesart der Zählweise gerechnet (`stellvertretungFrist`).
 * § 18 bis § 24d (Museumskollegium, Kuratorium und seine Mitglieder): Zusammensetzung und Sitzungen; die Kuratorium-Fristen sind mit
@@ -136,7 +136,7 @@ def entlehnungLage (e : Entlehnung) (stichtag : Datum) : EntlehnungLage :=
   else if e.ausstellungszweck && e.nichtUnmittelbarBenoetigt && e.abs4Erfuellt && e.rueckstellungVereinbart && e.musealeEinrichtung then
     .keineHoechstdauer
   else if e.ausstellungszweck && e.nichtUnmittelbarBenoetigt && e.abs4Erfuellt && e.rueckstellungVereinbart && e.andereMusealeAusserhalb
-      && decide (12 + 12 * e.verlaengerungen < e.dauerMonate) then .offen
+      && (!e.abs1Erfuellt || decide (12 + 12 * e.verlaengerungen < e.dauerMonate)) then .offen
   else if !e.abs1Erfuellt then .nurReproduktion
   else if e.dauerMonate ≤ 12 + 12 * e.verlaengerungen then .hoechstdauerEingehalten
   else .hoechstdauerUeberschritten
@@ -319,6 +319,11 @@ example : auskunftSpaetestens .ja ⟨2026, 12, 1⟩ = some ⟨2026, 12, 22⟩ :=
 example : auskunftSpaetestens .offen ⟨2026, 12, 1⟩ = none := by decide +kernel
 example : entlehnungLage { beispielAbs4 with musealeEinrichtung := false, andereMusealeAusserhalb := true } ⟨2026, 12, 30⟩ = .offen := by
   decide +kernel
+-- Auch bei kurzer Dauer: Ohne Abs 1 hängt das Original an der Reichweite von Abs 4; mit Abs 1 genügt Abs 3.
+example : entlehnungLage { beispielAbs4 with musealeEinrichtung := false, andereMusealeAusserhalb := true, dauerMonate := 6, abs1Erfuellt := false }
+    ⟨2026, 12, 30⟩ = .offen := by decide +kernel
+example : entlehnungLage { beispielAbs4 with musealeEinrichtung := false, andereMusealeAusserhalb := true, dauerMonate := 6, abs1Erfuellt := true }
+    ⟨2026, 12, 30⟩ = .hoechstdauerEingehalten := by decide +kernel
 example : konzeptFrist 2026 = ⟨2026, 11, 30⟩ := by decide +kernel
 example : berichtFrist 2026 = ⟨2027, 3, 1⟩ := by decide +kernel
 example : voranschlagFrist 2026 = ⟨2026, 4, 1⟩ := by decide +kernel

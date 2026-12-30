@@ -40,7 +40,7 @@ Treffer. Dieses Modul trifft keine Rechtsprechungsaussage.
 
 * **§ 14b Abs 1, Beleuchtung.** Die Frist „bis zum 31. Dezember 2027“ steht vor den Beleuchtungssteuerungen; für die Systeme der
   Gebäudeautomatisierung nennt der Satz keine. Das Modell führt sie als bereits bestehende Pflicht.
-* **§ 14b Abs 1 und 1a, „wenn technisch und wirtschaftlich realisierbar“.** Die technische Realisierbarkeit ist eine Wertung, die
+* **§ 14b Abs 1 und 1a, ‚technisch und wirtschaftlich realisierbar‘.** Die technische Realisierbarkeit ist eine Wertung, die
   wirtschaftliche wird für die Gebäudeautomatisierung nach Abs 3 gerechnet (`realisierbarAutomatisierung`); Abs 3 nennt die
   Beleuchtungssteuerung nicht, für sie ist die Realisierbarkeit eine Wertung.
 * **Über 290 kW, Abs 1 neben Abs 1a.** Abs 1a nennt ‚mehr als 70 kW‘ ohne Obergrenze und eine Frist bis 31. Dezember 2029. Das Modell
@@ -59,7 +59,7 @@ Treffer. Dieses Modul trifft keine Rechtsprechungsaussage.
 ## Nicht modelliert
 
 * § 14a Abs 1 (hydraulisches Abgleichssystem als Alternative im Neubau), Abs 3 Satz 3 bis 5 (Verbesserungsauftrag;
-  die Folge „von einer Realisierbarkeit auszugehen“ ist als Eingabe nicht gebraucht).
+  die Folge „von einer technischen und wirtschaftlichen Realisierbarkeit auszugehen“ ist als Eingabe nicht gebraucht).
 * § 14b Abs 1b, 1c, 2, 2a, 4 bis 9 (Ausstattungsmerkmale, Wohngebäude, Bewertung, hydraulischer Abgleich): Inhalt ohne Zahl oder
   eigene Rechnung.
 * § 14c (Zugang zu Gebäudedaten).
@@ -94,7 +94,7 @@ def regelungWirtschaftlich (stichtag : Datum) (e : Energie) (kosten gesamt : Nat
     | .andere => .offen)
 
 /-- § 14a Abs 1 und 2: Ist selbstregulierend auszustatten? Neue Gebäude immer, bestehende beim Austausch des Wärme- oder Kälteerzeugers,
-beide nur „sofern technisch und wirtschaftlich realisierbar“.
+beide nur, sofern das technisch und wirtschaftlich realisierbar ist.
 @key 20000505/p14a/abs1
 @key 20000505/p14a/abs2 -/
 def regelungPflicht (stichtag : Datum) (neubau austauschErzeuger : Bool) (realisierbar : Wertung) : Option Wertung :=

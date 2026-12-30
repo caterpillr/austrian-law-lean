@@ -38,10 +38,12 @@ theorem frage_akkg_aussetzung_dauer :
 
 /-- **Frage:** Kann in Österreich Ihre Akkreditierung entzogen werden, obwohl sie ausgesetzt werden könnte? **Antwort:** Nein. Nach
 § 14 ist die Akkreditierung nur zu entziehen, wenn die Voraussetzungen für eine Aussetzung nach § 16 nicht vorliegen. Liegt eine davon vor,
-kommt der Entzug nicht in Betracht, auch wenn einer der Gründe Z 1 bis 4 gegeben ist (Schlussteil des § 14). -/
+kommt der Entzug nicht in Betracht, auch wenn einer der Gründe Z 1, 2 oder 4 gegeben ist (Schlussteil des § 14). Für Z 3 (Tätigkeit während
+der Aussetzung) ist das offen. -/
 theorem frage_akkg_entzug_aussetzung :
     entzugVerfuegt ⟨ja, nein, nein, nein⟩ (aussetzungVorliegt ⟨nein, ja, nein, nein⟩) = nein ∧
-    entzugVerfuegt ⟨ja, nein, nein, nein⟩ nein = ja := by
+    entzugVerfuegt ⟨ja, nein, nein, nein⟩ nein = ja ∧
+    entzugVerfuegt ⟨nein, nein, ja, nein⟩ (aussetzungVorliegt ⟨nein, ja, nein, nein⟩) = offen := by
   decide
 
 /-- **Frage:** Kann Ihnen in Österreich als akkreditierte Stelle eine Geldstrafe von bis zu 10 000 Euro drohen, wenn Sie das
