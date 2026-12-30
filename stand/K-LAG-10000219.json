@@ -1,6 +1,9 @@
 {
   "land": "Kärnten",
   "gesetzesnummer": "10000219",
+  "indizes": [
+    "55 Kulturförderung"
+  ],
   "normen": [
     {
       "kurz": "K-LAG",

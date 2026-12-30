@@ -1,6 +1,10 @@
 {
   "land": "Wien",
   "gesetzesnummer": "20000162",
+  "indizes": [
+    "40 Innere Verwaltung, Veranstaltungs- und Schulrecht (I)",
+    "40/10 Angelegenheiten der inneren Verwaltung"
+  ],
   "normen": [
     {
       "kurz": "Wr. ArchivG",
