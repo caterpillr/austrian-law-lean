@@ -209,11 +209,11 @@ theorem sbg_zn_weg1 (a : Antworten) (h sk : Nat) (m : Bool) (l : Lage) (h0 : a 0
   refine ⟨by simp [znBaum, nurJa, auswerten, h0, h1, h2], ?_, by decide⟩
   modell [H1, H2]
 
-theorem sbg_zn_weg2 (a : Antworten) (h sk : Nat) (m : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = false) (h3 : a 3 = true) (H1 : l.gegenOeffentlicheFlaeche = false) (H2 : 150 < h) (H3 : m = false) :
+theorem sbg_zn_weg2 (a : Antworten) (h sk : Nat) (m : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = false) (h3 : a 3 = true) (H1 : l.gegenOeffentlicheFlaeche = false) (_H2 : 150 < h) (H3 : m = false) :
     auswerten a znBaum = zn_frei ∧
       verfahren .salzburg (.einfriedung h sk m) l = some .frei ∧ start .salzburg .frei = some .sofort := by
   refine ⟨by simp [znBaum, nurJa, auswerten, h0, h1, h2, h3], ?_, by decide⟩
-  modell [H1, H2, H3]
+  modell [H1, H3]
 
 theorem sbg_zn_weg3 (a : Antworten) (h sk : Nat) (m : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = false) (h3 : a 3 = false) (H1 : l.gegenOeffentlicheFlaeche = false) (H2 : 150 < h) (H3 : m = true) :
     auswerten a znBaum = zn_bew ∧

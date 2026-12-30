@@ -291,11 +291,11 @@ theorem ooe_zn_weg1 (a : Antworten) (h sk : Nat) (m : Bool) (l : Lage) (h0 : a 0
   refine ⟨by simp [znBaum, nurJa, auswerten, h0, h1, h2], ?_, by decide⟩
   modell [H0, H2]
 
-theorem ooe_zn_weg2 (a : Antworten) (h sk : Nat) (m : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = false) (h3 : a 3 = true) (H0 : l.schutzzone = false) (H2 : 150 < h) (H3 : m = false) :
+theorem ooe_zn_weg2 (a : Antworten) (h sk : Nat) (m : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = false) (h3 : a 3 = true) (H0 : l.schutzzone = false) (_H2 : 150 < h) (H3 : m = false) :
     auswerten a znBaum = zn_frei ∧
       verfahren .oberoesterreich (.einfriedung h sk m) l = some .frei ∧ start .oberoesterreich .frei = some .sofort := by
   refine ⟨by simp [znBaum, nurJa, auswerten, h0, h1, h2, h3], ?_, by decide⟩
-  modell [H0, H2, H3]
+  modell [H0, H3]
 
 theorem ooe_zn_weg3 (a : Antworten) (h sk : Nat) (m : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = false) (h3 : a 3 = false) (H0 : l.schutzzone = false) (H2 : 150 < h) (H3 : m = true) :
     auswerten a znBaum = zn_anz ∧
