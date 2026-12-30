@@ -60,13 +60,38 @@ ist offen). Die Jahresfrist des § 20 Abs 9 ist eine Frist für den Eintritt ein
 
 ## Nicht modelliert
 
-* @nicht-modelliert 20000250/p20/abs1: die beiden Wege der Bildung (Vertrag, Bescheid), in den Funktionen zu Abs 2 bis 4
+* @nicht-modelliert 20000250/p18/abs2: Festsetzung und Neufestsetzung des Beitrags durch die Behörde, Verfahren
+* @nicht-modelliert 20000250/p18/abs3: Zustimmung der zahlenden Gemeinden zu Beschlüssen, die die Straßenbaulast berühren
+* @nicht-modelliert 20000250/p18/abs4: Verweis auf die Vorschreibung nach § 23
+* @nicht-modelliert 20000250/p20/abs1: die beiden Wege der Bildung, in den Funktionen zu Abs 2 bis 4
 * @nicht-modelliert 20000250/p20/abs5: Aufzählung, wer Interessent sein kann
 * @nicht-modelliert 20000250/p20/abs6: Antragsberechtigung und Beilagen
 * @nicht-modelliert 20000250/p20/abs7: mündliche Verhandlung, Kundmachung, Auflage des Plans
 * @nicht-modelliert 20000250/p20/abs8: Inhalt des Bescheides
-* §§ 19, 21, 22, 24, 25, 30, 33 (Auflassung, Satzung, Beitragsanteile, Rechtsnachfolge, nachträgliche Einbeziehung, Obmann, Aufsicht); § 26 Abs 1 bis 3 (Ausscheiden);
-  § 28 Abs 1, 2, 4, 8, 9, 10; § 29 Abs 2, 5, 7; § 31 Abs 1, 2.
+* @nicht-modelliert 20000250/p20/abs10: Rechtsform, ohne Bedingung zum Rechnen
+* @nicht-modelliert 20000250/p23/abs1: Inhalt des Jahresvoranschlags
+* @nicht-modelliert 20000250/p23/abs3: außerordentliche Beiträge, sinngemäße Anwendung des Abs 2
+* @nicht-modelliert 20000250/p23/abs5: Vorschreibung zusätzlicher und nachträglicher Beiträge durch die Behörde
+* @nicht-modelliert 20000250/p23/abs6: Eintreibung im Verwaltungsweg
+* @nicht-modelliert 20000250/p26/abs1: die beiden Wege des Ausscheidens
+* @nicht-modelliert 20000250/p26/abs2: Genehmigung eines Ausscheidensvertrags, Verweis auf § 20 Abs 5 und § 21
+* @nicht-modelliert 20000250/p26/abs3: Ausscheiden durch Bescheid
+* @nicht-modelliert 20000250/p27/abs1: Aufzählung der Organe
+* @nicht-modelliert 20000250/p27/abs3: Übergang der Aufgaben an die Vollversammlung
+* @nicht-modelliert 20000250/p28/abs1: Zusammensetzung der Vollversammlung
+* @nicht-modelliert 20000250/p28/abs2: Aufzählung der Beschlussgegenstände
+* @nicht-modelliert 20000250/p28/abs3: Einberufung und Ladung (Fristen mit Rahmen, noch nicht modelliert)
+* @nicht-modelliert 20000250/p28/abs4: Videokonferenz
+* @nicht-modelliert 20000250/p28/abs8: Umlaufweg
+* @nicht-modelliert 20000250/p28/abs9: Niederschrift
+* @nicht-modelliert 20000250/p28/abs10: erste Sitzung unter Leitung der Behörde
+* @nicht-modelliert 20000250/p29/abs2: Aufzählung der Beschlussgegenstände
+* @nicht-modelliert 20000250/p29/abs5: Verweis auf die Videokonferenz nach § 28 Abs 4
+* @nicht-modelliert 20000250/p29/abs7: Verweis auf den Umlaufweg nach § 28 Abs 8
+* @nicht-modelliert 20000250/p31/abs1: Wahl und Pflichten des Kassiers
+* @nicht-modelliert 20000250/p31/abs2: Wahl und Aufgaben der Rechnungsprüfer
+* @nicht-modelliert 20000250/p32/abs1: die beiden Wege der Auflösung
+* §§ 19, 21, 22, 24, 25, 30, 33 (Auflassung, Satzung, Beitragsanteile, Rechtsnachfolge, nachträgliche Einbeziehung, Obmann, Aufsicht).
 * Ob die Satzung § 21 entspricht und ob die Straße eine Verkehrsbedeutung nach § 16 Abs 3 hat oder einen verkehrsmäßigen Vorteil bringt, sind Wertungen.
 -/
 
@@ -82,7 +107,7 @@ open AustrianLawLean.Grundlagen.GrundverkehrFrist (antragsfrist endeMitOderOhne)
 /-- Inkrafttreten des Gesetzes (§ 84 Abs 1). -/
 def giltAb : Datum := ⟨1989, 4, 1⟩
 /-- Fristenden mit Verschiebung am freien Tag rechnet das Modell erst ab 2000 (der Kalender beginnt dort). -/
-def rechnetAb : Datum := ⟨2000, 1, 1⟩
+def ab2000 : Datum := ⟨2000, 1, 1⟩
 /-- § 20 Abs 9 in der gelesenen Fassung. -/
 def giltAbAbs9 : Datum := ⟨2017, 3, 31⟩
 /-- § 28 Abs 6: ‚volljährige und entscheidungsfähige‘ Vertreter. -/
@@ -209,7 +234,7 @@ def beitragCent (aufwandCent gemeindeCent anteil : Nat) : Option Nat :=
 /-- **§ 23 Abs 2 Satz 3**: Ist die Vorstellung am Tag `eingabe` rechtzeitig? Frist: zwei Wochen ab Zustellung.
     @key 20000250/p23/abs2/satz3 -/
 def vorstellungRechtzeitig (zustellung eingabe : Datum) : Option Wertung :=
-  if zustellung.lt rechnetAb then none
+  if zustellung.lt ab2000 then none
   else some (antragsfrist zustellung (Datum.plusTage zustellung 14) eingabe)
 
 /-- **§ 23 Abs 4 Satz 1**: Ist die Jahresrechnung für das Jahr `jahr` am Tag `erstellt` rechtzeitig erstellt (bis 1. Juni des Folgejahres, ‚abgelaufenen Jahr‘ Satz 2)?
@@ -285,7 +310,7 @@ def neuwahl (mitglieder verlangen ausgeschieden : Nat) : Option Bool :=
     Einberufung. `none`: kein Drittel (dann nur nach Bedarf) oder unmögliche Zahlen.
     @key 20000250/p29/abs4 -/
 def sitzungRechtzeitigEinberufen (mitglieder verlangen : Nat) (verlangtAm einberufen : Datum) : Option Wertung :=
-  if mitglieder = 0 ∨ mitglieder < verlangen ∨ 3 * verlangen < mitglieder ∨ verlangtAm.lt rechnetAb then none
+  if mitglieder = 0 ∨ mitglieder < verlangen ∨ 3 * verlangen < mitglieder ∨ verlangtAm.lt ab2000 then none
   else some ((endeMitOderOhne (Datum.plusTage verlangtAm 14)).rechtzeitig einberufen.toTag)
 
 /-- **§ 29 Abs 6 Satz 1**: Beschlussfähig, wenn alle eingeladen sind, Obmann oder Stellvertreter anwesend ist und mindestens die Hälfte der weiteren Mitglieder.
@@ -419,7 +444,7 @@ def aufloesungZuGenehmigen (aufgelassen pflichtenNach47 verbindlichkeitenGesiche
     der der Auflassung der Straße. `offen` an einem Jahresende, das auf einen freien Tag fällt; `none` bei Auflassung vor 2000.
     @key 20000250/p32/abs3 -/
 def vonAmtsWegenAufzuloesen (aufgelassen : Datum) (beschluss : Option Datum) (tag : Datum) : Option Wertung :=
-  if aufgelassen.lt rechnetAb then none
+  if aufgelassen.lt ab2000 then none
   else
     let ende := endeMitOderOhne (aufgelassen.plusJahre 1)
     some <| match beschluss with
