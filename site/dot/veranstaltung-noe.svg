@@ -24,13 +24,13 @@
 <!-- na -->
 <g id="node2" class="node">
 <title>na</title>
-<g id="a_node2"><a xlink:href="docs/AustrianLawLean/NOeVAG/Geltung.html#AustrianLawLean.NOeVAG.Geltung.ausnahme" xlink:title="Fällt die Veranstaltung unter eine Ausnahme (Liste im Text; Vereinsfeste nach dem Verein fallen nicht darunter)?">
+<g id="a_node2"><a xlink:href="docs/AustrianLawLean/NOeVAG/Geltung.html#AustrianLawLean.NOeVAG.Geltung.ausnahme" xlink:title="Fällt die Veranstaltung unter eine Ausnahme (Liste im Text)? Ein Vereinsfest ist nicht schon deshalb ausgenommen.">
 <path fill="#f2f2f2" stroke="black" d="M377.62,-518.25C377.62,-518.25 233.38,-518.25 233.38,-518.25 227.38,-518.25 221.38,-512.25 221.38,-506.25 221.38,-506.25 221.38,-454.75 221.38,-454.75 221.38,-448.75 227.38,-442.75 233.38,-442.75 233.38,-442.75 377.62,-442.75 377.62,-442.75 383.62,-442.75 389.62,-448.75 389.62,-454.75 389.62,-454.75 389.62,-506.25 389.62,-506.25 389.62,-512.25 383.62,-518.25 377.62,-518.25"/>
 <text xml:space="preserve" text-anchor="middle" x="305.5" y="-503.8" font-family="Helvetica,sans-Serif" font-size="11.00">Fällt die Veranstaltung</text>
 <text xml:space="preserve" text-anchor="middle" x="305.5" y="-490.3" font-family="Helvetica,sans-Serif" font-size="11.00">unter eine Ausnahme (Liste</text>
-<text xml:space="preserve" text-anchor="middle" x="305.5" y="-476.8" font-family="Helvetica,sans-Serif" font-size="11.00">im Text; Vereinsfeste nach</text>
-<text xml:space="preserve" text-anchor="middle" x="305.5" y="-463.3" font-family="Helvetica,sans-Serif" font-size="11.00">dem Verein fallen nicht</text>
-<text xml:space="preserve" text-anchor="middle" x="305.5" y="-449.8" font-family="Helvetica,sans-Serif" font-size="11.00">darunter)?</text>
+<text xml:space="preserve" text-anchor="middle" x="305.5" y="-476.8" font-family="Helvetica,sans-Serif" font-size="11.00">im Text)? Ein Vereinsfest</text>
+<text xml:space="preserve" text-anchor="middle" x="305.5" y="-463.3" font-family="Helvetica,sans-Serif" font-size="11.00">ist nicht schon deshalb</text>
+<text xml:space="preserve" text-anchor="middle" x="305.5" y="-449.8" font-family="Helvetica,sans-Serif" font-size="11.00">ausgenommen.</text>
 </a>
 </g>
 </g>

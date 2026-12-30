@@ -140,3 +140,15 @@ Mit Lean ausgewertet (Veranstaltung und Größe mit je vier Fällen für die Lä
 * § 933b ABGB, Verbotstage außerhalb der Veranstaltungsgesetze, Folgen der Verspätung in Wien nicht gelesen.
 * Burgenland und Oberösterreich sind nur Seitentext ohne Modell.
 * Die Ausnahmekataloge sind nicht gerechnet; die Texte der Kästen sind nicht bewiesen.
+
+## Nachtrag: Kontrolle des Koordinators
+
+* Alle 18 Bilder als Kästen und Pfeile und die drei Seiten gelesen, verglichen mit §§ 189, 221, 343, 373, 377 bis 379, 381 UGB, § 22 GenG, § 22 VerG, Art 1, 6, 38 bis 40, 44
+  und 86 UN-Kaufrecht, §§ 64 und 82 StVO und den tragenden Bestimmungen der neun Landesgesetze.
+* Behoben, falsche Aussagen: Das Burgenland hat Verbotstage (§ 16 Bgld. Veranstaltungsgesetz: Karfreitag, 24. Dezember), die Seite verneinte das; Verbote bei Staats- und
+  Landestrauer gibt es auch in Niederösterreich (§ 2 Abs 2) und im Burgenland (§ 16 Abs 2). Kärnten: „Wettkampf“ hieß jeden Wettkampf, § 6 Abs 1 lit f meint nur den mit Tieren.
+  Rüge: Der Kasten „verloren“ galt auch für den, der nicht weiß, ob er zu spät war; er sagt jetzt „Kam die Anzeige zu spät“.
+* Behoben, ungenau: Wien (die Eignungsfeststellung muss rechtskräftig sein, § 16 Abs 1), Kärnten (gleichwertige Berechtigung eines anderen Landes ist vorzulegen, § 6 Abs 2),
+  Oberösterreich (Meldung und Anzeige gehen immer an die Gemeinde, §§ 6, 7), Steiermark (Räume der Religionsausübung, § 1 Abs 2 Z 5), Größenklasse (gilt ab dem folgenden Geschäftsjahr),
+  Frage zur Ausnahme in Niederösterreich, Einleitung der Rügeseite.
+* `main` danach ohne Konflikt eingemischt (ASVG-Restpaket). Auf dem gemischten Stand: `lake build --wfail` für alle Module des Bildexports, die geänderten Module und ihre Importeure fehlerfrei.
