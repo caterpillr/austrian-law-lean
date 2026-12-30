@@ -50,6 +50,7 @@ Entscheidung.
   anwesend ist.
 * **Stimmen (§ 6 Abs 2)** (Lesart): Die Ja- und Nein-Stimmen zählen die stimmberechtigten Anwesenden ohne den Vorsitzenden; er gibt seine
   Stimme nur bei Gleichstand ab. Das Gesetz kennt keine Stimmenthaltung, daher zählen nur diese beiden Stimmen.
+* **COVID-19 (2020)**: Einberufung und Geschäftsordnungsfrist sind keine Verfahrensfristen vor einer Behörde oder einem Gericht; die Fristenunterbrechung 2020 erfasst sie nicht (Lesart).
 * **Befangenheit (§ 6 Abs 5)** ist eine Tatfrage nach § 7 AVG und nicht modelliert: Die Zählwerte sind schon ohne befangene Mitglieder.
 * **Antrag (§ 5 Abs 4)**: Die Einberufung folgt auf einen Antrag von drei ordentlichen Mitgliedern oder in dringenden Fällen; welcher
   Fall vorliegt, ist Eingabe (nicht modelliert). Ob eine spätere Einberufung an einem Werktag verspätet ist, sagt das Gesetz nicht:
@@ -98,6 +99,7 @@ Entscheidung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: §§ 2, 5, 6, 9 Wiener Landessanitätsratsgesetz | `wiederbestellbar`, `beschluss`, `geschaeftsordnungFiktiv`
 
 namespace AustrianLawLean.WrLSRG.Landessanitaetsrat
 
@@ -136,7 +138,7 @@ def beschlussfaehig (vorsitzOderStellvertreter : Bool) (weitere : Nat) : Bool :=
 
 theorem beschlussfaehig_acht_weitere : beschlussfaehig true 8 = true ∧ beschlussfaehig true 7 = false := by decide
 
-theorem beschlussfaehig_ohne_vorsitz : beschlussfaehig false 20 = false := by decide
+theorem wrlsrg_beschlussfaehig_ohne_vorsitz : beschlussfaehig false 20 = false := by decide
 
 /-- Ausgang einer Abstimmung. Stimmenthaltungen gibt es nicht (§ 6 Abs 2 Satz 2). -/
 inductive Ergebnis where
@@ -204,6 +206,8 @@ def geschaeftsordnungFiktiv (einlangen heute : Datum) (untersagt : Wertung) : We
 example : geschaeftsordnungFiktiv ⟨2026, 1, 10⟩ ⟨2026, 4, 10⟩ .nein = .offen := by decide
 
 example : geschaeftsordnungFiktiv ⟨2026, 1, 10⟩ ⟨2026, 4, 11⟩ .nein = .offen := by decide
+
+example : geschaeftsordnungFiktiv ⟨2026, 1, 10⟩ ⟨2026, 4, 17⟩ .nein = .offen := by decide
 
 example : geschaeftsordnungFiktiv ⟨2026, 1, 10⟩ ⟨2026, 4, 18⟩ .nein = .ja := by decide
 
