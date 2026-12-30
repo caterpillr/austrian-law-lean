@@ -60,8 +60,8 @@ theorem frage_deponie_schutzgebiet :
 
 open IGL.Grenzwerte in
 /-- **Frage:** Eine Messstelle zeigt an einem Tag einen PM-10-Tagesmittelwert von 50,4 µg/m³. Ist der Immissionsgrenzwert von 50 µg/m³ überschritten?
-    **Antwort:** Nein, nach Anlage 6 lit a IG-L ist ein um eine Stelle genauer angegebener Messwert erst überschritten, wenn diese Stelle mindestens 5 ist; 50,5 µg/m³ überschreiten den Grenzwert, 50,4 nicht. Ob damit der Grenzwert für das Kalenderjahr überschritten ist,
-    hängt außerdem von der Zahl der Tage ab: Ab 2010 sind 25 Überschreitungstage im Jahr zulässig, der Grenzwert ist erst beim 26. Tag überschritten. -/
+    **Antwort:** Nein, nach dem bis 28. Dezember 2026 geltenden Recht (Anlage 6 lit a IG-L) ist ein um eine Stelle genauer angegebener Messwert erst überschritten, wenn diese Stelle mindestens 5 ist; 50,5 µg/m³ überschreiten den Grenzwert, 50,4 nicht. Ob damit der Grenzwert für das Kalenderjahr überschritten ist,
+    hängt außerdem von der Zahl der Tage ab: Ab 2010 sind 25 Überschreitungstage im Jahr zulässig, der Grenzwert ist erst beim 26. Tag überschritten. Seit 29. Dezember 2026 gilt das IG-L 2027; für Messungen ab diesem Tag müssen Sie dort nachsehen. -/
 theorem frage_pm10_50_komma_4 :
     Grenzwert.pm10Tmw.ueberschritten 504 .eineStelleMehr = false ∧ Grenzwert.pm10Tmw.ueberschritten 505 .eineStelleMehr = true ∧
     pm10TmwUeberschritten 2027 25 = false ∧ pm10TmwUeberschritten 2027 26 = true := by
