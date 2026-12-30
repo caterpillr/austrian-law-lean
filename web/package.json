@@ -7,9 +7,9 @@
     "node": ">=24"
   },
   "scripts": {
-    "bau": "ASTRO_TELEMETRY_DISABLED=1 astro build",
-    "vorschau": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
-    "pruefen": "ASTRO_TELEMETRY_DISABLED=1 astro check",
+    "bau": "ASTRO_TELEMETRY_DISABLED=1 NODE_DISABLE_COMPILE_CACHE=1 astro build",
+    "vorschau": "ASTRO_TELEMETRY_DISABLED=1 NODE_DISABLE_COMPILE_CACHE=1 astro preview",
+    "pruefen": "ASTRO_TELEMETRY_DISABLED=1 NODE_DISABLE_COMPILE_CACHE=1 astro check",
     "test": "node --test test/*.test.ts"
   },
   "devDependencies": {

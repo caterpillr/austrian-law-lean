@@ -14,8 +14,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GewO/Gewerbe.lean",
-        "AustrianLawLean/Faelle/Nebenberuflich.lean"
+        "AustrianLawLean/Faelle/Nebenberuflich.lean",
+        "AustrianLawLean/GewO/Geltungsbereich2.lean",
+        "AustrianLawLean/GewO/Gewerbe.lean"
       ]
     },
     {
@@ -28,6 +29,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-30",
       "dateien": [
+        "AustrianLawLean/GewO/Geltungsbereich2.lean",
         "AustrianLawLean/GewO/Gewerbe.lean"
       ],
       "notiz": "nur Abs 1 Z 1, 2, 7, 8, 12 zitiert",
@@ -3092,6 +3094,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/GewO/DiagrammBetriebsanlage.lean",
         "AustrianLawLean/GewO/Nachbarn356.lean"
       ]
     },

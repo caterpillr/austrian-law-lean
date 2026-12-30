@@ -1,0 +1,20 @@
+digraph "Unternehmer? (Bild 1 von 6)\nUnsicher? Vor der Rechnung fragen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Unternehmer? (Bild 1 von 6)\nUnsicher? Vor der Rechnung fragen."; labelloc=t; fontname="Helvetica";
+  "unternehmer" [label="Verkaufen, leisten oder\nvermieten Sie selbstständig:\nöfter, auf Dauer, oder\nfangen Sie damit an?", URL="docs/AustrianLawLean/UStG/Kleinunternehmer.html#AustrianLawLean.UStG.Kleinunternehmer.lage", tooltip="Verkaufen, leisten oder vermieten Sie selbstständig: öfter, auf Dauer, oder fangen Sie damit an?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12055146/NOR12055146.html", fillcolor="#dbe9f7"];
+  "inland" [label="Betreiben Sie Ihr\nUnternehmen in Österreich?", URL="docs/AustrianLawLean/UStG/Kleinunternehmer.html#AustrianLawLean.UStG.Kleinunternehmer.lage", tooltip="Betreiben Sie Ihr Unternehmen in Österreich?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273856/NOR40273856.html", fillcolor="#f2f2f2"];
+  "andere" [label="Ganz oder teilweise ohnehin\nsteuerfrei (etwa Arzt,\nTherapie, Versicherungen,\nGeschäftsmiete)?", URL="docs/AustrianLawLean/UStG/Kleinunternehmer.html#AustrianLawLean.UStG.Kleinunternehmer.lage", tooltip="Ganz oder teilweise ohnehin steuerfrei (etwa Arzt, Therapie, Versicherungen, Geschäftsmiete)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273856/NOR40273856.html", fillcolor="#f2f2f2"];
+  "andere-frei" [label="Offen: Andere Befreiungen\nbleiben. Manche zählen nicht\nzur Grenze (etwa Heil-\nbehandlungen), manche schon\n(Geschäftsmiete), bleiben aber\nsteuerfrei. Beratung fragen.", URL="docs/AustrianLawLean/UStG/Kleinunternehmer.html#AustrianLawLean.UStG.Kleinunternehmer.lage", tooltip="Offen: Andere Befreiungen bleiben. Manche zählen nicht zur Grenze (etwa Heil- behandlungen), manche schon (Geschäftsmiete), bleiben aber steuerfrei. Beratung fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273856/NOR40273856.html", fillcolor="#d0d0d0", peripheries=2];
+  "zur-grenze" [label="Weiter mit Bild 2.", URL="docs/AustrianLawLean/UStG/Kleinunternehmer.html#AustrianLawLean.UStG.Kleinunternehmer.lage", tooltip="Weiter mit Bild 2.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273856/NOR40273856.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Beim Finanzamt oder\nder Steuerberatung fragen,\nbevor Sie abrechnen.", URL="docs/AustrianLawLean/UStG/Kleinunternehmer.html#AustrianLawLean.UStG.Kleinunternehmer.lage", tooltip="Offen: Beim Finanzamt oder der Steuerberatung fragen, bevor Sie abrechnen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273856/NOR40273856.html", fillcolor="#d0d0d0", peripheries=2];
+  "kein" [label="Keine Umsatzsteuer als\nUnternehmer. Auf Rechnungen\nnie eine Umsatzsteuer\nausweisen.", URL="docs/AustrianLawLean/UStG/Rechnung.html#AustrianLawLean.UStG.Rechnung.schuldetAufGrundRechnung", tooltip="Keine Umsatzsteuer als Unternehmer. Auf Rechnungen nie eine Umsatzsteuer ausweisen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273699/NOR40273699.html", fillcolor="#d0d0d0", peripheries=2];
+  "unternehmer" -> "inland" [label="ja"];
+  "inland" -> "andere" [label="ja"];
+  "andere" -> "andere-frei" [label="ja"];
+  "andere" -> "zur-grenze" [label="nein"];
+  "andere" -> "offen" [label="unklar"];
+  "inland" -> "offen" [label="nein"];
+  "unternehmer" -> "kein" [label="nein"];
+}
