@@ -47,7 +47,7 @@ Abfrage im RIS (29. 12. 2026): OGH-Wortsuche „Gutsangestelltengesetz“ 19 Tre
 * § 16 Abs 2 (Dienstverhältnis auf Probe, höchstens ein Monat): ein Rechtssatz des VwGH (2000/08/0180) beschreibt den Probedienst, die Regel selbst ist nicht modelliert.
 * § 19 (Kündigung nur schriftlich, sonst unwirksam): Formvorschrift, die beim Einzelfall zu prüfen ist.
 * § 20 Abs 3 (abweichende Regelungen durch Kollektivvertrag): nicht eingegeben. Ob die Bescheinigung nach Abs 2 ausgestellt wurde, ist eine Eingabe.
-* § 21 (Dienstwohnung bis zum Ende der Frist) und § 23 (Tod des Dienstnehmers, Räumungsfristen): Wohnung als Entgelt, nicht gerechnet.
+* § 21 (Dienstwohnung), § 23 (Tod) und § 27 (vorzeitige Auflösung): die Räumungsfristen stehen in `GutsAG.Dienstwohnung`.
 * § 22 (Abfertigung): siehe `GutsAG/Abfertigung.lean`.
 
 ## Befunde
