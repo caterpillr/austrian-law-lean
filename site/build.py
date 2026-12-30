@@ -2215,6 +2215,7 @@ FRAGEN_GRUPPE = {
     "LandesOeffnungszeitenWoche": 2,  # AustrianLawLean/Fragen/LandesOeffnungszeitenWoche.lean (Landesrecht: Wochenzeit)
     "OoeKinderbetreuung": 2,  # AustrianLawLean/Fragen/OoeKinderbetreuung.lean
     "KinderbetreuungSteiermark": 2,  # AustrianLawLean/Fragen/KinderbetreuungSteiermark.lean (Steiermark: Aufsicht, Aufnahme, Tageseltern, Räume)
+    "KinderbetreuungFoerderungSteiermark": 2,  # AustrianLawLean/Fragen/KinderbetreuungFoerderungSteiermark.lean (Steiermark: Elternbeiträge, Sozialstaffel, Förderung)
     "Kinderbetreuung": 2,  # AustrianLawLean/Fragen/Kinderbetreuung.lean (Besuchspflicht Salzburg, Steiermark, Burgenland)
     "KinderbetreuungBetrieb": 2,  # AustrianLawLean/Fragen/KinderbetreuungBetrieb.lean (Salzburg, Steiermark, Burgenland: Gruppen, Personal, Betrieb)
     "KinderbetreuungSalzburg": 2,  # AustrianLawLean/Fragen/KinderbetreuungSalzburg.lean (Salzburg: Bewilligung, Dienstzeit, Tageseltern)

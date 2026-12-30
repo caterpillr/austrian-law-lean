@@ -2796,6 +2796,7 @@ import AustrianLawLean.Fragen.KfzsteuernAllaussagen
 import AustrianLawLean.Fragen.Kfzversicherung
 import AustrianLawLean.Fragen.Kinderbetreuung
 import AustrianLawLean.Fragen.KinderbetreuungBetrieb
+import AustrianLawLean.Fragen.KinderbetreuungFoerderungSteiermark
 import AustrianLawLean.Fragen.KinderbetreuungSalzburg
 import AustrianLawLean.Fragen.KinderbetreuungsgeldAllaussagen
 import AustrianLawLean.Fragen.Kinderbetreuungsplatz
@@ -6007,6 +6008,9 @@ import AustrianLawLean.StKAG.Gebuehren
 import AustrianLawLean.StKAG.Kostenbeitrag
 import AustrianLawLean.StKAG.Patient
 import AustrianLawLean.StKBFG.Betreuung
+import AustrianLawLean.StKBFG.Kuerzung
+import AustrianLawLean.StKBFG.Sozialstaffel
+import AustrianLawLean.StKBFG.Ueberbrueckung
 import AustrianLawLean.StKJHG.Adoption
 import AustrianLawLean.StKJHG.Anwaltschaft
 import AustrianLawLean.StKJHG.Auskunft
