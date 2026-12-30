@@ -63,6 +63,7 @@ Die Bilder folgen den §§ 25 bis 27, 32, 33, 71, 73 und 82a des Schulunterricht
 ## Was Sie wissen sollten
 
 * **Eltern:** Bei unter 18-Jährigen bringen die Eltern den Widerspruch ein. Ein Widerspruch, den nur das Kind einbringt, braucht ihre Zustimmung.
+* **Widerspruch richtig einbringen:** Schriftlich bei der Schule, innerhalb von fünf Tagen. Ein E-Mail zählt nicht.
 * **„Nicht beurteilt“** ist kein „Nicht genügend“: Ohne Beurteilung ist die Stufe nicht erfolgreich abgeschlossen. Eine offene Nachtrags- oder Praxisprüfung ändert das erst, wenn sie abgelegt ist.
 * **Nur die Prüfung machen reicht nicht:** Wer die Entscheidung der Klassenkonferenz vom Juni nicht mit Widerspruch bekämpft, bleibt an ihre Begründung gebunden (Verwaltungsgerichtshof, 12. Februar 2024, Ra 2023/10/0437).
 * **Bei Verhinderung** an der Wiederholungsprüfung sofort melden und den Grund nachweisen.
@@ -70,7 +71,7 @@ Die Bilder folgen den §§ 25 bis 27, 32, 33, 71, 73 und 82a des Schulunterricht
 
 ## Nicht im Baum
 
-Schulen für Berufstätige und Kollegs (eigenes Gesetz), Privatschulen ohne Öffentlichkeitsrecht und Landesfachschulen, die Stufen der Sonderschule und des häuslichen Unterrichts im Einzelnen, die Beurteilung selbst (ob eine Note richtig ist) und die Reifeprüfung.
+Schulen für Berufstätige und Kollegs (eigenes Gesetz), Privatschulen ohne Öffentlichkeitsrecht, land- und forstwirtschaftliche Berufsschulen und Landesfachschulen (höhere land- und forstwirtschaftliche Schulen, Fachschulen des Bundes und die Forstfachschule sind dabei), die Stufen der Sonderschule und des häuslichen Unterrichts im Einzelnen, die Beurteilung selbst (ob eine Note richtig ist) und die Reifeprüfung.
 
 ## Was bewiesen ist
 

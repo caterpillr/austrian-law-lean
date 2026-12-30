@@ -159,7 +159,7 @@ def einsetzen {L : Type} (b : Baum L Blatt) (s : Blatt → Option (Baum L Blatt)
 /-! ## Bild 1: Welche Schule, und gibt es eine Sonderregel? -/
 
 structure Lage1 where
-  /-- Schule, für die das SchUG gilt (§ 1): öffentlich oder mit Öffentlichkeitsrecht, keine in Semester gegliederte Sonderform, keine Landesfachschule für Land- und Forstwirtschaft. -/
+  /-- Schule, für die das SchUG gilt (§ 1): öffentlich oder mit Öffentlichkeitsrecht, keine in Semester gegliederte Sonderform. Land- und forstwirtschaftliche Schulen nur als höhere Lehranstalten, Fachschulen des Bundes und Forstfachschule (§ 1 Abs 2), nicht die Berufs- und Landesfachschulen. -/
   schug : Wertung
   /-- 1. oder 2. Schulstufe. -/
   stufe12 : Wertung
@@ -190,7 +190,7 @@ def bild1b : Baum Lage1 Blatt :=
 
 /-- Bild 1a: Welche Schule. -/
 def bild1a : Baum Lage1 Blatt :=
-  .fragen3 "schug" "Öffentliche Schule\noder Schule mit\nÖffentlichkeitsrecht?\nUnd weder für\nBerufstätige (in\nSemestern) noch eine\nLandesfachschule für\nLand- oder\nForstwirtschaft?" Lage1.schug "NOR40136221" (linkA `aufsteigen)
+  .fragen3 "schug" "Öffentliche Schule\noder Schule mit\nÖffentlichkeitsrecht?\nUnd weder für\nBerufstätige (in\nSemestern) noch eine\nland- oder\nforstwirtschaftliche\nBerufsschule oder\nLandesfachschule?\n(Höhere Land- und\nForstschulen,\nFachschulen des\nBundes und die\nForstfachschule: ja)" Lage1.schug "NOR40136221" (linkA `aufsteigen)
     (.fragen2 "stufe12" "1. oder 2. Schulstufe?\n(meist 1. oder 2.\nKlasse Volksschule)" Lage1.stufe12 "NOR40275512" (linkS `volksschulanfang) .schuleOffen
       (.fragen3 "deutsch" "War das Kind in einer\nDeutschförderklasse\noder in einem\nDeutschförderkurs?" Lage1.deutsch "NOR40275512" (linkS `nachDeutschfoerderung)
         (.blatt .deutsch) (.blatt .anfang) (.blatt .deutsch))
@@ -292,7 +292,7 @@ structure Lage4 where
   grundschule : Wertung
   /-- Zahl der zählenden „Nicht genügend“. -/
   anzahl : Option Nat
-  /-- § 23 Abs 2: höchstens zwei stehen einem geplanten Wechsel oder dem Abschluss der 8. Stufe entgegen. -/
+  /-- § 23 Abs 2: Es gibt ein Hindernis für einen geplanten Wechsel oder den Abschluss der 8. Stufe, und es sind höchstens zwei Fünfer. -/
   uebertritt : Wertung
   nachtrag : Wertung
   verhindert : Wertung
@@ -326,8 +326,8 @@ def bild4a : Baum Lage4 Blatt :=
         match i.val with
         | 0 => .blatt .keinFuenfer
         | 1 => .blatt .w4b
-        | 2 => .fragen2 "ueb" "Stehen höchstens 2\ndavon einem geplanten\nWechsel der Schulart\noder dem Abschluss der\n8. Stufe im Weg?" Lage4.uebertritt "NOR40281990" (linkP `zulassung) .wOffen
-              (.blatt .wuebertritt) (.blatt .wzuViele)
+        | 2 => .fragen3 "ueb" "Planen Sie einen\nWechsel der Schulart,\noder brauchen Sie den\nAbschluss der 8.\nStufe, und stehen dem\nnur 1 oder 2 dieser\nFünfer im Weg?" Lage4.uebertritt "NOR40281990" (linkP `zulassung)
+              (.blatt .wuebertritt) (.blatt .wzuViele) (.blatt .wOffen)
         | _ => .blatt .wOffen)
       (.blatt .wOffen))
     (.blatt .wOffen)
@@ -406,7 +406,7 @@ structure Lage7 where
 
 /-- Bild 7b: Widerspruch. -/
 def bild7b : Baum Lage7 Blatt :=
-  .fragen3 "schon" "Haben Sie schon\nschriftlich\nWiderspruch bei der\nSchule eingebracht?" Lage7.schonEingebracht "NOR40256599" (linkF `zulaessigkeit)
+  .fragen3 "schon" "Haben Sie binnen 5\nTagen schriftlich\n(nicht per E-Mail)\nWiderspruch bei der\nSchule eingebracht\n(unter 18: die\nEltern)?" Lage7.schonEingebracht "NOR40256599" (linkF `zulaessigkeit)
         (.blatt .warten)
         (.fragen3 "frist" "Höchstens 5 Tage seit\nVerkündung oder\nZustellung (unter 18:\nan die Eltern)? Der\nTag selbst zählt\nnicht. Ende Sa, So,\nFeiertag: nächster\nWerktag. Ferien zählen\nmit." Lage7.fuenfTage "NOR40256599" (linkF `fristende)
           (.blatt .widersprechen) (.blatt .spaet) (.blatt .widersprechen))
@@ -440,7 +440,7 @@ def Blatt.kasten : Blatt → Kasten
   | .w4c => k "k-w4c" "Weiter mit Bild 4c." "NOR40281990" (linkP `vorKlausurMoeglich)
   | .w5b => k "k-w5b" "Weiter mit Bild 5b." "NOR40212102" (linkD `hoechstdauer)
   | .w7b => k "k-w7b" "Weiter mit Bild 7b." "NOR40256599" (linkF `zulaessigkeit)
-  | .andereSchule => k "k-andere" "Nicht in diesem Baum.\nFür Schulen für\nBerufstätige und\nKollegs gilt ein\neigenes Gesetz.\nPrivate Schulen ohne\nÖffentlichkeitsrecht\nund Landesfachschulen\nhaben eigene Regeln.\nFragen Sie dort." "NOR40136221" (linkA `aufsteigen)
+  | .andereSchule => k "k-andere" "Nicht in diesem Baum.\nFür Schulen für\nBerufstätige und\nKollegs gilt ein\neigenes Gesetz.\nPrivate Schulen ohne\nÖffentlichkeitsrecht\nsowie land- und\nforstwirtschaftliche\nBerufs- und\nLandesfachschulen\nhaben eigene Regeln.\nFragen Sie dort." "NOR40136221" (linkA `aufsteigen)
   | .schuleOffen => k "k-schule-offen" "Offen: Fragen Sie in\nder Schule und lassen\nSie sich die Regel\nzeigen. Bei einer\nEntscheidung gegen\nSie: Widerspruch\nbinnen 5 Tagen (Bild\n7)." "NOR40275512" (linkA `aufsteigen)
   | .anfang => k "k-anfang" "Aufsteigen: nach der\n1. Stufe immer. Nach\nder 2. Stufe mit zwei\noder mehr „Nicht\ngenügend“ nur, wenn\ndie Schulkonferenz\nfeststellt, dass das\nKind mithält und nicht\nüberfordert ist.\n(Sonderschule mit\nerhöhtem Förderbedarf:\ndie Schulkonferenz\nentscheidet.)" "NOR40275512" (linkS `volksschulanfang)
   | .deutsch => k "k-deutsch" "Offen: Nach\nDeutschförderklasse\noder -kurs gelten\neigene Regeln. Nach\neinem Kurs mit lauter\npositiven Noten: meist\naufsteigen. Sonst\nentscheidet die\nKlassen- oder\nSchulkonferenz.\nFragen." "NOR40275512" (linkS `nachDeutschfoerderung)
@@ -452,9 +452,9 @@ def Blatt.kasten : Blatt → Kasten
   | .weiterZeugnis => k "k-weiter-zeugnis" "Weiter mit Bild 2a\n(Jahreszeugnis)." "NOR40275512" (linkA `aufsteigen)
   | .semesterOffen => k "k-semester-offen" "Offen: Steht auf dem\nZeugnis\n„Semesterzeugnis“?\nDann Bild 3, sonst\nBild 2. Fragen Sie in\nder Schule." "NOR40275512" (linkS `semestriert)
   | .zeugnisOffen => k "k-zeugnis-offen" "Offen: Sehen Sie im\nZeugnis (und im\nVorjahreszeugnis) nach\noder fragen Sie den\nKlassenvorstand. Die 5\nTage für den\nWiderspruch laufen\ntrotzdem (Bild 7)." "NOR40275512" (linkA `aufsteigen)
-  | .nachtrag => k "k-nachtrag" "Offen: Noch ist nichts\nentschieden. Nach der\nPrüfung kommt das\nZeugnis. Nicht\nbestanden?\nWiederholung binnen 2\nWochen, Antrag bis zum\n3. Tag danach." "NOR40247612" (linkA `alleBeurteilt)
+  | .nachtrag => k "k-nachtrag" "Offen: Noch ist nichts\nentschieden. Nach der\nPrüfung kommt das\nZeugnis. Nachtrags-\nprüfung nicht\nbestanden:\nWiederholung binnen 2\nWochen, Antrag bis zum\n3. Tag danach. Bei\neiner Praxisprüfung\nin der Schule fragen." "NOR40247612" (linkA `alleBeurteilt)
   | .nichtBeurteilt => k "k-nichtbeurteilt" "Nicht erfolgreich\nabgeschlossen: kein\nAufsteigen mit diesem\nZeugnis. Widerspruch\nbinnen 5 Tagen (Bild\n7). Wiederholen: Bild\n5." "NOR40275512" (linkA `aufsteigen)
-  | .hoeher => k "k-hoeher" "Dieser Fünfer hindert\nnicht: In dem Fach\nkommen Sie ins\nniedrigere Niveau.\nWeitere „Nicht\ngenügend“? Dann offen:\nWiderspruch prüfen\n(Bild 7). Letzte\nKlasse der Schulart:\nWiederholungsprüfung\n(Bild 4)." "NOR40275512" (linkS `fuenferImHoeherenNiveau)
+  | .hoeher => k "k-hoeher" "Letzte Klasse der\nSchulart: Dieser\nFünfer hindert den\nAbschluss,\nWiederholungsprüfung\n(Bild 4). Sonst\nhindert er nicht: In\ndem Fach kommen Sie\nins niedrigere\nNiveau. Weitere\n„Nicht genügend“?\nDann offen:\nWiderspruch prüfen\n(Bild 7)." "NOR40275512" (linkS `fuenferImHoeherenNiveau)
   | .hoeherOffen => k "k-hoeher-offen" "Offen: Sehen Sie im\nZeugnis nach, ob das\nLeistungsniveau\ndabeisteht. Die 5 Tage\nfür den Widerspruch\nlaufen (Bild 7)." "NOR40275507" (linkS `fuenferImHoeherenNiveau)
   | .ja => k "k-ja" "Sie dürfen aufsteigen.\n(Ausnahme: Höchstdauer\nder Schule, Bild 5.)" "NOR40275512" (linkA `aufsteigen)
   | .zwei => k "k-zwei" "Mit diesem Zeugnis\ndürfen Sie nicht\naufsteigen.\nWiederholungsprüfung\nprüfen (Bild 4),\nWiderspruch binnen 5\nTagen (Bild 7),\nWiederholen (Bild 5)." "NOR40275512" (linkA `aufsteigen)
@@ -471,9 +471,9 @@ def Blatt.kasten : Blatt → Kasten
   | .sOffen => k "k-s-offen" "Offen: Zählen Sie in\nbeiden\nSemesterzeugnissen\nnach oder fragen Sie\nin der Schule.\nWiderspruchsfrist: 5\nTage (Bild 7)." "NOR40275512" (linkS `semestriert)
   | .semesterPruefung => k "k-semester-pruefung" "Statt\nWiederholungsprüfung:\nSemesterprüfung auf\nAntrag. Pflichtfach: 2\nAntritte, meist\nhöchstens\n„Befriedigend“. Erster\nAntritt bis zu den\nPrüfungstagen im\nHerbst, zweiter 2 bis\n4 Wochen danach.\n(Letzte Stufe u. a.:\nandere Termine.)" "NOR40244999" (linkP `Antritte.nochEiner)
   | .keineInKlasse => k "k-gs" "Keine\nWiederholungsprüfung\nin Pflichtfächern.\nOffen ist nur ein\nWechsel der Schulart\nmit mehr als 2\nFünfern: Fragen Sie in\nder Schule." "NOR40281990" (linkP `zulassung)
-  | .keinFuenfer => k "k-keinfuenfer" "Keine\nWiederholungsprüfung:\nEs zählt kein „Nicht\ngenügend“. Ein Fünfer\nim höheren Niveau\nhindert das Aufsteigen\nnicht (Bild 2)." "NOR40281990" (linkP `zulassung)
-  | .wuebertritt => k "k-uebertritt" "Sie dürfen in diesen\nFächern antreten, für\nden Wechsel (mit\nVermerk im Zeugnis).\nSofort in der Schule\nanmelden." "NOR40281990" (linkP `zulassung)
-  | .wzuViele => k "k-zuviele" "Keine\nWiederholungsprüfung:\nmehr als zwei „Nicht\ngenügend“. Wiederholen\n(Bild 5) oder\nWiderspruch (Bild 7)." "NOR40281990" (linkP `zulassung)
+  | .keinFuenfer => k "k-keinfuenfer" "Keine Wiederholungs-\nprüfung in Pflicht-\nfächern: Es zählt kein\n„Nicht genügend“. Ein\nFünfer im höheren\nNiveau hindert das\nAufsteigen nicht (Bild\n2). In Freigegenständen\nist eine möglich." "NOR40281990" (linkP `zulassung)
+  | .wuebertritt => k "k-uebertritt" "Sie dürfen in diesen\nFächern antreten, für\nden Wechsel (mit\nVermerk im Zeugnis)\noder den Abschluss\nder 8. Stufe. Sofort\nin der Schule\nanmelden." "NOR40281990" (linkP `zulassung)
+  | .wzuViele => k "k-zuviele" "Keine Wiederholungs-\nprüfung in Pflicht-\nfächern: mehr als zwei\n„Nicht genügend“.\nWiederholen (Bild 5)\noder Widerspruch (Bild\n7). Steht kein Fünfer\neinem Wechsel der\nSchulart im Weg,\nbraucht der Übertritt\nkeine solche Prüfung:\nin der Schule fragen." "NOR40281990" (linkP `zulassung)
   | .wNachtrag => k "k-nachtrag-nein" "In diesem Fach keine\nWiederholungsprüfung.\nEin anderes Fach mit\nFünfer dürfen Sie\ntrotzdem nachholen." "NOR40281990" (linkP `fachMoeglich)
   | .wNachtragOffen => k "k-nachtrag-unsicher" "Offen: Fragen Sie in\nder Schule, ob die\nNote aus einer\nNachtragsprüfung\nstammt." "NOR40281990" (linkP `fachMoeglich)
   | .neuerTermin => k "k-neuer-termin" "Sofort melden: Sie\nbekommen einen neuen\nTermin, spätestens am\n30. November danach\n(Lehrgänge: erste\nWoche der nächsten\nStufe). Bis dahin\ndürfen Sie den\nUnterricht der höheren\nStufe besuchen." "NOR40189095" (linkP `neuerTerminZulaessig)
@@ -484,7 +484,7 @@ def Blatt.kasten : Blatt → Kasten
   | .zuBild6 => k "k-zu-bild6" "Sie müssen nicht\nwiederholen.\nFreiwillig\nwiederholen: Bild\n6." "NOR40245004" (linkA `wiederholung)
   | .vier => k "k-vier" "Der Schulbesuch\ndort endet. Eine\nSchule derselben\nFachrichtung darf\nSie nicht\naufnehmen, eine\nandere Fachrichtung\nschon.\nSchulpflichtige\nbleiben\nschulpflichtig." "NOR40247615" (linkD `endetNachErsterStufe)
   | .vierOffen => k "k-vier-offen" "Offen: Fragen Sie\nin der Schule, ob\nalle Bewerber für\ndie 1. Klasse einen\nPlatz bekommen. Nur\ndann dürfen Sie\nwiederholen." "NOR40185164" (linkD `endetNachErsterStufe)
-  | .pflichtschule => k "k-pflicht" "Offen:\nPflichtschule meist\nbis zum Ende der\nSchulpflicht plus\nein Jahr, mit\nFörderbedarf oder\nohne Abschluss\nlänger,\nBerufsschule bis\ndie Lehre endet.\nSonst Wiederholen:\nFragen Sie in der\nSchule." "NOR40212102" (linkD `pflichtschuleInHoechstdauer)
+  | .pflichtschule => k "k-pflicht" "Offen: Wie lange Sie\nbleiben dürfen:\nPflichtschule meist\nbis zum Ende des\nJahres nach der\nSchulpflicht (mit\nFörderbedarf oder\nohne Abschluss auch\nlänger), Berufsschule\nbis zum Ende der\nLehre. Ob Sie\nwiederholen, fragen\nSie in der Schule." "NOR40212102" (linkD `pflichtschuleInHoechstdauer)
   | .darfWiederholen => k "k-wdh-ja" "Sie dürfen diese Stufe wiederholen." "NOR40245004" (linkA `wiederholung)
   | .verlaengern => k "k-verlaengern" "Offen: Auf Ansuchen\nkann die Schulleitung\nein weiteres Jahr\nbewilligen (nicht über\ndie 2 Jahre für die 1.\nKlasse hinaus). Jetzt\nansuchen." "NOR40212102" (linkD `verlaengerungMoeglich)
   | .nichtWiederholen => k "k-nicht" "Nicht wiederholen: Die\nHöchstdauer wäre\nüberschritten, der\nSchulbesuch endet.\nLassen Sie die Zählung\nprüfen (Ausnahmen bei\nÜbertritt aus anderen\nSchulen)." "NOR40247615" (linkD `hoechstdauerReicht)
@@ -496,7 +496,7 @@ def Blatt.kasten : Blatt → Kasten
   | .andereEntscheidung => k "k-andere-entscheidung" "Offen: Gegen manche\nanderen Entscheidungen\ngibt es auch den\nWiderspruch (5 Tage),\ngegen andere nicht.\nSofort in der Schule\nfragen und schriftlich\nbei der Schule\neinbringen." "NOR40256599" (linkF `anfechtbar)
   | .beschwerde5 => k "k-b5" "Beschwerde beim\nVerwaltungsgericht\nbinnen 5 Tagen ab\nZustellung, bei der\nBehörde, die den\nBescheid erlassen hat.\nSofort! Unter 18 durch\ndie Eltern. Bis zur\nEntscheidung dürfen\nSie in die nächste\nStufe." "NOR40273733" (linkE `beschwerdefrist)
   | .beschwerde2 => k "k-b2" "Beschwerde beim\nVerwaltungsgericht\nbinnen 2 Wochen ab\nZustellung, bei der\nBehörde, die den\nBescheid erlassen hat.\nUnter 18 durch die\nEltern. Bis zur\nEntscheidung dürfen\nSie in die nächste\nStufe." "NOR40273733" (linkE `beschwerdefrist)
-  | .warten => k "k-warten" "Die Entscheidung der\nSchule gilt nicht\nmehr. Sie dürfen die\nnächste Stufe\nbesuchen. Die Behörde\nsoll in 2 Wochen mit\nBescheid entscheiden.\nDann läuft eine kurze\nFrist für die\nBeschwerde: aufpassen." "NOR40273733" (linkE `behoerdenfrist)
+  | .warten => k "k-warten" "Gilt nur bei einem\nrechtzeitigen und\nrichtigen Widerspruch:\nDie Entscheidung der\nSchule gilt nicht\nmehr. Sie dürfen die\nnächste Stufe\nbesuchen. Die Behörde\nsoll in 2 Wochen mit\nBescheid entscheiden.\nDann läuft eine kurze\nFrist für die\nBeschwerde: aufpassen." "NOR40273733" (linkE `behoerdenfrist)
   | .widersprechen => k "k-widersprechen" "Sofort schriftlich\nWiderspruch bei der\nSchule, nicht per\nE-Mail, mit\nBestätigung des\nEingangs. Unter 18\nbringen ihn die Eltern\nein. Sie dürfen dann\ndie nächste Stufe\nbesuchen, bis\nentschieden ist." "NOR40256599" (linkF `zulaessigkeit)
   | .spaet => k "k-spaet" "Wahrscheinlich zu\nspät. Trotzdem sofort\neinbringen, wenn die\nSchule eine längere\nFrist genannt hat, der\n5. Tag ein Karfreitag\nwar, die Eltern (bei\nunter 18) nichts\nNachweisliches\nbekommen haben (App\nzählt nicht) oder Sie\neine Ausfertigung\nverlangt haben (ob\ndann neu gerechnet\nwird, offen)." "NOR40256599" (linkF `zulaessigkeit)
   | .wOffen7 => k "k-w-offen" "Offen: Fragen Sie\nsofort in der Schule\noder bei der\nBildungsdirektion, was\nSie schon bekommen\nhaben. Die Frist\nläuft." "NOR40273733" (linkE `beschwerdefrist)
@@ -682,6 +682,14 @@ theorem widerspruch_weg :
     auswerten ⟨.ja, .nein, .nein, .nein, .nein⟩ bild7 = .spaet ∧ auswerten ⟨.ja, .nein, .nein, .ja, .nein⟩ bild7 = .warten ∧
     auswerten ⟨.ja, .ja, .ja, .nein, .nein⟩ bild7 = .beschwerde5 ∧ auswerten ⟨.ja, .ja, .nein, .nein, .nein⟩ bild7 = .beschwerde2 := by
   decide
+
+/-- **Satz (§ 71 Abs 1 und 2):** ‚Warten‘ in Bild 7 setzt voraus, was das Modell für einen zulässigen Widerspruch verlangt: rechtzeitig, schriftlich, nicht per E-Mail und bei der Schule. Ein E-Mail oder ein verspäteter Eingang ist nicht zulässig. -/
+theorem warten_wie_modell :
+    zulaessigkeit .nichtAufsteigenKonferenz { beginn := ⟨2026, 7, 3⟩, eingang := ⟨2026, 7, 6⟩ } = .zulaessig ∧
+    zulaessigkeit .nichtAufsteigenKonferenz { beginn := ⟨2026, 7, 3⟩, eingang := ⟨2026, 7, 6⟩, perEMail := true } = .formfehler ∧
+    zulaessigkeit .nichtAufsteigenKonferenz { beginn := ⟨2026, 7, 3⟩, eingang := ⟨2026, 7, 14⟩ } = .verfristet ∧
+    auswerten ⟨.ja, .nein, .nein, .ja, .nein⟩ bild7 = .warten ∧ auswerten ⟨.ja, .nein, .nein, .offen, .offen⟩ bild7 = .widersprechen := by
+  decide +kernel
 
 /-! ## Die Zeichnung -/
 
