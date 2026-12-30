@@ -1,0 +1,3 @@
+{"modul": "AustrianLawLean/Alltagsfristen/WVRG.lean",
+ "ab_wann": {"bekanntgabe": "Übermittlung oder Bekanntmachung der Entscheidung", "kenntnisEreignis": "Kenntnis vom Zuschlag oder Widerruf"},
+ "zeilen": [{"summe": "16717b0068", "id": "wienVergabeAnfechtung"}, {"summe": "8f2319777d", "id": "wienVergabeFeststellung"}]}

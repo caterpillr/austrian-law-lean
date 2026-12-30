@@ -6,7 +6,7 @@ import AustrianLawLean.LandesVergabe.Fristkern
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Wien, Gesamtfassung in Kraft am 30. Dezember 2026 (abgefragt am 30. Dezember 2026, CC BY 4.0).
-Gesetzesnummer 20000606. Dokumentnummern (`LWI…`): § 9 `LWI40014251`, § 17 `LWI40014259`, § 18 `LWI40014260`, § 19 `LWI40014261`,
+Gesetzesnummer `20000606`. Dokumentnummern (`LWI…`): § 9 `LWI40014251`, § 17 `LWI40014259`, § 18 `LWI40014260`, § 19 `LWI40014261`,
 § 22 `LWI40014264`, § 24 `LWI40014266`, § 27 `LWI40014269`, § 29 `LWI40014271`, § 30 `LWI40014272`, § 31 `LWI40014273`.
 
 ## Modelliert
@@ -77,6 +77,32 @@ erschöpfende Suche. Die Lesarten sind, wo nichts anderes steht, solche des Mode
   zählen nicht); § 29 Abs 3 bis 5 (Zulässigkeit).
 * § 31 Abs 1 bis 5, 8 und 9 (Voraussetzungen, Folgen, Geldbuße), § 14 und § 15 (Gebühren), § 17 Abs 2 (Verwaltungsübertretung).
 
+@nicht-modelliert p9@LWI40014251/abs1: Voraussetzungen und Einbringung des Verfahrenshilfeantrags; gerechnet wird nur die Wirkung auf die Feststellungsfrist
+@nicht-modelliert p9@LWI40014251/abs3: Voraussetzungen und Einbringung des Verfahrenshilfeantrags; gerechnet wird nur die Wirkung auf die Feststellungsfrist
+@nicht-modelliert p9@LWI40014251/abs4: Voraussetzungen und Einbringung des Verfahrenshilfeantrags; gerechnet wird nur die Wirkung auf die Feststellungsfrist
+@nicht-modelliert p17/abs1/satz2: Bemessung ist Ermessen
+@nicht-modelliert p17/abs2: Verwaltungsstrafe gegen Auftraggeber, nicht die Mutwillensstrafe
+@nicht-modelliert p18/abs1: Interesse am Vertrag und Schaden werden nicht geprüft; in den Fristfunktionen steckt nur die zeitliche Grenze
+@nicht-modelliert p18/abs2: gemeinsame Anfechtung und aufschiebende Wirkung
+@nicht-modelliert p18/abs3: gemeinsame Anfechtung und aufschiebende Wirkung
+@nicht-modelliert p19/abs3: Anfechtung der Ausschreibung: eigene, rückwärts gerechnete Frist, hier nicht nachgebaut
+@nicht-modelliert p22/abs1: Parteistellung ohne Frist für Einwendungen; keine Eingabe der Fristfunktionen
+@nicht-modelliert p22/abs2: Parteistellung ohne Frist für Einwendungen; keine Eingabe der Fristfunktionen
+@nicht-modelliert p22/abs3/satz3: sinngemäße Geltung des § 42 Abs 3 AVG (Wiedererlangung der Parteistellung)
+@nicht-modelliert p27/abs1: Parteistellung ohne Frist für Einwendungen; keine Eingabe der Fristfunktionen
+@nicht-modelliert p30/abs1: Parteistellung ohne Frist für Einwendungen; keine Eingabe der Fristfunktionen
+@nicht-modelliert p29/abs1: Zulässigkeit und Inhalt des Antrags, nicht Gegenstand der Fristfunktionen
+@nicht-modelliert p29/abs3: Zulässigkeit und Inhalt des Antrags, nicht Gegenstand der Fristfunktionen
+@nicht-modelliert p29/abs4: Zulässigkeit und Inhalt des Antrags, nicht Gegenstand der Fristfunktionen
+@nicht-modelliert p29/abs5: Zulässigkeit und Inhalt des Antrags, nicht Gegenstand der Fristfunktionen
+@nicht-modelliert p31/abs1: Voraussetzungen und Folgen für den Vertrag; modelliert ist nur die Frist, von der sie abhängen
+@nicht-modelliert p31/abs2: Voraussetzungen und Folgen für den Vertrag; modelliert ist nur die Frist, von der sie abhängen
+@nicht-modelliert p31/abs3: Voraussetzungen und Folgen für den Vertrag; modelliert ist nur die Frist, von der sie abhängen
+@nicht-modelliert p31/abs4: Voraussetzungen und Folgen für den Vertrag; modelliert ist nur die Frist, von der sie abhängen
+@nicht-modelliert p31/abs5: Voraussetzungen und Folgen für den Vertrag; modelliert ist nur die Frist, von der sie abhängen
+@nicht-modelliert p31/abs8: Geldbuße mit Bemessung; nicht nachgebaut
+@nicht-modelliert p31/abs9: Geldbuße mit Bemessung; nicht nachgebaut
+
 -/
 
 -- Modultabelle: §§ 9 Abs 2, 17 Abs 1, 18 Abs 1, 19 Abs 1 und 2, 22 Abs 3, 24, 27 Abs 2, 29 Abs 2, 30 Abs 2, 31 Abs 6 und 7 WVRG 2020: Antrags-, Einwendungs-, Feststellungs- und Entscheidungsfristen, Mutwillensstrafe | `wien_abs6_bieter_kuerzer`, `wien_feststellung_z1_ohne_frist`, `wien_mutwillen_deckel`
@@ -92,12 +118,18 @@ open AustrianLawLean.LandesVergabe.Fristkern (Ziffer Verfahrenshilfe antragAusga
 def inkraft2020 (einleitung : Datum) : Bool := Datum.le ⟨2020, 8, 12⟩ einleitung
 
 /-- § 18 Abs 1 und § 19 Abs 1: Antrag auf Nichtigerklärung am `antragstag`, Frist ab Übermittlung oder Bekanntmachung (`beginn`),
-nur bis zur Zuschlagserteilung oder Widerrufserklärung (`zuschlagOderWiderruf`). Nicht für die Anfechtung der Ausschreibung: deren Frist ist eine andere (nicht modelliert). -/
+nur bis zur Zuschlagserteilung oder Widerrufserklärung (`zuschlagOderWiderruf`). Nicht für die Anfechtung der Ausschreibung: deren Frist ist eine andere (nicht modelliert).
+
+@key p19/abs1
+-/
 def antragsEnde (einleitung beginn : Datum) (w : Zustellweg) (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) :
     Option Ausgang :=
   if !inkraft2020 einleitung then none else antragAusgang beginn (antragsfristTage w) zuschlagOderWiderruf antragstag
 
-/-- § 19 Abs 2: Direktvergabe, zehn Tage ab Kenntnis oder Kennenmüssen (`kenntnis`), mit derselben Grenze. -/
+/-- § 19 Abs 2: Direktvergabe, zehn Tage ab Kenntnis oder Kennenmüssen (`kenntnis`), mit derselben Grenze.
+
+@key p19/abs2
+-/
 def direktEnde (einleitung kenntnis : Datum) (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) : Option Ausgang :=
   if !inkraft2020 einleitung then none else antragAusgang kenntnis direktvergabeFristTage zuschlagOderWiderruf antragstag
 
@@ -111,19 +143,30 @@ inductive Einwendung where
 
 /-- § 22 Abs 3: zehn Tage ab Bekanntmachung der Verfahrenseinleitung für begründete Einwendungen. Ausgenommen ist der in einer
 Zuschlagsentscheidung für den Zuschlag in Aussicht genommene Bieter (`zuschlagsbieter`): Für ihn setzt der Absatz keine Frist
-(`keineFrist`). `none`: Die Frist lässt sich nicht sagen (Einleitung vor dem 12. August 2020, COVID-Zeit). -/
+(`keineFrist`). `none`: Die Frist lässt sich nicht sagen (Einleitung vor dem 12. August 2020, COVID-Zeit).
+
+@key p22/abs3/satz1-2
+-/
 def einwendungsEnde (einleitung : Datum) (zuschlagsbieter : Bool) (bekanntmachung : Datum) (verhandlung : Option Datum) :
     Option Einwendung :=
   if !inkraft2020 einleitung then none else if zuschlagsbieter then some .keineFrist
   else (einwendungsFrist bekanntmachung verhandlung false).map .frist
 
-/-- § 29 Abs 2 mit § 9 Abs 2: Feststellungsantrag nach § 28 Abs 1, sechs Monate ab Kenntnis vom Zuschlag oder Widerruf. -/
+/-- § 29 Abs 2 mit § 9 Abs 2: Feststellungsantrag nach § 28 Abs 1, sechs Monate ab Kenntnis vom Zuschlag oder Widerruf.
+
+@key p29/abs2
+@key p9@LWI40014251/abs2
+-/
 def feststellungsEnde (einleitung kenntnis : Datum) (vh : Verfahrenshilfe) : Option Fristende.Ende :=
   if !inkraft2020 einleitung then none else feststellungsFrist kenntnis vh
 
 /-- § 31 Abs 6 und 7: Frist, bis zu der der Antrag nach § 28 Abs 1 Z 2, 3 oder 4 (`z`) eingebracht sein muss, damit die Abs 2 bis 5
 gelten. `bieter`: verbliebener Bieter; `mitteilung`: Mitteilung der Zuschlagserteilung; `bekanntgabe`: erstmalige Verfügbarkeit der
-nachträglichen Bekanntgabe; `ausnahme`: Abs 7 (nur Z 2). -/
+nachträglichen Bekanntgabe; `ausnahme`: Abs 7 (nur Z 2).
+
+@key p31/abs6
+@key p31/abs7
+-/
 def abs6Ende (z : Ziffer) (bieter : Bool) (ausnahme : Wertung.Wertung) (einleitung zuschlag : Datum)
     (mitteilung bekanntgabe : Option Datum) :
     Option Fristende.Ende :=
@@ -137,11 +180,17 @@ def abs6Rechtzeitig (z : Ziffer) (bieter : Bool) (ausnahme : Wertung.Wertung)
   else vertragsRechtzeitig z bieter ausnahme zuschlag mitteilung bekanntgabe antragstag
 
 /-- § 24: Entscheidung über den Nichtigerklärungsantrag „spätestens jedoch sechs Wochen nach Ablauf der Frist zur Erhebung von
-Einwendungen gemäß § 22 Abs. 3“ (`einwendungsEnde`: letzter Tag dieser Frist). -/
+Einwendungen gemäß § 22 Abs. 3“ (`einwendungsEnde`: letzter Tag dieser Frist).
+
+@key p24
+-/
 def entscheidungNichtigerklaerung (einleitung einwendungsEnde entscheidung : Datum) : Wertung.Wertung :=
   if !inkraft2020 einleitung then .offen else entschiedenInTagen einwendungsEnde entscheidung 42
 
-/-- § 27 Abs 2: einstweilige Verfügung binnen zehn Tagen, nach Zurückstellung zur Verbesserung (`verbessert`) binnen 15 Tagen. -/
+/-- § 27 Abs 2: einstweilige Verfügung binnen zehn Tagen, nach Zurückstellung zur Verbesserung (`verbessert`) binnen 15 Tagen.
+
+@key p27/abs2
+-/
 def entscheidungEinstweilig (einleitung einlangen entscheidung : Datum) (verbessert : Bool) : Wertung.Wertung :=
   if !inkraft2020 einleitung then .offen
   else entschiedenInTagen einlangen entscheidung (if verbessert then 15 else 10)
@@ -159,7 +208,10 @@ inductive FeststellungsAntrag where
 
 /-- § 30 Abs 2: Entscheidung binnen sechs Wochen (42 Tage) nach Einlangen, aber nur für § 28 Abs 1 Z 2 bis 4 und Abs 2 sowie für Z 5
 im Verfahren nach § 8 Abs 4 Z 3. `none`: Das Wiener Vergaberechtsschutzgesetz setzt für diesen Antrag keine Frist; eine
-allgemeine Entscheidungsfrist des VwGVG ist nicht geprüft. -/
+allgemeine Entscheidungsfrist des VwGVG ist nicht geprüft.
+
+@key p30/abs2
+-/
 def entscheidungFeststellung (antrag : FeststellungsAntrag) (einleitung einlangen entscheidung : Datum) :
     Option Wertung.Wertung :=
   match antrag with
@@ -168,7 +220,10 @@ def entscheidungFeststellung (antrag : FeststellungsAntrag) (einleitung einlange
   | _ => some (if !inkraft2020 einleitung then .offen else entschiedenInTagen einlangen entscheidung 42)
 
 /-- § 17 Abs 1: Die Mutwillensstrafe ist höchstens ein Prozent des geschätzten Auftragswertes und höchstens 20 000 Euro. `none`:
-Einleitung vor dem 12. August 2020. -/
+Einleitung vor dem 12. August 2020.
+
+@key p17/abs1/satz1
+-/
 def mutwillenstrafeImRahmen (einleitung : Datum) (auftragswertCent strafeCent : Nat) : Option Bool :=
   if !inkraft2020 einleitung then none else some (imDeckel auftragswertCent strafeCent 2000000)
 

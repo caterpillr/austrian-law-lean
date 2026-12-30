@@ -1,0 +1,3 @@
+{"modul": "AustrianLawLean/Alltagsfristen/OoeVergRSG.lean",
+ "ab_wann": {"bekanntgabe": "Übermittlung oder Bekanntmachung der Entscheidung", "kenntnisEreignis": "Kenntnis vom Zuschlag oder Widerruf"},
+ "zeilen": [{"summe": "61cda6e89b", "id": "ooeVergabeAnfechtung"}, {"summe": "51ab5d8e31", "id": "ooeVergabeFeststellung"}]}

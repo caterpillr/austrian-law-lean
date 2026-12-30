@@ -6,7 +6,7 @@ import AustrianLawLean.LandesVergabe.Fristkern
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Tirol, Gesamtfassung in Kraft am 30. Dezember 2026 (abgefragt am 30. Dezember 2026, CC BY 4.0).
-Gesetzesnummer 20000737. Dokumentnummern (`LTI…`): § 4 `LTI40041106`, § 9 `LTI40041111`, § 10 `LTI40041112`, § 13 `LTI40041115`,
+Gesetzesnummer `20000737`. Dokumentnummern (`LTI…`): § 4 `LTI40041106`, § 9 `LTI40041111`, § 10 `LTI40041112`, § 13 `LTI40041115`,
 § 19 `LTI40041121`, § 21 `LTI40041123`, § 23 `LTI40041125`, § 28 `LTI40041935`.
 
 ## Modelliert
@@ -70,6 +70,39 @@ erschöpfende Suche. Die Lesarten sind, wo nichts anderes steht, solche des Mode
   zählen nicht); § 19 Abs 3 bis 6 (Zulässigkeit).
 * § 21 Abs 1 bis 6 und 9 bis 11 (Voraussetzungen, Folgen, Geldbuße), § 24 (Gebühren).
 
+@nicht-modelliert p4/abs1: Voraussetzungen und Einbringung des Verfahrenshilfeantrags; gerechnet wird nur die Wirkung auf die Feststellungsfrist
+@nicht-modelliert p4/abs3: Voraussetzungen und Einbringung des Verfahrenshilfeantrags; gerechnet wird nur die Wirkung auf die Feststellungsfrist
+@nicht-modelliert p4/abs4: Voraussetzungen und Einbringung des Verfahrenshilfeantrags; gerechnet wird nur die Wirkung auf die Feststellungsfrist
+@nicht-modelliert p9/abs1: Interesse am Vertrag und Schaden werden nicht geprüft; in den Fristfunktionen steckt nur die zeitliche Grenze
+@nicht-modelliert p9/abs2: gemeinsame Anfechtung, aufschiebende Wirkung, Verbindung der Verfahren und Schlichtung
+@nicht-modelliert p9/abs3: gemeinsame Anfechtung, aufschiebende Wirkung, Verbindung der Verfahren und Schlichtung
+@nicht-modelliert p9/abs4: gemeinsame Anfechtung, aufschiebende Wirkung, Verbindung der Verfahren und Schlichtung
+@nicht-modelliert p9/abs5: gemeinsame Anfechtung, aufschiebende Wirkung, Verbindung der Verfahren und Schlichtung
+@nicht-modelliert p10/abs3: Anfechtung der Ausschreibung: eigene, rückwärts gerechnete Frist, hier nicht nachgebaut
+@nicht-modelliert p13/abs1: Parteistellung ohne Frist für Einwendungen; keine Eingabe der Fristfunktionen
+@nicht-modelliert p13/abs2: Parteistellung ohne Frist für Einwendungen; keine Eingabe der Fristfunktionen
+@nicht-modelliert p13/abs4: Parteistellung ohne Frist für Einwendungen; keine Eingabe der Fristfunktionen
+@nicht-modelliert p13/abs3/satz4: sinngemäße Geltung des § 42 Abs 3 AVG (Wiedererlangung der Parteistellung)
+@nicht-modelliert p19/abs1: Zulässigkeit und Inhalt des Antrags, nicht Gegenstand der Fristfunktionen
+@nicht-modelliert p19/abs3: Zulässigkeit und Inhalt des Antrags, nicht Gegenstand der Fristfunktionen
+@nicht-modelliert p19/abs4: Zulässigkeit und Inhalt des Antrags, nicht Gegenstand der Fristfunktionen
+@nicht-modelliert p19/abs5: Zulässigkeit und Inhalt des Antrags, nicht Gegenstand der Fristfunktionen
+@nicht-modelliert p19/abs6: Zulässigkeit und Inhalt des Antrags, nicht Gegenstand der Fristfunktionen
+@nicht-modelliert p21/abs1: Voraussetzungen und Folgen für den Vertrag; modelliert ist nur die Frist, von der sie abhängen
+@nicht-modelliert p21/abs2: Voraussetzungen und Folgen für den Vertrag; modelliert ist nur die Frist, von der sie abhängen
+@nicht-modelliert p21/abs3: Voraussetzungen und Folgen für den Vertrag; modelliert ist nur die Frist, von der sie abhängen
+@nicht-modelliert p21/abs4: Voraussetzungen und Folgen für den Vertrag; modelliert ist nur die Frist, von der sie abhängen
+@nicht-modelliert p21/abs5: Voraussetzungen und Folgen für den Vertrag; modelliert ist nur die Frist, von der sie abhängen
+@nicht-modelliert p21/abs6: Voraussetzungen und Folgen für den Vertrag; modelliert ist nur die Frist, von der sie abhängen
+@nicht-modelliert p21/abs9: Geldbuße mit Bemessung; nicht nachgebaut
+@nicht-modelliert p21/abs10: Geldbuße mit Bemessung; nicht nachgebaut
+@nicht-modelliert p21/abs11: Geldbuße mit Bemessung; nicht nachgebaut
+@nicht-modelliert p23/abs4/satz2: Bemessung nach § 19 VStG ist Ermessen
+@nicht-modelliert p28/abs2: Übergang vom Gesetz von 2006; das Modell gibt für ältere Vergabeverfahren kein Ergebnis
+@nicht-modelliert p28/abs4: Wortlaut für die Zeit bis 28. Februar 2019 nicht nachgebaut; altZ2Unklar gibt dafür kein Ergebnis
+@nicht-modelliert p28/abs5: Wortlaut für die Zeit bis 28. Februar 2019 nicht nachgebaut; altZ2Unklar gibt dafür kein Ergebnis
+@nicht-modelliert p28/abs8: Wortlaut für die Zeit bis 28. Februar 2019 nicht nachgebaut; altZ2Unklar gibt dafür kein Ergebnis
+
 -/
 
 -- Modultabelle: §§ 4 Abs 2, 9 Abs 1, 10 Abs 1 und 2, 13 Abs 3, 19 Abs 2, 21 Abs 7 und 8, 23 Tiroler Vergabenachprüfungsgesetz 2018: Antrags-, Einwendungs-, Feststellungs- und Entscheidungsfristen, Mutwillensstrafe | `ti_feststellung_sechs_monate`, `ti_abs7_bieter_kuerzer`, `ti_mutwillen_konzession`
@@ -81,40 +114,63 @@ open AustrianLawLean.LandesVergabe.Nachpruefung (Zustellweg Ausgang antragsfrist
 open AustrianLawLean.LandesVergabe.Fristkern (Ziffer Verfahrenshilfe Verfahrensart antragAusgang feststellungsFrist vertragsFrist
   vertragsRechtzeitig wahrt einwendungsFrist entschiedenInMonaten entschiedenInTagen imDeckel)
 
-/-- Seit 22. August 2018, gemessen am Tag der Einleitung des Vergabeverfahrens (`einleitung`, siehe Kopf). -/
+/-- Seit 22. August 2018, gemessen am Tag der Einleitung des Vergabeverfahrens (`einleitung`, siehe Kopf).
+
+@key p28/abs1
+-/
 def inkraft2018 (einleitung : Datum) : Bool := Datum.le ⟨2018, 8, 22⟩ einleitung
 
 /-- § 9 Abs 1 und § 10 Abs 1: Antrag auf Nachprüfung am `antragstag`, Frist ab Übermittlung oder Bekanntmachung (`beginn`), nur bis
-zur Erteilung des Zuschlages oder zum Widerruf (`zuschlagOderWiderruf`). Nicht für die Anfechtung der Ausschreibung: deren Frist ist eine andere (nicht modelliert). -/
+zur Erteilung des Zuschlages oder zum Widerruf (`zuschlagOderWiderruf`). Nicht für die Anfechtung der Ausschreibung: deren Frist ist eine andere (nicht modelliert).
+
+@key p10/abs1
+-/
 def antragsEnde (einleitung beginn : Datum) (w : Zustellweg) (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) :
     Option Ausgang :=
   if !inkraft2018 einleitung then none else antragAusgang beginn (antragsfristTage w) zuschlagOderWiderruf antragstag
 
-/-- § 10 Abs 2: Direktvergabe, zehn Tage ab Kenntnis oder Kennenmüssen (`kenntnis`), mit derselben Grenze. -/
+/-- § 10 Abs 2: Direktvergabe, zehn Tage ab Kenntnis oder Kennenmüssen (`kenntnis`), mit derselben Grenze.
+
+@key p10/abs2
+-/
 def direktEnde (einleitung kenntnis : Datum) (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) : Option Ausgang :=
   if !inkraft2018 einleitung then none else antragAusgang kenntnis direktvergabeFristTage zuschlagOderWiderruf antragstag
 
 /-- § 13 Abs 3: zehn Tage für begründete Einwendungen. Für den in Aussicht genommenen Bieter ab Zustellung der persönlichen
-Verständigung, für andere ab Bekanntmachung der Verfahrenseinleitung. -/
+Verständigung, für andere ab Bekanntmachung der Verfahrenseinleitung.
+
+@key p13/abs3/satz1-3
+-/
 def einwendungsEnde (einleitung : Datum) (zuschlagsbieter : Bool) (verstaendigung bekanntmachung : Datum)
     (verhandlung : Option Datum) : Option Fristende.Ende :=
   if !inkraft2018 einleitung then none
   else einwendungsFrist (if zuschlagsbieter then verstaendigung else bekanntmachung) verhandlung false
 
-/-- § 19 Abs 2 mit § 4 Abs 2: Feststellungsantrag nach § 18 Abs 1, sechs Monate ab Kenntnis vom Zuschlag oder Widerruf. -/
+/-- § 19 Abs 2 mit § 4 Abs 2: Feststellungsantrag nach § 18 Abs 1, sechs Monate ab Kenntnis vom Zuschlag oder Widerruf.
+
+@key p19/abs2
+@key p4/abs2
+-/
 def feststellungsEnde (einleitung kenntnis : Datum) (vh : Verfahrenshilfe) : Option Fristende.Ende :=
   if !inkraft2018 einleitung then none else feststellungsFrist kenntnis vh
 
 /-- § 28 Abs 4: Bis 28. Februar 2019 nannte § 21 Abs 7 Z 2 nur Bekanntgaben nach § 61 Abs 1 oder 2 bzw. § 231 Abs 1 oder 2
 BVergG 2018 und § 34 Abs 1 oder 2 BVergGKonz 2018. Ob eine frühere Bekanntgabe darunter fällt, ist keine Eingabe des Modells: dann
-kein Ergebnis. -/
+kein Ergebnis.
+
+@key p28/abs3
+-/
 def altZ2Unklar (z : Ziffer) (bieter : Bool) (bekanntgabe : Option Datum) : Bool :=
   z = .z2 && !bieter && match bekanntgabe with
     | some b => !Datum.le ⟨2019, 3, 1⟩ b
     | none => false
 
 /-- § 21 Abs 7 und 8: Frist, bis zu der der Antrag nach § 18 Abs 1 Z 2, 3 oder 4 (`z`) eingebracht sein muss, damit die Abs 2 bis 6
-gelten. `bieter`: verbliebener Bieter; `ausnahme`: Abs 8 (nur Z 2). -/
+gelten. `bieter`: verbliebener Bieter; `ausnahme`: Abs 8 (nur Z 2).
+
+@key p21/abs7
+@key p21/abs8
+-/
 def abs7Ende (z : Ziffer) (bieter : Bool) (ausnahme : Wertung.Wertung) (einleitung zuschlag : Datum)
     (mitteilung bekanntgabe : Option Datum) :
     Option Fristende.Ende :=
@@ -129,22 +185,34 @@ def abs7Rechtzeitig (z : Ziffer) (bieter : Bool) (ausnahme : Wertung.Wertung)
   else if altZ2Unklar z bieter bekanntgabe ∧ ¬ (z = .z2 ∧ ausnahme = .ja) then .offen
   else vertragsRechtzeitig z bieter ausnahme zuschlag mitteilung bekanntgabe antragstag
 
-/-- § 23 Abs 1: Nichtigerklärung „spätestens jedoch innerhalb von zwei Monaten nach dem Einlangen des Antrages“. -/
+/-- § 23 Abs 1: Nichtigerklärung „spätestens jedoch innerhalb von zwei Monaten nach dem Einlangen des Antrages“.
+
+@key p23/abs1
+-/
 def entscheidungNichtigerklaerung (einleitung einlangen entscheidung : Datum) : Wertung.Wertung :=
   if !inkraft2018 einleitung then .offen else entschiedenInMonaten einlangen entscheidung 2
 
-/-- § 23 Abs 2: einstweilige Verfügung binnen zehn Tagen, nach Zurückstellung zur Verbesserung (`verbessert`) binnen 15 Tagen. -/
+/-- § 23 Abs 2: einstweilige Verfügung binnen zehn Tagen, nach Zurückstellung zur Verbesserung (`verbessert`) binnen 15 Tagen.
+
+@key p23/abs2
+-/
 def entscheidungEinstweilig (einleitung einlangen entscheidung : Datum) (verbessert : Bool) : Wertung.Wertung :=
   if !inkraft2018 einleitung then .offen
   else entschiedenInTagen einlangen entscheidung (if verbessert then 15 else 10)
 
-/-- § 23 Abs 3: Feststellung nach § 18 Abs 1 und 2 binnen vier Monaten nach dem Einlangen. -/
+/-- § 23 Abs 3: Feststellung nach § 18 Abs 1 und 2 binnen vier Monaten nach dem Einlangen.
+
+@key p23/abs3
+-/
 def entscheidungFeststellung (einleitung einlangen entscheidung : Datum) : Wertung.Wertung :=
   if !inkraft2018 einleitung then .offen else entschiedenInMonaten einlangen entscheidung 4
 
 /-- § 23 Abs 4: Höchstgrenze der Mutwillensstrafe „in Nachprüfungsverfahren und in Verfahren zur Erlassung einer einstweiligen
 Verfügung“: ein Prozent des geschätzten Auftragswertes, höchstens 20.000 Euro, bei Konzessionsvergaben (`konzession`) höchstens
-40.000 Euro. `none`: im Feststellungsverfahren (nicht geregelt) oder bei einer Einleitung vor dem 22. August 2018. -/
+40.000 Euro. `none`: im Feststellungsverfahren (nicht geregelt) oder bei einer Einleitung vor dem 22. August 2018.
+
+@key p23/abs4/satz1
+-/
 def mutwillenstrafeImRahmen (einleitung : Datum) (verfahren : Verfahrensart) (auftragswertCent strafeCent : Nat)
     (konzession : Bool) : Option Bool :=
   if !inkraft2018 einleitung then none else

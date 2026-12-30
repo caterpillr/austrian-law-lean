@@ -1,0 +1,3 @@
+{"modul": "AustrianLawLean/Alltagsfristen/TirVergNG.lean",
+ "ab_wann": {"bekanntgabe": "Übermittlung oder Bekanntmachung der Entscheidung", "kenntnisEreignis": "Kenntnis vom Zuschlag oder Widerruf"},
+ "zeilen": [{"summe": "1725a129e2", "id": "tirVergabeAnfechtung"}, {"summe": "14c05f950f", "id": "tirVergabeFeststellung"}]}
