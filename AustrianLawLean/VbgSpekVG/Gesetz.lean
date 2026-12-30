@@ -33,6 +33,7 @@ verstrichen. Die Fassung unterscheidet sich seit 2014 nicht; ein Stichtag ist de
 
 ## Annahmen
 
+* Die Funktionen zu Veranlagungen und zum Veranlagungszweck gelten nur für Veranlagungen im Sinn des Gesetzes: Strategische Unternehmensbeteiligungen aus wirtschafts-, struktur- oder realwirtschaftlichen Gründen sind keine (§ 2 Abs 1 lit c Z 3 und 6).
 * Die Tatsachen (Währung, Nominale, Rating-Stufe, Anteile, Gutachten, Prüferzahl, Zweck) sind Eingaben. Wertungen (gutes Rating, Bonität, Verhältnismäßigkeit, Gewähr, Zustimmung, Verordnung) sind `Wertung`, Voreinstellung nur `offen`.
 * Lesart zu § 6 Abs 1: Die Liste ist nicht ausdrücklich ausschließlich. Das Modell liest Abs 2 („weitere Veranlagungsformen … für zulässig erklären“) so, dass eine Form außerhalb der Liste eine Verordnung braucht (`andere` hängt allein an `verordnung`).
 * Lesart zu § 5 Abs 3: Nur das Ende der Laufzeit wird verglichen (wie in Kärnten).
@@ -62,6 +63,9 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.VbgSpekVG.Gesetz
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
+
+/-- § 14 Abs 1: Monatserster nach der Kundmachung. Das RIS führt die Paragraphen ab 11. Juni 2014; das Modell nimmt den 1. Juli 2014 und antwortet davor `offen`. -/
+def inkraft : Datum := { jahr := 2014, monat := 7, tag := 1 }
 
 /-! ## § 4: Fremdfinanzierung -/
 
@@ -169,11 +173,12 @@ structure VeranlagungsFakten where
   /-- Aktienanteil des Fonds in Prozent (ganze Zahl). -/
   aktienProzent : Nat
 
-/-- § 6 Abs 1 lit a bis c Vorarlberg: Die Form steht nicht entgegen, wenn sie zur Liste gehört und ihre Voraussetzungen erfüllt sind.
+/-- Ein Fonds, der lit c nicht erfüllt, ist nur als weitere Form nach Abs 2 (`andere`) mit Verordnung zulässig. § 6 Abs 1 lit a bis c Vorarlberg: Die Form steht nicht entgegen, wenn sie zur Liste gehört und ihre Voraussetzungen erfüllt sind.
 Eine andere Form hängt an `verordnung` (Abs 2). Lesart: Die Liste ist nicht ausdrücklich ausschließlich (siehe Annahmen des Moduls).
 @key 20000360/p6/abs1
 @key 20000360/p6/abs2 -/
-def veranlagungSteht (v : Veranlagung) (f : VeranlagungsFakten) (verordnung : Wertung) : Wertung :=
+def veranlagungSteht (v : Veranlagung) (f : VeranlagungsFakten) (verordnung : Wertung) (stichtag : Datum) : Wertung :=
+  if Datum.lt stichtag inkraft then offen else
   match v with
   | .einlagen => ofBool f.euro
   | .anleihePfandbrief => und (ofBool f.euro) f.gutesRating
@@ -186,17 +191,18 @@ def veranlagungSteht (v : Veranlagung) (f : VeranlagungsFakten) (verordnung : We
 
 /-- Nicht-Leerheit: Ein gemischter Euro-Fonds mit 70 % Anleihen und 30 % Aktien steht nicht entgegen; mit 69 % Anleihen und 31 % Aktien steht er entgegen. -/
 theorem gemischt_grenze_70 :
-    veranlagungSteht .gemischterFonds { euro := true, gutesRating := offen, ohneWaehrungsrisiko := true, anleihenLitBProzent := 70, aktienProzent := 30 } offen = ja ∧
-    veranlagungSteht .gemischterFonds { euro := true, gutesRating := offen, ohneWaehrungsrisiko := true, anleihenLitBProzent := 69, aktienProzent := 31 } offen = nein := by decide
+    veranlagungSteht .gemischterFonds { euro := true, gutesRating := offen, ohneWaehrungsrisiko := true, anleihenLitBProzent := 70, aktienProzent := 30 } offen ⟨2026, 1, 1⟩ = ja ∧
+    veranlagungSteht .gemischterFonds { euro := true, gutesRating := offen, ohneWaehrungsrisiko := true, anleihenLitBProzent := 69, aktienProzent := 31 } offen ⟨2026, 1, 1⟩ = nein ∧
+    veranlagungSteht .einlagen { euro := true, gutesRating := offen, ohneWaehrungsrisiko := true, anleihenLitBProzent := 0, aktienProzent := 0 } nein ⟨2014, 6, 30⟩ = offen := by decide
 
 /-- **Befund (§ 6 Abs 1 lit a, Eingangssatz „in Euro“):** Eine Einlage, die nicht auf Euro lautet, steht entgegen. -/
-theorem vbgspekvg_einlage_fremdwaehrung_nein (f : VeranlagungsFakten) (verordnung : Wertung) (h : f.euro = false) :
-    veranlagungSteht .einlagen f verordnung = nein := by
-  simp [veranlagungSteht, h, ofBool]
+theorem vbgspekvg_einlage_fremdwaehrung_nein (f : VeranlagungsFakten) (verordnung : Wertung) (s : Datum) (h : f.euro = false)
+    (hs : Datum.lt s inkraft = false) : veranlagungSteht .einlagen f verordnung s = nein := by
+  simp [veranlagungSteht, h, hs, ofBool]
 
 /-- Nicht-Leerheit: Ein gutes Rating ist eine Wertung; ohne Entscheidung bleibt die Anleihe offen. -/
 theorem anleihe_rating_offen :
-    veranlagungSteht .anleihePfandbrief { euro := true, gutesRating := offen, ohneWaehrungsrisiko := true, anleihenLitBProzent := 0, aktienProzent := 0 } nein = offen := by decide
+    veranlagungSteht .anleihePfandbrief { euro := true, gutesRating := offen, ohneWaehrungsrisiko := true, anleihenLitBProzent := 0, aktienProzent := 0 } nein ⟨2026, 1, 1⟩ = offen := by decide
 
 /-! ## § 8: Vier-Augen-Prinzip und Ausnahmen -/
 
@@ -283,24 +289,28 @@ structure SpaeterEndtermin where
 
 /-- § 13 Abs 1 und 3: Anschlussfinanzierung oder Absicherung entgegen dem Gesetz nur zu einem Geschäft aus der Zeit vor Inkrafttreten und mit rechtzeitig
 (bis 31. Mai 2015, ein Sonntag) übermittelter Strategie (`strategie`; ob eine am Montag, 1. Juni 2015 eingelangte Strategie genügt, lässt der
-Text offen, dann Eingabe `offen`). Bis 31. Dezember 2017 hängt es an der laufenden Anpassung (`offen`), danach nur mit einem späteren Endtermin.
+Text offen, dann Eingabe `offen`). Bis 31. Dezember 2017 genügt das mit der Anpassung, danach nur ein späterer Endtermin.
+`anschlussZuAltgeschaeft`: Es ist eine Anschlussfinanzierung oder risikoreduzierende Absicherung im direkten Zusammenhang mit einem vor
+Inkrafttreten abgeschlossenen Geschäft. `anpassung`: Die widersprechenden Geschäfte werden nach der Strategie bis zum Endtermin angepasst.
 @key 20000360/p13/abs1
 @key 20000360/p13/abs3
 @nicht-modelliert 20000360/p13/abs2: Empfänger der Strategie (Landes-Rechnungshof oder Landesregierung); die Übermittlung ist in `strategie` enthalten. -/
-def uebergangRollierung (vorInkraft : Bool) (strategie : Wertung) (heute : Datum) (spaeter : Option SpaeterEndtermin) : Wertung :=
-  und (ofBool vorInkraft) (und strategie
-    (if Datum.le heute anpassungsEnde then offen
+def uebergangRollierung (anschlussZuAltgeschaeft strategie anpassung : Wertung) (heute : Datum) (spaeter : Option SpaeterEndtermin) :
+    Wertung :=
+  und anschlussZuAltgeschaeft (und strategie (und anpassung
+    (if Datum.le heute anpassungsEnde then ja
      else match spaeter with
        | none => nein
-       | some e => und e.zustimmung (und e.begruendet (ofBool (Datum.le heute e.datum)))))
+       | some e => und e.zustimmung (und e.begruendet (ofBool (Datum.le heute e.datum))))))
 
 theorem vbgspekvg_rollierung_grenzen :
-    uebergangRollierung true ja ⟨2017, 12, 31⟩ none = offen ∧
-    uebergangRollierung true ja ⟨2018, 1, 1⟩ none = nein ∧
-    uebergangRollierung true ja ⟨2019, 12, 31⟩ (some ⟨⟨2019, 12, 31⟩, ja, ja⟩) = ja ∧
-    uebergangRollierung true ja ⟨2020, 1, 1⟩ (some ⟨⟨2019, 12, 31⟩, ja, ja⟩) = nein ∧
-    uebergangRollierung true ja ⟨2018, 1, 1⟩ (some ⟨⟨2019, 12, 31⟩, ja, offen⟩) = offen ∧
-    uebergangRollierung true ja ⟨2018, 1, 1⟩ (some ⟨⟨2019, 12, 31⟩, nein, ja⟩) = nein ∧
-    uebergangRollierung false ja ⟨2017, 1, 1⟩ none = nein := by decide
+    uebergangRollierung ja ja ja ⟨2017, 12, 31⟩ none = ja ∧
+    uebergangRollierung ja ja ja ⟨2018, 1, 1⟩ none = nein ∧
+    uebergangRollierung ja ja ja ⟨2019, 12, 31⟩ (some ⟨⟨2019, 12, 31⟩, ja, ja⟩) = ja ∧
+    uebergangRollierung ja ja ja ⟨2020, 1, 1⟩ (some ⟨⟨2019, 12, 31⟩, ja, ja⟩) = nein ∧
+    uebergangRollierung ja ja ja ⟨2018, 1, 1⟩ (some ⟨⟨2019, 12, 31⟩, ja, offen⟩) = offen ∧
+    uebergangRollierung ja ja ja ⟨2018, 1, 1⟩ (some ⟨⟨2019, 12, 31⟩, nein, ja⟩) = nein ∧
+    uebergangRollierung nein ja ja ⟨2017, 1, 1⟩ none = nein ∧
+    uebergangRollierung ja ja nein ⟨2017, 1, 1⟩ none = nein := by decide
 
 end AustrianLawLean.VbgSpekVG.Gesetz

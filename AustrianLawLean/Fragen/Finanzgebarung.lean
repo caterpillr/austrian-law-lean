@@ -49,12 +49,12 @@ theorem frage_vorarlberg_zweck :
   decide
 
 /-- **Frage:** Ihre Gemeinde in Vorarlberg will in einen Euro-Mischfonds investieren, der zu 69 Prozent aus gut bewerteten Euro-Anleihen und zu 31 Prozent aus Aktien besteht. Darf sie das?
-    **Antwort:** Nein. Mindestens 70 Prozent müssen gut bewertete Euro-Anleihen sein, der Rest Aktien (§ 6 Abs 1 lit c Vorarlberger Spekulationsverbotsgesetz). -/
+    **Antwort:** Nein. Mindestens 70 Prozent müssen gut bewertete Euro-Anleihen sein, der Rest Aktien. Anderes gälte nur, wenn die Landesregierung eine solche Form mit Verordnung zulässt (§ 6 Vorarlberger Spekulationsverbotsgesetz). -/
 theorem frage_vorarlberg_fonds :
     AustrianLawLean.VbgSpekVG.Gesetz.veranlagungSteht .gemischterFonds
-      { euro := true, gutesRating := offen, ohneWaehrungsrisiko := true, anleihenLitBProzent := 69, aktienProzent := 31 } offen = nein ∧
+      { euro := true, gutesRating := offen, ohneWaehrungsrisiko := true, anleihenLitBProzent := 69, aktienProzent := 31 } offen { jahr := 2026, monat := 12, tag := 30 } = nein ∧
     AustrianLawLean.VbgSpekVG.Gesetz.veranlagungSteht .gemischterFonds
-      { euro := true, gutesRating := offen, ohneWaehrungsrisiko := true, anleihenLitBProzent := 70, aktienProzent := 30 } offen = ja := by
+      { euro := true, gutesRating := offen, ohneWaehrungsrisiko := true, anleihenLitBProzent := 70, aktienProzent := 30 } offen { jahr := 2026, monat := 12, tag := 30 } = ja := by
   decide
 
 /-- **Frage:** Ihre kleine Gemeinde in Vorarlberg hat zu wenig Fachleute und will einen Zinstausch ohne zweiten Prüfer und ohne Gutachten abschließen. Geht das?
@@ -73,7 +73,7 @@ theorem frage_ooe_einlage :
   decide
 
 /-- **Frage:** Darf Ihre Gemeinde in Oberösterreich heute Bundesschatzscheine kaufen?
-    **Antwort:** Ja. Seit 12. Mai 2026 lässt eine Verordnung Veranlagungen bei der Republik in Form von Bundesschatzscheinen zu (§ 1 Oö. Bundesschatz-Veranlagungsverordnung). -/
+    **Antwort:** Ja. Seit 12. Mai 2026 lässt eine Verordnung Veranlagungen bei der Republik in Form von Bundesschatzscheinen zu (§ 1 Oö. Bundesschatz-Veranlagungsverordnung). Die Finanzgebarung muss trotzdem risikoarm sein und vor dem Kauf wie jedes Geschäft geprüft werden (§§ 3 und 8 Oö. FGSVG). -/
 theorem frage_ooe_bundesschatz :
     AustrianLawLean.OoeFGSVG.Gesetz.veranlagungSteht .bundesschatz
       { euro := true, gutesRating := offen, ohneWaehrungsrisiko := true, gebietskoerperschaft := false } nein
