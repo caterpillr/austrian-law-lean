@@ -92,12 +92,14 @@ def erneuert50 (erneuerungCent neuinvestCent : Nat) : Bool :=
 
 /-- Das späteste mögliche Ende, wenn sich ein Jahrestag am freien Tag verschiebt (Wochenende, Feiertag, Karfreitag). -/
 def spaetestesEnde (jahrestag : Datum) : AustrianLawLean.AVG.Fristen.Tag :=
-  (Fristende.Regel.zivilrecht.ende Fristende.argKalender jahrestag.toTag).spaet
+  if jahrestag.jahr < 2000 then jahrestag.toTag
+  else (Fristende.Regel.zivilrecht.ende Fristende.argKalender jahrestag.toTag).spaet
 
 /-- § 11 Abs 4 für eine Zusicherung. `unter2009`: Eingabe, ob die Zusicherung nach § 7 Fassung BGBl. I Nr. 13/2009
     erteilt wurde. `nein`: die Regel gilt nicht, `none` (nicht geregelt). Sonst `nein` (nicht verfallen), `ja`
     (verfallen) oder `offen`. Ein Ende am Jahrestag selbst oder davor ist `nein`. Mit Verlängerung (`verl = ja`) gilt
-    das Ende nach sechs Jahren, ohne Verlängerung nach vier. Vom Jahrestag bis zum nächsten Werktag `offen`. -/
+    das Ende nach sechs Jahren, ohne Verlängerung nach vier. Vom Jahrestag bis zum nächsten Werktag `offen`.
+    Eine Zusicherung vor 2009 kann nicht nach der Fassung von 2009 erteilt sein: `offen`. -/
 def verfallen (zusicherung inbetrieb : Datum) (verl unter2009 : Wertung) : Option Wertung :=
   let e4 := zusicherung.plusJahre 4
   let e6 := zusicherung.plusJahre 6
@@ -116,8 +118,8 @@ def verfallen (zusicherung inbetrieb : Datum) (verl unter2009 : Wertung) : Optio
         else .ja
   match unter2009 with
   | .nein => none
-  | .ja => some r
-  | .offen => some (if r = .nein then .nein else .offen)
+  | .ja => some (if zusicherung.jahr < 2009 then .offen else r)
+  | .offen => some (if zusicherung.jahr < 2009 then .offen else if r = .nein then .nein else .offen)
 
 /-- Geltungsbeginn der Fassung von § 11 Abs 4 (§§ 2, 5, 11: seit 1. 2. 2015). -/
 def geltungsbeginn : Datum := ⟨2015, 2, 1⟩
@@ -162,9 +164,9 @@ theorem erneuert50_monoton (e e' n : Nat) (h : e ≤ e') (hn : erneuert50 e n = 
 /-- Geht die Anlage bis zum Jahrestag in Betrieb, ist die Zusicherung nicht verfallen; die Verlängerung und die
     Verschiebung spielen dann keine Rolle. -/
 theorem verfallen_nicht_bis_vier_jahre (z inb : Datum) (verl unter2009 : Wertung)
-    (h : Datum.le inb (z.plusJahre 4) = true) :
+    (h : Datum.le inb (z.plusJahre 4) = true) (hz : ¬ z.jahr < 2009) :
     verfallen z inb verl unter2009 = if unter2009 = .nein then none else some .nein := by
-  cases unter2009 <;> simp [verfallen, h]
+  cases unter2009 <;> simp [verfallen, h, hz]
 
 /-- Beispiel Verschiebung: Zusicherung am 1. 3. 2010, Jahrestag 1. 3. 2014 (ein Samstag).
     Am Jahrestag `nein`; am Sonntag und am Montag (nächster Werktag) `offen`; ab 4. 3. 2014 `ja`
