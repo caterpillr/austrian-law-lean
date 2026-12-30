@@ -1,8 +1,9 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Vorarlberg, Servituten-Ablösungsgesetz: Ablösung in Geld, Gegenleistung und Deckel (§§ 2, 5, 8, 15)
+# Vorarlberg, Servituten-Ablösungsgesetz: Ablösung in Geld, Gegenleistung, Deckel und Fristen (§§ 2, 5, 8, 14, 15)
 
 Servituten-Ablösungsgesetz (Vorarlberg), Wortlaut aus dem RIS, Fassung vom 30. Dezember 2026 (Gesetzesnummer 20000778),
 CC BY 4.0.
@@ -21,17 +22,30 @@ nach § 4; Rechte durch dauernden Ersatz entbehrlich).
 § 8 Abs 6: „In den Urkunden festgelegte Gegenleistungen sind in allen Fällen in Geld abzulösen, wobei der Jahreswert mit
 4 Prozent zu kapitalisieren ist.“
 
+§ 8 Abs 7 Satz 1: „Der Ausgleichsbetrag ist drei Monate nach Rechtskraft der Ablösungsurkunde fällig und allenfalls samt
+gesetzlichen Zinsen vom Fälligkeitstage bei der Behörde binnen einer von dieser nach Maßgabe der Verhältnisse zu bestimmenden
+Frist zu erlegen.“
+
+§ 14 Abs 1: „Findet die Ablösung in Geld statt, so ist, falls kein Übereinkommen der Parteien über den Ablösungsbetrag zustande
+kommt, derselbe von der Behörde auf Grund eines Sachverständigengutachten festzusetzen.“ Abs 2: „Ein Übereinkommen der
+Beteiligten über den Ablösungsbetrag unterliegt der behördlichen Genehmigung, welche versagt werden kann, wenn nach dem
+Ausspruch der Sachverständigen der Ablösungsbetrag derart niedrig wäre, dass dies einer Verschleuderung der Rechte
+gleichkäme.“
+
+§ 15 Abs 1: „Die Ablösungsbeträge sind binnen dreier Monate nach Rechtskraft der Ablösungsurkunde bei der Behörde zu erlegen.“
+
 § 15 Abs 2 Z 1 und Z 2: die Verwendungen der Ablösungskapitalien, je nach den Fällen des § 5 (Z 1 lit a bis e für § 5 Punkt 2
 und 3; Z 2 lit a bis c für § 5 Punkt 1 und 4, „aber ausschließlich nur“).
 
-Fassung: § 2 (`LVB40010114`); § 5 (`LVB40010117`); § 8 (`LVB40010136`); § 15 (`LVB40010139`); Gesetzesnummer `20000778`.
+Fassung: § 2 (`LVB40010114`); § 5 (`LVB40010117`); § 8 (`LVB40010136`); § 14 (`LVB40026878`); § 15 (`LVB40010139`); Gesetzesnummer `20000778`.
 
 ## Geltungsbeginn
 
 `zulaessigAm` antwortet ab dem 1. Jänner 2014 (`none` davor); die übrigen Funktionen (`deckel`, `verwendung`,
-`kapitalAusJahreswert`) haben kein Datum und gelten für die geltende Fassung. Die Fassungen von § 8 und § 15 gelten seit 1. Jänner 2014,
-§ 2 und § 5 seit 1921 (`LVB40010114`, `LVB40010117`). In den früheren Fassungen (1921 bis 2013) lauten § 8 Abs 3 und 6 gleich und
-§ 15 Abs 1 bis auf die Bezeichnung der Behörde; modelliert sind sie nicht. § 14 (seit 1. April 2017) ist nicht modelliert.
+`kapitalAusJahreswert`, `ablosungsbetrag`) haben kein Datum und gelten für die geltende Fassung. Die Fassungen von § 8 und § 15 gelten seit 1. Jänner 2014,
+§ 2 und § 5 seit 1921 (`LVB40010114`, `LVB40010117`). Die Fristen des § 8 Abs 7 und des § 15 Abs 1 rechnet das Modell für eine
+Rechtskraft ab dem 1. Jänner 2014. In den früheren Fassungen (1921 bis 2013) lauten § 8 Abs 3 und 6 gleich und
+§ 15 Abs 1 bis auf die Bezeichnung der Behörde; modelliert sind sie nicht. § 14 steht in dieser Fassung seit 1. April 2017; frühere Fassungen sind nicht abgeglichen.
 
 ## Rechtsprechung
 
@@ -53,6 +67,9 @@ in § 5, Gruppen in § 15) sind deshalb Lesarten und keine Rechtsprechung.
 * Der Deckel des § 8 Abs 3 greift nur, wenn auf dem Ablösungsgrundstück Nutzungen möglich sind, die das urkundlich festgesetzte
   Maß übersteigen (Eingabe `mehr`); sonst gibt § 8 Abs 3 keine Geldentschädigung und nennt keine Grenze (`abs3GreiftNicht`).
 * Die vier Ziffern des § 5 sind Alternativen (Lesart; siehe `notwendig`).
+* **Drei Monate nach Rechtskraft** (§ 8 Abs 7, § 15 Abs 1): Monate zählen bis zum gleichen Monatstag (bei fehlendem Tag zum
+  Monatsletzten). Ob ein Ende am Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt, sagt der Text nicht; das Ergebnis
+  ist dann die Spanne vom rechnerischen bis zum verschobenen Tag (Lesart).
 
 ## Befunde
 
@@ -67,23 +84,22 @@ in § 5, Gruppen in § 15) sind deshalb Lesarten und keine Rechtsprechung.
 * § 1 bis § 4: Grundsätze, Abtretung von Grund und Boden und deren Auswahl (Sachverständige). § 4 Abs 2: die Ablösung durch Zahlung für den
   den Gutsbedarf übersteigenden Teil ist nicht modelliert; ebenso die Teilbarkeit („insoweit“) der Ablösung in § 5, die nur mit
   einem Betrag für einen Teil der Rechte gedacht ist.
-* § 8 Abs 1, 2, 4, 5 und 7: Auswahl des Grundstücks, Restgut, Nutzungsüberlassung, Ortsüblichkeit der Preise, Fälligkeit und
-  gesetzliche Zinsen. Die Frist von drei Monaten nach Rechtskraft (§ 8 Abs 7 und § 15 Abs 1) wird nicht gerechnet: die
-  Zählweise und eine mögliche Verschiebung sind nicht geregelt (Rahmen als Parameter, nicht fest verdrahtet).
-* § 14: Festsetzung des Ablösungsbetrages durch Gutachten und die Genehmigung eines Übereinkommens, die bei einer
-  Verschleuderung der Rechte versagt werden kann (Wertung ohne Maßstab in Zahlen).
-* § 15 Abs 2 Satz 1 (Erlag und Anlage der Kapitalien), Abs 3 (Realgericht) und Abs 1 (Erlag binnen drei Monaten).
+* § 8 Abs 1, 2, 4 und 5 sowie Abs 7 Satz 2: Auswahl des Grundstücks, Restgut, Nutzungsüberlassung, Ortsüblichkeit der Preise und
+  die Entscheidung der Behörde, wie der Ausgleichsbetrag ausgefolgt wird. Die gesetzlichen Zinsen und die von der Behörde
+  bestimmte Erlagsfrist des § 8 Abs 7 werden nicht gerechnet.
+* § 15 Abs 2 Satz 1 (Anlage der Kapitalien) und Abs 3 (Realgericht).
 * § 10 bis § 13 und § 16 bis § 36: Lasten, Agrargemeinschaften, Neuregulierung, Behörde und Verfahren, UVP (§§ 43a bis 43h).
 * § 26 bis § 35: Bau- und Nutzholz, Holz- und Streuabgaben, Ersatz, Rente und Aufforstung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 5, 8 Abs 3 und 6, 15 Abs 2 Servituten-Ablösungsgesetz (Vorarlberg): Ablösung in Geld, Kapitalisierung und Deckel | `vlbgsag_zulaessig_nie_ja`, `halb_groesste`
+-- Modultabelle: §§ 2, 5, 8 Abs 3, 6 und 7, 14, 15 Abs 1 und 2 Servituten-Ablösungsgesetz (Vorarlberg): Ablösung in Geld, Genehmigung, Fristen und Deckel | `vlbgsag_zulaessig_nie_ja`, `halb_groesste`
 
 namespace AustrianLawLean.VlbgSAG.Ablosung
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht)
 
@@ -92,10 +108,64 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht)
 @nicht-modelliert p8/abs2: Arrondierung und Restgut; die Einlösung des Restgutes ist eine Wertung.
 @nicht-modelliert p8/abs4: Überlassung schlagreifer Bestände; das Ermessen über die Nachhaltigkeit ist nicht geregelt.
 @nicht-modelliert p8/abs5: Ortsübliche Preise und Zinsfuß durch Sachverständige; keine Zahl im Gesetz.
-@nicht-modelliert p8/abs7: Fälligkeit drei Monate nach Rechtskraft; Zählweise und Verschiebung nicht geregelt, daher nicht gerechnet.
-@nicht-modelliert p15/abs1: Erlag der Ablösungsbeträge binnen drei Monaten nach Rechtskraft; Frist nicht gerechnet, wie bei § 8 Abs 7.
+@nicht-modelliert p8/abs7/satz2: Entscheidung der Behörde über Verwendung oder Ausfolgung; kein Maßstab in Zahlen.
+@nicht-modelliert p8/abs7/satz3: Fußnote des RIS zur Fassung, kein Normtext.
+@nicht-modelliert p14/abs2/satz2: Fußnote des RIS zur Fassung, kein Normtext.
 @nicht-modelliert p15/abs3: Ausfolgung von Kapitalien nur mit Zustimmung des Realgerichtes; Rechte dritter Personen sind Verfahrensfragen. -/
 def modellBeginn : Datum := ⟨2014, 1, 1⟩
+
+/-- Drei Monate nach Rechtskraft der Ablösungsurkunde (`rechtskraft`), mit offener Verschiebung: Spanne vom rechnerischen bis
+zum nach § 33 Abs 2 AVG verschobenen Tag. `none` für eine Rechtskraft vor dem 1. Jänner 2014. -/
+def dreiMonateNachRechtskraft (rechtskraft : Datum) : Option Fristende.Ende :=
+  if Datum.lt rechtskraft modellBeginn then none else
+  let r := rechtskraft.plusMonate 3
+  some (Fristende.Ende.aus r.toTag (Fristende.fristendeAvg33 r).toTag)
+
+/-- § 8 Abs 7 Satz 1: Fälligkeit des Ausgleichsbetrags bei der Abtretung von Grund, drei Monate nach Rechtskraft. @key p8/abs7/satz1 -/
+def faelligkeitAusgleich (rechtskraft : Datum) : Option Fristende.Ende := dreiMonateNachRechtskraft rechtskraft
+
+/-- § 15 Abs 1: Die Ablösungsbeträge in Geld sind binnen drei Monaten nach Rechtskraft bei der Behörde zu erlegen. @key p15/abs1 -/
+def erlagEnde (rechtskraft : Datum) : Option Fristende.Ende := dreiMonateNachRechtskraft rechtskraft
+
+/-- § 15 Abs 1: Rechtskraft am 2. März 2026: Ende am 2. Juni. Am 5. Februar: der 5. Mai. Rechtskraft am 6. März 2026: der 6. Juni
+ist ein Samstag, offen bis Montag, 8. Juni. Vor 2014 keine Antwort. -/
+theorem vlbg_erlag_frist :
+    erlagEnde ⟨2026, 3, 2⟩ = some (.am (Datum.toTag ⟨2026, 6, 2⟩)) ∧
+    faelligkeitAusgleich ⟨2026, 2, 5⟩ = some (.am (Datum.toTag ⟨2026, 5, 5⟩)) ∧
+    erlagEnde ⟨2026, 3, 6⟩ = some (.offen (Datum.toTag ⟨2026, 6, 6⟩) (Datum.toTag ⟨2026, 6, 8⟩)) ∧
+    erlagEnde ⟨2013, 12, 31⟩ = none ∧
+    erlagEnde ⟨2014, 1, 1⟩ = some (.am (Datum.toTag ⟨2014, 4, 1⟩)) := by
+  decide +kernel
+
+/-- Wie der Ablösungsbetrag bei der Ablösung in Geld bestimmt wird (§ 14). -/
+inductive Betragsweg where
+  /-- Kein Übereinkommen: Die Behörde setzt den Betrag nach einem Sachverständigengutachten fest. -/
+  | behoerdeSetztFest
+  /-- Übereinkommen: Es braucht die behördliche Genehmigung. -/
+  | genehmigungNoetig
+  /-- Übereinkommen, das die Behörde ablehnen darf (Verschleuderung nach den Sachverständigen). -/
+  | genehmigungVersagbar
+  /-- Ob ein Übereinkommen vorliegt, ist offen. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 14 Abs 1 und 2: `uebereinkommen`: Die Parteien haben sich über den Betrag geeinigt; `verschleuderung`: Nach dem Ausspruch
+der Sachverständigen wäre der Betrag derart niedrig, dass dies einer Verschleuderung gleichkäme. Die Genehmigung „kann“ dann
+versagt werden (Ermessen). Ohne diese Feststellung sagt der Text über eine Versagung nichts. @key p14/abs1
+@key p14/abs2 -/
+def ablosungsbetrag (uebereinkommen verschleuderung : Wertung) : Betragsweg :=
+  match uebereinkommen with
+  | .nein => .behoerdeSetztFest
+  | .offen => .offen
+  | .ja => if verschleuderung = .ja then .genehmigungVersagbar else .genehmigungNoetig
+
+/-- § 14: Ohne Übereinkommen setzt die Behörde fest, gleich wie niedrig ein Betrag wäre; mit Übereinkommen braucht es immer die
+Genehmigung, versagbar nur, wenn die Verschleuderung festgestellt ist. @key p14/abs2 -/
+theorem vlbg_uebereinkommen_genehmigung :
+    ablosungsbetrag .nein .ja = .behoerdeSetztFest ∧ ablosungsbetrag .nein .nein = .behoerdeSetztFest ∧
+    ablosungsbetrag .ja .ja = .genehmigungVersagbar ∧ ablosungsbetrag .ja .nein = .genehmigungNoetig ∧
+    ablosungsbetrag .ja .offen = .genehmigungNoetig ∧ ablosungsbetrag .offen .ja = .offen := by
+  decide
 
 /-- § 8 Abs 6: Das Kapital in Cent, das ein Jahreswert von `j` Cent bei 4 Prozent ergibt, ist `j · 100 / 4`, also `j · 25`.
 Die Division geht ohne Rest auf; eine Rundung ist nicht nötig. Beispiel: 1 000 Euro im Jahr ergeben 25 000 Euro. @key p8/abs6 -/

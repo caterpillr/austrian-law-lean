@@ -7,7 +7,8 @@ Keine Rechtsauskunft. Siehe README.
 
 Gemeinsamer Rechenkern für die Vergaberechtsschutzgesetze von Oberösterreich, Tirol und Wien. Die drei Gesetze verwenden an diesen
 Stellen denselben Aufbau; welche Zahl, welcher Stichtag und welche Abweichung gilt, steht in den Länder-Modulen mit Fundstelle. Die
-Antragsfristen selbst (10 und 15 Tage, Direktvergabe, Grenze Zuschlag) kommen aus `LandesVergabe.Nachpruefung`.
+Antragsfristen selbst (10 und 15 Tage, Direktvergabe, Grenze Zuschlag, Anfechtung der Ausschreibung) kommen aus
+`LandesVergabe.Nachpruefung`.
 
 ## Geltungsbeginn
 
@@ -27,6 +28,10 @@ Baustein ohne eigene Vorschrift und ohne Fassung: Ab wann eine Regel gilt, steht
 * **COVID-19** (März und April 2020): Fristen in dieser Zeit werden nicht gerechnet (`covidBetroffen`, bis 30. April 2020; beim Antrag auf Nachprüfung `covidBetroffenAntrag` mit dem Stichtag 5. April für den Beginn). Bei den
   Entscheidungsfristen bleibt `ja` stehen, wenn schon bis zum rechnerischen Ende entschieden wurde, denn eine Hemmung verlängert nur.
 
+* **Ausschreibung bei einer Direktvergabe mit vorheriger Bekanntmachung** (`ausschreibungAusgang`): Abs 3 nimmt sie von der
+  Verlängerung aus. Das Modell nimmt dafür die zehn Tage des Abs 2 (Direktvergabe) ab der Bekanntmachung, auch auf dem Postweg
+  (Lesart: die kürzere Frist).
+
 ## Nicht modelliert
 
 * Die Hemmung selbst (§§ 1 und 2 COVID-19-VwBG) wird nicht gerechnet, nur der betroffene Zeitraum ausgeschieden.
@@ -35,8 +40,8 @@ Baustein ohne eigene Vorschrift und ohne Fassung: Ab wann eine Regel gilt, steht
 namespace AustrianLawLean.LandesVergabe.Fristkern
 
 open AustrianLawLean.Grundlagen
-open AustrianLawLean.LandesVergabe.Nachpruefung (Ausgang mitZuschlagsgrenze fristende covidBetroffen covidBetroffenAntrag
-  innerhalbMonate innerhalbTage)
+open AustrianLawLean.LandesVergabe.Nachpruefung (Ausgang Zustellweg mitZuschlagsgrenze fristende covidBetroffen covidBetroffenAntrag
+  innerhalbMonate innerhalbTage antragsfristTage direktvergabeFristTage ausschreibungsEnde)
 
 /-- Die Tageszahl (`Datum.toTag`) ist nur für Daten ab dem Jahr 2000 zählbar; jede Frist hier beginnt später. -/
 def zaehlbar (d : Datum) : Bool := Datum.le ⟨2000, 1, 1⟩ d
@@ -51,6 +56,25 @@ def antragAusgang (beginn : Datum) (tage : Nat) (zuschlagOderWiderruf : Option D
   | .nichtMehrZulaessig => some .nichtMehrZulaessig
   | x =>
     if covidBetroffenAntrag beginn tage then none
+    else if x = .amZuschlagstag ∧ zaehlbar antragstag ∧ e.spaet < antragstag.toTag then some (.bis e)
+    else some x
+
+/-- Anfechtung der Ausschreibung: rückwärts vom Ablauf der Angebotsfrist (`angebotsfristEnde`) gerechnet (`ausschreibungsEnde`:
+acht Tage davor sicher, der siebte Tag davor offen, sofern die Frist ab der Bekanntmachung mehr als 17 Tage, ohne
+elektronische Bereitstellung mehr als 22 Tage beträgt; sonst die Frist des Abs 1), bei einer Direktvergabe mit vorheriger
+Bekanntmachung zehn Tage ab der Bekanntmachung (Lesart, siehe Kopf). Grenze Zuschlag und Widerruf und COVID-Zeit wie bei
+`antragAusgang`. `none` auch, wenn die Angebotsfrist nicht nach der Bekanntmachung endet. -/
+def ausschreibungAusgang (bekanntmachung angebotsfristEnde : Datum) (direktMitBek elektronisch : Bool) (w : Zustellweg)
+    (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) : Option Ausgang :=
+  if Datum.le angebotsfristEnde bekanntmachung then none else
+  let e := if direktMitBek then fristende bekanntmachung direktvergabeFristTage
+    else ausschreibungsEnde bekanntmachung angebotsfristEnde false elektronisch w
+  let tage := if direktMitBek then direktvergabeFristTage
+    else max (antragsfristTage w) (angebotsfristEnde.toTag - bekanntmachung.toTag - 7)
+  match mitZuschlagsgrenze zuschlagOderWiderruf antragstag (.bis e) with
+  | .nichtMehrZulaessig => some .nichtMehrZulaessig
+  | x =>
+    if covidBetroffenAntrag bekanntmachung tage then none
     else if x = .amZuschlagstag ∧ zaehlbar antragstag ∧ e.spaet < antragstag.toTag then some (.bis e)
     else some x
 
@@ -100,8 +124,10 @@ def nachZuschlag (zuschlag : Datum) : Option Fristende.Ende :=
 /-- Frist, bis zu der der Antrag eingebracht sein muss, damit die Folgen für den Vertrag (Nichtigerklärung, Aufhebung) eintreten
 können. `bieter`: verbliebener Bieter im Vergabeverfahren. Er hat 30 Tage ab der Mitteilung der Zuschlagserteilung
 (`mitteilung`, `none`: nicht erfolgt oder nicht bekannt, dann kein Ende). Wer nicht verblieben ist, hat bei Z 2 30 Tage ab der erstmaligen Verfügbarkeit der Bekanntgabe (`bekanntgabe`), bei
-Z 3 oder 4 nennt der zweite Satz keine Frist, es bleibt beim ersten (sechs Monate, Lesart). `ausnahme`: Ausnahme für die Vergabe
-ohne vorherige Bekanntmachung; sie betrifft nur Z 2. Ist sie nicht verneint, gibt es kein Ende. -/
+Z 3 oder 4 nennt der zweite Satz keine Frist, es bleibt beim ersten (sechs Monate, Lesart). `ausnahme`: die Ausnahme des
+letzten Absatzes (Auftraggeber hat die begründete Zuschlagsentscheidung zulässig bekannt gemacht und erst nach zehn Tagen
+zugeschlagen; die weiteren Voraussetzungen nennen die Länder-Module); sie betrifft nur Z 2. Ist sie nicht verneint, gibt es kein
+Ende. -/
 def vertragsFrist (z : Ziffer) (bieter : Bool) (ausnahme : Wertung.Wertung) (zuschlag : Datum)
     (mitteilung bekanntgabe : Option Datum) : Option Fristende.Ende :=
   let dreissig (o : Option Datum) : Option Fristende.Ende :=
@@ -119,11 +145,25 @@ def wahrt (ende : Option Fristende.Ende) (tag : Datum) : Wertung.Wertung :=
   | none => .offen
   | some e => e.rechtzeitig tag.toTag
 
-/-- Ob ein Antrag am `antragstag` die Frist wahrt, von der die Folgen für den Vertrag abhängen. Steht die Ausnahme ohne
-Bekanntmachung für Z 2 fest (`ausnahme = ja`), gelten die Folgen nicht, gleich wann der Antrag kommt: `nein`. -/
+/-- Ob der Feststellungsantrag am `antragstag` weder durch die Frist (`ende`) noch durch den Vorrang der Nachprüfung
+ausgeschlossen ist. `nachpruefungMoeglich`: Der behauptete Verstoß hätte im Rahmen eines Nachprüfungsverfahrens geltend
+gemacht werden können; dann ist der Antrag unzulässig (`nein`), gleich wann er kommt. `ja` heißt nur, dass Frist und dieser
+Ausschluss nicht entgegenstehen. -/
+def feststellungWahrt (ende : Option Fristende.Ende) (nachpruefungMoeglich : Wertung.Wertung) (antragstag : Datum) :
+    Wertung.Wertung :=
+  match nachpruefungMoeglich with
+  | .ja => .nein
+  | .nein => wahrt ende antragstag
+  | .offen => if wahrt ende antragstag = .nein then .nein else .offen
+
+/-- Ob ein Antrag am `antragstag` die Frist wahrt, von der die Folgen für den Vertrag abhängen. Steht die Ausnahme (bekannt
+gemachte Zuschlagsentscheidung, siehe Länder-Module) für Z 2 fest (`ausnahme = ja`), gelten die Folgen nicht, gleich wann der
+Antrag kommt: `nein`. Ist sie offen und wäre der Antrag auch ohne sie verspätet, steht `nein` ebenfalls fest. -/
 def vertragsRechtzeitig (z : Ziffer) (bieter : Bool) (ausnahme : Wertung.Wertung) (zuschlag : Datum)
     (mitteilung bekanntgabe : Option Datum) (antragstag : Datum) : Wertung.Wertung :=
   if z = .z2 ∧ ausnahme = .ja then .nein
+  else if z = .z2 ∧ ausnahme = .offen then
+    if wahrt (vertragsFrist z bieter .nein zuschlag mitteilung bekanntgabe) antragstag = .nein then .nein else .offen
   else wahrt (vertragsFrist z bieter ausnahme zuschlag mitteilung bekanntgabe) antragstag
 
 /-- Zehn Tage für begründete Einwendungen ab `beginn` (Zustellung der Verständigung oder Bekanntmachung). Findet vorher eine
@@ -170,6 +210,66 @@ def imDeckel (auftragswertCent strafeCent deckelCent : Nat) : Bool :=
 theorem imDeckel_hoechstens (a s d : Nat) (h : imDeckel a s d = true) : s ≤ d := by
   simp only [imDeckel, Bool.and_eq_true, decide_eq_true_eq] at h
   exact h.2
+
+/-- Ist die Ausnahme offen, aber schon die Frist ohne sie abgelaufen, gilt für Z 2 `nein`; vorher bleibt es offen. Verbliebener
+Bieter, Mitteilung am 2. März 2026: der 30. Tag ist der 1. April. -/
+theorem vertrag_ausnahme_offen_nach_ablauf_nein :
+    vertragsRechtzeitig .z2 true .offen ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) none ⟨2026, 4, 1⟩ = .offen ∧
+    vertragsRechtzeitig .z2 true .offen ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) none ⟨2026, 4, 2⟩ = .nein := by
+  decide +kernel
+
+/-- Der Vorrang der Nachprüfung: Steht er fest, ist der Antrag nie zulässig; ist er offen, bleibt nur der Fristablauf sicher. -/
+theorem feststellung_vorrang_nachpruefung :
+    feststellungWahrt (some (.am (Datum.toTag ⟨2026, 9, 2⟩))) .ja ⟨2026, 3, 3⟩ = .nein ∧
+    feststellungWahrt (some (.am (Datum.toTag ⟨2026, 9, 2⟩))) .nein ⟨2026, 9, 2⟩ = .ja ∧
+    feststellungWahrt (some (.am (Datum.toTag ⟨2026, 9, 2⟩))) .offen ⟨2026, 9, 2⟩ = .offen ∧
+    feststellungWahrt (some (.am (Datum.toTag ⟨2026, 9, 2⟩))) .offen ⟨2026, 9, 3⟩ = .nein ∧
+    feststellungWahrt none .offen ⟨2026, 9, 3⟩ = .offen := by
+  decide +kernel
+
+/-- Ausschreibung: Bekanntmachung am Montag, 2. März 2026. Angebotsfrist 17 Tage (bis 19. März): zehn Tage, Ende 12. März. 18 Tage
+(bis 20. März): sicher bis 12. März, der 13. offen. Ohne elektronische Unterlagen: 22 Tage (bis 24. März) bleibt es beim
+12. März; 23 Tage (bis 25. März) sicher bis 17. März, der 18. offen. Bei Direktvergabe mit vorheriger Bekanntmachung stets
+zehn Tage, auch auf dem Postweg; nach dem Zuschlag nicht mehr. -/
+theorem kern_ausschreibung_grenzen :
+    ausschreibungAusgang ⟨2026, 3, 2⟩ ⟨2026, 3, 19⟩ false true .elektronischOderBekanntmachung none ⟨2026, 3, 2⟩ =
+      some (.bis (.am (Datum.toTag ⟨2026, 3, 12⟩))) ∧
+    ausschreibungAusgang ⟨2026, 3, 2⟩ ⟨2026, 3, 20⟩ false true .elektronischOderBekanntmachung none ⟨2026, 3, 2⟩ =
+      some (.bis (.offen (Datum.toTag ⟨2026, 3, 12⟩) (Datum.toTag ⟨2026, 3, 13⟩))) ∧
+    ausschreibungAusgang ⟨2026, 3, 2⟩ ⟨2026, 3, 24⟩ false false .elektronischOderBekanntmachung none ⟨2026, 3, 2⟩ =
+      some (.bis (.am (Datum.toTag ⟨2026, 3, 12⟩))) ∧
+    ausschreibungAusgang ⟨2026, 3, 2⟩ ⟨2026, 3, 25⟩ false false .elektronischOderBekanntmachung none ⟨2026, 3, 2⟩ =
+      some (.bis (.offen (Datum.toTag ⟨2026, 3, 17⟩) (Datum.toTag ⟨2026, 3, 18⟩))) ∧
+    ausschreibungAusgang ⟨2026, 3, 2⟩ ⟨2026, 4, 30⟩ true false .postOderAnders none ⟨2026, 3, 2⟩ =
+      some (.bis (.am (Datum.toTag ⟨2026, 3, 12⟩))) ∧
+    ausschreibungAusgang ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ false true .elektronischOderBekanntmachung (some ⟨2026, 3, 9⟩) ⟨2026, 3, 10⟩ =
+      some .nichtMehrZulaessig ∧
+    ausschreibungAusgang ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ false true .elektronischOderBekanntmachung none ⟨2026, 3, 2⟩ = none ∧
+    ausschreibungAusgang ⟨2020, 3, 10⟩ ⟨2020, 3, 20⟩ false true .elektronischOderBekanntmachung none ⟨2020, 3, 11⟩ = none := by
+  decide +kernel
+
+/-- Ausschreibung am Tag des Zuschlags (Ende 12. März 2026): bis dahin entscheidet die Uhrzeit, danach steht das Ende. COVID-Zeit:
+Bekanntmachung am 20. Februar 2020, Angebotsfrist 32 Tage (bis 23. März) gibt ein Ergebnis, 33 Tage (bis 24. März) nicht; bei
+Direktvergabe mit vorheriger Bekanntmachung zählen nur die zehn Tage. -/
+theorem kern_ausschreibung_zuschlagstag_und_covid :
+    ausschreibungAusgang ⟨2026, 3, 2⟩ ⟨2026, 3, 19⟩ false true .elektronischOderBekanntmachung (some ⟨2026, 3, 12⟩) ⟨2026, 3, 12⟩ =
+      some .amZuschlagstag ∧
+    ausschreibungAusgang ⟨2026, 3, 2⟩ ⟨2026, 3, 19⟩ false true .elektronischOderBekanntmachung (some ⟨2026, 3, 13⟩) ⟨2026, 3, 13⟩ =
+      some (.bis (.am (Datum.toTag ⟨2026, 3, 12⟩))) ∧
+    (ausschreibungAusgang ⟨2020, 2, 20⟩ ⟨2020, 3, 23⟩ false true .elektronischOderBekanntmachung none ⟨2020, 2, 21⟩).isSome = true ∧
+    ausschreibungAusgang ⟨2020, 2, 20⟩ ⟨2020, 3, 24⟩ false true .elektronischOderBekanntmachung none ⟨2020, 2, 21⟩ = none ∧
+    (ausschreibungAusgang ⟨2020, 2, 20⟩ ⟨2020, 3, 31⟩ true true .elektronischOderBekanntmachung none ⟨2020, 2, 21⟩).isSome = true := by
+  decide +kernel
+
+/-- Folgen für den Vertrag am Antragstag: Die Ausnahme zählt nur bei Z 2 und nur, wenn sie feststeht oder die Frist ohne sie
+abgelaufen ist; verbliebene und andere Bieter haben verschiedene Fristen (Mitteilung 2. März, Bekanntgabe 9. März 2026). -/
+theorem vertrag_rechtzeitig_faelle :
+    vertragsRechtzeitig .z2 true .nein ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) (some ⟨2026, 3, 9⟩) ⟨2026, 3, 20⟩ = .ja ∧
+    vertragsRechtzeitig .z2 true .ja ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) (some ⟨2026, 3, 9⟩) ⟨2026, 3, 20⟩ = .nein ∧
+    vertragsRechtzeitig .z3 true .ja ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) (some ⟨2026, 3, 9⟩) ⟨2026, 3, 20⟩ = .ja ∧
+    vertragsRechtzeitig .z2 true .nein ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) (some ⟨2026, 3, 9⟩) ⟨2026, 4, 3⟩ = .nein ∧
+    vertragsRechtzeitig .z2 false .nein ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) (some ⟨2026, 3, 9⟩) ⟨2026, 4, 3⟩ = .ja := by
+  decide +kernel
 
 /-- Die Ausnahme ohne Bekanntmachung wirkt bei Z 3 und 4 nicht: Das Ende ist dasselbe, was immer über sie bekannt ist. -/
 theorem vertragsFrist_ausnahme_nur_z2 (bieter : Bool) (a b : Wertung.Wertung) (z : Datum) (m k : Option Datum) :

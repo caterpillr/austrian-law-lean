@@ -13,9 +13,13 @@ Gesetzesnummer `20000606`. Dokumentnummern (`LWI…`): § 9 `LWI40014251`, § 17
 
 * § 18 Abs 1 mit § 19 Abs 1 und 2: Antrag auf Nichtigerklärung, zehn bzw. 15 Tage (Direktvergabe zehn Tage ab Kenntnis), längstens
   bis zur Zuschlagserteilung oder Widerrufserklärung (`antragsEnde`, `direktEnde`).
+* § 19 Abs 3: Anfechtung der Ausschreibung bis sieben Tage vor Ablauf der Angebotsfrist (Lesart: acht Tage davor sicher), wenn
+  diese mehr als 17 bzw. 22 Tage beträgt (`ausschreibungEnde`).
 * § 22 Abs 3: zehn Tage für begründete Einwendungen (`einwendungsEnde`).
-* § 29 Abs 2 mit § 9 Abs 2: Feststellungsantrag, sechs Monate ab Kenntnis, bei rechtzeitig beantragter Verfahrenshilfe ab der
-  Zustellung (`feststellungsEnde`).
+* § 29 Abs 2 mit § 9 Abs 2: Feststellungsantrag, sechs Monate ab dem Tag, an dem man vom Zuschlag oder Widerruf wusste oder
+  wissen konnte, bei rechtzeitig beantragter Verfahrenshilfe ab der Zustellung (`feststellungsEnde`).
+* § 29 Abs 4: Der Feststellungsantrag nach § 28 Abs 1 ist unzulässig, wenn der Verstoß mit einer Nachprüfung geltend gemacht
+  werden konnte (`feststellungRechtzeitig`).
 * § 31 Abs 6 und 7: Frist, bis zu der der Antrag eingebracht sein muss, damit die Abs 2 bis 5 gelten (`abs6Ende`,
   `abs6Rechtzeitig`).
 * § 24, § 27 Abs 2 und § 30 Abs 2: Entscheidungsfristen (`entscheidungNichtigerklaerung`, `entscheidungEinstweilig`,
@@ -51,6 +55,10 @@ Das Wiener Vergaberechtsschutzgesetz 2014 ist nicht modelliert.
 
 ## Rechtsprechung
 
+* LVwG Wien 13. 7. 2023, VGW-123/072/7698/2023 (Hilfsbegründung, § 19 Abs 1): Die Zehntagefrist lief ab der Mitteilung der
+  Entscheidung per E-Mail, auch ohne nähere Begründung, weil die Auslobung diese bestandsfest ausgeschlossen hatte; der per Post
+  eingebrachte Antrag war verspätet (im Entscheidungstext gelesen).
+
 Abfragen am 30. Dezember 2026: ‚Wiener Vergaberechtsschutzgesetz‘ Vwgh 56 Treffer, Lvwg 60, Vfgh 8; ‚WVRG‘ Vwgh 105, Lvwg 448,
 Vfgh 9 (bei über 100 Treffern nur die erste Seite).
 
@@ -74,13 +82,13 @@ erschöpfende Suche. Die Lesarten sind, wo nichts anderes steht, solche des Mode
 
 ## Nicht modelliert
 
-* § 18 Abs 2 (gemeinsame Anfechtung von Ausscheiden und Zuschlagsentscheidung), § 19 Abs 3 (Anfechtung der Ausschreibung), § 20 Abs 3
+* § 18 Abs 2 (gemeinsame Anfechtung von Ausscheiden und Zuschlagsentscheidung), § 20 Abs 3
   (verspäteter Antrag als Feststellungsantrag).
 * § 20 Abs 4 (Einbringung bei der in der Ausschreibung falsch genannten Behörde), § 25 Abs 3 (Frist für den Antrag auf
   einstweilige Verfügung).
 * § 16 (Wiedereinsetzung, zwei Wochen nach Wegfall des Hindernisses).
 * § 28 Abs 4 (Fortführung als Feststellungsverfahren nach Zuschlag, sechs Wochen, längstens sechs Monate; Zeiten vor VfGH und VwGH
-  zählen nicht); § 29 Abs 3 bis 5 (Zulässigkeit).
+  zählen nicht); § 29 Abs 3 und 5 (Zulässigkeit).
 * § 31 Abs 1 bis 5, 8 und 9 (Voraussetzungen, Folgen, Geldbuße), § 14 und § 15 (Gebühren), § 17 Abs 2 (Verwaltungsübertretung).
 
 @nicht-modelliert p9@LWI40014251/abs1: Voraussetzungen und Einbringung des Verfahrenshilfeantrags; gerechnet wird nur die Wirkung auf die Feststellungsfrist
@@ -91,7 +99,6 @@ erschöpfende Suche. Die Lesarten sind, wo nichts anderes steht, solche des Mode
 @nicht-modelliert p18/abs1: Interesse am Vertrag und Schaden werden nicht geprüft; in den Fristfunktionen steckt nur die zeitliche Grenze
 @nicht-modelliert p18/abs2: gemeinsame Anfechtung und aufschiebende Wirkung
 @nicht-modelliert p18/abs3: gemeinsame Anfechtung und aufschiebende Wirkung
-@nicht-modelliert p19/abs3: Anfechtung der Ausschreibung: eigene, rückwärts gerechnete Frist, hier nicht nachgebaut
 @nicht-modelliert p22/abs1: Parteistellung ohne Frist für Einwendungen; keine Eingabe der Fristfunktionen
 @nicht-modelliert p22/abs2: Parteistellung ohne Frist für Einwendungen; keine Eingabe der Fristfunktionen
 @nicht-modelliert p22/abs3/satz3: sinngemäße Geltung des § 42 Abs 3 AVG (Wiedererlangung der Parteistellung)
@@ -99,7 +106,6 @@ erschöpfende Suche. Die Lesarten sind, wo nichts anderes steht, solche des Mode
 @nicht-modelliert p30/abs1: Parteistellung ohne Frist für Einwendungen; keine Eingabe der Fristfunktionen
 @nicht-modelliert p29/abs1: Zulässigkeit und Inhalt des Antrags, nicht Gegenstand der Fristfunktionen
 @nicht-modelliert p29/abs3: Zulässigkeit und Inhalt des Antrags, nicht Gegenstand der Fristfunktionen
-@nicht-modelliert p29/abs4: Zulässigkeit und Inhalt des Antrags, nicht Gegenstand der Fristfunktionen
 @nicht-modelliert p29/abs5: Zulässigkeit und Inhalt des Antrags, nicht Gegenstand der Fristfunktionen
 @nicht-modelliert p31/abs1: Voraussetzungen und Folgen für den Vertrag; modelliert ist nur die Frist, von der sie abhängen
 @nicht-modelliert p31/abs2: Voraussetzungen und Folgen für den Vertrag; modelliert ist nur die Frist, von der sie abhängen
@@ -118,13 +124,14 @@ namespace AustrianLawLean.WienVergaberechtsschutz.Fristen
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.LandesVergabe.Nachpruefung (Zustellweg Ausgang antragsfristTage direktvergabeFristTage)
 open AustrianLawLean.LandesVergabe.Fristkern (Ziffer Verfahrenshilfe antragAusgang feststellungsFrist vertragsFrist
-  vertragsRechtzeitig wahrt einwendungsFrist entschiedenInTagen imDeckel)
+  vertragsRechtzeitig wahrt einwendungsFrist feststellungWahrt ausschreibungAusgang entschiedenInTagen imDeckel)
 
 /-- Seit 12. August 2020, gemessen am Tag der Einleitung des Vergabeverfahrens (`einleitung`, siehe Kopf). -/
 def inkraft2020 (einleitung : Datum) : Bool := Datum.le ⟨2020, 8, 12⟩ einleitung
 
 /-- § 18 Abs 1 und § 19 Abs 1: Antrag auf Nichtigerklärung am `antragstag`, Frist ab Übermittlung oder Bekanntmachung (`beginn`),
-nur bis zur Zuschlagserteilung oder Widerrufserklärung (`zuschlagOderWiderruf`). Nicht für die Anfechtung der Ausschreibung: deren Frist ist eine andere (nicht modelliert).
+nur bis zur Zuschlagserteilung oder Widerrufserklärung (`zuschlagOderWiderruf`). Für die Anfechtung der
+Ausschreibung gibt `ausschreibungEnde` die längere Frist.
 
 @key p19/abs1
 -/
@@ -138,6 +145,17 @@ def antragsEnde (einleitung beginn : Datum) (w : Zustellweg) (zuschlagOderWiderr
 -/
 def direktEnde (einleitung kenntnis : Datum) (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) : Option Ausgang :=
   if !inkraft2020 einleitung then none else antragAusgang kenntnis direktvergabeFristTage zuschlagOderWiderruf antragstag
+
+/-- § 19 Abs 3: Anfechtung der Ausschreibung (auch der Frist für Wettbewerbsarbeiten und Teilnahmeanträge), rückwärts vom Ablauf der
+Angebotsfrist gerechnet, ab der Bekanntmachung (`bekanntmachung`); bei Direktvergabe mit vorheriger Bekanntmachung
+(`direktMitBek`) nicht verlängert. `elektronisch`: Unterlagen auf elektronischem Weg bereitgestellt.
+
+@key p19/abs3
+-/
+def ausschreibungEnde (einleitung bekanntmachung angebotsfristEnde : Datum) (direktMitBek elektronisch : Bool) (w : Zustellweg)
+    (zuschlagOderWiderruf : Option Datum) (antragstag : Datum) : Option Ausgang :=
+  if !inkraft2020 einleitung then none
+  else ausschreibungAusgang bekanntmachung angebotsfristEnde direktMitBek elektronisch w zuschlagOderWiderruf antragstag
 
 /-- Ergebnis zu § 22 Abs 3. -/
 inductive Einwendung where
@@ -158,7 +176,8 @@ def einwendungsEnde (einleitung : Datum) (zuschlagsbieter : Bool) (bekanntmachun
   if !inkraft2020 einleitung then none else if zuschlagsbieter then some .keineFrist
   else (einwendungsFrist bekanntmachung verhandlung false).map .frist
 
-/-- § 29 Abs 2 mit § 9 Abs 2: Feststellungsantrag nach § 28 Abs 1, sechs Monate ab Kenntnis vom Zuschlag oder Widerruf.
+/-- § 29 Abs 2 mit § 9 Abs 2: Feststellungsantrag nach § 28 Abs 1, sechs Monate ab dem Tag, an dem man vom Zuschlag oder Widerruf
+wusste oder wissen konnte (`kenntnis`).
 
 @key p29/abs2
 @key p9@LWI40014251/abs2
@@ -166,9 +185,21 @@ def einwendungsEnde (einleitung : Datum) (zuschlagsbieter : Bool) (bekanntmachun
 def feststellungsEnde (einleitung kenntnis : Datum) (vh : Verfahrenshilfe) : Option Fristende.Ende :=
   if !inkraft2020 einleitung then none else feststellungsFrist kenntnis vh
 
+/-- § 29 Abs 2 und 4: Ist der Feststellungsantrag nach § 28 Abs 1 am `antragstag` weder verspätet noch wegen des Vorrangs der
+Nachprüfung ausgeschlossen? `nachpruefungMoeglich`: Der Verstoß hätte in einem Nachprüfungsverfahren geltend gemacht werden
+können. `ja` heißt nur, dass diese beiden nicht entgegenstehen.
+
+@key p29/abs4
+-/
+def feststellungRechtzeitig (einleitung kenntnis : Datum) (vh : Verfahrenshilfe) (nachpruefungMoeglich : Wertung.Wertung)
+    (antragstag : Datum) : Wertung.Wertung :=
+  if !inkraft2020 einleitung then .offen
+  else feststellungWahrt (feststellungsEnde einleitung kenntnis vh) nachpruefungMoeglich antragstag
+
 /-- § 31 Abs 6 und 7: Frist, bis zu der der Antrag nach § 28 Abs 1 Z 2, 3 oder 4 (`z`) eingebracht sein muss, damit die Abs 2 bis 5
 gelten. `bieter`: verbliebener Bieter; `mitteilung`: Mitteilung der Zuschlagserteilung; `bekanntgabe`: erstmalige Verfügbarkeit der
-nachträglichen Bekanntgabe; `ausnahme`: Abs 7 (nur Z 2).
+nachträglichen Bekanntgabe; `ausnahme`: Abs 7 (nur Z 2): Die Auftraggeberin hat die begründete Zuschlagsentscheidung zulässig
+bekannt gemacht und erst nach zehn Tagen zugeschlagen.
 
 @key p31/abs6
 @key p31/abs7
@@ -294,5 +325,23 @@ example : entscheidungEinstweilig ⟨2026, 1, 5⟩ ⟨2026, 6, 2⟩ ⟨2026, 6, 
 /-- Bei 1 000 000 Euro Auftragswert entscheidet das eine Prozent: 10 000 Euro sind zulässig, ein Cent mehr nicht. -/
 example : mutwillenstrafeImRahmen ⟨2026, 1, 5⟩ 100000000 1000000 = some true ∧ mutwillenstrafeImRahmen ⟨2026, 1, 5⟩ 100000000 1000001 = some false := by
   decide
+
+/-- § 19 Abs 3: Angebotsfrist 18 Tage nach Bekanntmachung am 2. März 2026: sicher bis 12. März, der 13. offen. Vor dem 12. August
+2020 eingeleitet: keine Antwort. -/
+example : ausschreibungEnde ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 20⟩ false true .elektronischOderBekanntmachung none ⟨2026, 3, 2⟩ =
+      some (.bis (.offen (Datum.toTag ⟨2026, 3, 12⟩) (Datum.toTag ⟨2026, 3, 13⟩))) ∧
+    ausschreibungEnde ⟨2020, 8, 11⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 20⟩ false true .elektronischOderBekanntmachung none ⟨2026, 3, 2⟩ = none ∧
+    ausschreibungEnde ⟨2020, 8, 12⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 19⟩ false true .elektronischOderBekanntmachung none ⟨2026, 3, 2⟩ =
+      some (.bis (.am (Datum.toTag ⟨2026, 3, 12⟩))) := by
+  decide +kernel
+
+/-- § 29 Abs 4: Steht fest, dass der Verstoß mit einer Nachprüfung geltend zu machen war, ist der Antrag unzulässig. -/
+theorem wien_feststellung_vorrang :
+    feststellungRechtzeitig ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ .nichtBeantragt .ja ⟨2026, 3, 3⟩ = .nein ∧
+    feststellungRechtzeitig ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ .nichtBeantragt .nein ⟨2026, 9, 2⟩ = .ja ∧
+    feststellungRechtzeitig ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ .nichtBeantragt .nein ⟨2026, 9, 3⟩ = .nein ∧
+    feststellungRechtzeitig ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ .nichtBeantragt .offen ⟨2026, 9, 2⟩ = .offen ∧
+    feststellungRechtzeitig ⟨2020, 8, 11⟩ ⟨2026, 3, 2⟩ .nichtBeantragt .ja ⟨2026, 3, 3⟩ = .offen := by
+  decide +kernel
 
 end AustrianLawLean.WienVergaberechtsschutz.Fristen

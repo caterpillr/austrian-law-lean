@@ -2,10 +2,16 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Tirol, Wald- und Weideservitutengesetz: Ablösung in Geld, Wert und Gegenleistung (§§ 26, 27, 29)
+# Tirol, Wald- und Weideservitutengesetz: Ablösung in Geld, Wert und Gegenleistung (§§ 18, 26, 27, 29)
 
 Wald- und Weideservitutengesetz (Tirol), Wortlaut aus dem RIS, Fassung vom 30. Dezember 2026 (Gesetzesnummer 20000116),
 CC BY 4.0.
+
+§ 18 Abs 2: „Sie ist unzulässig, wenn hiedurch allgemeine Interessen der Landeskultur oder volkswirtschaftliche Interessen
+verletzt oder der ordentliche Wirtschaftsbetrieb des berechtigten Gutes oder der Hauptwirtschaftsbetrieb des verpflichteten
+Grundstückes gefährdet werden oder wenn sie übereinstimmend von Berechtigten und Verpflichteten abgelehnt wird.“ Abs 3: „Sie
+ist insbesondere unzulässig, wenn a) dadurch die wirtschaftliche Abrundung des verpflichteten Grundstückes zerstört wird;
+b) die Wertausgleichungen, z. B. bei Holzbeständen, sich derart hoch stellen, daß sie wirtschaftlich nicht tragbar wären.“
 
 § 26 Abs 1: „Die Ablösung von Nutzungsrechten ist in Geld nur dann und insoweit zulässig, als entweder“ a) das belastete
 Grundstück dauernd außerstande ist, die Bezüge zu decken, und die Heranziehung eines bisher nicht belasteten Ersatzgrundstückes
@@ -22,12 +28,12 @@ allgemeinen wirtschaftlichen Verhältnissen entspricht.“
 § 29: Die Gegenleistungen der Berechtigten sind im Fall einer Ablösung „immer in Geld abzulösen“, wobei der Jahresbeitrag bzw. der
 Jahreswert der Naturalleistungen „nach dem im § 27 Abs. 2 angeführten Zinsfuß zu kapitalisieren“ ist.
 
-Fassung: § 26 (`LTI40020923`); § 27 (`LTI40020924`); § 29 (`LTI40020925`); Gesetzesnummer `20000116`.
+Fassung: § 18 (`LTI40020915`); § 26 (`LTI40020923`); § 27 (`LTI40020924`); § 29 (`LTI40020925`); Gesetzesnummer `20000116`.
 
 ## Geltungsbeginn
 
 `zulaessigAm` antwortet ab dem 5. September 2007 (`none` davor), dem Beginn der modellierten Fassung von § 27 (`LTI40020924`). Die
-übrigen Funktionen (`zulaessig`, `wert`, `gegenleistungKapital`) haben kein Datum und gelten für die geltende Fassung. Die frühere
+übrigen Funktionen (`sperre18`, `zulaessig`, `wert`, `gegenleistungKapital`) haben kein Datum und gelten für die geltende Fassung. Die frühere
 Fassung von § 27 (2001 bis 2007) enthält Abs 2 Satz 2 (abweichende wertbestimmende Kriterien) noch nicht und ist nicht modelliert.
 
 ## Rechtsprechung
@@ -72,9 +78,9 @@ Die dauernde Entbehrlichkeit (lit b) und die Zweckbestimmung der Urkunde sind de
 
 * § 26 Abs 1 lit a, zweiter Teil: Ersatzgrundstück und Wirtschaftserschwerung (Sachverhaltswertung, im Modell nicht eigens
   eingegeben; lit a ist insgesamt eine Wertung).
-* § 18 Abs 2 und 3 nur als Eingabe `sperre` (Landeskultur, volkswirtschaftliche Interessen, Gefährdung, übereinstimmende Ablehnung,
-  Abrundung, untragbare Wertausgleichung); die Einzelfälle sind nicht gerechnet. § 18 Abs 4 (teilweise Ablösung und Neuregulierung
-  der Reste) ist nicht modelliert, daher gilt das Modell nur für die vollständige Ablösung.
+* § 18 Abs 1 (Formen der Ablösung) und Abs 4: Liegt kein Hindernis vor, „können“ die Nutzungsrechte auch nur teilweise abgelöst
+  und die Reste reguliert werden (Ermessen); das Modell gilt nur für die vollständige Ablösung. Ob die Hindernisse des § 18
+  vorliegen, sind Wertungen; `sperre18` verknüpft sie nur.
 * § 29 (Geldentwertung seit 1914): der Jahresbeitrag ist eine Eingabe, die Aufwertung ist nicht gerechnet (siehe `gegenleistungKapital`).
 * § 27 Abs 1 (Ablösungsbetrag nach dem Wert, wenn keine Einigung zustande kommt) und die Gutachtenfrage (§ 27 Abs 2 Satz 2:
   abweichende wertbestimmende Kriterien).
@@ -84,7 +90,7 @@ Die dauernde Entbehrlichkeit (lit b) und die Zweckbestimmung der Urkunde sind de
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 26, 27 Abs 2 und 29 Wald- und Weideservitutengesetz (Tirol): Ablösung in Geld, Wert und Gegenleistung | `ohne_fall_nein`, `sperre_schlaegt_durch`
+-- Modultabelle: §§ 18 Abs 2 und 3, 26, 27 Abs 2 und 29 Wald- und Weideservitutengesetz (Tirol): Ablösung in Geld, Wert und Gegenleistung | `ohne_fall_nein`, `sperre_schlaegt_durch`
 
 namespace AustrianLawLean.TirWWSG.Ablosung
 
@@ -92,7 +98,34 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht)
 
+/-- Die Hindernisse des § 18 Abs 2 und 3, jeweils eine Wertung. -/
+structure Sperrgruende where
+  /-- Abs 2: allgemeine Interessen der Landeskultur werden verletzt. -/
+  landeskultur : Wertung
+  /-- Abs 2: volkswirtschaftliche Interessen werden verletzt. -/
+  volkswirtschaft : Wertung
+  /-- Abs 2: der ordentliche Wirtschaftsbetrieb des berechtigten Gutes wird gefährdet. -/
+  berechtigtesGut : Wertung
+  /-- Abs 2: der Hauptwirtschaftsbetrieb des verpflichteten Grundstückes wird gefährdet. -/
+  verpflichtetesGrundstueck : Wertung
+  /-- Abs 2: Berechtigte und Verpflichtete lehnen die Ablösung übereinstimmend ab. -/
+  uebereinstimmendAbgelehnt : Wertung
+  /-- Abs 3 lit a: die wirtschaftliche Abrundung des verpflichteten Grundstückes wird zerstört. -/
+  abrundung : Wertung
+  /-- Abs 3 lit b: die Wertausgleichungen wären wirtschaftlich nicht tragbar. -/
+  wertausgleichung : Wertung
+
+/-- § 18 Abs 2 und 3: Die Ablösung ist unzulässig, sobald ein Hindernis vorliegt. Abs 3 nennt mit „insbesondere“ nur Beispiele,
+deshalb folgt aus lauter `nein` keine Zulässigkeit (die Funktion sagt nur: keine der genannten Sperren). @key p18/abs2
+@key p18/abs3 -/
+def sperre18 (g : Sperrgruende) : Wertung :=
+  oder g.landeskultur (oder g.volkswirtschaft (oder g.berechtigtesGut (oder g.verpflichtetesGrundstueck
+    (oder g.uebereinstimmendAbgelehnt (oder g.abrundung g.wertausgleichung)))))
+
+
 /-- Ab diesem Tag antwortet das Modell (Fassung von § 27 seit 5. September 2007).
+@nicht-modelliert p18/abs1: Formen der Ablösung (Grund, Anteilsrechte, Kapital); Gegenstand hier ist nur die Ablösung in Geld.
+@nicht-modelliert p18/abs4: Teilablösung mit Regulierung der Reste; Ermessen („können“).
 @nicht-modelliert p27/abs1: Ablösungsbetrag nach dem Wert, wenn keine Einigung zustande kommt; Gutachten, keine Zahl im Gesetz. -/
 def modellBeginn : Datum := ⟨2007, 9, 5⟩
 
@@ -119,7 +152,7 @@ theorem und_ja_rechts_26 (x y : Wertung) (h : und x y = .ja) : y = .ja := by
   revert h; cases x <;> cases y <;> decide
 
 /-- § 18 Abs 2 und 3 und § 26 Abs 2 als Eingaben. `sperre`: eine Sperre des § 18 Abs 2 oder 3 (Landeskultur, volkswirtschaftliche
-Interessen, Gefährdung des Betriebes, übereinstimmende Ablehnung, Abrundung, untragbare Wertausgleichung) liegt vor. `s`: § 26 Abs 2, die
+Interessen, Gefährdung des Betriebes, übereinstimmende Ablehnung, Abrundung, untragbare Wertausgleichung) liegt vor (`sperre18`). `s`: § 26 Abs 2, die
 Unfähigkeit des Grundes ist ausschließlich unverschuldet verursacht. § 26 Abs 2 nimmt nur den Fall der lit a (`f.a`) weg; die Fälle b
 und c bleiben (Lesart nach VwGH Ro 2022/07/0012: Alternativen). @key p26/abs2 -/
 def zulaessig (sperre s : Wertung) (f : Fall) : Wertung :=
@@ -139,6 +172,19 @@ theorem sperre_schlaegt_durch (s : Wertung) (f : Fall) : zulaessig .ja s f = .ne
   unfold zulaessig
   generalize notwendig { f with a := und f.a (nicht s) } = y
   cases y <;> rfl
+
+/-- § 18 Abs 2 und 3: Jedes Hindernis einzeln sperrt; liegt keines vor, sperrt § 18 nicht; offen bleibt offen. @key p18/abs3 -/
+theorem tir_sperre18_je_hindernis :
+    sperre18 ⟨.ja, .nein, .nein, .nein, .nein, .nein, .nein⟩ = .ja ∧ sperre18 ⟨.nein, .ja, .nein, .nein, .nein, .nein, .nein⟩ = .ja ∧
+    sperre18 ⟨.nein, .nein, .ja, .nein, .nein, .nein, .nein⟩ = .ja ∧ sperre18 ⟨.nein, .nein, .nein, .ja, .nein, .nein, .nein⟩ = .ja ∧
+    sperre18 ⟨.nein, .nein, .nein, .nein, .ja, .nein, .nein⟩ = .ja ∧ sperre18 ⟨.nein, .nein, .nein, .nein, .nein, .ja, .nein⟩ = .ja ∧
+    sperre18 ⟨.nein, .nein, .nein, .nein, .nein, .nein, .ja⟩ = .ja ∧ sperre18 ⟨.nein, .nein, .nein, .nein, .nein, .nein, .nein⟩ = .nein ∧
+    sperre18 ⟨.nein, .nein, .nein, .nein, .nein, .nein, .offen⟩ = .offen := by
+  decide
+
+/-- § 18 Abs 3 lit a mit § 26 Abs 1: Die zerstörte Abrundung schlägt auch einen zutreffenden Fall des § 26 Abs 1. -/
+example : zulaessig (sperre18 ⟨.nein, .nein, .nein, .nein, .nein, .ja, .nein⟩) .nein ⟨.ja, .nein, .nein⟩ = .nein := by
+  decide
 
 /-- § 26 Abs 1: Trifft keiner der drei Fälle zu, ist die Antwort `nein`. @key p26/abs1 -/
 theorem ohne_fall_nein (sp s : Wertung) : zulaessig sp s ⟨.nein, .nein, .nein⟩ = .nein := by

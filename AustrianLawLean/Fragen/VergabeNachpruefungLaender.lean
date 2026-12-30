@@ -16,13 +16,17 @@ namespace AustrianLawLean.Fragen.VergabeNachpruefungLaender
 
 open AustrianLawLean.Grundlagen
 
-/-- **Frage (Oberösterreich):** Sie haben sich um einen Auftrag einer Gemeinde in Oberösterreich beworben. Die Entscheidung, wer den
-Zuschlag bekommen soll, kommt am 2. Juni 2026 per Post. Können Sie sie noch am 17. Juni 2026 anfechten?
-    **Antwort:** Ja, wenn der Zuschlag bis dahin nicht erteilt ist: Nach der Zustellung per Post haben Sie 15 Tage
-    (§§ 3 und 4 Oö. Vergaberechtsschutzgesetz 2006). -/
+/-- **Frage (Oberösterreich):** Sie haben sich in einem Vergabeverfahren mit Ausschreibung (keine Direktvergabe) um einen Auftrag
+einer Gemeinde in Oberösterreich beworben. Die Entscheidung, wer den Zuschlag bekommen soll, kommt am 2. Juni 2026 per Post.
+Können Sie sie noch am 17. Juni 2026 anfechten?
+    **Antwort:** Ja, wenn der Zuschlag bis dahin nicht erteilt ist, denn bei der Zustellung per Post haben Sie 15 Tage. Bei einer
+    Direktvergabe wäre es zu spät: Dort haben Sie immer nur 10 Tage ab dem Tag, an dem Sie davon wussten oder wissen konnten.
+    Lassen Sie sich im Zweifel rasch beraten (§§ 3 und 4 Oö. Vergaberechtsschutzgesetz 2006). -/
 theorem frage_oo_post_frist :
     OoeVergaberechtsschutz.Fristen.antragsEnde ⟨2026, 6, 2⟩ .postOderAnders none ⟨2026, 6, 17⟩ =
-      some (.bis (.am (Datum.toTag ⟨2026, 6, 17⟩))) := by
+      some (.bis (.am (Datum.toTag ⟨2026, 6, 17⟩))) ∧
+    OoeVergaberechtsschutz.Fristen.direktEnde ⟨2026, 6, 2⟩ none ⟨2026, 6, 17⟩ =
+      some (.bis (.am (Datum.toTag ⟨2026, 6, 12⟩))) := by
   decide
 
 /-- **Frage (Oberösterreich):** Sie waren in Oberösterreich bis zum Schluss im Vergabeverfahren. Der Auftrag ging an ein anderes
@@ -43,13 +47,14 @@ theorem frage_ti_elektronisch :
       some (.bis (.am (Datum.toTag ⟨2026, 6, 12⟩))) := by
   decide
 
-/-- **Frage (Tirol):** Sie erfahren am 31. August 2026, dass ein Tiroler Auftrag vergeben wurde, und wollen die Rechtswidrigkeit
-feststellen lassen. Ist die Frist dafür am 1. März 2027 noch offen?
-    **Antwort:** Ja. Sie haben sechs Monate ab der Kenntnis; das Ende fällt auf einen Sonntag und rückt auf Montag, 1. März 2027
-    (§ 19 Abs 2 Tiroler Vergabenachprüfungsgesetz 2018). -/
+/-- **Frage (Tirol):** Sie erfahren am 31. August 2026, dass ein Tiroler Auftrag vergeben wurde, konnten das vorher nicht wissen und
+wollen die Rechtswidrigkeit feststellen lassen. Ist die Frist dafür am 1. März 2027 noch offen?
+    **Antwort:** Ja, wenn Sie den Verstoß nicht schon mit einer Nachprüfung geltend machen konnten; sonst ist der Antrag
+    unzulässig. Die sechs Monate laufen ab dem Tag, an dem Sie davon wussten oder wissen konnten; das Ende fällt auf einen Sonntag
+    und rückt auf Montag, 1. März 2027 (§ 19 Abs 2 und 4 Tiroler Vergabenachprüfungsgesetz 2018). -/
 theorem frage_ti_feststellung :
-    TirVergabenachpruefung.Fristen.feststellungsEnde ⟨2026, 1, 5⟩ ⟨2026, 8, 31⟩ .nichtBeantragt =
-      some (.am (Datum.toTag ⟨2027, 3, 1⟩)) := by
+    TirVergabenachpruefung.Fristen.feststellungRechtzeitig ⟨2026, 1, 5⟩ ⟨2026, 8, 31⟩ .nichtBeantragt .nein ⟨2027, 3, 1⟩ = .ja ∧
+    TirVergabenachpruefung.Fristen.feststellungRechtzeitig ⟨2026, 1, 5⟩ ⟨2026, 8, 31⟩ .nichtBeantragt .ja ⟨2027, 3, 1⟩ = .nein := by
   decide +kernel
 
 /-- **Frage (Wien):** Ihr Antrag auf Nichtigerklärung liegt beim Verwaltungsgericht Wien, die Frist für Einwendungen endet am
@@ -67,5 +72,22 @@ theorem frage_wien_entscheidung :
 theorem frage_wien_mutwillen :
     WienVergaberechtsschutz.Fristen.mutwillenstrafeImRahmen ⟨2026, 1, 5⟩ 300000000 2500000 = some false := by
   decide
+
+/-- **Frage (Oberösterreich, Tirol, Wien):** Eine Gemeinde schreibt einen Auftrag am 2. März 2026 aus, die Angebote sind bis
+1. April 2026 abzugeben, die Unterlagen stehen elektronisch bereit. Bis wann können Sie die Ausschreibung anfechten?
+    **Antwort:** Spätestens am 24. März 2026, denn das Gesetz verlangt sieben Tage vor Ende der Angebotsfrist, und ob der 25. März
+    noch reicht, ist offen. Die längere Frist gilt, weil die Angebotsfrist mehr als 17 Tage beträgt; bei Direktvergabe mit
+    vorheriger Bekanntmachung bleibt es bei 10 Tagen. Nach dem Zuschlag oder Widerruf geht die Anfechtung nicht mehr
+    (§ 4 Abs 3 Oö., § 10 Abs 3 Tiroler und § 19 Abs 3 Wiener Vergaberechtsschutzgesetz). -/
+theorem frage_ausschreibung_anfechten :
+    OoeVergaberechtsschutz.Fristen.ausschreibungEnde ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ false true .elektronischOderBekanntmachung none
+        ⟨2026, 3, 24⟩ = some (.bis (.offen (Datum.toTag ⟨2026, 3, 24⟩) (Datum.toTag ⟨2026, 3, 25⟩))) ∧
+    TirVergabenachpruefung.Fristen.ausschreibungEnde ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ false true
+        .elektronischOderBekanntmachung none ⟨2026, 3, 24⟩ =
+      some (.bis (.offen (Datum.toTag ⟨2026, 3, 24⟩) (Datum.toTag ⟨2026, 3, 25⟩))) ∧
+    WienVergaberechtsschutz.Fristen.ausschreibungEnde ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ false true
+        .elektronischOderBekanntmachung none ⟨2026, 3, 24⟩ =
+      some (.bis (.offen (Datum.toTag ⟨2026, 3, 24⟩) (Datum.toTag ⟨2026, 3, 25⟩))) := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.VergabeNachpruefungLaender

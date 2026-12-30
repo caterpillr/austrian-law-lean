@@ -1,6 +1,9 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "20000435",
+  "indizes": [
+    "46 Vergabewesen"
+  ],
   "normen": [
     {
       "kurz": "OÖ VergRSG 2006",
@@ -113,6 +116,20 @@
       "dateien": [
         "AustrianLawLean/OoeVergaberechtsschutz/Fristen.lean"
       ]
+    },
+    {
+      "kurz": "OÖ VergRSG 2006",
+      "gesetzesnummer": "20000435",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LOO40019236",
+      "hash": "sha256:ecf8db78fdf2315b622b4272ddcb68b7e38614cb832e9f4609f01557b35dd50b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeVergaberechtsschutz/Fristen.lean"
+      ],
+      "land": "Oberösterreich"
     }
   ]
 }

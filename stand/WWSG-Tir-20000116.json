@@ -1,6 +1,9 @@
 {
   "land": "Tirol",
   "gesetzesnummer": "20000116",
+  "indizes": [
+    "6630 Alm, Weide"
+  ],
   "normen": [
     {
       "kurz": "WWSG Tir",
@@ -39,6 +42,20 @@
       "nummer": "29",
       "dokumentnummer": "LTI40020925",
       "hash": "sha256:4436f79205f2e75b7a0a25fea864125512582ae28127c6d72b015f3403702ee1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirWWSG/Ablosung.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "WWSG Tir",
+      "gesetzesnummer": "20000116",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LTI40020915",
+      "hash": "sha256:d4e525ef451fb4220878448ca6f1247829fc99886cc2a4a8338556ab69007187",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-30",
       "dateien": [

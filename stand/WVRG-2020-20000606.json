@@ -1,6 +1,10 @@
 {
   "land": "Wien",
   "gesetzesnummer": "20000606",
+  "indizes": [
+    "80 Wirtschafts- und Verkehrsrecht (W)",
+    "80/20 Gewerberechtliche und sonstige wirtschaftsrechtliche Vorschriften"
+  ],
   "normen": [
     {
       "kurz": "WVRG 2020",

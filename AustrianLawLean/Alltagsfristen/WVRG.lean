@@ -13,7 +13,7 @@ Die Zeilen gelten für die Einleitung des Vergabeverfahrens ab dem 12. August 20
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: Übersichtsseite Fristen: Anfechtung und Feststellung bei Vergaben in Wien | `wien_vergabe_frist_anfechtung`
+-- Modultabelle: Übersichtsseite Fristen: Anfechtung, Feststellung, Folgen für den Vertrag, Einwendungen und Ausschreibung bei Vergaben in Wien | `wien_vergabe_frist_anfechtung`
 
 namespace AustrianLawLean.Alltagsfristen.WVRG
 
@@ -26,6 +26,12 @@ inductive Zeile where
   | wienVergabeAnfechtung
   /-- Feststellungsantrag nach Zuschlag oder Widerruf (§ 29). -/
   | wienVergabeFeststellung
+  /-- Folgen für den Vertrag. -/
+  | wienVergabeVertrag
+  /-- Einwendungen anderer Betroffener. -/
+  | wienVergabeEinwendungAndere
+  /-- Anfechtung der Ausschreibung (acht Tage, der sichere Tag). -/
+  | wienVergabeAusschreibung
   deriving DecidableEq, Repr
 
 /-- Erster Tag, für den die Zeilen gelten. -/
@@ -34,13 +40,19 @@ def geltungsbeginn : Datum := ⟨2020, 8, 12⟩
 def dauer : Zeile → Dauer
   | .wienVergabeAnfechtung => .tage 10
   | .wienVergabeFeststellung => .monate 6
+  | .wienVergabeVertrag => .tage 30
+  | .wienVergabeEinwendungAndere => .tage 10
+  | .wienVergabeAusschreibung => .tage 8
 
 def beginn : Zeile → Beginn
   | .wienVergabeAnfechtung => .bekanntgabe
   | .wienVergabeFeststellung => .kenntnisEreignis
+  | .wienVergabeVertrag => .zustellungMitteilung
+  | .wienVergabeEinwendungAndere => .zustellungOderBekanntmachung
+  | .wienVergabeAusschreibung => .rueckwaertsGewollterBeginn
 
 def frei : Zeile → Frei
-  | .wienVergabeAnfechtung | .wienVergabeFeststellung => .offen
+  | .wienVergabeAnfechtung | .wienVergabeFeststellung | .wienVergabeVertrag | .wienVergabeEinwendungAndere | .wienVergabeAusschreibung => .offen
 
 /-- § 19: zehn Tage ab Übermittlung oder Bekanntmachung; der zehnte Tag wahrt die Frist. -/
 theorem wien_vergabe_frist_anfechtung :
@@ -52,6 +64,25 @@ theorem wien_vergabe_frist_anfechtung :
 theorem wien_vergabe_frist_feststellung :
     dauer .wienVergabeFeststellung = .monate 6 ∧
     AustrianLawLean.WienVergaberechtsschutz.Fristen.feststellungsEnde ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ .nichtBeantragt = some (.am (Datum.toTag ⟨2026, 9, 2⟩)) := by
+  decide +kernel
+
+/-- Verbliebene Bieter: Mitteilung am 2. März 2026, der 30. Tag ist der 1. April. -/
+theorem wien_vergabe_frist_vertrag :
+    dauer .wienVergabeVertrag = .tage 30 ∧
+    AustrianLawLean.WienVergaberechtsschutz.Fristen.abs6Ende .z3 true .nein ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ (some ⟨2026, 3, 2⟩) none =
+      some (.am (Datum.toTag ⟨2026, 4, 1⟩)) := by
+  decide +kernel
+
+/-- Einwendungen anderer Betroffener: zehn Tage ab der Bekanntmachung (4. März, der zehnte Tag ist ein Samstag). -/
+theorem wien_vergabe_frist_einwendung_andere :
+    dauer .wienVergabeEinwendungAndere = .tage 10 ∧ AustrianLawLean.WienVergaberechtsschutz.Fristen.einwendungsEnde ⟨2026, 1, 5⟩ false ⟨2026, 3, 4⟩ none = some (.frist (.am (Datum.toTag ⟨2026, 3, 16⟩))) := by
+  decide +kernel
+
+/-- Anfechtung der Ausschreibung: Angebotsfrist bis 1. April 2026: sicher bis 24. März (acht Tage davor), der 25. offen. -/
+theorem wien_vergabe_frist_ausschreibung :
+    dauer .wienVergabeAusschreibung = .tage 8 ∧
+    AustrianLawLean.WienVergaberechtsschutz.Fristen.ausschreibungEnde ⟨2026, 1, 5⟩ ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ false true .elektronischOderBekanntmachung none ⟨2026, 3, 2⟩ =
+      some (.bis (.offen (Datum.toTag ⟨2026, 3, 24⟩) (Datum.toTag ⟨2026, 3, 25⟩))) := by
   decide +kernel
 
 /-- Am Tag vor dem Geltungsbeginn gibt es kein Ergebnis. -/

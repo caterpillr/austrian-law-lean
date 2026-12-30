@@ -1,6 +1,9 @@
 {
   "land": "Tirol",
   "gesetzesnummer": "20000737",
+  "indizes": [
+    "7200 Beschaffung, Vergabe"
+  ],
   "normen": [
     {
       "kurz": "Tir VergNG 2018",

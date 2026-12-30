@@ -17,7 +17,7 @@ open AustrianLawLean.TirWWSG.Ablosung (Fall wert)
 
 /-! ## Vorarlberg -/
 
-/-- **Frage:** Ich bin Eigentümer eines Grundstücks in Vorarlberg, das mit einem Weiderecht eines benachbarten Gutes belastet ist.
+/-- **Frage:** Sie sind Eigentümer eines Grundstücks in Vorarlberg, das mit einem Weiderecht eines benachbarten Gutes belastet ist.
 Der Berechtigte will das Recht in Geld ablösen lassen, aber die Ablösung würde den Wirtschaftsbetrieb seines Gutes gefährden.
 Ist die Ablösung dann zulässig?
     **Antwort:** Nein. Nach § 2 Satz 1 des Servituten-Ablösungsgesetzes ist die Ablösung nur zulässig, wenn der Wirtschaftsbetrieb
@@ -32,12 +32,12 @@ theorem frage_vlbg_kapital : kapitalAusJahreswert 100000 = 2500000 := by decide
 
 /-- **Frage:** In Vorarlberg tritt der Verpflichtete Grund ab, auf dem mehr Nutzungen möglich sind als in der Urkunde festgelegt.
 Der Wert der abgelösten Rechte ist 2 000 Euro. Darf der Verpflichtete als Entschädigung mehr als 1 000 Euro bekommen?
-    **Antwort:** Nein, nach dem Wortlaut soll das nicht sein, wenn die Berechtigten keiner höheren Ausgleichung zustimmen: Nach § 8 Abs 3 des
-    Servituten-Ablösungsgesetzes soll die Entschädigung die Hälfte des Wertes nicht übersteigen, also 1 000 Euro. Stimmen die Berechtigten zu, gilt diese Grenze
-    nicht. Ob „soll“ hier eine feste Grenze ist, sagt der Text nicht. -/
+    **Antwort:** Nach dem Wortlaut grundsätzlich nicht. Nach § 8 Abs 3 des Servituten-Ablösungsgesetzes soll die Entschädigung die
+    Hälfte des Wertes nicht übersteigen, hier also 1 000 Euro. Stimmen die Berechtigten einer höheren Ausgleichung zu, gilt diese
+    Grenze nicht. -/
 theorem frage_vlbg_halb : deckel 200000 .ja .nein = .halb 100000 := rfl
 
-/-- **Frage:** Darf ich als Berechtigter in Vorarlberg eine Erbabfindung meiner Geschwister aus dem Ablösungskapital bezahlen,
+/-- **Frage:** Dürfen Sie als Berechtigter in Vorarlberg eine Erbabfindung Ihrer Geschwister aus dem Ablösungskapital bezahlen,
 wenn der Grund der Ablösung nur darin liegt, dass das Grundstück dauernd den Bezug nicht decken kann?
     **Antwort:** Nein. Wenn die Ablösung auf § 5 Punkt 1 oder 4 beruht, darf das Kapital nur für Grundstücke, Meliorationen oder
     einen anderen dauernden Ersatz verwendet werden (§ 15 Abs 2 Z 2); die Erbabfindung ist ausgeschlossen. -/
@@ -46,8 +46,9 @@ theorem frage_vlbg_erbabfindung :
 
 /-! ## Tirol -/
 
-/-- **Frage:** Ich bin Eigentümer eines Waldes in Tirol. Die Erträge des belasteten Grundes reichen nicht, weil ein Elementarereignis
-(Lawine) den Bestand zerstört hat, und ich habe daran keine Schuld. Kann der Berechtigte die Ablösung in Geld verlangen?
+/-- **Frage:** Sie sind Eigentümer eines Waldes in Tirol. Die Erträge des belasteten Grundes reichen nicht, weil ein
+Elementarereignis (Lawine) den Bestand zerstört hat, und Sie haben daran keine Schuld. Kann der Berechtigte die Ablösung in Geld
+verlangen?
     **Antwort:** Nein, nicht wegen der Unfähigkeit des Grundes: Nach § 26 Abs 2 des Wald- und Weideservitutengesetzes kann die Ablösung dann
     nicht begehrt werden, wenn die Ursachen ausschließlich unverschuldet sind, zum Beispiel Elementarereignisse. Sind die Rechte dauernd
     entbehrlich oder ersetzt (§ 26 Abs 1 lit b und c), gilt diese Sperre nicht. -/
@@ -58,7 +59,7 @@ theorem frage_tirol_elementar :
 Recht wert, wenn man mit vier Prozent kapitalisiert?
     **Antwort:** 20 000 Euro. Nach § 27 Abs 2 zählt der Jahreswert abzüglich des Aufwands (800 Euro), kapitalisiert mit einem Zinsfuß.
     Das Gesetz nennt keine Zahl: Er richtet sich nach den allgemeinen wirtschaftlichen Verhältnissen; die vier Prozent sind die Annahme
-    der Frage. Abweichende wertbestimmende Kriterien (§ 27 Abs 2 Satz 2) sind nicht berücksichtigt. -/
+    der Frage. Abweichende wertbestimmende Kriterien (§ 27 Abs 2 Satz 2) können das Ergebnis ändern. -/
 theorem frage_tirol_wert : wert 100000 20000 400 = some 2000000 := by decide
 
 end AustrianLawLean.Fragen.WaldWeide

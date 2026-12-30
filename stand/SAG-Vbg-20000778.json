@@ -1,6 +1,9 @@
 {
   "land": "Vorarlberg",
   "gesetzesnummer": "20000778",
+  "indizes": [
+    "74 Bodenreform"
+  ],
   "normen": [
     {
       "kurz": "SAG Vbg",
@@ -57,6 +60,20 @@
       "dateien": [
         "AustrianLawLean/VlbgSAG/Ablosung.lean",
         "AustrianLawLean/Fragen/WaldWeide.lean"
+      ],
+      "land": "Vorarlberg"
+    },
+    {
+      "kurz": "SAG Vbg",
+      "gesetzesnummer": "20000778",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LVB40026878",
+      "hash": "sha256:eebf1e8fb0563a667be3cf246825510a88c84b2781e9178c3c1a13cacb6d9159",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VlbgSAG/Ablosung.lean"
       ],
       "land": "Vorarlberg"
     }
