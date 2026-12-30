@@ -2536,6 +2536,7 @@ import AustrianLawLean.Fragen.Gemeindevorstand
 import AustrianLawLean.Fragen.Gemeindewahl
 import AustrianLawLean.Fragen.GemischterZweck
 import AustrianLawLean.Fragen.Genossenschaften
+import AustrianLawLean.Fragen.GenossenschaftenSpaltungInsolvenz
 import AustrianLawLean.Fragen.Genossenschaftswohnung
 import AustrianLawLean.Fragen.Genussmittelsteuern
 import AustrianLawLean.Fragen.Gerichte
@@ -3363,6 +3364,8 @@ import AustrianLawLean.GenG.Rechnungswesen
 import AustrianLawLean.GenG.Strafen
 import AustrianLawLean.GenG.VereinWirdGenossenschaft
 import AustrianLawLean.GenG.Vorstand
+import AustrianLawLean.GenInsG.Beitraege
+import AustrianLawLean.GenSpaltG.Spaltung
 import AustrianLawLean.Gerichte.Diagramm
 import AustrianLawLean.Gerichte.Uebersicht
 import AustrianLawLean.GesAusG.Abfindung
