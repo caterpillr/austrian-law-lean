@@ -12,12 +12,19 @@ Fassung: RIS, Fassung vom 29. Dezember 2026 (Gesetzesnummer 20000387). Quellen (
 
 ## Geltungsbeginn
 
-Das Gesetz gilt seit 1. 1. 2022. Vorgänge davor ergeben `none`; das K-LGBG 1994 und die Übergangsbestimmungen des § 79 sind nicht
+Das Gesetz gilt seit 1. 1. 2022. Funktionen mit dem Datum des Vorfalls ergeben davor `none`; das K-LGBG 1994 und die Übergangsbestimmungen des § 79 sind nicht
 modelliert. § 56 wurde zum 1. 5. 2024 geändert: Die Fristen von einem Jahr (Abs 4), sechs Monaten und einem Jahr (Abs 6 und 7)
 standen schon in der Fassung davor; neu ist unter anderem, dass die Leiterin der Gleichbehandlungsstelle die Zustimmung nach
 Abs 3 braucht. Diese Abweichung ist hier nicht modelliert.
 
 Die Fristenunterbrechungen des Frühjahrs 2020 (COVID-19) spielen keine Rolle: Das Gesetz gilt erst ab dem 1. 1. 2022.
+
+**Fristende am freien Tag (Annahme):** Für Anträge und Klagen rückt das Ende nach § 33 Abs 2 AVG oder Art 5 EuFrÜb
+(`rechtzeitigAvgOderArt5`; welche der beiden gilt, sagt das Gesetz nicht). Für Höchstfristen, die Dienstgeber, Kommission oder
+Organe binden, sagt weder das Gesetz noch eine Entscheidung, dass sie sich verschieben: zwischen rechnerischem und
+verschobenem Ende `offen` (`rechtzeitigMitOderOhneVerschiebung`).
+
+Funktionen ohne Datum des Vorfalls prüfen den Geltungsbeginn nicht; sie gelten nur für Vorgänge ab dem 1. 1. 2022.
 
 ## Befunde
 
@@ -29,7 +36,7 @@ Die Fristenunterbrechungen des Frühjahrs 2020 (COVID-19) spielen keine Rolle: D
 
 ## Rechtsprechung
 
-Zu diesem Gesetz führt das RIS keine Rechtssätze (Abfrage nach dem Titel am 29. 12. 2026).
+Keine Rechtssätze gefunden: VwGH, OGH und Verwaltungsgericht Kärnten (Suchworte bzw. Norm ‚K-LGlBG‘) ohne Treffer (30. 12. 2026).
 
 ## Spannungen
 
@@ -111,24 +118,30 @@ ausschließen (`erstreckt`); dann bis zu einem Jahr. Die Frist zählt ab Einlang
 def gutachtenEndeKtn (einlangen : Datum) (erstreckt : Bool) : Datum :=
   if erstreckt then Datum.plusJahre einlangen 1 else Datum.plusMonate einlangen 6
 
-/-- Ist das Gutachten am Tag `erstattet` rechtzeitig? Bis sechs Monate immer; darüber bis zu einem Jahr nur, wenn die Gründe
-für die Erstreckung (`umfang`) vorliegen. Hat die Verständigung vor Ablauf der sechs Monate gefehlt, sagt das Gesetz nicht,
-ob die Erstreckung trotzdem wirkt: `offen`. -/
-def gutachtenRechtzeitigKtn (einlangen erstattet : Datum) (umfang verstaendigtVorAblauf : Wertung) : Wertung :=
-  match rechtzeitigAvgOderArt5 (gutachtenEndeKtn einlangen false) erstattet with
-  | .ja => .ja
-  | w =>
-    let bisJahr := Wertung.und (rechtzeitigAvgOderArt5 (gutachtenEndeKtn einlangen true) erstattet) umfang
-    match bisJahr, verstaendigtVorAblauf with
-    | .nein, _ => if w == .nein then .nein else .offen
-    | .ja, .ja => .ja
-    | _, _ => .offen
+/-- Ist das Gutachten am Tag `erstattet` rechtzeitig? Es ist „ohne unnötigen Aufschub“ (`ohneAufschub`), jedenfalls aber
+innerhalb von sechs Monaten zu erstatten; darüber bis zu einem Jahr nur, wenn die Gründe für die Erstreckung (`umfang`)
+vorliegen. Hat die Verständigung vor Ablauf der sechs Monate gefehlt, sagt das Gesetz nicht, ob die Erstreckung trotzdem wirkt:
+`offen`. -/
+def gutachtenRechtzeitigKtn (einlangen erstattet : Datum) (ohneAufschub umfang verstaendigtVorAblauf : Wertung) : Wertung :=
+  let frist :=
+    match rechtzeitigMitOderOhneVerschiebung (gutachtenEndeKtn einlangen false) erstattet with
+    | .ja => Wertung.ja
+    | w =>
+      let bisJahr := Wertung.und (rechtzeitigMitOderOhneVerschiebung (gutachtenEndeKtn einlangen true) erstattet) umfang
+      match bisJahr, verstaendigtVorAblauf with
+      | .nein, _ => if w == .nein then .nein else .offen
+      | .ja, .ja => .ja
+      | _, _ => .offen
+  Wertung.und ohneAufschub frist
 
-example : gutachtenRechtzeitigKtn ⟨2027, 1, 4⟩ ⟨2027, 7, 5⟩ .nein .nein = .ja := by decide +kernel
-example : gutachtenRechtzeitigKtn ⟨2027, 1, 4⟩ ⟨2027, 7, 6⟩ .nein .ja = .nein := by decide +kernel
-example : gutachtenRechtzeitigKtn ⟨2027, 1, 4⟩ ⟨2027, 7, 6⟩ .ja .ja = .ja := by decide +kernel
-example : gutachtenRechtzeitigKtn ⟨2027, 1, 4⟩ ⟨2027, 7, 6⟩ .ja .nein = .offen := by decide +kernel
-example : gutachtenRechtzeitigKtn ⟨2027, 1, 4⟩ ⟨2028, 1, 5⟩ .ja .ja = .nein := by decide +kernel
+/-- Am 2. 7. 2027 rechtzeitig, wenn ohne unnötigen Aufschub; die sechs Monate enden rechnerisch am Sonntag, 4. 7. 2027. -/
+example : gutachtenRechtzeitigKtn ⟨2027, 1, 4⟩ ⟨2027, 7, 2⟩ .ja .nein .nein = .ja := by decide +kernel
+example : gutachtenRechtzeitigKtn ⟨2027, 1, 4⟩ ⟨2027, 7, 2⟩ .nein .nein .nein = .nein := by decide +kernel
+example : gutachtenRechtzeitigKtn ⟨2027, 1, 4⟩ ⟨2027, 7, 5⟩ .ja .nein .nein = .offen := by decide +kernel
+example : gutachtenRechtzeitigKtn ⟨2027, 1, 4⟩ ⟨2027, 7, 6⟩ .ja .nein .ja = .nein := by decide +kernel
+example : gutachtenRechtzeitigKtn ⟨2027, 1, 4⟩ ⟨2027, 7, 6⟩ .ja .ja .ja = .ja := by decide +kernel
+example : gutachtenRechtzeitigKtn ⟨2027, 1, 4⟩ ⟨2027, 7, 6⟩ .ja .ja .nein = .offen := by decide +kernel
+example : gutachtenRechtzeitigKtn ⟨2027, 1, 4⟩ ⟨2028, 1, 5⟩ .ja .ja .ja = .nein := by decide +kernel
 
 /-- § 56 Abs 10: Kommen Organe von Gemeinden und Gemeindeverbänden den Vorschlägen nicht innerhalb von zwei Monaten nach, ist
 dies dem Gemeinderat zu berichten. `nichtGeregelt`: kein Gemeindeorgan. -/
@@ -140,13 +153,14 @@ inductive Gemeinderatsbericht where
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- § 56 Abs 10 am Tag `heute`. -/
+/-- § 56 Abs 10 am Tag `heute`. `befolgt`: **innerhalb der zwei Monate** nachgekommen. Die zwei Monate zählen ab dem Tag des
+Vorschlags (Lesart, der Text nennt den Beginn nicht). -/
 def gemeinderatsberichtKtn (gemeindeOrgan : Bool) (vorschlag heute : Datum) (befolgt : Wertung) : Gemeinderatsbericht :=
   if !gemeindeOrgan then .nichtGeregelt
   else match befolgt with
     | .ja => .nein
     | w =>
-      match rechtzeitigAvgOderArt5 (Datum.plusMonate vorschlag 2) heute with
+      match rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate vorschlag 2) heute with
       | .ja => .nochNicht
       | .nein => if w == .nein then .berichten else .offen
       | .offen => .offen
@@ -181,11 +195,15 @@ def beamtenEndeKtn : BeamtenAnspruch → Datum → Option Datum
   | .belaestigung, beginn => some (Datum.plusJahre beginn 1)
 
 /-- `hemmung`: Ist ein Antrag auf ein Gutachten gestellt oder wird die Kommission von Amts wegen tätig (§ 35 Abs 1)? Steht das
-nicht fest auf `nein`, bleibt ein Antrag nach Fristende offen. -/
+nicht fest auf `nein`, bleibt ein Antrag nach Fristende offen. Bei der Verjährung nach ABGB `ja`, solange drei Jahre ab dem
+Vorfall laufen, danach `offen`. -/
 def beamtenRechtzeitigKtn (a : BeamtenAnspruch) (vorfall beginn antrag : Datum) (hemmung : Wertung) : Option Wertung :=
   if !Datum.le geltungsbeginn vorfall then none
   else some (match beamtenEndeKtn a beginn with
-    | none => .offen
+    | none =>
+      match rechtzeitigAvgOderArt5 (Datum.plusJahre vorfall 3) antrag with
+      | .ja => .ja
+      | _ => .offen
     | some ende =>
       match rechtzeitigAvgOderArt5 ende antrag, hemmung with
       | .nein, .nein => .nein
@@ -208,8 +226,10 @@ example : beamtenRechtzeitigKtn .belaestigung ⟨2021, 12, 31⟩ ⟨2021, 12, 31
 /-- § 35 Abs 2: letzter rechnerischer Tag, nachdem eine Zustellung die Hemmung beendet hat. `ende` ist das ursprüngliche Fristende
 ohne Hemmung, `hemmungAb` der Tag, an dem die Hemmung begann, `zustellung` der Tag der Zustellung, `dauer` die ursprüngliche
 Dauer. Der Rest der Frist läuft weiter (Lesart: in Tagen gezählt, `ende − hemmungAb`); mindestens stehen drei Monate offen,
-bei einer kürzeren ursprünglichen Frist diese. `none`: die Hemmung begann vor dem 1. 1. 2022 oder erst nach Fristende, oder die Zustellung liegt vor
-ihrem Beginn. -/
+bei einer kürzeren ursprünglichen Frist diese in voller Dauer (Lesart zu „nur diese Frist“; die Gegenlesart, dass nur der Rest
+bleibt, ergäbe im Beispiel mit 14 Tagen den 6. 3. statt des 15. 3. 2027). `none`: nicht gerechnet, weil die Hemmung vor dem
+1. 1. 2022 oder nach dem rechnerischen Fristende begann (auch wenn dieses auf einem freien Tag liegt) oder die Zustellung vor
+ihrem Beginn liegt. -/
 def fristNachZustellung (dauer : Frist) (ende hemmungAb zustellung : Datum) : Option Datum :=
   if !Datum.le geltungsbeginn hemmungAb || !Datum.le hemmungAb ende || !Datum.le hemmungAb zustellung then none
   else
