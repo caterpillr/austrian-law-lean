@@ -2,7 +2,7 @@
 
 [← Alle Entscheidungsbäume](diagramme.md)
 
-Baubewilligung für Gartenhaus, Pool oder Zaun, Bauen am Wasser, Umbauen: Mit wenigen Fragen sehen Sie, was gilt und was Sie als Nächstes tun.
+Baubewilligung für Gartenhaus, Pool oder Zaun, Nachbars Äste, Lärm und Rauch, Bauen am Wasser, Umbauen: Mit wenigen Fragen sehen Sie, was gilt und was Sie als Nächstes tun.
 
 <p class="hinweiszeile">Keine Rechtsauskunft (<a href="index.html#haftungsausschluss">Haftungsausschluss</a>).</p>
 
@@ -23,6 +23,11 @@ Baubewilligung für Gartenhaus, Pool oder Zaun, Bauen am Wasser, Umbauen: Mit we
 ## Nachbarn und Grundstück
 
 <div class="entry">
+  <a class="entry-card" href="diagramme/nachbar.html"><b>Nachbars Baum, Äste, Rauch, Lärm</b><span>Was darf ich? Einstieg in vier Fragen.</span></a>
+  <a class="entry-card" href="diagramme/nachbar-aeste.html"><b>Äste und Wurzeln über der Grenze</b><span>Darf ich selbst zurückschneiden, und wer zahlt?</span></a>
+  <a class="entry-card" href="diagramme/nachbar-licht.html"><b>Schatten durch Nachbars Bäume</b><span>Kann ich klagen? Zuerst Schlichtung.</span></a>
+  <a class="entry-card" href="diagramme/nachbar-laerm.html"><b>Lärm, Rauch, Geruch, Wasser</b><span>Wann darf ich verlangen, dass es weniger wird?</span></a>
+  <a class="entry-card" href="diagramme/nachbar-baum.html"><b>Wem gehört der Baum?</b><span>Grenzbaum: nicht allein fällen.</span></a>
   <a class="entry-card" href="diagramme/bauen-am-wasser.html"><b>Bauen am Wasser</b><span>Brauche ich eine wasserrechtliche Bewilligung?</span></a>
   <a class="entry-card" href="diagramme/umbau.html"><b>Umbauen als Mieter oder im Wohnungseigentum</b><span>Brauche ich die Zustimmung?</span></a>
   <a class="entry-card" href="zelten-baeume.html"><b>Zelten und Bäume fällen</b><span>Baumschutz in den neun Ländern.</span></a>

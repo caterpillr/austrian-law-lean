@@ -177,6 +177,20 @@
         "AustrianLawLean/ForstG/Wiederbewaldung.lean"
       ],
       "notiz": "nur Abs 1 lit a zitiert"
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40029311",
+      "hash": "sha256:b2850bc8d2cb9553bc5333fffd86e7b309feca4799a5a413e40d51aedae99fee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ABGB/DiagrammNachbar.lean"
+      ],
+      "notiz": "Überhang und Wurzeln aus Wald: Duldung nach Abs 1 (Kasten im Nachbarbild)"
     }
   ],
   "judikatur": [

@@ -1,0 +1,15 @@
+digraph "Nachbarn: Worum geht es?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Nachbarn: Worum geht es?"; labelloc=t; fontname="Helvetica";
+  "was" [label="Worum geht es?", URL="docs/AustrianLawLean/ABGB/Nachbarrecht.html#AustrianLawLean.ABGB.Nachbarrecht.anspruchBeiImmission", tooltip="Worum geht es?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40045307/NOR40045307.html", fillcolor="#dbe9f7"];
+  "s-aeste" [label="Siehe unten:\n‚Äste und Wurzeln\nüber der Grenze‘.", URL="docs/AustrianLawLean/ABGB/Nachbarrecht.html#AustrianLawLean.ABGB.Nachbarrecht.schnittErlaubnis", tooltip="Siehe unten: ‚Äste und Wurzeln über der Grenze‘.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40045308/NOR40045308.html", fillcolor="#d0d0d0", peripheries=2];
+  "s-licht" [label="Siehe unten:\n‚Schatten durch Bäume\nund Hecken‘.", URL="docs/AustrianLawLean/ABGB/Nachbarrecht.html#AustrianLawLean.ABGB.Nachbarrecht.lichtUntersagbar", tooltip="Siehe unten: ‚Schatten durch Bäume und Hecken‘.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40045307/NOR40045307.html", fillcolor="#d0d0d0", peripheries=2];
+  "s-laerm" [label="Siehe unten:\n‚Lärm, Rauch,\nGeruch, Wasser‘.", URL="docs/AustrianLawLean/ABGB/Nachbarrecht.html#AustrianLawLean.ABGB.Nachbarrecht.anspruchBeiImmission", tooltip="Siehe unten: ‚Lärm, Rauch, Geruch, Wasser‘.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40045307/NOR40045307.html", fillcolor="#d0d0d0", peripheries=2];
+  "s-baum" [label="Siehe unten:\n‚Wem gehört\nder Baum?‘.", URL="docs/AustrianLawLean/ABGB/BaumEigentum.html#AustrianLawLean.ABGB.BaumEigentum.baumEigentum", tooltip="Siehe unten: ‚Wem gehört der Baum?‘.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12018148/NOR12018148.html", fillcolor="#d0d0d0", peripheries=2];
+  "was" -> "s-aeste" [label="Äste,\nWurzeln"];
+  "was" -> "s-licht" [label="Schatten"];
+  "was" -> "s-laerm" [label="Lärm,\nRauch"];
+  "was" -> "s-baum" [label="Baum:\nwem?"];
+}
