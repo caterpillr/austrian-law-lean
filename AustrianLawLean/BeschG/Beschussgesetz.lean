@@ -2,7 +2,7 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Beschußgesetz: Erprobungspflicht, Beschußzeichen, erneuter Beschuß, Verwaltungsübertretung und Verfall (§§ 1, 5, 7, 8, 18)
+# Beschußgesetz: Erprobungspflicht, Beschußzeichen, erneuter Beschuß, Verwaltungsübertretung (§§ 1, 5, 7, 8, 18)
 
 Fassung: RIS, Bundesrecht, geltende Fassung am 30. Dezember 2026, Gesetzesnummer `10011273` (Texte aus dem Index der Familie).
 Dokumentnummern: § 1 (`NOR12145401`, seit 9. 6. 1984), § 5 (`NOR12145405`, seit 8. 7. 1971), § 7 (`NOR12145407`, seit 9. 6. 1984),
@@ -37,7 +37,11 @@ die Fassung bis 2001 ist nicht gelesen. Die übrigen Funktionen gelten nach der 
   über Patronen. Ob die Wiederholungsprüfung des § 9 zur „obligatorischen Vorlage“ gehört, sagt der Text nicht: das Modell nimmt sie als
   Eingabe `vorlagePflicht` auf und antwortet `offen`, wenn die Eingabe offen ist.
 * **Beschußzeichen (§ 5 Abs 3, § 7 Abs 1):** Der Text verbindet Zeichen und Beanstandungsfreiheit. Das Modell verlangt die Freiheit von
-  Mängeln als notwendige Bedingung; der Vorbeschuß (§ 5 Abs 2) und die Verordnung (§ 5 Abs 6) kommen dazu und sind nicht gerechnet.
+  Mängeln als notwendige Bedingung. Den Vorbeschuß verlangt § 5 Abs 2 nur bei Flinten und mehrläufigen Gewehren (Eingabe
+  `vorbeschussNoetig`); die Verordnung (§ 5 Abs 6) kommt dazu und ist nicht gerechnet.
+
+* **Ausländisches Zeichen (§ 1 Abs 2):** Bei einer eingeführten Waffe steht ein gleichzuachtendes ausländisches Zeichen dem gültigen
+  Zeichen gleich, auch wenn die Waffe schon im Verkehr steht (Lesart).
 
 ## Rechtsprechung
 
@@ -49,7 +53,7 @@ betrifft das Waffengesetz; das Beschußgesetz kommt darin nur als Zweck einer Fa
 
 * **Die Erprobungspflicht bindet nur die genannten Fälle (`beschg_erprobung_stufen`):** Eine inländische Waffe, die schon im Verkehr
   steht und ein gültiges Zeichen trägt, fällt nach § 1 Abs 1 und 2 nicht darunter; die fünf Beispiele des Satzes zeigen die Grenzen.
-* **Die Verwaltungsübertretung des § 18 ist subsidiär (`beschg_strafe_gerichtlich_ausgeschlossen`):** Ist ein gerichtlich strafbarer Tatbestand
+* **Die Verwaltungsübertretung des § 18 ist subsidiär (`beschg_strafe_gerichtlich_ausgeschlossen`, ausgewiesen: Wortlaut des § 18 Abs 1):** Ist ein gerichtlich strafbarer Tatbestand
   erfüllt, bleibt die Verwaltungsübertretung aus.
 
 ## Nicht modelliert
@@ -64,7 +68,7 @@ betrifft das Waffengesetz; das Beschußgesetz kommt darin nur als Zweck einer Fa
 @nicht-modelliert p1/abs3: Begriffe „Handfeuerwaffe“ und „höchstbeanspruchter Teil“ nach Verordnung; Eingabe `erfasst`.
 @nicht-modelliert p1/abs4: Ausschluss von der Erprobung durch Verordnung; Eingabe `erfasst`.
 @nicht-modelliert p5/abs1: Endbeschuß durch verstärkte Ladung; Erprobungsverfahren ohne Rechenregel.
-@nicht-modelliert p5/abs2: Vorbeschuß bei Flinten und mehrläufigen Gewehren; nicht gerechnet, siehe Annahmen.
+@nicht-modelliert p5/abs2: Art des Vorbeschusses (Beschuß der Läufe oder Werkstoffprüfung); ob er nötig und erfolgt ist, sind Eingaben.
 @nicht-modelliert p5/abs4: Verzeichnis der Erprobungsergebnisse.
 @nicht-modelliert p5/abs5: Auszug aus dem Verzeichnis auf Verlangen.
 @nicht-modelliert p5/abs6: Durch Verordnung festgelegte Einzelheiten des Beschusses.
@@ -73,7 +77,7 @@ betrifft das Waffengesetz; das Beschußgesetz kommt darin nur als Zweck einer Fa
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 5, 7, 8, 18 Beschußgesetz (Erprobungspflicht, Beschußzeichen, erneuter Beschuß, Strafrahmen 218 Euro und Verfall) | `beschg_erprobung_stufen`, `beschg_strafe_gerichtlich_ausgeschlossen`, `beschg_strafrahmen_2002`
+-- Modultabelle: §§ 1, 5, 7, 8, 18 Beschußgesetz (Erprobungspflicht, Beschußzeichen, erneuter Beschuß, Strafrahmen 218 Euro) | `beschg_erprobung_stufen`, `beschg_strafe_gerichtlich_ausgeschlossen`, `beschg_strafrahmen_2002`
 
 namespace AustrianLawLean.BeschG.Beschussgesetz
 
@@ -82,23 +86,21 @@ open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-- **§ 1 Abs 1 bis 3 (Erprobungspflicht, nur § 1):** Eine Waffe ist zu erproben, wenn sie eine erfasste Handfeuerwaffe oder ein erfasster
-    höchstbeanspruchter Teil ist (§ 1 Abs 3 und 4, Eingabe `erfasst`) und (a) im Inland hergestellt, noch nicht im Verkehr und ohne gültiges
-    Zeichen ist (Lesart: ein gültiges Zeichen zeigt die Erprobung schon), oder (b) im Verkehr steht ohne gültiges Zeichen (Lesart: das Zeichen
-    umfasst ein gleichzuachtendes ausländisches), oder (c) eingeführt ist ohne gleichzuachtendes ausländisches Zeichen. §§ 8 und 9 sind nicht
-    erfasst.
+    höchstbeanspruchter Teil ist (§ 1 Abs 3 und 4, Eingabe `erfasst`), kein gültiges Zeichen trägt und im Inland hergestellt ist, im Verkehr
+    steht oder eingeführt ist. Als gültig zählt auch bei einer eingeführten Waffe ein gleichzuachtendes ausländisches Zeichen (§ 1 Abs 2
+    Satz 2). §§ 8 und 9 sind nicht erfasst.
     @key p1/abs1
     @key p1/abs2 -/
 def erprobungspflicht (erfasst inlandHergestellt imVerkehr gueltigesZeichen eingefuehrt gleichwertig : Wertung) : Wertung :=
-  und erfasst (oder (oder (und inlandHergestellt (und (nicht imVerkehr) (nicht gueltigesZeichen)))
-    (und imVerkehr (nicht gueltigesZeichen))) (und eingefuehrt (nicht gleichwertig)))
+  und erfasst (und (nicht (oder gueltigesZeichen (und eingefuehrt gleichwertig))) (oder (oder inlandHergestellt imVerkehr) eingefuehrt))
 
-/-- **§ 5 Abs 3 und § 7 Abs 1 (Beschußzeichen):** Ein amtliches Beschußzeichen darf nur angebracht sein, wenn die Erprobung keine
-    Beanstandung ergeben hat und der Vorbeschuß nach § 5 Abs 2 erfolgt ist oder nicht nötig war. `mangel` ist die Wertung, dass die Waffe nach
-    dem Endbeschuß Mängel zeigt; `vorbeschuss` die Wertung für den Vorbeschuß. Beides ist notwendig; die Verordnung (§ 5 Abs 6) kommt dazu.
+/-- **§ 5 Abs 2, 3 und § 7 Abs 1 (Beschußzeichen):** Ein amtliches Beschußzeichen ist nur möglich, wenn die Erprobung keine Beanstandung
+    ergeben hat (`mangel` = die Waffe zeigt nach dem Endbeschuß Mängel) und, wo ein Vorbeschuß nötig ist (`vorbeschussNoetig`: Flinte oder
+    mehrläufiges Gewehr), dieser erfolgt ist. Beides ist notwendig; die Verordnung (§ 5 Abs 6) kommt dazu.
     @key p5/abs3
     @key p7/abs1 -/
-def beschussZeichenMoeglich (mangel vorbeschuss : Wertung) : Wertung :=
-  und (nicht mangel) vorbeschuss
+def beschussZeichenMoeglich (mangel vorbeschussNoetig vorbeschuss : Wertung) : Wertung :=
+  und (nicht mangel) (oder (nicht vorbeschussNoetig) vorbeschuss)
 
 /-- **§ 7 Abs 2:** Mängel, die ohne Gefahr für die Haltbarkeit nicht behoben werden können, machen die Teile unbrauchbar, bevor sie
     zurückgegeben werden. Beides ist nötig: ein Mangel und seine Nichtbehebbarkeit.
@@ -143,9 +145,16 @@ theorem beschg_erprobung_stufen : erprobungspflicht ja ja nein nein nein nein = 
     erprobungspflicht ja nein ja nein nein nein = ja := by
   decide
 
-/-- Ein Beschußzeichen ist nur möglich, wenn die Waffe keine Mängel zeigt und der Vorbeschuß erfolgt ist. -/
-theorem beschg_zeichen_mangel : beschussZeichenMoeglich ja ja = nein ∧ beschussZeichenMoeglich nein ja = ja ∧
-    beschussZeichenMoeglich nein offen = offen ∧ beschussZeichenMoeglich nein nein = nein := by
+/-- Ein Beschußzeichen ist nur möglich, wenn die Waffe keine Mängel zeigt und ein nötiger Vorbeschuß erfolgt ist; eine Pistole braucht keinen. -/
+theorem beschg_zeichen_mangel : beschussZeichenMoeglich ja ja ja = nein ∧ beschussZeichenMoeglich nein ja ja = ja ∧
+    beschussZeichenMoeglich nein ja offen = offen ∧ beschussZeichenMoeglich nein ja nein = nein ∧
+    beschussZeichenMoeglich nein nein nein = ja := by
+  decide
+
+/-- Einfuhr: mit gleichzuachtendem Zeichen keine Erprobung, auch wenn die Waffe schon im Verkehr steht; ohne ein solches schon. Eine im
+    Inland gebaute Waffe ohne Zeichen ist zu erproben, auch wenn offen ist, ob sie schon im Verkehr steht. -/
+theorem beschg_einfuhr : erprobungspflicht ja nein ja nein ja ja = nein ∧ erprobungspflicht ja nein ja nein ja nein = ja ∧
+    erprobungspflicht ja nein nein nein ja nein = ja ∧ erprobungspflicht ja ja offen nein nein nein = ja := by
   decide
 
 /-- Die weiteren Regeln: erneuter Beschuß nur für erprobte, veränderte Waffen; die Kumulation ist eine Befugnis; unbrauchbar machen nur
@@ -156,8 +165,7 @@ theorem beschg_weitere_regeln : erneuterEndbeschuss ja ja ja = ja ∧ erneuterEn
   decide
 
 /-- **Frage (Strafe):** Kann in Österreich eine Strafe von bis zu 218 Euro oder Arrest bis zu vier Wochen drohen, wenn Sie eine
-    Vorlagepflicht für Handfeuerwaffen verletzen? **Antwort:** Ja, seit dem 1. Jänner 2002 (§ 18 Abs 1 Beschußgesetz), sofern kein
-    gerichtlich strafbarer Tatbestand vorliegt. Davor nennt das Modell keine Obergrenze. -/
+    Vorlagepflicht für Handfeuerwaffen verletzen? **Antwort:** Ja, seit dem 1. Jänner 2002 (§ 18 Abs 1 Beschußgesetz). Davor nennt das Modell keine Obergrenze. -/
 theorem beschg_strafrahmen_2002 : geldstrafeMaxEuro ⟨2001, 12, 31⟩ = none ∧ geldstrafeMaxEuro ⟨2002, 1, 1⟩ = some 218 ∧
     arrestMaxWochen = 4 := by
   decide

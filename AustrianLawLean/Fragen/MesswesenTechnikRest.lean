@@ -66,8 +66,8 @@ theorem frage_normg_einstimmigkeit :
   decide
 
 /-- **Frage:** Erlischt in Österreich die Befugnis der Normungsorganisation nach einem Monat, wie viel Geld gibt es dann? **Antwort:** Das ist
-offen. Nach § 15 Abs 8 gebühren die Mittel nur anteilig nach Kalendermonaten; 1,6 Millionen Euro durch zwölf ergibt aber keinen ganzen
-Cent, und der Text rundet nicht. Nach drei Monaten sind es genau 400 000 Euro. -/
+offen. Nach § 15 Abs 8 gebühren die Mittel nur anteilig nach Kalendermonaten; für einen Monat sind es rund 133 333,33 Euro, aber kein ganzer
+Cent, und die Rundung ist nicht geregelt. Nach drei Monaten sind es genau 400 000 Euro. -/
 theorem frage_normg_anteilig :
     anteiligCent 1 = none ∧ anteiligCent 3 = some 40000000 := by
   decide

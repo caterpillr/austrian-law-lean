@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Kärnten, Kärntner Landesmuseumsgesetz – K-LMG, Gesetzesnummer 10000280, Abruf vom 30. Dezember 2026
-(Ganztext in `state/topics/kultur-archive-1/`). § 8 (`LKT40011730`), § 16 (`LKT40011737`), § 29 (`LKT40011752`), § 35
+(Gesamtfassung). § 8 (`LKT40011730`), § 16 (`LKT40011737`), § 29 (`LKT40011752`), § 35
 (`LKT40011756`), § 37 (`LKT40011757`), jeweils seit 2018-01-01; § 5a (`LKT40011729`), § 13 (`LKT40011732`), § 24a (`LKT40011746`), § 26
 (`LKT12005315`), § 30 (`LKT40011753`), § 15 (`LKT40011735`), § 17 (`LKT40011738`) für den Fristkalender und die Stellvertretung. Vor dem Stichtag 2018-01-01 steht die Fassung von 1999 bis 2017; sie ist nicht verglichen,
 deshalb sagt das Modul dort `nichtGeregelt` bzw. `offen`.
@@ -28,6 +28,9 @@ Zitate (Wortlaut der Fassung oben):
   nicht übersteigen dürfen.“
 * § 16 Abs 1: „Der jeweilige Geschäftsführer … ist von der Landesregierung für eine Funktionsdauer von jeweils höchstens fünf Jahren zu
   bestellen. Die wiederholte Bestellung ist zulässig.“
+* Anl. 1 Abs 8 (LGBl. Nr. 56/2017): „Abweichend von Abs. 1 sind Art. I Z 31 (§§ 24a bis 24d) und Art. I Z 48 (§ 37 Abs. 1 bis 6) sowie sonstige
+  Bestimmungen dieses Gesetzes, die sich auf das Kuratorium der Anstalt beziehen, mit Beginn der XXXII. Gesetzgebungsperiode des Landtages anzuwenden.“
+  Den Tag dieses Beginns belegt keine gelesene Quelle; er ist eine Eingabe (`periodeBegonnen`).
 * § 37 Abs 5 Satz 2: „Die Anstalt hat einem solchen Verlangen unverzüglich, längstens innerhalb von drei Wochen, zu entsprechen.“
 * Fristen: § 5a Abs 4 und § 13 Abs 2 (30. November), § 5a Abs 5 und § 13 Abs 3 (1. März), § 26 Abs 1 (1. April), § 29 Abs 1 (1. April),
   § 30 Abs 1 (31. März), § 24a Abs 3 Z 15 (30. Juni).
@@ -37,10 +40,11 @@ Keine Verschiebung auf einen Werktag: das Modell gibt den rechnerischen Tag. Die
 
 ## Befunde
 
-* Eine Entlehnung über zwei Jahre ist nur mit einer begründeten Verlängerung um ein weiteres Jahr zulässig (Beispiele
+* Außer im Fall des Abs 4 ist eine Entlehnung über zwei Jahre nur mit einer begründeten Verlängerung um ein weiteres Jahr zulässig (Beispiele
   `beispielZweiJahre` und `beispielZweiJahreOhne`).
 * Die Höchstdauer gilt nicht für Stücke, die die Anstalt nicht unmittelbar braucht, wenn zusätzlich die Rückstellung vereinbart ist
-  und ein museales Gegenüber vorliegt (Abs 4; Beispiel `beispielAbs4`). Das Modell verlangt dafür die Gesamtheit der Voraussetzungen
+  und ein museales Gegenüber vorliegt (Abs 4; Beispiel `beispielAbs4`). Ob „andere museale Einrichtungen“ außerhalb von Inland,
+  EU und EWR darunter fallen, ist nach dem Satzbau nicht sicher; dort antwortet das Modell `offen`. Das Modell verlangt dafür die Gesamtheit der Voraussetzungen
   des Abs 1 lit b bis d als Eingabe.
 * Der Erwerb ist genehmigungspflichtig, wenn der finanzielle Aufwand 36.500 Euro übersteigt (`ja`); genau 36.500 Euro sind nicht
   genehmigungspflichtig (Beispiele am Rand). Unentgeltlicher Erwerb fällt nicht unter lit b (`nein`).
@@ -53,10 +57,9 @@ Keine Verschiebung auf einen Werktag: das Modell gibt den rechnerischen Tag. Die
   (Kostenersatz, Richtlinien, Verzeichnis): als Gesamteingabe `abs1Erfuellt` übergeben, sonst nicht geprüft.
 * § 6 (Verwaltung, Versicherung der Exponate), § 7 (Erwerb und Veräußerung, außer dem Genehmigungsfall des § 35), § 9 bis § 12
   (Reproduktionen, Beratung, Koordination): Pflichten der Anstalt ohne Zahl oder Frist.
-* § 14a bis § 15a und § 16 Abs 2 bis 8 (Geschäftsführung, Vertretung, Kuratorium): Organisation. Der Ausschluss einer
+* § 14a bis § 15a (außer § 15 Abs 5) und § 16 Abs 2 bis 8 (Geschäftsführung, Vertretung, Kuratorium): Organisation. Der Ausschluss einer
   Wiederbestellung gibt es nicht; das Gesetz lässt sie zu.
-* § 17 Abs 4 (Stellvertretung nach drei Monaten Verhinderung): eine Zeitspanne, deren Zählweise (Monatstag) das Gesetz nicht nennt.
-  Nicht gerechnet, bis die Zählweise geklärt ist.
+* § 17 Abs 1 bis 3 (Stellvertreter): Organisation. § 17 Abs 4 ist mit einer Lesart der Zählweise gerechnet (`stellvertretungFrist`).
 * § 18 bis § 24d (Museumskollegium, Kuratorium und seine Mitglieder): Zusammensetzung und Sitzungen; die Kuratorium-Fristen sind mit
   § 24a Abs 3 Z 15 (30. Juni) im Fristkalender erfasst.
 * § 33 (Kostenersätze), § 36 (Mitwirkung des Amts), § 38 (Abgabenbefreiung): nicht Gegenstand dieses Moduls.
@@ -69,7 +72,9 @@ LVwG nach dem Wort Landesmuseumsgesetz, keine Treffer).
 
 ## Geltungsbeginn
 
-Stichtag 2018-01-01 für §§ 8, 16, 29, 35 und 37 (Fassungen seit 2018). Davor: `nichtGeregelt` bzw. `offen`. Die Betragsgrenze
+Stichtag 2018-01-01 (Anl. 1 Abs 1) für §§ 8, 16, 29 und 35; Entlehnung, Erwerb, Funktionsdauer, Monatsgrenze und Rahmenzielvereinbarung
+antworten davor `nichtGeregelt` bzw. `offen`. Die Datumsfunktionen des Fristkalenders haben keinen Stichtag und gelten für Geschäftsjahre ab
+2018. § 37 Abs 5 und die Kuratoriumsbestimmungen hängen an Anl. 1 Abs 8 (siehe oben). Die Betragsgrenze
 36.500 Euro stand schon in der Fassung von 1999 und steht im geltenden Text; eine Verordnung, die sie anpasst, wurde nicht gesucht.
 -/
 
@@ -102,12 +107,16 @@ structure Entlehnung where
   nichtUnmittelbarBenoetigt : Bool
   /-- Rückstellung auf Verlangen der Anstalt ist vereinbart (Abs 4 lit b). -/
   rueckstellungVereinbart : Bool
-  /-- Entlehner ist ein Museum oder eine andere museale Einrichtung im Inland, in der EU oder im EWR (Abs 4). -/
+  /-- Entlehner ist ein Museum oder eine museale Einrichtung im Inland, in der EU oder im EWR (Abs 4). -/
   musealeEinrichtung : Bool
+  /-- Entlehner ist eine andere museale Einrichtung außerhalb dieses Raums (Abs 4: Reichweite offen). -/
+  andereMusealeAusserhalb : Bool
 
 /-- Ergebnis der Entlehnungsprüfung. -/
 inductive EntlehnungLage where
   | nichtGeregelt
+  /-- Abs 4 hängt an der offenen Reichweite von „andere museale Einrichtungen“. -/
+  | offen
   /-- Abs 1 nicht erfüllt: nur Reproduktionen (Abs 2). -/
   | nurReproduktion
   /-- Abs 4: keine Höchstdauer. -/
@@ -126,6 +135,8 @@ def entlehnungLage (e : Entlehnung) (stichtag : Datum) : EntlehnungLage :=
   if Datum.lt stichtag gilt_ab then .nichtGeregelt
   else if e.ausstellungszweck && e.nichtUnmittelbarBenoetigt && e.abs4Erfuellt && e.rueckstellungVereinbart && e.musealeEinrichtung then
     .keineHoechstdauer
+  else if e.ausstellungszweck && e.nichtUnmittelbarBenoetigt && e.abs4Erfuellt && e.rueckstellungVereinbart && e.andereMusealeAusserhalb
+      && decide (12 + 12 * e.verlaengerungen < e.dauerMonate) then .offen
   else if !e.abs1Erfuellt then .nurReproduktion
   else if e.dauerMonate ≤ 12 + 12 * e.verlaengerungen then .hoechstdauerEingehalten
   else .hoechstdauerUeberschritten
@@ -167,7 +178,7 @@ def monatsgrenze (vorjahrCent : Nat) (stichtag : Datum) : Monatsgrenze :=
   else .unrundet
 
 /-- § 16 Abs 1: Die Funktionsdauer eines Geschäftsführers ist höchstens fünf Jahre; wiederholte Bestellung zulässig.
-    `ja`, wenn die Dauer in Jahren fünf nicht übersteigt.
+    `ja`, wenn die Dauer in Monaten 60 nicht übersteigt.
     @key 10000280/p16/abs1
     @nicht-modelliert 10000280/p16/abs2: Arbeitgeberfunktionen der Landesregierung; Organisation.
     @nicht-modelliert 10000280/p16/abs3: Ausschreibung vor der Bestellung; Verfahren ohne Frist.
@@ -176,23 +187,28 @@ def monatsgrenze (vorjahrCent : Nat) (stichtag : Datum) : Monatsgrenze :=
     @nicht-modelliert 10000280/p16/abs6: Beendigung der Funktion (Ablauf, Verzicht, Abberufung, Tod); Liste ohne Rechtsfolge außer Beendigung.
     @nicht-modelliert 10000280/p16/abs7: Verzicht durch schriftliche Erklärung; Form.
     @nicht-modelliert 10000280/p16/abs8: Abberufung bei wichtigen Gründen; Ermessen. -/
-def funktionsdauerZulaessig (jahre : Nat) (stichtag : Datum) : Wertung.Wertung :=
+def funktionsdauerZulaessig (monate : Nat) (stichtag : Datum) : Wertung.Wertung :=
   if Datum.lt stichtag gilt_ab then .offen
-  else if jahre ≤ 5 then .ja else .nein
+  else if monate ≤ 60 then .ja else .nein
 
 /-- § 37 Abs 5 Satz 2: Die Anstalt entspricht einem Auskunftsverlangen unverzüglich, längstens innerhalb von drei Wochen.
-    Ergebnis: der späteste Tag (Zählweise im Kopf: der Tag des Verlangens zählt nicht mit).
-    @key 10000280/p37/abs5
+    Ergebnis: der späteste Tag (Zählweise im Kopf: der Tag des Verlangens zählt nicht mit). Ohne Feststellung, dass die XXXII.
+    Gesetzgebungsperiode begonnen hat (Anl. 1 Abs 8), `none`.
+    @key 10000280/p37/abs5/satz2
+    @nicht-modelliert 10000280/p37/abs5/satz1: Auskunftspflicht der Anstalt; ohne Frist.
+    @nicht-modelliert 10000280/p37/abs5/satz3: Aufsichtsmittel der Landesregierung gegenüber der Geschäftsführung; Ermessen.
+    @nicht-modelliert 10000280/p37/abs5/satz4: Wahl des gelindesten Aufsichtsmittels; Ermessen.
     @nicht-modelliert 10000280/p37/abs1: Aufsicht des Landes über die Anstalt; Zuständigkeit.
     @nicht-modelliert 10000280/p37/abs2: Aufsicht durch die Landesregierung; Zuständigkeit.
     @nicht-modelliert 10000280/p37/abs3: Umfang der Aufsicht (Rechtsvorschriften, Gebarung); Maßstab ohne Frist.
     @nicht-modelliert 10000280/p37/abs4: Ausnahme für die inhaltliche Forschung und künstlerische Belange; Organisation.
     @nicht-modelliert 10000280/p37/abs6: Einsicht in Rechnungsbücher und Erhebungen vor Ort; Befugnis ohne Frist.
     @nicht-modelliert 10000280/p37/abs7: Auftrag zur Wiederherstellung einer geordneten Gebarung; Ermessen. -/
-def auskunftSpaetestens (verlangtAm : Datum) : Datum := Datum.plusTage verlangtAm 21
+def auskunftSpaetestens (periodeBegonnen : Wertung.Wertung) (verlangtAm : Datum) : Option Datum :=
+  if periodeBegonnen = .ja then some (Datum.plusTage verlangtAm 21) else none
 
 /-- § 15 Abs 5: Die Rahmenzielvereinbarung gilt höchstens fünf Jahre und längstens bis zum Ende der Funktionsdauer eines
-    Geschäftsführers. Eingabe: Beginn und Ende; Zählweise (Lesart): der Jahrestag des Beginns ist der letzte Tag der Fünfjahresfrist.
+    Geschäftsführers. Eingabe: Beginn und Ende; Am Jahrestag des Beginns lässt die Zählweise offen, ob die fünf Jahre schon überschritten sind.
     @nicht-modelliert 10000280/p15/abs6: Ausnahme von den Befugnissen des Direktors für den kaufmännischen Geschäftsführer und
     das Personal der wirtschaftlichen Geschäftsstelle; Zuständigkeit.
     @key 10000280/p15/abs5
@@ -201,7 +217,12 @@ def auskunftSpaetestens (verlangtAm : Datum) : Datum := Datum.plusTage verlangtA
     @nicht-modelliert 10000280/p15/abs2: Dienst- und Fachaufsicht über die Bediensteten; Organisation.
     @nicht-modelliert 10000280/p15/abs3: Dienstvorgesetzter und Ausnahmen; Dienstrecht.
     @nicht-modelliert 10000280/p15/abs4: Arbeitgeberfunktionen gegenüber privatrechtlich Beschäftigten; Organisation. -/
-def rahmenzielDauerZulaessig (beginn ende : Datum) : Bool := Datum.le ende (Datum.plusJahre beginn 5)
+def rahmenzielDauerZulaessig (beginn ende funktionsende : Datum) : Wertung.Wertung :=
+  if Datum.lt beginn gilt_ab then .offen
+  else if Datum.lt funktionsende ende then .nein
+  else if Datum.lt ende (Datum.plusJahre beginn 5) then .ja
+  else if ende = Datum.plusJahre beginn 5 then .offen
+  else .nein
 
 /-- § 17 Abs 4: Nach Ablauf von drei Monaten der Verhinderung eines Geschäftsführers bestellt das Kuratorium einen Stellvertreter.
     Zählweise (Lesart): der Tag des Beginns zählt nicht mit; die Frist endet am gleichen Tag des dritten Folgemonats (Monatsende
@@ -245,11 +266,14 @@ def berichtFrist (geschaeftsjahr : Nat) : Datum := ⟨geschaeftsjahr + 1, 3, 1�
     @nicht-modelliert 10000280/p29/abs2: Versagung der Genehmigung; Ermessen mit Stellungnahme des Kuratoriums. -/
 def voranschlagFrist (laufendesJahr : Nat) : Datum := ⟨laufendesJahr, 4, 1⟩
 
-/-- § 24a Abs 3 Z 15: Jährlicher Bericht des Kuratoriums an die Landesregierung bis 30. Juni des Folgejahres.
-    @key 10000280/p24a/abs3
+/-- § 24a Abs 3 Z 15: Jährlicher Bericht des Kuratoriums an die Landesregierung bis 30. Juni des Folgejahres; `none` ohne Feststellung
+    nach Anl. 1 Abs 8.
+    @key 10000280/p24a/abs3/z15
+    @nicht-modelliert 10000280/p24a/abs3: Die übrigen Aufgaben des Kuratoriums (Z 1 bis 14); ohne Frist.
     @nicht-modelliert 10000280/p24a/abs1: Einrichtung des Kuratoriums; Aufsicht ohne Frist.
     @nicht-modelliert 10000280/p24a/abs2: Einsichts- und Berichtsrecht des Kuratoriums; ohne Frist. -/
-def kuratoriumsberichtFrist (geschaeftsjahr : Nat) : Datum := ⟨geschaeftsjahr + 1, 6, 30⟩
+def kuratoriumsberichtFrist (periodeBegonnen : Wertung.Wertung) (geschaeftsjahr : Nat) : Option Datum :=
+  if periodeBegonnen = .ja then some ⟨geschaeftsjahr + 1, 6, 30⟩ else none
 
 /-- § 30 Abs 1: Jahresabschluss bis 31. März des Folgejahres.
     @key 10000280/p30/abs1
@@ -261,7 +285,7 @@ def jahresabschlussFrist (geschaeftsjahr : Nat) : Datum := ⟨geschaeftsjahr + 1
 /-- Entlehnung für zwei Jahre, eine Verlängerung ist bewilligt, Abs 1 erfüllt, Entlehner ein Museum. -/
 def beispielZweiJahre : Entlehnung :=
   { dauerMonate := 24, verlaengerungen := 1, ausstellungszweck := true, abs1Erfuellt := true, abs4Erfuellt := true,
-    nichtUnmittelbarBenoetigt := false, rueckstellungVereinbart := true, musealeEinrichtung := true }
+    nichtUnmittelbarBenoetigt := false, rueckstellungVereinbart := true, musealeEinrichtung := true, andereMusealeAusserhalb := false }
 
 /-- Dieselbe Entlehnung ohne Verlängerung. -/
 def beispielZweiJahreOhne : Entlehnung := { beispielZweiJahre with verlaengerungen := 0 }
@@ -288,17 +312,30 @@ example : genehmigungErwerb false beispielErwerb ⟨2026, 12, 30⟩ = .nein := b
 example : monatsgrenze 1200000 ⟨2026, 12, 30⟩ = .grenze 100000 := by decide +kernel
 example : monatsgrenze 1200001 ⟨2026, 12, 30⟩ = .unrundet := by decide +kernel
 
-example : funktionsdauerZulaessig 5 ⟨2026, 12, 30⟩ = .ja := by decide +kernel
-example : funktionsdauerZulaessig 6 ⟨2026, 12, 30⟩ = .nein := by decide +kernel
+example : funktionsdauerZulaessig 60 ⟨2026, 12, 30⟩ = .ja := by decide +kernel
+example : funktionsdauerZulaessig 66 ⟨2026, 12, 30⟩ = .nein := by decide +kernel
 
-example : auskunftSpaetestens ⟨2026, 12, 1⟩ = ⟨2026, 12, 22⟩ := by decide +kernel
+example : auskunftSpaetestens .ja ⟨2026, 12, 1⟩ = some ⟨2026, 12, 22⟩ := by decide +kernel
+example : auskunftSpaetestens .offen ⟨2026, 12, 1⟩ = none := by decide +kernel
+example : entlehnungLage { beispielAbs4 with musealeEinrichtung := false, andereMusealeAusserhalb := true } ⟨2026, 12, 30⟩ = .offen := by
+  decide +kernel
 example : konzeptFrist 2026 = ⟨2026, 11, 30⟩ := by decide +kernel
 example : berichtFrist 2026 = ⟨2027, 3, 1⟩ := by decide +kernel
 example : voranschlagFrist 2026 = ⟨2026, 4, 1⟩ := by decide +kernel
 example : jahresabschlussFrist 2026 = ⟨2027, 3, 31⟩ := by decide +kernel
-example : rahmenzielDauerZulaessig ⟨2026, 1, 1⟩ ⟨2031, 1, 1⟩ = true := by decide +kernel
-example : rahmenzielDauerZulaessig ⟨2026, 1, 1⟩ ⟨2031, 1, 2⟩ = false := by decide +kernel
+example : rahmenzielDauerZulaessig ⟨2026, 1, 1⟩ ⟨2030, 12, 31⟩ ⟨2032, 1, 1⟩ = .ja := by decide +kernel
+example : rahmenzielDauerZulaessig ⟨2026, 1, 1⟩ ⟨2031, 1, 1⟩ ⟨2032, 1, 1⟩ = .offen := by decide +kernel
+example : rahmenzielDauerZulaessig ⟨2026, 1, 1⟩ ⟨2031, 1, 2⟩ ⟨2032, 1, 1⟩ = .nein := by decide +kernel
+example : rahmenzielDauerZulaessig ⟨2026, 1, 1⟩ ⟨2029, 1, 1⟩ ⟨2028, 6, 30⟩ = .nein := by decide +kernel
 example : stellvertretungFrist ⟨2026, 11, 15⟩ = ⟨2027, 2, 15⟩ := by decide +kernel
-example : kuratoriumsberichtFrist 2026 = ⟨2027, 6, 30⟩ := by decide +kernel
+example : kuratoriumsberichtFrist .ja 2026 = some ⟨2027, 6, 30⟩ := by decide +kernel
+
+/-- Die Schwelle des § 35 Abs 1 lit b für jeden Aufwand: Ab dem Stichtag braucht ein entgeltlicher Erwerb genau dann die Genehmigung,
+wenn der Aufwand 36.500 Euro übersteigt. -/
+theorem genehmigungErwerb_ja_gdw (aufwandCent : Nat) (s : Datum) (hs : Datum.lt s gilt_ab = false) :
+    genehmigungErwerb true aufwandCent s = .ja ↔ 3650000 < aufwandCent := by
+  unfold genehmigungErwerb
+  rw [hs]
+  by_cases h : 3650000 < aufwandCent <;> simp [h]
 
 end AustrianLawLean.KLMG

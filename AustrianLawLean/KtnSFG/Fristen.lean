@@ -34,7 +34,7 @@ Eigenberechtigung für Stiftungsorgane nicht mehr im Gesetz steht. Der Stand ist
 
 * **Die Frist des Kurators läuft sechs Kalendermonate, nicht 182 Tage** (`kurator_sechs_monate_nicht_182_tage`): Bestellung am 15. März 2027 ergibt
   das rechnerische Ende am 15. September 2027 (Mittwoch); 182 Tage ergäben den 13. September 2027.
-* **Die Verschiebung entscheidet über den Tag, nicht über die Frist** (`organBekanntgabe_sonntag`): Bekanntgabe nach einer Bestellung am
+* **Die Verschiebung entscheidet über den Tag, nicht über die Frist** (`organBekanntgabe_sonntag`): Bekanntgabe nach einer weiteren Bestellung am
   Sonntag 29. August 2027 endet am Sonntag 12. September 2027; ob der Montag 13. September noch rechtzeitig ist, sagt das Gesetz nicht (`offen`).
 * **Der Ereignistag zählt nicht mit** (Annahme, siehe oben): Die Frist ab Bestellung am 15. März 2027 endet am 15. September 2027, nicht am 14.
 
@@ -49,7 +49,8 @@ Titelsuche (30. 12. 2026): keine Entscheidung zu diesem Gesetz. Es ist kein Rech
 * § 15 Abs 6 mit dem Begriff „Auftrag“ (Abs 3): Der Zeitpunkt des Auftrags ist Eingabe; ob das Zustellung oder Erlassung ist, sagt das Gesetz nicht.
 * § 25 Abs 5 (Fondssatzung nach Versagung, Fonds): Der Fonds steht im III. Abschnitt, hier nicht modelliert.
 * § 17 (Umwandlung in einen Stiftungsfonds) und § 35a (wirtschaftliche Eigentümer, Meldung nach dem WiEReG): Die Voraussetzungen sind
-  Prognosen beziehungsweise Verweisungen auf Bundesrecht.
+  Prognosen beziehungsweise Verweisungen auf Bundesrecht; auch die Höchstdauer von zwei Monaten für Verordnungen nach § 35a Abs 3 ist nicht
+  gerechnet.
 * § 12 Abs 3 („bis zur Mitte eines jeden Jahres“): „Mitte“ ist kein Tag; das Gesetz nennt ihn nicht, daher kein Ende.
 * § 13 Abs 1 („unter Setzung einer angemessenen Frist aufzutragen“): Die Frist ist nach dem Wortlaut angemessen, nicht festgelegt; sie wird von der
   Behörde gesetzt.
@@ -57,7 +58,7 @@ Titelsuche (30. 12. 2026): keine Entscheidung zu diesem Gesetz. Es ist kein Rech
   sechs Monaten hat (§ 24 mit § 6 Abs 4 lit b), ist eine Lesart: Das Modell rechnet sie nicht gesondert.
 * § 30 (Fondskommissär „mit denselben Befugnissen (§ 14 Abs. 2)“): Nach dem Verweis gilt die Frist von acht Wochen auch für den Fondskommissär;
   das Modell rechnet sie hier nicht gesondert (Lesart wie bei § 24).
-* § 6 Abs 7 (der Stifter legt Satzung und Organvorschlag selbst vor, dann kein Kurator): Die Frist des Kurators entfällt, das Modell rechnet den Fall
+* § 6 Abs 7 (der Stifter legt Satzung und Organvorschlag selbst vor: die Behörde „kann“ von einem Kurator absehen): Die Frist des Kurators entfällt, das Modell rechnet den Fall
   des Stifters nicht.
 * Die Übergangsbestimmung des § 37: Die Frist des Abs 3 (sechs Monate nach dem Inkrafttreten von 1984) ist abgelaufen und hier nicht gerechnet.
 
@@ -84,7 +85,7 @@ inductive Frist where
   | kommissaerVorschlag
   /-- § 9 Abs 6: „binnen drei Monaten nach dem Eintritt der Rechtskraft des Versagungsbescheides“ (geänderte Satzung). -/
   | satzungNachVersagung
-  /-- § 15 Abs 6: Kommen die Organe einem Auftrag nach § 15 Abs 3 „nicht binnen acht Wochen nach“ nicht nach, ändert die Behörde die Satzung selbst. Die Frist für die Organe ist acht Wochen nach dem Auftrag. -/
+  /-- § 15 Abs 6: Kommen die Organe einem Auftrag nach § 15 Abs 3 „nicht binnen acht Wochen nach“, ändert die Behörde die Satzung selbst. Die Frist für die Organe ist acht Wochen nach dem Auftrag. -/
   | satzungAuftrag
   deriving DecidableEq, Repr
 
@@ -117,7 +118,7 @@ theorem kurator_sechs_monate_nicht_182_tage :
     Frist.kuratorSatzung.rechnerischesEnde ⟨2027, 3, 15⟩ ≠ (⟨2027, 3, 15⟩ : Datum).plusTage 182 := by
   decide +kernel
 
-/-- Die Bekanntgabe nach einer Bestellung am Sonntag 29. August 2027 endet am Sonntag 12. September 2027. Verschoben wird auf Montag 13. September:
+/-- Die Bekanntgabe nach einer weiteren Bestellung am Sonntag 29. August 2027 endet am Sonntag 12. September 2027. Verschoben wird auf Montag 13. September:
     am Sonntag `ja`, am Montag `offen` (ob das Gesetz verschiebt, ist nicht gesagt), ab Dienstag `nein`. -/
 theorem organBekanntgabe_sonntag :
     rechtzeitig .organBekanntgabe ⟨2027, 8, 29⟩ ⟨2027, 9, 12⟩ = .ja ∧
@@ -132,6 +133,20 @@ theorem kaernten_fristen_beispiele :
     rechtzeitig .kuratorSatzung ⟨2027, 3, 15⟩ ⟨2027, 9, 16⟩ = .nein ∧
     rechtzeitig .kommissaerVorschlag ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = .ja ∧
     rechtzeitig .kommissaerVorschlag ⟨2027, 3, 1⟩ ⟨2027, 4, 27⟩ = .nein := by
+  decide +kernel
+
+/-- Beide Seiten der Grenze für die übrigen Fristen ab Montag, 1. März 2027: drei Monate enden am 1. Juni, acht Wochen am 26. April. -/
+theorem ksfg_grenzen_uebrige :
+    rechtzeitig .neuerVorschlag ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ = .ja ∧ rechtzeitig .neuerVorschlag ⟨2027, 3, 1⟩ ⟨2027, 6, 2⟩ = .nein ∧
+    rechtzeitig .satzungNachVersagung ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ = .ja ∧ rechtzeitig .satzungNachVersagung ⟨2027, 3, 1⟩ ⟨2027, 6, 2⟩ = .nein ∧
+    rechtzeitig .satzungAuftrag ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = .ja ∧ rechtzeitig .satzungAuftrag ⟨2027, 3, 1⟩ ⟨2027, 4, 27⟩ = .nein := by
+  decide +kernel
+
+/-- Vor der Fassung seit 19. Mai 1984 `offen`; im Frühjahr 2020 bis zum rechnerischen Ende `ja`, danach `offen`. -/
+theorem ksfg_stichtag_und_fruehjahr_2020 :
+    rechtzeitig .kuratorSatzung ⟨1984, 5, 18⟩ ⟨1984, 6, 19⟩ = .offen ∧
+    rechtzeitig .organBekanntgabe ⟨2020, 3, 20⟩ ⟨2020, 4, 3⟩ = .ja ∧
+    rechtzeitig .organBekanntgabe ⟨2020, 3, 20⟩ ⟨2020, 4, 4⟩ = .offen := by
   decide +kernel
 
 end AustrianLawLean.KtnSFG.Fristen

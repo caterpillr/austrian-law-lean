@@ -53,7 +53,7 @@ ordentlichen Gerichten, VwGH, VfGH und BVwG, keine Treffer). Entscheidungen zum 
 
 ## Befunde
 
-* **Die Länder tragen 40 Prozent des Bundesbetrags, nicht 40 Prozent der Ausgaben der Normungsorganisation (`normg_laenderbeitrag`):**
+* **Die Länder tragen 40 Prozent des Bundesbetrags (`normg_laenderbeitrag`, ausgewiesen: Wortlaut und Rechnung):**
   Der Bezugsbetrag ist der Bund-Betrag von 1,6 Millionen Euro. Die Gesamtausgaben der Normungsorganisation sind im Gesetz nicht
   genannt und fließen nicht ein.
 * **Der Schwellenwert der Satzungspflicht ist ein „übersteigt“, kein „erreicht“ (`normg_einstimmig_schwelle`):** Genau 100 000 Euro
@@ -73,6 +73,12 @@ ordentlichen Gerichten, VwGH, VfGH und BVwG, keine Treffer). Entscheidungen zum 
 @nicht-modelliert p4/abs2: Inhalte der Geschäftsordnung; keine Rechenregel.
 @nicht-modelliert p4/abs3: Genehmigung der Geschäftsordnung durch die Aufsichtsbehörde.
 @nicht-modelliert p4/abs4/z1: Einrichtung der Schlichtungsstelle in der Satzung.
+@nicht-modelliert p4/abs4/satz1: Einleitungssatz; die einzelnen Ziffern sind gesondert eingeordnet.
+@nicht-modelliert p4/abs4/z3/satz1: Einleitungssatz der Z 3.
+@nicht-modelliert p4/abs4/z3/lita: Bestellung und Abberufung der Geschäftsführung; Einstimmigkeit ohne Schwellenwert.
+@nicht-modelliert p4/abs4/z3/litc: Gründung und Betrauung einer Tochtergesellschaft; ohne Schwellenwert.
+@nicht-modelliert p4/abs4/z3/litd: Maßnahmen zur Umsetzung von Anordnungen; ohne Schwellenwert.
+@nicht-modelliert p13/abs1/satz3: Weitere Regel zur Schlichtungsstelle ohne Rechenregel.
 @nicht-modelliert p4/abs4/z2: Vertreter von Bund und Ländern im Leitungsorgan.
 @nicht-modelliert p4/abs4/z4: Einsichtsrecht der Mitglieder.
 @nicht-modelliert p4/abs4/z5: Regelung für die Auflösung des Vereins.
@@ -82,8 +88,8 @@ ordentlichen Gerichten, VwGH, VfGH und BVwG, keine Treffer). Entscheidungen zum 
 @nicht-modelliert p13/abs4: Unparteilichkeit und Ausschluss nach § 7 AVG.
 @nicht-modelliert p13/abs5: Kenntnisse der Mitglieder.
 @nicht-modelliert p15/abs1: Sicherheit für die Finanzierung; keine Rechenregel.
-@nicht-modelliert p15/abs4/satz2: Volkszahl nach der letzten Registerzählung; die Zahl ist Eingabe, ihr Wirkungsbeginn nicht gerechnet.
-@nicht-modelliert p15/abs4/satz3: Die Zahlung „jährlich“ ist im Modell gerechnet; die Rechnung über den Wirkungsbeginn nicht.
+@nicht-modelliert p15/abs4/satz2: Volkszahl nach der letzten Registerzählung; die Zahl ist Eingabe.
+@nicht-modelliert p15/abs4/satz3: Wirkungsbeginn des Registerzählungsergebnisses; nicht gerechnet.
 @nicht-modelliert p15/abs2: Kein Kosten- oder Teilnahmebeitrag für die Mitarbeit; Verbot ohne Betrag.
 @nicht-modelliert p15/abs5: Pauschale Abgeltung der Zahlungspflichten; die Aufteilung ist nicht gerechnet.
 @nicht-modelliert p15/abs6: Prüfung durch den Rechnungshof.
@@ -211,6 +217,9 @@ theorem normg_anteilig_monate : anteiligCent 1 = none ∧ anteiligCent 3 = some 
 theorem normg_ueberweisung_ostern : laenderUeberweisungEnde 2024 = some (Ende.am (Datum.toTag ⟨2024, 4, 2⟩)) ∧
     laenderUeberweisungEnde 2016 = none := by
   decide
+
+/-- Die erste Überweisung der Länder liegt je nach Lesart des Inkrafttretens zwischen dem 1. April und dem 1. Juli 2016. -/
+theorem normg_erste_ueberweisung : ersteUeberweisungEnde = Ende.offen (Datum.toTag ⟨2016, 4, 1⟩) (Datum.toTag ⟨2016, 7, 1⟩) := by decide
 
 /-- Die Satzungspflicht gilt erst ab dem 1. 1. 2018; davor ist sie `offen`. -/
 theorem normg_satzung_stichtag : einstimmigkeitSatzungAb ⟨2017, 12, 31⟩ 10000001 ja = offen ∧

@@ -9,6 +9,8 @@ import AustrianLawLean.WrAG.Schutzfrist
 Beispielfragen an die Module `KLAG.Schutzfrist`, `NOeAG.Schutzfrist`, `OOeAG.Schutzfrist` und `WrAG.Schutzfrist`. Die Antworten
 gelten im Modell (Fassung am 30. Dezember 2026; Geltungsbeginn je Gesetz im Kopf des Moduls). Die Antwort „offen“ heißt: der Text
 oder die Rechtslage lässt den Fall offen, oder eine Tatsache fehlt.
+Jede Antwort betrifft nur die Schutzfrist. Zugang auf Antrag vor ihrem Ablauf und ein Ausschluss vom Zugang nach ihrem Ablauf sind
+nicht geprüft.
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -29,7 +31,8 @@ theorem frage_lar_klag_akte :
     10. Mai 2024 verstorben ist; die Akte stammt aus dem Jahr 2000. Dürfen Sie die Unterlagen am 9. Mai 2024 einsehen?
     **Antwort:** Nein. Nach § 12 Abs 3 K-LAG dürfen personenbezogene Archivalien erst mit dem Tod zugänglich gemacht werden; die
     allgemeine Frist (20 Jahre ab 2000) ist daneben ebenfalls abgelaufen, aber erst der Tod gibt sie frei. Ab dem Todestag steht
-    die Antwort offen; am 11. Mai 2024 ist der Zugang nach dem Modell frei. -/
+    die Antwort offen; am 11. Mai 2024 ist die Schutzfrist nach dem Modell
+    abgelaufen. -/
 theorem frage_lar_klag_person :
     KLAG.lage KLAG.beispielPerson ⟨2024, 5, 9⟩ = .laeuft ⟨2024, 5, 10⟩ ∧ KLAG.lage KLAG.beispielPerson ⟨2024, 5, 11⟩ = .abgelaufen ∧
     KLAG.lage KLAG.beispielPersonEingewilligt ⟨2024, 5, 9⟩ = .abgelaufen := by
@@ -44,7 +47,7 @@ theorem frage_lar_noe_akte :
   decide
 
 /-- **Frage (Niederösterreich, besondere Daten):** Unterlagen mit besonderen Kategorien personenbezogener Daten über eine Person,
-    die 1930 geboren wurde, deren Todestag nicht feststellbar ist; die Akte stammt aus dem Jahr 1994. Dürfen Sie sie am
+    die am 1. Juni 1930 geboren wurde, deren Todestag nicht feststellbar ist; die Akte stammt aus dem Jahr 1994. Dürfen Sie sie am
     1. September 2025 einsehen?
     **Antwort:** Nein. Nach § 12 Abs 3 NÖ AG endet die Schutzfrist 110 Jahre nach der Geburt, also am 1. Juni 2040. Der Wortlaut
     seit 1. September 2025 nennt nur besondere Kategorien; sonstige personenbezogene Daten unterliegen nach dem Modell nur der

@@ -44,8 +44,10 @@ modelliert.
   (Klemmregel von `Datum.plusMonate`). Dazwischen `offen`.
 * **Entzug und Aussetzung (§ 14):** Der Schlussteil „und die Voraussetzungen für eine Aussetzung gemäß § 16 nicht vorliegen“ gilt
   für alle Z 1 bis 4. Das Modell macht daraus eine Bedingung, die jede der Z trägt.
-* **Wertungen:** Die Tatbestandsmerkmale ‚wesentliche Akkreditierungsanforderungen‘ (§ 14 Z 1), ‚wesentliche Voraussetzungen‘
-  (§ 17) und „wiederholt“ (§ 14 Z 4, § 17 Z 2) sind Wertungen und stehen als Eingaben vom Typ `Wertung` ohne Voreinstellung.
+* **Wertungen:** Die Tatbestandsmerkmale ‚wesentliche Akkreditierungsanforderungen‘ (§ 14 Z 1) und „wiederholt“ (§ 14 Z 4) stehen in den
+  Eingaben vom Typ `Wertung` ohne Voreinstellung.
+* **§ 14 Z 3 („während der Aussetzung ausgeübt“):** Trägt der Schlussteil auch für Z 3, bliebe Z 3 nach einer Aussetzung fast leer. Liest man
+  ihn nur für die übrigen Gründe, führt Z 3 immer zum Entzug. Das Modell sagt `offen`, wenn Z 3 erfüllt ist und Aussetzungsgründe vorliegen.
 
 ## Rechtsprechung
 
@@ -56,11 +58,12 @@ Die Treffer zum Gesetz von 1992 sind nicht verwendet.
 
 ## Befunde
 
-* **Ein Ende am freien Tag rückt auf den nächsten Werktag, und die Zählweise ändert dort nichts (`akkg_korrekturfrist_wochenende`):** Am
-  Beispiel 5. 1. 2026 (Montag) fällt das Ende in beiden Lesarten auf Montag, 2. 3. 2026. Ein Ende, bei dem die Lesarten auseinanderfallen,
+* **Im Beispiel ändert die Zählweise nichts (`akkg_korrekturfrist_wochenende`):** Beim Begutachtungsende am 5. 1. 2026 (Montag) fällt das Ende
+  in beiden Lesarten auf Montag, 2. 3. 2026. Ein Ende, bei dem die Lesarten auseinanderfallen,
   ist `offen` (`akkg_korrekturfrist_offen`).
 * **Der Schlussteil des § 14 nimmt dem Entzug den Fall, in dem eine Aussetzung nach § 16 vorliegt (`akkg_entzug_nur_ohne_aussetzung`):**
-  Liegt eine Voraussetzung des § 16 vor, verlangt das Gesetz keinen Entzug. Ob dann ausgesetzt wird, sagt § 16 mit „kann“ (Ermessen, nicht
+  Liegt eine Voraussetzung des § 16 vor, verlangt das Gesetz wegen Z 1, 2 und 4 keinen Entzug (`akkg_entzug_bei_aussetzungsgrund`);
+  zu Z 3 siehe Annahmen. Ob dann ausgesetzt wird, sagt § 16 mit „kann“ (Ermessen, nicht
   gerechnet).
 
 ## Nicht modelliert
@@ -116,7 +119,7 @@ def zusammen (a b : Ende) : Ende :=
   Ende.aus (min a.frueh b.frueh) (max a.spaet b.spaet)
 
 /-- **§ 9 Abs 2:** Das Ende der acht Wochen nach dem letzten Tag der Begutachtung, in beiden Zählweisen: Lesart A zählt den Tag
-    mit (Tag +55), Lesart B nicht (Tag +56). Ein Ende am freien Tag rückt nach `endeAvgOderArt5`. Stichtag: 21. April 2012.
+    mit (Tag +55), Lesart B nicht (Tag +56). Ein Ende am freien Tag rückt nach `endeAvgOderArt5`.
     @key p9/abs2 -/
 def korrekturfristEnde (letzterTag : Datum) : Ende :=
   zusammen (endeAvgOderArt5 (Datum.plusTage letzterTag 55)) (endeAvgOderArt5 (Datum.plusTage letzterTag 56))
@@ -176,11 +179,12 @@ structure EntzugsGrund where
   zeichenMissbrauch : Wertung
 
 /-- **§ 14 (Entzug ist zu verfügen):** Einer der Gründe Z 1 bis 4 liegt vor, und die Voraussetzungen für eine Aussetzung nach § 16
-    liegen nicht vor (Schlussteil, gilt für alle Z). `aus` ist `aussetzungVorliegt`. Ein `offen` in einem der beiden Teile
+    liegen nicht vor (Schlussteil). Für Z 3 bei vorliegenden Aussetzungsgründen `offen` (zwei Lesarten, siehe Kopf). `aus` ist `aussetzungVorliegt`. Ein `offen` in einem der beiden Teile
     bleibt `offen`, außer ein Gegenstand ist sicher ausgeschlossen.
     @key p14 -/
 def entzugVerfuegt (g : EntzugsGrund) (aus : Wertung) : Wertung :=
-  und (oder (oder (oder g.wesentlichNichtErfuellt g.pflichtenNichtErfuellt) g.waehrendAussetzung) g.zeichenMissbrauch) (nicht aus)
+  oder (und (oder (oder g.wesentlichNichtErfuellt g.pflichtenNichtErfuellt) g.zeichenMissbrauch) (nicht aus))
+    (und g.waehrendAussetzung (oder (nicht aus) offen))
 
 /-- **§ 18 Z 1 bis 3:** Die Tatbestände, je eine Wertung ohne Voreinstellung.
     @key p18 -/
@@ -229,8 +233,20 @@ theorem akkg_entzug_nicht_nur_mit_grund : entzugVerfuegt ⟨ja, nein, nein, nein
 /-- Eine Aussetzung nach § 16 Abs 1 Z 2 verhindert den Entzug nach § 14 (Schlussteil). -/
 theorem akkg_entzug_nur_ohne_aussetzung : entzugVerfuegt ⟨ja, nein, nein, nein⟩ (aussetzungVorliegt ⟨nein, ja, nein, nein⟩) = nein := by decide
 
+/-- Liegt ein Aussetzungsgrund vor und ist Z 3 nicht erfüllt, führt kein Grund zum Entzug. -/
+theorem akkg_entzug_bei_aussetzungsgrund (a b c : Wertung) : entzugVerfuegt ⟨a, b, nein, c⟩ ja = nein := by
+  cases a <;> cases b <;> cases c <;> rfl
+
+/-- Z 3 bei vorliegendem Aussetzungsgrund ist `offen`. -/
+theorem akkg_entzug_z3_offen : entzugVerfuegt ⟨nein, nein, ja, nein⟩ ja = offen ∧ entzugVerfuegt ⟨nein, nein, ja, nein⟩ nein = ja := by
+  decide
+
+/-- Die Nachfrist ab Montag, 5. 1. 2026, endet in beiden Lesarten am Montag, 2. 2. 2026. -/
+theorem akkg_nachfrist_beispiel : nachfristEnde ⟨2026, 1, 5⟩ = Ende.am (Datum.toTag ⟨2026, 2, 2⟩) := by decide
+
 /-- Ein Tatbestand der Z 1 bis 3 genügt, und keiner ist keine Verwaltungsübertretung. -/
-theorem akkg_strafe_tatbestaende : verwaltungsuebertretung ⟨nein, nein, ja⟩ = ja ∧ verwaltungsuebertretung ⟨nein, nein, nein⟩ = nein := by
+theorem akkg_strafe_tatbestaende : verwaltungsuebertretung ⟨nein, nein, ja⟩ = ja ∧ verwaltungsuebertretung ⟨ja, nein, nein⟩ = ja ∧
+    verwaltungsuebertretung ⟨nein, ja, nein⟩ = ja ∧ verwaltungsuebertretung ⟨nein, nein, nein⟩ = nein := by
   decide
 
 /-- Die Strafobergrenze gilt nur ab dem Stichtag; davor sagt das Modell nichts. -/

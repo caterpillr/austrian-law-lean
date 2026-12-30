@@ -7,6 +7,9 @@ import AustrianLawLean.Landesarchive.Schutzfrist
 
 Keine Rechtsauskunft. Siehe README.
 
+Angenommen ist eine betroffene Person je Archivgut; bei mehreren ist je Person zu prüfen, und die Frist ist erst abgelaufen,
+wenn sie für alle `abgelaufen` ist.
+
 Fassung: RIS, Landesrecht Wien, Wiener Archivgesetz, Gesetzesnummer 20000162, Abruf vom 30. Dezember 2026. § 10 in der Fassung
 LWI40012711 (in Kraft seit 2018-05-25). Die Fassung vom 2024-06-01 hat denselben Wortlaut von § 10 (abgerufen am 30. Dezember 2026).
 Die Fassung 2014 bis 2018 ist nicht verglichen: vor dem 2018-05-25 gibt `lage` `nichtGeregelt`.
@@ -33,8 +36,10 @@ Zitate (Wortlaut der Fassung LWI40012711):
 
 * § 10 Abs 3 (Verkürzung der Schutzfrist für Forschung oder aus persönlichen Gründen durch Bescheid): eigener Antrag und Bescheid.
 * § 10 Abs 4 (Auflagen), Abs 5 (Nachlässe und Depotgut nach Übernahmevertrag) und Abs 6 (Benützung innerhalb der Frist zu amtlichen
-  oder gerichtlichen Zwecken): nicht Teil der Lage; für Nachlässe und Depotgut ist `lage` nicht bestimmt.
-* § 7 Abs 3 (Unterlagen aus Funktionen, 30 Jahre nach dem Ausscheiden gesondert unter Verschluss): eigener Beginn; `lage` kennt ihn nicht.
+  oder gerichtlichen Zwecken): nicht Teil der Lage; bei Nachlässen und Depotgut (Eingabe
+  `vertraglicheZugangsregel`) gibt `lage` `offen`.
+* § 7 Abs 3 (Unterlagen aus Funktionen, 30 Jahre nach dem Ausscheiden gesondert unter Verschluss): eigener Beginn; für dieses Archivgut
+  (Eingabe `funktionstraegerUnterlagen`) gibt `lage` `nichtGeregelt`.
 * § 9 Abs 3 (Benützung nach Übernahmevertrag) und § 12 (Regelungen über Zugang und Benützung): nicht Teil der Lage.
 * Das Personenstandsgesetz, auf das § 10 Abs 2 am Ende verweist: nicht geprüft.
 
@@ -69,6 +74,11 @@ def gilt_ab : Datum := ⟨2018, 5, 25⟩
 structure Archivgut where
   /-- Letzte inhaltliche Bearbeitung (Abs 1). -/
   beginn : Datum
+  /-- Beim Landeshauptmann, den Mitgliedern der Landesregierung oder Bezirksvorstehern angefallenes Archivgut (§ 7 Abs 3):
+      eigene Frist ab dem Ausscheiden. -/
+  funktionstraegerUnterlagen : Bool
+  /-- Nachlass oder Depotgut: die Einsicht richtet sich nach dem Übernahmevertrag (§ 10 Abs 5). -/
+  vertraglicheZugangsregel : Bool
   /-- Gesetzlich anderes bestimmt (Abs 1, „So weit gesetzlich nichts anderes bestimmt ist“). -/
   andereRegelGesetzlich : Bool
   /-- Unterlagen, die vor der Ablieferung an das Wiener Stadt- und Landesarchiv öffentlich zugänglich waren (§ 9 Abs 2). -/
@@ -85,6 +95,8 @@ structure Archivgut where
 /-- Lage eines Archivguts am Stichtag nach § 10 Abs 1 und 2 Wiener Archivgesetz (siehe Kopf zu den Lesarten). -/
 def lage (a : Archivgut) (stichtag : Datum) : Lage :=
   if Datum.lt stichtag gilt_ab then .nichtGeregelt
+  else if a.funktionstraegerUnterlagen then .nichtGeregelt
+  else if a.vertraglicheZugangsregel then .offen
   else if a.vorAblieferungOeffentlich then .keineSchutzfrist
   else if a.andereRegelGesetzlich then .offen
   else
@@ -94,7 +106,7 @@ def lage (a : Archivgut) (stichtag : Datum) : Lage :=
     | .offen => mitOffenerWertung allgemein stichtag
     | .ja =>
       if a.eingewilligt then an allgemein stichtag
-      else personenLage allgemein (nachTod nachGeburtJahre a.geburt a.tod) stichtag
+      else beiLebend a.tod (personenLage allgemein (nachTod nachGeburtJahre a.geburt a.tod) stichtag)
 
 /-- Vor dem 2018-05-25 sagt das Modul nichts: `nichtGeregelt`. -/
 theorem wr_vor_fassung (a : Archivgut) (s : Datum) (h : Datum.lt s gilt_ab = true) :
@@ -104,7 +116,7 @@ theorem wr_vor_fassung (a : Archivgut) (s : Datum) (h : Datum.lt s gilt_ab = tru
 
 /-- Beispiel: Akte vom 1. März 2000, nicht schutzwürdig; der Jahrestag ist der 1. März 2030. -/
 def beispielAkte : Archivgut :=
-  { beginn := ⟨2000, 3, 1⟩, andereRegelGesetzlich := false, vorAblieferungOeffentlich := false, schutzwuerdig := .nein, eingewilligt := false,
+  { beginn := ⟨2000, 3, 1⟩, funktionstraegerUnterlagen := false, vertraglicheZugangsregel := false, andereRegelGesetzlich := false, vorAblieferungOeffentlich := false, schutzwuerdig := .nein, eingewilligt := false,
     geburt := ⟨1900, 1, 1⟩, tod := .offen }
 
 example : lage beispielAkte ⟨2025, 9, 1⟩ = .laeuft ⟨2030, 3, 1⟩ := by decide
@@ -121,5 +133,21 @@ def beispielPerson : Archivgut :=
 example : lage beispielPerson ⟨2025, 9, 1⟩ = .laeuft ⟨2030, 3, 1⟩ := by decide
 example : lage { beispielPerson with tod := .nichtFeststellbar } ⟨2025, 9, 1⟩ = .laeuft ⟨2040, 6, 1⟩ := by decide
 example : lage { beispielPerson with tod := .offen } ⟨2025, 9, 1⟩ = .laeuft ⟨2030, 3, 1⟩ := by decide
+
+/-- Zu Lebzeiten gibt das Modell schutzwürdiges Archivgut ohne Einwilligung an keinem Stichtag als abgelaufen aus, solange es
+    nicht schon vor der Ablieferung öffentlich war. -/
+theorem wr_lebend_nie_abgelaufen (a : Archivgut) (s : Datum) (hw : a.schutzwuerdig = .ja) (he : a.eingewilligt = false)
+    (ht : a.tod = .lebt) : lage a s ≠ .abgelaufen := by
+  unfold lage beiLebend
+  simp only [hw, he, ht]
+  repeat' split
+  all_goals simp_all
+
+example : lage { beispielPerson with tod := .lebt } ⟨2031, 1, 1⟩ = .gesperrtBisTod := by decide
+example : lage { beispielAkte with vertraglicheZugangsregel := true } ⟨2026, 1, 1⟩ = .offen := by decide
+example : lage { beispielAkte with funktionstraegerUnterlagen := true } ⟨2040, 1, 1⟩ = .nichtGeregelt := by decide
+example : lage { beispielPerson with tod := .nichtFeststellbar } ⟨2040, 6, 1⟩ = .offen := by decide
+example : lage { beispielPerson with tod := .nichtFeststellbar } ⟨2040, 6, 2⟩ = .abgelaufen := by decide
+example : jahrestag ⟨2000, 2, 29⟩ schutzfristJahre = ⟨2030, 2, 28⟩ := by decide
 
 end AustrianLawLean.WrAG

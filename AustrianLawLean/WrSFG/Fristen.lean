@@ -18,7 +18,8 @@ Die Fristen gelten in der Fassung, die der RIS-Auszug seit 1. Jänner 2014 auswe
 der Organe) gilt die Fassung seit 14. April 2018. Die Fassungen davor sind nicht gelesen. Deshalb sagt das Modell für ein Ereignis vor diesen Tagen
 `offen` (`fassungStichtag`), statt die heutige Frist zurückzurechnen. Der Stand ist der 30. Dezember 2026.
 
-**Frühjahr 2020:** Fällt die Frist in die Zeit vom 22. März bis 30. April 2020, ist das Ergebnis `offen` (`rechtzeitig`). Die COVID-19-Gesetze
+**Frühjahr 2020:** Reicht die Frist in die Zeit vom 22. März bis 30. April 2020, ist das Ergebnis nach dem rechnerischen Ende `offen`
+(`rechtzeitig`); bis dahin bleibt es `ja`. Die COVID-19-Gesetze
 hemmen Fristen vor Behörden und Gerichten; ob sie die Pflichten der Stiftungsorgane berühren, ist hier nicht geprüft.
 
 ## Annahmen (Zählweise, Ereignis, „Ende Juni“, Verschiebung)
@@ -110,11 +111,13 @@ def Frist.rechnerischesEnde : Frist → Datum → Datum
   | .fondsSatzungAuftrag, d => d.plusTage 56
 
 /-- Ob eine Handlung am Tag `tag` rechtzeitig ist, wenn die Frist am Tag `ereignis` beginnt. Vor `fassungStichtag` `offen` (Fassung nicht gelesen),
-    sonst `ja` bis zum rechnerischen Ende, `nein` nach dem verschobenen Ende, dazwischen `offen` (Lesart, siehe Kopf). -/
+    bei einer Frist, die in die Zeit vom 22. März bis 30. April 2020 reicht, `ja` bis zum rechnerischen Ende
+    und danach `offen`; sonst `ja` bis zum rechnerischen Ende, `nein` nach dem verschobenen Ende, dazwischen `offen` (Lesart, siehe Kopf). -/
 def rechtzeitig (f : Frist) (ereignis tag : Datum) : Wertung :=
   let ende := f.rechnerischesEnde ereignis
   if Datum.lt ereignis f.fassungStichtag then .offen
-  else if Datum.le ereignis ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende then .offen
+  else if Datum.le ereignis ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende then
+    (if Datum.le tag ende then .ja else .offen)
   else rechtzeitigMitOderOhneVerschiebung ende tag
 
 /-- Die Rechnungslegung über das Kalenderjahr `jahr` ist „bis Ende Juni eines jeden Jahres“ vorzulegen (§ 11 Abs 3, § 27 Abs 3): der 30. Juni des Folgejahres. -/
@@ -145,7 +148,7 @@ theorem kurator_drei_monate_beispiel :
     Frist.kuratorSatzung.rechnerischesEnde ⟨2027, 3, 15⟩ ≠ (⟨2027, 3, 15⟩ : Datum).plusTage 90 := by
   decide +kernel
 
-/-- Ein Ereignis vor der Fassung, die das Modell kennt, ist `offen`: Der Vorschlag der Organe (§ 8 Abs 2) gilt erst seit 14. April 2018. -/
+/-- Ein Ereignis vor der Fassung, die das Modell kennt, ist `offen`: Für den Vorschlag der Organe (§ 8 Abs 2) ist die Fassung seit 14. April 2018 gelesen, die ältere nicht. -/
 theorem vor_fassungStichtag_offen :
     rechtzeitig .neuerVorschlag ⟨2017, 6, 1⟩ ⟨2017, 8, 1⟩ = .offen ∧
     rechtzeitig .neuerVorschlag ⟨2018, 6, 1⟩ ⟨2018, 8, 1⟩ = .ja := by
@@ -155,6 +158,8 @@ theorem vor_fassungStichtag_offen :
 theorem abschluss_ende_juni :
     abschlussRechtzeitig 2026 ⟨2027, 6, 30⟩ = .ja ∧
     abschlussRechtzeitig 2026 ⟨2027, 7, 1⟩ = .nein ∧
+    abschlussRechtzeitig 2027 ⟨2028, 6, 30⟩ = .ja ∧
+    abschlussRechtzeitig 2027 ⟨2028, 7, 1⟩ = .nein ∧
     abschlussRechtzeitig 2010 ⟨2011, 6, 30⟩ = .offen := by
   decide +kernel
 
@@ -169,6 +174,22 @@ theorem abschlusspruefung_grenze :
     abschlusspruefungPflicht (some 100000000) = .nein ∧
     abschlusspruefungPflicht (some 100000001) = .ja ∧
     abschlusspruefungPflicht none = .offen := by
+  decide +kernel
+
+/-- Beide Seiten der Grenze für die übrigen Fristen ab Montag, 1. März 2027: drei Monate enden am 1. Juni, acht Wochen am 26. April. -/
+theorem wrlsfg_grenzen_uebrige :
+    rechtzeitig .neuerVorschlag ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ = .ja ∧ rechtzeitig .neuerVorschlag ⟨2027, 3, 1⟩ ⟨2027, 6, 2⟩ = .nein ∧
+    rechtzeitig .satzungNachVersagung ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ = .ja ∧ rechtzeitig .satzungNachVersagung ⟨2027, 3, 1⟩ ⟨2027, 6, 2⟩ = .nein ∧
+    rechtzeitig .fondsSatzung ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ = .ja ∧ rechtzeitig .fondsSatzung ⟨2027, 3, 1⟩ ⟨2027, 6, 2⟩ = .nein ∧
+    rechtzeitig .kommissaerVorschlag ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = .ja ∧ rechtzeitig .kommissaerVorschlag ⟨2027, 3, 1⟩ ⟨2027, 4, 27⟩ = .nein ∧
+    rechtzeitig .satzungAuftrag ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = .ja ∧ rechtzeitig .satzungAuftrag ⟨2027, 3, 1⟩ ⟨2027, 4, 27⟩ = .nein ∧
+    rechtzeitig .fondsKommissaerVorschlag ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = .ja ∧ rechtzeitig .fondsKommissaerVorschlag ⟨2027, 3, 1⟩ ⟨2027, 4, 27⟩ = .nein ∧
+    rechtzeitig .fondsSatzungAuftrag ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = .ja ∧ rechtzeitig .fondsSatzungAuftrag ⟨2027, 3, 1⟩ ⟨2027, 4, 27⟩ = .nein := by
+  decide +kernel
+
+/-- Frühjahr 2020: bis zum rechnerischen Ende `ja`, danach `offen`. -/
+theorem wrlsfg_fruehjahr_2020 :
+    rechtzeitig .kuratorSatzung ⟨2020, 1, 10⟩ ⟨2020, 2, 1⟩ = .ja ∧ rechtzeitig .kuratorSatzung ⟨2020, 1, 10⟩ ⟨2020, 4, 20⟩ = .offen := by
   decide +kernel
 
 end AustrianLawLean.WrSFG.Fristen

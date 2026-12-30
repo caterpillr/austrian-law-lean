@@ -7,7 +7,11 @@ import AustrianLawLean.Grundlagen.Wertung
 Fassung: RIS, Gesamtfassung am 29. Dezember 2026 (Gesetzesnummer 20000505). § 18a (`LWI40015394`), seit 13. Juli 2022. Die
 Fassung vom 26. Jänner 2019 bis 12. Juli 2022 (`LWI40013300`) wurde verglichen: Die Tabellen und Fußnoten des Abs 2 und Abs 3 sind
 gleich; Abs 4 befreite „Mittelgroße Feuerungsanlagen“ (jetzt „Bestehende mittelgroße Feuerungsanlagen“), Abs 6 gab es nicht.
-Für Stichtage vor dem 26. Jänner 2019 liefert das Modell `nichtErfasst`.
+Für Stichtage vor dem 26. Jänner 2019 liefert `grenze` `nichtErfasst` (`befreit` liefert dort `offen`; es prüft die Leistung nicht).
+
+In den Fußnoten (4) und (6) der Z 5 steht vor ‚1.200 U/min‘ im RIS ein Bild, das im Textauszug fehlt. Gelesen wird es als ‚≤‘, wie in der
+umgesetzten Richtlinie (EU) 2015/2193 (CELEX 32015L2193), Anhang II, Fußnoten 30 und 32 (abgerufen am 30. Dezember 2026); das Bild
+selbst ist nicht angesehen.
 
 Zitate (wörtlich, gekürzt mit […]):
 * **§ 18a Abs 2 Z 1** (`LWI40015394`): „Für bereits vor dem 20. Dezember 2018 in Betrieb genommene mittelgroße Feuerungsanlagen mit
@@ -284,7 +288,7 @@ def z5Isoliert (a : Anlage) : List Nat :=
   match a.bauart with
   | .zweistoffmotor => [if a.gasBetrieb then 380 else 1850]
   | .dieselmotor =>
-    (if 20000 < a.leistungKw then [1850] else if a.drehzahl = 1200 then [1300] else []) ++
+    (if 20000 < a.leistungKw then [1850] else if a.drehzahl ≤ 1200 then [1300] else []) ++
     (if 1200 < a.drehzahl then [750] else [])
   | _ => []
 
@@ -309,7 +313,7 @@ def z5 (stichtag : Datum) (a : Anlage) (s : Stoff) : Grenze :=
       let iso := if a.isoliertesNetz then (z5Isoliert a).flatMap (fun w => bis2025 stichtag w (some basis)) else []
       let fuenf := if (a.brennstoff == .gasoel || a.brennstoff == .andereFluessig) && a.bauart == .zweistoffmotor && !a.gasBetrieb
         then [225] else []
-      let sechs := if a.brennstoff == .andereFluessig && a.bauart == .dieselmotor && decide (a.drehzahl = 1200) &&
+      let sechs := if a.brennstoff == .andereFluessig && a.bauart == .dieselmotor && decide (a.drehzahl ≤ 1200) &&
         decide (a.leistungKw ≤ 20000) then [225] else []
       let sieben := if a.brennstoff == .erdgas && a.bauart == .zweistoffmotor && a.gasBetrieb then [190] else []
       aus (some basis) (iso ++ fuenf ++ sechs ++ sieben)
@@ -399,7 +403,7 @@ example : grenze ⟨2030, 1, 1⟩ (muster 5000 ⟨2015, 1, 1⟩ .sonstige .erdga
 example : grenze ⟨2025, 1, 1⟩ (muster 5001 ⟨2015, 1, 1⟩ .sonstige .erdgas) .nox = .hoechstens 200 := by decide
 example : grenze ⟨2024, 12, 31⟩ (muster 5001 ⟨2015, 1, 1⟩ .sonstige .erdgas) .nox = .nochNicht := by decide
 
-/-- Über 5 MW und außerhalb isolierter Netze setzt § 18a seit 2025 einen Stand: vor 2025 `nochNicht`. -/
+/-- Über 5 MW und außerhalb isolierter Netze: vor 2025 ist das Ergebnis `nochNicht`; danach nur, wenn die Tabelle selbst das ergibt. -/
 theorem bestehend_gross_beginn (s : Datum) (a : Anlage) (q : Stoff) (hb : a.bestehend = true) (h1 : Datum.lt s giltAb = false)
     (h2 : 5000 < a.leistungKw) (h3 : a.leistungKw < 50000) (hi : a.isoliertesNetz = false) :
     grenze s a q = .nochNicht ↔ Datum.lt s ⟨2025, 1, 1⟩ = true ∨
@@ -446,8 +450,9 @@ theorem fussnoten_faelle :
     grenze s { muster 2000 ⟨2015, 1, 1⟩ .sonstige .festeBiomasse with stroh := true } .so2 = .hoechstens 300 ∧
     grenze s { muster 2000 ⟨2015, 1, 1⟩ .sonstige .festeBiomasse with nurHolz := true } .so2 = .keine := by decide
 
-/-- Motoren: Ein alter Dieselmotor mit 2 MW hat zwei NOx-Werte (1 850 und 250): `offen`. Mit 6 MW gilt für Gasöl 1 850 und für andere
-flüssige Brennstoffe stehen 1 850 und 225 nebeneinander. Ein neuerer Motor hat 250 bis 5 MW. -/
+/-- Motoren: Ein alter Dieselmotor mit 2 MW hat zwei NOx-Werte (1 850 und 250): `offen`. Mit 6 MW und `bauVor2006` gilt für Gasöl 1 850, und für andere
+flüssige Brennstoffe stehen 1 850 und 225 nebeneinander. Die bestehende Anlage von 2015 ohne Baubeginn vor dem 18. Mai 2006 hat
+250 mg bei 2 MW; die 6-MW-Werte 1 850 gelten nur mit diesem Baubeginn (`bauVor2006`). -/
 theorem motoren_faelle :
     let s : Datum := ⟨2030, 6, 1⟩
     let a := muster 2000 ⟨2015, 1, 1⟩ .dieselmotor .gasoel
@@ -458,7 +463,7 @@ theorem motoren_faelle :
     grenze s { a with leistungKw := 6000, brennstoff := .andereFluessig, bauVor2006 := true } .nox = .offen := by decide
 
 /-- Zweistoffmotoren: Der Betrieb folgt aus dem Brennstoff (380 bei Gas, 1 850 bei flüssigem Brennstoff, Z 3). Neue Dieselmotoren in
-isolierten Netzen vor 2025: über 20 MW 1 850, bei mehr als 1 200 U/min daneben 750, mit 1 200 U/min bis 20 MW 1 300. -/
+isolierten Netzen vor 2025: über 20 MW 1 850, bei mehr als 1 200 U/min daneben 750, bis 1 200 U/min und bis 20 MW 1 300. -/
 theorem zweistoff_und_isoliert :
     grenze ⟨2030, 6, 1⟩ (muster 8000 ⟨2015, 1, 1⟩ .zweistoffmotor .erdgas) .nox = .hoechstens 380 ∧
     grenze ⟨2030, 6, 1⟩ (muster 8000 ⟨2015, 1, 1⟩ .zweistoffmotor .gasoel) .nox = .hoechstens 1850 ∧
@@ -466,6 +471,15 @@ theorem zweistoff_und_isoliert :
       = .hoechstens 1850 ∧
     grenze ⟨2024, 6, 1⟩ { muster 25000 ⟨2020, 1, 1⟩ .dieselmotor .gasoel with isoliertesNetz := true, drehzahl := 1500 } .nox = .offen ∧
     grenze ⟨2024, 6, 1⟩ { muster 8000 ⟨2020, 1, 1⟩ .dieselmotor .gasoel with isoliertesNetz := true, drehzahl := 1200 } .nox
+      = .hoechstens 1300 := by decide
+
+/-- Die Drehzahlgrenze der Fußnoten (4) und (6) ist ‚bis 1 200 U/min‘: bei 750 und 1 200 gilt der Wert für langsame Motoren, bei 1 201 nicht. -/
+theorem drehzahl_grenze :
+    let a := muster 8000 ⟨2020, 1, 1⟩ .dieselmotor .andereFluessig
+    grenze ⟨2030, 6, 1⟩ { a with drehzahl := 750 } .nox = .hoechstens 225 ∧
+    grenze ⟨2030, 6, 1⟩ { a with drehzahl := 1200 } .nox = .hoechstens 225 ∧
+    grenze ⟨2030, 6, 1⟩ { a with drehzahl := 1201 } .nox = .hoechstens 190 ∧
+    grenze ⟨2024, 6, 1⟩ { muster 8000 ⟨2020, 1, 1⟩ .dieselmotor .gasoel with isoliertesNetz := true, drehzahl := 750 } .nox
       = .hoechstens 1300 := by decide
 
 /-- Für feste Brennstoffe in Motoren haben die Tabellen keine Spalte. -/
@@ -483,7 +497,7 @@ theorem isoliert_bis2025 :
     grenze ⟨2024, 12, 31⟩ a .so2 = .hoechstens 700 ∧ grenze ⟨2025, 1, 1⟩ a .so2 = .offen ∧
     grenze ⟨2025, 1, 2⟩ a .so2 = .hoechstens 350 := by decide
 
-/-- Hält ein Messwert jeden einzelnen Grenzwert ein, hält er den gewichteten ein (die Gegenrichtung ist `misch_darueber`). -/
+/-- Hält ein Messwert jeden einzelnen Grenzwert ein, hält er den gewichteten ein (`misch_darueber` behandelt den Fall über allen Einzelwerten). -/
 theorem misch_zwischen (l : List (Nat × Nat)) (m : Nat) :
     (∀ p ∈ l, m ≤ p.1) → m * summeLeistung l ≤ gewichtet l := by
   intro h

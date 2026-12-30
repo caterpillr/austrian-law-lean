@@ -46,10 +46,13 @@ open AustrianLawLean.Grundlagen
 inductive Tod where
   /-- Der Todestag ist bekannt. -/
   | bekannt (todestag : Datum)
-  /-- Der Todestag ist nicht oder nur mit unverhältnismäßigem Aufwand feststellbar. -/
+  /-- Der Todestag ist nicht feststellbar (K-LAG: auch nicht ohne unverhältnismäßigen Aufwand; NÖ und Oö.: großer Aufwand;
+      Wien: ohne Aufwandsklausel). -/
   | nichtFeststellbar
   /-- Der Tod ist noch nicht geklärt (Tatsachenfrage). -/
   | offen
+  /-- Die betroffene Person ist am Stichtag bekanntermaßen am Leben. -/
+  | lebt
   deriving DecidableEq, Repr
 
 /-- Lage eines Archivguts am Stichtag. -/
@@ -60,6 +63,8 @@ inductive Lage where
   | laeuft (ab : Datum)
   /-- Die Schutzfrist ist abgelaufen. -/
   | abgelaufen
+  /-- Die betroffene Person lebt: gesperrt, die Frist endet erst mit dem Tod. -/
+  | gesperrtBisTod
   /-- Am Grenztag selbst: die Lesart (Jahrestag, Todestag) entscheidet. -/
   | offen
   /-- Der Stichtag liegt vor der modellierten Fassung, oder die Eingabe reicht nicht. -/
@@ -98,6 +103,11 @@ def nachTod (nachGeburtJahre : Nat) (geburt : Datum) : Tod → Option Datum
   | .bekannt d => some d
   | .nichtFeststellbar => some (Datum.plusJahre geburt nachGeburtJahre)
   | .offen => none
+  | .lebt => none
+
+/-- Lebt die betroffene Person, so gilt unabhängig von der allgemeinen Frist `gesperrtBisTod`, sonst `sonst`. -/
+def beiLebend (tod : Tod) (sonst : Lage) : Lage :=
+  if tod = .lebt then .gesperrtBisTod else sonst
 
 /-- Lage personenbezogener Unterlagen: frei erst, wenn die allgemeine Frist und die Regel nach dem Tod abgelaufen sind
     (Lesart Zusammentreffen); ohne Todesangabe `offen`. -/

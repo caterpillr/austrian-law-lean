@@ -20,7 +20,7 @@ theorem frage_kaernten_kurator :
     AustrianLawLean.KtnSFG.Fristen.rechtzeitig .kuratorSatzung ⟨2027, 3, 15⟩ ⟨2027, 9, 16⟩ = .nein := by
   decide +kernel
 
-/-- **Frage:** In Kärnten wird am Sonntag, 29. August 2027 ein Stiftungsorgan bestellt. Reicht es, wenn die Meldung an die Behörde am Montag, 13. September 2027 eingeht?
+/-- **Frage:** In Kärnten wird am Sonntag, 29. August 2027 ein weiteres Stiftungsorgan bestellt. Reicht es, wenn die Meldung an die Behörde am Montag, 13. September 2027 eingeht?
     **Antwort:** Das ist offen. Bis einschließlich Sonntag, 12. September 2027 ist die Meldung rechtzeitig (zwei Wochen, § 10 Abs 4 K-SFG). Am Dienstag, 14. September 2027 ist es zu spät.
     Ob der Montag noch zählt, hängt davon ab, ob das Ende auf den nächsten Werktag rückt; das Gesetz sagt es nicht. -/
 theorem frage_kaernten_bekanntgabe :

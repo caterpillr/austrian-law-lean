@@ -6,6 +6,9 @@ import AustrianLawLean.Landesarchive.Schutzfrist
 
 Keine Rechtsauskunft. Siehe README.
 
+Angenommen ist eine betroffene Person je Archivgut; bei mehreren ist je Person zu prüfen, und die Frist ist erst abgelaufen,
+wenn sie für alle `abgelaufen` ist.
+
 Fassung: RIS, Landesrecht Kärnten, Kärntner Landesarchivgesetz – K-LAG, Gesetzesnummer 10000219, Abruf vom 30. Dezember 2026.
 § 12 in der Fassung LKT40020422 (in Kraft seit 2025-09-01). Die Absätze 1 bis 3 haben in der Fassung vom 2023-01-01 bis 2025-08-31 denselben Wortlaut, deshalb beginnt die Funktion am 2023-01-01. Frühere Fassungen sind nicht verglichen: vor dem 2023-01-01 gibt `lage` `nichtGeregelt`.
 
@@ -43,8 +46,7 @@ VfGH, VwGH, LVwG) sowie in den Entscheidungstexten: keine Treffer.
 
 ## Geltungsbeginn
 
-Stichtag vor 2023-01-01: `nichtGeregelt` (die Fassung vor 2023 ist nicht verglichen). Der Verweis auf die 2025-09-01-Fassung des
-übrigen § 12 betrifft nur die nicht modellierten Absätze.
+Stichtag vor 2023-01-01: `nichtGeregelt` (die Fassung vor 2023 ist nicht verglichen).
 -/
 
 -- Modultabelle: § 12 Abs 1 bis 3 K-LAG (Schutzfrist 20 Jahre, Beginn, personenbezogene Archivalien) | `klag_vor_fassung`, `beispielAkte`, `beispielPerson`
@@ -71,6 +73,9 @@ structure Archivgut where
   zurVeroeffentlichungBestimmt : Bool
   /-- Vor der Übergabe an die Anstalt bereits öffentlich zugänglich (Abs 1). -/
   vorUebergabeOeffentlich : Bool
+  /-- Von der Anstalt ins Eigentum übernommene Archivalien, für deren Zugang eine vereinbarte oder letztwillig verfügte Regelung
+      besteht (§ 10 Abs 3): dann gilt diese. -/
+  vertraglicheZugangsregel : Bool
   /-- Gesetzlich anderes bestimmt (Abs 1, „soweit nicht gesetzlich anderes bestimmt ist“). -/
   andereRegelGesetzlich : Bool
   /-- Personenbezogene Archivalien (Abs 3). -/
@@ -85,13 +90,13 @@ structure Archivgut where
 /-- Lage eines Archivguts am Stichtag nach § 12 Abs 1 bis 3 K-LAG (siehe Kopf zu den Lesarten). -/
 def lage (a : Archivgut) (stichtag : Datum) : Lage :=
   if Datum.lt stichtag gilt_ab then .nichtGeregelt
-  else if a.andereRegelGesetzlich then .offen
+  else if a.vertraglicheZugangsregel || a.andereRegelGesetzlich then .offen
   else
     let allgemein := jahrestag a.beginn schutzfristJahre
     let ausnahme := a.zurVeroeffentlichungBestimmt || a.vorUebergabeOeffentlich
     if a.personenbezogen && !a.eingewilligt then
-      if ausnahme then personenLageOhne (nachTod nachGeburtJahre a.geburt a.tod) stichtag
-      else personenLage allgemein (nachTod nachGeburtJahre a.geburt a.tod) stichtag
+      beiLebend a.tod (if ausnahme then personenLageOhne (nachTod nachGeburtJahre a.geburt a.tod) stichtag
+      else personenLage allgemein (nachTod nachGeburtJahre a.geburt a.tod) stichtag)
     else if ausnahme then .keineSchutzfrist
     else an allgemein stichtag
 
@@ -105,7 +110,7 @@ theorem klag_vor_fassung (a : Archivgut) (s : Datum) (h : Datum.lt s gilt_ab = t
     kein Ergebnis, daher ein jüngerer Beginn). -/
 def beispielAkte : Archivgut :=
   { beginn := ⟨2005, 3, 1⟩, zurVeroeffentlichungBestimmt := false, vorUebergabeOeffentlich := false,
-    andereRegelGesetzlich := false, personenbezogen := false, eingewilligt := false,
+    vertraglicheZugangsregel := false, andereRegelGesetzlich := false, personenbezogen := false, eingewilligt := false,
     geburt := ⟨1900, 1, 1⟩, tod := .offen }
 
 example : lage beispielAkte ⟨2025, 2, 28⟩ = .laeuft ⟨2025, 3, 1⟩ := by decide
@@ -129,5 +134,21 @@ example : lage beispielPersonEingewilligt ⟨2024, 5, 9⟩ = .abgelaufen := by d
 
 /-- Beispiel: ohne feststellbaren Tod endet die Sperre 110 Jahre nach der Geburt (1930 + 110 = 2040). -/
 example : lage { beispielPerson with tod := .nichtFeststellbar } ⟨2024, 5, 9⟩ = .laeuft ⟨2040, 6, 1⟩ := by decide
+
+/-- Zu Lebzeiten der betroffenen Person, ohne Einwilligung, gibt das Modell an keinem Stichtag frei: personenbezogene
+    Archivalien „dürfen erst mit dem Tod“ zugänglich gemacht werden. -/
+theorem klag_lebend_nie_frei (a : Archivgut) (s : Datum) (hp : a.personenbezogen = true) (he : a.eingewilligt = false)
+    (ht : a.tod = .lebt) : lage a s ≠ .abgelaufen ∧ lage a s ≠ .keineSchutzfrist := by
+  unfold lage beiLebend
+  simp only [hp, he, ht]
+  repeat' split
+  all_goals simp_all
+
+example : lage { beispielPerson with tod := .lebt } ⟨2026, 1, 1⟩ = .gesperrtBisTod := by decide
+example : lage { beispielAkte with vertraglicheZugangsregel := true } ⟨2026, 1, 1⟩ = .offen := by decide
+example : lage { beispielPerson with tod := .nichtFeststellbar } ⟨2040, 6, 1⟩ = .offen := by decide
+example : lage { beispielPerson with tod := .nichtFeststellbar } ⟨2040, 6, 2⟩ = .abgelaufen := by decide
+-- 29. Februar: die Kalenderrechnung klemmt auf das Monatsende.
+example : jahrestag ⟨2004, 2, 29⟩ schutzfristJahre = ⟨2024, 2, 29⟩ := by decide
 
 end AustrianLawLean.KLAG

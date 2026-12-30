@@ -43,6 +43,9 @@ Treffer. Dieses Modul trifft keine Rechtsprechungsaussage.
 * **§ 14b Abs 1 und 1a, „wenn technisch und wirtschaftlich realisierbar“.** Die technische Realisierbarkeit ist eine Wertung, die
   wirtschaftliche wird für die Gebäudeautomatisierung nach Abs 3 gerechnet (`realisierbarAutomatisierung`); Abs 3 nennt die
   Beleuchtungssteuerung nicht, für sie ist die Realisierbarkeit eine Wertung.
+* **Über 290 kW, Abs 1 neben Abs 1a.** Abs 1a nennt ‚mehr als 70 kW‘ ohne Obergrenze und eine Frist bis 31. Dezember 2029. Das Modell
+  wendet über 290 kW die engere Regel des Abs 1 an (dort steht keine spätere Frist); Gegenlesart: Die Frist 2029 gilt für die
+  Gebäudeautomatisierung auch über 290 kW.
 * **Nennleistung.** Abs 1 sagt „effektiven Nennleistung“, Abs 1a „Nennleistung“; das Modell führt einen Wert und unterscheidet beide nicht.
 * **§ 14a Abs 3, „vor der Inbetriebnahme“.** Eine Anzeige am Tag der Inbetriebnahme ist `offen`.
 

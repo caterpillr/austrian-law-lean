@@ -144,8 +144,8 @@ theorem frage_wien_thermostate :
 /-- **Frage:** Ihr Bürohaus in Wien hat eine Heizanlage mit 150 kW, und eine Gebäudeautomatisierung ist technisch machbar und rechnet sich. Haben Sie dafür
 bis Ende 2029 Zeit?
 
-    **Antwort:** Ja. Für Nicht-Wohngebäude mit mehr als 70 kW ist bis zum 31. Dezember 2029 auszurüsten, über 290 kW gibt es für die
-    Automatisierung keine solche Frist (§ 14b Abs 1 und 1a WHLKG). -/
+    **Antwort:** Ja. Für Nicht-Wohngebäude mit mehr als 70 kW ist bis zum 31. Dezember 2029 auszurüsten, über 290 kW nennt Abs 1 für die
+    Automatisierung keine Frist, und das Modell liest die Frist 2029 dort nicht mit (§ 14b Abs 1 und 1a WHLKG). -/
 theorem frage_wien_buerohaus :
     Effizienz.ausruestung ⟨2026, 12, 30⟩ false 150000 .ja .automatisierung = some (.bis ⟨2029, 12, 31⟩) ∧
     Effizienz.ausruestung ⟨2026, 12, 30⟩ false 300000 .ja .automatisierung = some .besteht := by decide

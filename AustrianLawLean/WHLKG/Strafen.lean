@@ -98,6 +98,7 @@ inductive Vorschrift where
   | p12
   | p14
   | p14aAbs1
+  | p14aAbs2
   | p14aAbs3
   | p14b
   | p14c
@@ -119,7 +120,7 @@ inductive Vorschrift where
 def genannt (tat : Datum) (v : Vorschrift) : Option Bool :=
   if Datum.lt tat ⟨2026, 7, 15⟩ then none else some
     (match v with
-    | .p12 | .p14 | .p14aAbs1 | .p14b | .p14c => false
+    | .p12 | .p14 | .p14aAbs1 | .p14aAbs2 | .p14b | .p14c => false
     | _ => true)
 
 /-! ## Sätze -/

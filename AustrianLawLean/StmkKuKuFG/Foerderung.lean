@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -6,9 +7,8 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Landesrecht Steiermark, KuKuFöG 2005, Gesetzesnummer 20000802, Abruf vom 30. Dezember 2026 (Ganztext in
-`state/topics/kultur-archive-1/`). § 5 (`LST40035735`, in dieser Fassung seit 2026-02-27), § 6 (`LST40020679`, seit 2017-01-01). Stichtage: § 5 Abs 7 gilt im Modell erst ab 2026-02-27 (`gilt_ab_frist`, die Fassung seit dann); die Fassung ab 2017 ist nicht
-verglichen. § 6 gilt ab 2017-01-01 (`gilt_ab`). Davor sagt dieses Modul nichts (`nichtGeregelt`).
+Fassung: RIS, Landesrecht Steiermark, KuKuFöG 2005, Gesetzesnummer 20000802, Abruf vom 30. Dezember 2026 (Gesamtfassung). § 5 (`LST40035735`, in dieser Fassung seit 2026-02-27), § 6 (`LST40020679`, seit 2017-01-01). Stichtage: § 5 Abs 7 gilt im Modell ab 2017-01-01 (`gilt_ab_frist`): die Fassung 2017 bis 2026 (`LST40020678`) hat Abs 7
+wortgleich. § 6 gilt ab 2017-01-01 (`gilt_ab`). Davor sagt dieses Modul nichts (`nichtGeregelt`).
 
 Zitate (Wortlaut der Fassung oben):
 * § 5 Abs 7 Satz 1: „Die Entscheidung der Landesregierung über die Förderung hat schriftlich zu erfolgen und ist im Falle der
@@ -26,13 +26,15 @@ Zitate (Wortlaut der Fassung oben):
 
 Zählweise (Annahme): Die Wochenfrist beginnt am Tag nach dem Einlangen und endet nach 98 Tagen (14 Wochen) bzw. 28 Tagen
 (vier Wochen) am gleichen Wochentag. Ob ein Samstag, Sonntag oder Feiertag das Ende auf den nächsten Werktag verschiebt,
-sagt der Text nicht; das Modell gibt den rechnerischen Tag und verschiebt nicht. Eine Verschiebung wäre eine offene Lesart.
+sagt der Text nicht; das Modell gibt den rechnerischen Tag. Fällt er auf einen freien Tag (`frei`), ist die Mitteilung bis zum nächsten
+Werktag `offen` (Lesart wie § 33 Abs 2 AVG). Die vierwöchige Gutachtenfrist läuft im Modell ab der Übertragung; der Text nennt keinen
+Beginn (Lesart).
 
 ## Befunde
 
 * Ein Antrag, der am 2. März 2026 vollständig einlangt und keinen Einreichtermin hat, muss bis zum 8. Juni 2026 mitgeteilt
-  sein (Beispiel `beispielVollstaendig`). Eine Mitteilung bis drei Tage nach dem Ende ist `offen`, weil ein Samstag, Sonntag
-  oder Feiertag das Ende auf den nächsten Werktag verschieben kann (Lesart; Feiertage sind nicht gerechnet).
+  sein (Beispiel `beispielVollstaendig`); der 8. Juni 2026 ist ein Montag, am 9. Juni ist es zu spät. Endet die Frist an einem
+  freien Tag, ist die Mitteilung bis zum nächsten Werktag offen (Beispiele zum 25. Dezember 2031).
 * Ist ein Einreichtermin festgelegt, zählt die Frist von diesem Tag an, nicht vom Einlangen (Beispiel `beispielEinreichtermin`).
   Langt der vollständige Antrag erst nach dem Termin ein, ist der Beginn der Frist offen (Beispiel `beispielSpaet`).
 * Der Text nennt keine Rechtsfolge für eine Mitteilung nach dem Fristende. `mitteilungInFrist` antwortet deshalb nur, ob
@@ -52,7 +54,7 @@ sagt der Text nicht; das Modell gibt den rechnerischen Tag und verschiebt nicht.
   Fachexpertinnen): Organisation.
 * § 13 (Joanneumsfonds) und § 14 (Kulturbericht, bis Ende September des Folgejahres): Berichtspflichten des Landes ohne Rechtsfolge
   für Förderwerber.
-* § 14a bis § 16a (Verweise, Inkrafttreten, Novellen): nur das Inkrafttreten 2005-12-01 steht im Kopf; andere Daten sind nicht gerechnet.
+* § 14a bis § 16a (Verweise, Inkrafttreten, Novellen): Inkrafttretensdaten sind außer den Stichtagen nicht gerechnet.
 
 ## Rechtsprechung
 
@@ -62,9 +64,8 @@ Volltext gelesen).
 
 ## Geltungsbeginn
 
-Stichtag vor 2017-01-01: `nichtGeregelt` (die Fassungen 2013 bis 2016 sind nicht verglichen). Die Anmerkung „LGBl. Nr. 19/2026“ beim
-Absatz 7 ist in der Gesamtfassung gedruckt; nach § 16a Abs 5 hat diese Novelle § 5 Abs 5 Z 3 geändert, nicht Absatz 7. Ob der
-Wortlaut von Absatz 7 dadurch berührt wurde, ist nicht gesichert und wird mit dem RIS-Vergleich geprüft.
+Stichtag vor 2017-01-01: `nichtGeregelt` (die Fassungen davor sind für die Fristfunktion nicht verglichen). Die Novelle LGBl. Nr. 19/2026
+hat in § 5 nur Abs 5 Z 3 geändert, Abs 7 ist gleich geblieben.
 -/
 
 -- Modultabelle: § 5 Abs 7 (Entscheidungsfrist 14 Wochen), § 6 Abs 1 bis 3 (Wertgrenzen 1.000 und 3.500 Euro, Gutachtenfrist vier Wochen) | `beispielVollstaendig`, `beispielGrenze`
@@ -76,8 +77,8 @@ open AustrianLawLean.Grundlagen
 /-- Erster Tag der geprüften Fassung von § 6 (Stichtag). -/
 def gilt_ab : Datum := ⟨2017, 1, 1⟩
 
-/-- Erster Tag der geprüften Fassung von § 5 Abs 7 (LST40035735). Die Fassung 2017 bis 2026 ist nicht verglichen. -/
-def gilt_ab_frist : Datum := ⟨2026, 2, 27⟩
+/-- Erster Tag, ab dem § 5 Abs 7 im geprüften Wortlaut gilt (LST40020678, wortgleich in LST40035735). -/
+def gilt_ab_frist : Datum := ⟨2017, 1, 1⟩
 
 /-- Antrag mit den Tatsachen, die § 5 Abs 7 liest. Pflichtfelder, keine Voreinstellungen. -/
 structure Antrag where
@@ -103,13 +104,25 @@ inductive Entscheidungsfrist where
   deriving DecidableEq, Repr
 
 /-- § 5 Abs 7: Die Entscheidung ist innerhalb von 14 Wochen mitzuteilen. Beginn: Einlangen des vollständigen Antrags, bei
-    festgelegtem Einreichtermin dieser Tag (Abs 7 Satz 3). Dauer: 14 Wochen, also 98 Tage (Zählweise im Kopf).
-    @key 20000802/p5/abs7 -/
+    festgelegtem Einreichtermin dieser Tag (Abs 7 Satz 4). Dauer: 14 Wochen, also 98 Tage (Zählweise im Kopf).
+    @key 20000802/p5/abs7/satz3
+    @key 20000802/p5/abs7/satz4
+    @nicht-modelliert 20000802/p5/abs7/satz1: Schriftform und Begründung der Ablehnung; Form.
+    @nicht-modelliert 20000802/p5/abs7/satz2: Beilage der Begründung des Kulturkuratoriums; Form. -/
 def entscheidungsfrist (a : Antrag) (stichtag : Datum) : Entscheidungsfrist :=
   if Datum.lt stichtag gilt_ab_frist then .nichtGeregelt
   else match a.einreichtermin with
     | none => .endetAm (Datum.plusTage a.vollstaendigAm 98)
     | some t => if Datum.le a.vollstaendigAm t then .endetAm (Datum.plusTage t 98) else .offen
+
+/-- Samstag, Sonntag, gesetzlicher Feiertag, Karfreitag oder 24. Dezember (Lesart wie § 33 Abs 2 AVG). -/
+def frei (d : Datum) : Bool :=
+  decide (5 ≤ Datum.wochentag d) || ARG.Feiertage.istFeiertag d || Fristende.istKarfreitag d.toTag || Fristende.istHeiligerAbend d.toTag
+
+/-- Der erste Tag ab `d`, der nicht frei ist (höchstens `n` Schritte). -/
+def naechsterWerktag (d : Datum) : Nat → Datum
+  | 0 => d
+  | n + 1 => if frei d then naechsterWerktag (Datum.plusTage d 1) n else d
 
 /-- Ob eine Mitteilung am Tag `mitteilung` innerhalb der Frist liegt. `nein` heißt nur „nicht rechtzeitig“: der Text nennt keine
     Rechtsfolge (kein „gilt als genehmigt“, kein Ausschluss). -/
@@ -117,7 +130,7 @@ def mitteilungInFrist (a : Antrag) (mitteilung stichtag : Datum) : Wertung.Wertu
   match entscheidungsfrist a stichtag with
   | .endetAm t =>
     if Datum.le mitteilung t then .ja
-    else if Datum.le mitteilung (Datum.plusTage t 3) then .offen
+    else if Datum.le mitteilung (naechsterWerktag t 8) then .offen
     else .nein
   | .offen => .offen
   | .nichtGeregelt => .offen
@@ -142,9 +155,10 @@ def kuratoriumslage (betragCent : Nat) (stichtag : Datum) : Kuratoriumslage :=
   else if betragCent < 350000 then .informiert
   else .pflicht
 
-/-- § 6 Abs 3 Satz 2: Die Fachexpertinnen und Fachexperten übermitteln ihr Gutachten spätestens binnen vier Wochen. Zählweise (Annahme):
-    der Tag der Übertragung zählt nicht mit.
-    @key 20000802/p6/abs3/satz2
+/-- § 6 Abs 3 Satz 3: Die Fachexpertinnen und Fachexperten übermitteln ihr Gutachten spätestens binnen vier Wochen. Lesart: Die Frist
+    läuft ab der Übertragung, deren Tag nicht mitzählt (der Text nennt keinen Beginn).
+    @key 20000802/p6/abs3/satz3
+    @nicht-modelliert 20000802/p6/abs3/satz2: Übertragung bei nicht mehrjährigen Ansuchen; Befugnis ohne Frist.
     @nicht-modelliert 20000802/p6/abs3/satz1: Vorbegutachtung mehrjähriger Ansuchen durch Übertragung an die Fachexpertinnen und Fachexperten; Verfahren ohne Frist. -/
 def expertenFrist (uebertragenAm : Datum) : Datum := Datum.plusTage uebertragenAm 28
 
@@ -167,11 +181,12 @@ example : entscheidungsfrist beispielEinreichtermin ⟨2026, 12, 30⟩ = .endetA
 example : entscheidungsfrist beispielSpaet ⟨2026, 12, 30⟩ = .offen := by decide +kernel
 example : entscheidungsfrist beispielVollstaendig ⟨2016, 12, 31⟩ = .nichtGeregelt := by decide +kernel
 example : mitteilungInFrist beispielVollstaendig ⟨2026, 6, 8⟩ ⟨2026, 12, 30⟩ = .ja := by decide +kernel
-example : mitteilungInFrist beispielVollstaendig ⟨2026, 6, 9⟩ ⟨2026, 12, 30⟩ = .offen := by decide +kernel
+example : mitteilungInFrist beispielVollstaendig ⟨2026, 6, 9⟩ ⟨2026, 12, 30⟩ = .nein := by decide +kernel
+example : mitteilungInFrist ⟨⟨2031, 9, 1⟩, some ⟨2031, 9, 18⟩⟩ ⟨2031, 12, 29⟩ ⟨2031, 12, 30⟩ = .offen := by decide +kernel
+example : mitteilungInFrist ⟨⟨2031, 9, 1⟩, some ⟨2031, 9, 18⟩⟩ ⟨2031, 12, 30⟩ ⟨2031, 12, 30⟩ = .nein := by decide +kernel
 example : mitteilungInFrist beispielVollstaendig ⟨2026, 6, 15⟩ ⟨2026, 12, 30⟩ = .nein := by decide +kernel
 example : mitteilungInFrist beispielSpaet ⟨2026, 6, 9⟩ ⟨2026, 12, 30⟩ = .offen := by decide +kernel
 example : entscheidungsfrist beispielVollstaendig ⟨2026, 12, 30⟩ = .endetAm ⟨2026, 6, 8⟩ := by decide +kernel
-example : entscheidungsfrist beispielVollstaendig ⟨2026, 2, 26⟩ = .nichtGeregelt := by decide +kernel
 
 example : kuratoriumslage 99999 ⟨2026, 12, 30⟩ = .nichtGeregelt := by decide +kernel
 example : kuratoriumslage 100000 ⟨2026, 12, 30⟩ = .informiert := by decide +kernel
@@ -180,5 +195,16 @@ example : kuratoriumslage beispielGrenze ⟨2026, 12, 30⟩ = .pflicht := by dec
 example : kuratoriumslage 350001 ⟨2026, 12, 30⟩ = .pflicht := by decide +kernel
 
 example : expertenFrist ⟨2026, 5, 4⟩ = ⟨2026, 6, 1⟩ := by decide +kernel
+
+/-- § 6 Abs 2 für jeden Betrag: Ab dem Stichtag ist das Gutachten genau ab 3.500 Euro Pflicht. -/
+theorem kuratoriumslage_pflicht_gdw (betragCent : Nat) (s : Datum) (hs : Datum.lt s gilt_ab = false) :
+    kuratoriumslage betragCent s = .pflicht ↔ 350000 ≤ betragCent := by
+  unfold kuratoriumslage
+  rw [hs]
+  by_cases h1 : betragCent < 100000
+  · simp [h1]; omega
+  · by_cases h2 : betragCent < 350000
+    · simp [h1, h2]
+    · simp [h1, h2]; omega
 
 end AustrianLawLean.StmkKuKuFG
