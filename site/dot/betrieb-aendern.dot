@@ -1,0 +1,29 @@
+digraph "Anlage ändern (Bild 3 von 6)\nUnsicher? Nicht ändern, fragen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Anlage ändern (Bild 3 von 6)\nUnsicher? Nicht ändern, fragen."; labelloc=t; fontname="Helvetica";
+  "pv" [label="Nur PV, Ladestationen oder\nBatteriespeicher dazu?", URL="docs/AustrianLawLean/GewO/Genehmigungspflicht74.html#AustrianLawLean.GewO.Genehmigungspflicht74.freigestellt", tooltip="Nur PV, Ladestationen oder Batteriespeicher dazu?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40281319/NOR40281319.html", fillcolor="#dbe9f7"];
+  "liste81" [label="Fall aus der Liste unten,\netwa gleichartiger Ersatz?", URL="docs/AustrianLawLean/GewO/Genehmigungspflicht74.html#AustrianLawLean.GewO.Genehmigungspflicht74.ausgenommen", tooltip="Fall aus der Liste unten, etwa gleichartiger Ersatz?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277601/NOR40277601.html", fillcolor="#f2f2f2"];
+  "emission" [label="Wird bei Lärm, Abgasen usw.\nüberhaupt nichts\nschlechter?", URL="docs/AustrianLawLean/GewO/Genehmigungspflicht74.html#AustrianLawLean.GewO.Genehmigungspflicht74.ausgenommen", tooltip="Wird bei Lärm, Abgasen usw. überhaupt nichts schlechter?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277601/NOR40277601.html", fillcolor="#f2f2f2"];
+  "stoert" [label="Kann die Änderung jemanden\ngefährden oder mehr\nstören?", URL="docs/AustrianLawLean/GewO/Genehmigungspflicht74.html#AustrianLawLean.GewO.Genehmigungspflicht74.aenderungGenehmigungspflichtig", tooltip="Kann die Änderung jemanden gefährden oder mehr stören?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277601/NOR40277601.html", fillcolor="#f2f2f2"];
+  "z7" [label="Bleiben Nachbarn gleich\nbetroffen und alles\nsicher?", URL="docs/AustrianLawLean/GewO/Genehmigungspflicht74.html#AustrianLawLean.GewO.Genehmigungspflicht74.ausgenommen", tooltip="Bleiben Nachbarn gleich betroffen und alles sicher?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277601/NOR40277601.html", fillcolor="#f2f2f2"];
+  "pv-frei" [label="Keine Genehmigung. Planen\nund bauen nur Elektro-\ntechniker oder Baumeister,\nregelmäßig prüfen.", URL="docs/AustrianLawLean/GewO/Genehmigungspflicht74.html#AustrianLawLean.GewO.Genehmigungspflicht74.freigestellt", tooltip="Keine Genehmigung. Planen und bauen nur Elektro- techniker oder Baumeister, regelmäßig prüfen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40281319/NOR40281319.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausnahme" [label="Keine Änderungsgenehmigung.\nBaurecht gilt daneben.", URL="docs/AustrianLawLean/GewO/Genehmigungspflicht74.html#AustrianLawLean.GewO.Genehmigungspflicht74.ausgenommen", tooltip="Keine Änderungsgenehmigung. Baurecht gilt daneben.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277601/NOR40277601.html", fillcolor="#d0d0d0", peripheries=2];
+  "anzeigen" [label="Vorher anzeigen. Erst nach\ndem Bescheid der Behörde\nso betreiben.", URL="docs/AustrianLawLean/GewO/Anzeigen345.html#AustrianLawLean.GewO.Anzeigen345.betriebDerAenderungErlaubt", tooltip="Vorher anzeigen. Erst nach dem Bescheid der Behörde so betreiben.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263419/NOR40263419.html", fillcolor="#d0d0d0", peripheries=2];
+  "aendern-noetig" [label="Änderungsgenehmigung nötig.\nVorher nicht ändern und\nnicht so betreiben.\nWeiter mit Bild 4.", URL="docs/AustrianLawLean/GewO/Genehmigungspflicht74.html#AustrianLawLean.GewO.Genehmigungspflicht74.aenderungGenehmigungspflichtig", tooltip="Änderungsgenehmigung nötig. Vorher nicht ändern und nicht so betreiben. Weiter mit Bild 4.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277601/NOR40277601.html", fillcolor="#d0d0d0", peripheries=2];
+  "aendern-frei" [label="Keine Genehmigung, wenn das\nsicher stimmt. Im Zweifel\nfragen.", URL="docs/AustrianLawLean/GewO/Genehmigungspflicht74.html#AustrianLawLean.GewO.Genehmigungspflicht74.aenderungGenehmigungspflichtig", tooltip="Keine Genehmigung, wenn das sicher stimmt. Im Zweifel fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277601/NOR40277601.html", fillcolor="#d0d0d0", peripheries=2];
+  "klaeren" [label="Offen: Bei der Behörde\nnachfragen. Bis dahin nicht\nbauen und nicht betreiben.", URL="docs/AustrianLawLean/GewO/Genehmigungspflicht74.html#AustrianLawLean.GewO.Genehmigungspflicht74.geeignet", tooltip="Offen: Bei der Behörde nachfragen. Bis dahin nicht bauen und nicht betreiben.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40281314/NOR40281314.html", fillcolor="#d0d0d0", peripheries=2];
+  "pv" -> "pv-frei" [label="ja"];
+  "pv" -> "liste81" [label="nein"];
+  "liste81" -> "ausnahme" [label="ja"];
+  "liste81" -> "emission" [label="nein"];
+  "emission" -> "ausnahme" [label="ja"];
+  "emission" -> "stoert" [label="nein"];
+  "stoert" -> "z7" [label="ja"];
+  "z7" -> "anzeigen" [label="ja"];
+  "z7" -> "aendern-noetig" [label="nein"];
+  "stoert" -> "aendern-frei" [label="nein"];
+  "stoert" -> "klaeren" [label="unklar"];
+  "emission" -> "stoert" [label="unklar"];
+}

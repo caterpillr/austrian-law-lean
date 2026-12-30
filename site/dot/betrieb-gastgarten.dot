@@ -1,0 +1,23 @@
+digraph "Gastgarten (Bild 6 von 6)\nUnsicher? Nicht öffnen, fragen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Gastgarten (Bild 6 von 6)\nUnsicher? Nicht öffnen, fragen."; labelloc=t; fontname="Helvetica";
+  "art" [label="Nur Essen und Trinken,\nhöchstens 75 Plätze?", URL="docs/AustrianLawLean/GewO/Gastgarten76a.html#AustrianLawLean.GewO.Gastgarten76a.voraussetzungen", tooltip="Nur Essen und Trinken, höchstens 75 Plätze?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263413/NOR40263413.html", fillcolor="#dbe9f7"];
+  "verbot" [label="Lautes Reden, Singen, Musik\nverboten und an jedem\nZugang angeschlagen?", URL="docs/AustrianLawLean/GewO/Gastgarten76a.html#AustrianLawLean.GewO.Gastgarten76a.voraussetzungen", tooltip="Lautes Reden, Singen, Musik verboten und an jedem Zugang angeschlagen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263413/NOR40263413.html", fillcolor="#f2f2f2"];
+  "geschuetzt" [label="Sind Nachbarn, Umwelt und\nVerkehr nach der Planung\ngeschützt?", URL="docs/AustrianLawLean/GewO/Gastgarten76a.html#AustrianLawLean.GewO.Gastgarten76a.voraussetzungen", tooltip="Sind Nachbarn, Umwelt und Verkehr nach der Planung geschützt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263413/NOR40263413.html", fillcolor="#f2f2f2"];
+  "uhr" [label="Nur 8 bis 23 Uhr (an der\nStraße), sonst 9 bis 22 Uhr\n(Gemeinde kann ändern)?", URL="docs/AustrianLawLean/GewO/Gastgarten76a.html#AustrianLawLean.GewO.Gastgarten76a.betrieb", tooltip="Nur 8 bis 23 Uhr (an der Straße), sonst 9 bis 22 Uhr (Gemeinde kann ändern)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263413/NOR40263413.html", fillcolor="#f2f2f2"];
+  "garten-frei" [label="Keine Genehmigung. Vor dem\nÖffnen mit Unterlagen\nanzeigen. Auf Straßengrund\nzusätzlich StVO-Bewilligung.", URL="docs/AustrianLawLean/GewO/Gastgarten76a.html#AustrianLawLean.GewO.Gastgarten76a.anzeigeVorher", tooltip="Keine Genehmigung. Vor dem Öffnen mit Unterlagen anzeigen. Auf Straßengrund zusätzlich StVO-Bewilligung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263413/NOR40263413.html", fillcolor="#d0d0d0", peripheries=2];
+  "garten-laenger" [label="Für längere Zeiten: bei der\nBehörde fragen, ob eine\nGenehmigung nötig ist.", URL="docs/AustrianLawLean/GewO/Gastgarten76a.html#AustrianLawLean.GewO.Gastgarten76a.betrieb", tooltip="Für längere Zeiten: bei der Behörde fragen, ob eine Genehmigung nötig ist.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263413/NOR40263413.html", fillcolor="#d0d0d0", peripheries=2];
+  "klaeren" [label="Offen: Bei der Behörde\nnachfragen. Bis dahin nicht\nbauen und nicht betreiben.", URL="docs/AustrianLawLean/GewO/Genehmigungspflicht74.html#AustrianLawLean.GewO.Genehmigungspflicht74.geeignet", tooltip="Offen: Bei der Behörde nachfragen. Bis dahin nicht bauen und nicht betreiben.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40281314/NOR40281314.html", fillcolor="#d0d0d0", peripheries=2];
+  "garten-verbot" [label="Erst Verbot und Anschläge,\nvorher gilt die Befreiung\nnicht.", URL="docs/AustrianLawLean/GewO/Gastgarten76a.html#AustrianLawLean.GewO.Gastgarten76a.voraussetzungen", tooltip="Erst Verbot und Anschläge, vorher gilt die Befreiung nicht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263413/NOR40263413.html", fillcolor="#d0d0d0", peripheries=2];
+  "garten-nein" [label="Die Gartenbefreiung gilt\nnicht. Ob eine Genehmigung\nnötig ist: Bild 1.", URL="docs/AustrianLawLean/GewO/Gastgarten76a.html#AustrianLawLean.GewO.Gastgarten76a.betrieb", tooltip="Die Gartenbefreiung gilt nicht. Ob eine Genehmigung nötig ist: Bild 1.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40263413/NOR40263413.html", fillcolor="#d0d0d0", peripheries=2];
+  "art" -> "verbot" [label="ja"];
+  "verbot" -> "geschuetzt" [label="ja"];
+  "geschuetzt" -> "uhr" [label="ja"];
+  "uhr" -> "garten-frei" [label="ja"];
+  "uhr" -> "garten-laenger" [label="nein"];
+  "geschuetzt" -> "klaeren" [label="nein"];
+  "verbot" -> "garten-verbot" [label="nein"];
+  "art" -> "garten-nein" [label="nein"];
+}

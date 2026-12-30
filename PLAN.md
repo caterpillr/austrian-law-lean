@@ -525,12 +525,11 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
     Ortsüblichkeit ist eine Wertung. Passt zu „Bäume am eigenen Grund“.
 
   **K. Selbstständig**
-  - [ ] Brauche ich eine Gewerbeberechtigung, und welche? §§ 3, 94, 339 bis 341 GewO (`GewO.Ausnahmen3`, `Befaehigung17`,
-    `Anmeldung339`). Module vorhanden; § 2 (was nicht unter die Gewerbeordnung fällt) beim Bau prüfen.
+  - [x] Brauche ich eine Gewerbeberechtigung, und welche? §§ 1, 2, 5, 8, 13, 14, 16, 94, 95, 339, 340 GewO (`GewO.DiagrammGewerbe`).
   - [ ] Kleinunternehmer: Muss ich Umsatzsteuer verrechnen, lohnt der Verzicht? § 6 UStG (`UStG.Kleinunternehmer.befreit`).
     Module vorhanden für die Befreiung; die Einkommensteuer-Seite ist eigens zu prüfen.
-  - [ ] Werkstatt oder Gastgarten: Brauche ich eine Betriebsanlagengenehmigung? §§ 74 bis 76a GewO
-    (`GewO.Genehmigungspflicht74`, `Gastgarten76a`). Es fehlt das vereinfachte Verfahren nach § 359b.
+  - [x] Werkstatt oder Gastgarten: Brauche ich eine Betriebsanlagengenehmigung? §§ 74 bis 81, 359b GewO und 2. Genehmigungsfreistellungsverordnung
+    (`GewO.DiagrammBetriebsanlage`, `Freistellungsverordnung`).
 
   **L. Beschuldigt oder Opfer**
   - [ ] Wann ist meine Vorstrafe getilgt, und muss ich sie angeben? §§ 1 bis 6 TilgG (`TilgG.Tilgungsfrist`). Module vorhanden;

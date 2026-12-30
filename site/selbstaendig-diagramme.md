@@ -8,4 +8,5 @@ Sie wollen selbstständig arbeiten, nebenbei oder ganz? Diese Bilder zeigen, was
 
 <div class="entry">
   <a class="entry-card" href="diagramme/gewerbe.html"><b>Brauche ich eine Gewerbeberechtigung?</b><span>Ausnahmen, Voraussetzungen, freies oder reglementiertes Gewerbe, ab wann.</span></a>
+  <a class="entry-card" href="diagramme/betriebsanlage.html"><b>Brauche ich eine Betriebsanlagengenehmigung?</b><span>Werkstatt, Lokal, Gastgarten: Genehmigung, Verfahren, ab wann.</span></a>
 </div>

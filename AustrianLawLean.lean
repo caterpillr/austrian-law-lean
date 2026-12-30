@@ -3436,6 +3436,7 @@ import AustrianLawLean.GewO.Bestattung101
 import AustrianLawLean.GewO.Bestellungen54
 import AustrianLawLean.GewO.Betriebsstaetten46
 import AustrianLawLean.GewO.Bezeichnung63
+import AustrianLawLean.GewO.DiagrammBetriebsanlage
 import AustrianLawLean.GewO.DiagrammGewerbe
 import AustrianLawLean.GewO.Dienstleistung373a
 import AustrianLawLean.GewO.Endigung85
@@ -3446,6 +3447,7 @@ import AustrianLawLean.GewO.Feilbieten53
 import AustrianLawLean.GewO.Feststellung346
 import AustrianLawLean.GewO.Fortbetrieb41
 import AustrianLawLean.GewO.FortbetriebDauer42
+import AustrianLawLean.GewO.Freistellungsverordnung
 import AustrianLawLean.GewO.Gastgarten76a
 import AustrianLawLean.GewO.Gastgewerbe111
 import AustrianLawLean.GewO.GefaehrlicheStoffeAnlage5
