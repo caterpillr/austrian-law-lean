@@ -118,3 +118,12 @@ EU-Bürger, geladene Gäste, spontan, überall „unklar“.
 * `alle.sh`: 69 Prüfungen; `stellen` 0 Fehler, 217 Warnungen, keine in den geänderten Modulen.
 * `vorpruefung.py --gegen origin/main`: 4 Hinweise. Gleichlautende Satznamen (übliche Namen der Baum-Module); keine Fristenübersicht verlinkt
   `VersG.DiagrammDemonstration` und `Wahlen.Wahlkarte` (die Ländertabelle steht auf der Wahlkarten-Seite).
+
+## Nachtrag: Kontrolle des Koordinators
+
+* Alle elf Bilder als Kästen und Pfeile und beide Seiten gelesen, verglichen mit §§ 25, 28, 31, 38 bis 40, 60, 70, 72 bis 74 NRWO und §§ 2 bis 19a VersG.
+  Keine falsche Entwarnung oder Verneinung gefunden.
+* Der Satz unter der Ländertabelle (schriftlicher Antrag bis zum mündlichen Termin bei persönlicher Übergabe) stimmt für jedes Land mit dem Wortlaut überein, auch für Graz.
+* „Die Behörde löst sie auf“ (Bannmeile) bleibt: VfGH B1495/94 verlangt dafür keine weiteren Gründe (Zitat in `VersG.Ordnung`).
+* Behoben: drei Beschreibungen in `NRWO.DiagrammWahlkarte` nannten die Bildnummern vor der Teilung.
+* `main` danach ohne Konflikt eingemischt (ASVG Paket 25).

@@ -266,7 +266,7 @@ def lageZeit (wahltag : Nat) (t : Zeitpunkt) (bevollmaechtigte : Bool) : Lage :=
     zweiterMittag := wertungVon (bisUhr ⟨wahltag - 2, 720⟩ t)
     bevollmaechtigt := .ofBool bevollmaechtigte }
 
-/-- **Satz (§ 39 Abs 1):** Zu jedem Zeitpunkt ab der Ausschreibung endet Bild 1 bei dem Kasten, dessen Wege das Modell erlaubt:
+/-- **Satz (§ 39 Abs 1):** Zu jedem Zeitpunkt ab der Ausschreibung endet Bild 2 bei dem Kasten, dessen Wege das Modell erlaubt:
     Bis zum vierten Tag gehen schriftlich und mündlich; danach, vor dem Freitag 12 Uhr, mündlich, und schriftlich nur mit Übergabe an Bevollmächtigte. -/
 theorem antrag_wie_modell (w au : Nat) (t : Zeitpunkt) (b : Bool) (hw : geltungsbeginn ≤ w) (hau : au ≤ t.tag) :
     (auswerten (lageZeit w t b) terminBaum = .frueh →
@@ -405,7 +405,7 @@ theorem rueckweg_beispiele :
     weiterleitungPflicht w (w - 9) true true = some true ∧ weiterleitungPflicht w (w - 8) true true = some false ∧
     postZusage w ⟨w - 1, 539⟩ true = some true ∧ postZusage w ⟨w - 1, 541⟩ true = some false := by decide
 
-/-- **Satz (§ 60 Abs 4 Satz 5):** Mit fertiger Karte endet Bild 5 für jeden Aufgabezeitpunkt und Ort genau dann bei ‚Absenden‘, wenn das Modell die
+/-- **Satz (§ 60 Abs 4 Satz 5):** Mit fertiger Karte endet Bild 6 für jeden Aufgabezeitpunkt und Ort genau dann bei ‚Absenden‘, wenn das Modell die
     Zusage der Post bejaht (Karte noch nicht für das Wahllokal bestimmt, keine Abgabe bei einer Botschaft). -/
 theorem post_wie_modell (w : Nat) (t : Zeitpunkt) (inland : Bool) :
     auswerten { leer with fertig := .ja, ausland := .ofBool (!inland), post := wertungVon (postZusage w t inland) } rueckBaum = .post ↔
@@ -417,7 +417,7 @@ theorem post_wie_modell (w : Nat) (t : Zeitpunkt) (inland : Bool) :
   · rcases h : postZusage w t true with _ | ⟨_ | _⟩ <;>
       simp [rueckBaum, fertigBaum, auslandRueckBaum, jn, auswerten, drei, stelle, leer, Wertung.ofBool, wertungVon]
 
-/-- **Satz:** Zur Post führt Bild 5 nur mit fertiger Karte, nicht im Ausland, vor Samstag 9 Uhr. -/
+/-- **Satz:** Zur Post führt Bild 6 nur mit fertiger Karte, nicht im Ausland, vor Samstag 9 Uhr. -/
 theorem post_nur_sicher (l : Lage) (h : auswerten l rueckBaum = .post) :
     l.imLokal ≠ .ja ∧ l.fertig = .ja ∧ l.ausland = .nein ∧ l.post = .ja := by
   cases h1 : l.imLokal <;> cases h2 : l.fertig <;> cases h3 : l.ausland <;> cases h4 : l.post <;> cases h5 : l.botschaft <;>
