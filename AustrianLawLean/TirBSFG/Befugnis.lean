@@ -110,8 +110,8 @@ folgenden Entscheidungen; die übrigen Treffer sind nicht gelesen.
 * **§ 1 Abs 1**: Die Einordnung der Tätigkeit in die vier Bereiche (Eingabe, nicht geprüft). **§ 1 Abs 3** (Schilaufen als Oberbegriff) und
   **§ 1 Abs 4 lit b** (Unterricht an inländischen Schulen, Art 14 und 14a B-VG) sind nur als Eingabe berücksichtigt.
 * **§ 2 Abs 2 und 3**: Der Schischulbetrieb nach § 7 Abs 1 lit c des Tiroler Schischulgesetzes 1995 und die Vereinsregel sind
-  als Eingaben berücksichtigt, nicht als Recht geprüft. **§ 2a** (Ausflugsverkehr aus anderen Ländern und Staaten) geht nur als
-  Wertung `ausflugsverkehr` ein, seine Voraussetzungen sind nicht modelliert; **§ 2 Abs 4** (mitzuführender Ausweis) ist nicht
+  als Eingaben berücksichtigt, nicht als Recht geprüft. **§ 2a** (Ausflugsverkehr aus anderen Ländern und Staaten) geht hier als
+  Wertung `ausflugsverkehr` ein, seine Voraussetzungen stehen in `TirBSFG.Befugnisse`; **§ 2 Abs 4** (mitzuführender Ausweis) ist nicht
   modelliert.
 * **§ 4 Abs 1 lit b, Abs 3**: Ob die körperliche und geistige Eignung und die fachliche Befähigung im Einzelfall vorliegen, ist die Wertung
   `verlaesslichUndGeeignet`; das ärztliche Zeugnis selbst wird nur als Dokument mit Datum geführt.
@@ -124,14 +124,15 @@ folgenden Entscheidungen; die übrigen Treffer sind nicht gelesen.
 * **§ 9 Abs 3, 5, 6**: Übersendung an den Verband und Ausfolgung der Ausweise sind nicht modelliert. **§ 9 Abs 2 lit c**: der Ausschluss
   wirkt nur für seine Dauer; das Modell rechnet die Dauer nicht (Disziplinarstrafe, § 35, nicht modelliert).
 * **§ 9 Abs 4 Satz 1 und 2**: Schriftform wird nicht geprüft; die Unwiderruflichkeit steht im Text, ist aber keine eigene Funktion.
-* **§ 13 Abs 2 und 4**: Die vierjährige Fortbildungspflicht und die Befreiung ab dem 65. Lebensjahr sind nicht modelliert; die Zahl der
-  versäumten Termine ist die Eingabe von `entzugGeboten`.
+* **§ 13 Abs 2 und 4**: Fortbildungspflicht und Befreiung ab 65 stehen in `TirBSFG.Fortbildung`; die Zahl der versäumten Termine ist
+  die Eingabe von `entzugGeboten`.
 * **§ 37 und § 36a**: Strafbarkeit (auch das Anbieten gilt als Ausübung) und die örtliche Zuständigkeit sind nicht modelliert.
   **§ 38 und § 39**: Übergang und Inkrafttreten (Außerkrafttreten des Tiroler Bergführergesetzes von 1988) sind nur mit den Fassungsgrenzen berücksichtigt. Die Novelle
   LGBl. Nr. 3/2026 betrifft § 35 (Disziplinarausschuss), nicht die modellierten Paragraphen.
-* **§§ 13 bis 25n, 26 bis 36b, 37 bis 39**: Fortbildung, Prüfungen, Bergwanderführer, Schluchtenführer, Sportkletterlehrer,
-  Aufsicht, Verband, Disziplinar, Strafbestimmungen (§ 37 Abs 1 lit a und die Übergangsbestimmung § 38) sind nicht modelliert;
-  eigene Module nach dem Muster dieses Moduls sind möglich.
+* **§§ 10 bis 12, 18 bis 24, 25b, 25e bis 25i, 25k bis 34, 36 bis 36b, 38, 39**: Lehrgänge und Prüfungen, Schluchtenführer,
+  Aufsicht, Verband, Zuständigkeit, Daten und Übergang sind nicht modelliert. Fortbildung (§§ 13, 25, 25j), Umfang der Befugnisse,
+  Anwärter und Ausflugsverkehr (§§ 2a, 14, 15, 25a, 25d) und Strafen (§§ 35, 37) stehen in den Modulen `TirBSFG.Fortbildung`,
+  `TirBSFG.Befugnisse` und `TirBSFG.Strafen`.
 * **Lebensalter vor 2020**: Für Anträge vor dem 1. Jänner 2020 gilt „eigenberechtigt“ (§ 4 Abs 1 lit a in der Fassung 2016 bis 2019),
   das ist nicht modelliert.
 
