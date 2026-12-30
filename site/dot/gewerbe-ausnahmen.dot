@@ -1,0 +1,33 @@
+digraph "Ausnahmen (Bild 2 von 4)\nUnsicher? Vor dem Anfangen fragen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Ausnahmen (Bild 2 von 4)\nUnsicher? Vor dem Anfangen fragen."; labelloc=t; fontname="Helvetica";
+  "eigenes" [label="Bank, Zahlungsdienst,\nVersicherung, Wetten,\nTheater, Kino, Schausteller,\nZeitung, Stromerzeuger,\nBerg- oder Skiführer, Bahn,\nSchiff, Flug, Linienbus?", URL="docs/AustrianLawLean/GewO/Geltungsbereich2.html#AustrianLawLean.GewO.Geltungsbereich2.ausnahme2", tooltip="Bank, Zahlungsdienst, Versicherung, Wetten, Theater, Kino, Schausteller, Zeitung, Stromerzeuger, Berg- oder Skiführer, Bahn, Schiff, Flug, Linienbus?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282671/NOR40282671.html", fillcolor="#dbe9f7"];
+  "zimmer" [label="Geht es ums Vermieten\nvon Zimmern, Wohnungen\noder Ferienwohnungen?", URL="docs/AustrianLawLean/GewO/Geltungsbereich2.html#AustrianLawLean.GewO.Geltungsbereich2.ausnahme2", tooltip="Geht es ums Vermieten von Zimmern, Wohnungen oder Ferienwohnungen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40194284/NOR40194284.html", fillcolor="#f2f2f2"];
+  "land" [label="Land- oder Forstwirtschaft,\nauch Nebengewerbe oder\nBuschenschank, und halten\nSie deren Grenzen ein\n(Liste unten)?", URL="docs/AustrianLawLean/GewO/Geltungsbereich2.html#AustrianLawLean.GewO.Geltungsbereich2.ausnahme2", tooltip="Land- oder Forstwirtschaft, auch Nebengewerbe oder Buschenschank, und halten Sie deren Grenzen ein (Liste unten)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282671/NOR40282671.html", fillcolor="#f2f2f2"];
+  "beruf" [label="Gesetzlich geregelter\nGesundheitsberuf (etwa\nArzt, Psychotherapie, Pflege\nmit Ausbildung, Hebamme,\nTierarzt, Apotheke), Anwalt,\nNotar, Ziviltechniker,\nbestellte Steuerberatung\noder Buchhaltung?", URL="docs/AustrianLawLean/GewO/Geltungsbereich2.html#AustrianLawLean.GewO.Geltungsbereich2.ausnahme2", tooltip="Gesetzlich geregelter Gesundheitsberuf (etwa Arzt, Psychotherapie, Pflege mit Ausbildung, Hebamme, Tierarzt, Apotheke), Anwalt, Notar, Ziviltechniker, bestellte Steuerberatung oder Buchhaltung?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282671/NOR40282671.html", fillcolor="#f2f2f2"];
+  "kunst" [label="Selbst geschaffene Kunst\noder Literatur, Auftritte\nmit Musik oder Lesungen,\nPrivatunterricht,\nErziehung?", URL="docs/AustrianLawLean/GewO/Geltungsbereich2.html#AustrianLawLean.GewO.Geltungsbereich2.ausnahme2", tooltip="Selbst geschaffene Kunst oder Literatur, Auftritte mit Musik oder Lesungen, Privatunterricht, Erziehung?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282671/NOR40282671.html", fillcolor="#f2f2f2"];
+  "haus" [label="Wie Hausarbeit, nebenbei,\nnur von den Leuten im\nHaushalt, oder einfachste\nLohnarbeit?", URL="docs/AustrianLawLean/GewO/Geltungsbereich2.html#AustrianLawLean.GewO.Geltungsbereich2.ausnahme2", tooltip="Wie Hausarbeit, nebenbei, nur von den Leuten im Haushalt, oder einfachste Lohnarbeit?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282671/NOR40282671.html", fillcolor="#f2f2f2"];
+  "eigenes-offen" [label="Offen: Nicht nach der\nGewerbeordnung, aber eigene\nGesetze verlangen oft eine\nKonzession oder Erlaubnis.\nVor dem Anfangen klären.", URL="docs/AustrianLawLean/GewO/Geltungsbereich2.html#AustrianLawLean.GewO.Geltungsbereich2.ausnahme2", tooltip="Offen: Nicht nach der Gewerbeordnung, aber eigene Gesetze verlangen oft eine Konzession oder Erlaubnis. Vor dem Anfangen klären.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282671/NOR40282671.html", fillcolor="#d0d0d0", peripheries=2];
+  "zimmer-offen" [label="Offen: Bloßes Vermieten ist\noft kein Gewerbe, Zimmer\nmit Leistungen oft Gast-\ngewerbe. Vorher bei der\nBehörde fragen.", URL="docs/AustrianLawLean/GewO/Geltungsbereich2.html#AustrianLawLean.GewO.Geltungsbereich2.ausnahme2", tooltip="Offen: Bloßes Vermieten ist oft kein Gewerbe, Zimmer mit Leistungen oft Gast- gewerbe. Vorher bei der Behörde fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40194284/NOR40194284.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausgenommen" [label="Nicht nach der Gewerbe-\nordnung, soweit die Ausnahme\nwirklich passt. Betreuung,\nMassage, Fußpflege, Lebens-,\nSozial- und Unternehmens-\nberatung sind Gewerbe. Eigene\nGesetze und Kammern: klären,\nob Sie dürfen.", URL="docs/AustrianLawLean/GewO/Geltungsbereich2.html#AustrianLawLean.GewO.Geltungsbereich2.ausnahme2", tooltip="Nicht nach der Gewerbe- ordnung, soweit die Ausnahme wirklich passt. Betreuung, Massage, Fußpflege, Lebens-, Sozial- und Unternehmens- beratung sind Gewerbe. Eigene Gesetze und Kammern: klären, ob Sie dürfen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282671/NOR40282671.html", fillcolor="#d0d0d0", peripheries=2];
+  "haus-offen" [label="Offen, vielleicht\nausgenommen. Bei der\nWirtschaftskammer fragen,\nbis dahin nicht anfangen.", URL="docs/AustrianLawLean/GewO/Geltungsbereich2.html#AustrianLawLean.GewO.Geltungsbereich2.ausnahme2", tooltip="Offen, vielleicht ausgenommen. Bei der Wirtschaftskammer fragen, bis dahin nicht anfangen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282671/NOR40282671.html", fillcolor="#d0d0d0", peripheries=2];
+  "gewerbe" [label="Gewerbeberechtigung nötig.\nWeiter mit Bild 3.", URL="docs/AustrianLawLean/GewO/Gewerbe.html#AustrianLawLean.GewO.Gewerbe.einordnung", tooltip="Gewerbeberechtigung nötig. Weiter mit Bild 3.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40204188/NOR40204188.html", fillcolor="#d0d0d0", peripheries=2];
+  "nachfragen" [label="Offen: Vor dem\nAnfangen bei\nBehörde oder\nWirtschafts-\nkammer fragen.", URL="docs/AustrianLawLean/GewO/Gewerbe.html#AustrianLawLean.GewO.Gewerbe.einordnung", tooltip="Offen: Vor dem Anfangen bei Behörde oder Wirtschafts- kammer fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40204188/NOR40204188.html", fillcolor="#d0d0d0", peripheries=2];
+  "eigenes" -> "eigenes-offen" [label="ja"];
+  "eigenes" -> "zimmer" [label="nein"];
+  "zimmer" -> "zimmer-offen" [label="ja"];
+  "zimmer" -> "land" [label="nein"];
+  "land" -> "ausgenommen" [label="ja"];
+  "land" -> "beruf" [label="nein"];
+  "beruf" -> "ausgenommen" [label="ja"];
+  "beruf" -> "kunst" [label="nein"];
+  "kunst" -> "ausgenommen" [label="ja"];
+  "kunst" -> "haus" [label="nein"];
+  "haus" -> "haus-offen" [label="ja"];
+  "haus" -> "gewerbe" [label="nein"];
+  "haus" -> "haus-offen" [label="unklar"];
+  "zimmer" -> "nachfragen" [label="unklar"];
+  "eigenes" -> "eigenes-offen" [label="unklar"];
+}

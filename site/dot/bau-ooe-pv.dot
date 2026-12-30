@@ -1,0 +1,14 @@
+digraph "Solaranlage (Photovoltaik) in Oberösterreich" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Solaranlage (Photovoltaik) in Oberösterreich"; labelloc=t; fontname="Helvetica";
+  "pv0" [label="Sicher keine Schutzzone und\nkein geschütztes Ortsbild?", URL="docs/AustrianLawLean/OoeBauO/Querschnitt.html#AustrianLawLean.OoeBauO.verfahren", tooltip="Sicher keine Schutzzone und kein geschütztes Ortsbild?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025040/LOO40025040.html", fillcolor="#dbe9f7"];
+  "pv1" [label="Sicher keine Anzeige oder\nBewilligung nach dem\nElektrizitätsrecht nötig\n(Installateur fragen)?", URL="docs/AustrianLawLean/OoeBauO/Querschnitt.html#AustrianLawLean.OoeBauO.verfahren", tooltip="Sicher keine Anzeige oder Bewilligung nach dem Elektrizitätsrecht nötig (Installateur fragen)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025040/LOO40025040.html", fillcolor="#f2f2f2"];
+  "pv-frei" [label="Frei: ohne Antrag\nsofort beginnen.\nWidmung, Abstände,\nBebauungsplan und\nandere Gesetze gelten\ntrotzdem.\nElektrizitätsrecht und\nNetzbetreiber extra\nprüfen.", URL="docs/AustrianLawLean/OoeBauO/Querschnitt.html#AustrianLawLean.OoeBauO.verfahren", tooltip="Frei: ohne Antrag sofort beginnen. Widmung, Abstände, Bebauungsplan und andere Gesetze gelten trotzdem. Elektrizitätsrecht und Netzbetreiber extra prüfen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025040/LOO40025040.html", fillcolor="#d0d0d0", peripheries=2];
+  "pv-offen" [label="Offen: Noch nicht\nbeginnen, erst\ndas Bauamt fragen.", URL="docs/AustrianLawLean/OoeBauO/Querschnitt.html#AustrianLawLean.OoeBauO.verfahren", tooltip="Offen: Noch nicht beginnen, erst das Bauamt fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025040/LOO40025040.html", fillcolor="#d0d0d0", peripheries=2];
+  "pv0" -> "pv1" [label="ja"];
+  "pv1" -> "pv-frei" [label="ja"];
+  "pv1" -> "pv-offen" [label="nein oder\nweiß nicht"];
+  "pv0" -> "pv-offen" [label="nein oder\nweiß nicht"];
+}

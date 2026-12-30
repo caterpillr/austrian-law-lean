@@ -27,8 +27,8 @@ theorem gartenhaus_wien_10qm :
 open Grundlagen.Bauen in
 /-- **Frage:** Und wenn mein Garten in Niederösterreich liegt (Bauland, keine Schutzzone) und das
     Gartenhaus 11 m² Grundfläche und 2,40 m Höhe hat: Darf ich es ohne Bewilligung aufstellen?
-    **Antwort:** Nein, in Niederösterreich ist eine Gartenhütte nur bis höchstens 10 m² und 3 m Höhe frei
-    (§ 17 Z 8 NÖ BO). Mit 11 m² braucht das Häuschen eine Baubewilligung (§ 14 NÖ BO). Mit 10 m² wäre
+    **Antwort:** Nein, in Niederösterreich ist eine Gartenhütte nur bis höchstens 10 m² überbauter Fläche (samt
+    Dachvorsprung) und 3 m Höhe frei, und nur eine je Wohnung mit Gartenfläche (§ 17 Z 8 NÖ BO). Mit 11 m² braucht das Häuschen eine Baubewilligung (§ 14 NÖ BO). Mit 10 m² wäre
     es frei. -/
 theorem gartenhaus_noe_11qm :
     NOeBO.verfahren (.gartenhaus (qm 11) 240 300 true) Lage.hausgarten = some .bewilligung ∧
@@ -99,7 +99,7 @@ theorem gartenhaus_kleiner_nicht_strenger (land : Bundesland) :
     Bauordnung.GartenhausMonoton.rang (Bauordnung.verfahren land (.gartenhaus (qm 6) 220 250 true) Lage.hausgarten) ≤
       Bauordnung.GartenhausMonoton.rang (Bauordnung.verfahren land Bauordnung.gartenhaus10 Lage.hausgarten) :=
   Bauordnung.GartenhausMonoton.kleiner_nie_strenger land (qm 10) 250 300 (qm 6) 220 250 true Lage.hausgarten
-    (by simp [qm]) (by omega) (by omega) rfl (by intros; omega)
+    (by simp [qm]) (by omega) (by omega) rfl (by intros; simp [qm])
 
 open Grundlagen Grundlagen.Bauen in
 /-- **Frage:** In der Steiermark liegt mein Gartenhaus mit 40 m² im Bauland, aber die Abstandsflächen
@@ -125,7 +125,8 @@ open Grundlagen Grundlagen.Bauen in
     **Antwort:** Offen. Über 5,0 m Firsthöhe ist es kein Nebengebäude mehr (§ 4 Z 47 Stmk. BauG). Ob es trotzdem als
     vergleichbare kleine Anlage nur zu melden ist (§ 21 Abs 1 Z 3), beurteilt das Modell nicht. Vor dem Bau bei der
     Baubehörde (Gemeinde) fragen oder mit höchstens 5,0 m First planen; bei 5,0 m reicht die Meldung, wenn auch die
-    übrigen Merkmale erfüllt sind (eingeschoßig, ebenerdig, unbewohnbar, Abstände eingehalten). -/
+    übrigen Merkmale erfüllt sind (eingeschoßig, ebenerdig, unbewohnbar, Geschoßhöhe höchstens 3,0 m,
+    alle Nebengebäude zusammen höchstens 40 m², Abstände eingehalten). -/
 theorem gartenhaus_stmk_first_ueber_fuenf_offen :
     StmkBauG.verfahren (.gartenhaus (qm 10) 550 400 true) Lage.hausgarten = none ∧
     StmkBauG.verfahren (.gartenhaus (qm 10) 500 400 true) Lage.hausgarten = some .mitteilung := by

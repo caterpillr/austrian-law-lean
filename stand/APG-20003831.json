@@ -25,6 +25,20 @@
       "kurz": "APG",
       "gesetzesnummer": "20003831",
       "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40151004",
+      "hash": "sha256:a4b03b8f56efe9b6cd43e5f14f7432fcb85e27c59a3399842925696f66268e5a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/ASVG/Verlustdeckel607.lean"
+      ],
+      "notiz": "ergänzend gelesen: Kontoerstgutschrift (Abs 2 Z 7 schließt § 607 Abs 23 aus)"
+    },
+    {
+      "kurz": "APG",
+      "gesetzesnummer": "20003831",
+      "art": "§",
       "nummer": "16",
       "dokumentnummer": "NOR40274909",
       "hash": "sha256:8e0664796ef6a192392a7be5bb71e00699bda3023cabc91d2228749b32844c6c",

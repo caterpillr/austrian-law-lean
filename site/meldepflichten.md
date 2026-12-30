@@ -270,5 +270,15 @@ mit dem die Grenze zum ersten Mal überschritten wird. Grundstücke zählen hier
 | Sie haben eine Erlaubnis zum Fischen und wollen in Vorarlberg dafür ein eingefriedetes Grundstück betreten. | Eigentümer des Grundstücks | Pflicht: vorher verständigen. Die Verständigung allein gibt noch kein Recht: Das Betreten muss dem Fischfang dienen, das Wasser sonst nicht oder nur auf unzumutbar langem Umweg erreichbar sein, und es muss schonend und im nötigen Ausmaß geschehen. Verweigert der Eigentümer, entscheidet die Behörde (§ 23 Abs 4). | wer zum Fischen dort durchgehen will | [§ 23 Abs 3 Vorarlberger Fischereigesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40007525/LVB40007525.html) · [Modell](AustrianLawLean/VbgFischG/Erlaubnis.lean) |
 | Sie haben in Tirol eine Jahreslizenz zum Fischen und haben im Jahr Fische oder Krebse entnommen. | wer das Fischereirevier bewirtschaftet | Pflicht: die Angaben für das Fangverzeichnis bis 15. Jänner des folgenden Jahres melden. Fällt dieser Tag auf ein Wochenende, melden Sie vorher. Mit einer Tageslizenz melden Sie ohne unnötigen Aufschub nach dem Ende der Berechtigung. | wer die Jahreslizenz hat | [§ 20 Abs 4 Tiroler Fischereigesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40045326/LTI40045326.html) · [Modell](AustrianLawLean/TirFischG/Schutz.lean) |
 
+## Wald
+
+| Was ist passiert | Wem melden | Bis wann | Wer muss | Gesetz und Modell |
+|---|---|---|---|---|
+
+## Stiftungen
+
+| Was ist passiert | Wem melden | Bis wann | Wer muss | Gesetz und Modell |
+|---|---|---|---|---|
+
 Weitere Antworten: [Meldepflicht](fragen/besuch-hotel-und-anmeldung.html), [Geburt, Tod und Namen](fragen/personenstandsgesetz-2013.html),
 [Was Sie melden müssen](fragen/was-sie-melden-muessen.html).

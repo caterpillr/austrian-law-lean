@@ -4,6 +4,7 @@ import AustrianLawLean.StPO.Rechte
 import AustrianLawLean.StPO.Beendigung
 import AustrianLawLean.StGB.AntragsdelikteFamilie
 import AustrianLawLean.StPO.RollenAussageverweigerung
+import AustrianLawLean.StPO.BeitragKostenAngeklagter
 
 /-!
 # Fragen: Strafprozess für Beschuldigte und Opfer
@@ -127,6 +128,22 @@ open StPO.RollenAussageverweigerung in
     **Antwort:** Nein, soweit Sie sich damit der Gefahr aussetzen würden, strafrechtlich verfolgt zu werden. Dasselbe gilt, wenn Sie einen nahen Angehörigen belasten würden. Läuft gegen Sie schon ein Strafverfahren, gilt das auch, wenn Sie sich über Ihre bisherige Aussage hinaus belasten würden. Für die übrigen Fragen bleibt die Pflicht zur Aussage bestehen. -/
 theorem frage_zeuge_gegen_sich :
     aussagerecht157 .selbstbelastung .ja .nein .nein .nein = .besteht ∧ aussagerecht157 .selbstbelastung .nein .nein .nein .nein = .nichtGeregelt := by
+  decide
+
+/-! ## Kosten nach einem Freispruch -/
+
+open StPO.BeitragKostenAngeklagter in
+/-- **Frage:** Ich wurde freigesprochen, weil ich zurechnungsunfähig war. Bekomme ich einen Beitrag zu den Anwaltskosten?
+    **Antwort:** Ja, wenn Sie ab dem 29. Dezember 2026 freigesprochen wurden: Dann schließt dieser Grund den Beitrag nicht mehr aus, anders als zum Beispiel ein vorsätzlich herbeigeführter Verdacht. Der Beitrag beträgt höchstens 30 000 Euro beim Schöffen- oder Geschworenengericht, 13 000 Euro beim Einzelrichter des Landesgerichts und 5 000 Euro beim Bezirksgericht, bei sehr langen oder umfangreichen Verfahren bis zum Doppelten. Beantragen Sie ihn beim Gericht binnen drei Jahren, nachdem Sie von der Entscheidung verständigt wurden.
+    Für Freisprüche vor dem 29. Dezember 2026 ist das offen, außer Ihr Fall war der Anlass für die Aufhebung durch den
+    Verfassungsgerichtshof; dann gilt der Ausschluss nicht. Stellen Sie den Antrag trotzdem innerhalb der drei Jahre, sonst verfällt der
+    Anspruch. Eine Unterbringung in einem forensisch-therapeutischen Zentrum ist kein Freispruch; für sie gilt diese Antwort nicht. -/
+theorem frage_anwaltskosten_nach_freispruch_zurechnungsunfaehig :
+    anspruch .freispruch false true = .besteht ∧ ersatzanspruchNachZeit false .nein .besteht .nein true false false = .besteht ∧
+    ersatzanspruchNachZeit false .ja .besteht .nein true false false = .ausgeschlossen ∧ ersatzanspruchNachZeit true .ja .besteht .nein true false false = .besteht ∧
+    ersatzanspruchNachZeit false .offen .besteht .nein true false false = .offen ∧ ersatzanspruch .besteht .ja false false = .ausgeschlossen ∧
+    grundHoechstbetragCent .schoeffengericht = 3000000 ∧ grundHoechstbetragCent .landesgerichtEinzelrichter = 1300000 ∧ grundHoechstbetragCent .bezirksgericht = 500000 ∧
+    hoechstbetragCent .bezirksgericht .doppelt = 1000000 := by
   decide
 
 end AustrianLawLean.Fragen.Strafprozess

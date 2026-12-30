@@ -5,7 +5,7 @@ import AustrianLawLean.GrEStG.Uebergang
 # Grunderwerbsteuer bei Gesellschaften: Grundstücke, Umgründungen, Genossenschaften (GrEStG § 1 Abs 3 Z 2 Schlussteil, Z 3, 5, 8 und 9)
 
 Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0, Grunderwerbsteuergesetz 1987 (Gesetzesnummer `10004531`): § 1 (`NOR40269926`, ab
-1. Juli 2025), § 18 (`NOR40273550`). Ältere Fassung des § 1: 15. August 2018 bis 30. Juni 2025 (`NOR40205216`). Diese Stellen ergänzen
+1. Juli 2025), § 18 (`NOR40282691`). Ältere Fassung des § 1: 15. August 2018 bis 30. Juni 2025 (`NOR40205216`). Diese Stellen ergänzen
 `GrEStG/Anteile`.
 
 Zitate:

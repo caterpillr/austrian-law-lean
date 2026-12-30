@@ -1,0 +1,60 @@
+{
+  "gesetzesnummer": "20001181",
+  "indizes": [
+    "13/02 Vermögensrechtliche Kriegsfolgen"
+  ],
+  "normen": [
+    {
+      "kurz": "EntschFG",
+      "gesetzesnummer": "20001181",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40016494",
+      "hash": "sha256:b410988dbc896147b4b8b5faebad06e5fe3a90a9fb29c7d4ceb3d5365937a10b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/EntschFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "EntschFG",
+      "gesetzesnummer": "20001181",
+      "art": "§",
+      "nummer": "13a",
+      "dokumentnummer": "NOR40144642",
+      "hash": "sha256:8ee22fd1ccb1ef8a2330f7e17f7c3f0ebe68e2ffcfb5e34733547fa5ab39de23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/EntschFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "EntschFG",
+      "gesetzesnummer": "20001181",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40087246",
+      "hash": "sha256:8c18b1f639f8bb47db2d63380b235345852072ad9eb7122e0328b03831e91333",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/EntschFG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "EntschFG",
+      "gesetzesnummer": "20001181",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40144640",
+      "hash": "sha256:4d7892c5cd761590e7d31d061f573ca3dd7727ff8b17f211d88590093938f162",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/EntschFG/Fristen.lean"
+      ]
+    }
+  ]
+}

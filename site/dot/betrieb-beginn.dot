@@ -1,0 +1,25 @@
+digraph "Ab wann bauen? (Bild 5 von 6)\nUnsicher? Abwarten, fragen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Ab wann bauen? (Bild 5 von 6)\nUnsicher? Abwarten, fragen."; labelloc=t; fontname="Helvetica";
+  "zugestellt" [label="Haben Sie den\nGenehmigungsbescheid\nschon bekommen?", URL="docs/AustrianLawLean/GewO/Genehmigung77.html#AustrianLawLean.GewO.Genehmigung77.darfVorRechtskraft", tooltip="Haben Sie den Genehmigungsbescheid schon bekommen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150218/NOR40150218.html", fillcolor="#dbe9f7"];
+  "rk" [label="Ist er rechtskräftig\n(keine Beschwerde mehr\nmöglich oder offen)?", URL="docs/AustrianLawLean/GewO/Genehmigung77.html#AustrianLawLean.GewO.Genehmigung77.darfVorRechtskraft", tooltip="Ist er rechtskräftig (keine Beschwerde mehr möglich oder offen)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150218/NOR40150218.html", fillcolor="#f2f2f2"];
+  "auflagen" [label="Halten Sie alle Auflagen\ndes Bescheids ein?", URL="docs/AustrianLawLean/GewO/Genehmigung77.html#AustrianLawLean.GewO.Genehmigung77.darfVorRechtskraft", tooltip="Halten Sie alle Auflagen des Bescheids ein?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150218/NOR40150218.html", fillcolor="#f2f2f2"];
+  "vorbei" [label="Behörde hat es verboten,\nGericht entschieden oder\n3 Jahre um?", URL="docs/AustrianLawLean/GewO/Genehmigung77.html#AustrianLawLean.GewO.Genehmigung77.darfVorRechtskraft", tooltip="Behörde hat es verboten, Gericht entschieden oder 3 Jahre um?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150218/NOR40150218.html", fillcolor="#f2f2f2"];
+  "darf" [label="Bauen und betreiben, mit\nallen Auflagen. Baubewilli-\ngung und andere Gesetze\ngesondert.", URL="docs/AustrianLawLean/GewO/Genehmigung77.html#AustrianLawLean.GewO.Genehmigung77.darfVorRechtskraft", tooltip="Bauen und betreiben, mit allen Auflagen. Baubewilli- gung und andere Gesetze gesondert.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150218/NOR40150218.html", fillcolor="#d0d0d0", peripheries=2];
+  "nicht-vor-rk" [label="Nicht bauen und nicht\nbetreiben, bis der Bescheid\nrechtskräftig ist. Im Zweifel\nfragen.", URL="docs/AustrianLawLean/GewO/Genehmigung77.html#AustrianLawLean.GewO.Genehmigung77.darfVorRechtskraft", tooltip="Nicht bauen und nicht betreiben, bis der Bescheid rechtskräftig ist. Im Zweifel fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150218/NOR40150218.html", fillcolor="#d0d0d0", peripheries=2];
+  "vor-rk" [label="Schon bauen und betreiben\nerlaubt, mit allen Auflagen,\nauf eigenes Risiko. Ab dem\nUrteil gilt, was das Gericht\nsagt; längstens 3 Jahre.", URL="docs/AustrianLawLean/GewO/Genehmigung77.html#AustrianLawLean.GewO.Genehmigung77.darfVorRechtskraft", tooltip="Schon bauen und betreiben erlaubt, mit allen Auflagen, auf eigenes Risiko. Ab dem Urteil gilt, was das Gericht sagt; längstens 3 Jahre.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150218/NOR40150218.html", fillcolor="#d0d0d0", peripheries=2];
+  "warten" [label="Noch nicht bauen und nicht\nbetreiben: erst den Bescheid\nabwarten.", URL="docs/AustrianLawLean/GewO/Genehmigung77.html#AustrianLawLean.GewO.Genehmigung77.darfVorRechtskraft", tooltip="Noch nicht bauen und nicht betreiben: erst den Bescheid abwarten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40150218/NOR40150218.html", fillcolor="#d0d0d0", peripheries=2];
+  "zugestellt" -> "rk" [label="ja"];
+  "rk" -> "darf" [label="ja"];
+  "rk" -> "auflagen" [label="nein"];
+  "auflagen" -> "vorbei" [label="ja"];
+  "vorbei" -> "nicht-vor-rk" [label="ja"];
+  "vorbei" -> "vor-rk" [label="nein"];
+  "vorbei" -> "nicht-vor-rk" [label="unklar"];
+  "auflagen" -> "nicht-vor-rk" [label="nein"];
+  "rk" -> "auflagen" [label="unklar"];
+  "zugestellt" -> "warten" [label="nein"];
+  "zugestellt" -> "warten" [label="unklar"];
+}

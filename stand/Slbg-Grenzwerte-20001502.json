@@ -1,0 +1,22 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001502",
+  "indizes": [
+    "19 Dienstrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Slbg Grenzwerte 2025",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001502",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40028680",
+      "dateien": [
+        "AustrianLawLean/SbgBezGrenz/Beitragsgrenzen.lean"
+      ],
+      "ausser_kraft": "2025-12-31",
+      "notiz": "Grenzwerte 2025 (RIS: aufgehoben durch LGBl. Nr. 120/2025)"
+    }
+  ]
+}

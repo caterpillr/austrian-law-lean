@@ -6,6 +6,8 @@ import AustrianLawLean.Grundlagen.Datum
 
 Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, UStG 1994 (Gesetzesnummer `10004873`): § 20 (`NOR40218715`), § 21 (`NOR40265464`).
 
+Künftige Fassung (ab 1. Jänner 2027): § 21 `NOR40273701`.
+
 Zitate:
 * **§ 20 UStG 1994:**
   * § 20 Abs 1 Satz 1: „Bei der Berechnung der Steuer ist in den Fällen des § 1 Abs. 1 Z 1 und 2 von der Summe der Umsätze auszugehen, für welche die Steuerschuld im Laufe eines Veranlagungszeitraumes entstanden ist.“
@@ -83,6 +85,7 @@ Zitate:
   * § 21 Abs 11 Satz 4: „Enthält der Antrag nicht die in den Art. 8, 9 und 11 der im ersten Satz genannten Richtlinie festgelegten Angaben, so ist er ungeachtet einer allfälligen tatsächlichen Übermittlung unbeachtlich.“
   * § 21 Abs 11 Satz 5: „Der Antrag wird nicht an den Mitgliedstaat der Erstattung weitergeleitet, wenn die in Art. 18 der im ersten Satz genannten Richtlinie festgelegten Voraussetzungen nicht erfüllt sind.“
   * § 21 Abs 11 Satz 6: „Zustellungen im Zusammenhang mit der Erstattung von Vorsteuerbeträgen in einem anderen Mitgliedstaat haben unabhängig vom Vorliegen einer Zustimmung im Sinne des § 97 Abs. 3 BAO elektronisch zu erfolgen.“
+    In der Fassung ab 1. Jänner 2027 (`NOR40273701`) steht dieser Satz nicht mehr.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 

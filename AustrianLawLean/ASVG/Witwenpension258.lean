@@ -297,7 +297,13 @@ def altesAusmass (geburt : Datum) : Bool := geburt.lt ⟨1955, 1, 1⟩
 
 theorem asvg_altes_ausmass_jahrgang : altesAusmass ⟨1954, 12, 31⟩ = true ∧ altesAusmass ⟨1955, 1, 1⟩ = false := by decide
 
-/-- § 261 Abs 2 Satz 2 und § 607 Abs 15: Steigerungspunkte je zwölf Monate in Tausendstel, nach dem Stichtagsjahr (vor 2004: `none`). -/
+/-- § 261 Abs 2 Satz 2 und § 607 Abs 15: Steigerungspunkte je zwölf Monate in Tausendstel, nach dem Stichtagsjahr (vor 2004: `none`).
+    @key 10008147/p607/abs15/satz1
+    @key 10008147/p607/abs15/z1
+    @key 10008147/p607/abs15/z2
+    @key 10008147/p607/abs15/z3
+    @key 10008147/p607/abs15/z4
+    @key 10008147/p607/abs15/z5 -/
 def punkteJeJahr (jahr : Nat) : Option Nat :=
   if jahr < 2004 then none
   else some (match jahr with
@@ -331,7 +337,8 @@ theorem asvg_steigerungspunkte :
 
 /-- § 607 Abs 15: Stichtage 2004 bis 2008: höchstens 80 % der höchsten Bemessungsgrundlage (ohne besonderen Steigerungsbetrag); bei
     mehr als 45 Versicherungsjahren das Ausmaß nach § 261 Abs 2 (1,78 Punkte je Jahr). Beträge in Cent mal 100 000; außerhalb
-    dieser Jahre unverändert. -/
+    dieser Jahre unverändert.
+    @key 10008147/p607/abs15/s1 -/
 def deckel607 (stichtagsjahr versicherungsmonate leistungCent100000 bemessungsgrundlage : Nat) : Nat :=
   if 2004 ≤ stichtagsjahr ∧ stichtagsjahr ≤ 2008 then
     if 540 < versicherungsmonate then bemessungsgrundlage * punkte 1780 versicherungsmonate

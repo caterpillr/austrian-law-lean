@@ -1,0 +1,11 @@
+digraph "Schwimmbecken in Niederösterreich" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Schwimmbecken in Niederösterreich"; labelloc=t; fontname="Helvetica";
+  "pool0" [label="Fassungsvermögen (Rauminhalt\nbis zum Rand) höchstens 50 m³?", URL="docs/AustrianLawLean/NOeBO/Querschnitt.html#AustrianLawLean.NOeBO.verfahren", tooltip="Fassungsvermögen (Rauminhalt bis zum Rand) höchstens 50 m³?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40085455/LNO40085455.html", fillcolor="#dbe9f7"];
+  "pool-frei" [label="Frei: ohne Antrag\nsofort beginnen.\nWidmung, Abstände,\nBebauungsplan und\nandere Gesetze gelten\ntrotzdem.", URL="docs/AustrianLawLean/NOeBO/Querschnitt.html#AustrianLawLean.NOeBO.verfahren", tooltip="Frei: ohne Antrag sofort beginnen. Widmung, Abstände, Bebauungsplan und andere Gesetze gelten trotzdem.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40085455/LNO40085455.html", fillcolor="#d0d0d0", peripheries=2];
+  "pool-bew" [label="Baubewilligung nötig.\nErst beginnen, wenn\nsie da ist, am besten\nrechtskräftig.\nBaubeginn vorher\nmelden.", URL="docs/AustrianLawLean/NOeBO/Querschnitt.html#AustrianLawLean.NOeBO.verfahren", tooltip="Baubewilligung nötig. Erst beginnen, wenn sie da ist, am besten rechtskräftig. Baubeginn vorher melden.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40085452/LNO40085452.html", fillcolor="#d0d0d0", peripheries=2];
+  "pool0" -> "pool-frei" [label="ja"];
+  "pool0" -> "pool-bew" [label="nein oder\nweiß nicht"];
+}

@@ -77,7 +77,7 @@ def vereinbarung : ZDG.Freiwilligendienst.Vereinbarung :=
 
 /-- **Teilnahme:** zulässig; 34 Wochenstunden (2040 Minuten) sind erlaubt. -/
 theorem fall_teilnahme :
-    bewerbung.teilnahme = .ja ∧ FreiwG.Sozialjahr.wochenzeitZulaessig 2040 = true := by decide
+    bewerbung.teilnahme = .ja ∧ FreiwG.Sozialjahr.wochenzeitZulaessig ⟨2026, 9, 1⟩ 2040 .offen = .ja := by decide
 
 open ASVG.Pflichtversicherung in
 /-- **Taschengeld:** 551,10 Euro sind zulässig, mit 275,55 Euro Eigenmitteln ist eine Zuwendung möglich. -/

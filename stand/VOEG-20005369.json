@@ -43,6 +43,58 @@
       "dateien": [
         "AustrianLawLean/VOEG/Sachschaden.lean"
       ]
+    },
+    {
+      "kurz": "VOEG",
+      "gesetzesnummer": "20005369",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40088436",
+      "hash": "sha256:4afefefe6c633b01f4000d249736ef8a2eef70aac904f4e4cc5b8ef7955ad796",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VOEG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "VOEG",
+      "gesetzesnummer": "20005369",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40256438",
+      "hash": "sha256:8881643f76c9a14bbc99de6035e4674f89123bd84701351cf61cdbed1acb8a5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VOEG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "VOEG",
+      "gesetzesnummer": "20005369",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40190522",
+      "hash": "sha256:a3664fa9ea0df673eceafe54ccfe4f761462834cbaa276a681575ce34f7fba2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VOEG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "VOEG",
+      "gesetzesnummer": "20005369",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40088434",
+      "hash": "sha256:ea603e3a4e423cb7a704c0da7022cad94f842fcfc72d7209eaefe75064bae17a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VOEG/Anspruch.lean"
+      ]
     }
   ],
   "judikatur": [

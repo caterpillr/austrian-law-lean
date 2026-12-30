@@ -1,3 +1,11 @@
+import AustrianLawLean.EStG.Aktivitaetsfreibetrag
+import AustrianLawLean.EStG.SonstigeEinkuenfte
+import AustrianLawLean.EStG.Arbeitgeberleistungen
+import AustrianLawLean.EStG.WegzugFolgen
+import AustrianLawLean.EStG.LohnkontoEinbehaltung
+import AustrianLawLean.EStG.Freibetragsbescheid
+import AustrianLawLean.EStG.Progressionsermaessigung
+import AustrianLawLean.EStG.Pauschalierung
 import AustrianLawLean.LandesAbg.NaturabgabenIndex
 import AustrianLawLean.AngG.Arbeitsvertrag
 import AustrianLawLean.EheG.Ehefaehigkeit
@@ -20,6 +28,23 @@ import AustrianLawLean.ZPO.Verfahrensgang
 import AustrianLawLean.WiEReG.Eigentuemer
 import AustrianLawLean.LandesAbg.Sonderabgaben
 import AustrianLawLean.SchUG.Fernbleiben
+import AustrianLawLean.BStMG.Vignette
+import AustrianLawLean.StPO.BeitragKostenAngeklagter
+import AustrianLawLean.StGB.Hehlerei
+import AustrianLawLean.VbVG.Geldbusse
+import AustrianLawLean.GrEStG.Tarif
+import AustrianLawLean.UGB.Rechnungslegung
+import AustrianLawLean.UStG.Ausfuhr
+import AustrianLawLean.UStG.Lieferung
+import AustrianLawLean.BAO.Pflichten120
+import AustrianLawLean.UGB.BilanzAnsatzInhalt
+import AustrianLawLean.UGB.PassivpostenWertansaetze
+import AustrianLawLean.UGB.UebergangNachhaltigkeitsbericht
+import AustrianLawLean.ZDG.Dauer
+import AustrianLawLean.ZDG.Bezuege
+import AustrianLawLean.FreiwG.Sozialjahr
+import AustrianLawLean.WG.Grundwehrdienst
+import AustrianLawLean.HGG.Bezuege
 
 /-!
 # Änderungs- und Regressionstests für Gesetzesnovellen
@@ -38,7 +63,7 @@ Zitierte Fassungen (alle in `stand.json` erfasst):
 * EheG § 1: Altfassung bis 31. Juli 2025 (`NOR40192558`) vs. Neufassung ab 1. August 2025 (`NOR40270601`)
 * MRG § 29: Altfassung bis 31. Dezember 2025 (`NOR40105102`) vs. Neufassung ab 1. Jänner 2026 (`NOR40273695`)
 * KSchG § 6 (`NOR40274264`, ab 1. Jänner 2026)
-* EStG 1988 § 33 (`NOR40279893`, 2026; `NOR40279911`, ab 1. Jänner 2027)
+* EStG 1988 § 33 (`NOR40279893`, 2026; `NOR40282789`, ab 1. Jänner 2027)
 * Inflationsanpassungsverordnung 2027 § 3 (`NOR40280617`, BGBl. II Nr. 260/2026)
 * VGG § 10: Altfassung bis 30. September 2026 (`NOR40237871`) vs. Neufassung ab 1. Oktober 2026
   (`NOR40279639`, Warenreparaturrichtlinie-Umsetzungsgesetz, BGBl. I Nr. 60/2026) samt § 12
@@ -63,9 +88,9 @@ Zitierte Fassungen (alle in `stand.json` erfasst):
 * FLAG § 41 Abs 4 lit f: Fassung bis 31. Dezember 2027 (`NOR40279689`) vs. Fassung ab 1. Jänner 2028
   (`NOR40279691`) samt § 55 Abs 72 Z 2 (`NOR40280955`)
 * EStG 1988 § 16 Abs 1 Z 7 und 7a: Fassung bis 31. Dezember 2026 (`NOR40274823`) vs. Fassung ab 1. Jänner 2027
-  (`NOR40279888`, BGBl. I Nr. 62/2026) samt § 124b Z 497 (`NOR40280839`)
+  (`NOR40282687`, BGBl. I Nr. 62/2026) samt § 124b Z 497 (`NOR40280839`)
 * KStG 1988 § 22 Abs 1: Fassung bis 31. Dezember 2027 (`NOR40269396`) vs. Fassung ab 1. Jänner 2028
-  (`NOR40279875`, BGBl. I Nr. 62/2026) samt § 26c Z 102 lit a (`NOR40279878`)
+  (`NOR40279875`, BGBl. I Nr. 62/2026) samt § 26c Z 102 lit a (`NOR40282426`)
 * NoVAG § 3 Abs 2 und 3: Fassung bis 31. Dezember 2026 (`NOR40273766`) vs. Fassung ab 1. Jänner 2027
   (`NOR40281985`, BGBl. I Nr. 104/2026) samt § 15 Abs 30 (`NOR40281986`)
 * SchUG § 45 Abs 5: Fassung bis 31. August 2027 (`NOR40245011`) vs. Fassung ab 1. September 2027 (`NOR40282000`,
@@ -85,9 +110,20 @@ Zitierte Fassungen (alle in `stand.json` erfasst):
   des 31. August 2027)
 * Ohne Änderung im Modell (nur Dokumentnummern, Begründung im Kopf der Module und in `stand.json`): EStG § 2
   (`NOR40246516` vs. `NOR40280832`, ab 1. Jänner 2027), § 10 (`NOR40279887` vs. `NOR40279899`, ab 1. Jänner 2027),
-  § 41 (`NOR40274881` vs. `NOR40280878`, ab 1. Jänner 2027), § 67 (`NOR40280879` vs. `NOR40280837`, ab 1. Jänner 2028),
+  § 41 (`NOR40274881` vs. `NOR40282688`, ab 1. Jänner 2027), § 67 (`NOR40280879` vs. `NOR40283076`, ab 1. Jänner 2028),
   KStG § 24 (`NOR40269397` vs. `NOR40279876`, ab 1. Jänner 2028), BAO § 211 (`NOR40274683` vs. `NOR40274685`, ab
   1. Jänner 2027) und die Verordnung über Mitteilungen nach § 109a EStG (BGBl. II Nr. 336/2026, in keinem Modul)
+* UGB § 189 (`NOR40275554` vs. `NOR40283046`, ab Geschäftsjahren ab 1. Jänner 2027, BGBl. I Nr. 130/2026, § 906 Abs 58)
+* UGB § 198 (`NOR40258759` vs. `NOR40275557`, Abs 7 entfällt) und § 211 (`NOR40214163` vs. `NOR40275558`), Geschäftsjahre nach dem 31. Dezember 2026, BGBl. I Nr. 6/2026
+* BAO § 125 Abs 1 (`NOR40225602` vs. BGBl. I Nr. 129/2026 Art 13 Z 7a, ab Kalenderjahr 2027, § 323 Abs 93; die
+  RIS-Gesamtfassung zeigte die neue Zahl am 30. Dezember 2026 noch nicht)
+* ZDG § 7 Abs 2: Fassung bis 28. Dezember 2026 (`NOR40263249`) vs. Fassung ab 29. Dezember 2026 (`NOR40282451`,
+  BGBl. I Nr. 126/2026; Inkrafttreten nach Art 49 Abs 1 B-VG, § 76c Abs 41 und 42 nennen noch „XX. XXXX. 202X“)
+* FreiwG § 7 Abs 1 Z 7: Fassung bis 31. Dezember 2026 vs. Fassung ab 1. Jänner 2027 (`NOR40282475`)
+* WG 2001 §§ 20 und 23: Fassung bis 31. Dezember 2026 (`NOR40218184`, `NOR40218186`) vs. Fassung ab 1. Jänner 2027
+  (`NOR40282378`, `NOR40282380`, BGBl. I Nr. 127/2026) samt § 61 Abs 38 (`NOR40282388`)
+* HGG 2001 § 5: Fassung bis 31. Dezember 2026 vs. Fassung ab 1. Jänner 2027 (`NOR40282414`) samt § 61 Abs 21
+  (`NOR40282421`)
 
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -193,7 +229,7 @@ theorem test_estg_2027_inflationsanpassung :
     EStG.Absetzbetraege.betraege2027.pab = 1044 := by
   decide
 
-/-- Änderungstest 5 (Familienbonus Plus ab 1.1.2027, NOR40279911): Bei zwei Anspruchsberechtigten
+/-- Änderungstest 5 (Familienbonus Plus ab 1.1.2027, NOR40282789): Bei zwei Anspruchsberechtigten
     und einem Kind ab 4 Jahren (ohne erhöhte Familienbeihilfe) ist 100 % / 0 % ab 2027 nicht mehr
     zulässig; maximal 75 % / 25 % bleibt erlaubt, was beim Einverdiener-Paar 500,04 € pro Jahr
     kostet. Bei Kindern unter 4 bleibt 100 % / 0 % zulässig. -/
@@ -480,14 +516,14 @@ Schreibtisch, Drehstuhl, Beleuchtung) für einen vom Arbeitnehmer in der Wohnung
 insgesamt 300 Euro (Höchstbetrag pro Kalenderjahr), wenn der Arbeitnehmer zumindest 26 Telearbeitstage gemäß § 26 Z 9
 lit. a im Kalenderjahr geleistet hat.“
 
-Fassung ab 1. Jänner 2027 (`NOR40279888`): „[…] für ergonomisch geeignetes Mobiliar (insbesondere Schreibtisch, Drehstuhl,
+Fassung ab 1. Jänner 2027 (`NOR40282687`): „[…] für ergonomisch geeignetes Mobiliar (insbesondere Schreibtisch, Drehstuhl,
 Beleuchtung) für einen vom Arbeitnehmer in der Wohnung eingerichteten Arbeitsplatz bis zu insgesamt 300 Euro
 (Höchstbetrag pro Kalenderjahr), wenn der Arbeitnehmer auf Grund einer mit dem Arbeitgeber getroffenen Vereinbarung seine
 berufliche Tätigkeit (auch) in der Wohnung ausgeübt hat.“ Erstmals bei der Veranlagung für 2027 und für
 Lohnzahlungszeiträume, die nach dem 31. Dezember 2026 enden (§ 124b Z 497, `NOR40280839`).
 -/
 
-/-- Änderungstest 15 (EStG § 16 Abs 1 Z 7a ab 1.1.2027, `NOR40274823` vs. `NOR40279888`): Bis 2026 steht der Abzug
+/-- Änderungstest 15 (EStG § 16 Abs 1 Z 7a ab 1.1.2027, `NOR40274823` vs. `NOR40282687`): Bis 2026 steht der Abzug
     für Mobiliar (hier 250 Euro Ausgaben) erst ab 26 Telearbeitstagen zu: bei 20 Tagen nichts, bei 26 Tagen 250 Euro,
     nie mehr als 300 Euro. Ab 2027 kommt es nicht mehr auf die Tage an, sondern auf die Vereinbarung mit dem
     Arbeitgeber: mit Vereinbarung stehen die 250 Euro zu (auch bei wenigen Tagen), ohne Vereinbarung nichts (auch bei
@@ -510,7 +546,7 @@ Einkünfte beschränkt Steuerpflichtiger im Sinne des § 21 beträgt für das Ka
 Fassung ab 1. Jänner 2028 (`NOR40279875`): „[…] beträgt 23%. Für Einkommensteile über 1 000 000 Euro erhöht sich der
 Steuersatz auf 24%. Dies gilt sinngemäß für die Körperschaftsteuer vom Gesamtbetrag der Einkünfte beschränkt
 Steuerpflichtiger gemäß § 1 Abs. 3 Z 1. Dabei bleiben ausländische Einkünfte, die von der Besteuerung im Inland
-ausgenommen sind, außer Ansatz.“ Inkrafttreten: § 26c Z 102 lit a (`NOR40279878`): „§ 22 Abs. 1 und 1a, § 24 Abs. 2a sowie
+ausgenommen sind, außer Ansatz.“ Inkrafttreten: § 26c Z 102 lit a (`NOR40282426`): „§ 22 Abs. 1 und 1a, § 24 Abs. 2a sowie
 § 24a Abs. 3, jeweils in der Fassung BGBl. I Nr. 62/2026, treten mit 1. Jänner 2028 in Kraft und sind erstmalig für
 Wirtschaftsjahre anzuwenden, die nach dem 31. Dezember 2027 beginnen.“
 -/
@@ -692,5 +728,158 @@ theorem test_fagg_online_ruecktritt_2026 :
 theorem test_tirol_naturschutzabgabe_2027 :
     LandesAbg.NaturabgabenIndex.verlautbart .abbau ⟨2026, 12, 31⟩ = some 2900 ∧
     LandesAbg.NaturabgabenIndex.verlautbart .abbau ⟨2027, 1, 1⟩ = some 3000 := by decide
+
+/-- Änderungstest § 12 Abs 6 BStMG (`NOR40282979`, BGBl. I Nr. 117/2026): Der Preis der Jahresvignette 2027 richtet sich
+    nach dem Tag des Erwerbs: bis 31. Dezember 2026 gekauft 106,80 Euro, ab 1. Jänner 2027 gekauft 108,90 Euro. -/
+theorem test_bstmg_vignettenpreis_2027 :
+    (BStMG.Vignette.preisgrundlage ⟨2026, 12, 31⟩ (BStMG.Vignette.jahresvignette 2027)).map
+      (fun p => BStMG.Vignette.preis p .mehrspurig .jahres) = some 10680 ∧
+    (BStMG.Vignette.preisgrundlage ⟨2027, 1, 1⟩ (BStMG.Vignette.jahresvignette 2027)).map
+      (fun p => BStMG.Vignette.preis p .mehrspurig .jahres) = some 10890 := by decide
+
+/-- Änderungstest § 393a Abs 3 StPO (VfGH G 188/2026, BGBl. I Nr. 121/2026): Ein Freispruch nur wegen Zurechnungsunfähigkeit schloss den Beitrag
+    bis 28. Dezember 2026 aus; ab 29. Dezember 2026 und im Anlassfall schließt er ihn nicht mehr aus. -/
+theorem test_stpo_393a_zurechnungsunfaehigkeit :
+    StPO.BeitragKostenAngeklagter.ersatzanspruchNachZeit false .ja .besteht .nein true false false = .ausgeschlossen ∧
+    StPO.BeitragKostenAngeklagter.ersatzanspruchNachZeit false .nein .besteht .nein true false false = .besteht ∧
+    StPO.BeitragKostenAngeklagter.ersatzanspruchNachZeit true .ja .besteht .nein true false false = .besteht := by decide
+
+/-- Änderungstest § 165 Abs 5 StGB (BGBl. I Nr. 109/2026): Eine Tat nach § 16b Sanktionengesetz 2024 mit höchstens zwölf Monaten Strafdrohung ist
+    für Geldwäscherei ab dem 24. Dezember 2026 eine kriminelle Tätigkeit, für die Tage davor nicht. -/
+theorem test_stgb_165_sanktg16b :
+    StGB.Hehlerei.istKriminelleTaetigkeit ⟨2026, 12, 23⟩ ⟨12, false, true, false, false, false, true⟩ = false ∧
+    StGB.Hehlerei.istKriminelleTaetigkeit ⟨2026, 12, 24⟩ ⟨12, false, true, false, false, false, true⟩ = true := by decide
+
+/-- Änderungstest §§ 4 bis 4b VbVG (ab 24. Dezember 2026): Für eine aufgezählte Straftat mit lebenslanger Strafdrohung sind es nach § 4a höchstens
+    100 Tagessätze statt 180 nach § 4b; für frühere Taten ist das Modell offen. -/
+theorem test_vbvg_modelle :
+    VbVG.Geldbusse.hoechstzahlRichtlinie .lebenslang = some 100 ∧ VbVG.Geldbusse.hoechstzahl .lebenslang = some 180 ∧
+    VbVG.Geldbusse.modellAm ⟨2026, 12, 24⟩ .kmg7 false = some .richtlinienumsetzung ∧
+    VbVG.Geldbusse.modellAm ⟨2026, 12, 23⟩ .kmg7 false = none ∧
+    VbVG.Geldbusse.modellAm ⟨2026, 12, 23⟩ .andere false = some .allgemein := by decide
+
+/-- Änderungstest § 7 Abs 3 GrEStG (BGBl. I Nr. 129/2026): Jahresbeträge (10 500 Euro Steuer auf fünf Jahre) gibt es bei Erklärungen bis 31. März 2026
+    und vom 29. Dezember 2026 bis 30. September 2027, danach nicht; für Erklärungen dazwischen ist es offen. -/
+theorem test_grestg_jahresbetraege :
+    GrEStG.Tarif.jahresbetrag 1050000 5 true true ⟨2026, 3, 31⟩ = .betrag 231000 ∧
+    GrEStG.Tarif.jahresbetrag 1050000 5 true true ⟨2026, 12, 28⟩ = .offen ∧
+    GrEStG.Tarif.jahresbetrag 1050000 5 true true ⟨2026, 12, 29⟩ = .betrag 231000 ∧
+    GrEStG.Tarif.jahresbetrag 1050000 5 true true ⟨2027, 9, 30⟩ = .betrag 231000 ∧
+    GrEStG.Tarif.jahresbetrag 1050000 5 true true ⟨2027, 10, 1⟩ = .nichtZulaessig := by decide
+
+/-- Änderungstest § 189 UGB (BGBl. I Nr. 130/2026): Jedes Jahr 800 000 Euro Umsatz: für das Geschäftsjahr 2026 pflichtig, ab 2027 nicht
+    mehr (§ 906 Abs 58 Satz 2). Jedes Jahr 1 100 000 Euro: auch 2027 pflichtig. -/
+theorem test_ugb_189_grenze_2027 :
+    UGB.Rechnungslegung.pflicht ⟨2026, 12, 31⟩ (fun _ => 80000000) 4 = some true ∧
+    UGB.Rechnungslegung.pflicht ⟨2027, 1, 1⟩ (fun _ => 80000000) 4 = some false ∧
+    UGB.Rechnungslegung.pflicht ⟨2027, 1, 1⟩ (fun _ => 110000000) 4 = some true := by decide
+
+/-- Änderungstest § 125 BAO (BGBl. I Nr. 129/2026): Ein Hof mit 800 000 Euro Umsatz jedes Jahr ist 2026 buchführungspflichtig, 2027 nicht
+    mehr, weil schon die Umsätze 2025 und 2026 an einer Million gemessen werden. -/
+theorem test_bao_125_grenze_2027 :
+    BAO.Pflichten120.pflicht (fun _ => 80000000) 2026 = some true ∧
+    BAO.Pflichten120.pflicht (fun _ => 80000000) 2027 = some false := by decide
+
+/-- Änderungstest §§ 198, 211 UGB (BGBl. I Nr. 6/2026): Für Geschäftsjahre ab 2027 wird nach § 198 Abs 7 kein Disagio mehr neu
+    abgegrenzt (Fortführung alter Posten: § 908 Abs 11 Satz 3); der wesentliche Finanzierungsaufwand wirkt im Erfüllungsbetrag. -/
+theorem test_ugb_198_211_disagio_2027 :
+    UGB.BilanzAnsatzInhalt.disagio ⟨2026, 1, 1⟩ 100000 95000 = some 5000 ∧
+    UGB.BilanzAnsatzInhalt.disagio ⟨2027, 1, 1⟩ 100000 95000 = none ∧
+    UGB.PassivpostenWertansaetze.aufwandUeberLaufzeit ⟨2026, 1, 1⟩ .ja .ja = none ∧
+    UGB.PassivpostenWertansaetze.aufwandUeberLaufzeit ⟨2027, 1, 1⟩ .ja .ja = some .ja := by decide
+
+/-- Die Datumsgrenzen in den beiden Fachmodulen stimmen mit § 908 Abs 11 UGB überein. -/
+theorem test_ugb_198_211_uebergang_908 (d : Grundlagen.Datum) :
+    ((UGB.BilanzAnsatzInhalt.disagio d 2 1).isSome = UGB.UebergangNachhaltigkeitsbericht.paragraf198Abs7Anzuwenden d) ∧
+    ((UGB.PassivpostenWertansaetze.aufwandUeberLaufzeit d .ja .ja).isSome =
+      UGB.UebergangNachhaltigkeitsbericht.paragraf211Neu d) := by
+  unfold UGB.BilanzAnsatzInhalt.disagio UGB.PassivpostenWertansaetze.aufwandUeberLaufzeit
+    UGB.UebergangNachhaltigkeitsbericht.paragraf198Abs7Anzuwenden UGB.UebergangNachhaltigkeitsbericht.paragraf211Neu
+  constructor <;> split <;> simp_all
+
+/-! ## UStG, Abgabenänderungsgesetz 2026 (BGBl. I Nr. 129/2026), ab 1. Jänner 2027 -/
+
+/-- § 7 Abs 1 Z 3 lit c: Gepäckausfuhr ab 2027 erst bei mehr als 100 Euro (bis Ende 2026: 75 Euro), nach dem Tag der Lieferung. -/
+theorem test_ustg_7_gepaeck_100_euro_2027 :
+    UStG.Ausfuhr.gepaeckVoraussetzungen ⟨⟨2026, 12, 31⟩, ⟨2027, 1, 15⟩, false, 8000⟩ = true ∧
+    UStG.Ausfuhr.gepaeckVoraussetzungen ⟨⟨2027, 1, 1⟩, ⟨2027, 1, 15⟩, false, 8000⟩ = false := by decide
+
+/-- § 3 Abs 3a Z 2: ab 2027 zählt die Eigenschaft als Abnehmer nach Art 3 Abs 4 statt als Nichtunternehmer. -/
+theorem test_ustg_3_plattform_2027 :
+    UStG.Lieferung.schnittstelleZ2Greift ⟨2026, 12, 31⟩ true true false true true = false ∧
+    UStG.Lieferung.schnittstelleZ2Greift ⟨2027, 1, 1⟩ true true false true true = true := by decide
+
+/-- ZDG § 7 Abs 2 (BGBl. I Nr. 126/2026): Wer acht Monate Präsenzdienst geleistet hat, leistet bei Antritt bis 28. Dezember 2026
+    noch mindestens vier, ab 29. Dezember 2026 mindestens sechs Monate Zivildienst. -/
+theorem test_zdg_2026_mindestdauer :
+    ZDG.Dauer.dauerMonate { antritt := ⟨2026, 12, 28⟩, praesenzMonate := 8 } = 4 ∧
+    ZDG.Dauer.dauerMonate { antritt := ⟨2026, 12, 29⟩, praesenzMonate := 8 } = 6 := by decide
+
+/-- FreiwG § 7 Abs 1 Z 7 (`NOR40282475`): 36 begründete Wochenstunden (2 160 Minuten) sind bis 31. Dezember 2026 unzulässig, ab
+    1. Jänner 2027 zulässig. -/
+theorem test_freiwg_2027_wochenzeit :
+    FreiwG.Sozialjahr.wochenzeitZulaessig ⟨2026, 12, 31⟩ 2160 .ja = .nein ∧
+    FreiwG.Sozialjahr.wochenzeitZulaessig ⟨2027, 1, 1⟩ 2160 .ja = .ja := by decide
+
+/-- WG 2001 §§ 23, 61 Abs 38 (BGBl. I Nr. 127/2026): Ohne Eignung für eine Einsatzfunktion folgen auf den Grundwehrdienst drei Monate
+    Zeitsoldat, wenn die Person erst ab 2027 tauglich ist, sonst keine. -/
+theorem test_wg_2027_pflichtmonate :
+    WG.Grundwehrdienst.pflichtdienstMonate ⟨2026, 12, 31⟩ false = 6 ∧
+    WG.Grundwehrdienst.pflichtdienstMonate ⟨2027, 1, 1⟩ false = 9 := by decide +kernel
+
+/-- HGG 2001 §§ 3, 5, 61 Abs 21: Monatsbezug ohne Einsatz und Kaderfunktion beim Referenzbetrag vom Juli 2026, nach altem und neuem
+    Recht. -/
+theorem test_hgg_2027_monatsbezug :
+    HGG.Bezuege.monatsbezugNach ⟨2026, 12, 31⟩ 352235 false false = 62557 ∧
+    HGG.Bezuege.monatsbezugNach ⟨2027, 1, 1⟩ 352235 false false = 100035 := by decide +kernel
+
+/-- EStG nach BGBl. I Nr. 129/2026: Buchwertabgänge bei der Basispauschalierung (§ 17 Abs 1) ab 2027 abziehbar. -/
+theorem test_estg17_buchwertabgang :
+    EStG.Pauschalierung.basisGewinnImJahr 2027 .sonstige 10000000 0 2000000 = some 6500000 ∧
+    EStG.Pauschalierung.basisGewinnImJahr 2026 .sonstige 10000000 0 2000000 = none ∧
+    EStG.Pauschalierung.basisGewinnImJahr 2026 .sonstige 10000000 0 0 = some 8500000 ∧
+    EStG.Pauschalierung.basisGewinnImJahr 2025 .sonstige 10000000 0 0 = none := by decide
+
+/-- § 37 Abs 5 Z 3: Bis 2026 muss ein 60-Jähriger die Erwerbstätigkeit einstellen, ab 2027 genügt die Veräußerung. -/
+theorem test_estg37_2027 :
+    EStG.Progressionsermaessigung.ausserordentlichGrundImJahr 2026 true false .nein 60 false 2026 0 0 0 false false = .nein ∧
+    EStG.Progressionsermaessigung.ausserordentlichGrundImJahr 2027 true false .nein 60 false 2027 0 0 0 false false = .ja ∧
+    EStG.Progressionsermaessigung.ausserordentlichGrundImJahr 2026 true false .nein 61 true 2027 3000000 0 3000000 false false = .ja := by decide
+
+/-- § 63 Abs 3: Ab 2027 genügt auch Pflegemehraufwand für den Freibetragsbescheid. -/
+theorem test_estg63_pflege :
+    EStG.Freibetragsbescheid.bescheidAbs3MitPflege ⟨2026, ⟨2026, 3, 1⟩, 0, false, .ja⟩ true = .nichtGeregelt ∧
+    EStG.Freibetragsbescheid.bescheidAbs3MitPflege ⟨2027, ⟨2027, 3, 1⟩, 0, false, .ja⟩ true = .zuErlassen := by decide
+
+/-- § 27 Abs 6 Z 1 lit f: Festsetzung nur wegen Nachweisverletzung ab 29. 12. 2026 ohne spätere Wertminderung. -/
+theorem test_estg27_nachweis :
+    EStG.WegzugFolgen.bemessungBeiFestsetzung ⟨2026, 12, 28⟩ true false 100000 40000 70000 false = 30000 ∧
+    EStG.WegzugFolgen.bemessungBeiFestsetzung ⟨2026, 12, 29⟩ true false 100000 40000 70000 false = 60000 := by decide
+
+/-- § 26 Z 9: Das Telearbeitspauschale ist ab 2027 nicht mehr steuerfrei. -/
+theorem test_estg26_telearbeit_2027 :
+    EStG.Arbeitgeberleistungen.telearbeitspauschaleImJahrFreiCent 2026 100 30000 true = 30000 ∧
+    EStG.Arbeitgeberleistungen.telearbeitspauschaleImJahrFreiCent 2027 100 30000 true = 0 := by decide
+
+/-- § 32 Abs 4 Z 1 und Abs 5: Record-Tag ab 11. 10. 2027 ohne Aufschlag eines Handelstags; Photovoltaik ab 2027. -/
+theorem test_estg32_2027 :
+    EStG.SonstigeEinkuenfte.recordTagNachFassung ⟨2027, 10, 8⟩ ⟨2027, 10, 11⟩ = ⟨2027, 10, 11⟩ ∧
+    EStG.SonstigeEinkuenfte.recordTagNachFassung ⟨2027, 10, 11⟩ ⟨2027, 10, 12⟩ = ⟨2027, 10, 11⟩ ∧
+    EStG.SonstigeEinkuenfte.photovoltaikZurAnderenQuelle 2026 .ja .ja = none ∧
+    EStG.SonstigeEinkuenfte.photovoltaikZurAnderenQuelle 2027 .ja .ja = some .ja := by decide
+
+/-- § 77 Abs 5 und § 33 Abs 7 lit a. -/
+theorem test_estg77_33 :
+    EStG.LohnkontoEinbehaltung.aenderungDurchAufrollenZulaessig 2025 ⟨2026, 2, 1⟩ = none ∧
+    EStG.LohnkontoEinbehaltung.aenderungDurchAufrollenZulaessig 2026 ⟨2027, 2, 1⟩ = some true ∧
+    EStG.Absetzbetraege.kindermehrLitA 2027 true true = .nein ∧
+    EStG.Absetzbetraege.kindermehrLitA 2025 true true = .ja := by decide
+
+/-- § 105a, § 124b Z 500: Den Aktivitätsfreibetrag gibt es erst für Einkünfte ab Jänner 2027; für 2026 bleibt § 41 Abs 1 unverändert. -/
+theorem test_estg105a_2027 :
+    EStG.Aktivitaetsfreibetrag.voraussetzungen ⟨.maennlich, ⟨1960, 1⟩, true⟩ .aufschub (APG.Pension.datum 2026 12) 0 = false ∧
+    EStG.Aktivitaetsfreibetrag.voraussetzungen ⟨.maennlich, ⟨1960, 1⟩, true⟩ .aufschub (APG.Pension.datum 2027 1) 0 = true ∧
+    EStG.Aktivitaetsfreibetrag.pflichtveranlagung 2026 { gleichzeitigGesondert := true } true false [1] = true ∧
+    EStG.Aktivitaetsfreibetrag.pflichtveranlagung 2027 { gleichzeitigGesondert := true } true false [1] = false := by decide
 
 end AustrianLawLean.Aenderungen

@@ -1779,7 +1779,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/StPO/Beschluesse.lean"
+        "AustrianLawLean/StPO/Beschluesse.lean",
+        "AustrianLawLean/StPO/DiagrammOpfer.lean"
       ]
     },
     {
@@ -1792,7 +1793,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/StPO/Beschluesse.lean"
+        "AustrianLawLean/StPO/Beschluesse.lean",
+        "AustrianLawLean/StPO/DiagrammOpfer.lean"
       ]
     },
     {
@@ -3120,7 +3122,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/StPO/EinstellungFortfuehrung.lean"
+        "AustrianLawLean/StPO/EinstellungFortfuehrung.lean",
+        "AustrianLawLean/StPO/DiagrammOpfer.lean"
       ]
     },
     {
@@ -3146,7 +3149,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/StPO/AntragFortfuehrung.lean"
+        "AustrianLawLean/StPO/AntragFortfuehrung.lean",
+        "AustrianLawLean/StPO/DiagrammOpfer.lean"
       ]
     },
     {
@@ -5477,7 +5481,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
       "dateien": [
-        "AustrianLawLean/StPO/ZuspruchPrivatrechtlicheAnsprueche.lean"
+        "AustrianLawLean/StPO/ZuspruchPrivatrechtlicheAnsprueche.lean",
+        "AustrianLawLean/StPO/DiagrammOpfer.lean"
       ]
     },
     {
@@ -5821,6 +5826,9 @@
       "hash_stand": "2026-12-21",
       "dateien": [
         "AustrianLawLean/StPO/Kostenersatzpflicht.lean"
+      ],
+      "bekannt": [
+        "NOR40229388"
       ]
     },
     {
@@ -5860,6 +5868,9 @@
       "hash_stand": "2026-12-21",
       "dateien": [
         "AustrianLawLean/StPO/KostenVertretung.lean"
+      ],
+      "bekannt": [
+        "NOR40229389"
       ]
     },
     {
@@ -5893,16 +5904,17 @@
       "gesetzesnummer": "10002326",
       "art": "§",
       "nummer": "393a",
-      "dokumentnummer": "NOR40263195",
-      "hash": "sha256:d6a5b4c2b8fe59369f0e5f71e7571f959d9c8b018b5c2d99fc391510afcb8666",
+      "dokumentnummer": "NOR40283411",
+      "hash": "sha256:07f9a7c5d0edc2ce070a0bdc0b33fb8d44dc1d0d48e7dce5d1b734f2eca9ee9e",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-21",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/StPO/BeitragKostenAngeklagter.lean",
         "AustrianLawLean/FinStrG/GerichtKostenVollzug.lean"
       ],
       "historisch": [
-        "NOR40164035"
+        "NOR40164035",
+        "NOR40263195"
       ]
     },
     {

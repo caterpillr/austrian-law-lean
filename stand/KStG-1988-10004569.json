@@ -30,6 +30,9 @@
         "AustrianLawLean/EStG/Vermietung.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
+      ],
+      "bekannt": [
+        "NOR40282424"
       ]
     },
     {
@@ -71,16 +74,19 @@
       "gesetzesnummer": "10004569",
       "art": "§",
       "nummer": "26c",
-      "dokumentnummer": "NOR40279878",
-      "hash": "sha256:5b48c5ea3692c7eb51f1d9bc0710c1e7efb3c2c1e4906fb2c5e05763feb7311b",
+      "dokumentnummer": "NOR40282426",
+      "hash": "sha256:f75764f41f65728c52bf33f7b8894de9eb57b1e8ab6a8f7e37f523a11efc891a",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/KStG/KoerperschaftenUndGruppen.lean",
         "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
       ],
-      "notiz": "nur Z 102 lit a und c (Inkrafttreten § 22 Abs 1, § 24 Abs 2a und Abs 7 Z 1 am 1. Jänner 2028, BGBl. I Nr. 62/2026), Fassung ab 1. Jänner 2028"
+      "notiz": "nur Z 102 lit a und c (Inkrafttreten § 22 Abs 1, § 24 Abs 2a und Abs 7 Z 1 am 1. Jänner 2028, BGBl. I Nr. 62/2026), Fassung ab 1. Jänner 2028",
+      "historisch": [
+        "NOR40279878"
+      ]
     }
   ],
   "judikatur": [
