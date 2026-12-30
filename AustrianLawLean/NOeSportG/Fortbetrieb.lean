@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Landesrecht Niederösterreich, Stand 29. Dezember 2026 (Gesetzesnummer 20000652). § 16 (`LNO40005849`), § 22 (`LNO40005855`), § 17 (`LNO40005850`), § 18
+Fassung: RIS, Landesrecht Niederösterreich, Stand 29. Dezember 2026 (Gesetzesnummer `20000652`). § 16 (`LNO40005849`), § 22 (`LNO40005855`), § 17 (`LNO40005850`), § 18
 (`LNO40005851`), § 19 (`LNO40005852`), § 20 (`LNO40005853`) und § 21 (`LNO40005854`) gelten seit 1. Jänner 2015 in diesem Wortlaut.
 
 Zitate (wörtlich):

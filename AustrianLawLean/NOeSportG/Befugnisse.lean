@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Landesrecht Niederösterreich, Stand 29. Dezember 2026 (Gesetzesnummer 20000652, Zitat „NÖ SportG“).
+Fassung: RIS, Landesrecht Niederösterreich, Stand 29. Dezember 2026 (Gesetzesnummer `20000652`, Zitat „NÖ SportG“).
 Modelliert ist die Fassung ab 18. November 2020 für § 15 (`LNO40052094`) und § 28 (`LNO40020086`, seit 8. Juni 2016; die
 Verweise in § 28 Abs 1 zielen auf die Gliederung des § 15 ab 18. November 2020). § 26 (`LNO40005859`), § 26b (`LNO40005861`) und
 § 26c (`LNO40005862`) gelten seit 1. Jänner 2015 in diesem Wortlaut. Für Stichtage vor dem 18. November 2020 gibt das Modell
