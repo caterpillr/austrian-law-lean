@@ -123,8 +123,8 @@ structure Lage where
   freigegeben : Bool
 
 /-- §§ 9 und 10: Ist die Tätigkeit vom Tätigkeitsbereich gedeckt? -/
-def taetigkeit (tag : Datum) (s : Sanitaeter) (l : Lage) : Grundtaetigkeit → Option Antwort := fun t =>
-  if Datum.lt tag ⟨2002, 7, 1⟩ then none
+def taetigkeit (stichtag : Datum) (s : Sanitaeter) (l : Lage) : Grundtaetigkeit → Option Antwort := fun t =>
+  if Datum.lt stichtag ⟨2002, 7, 1⟩ then none
   else
     let j (b : Bool) : Antwort := if b then .gedeckt else .nichtGedeckt
     match t with
@@ -133,8 +133,8 @@ def taetigkeit (tag : Datum) (s : Sanitaeter) (l : Lage) : Grundtaetigkeit → O
     | .sauerstoff => some .gedeckt
     | .sondertransport => some .gedeckt
     | .infusionWeiterfuehren => some (j l.aerztlicheAnordnung)
-    | .abstrich => if Datum.lt tag ⟨2023, 7, 1⟩ then none else some .gedeckt
-    | .antikoerperBlut => if Datum.lt tag ⟨2023, 7, 1⟩ then none else some .gedeckt
+    | .abstrich => if Datum.lt stichtag ⟨2023, 7, 1⟩ then none else some .gedeckt
+    | .antikoerperBlut => if Datum.lt stichtag ⟨2023, 7, 1⟩ then none else some .gedeckt
     | .sofortmassnahme => some (j (!l.arztVerfuegbar))
     | .arztUnterstuetzung => some (j s.notfall)
     | .arzneimittelListe1 => some (j (s.notfall && l.freigegeben))
@@ -167,13 +167,13 @@ def allgemeine (s : Sanitaeter) (k : Allgemein) (e : Einsatz) : Antwort :=
   else if e.notfallpatient = .ja && e.erforderlich = .ja then .gedeckt
   else .offen
 
-/-- § 12 Abs 2: Ist die Berechtigung zur besonderen Notfallkompetenz (Abschluss am `abschluss`) am Tag `tag`
+/-- § 12 Abs 2: Ist die Berechtigung zur besonderen Notfallkompetenz (Abschluss am `abschluss`) am Tag `stichtag`
 noch gültig? Ohne Berücksichtigung einer neuerlichen Erteilung nach Rezertifizierung. -/
-def besondereBefristet (abschluss tag : Datum) : Wertung.Wertung :=
+def besondereBefristet (abschluss stichtag : Datum) : Wertung.Wertung :=
   let ende := Datum.plusJahre abschluss 2
-  if Datum.lt tag abschluss then .nein
-  else if Datum.lt tag ende then .ja
-  else if tag = ende then .offen
+  if Datum.lt stichtag abschluss then .nein
+  else if Datum.lt stichtag ende then .ja
+  else if stichtag = ende then .offen
   else if Datum.le abschluss ⟨2021, 3, 21⟩ && Datum.le ⟨2020, 3, 22⟩ ende then .offen
   else .nein
 
@@ -199,16 +199,16 @@ inductive Einrichtung where
   deriving DecidableEq, Repr
 
 /-- § 23 Abs 1 Schlussteil: In jeder Einrichtung nur, wenn die Aufsicht eines Notarztes oder geeigneten Arztes mit
-mindestens fünfjähriger Berufserfahrung gewährleistet ist. `erfahrungJahre` in vollendeten Jahren. -/
-def inEinrichtungZulaessig (_ : Einrichtung) (aufsichtGewaehrleistet : Bool) (erfahrungJahre : Nat) : Bool :=
-  aufsichtGewaehrleistet && decide (5 ≤ erfahrungJahre)
+mindestens fünfjähriger Berufserfahrung gewährleistet ist. `erfahrungMonate` = einschlägige Berufserfahrung in Monaten. -/
+def inEinrichtungZulaessig (_ : Einrichtung) (aufsichtGewaehrleistet : Bool) (erfahrungMonate : Nat) : Bool :=
+  aufsichtGewaehrleistet && decide (60 ≤ erfahrungMonate)
 
 /-- § 14 Abs 3 und § 23 Abs 2: berufsmäßige Ausübung. `berufsmodul` = absolviert oder nach § 44 befreit;
 `pandemie` = Einsatz bei einer Pandemie (§ 14 Abs 4, § 64 Abs 10: nur COVID-19, längstens bis 31. 12. 2021). -/
-def berufsmaessig (tag : Datum) (ausbildung berufsmodul dienstverhaeltnis pandemie : Bool) : Option Bool :=
-  if Datum.lt tag ⟨2002, 7, 1⟩ then none
+def berufsmaessig (stichtag : Datum) (ausbildung berufsmodul dienstverhaeltnis pandemie : Bool) : Option Bool :=
+  if Datum.lt stichtag ⟨2002, 7, 1⟩ then none
   else
-    let ausnahme := pandemie && Datum.le ⟨2020, 3, 22⟩ tag && Datum.le tag ⟨2021, 12, 31⟩
+    let ausnahme := pandemie && Datum.le ⟨2020, 3, 22⟩ stichtag && Datum.le stichtag ⟨2021, 12, 31⟩
     some (ausbildung && (berufsmodul || ausnahme) && dienstverhaeltnis)
 
 /-! ## Beispiele an beiden Seiten der Grenzen -/
@@ -267,9 +267,9 @@ example : besondere notfallsanitaeter .offen true beispielEinsatz = .offen := by
 example : besondere notfallsanitaeter .nein true beispielEinsatz = .nichtGedeckt := by decide
 example : besondere ⟨true, true, false⟩ .ja true beispielEinsatz = .nichtGedeckt := by decide
 
-example : inEinrichtungZulaessig .rotesKreuz true 5 = true := by decide
-example : inEinrichtungZulaessig .rotesKreuz true 4 = false := by decide
-example : inEinrichtungZulaessig .sonstige false 20 = false := by decide
+example : inEinrichtungZulaessig .rotesKreuz true 60 = true := by decide
+example : inEinrichtungZulaessig .rotesKreuz true 59 = false := by decide
+example : inEinrichtungZulaessig .sonstige false 240 = false := by decide
 
 example : berufsmaessig ⟨2027, 1, 1⟩ true true true false = some true := by decide
 example : berufsmaessig ⟨2027, 1, 1⟩ true false true true = some false := by decide
@@ -283,8 +283,8 @@ example : berufsmaessig ⟨2002, 6, 30⟩ true true true false = none := by deci
 
 /-- § 9 Abs 2: Steht ein Arzt zur Verfügung, deckt Abs 1 Z 4 keine lebensrettende Sofortmaßnahme, für keine Person und an
 keinem Tag seit dem 1. Juli 2002. -/
-theorem sofortmassnahme_mit_arzt (tag : Datum) (h : Datum.lt tag ⟨2002, 7, 1⟩ = false) (s : Sanitaeter) (a f : Bool) :
-    taetigkeit tag s ⟨a, true, f⟩ .sofortmassnahme = some .nichtGedeckt := by
+theorem sofortmassnahme_mit_arzt (stichtag : Datum) (h : Datum.lt stichtag ⟨2002, 7, 1⟩ = false) (s : Sanitaeter) (a f : Bool) :
+    taetigkeit stichtag s ⟨a, true, f⟩ .sofortmassnahme = some .nichtGedeckt := by
   simp [taetigkeit, h]
 
 example : taetigkeit ⟨2027, 5, 5⟩ notfallsanitaeter ⟨true, true, true⟩ .sofortmassnahme = some .nichtGedeckt :=
