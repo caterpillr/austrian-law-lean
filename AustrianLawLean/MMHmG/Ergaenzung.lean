@@ -473,7 +473,7 @@ def uebergangsWeg (s : Spezial) (p : Spezialist) : Bool :=
 
 Berechtigung zur berufsmäßigen Durchführung am `stichtag`. Nach einer Entziehung `nein`; bei Erblindung ohne Entziehung `offen`
 (§ 67 Abs 1 verlangt einen Akt der Behörde). Die Übergangswege setzen nur die frühere Berechtigung voraus. Der partielle Zugang
-(§ 63 Abs 2, seit 18. 1. 2016) ist der Bescheid als Eingabe; wie dann durchzuführen ist, sagt `spezialDurchfuehrung` nicht (`none`). -/
+(§ 63 Abs 2, seit 18. 1. 2016) ist der Bescheid als Eingabe; wie dann durchzuführen ist, sagt `durchfuehrung` nicht (`none`). -/
 def spezialW (stichtag : Datum) (s : Spezial) (p : Spezialist) : Wertung :=
   if Datum.lt stichtag spezialFassungAb then offen
   else if p.entzogen then nein
