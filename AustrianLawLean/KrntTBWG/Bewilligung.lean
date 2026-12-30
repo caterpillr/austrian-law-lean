@@ -56,16 +56,15 @@ Die Funktionen mit `…Am` nehmen den Stichtag und geben davor `none`.
 
 * § 1 Abs 3 Nr 1 und 2 (Befugnisse anderer Bewilligungsinhaber und EWR-Staatsangehöriger): nur die Dauer und die Zahl der
   Veranstaltungen sind modelliert; die Herkunft der Befugnis ist eine Voraussetzung, die der Aufrufer prüft.
-* § 1 Abs 4 zweiter Satz (Anzeige ‚spätestens eine Woche vor Beginn‘ mit Bewilligung, Bestätigung, Zustimmung des Veranstalters):
-  eine Rückwärtsfrist, die das Modell nicht rechnet. Ob ein Wochenende oder ein Feiertag sie vorverlegt, ist nicht geregelt und daher `offen`.
+* § 1 Abs 4 zweiter Satz (Anzeige eine Woche vor Beginn): die Frist rechnet `KrntTBWG.Voraussetzungen`, die Belege sind nicht
+  geprüft.
 * § 3 Abs 1 lit d, soweit er die Unwiderruflichkeit und die Dauer von mindestens einem Jahr verlangt.
 * § 3 Abs 1 lit a bis c und e sowie Abs 1a (Geschäftsfähigkeit, Staatsbürgerschaft, Zuverlässigkeit, fachliche Befähigung,
   Wettreglement, Präventionsbeauftragter): eigene Voraussetzungen, nicht in dieser Datei.
-* §§ 2, 4, 6 und 7 (Arten der Bewilligung, Zuverlässigkeit, fachliche Befähigung und Ausnahmen davon) und § 8 (Wettreglement):
-  persönliche und inhaltliche Voraussetzungen, die kein Ergebnis dieser Funktionen ändern.
+* §§ 2, 7 und 8 (Arten der Bewilligung, Ausnahmen, Wettreglement): persönliche und inhaltliche Voraussetzungen, die kein
+  Ergebnis dieser Funktionen ändern. §§ 4 und 6 (Zuverlässigkeit, fachliche Befähigung) stehen in `KrntTBWG.Voraussetzungen`.
 * § 11 (Anwendung der Gewerbeordnung, auch auf Endigung und Ruhen der Bewilligung): nicht gerechnet.
-* § 5 Abs 2 (Erlöschen mit dem Auslaufen der Bestätigung, Erneuerung um mindestens ein Jahr): Fristrechnung über Kalenderdaten,
-  nicht modelliert.
+* § 5 Abs 2 (Erlöschen mit dem Auslaufen der Bestätigung): in `KrntTBWG.Voraussetzungen`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
