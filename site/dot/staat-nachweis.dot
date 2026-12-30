@@ -1,22 +1,25 @@
-digraph "Bild 7: Deutsch und bisheriger Pass" {
+digraph "Bild 9: Deutsch und Prüfung" {
   rankdir=TB;
   node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
   edge [fontname="Helvetica", fontsize=10];
-  label="Bild 7: Deutsch und bisheriger Pass"; labelloc=t; fontname="Helvetica";
-  "ausn" [label="Sind Sie unter 14, nicht\nhandlungsfähig, laut Amtsarzt\nzu krank, Schulkind (Volksschule\noder mit Deutsch positiv) oder\nfrüher 10 Jahre Österreicher?", URL="docs/AustrianLawLean/StbG/Erwerb.html#AustrianLawLean.StbG.Erwerb.schuelerNachweise", tooltip="Sind Sie unter 14, nicht handlungsfähig, laut Amtsarzt zu krank, Schulkind (Volksschule oder mit Deutsch positiv) oder früher 10 Jahre Österreicher?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193317/NOR40193317.html", fillcolor="#dbe9f7"];
-  "pass" [label="Geben Sie Ihre bisherige\nStaatsangehörigkeit nicht auf,\nobwohl Sie könnten, oder\nbehalten Sie sie absichtlich?", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.Allgemein", tooltip="Geben Sie Ihre bisherige Staatsangehörigkeit nicht auf, obwohl Sie könnten, oder behalten Sie sie absichtlich?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#f2f2f2"];
-  "deu" [label="Haben Sie ausreichende\nDeutschkenntnisse (oder\nMuttersprache) und die Prüfung\nüber Österreich (oder Abschluss\nin Geschichte)?", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.nachweiseErfuellt", tooltip="Haben Sie ausreichende Deutschkenntnisse (oder Muttersprache) und die Prüfung über Österreich (oder Abschluss in Geschichte)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193317/NOR40193317.html", fillcolor="#f2f2f2"];
-  "kpass" [label="Die Staatsbürgerschaft darf dann\nnicht verliehen werden, wenn\nder Austritt möglich und\nzumutbar ist. Klären Sie ihn\nvorher mit dem anderen Staat.", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.allgemeinErfuellt", tooltip="Die Staatsbürgerschaft darf dann nicht verliehen werden, wenn der Austritt möglich und zumutbar ist. Klären Sie ihn vorher mit dem anderen Staat.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#d0d0d0", peripheries=2];
-  "antrag" [label="Antrag persönlich bei der\nLandesregierung. Mit anderer\nStaatsangehörigkeit meist\nzuerst die Zusage, dann 2 Jahre\nfür den Austritt. Die Behörde\nprüft Ihr Gesamtverhalten.", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.pruefe", tooltip="Antrag persönlich bei der Landesregierung. Mit anderer Staatsangehörigkeit meist zuerst die Zusage, dann 2 Jahre für den Austritt. Die Behörde prüft Ihr Gesamtverhalten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40112634/NOR40112634.html", fillcolor="#d0d0d0", peripheries=2];
-  "unterhaltoffen" [label="Offen: Lassen Sie Einkommen,\nNachweise und Austritt von der\nBehörde prüfen, bevor Sie\nbeantragen.", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.pruefe", tooltip="Offen: Lassen Sie Einkommen, Nachweise und Austritt von der Behörde prüfen, bevor Sie beantragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#d0d0d0", peripheries=2];
+  label="Bild 9: Deutsch und Prüfung"; labelloc=t; fontname="Helvetica";
+  "koerp" [label="Sind Sie unter 14, laut\namtsärztlichem Gutachten\ndauerhaft zu krank dafür, oder\naus anderem Grund als dem Alter\nnicht selbst handlungsfähig?", URL="docs/AustrianLawLean/StbG/Erwerb.html#AustrianLawLean.StbG.Erwerb.ausnahme10a", tooltip="Sind Sie unter 14, laut amtsärztlichem Gutachten dauerhaft zu krank dafür, oder aus anderem Grund als dem Alter nicht selbst handlungsfähig?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193317/NOR40193317.html", fillcolor="#dbe9f7"];
+  "sch" [label="Sind Sie minderjährig und in\nder Schulpflicht: Volksschule,\noder höhere Schule mit positiver\nDeutschnote?", URL="docs/AustrianLawLean/StbG/Erwerb.html#AustrianLawLean.StbG.Erwerb.schuelerNachweise", tooltip="Sind Sie minderjährig und in der Schulpflicht: Volksschule, oder höhere Schule mit positiver Deutschnote?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193317/NOR40193317.html", fillcolor="#f2f2f2"];
+  "sonder" [label="Gilt ein Sonderfall: früher\nmindestens 10 Jahre ununter-\nbrochen Österreicher, nicht\ndurch Entziehung verloren,\njetzt hier; 1945 verfolgt\n(Wiedererwerb); Wiedererwerb\nnach Ehe; Anzeige (Verfolgte,\nIrrtum, Vaterschaft); Bundes-\nregierung; oder Ehe mit einem\nStaatsbediensteten im Ausland?", URL="docs/AustrianLawLean/StbG/Erwerb.html#AustrianLawLean.StbG.Erwerb.ausnahme10a", tooltip="Gilt ein Sonderfall: früher mindestens 10 Jahre ununter- brochen Österreicher, nicht durch Entziehung verloren, jetzt hier; 1945 verfolgt (Wiedererwerb); Wiedererwerb nach Ehe; Anzeige (Verfolgte, Irrtum, Vaterschaft); Bundes- regierung; oder Ehe mit einem Staatsbediensteten im Ausland?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193317/NOR40193317.html", fillcolor="#f2f2f2"];
+  "deu" [label="Haben Sie den Deutschnachweis\n(oder Deutsch als Muttersprache)\nund die Prüfung über Österreich\n(oder einen Schulabschluss in\nGeschichte)?", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.nachweiseErfuellt", tooltip="Haben Sie den Deutschnachweis (oder Deutsch als Muttersprache) und die Prüfung über Österreich (oder einen Schulabschluss in Geschichte)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193317/NOR40193317.html", fillcolor="#f2f2f2"];
+  "weiter10" [label="Weiter mit Bild 10.", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.nachweiseErfuellt", tooltip="Weiter mit Bild 10.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193317/NOR40193317.html", fillcolor="#d0d0d0", peripheries=2];
   "deutsch" [label="Noch nicht. Holen Sie den\nNachweis: Deutsch und die\nPrüfung (wiederholbar).", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.nachweiseErfuellt", tooltip="Noch nicht. Holen Sie den Nachweis: Deutsch und die Prüfung (wiederholbar).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193317/NOR40193317.html", fillcolor="#d0d0d0", peripheries=2];
-  "ausn" -> "pass" [label="ja"];
-  "pass" -> "kpass" [label="ja"];
-  "pass" -> "antrag" [label="nein"];
-  "pass" -> "unterhaltoffen" [label="unklar"];
-  "ausn" -> "deu" [label="nein"];
-  "deu" -> "pass" [label="ja"];
+  "unterhaltoffen" [label="Offen: Lassen Sie Einkommen,\nNachweise und Austritt von der\nBehörde prüfen, bevor Sie\nbeantragen.", URL="docs/AustrianLawLean/StbG/Verleihung.html#AustrianLawLean.StbG.Verleihung.pruefe", tooltip="Offen: Lassen Sie Einkommen, Nachweise und Austritt von der Behörde prüfen, bevor Sie beantragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278073/NOR40278073.html", fillcolor="#d0d0d0", peripheries=2];
+  "koerp" -> "weiter10" [label="ja"];
+  "koerp" -> "sch" [label="nein"];
+  "sch" -> "weiter10" [label="ja"];
+  "sch" -> "sonder" [label="nein"];
+  "sonder" -> "weiter10" [label="ja"];
+  "sonder" -> "deu" [label="nein"];
+  "deu" -> "weiter10" [label="ja"];
   "deu" -> "deutsch" [label="nein"];
   "deu" -> "unterhaltoffen" [label="unklar"];
-  "ausn" -> "unterhaltoffen" [label="unklar"];
+  "sonder" -> "unterhaltoffen" [label="unklar"];
+  "sch" -> "unterhaltoffen" [label="unklar"];
+  "koerp" -> "unterhaltoffen" [label="unklar"];
 }

@@ -248,6 +248,60 @@
       "dateien": [
         "AustrianLawLean/StbG/DiagrammVerleihung.lean"
       ]
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40076030",
+      "hash": "sha256:37b5f46bb6775d320f6f7c30ac7988aafcee7256b9645e9bffdb391eca4ebba7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StbG/Erwerb.lean"
+      ]
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40278078",
+      "hash": "sha256:fbb33718cfa763c4e657ee041b5940ac629140d116210de5dce792c98d8fa6c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StbG/DiagrammVerleihung.lean",
+        "AustrianLawLean/StbG/Erwerb.lean"
+      ]
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40278077",
+      "hash": "sha256:0fbd92d30eb826c81973ceb3bff2ff2ddff02ea218259e09e68156155d621366",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StbG/DiagrammVerleihung.lean"
+      ]
+    },
+    {
+      "kurz": "StbG",
+      "gesetzesnummer": "10005579",
+      "art": "§",
+      "nummer": "64a",
+      "dokumentnummer": "NOR40278079",
+      "hash": "sha256:a47edea15c31c7326309c02c52e456f142d4d06137c2ef5f2b8da999e133b34c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StbG/DiagrammVerleihung.lean",
+        "AustrianLawLean/StbG/Erwerb.lean"
+      ]
     }
   ],
   "judikatur": [
