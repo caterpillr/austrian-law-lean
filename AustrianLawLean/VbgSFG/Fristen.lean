@@ -94,6 +94,26 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 
+/-!
+@nicht-modelliert 20000280/p5/abs1/satz1: Einleitungssatz der Genehmigung.
+@nicht-modelliert 20000280/p5/abs1/lita: Form der Stiftungserklärung (§ 4).
+@nicht-modelliert 20000280/p5/abs1/litb: gemeinnütziger oder wohltätiger Zweck, Wertung.
+@nicht-modelliert 20000280/p5/abs2-3: Nachweis von Sacheinlagen und Liegenschaften.
+@nicht-modelliert 20000280/p5/abs4-8: Fonds statt Stiftung, Parteistellung, Ergänzung der Satzung, Spruch, Verlautbarung.
+@nicht-modelliert 20000280/p8/abs1: Bestellung des Kurators, ohne Frist.
+@nicht-modelliert 20000280/p8/abs2/satz1: Einleitungssatz der Aufgaben.
+@nicht-modelliert 20000280/p8/abs2/lita: vorläufige Vertretung und Verwaltung.
+@nicht-modelliert 20000280/p8/abs2/litb/satz2: Bedachtnahme auf Vorschläge.
+@nicht-modelliert 20000280/p8/abs3-4: Abberufung, Entschädigung, Ende.
+@nicht-modelliert 20000280/p9/abs1-3: Aufgaben, Eignung und erstmalige Bestellung; die Frist in Abs 3 setzt die Behörde.
+@nicht-modelliert 20000280/p9/abs5-6: Barauslagen, Entschädigung, Haftung.
+@nicht-modelliert 20000280/p11/abs1: Aufsicht und Einsichtsrecht.
+@nicht-modelliert 20000280/p11/abs2/satz1: Inhalt der Unterlagen; die Frist in Satz 2.
+@nicht-modelliert 20000280/p11/abs3-7: Prüfung, Genehmigung von Liegenschaftsgeschäften, Aufträge mit Frist der Behörde, Abberufung, Kommissär.
+@nicht-modelliert 20000280/p12/abs1-3: Satzungsänderung, Auftrag mit Frist der Behörde, Namensänderung.
+@nicht-modelliert 20000280/p13/abs2-3: Umwandlung durch Satzungsänderung, Organe und Name.
+-/
+
 /-- Die Fristen dieses Moduls. Die Fonds-Fälle haben dieselben Zahlen wie die Stiftungsfälle (§ 16 mit §§ 8 und 9). -/
 inductive Frist where
   /-- § 8 Abs 2 lit b: „die Vorlage der Stiftungssatzung sowie eines Vorschlags … binnen drei Monaten ab seiner Bestellung“ (Fondskurator: § 16). -/
@@ -107,7 +127,9 @@ def Frist.fassungStichtag : Frist → Datum
   | .kuratorSatzung => ⟨2018, 8, 4⟩
   | .organBekanntgabe => ⟨2020, 4, 18⟩
 
-/-- Das rechnerische Ende: drei Kalendermonate (§ 8 Abs 2 lit b), zwei Wochen als 14 Tage (§ 9 Abs 4). -/
+/-- @key 20000280/p8/abs2/litb/satz1
+@key 20000280/p9/abs4
+Das rechnerische Ende: drei Kalendermonate (§ 8 Abs 2 lit b), zwei Wochen als 14 Tage (§ 9 Abs 4). -/
 def Frist.rechnerischesEnde : Frist → Datum → Datum
   | .kuratorSatzung, d => d.plusMonate 3
   | .organBekanntgabe, d => d.plusTage 14
@@ -122,7 +144,8 @@ def rechtzeitig (f : Frist) (ereignis tag : Datum) : Wertung :=
   else if Datum.le ereignis ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende && Datum.lt ende tag then .offen
   else rechtzeitigMitOderOhneVerschiebung ende tag
 
-/-- § 11 Abs 2: die Unterlagen für das abgelaufene Kalenderjahr „bis zum 30. Juni eines jeden Jahres“: der 30. Juni des Folgejahres. -/
+/-- @key 20000280/p11/abs2/satz2
+§ 11 Abs 2: die Unterlagen für das abgelaufene Kalenderjahr „bis zum 30. Juni eines jeden Jahres“: der 30. Juni des Folgejahres. -/
 def abschlussEnde (jahr : Nat) : Datum := ⟨jahr + 1, 6, 30⟩
 
 /-- Ob die Unterlagen für das Kalenderjahr `jahr` am Tag `tag` rechtzeitig sind (mit oder ohne Verschiebung auf einen Werktag). Vor 4. August 2018 `offen`.
@@ -134,14 +157,16 @@ def abschlussRechtzeitig (jahr : Nat) (tag : Datum) : Wertung :=
       Datum.lt (abschlussEnde jahr) tag then .offen
   else rechtzeitigMitOderOhneVerschiebung (abschlussEnde jahr) tag
 
-/-- § 5 Abs 1 lit c: das Vermögen muss „einen Wert von mindestens 50.000 Euro hat“. Das Vermögen in Cent. `ja` ab 5 000 000 Cent, `nein` darunter,
+/-- @key 20000280/p5/abs1/litc
+§ 5 Abs 1 lit c: das Vermögen muss „einen Wert von mindestens 50.000 Euro hat“. Das Vermögen in Cent. `ja` ab 5 000 000 Cent, `nein` darunter,
     `offen` ohne Angabe des Vermögens. -/
 def vermoegenGrenze (vermoegenCent : Option Nat) : Wertung :=
   match vermoegenCent with
   | none => .offen
   | some v => if 5000000 ≤ v then .ja else .nein
 
-/-- § 13 Abs 1: Umwandlung in einen Fonds, wenn die Erträge zur dauernden Erfüllung „auch bei Änderung der Stiftungssatzung nicht mehr ausreichend
+/-- @key 20000280/p13/abs1
+§ 13 Abs 1: Umwandlung in einen Fonds, wenn die Erträge zur dauernden Erfüllung „auch bei Änderung der Stiftungssatzung nicht mehr ausreichend
     wären“ und die Erfüllung durch die Verwertung „voraussichtlich durch mindestens zehn Jahre gewährleistet ist“. Reichen die Erträge, `nein`;
     sonst `ja` ab zehn Jahren, `nein` darunter. -/
 def umwandlungPflicht (ertraegeReichen : Bool) (jahre : Nat) : Wertung :=
@@ -149,7 +174,8 @@ def umwandlungPflicht (ertraegeReichen : Bool) (jahre : Nat) : Wertung :=
   else if 10 ≤ jahre then .ja
   else .nein
 
-/-- § 12 Abs 4: eine Änderung des Stiftungszwecks darf „nur dann erfolgen, wenn“ a) ohne Änderung die Aufgaben nicht oder nur unter geänderten
+/-- @key 20000280/p12/abs4
+§ 12 Abs 4: eine Änderung des Stiftungszwecks darf „nur dann erfolgen, wenn“ a) ohne Änderung die Aufgaben nicht oder nur unter geänderten
     Bedingungen erfüllbar sind, b) der Zweck nicht mehr gemeinnützig oder wohltätig wäre oder c) die Änderung dem Willen des Stifters offenkundig
     besser entspricht. Eine der drei Bedingungen genügt (`ja`: die Änderung steht nicht entgegen); keine (`nein`); sonst `offen`. Organbeschluss und
     Genehmigung nach § 12 Abs 1 sind nicht Teil des Ergebnisses. -/

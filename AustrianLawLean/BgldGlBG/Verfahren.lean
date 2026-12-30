@@ -34,8 +34,9 @@ Funktionen ohne Datum des Vorfalls prüfen den Geltungsbeginn nicht; sie gelten 
 ## Befunde
 
 * **Keine Anfangszeit bei Belästigung (§ 50 Abs 4).** Der Antrag wegen Belästigung ist „binnen drei Jahren zulässig“, ab wann,
-  sagt der Satz nicht (der erste Satz nennt für die übrigen Fälle die Kenntnis). Das Modell antwortet `ja`, wenn die drei Jahre ab der
-  Belästigung noch laufen, `nein`, wenn sie auch ab der Kenntnis abgelaufen sind, dazwischen `offen`.
+  sagt der Satz nicht (der erste Satz nennt für die übrigen Fälle die Kenntnis, § 32 Abs 5 und 9 nennen die Beendigung). Das
+  Modell antwortet `ja`, wenn die drei Jahre ab dem ersten Tag der Belästigung noch laufen, `nein` nur, wenn sie auch ab der
+  Kenntnis und ab dem Ende der Belästigung abgelaufen sind, dazwischen und bei andauernder Belästigung `offen`.
 * **Hemmung.** Schlichtungsverfahren, Prüfungsantrag bei der oder dem Gleichbehandlungsbeauftragten und die Befassung einer
   Kontaktperson hemmen die Fristen des § 50 Abs 4. Die Länge rechnet das Modell nicht: Ein Antrag nach Fristende ist dann `offen`.
 * **Entgeltbericht: Für Gemeinden ab 250 Bediensteten fehlt der Rhythmus nach 2026.** § 67 Abs 9 Z 1 verlangt den Bericht ab 150
@@ -60,11 +61,46 @@ Keine bekannt.
 * Ob eine Auskunft in angemessener Frist kommt und ob Entgeltunterschiede gerechtfertigt sind: Wertungen.
 -/
 
--- Modultabelle: §§ 14, 15, 26, 27, 32 Abs 6 bis 9, 50, 67 Abs 9 Bgld. GADG | `aufstiegErsatzBgld`, `antragKommissionBgld`, `beamtenRechtzeitigBgld`, `berichtPflichtBgld`
+-- Modultabelle: §§ 14, 15, 26, 27, 32 Abs 2 und 6 bis 9, 50, 67 Abs 9 Bgld. GADG | `aufstiegErsatzBgld`, `antragKommissionBgld`, `beamtenRechtzeitigBgld`, `berichtPflichtBgld`
 
 namespace AustrianLawLean.BgldGlBG
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Fristende
+
+/-!
+@nicht-modelliert 20001598/p14/abs1: Gegenstand der Auskunft und Weg über die Vertretung; keine Frist.
+@nicht-modelliert 20001598/p14/abs2/satz2: barrierefreie Form.
+@nicht-modelliert 20001598/p14/abs2/satz3: Recht auf Klarstellung; die Frist steht in Satz 4.
+@nicht-modelliert 20001598/p14/abs3: jährliche Information durch den Dienstgeber, ohne Frist.
+@nicht-modelliert 20001598/p14/abs4: Verbot, die Offenlegung des eigenen Entgelts zu hindern; keine Frist oder Zahl.
+@nicht-modelliert 20001598/p15/abs1: Inhalt des Berichts (Kennzahlen).
+@nicht-modelliert 20001598/p15/abs2/satz2: Stellungnahme der Vertretung vor Fertigstellung.
+@nicht-modelliert 20001598/p15/abs4: Weitergabe der Angaben nach Z 7, ohne Frist.
+@nicht-modelliert 20001598/p15/abs5/satz1: Wer Klarstellungen verlangen darf; Frist in Satz 2.
+@nicht-modelliert 20001598/p26/abs1: Tatbestand und Umfang des Ersatzes, Eingabe `Aufstiegsfall`.
+@nicht-modelliert 20001598/p27/abs1: Tatbestand und Umfang des Ersatzes, Eingabe `Aufstiegsfall`.
+@nicht-modelliert 20001598/p32/abs1: Frist der Bewerberinnen (sechs Monate), Dauer in `BgldGlBG.fristFuer`.
+@nicht-modelliert 20001598/p32/abs3: Verjährung nach § 1486 ABGB, Dauer in `BgldGlBG.fristFuer`.
+@nicht-modelliert 20001598/p32/abs4: Kündigung Vertragsbediensteter (14 Tage, sechs Monate), Dauer in `BgldGlBG.fristFuer`, Fristende nicht gerechnet.
+@nicht-modelliert 20001598/p32/abs5: Belästigung Vertragsbediensteter (drei Jahre), Dauer in `BgldGlBG.fristFuer`, Fristende nicht gerechnet.
+@nicht-modelliert 20001598/p32/abs10: Zuständigkeit der Dienstbehörde (DVG).
+@nicht-modelliert 20001598/p50/abs1: Gegenstände des Gutachtens, Eingabe `Gegenstand`.
+@nicht-modelliert 20001598/p50/abs2: Antragsberechtigte.
+@nicht-modelliert 20001598/p50/abs3: Zustimmung bei Antrag der oder des Beauftragten für eine einzelne Person.
+@nicht-modelliert 20001598/p50/abs5: Vertretung im Verfahren.
+@nicht-modelliert 20001598/p50/abs6: Benachrichtigung binnen zwei Wochen durch die Vorsitzende, Behördenfrist ohne Folge für Antragstellende.
+@nicht-modelliert 20001598/p50/abs8: Vorschlag und Aufforderung der Kommission, Verfahren.
+@nicht-modelliert 20001598/p67/abs1: Kontaktpersonen (drei Monate für die Bestellung), Organisationsrecht.
+@nicht-modelliert 20001598/p67/abs2: Fortführung der Kommission und anhängiger Verfahren.
+@nicht-modelliert 20001598/p67/abs3: Bestellung der Kommissionsmitglieder.
+@nicht-modelliert 20001598/p67/abs4: Ende der Antidiskriminierungskommission, Überleitung.
+@nicht-modelliert 20001598/p67/abs5: Überleitung der Beauftragten.
+@nicht-modelliert 20001598/p67/abs6: Überleitung der Beauftragten KRAGES.
+@nicht-modelliert 20001598/p67/abs7: Bestellung der oder des Beauftragten.
+@nicht-modelliert 20001598/p67/abs8: Einrichtung der Gleichbehandlungsstelle.
+@nicht-modelliert 20001598/p67/abs10: statistische Erhebungen (§ 17), nicht modelliert.
+@nicht-modelliert 20001598/p67/abs11: altes Recht für Aufnahmen mit früherer Ausschreibung; nicht modelliert.
+-/
 
 /-! ## Beruflicher Aufstieg (§§ 26 und 27) -/
 
@@ -79,7 +115,9 @@ inductive Aufstiegsfall where
   deriving DecidableEq, Repr
 
 /-- § 26 Abs 2 und § 27 Abs 2 in Cent: die Differenz zum Monatsentgelt oder -bezug nach dem Aufstieg, mal drei. `none`: der
-erreichbare Betrag liegt unter dem tatsächlichen. -/
+erreichbare Betrag liegt unter dem tatsächlichen.
+@key 20001598/p26/abs2
+@key 20001598/p27/abs2 -/
 def aufstiegErsatzBgld (fall : Aufstiegsfall) (erreichbar tatsaechlich : Nat) : Option Ersatz :=
   if erreichbar < tatsaechlich then none
   else some (match fall with
@@ -98,25 +136,33 @@ example : aufstiegErsatzBgld .waereAufgestiegen 400000 400001 = none := by decid
 `belaestigung`: Belästigung oder sexuelle Belästigung nach § 10. -/
 inductive Gegenstand where
   | gebot
-  | belaestigung
+  /-- `ende`: der letzte Tag der Belästigung; `none`: sie dauert noch an. -/
+  | belaestigung (ende : Option Datum)
   deriving DecidableEq, Repr
 
-/-- Die Antwort ohne Hemmung. Für die Belästigung nennt § 50 Abs 4 keinen Beginn: `ja`, wenn die drei Jahre schon ab dem Tag der
-Belästigung nicht abgelaufen sind, `nein`, wenn sie auch ab der Kenntnis abgelaufen sind, sonst `offen`. -/
+/-- Die Antwort ohne Hemmung. Für die Belästigung nennt § 50 Abs 4 keinen Beginn: `ja`, wenn die drei Jahre schon ab dem ersten Tag
+der Belästigung laufen; `nein` nur, wenn sie auch ab der Kenntnis und ab dem Ende der Belästigung abgelaufen sind; sonst
+`offen` (bei andauernder Belästigung nie `nein`). -/
 def antragOhneHemmungBgld (g : Gegenstand) (vorfall kenntnis antrag : Datum) : Wertung :=
   match g with
   | .gebot => Wertung.ofBool (Datum.le antrag (fristendeAvg33 (Datum.plusMonate kenntnis 6)))
-  | .belaestigung =>
-    match Wertung.ofBool (Datum.le antrag (fristendeAvg33 (Datum.plusJahre vorfall 3))),
-          Wertung.ofBool (Datum.le antrag (fristendeAvg33 (Datum.plusJahre kenntnis 3))) with
-    | .ja, _ => .ja
-    | _, .nein => .nein
-    | _, _ => .offen
+  | .belaestigung ende =>
+    if Datum.le antrag (fristendeAvg33 (Datum.plusJahre vorfall 3)) then .ja
+    else match ende with
+      | some e =>
+        if Datum.le antrag (fristendeAvg33 (Datum.plusJahre kenntnis 3))
+            || Datum.le antrag (fristendeAvg33 (Datum.plusJahre e 3)) then .offen
+        else .nein
+      | none => .offen
 
 /-- § 50 Abs 4: Ist der Antrag am Tag `antrag` zulässig, was die Frist betrifft? `hemmung`: Wurde ein Schlichtungsverfahren
-oder eine Prüfung beantragt oder eine Kontaktperson befasst? `none`: Vorfall vor dem 1. 10. 2026 oder Kenntnis vor dem Vorfall. -/
+oder eine Prüfung beantragt oder eine Kontaktperson befasst? `vorfall` ist der (erste) Tag der Verletzung. `none`: Vorfall vor
+dem 1. 10. 2026, Kenntnis oder Ende der Belästigung vor dem Vorfall. `nein` betrifft nur den Antrag an die Kommission; andere
+Ansprüche (etwa nach dem ABGB gegen die belästigende Person) prüft das Modul nicht.
+@key 20001598/p50/abs4 -/
 def antragKommissionBgld (g : Gegenstand) (vorfall kenntnis antrag : Datum) (hemmung : Wertung) : Option Wertung :=
-  if !Datum.le geltungsbeginn vorfall || !Datum.le vorfall kenntnis then none
+  if !Datum.le geltungsbeginn vorfall || !Datum.le vorfall kenntnis
+      || (match g with | .belaestigung (some e) => !Datum.le vorfall e | _ => false) then none
   else some (match antragOhneHemmungBgld g vorfall kenntnis antrag, hemmung with
     | .nein, .nein => .nein
     | .nein, _ => .offen
@@ -127,15 +173,23 @@ example : antragKommissionBgld .gebot ⟨2026, 10, 5⟩ ⟨2026, 10, 5⟩ ⟨202
 example : antragKommissionBgld .gebot ⟨2026, 10, 5⟩ ⟨2026, 10, 5⟩ ⟨2027, 4, 6⟩ .nein = some .nein := by decide +kernel
 example : antragKommissionBgld .gebot ⟨2026, 10, 5⟩ ⟨2026, 10, 5⟩ ⟨2027, 4, 6⟩ .offen = some .offen := by decide +kernel
 /-- Belästigung am 5. 10. 2026, Kenntnis erst am 5. 1. 2027: nach dem 5. 10. 2029 offen, nach dem 5. 1. 2030 zu spät. -/
-example : antragKommissionBgld .belaestigung ⟨2026, 10, 5⟩ ⟨2027, 1, 5⟩ ⟨2029, 10, 5⟩ .nein = some .ja := by
+example : antragKommissionBgld (.belaestigung (some ⟨2026, 10, 5⟩)) ⟨2026, 10, 5⟩ ⟨2027, 1, 5⟩ ⟨2029, 10, 5⟩ .nein =
+    some .ja := by decide +kernel
+example : antragKommissionBgld (.belaestigung (some ⟨2026, 10, 5⟩)) ⟨2026, 10, 5⟩ ⟨2027, 1, 5⟩ ⟨2029, 11, 5⟩ .nein =
+    some .offen := by decide +kernel
+example : antragKommissionBgld (.belaestigung (some ⟨2026, 10, 5⟩)) ⟨2026, 10, 5⟩ ⟨2027, 1, 5⟩ ⟨2030, 1, 8⟩ .nein =
+    some .nein := by decide +kernel
+/-- Ende der Belästigung erst 2028: am 8. 1. 2030 offen. Andauernd: auch 2035 offen. -/
+example : antragKommissionBgld (.belaestigung (some ⟨2028, 1, 5⟩)) ⟨2026, 10, 5⟩ ⟨2027, 1, 5⟩ ⟨2030, 1, 8⟩ .nein =
+    some .offen := by decide +kernel
+example : antragKommissionBgld (.belaestigung none) ⟨2026, 10, 5⟩ ⟨2027, 1, 5⟩ ⟨2035, 1, 8⟩ .nein = some .offen := by
   decide +kernel
-example : antragKommissionBgld .belaestigung ⟨2026, 10, 5⟩ ⟨2027, 1, 5⟩ ⟨2029, 11, 5⟩ .nein = some .offen := by
-  decide +kernel
-example : antragKommissionBgld .belaestigung ⟨2026, 10, 5⟩ ⟨2027, 1, 5⟩ ⟨2030, 1, 8⟩ .nein = some .nein := by
-  decide +kernel
+example : antragKommissionBgld (.belaestigung (some ⟨2026, 10, 4⟩)) ⟨2026, 10, 5⟩ ⟨2027, 1, 5⟩ ⟨2027, 2, 1⟩ .nein = none := by
+  decide
 example : antragKommissionBgld .gebot ⟨2026, 9, 30⟩ ⟨2026, 10, 5⟩ ⟨2026, 11, 5⟩ .nein = none := by decide
 
-/-- § 50 Abs 7: Das Gutachten ist innerhalb von sechs Monaten ab Einlangen des Antrags zu erstatten. -/
+/-- § 50 Abs 7: Das Gutachten ist innerhalb von sechs Monaten ab Einlangen des Antrags zu erstatten.
+@key 20001598/p50/abs7 -/
 def gutachtenEndeBgld (einlangen : Datum) : Datum := Datum.plusMonate einlangen 6
 
 example : gutachtenEndeBgld ⟨2027, 8, 31⟩ = ⟨2028, 2, 29⟩ := by decide
@@ -152,7 +206,8 @@ inductive Gemeinderatsbericht where
   deriving DecidableEq, Repr
 
 /-- § 50 Abs 9 am Tag `heute`. `befolgt`: **innerhalb der zwei Monate** nachgekommen. Die zwei Monate zählen ab dem Tag des
-Vorschlags (Lesart, der Text nennt den Beginn nicht). -/
+Vorschlags (Lesart, der Text nennt den Beginn nicht).
+@key 20001598/p50/abs9 -/
 def gemeinderatsberichtBgld (gemeindeOrgan : Bool) (vorschlag heute : Datum) (befolgt : Wertung) : Gemeinderatsbericht :=
   if !gemeindeOrgan then .nichtGeregelt
   else match befolgt with
@@ -189,7 +244,14 @@ def beamtenEndeBgld : BeamtenAnspruch → Datum → Option Datum
   | .kuendigungProvisorisch, beginn => some (Datum.plusTage beginn 14)
   | .belaestigung, beginn => some (Datum.plusJahre beginn 3)
 
-/-- `hemmung` nach § 32 Abs 11 (Schlichtungsverfahren oder Prüfungsantrag); steht sie nicht fest auf `nein`, bleibt ein Antrag nach
+/-- `beginn` ist bei der Belästigung ihr Ende; dauert sie an, der Tag des Antrags. `nein` betrifft nur die Ansprüche nach diesem
+Gesetz; andere Ansprüche prüft das Modul nicht.
+@key 20001598/p32/abs6
+@key 20001598/p32/abs7
+@key 20001598/p32/abs8
+@key 20001598/p32/abs9
+@key 20001598/p32/abs11
+`hemmung` nach § 32 Abs 11 (Schlichtungsverfahren oder Prüfungsantrag); steht sie nicht fest auf `nein`, bleibt ein Antrag nach
 Fristende offen. Ohne genannten Beginn (Abs 6) `ja`, solange drei Jahre ab dem Vorfall laufen, danach `offen`. `none` auch, wenn die Frist einen Beginn hat und `beginn` vor dem Vorfall liegt (unmögliche Eingabe). -/
 def beamtenRechtzeitigBgld (a : BeamtenAnspruch) (vorfall beginn antrag : Datum) (hemmung : Wertung) : Option Wertung :=
   if !Datum.le geltungsbeginn vorfall || ((beamtenEndeBgld a beginn).isSome && !Datum.le vorfall beginn) then none
@@ -213,9 +275,21 @@ example : beamtenRechtzeitigBgld .arbeitsbedingungen ⟨2027, 2, 1⟩ ⟨2027, 2
   decide
 example : beamtenRechtzeitigBgld .belaestigung ⟨2026, 9, 30⟩ ⟨2026, 9, 30⟩ ⟨2026, 10, 5⟩ .nein = none := by decide
 
+/-- § 32 Abs 2: Vertraglich Bedienstete klagen den Ersatz für den nicht erreichten Aufstieg binnen sechs Monaten ab Ablauf des
+Tages der Kenntnis bei Gericht ein; Hemmung nach Abs 11. Dauer und Beginn wie beim Antrag nach Abs 7.
+@key 20001598/p32/abs2 -/
+def vertragAufstiegRechtzeitigBgld (vorfall kenntnis klage : Datum) (hemmung : Wertung) : Option Wertung :=
+  beamtenRechtzeitigBgld .aufstieg vorfall kenntnis klage hemmung
+
+example : vertragAufstiegRechtzeitigBgld ⟨2026, 10, 5⟩ ⟨2026, 10, 5⟩ ⟨2027, 4, 5⟩ .nein = some .ja := by decide +kernel
+example : vertragAufstiegRechtzeitigBgld ⟨2026, 10, 5⟩ ⟨2026, 10, 5⟩ ⟨2027, 4, 6⟩ .nein = some .nein := by decide +kernel
+example : vertragAufstiegRechtzeitigBgld ⟨2026, 9, 30⟩ ⟨2026, 10, 5⟩ ⟨2026, 11, 5⟩ .nein = none := by decide
+
 /-! ## Entgeltauskunft (§ 14) und Entgeltbericht (§ 15) -/
 
-/-- § 14 Abs 2: Auskunft „innerhalb einer angemessenen Frist und auf jeden Fall innerhalb von zwei Monaten ab dem Tag, an dem der
+/-- @key 20001598/p14/abs2/satz1
+@key 20001598/p14/abs2/satz4
+§ 14 Abs 2: Auskunft „innerhalb einer angemessenen Frist und auf jeden Fall innerhalb von zwei Monaten ab dem Tag, an dem der
 Antrag gestellt wird“; eine Klarstellung „binnen angemessener Frist, längstens binnen zwei Monaten“. Dieselbe Grenze für beide. -/
 def auskunftRechtzeitigBgld (verlangt antwort : Datum) (angemessen : Wertung) : Option Wertung :=
   if !Datum.le geltungsbeginn verlangt then none
@@ -241,7 +315,10 @@ inductive Bericht where
   | nichtGenannt
   deriving DecidableEq, Repr
 
-/-- § 15 Abs 2 und 3, § 67 Abs 9. Land: jedes Kalenderjahr, erstmals 2026. 150 bis 249: 2026, 2029, 2032 …; 100 bis 149: 2030,
+/-- @key 20001598/p15/abs2/satz1
+@key 20001598/p15/abs3
+@key 20001598/p67/abs9
+§ 15 Abs 2 und 3, § 67 Abs 9. Land: jedes Kalenderjahr, erstmals 2026. 150 bis 249: 2026, 2029, 2032 …; 100 bis 149: 2030,
 2033 …; unter 100 frei. Gemeinden ab 250: erstmals 2026 (§ 67 Abs 9 Z 1), für spätere Jahre nennt § 15 Abs 3 sie nicht. -/
 def berichtPflichtBgld (t : Traeger) (jahr : Nat) : Bericht :=
   if jahr < 2026 then .keiner
@@ -264,11 +341,32 @@ example : berichtPflichtBgld (.gemeinde 150) 2026 = .faellig ⟨2027, 6, 7⟩ �
 example : berichtPflichtBgld (.gemeinde 250) 2026 = .faellig ⟨2027, 6, 7⟩ ∧
     berichtPflichtBgld (.gemeinde 250) 2027 = .nichtGenannt := by decide
 
+/-- § 15 Abs 5: Zusätzliche Klarstellungen und Einzelheiten zu den Angaben des Berichts (Abs 1 Z 7) sind binnen vier Wochen
+schriftlich zu beantworten. `none`: Verlangen vor dem 1. 10. 2026.
+@key 20001598/p15/abs5/satz2 -/
+def berichtKlarstellungRechtzeitigBgld (verlangt antwort : Datum) : Option Wertung :=
+  if !Datum.le geltungsbeginn verlangt then none
+  else some (rechtzeitigMitOderOhneVerschiebung (Datum.plusTage verlangt 28) antwort)
+
+example : berichtKlarstellungRechtzeitigBgld ⟨2027, 1, 11⟩ ⟨2027, 2, 8⟩ = some .ja := by decide +kernel
+example : berichtKlarstellungRechtzeitigBgld ⟨2027, 1, 11⟩ ⟨2027, 2, 9⟩ = some .nein := by decide +kernel
+example : berichtKlarstellungRechtzeitigBgld ⟨2026, 9, 30⟩ ⟨2026, 10, 1⟩ = none := by decide
+
 /-- § 15 Abs 6: Ungerechtfertigte geschlechtsspezifische Entgeltunterschiede sind binnen sechs Monaten nach Berichterstellung zu
-beheben. -/
+beheben.
+@key 20001598/p15/abs6 -/
 def abhilfePflichtBgld (unterschiede gerechtfertigt : Wertung) : Wertung :=
   Wertung.und unterschiede (Wertung.nicht gerechtfertigt)
 
 example : abhilfePflichtBgld .ja .nein = .ja ∧ abhilfePflichtBgld .ja .ja = .nein := by decide
+
+/-! ## Ränder -/
+
+example : antragOhneHemmungBgld (.belaestigung none) ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ ⟨2030, 1, 4⟩ = .ja := by decide +kernel
+example : antragOhneHemmungBgld (.belaestigung (some ⟨2027, 6, 1⟩)) ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ ⟨2030, 6, 3⟩ = .offen := by
+  decide +kernel
+example : berichtKlarstellungRechtzeitigBgld geltungsbeginn geltungsbeginn = some .ja := by decide +kernel
+example : antragOhneHemmungBgld (.belaestigung (some ⟨2027, 1, 4⟩)) ⟨2027, 1, 4⟩ ⟨2027, 3, 1⟩ ⟨2030, 3, 1⟩ = .offen := by
+  decide +kernel
 
 end AustrianLawLean.BgldGlBG

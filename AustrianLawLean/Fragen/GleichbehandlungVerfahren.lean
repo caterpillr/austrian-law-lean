@@ -16,36 +16,37 @@ namespace AustrianLawLean.Fragen.GleichbehandlungVerfahren
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.LandesWebzugang
 
 /-- **Frage:** Sie sind Vertragsbedienstete des Landes Tirol und wären ohne Diskriminierung aufgestiegen, was 500 Euro mehr im Monat gebracht hätte. Bekommen Sie mindestens drei Monatsdifferenzen ersetzt?
-    **Antwort:** Ja, mindestens 1.500 Euro. Dazu kommt eine Entschädigung für die erlittene persönliche Beeinträchtigung (§ 16 Tir. GlBG). -/
+    **Antwort:** Ja, mindestens 1.500 Euro, dazu eine Entschädigung für die persönliche Beeinträchtigung. Klagen Sie bei Gericht binnen sechs Monaten; die Frist läuft ab Ablauf des Tages, an dem Sie von der Ablehnung erfahren haben. Ein Schlichtungs- oder Kommissionsverfahren hemmt sie. Danach ist der Anspruch in der Regel verfristet (§§ 16 und 23 Abs 3 und 11 Tir. GlBG). -/
 theorem frage_tirol_aufstieg :
     AustrianLawLean.TirGlBG.aufstiegErsatzTir .waereAufgestiegen 450000 400000 =
-      some (.mindestens 150000) := by
-  decide
+      some (.mindestens 150000) ∧
+    AustrianLawLean.TirGlBG.vertragAufstiegRechtzeitigTir ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨2027, 3, 1⟩ .nein = some .ja := by
+  decide +kernel
 
 /-- **Frage:** Sie haben sich in Kärnten um eine höhere Planstelle beworben, wurden diskriminiert, aber jemand anderes war besser geeignet; die Differenz wären 500 Euro im Monat. Ist Ihr Ersatz auf drei Monate begrenzt?
-    **Antwort:** Nein. In Kärnten sind drei Monatsdifferenzen, also 1.500 Euro, das Mindeste und nicht das Höchste (§ 22 Abs 2 Z 2 und § 23 Abs 2 Z 2 K-LGlBG 2022). -/
+    **Antwort:** Nein, 1.500 Euro (drei Monatsdifferenzen) sind das Mindeste. Die Frist ist sechs Monate ab Ablauf des Tages, an dem Sie von der Ablehnung erfahren haben: Vertragsbedienstete klagen bei Gericht, Beamtinnen und Beamte stellen den Antrag bei der Dienstbehörde. Danach ist es zu spät, außer ein Verfahren bei der Kommission hat die Frist gehemmt; bringen Sie den Antrag rechtzeitig ein (§ 22 Abs 2 Z 2, § 23 Abs 2 Z 2, § 32 Abs 2 Z 1 und § 33 K-LGlBG 2022). -/
 theorem frage_kaernten_aufstieg :
     AustrianLawLean.KtnLGlBG.aufstiegErsatzKtn .bessereEignungAnderer 450000 400000 = some (.mindestens 150000) := by
   decide
 
 /-- **Frage:** Sie sind Beamtin im Land Kärnten, und die Belästigung durch einen Kollegen hat am 2. März 2026 aufgehört. Können Sie im April 2027 noch Ansprüche geltend machen, ohne dass vorher ein Antrag auf ein Gutachten der Gleichbehandlungskommission gestellt wurde und die Kommission nicht von sich aus tätig war?
-    **Antwort:** Nein. Die Frist ist ein Jahr ab dem Ende der Belästigung (§ 34 K-LGlBG 2022). -/
+    **Antwort:** Nicht nach dem Kärntner Landes-Gleichbehandlungsgesetz 2022. Dafür gilt ein Jahr ab dem Ende der Belästigung (§ 34 K-LGlBG 2022), außer ein Verfahren hat die Frist gehemmt. Lassen Sie prüfen, ob andere Ansprüche offen sind, etwa nach dem ABGB gegen den Kollegen. -/
 theorem frage_kaernten_belaestigung :
     AustrianLawLean.KtnLGlBG.beamtenRechtzeitigKtn .belaestigung ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2027, 4, 1⟩ .nein =
       some .nein := by
   decide +kernel
 
 /-- **Frage:** Sie sind Beamter im Burgenland, die Belästigung hat im November 2026 aufgehört. Sind zwei Jahre später noch Ansprüche möglich?
-    **Antwort:** Ja. Die Frist ist drei Jahre ab dem Ende der Belästigung (§ 32 Abs 9 Bgld. GADG). -/
+    **Antwort:** Ja, drei Jahre ab dem Ende der Belästigung (§ 32 Abs 9 Bgld. GADG). Ansprüche gegen das Land beantragen Sie bei der Dienstbehörde, Ansprüche gegen die belästigende Person klagen Sie bei Gericht ein, jeweils vor Fristablauf. -/
 theorem frage_burgenland_belaestigung :
     AustrianLawLean.BgldGlBG.beamtenRechtzeitigBgld .belaestigung ⟨2026, 11, 2⟩ ⟨2026, 11, 2⟩ ⟨2028, 11, 2⟩ .nein =
       some .ja := by
   decide +kernel
 
 /-- **Frage:** Sie arbeiten im Burgenland und wurden belästigt, haben davon aber erst drei Monate später erfahren. Können Sie drei Jahre und einen Monat nach der Belästigung noch die Gleichbehandlungskommission anrufen, wenn kein Verfahren die Frist gehemmt hat?
-    **Antwort:** Das ist offen. Das Gesetz sagt „binnen drei Jahren“, aber nicht, ob ab der Belästigung oder ab der Kenntnis (§ 50 Abs 4 Bgld. GADG). -/
+    **Antwort:** Das ist offen: Das Gesetz sagt „binnen drei Jahren“, aber nicht, ab wann. Stellen Sie den Antrag so bald wie möglich. Weist die Kommission ihn zurück, lassen Sie prüfen, ob andere Wege offen sind (§ 50 Abs 4 Bgld. GADG). -/
 theorem frage_burgenland_kommission :
-    AustrianLawLean.BgldGlBG.antragKommissionBgld .belaestigung ⟨2026, 10, 5⟩ ⟨2027, 1, 5⟩ ⟨2029, 11, 5⟩ .nein =
+    AustrianLawLean.BgldGlBG.antragKommissionBgld (.belaestigung (some ⟨2026, 10, 5⟩)) ⟨2026, 10, 5⟩ ⟨2027, 1, 5⟩ ⟨2029, 11, 5⟩ .nein =
       some .offen := by
   decide +kernel
 

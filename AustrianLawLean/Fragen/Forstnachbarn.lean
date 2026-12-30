@@ -19,7 +19,7 @@ open AustrianLawLean.ForstG.Teilung
 /-- **Frage:** Ich will in Österreich 30 Meter von meiner Grundgrenze Bäume fällen, und dahinter liegt gleich der Wald meiner Nachbarin, dem dann offenbar Windwurf droht. Darf ich das? **Antwort:** Nein, so nah an der Grenze müssen Sie solche Fällungen unterlassen, solange keine Ausnahme greift, etwa eine wegen Forstschädlingen behördlich angeordnete Fällung oder ein sehr alter Nachbarbestand bei rechtzeitiger Ankündigung (§ 14 Abs 2 und 5 ForstG). -/
 theorem frage_deckungsschutz : faellungUnterlassen beispiel = some .ja := by decide +kernel
 
-/-- **Frage:** Meine Fichten in Österreich sind 50 Jahre alt und alle gleich alt. Sind sie noch hiebsunreif? **Antwort:** Nein, für Fichten gilt seit 17. November 2023 die Grenze von 50 Jahren (ohne abweichende Grenze im Landesrecht; wie sich eine solche zur Fichtengrenze verhält, lässt das Modell offen). Andere Verbote, etwa beim Kahlschlag, und eine nötige Fällungsbewilligung bleiben (§ 80 Abs 3 und 3a ForstG). -/
+/-- **Frage:** Meine Fichten in Österreich sind 50 Jahre alt und alle gleich alt. Sind sie noch hiebsunreif? **Antwort:** Nein, für Fichten gilt seit 17. November 2023 die Grenze von 50 Jahren. Ob daneben eine abweichende Grenze im Landesrecht für Fichten gilt, ist offen. Andere Verbote, etwa beim Kahlschlag, und eine nötige Fällungsbewilligung bleiben (§ 80 Abs 3 und 3a ForstG). -/
 theorem frage_fichte :
     altersgrenzeJahre ⟨2026, 12, 30⟩ .fichte none = some 50 ∧ hiebsunreif 50 ⟨true, 50, false⟩ = false := by decide +kernel
 

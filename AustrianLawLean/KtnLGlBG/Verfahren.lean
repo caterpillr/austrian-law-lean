@@ -58,11 +58,30 @@ Keine bekannt.
 * Die Länge der Hemmung; § 35 Abs 2 rechnet nur die Frist nach einer Zustellung.
 -/
 
--- Modultabelle: §§ 22, 23, 33 Abs 3, 34, 35 Abs 2, 56 K-LGlBG 2022 | `aufstiegErsatzKtn`, `antragKommissionKtn`, `beamtenRechtzeitigKtn`, `fristNachZustellung`
+-- Modultabelle: §§ 22, 23, 32 Abs 2 Z 1, 33 Abs 3, 34, 35 Abs 2, 56 K-LGlBG 2022 | `aufstiegErsatzKtn`, `antragKommissionKtn`, `beamtenRechtzeitigKtn`, `fristNachZustellung`
 
 namespace AustrianLawLean.KtnLGlBG
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Fristende
+
+/-!
+@nicht-modelliert 20000387/p22@LKT40015895/abs1: Tatbestand und Umfang des Ersatzes, Eingabe `Aufstiegsfall`.
+@nicht-modelliert 20000387/p23@LKT40015896/abs1: Tatbestand und Umfang des Ersatzes, Eingabe `Aufstiegsfall`.
+@nicht-modelliert 20000387/p32@LKT40015905/abs1: welche Ansprüche vor Gericht gehören.
+@nicht-modelliert 20000387/p32@LKT40015905/abs2/satz1: Einleitungssatz der Fristen.
+@nicht-modelliert 20000387/p32@LKT40015905/abs2/z2: Anfechtung und Feststellungsklage (14 Tage), Dauer in `KtnLGlBG.fristFuer`.
+@nicht-modelliert 20000387/p32@LKT40015905/abs2/z3: übrige Ansprüche aus der Kündigung und Belästigung (sechs Monate, ein Jahr), Dauer in `KtnLGlBG.fristFuer`.
+@nicht-modelliert 20000387/p32@LKT40015905/abs2/z4: Verjährung nach § 1486 oder § 1489 ABGB.
+@nicht-modelliert 20000387/p32@LKT40015905/abs3: Verjährung bei § 28 in Verbindung mit § 14, nicht modelliert.
+@nicht-modelliert 20000387/p33@LKT40015906/abs1: welche Ansprüche bei der Dienstbehörde geltend zu machen sind.
+@nicht-modelliert 20000387/p33@LKT40015906/abs2: zuständige Dienstbehörde.
+@nicht-modelliert 20000387/p56@LKT40019521/abs1: Gegenstände des Gutachtens.
+@nicht-modelliert 20000387/p56@LKT40019521/abs2: Antragsberechtigte.
+@nicht-modelliert 20000387/p56@LKT40019521/abs3: Zustimmung bei Anträgen für eine einzelne Person, nicht modelliert.
+@nicht-modelliert 20000387/p56@LKT40019521/abs5: Benachrichtigung binnen zwei Wochen, Behördenfrist ohne Folge für Antragstellende.
+@nicht-modelliert 20000387/p56@LKT40019521/abs8: entfallen.
+@nicht-modelliert 20000387/p56@LKT40019521/abs9: Vorschlag und Aufforderung der Kommission.
+-/
 
 /-! ## Beruflicher Aufstieg (§§ 22 und 23) -/
 
@@ -83,7 +102,9 @@ inductive Aufstiegsersatz where
   deriving DecidableEq, Repr
 
 /-- § 22 Abs 2 und § 23 Abs 2 in Cent: die Differenz zum Entgelt oder Bezug nach dem Aufstieg für zwölf beziehungsweise drei
-Monate, je als Untergrenze. `none`: der erreichbare Betrag liegt unter dem tatsächlichen. -/
+Monate, je als Untergrenze. `none`: der erreichbare Betrag liegt unter dem tatsächlichen.
+@key 20000387/p22@LKT40015895/abs2
+@key 20000387/p23@LKT40015896/abs2 -/
 def aufstiegErsatzKtn (fall : Aufstiegsfall) (erreichbar tatsaechlich : Nat) : Option Aufstiegsersatz :=
   if erreichbar < tatsaechlich then none
   else some (match fall with
@@ -110,17 +131,23 @@ example : ∃ n, aufstiegErsatzKtn .bessereEignungAnderer 500000 420000 = some (
 
 /-! ## Gutachten der Kommission (§ 56) -/
 
-/-- § 56 Abs 4: Der Antrag ist „binnen einem Jahr ab Kenntnis“ zulässig. `none`: Vorfall vor dem 1. 1. 2022 oder Kenntnis vor
-dem Vorfall. Für den Antrag nennt das Gesetz keine Hemmung. -/
-def antragKommissionKtn (vorfall kenntnis antrag : Datum) : Option Wertung :=
+/-- § 56 Abs 4: Der Antrag ist „binnen einem Jahr ab Kenntnis“ zulässig. `dauertAn`: Die behauptete Diskriminierung (etwa eine
+Belästigung) dauert an; ob das Jahr dann mit der ersten Kenntnis beginnt, sagt der Text nicht, darum nach dem Fristende `offen`.
+`none`: Vorfall vor dem 1. 1. 2022 oder Kenntnis vor dem Vorfall. Für den Antrag nennt das Gesetz keine Hemmung. `nein`
+betrifft nur den Antrag an die Kommission; andere Ansprüche (etwa nach dem ABGB) prüft das Modul nicht.
+@key 20000387/p56@LKT40019521/abs4 -/
+def antragKommissionKtn (dauertAn : Bool) (vorfall kenntnis antrag : Datum) : Option Wertung :=
   if !Datum.le geltungsbeginn vorfall || !Datum.le vorfall kenntnis then none
-  else some (Wertung.ofBool (Datum.le antrag (fristendeAvg33 (Datum.plusJahre kenntnis 1))))
+  else some (if Datum.le antrag (fristendeAvg33 (Datum.plusJahre kenntnis 1)) then .ja
+    else if dauertAn then .offen else .nein)
 
-example : antragKommissionKtn ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ = some .ja := by decide +kernel
-example : antragKommissionKtn ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ = some .nein := by decide +kernel
+example : antragKommissionKtn false ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ = some .ja := by decide +kernel
+example : antragKommissionKtn false ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ = some .nein := by decide +kernel
+example : antragKommissionKtn true ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2027, 3, 3⟩ = some .offen := by decide +kernel
+example : antragKommissionKtn true ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ = some .ja := by decide +kernel
 /-- Kenntnis am 2. 1. 2026: ein Jahr endet am Samstag, 2. 1. 2027; der Montag darauf ist rechtzeitig. -/
-example : antragKommissionKtn ⟨2026, 1, 2⟩ ⟨2026, 1, 2⟩ ⟨2027, 1, 4⟩ = some .ja := by decide +kernel
-example : antragKommissionKtn ⟨2021, 12, 31⟩ ⟨2022, 1, 3⟩ ⟨2022, 6, 1⟩ = none := by decide
+example : antragKommissionKtn false ⟨2026, 1, 2⟩ ⟨2026, 1, 2⟩ ⟨2027, 1, 4⟩ = some .ja := by decide +kernel
+example : antragKommissionKtn false ⟨2021, 12, 31⟩ ⟨2022, 1, 3⟩ ⟨2022, 6, 1⟩ = none := by decide
 
 /-- § 56 Abs 6 und 7: letzter Tag für das Gutachten. Verlängert wird nur, wenn Umfang oder Komplexität die sechs Monate
 ausschließen (`erstreckt`); dann bis zu einem Jahr. Die Frist zählt ab Einlangen des Antrags. -/
@@ -130,7 +157,9 @@ def gutachtenEndeKtn (einlangen : Datum) (erstreckt : Bool) : Datum :=
 /-- Ist das Gutachten am Tag `erstattet` rechtzeitig? Es ist „ohne unnötigen Aufschub“ (`ohneAufschub`), jedenfalls aber
 innerhalb von sechs Monaten zu erstatten; darüber bis zu einem Jahr nur, wenn die Gründe für die Erstreckung (`umfang`)
 vorliegen. Hat die Verständigung vor Ablauf der sechs Monate gefehlt, sagt das Gesetz nicht, ob die Erstreckung trotzdem wirkt:
-`offen`. -/
+`offen`.
+@key 20000387/p56@LKT40019521/abs6
+@key 20000387/p56@LKT40019521/abs7 -/
 def gutachtenRechtzeitigKtn (einlangen erstattet : Datum) (ohneAufschub umfang verstaendigtVorAblauf : Wertung) : Wertung :=
   let frist :=
     match rechtzeitigMitOderOhneVerschiebung (gutachtenEndeKtn einlangen false) erstattet with
@@ -163,7 +192,8 @@ inductive Gemeinderatsbericht where
   deriving DecidableEq, Repr
 
 /-- § 56 Abs 10 am Tag `heute`. `befolgt`: **innerhalb der zwei Monate** nachgekommen. Die zwei Monate zählen ab dem Tag des
-Vorschlags (Lesart, der Text nennt den Beginn nicht). -/
+Vorschlags (Lesart, der Text nennt den Beginn nicht).
+@key 20000387/p56@LKT40019521/abs10 -/
 def gemeinderatsberichtKtn (gemeindeOrgan : Bool) (vorschlag heute : Datum) (befolgt : Wertung) : Gemeinderatsbericht :=
   if !gemeindeOrgan then .nichtGeregelt
   else match befolgt with
@@ -203,7 +233,13 @@ def beamtenEndeKtn : BeamtenAnspruch → Datum → Option Datum
   | .arbeitsbedingungen, _ => none
   | .belaestigung, beginn => some (Datum.plusJahre beginn 1)
 
-/-- `hemmung`: Ist ein Antrag auf ein Gutachten gestellt oder wird die Kommission von Amts wegen tätig (§ 35 Abs 1)? Steht das
+/-- `beginn` ist bei der Belästigung (§ 34) ihr Ende; dauert sie an, der Tag des Antrags. `nein` betrifft nur die Ansprüche
+nach diesem Gesetz; andere Ansprüche prüft das Modul nicht.
+@key 20000387/p33@LKT40015906/abs3
+@key 20000387/p34@LKT40015907/abs1
+@key 20000387/p34@LKT40015907/abs2
+@key 20000387/p35@LKT40015908/abs1
+`hemmung`: Ist ein Antrag auf ein Gutachten gestellt oder wird die Kommission von Amts wegen tätig (§ 35 Abs 1)? Steht das
 nicht fest auf `nein`, bleibt ein Antrag nach Fristende offen. Bei der Verjährung nach ABGB `ja`, solange drei Jahre ab dem
 Vorfall laufen, danach `offen`. `none` auch, wenn die Frist einen Beginn hat und `beginn` vor dem Vorfall liegt (unmögliche Eingabe). -/
 def beamtenRechtzeitigKtn (a : BeamtenAnspruch) (vorfall beginn antrag : Datum) (hemmung : Wertung) : Option Wertung :=
@@ -230,6 +266,16 @@ example : beamtenRechtzeitigKtn .kuendigungSonstige ⟨2027, 2, 1⟩ ⟨2027, 2,
 example : beamtenRechtzeitigKtn .arbeitsbedingungen ⟨2027, 2, 1⟩ ⟨2027, 2, 1⟩ ⟨2035, 1, 1⟩ .nein = some .offen := by decide
 example : beamtenRechtzeitigKtn .belaestigung ⟨2021, 12, 31⟩ ⟨2021, 12, 31⟩ ⟨2022, 1, 3⟩ .nein = none := by decide
 
+/-- § 32 Abs 2 Z 1: Vertraglich Bedienstete klagen den Ersatz für den nicht erreichten Aufstieg (§ 22) binnen sechs Monaten
+ab Ablauf des Tages der Kenntnis bei Gericht ein; Hemmung nach § 35 Abs 1. Dauer und Beginn wie beim Antrag der Beamtin.
+@key 20000387/p32@LKT40015905/abs2/z1 -/
+def vertragAufstiegRechtzeitigKtn (vorfall kenntnis klage : Datum) (hemmung : Wertung) : Option Wertung :=
+  beamtenRechtzeitigKtn .aufstieg vorfall kenntnis klage hemmung
+
+example : vertragAufstiegRechtzeitigKtn ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 9, 2⟩ .nein = some .ja := by decide +kernel
+example : vertragAufstiegRechtzeitigKtn ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ .nein = some .nein := by decide +kernel
+example : vertragAufstiegRechtzeitigKtn ⟨2021, 12, 31⟩ ⟨2022, 1, 3⟩ ⟨2022, 3, 1⟩ .nein = none := by decide
+
 /-! ## Die Frist nach der Zustellung (§ 35 Abs 2) -/
 
 /-- § 35 Abs 2: letzter rechnerischer Tag, nachdem eine Zustellung die Hemmung beendet hat. `ende` ist das ursprüngliche Fristende
@@ -238,7 +284,8 @@ Dauer. Der Rest der Frist läuft weiter (Lesart: in Tagen gezählt, `ende − he
 bei einer kürzeren ursprünglichen Frist diese in voller Dauer (Lesart zu „nur diese Frist“; die Gegenlesart, dass nur der Rest
 bleibt, ergäbe im Beispiel mit 14 Tagen den 6. 3. statt des 15. 3. 2027). `none`: nicht gerechnet, weil die Hemmung vor dem
 1. 1. 2022 oder nach dem rechnerischen Fristende begann (auch wenn dieses auf einem freien Tag liegt) oder die Zustellung vor
-ihrem Beginn liegt, ebenso wenn die Hemmung schon vor dem Fristbeginn lief (etwa Antrag während der Belästigung). -/
+ihrem Beginn liegt, ebenso wenn die Hemmung schon vor dem Fristbeginn lief (etwa Antrag während der Belästigung).
+@key 20000387/p35@LKT40015908/abs2 -/
 def fristNachZustellung (dauer : Frist) (beginn ende hemmungAb zustellung : Datum) : Option Datum :=
   if !Datum.le beginn hemmungAb || !Datum.le geltungsbeginn hemmungAb || !Datum.le hemmungAb ende || !Datum.le hemmungAb zustellung then none
   else
@@ -259,5 +306,10 @@ example : fristNachZustellung (.monate 12) ⟨2026, 3, 2⟩ ⟨2027, 3, 2⟩ ⟨
 example : fristNachZustellung (.monate 6) ⟨2026, 3, 2⟩ ⟨2026, 9, 2⟩ ⟨2026, 9, 3⟩ ⟨2027, 3, 1⟩ = none := by decide
 /-- Gutachten schon während der Belästigung beantragt (Fristbeginn erst am 2. 3. 2027): nicht gerechnet. -/
 example : fristNachZustellung (.monate 12) ⟨2027, 3, 2⟩ ⟨2028, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2027, 1, 1⟩ = none := by decide
+
+/-! ## Ränder -/
+
+example : antragKommissionKtn false geltungsbeginn geltungsbeginn geltungsbeginn = some .ja := by decide +kernel
+example : antragKommissionKtn false ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ ⟨2027, 4, 1⟩ = some .ja := by decide +kernel
 
 end AustrianLawLean.KtnLGlBG

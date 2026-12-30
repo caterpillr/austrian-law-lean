@@ -140,6 +140,7 @@ def anzeigeRechtzeitig (faellung anzeige : Datum) : Wertung :=
 
 /-- § 14 Abs 5 lit a ForstG: Der nachbarliche Wald ist 30 Jahre über der Obergrenze der Hiebsunreife, und die Fällungsabsicht
     wurde rechtzeitig angezeigt. `none`: Altersgrenze nicht modelliert.
+    @key 10010371/p14/abs5/satz1
     @key 10010371/p14/abs5/lita -/
 def ausnahmeLitA (stichtag : Datum) (art : Baumart) (landesgrenze : Option Nat) (nachbarAlter : Nat) (angezeigt : Option Datum) :
     Option Wertung :=

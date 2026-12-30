@@ -1,6 +1,9 @@
 {
   "land": "Vorarlberg",
   "gesetzesnummer": "20000280",
+  "indizes": [
+    "27 Stiftungs- und Fondswesen"
+  ],
   "normen": [
     {
       "kurz": "VbgSFG",

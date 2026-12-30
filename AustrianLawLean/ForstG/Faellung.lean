@@ -74,7 +74,7 @@ Gelesen wurden nicht alle Treffer, sondern die neueren Rechtssätze zu §§ 80 u
 * VwGH 2012/05/0073 (`ECLI:AT:VWGH:2015:2012050073.X06`): Die Ausnahme nach § 81 Abs 1 lit b schließt nicht aus, dass ein
   Trassenaufhieb zugleich eine Rodung ist.
 
-Keine der gelesenen Entscheidungen beantwortet die Lesarten 1 bis 5.
+Keine der gelesenen Entscheidungen beantwortet die Lesarten 1 bis 6.
 
 ## Lesarten
 
@@ -90,9 +90,12 @@ Keine der gelesenen Entscheidungen beantwortet die Lesarten 1 bis 5.
    den nächsten Werktag, weil bis dahin gefällt werden muss). Am Jahrestag der Rechtskraft gilt die Bewilligung noch.
 4. **Meldefrist rückwärts** (§ 86 Abs 2): Ist der siebente Tag vor dem Beginn frei, ist eine Meldung zwischen dem vorangehenden
    Werktag und diesem Tag offen.
-5. **Pflegeeingriff bei Landesgrenze** (§ 80 Abs 2 lit a): Die „Hälfte des in den Abs. 3 und 4 angegebenen Alters“ wird von
-   der im Land geltenden Obergrenze genommen, weil § 95 Abs 1 lit a die Obergrenze des Abs 3 selbst verschiebt (bei 80 Jahren:
-   bis 40 Jahre). Gegenlesart: die Hälfte der 60 Jahre.
+5. **Pflegeeingriff bei Landesgrenze** (§ 80 Abs 2 lit a): Die „Hälfte des in den Abs. 3 und 4 angegebenen Alters“ kann die im
+   Land geltende Obergrenze meinen (§ 95 Abs 1 lit a verschiebt die Grenze des Abs 3; bei 80 Jahren: bis 40 Jahre) oder die
+   Zahl im Bundesgesetz (bis 30 Jahre). Weichen die Lesarten im Ergebnis ab, ist es offen (`ueberPfleglich`).
+6. **Anschlussflächen** (§ 85 Abs 1 lit b): Ob die nicht gesichert verjüngte Fläche zur „danach entstehenden gesamten
+   unbestockten Fläche“ zählt, sagt der Text nicht. Erreicht erst die Summe aus Hiebsfläche, Kahlflächen und ungesicherter
+   Verjüngung das halbe Hektar, ist die Bewilligungspflicht offen (`litB`).
 
 ## Nicht modelliert
 
@@ -125,6 +128,10 @@ inductive Baumart where
   | raschwuechsig
   deriving DecidableEq, Repr
 
+/-- Die im Bundesgesetz selbst genannte Obergrenze: 50 Jahre für die Fichte seit dem 17. November 2023 (Abs 3a), sonst 60. -/
+def gesetzesgrenze (stichtag : Datum) (art : Baumart) : Nat :=
+  if art == .fichte && Datum.le ⟨2023, 11, 17⟩ stichtag then 50 else 60
+
 /-- § 80 Abs 3, 3a, 4 und § 95 Abs 1 lit a ForstG: die Obergrenze der Hiebsunreife in Jahren. `landesgrenze` ist eine durch
     Landesgesetz herab- oder hinaufgesetzte Grenze (§ 95 Abs 1 lit a: 50 bis 80 Jahre). `none`: nicht modelliert (raschwüchsige
     Art, Stichtag vor dem 1. Juni 2002, Grenze außerhalb von 50 bis 80, oder Fichte zusammen mit einer Landesgrenze seit dem
@@ -140,7 +147,7 @@ def altersgrenzeJahre (stichtag : Datum) (art : Baumart) (landesgrenze : Option 
   match art, landesgrenze with
   | .raschwuechsig, _ => none
   | _, some g => if fichte2023 || g < 50 || 80 < g then none else some g
-  | _, none => some (if fichte2023 then 50 else 60)
+  | _, none => some (gesetzesgrenze stichtag art)
 
 /-- Der Altersaufbau des Bestandes (§ 80 Abs 3 lit a und b). `alter` ist bei ungleichaltrigen Beständen das Durchschnittsalter. -/
 structure Bestand where
@@ -150,7 +157,8 @@ structure Bestand where
   mehrAlsHaelfteDarunter : Bool
   deriving DecidableEq, Repr
 
-/-- § 80 Abs 3 ForstG mit der Grenze `g`: hiebsunreif. -/
+/-- § 80 Abs 3 ForstG mit der Grenze `g`: hiebsunreif.
+    @key 10010371/p80/abs3/satz1 -/
 def hiebsunreif (g : Nat) (b : Bestand) : Bool :=
   if b.gleichaltrig then decide (b.alter < g) else decide (b.alter < g) && b.mehrAlsHaelfteDarunter
 
@@ -162,19 +170,27 @@ inductive Hieb where
   | einzelstammentnahme (restProzent : Nat)
   deriving DecidableEq, Repr
 
-/-- § 80 Abs 2 ForstG: Ein Kahlhieb oder eine Einzelstammentnahme unter sechs Zehnteln Überschirmung geht über das pflegliche
-    Ausmaß hinaus, außer bei einem Pflegeeingriff (`pflege`), wenn das Alter die Hälfte der Grenze `g` nicht überschreitet und
-    binnen fünf Jahren wieder mehr als sechs Zehntel zu erwarten sind (`erholung`).
-    @key 10010371/p80/abs2/satz1
-    @key 10010371/p80/abs2/lita
-    @key 10010371/p80/abs2/litb -/
-def ueberPfleglich (g alter : Nat) (hieb : Hieb) (pflege erholung : Wertung) : Wertung :=
+/-- § 80 Abs 2 ForstG bei der Obergrenze `g`: Pflegeeingriff nur, wenn das Alter die Hälfte davon nicht überschreitet. -/
+def ueberPfleglichBei (g alter : Nat) (hieb : Hieb) (pflege erholung : Wertung) : Wertung :=
   match hieb with
   | .kahlhieb => .ja
   | .einzelstammentnahme r =>
     if 60 ≤ r then .nein
     else if 2 * alter ≤ g then Wertung.nicht (Wertung.und pflege erholung)
     else .ja
+
+/-- § 80 Abs 2 ForstG: Ein Kahlhieb oder eine Einzelstammentnahme unter sechs Zehnteln Überschirmung geht über das pflegliche
+    Ausmaß hinaus, außer bei einem Pflegeeingriff (`pflege`), wenn das Alter die Hälfte der in Abs 3 und 4 angegebenen Grenze
+    nicht überschreitet und binnen fünf Jahren wieder mehr als sechs Zehntel zu erwarten sind (`erholung`). `g` ist die im
+    Land geltende Grenze, `gesetz` die im Bundesgesetz genannte; weichen die beiden Lesarten (Lesart 5) ab, ist das Ergebnis
+    offen.
+    @key 10010371/p80/abs2/satz1
+    @key 10010371/p80/abs2/satz2
+    @key 10010371/p80/abs2/lita
+    @key 10010371/p80/abs2/litb -/
+def ueberPfleglich (g gesetz alter : Nat) (hieb : Hieb) (pflege erholung : Wertung) : Wertung :=
+  let a := ueberPfleglichBei g alter hieb pflege erholung
+  if a = ueberPfleglichBei gesetz alter hieb pflege erholung then a else .offen
 
 /-- Die Tatbestände des § 80 Abs 6 (keine Geltung des Verbots). -/
 structure Ausnahmen80 where
@@ -193,6 +209,7 @@ structure Ausnahmen80 where
 def keineAusnahme : Ausnahmen80 := ⟨false, false, false, false, none, false⟩
 
 /-- § 80 Abs 6 ForstG.
+    @key 10010371/p80/abs6/satz1
     @key 10010371/p80/abs6/lita
     @key 10010371/p80/abs6/litb
     @key 10010371/p80/abs6/litc
@@ -213,7 +230,7 @@ def verbotenNach80 (stichtag : Datum) (hochwald : Bool) (art : Baumart) (landesg
   if !hochwald || ausgenommenNach80Abs6 stichtag a || ausnahmeBewilligt then some .nein else
   match altersgrenzeJahre stichtag art landesgrenze with
   | none => none
-  | some g => some (if hiebsunreif g b then ueberPfleglich g b.alter hieb pflege erholung else .nein)
+  | some g => some (if hiebsunreif g b then ueberPfleglich g (gesetzesgrenze stichtag art) b.alter hieb pflege erholung else .nein)
 
 /-! ## Ausnahmebewilligung (§ 81 Abs 1, 2, 7 und 8) -/
 
@@ -252,7 +269,9 @@ def ausWertung : Wertung → Ausnahme81
   | .offen => .offen
 
 /-- § 81 Abs 1, 2, 5 Satz 2, 7 und 8 ForstG. `schutz` ist Schutzwald, Bannwald oder Bewuchs in der Kampfzone (dort sind lit c, d und Abs 2
-    ausgeschlossen); `foerderprojekt`: Abs 7. `none`: Antrag vor dem 1. Juni 2002 (ältere Fassung).
+    ausgeschlossen); `foerderprojekt`: Abs 7 (nur für Fälle nach lit c; ist offen, ob ein solcher vorliegt, ist das Ergebnis
+    offen). `none`: Antrag vor dem 1. Juni 2002 (ältere Fassung).
+    @key 10010371/p81/abs1/satz1
     @key 10010371/p81/abs1/lita
     @key 10010371/p81/abs1/litb
     @key 10010371/p81/abs1/litc
@@ -272,7 +291,12 @@ def ausnahme81 (stichtag : Datum) (schutz foerderprojekt : Bool) (g : Grund81) :
   | .leitungsanlage e => ausWertung e
   | .missverhaeltnis v m =>
     if schutz then .nicht
-    else if foerderprojekt && decide (v = .ja) then .nichtErforderlich else ausWertung (Wertung.und v m)
+    else if foerderprojekt then
+      match v with
+      | .ja => .nichtErforderlich
+      | .offen => .offen
+      | .nein => .nicht
+    else ausWertung (Wertung.und v m)
   | .zuwachssteigerung d k => if schutz then .nicht else ausWertung (Wertung.und d k)
   | .notlage v =>
     if schutz then .nicht else
@@ -307,7 +331,8 @@ structure Hiebsflaeche where
 
 /-- § 85 Abs 2 ForstG: Der Hieb ist ein Kahlhieb oder ihm gleichzuhalten (Überschirmung unter fünf Zehnteln). Gesicherte
     Verjüngungen auf Teilflächen sind in `restProzent` als voll überschirmt einzurechnen.
-    @key 10010371/p85/abs2/satz1 -/
+    @key 10010371/p85/abs2/satz1
+    @nicht-modelliert 10010371/p85/abs2/satz2: Die gesicherten Verjüngungen sind in `restProzent` einzurechnen (Eingabe). -/
 def kahlhiebGleich : Hieb → Bool
   | .kahlhieb => true
   | .einzelstammentnahme r => decide (r < 50)
@@ -317,12 +342,16 @@ def kahlhiebGleich : Hieb → Bool
     @key 10010371/p85/abs1/lita -/
 def litA (h : Hiebsflaeche) : Bool := decide (5000 ≤ h.flaecheM2)
 
-/-- § 85 Abs 1 lit b: Anschluss an Kahlflächen oder ungesicherte Verjüngungen und dadurch ein halbes Hektar oder mehr.
-    Lesart: Kahlflächen und ungesicherte Verjüngungen werden je für sich zur Fällfläche gezählt, nicht zusammen.
+/-- § 85 Abs 1 lit b: Anschluss an Kahlflächen oder ungesicherte Verjüngungen und dadurch ein halbes Hektar oder mehr. Sicher
+    ist es, wenn die Hiebsfläche mit den Kahlflächen („die danach entstehende gesamte unbestockte Fläche“) oder mit der
+    ungesicherten Verjüngung allein 5 000 m² erreicht. Erreicht erst die Summe aller drei Flächen 5 000 m², ist offen, ob die
+    ungesicherte Verjüngung zur unbestockten Fläche zählt (Lesart 6).
     @key 10010371/p85/abs1/litb -/
-def litB (h : Hiebsflaeche) : Bool :=
-  (decide (0 < h.angrenzendKahlM2) || decide (0 < h.angrenzendUngesichertM2)) &&
-    (decide (5000 ≤ h.flaecheM2 + h.angrenzendKahlM2) || decide (5000 ≤ h.flaecheM2 + h.angrenzendUngesichertM2))
+def litB (h : Hiebsflaeche) : Wertung :=
+  if !(decide (0 < h.angrenzendKahlM2) || decide (0 < h.angrenzendUngesichertM2)) then .nein
+  else if decide (5000 ≤ h.flaecheM2 + h.angrenzendKahlM2) || decide (5000 ≤ h.flaecheM2 + h.angrenzendUngesichertM2) then .ja
+  else if decide (5000 ≤ h.flaecheM2 + h.angrenzendKahlM2 + h.angrenzendUngesichertM2) then .offen
+  else .nein
 
 /-- § 85 Abs 1 ForstG samt den vorbehaltenen Sonderregeln: Braucht die Fällung eine Bewilligung? `ueberwacht`: Der Wald steht
     durch Bescheid unter besonderer Überwachung (lit c). `sonderregel`: Eine andere Vorschrift verlangt eine Bewilligung (§ 22
@@ -336,16 +365,19 @@ def bewilligungspflichtig (stichtag : Datum) (grund : Freigrund) (ueberwacht : B
   if Datum.lt stichtag ⟨2002, 6, 1⟩ then none
   else
     let nach85 : Wertung :=
-      if grund = .keiner then Wertung.ofBool (ueberwacht || (kahlhiebGleich hieb && (litA h || litB h)))
+      if grund = .keiner then
+        Wertung.oder (Wertung.ofBool ueberwacht)
+          (Wertung.und (Wertung.ofBool (kahlhiebGleich hieb)) (Wertung.oder (Wertung.ofBool (litA h)) (litB h)))
       else if ueberwacht then .offen else .nein
     some (Wertung.oder nach85 sonderregel)
 
 /-- § 85 Abs 3 ForstG: Zählt ein rechtskräftiges Straferkenntnis noch? Es darf nicht länger als fünf Jahre vor dem Beginn der
     beabsichtigten Fällung liegen.
-    @key 10010371/p85/abs3/lita
-    @key 10010371/p85/abs3/litb
-    @key 10010371/p85/abs3/litc
-    @nicht-modelliert 10010371/p85/abs3/s1: Katalog der Übertretungen, hier Eingabe `straferkenntnis`. -/
+    @key 10010371/p85/abs3/s1
+    @nicht-modelliert 10010371/p85/abs3/satz1: Katalog der Übertretungen (lit a bis c), in der Eingabe `straferkenntnis`.
+    @nicht-modelliert 10010371/p85/abs3/lita: Katalog, Eingabe.
+    @nicht-modelliert 10010371/p85/abs3/litb: Katalog, Eingabe.
+    @nicht-modelliert 10010371/p85/abs3/litc: Katalog, Eingabe. -/
 def uebertretungBeachtlich (straferkenntnis beginnFaellung : Datum) : Bool :=
   Datum.le beginnFaellung (Datum.plusJahre straferkenntnis 5)
 
@@ -446,10 +478,28 @@ theorem reif_nicht_verboten (s : Datum) (hw : Bool) (art : Baumart) (l : Option 
 /-- Sechs Zehntel oder mehr verbleibende Überschirmung sind nie über dem pfleglichen Ausmaß; bei 59 Prozent in einem älteren
     Bestand (mehr als die Hälfte der Grenze) immer. -/
 theorem pfleglich_grenze (g alter : Nat) (p e : Wertung) :
-    ueberPfleglich g alter (.einzelstammentnahme 60) p e = .nein ∧
-    (g < 2 * alter → ueberPfleglich g alter (.einzelstammentnahme 59) p e = .ja) := by
-  refine ⟨by simp [ueberPfleglich], fun h => ?_⟩
-  simp [ueberPfleglich, show ¬ 2 * alter ≤ g by omega]
+    ueberPfleglich g g alter (.einzelstammentnahme 60) p e = .nein ∧
+    (g < 2 * alter → ueberPfleglich g g alter (.einzelstammentnahme 59) p e = .ja) := by
+  refine ⟨by simp [ueberPfleglich, ueberPfleglichBei], fun h => ?_⟩
+  simp [ueberPfleglich, ueberPfleglichBei, show ¬ 2 * alter ≤ g by omega]
+
+/-- Gilt im Land eine Grenze von 80 Jahren, ist für einen 35 Jahre alten Bestand offen, ob ein Pflegeeingriff über das
+    pflegliche Ausmaß hinausgeht; bei 30 Jahren nicht, bei 41 Jahren schon (Lesart 5). -/
+theorem pfleglich_landesgrenze_offen :
+    ueberPfleglich 80 60 35 (.einzelstammentnahme 40) .ja .ja = .offen ∧
+    ueberPfleglich 80 60 30 (.einzelstammentnahme 40) .ja .ja = .nein ∧
+    ueberPfleglich 80 60 41 (.einzelstammentnahme 40) .ja .ja = .ja ∧
+    ueberPfleglich 50 60 28 (.einzelstammentnahme 40) .ja .ja = .offen ∧
+    gesetzesgrenze ⟨2023, 11, 17⟩ .fichte = 50 ∧ gesetzesgrenze ⟨2023, 11, 16⟩ .fichte = 60 ∧
+    gesetzesgrenze ⟨2026, 1, 1⟩ .andereNichtRaschwuechsig = 60 := by decide +kernel
+
+/-- § 81 Abs 7: Im Förderungsprojekt ist offen, ob eine Bewilligung nötig ist, solange offen ist, ob das Missverhältnis
+    besteht. -/
+theorem foerderprojekt_missverhaeltnis :
+    ausnahme81 ⟨2026, 12, 30⟩ false true (.missverhaeltnis .ja .nein) = some .nichtErforderlich ∧
+    ausnahme81 ⟨2026, 12, 30⟩ false true (.missverhaeltnis .offen .nein) = some .offen ∧
+    ausnahme81 ⟨2026, 12, 30⟩ false true (.missverhaeltnis .nein .ja) = some .nicht ∧
+    ausnahme81 ⟨2026, 12, 30⟩ false false (.missverhaeltnis .offen .nein) = some .nicht := by decide +kernel
 
 /-- Ein Aufhieb bis 10 m Breite ist vom Verbot ausgenommen, ein breiterer braucht die Bewilligung nach § 81 Abs 1 lit a. -/
 theorem aufhieb_zehn_meter :
@@ -472,7 +522,11 @@ theorem halbes_hektar :
     bewilligungspflichtig ⟨2026, 12, 30⟩ .keiner false .ja .kahlhieb ⟨4999, 0, 0⟩ = some .ja ∧
     bewilligungspflichtig ⟨2026, 12, 30⟩ .keiner false .offen .kahlhieb ⟨4999, 0, 0⟩ = some .offen ∧
     bewilligungspflichtig ⟨2026, 12, 30⟩ .keiner false .nein .kahlhieb ⟨3000, 2000, 0⟩ = some .ja ∧
-    bewilligungspflichtig ⟨2026, 12, 30⟩ .keiner false .nein .kahlhieb ⟨3000, 1999, 1999⟩ = some .nein ∧
+    bewilligungspflichtig ⟨2026, 12, 30⟩ .keiner false .nein .kahlhieb ⟨3000, 1999, 1999⟩ = some .offen ∧
+    bewilligungspflichtig ⟨2026, 12, 30⟩ .keiner false .nein .kahlhieb ⟨3000, 999, 1000⟩ = some .nein ∧
+    bewilligungspflichtig ⟨2026, 12, 30⟩ .keiner false .nein .kahlhieb ⟨3000, 1000, 1000⟩ = some .offen ∧
+    bewilligungspflichtig ⟨2026, 12, 30⟩ .keiner false .nein .kahlhieb ⟨3000, 0, 2000⟩ = some .ja ∧
+    bewilligungspflichtig ⟨2026, 12, 30⟩ .keiner false .nein (.einzelstammentnahme 50) ⟨3000, 1999, 1999⟩ = some .nein ∧
     bewilligungspflichtig ⟨2026, 12, 30⟩ .keiner false .nein (.einzelstammentnahme 50) ⟨9000, 0, 0⟩ = some .nein ∧
     bewilligungspflichtig ⟨2002, 5, 31⟩ .keiner false .nein .kahlhieb ⟨9000, 0, 0⟩ = none := by decide +kernel
 
@@ -521,5 +575,13 @@ theorem melde_und_ueberwachung :
     meldepflichtig .raeumung 5000 = true ∧ meldepflichtig .raeumung 4999 = false ∧ meldepflichtig .bringungsrecht 9000 = false ∧
     uebertretungBeachtlich ⟨2021, 6, 1⟩ ⟨2026, 6, 1⟩ = true ∧ uebertretungBeachtlich ⟨2021, 6, 1⟩ ⟨2026, 6, 2⟩ = false := by
   decide +kernel
+
+/-! ## Ränder -/
+
+example : ueberPfleglichBei 60 20 (.einzelstammentnahme 40) .ja .nein = .ja := by decide
+example : ausnahme81 ⟨2027, 1, 1⟩ false false (.zuwachssteigerung .ja .nein) = some .nicht := by decide
+example : ausnahme81 ⟨2027, 1, 1⟩ false false (.notlage .ja) = some .ermessen ∧
+    ausnahme81 ⟨2027, 1, 1⟩ false false (.notlage .nein) = some .nicht := by decide
+example : litB ⟨4999, 1, 0⟩ = .ja ∧ litB ⟨4999, 0, 1⟩ = .ja ∧ litB ⟨6000, 0, 0⟩ = .nein := by decide
 
 end AustrianLawLean.ForstG.Faellung

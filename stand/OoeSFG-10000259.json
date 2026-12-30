@@ -1,6 +1,9 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "10000259",
+  "indizes": [
+    "24 Stiftungs- und Fondswesen"
+  ],
   "normen": [
     {
       "kurz": "OoeSFG",

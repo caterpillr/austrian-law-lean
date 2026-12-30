@@ -47,8 +47,9 @@ Funktionen ohne Datum des Vorfalls prüfen den Geltungsbeginn nicht; sie gelten 
 ## Rechtsprechung
 
 Die Normsuche des VwGH zum Vorgängergesetz (Tiroler Landes-Gleichbehandlungsgesetz 2005, außer Kraft seit 1. 6. 2026, § 88 Abs 2)
-ergab am 30. 12. 2026 sechs Rechtssätze zu drei Geschäftszahlen; ihre Paragraphenangaben meinen dieses Gesetz. Fünf sind gelesen;
-keiner geht für die hier modellierten Regeln über den Gesetzestext hinaus, darum folgt daraus kein eigener Satz.
+ergab sechs Rechtssätze zu drei Geschäftszahlen; ihre Paragraphenangaben meinen dieses Gesetz. Bestätigt sind am 30. 12. 2026 die
+unten genannten Fundstellen und ihre Normangaben (Suche nach den Geschäftszahlen); ihr Inhalt ist nicht nachgelesen, darum
+folgt daraus kein eigener Satz.
 
 * VwGH 15. 9. 2025, Ra 2024/12/0055 (ECLI:AT:VWGH:2025:RA2024120055.L01), und VwGH 14. 5. 2025, Ra 2024/12/0082
   (ECLI:AT:VWGH:2025:RA2024120082.L04): Der Ersatz nach § 17 Abs 2 lit a setzt voraus, dass die Beamtin oder der Beamte bei
@@ -66,17 +67,74 @@ Keine bekannt.
 ## Nicht modelliert
 
 * Die Länge der Hemmung nach § 23 Abs 11: Ist sie nicht ausgeschlossen, bleibt ein Antrag nach Fristende `offen`.
+* Andauernde Belästigung: Ob die drei Jahre des § 42 Abs 2 mit dem ersten oder dem letzten Tag beginnen, sagt der Text nicht;
+  nach dem ersten Fristende ist das Ergebnis offen.
 * Die Dienstrechtsgesetze, auf die § 42 Abs 1 lit e und § 46 Abs 1 verweisen; das Verfahren der Kommission (§§ 39 bis 41, 43);
   die Vertrauenspersonen (§ 47, § 88 Abs 6); die statistischen Erhebungen (§ 11e); der Bericht nach § 11c Abs 1 lit a bis g.
 * Ob eine Auskunft vollständig und richtig ist (§ 11b Abs 2) und ob Entgeltunterschiede gerechtfertigt sind (§ 11c Abs 5):
   Wertungen.
 -/
 
--- Modultabelle: §§ 11b, 11c, 16, 17, 23 Abs 6 bis 9, 42, 46, 56 lit c und d, 88 Abs 4 Tir. GlBG | `aufstiegErsatzTir`, `antragKommissionTir`, `beamtenRechtzeitigTir`, `berichtPflichtTir`
+-- Modultabelle: §§ 11b, 11c, 16, 17, 23 Abs 3 und 6 bis 9, 42, 46, 56 lit c und d, 88 Abs 4 Tir. GlBG | `aufstiegErsatzTir`, `antragKommissionTir`, `beamtenRechtzeitigTir`, `berichtPflichtTir`
 
 namespace AustrianLawLean.TirGlBG
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Fristende
+
+/-!
+@nicht-modelliert 20001057/p11b@LTI40056159/abs1: Gegenstand der Auskunft und Weg über die Vertretung; keine Frist.
+@nicht-modelliert 20001057/p11b@LTI40056159/abs2/satz2: barrierefreie Form, keine Rechtsfolge im Modell.
+@nicht-modelliert 20001057/p11b@LTI40056159/abs3: jährliche Information durch den Dienstgeber, ohne Frist und Folge.
+@nicht-modelliert 20001057/p11b@LTI40056159/abs4: Bescheid bei Verweigerung, Verfahren.
+@nicht-modelliert 20001057/p11b@LTI40056159/abs5: Verbot, die Offenlegung des eigenen Entgelts zu hindern; keine Frist oder Zahl.
+@nicht-modelliert 20001057/p11c@LTI40056160/abs1: Inhalt des Berichts (Kennzahlen).
+@nicht-modelliert 20001057/p11c@LTI40056160/abs2/satz2: Stellungnahme der Vertretungen vor Fertigstellung, ohne Frist.
+@nicht-modelliert 20001057/p11c@LTI40056160/abs3: Weitergabe der Angaben nach lit g, ohne Frist.
+@nicht-modelliert 20001057/p11c@LTI40056160/abs4/satz1: Wer Klarstellungen verlangen darf; Frist in Satz 2.
+@nicht-modelliert 20001057/p16@LTI40054466/abs1: Tatbestand und Umfang des Ersatzes (Vermögen und Beeinträchtigung), Eingabe `Aufstiegsfall`.
+@nicht-modelliert 20001057/p16@LTI40054466/abs2/satz1: Einleitungssatz der Höhe, in `aufstiegErsatzTir`.
+@nicht-modelliert 20001057/p17@LTI40054467/abs1: Tatbestand und Umfang des Ersatzes, Eingabe `Aufstiegsfall`.
+@nicht-modelliert 20001057/p17@LTI40054467/abs2/satz1: Einleitungssatz der Höhe, in `aufstiegErsatzTir`.
+@nicht-modelliert 20001057/p23@LTI40056127/abs1: Frist der Bewerberinnen (sechs Monate), Dauer in `TirGlBG.fristFuer`, Fristende nicht gerechnet.
+@nicht-modelliert 20001057/p23@LTI40056127/abs2: Verjährung der Ansprüche nach §§ 13 bis 15 und 18, Dauer in `TirGlBG.fristFuer`.
+@nicht-modelliert 20001057/p23@LTI40056127/abs4: Kündigung Vertragsbediensteter (14 Tage, sechs Monate), Dauer in `TirGlBG.fristFuer`, Fristende nicht gerechnet.
+@nicht-modelliert 20001057/p23@LTI40056127/abs5: Belästigung Vertragsbediensteter (drei Jahre), Dauer in `TirGlBG.fristFuer`, Fristende nicht gerechnet.
+@nicht-modelliert 20001057/p23@LTI40056127/abs10: Zuständigkeit der Dienstbehörde (DVG).
+@nicht-modelliert 20001057/p42@LTI40056137/abs1/satz1: Wer den Antrag stellen darf und worüber die Kommission befindet; Gegenstände als Eingabe.
+@nicht-modelliert 20001057/p42@LTI40056137/abs1/lita: Gegenstand, Eingabe `Gegenstand.gebot`.
+@nicht-modelliert 20001057/p42@LTI40056137/abs1/litc: Gegenstand, Eingabe `Gegenstand.gebot`.
+@nicht-modelliert 20001057/p42@LTI40056137/abs1/litd: Gegenstand, Eingabe `Gegenstand.gebot`.
+@nicht-modelliert 20001057/p42@LTI40056137/abs1/lite: Gegenstand, Eingabe `Gegenstand.elternPflege`.
+@nicht-modelliert 20001057/p42@LTI40056137/abs4: Vorschlag und Aufforderung der Kommission, Verfahren ohne Frist.
+@nicht-modelliert 20001057/p42@LTI40056137/abs5/satz2: Recht der Kommission zur Disziplinaranzeige, Ermessen.
+@nicht-modelliert 20001057/p46@LTI40056141/abs2: Namhaftmachung durch den Dienstgeber, ohne Frist.
+@nicht-modelliert 20001057/p46@LTI40056141/abs3: Gutachtensantrag nach § 42 nach gescheiterter Schlichtung, ohne eigene Frist.
+@nicht-modelliert 20001057/p46@LTI40056141/abs4: weiteres Gespräch nach dem Gutachten, Kann-Vorschrift.
+@nicht-modelliert 20001057/p46@LTI40056141/abs6: Gehör im Verfahren.
+@nicht-modelliert 20001057/p56@LTI40056147/t1: Sinngemäße Anwendung für Gemeinden; die Bezeichnungen treten an die Stelle der Landesbezeichnungen.
+@nicht-modelliert 20001057/p56@LTI40056147/lita: Ausnahme der §§ 1, 45 Abs 10 und 52, hier nicht berührt.
+@nicht-modelliert 20001057/p56@LTI40056147/litb: Entgeltentwicklung nach § 11a, nicht modelliert (Gemeinden unter 50).
+@nicht-modelliert 20001057/p56@LTI40056147/lite: Frauenförderungsprogramm (mehr als 20 Bedienstete), nicht modelliert.
+@nicht-modelliert 20001057/p56@LTI40056147/litf: Zusammensetzung der Kommissionen für Gemeinden.
+@nicht-modelliert 20001057/p56@LTI40056147/litg: Beschlussfähigkeit (drei Mitglieder) der Kommission Innsbruck.
+@nicht-modelliert 20001057/p56@LTI40056147/lith: Kanzleigeschäfte.
+@nicht-modelliert 20001057/p56@LTI40056147/liti: Zuständigkeit nach Dienstrecht.
+@nicht-modelliert 20001057/p56@LTI40056147/litj: Zuständigkeit nach Dienstrecht.
+@nicht-modelliert 20001057/p56@LTI40056147/litk: Verweis für lit e des § 42 auf Gemeindedienstrecht.
+@nicht-modelliert 20001057/p56@LTI40056147/litl: Verweis auf Gemeindedienstrecht.
+@nicht-modelliert 20001057/p56@LTI40056147/litm: Ersetzung des § 44.
+@nicht-modelliert 20001057/p56@LTI40056147/litn: Aufgaben der Beauftragten in Innsbruck durch Verordnung.
+@nicht-modelliert 20001057/p56@LTI40056147/lito: Verweis auf Gemeindedienstrecht.
+@nicht-modelliert 20001057/p56@LTI40056147/litp: Verweis für das Schlichtungsverfahren; die Fristen des § 46 gelten sinngemäß.
+@nicht-modelliert 20001057/p56@LTI40056147/litq: Vertrauenspersonen (vier Wochen Vorschlagsfrist der Dienstnehmervertretung), nicht modelliert.
+@nicht-modelliert 20001057/p56@LTI40056147/litr: Aufgaben der Vertrauenspersonen.
+@nicht-modelliert 20001057/p56@LTI40056147/lits: Unvereinbarkeit der Beauftragten.
+@nicht-modelliert 20001057/p88@LTI40056157/abs1: Inkrafttreten, `geltungsbeginn` des Moduls `TirGlBG.Entschaedigung`.
+@nicht-modelliert 20001057/p88@LTI40056157/abs2: Außerkrafttreten der Vorgängergesetze.
+@nicht-modelliert 20001057/p88@LTI40056157/abs3: Funktionsträger bleiben im Amt.
+@nicht-modelliert 20001057/p88@LTI40056157/abs5: statistische Erhebungen (31. März 2028), § 11e nicht modelliert.
+@nicht-modelliert 20001057/p88@LTI40056157/abs6: Bestellung der Vertrauenspersonen (1. Juli 2027).
+-/
 
 /-! ## Beruflicher Aufstieg (§§ 16 und 17) -/
 
@@ -92,7 +150,9 @@ inductive Aufstiegsfall where
 
 /-- § 16 Abs 2 (vertraglich Bedienstete) und § 17 Abs 2 (Beamtinnen und Beamte) in Cent: die Differenz zwischen dem Monatsentgelt
 oder -bezug nach dem Aufstieg (`erreichbar`) und dem tatsächlichen, mal drei. `none`, wenn der erreichbare Betrag unter dem
-tatsächlichen liegt (dann gibt es keine Differenz, die das Gesetz meint). -/
+tatsächlichen liegt (dann gibt es keine Differenz, die das Gesetz meint).
+@key 20001057/p16@LTI40054466/abs2
+@key 20001057/p17@LTI40054467/abs2 -/
 def aufstiegErsatzTir (fall : Aufstiegsfall) (erreichbar tatsaechlich : Nat) : Option Ersatz :=
   if erreichbar < tatsaechlich then none
   else some (match fall with
@@ -120,31 +180,48 @@ example : ∃ n, aufstiegErsatzTir .waereAufgestiegen 500000 420000 = some (.min
 
 /-- Womit sich der Antrag befasst (§ 42 Abs 1). -/
 inductive Gegenstand where
-  /-- lit b: Belästigung (§§ 9, 10, 34). -/
-  | belaestigung
+  /-- lit b: Belästigung (§§ 9, 10, 34). `ende`: der letzte Tag der Belästigung; `none`: sie dauert noch an. -/
+  | belaestigung (ende : Option Datum)
   /-- lit a, c, d: Gleichbehandlungs-, Frauenförderungs- oder Behindertenförderungsgebot. -/
   | gebot
   /-- lit e: Diskriminierungsverbot für Eltern und pflegende Angehörige (seit 12. 11. 2026). -/
   | elternPflege
   deriving DecidableEq, Repr
 
-/-- § 42 Abs 2: letzter rechnerischer Tag. `beginn` ist bei Belästigung der Tag der behaupteten Belästigung, sonst der Tag der
-Kenntnis. -/
+/-- § 42 Abs 2: letzter rechnerischer Tag. `beginn` ist bei Belästigung der (erste) Tag der behaupteten Belästigung, sonst der
+Tag der Kenntnis. -/
 def antragKommissionEndeTir (g : Gegenstand) (beginn : Datum) : Datum :=
   match g with
-  | .belaestigung => Datum.plusJahre beginn 3
+  | .belaestigung _ => Datum.plusJahre beginn 3
   | _ => Datum.plusMonate beginn 6
 
+/-- Die Antwort für die Belästigung: `ja`, solange drei Jahre ab dem ersten Tag laufen; danach offen, ob die Frist mit dem
+Ende der Belästigung beginnt (dann `nein` erst drei Jahre nach dem Ende; bei andauernder Belästigung nie `nein`). -/
+def belaestigungRechtzeitigTir (vorfall : Datum) (ende : Option Datum) (antrag : Datum) : Wertung :=
+  if Datum.le antrag (fristendeAvg33 (Datum.plusJahre vorfall 3)) then .ja
+  else match ende with
+    | some e => if Datum.le antrag (fristendeAvg33 (Datum.plusJahre e 3)) then .offen else .nein
+    | none => .offen
+
 /-- § 42 Abs 2 und Abs 3: Ist der Antrag am Tag `antrag` zulässig, was die Frist betrifft? `vorfall` ist der Tag der behaupteten
-Verletzung; `beginn` der Tag, ab dem die Frist läuft. `none`: Vorfall vor dem Geltungsbeginn, bei lit e vor dem 12. 11. 2026, oder
-die Kenntnis liegt vor dem Vorfall (unmögliche Eingabe), oder bei Belästigung ist `beginn` nicht der Tag der Belästigung. -/
+Verletzung (bei Belästigung ihr erster Tag); `beginn` der Tag, ab dem die Frist läuft. `none`: Vorfall vor dem Geltungsbeginn,
+bei lit e vor dem 12. 11. 2026, die Kenntnis oder das Ende der Belästigung liegt vor dem Vorfall (unmögliche Eingabe), oder bei
+Belästigung ist `beginn` nicht der Tag der Belästigung. `nein` betrifft nur den Antrag an die Kommission; andere Ansprüche
+(etwa nach dem ABGB gegen die belästigende Person) prüft das Modul nicht.
+@key 20001057/p42@LTI40056137/abs1/litb
+@key 20001057/p42@LTI40056137/abs2 -/
 def antragKommissionTir (g : Gegenstand) (vorfall beginn antrag : Datum) : Option Wertung :=
   if !Datum.le geltungsbeginn vorfall || (g == .elternPflege && !Datum.le pflichtverletzungBeginn vorfall)
-      || !Datum.le vorfall beginn || (g == .belaestigung && beginn != vorfall) then none
-  else some (Wertung.ofBool (Datum.le antrag (fristendeAvg33 (antragKommissionEndeTir g beginn))))
+      || !Datum.le vorfall beginn then none
+  else match g with
+    | .belaestigung ende =>
+      if beginn != vorfall || (match ende with | some e => !Datum.le vorfall e | none => false) then none
+      else some (belaestigungRechtzeitigTir vorfall ende antrag)
+    | _ => some (Wertung.ofBool (Datum.le antrag (fristendeAvg33 (antragKommissionEndeTir g beginn))))
 
 /-- § 42 Abs 3: Ein Antrag der oder des Gleichbehandlungsbeauftragten für eine einzelne Person braucht deren nachweisliche
-Zustimmung; bei einer Personengruppe nicht. -/
+Zustimmung; bei einer Personengruppe nicht.
+@key 20001057/p42@LTI40056137/abs3 -/
 def zustimmungNoetigTir (vomBeauftragten einzelperson : Bool) : Bool :=
   vomBeauftragten && einzelperson
 
@@ -157,22 +234,33 @@ example : antragKommissionTir .gebot ⟨2026, 7, 2⟩ ⟨2026, 7, 2⟩ ⟨2027, 
 /-- Sechs Monate ab Kenntnis am 24. 6. 2027 enden am 24. Dezember; nach § 33 Abs 2 AVG zählt noch Montag, 27. 12. 2027. -/
 example : antragKommissionTir .gebot ⟨2027, 6, 24⟩ ⟨2027, 6, 24⟩ ⟨2027, 12, 27⟩ = some .ja := by decide +kernel
 example : antragKommissionTir .gebot ⟨2027, 6, 24⟩ ⟨2027, 6, 24⟩ ⟨2027, 12, 28⟩ = some .nein := by decide +kernel
-/-- Belästigung: drei Jahre ab der Belästigung. -/
-example : antragKommissionTir .belaestigung ⟨2026, 7, 2⟩ ⟨2026, 7, 2⟩ ⟨2029, 7, 2⟩ = some .ja := by decide +kernel
-example : antragKommissionTir .belaestigung ⟨2026, 7, 2⟩ ⟨2026, 7, 2⟩ ⟨2029, 7, 3⟩ = some .nein := by decide +kernel
+/-- Belästigung an einem Tag: drei Jahre ab diesem Tag. -/
+example : antragKommissionTir (.belaestigung (some ⟨2026, 7, 2⟩)) ⟨2026, 7, 2⟩ ⟨2026, 7, 2⟩ ⟨2029, 7, 2⟩ = some .ja := by
+  decide +kernel
+example : antragKommissionTir (.belaestigung (some ⟨2026, 7, 2⟩)) ⟨2026, 7, 2⟩ ⟨2026, 7, 2⟩ ⟨2029, 7, 3⟩ = some .nein := by
+  decide +kernel
+/-- Bis Juli 2027 oder noch andauernd: nach dem Juli 2029 offen, ob schon die Frist ab dem ersten Tag abgelaufen ist. -/
+example : antragKommissionTir (.belaestigung (some ⟨2027, 7, 2⟩)) ⟨2026, 7, 2⟩ ⟨2026, 7, 2⟩ ⟨2030, 7, 2⟩ = some .offen := by
+  decide +kernel
+example : antragKommissionTir (.belaestigung (some ⟨2027, 7, 2⟩)) ⟨2026, 7, 2⟩ ⟨2026, 7, 2⟩ ⟨2030, 7, 3⟩ = some .nein := by
+  decide +kernel
+example : antragKommissionTir (.belaestigung none) ⟨2026, 7, 2⟩ ⟨2026, 7, 2⟩ ⟨2035, 1, 1⟩ = some .offen := by
+  decide +kernel
+example : antragKommissionTir (.belaestigung (some ⟨2026, 7, 1⟩)) ⟨2026, 7, 2⟩ ⟨2026, 7, 2⟩ ⟨2026, 8, 1⟩ = none := by decide
 /-- lit e gibt es erst für Vorfälle ab dem 12. 11. 2026. -/
 example : antragKommissionTir .elternPflege ⟨2026, 11, 11⟩ ⟨2026, 11, 11⟩ ⟨2026, 12, 1⟩ = none := by decide
 example : antragKommissionTir .elternPflege ⟨2026, 11, 12⟩ ⟨2026, 11, 12⟩ ⟨2026, 12, 1⟩ = some .ja := by decide +kernel
 /-- Belästigung mit einem anderen Fristbeginn als dem Tag der Belästigung, oder Beamtenfrist mit Beginn vor dem Vorfall: kein
 Ergebnis. -/
-example : antragKommissionTir .belaestigung ⟨2026, 7, 2⟩ ⟨2026, 8, 1⟩ ⟨2026, 9, 1⟩ = none := by decide
+example : antragKommissionTir (.belaestigung none) ⟨2026, 7, 2⟩ ⟨2026, 8, 1⟩ ⟨2026, 9, 1⟩ = none := by decide
 /-- Vor dem 1. 6. 2026 und bei Kenntnis vor dem Vorfall: kein Ergebnis. -/
 example : antragKommissionTir .gebot ⟨2026, 5, 31⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ = none := by decide
 example : antragKommissionTir .gebot ⟨2026, 7, 2⟩ ⟨2026, 7, 1⟩ ⟨2026, 8, 1⟩ = none := by decide
 
 /-- § 42 Abs 5: Die Mitteilung zum Vorschlag der Kommission ist binnen angemessener Frist, „längstens jedoch binnen drei
 Monaten“, zu erstatten. `angemessen` wird nur innerhalb der drei Monate gebraucht; der Beginn ist der Zugang des Vorschlags
-(Lesart, der Text nennt ihn nicht). -/
+(Lesart, der Text nennt ihn nicht).
+@key 20001057/p42@LTI40056137/abs5/satz1 -/
 def mitteilungRechtzeitigTir (vorschlag mitteilung : Datum) (angemessen : Wertung) : Wertung :=
   Wertung.und (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate vorschlag 3) mitteilung) angemessen
 
@@ -182,7 +270,8 @@ example : mitteilungRechtzeitigTir ⟨2027, 1, 4⟩ ⟨2027, 3, 4⟩ .ja = .ja :
 
 /-! ## Schlichtungsverfahren (§ 46) -/
 
-/-- § 46 Abs 1: Das erste Schlichtungsgespräch ist binnen vier Wochen ab Antragstellung durchzuführen. -/
+/-- § 46 Abs 1: Das erste Schlichtungsgespräch ist binnen vier Wochen ab Antragstellung durchzuführen.
+@key 20001057/p46@LTI40056141/abs1 -/
 def erstesGespraechRechtzeitigTir (antrag gespraech : Datum) : Wertung :=
   rechtzeitigMitOderOhneVerschiebung (Datum.plusTage antrag 28) gespraech
 
@@ -196,7 +285,9 @@ inductive Schlichtung where
   | beendet (informationspflicht : Bool)
   deriving DecidableEq, Repr
 
-/-- `beendeteGespraeche` zählt die abgehaltenen Gespräche. `none` bei mehr als zwei (§ 46 Abs 5 lässt kein drittes zu). -/
+/-- `beendeteGespraeche` zählt die abgehaltenen Gespräche. `none` bei mehr als zwei (§ 46 Abs 5 lässt kein drittes zu).
+@key 20001057/p46@LTI40056141/abs5
+@key 20001057/p46@LTI40056141/abs7 -/
 def schlichtungTir (zurueckgezogen einigung : Bool) (beendeteGespraeche : Nat) : Option Schlichtung :=
   if 2 < beendeteGespraeche then none
   else if einigung then some (.beendet false)
@@ -232,10 +323,17 @@ def beamtenEndeTir : BeamtenAnspruch → Datum → Option Datum
   | .kuendigungProvisorisch, beginn => some (Datum.plusTage beginn 14)
   | .belaestigung, beginn => some (Datum.plusJahre beginn 3)
 
-/-- Ist der Antrag rechtzeitig? `vorfall` begrenzt die Geltung (ab 1. 6. 2026). `hemmung`: Wurde ein Schlichtungsverfahren oder
+/-- Ist der Antrag rechtzeitig? `beginn` ist bei der Belästigung ihr Ende; dauert sie an, der Tag des Antrags (die Frist läuft
+dann noch nicht). `nein` betrifft nur die Ansprüche nach diesem Gesetz; andere Ansprüche (etwa nach dem ABGB gegen die
+belästigende Person) prüft das Modul nicht. `vorfall` begrenzt die Geltung (ab 1. 6. 2026). `hemmung`: Wurde ein Schlichtungsverfahren oder
 eine Prüfung durch die Kommission beantragt (§ 23 Abs 11)? Steht das nicht fest auf `nein`, ist ein Antrag nach Fristende offen
 (die Länge der Hemmung wird nicht gerechnet). Beim Anspruch ohne genannten Beginn (Abs 6) `ja`, solange drei Jahre ab dem Vorfall laufen (früher kann die Frist nicht
-beginnen), danach `offen`. `none` auch, wenn die Frist einen Beginn hat und `beginn` vor dem Vorfall liegt (unmögliche Eingabe). -/
+beginnen), danach `offen`. `none` auch, wenn die Frist einen Beginn hat und `beginn` vor dem Vorfall liegt (unmögliche Eingabe).
+@key 20001057/p23@LTI40056127/abs6
+@key 20001057/p23@LTI40056127/abs7
+@key 20001057/p23@LTI40056127/abs8
+@key 20001057/p23@LTI40056127/abs9
+@key 20001057/p23@LTI40056127/abs11 -/
 def beamtenRechtzeitigTir (a : BeamtenAnspruch) (vorfall beginn antrag : Datum) (hemmung : Wertung) : Option Wertung :=
   if !Datum.le geltungsbeginn vorfall || ((beamtenEndeTir a beginn).isSome && !Datum.le vorfall beginn) then none
   else some (match beamtenEndeTir a beginn with
@@ -264,6 +362,18 @@ example : beamtenRechtzeitigTir .arbeitsbedingungen ⟨2027, 2, 1⟩ ⟨2027, 2,
 example : beamtenRechtzeitigTir .aufstieg ⟨2026, 9, 2⟩ ⟨2026, 9, 1⟩ ⟨2026, 9, 3⟩ .nein = none := by decide
 example : beamtenRechtzeitigTir .belaestigung ⟨2026, 5, 31⟩ ⟨2026, 5, 31⟩ ⟨2026, 7, 1⟩ .nein = none := by decide
 
+/-- § 23 Abs 3: Vertraglich Bedienstete klagen den Ersatz für den nicht erreichten Aufstieg binnen sechs Monaten ab Ablauf des
+Tages der Kenntnis von der Ablehnung bei Gericht ein. Dauer und Beginn sind dieselben wie beim Antrag nach Abs 7; die Hemmung
+nach Abs 11 wirkt ebenso. `none` wie beim Antrag der Beamtin.
+@key 20001057/p23@LTI40056127/abs3 -/
+def vertragAufstiegRechtzeitigTir (vorfall kenntnis klage : Datum) (hemmung : Wertung) : Option Wertung :=
+  beamtenRechtzeitigTir .aufstieg vorfall kenntnis klage hemmung
+
+example : vertragAufstiegRechtzeitigTir ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨2027, 3, 1⟩ .nein = some .ja := by decide +kernel
+example : vertragAufstiegRechtzeitigTir ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨2027, 3, 2⟩ .nein = some .nein := by decide +kernel
+example : vertragAufstiegRechtzeitigTir ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨2027, 3, 2⟩ .offen = some .offen := by decide +kernel
+example : vertragAufstiegRechtzeitigTir ⟨2026, 5, 31⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ .nein = none := by decide
+
 /-! ## Entgeltauskunft (§ 11b) und Entgeltbericht (§ 11c, § 56, § 88 Abs 4) -/
 
 /-- § 11b Abs 2: erste Auskunft binnen vier Wochen, die Klarstellung binnen 14 Tagen nach dem Verlangen. -/
@@ -278,7 +388,9 @@ def auskunftEndeTir (v : Verlangen) (verlangt : Datum) : Datum :=
   | .auskunft => Datum.plusTage verlangt 28
   | .klarstellung => Datum.plusTage verlangt 14
 
-/-- Ist die Antwort am Tag `antwort` rechtzeitig? `none`: Verlangen vor dem 12. 11. 2026. -/
+/-- Ist die Antwort am Tag `antwort` rechtzeitig? `none`: Verlangen vor dem 12. 11. 2026.
+@key 20001057/p11b@LTI40056159/abs2/satz1
+@key 20001057/p11b@LTI40056159/abs2/satz3 -/
 def auskunftRechtzeitigTir (v : Verlangen) (verlangt antwort : Datum) : Option Wertung :=
   if !Datum.le pflichtverletzungBeginn verlangt then none
   else some (rechtzeitigMitOderOhneVerschiebung (auskunftEndeTir v verlangt) antwort)
@@ -304,7 +416,11 @@ inductive Bericht where
 
 /-- § 11c Abs 2, § 56 lit c und d, § 88 Abs 4. Gemeinden ab 250 Bediensteten berichten jährlich (§ 56 Einleitung in Verbindung
 mit § 11c Abs 2), 150 bis 249 für 2026, 2029, 2032 und so weiter, 100 bis 149 für 2030, 2033 und so weiter; unter 100 nie. Die
-Zahl der Bediensteten ist eine Eingabe (das Gesetz nennt keinen Stichtag der Zählung). -/
+Zahl der Bediensteten ist eine Eingabe (das Gesetz nennt keinen Stichtag der Zählung).
+@key 20001057/p11c@LTI40056160/abs2/satz1
+@key 20001057/p56@LTI40056147/litc
+@key 20001057/p56@LTI40056147/litd
+@key 20001057/p88@LTI40056157/abs4 -/
 def berichtPflichtTir (t : Traeger) (jahr : Nat) : Bericht :=
   if jahr < 2026 then .keiner
   else match t with
@@ -335,8 +451,22 @@ theorem kein_bericht_unter_100_tirol (n jahr : Nat) (h : n < 100) : berichtPflic
 
 example : berichtPflichtTir (.gemeinde 40) 2040 = .keiner := kein_bericht_unter_100_tirol 40 2040 (by decide)
 
+/-- § 11c Abs 4: Klarstellungen zu den Angaben des Berichts (Abs 1 lit g) sind binnen vier Wochen ab dem Verlangen zu
+beantworten. `none`: Verlangen vor dem 12. 11. 2026 oder Gemeinde mit weniger als 100 Bediensteten (§ 56 lit d).
+@key 20001057/p11c@LTI40056160/abs4/satz2 -/
+def berichtKlarstellungRechtzeitigTir (t : Traeger) (verlangt antwort : Datum) : Option Wertung :=
+  if !Datum.le pflichtverletzungBeginn verlangt || (match t with | .gemeinde n => decide (n < 100) | .land => false) then none
+  else some (rechtzeitigMitOderOhneVerschiebung (Datum.plusTage verlangt 28) antwort)
+
+example : berichtKlarstellungRechtzeitigTir .land ⟨2027, 1, 11⟩ ⟨2027, 2, 8⟩ = some .ja := by decide +kernel
+example : berichtKlarstellungRechtzeitigTir .land ⟨2027, 1, 11⟩ ⟨2027, 2, 9⟩ = some .nein := by decide +kernel
+example : berichtKlarstellungRechtzeitigTir (.gemeinde 99) ⟨2027, 1, 11⟩ ⟨2027, 1, 12⟩ = none := by decide
+example : berichtKlarstellungRechtzeitigTir (.gemeinde 100) ⟨2027, 1, 11⟩ ⟨2027, 1, 12⟩ = some .ja := by decide +kernel
+example : berichtKlarstellungRechtzeitigTir .land ⟨2026, 11, 11⟩ ⟨2026, 11, 12⟩ = none := by decide
+
 /-- § 11c Abs 5: Ungerechtfertigte geschlechtsspezifische Entgeltunterschiede sind binnen sechs Monaten nach Berichtserstellung
-zu beheben. `ja` heißt: die Abhilfepflicht besteht. -/
+zu beheben. `ja` heißt: die Abhilfepflicht besteht.
+@key 20001057/p11c@LTI40056160/abs5 -/
 def abhilfePflichtTir (unterschiede gerechtfertigt : Wertung) : Wertung :=
   Wertung.und unterschiede (Wertung.nicht gerechtfertigt)
 
@@ -346,5 +476,10 @@ def abhilfeEndeTir (erstellt : Datum) : Datum := Datum.plusMonate erstellt 6
 example : abhilfePflichtTir .ja .nein = .ja ∧ abhilfePflichtTir .ja .ja = .nein ∧ abhilfePflichtTir .nein .offen = .nein := by
   decide
 example : abhilfeEndeTir ⟨2027, 5, 31⟩ = ⟨2027, 11, 30⟩ := by decide
+
+/-! ## Ränder -/
+
+example : antragKommissionTir .gebot geltungsbeginn geltungsbeginn geltungsbeginn = some .ja := by decide +kernel
+example : berichtKlarstellungRechtzeitigTir .land pflichtverletzungBeginn pflichtverletzungBeginn = some .ja := by decide +kernel
 
 end AustrianLawLean.TirGlBG

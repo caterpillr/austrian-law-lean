@@ -37,6 +37,21 @@ namespace AustrianLawLean.Grundlagen.LandesWebzugang
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung
 
+/-!
+@nicht-modelliert 20001057/p76@LTI40054526/abs1/satz1: Pflichtige Rechtsträger; die Anforderungen selbst nach Abs 2.
+@nicht-modelliert 20001057/p76@LTI40054526/abs2: Verordnung und Norm EN 301 549.
+@nicht-modelliert 20001057/p76@LTI40054526/abs3/satz1-2: Erklärung zur Barrierefreiheit, Mustererklärung.
+@nicht-modelliert 20001057/p76@LTI40054526/abs4: Überwachung und Bericht jedes dritte Jahr, Aufgabe der Beauftragten.
+@nicht-modelliert 20001057/p76@LTI40054526/abs5: Beschwerdestelle, Verfahren.
+@nicht-modelliert 20001598/p59/abs1/satz1: Pflichtige Rechtsträger.
+@nicht-modelliert 20001598/p59/abs2: Verordnung und Norm EN 301 549.
+@nicht-modelliert 20001598/p59/abs3/satz1-2: Erklärung zur Barrierefreiheit, Mustererklärung.
+@nicht-modelliert 20000387/p46@LKT40015919/abs1: Pflichtige Rechtsträger.
+@nicht-modelliert 20000387/p46@LKT40015919/abs2: Hinwirkungspflicht gegenüber finanzierten Rechtsträgern, ohne Rechtsfolge.
+@nicht-modelliert 20000387/p46@LKT40015919/abs3: Begriff der mobilen Anwendung.
+@nicht-modelliert 20000387/p48@LKT40015921/abs1: Erklärung zur Barrierefreiheit, Mustererklärung.
+-/
+
 /-- Die drei Länder dieses Bausteins. -/
 inductive Land where
   | tirol
@@ -81,7 +96,16 @@ structure Inhalt where
   /-- Die Einhaltung würde unverhältnismäßig belasten. -/
   unverhaeltnismaessig : Wertung := .offen
 
-/-- Die Ausnahmen, die am Datum und an der Art des Inhalts hängen (Tir § 76 Abs 1 lit a, b, c, g, h; Bgld § 59 Abs 1 Z 1 bis 3,
+/-- @key 20001057/p76@LTI40054526/abs1/lita
+@key 20001057/p76@LTI40054526/abs1/litb
+@key 20001057/p76@LTI40054526/abs1/litc
+@key 20001057/p76@LTI40054526/abs1/litg
+@key 20001057/p76@LTI40054526/abs1/lith
+@key 20001598/p59/abs1/z1-3
+@key 20001598/p59/abs1/z7-8
+@key 20000387/p46@LKT40015919/abs4/z1-3
+@key 20000387/p46@LKT40015919/abs4/z7-8
+Die Ausnahmen, die am Datum und an der Art des Inhalts hängen (Tir § 76 Abs 1 lit a, b, c, g, h; Bgld § 59 Abs 1 Z 1 bis 3,
 7, 8; K § 46 Abs 4 Z 1 bis 3, 7, 8). -/
 def ausnahmeNachDatum (i : Inhalt) : Bool :=
   (i.buerodatei && Datum.lt i.veroeffentlicht ⟨2018, 9, 23⟩ && !i.laufendBenoetigt)
@@ -90,21 +114,37 @@ def ausnahmeNachDatum (i : Inhalt) : Bool :=
   || (i.geschlossen && Datum.lt i.veroeffentlicht ⟨2019, 9, 23⟩ && !i.grundlegendUeberarbeitet)
   || (i.archiv && !i.laufendBenoetigt && !Datum.lt ⟨2019, 9, 23⟩ i.letzteAenderung)
 
-/-- Gehört die Einrichtung zur Schulausnahme des Landes? Tirol hat keine (§ 76 Abs 1), Kärnten nennt die Horte nicht
+/-- @key 20001598/p59/abs1/z9
+@key 20000387/p46@LKT40015919/abs4/z10
+Gehört die Einrichtung zur Schulausnahme des Landes? Tirol hat keine (§ 76 Abs 1), Kärnten nennt die Horte nicht
 (§ 46 Abs 4 Z 10), das Burgenland alle vier (§ 59 Abs 1 Z 9). -/
 def schulausnahmeErfasst : Land → Einrichtung → Bool
   | .tirol, _ => false
   | .burgenland, e => e != .andere
   | .kaernten, e => e != .andere && e != .hort
 
-/-- Ist der Inhalt von der Pflicht zur Barrierefreiheit ausgenommen (Tir § 76 Abs 1 Satz 2, Bgld § 59 Abs 1 Satz 2, K § 46
+/-- @key 20001057/p76@LTI40054526/abs1/satz2
+@key 20001057/p76@LTI40054526/abs1/litd
+@key 20001057/p76@LTI40054526/abs1/lite
+@key 20001057/p76@LTI40054526/abs1/litf
+@key 20001057/p76@LTI40054526/abs1/liti
+@key 20001598/p59/abs1/satz2
+@key 20001598/p59/abs1/z4-6
+@key 20001598/p59/abs1/z10
+@key 20000387/p46@LKT40015919/abs4/satz1
+@key 20000387/p46@LKT40015919/abs4/z4-6
+@key 20000387/p46@LKT40015919/abs4/z9
+Ist der Inhalt von der Pflicht zur Barrierefreiheit ausgenommen (Tir § 76 Abs 1 Satz 2, Bgld § 59 Abs 1 Satz 2, K § 46
 Abs 4)? -/
 def ausgenommen (land : Land) (i : Inhalt) : Wertung :=
   Wertung.oder (Wertung.ofBool (ausnahmeNachDatum i))
     (Wertung.oder (Wertung.und (Wertung.ofBool (schulausnahmeErfasst land i.einrichtung)) (Wertung.nicht i.onlineVerwaltung))
       (Wertung.oder i.sonstigeAusnahme i.unverhaeltnismaessig))
 
-/-- Die Frist für die Antwort auf eine Mängelmeldung oder eine Anfrage zu ausgenommenen Inhalten: letzter Tag nach dem Eingang,
+/-- @key 20001057/p76@LTI40054526/abs3/satz3-4
+@key 20001598/p59/abs3/satz3-4
+@key 20000387/p48@LKT40015921/abs2
+Die Frist für die Antwort auf eine Mängelmeldung oder eine Anfrage zu ausgenommenen Inhalten: letzter Tag nach dem Eingang,
 ohne Verschiebung auf einen Werktag (Lesart: ob sich diese Höchstfrist an einem freien Tag verlängert, sagt kein Text). -/
 def antwortEnde (land : Land) (eingang : Datum) : Datum :=
   match land with

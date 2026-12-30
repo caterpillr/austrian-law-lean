@@ -25,8 +25,8 @@ theorem frage_ooe_kurator :
     Bei pflichtwidrigem Verhalten der Organe (§ 14 Abs 1 Z 2) setzt das Gesetz keine solche Frist.
     Der 26. April 2027 ist ein Montag und kein Feiertag, deshalb stellt sich die Frage der Verschiebung hier nicht. -/
 theorem frage_ooe_kommissaer :
-    AustrianLawLean.OoeSFG.Fristen.rechtzeitig .kommissaerVorschlag ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = .ja ∧
-    AustrianLawLean.OoeSFG.Fristen.rechtzeitig .kommissaerVorschlag ⟨2027, 3, 1⟩ ⟨2027, 4, 27⟩ = .nein := by
+    AustrianLawLean.OoeSFG.Fristen.rechtzeitig (.kommissaerVorschlag true) ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = .ja ∧
+    AustrianLawLean.OoeSFG.Fristen.rechtzeitig (.kommissaerVorschlag true) ⟨2027, 3, 1⟩ ⟨2027, 4, 27⟩ = .nein := by
   decide +kernel
 
 /-- **Frage:** Die Erträge meiner Stiftung in Oberösterreich reichen nicht mehr, das Vermögen reicht noch etwa 15 Jahre. Muss die Behörde sie in einen
