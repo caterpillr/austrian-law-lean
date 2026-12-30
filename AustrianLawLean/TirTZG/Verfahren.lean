@@ -45,7 +45,12 @@ open AustrianLawLean.Tierzucht.Besamung (fuenfJahreLaufen)
 def inkraft : Datum := ⟨2019, 5, 1⟩
 
 /-- § 2 Abs 2: Die Anerkennung ist zu erteilen, wenn der Sitz in Tirol ist und die Anforderungen des Art. 4 Abs. 3 lit. b bis d der
-    Verordnung erfüllt sind. -/
+    Verordnung erfüllt sind.
+    @key p2/abs2
+    @nicht-modelliert p2/abs1: Stammdaten des Antrags, Formerfordernis
+    @nicht-modelliert p2/abs3: Datenübermittlung an den Bund
+    @nicht-modelliert p2/abs4: Mitteilung abweisender Entscheidungen an den Bund
+    @nicht-modelliert p2/abs5: Meldung von Änderungen ohne Frist in Zahlen -/
 def anerkennungZuErteilen (sitzInTirol : Bool) (verordnungsanforderungen : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool sitzInTirol) verordnungsanforderungen
 

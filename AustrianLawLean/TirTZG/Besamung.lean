@@ -96,7 +96,8 @@ def anforderungen (s : Samen) : Bool :=
 /-- § 7 Tir. TZG 2019 mit den Verboten nach § 9 Abs 2 und 5 (§ 19 Abs 1 Z 18): notwendige Voraussetzungen der Abgabe. Der Bescheid
     trifft nur die gewinnende Station, die Verordnung jede Abgabe. `none` vor dem Geltungsbeginn (bei behauptetem Verbot vor dem
     1. Jänner 2022).
-    @key p7 -/
+    @key p7
+    @key p9/abs5 -/
 def abgabeStehtNichtEntgegen (s : Samen) (tag : Datum) : Option Bool :=
   if Datum.lt tag inkraft then none
   else if (s.verbotBescheid || s.verbotVerordnung) && Datum.lt tag inkraftErbfehler then none
@@ -134,12 +135,17 @@ example : abgabeStehtNichtEntgegen beispielStiersamen ⟨2026, 3, 1⟩ = some tr
   decide +kernel
 
 /-- § 9 Abs 1: Tierhalter und Besamer müssen wichtige züchterische Vorkommnisse unverzüglich berichten, an die Behörde und an die
-    abgebende Stelle. -/
+    abgebende Stelle.
+    @key p9/abs1 -/
 def berichtPflicht (tierhalterOderBesamer wichtigesVorkommnis : Bool) : Bool :=
   tierhalterOderBesamer && wichtigesVorkommnis
 
 /-- § 9 Abs 2: Ob die Behörde die Abgabe von Samen verbieten kann: Das Spendertier ist Träger genetisch bedingter Eigenschaften, die
-    die Nutzung seiner Nachkommen erheblich beeinträchtigen können. Die Wertung bleibt bei der Behörde. -/
+    die Nutzung seiner Nachkommen erheblich beeinträchtigen können. Die Wertung bleibt bei der Behörde.
+    @key p9/abs2
+    @nicht-modelliert p9/abs3: Gutachten und Information anderer Länder, Verfahren
+    @nicht-modelliert p9/abs4: keine aufschiebende Wirkung der Beschwerde, Verfahren
+    @nicht-modelliert p9/abs6: Bekanntmachung der Verordnung, Behördenpflicht -/
 def verbotBefugnis (traeger erheblich : Wertung) : Wertung := Wertung.und traeger erheblich
 
 example : berichtPflicht true true = true ∧ berichtPflicht true false = false
@@ -165,7 +171,8 @@ def embryoPruefungErfuellt (e : Embryonen) : Bool :=
 
 /-- § 10 Tir. TZG 2019: notwendige Voraussetzungen der Abgabe; § 11 Abs 1 verlangt für die Verwendung dieselben.
     @key p11/abs1
-    @nicht-modelliert p11/abs3: Bescheinigung bei der Übertragung, Dokumentenpflicht -/
+    @nicht-modelliert p11/abs3: Bescheinigung bei der Übertragung, Dokumentenpflicht
+    @key p10 -/
 def embryoAbgabeStehtNichtEntgegen (e : Embryonen) (tag : Datum) : Option Bool :=
   if Datum.lt tag inkraft then none
   else some (e.zugelasseneStelle && embryoPruefungErfuellt e && e.gekennzeichnet

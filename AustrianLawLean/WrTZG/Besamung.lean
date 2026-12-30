@@ -80,7 +80,8 @@ structure Samen where
 
 /-- § 8 Z 1: Identifizierung, außer beim Zuchtschwein, wenn das Programm sie nicht fordert. Ob „Zuchtschweine“ auch die
     Hybridzuchtschweine meint, ist offen.
-    @nicht-modelliert p12/abs2: die Ausbildung ist eine Eingabe (Wertung `ausbildung`), ihr Inhalt steht in der Verordnung -/
+    @nicht-modelliert p12/abs2: die Ausbildung ist eine Eingabe (Wertung `ausbildung`), ihr Inhalt steht in der Verordnung
+    @key p8/z1 -/
 def identifizierungErfuellt (s : Samen) : Wertung :=
   if s.identifiziert then .ja
   else if s.programmFordertIdentifizierung then .nein
@@ -90,7 +91,8 @@ def identifizierungErfuellt (s : Samen) : Wertung :=
     | _ => .nein
 
 /-- § 8 Wr. TZG 2021: Alle notwendigen Voraussetzungen, Samen in Verkehr zu bringen oder abzugeben, sind erfüllt (die
-    veterinärrechtlichen Vorschriften bleiben unberührt). `none` vor dem Geltungsbeginn. -/
+    veterinärrechtlichen Vorschriften bleiben unberührt). `none` vor dem Geltungsbeginn.
+    @key p8 -/
 def abgabeStehtNichtEntgegen (s : Samen) (tag : Datum) : Option Wertung :=
   if Datum.lt tag inkraft then none
   else some (Wertung.und (identifizierungErfuellt s) (Wertung.ofBool (samenPruefungErfuellt s.spender s.pruefung
@@ -163,7 +165,8 @@ def embryoPruefungErfuellt (e : Embryonen) : Bool :=
 /-- § 10 Wr. TZG 2021: notwendige Voraussetzungen der Abgabe von Eizellen und Embryonen. Die Bescheinigung ist nötig, sobald die
     Nachkommen in ein anderes Zuchtbuch eingetragen werden sollen, auch ohne Verlangen.
     @nicht-modelliert p11/abs1: Verwendung von Embryonen verlangt § 10, nicht als eigene Funktion modelliert
-    @nicht-modelliert p11/abs3: Bescheinigung bei der Übertragung auf Verlangen, Dokumentenpflicht -/
+    @nicht-modelliert p11/abs3: Bescheinigung bei der Übertragung auf Verlangen, Dokumentenpflicht
+    @key p10 -/
 def embryoAbgabeStehtNichtEntgegen (e : Embryonen) (tag : Datum) : Option Bool :=
   if Datum.lt tag inkraft then none
   else some (embryoPruefungErfuellt e && e.gekennzeichnet && (!e.anderesZuchtbuch || e.bescheinigungMit))

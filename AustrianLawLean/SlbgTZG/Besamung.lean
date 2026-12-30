@@ -74,7 +74,8 @@ structure Samen where
   deriving DecidableEq, Repr
 
 /-- § 11 Z 2: Identifizierung, außer beim Zuchtschwein, wenn das Programm sie nicht fordert. Ob „Zuchtschweine“ auch die
-    Hybridzuchtschweine meint, ist offen. -/
+    Hybridzuchtschweine meint, ist offen.
+    @key p11/z2 -/
 def identifizierungErfuellt (s : Samen) : Wertung :=
   if s.identifiziert then .ja
   else if s.programmFordertIdentifizierung then .nein
@@ -83,7 +84,8 @@ def identifizierungErfuellt (s : Samen) : Wertung :=
     | .hybridschwein => .offen
     | _ => .nein
 
-/-- § 11 Sbg. TZG 2021: notwendige Voraussetzungen der Abgabe. -/
+/-- § 11 Sbg. TZG 2021: notwendige Voraussetzungen der Abgabe.
+    @key p11 -/
 def abgabeStehtNichtEntgegen (s : Samen) (tag : Datum) : Option Wertung :=
   if Datum.lt tag inkraft then none
   else some (Wertung.und (identifizierungErfuellt s) (Wertung.ofBool (s.zugelasseneStelle
@@ -133,7 +135,8 @@ def embryoPruefungErfuellt (e : Embryonen) : Bool :=
   | .rind | .schwein | .schaf | .ziege => e.geprueft
   | .equide | .hybridschwein => !e.programmFordert || e.geprueft
 
-/-- § 13 Sbg. TZG 2021: notwendige Voraussetzungen der Abgabe. -/
+/-- § 13 Sbg. TZG 2021: notwendige Voraussetzungen der Abgabe.
+    @key p13 -/
 def embryoAbgabeStehtNichtEntgegen (e : Embryonen) (tag : Datum) : Option Bool :=
   if Datum.lt tag inkraft then none
   else some (e.zugelasseneStelle && embryoPruefungErfuellt e && e.gekennzeichnet
