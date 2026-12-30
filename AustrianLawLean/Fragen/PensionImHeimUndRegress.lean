@@ -56,7 +56,7 @@ theorem frage_schmerzengeld_kasse (kasse : Bool) (anspruch leistung : Nat) :
 theorem frage_chef_grob (q1 q2 : Nat) (l : List (DienstgeberRegress334.Leistungsart × Nat)) :
     DienstgeberRegress334.haftet334 true .dienstgeber nein ja = ja ∧
     DienstgeberRegress334.geschuldet334 ja q1 l = DienstgeberRegress334.geschuldet334 ja q2 l ∧
-    Dienstgeberhaftung.ergebnis (Dienstgeberhaftung.Fall.mk .koerper true .dienstgeber .grob false) 1000 0 0 = .keinErsatz :=
+    Dienstgeberhaftung.ergebnis (Dienstgeberhaftung.Fall.mk .koerper true .dienstgeber .grob false .versicherter) 1000 0 0 = .keinErsatz :=
   ⟨rfl, DienstgeberRegress334.mitverschulden_unerheblich ja q1 q2 l, Dienstgeberhaftung.grobe_fahrlaessigkeit_genuegt_nicht _ _ _⟩
 
 /-- **Frage:** Dürfen Sie sich in Österreich mit dem, der Sie verletzt hat, über den Schaden vergleichen, wenn die Versicherung schon leisten muss?
