@@ -90,7 +90,7 @@ def hoeheBaum : Baum LageH BlattH :=
     (.blatt .offen)
 
 def BlattH.kasten : BlattH → Kasten
-  | .sachleistung => ⟨"h-sach", "Keine Erstattung: Die Kasse hat die\nLeistung schon bezahlt. Haben Sie\ndort privat bezahlt, fragen Sie die\nKasse vor dem Termin.", .ende, "NOR40211065", lK `erstattung⟩
+  | .sachleistung => ⟨"h-sach", "Keine Erstattung: Die Kasse hat die\nLeistung schon bezahlt. Haben Sie\ndort trotzdem privat bezahlt, fragen\nSie die Kasse, warum.", .ende, "NOR40211065", lK `erstattung⟩
   | .notfall => ⟨"h-notfall", "Ersatz nach der Satzung, auch für\nSpital und Transport (keine Bergung\nbei Sport und Touristik). Weiter so\nbald wie möglich zur Vertragsstelle, wenn\ngefahrlos und Sie nicht privat bleiben.\nRechnung einreichen (Bild 2).", .ende, "NOR40211065", lK `erstattung⟩
   | .vertragslos => ⟨"h-los", "Offen: Im vertragslosen Zustand der\nfrühere Wahlarzt-Betrag (Satzung kann\nerhöhen); gab es nie Verträge: Zuschuss\nnach Satzung. Kasse fragen (Bild 2).", .ende, "NOR40196134", lK `erstattung⟩
   | .unberechtigt => ⟨"h-appr", "Keine Erstattung nach § 131:\nfür diesen Arzt gibt es keinen\nAnspruch. Fragen Sie vor dem\nTermin nach der Berechtigung.", .ende, "NOR40211065", lK `erstattung⟩

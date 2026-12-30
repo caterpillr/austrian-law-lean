@@ -123,7 +123,7 @@ inductive BlattS where
 def kosten : String := "Kosten: " ++ euroCent selbstversicherungBeitrag2026 ++ " (2026),\n" ++ euroCent selbstversicherungBeitrag2027 ++ " (2027) im Monat."
 
 def selbstBaum : Baum LageS BlattS :=
-  .fragen2 "sonst" "Sind Sie schon kranken- oder pensions-\nversichert (Hauptjob, AMS-Geld, Kinder-\nbetreuungsgeld, Pension, selbständig)?" LageS.sonstPflicht "NOR40088140" (lP `selbstversicherungGeringfuegig) .offen
+  .fragen2 "sonst" "Haben Sie schon eine eigene Kranken- oder\nPensionsversicherung (Hauptjob, AMS-Geld,\nKinderbetreuungsgeld, Pension, selbständig)?\nMitversichert sein zählt nicht." LageS.sonstPflicht "NOR40088140" (lP `selbstversicherungGeringfuegig) .offen
     (.blatt .sonst)
     (.fragen2 "inland" "Wohnen Sie in Österreich?" LageS.inland "NOR40088140" (lP `selbstversicherungGeringfuegig) .offen
       (.fragen3 "aus" "Eigene Pension mit Bescheid, Arbeit\nim Ausland oder bei einer\ninternationalen Organisation, oder\neigene Versorgung eines freien Berufs?" LageS.ausgeschlossen "NOR40088140" (lF `ausgeschlossen19a)
