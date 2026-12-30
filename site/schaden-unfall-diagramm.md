@@ -26,14 +26,14 @@ Nach einem Unfall mit einem Kraftfahrzeug können Sie sich meist direkt an die H
 
 * **Am Unfallort.** Anhalten, helfen, Unfall sichern, Daten tauschen. Bei Verletzten sofort die Polizei.
 * **Vier Wochen.** Melden Sie den Unfall der fremden Versicherung binnen vier Wochen schriftlich. Eine Woche haben Sie für die Meldung an die eigene.
-* **Drei Monate.** Gegen den Halter ohne Verschulden muss der Unfall binnen drei Monaten angezeigt werden ([Wer haftet?](schaden-wer-diagramm.md), Bild 9).
+* **Drei Monate.** Gegen den Halter ohne Verschulden muss der Unfall binnen drei Monaten angezeigt werden ([Wer haftet?](schaden-wer-diagramm.md), Bild 12).
 * **Abfindung.** Unterschreiben Sie keine Abfindungserklärung, solange Folgen noch offen sind.
 * **Ablehnung.** Lesen Sie jedes Ablehnungsschreiben der Versicherung sofort und prüfen Sie die Fristen ([Bis wann klagen?](schaden-frist-diagramm.md)).
 
 ## Nicht im Baum
 
-Ausländische Fahrzeuge im Einzelnen, Unfälle im Ausland, Kasko- und Rechtsschutzversicherung, Höhe der Versicherungssummen.
+Ausländische Fahrzeuge im Einzelnen, Unfälle im Ausland im Einzelnen (nur der Hinweis in Bild 2), Kasko- und Rechtsschutzversicherung, Höhe der Versicherungssummen.
 
 ## Was bewiesen ist
 
-Die [Sätze zum Baum](AustrianLawLean/KHVG/DiagrammUnfall.lean) zeigen: Im Modell verliert der Geschädigte nichts dadurch, dass die Versicherung ihrem Kunden nicht zahlen muss; die Sachschadenregeln bei Fahrerflucht, die Grenzen des Rückgriffs und das Ende der Jahresfrist nach Mai 2027 entsprechen den Modellen. Ob eine Pflicht verletzt wurde, beantworten Sie selbst. Nicht bewiesen ist, dass die Texte in den Kästen das Gesetz richtig wiedergeben.
+Die [Sätze zum Baum](AustrianLawLean/KHVG/DiagrammUnfall.lean) zeigen: Im Modell verliert der Geschädigte nichts dadurch, dass die Versicherung ihrem Kunden nicht zahlen muss; bei versicherungspflichtigen Fahrzeugen im Inland zahlt der Fachverband in Bild 2 genau dann, wenn das Modell es nicht verneint; die Sachschadenregeln bei Fahrerflucht, die Grenzen des Rückgriffs, das Ende der Jahresfrist nach Mai 2027 und ihr Entfall ohne Warnhinweis entsprechen den Modellen. Ob eine Pflicht verletzt wurde, beantworten Sie selbst. Nicht bewiesen ist, dass die Texte in den Kästen das Gesetz richtig wiedergeben.
