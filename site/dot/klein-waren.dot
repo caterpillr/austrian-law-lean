@@ -1,0 +1,30 @@
+digraph "Waren aus der EU (Bild 5 von 6)\nJeden Einkauf einzeln. Unsicher? Fragen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Waren aus der EU (Bild 5 von 6)\nJeden Einkauf einzeln. Unsicher? Fragen."; labelloc=t; fontname="Helvetica";
+  "sonder" [label="Neues Fahrzeug, Alkohol,\nTabak oder Energie aus\neinem EU-Staat?", URL="docs/AustrianLawLean/UStG/Handelsfaelle.html#AustrianLawLean.UStG.Handelsfaelle.unterErwerbsschwelle", tooltip="Neues Fahrzeug, Alkohol, Tabak oder Energie aus einem EU-Staat?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254357/NOR40254357.html", fillcolor="#dbe9f7"];
+  "unternehmen" [label="Kauf bei einem Unternehmen,\nund zwar für Ihr Unternehmen\noder für einen Verein, eine\nGmbH oder eine andere\njuristische Person?", URL="docs/AustrianLawLean/UStG/Handelsfaelle.html#AustrianLawLean.UStG.Handelsfaelle.unterErwerbsschwelle", tooltip="Kauf bei einem Unternehmen, und zwar für Ihr Unternehmen oder für einen Verein, eine GmbH oder eine andere juristische Person?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254357/NOR40254357.html", fillcolor="#f2f2f2"];
+  "lieferer" [label="Ist der Verkäufer in seinem\nStaat selbst als\nKleinunternehmer befreit?", URL="docs/AustrianLawLean/UStG/Handelsfaelle.html#AustrianLawLean.UStG.Handelsfaelle.unterErwerbsschwelle", tooltip="Ist der Verkäufer in seinem Staat selbst als Kleinunternehmer befreit?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254357/NOR40254357.html", fillcolor="#f2f2f2"];
+  "frei" [label="Nur steuerfreie Umsätze ohne\nVorsteuerabzug (Kleinunter-\nnehmer, Arzt), für pauschalierte\nLandwirtschaft, oder Verein, GmbH\nusw. nicht für ein Unternehmen?", URL="docs/AustrianLawLean/UStG/Handelsfaelle.html#AustrianLawLean.UStG.Handelsfaelle.unterErwerbsschwelle", tooltip="Nur steuerfreie Umsätze ohne Vorsteuerabzug (Kleinunter- nehmer, Arzt), für pauschalierte Landwirtschaft, oder Verein, GmbH usw. nicht für ein Unternehmen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254357/NOR40254357.html", fillcolor="#f2f2f2"];
+  "uid" [label="Mit UID-Nummer gekauft oder\nauf die Schwelle verzichtet,\ndiesmal oder früher und\nnicht widerrufen?", URL="docs/AustrianLawLean/UStG/Handelsfaelle.html#AustrianLawLean.UStG.Handelsfaelle.unterErwerbsschwelle", tooltip="Mit UID-Nummer gekauft oder auf die Schwelle verzichtet, diesmal oder früher und nicht widerrufen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254357/NOR40254357.html", fillcolor="#f2f2f2"];
+  "elf" [label="EU-Einkäufe voriges Jahr\noder heuer (samt diesem)\nüber 11 000 Euro?", URL="docs/AustrianLawLean/UStG/Handelsfaelle.html#AustrianLawLean.UStG.Handelsfaelle.unterErwerbsschwelle", tooltip="EU-Einkäufe voriges Jahr oder heuer (samt diesem) über 11 000 Euro?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254357/NOR40254357.html", fillcolor="#f2f2f2"];
+  "waren-sonder" [label="Offen: Sonderregeln,\nmeist Steuer in Österreich.\nBeim Finanzamt fragen.", URL="docs/AustrianLawLean/UStG/Handelsfaelle.html#AustrianLawLean.UStG.Handelsfaelle.unterErwerbsschwelle", tooltip="Offen: Sonderregeln, meist Steuer in Österreich. Beim Finanzamt fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254357/NOR40254357.html", fillcolor="#d0d0d0", peripheries=2];
+  "waren-lieferer" [label="Kein innergemeinschaftlicher\nErwerb: keine Erwerbsteuer\nfür diese Ware.", URL="docs/AustrianLawLean/UStG/Handelsfaelle.html#AustrianLawLean.UStG.Handelsfaelle.unterErwerbsschwelle", tooltip="Kein innergemeinschaftlicher Erwerb: keine Erwerbsteuer für diese Ware.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254357/NOR40254357.html", fillcolor="#d0d0d0", peripheries=2];
+  "waren-selbst" [label="Erwerbsteuer zahlen und\nmelden: bis 15. des zweiten\nMonats nach dem Quartal (bei\nmehr als 100 000 Euro Vor-\njahresumsatz: nach dem Monat).", URL="docs/AustrianLawLean/UStG/Handelsfaelle.html#AustrianLawLean.UStG.Handelsfaelle.unterErwerbsschwelle", tooltip="Erwerbsteuer zahlen und melden: bis 15. des zweiten Monats nach dem Quartal (bei mehr als 100 000 Euro Vor- jahresumsatz: nach dem Monat).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254357/NOR40254357.html", fillcolor="#d0d0d0", peripheries=2];
+  "waren-kein" [label="Keine Erwerbsteuer für\ndiese Ware.", URL="docs/AustrianLawLean/UStG/Handelsfaelle.html#AustrianLawLean.UStG.Handelsfaelle.unterErwerbsschwelle", tooltip="Keine Erwerbsteuer für diese Ware.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254357/NOR40254357.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Beim Finanzamt oder\nder Steuerberatung fragen,\nbevor Sie abrechnen.", URL="docs/AustrianLawLean/UStG/Kleinunternehmer.html#AustrianLawLean.UStG.Kleinunternehmer.lage", tooltip="Offen: Beim Finanzamt oder der Steuerberatung fragen, bevor Sie abrechnen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273856/NOR40273856.html", fillcolor="#d0d0d0", peripheries=2];
+  "sonder" -> "waren-sonder" [label="ja"];
+  "sonder" -> "unternehmen" [label="nein"];
+  "unternehmen" -> "lieferer" [label="ja"];
+  "lieferer" -> "waren-lieferer" [label="ja"];
+  "lieferer" -> "frei" [label="nein"];
+  "frei" -> "uid" [label="ja"];
+  "uid" -> "waren-selbst" [label="ja"];
+  "uid" -> "elf" [label="nein"];
+  "elf" -> "waren-selbst" [label="ja"];
+  "elf" -> "waren-kein" [label="nein"];
+  "frei" -> "waren-selbst" [label="nein"];
+  "frei" -> "offen" [label="unklar"];
+  "unternehmen" -> "waren-kein" [label="nein"];
+}

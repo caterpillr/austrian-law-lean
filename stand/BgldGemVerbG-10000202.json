@@ -1,0 +1,65 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000202",
+  "indizes": [
+    "1600 Gemeindeverband"
+  ],
+  "normen": [
+    {
+      "kurz": "BgldGemVerbG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000202",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LBG12003154",
+      "hash": "sha256:16cff54a8a73716d1dbf3f2e5e51ad0b6991d3ca13b4f3d7914d06d4ca0969dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGemVerbG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "BgldGemVerbG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000202",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LBG12003155",
+      "hash": "sha256:0a0ce210e92d742b3e811f513b27d85660714dfa34986500d7f7718fc7ca1c21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGemVerbG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "BgldGemVerbG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000202",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LBG40015423",
+      "hash": "sha256:6f48d217e884d280cd6a57699a24ac4459a714198d550642ebd1a25890efa472",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGemVerbG/Organe.lean"
+      ]
+    },
+    {
+      "kurz": "BgldGemVerbG",
+      "gesetzesnummer": "10000202",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG12003147",
+      "hash": "sha256:557e59f5e6fbb31f66a227b26f7e7bb43580fc4c85e1e6092e17512082eb2f80",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldGemVerbG/Organe.lean"
+      ],
+      "land": "Burgenland"
+    }
+  ]
+}

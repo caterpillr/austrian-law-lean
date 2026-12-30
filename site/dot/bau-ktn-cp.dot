@@ -1,0 +1,21 @@
+digraph "Carport in Kärnten" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Carport in Kärnten"; labelloc=t; fontname="Helvetica";
+  "cp0" [label="Sicher keine Schutzzone und\nkein geschütztes Ortsbild?", URL="docs/AustrianLawLean/KBO/Querschnitt.html#AustrianLawLean.KBO.verfahren", tooltip="Sicher keine Schutzzone und kein geschütztes Ortsbild?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020954/LKT40020954.html", fillcolor="#dbe9f7"];
+  "cp1" [label="Grundfläche höchstens 40 m²?", URL="docs/AustrianLawLean/KBO/Querschnitt.html#AustrianLawLean.KBO.verfahren", tooltip="Grundfläche höchstens 40 m²?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020954/LKT40020954.html", fillcolor="#f2f2f2"];
+  "cp2" [label="Höhe höchstens 3,50 m?", URL="docs/AustrianLawLean/KBO/Querschnitt.html#AustrianLawLean.KBO.verfahren", tooltip="Höhe höchstens 3,50 m?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020954/LKT40020954.html", fillcolor="#f2f2f2"];
+  "cp3" [label="Hat das Wohngebäude noch\nkeinen überdachten Stellplatz?", URL="docs/AustrianLawLean/KBO/Querschnitt.html#AustrianLawLean.KBO.verfahren", tooltip="Hat das Wohngebäude noch keinen überdachten Stellplatz?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020954/LKT40020954.html", fillcolor="#f2f2f2"];
+  "cp-mit" [label="Zuerst schriftlich der\nBaubehörde mitteilen,\ndann beginnen. Niemand\nprüft vorab; Abstände\nund Widmung gelten.", URL="docs/AustrianLawLean/KBO/Querschnitt.html#AustrianLawLean.KBO.verfahren", tooltip="Zuerst schriftlich der Baubehörde mitteilen, dann beginnen. Niemand prüft vorab; Abstände und Widmung gelten.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020954/LKT40020954.html", fillcolor="#d0d0d0", peripheries=2];
+  "cp-bew" [label="Baubewilligung nötig.\nErst beginnen, wenn\nsie rechtskräftig ist.\nBeginn binnen einer\nWoche melden.", URL="docs/AustrianLawLean/KBO/Querschnitt.html#AustrianLawLean.KBO.verfahren", tooltip="Baubewilligung nötig. Erst beginnen, wenn sie rechtskräftig ist. Beginn binnen einer Woche melden.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015646/LKT40015646.html", fillcolor="#d0d0d0", peripheries=2];
+  "cp-offen" [label="Offen: Noch nicht\nbeginnen, erst\ndas Bauamt fragen.", URL="docs/AustrianLawLean/KBO/Querschnitt.html#AustrianLawLean.KBO.verfahren", tooltip="Offen: Noch nicht beginnen, erst das Bauamt fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020954/LKT40020954.html", fillcolor="#d0d0d0", peripheries=2];
+  "cp0" -> "cp1" [label="ja"];
+  "cp1" -> "cp2" [label="ja"];
+  "cp2" -> "cp3" [label="ja"];
+  "cp3" -> "cp-mit" [label="ja"];
+  "cp3" -> "cp-bew" [label="nein oder\nweiß nicht"];
+  "cp2" -> "cp-bew" [label="nein oder\nweiß nicht"];
+  "cp1" -> "cp-bew" [label="nein oder\nweiß nicht"];
+  "cp0" -> "cp-offen" [label="nein oder\nweiß nicht"];
+}

@@ -4,24 +4,38 @@ import AustrianLawLean.FreiwG.Dienste
 /-!
 # Freiwilligendienst statt Zivildienst (§ 12c ZDG)
 
-Zivildienstgesetz 1986 (ZDG), BGBl. Nr. 679/1986. Fassung: RIS, geltende Fassung am 11. Dezember 2026, CC BY 4.0.
-§ 12c (`NOR40176866`, Verfassungsbestimmung).
+Zivildienstgesetz 1986 (ZDG), BGBl. Nr. 679/1986. Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0, mit BGBl. I Nr. 126/2026.
+Fassung: ZDG § 12c (`NOR40282456`, Verfassungsbestimmung), § 22 (`NOR40282459`). Zum Inkrafttreten siehe `ZDG.Verlaengerung`.
 
-Zitat:
-* **§ 12c Abs 1 ZDG:** „Zivildienstpflichtige werden bis zur Vollendung des 28. Lebensjahres nicht zum Antritt des
-  ordentlichen Zivildienstes herangezogen, wenn sie der Zivildienstserviceagentur vor der Zuweisung zum ordentlichen
-  Zivildienst 1. eine Vereinbarung mit einem nach dem Freiwilligengesetz, BGBl. I Nr. 17/2012, anerkannten Träger
-  über die Teilnahme an einem durchgehend mindestens zehn Monate dauernden Freiwilligen Sozialjahr, Freiwilligen
-  Umweltschutzjahr oder Gedenkdienst, Friedens- oder Sozialdienst im Ausland oder 2. eine Vereinbarung nach der
-  Verordnung (EU) Nr. 1288/2013 zur Einrichtung von „Erasmus+“, ABl. Nr. L 347 vom 20.12.2013 S. 50 über die
-  Teilnahme an einem durchgehend mindestens zehn Monate dauernden Freiwilligendienst im Ausland vorgelegt haben.“
-* **§ 12c Abs 2 ZDG:** „Zivildienstpflichtige, die bis zur Vollendung des 30. Lebensjahres anhand des vom Träger
-  ausgestellten Zertifikats nachweisen, dass sie eine Tätigkeit von der in Abs. 1 genannten Art und Mindestdauer
-  ausgeübt haben, sind zur Leistung des ordentlichen Zivildienstes nicht mehr heranzuziehen. Wird die Tätigkeit aus
-  Gründen, die der Zivildienstpflichtige nicht zu vertreten hat, vorzeitig beendet, so ist die zurückgelegte Zeit,
-  soweit sie zwei Monate übersteigt, auf den ordentlichen Zivildienst anzurechnen.“
+Zitate:
+* **§ 12c Abs 1 Satz 1 und 2 ZDG:** „Zivildienstpflichtige werden bis zur Vollendung des 28. Lebensjahres nicht zum Antritt des
+  ordentlichen Zivildienstes herangezogen, wenn sie der Zivildienstserviceagentur vor der Zuweisung zum ordentlichen Zivildienst
+  eine Vereinbarung mit einem nach dem Freiwilligengesetz, BGBl. I Nr. 17/2012, anerkannten Träger über die Teilnahme an einem
+  durchgehend mindestens zehn Monate dauernden, zu absolvierenden Freiwilligen Sozialjahr, Freiwilligen Umweltschutzjahr oder
+  Gedenkdienst, Friedens- oder Sozialdienst im Ausland vorgelegt haben. Ab Inkrafttreten der Verlängerung des Zivildienstes aufgrund
+  § 1 Abs. 5 Z 1 werden die genannten Dienste auf zwölf Monate und zumindest das branchenübliche Vollzeitäquivalent oder 2000 Stunden
+  gesamt verlängert und die Zahl der für ein Kalenderjahr zu berücksichtigenden Vereinbarungen gemäß § 12c Abs. 3 mit 590 begrenzt.“
+  Die bis zum 28. Dezember 2026 daneben genannte Vereinbarung nach Erasmus+ (Z 2) ist entfallen.
+* **§ 12c Abs 1 Satz 3 ZDG:** „Auf die 2000 Stunden können ehrenamtliche Ersatzleistungen im Ausmaß von höchstens 400 Stunden
+  angerechnet werden, die nach Abschluss des Dienstes beim selben Träger erbracht werden.“
+* **§ 12c Abs 2 ZDG:** „Zivildienstpflichtigen, die bis zur Vollendung des 30. Lebensjahres anhand des vom Träger ausgestellten
+  Zertifikats nachweisen, dass sie eine Tätigkeit von der in Abs. 1 genannten Art und Mindestdauer und wöchentlichen Mindestdienstzeit
+  oder Stundenausmaß ausgeübt haben, ist diese Zeit auf den ordentlichen Zivildienst voll anzurechnen und sind zur Leistung des
+  ordentlichen Zivildienstes daher nicht mehr heranzuziehen. Wird die Tätigkeit aus Gründen, die der Zivildienstpflichtige nicht zu
+  vertreten hat, vorzeitig beendet, so ist die zurückgelegte Zeit, soweit sie zwei Monate übersteigt, auf den ordentlichen Zivildienst
+  anzurechnen.“
+* **§ 22 Abs 6 ZDG:** „Zivildienstpflichtige, die einen Dienst in der genannten Art und Mindestdauer nach § 12c Abs. 1 ausgeübt haben,
+  sind verpflichtet, der Zivildienstserviceagentur binnen drei Monaten den Abschluss des Dienstes mit einem vom Träger ausgestellten
+  Zertifikat nachzuweisen. Zivildienstpflichtige haben binnen einem Monat nach Ableistung der ehrenamtlichen Ersatzleistung nach § 12c
+  Abs. 4 den Abschluss des Dienstes mit einer vom Rechtsträger ausgestellten Bescheinigung nachzuweisen, ebenso wie die Auflösung der
+  Vereinbarung zwischen Zivildienstpflichtigem und Rechtsträger.“
 
 ## Lesarten
+
+* **Verlängerte Dienste:** Die Zehnmonatsfunktionen (`Vereinbarung.wirkt`, `befreit`) rechnen ohne Verlängerung nach § 1 Abs 5 Z 1
+  (bis heute keine Verordnung). Die Schwelle danach gibt `dauerGenuegt`; maßgebend ist der erste vertragliche Dienstantritt. Die
+  Zahl 590 und die Verordnung nach § 12c Abs 3 sind nicht gerechnet. Die Stunden (oder das Vollzeitäquivalent) zählt
+  `dauerGenuegt` nur im verlängerten Fall: Vorher nennt Abs 1 keine.
 
 * **Monate:** Dauer und zurückgelegte Zeit in ganzen Monaten, wie in `ZDG.Dauer`.
 * **Anrechnung nur des Überschusses (Lesart):** „Soweit sie zwei Monate übersteigt“ liest das Modell als die
@@ -100,7 +114,7 @@ folgenden Entscheidungen sind solche des Bundesverwaltungsgerichts, also nicht h
 **Art:** Gerichte
 
 **Wortlaut:** § 12c Abs 1 ZDG „wenn sie der Zivildienstserviceagentur vor der Zuweisung zum ordentlichen Zivildienst
-1. eine Vereinbarung […] vorgelegt haben.“ (`NOR40176866`)
+1. eine Vereinbarung […] vorgelegt haben.“ (`NOR40176866`, bis 28. Dezember 2026)
 
 **Rechtsprechung:** BVwG W122 2229237-1, 19. 3. 2020 (`ECLI:AT:BVWG:2020:W122.2229237.1.00`), Vereinbarung erst im
 Beschwerdeverfahren gegen den Zuweisungsbescheid vorgelegt, Bescheid behoben: „Da somit die Voraussetzung der Vorlage
@@ -123,7 +137,7 @@ genau dann offen ist, wenn sie verschieden ausgehen, und `beschwerdeverfahren_le
 
 **Wortlaut:** § 12c Abs 2 Satz 2 ZDG „Wird die Tätigkeit aus Gründen, die der Zivildienstpflichtige nicht zu
 vertreten hat, vorzeitig beendet, so ist die zurückgelegte Zeit, soweit sie zwei Monate übersteigt, auf den
-ordentlichen Zivildienst anzurechnen.“ (`NOR40176866`)
+ordentlichen Zivildienst anzurechnen.“ (`NOR40176866`, bis 28. Dezember 2026)
 
 **Rechtsprechung:** BVwG W213 2232298-1, 1. 7. 2020 (`ECLI:AT:BVWG:2020:W213.2232298.1.00`), zu einem wegen Asthma
 beendeten Auslandsdienst: „Dieser Umstand ist aber - anders als etwa Naturkatastrophen und ähnliche vergleichbare
@@ -150,7 +164,7 @@ nach der anderen Lesart.
 **Art:** Materialien
 
 **Wortlaut:** § 12c Abs 2 Satz 2 ZDG „… so ist die zurückgelegte Zeit, soweit sie zwei Monate übersteigt, auf den
-ordentlichen Zivildienst anzurechnen.“ (`NOR40176866`)
+ordentlichen Zivildienst anzurechnen.“ (`NOR40176866`, bis 28. Dezember 2026)
 
 **Materialien:** ErläutRV 2406 BlgNR 24. GP, zu § 12c, wiedergegeben in BVwG W213 2232298-1, W208 2251847-1, W221 2238826-1
 und W221 2237796-1: „Soweit jedoch ein Zivildienstpflichtiger die vorzeitige Beendigung an der Teilnahme eines Dienstes
@@ -183,17 +197,19 @@ sieben Monaten (vier gegen zwei Monate Zivildienst).
 
 ## Nicht modelliert
 
-* Abs 1 Z 2 (Erasmus+). BVwG W213 2227752-1, 15. 5. 2020 (`ECLI:AT:BVWG:2020:W213.2227752.1.00`), hielt eine
+* Die bis 28. Dezember 2026 genannte Vereinbarung nach Abs 1 Z 2 (Erasmus+). BVwG W213 2227752-1, 15. 5. 2020 (`ECLI:AT:BVWG:2020:W213.2227752.1.00`), hielt eine
   Bestätigung über eine Teilnahme am Europäischen Solidaritätskorps nicht für eine Vereinbarung nach Z 2: „Das
   Europäische Solidaritätskorps basiert auf der Verordnung (EU) 2018/1475, Abl. Nr. L 250 vom 04.10.2018 und ist somit
   nicht mit Erasmus+ gleichzusetzen.“ Das Modell kennt nur Z 1.
+* Die Verordnung nach § 12c Abs 3 (Zahl der Vereinbarungen), § 12a (Abs 1 über den Entwicklungshilfedienst ist entfallen, die
+  übrigen Absätze sind nicht modelliert).
 * Was „durchgehend“ bei Unterbrechungen heißt (keine Entscheidung gefunden), die Zuweisung selbst (§ 8 ZDG),
   Aufschub und Befreiung nach §§ 13, 14 ZDG, Ansprüche nach dem HGG.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 12c ZDG; BVwG W122 2229237-1, W221 2237796-1, W208 2249200-1, W213 2194699-1, W213 2232298-1, W208 2251847-1 | `zehn_monate_grenze`, `wirkt_offen_gdw`, `jeder_monat_ueber_zwei`, `sprung_bei_zehn_monaten`, `krankheit_lesarten`, `anrechnung_lesarten`, `weniger_als_zehn_nie`
+-- Modultabelle: §§ 12c, 22 Abs 6 ZDG; BVwG W122 2229237-1, W221 2237796-1, W208 2249200-1, W213 2194699-1, W213 2232298-1, W208 2251847-1 | `zehn_monate_grenze`, `wirkt_offen_gdw`, `jeder_monat_ueber_zwei`, `sprung_bei_zehn_monaten`, `krankheit_lesarten`, `anrechnung_lesarten`, `weniger_als_zehn_nie`, `dauerGenuegt_grenzen`
 
 namespace AustrianLawLean.ZDG.Freiwilligendienst
 
@@ -457,6 +473,38 @@ example :
     { musterVereinbarung with traegerAnerkannt := false }.wirkt = .nein ∧
     befreit ⟨2000, 5, 10⟩ ⟨.sozialjahr, true, 10, false, ⟨2027, 1, 1⟩⟩ = false ∧
     befreit ⟨2000, 5, 10⟩ ⟨.sozialjahr, true, 10, true, ⟨2027, 1, 1⟩⟩ = true := by
+  decide
+
+/-! ## Ab der Verlängerung: längerer Dienst, Nachweise (§ 12c Abs 1 Satz 2 und 3, § 22 Abs 6) -/
+
+/-- § 12c Abs 1 Satz 1 bis 3: Reicht der Freiwilligendienst? Ohne Verlängerung zehn Monate. Ab der Verlängerung (`verlaengerungAb`
+    gegen den ersten vertraglichen Dienstantritt) zwölf Monate und dazu 2 000 Stunden (auf die bis zu 400 Stunden ehrenamtliche
+    Ersatzleistung angerechnet werden) oder das branchenübliche Vollzeitäquivalent. -/
+def dauerGenuegt (verlaengerungAb : Option Datum) (dienstantritt : Datum) (monate stunden ersatzStunden : Nat)
+    (vollzeitaequivalent : Bool) : Bool :=
+  if Verlaengerung.verlaengert verlaengerungAb dienstantritt then
+    12 ≤ monate && (vollzeitaequivalent || 2000 ≤ stunden + min ersatzStunden 400)
+  else 10 ≤ monate
+
+/-- § 22 Abs 6: Ist der Nachweis über den Abschluss binnen der Frist erbracht? Nach dem Freiwilligendienst drei Monate, nach der
+    ehrenamtlichen Ersatzleistung (oder der Auflösung der Vereinbarung) ein Monat. **Lesart:** ohne Verschiebung bei freien Tagen. -/
+def nachweisRechtzeitig (ersatzleistung : Bool) (ende nachweis : Datum) : Bool :=
+  !Datum.lt (Datum.plusMonate ende (if ersatzleistung then 1 else 3)) nachweis
+
+/-- Befund: Ab der Verlängerung genügen zehn Monate nicht mehr; 1 600 Stunden und 400 ehrenamtliche reichen bei zwölf Monaten,
+    mehr als 400 werden nicht angerechnet. -/
+theorem dauerGenuegt_grenzen :
+    dauerGenuegt none ⟨2027, 1, 1⟩ 10 0 0 false = true ∧ dauerGenuegt none ⟨2027, 1, 1⟩ 9 2000 400 true = false ∧
+    dauerGenuegt (some ⟨2029, 1, 1⟩) ⟨2028, 12, 31⟩ 10 0 0 false = true ∧
+    dauerGenuegt (some ⟨2029, 1, 1⟩) ⟨2029, 1, 1⟩ 11 2000 0 true = false ∧
+    dauerGenuegt (some ⟨2029, 1, 1⟩) ⟨2029, 1, 1⟩ 12 1600 400 false = true ∧
+    dauerGenuegt (some ⟨2029, 1, 1⟩) ⟨2029, 1, 1⟩ 12 1599 900 false = false ∧
+    dauerGenuegt (some ⟨2029, 1, 1⟩) ⟨2029, 1, 1⟩ 12 0 0 true = true := by decide
+
+/-- Beispiele zu den Fristen, beidseitig. -/
+example :
+    nachweisRechtzeitig false ⟨2027, 8, 31⟩ ⟨2027, 11, 30⟩ = true ∧ nachweisRechtzeitig false ⟨2027, 8, 31⟩ ⟨2027, 12, 1⟩ = false ∧
+    nachweisRechtzeitig true ⟨2027, 8, 31⟩ ⟨2027, 9, 30⟩ = true ∧ nachweisRechtzeitig true ⟨2027, 8, 31⟩ ⟨2027, 10, 1⟩ = false := by
   decide
 
 end AustrianLawLean.ZDG.Freiwilligendienst

@@ -5,12 +5,13 @@ import AustrianLawLean.GrEStG.Uebergang
 /-!
 # Grunderwerbsteuer: Die Abgabenerklärung (§ 10 GrEStG)
 
-Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0, Grunderwerbsteuergesetz 1987 (Gesetzesnummer `10004531`): § 10 (`NOR40269933`), im RIS
-bis 31. 12. 2026; Fassung ab 1. 1. 2027 im Dokument `NOR40273544` (BGBl. I Nr. 97/2025, Verschiebung: § 18 Anm. 1).
+Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0, Grunderwerbsteuergesetz 1987 (Gesetzesnummer `10004531`): § 10 (`NOR40269933`), im RIS
+bis 30. 9. 2027; Fassung ab 1. 10. 2027 im Dokument `NOR40273544` (BGBl. I Nr. 97/2025, Inkrafttreten: § 18 Abs 2x in der Fassung BGBl. I
+Nr. 129/2026).
 Für die Angaben zur Selbstberechnung: § 11 (`NOR40254516`). Zum Vergleich gelesen: die Fassungen von 2010 (`NOR40025106`), 2013 (`NOR40143653`) und 2024 (`NOR40254512`). Frühere Fassungen wurden nicht gelesen.
 
 Zitate:
-* **§ 10 Abs 1 Satz 1 GrEStG** (bis 2026): „Erwerbsvorgänge, die diesem Bundesgesetz unterliegen, sind bis zum 15. Tag des auf den Kalendermonat, in dem die Steuerschuld entstanden ist, zweitfolgenden Monats beim Finanzamt Österreich mit einer Abgabenerklärung anzuzeigen;“
+* **§ 10 Abs 1 Satz 1 GrEStG** (bis September 2027): „Erwerbsvorgänge, die diesem Bundesgesetz unterliegen, sind bis zum 15. Tag des auf den Kalendermonat, in dem die Steuerschuld entstanden ist, zweitfolgenden Monats beim Finanzamt Österreich mit einer Abgabenerklärung anzuzeigen;“
 * **§ 10 Abs 1 Satz 2 GrEStG:** „Hierzu sind die in § 9 genannten Personen sowie die Notare, Rechtsanwälte und sonstigen Bevollmächtigten, die beim Erwerb des Grundstückes oder bei Errichtung der Vertragsurkunde über den Erwerb eines Grundstückes oder bei Übertragungen von Anteilen mitgewirkt haben, zur ungeteilten Hand verpflichtet.“
 * **§ 10 Abs 1 Satz 3 GrEStG:** „Sind Erwerbsvorgänge von der Besteuerung ausgenommen, ist die Abgabenerklärung bis zum 15. Tag des auf den Kalendermonat, in dem die Steuerschuld entstanden wäre, zweitfolgenden Monats vorzulegen; in den Fällen des § 3 Abs. 1 Z 1 lit. b ist keine Abgabenerklärung vorzulegen.“
 * **§ 10 Abs 1 Satz 4 GrEStG:** „Ist über den Erwerbsvorgang eine Schrift (Urkunde, Beschluss, usw.) ausgefertigt worden, so ist sie unter Angabe des im automationsunterstützten Verfahren vergebenen Ordnungsbegriffes (Erfassungsnummer) dem Finanzamt Österreich in Abschrift zu übermitteln.“
@@ -19,9 +20,9 @@ Zitate:
 * **§ 10 Abs 2 Satz 1 und 2 GrEStG:** „Die Abgabenerklärung ist durch einen Parteienvertreter im Sinne des § 11 vorzulegen und elektronisch zu übermitteln. In den Fällen des § 3 Abs. 1 Z 4 und 5 kann die Abgabenerklärung auch durch die in § 9 genannten Personen vorgelegt und elektronisch übermittelt werden.“
 * **§ 10 Abs 2 Satz 5 GrEStG:** „Abweichend von Abs. 1 ist die Schrift nur über Verlangen der Abgabenbehörde vorzulegen;“
 * **§ 10 Abs 3 GrEStG:** „Eine Abgabenerklärung (Abs. 1) ist bis zum 15. Tag des auf den Kalendermonat, in dem die Leistung gewährt wird, zweitfolgenden Monats jedenfalls dann vorzulegen, wenn“ (Z 1 bis 3: zusätzliche Leistungen, Leistungen für den Verzicht auf den Erwerb, Leistungen eines anderen an den Veräußerer).
-* **§ 10 Abs 4 letzter Satz GrEStG ab 2027** (`NOR40273544`): „Bei Anwendung der Befreiungen gemäß § 3 Abs. 1 Z 4 oder 5 ist die Schrift in Abschrift dem Finanzamt Österreich im Rahmen der elektronischen Abgabenerklärung zu übermitteln.“
-* **§ 11 Abs 3 Satz 2 GrEStG** (bis 2026, ab 2027 Abs 4): „Entsprechen die der Selbstberechnung zugrundeliegenden Angaben nicht den tatsächlichen Gegebenheiten, haben die in § 9 genannten Personen die Verpflichtungen des § 10 zu erfüllen; § 10 Abs. 1 letzter Satz ist nicht anzuwenden.“
-* **§ 10 Abs 1 Satz 3 GrEStG ab 2027** (`NOR40273544`): „Diese Verpflichtung entfällt, wenn eine Selbstberechnung (§ 11) der Steuer erfolgt oder bei Anwendung der Befreiung gemäß § 3 Abs. 1 Z 1 lit. b.“
+* **§ 10 Abs 4 letzter Satz GrEStG ab Oktober 2027** (`NOR40273544`): „Bei Anwendung der Befreiungen gemäß § 3 Abs. 1 Z 4 oder 5 ist die Schrift in Abschrift dem Finanzamt Österreich im Rahmen der elektronischen Abgabenerklärung zu übermitteln.“
+* **§ 11 Abs 3 Satz 2 GrEStG** (bis September 2027, ab Oktober 2027 Abs 4): „Entsprechen die der Selbstberechnung zugrundeliegenden Angaben nicht den tatsächlichen Gegebenheiten, haben die in § 9 genannten Personen die Verpflichtungen des § 10 zu erfüllen; § 10 Abs. 1 letzter Satz ist nicht anzuwenden.“
+* **§ 10 Abs 1 Satz 3 GrEStG ab Oktober 2027** (`NOR40273544`): „Diese Verpflichtung entfällt, wenn eine Selbstberechnung (§ 11) der Steuer erfolgt oder bei Anwendung der Befreiung gemäß § 3 Abs. 1 Z 1 lit. b.“
 * **§ 108 Abs 3 BAO** (`NOR12043881`, siehe `BAO/Fristen`): Fällt das Fristende auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember, ist der nächste andere Tag der letzte Tag.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
@@ -36,7 +37,7 @@ Keine davon trägt zu § 10 bei.
 
 **Wortlautfragen:**
 * Abs 3 verlangt die Erklärung bei zusätzlichen Leistungen »jedenfalls«, Abs 1 Satz 5 lässt »diese Verpflichtungen« bei Selbstberechnung »insgesamt« entfallen. Ob die
-  Zusatzleistung trotz Selbstberechnung eigens zu erklären ist, sagt der Text nicht eindeutig (`zusatzleistungPflicht` bleibt offen). In der Fassung ab 2027 steht
+  Zusatzleistung trotz Selbstberechnung eigens zu erklären ist, sagt der Text nicht eindeutig (`zusatzleistungPflicht` bleibt offen). In der Fassung ab Oktober 2027 steht
   »jedenfalls« nicht mehr. Dass sie dann bei Selbstberechnung entfällt, ist eine Lesart: ob die ursprüngliche Selbstberechnung die spätere Leistung deckt, sagt Abs 1 nicht.
 * Abs 1 Satz 4 verlangt die Abschrift der Schrift, Abs 2 Satz 5 nur auf Verlangen (»Abweichend von Abs. 1«). Das Modul rechnet Satz 5 für die elektronische Erklärung.
 
@@ -44,7 +45,7 @@ Keine davon trägt zu § 10 bei.
 
 * **Gleicher Tag in beiden Fassungen:** Die Frist ist in beiden Fassungen der 15. Tag des zweitfolgenden Monats; `erklaerungsFrist` hat darum keine Fassung als Eingabe.
 * **Unrichtige Angaben (`befreit_bleibt_erklaerungspflichtig`):** Nach einer Selbstberechnung mit unrichtigen Angaben ist doch zu erklären (§ 11 Abs 3 Satz 2).
-* **Schrift ab 2027 (`schrift_beispiele`):** Bei den Befreiungen des § 3 Abs 1 Z 4 und 5 ist sie ohne Verlangen zu übermitteln.
+* **Schrift ab Oktober 2027 (`schrift_beispiele`):** Bei den Befreiungen des § 3 Abs 1 Z 4 und 5 ist sie ohne Verlangen zu übermitteln.
 * **Freie Endtage rücken (`grestg_erklaerung_beispiele`):** Schuld im November 2026: der 15. Jänner 2027 ist ein Freitag. Schuld im März 2026: der 15. Mai 2026 (Freitag);
   Schuld im Juni 2026: der 15. August 2026 ist Samstag und Feiertag, die Frist endet am 17. August.
 * **Ausgenommen heißt nicht frei von der Erklärung (`befreit_bleibt_erklaerungspflichtig`):** Nur die Befreiung des § 3 Abs 1 Z 1 lit b und die
@@ -163,7 +164,7 @@ theorem befreit_bleibt_erklaerungspflichtig :
     erklaerungPflicht false true .offen = .offen ∧ erklaerungPflicht true true .nein = .nein := by
   decide
 
-/-- § 10 Abs 3 (bis 2026) bzw. Abs 2 (ab 2027): Erklärung der zusätzlichen Leistung nach der Fassung am Tag der Handlung (`Uebergang.verfahrensfassung`).
+/-- § 10 Abs 3 (bis September 2027) bzw. Abs 2 (ab Oktober 2027): Erklärung der zusätzlichen Leistung nach der Fassung am Tag der Handlung (`Uebergang.verfahrensfassung`).
     In der alten Fassung steht „jedenfalls“ neben dem Entfall bei Selbstberechnung, daher offen; in der neuen entfällt sie nach Abs 1 bei
     Selbstberechnung (Lesart).
     @key 10004531/p10/abs3/z1, 10004531/p10/abs3/z2, 10004531/p10/abs3/z3 -/
@@ -210,7 +211,7 @@ theorem grestg_uebermittlung_beispiele :
     darfUebermitteln .andere true false = true ∧ darfUebermitteln .andere false true = false := by
   decide
 
-/-- § 10 Abs 1 Satz 4 und Abs 2 Satz 5 (bis 2026) bzw. Abs 4 letzter Satz (ab 2027): Ist die Schrift in Abschrift vorzulegen? Alt: bei ausgefertigter
+/-- § 10 Abs 1 Satz 4 und Abs 2 Satz 5 (bis September 2027) bzw. Abs 4 letzter Satz (ab Oktober 2027): Ist die Schrift in Abschrift vorzulegen? Alt: bei ausgefertigter
     Schrift nur auf Verlangen. Neu: ohne Verlangen bei den Befreiungen des § 3 Abs 1 Z 4 oder 5, sonst nicht nach § 10.
     @key 10004531/p10/abs1/satz4, 10004531/p10/abs2/satz5 -/
 def schriftVorzulegen (f : Fassung) (schriftAusgefertigt verlangt befreitZ4oder5 : Bool) : Bool :=

@@ -24,8 +24,10 @@ Alle Werte für 2027 sind kundgemacht, außer wo „noch nicht kundgemacht“ st
 | Kriegsopferversorgung: höchstens mögliche Zuschüsse ohne Rechtsanspruch (Führerschein, wenn öffentliche Verkehrsmittel unzumutbar sind; Wohnung bei Rollstuhlgebrauch; Gründung einer selbständigen Arbeit) | 508,71 €, 10 900,93 € und 7 267,28 € | unverändert | [§ 22b KOVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40019702/NOR40019702.html), [§ 22a](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40019701/NOR40019701.html) · [Modell](AustrianLawLean/KOVG/Rehabilitation.lean) |
 | Essensgutschein vom Arbeitgeber, beitragsfrei bis (Gaststätte; dann Lebensmittel) | 8 € und 2 € je Arbeitstag | unverändert | [§ 49 Abs 3 Z 12 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264389/NOR40264389.html) · [Modell](AustrianLawLean/ASVG/Entgelt49.lean) |
 | Betriebsfeier, Sachgeschenke dabei und Sachgeschenke zum Jubiläum, beitragsfrei bis | 365 €, 186 € und 186 € im Jahr | unverändert | [§ 49 Abs 3 Z 17 ASVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264389/NOR40264389.html) · [Modell](AustrianLawLean/ASVG/Entgelt49.lean) |
+| Grundwehrdienst: im Monat ohne Prämien, wenn Sie bis 31. Dezember 2026 erstmals für tauglich befunden wurden | 625,57 € | noch nicht kundgemacht | [§ 3 HGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40249191/NOR40249191.html), [§ 5](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40249193/NOR40249193.html), [BGBl. II 220/2026](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40280188/NOR40280188.html) · [Modell](AustrianLawLean/HGG/Bezuege.lean) |
 
 Rezeptgebühren zahlen Sie höchstens bis 2 % (2027: 1,875 %) Ihres Jahresnettoeinkommens ohne Sonderzahlungen ([§ 809](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269470/NOR40269470.html)). Manche zahlen kein Service-Entgelt.
+Grundwehrdienst: Wer ab 1. Jänner 2027 erstmals für tauglich befunden wird, bekommt als Monatsgeld und Grundvergütung 28,4 % statt 17,76 % des Referenzbetrags ([§ 61 Abs 21 HGG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282421/NOR40282421.html)).
 Geringfügig: Wer mit einem Job darüber liegt, ist voll versichert. Liegen erst mehrere Jobs zusammen darüber, sind Sie auch kranken- und pensionsversichert und müssen selbst Beiträge zahlen ([§ 471f](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40172563/NOR40172563.html)). Lehrlinge sind nie geringfügig beschäftigt.
 Die Grenze von 6 930 € bzw. 7 410 € gilt für einen vollen Monat. Urlaubs- und Weihnachtsgeld haben eine eigene Obergrenze und sind trotzdem beitragspflichtig ([§ 54](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40174282/NOR40174282.html)).
 
@@ -112,6 +114,15 @@ Ein Prozentsatz gilt nur für den Teil des Einkommens in seiner Stufe. Darüber 
 Absetzbeträge senken die Steuer, nicht das Einkommen. Der Familienbonus senkt die Steuer höchstens bis auf null; ab 2027 teilen Eltern ihn zum Teil anders auf.
 Alleinverdienende: Ihr Partner darf höchstens 7 411 € (2026) bzw. 7 579 € (2027) Einkünfte im Jahr haben. Alleinverdiener- und Alleinerzieherabsetzbetrag setzen ein Kind voraus. Mehr Steuerthemen auf der Seite [Steuern](steuern.html).
 
+## Selbständige und kleine Betriebe
+
+Die Beträge sind Jahresumsätze. 2027 gilt für Geschäftsjahre (Land- und Forstwirte: Kalenderjahre) ab 1. Jänner 2027.
+
+| Wofür | 2026 | 2027 | Quelle und Modell |
+|---|---|---|---|
+
+Ab 2027 zählen schon die Umsätze der zwei Geschäftsjahre davor (bei Kalenderjahr 2025 und 2026) an den neuen Beträgen. Für Einzelunternehmer, OG und KG mit Menschen als Vollhafter gilt: Lag der Umsatz in beiden Jahren höchstens bei einer Million Euro, endet eine bestehende Pflicht mit 2027; lag er in beiden darüber oder in einem bei mindestens 1 500 000 Euro, bleibt sie. Liegt sonst nur eines darüber, kann die Antwort offen sein. GmbH, AG und eingetragene Personengesellschaften ohne einen Menschen als Vollhafter (etwa GmbH & Co KG) bilanzieren immer. Freie Berufe und Land- und Forstwirte sind sonst ausgenommen ([§ 189 UGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283046/NOR40283046.html)).
+
 ## Schulden und Pfändung
 
 Beim Lohn pfändet man nie alles: Ein Teil bleibt Ihnen ([§ 291a EO](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233792/NOR40233792.html)).
@@ -130,10 +141,10 @@ Für Unterhaltsschulden gelten strengere Regeln.
 
 | Wofür | 2026 | 2027 | Quelle und Modell |
 |---|---|---|---|
-| Jahresvignette Pkw (bis 3,5 t) | 106,80 € | noch nicht kundgemacht | [§ 12 BStMG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272739/NOR40272739.html), [Verordnung 2025](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272304/NOR40272304.html) · [Modell](AustrianLawLean/BStMG/Vignette.lean) |
-| Jahresvignette Motorrad | 42,70 € | noch nicht kundgemacht | [§ 12 BStMG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272739/NOR40272739.html), Verordnung 2025 [§ 1](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272304/NOR40272304.html) · [Modell](AustrianLawLean/BStMG/Vignette.lean) |
-| Zehntagesvignette Pkw | 12,80 € | noch nicht kundgemacht | [§ 12 BStMG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272739/NOR40272739.html), Verordnung 2025 [§ 3](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272306/NOR40272306.html) · [Modell](AustrianLawLean/BStMG/Vignette.lean) |
-| Eintagesvignette Pkw | 9,60 € | noch nicht kundgemacht | [§ 12 BStMG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272739/NOR40272739.html), Verordnung 2025 [§ 4](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272307/NOR40272307.html) · [Modell](AustrianLawLean/BStMG/Vignette.lean) |
+| Jahresvignette Pkw (bis 3,5 t) | 106,80 € | 108,90 € | [§ 12 BStMG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282979/NOR40282979.html), [Verordnung 2025](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272304/NOR40272304.html) · [Modell](AustrianLawLean/BStMG/Vignette.lean) |
+| Jahresvignette Motorrad | 42,70 € | 43,50 € | [§ 12 BStMG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282979/NOR40282979.html), Verordnung 2025 [§ 1](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272304/NOR40272304.html) · [Modell](AustrianLawLean/BStMG/Vignette.lean) |
+| Zehntagesvignette Pkw | 12,80 € | 13,00 € | [§ 12 BStMG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282979/NOR40282979.html), Verordnung 2025 [§ 3](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272306/NOR40272306.html) · [Modell](AustrianLawLean/BStMG/Vignette.lean) |
+| Eintagesvignette Pkw | 9,60 € | 9,80 € | [§ 12 BStMG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282979/NOR40282979.html), Verordnung 2025 [§ 4](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272307/NOR40272307.html) · [Modell](AustrianLawLean/BStMG/Vignette.lean) |
 | Auto zulassen: höchstens dieser Kostenersatz an die Zulassungsstelle | 65,60 € | noch nicht kundgemacht | [§ 40b KFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277023/NOR40277023.html) · [Modell](AustrianLawLean/KFG/Zulassungskosten.lean) |
 | Auto aus einem anderen EU-Staat anmelden: höchstens dieser Betrag an den österreichischen Vertreter der Marke für das Eintragen der Daten (mit Umsatzsteuer) | 180 € | unverändert | [§ 28b KFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40279583/NOR40279583.html) · [Modell](AustrianLawLean/KFG/Autoimport.lean) |
 | Ausnahmegenehmigung des Landeshauptmanns für ein einzelnes Auslaufmodell, das sonst nicht mehr zugelassen werden dürfte | 50 € | unverändert | [§ 34a KFG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277018/NOR40277018.html) · [Modell](AustrianLawLean/KFG/Einzelgenehmigung.lean) |
@@ -147,7 +158,7 @@ Für Unterhaltsschulden gelten strengere Regeln.
 | Verlängerung der Lenkberechtigung, Kostenbeitrag an die Behörde (bei Lkw und Bus sind die Unterlagen für das Gutachten und der neue Führerschein von Stempelgebühren und Verwaltungsabgaben befreit, ein Kostenersatz für den Führerschein bleibt, [§ 17a FSG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40277407/NOR40277407.html)) | 16 € | unverändert | [§ 4 FSG-DV](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264488/NOR40264488.html) · [Modell](AustrianLawLean/FSGDV/Codes2.lean) |
 | Verkehrscoaching je Kurseinheit: in der Gruppe; Einzelkurs (mindestens vier Einheiten in der Gruppe oder zwei allein) | 33 €; 66 € | unverändert | [§ 15 FSG-DV](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264493/NOR40264493.html) · [Modell](AustrianLawLean/FSGDV/Verkehrscoaching14.lean) |
 
-**Vignette 2027:** Die Jahresvignette 2027 gilt schon ab 1. Dezember 2026 ([§ 11](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272738/NOR40272738.html)), seither nur noch digital. Solange keine neue Verordnung kundgemacht ist, gilt nach unserer Lesart die von 2025 weiter, sie nennt kein Ende ([§ 6](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272309/NOR40272309.html)). Prüfen Sie den Preis beim Kauf.
+**Vignette:** Für den Preis zählt der Tag, an dem Sie kaufen, nicht das Jahr der Vignette ([§ 12 Abs 6](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40282979/NOR40282979.html)). Bis 31. Dezember 2026 gelten die Preise von 2026, auch für die Jahresvignette 2027; ab 1. Jänner 2027 die Preise in der Spalte 2027. Die Jahresvignette 2027 gilt schon ab 1. Dezember 2026 und ist nur noch digital ([§ 11](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272738/NOR40272738.html)).
 **Auto zulassen:** Die 65,60 € gelten, bis ein neuer Betrag kundgemacht wird. Damit ist auch das Abmelden bezahlt. Tafeln, Pickerl und Scheckkarte kosten extra, dazu kommen eigene Gebühren.
 Bei Ausweisen zählt das Alter am Tag des Antrags. Einige Länder verlangen zum ORF-Beitrag zusätzlich eine Landesabgabe ([Modell](AustrianLawLean/LandesAbg/Sonderabgaben.lean)).
 

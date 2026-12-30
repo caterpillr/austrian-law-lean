@@ -15,7 +15,7 @@ Fassung: RIS 20.12.2026, UStG 1994 Art 21 (NOR40278432).
 Art 21 Abs 3 Satz 3 (Auszug): „Unternehmer, für die das Kalendervierteljahr der Voranmeldungszeitraum ist (§ 21 Abs. 2), haben diese Meldung bis“
 
 Weitere Bezugspunkte, jeweils nur im beschriebenen Umfang:
-* UStG 1994 § 21 (NOR40265464)
+* UStG 1994 § 21 (NOR40265464; ab 1. Jänner 2027 NOR40273701)
 * Voranmeldungs-VO § 1 (NOR40267483)
 * Voranmeldungs-VO § 2 (NOR12056698)
 * Voranmeldungs-VO § 4 (NOR40267484)

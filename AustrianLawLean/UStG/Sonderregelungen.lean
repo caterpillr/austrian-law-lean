@@ -7,6 +7,8 @@ import AustrianLawLean.UStG.Steuersatz
 
 Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, Umsatzsteuergesetz 1994 (UStG 1994, Gesetzesnummer `10004873`): § 25a (`NOR40218718`), § 25b (`NOR40246176`), § 26a (`NOR40278069`).
 
+Künftige Fassung (ab 1. Jänner 2027): § 25b `NOR40282578`.
+
 Die drei Regelungen sind je eine Sonderregelung mit eigenem Antrags- und Erklärungsverfahren (Portal des Bundesministeriums für Finanzen). Modelliert sind die Rechenregeln: Fristen, Zeiträume, Grenzen, Wirkungsbeginn. Verweise auf § 3a, § 3 Abs 8a, § 21 und § 27 liegen in anderen Teilen des Gesetzes, die Art. 25a des Anhangs (Binnenmarkt) und die Richtlinie 2006/112/EG nur im Text.
 
 Zitate:
@@ -57,6 +59,7 @@ Zitate:
   * § 25b Abs 1 Z 1 lit a: „Unternehmer im Sinne des Art. 25a Abs. 1 Z 1 lit. a bis c;“
   * § 25b Abs 1 Z 1 lit b: „andere Unternehmer, die ihr Unternehmen in einem Drittland betreiben, mit dem die Europäische Union ein Abkommen über gegenseitige Amtshilfe geschlossen hat, dessen Anwendungsbereich der Richtlinie 2010/24/EU und der Verordnung (EU) Nr. 904/2010 ähnelt, wenn die Gegenstände aus diesem Land ins Inland gelangen;“
   * § 25b Abs 1 Z 1 lit c: „Unternehmer, die von einem Vertreter gemäß Z 2 vertreten werden.“
+  * § 25b Abs 1 Z 1 idF BGBl. I Nr. 129/2026, für Umsätze nach dem 31. Dezember 2026 (§ 28 Abs 72 Z 1): lit a erhält den Zusatz „, die die Kleinunternehmerregelung gemäß § 6 Abs. 1 Z 27 nicht in Anspruch nehmen“, lit c den Zusatz „und weder die Kleinunternehmerregelung gemäß § 6 Abs. 1 Z 27 noch eine vergleichbare Sonderregelung in einem anderen Mitgliedstaat in Anspruch nehmen“.
   * § 25b Abs 1 Z 2 Satz 1: „Ein Vertreter im Sinne der Z 1 lit. c ist ein Unternehmer im Sinne des Art. 25a Abs. 1 Z 1 lit. a bis c, der von einem anderen Unternehmer für Einfuhr-Versandhandel als Steuerschuldner und zur Erfüllung der Verpflichtungen gemäß dieser Sonderregelung im Namen und für Rechnung des anderen Unternehmers benannt wird, wenn dies nicht nach Abs. 8 Z 2 oder einer vergleichbaren Sperrfrist in einem anderen Mitgliedstaat ausgeschlossen ist.“
   * § 25b Abs 1 Z 2 Satz 2: „Zudem muss der Vertreter die Voraussetzungen im Sinne des § 27 Abs. 8 erfüllen, wobei hinsichtlich § 27 Abs. 8 zweiter Satz eine Betriebsstätte im Inland ausreichend ist.“
   * § 25b Abs 2 Satz 1: „Liegen die Voraussetzungen nach Abs. 1 vor, ist dem Unternehmer eine Identifikationsnummer für die Ausübung dieser Sonderregelung zu erteilen.“

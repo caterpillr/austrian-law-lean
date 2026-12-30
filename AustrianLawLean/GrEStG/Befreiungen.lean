@@ -5,7 +5,7 @@ import AustrianLawLean.GrEStG.Uebergang
 # Grunderwerbsteuer: Befreiungen nach § 3 Abs 1 Z 1, 3 bis 6, 8 und 9 GrEStG
 
 Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0, Grunderwerbsteuergesetz 1987 (Gesetzesnummer `10004531`): § 3 (`NOR40269927`), § 18
-(`NOR40273550`). Ältere Fassungen des § 3: 2002 (`NOR40019037`), 2014 (`NOR40162263`), 2016 (`NOR40178349`), 2024 (`NOR40254509`).
+(`NOR40282691`). Ältere Fassungen des § 3: 2002 (`NOR40019037`), 2014 (`NOR40162263`), 2016 (`NOR40178349`), 2024 (`NOR40254509`).
 
 Zitate:
 * **§ 3 Abs 1 Z 1 lit a und b GrEStG:** „Von der Besteuerung sind ausgenommen: 1. a) der Erwerb eines Grundstückes, wenn der für die Berechnung der

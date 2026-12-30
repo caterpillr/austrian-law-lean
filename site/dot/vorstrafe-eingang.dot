@@ -1,0 +1,25 @@
+digraph "Vorstrafe: Kann sie getilgt werden?\nBild 1 von 8" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Vorstrafe: Kann sie getilgt werden?\nBild 1 von 8"; labelloc=t; fontname="Helvetica";
+  "gericht" [label="Hat ein Strafgericht Sie\nschuldig gesprochen (Urteil\noder Strafverfügung, auch im\nAusland) oder Ihre\nUnterbringung angeordnet?", URL="docs/AustrianLawLean/TilgG/Tilgungsfrist.html#AustrianLawLean.TilgG.Tilgungsfrist.Verurteilung", tooltip="Hat ein Strafgericht Sie schuldig gesprochen (Urteil oder Strafverfügung, auch im Ausland) oder Ihre Unterbringung angeordnet?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270719/NOR40270719.html", fillcolor="#dbe9f7"];
+  "leben" [label="Lebenslange Haft, in diesem\noder einem anderen Urteil?", URL="docs/AustrianLawLean/TilgG/Tilgungsfrist.html#AustrianLawLean.TilgG.Tilgungsfrist.untilgbar", tooltip="Lebenslange Haft, in diesem oder einem anderen Urteil?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40105172/NOR40105172.html", fillcolor="#f2f2f2"];
+  "sex5" [label="Sexualstraftat (10. Abschnitt\nStGB) mit mehr als 5 Jahren\nHaft in einem Urteil?", URL="docs/AustrianLawLean/TilgG/Tilgungsfrist.html#AustrianLawLean.TilgG.Tilgungsfrist.untilgbar", tooltip="Sexualstraftat (10. Abschnitt StGB) mit mehr als 5 Jahren Haft in einem Urteil?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40105172/NOR40105172.html", fillcolor="#f2f2f2"];
+  "alt" [label="Wurde dieses Urteil vor dem\n1. Juni 2009 ausgesprochen?", URL="docs/AustrianLawLean/TilgG/Tilgungsfrist.html#AustrianLawLean.TilgG.Tilgungsfrist.vorJuni2009Festgestellt", tooltip="Wurde dieses Urteil vor dem 1. Juni 2009 ausgesprochen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40272234/NOR40272234.html", fillcolor="#f2f2f2"];
+  "k-nie" [label="Wird nicht getilgt.\nLebenslang: nie, auch kein\nanderes Urteil.\nSexualstraftat über 5 Jahre:\naußer das Gericht erklärt sie\nauf Antrag für tilgbar\n(frühestens 15 Jahre nach\nFristbeginn). Ob dann andere\nUrteile stehen bleiben, ist\noffen. Vor dem 1. Juni 2009\nausgesprochen: Dann gilt das\nfür Sexualstraftaten nicht.", URL="docs/AustrianLawLean/TilgG/Tilgungsfrist.html#AustrianLawLean.TilgG.Tilgungsfrist.untilgbar", tooltip="Wird nicht getilgt. Lebenslang: nie, auch kein anderes Urteil. Sexualstraftat über 5 Jahre: außer das Gericht erklärt sie auf Antrag für tilgbar (frühestens 15 Jahre nach Fristbeginn). Ob dann andere Urteile stehen bleiben, ist offen. Vor dem 1. Juni 2009 ausgesprochen: Dann gilt das für Sexualstraftaten nicht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40105172/NOR40105172.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-weiter2" [label="Weiter mit Bild 2: Wann\nbeginnt die Frist?", URL="docs/AustrianLawLean/TilgG/Tilgungsfrist.html#AustrianLawLean.TilgG.Tilgungsfrist.beginn", tooltip="Weiter mit Bild 2: Wann beginnt die Frist?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12029049/NOR12029049.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-unklar1" [label="Offen. Gehen Sie davon aus,\ndass noch nichts getilgt ist.\nBeim Gericht nachfragen:\nDatum und Inhalt des Urteils,\nob alles erledigt oder eine\nStrafe verjährt ist.", URL="docs/AustrianLawLean/TilgG/Tilgungsfrist.html#AustrianLawLean.TilgG.Tilgungsfrist.beginn", tooltip="Offen. Gehen Sie davon aus, dass noch nichts getilgt ist. Beim Gericht nachfragen: Datum und Inhalt des Urteils, ob alles erledigt oder eine Strafe verjährt ist.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12029049/NOR12029049.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-keine" [label="Keine Vorstrafe nach dem\nTilgungsgesetz.\nVerwaltungsstrafe: meist 5\nJahre nach Rechtskraft\ngetilgt. Finanzstrafe vom\nAmt: eigene Fristen.\nDiversion ist kein Urteil.", URL="docs/AustrianLawLean/TilgG/Tilgungsfrist.html#AustrianLawLean.TilgG.Tilgungsfrist.Verurteilung", tooltip="Keine Vorstrafe nach dem Tilgungsgesetz. Verwaltungsstrafe: meist 5 Jahre nach Rechtskraft getilgt. Finanzstrafe vom Amt: eigene Fristen. Diversion ist kein Urteil.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270719/NOR40270719.html", fillcolor="#d0d0d0", peripheries=2];
+  "gericht" -> "leben" [label="ja"];
+  "leben" -> "k-nie" [label="ja"];
+  "leben" -> "sex5" [label="nein"];
+  "sex5" -> "alt" [label="ja"];
+  "alt" -> "k-weiter2" [label="ja"];
+  "alt" -> "k-nie" [label="nein oder\nunsicher"];
+  "sex5" -> "k-weiter2" [label="nein"];
+  "sex5" -> "k-unklar1" [label="unklar"];
+  "leben" -> "k-unklar1" [label="unklar"];
+  "gericht" -> "k-keine" [label="nein"];
+  "gericht" -> "k-unklar1" [label="unklar"];
+}
