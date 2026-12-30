@@ -64,6 +64,13 @@ Ausschlussvoraussetzungen der §§ 27, 28, 36, 38 und 41.
 * **§ 27 Abs 3 und 4 (wer entscheidet, Auswahlkriterien), § 36 Abs 2 (Auswahl), § 28 Abs 2 (wer über den Ausschluss entscheidet).**
 * **§ 34 (verkürzte Ausbildung)** steht in `SanG.Umfang`.
 
+Zuordnung der übrigen Stellen:
+
+* @nicht-modelliert p27/abs3: Wer über die Aufnahme entscheidet: Zuständigkeit.
+* @nicht-modelliert p27/abs4: Auswahl der Bewerber: Ermessen.
+* @nicht-modelliert p36/abs2: Auswahl der Bewerber: Ermessen.
+* @nicht-modelliert p28/abs2: Wer über den Ausschluss entscheidet: Zuständigkeit.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: §§ 27, 28, 36, 38, 41 SanG (Aufnahme und Ausschluss) | `venenzugang_nur_mit_arzneimittel`
@@ -92,10 +99,14 @@ inductive Ergebnis where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 27 Abs 1 Z 1: mindestens 17 Jahre alt. -/
+/-- § 27 Abs 1 Z 1: mindestens 17 Jahre alt.
+
+@key p27/abs1 -/
 def alterErreicht (b : Bewerbung) : Bool := Datum.vollendetAmAnfang b.geburt b.tag 17
 
-/-- § 27 Abs 1 und 2: Nachweise für die Ausbildung als Sanitäter. Feststehende Mängel gehen offenen Wertungen vor. -/
+/-- § 27 Abs 1 und 2: Nachweise für die Ausbildung als Sanitäter. Feststehende Mängel gehen offenen Wertungen vor.
+
+@key p27/abs2 -/
 def aufnahme (b : Bewerbung) : Option Ergebnis :=
   if Datum.lt b.tag inKraft then none
   else some <|
@@ -113,7 +124,9 @@ structure NfsBewerbung where
   einsatzStunden : Nat
   eingangstestBestanden : Bool
 
-/-- § 36 Abs 1: alle drei Nachweise. -/
+/-- § 36 Abs 1: alle drei Nachweise.
+
+@key p36/abs1 -/
 def nfsNachweise (b : NfsBewerbung) : Option Bool :=
   if Datum.lt b.tag inKraft then none
   else some (b.rettungssanitaeterBerechtigt && decide (160 ≤ b.einsatzStunden) && b.eingangstestBestanden)
@@ -134,7 +147,12 @@ structure Vorbildung where
   nkv : Bool
   notarztStunden : Nat
 
-/-- § 38 Abs 1 und 2, § 41: Zugang zur Ausbildung in einem Notfallkompetenz-Modul. -/
+/-- § 38 Abs 1 und 2, § 41: Zugang zur Ausbildung in einem Notfallkompetenz-Modul.
+
+@key p38/abs1
+@key p38/abs2
+@key p41/abs1
+@key p41/abs2 -/
 def zugang : Modul → Vorbildung → Bool
   | .arzneimittellehre, v => v.modul2Absolviert
   | .venenzugang, v => v.modul2Absolviert && v.nka
@@ -156,7 +174,11 @@ inductive Ausschluss where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 28 Abs 1, 3 und 4. -/
+/-- § 28 Abs 1, 3 und 4.
+
+@key p28/abs1
+@key p28/abs3
+@key p28/abs4 -/
 def ausschluss (tag : Datum) (wiederholungenErschoepft zielErreicht : Bool) (u : Untauglichkeit) (angehoert : Bool) :
     Option Ausschluss :=
   if Datum.lt tag inKraft then none

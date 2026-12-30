@@ -74,6 +74,34 @@ nicht als eigene Tätigkeit geführt. `allgemeine`, `besondere` und `aufsichtAus
 * **§ 10 Abs 2** (Begriff Notfallpatient) ist eine Wertung `notfallpatient` des Aufrufers; **§ 13** (Verordnung über weitere Kompetenzen).
 * **§ 14** (ehrenamtlich oder berufsmäßig, Berufsmodul), **§ 23 Abs 1** (Liste der Einrichtungen) und **Abs 2** (Dienstverhältnis), **§ 26a**.
 
+Zuordnung der übrigen Stellen:
+
+* @nicht-modelliert p10/abs1/satz1: Einleitung der Aufzählung.
+* @nicht-modelliert p10/abs1/z4: Betreuung der Geräte und Mitarbeit in der Forschung: keine Tätigkeit am Patienten, keine Bedingung im Text.
+* @nicht-modelliert p10/abs1/z5: Betreuung der Geräte und Mitarbeit in der Forschung: keine Tätigkeit am Patienten, keine Bedingung im Text.
+* @nicht-modelliert p10/abs2: Begriff Notfallpatient: Wertung `notfallpatient` des Aufrufers.
+* @nicht-modelliert p12/abs1: Umschreibung der besonderen Notfallkompetenz; das Modell unterscheidet ihre Maßnahmen nicht.
+* @nicht-modelliert p12/abs2/z1: Voraussetzungen des Erwerbs: die Berechtigung ist hier Eingabe; der Zugang zur Ausbildung steht in `SanG.Zulassung`.
+* @nicht-modelliert p12/abs2/z2: Voraussetzungen des Erwerbs: die Berechtigung ist hier Eingabe; der Zugang zur Ausbildung steht in `SanG.Zulassung`.
+* @nicht-modelliert p23/abs1/z1: Liste der Einrichtungen (Organisationen ohne eigene Bedingung).
+* @nicht-modelliert p23/abs1/z2: Liste der Einrichtungen (Organisationen ohne eigene Bedingung).
+* @nicht-modelliert p23/abs1/z3: Liste der Einrichtungen (Organisationen ohne eigene Bedingung).
+* @nicht-modelliert p23/abs1/z4: Liste der Einrichtungen (Organisationen ohne eigene Bedingung).
+* @nicht-modelliert p23/abs1/z5: Liste der Einrichtungen (Organisationen ohne eigene Bedingung).
+* @nicht-modelliert p23/abs1/z6: Liste der Einrichtungen (Organisationen ohne eigene Bedingung).
+* @nicht-modelliert p23/abs1/z7: Liste der Einrichtungen (Organisationen ohne eigene Bedingung).
+* @nicht-modelliert p23/abs2: Dienstverhältnis bei berufsmäßiger Ausübung: die berufsmäßige Ausübung ist nicht aufgenommen.
+* @nicht-modelliert p64/abs2: Vorabverordnungen ab Kundmachung: betrifft nur den Verordnungsgeber.
+* @nicht-modelliert p64/abs3: Inkrafttreten anderer Novellenbestimmungen; die Funktionen dieses Moduls hängen nicht daran.
+* @nicht-modelliert p64/abs4: Inkrafttreten anderer Novellenbestimmungen; die Funktionen dieses Moduls hängen nicht daran.
+* @nicht-modelliert p64/abs5: Inkrafttreten anderer Novellenbestimmungen; die Funktionen dieses Moduls hängen nicht daran.
+* @nicht-modelliert p64/abs6: Inkrafttreten anderer Novellenbestimmungen; die Funktionen dieses Moduls hängen nicht daran.
+* @nicht-modelliert p64/abs7: Inkrafttreten anderer Novellenbestimmungen; die Funktionen dieses Moduls hängen nicht daran.
+* @nicht-modelliert p64/abs8: Inkrafttreten anderer Novellenbestimmungen; die Funktionen dieses Moduls hängen nicht daran.
+* @nicht-modelliert p64/abs10: Inkrafttreten anderer Novellenbestimmungen; die Funktionen dieses Moduls hängen nicht daran.
+* @nicht-modelliert p64/abs9: Betrifft § 26 Abs 4, siehe `SanG.Ruhen`.
+* @nicht-modelliert p64/abs11: Frühere Fassung zu § 9 Abs 1 Z 3b; vor dem 1. 7. 2023 gibt das Modell für die Abstriche und Blutentnahmen `none`.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: §§ 9 bis 12, 23 Abs 1 SanG (Tätigkeitsbereich) | `sofortmassnahme_mit_arzt`, `ohne_berechtigung_nie_allgemein`
@@ -122,7 +150,15 @@ structure Lage where
   /-- Arzneimittel schriftlich freigegeben (Liste 1 bzw. 2). -/
   freigegeben : Bool
 
-/-- §§ 9 und 10: Ist die Tätigkeit vom Tätigkeitsbereich gedeckt? -/
+/-- §§ 9 und 10: Ist die Tätigkeit vom Tätigkeitsbereich gedeckt?
+
+@key p9/abs1
+@key p9/abs2
+@key p10/abs1/z1
+@key p10/abs1/z2
+@key p10/abs1/z3
+@key p64/abs1
+@key p64/abs12 -/
 def taetigkeit (stichtag : Datum) (s : Sanitaeter) (l : Lage) : Grundtaetigkeit → Option Antwort := fun t =>
   if Datum.lt stichtag ⟨2002, 7, 1⟩ then none
   else
@@ -160,7 +196,10 @@ structure Einsatz where
 def aerztlicherRahmen (e : Einsatz) : Bool :=
   if e.arztAnwesend then e.arztWeistAn else e.notarztVerstaendigtOderVeranlasst
 
-/-- § 11: Durchführung einer allgemeinen Notfallkompetenz. Feststehende Mängel gehen offenen Wertungen vor. -/
+/-- § 11: Durchführung einer allgemeinen Notfallkompetenz. Feststehende Mängel gehen offenen Wertungen vor.
+
+@key p11/abs1
+@key p11/abs2 -/
 def allgemeine (s : Sanitaeter) (k : Allgemein) (e : Einsatz) : Antwort :=
   let berechtigt := s.notfall && (match k with | .arzneimittel => s.nka | .venenzugang => s.nkv)
   let liste := match k with | .arzneimittel => e.freigegeben | .venenzugang => true
@@ -169,7 +208,9 @@ def allgemeine (s : Sanitaeter) (k : Allgemein) (e : Einsatz) : Antwort :=
   else .offen
 
 /-- § 12 Abs 2: Ist die Berechtigung zur besonderen Notfallkompetenz (Abschluss am `abschluss`) am Tag `stichtag`
-noch gültig? Ohne Berücksichtigung einer neuerlichen Erteilung nach Rezertifizierung. -/
+noch gültig? Ohne Berücksichtigung einer neuerlichen Erteilung nach Rezertifizierung.
+
+@key p12/abs2/s1 -/
 def besondereBefristet (abschluss stichtag : Datum) : Wertung.Wertung :=
   let ende := Datum.plusJahre abschluss 2
   if Datum.lt stichtag abschluss then .nein
@@ -180,7 +221,9 @@ def besondereBefristet (abschluss stichtag : Datum) : Wertung.Wertung :=
   else .nein
 
 /-- § 12 Abs 3: Durchführung der Tätigkeiten der besonderen Notfallkompetenz. `berechtigung` ist die nach § 12 Abs 2
-bestehende (und nicht ruhende, § 51 Abs 5) Berechtigung. -/
+bestehende (und nicht ruhende, § 51 Abs 5) Berechtigung.
+
+@key p12/abs3 -/
 def besondere (s : Sanitaeter) (berechtigung : Wertung.Wertung) (ermaechtigungSchriftlich : Bool) (e : Einsatz) : Antwort :=
   if !(s.notfall && s.nka && s.nkv) || !ermaechtigungSchriftlich || !aerztlicherRahmen e || berechtigung = .nein then
     .nichtGedeckt
@@ -191,7 +234,9 @@ def besondere (s : Sanitaeter) (berechtigung : Wertung.Wertung) (ermaechtigungSc
 
 /-- § 23 Abs 1 Schlussteil, eine notwendige Bedingung für jede Einrichtung: Die Aufsicht eines Notarztes oder
 geeigneten Arztes mit mindestens fünfjähriger einschlägiger Berufserfahrung ist gewährleistet. `erfahrungMonate`:
-einschlägige Berufserfahrung in Monaten. `true` heißt nicht, dass die Tätigkeit zulässig ist. -/
+einschlägige Berufserfahrung in Monaten. `true` heißt nicht, dass die Tätigkeit zulässig ist.
+
+@key p23/abs1/s1 -/
 def aufsichtAusreichend (aufsichtGewaehrleistet : Bool) (erfahrungMonate : Nat) : Bool :=
   aufsichtGewaehrleistet && decide (60 ≤ erfahrungMonate)
 

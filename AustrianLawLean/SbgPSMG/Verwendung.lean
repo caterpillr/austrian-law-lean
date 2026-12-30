@@ -59,6 +59,19 @@ Fundstelle. Die Begriffe „Ausbildungsbescheinigung“ und „Verkauf und Vertr
 * **Die Verwendung im Einzelnen** (§ 3 Abs 1 bis 9: Registereintrag, Kennzeichnung, Aufbrauchfrist, Nachbarn, Unfälle):
   nicht hier; siehe `SbgPSMG.Strafen` für die Strafe.
 
+Zuordnung der übrigen Stellen:
+
+* @nicht-modelliert p6/abs4: In diesem Paket nicht aufgenommen: Ausstellung und Antrag der Ausbildungsbescheinigung (Verfahren).
+* @nicht-modelliert p6/abs7: In diesem Paket nicht aufgenommen: Ausstellung und Antrag der Ausbildungsbescheinigung (Verfahren).
+* @nicht-modelliert p6/abs5: In diesem Paket nicht aufgenommen: fachliche Eignung und Zuverlässigkeit als Voraussetzungen der Ausstellung; die Bescheinigung ist hier Eingabe.
+* @nicht-modelliert p6/abs6: In diesem Paket nicht aufgenommen: fachliche Eignung und Zuverlässigkeit als Voraussetzungen der Ausstellung; die Bescheinigung ist hier Eingabe.
+* @nicht-modelliert p6/abs8: In diesem Paket nicht aufgenommen: Gültigkeitsdauer, Inhalt und Ungültigkeit der Bescheinigung; ob sie gültig ist, ist Eingabe.
+* @nicht-modelliert p6/abs9: In diesem Paket nicht aufgenommen: Gültigkeitsdauer, Inhalt und Ungültigkeit der Bescheinigung; ob sie gültig ist, ist Eingabe.
+* @nicht-modelliert p6/abs10: In diesem Paket nicht aufgenommen: Gültigkeitsdauer, Inhalt und Ungültigkeit der Bescheinigung; ob sie gültig ist, ist Eingabe.
+* @nicht-modelliert p6/abs11: In diesem Paket nicht aufgenommen: Gültigkeitsdauer, Inhalt und Ungültigkeit der Bescheinigung; ob sie gültig ist, ist Eingabe.
+* @nicht-modelliert p6/abs12: In diesem Paket nicht aufgenommen: Gleichwertigkeit von Bescheinigungen anderer Länder.
+* @nicht-modelliert p6/abs13: Zuständige Behörde.
+
 -/
 
 -- Modultabelle: § 6 Abs 1 bis 3 Sbg. PflSchMG 2014 (Alter, Schwangerschaft, Bescheinigung, Beratung) | `unter14_nein`, `verkaufsberatung_frei`
@@ -85,13 +98,18 @@ structure Person where
   /-- Tatsache: die Beratung erfolgt im Rahmen des Verkaufs und Vertriebs (§ 6 Abs 3, Ausnahme). -/
   verkaufsberatung : Bool
 
-/-- Ob § 6 Abs 1 und 2 der Verwendung nicht entgegensteht (`ja` = steht nicht entgegen, `nein` = verboten). -/
+/-- Ob § 6 Abs 1 und 2 der Verwendung nicht entgegensteht (`ja` = steht nicht entgegen, `nein` = verboten).
+
+@key p6/abs1
+@key p6/abs2 -/
 def verwendungSteht (p : Person) : Wertung :=
   if p.alterJahre < 14 ∨ p.schwanger = true then .nein
   else if p.beruflich = true then (if p.bescheinigung = true then .ja else .nein)
   else .ja
 
-/-- Ob § 6 Abs 3 der Beratung nicht entgegensteht. Im Verkauf und Vertrieb gilt Abs 3 nicht. -/
+/-- Ob § 6 Abs 3 der Beratung nicht entgegensteht. Im Verkauf und Vertrieb gilt Abs 3 nicht.
+
+@key p6/abs3 -/
 def beratungSteht (p : Person) : Wertung :=
   if p.berater = false then .ja
   else if p.verkaufsberatung = true then .ja

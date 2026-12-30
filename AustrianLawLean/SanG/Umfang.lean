@@ -71,6 +71,27 @@ keine Entscheidung zu den Stundenzahlen und zur Prüfungskommission.
 * **§ 30 Abs 1 und 4 (Zusammensetzung, Beobachter), § 31 (Zeugnisse), § 33, § 37, § 34 Abs 2 und 3 (Fächer und Verordnung), § 45, § 46.**
 * **§ 47 Abs 1** (fachliche und pädagogische Eignung) ist nicht modelliert; `lehrsanitaeterMindestens` prüft nur notwendige Bedingungen.
 
+Zuordnung der übrigen Stellen:
+
+* @nicht-modelliert p30/abs1: Zusammensetzung der Kommission: nur die Zahl der Mitglieder geht in `beschlussfaehig` und `abstimmen` ein.
+* @nicht-modelliert p30/abs4: Berechtigung, der Prüfung beizuwohnen: ohne Rechtsfolge für das Ergebnis.
+* @nicht-modelliert p34/abs2: Inhalt der verkürzten Ausbildung: Katalog.
+* @nicht-modelliert p34/abs3: Verordnungsermächtigung.
+* @nicht-modelliert p44/abs3: Verordnungsermächtigung.
+* @nicht-modelliert p35/abs1: Aufbau auf der Ausbildung zum Rettungssanitäter; die Zulassung steht in `SanG.Zulassung`.
+* @nicht-modelliert p39/z1: Lehrstoff: Katalog.
+* @nicht-modelliert p39/z2: Lehrstoff: Katalog.
+* @nicht-modelliert p39/z3: Lehrstoff: Katalog.
+* @nicht-modelliert p43/abs2/z1: Lehrstoff: Katalog.
+* @nicht-modelliert p43/abs2/z2: Lehrstoff: Katalog.
+* @nicht-modelliert p43/abs2/z3: Lehrstoff: Katalog.
+* @nicht-modelliert p40/abs2: Vertiefende Ausbildung im Praktikum: Lehrstoff, Katalog.
+* @nicht-modelliert p40/abs3: Bestätigung über das Praktikum: Nachweis ohne eigene Bedingung.
+* @nicht-modelliert p42/abs2: Bestätigung über das Praktikum: Nachweis ohne eigene Bedingung.
+* @nicht-modelliert p43/abs1: Berufsmodul als Voraussetzung der berufsmäßigen Ausübung: diese ist nicht aufgenommen.
+* @nicht-modelliert p43/abs3: Entfall des Berufsmoduls bei einer Pandemie: in diesem Paket nicht aufgenommen.
+* @nicht-modelliert p47/abs1: Fachliche und pädagogische Eignung der Lehrenden: Wertung ohne Maßstab.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: §§ 30, 32, 34, 35, 39, 40, 42 bis 44, 47 SanG (Stunden, Prüfung) | `stundensummen`, `ohne_vorsitz_nicht_beschlussfaehig`
@@ -85,25 +106,37 @@ structure Stunden where
   krankenanstalt : Nat
   praxis : Nat
 
-/-- § 32: Rettungssanitäter (`praxis` im Rettungs- und Krankentransportsystem). -/
+/-- § 32: Rettungssanitäter (`praxis` im Rettungs- und Krankentransportsystem).
+
+@key p32 -/
 def rettungssanitaeterStunden (s : Stunden) : Bool := decide (100 ≤ s.theorie) && decide (160 ≤ s.praxis)
 
 /-- § 35 Abs 2: Modul 2. `krankenanstalt` ist das Praktikum (Z 2), `praxis` die Zeit in Notarztsystemen,
-`notarztInKrankenanstalt` die auf Z 3 anrechenbare Krankenanstaltszeit (Lesart: höchstens 120). -/
+`notarztInKrankenanstalt` die auf Z 3 anrechenbare Krankenanstaltszeit (Lesart: höchstens 120).
+
+@key p35/abs2 -/
 def modul2Stunden (s : Stunden) (notarztInKrankenanstalt : Nat) : Bool :=
   decide (160 ≤ s.theorie) && decide (40 ≤ s.krankenanstalt) &&
     decide (280 ≤ s.praxis + min notarztInKrankenanstalt 120)
 
-/-- § 39: Arzneimittellehre. -/
+/-- § 39: Arzneimittellehre.
+
+@key p39/t1 -/
 def arzneimittellehreStunden (s : Stunden) : Bool := decide (40 ≤ s.theorie)
 
-/-- § 40 Abs 1: Venenzugang und Infusion. -/
+/-- § 40 Abs 1: Venenzugang und Infusion.
+
+@key p40/abs1 -/
 def venenzugangStunden (s : Stunden) : Bool := decide (10 ≤ s.theorie) && decide (40 ≤ s.krankenanstalt)
 
-/-- § 42 Abs 1: Beatmung und Intubation. -/
+/-- § 42 Abs 1: Beatmung und Intubation.
+
+@key p42/abs1 -/
 def intubationStunden (s : Stunden) : Bool := decide (30 ≤ s.theorie) && decide (80 ≤ s.krankenanstalt)
 
-/-- § 43 Abs 2: Berufsmodul (Theorie); erst ab 22. März 2020 (Fassung `NOR40221521`). -/
+/-- § 43 Abs 2: Berufsmodul (Theorie); erst ab 22. März 2020 (Fassung `NOR40221521`).
+
+@key p43/abs2/satz1 -/
 def berufsmodulStunden (stichtag : Datum) (theorie : Nat) : Option Bool :=
   if Datum.lt stichtag ⟨2020, 3, 22⟩ then none else some (decide (40 ≤ theorie))
 
@@ -115,7 +148,9 @@ inductive Vorbildung where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 34 Abs 1: berechtigt zur verkürzten Ausbildung. -/
+/-- § 34 Abs 1: berechtigt zur verkürzten Ausbildung.
+
+@key p34/abs1 -/
 def verkuerztBerechtigt : Vorbildung → Bool
   | .andere => false
   | _ => true
@@ -129,7 +164,10 @@ inductive Berufsmodul where
   deriving DecidableEq, Repr
 
 /-- § 44 Abs 1 und 2: `alle` = die Ausbildung umfasst die Inhalte des § 43 Abs 2, `haelfte` = mindestens die Hälfte.
-Wer keinem Gesundheitsberuf angehört, hat für die berufsmäßige Ausübung (§ 43 Abs 1) das ganze Berufsmodul zu machen. -/
+Wer keinem Gesundheitsberuf angehört, hat für die berufsmäßige Ausübung (§ 43 Abs 1) das ganze Berufsmodul zu machen.
+
+@key p44/abs1
+@key p44/abs2 -/
 def berufsmodul (gesundheitsberuf : Bool) (alle haelfte : Wertung.Wertung) : Berufsmodul :=
   if !gesundheitsberuf then .ganz
   else if alle = .ja then .befreit
@@ -138,7 +176,9 @@ def berufsmodul (gesundheitsberuf : Bool) (alle haelfte : Wertung.Wertung) : Ber
   else .offen
 
 /-- § 47 Abs 2: die Mindestvoraussetzungen für Lehrsanitäter; `true` heißt nicht, dass die Person geeignet ist
-(§ 47 Abs 1). `praxisMonate` = Praxis im Tätigkeitsbereich in Monaten. -/
+(§ 47 Abs 1). `praxisMonate` = Praxis im Tätigkeitsbereich in Monaten.
+
+@key p47/abs2 -/
 def lehrsanitaeterMindestens (ausbildungInDerStufe : Bool) (praxisMonate fortbildungStunden : Nat) : Bool :=
   ausbildungInDerStufe && decide (24 ≤ praxisMonate) && decide (40 ≤ fortbildungStunden)
 
@@ -151,7 +191,9 @@ structure Kommission where
   /-- Zahl der anwesenden weiteren Mitglieder oder Stellvertreter (0 bis 2). -/
   weitere : Nat
 
-/-- § 30 Abs 2. Mehr als zwei weitere Mitglieder gibt es nicht: `none`. -/
+/-- § 30 Abs 2. Mehr als zwei weitere Mitglieder gibt es nicht: `none`.
+
+@key p30/abs2 -/
 def beschlussfaehig (k : Kommission) : Option Bool :=
   if 2 < k.weitere then none
   else some (k.alleGeladen && k.vorsitzAnwesend && decide (1 ≤ k.weitere))
@@ -164,7 +206,9 @@ inductive Beschluss where
 
 /-- § 30 Abs 3: einfache Mehrheit, bei Gleichstand die Stimme des Vorsitzes. `vorsitzJa` ist seine Stimme.
 Die Zahlen enthalten die Stimme des Vorsitzes; `none`, wenn dessen Stimme nicht gezählt sein kann oder mehr als
-drei Stimmen gezählt werden (§ 30 Abs 1: drei Mitglieder). -/
+drei Stimmen gezählt werden (§ 30 Abs 1: drei Mitglieder).
+
+@key p30/abs3 -/
 def abstimmen (ja nein : Nat) (vorsitzJa : Bool) : Option Beschluss :=
   if (vorsitzJa && ja = 0) || (!vorsitzJa && nein = 0) || 3 < ja + nein then none
   else some <|

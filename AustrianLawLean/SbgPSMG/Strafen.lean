@@ -47,6 +47,11 @@ Fundstelle. Es gibt also keine Entscheidung, die § 26 auslegt. Keine Norm-Abfra
 * **Einziehung und Verfall** (§ 26 Abs 3): keine Geldstrafe, nicht modelliert.
 * **Die frühere Fassung vor dem 1. 1. 2026**: nicht modelliert.
 
+Zuordnung der übrigen Stellen:
+
+* @nicht-modelliert p26/abs2: Strafbarkeit des Versuchs: in diesem Paket nicht aufgenommen.
+* @nicht-modelliert p26/abs3: Verfall und Verwertung: Ermessen der Behörde und Rechtsfolge ohne Zahl.
+
 -/
 
 -- Modultabelle: § 26 Abs 1 und 2 Sbg. PflSchMG 2014 (Geldstrafe 10.000 Euro, Nachrang) | `strafe_ab_geltungsbeginn`, `nachrangig`
@@ -62,7 +67,9 @@ inductive Tatbestand where
   | z13 | z14 | z15 | z16 | z17 | z18 | z19 | z20 | z21 | z22 | z23
   deriving DecidableEq, Repr
 
-/-- Höchstbetrag der Geldstrafe in Cent (§ 26 Abs 1): 10.000 Euro, für jeden Punkt gleich. -/
+/-- Höchstbetrag der Geldstrafe in Cent (§ 26 Abs 1): 10.000 Euro, für jeden Punkt gleich.
+
+@key p26/abs1 -/
 def hoechstbetrag : Nat := 1000000
 
 /-- Geltungsbeginn der geltenden Fassung des § 26 (§ 29 Abs 13: 1. Jänner 2026). -/
@@ -73,7 +80,9 @@ def hoechstbetragAm (stichtag : Datum) : Option Nat :=
   if Datum.le geltungsbeginn stichtag then some hoechstbetrag else none
 
 /-- Ob die Tat eine Verwaltungsübertretung nach § 26 Abs 1 ist. `gerichtlich` ist eine Eingabe: bildet die Tat den Tatbestand
-    einer gerichtlich strafbaren Handlung, ist sie es nicht. -/
+    einer gerichtlich strafbaren Handlung, ist sie es nicht.
+
+@key p26/abs1 -/
 def verwaltungsuebertretung (gerichtlich : Wertung) : Wertung :=
   Wertung.nicht gerichtlich
 

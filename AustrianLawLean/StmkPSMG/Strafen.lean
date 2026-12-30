@@ -55,6 +55,10 @@ Gesetz als Fundstelle. Es gibt also keine Entscheidung, die § 20 auslegt. Keine
 * **Beschlagnahme und Verfall** (§§ 13, 14): keine Geldstrafe, nicht modelliert.
 * **Verfolgungsverjährung** (§ 20 Abs 2): nur benannt, nicht gerechnet.
 
+Zuordnung der übrigen Stellen:
+
+* @nicht-modelliert p20/abs2: In diesem Paket nicht aufgenommen: Verfolgungsverjährung von einem Jahr.
+
 -/
 
 -- Modultabelle: § 20 Abs 1 und 2 Stmk. PflSchMG 2012 (Strafen, Schlussteil, Wiederholung) | `stmkpsmg_gruppe_hoch_genau`, `stmkpsmg_wiederholung_doppelt`
@@ -84,7 +88,9 @@ def gruppe : Tatbestand → Gruppe
 
 end Tatbestand
 
-/-- Höchstbetrag der Geldstrafe in Cent (§ 20 Abs 1, Schlussteil). `wiederholt` ist eine Tatsache des Aufrufers. -/
+/-- Höchstbetrag der Geldstrafe in Cent (§ 20 Abs 1, Schlussteil). `wiederholt` ist eine Tatsache des Aufrufers.
+
+@key p20/abs1 -/
 def hoechstbetrag (t : Tatbestand) (wiederholt : Bool) : Nat :=
   match t.gruppe with
   | .hoch => if wiederholt then 700000 else 350000

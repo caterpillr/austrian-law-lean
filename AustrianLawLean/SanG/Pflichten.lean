@@ -75,6 +75,12 @@ Verschwiegenheit `none`. Die Aufbewahrungsfristen der §§ 5 und 60 gelten seit 
 * **Sonstige Anzeige- und Mitteilungspflichten** (§ 37 B-KJHG selbst, § 80 StPO) und die Strafbarkeit (§ 53, in `SanG.Strafen`).
 * **Beginn und Ende der Aufbewahrungsfrist:** Der Text nennt die Dauer, nicht den Beginn.
 
+Zuordnung der übrigen Stellen:
+
+* @nicht-modelliert p5/abs1: Dokumentationspflicht ohne Frist oder Betrag; Inhalt der Aufzeichnungen ist Tatfrage.
+* @nicht-modelliert p5/abs2: Einsicht und Kopien: Anspruch mit Kostenfolge, in diesem Paket nicht aufgenommen.
+* @nicht-modelliert p6/abs1: Grundsatz der Verschwiegenheit; das Modell prüft nur, wann offengelegt werden darf (`offenlegungZulaessig`).
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: §§ 5 Abs 3, 5a, 6, 7, 60 SanG (Anzeige, Verschwiegenheit) | `gefahr_hebt_willen_auf`, `sang_aufbewahrung_grenze`
@@ -83,7 +89,10 @@ namespace AustrianLawLean.SanG.Pflichten
 
 open AustrianLawLean.Grundlagen
 
-/-- § 5 Abs 3 und § 60: Mindestdauer der Aufbewahrung in Jahren, je nach Tag der Maßnahme. -/
+/-- § 5 Abs 3 und § 60: Mindestdauer der Aufbewahrung in Jahren, je nach Tag der Maßnahme.
+
+@key p5/abs3
+@key p60 -/
 def aufbewahrungJahre (massnahme : Datum) : Option Nat :=
   if Datum.lt massnahme ⟨2002, 7, 1⟩ then none
   else if Datum.le massnahme ⟨2011, 12, 31⟩ then some 7
@@ -121,7 +130,9 @@ inductive Anzeige where
   | offen
   deriving DecidableEq, Repr
 
-/-- Ausnahmen des § 5a Abs 2 (feststehend: `.ja`). -/
+/-- Ausnahmen des § 5a Abs 2 (feststehend: `.ja`).
+
+@key p5a/abs2 -/
 def ausnahmeAbs2 (l : Lage) : Wertung.Wertung :=
   let keineGefahr := Wertung.Wertung.nicht l.unmittelbareGefahr
   Wertung.Wertung.oder
@@ -131,14 +142,18 @@ def ausnahmeAbs2 (l : Lage) : Wertung.Wertung :=
     (Wertung.Wertung.ofBool (l.meldungAnEinrichtung && l.einrichtungHatAngezeigt))
 
 /-- § 5a Abs 3: nur bei Verdacht nach Z 2. Liegt zugleich ein Fall der Z 1 oder 3 vor, ist offen, ob die Anzeige
-unterbleiben darf. -/
+unterbleiben darf.
+
+@key p5a/abs3 -/
 def unterbleibenAbs3 (l : Lage) : Wertung.Wertung :=
   let kern := Wertung.Wertung.und
     (Wertung.Wertung.ofBool (l.kinderJugendliche && l.verdaechtigerAngehoeriger && l.mitteilungAnKinderUndJugendhilfe))
     l.kindeswohlErfordert
   if (l.schwereFolge || l.wehrloseVolljaehrige) && kern ≠ .nein then .offen else kern
 
-/-- § 5a: Anzeigepflicht. Seit 30. Oktober 2019. -/
+/-- § 5a: Anzeigepflicht. Seit 30. Oktober 2019.
+
+@key p5a/abs1 -/
 def anzeigepflicht (stichtag : Datum) (l : Lage) : Option Anzeige :=
   if Datum.lt stichtag ⟨2019, 10, 30⟩ then none
   else some <|
@@ -162,7 +177,11 @@ structure Offenlegung where
   /-- § 7 Abs 2: für die Betreuung, Behandlung oder Pflege erforderliche Auskunft an andere Gesundheitsberufe. -/
   gesundheitsberufErforderlich : Wertung.Wertung
 
-/-- § 6 und § 7 Abs 2: Darf offengelegt werden? `ja` = ja. `none` vor dem 30. Oktober 2019 (Abs 3 lautete anders). -/
+/-- § 6 und § 7 Abs 2: Darf offengelegt werden? `ja` = ja. `none` vor dem 30. Oktober 2019 (Abs 3 lautete anders).
+
+@key p6/abs2
+@key p6/abs3
+@key p7/abs2 -/
 def offenlegungZulaessig (stichtag : Datum) (o : Offenlegung) : Option Wertung.Wertung :=
   if Datum.lt stichtag ⟨2019, 10, 30⟩ then none
   else some <| Wertung.Wertung.oder
@@ -178,7 +197,9 @@ inductive Anfragende where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 7 Abs 1. `none` für andere Personen: der Absatz nennt sie nicht (für Gesundheitsberufe siehe Abs 2). -/
+/-- § 7 Abs 1. `none` für andere Personen: der Absatz nennt sie nicht (für Gesundheitsberufe siehe Abs 2).
+
+@key p7/abs1 -/
 def auskunftsberechtigt : Anfragende → Option Bool
   | .andere => none
   | _ => some true

@@ -45,6 +45,14 @@ Waldfeststellung, in der die Verordnung auf einen vorwiegend mit Schwarzerlen be
 
 * Der Anhang des Forstgesetzes selbst, die Verordnung nach § 1a Abs 1a und die Bestimmungen, die schon ab dem Vorhandensein des Bewuchses gelten (§ 4 Abs 1 letzter Satz).
 
+Zuordnung der übrigen Stellen:
+
+* @nicht-modelliert 10010371/p4/abs1/satz1: Aufforstung (Saat oder Pflanzung) nach zehn Jahren: nicht Gegenstand der Verordnung.
+* @nicht-modelliert 10010371/p4/abs1/z1: Aufforstung (Saat oder Pflanzung) nach zehn Jahren: nicht Gegenstand der Verordnung.
+* @nicht-modelliert 10010371/p4/abs1/s1: Bestimmungen, die schon ab dem Vorhandensein des Bewuchses gelten: nicht Gegenstand der Verordnung.
+* @nicht-modelliert 10010371/p4/abs2: Ersatzaufforstung und geförderte Aufforstung: nicht Gegenstand der Verordnung.
+* @nicht-modelliert 10010371/p4/abs3: Ersatzaufforstung und geförderte Aufforstung: nicht Gegenstand der Verordnung.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -76,7 +84,10 @@ inductive Baumart where
   | andere (forstlich : Bool)
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 1 Z 2 und Abs 1a ForstG mit Art. 1 der Verordnung: die maßgebliche Höhe in Zentimetern am Tag `stichtag`. `none`: vor dem 25. Jänner 2003, Götterbaum ab dem 3. März 2026 (Annahme 3) oder eine andere, nicht forstliche Art (Annahme 2). -/
+/-- § 4 Abs 1 Z 2 und Abs 1a ForstG mit Art. 1 der Verordnung: die maßgebliche Höhe in Zentimetern am Tag `stichtag`. `none`: vor dem 25. Jänner 2003, Götterbaum ab dem 3. März 2026 (Annahme 3) oder eine andere, nicht forstliche Art (Annahme 2).
+
+@key 10010371/p4/abs1a
+@key 20002487/art1 -/
 def bewuchshoeheCm (art : Baumart) (stichtag : Datum) : Option Nat :=
   if Datum.lt stichtag ⟨2003, 1, 25⟩ then none else
   match art with
@@ -86,7 +97,9 @@ def bewuchshoeheCm (art : Baumart) (stichtag : Datum) : Option Nat :=
   | .goetterbaum => if Datum.lt stichtag ⟨2026, 3, 3⟩ then some 600 else none
   | .andere forstlich => if forstlich then some 300 else none
 
-/-- § 4 Abs 1 Z 2: Unterliegt eine Naturverjüngung der Art dem Gesetz (Überschirmung in Prozent, Höhe in Zentimetern)? -/
+/-- § 4 Abs 1 Z 2: Unterliegt eine Naturverjüngung der Art dem Gesetz (Überschirmung in Prozent, Höhe in Zentimetern)?
+
+@key 10010371/p4/abs1/z2 -/
 def neubewaldungNachArt (art : Baumart) (ueberschirmungProzent hoeheCm : Nat) (stichtag : Datum) : Option Bool :=
   (bewuchshoeheCm art stichtag).bind fun m => Wald.neubewaldungUnterliegt (.naturverjuengung ueberschirmungProzent hoeheCm) m stichtag
 

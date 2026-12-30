@@ -69,6 +69,13 @@ Fundstelle. Der Begriff „Waldfläche“ nach dem Forstgesetz 1975 ist hier ein
 * **Feststellung durch den Magistrat** (§ 6a Abs 3, „Im Zweifel … mit Bescheid“): ein Verfahren, nicht modelliert.
 * **Aufzeichnungen** (§ 5 Abs 2): in der Strafe als Z 2 lit a benannt, nicht hier.
 
+Zuordnung der übrigen Stellen:
+
+* @nicht-modelliert p4/abs3: In diesem Paket nicht aufgenommen: Mitführen und Vorweisen der Bescheinigung und des Lichtbildausweises.
+* @nicht-modelliert p4/abs4: In diesem Paket nicht aufgenommen: Mitführen und Vorweisen der Bescheinigung und des Lichtbildausweises.
+* @nicht-modelliert p6a/abs1: In diesem Paket nicht aufgenommen: allgemeine Grundsätze der sachgerechten Verwendung und des integrierten Pflanzenschutzes (Wertungen ohne Zahl).
+* @nicht-modelliert p6a/abs4: In diesem Paket nicht aufgenommen: allgemeine Grundsätze der sachgerechten Verwendung und des integrierten Pflanzenschutzes (Wertungen ohne Zahl).
+
 -/
 
 -- Modultabelle: § 4 Abs 1 und 2, § 6a Abs 2 und 3 Wr. PflSchMG (berufliche Verwendung, Flächen, risikoarme Mittel) | `landwirtschaft_frei`, `stadt_nur_risikoarm`
@@ -118,7 +125,10 @@ def ausnahmeGilt (f : Fall) : Bool :=
   | some .sport => !f.sportUeberwiegendKinder
   | some _ => true
 
-/-- Ob § 6a Abs 2 und 3 der Verwendung nicht entgegenstehen. -/
+/-- Ob § 6a Abs 2 und 3 der Verwendung nicht entgegenstehen.
+
+@key p6a/abs2
+@key p6a/abs3 -/
 def flaecheZulaessig (f : Fall) : Wertung :=
   if f.flaeche = .landwirtschaft ∨ f.flaeche = .wald then .ja
   else if f.geringesRisiko = true ∨ f.biologisch = true then .ja
@@ -134,7 +144,10 @@ structure Person where
   /-- Tatsache: gültige Ausbildungsbescheinigung (§ 4 Abs 2, § 9e). -/
   bescheinigung : Bool
 
-/-- Ob § 4 Abs 1 und 2 dem Verwenden nicht entgegenstehen. Wer eine Bescheinigung hat, ist gleichgehalten (§ 2 Abs 10 Satz 2). -/
+/-- Ob § 4 Abs 1 und 2 dem Verwenden nicht entgegenstehen. Wer eine Bescheinigung hat, ist gleichgehalten (§ 2 Abs 10 Satz 2).
+
+@key p4/abs1
+@key p4/abs2 -/
 def personSteht (p : Person) : Wertung :=
   if p.bescheinigung = true then .ja
   else if p.beruflich = true then .nein

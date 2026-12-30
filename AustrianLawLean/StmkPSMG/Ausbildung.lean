@@ -77,6 +77,24 @@ ausgefüllt; sie sind Eingaben des Modells.
   (`beruflich`, `bescheinigung`) und übernimmt die Definitionen nur mit Z 16 Satz 2.
 * **Die Strafe** für jeden Verstoß: siehe `StmkPSMG.Strafen`.
 
+Zuordnung der übrigen Stellen:
+
+* @nicht-modelliert p3@LST40036114/abs3: In diesem Paket nicht aufgenommen: Zulassung, Kennzeichnung und Aufbrauchsfristen der Mittel.
+* @nicht-modelliert p3@LST40036114/abs4: In diesem Paket nicht aufgenommen: Zulassung, Kennzeichnung und Aufbrauchsfristen der Mittel.
+* @nicht-modelliert p3@LST40036114/abs5: In diesem Paket nicht aufgenommen: Zulassung, Kennzeichnung und Aufbrauchsfristen der Mittel.
+* @nicht-modelliert p3@LST40036114/abs6: In diesem Paket nicht aufgenommen: Zulassung, Kennzeichnung und Aufbrauchsfristen der Mittel.
+* @nicht-modelliert p3@LST40036114/abs7: In diesem Paket nicht aufgenommen: sachgemäße Verwendung (Verweis auf die Verordnung (EG) Nr. 1107/2009).
+* @nicht-modelliert p3@LST40036114/abs8: In diesem Paket nicht aufgenommen: Aufzeichnungspflicht mit Fristen (zwei Tage, drei Jahre).
+* @nicht-modelliert p3@LST40036114/abs9: In diesem Paket nicht aufgenommen: Verhaltenspflichten bei Verwendung, Lagerung, Geräten und Luftfahrzeugen.
+* @nicht-modelliert p3@LST40036114/abs10: In diesem Paket nicht aufgenommen: Verhaltenspflichten bei Verwendung, Lagerung, Geräten und Luftfahrzeugen.
+* @nicht-modelliert p3@LST40036114/abs11: In diesem Paket nicht aufgenommen: Verhaltenspflichten bei Verwendung, Lagerung, Geräten und Luftfahrzeugen.
+* @nicht-modelliert p3@LST40036114/abs12: In diesem Paket nicht aufgenommen: Verhaltenspflichten bei Verwendung, Lagerung, Geräten und Luftfahrzeugen.
+* @nicht-modelliert p3@LST40036114/abs13: In diesem Paket nicht aufgenommen: Verhaltenspflichten bei Verwendung, Lagerung, Geräten und Luftfahrzeugen.
+* @nicht-modelliert p3@LST40036114/abs14: In diesem Paket nicht aufgenommen: Verhaltenspflichten bei Verwendung, Lagerung, Geräten und Luftfahrzeugen.
+* @nicht-modelliert p3@LST40036114/abs15: In diesem Paket nicht aufgenommen: Verhaltenspflichten bei Verwendung, Lagerung, Geräten und Luftfahrzeugen.
+* @nicht-modelliert p3@LST40036114/abs16: In diesem Paket nicht aufgenommen: Verhaltenspflichten bei Verwendung, Lagerung, Geräten und Luftfahrzeugen.
+* @nicht-modelliert p3@LST40036114/abs17: In diesem Paket nicht aufgenommen: Verhaltenspflichten bei Verwendung, Lagerung, Geräten und Luftfahrzeugen.
+
 -/
 
 -- Modultabelle: § 3 Abs 1 und 2 Stmk. PflSchMG 2012 (Ausnahmen, Ausbildungsbescheinigung) | `hk_ja`, `berufliche_ohne_bescheinigung_kein_ja`
@@ -136,7 +154,10 @@ def beruflichOhneBescheinigung : Wertung → Wertung
   | .nein => .nein
 
 /-- Ob § 3 Abs 1 und 2 der Verwendung nicht entgegenstehen (Wertung: `ja` steht nicht entgegen, `nein` verboten,
-    `offen` Lesart). Wer eine Bescheinigung hat, gilt als beruflich (§ 2 Z 16 Satz 2). -/
+    `offen` Lesart). Wer eine Bescheinigung hat, gilt als beruflich (§ 2 Z 16 Satz 2).
+
+@key p3@LST40036114/abs1
+@key p3@LST40036114/abs2 -/
 def erlaubt (v : Verwendung) : Wertung :=
   if v.bescheinigung = true then .ja
   else if v.beruflich = true then beruflichOhneBescheinigung (nichtBeruflich v)

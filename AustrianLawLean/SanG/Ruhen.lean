@@ -88,6 +88,36 @@ Wertung (`entziehung`).
   Überprüfung, auf die `intubationRuht` abstellt.
 * **Die Zeiträume selbst** (wann ein Zweijahreszeitraum beginnt und endet): siehe `SanG.Berufsberechtigung`.
 
+Zuordnung der übrigen Stellen:
+
+* @nicht-modelliert p25/abs1/satz1: Örtliche Zuständigkeit der Bezirksverwaltungsbehörde.
+* @nicht-modelliert p25/abs1/z1: Örtliche Zuständigkeit der Bezirksverwaltungsbehörde.
+* @nicht-modelliert p25/abs1/z2: Örtliche Zuständigkeit der Bezirksverwaltungsbehörde.
+* @nicht-modelliert p25/abs1/z3: Örtliche Zuständigkeit der Bezirksverwaltungsbehörde.
+* @nicht-modelliert p25/abs1/z4: Örtliche Zuständigkeit der Bezirksverwaltungsbehörde.
+* @nicht-modelliert p25/abs2: Einziehung des Ausweises bei der Entziehung: Folgepflicht ohne Frist oder Betrag.
+* @nicht-modelliert p25/abs3: Wiedererteilung, wenn die Voraussetzungen wieder vorliegen: in diesem Paket nicht aufgenommen.
+* @nicht-modelliert p25/abs4: Verständigungen zwischen Behörden und Gerichten.
+* @nicht-modelliert p25/abs5: Verständigungen zwischen Behörden und Gerichten.
+* @nicht-modelliert p25/abs6: Verständigungen zwischen Behörden und Gerichten.
+* @nicht-modelliert p25/abs7: Verständigungen zwischen Behörden und Gerichten.
+* @nicht-modelliert p50/abs2: Bestätigung der Fortbildung im Pass und Bescheid bei Verweigerung: Verfahren.
+* @nicht-modelliert p50/abs3: Bestätigung der Fortbildung im Pass und Bescheid bei Verweigerung: Verfahren.
+* @nicht-modelliert p51/abs1: Pflicht zur Rezertifizierung: ihr Versäumnis ist Eingabe (`rezertifizierungNichtRechtzeitig`).
+* @nicht-modelliert p51/abs2: Eintragung der erfolgreichen Überprüfung im Fortbildungspass.
+* @nicht-modelliert p51/abs4: Eintragung der erfolgreichen Überprüfung im Fortbildungspass.
+* @nicht-modelliert p51/abs3: Überprüfung der Intubation: ihr Ergebnis ist Eingabe von `intubationRuht`.
+* @nicht-modelliert p51/abs6: Pflicht des Dienstgebers, die Überprüfung zu ermöglichen: ohne Frist oder Betrag.
+* @nicht-modelliert p64/abs2: Vorabverordnungen ab Kundmachung: betrifft nur den Verordnungsgeber.
+* @nicht-modelliert p64/abs3: Inkrafttreten anderer Novellenbestimmungen; die Funktionen dieses Moduls hängen nicht daran.
+* @nicht-modelliert p64/abs4: Inkrafttreten anderer Novellenbestimmungen; die Funktionen dieses Moduls hängen nicht daran.
+* @nicht-modelliert p64/abs5: Inkrafttreten anderer Novellenbestimmungen; die Funktionen dieses Moduls hängen nicht daran.
+* @nicht-modelliert p64/abs6: Inkrafttreten anderer Novellenbestimmungen; die Funktionen dieses Moduls hängen nicht daran.
+* @nicht-modelliert p64/abs7: Inkrafttreten anderer Novellenbestimmungen; die Funktionen dieses Moduls hängen nicht daran.
+* @nicht-modelliert p64/abs10: Inkrafttreten anderer Novellenbestimmungen; die Funktionen dieses Moduls hängen nicht daran.
+* @nicht-modelliert p64/abs11: Inkrafttreten anderer Novellenbestimmungen; die Funktionen dieses Moduls hängen nicht daran.
+* @nicht-modelliert p64/abs12: Inkrafttreten anderer Novellenbestimmungen; die Funktionen dieses Moduls hängen nicht daran.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: §§ 16, 25, 26, 50, 51 SanG (Ruhen, Entziehung, Fortbildung) | `erloschen_erst_ab_sieben`, `ruht_nie_ohne_grund`
@@ -103,7 +133,9 @@ inductive Vertrauen where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 16 Abs 2: Vorsatztat mit Freiheitsstrafe, nicht getilgt, Wiederholung bei der Tätigkeit zu befürchten. -/
+/-- § 16 Abs 2: Vorsatztat mit Freiheitsstrafe, nicht getilgt, Wiederholung bei der Tätigkeit zu befürchten.
+
+@key p16/abs2 -/
 def vertrauenAbs2 (vorsatzFreiheitsstrafe getilgt : Bool) (befuerchtung : Wertung.Wertung) : Vertrauen :=
   if !vorsatzFreiheitsstrafe || getilgt || befuerchtung = .nein then .abs2NichtErfuellt
   else if befuerchtung = .ja then .nichtVertrauenswuerdig
@@ -119,7 +151,10 @@ structure Voraussetzungen where
   fortbildungen : Bool
   rezertifizierungen : Bool
 
-/-- § 16 Abs 1: alle sechs Voraussetzungen (Fassung seit 1. Juli 2018). -/
+/-- § 16 Abs 1: alle sechs Voraussetzungen (Fassung seit 1. Juli 2018).
+
+@key p16/abs1
+@key p64/abs8 -/
 def voraussetzungen (stichtag : Datum) (v : Voraussetzungen) : Option Wertung.Wertung :=
   if Datum.lt stichtag ⟨2018, 7, 1⟩ then none
   else some <| Wertung.Wertung.und (Wertung.Wertung.und (Wertung.Wertung.und v.handlungsfaehig v.gesundheit) (Wertung.Wertung.und v.vertrauen v.sprache))
@@ -133,7 +168,9 @@ inductive Entzug where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 25 Abs 1: fehlt die Vertrauenswürdigkeit anfänglich oder ist sie weggefallen? -/
+/-- § 25 Abs 1: fehlt die Vertrauenswürdigkeit anfänglich oder ist sie weggefallen?
+
+@key p25/abs1/s1 -/
 def entziehung (stichtag : Datum) (vertrauenGegeben : Wertung.Wertung) : Option Entzug :=
   if Datum.lt stichtag ⟨2018, 7, 1⟩ then none
   else some <| match vertrauenGegeben with
@@ -147,11 +184,17 @@ structure Ruhensgruende where
   rezertifizierungNichtRechtzeitig : Bool
   eignungWeggefallen : Wertung.Wertung
 
-/-- § 26 Abs 4 und § 64 Abs 9: Einsatz bei der COVID-19-Pandemie bis 31. März 2021. -/
+/-- § 26 Abs 4 und § 64 Abs 9: Einsatz bei der COVID-19-Pandemie bis 31. März 2021.
+
+@key p26/abs4
+@key p64/abs9 -/
 def pandemieAusnahme (stichtag : Datum) (einsatzBeiPandemie : Bool) : Bool :=
   einsatzBeiPandemie && Datum.le ⟨2020, 3, 22⟩ stichtag && Datum.le stichtag ⟨2021, 3, 31⟩
 
-/-- § 26 Abs 1 und 4: Ruht die Berechtigung am Tag `stichtag` für den Einsatz? Vor dem 1. Juli 2002 `none`. -/
+/-- § 26 Abs 1 und 4: Ruht die Berechtigung am Tag `stichtag` für den Einsatz? Vor dem 1. Juli 2002 `none`.
+
+@key p26/abs1
+@key p64/abs1 -/
 def ruht (stichtag : Datum) (einsatzBeiPandemie : Bool) (g : Ruhensgruende) : Option Wertung.Wertung :=
   if Datum.lt stichtag ⟨2002, 7, 1⟩ then none
   else
@@ -163,7 +206,9 @@ def ruht (stichtag : Datum) (einsatzBeiPandemie : Bool) (g : Ruhensgruende) : Op
 /-- § 26 Abs 2 und 3: Lebt die ruhende Berechtigung wieder auf? Bei mehr als 100 nachzuholenden Stunden ist sie
 erloschen (Abs 3) und lebt nicht auf; die Ausnahme des Abs 4 betrifft nur den Pandemie-Einsatz bis 31. März 2021 und ist
 hier nicht berücksichtigt. `nachgeholt` = im fehlenden Ausmaß nachgekommen (oder nichts
-nachzuholen), `erfolgskontrolle` = durch die Einrichtung durchgeführt (nur nötig, wenn nachzuholen war). -/
+nachzuholen), `erfolgskontrolle` = durch die Einrichtung durchgeführt (nur nötig, wenn nachzuholen war).
+
+@key p26/abs2 -/
 def lebtWiederAuf (nachzuholen : Nat) (nachgeholtStunden : Nat) (erfolgskontrolle rezertifiziert : Bool)
     (eignungGegeben : Wertung.Wertung) : Wertung.Wertung :=
   Wertung.Wertung.und
@@ -174,19 +219,25 @@ def lebtWiederAuf (nachzuholen : Nat) (nachgeholtStunden : Nat) (erfolgskontroll
 /-- § 50 Abs 1: in einem Zweijahreszeitraum fehlende Stunden. -/
 def fehlendeStunden (besucht : Nat) : Nat := 16 - besucht
 
-/-- § 50 Abs 1: Fortbildungspflicht in einem Zeitraum erfüllt. -/
+/-- § 50 Abs 1: Fortbildungspflicht in einem Zeitraum erfüllt.
+
+@key p50/abs1 -/
 def fortbildungErfuellt (besucht : Nat) : Bool := decide (16 ≤ besucht)
 
 /-- Gesamtausmaß der nachzuholenden Stunden über mehrere Zeiträume (Lesart: Summe der Fehlstunden). -/
 def nachzuholen (besuchtJeZeitraum : List Nat) : Nat := (besuchtJeZeitraum.map fehlendeStunden).sum
 
 /-- § 26 Abs 3 und 4: Erlischt die Berechtigung? Mehr als 100 nachzuholende Stunden. Der Pandemie-Einsatz (Abs 4) ist
-als Parameter berücksichtigt. -/
+als Parameter berücksichtigt.
+
+@key p26/abs3 -/
 def erloschen (stichtag : Datum) (einsatzBeiPandemie : Bool) (stunden : Nat) : Option Bool :=
   if Datum.lt stichtag ⟨2002, 7, 1⟩ then none
   else some (!pandemieAusnahme stichtag einsatzBeiPandemie && decide (100 < stunden))
 
-/-- § 51 Abs 5: Ruht die Berechtigung zur Intubation? `ueberprueft` ist rechtzeitig überprüft, `bestanden` bestanden. -/
+/-- § 51 Abs 5: Ruht die Berechtigung zur Intubation? `ueberprueft` ist rechtzeitig überprüft, `bestanden` bestanden.
+
+@key p51/abs5 -/
 def intubationRuht (rechtzeitigUeberprueft bestanden : Bool) : Bool := !rechtzeitigUeberprueft || !bestanden
 
 /-! ## Beispiele an beiden Seiten der Grenzen -/

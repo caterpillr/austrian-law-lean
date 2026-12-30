@@ -63,6 +63,11 @@ Fundstelle. Es gibt also keine Entscheidung, die § 11 auslegt.
 * **Strafbemessung und Ersatzfreiheitsstrafe** (§§ 19 ff VStG 1991): nicht im Gesetz selbst.
 * **Die frühere Fassung vor dem 14. 12. 2024**: nicht modelliert.
 
+Zuordnung der übrigen Stellen:
+
+* @nicht-modelliert p11/abs2: In diesem Paket nicht aufgenommen: Strafbarkeit des Versuchs.
+* @nicht-modelliert p11/abs4: In diesem Paket nicht aufgenommen: Verfolgungsverjährung von einem Jahr.
+
 -/
 
 -- Modultabelle: § 11 Abs 1 bis 4 Wr. PflSchMG (Geldstrafen 5.000 und 1.000 Euro, Selbstgefährdung) | `wrpsmg_strafe_vor_geltungsbeginn`, `selbst_ausschluss`
@@ -105,7 +110,9 @@ def gruppe : Tatbestand → Gruppe
 
 end Tatbestand
 
-/-- Höchstbetrag der Geldstrafe in Cent (§ 11 Abs 1). Kein Wiederholungsfall in diesem Gesetz. -/
+/-- Höchstbetrag der Geldstrafe in Cent (§ 11 Abs 1). Kein Wiederholungsfall in diesem Gesetz.
+
+@key p11/abs1 -/
 def hoechstbetrag (t : Tatbestand) : Nat :=
   match t.gruppe with
   | .hoch => 500000
@@ -119,12 +126,16 @@ def hoechstbetragAm (stichtag : Datum) (t : Tatbestand) : Option Nat :=
   if Datum.le geltungsbeginn stichtag then some (hoechstbetrag t) else none
 
 /-- Ob der Ausschluss des § 11 Abs 3 greift („Die Selbstgefährdung ist nicht strafbar“). `ja`: die Tat ist nicht strafbar;
-    `nein`: der Ausschluss greift nicht; `offen`: offen. `selbst` ist eine Eingabe. -/
+    `nein`: der Ausschluss greift nicht; `offen`: offen. `selbst` ist eine Eingabe.
+
+@key p11/abs3 -/
 def selbstgefaehrdungAusgeschlossen (selbst : Wertung) : Wertung :=
   selbst
 
 /-- Ob die Tat eine Verwaltungsübertretung nach § 11 Abs 1 ist. `gerichtlich` ist eine Eingabe: bildet die Tat den Tatbestand
-    einer gerichtlich strafbaren Handlung, ist sie es nicht. -/
+    einer gerichtlich strafbaren Handlung, ist sie es nicht.
+
+@key p11/abs1 -/
 def verwaltungsuebertretung (gerichtlich : Wertung) : Wertung :=
   Wertung.nicht gerichtlich
 

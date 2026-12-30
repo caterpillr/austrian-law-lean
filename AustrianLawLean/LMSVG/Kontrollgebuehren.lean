@@ -83,6 +83,25 @@ Volltextsuche in Entscheidungstexten des LVwG: 4 Treffer (LVwG Tirol, etwa LVwG-
 * Die valorisierten Beträge (Homepage des Ministeriums), die Tarife der Länder für kleinere Betriebe, die Kosten der Versendung und Laboruntersuchung (nur als Eingabe), die tatsächlichen Lohnkosten.
 * § 3 Abs 4 und § 4 Abs 3 (Überweisung an die Agentur), § 5 Abs 1 und 2 (Beginn und Ende der Untersuchungen), Abs 5 und 7 (Dokumentation, Einsprüche), Abs 6 (Aufzeichnungszeit; in den Eingaben, Annahme 8), §§ 6 und 7.
 
+Zuordnung der übrigen Stellen:
+
+* @nicht-modelliert p1/abs1/satz1: Einleitung des Gegenstands der Verordnung.
+* @nicht-modelliert p1/abs1/z1/lita: Liste der gebührenpflichtigen Tätigkeiten: die Tätigkeit ist Eingabe durch die Wahl der Funktion.
+* @nicht-modelliert p1/abs1/z1/litb: Liste der gebührenpflichtigen Tätigkeiten: die Tätigkeit ist Eingabe durch die Wahl der Funktion.
+* @nicht-modelliert p1/abs1/z1/litc: Liste der gebührenpflichtigen Tätigkeiten: die Tätigkeit ist Eingabe durch die Wahl der Funktion.
+* @nicht-modelliert p1/abs1/z1/litd: Liste der gebührenpflichtigen Tätigkeiten: die Tätigkeit ist Eingabe durch die Wahl der Funktion.
+* @nicht-modelliert p1/abs1/z1/lite: Liste der gebührenpflichtigen Tätigkeiten: die Tätigkeit ist Eingabe durch die Wahl der Funktion.
+* @nicht-modelliert p1/abs1/z3: Weitere gebührenpflichtige Tätigkeiten: die Tätigkeit ist Eingabe durch die Wahl der Funktion.
+* @nicht-modelliert p1/abs1/z4: Weitere gebührenpflichtige Tätigkeiten: die Tätigkeit ist Eingabe durch die Wahl der Funktion.
+* @nicht-modelliert p1/abs2: Wer die Gebühr schuldet: in diesem Paket nicht aufgenommen.
+* @nicht-modelliert p3/abs4: Überweisung der eingehobenen Zuschläge an die Agentur.
+* @nicht-modelliert p4/abs3: Überweisung der eingehobenen Zuschläge an die Agentur.
+* @nicht-modelliert p5/abs1: Beginn und Ende der Untersuchungen: die erfasste Zeit ist Eingabe von `erfassteMinuten`; der Höchstwert je Tierart nach der FlUVO ist nicht aufgenommen.
+* @nicht-modelliert p5/abs2: Beginn und Ende der Untersuchungen: die erfasste Zeit ist Eingabe von `erfassteMinuten`; der Höchstwert je Tierart nach der FlUVO ist nicht aufgenommen.
+* @nicht-modelliert p5/abs5: Dokumentation und Einsprüche: Verfahren ohne Frist.
+* @nicht-modelliert p5/abs7: Dokumentation und Einsprüche: Verfahren ohne Frist.
+* @nicht-modelliert p5/abs6: Aufzeichnungszeit nach § 8 FlUVO: in der Eingabe `untersuchung` enthalten (Annahme 8).
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -113,27 +132,38 @@ def verordnungssaetze : Saetze := ⟨1650, 1050, 1350, 2345, 840, 1195⟩
 
 /-! ## Geltung -/
 
-/-- § 1 Abs 3: Die Verordnung gilt nicht für eine Notschlachtung außerhalb der festgelegten Schlachttage (ab dem 1. Juli 2010; davor `none`). -/
+/-- § 1 Abs 3: Die Verordnung gilt nicht für eine Notschlachtung außerhalb der festgelegten Schlachttage (ab dem 1. Juli 2010; davor `none`).
+
+@key p1/abs3 -/
 def anwendbar (stichtag : Datum) (notschlachtung anSchlachttag : Bool) : Option Bool :=
   if Datum.lt stichtag ⟨2010, 7, 1⟩ then none else some (!(notschlachtung && !anSchlachttag))
 
-/-- § 1 Abs 1 Z 1 mit § 64 Abs 4 LMSVG: Die Untersuchungsgebühren der Z 1 gelten nur für die großen Betriebe. `bundestarif` steht in `LMSVG.Valorisierung`. -/
+/-- § 1 Abs 1 Z 1 mit § 64 Abs 4 LMSVG: Die Untersuchungsgebühren der Z 1 gelten nur für die großen Betriebe. `bundestarif` steht in `LMSVG.Valorisierung`.
+
+@key p1/abs1/z1/satz1 -/
 def grossbetriebErfasst (grossvieheinheiten gefluegelStueck wildfleischTonnen : Nat) (zerlegungsbetrieb : Bool) (zerlegtTonnen : Nat) : Bool :=
   Valorisierung.bundestarif grossvieheinheiten gefluegelStueck wildfleischTonnen zerlegungsbetrieb zerlegtTonnen
 
 /-- § 1 Abs 1 Z 2: Fällt die Hygienekontrolle nach § 31 Abs 1 LMSVG unter die Verordnung? Zugelassene Betriebe (§ 10 Abs 1 oder 8) und Betriebe, die wöchentlich mehr als fünf Tonnen entbeintes Fleisch be- oder
-    verarbeiten und direkt an den Endverbraucher abgeben. `none` vor dem 1. Juli 2010. -/
+    verarbeiten und direkt an den Endverbraucher abgeben. `none` vor dem 1. Juli 2010.
+
+@key p1/abs1/z2 -/
 def hygiene31Erfasst (stichtag : Datum) (zugelassen : Bool) (entbeintKgJeWoche : Nat) (direktAnEndverbraucher : Bool) : Option Bool :=
   if Datum.lt stichtag ⟨2010, 7, 1⟩ then none
   else some (zugelassen || (decide (5000 < entbeintKgJeWoche) && direktAnEndverbraucher))
 
 /-! ## Zeiterfassung (§ 5 Abs 3, 4 und 8) -/
 
-/-- § 5 Abs 8 Satz 2: Die Zahl der verrechneten Viertelstunden zu `minuten` erfasster Zeit: volle Viertelstunden, eine angebrochene nur, wenn mehr als fünf Minuten angebrochen sind. -/
+/-- § 5 Abs 8 Satz 2: Die Zahl der verrechneten Viertelstunden zu `minuten` erfasster Zeit: volle Viertelstunden, eine angebrochene nur, wenn mehr als fünf Minuten angebrochen sind.
+
+@key p5/abs8 -/
 def viertelstunden (minuten : Nat) : Nat :=
   minuten / 15 + (if 5 < minuten % 15 then 1 else 0)
 
-/-- § 5 Abs 3 und 4: die erfasste Zeit eines Aufsichtsorgans in Minuten: Untersuchung oder Kontrolle (samt § 5 Abs 1 und 6, Annahme 8), vom Betrieb verursachte Wartezeit (ohne die vorher festgelegten Arbeitspausen) und je Rüstzeit zehn Minuten. -/
+/-- § 5 Abs 3 und 4: die erfasste Zeit eines Aufsichtsorgans in Minuten: Untersuchung oder Kontrolle (samt § 5 Abs 1 und 6, Annahme 8), vom Betrieb verursachte Wartezeit (ohne die vorher festgelegten Arbeitspausen) und je Rüstzeit zehn Minuten.
+
+@key p5/abs3
+@key p5/abs4 -/
 def erfassteMinuten (untersuchung wartezeitBetrieb ruestzeiten : Nat) : Nat :=
   untersuchung + wartezeitBetrieb + 10 * ruestzeiten
 
@@ -179,7 +209,9 @@ inductive Zeitlage where
   | sonnOderFeiertag
   deriving DecidableEq, Repr
 
-/-- § 2 Abs 3: der Prozentsatz der Zeitgebühr (100 ohne Zuschlag). -/
+/-- § 2 Abs 3: der Prozentsatz der Zeitgebühr (100 ohne Zuschlag).
+
+@key p2/abs3 -/
 def prozent : Zeitlage → Nat
   | .werktagTag => 100
   | .samstagTag => 150
@@ -197,7 +229,10 @@ inductive Rolle where
   deriving DecidableEq, Repr
 
 /-- § 2 Abs 1 und 4: der Satz je angefangener Viertelstunde an Werktagen tagsüber, am Tag `stichtag`. `none`: vor dem 1. Juli 2010; weiterer Untersucher im Zerlegungsbetrieb ab dem 26. Oktober 2022 (Annahme 4);
-    bei einer Gebietskörperschaft angestellter Fachassistent vor dem 26. Oktober 2022 (tatsächliche Lohnkosten). -/
+    bei einer Gebietskörperschaft angestellter Fachassistent vor dem 26. Oktober 2022 (tatsächliche Lohnkosten).
+
+@key p2/abs1
+@key p2/abs4 -/
 def satz (s : Saetze) (stichtag : Datum) (rolle : Rolle) (zerlegungsbetrieb : Bool) : Option Nat :=
   if Datum.lt stichtag ⟨2010, 7, 1⟩ then none else
   match rolle with
@@ -249,11 +284,15 @@ theorem satz_stichtage :
 
 /-! ## Verwaltungsaufwand (§ 2 Abs 2) und Absage (§ 5 Abs 4) -/
 
-/-- § 2 Abs 2 Z 1: der Verwaltungsaufwand je Betrieb und Schlachttag mit `plaetze` Untersuchungsplätzen. -/
+/-- § 2 Abs 2 Z 1: der Verwaltungsaufwand je Betrieb und Schlachttag mit `plaetze` Untersuchungsplätzen.
+
+@key p2/abs2/z1 -/
 def verwaltungSchlachttag (s : Saetze) (plaetze : Nat) : Nat :=
   s.schlachttag + s.platz * plaetze
 
-/-- § 2 Abs 2 Z 2: der Verwaltungsaufwand je Hygienekontrolle. -/
+/-- § 2 Abs 2 Z 2: der Verwaltungsaufwand je Hygienekontrolle.
+
+@key p2/abs2/z2 -/
 def verwaltungHygiene (s : Saetze) (kontrollen : Nat) : Nat :=
   s.hygienekontrolle * kontrollen
 
@@ -333,7 +372,9 @@ def rueckstandsSatz (z : Zuschlaege) : Tierart → Nat × Nat
   | .pute => (z.puteJe100, 100)
   | .kaninchenOderHase => (z.kaninchenJe100, 100)
 
-/-- § 3 Abs 1 Z 1: der Zuschlag für `stueck` geschlachtete Tiere; `none` vor dem 1. Juli 2017 oder wenn sich kein ganzer Centbetrag ergibt (Annahme 6). -/
+/-- § 3 Abs 1 Z 1: der Zuschlag für `stueck` geschlachtete Tiere; `none` vor dem 1. Juli 2017 oder wenn sich kein ganzer Centbetrag ergibt (Annahme 6).
+
+@key p3/abs1/z1 -/
 def rueckstandsZuschlag (z : Zuschlaege) (stichtag : Datum) (art : Tierart) (stueck : Nat) : Option Nat :=
   if Datum.lt stichtag ⟨2017, 7, 1⟩ then none
   else if (rueckstandsSatz z art).1 * stueck % (rueckstandsSatz z art).2 = 0 then
@@ -342,7 +383,9 @@ def rueckstandsZuschlag (z : Zuschlaege) (stichtag : Datum) (art : Tierart) (stu
 
 /-- § 3 Abs 1 Z 2 lit a und b mit § 2 Abs 3: Trichinenuntersuchung per Verdauungsmethode an einem Schlachttag mit `ansaetze` Ansätzen. Der Sachaufwand entfällt, wenn der Betrieb ihn direkt trägt; der
     Zuschlag der Zeitlage trifft nur den Personalaufwand. `none`: vor dem 1. Juli 2017, bei Untersuchung in einem zugelassenen Labor (lit c: die anfallenden Kosten), bei Verrechnung nach Zeit, wenn ein
-    Fachassistent einer Gebietskörperschaft untersucht (tatsächliche Lohnkosten) oder wenn kein ganzer Cent herauskommt. -/
+    Fachassistent einer Gebietskörperschaft untersucht (tatsächliche Lohnkosten) oder wenn kein ganzer Cent herauskommt.
+
+@key p3/abs1/z2 -/
 def trichinenZuschlag (z : Zuschlaege) (stichtag : Datum) (ansaetze : Nat)
     (zugelassenesLabor sachaufwandTraegtBetrieb nachZeit fachassistentGebietskoerperschaft : Bool) (lage : Zeitlage) : Option Nat :=
   if Datum.lt stichtag ⟨2017, 7, 1⟩ then none
@@ -353,16 +396,23 @@ def trichinenZuschlag (z : Zuschlaege) (stichtag : Datum) (ansaetze : Nat)
       (z.trichinenErster + z.trichinenWeiterer * (ansaetze - 1)) * prozent lage / 100)
   else none
 
-/-- § 3 Abs 3: Ist der Zuschlag für die Probe nach § 55 Abs 1 Z 2 LMSVG zu tragen? -/
+/-- § 3 Abs 3: Ist der Zuschlag für die Probe nach § 55 Abs 1 Z 2 LMSVG zu tragen?
+
+@key p3/abs3 -/
 def probeZuTragen (verdachtBestaetigt untauglich fallParagraph11Abs2 notschlachtungAusserhalb : Bool) : Bool :=
   (verdachtBestaetigt && untauglich) || fallParagraph11Abs2 || notschlachtungAusserhalb
 
-/-- § 3 Abs 1 Z 3 mit Abs 2 und 3: der Zuschlag je beprobtem Tier samt den Kosten der Versendung und Untersuchung (Eingabe), soweit er zu tragen ist. -/
+/-- § 3 Abs 1 Z 3 mit Abs 2 und 3: der Zuschlag je beprobtem Tier samt den Kosten der Versendung und Untersuchung (Eingabe), soweit er zu tragen ist.
+
+@key p3/abs1/z3
+@key p3/abs2 -/
 def probenZuschlag (z : Zuschlaege) (stichtag : Datum) (tiere kostenCent : Nat) (zuTragen : Bool) : Option Nat :=
   if Datum.lt stichtag ⟨2017, 7, 1⟩ then none else some (if zuTragen then z.probe * tiere + kostenCent else 0)
 
 /-- § 3 Abs 1 Z 4 mit Abs 2: der Zuschlag je beprobtem Tier bei Kontrollen nach § 2 Abs 1 Z 1 lit d (Verstoß nach der Rückstandskontrollverordnung), samt Versendung und Untersuchung; die Einschränkung des
-    Abs 3 gilt hier nicht. -/
+    Abs 3 gilt hier nicht.
+
+@key p3/abs1/z4 -/
 def verstossProbenZuschlag (z : Zuschlaege) (stichtag : Datum) (tiere kostenCent : Nat) : Option Nat :=
   if Datum.lt stichtag ⟨2017, 7, 1⟩ then none else some (z.probe * tiere + kostenCent)
 
@@ -414,7 +464,9 @@ inductive Erzeugnis where
   | fischTonnen
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 1: der Zuschlag eines Kalenderjahres in Cent mit den Beträgen `z` dieses Jahres. `none`: vor 2011; Milch und Eier 2017 (Betrag am 1. Juli 2017 geändert); Eier, wenn sich kein ganzer Cent ergibt. -/
+/-- § 4 Abs 1: der Zuschlag eines Kalenderjahres in Cent mit den Beträgen `z` dieses Jahres. `none`: vor 2011; Milch und Eier 2017 (Betrag am 1. Juli 2017 geändert); Eier, wenn sich kein ganzer Cent ergibt.
+
+@key p4/abs1 -/
 def jahresZuschlag (z : Nat → Zuschlaege) (e : Erzeugnis) (jahr menge : Nat) : Option Nat :=
   if jahr < 2011 then none else
   match e with
@@ -431,7 +483,9 @@ structure Betriebsjahr where
   kontrolliert : Bool
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 2 Satz 2: Eingehoben wird die Summe aller noch offenen Kalenderjahre, gleich ob in ihnen eine Hygienekontrolle stattfand; `none`, wenn ein Jahr offen ist. -/
+/-- § 4 Abs 2 Satz 2: Eingehoben wird die Summe aller noch offenen Kalenderjahre, gleich ob in ihnen eine Hygienekontrolle stattfand; `none`, wenn ein Jahr offen ist.
+
+@key p4/abs2 -/
 def nachverrechnung (z : Nat → Zuschlaege) (e : Erzeugnis) : List Betriebsjahr → Option Nat
   | [] => some 0
   | j :: rest => do
