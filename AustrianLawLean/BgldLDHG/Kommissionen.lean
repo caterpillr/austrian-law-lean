@@ -165,7 +165,8 @@ def bindungAnVorschlag (wahl : Datum) (vorschlag : Option Datum) (stichtag : Dat
   else
     match vorschlag with
     | some d =>
-      if Datum.le d ende then .ja
+      if Datum.lt d wahl then .offen
+      else if Datum.le d ende then .ja
       else if Datum.le d puffer then .offen
       else .nein
     | none => if Datum.lt puffer stichtag then .nein else .offen
@@ -184,6 +185,9 @@ example : bindungAnVorschlag ⟨2029, 3, 15⟩ (some ⟨2029, 5, 16⟩) ⟨2029,
 
 /-- Vorschlag zehn Tage nach dem Ende: nicht gebunden. -/
 example : bindungAnVorschlag ⟨2029, 3, 15⟩ (some ⟨2029, 5, 25⟩) ⟨2029, 6, 1⟩ = .nein := by decide
+
+/-- Ein Vorschlag von vor der Wahl ist keiner „nach der Wahl“: `offen`. -/
+example : bindungAnVorschlag ⟨2029, 3, 15⟩ (some ⟨2029, 3, 1⟩) ⟨2029, 6, 1⟩ = .offen := by decide
 
 /-- Vor der geprüften Fassung: `offen`. -/
 example : bindungAnVorschlag ⟨2025, 3, 15⟩ none ⟨2025, 12, 1⟩ = .offen := by decide
@@ -244,6 +248,7 @@ example : beschlussBgld 2 2 true = .ja := by decide
 /-- Gleichstand mit Vorsitz dagegen: `nein`. -/
 example : beschlussBgld 2 2 false = .nein := by decide
 
+/-- Ausgewiesen: Bei Gleichstand folgt das Ergebnis der Vorsitzstimme. -/
 theorem beschluss_gleich_vorsitz (n : Nat) (v : Bool) : beschlussBgld n n v = if v then .ja else .nein := by
   unfold beschlussBgld
   simp

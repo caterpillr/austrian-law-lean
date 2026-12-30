@@ -25,11 +25,11 @@ open AustrianLawLean.Grundlagen.Wertung
 theorem frage_wien_stellvertreter_verfahren :
     WrLDHG.stellvertreterVerhindertFestgestellt ⟨false, false, true⟩ = false := rfl
 
-/-- **Frage:** Die Bildungsdirektion für Wien erhält am 1. September 2024 die Nominierung meiner Vertreterin für die Funktionsperiode ab dem
-    Schuljahr 2019/20. Ist sie rechtzeitig? **Antwort:** Nein. Die Nominierung muss vor Ablauf des fünften Schuljahres kommen, das am
-    31. August 2024 endet; dann bestellt die Bildungsdirektion selbst (§ 14 Abs 1 und 2). -/
+/-- **Frage:** Die Bildungsdirektion für Wien erhält am 10. September 2024 die Nominierung meiner Vertreterin für die
+    Funktionsperiode ab dem Schuljahr 2024/25. Ist sie rechtzeitig? **Antwort:** Nein. Die Nominierung muss vor Ablauf der
+    laufenden Periode da sein, also bis Ende August 2024; danach bestellt die Bildungsdirektion selbst (§ 14 Abs 1 und 2). -/
 theorem frage_wien_nominierung_zu_spaet :
-    WrLDHG.nominierungRechtzeitig 2019 ⟨2024, 9, 1⟩ = .nein := by decide
+    WrLDHG.nominierungRechtzeitig 2024 ⟨2024, 9, 10⟩ = .nein := by decide
 
 /-! ## Burgenland -/
 

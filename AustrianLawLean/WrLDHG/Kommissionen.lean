@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -49,7 +50,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Die Lesarten
 
 * **Lesart Schuljahr (§ 14 Abs 1):** Die Funktionsperiode beginnt mit dem 1. September des ersten Schuljahres, `s`, und endet mit dem 31. August von
-  `s + 5`. Das Einlangen der Nominierung (§ 14 Abs 1 Satz 2, „gelten … als bestellt“) setzt keinen anderen Beginn; es wird nicht gerechnet.
+  `s + 5`. Die Nominierung für diese Periode muss vor dem Ende der vorangehenden da sein, also bis zum 31. August `s`
+  (`nominierungRechtzeitig`). Das Einlangen der Nominierung (§ 14 Abs 1 Satz 2, „gelten … als bestellt“) setzt keinen anderen Beginn; es wird nicht gerechnet.
   Für die am 31. Dezember 2018 bestehenden Kommissionen gilt § 18a: Ihre Periode endet am 31. August 2019; die nächste Periode beginnt am
   1. September 2019 und endet am 31. August 2024 (`funktionsperiodeEnde 2019`).
 * **Lesart „vor Ablauf“ (§ 14 Abs 1):** Der Tag 31. August ist der letzte Tag des Schuljahres. Ob eine Nominierung an diesem Tag noch „vor Ablauf“
@@ -60,9 +62,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Lesart Gleichstand (§ 8 Abs 4 Satz 4 und § 12 Abs 4):** Die Disziplinarkommission übernimmt nur den letzten Satz des § 8 Abs 4. Für sie
   steht im Gesetz also nur die Regel bei Stimmengleichheit, nicht die einfache Mehrheit. Liegt keine Gleichheit vor, ist ihr Ergebnis `offen`.
 * **Lesart Verhinderung (§ 17 Abs 2 und 3):** Die Aufzählung ist für die „auch dann als verhindert“-Fälle der Z 1 bis 3 vollständig gerechnet; Z 4 ist
-  nicht modelliert (siehe unten). Ob ein Vertreter darüber hinaus nach § 17 Abs 1 („ist verhindert“) ausfällt, ist nicht geregelt; das Modell sagt nur,
-  was die Liste trägt. Vorbehalt: Ein Stellvertreter, der nach § 17 Abs 1 Satz 2 an die Stelle eines Vertreters getreten ist, wird hier als Stellvertreter
-  behandelt; ob er danach als Vertreter gilt, sagt das Gesetz nicht.
+  nicht modelliert (siehe unten). Ob ein Vertreter darüber hinaus nach § 17 Abs 1 (Verhinderung im Allgemeinen) ausfällt, ist nicht geregelt; das Modell sagt nur,
+  was die Liste trägt. Tritt ein Stellvertreter nach § 17 Abs 4 als Vertreter ein, ist er Vertreter; dann gilt auch Z 3
+  für ihn.
 
 ## Befunde
 
@@ -73,8 +75,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Ersatz-Nominierung: nie ein sicheres Nein.** `ersatzFristWertung` gibt `ja` bis zum 42. Tag und sonst `offen`: die Ferien können die Frist nur
   verlängern. Der Satz `ersatzFrist_nie_nein` beweist das für alle Daten.
 * **Funktionsperiode läuft bis zum 31. August.** `funktionsperiodeEnde` setzt das Ende für jeden Beginn; `nominierungRechtzeitig` antwortet mit `nein`
-  erst nach dem 31. August, und das ist der Fall, in dem § 14 Abs 2 die Bildungsdirektion selbst bestellen lässt.
-* **Übergang 2019.** `uebergangBleibtFestgestellt` verlangt Bestellung vor 2019, Amt am 1. Jänner 2019 und ein Datum bis 31. August 2019. Wer nach
+  erst nach dem 31. August des Jahres, in dem die neue Periode beginnt (bei einem Wochenende erst nach dem nächsten Werktag), und das ist der Fall, in dem § 14 Abs 2 die Bildungsdirektion selbst bestellen lässt.
+* **Übergang 2019.** `uebergangBleibtFestgestellt` verlangt Bestellung vor 2019, Amt am 1. Jänner 2019, kein Ausscheiden und ein Datum vom 1. Jänner bis 31. August 2019. Wer nach
   2019 bestellt wurde, fällt nicht hinein; das ist `false`, aber ausdrücklich keine Verneinung der Mitgliedschaft.
 * **Verhinderung: nur die Liste trägt.** Ein Stellvertreter wird wegen eines anderen Senatsmitglieds nicht nach § 17 Abs 3 verhindert
   (`stellvertreterVerhindertFestgestellt_drittes_nicht`); ein Vertreter schon (`vertreterVerhindertFestgestellt_drittes`). Die Gruppenbedingung der Z 4
@@ -95,11 +97,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **§ 13:** Gruppen der Vertreter (Abs 2 bis 4), Verteilung nach d'Hondt (Abs 1, Verweis auf § 87 Abs 6 bis 8 Wiener Gemeindewahlordnung 1996;
   nicht abgeglichen), Bildungsregionen (Abs 5), Stellvertretende Reihung (Abs 6).
 * **§ 14 Abs 2 und § 17 Abs 1:** Nachbestellung und Eintritt der Stellvertreter. Die Reihung nach § 13 Abs 6 ist nicht modelliert.
-* **§ 17 Abs 2 Z 4:** Die Verhinderung bei Zuweisung außerhalb der Bildungsregion. Das Gesetz verweist auf „§ 13 Abs 1 Z 2 und 5 sowie § 13 Abs 3 Z 2“;
+* **§ 17 Abs 2 Z 4:** Die Verhinderung bei Zuweisung außerhalb der Bildungsregion. Das Gesetz verweist auf § 13 Abs 1 Z 2 und 5 sowie § 13 Abs 3 Z 2;
   § 13 Abs 1 hat keine Ziffern, es ist also unklar, ob Abs 2 gemeint ist. Die Gruppenbedingung ist deshalb `offen`, nicht modelliert.
 * **§ 18:** Verwendung der Geldstrafen und Geldbußen durch Verordnung der Landesregierung; keine Berechnung.
 * **§ 18a Abs 1 Satz 2 und 4:** anhängige Verfahren der alten Kommissionen werden neu durchgeführt; Nachbesetzung bei Ausscheiden vor dem 1. September 2019.
 * **§ 18a Abs 2 bis 4:** Übergang der pensionsrechtlichen Verfahren zur BVAEB (31. 12. 2020) und Vorbereitungshandlungen mit Datenverarbeitung.
+* **§ 20 Abs 3:** Zuständigkeit der Landesregierung für die Verleihung von Lehrerstellen bei schulfesten Stellen.
 * **§ 20:** Verweisungen auf andere Wiener Landesgesetze (jeweils geltende Fassung) und auf Bundesgesetze (Fassung vom 1. 9. 2022).
 
 ## Rechtsprechung
@@ -125,25 +128,34 @@ def funktionsperiodeEnde (s : Nat) : Datum := ⟨s + 5, 8, 31⟩
 /-- Ausgewiesen: Die Funktionsperiode 2018/19 endet am 31. August 2023. -/
 theorem funktionsperiode_2018 : funktionsperiodeEnde 2018 = ⟨2023, 8, 31⟩ := rfl
 
-/-- § 14 Abs 1 „jeweils vor Ablauf des fünften Schuljahres“ mit § 14 Abs 2 als Folge einer verspäteten Nominierung. Am letzten Tag `offen`
-    (Lesart „vor Ablauf“). -/
+/-- § 14 Abs 1 „jeweils vor Ablauf des fünften Schuljahres“ mit § 14 Abs 2 als Folge einer verspäteten Nominierung. `s`: das
+    Jahr, in dem die neue Funktionsperiode am 1. September beginnt; nominiert wird vor dem Ende der laufenden Periode, also bis
+    zum 31. August `s`. An diesem Tag `offen` (Lesart „vor Ablauf“). Fällt der 31. August auf ein Wochenende, bleibt es bis zum
+    nächsten Werktag `offen` (eine Verschiebung regelt das Gesetz nicht). -/
 def nominierungRechtzeitig (s : Nat) (nominiert : Datum) : Wertung :=
   if Datum.lt nominiert geltungsbeginnWien then .offen
-  else if Datum.lt nominiert (funktionsperiodeEnde s) then .ja
-  else if nominiert = funktionsperiodeEnde s then .offen
+  else if Datum.lt nominiert ⟨s, 8, 31⟩ then .ja
+  else if Datum.toTag nominiert ≤ (Fristende.endeAvgOderArt5 ⟨s, 8, 31⟩).spaet then .offen
   else .nein
 
-/-- Am 30. August vor Ende: rechtzeitig. -/
-example : nominierungRechtzeitig 2018 ⟨2023, 8, 30⟩ = .ja := by decide
+/-- Für die Periode ab 1. September 2023: am 30. August rechtzeitig. -/
+example : nominierungRechtzeitig 2023 ⟨2023, 8, 30⟩ = .ja := by decide
 
 /-- Am 31. August: nicht entschieden (Lesart). -/
-example : nominierungRechtzeitig 2018 ⟨2023, 8, 31⟩ = .offen := by decide
+example : nominierungRechtzeitig 2023 ⟨2023, 8, 31⟩ = .offen := by decide
 
 /-- Vor der geprüften Fassung (vor 1. Jänner 2019): `offen`, auch wenn das Datum sonst passt. -/
-example : nominierungRechtzeitig 2016 ⟨2018, 12, 31⟩ = .offen := by decide
+example : nominierungRechtzeitig 2019 ⟨2018, 12, 31⟩ = .offen := by decide
 
 /-- Am 1. September: zu spät, § 14 Abs 2 greift. -/
-example : nominierungRechtzeitig 2018 ⟨2023, 9, 1⟩ = .nein := by decide
+example : nominierungRechtzeitig 2023 ⟨2023, 9, 1⟩ = .nein := by decide
+
+/-- Der 31. August 2019 ist ein Samstag: am Montag, 2. September, noch `offen`, am 3. September zu spät. -/
+example : nominierungRechtzeitig 2019 ⟨2019, 9, 2⟩ = .offen ∧ nominierungRechtzeitig 2019 ⟨2019, 9, 3⟩ = .nein := by
+  decide +kernel
+
+/-- Eine Nominierung zwei Jahre nach dem Beginn der Periode ist zu spät. -/
+example : nominierungRechtzeitig 2019 ⟨2021, 6, 1⟩ = .nein := by decide
 
 /-- Ersatz-Nominierung § 17 Abs 4: sechs Wochen (42 Tage) ab Kenntnis. Die Ferien verlängern die Frist; sie fehlen im Modell. Innerhalb von 42 Tagen
     `ja`, sonst `offen`. Nie `nein`. -/
@@ -231,19 +243,23 @@ theorem dkGleichstand_ohne_gleichheit (ja nein : Nat) (v : Bool) (h : ja ≠ nei
   unfold dkGleichstand
   simp [h]
 
-/-- Übergang § 18a Abs 1: Mitglieder, die vor dem 1. Jänner 2019 bestellt wurden und am 1. Jänner 2019 im Amt sind, bleiben bis 31. August 2019.
-    Die beiden Eingaben sind Tatsachen; ohne sie greift § 18a nicht. -/
-def uebergangBleibtFestgestellt (bestelltVor2019 imAmt2019 : Bool) (am : Datum) : Bool :=
-  bestelltVor2019 && imAmt2019 && Datum.le am ⟨2019, 8, 31⟩
+/-- Übergang § 18a Abs 1: Mitglieder, die vor dem 1. Jänner 2019 bestellt wurden und am 1. Jänner 2019 im Amt sind, bleiben bis
+    31. August 2019. `nichtAusgeschieden`: Das Mitglied ist bis zum Tag `am` nicht ausgeschieden (§ 18a Abs 1 Satz 4, § 8 Abs 2).
+    Die Eingaben sind Tatsachen; `false` heißt nur, dass § 18a das Verbleiben nicht anordnet. -/
+def uebergangBleibtFestgestellt (bestelltVor2019 imAmt2019 nichtAusgeschieden : Bool) (am : Datum) : Bool :=
+  bestelltVor2019 && imAmt2019 && nichtAusgeschieden && Datum.le ⟨2019, 1, 1⟩ am && Datum.le am ⟨2019, 8, 31⟩
 
 /-- Am 31. August 2019 noch im Amt. -/
-example : uebergangBleibtFestgestellt true true ⟨2019, 8, 31⟩ = true := rfl
+example : uebergangBleibtFestgestellt true true true ⟨2019, 8, 31⟩ = true := rfl
 
 /-- Am 1. September 2019 nicht mehr. -/
-example : uebergangBleibtFestgestellt true true ⟨2019, 9, 1⟩ = false := rfl
+example : uebergangBleibtFestgestellt true true true ⟨2019, 9, 1⟩ = false := rfl
 
-/-- Nach 2019 bestellt: nicht von § 18a erfasst (`false` heißt hier nur „nicht erfasst“). -/
-example : uebergangBleibtFestgestellt false true ⟨2019, 8, 1⟩ = false := rfl
+/-- Nach 2019 bestellt: nicht von § 18a erfasst (`false` heißt hier nur ‚nicht erfasst‘). -/
+example : uebergangBleibtFestgestellt false true true ⟨2019, 8, 1⟩ = false := rfl
+
+/-- Ausgeschieden: § 18a hält das Mitglied nicht im Amt. -/
+example : uebergangBleibtFestgestellt true true false ⟨2019, 5, 1⟩ = false := rfl
 
 /-- Die erste Pflichtverletzung maßgebend (§ 12 Abs 1 Satz 2): der früheste Zeitpunkt der Liste. -/
 def fruehere (a b : Datum) : Datum := if Datum.le a b then a else b
