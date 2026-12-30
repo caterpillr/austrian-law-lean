@@ -7,6 +7,7 @@ Fassung: RIS, Gesamtfassung am 29. Dezember 2026 (Gesetzesnummer 20001217). § 5
 29. September 2021.
 
 Zitate (wörtlich, gekürzt mit […]):
+* **§ 2 Abs 1 Z 6** (`LBG40024973`, seit 29. September 2022): „Klimaanlagen mit einer Nennleistung von mehr als 12 kW“
 * **§ 51 Abs 1**: „mit einer Geldstrafe bis zu 7 200 Euro zu bestrafen, wer […]“
 * **§ 51 Abs 1 Z 19**: „als Betreiberin oder Betreiber die Errichtung oder den Austausch einer Feuerungsanlage, eines Blockheizkraftwerks oder von wesentlichen Teilen davon gemäß § 23 Abs. 2 der Überwachungsstelle nicht oder nicht fristgerecht meldet;“
 * **§ 51 Abs 1 Z 20**: „als Betreiberin oder Betreiber eine erstmalige oder wiederkehrende Überprüfung gemäß § 25 Abs. 5, § 26 Abs. 1, 4 und 5, § 27 Abs. 1 und 4 oder § 28 Abs. 5 und 6 nicht veranlasst;“
