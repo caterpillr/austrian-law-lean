@@ -484,6 +484,7 @@ import AustrianLawLean.Alltagsfristen.StHSchG
 import AustrianLawLean.Alltagsfristen.StmkKSG
 import AustrianLawLean.Alltagsfristen.StmkStrG
 import AustrianLawLean.Alltagsfristen.StmkVolksrechteG
+import AustrianLawLean.Alltagsfristen.StPO
 import AustrianLawLean.Alltagsfristen.StWG
 import AustrianLawLean.Alltagsfristen.TAG
 import AustrianLawLean.Alltagsfristen.TirAbgG
@@ -7292,6 +7293,7 @@ import AustrianLawLean.WEviG.Verlegung
 import AustrianLawLean.WFBG.BeitragAllaussagen
 import AustrianLawLean.WFBG.Wohnbaufoerderungsbeitrag
 import AustrianLawLean.WG.Aufschub
+import AustrianLawLean.WG.Grundwehrdienst
 import AustrianLawLean.WG.Stellung
 import AustrianLawLean.WG.Wehrpflicht
 import AustrianLawLean.WGG.AbrechnungWohnungseigentum
@@ -7558,6 +7560,7 @@ import AustrianLawLean.ZDG.Erloeschen
 import AustrianLawLean.ZDG.Freiwilligendienst
 import AustrianLawLean.ZDG.Pflichten
 import AustrianLawLean.ZDG.Strafen
+import AustrianLawLean.ZDG.Verlaengerung
 import AustrianLawLean.ZDG.Vertretung
 import AustrianLawLean.ZDG.Widerruf
 import AustrianLawLean.ZDG.Zivildiensterklaerung

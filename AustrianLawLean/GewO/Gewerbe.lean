@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Wertung
 # Gewerbe: Gewerbsmäßigkeit, freie und reglementierte Gewerbe, Anmeldung, Ausschlussgründe
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Gewerbeordnung 1994: § 1
-(`NOR40204188`), § 2 (`NOR40281307`), § 5 (`NOR40194266`), § 13 (`NOR40263411`), § 16
+(`NOR40204188`), § 2 (`NOR40282671`, seit 29. Dezember 2026), § 5 (`NOR40194266`), § 13 (`NOR40263411`), § 16
 (`NOR40058312`), § 94 (`NOR40194282`), § 339 (`NOR40263417`).
 
 Zitate:

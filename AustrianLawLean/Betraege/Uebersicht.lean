@@ -2,6 +2,7 @@ import AustrianLawLean.KOVG.Rehabilitation
 import AustrianLawLean.ASVG.Heilbehelfe137
 import AustrianLawLean.ASVG.RehaKur154a
 import AustrianLawLean.HG.Beitrag
+import AustrianLawLean.HGG.Bezuege
 import AustrianLawLean.BgldSHG.Anspruch
 import AustrianLawLean.UG.Studienbeitrag
 import AustrianLawLean.KFG.Zulassungskosten
@@ -261,6 +262,12 @@ def heimbeihilfe : Jahr → List Nat
   | .j2026 => ((SchBG.Hoehe.betraegeFuerSchuljahr 2026).map (·.grundHeim * 100)).toList
   | .j2027 => ((SchBG.Hoehe.betraegeFuerSchuljahr 2027).map (·.grundHeim * 100)).toList
 
+/-- Grundwehrdienst, Monatsbezug ohne Prämien in Cent (§§ 3, 5 HGG 2001) für alle, die bis 2026 erstmals für tauglich befunden
+    wurden (§ 61 Abs 21). 2027: Referenzbetrag noch nicht festgestellt, daher leer. -/
+def grundwehrdienst : Jahr → List Nat
+  | .j2026 => (HGG.Bezuege.monatsbezug ⟨2026, 3, 2⟩ HGG.Bezuege.feststellung2026 false .keine).toList
+  | .j2027 => []
+
 /-- Ausgleichszulagenrichtsatz je Monat, alleinstehend, in Cent. -/
 def richtsatzAlleinstehend : Jahr → List Nat
   | .j2026 => [richtsatzAlleinstehend2026]
@@ -405,22 +412,22 @@ def hoechstberechnungsgrundlage : Jahr → List Nat
 /-- Jahresvignette für Pkw, in Cent. -/
 def vignettePkwJahr : Jahr → List Nat
   | .j2026 => [BStMG.Vignette.preis BStMG.Vignette.preise2025 .mehrspurig .jahres]
-  | .j2027 => []
+  | .j2027 => [BStMG.Vignette.preis BStMG.Vignette.preise2027 .mehrspurig .jahres]
 
 /-- Jahresvignette für Motorräder, in Cent. -/
 def vignetteMotorradJahr : Jahr → List Nat
   | .j2026 => [BStMG.Vignette.preis BStMG.Vignette.preise2025 .einspurig .jahres]
-  | .j2027 => []
+  | .j2027 => [BStMG.Vignette.preis BStMG.Vignette.preise2027 .einspurig .jahres]
 
 /-- Zehntagesvignette für Pkw, in Cent. -/
 def vignettePkwZehnTage : Jahr → List Nat
   | .j2026 => [BStMG.Vignette.preis BStMG.Vignette.preise2025 .mehrspurig .zehntages]
-  | .j2027 => []
+  | .j2027 => [BStMG.Vignette.preis BStMG.Vignette.preise2027 .mehrspurig .zehntages]
 
 /-- Eintagesvignette für Pkw, in Cent. -/
 def vignettePkwEinTag : Jahr → List Nat
   | .j2026 => [BStMG.Vignette.preis BStMG.Vignette.preise2025 .mehrspurig .eintages]
-  | .j2027 => []
+  | .j2027 => [BStMG.Vignette.preis BStMG.Vignette.preise2027 .mehrspurig .eintages]
 
 /-- Zulassung eines Autos: höchster Kostenersatz der Zulassungsstelle, in Cent. Er ändert sich mit einer Kundmachung während des Jahres. -/
 def zulassungKostenersatz : Jahr → List Nat
@@ -510,6 +517,7 @@ theorem zeileFreifahrtEigenanteil : freifahrtEigenanteil .j2026 = [2960] ∧ fre
 theorem zeileSchulfahrtbeihilfe : schulfahrtbeihilfe .j2026 = [3000, 4500] ∧ schulfahrtbeihilfe .j2027 = [3000, 4500] := by decide
 theorem zeileLehrlingsfahrten : lehrlingsfahrten .j2026 = [2400, 3600] ∧ lehrlingsfahrten .j2027 = [2400, 3600] := by decide
 theorem zeileStudienbeitrag : studienbeitrag .j2026 = [36336, 72672] ∧ studienbeitrag .j2027 = [36336, 72672] := by decide
+theorem zeileGrundwehrdienst : grundwehrdienst .j2026 = [62557] ∧ grundwehrdienst .j2027 = [] := by decide
 theorem zeileRichtsatzAlleinstehend : richtsatzAlleinstehend .j2026 = [130839] ∧ richtsatzAlleinstehend .j2027 = [135157] := by decide
 theorem zeileRichtsatzPaar : richtsatzPaar .j2026 = [206412] ∧ richtsatzPaar .j2027 = [213224] := by decide
 theorem zeileRichtsatzKind : richtsatzKind .j2026 = [20188] ∧ richtsatzKind .j2027 = [20854] := by decide
@@ -538,10 +546,10 @@ theorem zeileExistenzminimumMitSonderzahlung : existenzminimumMitSonderzahlung .
 theorem zeileExistenzminimumOhneSonderzahlung : existenzminimumOhneSonderzahlung .j2026 = [152600] ∧ existenzminimumOhneSonderzahlung .j2027 = [157600] := by decide
 theorem zeileUnterhaltsZuschlag : unterhaltsZuschlag .j2026 = [26100] ∧ unterhaltsZuschlag .j2027 = [27000] := by decide
 theorem zeileHoechstberechnungsgrundlage : hoechstberechnungsgrundlage .j2026 = [522000] ∧ hoechstberechnungsgrundlage .j2027 = [540000] := by decide
-theorem zeileVignettePkwJahr : vignettePkwJahr .j2026 = [10680] ∧ vignettePkwJahr .j2027 = [] := by decide
-theorem zeileVignetteMotorradJahr : vignetteMotorradJahr .j2026 = [4270] ∧ vignetteMotorradJahr .j2027 = [] := by decide
-theorem zeileVignettePkwZehnTage : vignettePkwZehnTage .j2026 = [1280] ∧ vignettePkwZehnTage .j2027 = [] := by decide
-theorem zeileVignettePkwEinTag : vignettePkwEinTag .j2026 = [960] ∧ vignettePkwEinTag .j2027 = [] := by decide
+theorem zeileVignettePkwJahr : vignettePkwJahr .j2026 = [10680] ∧ vignettePkwJahr .j2027 = [10890] := by decide
+theorem zeileVignetteMotorradJahr : vignetteMotorradJahr .j2026 = [4270] ∧ vignetteMotorradJahr .j2027 = [4350] := by decide
+theorem zeileVignettePkwZehnTage : vignettePkwZehnTage .j2026 = [1280] ∧ vignettePkwZehnTage .j2027 = [1300] := by decide
+theorem zeileVignettePkwEinTag : vignettePkwEinTag .j2026 = [960] ∧ vignettePkwEinTag .j2027 = [980] := by decide
 theorem zeileZulassungKostenersatz : zulassungKostenersatz .j2026 = [6560] ∧ zulassungKostenersatz .j2027 = [] := by decide
 theorem zeileImportEintragung : importEintragung .j2026 = [18000] ∧ importEintragung .j2027 = [18000] := by decide
 theorem zeileAuslaufmodellAusnahme : auslaufmodellAusnahme .j2026 = [5000] ∧ auslaufmodellAusnahme .j2027 = [5000] := by decide

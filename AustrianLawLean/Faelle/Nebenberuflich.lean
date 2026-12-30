@@ -33,7 +33,7 @@ sie 2026 mit dem Gehalt zusammen mehr als ohne die Nebentätigkeit?
   (`lena_gewerbe`). Wäre es eine Unternehmensberatung (§ 94 Z 74), fehlte ihr der Befähigungsnachweis.
 * **Unternehmerin, aber nicht rechnungslegungspflichtig:** Sie betreibt ein Unternehmen
   (§ 1 UGB), das Erste Buch gilt für sie; unter 700 000 Euro Umsatz besteht keine Rechnungslegungspflicht
-  (§ 189 Abs 1 Z 3 UGB), also darf sie die Einnahmen-Ausgaben-Rechnung wählen (`lena_unternehmerin`).
+  (§ 189 Abs 1 Z 3 UGB; für Geschäftsjahre ab 2027 eine Million), also darf sie die Einnahmen-Ausgaben-Rechnung wählen (`lena_unternehmerin`).
 * **Kleinunternehmerin:** 40 000 Euro Umsatz sind befreit; ohne Umsatzsteuer, aber auch ohne
   Vorsteuerabzug. Bei 58 000 Euro im Jahr 2027 bleibt das Jahr befreit (Toleranz bis 60 500 Euro),
   2028 aber nicht mehr, weil das Vorjahr über 55 000 Euro lag; bei 65 000 Euro endet die Befreiung

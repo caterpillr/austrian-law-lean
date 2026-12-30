@@ -54,7 +54,7 @@ Haus geht, Grunderwerbsteuer und Einkommensteuer.
 RIS, Fassung vom 5. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten Modulen: BAO § 121a
 (`NOR40217477`; ab 2028 künftige Fassung `NOR40274641`), BAO § 25 (`NOR40112945`); FinStrG § 49a
 (`NOR40123234`); EStG § 6 (`NOR40254928`), § 30 (`NOR40279891`); GrEStG § 1 (`NOR40269926`), § 7
-(`NOR40273540`).
+(`NOR40273538`).
 
 ## Nicht modelliert
 

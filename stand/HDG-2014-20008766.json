@@ -73,6 +73,9 @@
       "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/HDG/Strafrahmen.lean"
+      ],
+      "bekannt": [
+        "NOR40282406"
       ]
     },
     {
@@ -86,6 +89,9 @@
       "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/HDG/Verjaehrung.lean"
+      ],
+      "bekannt": [
+        "NOR40282399"
       ]
     },
     {

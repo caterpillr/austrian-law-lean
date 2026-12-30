@@ -42,6 +42,8 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+§ 393 Abs 4a tritt mit 31. Dezember 2026 außer Kraft (§ 514 Abs 46); § 393 ab 1. Jänner 2027 (`NOR40229389`) hat ihn nicht mehr, die übrigen Absätze sind gleich.
+
 ## Rechtsprechung
 
 Abgefragt am 21. Dezember 2026 (RIS, Justiz, mit Text, erste 10 Treffer je Paragraph). Treffer: § 393: 70 (gelesen: 10); § 394: 1 (gelesen); § 395: 41 (gelesen: 10). **Bei § 393 und § 395 sind die weiteren 60 und 31 Treffer nicht gelesen.** Nicht abgefragt: VwGH und VfGH.
@@ -111,14 +113,15 @@ Alle übrigen Stellen sind einer Definition oder einem Satz zugeordnet (`@key`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 393 bis 395 StPO, OGH RS0131084, RS0131530, RS0035894, RS0035951, RS0045791, RS0035919, RS0000158, RS0101521, RS0122939, RS0101257, RS0134934, OLG RL0000246 | `vertretung_beispiele`, `pauschalbeitrag_beispiele`, `bestimmung_beispiele`, `zivilweg_beispiele`, `abs4a_schliesst_die_luecke`, `bruecke_pauschalbeitrag_393a`, `pauschalbeitrag_nie_ueber_393a`, `kopfteile_nie_ueber_gesamt`, `kein_kopfteil_ohne_annahme`
+-- Modultabelle: §§ 393 bis 395 StPO, OGH RS0131084, RS0131530, RS0035894, RS0035951, RS0045791, RS0035919, RS0000158, RS0101521, RS0122939, RS0101257, RS0134934, OLG RL0000246 | `vertretung_beispiele`, `pauschalbeitrag_beispiele`, `bestimmung_beispiele`, `zivilweg_beispiele`, `abs4a_schliesst_die_luecke`, `abs4a_bis_ende_2026`, `bruecke_pauschalbeitrag_393a`, `pauschalbeitrag_nie_ueber_393a`, `kopfteile_nie_ueber_gesamt`, `kein_kopfteil_ohne_annahme`
 
 namespace AustrianLawLean.StPO.KostenVertretung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.StPO.Verfahrensstellen
 open AustrianLawLean.StPO.SachlicheZustaendigkeit (Hauptverfahrensgericht)
-open AustrianLawLean.StPO.Kostenersatzpflicht (Person Lage kostentragung)
+open AustrianLawLean.StPO.Kostenersatzpflicht (Person Lage kostentragung kostentragungAm ehrdeliktSonderregelGilt)
+open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-! ## § 393 Abs 1 und 4: Wer die Kosten der Vertretung trägt -/
@@ -161,6 +164,23 @@ def verteidigerkostenGegenMitangeklagten (nurRechteEinesAngeklagten : Bool) : Au
     * @key p393/abs4a -/
 def verteidigungskostenDesPrivatanklaegers (l : Lage) : Ausgang :=
   if l.ehrdeliktImWegeDerTelekommunikation && !l.schuldspruch && l.aufBegehrenDesPrivatanklaegers then .besteht else .nichtGeregelt
+
+/-- § 393 Abs 4 an einem bestimmten Entscheidungstag: wie `vertretungskostenErsatz`, mit der Kostentragung dieses Tages (`StPO.Kostenersatzpflicht.kostentragungAm`, § 390 Abs 1a gilt nur bis Ende 2026). -/
+def vertretungskostenErsatzAm (entscheidungstag : Tag) (verfahrenVor2027Begonnen : Bool) (p : Person) (l : Lage) : Ausgang :=
+  match p with
+  | .bund | .staatsanwaltschaft => .nichtGeregelt
+  | _ => match kostentragungAm entscheidungstag verfahrenVor2027Begonnen p l with
+    | .besteht => .besteht
+    | .offen => .offen
+    | _ => .nichtGeregelt
+
+/-- § 393 Abs 4a an einem bestimmten Entscheidungstag: Die Bestimmung tritt mit 31. Dezember 2026 außer Kraft (§ 514 Abs 46); danach sagt sie nichts mehr, für ein vorher begonnenes Verfahren ist offen, ob sie noch gilt (`StPO.Kostenersatzpflicht.ehrdeliktSonderregelGilt`).
+    * @key p393/abs4a -/
+def verteidigungskostenDesPrivatanklaegersAm (entscheidungstag : Tag) (verfahrenVor2027Begonnen : Bool) (l : Lage) : Ausgang :=
+  match ehrdeliktSonderregelGilt entscheidungstag verfahrenVor2027Begonnen with
+  | .ja => verteidigungskostenDesPrivatanklaegers l
+  | .nein => .nichtGeregelt
+  | .offen => if verteidigungskostenDesPrivatanklaegers l = .besteht then .offen else .nichtGeregelt
 
 /-- Rechtsprechung (RS0035919) zu § 393: Bei gemeinsamer Vertretung mehrerer Personen durch einen Rechtsanwalt ist die Frage des Kostenersatzes bei Obsiegen gegenüber nur einer von ihnen „im allgemeinen“ auf Grund der Annahme zu lösen, dass die Personen den Rechtsanwalt nach Kopfteilen bezahlen. Ob die Annahme im Einzelfall gilt, ist Wertung (Eingabe): Nur bei `ja` ist der Kopfteil der auf die einzelne Person entfallende Anteil der gemeinsamen Kosten (Cent); bei `nein` und `offen` sagt der Rechtssatz nichts (`none`). Ohne Person (`personen = 0`) gibt es keinen Kopfteil (`none`). Annahme: Die Rundung abwärts bei nicht teilbaren Cent ist Sache des Modells, der Rechtssatz sagt dazu nichts. Der Rechtssatz stammt aus dem Zivilrecht (Kostenersatz bei gemeinsamer Vertretung); er wird hier nicht weiter angewandt, als sein Wortlaut reicht.
     * Rechtsprechung zu § 393. -/
@@ -371,6 +391,16 @@ theorem grundlage_nur_nach_antrag (a : Bool) (v : Vorlage) (f : Bool) :
     (bestimmungsgrundlage a v f = some .behelfe → a = true ∧ (v = .verspaetet ∨ (v = .keine ∧ f = true))) ∧
     (bestimmungsgrundlage a v f = some .gebuehrenrechnungDesGegners ↔ a = true ∧ v = .binnenFrist) := by
   cases a <;> cases v <;> cases f <;> simp [bestimmungsgrundlage]
+
+/-- § 393 Abs 4a gilt bis Ende 2026; ab 2027 hat der Privatankläger seine Kosten nur noch nach den allgemeinen Regeln zu tragen (Abs 4 mit § 390), für vorher begonnene Verfahren ist offen, was gilt. -/
+theorem abs4a_bis_ende_2026 :
+    let l : Lage := { schuldspruch := false, aufBegehrenDesPrivatanklaegers := true, nurAufAntragDesPrivatbeteiligten := false, beendetNachDemElftenHauptstueck := false,
+                      ehrdeliktImWegeDerTelekommunikation := true, vorwurfWissentlichFalsch := .nein }
+    verteidigungskostenDesPrivatanklaegersAm (tagNr 2026 12 31) false l = .besteht ∧ verteidigungskostenDesPrivatanklaegersAm (tagNr 2027 1 1) false l = .nichtGeregelt ∧
+    verteidigungskostenDesPrivatanklaegersAm (tagNr 2027 1 1) true l = .offen ∧
+    vertretungskostenErsatzAm (tagNr 2026 12 31) false .privatanklaeger l = .nichtGeregelt ∧ vertretungskostenErsatzAm (tagNr 2027 1 1) false .privatanklaeger l = .besteht ∧
+    vertretungskostenErsatzAm (tagNr 2027 1 1) true .privatanklaeger l = .offen ∧ vertretungskostenErsatzAm (tagNr 2027 1 1) false .bund l = .nichtGeregelt := by
+  decide +kernel
 
 /-! ## Beispiele -/
 

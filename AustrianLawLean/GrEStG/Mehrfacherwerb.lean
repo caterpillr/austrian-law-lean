@@ -4,7 +4,7 @@ import AustrianLawLean.GrEStG.Anteile
 # Grunderwerbsteuer: mehrere Rechtsvorgänge nacheinander (GrEStG § 1 Abs 4 und 5)
 
 Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0, Grunderwerbsteuergesetz 1987 (Gesetzesnummer `10004531`): § 1 (`NOR40269926`), § 18
-(`NOR40273550`). Ältere Fassungen des § 1: bis 31. Dezember 2015 (`NOR12049297`, ohne Abs 5), 1. Jänner 2016 bis 14. August 2018 (`NOR40173902`),
+(`NOR40282691`). Ältere Fassungen des § 1: bis 31. Dezember 2015 (`NOR12049297`, ohne Abs 5), 1. Jänner 2016 bis 14. August 2018 (`NOR40173902`),
 15. August 2018 bis 30. Juni 2025 (`NOR40205216`).
 
 Zitate:
