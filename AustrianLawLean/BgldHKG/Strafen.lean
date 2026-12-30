@@ -15,7 +15,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Modelliert ist die Fassung des Gesetzes LGBl. Nr. 70/2021, laut RIS seit 29. September 2021. Die Fassung davor (`LBG40020940`) lautete in Z 20 und Z 30 anders (Z 30 nannte nur Klimaanlagen, Z 19 auch die Meldung an die Behörde). Für Taten vor dem 29. September 2021 sagt das Modell `offen`.
+Modelliert ist die Fassung des Gesetzes LGBl. Nr. 70/2021, laut RIS seit 29. September 2021. Die Fassung davor (`LBG40020940`) lautete in Z 20 und Z 30 anders (Z 30 nannte nur Klimaanlagen, Z 19 auch die Meldung an die Behörde). Für Taten vor dem 29. September 2021 sagt das Modell `offen`; `klimaPflichtig` hat kein Datum und beschreibt nur die geltende Fassung.
 
 Die Unterbrechung und Verlängerung von Fristen im Frühjahr 2020 (COVID-19-VwBG, 1. COVID-19-JuBG) berührt keine dieser Regeln: Das Modell beantwortet keinen Sachverhalt vor dem 29. September 2021.
 
@@ -31,7 +31,7 @@ Am 30. Dezember 2026 abgefragt wie in den Modulen `Ueberpruefung` und `Maengel`:
 
 ## Befunde
 
-* **Genau 12 kW: Pflicht ohne Strafe.** `zwoelf_kw_ohne_strafe`.
+* **Genau 12 kW: Pflicht ohne Strafe.** `zwoelf_kw_ohne_strafe`. § 2 Abs 1 Z 6 beschreibt den Gegenstand des Gesetzes mit ‚mehr als 12 kW‘; das Modell folgt für die Pflicht § 35 Abs 1 (‚ab 12 kW‘).
 * **Die Verweise in Z 20 passen nicht mehr zur Zählung der Absätze.** Siehe die Wortlautfragen; das Modell entscheidet nichts zu Lasten der Betreiberin oder des Betreibers.
 
 ## Nicht modelliert
@@ -85,10 +85,10 @@ def pruefungUebertretung (p : Pflichtgrundlage) (veranlasst : Bool) (versaeumtAm
     | _ => .ja
 
 /-- § 51 Abs 1 Z 27: ein nach § 32 Abs 1 oder 2 aufgezeigter Mangel (nicht Mängel nach § 47 an mittelgroßen Anlagen, die Z 36 nennt). `frist = none`: es wurde keine Frist gesetzt; `saniertAm = none`:
-nicht saniert. Ohne gesetzte Frist: saniert `nein`, nicht saniert `offen`. -/
+nicht saniert. Ohne gesetzte Frist `offen`: Der Wortlaut ‚nicht oder nicht innerhalb der festgesetzten Frist saniert‘ sagt nicht, wann dann nicht saniert ist. -/
 def mangelUebertretung (frist : Option Datum) (saniertAm : Option Datum) (heute : Datum) : Wertung :=
   match frist with
-  | none => if saniertAm.isSome then .nein else .offen
+  | none => .offen
   | some f =>
     if Datum.lt f stichtag2021 then .offen
     else match rechtzeitigMitOderOhneVerschiebung f (saniertAm.getD heute), saniertAm with
@@ -105,11 +105,11 @@ def klimaUebertretung (leistungW : Nat) (rechtzeitigVeranlasst : Bool) (versaeum
 /-- § 35 Abs 1: Die Überprüfungspflicht beginnt bei 12 000 W (eingeschlossen). -/
 def klimaPflichtig (leistungW : Nat) : Bool := decide (12000 ≤ leistungW)
 
-/-- § 51 Abs 2: Der Versuch ist strafbar; die Höchststrafe ist auch für ihn 7 200 Euro (`versuch` ändert daran nichts). -/
-def strafrahmenCent (uebertretung : Wertung) (versuch : Bool) : Option Nat :=
+/-- § 51 Abs 2: Der Versuch ist strafbar; die Höchststrafe ist auch für ihn 7 200 Euro. `versuchLiegtVor`: die Tat ist nicht vollendet, aber versucht. -/
+def strafrahmenCent (uebertretung : Wertung) (versuchLiegtVor : Bool) : Option Nat :=
   match uebertretung with
   | .ja => some hoechststrafeCent
-  | .nein => if versuch then some hoechststrafeCent else none
+  | .nein => if versuchLiegtVor then some hoechststrafeCent else none
   | .offen => none
 
 /-! ## Sätze -/
@@ -139,7 +139,7 @@ theorem mangel_grenze :
     mangelUebertretung (some ⟨2027, 3, 1⟩) none ⟨2027, 3, 1⟩ = .nein ∧
     mangelUebertretung (some ⟨2027, 3, 1⟩) none ⟨2027, 3, 2⟩ = .ja ∧
     mangelUebertretung none none ⟨2027, 3, 2⟩ = .offen ∧
-    mangelUebertretung none (some ⟨2027, 3, 1⟩) ⟨2027, 3, 2⟩ = .nein ∧
+    mangelUebertretung none (some ⟨2029, 1, 1⟩) ⟨2029, 1, 2⟩ = .offen ∧
     mangelUebertretung (some ⟨2021, 9, 28⟩) none ⟨2027, 1, 1⟩ = .offen := by
   decide +kernel
 

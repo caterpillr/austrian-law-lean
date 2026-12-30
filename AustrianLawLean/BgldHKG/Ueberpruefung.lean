@@ -17,7 +17,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Alle Regeln sind in der Fassung des Gesetzes LGBl. Nr. 70/2021 modelliert, laut RIS seit 29. September 2021. Die Fassungen davor lauteten anders: § 25 Abs 2 Z 1 (`LBG40020914`) nahm Anlagen aus, „die nur als Ausfallreserve dienen oder nicht mehr als 250 Stunden pro Jahr betrieben werden“; § 27 Abs 1 Z 1 (`LBG40020916`) verlangte bei Gasfeuerungsanlagen unter 26 kW alle drei Jahre; die Zeitfenster der §§ 27 und 28 waren vom 1. Juli 2019 bis 16. April 2020 (`LBG40020916`, `LBG40020917`) je ein Monat vor oder nach dem Zeitpunkt, vom 17. April 2020 an (`LBG40022285`, `LBG40022286`) ein Monat vor oder drei Monate danach. Für Sachverhalte vor dem 29. September 2021 geben die Funktionen `offen` oder `none`.
+Alle Regeln sind in der Fassung des Gesetzes LGBl. Nr. 70/2021 modelliert, laut RIS seit 29. September 2021. Die Fassungen davor lauteten anders: § 25 Abs 2 Z 1 (`LBG40020914`) nahm Anlagen aus, „die nur als Ausfallreserve dienen oder nicht mehr als 250 Stunden pro Jahr betrieben werden“; § 27 Abs 1 Z 1 (`LBG40020916`) verlangte bei Gasfeuerungsanlagen unter 26 kW alle drei Jahre; die Zeitfenster der §§ 27 und 28 waren vom 1. Juli 2019 bis 16. April 2020 (`LBG40020916`, `LBG40020917`) je ein Monat vor oder nach dem Zeitpunkt, vom 17. April 2020 an (`LBG40022285`, `LBG40022286`) ein Monat vor oder drei Monate danach. Funktionen mit einem Datum geben für Sachverhalte vor dem 29. September 2021 `offen` oder `none`. Ohne Datum sind `grundLiegtVor`, `einfacheFaellig`, `erstPrueferStehtNichtImWeg` und `fristZurUeberpruefungZulaessig`: Sie beschreiben nur die geltende Fassung.
 
 Die Unterbrechung und Verlängerung von Fristen im Frühjahr 2020 (COVID-19-VwBG, 1. COVID-19-JuBG) berührt keine dieser Regeln: Das Modell beantwortet keinen Sachverhalt vor dem 29. September 2021.
 
@@ -33,10 +33,12 @@ Am 30. Dezember 2026 abgefragt: `ris.py judikatur --suchworte "Heizungs- und Kli
 * **‚Soweit … keine umfassende Überprüfung durchzuführen ist‘** (§ 27 Abs 1) und § 28 Abs 2 (in den Jahren mit umfassender Überprüfung ‚entfällt‘ die einfache) werden so gelesen, dass die einfache Überprüfung in den übrigen Jahren auch bei Anlagen ab 1 MW stattfindet.
 * **Ein nicht nachgewiesener Ausnahmegrund** führt nicht zu einem sicheren ‚nein‘: Der Nachweis ist gegenüber Prüfberechtigten und Überwachungsstelle zu führen, das Modell sagt `offen`.
 
+* **§ 33 Abs 3 Z 3 spricht von Anlagen, die ‚weniger als 250 Stunden‘ betrieben werden**, § 25 Abs 2 Z 1 von ‚nicht mehr als 250 Stunden‘. Modelliert ist § 25.
+
 ## Befunde
 
 * **Die Abstände der einfachen Überprüfung hängen an der Nennwärmeleistung, die der umfassenden an der Brennstoffwärmeleistung.** Zwei verschiedene Größen; beide sind Eingaben in Watt.
-* **Bei Gasfeuerungen unter 26 kW seit 29. September 2021 alle vier statt drei Jahre** (`einfachIntervall`, `LBG40020916`).
+* **Bei Gasfeuerungen unter 26 kW seit 29. September 2021 alle vier statt drei Jahre** (`einfachIntervall`; davor `LBG40023129`).
 * **Seit 29. September 2021 muss für die Ausnahme als Ausfallreserve beides zutreffen** (nur Reserve und höchstens 250 Stunden), davor genügte nach dem Wortlaut eines.
 
 ## Nicht modelliert
@@ -64,13 +66,25 @@ inductive Anlage where
   | gasfeuerung
   | feuerung
   | bhkw
+  /-- Einzelraumheizgerät: nur die erstmalige Überprüfung (§ 26 Abs 1 und 3). -/
+  | einzelraum
+  deriving DecidableEq, Repr
+
+/-- Abstand der wiederkehrenden einfachen Überprüfung. -/
+inductive Abstand where
+  | jahre (n : Nat)
+  /-- Keine wiederkehrende Überprüfung (Einzelraumheizgerät). -/
+  | keiner
+  /-- Vor dem 29. September 2021. -/
+  | offen
   deriving DecidableEq, Repr
 
 /-- § 27 Abs 1 Z 1 bis 3: Abstand der einfachen Überprüfung in Jahren (bei Z 1: höchstens dieser Abstand).
-`nennW` ist die Nennwärmeleistung in Watt. `none` für Zeiten vor dem 29. September 2021. -/
-def einfachIntervall (a : Anlage) (nennW : Nat) (am : Datum) : Option Nat :=
-  if Datum.lt am stichtag2021 then none
-  else some (
+`nennW` ist die Nennwärmeleistung in Watt. Einzelraumheizgeräte haben keinen Abstand (§ 26 Abs 1 und 3); vor dem 29. September 2021 `offen`. -/
+def einfachIntervall (a : Anlage) (nennW : Nat) (am : Datum) : Abstand :=
+  if Datum.lt am stichtag2021 then .offen
+  else if a = .einzelraum then .keiner
+  else .jahre (
     if a = .bhkw then 1
     else if a = .gasfeuerung && decide (nennW < 26000) then 4
     else if nennW < 50000 then 2
@@ -88,8 +102,9 @@ def umfassendIntervall (brennW : Nat) (am : Datum) : Option (Option Nat) :=
 /-- § 28 Abs 1 Z 1: spätestens vier Wochen nach Inbetriebnahme ist statt der einfachen eine umfassende Überprüfung erforderlich für
 Feuerungsanlagen bis 400 kW mit nicht standardisierten biogenen Brennstoffen (`biogenNichtStandard`), Feuerungsanlagen über 400 kW
 und Blockheizkraftwerke. -/
-def erstUmfassend (a : Anlage) (nennW : Nat) (biogenNichtStandard : Bool) : Bool :=
-  decide (a = .bhkw) || decide (400000 < nennW) || biogenNichtStandard
+def erstUmfassend (a : Anlage) (nennW : Nat) (biogenNichtStandard : Bool) (am : Datum) : Option Bool :=
+  if Datum.lt am stichtag2021 then none
+  else some (decide (a = .bhkw) || decide (400000 < nennW) || biogenNichtStandard)
 
 /-- § 28 Abs 2 mit § 27 Abs 1: Fällt in diesem Jahr eine einfache Überprüfung an, wenn sie nach dem Abstand fällig wäre?
 In einem Jahr mit umfassender Überprüfung entfällt sie. -/
@@ -103,14 +118,14 @@ def erstpruefungRechtzeitig (inbetriebnahme pruefung : Datum) : Wertung :=
   if Datum.lt inbetriebnahme stichtag2021 || Datum.lt pruefung inbetriebnahme then .offen
   else rechtzeitigMitOderOhneVerschiebung (inbetriebnahme.plusTage 28) pruefung
 
-/-- § 25 Abs 4 Satz 2 und 3: Wer darf die erstmalige Überprüfung durchführen? Bei einer neu errichteten fanggebundenen Anlage nur
+/-- § 25 Abs 4 Satz 1 und 2: Wer darf die erstmalige Überprüfung durchführen? Bei einer neu errichteten fanggebundenen Anlage nur
 die Überwachungsstelle, sonst jede prüfberechtigte Person. `true` heißt nur, dass dieser Absatz nicht entgegensteht. -/
 def erstPrueferStehtNichtImWeg (neuFanggebunden istUeberwachungsstelle istPruefberechtigt : Bool) : Bool :=
   istPruefberechtigt && (!neuFanggebunden || istUeberwachungsstelle)
 
 /-- § 27 Abs 1 Schlussteil: wiederkehrende einfache Überprüfung von drei Monaten vor bis einem Monat nach dem Zeitpunkt. -/
 def einfachImFenster (zeitpunkt tag : Datum) : Wertung :=
-  if Datum.lt zeitpunkt stichtag2021 then .offen
+  if Datum.lt zeitpunkt stichtag2021 || Datum.lt tag stichtag2021 then .offen
   else AustrianLawLean.BgldHKV.Ueberpruefung.wiederkehrendeImFenster zeitpunkt tag
 
 /-- Der Tag `k` Monate vor `e` in beiden Zählweisen am Monatsletzten (früherer und späterer Tag). -/
@@ -129,7 +144,7 @@ def monateNach (k : Nat) (e : Datum) : Datum × Datum :=
 /-- § 28 Abs 1 Schlussteil: wiederkehrende umfassende Überprüfung. Der Satz ist sprachlich gestört (Kopf). Sicher im Fenster: ein
 Monat vor bis ein Monat nach dem Zeitpunkt; sicher draußen: mehr als drei Monate davor oder danach; sonst `offen`. -/
 def umfassendImFenster (zeitpunkt tag : Datum) : Wertung :=
-  if Datum.lt zeitpunkt stichtag2021 then .offen
+  if Datum.lt zeitpunkt stichtag2021 || Datum.lt tag stichtag2021 then .offen
   else if Datum.lt tag (monateVor 3 zeitpunkt).1 then .nein
   else if Datum.lt tag (monateVor 1 zeitpunkt).2 then .offen
   else if Datum.le tag (monateNach 1 zeitpunkt).1 then .ja
@@ -175,29 +190,32 @@ def fristZurUeberpruefungZulaessig (fristTage : Nat) (gefahrInVerzug : Bool) : W
 
 /-- Gasfeuerung unter 26 kW: vier Jahre; ab 26 000 W zwei; ab 50 000 W ein Jahr; BHKW immer jährlich. -/
 theorem einfach_vier_jahre_grenze :
-    einfachIntervall .gasfeuerung 25999 ⟨2027, 1, 1⟩ = some 4 ∧
-    einfachIntervall .gasfeuerung 26000 ⟨2027, 1, 1⟩ = some 2 ∧
-    einfachIntervall .feuerung 25999 ⟨2027, 1, 1⟩ = some 2 ∧
-    einfachIntervall .feuerung 49999 ⟨2027, 1, 1⟩ = some 2 ∧
-    einfachIntervall .feuerung 50000 ⟨2027, 1, 1⟩ = some 1 ∧
-    einfachIntervall .bhkw 10000 ⟨2027, 1, 1⟩ = some 1 ∧
-    einfachIntervall .gasfeuerung 25999 ⟨2021, 9, 28⟩ = none ∧
-    einfachIntervall .gasfeuerung 25999 ⟨2021, 9, 29⟩ = some 4 := by
+    einfachIntervall .gasfeuerung 25999 ⟨2027, 1, 1⟩ = .jahre 4 ∧
+    einfachIntervall .gasfeuerung 26000 ⟨2027, 1, 1⟩ = .jahre 2 ∧
+    einfachIntervall .feuerung 25999 ⟨2027, 1, 1⟩ = .jahre 2 ∧
+    einfachIntervall .feuerung 49999 ⟨2027, 1, 1⟩ = .jahre 2 ∧
+    einfachIntervall .feuerung 50000 ⟨2027, 1, 1⟩ = .jahre 1 ∧
+    einfachIntervall .bhkw 10000 ⟨2027, 1, 1⟩ = .jahre 1 ∧
+    einfachIntervall .einzelraum 8000 ⟨2027, 1, 1⟩ = .keiner ∧
+    einfachIntervall .gasfeuerung 25999 ⟨2021, 9, 28⟩ = .offen ∧
+    einfachIntervall .gasfeuerung 25999 ⟨2021, 9, 29⟩ = .jahre 4 := by
   decide
 
 /-- Seit dem 29. September 2021 liegt der Abstand zwischen einem und vier Jahren. -/
-theorem einfach_zwischen_eins_und_vier (a : Anlage) (w n : Nat) (am : Datum) (h : einfachIntervall a w am = some n) :
+theorem einfach_zwischen_eins_und_vier (a : Anlage) (w n : Nat) (am : Datum) (h : einfachIntervall a w am = .jahre n) :
     1 ≤ n ∧ n ≤ 4 := by
   unfold einfachIntervall at h
   split at h
   · cases h
-  · injection h with h
-    subst h
-    split
-    · omega
-    · split
+  · split at h
+    · cases h
+    · injection h with h
+      subst h
+      split
       · omega
-      · split <;> omega
+      · split
+        · omega
+        · split <;> omega
 
 /-- Anwendung: eine Gastherme mit 20 kW im Jahr 2027. -/
 example : 1 ≤ 4 ∧ 4 ≤ 4 :=
@@ -214,10 +232,11 @@ theorem umfassend_grenzen :
 
 /-- Umfassende Erstprüfung: BHKW, über 400 kW oder nicht standardisierte biogene Brennstoffe; genau 400 kW allein genügt nicht. -/
 theorem erst_umfassend_grenzen :
-    erstUmfassend .feuerung 400000 false = false ∧
-    erstUmfassend .feuerung 400001 false = true ∧
-    erstUmfassend .bhkw 5000 false = true ∧
-    erstUmfassend .feuerung 30000 true = true := by
+    erstUmfassend .feuerung 400000 false ⟨2027, 1, 1⟩ = some false ∧
+    erstUmfassend .feuerung 400001 false ⟨2027, 1, 1⟩ = some true ∧
+    erstUmfassend .bhkw 5000 false ⟨2027, 1, 1⟩ = some true ∧
+    erstUmfassend .feuerung 30000 true ⟨2027, 1, 1⟩ = some true ∧
+    erstUmfassend .feuerung 30000 true ⟨2021, 9, 28⟩ = none := by
   decide
 
 /-- In einem Jahr mit umfassender Überprüfung ist nie eine einfache fällig. -/
@@ -266,7 +285,9 @@ theorem fenster_einfach :
     einfachImFenster ⟨2027, 6, 15⟩ ⟨2027, 3, 14⟩ = .nein ∧
     einfachImFenster ⟨2027, 6, 15⟩ ⟨2027, 7, 15⟩ = .ja ∧
     einfachImFenster ⟨2027, 6, 15⟩ ⟨2027, 7, 16⟩ = .nein ∧
-    einfachImFenster ⟨2021, 9, 28⟩ ⟨2021, 9, 28⟩ = .offen := by
+    einfachImFenster ⟨2021, 9, 28⟩ ⟨2021, 9, 28⟩ = .offen ∧
+    einfachImFenster ⟨2021, 11, 15⟩ ⟨2021, 8, 20⟩ = .offen ∧
+    umfassendImFenster ⟨2021, 11, 15⟩ ⟨2021, 9, 28⟩ = .offen := by
   decide +kernel
 
 /-- Ausfallreserve unter 1 MW mit 250 Stunden. -/
