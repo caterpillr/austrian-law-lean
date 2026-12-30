@@ -94,7 +94,14 @@ structure Archivgut where
   /-- Todesangabe (nur gelesen, wenn schutzwürdig). -/
   tod : Tod
 
-/-- Lage eines Archivguts am Stichtag nach § 10 Abs 1 und 2 Wiener Archivgesetz (siehe Kopf zu den Lesarten). -/
+/-- Lage eines Archivguts am Stichtag nach § 10 Abs 1 und 2 Wiener Archivgesetz (siehe Kopf zu den Lesarten).
+@key 20000162/p10/abs1
+@key 20000162/p10/abs2/satz1-2
+@key 20000162/p10/abs5
+@nicht-modelliert 20000162/p10/abs2/satz3: Personenstandsgesetz bleibt unberührt; dessen Fristen sind nicht geprüft
+@nicht-modelliert 20000162/p10/abs3: Verkürzung der Schutzfrist mit Bescheid; Einzelfallprüfung
+@nicht-modelliert 20000162/p10/abs4: Auflagen der Bewilligung; Einzelfall
+@nicht-modelliert 20000162/p10/abs6: Benützung zu amtlichen oder gerichtlichen Zwecken -/
 def lage (a : Archivgut) (stichtag : Datum) : Lage :=
   if Datum.lt stichtag gilt_ab then .nichtGeregelt
   else if a.ausFunktion then .nichtGeregelt

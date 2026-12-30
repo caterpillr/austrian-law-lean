@@ -92,7 +92,16 @@ structure Archivgut where
   /-- Todesangabe (nur gelesen, wenn personenbezogen). -/
   tod : Tod
 
-/-- Lage eines Archivguts am Stichtag nach § 12 Abs 1 bis 3 K-LAG (siehe Kopf zu den Lesarten). -/
+/-- Lage eines Archivguts am Stichtag nach § 12 Abs 1 bis 3 K-LAG (siehe Kopf zu den Lesarten).
+@key 10000219/p12/abs1
+@key 10000219/p12/abs2
+@key 10000219/p12/abs3
+@nicht-modelliert 10000219/p12/abs4: Zugang vor Ablauf der Frist auf Antrag; Einzelfallprüfung
+@nicht-modelliert 10000219/p12/abs5: Gründe gegen den vorzeitigen Zugang; Einzelfallprüfung
+@nicht-modelliert 10000219/p12/abs6: vorzeitiger Zugang zu personenbezogenen Archivalien; Zustimmung und Interessenabwägung im Einzelfall
+@nicht-modelliert 10000219/p12/abs7: teilweiser Zugang; Einzelfallprüfung
+@nicht-modelliert 10000219/p12/abs8: Verfahren nach dem Informationsfreiheitsgesetz
+@nicht-modelliert 10000219/p12/abs9: Zugang zu amtlichen Zwecken -/
 def lage (a : Archivgut) (stichtag : Datum) : Lage :=
   if Datum.lt stichtag gilt_ab then .nichtGeregelt
   else if a.uebernahmeRegel then .offen

@@ -55,6 +55,8 @@ Am 30. Dezember 2026 abgefragt: VwGH (Norm ‚WHLKG‘, Norm ‚WHeizG‘, Vollt
 
 * § 12 Abs 1 Z 1 bis 5 (technische Voraussetzungen des Einbaus), Abs 3 (Inhalt der Anzeige), Abs 6 (Registrierung: „spätestens
   sechs Monate nach Inkrafttreten dieses Gesetzes“ für bestehende Anlagen, während Abs 4 die Anzeige bis 1. 1. 2024 verlangt).
+* § 12 Abs 5 Satz 1 bis 3 (Anzeige geplanter Änderungen, Daten aktuell halten und Änderungen unverzüglich melden): Pflichten ohne
+  Frist in Tagen.
 * § 13 (Messöffnungen; Abs 2 knüpft an Leistungsschwellen von 400 kW, 2 000 kW und 250 kW an und ist nicht modelliert), § 14 (Betrieb),
   § 20 (allgemeine Betreiberpflichten ohne Zahl oder Frist).
 * § 20a Abs 1 (Liste der Dokumente; nur die Ziffer als Eingabe), Abs 3 bis 5.
@@ -75,6 +77,12 @@ def giltAb : Datum := ⟨2022, 7, 13⟩
 
 /-- § 12 Abs 1 Z 6: Braucht die Anlage ein Datenblatt? Raumheizgeräte nicht.
 @key 20000505/p12/abs1/z6
+@nicht-modelliert 20000505/p12/abs1/satz1: Einleitung der Aufzählung
+@nicht-modelliert 20000505/p12/abs1/z1: Einbau neuer Kleinfeuerungsanlagen nur nach dem 2. Abschnitt, Kombination von Bauteilen nur mit Nachweis; technische Voraussetzung
+@nicht-modelliert 20000505/p12/abs1/z2: Austausch wesentlicher Bauteile; technische Voraussetzung
+@nicht-modelliert 20000505/p12/abs1/z3: Dimensionierung nach den Regeln der Technik
+@nicht-modelliert 20000505/p12/abs1/z4: Erfordernis eines Pufferspeichers; technische Beurteilung
+@nicht-modelliert 20000505/p12/abs1/z5: Dimensionierung des Pufferspeichers nach den Regeln der Technik
 @nicht-modelliert 20000505/p12/abs2: Anzeige jeder Errichtung und jedes Austauschs an die Überwachungsstelle, ohne Frist
 @nicht-modelliert 20000505/p12/abs3: Anzeige mittelgroßer Anlagen mit der Inbetriebnahme und ihr Inhalt, ohne Zahl oder Frist
 @nicht-modelliert 20000505/p12/abs6: Registrierung; die Frist „sechs Monate nach Inkrafttreten“ für bestehende Anlagen steht neben Abs 4 -/
@@ -86,8 +94,9 @@ zum 1. Jänner 2024, `offen` am nächsten Werktag, danach `nein`.
 @key 20000505/p12/abs4 -/
 def anzeigeBestandRechtzeitig (tag : Datum) : Wertung := rechtzeitigMitOderOhneVerschiebung ⟨2024, 1, 1⟩ tag
 
-/-- § 12 Abs 5: Ist die Stilllegung, eingetreten am `eingestellt`, am `gemeldet` rechtzeitig gemeldet? `none` vor dem 13. Juli 2022.
-@key 20000505/p12/abs5 -/
+/-- § 12 Abs 5 Satz 4: Ist die Stilllegung, eingetreten am `eingestellt`, am `gemeldet` rechtzeitig gemeldet? `none` vor dem 13. Juli 2022.
+@key 20000505/p12/abs5/satz4
+@nicht-modelliert 20000505/p12/abs5/satz1-3: Anzeige geplanter Änderungen und Aktualisierung der Daten; ohne Frist in Tagen -/
 def stilllegungsMeldung (eingestellt gemeldet : Datum) : Option Wertung :=
   if Datum.lt eingestellt giltAb then none else some (rechtzeitigMitOderOhneVerschiebung (eingestellt.plusMonate 1) gemeldet)
 

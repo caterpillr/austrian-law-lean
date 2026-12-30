@@ -99,7 +99,11 @@ structure Archivgut where
   /-- Todesangabe (nur gelesen, wenn besonders). -/
   tod : Tod
 
-/-- Lage eines Archivguts am Stichtag nach § 5 Abs 1 bis 3 Oö. Archivgesetz (siehe Kopf zu den Lesarten). -/
+/-- Lage eines Archivguts am Stichtag nach § 5 Abs 1 bis 3 Oö. Archivgesetz (siehe Kopf zu den Lesarten).
+@key 20000258/p5/abs1
+@key 20000258/p5/abs2
+@key 20000258/p5/abs3
+@nicht-modelliert 20000258/p5/abs4: Unterlagen aus Büros und Klubs, Frist ab dem Ausscheiden; dieser Beginn ist keine Eingabe, das Ergebnis ist `nichtGeregelt` -/
 def lage (a : Archivgut) (stichtag : Datum) : Lage :=
   if Datum.lt stichtag gilt_ab then .nichtGeregelt
   else if a.ausFunktion then .nichtGeregelt

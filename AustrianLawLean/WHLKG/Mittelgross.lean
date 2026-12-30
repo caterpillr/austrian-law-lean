@@ -49,6 +49,9 @@ Am 30. Dezember 2026 abgefragt: VwGH (Norm ‚WHLKG‘, Norm ‚WHeizG‘, Vollt
   sie verschiedene NOx-Werte, ohne eine Rangfolge: `offen`. Ebenso bei flüssigen Brennstoffen über 5 bis 20 MW (1 850 und 225).
 * **Abs 2 Z 5 Fußnote (4) neben (5), (6) und (7).** Für Motoren in isolierten Netzen vor 2025 treffen der Übergangswert der
   Fußnote (4) und der Wert einer dieser Fußnoten zusammen; eine Rangfolge nennt der Text nicht: `offen`.
+* **Abs 2 Z 5, Fußnoten (4) und (6), Zeichen vor „1.200 U/min“.** Das RIS zeigt vor der Drehzahl des Wertes 1 300 und des Wertes 225
+  ein Bild statt eines Zeichens. Lesart: ‚höchstens 1 200 U/min‘, denn dieselbe Fußnote (4) nennt für „> 1.200 U/min“ einen anderen
+  Wert (750); hieße das Bild ‚mindestens‘, stünden über 1 200 U/min beide Werte nebeneinander (`drehzahl_grenze`).
 * **Abs 2 Z 5, Staub, Fußnoten (10) und (11).** Für einen Dieselmotor in einem isolierten Netz mit 1 bis 5 MW treffen bis 2025
   75 mg und 20 mg zusammen: `offen`.
 * **Abs 2 Z 3, Fußnote (2), Koksofengas außerhalb der Eisen- und Stahlindustrie.** „bei Anlagen, die Koksofengase mit niedrigem
@@ -284,13 +287,14 @@ def z4 (stichtag : Datum) (a : Anlage) (s : Stoff) : Grenze :=
   | .staub, .andereFluessig => aus (some 20) (if bis5 then [50] else [])
   | .staub, _ => .keine
 
-/-- Fußnote (4) der Z 5: die Werte „Bis zum 01.01.2025“ für Motoren in kleinen isolierten Netzen. Der Wert 1 850 für Dieselmotoren über
+/-- Fußnote (4) der Z 5: die Werte „Bis zum 01.01.2025“ für Motoren in kleinen isolierten Netzen. Der Wert 1 300 gilt nach der Lesart im
+Kopf bis einschließlich 1 200 U/min. Der Wert 1 850 für Dieselmotoren über
 20 MW hängt nicht an der Drehzahl; bei mehr als 1 200 U/min nennt die Fußnote zugleich 750. -/
 def z5Isoliert (a : Anlage) : List Nat :=
   match a.bauart with
   | .zweistoffmotor => [if a.gasBetrieb then 380 else 1850]
   | .dieselmotor =>
-    (if 20000 < a.leistungKw then [1850] else if a.drehzahl = 1200 then [1300] else []) ++
+    (if 20000 < a.leistungKw then [1850] else if a.drehzahl ≤ 1200 then [1300] else []) ++
     (if 1200 < a.drehzahl then [750] else [])
   | _ => []
 
@@ -315,7 +319,7 @@ def z5 (stichtag : Datum) (a : Anlage) (s : Stoff) : Grenze :=
       let iso := if a.isoliertesNetz then (z5Isoliert a).flatMap (fun w => bis2025 stichtag w (some basis)) else []
       let fuenf := if (a.brennstoff == .gasoel || a.brennstoff == .andereFluessig) && a.bauart == .zweistoffmotor && !a.gasBetrieb
         then [225] else []
-      let sechs := if a.brennstoff == .andereFluessig && a.bauart == .dieselmotor && decide (a.drehzahl = 1200) &&
+      let sechs := if a.brennstoff == .andereFluessig && a.bauart == .dieselmotor && decide (a.drehzahl ≤ 1200) &&
         decide (a.leistungKw ≤ 20000) then [225] else []
       let sieben := if a.brennstoff == .erdgas && a.bauart == .zweistoffmotor && a.gasBetrieb then [190] else []
       aus (some basis) (iso ++ fuenf ++ sechs ++ sieben)
@@ -479,7 +483,7 @@ theorem motoren_faelle :
     grenze s { a with leistungKw := 6000, brennstoff := .andereFluessig, bauVor2006 := true } .nox = .offen := by decide
 
 /-- Zweistoffmotoren: Der Betrieb folgt aus dem Brennstoff (380 bei Gas, 1 850 bei flüssigem Brennstoff, Z 3). Neue Dieselmotoren in
-isolierten Netzen vor 2025: über 20 MW 1 850, bei mehr als 1 200 U/min daneben 750, mit 1 200 U/min bis 20 MW 1 300. -/
+isolierten Netzen vor 2025: über 20 MW 1 850, bei mehr als 1 200 U/min daneben 750, bis 1 200 U/min und bis 20 MW 1 300. -/
 theorem zweistoff_und_isoliert :
     grenze ⟨2030, 6, 1⟩ (muster 8000 ⟨2015, 1, 1⟩ .zweistoffmotor .erdgas) .nox = .hoechstens 380 ∧
     grenze ⟨2030, 6, 1⟩ (muster 8000 ⟨2015, 1, 1⟩ .zweistoffmotor .gasoel) .nox = .hoechstens 1850 ∧
@@ -488,6 +492,16 @@ theorem zweistoff_und_isoliert :
     grenze ⟨2024, 6, 1⟩ { muster 25000 ⟨2020, 1, 1⟩ .dieselmotor .gasoel with isoliertesNetz := true, drehzahl := 1500 } .nox = .offen ∧
     grenze ⟨2024, 6, 1⟩ { muster 8000 ⟨2020, 1, 1⟩ .dieselmotor .gasoel with isoliertesNetz := true, drehzahl := 1200 } .nox
       = .hoechstens 1300 := by decide
+
+/-- Die Drehzahlgrenze der Z 5 (Lesart im Kopf): Bis einschließlich 1 200 U/min gelten 1 300 (Fußnote 4, isoliertes Netz vor 2025) und 225
+(Fußnote 6, andere flüssige Brennstoffe), darüber 750 und der Tabellenwert 190. -/
+theorem drehzahl_grenze :
+    let iso := fun n => { muster 8000 ⟨2020, 1, 1⟩ .dieselmotor .gasoel with isoliertesNetz := true, drehzahl := n }
+    let oel := fun n => { muster 8000 ⟨2020, 1, 1⟩ .dieselmotor .andereFluessig with drehzahl := n }
+    grenze ⟨2024, 6, 1⟩ (iso 750) .nox = .hoechstens 1300 ∧ grenze ⟨2024, 6, 1⟩ (iso 1200) .nox = .hoechstens 1300 ∧
+    grenze ⟨2024, 6, 1⟩ (iso 1201) .nox = .hoechstens 750 ∧
+    grenze ⟨2026, 6, 1⟩ (oel 750) .nox = .hoechstens 225 ∧ grenze ⟨2026, 6, 1⟩ (oel 1200) .nox = .hoechstens 225 ∧
+    grenze ⟨2026, 6, 1⟩ (oel 1201) .nox = .hoechstens 190 := by decide
 
 /-- Für feste Brennstoffe in Motoren haben die Tabellen keine Spalte. -/
 theorem motor_fest_offen : grenze ⟨2030, 6, 1⟩ (muster 2000 ⟨2020, 1, 1⟩ .dieselmotor .festeBiomasse) .nox = .offen := by decide

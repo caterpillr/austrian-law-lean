@@ -15,8 +15,8 @@ namespace AustrianLawLean.Fragen.ParteienLaender
 
 /-- **Frage:** Im Burgenland gab es bei der letzten Landtagswahl 100.000 Wahlberechtigte. Unsere Partei hat 2.000 von 10.000 gültigen
 Stimmen der Landtagsparteien erhalten. Bekommen wir jährlich 220.000 Euro vom Land (§ 2 Burgenländisches Parteien-Förderungsgesetz 2024)?
-    **Antwort:** Das ist offen. Der Satz rechnet nur mit dem Ausgangsbetrag von 11 Euro je Wahlberechtigtem: 220.000 Euro. Den nach § 11
-    jährlich angepassten und kundgemachten Betrag kennt das Modell nicht.
+    **Antwort:** Das ist offen. Der Satz rechnet nur mit dem Ausgangsbetrag von 11 Euro je Wahlberechtigtem: 220.000 Euro. Maßgeblich ist
+    der nach § 11 jährlich angepasste und kundgemachte Betrag; er ist hier nicht eingerechnet.
 -/
 theorem frage_bgld_jahresbetrag :
     BgldParteienfoerderung.anteilCent (BgldParteienfoerderung.jahresbetragCent 1100 100000) 2000 10000
@@ -26,7 +26,7 @@ theorem frage_bgld_jahresbetrag :
 /-- **Frage:** Dürfen wir im Burgenland zwischen dem Stichtag und dem Wahltag 310.000 Euro für die Wahlwerbung ausgeben, davon 90.000 Euro
 für Außenwerbung, alle Ausgaben hat die Partei selbst getätigt (§ 4 Abs 1 Burgenländisches Parteien-Förderungsgesetz 2024)?
     **Antwort:** Das ist offen. Mit den Ausgangsbeträgen (300.000 Euro, davon 100.000 Euro für Außenwerbung) wäre es zu viel. Maßgeblich
-    sind aber die nach § 11 angepassten und kundgemachten Beträge, die das Modell nicht kennt; bei 320.000 Euro zum Beispiel wäre die Grenze
+    sind aber die nach § 11 angepassten und kundgemachten Beträge; bei 320.000 Euro zum Beispiel wäre die Grenze
     eingehalten. Die Ausnahme für einzelne Wahlwerber (bis 5.000 Euro) betrifft Ausgaben eines Wahlwerbers für die auf seine Person
     abgestimmte Wahlwerbung. Belegt die Partei in ihrem Bericht, dass Aufwendungen nicht ausschließlich der Werbung für diese Landtagswahl
     dienen, werden sie nur anteilig eingerechnet (§ 4 Abs 2 Schlussteil; dazu gibt es keinen Satz).
@@ -40,7 +40,7 @@ theorem frage_bgld_hoechstsumme :
 Landtagsparteien, und unsere Partei hat 3.000 von 10.000 gültigen Stimmen erhalten. Wie hoch ist unser Jahresbetrag für 2026
 (Parteienförderungs-Verfassungsgesetz, § 3)?
     **Antwort:** Das ist offen, weil die Wertsicherung nach § 11 Abs 2 den Betrag ab 2026 ändert. Der Satz rechnet ohne Wertsicherung:
-    386.000 Euro, davon 50.000 Euro Sockelbetrag und 336.000 Euro Steigerungsbetrag. Den angepassten Betrag kennt das Modell nicht.
+    386.000 Euro, davon 50.000 Euro Sockelbetrag und 336.000 Euro Steigerungsbetrag. Maßgeblich ist der angepasste Betrag.
 -/
 theorem frage_stmk_jahresbetrag :
     StmkParteienfoerderung.parteiJahresanteil 1270 100000 3 3000 10000

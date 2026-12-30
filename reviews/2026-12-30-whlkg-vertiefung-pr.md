@@ -66,3 +66,10 @@ Keine Funde.
 | Bündel C3 | Behoben: als aus `genannt` abgelesen gekennzeichnet, §§ 12, 14, 14a Abs 1, 14b, 14c genannt. |
 | Bündel C4 | Behoben: `ausserhalb` beweist auch den Fall vor dem 26. Jänner 2019. |
 | Bündel C5 | Behoben: `gas_co_warmwasser_doppelt` auch für `.einzelofen`; Docstring von `bhkw_250_stunden` berichtigt. |
+
+## Nachtrag der Schlussprüfung (30. Dezember 2026)
+
+| Fund | Erledigung |
+|---|---|
+| Klasse 1, § 18a Abs 2 Z 5 Fußnoten (4) und (6) | Das RIS zeigt vor „1.200 U/min“ ein Bild, das im abgerufenen Text fehlte; `Mittelgross.z5Isoliert` und `z5` verlangten genau 1 200 U/min. Langsamere Dieselmotoren bekamen den Tabellenwert 190 statt 1 300 bzw. 225. Behoben: bis einschließlich 1 200 U/min, als Lesart im Kopf begründet (das Bild selbst wurde nicht angesehen); neuer Satz `drehzahl_grenze` mit beiden Seiten der Grenze. |
+| Klasse 4, § 12 Abs 5 | `stilllegungsMeldung` bildet nur Satz 4 ab; Stellen-Tag und „Nicht modelliert“ berichtigt. |
