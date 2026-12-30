@@ -50,6 +50,7 @@ Das betrifft den Geltungsbereich (§ 1), der hier als Eingabe vorausgesetzt ist.
 
 Die datierten Funktionen geben vor dem Tag, an dem die gelesene Fassung gilt, `none` oder `nichtModelliert`: § 8 vor dem 1. 7. 2003,
 §§ 8a, 8c und 20 vor dem 1. 8. 2002, §§ 14 und 14a vor dem 22. 3. 2019. Die übrigen Bestimmungen gelten seit 1. 7. 1996.
+Funktionen ohne Datumsangabe gelten nur für Sachverhalte ab diesen Tagen. Frühere Fassungen wurden nicht gelesen.
 
 ## Nicht modelliert
 
@@ -98,25 +99,29 @@ example : sonntagszuschlagGenuegt 1500 120 3000 = true := by decide
 example : sonntagszuschlagGenuegt 1500 120 2999 = false := by decide
 
 /-- § 16 Abs 1, 2 und 4: Entgelt für einen Feiertag oder die Ersatzruhe: das ausgefallene Entgelt. Wer während der Feiertagsruhe arbeitet,
-    bekommt zusätzlich das Entgelt für die Arbeit, außer es ist Zeitausgleich nach § 14 Abs 6 vereinbart.
+    bekommt zusätzlich das Entgelt für die Arbeit, außer es ist Zeitausgleich nach § 14 Abs 6 vereinbart. `none` für Jugendliche (§ 1 Abs 4).
     @key 10009018/p16/abs1
     @key 10009018/p16/abs2
     @key 10009018/p16/abs4 -/
-def feiertagsEntgelt (ausgefallenCent arbeitsCent : Nat) (gearbeitet zeitausgleich : Bool) : Nat :=
-  ausgefallenCent + if gearbeitet && !zeitausgleich then arbeitsCent else 0
+def feiertagsEntgelt (jugendlich : Bool) (ausgefallenCent arbeitsCent : Nat) (gearbeitet zeitausgleich : Bool) : Option Nat :=
+  if jugendlich then none
+  else some (ausgefallenCent + if gearbeitet && !zeitausgleich then arbeitsCent else 0)
 
-example : feiertagsEntgelt 10000 8000 false false = 10000 := by decide
-example : feiertagsEntgelt 10000 8000 true false = 18000 := by decide
-example : feiertagsEntgelt 10000 8000 true true = 10000 := by decide
+example : feiertagsEntgelt false 10000 8000 false false = some 10000 := by decide
+example : feiertagsEntgelt false 10000 8000 true false = some 18000 := by decide
+example : feiertagsEntgelt false 10000 8000 true true = some 10000 := by decide
+example : feiertagsEntgelt true 10000 8000 true false = none := by decide
 
 /-- § 14 Abs 6: Ein für die Normalarbeitszeit an Feiertagen vereinbarter Zeitausgleich muss mindestens einen Kalendertag oder 36
-    Stunden umfassen.
+    Stunden umfassen. `none` für Jugendliche.
     @key 10009018/p14/abs6 -/
-def zeitausgleichGenuegt (ganzerKalendertag : Bool) (minuten : Nat) : Bool := ganzerKalendertag || decide (2160 ≤ minuten)
+def zeitausgleichGenuegt (jugendlich ganzerKalendertag : Bool) (minuten : Nat) : Option Bool :=
+  if jugendlich then none else some (ganzerKalendertag || decide (2160 ≤ minuten))
 
-example : zeitausgleichGenuegt false 2159 = false := by decide
-example : zeitausgleichGenuegt false 2160 = true := by decide
-example : zeitausgleichGenuegt true 1440 = true := by decide
+example : zeitausgleichGenuegt false false 2159 = some false := by decide
+example : zeitausgleichGenuegt false false 2160 = some true := by decide
+example : zeitausgleichGenuegt false true 1440 = some true := by decide
+example : zeitausgleichGenuegt true true 2160 = none := by decide
 
 /-! ## Ruhepause (§ 6) -/
 
@@ -318,33 +323,37 @@ structure Einsatz where
 def Einsatz.imFenster (e : Einsatz) : Nat := min e.von 2160 - e.bis
 
 /-- § 12 Abs 1: Ersatzruhe im Ausmaß der während der wöchentlichen Ruhezeit geleisteten Arbeit, die innerhalb von 36 Stunden vor dem
-    Arbeitsbeginn der nächsten Woche erbracht wurde. Die Einsätze liegen in der Ruhezeit und überschneiden sich nicht (Annahme).
+    Arbeitsbeginn der nächsten Woche erbracht wurde. Die Einsätze liegen in der Ruhezeit und überschneiden sich nicht (Annahme). `none`
+    für Jugendliche (§ 1 Abs 4).
     @key 10009018/p12/abs1 -/
-def ersatzruheMin (einsaetze : List Einsatz) : Nat := (einsaetze.map Einsatz.imFenster).sum
+def ersatzruheMin (jugendlich : Bool) (einsaetze : List Einsatz) : Option Nat :=
+  if jugendlich then none else some (einsaetze.map Einsatz.imFenster).sum
 
-example : ersatzruheMin [⟨600, 300⟩] = 300 := by decide
-example : ersatzruheMin [⟨2400, 2000⟩] = 160 := by decide
-example : ersatzruheMin [⟨2600, 2160⟩] = 0 := by decide
-example : ersatzruheMin [⟨2600, 2160⟩, ⟨100, 0⟩] = 100 := by decide
+example : ersatzruheMin false [⟨600, 300⟩] = some 300 := by decide
+example : ersatzruheMin false [⟨2400, 2000⟩] = some 160 := by decide
+example : ersatzruheMin false [⟨2600, 2160⟩] = some 0 := by decide
+example : ersatzruheMin false [⟨2600, 2160⟩, ⟨100, 0⟩] = some 100 := by decide
+example : ersatzruheMin true [⟨600, 300⟩] = none := by decide
 
 /-- Arbeit, die mehr als 36 Stunden vor dem nächsten Arbeitsbeginn endet, gibt nie Ersatzruhe. -/
-theorem alter_einsatz_zaehlt_nicht (e : Einsatz) (h : 2160 ≤ e.bis) (l : List Einsatz) :
-    ersatzruheMin (e :: l) = ersatzruheMin l := by
+theorem alter_einsatz_zaehlt_nicht (j : Bool) (e : Einsatz) (h : 2160 ≤ e.bis) (l : List Einsatz) :
+    ersatzruheMin j (e :: l) = ersatzruheMin j l := by
   have h0 : e.imFenster = 0 := by unfold Einsatz.imFenster; omega
   simp [ersatzruheMin, h0]
 
-example : ersatzruheMin (⟨3000, 2500⟩ :: [⟨100, 0⟩]) = ersatzruheMin [⟨100, 0⟩] :=
-  alter_einsatz_zaehlt_nicht ⟨3000, 2500⟩ (by decide) _
+example : ersatzruheMin false (⟨3000, 2500⟩ :: [⟨100, 0⟩]) = ersatzruheMin false [⟨100, 0⟩] :=
+  alter_einsatz_zaehlt_nicht false ⟨3000, 2500⟩ (by decide) _
 
 /-- § 12 Abs 2 und 3: Die Ersatzruhe liegt unmittelbar vor dem Beginn der folgenden wöchentlichen Ruhezeit, soweit nicht vor Antritt der
-    Arbeit anderes vereinbart wurde. `none`: anderes vereinbart, die Lage folgt der Vereinbarung.
+    Arbeit anderes vereinbart wurde. `none`: anderes vereinbart (die Lage folgt der Vereinbarung) oder Jugendliche.
     @key 10009018/p12/abs3 -/
-def ersatzruheLage (andersVereinbart : Bool) (ersatzruheEnde naechsteRuheBeginn : Nat) : Option Bool :=
-  if andersVereinbart then none else some (decide (ersatzruheEnde = naechsteRuheBeginn))
+def ersatzruheLage (jugendlich andersVereinbart : Bool) (ersatzruheEnde naechsteRuheBeginn : Nat) : Option Bool :=
+  if jugendlich || andersVereinbart then none else some (decide (ersatzruheEnde = naechsteRuheBeginn))
 
-example : ersatzruheLage false 5000 5000 = some true := by decide
-example : ersatzruheLage false 4999 5000 = some false := by decide
-example : ersatzruheLage true 1 5000 = none := by decide
+example : ersatzruheLage false false 5000 5000 = some true := by decide
+example : ersatzruheLage false false 4999 5000 = some false := by decide
+example : ersatzruheLage false true 1 5000 = none := by decide
+example : ersatzruheLage true false 5000 5000 = none := by decide
 
 /-! ## Feiertagsruhe (§ 14) -/
 
@@ -380,16 +389,19 @@ example : feiertagsruhe false (-120) 1400 = some .nein := by decide
 example : feiertagsruhe true 0 1440 = none := by decide
 
 /-- § 14 Abs 5: bei mehrschichtiger Arbeit beginnt die Feiertagsruhe spätestens mit dem Ende der Nachtschicht zum Feiertag und endet
-    frühestens mit dem Beginn der Nachtschicht zum nächsten Werktag, oder ab 12 Uhr, wenn das vereinbart ist.
+    frühestens mit dem Beginn der Nachtschicht zum nächsten Werktag, oder ab 12 Uhr, wenn das vereinbart ist. `none` für Jugendliche.
     @key 10009018/p14/abs5 -/
-def schichtFeiertagsruhe (beginn ende schichtendeZumFeiertag schichtbeginnZumWerktag : Int) (bisZwoelfVereinbart : Bool) : Bool :=
-  decide (beginn ≤ schichtendeZumFeiertag) &&
-    decide ((if bisZwoelfVereinbart then 720 else schichtbeginnZumWerktag) ≤ ende)
+def schichtFeiertagsruhe (jugendlich : Bool) (beginn ende schichtendeZumFeiertag schichtbeginnZumWerktag : Int)
+    (bisZwoelfVereinbart : Bool) : Option Bool :=
+  if jugendlich then none
+  else some (decide (beginn ≤ schichtendeZumFeiertag) &&
+    decide ((if bisZwoelfVereinbart then 720 else schichtbeginnZumWerktag) ≤ ende))
 
-example : schichtFeiertagsruhe 360 1320 360 1320 false = true := by decide
-example : schichtFeiertagsruhe 361 1320 360 1320 false = false := by decide
-example : schichtFeiertagsruhe 360 1319 360 1320 false = false := by decide
-example : schichtFeiertagsruhe 360 720 360 1320 true = true := by decide
+example : schichtFeiertagsruhe false 360 1320 360 1320 false = some true := by decide
+example : schichtFeiertagsruhe false 361 1320 360 1320 false = some false := by decide
+example : schichtFeiertagsruhe false 360 1319 360 1320 false = some false := by decide
+example : schichtFeiertagsruhe false 360 720 360 1320 true = some true := by decide
+example : schichtFeiertagsruhe true 360 1320 360 1320 false = none := by decide
 
 /-- § 14 Abs 7: Fällt ein Feiertag auf einen Sonntag, sind §§ 9 bis 13 anzuwenden statt der Feiertagsregeln.
     @key 10009018/p14/abs7 -/
@@ -541,12 +553,23 @@ def strafbarNachP20 : Vorschrift → Bool
 example : strafbarNachP20 .p4 = false ∧ strafbarNachP20 .p5 = false ∧ strafbarNachP20 .p13 = false := by decide
 example : strafbarNachP20 .p3 = true := by decide
 
+/-- § 1 Abs 4: Bestimmungen, die auf Jugendliche nicht anzuwenden sind (von §§ 9 bis 12, 14, 17, 19, 3, 4, 7 und 16; § 2 nur in Abs 5,
+    daher hier nicht genannt).
+    @key 10009018/p1/abs4 -/
+def giltNichtFuerJugendliche : Vorschrift → Bool
+  | .p3 | .p4 | .p7 | .p9bis12 | .p14 | .p16 | .p17 | .p19 => true
+  | _ => false
+
+example : giltNichtFuerJugendliche .p3 = true ∧ giltNichtFuerJugendliche .p6 = false := by decide
+
 /-- Das Ergebnis des § 20. -/
 inductive Strafe where
   /-- Geldstrafe in Euro. -/
   | rahmen (min max : Nat)
   /-- Die Bestimmung ist in § 20 nicht genannt. -/
   | nichtInP20
+  /-- Die Bestimmung gilt für Jugendliche nicht (§ 1 Abs 4). -/
+  | nichtFuerJugendliche
   /-- Nach anderen Vorschriften strenger bedroht. -/
   | strengereVorschrift
   /-- Vor dem 1. 8. 2002: andere Fassung. -/
@@ -555,26 +578,29 @@ inductive Strafe where
 
 /-- § 20: der Strafrahmen gegen Arbeitgeber/innen und deren Bevollmächtigte.
     @key 10009018/p20 -/
-def strafeP20 (tattag : Datum) (v : Vorschrift) (wiederholung strengerBedroht : Bool) : Strafe :=
+def strafeP20 (tattag : Datum) (v : Vorschrift) (jugendlich wiederholung strengerBedroht : Bool) : Strafe :=
   if !Datum.le ⟨2002, 8, 1⟩ tattag then .nichtModelliert
   else if !strafbarNachP20 v then .nichtInP20
+  else if jugendlich && giltNichtFuerJugendliche v then .nichtFuerJugendliche
   else if strengerBedroht then .strengereVorschrift
   else if wiederholung then .rahmen 145 2180 else .rahmen 20 1090
 
-example : strafeP20 ⟨2026, 12, 29⟩ .p3 false false = .rahmen 20 1090 := by decide
-example : strafeP20 ⟨2026, 12, 29⟩ .p9bis12 true false = .rahmen 145 2180 := by decide
-example : strafeP20 ⟨2026, 12, 29⟩ .p13 false false = .nichtInP20 := by decide
-example : strafeP20 ⟨2026, 12, 29⟩ .p6 false true = .strengereVorschrift := by decide
-example : strafeP20 ⟨2002, 7, 31⟩ .p3 false false = .nichtModelliert := by decide
+example : strafeP20 ⟨2026, 12, 29⟩ .p3 false false false = .rahmen 20 1090 := by decide
+example : strafeP20 ⟨2026, 12, 29⟩ .p9bis12 false true false = .rahmen 145 2180 := by decide
+example : strafeP20 ⟨2026, 12, 29⟩ .p13 false false false = .nichtInP20 := by decide
+example : strafeP20 ⟨2026, 12, 29⟩ .p6 false false true = .strengereVorschrift := by decide
+example : strafeP20 ⟨2002, 7, 31⟩ .p3 false false false = .nichtModelliert := by decide
+example : strafeP20 ⟨2026, 12, 29⟩ .p3 true false false = .nichtFuerJugendliche := by decide
+example : strafeP20 ⟨2026, 12, 29⟩ .p6 true false false = .rahmen 20 1090 := by decide
 
 /-- Für eine nicht genannte Bestimmung gibt es nie einen Strafrahmen aus § 20. -/
-theorem nichtgenannt_keine_strafe (t : Datum) (v : Vorschrift) (w s : Bool) (h : strafbarNachP20 v = false) (a b : Nat) :
-    strafeP20 t v w s ≠ .rahmen a b := by
+theorem nichtgenannt_keine_strafe (t : Datum) (v : Vorschrift) (j w s : Bool) (h : strafbarNachP20 v = false) (a b : Nat) :
+    strafeP20 t v j w s ≠ .rahmen a b := by
   unfold strafeP20
   split
   · exact fun e => by cases e
   · simp [h]
 
-example : strafeP20 ⟨2026, 1, 1⟩ .p16 false false ≠ .rahmen 20 1090 := nichtgenannt_keine_strafe _ _ _ _ rfl _ _
+example : strafeP20 ⟨2026, 1, 1⟩ .p16 false false false ≠ .rahmen 20 1090 := nichtgenannt_keine_strafe _ _ _ _ _ rfl _ _
 
 end AustrianLawLean.BaeckAG
