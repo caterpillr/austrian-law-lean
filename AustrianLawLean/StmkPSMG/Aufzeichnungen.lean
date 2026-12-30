@@ -157,4 +157,11 @@ example : umwandlungsfrist ⟨2030, 3, 1⟩ = some ⟨2030, 3, 31⟩ ∧
 /-- Aufbewahrung bis zum dritten Jahrestag. -/
 example : aufzubewahren ⟨2026, 7, 1⟩ ⟨2029, 7, 1⟩ = .ja ∧ aufzubewahren ⟨2026, 7, 1⟩ ⟨2029, 7, 2⟩ = .nein := by decide +kernel
 
+/-- Die allgemeinen Sätze an Daten: Verwendung am 1. 7. 2026 und am 1. 5. 2028. -/
+example : umgewandeltRechtzeitig false ⟨2026, 7, 1⟩ ⟨2029, 1, 1⟩ = .ja :=
+  keine_umwandlung_2026 ⟨2026, 7, 1⟩ ⟨2029, 1, 1⟩ rfl
+
+example : umwandlungsfrist ⟨2028, 5, 1⟩ = some ⟨2029, 1, 30⟩ :=
+  umwandlung_2027_bis_2029 ⟨2028, 5, 1⟩ (by decide) (by decide)
+
 end AustrianLawLean.StmkPSMG.Aufzeichnungen
