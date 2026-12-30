@@ -121,7 +121,7 @@ Die Beträge sind Jahresumsätze. 2027 gilt für Geschäftsjahre (Land- und Fors
 | Wofür | 2026 | 2027 | Quelle und Modell |
 |---|---|---|---|
 
-Ab 2027 zählen schon die Umsätze von 2025 und 2026 an den neuen Beträgen. Waren Sie in beiden Jahren nicht über einer Million Euro, endet eine bestehende Pflicht mit 2027. Kapitalgesellschaften wie die GmbH bilanzieren immer, freie Berufe nach dem Unternehmensgesetzbuch nie.
+Ab 2027 zählen schon die Umsätze der zwei Geschäftsjahre davor (bei Kalenderjahr 2025 und 2026) an den neuen Beträgen. Für Einzelunternehmer, OG und KG mit Menschen als Vollhafter gilt: Lag der Umsatz in beiden Jahren höchstens bei einer Million Euro, endet eine bestehende Pflicht mit 2027; lag er in beiden darüber oder in einem bei mindestens 1 500 000 Euro, bleibt sie. Liegt sonst nur eines darüber, kann die Antwort offen sein. GmbH, AG und eingetragene Personengesellschaften ohne einen Menschen als Vollhafter (etwa GmbH & Co KG) bilanzieren immer. Freie Berufe und Land- und Forstwirte sind sonst ausgenommen ([§ 189 UGB](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283046/NOR40283046.html)).
 
 ## Schulden und Pfändung
 

@@ -110,8 +110,8 @@ def lenaUGB : Unternehmer.Sachverhalt := { dauerhafteOrganisation := true }
 theorem lena_unternehmerin :
     Unternehmer.istUnternehmer lenaUGB = true ∧
     Unternehmer.erstesBuch lenaUGB = .anwendbar ∧
-    Rechnungslegung.pflicht ⟨2026, 1, 1⟩ (fun _ => 4000000) 5 = false ∧
-    Rechnungslegung.pflicht ⟨2027, 1, 1⟩ (fun _ => 4000000) 5 = false ∧
+    Rechnungslegung.pflicht ⟨2026, 1, 1⟩ (fun _ => 4000000) 5 = some false ∧
+    Rechnungslegung.pflicht ⟨2027, 1, 1⟩ (fun _ => 4000000) 5 = some false ∧
     Gewinnermittlung.zulaessigFuer .sonstigerUnternehmer false false = true ∧
     Gewinnermittlung.zulaessigFuer .sonstigerUnternehmer false true = false := by decide
 

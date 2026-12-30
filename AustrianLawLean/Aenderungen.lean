@@ -762,9 +762,9 @@ theorem test_grestg_jahresbetraege :
 /-- Änderungstest § 189 UGB (BGBl. I Nr. 130/2026): Jedes Jahr 800 000 Euro Umsatz: für das Geschäftsjahr 2026 pflichtig, ab 2027 nicht
     mehr (§ 906 Abs 58 Satz 2). Jedes Jahr 1 100 000 Euro: auch 2027 pflichtig. -/
 theorem test_ugb_189_grenze_2027 :
-    UGB.Rechnungslegung.pflicht ⟨2026, 12, 31⟩ (fun _ => 80000000) 4 = true ∧
-    UGB.Rechnungslegung.pflicht ⟨2027, 1, 1⟩ (fun _ => 80000000) 4 = false ∧
-    UGB.Rechnungslegung.pflicht ⟨2027, 1, 1⟩ (fun _ => 110000000) 4 = true := by decide
+    UGB.Rechnungslegung.pflicht ⟨2026, 12, 31⟩ (fun _ => 80000000) 4 = some true ∧
+    UGB.Rechnungslegung.pflicht ⟨2027, 1, 1⟩ (fun _ => 80000000) 4 = some false ∧
+    UGB.Rechnungslegung.pflicht ⟨2027, 1, 1⟩ (fun _ => 110000000) 4 = some true := by decide
 
 /-- Änderungstest § 125 BAO (BGBl. I Nr. 129/2026): Ein Hof mit 800 000 Euro Umsatz jedes Jahr ist 2026 buchführungspflichtig, 2027 nicht
     mehr, weil schon die Umsätze 2025 und 2026 an einer Million gemessen werden. -/
@@ -772,8 +772,8 @@ theorem test_bao_125_grenze_2027 :
     BAO.Pflichten120.pflicht (fun _ => 80000000) 2026 = some true ∧
     BAO.Pflichten120.pflicht (fun _ => 80000000) 2027 = some false := by decide
 
-/-- Änderungstest §§ 198, 211 UGB (BGBl. I Nr. 6/2026): Für Geschäftsjahre ab 2027 gibt es kein aktiviertes Disagio mehr; der
-    wesentliche Finanzierungsaufwand wirkt im Erfüllungsbetrag. -/
+/-- Änderungstest §§ 198, 211 UGB (BGBl. I Nr. 6/2026): Für Geschäftsjahre ab 2027 wird nach § 198 Abs 7 kein Disagio mehr neu
+    abgegrenzt (Fortführung alter Posten: § 908 Abs 11 Satz 3); der wesentliche Finanzierungsaufwand wirkt im Erfüllungsbetrag. -/
 theorem test_ugb_198_211_disagio_2027 :
     UGB.BilanzAnsatzInhalt.disagio ⟨2026, 1, 1⟩ 100000 95000 = some 5000 ∧
     UGB.BilanzAnsatzInhalt.disagio ⟨2027, 1, 1⟩ 100000 95000 = none ∧

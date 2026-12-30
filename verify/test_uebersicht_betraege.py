@@ -53,7 +53,7 @@ SOLL_ZEILEN: list[str] = [
     "d0563c9adf", "9cded0eae3", "194ef71b08", "3be162cc9c", "3f9c3e253a", "d2b0749754", "a76a53210f", "eb09d4f20f", "4d103fb2c3", "af2093303b",
     "0e88b805e2", "a9c62428af", "44224c8151", "0ebba49d96", "4c033f1489",
 ]
-SOLL_REST = "38015b707d"
+SOLL_REST = "725d2ae5ed"
 
 fehler: list[str] = []
 

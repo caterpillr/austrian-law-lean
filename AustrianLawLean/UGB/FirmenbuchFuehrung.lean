@@ -441,8 +441,10 @@ theorem einzelunternehmer_beispiele :
 /-- Überschreitet ein Einzelunternehmer (Z 3 des § 189) die Schwelle in zwei Jahren in Folge (Jahre 1 und 2), besteht im vierten Geschäftsjahr die Rechnungslegungspflicht
     und damit die Pflicht zur Eintragung (`Rechnungslegung.zwei_jahre_pflicht_im_vierten`); im dritten Jahr (Pufferjahr) nur das Recht. -/
 theorem eintragung_nach_schwellenueberschreitung :
-    einzelunternehmer (Rechnungslegung.rechnungslegungspflichtig .sonstigerUnternehmer (Rechnungslegung.pflicht ⟨2026, 1, 1⟩ Rechnungslegung.zweiJahre 4)) = .pflicht ∧
-    einzelunternehmer (Rechnungslegung.rechnungslegungspflichtig .sonstigerUnternehmer (Rechnungslegung.pflicht ⟨2026, 1, 1⟩ Rechnungslegung.zweiJahre 3)) = .berechtigt := by
+    (Rechnungslegung.pflicht ⟨2026, 1, 1⟩ Rechnungslegung.zweiJahre 4).map
+      (fun p => einzelunternehmer (Rechnungslegung.rechnungslegungspflichtig .sonstigerUnternehmer p)) = some .pflicht ∧
+    (Rechnungslegung.pflicht ⟨2026, 1, 1⟩ Rechnungslegung.zweiJahre 3).map
+      (fun p => einzelunternehmer (Rechnungslegung.rechnungslegungspflichtig .sonstigerUnternehmer p)) = some .berechtigt := by
   decide
 
 /-- Löschung auf Antrag: nur bei freiwilliger Eintragung und Antrag; bei Pflichteintragung oder ohne Antrag sagt § 8 Abs 1 Satz 3 nichts. -/

@@ -92,6 +92,10 @@ Buchführungspflicht, bereits ab dem Geschäftsjahr 2027.‘
   (`zwei_jahre_pflicht_im_vierten`, Dauer und Entfall: `pflicht_dauer_und_entfall`). Ein einziges
   Jahr mit mindestens 1 000 000 Euro löst sie schon im folgenden Jahr aus
   (`eine_million_pflicht_im_folgejahr`).
+* **Der Übergang ist dreiwertig (`uebergang_2027_sicher`, `lesarten_2027_gehen_auseinander`,
+  `uebergang_2028_offen`):** Mindestens 1 500 000 Euro 2025 oder 2026: Pflicht 2027; höchstens eine
+  Million in beiden: keine. Liegt nur eines der Jahre dazwischen, entscheiden die Jahre davor, sonst
+  ist die Antwort offen.
 * **Ab 2027 gelten höhere Werte (`ab_2027_grenzen`):** mehr als eine Million Euro in zwei Jahren
   in Folge, oder in einem Jahr mindestens 1 500 000 Euro.
 * **Wer nie über die Grenze kommt, ist nie pflichtig (`unter_schwelle_nie_pflicht`):** 700 000 Euro
@@ -111,14 +115,15 @@ Buchführungspflicht, bereits ab dem Geschäftsjahr 2027.‘
   Geschäftsjahre rechnen die alten Werte. Für Geschäftsjahre vor 2007 antwortet das Modell nicht
   richtig (andere Werte, § 907 UGB).
 * Ab 2027 werden alle Beobachtungsjahre, auch die vor 2027, an den neuen Werten gemessen (§ 906 Abs
-  58 Satz 2). Die Materialien nennen den Fall, dass 2025 und 2026 nicht überschritten wurden. War
-  eines dieser Jahre darüber und das andere darunter, ist offen, ob eine nach altem Recht
-  eingetretene Pflicht fortgeschrieben wird: `pflicht` misst alle Jahre neu, `pflichtFortgeschrieben`
-  behält den Stand des Jahres 2026 (`lesarten_2027_gehen_auseinander`).
+  58 Satz 2). Die Materialien nennen den Fall, dass 2025 und 2026 nicht überschritten wurden. Offen
+  ist, ob eine nach altem Recht eingetretene Pflicht sonst fortgeschrieben wird: `pflicht` rechnet
+  beides und antwortet `none`, wo die Ergebnisse auseinandergehen.
+* Die Zahl der neuen Geschäftsjahre ist `gjBeginn.jahr - 2026`, also zwölfmonatige Geschäftsjahre
+  ab 2027 (kein Rumpfjahr).
 
 ## Mutationstest
 
-`tools/mutiere.py` (30. Dezember 2026, dieses Modul): 163 Mutanten, 162 gültig, 120 getötet, 42 überlebt, 1 ungültig. Die Überlebenden liegen in unveränderten Teilen (Größenklassen: `ueberschritten`, `wirksam`, `Klasse.rang`), in Eingabedaten von Beispielen (`einJahr`, `zweiJahre`, `langUeber`, `eineMillion`) und in Datumsverschiebungen innerhalb desselben Zeitraums in `pflichtFortgeschrieben` (ohne Unterschied). `schwelleCent`, `ueberschreitungCent`, `neueWerte`, `schritt`, `pflichtMit`, `pflicht`: kein Überlebender.
+`tools/mutiere.py` (30. Dezember 2026, nach der Nacharbeit): 184 Mutanten, 182 gültig, 140 getötet, 42 überlebt, 2 ungültig. Die Überlebenden liegen in unveränderten Teilen (Größenklassen), in Eingabedaten von Beispielen und sind in `pflichtFortgeschrieben` und `pflicht` gleichwertig: Datumsverschiebungen innerhalb desselben Zeitraums und `n ≤ j` statt `n < j` (bei `n = j` rechnen beide Wege dasselbe).
 
 ## Nicht modelliert
 
@@ -161,7 +166,8 @@ inductive Art where
       Person als Vollhafter), vorbehaltlich Abs 4. -/
   | sonstigerUnternehmer
   /-- § 189 Abs 4: freier Beruf, Land- und Forstwirt oder Überschusseinkünfte nach § 2 Abs 4 Z 2
-      EStG 1988. -/
+      EStG 1988, außer in einer Personengesellschaft nach Abs 1 Z 2 (dann
+      `personengesellschaftOhneVollhafterPerson`). -/
   | ausgenommenNachAbs4
   deriving DecidableEq, Repr
 
@@ -179,6 +185,14 @@ def pflichtMit (s d : Nat) (u : Nat → Nat) : Nat → Bool
   | 0 => false
   | n + 1 => schritt s d u n (pflichtMit s d u n)
 
+/-- Gegenlesart zu § 906 Abs 58 Satz 2: Die nach altem Recht bis zum Jahr `n` eingetretene Pflicht
+    wird fortgeschrieben, erst die neuen Geschäftsjahre rechnen mit den neuen Werten. Das Ergebnis ist
+    die Pflicht im Jahr `n + j`; `j` zählt die neuen Geschäftsjahre. -/
+def pflichtFortgeschrieben (u : Nat → Nat) (n : Nat) : Nat → Bool
+  | 0 => pflichtMit (schwelleCent ⟨2026, 1, 1⟩) (ueberschreitungCent ⟨2026, 1, 1⟩) u n
+  | j + 1 => schritt (schwelleCent ⟨2027, 1, 1⟩) (ueberschreitungCent ⟨2027, 1, 1⟩) u (n + j)
+      (pflichtFortgeschrieben u n j)
+
 /-- § 189 Abs 2 Z 1 und 2 für Z 3: Pflicht im Geschäftsjahr `n`, das am `gjBeginn` beginnt, bei
     Umsatzerlösen `u` je Geschäftsjahr in Cent. Die Pflicht beginnt, wenn
     * der Schwellenwert in zwei aufeinanderfolgenden Jahren überschritten wurde (Z 1: „ab dem
@@ -187,17 +201,17 @@ def pflichtMit (s d : Nat) (u : Nat → Nat) : Nat → Bool
     * er im Vorjahr um mindestens die Überschreitung des Abs 2 Z 2 überschritten wurde (schon ab dem
       folgenden Geschäftsjahr);
     sie dauert, bis er in zwei aufeinanderfolgenden Jahren nicht mehr überschritten wird (Z 1,
-    zweiter Halbsatz: Entfall ab dem folgenden Geschäftsjahr). Ab 2027 werden auch die Jahre davor an
-    den neuen Werten gemessen (§ 906 Abs 58 Satz 2). -/
-def pflicht (gjBeginn : Datum) (u : Nat → Nat) (n : Nat) : Bool :=
-  pflichtMit (schwelleCent gjBeginn) (ueberschreitungCent gjBeginn) u n
-
-/-- Gegenlesart zu § 906 Abs 58 Satz 2: Die nach altem Recht bis zum Jahr `n` eingetretene Pflicht
-    wird fortgeschrieben, nur der Schritt ins erste neue Geschäftsjahr `n + 1` rechnet mit den neuen
-    Werten. -/
-def pflichtFortgeschrieben (u : Nat → Nat) (n : Nat) : Bool :=
-  schritt (schwelleCent ⟨2027, 1, 1⟩) (ueberschreitungCent ⟨2027, 1, 1⟩) u n
-    (pflicht ⟨2026, 1, 1⟩ u n)
+    zweiter Halbsatz: Entfall ab dem folgenden Geschäftsjahr).
+    Ab 2027 werden auch die Jahre davor an den neuen Werten gemessen (§ 906 Abs 58 Satz 2). Offen
+    (`none`) bleibt die Antwort, wenn eine nach altem Recht fortgeschriebene Pflicht
+    (`pflichtFortgeschrieben`) etwas anderes ergäbe als diese Neuberechnung. -/
+def pflicht (gjBeginn : Datum) (u : Nat → Nat) (n : Nat) : Option Bool :=
+  let neu := pflichtMit (schwelleCent gjBeginn) (ueberschreitungCent gjBeginn) u n
+  if neueWerte gjBeginn then
+    let j := gjBeginn.jahr - 2026
+    if n < j then some neu
+    else if neu == pflichtFortgeschrieben u (n - j) j then some neu else none
+  else some neu
 
 /-- § 189 Abs 1 und 4: ob ein Unternehmer rechnungslegungspflichtig ist. Für Z 3 ist `pflichtZ3`
     das Ergebnis von `pflicht` im betrachteten Geschäftsjahr. -/
@@ -208,36 +222,101 @@ def rechnungslegungspflichtig (art : Art) (pflichtZ3 : Bool) : Bool :=
   | .sonstigerUnternehmer => pflichtZ3
   | .ausgenommenNachAbs4 => false
 
-/-- Nur Z 3 (Einzelunternehmer und Ähnliche): bleibt der Umsatz immer höchstens beim Schwellenwert,
-    besteht nie die Pflicht. -/
-theorem unter_schwelle_nie_pflicht (gj : Datum) (u : Nat → Nat) (h : ∀ k, u k ≤ schwelleCent gj) (n : Nat) :
-    pflicht gj u n = false := by
-  unfold pflicht
+theorem pflichtMit_unter (s d : Nat) (hd : 0 < d) (u : Nat → Nat) (h : ∀ k, u k ≤ s) (n : Nat) :
+    pflichtMit s d u n = false := by
   induction n with
   | zero => rfl
   | succ n ih =>
     have h1 := h n
-    have hd : 0 < ueberschreitungCent gj := by unfold ueberschreitungCent; split <;> omega
-    have h2 : ¬ schwelleCent gj + ueberschreitungCent gj ≤ u n := by omega
-    have h3 : ¬ schwelleCent gj < u (n - 1) := by have := h (n - 1); omega
+    have h2 : ¬ s + d ≤ u n := by omega
+    have h3 : ¬ s < u (n - 1) := by have := h (n - 1); omega
     simp [pflichtMit, schritt, ih, h2, h3]
+
+theorem schritt_unter (s d : Nat) (hd : 0 < d) (u : Nat → Nat) (i : Nat) (v : Bool) (h1 : u i ≤ s)
+    (h2 : u (i - 1) ≤ s) (hv : i = 0 → v = false) : schritt s d u i v = false := by
+  have h3 : ¬ s + d ≤ u i := by omega
+  have h4 : ¬ s < u (i - 1) := by omega
+  by_cases hi : i = 0
+  · subst hi
+    simp [schritt, h3, hv rfl]
+  · have h5 : 1 ≤ i := by omega
+    simp [schritt, h1, h2, h3, h4, h5]
+
+/-- Haben Neuberechnung und fortgeschriebene Pflicht im letzten Schritt die zwei Jahre davor nicht
+    über der Schwelle, ist die Antwort sicher nein. -/
+theorem pflicht_nein (gj : Datum) (u : Nat → Nat) (n : Nat)
+    (hneu : pflichtMit (schwelleCent gj) (ueberschreitungCent gj) u n = false)
+    (hn : 1 ≤ n) (h1 : u (n - 1) ≤ schwelleCent gj) (h2 : u (n - 1 - 1) ≤ schwelleCent gj) :
+    pflicht gj u n = some false := by
+  have hd : 0 < ueberschreitungCent gj := by unfold ueberschreitungCent; split <;> omega
+  unfold pflicht
+  simp only [hneu]
+  split
+  · next hw =>
+    split
+    · rfl
+    · next hj =>
+      have hjahr : 2027 ≤ gj.jahr := by
+        unfold neueWerte Datum.le at hw
+        simp at hw
+        omega
+      have hs : schwelleCent ⟨2027, 1, 1⟩ = schwelleCent gj := by
+        unfold schwelleCent; rw [hw]; decide
+      have hu : ueberschreitungCent ⟨2027, 1, 1⟩ = ueberschreitungCent gj := by
+        unfold ueberschreitungCent; rw [hw]; decide
+      obtain ⟨k, hk⟩ : ∃ k, gj.jahr - 2026 = k + 1 := ⟨gj.jahr - 2027, by omega⟩
+      have hfort : pflichtFortgeschrieben u (n - (k + 1)) (k + 1) = false := by
+        have hi : n - (k + 1) + k = n - 1 := by omega
+        rw [pflichtFortgeschrieben, hs, hu, hi]
+        apply schritt_unter _ _ hd u _ _ h1 h2
+        intro h0
+        have hm : n - (k + 1) = 0 := by omega
+        have hk0 : k = 0 := by omega
+        subst hk0
+        rw [hm]
+        rfl
+      rw [hk, hfort]
+      rfl
+  · rfl
+
+/-- Nur Z 3 (Einzelunternehmer und Ähnliche): bleibt der Umsatz immer höchstens beim Schwellenwert,
+    besteht nie die Pflicht. -/
+theorem unter_schwelle_nie_pflicht (gj : Datum) (u : Nat → Nat) (h : ∀ k, u k ≤ schwelleCent gj) (n : Nat) :
+    pflicht gj u n = some false := by
+  have hd : 0 < ueberschreitungCent gj := by unfold ueberschreitungCent; split <;> omega
+  have hneu := pflichtMit_unter _ _ hd u h n
+  cases n with
+  | zero =>
+    unfold pflicht
+    simp only [hneu]
+    split
+    · next hw =>
+      have hjahr : 2027 ≤ gj.jahr := by
+        unfold neueWerte Datum.le at hw
+        simp at hw
+        omega
+      have h0 : 0 < gj.jahr - 2026 := by omega
+      simp [h0]
+    · rfl
+  | succ n => exact pflicht_nein gj u (n + 1) hneu (by omega) (h _) (h _)
 
 /-- § 189 Abs 2 Z 1 zweiter Halbsatz: Wurde der Schwellenwert des beurteilten Geschäftsjahres in den
     zwei Jahren davor nicht überschritten, besteht keine Pflicht, was auch immer vorher war. -/
 theorem zwei_jahre_darunter_entfaellt (gj : Datum) (u : Nat → Nat) (n : Nat) (hn : 1 ≤ n)
-    (h1 : u n ≤ schwelleCent gj) (h2 : u (n - 1) ≤ schwelleCent gj) : pflicht gj u (n + 1) = false := by
+    (h1 : u n ≤ schwelleCent gj) (h2 : u (n - 1) ≤ schwelleCent gj) : pflicht gj u (n + 1) = some false := by
   have hd : 0 < ueberschreitungCent gj := by unfold ueberschreitungCent; split <;> omega
   have h3 : ¬ schwelleCent gj + ueberschreitungCent gj ≤ u n := by omega
   have h4 : ¬ schwelleCent gj < u (n - 1) := by omega
-  simp [pflicht, pflichtMit, schritt, hn, h1, h2, h3, h4]
+  apply pflicht_nein gj u (n + 1) _ (by omega) (by simpa using h1) (by simpa using h2)
+  simp [pflichtMit, schritt, hn, h1, h2, h3, h4]
 
 /-- Umsatzerlöse 800 000 Euro im Geschäftsjahr 1 und sonst 100 000 Euro. -/
 def einJahr : Nat → Nat := fun k => if k = 1 then 80000000 else 10000000
 
 /-- Nur ein Jahr über der Schwelle: keine Pflicht im Jahr 2, 3 oder 4. -/
 theorem ein_jahr_ueber_schwelle_kein_pflicht :
-    pflicht ⟨2026, 1, 1⟩ einJahr 2 = false ∧ pflicht ⟨2026, 1, 1⟩ einJahr 3 = false ∧
-    pflicht ⟨2026, 1, 1⟩ einJahr 4 = false := by decide
+    pflicht ⟨2026, 1, 1⟩ einJahr 2 = some false ∧ pflicht ⟨2026, 1, 1⟩ einJahr 3 = some false ∧
+    pflicht ⟨2026, 1, 1⟩ einJahr 4 = some false := by decide
 
 /-- Umsatzerlöse 800 000 Euro in den Geschäftsjahren 1 und 2. -/
 def zweiJahre : Nat → Nat := fun k => if k = 1 ∨ k = 2 then 80000000 else 10000000
@@ -247,8 +326,8 @@ def zweiJahre : Nat → Nat := fun k => if k = 1 ∨ k = 2 then 80000000 else 10
     zwei Jahre in Folge nicht mehr überschritten werden (Jahre 3 und 4 unter der Schwelle: keine
     Pflicht mehr im Jahr 5). -/
 theorem zwei_jahre_pflicht_im_vierten :
-    pflicht ⟨2026, 1, 1⟩ zweiJahre 2 = false ∧ pflicht ⟨2026, 1, 1⟩ zweiJahre 3 = false ∧
-    pflicht ⟨2026, 1, 1⟩ zweiJahre 4 = true ∧ pflicht ⟨2026, 1, 1⟩ zweiJahre 5 = false := by decide
+    pflicht ⟨2026, 1, 1⟩ zweiJahre 2 = some false ∧ pflicht ⟨2026, 1, 1⟩ zweiJahre 3 = some false ∧
+    pflicht ⟨2026, 1, 1⟩ zweiJahre 4 = some true ∧ pflicht ⟨2026, 1, 1⟩ zweiJahre 5 = some false := by decide
 
 /-- Umsatzerlöse 800 000 Euro in den Geschäftsjahren 1 bis 4 und danach 100 000 Euro. -/
 def langUeber : Nat → Nat := fun k => if 1 ≤ k ∧ k ≤ 4 then 80000000 else 10000000
@@ -256,9 +335,9 @@ def langUeber : Nat → Nat := fun k => if 1 ≤ k ∧ k ≤ 4 then 80000000 els
 /-- Bleibt der Umsatz über der Schwelle, gilt die Pflicht ab dem Jahr 4 durchgehend. Mit Jahr 5
     und 6 unter der Schwelle entfällt sie ab dem folgenden Jahr 7, nicht schon im Jahr 6. -/
 theorem pflicht_dauer_und_entfall :
-    pflicht ⟨2026, 1, 1⟩ langUeber 3 = false ∧ pflicht ⟨2026, 1, 1⟩ langUeber 4 = true ∧
-    pflicht ⟨2026, 1, 1⟩ langUeber 5 = true ∧ pflicht ⟨2026, 1, 1⟩ langUeber 6 = true ∧
-    pflicht ⟨2026, 1, 1⟩ langUeber 7 = false := by decide
+    pflicht ⟨2026, 1, 1⟩ langUeber 3 = some false ∧ pflicht ⟨2026, 1, 1⟩ langUeber 4 = some true ∧
+    pflicht ⟨2026, 1, 1⟩ langUeber 5 = some true ∧ pflicht ⟨2026, 1, 1⟩ langUeber 6 = some true ∧
+    pflicht ⟨2026, 1, 1⟩ langUeber 7 = some false := by decide
 
 /-- Umsatzerlöse 1 000 000 Euro im Geschäftsjahr 1 und sonst 100 000 Euro. -/
 def eineMillion : Nat → Nat := fun k => if k = 1 then 100000000 else 10000000
@@ -270,8 +349,8 @@ def beispielKnappUnterEineMillion : Nat → Nat := fun k => if k = 1 then 999999
     folgenden Jahr 2 (§ 189 Abs 2 Z 2); 999 999 Euro reichen dafür nicht (auch 800 000 Euro in
     einem Jahr nicht). -/
 theorem eine_million_pflicht_im_folgejahr :
-    pflicht ⟨2026, 1, 1⟩ eineMillion 2 = true ∧ pflicht ⟨2026, 1, 1⟩ beispielKnappUnterEineMillion 2 = false ∧
-    pflicht ⟨2026, 1, 1⟩ einJahr 2 = false := by decide
+    pflicht ⟨2026, 1, 1⟩ eineMillion 2 = some true ∧ pflicht ⟨2026, 1, 1⟩ beispielKnappUnterEineMillion 2 = some false ∧
+    pflicht ⟨2026, 1, 1⟩ einJahr 2 = some false := by decide
 
 /-- § 906 Abs 58 Satz 1: Die neuen Werte gelten ab Geschäftsjahren, die am 1. Jänner 2027 beginnen;
     ein am 31. Dezember 2026 begonnenes rechnet noch alt. -/
@@ -282,36 +361,62 @@ theorem neue_werte_ab_1_1_2027 :
 /-- Ab 2027: genau eine Million Euro in den zwei Jahren reicht nicht, ein Cent mehr schon (Pflicht im
     Jahr 4); ein einzelnes Jahr braucht mindestens 1 500 000 Euro. -/
 theorem ab_2027_grenzen :
-    pflicht ⟨2027, 1, 1⟩ (fun k => if k = 1 ∨ k = 2 then 100000000 else 10000000) 4 = false ∧
-    pflicht ⟨2027, 1, 1⟩ (fun k => if k = 1 ∨ k = 2 then 100000001 else 10000000) 4 = true ∧
-    pflicht ⟨2027, 1, 1⟩ (fun k => if k = 1 then 150000000 else 10000000) 2 = true ∧
-    pflicht ⟨2027, 1, 1⟩ (fun k => if k = 1 then 149999999 else 10000000) 2 = false := by decide
+    pflicht ⟨2027, 1, 1⟩ (fun k => if k = 1 ∨ k = 2 then 100000000 else 10000000) 4 = some false ∧
+    pflicht ⟨2027, 1, 1⟩ (fun k => if k = 1 ∨ k = 2 then 100000001 else 10000000) 4 = some true ∧
+    pflicht ⟨2027, 1, 1⟩ (fun k => if k = 1 then 150000000 else 10000000) 2 = some true ∧
+    pflicht ⟨2027, 1, 1⟩ (fun k => if k = 1 then 149999999 else 10000000) 2 = some false := by decide
 
 /-- **Entfall (§ 906 Abs 58 Satz 2):** Umsatz jedes Jahr 800 000 Euro: nach den alten Werten im
     Geschäftsjahr 2026 pflichtig, ab dem 1. Jänner 2027 nicht mehr. Wer 1 100 000 Euro erzielt, bleibt
     pflichtig. Jahr 0 ist 2023, Jahr 3 das Geschäftsjahr 2026, Jahr 4 das Geschäftsjahr 2027. -/
 theorem entfall_2027_zwischen_den_grenzen :
-    pflicht ⟨2026, 1, 1⟩ (fun _ => 80000000) 3 = true ∧
-    pflicht ⟨2027, 1, 1⟩ (fun _ => 80000000) 4 = false ∧
-    pflicht ⟨2027, 1, 1⟩ (fun _ => 110000000) 4 = true := by decide
+    pflicht ⟨2026, 1, 1⟩ (fun _ => 80000000) 3 = some true ∧
+    pflicht ⟨2027, 1, 1⟩ (fun _ => 80000000) 4 = some false ∧
+    pflicht ⟨2027, 1, 1⟩ (fun _ => 110000000) 4 = some true := by decide
 
 /-- Umsatzerlöse 800 000 Euro in den Jahren 2023, 2024 und 2026 und 1 100 000 Euro im Jahr 2025. -/
 def beispielGemischt : Nat → Nat := fun k => if k = 2 then 110000000 else 80000000
 
-/-- Die beiden Lesarten zum Übergang gehen auseinander, wenn von 2025 und 2026 nur eines über einer
-    Million liegt: neu gemessen keine Pflicht 2027, fortgeschrieben Pflicht. -/
+/-- **Befund:** Die beiden Lesarten zum Übergang gehen auseinander, wenn nur 2025 über einer Million liegt
+    (hier 1,1 Millionen): neu gemessen keine Pflicht 2027, fortgeschrieben Pflicht. Die Antwort ist offen. -/
 theorem lesarten_2027_gehen_auseinander :
-    pflicht ⟨2027, 1, 1⟩ beispielGemischt 4 = false ∧ pflichtFortgeschrieben beispielGemischt 3 = true := by decide
+    pflichtMit 100000000 50000000 beispielGemischt 4 = false ∧ pflichtFortgeschrieben beispielGemischt 3 1 = true ∧
+    pflicht ⟨2027, 1, 1⟩ beispielGemischt 4 = none := by decide
 
-/-- **Befund:** Der einzelne Schritt an seinen Rändern (die ersten Jahre, genau am Schwellenwert) und die fortschreibende Gegenlesart
-    mit den neuen Werten. -/
+/-- **Übergang, sichere Fälle** (Jahr 0 ist 2023, Jahr 4 das Geschäftsjahr 2027): Ab 1 500 000 Euro in
+    2026 oder in 2025 ist die Pflicht 2027 sicher, ein Cent darunter allein in 2025 offen; zwei Jahre
+    über einer Million in 2024 und 2025 entscheiden den Fall mit 800 000 Euro in 2026 ebenfalls. -/
+theorem uebergang_2027_sicher :
+    pflicht ⟨2027, 1, 1⟩ (fun k => if k = 3 then 150000000 else 80000000) 4 = some true ∧
+    pflicht ⟨2027, 1, 1⟩ (fun k => if k = 2 then 150000000 else 80000000) 4 = some true ∧
+    pflicht ⟨2027, 1, 1⟩ (fun k => if k = 2 then 149999999 else 80000000) 4 = none ∧
+    pflicht ⟨2027, 1, 1⟩ (fun k => if k = 1 ∨ k = 2 then 110000000 else 80000000) 4 = some true := by decide
+
+/-- **Befund:** Die Ungewissheit kann über 2027 hinaus fortbestehen: 1,1 Millionen nur 2025 und 2027
+    lassen auch 2028 offen. Wer erst 2028 an einer Stelle steht, an der alle Jahre neu sind, fragt die
+    Neuberechnung. -/
+theorem uebergang_2028_offen :
+    pflicht ⟨2028, 1, 1⟩ (fun k => if k = 2 ∨ k = 4 then 110000000 else 80000000) 5 = none ∧
+    pflicht ⟨2028, 1, 1⟩ (fun _ => 80000000) 1 = some false := by decide
+
+/-- **Befund:** Der einzelne Schritt an seinen Rändern (die ersten Jahre, genau am Schwellenwert) und die
+    fortschreibende Gegenlesart mit den neuen Werten. -/
 theorem schritt_raender :
     schritt 100000000 50000000 (fun _ => 100000001) 1 false = false ∧
     schritt 100000000 50000000 (fun k => if k = 0 then 100000000 else 100000001) 2 false = false ∧
     schritt 100000000 50000000 (fun _ => 0) 0 true = true ∧
-    pflichtFortgeschrieben (fun _ => 80000000) 3 = false ∧
-    pflichtFortgeschrieben (fun k => if k = 3 then 140000000 else 0) 3 = false ∧
-    pflichtFortgeschrieben (fun k => if k = 3 then 160000000 else 0) 3 = true := by decide
+    pflichtFortgeschrieben (fun _ => 80000000) 3 0 = true ∧
+    pflichtFortgeschrieben (fun _ => 80000000) 3 1 = false ∧
+    pflichtFortgeschrieben (fun k => if k = 3 then 140000000 else 0) 3 1 = false ∧
+    pflichtFortgeschrieben (fun k => if k = 3 then 160000000 else 0) 3 1 = true := by decide
+
+/-- **Befund:** Der fortgeschriebene Stand beruht auf den alten Werten: mehr als 700 000 Euro in zwei Jahren
+    (Pflicht im übernächsten Jahr), oder in einem Jahr mindestens 1 000 000 Euro. -/
+theorem fortschreibung_alte_werte :
+    pflichtFortgeschrieben (fun k => if k = 1 ∨ k = 2 then 70000000 else 0) 4 0 = false ∧
+    pflichtFortgeschrieben (fun k => if k = 1 ∨ k = 2 then 70000001 else 0) 4 0 = true ∧
+    pflichtFortgeschrieben (fun k => if k = 2 then 100000000 else 0) 3 0 = true ∧
+    pflichtFortgeschrieben (fun k => if k = 2 then 99999999 else 0) 3 0 = false := by decide
 
 /-- Alle vier Arten: Kapitalgesellschaft immer, Einzelunternehmer nach Schwelle, ausgenommene nie. -/
 theorem arten :
