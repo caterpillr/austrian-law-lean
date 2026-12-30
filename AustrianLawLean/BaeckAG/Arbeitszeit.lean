@@ -43,14 +43,11 @@ die Modelle setzen Erwachsene voraus.
   ist modelliert.
 * § 3 Abs 1: Die Funktionen prüfen nicht, ob ein erhöhter Arbeitsbedarf vorliegt. § 3 Abs 2 (Überschreitung für unaufschiebbare
   Arbeiten) und Abs 3 (Anzeige) erlauben mehr als Abs 1 und sind nicht modelliert.
-* § 4 (Überstundenzuschlag) und die Höhe des Lohns: nur der Prozentsatz nach § 5 ist modelliert.
-* § 6 (Ruhepause von einer halben Stunde, davon eine Viertelstunde Arbeitszeit).
-* § 8 (Lehrlinge), § 8a Abs 3 bis 5, § 8b Abs 1 und Abs 2 Z 2, § 8c, § 8d.
-* § 10 bis § 12 (Wochenruhe, Schichtarbeit, Ersatzruhe), § 13 (Sonntagszuschlag von 100 vH), § 14 und § 14a (Feiertagsruhe),
-  § 15 und § 16.
+* § 8a Abs 3 (Begriff Nachtschwerarbeit), § 8b Abs 1 und Abs 2 Z 2 (Untersuchungen), § 8d.
 * § 17 (Ausnahmen von der Wochenend- und Feiertagsruhe): Die Funktion zur Wochenendruhe prüft nicht, ob eine Ausnahme greift; ein
-  `false` heißt nur, dass § 9 ohne Ausnahme nicht eingehalten ist.
-* § 18, § 19 (Aushang, Aufzeichnung), § 20 (Strafen), § 21 bis § 23.
+  `false` heißt nur, dass § 9 ohne Ausnahme nicht eingehalten ist. Die Höchstzahlen des § 17 stehen im Modul `Verwaltung`.
+* §§ 4, 6, 8, 8a Abs 4 und 5, 8c, 10 bis 17, 20 und 22b stehen im Modul `Verwaltung`; dort auch, was davon fehlt.
+* § 18, § 19 (Aushang, Aufzeichnung), § 21 bis § 23.
 
 ## Befunde
 
