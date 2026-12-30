@@ -216,6 +216,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammPflegeSv.lean",
         "AustrianLawLean/ASVG/Pflichtversicherung.lean",
         "AustrianLawLean/ASVG/Selbstversicherung77.lean",
         "AustrianLawLean/Faelle/Pflegegeld.lean"
@@ -1050,6 +1051,7 @@
         "AustrianLawLean/ASVG/DiagrammGeringfuegig.lean",
         "AustrianLawLean/ASVG/DiagrammJobEnde.lean",
         "AustrianLawLean/ASVG/DiagrammMitversicherung.lean",
+        "AustrianLawLean/ASVG/DiagrammPflegeSv.lean",
         "AustrianLawLean/ASVG/Kindeseigenschaft.lean"
       ],
       "notiz": "Abs 4 (Angehörige: Altersgrenzen)"
@@ -1118,6 +1120,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammPflegeSv.lean",
         "AustrianLawLean/ASVG/Pflichtversicherung.lean",
         "AustrianLawLean/ASVG/Selbstversicherung77.lean"
       ]
@@ -1164,7 +1167,8 @@
       "dateien": [
         "AustrianLawLean/ASGG/Sozialklage67.lean",
         "AustrianLawLean/ASVG/Bescheid367.lean",
-        "AustrianLawLean/ASVG/DiagrammBescheidSv.lean"
+        "AustrianLawLean/ASVG/DiagrammBescheidSv.lean",
+        "AustrianLawLean/ASVG/DiagrammRueckforderung.lean"
       ]
     },
     {
@@ -1376,6 +1380,7 @@
       "dateien": [
         "AustrianLawLean/ASVG/DiagrammJobEnde.lean",
         "AustrianLawLean/ASVG/DiagrammMitversicherung.lean",
+        "AustrianLawLean/ASVG/DiagrammPflegeSv.lean",
         "AustrianLawLean/ASVG/FreiwilligeVersicherung16.lean"
       ]
     },
@@ -1428,6 +1433,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammPflegeSv.lean",
         "AustrianLawLean/ASVG/FreiwilligeVersicherung16.lean"
       ]
     },
@@ -2064,6 +2070,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammRehaKur.lean",
         "AustrianLawLean/ASVG/RehaKur154a.lean"
       ]
     },
@@ -2090,6 +2097,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammRehaKur.lean",
         "AustrianLawLean/ASVG/RehaKur154a.lean"
       ]
     },
@@ -2207,6 +2215,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammWiedereingliederung.lean",
         "AustrianLawLean/ASVG/Wiedereingliederung143d.lean"
       ]
     },
@@ -2220,6 +2229,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammPflegeSv.lean",
         "AustrianLawLean/ASVG/Rehabilitationsgeld143a.lean"
       ]
     },
@@ -3452,6 +3462,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammRehaKur.lean",
         "AustrianLawLean/ASVG/Unfallheilbehandlung189.lean"
       ]
     },
@@ -4066,6 +4077,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammRehaKur.lean",
         "AustrianLawLean/ASVG/Invaliditaetspension254.lean"
       ]
     },
@@ -4079,6 +4091,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammRehaKur.lean",
         "AustrianLawLean/ASVG/Invaliditaetspension254.lean"
       ]
     },
@@ -4642,7 +4655,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
-        "AustrianLawLean/ASVG/Auszahlung104.lean"
+        "AustrianLawLean/ASVG/Auszahlung104.lean",
+        "AustrianLawLean/ASVG/DiagrammRueckforderung.lean"
       ]
     },
     {
@@ -4655,7 +4669,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
-        "AustrianLawLean/ASVG/Auszahlung104.lean"
+        "AustrianLawLean/ASVG/Auszahlung104.lean",
+        "AustrianLawLean/ASVG/DiagrammRueckforderung.lean"
       ]
     },
     {
@@ -5089,7 +5104,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
-        "AustrianLawLean/ASVG/Berufsunfaehigkeit273.lean"
+        "AustrianLawLean/ASVG/Berufsunfaehigkeit273.lean",
+        "AustrianLawLean/ASVG/DiagrammRehaKur.lean"
       ]
     },
     {
@@ -5522,6 +5538,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammRehaKur.lean",
         "AustrianLawLean/ASVG/PensionRehabilitation300.lean"
       ]
     },
@@ -5574,6 +5591,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammRehaKur.lean",
         "AustrianLawLean/ASVG/PensionRehabilitation300.lean"
       ]
     },
@@ -5652,6 +5670,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammRehaKur.lean",
         "AustrianLawLean/ASVG/PensionRehabilitation300.lean"
       ]
     },

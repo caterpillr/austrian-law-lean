@@ -1,0 +1,24 @@
+digraph "Wiedereingliederungsteilzeit: verlängern\noder noch einmal?\nUnsicher? Die Kasse fragen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Wiedereingliederungsteilzeit: verlängern\noder noch einmal?\nUnsicher? Die Kasse fragen."; labelloc=t; fontname="Helvetica";
+  "laeuft" [label="Läuft Ihre Wiedereingliederungsteilzeit noch?", URL="docs/AustrianLawLean/ASVG/Wiedereingliederung143d.html#AustrianLawLean.ASVG.Wiedereingliederung143d.anspruch", tooltip="Läuft Ihre Wiedereingliederungsteilzeit noch?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268857/NOR40268857.html", fillcolor="#dbe9f7"];
+  "schon" [label="Wurde sie schon einmal verlängert, oder\nschon zweimal geändert?", URL="docs/AustrianLawLean/ASVG/Wiedereingliederung143d.html#AustrianLawLean.ASVG.Wiedereingliederung143d.anspruch", tooltip="Wurde sie schon einmal verlängert, oder schon zweimal geändert?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268857/NOR40268857.html", fillcolor="#f2f2f2"];
+  "zweck" [label="Ist sie arbeitsmedizinisch weiter zweckmäßig?", URL="docs/AustrianLawLean/ASVG/Wiedereingliederung143d.html#AustrianLawLean.ASVG.Wiedereingliederung143d.anspruch", tooltip="Ist sie arbeitsmedizinisch weiter zweckmäßig?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268857/NOR40268857.html", fillcolor="#f2f2f2"];
+  "achtzehn" [label="Ist das Ende der letzten Teilzeit mehr als\n18 Monate her?", URL="docs/AustrianLawLean/ASVG/Wiedereingliederung143d.html#AustrianLawLean.ASVG.Wiedereingliederung143d.sperreVorbei", tooltip="Ist das Ende der letzten Teilzeit mehr als 18 Monate her?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270810/NOR40270810.html", fillcolor="#f2f2f2"];
+  "v-nein" [label="Keine Verlängerung\n(schon einmal verlängert,\nzweimal geändert oder\nnicht mehr zweckmäßig).\nDann alte Arbeitszeit;\nbei Krankheit melden.", URL="docs/AustrianLawLean/ASVG/Wiedereingliederung143d.html#AustrianLawLean.ASVG.Wiedereingliederung143d.anspruch", tooltip="Keine Verlängerung (schon einmal verlängert, zweimal geändert oder nicht mehr zweckmäßig). Dann alte Arbeitszeit; bei Krankheit melden.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268857/NOR40268857.html", fillcolor="#d0d0d0", peripheries=2];
+  "v-ja" [label="Ja: einmal um 1 bis 3\nMonate schriftlich\nvereinbaren; die Kasse\nbewilligt neu. Höchstens\n9 Monate. Vor dem Ende\nbeantragen.", URL="docs/AustrianLawLean/ASVG/Wiedereingliederung143d.html#AustrianLawLean.ASVG.Wiedereingliederung143d.anspruch", tooltip="Ja: einmal um 1 bis 3 Monate schriftlich vereinbaren; die Kasse bewilligt neu. Höchstens 9 Monate. Vor dem Ende beantragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40268857/NOR40268857.html", fillcolor="#d0d0d0", peripheries=2];
+  "v-offen" [label="Offen: Fragen Sie\nKasse und\nArbeiterkammer.", URL="docs/AustrianLawLean/ASVG/Wiedereingliederung143d.html#AustrianLawLean.ASVG.Wiedereingliederung143d.anspruch", tooltip="Offen: Fragen Sie Kasse und Arbeiterkammer.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270810/NOR40270810.html", fillcolor="#d0d0d0", peripheries=2];
+  "v-wieder" [label="Sperre vorbei. Nötig sind\nwieder 6 Wochen Kranken-\nstand und die übrigen\nVoraussetzungen (Bild 1).", URL="docs/AustrianLawLean/ASVG/Wiedereingliederung143d.html#AustrianLawLean.ASVG.Wiedereingliederung143d.sperreVorbei", tooltip="Sperre vorbei. Nötig sind wieder 6 Wochen Kranken- stand und die übrigen Voraussetzungen (Bild 1).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270810/NOR40270810.html", fillcolor="#d0d0d0", peripheries=2];
+  "v-sperre" [label="Neues Geld erst 18 Monate\nnach dem Ende der letzten\nTeilzeit. Tag ausrechnen;\nbis dahin andere Teilzeit.", URL="docs/AustrianLawLean/ASVG/Wiedereingliederung143d.html#AustrianLawLean.ASVG.Wiedereingliederung143d.sperreVorbei", tooltip="Neues Geld erst 18 Monate nach dem Ende der letzten Teilzeit. Tag ausrechnen; bis dahin andere Teilzeit.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40270810/NOR40270810.html", fillcolor="#d0d0d0", peripheries=2];
+  "laeuft" -> "schon" [label="ja"];
+  "schon" -> "v-nein" [label="ja"];
+  "schon" -> "zweck" [label="nein"];
+  "zweck" -> "v-ja" [label="ja"];
+  "zweck" -> "v-nein" [label="nein"];
+  "zweck" -> "v-offen" [label="unklar"];
+  "laeuft" -> "achtzehn" [label="nein"];
+  "achtzehn" -> "v-wieder" [label="ja"];
+  "achtzehn" -> "v-sperre" [label="nein"];
+}

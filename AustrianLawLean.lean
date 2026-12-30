@@ -755,7 +755,11 @@ import AustrianLawLean.ASVG.DiagrammInvaliditaet
 import AustrianLawLean.ASVG.DiagrammJobEnde
 import AustrianLawLean.ASVG.DiagrammKrankengeld
 import AustrianLawLean.ASVG.DiagrammMitversicherung
+import AustrianLawLean.ASVG.DiagrammPflegeSv
+import AustrianLawLean.ASVG.DiagrammRehaKur
+import AustrianLawLean.ASVG.DiagrammRueckforderung
 import AustrianLawLean.ASVG.DiagrammWahlarzt
+import AustrianLawLean.ASVG.DiagrammWiedereingliederung
 import AustrianLawLean.ASVG.DiagrammWitwenpension
 import AustrianLawLean.ASVG.DiagrammWochengeld
 import AustrianLawLean.ASVG.Dienstgeber35
