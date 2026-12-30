@@ -2483,6 +2483,7 @@ import AustrianLawLean.Fragen.GemischterZweck
 import AustrianLawLean.Fragen.Genossenschaften
 import AustrianLawLean.Fragen.Genossenschaftswohnung
 import AustrianLawLean.Fragen.Genussmittelsteuern
+import AustrianLawLean.Fragen.GenVerschG
 import AustrianLawLean.Fragen.Gerichte
 import AustrianLawLean.Fragen.Gerichtsstand
 import AustrianLawLean.Fragen.GerichtsstandBesonders
@@ -3286,6 +3287,8 @@ import AustrianLawLean.GenG.Rechnungswesen
 import AustrianLawLean.GenG.Strafen
 import AustrianLawLean.GenG.VereinWirdGenossenschaft
 import AustrianLawLean.GenG.Vorstand
+import AustrianLawLean.GenVerschG.Austritt
+import AustrianLawLean.GenVerschG.Beschluss
 import AustrianLawLean.Gerichte.Diagramm
 import AustrianLawLean.Gerichte.Uebersicht
 import AustrianLawLean.GesAusG.Abfindung

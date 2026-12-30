@@ -1,6 +1,9 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "20000583",
+  "indizes": [
+    "41 Abgabenverfahren"
+  ],
   "normen": [
     {
       "kurz": "OoeAbgG",

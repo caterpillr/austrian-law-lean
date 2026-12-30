@@ -1,6 +1,9 @@
 {
   "land": "Tirol",
   "gesetzesnummer": "20000058",
+  "indizes": [
+    "6120 Feldschutz, LKulturwachen"
+  ],
   "normen": [
     {
       "kurz": "Feldschutzgesetz 2000, Tiroler",

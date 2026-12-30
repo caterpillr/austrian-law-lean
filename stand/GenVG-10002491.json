@@ -1,0 +1,128 @@
+{
+  "gesetzesnummer": "10002491",
+  "indizes": [
+    "21/04 Genossenschaftsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "GenVG",
+      "gesetzesnummer": "10002491",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40263717",
+      "historisch": [
+        "NOR12032177"
+      ],
+      "dateien": [
+        "AustrianLawLean/GenVerschG/Beschluss.lean"
+      ]
+    },
+    {
+      "kurz": "GenVG",
+      "gesetzesnummer": "10002491",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12032178",
+      "dateien": [
+        "AustrianLawLean/GenVerschG/Beschluss.lean"
+      ]
+    },
+    {
+      "kurz": "GenVG",
+      "gesetzesnummer": "10002491",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12036752",
+      "historisch": [
+        "NOR12035611"
+      ],
+      "dateien": [
+        "AustrianLawLean/GenVerschG/Beschluss.lean"
+      ]
+    },
+    {
+      "kurz": "GenVG",
+      "gesetzesnummer": "10002491",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12035613",
+      "dateien": [
+        "AustrianLawLean/GenVerschG/Austritt.lean"
+      ]
+    },
+    {
+      "kurz": "GenVG",
+      "gesetzesnummer": "10002491",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40263718",
+      "historisch": [
+        "NOR12035614"
+      ],
+      "dateien": [
+        "AustrianLawLean/GenVerschG/Austritt.lean"
+      ]
+    },
+    {
+      "kurz": "GenVG",
+      "gesetzesnummer": "10002491",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12035615",
+      "dateien": [
+        "AustrianLawLean/GenVerschG/Austritt.lean"
+      ]
+    },
+    {
+      "kurz": "GenVG",
+      "gesetzesnummer": "10002491",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40263719",
+      "historisch": [
+        "NOR12032186"
+      ],
+      "dateien": [
+        "AustrianLawLean/GenVerschG/Austritt.lean"
+      ]
+    },
+    {
+      "kurz": "GenVG",
+      "gesetzesnummer": "10002491",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12032187",
+      "dateien": [
+        "AustrianLawLean/GenVerschG/Austritt.lean"
+      ]
+    },
+    {
+      "kurz": "GenVG",
+      "gesetzesnummer": "10002491",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12035616",
+      "dateien": [
+        "AustrianLawLean/GenVerschG/Austritt.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "GenVG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GenVerschG/Beschluss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GenVG §13",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GenVerschG/Austritt.lean"
+      ]
+    }
+  ]
+}

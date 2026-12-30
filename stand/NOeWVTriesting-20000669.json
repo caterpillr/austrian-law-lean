@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20000669",
+  "indizes": [
+    "16 Verwaltungsgemeinschaften und Gemeindeverbände"
+  ],
   "normen": [
     {
       "kurz": "NOeWVTriesting",

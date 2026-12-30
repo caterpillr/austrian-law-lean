@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20001769",
+  "indizes": [
+    "7051 Bergführer, Schiführer"
+  ],
   "normen": [
     {
       "kurz": "StBSpG-DVO 2023",
