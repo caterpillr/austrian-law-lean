@@ -1,6 +1,9 @@
 {
   "land": "Burgenland",
   "gesetzesnummer": "20000054",
+  "indizes": [
+    "9445 Patientenanwaltschaft, Patientenentschädigung, Pflegeanwaltschaft"
+  ],
   "normen": [
     {
       "kurz": "Bgld PatAnwG",

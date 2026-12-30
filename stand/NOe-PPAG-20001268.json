@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20001268",
+  "indizes": [
+    "94 Sanitätsrecht"
+  ],
   "normen": [
     {
       "kurz": "NÖ PPAG",

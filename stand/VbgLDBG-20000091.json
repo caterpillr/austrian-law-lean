@@ -1,6 +1,9 @@
 {
   "land": "Vorarlberg",
   "gesetzesnummer": "20000091",
+  "indizes": [
+    "09 Sonstiges"
+  ],
   "normen": [
     {
       "kurz": "VbgLDBG",

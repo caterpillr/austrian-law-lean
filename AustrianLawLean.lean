@@ -2538,6 +2538,7 @@ import AustrianLawLean.Fragen.Heimopfer
 import AustrianLawLean.Fragen.HeimopferVerfahren
 import AustrianLawLean.Fragen.Heizkosten
 import AustrianLawLean.Fragen.Hinterbliebenenrenten
+import AustrianLawLean.Fragen.HinweisgeberLaender
 import AustrianLawLean.Fragen.HoefeErbe
 import AustrianLawLean.Fragen.HoefeNotwege
 import AustrianLawLean.Fragen.Hunde
@@ -4167,6 +4168,7 @@ import AustrianLawLean.KraftlG.Aufgebot
 import AustrianLawLean.Krankenanstalten.Anstaltsart
 import AustrianLawLean.Krankenanstalten.Kostenbeitrag
 import AustrianLawLean.Krankenanstalten.Vergleich
+import AustrianLawLean.KrntHSchG.Hinweisgeber
 import AustrianLawLean.KrntSpAG.Spielautomaten
 import AustrianLawLean.KrntSpAG.Spielerschutz
 import AustrianLawLean.KrntTBWG.Bewilligung
@@ -4875,6 +4877,7 @@ import AustrianLawLean.OoeGVG.Verfahren
 import AustrianLawLean.OoeGVG.Zwangsversteigerung
 import AustrianLawLean.OoeHHG.Hundehaltung
 import AustrianLawLean.OoeHKG.Heilvorkommen
+import AustrianLawLean.OoeHSchG.Hinweisgeber
 import AustrianLawLean.OoeJagdG.Abschuss
 import AustrianLawLean.OoeJagdG.Grund
 import AustrianLawLean.OoeJagdG.Jagdkarte
@@ -5697,6 +5700,7 @@ import AustrianLawLean.StmkGVBG.Zulagen
 import AustrianLawLean.StmkGVG.Genehmigung
 import AustrianLawLean.StmkGWO.Wahlrecht
 import AustrianLawLean.StmkGWO.Wahlvorschlag
+import AustrianLawLean.StmkHSchG.Hinweisgeber
 import AustrianLawLean.StmkJagdG.Abschuss
 import AustrianLawLean.StmkJagdG.Grund
 import AustrianLawLean.StmkJagdG.Jagdgebiet

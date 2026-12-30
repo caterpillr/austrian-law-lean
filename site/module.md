@@ -3243,6 +3243,7 @@
 | [`KOVG/Zusatzrente.lean`](AustrianLawLean/KOVG/Zusatzrente.lean) | §§ 12, 13, 14, 16, 17 KOVG | `zusatzrente_differenz`, `familienzulage_2026`, `kind_alter` |
 | [`KraftlG/Aufgebot.lean`](AustrianLawLean/KraftlG/Aufgebot.lean) | §§ 1, 2, 7, 8, 9, 12, 14, 17 KraftlG 1951 | `inhaber_laengste`, `anmeldung_samstag`, `kraftlos_grenze`, `verlustanzeige_grenze` |
 | [`Krankenanstalten/Vergleich.lean`](AustrianLawLean/Krankenanstalten/Vergleich.lean) | § 74 StKAG, § 52 Oö. KAG 1997, § 62 SKAG, § 41a Tir KAG (Vergleich 2026) | `ooe_le_tirol`, `stmk_teurer_als_ooe` |
+| [`KrntHSchG/Hinweisgeber.lean`](AustrianLawLean/KrntHSchG/Hinweisgeber.lean) | §§ 7, 10, 14, 17 Abs 3, 19 K-HSchG | `krnt_gemeinde_grenze`, `krnt_rueckmeldung_grenze`, `krnt_bestaetigung_karfreitag`, `krnt_strafe_doppelt` |
 | [`KrntSpAG/Spielautomaten.lean`](AustrianLawLean/KrntSpAG/Spielautomaten.lean) | §§ 8 Abs 2, 10 Abs 2 und 5, 12 Abs 3, 4 und 9 K-SGAG | `krnt_standort_80_meter_nein`, `krnt_standort_kuerzt_dauer` |
 | [`KrntSpAG/Spielerschutz.lean`](AustrianLawLean/KrntSpAG/Spielerschutz.lean) | § 15 Abs 1 und 3 K-SGAG | `krnt_einsatz_ueber_zehn_euro_nein`, `krnt_abkuehlung_ab_120_minuten` |
 | [`KrntTBWG/Bewilligung.lean`](AustrianLawLean/KrntTBWG/Bewilligung.lean) | §§ 1, 3, 5 K-TBWG | `lesart_bank_grenze` |
@@ -3945,6 +3946,7 @@
 | [`OoeGVG/Zwangsversteigerung.lean`](AustrianLawLean/OoeGVG/Zwangsversteigerung.lean) | § 21 Abs 5 und 6 Oö. GVG 1994 | `ohne_bieter_erster_zuschlag` |
 | [`OoeHHG/Hundehaltung.lean`](AustrianLawLean/OoeHHG/Hundehaltung.lean) | §§ 2, 3, 4, 6, 9 Oö. Hundehaltegesetz 2024 | `ooe_hund_leine_oder_maulkorb`, `ooe_alte_spezialrasse`, `ooe_grosser_hund_ohne_pruefung` |
 | [`OoeHKG/Heilvorkommen.lean`](AustrianLawLean/OoeHKG/Heilvorkommen.lean) | §§ 2, 8, 11, 12, 13, 15, 16, 18, 20, 21 Oö. HKG | `nachweisBezug_grenze`, `altbestand_nie_pflicht_ooe` |
+| [`OoeHSchG/Hinweisgeber.lean`](AustrianLawLean/OoeHSchG/Hinweisgeber.lean) | §§ 5, 6, 9, 19 Abs 2, 20 Oö. Hinweis-Schutzgesetz | `ooe_rueckmeldung_beginn`, `ooe_gemeindeverband_grenze`, `ooe_bestaetigung_grenze`, `ooe_strafe_doppelt` |
 | [`OoeJagdG/Abschuss.lean`](AustrianLawLean/OoeJagdG/Abschuss.lean) | §§ 45, 46, 89 Oö. Jagdgesetz 2024: Abschussplan bis 15. April, Fiktion nach acht Wochen, Meldung binnen zwei Wochen, Hirschfreigabe | `vier_stueck_reichen_ohne_alttier` |
 | [`OoeJagdG/Grund.lean`](AustrianLawLean/OoeJagdG/Grund.lean) | §§ 7, 9 und 67 Oö. Jagdgesetz 2024: Eigenjagd ab 115 Hektar, Ruhen der Jagd kraft Gesetzes, Wildschaden binnen drei Wochen | `dicht_ruht_von_selbst` |
 | [`OoeJagdG/Jagdkarte.lean`](AustrianLawLean/OoeJagdG/Jagdkarte.lean) | §§ 30 bis 33, 35 Oö. Jagdgesetz 2024 | `unter_sechzehn_nie`, `waffenverbot_verweigert_immer`, `sonstige_verurteilung_nur_bei_zweifel`, `strafregister_sperrt_trotz_abs5`, `minderjaehrig_nur_begleitet` |
@@ -4761,6 +4763,7 @@
 | [`StmkGVG/Genehmigung.lean`](AustrianLawLean/StmkGVG/Genehmigung.lean) | §§ 4 bis 8a und 10 StGVG (Genehmigungspflicht, Ausnahmen, Voraussetzungen, Versagung) | `interessent_versagt`, `nichtlandwirt_nur_ohne_interessenten` |
 | [`StmkGWO/Wahlrecht.lean`](AustrianLawLean/StmkGWO/Wahlrecht.lean) | §§ 3, 22, 23, 41 GWO Stmk (Wahlrecht, Wählbarkeit, Zahl der Gemeinderäte) | `anzahl_monoton`, `wahlrechtsausschluss_offen`, `stmk_anzahl_grenzen` |
 | [`StmkGWO/Wahlvorschlag.lean`](AustrianLawLean/StmkGWO/Wahlvorschlag.lean) | §§ 42, 95 GWO Stmk (Frist 37 Tage, Unterstützungserklärungen) | `unterstuetzung_monoton`, `stmk_unterstuetzung_grenzen`, `stmk_frist_karfreitag` |
+| [`StmkHSchG/Hinweisgeber.lean`](AustrianLawLean/StmkHSchG/Hinweisgeber.lean) | §§ 8, 11, 16, 20, 21 Abs 9, 25 Steiermärkisches Hinweisgeberschutzgesetz | `stmk_gemeinde_ohne_dienstnehmerklausel`, `stmk_rueckmeldung_grenze`, `stmk_anspruch_beispiel`, `stmk_loeschen_beispiel` |
 | [`StmkJagdG/Abschuss.lean`](AustrianLawLean/StmkJagdG/Abschuss.lean) | § 56 Steiermärkisches Jagdgesetz 1986: Pflicht-, Höchst- und Mindestabschuss, Ersatzabschüsse, Auer- und Birkwild (ein Prozent), Meldung in sieben Werktagen, Fallwild | `erfuellt_pflicht_gdw`, `ein_prozent_grenze` |
 | [`StmkJagdG/Grund.lean`](AustrianLawLean/StmkJagdG/Grund.lean) | § 55 Steiermärkisches Jagdgesetz 1986: Ruhen der Jagd auf umschlossenen Grundstücken im Gemeindejagdgebiet | `eigenjagd_nicht` |
 | [`StmkJagdG/Jagdgebiet.lean`](AustrianLawLean/StmkJagdG/Jagdgebiet.lean) | §§ 3, 6, 8, 11, 12 Steiermärkisches Jagdgesetz: Eigenjagd ab 115 ha, Grenzlage, Zusammenhang, Gemeindejagd unter 300 ha, Jagdeinschluss | `eigenjagd_grenze`, `grenzlage_beispiele`, `einschluss_grenze` |

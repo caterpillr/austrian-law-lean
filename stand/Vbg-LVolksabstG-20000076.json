@@ -1,6 +1,9 @@
 {
   "land": "Vorarlberg",
   "gesetzesnummer": "20000076",
+  "indizes": [
+    "07 Wahlen, Volksabstimmungen"
+  ],
   "normen": [
     {
       "kurz": "Vbg LVolksabstG",
