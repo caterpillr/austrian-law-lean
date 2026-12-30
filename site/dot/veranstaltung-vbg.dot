@@ -1,0 +1,27 @@
+digraph "Vorarlberg: Bewilligung nötig?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Vorarlberg: Bewilligung nötig?"; labelloc=t; fontname="Helvetica";
+  "vp" [label="Allgemein zugänglicher Ort,\noder auch Ungeladene, oder\nmit Erwerbsabsicht?", URL="docs/AustrianLawLean/VbgVAG/Verfahren.html#AustrianLawLean.VbgVAG.Verfahren.oeffentlich", tooltip="Allgemein zugänglicher Ort, oder auch Ungeladene, oder mit Erwerbsabsicht?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40032982/LVB40032982.html", fillcolor="#dbe9f7"];
+  "va" [label="Religionsausübung gesetzlich\nanerkannter Kirchen und\nReligionsgesellschaften,\nSpielapparate, oder eine\nSache allein des Bundes\n(Versammlung, Schule,\nGewerberecht, Bahn,\nLuftfahrt, Glücksspiel)?", URL="docs/AustrianLawLean/VbgVAG/Verfahren.html#AustrianLawLean.VbgVAG.Verfahren.anwendbar", tooltip="Religionsausübung gesetzlich anerkannter Kirchen und Religionsgesellschaften, Spielapparate, oder eine Sache allein des Bundes (Versammlung, Schule, Gewerberecht, Bahn, Luftfahrt, Glücksspiel)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40032982/LVB40032982.html", fillcolor="#f2f2f2"];
+  "vb" [label="Zieht sie von Ort zu Ort\n(Zirkus, Kino,\nSchaustellung,\nBelustigung, kein Vortrag,\nTheater, Musik), mit\nerheblicher Gefahr durch\nTechnik?", URL="docs/AustrianLawLean/VbgVAG/Bewilligung.html#AustrianLawLean.VbgVAG.Bewilligung.bewilligungspflichtig", tooltip="Zieht sie von Ort zu Ort (Zirkus, Kino, Schaustellung, Belustigung, kein Vortrag, Theater, Musik), mit erheblicher Gefahr durch Technik?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40032984/LVB40032984.html", fillcolor="#f2f2f2"];
+  "vc" [label="Haben Sie schon eine\ngültige Bewilligung aus\neinem anderen Bundesland?", URL="docs/AustrianLawLean/VbgVAG/Bewilligung.html#AustrianLawLean.VbgVAG.Bewilligung.ersetztDurchFremde", tooltip="Haben Sie schon eine gültige Bewilligung aus einem anderen Bundesland?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40032984/LVB40032984.html", fillcolor="#f2f2f2"];
+  "va-aus" [label="Dieses Gesetz gilt\ndafür nicht. Andere\nRegeln (Straße,\nGebäude, Gewerbe,\nJugendschutz) bleiben.", URL="docs/AustrianLawLean/VbgVAG/Verfahren.html#AustrianLawLean.VbgVAG.Verfahren.anwendbar", tooltip="Dieses Gesetz gilt dafür nicht. Andere Regeln (Straße, Gebäude, Gewerbe, Jugendschutz) bleiben.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40032982/LVB40032982.html", fillcolor="#d0d0d0", peripheries=2];
+  "va-fremd" [label="Mit der fremden\nBewilligung 4 Wochen\nvorher bei der\nBezirkshauptmannschaft\nanzeigen.", URL="docs/AustrianLawLean/VbgVAG/Bewilligung.html#AustrianLawLean.VbgVAG.Bewilligung.ersetztDurchFremde", tooltip="Mit der fremden Bewilligung 4 Wochen vorher bei der Bezirkshauptmannschaft anzeigen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40032984/LVB40032984.html", fillcolor="#d0d0d0", peripheries=2];
+  "va-bew" [label="Bewilligung der\nBezirkshauptmannschaft\nbeantragen. Ohne\nBewilligung nicht\nbeginnen.", URL="docs/AustrianLawLean/VbgVAG/Bewilligung.html#AustrianLawLean.VbgVAG.Bewilligung.bewilligungspflichtig", tooltip="Bewilligung der Bezirkshauptmannschaft beantragen. Ohne Bewilligung nicht beginnen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40032984/LVB40032984.html", fillcolor="#d0d0d0", peripheries=2];
+  "va-keine" [label="Keine Anmeldung und keine\nBewilligung. Keine\nVerbotstage im Gesetz. Die\nGemeinde kann Auflagen\nerteilen oder untersagen.", URL="docs/AustrianLawLean/VbgVAG/Bewilligung.html#AustrianLawLean.VbgVAG.Bewilligung.bewilligungspflichtig", tooltip="Keine Anmeldung und keine Bewilligung. Keine Verbotstage im Gesetz. Die Gemeinde kann Auflagen erteilen oder untersagen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40032982/LVB40032982.html", fillcolor="#d0d0d0", peripheries=2];
+  "va-nicht" [label="Nicht öffentlich: Dieses\nVeranstaltungsgesetz\ngilt dafür nicht. Andere\nRegeln bleiben.", URL="docs/AustrianLawLean/VbgVAG/Verfahren.html#AustrianLawLean.VbgVAG.Verfahren.oeffentlich", tooltip="Nicht öffentlich: Dieses Veranstaltungsgesetz gilt dafür nicht. Andere Regeln bleiben.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40032982/LVB40032982.html", fillcolor="#d0d0d0", peripheries=2];
+  "vp" -> "va" [label="ja"];
+  "va" -> "va-aus" [label="ja"];
+  "va" -> "vb" [label="nein"];
+  "vb" -> "vc" [label="ja"];
+  "vc" -> "va-fremd" [label="ja"];
+  "vc" -> "va-bew" [label="nein"];
+  "vc" -> "va-bew" [label="unklar"];
+  "vb" -> "va-keine" [label="nein"];
+  "vb" -> "vc" [label="unklar"];
+  "va" -> "vb" [label="unklar"];
+  "vp" -> "va-nicht" [label="nein"];
+  "vp" -> "va" [label="unklar"];
+}
