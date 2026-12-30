@@ -51,12 +51,12 @@ diesem Tag ergibt `folgeAm` `none` (keine Aussage; die Verordnung galt nicht). D
 
 ## Nicht modelliert
 
-* § 7 Aufbau in Abschnitten; § 8 Abs 2 Z 2 bis 4 und Abs 3 (Schitechnik, Eisklettern, Felsklettern, Tourenbericht): Grade und Mengen
-  des Eignungstests, nicht modelliert (eigener Schritt; § 8 Abs 3 Z 5 nennt Mengen an Touren und Höhen).
-* §§ 1 bis 6 (§ 6 Abs 1 nur als Mindesttage, Abs 2 die 14-tägige Praxis nicht), 9 bis 11, 13 bis 41 außer den modellierten §§ 7, 8, 12 (Lehrgänge, Prüfung, Anerkennung, Abzeichen): Lehrstoff,
-  Ausschreibung, Zulassung. § 10 Abs 2 verweist auf § 4 StBSpG (nicht gelesen) und § 6 Abs 2 (Praxis, hier nicht modelliert).
-* § 11 (Prüfung, Protokoll) und § 12 Abs 1 und 3 (Notenstufen, Zeugnis): Verfahren.
-* §§ 34 bis 41 (Anerkennung): eigener Schritt, Lehrgänge nach dem Bundessportakademiengesetz.
+* § 7 Aufbau in Abschnitten.
+* §§ 1, 3, 13, 14, 20, 21, 27, 28 und § 4 Abs 1 und 2 (Lehrstoff: Katalog); §§ 4 bis 6, 15, 22, 29 (Dauern, Praxis) stehen in `StBSpGDVO/Lehrgang.lean`.
+* §§ 8 Abs 2 und 3 (Eignungstest): in `StBSpGDVO/Eignungstest.lean`.
+* §§ 9, 10, 16, 17, 19, 23, 24, 26, 30, 31, 33 (Ausschreibung, Zulassung, Wiederholung): in `StBSpGDVO/Pruefung.lean`.
+* § 11 (Prüfung, Protokoll) und § 12 Abs 1 und 3 (Notenstufen, Zeugnis), §§ 18, 25, 32 (Durchführung der Prüfungen): Verfahren.
+* §§ 34 bis 41 (Anerkennung): in `StBSpGDVO/Anerkennung.lean`.
 * §§ 2, 42, 43, 44, 45: in `StBSpGDVO/Nachweise.lean`.
 
 ## Sätze
