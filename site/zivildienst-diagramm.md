@@ -45,10 +45,10 @@ Die Bilder folgen den §§ 1, 5, 5a, 6, 13, 13a und 14 des Zivildienstgesetzes u
 * **Keine Frist, aber ein Fenster:** Sechs Monate nach der ersten Stellung mit „tauglich“ ist das Recht gesichert, außer Sie haben darauf schriftlich verzichtet. Danach kann eine Einberufung es ruhen lassen. Wie sich beides verhält, wenn die Einberufung in die sechs Monate fällt, sagt der Gesetzestext nicht; Bild 3 sagt dann ‚offen‘.
 * **Die Behörde warnt:** Mindestens 21 Tage vor dem Einberufungsbefehl muss sie informieren. Warten Sie nicht darauf.
 * **Widerruf:** Sie können die Erklärung widerrufen, aber nicht mehr ab dem 15. Tag nach Zustellung einer Zuweisung bis zu deren vorzeitigem Ende und nie nach dem vollen Zivildienst. Dann sind Sie wieder wehrpflichtig, mit mindestens vier Monaten Grundwehrdienst, und das Recht ruht ein Jahr (§ 6).
-* **Geistliche und Theologiestudierende** einer anerkannten Kirche werden ohne ihre Zustimmung nicht zum Präsenzdienst einberufen (§ 25 Abs 1 Z 3 WG) und sind vom Zivildienst befreit (§ 13a ZDG). Wer zwei Jahre bestätigten Entwicklungshilfedienst geleistet hat, wird ohne Zustimmung nur noch zum Einsatzpräsenzdienst oder zu außerordentlichen Übungen einberufen (§ 25 Abs 2 WG).
+* **Geistliche und Theologiestudierende** einer anerkannten Kirche oder Religionsgesellschaft werden ohne ihre Zustimmung nicht zum Präsenzdienst einberufen (§ 25 Abs 1 Z 3 WG) und sind vom Zivildienst befreit (§ 13a ZDG). Wer zwei Jahre bestätigten Entwicklungshilfedienst geleistet hat, wird ohne Zustimmung nur noch zum Einsatzpräsenzdienst oder zu außerordentlichen Übungen einberufen (§ 25 Abs 2 WG).
 * **Anträge wirken erst mit dem Bescheid:** Bis dahin gilt eine Einberufung oder Zuweisung. Wer ihr nicht folgt, kann bestraft werden.
 * **Nach dem Grundwehrdienst:** Wer ihn geleistet hat und dann erklärt, hat für den Aufschub als Stichtag den Tag, an dem die Zivildienstpflicht entsteht (§ 14 Abs 1).
-* **Verurteilung:** § 5a Abs 1 Z 3 nennt auch § 76a; in der geltenden Fassung steht dort nichts, was das Recht ruhen ließe.
+* **Weitere Ruhensfälle:** § 5a Abs 1 Z 3 ZDG nennt auch § 76a; in der geltenden Fassung steht dort nichts, was das Recht ruhen ließe.
 * Mehr zu Wehrpflicht und Zivildienst: [Wehrpflicht und Zivildienst](fragen/wehrpflicht-und-zivildienst.html).
 
 ## Nicht im Baum

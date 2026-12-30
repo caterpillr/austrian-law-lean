@@ -173,8 +173,8 @@ def ohneWartezeit (aufenthalt : Bool) (jahreUnunterbrochen : Nat) (durchEntziehu
 def anspruchAlsKindVerloren (nichtVollHandlungsfaehig durchEntziehung seitherFremd rechtmaessig : Bool) (erlangung antrag : Datum) : Bool :=
   nichtVollHandlungsfaehig && !durchEntziehung && seitherFremd && rechtmaessig && Datum.le antrag (plusMonate erlangung 24)
 
-/-- § 13 (§ 60: auch eingetragene Partner): Anspruch nach Verlust durch Heirat mit einem Fremden oder Erwerb seiner Staatsangehörigkeit, seither fremd, Ehe
-    aufgelöst, Antrag binnen fünf Jahren danach.
+/-- § 13 (§ 60: auch eingetragene Partner): Anspruch nach Verlust durch Heirat mit einem Fremden, Erwerb seiner Staatsangehörigkeit während der Ehe
+    oder gleichzeitigen Erwerb derselben fremden Staatsangehörigkeit mit dem Ehegatten (Z 1 lit a bis c), seither fremd, Ehe aufgelöst, Antrag binnen fünf Jahren danach.
     @key 10005579/p13/t1/satz1
     @key 10005579/p13/z1
     @key 10005579/p13/z2

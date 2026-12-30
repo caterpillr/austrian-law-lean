@@ -26,11 +26,11 @@
 <!-- sch -->
 <g id="node2" class="node">
 <title>sch</title>
-<g id="a_node2"><a xlink:href="docs/AustrianLawLean/StbG/Erwerb.html#AustrianLawLean.StbG.Erwerb.schuelerNachweise" xlink:title="Sind Sie minderjährig und in der Schulpflicht: Volksschule, oder höhere Schule mit positiver Deutschnote?">
-<path fill="#f2f2f2" stroke="black" d="M323.38,-496.75C323.38,-496.75 151.38,-496.75 151.38,-496.75 145.38,-496.75 139.38,-490.75 139.38,-484.75 139.38,-484.75 139.38,-446.75 139.38,-446.75 139.38,-440.75 145.38,-434.75 151.38,-434.75 151.38,-434.75 323.38,-434.75 323.38,-434.75 329.38,-434.75 335.38,-440.75 335.38,-446.75 335.38,-446.75 335.38,-484.75 335.38,-484.75 335.38,-490.75 329.38,-496.75 323.38,-496.75"/>
+<g id="a_node2"><a xlink:href="docs/AustrianLawLean/StbG/Erwerb.html#AustrianLawLean.StbG.Erwerb.schuelerNachweise" xlink:title="Sind Sie minderjährig und in der Schulpflicht: Volksschule (auch im Semester davor) oder höhere Schule mit positiver Deutschnote?">
+<path fill="#f2f2f2" stroke="black" d="M380,-496.75C380,-496.75 94.75,-496.75 94.75,-496.75 88.75,-496.75 82.75,-490.75 82.75,-484.75 82.75,-484.75 82.75,-446.75 82.75,-446.75 82.75,-440.75 88.75,-434.75 94.75,-434.75 94.75,-434.75 380,-434.75 380,-434.75 386,-434.75 392,-440.75 392,-446.75 392,-446.75 392,-484.75 392,-484.75 392,-490.75 386,-496.75 380,-496.75"/>
 <text xml:space="preserve" text-anchor="middle" x="237.38" y="-482.3" font-family="Helvetica,sans-Serif" font-size="11.00">Sind Sie minderjährig und in</text>
-<text xml:space="preserve" text-anchor="middle" x="237.38" y="-468.8" font-family="Helvetica,sans-Serif" font-size="11.00">der Schulpflicht: Volksschule,</text>
-<text xml:space="preserve" text-anchor="middle" x="237.38" y="-455.3" font-family="Helvetica,sans-Serif" font-size="11.00">oder höhere Schule mit positiver</text>
+<text xml:space="preserve" text-anchor="middle" x="237.38" y="-468.8" font-family="Helvetica,sans-Serif" font-size="11.00">der Schulpflicht: Volksschule (auch</text>
+<text xml:space="preserve" text-anchor="middle" x="237.38" y="-455.3" font-family="Helvetica,sans-Serif" font-size="11.00">im Semester davor) oder höhere Schule mit positiver</text>
 <text xml:space="preserve" text-anchor="middle" x="237.38" y="-441.8" font-family="Helvetica,sans-Serif" font-size="11.00">Deutschnote?</text>
 </a>
 </g>

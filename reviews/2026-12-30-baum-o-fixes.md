@@ -56,6 +56,17 @@ Alle 36 Punkte und E1 bis E9 sind bearbeitet. Keine Aussage auf `main` ändert s
 
 Beim Nachziehen zusätzlich korrigiert: § 12 Abs 1 Z 3 betrifft Kinder, denen nicht erstreckt werden kann, weil der Elternteil schon Österreicher ist.
 
+## Nachtrag des Koordinators
+
+Alle 25 Bilder und die drei Seiten am Normtext gelesen (StbG §§ 7, 10 bis 17, 57 bis 60, 64a Abs 35; ZDG §§ 1, 5, 5a, 6, 13 bis 14; WG §§ 18 Abs 3, 25 bis 26a). § 53 FPG (`NOR40278244`) gelesen: die Beispiele in Bild 7 entsprechen Abs 2 Z 5, 7, 8 und Abs 3. Behoben:
+
+* Falsche Verneinung: Die Fragen nach Geistlichen (Zivildienst, Bilder 5 und 8) nannten nur die „anerkannte Kirche“. § 18 Abs 3 WG und § 13a ZDG gelten auch für Religionsgesellschaften.
+* Falsche Verneinung: Frühere Staatsbürger kommen aus Bild 2 zu Bild 6 und lasen dort nach langem Auslandsaufenthalt „Die Frist läuft neu“. Ihre Wege haben keine Wartezeit; die Frage und die Seite sagen das jetzt.
+* Lücke: § 13 Z 1 lit b (gleichzeitig mit dem Ehegatten dieselbe fremde Staatsangehörigkeit erworben) fehlte in Bild 2.
+* Zu weit: „Kinder unter 14 nach § 12“ beim Lebensunterhalt gilt nur für § 12 Abs 2, also das Kind aus Bild 1.
+* § 10a Abs 3 Z 1: Volksschule auch im vorangegangenen Semester.
+* Zivildienstseite: Der Absatz zu § 76a ZDG hieß irrtümlich „Verurteilung“.
+
 ## Bilder
 
 Staatsbürgerschaft 10 Bilder (vorher 7), Verlust 6, Zivildienst 9 (vorher 7). Alle unter 800 pt breit; die geänderten als PNG angesehen.

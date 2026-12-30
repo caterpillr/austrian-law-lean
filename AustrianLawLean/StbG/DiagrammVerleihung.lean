@@ -123,7 +123,7 @@ def bild1 : Baum Lage Blatt :=
 def bild2 : Baum Lage Blatt :=
   .fragen3 "kindv" "Verloren, als Sie noch nicht\nvoll handlungsfähig waren\n(meist: Kind), nicht durch\nEntziehung, seither fremd,\nrechtmäßig hier, und seit der\nVolljährigkeit höchstens\n2 Jahre?" Lage.alsKind "NOR40205575" (linkE `anspruchAlsKindVerloren)
     (.blatt .a12z2)
-    (.fragen3 "ehev" "Verloren durch Heirat mit einem\nAusländer oder Annahme seiner\nStaatsangehörigkeit (auch\neingetragene Partnerschaft),\nEhe seit höchstens 5 Jahren\naufgelöst, seither fremd?" Lage.durchEhe "NOR40076030" (linkE `anspruchNachEhe)
+    (.fragen3 "ehev" "Verloren durch Heirat mit einem\nAusländer, Annahme seiner oder,\ngleichzeitig mit dem Partner,\neiner anderen Staatsangehörigkeit\n(auch eingetragene Partner), Ehe seit höchstens 5 Jahren\naufgelöst, seither fremd?" Lage.durchEhe "NOR40076030" (linkE `anspruchNachEhe)
       (.blatt .a13)
       (.fragen3 "zehnj" "Waren Sie mindestens 10 Jahre\nununterbrochen Österreicher,\nnicht durch Entziehung\nverloren, und leben Sie jetzt\nin Österreich?" Lage.zehnJahreStb "NOR40278073" (linkE `ohneWartezeit)
         (.blatt .ohneWarten) (.blatt .weiter3) (.blatt .frueherOffen))
@@ -164,7 +164,7 @@ def bild5 : Baum Lage Blatt :=
     (.blatt .dauerOffen)
 
 def bild6 : Baum Lage Blatt :=
-  .fragen3 "unter" "Gab es in Ihren Jahren eine\ndurchsetzbare Rückkehr-\nentscheidung oder ein\nrechtskräftiges\nAufenthaltsverbot (nicht als\nunbegründet aufgehoben), über 6\nMonate Haft nach Verurteilung\noder mehr als ein Fünftel\nAusland?" Lage.unterbrochen "NOR40278075" (linkV `auslandUnterbricht)
+  .fragen3 "unter" "Gab es in Ihren Jahren eine\ndurchsetzbare Rückkehr-\nentscheidung oder ein\nrechtskräftiges\nAufenthaltsverbot (nicht als\nunbegründet aufgehoben), über 6\nMonate Haft nach Verurteilung\noder mehr als ein Fünftel\nAusland? (Kommen Sie aus Bild 2:\nantworten Sie „nein“.)" Lage.unterbrochen "NOR40278075" (linkV `auslandUnterbricht)
     (.blatt .neueFrist)
     (.fragen3 "straf" "Wurden Sie rechtskräftig zu\neiner Freiheitsstrafe\nverurteilt, auch bedingt:\nwegen einer Vorsatztat (Gericht\nim In- oder Ausland) oder eines\nFinanzvergehens (österr.\nGericht), auch als Jugendlicher?" Lage.strafe "NOR40278073" (linkV `Allgemein)
       (.blatt .strafe)
@@ -196,7 +196,7 @@ def bild8 : Baum Lage Blatt :=
 def bild9 : Baum Lage Blatt :=
   .fragen3 "koerp" "Sind Sie unter 14, laut\namtsärztlichem Gutachten\ndauerhaft zu krank dafür, oder\naus anderem Grund als dem Alter\nnicht selbst handlungsfähig?" Lage.koerper "NOR40193317" (linkE `ausnahme10a)
     (.blatt .weiter10)
-    (.fragen3 "sch" "Sind Sie minderjährig und in\nder Schulpflicht: Volksschule,\noder höhere Schule mit positiver\nDeutschnote?" Lage.schule "NOR40193317" (linkE `schuelerNachweise)
+    (.fragen3 "sch" "Sind Sie minderjährig und in\nder Schulpflicht: Volksschule (auch\nim Semester davor) oder höhere Schule mit positiver\nDeutschnote?" Lage.schule "NOR40193317" (linkE `schuelerNachweise)
       (.blatt .weiter10)
       (.fragen3 "sonder" "Gilt ein Sonderfall: früher\nmindestens 10 Jahre ununter-\nbrochen Österreicher, nicht\ndurch Entziehung verloren,\njetzt hier; 1945 verfolgt\n(Wiedererwerb); Wiedererwerb\nnach Ehe; Anzeige (Verfolgte,\nIrrtum, Vaterschaft); Bundes-\nregierung; oder Ehe mit einem\nStaatsbediensteten im Ausland?" Lage.sonderfall "NOR40193317" (linkE `ausnahme10a)
         (.blatt .weiter10)
@@ -253,7 +253,7 @@ def Blatt.kasten : Blatt → Kasten
   | .ausschlussOffen => k "ausschlussoffen" "Offen: Holen Sie einen\nStrafregisterauszug und Ihre\nAufenthaltsunterlagen und\nfragen Sie die Behörde." "NOR40278073" (linkV `allgemeinErfuellt)
   | .weiter7 => k "weiter7" "Weiter mit Bild 7." "NOR40278073" (linkV `allgemeinErfuellt)
   | .weiter8 => k "weiter8" "Weiter mit Bild 8." "NOR40278073" (linkV `allgemeinErfuellt)
-  | .einkommen => k "einkommen" "Derzeit nicht. Prüfen Sie wieder,\nwenn Einkommen oder Unterhalt\nreichen. Zeiten mit Kinder-\nbetreuungsgeld zählen als\ngedeckt, wenn Sie es in den\nletzten 6 Monaten vor dem\nAntrag bezogen. Kinder unter 14\nnach § 12: nicht nötig." "NOR40278073" linkU
+  | .einkommen => k "einkommen" "Derzeit nicht. Prüfen Sie wieder,\nwenn Einkommen oder Unterhalt\nreichen. Zeiten mit Kinder-\nbetreuungsgeld zählen als\ngedeckt, wenn Sie es in den\nletzten 6 Monaten vor dem\nAntrag bezogen. Beim Kind unter\n14 aus Bild 1 nicht nötig." "NOR40278073" linkU
   | .weiter9 => k "weiter9" "Weiter mit Bild 9." "NOR40278073" linkU
   | .weiter10 => k "weiter10" "Weiter mit Bild 10." "NOR40193317" (linkV `nachweiseErfuellt)
   | .deutsch => k "deutsch" "Noch nicht. Holen Sie den\nNachweis: Deutsch und die\nPrüfung (wiederholbar)." "NOR40193317" (linkV `nachweiseErfuellt)

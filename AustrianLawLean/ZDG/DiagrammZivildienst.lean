@@ -122,7 +122,7 @@ def bild3 : Baum Lage Blatt :=
 def bild4a : Baum Lage Blatt :=
   .fragen3 "haft" "Sind Sie in Haft oder sonst\nangehalten, oder haben Sie\nStrafaufschub oder\nStrafunterbrechung?" Lage.haft "NOR40032920" (linkW `einberufungAusgeschlossen)
     (.blatt .haftAus)
-    (.fragen3 "geist" "Gehören Sie einer anerkannten\nKirche an und sind Priester, in\nSeelsorge oder geistlichem\nLehramt nach Theologiestudium,\nOrdensmitglied mit ewigen\nGelübden oder Theologie-\nstudent fürs geistliche Amt\n(ohne Zustimmung zur\nEinberufung)?" Lage.geistlich "NOR40032920" (linkW `einberufungAusgeschlossen)
+    (.fragen3 "geist" "Gehören Sie einer anerkannten\nKirche oder Religionsgesellschaft\nan und sind Priester, in\nSeelsorge oder geistlichem\nLehramt nach Theologiestudium,\nOrdensmitglied mit ewigen\nGelübden oder Theologie-\nstudent fürs geistliche Amt\n(ohne Zustimmung zur\nEinberufung)?" Lage.geistlich "NOR40032920" (linkW `einberufungAusgeschlossen)
       (.blatt .geistAus)
       (.fragen3 "abk" "Befreit Sie ein Abkommen vom\nWehrdienst, oder haben Sie 2\nJahre bestätigten Entwicklungs-\nhilfedienst im Ausland geleistet\n(ohne Zustimmung zur\nEinberufung)?" Lage.abkommen "NOR40032920" (linkW `einberufungAusgeschlossen)
         (.blatt .abkommen) (.blatt .weiter6) (.blatt .wehrOffen))
@@ -144,7 +144,7 @@ def bild4b : Baum Lage Blatt :=
     (.blatt .wehrOffen)
 
 def bild5 : Baum Lage Blatt :=
-  .fragen3 "zgeist" "Gehören Sie einer anerkannten\nKirche an und sind Priester, in\nSeelsorge oder geistlichem\nLehramt nach Theologiestudium,\nOrdensmitglied mit ewigen\nGelübden oder Theologie-\nstudent fürs geistliche Amt?" Lage.zGeistlich "NOR40263251" (linkA `geistlichBefreit)
+  .fragen3 "zgeist" "Gehören Sie einer anerkannten\nKirche oder Religionsgesellschaft\nan und sind Priester, in\nSeelsorge oder geistlichem\nLehramt nach Theologiestudium,\nOrdensmitglied mit ewigen\nGelübden oder Theologie-\nstudent fürs geistliche Amt?" Lage.zGeistlich "NOR40263251" (linkA `geistlichBefreit)
     (.blatt .zGeist)
     (.fragen3 "znach" "Haben Sie die Zivildienst-\nerklärung erst nach dem vollen\nGrundwehrdienst abgegeben?" Lage.zNachGwd "NOR40068160" (linkA `aufschubEins)
       (.fragen3 "zentst" "Waren Sie, als die Zivildienst-\npflicht entstand (1 Jahr nach\nder Erklärung), in Schule,\nStudium oder Ausbildung, die\nnoch läuft?" Lage.zAusbildungStichtag "NOR40068160" (linkA `aufschubEins)
