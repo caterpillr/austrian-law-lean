@@ -166,8 +166,11 @@ def erhebbarAb (art : Anspruchsart) (schadenEingetreten kenntnis ersatzleistung 
   | .verguetung => max ersatzleistung kenntnis
   | .rueckgriff => max ersatzleistung kenntnis
 
+/-- § 6 DHG: Die Frist in Monaten. -/
+def fristMonate : Nat := 6
+
 /-- § 6 DHG in Verbindung mit § 902 Abs 2 ABGB: Das Ende der sechsmonatigen Frist, wenn der Anspruch am Tag erhebbar erhoben werden kann (derselbe Tag im sechsten Monat danach, sonst der letzte Tag des Monats). -/
-def fristende (erhebbar : Datum) : Tag := (plusMonate erhebbar 6).toTag
+def fristende (erhebbar : Datum) : Tag := (plusMonate erhebbar fristMonate).toTag
 
 /-- § 6 DHG: Eine Klage am Tag `klage` ist rechtzeitig nach dem bloßen Wortlaut (ohne Verschiebung). -/
 def rechtzeitigWortlaut (erhebbar : Datum) (klage : Tag) : Bool := decide (klage ≤ fristende erhebbar)

@@ -11,6 +11,10 @@ import AustrianLawLean.ZPO.DiagrammWiedereinsetzung
 import AustrianLawLean.SPG.DiagrammAusweis
 import AustrianLawLean.VGG.DiagrammMangel
 import AustrianLawLean.ASVG.DiagrammArbeitsunfall
+import AustrianLawLean.ABGB.DiagrammKlagefrist
+import AustrianLawLean.KHVG.DiagrammUnfall
+import AustrianLawLean.ABGB.DiagrammSchaden
+import AustrianLawLean.ABGB.DiagrammSchadenSonder
 import AustrianLawLean.ASVG.DiagrammKrankengeld
 import AustrianLawLean.ASVG.DiagrammHinterbliebene
 import AustrianLawLean.ASVG.DiagrammAnmeldung
@@ -51,6 +55,9 @@ import AustrianLawLean.MRG.DiagrammUmbau
 import AustrianLawLean.VStG.DiagrammStrafzettel
 import AustrianLawLean.AVG.DiagrammBescheid
 import AustrianLawLean.ZustG.DiagrammHinterlegung
+import AustrianLawLean.GewO.DiagrammGewerbe
+import AustrianLawLean.GewO.DiagrammBetriebsanlage
+import AustrianLawLean.UStG.DiagrammKleinunternehmer
 import AustrianLawLean.EO.DiagrammPfaendung
 import AustrianLawLean.ZPO.DiagrammEinspruch
 import AustrianLawLean.IO.DiagrammPrivatkonkurs
@@ -103,6 +110,15 @@ import AustrianLawLean.BPGG.DiagrammPflegegeld
 import AustrianLawLean.ABGB.DiagrammVertretung
 import AustrianLawLean.HeimAufG.DiagrammFreiheit
 import AustrianLawLean.AVRAG.DiagrammAngehoerigePflege
+import AustrianLawLean.Bauordnung.DiagrammWien
+import AustrianLawLean.Bauordnung.DiagrammNiederoesterreich
+import AustrianLawLean.Bauordnung.DiagrammOberoesterreich
+import AustrianLawLean.Bauordnung.DiagrammSalzburg
+import AustrianLawLean.Bauordnung.DiagrammSteiermark
+import AustrianLawLean.Bauordnung.DiagrammTirol
+import AustrianLawLean.Bauordnung.DiagrammVorarlberg
+import AustrianLawLean.Bauordnung.DiagrammKaernten
+import AustrianLawLean.Bauordnung.DiagrammBurgenland
 
 /-!
 # Schreibt die DOT-Dateien der Beispiele (AP 200)
@@ -253,6 +269,28 @@ def beispiele : List (String × Diagramm) :=
     ("sv-job-weiter", ASVG.DiagrammJobEnde.weiterDiagramm),
     ("sv-job-schutz", ASVG.DiagrammJobEnde.schutzDiagramm),
     ("sv-job-danach", ASVG.DiagrammJobEnde.danachDiagramm),
+    ("schaden-wer", ABGB.DiagrammSchaden.startDiagramm),
+    ("schaden-verschulden", ABGB.DiagrammSchaden.verschuldenDiagramm),
+    ("schaden-helfer", ABGB.DiagrammSchaden.helferDiagramm),
+    ("schaden-kinder", ABGB.DiagrammSchaden.kinderDiagramm),
+    ("schaden-tier", ABGB.DiagrammSchaden.tierDiagramm),
+    ("schaden-baum", ABGB.DiagrammSchaden.baumDiagramm),
+    ("schaden-wohnung", ABGB.DiagrammSchaden.wohnungDiagramm),
+    ("schaden-gebaeude", ABGB.DiagrammSchaden.gebaeudeDiagramm),
+    ("schaden-schnee", ABGB.DiagrammSchaden.schneeDiagramm),
+    ("schaden-weg", ABGB.DiagrammSchaden.wegDiagramm),
+    ("schaden-kfz", ABGB.DiagrammSchadenSonder.kfzDiagramm),
+    ("schaden-anzeige", ABGB.DiagrammSchadenSonder.anzeigeDiagramm),
+    ("schaden-produkt", ABGB.DiagrammSchadenSonder.produktDiagramm),
+    ("schaden-amt", ABGB.DiagrammSchadenSonder.amtDiagramm),
+    ("schaden-haft", ABGB.DiagrammSchadenSonder.haftDiagramm),
+    ("schaden-unfall-direkt", KHVG.DiagrammUnfall.direktDiagramm),
+    ("schaden-unfall-fachverband", KHVG.DiagrammUnfall.fachverbandDiagramm),
+    ("schaden-unfall-regress", KHVG.DiagrammUnfall.regressDiagramm),
+    ("schaden-unfall-zahlung", KHVG.DiagrammUnfall.zahlungDiagramm),
+    ("schaden-frist-welche", ABGB.DiagrammKlagefrist.welcheDiagramm),
+    ("schaden-frist-drei", ABGB.DiagrammKlagefrist.dreiDiagramm),
+    ("schaden-frist-hemmung", ABGB.DiagrammKlagefrist.hemmungDiagramm),
     ("sv-gering-versichert", ASVG.DiagrammGeringfuegig.versichertDiagramm),
     ("sv-gering-selbst", ASVG.DiagrammGeringfuegig.selbstDiagramm),
     ("sv-gering-beitrag", ASVG.DiagrammGeringfuegig.beitragDiagramm),
@@ -326,12 +364,69 @@ def beispiele : List (String × Diagramm) :=
     ("umbau-miete", MRG.DiagrammUmbau.umbauDiagramm),
     ("umbau-eigentum", MRG.DiagrammUmbau.eigentumDiagramm),
     ("umbau-untervermieten", MRG.DiagrammUmbau.untervermietDiagramm),
+    ("bau-wien-gh", Bauordnung.DiagrammWien.ghDiagramm),
+    ("bau-wien-pool", Bauordnung.DiagrammWien.poolDiagramm),
+    ("bau-wien-pv", Bauordnung.DiagrammWien.pvDiagramm),
+    ("bau-wien-cp", Bauordnung.DiagrammWien.cpDiagramm),
+    ("bau-wien-zn", Bauordnung.DiagrammWien.znDiagramm),
+    ("bau-noe-gh", Bauordnung.DiagrammNiederoesterreich.ghDiagramm),
+    ("bau-noe-pool", Bauordnung.DiagrammNiederoesterreich.poolDiagramm),
+    ("bau-noe-pv", Bauordnung.DiagrammNiederoesterreich.pvDiagramm),
+    ("bau-noe-cp", Bauordnung.DiagrammNiederoesterreich.cpDiagramm),
+    ("bau-noe-zn", Bauordnung.DiagrammNiederoesterreich.znDiagramm),
+    ("bau-ooe-gh", Bauordnung.DiagrammOberoesterreich.ghDiagramm),
+    ("bau-ooe-pool", Bauordnung.DiagrammOberoesterreich.poolDiagramm),
+    ("bau-ooe-pv", Bauordnung.DiagrammOberoesterreich.pvDiagramm),
+    ("bau-ooe-cp", Bauordnung.DiagrammOberoesterreich.cpDiagramm),
+    ("bau-ooe-zn", Bauordnung.DiagrammOberoesterreich.znDiagramm),
+    ("bau-sbg-gh", Bauordnung.DiagrammSalzburg.ghDiagramm),
+    ("bau-sbg-pv", Bauordnung.DiagrammSalzburg.pvDiagramm),
+    ("bau-sbg-zn", Bauordnung.DiagrammSalzburg.znDiagramm),
+    ("bau-stmk-gh", Bauordnung.DiagrammSteiermark.ghDiagramm),
+    ("bau-stmk-pool", Bauordnung.DiagrammSteiermark.poolDiagramm),
+    ("bau-stmk-pv", Bauordnung.DiagrammSteiermark.pvDiagramm),
+    ("bau-stmk-cp", Bauordnung.DiagrammSteiermark.cpDiagramm),
+    ("bau-stmk-zn", Bauordnung.DiagrammSteiermark.znDiagramm),
+    ("bau-tirol-gh", Bauordnung.DiagrammTirol.ghDiagramm),
+    ("bau-tirol-cp", Bauordnung.DiagrammTirol.cpDiagramm),
+    ("bau-tirol-zn", Bauordnung.DiagrammTirol.znDiagramm),
+    ("bau-vbg-gh", Bauordnung.DiagrammVorarlberg.ghDiagramm),
+    ("bau-vbg-pool", Bauordnung.DiagrammVorarlberg.poolDiagramm),
+    ("bau-vbg-pv", Bauordnung.DiagrammVorarlberg.pvDiagramm),
+    ("bau-vbg-cp", Bauordnung.DiagrammVorarlberg.cpDiagramm),
+    ("bau-vbg-zn", Bauordnung.DiagrammVorarlberg.znDiagramm),
+    ("bau-ktn-gh", Bauordnung.DiagrammKaernten.ghDiagramm),
+    ("bau-ktn-pool", Bauordnung.DiagrammKaernten.poolDiagramm),
+    ("bau-ktn-pv", Bauordnung.DiagrammKaernten.pvDiagramm),
+    ("bau-ktn-cp", Bauordnung.DiagrammKaernten.cpDiagramm),
+    ("bau-ktn-zn", Bauordnung.DiagrammKaernten.znDiagramm),
+    ("bau-bgld-gh", Bauordnung.DiagrammBurgenland.ghDiagramm),
+    ("bau-bgld-pool", Bauordnung.DiagrammBurgenland.poolDiagramm),
+    ("bau-bgld-pv", Bauordnung.DiagrammBurgenland.pvDiagramm),
+    ("bau-bgld-cp", Bauordnung.DiagrammBurgenland.cpDiagramm),
+    ("bau-bgld-zn", Bauordnung.DiagrammBurgenland.znDiagramm),
     ("ruecktritt", FAGG.DiagrammRuecktritt.diagramm),
     ("ruecktritt-ausnahme", FAGG.DiagrammRuecktritt.ausnahmeDiagramm),
     ("ruecktritt-frist", FAGG.DiagrammRuecktritt.fristDiagramm),
     ("ruecktritt-kosten", FAGG.DiagrammRuecktritt.kostenDiagramm),
     ("strafzettel", VStG.DiagrammStrafzettel.zettelDiagramm),
     ("strafverfuegung", VStG.DiagrammStrafzettel.verfuegungDiagramm),
+    ("gewerbe-ueberhaupt", GewO.DiagrammGewerbe.diagramm1),
+    ("gewerbe-ausnahmen", GewO.DiagrammGewerbe.diagramm1b),
+    ("gewerbe-anmelden", GewO.DiagrammGewerbe.diagramm2),
+    ("gewerbe-beginn", GewO.DiagrammGewerbe.diagramm3),
+    ("betrieb-neu", GewO.DiagrammBetriebsanlage.diagramm1),
+    ("betrieb-uebernehmen", GewO.DiagrammBetriebsanlage.diagramm2),
+    ("betrieb-aendern", GewO.DiagrammBetriebsanlage.diagramm2b),
+    ("betrieb-verfahren", GewO.DiagrammBetriebsanlage.diagramm3),
+    ("betrieb-beginn", GewO.DiagrammBetriebsanlage.diagramm4),
+    ("betrieb-gastgarten", GewO.DiagrammBetriebsanlage.diagramm5),
+    ("klein-anfang", UStG.DiagrammKleinunternehmer.diagramm0),
+    ("klein-grenze", UStG.DiagrammKleinunternehmer.diagramm1),
+    ("klein-rechnung", UStG.DiagrammKleinunternehmer.diagramm2),
+    ("klein-bezug", UStG.DiagrammKleinunternehmer.diagramm3),
+    ("klein-waren", UStG.DiagrammKleinunternehmer.diagramm4),
+    ("klein-verzicht", UStG.DiagrammKleinunternehmer.diagramm5),
     ("hinterlegung", ZustG.DiagrammHinterlegung.hinterlegungDiagramm),
     ("zustellung-andere", ZustG.DiagrammHinterlegung.andereDiagramm),
     ("zahlungsbefehl-schreiben", ZPO.DiagrammEinspruch.schreibenDiagramm),

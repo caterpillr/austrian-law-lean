@@ -35,6 +35,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/UStG/DiagrammKleinunternehmer.lean",
         "AustrianLawLean/Pruefungen/Rechnung.lean",
         "AustrianLawLean/UStG/Anzahlungsabgleich.lean",
         "AustrianLawLean/UStG/Belegformen.lean",
@@ -80,6 +81,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/UStG/DiagrammKleinunternehmer.lean",
         "AustrianLawLean/Pruefungen/Rechnung.lean",
         "AustrianLawLean/UStG/Anzahlungsabgleich.lean",
         "AustrianLawLean/UStG/RechnungUndTarif.lean",
@@ -98,6 +100,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/UStG/DiagrammKleinunternehmer.lean",
         "AustrianLawLean/Einfuhr/Befreiungen.lean",
         "AustrianLawLean/Faelle/Drittlandbestellung.lean",
         "AustrianLawLean/Faelle/Nebenberuflich.lean",
@@ -163,18 +166,23 @@
       "gesetzesnummer": "10004873",
       "art": "§",
       "nummer": "28",
-      "dokumentnummer": "NOR40279898",
-      "hash": "sha256:e365bd9d0cd777e9b01fbb81345a9af7eac962e8838f4a227bd1915e7efa3e6a",
+      "dokumentnummer": "NOR40282579",
+      "hash": "sha256:ad200a57f70f8dc9f8faec86594346d6d789eba7c1d4cac56f9d95fcdd25238f",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean",
         "AustrianLawLean/EAG/Steuerfolgen.lean",
         "AustrianLawLean/Faelle/Energiegemeinschaften.lean",
+        "AustrianLawLean/UStG/Ausfuhr.lean",
         "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean",
+        "AustrianLawLean/UStG/Lieferung.lean",
         "AustrianLawLean/UStG/RechnungUndTarif.lean"
       ],
-      "notiz": "Abs 62 und 63: Nullsteuersatz für Photovoltaikmodule bis 2025"
+      "notiz": "Abs 62 und 63: Nullsteuersatz für Photovoltaikmodule bis 2025",
+      "historisch": [
+        "NOR40279898"
+      ]
     },
     {
       "kurz": "UStG 1994",
@@ -200,6 +208,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/UStG/DiagrammKleinunternehmer.lean",
         "AustrianLawLean/UStG/Unternehmer.lean"
       ]
     },
@@ -214,6 +223,9 @@
       "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/UStG/Lieferung.lean"
+      ],
+      "bekannt": [
+        "NOR40282575"
       ]
     },
     {
@@ -226,6 +238,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/UStG/DiagrammKleinunternehmer.lean",
         "AustrianLawLean/UStG/OrtSonstigeLeistung.lean",
         "AustrianLawLean/UStG/RechnungUndTarif.lean"
       ]
@@ -242,6 +255,9 @@
       "dateien": [
         "AustrianLawLean/UStG/Ausfuhr.lean",
         "AustrianLawLean/UStG/Handelsfaelle.lean"
+      ],
+      "bekannt": [
+        "NOR40282577"
       ]
     },
     {
@@ -389,11 +405,15 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/UStG/DiagrammKleinunternehmer.lean",
         "AustrianLawLean/Fragen/VeranlagungAllaussagen.lean",
         "AustrianLawLean/UStG/Meldepflicht.lean",
         "AustrianLawLean/UStG/Veranlagung.lean",
         "AustrianLawLean/UStG/VeranlagungAllaussagen.lean",
         "AustrianLawLean/UStG/Vorsteuerwechsel.lean"
+      ],
+      "bekannt": [
+        "NOR40273701"
       ]
     },
     {
@@ -519,6 +539,9 @@
       "dateien": [
         "AustrianLawLean/UStG/Sonderregelungen.lean",
         "AustrianLawLean/UStG/SonderregelungenAllaussagen.lean"
+      ],
+      "bekannt": [
+        "NOR40282578"
       ]
     },
     {
@@ -593,14 +616,17 @@
       "gesetzesnummer": "10004873",
       "art": "Anl.",
       "nummer": "1",
-      "dokumentnummer": "NOR40269915",
-      "hash": "sha256:45401d66cde8eb8dddef47c1c7891d12a782cfa87a758d6d9e54a067ff4743f8",
+      "dokumentnummer": "NOR40282580",
+      "hash": "sha256:b11a56539f5fa21b57191e4631d275e4035129bd76546608186b76f34f71be89",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-15",
+      "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/UStG/Anlagen.lean"
       ],
-      "notiz": "Anlage; Hash von Hand über den Text des Einzeldokuments NOR40269915 (norm-text-v1), weil `gesamtfassung.py` Anlagen nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
+      "notiz": "Anlage; Hash von Hand über den Text des Einzeldokuments NOR40282580 (norm-text-v1), weil `gesamtfassung.py` Anlagen nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden",
+      "historisch": [
+        "NOR40269915"
+      ]
     },
     {
       "kurz": "UStG 1994",

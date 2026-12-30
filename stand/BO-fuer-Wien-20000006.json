@@ -134,6 +134,21 @@
       "land": "Wien",
       "gesetzesnummer": "20000006",
       "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "LWI40016451",
+      "hash": "sha256:c33c908949a49fe822e147fe573dd2a70e454fecd07fbbe9e54466a2a9aae020",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/Bauordnung/Baubeginn.lean"
+      ],
+      "notiz": "Baubeginn"
+    },
+    {
+      "kurz": "BO für Wien",
+      "land": "Wien",
+      "gesetzesnummer": "20000006",
+      "art": "§",
       "nummer": "119",
       "dokumentnummer": "LWI40018420",
       "hash": "sha256:9ade457a4a1f7b3a24ecff811a2edd4649c50776e22dbf633a343a3f462c23a3",
@@ -173,6 +188,21 @@
         "AustrianLawLean/WrAufzG/Betrieb.lean"
       ],
       "notiz": "Abs 1 (Strafrahmen über § 20 Abs 1 WAZG)"
+    },
+    {
+      "kurz": "BO für Wien",
+      "land": "Wien",
+      "gesetzesnummer": "20000006",
+      "art": "§",
+      "nummer": "70a",
+      "dokumentnummer": "LWI40016447",
+      "hash": "sha256:fa54c08bc6afd7758652a6faf03890bbcaae3801bea0737b213fb4e70fcc4459",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/Bauordnung/DiagrammWien.lean"
+      ],
+      "notiz": "vereinfachtes Verfahren"
     }
   ]
 }

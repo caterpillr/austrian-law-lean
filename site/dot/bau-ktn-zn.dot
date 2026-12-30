@@ -1,0 +1,27 @@
+digraph "Zaun oder Mauer in Kärnten" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Zaun oder Mauer in Kärnten"; labelloc=t; fontname="Helvetica";
+  "zn0" [label="Sicher keine Schutzzone und\nkein geschütztes Ortsbild?", URL="docs/AustrianLawLean/KBO/Querschnitt.html#AustrianLawLean.KBO.verfahren", tooltip="Sicher keine Schutzzone und kein geschütztes Ortsbild?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020954/LKT40020954.html", fillcolor="#dbe9f7"];
+  "zn1" [label="Hält es sicher keine Erde\nzurück (keine Stützmauer)?", URL="docs/AustrianLawLean/KBO/Querschnitt.html#AustrianLawLean.KBO.verfahren", tooltip="Hält es sicher keine Erde zurück (keine Stützmauer)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020954/LKT40020954.html", fillcolor="#f2f2f2"];
+  "zn2" [label="Sicher keine Mauer oder\ngeschlossene Wand (Zaun in\nLeichtbauweise)?", URL="docs/AustrianLawLean/KBO/Querschnitt.html#AustrianLawLean.KBO.verfahren", tooltip="Sicher keine Mauer oder geschlossene Wand (Zaun in Leichtbauweise)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020954/LKT40020954.html", fillcolor="#f2f2f2"];
+  "zn3" [label="Sockel höchstens 50 cm hoch?", URL="docs/AustrianLawLean/KBO/Querschnitt.html#AustrianLawLean.KBO.verfahren", tooltip="Sockel höchstens 50 cm hoch?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020954/LKT40020954.html", fillcolor="#f2f2f2"];
+  "zn4" [label="Höhe höchstens 2 m?", URL="docs/AustrianLawLean/KBO/Querschnitt.html#AustrianLawLean.KBO.verfahren", tooltip="Höhe höchstens 2 m?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020954/LKT40020954.html", fillcolor="#f2f2f2"];
+  "zn5" [label="Höchstens 1 m hoch, mit\nleichtem Zaun darauf höchstens\n2,50 m?", URL="docs/AustrianLawLean/KBO/Querschnitt.html#AustrianLawLean.KBO.verfahren", tooltip="Höchstens 1 m hoch, mit leichtem Zaun darauf höchstens 2,50 m?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020954/LKT40020954.html", fillcolor="#f2f2f2"];
+  "zn-mit" [label="Zuerst schriftlich der\nBaubehörde mitteilen,\ndann beginnen. Niemand\nprüft vorab; Abstände\nund Widmung gelten.", URL="docs/AustrianLawLean/KBO/Querschnitt.html#AustrianLawLean.KBO.verfahren", tooltip="Zuerst schriftlich der Baubehörde mitteilen, dann beginnen. Niemand prüft vorab; Abstände und Widmung gelten.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020954/LKT40020954.html", fillcolor="#d0d0d0", peripheries=2];
+  "zn-bew" [label="Baubewilligung nötig.\nErst beginnen, wenn\nsie rechtskräftig ist.\nBeginn binnen einer\nWoche melden.", URL="docs/AustrianLawLean/KBO/Querschnitt.html#AustrianLawLean.KBO.verfahren", tooltip="Baubewilligung nötig. Erst beginnen, wenn sie rechtskräftig ist. Beginn binnen einer Woche melden.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015646/LKT40015646.html", fillcolor="#d0d0d0", peripheries=2];
+  "zn-offen" [label="Offen: Noch nicht\nbeginnen, erst\ndas Bauamt fragen.", URL="docs/AustrianLawLean/KBO/Querschnitt.html#AustrianLawLean.KBO.verfahren", tooltip="Offen: Noch nicht beginnen, erst das Bauamt fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40020954/LKT40020954.html", fillcolor="#d0d0d0", peripheries=2];
+  "zn0" -> "zn1" [label="ja"];
+  "zn1" -> "zn2" [label="ja"];
+  "zn2" -> "zn3" [label="ja"];
+  "zn3" -> "zn4" [label="ja"];
+  "zn4" -> "zn-mit" [label="ja"];
+  "zn4" -> "zn-bew" [label="nein oder\nweiß nicht"];
+  "zn3" -> "zn-offen" [label="nein oder\nweiß nicht"];
+  "zn2" -> "zn-offen" [label="nein oder\nweiß nicht"];
+  "zn1" -> "zn5" [label="nein oder\nweiß nicht"];
+  "zn5" -> "zn-mit" [label="ja"];
+  "zn5" -> "zn-bew" [label="nein oder\nweiß nicht"];
+  "zn0" -> "zn-offen" [label="nein oder\nweiß nicht"];
+}

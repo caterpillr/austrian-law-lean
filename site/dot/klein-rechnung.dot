@@ -1,0 +1,17 @@
+digraph "Steuer auf der Rechnung? (Bild 3 von 6)\nUnsicher? Beim Finanzamt fragen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Steuer auf der Rechnung? (Bild 3 von 6)\nUnsicher? Beim Finanzamt fragen."; labelloc=t; fontname="Helvetica";
+  "ausgewiesen" [label="Steht auf Ihrer Rechnung\neine Umsatzsteuer, obwohl\nSie befreit sind?", URL="docs/AustrianLawLean/UStG/Rechnung.html#AustrianLawLean.UStG.Rechnung.schuldetAufGrundRechnung", tooltip="Steht auf Ihrer Rechnung eine Umsatzsteuer, obwohl Sie befreit sind?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273699/NOR40273699.html", fillcolor="#dbe9f7"];
+  "anU" [label="Ging die Rechnung an ein\nUnternehmen?", URL="docs/AustrianLawLean/UStG/Rechnung.html#AustrianLawLean.UStG.Rechnung.schuldetAufGrundRechnung", tooltip="Ging die Rechnung an ein Unternehmen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273699/NOR40273699.html", fillcolor="#f2f2f2"];
+  "schuldet" [label="Sie schulden den Betrag.\nRechnung beim Kunden\nberichtigen.", URL="docs/AustrianLawLean/UStG/Rechnung.html#AustrianLawLean.UStG.Rechnung.schuldetAufGrundRechnung", tooltip="Sie schulden den Betrag. Rechnung beim Kunden berichtigen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273699/NOR40273699.html", fillcolor="#d0d0d0", peripheries=2];
+  "privat" [label="Offen: Rechnung berichtigen\nund beim Finanzamt fragen.", URL="docs/AustrianLawLean/UStG/Rechnung.html#AustrianLawLean.UStG.Rechnung.schuldetAufGrundRechnung", tooltip="Offen: Rechnung berichtigen und beim Finanzamt fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273699/NOR40273699.html", fillcolor="#d0d0d0", peripheries=2];
+  "rechnung-ok" [label="Passt. Auf der Rechnung auf\ndie Befreiung für Klein-\nunternehmer hinweisen.", URL="docs/AustrianLawLean/UStG/Rechnung.html#AustrianLawLean.UStG.Rechnung.schuldetAufGrundRechnung", tooltip="Passt. Auf der Rechnung auf die Befreiung für Klein- unternehmer hinweisen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273699/NOR40273699.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Beim Finanzamt oder\nder Steuerberatung fragen,\nbevor Sie abrechnen.", URL="docs/AustrianLawLean/UStG/Kleinunternehmer.html#AustrianLawLean.UStG.Kleinunternehmer.lage", tooltip="Offen: Beim Finanzamt oder der Steuerberatung fragen, bevor Sie abrechnen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273856/NOR40273856.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausgewiesen" -> "anU" [label="ja"];
+  "anU" -> "schuldet" [label="ja"];
+  "anU" -> "privat" [label="nein"];
+  "ausgewiesen" -> "rechnung-ok" [label="nein"];
+  "ausgewiesen" -> "offen" [label="unklar"];
+}

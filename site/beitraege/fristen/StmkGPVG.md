@@ -1,0 +1,2 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Steiermark, Personalvertretungswahl der Gemeindebediensteten: Wahlvorschlag schriftlich beim Wahlausschuss einbringen (mit den nötigen Unterschriften) | 3 Wochen | rückwärts vom Wahltag | nicht sicher, früher handeln | Der Vorschlag wird nicht zugelassen | [§ 28 Gemeinde-Personalvertretungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40020332/LST40020332.html) · [Modell](AustrianLawLean/StmkGPVG/Wahl.lean) |

@@ -1,0 +1,24 @@
+digraph "Umsatzsteuer verrechnen? (Bild 2 von 6)\nUnsicher? Vor der Rechnung fragen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Umsatzsteuer verrechnen? (Bild 2 von 6)\nUnsicher? Vor der Rechnung fragen."; labelloc=t; fontname="Helvetica";
+  "verzicht" [label="Haben Sie auf die\nBefreiung verzichtet?", URL="docs/AustrianLawLean/UStG/Kleinunternehmer.html#AustrianLawLean.UStG.Kleinunternehmer.gebunden", tooltip="Haben Sie auf die Befreiung verzichtet?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273856/NOR40273856.html", fillcolor="#dbe9f7"];
+  "vorjahr" [label="Voriges Jahr mehr als\n55 000 Euro Umsatz ohne\nHilfsgeschäfte?\n(Neu gegründet: nein)", URL="docs/AustrianLawLean/UStG/Kleinunternehmer.html#AustrianLawLean.UStG.Kleinunternehmer.lage", tooltip="Voriges Jahr mehr als 55 000 Euro Umsatz ohne Hilfsgeschäfte? (Neu gegründet: nein)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273856/NOR40273856.html", fillcolor="#f2f2f2"];
+  "bis55" [label="Heuer, samt diesem Auftrag,\nhöchstens 55 000 Euro (ohne\nHilfsgeschäfte)?", URL="docs/AustrianLawLean/UStG/Kleinunternehmer.html#AustrianLawLean.UStG.Kleinunternehmer.lage", tooltip="Heuer, samt diesem Auftrag, höchstens 55 000 Euro (ohne Hilfsgeschäfte)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273856/NOR40273856.html", fillcolor="#f2f2f2"];
+  "bis605" [label="Höchstens 60 500 Euro ohne\nHilfsgeschäfte (10 %\ndarüber)?", URL="docs/AustrianLawLean/UStG/Kleinunternehmer.html#AustrianLawLean.UStG.Kleinunternehmer.lage", tooltip="Höchstens 60 500 Euro ohne Hilfsgeschäfte (10 % darüber)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273856/NOR40273856.html", fillcolor="#f2f2f2"];
+  "steuer" [label="Umsatzsteuer verrechnen.\nVorsteuer ist möglich.", URL="docs/AustrianLawLean/UStG/Kleinunternehmer.html#AustrianLawLean.UStG.Kleinunternehmer.vorsteuerabzug", tooltip="Umsatzsteuer verrechnen. Vorsteuer ist möglich.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273856/NOR40273856.html", fillcolor="#d0d0d0", peripheries=2];
+  "befreit" [label="Keine Umsatzsteuer\nverrechnen und keine\nVorsteuer abziehen.\nWeiter mit Bild 4 und 5.", URL="docs/AustrianLawLean/UStG/Kleinunternehmer.html#AustrianLawLean.UStG.Kleinunternehmer.befreit", tooltip="Keine Umsatzsteuer verrechnen und keine Vorsteuer abziehen. Weiter mit Bild 4 und 5.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273856/NOR40273856.html", fillcolor="#d0d0d0", peripheries=2];
+  "befreit-ende" [label="Heuer noch befreit, ab\ndem 1. Jänner nicht mehr.\nUmstellung vorbereiten.", URL="docs/AustrianLawLean/UStG/Kleinunternehmer.html#AustrianLawLean.UStG.Kleinunternehmer.lage", tooltip="Heuer noch befreit, ab dem 1. Jänner nicht mehr. Umstellung vorbereiten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273856/NOR40273856.html", fillcolor="#d0d0d0", peripheries=2];
+  "ab-jetzt" [label="Ab diesem Auftrag\nUmsatzsteuer verrechnen.\nFrühere bleiben befreit.", URL="docs/AustrianLawLean/UStG/Kleinunternehmer.html#AustrianLawLean.UStG.Kleinunternehmer.lage", tooltip="Ab diesem Auftrag Umsatzsteuer verrechnen. Frühere bleiben befreit.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273856/NOR40273856.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Beim Finanzamt oder\nder Steuerberatung fragen,\nbevor Sie abrechnen.", URL="docs/AustrianLawLean/UStG/Kleinunternehmer.html#AustrianLawLean.UStG.Kleinunternehmer.lage", tooltip="Offen: Beim Finanzamt oder der Steuerberatung fragen, bevor Sie abrechnen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273856/NOR40273856.html", fillcolor="#d0d0d0", peripheries=2];
+  "verzicht" -> "steuer" [label="ja"];
+  "verzicht" -> "vorjahr" [label="nein"];
+  "vorjahr" -> "steuer" [label="ja"];
+  "vorjahr" -> "bis55" [label="nein"];
+  "bis55" -> "befreit" [label="ja"];
+  "bis55" -> "bis605" [label="nein"];
+  "bis605" -> "befreit-ende" [label="ja"];
+  "bis605" -> "ab-jetzt" [label="nein"];
+  "vorjahr" -> "offen" [label="unklar"];
+}
