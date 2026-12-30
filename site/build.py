@@ -2030,6 +2030,7 @@ FRAGEN_GRUPPE = {
     "AnlagenStrafen": 6,  # AustrianLawLean/Fragen/AnlagenStrafen.lean (IPPC-Anlagengesetze Burgenland, Kärnten, Wien: Strafen)
     "BgldGemeindebezuege": 6,  # AustrianLawLean/Fragen/BgldGemeindebezuege.lean (Bezüge der Gemeindeorgane im Burgenland)
     "OeffisBahn1Rest": 6,  # AustrianLawLean/Fragen/OeffisBahn1Rest.lean (Unfalluntersuchung Schiene, Eisenbahnbuchanlegung)
+    "StrassentunnelPflichten": 6,  # AustrianLawLean/Fragen/StrassentunnelPflichten.lean (Videodaten, Fristen, Änderungen im Straßentunnel; Bundesmittel Nahverkehr)
     "WohnbeihilfeKaernten": 3,  # AustrianLawLean/Fragen/WohnbeihilfeKaernten.lean (K-WBHG, Oö. Wohnbeihilfen-VO)
     "WohnenBoden2": 3,  # AustrianLawLean/Fragen/WohnenBoden2.lean (WohnInsG, LBewG)
     "ZulagenBundRest": 3,  # AustrianLawLean/Fragen/ZulagenBundRest.lean (Auslandszulage und Bereitstellungsprämie des Bundes)
