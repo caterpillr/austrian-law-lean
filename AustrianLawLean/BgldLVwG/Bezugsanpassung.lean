@@ -9,6 +9,12 @@ und 1. September 2028). Beträge in ganzen Cent (Euro × 100).
 
 Keine Rechtsauskunft. Siehe README.
 
+## Nicht modelliert
+
+* § 25 Abs 1: Für Mitglieder, die am 1. Jänner 2014 als Landesbeamte übernommen wurden und keine Erklärung nach Abs 4
+  abgegeben haben, gelten statt § 24 Abs 3 bis 10 die Gehaltsregeln des LBBG 2001. Die Funktionen setzen voraus, dass das
+  Mitglied nach § 24 bezahlt wird.
+
 ## Geltungsbeginn
 
 Die Tabelle des § 24 Abs 4 und die Zulagen des § 24 Abs 7 bis 9 gelten in der Fassung vom 1. Juli 2026.

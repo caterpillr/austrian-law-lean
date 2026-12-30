@@ -15,10 +15,12 @@ namespace AustrianLawLean.Fragen.LandesverwaltungsrichterBezuege
 
 open BgldLVwG.Bezugsanpassung KtnLVwG.Bezuege
 
-/-- **Frage:** Bekommt eine Landesverwaltungsrichterin im Burgenland ab 1. August 2027 ein höheres Gehalt?
+/-- **Frage:** Eine Landesverwaltungsrichterin im Burgenland wird nach der Gehaltstabelle des § 24 bezahlt. Bekommt sie ab 1. August 2027
+    ein höheres Gehalt?
     **Antwort:** Ja. Nach § 37a Abs 1 des Burgenländischen Landesverwaltungsgerichtsgesetzes steigt ein Gehalt bis
     3 010 Euro um 58,30 Euro, ein Gehalt über 3 010 Euro bis 6 163 Euro um 40,40 Euro und ein Gehalt darüber um 20,60 Euro.
-    Die Beträge stehen fest, weil das Gesetz sie nennt. -/
+    Für Mitglieder, die am 1. Jänner 2014 als Landesbeamte übernommen
+    wurden und keine Erklärung abgegeben haben, gilt statt der Tabelle das Beamtengehalt (§ 25 Abs 1). -/
 theorem frage_bgld_erhoehung_2027 :
     gehalt2027 587250 = 591290 ∧ gehalt2027 301000 = 306830 ∧ gehalt2027 630190 = 632250 := by
   decide
@@ -33,14 +35,12 @@ theorem frage_bgld_reihenfolge :
     gehalt2027 301001 < gehalt2027 301000 := by
   decide
 
-/-- **Frage:** Erreicht eine neu ernannte Landesverwaltungsrichterin in Kärnten nach sieben vollendeten Jahren ab dem
-    Vorrückungsstichtag die zweite Gehaltsstufe?
-    **Antwort:** Ja, nach sieben vollendeten Jahren, danach alle vier Jahre eine weitere Stufe bis zur Stufe 11 nach
-    43 Jahren (§ 24 Abs 4 des Kärntner Landesverwaltungsgerichtsgesetzes). Nach sechs Jahren bleibt es bei der ersten
-    Stufe. Wie die Jahre gezählt werden, sagt das Gesetz nicht; das Modell zählt wie das Lebensalter. -/
+/-- **Frage:** Sie sind in Kärnten neu zur Landesverwaltungsrichterin ernannt, Ihr Vorrückungsstichtag ist der 15. Juni 2019.
+    Haben Sie schon am 15. Juni 2026 die zweite Gehaltsstufe? **Antwort:** Nein. Die sieben Jahre sind dann zwar um, vorgerückt
+    wird aber erst am 1. Juli 2026 (§ 24 Abs 4 des Kärntner Landesverwaltungsgerichtsgesetzes, § 143 Abs 2 K-DRG 1994). -/
 theorem frage_ktn_vorrueckung :
-    stufeNachJahren 6 = 1 ∧ stufeNachJahren 7 = 2 ∧ stufeNachJahren 43 = 11 := by
-  decide
+    stufeAm ⟨2019, 6, 15⟩ ⟨2026, 6, 15⟩ = some 1 ∧ stufeAm ⟨2019, 6, 15⟩ ⟨2026, 7, 1⟩ = some 2 := by
+  decide +kernel
 
 /-- **Frage:** Bekommt der Vizepräsident eines Kärntner Landesverwaltungsgerichts, der neu ernannt ist, eine
     Verwendungszulage von 15 Prozent der Gehaltsstufe 1?

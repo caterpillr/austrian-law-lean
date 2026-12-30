@@ -13,12 +13,11 @@ Ein Betrag für einen früheren Zeitpunkt ist nicht modelliert.
 
 ## Geltungsbereich (Übergangsrecht, nicht vollständig modelliert)
 
-Die Inkrafttretens- und Übergangsbestimmung (Artikel II, LGBl. Nr. 51/2025) bestimmt, dass § 24 in der Fassung
-des Art. I für ab dem Inkrafttreten neu ernannte Landesverwaltungsrichter gilt (Abs 2). Bereits ernannte
-Richter behalten die alte Tabelle (Abs 3), es sei denn, sie geben eine Optionserklärung ab (Abs 4 bis 7).
-Der Text nennt für Artikel II als Inkrafttreten den 1. September 2025, die Fassung im RIS gilt dagegen ab
-1. Januar 2026; dieser Widerspruch ist offen. Das Modell rechnet nur für neu ernannte Richter. Die alte Tabelle
-des Abs 3, die Optionsregeln und der Fall einer Verschlechterung (Abs 6) sind nicht modelliert.
+Nach Artikel II Abs 1 LGBl. Nr. 51/2025 tritt das Gesetz mit dem der Kundmachung folgenden Tag in Kraft, soweit die
+folgenden Absätze nichts anderes bestimmen. § 24 in der Fassung des Art. I gilt für ab dann neu ernannte
+Landesverwaltungsrichter (Abs 2). Bereits ernannte Richter behalten die alte Tabelle (Abs 3), es sei denn, sie geben eine
+Optionserklärung ab (Abs 4 bis 7). Das Modell rechnet nur für neu ernannte Richter. Die alte Tabelle des Abs 3, die
+Optionsregeln und der Fall einer Verschlechterung (Abs 6) sind nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -37,10 +36,11 @@ Landesverwaltungsrichters der Gehaltsstufe 1.“
 
 ## Lesarten
 
-* **Vollendete Jahre (Lesart).** Der Wortlaut nennt „sieben Jahre“ und „vier Jahre“, aber nicht, wie diese Zeiträume
-  vom Vorrückungsstichtag an gezählt werden. Das Modell zählt wie das Lebensalter nach § 903 ABGB (`lebensalter`:
-  das Jahr ist mit Beginn des Jahrestages vollendet). Dass der Zeitraum „abweichend von § 143 Abs. 1 K-DRG“ gilt,
-  ist eine Verweisung, deren Inhalt hier nicht gelesen ist.
+* **Vorrückungstermin.** § 24 Abs 4 weicht nur von § 143 Abs 1 K-DRG 1994 ab. § 143 Abs 2 (LKT40013535) gilt deshalb:
+  Vorgerückt wird am 1. Jänner oder 1. Juli nach Vollendung des Zeitraums (`vorrueckungstermin`). Die Zeiträume werden
+  zusammen ab dem Vorrückungsstichtag gerechnet (Lesart). Aufschub und Hemmung sind nicht modelliert.
+* **Vollendete Jahre (Lesart).** Für die Dienstalterszulage zählt das Modell die vier Jahre wie das Lebensalter nach
+  § 903 ABGB (`lebensalter`).
 * **Rundung (Lesart, nicht geregelt).** Das Kärntner Gesetz enthält in § 24 keine Rundungsregel. Ergibt ein
   Prozentsatz keinen ganzen Cent, ist der Betrag `none` („nicht in ganzen Cent und keine Rundungsregel gelesen“),
   nicht gerundet. Ob das K-DRG 1994 eine Rundung vorsieht, ist nicht geprüft.
@@ -60,12 +60,12 @@ Rechenregeln dieses Moduls ausgewertet.
   sondern `anspruchBetragOffen`: ein Anspruch besteht nach vier Jahren in der höchsten Stufe, die Höhe ist ohne
   Rundungsregel nicht bestimmt.
 * **Vorrückung:** Die erste Vorrückung (in Stufe 2) braucht sieben Jahre, jede weitere vier. Die höchste Stufe 11
-  ist nach 43 vollendeten Jahren erreicht (7 + 9 mal 4).
+  ist nach 43 vollendeten Jahren erreicht (7 + 9 mal 4), wirksam jeweils erst am Vorrückungstermin.
 
 ## Modell
 
 `gehaltsstufe s` liefert den Betrag der Stufe in Cent. `stufeNachJahren n` ist die Stufe nach `n` vollendeten
-Jahren seit dem Vorrückungsstichtag; `stufeAm start stichtag` rechnet die Jahre aus Daten. `verwendungszulage p` rechnet `p` Prozent der Gehaltsstufe 1 und liefert `none`,
+Jahren seit dem Vorrückungsstichtag; `stufeAm start stichtag` rechnet mit den Vorrückungsterminen. `verwendungszulage p` rechnet `p` Prozent der Gehaltsstufe 1 und liefert `none`,
 wenn kein ganzer Cent herauskommt. `dienstalterszulage seit stichtag` unterscheidet den fehlenden Anspruch vom Betrag, der
 offen bleibt.
 -/
@@ -106,9 +106,26 @@ def stufeNachJahren (n : Nat) : Nat :=
 def vollendeteJahre (start stichtag : AustrianLawLean.Grundlagen.Datum) : Nat :=
   AustrianLawLean.Grundlagen.Datum.lebensalter start stichtag
 
-/-- Stufe am Stichtag nach dem Vorrückungsstichtag `start` (§ 24 Abs 4). -/
-def stufeAm (start stichtag : AustrianLawLean.Grundlagen.Datum) : Nat :=
-  stufeNachJahren (vollendeteJahre start stichtag)
+/-- § 143 Abs 2 K-DRG 1994: der Vorrückungstermin zum Zeitraum von `jahre` Jahren ab `start`. Endet der Zeitraum bis zum
+31. März, ist es der 1. Jänner dieses Jahres; bis zum 30. September der 1. Juli; danach der 1. Jänner des Folgejahres. Bei einem
+Jahrestag am 1. April oder 1. Oktober hängt die Zuordnung daran, ob der Zeitraum am Tag davor endet: `none`. -/
+def vorrueckungstermin (start : AustrianLawLean.Grundlagen.Datum) (jahre : Nat) : Option AustrianLawLean.Grundlagen.Datum :=
+  if (start.monat = 4 || start.monat = 10) && start.tag = 1 then none
+  else
+    let j := start.jahr + jahre
+    if start.monat ≤ 3 then some ⟨j, 1, 1⟩
+    else if start.monat ≤ 9 then some ⟨j, 7, 1⟩
+    else some ⟨j + 1, 1, 1⟩
+
+/-- Stufe am Tag `stichtag` nach dem Vorrückungsstichtag `start` (§ 24 Abs 4 mit § 143 Abs 2 K-DRG): Vorgerückt wird erst am
+Vorrückungstermin, nach sieben Jahren und dann alle vier Jahre. `none` bei einem Jahrestag am 1. April oder 1. Oktober.
+Aufschub und Hemmung der Vorrückung sind nicht modelliert. -/
+def stufeAm (start stichtag : AustrianLawLean.Grundlagen.Datum) : Option Nat :=
+  if (start.monat = 4 || start.monat = 10) && start.tag = 1 then none
+  else some (1 + (List.range 10).countP (fun i =>
+    match vorrueckungstermin start (7 + 4 * i) with
+    | some d => AustrianLawLean.Grundlagen.Datum.le d stichtag
+    | none => false))
 
 /-- Gehalt nach `n` vollendeten Jahren (Stufe aus `stufeNachJahren`). -/
 def gehaltNachJahren (n : Nat) : Option Nat := gehaltsstufe (stufeNachJahren n)
@@ -128,10 +145,12 @@ def dienstalterszulage (seit stichtag : AustrianLawLean.Grundlagen.Datum) : Dien
 
 /-! ## Sätze -/
 
-/-- Am Stichtag 15. Juni 2026 ist ein Vorrückungsstichtag 15. Juni 2019 sieben Jahre alt, also Stufe 2; am
-Tag davor (14. Juni 2026) erst sechs, also Stufe 1. -/
+/-- Vorrückungsstichtag 15. Juni 2019: Die sieben Jahre enden im Juni 2026, vorgerückt wird am 1. Juli 2026. Endet der
+Zeitraum erst im Oktober, ist es der 1. Jänner danach. Bei einem Vorrückungsstichtag 1. April bleibt es unbestimmt. -/
 theorem vorrueckung_datum :
-    stufeAm ⟨2019, 6, 15⟩ ⟨2026, 6, 14⟩ = 1 ∧ stufeAm ⟨2019, 6, 15⟩ ⟨2026, 6, 15⟩ = 2 := by
+    stufeAm ⟨2019, 6, 15⟩ ⟨2026, 6, 30⟩ = some 1 ∧ stufeAm ⟨2019, 6, 15⟩ ⟨2026, 7, 1⟩ = some 2 ∧
+    stufeAm ⟨2019, 10, 15⟩ ⟨2026, 12, 31⟩ = some 1 ∧ stufeAm ⟨2019, 10, 15⟩ ⟨2027, 1, 1⟩ = some 2 ∧
+    stufeAm ⟨2019, 2, 15⟩ ⟨2026, 1, 1⟩ = some 2 ∧ stufeAm ⟨2019, 4, 1⟩ ⟨2026, 7, 1⟩ = none := by
   decide +kernel
 
 /-- Die Vorrückungsgrenzen: sieben vollendete Jahre bis Stufe 2, dann alle vier Jahre; Stufe 11 nach 43 Jahren. -/
