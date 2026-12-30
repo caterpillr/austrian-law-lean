@@ -1,0 +1,19 @@
+digraph "Pflegegeld: Kommt ein Zuschlag dazu?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Pflegegeld: Kommt ein Zuschlag dazu?"; labelloc=t; fontname="Helvetica";
+  "kind" [label="Ist die Person noch\nkeine 15 Jahre alt?", URL="docs/AustrianLawLean/BPGG/Einstufung.html#AustrianLawLean.BPGG.Einstufung.zuschlagStunden", tooltip="Ist die Person noch keine 15 Jahre alt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168007/NOR40168007.html", fillcolor="#dbe9f7"];
+  "zwei" [label="Mindestens zwei schwere,\nunabhängige Einschränkungen\n(Sinne, Entwicklung,\nVerhalten, Körper)?", URL="docs/AustrianLawLean/BPGG/Einstufung.html#AustrianLawLean.BPGG.Einstufung.zuschlagStunden", tooltip="Mindestens zwei schwere, unabhängige Einschränkungen (Sinne, Entwicklung, Verhalten, Körper)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168007/NOR40168007.html", fillcolor="#f2f2f2"];
+  "stoer" [label="Demenz oder andere schwere\ngeistige oder psychische\nBehinderung mit schwerer\nVerhaltensstörung?", URL="docs/AustrianLawLean/BPGG/Einstufung.html#AustrianLawLean.BPGG.Einstufung.zuschlagStunden", tooltip="Demenz oder andere schwere geistige oder psychische Behinderung mit schwerer Verhaltensstörung?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168007/NOR40168007.html", fillcolor="#f2f2f2"];
+  "z-kind" [label="Dazu im Monat: unter\n7 Jahren 50 Stunden,\nab 7: 75 Stunden.\nGezählt wird nur der\nMehraufwand gegenüber\ngesunden Kindern.", URL="docs/AustrianLawLean/BPGG/Einstufung.html#AustrianLawLean.BPGG.Einstufung.zuschlagStunden", tooltip="Dazu im Monat: unter 7 Jahren 50 Stunden, ab 7: 75 Stunden. Gezählt wird nur der Mehraufwand gegenüber gesunden Kindern.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168007/NOR40168007.html", fillcolor="#d0d0d0", peripheries=2];
+  "z-kk" [label="Offen: Zuschlag nur\nbei zwei solchen\nEinschränkungen. Nicht\nsicher: Befunde\nvorlegen.", URL="docs/AustrianLawLean/BPGG/Einstufung.html#AustrianLawLean.BPGG.Einstufung.zuschlagStunden", tooltip="Offen: Zuschlag nur bei zwei solchen Einschränkungen. Nicht sicher: Befunde vorlegen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168007/NOR40168007.html", fillcolor="#d0d0d0", peripheries=2];
+  "z-45" [label="Dazu 45 Stunden\nim Monat. Zu den\nanderen Stunden\nzählen (Bild 1).", URL="docs/AustrianLawLean/BPGG/Einstufung.html#AustrianLawLean.BPGG.Einstufung.zuschlagStunden", tooltip="Dazu 45 Stunden im Monat. Zu den anderen Stunden zählen (Bild 1).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168007/NOR40168007.html", fillcolor="#d0d0d0", peripheries=2];
+  "z-ke" [label="Offen: Zuschlag nur\nbei schwerer Störung.\nUnsicher? Alltag und\nNächte schildern.", URL="docs/AustrianLawLean/BPGG/Einstufung.html#AustrianLawLean.BPGG.Einstufung.zuschlagStunden", tooltip="Offen: Zuschlag nur bei schwerer Störung. Unsicher? Alltag und Nächte schildern.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168007/NOR40168007.html", fillcolor="#d0d0d0", peripheries=2];
+  "kind" -> "zwei" [label="ja"];
+  "zwei" -> "z-kind" [label="ja, sicher"];
+  "zwei" -> "z-kk" [label="nein oder\nweiß nicht"];
+  "kind" -> "stoer" [label="nein"];
+  "stoer" -> "z-45" [label="ja, sicher"];
+  "stoer" -> "z-ke" [label="nein oder\nweiß nicht"];
+}

@@ -46,6 +46,7 @@ import AustrianLawLean.ABGB.Deliktsunfaehigkeit
 import AustrianLawLean.ABGB.DiagrammErbfolge
 import AustrianLawLean.ABGB.DiagrammErbschaft
 import AustrianLawLean.ABGB.DiagrammPflichtteil
+import AustrianLawLean.ABGB.DiagrammVertretung
 import AustrianLawLean.ABGB.DienstbarkeitArtenEinteilung
 import AustrianLawLean.ABGB.Dienstbarkeiten
 import AustrianLawLean.ABGB.DienstbarkeitErwerbTitelModus
@@ -442,6 +443,7 @@ import AustrianLawLean.Alltagsfristen.FAGG
 import AustrianLawLean.Alltagsfristen.GBRG
 import AustrianLawLean.Alltagsfristen.GutsAngG
 import AustrianLawLean.Alltagsfristen.HEG
+import AustrianLawLean.Alltagsfristen.HeimAufG
 import AustrianLawLean.Alltagsfristen.IO
 import AustrianLawLean.Alltagsfristen.KKBBG
 import AustrianLawLean.Alltagsfristen.KSchG
@@ -463,6 +465,7 @@ import AustrianLawLean.Alltagsfristen.TirAbgG
 import AustrianLawLean.Alltagsfristen.TirEUBAG
 import AustrianLawLean.Alltagsfristen.TirFeldSchG
 import AustrianLawLean.Alltagsfristen.TirWFG
+import AustrianLawLean.Alltagsfristen.UbG
 import AustrianLawLean.Alltagsfristen.Uebersicht
 import AustrianLawLean.Alltagsfristen.UrhG
 import AustrianLawLean.Alltagsfristen.VbgLDBG
@@ -936,9 +939,12 @@ import AustrianLawLean.AVG.Zustellung
 import AustrianLawLean.AVG.ZweckGangErmittlungsverfahrens
 import AustrianLawLean.AVRAG.Ausbildungskosten
 import AustrianLawLean.AVRAG.Betriebsuebergang
+import AustrianLawLean.AVRAG.DiagrammAngehoerigePflege
 import AustrianLawLean.AVRAG.Dienstzettel
+import AustrianLawLean.AVRAG.Familienhospiz14a
 import AustrianLawLean.AVRAG.Konkurrenzklausel
 import AustrianLawLean.AVRAG.Kuendigungsschutz15
+import AustrianLawLean.AVRAG.Pflegekarenz14c
 import AustrianLawLean.AVRAG.Sterbebegleitung15a
 import AustrianLawLean.AVRAG.Weiterbildung
 import AustrianLawLean.AWG.Abfallbegriff
@@ -1279,6 +1285,7 @@ import AustrianLawLean.BPGG.AnspruchsuebergangNachlass
 import AustrianLawLean.BPGG.AnspruchsuebergangNachlassAllaussagen
 import AustrianLawLean.BPGG.AusgleichBPGG
 import AustrianLawLean.BPGG.BegutachtungBescheid
+import AustrianLawLean.BPGG.DiagrammPflegegeld
 import AustrianLawLean.BPGG.Einstufung
 import AustrianLawLean.BPGG.Entscheidungstraeger
 import AustrianLawLean.BPGG.Gesetzeskopf
@@ -3722,6 +3729,7 @@ import AustrianLawLean.HeimarbG.Tarif
 import AustrianLawLean.HeimarbG.Urlaub
 import AustrianLawLean.HeimarbG.UrlaubEnde
 import AustrianLawLean.HeimAufG.Aufhebung
+import AustrianLawLean.HeimAufG.DiagrammFreiheit
 import AustrianLawLean.HeimAufG.Freiheitsbeschraenkung
 import AustrianLawLean.HeimAufG.Geltung
 import AustrianLawLean.HeimAufG.Gericht

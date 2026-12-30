@@ -1,0 +1,21 @@
+digraph "Pflegekarenz: Anspruch oder Vereinbarung?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Pflegekarenz: Anspruch oder Vereinbarung?"; labelloc=t; fontname="Helvetica";
+  "gross" [label="Arbeiten im Betrieb\nmehr als 5 Menschen?", URL="docs/AustrianLawLean/AVRAG/Pflegekarenz14c.html#AustrianLawLean.AVRAG.Pflegekarenz14c.rechtsanspruch", tooltip="Arbeiten im Betrieb mehr als 5 Menschen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40255844/NOR40255844.html", fillcolor="#dbe9f7"];
+  "d3a" [label="Arbeiten Sie dort seit\nmindestens 3 Monaten?", URL="docs/AustrianLawLean/AVRAG/Pflegekarenz14c.html#AustrianLawLean.AVRAG.Pflegekarenz14c.rechtsanspruch", tooltip="Arbeiten Sie dort seit mindestens 3 Monaten?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40255844/NOR40255844.html", fillcolor="#f2f2f2"];
+  "d3b" [label="Arbeiten Sie dort seit\nmindestens 3 Monaten?", URL="docs/AustrianLawLean/AVRAG/Pflegekarenz14c.html#AustrianLawLean.AVRAG.Pflegekarenz14c.vereinbarungMoeglich", tooltip="Arbeiten Sie dort seit mindestens 3 Monaten?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40255844/NOR40255844.html", fillcolor="#f2f2f2"];
+  "b-ja" [label="Anspruch auf 2 Wochen,\nweitere 2 ohne Einigung.\nBis 3 Monate nur mit\nschriftlicher\nVereinbarung. Karenz\noder Teilzeit, nicht\nbeides; ob die 2 Wochen\nschon zählen, ist offen.", URL="docs/AustrianLawLean/AVRAG/Pflegekarenz14c.html#AustrianLawLean.AVRAG.Pflegekarenz14c.rechtsanspruch", tooltip="Anspruch auf 2 Wochen, weitere 2 ohne Einigung. Bis 3 Monate nur mit schriftlicher Vereinbarung. Karenz oder Teilzeit, nicht beides; ob die 2 Wochen schon zählen, ist offen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40255844/NOR40255844.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-unk" [label="Offen: Unter 3 Monaten\nist der 2-Wochen-\nAnspruch unklar. Vorher\nschriftlich vereinbaren.", URL="docs/AustrianLawLean/AVRAG/Pflegekarenz14c.html#AustrianLawLean.AVRAG.Pflegekarenz14c.rechtsanspruch", tooltip="Offen: Unter 3 Monaten ist der 2-Wochen- Anspruch unklar. Vorher schriftlich vereinbaren.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40255844/NOR40255844.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-ver" [label="Nur mit schriftlicher\nVereinbarung, 1 bis 3\nMonate. Anspruch erst\nab 6 Beschäftigten.\nKarenz oder Teilzeit,\nnicht nacheinander.", URL="docs/AustrianLawLean/AVRAG/Pflegekarenz14c.html#AustrianLawLean.AVRAG.Pflegekarenz14c.vereinbarungMoeglich", tooltip="Nur mit schriftlicher Vereinbarung, 1 bis 3 Monate. Anspruch erst ab 6 Beschäftigten. Karenz oder Teilzeit, nicht nacheinander.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40255844/NOR40255844.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-kurz" [label="Offen: Noch keine\nVereinbarung (3 Monate).\nSaisonbetrieb: eigene\nRegel. Kammer fragen.", URL="docs/AustrianLawLean/AVRAG/Pflegekarenz14c.html#AustrianLawLean.AVRAG.Pflegekarenz14c.vereinbarungMoeglich", tooltip="Offen: Noch keine Vereinbarung (3 Monate). Saisonbetrieb: eigene Regel. Kammer fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40255844/NOR40255844.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-gross" [label="Offen: Betriebsgröße\nklären (Betriebsrat,\nKammer). Mehr als 5:\nAnspruch auf 2 Wochen,\nsonst nur vereinbaren.", URL="docs/AustrianLawLean/AVRAG/Pflegekarenz14c.html#AustrianLawLean.AVRAG.Pflegekarenz14c.rechtsanspruch", tooltip="Offen: Betriebsgröße klären (Betriebsrat, Kammer). Mehr als 5: Anspruch auf 2 Wochen, sonst nur vereinbaren.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40255844/NOR40255844.html", fillcolor="#d0d0d0", peripheries=2];
+  "gross" -> "d3a" [label="ja"];
+  "d3a" -> "b-ja" [label="ja, sicher"];
+  "d3a" -> "b-unk" [label="nein oder\nweiß nicht"];
+  "gross" -> "d3b" [label="nein"];
+  "d3b" -> "b-ver" [label="ja, sicher"];
+  "d3b" -> "b-kurz" [label="nein oder\nweiß nicht"];
+  "gross" -> "b-gross" [label="unklar"];
+}

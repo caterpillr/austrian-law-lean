@@ -1,0 +1,18 @@
+digraph "Festgehalten: Welches Gesetz gilt?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Festgehalten: Welches Gesetz gilt?"; labelloc=t; fontname="Helvetica";
+  "psy" [label="Psychiatrie, auch für\nKinder und Jugendliche?", URL="docs/AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.html#AustrianLawLean.HeimAufG.Freiheitsbeschraenkung.geltung", tooltip="Psychiatrie, auch für Kinder und Jugendliche?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40192834/NOR40192834.html", fillcolor="#dbe9f7"];
+  "heim" [label="Alten-, Pflege- oder\nBehindertenheim, oder\nEinrichtung für 3 oder mehr\npsychisch kranke oder geistig\nbehinderte Menschen?", URL="docs/AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.html#AustrianLawLean.HeimAufG.Freiheitsbeschraenkung.geltung", tooltip="Alten-, Pflege- oder Behindertenheim, oder Einrichtung für 3 oder mehr psychisch kranke oder geistig behinderte Menschen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40192834/NOR40192834.html", fillcolor="#f2f2f2"];
+  "spital" [label="Spital, und die Person\nbraucht wegen Demenz,\nBehinderung o. Ä.\nständig Pflege?", URL="docs/AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.html#AustrianLawLean.HeimAufG.Freiheitsbeschraenkung.geltung", tooltip="Spital, und die Person braucht wegen Demenz, Behinderung o. Ä. ständig Pflege?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40192834/NOR40192834.html", fillcolor="#f2f2f2"];
+  "o-ubg" [label="Unterbringungsgesetz.\nVerlangen Sie die\nPatientenanwaltschaft.\nWeiter mit Bild 3.", URL="docs/AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.html#AustrianLawLean.HeimAufG.Freiheitsbeschraenkung.geltung", tooltip="Unterbringungsgesetz. Verlangen Sie die Patientenanwaltschaft. Weiter mit Bild 3.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40192834/NOR40192834.html", fillcolor="#d0d0d0", peripheries=2];
+  "o-heim" [label="Heimaufenthaltsgesetz.\nRufen Sie die Bewohner-\nvertretung an.\nWeiter mit Bild 2.", URL="docs/AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.html#AustrianLawLean.HeimAufG.Freiheitsbeschraenkung.geltung", tooltip="Heimaufenthaltsgesetz. Rufen Sie die Bewohner- vertretung an. Weiter mit Bild 2.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40192834/NOR40192834.html", fillcolor="#d0d0d0", peripheries=2];
+  "o-anders" [label="Offen: Andere Regeln.\nFragen Sie dort, worauf\nman sich stützt, und\nholen Sie Rat.", URL="docs/AustrianLawLean/HeimAufG/Freiheitsbeschraenkung.html#AustrianLawLean.HeimAufG.Freiheitsbeschraenkung.geltung", tooltip="Offen: Andere Regeln. Fragen Sie dort, worauf man sich stützt, und holen Sie Rat.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40192834/NOR40192834.html", fillcolor="#d0d0d0", peripheries=2];
+  "psy" -> "o-ubg" [label="ja, sicher"];
+  "psy" -> "heim" [label="nein oder\nweiß nicht"];
+  "heim" -> "o-heim" [label="ja, sicher"];
+  "heim" -> "spital" [label="nein oder\nweiß nicht"];
+  "spital" -> "o-heim" [label="ja, sicher"];
+  "spital" -> "o-anders" [label="nein oder\nweiß nicht"];
+}

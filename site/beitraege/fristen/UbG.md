@@ -1,0 +1,3 @@
+## Gericht
+| Jemand ist in der Psychiatrie untergebracht: Rekurs gegen den Beschluss, der das erlaubt (Person oder Vertretung) | 14 Tage | Zustellung | nächster Werktag, der 24.12. zählt | Der Beschluss bleibt; eine neue Prüfung kann man trotzdem beantragen | [§ 28 UbG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245864/NOR40245864.html) · [Modell](AustrianLawLean/UbG/Kontrolle.lean) |
+| Unterbringung in der Psychiatrie nachträglich vom Gericht prüfen lassen (Person oder Vertretung) | 3 Jahre | Ende der Unterbringung | hier nicht geprüft, früher handeln | Das Gericht prüft nicht mehr | [§ 38a UbG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245877/NOR40245877.html) · [Modell](AustrianLawLean/UbG/Ueberpruefung.lean) |

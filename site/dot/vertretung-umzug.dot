@@ -1,0 +1,34 @@
+digraph "Umzug ins Heim oder anderswo: Wer entscheidet?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Umzug ins Heim oder anderswo: Wer entscheidet?"; labelloc=t; fontname="Helvetica";
+  "unf" [label="Steht fest, dass die Person über\nden Umzug nicht selbst\nentscheiden kann?", URL="docs/AustrianLawLean/ABGB/ErwachsenenschutzBehandlung.html#AustrianLawLean.ABGB.ErwachsenenschutzBehandlung.wohnort", tooltip="Steht fest, dass die Person über den Umzug nicht selbst entscheiden kann?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193063/NOR40193063.html", fillcolor="#dbe9f7"];
+  "noetig" [label="Ist die Vertretung dafür\nzuständig und der Umzug\nzum Wohl nötig?", URL="docs/AustrianLawLean/ABGB/ErwachsenenschutzBehandlung.html#AustrianLawLean.ABGB.ErwachsenenschutzBehandlung.wohnort", tooltip="Ist die Vertretung dafür zuständig und der Umzug zum Wohl nötig?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193063/NOR40193063.html", fillcolor="#f2f2f2"];
+  "lehnt" [label="Zeigt die Person, dass sie\nnicht umziehen will?", URL="docs/AustrianLawLean/ABGB/ErwachsenenschutzBehandlung.html#AustrianLawLean.ABGB.ErwachsenenschutzBehandlung.wohnort", tooltip="Zeigt die Person, dass sie nicht umziehen will?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193056/NOR40193056.html", fillcolor="#f2f2f2"];
+  "kurz" [label="Nur vorübergehend? Oder\nVorsorgevollmacht und\nnicht ins Ausland?", URL="docs/AustrianLawLean/ABGB/ErwachsenenschutzBehandlung.html#AustrianLawLean.ABGB.ErwachsenenschutzBehandlung.wohnort", tooltip="Nur vorübergehend? Oder Vorsorgevollmacht und nicht ins Ausland?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193063/NOR40193063.html", fillcolor="#f2f2f2"];
+  "gen" [label="Hat das Gericht den Umzug\nschon genehmigt?", URL="docs/AustrianLawLean/ABGB/ErwachsenenschutzBehandlung.html#AustrianLawLean.ABGB.ErwachsenenschutzBehandlung.wohnort", tooltip="Hat das Gericht den Umzug schon genehmigt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193063/NOR40193063.html", fillcolor="#f2f2f2"];
+  "rueck" [label="Kann die Person zurück\n(Wohnung bleibt)?", URL="docs/AustrianLawLean/ABGB/ErwachsenenschutzBehandlung.html#AustrianLawLean.ABGB.ErwachsenenschutzBehandlung.wohnort", tooltip="Kann die Person zurück (Wohnung bleibt)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193063/NOR40193063.html", fillcolor="#f2f2f2"];
+  "gef" [label="Steht fest, dass ihr Wohl sonst\nerheblich gefährdet wäre?", URL="docs/AustrianLawLean/ABGB/ErwachsenenschutzBehandlung.html#AustrianLawLean.ABGB.ErwachsenenschutzBehandlung.wohnort", tooltip="Steht fest, dass ihr Wohl sonst erheblich gefährdet wäre?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193056/NOR40193056.html", fillcolor="#f2f2f2"];
+  "u-vert" [label="Vertretung darf\nentscheiden. Person\nvorher anhören.", URL="docs/AustrianLawLean/ABGB/ErwachsenenschutzBehandlung.html#AustrianLawLean.ABGB.ErwachsenenschutzBehandlung.wohnort", tooltip="Vertretung darf entscheiden. Person vorher anhören.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193063/NOR40193063.html", fillcolor="#d0d0d0", peripheries=2];
+  "u-ger" [label="Vertretung darf\nentscheiden.", URL="docs/AustrianLawLean/ABGB/ErwachsenenschutzBehandlung.html#AustrianLawLean.ABGB.ErwachsenenschutzBehandlung.wohnort", tooltip="Vertretung darf entscheiden.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193063/NOR40193063.html", fillcolor="#d0d0d0", peripheries=2];
+  "u-vorl" [label="Vorläufig möglich.\nGenehmigung beim\nGericht holen.", URL="docs/AustrianLawLean/ABGB/ErwachsenenschutzBehandlung.html#AustrianLawLean.ABGB.ErwachsenenschutzBehandlung.wohnort", tooltip="Vorläufig möglich. Genehmigung beim Gericht holen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193063/NOR40193063.html", fillcolor="#d0d0d0", peripheries=2];
+  "u-warten" [label="Offen: Erst auf die\nGenehmigung warten.", URL="docs/AustrianLawLean/ABGB/ErwachsenenschutzBehandlung.html#AustrianLawLean.ABGB.ErwachsenenschutzBehandlung.wohnort", tooltip="Offen: Erst auf die Genehmigung warten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193063/NOR40193063.html", fillcolor="#d0d0d0", peripheries=2];
+  "u-nein" [label="Offen: Gegen ihren Willen\ndarf die Vertretung das nicht,\nsolange nicht feststeht, dass ihr\nWohl sonst erheblich gefährdet\nist. Rat: Erwachsenenschutz-\nverein.", URL="docs/AustrianLawLean/ABGB/ErwachsenenschutzBehandlung.html#AustrianLawLean.ABGB.ErwachsenenschutzBehandlung.wohnort", tooltip="Offen: Gegen ihren Willen darf die Vertretung das nicht, solange nicht feststeht, dass ihr Wohl sonst erheblich gefährdet ist. Rat: Erwachsenenschutz- verein.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193056/NOR40193056.html", fillcolor="#d0d0d0", peripheries=2];
+  "u-nicht" [label="Offen: Sie darf das\nnicht entscheiden.\nUnklar? Vorher beim\nGericht fragen.", URL="docs/AustrianLawLean/ABGB/ErwachsenenschutzBehandlung.html#AustrianLawLean.ABGB.ErwachsenenschutzBehandlung.wohnort", tooltip="Offen: Sie darf das nicht entscheiden. Unklar? Vorher beim Gericht fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193063/NOR40193063.html", fillcolor="#d0d0d0", peripheries=2];
+  "u-selbst" [label="Die Person entscheidet\nselbst, wo sie wohnt.", URL="docs/AustrianLawLean/ABGB/ErwachsenenschutzBehandlung.html#AustrianLawLean.ABGB.ErwachsenenschutzBehandlung.wohnort", tooltip="Die Person entscheidet selbst, wo sie wohnt.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193063/NOR40193063.html", fillcolor="#d0d0d0", peripheries=2];
+  "unf" -> "noetig" [label="ja, sicher"];
+  "noetig" -> "lehnt" [label="ja, sicher"];
+  "lehnt" -> "kurz" [label="sicher nein"];
+  "kurz" -> "u-vert" [label="ja, sicher"];
+  "kurz" -> "gen" [label="nein oder\nweiß nicht"];
+  "gen" -> "u-ger" [label="ja, sicher"];
+  "gen" -> "rueck" [label="nein oder\nweiß nicht"];
+  "rueck" -> "u-vorl" [label="ja, sicher"];
+  "rueck" -> "u-warten" [label="nein oder\nweiß nicht"];
+  "lehnt" -> "gef" [label="ja oder\nweiß nicht"];
+  "gef" -> "kurz" [label="ja, sicher"];
+  "gef" -> "u-nein" [label="nein oder\nweiß nicht"];
+  "noetig" -> "u-nicht" [label="nein oder\nweiß nicht"];
+  "unf" -> "u-selbst" [label="nein oder\nweiß nicht"];
+}

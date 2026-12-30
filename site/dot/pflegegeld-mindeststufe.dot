@@ -1,0 +1,24 @@
+digraph "Pflegegeld: Gibt es eine Mindeststufe?\nNicht sicher? Antrag stellen und alles schildern." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Pflegegeld: Gibt es eine Mindeststufe?\nNicht sicher? Antrag stellen und alles schildern."; labelloc=t; fontname="Helvetica";
+  "taub" [label="Blind und so stark hörbehindert,\ndass Verständigung durch Hören\nnicht geht (ab 3 Jahren)?", URL="docs/AustrianLawLean/BPGG/Einstufung.html#AustrianLawLean.BPGG.Einstufung.mindestAus", tooltip="Blind und so stark hörbehindert, dass Verständigung durch Hören nicht geht (ab 3 Jahren)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40019285/NOR40019285.html", fillcolor="#dbe9f7"];
+  "arme" [label="Ab 14 überwiegend (auch in der\nWohnung) auf den Rollstuhl angewiesen\n(Querschnitt, beide Beine amputiert,\nMS, erbliche Muskeldystrophie oder\nCerebralparese) und Arme deutlich eingeschränkt?", URL="docs/AustrianLawLean/BPGG/Einstufung.html#AustrianLawLean.BPGG.Einstufung.mindestAus", tooltip="Ab 14 überwiegend (auch in der Wohnung) auf den Rollstuhl angewiesen (Querschnitt, beide Beine amputiert, MS, erbliche Muskeldystrophie oder Cerebralparese) und Arme deutlich eingeschränkt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40019285/NOR40019285.html", fillcolor="#f2f2f2"];
+  "inko" [label="Rollstuhl wie oben mit Harn- oder\nStuhlinkontinenz, oder laut\nAugenarzt blind (ab 3 Jahren)?", URL="docs/AustrianLawLean/BPGG/Einstufung.html#AustrianLawLean.BPGG.Einstufung.mindestAus", tooltip="Rollstuhl wie oben mit Harn- oder Stuhlinkontinenz, oder laut Augenarzt blind (ab 3 Jahren)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40019285/NOR40019285.html", fillcolor="#f2f2f2"];
+  "roll" [label="Rollstuhl wie oben, oder\nlaut Augenarzt hochgradig\nsehbehindert (ab 3 Jahren)?", URL="docs/AustrianLawLean/BPGG/Einstufung.html#AustrianLawLean.BPGG.Einstufung.mindestAus", tooltip="Rollstuhl wie oben, oder laut Augenarzt hochgradig sehbehindert (ab 3 Jahren)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40019285/NOR40019285.html", fillcolor="#f2f2f2"];
+  "m-5" [label="Mindestens Stufe 5\n2026: 1 206,90 €\n2027: 1 247,90 €\nMehr Stunden können\nhöher führen.", URL="docs/AustrianLawLean/BPGG/Einstufung.html#AustrianLawLean.BPGG.Einstufung.mindestAus", tooltip="Mindestens Stufe 5 2026: 1 206,90 € 2027: 1 247,90 € Mehr Stunden können höher führen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40019285/NOR40019285.html", fillcolor="#d0d0d0", peripheries=2];
+  "m-4" [label="Mindestens Stufe 4\n2026: 888,50 €\n2027: 918,70 €\nMehr Stunden können\nhöher führen.", URL="docs/AustrianLawLean/BPGG/Einstufung.html#AustrianLawLean.BPGG.Einstufung.mindestAus", tooltip="Mindestens Stufe 4 2026: 888,50 € 2027: 918,70 € Mehr Stunden können höher führen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40019285/NOR40019285.html", fillcolor="#d0d0d0", peripheries=2];
+  "m-3" [label="Mindestens Stufe 3\n2026: 592,60 €\n2027: 612,70 €\nMehr Stunden können\nhöher führen.", URL="docs/AustrianLawLean/BPGG/Einstufung.html#AustrianLawLean.BPGG.Einstufung.mindestAus", tooltip="Mindestens Stufe 3 2026: 592,60 € 2027: 612,70 € Mehr Stunden können höher führen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40019285/NOR40019285.html", fillcolor="#d0d0d0", peripheries=2];
+  "m-0" [label="Keine Mindeststufe.\nEs zählen die Stunden (Bild 1).", URL="docs/AustrianLawLean/BPGG/Einstufung.html#AustrianLawLean.BPGG.Einstufung.mindestAus", tooltip="Keine Mindeststufe. Es zählen die Stunden (Bild 1).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40019285/NOR40019285.html", fillcolor="#d0d0d0", peripheries=2];
+  "m-off" [label="Offen: Befunde (Augenarzt, Neurologie)\nmitbringen und alles schildern. Antrag\nstellen; die Stunden zählen zusätzlich.", URL="docs/AustrianLawLean/BPGG/Einstufung.html#AustrianLawLean.BPGG.Einstufung.mindestAus", tooltip="Offen: Befunde (Augenarzt, Neurologie) mitbringen und alles schildern. Antrag stellen; die Stunden zählen zusätzlich.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40019285/NOR40019285.html", fillcolor="#d0d0d0", peripheries=2];
+  "taub" -> "m-5" [label="ja"];
+  "taub" -> "arme" [label="nein"];
+  "arme" -> "m-5" [label="ja"];
+  "arme" -> "inko" [label="nein"];
+  "inko" -> "m-4" [label="ja"];
+  "inko" -> "roll" [label="nein"];
+  "roll" -> "m-3" [label="ja"];
+  "roll" -> "m-0" [label="nein"];
+  "taub" -> "m-off" [label="unklar"];
+}

@@ -1,0 +1,23 @@
+digraph "Pflegegeld: Mehr als 180 Stunden im Monat" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Pflegegeld: Mehr als 180 Stunden im Monat"; labelloc=t; fontname="Helvetica";
+  "s7" [label="Kann die Person Arme und Beine\nnicht mehr gezielt bewegen\n(oder ähnlich schwer)?", URL="docs/AustrianLawLean/BPGG/Pflegegeld.html#AustrianLawLean.BPGG.Pflegegeld.stufe", tooltip="Kann die Person Arme und Beine nicht mehr gezielt bewegen (oder ähnlich schwer)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168007/NOR40168007.html", fillcolor="#dbe9f7"];
+  "s6" [label="Braucht sie Tag und Nacht sofort\nHilfe ohne Plan, oder wegen Gefahr\nimmer jemanden bei sich?", URL="docs/AustrianLawLean/BPGG/Pflegegeld.html#AustrianLawLean.BPGG.Pflegegeld.stufe", tooltip="Braucht sie Tag und Nacht sofort Hilfe ohne Plan, oder wegen Gefahr immer jemanden bei sich?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168007/NOR40168007.html", fillcolor="#f2f2f2"];
+  "s5" [label="Außergewöhnlicher Aufwand?\n(jemand immer auf Abruf, Nachschau\nauch nachts, oder über 5 Einsätze,\ndavon einer nachts)", URL="docs/AustrianLawLean/BPGG/Pflegegeld.html#AustrianLawLean.BPGG.Pflegegeld.stufe", tooltip="Außergewöhnlicher Aufwand? (jemand immer auf Abruf, Nachschau auch nachts, oder über 5 Einsätze, davon einer nachts)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168007/NOR40168007.html", fillcolor="#f2f2f2"];
+  "s-7" [label="Stufe 7\n2026: 2 214,80 €\n2027: 2 290,10 €", URL="docs/AustrianLawLean/BPGG/Pflegegeld.html#AustrianLawLean.BPGG.Pflegegeld.stufe", tooltip="Stufe 7 2026: 2 214,80 € 2027: 2 290,10 €", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168007/NOR40168007.html", fillcolor="#d0d0d0", peripheries=2];
+  "s-6" [label="Stufe 6\n2026: 1 685,40 €\n2027: 1 742,70 €", URL="docs/AustrianLawLean/BPGG/Pflegegeld.html#AustrianLawLean.BPGG.Pflegegeld.stufe", tooltip="Stufe 6 2026: 1 685,40 € 2027: 1 742,70 €", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168007/NOR40168007.html", fillcolor="#d0d0d0", peripheries=2];
+  "s-5" [label="Stufe 5\n2026: 1 206,90 €\n2027: 1 247,90 €", URL="docs/AustrianLawLean/BPGG/Pflegegeld.html#AustrianLawLean.BPGG.Pflegegeld.stufe", tooltip="Stufe 5 2026: 1 206,90 € 2027: 1 247,90 €", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168007/NOR40168007.html", fillcolor="#d0d0d0", peripheries=2];
+  "s-4" [label="Stufe 4\n2026: 888,50 €\n2027: 918,70 €", URL="docs/AustrianLawLean/BPGG/Pflegegeld.html#AustrianLawLean.BPGG.Pflegegeld.stufe", tooltip="Stufe 4 2026: 888,50 € 2027: 918,70 €", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168007/NOR40168007.html", fillcolor="#d0d0d0", peripheries=2];
+  "s-m4" [label="Offen: mindestens\nStufe 4. Ob mehr:\nalles schildern,\nauch die Nächte.", URL="docs/AustrianLawLean/BPGG/Pflegegeld.html#AustrianLawLean.BPGG.Pflegegeld.stufe", tooltip="Offen: mindestens Stufe 4. Ob mehr: alles schildern, auch die Nächte.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168007/NOR40168007.html", fillcolor="#d0d0d0", peripheries=2];
+  "s7" -> "s-7" [label="ja"];
+  "s7" -> "s6" [label="nein"];
+  "s6" -> "s-6" [label="ja"];
+  "s6" -> "s5" [label="nein"];
+  "s5" -> "s-5" [label="ja"];
+  "s5" -> "s-4" [label="nein"];
+  "s5" -> "s-m4" [label="unklar"];
+  "s6" -> "s-m4" [label="unklar"];
+  "s7" -> "s-m4" [label="unklar"];
+}

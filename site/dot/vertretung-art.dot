@@ -1,0 +1,24 @@
+digraph "Erwachsenenvertretung: welche Art?\nUnklar? Beim Erwachsenenschutzverein klären." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Erwachsenenvertretung: welche Art?\nUnklar? Beim Erwachsenenschutzverein klären."; labelloc=t; fontname="Helvetica";
+  "waehlen" [label="Versteht die Person in Grundzügen,\nwas eine Vollmacht ist, und will sie\njemanden als Vertretung wählen?", URL="docs/AustrianLawLean/ABGB/Erwachsenenschutz.html#AustrianLawLean.ABGB.Erwachsenenschutz.welcheArt", tooltip="Versteht die Person in Grundzügen, was eine Vollmacht ist, und will sie jemanden als Vertretung wählen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193070/NOR40193070.html", fillcolor="#dbe9f7"];
+  "nahe" [label="Gibt es eine nahestehende\nPerson, die sie wählen will?", URL="docs/AustrianLawLean/ABGB/Erwachsenenschutz.html#AustrianLawLean.ABGB.Erwachsenenschutz.welcheArt", tooltip="Gibt es eine nahestehende Person, die sie wählen will?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193070/NOR40193070.html", fillcolor="#f2f2f2"];
+  "angeh" [label="Gibt es Eltern, Großeltern,\nerwachsene Kinder oder Enkel,\nGeschwister, Nichten, Neffen,\nEhe- oder eingetragene Partner,\nPartner (3 Jahre im Haushalt)\noder Genannte?", URL="docs/AustrianLawLean/ABGB/Erwachsenenschutz.html#AustrianLawLean.ABGB.Erwachsenenschutz.welcheArt", tooltip="Gibt es Eltern, Großeltern, erwachsene Kinder oder Enkel, Geschwister, Nichten, Neffen, Ehe- oder eingetragene Partner, Partner (3 Jahre im Haushalt) oder Genannte?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193023/NOR40193023.html", fillcolor="#f2f2f2"];
+  "wider" [label="Ist ein Widerspruch der Person\nim Verzeichnis eingetragen?", URL="docs/AustrianLawLean/ABGB/Erwachsenenschutz.html#AustrianLawLean.ABGB.Erwachsenenschutz.welcheArt", tooltip="Ist ein Widerspruch der Person im Verzeichnis eingetragen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193023/NOR40193023.html", fillcolor="#f2f2f2"];
+  "w-gew" [label="Gewählte Erwachsenen-\nvertretung: Vereinbarung\nschriftlich vor Notar,\nRechtsanwalt oder Schutz-\nverein, dann Eintragung.", URL="docs/AustrianLawLean/ABGB/Erwachsenenschutz.html#AustrianLawLean.ABGB.Erwachsenenschutz.welcheArt", tooltip="Gewählte Erwachsenen- vertretung: Vereinbarung schriftlich vor Notar, Rechtsanwalt oder Schutz- verein, dann Eintragung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193070/NOR40193070.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-kw" [label="Offen: Niemand zum\nWählen. Mit dem Schutz-\nverein beraten; sonst beim\nBezirksgericht anregen.", URL="docs/AustrianLawLean/ABGB/Erwachsenenschutz.html#AustrianLawLean.ABGB.Erwachsenenschutz.welcheArt", tooltip="Offen: Niemand zum Wählen. Mit dem Schutz- verein beraten; sonst beim Bezirksgericht anregen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193070/NOR40193070.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-ger" [label="Gerichtliche Erwachsenen-\nvertretung: beim Bezirks-\ngericht am Wohnort der\nPerson anregen.\nSie selbst kann beantragen.", URL="docs/AustrianLawLean/ABGB/Erwachsenenschutz.html#AustrianLawLean.ABGB.Erwachsenenschutz.welcheArt", tooltip="Gerichtliche Erwachsenen- vertretung: beim Bezirks- gericht am Wohnort der Person anregen. Sie selbst kann beantragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193026/NOR40193026.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-ges" [label="Gesetzliche Erwachsenen-\nvertretung: Angehörige\nlassen sie eintragen\n(Notar, Anwalt, Verein).\nEndet nach 3 Jahren,\nwenn nicht neu eingetragen.", URL="docs/AustrianLawLean/ABGB/Erwachsenenschutz.html#AustrianLawLean.ABGB.Erwachsenenschutz.welcheArt", tooltip="Gesetzliche Erwachsenen- vertretung: Angehörige lassen sie eintragen (Notar, Anwalt, Verein). Endet nach 3 Jahren, wenn nicht neu eingetragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193023/NOR40193023.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-unkl" [label="Offen: Schutzverein,\nNotar oder Anwalt\nfragen. Eilt es:\nbeim Bezirks-\ngericht anregen.", URL="docs/AustrianLawLean/ABGB/Erwachsenenschutz.html#AustrianLawLean.ABGB.Erwachsenenschutz.welcheArt", tooltip="Offen: Schutzverein, Notar oder Anwalt fragen. Eilt es: beim Bezirks- gericht anregen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193026/NOR40193026.html", fillcolor="#d0d0d0", peripheries=2];
+  "waehlen" -> "nahe" [label="ja"];
+  "nahe" -> "w-gew" [label="ja"];
+  "nahe" -> "w-kw" [label="nein"];
+  "waehlen" -> "angeh" [label="nein"];
+  "angeh" -> "wider" [label="ja"];
+  "wider" -> "w-ger" [label="ja"];
+  "wider" -> "w-ges" [label="nein"];
+  "angeh" -> "w-ger" [label="nein"];
+  "waehlen" -> "w-unkl" [label="unklar"];
+}

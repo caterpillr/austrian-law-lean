@@ -1,0 +1,19 @@
+digraph "Pflegekarenz: Für wen geht das?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Pflegekarenz: Für wen geht das?"; labelloc=t; fontname="Helvetica";
+  "nah" [label="Wer ist die Person?\nJa: Partner, Eltern,\nGroßeltern, Kind, Enkel,\nPflegekind, Kind des\nPartners im Haushalt.\nUnklar: Geschwister,\nSchwiegerleute o. Ä.", URL="docs/AustrianLawLean/AVRAG/Pflegekarenz14c.html#AustrianLawLean.AVRAG.Pflegekarenz14c.vereinbarungMoeglich", tooltip="Wer ist die Person? Ja: Partner, Eltern, Großeltern, Kind, Enkel, Pflegekind, Kind des Partners im Haushalt. Unklar: Geschwister, Schwiegerleute o. Ä.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40255844/NOR40255844.html", fillcolor="#dbe9f7"];
+  "stufe" [label="Pflegegeld Stufe 3+\nbeim Antritt? Bei Demenz\noder unter 18: Stufe 1.", URL="docs/AustrianLawLean/AVRAG/Pflegekarenz14c.html#AustrianLawLean.AVRAG.Pflegekarenz14c.vereinbarungMoeglich", tooltip="Pflegegeld Stufe 3+ beim Antritt? Bei Demenz oder unter 18: Stufe 1.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40255844/NOR40255844.html", fillcolor="#f2f2f2"];
+  "k-weiter" [label="Die Person passt.\nWeiter mit Bild 3.", URL="docs/AustrianLawLean/AVRAG/Pflegekarenz14c.html#AustrianLawLean.AVRAG.Pflegekarenz14c.vereinbarungMoeglich", tooltip="Die Person passt. Weiter mit Bild 3.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40255844/NOR40255844.html", fillcolor="#f2f2f2"];
+  "k-nied" [label="Offen: Dafür keine\nPflegekarenz. Höheres\nPflegegeld prüfen oder\nunbezahlten Urlaub.", URL="docs/AustrianLawLean/AVRAG/Pflegekarenz14c.html#AustrianLawLean.AVRAG.Pflegekarenz14c.vereinbarungMoeglich", tooltip="Offen: Dafür keine Pflegekarenz. Höheres Pflegegeld prüfen oder unbezahlten Urlaub.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40255844/NOR40255844.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-pg" [label="Offen: Erst Pflegegeld\nklären. Früh beantragen:\nEs gebührt erst ab dem\nMonat nach dem Antrag.", URL="docs/AustrianLawLean/AVRAG/Pflegekarenz14c.html#AustrianLawLean.AVRAG.Pflegekarenz14c.vereinbarungMoeglich", tooltip="Offen: Erst Pflegegeld klären. Früh beantragen: Es gebührt erst ab dem Monat nach dem Antrag.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40255844/NOR40255844.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-kein" [label="Offen: Keine gesetzliche\nPflegekarenz. Fragen Sie\nnach unbezahltem Urlaub.", URL="docs/AustrianLawLean/AVRAG/Pflegekarenz14c.html#AustrianLawLean.AVRAG.Pflegekarenz14c.vereinbarungMoeglich", tooltip="Offen: Keine gesetzliche Pflegekarenz. Fragen Sie nach unbezahltem Urlaub.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40255844/NOR40255844.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-weit" [label="Offen: Nicht sicher, ob\nsie zählen. Vor dem\nFernbleiben schriftlich\nvereinbaren, Kammer\nfragen.", URL="docs/AustrianLawLean/AVRAG/Pflegekarenz14c.html#AustrianLawLean.AVRAG.Pflegekarenz14c.vereinbarungMoeglich", tooltip="Offen: Nicht sicher, ob sie zählen. Vor dem Fernbleiben schriftlich vereinbaren, Kammer fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40255844/NOR40255844.html", fillcolor="#d0d0d0", peripheries=2];
+  "nah" -> "stufe" [label="ja"];
+  "stufe" -> "k-weiter" [label="ja"];
+  "stufe" -> "k-nied" [label="nein"];
+  "stufe" -> "k-pg" [label="unklar"];
+  "nah" -> "k-kein" [label="nein"];
+  "nah" -> "k-weit" [label="unklar"];
+}

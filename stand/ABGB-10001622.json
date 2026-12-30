@@ -13113,6 +13113,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/ABGB/ErwachsenenschutzBehandlung.lean",
         "AustrianLawLean/ABGB/ErwachsenenvertreterPflichten.lean",
         "AustrianLawLean/PsychThG/Entbindung.lean"
       ]

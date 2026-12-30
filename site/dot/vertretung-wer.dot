@@ -1,0 +1,25 @@
+digraph "Wer darf für die Person handeln?\nUnklar? Beim Erwachsenenschutzverein klären." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Wer darf für die Person handeln?\nUnklar? Beim Erwachsenenschutzverein klären."; labelloc=t; fontname="Helvetica";
+  "bedarf" [label="Kann die Person diese Sache wegen\nKrankheit oder Beeinträchtigung\nnicht ohne Nachteil selbst regeln?", URL="docs/AustrianLawLean/ABGB/Erwachsenenschutz.html#AustrianLawLean.ABGB.Erwachsenenschutz.welcheArt", tooltip="Kann die Person diese Sache wegen Krankheit oder Beeinträchtigung nicht ohne Nachteil selbst regeln?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193026/NOR40193026.html", fillcolor="#dbe9f7"];
+  "vertreten" [label="Ist schon eine Vertretung im\nVerzeichnis eingetragen oder\nvom Gericht bestellt?", URL="docs/AustrianLawLean/ABGB/Erwachsenenschutz.html#AustrianLawLean.ABGB.Erwachsenenschutz.entstanden", tooltip="Ist schon eine Vertretung im Verzeichnis eingetragen oder vom Gericht bestellt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193051/NOR40193051.html", fillcolor="#f2f2f2"];
+  "vv" [label="Hat die Person dafür eine\nVorsorgevollmacht errichtet?", URL="docs/AustrianLawLean/ABGB/Erwachsenenschutz.html#AustrianLawLean.ABGB.Erwachsenenschutz.Form.erfuellt", tooltip="Hat die Person dafür eine Vorsorgevollmacht errichtet?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193066/NOR40193066.html", fillcolor="#f2f2f2"];
+  "errichten" [label="Kann und will sie noch selbst\neine Vorsorgevollmacht errichten?", URL="docs/AustrianLawLean/ABGB/Erwachsenenschutz.html#AustrianLawLean.ABGB.Erwachsenenschutz.Form.erfuellt", tooltip="Kann und will sie noch selbst eine Vorsorgevollmacht errichten?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193068/NOR40193068.html", fillcolor="#f2f2f2"];
+  "w-vertr" [label="Sie handelt, aber\nnur in ihrem\nBereich. Anderes\nweiter klären.", URL="docs/AustrianLawLean/ABGB/Erwachsenenschutz.html#AustrianLawLean.ABGB.Erwachsenenschutz.entstanden", tooltip="Sie handelt, aber nur in ihrem Bereich. Anderes weiter klären.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193051/NOR40193051.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-reg" [label="Wirkt erst, wenn der\nVorsorgefall einge-\ntragen ist: Notar,\nAnwalt oder Verein.", URL="docs/AustrianLawLean/ABGB/Erwachsenenschutz.html#AustrianLawLean.ABGB.Erwachsenenschutz.entstanden", tooltip="Wirkt erst, wenn der Vorsorgefall einge- tragen ist: Notar, Anwalt oder Verein.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193051/NOR40193051.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-vors" [label="Vorsorgevollmacht:\nselbst, schriftlich\nvor Notar, Anwalt\noder Verein.\nNicht warten.", URL="docs/AustrianLawLean/ABGB/Erwachsenenschutz.html#AustrianLawLean.ABGB.Erwachsenenschutz.Form.erfuellt", tooltip="Vorsorgevollmacht: selbst, schriftlich vor Notar, Anwalt oder Verein. Nicht warten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193068/NOR40193068.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-weiter" [label="Weiter mit\nBild 2", URL="docs/AustrianLawLean/ABGB/Erwachsenenschutz.html#AustrianLawLean.ABGB.Erwachsenenschutz.welcheArt", tooltip="Weiter mit Bild 2", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193070/NOR40193070.html", fillcolor="#f2f2f2"];
+  "w-selbst" [label="Person entscheidet\nselbst. Jetzt\nvorsorgen:\nVorsorgevollmacht.", URL="docs/AustrianLawLean/ABGB/Erwachsenenschutz.html#AustrianLawLean.ABGB.Erwachsenenschutz.Form.erfuellt", tooltip="Person entscheidet selbst. Jetzt vorsorgen: Vorsorgevollmacht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193068/NOR40193068.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-unkl" [label="Offen: Schutzverein,\nNotar oder Anwalt\nfragen. Eilt es:\nbeim Bezirks-\ngericht anregen.", URL="docs/AustrianLawLean/ABGB/Erwachsenenschutz.html#AustrianLawLean.ABGB.Erwachsenenschutz.welcheArt", tooltip="Offen: Schutzverein, Notar oder Anwalt fragen. Eilt es: beim Bezirks- gericht anregen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193026/NOR40193026.html", fillcolor="#d0d0d0", peripheries=2];
+  "bedarf" -> "vertreten" [label="ja"];
+  "vertreten" -> "w-vertr" [label="ja"];
+  "vertreten" -> "vv" [label="nein"];
+  "vv" -> "w-reg" [label="ja"];
+  "vv" -> "errichten" [label="nein"];
+  "errichten" -> "w-vors" [label="ja"];
+  "errichten" -> "w-weiter" [label="nein"];
+  "bedarf" -> "w-selbst" [label="nein"];
+  "bedarf" -> "w-unkl" [label="unklar"];
+}

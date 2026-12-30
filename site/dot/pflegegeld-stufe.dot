@@ -1,0 +1,33 @@
+digraph "Pflegegeld: Welche Stufe nach den Stunden?\nNicht sicher? Antrag stellen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Pflegegeld: Welche Stufe nach den Stunden?\nNicht sicher? Antrag stellen."; labelloc=t; fontname="Helvetica";
+  "dauer" [label="Steht fest, dass die Hilfe\nweniger als 6 Monate nötig ist?\n(Tod davor zählt nicht.)", URL="docs/AustrianLawLean/BPGG/Pflegegeld.html#AustrianLawLean.BPGG.Pflegegeld.stufe", tooltip="Steht fest, dass die Hilfe weniger als 6 Monate nötig ist? (Tod davor zählt nicht.)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168007/NOR40168007.html", fillcolor="#dbe9f7"];
+  "h180" [label="Mehr als 180 Stunden im Monat\n(etwa 6 am Tag, mit Zuschlag)?", URL="docs/AustrianLawLean/BPGG/Pflegegeld.html#AustrianLawLean.BPGG.Pflegegeld.stufe", tooltip="Mehr als 180 Stunden im Monat (etwa 6 am Tag, mit Zuschlag)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168007/NOR40168007.html", fillcolor="#f2f2f2"];
+  "h160" [label="Mehr als 160 Stunden?", URL="docs/AustrianLawLean/BPGG/Pflegegeld.html#AustrianLawLean.BPGG.Pflegegeld.stufe", tooltip="Mehr als 160 Stunden?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168007/NOR40168007.html", fillcolor="#f2f2f2"];
+  "h120" [label="Mehr als 120 Stunden?", URL="docs/AustrianLawLean/BPGG/Pflegegeld.html#AustrianLawLean.BPGG.Pflegegeld.stufe", tooltip="Mehr als 120 Stunden?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168007/NOR40168007.html", fillcolor="#f2f2f2"];
+  "h95" [label="Mehr als 95 Stunden?", URL="docs/AustrianLawLean/BPGG/Pflegegeld.html#AustrianLawLean.BPGG.Pflegegeld.stufe", tooltip="Mehr als 95 Stunden?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168007/NOR40168007.html", fillcolor="#f2f2f2"];
+  "h65" [label="Mehr als 65 Stunden?", URL="docs/AustrianLawLean/BPGG/Pflegegeld.html#AustrianLawLean.BPGG.Pflegegeld.stufe", tooltip="Mehr als 65 Stunden?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168007/NOR40168007.html", fillcolor="#f2f2f2"];
+  "s-kurz" [label="Offen: Dann gibt es\nwohl nichts. Nicht\nganz sicher: Antrag.", URL="docs/AustrianLawLean/BPGG/Pflegegeld.html#AustrianLawLean.BPGG.Pflegegeld.stufe", tooltip="Offen: Dann gibt es wohl nichts. Nicht ganz sicher: Antrag.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168007/NOR40168007.html", fillcolor="#d0d0d0", peripheries=2];
+  "s-ueber" [label="Weiter mit\nBild 2", URL="docs/AustrianLawLean/BPGG/Pflegegeld.html#AustrianLawLean.BPGG.Pflegegeld.stufe", tooltip="Weiter mit Bild 2", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168007/NOR40168007.html", fillcolor="#f2f2f2"];
+  "s-4" [label="Stufe 4\n2026: 888,50 €\n2027: 918,70 €", URL="docs/AustrianLawLean/BPGG/Pflegegeld.html#AustrianLawLean.BPGG.Pflegegeld.stufe", tooltip="Stufe 4 2026: 888,50 € 2027: 918,70 €", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168007/NOR40168007.html", fillcolor="#d0d0d0", peripheries=2];
+  "s-3" [label="Stufe 3\n2026: 592,60 €\n2027: 612,70 €", URL="docs/AustrianLawLean/BPGG/Pflegegeld.html#AustrianLawLean.BPGG.Pflegegeld.stufe", tooltip="Stufe 3 2026: 592,60 € 2027: 612,70 €", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168007/NOR40168007.html", fillcolor="#d0d0d0", peripheries=2];
+  "s-2" [label="Stufe 2\n2026: 380,30 €\n2027: 393,20 €", URL="docs/AustrianLawLean/BPGG/Pflegegeld.html#AustrianLawLean.BPGG.Pflegegeld.stufe", tooltip="Stufe 2 2026: 380,30 € 2027: 393,20 €", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168007/NOR40168007.html", fillcolor="#d0d0d0", peripheries=2];
+  "s-1" [label="Stufe 1\n2026: 206,20 €\n2027: 213,20 €", URL="docs/AustrianLawLean/BPGG/Pflegegeld.html#AustrianLawLean.BPGG.Pflegegeld.stufe", tooltip="Stufe 1 2026: 206,20 € 2027: 213,20 €", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168007/NOR40168007.html", fillcolor="#d0d0d0", peripheries=2];
+  "s-0" [label="Nach den Stunden keine\nStufe. Zuschlag und\nMindeststufe prüfen\n(Bilder 3 und 4).\nUnsicher? Antrag\nstellen.", URL="docs/AustrianLawLean/BPGG/Pflegegeld.html#AustrianLawLean.BPGG.Pflegegeld.stufe", tooltip="Nach den Stunden keine Stufe. Zuschlag und Mindeststufe prüfen (Bilder 3 und 4). Unsicher? Antrag stellen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168007/NOR40168007.html", fillcolor="#d0d0d0", peripheries=2];
+  "s-antrag" [label="Offen: Antrag stellen.\nBis zur Begutachtung\naufschreiben, was wann\nwie lange nötig ist.", URL="docs/AustrianLawLean/BPGG/Pflegegeld.html#AustrianLawLean.BPGG.Pflegegeld.stufe", tooltip="Offen: Antrag stellen. Bis zur Begutachtung aufschreiben, was wann wie lange nötig ist.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40168007/NOR40168007.html", fillcolor="#d0d0d0", peripheries=2];
+  "dauer" -> "s-kurz" [label="ja"];
+  "dauer" -> "h180" [label="nein oder\nweiß nicht"];
+  "h180" -> "s-ueber" [label="ja"];
+  "h180" -> "h160" [label="nein"];
+  "h160" -> "s-4" [label="ja"];
+  "h160" -> "h120" [label="nein"];
+  "h120" -> "s-3" [label="ja"];
+  "h120" -> "h95" [label="nein"];
+  "h95" -> "s-2" [label="ja"];
+  "h95" -> "h65" [label="nein"];
+  "h65" -> "s-1" [label="ja"];
+  "h65" -> "s-0" [label="nein"];
+  "h180" -> "s-antrag" [label="unklar"];
+}

@@ -1,0 +1,25 @@
+digraph "Pflegekarenzgeld beantragen" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Pflegekarenzgeld beantragen"; labelloc=t; fontname="Helvetica";
+  "vers" [label="Vor dem Beginn 3 Monate\nin diesem Job voll\nversichert?", URL="docs/AustrianLawLean/BPGG/Pflegekarenzgeld.html#AustrianLawLean.BPGG.Pflegekarenzgeld.antragsausgang", tooltip="Vor dem Beginn 3 Monate in diesem Job voll versichert?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254038/NOR40254038.html", fillcolor="#dbe9f7"];
+  "zwei" [label="Höchstens 2 Monate\nseit dem Beginn?", URL="docs/AustrianLawLean/BPGG/Pflegekarenzgeld.html#AustrianLawLean.BPGG.Pflegekarenzgeld.antragsausgang", tooltip="Höchstens 2 Monate seit dem Beginn?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254038/NOR40254038.html", fillcolor="#f2f2f2"];
+  "vorb" [label="Schon wieder zurück?", URL="docs/AustrianLawLean/BPGG/Pflegekarenzgeld.html#AustrianLawLean.BPGG.Pflegekarenzgeld.antragsausgang", tooltip="Schon wieder zurück?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254038/NOR40254038.html", fillcolor="#f2f2f2"];
+  "nur" [label="Nur die 2 oder 4 Wochen\nPflegekarenz oder -teilzeit\nohne Vereinbarung? (Nein\nbei Hospiz und Kinder-Reha.)", URL="docs/AustrianLawLean/BPGG/Pflegekarenzgeld.html#AustrianLawLean.BPGG.Pflegekarenzgeld.antragsausgang", tooltip="Nur die 2 oder 4 Wochen Pflegekarenz oder -teilzeit ohne Vereinbarung? (Nein bei Hospiz und Kinder-Reha.)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254038/NOR40254038.html", fillcolor="#f2f2f2"];
+  "vorb2" [label="Schon wieder zurück?", URL="docs/AustrianLawLean/BPGG/Pflegekarenzgeld.html#AustrianLawLean.BPGG.Pflegekarenzgeld.antragsausgang", tooltip="Schon wieder zurück?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254038/NOR40254038.html", fillcolor="#f2f2f2"];
+  "g-ab" [label="Antrag jetzt beim\nSozialministeriumservice.\nGeld ab Beginn.", URL="docs/AustrianLawLean/BPGG/Pflegekarenzgeld.html#AustrianLawLean.BPGG.Pflegekarenzgeld.antragsausgang", tooltip="Antrag jetzt beim Sozialministeriumservice. Geld ab Beginn.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254038/NOR40254038.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-spaet" [label="Offen: Wohl zu spät.\nTrotzdem sofort\nbeantragen und einen\nBescheid verlangen.", URL="docs/AustrianLawLean/BPGG/Pflegekarenzgeld.html#AustrianLawLean.BPGG.Pflegekarenzgeld.antragsausgang", tooltip="Offen: Wohl zu spät. Trotzdem sofort beantragen und einen Bescheid verlangen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254038/NOR40254038.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-tag" [label="Antrag heute stellen:\nGeld erst ab diesem\nTag, früheres ist weg.", URL="docs/AustrianLawLean/BPGG/Pflegekarenzgeld.html#AustrianLawLean.BPGG.Pflegekarenzgeld.antragsausgang", tooltip="Antrag heute stellen: Geld erst ab diesem Tag, früheres ist weg.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254038/NOR40254038.html", fillcolor="#d0d0d0", peripheries=2];
+  "g-vers" [label="Offen: Vielleicht kein\nGeld. Sofort beantragen:\nFrist 2 Monate ab Beginn;\nnur 2 bis 4 Wochen ohne\nVereinbarung: bis zum Ende.", URL="docs/AustrianLawLean/BPGG/Pflegekarenzgeld.html#AustrianLawLean.BPGG.Pflegekarenzgeld.antragsausgang", tooltip="Offen: Vielleicht kein Geld. Sofort beantragen: Frist 2 Monate ab Beginn; nur 2 bis 4 Wochen ohne Vereinbarung: bis zum Ende.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254038/NOR40254038.html", fillcolor="#d0d0d0", peripheries=2];
+  "vers" -> "zwei" [label="ja, sicher"];
+  "zwei" -> "vorb" [label="ja, sicher"];
+  "vorb" -> "g-ab" [label="sicher nein"];
+  "vorb" -> "nur" [label="ja oder\nweiß nicht"];
+  "nur" -> "g-ab" [label="sicher nein"];
+  "nur" -> "g-spaet" [label="ja oder\nweiß nicht"];
+  "zwei" -> "vorb2" [label="nein oder\nweiß nicht"];
+  "vorb2" -> "g-tag" [label="sicher nein"];
+  "vorb2" -> "g-spaet" [label="ja oder\nweiß nicht"];
+  "vers" -> "g-vers" [label="nein oder\nweiß nicht"];
+}

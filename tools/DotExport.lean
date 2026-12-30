@@ -88,6 +88,10 @@ import AustrianLawLean.Bestattung.Diagramm
 import AustrianLawLean.Hundehaltung.DiagrammAnschaffung
 import AustrianLawLean.Wahlen.DiagrammGemeinde
 import AustrianLawLean.JagdFischerei.DiagrammFischen
+import AustrianLawLean.BPGG.DiagrammPflegegeld
+import AustrianLawLean.ABGB.DiagrammVertretung
+import AustrianLawLean.HeimAufG.DiagrammFreiheit
+import AustrianLawLean.AVRAG.DiagrammAngehoerigePflege
 
 /-!
 # Schreibt die DOT-Dateien der Beispiele (AP 200)
@@ -180,6 +184,24 @@ def beispiele : List (String × Diagramm) :=
     ("urne-zuhause", Bestattung.Diagramm.diagramm),
     ("wahlen-gemeinde", Wahlen.DiagrammGemeinde.diagramm),
     ("polizeikontrolle", SPG.DiagrammAusweis.diagramm),
+    ("pflegegeld-stufe", BPGG.DiagrammPflegegeld.stufeDiagramm),
+    ("pflegegeld-hoch", BPGG.DiagrammPflegegeld.hochDiagramm),
+    ("pflegegeld-zuschlag", BPGG.DiagrammPflegegeld.zuschlagDiagramm),
+    ("pflegegeld-mindeststufe", BPGG.DiagrammPflegegeld.mindestDiagramm),
+    ("pflegegeld-antrag", BPGG.DiagrammPflegegeld.antragDiagramm),
+    ("pflegegeld-bescheid", BPGG.DiagrammPflegegeld.bescheidDiagramm),
+    ("vertretung-wer", AustrianLawLean.ABGB.DiagrammVertretung.werDiagramm),
+    ("vertretung-art", AustrianLawLean.ABGB.DiagrammVertretung.erwDiagramm),
+    ("vertretung-behandlung", AustrianLawLean.ABGB.DiagrammVertretung.behandlungDiagramm),
+    ("vertretung-umzug", AustrianLawLean.ABGB.DiagrammVertretung.umzugDiagramm),
+    ("vertretung-verfuegung", AustrianLawLean.ABGB.DiagrammVertretung.verfuegungDiagramm),
+    ("freiheit-ort", AustrianLawLean.HeimAufG.DiagrammFreiheit.ortDiagramm),
+    ("freiheit-heim", AustrianLawLean.HeimAufG.DiagrammFreiheit.heimDiagramm),
+    ("freiheit-psychiatrie", AustrianLawLean.HeimAufG.DiagrammFreiheit.psychDiagramm),
+    ("angehoerige-art", AustrianLawLean.AVRAG.DiagrammAngehoerigePflege.artDiagramm),
+    ("angehoerige-karenz", AustrianLawLean.AVRAG.DiagrammAngehoerigePflege.karenzDiagramm),
+    ("angehoerige-betrieb", AustrianLawLean.AVRAG.DiagrammAngehoerigePflege.betriebDiagramm),
+    ("angehoerige-geld", AustrianLawLean.AVRAG.DiagrammAngehoerigePflege.geldDiagramm),
     ("sv-bescheid-art", ASVG.DiagrammBescheidSv.artDiagramm),
     ("sv-bescheid-verwaltung", ASVG.DiagrammBescheidSv.verwaltungDiagramm),
     ("sv-bescheid-versaeumt", ASVG.DiagrammBescheidSv.versaeumtDiagramm),
