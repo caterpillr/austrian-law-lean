@@ -11,6 +11,23 @@
       "gesetzesnummer": "20000418",
       "land": "Wien",
       "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40017155",
+      "hash": "sha256:4f57a2ecc04ce28f35ba90bd678c0354e34a892f0d92fa24dad3a098563d4be0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/WrPSMG/Verwendung.lean"
+      ],
+      "historisch": [
+        "LWI40007413"
+      ]
+    },
+    {
+      "kurz": "Wr. PSMG",
+      "gesetzesnummer": "20000418",
+      "land": "Wien",
+      "art": "§",
       "nummer": "4",
       "dokumentnummer": "LWI40017156",
       "hash": "sha256:938e55feadee6c639ef2ba1df7bbce9a49d5832552cb58bc9ea0efdaff876c3c",

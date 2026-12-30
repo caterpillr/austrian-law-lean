@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Wien, Wiener Pflanzenschutzmittelgesetz (Gesetzesnummer `20000418`). Dokumentnummern der geltenden
-Fassung: § 4 `LWI40017156`, § 6a `LWI40017159` (beide in Kraft seit 14. Dezember 2024). Die frühere Fassung (2014/2015) ist
+Fassung: § 2 (`LWI40017155`), § 4 (`LWI40017156`), § 6a (`LWI40017159`) (alle in Kraft seit 14. Dezember 2024). Die frühere Fassung (2014/2015) ist
 nicht modelliert.
 
 Zitate (wörtlich, geltende Fassung):
