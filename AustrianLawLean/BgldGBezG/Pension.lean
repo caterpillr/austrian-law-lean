@@ -185,7 +185,8 @@ example : beitragsgrundlage 700000 645000 0 = 645000 ∧ beitragsgrundlage 70000
 mit einem Beitrag von 11,75 % (dann 22,8 %). `none` vor 2013 (§ 35 Abs 1) und wenn offen ist, ob der 11,75-%-Beitrag
 geleistet wurde.
 @key 10000510/p27/abs3
-@key 10000510/p35/abs1 -/
+@key 10000510/p35/abs1
+@nicht-modelliert 10000510/p35/abs2: Die Zahlungsfrist des Übergangs ist am 31. März 2014 abgelaufen. -/
 def anrechnungssatz (stichtag : Datum) (geburtsjahr : Nat) (beitrag1175 : Wertung) : Option Nat :=
   if abJaenner2013 stichtag then
     if 1955 ≤ geburtsjahr then some 2280

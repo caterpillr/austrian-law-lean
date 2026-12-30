@@ -83,12 +83,15 @@ Keine.
   @nicht-modelliert 10000510/p5/abs3/satz1: Unbare Überweisung ist eine Pflicht ohne Rechnung.
 * § 24: Die Reisepauschalien ruhen ebenso und gehen ebenso auf den Stellvertreter über; ihre Höhe setzt der Gemeinderat fest.
 * §§ 9, 14 bis 16, 20, 21 Satz 2: Die Bemessungsumstände (Arbeitsbelastung, Verdienstentgang, Einwohnerzahl) sind Ermessen.
-  @nicht-modelliert 10000510/p9/satz2: Ermessenskriterien.
-  @nicht-modelliert 10000510/p14/satz2: Ermessenskriterien.
-  @nicht-modelliert 10000510/p15/satz2: Ermessenskriterien.
-  @nicht-modelliert 10000510/p16/satz2: Ermessenskriterien.
-  @nicht-modelliert 10000510/p20/satz2: Ermessenskriterien.
-  @nicht-modelliert 10000510/p21/satz2: Ermessenskriterien.
+  @nicht-modelliert 10000510/p9/t1/satz2: Ermessenskriterien.
+  @nicht-modelliert 10000510/p14/t1/satz2: Ermessenskriterien.
+  @nicht-modelliert 10000510/p15/t1/satz2: Ermessenskriterien.
+  @nicht-modelliert 10000510/p16/t1/satz2: Ermessenskriterien.
+  @nicht-modelliert 10000510/p20/t1/satz2: Ermessenskriterien.
+  @nicht-modelliert 10000510/p21/t1/satz2: Ermessenskriterien.
+@nicht-modelliert 10000510/p25b/abs1/satz2: Die Geltung der Erklärung für die Funktionsperiode ist eine Dauerregel ohne Rechnung.
+@nicht-modelliert 10000510/p25b/abs2/satz3: Befugnis der Aufsichtsbehörde, sich zu unterrichten.
+@nicht-modelliert 10000510/p25c/abs6: Die sinngemäße Anwendung der Bezügeregeln (Anfall, Auszahlung) auf die Fortzahlung wird nicht nachgerechnet.
 * § 25b Abs 1 Satz 2, Abs 2 Satz 3: Geltung für die Funktionsperiode und Vorlage von Unterlagen.
 * § 25c Abs 6: entsprechende Anwendung der übrigen Bestimmungen.
 
@@ -209,7 +212,7 @@ example : sonderzahlungTag kalender2026 2026 1 =
 
 /-- § 24 Satz 1: Ruhen die Bezüge am Tag `tag`, wenn die Verhinderung am `beginn` anfing und ohne Unterbrechung dauert?
 `tag` vor dem Tag zwei Monate später: nein; danach: ja; an diesem Tag offen. Verhinderungen, die vor Juli 1998 begannen, sind offen.
-@key 10000510/p24/satz1 -/
+@key 10000510/p24/t1/satz1 -/
 def bezuegeRuhen (beginn tag : Datum) : Wertung :=
   if Datum.lt beginn ⟨1998, 7, 1⟩ then .offen
   else if Datum.lt tag (beginn.plusMonate 2) then .nein
@@ -223,7 +226,7 @@ example : bezuegeRuhen ⟨2026, 3, 10⟩ ⟨2026, 5, 9⟩ = .nein ∧ bezuegeRuh
 
 /-- § 24 Satz 2: Während des Ruhens gebührt dem Stellvertreter des Bürgermeisters für die Dauer der Vertretung anstelle seiner
 Bezüge jener des Bürgermeisters. Vertritt er nicht oder ruht nichts, bleibt es beim eigenen Bezug.
-@key 10000510/p24/satz2 -/
+@key 10000510/p24/t1/satz2 -/
 def stellvertreterBezug (ruht vertritt : Wertung) (eigener buergermeister : Rat) : Option Rat :=
   match Wertung.und ruht vertritt with
   | .ja => some buergermeister
@@ -239,7 +242,8 @@ example : stellvertreterBezug .ja .ja 11104 27760 = some 27760 ∧ stellvertrete
 
 /-- § 25a Satz 1: Neben Ruhebezügen (Summe `ruhe`) wird der Bezug nach §§ 6 bis 21 nur ausgezahlt, soweit er sie übersteigt.
 Kürzt die Bezugsbegrenzung des Bundes (`begrenzt`), ist der Zuschlag des Satzes 2 nicht berechnet: `none`. Vor Juli 2004 `none`.
-@key 10000510/p25a/satz1 -/
+@key 10000510/p25a/t1/satz1
+@nicht-modelliert 10000510/p25a/t1/satz2: Hängt an der Kürzung nach dem BVG über die Begrenzung von Bezügen; nur als Grenze im Docstring. -/
 def auszahlungNeben25a (tag : Datum) (bezug ruhe : Rat) (begrenzt : Wertung) : Option Rat :=
   if Datum.lt tag ⟨2004, 7, 1⟩ then none
   else match begrenzt with
@@ -456,12 +460,12 @@ inductive Ermessensbezug
   deriving DecidableEq, Repr
 
 /-- Die Obergrenze in Hundertstelprozent des Bürgermeisterbezugs: § 9 10 %, § 14 17 %, § 15 4 %, § 16 20 %, § 20 13 %, § 21 2 %.
-@key 10000510/p9/satz1
-@key 10000510/p14/satz1
-@key 10000510/p15/satz1
-@key 10000510/p16/satz1
-@key 10000510/p20/satz1
-@key 10000510/p21/satz1 -/
+@key 10000510/p9/t1/satz1
+@key 10000510/p14/t1/satz1
+@key 10000510/p15/t1/satz1
+@key 10000510/p16/t1/satz1
+@key 10000510/p20/t1/satz1
+@key 10000510/p21/t1/satz1 -/
 def obergrenzeProzent : Ermessensbezug → Nat
   | .besondereBgo => 1000
   | .besondereEisenstadt => 1700
@@ -493,8 +497,8 @@ example : grenzurteil .besondereBgo 100000 10000 = .grenzeEingehalten ∧
     grenzurteil .sonstigeRust 100000 2001 = .ueberschreitet := by decide +kernel
 
 /-- §§ 15 und 21: Der Bezug der sonstigen Gemeinderatsmitglieder ist ein „einheitlicher“: Alle bekommen denselben Betrag.
-@key 10000510/p15/satz1
-@key 10000510/p21/satz1 -/
+@key 10000510/p15/t1/satz1
+@key 10000510/p21/t1/satz1 -/
 def einheitlich (betraege : List Rat) : Bool :=
   match betraege with
   | [] => true
