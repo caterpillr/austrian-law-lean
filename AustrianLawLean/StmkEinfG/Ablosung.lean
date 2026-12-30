@@ -45,26 +45,27 @@ im RIS-Verzeichnis und sind nicht aus den älteren Texten geprüft.
 
 ## Rechtsprechung
 
-Suche in der Nachtabfrage am 30. Dezember 2026 (`Stmk-20000917-cases.txt`, Gesetzesname und Paragraphen). Die Treffer, deren Text gelesen
-ist:
+Gesucht am 30. Dezember 2026 (RIS, nach dem Gesetz). Die gelesenen Treffer:
 
-* VwGH Ra 2015/07/0034 (29. Juli 2015, ECLI:AT:VWGH:2015:RA2015070034.L13) und Ra 2020/07/0106 (9. März 2023, ECLI:AT:VWGH:2023:RA2020070106.L02),
-  Ro 2018/07/0046 (27. Juni 2019, ECLI:AT:VWGH:2019:RO2018070046.J01): Einforstungsrechte dienen der ordentlichen Bewirtschaftung (§ 6
-  Abs 1). Auslegung zum Zweck; keine Entscheidung über die modellierten Sätze.
-* VwGH Ra 2022/07/0004 (6. Februar 2023, ECLI:AT:VWGH:2023:RA2022070004.L01): Das Gesetz enthält keine ausdrückliche Regel, wenn Ablöse- und
-  Übertragungsanträge zusammentreffen. Für § 34 ist das eine offene Frage.
+* VwGH Ra 2015/07/0034 (29. Juli 2015, ECLI:AT:VWGH:2015:RA2015070034.L13), Ra 2020/07/0106 (9. März 2023,
+  ECLI:AT:VWGH:2023:RA2020070106.L02) und Ro 2018/07/0046 (27. Juni 2019, ECLI:AT:VWGH:2019:RO2018070046.J01):
+  Einforstungsrechte dienen der ordentlichen Bewirtschaftung. Ra 2015/07/0034 führt dabei den Wegfall der Erforderlichkeit und
+  den dauernden Ersatz als zwei Fälle einer Ablösung an (»oder«); das stützt die Lesart zu § 34.
+* VwGH Ra 2022/07/0004 (6. Februar 2023, ECLI:AT:VWGH:2023:RA2022070004.L01): zur Reihenfolge widerstreitender Ablöse- und
+  Übertragungsanträge; über die modellierten Sätze entscheidet er nicht.
 * VwGH Ra 2019/07/0065 (19. Mai 2022, ECLI:AT:VWGH:2022:RA2019070065.L10) zu § 30: die Bewertung nach dem Ertragswert; die
   Zustimmungsschwellen des Abs 4 sind darin nicht entschieden.
 
-Die Treffer zu § 7, § 11, § 16, § 22, § 27 und § 37 ohne gelesenen Text sind nicht ausgewertet (siehe `RIS-WANT.md`). Die Lesarten unten
-sind deshalb Lesarten.
+Nicht gelesen sind die übrigen Treffer, darunter Rechtssätze zu § 34 (Ra 2025/07/0012, Ro 2018/07/0046, Ra 2019/07/0065,
+Ra 2017/07/0140) und Treffer zu §§ 7, 11, 16, 22, 27 und 37. Die Lesarten unten sind deshalb Lesarten.
 
 ## Annahmen
 
 * Brennholz (§ 7 Abs 1): Die Festmeter sind Nutzholz ab 18 cm Zopfstärke (Eingabe). Die Voraussetzung „nicht gedeckt werden kann“ (Satz 1)
   ist eine Eingabe, das Modell prüft sie nicht. „Sofern aus der Regulierungsurkunde nicht anderes hervorgeht“ (Satz 2) ist eine
   Eingabe `urkundeAbweichend`: dann gibt das Modell `offen` statt 1,7 Raummeter.
-* Brennholz, Satz 4: Lesart: die Umrechnung nach Satz 4 ist 1 zu 1 in Festmetern, nicht in Raummeter. Das ist nicht ausdrücklich belegt.
+* Brennholz, Satz 3 und 4: Die ausdrückliche Klausel der Urkunde geht der Eingabe `urkundeAbweichend` vor; dann gilt 1 zu 1 in
+  Festmetern (Wortlaut des Satzes 4).
 * § 11 Abs 1 Satz 1: „feuersicher“ ist eine Tatsache (Wertung), die Bewilligung ist eine Ermessensentscheidung der Behörde; die 20 Jahre
   sind die obere Grenze des Satzes, nicht ein fester Wert. Ohne feuersichere Bedachung sagt Satz 1 nichts; ob Satz 2 (ähnliche Fälle,
   Hartbauweise) greift, sagt der Text nicht: das Ergebnis ist dann `offen`.
@@ -75,20 +76,22 @@ sind deshalb Lesarten.
   Modell nicht gerechnet; ob der Kreuzer mit zwei Cent (§ 22 Abs 2) sie abdeckt, sagt der Text nicht (Lesart).
 * § 27 Abs 3: Der Wert des abgelösten Rechtes und der Ausgleich sind Eingaben; „nicht übersteigt“ ist strikt.
 * § 34: Die Lesart ist die der Parallelfassung von Salzburg § 32 Abs 1 („oder“ zwischen den drei Gründen). Der steirische Text hat kein
-  „oder“; das Modell übernimmt die Lesart. Der Rechtssatz Ra 2015/07/0034 betrifft nicht diesen Punkt; die Lesart ist nicht aus dem
-  Wortlaut der Steiermark belegt.
+  „oder“; das Modell übernimmt die Lesart. Der gelesene Rechtssatz Ra 2015/07/0034 spricht für sie (siehe Rechtsprechung); aus dem
+  Wortlaut der Steiermark allein ist sie nicht belegt.
 
 ## Befunde
 
-* **Brennholz: 1,7 Raummeter, sonst 1 zu 1.** Der steirische Schlüssel (170 Hundertstel) liegt zwischen den beiden Salzburger
-  (168 und 179): für denselben Festmeter ergibt er mehr als die Grundform Salzburgs und weniger als die Langform (`brennholzStmk`).
-* **Vorausbezug über den Urkundszeitraum hinaus** steht einem neuen Eigentümer nur entgegen, wenn er im Urkundszeitraum bleibt oder im
-  Grundbuch ersichtlich gemacht ist. Eine feste Frist von zehn Jahren wie in Salzburg kennt dieser Absatz nicht (`vorausbezugEntgegenhaltbarStmk`).
+* **Brennholz: 1,7 Raummeter, sonst 1 zu 1.** Ein Festmeter Nutzholz sind 1,7 Raummeter Brennholz; schließt die Urkunde die
+  Umrechnung ausdrücklich aus, gilt Festmeter gleich Festmeter (`brennholzStmk`).
+* **Vorausbezug über den Urkundszeitraum hinaus** kann einem neuen Eigentümer nur entgegengehalten werden, wenn er im
+  Grundbuch ersichtlich gemacht ist. Eine feste Frist von zehn Jahren wie in Salzburg kennt dieser Absatz nicht
+  (`vorausbezugEntgegenhaltbarStmk`).
 * **Dachholz bis 20 Jahre**: über diesen Zeitraum hinaus gibt Satz 1 bei feuersicherer Bedachung keine Bewilligung (`dachholzVorausbezug`,
   `dachholz_ueber_zwanzig_nein`).
 * **Preis: nach zehn Jahren, außer die Wertänderung ist größer als 15 %.** Der Grenzfall (genau 15 %) ist keine Ausnahme (`preisAntragStmk`).
-* **Gegenleistung: ein Kreuzer gilt als zwei Cent**, und das Kapital bei vier Prozent ist das 25-fache des Jahresbetrags
-  (`gegenleistungKapitalStmk`, `gegenleistung_vier_prozent_stmk`).
+* **Gegenleistung: ein Kreuzer gilt als zwei Cent**, und das Kapital ohne die Geldentwertung seit 1914 ist bei vier Prozent das
+  25-fache des Jahresbetrags
+  (`gegenleistungKapitalOhneEntwertungStmk`, `gegenleistung_ohne_entwertung_vier_prozent_stmk`).
 * **Zustimmungsschwellen** (halber Wert des Berechtigten, Zweifaches beim Verpflichteten) sind dieselben wie in Salzburg; dazu kommt die
   Geldausgleichs-Schwelle eines Zehntels in § 27 Abs 3 (`geldausgleichZustimmung`).
 * **Ablösung in Geld ist nie „ja“** (`abloesungInGeldStmk_nie_ja`, wie in Salzburg).
@@ -101,7 +104,7 @@ sind deshalb Lesarten.
   § 17 mit zehn und 20 Jahren); sie sind nicht modelliert und nicht geprüft.
 * § 7 Abs 2 (Sortimente zwischen den Parteien) und § 8 Abs 3 (Abrechnung innerhalb von 14 Tagen nach dem Abmaß): Fristen und Vereinbarungen
   ohne Fristende; nicht gerechnet.
-* § 11 Abs 1 Satz 2 bis 4 (ähnliche Fälle ohne Grenze, Veräußerung, Brennholz bis drei Jahre) und Abs 1a (Schadholz): Eingaben ohne Zahl.
+* § 11 Abs 1 Satz 2 bis 4 (ähnliche Fälle, Veräußerung, Brennholz bis drei Jahre) und Abs 1a (Schadholz): Eingaben ohne Zahl.
   Abs 1a (Schadholz, Vorausbezüge aus dem Schadholz) und Abs 3 (Abzug bei Unzulänglichkeit): Eingaben und Wertung.
 * § 16 Satz 1 und 2 (Anpassung des Preises, Antrag): Wertung ohne Maßstab in Zahlen.
 * § 22 Abs 2 Satz 2 (Ablösung der Gegenleistung auf Antrag) und Abs 1 und 3: keine Zahl.
@@ -116,7 +119,7 @@ sind deshalb Lesarten.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 7, 11, 16, 22, 27, 30, 34 und 37 Steiermärkisches Einforstungs-Landesgesetz 1983: Brennholz, Vorausbezug, Preis, Gegenleistung, Geldausgleich, Zustimmung, Ablösung in Geld | `brennholz_stmk_schluessel`, `gegenleistung_vier_prozent_stmk`
+-- Modultabelle: §§ 7, 11, 16, 22, 27, 30, 34 und 37 Steiermärkisches Einforstungs-Landesgesetz 1983: Brennholz, Vorausbezug, Preis, Gegenleistung, Geldausgleich, Zustimmung, Ablösung in Geld | `gegenleistung_ohne_entwertung_vier_prozent_stmk`, `abloesungInGeldStmk_nie_ja`
 
 namespace AustrianLawLean.StmkEinfG.Ablosung
 
@@ -127,7 +130,7 @@ open AustrianLawLean.Einforstung (Zustimmung)
 /-- § 7 Abs 1 gilt seit 22. Jänner 1983 (keine spätere Fassung in der Auswertung). -/
 def modellBeginnBrennholz : Datum := ⟨1983, 1, 22⟩
 
-/-- § 11 Abs 1 und 2 gelten seit 28. August 2008. -/
+/-- Beginn der geprüften Fassung von § 11 (28. August 2008); die älteren Fassungen sind nicht verglichen. -/
 def modellBeginnVorausbezug : Datum := ⟨2008, 8, 28⟩
 
 /-- § 16 gilt seit 22. Jänner 1983. -/
@@ -160,22 +163,17 @@ def schluesselStmk : Nat := 170
 
 /-- § 7 Abs 1 Satz 2 bis 4: Umrechnung von `festmeter` Festmetern Nutzholz (18 cm Zopfstärke aufwärts) in Raummeter Brennholz (Satz 2,
 Schlüssel 1,7). Ist die Umrechnung ausdrücklich ausgeschlossen (Satz 3, Eingabe `ausdruecklich`), gilt 1 Festmeter Brennholz gleich
-1 Festmeter Nutzholz (Satz 4, Lesart: 1 zu 1 in Festmetern). Die Eingabe `urkundeAbweichend` (Satz 2: „sofern … nicht anderes hervorgeht“)
+1 Festmeter Nutzholz (Satz 4: 1 zu 1 in Festmetern). Die Eingabe `urkundeAbweichend` (Satz 2: „sofern … nicht anderes hervorgeht“)
 ergibt `offen`. Vor dem Geltungsbeginn `offen`.
 @key p7@LST40013593/abs1/satz2 @key p7@LST40013593/abs1/satz3 @key p7@LST40013593/abs1/satz4
 @nicht-modelliert p7@LST40013593/abs1/satz1: Pflicht, auch höherwertiges Holz als Brennholz abzugeben; Voraussetzung „nicht gedeckt“ ist Eingabe, keine Zahl.
 @nicht-modelliert p7@LST40013593/abs2: Vereinbarung der Brennholzsortimente und Entscheidung der Behörde. -/
 def brennholzStmk (stichtag : Datum) (festmeter : Nat) (ausdruecklich urkundeAbweichend : Bool) : Brennholzumrechnung :=
   if Datum.le modellBeginnBrennholz stichtag then
-    if urkundeAbweichend then .offen
-    else if ausdruecklich then .festmeterGleich festmeter
+    if ausdruecklich then .festmeterGleich festmeter
+    else if urkundeAbweichend then .offen
     else .raummeter (festmeter * schluesselStmk)
   else .offen
-
-/-- Der steirische Schlüssel liegt zwischen den beiden Salzburger Schlüsseln 1,68 und 1,79 (Hundertstel: 168 < 170 < 179). -/
-theorem brennholz_stmk_schluessel : 168 < schluesselStmk ∧ schluesselStmk < 179 := by
-  unfold schluesselStmk
-  constructor <;> decide
 
 example : brennholzStmk ⟨2010, 1, 1⟩ 10 false false = .raummeter 1700 := by decide
 example : brennholzStmk ⟨2010, 1, 1⟩ 10 true false = .festmeterGleich 10 := by decide
@@ -184,10 +182,10 @@ example : brennholzStmk ⟨1990, 1, 1⟩ 10 false false = .raummeter 1700 := by 
 
 /-- § 11 Abs 1 Satz 1: Bei feuersicherer Bedachung kann die Agrarbehörde einen Vorausbezug an Dachholzgebühr bis zu 20 Jahren
 bewilligen. `nein`, wenn die Bedachung feuersicher ist und der Zeitraum 240 Monate übersteigt; sonst `offen` (Ermessen, oder Satz 2
-bei ähnlichen Fällen, dessen Grenze der Text nicht nennt). Die Zeit ist in Monaten eingegeben. Ohne feuersichere Bedachung sagt Satz 1
+bei ähnlichen Fällen; ob dort die 20 Jahre gelten, sagt der Text nicht ausdrücklich). Die Zeit ist in Monaten eingegeben. Ohne feuersichere Bedachung sagt Satz 1
 nichts; Satz 2 (ähnliche Fälle) ist nicht ausgeschlossen: `offen`.
 @key p11@LST40013597/abs1/satz1
-@nicht-modelliert p11@LST40013597/abs1/satz2: „ähnliche Fälle“ ohne Grenze; Hartbauweise; die Bewilligung ist eine Ermessensfrage.
+@nicht-modelliert p11@LST40013597/abs1/satz2: „ähnliche Fälle“, ob mit derselben Grenze, ist nicht ausdrücklich gesagt; Hartbauweise; die Bewilligung ist eine Ermessensfrage.
 @nicht-modelliert p11@LST40013597/abs1/satz3: Veräußerung der Vorausbezüge zur Deckung der Kosten.
 @nicht-modelliert p11@LST40013597/abs1/satz4: Brennholz bis zu drei Jahren in besonders berücksichtigungswürdigen Fällen.
 @nicht-modelliert p11@LST40013597/abs3: Abzug bei Unzulänglichkeit ohne Verschulden des Verpflichteten; Wertung. 
@@ -261,21 +259,22 @@ gleichzustellen ist. Ergebnis in Cent; `none` vor dem Geltungsbeginn.
 def gegenleistungCentStmk (stichtag : Datum) (kreuzer : Nat) : Option Nat :=
   if Datum.le modellBeginnGegenleistung stichtag then some (kreuzer * 2) else none
 
-/-- Kapital einer Gegenleistung in Cent (§ 22 Abs 2 mit § 37), Zinsfuß in Zehntelprozent als Eingabe. -/
-def gegenleistungKapitalStmk (stichtag : Datum) (kreuzer zinsZehntel : Nat) : Option Nat :=
+/-- Kapital einer Gegenleistung in Cent (§ 22 Abs 2 mit § 37) **ohne** die nach § 37 zu berücksichtigende Geldentwertung seit
+    1914, die nicht gerechnet ist; Zinsfuß in Zehntelprozent als Eingabe. Das ist nicht das Ablösekapital. -/
+def gegenleistungKapitalOhneEntwertungStmk (stichtag : Datum) (kreuzer zinsZehntel : Nat) : Option Nat :=
   match gegenleistungCentStmk stichtag kreuzer with
   | some c => AustrianLawLean.Einforstung.kapital c zinsZehntel
   | none => none
 
 /-- Bei vier Prozent ist das Kapital einer Gegenleistung von `k` Kreuzern das 50-fache von `k` (zwei Cent je Kreuzer, dann das
 25-fache des Jahresbetrags). Zum Beispiel zehn Kreuzer: 500 Cent. -/
-theorem gegenleistung_vier_prozent_stmk (s : Datum) (k : Nat) (hs : Datum.le modellBeginnGegenleistung s = true) :
-    gegenleistungKapitalStmk s k 40 = some (k * 2 * 25) := by
-  unfold gegenleistungKapitalStmk gegenleistungCentStmk
+theorem gegenleistung_ohne_entwertung_vier_prozent_stmk (s : Datum) (k : Nat) (hs : Datum.le modellBeginnGegenleistung s = true) :
+    gegenleistungKapitalOhneEntwertungStmk s k 40 = some (k * 2 * 25) := by
+  unfold gegenleistungKapitalOhneEntwertungStmk gegenleistungCentStmk
   simp only [hs, ↓reduceIte]
   exact AustrianLawLean.Einforstung.kapital_vier_prozent (k * 2)
 
-example : gegenleistungKapitalStmk ⟨2024, 1, 1⟩ 10 40 = some 500 := by decide
+example : gegenleistungKapitalOhneEntwertungStmk ⟨2024, 1, 1⟩ 10 40 = some 500 := by decide
 
 /-- § 27 Abs 3 Satz 2: Die Geldausgleichung darf ein Zehntel des Wertes des abgelösten Nutzungsrechtes nicht übersteigen, es sei denn,
 die Berechtigten stimmen einer höheren zu. Ist die Ausgleichung größer als ein Zehntel, ist die Zustimmung der Berechtigten erforderlich
@@ -347,7 +346,7 @@ theorem abloesungInGeldStmk_nie_ja (s : Datum) (a b c : Wertung) : abloesungInGe
 /-- Kapital eines Jahresbetrags in Cent (§ 37): Zinsfuß in Zehntelprozent als Eingabe (§ 35 Abs 2). Geht die Division nicht auf, `none`.
 Die Geldentwertung seit 1914 ist nicht gerechnet (siehe Dateikopf).
 @key p37/t1 -/
-def kapitalStmk (stichtag : Datum) (jahresbetragCent zinsZehntel : Nat) : Option Nat :=
+def kapitalOhneEntwertungStmk (stichtag : Datum) (jahresbetragCent zinsZehntel : Nat) : Option Nat :=
   if Datum.le modellBeginnKapital stichtag then
     AustrianLawLean.Einforstung.kapital jahresbetragCent zinsZehntel
   else none

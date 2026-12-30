@@ -18,7 +18,7 @@ beiden Gesetzen fast gleich:
   **Lesart:** Die drei Punkte sind Alternativen (einer genügt). Der Salzburger Text setzt vor Punkt 3 ein „oder“; der
   Steiermark-Text hat kein „oder“. Die Lesart wird für beide übernommen und ist damit nicht aus dem Wortlaut der Steiermark allein
   belegt.
-* **Kapitalisierung eines Jahresbetrags** (Sbg § 10 Satz 3, Stmk § 37): Der Jahresbetrag wird „mit dem … geltenden Zinsfuß“
+* **Kapitalisierung eines Jahresbetrags** (Sbg § 10 Satz 3, Stmk § 37): Der Jahresbetrag wird mit einem Zinsfuß
   kapitalisiert. Der Zinsfuß steht nicht im Gesetz und ist deshalb eine Eingabe. Geht die Division nicht auf, nennt der Text keine
   Rundung: das Ergebnis ist `none`.
 

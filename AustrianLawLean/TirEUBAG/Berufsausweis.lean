@@ -3,7 +3,7 @@ import AustrianLawLean.TirEUBAG.Anerkennung
 /-!
 # Tirol: Europäischer Berufsausweis, Prüfung für andere Staaten und Vorwarnung
 
-Landesrecht Tirol, Gesetzesnummer 20000613. Modelliert sind § 13 Abs 2, § 16 Abs 1 bis 6, § 17 Abs 1, 3 und 4, § 15 Abs 2,
+Landesrecht Tirol, Gesetzesnummer 20000613. Modelliert sind § 13 Abs 2, § 16 Abs 1, 2 und 4 bis 6, § 17 Abs 1, 3 und 4, § 15 Abs 2,
 § 19 Abs 1 und § 22 Abs 2 und 4 des EU-Berufsangelegenheiten-Gesetzes. Fassung: § 13 (`LTI40037776`), § 15
 (`LTI40037778`), § 16 (`LTI40037779`), § 17 (`LTI40037780`), § 19 (`LTI40037782`), § 22 (`LTI40037785`), abgerufen am
 29. Dezember 2026. Die Ausstellungsfristen und die Fiktion des § 16 Abs 7 und 8 stehen in `TirEUBAG.Fristen`.
@@ -28,7 +28,8 @@ Seit 1. Jänner 2016 (§ 35 Abs 1). Anträge, Entscheidungen und Ereignisse vor 
   Samstag, Sonntag und Feiertag rücken; § 33 Abs 2 AVG). Die Warnung binnen drei Tagen ist es nicht; dort bleibt der freie
   Tag `offen` (`dreiTage`).
 * **Drei Wochen (§ 17 Abs 3).** Die Vorfrist ist „der im § 15 Abs. 2 oder in einem Mängelbehebungsauftrag nach § 15 Abs. 2
-  gesetzten Frist“: die Woche des § 15 Abs 2 oder die im Auftrag gesetzte Frist. Ihr rechnerisches Ende ist eine Eingabe.
+  gesetzten Frist“: die Woche des § 15 Abs 2 oder die im Auftrag gesetzte Frist. Ihr rechnerisches Ende ist eine Eingabe; war diese Vorfrist
+  selbst im Frühjahr 2020 verlängert, ist das verlängerte Ende einzugeben.
 
 * **Frühjahr 2020.** Die Fristen der Behörde rechnen die Verlängerung nach dem COVID-19-Verwaltungsrechtlichen
   Begleitgesetz mit (`verfahrensfrist` und `dreiTage`): Wo eine Frist die Zeit vom 22. März bis 30. April 2020 berührt, ist
@@ -38,11 +39,11 @@ Seit 1. Jänner 2016 (§ 35 Abs 1). Anträge, Entscheidungen und Ereignisse vor 
 
 Gesucht am 30. Dezember 2026 (RIS, Landesverwaltungsgericht Tirol: Norm-Suche zu §§ 7 und 8, Wortsuche
 „Berufsangelegenheiten“ und „Berufsanerkennung“; VwGH „Berufsausweis“, VfGH „Berufsanerkennung“): kein Rechtssatz zu diesem
-Gesetz gefunden. Die Abkürzung der Norm im RIS ist nicht bekannt, die Suche ist deshalb nicht vollständig.
+Gesetz gefunden; die meisten Treffer wurden nur nach dem Titel beurteilt. Die Abkürzung der Norm im RIS ist nicht bekannt, die Suche ist deshalb nicht vollständig.
 
 ## Nicht modelliert
 
-* § 13 Abs 1 und 3, § 14 Abs 1 und 3, § 16 Abs 3 und 9, § 17 Abs 2, 7 und 8, § 18 (Verordnung): Begriff, Einbringung,
+* § 13 Abs 1 und 3, § 14 Abs 1 und 3, § 16 Abs 9, § 17 Abs 2, 7 und 8, § 18 (Verordnung): Begriff, Einbringung,
   Inhalt und Mitteilungen.
 * § 14 Abs 2: Der Ausweis nach § 14 Abs 1 lit a berechtigt nur dann ohne weiteres, wenn die Berufsvorschriften nichts Weiteres
   verlangen.
@@ -120,9 +121,14 @@ def beschwerdeBerechtigt (antrag vorfristEnde tag : Datum) (erledigt spaeterErle
 def pruefungRechtzeitig (einlangen tag : Datum) : Option Wertung :=
   abFassung inkraftAusweis einlangen (verfahrensfrist einlangen (einlangen.plusMonate 1) tag)
 
-/-- § 22 Abs 2 und 4: Meldung an die Behörden der anderen Staaten spätestens drei Tage nach der Entscheidung (Abs 2) oder
-    binnen drei Tagen nach der gerichtlichen Entscheidung (Abs 4). -/
-def warnungRechtzeitig (entscheidung tag : Datum) : Option Wertung :=
+/-- § 22 Abs 2 mit Abs 1: Meldung an die Behörden der anderen Staaten spätestens drei Tage nach der Entscheidung. Die Pflicht
+    erfasst nur Untersagungen gegen Berufsangehörige im Sinn des Art 56a der Richtlinie 2005/36/EG (`art56aBeruf`); sonst
+    ordnet der Absatz keine Meldung an: `none`. -/
+def warnungRechtzeitig (art56aBeruf : Bool) (entscheidung tag : Datum) : Option Wertung :=
+  if art56aBeruf then abFassung inkraftAusweis entscheidung (dreiTage entscheidung tag) else none
+
+/-- § 22 Abs 4: Meldung über gefälschte Nachweise binnen drei Tagen nach der gerichtlichen Entscheidung. -/
+def faelschungsmeldungRechtzeitig (entscheidung tag : Datum) : Option Wertung :=
   abFassung inkraftAusweis entscheidung (dreiTage entscheidung tag)
 
 /-! ## Sätze -/
@@ -178,9 +184,11 @@ example : sonstigeDienstleistungRechtzeitig ⟨2026, 3, 9⟩ ⟨2026, 3, 16⟩ �
 example : einlangenBinnenWoche ⟨2020, 3, 18⟩ ⟨2020, 3, 26⟩ = some .offen := by decide +kernel
 
 /-- § 22 Abs 2: Entscheidung am Montag, dem 9. März 2026: Meldung bis Donnerstag, den 12. März. -/
-example : warnungRechtzeitig ⟨2026, 3, 9⟩ ⟨2026, 3, 12⟩ = some .ja ∧
-    warnungRechtzeitig ⟨2026, 3, 9⟩ ⟨2026, 3, 13⟩ = some .nein ∧
-    warnungRechtzeitig ⟨2015, 12, 31⟩ ⟨2016, 1, 2⟩ = none := by
+example : warnungRechtzeitig true ⟨2026, 3, 9⟩ ⟨2026, 3, 12⟩ = some .ja ∧
+    warnungRechtzeitig true ⟨2026, 3, 9⟩ ⟨2026, 3, 13⟩ = some .nein ∧
+    warnungRechtzeitig false ⟨2026, 3, 9⟩ ⟨2026, 3, 13⟩ = none ∧
+    faelschungsmeldungRechtzeitig ⟨2026, 3, 9⟩ ⟨2026, 3, 13⟩ = some .nein ∧
+    warnungRechtzeitig true ⟨2015, 12, 31⟩ ⟨2016, 1, 2⟩ = none := by
   decide +kernel
 
 end AustrianLawLean.TirEUBAG

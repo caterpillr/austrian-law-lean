@@ -12,10 +12,9 @@ Feiertage: `ARG/Feiertage.lean` (Mariä Himmelfahrt, 15. August, ist ein Feierta
 
 ## Geltungsbeginn
 
-Frühjahr 2020: Ob die COVID-19-Hemmung (22. März bis 30. April 2020) eine Meldefrist berührt, ist hier nicht geprüft. Das Modell rechnet nur den Stichtag gegen den Beginn der Fassung; Meldefristen gegenüber einer Verwaltungsbehörde sind keine Verfahrensfristen, für sie fehlt der Nachweis, deshalb bleibt das ein offener Punkt.
-
 Die Fristen nach § 29 gelten in dieser Fassung ab 14. Juni 2016. Ein Stichtag vor diesem Tag ergibt in `ausgang` nie
-`rechtzeitig` oder `verspaetet`, sondern `offen`.
+`rechtzeitig` oder `verspaetet`, sondern `offen`. Die Sperre hängt am Eingabetag `stichtag`, nicht am Jahr der Frist.
+Die Fristen 15. August und 15. Dezember berühren die Zeit vom 22. März bis 30. April 2020 nicht.
 
 ## Was der Text sagt
 
@@ -28,7 +27,7 @@ aktualisiertes Stammdatenerhebungsblatt abzugeben. Die Abgabe bei der Gemeinde i
 Wein gewonnen hat, hat mit Stichtag 31. Juli jährlich bis zum 15. August eine Bestandsmeldung abzugeben.
 
 § 29 Abs 3: Erzeuger mit mehr als 3 000 Liter gewonnenem Wein sowie Personen, die mehr als 3 000 Liter Wein und sonstige Erzeugnisse lagern oder seit der letzten Bestandsmeldung als
-Zugang verbucht hat, hat mit Stichtag 31. Juli jährlich bis zum 15. August eine Meldung über Bestände, Zu- und Abgänge
+Zugang verbucht haben, haben mit Stichtag 31. Juli jährlich bis zum 15. August eine Meldung über Bestände, Zu- und Abgänge
 zu erstatten.
 
 ## Annahmen (Lesarten)
@@ -45,7 +44,7 @@ zu erstatten.
 
 ## Rechtsprechung
 
-Abgefragt am 30. Dezember 2026 über den Reader. Die Norm-Suche § 29 liefert bei Justiz, Vwgh und Vfgh keine Treffer; beim Lvwg drei Entscheidungen (keine Rechtssätze; die Rechtssätze sind nicht gelesen):
+Abgefragt am 30. Dezember 2026 über den Reader. Die Norm-Suche § 29 liefert bei Justiz, Vwgh und Vfgh keine Treffer; beim Lvwg drei Entscheidungen (Entscheidungstexte; Rechtssätze dazu sind nicht gelesen):
 
 * LVwG Niederösterreich, LVwG-S-1995/001-2024, 19. 12. 2024: Strafhöhe herabgesetzt; die Bestandsmeldung zum 31. 7. 2023 sei bis spätestens 15. 8. 2023 nicht ordnungsgemäß erstattet worden. Die Anwendung des 15. August ohne Verschiebung ist angenommen, nicht erörtert.
 * LVwG Niederösterreich, LVwG-S-487/001-2026, 17. 3. 2026: Straferkenntnis wegen örtlicher Unzuständigkeit der Behörde aufgehoben, ohne Sachprüfung (Tatzeit 16. 8. 2025).
@@ -64,15 +63,14 @@ Keine Entscheidung erörtert eine Verschiebung des 15. August; das stützt die L
 
 * § 29 Abs 1 Satz 1 (Erntemeldung für jeden Erzeuger): ohne Frist im Text; die Pflicht selbst ist nicht als Ergebnis
   gerechnet.
-* § 29 Abs 1 Satz 3 (wiederholte Zuwiderhandlung: kein Antrag auf Prüfnummer für Qualitätswein): nicht modelliert, weil
+* § 29 Abs 1 Satz 4 (wiederholte Zuwiderhandlung: kein Antrag auf Prüfnummer für Qualitätswein): nicht modelliert, weil
   es die Zahl der früheren Verstöße braucht.
 * § 61 Abs 1 Z 4 (Verwaltungsübertretung, Geldstrafe bis zu 1 820 €, wenn die Erntemeldung, die Bestandsmeldung oder das Stammdatenblatt ‚nicht bis zu einem vorgeschriebenen Stichtag‘ abgegeben wird): nicht modelliert. Die Vorschrift erfasst nur § 29 Abs 1 und 2, nicht Abs 3 (LVwG Wien VGW-022/056/4185/2022 hat deshalb eingestellt).
-* Die Pflicht der Weinhandelsbetriebe und Winzergenossenschaften (§ 29 Abs 2 Satz 4, Abs 3 Satz 4): nicht modelliert; das Modell rechnet nur Erzeuger und Lagerbesitzer nach Abs 1 bis 3 mit der Schwelle.
-* § 74 Abs 7: die Fassung von § 29 nach BGBl. I Nr. 91/2023 tritt erst mit einer Verordnung in Kraft; diese Fassung ist nicht modelliert. Offen ist, ob dieser
-  Stichtag das Fristende des § 29 ist; die Erntemeldung nach Abs 1 Satz 1 hat keinen Stichtag im Text. Verfolgungsfristen
+* Die Pflicht der Weinhandelsbetriebe und Winzergenossenschaften (§ 29 Abs 2 Satz 4, Abs 3 Satz 3): nicht modelliert.
+* § 74 Abs 7: die Fassung von § 29 nach BGBl. I Nr. 91/2023 tritt erst mit einer Verordnung in Kraft; diese Fassung ist nicht modelliert. Die Erntemeldung nach Abs 1 Satz 1 hat keinen Stichtag im Text. Verfolgungsfristen
   (VStG § 31) nicht geprüft.
 * Das Stammdatenerhebungsblatt: nicht modelliert.
-* § 29 Abs 1 Satz 2 Gemeinde-Abgabe und Verschiebung: nur als offene Lesart oben.
+* § 29 Abs 1 Satz 3 und Abs 2 Satz 3 (Abgabe bei der Gemeinde): kein eigener Weg, siehe Lesart oben.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -132,6 +130,22 @@ def ausgang (stichtag ende eingang : Datum) : Ausgang :=
 /-- Ausgang mit Schwelle: ohne mehr als 3 000 Liter nennt der Text keine Frist, also `offen`. -/
 def ausgangMitFrist (gewonnenLiter : Nat) (stichtag ende eingang : Datum) : Ausgang :=
   if mehrAlsSchwelle gewonnenLiter then ausgang stichtag ende eingang else .offen
+
+/-- § 29 Abs 3: Meldung über Bestände, Zu- und Abgänge bis 15. August. Verpflichtet ist, wer mehr als 3 000 Liter gewonnen
+    hat, mehr als 3 000 Liter Wein und sonstige Erzeugnisse lagert oder seit der letzten Bestandsmeldung mehr als 3 000 Liter
+    als Zugang verbucht hat. Sonst nennt Abs 3 keine Frist: `offen`. -/
+def ausgangAbs3 (gewonnenLiter lagerLiter zugangLiter : Nat) (stichtag ende eingang : Datum) : Ausgang :=
+  if mehrAlsSchwelle gewonnenLiter || mehrAlsSchwelle lagerLiter || mehrAlsSchwelle zugangLiter then
+    ausgang stichtag ende eingang
+  else .offen
+
+/-- § 29 Abs 3: Auch wer nichts gewonnen hat, aber 3 001 Liter lagert oder als Zugang verbucht hat, ist nach dem 15. August
+    zu spät; bei je 3 000 Litern nennt der Absatz keine Frist. -/
+theorem abs3_lager_und_zugang :
+    ausgangAbs3 0 3001 0 ⟨2026, 1, 1⟩ (bestandFrist 2026) ⟨2026, 8, 18⟩ = .verspaetet ∧
+    ausgangAbs3 0 0 3001 ⟨2026, 1, 1⟩ (bestandFrist 2026) ⟨2026, 8, 14⟩ = .rechtzeitig ∧
+    ausgangAbs3 3000 3000 3000 ⟨2026, 1, 1⟩ (bestandFrist 2026) ⟨2026, 8, 18⟩ = .offen := by
+  decide
 
 /-- Die Schwelle ist eine echte Grenze: 3 000 Liter lösen die Pflicht nicht aus, 3 001 Liter schon. Der Schritt zur
     nächsten Menge ist der kleinste mögliche. -/

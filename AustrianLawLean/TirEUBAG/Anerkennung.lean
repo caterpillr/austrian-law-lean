@@ -30,6 +30,8 @@ anhängig waren, nach diesem Gesetz weiter; diese Fälle sind nicht gesondert mo
   Abs 4 genannten Niveaupaare, aber kein wesentlicher Unterschied nach Abs 2, sagt der Wortlaut nicht, ob die Behörde
   dennoch eine Maßnahme vorschreiben darf („Abweichend vom Grundsatz der Wahlfreiheit“ setzt die Wahl nach Abs 2 voraus,
   nennt Abs 2 aber nicht). Die Antwort ist `offen`.
+* **Partieller Zugang beim Niveaupaar `a`/`e`.** § 8 Abs 5 wird über § 10 Abs 3 („sinngemäß“) auf das Niveau des ganzen
+  Berufs angewandt; das Ergebnis `nein` ruht auf dieser Lesart.
 * **Unterschiede „zur Gänze ausgeglichen“ (§ 9 Abs 3 zweiter Satz).** Sind sie ausgeglichen, darf keine Maßnahme
   vorgeschrieben werden; die Abweisung nach § 8 Abs 5 bleibt, weil sie an das Niveau anknüpft.
 
@@ -37,7 +39,7 @@ anhängig waren, nach diesem Gesetz weiter; diese Fälle sind nicht gesondert mo
 
 Gesucht am 30. Dezember 2026 (RIS, Landesverwaltungsgericht Tirol: Norm-Suche zu §§ 7 und 8, Wortsuche
 „Berufsangelegenheiten“ und „Berufsanerkennung“; VwGH „Berufsausweis“, VfGH „Berufsanerkennung“): kein Rechtssatz zu diesem
-Gesetz gefunden. Die Abkürzung der Norm im RIS ist nicht bekannt, die Suche ist deshalb nicht vollständig.
+Gesetz gefunden; die meisten Treffer wurden nur nach dem Titel beurteilt. Die Abkürzung der Norm im RIS ist nicht bekannt, die Suche ist deshalb nicht vollständig.
 
 ## Nicht modelliert
 
@@ -131,7 +133,8 @@ inductive Auflage where
 
 /-- Der Unterschied zwischen Ausbildung und Beruf. `faecher`: § 8 Abs 2 lit a (inhaltlich wesentlich andere Fächer);
     `taetigkeiten`: § 8 Abs 2 lit b (nicht erfasste Tätigkeiten mit wesentlich anderen Fächern); `ausgeglichen`: § 9 Abs 3
-    zweiter Satz (durch Berufspraxis oder lebenslanges Lernen zur Gänze ausgeglichen); `gemeinsamerRahmen`: § 11
+    zweiter Satz (durch Kenntnisse aus Berufspraxis oder lebenslangem Lernen, die eine einschlägige Stelle als gültig
+    anerkannt hat, zur Gänze ausgeglichen); `gemeinsamerRahmen`: § 11
     (die Ausbildung entspricht einem von Österreich eingeführten gemeinsamen Ausbildungsrahmen, oder die gemeinsame
     Ausbildungsprüfung ist abgelegt). -/
 structure Unterschied where

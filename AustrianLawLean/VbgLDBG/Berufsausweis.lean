@@ -3,7 +3,7 @@ import AustrianLawLean.Berufsanerkennung.Voraussetzungen
 /-!
 # Vorarlberg: partieller Berufszugang, Europäischer Berufsausweis und Vorwarnung
 
-Landesrecht Vorarlberg, Gesetzesnummer 20000091 (Landes-Dienstleistungs- und Berufsqualifikationsgesetz). Modelliert sind
+Landesrecht Vorarlberg, Gesetzesnummer 20000091 (Landes-Dienstleistungs- und Berufsrechtsgesetz). Modelliert sind
 § 20 Abs 1 und 3, § 21 Abs 2, § 22 Abs 2 bis 4, § 24 Abs 2 und 3, § 25 Abs 4 und 5 und § 29 Abs 1, 2, 4 und 6. Fassung:
 § 20 (`LVB40011738`), § 21 (`LVB40011739`), § 22 (`LVB40011740`), § 24 (`LVB40011742`), § 25 (`LVB40011743`), § 29
 (`LVB40011747`), abgerufen am 29. Dezember 2026. Die Ausstellungsfristen des § 22 Abs 5 und 6 und die drei Wochen nach
@@ -19,6 +19,8 @@ Die Fassungen gelten seit 13. Mai 2016 (LGBl. Nr. 58/2016). Anträge, Entscheidu
   Abs 2 AVG). Die Warnung und die Löschung binnen drei Tagen sind es nicht; dort bleibt der freie Tag `offen`
   (`dreiTage`).
 * **Beginn der Monatsfrist (§ 24 Abs 3).** Der Text nennt nur „binnen eines Monats“; das Modell zählt ab dem Einlangen.
+* **Weder gemeinsamer Rahmen noch Voraussetzungen erfüllt (§ 22 Abs 3 lit a).** Das Modell führt das als Anerkennung unter
+  Auflage; dass die dort „genannten Vorschriften“ die Anerkennung auch ganz versagen können, ist nicht abgebildet.
 * **Partieller Zugang (§ 20).** Die Anerkennung ist mit Bescheid vorzunehmen, wenn lit a bis c erfüllt sind und kein
   zwingender Grund nach Abs 3 entgegensteht.
 

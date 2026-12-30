@@ -30,7 +30,8 @@ theorem frage_tirol_praxisjahr :
 
 /-- **Frage:** Ihre Ausbildung unterscheidet sich wesentlich von der, die Tirol für Ihren Beruf verlangt, liegt aber auf
     derselben Stufe. Dürfen Sie wählen, ob Sie einen Lehrgang machen oder eine Prüfung ablegen?
-    **Antwort:** Ja, wenn die Unterschiede nicht schon durch Ihre Berufspraxis ausgeglichen sind, Ihre Ausbildung keinem
+    **Antwort:** Ja, wenn die Unterschiede nicht schon durch Kenntnisse aus Berufspraxis oder lebenslangem Lernen, die eine
+    einschlägige Stelle als gültig anerkannt hat, ausgeglichen sind, Ihre Ausbildung keinem
     gemeinsamen europäischen Ausbildungsrahmen entspricht, Sie keine gemeinsame Ausbildungsprüfung abgelegt haben und keine
     Verordnung die Wahl ausschließt (§§ 8, 9 und 11 Tiroler EU-Berufsangelegenheiten-Gesetz). -/
 theorem frage_tirol_wahl :
@@ -59,18 +60,18 @@ theorem frage_tirol_lehrgang_dauer :
     **Antwort:** Ja, wenn Ihr Ausbildungsnachweis aus einem EU-Mitgliedstaat (oder einem gleichgestellten Fall) stammt, Sie
     dort voll für die Tätigkeit qualifiziert sind, ein Ausgleich die ganze Vorarlberger Ausbildung bedeuten würde, sich die
     Tätigkeit sachlich abtrennen lässt und kein zwingendes öffentliches Interesse dagegen spricht (§ 20 Vorarlberger
-    Landes-Dienstleistungs- und Berufsqualifikationsgesetz). -/
+    Landes-Dienstleistungs- und Berufsrechtsgesetz). -/
 theorem frage_vorarlberg_partiell :
     partiellerZugangVbg ⟨2026, 3, 1⟩ .ja .ja .ja .ja .nein = some .ja ∧
     partiellerZugangVbg ⟨2026, 3, 1⟩ .ja .ja .ja .nein .nein = some .nein ∧
     partiellerZugangVbg ⟨2026, 3, 1⟩ .ja .ja .ja .ja .ja = some .nein := by
   decide
 
-/-- **Frage:** Sie wollen in Vorarlberg einen Europäischen Berufsausweis und Ihre Ausbildung entspricht dem gemeinsamen
+/-- **Frage:** Sie wollen sich in Vorarlberg in Ihrem Beruf niederlassen, beantragen einen Europäischen Berufsausweis und Ihre Ausbildung entspricht dem gemeinsamen
     europäischen Ausbildungsrahmen für Ihren Beruf. Muss die Landesregierung ihn ausstellen?
     **Antwort:** Ja, wenn Sie Unionsbürgerin oder Unionsbürger oder gleichgestellt sind, es für den Beruf überhaupt einen
     Berufsausweis gibt und keine begründeten Zweifel offenbleiben (§§ 21 Abs 2 und 22 Abs 2 und 4 Vorarlberger
-    Landes-Dienstleistungs- und Berufsqualifikationsgesetz). -/
+    Landes-Dienstleistungs- und Berufsrechtsgesetz). -/
 theorem frage_vorarlberg_ausweis :
     ausweisNichtAusgeschlossenVbg true true = true ∧
     ausweisQualifikationVbg ⟨2026, 3, 1⟩ .ja .nein false .ja = some .ausstellen ∧

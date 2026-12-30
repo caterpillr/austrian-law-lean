@@ -12,7 +12,7 @@ und für die Fassungen ab den dort genannten Tagen. Keine Rechtsauskunft. Siehe 
 namespace AustrianLawLean.Fragen.WaldWeideSbgStmk
 
 open AustrianLawLean.Grundlagen (Datum)
-open AustrianLawLean.StmkEinfG.Ablosung (preisAntragStmk gegenleistungKapitalStmk dachholzVorausbezug)
+open AustrianLawLean.StmkEinfG.Ablosung (preisAntragStmk gegenleistungKapitalOhneEntwertungStmk dachholzVorausbezug)
 
 /-! ## Steiermark -/
 
@@ -25,11 +25,11 @@ theorem frage_stmk_preis :
 
 /-- **Frage:** In der Steiermark sind in den Urkunden fünf Kreuzer im Jahr als Gegenleistung festgelegt. Ergibt das bei vier Prozent ein
 Kapital von 250 Cent?
-    **Antwort:** Ja. Nach § 22 Abs 2 des Steiermärkischen Einforstungs-Landesgesetzes 1983 gilt ein Kreuzer als zwei Cent, also zehn Cent im
-    Jahr. Bei vier Prozent ergibt das nach § 37 mit dem Zinsfuß 250 Cent. Offen bleibt, ob die Geldentwertung seit 1914 (§ 37) darin
-    schon enthalten ist: der Text sagt dazu nichts Ausdrückliches. -/
+    **Antwort:** Das ist offen. Ein Kreuzer gilt als zwei Cent, ohne weiteres ergäben sich 250 Cent; bei der Ablösung ist aber die
+    Geldentwertung seit 1914 zu berücksichtigen, und wie, sagt das Gesetz dort nicht (§§ 22 Abs 2 und 37 Steiermärkisches
+    Einforstungs-Landesgesetz 1983). -/
 theorem frage_stmk_gegenleistung :
-    gegenleistungKapitalStmk ⟨2024, 1, 1⟩ 5 40 = some 250 := by decide
+    gegenleistungKapitalOhneEntwertungStmk ⟨2024, 1, 1⟩ 5 40 = some 250 := by decide
 
 /-- **Frage:** Ihr Haus in der Steiermark hat ein feuersicheres Dach. Sie möchten 25 Jahre Dachholz im Voraus. Ist das möglich?
     **Antwort:** Nein, nicht nach § 11 Abs 1 Satz 1 des Steiermärkischen Einforstungs-Landesgesetzes 1983: die Agrarbehörde kann einen

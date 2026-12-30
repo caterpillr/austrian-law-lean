@@ -14,7 +14,7 @@ Die Tatbestände des § 21 Abs 1 Z 1 bis 20 und die Zuwiderhandlung nach Abs 2 s
 (`ja`, `nein`, `offen`) in `Tat` ein, nicht als 20 Aufzählungsglieder. Ob eine Handlung unter Z 7 oder Z 10 fällt, ist eine
 Rechtsfrage des Einzelfalls und steht im Modell nicht fest.
 
-* **§ 21 Abs 1 Satzteil 1:** Verwaltungsübertretung, „mit Geldstrafe von mindestens 500,- Euro bis zu 20 180,- Euro, im
+* **§ 21 Abs 1 (Strafdrohung im Schlussteil):** Verwaltungsübertretung, „mit Geldstrafe von mindestens 500,- Euro bis zu 20 180,- Euro, im
   Wiederholungsfall bis zu 40 360,- Euro“. Die Untergrenze gilt für beide Fälle. Der Schlussteil gilt für alle Ziffern 1 bis 20.
 * **§ 21 Abs 1 letzter Satz und Abs 2 letzter Satz:** „Der Versuch ist strafbar.“ Der Rahmen ist für Versuch und Vollendung
   gleich; das Modell unterscheidet beides nicht.
@@ -28,8 +28,18 @@ setzt (eine Lesart des Begriffs wird nicht festgelegt). Beträge in ganzen Cent.
 
 ## Geltungsbeginn
 
-`strafrahmen` gibt für eine Tat vor dem 18. Juli 2020 `nichtModelliert` aus. Die Beträge der früheren Fassung sind nicht
-gelesen (sie stehen in `NOR40152292`); daher wird keine Strafe davor berechnet.
+`strafrahmen` gibt für eine Tat vor dem 18. Juli 2020 `nichtModelliert` aus. Die frühere Fassung (`NOR40152292`) nennt
+dieselben Beträge, hat aber eine eigene Klausel zur gerichtlichen Strafbarkeit und abweichende Ziffern 1 und 20; sie ist nicht
+modelliert.
+
+## VStG
+
+* **Gerichtliche Strafbarkeit (§ 22 Abs 1 VStG):** § 21 bestimmt seit der Fassung 2020 nichts Eigenes dazu. Bildet die Tat den
+  Tatbestand einer in die Zuständigkeit der Gerichte fallenden strafbaren Handlung, ist sie nicht als Verwaltungsübertretung zu
+  ahnden (Eingabe `gerichtlichStrafbar`).
+* **Mindeststrafe (§ 20 VStG):** Die Untergrenze von 500 Euro ist die des § 21. Sie kann bei beträchtlichem Überwiegen der
+  Milderungsgründe oder bei Jugendlichen bis zur Hälfte unterschritten werden; auch ein Absehen nach § 45 Abs 1 Z 4 VStG
+  kommt in Betracht. Beides ist nicht modelliert.
 
 ## Rechtsprechung
 
@@ -53,7 +63,7 @@ Titelsuche „Biozidproduktegesetz“ bei Vwgh, Lvwg und Vfgh: kein Rechtssatz g
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 21 Biozidproduktegesetz (Strafrahmen, Wiederholung, Stichtag 18. 7. 2020) | `strafrahmen`, `strafrahmen_abs1_vorrang`
+-- Modultabelle: § 21 Biozidproduktegesetz (Strafrahmen, Wiederholung, Stichtag 18. 7. 2020) | `strafrahmen`
 
 namespace AustrianLawLean.BiozidG.Strafen
 
@@ -79,6 +89,8 @@ structure Tat where
   abs2 : Wertung
   /-- Wiederholungsfall (Eingabe; das Gesetz bestimmt ihn nicht). -/
   wiederholung : Wertung
+  /-- Die Tat bildet (auch) den Tatbestand einer gerichtlich strafbaren Handlung (§ 22 Abs 1 VStG). -/
+  gerichtlichStrafbar : Wertung
   deriving Repr
 
 /-- Ergebnis des Strafrahmens. -/
@@ -87,6 +99,8 @@ inductive Ergebnis where
   | strafbar (r : Rahmen)
   /-- Die Tat erfüllt weder Abs 1 noch Abs 2 (nicht: erlaubt). -/
   | keinTatbestand
+  /-- Die Tat ist gerichtlich strafbar: nicht als Verwaltungsübertretung zu ahnden (nicht: straflos). -/
+  | gerichtsvorrang
   /-- Eine Tatfrage oder der Wiederholungsfall ist offen. -/
   | offen
   /-- Die Tat liegt vor dem 18. 7. 2020: die frühere Fassung ist hier nicht modelliert. -/
@@ -99,6 +113,9 @@ def stichtag : Datum := ⟨2020, 7, 18⟩
 /-- Der Strafrahmen einer Tat nach § 21 Abs 1 und 2 in der Fassung ab 18. 7. 2020. -/
 def strafrahmen (t : Tat) : Ergebnis :=
   if t.tatzeit.lt stichtag then .nichtModelliert
+  else if t.abs1 = .nein ∧ t.abs2 = .nein then .keinTatbestand
+  else if t.gerichtlichStrafbar = .ja then .gerichtsvorrang
+  else if t.gerichtlichStrafbar = .offen then .offen
   else match t.abs1 with
     | .ja => match t.wiederholung with
       | .ja => .strafbar ⟨some 50000, 4036000⟩
@@ -115,27 +132,29 @@ def strafrahmen (t : Tat) : Ergebnis :=
 
 /-! ## Nicht-Leerheit: jedes Ergebnis wird erreicht -/
 
-example : strafrahmen ⟨⟨2021, 1, 1⟩, .ja, .nein, .nein⟩ = .strafbar ⟨some 50000, 2018000⟩ := by decide
-example : strafrahmen ⟨⟨2021, 1, 1⟩, .ja, .nein, .ja⟩ = .strafbar ⟨some 50000, 4036000⟩ := by decide
-example : strafrahmen ⟨⟨2021, 1, 1⟩, .nein, .ja, .nein⟩ = .strafbar ⟨none, 509000⟩ := by decide
-example : strafrahmen ⟨⟨2021, 1, 1⟩, .nein, .ja, .ja⟩ = .strafbar ⟨none, 1018000⟩ := by decide
-example : strafrahmen ⟨⟨2021, 1, 1⟩, .nein, .nein, .nein⟩ = .keinTatbestand := by decide
-example : strafrahmen ⟨⟨2021, 1, 1⟩, .offen, .nein, .nein⟩ = .offen := by decide
-example : strafrahmen ⟨⟨2020, 7, 17⟩, .ja, .nein, .nein⟩ = .nichtModelliert := by decide
+example : strafrahmen ⟨⟨2021, 1, 1⟩, .ja, .nein, .nein, .nein⟩ = .strafbar ⟨some 50000, 2018000⟩ := by decide
+example : strafrahmen ⟨⟨2021, 1, 1⟩, .ja, .nein, .ja, .nein⟩ = .strafbar ⟨some 50000, 4036000⟩ := by decide
+example : strafrahmen ⟨⟨2021, 1, 1⟩, .nein, .ja, .nein, .nein⟩ = .strafbar ⟨none, 509000⟩ := by decide
+example : strafrahmen ⟨⟨2021, 1, 1⟩, .nein, .ja, .ja, .nein⟩ = .strafbar ⟨none, 1018000⟩ := by decide
+example : strafrahmen ⟨⟨2021, 1, 1⟩, .nein, .nein, .nein, .nein⟩ = .keinTatbestand := by decide
+example : strafrahmen ⟨⟨2021, 1, 1⟩, .offen, .nein, .nein, .nein⟩ = .offen := by decide
+example : strafrahmen ⟨⟨2020, 7, 17⟩, .ja, .nein, .nein, .nein⟩ = .nichtModelliert := by decide
+example : strafrahmen ⟨⟨2021, 1, 1⟩, .ja, .nein, .nein, .ja⟩ = .gerichtsvorrang := by decide
+example : strafrahmen ⟨⟨2021, 1, 1⟩, .ja, .nein, .nein, .offen⟩ = .offen := by decide
 
 /-! ## Grenzen: Stichtag und Vorrang -/
 
 /-- Der Tag der Fassung zählt: am 18. 7. 2020 gilt der Rahmen, am 17. 7. 2020 nicht. -/
-example : strafrahmen ⟨⟨2020, 7, 18⟩, .ja, .nein, .nein⟩ = .strafbar ⟨some 50000, 2018000⟩ ∧
-    strafrahmen ⟨⟨2020, 7, 17⟩, .ja, .nein, .nein⟩ = .nichtModelliert := by
+example : strafrahmen ⟨⟨2020, 7, 18⟩, .ja, .nein, .nein, .nein⟩ = .strafbar ⟨some 50000, 2018000⟩ ∧
+    strafrahmen ⟨⟨2020, 7, 17⟩, .ja, .nein, .nein, .nein⟩ = .nichtModelliert := by
   decide
 
-/-- Ist Abs 1 erfüllt, hängt der Rahmen nicht von `abs2` ab, für jeden Wert von `abs2` und `wiederholung`. -/
+/-- Ausgewiesen (entfaltet die Definition): Ist Abs 1 erfüllt, hängt der Rahmen nicht von `abs2` ab, für jeden Wert von `abs2` und `wiederholung`. -/
 theorem strafrahmen_abs1_vorrang (t : Tat) (h : t.abs1 = .ja) (w : Wertung) :
     strafrahmen t = strafrahmen { t with abs2 := w } := by
   simp [strafrahmen, h]
 
-/-- Ohne Tatbestand nach Abs 1 und Abs 2 gibt es keine Strafe nach diesem Paragraphen (nach dem Stichtag). -/
+/-- Ausgewiesen (entfaltet die Definition): Ohne Tatbestand nach Abs 1 und Abs 2 gibt es keine Strafe nach diesem Paragraphen (nach dem Stichtag). -/
 theorem keinTatbestand_nach_stichtag (t : Tat) (h1 : t.abs1 = .nein) (h2 : t.abs2 = .nein)
     (hz : t.tatzeit.lt stichtag = false) : strafrahmen t = .keinTatbestand := by
   simp [strafrahmen, h1, h2, hz]

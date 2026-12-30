@@ -5,10 +5,10 @@ import AustrianLawLean.Grundlagen.Wertung
 # Weingesetz 2009: Hektarhöchstmenge (§ 23 Abs 1 bis 3)
 
 RIS, Weingesetz 2009 (Gesetzesnummer `20006524`), geltende Fassung am 30. Dezember 2026.
-Fassung: § 23 (`NOR40181271`), Weingesetz 2009 (Gesetzesnummer `20006524`), Fassung ab 14. Juni 2016. Frühere Fassungen (vom 7. August 2013 bis 13. Juni 2016 und vom 18. November 2009 bis 6. August 2013): Der Reader hat sie gelesen,
-mit gleichen Zahlen; das Modell rechnet sie nicht, und jeder Stichtag davor gibt `nichtGeprueft`.
+Fassung: § 23 (`NOR40181271`), Weingesetz 2009 (Gesetzesnummer `20006524`), Fassung ab 14. Juni 2016. Frühere Fassungen (vom 7. August 2013 bis 13. Juni 2016 und vom 18. November 2009 bis 6. August 2013): Sie kennen nur 9 000 kg und 6 750 l, nicht die höhere
+Grenze nach der Umstellung; das Modell rechnet sie nicht, und jeder Stichtag davor gibt `nichtGeprueft`.
 
-Die Verordnung nach § 23 Abs 2 Satz 3 (Senkung oder Erhöhung um bis zu 20 % für ein Jahr) ist nicht modelliert; die
+Die Verordnung nach § 23 Abs 2 Satz 3 (bis zur Umstellung: Senkung oder Erhöhung um bis zu 20 % für ein Jahr) ist nicht modelliert; die
 Umstellung nach § 24 ist eine Tatsache, die als Eingabe kommt. Für ein Jahr mit einer solchen Verordnung sind die festen Zahlen nicht sicher.
 
 ## Geltungsbeginn
@@ -58,13 +58,14 @@ Ein VwGH-Erkenntnis von 17. 10. 2002, 2002/17/0178, betrifft das Weingesetz 1999
 * An der Grenze heißt Gleichheit „eingehalten“: 9 000 kg Trauben auf einem Hektar sind nicht mehr als 9 000 kg, 9 001 kg
   sind mehr (Sätze `grenze_vor_umstellung_scharf`, `grenze_nach_umstellung_scharf`).
 * Abs 1 ist ein Verbot des Inverkehrbringens über der Grenze; seine Strafe (§ 61) ist hier nicht modelliert. Die Modellfolge ist die des Abs 3: „Wein ohne Rebsorten- und Jahrgangsbezeichnung“ (Satz `ueberschritten_folge_abs3`).
-* Ohne Umstellungsnachweis oder vor 14. Juni 2016 entscheidet das Modell nicht (Satz `vor_fassungsbeginn_nicht_geprueft`).
+* Ohne Umstellungsnachweis oder vor 14. Juni 2016 entscheidet das Modell nicht (für den 13. Juni 2016:
+  `vor_fassungsbeginn_nicht_geprueft`).
 
 ## Nicht modelliert
 
-* § 23 Abs 2 Satz 3: die Verordnung, die die Grenze für ein Jahr um bis zu 20 % senkt oder erhöht. Die Grenze ist ohne
+* § 23 Abs 2 Satz 3: die (nur bis zur Umstellung mögliche) Verordnung, die die Grenze für ein Jahr um bis zu 20 % senkt oder erhöht. Die Grenze ist ohne
   Verordnung gerechnet; ein Jahr mit Verordnung ist nicht geprüft.
-* Frühere Fassungen von § 23 (vor 14. Juni 2016): vom Reader gelesen, nicht modelliert; Stichtag davor `nichtGeprueft`.
+* Frühere Fassungen von § 23 (vor 14. Juni 2016): nicht modelliert; Stichtag davor `nichtGeprueft`.
 * § 24 (Rebflächenverzeichnis), § 26 (Genehmigung von Rebpflanzungen): nicht Gegenstand dieses Moduls.
 * Die Verwaltungsstrafen nach § 61 bei Verstoß: nicht modelliert.
 
@@ -172,8 +173,8 @@ theorem vor_fassungsbeginn_nicht_geprueft (umst : Umstellung) (einheit : Einheit
   have h : Datum.lt ⟨2016, 6, 13⟩ fassungBeginn = true := by decide
   simp [pruefen, h]
 
-/-- Jeder Ausgang der Prüfung kommt in einem Beispiel vor: eingehalten (bei 0 m² Fläche und 0 kg), überschritten
-    (1 kg bei 0 m²: die Grenze ist dann 0) und nicht geprüft (Stichtag 15. August 2015). -/
+/-- Jeder Ausgang der Prüfung kommt in einem Beispiel vor: eingehalten (0 kg auf einem Hektar), überschritten
+    (1 kg bei 0 m²: die Grenze ist dann 0) und nicht geprüft (Stichtag 1. August 2015). -/
 theorem alle_ergebnisse_belegt :
     pruefen ⟨2026, 8, 1⟩ .vor .trauben 10000 0 = .eingehalten ∧
     pruefen ⟨2026, 8, 1⟩ .vor .trauben 0 1 = .ueberschritten ∧
