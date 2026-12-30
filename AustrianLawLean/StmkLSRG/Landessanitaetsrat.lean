@@ -103,7 +103,9 @@ namespace AustrianLawLean.StmkLSRG.Landessanitaetsrat
 open AustrianLawLean.Grundlagen
 
 /-- Zahl der Sitze nach § 2 Abs 1: der Leiter der Organisationseinheit (Z 1), eine Person des Gesundheitsfonds (Z 2) und neun Mitglieder
-    (Z 3). Ersatzmitglieder zählen nicht (Lesart, siehe Annahmen). @key 20001466/p2/abs1 -/
+    (Z 3). Ersatzmitglieder zählen nicht (Lesart, siehe Annahmen). @key 20001466/p2/abs1
+    @nicht-modelliert 20001466/p2/abs2: Teilnahme ohne Stimmrecht und Beiziehung, keine Zahl
+    @nicht-modelliert 20001466/p2/abs3: Beiziehung weiterer Fachkundiger, keine Zahl -/
 def mitgliederZahl : Nat := 1 + 1 + 9
 
 theorem mitgliederZahl_elf : mitgliederZahl = 11 := rfl
@@ -116,7 +118,11 @@ def geltungsbeginn : Datum := { jahr := 2019, monat := 3, tag := 21 }
     Nachfolger schon bestellt sind. Die Frist rechnet `Datum.plusMonate` (Lesart). Vor dem Geltungsbeginn, auch für eine Periode, die
     davor endete, `none`. @key 20001466/p3/abs1
     @nicht-modelliert 20001466/p3/abs2: Vorschlagsrechte, Bestellung durch die Landesregierung, keine Rechnung
-    @nicht-modelliert 20001466/p3/abs4: Ausscheiden aus Gründen, die eine Wertung verlangen -/
+    @nicht-modelliert 20001466/p3/abs3: Vorschlag des Gesundheitsfonds und der Körperschaften, Verfahren
+    @nicht-modelliert 20001466/p3/abs4: Ausscheiden aus Gründen, die eine Wertung verlangen
+    @nicht-modelliert 20001466/p3/abs5: Nachbestellung für die restliche Dauer, Verfahren nach Abs 2
+    @nicht-modelliert 20001466/p3/abs6: Abberufung in derselben Weise, Verfahren
+    @nicht-modelliert 20001466/p3/abs7: Ersatzmitglieder, Verweis auf Abs 1 bis 6 -/
 def weiterAusuebungZulaessig (ende heute : Datum) (neuBestellt : Bool) : Option Bool :=
   if Datum.lt ende geltungsbeginn || Datum.lt heute geltungsbeginn then none
   else some (!neuBestellt && Datum.le heute (Datum.plusMonate ende 6))
@@ -165,7 +171,9 @@ def beschlussfaehig (anwesend : Nat) (vorsitzOderStellvertretung : Bool) : Bool 
 
 /-- Beschluss (§ 7 Abs 2 und 3): mehr als die Hälfte der Anwesenden stimmt dafür; bei Gleichstand entscheidet der Vorsitz, der zuletzt
     stimmt (Lesart: der Vorsitz zählt zu den Anwesenden und zu den Stimmen dafür). Ohne Beschlussfähigkeit (`quorum`, Eingabe) kein
-    Beschluss. Mehr Stimmen dafür als Anwesende: `none`. @key 20001466/p7/abs2 -/
+    Beschluss. Mehr Stimmen dafür als Anwesende: `none`. @key 20001466/p7/abs2
+    Die Reihenfolge der Stimmabgabe (§ 7 Abs 3 Satz 2) ist mit dem Vorsitz als letzter Stimme modelliert.
+    @key 20001466/p7/abs3 -/
 def beschlossen (quorum : Bool) (anwesend dafuer : Nat) (vorsitzDafuer : Bool) : Option Bool :=
   if dafuer ≤ anwesend then
     some (quorum && (decide (anwesend < 2 * dafuer) || (decide (2 * dafuer = anwesend) && vorsitzDafuer)))
@@ -187,7 +195,8 @@ inductive Einberufer where
   deriving DecidableEq, Repr
 
 /-- Einberufungsbefugnis (§ 6 Abs 3): solange kein Vorsitz gewählt ist, beruft die Leitung der Organisationseinheit ein.
-    @key 20001466/p6/abs3 -/
+    @key 20001466/p6/abs3
+    @nicht-modelliert 20001466/p6/abs1: Sitzungen als Form, keine Rechnung -/
 def einberufer (vorsitzGewaehlt : Bool) : Einberufer :=
   if vorsitzGewaehlt then .vorsitz else .leiterOrganisation
 
