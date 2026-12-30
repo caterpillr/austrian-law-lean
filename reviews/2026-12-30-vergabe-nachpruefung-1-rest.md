@@ -47,3 +47,11 @@ Kurz: OoeF, TirF, WienF = `…/Fristen.lean` der Module `OoeVergaberechtsschutz`
 1 %/20.000 € und 40.000 € (nur Tir) stimmen mit dem Text. Die Lesart Satz 1 für Nicht-Bieter mit Z 3/4 folgt aus dem Wortlaut („Abweichend“ erfasst
 nur die genannten Fälle). „Gewahrt, wenn abgesendet“ steht ausdrücklich nur beim Satz zur einstweiligen Verfügung und ist sonst als Lesart genannt.
 Die Cent-Rechnung ist sachgerecht.
+
+## Erledigung
+
+Die Module wurden neu aufgebaut (gemeinsamer Kern `LandesVergabe/Fristkern.lean`); in der Reihenfolge der Funde oben behoben sind: die
+Antragsarten bei der Wiener Feststellungsentscheidung, die Hemmung bei Entscheidungsfristen und die COVID-Grenze bei Feststellungsfristen,
+die Verfahrenshilfe, die Verfahrensart bei der Mutwillensstrafe, die Ausnahme nur für Z 2, die Zuschlagsgrenze, die Einwendungsfristen,
+die Frage zur Zuschlagserteilung, die Spanne beim Fristbeginn am Folgetag, Tirols § 28 Abs 4 und die Kopftexte. Eine zweite
+Gegenprüfung steht in `2026-12-30-vergabe-nachpruefung-1-rest-b.md`.
