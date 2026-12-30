@@ -9,3 +9,7 @@ Anlass: Bei der Durchsicht von PR #1552 fiel auf, dass LGBl. Nr. 95/2026 (Kärnt
 - **Offen:** Anträge von 2026 ohne Entscheidung bis zum Jahresende (keine Übergangsregel). Als `offen` ausgewiesen.
 - **Nicht geprüft:** ob es eine Nachfolgeleistung gibt; die konsolidierte Fassung im RIS zeigte am 30. Dezember 2026 noch den alten Text.
 - Kein zweites unabhängiges Review.
+
+## Gate
+
+Volles Gate am 30. Dezember 2026 auf `dcab5bd0b` (gemeinsam mit PR #1552, ASVG Paket 19: §§ 460 bis 489): alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
