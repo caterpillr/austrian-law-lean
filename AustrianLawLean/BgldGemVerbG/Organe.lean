@@ -8,12 +8,12 @@ import AustrianLawLean.Grundlagen.Fristende
 Keine Rechtsauskunft. Siehe README.
 
 Gesetz: Bgld. Gemeindeverbandsgesetz, Gesetzesnummer 10000202 (Gesamtfassung in Kraft am 30. 12. 2026, RIS).
-Fassung: Bgld. Gemeindeverbandsgesetz, Gesetzesnummer `10000202`: § 8 (`LBG12003154`), § 9 (`LBG12003155`), § 22 (`LBG40015423`),
-§ 30 (`LBG40009309`); § 8, § 9 und § 30 seit dem Inkrafttreten am 31. 12. 1986 (das RIS führt keine frühere Fassung), § 22 seit 1. 1. 2014.
+Fassung: Bgld. Gemeindeverbandsgesetz, Gesetzesnummer `10000202`: § 8 (`LBG12003154`), § 9 (`LBG12003155`), § 22 (`LBG40015423`);
+§ 8 und § 9 seit dem Inkrafttreten am 31. 12. 1986 (das RIS führt keine frühere Fassung), § 22 seit 1. 1. 2014.
 
 ## Geltungsbeginn
 
-§ 8, § 9 und § 30 gelten nach dem RIS seit dem Inkrafttreten am 31. 12. 1986. § 22 gilt in dieser Fassung seit 1. 1. 2014;
+§ 8 und § 9 gelten nach dem RIS seit dem Inkrafttreten am 31. 12. 1986. § 22 gilt in dieser Fassung seit 1. 1. 2014;
 für ein Ereignis davor ist das Ende `none` (‚nicht geregelt in der hier modellierten Fassung‘), nie „nein“, weil die Fassungen von
 2009 und 1986 nicht gelesen sind.
 
@@ -65,7 +65,7 @@ Die Fristen der § 8 Abs 2 und § 9 Abs 2 sind Organfristen; § 22 ist eine Fris
   (§ 27 Abs 1 ff.). Für andere Verbände regelt § 13 Abs 2 den Maßstab durch die Satzung. Die Berechnung ist nicht modelliert.
 * § 11 und § 23 (Geschäftsführung und Haushalt nach der Bgld. Gemeindeordnung 2003): Verweise, nicht abgebildet.
 * § 13 (Kostenersatz, Aufteilungsmaßstäbe Nutzen, Verwaltungsakte, Einwohner, Finanzkraft): die Wahl des Maßstabs ist eine
-  Regelung der Satzung; nicht modelliert. Der Befund zur Einwohnerzahl gilt nur für § 30.
+  Regelung der Satzung; nicht modelliert.
 * § 14 bis § 16, § 17 bis § 20 (Streit, Vermögen, Beitritt, Auflösung): Entscheidungen der Landesregierung ohne Frist oder mit
   Wertungen (Zweckmäßigkeit, Funktion). Nicht modelliert.
 * § 19 (übertragener Wirkungsbereich, Beschwerde an das Landesverwaltungsgericht): Zuständigkeitsregel ohne Frist im Gesetz.
