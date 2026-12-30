@@ -32,22 +32,14 @@ als Liste, davon einzeln gelesen die hier genannten; die übrigen nicht gelesen.
 * OGH RS0085689 (`ECLI:AT:OGH0002:1985:RS0085689`): Verkürzung durch gesetzwidrigen Abzug ist am vereinbarten Entgelt zu messen (nicht gerechnet).
 * OGH RS0118065 (`ECLI:AT:OGH0002:2003:RS0118065`): Im Sozialversicherungsrecht ist bei einem Scheinverzicht auf Unterhalt das verdeckte Geschäft maßgebend.
 * OGH RS0083793 und RS0111048 (Einkommen des geschäftsführenden Gesellschafters, Pensionsrecht): gelesen, andere Frage, nicht gerechnet.
+* VwGH Ra 2021/08/0153 (`ECLI:AT:VWGH:2023:RA2021080153.L08`) zur Zurechnung nach Abs 5 Z 3: »Auf eine allfällige Missbrauchs- oder
+  Umgehungsabsicht kommt es demnach nicht an«.
 * VwGH 2009/08/0041 (`ECLI:AT:VWGH:2012:2009080041.X01`): »Weichen die "wahren Verhältnisse" jedoch vom Vertrag ab, dann ist dies ein Indiz dafür, dass nur ein Scheinvertrag vorliegt.«
 * VwGH 2008/08/0176 (`ECLI:AT:VWGH:2011:2008080176.X01`): »Ein Missbrauch von Formen und Gestaltungsmöglichkeiten des bürgerlichen Rechtes iSd § 539a ASVG liegt jedenfalls dann vor, wenn die Gestaltung der rechtlichen Verhältnisse anders als mit der Absicht der Umgehung gesetzlicher Verpflichtungen nicht erklärt werden kann.«
 * VwGH 2008/08/0157 (`ECLI:AT:VWGH:2011:2008080157.X02`): »Die einvernehmliche Auflösung eines Arbeitsverhältnisses stellt grundsätzlich keinen Missbrauch von Formen und Gestaltungsmöglichkeiten des bürgerlichen Rechts dar.«
 * VwGH Ra 2025/08/0048 (`ECLI:AT:VWGH:2026:RA2025080048.L13`): Für ein Beschäftigungsverhältnis nach § 4 Abs 2 und 4 zählt vorrangig, wie das Verhältnis tatsächlich gelebt wird, nicht die Bezeichnung.
 * VwGH Ra 2025/08/0098 (`ECLI:AT:VWGH:2026:RA2025080098.L01`): Die Zerlegung laufender Leistungen in ‚Werke‘ ändert nichts an einem Dauerschuldverhältnis.
 * VwGH Ra 2026/08/0057 (`ECLI:AT:VWGH:2026:RA2026080057.L01`): Dem anders gelebten oder zum Schein geschlossenen Vertrag kommt die Vermutung der Richtigkeit nicht zu, auch wenn er eine Pflichtversicherung begründen soll.
-
-## Spannungen
-
-### Missbrauch und Absicht (§ 539a Abs 2 und 5)
-
-**Art:** Gerichte.
-**Wortlaut:** § 539a Abs 2 nennt keine Umgehungsabsicht.
-**Rechtsprechung:** VwGH 2008/08/0176: Missbrauch liegt ‚jedenfalls‘ vor, wenn die Gestaltung anders als mit Umgehungsabsicht nicht
-erklärbar ist. VwGH Ra 2021/08/0153 (`ECLI:AT:VWGH:2023:RA2021080153.L08`) zur Zurechnung nach Abs 5 Z 3: »Auf eine allfällige Missbrauchs- oder Umgehungsabsicht kommt es demnach nicht an«.
-**Modell:** Die Umgehungsabsicht ist eine hinreichende, keine notwendige Voraussetzung: Fehlt sie, bleibt der Missbrauch offen.
 
 ## Befunde
 
@@ -57,14 +49,15 @@ erklärbar ist. VwGH Ra 2021/08/0153 (`ECLI:AT:VWGH:2023:RA2021080153.L08`) zur 
 ## Annahmen
 
 (1) Gestaltungen und Rechtsgeschäfte sind Kennungen (Zahlen); welche Gestaltung angemessen ist, ist Eingabe. (2) Ist ein
-Scheingeschäft festgestellt, wird das verdeckte Geschäft nicht zusätzlich auf Missbrauch geprüft. (3) § 539 ist nur auf Vereinbarungen
+Scheingeschäft festgestellt, wird das verdeckte Geschäft nicht zusätzlich auf Missbrauch geprüft. Die Umgehungsabsicht behandelt das
+Modell beim Missbrauch als hinreichend, nicht als nötig (VwGH 2008/08/0176: ‚jedenfalls‘). (3) § 539 ist nur auf Vereinbarungen
 im Voraus angewendet; über spätere Vereinbarungen sagt der Satz nichts.
 
 ## Nicht modelliert
 
 * @nicht-modelliert 10008147/p540: Fortbestand von Aufgaben, die andere Gesetze oder Vereinbarungen den Trägern übertragen haben; welche Aufgabe übertragen ist, steht dort, § 540 ändert nichts daran.
-* @nicht-modelliert 10008147/p541: Einstellung und Rückforderung nach § 23 Verbotsgesetz 1947; setzt eine Einstellungsanordnung aus der Nachkriegszeit gegen damals erwachsene Personen voraus, die heute über neunzig wären; eine neue Einstellung kommt nicht vor.
-* @nicht-modelliert 10008147/p542: Rückerwerb erstatteter Beiträge durch Frauen, die bei der Eheschließung Beiträge erstattet bekamen und einen Nachteil aus den Gründen des § 500 (1933 bis 1945) erlitten; das verlangt eine Beschäftigung vor 1945, die Betroffenen wären heute rund hundert.
+* @nicht-modelliert 10008147/p541: Einstellung und Rückforderung nach § 23 Verbotsgesetz 1947; setzt eine Einstellungsanordnung aus der Nachkriegszeit voraus; eine neue Einstellung kommt nicht mehr vor.
+* @nicht-modelliert 10008147/p542: Rückerwerb erstatteter Beiträge durch Frauen, die bei der Eheschließung Beiträge erstattet bekamen und einen Nachteil aus den Gründen des § 500 (1933 bis 1945) erlitten; das verlangt eine Beschäftigung vor 1945.
 * @nicht-modelliert 10008147/p543: Außerkrafttreten der Gesetze von vor 1956 und Fortgeltung von Satzungen und Verordnungen bis zu einer Neuregelung; die Neuregelungen sind seit Jahrzehnten erfolgt, die unberührten Gesetze (Opferfürsorge, Kriegsopferversorgung) gelten aus sich selbst.
 * @nicht-modelliert 10008147/p545: Vollziehungsklausel (zuständige Ministerien), ohne Rechtsfolge im Einzelfall.
 * @nicht-modelliert 10008147/p545a: unmittelbare Bundesverwaltung für die §§ 412, 414 und 452a; Zuständigkeit innerhalb des Ministeriums.

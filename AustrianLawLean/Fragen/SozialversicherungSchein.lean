@@ -16,7 +16,7 @@ open AustrianLawLean.ASVG
 /-! ## Vertrag und Wirklichkeit -/
 
 /-- **Frage:** In Österreich steht auf Ihrem Vertrag „Werkvertrag“, gearbeitet wird aber wie bei einer Anstellung. Zählt für die Sozialversicherung die Überschrift?
-    **Antwort:** Nein, es zählt, was tatsächlich gelebt wird (§ 539a Abs 1 ASVG). Ob daraus eine Pflichtversicherung folgt, richtet sich nach den Merkmalen des § 4 ASVG. Sammeln Sie, was Arbeitszeit, Weisungen und Arbeitsmittel belegt, und bitten Sie die Österreichische Gesundheitskasse um Prüfung. -/
+    **Antwort:** Nein, es zählt, was tatsächlich gelebt wird (§ 539a Abs 1 ASVG). Ob daraus eine Pflichtversicherung folgt, richtet sich nach den Merkmalen des § 4 ASVG. Sammeln Sie, was Arbeitszeit, Weisungen und Arbeitsmittel belegt, bitten Sie die Österreichische Gesundheitskasse um Prüfung und verlangen Sie darüber einen Bescheid (§ 410 Abs 1 Z 7 ASVG). Warten Sie nicht: Das Recht, Beiträge festzustellen, verjährt grundsätzlich drei Jahre nach Fälligkeit, in manchen Fällen erst nach fünf (§ 68 Abs 1 ASVG). -/
 theorem frage_werkvertrag_gelebt_als_anstellung :
     Sachverhalt539a.massgeblich ⟨1, .abweichend 2, .nein, none, .nein, none⟩ = some 2 := by
   decide
@@ -36,7 +36,7 @@ theorem frage_dienstgeberanteil_selbst_zahlen :
 /-! ## Alte Berufskrankheit -/
 
 /-- **Frage:** Sie hatten am 1. August 1998 in Österreich eine Krankheit, die erst durch die Gesetzesänderung dieses Jahres als Berufskrankheit gilt, und haben nie einen Antrag gestellt. Geht das heute noch?
-    **Antwort:** Ja, die Leistungen der Unfallversicherung gibt es auch nach Ablauf der damaligen Frist (§ 575 Abs 11 ASVG). Sie beginnen aber frühestens mit dem Tag Ihres Antrags. Voraussetzung ist, dass die Erkrankung nach dem 31. Dezember 1955 eingetreten ist. Stellen Sie den Antrag bei der Allgemeinen Unfallversicherungsanstalt. -/
+    **Antwort:** Ja, Sie können den Antrag noch stellen (§ 575 Abs 11 ASVG). Leistungen gibt es dann frühestens ab dem Tag Ihres Antrags, und nur, wenn die Erkrankung nach dem 31. Dezember 1955 eingetreten ist und die übrigen Voraussetzungen erfüllt sind, für eine Rente etwa eine ausreichende Minderung der Erwerbsfähigkeit. Stellen Sie den Antrag bei der Allgemeinen Unfallversicherungsanstalt und verlangen Sie einen Bescheid; gegen ihn können Sie beim Arbeits- und Sozialgericht klagen. -/
 theorem frage_alte_berufskrankheit_heute :
     NachantraegeAltfaelle547.beginn .berufskrankheit1998 ja ⟨1990, 5, 2⟩ ⟨2026, 12, 30⟩ = .fruehestens ⟨2026, 12, 30⟩ := by
   decide +kernel

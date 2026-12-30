@@ -759,7 +759,7 @@
 | [`ASVG/Erstattungskodex351c.lean`](AustrianLawLean/ASVG/Erstattungskodex351c.lean) | §§ 351c bis 351j ASVG, VwGH Ra 2016/08/0090, OGH RS0133208 | `asvg_preisband_nie_unter_rezeptgebuehr`, `asvg_umsatzschwelle_ueber_750000` |
 | [`ASVG/Faelligkeit58.lean`](AustrianLawLean/ASVG/Faelligkeit58.lean) | §§ 54a bis 59 ASVG, VwGH Ra 2022/08/0146 | `asvg_einzahlungsfrist58`, `asvg_beitragsschuldner58` |
 | [`ASVG/Formalversicherung21.lean`](AustrianLawLean/ASVG/Formalversicherung21.lean) | §§ 21, 22 ASVG | `asvg_formalversicherung_vier_bedingungen` |
-| [`ASVG/FortgeltungAltrecht551.lean`](AustrianLawLean/ASVG/FortgeltungAltrecht551.lean) | §§ 547 bis 593 ASVG (fortgeltendes altes Recht), OGH RS0089482, RS0089950 | `asvg_551_10_altes_recht`, `asvg_581_5_beispiele`, `asvg_572_4_beispiele`, `asvg_563_8_beispiele` |
+| [`ASVG/FortgeltungAltrecht551.lean`](AustrianLawLean/ASVG/FortgeltungAltrecht551.lean) | §§ 547 bis 593 ASVG (fortgeltendes altes Recht), OGH RS0089482, RS0089950 | `asvg_551_10_altes_recht`, `asvg_581_5_beispiele`, `asvg_563_4_beispiele`, `asvg_572_4_beispiele`, `asvg_563_8_beispiele` |
 | [`ASVG/FreiwilligeVersicherung16.lean`](AustrianLawLean/ASVG/FreiwilligeVersicherung16.lean) | §§ 16, 16a, 17, 18, 18a, 19, 20, 22a ASVG | `asvg_kv_sechs_monate_mindestdauer`, `asvg_weiterversicherung_bis_monatsende` |
 | [`ASVG/Gesamtrente210.lean`](AustrianLawLean/ASVG/Gesamtrente210.lean) | § 210 ASVG, OGH RS0123628, RS0130357 | `asvg_210_schwelle`, `asvg_210_abgefunden`, `asvg_210_rueckwirkend` |
 | [`ASVG/Gesamtvertrag341.lean`](AustrianLawLean/ASVG/Gesamtvertrag341.lean) | §§ 338, 341, 342, 342a, 342b, 343a, 343e ASVG, VfGH G48/10 | `asvg_altersgrenze_ohne_einigung`, `asvg_uebergangsvertrag_ab_zwei_ausschreibungen` |

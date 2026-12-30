@@ -51,7 +51,7 @@ richtet sich nach den allgemeinen Vorschriften. (3) Fällt das Ende einer Antrag
 * @nicht-modelliert 10008147/p564/abs2: Inkrafttreten.
 * @nicht-modelliert 10008147/p564/abs3: § 4 Abs 5 (freier Dienstvertrag, Fassung 1996) nur für Vereinbarungen nach dem 30. Juni 1996; § 4 Abs 5 gibt es in dieser Form nicht mehr.
 * @nicht-modelliert 10008147/p564/abs4: Regelmäßigkeit nach dem damaligen § 4 Abs 5 mit Rücksicht auf ältere Vereinbarungen; Norm nicht mehr in Kraft.
-* @nicht-modelliert 10008147/p564/abs5: Ausnahme der Versicherten nach § 4 Abs 4 (1996) von GSVG und BSVG, Zuordnungsregel zwischen den Versicherungssystemen ohne eigene Rechnung; die verwiesenen Vorschriften sind nicht im Korpus.
+* @nicht-modelliert 10008147/p564/abs5: Ausnahme der Versicherten nach § 4 Abs 4 (1996) von GSVG und BSVG: § 4 Abs 2 Z 3 GSVG steht in der geltenden Fassung nicht mehr; die BSVG-Vorschriften wurden nicht geprüft.
 * @nicht-modelliert 10008147/p564/abs6: Meldefristen ab November 1996: verstrichen.
 * @nicht-modelliert 10008147/p564/abs7: Meldefristen Juli bis September 1996: verstrichen.
 * @nicht-modelliert 10008147/p564/abs7a: Kunstschaffende erst ab 1998 nach § 4 Abs 4 und 5 versichert: erledigt durch spätere Regelungen.
@@ -213,7 +213,9 @@ inductive Nachantrag where
   | beguenstigte588
   deriving DecidableEq, Repr
 
-/-- Beginn: rechtzeitig ab dem genannten Tag, sonst ab dem Monatsersten nach dem Antrag. Beim § 592 Abs 3 lief das Jahr ab 1. März
+/-- Beginn: rechtzeitig ab dem genannten Tag, sonst ab dem Monatsersten nach dem Antrag. `voraussetzung`: die Person erhält den
+    Anspruch erst auf Grund der genannten Neuregelung (bei § 588 Abs 13: die Pension ist zuerkannt und besteht); ohne sie erfasst die Regel
+    den Antrag nicht. Beim § 592 Abs 3 lief das Jahr ab 1. März
     2002; sein Ende fiel auf einen Samstag, dazwischen offen. Beim § 588 Abs 13 fiel der 31. Dezember 2000 auf einen Sonntag (offen bis
     2. Jänner 2001).
     @key 10008147/p551/abs4
@@ -221,32 +223,37 @@ inductive Nachantrag where
     @key 10008147/p551/abs18
     @key 10008147/p592/abs3/satz1
     @key 10008147/p588/abs13 -/
-def nachantragBeginn (n : Nachantrag) (antrag : Datum) : Beginn :=
-  match n with
-  | .witwen551 | .beguenstigte551 =>
-    if Datum.le antrag ⟨1994, 6, 30⟩ then .ab ⟨1993, 7, 1⟩ else .ab (folgenderMonatserster antrag)
-  | .beguenstigte588 =>
-    if Datum.le antrag ⟨2000, 12, 31⟩ then .ab ⟨2000, 1, 1⟩
-    else if Datum.le antrag ⟨2001, 1, 2⟩ then .offen
-    else .ab (folgenderMonatserster antrag)
-  | .beguenstigte592 =>
-    if Datum.le antrag ⟨2003, 2, 28⟩ then .ab ⟨2002, 3, 1⟩
-    else if Datum.le antrag ⟨2003, 3, 3⟩ then .offen
-    else .ab (folgenderMonatserster antrag)
+def nachantragBeginn (n : Nachantrag) (voraussetzung : Wertung) (antrag : Datum) : Beginn :=
+  match voraussetzung with
+  | .nein => .nichtErfasst
+  | .offen => .offen
+  | .ja => match n with
+    | .witwen551 | .beguenstigte551 =>
+      if Datum.le antrag ⟨1994, 6, 30⟩ then .ab ⟨1993, 7, 1⟩ else .ab (folgenderMonatserster antrag)
+    | .beguenstigte588 =>
+      if Datum.le antrag ⟨2000, 12, 31⟩ then .ab ⟨2000, 1, 1⟩
+      else if Datum.le antrag ⟨2001, 1, 2⟩ then .offen
+      else .ab (folgenderMonatserster antrag)
+    | .beguenstigte592 =>
+      if Datum.le antrag ⟨2003, 2, 28⟩ then .ab ⟨2002, 3, 1⟩
+      else if Datum.le antrag ⟨2003, 3, 3⟩ then .offen
+      else .ab (folgenderMonatserster antrag)
 
 /-- Fristen 30. 6. 1994, Jahreswechsel 2000/2001 und Februar/März 2003 an ihren Nachbartagen. -/
 theorem asvg_nachantrag_beispiele :
-    nachantragBeginn .witwen551 ⟨1994, 6, 30⟩ = .ab ⟨1993, 7, 1⟩ ∧
-    nachantragBeginn .witwen551 ⟨1994, 7, 1⟩ = .ab ⟨1994, 8, 1⟩ ∧
-    nachantragBeginn .beguenstigte551 ⟨2026, 12, 2⟩ = .ab ⟨2027, 1, 1⟩ ∧
-    nachantragBeginn .beguenstigte592 ⟨2003, 2, 28⟩ = .ab ⟨2002, 3, 1⟩ ∧
-    nachantragBeginn .beguenstigte592 ⟨2003, 3, 1⟩ = .offen ∧
-    nachantragBeginn .beguenstigte592 ⟨2003, 3, 3⟩ = .offen ∧
-    nachantragBeginn .beguenstigte592 ⟨2003, 3, 4⟩ = .ab ⟨2003, 4, 1⟩ ∧
-    nachantragBeginn .beguenstigte588 ⟨2000, 12, 31⟩ = .ab ⟨2000, 1, 1⟩ ∧
-    nachantragBeginn .beguenstigte588 ⟨2001, 1, 1⟩ = .offen ∧
-    nachantragBeginn .beguenstigte588 ⟨2001, 1, 2⟩ = .offen ∧
-    nachantragBeginn .beguenstigte588 ⟨2001, 1, 3⟩ = .ab ⟨2001, 2, 1⟩ := by decide +kernel
+    nachantragBeginn .witwen551 .ja ⟨1994, 6, 30⟩ = .ab ⟨1993, 7, 1⟩ ∧
+    nachantragBeginn .witwen551 .ja ⟨1994, 7, 1⟩ = .ab ⟨1994, 8, 1⟩ ∧
+    nachantragBeginn .beguenstigte551 .ja ⟨2026, 12, 2⟩ = .ab ⟨2027, 1, 1⟩ ∧
+    nachantragBeginn .beguenstigte592 .ja ⟨2003, 2, 28⟩ = .ab ⟨2002, 3, 1⟩ ∧
+    nachantragBeginn .beguenstigte592 .ja ⟨2003, 3, 1⟩ = .offen ∧
+    nachantragBeginn .beguenstigte592 .ja ⟨2003, 3, 3⟩ = .offen ∧
+    nachantragBeginn .beguenstigte592 .ja ⟨2003, 3, 4⟩ = .ab ⟨2003, 4, 1⟩ ∧
+    nachantragBeginn .beguenstigte588 .ja ⟨2000, 12, 31⟩ = .ab ⟨2000, 1, 1⟩ ∧
+    nachantragBeginn .beguenstigte588 .ja ⟨2001, 1, 1⟩ = .offen ∧
+    nachantragBeginn .beguenstigte588 .ja ⟨2001, 1, 2⟩ = .offen ∧
+    nachantragBeginn .beguenstigte588 .ja ⟨2001, 1, 3⟩ = .ab ⟨2001, 2, 1⟩ ∧
+    nachantragBeginn .witwen551 .nein ⟨1994, 6, 30⟩ = .nichtErfasst ∧
+    nachantragBeginn .beguenstigte592 .offen ⟨2026, 1, 1⟩ = .offen := by decide +kernel
 
 /-- Zu welchem Zeitpunkt die Leistungsvoraussetzungen geprüft werden. -/
 inductive Pruefzeitpunkt where
@@ -266,13 +273,16 @@ theorem asvg_pruefzeitpunkt_beispiele :
     pruefzeitpunkt true = .eintrittVersicherungsfall ∧ pruefzeitpunkt false = .stichtag := by decide
 
 /-- § 592 Abs 2: Wer erst durch die Neufassung Beiträge für die Auswanderungszeit nachentrichten kann, darf auch für Zeiten nach dem
-    31. März 1959 höchstens 180 Versicherungsmonate nachentrichten. Darunter ist nichts Weiteres gesagt.
+    31. März 1959 höchstens 180 Versicherungsmonate nachentrichten. Darunter und ohne diese Voraussetzung (`voraussetzung`) ist nichts
+    gesagt.
     @key 10008147/p592/abs2 -/
-def nachentrichtung592 (monate : Nat) : Wertung :=
-  if 180 < monate then .nein else .offen
+def nachentrichtung592 (voraussetzung : Wertung) (monate : Nat) : Wertung :=
+  if voraussetzung == .ja && decide (180 < monate) then .nein else .offen
 
-/-- 180 Monate sind noch möglich, 181 nicht. -/
-theorem asvg_592_2_grenze : nachentrichtung592 180 = .offen ∧ nachentrichtung592 181 = .nein := by decide
+/-- 180 Monate sind noch möglich, 181 nicht; ohne die Voraussetzung sagt die Regel nichts. -/
+theorem asvg_592_2_grenze :
+    nachentrichtung592 .ja 180 = .offen ∧ nachentrichtung592 .ja 181 = .nein ∧ nachentrichtung592 .nein 181 = .offen ∧
+    nachentrichtung592 .offen 181 = .offen := by decide
 
 /-! ## Spätere Anträge auf Bundesbeitrag zur Weiterversicherung (§§ 572 Abs 7, 589 Abs 4) -/
 
@@ -308,12 +318,13 @@ theorem asvg_588_5_grenze :
   decide +kernel
 
 /-- § 547 Abs 4: § 86 Abs 4 idF 1991 gilt für Versicherungsfälle nach dem 31. Dezember 1955, auch gegen eine rechtskräftige
-    Entscheidung.
+    Entscheidung. Für frühere Versicherungsfälle sagt der Satz nichts (`offen`).
     @key 10008147/p547/abs4 -/
-def neueFassung86Abs4 (versicherungsfall : Datum) : Bool := Datum.lt ⟨1955, 12, 31⟩ versicherungsfall
+def neueFassung86Abs4 (versicherungsfall : Datum) : Wertung :=
+  if Datum.lt ⟨1955, 12, 31⟩ versicherungsfall then .ja else .offen
 
 /-- Grenztag 31. 12. 1955. -/
 theorem asvg_547_4_grenze :
-    neueFassung86Abs4 ⟨1955, 12, 31⟩ = false ∧ neueFassung86Abs4 ⟨1956, 1, 1⟩ = true := by decide +kernel
+    neueFassung86Abs4 ⟨1955, 12, 31⟩ = .offen ∧ neueFassung86Abs4 ⟨1956, 1, 1⟩ = .ja := by decide +kernel
 
 end AustrianLawLean.ASVG.NachantraegeAltfaelle547
