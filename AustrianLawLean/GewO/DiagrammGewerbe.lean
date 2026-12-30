@@ -9,7 +9,7 @@ import AustrianLawLean.GewO.Anmeldung339
 
 Vier Bilder: (1) ob die Tätigkeit gewerblich ist (§ 1), (2) ob eine Ausnahme des § 2 greift, (3) ob die persönlichen Voraussetzungen passen (§§ 8, 13, 14), (4) welches Gewerbe es ist und ab wann man anfangen darf
 (§§ 5, 16, 94, 95, 339, 340 GewO). Fassung: RIS, Stand 30. Dezember 2026: § 1 (`NOR40204188`), § 2 (`NOR40282671`), § 5 (`NOR40194266`), § 8 (`NOR40032551`), § 13 (`NOR40263411`),
-§ 14 (`NOR40204189`), § 16 (`NOR40058312`), § 19 (`NOR40224716`), § 39 (`NOR40215009`), § 94 (`NOR40194282`), § 95 (`NOR40084840`), § 111 (`NOR40194284`), § 340 (`NOR40272180`).
+§ 14 (`NOR40204189`), § 16 (`NOR40058312`), § 19 (`NOR40224716`), § 39 (`NOR40215009`), § 2 GütbefG (`NOR40242602`), § 2 GelverkG (`NOR40147505`), § 94 (`NOR40194282`), § 95 (`NOR40084840`), § 111 (`NOR40194284`), § 340 (`NOR40272180`).
 Am 1. Jänner 2027 sind alle gelesenen Bestimmungen der Gewerbeordnung unverändert.
 
 ## Befunde
@@ -23,17 +23,18 @@ Am 1. Jänner 2027 sind alle gelesenen Bestimmungen der Gewerbeordnung unveränd
   bei ‚Offen‘. Zur Abgrenzung wurden nur Rechtssätze zur häuslichen Nebenbeschäftigung gelesen (VwGH Ro 2021/05/0012, Ra 2023/05/0246), zur Vermögensverwaltung keine.
 * **Ausschlussgründe:** Die Frage nennt nur die häufigen Fälle; vergleichbare Taten im Ausland, maßgebender Einfluss (§ 13 Abs 5) und die Gewerbe mit Sonderausschlüssen stehen im Modell
   (`Gewerbe.ausschlussW`), im Bild führt jeder Zweifel zu ‚Offen‘.
-* **Teilgewerbe (§ 31):** Die Liste steht in einer Verordnung, die nicht geprüft wurde; das Bild fragt danach mit ‚unklar‘.
+* **Teilgewerbe (§ 31):** Die 1. Teilgewerbe-Verordnung ist außer Kraft (§ 376 Z 62). Eine andere Verordnung wurde nicht gefunden (Suche im RIS, nicht erschöpfend); das Bild fragt deshalb nicht danach.
+* **Güterbeförderung:** Die Konzessionspflicht des § 2 GütbefG greift bei Kraftfahrzeugen über 3,5 t, grenzüberschreitend ab über 2,5 t (§ 1 Abs 1), und hat Ausnahmen (§ 4). Die Frage trennt das nicht, der Kasten ist ‚Offen‘.
 
 ## Nicht modelliert
 
 * Ob eine Tätigkeit unter eine bestimmte Ziffer des § 94 fällt; ob sie eine einfache Tätigkeit nach § 31 Abs 1 ist; Industriebetriebe (§ 7); Fortbetrieb, Pacht, Nebenrechte, juristische
-  Personen und Gesellschaften; Verbote nach anderen Gesetzen; Sozialversicherung, Steuern und die Betriebsanlage (eigener Baum).
+  Personen und Gesellschaften; Verbote nach anderen Gesetzen; die Gesetze für Personen- und Güterbeförderung; Sozialversicherung, Steuern und die Betriebsanlage (eigener Baum).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Gewerbeberechtigung als Entscheidungsbaum | `gewerbsmaessig_wie_modell`, `ueberhaupt_wie_modell`, `voraussetzungen_wie_modell`, `beginn_wie_modell`, `beginn_p95`
+-- Modultabelle: Gewerbeberechtigung als Entscheidungsbaum | `gewerbsmaessig_wie_modell`, `ueberhaupt_weiss_nicht`, `ueberhaupt_wie_modell`, `voraussetzungen_wie_modell`, `beginn_wie_modell`, `beginn_p95`
 
 set_option autoImplicit false
 
@@ -66,12 +67,16 @@ structure Lage1 where
   freierBeruf : Wertung
   kunstUnterricht : Wertung
   haeuslichOderEinfach : Wertung
+  /-- Bank, Zahlungsdienst, Versicherung, Wetten, Theater, Berg- oder Schiführer, Bahn, Schiff, Flug, Linienbus. -/
+  eigenesGesetz : Wertung
 
 inductive Blatt where
   | keinGewerbe
   | zimmerOffen
   | ausgenommen
   | hausOffen
+  | gewerblich
+  | eigenesOffen
   | gewerbe
   | nachfragen
   /- Bild 2 -/
@@ -80,6 +85,7 @@ inductive Blatt where
   | ausschlussOffen
   | voraussetzungenDa
   /- Bild 3 -/
+  | befoerderungOffen
   | listeOffen
   | befaehigungOffen
   | anfangen
@@ -89,25 +95,28 @@ inductive Blatt where
 
 def bild1 : Baum Lage1 Blatt :=
   .fragen3 "selbst" "Arbeiten Sie auf eigene\nRechnung und Gefahr?" Lage1.selbststaendig "NOR40204188" (linkG `gewerbsmaessig)
-    (.fragen2 "oft" "Öfter, länger, oder vielen\nangeboten (Inserat,\nWebsite)?" Lage1.wiederholt "NOR40204188" (linkB `anbietenGleich) .nachfragen
-      (.fragen2 "ertrag" "Wollen Sie Gewinn oder\neinen anderen Vorteil?" Lage1.ertrag "NOR40204188" (linkG `gewerbsmaessig) .nachfragen
-        (.blatt .gewerbe) (.blatt .keinGewerbe))
-      (.blatt .keinGewerbe))
+    (.fragen3 "oft" "Öfter, länger, vielen\nangeboten (Inserat,\nWebsite), oder wollen\nSie es wieder tun?" Lage1.wiederholt "NOR40204188" (linkB `anbietenGleich)
+      (.fragen3 "ertrag" "Wollen Sie Ertrag oder\neinen wirtschaftlichen\nVorteil?" Lage1.ertrag "NOR40204188" (linkG `gewerbsmaessig)
+        (.blatt .gewerblich) (.blatt .keinGewerbe) (.blatt .nachfragen))
+      (.blatt .keinGewerbe) (.blatt .nachfragen))
     (.blatt .keinGewerbe) (.blatt .nachfragen)
 
 /-- Die Ausnahmen, wenn die Tätigkeit nach Bild 1 gewerbsmäßig ist. -/
 def bild1b : Baum Lage1 Blatt :=
-  .fragen3 "zimmer" "Geht es ums Vermieten\nvon Zimmern, Wohnungen\noder Ferienwohnungen?" Lage1.zimmer "NOR40194284" (linkB `ausnahme2)
-    (.blatt .zimmerOffen)
-    (.fragen2 "land" "Land- oder Forstwirtschaft\n(auch Nebengewerbe)?" Lage1.landForst "NOR40282671" (linkB `ausnahme2) .nachfragen
-      (.blatt .ausgenommen)
-      (.fragen2 "beruf" "Heilberuf, Pflege, Anwalt,\nNotar, Ziviltechniker,\nSteuerberatung, Buchhaltung?" Lage1.freierBeruf "NOR40282671" (linkB `ausnahme2) .nachfragen
+  .fragen3 "eigenes" "Bank, Zahlungsdienst,\nVersicherung, Wetten,\nTheater, Berg- oder\nSkiführer, Bahn, Schiff,\nFlug, Linienbus?" Lage1.eigenesGesetz "NOR40282671" (linkB `ausnahme2)
+    (.blatt .eigenesOffen)
+    (.fragen3 "zimmer" "Geht es ums Vermieten\nvon Zimmern, Wohnungen\noder Ferienwohnungen?" Lage1.zimmer "NOR40194284" (linkB `ausnahme2)
+      (.blatt .zimmerOffen)
+      (.fragen2 "land" "Land- oder Forstwirtschaft\n(auch Nebengewerbe)?" Lage1.landForst "NOR40282671" (linkB `ausnahme2) .nachfragen
         (.blatt .ausgenommen)
-        (.fragen2 "kunst" "Eigene Kunst oder Texte,\nUnterricht, Erziehung?" Lage1.kunstUnterricht "NOR40282671" (linkB `ausnahme2) .nachfragen
+        (.fragen2 "beruf" "Gesetzlich geregelter\nGesundheitsberuf (etwa\nArzt, Psychotherapie, Pflege\nmit Ausbildung, Hebamme,\nTierarzt, Apotheke), Anwalt,\nNotar,\nZiviltechniker, bestellte\nSteuerberatung oder\nBuchhaltung?" Lage1.freierBeruf "NOR40282671" (linkB `ausnahme2) .nachfragen
           (.blatt .ausgenommen)
-          (.fragen3 "haus" "Nebenbeschäftigung im\neigenen Haushalt, oder\neinfachste Lohnarbeit?" Lage1.haeuslichOderEinfach "NOR40282671" (linkB `ausnahme2)
-            (.blatt .hausOffen) (.blatt .gewerbe) (.blatt .hausOffen)))))
-    (.blatt .nachfragen)
+          (.fragen2 "kunst" "Selbst geschaffene Kunst\noder Literatur,\nPrivatunterricht,\nErziehung?" Lage1.kunstUnterricht "NOR40282671" (linkB `ausnahme2) .nachfragen
+            (.blatt .ausgenommen)
+            (.fragen3 "haus" "Wie Hausarbeit, nebenbei,\nnur von den Leuten im\nHaushalt, oder einfachste\nLohnarbeit?" Lage1.haeuslichOderEinfach "NOR40282671" (linkB `ausnahme2)
+              (.blatt .hausOffen) (.blatt .gewerbe) (.blatt .hausOffen)))))
+      (.blatt .nachfragen))
+    (.blatt .eigenesOffen)
 
 /-! ## Bild 2: Persönliche Voraussetzungen -/
 
@@ -122,10 +131,10 @@ structure Lage2 where
 
 def bild2 : Baum Lage2 Blatt :=
   .fragen3 "eigen" "Volljährig und Geschäfte\nselbst führen dürfen?" Lage2.eigenberechtigt "NOR40032551" (linkV `eigenberechtigung8)
-    (.fragen2 "ausland" "Österreich, EU, EWR, CH,\noder schon erlaubt\nerwerbstätig?" Lage2.auslandPasst "NOR40204189" (linkV `auslaenderDarf) .auslandOffen
+    (.fragen2 "ausland" "Österreich, EU, EWR, Schweiz\noder Staatsvertrag, Familie\nmit EU-Aufenthaltsrecht, oder\nAufenthalt (auch Asyl), der\nselbstständige Arbeit erlaubt?" Lage2.auslandPasst "NOR40204189" (linkV `auslaenderDarf) .auslandOffen
       (.fragen3 "strafe" "Ausschließende Strafe,\nnicht getilgt\n(Liste unten)?" Lage2.strafe "NOR40263411" (linkG `ausschlussW)
         (.blatt .ausschlussOffen)
-        (.fragen3 "insolvenz" "Insolvenz mangels\nVermögens in der Datei,\noder Gewerbe entzogen?" Lage2.insolvenz "NOR40263411" (linkG `ausschlussW)
+        (.fragen3 "insolvenz" "Insolvenz mangels Vermögens\n(auch einer Firma, die Sie\nleiteten), oder Gewerbe\nwegen Verstößen entzogen?" Lage2.insolvenz "NOR40263411" (linkG `ausschlussW)
           (.blatt .ausschlussOffen) (.blatt .voraussetzungenDa) (.blatt .ausschlussOffen))
         (.blatt .ausschlussOffen))
       (.blatt .auslandOffen))
@@ -134,6 +143,8 @@ def bild2 : Baum Lage2 Blatt :=
 /-! ## Bild 3: Welches Gewerbe, und ab wann? -/
 
 structure Lage3 where
+  /-- Personen oder Güter mit Kraftfahrzeugen befördern (Gelegenheitsverkehrs-Gesetz, Güterbeförderungsgesetz; nicht im Modell). -/
+  befoerderung : Wertung
   /-- In § 94 angeführt oder ein Teilgewerbe nach § 31. -/
   liste : Wertung
   befaehigung : Wertung
@@ -143,30 +154,36 @@ structure Lage3 where
   vermittlung : Wertung
 
 def bild3 : Baum Lage3 Blatt :=
-  .fragen3 "liste" "Reglementiertes Gewerbe\n(Liste unten) oder\nTeilgewerbe?" Lage3.liste "NOR40194282" (linkG `einordnung)
-    (.fragen2 "nachweis" "Befähigung nachweisbar\n(Prüfung, Schule, Praxis)?" Lage3.befaehigung "NOR40058312" (linkG `befaehigungsnachweis) .befaehigungOffen
-      (.fragen2 "p95" "Gewerbe mit Bescheid\nvor Beginn (Liste\nunten)?" Lage3.bescheidGewerbe "NOR40084840" (linkA `darfBeginnen) .listeOffen
-        (.blatt .bescheidAbwarten)
-        (.fragen2 "vermittlung" "Versicherungs-, Wertpapier-\noder Kreditvermittlung?" Lage3.vermittlung "NOR40272180" (linkA `darfBeginnen) .listeOffen
-          (.blatt .eintragungAbwarten) (.blatt .anfangen)))
-      (.blatt .befaehigungOffen))
-    (.blatt .anfangen)
-    (.blatt .listeOffen)
+  .fragen3 "auto" "Personen oder Güter mit\ndem Auto befördern (Taxi,\nMietwagen, Lieferfahrten)?" Lage3.befoerderung "NOR40147505" (docs `AustrianLawLean.GewO.DiagrammGewerbe `AustrianLawLean.GewO.DiagrammGewerbe.bild3)
+    (.blatt .befoerderungOffen)
+    (.fragen3 "liste" "Reglementiertes Gewerbe\n(Liste unten)?" Lage3.liste "NOR40194282" (linkG `einordnung)
+      (.fragen2 "nachweis" "Befähigung nachweisbar\n(Prüfung, Schule, Praxis)?" Lage3.befaehigung "NOR40058312" (linkG `befaehigungsnachweis) .befaehigungOffen
+        (.fragen2 "p95" "Gewerbe mit Bescheid\nvor Beginn (Liste\nunten)?" Lage3.bescheidGewerbe "NOR40084840" (linkA `darfBeginnen) .listeOffen
+          (.blatt .bescheidAbwarten)
+          (.fragen2 "vermittlung" "Versicherungs-, Wertpapier-\noder Kreditvermittlung?" Lage3.vermittlung "NOR40272180" (linkA `darfBeginnen) .listeOffen
+            (.blatt .eintragungAbwarten) (.blatt .anfangen)))
+        (.blatt .befaehigungOffen))
+      (.blatt .anfangen)
+      (.blatt .listeOffen))
+    (.blatt .befoerderungOffen)
 
 def Blatt.kasten : Blatt → Kasten
   | .keinGewerbe => ⟨"keins", "Keine Gewerbeberechtigung:\nEs fehlt Selbstständigkeit,\nWiederholung oder Vorteil.\nDie Tatsachen zählen.", .ende, "NOR40204188", linkG `gewerbsmaessig⟩
   | .zimmerOffen => ⟨"zimmer-offen", "Offen: Bloßes Vermieten ist\noft kein Gewerbe, Zimmer\nmit Leistungen oft Gast-\ngewerbe. Vorher bei der\nBehörde fragen.", .ende, "NOR40194284", linkB `ausnahme2⟩
-  | .ausgenommen => ⟨"ausgenommen", "Nicht nach der Gewerbe-\nordnung, soweit die Ausnahme\nwirklich passt. Eigene Gesetze\nund Kammern gelten: dort\nklären, ob Sie dürfen.", .ende, "NOR40282671", linkB `ausnahme2⟩
+  | .ausgenommen => ⟨"ausgenommen", "Nicht nach der Gewerbe-\nordnung, soweit die Ausnahme\nwirklich passt. Betreuung,\nMassage, Fußpflege, Lebens-,\nSozial- und Unternehmens-\nberatung sind Gewerbe. Eigene\nGesetze und Kammern: klären,\nob Sie dürfen.", .ende, "NOR40282671", linkB `ausnahme2⟩
   | .hausOffen => ⟨"haus-offen", "Offen, vielleicht\nausgenommen. Bei der\nWirtschaftskammer fragen,\nbis dahin nicht anfangen.", .ende, "NOR40282671", linkB `ausnahme2⟩
-  | .gewerbe => ⟨"gewerbe", "Gewerbeberechtigung nötig.\nWeiter mit Bild 2.", .ende, "NOR40204188", linkG `einordnung⟩
-  | .nachfragen => ⟨"nachfragen", "Offen: Vor dem Anfangen\nbei der Behörde oder der\nWirtschaftskammer fragen.", .ende, "NOR40204188", linkG `einordnung⟩
+  | .gewerblich => ⟨"gewerblich", "Gewerblich. Jetzt die\nAusnahmen prüfen:\nBild 2.", .ende, "NOR40204188", linkG `gewerbsmaessig⟩
+  | .eigenesOffen => ⟨"eigenes-offen", "Offen: Nicht nach der\nGewerbeordnung, aber eigene\nGesetze verlangen oft eine\nKonzession oder Erlaubnis.\nVorher nicht anfangen.", .ende, "NOR40282671", linkB `ausnahme2⟩
+  | .gewerbe => ⟨"gewerbe", "Gewerbeberechtigung nötig.\nWeiter mit Bild 3.", .ende, "NOR40204188", linkG `einordnung⟩
+  | .nachfragen => ⟨"nachfragen", "Offen: Vor dem\nAnfangen bei Behörde\noder Wirtschafts-\nkammer fragen.", .ende, "NOR40204188", linkG `einordnung⟩
   | .nichtEigenberechtigt => ⟨"nichteigen", "Selbst anmelden geht nicht.\nIm Erbfall gibt es einen Weg\nmit Vertreter und\nGeschäftsführer.", .ende, "NOR40032551", linkV `anmeldungTrotzdem8⟩
-  | .auslandOffen => ⟨"ausland-offen", "Offen: Nicht anfangen.\nBerechtigung zur\nselbstständigen Arbeit in\nÖsterreich klären.", .ende, "NOR40204189", linkV `auslaenderDarf⟩
+  | .auslandOffen => ⟨"ausland-offen", "Offen: Nicht anfangen.\nOb Aufenthalt oder Vertrag\nselbstständige Arbeit\nerlauben, bei der\nBehörde klären.", .ende, "NOR40204189", linkV `auslaenderDarf⟩
   | .ausschlussOffen => ⟨"aus-offen", "Vermutlich ausgeschlossen.\nNicht anfangen. Bei der\nBehörde fragen, ob eine\nNachsicht möglich ist.", .ende, "NOR40263411", linkG `ausschlussW⟩
   | .voraussetzungenDa => ⟨"voraus-ja", "Persönlich passt es.\nWeiter mit Bild 4.", .ende, "NOR40263411", linkG `ausschlussW⟩
+  | .befoerderungOffen => ⟨"fahrten", "Offen: Eigene Gesetze.\nPersonen brauchen eine\nKonzession, Güter oft\n(Ausnahmen). Wirtschafts-\nkammer fragen, vorher\nnicht anfangen.", .ende, "NOR40147505", docs `AustrianLawLean.GewO.DiagrammGewerbe `AustrianLawLean.GewO.DiagrammGewerbe.bild3⟩
   | .listeOffen => ⟨"liste-offen", "Offen: Wirtschaftskammer\noder Behörde fragen. Bis\ndahin nicht anfangen.", .ende, "NOR40194282", linkG `einordnung⟩
-  | .befaehigungOffen => ⟨"befaeh-offen", "Noch nicht anfangen:\nBefähigung feststellen lassen\noder einen Geschäftsführer\nbestellen (nicht bei\nRauchfangkehrern).", .ende, "NOR40224716", linkG `befaehigungsnachweis⟩
-  | .anfangen => ⟨"anfangen", "Anfangen, sobald Anmeldung\nund alle Nachweise bei der\nBehörde eingelangt sind.\nWerkstatt, Lokal, Gäste:\nvorher Betriebsanlage prüfen.", .ende, "NOR40272180", linkA `tagDerAnmeldung⟩
+  | .befaehigungOffen => ⟨"befaeh-offen", "Noch nicht anfangen:\nBefähigung feststellen lassen\noder Geschäftsführer\nanstellen (mindestens halbe\nArbeitszeit, voll versichert;\nbei manchen Gewerben mit\nGenehmigung).", .ende, "NOR40224716", linkG `befaehigungsnachweis⟩
+  | .anfangen => ⟨"anfangen", "Anfangen, wenn alle Voraus-\nsetzungen wirklich erfüllt\nsind und Anmeldung samt\nNachweisen eingelangt ist.\nFehlt etwas: Untersagung,\nStrafe möglich. Lokal oder\nWerkstatt: erst Betriebs-\nanlage prüfen.", .ende, "NOR40272180", linkA `tagDerAnmeldung⟩
   | .bescheidAbwarten => ⟨"bescheid", "Erst anfangen, wenn der\nBescheid rechtskräftig ist.\nVermittlung und Reisen:\nauch die Eintragung abwarten.", .ende, "NOR40084840", linkA `darfBeginnen⟩
   | .eintragungAbwarten => ⟨"eintragung", "Erst anfangen, wenn die\nTätigkeit im Gewerberegister\neingetragen ist.\nVersicherung nötig.", .ende, "NOR40272180", linkA `darfBeginnen⟩
 
@@ -185,20 +202,21 @@ def diagramm3 : Diagramm :=
 /-! ## Vergleich mit dem Modell -/
 
 /-- Lage für Bild 1 aus den Antworten. -/
-def lage1 (selbst oft ertrag zimmer land beruf kunst haus : Bool) : Lage1 :=
-  ⟨.ofBool selbst, .ofBool oft, .ofBool ertrag, .ofBool zimmer, .ofBool land, .ofBool beruf, .ofBool kunst, .ofBool haus⟩
+def lage1 (selbst oft ertrag zimmer land beruf kunst haus : Bool) (eigenes : Bool := false) : Lage1 :=
+  ⟨.ofBool selbst, .ofBool oft, .ofBool ertrag, .ofBool zimmer, .ofBool land, .ofBool beruf, .ofBool kunst, .ofBool haus, .ofBool eigenes⟩
 
 /-- Die Tätigkeit zum Modell: öfter, oder vielen angeboten. -/
 def taetigkeitZu (selbst oft ertrag : Bool) : Gewerbe.Taetigkeit := { selbstaendig := selbst, regelmaessig := oft, ertragsabsicht := ertrag }
 
-/-- **Satz:** Bild 1 führt genau dann zu ‚Gewerbeberechtigung nötig‘, wenn die Tätigkeit nach dem Modell gewerbsmäßig ist (selbstständig, regelmäßig oder angeboten, mit Ertragsabsicht). -/
+/-- **Satz:** Bild 1 führt genau dann zu ‚Gewerblich‘, wenn die Tätigkeit nach dem Modell gewerbsmäßig ist (selbstständig, regelmäßig oder angeboten, mit Ertragsabsicht). -/
 theorem gewerbsmaessig_wie_modell : ∀ selbst oft ertrag : Bool,
-    auswerten (lage1 selbst oft ertrag false false false false false) bild1 = .gewerbe ↔ Gewerbe.gewerbsmaessig (taetigkeitZu selbst oft ertrag) = true := by
+    auswerten (lage1 selbst oft ertrag false false false false false) bild1 = .gewerblich ↔ Gewerbe.gewerbsmaessig (taetigkeitZu selbst oft ertrag) = true := by
   decide +kernel
 
-/-- **Satz:** Ohne Zimmervermietung führt Bild 2 genau dann zu ‚Gewerbeberechtigung nötig‘, wenn keine der gefragten Ausnahmen des § 2 greift. -/
-theorem ueberhaupt_wie_modell : ∀ land beruf kunst haus : Bool,
-    auswerten (lage1 true true true false land beruf kunst haus) bild1b = .gewerbe ↔
+/-- **Satz:** Ohne Zimmervermietung führt Bild 2 genau dann zu ‚Gewerbeberechtigung nötig‘, wenn keine der gefragten Ausnahmen des § 2 greift. Die Ausnahme-Merkmale sind Eingaben. -/
+theorem ueberhaupt_wie_modell : ∀ eigenes land beruf kunst haus : Bool,
+    auswerten (lage1 true true true false land beruf kunst haus eigenes) bild1b = .gewerbe ↔
+      Geltungsbereich2.ausnahme2 heute (.eigenesRecht (.ofBool eigenes)) = some .nein ∧
       Geltungsbereich2.ausnahme2 heute (.landForst (.ofBool land)) = some .nein ∧
       Geltungsbereich2.ausnahme2 heute (.freierBeruf (.ofBool beruf)) = some .nein ∧
       Geltungsbereich2.ausnahme2 heute (.kunst (.ofBool kunst)) = some .nein ∧
@@ -208,8 +226,18 @@ theorem ueberhaupt_wie_modell : ∀ land beruf kunst haus : Bool,
 /-- **Satz:** Wird die Leistung vielen angeboten, gilt das nach dem Modell als Ausübung; ein einmaliges, nicht angebotenes Geschäft endet bei ‚keine Gewerbeberechtigung‘. -/
 theorem ueberhaupt_anbieten :
     Geltungsbereich2.anbietenGleich heute .ja = some .ja ∧
-    auswerten (lage1 true true true false false false false false) bild1 = .gewerbe ∧
+    auswerten (lage1 true true true false false false false false) bild1 = .gewerblich ∧
     auswerten (lage1 true false true false false false false false) bild1 = .keinGewerbe := by
+  decide +kernel
+
+/-- **Satz:** ‚Weiß nicht‘ in Bild 1 (Wiederholung, Vorteil) und in Bild 2 führt nie zu ‚keine Gewerbeberechtigung‘ oder ‚ausgenommen‘, sondern zu ‚Offen‘. -/
+theorem ueberhaupt_weiss_nicht :
+    auswerten (⟨.ja, .offen, .ja, .nein, .nein, .nein, .nein, .nein, .nein⟩ : Lage1) bild1 = .nachfragen ∧
+    auswerten (⟨.ja, .ja, .offen, .nein, .nein, .nein, .nein, .nein, .nein⟩ : Lage1) bild1 = .nachfragen ∧
+    auswerten (⟨.ja, .ja, .ja, .nein, .nein, .nein, .nein, .nein, .offen⟩ : Lage1) bild1b = .eigenesOffen ∧
+    auswerten (⟨.ja, .ja, .ja, .nein, .offen, .nein, .nein, .nein, .nein⟩ : Lage1) bild1b = .nachfragen ∧
+    auswerten (⟨.ja, .ja, .ja, .nein, .nein, .offen, .nein, .nein, .nein⟩ : Lage1) bild1b = .nachfragen ∧
+    auswerten (⟨.ja, .ja, .ja, .nein, .nein, .nein, .offen, .nein, .nein⟩ : Lage1) bild1b = .nachfragen := by
   decide +kernel
 
 /-- **Satz:** Zimmer vermieten endet bei ‚Offen‘, gleich was die übrigen Antworten sind. -/
@@ -233,6 +261,13 @@ theorem voraussetzungen_wie_modell : ∀ eigen ausland strafe insolvenz : Bool,
       Gewerbe.ausschlussW .freiesGewerbe (ausschlussZu strafe insolvenz) = .nein := by
   decide +kernel
 
+/-- **Satz:** Jeder der drei Wege, die die Ausländerfrage nennt (Staatsvertrag, erlaubter Erwerbsaufenthalt, Familie mit EU-Aufenthaltsrecht), genügt nach dem Modell. -/
+theorem voraussetzungen_auslaender_wege :
+    Voraussetzungen8.auslaenderDarf heute (auslaenderZu true) = some .wieInlaender ∧
+    Voraussetzungen8.auslaenderDarf heute { staatsvertrag := .nein, erwerbsaufenthalt := .ja, familie := none, eigenesAufenthaltsrechtImEwr := false } = some .wieInlaender ∧
+    Voraussetzungen8.auslaenderDarf heute { staatsvertrag := .nein, erwerbsaufenthalt := .nein, familie := some .ehegatteOderPartner, eigenesAufenthaltsrechtImEwr := true } = some .wieInlaender := by
+  decide +kernel
+
 /-- **Satz:** Genau 90 Tage Freiheitsstrafe schließen nicht aus, 91 Tage schon (Schwelle in der Frage: über drei Monate). -/
 theorem voraussetzungen_schwelle :
     Gewerbe.ausschlussW .freiesGewerbe { verurteilungen := [{ freiheitsstrafeTage := 90 }] } = .nein ∧
@@ -242,9 +277,10 @@ theorem voraussetzungen_schwelle :
     Gewerbe.finanzAusschluss { geldstrafeCent := 72601, jahreSeitBestrafung := 5 } = false := by
   decide +kernel
 
-def lage3 (liste befaehigung bescheid vermittlung : Bool) : Lage3 := ⟨.ofBool liste, .ofBool befaehigung, .ofBool bescheid, .ofBool vermittlung⟩
+def lage3 (liste befaehigung bescheid vermittlung : Bool) (auto : Bool := false) : Lage3 := ⟨.ofBool auto, .ofBool liste, .ofBool befaehigung, .ofBool bescheid, .ofBool vermittlung⟩
 
-/-- **Satz:** Bild 4 folgt der Einordnung: nicht angeführt ist ein freies Gewerbe (ohne Befähigungsnachweis), angeführt braucht den Nachweis. -/
+/-- **Satz:** Ohne Beförderungsfahrten folgt Bild 4 an drei Proben der Einordnung: Nicht angeführt ist ein freies Gewerbe (ohne Befähigungsnachweis), angeführt braucht den Nachweis.
+    Die Vorfrage nach den Fahrten ist nicht im Modell. -/
 theorem beginn_wie_modell : ∀ b p v : Bool,
     auswerten (lage3 false b p v) bild3 = .anfangen ∧
     Gewerbe.befaehigungsnachweis (Gewerbe.einordnung (taetigkeitZu true true true) none none) = some false ∧
@@ -271,18 +307,24 @@ theorem beginn_eintragung :
     Anmeldung339.darfBeginnen heute 77 .ja (some heute) none (.wertpapiervermittler none) = some (.gilt .nein) := by
   decide +kernel
 
+/-- **Satz:** Fahrten mit Personen oder Gütern und ‚weiß nicht‘ dazu enden bei ‚Offen‘, gleich was die übrigen Antworten sind. -/
+theorem beginn_fahrten : ∀ l b p v : Bool,
+    auswerten (lage3 l b p v true) bild3 = .befoerderungOffen ∧
+    auswerten (⟨.offen, .ofBool l, .ofBool b, .ofBool p, .ofBool v⟩ : Lage3) bild3 = .befoerderungOffen := by
+  decide +kernel
+
 /-- **Satz:** Jedes Ergebnis ist erreichbar. -/
 theorem gewerbe_jedes_blatt :
-    [lage1 false true true false false false false false, lage1 true true true false false false false false, ⟨.offen, .ja, .ja, .nein, .nein, .nein, .nein, .nein⟩].map (auswerten · bild1) =
-      [.keinGewerbe, .gewerbe, .nachfragen] ∧
-    [lage1 true true true true false false false false, lage1 true true true false true false false false, lage1 true true true false false false false true,
-      lage1 true true true false false false false false, ⟨.ja, .ja, .ja, .offen, .nein, .nein, .nein, .nein⟩].map (auswerten · bild1b) =
-      [.zimmerOffen, .ausgenommen, .hausOffen, .gewerbe, .nachfragen] ∧
+    [lage1 false true true false false false false false, lage1 true true true false false false false false, ⟨.offen, .ja, .ja, .nein, .nein, .nein, .nein, .nein, .nein⟩].map (auswerten · bild1) =
+      [.keinGewerbe, .gewerblich, .nachfragen] ∧
+    [lage1 true true true false false false false false true, lage1 true true true true false false false false, lage1 true true true false true false false false,
+      lage1 true true true false false false false true, lage1 true true true false false false false false, ⟨.ja, .ja, .ja, .offen, .nein, .nein, .nein, .nein, .nein⟩].map (auswerten · bild1b) =
+      [.eigenesOffen, .zimmerOffen, .ausgenommen, .hausOffen, .gewerbe, .nachfragen] ∧
     [lage2 false true false false, lage2 true false false false, lage2 true true true false, lage2 true true false false, ⟨.offen, .ja, .nein, .nein⟩].map (auswerten · bild2) =
       [.nichtEigenberechtigt, .auslandOffen, .ausschlussOffen, .voraussetzungenDa, .nachfragen] ∧
-    [(⟨.offen, .ja, .nein, .nein⟩ : Lage3), lage3 true false false false, lage3 false false false false, lage3 true true true false,
+    [lage3 false false false false true, ⟨.nein, .offen, .ja, .nein, .nein⟩, lage3 true false false false, lage3 false false false false, lage3 true true true false,
       lage3 true true false true].map (auswerten · bild3) =
-      [.listeOffen, .befaehigungOffen, .anfangen, .bescheidAbwarten, .eintragungAbwarten] := by
+      [.befoerderungOffen, .listeOffen, .befaehigungOffen, .anfangen, .bescheidAbwarten, .eintragungAbwarten] := by
   decide +kernel
 
 /-- **Satz:** Jeder Kasten ‚Offen‘ steht in einem Bild. -/
@@ -292,9 +334,9 @@ theorem gewerbe_offen_sichtbar : offeneGezeichnet (L := Lage1) Blatt.kasten [bil
 /-- **Satz:** Die Bilder beginnen bei der ersten Frage. -/
 theorem gewerbe_anfang :
     (diagramm1.knoten.filter (fun k => decide (k.art = .anfang))).map (·.id) = ["selbst"] ∧
-    (diagramm1b.knoten.filter (fun k => decide (k.art = .anfang))).map (·.id) = ["zimmer"] ∧
+    (diagramm1b.knoten.filter (fun k => decide (k.art = .anfang))).map (·.id) = ["eigenes"] ∧
     (diagramm2.knoten.filter (fun k => decide (k.art = .anfang))).map (·.id) = ["eigen"] ∧
-    (diagramm3.knoten.filter (fun k => decide (k.art = .anfang))).map (·.id) = ["liste"] := by decide +kernel
+    (diagramm3.knoten.filter (fun k => decide (k.art = .anfang))).map (·.id) = ["auto"] := by decide +kernel
 
 /-- **Satz:** Jeder Kasten hat einen Link. -/
 theorem gewerbe_verlinkt : alleKnotenVerlinkt diagramm1 = true ∧ alleKnotenVerlinkt diagramm1b = true ∧ alleKnotenVerlinkt diagramm2 = true ∧ alleKnotenVerlinkt diagramm3 = true := by

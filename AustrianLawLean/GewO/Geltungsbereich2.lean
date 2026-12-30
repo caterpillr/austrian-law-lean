@@ -69,16 +69,10 @@ Abfrage (30. Dezember 2026): `ris.py judikatur --gericht Vwgh --suchworte "häus
 * @nicht-modelliert 10007517/p2/abs1/z5: Besondere Ausnahme, nach der der Baum nicht fragt.
 * @nicht-modelliert 10007517/p2/abs1/z6: Besondere Ausnahme, nach der der Baum nicht fragt.
 * @nicht-modelliert 10007517/p2/abs1/z13: Besondere Ausnahme, nach der der Baum nicht fragt.
-* @nicht-modelliert 10007517/p2/abs1/z14/satz1: Besondere Ausnahme, nach der der Baum nicht fragt.
 * @nicht-modelliert 10007517/p2/abs1/z14/satz2: Besondere Ausnahme, nach der der Baum nicht fragt.
-* @nicht-modelliert 10007517/p2/abs1/z15: Besondere Ausnahme, nach der der Baum nicht fragt.
-* @nicht-modelliert 10007517/p2/abs1/z16: Besondere Ausnahme, nach der der Baum nicht fragt.
-* @nicht-modelliert 10007517/p2/abs1/z17: Besondere Ausnahme, nach der der Baum nicht fragt.
 * @nicht-modelliert 10007517/p2/abs1/z18: Besondere Ausnahme, nach der der Baum nicht fragt.
-* @nicht-modelliert 10007517/p2/abs1/z19: Besondere Ausnahme, nach der der Baum nicht fragt.
 * @nicht-modelliert 10007517/p2/abs1/z20: Besondere Ausnahme, nach der der Baum nicht fragt.
 * @nicht-modelliert 10007517/p2/abs1/z21: Besondere Ausnahme, nach der der Baum nicht fragt.
-* @nicht-modelliert 10007517/p2/abs1/z22: Besondere Ausnahme, nach der der Baum nicht fragt.
 * @nicht-modelliert 10007517/p2/abs1/z23: Besondere Ausnahme, nach der der Baum nicht fragt.
 * @nicht-modelliert 10007517/p2/abs1/z24: Besondere Ausnahme, nach der der Baum nicht fragt.
 * @nicht-modelliert 10007517/p2/abs1/z25/satz1: Besondere Ausnahme, nach der der Baum nicht fragt.
@@ -165,6 +159,8 @@ inductive Fall2 where
   | freierBeruf (imRahmenDerBerufsausuebung : Wertung)
   /-- Z 12: Privatunterricht und Erziehung. -/
   | unterricht (unterrichtOderErziehung : Wertung)
+  /-- Z 14 bis 17, 19 und 22: Bank-, Versicherungs-, Verkehrsunternehmen, Theater und Schaustellungen, Berg- und Schiführer, Wetten; dafür gelten eigene Gesetze. -/
+  | eigenesRecht (faellt : Wertung)
   deriving DecidableEq, Repr
 
 /-- Ob der Fall von der Gewerbeordnung ausgenommen ist. `nein` heißt nur: diese Ziffer greift nicht.
@@ -177,9 +173,15 @@ inductive Fall2 where
     * @key 10007517/p2/abs1/z10
     * @key 10007517/p2/abs1/z11
     * @key 10007517/p2/abs1/z12
+    * @key 10007517/p2/abs1/z14/satz1
+    * @key 10007517/p2/abs1/z15
+    * @key 10007517/p2/abs1/z16
+    * @key 10007517/p2/abs1/z17
+    * @key 10007517/p2/abs1/z19
+    * @key 10007517/p2/abs1/z22
     * @key 10007517/p2/abs11/satz1 -/
 def ausnahme2 (tag : Datum) : Fall2 → Option Wertung
-  | .landForst w | .nebengewerbe w | .kunst w | .einfachsteArbeit w | .freierBeruf w | .unterricht w => seit fassung2 tag w
+  | .landForst w | .nebengewerbe w | .kunst w | .einfachsteArbeit w | .freierBeruf w | .unterricht w | .eigenesRecht w => seit fassung2 tag w
   | .haeuslich art haushalt => seit fassung2 tag (Wertung.und art haushalt)
 
 /-! ## Sätze -/
@@ -200,6 +202,8 @@ theorem ausnahme2_grenzen :
     ausnahme2 ⟨2026, 12, 30⟩ (.nebengewerbe .nein) = some .nein ∧ ausnahme2 ⟨2026, 12, 30⟩ (.kunst .ja) = some .ja ∧
     ausnahme2 ⟨2026, 12, 30⟩ (.einfachsteArbeit .offen) = some .offen ∧ ausnahme2 ⟨2026, 12, 30⟩ (.freierBeruf .ja) = some .ja ∧
     ausnahme2 ⟨2026, 12, 30⟩ (.unterricht .nein) = some .nein ∧ ausnahme2 ⟨2026, 12, 30⟩ (.haeuslich .nein .nein) = some .nein ∧
-    ausnahme2 ⟨2026, 12, 28⟩ (.haeuslich .ja .ja) = none := by decide +kernel
+    ausnahme2 ⟨2026, 12, 28⟩ (.haeuslich .ja .ja) = none ∧
+    ausnahme2 ⟨2026, 12, 30⟩ (.eigenesRecht .ja) = some .ja ∧ ausnahme2 ⟨2026, 12, 30⟩ (.eigenesRecht .offen) = some .offen ∧
+    ausnahme2 ⟨2026, 12, 28⟩ (.eigenesRecht .ja) = none := by decide +kernel
 
 end AustrianLawLean.GewO.Geltungsbereich2
