@@ -997,6 +997,7 @@
 | [`AZG/UnionsLenkzeiten13a.lean`](AustrianLawLean/AZG/UnionsLenkzeiten13a.lean) | §§ 13a AZG, VO (EG) 561/2006 Art 4, 6 bis 10, 12 | `azg_vo_lenkzeit`, `azg_vo_pausen`, `azg_vo_ruhezeit`, `azg_vo_gelegenheit_offen`, `azg_vo_wochenruhe_spaetestens` |
 | [`AZG/Zeitguthaben19e.lean`](AustrianLawLean/AZG/Zeitguthaben19e.lean) | §§ 19e, 19f AZG, OGH RS0119870, RS0119871, RS0121637 | `azg_austritt_grundbetrag_bleibt`, `azg_wahlrecht_nach_frist`, `azg_abbau_durchrechnung`, `azg_abbau_freier_tag` |
 | [`AZG/Zugpersonal18f.lean`](AustrianLawLean/AZG/Zugpersonal18f.lean) | §§ 18f, 18g, 18h, 18i, 18j, 18k AZG | `azg_grenzueberschreitend`, `azg_ruhefolge`, `azg_bahn_pausen`, `azg_fahrzeit` |
+| [`AZHG/Auslandszulage.lean`](AustrianLawLean/AZHG/Auslandszulage.lean) | §§ 1 bis 13, 27 und 28 AZHG, VwGH Ra 2015/12/0007 | `inlandsVorbereitung_ohne_zuschlag`, `praemie_ruht_kein_betrag` |
 | [`BaeckAG/Arbeitszeit.lean`](AustrianLawLean/BaeckAG/Arbeitszeit.lean) | §§ 2, 3, 5, 7, 8a, 8b, 9 BäckAG | `nachtNach8a`, `nachtNach8b`, `wochenendruheEingehalten`, `wochenende_frueh_nach_sonntag` |
 | [`BAG/Aufloesung.lean`](AustrianLawLean/BAG/Aufloesung.lean) | §§ 15, 15a BAG | `ohne_schriftform_nie_wirksam`, `minderjaehriger_braucht_zustimmung`, `termin15a_nur_12_und_24`, `lehrberechtigter_ohne_mediation` |
 | [`BAG/Lehrvertrag.lean`](AustrianLawLean/BAG/Lehrvertrag.lean) | § 12 Abs 1 und 7 BAG (Lehrvertrag schriftlich; ohne Schriftform nicht nichtig) | `formmangel_nicht_nichtig`, `zustimmung_nur_minderjaehrig` |

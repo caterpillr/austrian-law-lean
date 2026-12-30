@@ -999,6 +999,7 @@ import AustrianLawLean.AZG.Ueberstunden7
 import AustrianLawLean.AZG.UnionsLenkzeiten13a
 import AustrianLawLean.AZG.Zeitguthaben19e
 import AustrianLawLean.AZG.Zugpersonal18f
+import AustrianLawLean.AZHG.Auslandszulage
 import AustrianLawLean.BaeckAG.Arbeitszeit
 import AustrianLawLean.BAG.Aufloesung
 import AustrianLawLean.BAG.Lehrvertrag
@@ -3174,6 +3175,7 @@ import AustrianLawLean.Fragen.ZivildienstAustritt
 import AustrianLawLean.Fragen.ZivildienstBezuege
 import AustrianLawLean.Fragen.Zivilprozess
 import AustrianLawLean.Fragen.ZiviltechnikerAusuebung
+import AustrianLawLean.Fragen.ZulagenBundRest
 import AustrianLawLean.Fragen.Zulassung
 import AustrianLawLean.Fragen.ZwangsrechteUndWassergenossenschaft
 import AustrianLawLean.FreiwG.Dienste
