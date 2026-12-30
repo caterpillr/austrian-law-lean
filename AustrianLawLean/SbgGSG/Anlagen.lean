@@ -27,7 +27,7 @@ Für die Fassungen ab 1. Dezember 2014 gibt das Modell vor diesem Tag `offen` (`
 
 ## Rechtsprechung
 
-Siehe `AustrianLawLean.SbgGSG.Bringungsrecht`.
+Zu den §§ 3 bis 12 wurde nicht gezielt gesucht; die allgemeinen Abfragen stehen in `AustrianLawLean.SbgGSG.Bringungsrecht`.
 
 ## Lesarten
 
@@ -39,7 +39,10 @@ Siehe `AustrianLawLean.SbgGSG.Bringungsrecht`.
 
 * § 3 Abs 1, 2, 2a und 4 (Begriff, Bau- und Betriebsvorschriften, Vorschreibungen der Behörde, allgemeiner Verkehr): Wertungen und Verordnung.
 * § 4 Abs 2 bis 4 (Enteignung auf Antrag, Restflächen, Verfahren), § 5 (Entschädigung nach dem EisbEG): Ermessen und Bemessung.
-* § 6 Abs 1 Satz 1 und Abs 3 (Baustoffe, vorübergehende Inanspruchnahme gegen Entschädigung).
+* § 6 Abs 1 (Duldung der Verwendung anfallender Baustoffe und der Ableitung von Oberflächenwässern durch die Eigentümer der in Anspruch
+  genommenen Grundstücke) und Abs 3 (vorübergehende Inanspruchnahme gegen Entschädigung).
+* § 8 (Mitbenützung der Bringungsanlage durch andere auf Antrag): eigene Rechte mit Wertungen, nicht modelliert.
+* § 12 Abs 1 Satz 1 (Pflicht zur Abänderung bei geänderten Verhältnissen auf Antrag).
 * § 10 (Felddienstbarkeiten): „können“, Ermessen.
 * § 11 Abs 1 und 2 (Aufsicht, Zutritt, Auskunft), Abs 3 Satz 1 (angemessene Frist zur Behebung).
 * § 12 Abs 2 (Übereinkommen mit Genehmigung, wie § 2 Abs 8), Abs 3 („kann“), Abs 6 (Zuständigkeit).
@@ -79,7 +82,7 @@ theorem beispiel_erhalter :
     erhalter ⟨2026, 6, 1⟩ .offen = .offen := by
   decide
 
-/-- § 3 Abs 5: die Gruppen, deren unentgeltliche Beförderung auf Seilwegen mit Personenbeförderung zulässig ist. Z 1: Eigentümer, Pächter,
+/-- § 3 Abs 5 (vorausgesetzt ist ein Seilweg mit Personenbeförderung): die Gruppen, deren unentgeltliche Beförderung auf Seilwegen mit Personenbeförderung zulässig ist. Z 1: Eigentümer, Pächter,
     Fruchtnießer der begünstigten Grundstücke, sonstige Nutzungsberechtigte und deren Hausangehörige und Arbeitskräfte (`berechtigt`);
     Z 2: wer von einer Person der Z 1 eingeladen ist, außer als Gast eines Gast- oder Schankgewerbebetriebs; Z 3: wessen Beförderung im
     öffentlichen Interesse geboten erscheint. `ja` heißt: die unentgeltliche Beförderung ist nach diesem Absatz zulässig. `nein` heißt nur,
@@ -98,7 +101,8 @@ theorem beispiel_befoerderung :
 /-! ## § 4 Abs 1: Anspruch auf Einlösung -/
 
 /-- § 4 Abs 1: Der Eigentümer des zu belastenden Grundstücks hat Anspruch auf Einlösung der erforderlichen Grundfläche, wenn das Recht die
-    Errichtung einer Bringungsanlage umfasst (§ 1 Abs 2 Z 1); Satz 2 dehnt das auf Grundflächen für dauerhafte Sicherungsmaßnahmen aus. -/
+    Errichtung einer Bringungsanlage umfasst (§ 1 Abs 2 Z 1); Satz 2 dehnt das auf Grundflächen für dauerhafte Sicherungsmaßnahmen aus.
+    **Lesart:** Der Anspruch nach Satz 2 hängt nicht davon ab, dass das Recht auch die Errichtung umfasst. -/
 def einloesungsanspruch (stichtag : Datum) (umfasstErrichtung dauerhafteSicherung : Wertung) : Wertung :=
   abFassung stichtag (oder umfasstErrichtung dauerhafteSicherung)
 
@@ -109,16 +113,21 @@ theorem beispiel_einloesung :
 
 /-! ## § 6 Abs 2: Wasser und Schnee vom Weg -/
 
-/-- § 6 Abs 2: Eigentümer, Besitzer und Nutzungsberechtigte der an eine Bringungsanlage angrenzenden Grundstücke (`angrenzend`) haben den
-    Abfluss des Wassers vom Weg und die notwendige Ablagerung (`notwendig`) des Räumschnees samt Streusplitt ohne Entschädigung zu dulden,
-    soweit keine Gefährdung durch Rutschung, Muren und dergleichen zu erwarten ist. `nein` heißt nur: Dieser Satz verpflichtet nicht. -/
-def duldungWasserSchnee (stichtag : Datum) (angrenzend notwendig gefahrZuErwarten : Wertung) : Wertung :=
+/-- § 6 Abs 2, erster Gegenstand: Eigentümer, Besitzer und Nutzungsberechtigte der an eine Bringungsanlage angrenzenden Grundstücke
+    (`angrenzend`) haben den Abfluss des Wassers vom Weg ohne Entschädigung zu dulden, soweit keine Gefährdung durch Rutschung, Muren und
+    dergleichen zu erwarten ist. `nein` heißt nur: Dieser Satz verpflichtet nicht. -/
+def duldungWasser (stichtag : Datum) (angrenzend gefahrZuErwarten : Wertung) : Wertung :=
+  abFassung stichtag (und angrenzend (nicht gefahrZuErwarten))
+
+/-- § 6 Abs 2, zweiter Gegenstand: ebenso die notwendige (`notwendig`) Ablagerung des Räumschnees samt Streusplitt. -/
+def duldungSchnee (stichtag : Datum) (angrenzend notwendig gefahrZuErwarten : Wertung) : Wertung :=
   abFassung stichtag (und angrenzend (und notwendig (nicht gefahrZuErwarten)))
 
 theorem beispiel_duldung :
-    duldungWasserSchnee ⟨2026, 6, 1⟩ .ja .ja .nein = .ja ∧ duldungWasserSchnee ⟨2026, 6, 1⟩ .ja .ja .ja = .nein ∧
-    duldungWasserSchnee ⟨2026, 6, 1⟩ .nein .ja .nein = .nein ∧ duldungWasserSchnee ⟨2026, 6, 1⟩ .ja .nein .nein = .nein ∧
-    duldungWasserSchnee ⟨2026, 6, 1⟩ .ja .ja .offen = .offen := by
+    duldungWasser ⟨2026, 6, 1⟩ .ja .nein = .ja ∧ duldungWasser ⟨2026, 6, 1⟩ .ja .ja = .nein ∧
+    duldungSchnee ⟨2026, 6, 1⟩ .ja .ja .nein = .ja ∧ duldungSchnee ⟨2026, 6, 1⟩ .ja .ja .ja = .nein ∧
+    duldungSchnee ⟨2026, 6, 1⟩ .nein .ja .nein = .nein ∧ duldungSchnee ⟨2026, 6, 1⟩ .ja .nein .nein = .nein ∧
+    duldungSchnee ⟨2026, 6, 1⟩ .ja .ja .offen = .offen := by
   decide
 
 /-! ## § 7: Inbetriebnahme und Anzeige -/

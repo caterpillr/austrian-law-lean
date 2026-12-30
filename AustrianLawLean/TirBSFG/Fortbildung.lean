@@ -70,7 +70,7 @@ Zu §§ 13 Abs 2, 25 Abs 2 und 25j Abs 2 nennt die Liste der Rechtssätze zum Be
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 9, 13, 17, 22, 25, 25c, 25j Tiroler Bergsportführergesetz | `entzug_bergwanderfuehrer_nie`, `ab65_je_beruf`
+-- Modultabelle: §§ 9, 13, 17, 22, 25, 25c, 25j Tiroler Bergsportführergesetz | `entzug_ab_dem_dritten`, `ab65_je_beruf`
 
 namespace AustrianLawLean.TirBSFG.Fortbildung
 
@@ -138,7 +138,7 @@ def entzugWegenFortbildung (b : Beruf) (versaeumt : Nat) : Option Bool :=
 
 /-! ## Sätze -/
 
-/-- Ein Bergwanderführer verliert die Befugnis nie wegen versäumter Fortbildung, gleich wie oft (§ 17). -/
+/-- Ein Bergwanderführer verliert die Befugnis nie wegen versäumter Fortbildung, gleich wie oft (§ 17). (Ausgewiesen: entfaltet nur die Definition.) -/
 theorem entzug_bergwanderfuehrer_nie (n : Nat) : entzugWegenFortbildung .bergwanderfuehrer n = some false := rfl
 
 example : entzugWegenFortbildung .bergwanderfuehrer 10 = some false := entzug_bergwanderfuehrer_nie 10

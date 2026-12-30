@@ -129,8 +129,8 @@ folgenden Entscheidungen; die übrigen Treffer sind nicht gelesen.
 * **§ 36a**: die örtliche Zuständigkeit ist nicht modelliert. **§ 37** (Strafen, auch das Anbieten) steht in `TirBSFG.Strafen`.
   **§ 38 und § 39**: Übergang und Inkrafttreten (Außerkrafttreten des Tiroler Bergführergesetzes von 1988) sind nur mit den Fassungsgrenzen berücksichtigt. Die Novelle
   LGBl. Nr. 3/2026 betrifft § 35 (Disziplinarausschuss).
-* **§§ 10 bis 12, 18 bis 24, 25b, 25e bis 25i, 25k bis 34, 36 bis 36b, 38, 39**: Lehrgänge und Prüfungen, Schluchtenführer,
-  Aufsicht, Verband, Zuständigkeit, Daten und Übergang sind nicht modelliert. Fortbildung (§§ 13, 25, 25j), Umfang der Befugnisse,
+* **§§ 10 bis 12, 18 bis 21, 23, 24, 25b, 25e bis 25i, 25k bis 34, 36 bis 36b**: Lehrgänge und Prüfungen, Schluchtenführer,
+  Aufsicht, Verband, Zuständigkeit und Daten sind nicht modelliert. Fortbildung (§§ 13, 25, 25j), Umfang der Befugnisse,
   Anwärter und Ausflugsverkehr (§§ 2a, 14, 15, 25a, 25d) und Strafen (§§ 35, 37) stehen in den Modulen `TirBSFG.Fortbildung`,
   `TirBSFG.Befugnisse` und `TirBSFG.Strafen`.
 * **Lebensalter vor 2020**: Für Anträge vor dem 1. Jänner 2020 gilt „eigenberechtigt“ (§ 4 Abs 1 lit a in der Fassung 2016 bis 2019),

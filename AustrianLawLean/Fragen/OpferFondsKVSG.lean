@@ -16,7 +16,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- **Frage:** Ihnen wurde in Österreich im März 2014 die Entscheidung des Antragskomitees zugestellt, dass Ihnen ein Betrag zusteht. Können Sie im
 Dezember 2026 noch Ansprüche daraus geltend machen?
-**Antwort:** Nein. Die Ansprüche verjähren fünf Jahre nach der Zustellung, also im März 2019 (§ 13a Entschädigungsfondsgesetz).
+**Antwort:** Nein. Die Ansprüche verjähren fünf Jahre nach der Zustellung, also im März 2019, wenn nichts die Verjährung gehemmt oder unterbrochen hat (§ 13a Entschädigungsfondsgesetz).
 Der Satz „frühestens jedoch mit Ablauf des 31. Dezember 2017“ ändert hier nichts. -/
 theorem frage_verjaehrung_zustellung_2014 :
     EntschFG.Fristen.nochNichtVerjaehrt ⟨2014, 3, 10⟩ ⟨2026, 12, 30⟩ = .nein := by
@@ -30,10 +30,10 @@ theorem frage_laenderfrist_31maerz_2015 :
     EntschFG.Fristen.laenderAntrag ⟨2013, 3, 15⟩ ⟨2015, 3, 31⟩ = .ja := by
   decide +kernel
 
-/-- **Frage:** Sie haben in Österreich 1955 ein Einkommen von 51.000 Schilling und ein unterhaltsberechtigtes Kind. Ihr Hausrat hat 34 von 100
-möglichen Punkten, und Sie haben Ihren Anspruch im März 1959 bei der Finanzlandesdirektion angemeldet. Bekommen Sie eine Entschädigung nach dem
+/-- **Frage:** Sie haben in Österreich 1955 ein Einkommen von 51.000 Schilling und ein unterhaltsberechtigtes Kind. Durch Kriegseinwirkung haben Sie Hausrat
+verloren, der 34 von 100 möglichen Punkten ergibt, und Sie haben Ihren Anspruch im März 1959 bei der Finanzlandesdirektion angemeldet. Bekommen Sie eine Entschädigung nach dem
 Kriegs- und Verfolgungssachschädengesetz?
-**Antwort:** Ja. Mit einem Kind liegt die Grenze bei 51.000 Schilling; bis dahin reicht ein Viertel der Höchstpunkte (§ 5 Abs 1 und
+**Antwort:** Ja, dem Grunde nach. Mit einem Kind liegt die Grenze bei 51.000 Schilling; bis dahin reicht ein Viertel der Höchstpunkte (§ 5 Abs 1 und
 Abs 5), und die Anmeldung war rechtzeitig (§ 13 Abs 1). Die Höhe richtet sich nach der Anlage und ist hier nicht berechnet. -/
 theorem frage_hausrat_kind_51000_angemeldet :
     KVSG.Hausrat.anspruchAngemeldet (some ⟨1959, 3, 1⟩) (KVSG.Hausrat.einzelpruefung 51000 1 34 100 .nein) = .ja := by

@@ -8,13 +8,13 @@ import AustrianLawLean.Grundlagen.Vollendung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: § 5 (`NOR12005709`); Gesetzesnummer `10000306` (StF BGBl. Nr. 127/1958, Änderungen BGBl. Nr. 99/1959 und 305/1959),
-geltende Fassung am 30. Dezember 2026 (RIS, ‚seit 5. Juli 1958‘). § 13 Abs 1 in der Fassung des Gesamttextes, Anmeldefrist 31. Dezember 1960.
+geltende Fassung am 30. Dezember 2026 (RIS, ‚seit 5. Juli 1958‘). § 13 Abs 1 nach dem Gesamttext (Anmeldefrist 31. Dezember 1960).
 Der Gesamttext nennt keinen Tag des Inkrafttretens; der Tag des Inkrafttretens ist darum eine Eingabe (`inkraft`), im Beispiel der
 5. Juli 1958 nach der RIS-Angabe (Lesart, nicht aus dem Gesetz). Die Vorfassung ist nicht gelesen.
 
 **Was gerechnet wird.** § 5 Abs 1 bis 5 für eine Person: die Einkommensgrenzen (1955) von 48.000 S und 72.000 S, je Kind 3.000 S
 mehr (Abs 5); der Bruchteil der Höchstpunkteanzahl (ein Viertel bzw. ein Drittel, Abs 1); die Ausnahme bei 70 Lebensjahren oder
-einem Einkommen bis 15.000 S (Abs 4); die Zusammenfassung bei einem Geschädigten, der vor oder nach dem Ende des Jahres 1955 starb (Abs 3).
+einem Einkommen bis 15.000 S (Abs 4); die Einkommensvoraussetzungen bei einem Geschädigten, der vor oder nach dem Ende des Jahres 1955 starb (Abs 3).
 Dazu § 13 Abs 1: Der Anspruch erlischt, wenn er nicht bis 31. Dezember 1960 bei der Finanzlandesdirektion angemeldet wird.
 
 **Was nicht gerechnet wird.** Die Punkteanzahl (Anlage: Punkte je Gegenstand und die Höchstpunkteanzahl je Haushalt) ist eine Eingabe
@@ -32,11 +32,12 @@ Ergebnis der Zusammenrechnung nach § 6 Abs 1 (Einkommensteuerrecht 1955, Verlus
 im gemeinsamen Haushalt und von Lebensgefährten zusammengerechnet); die Funktionen nehmen es als Eingabe. (6) Punkte über null setzen den
 Verlust eines Gegenstandes voraus (Abs 1: Wegnahme, Verlust oder Zerstörung); ohne Punkte gibt es über Abs 4 keine Entschädigung (Lesart).
 (7) ‚angemeldet bis 31. Dezember 1960‘ (§ 13 Abs 1) ist ein Tag, der mit dem Eingang bei der Finanzlandesdirektion zählt.
+(8) Die Anmeldung ging bei der örtlich zuständigen Finanzlandesdirektion ein (§ 13 Abs 1: Amtsbereich, in dem sich die Sache befand).
 
 ## Rechtsprechung
 
-Suche im RIS nach dem Gesetz und nach § 5 (Reader, 30. Dezember 2026, `state/ris-web/opfer-fonds-kvsg/`): Die Norm-Suche auf § 5 ergab
-keinen Treffer, der § 5 nennt. Gefunden wurden: VfGH B206/61 (12. Dezember 1961, Sammlungsnummer 4100) betrifft § 9 Abs 1 und
+Abgefragt am 30. Dezember 2026: die Norm § 5 bei VfGH, VwGH und Justiz (kein Treffer) und beim VfGH das Suchwort
+‚Verfolgungssachschäden‘. Bekannt sind: VfGH B206/61 (12. Dezember 1961, Sammlungsnummer 4100) betrifft § 9 Abs 1 und
 nicht § 5; VfGH B144/65 (13. Oktober 1965, Sammlungsnummer 5097) betrifft Gutachten der Bundesentschädigungskommission; VfGH B287/65
 (28. Februar 1966, Sammlungsnummer 5216) betrifft den Härteausgleich nach § 13 Abs 3. Keiner davon wird in diesem Modul als
 Rechtssatz verwendet.
@@ -63,7 +64,7 @@ Fassung des Gesamttextes; eine Vorfassung ist nicht gelesen.
 * **Die Altersausnahme braucht einen Verlust.** Abs 4 erlässt nur den Bruchteil; ohne Punkte bleibt es bei `nein`
   (`beispiel_ausnahme_einkommen`).
 * **Der Tod vor oder nach 1955 entscheidet, wessen Einkommen zählt.** Starb der Geschädigte vor dem Ende des Jahres 1955, zählt nur die
-  Person des sonst Anspruchsberechtigten; danach müssen beide die Grenzen einhalten (`anspruch`, Lesart unten).
+  Person des sonst Anspruchsberechtigten; danach müssen beide die Grenzen einhalten (`einkommenNachAbs3`).
 
 ## Annahmen
 
@@ -71,9 +72,9 @@ Fassung des Gesamttextes; eine Vorfassung ist nicht gelesen.
   prüft nur, ob der Bruchteil erreicht ist. Höchstpunkte `0` sind eine unmögliche Eingabe und geben `offen`.
 * Das Einkommen 1955 ist die Summe nach § 6 Abs 1 (Kopf (5)); das Modell rechnet keine Einkünfte zusammen.
 * `kinder` zählt nur die Kinder, die dem Geschädigten gegenüber unterhaltsberechtigt sind (§ 5 Abs 5); die Eingabe ist diese Zahl.
-* Lesart zu Abs 3: Der Text übernimmt „die in den Abs. 1 und 2 … angegebenen Voraussetzungen“ in die Person des sonst Anspruchsberechtigten
-  und bei einem Tod nach 1955 in beide Personen. Die Funktion `anspruch` prüft darum die Einzelprüfung der betroffenen Person als Ganzes
-  (Einkommen, Punkte und Altersausnahme). Ob Punkte und Alter der verstorbenen Person zählen, sagt der Text nicht; das ist eine Lesart.
+* Abs 3 betrifft nur die ‚hinsichtlich der Einkommenshöhe angegebenen Voraussetzungen‘ der Abs 1 und 2. Die Punkte (Abs 1) und die
+  Ausnahme des Abs 4 sind davon nicht berührt; `einkommenNachAbs3` nimmt darum nur, ob das Einkommen der jeweiligen Person die
+  Voraussetzung erfüllt.
 
 ## Nicht modelliert
 
@@ -82,14 +83,15 @@ Fassung des Gesamttextes; eine Vorfassung ist nicht gelesen.
 * § 2 bis § 4 und § 6 bis § 8, § 14: Berechtigte, Ausschluss, Verzicht, Anrechnung, Einkommensberechnung, Darlehensabdeckung und Inhalt der Anmeldung.
 * § 9 bis § 12: Entschädigung für Gegenstände zur Berufsausübung (Abschnitt III) und Härteregelung.
 * § 13 Abs 2 und 3: Anmeldungen auf dem Besatzungsschäden-Formblatt und der Härteausgleich bis 31. Dezember 1960.
-* § 15 bis § 19: Verfahren vor der Bundesentschädigungskommission, Anfangstermine der Fristen (Verordnung) und Entscheidungen; diese Fristen
-  laufen von Terminen, die nicht im Gesetz stehen oder 1959 bis 1963 liegen; sie sind nicht gerechnet.
+* § 15 bis § 19: Verfahren vor der Bundesentschädigungskommission. § 16 Abs 1 setzt für Personen ab 70 Jahren oder mit Einkünften bis
+  9.000 S den 31. Dezember 1959 als Anfangstermin der sechsmonatigen Frist des § 15 Abs 2 fest, für die übrigen eine Verordnung;
+  diese Fristen sind nicht gerechnet.
 * § 20 (Personal und Mittel des Finanzministeriums) und § 21 (Vollziehung durch das Finanz- und Justizministerium): keine Rechtsfolge für Berechtigte.
 * Anlage (Punkteanzahl und Höchstpunkteanzahl): Eingaben.
 
 -/
 
--- Modultabelle: § 5 Abs 1 bis 5 und § 13 Abs 1 Kriegs- und Verfolgungssachschädengesetz (Hausratsentschädigung, Einkommensgrenzen 1955, Anmeldung bis 1960) | `beispiel_kvsg_anmeldung`, `beispiel_kinder_grenze`, `ausnahme_hebt_obergrenze_nicht`, `anspruch`
+-- Modultabelle: § 5 Abs 1 bis 5 und § 13 Abs 1 Kriegs- und Verfolgungssachschädengesetz (Hausratsentschädigung, Einkommensgrenzen 1955, Anmeldung bis 1960) | `beispiel_kvsg_anmeldung`, `beispiel_kinder_grenze`, `ausnahme_hebt_obergrenze_nicht`, `einkommenNachAbs3`
 
 namespace AustrianLawLean.KVSG.Hausrat
 
@@ -118,7 +120,7 @@ def alterAmInkrafttreten (geburt inkraft : Datum) : Wertung :=
 
 /-- § 5 Abs 1 bis 4 für eine Person. `einkommen` ist das Einkommen 1955 nach § 6 Abs 1, `kinder` die unterhaltsberechtigten Kinder bei
 Inkrafttreten, `punkte` und `hoechst` die Punkteanzahl und die Höchstpunkteanzahl (Anlage, Eingaben), `alter` die Lage des Alters nach Abs 4.
-Ergebnis: `ja`, wenn die Person die Entschädigung dem Grunde nach hat, sonst `nein`; `offen` bei unmöglichen Höchstpunkten oder einem
+Ergebnis: `ja`, wenn die Voraussetzungen des § 5 erfüllt sind (§§ 1, 3 und 4 sind nicht geprüft), sonst `nein`; `offen` bei unmöglichen Höchstpunkten oder einem
 offenen Alter ohne Einkommensausnahme. Abs 2 wirkt zuerst: Über der Obergrenze ist es `nein`, auch mit Abs 4. Die Altersausnahme gilt nur,
 wenn ein Verlust mit Punkten vorliegt (Kopf (6)). Stelle: § 5 Abs 1, 2, 4 und 5. -/
 def einzelpruefung (einkommen kinder punkte hoechst : Nat) (alter : Wertung) : Wertung :=
@@ -134,17 +136,19 @@ def einzelpruefung (einkommen kinder punkte hoechst : Nat) (alter : Wertung) : W
         (Wertung.oder alter (Wertung.ofBool (decide (einkommen ≤ ausnahmeEinkommen kinder))))
     Wertung.oder bruchteil ausnahme
 
-/-- § 5 Abs 3: Ist der Geschädigte vor dem Ende des Jahres 1955 verstorben, zählt nur die Person des sonst Anspruchsberechtigten
-(`berechtigter`). Ist er nach 1955 verstorben, müssen beide Personen die Voraussetzungen erfüllen. Sonst gilt die Prüfung des
-Geschädigten selbst (`geschaedigter`). Beides zugleich ist unmöglich: `offen`. Lesart zum Umfang der Prüfung: Kopf (Annahmen). Stelle: § 5 Abs 3. -/
-def anspruch (vorEnde1955 nach1955 : Bool) (geschaedigter berechtigter : Wertung) : Wertung :=
+/-- § 5 Abs 3: Wessen Einkommen die Voraussetzungen der Abs 1 und 2 erfüllen muss. `geschaedigter` und `berechtigter` sagen je Person
+nur, ob das Einkommen 1955 sie erfüllt. Ist der Geschädigte vor dem Ende des Jahres 1955 verstorben, zählt die Person des sonst
+Anspruchsberechtigten; ist er nach 1955 verstorben, müssen beide sie erfüllen; sonst zählt der Geschädigte. Beides zugleich ist
+unmöglich: `offen`. Stelle: § 5 Abs 3. -/
+def einkommenNachAbs3 (vorEnde1955 nach1955 : Bool) (geschaedigter berechtigter : Wertung) : Wertung :=
   if vorEnde1955 && nach1955 then .offen
   else if vorEnde1955 then berechtigter
   else if nach1955 then Wertung.und geschaedigter berechtigter
   else geschaedigter
 
 /-- § 13 Abs 1: Ein Anspruch nach § 5 erlischt, wenn er nicht bis 31. Dezember 1960 bei der Finanzlandesdirektion angemeldet wird.
-`angemeldetAm` ist der Tag des Eingangs (`none`: keine Anmeldung nach § 13 Abs 1, Abs 2 nicht modelliert). Stelle: § 13 Abs 1. -/
+`angemeldetAm` ist der Tag des Eingangs einer Anmeldung nach Abs 1 oder einer nach Abs 2 gleichgestellten Anmeldung auf dem
+Formblatt für Besatzungsschäden; ob Abs 2 sie gleichstellt, prüft der Aufrufer. `none`: keine solche Anmeldung. Stelle: § 13 Abs 1. -/
 def rechtzeitigAngemeldet (angemeldetAm : Option Datum) : Wertung :=
   match angemeldetAm with
   | none => .nein
@@ -180,8 +184,7 @@ theorem beispiel_ausnahme_einkommen :
       einzelpruefung 15001 0 5 100 .nein = .nein := by
   decide +kernel
 
-/-- Beispiel zur Anmeldung: Mit einer Anmeldung am 1. März 1959 und 51.000 S bei einem Kind und 34 Punkten (`ja`, siehe
-`beispiel_kinder_grenze`-Fall) ist der Anspruch gegeben. Am 1. März 1961 angemeldet ist er erloschen (`nein`), keine Anmeldung ebenfalls. -/
+/-- Beispiel zur Anmeldung: Mit einer Anmeldung am 1. März 1959 und 51.000 S bei einem Kind und 34 Punkten ist der Anspruch gegeben. Am 1. März 1961 angemeldet ist er erloschen (`nein`), keine Anmeldung ebenfalls. -/
 theorem beispiel_kvsg_anmeldung :
     anspruchAngemeldet (some ⟨1959, 3, 1⟩) (einzelpruefung 51000 1 34 100 .nein) = .ja ∧
       anspruchAngemeldet (some ⟨1961, 3, 1⟩) (einzelpruefung 51000 1 34 100 .nein) = .nein ∧
@@ -199,8 +202,13 @@ theorem ausnahme_hebt_obergrenze_nicht (einkommen kinder punkte hoechst : Nat) (
 /-- Beispiel: Starb der Geschädigte vor dem Ende des Jahres 1955, zählt allein die Person des sonst Anspruchsberechtigten: `ja`,
 auch wenn der Geschädigte selbst über der Grenze lag. Starb er nach 1955, müssen beide erfüllen: `nein`. -/
 theorem beispiel_abs3_tod_vor_nach_1955 :
-    anspruch true false .nein .ja = .ja ∧
-      anspruch false true .nein .ja = .nein := by
+    einkommenNachAbs3 true false .nein .ja = .ja ∧
+      einkommenNachAbs3 false true .nein .ja = .nein := by
+  decide +kernel
+
+/-- Am 31. Dezember 1960 ist die Anmeldung rechtzeitig, am 1. Jänner 1961 nicht; genau 72.000 S liegen noch unter der Grenze. -/
+example : rechtzeitigAngemeldet (some ⟨1960, 12, 31⟩) = .ja ∧ rechtzeitigAngemeldet (some ⟨1961, 1, 1⟩) = .nein ∧
+    einzelpruefung 72000 0 34 100 .nein = .ja := by
   decide +kernel
 
 /-- Alterssatz (Abs 4): Geboren am 5. Juli 1888 hat die Person am 5. Juli 1958 (Inkrafttreten) das 70. Lebensjahr vollendet: `ja` nach

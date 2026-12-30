@@ -42,24 +42,23 @@ Tag danach.
 
 **Frühjahr 2020 (COVID-19).** Die Antragsfristen liefen 2020 nicht mehr: § 8 endete 2003, § 29 2007, § 38 Abs 2 spätestens 2015
 (Länder, Gebrauch bis 31. Dezember 2013). Die Verjährung (§ 13a) ist materielles Recht. Ob die COVID-19-Hemmung (§§ 1, 2 COVID-19-VwBG,
-1. COVID-19-JuBG) auch sie erfasst, ist nicht gelesen. Darum gibt `nochNichtVerjaehrt` für jede Verjährung, deren Lauf die Zeit
-vom 22. März bis 30. April 2020 überlappt und die danach endet, nach dem Ende `offen` statt `nein`; `nein` nur bei fehlender Überlappung.
+1. COVID-19-JuBG) auch sie erfasst, ist nicht geprüft. Die Hemmung verlängert eine Frist um höchstens 40 Tage
+(`Grundlagen.HemmungFruehjahr2020`). Darum gibt `nochNichtVerjaehrt` für eine Verjährung, deren Lauf die Zeit vom 22. März bis 30. April
+2020 berührt, nach dem Ende `offen` bis 40 Tage nach dem Ende (samt möglicher Verschiebung) und danach `nein`.
 
 ## Rechtsprechung
 
-Suche im RIS nach „Entschädigungsfondsgesetz“ (Justiz, Vwgh, Lvwg, Vfgh) und nach den Normen §§ 8, 13a, 29 und 38 (Reader,
-30. Dezember 2026, `state/ris-web/opfer-fonds-kvsg/`): Die Norm-Suchen ergaben keinen Treffer. Die Wortsuche in der Justiz ergab
-9 Treffer, die Wortsuche im VwGH 2; keiner davon ist geöffnet außer der folgenden Entscheidung.
+Abgefragt am 30. Dezember 2026: die Normen §§ 8, 13a und 38 bei der Justiz, beim VwGH und beim VfGH (kein Treffer); das Suchwort
+‚Entschädigungsfondsgesetz‘ bei der Justiz (9 Treffer) und beim VwGH (2 Treffer), davon nur der folgende Rechtssatz geöffnet. § 29 wurde
+nicht nach der Norm abgefragt, das LVwG nicht.
 
-* OGH 1 Ob 149/02x (30. September 2002, RS0117209, SZ 2002/124): Der Rechtssatz betrifft den Verjährungseinwand gegen einen
-  Antrag, der um wenige Wochen verspätet war, und nennt keinen Paragraphen (Norm ‚allg‘). Er wird hier nicht als Auslegung
-  eines bestimmten Paragraphen verwendet; eine Übertragung auf § 8 oder § 13a wäre Analogie. Der volle Wortlaut ist nicht gelesen.
+* OGH 30. September 2002, 1 Ob 149/02x (RS0117209): »Sie bringt zum Ausdruck, dass es jedenfalls unangemessen wäre, Entschädigungsansprüchen von Opfern politischer Verfolgung den auf eine verspätete Antragstellung von allenfalls wenigen Wochen gestützten Einwand der Verjährung mit Aussicht auf Erfolg entgegensetzen zu können.« Der Rechtssatz nennt keinen Paragraphen (Norm ‚allg‘) und spricht allgemein von Entschädigungsansprüchen; eine Übertragung auf § 8 oder § 13a wäre Analogie. Der Entscheidungstext ist nicht gelesen.
 
 ## Spannungen
 
 Vorläufig, nicht als Spannung geführt: 1 Ob 149/02x (RS0117209) spricht von der Unangemessenheit eines Verjährungseinwandes gegen
 wenige Wochen verspätete Anträge von Verfolgten. Das Modell folgt dem Wortlaut von § 13a (`nein` nach dem Ende). Ob der Rechtssatz
-diesen Fall meint, ist offen, bis der volle Rechtssatz gelesen ist.
+diesen Fall meint, ist offen, solange der Entscheidungstext nicht gelesen ist.
 
 ## Geltungsbeginn
 
@@ -79,6 +78,7 @@ und `laenderAntrag` geben vor diesem Tag `offen`). Die Fristen laufen am Tag der
 
 ## Annahmen
 
+* Die Verjährung (§ 13a) ist weder gehemmt noch unterbrochen (§§ 1494 bis 1497 ABGB sind nicht geprüft).
 * Das Inkrafttreten (§ 8) und der Tag der Zustellung (§ 13a) und des Gebrauchs (§ 38) sind Eingaben. Die Funktionen rechnen nicht
   mit einem Datum, das der Text nicht nennt.
 * Alle Ergebnisse sind Auskünfte über die Fristen selbst. Ob ein Anspruch besteht (§ 7: ‚Auf diese Leistungen besteht kein
@@ -93,6 +93,7 @@ und `laenderAntrag` geben vor diesem Tag `offen`). Die Fristen laufen am Tag der
 * § 38 Abs 1: Kostentragung der Länder und Gemeinden; Vorfassungen der §§ 29 und 38.
 * § 16 (Forderungsbetrag und Zuerkennungsbetrag je Antrag), §§ 5, 18, 19 bis 22 (Quoten, Kategorien, Versicherungspolizzen), §§ 23 bis 37 (Schiedsinstanz,
   Empfehlungen): Beträge und Verfahren, eigenes Vorhaben.
+* § 39 (Frist von zwei Monaten) und die Berichtstermine der §§ 4 Abs 6 und 23 Abs 6.
 * Anlage 1 (Begriff ‚österreichische Unternehmen‘): Definition, keine Frist.
 
 -/
@@ -129,11 +130,13 @@ def verjaehrungsEnde (zustellung : Datum) : Datum :=
 
 /-- § 13a: Der Anspruch ist am Tag `tag` noch nicht verjährt: `ja` bis zum Ende, `nein` nach dem Ende, `offen` in der Zone einer
 möglichen Verschiebung (Kopf (4)). Überlappt der Lauf der Frist die Frühjahrsperiode 2020 (22. März bis 30. April), ist nach dem Ende
-`offen` (Kopf, COVID-19). Stelle: § 13a. -/
+`offen` bis 40 Tage nach dem Ende und danach `nein` (Kopf, COVID-19). Stelle: § 13a. -/
 def nochNichtVerjaehrt (zustellung tag : Datum) : Wertung :=
   let ende := verjaehrungsEnde zustellung
   if Datum.le (zustellung.plusTage 1) ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende then
-    (if Datum.le tag ende then .ja else .offen)
+    (if Datum.le tag ende then .ja
+     else if Fristende.rechtzeitigMitOderOhneVerschiebung (ende.plusTage 40) tag = .nein then .nein
+     else .offen)
   else Fristende.rechtzeitigMitOderOhneVerschiebung ende tag
 
 /-- § 38 Abs 1: Das Land oder die Gemeinde kann die Schiedsinstanz „bis 31. Dezember 2013“ vorsehen. Der Gebrauch (`gebrauch`) liegt
@@ -203,12 +206,15 @@ theorem verjaehrungsEnde_nicht_vor_2017 (z : Datum) :
     simp [Datum.lt, Datum.le] at h' hx ⊢
     omega
 
-/-- Frühjahr 2020: Endet die Verjährung am 1. April 2020 (Zustellung am 1. April 2015), ist nach dem Ende `offen`, weil die
-COVID-19-Hemmung nicht gelesen ist (Kopf). Endet sie am 1. Jänner 2021 und lief die Frist durch die Frühjahrsperiode, ist die Lage
-nach dem Ende ebenfalls `offen`. -/
+/-- Frühjahr 2020: Endet die Verjährung am 1. April 2020 (Zustellung am 1. April 2015), ist nach dem Ende zunächst `offen`, nach mehr als
+40 Tagen `nein`; ebenso bei einem Ende am 1. Jänner 2021, dessen Lauf durch die Frühjahrsperiode ging. -/
 example : nochNichtVerjaehrt ⟨2015, 4, 1⟩ ⟨2020, 4, 1⟩ = .ja ∧ nochNichtVerjaehrt ⟨2015, 4, 1⟩ ⟨2020, 4, 2⟩ = .offen ∧
-    nochNichtVerjaehrt ⟨2016, 1, 1⟩ ⟨2021, 1, 2⟩ = .offen := by
+    nochNichtVerjaehrt ⟨2015, 4, 1⟩ ⟨2020, 5, 12⟩ = .nein ∧
+    nochNichtVerjaehrt ⟨2016, 1, 1⟩ ⟨2021, 1, 2⟩ = .offen ∧ nochNichtVerjaehrt ⟨2016, 1, 1⟩ ⟨2026, 12, 30⟩ = .nein := by
   decide +kernel
+
+/-- § 29: am 31. Dezember 2007 rechtzeitig, am 1. Jänner 2008 nicht. -/
+example : schiedsinstanzFrist ⟨2007, 12, 31⟩ = .ja ∧ schiedsinstanzFrist ⟨2008, 1, 1⟩ = .nein := by decide +kernel
 
 /-- Die Zählweise der Länderfrist: Ein Gebrauch am 15. März 2013 endet am 31. März 2015 (letzter Tag des 24. Kalendermonats), nicht
 am 15. März 2015 wie bei vollendeten Monaten. -/

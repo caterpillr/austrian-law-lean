@@ -24,7 +24,7 @@ Zitate (wörtlich):
 ## Annahmen und Lesarten
 
 1. **§ 37 Abs 1 lit a**: Ob jemand befugt ist, kommt aus `Befugnis.ausuebung` (§§ 1, 2, 2a). `ausgeschlossen` erfüllt lit a, auch wenn
-   die Tätigkeit nur angeboten wird; `nichtAusgeschlossen` erfüllt ihn nicht, `offen` bleibt offen. Verschulden (§ 5 VStG),
+   die Tätigkeit nur angeboten wird, sofern sie überhaupt eine Befugnis verlangt (§ 25a Abs 5); `nichtAusgeschlossen` erfüllt ihn nicht, `offen` bleibt offen. Verschulden (§ 5 VStG),
    Verjährung (§ 31 VStG) und andere Ausschlussgründe sind nicht geprüft.
 2. **Drei Jahre (§ 35 Abs 9)**: Am Tag, an dem drei Jahre seit der Tat vollendet sind, sind noch nicht ‚mehr als drei Jahre‘
    verstrichen; ab dem Folgetag sind sie es (Lesart, 29. Februar: Klemmregel). Ein Ende am Wochenende wird nicht verschoben
@@ -53,7 +53,7 @@ ausgewertet. Zu § 35 nennt die Liste keine.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 35, 37 Tiroler Bergsportführergesetz | `tirbsfg_anbieten_gleich_ausueben`, `disziplin_verjaehrt_nach_drei_jahren`
+-- Modultabelle: §§ 35, 37 Tiroler Bergsportführergesetz | `disziplin_grenzen`, `disziplin_verjaehrt_nach_drei_jahren`
 
 namespace AustrianLawLean.TirBSFG.Strafen
 
@@ -75,10 +75,11 @@ inductive Tatbestand where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 37 Abs 1 lit a: `a` ist das Ergebnis von `Befugnis.ausuebung`; `ausgeuebt` oder `angeboten` sind die Tathandlungen. -/
-def tatbestandA (stichtag : Datum) (a : Befugnis.Ausuebung) (ausgeuebt angeboten : Bool) : Tatbestand :=
+/-- § 37 Abs 1 lit a: `a` ist das Ergebnis von `Befugnis.ausuebung`; `ausgeuebt` oder `angeboten` sind die Tathandlungen.
+`befugnisNoetig` ist `false`, wenn die Tätigkeit keine Befugnis verlangt (§ 25a Abs 5, `Befugnisse.befugnisNachAbs5Noetig`). -/
+def tatbestandA (stichtag : Datum) (a : Befugnis.Ausuebung) (befugnisNoetig ausgeuebt angeboten : Bool) : Tatbestand :=
   if stichtag.lt strafAb then .nichtGeregelt
-  else if !(ausgeuebt || angeboten) then .nichtErfuellt
+  else if !befugnisNoetig || !(ausgeuebt || angeboten) then .nichtErfuellt
   else match a with
     | .ausgeschlossen => .erfuellt
     | .nichtAusgeschlossen => .nichtErfuellt
@@ -88,12 +89,16 @@ def tatbestandA (stichtag : Datum) (a : Befugnis.Ausuebung) (ausgeuebt angeboten
 def geldstrafeZulaessig (stichtag : Datum) (cent : Nat) : Option Bool :=
   if stichtag.lt strafAb then none else some (decide (cent ≤ hoechststrafeCent))
 
-/-- Das Anbieten wird wie die Ausübung behandelt. -/
-theorem tirbsfg_anbieten_gleich_ausueben (s : Datum) (a : Befugnis.Ausuebung) :
-    tatbestandA s a false true = tatbestandA s a true false := by
+/-- Das Anbieten wird wie die Ausübung behandelt (ausgewiesen: entfaltet nur die Definition). -/
+theorem tirbsfg_anbieten_gleich_ausueben (s : Datum) (a : Befugnis.Ausuebung) (n : Bool) :
+    tatbestandA s a n false true = tatbestandA s a n true false := by
   simp [tatbestandA]
 
-example : tatbestandA ⟨2026, 3, 1⟩ .ausgeschlossen false true = .erfuellt := by decide
+example : tatbestandA ⟨2026, 3, 1⟩ .ausgeschlossen true false true = .erfuellt := by decide
+
+/-- Verlangt die Tätigkeit keine Befugnis, ist lit a nicht erfüllt. -/
+theorem ohne_befugnispflicht :
+    tatbestandA ⟨2026, 3, 1⟩ .ausgeschlossen false true false = .nichtErfuellt := by decide
 
 /-- Die Höchststrafe ist eingeschlossen, ein Cent mehr nicht. -/
 theorem tirbsfg_strafe_grenze :
@@ -102,14 +107,14 @@ theorem tirbsfg_strafe_grenze :
 
 /-- Vor dem 3. Juli 2021 gibt das Modell kein Urteil, weder über Tatbestand oder Strafrahmen. -/
 theorem straf_fassung_grenze :
-    tatbestandA ⟨2021, 7, 2⟩ .ausgeschlossen true false = .nichtGeregelt
-    ∧ tatbestandA ⟨2021, 7, 3⟩ .ausgeschlossen true false = .erfuellt
+    tatbestandA ⟨2021, 7, 2⟩ .ausgeschlossen true true false = .nichtGeregelt
+    ∧ tatbestandA ⟨2021, 7, 3⟩ .ausgeschlossen true true false = .erfuellt
     ∧ geldstrafeZulaessig ⟨2021, 7, 2⟩ 100 = none := by
   decide
 
 /-- Ohne Tathandlung kein Tatbestand, auch wenn die Befugnis fehlt oder offen ist. -/
-theorem ohne_handlung (s : Datum) (a : Befugnis.Ausuebung) (h : s.lt strafAb = false) :
-    tatbestandA s a false false = .nichtErfuellt := by
+theorem ohne_handlung (s : Datum) (a : Befugnis.Ausuebung) (n : Bool) (h : s.lt strafAb = false) :
+    tatbestandA s a n false false = .nichtErfuellt := by
   simp [tatbestandA, h]
 
 /-! ## § 35: Disziplinarstrafen -/
@@ -132,7 +137,8 @@ seit der Tat vollendet sind. -/
 def nichtVerjaehrt (tat handlungstag : Datum) : Bool :=
   handlungstag.le (tat.plusJahre 3)
 
-/-- § 35 Abs 1, 6 und 9: Stehen die geprüften Voraussetzungen der Strafe nicht entgegen? `mitglied`: Mitglied des Verbands
+/-- § 35 Abs 1, 6 und 9: Stehen die geprüften Voraussetzungen dem Verhängen der Strafe nicht entgegen? (Für das Vollstrecken gilt
+nur die Frist des Abs 9, `nichtVerjaehrt`.) `mitglied`: Mitglied des Verbands
 (Abs 1); `verhandelt`: das Erkenntnis beruht auf einer mündlichen Verhandlung (Abs 9 Satz 2). `verstoss` ist die Feststellung eines Verhaltens nach Abs 1
 (Ansehen des Standes oder Pflichten gegenüber dem Verband). `none`: vor der Fassung. -/
 def disziplinarZulaessig (tat handlungstag : Datum) (mitglied verstoss verhandelt : Bool) (s : Disziplinarstrafe) :

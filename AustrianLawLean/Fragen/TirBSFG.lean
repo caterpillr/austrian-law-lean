@@ -74,7 +74,7 @@ theorem frage_sicherungsautomat : befugnisNachAbs5Noetig ⟨2027, 1, 1⟩ .fuehr
 Sie das eine Verwaltungsstrafe kosten?
 **Antwort:** Ja. Schon das Anbieten ist wie das Ausüben zu behandeln; die Geldstrafe beträgt bis zu 3 000 Euro, wenn keine
 Ausnahme greift (§ 37 Abs 1 lit a und Abs 2 Tiroler Bergsportführergesetz). -/
-theorem frage_nur_angeboten : tatbestandA ⟨2026, 3, 1⟩ .ausgeschlossen false true = .erfuellt := by
+theorem frage_nur_angeboten : tatbestandA ⟨2026, 3, 1⟩ .ausgeschlossen true false true = .erfuellt := by
   decide
 
 /-- **Frage:** Sie sind Mitglied im Tiroler Bergsportführerverband; Ihre Pflichtverletzung liegt vier Jahre zurück. Kann noch

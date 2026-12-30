@@ -14,8 +14,8 @@ namespace AustrianLawLean.Fragen.StmkGemVerbOG
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.StmkGemVerbOG
 
-/-- **Frage:** Ihre Gemeinde in der Steiermark gehört einem durch Landesgesetz gebildeten Gemeindeverband an und hat 5 000 Einwohner. Wie viele Vertreter entsendet sie in die Verbandsversammlung?
-**Antwort:** Ja, zwei Vertreter. Erst ab 5 001 Einwohnern sind es drei. Maßgeblich ist das letzte Volkszählungsergebnis. Bei einem Verband, der durch Vereinbarung der Gemeinden entstanden ist, gibt es diese Tabelle nicht; dort bestimmt die Satzung die Zahl, und das Gesetz verlangt mindestens einen Vertreter ([§ 13 Abs 2 und 3, § 7 Abs 2]). -/
+/-- **Frage:** Ihre Gemeinde in der Steiermark gehört einem durch Landesgesetz gebildeten Gemeindeverband an und hat 5 000 Einwohner. Entsendet sie zwei Vertreter in die Verbandsversammlung?
+**Antwort:** Ja, es sind zwei. Erst ab 5 001 Einwohnern sind es drei. Maßgeblich ist das letzte Volkszählungsergebnis. Bei einem Verband, der durch Vereinbarung der Gemeinden entstanden ist, gibt es diese Tabelle nicht; dort bestimmt die Satzung die Zahl, und das Gesetz verlangt mindestens einen Vertreter ([§ 13 Abs 2 und 3, § 7 Abs 2]). -/
 theorem frage_stmk_vertreter :
     vertreterZahl 5000 = 2 ∧ vertreterZahl 5001 = 3 ∧ vertreterZahlAm ⟨2015, 1, 1⟩ false 5000 = none := by
   decide
@@ -26,10 +26,10 @@ theorem frage_stmk_austritt :
     ausscheidenNichtVerweigerbar .ja .ja = .ja ∧ ausscheidenNichtVerweigerbar .nein .ja = .offen := by
   decide
 
-/-- **Frage:** Der Gemeindeverband in der Steiermark verlangt für die Benützung seiner Anlage Beiträge. Die Anlage kostet 80 Euro im Jahr. Darf der Verband insgesamt 70 Euro an Beiträgen einnehmen, darf er 100 Euro einnehmen?
-**Antwort:** Nein bei 70 Euro: Die Beiträge müssen mindestens die Kosten decken. Ja bei 100 Euro, weil die Beiträge das Doppelte der Kosten (160 Euro) nicht übersteigen dürfen. Gemeint ist die Summe aller Beiträge, nicht ein einzelner ([§ 8 Abs 3]). -/
+/-- **Frage:** Ein Gemeindeverband in der Steiermark, den Gemeinden durch Vereinbarung gebildet haben, verlangt Beiträge für die Benützung seiner Anlage. Die Anlage kostet 80 Euro im Jahr. Reicht es, wenn er insgesamt 70 Euro einnimmt?
+**Antwort:** Nein, die Beiträge müssen mindestens die Kosten decken. 100 Euro lägen im erlaubten Rahmen, denn die Obergrenze ist das Doppelte, also 160 Euro. Wir lesen die beiden Grenzen als Grenzen für alle Beiträge zusammen, nicht für den einzelnen ([§ 8 Abs 3]). -/
 theorem frage_stmk_beitrag :
-    beitragZulaessig 8000 7000 = false ∧ beitragZulaessig 8000 10000 = true := by
+    beitragImRahmen .vereinbarung 8000 7000 = some false ∧ beitragImRahmen .vereinbarung 8000 10000 = some true := by
   decide
 
 /-- **Frage:** Muss ein steirischer Gemeindeverband einen Verbandsvorstand haben?
@@ -38,8 +38,8 @@ theorem frage_stmk_vorstand :
     vorstandVorgesehen 10 false false = .ja ∧ vorstandVorgesehen 3 true false = .nein ∧ vorstandVorgesehen 9 false false = .offen := by
   decide
 
-/-- **Frage:** Ein Gemeindeverband in der Steiermark wurde am 1. März 2027 wirksam gebildet. Bis wann muss die Verbandsversammlung die Aufwandsersätze festsetzen?
-**Antwort:** Rechnerisch bis zum 1. Juni 2027. Ob ein Samstag, Sonntag oder Feiertag diesen Tag verschiebt, sagt das Gesetz nicht ausdrücklich: Das ist offen ([§ 21a Abs 3]). -/
+/-- **Frage:** Ein Gemeindeverband in der Steiermark wurde am 1. März 2027 wirksam gebildet. Reicht es, wenn die Verbandsversammlung die Aufwandsersätze am 1. Juni 2027 festsetzt?
+**Antwort:** Ja, die drei Monate enden an diesem Tag. Er ist ein Dienstag, ein Wochenende spielt hier also keine Rolle ([§ 21a Abs 3]). -/
 theorem frage_stmk_aufwandsersatz :
     aufwandsersatzFristRechnerisch ⟨2027, 3, 1⟩ = some ⟨2027, 6, 1⟩ := by
   decide

@@ -147,7 +147,7 @@ theorem beispiel_erloschen :
     beitragErloschen ⟨1971, 9, 27⟩ ⟨1971, 10, 1⟩ = .offen := by
   decide
 
-/-- § 16 Abs 2 Satz 4: Wird dem Einspruch nicht im vollen Umfang entsprochen, ist er an die Agrarbehörde weiterzuleiten. -/
+/-- (Ausgewiesen: bloße Verneinung der Eingabe.) § 16 Abs 2 Satz 4: Wird dem Einspruch nicht im vollen Umfang entsprochen, ist er an die Agrarbehörde weiterzuleiten. -/
 def einspruchWeiterzuleiten (stichtag : Datum) (vollEntsprochen : Wertung) : Wertung := abFassung stichtag (nicht vollEntsprochen)
 
 theorem beispiel_weiterleitung :

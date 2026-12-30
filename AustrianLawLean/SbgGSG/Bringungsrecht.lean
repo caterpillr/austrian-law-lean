@@ -62,12 +62,8 @@ auf den Wortlaut. Rechtsprechung zu § 13 Abs 3 und § 20 Abs 3 steht in `Austri
 
 ## Befunde
 
-* Die Dreijahresfrist der §§ 2 Abs 10 und 14 Abs 4 ist derselbe Baustein (`dreiJahresfrist`); ob sie an einem Wochenende endet, bleibt
-  nach dem Text offen (Beispiel `beispiel_dreijahresfrist_wochenende`).
-* Die Zahlungsfrist des § 16 Abs 2 gilt für die Zahlung und für den Einspruch gleich lang (`zweiWochenFrist`); fällig ist der Betrag ohne
-  Einspruch mit Ablauf der Frist, mit der Verschiebungsfrage als offenes Ende (`faelligkeit`).
-* Der Strafrahmen des § 22 Abs 1 ist eine Obergrenze („bis zu“). Die Z 1 hat 3 000 €, die Z 2 und 3 je 1 000 €; die Ersatzfreiheitsstrafe
-  ist höchstens sieben Tage. Eine gerichtlich strafbare Tat ist keine Verwaltungsübertretung (`strafrahmen`).
+* Der Text sagt nicht, ob sich ein Fristende an einem Samstag, Sonntag oder Feiertag verschiebt; die Fristen der §§ 2 Abs 10, 14 Abs 4 und
+  16 Abs 2 bleiben für die Tage dazwischen offen (Beispiel `beispiel_dreijahresfrist_wochenende`).
 
 ## Nicht modelliert
 
@@ -77,7 +73,8 @@ auf den Wortlaut. Rechtsprechung zu § 13 Abs 3 und § 20 Abs 3 steht in `Austri
 * §§ 5, 8, 10, 17 bis 19 und 21: Bemessung, Ermessen, Verfahren und Zuständigkeit (Näheres in den anderen beiden Modulen).
 * § 14 Abs 4 Satz 1 und 2 sind in `AustrianLawLean.SbgGSG.Gemeinschaft` (Beitrag), Satz 3 hier.
 * § 22 Abs 2 (privatrechtliche Ansprüche im Straferkenntnis nach § 57 VStG): nicht modelliert.
-* § 22a (Verweisungen auf Bundesrecht) und § 23 (Übergang vom Gesetz 1955): nur Fassungsbezug, keine Rechtsfolge im Modell.
+* § 22a (Verweisungen auf Bundesrecht): nur Fassungsbezug. § 23 (Übergang vom Gesetz 1955, mit eigenen Rechtsfolgen für alte Rechte):
+  nicht modelliert.
 * **Allgemeine Gesetze, die hineinreichen:** Die Verjährung nach § 31 VStG ist für Verhalten ab 1. Juli 2013 modelliert (`verjaehrung`);
   Strafbemessung (§ 19 VStG) und Versuch (§ 8 VStG) nicht.
   Ob § 33 AVG und die COVID-19-Gesetze für die Fristen dieses Gesetzes gelten, ist nicht geprüft; das Modell führt beides als offene
@@ -86,7 +83,7 @@ auf den Wortlaut. Rechtsprechung zu § 13 Abs 3 und § 20 Abs 3 steht in `Austri
 
 -/
 
--- Modultabelle: § 2 Abs 2 und Abs 10, § 14 Abs 4, § 16 Abs 2, § 22 Abs 1 und § 24 Abs 2 S.GSG (Einräumung, Fristen, Strafrahmen) | `dreiJahresfrist`, `entschaedigungsfrist`, `zweiWochenFrist`, `strafrahmen`, `stehtVerhandlungNichtEntgegen`
+-- Modultabelle: § 2 Abs 2 und Abs 10, § 14 Abs 4, § 16 Abs 2, § 22 Abs 1 und § 24 Abs 2 S.GSG (Einräumung, Fristen, Strafrahmen) | `dreiJahresfrist`, `entschaedigungsfrist`, `zweiWochenFrist`, `strafrahmen`, `faelligkeit`
 
 namespace AustrianLawLean.SbgGSG.Bringungsrecht
 
@@ -151,8 +148,9 @@ def projektHindertNicht (anlageVerbunden geeignetesProjekt entsprichtParagraph3 
   oder (nicht anlageVerbunden) (und geeignetesProjekt entsprichtParagraph3)
 
 /-- Die Pflicht der Agrarbehörde zur Einräumung: Antrag des Grundeigentümers (§ 2 Abs 1 lit a), die Voraussetzungen des Abs 2, weder
-    Abs 5 (Werks- oder Lagerplatz) noch Abs 9 (Projekt) steht entgegen, und die nach Abs 4 Satz 3 vorher einzuholenden anderen Bewilligungen
-    liegen vor (`andereBewilligungen`; keine nötig: `ja`). `stichtag` ist der Tag der Entscheidung; § 2 Abs 4 und 5 in der
+    Abs 5 (Werks- oder Lagerplatz) noch Abs 9 (Projekt) steht entgegen, und die nach Abs 4 erforderlichen Bewilligungen
+    sind gesichert (`andereBewilligungen`: die nach Satz 1 mitentschiedenen Rodungs- und wasserrechtlichen Bewilligungen sind erteilbar, die
+    anderen nach Satz 3 eingeholt; keine nötig: `ja`). `stichtag` ist der Tag der Entscheidung; § 2 Abs 4 und 5 in der
     neuen Fassung gelten in Altverfahren mit mündlicher Verhandlung nicht (`stehtVerhandlungNichtEntgegen`). -/
 def einraeumungPflicht (stichtag : Datum) (antrag voraussetzungen werksplatz projekt andereBewilligungen : Wertung) : Wertung :=
   abFassung stichtag (und antrag (und voraussetzungen (und werksplatz (und projekt andereBewilligungen))))
@@ -186,7 +184,7 @@ theorem beispiel_einraeumung :
 def genehmigungZuErteilen (stichtag : Datum) (widersprichtInteressen projekt : Wertung) : Wertung :=
   abFassung stichtag (und (nicht widersprichtInteressen) projekt)
 
-/-- § 2 Abs 8 Satz 1: Ein Parteienübereinkommen bedarf zu seiner Rechtswirksamkeit der Genehmigung. Ohne Genehmigung ist es nicht wirksam;
+/-- (Ausgewiesen: gibt nur die Eingabe wieder.) § 2 Abs 8 Satz 1: Ein Parteienübereinkommen bedarf zu seiner Rechtswirksamkeit der Genehmigung. Ohne Genehmigung ist es nicht wirksam;
     mit Genehmigung steht dieser Satz nicht entgegen (mehr sagt er nicht). -/
 def genehmigungHindertNicht (stichtag : Datum) (genehmigt : Wertung) : Wertung := abFassung stichtag genehmigt
 
@@ -198,7 +196,7 @@ theorem beispiel_uebereinkommen :
     genehmigungHindertNicht ⟨2026, 6, 1⟩ .ja = .ja := by
   decide
 
-/-- § 2 Abs 7: Liegt ein dauerndes oder regelmäßig wiederkehrendes Bedürfnis zugrunde, ist das Recht zeitlich unbegrenzt einzuräumen,
+/-- (Ausgewiesen: gibt nur die Eingabe wieder.) § 2 Abs 7: Liegt ein dauerndes oder regelmäßig wiederkehrendes Bedürfnis zugrunde, ist das Recht zeitlich unbegrenzt einzuräumen,
     sonst nur für einen bestimmten Zeitraum. Ergebnis: unbegrenzt? -/
 def unbegrenztEinzuraeumen (stichtag : Datum) (dauerndesBeduerfnis : Wertung) : Wertung := abFassung stichtag dauerndesBeduerfnis
 
@@ -218,23 +216,34 @@ def dreiJahresfrist (beginn geltendAm : Datum) : Wertung :=
   | .ja => fristErgebnis beginn (Datum.plusJahre beginn 3) geltendAm
   | _ => .offen
 
-/-- Entschädigung nach § 2 Abs 10 Satz 3, zweiter Halbsatz: Umfasst das Bringungsrecht die Errichtung oder Ausgestaltung einer Anlage
-    (`umfasstAnlage`, Rechtsfrage aus dem Bescheid), läuft die Frist ab der Bewilligung der Inbetriebnahme oder der unbeanstandeten
-    Überprüfung (`inbetriebnahme`); sonst ab der rechtskräftigen Einräumung bzw. der Beendigung der Maßnahmen (`einraeumung`).
-    `offen` bei offener Anknüpfung. -/
-def entschaedigungsfrist (umfasstAnlage : Wertung) (einraeumung inbetriebnahme geltendAm : Datum) : Wertung :=
+/-- Entschädigung nach § 2 Abs 10 Satz 3: Umfasst das Bringungsrecht die Errichtung oder Ausgestaltung einer Anlage (`umfasstAnlage`,
+    Rechtsfrage aus dem Bescheid), läuft die Frist ab der Bewilligung der Inbetriebnahme oder der unbeanstandeten Überprüfung
+    (`inbetriebnahme`); sonst ab der rechtskräftigen Einräumung bzw. der Beendigung der Maßnahmen (`einraeumung`). Geht es um Nachteile aus
+    den Maßnahmen (`ausMassnahmen`, dann ist `einraeumung` deren Ende) und hat das Recht ein Anlagenrecht, lässt der Text beide
+    Anknüpfungen zu: nur ein übereinstimmendes Ergebnis steht fest. Mit Anlagenrecht und einer `einraeumung` vor dem 1. Dezember 2014 ist
+    das Ergebnis `offen`, weil die Vorfassung keine Frist kannte. -/
+def entschaedigungsfrist (umfasstAnlage ausMassnahmen : Wertung) (einraeumung inbetriebnahme geltendAm : Datum) : Wertung :=
   match umfasstAnlage with
-  | .ja => dreiJahresfrist inbetriebnahme geltendAm
   | .nein => dreiJahresfrist einraeumung geltendAm
   | .offen => .offen
+  | .ja =>
+    match inFassung einraeumung with
+    | .ja =>
+      if ausMassnahmen = .nein then dreiJahresfrist inbetriebnahme geltendAm
+      else if dreiJahresfrist inbetriebnahme geltendAm = dreiJahresfrist einraeumung geltendAm then
+        dreiJahresfrist inbetriebnahme geltendAm
+      else .offen
+    | _ => .offen
 
-/-- Ist der Anspruch aus einem Bringungsrecht mit Anlagenrecht nach dem Bescheid zu prüfen, endet die Frist drei Jahre nach der
-    Inbetriebnahme; ohne Anlagenrecht drei Jahre nach der Einräumung. -/
+/-- Mit Anlagenrecht zählt die Inbetriebnahme; eine Einräumung vor der Fassung bleibt offen, und bei Nachteilen aus Maßnahmen ist
+    das Ergebnis offen, wenn die beiden Anknüpfungen verschieden ausgehen. -/
 theorem beispiel_entschaedigungsfrist :
-    entschaedigungsfrist .ja ⟨2016, 6, 14⟩ ⟨2016, 6, 14⟩ ⟨2019, 6, 15⟩ = .nein ∧
-    entschaedigungsfrist .nein ⟨2016, 6, 14⟩ ⟨2016, 6, 14⟩ ⟨2019, 6, 15⟩ = .nein ∧
-    entschaedigungsfrist .offen ⟨2016, 6, 14⟩ ⟨2016, 6, 14⟩ ⟨2019, 6, 14⟩ = .offen ∧
-    entschaedigungsfrist .ja ⟨2016, 6, 14⟩ ⟨2016, 6, 20⟩ ⟨2019, 6, 14⟩ = .ja := by
+    entschaedigungsfrist .ja .nein ⟨2016, 6, 14⟩ ⟨2016, 6, 14⟩ ⟨2019, 6, 15⟩ = .nein ∧
+    entschaedigungsfrist .nein .nein ⟨2016, 6, 14⟩ ⟨2016, 6, 14⟩ ⟨2019, 6, 15⟩ = .nein ∧
+    entschaedigungsfrist .offen .nein ⟨2016, 6, 14⟩ ⟨2016, 6, 14⟩ ⟨2019, 6, 14⟩ = .offen ∧
+    entschaedigungsfrist .ja .nein ⟨2016, 6, 14⟩ ⟨2016, 6, 20⟩ ⟨2019, 6, 14⟩ = .ja ∧
+    entschaedigungsfrist .ja .nein ⟨2012, 1, 1⟩ ⟨2015, 1, 1⟩ ⟨2018, 6, 1⟩ = .offen ∧
+    entschaedigungsfrist .ja .ja ⟨2025, 6, 1⟩ ⟨2016, 1, 10⟩ ⟨2025, 7, 1⟩ = .offen := by
   decide +kernel
 
 /-- Ein Anspruch, dessen Dreijahresfrist am Freitag, dem 14. Juni 2019 endet, ist am Tag davor und am Tag selbst rechtzeitig, einen Tag später nicht. -/
@@ -260,7 +269,8 @@ theorem beispiel_dreijahresfrist_vorfassung :
 /-! ## § 16 Abs 2: Zahlung, Einspruch und Fälligkeit -/
 
 /-- Die zweiwöchige Frist des § 16 Abs 2 ab dem Zugang der Rechnung `zugang` (vorausgesetzt ist eine Rechnung mit der Aufforderung zu zahlen
-    oder Einspruch zu erheben; Lesart: der Tag des Zugangs zählt nicht mit); gleich für die
+    oder Einspruch zu erheben; Lesart: der Tag des Zugangs zählt nicht mit; der Einspruch ist schriftlich beim Obmann zu erheben, `geltendAm`
+    ist der Tag des Einlangens bzw. der Zahlung); gleich für die
     Zahlung und für den Einspruch. Ob ein Samstag, Sonntag oder Feiertag das Ende verschiebt, sagt der Text nicht: offen. -/
 def zweiWochenFrist (zugang geltendAm : Datum) : Wertung :=
   match fristSeit1971 zugang geltendAm with
@@ -268,9 +278,10 @@ def zweiWochenFrist (zugang geltendAm : Datum) : Wertung :=
   | false => .offen
 
 /-- Der rechnerische Tag der Fälligkeit ohne Einspruch (§ 16 Abs 2 Satz 5): das Ende der zweiwöchigen Frist, mit beiden Lesarten zur
-    Verschiebung. Ein Ende, das nicht feststeht, ist `Ende.offen`. -/
-def faelligkeit (zugang : Datum) : Option Fristende.Ende :=
-  match fristSeit1971 zugang zugang with
+    Verschiebung. Ein Ende, das nicht feststeht, ist `Ende.offen`. Wurde Einspruch erhoben oder ist das offen (`einspruchErhoben`), gibt
+    Satz 5 keine Fälligkeit: `none`. -/
+def faelligkeit (zugang : Datum) (einspruchErhoben : Wertung) : Option Fristende.Ende :=
+  match fristSeit1971 zugang zugang && einspruchErhoben == .nein with
   | true =>
       if GrundverkehrFrist.beruehrt2020 zugang (Fristende.fristendeAvg33 (Datum.plusTage zugang 14)) then none
       else some (Fristende.Ende.aus (Datum.plusTage zugang 14).toTag (Fristende.fristendeAvg33 (Datum.plusTage zugang 14)).toTag)
@@ -284,8 +295,9 @@ theorem beispiel_zweiWochenFrist :
 
 /-- Ohne Einspruch wird der Betrag mit dem Ende der Frist fällig; hier an einem Montag steht das Ende fest. -/
 theorem beispiel_slbg_faelligkeit :
-    faelligkeit ⟨2026, 6, 1⟩ = some (.am (⟨2026, 6, 15⟩ : Datum).toTag) ∧
-    faelligkeit ⟨1971, 6, 1⟩ = none ∧
+    faelligkeit ⟨2026, 6, 1⟩ .nein = some (.am (⟨2026, 6, 15⟩ : Datum).toTag) ∧
+    faelligkeit ⟨2026, 6, 1⟩ .ja = none ∧
+    faelligkeit ⟨1971, 6, 1⟩ .nein = none ∧
     zweiWochenFrist ⟨2011, 6, 1⟩ ⟨2011, 6, 15⟩ = .ja ∧
     zweiWochenFrist ⟨1971, 9, 27⟩ ⟨1971, 10, 1⟩ = .offen := by
   decide +kernel
@@ -304,7 +316,8 @@ theorem sbggsg_beispiel_frist_2020 :
 
 /-- Die drei Tatbilder des § 22 Abs 1: Z 1 Anlage, Z 2 Hinderung der Organe, Z 3 Zeichen. -/
 inductive Verstoss where
-  /-- Z 1: Bringungsanlage entgegen dem Gesetz, einer Verordnung oder einem Bescheid errichtet, abgeändert oder benützt. -/
+  /-- Z 1: Bringungsanlage entgegen dem Gesetz, einer Verordnung oder einem Bescheid errichtet, abgeändert oder benützt (vor dem
+  1. Dezember 2014 nur entgegen dem Gesetz). -/
   | anlage
   /-- Z 2: Organe der Agrarbehörde oder Ermächtigte an der Ausübung ihrer Befugnisse gehindert. -/
   | hinderung
@@ -399,7 +412,7 @@ theorem beispiel_slbg_verjaehrung :
 
 /-! ## § 24 Abs 2: Altverfahren ohne mündliche Verhandlung -/
 
-/-- § 24 Abs 2 („nur auf Verfahren anzuwenden, in welchen … noch keine mündliche Verhandlung … stattgefunden hat“): § 2 Abs 4 und 5 in der
+/-- (Ausgewiesen: bloße Verneinung der Eingabe.) § 24 Abs 2 („nur auf Verfahren anzuwenden, in welchen … noch keine mündliche Verhandlung … stattgefunden hat“): § 2 Abs 4 und 5 in der
     Fassung LGBl Nr 79/2014 gilt nur für solche Verfahren. Das ist eine notwendige Bedingung: `ja` heißt nur, dass diese Bedingung nicht
     entgegensteht (weitere Voraussetzungen, etwa ob das Verfahren noch anhängig ist, sind nicht geprüft). `verhandlungVorher` ist die
     Tatfrage (`ja`: eine Verhandlung hat schon vor dem 1. Dezember 2014 stattgefunden; nach RIS-Angabe Beginn der Fassung). -/

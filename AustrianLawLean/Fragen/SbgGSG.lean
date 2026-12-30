@@ -16,23 +16,23 @@ open AustrianLawLean.SbgGSG.Bringungsrecht
 open AustrianLawLean.SbgGSG.Anlagen
 open AustrianLawLean.SbgGSG.Gemeinschaft
 
-/-- **Frage:** In Salzburg wurde am 3. Mai 2016 einem Nachbarn rechtskräftig das Recht eingeräumt, einen Weg über Ihr Grundstück zu benützen.
+/-- **Frage:** In Salzburg wurde am 3. Mai 2016 einem Nachbarn rechtskräftig das Recht eingeräumt, einen bestehenden Weg über Ihr Grundstück zu benützen (ohne Recht, eine Anlage zu bauen).
     Können Sie am 6. Mai 2019 noch eine Entschädigung dafür geltend machen?
     **Antwort:** Nein. Der Anspruch ist innerhalb von drei Jahren geltend zu machen, und diese Zeit endete am Freitag, dem 3. Mai 2019;
     am 2. Mai 2019 wäre es noch rechtzeitig gewesen (§ 2 Abs 10 Salzburger Güter- und Seilwegegesetz). -/
 theorem frage_slbg_entschaedigung :
-    dreiJahresfrist ⟨2016, 5, 3⟩ ⟨2019, 5, 2⟩ = .ja ∧
-    dreiJahresfrist ⟨2016, 5, 3⟩ ⟨2019, 5, 6⟩ = .nein := by
+    entschaedigungsfrist .nein .nein ⟨2016, 5, 3⟩ ⟨2016, 5, 3⟩ ⟨2019, 5, 2⟩ = .ja ∧
+    entschaedigungsfrist .nein .nein ⟨2016, 5, 3⟩ ⟨2016, 5, 3⟩ ⟨2019, 5, 6⟩ = .nein := by
   decide +kernel
 
 /-- **Frage:** Die Bringungsgemeinschaft in Salzburg verlangt von Ihnen einen Beitrag. Sie erhalten die Rechnung am 1. Juni 2026.
     Bis wann können Sie zahlen oder Einspruch erheben?
-    **Antwort:** Bis Montag, den 15. Juni 2026, wenn die Rechnung am 1. Juni bei Ihnen eingelangt ist; ohne Einspruch wird der Betrag dann
-    fällig (§ 16 Abs 2 Salzburger Güter- und Seilwegegesetz). -/
+    **Antwort:** Bis Montag, den 15. Juni 2026, wenn die Rechnung am 1. Juni bei Ihnen eingelangt ist; der Einspruch muss schriftlich beim Obmann einlangen, und ohne Einspruch wird
+    der Betrag dann fällig (§ 16 Abs 2 Salzburger Güter- und Seilwegegesetz). -/
 theorem frage_slbg_einspruch :
     zweiWochenFrist ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ = .ja ∧
     zweiWochenFrist ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ = .nein ∧
-    faelligkeit ⟨2026, 6, 1⟩ = some (.am (⟨2026, 6, 15⟩ : Datum).toTag) := by
+    faelligkeit ⟨2026, 6, 1⟩ .nein = some (.am (⟨2026, 6, 15⟩ : Datum).toTag) := by
   decide +kernel
 
 /-- **Frage:** Sie haben in Salzburg am 1. Mai 2020 eine Bringungsanlage entgegen einem Bescheid der Agrarbehörde benützt. Wie hoch kann die Strafe sein?
@@ -63,7 +63,7 @@ theorem frage_slbg_gemeinschaft :
     **Antwort:** Ja, wenn das Gelände keine Gefahr von Rutschungen oder Muren erwarten lässt. Ist eine solche Gefahr zu erwarten, verlangt
     diese Vorschrift das nicht von Ihnen (§ 6 Abs 2 Salzburger Güter- und Seilwegegesetz). -/
 theorem frage_slbg_schnee :
-    duldungWasserSchnee ⟨2026, 6, 1⟩ .ja .ja .nein = .ja ∧ duldungWasserSchnee ⟨2026, 6, 1⟩ .ja .ja .ja = .nein := by
+    duldungSchnee ⟨2026, 6, 1⟩ .ja .ja .nein = .ja ∧ duldungSchnee ⟨2026, 6, 1⟩ .ja .ja .ja = .nein := by
   decide
 
 /-- **Frage:** Sie führen in Salzburg auf Ihrem Grundstück ein Wirtshaus, das ein Seilweg mit Personenbeförderung erschließt. Dürfen Sie

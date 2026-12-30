@@ -1,0 +1,2 @@
+## Ab 30 Jahren
+| 65 | Arbeit | In Tirol sind Berg- und Schiführer und Sportkletterlehrer nicht mehr zur Fortbildung verpflichtet; wer nicht mehr teilnimmt, darf Teile der Tätigkeit nur noch unter Aufsicht ausüben. | am Geburtstag | [§ 13 TBSFG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40046079/LTI40046079.html), [§ 25j](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40046100/LTI40046100.html) · [Modell](AustrianLawLean/TirBSFG/Fortbildung.lean) |

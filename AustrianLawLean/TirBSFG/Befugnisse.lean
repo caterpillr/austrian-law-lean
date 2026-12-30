@@ -79,6 +79,7 @@ Zu § 2a, § 25a und § 25d nennt die Liste der Rechtssätze keine Entscheidung.
 
 ## Nicht modelliert
 
+* **§ 15 Abs 1 letzter Satz** (Unterweisen).
 * **§ 2a Abs 4** (mitzuführender Ausweis, sinngemäße Pflichten nach § 8 Abs 2 bis 4).
 * **§ 14 Abs 1** (Teile des Lehrgangs als Voraussetzung; die Zeit der Absolvierung ist Eingabe) und **Abs 4**.
 * **§ 15 Abs 2 und 3, § 25a Abs 2 bis 4, § 25d Abs 3 und 4**: Organisatorische Maßnahmen, Berufsbezeichnung, Verzeichnis, Pflichten.
@@ -87,7 +88,7 @@ Zu § 2a, § 25a und § 25d nennt die Liste der Rechtssätze keine Entscheidung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2a, 13, 14, 15, 25a, 25d, 25j Tiroler Bergsportführergesetz | `bergfuehrer_darf_bergwandern`, `drittstaat_ohne_niederlassung`
+-- Modultabelle: §§ 2a, 13, 14, 15, 25a, 25d, 25j Tiroler Bergsportführergesetz | `ab65_grenze`, `drittstaat_ohne_niederlassung`
 
 namespace AustrianLawLean.TirBSFG.Befugnisse
 
@@ -238,6 +239,8 @@ theorem natur_fels_bedingungen :
     ∧ sportklettern ⟨2021, 7, 2⟩ .boulderNatur true false false = .nichtGeregelt := by
   decide
 
+example : sportklettern ⟨2026, 1, 1⟩ (.naturFels false true) true false false = .nichtErfasst := by decide
+
 /-! ## §§ 14 und 25d: Anwärter -/
 
 /-- Ergebnis für Anwärter und Befugte ab 65: nur, ob die gelesenen Bestimmungen die Tätigkeit ausschließen. -/
@@ -253,7 +256,8 @@ def anwaerterEnde (absolviert : Datum) : Datum := absolviert.plusJahre 3
 
 /-- § 14 Abs 2 und 3: Darf ein Berg- und Schiführeranwärter die Tätigkeit am Stichtag ausüben? `auchBergwanderfuehrer`: die
 Tätigkeit dürfen auch Bergwanderführer ausüben (dann keine Leitung nötig); `unterAufsicht`: unmittelbare Leitung und Aufsicht
-eines Berg- und Schiführers. -/
+eines Berg- und Schiführers. Vorausgesetzt ist eine Tätigkeit nach § 3 Abs 1 oder 2 (nur diese regelt § 14 Abs 3); für andere
+Tätigkeiten, etwa Schluchtentouren, sagt das Ergebnis nichts. -/
 def bergfuehrerAnwaerter (stichtag absolviert : Datum) (auchBergwanderfuehrer unterAufsicht : Bool) : Schranke :=
   if stichtag.lt sportAb then .nichtGeregelt
   else if stichtag.lt absolviert then .ausgeschlossen
@@ -262,11 +266,12 @@ def bergfuehrerAnwaerter (stichtag absolviert : Datum) (auchBergwanderfuehrer un
   else .ausgeschlossen
 
 /-- § 25d Abs 1: Sportkletterlehreranwärter: 18 Jahre, entscheidungsfähig, körperlich und fachlich geeignet, unmittelbare
-Leitung und Aufsicht eines Berg- und Schiführers oder Sportkletterlehrers. -/
+Leitung und Aufsicht eines Berg- und Schiführers oder Sportkletterlehrers. `inSatz1`: die Tätigkeit fällt unter § 25a Abs 1 Satz 1
+(nur diese erlaubt § 25d Abs 1). -/
 def sportkletterAnwaerter (stichtag geburtstag : Datum) (entscheidungsfaehig geeignet : Wertung)
-    (unterAufsicht : Bool) : Schranke :=
+    (inSatz1 unterAufsicht : Bool) : Schranke :=
   if stichtag.lt sportAb then .nichtGeregelt
-  else if !unterAufsicht || decide (Datum.lebensalter geburtstag stichtag < 18)
+  else if !inSatz1 || !unterAufsicht || decide (Datum.lebensalter geburtstag stichtag < 18)
       || entscheidungsfaehig == .nein || geeignet == .nein then .ausgeschlossen
   else if entscheidungsfaehig == .ja && geeignet == .ja then .nichtAusgeschlossen
   else .offen
@@ -287,16 +292,16 @@ theorem anwaerter_aufsicht :
 
 /-- Sportkletterlehreranwärter: am 18. Geburtstag alt genug, am Tag davor nicht; offene Wertungen bleiben offen. -/
 theorem sport_anwaerter_alter :
-    sportkletterAnwaerter ⟨2026, 6, 15⟩ ⟨2008, 6, 15⟩ .ja .ja true = .nichtAusgeschlossen
-    ∧ sportkletterAnwaerter ⟨2026, 6, 14⟩ ⟨2008, 6, 15⟩ .ja .ja true = .ausgeschlossen
-    ∧ sportkletterAnwaerter ⟨2026, 6, 15⟩ ⟨2008, 6, 15⟩ .offen .ja true = .offen
-    ∧ sportkletterAnwaerter ⟨2026, 6, 15⟩ ⟨2008, 6, 15⟩ .offen .nein true = .ausgeschlossen := by
+    sportkletterAnwaerter ⟨2026, 6, 15⟩ ⟨2008, 6, 15⟩ .ja .ja true true = .nichtAusgeschlossen
+    ∧ sportkletterAnwaerter ⟨2026, 6, 14⟩ ⟨2008, 6, 15⟩ .ja .ja true true = .ausgeschlossen
+    ∧ sportkletterAnwaerter ⟨2026, 6, 15⟩ ⟨2008, 6, 15⟩ .offen .ja true true = .offen
+    ∧ sportkletterAnwaerter ⟨2026, 6, 15⟩ ⟨2008, 6, 15⟩ .offen .nein true true = .ausgeschlossen := by
   decide
 
 /-! ## §§ 13 Abs 4 und 25j Abs 4: ab 65 ohne Fortbildung; Berg- und Schiführer als Bergwanderführer -/
 
 /-- § 13 Abs 4: Was darf ein Berg- und Schiführer ab dem vollendeten 65. Lebensjahr, der nicht mehr an Fortbildungen teilnimmt?
-Ohne diese Lage sagt die Bestimmung nichts (`nichtAusgeschlossen`). -/
+Ohne diese Lage sagt die Bestimmung nichts (`nichtAusgeschlossen`). Vorausgesetzt ist eine Tätigkeit des § 3. -/
 def bergfuehrerAb65 (stichtag geburtstag : Datum) (nimmtNichtMehrTeil auchBergwanderfuehrer unterAufsicht : Bool) : Schranke :=
   if stichtag.lt sportAb then .nichtGeregelt
   else if !(decide (65 ≤ Datum.lebensalter geburtstag stichtag) && nimmtNichtMehrTeil) then .nichtAusgeschlossen
@@ -305,10 +310,10 @@ def bergfuehrerAb65 (stichtag geburtstag : Datum) (nimmtNichtMehrTeil auchBergwa
 
 /-- § 25j Abs 4: Sportkletterlehrer ab 65 ohne Fortbildung sind nur noch wie Anwärter befugt (§ 25d Abs 1), also unter
 unmittelbarer Leitung und Aufsicht. -/
-def sportkletterlehrerAb65 (stichtag geburtstag : Datum) (nimmtNichtMehrTeil unterAufsicht : Bool) : Schranke :=
+def sportkletterlehrerAb65 (stichtag geburtstag : Datum) (nimmtNichtMehrTeil inSatz1 unterAufsicht : Bool) : Schranke :=
   if stichtag.lt sportAb then .nichtGeregelt
   else if !(decide (65 ≤ Datum.lebensalter geburtstag stichtag) && nimmtNichtMehrTeil) then .nichtAusgeschlossen
-  else if unterAufsicht then .nichtAusgeschlossen
+  else if inSatz1 && unterAufsicht then .nichtAusgeschlossen
   else .ausgeschlossen
 
 /-- VwGH Ra 2016/10/0061 (ECLI:AT:VWGH:2018:RA2016100061.L04): In der Befugnis als Berg- und Schiführer liegt zugleich die als
@@ -316,7 +321,8 @@ Bergwanderführer. -/
 def hatBergwanderBefugnis (bergUndSchifuehrer bergwanderfuehrer : Bool) : Bool :=
   bergUndSchifuehrer || bergwanderfuehrer
 
-/-- Ein Berg- und Schiführer hat die Befugnis als Bergwanderführer, auch ohne eigene Verleihung. -/
+/-- Ein Berg- und Schiführer hat die Befugnis als Bergwanderführer, auch ohne eigene Verleihung (ausgewiesen: entfaltet nur die
+Definition). -/
 theorem bergfuehrer_darf_bergwandern (w : Bool) : hatBergwanderBefugnis true w = true := rfl
 
 example : hatBergwanderBefugnis true false = true := bergfuehrer_darf_bergwandern false
@@ -328,8 +334,8 @@ theorem ab65_grenze :
     ∧ bergfuehrerAb65 ⟨2026, 2, 28⟩ ⟨1961, 3, 1⟩ true false false = .nichtAusgeschlossen
     ∧ bergfuehrerAb65 ⟨2026, 3, 1⟩ ⟨1961, 3, 1⟩ true true false = .nichtAusgeschlossen
     ∧ bergfuehrerAb65 ⟨2026, 3, 1⟩ ⟨1961, 3, 1⟩ false false false = .nichtAusgeschlossen
-    ∧ sportkletterlehrerAb65 ⟨2026, 3, 1⟩ ⟨1961, 3, 1⟩ true false = .ausgeschlossen
-    ∧ sportkletterlehrerAb65 ⟨2026, 3, 1⟩ ⟨1961, 3, 1⟩ true true = .nichtAusgeschlossen := by
+    ∧ sportkletterlehrerAb65 ⟨2026, 3, 1⟩ ⟨1961, 3, 1⟩ true true false = .ausgeschlossen
+    ∧ sportkletterlehrerAb65 ⟨2026, 3, 1⟩ ⟨1961, 3, 1⟩ true true true = .nichtAusgeschlossen := by
   decide
 
 /-! ## § 2a: Ausflugsverkehr -/

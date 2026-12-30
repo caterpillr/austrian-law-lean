@@ -10,7 +10,7 @@ Fassung: § 3 (`LST40000650`), § 4 (`LST40000651`), § 13 (`LST40017817`), § 1
 Die Fassungen gelten seit: § 3 seit 1. Jänner 2013, § 4, § 17 und § 18 seit 1. November 1997, § 13 seit 6. Dezember 2014, § 21a seit 1. Jänner 1999.
 Die Kosten- und Beitragsregeln (§§ 8, 9) stehen in `StmkGemVerbOG/Kosten.lean`.
 
-Anwendungsbereich: § 3 und § 4 betreffen Gemeindeverbände durch Vereinbarung (2. Abschnitt). § 13 (Vertreterzahl) gilt nur für Verbände durch Gesetz (3. Abschnitt). § 15 Abs 1 nennt für Standesamts- und Staatsbürgerschaftsverbände als Organe nur Verbandsversammlung und Verbandsobmann. § 17 und § 18 gelten für alle Verbände, soweit der Verband nicht übertragene Aufgaben besorgt.
+Anwendungsbereich: § 3 und § 4 betreffen Gemeindeverbände durch Vereinbarung (2. Abschnitt). § 13 (Vertreterzahl) gilt nur für Verbände durch Gesetz (3. Abschnitt), nach § 1 Satz 2 auch für solche, für deren gesetzliche Regelung der Bund zuständig ist (`durchGesetz`). § 15 Abs 1 nennt für Standesamts- und Staatsbürgerschaftsverbände als Organe nur Verbandsversammlung und Verbandsobmann. § 17 und § 18 gelten für alle Verbände, soweit der Verband nicht übertragene Aufgaben besorgt.
 
 Wortlaut (RIS, Volltext in Kraft am 30. 12. 2026):
 * § 4 Abs 2: „Die Annahme der Erklärung über das Ausscheiden einer Gemeinde kann dann nicht verweigert werden, wenn der Zweck des Gemeindeverbandes durch das Ausscheiden dieser Gemeinde nicht gefährdet wird und weiters gewährleistet ist, daß die ausscheidende Gemeinde die ihr nunmehr wieder zufallenden Aufgaben selbst besorgen kann.“
@@ -29,7 +29,14 @@ Lesarten (im Modell gewählt, im Text nicht ausdrücklich geregelt):
 
 Die Fassungen sind je Funktion verschieden. Vor dem Stichtag der geltenden Fassung antworten die Funktionen mit `none` (nicht gelesen), nie mit der heutigen Regel: § 3 Abs 1 ab 1. Jänner 2013 (`verordnungErteilbarAm`), § 13 Abs 2 ab 6. Dezember 2014 (`vertreterZahlAm`; die Tabelle der Fassung ab 2002 ist nicht gegen die Fassungen davor geprüft), § 21a Abs 3 ab 1. Jänner 1999 (`aufwandsersatzFristRechnerisch`). § 4, § 17 und § 18 sind seit 1997 unverändert, die Funktionen gelten für alle Daten ab 1. November 1997.
 
-Rechtsprechung: Titelsuche ohne Treffer; Normabfragen nicht abgeschlossen (siehe Prüfblatt). Keine Entscheidung ist durch Rechtsprechung gestützt.
+Rechtsprechung: Zu den hier modellierten Stellen wurde beim VwGH keine Entscheidung gefunden (bei § 13 nur zu Abs 4, siehe
+`StmkGemVerbOG/Kosten.lean`); OGH, VfGH, BVwG und LVwG wurden nicht nach diesen Normen durchsucht.
+
+## Nicht modelliert
+
+* § 7 (Verbandsversammlung bei Verbänden durch Vereinbarung, ‚mindestens einen Vertreter‘; die Zahl bestimmt die Satzung).
+* § 17 Abs 2 und 3, § 26 (Übergangsbestimmungen). § 15 in der Fassung vor dem 1. Jänner 2013 ist nicht gelesen; `vorstandVorgesehen`
+  rechnet mit der heutigen Fassung.
 -/
 
 -- Modultabelle: § 3 Abs 1, § 4 Abs 2, § 13 Abs 2, § 17 Abs 1, § 18 Abs 1, § 21a Abs 3 Stmk GemVerbOG | `vertreterZahl`, `vorstandVorgesehen`, `ausscheidenNichtVerweigerbar`, `aufwandsersatzFristRechnerisch`
@@ -76,7 +83,7 @@ theorem hoheit_gefaehrdet_offen :
 theorem privat_ohne_interesse_offen :
     verordnungErteilbar false true .ja .nein .offen = .offen := rfl
 
-/-- Gemischte Aufgaben: lit a erfüllt, lit b nicht festgestellt (`nein`), also kein `ja`. -/
+/-- Gemischte Aufgaben: lit a erfüllt, lit b festgestellt nicht erfüllt (`nein`), also kein `ja`. -/
 theorem gemischt_ein_teil_fehlt_offen :
     verordnungErteilbar true true .ja .nein .nein = .offen := rfl
 
@@ -90,8 +97,8 @@ theorem verordnung_vor_2013_none :
 @nicht-modelliert p4/abs1: Vereinbarung über die Bildung, Willenserklärungen, Satzung: Gründung, nicht die Ausscheidung
 @nicht-modelliert p4/abs3: Stimmverbot der ausscheidenden Gemeinde bei der Beschlussfassung, nicht als Rechenregel geprüft
 @nicht-modelliert p4/abs4: Genehmigung des Beschlusses durch Bescheid, nur als Voraussetzung erwähnt -/
-def ausscheidenNichtVerweigerbar (zweck selbst : Wertung) : Wertung :=
-  match und zweck selbst with
+def ausscheidenNichtVerweigerbar (zweckUngefaehrdet selbstBesorgbar : Wertung) : Wertung :=
+  match und zweckUngefaehrdet selbstBesorgbar with
   | .ja => .ja
   | _ => .offen
 
@@ -101,7 +108,7 @@ theorem ausscheiden_beide_ja : ausscheidenNichtVerweigerbar .ja .ja = .ja := rfl
 /-- Zweck gefährdet: der Text sagt nichts, also `offen` (nicht `nein`). -/
 theorem ausscheiden_zweck_gefaehrdet : ausscheidenNichtVerweigerbar .nein .ja = .offen := rfl
 
-/-- Die Funktion gibt nie `nein`: keine Verweigerung wird aus dem Text nicht abgeleitet. -/
+/-- Die Funktion gibt nie `nein`: aus dem Text wird nie abgeleitet, dass die Annahme verweigert werden darf. -/
 theorem ausscheiden_nie_nein (z s : Wertung) : ausscheidenNichtVerweigerbar z s ≠ .nein := by
   unfold ausscheidenNichtVerweigerbar
   split <;> decide
@@ -138,17 +145,19 @@ theorem vertreterZahl_nicht_fallend {a b : Nat} (h : a ≤ b) : vertreterZahl a 
   unfold vertreterZahl
   (repeat' split) <;> omega
 
-/-- § 18 Abs 1: Mindestzahl der Mitglieder des Verbandsvorstandes ohne den Obmann. Bei mehr als 30 Gemeindevertretern genau zehn weitere Mitglieder, bei mehr als 20 genau sechs, sonst mindestens vier (der Text setzt nach oben keine Grenze; Lesart im Kopf). Der Obmann kommt dazu. Die Zahl ist eine Untergrenze, außer über 20 Vertretern, wo sie genau ist.
+/-- § 18 Abs 1: Ist ein Verbandsvorstand bestellt, so ist die Zahl seiner Mitglieder neben dem Obmann zulässig, wenn sie bei bis zu 20
+Gemeindevertretern mindestens vier, bei mehr als 20 genau sechs und bei mehr als 30 genau zehn beträgt.
 
 @key p18/abs1
 @nicht-modelliert p18/abs2: Wahl der Mitglieder aus der Mitte der Verbandsversammlung, keine Zahl -/
-def vorstandMindestMitglieder (vertreter : Nat) : Nat :=
-  if 30 < vertreter then 10 else if 20 < vertreter then 6 else 4
+def vorstandZahlZulaessig (vertreter mitglieder : Nat) : Bool :=
+  if 30 < vertreter then mitglieder == 10 else if 20 < vertreter then mitglieder == 6 else decide (4 ≤ mitglieder)
 
-theorem vorstand_20 : vorstandMindestMitglieder 20 = 4 := rfl
-theorem vorstand_21 : vorstandMindestMitglieder 21 = 6 := rfl
-theorem vorstand_30 : vorstandMindestMitglieder 30 = 6 := rfl
-theorem vorstand_31 : vorstandMindestMitglieder 31 = 10 := rfl
+theorem vorstand_20_vier : vorstandZahlZulaessig 20 4 = true ∧ vorstandZahlZulaessig 20 3 = false := by decide
+theorem vorstand_20_mehr : vorstandZahlZulaessig 20 9 = true := rfl
+theorem vorstand_21 : vorstandZahlZulaessig 21 6 = true ∧ vorstandZahlZulaessig 21 7 = false := by decide
+theorem vorstand_30 : vorstandZahlZulaessig 30 6 = true := rfl
+theorem vorstand_31 : vorstandZahlZulaessig 31 10 = true ∧ vorstandZahlZulaessig 31 6 = false := by decide
 
 /-- § 17 Abs 1: Der Verbandsvorstand ist vorgesehen (`ja`), wenn zehn oder mehr Gemeinden verbandsangehörig sind und der Verband weder übertragene Aufgaben besorgt noch ein Standesamts- oder Staatsbürgerschaftsverband ist (§ 15 Abs 1: Organe sind nur Verbandsversammlung und Verbandsobmann; dann `nein`). Besorgt der Verband übertragene Aufgaben, entfällt er ebenfalls (`nein`). Sonst kann er entfallen (`offen`, Befugnis unter weniger als zehn Gemeinden).
 
