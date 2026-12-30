@@ -97,7 +97,7 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht)
 /-- Beginn der Fassung LGBl Nr 79/2014 (RIS: in Kraft ab dem Monat nach der Kundmachung, für die Texte ab 1. Dezember 2014). -/
 def fassungAb : Datum := ⟨2014, 12, 1⟩
 
-/-- Ob der Tag in der modellierten Fassung liegt: `ja` ab `fassungAb`, sonst `offen` (Vorfassungen nicht gelesen). -/
+/-- Ob der Tag in der modellierten Fassung liegt: `ja` ab `fassungAb`, sonst `offen` (Vorfassungen nicht modelliert). -/
 def inFassung (stichtag : Datum) : Wertung := if Datum.lt stichtag fassungAb then .offen else .ja
 
 /-- Beide Tage in der modellierten Fassung: sonst `offen`. -/

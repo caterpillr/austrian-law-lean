@@ -94,14 +94,14 @@ def mitteilungRechtzeitigWien (ereignis meldung : Datum) (kontrolle ausgenommen 
 def vollstaendigkeitWien (jahr : Nat) : Option Ende :=
   if jahr < 2025 then none else some (vollstaendigkeitEnde jahr)
 
-/-- Höchstfrist „spätestens 10 Jahre nach der Beendigung der vollständigen Abwicklung“ (§ 17 Abs 8): `ja`, wenn die Frist erreicht ist und
-    keine Ausnahme gilt; `nein`, solange sie nicht erreicht ist. `ausnahme` fasst zusammen: eine rechtliche Verpflichtung, die dem entgegensteht,
+/-- Höchstfrist „spätestens 10 Jahre nach der Beendigung der vollständigen Abwicklung“ (§ 17 Abs 8): `ja` nach dem spätesten Ende, wenn
+    keine Ausnahme gilt; `nein` vor dem Jahrestag; dazwischen `offen`. `ausnahme` fasst zusammen: eine rechtliche Verpflichtung, die dem entgegensteht,
     oder eine selektive frühere Löschung nach Abs 4 Z 4, die schon erfolgt ist. -/
 def hoechstfristDaten (beendet heute : Datum) (ausnahme : Wertung) : Wertung :=
   hoechstfristUeberschritten beendet heute 10 ausnahme
 
-/-- Die Höchstdauer der Veröffentlichung „für eine Dauer von maximal zehn Jahren“ (§ 5 Abs 3): `ja`, solange sie nicht erreicht ist, `nein`
-    ab dem Jahrestag. Für Veröffentlichungen vor dem 1. September 2025 (frühere Fassung, nicht gelesen) `offen`. -/
+/-- Die Höchstdauer der Veröffentlichung „für eine Dauer von maximal zehn Jahren“ (§ 5 Abs 3): `ja` vor dem Jahrestag, `nein`
+    nach dem spätesten Ende, dazwischen `offen`. Für Veröffentlichungen vor dem 1. September 2025 (frühere Fassung, nicht gelesen) `offen`. -/
 def veroeffentlichungHoechstdauer (veroeffentlicht heute : Datum) : Wertung :=
   if veroeffentlicht.toTag < veroeffentlichungsFassung.toTag then .offen
   else hoechstdauerEingehalten veroeffentlicht heute 10
