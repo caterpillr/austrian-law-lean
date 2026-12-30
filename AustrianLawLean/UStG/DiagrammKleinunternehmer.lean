@@ -23,13 +23,14 @@ Sechs Bilder: (1) Vorfragen (Unternehmer, Inland, andere Befreiungen), (2) Befre
 
 ## Nicht modelliert
 
-* Andere Steuerbefreiungen neben Z 27 (Bild 1 endet dann bei ‚Offen‘), die Sonderfälle des § 19 Abs 1b bis 1e und die Verordnungen dazu, die Befreiung des Verkäufers nach Art 1 Abs 2 Z 3 lit b.
+* Andere Steuerbefreiungen neben Z 27 (Bild 1 endet dann bei ‚Offen‘), die Sonderfälle des § 19 Abs 1b bis 1e und die Verordnungen dazu, der Kauf für das Unternehmen und die Befreiung des Verkäufers nach
+  Art 1 Abs 2, pauschalierte Landwirtschaft (Art 1 Abs 4 Z 1 lit b).
 * Unternehmen in anderen Mitgliedstaaten, Einkommensteuer, Buchführung, Aufzeichnungspflichten, Voranmeldung (Verordnung), Vorsteuerberichtigung beim Wechsel.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Kleinunternehmerbefreiung als Entscheidungsbaum | `befreit_wie_modell`, `bezug_wie_modell`, `waren_wie_modell`, `verzicht_wie_modell`
+-- Modultabelle: Kleinunternehmerbefreiung als Entscheidungsbaum | `befreit_wie_modell`, `bezug_wie_modell`, `waren_wie_modell`, `waren_privat`, `verzicht_wie_modell`
 
 set_option autoImplicit false
 
@@ -87,7 +88,7 @@ structure Lage1 where
   bis605 : Wertung
 
 def bild0 : Baum Lage1 Blatt :=
-  .fragen2 "unternehmer" "Haben Sie selbstständig\nlaufend Einnahmen: Verkauf,\nLeistungen oder Vermietung?" Lage1.unternehmer "NOR12055146" (linkK `lage) .offen
+  .fragen2 "unternehmer" "Verkaufen, leisten oder\nvermieten Sie selbstständig:\nöfter, auf Dauer, oder\nfangen Sie damit an?" Lage1.unternehmer "NOR12055146" (linkK `lage) .offen
     (.fragen2 "inland" "Betreiben Sie Ihr\nUnternehmen in Österreich?" Lage1.inland "NOR40273856" (linkK `lage) .offen
       (.fragen3 "andere" "Ganz oder teilweise ohnehin\nsteuerfrei (etwa Arzt,\nTherapie, Versicherungen,\nGeschäftsmiete)?" Lage1.andereBefreiung "NOR40273856" (linkK `lage)
         (.blatt .andereFrei) (.blatt .zurGrenze) (.blatt .offen))
@@ -97,11 +98,11 @@ def bild0 : Baum Lage1 Blatt :=
 def bild1 : Baum Lage1 Blatt :=
   .fragen2 "verzicht" "Haben Sie auf die\nBefreiung verzichtet?" Lage1.verzicht "NOR40273856" (linkK `gebunden) .offen
     (.blatt .steuer)
-    (.fragen3 "vorjahr" "Voriges Jahr mehr als\n55 000 Euro Umsatz?\n(Neu gegründet: nein)" Lage1.vorjahrUeber "NOR40273856" (linkK `lage)
+    (.fragen3 "vorjahr" "Voriges Jahr mehr als\n55 000 Euro Umsatz ohne\nHilfsgeschäfte?\n(Neu gegründet: nein)" Lage1.vorjahrUeber "NOR40273856" (linkK `lage)
       (.blatt .steuer)
-      (.fragen2 "bis55" "Heuer, samt diesem Auftrag,\nhöchstens 55 000 Euro?" Lage1.bis55 "NOR40273856" (linkK `lage) .offen
+      (.fragen2 "bis55" "Heuer, samt diesem Auftrag,\nhöchstens 55 000 Euro (ohne\nHilfsgeschäfte)?" Lage1.bis55 "NOR40273856" (linkK `lage) .offen
         (.blatt .befreit)
-        (.fragen2 "bis605" "Höchstens 60 500 Euro\n(10 % darüber)?" Lage1.bis605 "NOR40273856" (linkK `lage) .offen
+        (.fragen2 "bis605" "Höchstens 60 500 Euro ohne\nHilfsgeschäfte (10 %\ndarüber)?" Lage1.bis605 "NOR40273856" (linkK `lage) .offen
           (.blatt .befreitBisEnde) (.blatt .steuerAbJetzt)))
       (.blatt .offen))
 
@@ -124,45 +125,49 @@ structure Lage3 where
   ausAusland : Wertung
   /-- Bauleistung bezogen, die man selbst üblicherweise erbringt oder mit der man beauftragt ist. -/
   bau : Wertung
-  /-- Ein Sonderfall nach § 19 Abs 1b bis 1e oder den Verordnungen nach Abs 1d (nicht im Modell). -/
+  /-- § 19 Abs 1e lit b, § 2 Z 1 UStBBKV: Handys, Chips, Laptops, Tablets, Konsolen, auf der Rechnung mindestens 5 000 Euro (nicht im Modell). -/
+  geraete : Wertung
+  /-- Die übrigen Sonderfälle nach § 19 Abs 1b, 1c und 1e lit a und den Verordnungen nach Abs 1d (nicht im Modell). -/
   sonderfall : Wertung
 
 def bild3 : Baum Lage3 Blatt :=
-  .fragen3 "ausland" "Leistung oder Einbau durch\neine Firma ohne Sitz hier\n(Werbung, Software, Cloud;\nnicht Hotel, Lokal oder\nFahrt im Ausland)?" Lage3.ausAusland "NOR40273700" (linkV `steuerschuldner)
+  .fragen2 "ausland" "Leistung oder Einbau durch\neine Firma ohne Sitz hier\n(Werbung, Software, Cloud;\nnicht Hotel, Lokal oder\nFahrt im Ausland)?" Lage3.ausAusland "NOR40273700" (linkV `steuerschuldner) .offen
     (.blatt .bezugSelbst)
-    (.fragen3 "bau" "Bauleistung (bauen, reparieren,\nreinigen) bezogen, und sind Sie\nselbst damit beauftragt oder\nbauen oder reinigen Sie\nüblicherweise Gebäude?" Lage3.bau "NOR40273700" (linkV `steuerschuldner)
+    (.fragen2 "bau" "Bauleistung (bauen, reparieren,\nreinigen) bezogen, und sind Sie\nselbst damit beauftragt oder\nbauen oder reinigen Sie\nüblicherweise Gebäude?" Lage3.bau "NOR40273700" (linkV `steuerschuldner) .offen
       (.blatt .bezugSelbst)
-      (.fragen3 "sonderfall" "Strom, Gas, Wärme aus dem\nAusland, Handys oder Laptops\nab 5 000 Euro, Schrott, Metall,\nSicherungsgut oder\nZwangsversteigerung?" Lage3.sonderfall "NOR40273700" (linkV `steuerschuldner)
-        (.blatt .bezugSonder) (.blatt .bezugKein) (.blatt .offen))
-      (.blatt .offen))
-    (.blatt .offen)
+      (.fragen2 "geraete" "Handys, Chips, Laptops,\nTablets oder Spielkonsolen,\nauf der Rechnung mindestens\n5 000 Euro?" Lage3.geraete "NOR40273700" (linkV `steuerschuldner) .offen
+        (.blatt .bezugSonder)
+        (.fragen3 "sonderfall" "Schrott, Altstoffe (auch\nZerlegen), Metall, Gold,\nStrom, Gas, Wärme, Kälte,\nZertifikate, Sicherungs- oder\nVorbehaltsgut, Grundstück aus\nder Zwangsversteigerung?" Lage3.sonderfall "NOR40273700" (linkV `steuerschuldner)
+          (.blatt .bezugSonder) (.blatt .bezugKein) (.blatt .offen))))
 
 /-! ## Bild 5: Waren aus anderen EU-Staaten -/
 
 structure Lage4 where
   /-- Neues Fahrzeug oder verbrauchsteuerpflichtige Ware (Alkohol, Tabak, Energie). -/
   sonderware : Wertung
+  /-- Art 1 Abs 2 Z 2 lit a und Z 3 lit a: Sie kaufen für Ihr Unternehmen von einem Unternehmen (nicht im Modell). -/
+  fuerUnternehmen : Wertung
   /-- Art 1 Abs 2 Z 3 lit b: Der Verkäufer ist in seinem Staat als Kleinunternehmer befreit (nicht im Modell). -/
   liefererKlein : Wertung
-  /-- Art 1 Abs 4 Z 1 lit a: nur steuerfreie Umsätze, die vom Vorsteuerabzug ausschließen. -/
+  /-- Art 1 Abs 4 Z 1 lit a und b: nur steuerfreie Umsätze ohne Vorsteuerabzug, oder Einkauf für eine pauschalierte Landwirtschaft. -/
   nurSteuerfrei : Wertung
-  /-- Auf die Erwerbsschwelle verzichtet (auch durch Verwendung der UID). -/
+  /-- Art 1 Abs 5: auf die Erwerbsschwelle verzichtet (auch durch Verwendung der UID), auch früher, solange nicht widerrufen. -/
   verzichtet : Wertung
   ueber11000 : Wertung
 
 def bild4 : Baum Lage4 Blatt :=
-  .fragen3 "sonder" "Neues Fahrzeug, Alkohol,\nTabak oder Energie aus\neinem EU-Staat?" Lage4.sonderware "NOR40254357" (linkH `unterErwerbsschwelle)
+  .fragen2 "sonder" "Neues Fahrzeug, Alkohol,\nTabak oder Energie aus\neinem EU-Staat?" Lage4.sonderware "NOR40254357" (linkH `unterErwerbsschwelle) .offen
     (.blatt .warenSonder)
-    (.fragen3 "lieferer" "Ist der Verkäufer in seinem\nStaat selbst als\nKleinunternehmer befreit?" Lage4.liefererKlein "NOR40254357" (linkH `unterErwerbsschwelle)
-      (.blatt .warenLiefererKlein)
-      (.fragen3 "frei" "Haben Sie nur steuerfreie\nUmsätze ohne Vorsteuerabzug\n(Kleinunternehmer, Arzt)?" Lage4.nurSteuerfrei "NOR40254357" (linkH `unterErwerbsschwelle)
-        (.fragen2 "uid" "Mit UID-Nummer gekauft\noder auf die Schwelle\nverzichtet?" Lage4.verzichtet "NOR40254357" (linkH `unterErwerbsschwelle) .offen
-          (.blatt .warenSelbst)
-          (.fragen2 "elf" "EU-Einkäufe voriges Jahr\noder heuer (samt diesem)\nüber 11 000 Euro?" Lage4.ueber11000 "NOR40254357" (linkH `unterErwerbsschwelle) .offen
-            (.blatt .warenSelbst) (.blatt .warenKein)))
-        (.blatt .warenSelbst) (.blatt .offen))
-      (.blatt .offen))
-    (.blatt .offen)
+    (.fragen2 "unternehmen" "Kaufen Sie für Ihr\nUnternehmen bei einem\nUnternehmen?" Lage4.fuerUnternehmen "NOR40254357" (linkH `unterErwerbsschwelle) .offen
+      (.fragen2 "lieferer" "Ist der Verkäufer in seinem\nStaat selbst als\nKleinunternehmer befreit?" Lage4.liefererKlein "NOR40254357" (linkH `unterErwerbsschwelle) .offen
+        (.blatt .warenLiefererKlein)
+        (.fragen3 "frei" "Nur steuerfreie Umsätze ohne\nVorsteuerabzug (Kleinunter-\nnehmer, Arzt), oder für Ihre\npauschalierte Landwirtschaft?" Lage4.nurSteuerfrei "NOR40254357" (linkH `unterErwerbsschwelle)
+          (.fragen2 "uid" "Mit UID-Nummer gekauft oder\nauf die Schwelle verzichtet,\ndiesmal oder früher und\nnicht widerrufen?" Lage4.verzichtet "NOR40254357" (linkH `unterErwerbsschwelle) .offen
+            (.blatt .warenSelbst)
+            (.fragen2 "elf" "EU-Einkäufe voriges Jahr\noder heuer (samt diesem)\nüber 11 000 Euro?" Lage4.ueber11000 "NOR40254357" (linkH `unterErwerbsschwelle) .offen
+              (.blatt .warenSelbst) (.blatt .warenKein)))
+          (.blatt .warenSelbst) (.blatt .offen)))
+      (.blatt .warenKein))
 
 /-! ## Bild 6: Verzichten oder widerrufen -/
 
@@ -190,12 +195,12 @@ def Blatt.kasten : Blatt → Kasten
   | .rechnungOk => ⟨"rechnung-ok", "Passt. Auf der Rechnung auf\ndie Befreiung für Klein-\nunternehmer hinweisen.", .ende, "NOR40273699", linkR `schuldetAufGrundRechnung⟩
   | .schuldetRechnung => ⟨"schuldet", "Sie schulden den Betrag.\nRechnung beim Kunden\nberichtigen.", .ende, "NOR40273699", linkR `schuldetAufGrundRechnung⟩
   | .privatOffen => ⟨"privat", "Offen: Rechnung berichtigen\nund beim Finanzamt fragen.", .ende, "NOR40273699", linkR `schuldetAufGrundRechnung⟩
-  | .bezugKein => ⟨"bezug-kein", "Keine der Sonderregeln:\nDafür schulden Sie keine\nSteuer selbst.", .ende, "NOR40273700", linkV `steuerschuldner⟩
-  | .bezugSelbst => ⟨"bezug-selbst", "Für diese Leistung schulden\nSie die Umsatzsteuer selbst,\nauch als Kleinunternehmer.\nDem Finanzamt melden.", .ende, "NOR40273700", linkV `steuerschuldner⟩
+  | .bezugKein => ⟨"bezug-kein", "Keiner der genannten Sonder-\nfälle: Dafür schulden Sie\nkeine Steuer selbst. Waren\naus der EU: Bild 5.", .ende, "NOR40273700", linkV `steuerschuldner⟩
+  | .bezugSelbst => ⟨"bezug-selbst", "Sie schulden die Umsatzsteuer\nselbst, auch als Kleinunter-\nnehmer. Melden und zahlen:\nbis 15. des zweiten Monats\nnach dem Quartal (bei mehr\nals 100 000 Euro Vorjahres-\numsatz: nach dem Monat).", .ende, "NOR40273700", linkV `steuerschuldner⟩
   | .bezugSonder => ⟨"bezug-sonder", "Offen: Oft schulden Sie die\nSteuer selbst. Beim Finanzamt\noder der Steuerberatung\nfragen.", .ende, "NOR40273700", linkV `steuerschuldner⟩
   | .warenKein => ⟨"waren-kein", "Keine Erwerbsteuer für\ndiese Ware.", .ende, "NOR40254357", linkH `unterErwerbsschwelle⟩
   | .warenLiefererKlein => ⟨"waren-lieferer", "Kein innergemeinschaftlicher\nErwerb: keine Erwerbsteuer\nfür diese Ware.", .ende, "NOR40254357", linkH `unterErwerbsschwelle⟩
-  | .warenSelbst => ⟨"waren-selbst", "Erwerbsteuer in Österreich\nzahlen und dem Finanzamt\nmelden.", .ende, "NOR40254357", linkH `unterErwerbsschwelle⟩
+  | .warenSelbst => ⟨"waren-selbst", "Erwerbsteuer zahlen und\nmelden: bis 15. des zweiten\nMonats nach dem Quartal (bei\nmehr als 100 000 Euro Vor-\njahresumsatz: nach dem Monat).", .ende, "NOR40254357", linkH `unterErwerbsschwelle⟩
   | .warenSonder => ⟨"waren-sonder", "Offen: Sonderregeln,\nmeist Steuer in Österreich.\nBeim Finanzamt fragen.", .ende, "NOR40254357", linkH `unterErwerbsschwelle⟩
   | .gebunden => ⟨"gebunden", "Noch gebunden: Umsatzsteuer\nverrechnen, soweit nicht\nohnehin steuerfrei.", .ende, "NOR40273856", linkK `gebunden⟩
   | .widerruf => ⟨"widerruf", "Widerruf möglich: ab einem\n1. Jänner, erklärt bis\n31. Jänner dieses Jahres.", .ende, "NOR40273856", linkK `widerrufMoeglich⟩
@@ -212,10 +217,10 @@ def diagramm2 : Diagramm :=
   zeichnen "Steuer auf der Rechnung? (Bild 3 von 6)\nUnsicher? Beim Finanzamt fragen." Blatt.kasten bild2
 
 def diagramm3 : Diagramm :=
-  zeichnen "Leistungen bezogen (Bild 4 von 6)\nJede Leistung einzeln prüfen." Blatt.kasten bild3
+  zeichnen "Leistungen bezogen (Bild 4 von 6)\nJede Leistung einzeln. Unsicher? Fragen." Blatt.kasten bild3
 
 def diagramm4 : Diagramm :=
-  zeichnen "Waren aus der EU (Bild 5 von 6)\nJeden Einkauf einzeln prüfen." Blatt.kasten bild4
+  zeichnen "Waren aus der EU (Bild 5 von 6)\nJeden Einkauf einzeln. Unsicher? Fragen." Blatt.kasten bild4
 
 def diagramm5 : Diagramm :=
   zeichnen "Verzichten oder widerrufen (Bild 6 von 6)\nUnsicher? Nicht erklären, fragen." Blatt.kasten bild5
@@ -264,7 +269,7 @@ theorem rechnung_wie_modell :
     auswerten ⟨.ja, .nein⟩ bild2 = .privatOffen ∧ auswerten ⟨.nein, .ja⟩ bild2 = .rechnungOk := by
   decide +kernel
 
-def lage3 (ausland bau : Bool) (sonder : Bool := false) : Lage3 := ⟨.ofBool ausland, .ofBool bau, .ofBool sonder⟩
+def lage3 (ausland bau : Bool) (sonder : Bool := false) (geraete : Bool := false) : Lage3 := ⟨.ofBool ausland, .ofBool bau, .ofBool geraete, .ofBool sonder⟩
 
 def leistungZu (ausland bau beauftragt ueblich : Bool) : Vorsteuer.Leistungsart :=
   { sonstigeOderWerk := ausland, leistenderAusland := ausland, empfaengerUnternehmer := true, bauleistung := bau, empfaengerBeauftragt := beauftragt, empfaengerUeblichBau := ueblich }
@@ -277,16 +282,25 @@ theorem bezug_wie_modell : ∀ ausland bau beauftragt ueblich : Bool,
 
 /-- **Satz:** Die Sonderfälle und ‚weiß nicht‘ führen in Bild 4 nie zu ‚Keine Steuer selbst‘. -/
 theorem bezug_sonder :
-    auswerten (lage3 false false true) bild3 = .bezugSonder ∧
-    auswerten ⟨.offen, .nein, .nein⟩ bild3 = .offen ∧ auswerten ⟨.nein, .offen, .nein⟩ bild3 = .offen ∧ auswerten ⟨.nein, .nein, .offen⟩ bild3 = .offen := by
+    auswerten (lage3 false false true) bild3 = .bezugSonder ∧ auswerten (lage3 false false false true) bild3 = .bezugSonder ∧
+    auswerten ⟨.offen, .nein, .nein, .nein⟩ bild3 = .offen ∧ auswerten ⟨.nein, .offen, .nein, .nein⟩ bild3 = .offen ∧ auswerten ⟨.nein, .nein, .offen, .nein⟩ bild3 = .offen ∧
+    auswerten ⟨.nein, .nein, .nein, .offen⟩ bild3 = .offen := by
   decide +kernel
 
-def lage4 (sonder verzicht ueber : Bool) (lieferer : Bool := false) (frei : Bool := true) : Lage4 := ⟨.ofBool sonder, .ofBool lieferer, .ofBool frei, .ofBool verzicht, .ofBool ueber⟩
+def lage4 (sonder verzicht ueber : Bool) (lieferer : Bool := false) (frei : Bool := true) (unternehmen : Bool := true) : Lage4 :=
+  ⟨.ofBool sonder, .ofBool unternehmen, .ofBool lieferer, .ofBool frei, .ofBool verzicht, .ofBool ueber⟩
 
-/-- **Satz:** Ohne befreiten Verkäufer und ohne Sonderware sagt Bild 5 ‚keine Erwerbsteuer‘ genau dann, wenn der Erwerb nach dem Modell unter der Erwerbsschwelle liegt. -/
+/-- **Satz:** Beim Kauf für das Unternehmen von einem Unternehmen, ohne befreiten Verkäufer und ohne Sonderware sagt Bild 5 ‚keine Erwerbsteuer‘ genau dann, wenn der Erwerb nach dem Modell unter der Erwerbsschwelle liegt. -/
 theorem waren_wie_modell : ∀ sonder verzicht ueber frei : Bool,
     auswerten (lage4 sonder verzicht ueber false frei) bild4 = .warenKein ↔
       Handelsfaelle.unterErwerbsschwelle frei verzicht sonder 0 0 (if ueber then 1100001 else 1100000) = true := by
+  decide +kernel
+
+/-- **Satz:** Ein Einkauf, der nicht für das Unternehmen oder nicht bei einem Unternehmen geschieht, endet ohne Erwerbsteuer (Art 1 Abs 2); ‚weiß nicht‘ endet bei ‚Offen‘, auch bei den Fragen zur UID. -/
+theorem waren_privat : ∀ verzicht ueber lieferer frei : Bool,
+    auswerten (lage4 false verzicht ueber lieferer frei false) bild4 = .warenKein ∧
+    auswerten (⟨.nein, .offen, .ofBool lieferer, .ofBool frei, .ofBool verzicht, .ofBool ueber⟩ : Lage4) bild4 = .offen ∧
+    auswerten (⟨.nein, .ja, .nein, .ja, .offen, .ofBool ueber⟩ : Lage4) bild4 = .offen := by
   decide +kernel
 
 def lage5 (schon um rk : Bool) : Lage5 := ⟨.ofBool schon, .ofBool um, .ofBool rk⟩
@@ -306,7 +320,7 @@ theorem klein_jedes_blatt :
     [lage1 false false true false, lage1 false false false true, lage1 true false true false, lage1 false false false false].map (auswerten · bild1) =
       [.befreit, .befreitBisEnde, .steuer, .steuerAbJetzt] ∧
     [(⟨.nein, .ja⟩ : Lage2), ⟨.ja, .ja⟩, ⟨.ja, .nein⟩].map (auswerten · bild2) = [.rechnungOk, .schuldetRechnung, .privatOffen] ∧
-    [lage3 false false, lage3 true false, lage3 false false true].map (auswerten · bild3) = [.bezugKein, .bezugSelbst, .bezugSonder] ∧
+    [lage3 false false, lage3 true false, lage3 false false true, lage3 false false false true].map (auswerten · bild3) = [.bezugKein, .bezugSelbst, .bezugSonder, .bezugSonder] ∧
     [lage4 false false false, lage4 false true false, lage4 true false false, lage4 false false false true, lage4 false false false false false].map (auswerten · bild4) =
       [.warenKein, .warenSelbst, .warenSonder, .warenLiefererKlein, .warenSelbst] ∧
     [lage5 true false false, lage5 true true false, lage5 false false true, lage5 false false false].map (auswerten · bild5) =
