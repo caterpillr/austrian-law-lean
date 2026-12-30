@@ -187,7 +187,7 @@ theorem frist_zahlen_wie_modell :
 
 /-! ## Pflichtsätze -/
 
-theorem frist_blaetter_erreichbar :
+theorem klagefrist_blaetter_erreichbar :
     [(⟨.ja, .nein, .nein, .nein, .nein⟩ : LageW), ⟨.nein, .ja, .nein, .nein, .nein⟩, ⟨.nein, .nein, .ja, .nein, .nein⟩, ⟨.nein, .nein, .nein, .ja, .nein⟩,
       ⟨.nein, .nein, .nein, .nein, .ja⟩, ⟨.nein, .nein, .nein, .nein, .nein⟩].map (auswerten · welcheBaum) =
       [.amt, .produkt, .fahrzeug, .eigene, .rechnung, .normal] ∧
@@ -198,16 +198,16 @@ theorem frist_blaetter_erreichbar :
       [.feststellung, .neu, .klage, .vergleich, .nichts, .nichts] := by
   decide
 
-theorem frist_offen_sichtbar :
+theorem klagefrist_offen_sichtbar :
     offeneGezeichnet BlattW.kasten [welcheBaum] = true ∧ offeneGezeichnet BlattD.kasten [dreiBaum] = true ∧
     offeneGezeichnet BlattH.kasten [hemmungBaum] = true := by
   decide +kernel
 
-theorem frist_verlinkt :
+theorem klagefrist_verlinkt :
     alleKnotenVerlinkt welcheDiagramm = true ∧ alleKnotenVerlinkt dreiDiagramm = true ∧ alleKnotenVerlinkt hemmungDiagramm = true := by
   decide +kernel
 
-theorem frist_wohlgeformt : welcheDiagramm.Wohlgeformt ∧ dreiDiagramm.Wohlgeformt ∧ hemmungDiagramm.Wohlgeformt := by
+theorem klagefrist_wohlgeformt : welcheDiagramm.Wohlgeformt ∧ dreiDiagramm.Wohlgeformt ∧ hemmungDiagramm.Wohlgeformt := by
   decide +kernel
 
 end AustrianLawLean.ABGB.DiagrammKlagefrist
