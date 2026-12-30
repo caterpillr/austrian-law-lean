@@ -46,6 +46,7 @@ Absicht der Annahme an Kindes statt; Fristen und Zahlen sind gleich. Sie werden 
   `NoeMSchLG.Mutterschutz.herabsetzungReicht`).
 * § 11 Abs 4: Ob der Karenzurlaub auch nach dem ersten Lebensjahr in diesen Absatz fällt, obwohl Abs 3 nur die Karenz im ersten
   Lebensjahr nennt, sagt der Wortlaut nicht eindeutig; gerechnet ist die Lesart, dass Abs 4 die Dauer nach Abs 3 verschiebt.
+* § 11 Abs 5 Satz 1: die einmalige Teilung mit der Mutter.
 * § 11 Abs 6 Z 2 (Nachweis, dass die Mutter keinen Karenzurlaub nimmt) ist nur eine Eingabe in `meldungTeilzeitFruehestens`.
 * § 12 Abs 2 (Zeitpunkte des Beginns), Abs 3 ‚unverzüglich‘ beim Beginn mit der Annahme, Abs 4 (Verweis auf § 11).
 * § 14 (einmalige Bezüge), § 15, § 16: keine Rechnung.
@@ -121,7 +122,8 @@ inductive Teilzeitform where
 Ohne Karenzurlaub: 48 Monate, gleichzeitig mit der Mutter 24 (Abs 2). Mit Karenzurlaub: 36 Monate, gleichzeitig 24 (Abs 3),
 verschoben um die Monate, um die der Karenzurlaub das erste Lebensjahr unterschreitet (`unterMonate`) oder überschreitet
 (`ueberMonate`, Abs 4). Bei gleichzeitiger Teilzeit kommen die Monate dazu, um die die Mutter ihre Teilzeit vor dem zweiten
-Geburtstag verkürzt (`mutterVerkuerztMonate`, Abs 2 letzter Satz). `none` für unmögliche Eingaben: beides unter und über einem
+Geburtstag verkürzt (`mutterVerkuerztMonate`, Abs 2 letzter Satz; Lesart: nur im Fall der Gleichzeitigkeit, so auch der Verweis in
+Abs 3 erster Strich). `none` für unmögliche Eingaben: beides unter und über einem
 Jahr, mehr als zwölf Monate auf einer Seite, ein Unter- oder Überschreiten ohne Karenz, mehr als 24 Monate Verkürzung.
 
 @key 20000467/p11/abs2
