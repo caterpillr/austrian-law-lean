@@ -67,6 +67,143 @@
       "dateien": [
         "AustrianLawLean/OoeLuftEG/Kehrpflicht.lean"
       ]
+    },
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LOO40026794",
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Bewilligung.lean"
+      ],
+      "historisch": [
+        "LOO40015427"
+      ]
+    },
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LOO40026795",
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Verfahren.lean"
+      ],
+      "historisch": [
+        "LOO40004193"
+      ]
+    },
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LOO40019063",
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Bewilligung.lean",
+        "AustrianLawLean/OoeLuftEG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LOO40026796",
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Abnahme.lean"
+      ],
+      "historisch": [
+        "LOO40015429"
+      ]
+    },
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LOO40004197",
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LOO40019065",
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Maengel.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LOO40004202",
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "29a",
+      "dokumentnummer": "LOO40026798",
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Inspektion.lean"
+      ],
+      "bekannt": [
+        "LOO40026805"
+      ]
+    },
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LOO40021779",
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "LOO40026803",
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Strafen.lean"
+      ],
+      "historisch": [
+        "LOO40024990"
+      ]
+    },
+    {
+      "kurz": "Oö. LuftEG 2002",
+      "gesetzesnummer": "20000208",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LOO40019066",
+      "dateien": [
+        "AustrianLawLean/OoeLuftEG/Abnahme.lean"
+      ]
     }
   ]
 }

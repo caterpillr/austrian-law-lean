@@ -2594,6 +2594,7 @@ import AustrianLawLean.Fragen.HeimeVertiefung
 import AustrianLawLean.Fragen.Heimopfer
 import AustrianLawLean.Fragen.HeimopferVerfahren
 import AustrianLawLean.Fragen.Heizkosten
+import AustrianLawLean.Fragen.HeizungSalzburg
 import AustrianLawLean.Fragen.Hinterbliebenenrenten
 import AustrianLawLean.Fragen.HoefeErbe
 import AustrianLawLean.Fragen.HoefeNotwege
@@ -2698,6 +2699,7 @@ import AustrianLawLean.Fragen.KollektivvertragUndBetrieb
 import AustrianLawLean.Fragen.KommunalsteuerAllaussagen
 import AustrianLawLean.Fragen.KonsularBeglaubigung
 import AustrianLawLean.Fragen.Konsumentenschutz
+import AustrianLawLean.Fragen.KontenregisterKonteneinschau
 import AustrianLawLean.Fragen.KontrollmeldungAllaussagen
 import AustrianLawLean.Fragen.Konzernabschluss
 import AustrianLawLean.Fragen.Kopftuchverbot
@@ -2819,6 +2821,7 @@ import AustrianLawLean.Fragen.OoeKinderbetreuung
 import AustrianLawLean.Fragen.OoeLandesbedienstete
 import AustrianLawLean.Fragen.OoeLandesbedienstete2
 import AustrianLawLean.Fragen.OoeLandesdienstBezuege
+import AustrianLawLean.Fragen.OoeLuftreinhaltung
 import AustrianLawLean.Fragen.OoeSozialhilfeTraeger
 import AustrianLawLean.Fragen.OoeUferschutz
 import AustrianLawLean.Fragen.Opferfuersorge
@@ -2961,6 +2964,7 @@ import AustrianLawLean.Fragen.SozialhilfeLaender3
 import AustrianLawLean.Fragen.SozialhilfeNiederoesterreich
 import AustrianLawLean.Fragen.SozialhilfeNiederoesterreichVerfahren
 import AustrianLawLean.Fragen.SozialhilfeOberoesterreich
+import AustrianLawLean.Fragen.SozialhilfeOoe
 import AustrianLawLean.Fragen.SozialhilfeSalzburg
 import AustrianLawLean.Fragen.SozialunterstuetzungLaender
 import AustrianLawLean.Fragen.Sozialversicherung
@@ -4220,6 +4224,8 @@ import AustrianLawLean.KohleAbgG.Abgabe
 import AustrianLawLean.KohleAbgG.AbgabeAllaussagen
 import AustrianLawLean.KommStG.Kommunalsteuer
 import AustrianLawLean.KommStG.SteuerAllaussagen
+import AustrianLawLean.KontRegG.Konteneinschau
+import AustrianLawLean.KontRegG.Kontenregister
 import AustrianLawLean.KOVG.Anspruch
 import AustrianLawLean.KOVG.Auszahlung
 import AustrianLawLean.KOVG.Elternrente
@@ -5003,8 +5009,14 @@ import AustrianLawLean.OoeLBG.Strafen
 import AustrianLawLean.OoeLBG.Totenbeschau
 import AustrianLawLean.OoeLBG.Ueberfuehrung
 import AustrianLawLean.OoeLTWO.Wahlrecht
+import AustrianLawLean.OoeLuftEG.Abnahme
+import AustrianLawLean.OoeLuftEG.Bewilligung
+import AustrianLawLean.OoeLuftEG.Inspektion
 import AustrianLawLean.OoeLuftEG.Kehrpflicht
+import AustrianLawLean.OoeLuftEG.Maengel
+import AustrianLawLean.OoeLuftEG.Strafen
 import AustrianLawLean.OoeLuftEG.Ueberpruefung
+import AustrianLawLean.OoeLuftEG.Verfahren
 import AustrianLawLean.OoeLVBG.Abfertigung
 import AustrianLawLean.OoeLVBG.Arbeitszeit
 import AustrianLawLean.OoeLVBG.Ausbildungskosten
@@ -5297,7 +5309,9 @@ import AustrianLawLean.SbgGVG.Genehmigung
 import AustrianLawLean.SbgGWO.Wahlrecht
 import AustrianLawLean.SbgGWO.Wahlvorschlag
 import AustrianLawLean.SbgHebV.Pruefintervalle
+import AustrianLawLean.SbgHeizV.Errichtung
 import AustrianLawLean.SbgHeizV.Inspektion
+import AustrianLawLean.SbgHeizV.Ueberpruefungen
 import AustrianLawLean.SbgHKG.Heilvorkommen
 import AustrianLawLean.SbgJagdG.Abschuss
 import AustrianLawLean.SbgJagdG.Grund
@@ -5524,7 +5538,11 @@ import AustrianLawLean.SMG.Uebergang
 import AustrianLawLean.SMG.Ueberwachung
 import AustrianLawLean.SMG.Verwaltungsstrafen
 import AustrianLawLean.SOHAG.Anrechnung
+import AustrianLawLean.SOHAG.Arbeitskraft
 import AustrianLawLean.SOHAG.Richtsaetze
+import AustrianLawLean.SOHAG.Rueckerstattung
+import AustrianLawLean.SOHAG.Sanktionen
+import AustrianLawLean.SOHAG.Verfahren
 import AustrianLawLean.Sozialhilfe
 import AustrianLawLean.SpaltG.Aufnahme
 import AustrianLawLean.SpaltG.Barabfindung

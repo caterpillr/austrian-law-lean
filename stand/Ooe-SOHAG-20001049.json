@@ -32,8 +32,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Faelle/Alleinerziehend.lean",
         "AustrianLawLean/SOHAG/Richtsaetze.lean",
-        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+        "AustrianLawLean/SOHAG/Sanktionen.lean"
       ],
       "notiz": "Abs 2 bis 5 und 9 Satz 1 zitiert"
     },
@@ -82,6 +83,233 @@
         "AustrianLawLean/Faelle/Alleinerziehend.lean"
       ],
       "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "Oö. SOHAG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20001049",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LOO40026609",
+      "dateien": [
+        "AustrianLawLean/SOHAG/Arbeitskraft.lean"
+      ],
+      "historisch": [
+        "LOO40020514",
+        "LOO40023700"
+      ]
+    },
+    {
+      "kurz": "Oö. SOHAG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20001049",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LOO40026612",
+      "dateien": [
+        "AustrianLawLean/SOHAG/Sanktionen.lean"
+      ],
+      "historisch": [
+        "LOO40020521",
+        "LOO40023702"
+      ]
+    },
+    {
+      "kurz": "Oö. SOHAG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20001049",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LOO40020519",
+      "dateien": [
+        "AustrianLawLean/SOHAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SOHAG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20001049",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LOO40020525",
+      "dateien": [
+        "AustrianLawLean/SOHAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SOHAG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20001049",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LOO40026614",
+      "dateien": [
+        "AustrianLawLean/SOHAG/Verfahren.lean"
+      ],
+      "historisch": [
+        "LOO40020526"
+      ]
+    },
+    {
+      "kurz": "Oö. SOHAG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20001049",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LOO40020527",
+      "dateien": [
+        "AustrianLawLean/SOHAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SOHAG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20001049",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LOO40020529",
+      "dateien": [
+        "AustrianLawLean/SOHAG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SOHAG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20001049",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LOO40026610",
+      "dateien": [
+        "AustrianLawLean/SOHAG/Rueckerstattung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SOHAG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20001049",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LOO40026616",
+      "dateien": [
+        "AustrianLawLean/SOHAG/Rueckerstattung.lean"
+      ],
+      "historisch": [
+        "LOO40020530",
+        "LOO40023703"
+      ]
+    },
+    {
+      "kurz": "Oö. SOHAG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20001049",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LOO40020532",
+      "dateien": [
+        "AustrianLawLean/SOHAG/Rueckerstattung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SOHAG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20001049",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LOO40020533",
+      "dateien": [
+        "AustrianLawLean/SOHAG/Rueckerstattung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SOHAG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20001049",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LOO40020535",
+      "dateien": [
+        "AustrianLawLean/SOHAG/Rueckerstattung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SOHAG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20001049",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LOO40020537",
+      "dateien": [
+        "AustrianLawLean/SOHAG/Rueckerstattung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. SOHAG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20001049",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LOO40020541",
+      "dateien": [
+        "AustrianLawLean/SOHAG/Rueckerstattung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Oö. SOHAG §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SOHAG/Arbeitskraft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. SOHAG §19",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SOHAG/Sanktionen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. SOHAG §23",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SOHAG/Verfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. SOHAG §24",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SOHAG/Verfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. SOHAG §25",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SOHAG/Verfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. SOHAG §13",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SOHAG/Rueckerstattung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. SOHAG §28",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SOHAG/Rueckerstattung.lean"
+      ]
     }
   ]
 }

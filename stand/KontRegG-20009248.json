@@ -1,0 +1,62 @@
+{
+  "gesetzesnummer": "20009248",
+  "indizes": [
+    "37/02 Kreditwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "KontRegG",
+      "gesetzesnummer": "20009248",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40278471",
+      "dateien": [
+        "AustrianLawLean/KontRegG/Kontenregister.lean",
+        "AustrianLawLean/Fragen/KontenregisterKonteneinschau.lean"
+      ]
+    },
+    {
+      "kurz": "KontRegG",
+      "gesetzesnummer": "20009248",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40246334",
+      "dateien": [
+        "AustrianLawLean/KontRegG/Kontenregister.lean",
+        "AustrianLawLean/Fragen/KontenregisterKonteneinschau.lean"
+      ]
+    },
+    {
+      "kurz": "KontRegG",
+      "gesetzesnummer": "20009248",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40246335",
+      "dateien": [
+        "AustrianLawLean/KontRegG/Kontenregister.lean",
+        "AustrianLawLean/Fragen/KontenregisterKonteneinschau.lean"
+      ]
+    },
+    {
+      "kurz": "KontRegG",
+      "gesetzesnummer": "20009248",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40278472",
+      "dateien": [
+        "AustrianLawLean/KontRegG/Konteneinschau.lean",
+        "AustrianLawLean/Fragen/KontenregisterKonteneinschau.lean"
+      ]
+    },
+    {
+      "kurz": "KontRegG",
+      "gesetzesnummer": "20009248",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40278473",
+      "dateien": [
+        "AustrianLawLean/KontRegG/Konteneinschau.lean"
+      ]
+    }
+  ]
+}

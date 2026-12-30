@@ -2252,6 +2252,10 @@ FRAGEN_GRUPPE = {
     "VereinsbetriebUndSteuervertretung": 5,  # AustrianLawLean/Fragen/VereinsbetriebUndSteuervertretung.lean
     "DraussenUebersicht": 3,  # AustrianLawLean/Fragen/DraussenUebersicht.lean (wie Nachbarn)
     "SozialhilfeOberoesterreich": 2,  # AustrianLawLean/Fragen/SozialhilfeOberoesterreich.lean
+    "OoeLuftreinhaltung": 3,  # AustrianLawLean/Fragen/OoeLuftreinhaltung.lean (Oö. LuftEG 2002: Bewilligung, Abnahme, Mängel, Strafen)
+    "HeizungSalzburg": 3,  # AustrianLawLean/Fragen/HeizungSalzburg.lean (Salzburger HeizV 2010: Überprüfungen, Meldungen, Brennstoffe)
+    "SozialhilfeOoe": 2,  # AustrianLawLean/Fragen/SozialhilfeOoe.lean
+    "KontenregisterKonteneinschau": 10**6,  # AustrianLawLean/Fragen/KontenregisterKonteneinschau.lean (Einordnung offen: ans Ende)
     "SozialhilfeNiederoesterreich": 2,  # AustrianLawLean/Fragen/SozialhilfeNiederoesterreich.lean
     "JugendschutzUebersicht": 2,  # AustrianLawLean/Fragen/JugendschutzUebersicht.lean
     "EuropawahlWahltag": 7,  # AustrianLawLean/Fragen/EuropawahlWahltag.lean

@@ -22,6 +22,161 @@
       "dateien": [
         "AustrianLawLean/SbgHeizV/Inspektion.lean"
       ]
+    },
+    {
+      "kurz": "HeizV Sbg 2010",
+      "gesetzesnummer": "20000675",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LSB40022980",
+      "dateien": [
+        "AustrianLawLean/SbgHeizV/Ueberpruefungen.lean"
+      ]
+    },
+    {
+      "kurz": "HeizV Sbg 2010",
+      "gesetzesnummer": "20000675",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LSB40022981",
+      "dateien": [
+        "AustrianLawLean/SbgHeizV/Ueberpruefungen.lean"
+      ]
+    },
+    {
+      "kurz": "HeizV Sbg 2010",
+      "gesetzesnummer": "20000675",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LSB40025023",
+      "dateien": [
+        "AustrianLawLean/SbgHeizV/Ueberpruefungen.lean"
+      ]
+    },
+    {
+      "kurz": "HeizV Sbg 2010",
+      "gesetzesnummer": "20000675",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LSB40017452",
+      "dateien": [
+        "AustrianLawLean/SbgHeizV/Ueberpruefungen.lean"
+      ]
+    },
+    {
+      "kurz": "HeizV Sbg 2010",
+      "gesetzesnummer": "20000675",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LSB40022789",
+      "dateien": [
+        "AustrianLawLean/SbgHeizV/Ueberpruefungen.lean"
+      ]
+    },
+    {
+      "kurz": "HeizV Sbg 2010",
+      "gesetzesnummer": "20000675",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LSB40016411",
+      "dateien": [
+        "AustrianLawLean/SbgHeizV/Ueberpruefungen.lean"
+      ]
+    },
+    {
+      "kurz": "HeizV Sbg 2010",
+      "gesetzesnummer": "20000675",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LSB40024005",
+      "dateien": [
+        "AustrianLawLean/SbgHeizV/Ueberpruefungen.lean",
+        "AustrianLawLean/SbgHeizV/Errichtung.lean"
+      ]
+    },
+    {
+      "kurz": "HeizV Sbg 2010",
+      "gesetzesnummer": "20000675",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LSB40025834",
+      "dateien": [
+        "AustrianLawLean/SbgHeizV/Errichtung.lean"
+      ]
+    },
+    {
+      "kurz": "HeizV Sbg 2010",
+      "gesetzesnummer": "20000675",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LSB40011519",
+      "dateien": [
+        "AustrianLawLean/SbgHeizV/Errichtung.lean"
+      ]
+    },
+    {
+      "kurz": "HeizV Sbg 2010",
+      "gesetzesnummer": "20000675",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LSB40022770",
+      "dateien": [
+        "AustrianLawLean/SbgHeizV/Errichtung.lean"
+      ]
+    },
+    {
+      "kurz": "HeizV Sbg 2010",
+      "gesetzesnummer": "20000675",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "20b",
+      "dokumentnummer": "LSB40022979",
+      "dateien": [
+        "AustrianLawLean/SbgHeizV/Errichtung.lean"
+      ]
+    },
+    {
+      "kurz": "HeizV Sbg 2010",
+      "gesetzesnummer": "20000675",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LSB40025022",
+      "dateien": [
+        "AustrianLawLean/SbgHeizV/Errichtung.lean"
+      ]
+    },
+    {
+      "kurz": "HeizV Sbg 2010",
+      "gesetzesnummer": "20000675",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LSB40025835",
+      "dateien": [
+        "AustrianLawLean/SbgHeizV/Errichtung.lean"
+      ]
+    },
+    {
+      "kurz": "HeizV Sbg 2010",
+      "gesetzesnummer": "20000675",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LSB40025837",
+      "dateien": [
+        "AustrianLawLean/SbgHeizV/Errichtung.lean"
+      ]
     }
   ]
 }
