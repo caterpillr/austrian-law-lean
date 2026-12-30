@@ -1,0 +1,173 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Steiermärkisches Pflichtschulerhaltungsgesetz 2004: Schulerhaltungsbeiträge (§ 30, § 37)
+
+Keine Rechtsauskunft. Siehe README.
+
+Gesetzesnummer `20000173` (Landesrecht Steiermark). Wortlaut aus dem RIS, Stand 2026-12-30: § 30 (`LST40031282`),
+§ 37 (`LST40031288`), beide in Kraft seit 5. Oktober 2023 (LGBl. Nr. 93/2023). Die früheren Fassungen (§ 30 ab
+1. September 2006 bzw. 12. November 2004, § 37 ab 1. Jänner 2014 bzw. 2004) sind nicht modelliert: Die Funktionen mit
+einem Stichtag geben vor dem 5. Oktober 2023 `none`.
+
+Modelliert: § 30 Abs 2 (Kostenanteile je Sprengelart), § 30 Abs 3 (Verteilung im Verhältnis 20 : 20 : 60), § 37 Abs 1
+(Vorschreibung bis 30. November; die Vorschreibung im Jahr `jahr` betrifft die Kosten des Jahres `jahr + 1`), § 37 Abs 2 (Abrechnung,
+auch Graz), § 37 Abs 4 (zwei gleiche Teilbeträge).
+
+Nicht modelliert: § 29 (Beitragspflicht der Gemeinden und Befreiung nach Sprengeländerung), § 30 Abs 4 (Sonderregel für Graz: Kopfquote aus
+der Gesamtschülerzahl am 1. Oktober; nicht gerechnet), § 30 Abs 5 (Vereinbarungen: sie gehen den Abs 1 bis 4 vor; nicht gerechnet), § 31 bis § 34 (Schülerzahl, Finanzkraft, die
+Kostenarten § 33 und § 34 selbst), § 36 (Länderübergreifende Schulen), § 37 Abs 5 (Ersatz des Landes).
+
+## Lesarten (nicht im Wortlaut entschieden)
+
+* **Ende der Vorschreibung am 30. November.** § 37 Abs 1 sagt „bis 30. November“. Ob der letzte Tag auf einen Werktag fällt, ist eine
+  Eingabe (`letzterTagWerktag`). Fällt er nicht auf einen Werktag, rutscht das Ende nach der Verschiebungsregel, die der Text nicht
+  nennt; dann ist der Tag bis zum 2. Dezember `offen` (eine Verschiebung um höchstens zwei Tage, Lesart) und danach `nein`.
+* **Abrechnung „vier Monate nach Ablauf des Kalenderjahres“.** Gerechnet wird vom 31. Dezember mit `Datum.plusMonate`; das
+  ergibt den 30. April. Das ist eine Zählweise (Monatsklemme), keine Auskunft aus dem Wortlaut.
+* **Mehrere Schulen einer Gemeinde (§ 30 Abs 3 Satz 2).** Die Finanzkraft geht nur mit dem eingeschulten Bevölkerungsteil ein. Das
+  Modell rechnet mit den Eingaben `f` und `F`, die der Aufrufer schon entsprechend gekürzt übergibt; die Kürzung selbst ist nicht gerechnet.
+* **Teilbeträge bei ungerader Summe.** § 37 Abs 4 verlangt „zwei gleiche“ Teilbeträge, sagt aber nichts über Rundung in
+  Cent. Ist der Betrag ungerade, gibt das Modell `none` (keine Teilung ohne Rundungsregel).
+* **Kostenanteile bei Pflichtsprengel mit Berechtigungsgemeinden.** § 30 Abs 2 trennt Pflicht- und Berechtigungssprengel;
+  das Modell rechnet die Gemeinde nach der Art ihres Sprengels, nicht nach ihrem Anteil an der Schülerzahl.
+
+## Geltungsbeginn
+
+Fassung ab 5. Oktober 2023 (LGBl. Nr. 93/2023). `inFassung` und die `…Am`-Funktionen geben vor diesem Tag `none`.
+
+## Befunde
+
+* **Die Gewichtung 20 : 20 : 60 ist eine Summe von drei Anteilen.** Eine Gemeinde mit der ganzen Finanzkraft und ohne
+  Schüler oder Bevölkerung trägt nach dem Modell 60 Prozent (`gewichteterZaehler`, Beispiel `beispiel_nur_finanzkraft`).
+* **Die Infrastrukturkosten gehen nur zur Hälfte in den Berechtigungssprengel.** Die sonstigen Schulerhaltungskosten gehen
+  dort zur Gänze (§ 30 Abs 2 Z 2). Das Modell führt beide Sätze getrennt (`infrastrukturAnteilProzent`).
+* **Die Vorschreibung ist bis zum 30. November, die Abrechnung nach dem Jahr.** Beides sind Termine; die Folgen einer Versäumung regelt der Text
+  nicht und das Modell ebenso wenig.
+
+## Rechtsprechung
+
+Die Treffer des Laufs (LVwG 70.9-3251/2026-13, LVwG 70.33-1080/2026-13, LVwG 70.6-464/2025-13 und weitere) nennen § 23 Abs 2, § 6,
+§ 35 und § 37. Die Volltexte sind nicht gelesen; ob sie § 30 Abs 3 oder die Termine des § 37 berühren, ist ungeprüft. Eigene Abfrage zu § 30 und § 37 angefordert (`state/work/pflichtschul-sbg-stmk-beitraege/RIS-WANT.md`).
+Bis dahin trägt das Modell keinen Rechtssatz.
+
+-/
+
+namespace AustrianLawLean.StmkPflSchErhG.Beitraege
+
+open AustrianLawLean.Grundlagen
+
+/-- Beginn der Fassung von § 30 und § 37 (LGBl. Nr. 93/2023, 5. Oktober 2023). -/
+def fassungBeginn : Datum := ⟨2023, 10, 5⟩
+
+/-- Gilt die modellierte Fassung am Stichtag? -/
+def inFassung (stichtag : Datum) : Bool := Datum.le fassungBeginn stichtag
+
+/-- Die Art des Sprengels, in dem eine Gemeinde eingeschult ist (§ 30 Abs 1). -/
+inductive Sprengelart where
+  | pflicht
+  | berechtigung
+  deriving DecidableEq, Repr
+
+/-- Kostenanteil für die Schulinfrastrukturvorhaben (§ 33) in Prozent: Pflichtsprengel zur Gänze (§ 30 Abs 2 Z 1),
+Berechtigungssprengel zur Hälfte (Z 2). -/
+def infrastrukturAnteilProzent : Sprengelart → Nat
+  | .pflicht => 100
+  | .berechtigung => 50
+
+/-- Kostenanteil für die sonstigen Schulerhaltungskosten (§ 34) in Prozent: in beiden Sprengelarten zur Gänze (§ 30 Abs 2 Z 1 und Z 2). -/
+def sonstigeAnteilProzent : Sprengelart → Nat
+  | .pflicht => 100
+  | .berechtigung => 100
+
+/-- Zähler des Anteils einer eingeschulten Gemeinde nach § 30 Abs 3: Schülerzahl `s` der Gemeinde von `S`, Wohnbevölkerung
+`w` von `W`, Finanzkraft `f` von `F` (alle eingeschulten Gemeinden), gewichtet 20 : 20 : 60. Der Anteil ist
+`gewichteterZaehler / gewichteterNenner` (ganzzahlige Kreuzmultiplikation, keine Rundung). -/
+def gewichteterZaehler (s w f S W F : Nat) : Nat :=
+  20 * s * W * F + 20 * w * S * F + 60 * f * S * W
+
+/-- Nenner zu `gewichteterZaehler`: 100 mal das Produkt der drei Summen. -/
+def gewichteterNenner (S W F : Nat) : Nat := 100 * S * W * F
+
+/-- § 37 Abs 1: die Schulerhalter schreiben bis 30. November jeden Jahres für das folgende Kalenderjahr vor. Das Ende ist
+der 30. November des Jahres `jahr` (der Vorschreibung; die Kosten betreffen das Jahr `jahr + 1`). -/
+def vorschreibungsEnde (jahr : Nat) : Datum := ⟨jahr, 11, 30⟩
+
+/-- Ist eine Vorschreibung am Tag `tag` im Jahr `jahr` rechtzeitig? Bis 30. November `ja`. Danach: ist der 30. November kein Werktag
+(`letzterTagWerktag = false`), bis zum 2. Dezember `offen` (Lesart: Verschiebung um höchstens zwei Tage), sonst `nein`. -/
+def vorschreibungRechtzeitig (jahr : Nat) (letzterTagWerktag : Bool) (tag : Datum) : Wertung.Wertung :=
+  if Datum.le tag (vorschreibungsEnde jahr) then .ja
+  else if !letzterTagWerktag && Datum.le tag ⟨jahr, 12, 2⟩ then .offen
+  else .nein
+
+/-- § 37 Abs 2 Satz 1: Abrechnung spätestens vier Monate nach Ablauf des Kalenderjahres (Rechnung vom 31. Dezember; Monatsklemme). -/
+def abrechnungsEnde (jahr : Nat) : Datum := Datum.plusMonate ⟨jahr, 12, 31⟩ 4
+
+/-- § 37 Abs 2 Satz 2: für die Landeshauptstadt Graz bis zum Ende des auf den Abrechnungszeitraum folgenden Jahres. -/
+def abrechnungsEndeGraz (jahr : Nat) : Datum := ⟨jahr + 1, 12, 31⟩
+
+/-- § 37 Abs 4: zwei gleiche Teilbeträge, je am 31. März und 30. September fällig, wenn keine Beschwerde erhoben wurde.
+`none`, wenn eine Beschwerde erhoben wurde (dann gilt Abs 4 nicht) oder wenn der Betrag nicht in zwei gleiche
+ganze Cent teilbar ist (der Text regelt keine Rundung). -/
+def teilbetraege (keineBeschwerde : Bool) (betragCent : Nat) : Option (Nat × Nat) :=
+  if !keineBeschwerde then none
+  else if betragCent % 2 = 0 then some (betragCent / 2, betragCent / 2)
+  else none
+
+/-- Die Fälligkeitstage der beiden Teilbeträge im Jahr `jahr` (§ 37 Abs 4). -/
+def teilbetragsFaelligkeiten (jahr : Nat) : Datum × Datum := (⟨jahr, 3, 31⟩, ⟨jahr, 9, 30⟩)
+
+/-- Der Zähler des § 30 Abs 3 am Stichtag: vor dem 5. Oktober 2023 `none`. -/
+def gewichteterZaehlerAm (stichtag : Datum) (s w f S W F : Nat) : Option Nat :=
+  if inFassung stichtag then some (gewichteterZaehler s w f S W F) else none
+
+/-! ## Sätze -/
+
+/-- Beispiel: eine Gemeinde, die die ganze Finanzkraft hat, aber keine Schüler und keine Bevölkerung: 60 von 100. -/
+theorem beispiel_nur_finanzkraft :
+    gewichteterZaehler 0 0 5 3 4 5 = 60 * 5 * 3 * 4 ∧ gewichteterNenner 3 4 5 = 100 * 3 * 4 * 5 := by
+  decide
+
+/-- Beispiel: eine Gemeinde mit der ganzen Schülerzahl und der ganzen Bevölkerung, aber ohne Finanzkraft, trägt 40 von 100. -/
+theorem beispiel_vierzig_von_hundert :
+    gewichteterZaehler 1 1 0 1 1 1 * 100 = gewichteterNenner 1 1 1 * 40 := by
+  decide
+
+/-- Die Infrastrukturkosten gehen im Berechtigungssprengel nur zur Hälfte (50 Prozent), im Pflichtsprengel zur Gänze. -/
+theorem infrastruktur_berechtigung_halb :
+    infrastrukturAnteilProzent .berechtigung = 50 ∧ infrastrukturAnteilProzent .pflicht = 100 := by
+  decide
+
+/-- Die sonstigen Schulerhaltungskosten gehen in beiden Sprengelarten zur Gänze. -/
+theorem sonstige_kosten_zur_gaenze :
+    sonstigeAnteilProzent .berechtigung = 100 ∧ sonstigeAnteilProzent .pflicht = 100 := by
+  decide
+
+/-- Am 30. November ist die Vorschreibung rechtzeitig. Fällt der 30. November auf einen Werktag, ist der 1. Dezember `nein`;
+fällt er nicht auf einen Werktag, ist der 1. Dezember `offen`. -/
+theorem vorschreibung_grenze :
+    vorschreibungRechtzeitig 2027 true ⟨2027, 11, 30⟩ = .ja ∧ vorschreibungRechtzeitig 2027 true ⟨2027, 12, 1⟩ = .nein ∧
+      vorschreibungRechtzeitig 2027 false ⟨2027, 12, 1⟩ = .offen := by
+  decide
+
+/-- Die Abrechnungsfrist für das Jahr 2027: vier Monate nach dem 31. Dezember 2027 ist der 30. April 2028 (Monatsklemme). -/
+theorem abrechnungsEnde_beispiel_2027 :
+    abrechnungsEnde 2027 = ⟨2028, 4, 30⟩ ∧ abrechnungsEndeGraz 2027 = ⟨2028, 12, 31⟩ := by
+  decide
+
+/-- Ein Betrag von 1000 Cent teilt sich in zwei Teilbeträge von 500 Cent; 1001 Cent ergibt keine gleichen Teilbeträge. -/
+theorem teilbetraege_beispiel :
+    teilbetraege true 1000 = some (500, 500) ∧ teilbetraege true 1001 = none := by
+  decide
+
+/-- Mit einer Beschwerde gibt es keine Teilbeträge nach Abs 4 (dann ist der Betrag nicht vorgeschrieben, Abs 4 gilt nicht). -/
+theorem teilbetraege_mit_beschwerde (betrag : Nat) : teilbetraege false betrag = none := by
+  simp [teilbetraege]
+
+/-- Vor dem Beginn der Fassung ist der Zähler nicht beurteilt. -/
+theorem zaehler_vor_fassung :
+    gewichteterZaehlerAm ⟨2023, 10, 4⟩ 1 1 0 1 1 1 = none := by
+  decide
+
+end AustrianLawLean.StmkPflSchErhG.Beitraege
