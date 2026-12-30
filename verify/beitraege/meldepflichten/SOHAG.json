@@ -1,0 +1,1 @@
+{"modul": "AustrianLawLean/Meldepflichten/SOHAG.lean", "zeilen": [{"summe": "19784ac12a", "id": "sozialhilfeOoe", "satz": "sohag_meldung_aenderung", "im_satz": "⟨2026, 3, 17⟩ = nein", "im_text": "zwei Wochen"}], "saetze": {"sohag_meldung_aenderung": "AustrianLawLean.SOHAG.Rueckerstattung.anzeigeRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = nein"}}

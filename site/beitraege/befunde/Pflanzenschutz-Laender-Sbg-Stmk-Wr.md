@@ -1,0 +1,3 @@
+## Neu, noch nicht eingeordnet
+- **Wien: Mittel im Garten.** Auf Flächen, die weder Landwirtschaft noch Wald sind, sind nur Grundstoffe, Mittel mit geringem Risiko und biologische Mittel erlaubt, außer eine Ausnahme des § 6a Abs 3 trifft zu (§ 6a Abs 2). Ein Verstoß kann seit 14. Dezember 2024 bis zu 5.000 Euro Strafe kosten.
+- **Salzburg, Steiermark: Strafen und Alter.** In Salzburg sind Geldstrafen bis zu 10.000 Euro möglich, und Personen unter 14 dürfen keine Pflanzenschutzmittel verwenden. In der Steiermark kostet beruflicher Einsatz ohne Ausbildungsbescheinigung bis zu 3.500 Euro, im Wiederholungsfall bis zu 7.000 Euro.
