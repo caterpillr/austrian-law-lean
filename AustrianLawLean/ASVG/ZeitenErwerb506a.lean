@@ -94,13 +94,13 @@ def zeitArt (anhaltungErfasstW zeitenVorAnhaltung : Wertung) (anhaltungstag beit
   | .nein => .keine
   | .offen => .offen
 
-/-- § 506a Schlussteil Satz 2: Die auf die Beitragszeiten entfallenden Beiträge hat der Bund nachzuentrichten.
+/-- § 506a Schlussteil Satz 2: Die auf die Beitragszeiten entfallenden Beiträge hat der Bund nachzuentrichten. Über Ersatzzeiten und
+Zeiten, die nicht gelten, sagt der Satz nichts.
 
     @key p506a/s1/satz2 -/
 def bundZahltBeitraege : ZeitArt → Wertung
   | .beitragszeit => ja
-  | .ersatzzeit | .keine => nein
-  | .offen => .offen
+  | .ersatzzeit | .keine | .offen => .offen
 
 /-- § 506a Schlussteil Satz 4: 360. Teil der Jahressumme, wenn die Pflichtversicherung das ganze Jahr bestand, sonst geteilt durch die Tage
 der Pflichtversicherung in diesem Jahr; `none`: keine Tage.
@@ -171,12 +171,12 @@ inductive KvZweck where
   deriving DecidableEq, Repr
 
 /-- § 506b Abs 8: Zeiten in der Organisation zählen für den Beginn der Selbstversicherung in der Krankenversicherung (§ 16) und die Wartezeit
-(§ 124) wie Pflichtversicherungszeiten in Österreich.
+(§ 124) wie Pflichtversicherungszeiten in Österreich. Über andere Zwecke sagt der Satz nichts.
 
     @key p506b/abs8 -/
 def zaehltAlsKvPflichtzeit (inInternationalerOrganisation : Wertung) : KvZweck → Wertung
   | .beginnSelbstversicherung16 | .wartezeit124 => inInternationalerOrganisation
-  | .anderes => nein
+  | .anderes => offen
 
 /-! ## Sätze und Beispiele -/
 
@@ -186,7 +186,7 @@ theorem asvg_506a_zeitart :
     anhaltungErfasst nein offen = offen ∧
     zeitArt ja ja ⟨1955, 12, 31⟩ ⟨1956, 1, 1⟩ = .ersatzzeit ∧ zeitArt ja ja ⟨1956, 1, 1⟩ ⟨1956, 1, 1⟩ = .beitragszeit ∧
     zeitArt ja nein ⟨2020, 1, 1⟩ ⟨1956, 1, 1⟩ = .keine ∧ zeitArt offen ja ⟨2020, 1, 1⟩ ⟨1956, 1, 1⟩ = .offen ∧
-    bundZahltBeitraege .beitragszeit = ja ∧ bundZahltBeitraege .ersatzzeit = nein ∧ bundZahltBeitraege .keine = nein ∧
+    bundZahltBeitraege .beitragszeit = ja ∧ bundZahltBeitraege .ersatzzeit = offen ∧ bundZahltBeitraege .keine = offen ∧
     bundZahltBeitraege .offen = offen := by decide +kernel
 
 /-- § 506a: Tagesbeitragsgrundlage und maßgebliches Jahr. Bei ganzjähriger Versicherung wird durch 360 geteilt, nicht durch 365 Tage. -/
@@ -202,7 +202,7 @@ theorem asvg_506b_voraussetzungen :
     erwerbbareMonate 36 12 = 24 ∧ erwerbbareMonate 36 40 = 0 ∧
     ausgeschiedenFuerWeiterversicherung nein ja = ja ∧ ausgeschiedenFuerWeiterversicherung nein nein = nein ∧
     zaehltAlsKvPflichtzeit ja .beginnSelbstversicherung16 = ja ∧ zaehltAlsKvPflichtzeit ja .wartezeit124 = ja ∧
-    zaehltAlsKvPflichtzeit ja .anderes = nein ∧ zaehltAlsKvPflichtzeit offen .wartezeit124 = offen := by decide
+    zaehltAlsKvPflichtzeit ja .anderes = offen ∧ zaehltAlsKvPflichtzeit offen .wartezeit124 = offen := by decide
 
 /-- § 506b Abs 3: Deckel bei 30 mal Höchstbeitragsgrundlage: 7 410 Euro (2027) ergeben 1 689,48 Euro je Monat; darunter zählt der Bezug. -/
 theorem asvg_506b_deckel :

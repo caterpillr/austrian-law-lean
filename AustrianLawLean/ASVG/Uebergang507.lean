@@ -66,7 +66,6 @@ nicht selbst hochgerechnet. (3) Die Versicherungsmonate sind Eingabe.
 * @nicht-modelliert 10008147/p520: Meldepflichten der Empfänger früher festgestellter Leistungen: Verweis auf die §§ 40 und 43, dort geregelt.
 * @nicht-modelliert 10008147/p521: Beitragsgrundlage bei Weiterversicherung aus der Zeit vor 1956: Frage der Beiträge vor 1956, ohne heutigen Stichtag.
 * @nicht-modelliert 10008147/p522/abs1/s1: Wann der Versicherungsfall eingetreten ist, richtet sich nach den übrigen Bestimmungen; er ist Eingabe.
-* @nicht-modelliert 10008147/p522/abs2: Todesfallpensionen nach einem Rentner mit Anspruch aus der Zeit vor 1956; die Voraussetzung eines Anspruchs vor 1956 liegt sieben Jahrzehnte zurück, ein Fall heute ist nur denkbar, nicht modelliert.
 * @nicht-modelliert 10008147/p522/abs3: Liste der Bestimmungen des ASVG, die seit 1. Jänner 1957 auch für Leistungen nach altem Recht gelten; die einzelnen Bestimmungen stehen in ihren eigenen Modulen, die Liste ist nicht gerechnet.
 * @nicht-modelliert 10008147/p522/abs4: Abfertigung bei Wiederverheiratung nur, wenn sie nach 1955 erfolgt ist: betrifft nur Hinterbliebenenrenten aus der Zeit vor 1956.
 * @nicht-modelliert 10008147/p522/abs5: Waisenrente bei Versicherungsfall vor 1956 in der Unfallversicherung mit Antrag bis 30. Juni 1956: Waisen von damals wären heute über siebzig und damit außerhalb der Waisenrente, außer bei Erwerbsunfähigkeit; nicht gerechnet.
@@ -87,7 +86,7 @@ nicht selbst hochgerechnet. (3) Die Versicherungsmonate sind Eingabe.
 * @nicht-modelliert 10008147/p529: Überweisungs- und Erstattungsbeträge für Aufnahmen in ein öffentlich-rechtliches Dienstverhältnis vor April 1952 und Neubemessung von Sonderrenten nach dem Bundesgesetz von 1948: die Versorgungsfälle dieser Jahrgänge sind längst eingetreten; die Grundlagen von 1948 sind nicht im Korpus.
 * @nicht-modelliert 10008147/p529a: Zeiten beim ehemaligen Renteninstitut der Stadt Graz: nach Überleitungsvorschriften, die nicht im Korpus sind.
 * @nicht-modelliert 10008147/p531: Nachversicherung für Dienstverhältnisse bei reichsdeutschen Dienststellen und Rückzahlung von Überweisungsbeträgen; die betroffenen Beschäftigten hatten ihre Stichtage vor Jahrzehnten.
-* @nicht-modelliert 10008147/p532: Anrechenbarkeit für Männer der Jahrgänge 1890 und früher, Frauen 1895 und früher, sowie nach dem Stand von 1938: kein lebender Versicherter.
+* @nicht-modelliert 10008147/p532: Knüpft an die Anrechenbarkeit nach § 233 in früherer Fassung an; der geltende § 233 regelt nur sich deckende Versicherungsmonate. Abs 1 betrifft Männer der Jahrgänge 1890 und früher und Frauen bis 1895, Abs 3 den Stand von 1938; Abs 2 (Angestellte und Knappschaft) nennt keinen Jahrgang, setzt aber dieselbe Anrechenbarkeit voraus.
 * @nicht-modelliert 10008147/p533: Verweist für Ausmaß und Fälligkeit auf § 31 des 1. Sozialversicherungs-Neuregelungsgesetzes, das nicht im Korpus ist; betrifft auch die Nachentrichtung nach § 502 Abs 4 (`ASVG.NsVerfolgte500`).
 * @nicht-modelliert 10008147/p534: Fortgeltung der Verträge mit Ärzten bis zu den Verträgen nach diesem Gesetz: erledigt.
 * @nicht-modelliert 10008147/p537: Dienst- und Pensionsrecht der Bediensteten der Versicherungsträger von 1956.
@@ -141,16 +140,21 @@ inductive Versicherung where
   deriving DecidableEq, Repr
 
 /-- § 522 Abs 1: Die Leistungsbestimmungen des ASVG gelten in der Kranken- und Unfallversicherung bei Versicherungsfall, in der
-Pensionsversicherung bei Stichtag nach dem 31. Dezember 1955. `false` heißt nicht, dass keine Leistung gebührt, sondern dass die
-Übergangsbestimmungen zu prüfen sind.
+Pensionsversicherung bei Stichtag nach dem 31. Dezember 1955. `nein` heißt nicht, dass keine Leistung gebührt, sondern dass die
+Übergangsbestimmungen zu prüfen sind (§ 522 Abs 3 wendet einzelne Bestimmungen auch dann an).
+
+§ 522 Abs 2: Nicht für Todesfallpensionen, wenn beim Tod ein Anspruch auf eine Pension aus dem Versicherungsfall der geminderten
+Arbeitsfähigkeit oder des Alters (ohne Knappschaftssold und Knappschaftspension) aus der Zeit vor 1956 bestand oder ein solcher aus einem vor
+1956 eingeleiteten Verfahren nachträglich bis zum Tod anerkannt wurde (`todesfallNachAltanspruch`; für andere Pensionen `nein`).
 
     @key p522/abs1/satz1
     @key p522/abs1/lita
-    @key p522/abs1/litb -/
-def neuesLeistungsrecht (v : Versicherung) (versicherungsfall stichtag : Datum) : Bool :=
+    @key p522/abs1/litb
+    @key p522/abs2 -/
+def neuesLeistungsrecht (v : Versicherung) (versicherungsfall stichtag : Datum) (todesfallNachAltanspruch : Wertung) : Wertung :=
   match v with
-  | .krankenOderUnfall => (⟨1955, 12, 31⟩ : Datum).lt versicherungsfall
-  | .pension => (⟨1955, 12, 31⟩ : Datum).lt stichtag
+  | .krankenOderUnfall => ofBool ((⟨1955, 12, 31⟩ : Datum).lt versicherungsfall)
+  | .pension => und (ofBool ((⟨1955, 12, 31⟩ : Datum).lt stichtag)) (nicht todesfallNachAltanspruch)
 
 /-! ## §§ 522k und 522l: Witwenpension für alte Todesfälle -/
 
@@ -194,9 +198,12 @@ def erstrecktSich210 (einFallVor1956 : Bool) (letzterFall : Datum) : Bool := ein
 
 /-- § 522 Abs 1: Die Grenze liegt zwischen dem 31. Dezember 1955 und dem 1. Jänner 1956. -/
 theorem asvg_522_neues_recht :
-    neuesLeistungsrecht .pension ⟨1956, 1, 1⟩ ⟨1955, 12, 31⟩ = false ∧ neuesLeistungsrecht .pension ⟨1955, 12, 31⟩ ⟨1956, 1, 1⟩ = true ∧
-    neuesLeistungsrecht .krankenOderUnfall ⟨1956, 1, 1⟩ ⟨1955, 12, 31⟩ = true ∧
-    neuesLeistungsrecht .krankenOderUnfall ⟨1955, 12, 31⟩ ⟨1956, 1, 1⟩ = false := by decide +kernel
+    neuesLeistungsrecht .pension ⟨1956, 1, 1⟩ ⟨1955, 12, 31⟩ nein = nein ∧
+    neuesLeistungsrecht .pension ⟨1955, 12, 31⟩ ⟨1956, 1, 1⟩ nein = ja ∧
+    neuesLeistungsrecht .pension ⟨1955, 12, 31⟩ ⟨1956, 1, 1⟩ ja = nein ∧
+    neuesLeistungsrecht .pension ⟨1955, 12, 31⟩ ⟨1956, 1, 1⟩ offen = offen ∧
+    neuesLeistungsrecht .krankenOderUnfall ⟨1956, 1, 1⟩ ⟨1955, 12, 31⟩ ja = ja ∧
+    neuesLeistungsrecht .krankenOderUnfall ⟨1955, 12, 31⟩ ⟨1956, 1, 1⟩ nein = nein := by decide +kernel
 
 /-- § 522k und § 522l: Voraussetzungen und Grenzen. -/
 theorem asvg_522k_522l_voraussetzungen :

@@ -50,7 +50,7 @@ Nicht gelesen (nur genannt): VfGH B89/05 vom 11. März 2005 (Rechtssatz zu § 50
 
 **Art:** Höchstgericht
 **Wortlaut:** § 502 Abs 6 Satz 2 verlangt für die nach dem 12. März 1938 Geborenen nur, dass sie „als Verfolgte im Gebiet der Republik Österreich oder in einem anderen Land gelebt haben“.
-**Rechtsprechung:** OGH RS0106514 (1996, zur früheren Rechtslage): »Der bei den Bestimmungen der §§ 500 ff ASVG einerseits sowie des OFG andererseits im Vordergrund stehende, auf sozialversicherungsrechtliche Nachteile bezogene Wiedergutmachungsgedanke soll nur jenen Männern und Frauen zuteil werden, denen dieses nationalsozialistische Unrecht seinerzeit in Österreich«. VwGH 2011/08/0090 (`ECLI:AT:VWGH:2011:2011080090.X02`): für die mit dem 2. SRÄG 2009 neu erfassten Personen ist nicht mehr vorausgesetzt, dass das Unrecht im Gebiet der Republik Österreich zugefügt wurde; persönlich erlittene Verfolgung bleibt verlangt.
+**Rechtsprechung:** OGH RS0106514 (1996, zur früheren Rechtslage): »Der bei den Bestimmungen der §§ 500 ff ASVG einerseits sowie des OFG andererseits im Vordergrund stehende, auf sozialversicherungsrechtliche Nachteile bezogene Wiedergutmachungsgedanke soll nur jenen Männern und Frauen zuteil werden, denen dieses nationalsozialistische Unrecht seinerzeit in Österreich (und nicht in irgendeinem Drittland, aber auch dem außerhalb der Republik Österreich gelegenen ehemaligen Deutschen Reich und damit ebenfalls bezogen auf Österreich im Ausland) zugefügt worden und damit widerfahren ist.«. VwGH 2011/08/0090 (`ECLI:AT:VWGH:2011:2011080090.X02`): für die mit dem 2. SRÄG 2009 neu erfassten Personen ist nicht mehr vorausgesetzt, dass das Unrecht im Gebiet der Republik Österreich zugefügt wurde; persönlich erlittene Verfolgung bleibt verlangt.
 **Modell:** Für die nach dem 12. März 1938 Geborenen fragt das Modell nicht nach dem Ort.
 
 ### Spätauswanderung: 1949 oder 1955
@@ -63,6 +63,8 @@ Nicht gelesen (nur genannt): VfGH B89/05 vom 11. März 2005 (Rechtssatz zu § 50
 **Weitere Wortlautfragen**
 
 * § 502 Abs 6 Satz 3 („Eine solche Nachentrichtung“) wird auf die Fälle des Abs 6 bezogen, nicht auf alle Nachentrichtungen nach Abs 4 (Lesart).
+* § 502 Abs 5 (‚Abs. 4 gilt entsprechend‘): Die Vorversicherung samt dem Ersatz nach Abs 6 wird auch auf Abs 5 bezogen; Abs 6 selbst nennt nur die
+  Abs 1 und 4 (Lesart).
 * § 502 Abs 4 Satz 2 sagt nicht, welches Jahr für den Beitrag maßgeblich ist (Antrag, Bewilligung oder Zahlung); das Jahr ist Eingabe.
 * § 533 verweist für Ausmaß und Fälligkeit der nach 1955 nachentrichteten Beiträge auf § 31 des 1. Sozialversicherungs-Neuregelungsgesetzes, das nicht im Korpus ist (siehe `ASVG.Uebergang507`).
 
@@ -234,12 +236,12 @@ def auswanderungsErsatzzeit (begunstigteAuswanderung : Bool) (geburt tag : Datum
 
 /-! ## § 502 Abs 1a: nachgeholter Pflichtschulbesuch -/
 
-/-- § 502 Abs 1a Satz 1: Pflichtschulbesuch, der aus Gründen des § 500 erst nach dem Pflichtschulalter möglich war, wenn die Person nicht
+/-- § 502 Abs 1a Satz 1: Besuch einer österreichischen Pflichtschule, der aus Gründen des § 500 erst nach dem Pflichtschulalter möglich war, wenn die Person nicht
 ausgewandert ist.
 
     @key p502/abs1a/satz1 -/
-def pflichtschulzeit (wegen500 nachPflichtschulalter ausgewandert : Wertung) : Wertung :=
-  und wegen500 (und nachPflichtschulalter (nicht ausgewandert))
+def pflichtschulzeit (oesterreichischePflichtschule wegen500 nachPflichtschulalter ausgewandert : Wertung) : Wertung :=
+  und oesterreichischePflichtschule (und wegen500 (und nachPflichtschulalter (nicht ausgewandert)))
 
 /-- § 502 Abs 1a Z 1 bis 3: erst die letzte vorangegangene, dann die erste nachfolgende Zeit, sonst die Angestellten.
 
@@ -285,11 +287,12 @@ vollständiger Abstattung.
     @key p502/abs4/satz4 -/
 def steigerungsbetragGewaehrt (nochOffenCent : Nat) : Bool := nochOffenCent == 0
 
-/-- § 502 Abs 2 Satz 4: Wer Pflichtbeitragszeiten nach Abs 1 nachweist, muss nicht nachzahlen.
+/-- § 502 Abs 2 Satz 4: Wer Pflichtbeitragszeiten nach Abs 1 nachweist, muss nicht nachzahlen. Ohne solchen Nachweis folgt aus dem Satz nichts
+(Abs 2 bis 4 sind Rechte, keine Pflicht zur Nachzahlung wird hier begründet).
 
     @key p502/abs2/satz4
     @key p502/abs4/satz4 -/
-def nachzahlungspflicht (zeitenNachAbs1Nachgewiesen : Wertung) : Wertung := nicht zeitenNachAbs1Nachgewiesen
+def entfaelltNachzahlungspflicht (zeitenNachAbs1Nachgewiesen : Wertung) : Wertung := oder zeitenNachAbs1Nachgewiesen offen
 
 /-! ## § 502 Abs 4 und 5: Nachentrichtung für die Zeiten der Auswanderung -/
 
@@ -300,12 +303,15 @@ def nachentrichtungAbs4 (auswanderung : Datum) (ausGrund500 vorversichert : Wert
   und (ofBool (imZeitraum500 auswanderung)) (und (zumKreisAuswanderung500 ausGrund500 ja) vorversichert)
 
 /-- § 502 Abs 5: Aufenthalt in Österreich nach dem 9. Mai 1945, danach ausgewandert, früher aus Gründen ohne eigenen Einfluss nicht möglich,
-nicht später als am 15. Mai 1955.
+nicht später als am 15. Mai 1955. ‚Abs. 4 gilt entsprechend‘: mit Vorversicherung (`vorversicherung`); den Nachteil aus einem Grund des § 500
+verlangen § 500 und § 506 Abs 3.
 
-    @key p502/abs5 -/
-def nachentrichtungAbs5 (inOesterreichNach9Mai1945 frueherNichtMoeglich : Wertung) (auswanderung : Datum) : Wertung :=
-  und inOesterreichNach9Mai1945
-    (und frueherNichtMoeglich (ofBool ((⟨1945, 5, 9⟩ : Datum).lt auswanderung && auswanderung.le ⟨1955, 5, 15⟩)))
+    @key p502/abs5
+    @key p506/abs3/satz1 -/
+def nachentrichtungAbs5 (nachteilAusGrund500 vorversichert inOesterreichNach9Mai1945 frueherNichtMoeglich : Wertung)
+    (auswanderung : Datum) : Wertung :=
+  und nachteilAusGrund500 (und vorversichert (und inOesterreichNach9Mai1945
+    (und frueherNichtMoeglich (ofBool ((⟨1945, 5, 9⟩ : Datum).lt auswanderung && auswanderung.le ⟨1955, 5, 15⟩)))))
 
 /-- § 502 Abs 4 Satz 1: Nachentrichtet werden Zeiten der Auswanderung längstens bis 31. März 1959.
 
@@ -474,8 +480,9 @@ theorem asvg_502_auswanderungsersatzzeit :
 
 /-- § 502 Abs 1a: nachgeholte Pflichtschule. -/
 theorem asvg_502_abs1a :
-    pflichtschulzeit ja ja nein = ja ∧ pflichtschulzeit ja ja ja = nein ∧ pflichtschulzeit nein ja nein = nein ∧
-    pflichtschulzeit ja nein nein = nein ∧ pflichtschulzeit ja ja offen = offen ∧
+    pflichtschulzeit ja ja ja nein = ja ∧ pflichtschulzeit ja ja ja ja = nein ∧ pflichtschulzeit ja nein ja nein = nein ∧
+    pflichtschulzeit ja ja nein nein = nein ∧ pflichtschulzeit ja ja ja offen = offen ∧
+    pflichtschulzeit nein ja ja nein = nein ∧ pflichtschulzeit offen ja ja nein = offen ∧
     zweigPflichtschulzeit (some .arbeiter) (some .angestellte) = .arbeiter ∧
     zweigPflichtschulzeit none (some .knappschaft) = .knappschaft ∧ zweigPflichtschulzeit none none = .angestellte := by decide
 
@@ -487,15 +494,18 @@ theorem asvg_502_abs2_abs3 :
     nachzahlungAbs3Cent 1000 700 12 = 3600 ∧ nachzahlungAbs3Cent 700 1000 12 = 0 ∧
     teilzahlungenZuBewilligen ja = ja ∧ teilzahlungenZuBewilligen nein = offen ∧
     steigerungsbetragGewaehrt 0 = true ∧ steigerungsbetragGewaehrt 1 = false ∧
-    nachzahlungspflicht ja = nein ∧ nachzahlungspflicht nein = ja := by decide +kernel
+    entfaelltNachzahlungspflicht ja = ja ∧ entfaelltNachzahlungspflicht nein = offen ∧
+    entfaelltNachzahlungspflicht offen = offen := by decide +kernel
 
 /-- § 502 Abs 4 und 5: Auswanderung, Spätauswanderung, Endtage, Altersgrenze. -/
 theorem asvg_502_abs4_abs5 :
     nachentrichtungAbs4 ⟨1938, 6, 1⟩ ja ja = ja ∧ nachentrichtungAbs4 ⟨1945, 5, 10⟩ ja ja = nein ∧
     nachentrichtungAbs4 ⟨1938, 6, 1⟩ ja nein = nein ∧ nachentrichtungAbs4 ⟨1938, 6, 1⟩ offen ja = offen ∧
-    nachentrichtungAbs5 ja ja ⟨1955, 5, 15⟩ = ja ∧ nachentrichtungAbs5 ja ja ⟨1955, 5, 16⟩ = nein ∧
-    nachentrichtungAbs5 ja ja ⟨1945, 5, 10⟩ = ja ∧ nachentrichtungAbs5 ja ja ⟨1945, 5, 9⟩ = nein ∧
-    nachentrichtungAbs5 nein ja ⟨1950, 1, 1⟩ = nein ∧ nachentrichtungAbs5 ja offen ⟨1950, 1, 1⟩ = offen ∧
+    nachentrichtungAbs5 ja ja ja ja ⟨1955, 5, 15⟩ = ja ∧ nachentrichtungAbs5 ja ja ja ja ⟨1955, 5, 16⟩ = nein ∧
+    nachentrichtungAbs5 ja ja ja ja ⟨1945, 5, 10⟩ = ja ∧ nachentrichtungAbs5 ja ja ja ja ⟨1945, 5, 9⟩ = nein ∧
+    nachentrichtungAbs5 ja ja nein ja ⟨1950, 1, 1⟩ = nein ∧ nachentrichtungAbs5 ja ja ja offen ⟨1950, 1, 1⟩ = offen ∧
+    nachentrichtungAbs5 ja nein ja ja ⟨1950, 1, 1⟩ = nein ∧ nachentrichtungAbs5 ja offen ja ja ⟨1950, 1, 1⟩ = offen ∧
+    nachentrichtungAbs5 nein ja ja ja ⟨1950, 1, 1⟩ = nein ∧ nachentrichtungAbs5 offen ja ja ja ⟨1950, 1, 1⟩ = offen ∧
     nachentrichtungBis ⟨1959, 4, 1⟩ = ⟨1959, 3, 31⟩ ∧ nachentrichtungBis ⟨1959, 3, 31⟩ = ⟨1959, 3, 31⟩ ∧
     nachentrichtungBis ⟨1950, 1, 1⟩ = ⟨1950, 1, 1⟩ ∧ nachentrichtungBis ⟨1958, 6, 1⟩ = ⟨1958, 6, 1⟩ ∧
     monatNachentrichtbarAbs6 ⟨1930, 6, 1⟩ ⟨1945, 6, 1⟩ = true ∧ monatNachentrichtbarAbs6 ⟨1930, 6, 1⟩ ⟨1945, 5, 1⟩ = false := by
