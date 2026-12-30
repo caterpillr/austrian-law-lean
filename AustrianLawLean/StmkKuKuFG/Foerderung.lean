@@ -1,0 +1,183 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Steiermärkisches Kultur- und Kunstförderungsgesetz 2005 (KuKuFöG 2005): Entscheidungsfrist, Wertgrenzen und Gutachtenfrist
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, Landesrecht Steiermark, KuKuFöG 2005, Gesetzesnummer 20000802, Abruf vom 30. Dezember 2026 (Ganztext in
+`state/topics/kultur-archive-1/`). § 5 (`LST40035735`, in dieser Fassung seit 2026-02-27), § 6 (`LST40020679`, seit 2017-01-01). Stichtage: § 5 Abs 7 gilt im Modell erst ab 2026-02-27 (`gilt_ab_frist`, die Fassung seit dann); die Fassung ab 2017 ist nicht
+verglichen. § 6 gilt ab 2017-01-01 (`gilt_ab`). Davor sagt dieses Modul nichts (`nichtGeregelt`).
+
+Zitate (Wortlaut der Fassung oben):
+* § 5 Abs 7 Satz 1: „Die Entscheidung der Landesregierung über die Förderung hat schriftlich zu erfolgen und ist im Falle der
+  Ablehnung zu begründen.“ Satz 3: „Die Entscheidung ist der Förderungswerberin/dem Förderungswerber innerhalb von 14 Wochen ab
+  Einlangen des vollständigen und mängelfreien Antrags (Abs. 2) mitzuteilen.“ Satz 4: „Für den Fall, dass Einreichtermine
+  festgelegt werden, beginnt die Frist von 14 Wochen mit dem jeweiligen Einreichtermin, vorausgesetzt der Antrag ist vollständig
+  und mängelfrei (Abs. 2).“
+* § 6 Abs 1: „Das Kulturkuratorium (§ 9) ist über alle Ansuchen um finanzielle Förderung ab 1.000 Euro zu informieren. Es kann zu
+  Ansuchen bis 3.500 Euro ein Gutachten abgeben; in diesem Fall sind die Abs. 2 bis 4 sinngemäß anzuwenden.“
+* § 6 Abs 2: „Das Kulturkuratorium ist bei Ansuchen um finanzielle Förderung ab 3.500 Euro verpflichtet, 1. das gemäß § 5
+  mängelfreie und vollständige Ansuchen inhaltlich zu prüfen, 2. ein Gutachten zu beschließen, das auch einen Vorschlag für die
+  Mittelvergabe enthält (Entscheidungsempfehlung), und 3. das Ansuchen samt dem schriftlichen Gutachten an die Landesregierung
+  weiterzuleiten.“
+* § 6 Abs 3: „Diese haben ein Gutachten zu beschließen und spätestens binnen vier Wochen an das Kulturkuratorium zu übermitteln.“
+
+Zählweise (Annahme): Die Wochenfrist beginnt am Tag nach dem Einlangen und endet nach 98 Tagen (14 Wochen) bzw. 28 Tagen
+(vier Wochen) am gleichen Wochentag. Ob ein Samstag, Sonntag oder Feiertag das Ende auf den nächsten Werktag verschiebt,
+sagt der Text nicht; das Modell gibt den rechnerischen Tag und verschiebt nicht. Eine Verschiebung wäre eine offene Lesart.
+
+## Befunde
+
+* Ein Antrag, der am 2. März 2026 vollständig einlangt und keinen Einreichtermin hat, muss bis zum 8. Juni 2026 mitgeteilt
+  sein (Beispiel `beispielVollstaendig`). Eine Mitteilung bis drei Tage nach dem Ende ist `offen`, weil ein Samstag, Sonntag
+  oder Feiertag das Ende auf den nächsten Werktag verschieben kann (Lesart; Feiertage sind nicht gerechnet).
+* Ist ein Einreichtermin festgelegt, zählt die Frist von diesem Tag an, nicht vom Einlangen (Beispiel `beispielEinreichtermin`).
+  Langt der vollständige Antrag erst nach dem Termin ein, ist der Beginn der Frist offen (Beispiel `beispielSpaet`).
+* Der Text nennt keine Rechtsfolge für eine Mitteilung nach dem Fristende. `mitteilungInFrist` antwortet deshalb nur, ob
+  die Mitteilung innerhalb der Frist liegt: `nein` heißt „nicht rechtzeitig“, nicht „unzulässig“ oder „gilt als genehmigt“.
+* Bei Beträgen unter 1.000 Euro sagt § 6 nichts zur Information; das Ergebnis ist `nichtGeregelt`, nicht „keine Information“
+  (kein Umkehrschluss). Die Befugnis, ein Gutachten abzugeben, bleibt unberührt.
+* Bei genau 3.500 Euro gilt „ab 3.500 Euro“ (Abs 2): die Pflicht besteht. Das „kann“ in Abs 1 ist eine Befugnis und widerspricht
+  ihr nicht (Beispiel `beispielGrenze`).
+
+## Nicht modelliert
+
+* § 5 Abs 1 bis 6 (Online-Antrag, Inhalt des Ansuchens, Höchstmaß der Förderung, Eigenleistung, Verwendungsnachweis, Bedingungen und
+  Auflagen): Eingaben einer Einzelprüfung, keine Frist.
+* § 6 Abs 4 (negatives Gutachten erst nach Gelegenheit zur Stellungnahme): eine Verfahrensvoraussetzung ohne Zahl oder Frist.
+  Die Gegenseite (§ 6 Abs 2 Z 1 bis 3, Vorlage an die Landesregierung) ist Verfahrenspflicht des Kuratoriums.
+* § 7 (Kunst im öffentlichen Raum, Konzept), § 9 bis § 12 (Zusammensetzung, Funktionsperiode drei Jahre nach § 9 Abs 3, Geschäftsordnung,
+  Fachexpertinnen): Organisation.
+* § 13 (Joanneumsfonds) und § 14 (Kulturbericht, bis Ende September des Folgejahres): Berichtspflichten des Landes ohne Rechtsfolge
+  für Förderwerber.
+* § 14a bis § 16a (Verweise, Inkrafttreten, Novellen): nur das Inkrafttreten 2005-12-01 steht im Kopf; andere Daten sind nicht gerechnet.
+
+## Rechtsprechung
+
+Abfrage nach dem Titel des Gesetzes in den Rechtssätzen von Justiz, VwGH, VfGH und LVwG Steiermark: keine Treffer (30. Dezember 2026).
+Die Abfrage nach § 5 Abs 7 und § 6 Abs 1 ist beantragt (`state/work/kultur-archive-1-rest/RIS-WANT.md`).
+
+## Geltungsbeginn
+
+Stichtag vor 2017-01-01: `nichtGeregelt` (die Fassungen 2013 bis 2016 sind nicht verglichen). Die Anmerkung „LGBl. Nr. 19/2026“ beim
+Absatz 7 ist in der Gesamtfassung gedruckt; nach § 16a Abs 5 hat diese Novelle § 5 Abs 5 Z 3 geändert, nicht Absatz 7. Ob der
+Wortlaut von Absatz 7 dadurch berührt wurde, ist nicht gesichert und wird mit dem RIS-Vergleich geprüft.
+-/
+
+-- Modultabelle: § 5 Abs 7 (Entscheidungsfrist 14 Wochen), § 6 Abs 1 bis 3 (Wertgrenzen 1.000 und 3.500 Euro, Gutachtenfrist vier Wochen) | `beispielVollstaendig`, `beispielGrenze`
+
+namespace AustrianLawLean.StmkKuKuFG
+
+open AustrianLawLean.Grundlagen
+
+/-- Erster Tag der geprüften Fassung von § 6 (Stichtag). -/
+def gilt_ab : Datum := ⟨2017, 1, 1⟩
+
+/-- Erster Tag der geprüften Fassung von § 5 Abs 7 (LST40035735). Die Fassung 2017 bis 2026 ist nicht verglichen. -/
+def gilt_ab_frist : Datum := ⟨2026, 2, 27⟩
+
+/-- Antrag mit den Tatsachen, die § 5 Abs 7 liest. Pflichtfelder, keine Voreinstellungen. -/
+structure Antrag where
+  /-- Einlangen des vollständigen und mängelfreien Antrags (§ 5 Abs 7 Satz 2 mit Abs 2). -/
+  vollstaendigAm : Datum
+  /-- Festgelegter Einreichtermin (§ 5 Abs 7 Satz 3); `none`, wenn der Antrag an keinen Termin gebunden ist.
+      @nicht-modelliert 20000802/p5/abs1: Online-Antrag als Einreichform; keine Frist.
+      @nicht-modelliert 20000802/p5/abs2: Inhalt des Ansuchens (Beschreibung, Finanzierungsplan); Eingabe der Einzelprüfung.
+      @nicht-modelliert 20000802/p5/abs3: Höchstmaß und Eigenleistung; Maßstab ohne Frist.
+      @nicht-modelliert 20000802/p5/abs4: Gewähr der fachlichen Voraussetzungen; Eingabe der Einzelprüfung.
+      @nicht-modelliert 20000802/p5/abs5: Bindung an Widmung, Verwendungsnachweis, Kontrolle und Rückerstattung; Auflagen ohne Frist.
+      @nicht-modelliert 20000802/p5/abs6: Bedingungen und Auflagen; Ermessen. -/
+  einreichtermin : Option Datum
+
+/-- Ergebnis der Entscheidungsfrist nach § 5 Abs 7. -/
+inductive Entscheidungsfrist where
+  /-- Die Mitteilung ist spätestens an diesem Tag fällig (rechnerisch, ohne Verschiebung). -/
+  | endetAm (tag : Datum)
+  /-- Der Einreichtermin liegt nach dem vollständigen Antrag: der Beginn der Frist ist offen. -/
+  | offen
+  /-- Vor dem Stichtag: nicht verglichen. -/
+  | nichtGeregelt
+  deriving DecidableEq, Repr
+
+/-- § 5 Abs 7: Die Entscheidung ist innerhalb von 14 Wochen mitzuteilen. Beginn: Einlangen des vollständigen Antrags, bei
+    festgelegtem Einreichtermin dieser Tag (Abs 7 Satz 3). Dauer: 14 Wochen, also 98 Tage (Zählweise im Kopf).
+    @key 20000802/p5/abs7 -/
+def entscheidungsfrist (a : Antrag) (stichtag : Datum) : Entscheidungsfrist :=
+  if Datum.lt stichtag gilt_ab_frist then .nichtGeregelt
+  else match a.einreichtermin with
+    | none => .endetAm (Datum.plusTage a.vollstaendigAm 98)
+    | some t => if Datum.le a.vollstaendigAm t then .endetAm (Datum.plusTage t 98) else .offen
+
+/-- Ob eine Mitteilung am Tag `mitteilung` innerhalb der Frist liegt. `nein` heißt nur „nicht rechtzeitig“: der Text nennt keine
+    Rechtsfolge (kein „gilt als genehmigt“, kein Ausschluss). -/
+def mitteilungInFrist (a : Antrag) (mitteilung stichtag : Datum) : Wertung.Wertung :=
+  match entscheidungsfrist a stichtag with
+  | .endetAm t =>
+    if Datum.le mitteilung t then .ja
+    else if Datum.le mitteilung (Datum.plusTage t 3) then .offen
+    else .nein
+  | .offen => .offen
+  | .nichtGeregelt => .offen
+
+/-- Lage nach § 6 Abs 1 bis 3 bei einem Förderansuchen mit dem Betrag in Cent (1 Euro = 100 Cent). -/
+inductive Kuratoriumslage where
+  /-- Unter 1.000 Euro: der Text sagt nichts. Kein Umkehrschluss zu „keine Information“. -/
+  | nichtGeregelt
+  /-- Von 1.000 Euro bis unter 3.500 Euro: Information (Abs 1); ein Gutachten kann abgegeben werden. -/
+  | informiert
+  /-- Ab 3.500 Euro: das Gutachten mit Entscheidungsempfehlung ist Pflicht (Abs 2), auch bei genau 3.500 Euro. -/
+  | pflicht
+  deriving DecidableEq, Repr
+
+/-- § 6 Abs 1 und 2: Schwellen in Cent (100.000 Cent = 1.000 Euro; 350.000 Cent = 3.500 Euro).
+    @key 20000802/p6/abs1
+    @key 20000802/p6/abs2
+    @nicht-modelliert 20000802/p6/abs4: Negatives Gutachten erst nach Gelegenheit zur Stellungnahme; Verfahrensregel ohne Zahl. -/
+def kuratoriumslage (betragCent : Nat) (stichtag : Datum) : Kuratoriumslage :=
+  if Datum.lt stichtag gilt_ab then .nichtGeregelt
+  else if betragCent < 100000 then .nichtGeregelt
+  else if betragCent < 350000 then .informiert
+  else .pflicht
+
+/-- § 6 Abs 3 Satz 2: Die Fachexpertinnen und Fachexperten übermitteln ihr Gutachten spätestens binnen vier Wochen. Zählweise (Annahme):
+    der Tag der Übertragung zählt nicht mit.
+    @key 20000802/p6/abs3/satz2
+    @nicht-modelliert 20000802/p6/abs3/satz1: Vorbegutachtung mehrjähriger Ansuchen durch Übertragung an die Fachexpertinnen und Fachexperten; Verfahren ohne Frist. -/
+def expertenFrist (uebertragenAm : Datum) : Datum := Datum.plusTage uebertragenAm 28
+
+/-! ## Beispiele und Sätze -/
+
+/-- Antrag vom 2. März 2026 ohne Einreichtermin. -/
+def beispielVollstaendig : Antrag := { vollstaendigAm := ⟨2026, 3, 2⟩, einreichtermin := none }
+
+/-- Einreichtermin 15. April 2026, vollständig am 1. April 2026 (der Beginn ist der Termin). -/
+def beispielEinreichtermin : Antrag := { vollstaendigAm := ⟨2026, 4, 1⟩, einreichtermin := some ⟨2026, 4, 15⟩ }
+
+/-- Einreichtermin 15. April 2026, vollständig erst am 20. April 2026. -/
+def beispielSpaet : Antrag := { vollstaendigAm := ⟨2026, 4, 20⟩, einreichtermin := some ⟨2026, 4, 15⟩ }
+
+/-- Grenzfall: Förderansuchen über genau 3.500 Euro (350.000 Cent). -/
+def beispielGrenze : Nat := 350000
+
+example : entscheidungsfrist beispielVollstaendig ⟨2026, 12, 30⟩ = .endetAm ⟨2026, 6, 8⟩ := by decide +kernel
+example : entscheidungsfrist beispielEinreichtermin ⟨2026, 12, 30⟩ = .endetAm ⟨2026, 7, 22⟩ := by decide +kernel
+example : entscheidungsfrist beispielSpaet ⟨2026, 12, 30⟩ = .offen := by decide +kernel
+example : entscheidungsfrist beispielVollstaendig ⟨2016, 12, 31⟩ = .nichtGeregelt := by decide +kernel
+example : mitteilungInFrist beispielVollstaendig ⟨2026, 6, 8⟩ ⟨2026, 12, 30⟩ = .ja := by decide +kernel
+example : mitteilungInFrist beispielVollstaendig ⟨2026, 6, 9⟩ ⟨2026, 12, 30⟩ = .offen := by decide +kernel
+example : mitteilungInFrist beispielVollstaendig ⟨2026, 6, 15⟩ ⟨2026, 12, 30⟩ = .nein := by decide +kernel
+example : mitteilungInFrist beispielSpaet ⟨2026, 6, 9⟩ ⟨2026, 12, 30⟩ = .offen := by decide +kernel
+example : entscheidungsfrist beispielVollstaendig ⟨2026, 12, 30⟩ = .endetAm ⟨2026, 6, 8⟩ := by decide +kernel
+example : entscheidungsfrist beispielVollstaendig ⟨2026, 2, 26⟩ = .nichtGeregelt := by decide +kernel
+
+example : kuratoriumslage 99999 ⟨2026, 12, 30⟩ = .nichtGeregelt := by decide +kernel
+example : kuratoriumslage 100000 ⟨2026, 12, 30⟩ = .informiert := by decide +kernel
+example : kuratoriumslage 349999 ⟨2026, 12, 30⟩ = .informiert := by decide +kernel
+example : kuratoriumslage beispielGrenze ⟨2026, 12, 30⟩ = .pflicht := by decide +kernel
+example : kuratoriumslage 350001 ⟨2026, 12, 30⟩ = .pflicht := by decide +kernel
+
+example : expertenFrist ⟨2026, 5, 4⟩ = ⟨2026, 6, 1⟩ := by decide +kernel
+
+end AustrianLawLean.StmkKuKuFG
