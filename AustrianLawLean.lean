@@ -1565,6 +1565,8 @@ import AustrianLawLean.EMRK.Wahlen
 import AustrianLawLean.EMRK.Zwangsarbeit
 import AustrianLawLean.EnAbgVergG.Verguetung
 import AustrianLawLean.Energieabgaben.Gemeinsam
+import AustrianLawLean.EnergiearmutsG.Indikatoren
+import AustrianLawLean.EnergiearmutsG.Schutz
 import AustrianLawLean.EO.Abbruch277b
 import AustrianLawLean.EO.Anfechtungsbefugnis443
 import AustrianLawLean.EO.Anfechtungsfolgen447
@@ -2407,6 +2409,7 @@ import AustrianLawLean.Fragen.Eisenbahn
 import AustrianLawLean.Fragen.EisenbahnkreuzungAllgemein
 import AustrianLawLean.Fragen.ElternKindPass
 import AustrianLawLean.Fragen.Energieabgaben
+import AustrianLawLean.Fragen.EnergiearmutKwk
 import AustrianLawLean.Fragen.Energieausweis
 import AustrianLawLean.Fragen.Energiegemeinschaften
 import AustrianLawLean.Fragen.Entschaedigungen
@@ -4439,6 +4442,8 @@ import AustrianLawLean.KtnWBFG.Sanierung
 import AustrianLawLean.KtnWBFG.Vergabe
 import AustrianLawLean.KtnWBHG.Beihilfe
 import AustrianLawLean.KTZG.Strafen
+import AustrianLawLean.KWKG.Effizienz
+import AustrianLawLean.KWKG.Foerderung
 import AustrianLawLean.LAG.Abfertigung
 import AustrianLawLean.LAG.Arbeitszeit
 import AustrianLawLean.LAG.Dienstwohnung
