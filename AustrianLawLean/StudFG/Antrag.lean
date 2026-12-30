@@ -19,6 +19,8 @@ Studienbeihilfen-Valorisierungsverordnung 2026 (BGBl. II Nr. 221/2026): Zuverdie
 * @nicht-modelliert 10009824/p15/abs1: Berücksichtigung von Vorstudien bei der Anspruchsdauer.
 * @nicht-modelliert 10009824/p15/abs5: Verlängerung der Fristen durch Dienst, Krankheit, Schwangerschaft oder Kind.
 * @nicht-modelliert 10009824/p39/abs1: Antragsprinzip und Fortwirkung des Antrags.
+* @nicht-modelliert 10009824/p39/abs2/satz4: Anträge vor Fristbeginn gelten ab dem ersten Tag der Frist.
+* @nicht-modelliert 10009824/p39/abs2/satz5: Rechtzeitigkeit durch nachweisliche Aufgabe am letzten Tag.
 * @nicht-modelliert 10009824/p39/abs3: Zuständige Stelle.
 * @nicht-modelliert 10009824/p39/abs4: Formblätter.
 * @nicht-modelliert 10009824/p39/abs5: Angaben und elektronisches Verfahren.
@@ -54,12 +56,16 @@ inductive Wirkung where
 def wirkung (rechtzeitig : Bool) : Wirkung := if rechtzeitig then .abSemesterbeginn else .abAntragsmonat
 
 /-- § 15 Abs 2: Studienbeihilfe für ein Master- oder kombiniertes Studium trotz Bachelor: spätestens 30 Monate danach aufgenommen und Studienzeit um höchstens drei Semester überschritten.
-    @key p15/abs2/satz1 -/
+    * @key p15/abs2/satz1
+    * @key p15/abs2/z1
+    * @key p15/abs2/z2 -/
 def masterTrotzBachelor (monateSeitAbschluss semesterUeberschritten : Nat) : Bool :=
   decide (monateSeitAbschluss ≤ 30) && decide (semesterUeberschritten ≤ 3)
 
 /-- § 15 Abs 3: Doktorat trotz Abschluss: spätestens 24 Monate danach; `drei` und `zwei` sind die Überschreitungen in Semestern (Diplomabschnitte oder Bachelor, danach Master).
-    @key p15/abs3/satz1 -/
+    * @key p15/abs3/satz1
+    * @key p15/abs3/z1
+    * @key p15/abs3/z2 -/
 def doktoratTrotzAbschluss (monateSeitAbschluss ueberDiplomOderBachelor ueberMaster : Nat) : Bool :=
   decide (monateSeitAbschluss ≤ 24) && decide (ueberDiplomOderBachelor ≤ 3) && decide (ueberMaster ≤ 2)
 
