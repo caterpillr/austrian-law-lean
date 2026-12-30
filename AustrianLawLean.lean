@@ -1205,6 +1205,7 @@ import AustrianLawLean.BgldFLG.Verfahren
 import AustrianLawLean.BgldFLG.Wirkungen
 import AustrianLawLean.BgldFwG.Kosten
 import AustrianLawLean.BgldFwG.Mitglieder
+import AustrianLawLean.BgldGemVerbG.Organe
 import AustrianLawLean.BgldGlBG.Entschaedigung
 import AustrianLawLean.BgldGO.Aufsicht
 import AustrianLawLean.BgldGO.Gemeinderat
@@ -2576,6 +2577,7 @@ import AustrianLawLean.Fragen.GemeindeHaushaltsfuehrung
 import AustrianLawLean.Fragen.Gemeindeorgane
 import AustrianLawLean.Fragen.Gemeinderat
 import AustrianLawLean.Fragen.GemeindeSitzung
+import AustrianLawLean.Fragen.Gemeindeverbaende
 import AustrianLawLean.Fragen.GemeindeVertragsbedienstete
 import AustrianLawLean.Fragen.GemeindeVolksrechte
 import AustrianLawLean.Fragen.Gemeindevorstand
@@ -5044,6 +5046,7 @@ import AustrianLawLean.OoeFwG.Dienstpflicht
 import AustrianLawLean.OoeFwG.Funktionen
 import AustrianLawLean.OoeFwG.Mitglieder
 import AustrianLawLean.OoeFwG.Pflichten
+import AustrianLawLean.OoeGemVerbG.Organe
 import AustrianLawLean.OoeGO.Aufsicht
 import AustrianLawLean.OoeGO.Gemeindegebiet
 import AustrianLawLean.OoeGO.Gemeinderat

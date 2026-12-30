@@ -1981,6 +1981,7 @@ FRAGEN_GRUPPE = {
     "EnergiearmutKwk": 3,  # AustrianLawLean/Fragen/EnergiearmutKwk.lean (Energiearmuts-Definitions-Gesetz, KWK-Gesetz)
     "DPMG": 5,  # AustrianLawLean/Fragen/DPMG.lean (Digitale Plattformen-Meldepflichtgesetz)
     "ArbeitBesondereBerufeAusbau": 2,  # AustrianLawLean/Fragen/ArbeitBesondereBerufeAusbau.lean (KA-AZG, BäckAG)
+    "Gemeindeverbaende": 4,  # AustrianLawLean/Fragen/Gemeindeverbaende.lean (Gemeindeverbände Oö. und Bgld.: Fristen, Vertretung)
     "TiereFutter": 6,  # AustrianLawLean/Fragen/TiereFutter.lean (Futtermittel und Tiermaterialien: Strafen)
     "BerufsanerkennungKrntOoe": 7,  # AustrianLawLean/Fragen/BerufsanerkennungKrntOoe.lean (Berufsanerkennung Kärnten und Oberösterreich: Fristen)
     "SozialbetreuungsberufeTirol": 2,  # AustrianLawLean/Fragen/SozialbetreuungsberufeTirol.lean (Tiroler Sozialbetreuungsberufe)
