@@ -4258,6 +4258,7 @@ import AustrianLawLean.KFG.Beladung
 import AustrianLawLean.KFG.Beleuchtung
 import AustrianLawLean.KFG.Blaulicht
 import AustrianLawLean.KFG.Bremsen
+import AustrianLawLean.KFG.DiagrammAutoimport
 import AustrianLawLean.KFG.Einzelgenehmigung
 import AustrianLawLean.KFG.Fahrlehrer
 import AustrianLawLean.KFG.Fahrschulbetrieb

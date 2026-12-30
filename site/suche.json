@@ -1,6 +1,7 @@
 {
  "hinweis": "Zusätzliche Wörter für die Suche der Webseite, je Seite (Pfad). Hierher gehören Wörter, die Leute tippen, die aber weder im Titel noch im Menünamen stehen. Gelesen von suche_stichworte in site/build.py.",
  "stichworte": {
+  "diagramme/autoimport.html": "Auto Import Ausland NoVA Kennzeichen Zulassung Übersiedlung Eigenimport Gebrauchtwagen",
   "diagramme/grunderwerbsteuer.html": "Grunderwerbsteuer Erbschaft Schenkung Hauskauf Wohnung geerbt Grundbuch",
   "diagramme/steuererklaerung.html": "Steuererklärung Arbeitnehmerveranlagung Antragsveranlagung Jahresausgleich Pflichtveranlagung Frist FinanzOnline",
   "diagramme/steuern.html": "steuern steuer erklärung finanzamt grunderwerbsteuer immobilienertragsteuer nova orf",

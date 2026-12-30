@@ -10,6 +10,7 @@ Ein Haus verkauft oder geerbt, ein Auto aus dem Ausland, die Steuererklärung od
   <a class="entry-card" href="diagramme/immobilienertragsteuer.html"><b>Haus oder Wohnung verkauft</b><span>Fällt Immobilienertragsteuer an, wie viel, und wer zahlt? §§ 30 bis 30c EStG.</span></a>
   <a class="entry-card" href="diagramme/steuererklaerung.html"><b>Steuererklärung oder Antrag</b><span>Muss ich abgeben, oder lohnt sich die Arbeitnehmerveranlagung? §§ 39 bis 42 EStG.</span></a>
   <a class="entry-card" href="diagramme/grunderwerbsteuer.html"><b>Haus geerbt, geschenkt oder gekauft</b><span>Wie viel Grunderwerbsteuer, und wer meldet? §§ 3, 7 GrEStG.</span></a>
+  <a class="entry-card" href="diagramme/autoimport.html"><b>Auto aus dem Ausland</b><span>Was muss ich tun, und fällt NoVA oder Umsatzsteuer an? KFG, NoVAG.</span></a>
   <a class="entry-card" href="diagramme/finanzamt.html"><b>Bescheid vom Finanzamt</b><span>Beschwerde, Vorlageantrag, und muss ich trotzdem zahlen?</span></a>
   <a class="entry-card" href="diagramme/selbstanzeige.html"><b>Selbstanzeige beim Finanzamt</b><span>Befreit sie von der Strafe? Finanzstrafgesetz.</span></a>
   <a class="entry-card" href="diagramme/kleinunternehmer.html"><b>Kleinunternehmer</b><span>Muss ich Umsatzsteuer verrechnen?</span></a>
