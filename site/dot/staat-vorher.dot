@@ -1,0 +1,28 @@
+digraph "Bild 5: Noch nicht erworben" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 5: Noch nicht erworben"; labelloc=t; fontname="Helvetica";
+  "plan" [label="Braucht es für die andere\nStaatsangehörigkeit einen\nAntrag, eine Erklärung oder\nIhre Zustimmung?", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.ohne_willenserklaerung_kein_verlust", tooltip="Braucht es für die andere Staatsangehörigkeit einen Antrag, eine Erklärung oder Ihre Zustimmung?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205578/NOR40205578.html", fillcolor="#dbe9f7"];
+  "hat" [label="Haben Sie schon den\nBescheid, der die\nBeibehaltung für diesen\nStaat bewilligt?", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.beibehaltung_schuetzt", tooltip="Haben Sie schon den Bescheid, der die Beibehaltung für diesen Staat bewilligt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205579/NOR40205579.html", fillcolor="#f2f2f2"];
+  "ein" [label="Haben Sie beim anderen\nStaat schon etwas\neingereicht oder\nunterschrieben?", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.bewilligungWirkt", tooltip="Haben Sie beim anderen Staat schon etwas eingereicht oder unterschrieben?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205579/NOR40205579.html", fillcolor="#f2f2f2"];
+  "grund" [label="Trifft etwas zu:\nInteresse der Republik,\nKind (Kindeswohl), oder\ndurch Abstammung\nÖsterreicher mit\nwichtigem Grund im\nPrivat- und Familienleben?", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.beibehaltungGrund", tooltip="Trifft etwas zu: Interesse der Republik, Kind (Kindeswohl), oder durch Abstammung Österreicher mit wichtigem Grund im Privat- und Familienleben?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205579/NOR40205579.html", fillcolor="#f2f2f2"];
+  "bew" [label="Erst danach erwerben, und\nzwar binnen 2 Jahren ab\ndem Bescheid. Sonst wirkt\ner nicht.", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.bewilligungWirkt", tooltip="Erst danach erwerben, und zwar binnen 2 Jahren ab dem Bescheid. Sonst wirkt er nicht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205579/NOR40205579.html", fillcolor="#d0d0d0", peripheries=2];
+  "dringend" [label="Offen und dringend: Kommt\nder Erwerb vor dem\nBescheid, ist die\nStaatsbürgerschaft weg.\nSofort zur Behörde;\nVerfahren beim anderen\nStaat möglichst anhalten.", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.beibehaltungGrund", tooltip="Offen und dringend: Kommt der Erwerb vor dem Bescheid, ist die Staatsbürgerschaft weg. Sofort zur Behörde; Verfahren beim anderen Staat möglichst anhalten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205579/NOR40205579.html", fillcolor="#d0d0d0", peripheries=2];
+  "antrag" [label="Beibehaltung schriftlich\nbeantragen und den\nBescheid abwarten, bevor\nSie beim anderen Staat\netwas tun. Ob der Grund\nreicht, prüft die\nBehörde. Kinder:\nVertreter unterschreibt,\nab 14 mit Ihrer\nZustimmung.", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.beibehaltungGrund", tooltip="Beibehaltung schriftlich beantragen und den Bescheid abwarten, bevor Sie beim anderen Staat etwas tun. Ob der Grund reicht, prüft die Behörde. Kinder: Vertreter unterschreibt, ab 14 mit Ihrer Zustimmung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205579/NOR40205579.html", fillcolor="#d0d0d0", peripheries=2];
+  "kgrund" [label="Offen: Ohne Grund keine\nBeibehaltung. Lassen Sie\nsich beraten, bevor Sie\nerwerben; die Behörde\nprüft auch die Folgen\nnach EU-Recht.", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.beibehaltungGrund", tooltip="Offen: Ohne Grund keine Beibehaltung. Lassen Sie sich beraten, bevor Sie erwerben; die Behörde prüft auch die Folgen nach EU-Recht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205579/NOR40205579.html", fillcolor="#d0d0d0", peripheries=2];
+  "voroffen" [label="Offen: Unterschreiben Sie\nbeim anderen Staat\nnichts, bevor die Behörde\ngeantwortet hat. Sie\nbestätigt auf Antrag\nauch, ob Sie ausscheiden\n(§ 30).", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.beibehaltungGrund", tooltip="Offen: Unterschreiben Sie beim anderen Staat nichts, bevor die Behörde geantwortet hat. Sie bestätigt auf Antrag auch, ob Sie ausscheiden (§ 30).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205580/NOR40205580.html", fillcolor="#d0d0d0", peripheries=2];
+  "ohne" [label="Ohne Antrag, Erklärung\noder Zustimmung nicht\nnach § 27 verloren.\nUnterschreiben Sie dafür\nnichts, bevor das geklärt\nist.", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.ohne_willenserklaerung_kein_verlust", tooltip="Ohne Antrag, Erklärung oder Zustimmung nicht nach § 27 verloren. Unterschreiben Sie dafür nichts, bevor das geklärt ist.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205578/NOR40205578.html", fillcolor="#d0d0d0", peripheries=2];
+  "plan" -> "hat" [label="ja"];
+  "hat" -> "bew" [label="ja"];
+  "hat" -> "ein" [label="nein"];
+  "ein" -> "dringend" [label="ja"];
+  "ein" -> "grund" [label="nein"];
+  "grund" -> "antrag" [label="ja"];
+  "grund" -> "kgrund" [label="nein"];
+  "grund" -> "voroffen" [label="unklar"];
+  "ein" -> "dringend" [label="unklar"];
+  "hat" -> "voroffen" [label="unklar"];
+  "plan" -> "ohne" [label="nein"];
+  "plan" -> "voroffen" [label="unklar"];
+}

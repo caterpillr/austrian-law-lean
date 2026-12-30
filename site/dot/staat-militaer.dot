@@ -1,0 +1,22 @@
+digraph "Bild 6: Militärdienst für einen anderen Staat" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 6: Militärdienst für einen anderen Staat"; labelloc=t; fontname="Helvetica";
+  "heer" [label="Sind Sie in den Militärdienst\neines anderen Staates\neingetreten, oder wollen Sie das?", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.entziehungMilitaerdienst", tooltip="Sind Sie in den Militärdienst eines anderen Staates eingetreten, oder wollen Sie das?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40128738/NOR40128738.html", fillcolor="#dbe9f7"];
+  "frei" [label="Freiwillig (nicht bloß, weil Sie\ndazu verpflichtet waren)?", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.entziehungMilitaerdienst", tooltip="Freiwillig (nicht bloß, weil Sie dazu verpflichtet waren)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40128738/NOR40128738.html", fillcolor="#f2f2f2"];
+  "voll3" [label="Sind Sie dabei voll\nhandlungsfähig?", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.entziehungMilitaerdienst", tooltip="Sind Sie dabei voll handlungsfähig?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40128738/NOR40128738.html", fillcolor="#f2f2f2"];
+  "entzug" [label="Die Staatsbürgerschaft ist zu\nentziehen (durch Bescheid). Sofort\nberaten lassen.", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.entziehungMilitaerdienst", tooltip="Die Staatsbürgerschaft ist zu entziehen (durch Bescheid). Sofort beraten lassen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40128738/NOR40128738.html", fillcolor="#d0d0d0", peripheries=2];
+  "entzofen" [label="Offen: Lassen Sie das sofort\nprüfen, am besten bevor Sie\neintreten.", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.entziehungMilitaerdienst", tooltip="Offen: Lassen Sie das sofort prüfen, am besten bevor Sie eintreten.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40128738/NOR40128738.html", fillcolor="#d0d0d0", peripheries=2];
+  "nfrei" [label="Offen: Ein Pflichtdienst führt\nnicht zur Entziehung nach § 32.\nOb Ihr Dienst freiwillig ist,\nprüft die Behörde.", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.entziehungMilitaerdienst", tooltip="Offen: Ein Pflichtdienst führt nicht zur Entziehung nach § 32. Ob Ihr Dienst freiwillig ist, prüft die Behörde.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40128738/NOR40128738.html", fillcolor="#d0d0d0", peripheries=2];
+  "milnein" [label="Dann greift § 32 nicht.", URL="docs/AustrianLawLean/StbG/Verlust.html#AustrianLawLean.StbG.Verlust.entziehungMilitaerdienst", tooltip="Dann greift § 32 nicht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40128738/NOR40128738.html", fillcolor="#d0d0d0", peripheries=2];
+  "heer" -> "frei" [label="ja"];
+  "frei" -> "voll3" [label="ja"];
+  "voll3" -> "entzug" [label="ja"];
+  "voll3" -> "entzofen" [label="nein"];
+  "voll3" -> "entzofen" [label="unklar"];
+  "frei" -> "nfrei" [label="nein"];
+  "frei" -> "entzofen" [label="unklar"];
+  "heer" -> "milnein" [label="nein"];
+  "heer" -> "entzofen" [label="unklar"];
+}

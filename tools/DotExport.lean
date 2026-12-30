@@ -127,6 +127,7 @@ import AustrianLawLean.SchUG.DiagrammAufsteigen
 import AustrianLawLean.StudFG.DiagrammStudienbeihilfe
 import AustrianLawLean.UG.DiagrammStudienbeitrag
 import AustrianLawLean.StbG.DiagrammVerleihung
+import AustrianLawLean.StbG.DiagrammVerlust
 
 /-!
 # Schreibt die DOT-Dateien der Beispiele (AP 200)
@@ -514,6 +515,12 @@ def beispiele : List (String × Diagramm) :=
     ("staat-ausschluss2", StbG.DiagrammVerleihung.diagramm5),
     ("staat-antrag", StbG.DiagrammVerleihung.diagramm6),
     ("staat-nachweis", StbG.DiagrammVerleihung.diagramm7),
+    ("staat-erworben", StbG.DiagrammVerlust.diagramm1),
+    ("staat-minderjaehrig", StbG.DiagrammVerlust.diagramm2),
+    ("staat-vertreter", StbG.DiagrammVerlust.diagramm3),
+    ("staat-elternteil", StbG.DiagrammVerlust.diagramm4),
+    ("staat-vorher", StbG.DiagrammVerlust.diagramm5),
+    ("staat-militaer", StbG.DiagrammVerlust.diagramm6),
     ("betrieb-neu", GewO.DiagrammBetriebsanlage.diagramm1),
     ("betrieb-uebernehmen", GewO.DiagrammBetriebsanlage.diagramm2),
     ("betrieb-aendern", GewO.DiagrammBetriebsanlage.diagramm2b),

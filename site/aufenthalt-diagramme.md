@@ -8,4 +8,5 @@ Staatsbürgerschaft, Wehrdienst oder Zivildienst? Mit wenigen Fragen sehen Sie, 
 
 <div class="entry">
   <a class="entry-card" href="diagramme/staatsbuergerschaft.html"><b>Kann ich Österreicherin oder Österreicher werden?</b><span>Jahre, Ausschlüsse, Einkommen, Deutsch, bisheriger Pass.</span></a>
+  <a class="entry-card" href="diagramme/staatsbuergerschaft-verlust.html"><b>Verliere ich die Staatsbürgerschaft?</b><span>Zweite Staatsangehörigkeit, Beibehaltung, Kinder, Militärdienst.</span></a>
 </div>
