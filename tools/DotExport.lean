@@ -9,6 +9,7 @@ import AustrianLawLean.ZPO.DiagrammVerfahrensgang
 import AustrianLawLean.ZPO.DiagrammVerweise
 import AustrianLawLean.ZPO.DiagrammWiedereinsetzung
 import AustrianLawLean.SPG.DiagrammAusweis
+import AustrianLawLean.GrEStG.DiagrammGrundstueck
 import AustrianLawLean.EStG.DiagrammSteuererklaerung
 import AustrianLawLean.EStG.DiagrammImmoEst
 import AustrianLawLean.TilgG.DiagrammTilgung
@@ -519,6 +520,11 @@ def beispiele : List (String × Diagramm) :=
     ("steuererklaerung-lohn", AustrianLawLean.EStG.DiagrammSteuererklaerung.lohnDiagramm),
     ("steuererklaerung-antrag", AustrianLawLean.EStG.DiagrammSteuererklaerung.antragDiagramm),
     ("steuererklaerung-bescheid", AustrianLawLean.EStG.DiagrammSteuererklaerung.bescheidDiagramm),
+    ("grunderwerbsteuer", AustrianLawLean.GrEStG.DiagrammGrundstueck.befreiungDiagramm),
+    ("grunderwerbsteuer-tod", AustrianLawLean.GrEStG.DiagrammGrundstueck.todDiagramm),
+    ("grunderwerbsteuer-ehe", AustrianLawLean.GrEStG.DiagrammGrundstueck.eheDiagramm),
+    ("grunderwerbsteuer-tarif", AustrianLawLean.GrEStG.DiagrammGrundstueck.tarifDiagramm),
+    ("grunderwerbsteuer-zahlen", AustrianLawLean.GrEStG.DiagrammGrundstueck.zahlenDiagramm),
     ("gericht-welches", Gerichte.Diagramm.gerichtDiagramm) ]
 
 def main (args : List String) : IO Unit := do

@@ -3734,6 +3734,7 @@ import AustrianLawLean.GrEStG.Anteile
 import AustrianLawLean.GrEStG.Befreiungen
 import AustrianLawLean.GrEStG.Bemessungsgrundlage
 import AustrianLawLean.GrEStG.Betriebsfreibetrag
+import AustrianLawLean.GrEStG.DiagrammGrundstueck
 import AustrianLawLean.GrEStG.Ehewohnung
 import AustrianLawLean.GrEStG.Erklaerung
 import AustrianLawLean.GrEStG.Gegenleistung
