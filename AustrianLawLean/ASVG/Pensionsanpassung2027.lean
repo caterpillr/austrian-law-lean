@@ -52,7 +52,8 @@ nichts.
 
 ## Nicht modelliert
 
-* Was zum Gesamtpensionseinkommen zählt (Abs 2), die Aufteilung auf mehrere Pensionen (Abs 3), die
+* Hier ist das Gesamtpensionseinkommen Eingabe. Was dazu zählt (Abs 2, auch die hochgerechnete Teilpension) rechnet `ASVG.Pensionsanpassung2023bis2026`.
+* Die Aufteilung auf mehrere Pensionen (Abs 3, siehe `ASVG.Pensionsanpassung2023bis2026`), die
   Hinterbliebenenpensionen ohne Auszahlungsbetrag (Abs 4: Faktor 1,0295), die Beträge nach § 299a (Abs 6)
   und die Sonderpensionen (Abs 7 ff).
 
@@ -64,8 +65,6 @@ nichts.
 * @nicht-modelliert 10008147/p108h/abs3: Zuschüsse und Ausgleichszulage treten zur Pension hinzu; nicht gerechnet.
 * @nicht-modelliert 10008147/p108h/abs4: Anpassung der Bemessungsgrundlage aus einem früheren Versicherungsfall.
 * @nicht-modelliert 10008147/p108h/abs5: Verweis auf § 267 für Abs 4.
-* @nicht-modelliert 10008147/p823/abs2: Zusammensetzung des Gesamtpensionseinkommens; es ist Eingabe.
-* @nicht-modelliert 10008147/p823/abs3: Aufteilung der Erhöhung auf mehrere Pensionen.
 * @nicht-modelliert 10008147/p823/abs4: Faktor 1,0295 für Hinterbliebenenpensionen ohne Auszahlungsbetrag; nicht gerechnet.
 * @nicht-modelliert 10008147/p823/abs5: Richtsätze 2027; gerechnet in `ASVG.Beitragsgrundlage.werte2027_nach_formel`.
 * @nicht-modelliert 10008147/p823/abs6: Faktor für die Beträge nach § 299a; nicht gerechnet.
