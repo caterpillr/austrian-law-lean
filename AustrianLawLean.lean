@@ -1182,6 +1182,7 @@ import AustrianLawLean.BEinstG.Kuendigung
 import AustrianLawLean.BEinstG.TaxeAllaussagen
 import AustrianLawLean.BekenntnisgemeinschaftenG.Rechtspersoenlichkeit
 import AustrianLawLean.Berufsanerkennung.Fristen
+import AustrianLawLean.Berufsanerkennung.Voraussetzungen
 import AustrianLawLean.BeschG.Beschussgesetz
 import AustrianLawLean.Bestattung.Diagramm
 import AustrianLawLean.Bestattung.Uebersicht
@@ -2445,6 +2446,7 @@ import AustrianLawLean.Fragen.BergsportSalzburg
 import AustrianLawLean.Fragen.BergsportVorarlbergRest
 import AustrianLawLean.Fragen.BergwanderSchulen
 import AustrianLawLean.Fragen.BerufsanerkennungKrntOoe
+import AustrianLawLean.Fragen.BerufsanerkennungVoraussetzungen
 import AustrianLawLean.Fragen.Berufspruefungen
 import AustrianLawLean.Fragen.Berufsreifepruefung
 import AustrianLawLean.Fragen.BerufsreifepruefungAnerkennung
@@ -6467,6 +6469,8 @@ import AustrianLawLean.TirCampG.Betrieb
 import AustrianLawLean.TirCampG.Bewilligung
 import AustrianLawLean.TirCampG.Strafen
 import AustrianLawLean.TirCampG.Verfahren
+import AustrianLawLean.TirEUBAG.Anerkennung
+import AustrianLawLean.TirEUBAG.Berufsausweis
 import AustrianLawLean.TirEUBAG.Fristen
 import AustrianLawLean.TirFeldSchG.Feldschutz
 import AustrianLawLean.TirFischG.Anlagen
@@ -7063,6 +7067,7 @@ import AustrianLawLean.VbgKHG.Entschaedigung
 import AustrianLawLean.VbgKHG.Strafen
 import AustrianLawLean.VbgKJG.Querschnitt
 import AustrianLawLean.VbgKJG.Uebertretung
+import AustrianLawLean.VbgLDBG.Berufsausweis
 import AustrianLawLean.VbgLDBG.Fristen
 import AustrianLawLean.VbgLSG.Draussen
 import AustrianLawLean.VbgLSG.Hundehaltung
