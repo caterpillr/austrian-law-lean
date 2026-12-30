@@ -66,10 +66,7 @@ Keine Rechtsauskunft. Siehe README.
 
 * @nicht-modelliert 10008147/p669/abs1: Inkrafttreten der Novelle BGBl I Nr 3/2013; die Zeitgrenzen stehen in `anspruch`.
 * @nicht-modelliert 10008147/p669/abs2: Außerkrafttreten anderer Paragrafen.
-* @nicht-modelliert 10008147/p669/abs3: Nachträgliche Selbstversicherung nach § 18a.
 * @nicht-modelliert 10008147/p669/abs4: Evaluierung und Kosten der Träger.
-* @nicht-modelliert 10008147/p669/abs6: Befristete Pensionen am 31. Dezember 2013.
-* @nicht-modelliert 10008147/p669/abs8: Anwendung des § 25 Abs 3 APG.
 * @nicht-modelliert 10008147/p255b/t1/satz3: Verweis auf § 223 Abs 2 (Stichtag); der Stichtag ist Eingabe.
 * @nicht-modelliert 10008147/p143a/abs1/satz3: Zuständigkeit des Pensionsversicherungsträgers für den Bescheid; Voraussetzung im Modell als Eingabe.
 * @nicht-modelliert 10008147/p143a/abs2/satz2: Ausklammern der Zeiten von Wiedereingliederungsgeld bei der Berechnung der Bemessung; Bemessung nicht gerechnet.

@@ -1,0 +1,17 @@
+digraph "Bild 5b: Höchstdauer\nRegeln unter den Bildern." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 5b: Höchstdauer\nRegeln unter den Bildern."; labelloc=t; fontname="Helvetica";
+  "ueberschritten" [label="Wäre mit dem\nWiederholen die\nHöchstdauer\nüberschritten? (Regeln\nunter dem Bild)", URL="docs/AustrianLawLean/SchUG/Schuldauer.html#AustrianLawLean.SchUG.Schuldauer.hoechstdauer", tooltip="Wäre mit dem Wiederholen die Höchstdauer überschritten? (Regeln unter dem Bild)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40212102/NOR40212102.html", fillcolor="#dbe9f7"];
+  "verl" [label="Grund wie Krankheit\noder freiwilliges\nWiederholen, und\nmittlere oder höhere\nSchule mit mindestens\n3 Stufen?", URL="docs/AustrianLawLean/SchUG/Schuldauer.html#AustrianLawLean.SchUG.Schuldauer.verlaengerungMoeglich", tooltip="Grund wie Krankheit oder freiwilliges Wiederholen, und mittlere oder höhere Schule mit mindestens 3 Stufen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40212102/NOR40212102.html", fillcolor="#f2f2f2"];
+  "k-verlaengern" [label="Offen: Auf Ansuchen\nkann die Schulleitung\nein weiteres Jahr\nbewilligen (nicht über\ndie 2 Jahre für die 1.\nKlasse hinaus). Jetzt\nansuchen.", URL="docs/AustrianLawLean/SchUG/Schuldauer.html#AustrianLawLean.SchUG.Schuldauer.verlaengerungMoeglich", tooltip="Offen: Auf Ansuchen kann die Schulleitung ein weiteres Jahr bewilligen (nicht über die 2 Jahre für die 1. Klasse hinaus). Jetzt ansuchen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40212102/NOR40212102.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-nicht" [label="Nicht wiederholen: Die\nHöchstdauer wäre\nüberschritten, der\nSchulbesuch endet.\nLassen Sie die Zählung\nprüfen (Ausnahmen bei\nÜbertritt aus anderen\nSchulen).", URL="docs/AustrianLawLean/SchUG/Schuldauer.html#AustrianLawLean.SchUG.Schuldauer.hoechstdauerReicht", tooltip="Nicht wiederholen: Die Höchstdauer wäre überschritten, der Schulbesuch endet. Lassen Sie die Zählung prüfen (Ausnahmen bei Übertritt aus anderen Schulen).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40247615/NOR40247615.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-wdh-ja" [label="Sie dürfen diese Stufe wiederholen.", URL="docs/AustrianLawLean/SchUG/Aufsteigen.html#AustrianLawLean.SchUG.Aufsteigen.wiederholung", tooltip="Sie dürfen diese Stufe wiederholen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245004/NOR40245004.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-wdh-offen" [label="Offen: Fragen Sie\nin der Schule. Wer\nnoch nicht\nentschieden hat:\nauch gegen das\nNicht-Aufsteigen\nkann man in 5 Tagen\nWiderspruch erheben\n(Bild 7).", URL="docs/AustrianLawLean/SchUG/Aufsteigen.html#AustrianLawLean.SchUG.Aufsteigen.wiederholung", tooltip="Offen: Fragen Sie in der Schule. Wer noch nicht entschieden hat: auch gegen das Nicht-Aufsteigen kann man in 5 Tagen Widerspruch erheben (Bild 7).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245004/NOR40245004.html", fillcolor="#d0d0d0", peripheries=2];
+  "ueberschritten" -> "verl" [label="ja"];
+  "verl" -> "k-verlaengern" [label="ja"];
+  "verl" -> "k-nicht" [label="nein"];
+  "ueberschritten" -> "k-wdh-ja" [label="nein"];
+  "ueberschritten" -> "k-wdh-offen" [label="unklar"];
+}

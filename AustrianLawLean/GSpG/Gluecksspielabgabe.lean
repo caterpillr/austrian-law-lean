@@ -3,23 +3,32 @@ import AustrianLawLean.GSpG.Begriffe
 /-!
 # Glücksspielabgabe: Sätze, Bemessung und Befreiungen (§§ 57 und 58 GSpG)
 
-Fassung: RIS, geltende Fassung vom 7. Dezember 2026, CC BY 4.0. GSpG § 57 (`NOR40269942`, ab 1. Jänner 2026; `NOR40269944` vom 1. Juli bis
-31. Dezember 2025; `NOR40217920` bis 30. Juni 2025), § 58 (`NOR40217921`, unverändert gegenüber dem 1. Juni 2025), § 60 (`NOR40279918`), UStG 1994 § 6
-(`NOR40273856`), BAO § 204 (`NOR40246305`). Eine künftige Fassung von § 57 und § 58 ist nicht kundgemacht (Abfrage mit `--datum 2028-01-01` liefert dieselben Dokumente).
+Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0. GSpG § 57 (`NOR40282765`, idF BGBl. I Nr. 128/2026, seit 29. Dezember 2026; `NOR40269942` vom 1. Jänner bis 28. Dezember 2026; `NOR40269944` vom 1. Juli bis
+31. Dezember 2025; `NOR40217920` bis 30. Juni 2025), § 57a (`NOR40282783`, ab 1. Jänner 2027, § 60 Abs 55), § 58 (`NOR40217921`, unverändert), § 60 (`NOR40282768`), UStG 1994 § 6
+(`NOR40273856`), BAO § 204 (`NOR40246305`). Die Novelle hat die Sätze nicht geändert.
 
 Zitate:
 * **§ 57 Abs 1 GSpG:** „Ausspielungen, an denen die Teilnahme vom Inland aus erfolgt, unterliegen – vorbehaltlich der folgenden Absätze – einer
   Glücksspielabgabe von 17,5 vH vom Einsatz. Bei turnierförmiger Ausspielung treten außerhalb des Anwendungsbereiches von § 17 Abs. 2 an Stelle der Einsätze die
   in Aussicht gestellten vermögenswerten Leistungen (Gewinne in Geld, Waren oder geldwerten Leistungen) des Turniers.“
-* **§ 57 Abs 2 GSpG:** „Für Ausspielungen gemäß § 12a (elektronische Lotterien), an denen die Teilnahme vom Inland aus erfolgt und die nicht über
-  Video-Lotterie-Terminals im Sinne des § 12a Abs. 2 durchgeführt werden, beträgt die Glücksspielabgabe 45 vH der Jahresbruttospieleinnahmen. Besteht eine
-  Abgabenpflicht nach § 17 Abs. 3, sind Ausspielungen gemäß § 12a von der Glücksspielabgabe befreit.“
-* **§ 57 Abs 3 GSpG:** „Für Ausspielungen mit Glücksspielautomaten und für elektronische Lotterien über Video-Lotterie-Terminals beträgt die Glücksspielabgabe –
-  vorbehaltlich Abs. 4 – 30 vH der um die gesetzliche Umsatzsteuer verminderten Jahresbruttospieleinnahmen.“
-* **§ 57 Abs 4 GSpG:** „Für Ausspielungen mit Glücksspielautomaten und für elektronische Lotterien über Video-Lotterie-Terminals beträgt die Glücksspielabgabe 11
-  vH der um die gesetzliche Umsatzsteuer verminderten Jahresbruttospieleinnahmen (Bundesautomaten- und VLT-Abgabe), wenn sie – im Falle von Glücksspielautomaten
-  auf Basis einer landesrechtlichen Bewilligung nach § 5 oder – im Falle von Video-Lotterie-Terminals auf Basis einer Konzession nach § 14 durchgeführt werden.
-  Die Regelung von Zuschlägen der Länder (Gemeinden) zur Bundesautomaten- und VLT-Abgabe bleibt den jeweiligen Finanzausgleichsgesetzen vorbehalten.“
+* **§ 57 Abs 2 GSpG:** „Für Ausspielungen gemäß § 13 (Online-Glücksspiel) und Ausspielungen nach §§ 6 bis 12a, wenn die Spielteilnahme unmittelbar durch den Spieler über elektronische
+  Medien erfolgt und die Entscheidung über das Spielergebnis zentralseitig herbeigeführt sowie über elektronische Medien zur Verfügung gestellt wird, beträgt die Glücksspielabgabe
+  45 vH der Jahresbruttospieleinnahmen. Besteht für diese Ausspielungen eine Abgabenpflicht nach § 17 Abs. 3, sind sie von der Glücksspielabgabe nach diesem Absatz befreit.“
+  (bis 28. Dezember 2026: elektronische Lotterien nach § 12a; diese Regeln bleiben nach § 60 Abs 57 bis 30. September 2027 anzuwenden, der Satz ist derselbe)
+* **§ 57 Abs 3 GSpG:** „Für Ausspielungen mit Glücksspielautomaten beträgt die Glücksspielabgabe – vorbehaltlich Abs. 4 – 30 vH der um die gesetzliche Umsatzsteuer verminderten
+  Jahresbruttospieleinnahmen.“ (bis 28. Dezember 2026 auch für elektronische Lotterien über Video-Lotterie-Terminals; unter alter Konzession gelten die VLT-Regeln bis 31. Dezember 2028, § 60 Abs 57)
+* **§ 57 Abs 4 GSpG:** „Für Ausspielungen mit Glücksspielautomaten auf Basis einer landesrechtlichen Bewilligung nach § 5 GSpG beträgt die Glücksspielabgabe 11 vH der um die
+  gesetzliche Umsatzsteuer verminderten Jahresbruttospieleinnahmen. Die Regelung von Zuschlägen der Länder (Gemeinden) zur Bundesautomaten-Abgabe bleibt den jeweiligen
+  Finanzausgleichsgesetzen vorbehalten.“
+* **§ 57a Abs 2 GSpG** (ab 1. Jänner 2027): „Für die Zwecke der §§ 17, 57 und 58 gelten Boni als vermögenswerte Leistungen im Sinne von § 2 Abs. 1 Z 2 (Einsätze). Bei Gratis- und
+  Freispielen ohne Nominalwert ist ein Einsatz in Höhe des jeweiligen Mindesteinsatzes des Spiels anzusetzen. Vermögenswerte Gewinne aus Spielen, bei denen Boni eingesetzt wurden,
+  gelten nur dann als ausgezahlte Gewinne im Sinne des § 57 Abs. 5 bzw. § 17 Abs. 2 Z 2, wenn sie das Ergebnis einer Zufallsentscheidung sind und dieser erzielte Gewinn ausgezahlt
+  wird. Die nachträgliche teilweise oder vollständige Erstattung von geleisteten Einsätzen oder nachträglich gewährte Gutschriften jeglicher Art, einschließlich der Rückerstattung
+  von Einsätzen infolge zivilrechtlicher Unwirksamkeit des Glücksvertrages, mindern nicht die Bemessungsgrundlage.“
+* **§ 57a Abs 3 GSpG** (ab 1. Jänner 2027): Konzessionäre und Bewilligungsinhaber nach §§ 5 und 14 dürfen „tatsächlich gewährte Boni“ abziehen: Z 1 (Automaten mit Bewilligung nach
+  § 5) „bis zu einem Freibetrag von bis zu 5%“ der um die Umsatzsteuer verminderten Jahresbruttospieleinnahmen; Z 2 (Konzessionäre nach § 14 nach § 17 Abs 3 Z 1 bis 6 und § 57
+  Abs 1 und 7) „bis zu einem Freibetrag von 0,3% von den Einsätzen“ und „von 0,3% von den Verwaltungskostenbeiträgen“; Z 3 (nach § 17 Abs 3 Z 7) „bis zu einem Freibetrag von bis
+  zu 5% von den Jahresbruttospieleinnahmen“.
 * **§ 57 Abs 5 GSpG:** „Jahresbruttospieleinnahmen sind die Einsätze abzüglich der ausgezahlten Gewinne eines Kalenderjahres.“
 * **§ 57 Abs 6 GSpG:** „Von der Glücksspielabgabe befreit sind 1. Ausspielungen in nach diesem Bundesgesetz konzessionierten Spielbanken im Sinne des § 21,
   2. Ausspielungen mit Glücksspielautomaten auf Basis einer landesrechtlichen Bewilligung unter Einhaltung der Vorgabe des § 4 Abs. 2 in der Fassung vor dem
@@ -53,7 +62,7 @@ Abgefragt: `ris.py judikatur "GSpG §57" --gericht Vwgh --text` (41 Treffer, die
 * **VwGH Ro 2023/16/0004 (1. 2. 2024), `ECLI:AT:VWGH:2024:RO2023160004.J01`:** »Die Besteuerung gemäß § 57 Abs. 1 GSpG 1989 erfasst sowohl verbotene als auch erlaubte Ausspielungen«. Dazu `verbotene_wie_erlaubte`. Nach `.J02` bemisst sich § 57 Abs 1 „nach dem geleisteten Einsatz“ und erfasst nur den Einsatz, dessen Teilnahme vom Inland aus erfolgt; nach `.J04` ist die Bemessungsgrundlage einer Lotterie ohne Erwerbszweck nach § 58 Abs 1 (`ECLI:AT:VWGH:2024:RO2023160004.J00`) »nicht - wie nach § 57 Abs. 1 GSpG - der gezahlte Einsatz, sondern alle erzielbaren Einsätze« (Feld `erzielbareEinsaetzeCent`).
 * **VwGH Ra 2022/16/0076 (14. 5. 2024), `ECLI:AT:VWGH:2024:RA2022160076.L01`:** Boni: »Keinesfalls ist es zulässig, gegebene Boni als Gewinne von der Bemessungsgrundlage abzuziehen. Im Zeitpunkt ihrer Einlösung erhöhen Boni hingegen als Einsätze die Bemessungsgrundlage, sofern sie einen unabhängigen Vermögenswert darstellen« (in Geld oder Waren ablösbar oder an andere Spieler übertragbar). »Andernfalls ist der um den geltend gemachten Rabatt – aufgrund der
   Einlösung der Boni – verminderte Einsatz in Ansatz zu bringen. Im Falle eines Freispiels ist von einem Einsatz von Null auszugehen«. Dazu `einsatzCent`,
-  `freispiel_einsatz_null`, `boni_nie_gewinn` (Anwendung der Regel auf Abs 1).
+  `freispiel_einsatz_null`, `boni_nie_gewinn` (Anwendung der Regel auf Abs 1). Für Abgabenschulden ab 1. Jänner 2027 ersetzt § 57a diese Regel (`einsatzCentNach`, `boni_ab_2027`).
 * **VwGH Ro 2018/17/0003 (24. 6. 2020), `ECLI:AT:VWGH:2020:RO2018170003.J04`** (zu elektronischen Lotterien): Bei der Bruttospieleinnahme handelt es sich „um eine Rechengröße“, nämlich eine, »die sich aus dem Ertragsrest der Spiele eines bestimmten Zeitraumes ergibt. Daraus folgt weiters, dass die Saldierung nicht für jede einzelne Ausspielung vorzunehmen ist. Vielmehr sind die ausbezahlten Gewinne eines bestimmten Zeitraums von der Summe der Einsätze desselben Zeitraums in Abzug zu bringen«. Dazu `saldo_gesamt_hoechstens_einzeln`. Das Modell überträgt es auf § 57 Abs 3 und 4 (Anwendung; das Erkenntnis betrifft Abs 2). Zum Zeitraum nach `.J05` (derselbe Rechtssatz-Block): Die Abgaben nach § 57 sind (`ECLI:AT:VWGH:2020:RO2018170003.J05`) »jeweils für einen Kalendermonat selbst zu berechnen«; „trotz der Bezeichnung "Jahresbruttospieleinnahmen"“ ist (`ECLI:AT:VWGH:2020:RO2018170003.J05`) »das Kalenderjahr nicht als Saldierungszeitraum
   heranzuziehen«, die Saldierung erfolgt monatlich. Dazu Annahme 2.
 * **VwGH Ra 2021/17/0138 (14. 2. 2024), `ECLI:AT:VWGH:2024:RA2021170138.L02`** (gleich VwGH Ro 2019/17/0005, `ECLI:AT:VWGH:2023:RO2019170005.J02`; zuletzt
@@ -107,7 +116,9 @@ Spieleinsätze durch den Veranstalter ab […], sondern bemisst sich nach dem ge
 * **Eine elektronische Lotterie zahlt höchstens einmal (`GSpG.Konzessionsabgabe.elektronische_lotterie_gleiche_last`):** Mit Konzession gilt die Konzessionsabgabe von
   45 vH (Abs 2 Satz 2), ohne Konzession die Glücksspielabgabe von 45 vH, nie beide.
 * **Boni und Freispiele (`freispiel_einsatz_null`, `einsatz_unabhaengiger_bonus`, `boni_nie_gewinn`):** Ein Freispiel bringt Einsatz null; ein Bonus, den die Spielerin in Geld ablösen
-  oder weitergeben kann, zählt als Einsatz; ein bloßer Rabatt mindert den Einsatz; gegebene Boni sind nie Gewinne.
+  oder weitergeben kann, zählt als Einsatz; ein bloßer Rabatt mindert den Einsatz; gegebene Boni sind nie Gewinne. Das gilt bis 31. Dezember 2026.
+* **Ab 2027 zählen alle Boni als Einsatz (`boni_ab_2027`):** Auch der Rabatt und das Freispiel (ohne Nominalwert mit dem Mindesteinsatz). Nur Konzessionäre und Bewilligungsinhaber dürfen
+  gewährte Boni bis zu einem Freibetrag abziehen (`freibetrag_beispiele`).
 * **Die Bagatelle des § 58 Abs 3 ist eine Freigrenze (`bagatelle_freigrenze`):** Bis 500 Euro Steuer im Kalenderjahr entfällt die Pflicht ganz; ab 500,01 Euro ist die gesamte Steuer zu
   zahlen. Die Grenze liegt bei 10 000 Euro in Aussicht gestellten Gewinnen; maßgeblich ist nach der Lesart des Modells die nach § 204 BAO gerundete Steuer (`bagatelle_lesart_unterschied`).
 
@@ -119,10 +130,11 @@ nicht. (4) Rundung: Die selbstberechnete Abgabe wird nach § 204 Abs 2 BAO sinng
 § 59 Abs 3). Die Abgabe wird aus der Summe der Bemessungsgrundlage gerechnet, nie als Summe gerundeter Teile. (5) Die Umsatzsteuer, die in den Jahresbruttospieleinnahmen von
 Automaten steckt, ist Parameter `ustProzent` (Normalsatz 20); der Betrag wird nicht abgeleitet. (6) Bei turnierförmiger Ausspielung (`Spielart.turnier`) ist vorausgesetzt, dass § 17 Abs 2
 nicht anwendbar ist (sonst bleibt der Einsatz Bemessungsgrundlage). (7) Die Bagatelle des § 58 Abs 3 misst die gerundete Steuer an 500 Euro; die Gegenlesart (genaue Steuer) ist
-`bagatelleExakt`. (8) Inlandsbezug: § 57 Abs 1 erfasst nach `.J02` nur den Einsatz, dessen Teilnahme vom Inland aus erfolgt; das Modell rechnet mit dem Einsatz, den der Aufrufer als inländisch eingibt, und prüft den Inlandsbezug nicht.
+`bagatelleExakt`. (9) Den Freibetrag des § 57a Abs 3 rechnet das Modell nach unten auf volle Cent ab. (10) Der Aufrufer gibt die Gewinne ab 2027 nach § 57a Abs 2 Satz 3 an (nur ausgezahlte Zufallsgewinne) und mindert Einsätze nicht um Erstattungen (Satz 4). (8) Inlandsbezug: § 57 Abs 1 erfasst nach `.J02` nur den Einsatz, dessen Teilnahme vom Inland aus erfolgt; das Modell rechnet mit dem Einsatz, den der Aufrufer als inländisch eingibt, und prüft den Inlandsbezug nicht.
 
 ## Nicht modelliert
 
+* § 1 Abs 4 GSpG (Finanzierungsbeitrag) tritt mit 1. Jänner 2028 in Kraft (§ 60 Abs 55) und ist nicht modelliert.
 * Entstehung der Abgabenschuld, Schuldner, Haftung, Fälligkeit und Abrechnung (§ 59, Modul `GSpG.Abgabenschuld`), die Bewertung von Waren und geldwerten Leistungen (§ 59 Abs 6, Bewertungsgesetz).
 * Ob eine Ausspielung ein Automat, eine Lotterie nach § 12a oder eine Landesausspielung ist (Spielart ist Eingabe); die Konzession (§ 14), die Bewilligung nach § 5 und die Vorgabe des § 4 Abs 2 in der Fassung vor
   BGBl. I Nr. 73/2010 (Abs 6 Z 2) als Tatbestand; der Anwendungsbereich des § 17 Abs 2 beim Turnier (Abs 1 Satz 2).
@@ -134,7 +146,7 @@ nicht anwendbar ist (sonst bleibt der Einsatz Bemessungsgrundlage). (7) Die Baga
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 57, 58, 60 Abs 47 GSpG (Glücksspielabgabe in drei Fassungen, Befreiungen, Bagatelle, Gewinnspiele), VwGH Ro 2023/16/0004, Ra 2022/16/0076, Ro 2018/17/0003, Ra 2021/17/0138 | `fassung_juli_2025`, `satz_nie_gesenkt`, `abs3_hoeher_als_abs4`, `verbotene_wie_erlaubte`, `z3_nur_abs3_bis_6`, `freispiel_einsatz_null`, `saldo_gesamt_hoechstens_einzeln`, `bagatelle_freigrenze`, `bagatelle_lesart_unterschied`, `gewinnspiel_basis_beispiel`
+-- Modultabelle: §§ 57, 58, 60 Abs 47 GSpG (Glücksspielabgabe in drei Fassungen, Befreiungen, Bagatelle, Gewinnspiele), VwGH Ro 2023/16/0004, Ra 2022/16/0076, Ro 2018/17/0003, Ra 2021/17/0138 | `fassung_juli_2025`, `satz_nie_gesenkt`, `abs3_hoeher_als_abs4`, `verbotene_wie_erlaubte`, `z3_nur_abs3_bis_6`, `freispiel_einsatz_null`, `saldo_gesamt_hoechstens_einzeln`, `bagatelle_freigrenze`, `bagatelle_lesart_unterschied`, `gewinnspiel_basis_beispiel`, `boni_ab_2027`, `freibetrag_beispiele`
 
 namespace AustrianLawLean.GSpG.Gluecksspielabgabe
 
@@ -175,7 +187,7 @@ inductive Spielart where
   | ausspielung
   /-- § 57 Abs 1 Satz 2: turnierförmige Ausspielung, Bemessung nach den in Aussicht gestellten Gewinnen des Turniers. -/
   | turnier
-  /-- § 57 Abs 2: elektronische Lotterie nach § 12a, nicht über Video-Lotterie-Terminals, Bemessung nach den Jahresbruttospieleinnahmen. -/
+  /-- § 57 Abs 2: Online-Glücksspiel (§ 13) und über elektronische Medien zentralseitig entschiedene Lotterien (bis 30. September 2027 auch die alte elektronische Lotterie nach § 12a), Bemessung nach den Jahresbruttospieleinnahmen. -/
   | elektronischeLotterie
   /-- § 57 Abs 3: Glücksspielautomat oder Video-Lotterie-Terminal ohne Bewilligung nach § 5 und ohne Konzession nach § 14. -/
   | automatOderVltOhneBerechtigung
@@ -301,6 +313,49 @@ structure Spielbetrag where
     (den vom Bonus gedeckten Teil) verminderte Einsatz anzusetzen (Anwendung der Regel auf § 57 Abs 1; `Nat`-Subtraktion klemmt bei null). -/
 def einsatzCent (b : Spielbetrag) : Nat :=
   if b.bonusUnabhaengig then b.spielbetragCent else b.spielbetragCent - b.bonusCent
+
+/-- § 57a Abs 2 (Abgabenschuld ab 1. Jänner 2027): Alle Boni zählen als Einsatz, der ganze Spielbetrag; ein Gratis- oder Freispiel ohne Nominalwert zählt mit dem Mindesteinsatz des Spiels.
+    Davor die Regel der Rechtsprechung (`einsatzCent`). `m` ist der Monat der Entstehung der Abgabenschuld. -/
+def einsatzCentNach (m : Monat) (b : Spielbetrag) (freispielOhneNominalwert : Bool) (mindesteinsatzCent : Nat) : Nat :=
+  if m < 202701 then einsatzCent b
+  else if freispielOhneNominalwert then mindesteinsatzCent else b.spielbetragCent
+
+/-- Wer nach § 57a Abs 3 gewährte Boni abziehen darf, und von welcher Größe der Freibetrag gerechnet wird. -/
+inductive BoniAbzug where
+  /-- Z 1: Bewilligungsinhaber nach § 5 (Basis: Jahresbruttospieleinnahmen ohne Umsatzsteuer). -/
+  | bewilligungAutomat
+  /-- Z 2: Konzessionär nach § 14, § 17 Abs 3 Z 1 bis 6 und § 57 Abs 1 (Basis: Einsätze). -/
+  | konzessionEinsaetze
+  /-- Z 2: derselbe, § 57 Abs 7 (Basis: Verwaltungskostenbeiträge). -/
+  | konzessionVerwaltungskosten
+  /-- Z 3: Konzessionär nach § 14, § 17 Abs 3 Z 7 (Basis: Jahresbruttospieleinnahmen). -/
+  | konzessionJbse
+  deriving DecidableEq, Repr
+
+/-- Der Höchstsatz des Freibetrags in Promille (§ 57a Abs 3). -/
+def BoniAbzug.promille : BoniAbzug → Nat
+  | .bewilligungAutomat | .konzessionJbse => 50
+  | .konzessionEinsaetze | .konzessionVerwaltungskosten => 3
+
+/-- § 57a Abs 3: abziehbarer Teil der tatsächlich gewährten Boni, höchstens der Freibetrag; vor 2027 gibt es keinen Abzug nach § 57a. Wer weder Konzession nach § 14 noch Bewilligung nach § 5 hat,
+    hat keine `BoniAbzug`-Art und zieht nichts ab. -/
+def boniAbzugCent (m : Monat) (art : BoniAbzug) (gewaehrteBoniCent basisCent : Nat) : Nat :=
+  if m < 202701 then 0 else min gewaehrteBoniCent (basisCent * art.promille / 1000)
+
+/-- Befund: Ein Rabatt von 4 Euro bei 10 Euro Spielbetrag mindert bis 2026 den Einsatz auf 6 Euro, ab 2027 zählen 10 Euro; ein Freispiel ohne Nominalwert bringt ab 2027 den Mindesteinsatz. -/
+theorem boni_ab_2027 :
+    einsatzCentNach 202612 ⟨1000, 400, false⟩ false 0 = 600 ∧
+    einsatzCentNach 202701 ⟨1000, 400, false⟩ false 0 = 1000 ∧
+    einsatzCentNach 202612 ⟨100, 100, false⟩ false 0 = 0 ∧
+    einsatzCentNach 202701 ⟨0, 0, false⟩ true 50 = 50 := by
+  decide
+
+theorem freibetrag_beispiele :
+    boniAbzugCent 202701 .bewilligungAutomat 100000 1000000 = 50000 ∧
+    boniAbzugCent 202701 .bewilligungAutomat 20000 1000000 = 20000 ∧
+    boniAbzugCent 202701 .konzessionEinsaetze 100000 1000000 = 3000 ∧
+    boniAbzugCent 202612 .konzessionJbse 100000 1000000 = 0 := by
+  decide
 
 /-- Die Jahresbruttospieleinnahmen (§ 57 Abs 5): Einsätze abzüglich ausgezahlter Gewinne des Abrechnungszeitraums. Gegebene Boni sind keine Gewinne und werden nicht abgezogen
     (VwGH Ra 2022/16/0076); ein negativer Saldo ergibt null (Annahme 3). Die Funktion hat deshalb keinen Parameter für gegebene Boni. -/

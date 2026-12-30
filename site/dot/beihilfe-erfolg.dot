@@ -1,0 +1,13 @@
+digraph "Bild 4a: Studienerfolg" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 4a: Studienerfolg"; labelloc=t; fontname="Helvetica";
+  "uni" [label="Universität,\nFachhochschule,\nTheologische Lehranstalt\noder Privatuni aus der\nFörderliste?", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.nachweisFuer", tooltip="Universität, Fachhochschule, Theologische Lehranstalt oder Privatuni aus der Förderliste?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244266/NOR40244266.html", fillcolor="#dbe9f7"];
+  "k-weiter4b" [label="Weiter mit Bild 4b.", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.diplomFristEingehalten", tooltip="Weiter mit Bild 4b.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244266/NOR40244266.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-andere-erfolg" [label="Offen: An Pädagogischen\nHochschulen und\nKonservatorien gelten\neigene Nachweise. Fragen\nSie dort.", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.Studienart", tooltip="Offen: An Pädagogischen Hochschulen und Konservatorien gelten eigene Nachweise. Fragen Sie dort.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244262/NOR40244262.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-erfolg-offen" [label="Offen: Sammeln Sie Ihre\nZeugnisse und fragen Sie\nbei der Stipendienstelle.\nAntragsfrist beachten\n(Bild 6).", URL="docs/AustrianLawLean/StudFG/Beihilfe.html#AustrianLawLean.StudFG.Beihilfe.nachweisFuer", tooltip="Offen: Sammeln Sie Ihre Zeugnisse und fragen Sie bei der Stipendienstelle. Antragsfrist beachten (Bild 6).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244266/NOR40244266.html", fillcolor="#d0d0d0", peripheries=2];
+  "uni" -> "k-weiter4b" [label="ja"];
+  "uni" -> "k-andere-erfolg" [label="nein"];
+  "uni" -> "k-erfolg-offen" [label="unklar"];
+}

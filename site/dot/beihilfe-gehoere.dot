@@ -1,0 +1,21 @@
+digraph "Bild 1a: Gehöre ich dazu?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 1a: Gehöre ich dazu?"; labelloc=t; fontname="Helvetica";
+  "einr" [label="Ordentliches Studium an\nöffentlicher Universität,\nFachhochschule,\nPädagogischer Hochschule\noder Theologischer\nLehranstalt in Österreich?", URL="docs/AustrianLawLean/StudFG/DiagrammStudienbeihilfe.html#AustrianLawLean.StudFG.DiagrammStudienbeihilfe.Lage1", tooltip="Ordentliches Studium an öffentlicher Universität, Fachhochschule, Pädagogischer Hochschule oder Theologischer Lehranstalt in Österreich?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244257/NOR40244257.html", fillcolor="#dbe9f7"];
+  "andere" [label="Was davon trifft zu?", URL="docs/AustrianLawLean/StudFG/DiagrammStudienbeihilfe.html#AustrianLawLean.StudFG.DiagrammStudienbeihilfe.Lage1", tooltip="Was davon trifft zu?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244257/NOR40244257.html", fillcolor="#f2f2f2"];
+  "k-weiter1b" [label="Weiter mit Bild 1b.", URL="docs/AustrianLawLean/StudFG/DiagrammStudienbeihilfe.html#AustrianLawLean.StudFG.DiagrammStudienbeihilfe.Lage1", tooltip="Weiter mit Bild 1b.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244258/NOR40244258.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-suedtirol" [label="Für Studien in\nSüdtirol gibt es\neine\nStudienunterstützung\nmit eigenen Regeln,\nohne Rechtsanspruch.\nFragen Sie bei der\nStipendienstelle.", URL="docs/AustrianLawLean/StudFG/DiagrammStudienbeihilfe.html#AustrianLawLean.StudFG.DiagrammStudienbeihilfe.Lage1", tooltip="Für Studien in Südtirol gibt es eine Studienunterstützung mit eigenen Regeln, ohne Rechtsanspruch. Fragen Sie bei der Stipendienstelle.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244257/NOR40244257.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-vorbereitung" [label="Auch die\nVorbereitung wird\ngefördert: 1\nSemester, bei mehr\nals 2\nPrüfungsfächern\nhöchstens 2. Fragen\nSie die\nStipendienstelle und\nbeantragen Sie\nfristgerecht.", URL="docs/AustrianLawLean/StudFG/DiagrammStudienbeihilfe.html#AustrianLawLean.StudFG.DiagrammStudienbeihilfe.Lage1", tooltip="Auch die Vorbereitung wird gefördert: 1 Semester, bei mehr als 2 Prüfungsfächern höchstens 2. Fragen Sie die Stipendienstelle und beantragen Sie fristgerecht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244257/NOR40244257.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-einr-nein" [label="Keine\nStudienbeihilfe nach\ndiesem Gesetz. Für\nLehrlinge, Schüler\nund andere\nAusbildungen gibt es\neigene Förderungen.", URL="docs/AustrianLawLean/StudFG/DiagrammStudienbeihilfe.html#AustrianLawLean.StudFG.DiagrammStudienbeihilfe.Lage1", tooltip="Keine Studienbeihilfe nach diesem Gesetz. Für Lehrlinge, Schüler und andere Ausbildungen gibt es eigene Förderungen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244257/NOR40244257.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-einr-offen" [label="Offen: Fragen Sie\nbei der\nStipendienstelle, ob\nIhr Studium\ngefördert wird.", URL="docs/AustrianLawLean/StudFG/DiagrammStudienbeihilfe.html#AustrianLawLean.StudFG.DiagrammStudienbeihilfe.Lage1", tooltip="Offen: Fragen Sie bei der Stipendienstelle, ob Ihr Studium gefördert wird.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244257/NOR40244257.html", fillcolor="#d0d0d0", peripheries=2];
+  "einr" -> "k-weiter1b" [label="ja"];
+  "einr" -> "andere" [label="nein"];
+  "andere" -> "k-weiter1b" [label="Privatuni oder\nKonservatorium,\ngefördertes Studium"];
+  "andere" -> "k-suedtirol" [label="Uni/FH in\nSüdtirol"];
+  "andere" -> "k-vorbereitung" [label="Vorbereitung auf\nStudienberechtigung oder\nFH-Zusatzprüfung"];
+  "andere" -> "k-einr-nein" [label="nichts davon"];
+  "andere" -> "k-einr-offen" [label="unklar"];
+  "einr" -> "k-einr-offen" [label="unklar"];
+}

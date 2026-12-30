@@ -26,15 +26,22 @@
       "gesetzesnummer": "20011619",
       "art": "§",
       "nummer": "5",
-      "dokumentnummer": "NOR40242352",
-      "hash": "sha256:8d06154d2de780ff6771fa76ceacc6d40d82af523ac69fb63d8ab5c43e67d570",
+      "dokumentnummer": "NOR40283079",
+      "hash": "sha256:2a9d7604f19e90b3668b44cdcf3db30e3b1990519699ad7b94d2140734a7e9b0",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-13",
+      "hash_stand": "2026-12-30",
       "dateien": [
+        "AustrianLawLean/EAG/Herkunftsnachweis.lean",
         "AustrianLawLean/EAG/Marktpraemie.lean",
-        "AustrianLawLean/EAG/Herkunftsnachweis.lean"
+        "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
       ],
-      "notiz": "Begriffsbestimmungen (Gemeinschaft, Herkunftsnachweis, Marktprämie-Begriffe)"
+      "notiz": "Begriffsbestimmungen (Gemeinschaft, Herkunftsnachweis, Marktprämie-Begriffe)",
+      "historisch": [
+        "NOR40242352"
+      ],
+      "bekannt": [
+        "NOR40283084"
+      ]
     },
     {
       "kurz": "EAG",
@@ -62,7 +69,10 @@
       "dateien": [
         "AustrianLawLean/EAG/Marktpraemie.lean"
       ],
-      "notiz": "Allgemeine Förderungsvoraussetzungen (Technologien, Grenzen)"
+      "notiz": "Allgemeine Förderungsvoraussetzungen (Technologien, Grenzen)",
+      "bekannt": [
+        "NOR40283089"
+      ]
     },
     {
       "kurz": "EAG",
@@ -94,7 +104,10 @@
       "dateien": [
         "AustrianLawLean/EAG/Marktpraemie.lean"
       ],
-      "notiz": "Referenzmarktpreis"
+      "notiz": "Referenzmarktpreis",
+      "bekannt": [
+        "NOR40283090"
+      ]
     },
     {
       "kurz": "EAG",
@@ -108,7 +121,10 @@
       "dateien": [
         "AustrianLawLean/EAG/Marktpraemie.lean"
       ],
-      "notiz": "Referenzmarktwert"
+      "notiz": "Referenzmarktwert",
+      "bekannt": [
+        "NOR40283091"
+      ]
     },
     {
       "kurz": "EAG",
@@ -122,7 +138,10 @@
       "dateien": [
         "AustrianLawLean/EAG/Marktpraemie.lean"
       ],
-      "notiz": "Auszahlung der Marktprämie"
+      "notiz": "Auszahlung der Marktprämie",
+      "bekannt": [
+        "NOR40283092"
+      ]
     },
     {
       "kurz": "EAG",
@@ -220,7 +239,10 @@
       "dateien": [
         "AustrianLawLean/EAG/Investitionszuschuss.lean"
       ],
-      "notiz": "Investitionszuschüsse für Photovoltaikanlagen und Stromspeicher; in Kraft seit 2024-01-01"
+      "notiz": "Investitionszuschüsse für Photovoltaikanlagen und Stromspeicher; in Kraft seit 2024-01-01",
+      "bekannt": [
+        "NOR40283114"
+      ]
     },
     {
       "kurz": "EAG",
@@ -235,7 +257,10 @@
         "AustrianLawLean/EAG/Foerdermittel.lean",
         "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
       ],
-      "notiz": "Kostenbefreiung für einkommensschwache Haushalte; in Kraft seit 2026-01-01"
+      "notiz": "Kostenbefreiung für einkommensschwache Haushalte; in Kraft seit 2026-01-01",
+      "bekannt": [
+        "NOR40283131"
+      ]
     },
     {
       "kurz": "EAG",
@@ -265,7 +290,10 @@
         "AustrianLawLean/EAG/Foerdermittel.lean",
         "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
       ],
-      "notiz": "Erneuerbaren-Förderpauschale (Berechnungsbasis, Teiljahr, Rückvergütung); in Kraft seit 2024-01-01"
+      "notiz": "Erneuerbaren-Förderpauschale (Berechnungsbasis, Teiljahr, Rückvergütung); in Kraft seit 2024-01-01",
+      "bekannt": [
+        "NOR40283132"
+      ]
     },
     {
       "kurz": "EAG",
@@ -280,7 +308,10 @@
         "AustrianLawLean/EAG/Gemeinschaft.lean",
         "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
       ],
-      "notiz": "Förderungen für Gemeinschaften (Hälfte der erzeugten Menge)"
+      "notiz": "Förderungen für Gemeinschaften (Hälfte der erzeugten Menge)",
+      "bekannt": [
+        "NOR40283138"
+      ]
     },
     {
       "kurz": "EAG",
@@ -295,7 +326,10 @@
         "AustrianLawLean/EAG/Herkunftsnachweis.lean",
         "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
       ],
-      "notiz": "Eigenversorgung, Registrierung, Grenze 0,8 kW"
+      "notiz": "Eigenversorgung, Registrierung, Grenze 0,8 kW",
+      "bekannt": [
+        "NOR40283140"
+      ]
     },
     {
       "kurz": "EAG",
@@ -310,7 +344,10 @@
         "AustrianLawLean/EAG/Herkunftsnachweis.lean",
         "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
       ],
-      "notiz": "Herkunftsnachweise: Stückelung, Gültigkeit zwölf Monate"
+      "notiz": "Herkunftsnachweise: Stückelung, Gültigkeit zwölf Monate",
+      "bekannt": [
+        "NOR40283141"
+      ]
     },
     {
       "kurz": "EAG",
@@ -326,6 +363,30 @@
         "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
       ],
       "notiz": "Strafbestimmungen"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "56a",
+      "dokumentnummer": "NOR40283150",
+      "dateien": [
+        "AustrianLawLean/EAG/Investitionszuschuss.lean"
+      ],
+      "gilt_ab": "2027-01-01"
+    },
+    {
+      "kurz": "EAG",
+      "gesetzesnummer": "20011619",
+      "art": "§",
+      "nummer": "103",
+      "dokumentnummer": "NOR40283149",
+      "hash": "sha256:769ebfa59c48acb17e5f87d66bc11d04c4f0ee087f8a420106c12511908c863b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/EAG/Investitionszuschuss.lean"
+      ]
     }
   ],
   "judikatur": [

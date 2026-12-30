@@ -17,6 +17,60 @@
         "AustrianLawLean/HG/Beitrag.lean"
       ],
       "notiz": "BGBl. II Nr. 218/2019, nur § 4"
+    },
+    {
+      "kurz": "Studienbeitragsverordnung",
+      "gesetzesnummer": "20010724",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40246753",
+      "hash": "sha256:8d2bb089a187a5ec263fc865f6dfc9e91d386b81d3bdab7121830596634fd5fc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/UG/DiagrammStudienbeitrag.lean"
+      ]
+    },
+    {
+      "kurz": "Studienbeitragsverordnung",
+      "gesetzesnummer": "20010724",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40246754",
+      "hash": "sha256:5330e280a1e576d28d804e463f21b1a7d34f58c2f80e1c9066a9c67aa210e864",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/UG/DiagrammStudienbeitrag.lean"
+      ]
+    },
+    {
+      "kurz": "Studienbeitragsverordnung",
+      "gesetzesnummer": "20010724",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "NOR40281337",
+      "hash": "sha256:0690abfcd0d2e6941fd423715c3b216d606723a1c982c4d22b5bbb685c92eb8a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/UG/DiagrammStudienbeitrag.lean",
+        "AustrianLawLean/UG/Studienbeitrag.lean"
+      ]
+    },
+    {
+      "kurz": "Studienbeitragsverordnung",
+      "gesetzesnummer": "20010724",
+      "art": "§",
+      "nummer": "4b",
+      "dokumentnummer": "NOR40281338",
+      "hash": "sha256:0085199f198ef6e6b4ec5d9138a21194c9c34559df5cede67e3420ce0a5ff618",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/UG/DiagrammStudienbeitrag.lean",
+        "AustrianLawLean/UG/Studienbeitrag.lean"
+      ]
     }
   ]
 }

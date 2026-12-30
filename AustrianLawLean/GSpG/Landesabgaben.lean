@@ -5,7 +5,8 @@ import AustrianLawLean.Grundlagen.Bundesland
 /-!
 # Zuschläge der Länder und Landesabgaben auf Glücksspiel und Wetten
 
-Fassung: RIS, geltende Fassung vom 7. Dezember 2026, CC BY 4.0. Bundesrecht: FAG 2024 § 15 (`NOR40258543`), GSpG § 57 Abs 3 und 4 (`NOR40269942`, siehe `GSpG.Gluecksspielabgabe`). Landesrecht (je Land eine Tabelle; die Suche im
+Fassung: RIS, geltende Fassung vom 7. Dezember 2026, CC BY 4.0. Bundesrecht: FAG 2024 § 15 (`NOR40258543`), GSpG § 57 Abs 3 und 4 (`NOR40282765`, idF BGBl. I Nr. 128/2026 seit 29. Dezember 2026; Sätze unverändert, die Video-Lotterie-Terminals
+stehen nicht mehr in Abs 3 und 4, unter alter Konzession gilt das frühere Recht bis 31. Dezember 2028, § 60 Abs 57; siehe `GSpG.Gluecksspielabgabe`). Landesrecht (je Land eine Tabelle; die Suche im
 RIS war nicht erschöpfend, siehe „Nicht modelliert“): Wien `LWI40002425` (Wiener Bundesautomaten- und VLT-Zuschlagsabgabengesetz § 1), `LWI40018000` (Wiener Wettterminalabgabegesetz § 3, ab 1. März 2026), `LWI40011485` (Wiener
 Glücksspielautomatenabgabegesetz § 1); Burgenland `LBG40011472` und `LBG40011473` (Gesetzesnummer 20000810); Kärnten `LKT40020913` und `LKT40009808` (K-WZG, Gesetzesnummer 20000258); Steiermark `LST40019466` (Steiermärkisches BA-VLT-Zuschlagsgesetz),
 `LST40036623` (Wettterminalabgabegesetz 2018, § 3 ab 1. September 2026) und `LST40022248` (bis 31. August 2026); Tirol `LTI40039464` und `LTI40039465` (Tiroler Zuschlagsabgabegesetz), `LTI40044611` (Tiroler Vergnügungssteuergesetz 2017 § 2);

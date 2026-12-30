@@ -1,0 +1,17 @@
+digraph "Bild 6: Außerordentlich" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 6: Außerordentlich"; labelloc=t; fontname="Helvetica";
+  "rekt" [label="Hat das Rektorat für Sie\neinen Erlassgrund\nfestgelegt, der zutrifft?", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.studienbeitrag", tooltip="Hat das Rektorat für Sie einen Erlassgrund festgelegt, der zutrifft?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269699/NOR40269699.html", fillcolor="#dbe9f7"];
+  "ukr" [label="Ukrainische\nStaatsbürgerschaft, im\nWintersemester 2026/27?", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.Erlass", tooltip="Ukrainische Staatsbürgerschaft, im Wintersemester 2026/27?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40281338/NOR40281338.html", fillcolor="#f2f2f2"];
+  "k-erlass" [label="Erlass beantragen, bis\n30. September (Winter) oder\nEnde Februar (Sommer), wenn die\nUni nichts anderes sagt, an\njeder Uni getrennt. Nachweise\nzu spät: zahlen, dann\nzurückholen (Bild 8). Den\nÖH-Beitrag zahlen Sie.\nWeiter mit Bild 7.", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.erlassAntragBis", tooltip="Erlass beantragen, bis 30. September (Winter) oder Ende Februar (Sommer), wenn die Uni nichts anderes sagt, an jeder Uni getrennt. Nachweise zu spät: zahlen, dann zurückholen (Bild 8). Den ÖH-Beitrag zahlen Sie. Weiter mit Bild 7.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40246755/NOR40246755.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-zahlen" [label="Zahlen: 363,36 Euro je\nSemester, im Voraus, dazu\nden ÖH-Beitrag (26,20 Euro,\n2026/27). Ukraine: Für\nSommer 2027 gibt es noch\nkeine Regel. Vorher prüfen,\nsonst Rückerstattung\nversuchen. Weiter mit Bild 7.", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.beitragStandardCent", tooltip="Zahlen: 363,36 Euro je Semester, im Voraus, dazu den ÖH-Beitrag (26,20 Euro, 2026/27). Ukraine: Für Sommer 2027 gibt es noch keine Regel. Vorher prüfen, sonst Rückerstattung versuchen. Weiter mit Bild 7.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269698/NOR40269698.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-erlass-offen" [label="Offen: Beantragen Sie den\nErlass mit Nachweisen, an\njeder Uni getrennt. Ist er\nnicht rechtzeitig bewilligt,\nzahlen Sie und holen den\nBeitrag zurück (Bild 8).\nWeiter mit Bild 7.", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.hatErlassgrund", tooltip="Offen: Beantragen Sie den Erlass mit Nachweisen, an jeder Uni getrennt. Ist er nicht rechtzeitig bewilligt, zahlen Sie und holen den Beitrag zurück (Bild 8). Weiter mit Bild 7.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269699/NOR40269699.html", fillcolor="#d0d0d0", peripheries=2];
+  "rekt" -> "k-erlass" [label="ja"];
+  "rekt" -> "ukr" [label="nein"];
+  "ukr" -> "k-erlass" [label="ja"];
+  "ukr" -> "k-zahlen" [label="nein"];
+  "ukr" -> "k-erlass-offen" [label="unklar"];
+  "rekt" -> "k-erlass-offen" [label="unklar"];
+}

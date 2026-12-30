@@ -1,0 +1,26 @@
+digraph "Bild 6: Freiwillig wiederholen\n(wer aufsteigen darf)\nUnsicher? Ansuchen und nachfragen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 6: Freiwillig wiederholen\n(wer aufsteigen darf)\nUnsicher? Ansuchen und nachfragen."; labelloc=t; fontname="Helvetica";
+  "sem" [label="Semestrierte Oberstufe\n(ab der 10.\nSchulstufe)?", URL="docs/AustrianLawLean/SchUG/Wiederholen.html#AustrianLawLean.SchUG.Wiederholen.Freiwillig.bewilligen", tooltip="Semestrierte Oberstufe (ab der 10. Schulstufe)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245004/NOR40245004.html", fillcolor="#dbe9f7"];
+  "semB" [label="Aufholen eines\nRückstands, Einordnung\nin die Klasse zu\nerwarten, Sie können\ndem Unterricht folgen,\nund die Höchstdauer\nbleibt gewahrt?", URL="docs/AustrianLawLean/SchUG/Wiederholen.html#AustrianLawLean.SchUG.Wiederholen.Freiwillig.bewilligen", tooltip="Aufholen eines Rückstands, Einordnung in die Klasse zu erwarten, Sie können dem Unterricht folgen, und die Höchstdauer bleibt gewahrt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245004/NOR40245004.html", fillcolor="#f2f2f2"];
+  "grenze" [label="Schon einmal\nfreiwillig wiederholt,\noder letzte Klasse\neiner Schulart (außer\n4. Volksschule und\nletzte Klasse der\nSonderschule)?", URL="docs/AustrianLawLean/SchUG/Wiederholen.html#AustrianLawLean.SchUG.Wiederholen.Freiwillig.bewilligen", tooltip="Schon einmal freiwillig wiederholt, oder letzte Klasse einer Schulart (außer 4. Volksschule und letzte Klasse der Sonderschule)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245004/NOR40245004.html", fillcolor="#f2f2f2"];
+  "grund" [label="Rückstand aus\nEntwicklung, Umfeld\noder Gesundheit, den\nSie aufholen wollen?", URL="docs/AustrianLawLean/SchUG/Wiederholen.html#AustrianLawLean.SchUG.Wiederholen.Freiwillig.bewilligen", tooltip="Rückstand aus Entwicklung, Umfeld oder Gesundheit, den Sie aufholen wollen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245004/NOR40245004.html", fillcolor="#f2f2f2"];
+  "folgen" [label="Passen Sie in die neue\nKlasse, können dem\nUnterricht folgen, und\nbleibt die Höchstdauer\ngewahrt?", URL="docs/AustrianLawLean/SchUG/Wiederholen.html#AustrianLawLean.SchUG.Wiederholen.Freiwillig.bewilligen", tooltip="Passen Sie in die neue Klasse, können dem Unterricht folgen, und bleibt die Höchstdauer gewahrt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245004/NOR40245004.html", fillcolor="#f2f2f2"];
+  "k-fw-ja" [label="Sie können ansuchen:\nDie Klassenkonferenz\nmuss bewilligen. Sie\ndürfen trotzdem auch\naufsteigen.\n(Höchstdauer\nbeachten.)", URL="docs/AustrianLawLean/SchUG/Wiederholen.html#AustrianLawLean.SchUG.Wiederholen.Freiwillig.bewilligen", tooltip="Sie können ansuchen: Die Klassenkonferenz muss bewilligen. Sie dürfen trotzdem auch aufsteigen. (Höchstdauer beachten.)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245004/NOR40245004.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-fw-kein" [label="Kein Anspruch auf eine\nBewilligung. Fragen\nSie trotzdem in der\nSchule, welche Wege es\nnoch gibt.", URL="docs/AustrianLawLean/SchUG/Wiederholen.html#AustrianLawLean.SchUG.Wiederholen.Freiwillig.bewilligen", tooltip="Kein Anspruch auf eine Bewilligung. Fragen Sie trotzdem in der Schule, welche Wege es noch gibt.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245004/NOR40245004.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-fw-nein" [label="Nicht möglich:\nFreiwillig wiederholen\ngeht nur einmal und\nnicht in der letzten\nKlasse einer Schulart.", URL="docs/AustrianLawLean/SchUG/Wiederholen.html#AustrianLawLean.SchUG.Wiederholen.Freiwillig.bewilligen", tooltip="Nicht möglich: Freiwillig wiederholen geht nur einmal und nicht in der letzten Klasse einer Schulart.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245004/NOR40245004.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-fw-offen" [label="Offen: Sprechen Sie\nmit dem\nKlassenvorstand und\nstellen Sie das\nAnsuchen. Die\nKlassenkonferenz\nentscheidet.", URL="docs/AustrianLawLean/SchUG/Wiederholen.html#AustrianLawLean.SchUG.Wiederholen.Freiwillig.bewilligen", tooltip="Offen: Sprechen Sie mit dem Klassenvorstand und stellen Sie das Ansuchen. Die Klassenkonferenz entscheidet.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40245004/NOR40245004.html", fillcolor="#d0d0d0", peripheries=2];
+  "sem" -> "semB" [label="ja"];
+  "semB" -> "k-fw-ja" [label="ja"];
+  "semB" -> "k-fw-kein" [label="nein"];
+  "sem" -> "grenze" [label="nein"];
+  "grenze" -> "k-fw-nein" [label="ja"];
+  "grenze" -> "grund" [label="nein"];
+  "grund" -> "folgen" [label="ja"];
+  "folgen" -> "k-fw-ja" [label="ja"];
+  "folgen" -> "k-fw-kein" [label="nein"];
+  "grund" -> "k-fw-kein" [label="nein"];
+  "sem" -> "k-fw-offen" [label="unklar"];
+}
