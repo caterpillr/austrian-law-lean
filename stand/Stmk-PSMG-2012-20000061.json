@@ -31,6 +31,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-30",
       "dateien": [
+        "AustrianLawLean/StmkPSMG/Aufbrauchsfrist.lean",
+        "AustrianLawLean/StmkPSMG/Aufzeichnungen.lean",
         "AustrianLawLean/StmkPSMG/Ausbildung.lean"
       ],
       "historisch": [
@@ -86,6 +88,76 @@
         "AustrianLawLean/StmkPSMG/Ausbildung.lean"
       ],
       "notiz": "Abs 2, 3, 5 zitiert (Inkrafttreten § 3 Abs 1, § 20 Abs 1)"
+    },
+    {
+      "kurz": "Stmk. PSMG 2012",
+      "gesetzesnummer": "20000061",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40018059",
+      "hash": "sha256:17ebaee4ebba9354a30f6867cc3da48ea453aa1bff5fea1ca5c4634005520825",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkPSMG/Geraete.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. PSMG 2012",
+      "gesetzesnummer": "20000061",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40018060",
+      "hash": "sha256:114422b8e50fad3402a4cb4ccb149a782977d6bfd8f8f642567c5469387d6a47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkPSMG/Bescheinigung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. PSMG 2012",
+      "gesetzesnummer": "20000061",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40000814",
+      "hash": "sha256:704e8da1ab949de794d641e88221cd7d32695297a156686e12c5ec9121bc4e67",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkPSMG/Bescheinigung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. PSMG 2012",
+      "gesetzesnummer": "20000061",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LST40018061",
+      "hash": "sha256:5904fbdccba28ce9417390dd9fd3b253a6a962ce289bf861094b28bcff8d5546",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkPSMG/Bescheinigung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. PSMG 2012",
+      "gesetzesnummer": "20000061",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "22b",
+      "dokumentnummer": "LST40036117",
+      "hash": "sha256:28ae094957245a951968bb40b111d3e7c6094543c9ea7a739465252d69a1944c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkPSMG/Aufzeichnungen.lean"
+      ]
     }
   ]
 }

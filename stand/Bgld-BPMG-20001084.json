@@ -1,0 +1,20 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20001084",
+  "normen": [
+    {
+      "kurz": "Bgld. BPMG",
+      "gesetzesnummer": "20001084",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LBG40026951",
+      "hash": "sha256:7143ac81948420c17b3abdfe9d8e119990859926784d1d9bc4b25d7510069ef4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldBauprodG/Strafen.lean"
+      ]
+    }
+  ]
+}

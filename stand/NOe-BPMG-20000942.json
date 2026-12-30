@@ -1,0 +1,20 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000942",
+  "normen": [
+    {
+      "kurz": "NÖ BPMG",
+      "gesetzesnummer": "20000942",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LNO40068028",
+      "hash": "sha256:e638a4a096bdf1540353152828b156d3e89e661192504de7bea04ecede660056",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/NOeBauprodG/Strafen.lean"
+      ]
+    }
+  ]
+}

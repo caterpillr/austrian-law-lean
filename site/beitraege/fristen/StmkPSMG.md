@@ -1,0 +1,3 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Steiermark: eine berufliche Verwendung von Pflanzenschutzmitteln aufzeichnen | 2 Tage | Verwendung | nicht sicher, früher handeln | Verwaltungsstrafe | [§ 3 Stmk. PflSchMG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40036114/LST40036114.html) · [Modell](AustrianLawLean/StmkPSMG/Aufzeichnungen.lean) |
+| Steiermark: ein beruflich verwendetes Pflanzenschutzgerät wieder überprüfen lassen (letzte Überprüfung ab 2021, soweit keine Verordnung etwas anderes bestimmt) | 3 Jahre | letzte Überprüfung | nicht sicher, früher handeln | Verwaltungsstrafe | [§ 5 Stmk. PflSchMG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40018059/LST40018059.html) · [Modell](AustrianLawLean/StmkPSMG/Geraete.lean) |
