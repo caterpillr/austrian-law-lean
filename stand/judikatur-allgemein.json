@@ -3475,6 +3475,14 @@
       "dateien": [
         "AustrianLawLean/EZulG/Einsatzzulage.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Oö. Landesrechnungshofgesetz 2013",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/OoeLRH/Pruefung.lean"
+      ]
     }
   ]
 }

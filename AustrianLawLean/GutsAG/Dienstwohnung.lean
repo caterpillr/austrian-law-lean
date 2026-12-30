@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Gutsangestelltengesetz (Gesetzesnummer `10008073`), Stand 29. Dezember 2026, abgerufen am 28. Dezember 2026.
-Dokumentnummern: § 21 `NOR12092524`, § 23 `NOR12092527`, § 27 `NOR12092531` (alle seit 1. 11. 1923; im RIS ist keine andere
+Dokumentnummern: § 21 (`NOR12092524`), § 23 (`NOR12092527`), § 27 (`NOR12092531`) (alle seit 1. 11. 1923; im RIS ist keine andere
 Fassung dieser Paragraphen eingetragen).
 
 Zitate (Wortlaut der Fassung):
@@ -45,6 +45,11 @@ Räumung der Dienstwohnung fällig wird, ist nicht sittenwidrig.« Zu §§ 23 un
 
 Die Paragraphen gelten seit 1. 11. 1923 (§ 42 Abs 1); eine spätere Änderung ist im RIS nicht eingetragen. Die Fristfunktionen
 rechnen mit Wochentagen ab dem Jahr 2000: Für einen früheren Stichtag (Todestag, Auflösung) geben sie `none`.
+
+## Fristen im Frühjahr 2020
+
+Die Räumungsfristen sind materiellrechtliche Fristen, keine Fristen für eine Eingabe bei Gericht oder Behörde. Ob Vorschriften
+aus Anlass von COVID-19 eine Räumung im Frühjahr 2020 aufgeschoben haben, ist nicht geprüft und nicht gerechnet.
 
 ## Nicht modelliert
 

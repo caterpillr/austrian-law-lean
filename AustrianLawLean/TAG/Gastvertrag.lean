@@ -7,8 +7,8 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Theaterarbeitsgesetz (Gesetzesnummer `20007012`), Stand 29. Dezember 2026, abgerufen am 28. Dezember 2026.
-Dokumentnummern: § 41 `NOR40263207` (seit 1. 9. 2025), § 41 `NOR40123192` (1. 1. 2011 bis 31. 8. 2025), § 46 `NOR40263210`
-(seit 19. 7. 2024).
+Dokumentnummern: § 41 (`NOR40263207`), seit 1. 9. 2025, davor `NOR40123192` (1. 1. 2011 bis 31. 8. 2025); § 46 (`NOR40263210`),
+seit 19. 7. 2024.
 
 Zitate (Wortlaut der Fassung):
 

@@ -8,8 +8,8 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Gutsangestelltengesetz (Gesetzesnummer `10008073`), Stand 29. Dezember 2026, abgerufen am 28. Dezember 2026.
-Dokumentnummern: § 29 `NOR12092533` (seit 1. 8. 1971), § 30 `NOR40119791` und § 31 `NOR40119792` (beide seit 1. 8. 2010),
-§ 34 `NOR12092538` (seit 1. 11. 1923). Geändert wurden 2010 nach § 42 Abs 11 nur § 30 Abs 4 und § 31 Abs 2; die hier
+Dokumentnummern: § 29 (`NOR12092533`) (seit 1. 8. 1971), § 30 (`NOR40119791`) und § 31 (`NOR40119792`) (beide seit 1. 8. 2010),
+§ 34 (`NOR12092538`) (seit 1. 11. 1923). Geändert wurden 2010 nach § 42 Abs 11 nur § 30 Abs 4 und § 31 Abs 2; die hier
 gerechneten Absätze nennt er nicht.
 
 Zitate (Wortlaut der Fassung):

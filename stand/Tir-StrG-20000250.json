@@ -382,6 +382,230 @@
       "dateien": [
         "AustrianLawLean/TirStrG/Bausperre.lean"
       ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000250",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LTI40019071",
+      "hash": "sha256:e107b80ffb5d7fae0daf8bfb9e6b813631cf37d0d780c17b29f05223ee0ad2f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Interessentschaft.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000250",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LTI40050628",
+      "hash": "sha256:344d60c5feb905b7ad9bbd691f5f8d80d148f30a96d3523177943f83dee98226",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Interessentschaft.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000250",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LTI40019076",
+      "hash": "sha256:024de6600ab5b9a19ce8881acb1230131bd2d5271deb7c0a2d7f424b39976814",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Interessentschaft.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000250",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LTI40019079",
+      "hash": "sha256:f1fc494b232438cf49cb67f6e166a500638d5cfff20be6e560ade5ac42b02c14",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Interessentschaft.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000250",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LTI40019080",
+      "hash": "sha256:5af1d147b3f57c3c16d363db46d5d0f95724681fcf53a480b1235e222f54f1cc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Interessentschaft.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000250",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LTI40049840",
+      "hash": "sha256:9e020a9fd4fe1070911deacb63489af303e709011c8af4446f351abfce2c2034",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Interessentschaft.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000250",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LTI40049841",
+      "hash": "sha256:565f7a8155ecd1b7dfb8c763a2485d854a621bbab3155e99c80d2c39c238e386",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Interessentschaft.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000250",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LTI40019084",
+      "hash": "sha256:8c81b3953f63524b4c4765b0266f2c52c38e221576cb833bc54cb2be14e8c3f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Interessentschaft.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000250",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LTI40019085",
+      "hash": "sha256:e687bb15f869dc7ed55eac28def7e2106813552f7471a2bb03287f8c9ba105ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Interessentschaft.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000250",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LTI40039642",
+      "hash": "sha256:71a16a10c1f142e9e10a622d7f7e04d8098bc9a7579df9c7c921ef84ac6dbbbc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000250",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LTI40019099",
+      "hash": "sha256:e6cdb5ded0959c53c5d2f4c5481e34632424205332bbce41ba665c3d4f945aae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000250",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "LTI40019101",
+      "hash": "sha256:98ef0731ced2337ad20a815891dba056efb7399788447464310f87c902f17929",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Tir. StrG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000250",
+      "art": "§",
+      "nummer": "74b",
+      "dokumentnummer": "LTI40019129",
+      "hash": "sha256:8d497ecf635f5b5e7cfbceb5be3fe060a3524e697a6e539eb7c6eaa8609eb15a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Bewilligung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Tir. StrG §20",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Interessentschaft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Tir. StrG §23",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Interessentschaft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Tir. StrG §28",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Interessentschaft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Tir. StrG §44",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Bewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Tir. StrG §48",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TirStrG/Bewilligung.lean"
+      ]
     }
   ]
 }
