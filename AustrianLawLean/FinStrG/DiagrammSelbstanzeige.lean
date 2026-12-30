@@ -8,7 +8,8 @@ import AustrianLawLean.FinStrG.Verjaehrung
 
 Fassung: RIS, geltende Fassung am 30. Dezember 2026, verglichen mit dem 1. Jänner 2027 (§§ 14, 29, 31 gleich; §§ 207, 212 BAO
 gleich), CC BY 4.0. § 8 (`NOR40173948`), § 14 (`NOR40273557`), § 29 (`NOR40218770`), § 31 (`NOR40264216`), § 49a (`NOR40123234`),
-§ 49b (`NOR40185974`), § 49c (`NOR40218699`), § 49e (`NOR40254687`), § 139 BAO (`NOR12043913`).
+§ 49b (`NOR40185974`), § 49c (`NOR40218699`), § 49e (`NOR40254687`), § 139 BAO (`NOR12043913`). Zusätzlich gelesen: §§ 51, 51b (`NOR40173953`, `NOR40264221`),
+§ 53 (`NOR40273562`), § 208 BAO (`NOR40143753`).
 
 Sieben Bilder: Art der Verfehlung, Sperrgründe, Prüfung, Inhalt und Behörde, Zahlungsfrist, Zahlung, Verjährung. Die
 Weichen rechnen die Module `FinStrG/Selbstanzeige`, `FinStrG/Ordnungswidrigkeiten` und `FinStrG/Verjaehrung`.
@@ -27,6 +28,9 @@ Weichen rechnen die Module `FinStrG/Selbstanzeige`, `FinStrG/Ordnungswidrigkeite
   noch keine; ob eine Handlung eine war, ist eine Wertung.
 * Ob die Zahlung „mit schuldbefreiender Wirkung“ erfolgt ist, ist eine Eingabe.
 * Der Baum nimmt an, dass eine laufende Prüfung bekanntgegeben ist (§ 29 Abs 6).
+* Bild 7 fragt bei den Ordnungswidrigkeiten zusätzlich, ob Steuer zu wenig gezahlt wurde (§ 51 Abs 1: ‚ohne hiedurch den Tatbestand
+  eines anderen Finanzvergehens zu erfüllen‘); diese Vorfrage hat kein Modell. Den Fristbeginn (§ 31 Abs 1, § 208 Abs 1 lit a BAO) nennt
+  die Überschrift, die Höchstfrist des § 31 Abs 5 nur die Seite.
 
 ## Nicht modelliert
 
@@ -57,7 +61,7 @@ structure Lage where
   meldung : Wertung := .offen
   jahrVorbei : Wertung := .offen
   leicht : Wertung := .offen
-  nichtFrisch : Wertung := .offen
+  frisch : Wertung := .offen
   verfolgung : Wertung := .offen
   entdeckt : Wertung := .offen
   zweite : Wertung := .offen
@@ -131,15 +135,16 @@ def artBaum : Baum Lage Blatt :=
  (.blatt .weiter2)) (.blatt .unklarArt)) (.blatt .unklarArt)
 
 def sperrBaum : Baum Lage Blatt :=
-  jaSonst "frisch" "Sicher nicht auf frischer\nTat ertappt worden?" Lage.nichtFrisch p29 (linkS `ergebnis)
+  .fragen3 "frisch" "Wurden Sie auf frischer Tat\nertappt?" Lage.frisch p29 (linkS `ergebnis)
+ (.blatt .spaetFrisch)
  (.fragen3 "verfolg" "Gab es wegen der Tat schon\neine Amtshandlung gegen\nSie, Beteiligte oder\nHehler als Verdächtige?" Lage.verfolgung p14 (linkS `verfolgungVorher)
  (.blatt .spaetVerfolg) (.fragen3 "entdeckt" "War die Tat schon zum Teil\nentdeckt und Sie wussten\ndas? Zoll: auch wenn die\nEntdeckung gleich\nbevorstand." Lage.entdeckt p29 (linkS `ergebnis)
- (.blatt .spaetEntdeckt) (.fragen3 "zweite" "Schon einmal Selbstanzeige\nzu derselben Abgabe (nicht\nnur Vorauszahlungen)?" Lage.zweite p29 (linkS `ergebnis)
+ (.blatt .spaetEntdeckt) (.fragen3 "zweite" "Schon einmal Selbstanzeige\nfür dieselbe Abgabe und\ndenselben Zeitraum, auch\nwenn es um einen anderen\nBetrag ging? (nicht nur\nVorauszahlungen)" Lage.zweite p29 (linkS `ergebnis)
  (.blatt .spaetZweit) (.blatt .weiter3) (.blatt .unklarSpaet)) (.blatt .unklarSpaet)) (.blatt .unklarSpaet))
- (.blatt .spaetFrisch)
+ (.blatt .unklarSpaet)
 
 def pruefBaum : Baum Lage Blatt :=
-  jaSonst "keine" "Ist sicher keine Prüfung\noder Nachschau\nangekündigt, bekannt oder\nschon da?" Lage.keinePruefung p29 (linkS `erhoehungGilt)
+  jaSonst "keine" "Ist sicher keine Prüfung,\nNachschau, Beschau oder\nAbfertigung angekündigt,\nbekannt oder schon da?" Lage.keinePruefung p29 (linkS `erhoehungGilt)
  (.blatt .weiter4)
  (jaSonst "vorbeginn" "Ist der Beginn der Prüfung\nnoch nicht vorbei (noch\nnicht da oder gerade erst\nam Anfang)?" Lage.nochBeginn p29 (linkS `ergebnis)
  (.blatt .zuschlag)
@@ -159,16 +164,16 @@ def fristBaum : Baum Lage Blatt :=
  (.blatt .fristAnzeige) (.blatt .fristBescheid) (.blatt .unklarFrist)
 
 def zahlBaum : Baum Lage Blatt :=
-  jaSonst "voll" "Alles fristgerecht und\nendgültig bezahlt?" Lage.alles p29 (linkS `ergebnis)
+  jaSonst "voll" "Alles, was Sie schulden\noder wofür Sie haften,\nfristgerecht und endgültig\nbezahlt?" Lage.alles p29 (linkS `ergebnis)
  (.blatt .bezahlt)
  (jaSonst "etwas" "Wenigstens ein Teil\nfristgerecht bezahlt?" Lage.teils p29 (linkS `ergebnis)
  (.blatt .teil)
  (.blatt .nichts))
 
 def verjBaum : Baum Lage Blatt :=
-  .fragen3 "betrug" "Abgabenbetrug über 500 000\n€ oder\ngrenzüberschreitender\nUmsatzsteuerbetrug?" Lage.betrug p31 (linkV `fristJahre)
- (.blatt .v10) (.fragen3 "fow" "Bloße Ordnungswidrigkeit\nwie verspätet gezahlte\nSelbstberechnung,\nversäumte Meldung oder\nAufzeichnung, falsche\nBelege?" Lage.fowDrei p31 (linkV `fristJahre)
- (.blatt .v3) (.fragen3 "fow1" "Andere\nFinanzordnungswidrigkeit?" Lage.fowEins p31 (linkV `fristJahre)
+  .fragen3 "betrug" "Abgabenbetrug mit mehr als\n500 000 € strafbestimmendem\nWertbetrag oder\ngrenzüberschreitender\nUmsatzsteuerbetrug?" Lage.betrug p31 (linkV `fristJahre)
+ (.blatt .v10) (.fragen3 "fow" "Nur verspätet gezahlte\nSelbstberechnung, eine\nSondermeldung (Schenkung,\nBericht, Gestaltung, §§ 49a\nbis 49e) oder absichtlich\nfalsche Belege, ohne dass\ndadurch Steuer zu wenig\ngezahlt wurde?" Lage.fowDrei p31 (linkV `fristJahre)
+ (.blatt .v3) (.fragen3 "fow1" "Nur eine andere versäumte\nMeldung, Aufzeichnung oder\nein Beleg (§ 51), und ist\ndadurch keine Steuer zu\nwenig gezahlt worden?" Lage.fowEins p31 (linkV `fristJahre)
  (.blatt .v1) (.blatt .v5) (.blatt .unklarV)) (.blatt .unklarV)) (.blatt .unklarV)
 
 /-! ## Die Texte -/
@@ -177,16 +182,16 @@ def Blatt.kasten : Blatt → Kasten
   | .kein29 => ⟨"k-kein29", "Keine Straffreiheit: Für\ndiese Meldungen gibt es\nkeine Selbstanzeige.\nTrotzdem mit Verteidigung\nsprechen.", .ende, p49b, linkO `selbstanzeigeregel⟩
   | .jahrVorbei => ⟨"k-jahr", "Zu spät: Mehr als ein Jahr\nnach Fristende macht eine\nSelbstanzeige hier nicht\nstraffrei. Die Meldung\ntrotzdem nachholen, vorher\nmit der Verteidigung\nbesprechen.", .ende, p49a, linkO `selbstanzeigeregel⟩
   | .unklarArt => ⟨"k-unklar-art", "Offen. Klären Sie zuerst,\nwelche Meldung es war. Bis\ndahin nicht auf\nStraffreiheit verlassen.\nVorher Steuerberatung oder\nVerteidigung.", .ende, p29, linkO `selbstanzeigeregel⟩
-  | .leicht => ⟨"k-leicht", "Dann liegt keine\nHinterziehung und keine\ngrob fahrlässige Verkürzung\nvor. Die Steuer bleibt\ngeschuldet. Den Fehler\nunverzüglich dem Finanzamt\nmelden. Ob es wirklich\nleicht war, vorher beraten\nlassen.", .ende, p8, linkS `ergebnis⟩
+  | .leicht => ⟨"k-leicht", "War es wirklich nur ein\nleichtes Versehen, liegt\nkeine Hinterziehung oder\ngrob fahrlässige Verkürzung\nvor. Die Steuer bleibt\ngeschuldet. Melden Sie\nvollständig, nennen Sie die\nPersonen und zahlen Sie\ninnerhalb eines Monats, wie\nbei einer Selbstanzeige.\nVorher beraten lassen.", .ende, p8, linkS `ergebnis⟩
   | .weiter2 => ⟨"k-weiter2", "Weiter mit Bild 2: Ist es\nschon zu spät?", .ende, p29, linkS `ergebnis⟩
   | .spaetFrisch => ⟨"k-frisch", "Zu spät: Auf frischer Tat\ngibt es keine\nSelbstanzeige. Sofort\nVerteidigung holen, nichts\nFalsches sagen.", .ende, p29, linkS `ergebnis⟩
   | .spaetVerfolg => ⟨"k-verfolg", "Zu spät: Keine\nStraffreiheit mehr. Das\ngilt auch, wenn Sie von der\nAmtshandlung nichts\nwussten. Verteidigung\nholen. Die Steuer bleibt\ngeschuldet.", .ende, p29, linkS `verfolgungVorher⟩
   | .spaetEntdeckt => ⟨"k-entdeckt", "Zu spät: Keine\nStraffreiheit mehr.\nVerteidigung holen. Die\nSteuer bleibt geschuldet.", .ende, p29, linkS `ergebnis⟩
-  | .spaetZweit => ⟨"k-zweit", "Keine Straffreiheit: Zur\nselben Abgabe wirkt nur die\nerste Selbstanzeige. Vorher\nmit Verteidigung sprechen.", .ende, p29, linkS `ergebnis⟩
+  | .spaetZweit => ⟨"k-zweit", "Keine Straffreiheit: Für\ndenselben Abgabenanspruch\n(gleiche Abgabe, gleiches\nJahr oder gleicher Zeitraum)\nwirkt nur die erste\nSelbstanzeige. Vorher mit\nVerteidigung sprechen.", .ende, p29, linkS `ergebnis⟩
   | .unklarSpaet => ⟨"k-unklar-spaet", "Offen: Eine Selbstanzeige\nkann dann zu spät sein.\nRasch zur Verteidigung oder\nSteuerberatung, bevor Sie\netwas einreichen. Jeder Tag\nkann zählen.", .ende, p29, linkS `ergebnis⟩
   | .weiter3 => ⟨"k-weiter3", "Weiter mit Bild 3.", .ende, p29, linkS `ergebnis⟩
   | .weiter4 => ⟨"k-weiter4", "Weiter mit Bild 4, ohne\nZuschlag.", .ende, p29, linkS `erhoehungGilt⟩
-  | .zuschlag => ⟨"k-zuschlag", "Zusätzlich Abgabenerhöhung\nauf die Mehrbeträge: 5 %;\nüber 33 000 € 15 %; über\n100 000 € 20 %; über 250\n000 € 30 %. Sie ist wie die\nSteuer fristgerecht zu\nzahlen, sonst keine\nStraffreiheit. Vorher\nberaten lassen. Weiter mit\nBild 4.", .ende, p29, linkS `erhoehungProzent⟩
+  | .zuschlag => ⟨"k-zuschlag", "Zusätzlich Abgabenerhöhung\nauf die Mehrbeträge: 5 %;\nübersteigt ihre Summe 33 000\n€ 15 %, 100 000 € 20 %, 250\n000 € 30 %. Sie ist wie die\nSteuer fristgerecht zu\nzahlen, sonst keine\nStraffreiheit. Vorher\nberaten lassen. Weiter mit\nBild 4.", .ende, p29, linkS `erhoehungProzent⟩
   | .spaetPruefung => ⟨"k-pruefung", "Bei Absicht zu spät: Eine\nSelbstanzeige erst nach\nBeginn der Prüfung macht\nnicht straffrei. Ob Absicht\noder grobe Fahrlässigkeit,\nmit Verteidigung klären.\nDie Steuer bleibt\ngeschuldet.", .ende, p29, linkS `ergebnis⟩
   | .nurDarlegen => ⟨"k-darlegen", "Die Verfehlung genau\nbeschreiben. An das Zollamt\nÖsterreich, wenn es die\nAbgabe verwaltet, sonst an\nein Finanzamt oder das Amt\nfür Betrugsbekämpfung. Sie\nwirkt nur für Sie und die\ngenannten Personen.\nStraffrei nur, wenn auch\nBild 2 und 3 passen. Vorher\nberaten lassen.", .ende, p29, linkS `ergebnis⟩
   | .weiter5 => ⟨"k-weiter5", "An Zollamt Österreich (wenn\nes die Abgabe verwaltet),\nsonst Finanzamt oder Amt\nfür Betrugsbekämpfung.\nGenau beschreiben, alle\nZahlen offenlegen. Jede\nPerson nennen, für die sie\ngelten soll. Weiter mit\nBild 5. Vorher beraten\nlassen.", .ende, p29, linkS `wirktFuer⟩
@@ -197,11 +202,11 @@ def Blatt.kasten : Blatt → Kasten
   | .bezahlt => ⟨"k-bezahlt", "So weit kann sie wirken,\nwenn Bilder 2 bis 4 passen.\nDie Behörde prüft das. Lebt\ndie Schuld wieder auf, lebt\nauch die Strafbarkeit auf.\nBeratung behalten.", .ende, p29, linkS `ergebnis⟩
   | .teil => ⟨"k-teil", "Straffreiheit höchstens für\nden fristgerecht bezahlten\nTeil. Für den Rest nicht.\nSofort mit Verteidigung\nsprechen.", .ende, p29, linkS `ergebnis⟩
   | .nichts => ⟨"k-nichts", "Ohne Zahlung in der Frist\nkeine Straffreiheit. Vor\nFristende\nZahlungserleichterung\nbeantragen und beraten\nlassen.", .ende, p29, linkS `ergebnis⟩
-  | .v10 => ⟨"k-v10", "Frist 10 Jahre ab Ende der\nTat, nie vor Beginn der\nSteuerverjährung. Weitere\nvorsätzliche Taten und\nVerfahren verlängern. Nicht\nselbst rechnen: beraten\nlassen.", .ende, p31, linkV `fristJahre⟩
-  | .v3 => ⟨"k-v3", "Frist 3 Jahre ab Ende der\nTat, nie vor Beginn der\nSteuerverjährung. Weitere\nvorsätzliche Taten und\nVerfahren verlängern. Nicht\nselbst rechnen: beraten\nlassen.", .ende, p31, linkV `fristJahre⟩
-  | .v1 => ⟨"k-v1", "Frist 1 Jahr ab Ende der\nTat, nie vor Beginn der\nSteuerverjährung. Weitere\nvorsätzliche Taten und\nVerfahren verlängern. Nicht\nselbst rechnen: beraten\nlassen.", .ende, p31, linkV `fristJahre⟩
-  | .v5 => ⟨"k-v5", "Frist 5 Jahre ab Ende der\nTat, nie vor Beginn der\nSteuerverjährung. Weitere\nvorsätzliche Taten und\nVerfahren verlängern. Nicht\nselbst rechnen: beraten\nlassen.", .ende, p31, linkV `fristJahre⟩
-  | .unklarV => ⟨"k-unklar-v", "Offen, welches Delikt.\nRechnen Sie mit der\nlängsten: Frist 10 Jahre ab\nEnde der Tat, nie vor\nBeginn der\nSteuerverjährung. Weitere\nvorsätzliche Taten und\nVerfahren verlängern. Nicht\nselbst rechnen: beraten\nlassen.", .ende, p31, linkV `fristJahre⟩
+  | .v10 => ⟨"k-v10", "Frist 10 Jahre, Beginn siehe\noben.\nWeitere vorsätzliche Taten\nund Verfahren verlängern.\nNicht selbst rechnen:\nberaten lassen.", .ende, p31, linkV `fristJahre⟩
+  | .v3 => ⟨"k-v3", "Frist 3 Jahre, Beginn siehe\noben.\nWeitere vorsätzliche Taten\nund Verfahren verlängern.\nNicht selbst rechnen:\nberaten lassen.", .ende, p31, linkV `fristJahre⟩
+  | .v1 => ⟨"k-v1", "Frist 1 Jahr, Beginn siehe\noben.\nWeitere vorsätzliche Taten\nund Verfahren verlängern.\nNicht selbst rechnen:\nberaten lassen.", .ende, p31, linkV `fristJahre⟩
+  | .v5 => ⟨"k-v5", "Frist 5 Jahre, Beginn siehe\noben.\nWeitere vorsätzliche Taten\nund Verfahren verlängern.\nNicht selbst rechnen:\nberaten lassen.", .ende, p31, linkV `fristJahre⟩
+  | .unklarV => ⟨"k-unklar-v", "Offen, welches Delikt.\nRechnen Sie mit der\nlängsten: 10 Jahre, Beginn\nsiehe oben.\nWeitere vorsätzliche Taten\nund Verfahren verlängern.\nNicht selbst rechnen:\nberaten lassen.", .ende, p31, linkV `fristJahre⟩
 
 /-! ## Die Bilder -/
 
@@ -218,7 +223,7 @@ def fristDiagramm : Diagramm :=
 def zahlDiagramm : Diagramm :=
   zeichnen "Bezahlt?\nBild 6 von 7" Blatt.kasten zahlBaum
 def verjDiagramm : Diagramm :=
-  zeichnen "Kann es verjährt sein?\nBild 7 von 7" Blatt.kasten verjBaum
+  zeichnen "Kann es verjährt sein?\nBild 7 von 7\nBeginn: mit dem Ende der Tat, bei Steuerverkürzung\nerst mit dem Erfolg (etwa dem Bescheid), nie vor\nEnde des Jahres, in dem die Steuer entstand." Blatt.kasten verjBaum
 
 def diagramme : List Diagramm :=
   [artDiagramm, sperrDiagramm, pruefDiagramm, inhaltDiagramm, fristDiagramm, zahlDiagramm, verjDiagramm]
@@ -227,7 +232,7 @@ def diagramme : List Diagramm :=
 
 /-- Antworten von Bild 2 für eine Selbstanzeige des Modells. -/
 def lageSperr (s : Selbstanzeige) : Lage :=
-  { nichtFrisch := .ofBool (!s.frischeTat), verfolgung := .ofBool (verfolgungVorher s),
+  { frisch := .ofBool s.frischeTat, verfolgung := .ofBool (verfolgungVorher s),
     entdeckt := .ofBool (decide (s.entdeckung ≠ .keineBekannte)), zweite := .ofBool (s.fruehereSelbstanzeige && !s.vorauszahlungen) }
 
 /-- **Satz (§ 29 Abs 1 Satz 3, Abs 3 lit a, b, d):** Bild 2 führt genau dann weiter, wenn keiner dieser Sperrgründe des Modells vorliegt. -/
@@ -236,7 +241,7 @@ theorem sperr_wie_modell (s : Selbstanzeige) :
       s.frischeTat = false ∧ verfolgungVorher s = false ∧ s.entdeckung = .keineBekannte ∧ (s.fruehereSelbstanzeige && !s.vorauszahlungen) = false := by
   unfold lageSperr
   cases s.frischeTat <;> cases verfolgungVorher s <;> cases s.entdeckung <;> cases s.fruehereSelbstanzeige <;> cases s.vorauszahlungen <;>
-    simp [sperrBaum, jaSonst, Baum.fragen3, auswerten, Frage.dreifach, drei, Wertung.ofBool, stelle]
+    simp [sperrBaum, Baum.fragen3, auswerten, Frage.dreifach, drei, Wertung.ofBool, stelle]
 
 /-- **Satz:** Führt Bild 2 nicht weiter, ist die Selbstanzeige auch im Modell nicht strafbefreiend, gleich was sonst zutrifft. -/
 theorem sperr_zu_spaet (s : Selbstanzeige) (h : auswerten (lageSperr s) sperrBaum ≠ .weiter3) : ∃ g, ergebnis s = .nichtStraffrei g := by
