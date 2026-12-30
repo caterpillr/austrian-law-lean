@@ -46,15 +46,11 @@ Vorschlag: unter `## Nicht modelliert` nennen.
 
 ## Erledigung
 
-Offen (dieses Review ändert keine andere Datei).
-
-## Erledigung
-
 | Fund | Was geschehen ist |
 |---|---|
 | K2-1 (VGW Wien) | Am Entscheidungstext nachgelesen und berichtigt: Die Entscheidung behob das zweite Straferkenntnis samt Verfallsausspruch wegen entschiedener Sache |
 | K2-2 (begründeter Verdacht) | `fortsetzen` hat die Eingabe `begruendeterVerdacht`; `ja` nur bei `nein`, sonst `offen`; Frage angepasst |
-| K3-1 (Mitwirken im Raum) | Als Lesart mit Gegenlesart genannt, mit Beispiel |
+| K3-1 (Mitwirken im Raum) | Zuerst als Lesart ohne Arrest geführt; in der Endkontrolle auf `offen` geändert (`arrestDroht`, `arrestZulaessig`) |
 | K3-2 (Befund) | Befund sagt nur noch, was der Satz trägt |
 | K3-3 (§ 11) | Unter „Nicht modelliert“ mit Verweis auf `BgldWettGebG.Strafen` |
 | K4-1 (§ 3 K-TBWG) | Unter „Nicht modelliert“ genannt |

@@ -59,7 +59,7 @@ theorem frage_kaernten_geldwaesche_verjaehrung :
 /-- **Frage:** Dürfen Sie im Burgenland in Ihrem Gasthaus einen Wettannehmer ohne Bewilligung dulden? **Antwort:** Nein,
     dafür droht eine Geldstrafe bis 2 180 Euro (§ 2 des Wettgesetzes von 1919). -/
 theorem frage_bgld_dulden :
-    geldstrafeHoechstbetrag ⟨2026, 12, 29⟩ = some 2180 ∧ arrestDroht ⟨2026, 12, 29⟩ .dulden = some false := by
+    geldstrafeHoechstbetrag ⟨2026, 12, 29⟩ = some 2180 ∧ arrestDroht ⟨2026, 12, 29⟩ .dulden = some .nein := by
   decide
 
 /-- **Frage:** Kann jemand im Burgenland für Wetten ohne Bewilligung wirklich sechs Monate Arrest bekommen?

@@ -36,8 +36,8 @@ Jede Funktion nimmt den maßgeblichen Tag und gibt vor dem Beginn der jeweiligen
   `fortsetzen` gibt nach dem Schweigen nur dann `ja`, wenn ein begründeter Verdacht nach § 2a Abs 4 ausscheidet; sonst
   `offen`. Die Ausnahme des § 2a Abs 4 (Aufschub erschwert die Ermittlung) ist nicht modelliert.
 * **Mitwirken im Betriebsraum.** § 2 Abs 1 bedroht auch das Mitwirken an Wetten ohne Bewilligung mit Arrest, Abs 3 Z 1 das
-  Mitwirken bei Wetten im Betriebsraum eines anderen mit derselben Strafe wie Abs 2 (Geldstrafe). Lesart: Für diesen Fall
-  geht Abs 3 Z 1 vor, also kein Arrest (`arrestDroht` `.mitwirkenImRaum`); nach der Gegenlesart träfe ihn auch Abs 1.
+  Mitwirken bei Wetten im Betriebsraum eines anderen mit derselben Strafe wie Abs 2 (Geldstrafe). Ob dort Abs 3 Z 1 vorgeht
+  (kein Arrest) oder auch Abs 1 gilt, sagt der Text nicht: `arrestDroht` ist für `.mitwirkenImRaum` `offen`.
 * **Verfall bei Abs 3.** Abs 4 verbindet den Verfall mit der Bestrafung nach Abs 1 und 2. Abs 3 lautet „Derselben Strafe unterliegt“;
   ob damit auch der Verfall gemeint ist, ist `offen`.
 * **Folgender Arbeitstag.** Der Tag wird als Eingabe übergeben (Samstag, Sonntag und Feiertage zählen nicht dazu).
@@ -54,14 +54,15 @@ ausgesprochene Verfall durch das Erkenntnis VGW-002/069/4286/2016 vom 7. März 2
 
 ## Befunde
 
-* Mit Arrest bedroht ist nach dem Modell nur das Wetten ohne Bewilligung (Abs 1), nicht das Erlauben, Mitwirken im Raum oder
-  Dulden (`kein_arrest_fuer_dulden`).
+* Sicher mit Arrest bedroht ist nach dem Modell nur das Wetten ohne Bewilligung (Abs 1); beim Mitwirken im Betriebsraum eines
+  anderen ist es offen, beim Erlauben und Dulden droht nur Geldstrafe (`kein_arrest_fuer_dulden`).
 
 ## Nicht modelliert
 
 * § 1 Abs 3 und 4a (Vertrauenswürdigkeit und Entzug): Wertung der Behörde, keine Rechnung. § 1 Abs 4 und 5.
 * § 2 Abs 5 und 6 (Behörde, Ersatzarrest); Verjährung nach § 31 VStG.
 * § 2h Abs 1a bis 5 und 7 bis 11 (Meldepflichten, Gruppe, Schulung), § 2h Abs 1 Satz 1 bis 3; §§ 2a bis 2g.
+* § 2h Abs 6 Schlussteil (Verweis auf § 21 Abs 2, 4, 5 und 6 FM-GwG, nicht gelesen).
 * § 11 (Strafen für Verstöße gegen §§ 2a bis 9, darunter § 2h): in `BgldWettGebG.Strafen`.
 * Die übrigen Gebühren: in `BgldWettGebG.Gebuehren`.
 
@@ -103,10 +104,11 @@ inductive Tat where
 /-- Beginn der Fassung des § 2. -/
 def strafenAb : Datum := ⟨2017, 7, 26⟩
 
-/-- § 2 Abs 1 bis 3: Droht Arrest?
+/-- § 2 Abs 1 bis 3: Droht Arrest? Beim Mitwirken im Betriebsraum eines anderen `offen` (Abs 1 oder nur Abs 3 Z 1).
     @key 20000338/p2/abs1 -/
-def arrestDroht (stichtag : Datum) (t : Tat) : Option Bool :=
-  if Datum.lt stichtag strafenAb then none else some (decide (t = .wetten))
+def arrestDroht (stichtag : Datum) (t : Tat) : Option Wertung :=
+  if Datum.lt stichtag strafenAb then none
+  else some (match t with | .wetten => .ja | .mitwirkenImRaum => .offen | .erlauben | .dulden => .nein)
 
 /-- § 2 Abs 1 bis 3: Höchstbetrag der Geldstrafe in Euro. Bei Abs 1 neben dem Arrest, oder allein, wenn nach § 11 VStG
     kein Arrest verhängt werden darf (§ 12 Abs 2 VStG).
@@ -119,8 +121,8 @@ def geldstrafeHoechstbetrag (stichtag : Datum) : Option Nat :=
     @key 20000338/p2/abs1 -/
 def arrestZulaessig (stichtag : Datum) (t : Tat) (tage : Nat) (notwendig erschwert gemildert : Wertung) : Option Wertung :=
   if Datum.lt stichtag strafenAb then none
-  else some (
-    if t ≠ .wetten ∨ tage < 2 ∨ 42 < tage then .nein
+  else (arrestDroht stichtag t).map fun droht => Wertung.und droht (
+    if tage < 2 ∨ 42 < tage then .nein
     else if tage < 3 then Wertung.und notwendig gemildert
     else if tage ≤ 14 then notwendig
     else Wertung.und notwendig erschwert)
@@ -145,9 +147,9 @@ def fortsetzen (folgenderArbeitstag stichtag : Datum) (geaeussert angeordnetUnte
   else if Datum.le stichtag folgenderArbeitstag then some .nein
   else some (if begruendeterVerdacht = .nein then .ja else .offen)
 
-/-- § 2h Abs 6: Sind die Belege am Tag `tag` noch aufzubewahren? `ende`: Beendigung der Geschäftsbeziehung oder Tag
-    der gelegentlichen Transaktion.
-    @key 20000338/p2h/abs6 -/
+/-- § 2h Abs 6 Z 1 und 2: Läuft am Tag `tag` die Aufbewahrungsfrist von fünf Jahren noch? `ende`: Beendigung der
+    Geschäftsbeziehung oder Tag der gelegentlichen Transaktion. `false` sagt nur, dass diese Frist vorbei ist.
+    @key 20000338/p2h/abs6/satz1 @key 20000338/p2h/abs6/z1 @key 20000338/p2h/abs6/z2 -/
 def aufzubewahren (ende stichtag : Datum) : Option Bool :=
   if Datum.lt stichtag ⟨2020, 12, 19⟩ then none else some (Datum.le stichtag (ende.plusJahre 5))
 
@@ -173,6 +175,7 @@ def belohnung (stichtag : Datum) (ueberOrdentlicheGebuehrCent : Nat) : Option Na
 @nicht-modelliert 20000338/p2h/abs3: Befugnis der Meldestelle zur Anordnung; eine Anordnung ist die Eingabe `angeordnetUnterbleiben`.
 @nicht-modelliert 20000338/p2h/abs4: Schutz meldender Personen; Organisationspflicht.
 @nicht-modelliert 20000338/p2h/abs5: Verschwiegenheit; Verhaltenspflicht.
+@nicht-modelliert 20000338/p2h/abs6/s1: Verweis auf § 21 Abs 2, 4, 5 und 6 FM-GwG; diese Absätze sind nicht gelesen.
 @nicht-modelliert 20000338/p2h/abs7: Gruppenweite Strategien; Organisationspflicht.
 @nicht-modelliert 20000338/p2h/abs8: Schulung der Beschäftigten; Organisationspflicht.
 @nicht-modelliert 20000338/p2h/abs9: Bestellung eines Mitglieds des Leitungsorgans, soweit angemessen.
@@ -192,14 +195,15 @@ example : bewilligungMoeglich ⟨2026, 1, 1⟩ .vermitteln false = some false �
     bewilligungMoeglich ⟨2026, 1, 1⟩ .abschliessen false = some true ∧
     bewilligungMoeglich ⟨2020, 5, 25⟩ .vermitteln false = none := by decide
 
-/-- Nur Wetten ohne Bewilligung ist mit Arrest bedroht, nicht Erlauben oder Dulden. -/
-theorem kein_arrest_fuer_dulden (tag : Datum) (t : Tat) (h : arrestDroht tag t = some true) : t = .wetten := by
-  unfold arrestDroht at h
-  split at h
-  · cases h
-  · simpa using h
+/-- Sicher mit Arrest bedroht ist nur das Wetten ohne Bewilligung; beim Erlauben und Dulden droht keiner. -/
+theorem kein_arrest_fuer_dulden (tag : Datum) (h : Datum.lt tag strafenAb = false) :
+    (∀ t, arrestDroht tag t = some .ja → t = .wetten) ∧
+    arrestDroht tag .erlauben = some .nein ∧ arrestDroht tag .dulden = some .nein := by
+  refine ⟨?_, by simp [arrestDroht, h], by simp [arrestDroht, h]⟩
+  intro t ht
+  cases t <;> simp [arrestDroht, h] at ht ⊢
 
-example : arrestDroht ⟨2026, 1, 1⟩ .wetten = some true ∧ arrestDroht ⟨2026, 1, 1⟩ .dulden = some false ∧
+example : arrestDroht ⟨2026, 1, 1⟩ .wetten = some .ja ∧ arrestDroht ⟨2026, 1, 1⟩ .dulden = some .nein ∧
     geldstrafeHoechstbetrag ⟨2026, 1, 1⟩ = some 2180 ∧ arrestDroht ⟨2017, 7, 25⟩ .wetten = none ∧
     geldstrafeHoechstbetrag ⟨2017, 7, 25⟩ = none := by decide
 
@@ -231,8 +235,10 @@ example : fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ false false .nein = some 
     fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ true false .nein = some .offen ∧
     fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 5, 29⟩ true false .nein = some .offen := by decide
 
-/-- Lesart zum Mitwirken im Betriebsraum: kein Arrest (nach der Gegenlesart träfe ihn auch Abs 1). -/
-example : arrestDroht ⟨2026, 1, 1⟩ .mitwirkenImRaum = some false := by decide
+/-- Mitwirken im Betriebsraum eines anderen: offen, ob Arrest droht; mehr als sechs Wochen sind jedenfalls unzulässig. -/
+example : arrestDroht ⟨2026, 1, 1⟩ .mitwirkenImRaum = some .offen ∧
+    arrestZulaessig ⟨2026, 1, 1⟩ .mitwirkenImRaum 5 .ja .nein .nein = some .offen ∧
+    arrestZulaessig ⟨2026, 1, 1⟩ .mitwirkenImRaum 43 .ja .ja .ja = some .nein := by decide
 
 /-- Fünf Jahre ab dem 1. März 2021: am 1. März 2026 noch, am 2. März nicht mehr. -/
 example : aufzubewahren ⟨2021, 3, 1⟩ ⟨2026, 3, 1⟩ = some true ∧ aufzubewahren ⟨2021, 3, 1⟩ ⟨2026, 3, 2⟩ = some false ∧
