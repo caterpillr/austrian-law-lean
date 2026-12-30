@@ -1,0 +1,231 @@
+import AustrianLawLean.Tierzucht.Verfahren
+
+/-!
+# Salzburger Tierzuchtgesetz 2021: Anerkennung, Zuchtprogramme, Daten (§§ 2, 3, 5, 6, 24)
+
+Gesetzesnummer 20001330. Fassung: RIS, geltende Fassung am 29. Dezember 2026: § 2 LSB40025152, § 3 LSB40025153, § 5 LSB40025155,
+§ 6 LSB40025156, § 24 LSB40025174 (alle seit 1. August 2021).
+
+§ 2 Abs 5 Sbg. TZG 2021 (Auszug): „bei Verlegung des Hauptsitzes an einen außerhalb des Landes Salzburg gelegenen Ort mit Ablauf des sechsten auf die Sitzverlegung folgenden Monats, wenn kein Antrag auf Anerkennung als Zuchtverband oder Zuchtunternehmen bei der für den neuen Hauptsitz zuständigen Behörde gestellt worden ist“
+
+§ 2 Abs 7 Sbg. TZG 2021 (Auszug): „wenn innerhalb von sechs Monaten nach der Verweigerung der Genehmigung des Zuchtprogramms oder nach dem Widerruf des Zuchtprogramms ein Antrag auf Genehmigung einer geänderten Fassung des Zuchtprogramms oder ein anderes Zuchtprogramm eingereicht wird“
+
+§ 5 Abs 3 Sbg. TZG 2021 (Auszug): „Die Durchführung des gemäß Abs 1 angezeigten Zuchtprogramms gilt als genehmigt, wenn die Behörde nicht innerhalb von vier Wochen mitteilt, dass die Untersagung gemäß Abs 2 geprüft wird.“
+
+## Geltungsbeginn
+
+Die Fassungen gelten laut RIS seit 1. August 2021 (§ 28 Abs 1). Für Ereignisse davor antwortet das Modell `none`. Zuchtprogramme der beim
+Inkrafttreten nach dem Gesetz 2009 rechtmäßig tätigen Zuchtverbände mit Sitz außerhalb Salzburgs gelten als genehmigt (§ 27 Abs 1).
+
+## Lesarten
+
+* § 2 Abs 5 Z 2: „mit Ablauf des sechsten auf die Sitzverlegung folgenden Monats“ sind die sechs Kalendermonate nach dem Monat der
+  Verlegung; die Anerkennung besteht bis zum letzten Tag des sechsten. Ein beim neuen Sitz gestellter Antrag hält sie bis zur
+  rechtskräftigen Entscheidung; am Tag der Rechtskraft ist das Ergebnis `offen`.
+* § 2 Abs 7: Ob der Entzug vor Ablauf der sechs Monate ausgesprochen werden darf, lässt der Text offen. Die sechs Monate laufen für den
+  Zuchtverband als Verfahrensfrist (§ 33 Abs 2 AVG).
+* § 5 Abs 3 nennt keinen Beginn der vier Wochen; sie laufen im Modell ab dem Einlangen der Anzeige.
+* § 3 Abs 6: Die Genehmigung ist ab dem auf das Einlangen folgenden Tag ausgesetzt bzw. erloschen.
+
+## Nicht modelliert
+
+* Die Anerkennungsvoraussetzungen nach Art. 4 der Verordnung (EU) 2016/1012, das Verfahren der beabsichtigten Verweigerung (§ 2 Abs 4)
+  und die Stammdaten (§ 2 Abs 2).
+* § 3 Abs 4 und 5 (Zuchtprogramme über die Landesgrenze), § 3 Abs 7 (Aussetzung oder Widerruf), § 4 (Änderungen).
+* Die Übermittlungen nach § 24 Abs 1 bis 4 und die Sonderregel für Strafregisterauskünfte (§ 24 Abs 7).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 2, 3, 5, 6, 24 Sbg. TZG 2021 (Erlöschen und Entzug der Anerkennung, Überprüfung, Genehmigung durch Schweigen) | `antrag_haelt_die_anerkennung`
+
+namespace AustrianLawLean.SlbgTZG.Verfahren
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (antragsfrist)
+open AustrianLawLean.Tierzucht.Verfahren
+open AustrianLawLean.Tierzucht.Besamung (fuenfJahreLaufen)
+
+/-- Erster Tag der gelesenen Fassungen. -/
+def inkraft : Datum := ⟨2021, 8, 1⟩
+
+/-- § 2 Abs 1: Die Anerkennung ist zu erteilen, wenn der Hauptsitz im Land Salzburg ist und die Anforderungen des Art. 4 Abs. 3 lit. b
+    bis d der Verordnung erfüllt sind. -/
+def anerkennungZuErteilen (hauptsitzInSalzburg : Bool) (verordnungsanforderungen : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool hauptsitzInSalzburg) verordnungsanforderungen
+
+example : anerkennungZuErteilen false .ja = .nein ∧ anerkennungZuErteilen true .ja = .ja
+    ∧ anerkennungZuErteilen true .offen = .offen := by decide
+
+/-- § 2 Abs 5 Z 2: Der letzte Tag des sechsten auf die Sitzverlegung folgenden Kalendermonats. -/
+def endeSechsterMonat (verlegung : Datum) : Datum :=
+  let m := Datum.plusMonate ⟨verlegung.jahr, verlegung.monat, 1⟩ 6
+  ⟨m.jahr, m.monat, Datum.tageImMonat m.jahr m.monat⟩
+
+example : endeSechsterMonat ⟨2026, 3, 15⟩ = ⟨2026, 9, 30⟩ ∧ endeSechsterMonat ⟨2026, 8, 31⟩ = ⟨2027, 2, 28⟩
+    ∧ endeSechsterMonat ⟨2027, 8, 1⟩ = ⟨2028, 2, 29⟩ := by
+  decide +kernel
+
+/-- Die Verlegung des Hauptsitzes aus Salzburg hinaus. -/
+structure Sitzverlegung where
+  verlegt : Datum
+  /-- Tag des Antrags auf Anerkennung bei der für den neuen Hauptsitz zuständigen Behörde. -/
+  antragAm : Option Datum
+  /-- Tag der Rechtskraft der Entscheidung dieser Behörde. -/
+  entschiedenAm : Option Datum
+  deriving DecidableEq, Repr
+
+/-- § 2 Abs 5 Z 2: Besteht die Salzburger Anerkennung am Tag `tag` noch? Ohne Antrag bis zum Ende des sechsten Monats; mit Antrag
+    (bis dahin gestellt) bis zur rechtskräftigen Entscheidung. -/
+def anerkennungBesteht (s : Sitzverlegung) (tag : Datum) : Option Wertung :=
+  if Datum.lt s.verlegt inkraft || Datum.lt tag s.verlegt then none
+  else some <|
+    match s.antragAm with
+    | some a =>
+      if Datum.le a (endeSechsterMonat s.verlegt) then
+        match s.entschiedenAm with
+        | some e => if Datum.lt tag e then .ja else if Datum.lt e tag then .nein else .offen
+        | none => .ja
+      else Wertung.ofBool (Datum.le tag (endeSechsterMonat s.verlegt))
+    | none =>
+      match s.entschiedenAm with
+      | some _ => .offen
+      | none => Wertung.ofBool (Datum.le tag (endeSechsterMonat s.verlegt))
+
+/-- Ein rechtzeitig gestellter, noch nicht entschiedener Antrag beim neuen Sitz hält die Anerkennung an jedem Tag aufrecht. -/
+theorem antrag_haelt_die_anerkennung (v a tag : Datum) (h0 : Datum.lt v inkraft = false) (h1 : Datum.lt tag v = false)
+    (ha : Datum.le a (endeSechsterMonat v) = true) :
+    anerkennungBesteht ⟨v, some a, none⟩ tag = some .ja := by
+  simp [anerkennungBesteht, h0, h1, ha]
+
+/-- Verlegung am 15. März 2026. -/
+def beispielVerlegung : Sitzverlegung := ⟨⟨2026, 3, 15⟩, none, none⟩
+
+example : anerkennungBesteht beispielVerlegung ⟨2026, 9, 30⟩ = some .ja
+    ∧ anerkennungBesteht beispielVerlegung ⟨2026, 10, 1⟩ = some .nein
+    ∧ anerkennungBesteht { beispielVerlegung with antragAm := some ⟨2026, 9, 30⟩ } ⟨2027, 5, 1⟩ = some .ja
+    ∧ anerkennungBesteht { beispielVerlegung with antragAm := some ⟨2026, 10, 1⟩ } ⟨2027, 5, 1⟩ = some .nein
+    ∧ anerkennungBesteht { beispielVerlegung with antragAm := some ⟨2026, 4, 1⟩, entschiedenAm := some ⟨2026, 6, 1⟩ } ⟨2026, 5, 31⟩ = some .ja
+    ∧ anerkennungBesteht { beispielVerlegung with antragAm := some ⟨2026, 4, 1⟩, entschiedenAm := some ⟨2026, 6, 1⟩ } ⟨2026, 6, 2⟩ = some .nein
+    ∧ anerkennungBesteht { beispielVerlegung with antragAm := some ⟨2026, 4, 1⟩, entschiedenAm := some ⟨2026, 6, 1⟩ } ⟨2026, 6, 1⟩ = some .offen
+    ∧ anerkennungBesteht beispielVerlegung ⟨2026, 3, 14⟩ = none := by
+  decide +kernel
+
+/-- § 2 Abs 5 Z 1: Der erste Tag, an dem die Anerkennung nach der Verständigung von der endgültigen Einstellung nicht mehr besteht: der
+    angegebene Stichtag, sonst der auf das Einlangen folgende Tag. -/
+def erloschenAb (einlangen : Datum) (stichtag : Option Datum) : Datum :=
+  stichtag.getD (Datum.plusTage einlangen 1)
+
+example : erloschenAb ⟨2026, 12, 31⟩ none = ⟨2027, 1, 1⟩ ∧ erloschenAb ⟨2026, 3, 1⟩ (some ⟨2026, 6, 30⟩) = ⟨2026, 6, 30⟩ := by
+  decide +kernel
+
+/-- Gründe des Entzugs der Anerkennung nach § 2 Abs 6. -/
+structure Entzugsgruende where
+  /-- Z 1: wiederholter, fortwährender oder allgemeiner Verstoß gegen Art. 4 Abs. 3 oder Wegfall der Voraussetzungen. -/
+  voraussetzungen : Wertung
+  /-- Z 2: Verstöße gegen die Meldepflicht nach § 2 Abs 9. -/
+  meldeverstoesse : Nat
+  /-- Z 2: Verstöße gegen § 21 Abs 4 oder 5. -/
+  berichtsverstoesse : Nat
+  /-- Z 3: Genehmigung verweigert oder widerrufen und kein anderes genehmigtes Zuchtprogramm. -/
+  programmVerloren : Option Datum
+  /-- Z 3, Abs 7: Tag, an dem eine geänderte Fassung oder ein anderes Programm eingereicht wurde. -/
+  neuesProgrammAm : Option Datum
+  /-- Abs 7: Ein Verfahren zur Genehmigung eines anderen Zuchtprogramms ist bereits anhängig. -/
+  anderesVerfahrenAnhaengig : Bool
+  /-- Z 4: Entzug vor dem Erlöschen nach Abs 5 Z 2 zur Vermeidung schwerwiegender Beeinträchtigungen erforderlich. -/
+  sitzverlegungErforderlich : Wertung
+  deriving DecidableEq, Repr
+
+/-- § 2 Abs 6 Z 3 mit Abs 7: Ist der Entzug wegen des verlorenen Programms geboten? Nein, wenn binnen sechs Monaten eingereicht wird
+    oder ein anderes Verfahren anhängig ist; solange die sechs Monate laufen und nichts vorliegt, offen. -/
+def entzugWegenProgramm (g : Entzugsgruende) (tag : Datum) : Wertung :=
+  match g.programmVerloren with
+  | none => .nein
+  | some v =>
+    if g.anderesVerfahrenAnhaengig then .nein
+    else
+      let frist := Datum.plusMonate v 6
+      let ein := match g.neuesProgrammAm with
+        | none => Wertung.nein
+        | some e => if Datum.le v e then antragsfrist v frist e else .offen
+      match ein with
+      | .ja => .nein
+      | .offen => .offen
+      | .nein => if antragsfrist v frist tag == .nein then .ja else .offen
+
+/-- § 2 Abs 6: Ist die Anerkennung zu entziehen? -/
+def entzugGeboten (g : Entzugsgruende) (tag : Datum) : Wertung :=
+  Wertung.oder g.voraussetzungen
+    (Wertung.oder (Wertung.ofBool (decide (1 ≤ g.meldeverstoesse) || decide (2 ≤ g.berichtsverstoesse)))
+      (Wertung.oder (entzugWegenProgramm g tag) g.sitzverlegungErforderlich))
+
+/-- Ein einziger Verstoß gegen die Meldepflicht genügt, was auch immer sonst vorliegt. -/
+theorem meldeverstoss_genuegt (g : Entzugsgruende) (tag : Datum) (h : 1 ≤ g.meldeverstoesse) : entzugGeboten g tag = .ja := by
+  have hb : (decide (1 ≤ g.meldeverstoesse) || decide (2 ≤ g.berichtsverstoesse)) = true := by simp [h]
+  simp only [entzugGeboten, hb, Wertung.ofBool]
+  cases g.voraussetzungen <;> cases entzugWegenProgramm g tag <;> cases g.sitzverlegungErforderlich <;> rfl
+
+/-- Keine Gründe. -/
+def beispielGruende : Entzugsgruende := ⟨.nein, 0, 0, none, none, false, .nein⟩
+
+example : entzugGeboten beispielGruende ⟨2026, 3, 1⟩ = .nein
+    ∧ entzugGeboten { beispielGruende with berichtsverstoesse := 1 } ⟨2026, 3, 1⟩ = .nein
+    ∧ entzugGeboten { beispielGruende with berichtsverstoesse := 2 } ⟨2026, 3, 1⟩ = .ja
+    ∧ entzugGeboten { beispielGruende with meldeverstoesse := 1 } ⟨2026, 3, 1⟩ = .ja
+    ∧ entzugGeboten { beispielGruende with programmVerloren := some ⟨2026, 3, 2⟩ } ⟨2026, 9, 2⟩ = .offen
+    ∧ entzugGeboten { beispielGruende with programmVerloren := some ⟨2026, 3, 2⟩ } ⟨2026, 9, 3⟩ = .ja
+    ∧ entzugGeboten { beispielGruende with programmVerloren := some ⟨2026, 3, 2⟩, neuesProgrammAm := some ⟨2026, 9, 2⟩ } ⟨2027, 1, 4⟩ = .nein
+    ∧ entzugGeboten { beispielGruende with programmVerloren := some ⟨2026, 3, 2⟩, neuesProgrammAm := some ⟨2026, 9, 3⟩ } ⟨2027, 1, 4⟩ = .ja
+    ∧ entzugGeboten { beispielGruende with programmVerloren := some ⟨2026, 3, 2⟩, anderesVerfahrenAnhaengig := true } ⟨2027, 1, 4⟩ = .nein := by
+  decide +kernel
+
+/-- Zustand der Genehmigung eines Zuchtprogramms nach § 3 Abs 6. -/
+inductive Programmstand where
+  | genehmigt
+  | ausgesetzt
+  | erloschen
+  deriving DecidableEq, Repr
+
+/-- § 3 Abs 6: Der Stand am Tag `tag` nach dem Einlangen der Mitteilung über die vorübergehende oder endgültige Einstellung. Die
+    Wirkung tritt mit dem folgenden Tag ein. -/
+def programmstand (einlangen : Datum) (endgueltig : Bool) (tag : Datum) : Programmstand :=
+  if Datum.lt einlangen tag then (if endgueltig then .erloschen else .ausgesetzt) else .genehmigt
+
+example : programmstand ⟨2026, 3, 1⟩ true ⟨2026, 3, 1⟩ = .genehmigt
+    ∧ programmstand ⟨2026, 3, 1⟩ true ⟨2026, 3, 2⟩ = .erloschen
+    ∧ programmstand ⟨2026, 3, 1⟩ false ⟨2026, 3, 2⟩ = .ausgesetzt := by
+  decide +kernel
+
+/-- § 5 Abs 2 und 3: Anzeige eines in einem anderen Bundesland anerkannten Zuchtverbands. `einwandTraegt` ist hier die Mitteilung, dass
+    die Untersagung geprüft wird (sie braucht keine Begründung). -/
+def anzeige (a : Anzeige) (tag : Datum) : Option Anzeigestand :=
+  if Datum.lt a.einlangen inkraft then none else anzeigestand { a with einwandTraegt := .ja } tag
+
+/-- § 5 Abs 3: Schon die bloße Mitteilung, dass geprüft wird, verhindert die Genehmigung durch Schweigen, ohne Rücksicht auf die
+    Eingabe zur Begründung. -/
+theorem pruefmitteilung_genuegt (a : Anzeige) (tag : Datum) (w : Wertung) :
+    anzeige { a with einwandTraegt := w } tag = anzeige a tag := rfl
+
+example : anzeige beispielAnzeige ⟨2026, 3, 31⟩ = some .giltAlsGenehmigt
+    ∧ anzeige { beispielAnzeige with einwandAm := some ⟨2026, 3, 30⟩, einwandTraegt := .nein } ⟨2026, 4, 1⟩ = some .einwandErhoben
+    ∧ anzeige { beispielAnzeige with einlangen := ⟨2021, 7, 31⟩ } ⟨2026, 3, 31⟩ = none := by
+  decide +kernel
+
+/-- § 6 Abs 2 und 3: Der rechtzeitige und vollständige Antrag lässt den Verweigerungsbescheid außer Kraft treten. Er kann bei der
+    Behörde oder bei der zuständigen Behörde des anderen Mitgliedstaates gestellt werden. -/
+def bescheidAusserKraft (a : Ueberpruefungsantrag) : Option Wertung :=
+  if Datum.lt a.unterrichtet inkraft then none else some (wirksam a)
+
+example : bescheidAusserKraft beispielAntrag = some .ja
+    ∧ bescheidAusserKraft { beispielAntrag with unterrichtet := ⟨2021, 7, 31⟩ } = none := by
+  decide +kernel
+
+/-- § 24 Abs 5: Das Zuchtbuch ist nach Einstellung der Führung am Tag `tag` noch aufzubewahren. -/
+def zuchtbuchAufzubewahren (einstellung tag : Datum) : Bool := fuenfJahreLaufen einstellung tag
+
+example : zuchtbuchAufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 10⟩ = true ∧ zuchtbuchAufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 11⟩ = false := by
+  decide +kernel
+
+end AustrianLawLean.SlbgTZG.Verfahren

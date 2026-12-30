@@ -1,0 +1,210 @@
+import AustrianLawLean.Tierzucht.Besamung
+
+/-!
+# Salzburger Tierzuchtgesetz 2021: Natursprung, Samen, Embryonen, Besamungstechniker (§§ 10 bis 15)
+
+Gesetzesnummer 20001330. Fassung: RIS, geltende Fassung am 29. Dezember 2026: § 10 LSB40025160, § 11 LSB40025161, § 12 LSB40025162,
+§ 13 LSB40025163, § 14 LSB40025164, § 15 LSB40025165, § 27 LSB40025177 (alle seit 1. August 2021).
+
+§ 12 Abs 3 Sbg. TZG 2021 (Schlussteil): „Die Daten über die Besamung müssen vom Zeitpunkt der Verwendung des Samens an gerechnet mindestens fünf Jahre aufbewahrt werden.“
+
+§ 14 Abs 1 Sbg. TZG 2021 (Auszug): „und die Übertragung von zur Berufsausübung berechtigten Tierärztinnen oder Tierärzten (Embryo-Überträgerin oder Embryo-Überträger) durchgeführt wird.“
+
+§ 15 Abs 3 Sbg. TZG 2021 (Auszug): „rechtskräftig von einem ordentlichen Gericht verurteilt worden ist.“
+
+## Geltungsbeginn
+
+Das Gesetz trat mit dem auf die Kundmachung folgenden Monatsersten in Kraft (§ 28 Abs 1); die Fassungen gelten laut RIS seit 1. August
+2021. Für Tage davor antwortet das Modell `none`. Wer beim Inkrafttreten rechtmäßig nach dem Salzburger Tierzuchtgesetz 2009 als
+Besamungstechnikerin, Besamungstechniker oder Eigenbestandsbesamer tätig war, darf die Tätigkeit weiter ausüben (§ 27 Abs 3 Satz 1).
+
+## Befunde
+
+* Embryonen darf im Land Salzburg nur eine zur Berufsausübung berechtigte Tierärztin oder ein Tierarzt übertragen (§ 14 Abs 1). In den
+  gelesenen Gesetzen von Wien (§ 11) und Tirol (§ 11) steht eine solche Beschränkung nicht.
+* Für die Verlässlichkeit zählt nach § 15 Abs 3 nur die Verurteilung durch ein ordentliches Gericht wegen Tierquälerei oder
+  tierschutz- oder veterinärrechtlicher Vorschriften; tierzuchtrechtliche Vorschriften nennt Abs 3 nicht, Verwaltungsstrafen auch nicht.
+
+## Lesarten
+
+* „jedenfalls dann nicht gegeben“: Ohne den genannten Grund heißt das Ergebnis `keinAusschlussgrund`, nicht „verlässlich“.
+* Ob für die nach § 27 Abs 3 Weiterberechtigten § 15 Abs 1 weiter gilt, lässt der Text offen.
+* Bei Verurteilungen nach vergleichbaren Vorschriften eines anderen Staates ist die Vergleichbarkeit eine Wertung; sie ist in der
+  Eingabe `gerichtsurteil` schon mitgedacht.
+
+## Nicht modelliert
+
+* Die Inhalte der Scheine und Aufzeichnungen, die Dienstleistungsfreiheit (§ 16), die Anerkennung von Berufsausbildungen (§§ 17, 18).
+* Wie die Behörde die Verlässlichkeit prüft (§ 15 Abs 5: Strafregisterauskunft, ausländische Nachweise, Erklärung).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 10 bis 15 Sbg. TZG 2021 (Natursprung, Samen, Embryonen, Besamungstechniker) | `embryo_nur_tierarzt`
+
+namespace AustrianLawLean.SlbgTZG.Besamung
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Tierzucht.Besamung
+
+/-- Erster Tag der gelesenen Fassungen. -/
+def inkraft : Datum := ⟨2021, 8, 1⟩
+
+/-- Ein Samenangebot nach § 11 Z 1 bis 5. -/
+structure Samen where
+  zugelasseneStelle : Bool
+  spender : Spender
+  pruefung : Pruefstand
+  identifiziert : Bool
+  /-- Bei Zuchtschweinen: Das Zuchtprogramm fordert die Identifizierung. -/
+  programmFordertIdentifizierung : Bool
+  gekennzeichnet : Bool
+  bescheinigungVerlangt : Bool
+  bescheinigungMit : Bool
+  deriving DecidableEq, Repr
+
+/-- § 11 Z 2: Identifizierung, außer beim Zuchtschwein, wenn das Programm sie nicht fordert. -/
+def identifizierungErfuellt (s : Samen) : Bool :=
+  s.identifiziert || (s.spender == .schwein && !s.programmFordertIdentifizierung)
+
+/-- § 11 Sbg. TZG 2021: notwendige Voraussetzungen der Abgabe. -/
+def abgabeStehtNichtEntgegen (s : Samen) (tag : Datum) : Option Bool :=
+  if Datum.lt tag inkraft then none
+  else some (s.zugelasseneStelle && identifizierungErfuellt s && samenPruefungErfuellt s.spender s.pruefung && s.gekennzeichnet
+    && (!s.bescheinigungVerlangt || s.bescheinigungMit))
+
+/-- § 12 Abs 1 und 5: Verwendung zur künstlichen Besamung, im selben Betrieb auch ohne die Voraussetzungen des § 11. -/
+def verwendungStehtNichtEntgegen (s : Samen) (selberBetrieb : Bool) (tag : Datum) : Option Bool :=
+  (abgabeStehtNichtEntgegen s tag).map (fun a => selberBetrieb || a)
+
+/-- Ohne zugelassene Station ist die Abgabe ausgeschlossen, auch wenn sonst alles erfüllt ist; im selben Betrieb steht § 12 Abs 1
+    der Verwendung dennoch nicht entgegen. -/
+theorem ohne_station (s : Samen) (tag : Datum) (h : Datum.lt tag inkraft = false) (hz : s.zugelasseneStelle = false) :
+    abgabeStehtNichtEntgegen s tag = some false ∧ verwendungStehtNichtEntgegen s true tag = some true := by
+  simp [verwendungStehtNichtEntgegen, abgabeStehtNichtEntgegen, h, hz]
+
+/-- Ein Schafsamen aus der zugelassenen Station. -/
+def beispielSamen : Samen := ⟨true, .schaf, ⟨true, false, false, false⟩, true, false, true, false, false⟩
+
+example : abgabeStehtNichtEntgegen beispielSamen ⟨2026, 3, 1⟩ = some true
+    ∧ abgabeStehtNichtEntgegen { beispielSamen with identifiziert := false } ⟨2026, 3, 1⟩ = some false
+    ∧ abgabeStehtNichtEntgegen { beispielSamen with identifiziert := false, spender := .schwein } ⟨2026, 3, 1⟩ = some true
+    ∧ abgabeStehtNichtEntgegen { beispielSamen with bescheinigungVerlangt := true } ⟨2026, 3, 1⟩ = some false
+    ∧ abgabeStehtNichtEntgegen beispielSamen ⟨2021, 7, 31⟩ = none
+    ∧ abgabeStehtNichtEntgegen beispielSamen ⟨2021, 8, 1⟩ = some true := by
+  decide +kernel
+
+/-- Eizellen und Embryonen nach § 13 Z 1 bis 4. -/
+structure Embryonen where
+  zugelasseneStelle : Bool
+  spender : Spender
+  geprueft : Bool
+  programmFordert : Bool
+  gekennzeichnet : Bool
+  bescheinigungVerlangt : Bool
+  bescheinigungMit : Bool
+  deriving DecidableEq, Repr
+
+/-- § 13 Z 2: Rinder, Schweine, Schafe und Ziegen geprüft; Equiden und Hybridzuchtschweine nur, wenn das Programm es fordert. -/
+def embryoPruefungErfuellt (e : Embryonen) : Bool :=
+  match e.spender with
+  | .rind | .schwein | .schaf | .ziege => e.geprueft
+  | .equide | .hybridschwein => !e.programmFordert || e.geprueft
+
+/-- § 13 Sbg. TZG 2021: notwendige Voraussetzungen der Abgabe. -/
+def embryoAbgabeStehtNichtEntgegen (e : Embryonen) (tag : Datum) : Option Bool :=
+  if Datum.lt tag inkraft then none
+  else some (e.zugelasseneStelle && embryoPruefungErfuellt e && e.gekennzeichnet
+    && (!e.bescheinigungVerlangt || e.bescheinigungMit))
+
+/-- § 14 Abs 1: Die Übertragung verlangt Embryonen nach § 13 und eine berechtigte Tierärztin oder einen Tierarzt. -/
+def uebertragungStehtNichtEntgegen (e : Embryonen) (tierarzt : Bool) (tag : Datum) : Option Bool :=
+  (embryoAbgabeStehtNichtEntgegen e tag).map (fun a => a && tierarzt)
+
+/-- § 14 Abs 1: Ohne Tierärztin oder Tierarzt ist die Übertragung ausgeschlossen, wie gut der Embryo auch ist. -/
+theorem embryo_nur_tierarzt (e : Embryonen) (tag : Datum) (h : Datum.lt tag inkraft = false) :
+    uebertragungStehtNichtEntgegen e false tag = some false := by
+  simp [uebertragungStehtNichtEntgegen, embryoAbgabeStehtNichtEntgegen, h]
+
+/-- § 14 Abs 3: Die Bescheinigung ist auszuhändigen oder zu übermitteln, wenn das Empfängertier ein Zuchttier ist und die Halterin
+    oder der Halter es verlangt. -/
+def bescheinigungSchuldig (empfaengerZuchttier verlangt : Bool) : Bool := empfaengerZuchttier && verlangt
+
+/-- Ein geprüfter Rinderembryo. -/
+def beispielEmbryo : Embryonen := ⟨true, .rind, true, false, true, false, false⟩
+
+example : uebertragungStehtNichtEntgegen beispielEmbryo true ⟨2026, 3, 1⟩ = some true
+    ∧ uebertragungStehtNichtEntgegen beispielEmbryo false ⟨2026, 3, 1⟩ = some false
+    ∧ embryoAbgabeStehtNichtEntgegen { beispielEmbryo with spender := .equide, geprueft := false, programmFordert := true } ⟨2026, 3, 1⟩ = some false
+    ∧ embryoAbgabeStehtNichtEntgegen { beispielEmbryo with spender := .equide, geprueft := false } ⟨2026, 3, 1⟩ = some true
+    ∧ embryoAbgabeStehtNichtEntgegen beispielEmbryo ⟨2021, 7, 31⟩ = none
+    ∧ bescheinigungSchuldig true true = true ∧ bescheinigungSchuldig false true = false := by
+  decide +kernel
+
+/-- Die Lage einer Person, die als Besamungstechnikerin oder -techniker bzw. Eigenbestandsbesamerin oder -besamer tätig werden will
+    (§ 15). -/
+structure Person where
+  /-- § 15 Abs 2: Ausbildung nach der Verordnung, anerkannte Ausbildung oder anerkannter Ausbildungsnachweis. -/
+  ausbildung : Wertung
+  /-- Rechtskraft einer Verurteilung durch ein ordentliches Gericht wegen Tierquälerei oder sonstiger tierschutz- oder
+      veterinärrechtlicher Vorschriften (auch vergleichbare ausländische). -/
+  gerichtsurteil : Option Datum
+  angezeigt : Bool
+  /-- § 15 Abs 6 oder § 21 Abs 3 Z 6: mit Bescheid untersagt. -/
+  untersagt : Bool
+  /-- § 27 Abs 3: beim Inkrafttreten rechtmäßig nach dem Gesetz 2009 tätig. -/
+  altberechtigt : Bool
+  deriving DecidableEq, Repr
+
+/-- § 15 Abs 3: Liegt am Tag `tag` eine Verurteilung in den letzten fünf Jahren vor? -/
+def verurteilt (p : Person) (tag : Datum) : Wertung :=
+  match p.gerichtsurteil with
+  | none => .nein
+  | some d => innerhalbFuenfJahren d tag
+
+/-- Ausgang für die Tätigkeit. -/
+inductive Taetigkeit where
+  | keinHindernis
+  | unzulaessig
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 15 Abs 1, 4 und 6, § 27 Abs 3: steht § 15 der Tätigkeit am Tag `tag` entgegen? -/
+def taetigkeit (p : Person) (tag : Datum) : Option Taetigkeit :=
+  if Datum.lt tag inkraft then none
+  else some <|
+    if p.untersagt then .unzulaessig
+    else if p.altberechtigt then (if verurteilt p tag == .nein then .keinHindernis else .offen)
+    else if p.ausbildung == .nein || verurteilt p tag == .ja || !p.angezeigt then .unzulaessig
+    else if p.ausbildung == .offen || verurteilt p tag == .offen then .offen
+    else .keinHindernis
+
+/-- § 12 Abs 2: Tierärztinnen und Tierärzte brauchen § 15 nicht. -/
+def besamen (wer : Besamer) (p : Person) (tag : Datum) : Option Taetigkeit :=
+  if Datum.lt tag inkraft then none
+  else match wer with
+    | .tierarzt => some .keinHindernis
+    | .techniker | .eigenbestand => taetigkeit p tag
+
+/-- Eine ausgebildete, angezeigte Person ohne Vorstrafen. -/
+def beispielPerson : Person := ⟨.ja, none, true, false, false⟩
+
+example : taetigkeit beispielPerson ⟨2026, 3, 1⟩ = some .keinHindernis
+    ∧ taetigkeit { beispielPerson with gerichtsurteil := some ⟨2022, 1, 1⟩ } ⟨2026, 3, 1⟩ = some .unzulaessig
+    ∧ taetigkeit { beispielPerson with gerichtsurteil := some ⟨2021, 3, 1⟩ } ⟨2026, 3, 1⟩ = some .offen
+    ∧ taetigkeit { beispielPerson with ausbildung := .nein } ⟨2026, 3, 1⟩ = some .unzulaessig
+    ∧ taetigkeit { beispielPerson with untersagt := true } ⟨2026, 3, 1⟩ = some .unzulaessig
+    ∧ taetigkeit { beispielPerson with altberechtigt := true, angezeigt := false } ⟨2026, 3, 1⟩ = some .keinHindernis
+    ∧ taetigkeit beispielPerson ⟨2021, 7, 31⟩ = none
+    ∧ besamen .tierarzt { beispielPerson with angezeigt := false } ⟨2026, 3, 1⟩ = some .keinHindernis
+    ∧ besamen .eigenbestand { beispielPerson with angezeigt := false } ⟨2026, 3, 1⟩ = some .unzulaessig := by
+  decide +kernel
+
+/-- § 10 Abs 1, § 12 Abs 3 und § 14 Abs 2: Die Aufzeichnungen bzw. Daten sind am Tag `tag` noch aufzubewahren. -/
+def aufzubewahren (beginn tag : Datum) : Bool := fuenfJahreLaufen beginn tag
+
+example : aufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 10⟩ = true ∧ aufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 11⟩ = false := by
+  decide +kernel
+
+end AustrianLawLean.SlbgTZG.Besamung

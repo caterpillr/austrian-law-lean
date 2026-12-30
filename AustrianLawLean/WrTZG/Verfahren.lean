@@ -1,0 +1,116 @@
+import AustrianLawLean.Tierzucht.Verfahren
+
+/-!
+# Wiener Tierzuchtgesetz 2021: Anerkennung, Zuchtprogramme, Daten (§§ 2, 3, 18)
+
+Gesetzesnummer 20000666. Fassung: RIS, geltende Fassung am 29. Dezember 2026: § 2 LWI40015603, § 3 LWI40015604, § 18 LWI40015619
+(alle seit 5. November 2022).
+
+§ 2 Abs 3 Wr. TZG 2021: „Die Frist zur Mitteilung der beabsichtigten Verweigerung der Anerkennung als Zuchtverband oder Zuchtunternehmen im Sinn des Art. 5 Abs. 1 der Verordnung (EU) 2016/1012 beträgt 60 Tage ab Antragstellung.“
+
+§ 3 Abs 6 Wr. TZG 2021 (Auszug): „Sofern die Behörde innerhalb von vier Wochen nach Einlangen der Anzeige keine begründeten Einwände erhebt, gilt die Durchführung des Zuchtprogramms als genehmigt.“
+
+§ 18 Abs 4 Wr. TZG 2021 (Auszug): „Im Fall der Einstellung der Führung eines Zuchtbuchs ist der Zuchtverband verpflichtet, das Zuchtbuch für fünf Jahre, gerechnet ab der Einstellung, aufzubewahren.“
+
+## Geltungsbeginn
+
+Die Fassungen gelten laut RIS seit 5. November 2022 (§ 22 Abs 1: Ablauf des Tages der Kundmachung). Für Ereignisse davor antwortet das
+Modell `none`. Zuchtprogramme der beim Inkrafttreten nach dem Gesetz LGBl. Nr. 9/2010 rechtmäßig tätigen Zuchtverbände gelten als
+genehmigt (§ 20 Abs 1).
+
+## Befunde
+
+* § 22 Abs 2 lässt die Wiener Tierzuchtverordnung LGBl. Nr. 30/2010 „als Verordnung im Sinne des § 18“ weiter gelten; § 18 regelt die
+  Datenverarbeitung, die Verordnungsermächtigung steht in § 17 (Vermutung eines Redaktionsversehens, nicht in den Materialien geprüft).
+
+## Lesarten
+
+* Die Fristen der Behörde in § 2 Abs 3 und 4 sind Fristen, die ihr laufen; ob ihr Ende an einem freien Tag rückt, ist offen.
+* § 3 Abs 6: Bei einem Verweigerungsgrund wegen derselben Rasse „hat die Behörde die Genehmigung … bescheidmäßig zu verweigern“; ob die
+  Genehmigung durch Schweigen dennoch eintritt, lässt der Text offen.
+
+## Nicht modelliert
+
+* Die Anerkennungsvoraussetzungen nach Art. 4 der Verordnung (EU) 2016/1012, die Stammdaten des Antrags (§ 2 Abs 1), Entzug (§ 2 Abs 5,
+  § 3 Abs 10) und wesentliche Änderungen (§ 4).
+* Die Aufgaben der Zuchtverbände nach § 3 Abs 7 und 8 und die Übermittlungsbefugnisse (§ 18 Abs 1 bis 3).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 2, 3, 18 Wr. TZG 2021 (Fristen der Anerkennung, Überprüfungsantrag, Genehmigung durch Schweigen, Daten) | `sitz_in_wien_noetig`
+
+namespace AustrianLawLean.WrTZG.Verfahren
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.GrundverkehrFrist (behoerdenfrist)
+open AustrianLawLean.Tierzucht.Verfahren
+open AustrianLawLean.Tierzucht.Besamung (fuenfJahreLaufen)
+
+/-- Erster Tag der gelesenen Fassungen. -/
+def inkraft : Datum := ⟨2022, 11, 5⟩
+
+/-- § 2 Abs 2: Zusätzlich zu den Anforderungen des Art. 4 Abs. 3 lit. b bis d der Verordnung muss der Sitz in Wien sein. `ja` heißt: § 2
+    Abs 2 steht der Anerkennung nicht entgegen. -/
+def anerkennungStehtNichtEntgegen (sitzInWien : Bool) (verordnungsanforderungen : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool sitzInWien) verordnungsanforderungen
+
+/-- Ohne Sitz in Wien ist die Anerkennung ausgeschlossen. -/
+theorem sitz_in_wien_noetig (w : Wertung) : anerkennungStehtNichtEntgegen false w = .nein := by
+  cases w <;> rfl
+
+example : anerkennungStehtNichtEntgegen true .ja = .ja ∧ anerkennungStehtNichtEntgegen true .offen = .offen := by decide
+
+/-- § 2 Abs 3: Ist die Mitteilung der beabsichtigten Verweigerung am Tag `mitteilung` innerhalb der 60 Tage ab Antragstellung? -/
+def mitteilungRechtzeitig (antrag mitteilung : Datum) : Option Wertung :=
+  if Datum.lt antrag inkraft || Datum.lt mitteilung antrag then none
+  else some (behoerdenfrist antrag (Datum.plusTage antrag 60) mitteilung)
+
+/-- § 2 Abs 4: Ist die Entscheidung über den Überprüfungsantrag innerhalb von 90 Tagen nach dessen Einlangen? -/
+def entscheidungRechtzeitig (einlangen entscheidung : Datum) : Option Wertung :=
+  if Datum.lt einlangen inkraft || Datum.lt entscheidung einlangen then none
+  else some (behoerdenfrist einlangen (Datum.plusTage einlangen 90) entscheidung)
+
+example : mitteilungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 30⟩ = some .ja
+    ∧ mitteilungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 5, 4⟩ = some .offen
+    ∧ mitteilungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 5, 5⟩ = some .nein
+    ∧ mitteilungRechtzeitig ⟨2022, 11, 4⟩ ⟨2022, 11, 10⟩ = none
+    ∧ entscheidungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 5, 29⟩ = some .ja
+    ∧ entscheidungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = some .nein
+    ∧ entscheidungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = none := by
+  decide +kernel
+
+/-- § 3 Abs 4 und 5: Der rechtzeitige und vollständige Antrag lässt den Verweigerungsbescheid außer Kraft treten. -/
+def bescheidAusserKraft (a : Ueberpruefungsantrag) : Option Wertung :=
+  if Datum.lt a.unterrichtet inkraft then none else some (wirksam a)
+
+example : bescheidAusserKraft beispielAntrag = some .ja
+    ∧ bescheidAusserKraft { beispielAntrag with unterrichtet := ⟨2022, 1, 3⟩ } = none := by
+  decide +kernel
+
+/-- § 3 Abs 6: Anzeige eines Zuchtverbands aus einem anderen Bundesland (Frist vier Wochen nach Einlangen, begründete Einwände). -/
+def anzeige (a : Anzeige) (tag : Datum) : Option Anzeigestand :=
+  if Datum.lt a.einlangen inkraft then none else anzeigestand a tag
+
+example : anzeige beispielAnzeige ⟨2026, 3, 31⟩ = some .giltAlsGenehmigt
+    ∧ anzeige { beispielAnzeige with einlangen := ⟨2022, 11, 4⟩ } ⟨2026, 3, 31⟩ = none := by
+  decide +kernel
+
+/-- § 3 Abs 1 und 6: Die Durchführung eines Zuchtprogramms hat sich auf das gesamte Landesgebiet zu erstrecken. -/
+def gebietErfuellt (ganzWien : Bool) : Bool := ganzWien
+
+/-- § 3 Abs 9: Mit Aussetzung, Entziehung oder endgültiger Einstellung im Hauptsitzland erlischt das Recht, das Programm in Wien
+    durchzuführen. -/
+def rechtInWien (ausgesetztOderEntzogen endgueltigEingestellt : Bool) : Bool :=
+  !(ausgesetztOderEntzogen || endgueltigEingestellt)
+
+/-- § 18 Abs 4: Das Zuchtbuch ist nach Einstellung der Führung am Tag `tag` noch aufzubewahren. -/
+def zuchtbuchAufzubewahren (einstellung tag : Datum) : Bool := fuenfJahreLaufen einstellung tag
+
+example : gebietErfuellt false = false ∧ rechtInWien false false = true ∧ rechtInWien true false = false
+    ∧ rechtInWien false true = false
+    ∧ zuchtbuchAufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 10⟩ = true ∧ zuchtbuchAufzubewahren ⟨2026, 3, 10⟩ ⟨2031, 3, 11⟩ = false := by
+  decide +kernel
+
+end AustrianLawLean.WrTZG.Verfahren
