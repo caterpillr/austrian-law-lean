@@ -25,6 +25,7 @@ Eine Verurteilung durch ein Strafgericht wird nach einer Frist „getilgt“. Da
 ## Was Sie wissen sollten
 
 * **Drei Dinge sind nicht dasselbe:** Getilgt (dann müssen Sie in Österreich nichts angeben; ausländische Behörden fragen nach ihrem eigenen Recht, etwa bei Einreise oder Visum), nur beschränkte Auskunft (die normale Bescheinigung zeigt es nicht, das Urteil gibt es aber noch) und die besondere Bescheinigung für Arbeit mit Kindern oder Pflege (dort gilt die Beschränkung nicht).
+* **Bürgerinnen und Bürger anderer EU-Staaten und des Vereinigten Königreichs** können zur Bescheinigung auch eine Auskunft ihres Herkunftsstaats verlangen (§ 10a Strafregistergesetz). Für sie gilt das Verbot, getilgte Urteile zu nennen, nicht (§ 1 Abs 5 TilgG): Sie kann ein Urteil noch enthalten, das hier getilgt ist.
 * **Eine leere Bescheinigung heißt nicht „getilgt“.** Sie kann nur beschränkt sein.
 * **Unbescholten** sind Sie erst, wenn alle Ihre Urteile getilgt sind.
 * **Die Frist läuft erst, wenn alles erledigt ist.** Bei einer ganz bedingten Strafe ohne Widerruf zählt die Frist ab der Rechtskraft, bei bedingter Entlassung ab der Entlassung. Ist nur ein Teil der Strafe bedingt, muss zuerst der unbedingte Teil erledigt sein. Erledigt ist eine Strafe auch, wenn sie durch gemeinnützige Leistung abgearbeitet oder wegen Verjährung nicht mehr vollstreckbar ist; ob das so ist, sagt Ihnen das Gericht.
