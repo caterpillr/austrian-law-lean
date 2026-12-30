@@ -3,11 +3,10 @@ import AustrianLawLean.Grundlagen.MaterielleFrist
 /-!
 # Spielerschutz in der Spielbank (§ 25 GSpG)
 
-Fassung: RIS, geltende Fassung am 5. Dezember 2026 (`--datum 2028-01-01`: dasselbe Dokument, keine
-künftige Fassung kundgemacht). GSpG § 25 (`NOR40250726`).
+Fassung: RIS, geltende Fassung am 30. Dezember 2026 (nach BGBl. I Nr. 128/2026). GSpG § 25 (`NOR40282738`).
 
 Zitate:
-* **§ 25 Abs 1 GSpG:** „Der Besuch der Spielbank ist nur Personen gestattet, die das achtzehnte
+* **§ 25 Abs 1 GSpG:** „Der Besuch der Spielbank ist nur Personen gestattet, die das 18.
   Lebensjahr vollendet haben.“
 * **§ 25 Abs 2 Satz 1 GSpG:** „Die Spielbankleitung kann Personen ohne Angabe von Gründen vom Besuch
   der Spielbank ausschließen.“
@@ -74,7 +73,7 @@ Auslassungen zitiert. Das Modell setzt nur den verbliebenen Text um.
   geltend zu machen, gerechnet in Kalendertagen; jeder Verlust hat seine eigene Frist. Nach einer behaupteten Hemmung oder
   Unterbrechung ist sie nicht abgelaufen, sondern `offen`.
 * **Verluste vor dem 20. Juli 2010 (`klagefrist_uebergang_2010`):** Die drei Jahre brachte erst BGBl. I Nr. 54/2010 (`NOR40119838`, in
-  Kraft am Tag nach der Kundmachung, § 60 Abs 22 GSpG, `NOR40279918`; so auch VfGH G 113/2023 vom 27. 2. 2023). Vom 1. Jänner 2009 bis zum
+  Kraft am Tag nach der Kundmachung, § 60 Abs 22 GSpG, `NOR40282768`; so auch VfGH G 113/2023 vom 27. 2. 2023). Vom 1. Jänner 2009 bis zum
   19. Juli 2010 stand dort: „Die Haftung ist innerhalb von sechs Monaten nach dem jeweiligen Verlust gerichtlich geltend zu machen.“
   (BGBl. I Nr. 126/2008, § 60 Abs 20; `NOR40101228`, `NOR40118587`). Eine Übergangsregel zur Frist enthält § 60 nicht. **Folgerung:**
   Waren die sechs Monate vor dem 20. Juli 2010 abgelaufen, bleibt es dabei: `nein`. Liefen sie noch, ist nach den sechs Monaten und vor

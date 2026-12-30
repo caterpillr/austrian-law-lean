@@ -57,6 +57,13 @@ import AustrianLawLean.BAO.BegleitendeKontrolle153a
 import AustrianLawLean.BAO.Zustellung97
 import AustrianLawLean.AbgEO.Vollstreckbarkeit
 import AustrianLawLean.BAO.Uebergang323
+import AustrianLawLean.GSpG.Begriffe
+import AustrianLawLean.GSpG.Strafen
+import AustrianLawLean.GSpG.Abgabenschuld
+import AustrianLawLean.GSpG.Gluecksspielabgabe
+import AustrianLawLean.EAG.Foerdermittel
+import AustrianLawLean.EAG.Marktpraemie
+import AustrianLawLean.EAG.Investitionszuschuss
 
 /-!
 # Änderungs- und Regressionstests für Gesetzesnovellen
@@ -950,5 +957,43 @@ theorem test_bao_99b_2027 :
 theorem test_abgeo_227_verweis_2027 :
     AbgEO.Vollstreckbarkeit.verweisLitA .bis2026 = [.p98abs2] ∧
     AbgEO.Vollstreckbarkeit.verweisLitA .ab2027 = [.p99abs4, .p99b] := by decide
+/-- GSpG (BGBl I 128/2026), § 4 Abs 3: Die Tombolagrenze steigt am 29. 12. 2026 von 4 000 auf 10 000 Euro. -/
+theorem test_gspg4_tombola :
+    GSpG.Begriffe.tombolaGrenzeCent ⟨2026, 12, 28⟩ = 400000 ∧
+    GSpG.Begriffe.tombolaGrenzeCent ⟨2026, 12, 29⟩ = 1000000 := by decide
+
+/-- GSpG § 52 Abs 2 und 5: Online-Höchststrafe und Teilnehmerstrafe ab 29. 12. 2026. -/
+theorem test_gspg52 :
+    GSpG.Strafen.hoechststrafeOnlineEuro ⟨2026, 12, 28⟩ = 60000 ∧
+    GSpG.Strafen.hoechststrafeOnlineEuro ⟨2026, 12, 29⟩ = 1000000 ∧
+    GSpG.Strafen.teilnehmerHoechststrafe ⟨2026, 12, 28⟩ ⟨2026, 12, 28⟩ (.elektronischeLotterieOhneKonzession true) = some 7500 ∧
+    GSpG.Strafen.teilnehmerHoechststrafe ⟨2026, 12, 28⟩ ⟨2026, 12, 29⟩ (.elektronischeLotterieOhneKonzession true) = none := by decide
+
+/-- GSpG § 59 Abs 4: Der Vermittler haftet nach neuem Recht nicht mehr als solcher. -/
+theorem test_gspg59_haftung :
+    GSpG.Abgabenschuld.haftet ⟨2026, 12, 28⟩ true .vermittler = true ∧
+    GSpG.Abgabenschuld.haftet ⟨2026, 12, 29⟩ true .vermittler = false := by decide
+
+/-- GSpG § 57a: Ab Jänner 2027 mindern Boni und Freispiele den Einsatz nicht mehr wie bisher. -/
+theorem test_gspg57a_boni :
+    GSpG.Gluecksspielabgabe.einsatzCentNach 202612 ⟨1000, 400, false⟩ false 0 = 600 ∧
+    GSpG.Gluecksspielabgabe.einsatzCentNach 202701 ⟨1000, 400, false⟩ false 0 = 1000 := by decide
+
+/-- EAG § 73 Abs 1 (BGBl I 112/2026): Für 2027 gibt es keine Erneuerbaren-Förderpauschale. -/
+theorem test_eag73_pauschale (ne : EAG.Foerdermittel.Netzebene) :
+    EAG.Foerdermittel.pauschaleCent 2027 ne = some 0 := by
+  simp [EAG.Foerdermittel.pauschaleCent]
+
+/-- EAG § 10 Abs 2 und § 14 Abs 2: Zähler und Akontierung ab 2027. -/
+theorem test_eag_marktpraemie_2027 :
+    EAG.Marktpraemie.zaehlerOk ⟨2026, 12, 31⟩ false true false true = false ∧
+    EAG.Marktpraemie.zaehlerOk ⟨2027, 1, 1⟩ false true false true = true ∧
+    EAG.Marktpraemie.akontierungsbasis 2026 = .referenzmarktpreisVorjahr ∧
+    EAG.Marktpraemie.akontierungsbasis 2027 = .referenzmarktpreisKalendermonat := by decide
+
+/-- EAG § 56 neu und § 103 Abs 15 Z 2: Das neue Recht gilt für Förderverträge ab 2027. -/
+theorem test_eag56_neu :
+    EAG.Investitionszuschuss.neuesRecht ⟨2026, 12, 31⟩ = false ∧
+    EAG.Investitionszuschuss.neuesRecht ⟨2027, 1, 1⟩ = true := by decide
 
 end AustrianLawLean.Aenderungen

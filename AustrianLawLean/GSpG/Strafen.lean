@@ -4,9 +4,9 @@ import AustrianLawLean.StGB.AllgemeinerTeil
 /-!
 # Verwaltungsstrafen, § 168 StGB und Einziehung (§§ 52, 53, 54 GSpG, § 168 StGB)
 
-Fassung: RIS, geltende Fassung am 5. Dezember 2026 (`--datum 2028-01-01`: dasselbe Dokument, keine
-künftige Fassung kundgemacht). GSpG § 52 (`NOR40217913`), § 53 (`NOR40124347`), § 54
-(`NOR40149195`); StGB § 168 (`NOR12029714`).
+Fassung: RIS, geltende Fassung am 30. Dezember 2026 (nach BGBl. I Nr. 128/2026). GSpG § 52
+(`NOR40282754`), § 53 (`NOR40124347`), § 54 (`NOR40282760`), § 60 (`NOR40282768`); StGB § 168
+(`NOR12029714`); VStG § 1 (`NOR40147705`).
 
 Zitate:
 * **§ 52 Abs 1 GSpG** (Auszug): „Es begeht eine Verwaltungsübertretung und ist von der Behörde in den
@@ -21,25 +21,34 @@ Zitate:
   Internet-Links – fördert oder ermöglicht; 7. wer technische Hilfsmittel (z. B. eine entsprechend
   geeignete Fernbedienung) bereit hält, mit sich führt oder einsetzt, die geeignet sind, sich selbst
   oder anderen einen unlauteren Spielvorteil zu verschaffen oder den Spielablauf zu beeinflussen; […]
-  9. wer verbotene Ausspielungen (§ 2 Abs. 4) im Inland bewirbt oder deren Bewerbung ermöglicht, es
-  sei denn es liegt eine Bewilligung gemäß § 56 Abs. 2 vor; […]“
+  9. wer verbotene Ausspielungen (§ 2 Abs. 4) im Inland bewirbt oder deren Bewerbung ermöglicht, oder
+  den Besuch einer ausländischen, in Mitgliedstaaten der EU oder des EWR gelegenen Spielbank im Inland
+  bewirbt oder dessen Bewerbung ermöglicht, es sei denn, es liegt eine Bewilligung gemäß § 31e Abs. 1
+  vor; 10. wer bei der Durchführung von Ausspielungen Trinkgelder direkt annimmt.“ (bis 28. Dezember
+  2026: Z 9 nur verbotene Ausspielungen, Ausnahme Bewilligung nach § 56 Abs 2; Z 10 Weiterleitung durch
+  Kreditinstitute, Z 11 Trinkgelder)
 * **§ 52 Abs 2 GSpG:** „Bei Übertretung des Abs. 1 Z 1 mit bis zu drei Glücksspielautomaten oder
   anderen Eingriffsgegenständen ist für jeden Glücksspielautomaten oder anderen Eingriffsgegenstand
   eine Geldstrafe in der Höhe von 1 000 Euro bis zu 10 000 Euro, im Falle der erstmaligen und
   weiteren Wiederholung von 3 000 Euro bis zu 30 000 Euro, bei Übertretung mit mehr als drei
   Glücksspielautomaten oder anderen Eingriffsgegenständen für jeden Glücksspielautomaten oder
   anderen Eingriffsgegenstand eine Geldstrafe von 3 000 Euro bis zu 30 000 Euro, im Falle der
-  erstmaligen und weiteren Wiederholung von 6 000 Euro bis zu 60 000 Euro zu verhängen.“
+  erstmaligen und weiteren Wiederholung von 6 000 Euro bis zu 60 000 Euro zu verhängen. Bei
+  Übertretung des Abs. 1 Z 1 mit Online-Glücksspielen im Sinne des § 13 Abs. 1 erster Satz ist eine
+  Geldstrafe bis zu 1 000 000 Euro zu verhängen.“ (letzter Satz seit 29. Dezember 2026)
 * **§ 52 Abs 3 GSpG:** „Ist durch eine Tat sowohl der Tatbestand der Verwaltungsübertretung nach § 52
   als auch der Tatbestand des § 168 StGB verwirklicht, so ist nur nach den Verwaltungsstrafbestimmungen
   des § 52 zu bestrafen.“
 * **§ 52 Abs 4 Satz 2 GSpG:** „Gegenstände, mit deren Hilfe eine verbotene Ausspielung im Sinne des §
   2 Abs. 4 durchgeführt oder auf andere Weise in das Glücksspielmonopol des Bundes eingegriffen wird,
   unterliegen, sofern sie nicht gemäß § 54 einzuziehen sind, dem Verfall.“
-* **§ 52 Abs 5 GSpG:** „Die Teilnahme an Elektronischen Lotterien, für die keine Konzession nach diesem
-  Bundesgesetz erteilt wurde, ist strafbar, wenn die erforderlichen Einsätze vom Inland aus geleistet
-  werden. Der Verstoß gegen dieses Verbot wird bei vorsätzlicher Begehung mit einer Geldstrafe bis zu
-  7 500 Euro, ansonsten mit einer Geldstrafe bis zu 1 500 Euro geahndet.“
+* **§ 52 Abs 5 GSpG** (seit 29. Dezember 2026): „Zu Geldstrafen wegen Verwaltungsübertretungen nach
+  Abs. 1 Z 1 sind Ersatzfreiheitsstrafen bis zu sechs Wochen zu verhängen. Eine Ersatzfreiheitsstrafe
+  von kumuliert mehr als sechs Monaten ist nicht zulässig.“ Davor stand hier die Strafe für den
+  Teilnehmer an elektronischen Lotterien ohne Konzession (7 500 Euro bei Vorsatz, sonst 1 500 Euro).
+* **§ 1 Abs 2 VStG:** „Die Strafe richtet sich nach dem zur Zeit der Tat geltenden Recht, es sei denn,
+  dass das zur Zeit der Entscheidung geltende Recht in seiner Gesamtauswirkung für den Täter günstiger
+  wäre.“
 * **§ 53 Abs 1 GSpG** (Auszug): „Die Behörde kann die Beschlagnahme der Glücksspielautomaten, der
   sonstigen Eingriffsgegenstände und der technischen Hilfsmittel anordnen, und zwar sowohl wenn der
   Verfall als auch wenn die Einziehung vorgesehen ist, wenn 1. der Verdacht besteht, dass a) mit
@@ -54,7 +63,12 @@ Zitate:
   verstoßen wird, sind zur Verhinderung weiterer Verwaltungsübertretungen gemäß einer oder mehrerer
   Bestimmungen des § 52 Abs. 1 einzuziehen, es sei denn der Verstoß war geringfügig.“
 * **§ 54 Abs 3 GSpG:** „Eingezogene Gegenstände sind nach Rechtskraft des Einziehungsbescheides binnen
-  Jahresfrist von der Behörde nachweislich zu vernichten.“
+  Jahresfrist von der Behörde nachweislich zu vernichten. Geld, das sich in Gegenständen befindet oder
+  befunden hat (gesonderte Verwahrung), mit denen gegen eine oder mehrere Bestimmungen des § 52 Abs. 1
+  verstoßen wurde oder die mit diesen Gegenständen funktional verbunden gewesen sind, ist, allenfalls
+  mittels gesonderten Bescheids, zum Bundesschatz einzuziehen.“
+* **§ 60 Abs 61 Satz 1 GSpG:** „§ 54 in der Fassung des Bundesgesetzes BGBl. I Nr. 128/2026 ist
+  erstmalig auf Sachverhalte (§ 52 Abs. 1) anzuwenden, die nach dem 31. Dezember 2026 liegen.“
 * **§ 168 StGB:** „(1) Wer ein Spiel, bei dem Gewinn und Verlust ausschließlich oder vorwiegend vom
   Zufall abhängen oder das ausdrücklich verboten ist, veranstaltet oder eine zur Abhaltung eines
   solchen Spieles veranstaltete Zusammenkunft fördert, um aus dieser Veranstaltung oder Zusammenkunft
@@ -103,11 +117,16 @@ Abgefragt: `ris.py judikatur "GSpG §52"` (Vwgh: 692 Treffer, Justiz: 2, Vfgh: 0
 * **Pro Gerät höchstens 60 000 Euro (`rahmen_pro_geraet_hoechstens_abs1`):** Der Höchstbetrag des § 52
   Abs 2 je Gerät übersteigt den Höchstbetrag des Abs 1 Z 1 nie; bei mehreren Geräten wird er je Gerät
   verhängt (`wiederholung_nie_milder`, `mehr_als_drei_geraete_nie_milder_je_geraet`).
-* **Nur Elektronische Lotterien ohne Konzession (`teilnehmer_automat_nicht_in_abs5`):** Der Teilnehmer
-  an einer verbotenen Ausspielung mit Automaten wird von § 52 Abs 5 nicht erfasst; das Modell antwortet
-  hier „nicht in § 52 genannt“ (`none`), nicht „straflos“.
-* **Werbung (`werbung_nur_fuer_verbotene`):** Z 9 setzt eine verbotene Ausspielung voraus; wer für eine
-  Konzessionärin wirbt, begeht Z 9 nie.
+* **Spieler seit 29. Dezember 2026 nicht mehr in § 52 (`teilnehmer_nach_novelle`):** Der Teilnehmer an
+  elektronischen Lotterien ohne Konzession wird nur noch bestraft, wenn Tat **und** Entscheidung vor dem
+  29. Dezember 2026 liegen (§ 1 Abs 2 VStG: das spätere Recht ist günstiger). Der Teilnehmer am
+  Wirtshausautomaten war nie erfasst; das Modell antwortet dort `none` („nicht in § 52 genannt“, nicht
+  „straflos“).
+* **Online-Glücksspiel (`online_rahmen`):** Seit 29. Dezember 2026 bis zu 1 000 000 Euro statt der
+  Höchststrafe des Abs 1 Z 1 von 60 000 Euro.
+* **Werbung (`werbung_nur_fuer_verbotene_oder_spielbank`):** Z 9 setzt eine verbotene Ausspielung
+  voraus oder, seit 29. Dezember 2026, die Werbung für den Besuch einer Spielbank in der EU oder im
+  EWR ohne Bewilligung nach § 31e Abs 1.
 
 **Annahmen:** Täterschaft und Verschulden (§§ 5, 7 VStG), Vorsatz und die Frage der unternehmerischen
 Beteiligung sind Parameter. „Wiederholung“ heißt im Modell ein einfacher Bool für „erstmalige und
@@ -116,9 +135,14 @@ Kumulation nach § 22 VStG ist nicht geprüft.
 
 ## Nicht modelliert
 
-* Die Ziffern 3, 4, 5, 10 und 11 des § 52 Abs 1 (mit dem Höchstbetrag in `hoechststrafeEuro`, aber ohne
-  Tatbestandsprüfung), Verjährung und Verfahren (`VStG.Verjaehrung`), Zuständigkeit (Behörde),
-  Ersatzfreiheitsstrafe, Verwirklichung im Ausland (§ 52 Abs 4 Satz 1).
+* Die Ziffern 3, 4, 5 und Trinkgelder (bis 28. Dezember 2026 Z 11, seither Z 10; die frühere Z 10,
+  Weiterleitung durch Kreditinstitute, entfällt) des § 52 Abs 1 (mit dem Höchstbetrag in
+  `hoechststrafeEuro`, aber ohne Tatbestandsprüfung), Verjährung und Verfahren (`VStG.Verjaehrung`),
+  Zuständigkeit (Behörde), die Umrechnung in Ersatzfreiheitsstrafe (nur die Höchstdauer),
+  Verwirklichung im Ausland (§ 52 Abs 4 Satz 1).
+* Bewilligungen nach § 56 Abs 2 aF bis 30. Juni 2027 (§ 60 Abs 58) nur als Parameter `bewilligung`.
+  Der Übergang von früher beschlagnahmten Gegenständen und Geld ins Eigentum des Bundes mit 1. Jänner
+  2030 (§ 60 Abs 61 Satz 2 und 3).
 * Beschlagnahme im Einzelnen (§ 53 Abs 2 bis 4: vorläufige Beschlagnahme durch Organe der öffentlichen
   Aufsicht, Vierwochenfrist), das Verfahren der Einziehung (§ 54 Abs 2), Verfall im Verfahren (§ 52
   Abs 4), Lesart von „geringfügig“, Ausnahmen für Landesausspielungen.
@@ -131,11 +155,11 @@ Kumulation nach § 22 VStG ist nicht geprüft.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 52, 53, 54 GSpG, § 168 StGB, VwGH Ra 2024/12/0057, OGH RS0135233 | `abs3_vorrang`, `gericht_nur_ohne_verwaltungsuebertretung`, `rahmen_pro_geraet_hoechstens_abs1`, `wiederholung_nie_milder`
+-- Modultabelle: §§ 52, 53, 54 GSpG, § 168 StGB, VwGH Ra 2024/12/0057, OGH RS0135233 | `abs3_vorrang`, `gericht_nur_ohne_verwaltungsuebertretung`, `rahmen_pro_geraet_hoechstens_abs1`, `wiederholung_nie_milder`, `teilnehmer_nach_novelle`, `online_rahmen`, `geld_beispiele`
 
 namespace AustrianLawLean.GSpG.Strafen
 
-open Begriffe StGB.AllgemeinerTeil
+open Begriffe StGB.AllgemeinerTeil Grundlagen
 
 /-- Wie sich die Person an der Ausspielung betätigt (§ 52 Abs 1 Z 1). -/
 inductive Handlung where
@@ -158,17 +182,24 @@ def z1Erfuellt (e : Einordnung) (vomInlandAus : Bool) (h : Handlung) (subjektivV
     | .unternehmerischeBeteiligung => subjektivVorwerfbar
     | .sonstiges => false
 
-/-- § 52 Abs 1 Z 9: Werbung für eine verbotene Ausspielung im Inland, es sei denn, es liegt eine
-    Bewilligung nach § 56 Abs 2 vor. -/
-def z9Erfuellt (e : Einordnung) (imInland : Bool) (bewilligungNach56Abs2 : Bool) : Bool :=
-  decide (e = .verboteneAusspielung) && imInland && !bewilligungNach56Abs2
+/-- § 52 idF BGBl. I Nr. 128/2026: in Kraft seit 29. Dezember 2026 (§ 60 Abs 53). -/
+def novelle2026 (tag : Datum) : Bool := Datum.le ⟨2026, 12, 29⟩ tag
+
+/-- § 52 Abs 1 Z 9: Werbung im Inland für eine verbotene Ausspielung; seit 29. Dezember 2026 auch für
+    den Besuch einer Spielbank in der EU oder im EWR (`besuchSpielbankEuEwr`). `bewilligung`: eine
+    Bewilligung nach § 31e Abs 1 (davor § 56 Abs 2, diese bis 30. Juni 2027 ausübbar) liegt vor. -/
+def z9Erfuellt (tatTag : Datum) (e : Einordnung) (imInland besuchSpielbankEuEwr bewilligung : Bool) :
+    Bool :=
+  (decide (e = .verboteneAusspielung) || (novelle2026 tatTag && besuchSpielbankEuEwr))
+    && imInland && !bewilligung
 
 /-- § 52 Abs 1: die Tatbestände, die das Modell benennt (Z 8 aufgehoben). -/
 inductive Ziffer where
   | z1 | z2 | z3 | z4 | z5 | z6 | z7 | z9 | z10 | z11
   deriving DecidableEq, Repr
 
-/-- § 52 Abs 1 Satz 1: Höchststrafe in Euro: 60 000 für Z 1, 22 000 für Z 2 bis 11. -/
+/-- § 52 Abs 1 Satz 1: Höchststrafe in Euro: 60 000 für Z 1, 22 000 für Z 2 bis 11. Seit 29. Dezember 2026
+    steht Trinkgelder unter Z 10, die Z 11 gibt es nicht mehr; der Betrag bleibt gleich. -/
 def hoechststrafeEuro : Ziffer → Nat
   | .z1 => 60000
   | _ => 22000
@@ -186,7 +217,18 @@ def rahmenProGeraet (anzahl : Nat) (wiederholung : Bool) : Nat × Nat :=
 def rahmenGesamt (anzahl : Nat) (wiederholung : Bool) : Nat × Nat :=
   (anzahl * (rahmenProGeraet anzahl wiederholung).1, anzahl * (rahmenProGeraet anzahl wiederholung).2)
 
-/-- § 52 Abs 5: Teilnahme als Spieler. -/
+/-- § 52 Abs 2 letzter Satz: Höchststrafe in Euro für Z 1 mit Online-Glücksspiel (§ 13 Abs 1 Satz 1) am
+    Tag der Tat. Bis 28. Dezember 2026 galt die Höchststrafe des Abs 1 Z 1. -/
+def hoechststrafeOnlineEuro (tatTag : Datum) : Nat :=
+  if novelle2026 tatTag then 1000000 else hoechststrafeEuro .z1
+
+/-- § 52 Abs 5 (seit 29. Dezember 2026): Höchstdauer der Ersatzfreiheitsstrafe in Wochen für Z 1.
+    `none` vor der Novelle (dann die allgemeine Regel des VStG, nicht modelliert). Kumuliert höchstens
+    sechs Monate. -/
+def ersatzfreiheitsstrafeHoechstWochen (tatTag : Datum) : Option Nat :=
+  if novelle2026 tatTag then some 6 else none
+
+/-- Die Teilnahme als Spieler (§ 52 Abs 5 in der Fassung bis 28. Dezember 2026). -/
 inductive Teilnahme where
   /-- Elektronische Lotterie ohne Konzession, Einsätze vom Inland aus. -/
   | elektronischeLotterieOhneKonzession (vorsaetzlich : Bool)
@@ -194,13 +236,16 @@ inductive Teilnahme where
   | sonstigeVerboteneAusspielung
   deriving DecidableEq, Repr
 
-/-- § 52 Abs 5: Höchststrafe für den Teilnehmer in Euro. `none`: § 52 nennt keine Strafe für diese
-    Teilnahme; das heißt nicht „straflos“, nur „nicht in § 52 geregelt“ (Landesrecht ist nicht
-    geprüft). -/
-def teilnehmerHoechststrafe : Teilnahme → Option Nat
-  | .elektronischeLotterieOhneKonzession true => some 7500
-  | .elektronischeLotterieOhneKonzession false => some 1500
-  | .sonstigeVerboteneAusspielung => none
+/-- Höchststrafe für den Teilnehmer in Euro nach Tatzeit und Zeit der Entscheidung erster Instanz. Die
+    Strafe ist seit 29. Dezember 2026 weggefallen; wegen § 1 Abs 2 VStG trifft sie auch ältere Taten
+    nicht mehr, über die erst danach entschieden wird. `none`: § 52 nennt keine Strafe; das heißt nicht
+    „straflos“ (Landesrecht ist nicht geprüft). -/
+def teilnehmerHoechststrafe (tatTag entscheidungsTag : Datum) (t : Teilnahme) : Option Nat :=
+  if novelle2026 tatTag || novelle2026 entscheidungsTag then none
+  else match t with
+    | .elektronischeLotterieOhneKonzession true => some 7500
+    | .elektronischeLotterieOhneKonzession false => some 1500
+    | .sonstigeVerboteneAusspielung => none
 
 /-- Folge, wenn eine Tat § 52 GSpG und § 168 StGB berührt (§ 52 Abs 3). -/
 inductive Folge where
@@ -298,29 +343,54 @@ theorem rahmen_gesamt_beispiele :
     rahmenGesamt 3 false = (3000, 30000) ∧ rahmenGesamt 4 true = (24000, 240000) := by
   decide
 
-/-- Befund: Der Teilnehmer am Wirtshausautomaten wird von § 52 Abs 5 nicht erfasst („nicht in § 52
-    genannt“, nicht „straflos“); bei elektronischen Lotterien ohne Konzession gilt 7 500 (Vorsatz) oder
-    1 500 Euro. -/
+/-- Befund: Der Teilnehmer am Wirtshausautomaten wird nie erfasst; bei elektronischen Lotterien ohne
+    Konzession gilt 7 500 (Vorsatz) oder 1 500 Euro, wenn Tat und Entscheidung vor dem 29. Dezember 2026
+    liegen. -/
 theorem teilnehmer_automat_nicht_in_abs5 :
-    teilnehmerHoechststrafe .sonstigeVerboteneAusspielung = none ∧
-    teilnehmerHoechststrafe (.elektronischeLotterieOhneKonzession true) = some 7500 ∧
-    teilnehmerHoechststrafe (.elektronischeLotterieOhneKonzession false) = some 1500 := by
+    teilnehmerHoechststrafe ⟨2026, 1, 1⟩ ⟨2026, 6, 1⟩ .sonstigeVerboteneAusspielung = none ∧
+    teilnehmerHoechststrafe ⟨2026, 1, 1⟩ ⟨2026, 12, 28⟩ (.elektronischeLotterieOhneKonzession true)
+      = some 7500 ∧
+    teilnehmerHoechststrafe ⟨2026, 1, 1⟩ ⟨2026, 12, 28⟩ (.elektronischeLotterieOhneKonzession false)
+      = some 1500 := by
   decide
 
-/-- Befund: Z 9 (Werbung) setzt eine verbotene Ausspielung voraus; für eine Ausspielung mit Konzession
-    ist Werbung nie nach Z 9 strafbar. -/
-theorem werbung_nur_fuer_verbotene (e : Einordnung) (i b : Bool)
-    (h : z9Erfuellt e i b = true) : e = .verboteneAusspielung := by
+/-- Befund: Nach der Novelle trifft die Teilnehmerstrafe niemanden mehr, auch nicht bei alten Taten, über
+    die erst ab 29. Dezember 2026 entschieden wird. -/
+theorem teilnehmer_nach_novelle :
+    teilnehmerHoechststrafe ⟨2026, 1, 1⟩ ⟨2026, 12, 29⟩ (.elektronischeLotterieOhneKonzession true) = none ∧
+    teilnehmerHoechststrafe ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ (.elektronischeLotterieOhneKonzession true) = none := by
+  decide
+
+/-- Befund (§ 52 Abs 2 letzter Satz, Abs 5): Online bis 1 000 000 Euro ab 29. Dezember 2026 und
+    Ersatzfreiheitsstrafe bis sechs Wochen; davor 60 000 Euro. -/
+theorem online_rahmen :
+    hoechststrafeOnlineEuro ⟨2026, 12, 28⟩ = 60000 ∧
+    hoechststrafeOnlineEuro ⟨2026, 12, 29⟩ = 1000000 ∧
+    ersatzfreiheitsstrafeHoechstWochen ⟨2026, 12, 28⟩ = none ∧
+    ersatzfreiheitsstrafeHoechstWochen ⟨2026, 12, 29⟩ = some 6 := by
+  decide
+
+/-- Befund: Z 9 (Werbung) setzt eine verbotene Ausspielung voraus oder, seit 29. Dezember 2026, die
+    Werbung für den Besuch einer Spielbank in der EU oder im EWR. -/
+theorem werbung_nur_fuer_verbotene_oder_spielbank (t : Datum) (e : Einordnung) (i s b : Bool)
+    (h : z9Erfuellt t e i s b = true) :
+    e = .verboteneAusspielung ∨ (novelle2026 t = true ∧ s = true) := by
   unfold z9Erfuellt at h
   simp at h
-  exact h.1.1
+  rcases h.1.1 with h1 | h1
+  · exact .inl h1
+  · exact .inr h1
 
-/-- Beispiele für Z 9: Werbung für den Automaten ist strafbar, mit Bewilligung nach § 56 Abs 2 nicht,
-    und für eine erlaubte Ausspielung nie. -/
+/-- Beispiele für Z 9: Werbung für den Automaten ist strafbar, mit Bewilligung nicht, und für eine
+    erlaubte Ausspielung nicht; Werbung für den Besuch einer Spielbank in der EU ist seit 29. Dezember
+    2026 ohne Bewilligung strafbar. -/
 theorem werbung_beispiele :
-    z9Erfuellt .verboteneAusspielung true false = true ∧
-    z9Erfuellt .verboteneAusspielung true true = false ∧
-    z9Erfuellt .erlaubteAusspielung true false = false := by
+    z9Erfuellt ⟨2026, 1, 1⟩ .verboteneAusspielung true false false = true ∧
+    z9Erfuellt ⟨2026, 1, 1⟩ .verboteneAusspielung true false true = false ∧
+    z9Erfuellt ⟨2026, 1, 1⟩ .erlaubteAusspielung true false false = false ∧
+    z9Erfuellt ⟨2026, 12, 28⟩ .erlaubteAusspielung true true false = false ∧
+    z9Erfuellt ⟨2026, 12, 29⟩ .erlaubteAusspielung true true false = true ∧
+    z9Erfuellt ⟨2026, 12, 29⟩ .erlaubteAusspielung true true true = false := by
   decide
 
 /-- Beispiele für die Beteiligung (VwGH): Vermieter des Lokals ohne Kenntnis ist nicht erfasst, mit
@@ -358,6 +428,19 @@ def gegenstandsfolge (verstossGegenAbs1 geringfuegig eingriffOderHilfe : Bool) :
 def beschlagnahmeMoeglich (verdachtFortgesetztMitGeraeten verdachtHilfsmittelZ7
     fortgesetztOderWiederholt : Bool) : Bool :=
   verdachtFortgesetztMitGeraeten || verdachtHilfsmittelZ7 || fortgesetztOderWiederholt
+
+/-- § 54 Abs 3 Satz 2: Geld in (oder mit) dem Gegenstand, mit dem gegen § 52 Abs 1 verstoßen wurde, ist
+    zum Bundesschatz einzuziehen; nach § 60 Abs 61 für Sachverhalte nach dem 31. Dezember 2026. `false`
+    heißt nur, dass diese Regel nicht greift. -/
+def geldEinziehen (sachverhaltsTag : Datum) (verstossGegenAbs1 geldImGegenstand : Bool) : Bool :=
+  Datum.le ⟨2027, 1, 1⟩ sachverhaltsTag && verstossGegenAbs1 && geldImGegenstand
+
+theorem geld_beispiele :
+    geldEinziehen ⟨2026, 12, 31⟩ true true = false ∧
+    geldEinziehen ⟨2027, 1, 1⟩ true true = true ∧
+    geldEinziehen ⟨2027, 1, 1⟩ false true = false ∧
+    geldEinziehen ⟨2027, 1, 1⟩ true false = false := by
+  decide
 
 /-- Beispiele (Nicht-Leerheit) für beide Ausgänge der Beschlagnahme und alle Gegenstandsfolgen. -/
 theorem gegenstand_beispiele :

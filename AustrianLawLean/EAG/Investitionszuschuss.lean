@@ -1,11 +1,13 @@
 import AustrianLawLean.EAG.Ausschreibung
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Investitionszuschuss für Photovoltaikanlagen und Stromspeicher (§ 56 EAG)
+# Investitionszuschuss für Photovoltaikanlagen und Stromspeicher (§§ 56, 56a EAG)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Erneuerbaren-Ausbau-Gesetz (EAG, BGBl. I Nr. 150/2021, zuletzt geändert
-durch BGBl. I Nr. 47/2026, Gesetzesnummer 20011619): § 56 (`NOR40259284`, in Kraft seit 1. Jänner 2024). Für § 56 ist im RIS keine
-spätere Fassung kundgemacht (Abfrage der Liste mit `--datum 2027-01-01` und `--datum 2030-01-01`: dieselbe Dokumentnummer).
+Fassung: RIS, Stand 30. Dezember 2026, CC BY 4.0. Erneuerbaren-Ausbau-Gesetz (EAG, BGBl. I Nr. 150/2021, Gesetzesnummer 20011619): § 56
+(`NOR40259284`, bis 31. Dezember 2026; ab 1. Jänner 2027 `NOR40283114`), § 56a (`NOR40283150`, neu ab 1. Jänner 2027), § 103 Abs 15 (`NOR40283149`). Die Novelle BGBl. I
+Nr. 112/2026 fasst § 56 neu: Für Förderverträge, die **ab 1. Jänner 2027** abgeschlossen werden, gelten die Abschnitte „Neue Förderung“; für früher abgeschlossene bleiben § 55 Abs 8 und
+§ 56 alter Fassung anwendbar (§ 103 Abs 15 Z 2). Zum Recht bis 2026 gehören die übrigen Zitate, Befunde und Definitionen.
 
 Zitate:
 * **§ 56 Abs 1 EAG:** „Die Neuerrichtung und die Erweiterung einer Photovoltaikanlage können bis zu 1 000 kW peak Engpassleistung einer
@@ -42,6 +44,27 @@ Zitate:
   Monate, die Frist gemäß Z 2 einmal um bis zu zwölf Monate verlängert werden, wenn der Fördernehmer glaubhaft darlegt, dass die Ursachen
   für die nicht fristgerechte Inbetriebnahme nicht in seinem Einflussbereich liegen.“
 
+* **§ 56 Abs 1 EAG** (ab 1. Jänner 2027): „Die Neuerrichtung und die Erweiterung einer multifunktionalen Photovoltaikanlage können bis zu 1 000 kW peak Engpassleistung einer Anlage durch
+  Investitionszuschuss gefördert werden. Multifunktionale Photovoltaikanlagen sind bauliche oder technische Anlagen, bei denen Photovoltaikmodule zur Erzeugung elektrischer Energie
+  mit mindestens einer weiteren eigenständigen Funktion oder Nutzung der überbauten, genutzten oder integrierten Fläche oder baulichen Struktur verbunden sind. […] Bei
+  Parkplatzüberdachungen gelten sowohl Photovoltaikanlagen, deren Module in die Überdachung integriert sind, als auch solche, deren Module auf der Überdachung angebracht werden, als
+  multifunktional, sofern die Photovoltaikanlage gemeinsam mit der Parkplatzüberdachung errichtet wird. Als multifunktionale Photovoltaikanlagen gelten auch Photovoltaikanlagen, die auf
+  Dachflächen von bestehenden mehrgeschoßigen Wohnbauten errichtet werden. Im Fall einer landwirtschaftlichen Produktion muss die Anlage auf einer Agri-PV-Fläche errichtet werden. Dabei
+  darf die hauptsächliche landwirtschaftliche Nutzung durch die Errichtung der Anlage nicht oder nur geringfügig beeinträchtigt werden. Darüber hinaus müssen Anlagen, die mit einer
+  landwirtschaftlichen Produktion verbunden sind, einen innovativen Aspekt aufweisen.“
+* **§ 56 Abs 3 EAG** (ab 2027, Auszug): „[…] ist mit maximal 45% des unmittelbar für die Errichtung oder Erweiterung erforderlichen Investitionsvolumens (exklusive Grundstückskosten)
+  begrenzt. […] Die maximale Fördersumme darf unabhängig davon und unabhängig von etwaigen Zuschlägen gemäß § 6a Abs. 4 150 000 Euro pro Antrag nicht überschreiten.“
+* **§ 56a Abs 1, 2, 3, 7 EAG** (ab 2027, Auszug): „Die Neuerrichtung und die Erweiterung eines Stromspeichers können durch Investitionszuschuss gefördert werden, wenn der Stromspeicher an
+  eine Photovoltaikanlage angeschlossen ist bzw. wird, die keine Kleinsterzeugungsanlage […] ist, und mit einem automatisierten und kommunikationsfähigen Energiemanagementsystem gekoppelt
+  ist.“ „Wird die Photovoltaikanlage nach Ablauf von sechs Monaten ab Inkrafttreten […] in Betrieb genommen, ist eine Förderung […] nur zulässig, sofern die Photovoltaikanlage mit einem
+  Wechselrichter ausgestattet ist, der aus europäischer (EWR und Schweiz) Wertschöpfung stammt.“ „Förderfähig ist die […] neu geschaffene Speicherkapazität bis zu einem Höchstausmaß von
+  15 kWh bei Verbrauchern […] und bis zu einem Höchstausmaß von 50 kWh bei Unternehmern […] sowie bei gemeinsamer Energienutzung gemäß § 68 ElWG. Die Förderung ist nur zulässig, wenn die
+  nach Durchführung der Neuerrichtung oder Erweiterung insgesamt vorhandene Speicherkapazität des Stromspeichers mindestens 1,5 kWh je kW peak der installierten Modulspitzenleistung der
+  angeschlossenen Photovoltaikanlage beträgt.“ „Die Antragstellung hat innerhalb von zwölf Monaten nach Inbetriebnahme des Speichers zu erfolgen. Abweichend davon können Anträge für
+  Stromspeicher, die ab dem 1. November 2026 bis zum Inkrafttreten der Verordnung gemäß § 58 für das Jahr 2027 in Betrieb genommen werden, innerhalb von drei Monaten ab Vorliegen der
+  technischen Voraussetzungen für die elektronische Einbringung der Anträge bei der EAG-Förderabwicklungsstelle eingebracht werden. […] Für diese Stromspeicher finden Abs. 1
+  hinsichtlich der Verpflichtung zur Kopplung mit einem automatisierten und kommunikationsfähigen Energiemanagementsystem sowie Abs. 2, 3 zweiter Satz und Abs. 4 keine Anwendung.“
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
@@ -61,7 +84,7 @@ für Photovoltaik; alles folgt dem Wortlaut. Die Fördersätze stehen in einer V
   (Abs 2 hebt sie gerade für Anlagen mit Zuschlag an), spricht der Verordnungstext eher dafür, den Deckel als Grenze der Höhe nach dem Abschlag
   anzuwenden, also zuerst Abschlag, dann Deckel (`abschlagVorDeckel`). Das Gesetz (§ 56 Abs 7, 8) und die Verordnung sagen es nicht
   ausdrücklich; entschieden ist die Frage damit nicht. Gegenindiz im Gesetz: Dort steht der Deckel (Abs 7: Die Höhe bestimmt sich aus Förderbedarf oder Fördersatz „und ist mit maximal 30% des unmittelbar für die Errichtung oder Erweiterung erforderlichen Investitionsvolumens“ begrenzt)
-  vor dem Abschlag (Abs 8: „verringert sich der Investitionszuschuss um einen Abschlag von 25 %“), was zur Modelllesart Deckel vor Abschlag passt; auch das entscheidet nicht. Das Modell (`zuschussCent`) bleibt bei der Lesart Deckel vor Abschlag, die für den
+  vor dem Abschlag (Abs 8: „verringert sich der Investitionszuschuss um einen Abschlag von 25%“), was zur Modelllesart Deckel vor Abschlag passt; auch das entscheidet nicht. Das Modell (`zuschussCent`) bleibt bei der Lesart Deckel vor Abschlag, die für den
   Antragsteller nie günstiger ist. Rechtsprechung dazu gibt es nach den Abfragen im RIS nicht; die Erläuterungen (733 der Beilagen XXVII. GP)
   äußern sich zu § 56 nicht zur Reihenfolge (sie stammen aus der Fassung vor Einfügung der Abs 7 und 8).
 
@@ -94,7 +117,18 @@ das Gesetz nicht). (3) Die Reihenfolge Deckel vor Abschlag ist eine Lesart (Issu
 nach Abs 8 beträgt 25 Prozent; die Verordnung kann ihn nach Abs 9 ändern (nicht modelliert), und in den Fällen des Abs 10 entfällt er
 „zur Gänze oder teilweise“ (Parameter `prozent`, höchstens 25).
 
+## Neue Förderung ab 2027 (Befunde)
+
+* **Nur noch multifunktionale Photovoltaik, höchstens 45 Prozent und 150 000 Euro (`zuschuss_neu_beispiele`):** Anlagen allein auf einer Wiese gibt es nicht mehr; das Dach eines
+  bestehenden mehrgeschoßigen Wohnbaus zählt, ob das Dach eines Einfamilienhauses eine „weitere Funktion“ ist, sagt der Wortlaut nicht (`offen`). Der Speicherzuschuss ist jetzt eigenständig.
+* **Speicher: mindestens 1,5 kWh je kWp, höchstens 15 kWh für Verbraucher (`speicher_neu_beispiele`):** Höchstens 50 kWh für Unternehmer und gemeinsame Energienutzung, höchstens 15 Prozent des Investitionsvolumens.
+  Antrag binnen zwölf Monaten nach Inbetriebnahme; für Speicher ab 1. November 2026 bis zur Verordnung 2027 gelten drei Monate ab Beginn der elektronischen Einbringung, und
+  Energiemanagement, Wechselrichterherkunft, Mindestkapazität je kWp und Systembeitrag entfallen.
+
 ## Nicht modelliert
+
+* § 56a: Die Verordnung nach § 58 (Mindestfunktionen, Systembeitrag, Fördersätze, Partnerländer), die Mittel und der Zeitpunkt, ab dem die elektronische Einbringung möglich ist.
+  Die Zuschläge nach der Verordnung (EU) Nr. 651/2014 (sie heben die Deckel von 45 beziehungsweise 15 Prozent; die 150 000 Euro bleiben).
 
 * Die Fördersätze je kW peak und je kWh (Verordnung nach § 58 EAG), die Höchstsätze der Kategorien C und D, die Fördercalls (mindestens
   zweimal im Jahr, Abs 5 Satz 1), die Mittel von mindestens 60 Millionen Euro im Jahr, die Verschiebung nicht ausgeschöpfter Mittel
@@ -108,11 +142,11 @@ nach Abs 8 beträgt 25 Prozent; die Verordnung kann ihn nach Abs 9 ändern (nich
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 56 EAG (Kategorien, Speicher, Zuschuss höchstens 30 Prozent, Abschlag, Vorreihung) | `kategorie_grenzen`, `zuschuss_hoechstens_30_prozent`, `abschlag_mindert`, `abschlagVorDeckel_nie_kleiner`, `vorgereiht_total`, `speicher_hoechstens_50kwh`
+-- Modultabelle: § 56 EAG (Kategorien, Speicher, Zuschuss höchstens 30 Prozent, Abschlag, Vorreihung) | `zuschuss_neu_beispiele`, `speicher_neu_beispiele`, `kategorie_grenzen`, `zuschuss_hoechstens_30_prozent`, `abschlag_mindert`, `abschlagVorDeckel_nie_kleiner`, `vorgereiht_total`, `speicher_hoechstens_50kwh`
 
 namespace AustrianLawLean.EAG.Investitionszuschuss
 
-open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung
 
 /-! ## Kategorien und Speicher (Abs 1 bis 3) -/
 
@@ -325,6 +359,136 @@ set_option maxRecDepth 16384 in
 example : inbetriebnahmeBis 20000 ⟨2027, 1, 15⟩ 0 = ⟨2027, 7, 15⟩ ∧
     inbetriebnahmeBis 150000 ⟨2027, 1, 15⟩ 12 = ⟨2029, 1, 15⟩ ∧
     einreichfristOk 13 = false ∧ einreichfristOk 14 = true := by
+  decide
+
+/-! ## Neue Förderung ab 2027 (§§ 56, 56a) -/
+
+/-- § 103 Abs 15 Z 2: Die neuen §§ 56, 56a gelten für Förderverträge ab 1. Jänner 2027; früher abgeschlossene bleiben beim alten Recht. -/
+def neuesRecht (foerdervertrag : Datum) : Bool := Datum.le ⟨2027, 1, 1⟩ foerdervertrag
+
+/-- Die weitere Funktion oder Nutzung bei der multifunktionalen Photovoltaikanlage (§ 56 Abs 1). -/
+inductive Nutzung where
+  /-- Keine weitere Funktion (reine Freiflächenanlage). -/
+  | keine
+  /-- Parkplatzüberdachung; `gemeinsam`: die Anlage wird zusammen mit der Überdachung errichtet. -/
+  | parkplatzdach (gemeinsam : Bool)
+  /-- Dach eines bestehenden mehrgeschoßigen Wohnbaus. -/
+  | bestehenderWohnbau
+  /-- Integration in Gebäude, Fassade, Lärmschutz oder sonstige bauliche Infrastruktur. -/
+  | integration
+  /-- Aufdachanlage auf einem anderen Gebäude: Ob das eine weitere „Funktion oder Nutzung“ ist, sagt der Wortlaut nicht. -/
+  | andereAufdach
+  /-- Landwirtschaftliche Produktion: Agri-PV-Fläche, Hauptnutzung kaum beeinträchtigt, innovativer Aspekt. -/
+  | landwirtschaft (agriPvFlaeche kaumBeeintraechtigt innovativ : Bool)
+  deriving DecidableEq, Repr
+
+/-- § 56 Abs 1: Ist die Anlage multifunktional? -/
+def multifunktional : Nutzung → Wertung
+  | .keine => .nein
+  | .parkplatzdach g => .ofBool g
+  | .bestehenderWohnbau => .ja
+  | .integration => .ja
+  | .andereAufdach => .offen
+  | .landwirtschaft f k i => .ofBool (f && k && i)
+
+/-- § 56 Abs 1: förderfähig bis 1 000 kWp, wenn multifunktional. -/
+def foerderfaehigNeu (leistungWp : Nat) (n : Nutzung) : Wertung :=
+  if 1000000 < leistungWp then .nein else multifunktional n
+
+/-- § 56 Abs 3: höchstens 45 Prozent der Investitionskosten und höchstens 150 000 Euro (15 000 000 Cent); Zuschläge nicht gerechnet. Abgerundet. -/
+def zuschussNeuCent (satzbetragCent investitionCent : Nat) : Nat :=
+  min (min satzbetragCent (45 * investitionCent / 100)) 15000000
+
+theorem zuschuss_neu_beispiele :
+    zuschussNeuCent 1000000 4000000 = 1000000 ∧ zuschussNeuCent 3000000 4000000 = 1800000 ∧
+    zuschussNeuCent 100000000 100000000 = 15000000 ∧
+    foerderfaehigNeu 1000000 .bestehenderWohnbau = .ja ∧ foerderfaehigNeu 1000001 .bestehenderWohnbau = .nein ∧
+    foerderfaehigNeu 10000 .keine = .nein ∧ foerderfaehigNeu 10000 .andereAufdach = .offen ∧
+    foerderfaehigNeu 10000 (.parkplatzdach false) = .nein ∧ foerderfaehigNeu 10000 (.landwirtschaft true true false) = .nein ∧
+    neuesRecht ⟨2026, 12, 31⟩ = false ∧ neuesRecht ⟨2027, 1, 1⟩ = true := by
+  decide
+
+/-- Wer den Speicher nutzt (§ 56a Abs 3). -/
+inductive Nutzer where
+  | verbraucher
+  | unternehmer
+  | gemeinsameEnergienutzung
+  deriving DecidableEq, Repr
+
+/-- § 56a Abs 3 Satz 1: höchstens geförderte neue Kapazität in Wh. -/
+def speicherHoechstWh : Nutzer → Nat
+  | .verbraucher => 15000
+  | .unternehmer | .gemeinsameEnergienutzung => 50000
+
+/-- Die Angaben zu einem Speicherantrag (§ 56a). -/
+structure Speicherantrag where
+  /-- Inbetriebnahme des Speichers. -/
+  speicherInBetrieb : Datum
+  /-- Inbetriebnahme der Photovoltaikanlage. -/
+  pvInBetrieb : Datum
+  /-- Modulspitzenleistung der Anlage in Wp. -/
+  pvWp : Nat
+  /-- Die Anlage ist eine Kleinsterzeugungsanlage (§ 6 Abs 1 Z 78 ElWG). -/
+  kleinsterzeugung : Bool
+  /-- Gekoppelt mit automatisiertem und kommunikationsfähigem Energiemanagementsystem. -/
+  energiemanagement : Bool
+  /-- Wechselrichter aus europäischer Wertschöpfung. -/
+  wechselrichterEuropaeisch : Bool
+  /-- Beitrag zu systemischen Effekten (Abs 4). -/
+  systembeitrag : Bool
+  /-- Neu geschaffene Kapazität in Wh. -/
+  neuWh : Nat
+  /-- Insgesamt vorhandene Kapazität nach dem Vorhaben in Wh. -/
+  gesamtWh : Nat
+  /-- Die Verordnung 2027 war bei Inbetriebnahme schon in Kraft. -/
+  nachVerordnung2027 : Bool
+  deriving DecidableEq, Repr
+
+/-- § 56a Abs 7 Satz 3: Übergang für Speicher ab 1. November 2026 bis zur Verordnung 2027 (ohne Energiemanagement, Herkunft, Mindestkapazität, Systembeitrag). -/
+def Speicherantrag.uebergang (a : Speicherantrag) : Bool :=
+  Datum.le ⟨2026, 11, 1⟩ a.speicherInBetrieb && !a.nachVerordnung2027
+
+/-- § 56a Abs 1 bis 4: Voraussetzungen erfüllt? Die Schwelle „nach Ablauf von sechs Monaten ab Inkrafttreten“ ist der 1. Juli 2027 (Inkrafttreten 1. Jänner 2027). -/
+def speicherFoerderfaehig (a : Speicherantrag) : Bool :=
+  !a.kleinsterzeugung && (a.uebergang ||
+    (a.energiemanagement && (Datum.lt a.pvInBetrieb ⟨2027, 7, 1⟩ || a.wechselrichterEuropaeisch) && a.systembeitrag
+      && decide (3 * a.pvWp ≤ 2 * a.gesamtWh)))
+
+/-- § 56a Abs 3, 6: förderfähige Kapazität in Wh (0, wenn nicht förderfähig). -/
+def speicherGefoerdertWh (a : Speicherantrag) (n : Nutzer) : Nat :=
+  if speicherFoerderfaehig a then min a.neuWh (speicherHoechstWh n) else 0
+
+/-- § 56a Abs 6: höchstens 15 Prozent der Investitionskosten (Zuschläge nicht gerechnet). -/
+def speicherZuschussCent (satzbetragCent investitionCent : Nat) : Nat := min satzbetragCent (15 * investitionCent / 100)
+
+/-- § 56a Abs 7 Satz 2: Antrag bis zwölf Monate nach Inbetriebnahme des Speichers. `none` im Übergangsfall: dann drei Monate ab Beginn der elektronischen Einbringung (Datum im Internet bekanntzumachen, hier unbekannt). -/
+def speicherAntragBis (a : Speicherantrag) : Option Datum :=
+  if a.uebergang then none else some (Datum.plusMonate a.speicherInBetrieb 12)
+
+/-- Beispiel: Anlage 10 kWp mit 15 kWh Speicher (1,5 kWh je kWp). -/
+def beispielSpeicher : Speicherantrag :=
+  { speicherInBetrieb := ⟨2027, 8, 1⟩, pvInBetrieb := ⟨2027, 8, 1⟩, pvWp := 10000, kleinsterzeugung := false, energiemanagement := true,
+    wechselrichterEuropaeisch := true, systembeitrag := true, neuWh := 20000, gesamtWh := 15000, nachVerordnung2027 := true }
+
+set_option maxRecDepth 16384 in
+theorem speicher_neu_beispiele :
+    speicherFoerderfaehig beispielSpeicher = true ∧
+    speicherFoerderfaehig { beispielSpeicher with gesamtWh := 14999 } = false ∧
+    speicherFoerderfaehig { beispielSpeicher with energiemanagement := false } = false ∧
+    speicherFoerderfaehig { beispielSpeicher with wechselrichterEuropaeisch := false } = false ∧
+    speicherFoerderfaehig { beispielSpeicher with wechselrichterEuropaeisch := false, pvInBetrieb := ⟨2027, 6, 30⟩ } = true ∧
+    speicherFoerderfaehig { beispielSpeicher with speicherInBetrieb := ⟨2026, 11, 1⟩, nachVerordnung2027 := false, energiemanagement := false, gesamtWh := 1000 } = true ∧
+    speicherGefoerdertWh beispielSpeicher .verbraucher = 15000 ∧ speicherGefoerdertWh beispielSpeicher .unternehmer = 20000 ∧
+    speicherZuschussCent 500000 2000000 = 300000 ∧
+    speicherAntragBis beispielSpeicher = some ⟨2028, 8, 1⟩ := by
+  decide
+
+/-- § 56a Abs 2 und 7: die Stichtage auf den Tag, und ohne Förderfähigkeit wird keine Kapazität gefördert. -/
+theorem speicher_stichtage :
+    Speicherantrag.uebergang { beispielSpeicher with speicherInBetrieb := ⟨2026, 11, 1⟩, nachVerordnung2027 := false } = true ∧
+    Speicherantrag.uebergang { beispielSpeicher with speicherInBetrieb := ⟨2026, 10, 31⟩, nachVerordnung2027 := false } = false ∧
+    speicherFoerderfaehig { beispielSpeicher with wechselrichterEuropaeisch := false, pvInBetrieb := ⟨2027, 7, 1⟩ } = false ∧
+    speicherGefoerdertWh { beispielSpeicher with energiemanagement := false } .verbraucher = 0 := by
   decide
 
 end AustrianLawLean.EAG.Investitionszuschuss
