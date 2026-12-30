@@ -2,10 +2,10 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Einforstungsrechte: Regeln, die Salzburg und die Steiermark gleich fassen (Zustimmung, Zulässigkeit, Kapital)
+# Einforstungsrechte: Zustimmung, Zulässigkeit und Kapital (Steiermark; Muster Salzburg bis 2026)
 
-Gemeinsamer Baustein für `SbgEinfG/Ablosung.lean` (Salzburger Einforstungsrechtegesetz, Gesetzesnummer 10000517) und
-`StmkEinfG/Ablosung.lean` (Steiermärkisches Einforstungs-Landesgesetz 1983, Gesetzesnummer 20000917). Drei Regeln stehen in
+Baustein für `StmkEinfG/Ablosung.lean`; die Regeln entsprechen dem Salzburger Einforstungsrechtegesetz (Gesetzesnummer 10000517, mit Ablauf des
+31. Dezember 2026 aufgehoben, LGBl Nr 144/2026), das nicht mehr formalisiert wird. Gemeinsam sind die Regeln für `StmkEinfG` (Steiermärkisches Einforstungs-Landesgesetz 1983, Gesetzesnummer 20000917). Drei Regeln stehen in
 beiden Gesetzen fast gleich:
 
 * **Zustimmung zur Ablösung** (Sbg § 28 Abs 3; Stmk § 30 Abs 4): Der Berechtigte muss zustimmen, wenn die in Geld zu
