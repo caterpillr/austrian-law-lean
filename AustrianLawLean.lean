@@ -3045,6 +3045,7 @@ import AustrianLawLean.Fragen.Sammlungen
 import AustrianLawLean.Fragen.SammlungenPflichten
 import AustrianLawLean.Fragen.Sanitaeter
 import AustrianLawLean.Fragen.Sanitaetsberufe
+import AustrianLawLean.Fragen.SanitaetsratWien
 import AustrianLawLean.Fragen.SbgBezuegeKollegialorgane
 import AustrianLawLean.Fragen.SbgGSG
 import AustrianLawLean.Fragen.SbgLandesbedienstete
@@ -7676,6 +7677,7 @@ import AustrianLawLean.WrLBG.Bestattung
 import AustrianLawLean.WrLBG.Obduktion
 import AustrianLawLean.WrLBG.Totenbeschau
 import AustrianLawLean.WrLBG.Urne
+import AustrianLawLean.WrLSRG.Landessanitaetsrat
 import AustrianLawLean.WrNSchG.Campieren
 import AustrianLawLean.WrParkG.Parkometer
 import AustrianLawLean.WrProstG.Betrieb

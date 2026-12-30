@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Landesrecht Wien, geltende Fassung am 30. Dezember 2026 (Gesetzesnummer 20000302). Dokumentnummern je Bestimmung:
+Fassung: RIS, Landesrecht Wien, geltende Fassung am 30. Dezember 2026 (Gesetzesnummer `20000302`). Dokumentnummern je Bestimmung:
 § 2 `LWI40005486`, § 5 `LWI40005489`, § 6 `LWI40005490`, § 9 `LWI40005493`. Das Gesetz gilt seit 1. März 2004 (§ 11 Abs 1: mit dem der
 Kundmachung folgenden Monatsersten; Einzelheiten unten im Abschnitt „Geltungsbeginn“).
 
@@ -111,7 +111,12 @@ def laufendeReihe (laufende pausen : Nat) : Nat :=
   if 1 ≤ pausen then 0 else laufende
 
 /-- Darf ein ordentliches Mitglied wieder bestellt werden? Höchstens drei aufeinanderfolgende Funktionsperioden (§ 2 Abs 3 Satz 1),
-    nach einer Pause bis zu drei neue (Satz 2). Eine Zahlenfrage, keine Wertung. @key 20000302/p2/abs3 -/
+    nach einer Pause bis zu drei neue (Satz 2). Eine Zahlenfrage, keine Wertung. @key 20000302/p2/abs3
+    @nicht-modelliert 20000302/p2/abs1: Zahl der Mitglieder und außerordentliche Mitglieder, keine Rechnung im Modell
+    @nicht-modelliert 20000302/p2/abs2: Amtsdauer von drei Jahren und Bestellung durch die Landesregierung; das Ende einer Periode wird nicht gerechnet
+    @nicht-modelliert 20000302/p2/abs4: Verbleib bis zur Angelobung, keine Frist
+    @nicht-modelliert 20000302/p2/abs5: Beiziehung nicht-ständiger Mitglieder durch Beschluss, Verfahren
+    @nicht-modelliert 20000302/p2/abs6: Zusammensetzung aus Frauen und Männern, keine Rechnung -/
 def wiederbestellbar (laufende pausen : Nat) : Bool :=
   laufendeReihe laufende pausen < 3
 
@@ -146,7 +151,9 @@ inductive Ergebnis where
 
 /-- Beschluss (§ 6 Abs 2): einfache Mehrheit der abgegebenen Stimmen. `ja` und `nein` zählen die stimmberechtigten Anwesenden ohne den
     Vorsitzenden (Lesart). `vorsitzJa` ist nur bei Gleichstand maßgeblich: der Vorsitzende gibt sonst keine Stimme ab.
-    @key 20000302/p6/abs2 -/
+    @key 20000302/p6/abs2
+    @nicht-modelliert 20000302/p6/abs4: Meinung zu Protokoll, keine Rechtsfolge
+    @nicht-modelliert 20000302/p6/abs5: Befangenheit ist eine Tatfrage nach § 7 AVG, als Eingabe nicht modelliert -/
 def beschluss (ja nein : Nat) (vorsitzJa : Bool) : Ergebnis :=
   if nein < ja then .angenommen
   else if ja < nein then .abgelehnt
@@ -177,7 +184,10 @@ def einberufungsFrist (antrag : Datum) : Datum :=
   antrag.plusTage 14
 
 /-- Einberufung nach § 5 Abs 4: rechtzeitig bis zum letzten Tag der Frist. Später ist das nicht als verspätet festgestellt, sondern
-    `offen`, weil das Landesrecht den Ablauf an einem Samstag, Sonntag oder Feiertag nicht regelt. @key 20000302/p5/abs4 -/
+    `offen`, weil das Landesrecht den Ablauf an einem Samstag, Sonntag oder Feiertag nicht regelt. @key 20000302/p5/abs4
+    @nicht-modelliert 20000302/p5/abs1: Teilnahme an den Sitzungen, keine Frist und keine Rechtsfolge im Modell
+    @nicht-modelliert 20000302/p5/abs2: Beiziehung sachkundiger Personen, Rechtsfolge fehlt
+    @nicht-modelliert 20000302/p5/abs3: Einladung und Tagesordnung, keine Frist im Gesetz -/
 def einberufungRechtzeitig (antrag einberufung : Datum) : Wertung :=
   if Datum.le einberufung (einberufungsFrist antrag) then .ja else .offen
 
@@ -194,7 +204,9 @@ theorem einberufung_nie_nein (antrag einberufung : Datum) : einberufungRechtzeit
     untersagt wird. Die Frist endet mit dem gleichnamigen Tag des dritten Monats danach (Lesart; fehlt er, der Monatsletzte). Ob ein
     Wochenende oder ein Feiertag das Ende verschiebt, regelt das Landesrecht nicht: bis sieben Tage nach dem Ende ist die Antwort `offen`.
     `untersagt` (Eingabe): ob bis zum Ende der Frist eine Untersagung erfolgt ist. `.nein` der Antwort heißt hier nur: die Fiktion
-    tritt nicht ein. @key 20000302/p9/abs2 -/
+    tritt nicht ein. @key 20000302/p9/abs2
+    @nicht-modelliert 20000302/p9/abs1: Inhalt der Geschäftsordnung, Organisation ohne Rechnung
+    @nicht-modelliert 20000302/p9/abs3: Untersagung wegen Widerspruchs zu Gesetzen ist eine Wertung, als Eingabe nicht modelliert -/
 def geschaeftsordnungFiktiv (einlangen heute : Datum) (untersagt : Wertung) : Wertung :=
   match untersagt with
   | .ja => .nein
