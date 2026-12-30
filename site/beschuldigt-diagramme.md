@@ -9,4 +9,5 @@ Haben Sie eine Vorstrafe, eine Steuer nicht gemeldet oder sind Sie Opfer einer S
 <div class="entry">
   <a class="entry-card" href="diagramme/vorstrafe.html"><b>Vorstrafe: getilgt, und muss ich sie angeben?</b><span>Fristen, Bescheinigung, wann Sie antworten müssen.</span></a>
   <a class="entry-card" href="diagramme/selbstanzeige.html"><b>Steuer nicht gemeldet: Wirkt die Selbstanzeige noch?</b><span>Sperrgründe, Prüfung, Zahlung, Verjährung.</span></a>
+  <a class="entry-card" href="diagramme/opfer.html"><b>Opfer einer Straftat: Welche Hilfe bekomme ich?</b><span>Schutz, Rechte im Strafverfahren, Geld vom Staat.</span></a>
 </div>

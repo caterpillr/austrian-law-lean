@@ -1,0 +1,11 @@
+digraph "Akte und Einstellung\nBild 7 von 12" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Akte und Einstellung\nBild 7 von 12"; labelloc=t; fontname="Helvetica";
+  "einstellung" [label="Wurde das Verfahren\neingestellt und wollen\nSie, dass es weitergeht?", URL="docs/AustrianLawLean/StPO/Rechte.html#AustrianLawLean.StPO.Rechte.hatRecht", tooltip="Wurde das Verfahren eingestellt und wollen Sie, dass es weitergeht?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40267189/NOR40267189.html", fillcolor="#dbe9f7"];
+  "k-fort" [label="Fortführung verlangen: bei\nder Staatsanwaltschaft\nbinnen 14 Tagen ab der\nVerständigung (oder\nZustellung der Begründung),\nsonst binnen 3 Monaten ab\nEinstellung. Gründe genau\nnennen; Beratung holen.", URL="docs/AustrianLawLean/StPO/Rechte.html#AustrianLawLean.StPO.Rechte.hatRecht", tooltip="Fortführung verlangen: bei der Staatsanwaltschaft binnen 14 Tagen ab der Verständigung (oder Zustellung der Begründung), sonst binnen 3 Monaten ab Einstellung. Gründe genau nennen; Beratung holen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40267189/NOR40267189.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-akte" [label="Sie dürfen Akteneinsicht\nnehmen, soweit Ihre\nInteressen betroffen sind,\nauch ohne\nPrivatbeteiligung.", URL="docs/AustrianLawLean/StPO/OpferSchutzInformation.html#AustrianLawLean.StPO.OpferSchutzInformation.beurteilungDerSchutzbeduerftigkeit", tooltip="Sie dürfen Akteneinsicht nehmen, soweit Ihre Interessen betroffen sind, auch ohne Privatbeteiligung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40217875/NOR40217875.html", fillcolor="#d0d0d0", peripheries=2];
+  "einstellung" -> "k-fort" [label="ja"];
+  "einstellung" -> "k-akte" [label="nein oder\nunsicher"];
+}

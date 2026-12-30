@@ -5999,6 +5999,7 @@ import AustrianLawLean.StPO.Datenabgleich
 import AustrianLawLean.StPO.DatenAmtshilfe
 import AustrianLawLean.StPO.DiagrammAblauf
 import AustrianLawLean.StPO.DiagrammHaft
+import AustrianLawLean.StPO.DiagrammOpfer
 import AustrianLawLean.StPO.DiagrammRechtsmittel
 import AustrianLawLean.StPO.DiagrammVerweise
 import AustrianLawLean.StPO.DiagrammVerweiseDaten
