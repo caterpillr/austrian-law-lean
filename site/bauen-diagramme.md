@@ -26,7 +26,7 @@ Baubewilligung für Gartenhaus, Pool oder Zaun, Nachbars Äste, Lärm und Rauch,
   <a class="entry-card" href="diagramme/nachbar.html"><b>Nachbars Baum, Äste, Rauch, Lärm</b><span>Was darf ich? Einstieg in vier Fragen.</span></a>
   <a class="entry-card" href="diagramme/nachbar-aeste.html"><b>Äste und Wurzeln über der Grenze</b><span>Darf ich selbst zurückschneiden, und wer zahlt?</span></a>
   <a class="entry-card" href="diagramme/nachbar-licht.html"><b>Schatten durch Nachbars Bäume</b><span>Kann ich klagen? Zuerst Schlichtung.</span></a>
-  <a class="entry-card" href="diagramme/nachbar-laerm.html"><b>Lärm, Rauch, Geruch, Wasser</b><span>Wann darf ich verlangen, dass es aufhört?</span></a>
+  <a class="entry-card" href="diagramme/nachbar-laerm.html"><b>Lärm, Rauch, Geruch, Wasser</b><span>Wann darf ich verlangen, dass es weniger wird?</span></a>
   <a class="entry-card" href="diagramme/nachbar-baum.html"><b>Wem gehört der Baum?</b><span>Grenzbaum: nicht allein fällen.</span></a>
   <a class="entry-card" href="diagramme/bauen-am-wasser.html"><b>Bauen am Wasser</b><span>Brauche ich eine wasserrechtliche Bewilligung?</span></a>
   <a class="entry-card" href="diagramme/umbau.html"><b>Umbauen als Mieter oder im Wohnungseigentum</b><span>Brauche ich die Zustimmung?</span></a>

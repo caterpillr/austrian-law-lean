@@ -15,7 +15,7 @@
 
 ## Für alle Fälle
 
-* **Besitzstörung: 30 Tage.** Wer Ihren Besitz stört, gegen den gibt es eine rasche Klage bei Gericht (§ 339 ABGB). Sie muss binnen 30 Tagen ab Kenntnis von der Störung eingebracht sein, ein Brief genügt nicht (§ 454 Abs 1 ZPO). Das gilt auch für Mieter. Ob sie bei Lärm oder Schatten hilft, ist offen.
+* **Besitzstörung: 30 Tage.** Stört jemand Ihren Besitz eigenmächtig, ist eine Klage bei Gericht möglich (§ 339 ABGB). Sie muss binnen 30 Tagen ab Kenntnis von der Störung eingebracht sein, ein Brief genügt nicht (§ 454 Abs 1 ZPO). Das gilt auch für Mieter. Ob sie durchgeht, ist offen.
 * **Zaun, Hecke, Mauer auf der Grenze** gelten als gemeinsam, außer Kennzeichen oder Belege zeigen etwas anderes (§ 854 ABGB). Für die Einfriedung rechts vom Haupteingang muss jeder Eigentümer selbst sorgen; eine verfallene Mauer muss der alleinige Besitzer nur erhalten, wenn sonst dem Nachbarn Schaden droht (§ 858).
 * **Graben neben dem Nachbarn:** Ein Grundstück darf nicht so vertieft werden, dass Boden oder Gebäude des Nachbarn die Stütze verlieren, außer es wird anders gesichert (§ 364b).
 
