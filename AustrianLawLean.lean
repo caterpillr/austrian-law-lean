@@ -3232,6 +3232,7 @@ import AustrianLawLean.Fragen.Tiertransport
 import AustrianLawLean.Fragen.Tierversuche
 import AustrianLawLean.Fragen.Tierzucht
 import AustrianLawLean.Fragen.TierzuchtHaltung
+import AustrianLawLean.Fragen.TierzuchtLaender
 import AustrianLawLean.Fragen.Tilgung
 import AustrianLawLean.Fragen.TimesharingDokument
 import AustrianLawLean.Fragen.TirBSFG
@@ -5829,7 +5830,9 @@ import AustrianLawLean.SKAG.Gebuehren
 import AustrianLawLean.SKAG.Kostenbeitrag
 import AustrianLawLean.SKAG.Patient
 import AustrianLawLean.SlbgFiakerG.Unternehmen
+import AustrianLawLean.SlbgTZG.Besamung
 import AustrianLawLean.SlbgTZG.Strafen
+import AustrianLawLean.SlbgTZG.Verfahren
 import AustrianLawLean.SlbgWettUG.Bewilligung
 import AustrianLawLean.SlbgWettUG.Strafen
 import AustrianLawLean.SlbgWettUG.Wettkunden
@@ -6603,8 +6606,10 @@ import AustrianLawLean.THRG.Hoefe
 import AustrianLawLean.TiermehlG.Geltung
 import AustrianLawLean.TiermehlG.Strafen
 import AustrianLawLean.TiermehlG.Verfuetterung
+import AustrianLawLean.Tierzucht.Besamung
 import AustrianLawLean.Tierzucht.Halter
 import AustrianLawLean.Tierzucht.Strafrahmen
+import AustrianLawLean.Tierzucht.Verfahren
 import AustrianLawLean.Tierzucht.Vergleich
 import AustrianLawLean.TilgG.Anschluss
 import AustrianLawLean.TilgG.Auskunft
@@ -6730,7 +6735,9 @@ import AustrianLawLean.TirStrG.Enteignung
 import AustrianLawLean.TirStrG.Enteignungsverfahren
 import AustrianLawLean.TirStrG.Pflichten
 import AustrianLawLean.TirStrG.Strafen
+import AustrianLawLean.TirTZG.Besamung
 import AustrianLawLean.TirTZG.Strafen
+import AustrianLawLean.TirTZG.Verfahren
 import AustrianLawLean.TirVAG.Anmeldung
 import AustrianLawLean.TirVAG.Begriffe
 import AustrianLawLean.TirVAG.Betriebsanlage
@@ -7804,7 +7811,9 @@ import AustrianLawLean.WrTHG.Pflichthunde
 import AustrianLawLean.WrTHG.Pruefung
 import AustrianLawLean.WrTHG.Sachkunde
 import AustrianLawLean.WrTHG.Strafen
+import AustrianLawLean.WrTZG.Besamung
 import AustrianLawLean.WrTZG.Strafen
+import AustrianLawLean.WrTZG.Verfahren
 import AustrianLawLean.WrVbegG.Antrag
 import AustrianLawLean.WrVbegG.Volksbegehren
 import AustrianLawLean.WrVG.Anmeldung
