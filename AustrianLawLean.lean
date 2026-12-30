@@ -3812,6 +3812,7 @@ import AustrianLawLean.Grundlagen.Unionsrecht
 import AustrianLawLean.Grundlagen.Urlaubswochen
 import AustrianLawLean.Grundlagen.Verweispruefung
 import AustrianLawLean.Grundlagen.Vollendung
+import AustrianLawLean.Grundlagen.WegfallFrist
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.Gruppen.AdrKundmachungen

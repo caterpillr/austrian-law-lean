@@ -20,7 +20,7 @@ open AustrianLawLean.ASVG
 /-! ## Pflege eines behinderten Kindes nachholen -/
 
 /-- **Frage:** Sie haben in Österreich jahrelang ein behindertes Kind gepflegt und waren dafür nie in der Pension versichert. Können Sie das heute noch nachholen?
-    **Antwort:** Ja, für bis zu 120 Monate seit 1988, in denen die heutigen Voraussetzungen vorlagen. Stellen Sie den Antrag beim Pensionsversicherungsträger vor Ihrem Pensionsstichtag, danach geht es nicht mehr. -/
+    **Antwort:** Ja, solange Ihr Pensionsstichtag noch nicht vorbei ist: für bis zu 120 Monate seit 1988, und die Beiträge kosten Sie nichts, sie zahlen der Ausgleichsfonds für Familienbeihilfen und der Bund. Es zählen Monate, in denen für das Kind erhöhte Familienbeihilfe gewährt wurde, die Pflege zu Hause Ihre Arbeitskraft überwiegend beansprucht hat, Sie in Österreich gewohnt haben und das Kind noch nicht 40 war; Zeiten mit eigener Pension zählen nicht. Stellen Sie den Antrag bald beim Pensionsversicherungsträger. Haben Sie schon einmal eine Pension beantragt, fragen Sie dort, welcher Stichtag zählt. -/
 theorem frage_pflegekind_nachholen :
     PflegeKindNachtraeglich669.monatNachholbar ⟨2000, 1, 1⟩ ⟨2026, 5, 4⟩ none ja 0 = ja ∧
     PflegeKindNachtraeglich669.nachholbareMonate 200 200 = 120 ∧
@@ -31,7 +31,7 @@ theorem frage_pflegekind_nachholen :
 /-- **Frage:** Ihre Mutter ist 1998 in Österreich an einer Krankheit gestorben, die erst seit der Novelle von 2012 als Berufskrankheit gilt. Gibt es dafür noch Leistungen?
     **Antwort:** Ja, die Unfallversicherung muss für diesen Fall leisten, wenn die übrigen Voraussetzungen der jeweiligen Leistung vorliegen. Wer erst jetzt den Antrag stellt, bekommt sie frühestens ab dem Tag des Antrags, stellen Sie ihn also gleich. -/
 theorem frage_berufskrankheit_altfall :
-    Berufskrankheit671.erfasst ja false true ⟨1998, 1, 1⟩ = ja ∧
+    Berufskrankheit671.erfasst ja false true ⟨1998, 1, 1⟩ = some ja ∧
     Berufskrankheit671.fruehesterBeginn ⟨2027, 3, 8⟩ = ⟨2027, 3, 8⟩ := by decide
 
 /-! ## Befristete Invaliditätspension der älteren Jahrgänge -/

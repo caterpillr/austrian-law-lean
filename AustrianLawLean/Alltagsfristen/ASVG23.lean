@@ -4,13 +4,13 @@ import AustrianLawLean.ASVG.UebergangPension658
 /-!
 # Fristen aus dem ASVG für die Übersicht (§ 669 Abs 5 ASVG)
 
-Die Zeile der Fristen-Seite zur Weitergewährung der befristeten Invaliditätspension nach dem Recht vor 2014. Dauer und Beginn kommen
-aus `ASVG.UebergangPension658`. Ob das Ende an einem freien Tag rückt, hängt davon ab, welche Fristenregel gilt: die Zeile sagt
-vorsichtig ‚nicht sicher‘.
+Die Zeile der Fristen-Seite zur Weitergewährung der befristeten Invaliditäts-, Berufsunfähigkeits- und Knappschaftspensionen nach
+dem Recht vor 2014. Dauer und Beginn kommen
+aus `ASVG.UebergangPension658`. Ob das Ende an einem freien Tag rückt, ist offen: die Zeile sagt vorsichtig ‚nicht sicher‘.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: Übersichtsseite Fristen: Weitergewährung befristete Invaliditätspension binnen 3 Monaten (§ 669 Abs 5 ASVG) | `asvg_weitergewaehrung_uebersicht`
+-- Modultabelle: Übersichtsseite Fristen: Weitergewährung befristeter Pensionen wegen geminderter Arbeitsfähigkeit binnen 3 Monaten (§ 669 Abs 5 ASVG) | `asvg_weitergewaehrung_uebersicht`
 
 set_option autoImplicit false
 

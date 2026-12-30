@@ -31,6 +31,8 @@ Keine belegte Abweichung der Rechtsprechung vom Wortlaut.
 ## Annahmen und Lesarten
 
 * Ob die Krankheit erst durch die Novelle als Berufskrankheit gilt (Anlage 1), ist Eingabe; der Text nennt keine Liste.
+* Liegen die Bedingungen der Altfallregel nicht vor, ist das Ergebnis `none`: über Leistungen nach den allgemeinen Regeln sagt das
+  nichts.
 * ‚Erfasst‘ heißt: die Unfallversicherung ist zuständig. Die Voraussetzungen der einzelnen Leistung (etwa die Minderung der
   Erwerbsfähigkeit) bleiben unberührt und werden nicht gerechnet.
 * Der Zeitpunkt des Versicherungsfalls (§ 174) ist Eingabe.
@@ -59,17 +61,23 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
-/-- § 671 Abs 3: Sind die Leistungen der Unfallversicherung zu erbringen? `erstDurchNovelle`: die Krankheit gilt erst auf Grund der
-    Novelle BGBl I Nr 123/2012 als Berufskrankheit; `leidetAm2013`: die versicherte Person litt am 1. Jänner 2013 daran;
-    `davorGestorben`: sie ist vorher daran gestorben.
+/-- § 671 Abs 3: Erfasst die Altfallregel den Fall? `erstDurchNovelle`: die Krankheit gilt erst auf Grund der Novelle BGBl I
+    Nr 123/2012 als Berufskrankheit; `leidetAm2013`: die versicherte Person litt am 1. Jänner 2013 daran; `davorGestorben`: sie ist
+    vorher daran gestorben. `none`: Die Übergangsregel ist nicht einschlägig; ob Leistungen nach den allgemeinen Regeln gebühren, sagt
+    das nicht.
     @key 10008147/p671/abs3 -/
-def erfasst (erstDurchNovelle : Wertung) (leidetAm2013 davorGestorben : Bool) (versicherungsfall : Datum) : Wertung :=
-  und erstDurchNovelle (ofBool ((leidetAm2013 || davorGestorben) && Datum.lt ⟨1955, 12, 31⟩ versicherungsfall))
+def erfasst (erstDurchNovelle : Wertung) (leidetAm2013 davorGestorben : Bool) (versicherungsfall : Datum) : Option Wertung :=
+  if (leidetAm2013 || davorGestorben) && Datum.lt ⟨1955, 12, 31⟩ versicherungsfall then
+    match erstDurchNovelle with
+    | ja => some ja
+    | nein => none
+    | .offen => some .offen
+  else none
 
 theorem asvg_altfall_erfasst :
-    erfasst ja true false ⟨1956, 1, 1⟩ = ja ∧ erfasst ja true false ⟨1955, 12, 31⟩ = nein ∧
-    erfasst ja false true ⟨1990, 1, 1⟩ = ja ∧ erfasst ja false false ⟨1990, 1, 1⟩ = nein ∧
-    erfasst nein true false ⟨1990, 1, 1⟩ = nein ∧ erfasst offen true false ⟨1990, 1, 1⟩ = offen := by decide
+    erfasst ja true false ⟨1956, 1, 1⟩ = some ja ∧ erfasst ja true false ⟨1955, 12, 31⟩ = none ∧
+    erfasst ja false true ⟨1990, 1, 1⟩ = some ja ∧ erfasst ja false false ⟨1990, 1, 1⟩ = none ∧
+    erfasst nein true false ⟨1990, 1, 1⟩ = none ∧ erfasst offen true false ⟨1990, 1, 1⟩ = some offen := by decide
 
 /-- § 671 Abs 3: der früheste Tag, ab dem die Leistungen gebühren: bei Antrag bis Ende 2014 der 1. Jänner 2013, sonst der Tag der
     Antragstellung.

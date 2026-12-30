@@ -102,7 +102,6 @@ Keine belegte Abweichung der Rechtsprechung vom Wortlaut.
 * @nicht-modelliert 10008147/p665/abs1/z1: Inkrafttreten mit 1. Jänner 2013.
 * @nicht-modelliert 10008147/p665/abs1/z2: Rückwirkendes Inkrafttreten mit 1. Jänner 2012.
 * @nicht-modelliert 10008147/p665/abs1/z3: Rückwirkendes Inkrafttreten von § 658 Abs 4 mit 1. Jänner 2012.
-* @nicht-modelliert 10008147/p665/abs1/satz1: Einleitung der Liste der Inkrafttretensdaten und Anmerkung zum aufgehobenen Abs 2.
 * @nicht-modelliert 10008147/p665/abs3: Außerkrafttreten mit Ablauf 2012.
 * @nicht-modelliert 10008147/p666/abs1/satz1: Einleitung der Liste der Inkrafttretensdaten.
 * @nicht-modelliert 10008147/p666/abs1/z1: Inkrafttreten mit 1. Juli 2012.
@@ -212,7 +211,7 @@ Keine belegte Abweichung der Rechtsprechung vom Wortlaut.
 * @nicht-modelliert 10008147/p696/abs3/z2/litb: Wochengeld in diesen Altfällen von 2016.
 * @nicht-modelliert 10008147/p696/abs4/satz1: Gleichstellung vor 2016 abgeschlossener Betriebsvereinbarungen eines einzelnen Unternehmens mit § 29 ArbVG: Arbeitsverfassungsrecht, hier nicht gerechnet.
 * @nicht-modelliert 10008147/p696/abs4/satz2: Dasselbe für künftige Betriebsvereinbarungen dieses Unternehmens.
-* @nicht-modelliert 10008147/p696/abs5: Gleichwertigkeit der Pensionszusagen bis zur Leistung des Überweisungsbetrags von 22,8 %: Verhältnis zwischen diesem Unternehmen und der Pensionsversicherung.
+* @nicht-modelliert 10008147/p696/abs5: Sonderfall eines Unternehmens: Bis zur Leistung des Überweisungsbetrags von 22,8 % sind die zugesagten Pensionsleistungen und Anwartschaften gleichwertig zu erbringen und zu erfüllen; das betrifft nur die dort Versorgungsberechtigten.
 * @nicht-modelliert 10008147/p697/t1/satz1: Einleitung der Liste der Inkrafttretensdaten.
 * @nicht-modelliert 10008147/p697/z1: Inkrafttreten mit 1. Juni 2016.
 * @nicht-modelliert 10008147/p697/z2: Inkrafttreten einer Überschrift mit 1. Juli 2016.
@@ -318,12 +317,14 @@ def altesMelderecht (beitragszeitraum : Datum) : Bool := beitragszeitraum.lt ⟨
 theorem asvg_altes_melderecht :
     altesMelderecht ⟨2018, 12, 31⟩ = true ∧ altesMelderecht ⟨2019, 1, 1⟩ = false := by decide
 
-/-- § 677 Abs 2: Ist die Mindestbeitragsgrundlage des § 48 in der Fassung von 2013 anzuwenden (Fachkräfte der Entwicklungshilfe)?
+/-- § 677 Abs 2: Ist § 48 (Mindestbeitragsgrundlage) in der Fassung von 2013 (Fachkräfte der Entwicklungshilfe) schon wegen des
+    Vertragsdatums ausgeschlossen? Er ist nur anzuwenden, wenn der Einsatzvertrag nach dem 31. Dezember 2013 abgeschlossen wird; ob er
+    dann anzuwenden ist, hängt von seinen eigenen Voraussetzungen ab.
     @key 10008147/p677/abs2 -/
-def mindestgrundlage2013 (einsatzvertrag : Datum) : Bool := Datum.lt ⟨2013, 12, 31⟩ einsatzvertrag
+def mindestgrundlage2013Ausgeschlossen (einsatzvertrag : Datum) : Bool := einsatzvertrag.le ⟨2013, 12, 31⟩
 
 theorem asvg_einsatzvertrag_stichtag :
-    mindestgrundlage2013 ⟨2013, 12, 31⟩ = false ∧ mindestgrundlage2013 ⟨2014, 1, 1⟩ = true := by decide
+    mindestgrundlage2013Ausgeschlossen ⟨2013, 12, 31⟩ = true ∧ mindestgrundlage2013Ausgeschlossen ⟨2014, 1, 1⟩ = false := by decide
 
 /-- § 710 Abs 2: Gilt für eine Option auf Beteiligungen am Unternehmen des Dienstgebers noch § 49 Abs 3 Z 18 lit d in der Fassung bis
     2017?

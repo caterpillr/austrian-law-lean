@@ -1,6 +1,5 @@
 import AustrianLawLean.ASVG.Knappschaft275
 import AustrianLawLean.ASVG.Rehabilitationsgeld143a
-import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Pensionsübergangsrecht zum ASVG: befristete Pensionen, Langzeitversicherte, Rehabilitationsgeld (§§ 658, 669, 695 ASVG)
@@ -9,8 +8,9 @@ Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnu
 (`NOR40196122`), § 695 (`NOR40181331`).
 
 Ergänzend gelesen ist § 256 ASVG in der am 31. Dezember 2013 geltenden Fassung (historisch, `NOR12093769`), die nach § 669 Abs 5 für
-Personen weitergilt, die das 50. Lebensjahr vor dem 1. Jänner 2014 vollendet haben. Die Fassungen von 2010 der §§ 254, 271, 279 und
-292 wurden nicht gelesen.
+Personen weitergilt, die das 50. Lebensjahr vor dem 1. Jänner 2014 vollendet haben, dazu in derselben Fassung § 254
+(`NOR40145224`), § 271 (`NOR40124997`), § 273 (`NOR40134260`), § 277 (`NOR40027904`) und § 279 (`NOR40134261`). Die Fassungen von
+2010 der §§ 254, 271, 279 und 292 wurden nicht gelesen.
 
 Zitate:
 * **§ 658 Abs 7 ASVG:** „ist weiterhin die am 31. Dezember 2010 geltende Rechtslage anzuwenden, wenn der Stichtag vor dem 1. Jänner
@@ -25,6 +25,9 @@ Zitate:
 * **§ 256 Abs 1 ASVG** in der Fassung vom 31. Dezember 2013: „Besteht nach Ablauf der Befristung Invalidität weiter, so ist die
   Pension jeweils für die Dauer von längstens 24 Monaten weiter zuzuerkennen, sofern die Weitergewährung der Pension spätestens
   innerhalb von drei Monaten nach deren Wegfall beantragt wurde.“
+* **§ 271 Abs 3 ASVG** in der Fassung vom 31. Dezember 2013: „§ 254 Abs. 3 bis 8 und § 256 sind entsprechend anzuwenden.“
+* **§ 277 Abs 2 ASVG** in derselben Fassung: „§ 254 Abs. 3 und § 256 sind entsprechend anzuwenden.“
+* **§ 279 Abs 3 ASVG** in derselben Fassung: „Die §§ 254 Abs. 3 bis 8 und 256 sind anzuwenden.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -44,19 +47,19 @@ Keine belegte Abweichung der Rechtsprechung vom Wortlaut.
 
 ## Befunde
 
-* **Befristete Invaliditätspension für ältere Jahrgänge (`asvg_weitergewaehrung_altrecht`):** Wer das 50. Lebensjahr vor 2014
-  vollendet hat, kann die Weitergewährung nur binnen drei Monaten nach dem Ende der Befristung beantragen und muss weiter invalid sein;
-  für Jüngere gilt diese Regel nicht.
+* **Befristete Pension für ältere Jahrgänge (`asvg_weitergewaehrung_altrecht`):** Wer das 50. Lebensjahr vor 2014 vollendet hat,
+  kann die befristete Invaliditäts-, Berufsunfähigkeits-, Knappschaftsvoll- oder Knappschaftspension nur binnen drei Monaten nach dem
+  Ende der Befristung weitergewähren lassen; die Minderung der Arbeitsfähigkeit muss weiter bestehen. Für Jüngere gilt diese Regel nicht.
 * **Nachgekaufte Ersatzzeiten (`asvg_erstattung_nur_nicht_beruecksichtigt`):** Erstattet werden nur die Beiträge für Monate, die nicht
   als Beitragsmonate gezählt werden; die Ansprüche daraus erlöschen.
 
 ## Annahmen und Lesarten
 
-* Die drei Monate nach dem Wegfall sind als Monate ab dem letzten Tag der Befristung gerechnet (letzter Tag der Frist: entsprechender
-  Tag, sonst Monatsletzter). Ob § 33 Abs 2 AVG oder Art 5 EuFrÜb gilt, ist offen; nach beiden rückt ein Samstag auf den
-  Montag, sie gehen nur am 24. Dezember und am Karfreitag auseinander (dann `offen`).
-* Die Weitergewährung ist nur für die Invaliditätspension nach § 254 Abs 1 gerechnet; die Verweise für Berufsunfähigkeit (§ 271 Abs 3
-  der alten Fassung) wurden nicht gelesen.
+* Die drei Monate nach dem Wegfall rechnet `Grundlagen/WegfallFrist`; wo die Lesarten auseinandergehen, ist das Ergebnis `offen`.
+* Die Regel gilt für alle vier Pensionsarten gleich. Was weiterbestehen muss, richtet sich nach der Art: Invalidität (§ 255),
+  Berufsunfähigkeit (§ 273), Invalidität nach § 280 (Knappschaftsvollpension) oder Dienstunfähigkeit (§ 278, Knappschaftspension).
+* Ob daneben ein Anspruch auf berufliche Rehabilitation der Weitergewährung entgegensteht (§§ 254 Abs 1 Z 1, 271 Abs 1 Z 1, 279 Abs 1
+  Z 1 der alten Fassung), prüft das Modell nicht.
 * Am 1. Jänner 1964 Geborene: Ob sie das 50. Lebensjahr vor 2014 vollendet haben, ist `offen` (wie beim Rehabilitationsgeld).
 * Aufwertungsfaktoren (§ 108 Abs 4) zum Stichtag sind Eingabe in Tausendsteln.
 * Den Anspruch auf vorzeitige Alterspension nach § 607 Abs 12 selbst rechnet dieses Modul nicht.
@@ -87,7 +90,7 @@ Keine belegte Abweichung der Rechtsprechung vom Wortlaut.
 * @nicht-modelliert 10008147/p658/abs7a/z2: Wert für 2012.
 * @nicht-modelliert 10008147/p658/abs7a/z3: Wert für 2013.
 * @nicht-modelliert 10008147/p658/abs7a/s1: Bezug auf den Richtsatz in den abgelaufenen Jahren.
-* @nicht-modelliert 10008147/p669/abs6/satz1: Weitergeltung des früheren § 256 für am 31. Dezember 2013 laufende befristete Pensionen bis zum Ablauf der Befristung: diese Befristungen sind abgelaufen (nach RS0130559 längstens 48 Monate); für vor 1964 Geborene gilt § 256 ohnehin nach Abs 5.
+* @nicht-modelliert 10008147/p669/abs6/satz1: Weitergeltung des früheren § 256 für am 31. Dezember 2013 laufende befristete Pensionen bis zum Ablauf der Befristung: § 256 Abs 1 der alten Fassung befristet jeweils auf längstens 24 Monate, sodass diese Befristungen abgelaufen sind (auch eine vom Gericht für insgesamt 48 Monate befristete, RS0130559); für vor 1964 Geborene gilt § 256 ohnehin nach Abs 5.
 * @nicht-modelliert 10008147/p669/abs6/satz2: Anmerkung zum aufgehobenen Abs 7.
 * @nicht-modelliert 10008147/p695/abs1/satz1: Einleitung der Liste der Inkrafttretensdaten der 86. Novelle.
 * @nicht-modelliert 10008147/p695/abs1/z1: Inkrafttreten mit 1. Jänner 2016.
@@ -108,23 +111,22 @@ namespace AustrianLawLean.ASVG.UebergangPension658
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
-open AustrianLawLean.Grundlagen.Fristende (rechtzeitigAvgOderArt5)
 
-/-! ## Befristete Invaliditätspension nach dem Recht vor 2014 (§ 669 Abs 5 ASVG mit § 256 aF) -/
+/-! ## Befristete Pension wegen geminderter Arbeitsfähigkeit nach dem Recht vor 2014 (§ 669 Abs 5 ASVG mit § 256 aF) -/
 
-/-- § 669 Abs 5 mit § 256 Abs 1 Satz 2 der Fassung bis 2013: Ist die befristete Invaliditätspension weiter zuzuerkennen?
-    `none`, wenn das alte Recht nicht gilt (ab 1964 Geborene). `befristungsEnde`: letzter Tag der Befristung; `antrag`: Tag des
-    Antrags; `weiterInvalid`: besteht nach Ablauf Invalidität weiter (RS0085134: neu zu prüfen).
+/-- § 669 Abs 5 mit § 256 Abs 1 Satz 2 der Fassung bis 2013: Ist die befristete Invaliditäts-, Berufsunfähigkeits-,
+    Knappschaftsvoll- oder Knappschaftspension weiter zuzuerkennen? `none`, wenn das alte Recht nicht gilt (ab 1964 Geborene).
+    `befristungsEnde`: letzter Tag der Befristung; `antrag`: Tag des Antrags; `weiterGemindert`: besteht nach Ablauf die
+    Invalidität, Berufs- oder Dienstunfähigkeit weiter (RS0085134: neu zu prüfen).
     @key 10008147/p669/abs5 -/
-def weitergewaehrung (geburtstag befristungsEnde antrag : Datum) (weiterInvalid : Wertung) : Option Wertung :=
+def weitergewaehrung (geburtstag befristungsEnde antrag : Datum) (weiterGemindert : Wertung) : Option Wertung :=
   match Rehabilitationsgeld143a.neuesRecht geburtstag with
   | ja => none
-  | nein => some (und weiterInvalid (rechtzeitigAvgOderArt5 (befristungsEnde.plusMonate 3) antrag))
+  | nein => some (Knappschaft275.weiterzuerkennung weiterGemindert befristungsEnde antrag)
   | .offen => some .offen
 
-/-- Ende der Befristung am 30. Juni 2026: drei Monate später ist der 30. September. Endet die Befristung am 30. November 2025, ist der
-    letzte Tag der Frist Samstag, der 28. Februar 2026: Sie rückt auf Montag, den 2. März. Endet sie am Donnerstag, 24. Dezember 2026
-    (Befristung bis 24. September 2026), rechnen AVG und Europäisches Übereinkommen verschieden: am 28. Dezember ist es offen. -/
+/-- Ende der Befristung am 30. Juni 2026: drei Monate später ist der 30. September. Endet die Befristung am 30. November 2025, ist
+    drei Monate später Samstag, der 28. Februar 2026: ob die Frist auf Montag, den 2. März, rückt, ist offen. -/
 theorem asvg_weitergewaehrung_altrecht :
     weitergewaehrung ⟨1963, 5, 1⟩ ⟨2026, 6, 30⟩ ⟨2026, 9, 30⟩ ja = some ja ∧
     weitergewaehrung ⟨1963, 5, 1⟩ ⟨2026, 6, 30⟩ ⟨2026, 10, 1⟩ ja = some nein ∧
@@ -133,9 +135,8 @@ theorem asvg_weitergewaehrung_altrecht :
     weitergewaehrung ⟨1964, 1, 1⟩ ⟨2026, 6, 30⟩ ⟨2026, 9, 30⟩ ja = some offen ∧
     weitergewaehrung ⟨1964, 1, 2⟩ ⟨2026, 6, 30⟩ ⟨2026, 9, 30⟩ ja = none ∧
     weitergewaehrung ⟨1963, 5, 1⟩ ⟨2025, 11, 30⟩ ⟨2026, 2, 28⟩ ja = some ja ∧
-    weitergewaehrung ⟨1963, 5, 1⟩ ⟨2025, 11, 30⟩ ⟨2026, 3, 2⟩ ja = some ja ∧
-    weitergewaehrung ⟨1963, 5, 1⟩ ⟨2025, 11, 30⟩ ⟨2026, 3, 3⟩ ja = some nein ∧
-    weitergewaehrung ⟨1963, 5, 1⟩ ⟨2026, 9, 24⟩ ⟨2026, 12, 28⟩ ja = some offen := by decide +kernel
+    weitergewaehrung ⟨1963, 5, 1⟩ ⟨2025, 11, 30⟩ ⟨2026, 3, 2⟩ ja = some offen ∧
+    weitergewaehrung ⟨1963, 5, 1⟩ ⟨2025, 11, 30⟩ ⟨2026, 3, 3⟩ ja = some nein := by decide +kernel
 
 /-! ## § 658 Abs 7 bis 9 ASVG: die Rechtslage von 2010 -/
 
@@ -191,13 +192,14 @@ theorem asvg_erstattung_nur_nicht_beruecksichtigt :
 
 /-! ## § 669 Abs 8 ASVG -/
 
-/-- § 669 Abs 8: Ist § 25 Abs 3 APG (verringerte Abschläge bei Jahrgängen vor 1959 mit Langzeitversichertenpension) anwendbar?
-    Nur bei Stichtag nach dem 31. Dezember 2013.
+/-- § 669 Abs 8: Ist § 25 Abs 3 APG (verringerte Abschläge bei Jahrgängen vor 1959 mit Langzeitversichertenpension) schon wegen
+    des Stichtags ausgeschlossen? Er ist nur bei Stichtag nach dem 31. Dezember 2013 anzuwenden; ob er dann anzuwenden ist, hängt von
+    seinen eigenen Voraussetzungen ab.
     @key 10008147/p669/abs8 -/
-def apg25Abs3Anwendbar (stichtag : Datum) : Bool := Datum.lt ⟨2013, 12, 31⟩ stichtag
+def apg25Abs3Ausgeschlossen (stichtag : Datum) : Bool := stichtag.le ⟨2013, 12, 31⟩
 
 theorem asvg_apg25abs3_stichtag :
-    apg25Abs3Anwendbar ⟨2013, 12, 31⟩ = false ∧ apg25Abs3Anwendbar ⟨2014, 1, 1⟩ = true := by decide
+    apg25Abs3Ausgeschlossen ⟨2013, 12, 31⟩ = true ∧ apg25Abs3Ausgeschlossen ⟨2014, 1, 1⟩ = false := by decide
 
 /-! ## § 695 Abs 3 ASVG: Neufestsetzung des Rehabilitationsgeldes -/
 
