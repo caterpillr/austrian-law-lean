@@ -41,8 +41,7 @@ Funktionen `nichtModelliert`, weil die Tatbestandsliste der Fassung 2006 bis 201
 Wortabfrage „Straßentunnel-Sicherheitsgesetz“ (RIS-Abfrage am 30. Dezember 2026): VwGH 6 Treffer (darunter Ra
 2016/06/0150, 29. Juni 2017), LVwG Burgenland 1 (E 245/10/2018.001/009, 27. September 2018), VfGH keine Trefferliste;
 die Treffer erwähnen das Gesetz nur am Rand (Genehmigung des Tunnel-Vorentwurfs nach § 7 Abs 1 in einem größeren
-Vorhaben) und sagen nichts zu den modellierten Paragraphen. Justiz: Abfrage vom 29. Dezember 2026 ohne Treffer. Die
-frühere Angabe an dieser Stelle, auch VwGH und LVwG hätten keine Treffer, traf nicht zu.
+Vorhaben) und sagen nichts zu den modellierten Paragraphen. Justiz: Abfrage vom 29. Dezember 2026 ohne Treffer.
 Dieses Modul zitiert keinen Rechtssatz.
 
 ## Befunde

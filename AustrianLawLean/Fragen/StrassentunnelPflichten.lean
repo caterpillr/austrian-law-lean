@@ -18,7 +18,7 @@ open AustrianLawLean.StrassentunnelSG.Manager
 open AustrianLawLean.StrassentunnelSG.Aenderungen
 open AustrianLawLean.OePNRV.Bundesmittel
 
-/-- **Frage:** Sie fahren durch einen österreichischen Autobahntunnel mit Videoüberwachung. Dürfen die Bilder von Ihnen
+/-- **Frage:** Sie fahren durch einen mehr als 500 m langen österreichischen Autobahntunnel, den eine Zentrale per Video überwacht. Dürfen die Bilder von Ihnen
 nach vier Tagen noch gespeichert sein, wenn nichts passiert ist?
 **Antwort:** Nein. Die Bilder sind spätestens nach 72 Stunden zu löschen (§ 4 Abs 5 Z 6 Straßentunnel-Sicherheitsgesetz). -/
 theorem frage_video_vier_tage :
@@ -39,13 +39,14 @@ theorem frage_medien :
     medienuebermittlung ⟨2026, 12, 30⟩ true true true .ja = some .nein := by decide
 
 /-- **Frage:** In einem österreichischen Autobahntunnel hat es am 10. April 2026 gebrannt. Reicht es, wenn der
-Tunnelbetreiber den Bericht darüber erst am 1. Juli 2026 an die Behörde schickt?
+Tunnelbetreiber den Meldebericht darüber erst am 1. Juli 2026 an die Behörde schickt?
 **Antwort:** Nein. Der Meldebericht ist innerhalb eines Monats nach dem Ereignis zuzuleiten (§ 4 Abs 7
 Straßentunnel-Sicherheitsgesetz). -/
 theorem frage_meldebericht :
     meldeberichtRechtzeitig .ja ⟨2026, 4, 10⟩ ⟨2026, 7, 1⟩ = some .nein := by decide
 
-/-- **Frage:** Genügt in Österreich für einen Autobahntunnel eine Großübung alle fünf Jahre?
+/-- **Frage:** Genügt in Österreich für einen mehr als 500 m langen Autobahntunnel, in dessen Nähe kein vergleichbarer
+liegt, eine Großübung alle fünf Jahre?
 **Antwort:** Nein. Großübungen müssen mindestens alle vier Jahre stattfinden (§ 6 Abs 1
 Straßentunnel-Sicherheitsgesetz). -/
 theorem frage_grossuebung :
@@ -63,10 +64,10 @@ keine Antwort bekommen. Darf er am 30. April 2026 damit beginnen?
 **Antwort:** Ja, wenn die Behörde die Änderung weder untersagt noch ein Genehmigungsverfahren eingeleitet hat: Die acht
 Wochen sind dann verstrichen (§ 10 Abs 4 Straßentunnel-Sicherheitsgesetz). -/
 theorem frage_strassentunnelpflichten_acht_wochen :
-    vornahmeErlaubt ⟨⟨2026, 3, 4⟩, .nein, none, false, none⟩ ⟨2026, 4, 30⟩ = some .ja := by decide
+    vornahmeErlaubt ⟨⟨2026, 3, 4⟩, .nein, none, none, none⟩ ⟨2026, 4, 30⟩ = some .ja := by decide
 
 /-- **Frage:** Bekommt in Österreich ein Bundesland Geld des Bundes für zusätzliche Busse nach dem Nahverkehrsgesetz, wenn
-es selbst nichts beisteuert?
+weder es selbst noch die betroffene Gemeinde etwas beisteuert?
 **Antwort:** Nein. Der Bund gibt diese Mittel nur, wenn Land oder Gemeinde einen gleich hohen Betrag aus eigenen Mitteln
 dazulegen (§ 26 Abs 3 ÖPNRV-G 1999). -/
 theorem frage_ohne_eigenmittel :

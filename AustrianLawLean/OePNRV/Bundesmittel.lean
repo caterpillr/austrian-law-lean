@@ -25,6 +25,8 @@ Lesarten:
 * **Obergrenze je Land:** „jeweils gleich hoher Betrag“ und „maximal 50%“ lesen wir so, dass der Bund je Land höchstens den
   kleineren der beiden Beträge beistellt: die Hälfte der Zuweisungen 1999 und den gleich hohen Eigenbetrag von Land und
   Gemeinde. Ein Anspruch folgt daraus nicht („nach Maßgabe der budgetären Möglichkeiten“).
+* **Mindestbetrag (Satz 2):** Ob auch die „jedenfalls“ verfügbaren 5 813 826 Euro nur gegen Eigenmittel fließen, ist
+  offen; das Modell verbindet Satz 2 mit keiner Bedingung und verteilt ihn nicht.
 * **Rundung:** Ergibt die Hälfte oder das Zehntel keinen ganzen Cent, sagt das Modell nichts (`none`), da keine Rundung
   angeordnet ist.
 * **Bericht:** Der Wortlaut des Abs 1 („spätestens ab dem Jahr 2016“) lässt offen, ob der erste Bericht 2016 erstattet
@@ -47,10 +49,10 @@ neuesten Entscheidungen angesehen); in keinem gesichteten Text ist § 26 oder §
 
 ## Befunde
 
-* `bundesbeitrag_eigenmittel`: Ohne Eigenmittel von Land und Gemeinde gibt es keinen Cent aus § 26 Abs 3.
+* `bundesbeitrag_eigenmittel`: Ohne Eigenmittel von Land und Gemeinde gibt es keinen Cent nach § 26 Abs 3 Satz 1.
 * `bundesbeitrag_hoechstens_haelfte`: Auch bei beliebig hohen Eigenmitteln bleibt es bei höchstens der Hälfte der
   Zuweisungen 1999.
-* `nahverkehrsanteil_zehntel`: Unternehmen, die nur Nahverkehr betreiben, können höchstens ein Zehntel bekommen.
+* `nahverkehr_hoechstens_zehntel`: Unternehmen, die nur Nahverkehr betreiben, können höchstens ein Zehntel bekommen.
 
 ## Nicht modelliert
 
