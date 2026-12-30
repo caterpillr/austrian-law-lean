@@ -33,7 +33,9 @@ ist nicht geprüft), der Verfall (§ 72) und die Strafbarkeit des Versuchs (§ 7
 
 ## Rechtsprechung
 
-Abfrage über den Reader (`RIS-WANT.md`, Nr. 4) ausstehend; ohne Treffer kein Rechtssatz.
+Abfrage am 30. Dezember 2026 über den Reader (`RIS-WEB.md`, Nr. 4): VwGH 1999/07/0083 und 1999/07/0086 wenden § 71 in
+der Fassung 2000 an (Beträge in Schilling); keine Entscheidung zu den Beträgen der geltenden Fassung. Der Wortlaut der
+Beträge 2002 und heute ist gleich (`RIS-WEB.md`, Nr. 8 und 9).
 
 Keine Rechtsauskunft. Siehe README.
 -/
