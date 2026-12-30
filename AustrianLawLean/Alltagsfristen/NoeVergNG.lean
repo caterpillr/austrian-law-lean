@@ -1,0 +1,62 @@
+import AustrianLawLean.Alltagsfristen.Uebersicht
+import AustrianLawLean.NoeVergNG.Fristen
+
+/-!
+# Fristen der Vergabe-Nachprüfung in Niederösterreich für die Übersicht
+
+Die Zeilen der Fristen-Seite aus `NoeVergNG.Fristen` (NÖ Vergabe-Nachprüfungsgesetz). Ob das Ende am Karfreitag oder am
+24. Dezember rückt, bleibt offen.
+
+## Geltungsbeginn
+
+Die Zeilen gelten für Vorgänge ab dem 9. Juli 2019; davor gibt das Gesetzesmodul kein Ergebnis.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+-- Modultabelle: Übersichtsseite Fristen: Anfechtung und Feststellung bei Vergaben in Niederösterreich | `noe_vergabe_frist_anfechtung`
+
+namespace AustrianLawLean.Alltagsfristen.NoeVergNG
+
+open AustrianLawLean.Alltagsfristen.Uebersicht (Dauer Beginn Frei)
+open AustrianLawLean.Grundlagen
+
+/-- Die Zeilen dieses Gesetzes. -/
+inductive Zeile where
+  /-- Antrag auf Nachprüfung (§ 12 Abs 1). -/
+  | noeVergabeAnfechtung
+  /-- Feststellungsantrag nach Zuschlag oder Widerruf (§ 12 Abs 5). -/
+  | noeVergabeFeststellung
+  deriving DecidableEq, Repr
+
+/-- Erster Tag, für den die Zeilen gelten. -/
+def geltungsbeginn : Datum := ⟨2019, 7, 9⟩
+
+def dauer : Zeile → Dauer
+  | .noeVergabeAnfechtung => .tage 10
+  | .noeVergabeFeststellung => .monate 6
+
+def beginn : Zeile → Beginn
+  | .noeVergabeAnfechtung => .bekanntgabe
+  | .noeVergabeFeststellung => .kenntnisEreignis
+
+def frei : Zeile → Frei
+  | .noeVergabeAnfechtung | .noeVergabeFeststellung => .offen
+
+/-- § 12 Abs 1: zehn Tage ab der elektronischen Übermittlung oder Bekanntmachung. -/
+theorem noe_vergabe_frist_anfechtung :
+    dauer .noeVergabeAnfechtung = .tage 10 ∧
+    AustrianLawLean.NoeVergNG.Fristen.antragsEnde ⟨2026, 6, 2⟩ .elektronischOderBekanntmachung =
+      some (.am (Datum.toTag ⟨2026, 6, 12⟩)) := by decide +kernel
+
+/-- § 12 Abs 5: sechs Monate ab Kenntnis. -/
+theorem noe_vergabe_frist_feststellung :
+    dauer .noeVergabeFeststellung = .monate 6 ∧
+    AustrianLawLean.NoeVergNG.Fristen.feststellungsEnde ⟨2026, 3, 2⟩ = some (.am (Datum.toTag ⟨2026, 9, 2⟩)) := by
+  decide +kernel
+
+/-- Am Tag vor dem Geltungsbeginn gibt es kein Ergebnis. -/
+theorem noe_vergabe_frist_vorher :
+    geltungsbeginn = ⟨2019, 7, 9⟩ ∧
+    AustrianLawLean.NoeVergNG.Fristen.antragsEnde ⟨2019, 7, 8⟩ .elektronischOderBekanntmachung = none := by decide +kernel
+
+end AustrianLawLean.Alltagsfristen.NoeVergNG
