@@ -1,0 +1,32 @@
+digraph "Muss ich den Mangel rügen?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Muss ich den Mangel rügen?"; labelloc=t; fontname="Helvetica";
+  "ausland" [label="Hat der Verkäufer seine\nNiederlassung in einem\nanderen Staat?", URL="docs/AustrianLawLean/UGB/Maengelruege.html#AustrianLawLean.UGB.Maengelruege.folge", tooltip="Hat der Verkäufer seine Niederlassung in einem anderen Staat?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12034686/NOR12034686.html", fillcolor="#dbe9f7"];
+  "beide" [label="Für Ihr Unternehmen (auch als\nöffentliche Einrichtung) gekauft,\nund auch für den Verkäufer\nein Geschäft seines\nUnternehmens?", URL="docs/AustrianLawLean/UGB/Maengelruege.html#AustrianLawLean.UGB.Maengelruege.folge", tooltip="Für Ihr Unternehmen (auch als öffentliche Einrichtung) gekauft, und auch für den Verkäufer ein Geschäft seines Unternehmens?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40069982/NOR40069982.html", fillcolor="#f2f2f2"];
+  "gruendung" [label="Sind Sie ein Mensch (keine\nGesellschaft) und haben vor dem\nStart gekauft, um das\nUnternehmen erst einzurichten?", URL="docs/AustrianLawLean/UGB/GeschaefteAufbewahrung.html#AustrianLawLean.UGB.GeschaefteAufbewahrung.unternehmensbezogen", tooltip="Sind Sie ein Mensch (keine Gesellschaft) und haben vor dem Start gekauft, um das Unternehmen erst einzurichten?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40069956/NOR40069956.html", fillcolor="#f2f2f2"];
+  "beweglich" [label="Bewegliche Sachen oder\nWertpapiere gekauft,\ngetauscht oder herstellen\nlassen (ohne festen\nEinbau ins Haus)?", URL="docs/AustrianLawLean/UGB/RuegeAliudAufbewahrung.html#AustrianLawLean.UGB.RuegeAliudAufbewahrung.anwendbar", tooltip="Bewegliche Sachen oder Wertpapiere gekauft, getauscht oder herstellen lassen (ohne festen Einbau ins Haus)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40070000/NOR40070000.html", fillcolor="#f2f2f2"];
+  "krass" [label="Falsche Ware oder Menge,\nso krass, dass der\nVerkäufer nie mit Ihrem\nJa rechnen konnte?", URL="docs/AustrianLawLean/UGB/RuegeAliudAufbewahrung.html#AustrianLawLean.UGB.RuegeAliudAufbewahrung.ruegeAnwendbar", tooltip="Falsche Ware oder Menge, so krass, dass der Verkäufer nie mit Ihrem Ja rechnen konnte?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40069983/NOR40069983.html", fillcolor="#f2f2f2"];
+  "b-unk" [label="Offen: Dann gilt oft das\nUN-Kaufrecht statt der\n§§ 377, 378 UGB. Rügen Sie\nsofort und genau. Nach zwei\nJahren ab Übergabe ist in\nder Regel Schluss. Prüfen\nSie, ob der Vertrag es\nausschließt.", URL="docs/AustrianLawLean/UGB/Maengelruege.html#AustrianLawLean.UGB.Maengelruege.folge", tooltip="Offen: Dann gilt oft das UN-Kaufrecht statt der §§ 377, 378 UGB. Rügen Sie sofort und genau. Nach zwei Jahren ab Übergabe ist in der Regel Schluss. Prüfen Sie, ob der Vertrag es ausschließt.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12034724/NOR12034724.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-gruendung" [label="Keine Rügepflicht nach\n§ 377 UGB: Der Kauf zum\nEinrichten des Betriebs\nzählt noch nicht als\nunternehmensbezogen. Melden\nSie den Mangel trotzdem\nbald.", URL="docs/AustrianLawLean/UGB/GeschaefteAufbewahrung.html#AustrianLawLean.UGB.GeschaefteAufbewahrung.unternehmensbezogen", tooltip="Keine Rügepflicht nach § 377 UGB: Der Kauf zum Einrichten des Betriebs zählt noch nicht als unternehmensbezogen. Melden Sie den Mangel trotzdem bald.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40069956/NOR40069956.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-krass" [label="Keine Rüge nötig. Melden\nSie die falsche Lieferung\ntrotzdem sofort, damit\nnichts strittig wird.", URL="docs/AustrianLawLean/UGB/RuegeAliudAufbewahrung.html#AustrianLawLean.UGB.RuegeAliudAufbewahrung.ruegeAnwendbar", tooltip="Keine Rüge nötig. Melden Sie die falsche Lieferung trotzdem sofort, damit nichts strittig wird.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40069983/NOR40069983.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-weiter2" [label="Weiter mit Bild 2:\nWar die Anzeige schnell\ngenug?", URL="docs/AustrianLawLean/UGB/Maengelruege.html#AustrianLawLean.UGB.Maengelruege.folge", tooltip="Weiter mit Bild 2: War die Anzeige schnell genug?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40069982/NOR40069982.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-keinkauf" [label="Offen: Die Rüge des UGB\npasst hier nicht ohne\nWeiteres. Prüfen Sie Ihren\nVertrag und melden Sie den\nMangel sofort.", URL="docs/AustrianLawLean/UGB/RuegeAliudAufbewahrung.html#AustrianLawLean.UGB.RuegeAliudAufbewahrung.anwendbar", tooltip="Offen: Die Rüge des UGB passt hier nicht ohne Weiteres. Prüfen Sie Ihren Vertrag und melden Sie den Mangel sofort.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40070000/NOR40070000.html", fillcolor="#d0d0d0", peripheries=2];
+  "b-verbraucher" [label="Die Rügepflicht gilt\nnicht: Nicht beide Seiten\nhaben für ihr Unternehmen\ngehandelt. Für Ihre Rechte\ngelten andere Fristen\n(Verbraucher: Seiten zum\nKaufen).", URL="docs/AustrianLawLean/UGB/Maengelruege.html#AustrianLawLean.UGB.Maengelruege.folge", tooltip="Die Rügepflicht gilt nicht: Nicht beide Seiten haben für ihr Unternehmen gehandelt. Für Ihre Rechte gelten andere Fristen (Verbraucher: Seiten zum Kaufen).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40069982/NOR40069982.html", fillcolor="#d0d0d0", peripheries=2];
+  "ausland" -> "b-unk" [label="ja"];
+  "ausland" -> "beide" [label="nein"];
+  "beide" -> "gruendung" [label="ja"];
+  "gruendung" -> "b-gruendung" [label="ja"];
+  "gruendung" -> "beweglich" [label="nein"];
+  "beweglich" -> "krass" [label="ja"];
+  "krass" -> "b-krass" [label="ja"];
+  "krass" -> "b-weiter2" [label="nein"];
+  "krass" -> "b-weiter2" [label="unklar"];
+  "beweglich" -> "b-keinkauf" [label="nein"];
+  "beweglich" -> "krass" [label="unklar"];
+  "gruendung" -> "beweglich" [label="unklar"];
+  "beide" -> "b-verbraucher" [label="nein"];
+  "beide" -> "gruendung" [label="unklar"];
+  "ausland" -> "b-unk" [label="unklar"];
+}

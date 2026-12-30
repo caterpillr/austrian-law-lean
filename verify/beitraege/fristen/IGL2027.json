@@ -1,0 +1,4 @@
+{"modul": "AustrianLawLean/Alltagsfristen/IGL2027.lean",
+ "ab_wann": {"bekanntgabe": "Veröffentlichung im Internet", "zustellung": "Zustellung"},
+ "zeilen": [{"summe": "4e239e6bc6", "id": "stellungnahmePlanentwurf"}, {"summe": "886a826e6f", "id": "ueberpruefungPlan"},
+            {"summe": "81d86a2513", "id": "stellungnahmeAktionsplan"}, {"summe": "9f58712e52", "id": "vorbringenMessstelle"}]}

@@ -39,6 +39,7 @@ Entscheidungstexten (Vwgh, Vfgh, Lvwg, Justiz): keine Treffer (Stand 30. 12. 202
 * **Außerhalb von Sanierungsgebieten prüft das Modell beide Prozentgrenzen des § 5 Abs 2 (`eingehalten`).** Auch wenn § 6
   Abs 2 Z 1 mit „35 vH der gesamten Investitionskosten“ rechnet, darf dort die Förderung 50 vH der Mehrkosten nicht
   überschreiten.
+* **Das IG-L 2027 kennt keine Sanierungsgebiete mehr (seit 29. Dezember 2026).** § 6 Abs 2 verweist auf § 2 Abs 8 des alten IG-L; § 2 Abs 8 des neuen Gesetzes regelt anderes. Ob die Verweisung nach § 50 Abs 2 IG-L 2027 auf eine neue Bestimmung zu beziehen ist oder ins Leere geht, ist offen; der Schalter bleibt Eingabe, und `hoechstgrenzenAm` gibt ab diesem Tag `offen`, wenn das Ergebnis vom Schalter abhängt.
 * **Fernkälte ist von der Leistungsgrenze befreit, nicht von den Prozentgrenzen (`fernkaelte`).** Das folgt aus § 6 Abs 2 Z 5.
   Der Schalter darf nur für Fernkälte gesetzt werden; Geothermie-Projekte (§ 6 Abs 2 Z 4) sind nicht als eigener Fall modelliert.
 * **Im Sanierungsgebiet schließt die Mehrkostengrenze nicht aus (`hoechstgrenzenW`, `wklag_sanierung_bis35_nie_nein`).** § 6
@@ -133,10 +134,13 @@ theorem wklag_sanierung_bis35_nie_nein (f g m kW : Nat) (fk : Bool) (h35 : hoech
   unfold hoechstgrenzenW
   cases h : hoechstens50Mehrkosten f m <;> simp [h35, hl, h50]
 
-/-- Die Höchstgrenzen nach der Fassung seit 12. 8. 2014 (`hoechstgrenzenW`). Vor diesem Beurteilungsdatum `none`. -/
+/-- Die Höchstgrenzen nach der Fassung seit 12. 8. 2014 (`hoechstgrenzenW`). Vor diesem Beurteilungsdatum `none`. Ab 29. Dezember 2026 (IG-L 2027, keine Sanierungsgebiete mehr) ist das Ergebnis `offen`, wenn es auf den Sanierungsschalter ankommt. -/
 def hoechstgrenzenAm (stichtag : Datum) (sanierung : Bool) (foerderungCent gesamtCent mehrkostenCent kW : Nat)
     (fernkaelte : Bool) : Option Wertung :=
-  if Datum.le ⟨2014, 8, 12⟩ stichtag then some (hoechstgrenzenW sanierung foerderungCent gesamtCent mehrkostenCent kW fernkaelte)
+  if Datum.le ⟨2014, 8, 12⟩ stichtag then
+    let mit := hoechstgrenzenW sanierung foerderungCent gesamtCent mehrkostenCent kW fernkaelte
+    let ohne := hoechstgrenzenW false foerderungCent gesamtCent mehrkostenCent kW fernkaelte
+    some (if Datum.le ⟨2026, 12, 29⟩ stichtag && mit != ohne then .offen else mit)
   else none
 
 /-- § 5 Abs 4 Satz 2 und 3: Überschreiten andere Förderungen zusammen mit dieser die Grenze, wird die Förderung nach diesem
@@ -214,6 +218,14 @@ example : hoechstgrenzenW true 20000001 100000000 100000000 1000 true = .ja := b
 example : hoechstgrenzenW true 400000 1000000 1000000 1000 false = .offen := by decide
 example : hoechstgrenzenW false 400000 1000000 1000000 1000 false = .nein := by decide
 example : hoechstgrenzenW true 600000 1000000 1000000 1000 false = .nein := by decide
+
+-- Seit 29. 12. 2026: hängt es am Sanierungsschalter, ist es offen; sonst gilt die Antwort.
+example : hoechstgrenzenAm ⟨2026, 12, 28⟩ true 20000001 100000000 100000000 1000 true = some .ja := by decide
+example : hoechstgrenzenAm ⟨2026, 12, 28⟩ true 350000 1000000 400000 1000 false = some .offen := by decide
+example : hoechstgrenzenAm ⟨2026, 12, 28⟩ true 350000 1000000 1000000 1000 false = some .ja := by decide
+example : hoechstgrenzenAm ⟨2026, 12, 29⟩ true 350000 1000000 1000000 1000 false = some .ja := by decide
+example : hoechstgrenzenAm ⟨2026, 12, 29⟩ true 400000 1000000 1000000 1000 false = some .offen := by decide
+example : hoechstgrenzenAm ⟨2026, 12, 29⟩ true 600000 1000000 1000000 1000 false = some .nein := by decide
 
 -- § 5 Abs 5: 24 Millionen Euro je Land, genau die Grenze und ein Cent darüber.
 example : landGrenzeOk 2400000000 = true := by decide
