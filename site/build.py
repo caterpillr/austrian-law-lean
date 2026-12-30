@@ -2080,6 +2080,7 @@ FRAGEN_GRUPPE = {
     "AuslandBeglaubigung": 1,  # AustrianLawLean/Fragen/AuslandBeglaubigung.lean (AUG)
     "KonsularBeglaubigung": 1,  # AustrianLawLean/Fragen/KonsularBeglaubigung.lean (ApostilleG, KBeglG)
     "Tierzucht": 4,  # AustrianLawLean/Fragen/Tierzucht.lean (Landes-Tierzuchtgesetze: Strafparagraphen der sieben Länder)
+    "TierzuchtLaender": 4,  # Tierzucht Wien, Tirol, Salzburg: Besamung, Embryonen, Verfahren
     "GemeindedienstSbgBezug": 2, "SchischuleAusbildung": 2, "OoeSozialhilfeTraeger": 2,  # Landesrecht: Gem-VBG Salzburg, Tiroler Schischulgesetz, Oö. SHG
     "Verbraucherpreise": 4,  # AustrianLawLean/Fragen/Verbraucherpreise.lean (BPBG 2023, WZG)
     "VolksrechteVbg": 3,  # AustrianLawLean/Fragen/VolksrechteVbg.lean (Vorarlberger Landes-Volksabstimmungsgesetz)

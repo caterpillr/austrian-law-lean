@@ -4722,7 +4722,9 @@
 | [`SKAG/Kostenbeitrag.lean`](AustrianLawLean/SKAG/Kostenbeitrag.lean) | § 62 SKAG (Kostenbeitrag je Verpflegstag, verringert bei geringem Einkommen) | `verringert_unter_voll` |
 | [`SKAG/Patient.lean`](AustrianLawLean/SKAG/Patient.lean) | §§ 35, 55 bis 57 SKAG (Aufbewahrung, Begleitperson, Entlassung, Obduktion) | `verstoss_unabweisbar_bleibt` |
 | [`SlbgFiakerG/Unternehmen.lean`](AustrianLawLean/SlbgFiakerG/Unternehmen.lean) | § 3 Abs 2 und 3 Salzburger Fiakergesetz (vorübergehende Tätigkeit), § 4 Abs 2 (Ausschluss der Verlässlichkeit), § 5 Abs 3 (Untersagung des Lenkens), § 12 Abs 2 (Geldstrafe bis 3.700 Euro) | `fiaker_gast_grenze_14_15`, `gast_ueber_14_nie`, `verl_getilgt_kein_ausschluss`, `fiaker_untersagung_grenze`, `fiaker_geldstrafe_grenze`, `fiaker_anzeige_eine_woche` |
+| [`SlbgTZG/Besamung.lean`](AustrianLawLean/SlbgTZG/Besamung.lean) | §§ 10 bis 15 Sbg. TZG 2021 (Natursprung, Samen, Embryonen, Besamungstechniker) | `embryo_nur_tierarzt` |
 | [`SlbgTZG/Strafen.lean`](AustrianLawLean/SlbgTZG/Strafen.lean) | § 25 Sbg. TZG 2021 (Strafrahmen, Ersatzfreiheitsstrafe, Versuch) | `strafparagraph` |
+| [`SlbgTZG/Verfahren.lean`](AustrianLawLean/SlbgTZG/Verfahren.lean) | §§ 2, 3, 5, 6, 24 Sbg. TZG 2021 (Erlöschen und Entzug der Anerkennung, Überprüfung, Genehmigung durch Schweigen) | `antrag_haelt_die_anerkennung` |
 | [`SlbgWettUG/Strafen.lean`](AustrianLawLean/SlbgWettUG/Strafen.lean) | § 34 Abs 2 S.WuG | `slbg_strafe_b_nur_fuer_liste`, `slbg_strafe_z3_lit_b_widerspruch` |
 | [`SlbgWettUG/Wettunternehmer.lean`](AustrianLawLean/SlbgWettUG/Wettunternehmer.lean) | §§ 8, 19 Abs 1 und 2, 21 Abs 4 S.WuG | `slbg_kredit_elf_monate_nein`, `slbg_sperre_sechs_monate` |
 | [`SMG/Anzeigepflicht.lean`](AustrianLawLean/SMG/Anzeigepflicht.lean) | § 14 SMG (Anzeigepflicht der Gesundheitsbehörde) | `smgOhneVerweigerungKeineAnzeige`, `smgUntersuchungVerweigert`, `smgStellungnahmeStatt`, `smgSubstitutionsmeldungSchuetzt` |
@@ -5601,7 +5603,9 @@
 | [`TirStrG/Enteignungsverfahren.lean`](AustrianLawLean/TirStrG/Enteignungsverfahren.lean) | §§ 61 bis 72 Tiroler Straßengesetz (Zulässigkeit, Bedarf, Restgrundstücke, Vergütung, Zahlungsfristen, Hinterlegung, Anmerkung) | `mittelbare_folgen_nicht`, `keine_verlaengerung_bei_verschulden`, `hypothek_braucht_zustimmung` |
 | [`TirStrG/Pflichten.lean`](AustrianLawLean/TirStrG/Pflichten.lean) | §§ 50 bis 58 Tiroler Straßengesetz (Gefahr im Verzug, Wasserableitung, Duldung und Vergütung, Unternehmensbeiträge, Maut- und Benutzungsgebühren, Vorarbeiten) | `schwer_strenger`, `senkung_bleibt_zulaessig`, `graeben_und_schutzanlagen_verguetet` |
 | [`TirStrG/Strafen.lean`](AustrianLawLean/TirStrG/Strafen.lean) | § 76 Tiroler Straßengesetz (Ableitung auf die Straße, Maut, Kennzeichnungen; bis 720 Euro; Haftung des Zulassungsbesitzers) | `haftung_nur_maut`, `hoechststrafe_einheitlich` |
+| [`TirTZG/Besamung.lean`](AustrianLawLean/TirTZG/Besamung.lean) | §§ 6 bis 12 Tir. TZG 2019 (Natursprung, Samen, Embryonen, Samenverbot, Besamungstechniker) | `equidenembryo_nie_pruefpflichtig` |
 | [`TirTZG/Strafen.lean`](AustrianLawLean/TirTZG/Strafen.lean) | § 19 Tir. TZG 2019 (Strafrahmen, Behörde, Verfall) | `strafparagraph` |
+| [`TirTZG/Verfahren.lean`](AustrianLawLean/TirTZG/Verfahren.lean) | §§ 2, 3, 20 Tir. TZG 2019 (Anerkennung, Überprüfungsantrag, Genehmigung durch Schweigen, Daten) | `sitz_in_tirol_noetig` |
 | [`TirVAG/Anmeldung.lean`](AustrianLawLean/TirVAG/Anmeldung.lean) | §§ 4, 6, 32 Tiroler Veranstaltungsgesetz 2003 | `schwelle_1000`, `anmeldefrist_vier_wochen`, `anmeldefrist_sechs_wochen` |
 | [`TirVAG/Begriffe.lean`](AustrianLawLean/TirVAG/Begriffe.lean) | §§ 2, 16 Abs 6, 33 Abs 8 Tiroler Veranstaltungsgesetz (Öffentlichkeit, Veranstalter, Automaten, Fahrdienst) | `zentrale_entscheidung_keiner`, `fahrdienst_altfall` |
 | [`TirVAG/Betriebsanlage.lean`](AustrianLawLean/TirVAG/Betriebsanlage.lean) | §§ 11 bis 15 Tiroler Veranstaltungsgesetz 2003 | `betrieb_beispiele`, `tirol_zwei_jahre_grenzen`, `nachkontrolle_grenzen` |
@@ -6658,7 +6662,9 @@
 | [`WrTHG/Pruefung.lean`](AustrianLawLean/WrTHG/Pruefung.lean) | §§ 1, 2, 5, 6a Wiener Hundeführscheinverordnung (Theorie mit 80 %, drei Module, Modul III beim verpflichtenden Hundeführschein) | `theorie_gdw_fehler`, `theorie_grenze_30`, `modul3_radfahrer_offen` |
 | [`WrTHG/Sachkunde.lean`](AustrianLawLean/WrTHG/Sachkunde.lean) | § 5 Abs 12, 13 Wiener Tierhaltegesetz | `wr_sachkunde_vor_anschaffung` |
 | [`WrTHG/Strafen.lean`](AustrianLawLean/WrTHG/Strafen.lean) | § 13 Wiener Tierhaltegesetz | `mindest_nie_ueber_hoechst`, `hundefuehrschein_mindeststrafe`, `maulkorb_bissig_mindeststrafe_hoeher`, `organstrafverfuegung_nur_leichte` |
+| [`WrTZG/Besamung.lean`](AustrianLawLean/WrTZG/Besamung.lean) | §§ 7 bis 12 Wr. TZG 2021 (Natursprung, Samen, Embryonen, Besamungstechniker) | `samen_anderer_betrieb_ohne_pruefung` |
 | [`WrTZG/Strafen.lean`](AustrianLawLean/WrTZG/Strafen.lean) | § 19 Wr. TZG 2021 (Strafrahmen, Magistrat, Versuch) | `strafparagraph` |
+| [`WrTZG/Verfahren.lean`](AustrianLawLean/WrTZG/Verfahren.lean) | §§ 2, 3, 18 Wr. TZG 2021 (Fristen der Anerkennung, Überprüfungsantrag, Genehmigung durch Schweigen, Daten) | `sitz_in_wien_noetig` |
 | [`WrVbegG/Antrag.lean`](AustrianLawLean/WrVbegG/Antrag.lean) | §§ 3, 4, 5, 7, 8 WVBegG (Antrag, Bestätigung, Einstellung) | `antrag_grenzen_wvbegg`, `eintragung_nachgeholt`, `bestaetigung_grenzen`, `einstellung_gdw_wvbegg` |
 | [`WrVbegG/Volksbegehren.lean`](AustrianLawLean/WrVbegG/Volksbegehren.lean) | §§ 3, 6, 10, 11, 12 WVBegG, § 131b Abs 1 WStV | `bevollmaechtigte_grenze`, `jahresfrist_grenze`, `jahrestag_am_sonntag_offen`, `jahresfrist_schaltjahr`, `pruefung_grenze`, `mindestanzahl_beispiel`, `wien_geltung_grenze` |
 | [`WrVG/Anmeldung.lean`](AustrianLawLean/WrVG/Anmeldung.lean) | §§ 1 bis 5 Wr. VG, VwGH Ra 2026/02/0041, Ra 2023/02/0015 | `anmeldepflichtW`, `anzeigepflichtW`, `anmeldepflicht_feststehend_schlaegt_offen` |
