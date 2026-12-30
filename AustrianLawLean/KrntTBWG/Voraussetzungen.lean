@@ -43,9 +43,9 @@ Kärnten; sie betreffen die Bewilligungspflicht und Straferkenntnisse, keine dav
 ‚K-TBWG Zuverlässigkeit‘ (30. Dezember 2026, VwGH und LVwG) hatte keine Treffer.
 
 Zu getilgten Strafen gibt es Rechtsprechung des VwGH zur Gewerbeordnung (**Analogie**, nicht zum K-TBWG): Bei der
-Beurteilung der Zuverlässigkeit dürfen auch getilgte Verwaltungsstrafen herangezogen werden (19. März 1982, 81/04/0044;
-25. September 1990, 90/04/0053); aus ihnen allein folgt die mangelnde Zuverlässigkeit aber nicht zwingend (9. April 2013,
-2012/04/0151). Das betrifft die Würdigung des Gesamtbilds, hier also die Wertung `zweifel` (Z 2). Ob getilgte Strafen
+Beurteilung der Zuverlässigkeit dürfen auch getilgte Verwaltungsstrafen herangezogen werden (19. März 1982, 81/04/0044, ECLI:AT:VWGH:1982:1981040044.X01;
+25. September 1990, 90/04/0053, ECLI:AT:VWGH:1990:1990040053.X02); aus ihnen allein folgt die mangelnde Zuverlässigkeit aber nicht zwingend (9. April 2013,
+2012/04/0151, ECLI:AT:VWGH:2013:2012040151.X02). Das betrifft die Würdigung des Gesamtbilds, hier also die Wertung `zweifel` (Z 2). Ob getilgte Strafen
 zur Zahl der Z 3 gehören, entscheidet keine dieser Entscheidungen.
 
 ## Befunde

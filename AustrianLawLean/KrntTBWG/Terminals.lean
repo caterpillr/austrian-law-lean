@@ -132,7 +132,7 @@ die übrigen sind durch Gutachten nachzuweisende Eigenschaften.
 
 /-! ## Sätze und Beispiele -/
 
-/-- Die Fristen für Geldwäsche-Übertretungen sind um zwei Jahre länger. -/
+/-- Die Fristen für Geldwäsche-Übertretungen sind um zwei Jahre länger (ausgewiesen: entfaltet die Definition). -/
 theorem verjaehrung_laenger : verfolgungJahre true = verfolgungJahre false + 2 ∧
     strafbarkeitJahre true = strafbarkeitJahre false + 2 := by decide
 

@@ -46,7 +46,7 @@ Jede Funktion nimmt den maßgeblichen Tag und gibt vor dem Beginn der jeweiligen
 ## Rechtsprechung
 
 Die Suche nach dem Titel des Gesetzes (29. Dezember 2026, VwGH, LVwG, VfGH) fand keinen Rechtssatz. Eine Wortsuche ‚Winkelwettwesen‘ (30. Dezember 2026) ergab beim VwGH keinen
-Treffer und beim LVwG eine Entscheidung: VGW-002/069/7083/2016 (23. Mai 2017). Sie erging in Wien zum Gesetz von 1919 in der
+Treffer und beim LVwG eine Entscheidung: VGW-002/069/7083/2016 (23. Mai 2017, ECLI:AT:LVWGWI:2017:VGW.002.069.7083.2016). Sie erging in Wien zum Gesetz von 1919 in der
 dort geltenden Fassung, nicht zur burgenländischen (**Analogie**). Sie hat selbst keinen Verfall ausgesprochen: Sie behob ein
 zweites Straferkenntnis in derselben Sache (samt dessen Verfallsausspruch nach § 2 Abs 4 in Verbindung mit § 17 Abs 1 VStG),
 weil darüber schon rechtskräftig entschieden war. Nach ihren Feststellungen blieb der im ersten Straferkenntnis
