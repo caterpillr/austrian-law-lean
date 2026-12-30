@@ -6,10 +6,9 @@ import AustrianLawLean.Grundlagen.Datum
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Steiermark, geltende Fassung am 30. Dezember 2026 (Gesetzesnummer `20001466`; Inkrafttreten am
-21. März 2019 nach § 10). Dokumentnummern je Bestimmung:
-§ 3 `LST40023382`, § 5 `LST40023384`, § 6 `LST40023385`, § 7 `LST40023386`; alle vier seit 21. März 2019 unverändert
-(im RIS keine frühere Fassung dieser Bestimmungen). Die Novelle LGBl. Nr. 68/2025 (Informationsfreiheit) hat § 4 und § 9a
-geändert, nicht die hier modellierten Bestimmungen.
+21. März 2019 nach § 10). Dokumentnummern je Bestimmung: § 2 `LST40023381`, § 3 `LST40023382`, § 5 `LST40023384`,
+§ 6 `LST40023385`, § 7 `LST40023386`; alle seit 21. März 2019 unverändert (im RIS keine frühere Fassung dieser Bestimmungen).
+Die Novelle LGBl. Nr. 68/2025 (Informationsfreiheit) hat § 4 und § 9a geändert, nicht die hier modellierten Bestimmungen.
 
 Zitate (wörtlich; Quelle aller Zitate: Rechtsinformationssystem des Bundes, RIS, CC BY 4.0):
 * **§ 3 Abs 1 Satz 3** (`LST40023382`): „Nach Ablauf der Gesetzgebungsperiode üben die bisherigen Mitglieder ihre Funktion bis zur Bestellung der neuen Mitglieder weiter aus, längstens jedoch sechs Monate.“
@@ -22,10 +21,10 @@ Zitate (wörtlich; Quelle aller Zitate: Rechtsinformationssystem des Bundes, RIS
 
 ## Geltungsbeginn
 
-Das Gesetz gilt seit 21. März 2019 (§ 10). Es ersetzt das Gesetz über den Landessanitätsrat, LGBl. Nr. 40/2002 (§ 11). Die
-modellierten Bestimmungen gelten ohne Änderung seit diesem Tag; ein Sachverhalt vor dem 21. März 2019 ist mit diesem Modell nicht
-zu beurteilen (das Gesetz von 2002 ist nicht modelliert). Die Übergangsregel des § 9 (Bestellung binnen drei Monaten; bisherige
-Mitglieder bleiben längstens sechs Monate) ist im Modell nur als Grenze von § 3 Abs 1 Satz 3 enthalten.
+Das Gesetz gilt seit 21. März 2019 (§ 10: der Tag nach der Kundmachung). Es ersetzt das Gesetz über den Landessanitätsrat,
+LGBl. Nr. 40/2002 (§ 11), das nicht modelliert ist. Die Funktionen geben vor dem 21. März 2019 keine Antwort (`none`), für
+Perioden, die schon vor diesem Tag endeten, ebenso. Die Übergangsregel des § 9 (Bestellung binnen drei Monaten; bisherige
+Mitglieder bleiben längstens sechs Monate) ist nicht modelliert; im Modell steht nur die Grenze von § 3 Abs 1 Satz 3.
 
 ## Rechtsprechung
 
@@ -37,67 +36,67 @@ Lesarten sind unten als solche genannt.
 
 ## Annahmen
 
-* **Zählwerte sind Eingaben.** Anwesende, Stimmen, Verlangende und Monate sind Eingaben ohne Voreinstellung. Die Zahl der
-  Mitglieder ist eine Eigenschaft des Gesetzes (§ 2 Abs 1), siehe unten.
-* **Zahl der Mitglieder (§ 2 Abs 1) (Lesart):** Es zählen die Sitze: der Leiter der Organisationseinheit (Z 1), eine Person des
+* **Zählwerte sind Eingaben.** Anwesende, Stimmen, Verlangende, Monate und die Tatsachen „Bestellung erfolgt“, „Beschlussfähigkeit
+  gegeben“ und „dringend und begründet“ sind Eingaben ohne Voreinstellung. Die Zahl der Mitglieder ist eine Eigenschaft des Gesetzes (§ 2 Abs 1).
+* **Mitgliederzahl (§ 2 Abs 1) (Lesart):** Es zählen die Sitze: der Leiter der Organisationseinheit (Z 1), eine Person des
   Gesundheitsfonds (Z 2) und neun Mitglieder (Z 3), zusammen elf. Ersatzmitglieder (§ 3 Abs 7) zählen nicht mit. Ein unbesetzter
-  Sitz verändert die Zahl der Mitglieder im Gesetz nicht.
-* **„Stimmen“ bei der Wahl (§ 5 Satz 3) (Lesart):** Gezählt werden die abgegebenen Stimmen; ein Mitglied, das keine Stimme abgibt,
-  zählt für die Wahl nicht als Stimme. Das Gesetz sagt das nicht ausdrücklich.
-* **Vorsitz bei Abstimmung (§ 7 Abs 2 und 3) (Lesart):** Der Vorsitz zählt zu den Anwesenden und gibt seine Stimme zuletzt ab.
-  Bei Gleichstand der Stimmen (dafür gleich viele wie Ablehnung und Enthaltung) entscheidet seine Stimme; gibt er sie dafür ab,
-  ist der Antrag angenommen.
-* **Umlauf (§ 7 Abs 5) (Lesart):** Die Mehrheit wird wie in einer Sitzung über alle Mitglieder gerechnet. Das Gesetz nennt für den
-  Umlauf keine eigene Mehrheit.
-* **Einberufung (§ 6 Abs 2): Tagesordnung.** „Dem Verlangen … ist der Vorschlag einer Tagesordnung anzuschließen“ ist eine
-  Ordnungsvorschrift ohne genannte Rechtsfolge. Ein Verlangen ohne Vorschlag ist deshalb nicht unwirksam; das Modell verlangt den
-  Vorschlag nicht als Voraussetzung.
-* **Frist für die Einberufung** nennt das Gesetz nicht (Satz „zumindest zweimal jährlich“ ist eine Pflicht ohne Frist). Ein Modell
-  dafür gibt es nicht; eine Frist ergibt sich erst aus der Geschäftsordnung (Verordnung 20000060 § 5 Abs 3: „binnen angemessener Frist“).
-* **Drei-Tage-Frist des Umlaufs (§ 7 Abs 5):** nicht modelliert. Ein Fristende nach § 903 ABGB oder Grundlagen/Fristende wird nicht
-  gerechnet.
+  Sitz verändert die Zahl nicht.
+* **Weiterausüben (§ 3 Abs 1 Satz 3) nur für bestellte Mitglieder:** Satz 1 bezieht sich auf die Mitglieder nach § 2 Abs 1 Z 2
+  und 3. Die Leitung nach Z 1 ist kraft Amtes Mitglied und fällt nicht unter die Frist; das Modell rechnet sie nicht.
+* **Monatsrechnung (Lesart):** Sechs Monate ab dem letzten Tag der Periode mit `Datum.plusMonate`; fehlt der Tag im Zielmonat, gilt
+  der letzte des Monats. Das Gesetz sagt dazu nichts.
+* **„Stimmen“ bei der Wahl (§ 5 Satz 3) (Lesart):** Gezählt werden die abgegebenen Stimmen.
+* **Vorsitz bei Abstimmung (§ 7 Abs 2 und 3) (Lesart):** Der Vorsitz zählt zu den Anwesenden und den Stimmen dafür. Bei Gleichstand
+  entscheidet seine Stimme; gibt er sie dafür ab, ist der Antrag angenommen. Vertritt die Stellvertretung den Vorsitz, gilt die
+  Regel für den Vorsitz nicht ausdrücklich; das Modell rechnet sie nicht.
+* **Umlauf (§ 7 Abs 5) (Lesart):** Die Mehrheit wird wie in einer Sitzung über alle Mitglieder gerechnet. Dringlichkeit und ein
+  begründeter Antrag sind Voraussetzungen, die das Modell als Eingabe nimmt, nicht prüft.
+* **Einberufung (§ 6 Abs 2): Tagesordnung und Pflicht.** „Dem Verlangen … ist der Vorschlag einer Tagesordnung anzuschließen“ ist
+  eine Ordnungsvorschrift ohne Rechtsfolge; kein Ausschlussgrund. Die Pflicht „zumindest zweimal jährlich“ ist nicht modelliert.
+* **Frist für die Einberufung** nennt das Gesetz nicht. Die Geschäftsordnung (Verordnung 20000060 § 5 Abs 3) sagt „binnen angemessener Frist“.
+* **Drei-Tage-Frist des Umlaufs (§ 7 Abs 5):** nicht modelliert; kein Fristende gerechnet.
+* **Unmögliche Eingaben** (mehr Stimmen als Anwesende, mehr Stimmen als abgegeben) ergeben `none`, nie eine Antwort.
 
 ## Befunde
 
-* **Beschlussfähigkeit verlangt den Vorsitz oder seine Stellvertretung (`beschlussfaehig`)**: Mit elf Mitgliedern genügt die Hälfte
-  der Mitglieder, also sechs Anwesende, wenn darunter der Vorsitz oder die Stellvertretung ist (§ 7 Abs 1). Fünf genügen nicht,
-  und ohne den Vorsitz oder seine Stellvertretung ist der Landessanitätsrat nicht beschlussfähig, auch wenn alle anwesend sind.
+* **Beschlussfähigkeit verlangt den Vorsitz oder seine Stellvertretung (`beschlussfaehig`)**: Mit elf Mitgliedern genügen sechs
+  Anwesende, wenn darunter der Vorsitz oder die Stellvertretung ist (§ 7 Abs 1). Fünf genügen nicht, und ohne den Vorsitz oder seine
+  Stellvertretung ist der Landessanitätsrat nicht beschlussfähig, auch bei voller Besetzung. Beschlüsse setzen die Beschlussfähigkeit
+  voraus (`beschlossen`, `quorum`), Wahlen die Anwesenheit nach § 5 Satz 2 (`gewaehlt`).
 * **„Die Hälfte“ und „mehr als die Hälfte“ fallen bei elf Mitgliedern zusammen (`halb_gleich_mehr_als_halb`)**: § 7 Abs 1 verlangt
-  „die Hälfte“, § 5 Satz 2 „mehr als die Hälfte“. Bei einer ungeraden Zahl wie elf ist beides dieselbe Schwelle: sechs (`omega`). Bei einer
-  geraden Zahl (etwa zehn Mitglieder nach einem Wegfall) würden sie auseinandergehen; das Gesetz sagt dazu nichts.
+  „die Hälfte“, § 5 Satz 2 „mehr als die Hälfte“. Bei elf Mitgliedern liegt die Schwelle bei sechs; bewiesen für die feste Zahl elf.
 * **Wahl mit Anwesenheit und Mehrheit (`gewaehlt`, `wahlAnwesenheit`)**: Zur Wahl sind mehr als die Hälfte der Mitglieder anwesend
   (sechs von elf), und gewählt ist, wer mehr als die Hälfte der abgegebenen Stimmen hat (Lesart oben).
 * **Geheime Abstimmung auf Verlangen von drei (`geheimVerlangt`)**: Die Schwelle ist für Wahl (§ 5) und Abstimmung (§ 7 Abs 4) je
   drei anwesende Mitglieder. Die Geschäftsordnung (Verordnung 20000060 § 7 Abs 3) nennt dagegen „mindestens vier“. Das Modell folgt
-  dem Gesetz, weil es ranghöher ist; der Widerspruch ist offen (siehe PR).
+  dem Gesetz, weil es ranghöher ist; der Widerspruch ist offen und steht in der PR-Beschreibung.
 * **Stimmenthaltung zählt als Nein (`beschlossen`)**: Ein Antrag ist angenommen, wenn mehr als die Hälfte der Anwesenden dafür
-  stimmt; bei Gleichstand entscheidet der Vorsitz (Lesart oben). Eine Enthaltung bringt keine Stimme dafür.
+  stimmt, bei Gleichstand entscheidet der Vorsitz, und nur bei erfüllter Beschlussfähigkeit (Lesart oben).
 * **Umlauf nur mit allen Stimmen (`umlaufBeschlossen`)**: Auch eine klare Mehrheit der elf kommt nicht zustande, wenn eines der
   Mitglieder keine Stimme abgegeben hat (§ 7 Abs 5 Satz 3).
 * **Einberufung auf Verlangen (`einberufungVerlangt`)**: Das Verlangen der Landesregierung, der Landeshauptfrau oder des
-  Landeshauptmanns oder von zwei Mitgliedern verpflichtet den Vorsitz, ohne Frist (§ 6 Abs 2).
+  Landeshauptmanns oder von zwei Mitgliedern verpflichtet den Vorsitz zur Einberufung, ohne Frist (§ 6 Abs 2). Die Pflicht zur
+  Mindestzahl (zweimal jährlich) ist davon getrennt und nicht modelliert.
 * **Wer beruft ein, solange kein Vorsitz gewählt ist (`einberufer`)**: Solange der Vorsitz fehlt, beruft die Leitung der
-  Organisationseinheit der Landesregierung ein (§ 6 Abs 3). Eine Lücke gibt es nicht: die Befugnis hat immer genau einer.
+  Organisationseinheit ein (§ 6 Abs 3). Ob die Stellvertretung bei verhindertem Vorsitz einberuft, sagt § 6 nicht (nicht modelliert).
 * **Weiterausüben nach der Gesetzgebungsperiode (`weiterAusuebungZulaessig`)**: Die bisherigen Mitglieder bleiben im Amt
-  längstens sechs Monate nach Ende der Gesetzgebungsperiode (§ 3 Abs 1 Satz 3); vor dem 21. März 2019 gibt es keine Antwort (`none`). Die Grenze wird in ganzen Monaten gerechnet
-  (Lesart: Sechs Monate ab dem letzten Tag der Periode mit `Datum.plusMonate`; Monatsende-Klemme wie im Modul `Datum`).
+  längstens sechs Monate nach Ende der Periode oder bis zur Bestellung der neuen, je nachdem, was früher eintritt (§ 3 Abs 1 Satz 3).
 
 ## Nicht modelliert
 
 * **§ 2 Abs 2 und 3 (Teilnahme ohne Stimmrecht, Beiziehung):** Verfahren ohne Zahl oder Frist.
 * **§ 3 Abs 1 Satz 1 und 2, Abs 2 (Bestellung, Vorschlagsrechte):** Verfahren und Ermessen der Landesregierung, keine Rechnung.
-* **§ 3 Abs 4 bis 7 (vorzeitiges Ausscheiden, Nachbestellung, Ersatzmitglieder):** Gründe, die eine Wertung verlangen (Pflichtverletzung,
-  schwerwiegende Gründe); die Nachbestellung folgt Abs 2.
-* **§ 4 (Pflichten, Geheimhaltung, Befangenheit nach § 7 AVG):** Wertungen; die Geheimhaltung wird in der Fassung 2025 geändert und ist nicht
-  Teil dieses Moduls.
-* **§ 6 Abs 1 (Sitzungen als Form) und die Fristen zum Einberufen:** keine Rechnung (siehe Annahmen).
+* **§ 3 Abs 4 bis 7 (vorzeitiges Ausscheiden, Nachbestellung, Ersatzmitglieder):** Gründe, die eine Wertung verlangen.
+* **§ 4 (Pflichten, Geheimhaltung, Befangenheit nach § 7 AVG):** Wertungen; die Geheimhaltung ist 2025 geändert und nicht Teil dieses Moduls.
+* **§ 5 Satz 1 (Wahl aus der Mitte):** keine Zahl.
+* **§ 6 Abs 1 (Sitzungen als Form) und die Mindestzahl zweimal jährlich:** keine Rechnung (siehe Annahmen).
+* **§ 7 Abs 3 Satz 1 (mündliche Stimmabgabe), Abs 5 Satz 1 und 2 (Dringlichkeit, drei Tage):** siehe Annahmen.
 * **§ 8 (Geschäftsordnung durch Verordnung):** Die Verordnung 20000060 ist ein eigenes Vorhaben.
-* **§ 9 (Übergang), § 9a (personenbezogene Bezeichnungen), § 10a (Inkrafttreten der Novelle 2025), § 11 (Außerkrafttreten):** siehe
-  Geltungsbeginn.
+* **§ 9 (Übergang), § 9a (personenbezogene Bezeichnungen), § 10a (Inkrafttreten der Novelle 2025), § 11 (Außerkrafttreten):** siehe Geltungsbeginn.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 3, 5, 6, 7 Landessanitätsratsgesetz Steiermark | `beschlussfaehig`, `beschlossen`, `umlaufBeschlossen`
+-- Modultabelle: §§ 2, 3, 5, 6, 7 Landessanitätsratsgesetz Steiermark | `beschlussfaehig`, `beschlossen`, `umlaufBeschlossen`
 
 namespace AustrianLawLean.StmkLSRG.Landessanitaetsrat
 
@@ -109,46 +108,50 @@ def mitgliederZahl : Nat := 1 + 1 + 9
 
 theorem mitgliederZahl_elf : mitgliederZahl = 11 := rfl
 
-/-- Geltungsbeginn des Gesetzes: der Tag nach der Kundmachung (§ 10), der 21. März 2019. Vor diesem Tag gibt es das Gesetz nicht. -/
+/-- Geltungsbeginn des Gesetzes: der Tag nach der Kundmachung (§ 10), der 21. März 2019. -/
 def geltungsbeginn : Datum := { jahr := 2019, monat := 3, tag := 21 }
 
-/-- Weiterausüben nach dem Ende der Gesetzgebungsperiode, längstens sechs Monate (§ 3 Abs 1 Satz 3). `ende` ist der letzte Tag der
-    Gesetzgebungsperiode, `heute` der Tag der Frage (beide Eingaben). Die Frist rechnet `Datum.plusMonate` (fehlt der Tag im Zielmonat,
-    gilt der letzte des Monats; Lesart, das Gesetz sagt dazu nichts). Vor dem Geltungsbeginn `none`. @key 20001466/p3/abs1
+/-- Weiterausüben nach dem Ende der Gesetzgebungsperiode (§ 3 Abs 1 Satz 3): längstens sechs Monate, und nicht mehr, sobald die neuen
+    Mitglieder bestellt sind. `ende` ist der letzte Tag der Periode, `heute` der Tag der Frage, `neuBestellt` die Eingabe, ob die
+    Nachfolger schon bestellt sind. Die Frist rechnet `Datum.plusMonate` (Lesart). Vor dem Geltungsbeginn, auch für eine Periode, die
+    davor endete, `none`. @key 20001466/p3/abs1
     @nicht-modelliert 20001466/p3/abs2: Vorschlagsrechte, Bestellung durch die Landesregierung, keine Rechnung
     @nicht-modelliert 20001466/p3/abs4: Ausscheiden aus Gründen, die eine Wertung verlangen -/
-def weiterAusuebungZulaessig (ende heute : Datum) : Option Bool :=
-  if Datum.lt heute geltungsbeginn then none
-  else some (Datum.le heute (Datum.plusMonate ende 6))
+def weiterAusuebungZulaessig (ende heute : Datum) (neuBestellt : Bool) : Option Bool :=
+  if Datum.lt ende geltungsbeginn || Datum.lt heute geltungsbeginn then none
+  else some (!neuBestellt && Datum.le heute (Datum.plusMonate ende 6))
 
 theorem weiterAusuebung_grenze :
-    weiterAusuebungZulaessig { jahr := 2026, monat := 6, tag := 30 } { jahr := 2026, monat := 12, tag := 30 } = some true ∧
-    weiterAusuebungZulaessig { jahr := 2026, monat := 6, tag := 30 } { jahr := 2026, monat := 12, tag := 31 } = some false := by
+    weiterAusuebungZulaessig { jahr := 2026, monat := 6, tag := 30 } { jahr := 2026, monat := 12, tag := 30 } false = some true ∧
+    weiterAusuebungZulaessig { jahr := 2026, monat := 6, tag := 30 } { jahr := 2026, monat := 12, tag := 31 } false = some false := by
   decide
 
-/-- Monatsende-Klemme: Ende 31. August 2026 plus sechs Monate ist der 28. Februar 2027 (Lesart, siehe Annahmen). -/
+/-- Sobald die Nachfolger bestellt sind, endet die Weiterausübung, auch innerhalb der sechs Monate. -/
+theorem weiterAusuebung_neu_bestellt :
+    weiterAusuebungZulaessig { jahr := 2026, monat := 6, tag := 30 } { jahr := 2026, monat := 10, tag := 1 } true = some false := by
+  decide
+
+/-- Monatsende-Klemme (Lesart): Ende 31. August 2026 plus sechs Monate ist der 28. Februar 2027. -/
 theorem weiterAusuebung_monatsende :
-    weiterAusuebungZulaessig { jahr := 2026, monat := 8, tag := 31 } { jahr := 2027, monat := 2, tag := 28 } = some true ∧
-    weiterAusuebungZulaessig { jahr := 2026, monat := 8, tag := 31 } { jahr := 2027, monat := 3, tag := 1 } = some false := by
+    weiterAusuebungZulaessig { jahr := 2026, monat := 8, tag := 31 } { jahr := 2027, monat := 2, tag := 28 } false = some true ∧
+    weiterAusuebungZulaessig { jahr := 2026, monat := 8, tag := 31 } { jahr := 2027, monat := 3, tag := 1 } false = some false := by
   decide
 
-/-- Am ersten Tag des Gesetzes gilt die Regel schon; am Tag davor gibt es keine Antwort. -/
-theorem weiterAusuebung_geltungsbeginn_tag :
-    weiterAusuebungZulaessig { jahr := 2019, monat := 3, tag := 1 } { jahr := 2019, monat := 3, tag := 21 } = some true ∧
-    weiterAusuebungZulaessig { jahr := 2019, monat := 3, tag := 1 } { jahr := 2019, monat := 3, tag := 20 } = none := by
-  decide
-
-theorem weiterAusuebung_vor_geltungsbeginn :
-    weiterAusuebungZulaessig { jahr := 2019, monat := 3, tag := 1 } { jahr := 2019, monat := 3, tag := 20 } = none := by
+/-- Geltungsbeginn: am 21. März 2019 gilt die Regel, am Tag davor und für eine davor beendete Periode gibt es keine Antwort. -/
+theorem weiterAusuebung_geltungsbeginn :
+    weiterAusuebungZulaessig { jahr := 2019, monat := 3, tag := 21 } { jahr := 2019, monat := 3, tag := 21 } false = some true ∧
+    weiterAusuebungZulaessig { jahr := 2019, monat := 3, tag := 21 } { jahr := 2019, monat := 3, tag := 20 } false = none ∧
+    weiterAusuebungZulaessig { jahr := 2019, monat := 2, tag := 28 } { jahr := 2019, monat := 3, tag := 21 } false = none := by
   decide
 
 /-- Wahl des Vorsitzes: mehr als die Hälfte der Mitglieder muss anwesend sein (§ 5 Satz 2). @key 20001466/p5 -/
 def wahlAnwesenheit (anwesend : Nat) : Bool :=
   decide (mitgliederZahl < 2 * anwesend)
 
-/-- Gewählt ist, wer mehr als die Hälfte der abgegebenen Stimmen erhält (§ 5 Satz 3; Lesart: abgegebene Stimmen, siehe Annahmen). @key 20001466/p5 -/
-def gewaehlt (stimmen abgegeben : Nat) : Bool :=
-  decide (abgegeben < 2 * stimmen)
+/-- Gewählt ist, wer mehr als die Hälfte der abgegebenen Stimmen erhält (§ 5 Satz 3; Lesart: abgegebene Stimmen). Die Anwesenheit
+    nach § 5 Satz 2 ist Eingabe, `wahlAnwesenheit` liefert sie. Mehr Stimmen für jemanden als abgegeben: `none`. @key 20001466/p5 -/
+def gewaehlt (anwesenheit : Bool) (stimmen abgegeben : Nat) : Option Bool :=
+  if stimmen ≤ abgegeben then some (anwesenheit && decide (abgegeben < 2 * stimmen)) else none
 
 /-- Geheime Wahl oder Abstimmung auf Verlangen von mindestens drei anwesenden Mitgliedern (§ 5 Satz 4 und § 7 Abs 4).
     @key 20001466/p7/abs4 -/
@@ -161,15 +164,21 @@ def beschlussfaehig (anwesend : Nat) (vorsitzOderStellvertretung : Bool) : Bool 
   vorsitzOderStellvertretung && decide (mitgliederZahl ≤ 2 * anwesend)
 
 /-- Beschluss (§ 7 Abs 2 und 3): mehr als die Hälfte der Anwesenden stimmt dafür; bei Gleichstand entscheidet der Vorsitz, der zuletzt
-    stimmt (Lesart: der Vorsitz zählt zu den Anwesenden, Stimmenthaltung ist Ablehnung). `dafuer` zählt die Stimmen dafür, einschließlich
-    der des Vorsitzes. @key 20001466/p7/abs2 -/
-def beschlossen (anwesend dafuer : Nat) (vorsitzDafuer : Bool) : Bool :=
-  decide (anwesend < 2 * dafuer) || (decide (2 * dafuer = anwesend) && vorsitzDafuer)
+    stimmt (Lesart: der Vorsitz zählt zu den Anwesenden und zu den Stimmen dafür). Ohne Beschlussfähigkeit (`quorum`, Eingabe) kein
+    Beschluss. Mehr Stimmen dafür als Anwesende: `none`. @key 20001466/p7/abs2 -/
+def beschlossen (quorum : Bool) (anwesend dafuer : Nat) (vorsitzDafuer : Bool) : Option Bool :=
+  if dafuer ≤ anwesend then
+    some (quorum && (decide (anwesend < 2 * dafuer) || (decide (2 * dafuer = anwesend) && vorsitzDafuer)))
+  else none
 
 /-- Umlaufbeschluss (§ 7 Abs 5): nur wenn alle Mitglieder ihre Stimme abgegeben haben; die Mehrheit wird über alle Mitglieder gerechnet
-    (Lesart). @key 20001466/p7/abs5 -/
-def umlaufBeschlossen (abgegeben dafuer : Nat) (vorsitzDafuer : Bool) : Bool :=
-  decide (abgegeben = mitgliederZahl) && beschlossen mitgliederZahl dafuer vorsitzDafuer
+    (Lesart). Dringlichkeit und begründeter Antrag sind Eingaben. @key 20001466/p7/abs5 -/
+def umlaufBeschlossen (dringlichBegruendet : Bool) (abgegeben dafuer : Nat) (vorsitzDafuer : Bool) : Option Bool :=
+  if abgegeben ≤ mitgliederZahl then
+    match beschlossen true mitgliederZahl dafuer vorsitzDafuer with
+    | none => none
+    | some b => some (dringlichBegruendet && decide (abgegeben = mitgliederZahl) && b)
+  else none
 
 /-- Befugt zur Einberufung nach § 6 Abs 3. -/
 inductive Einberufer where
@@ -177,13 +186,14 @@ inductive Einberufer where
   | leiterOrganisation
   deriving DecidableEq, Repr
 
-/-- Einberufungsbefugnis (§ 6 Abs 2 und 3): solange kein Vorsitz gewählt ist, beruft die Leitung der Organisationseinheit ein.
+/-- Einberufungsbefugnis (§ 6 Abs 3): solange kein Vorsitz gewählt ist, beruft die Leitung der Organisationseinheit ein.
     @key 20001466/p6/abs3 -/
 def einberufer (vorsitzGewaehlt : Bool) : Einberufer :=
   if vorsitzGewaehlt then .vorsitz else .leiterOrganisation
 
-/-- Einberufung auf Verlangen (§ 6 Abs 2): Die Landesregierung, die Landeshauptfrau oder der Landeshauptmann oder zwei Mitglieder verpflichten
-    den Vorsitz; eine Frist nennt das Gesetz nicht. Die Tagesordnung ist eine Ordnungsvorschrift (siehe Annahmen). @key 20001466/p6/abs2 -/
+/-- Einberufung auf Verlangen (§ 6 Abs 2): Die Landesregierung, die Landeshauptfrau oder der Landeshauptmann oder zwei Mitglieder
+    verpflichten den Vorsitz; eine Frist nennt das Gesetz nicht. Die Tagesordnung ist eine Ordnungsvorschrift (siehe Annahmen).
+    @key 20001466/p6/abs2 -/
 def einberufungVerlangt (regierungOderLandeshauptmann : Bool) (zweiMitglieder : Nat) : Bool :=
   regierungOderLandeshauptmann || decide (2 ≤ zweiMitglieder)
 
@@ -194,19 +204,24 @@ example : beschlussfaehig 6 true = true ∧ beschlussfaehig 5 true = false ∧ b
 
 example : wahlAnwesenheit 6 = true ∧ wahlAnwesenheit 5 = false := by decide
 
-example : gewaehlt 4 7 = true ∧ gewaehlt 3 6 = false := by decide
+example : gewaehlt true 4 7 = some true ∧ gewaehlt true 3 6 = some false ∧ gewaehlt false 4 7 = some false ∧
+    gewaehlt true 5 4 = none := by
+  decide
 
 example : geheimVerlangt 3 = true ∧ geheimVerlangt 2 = false := by decide
 
-example : beschlossen 8 5 false = true ∧ beschlossen 8 4 true = true ∧ beschlossen 8 4 false = false ∧ beschlossen 8 3 true = false := by
+example : beschlossen true 8 5 false = some true ∧ beschlossen true 8 4 true = some true ∧
+    beschlossen true 8 4 false = some false ∧ beschlossen true 8 3 true = some false ∧
+    beschlossen false 8 5 false = some false ∧ beschlossen true 8 9 false = none := by
   decide
 
-example : umlaufBeschlossen 11 6 false = true ∧ umlaufBeschlossen 10 10 true = false := by decide
+example : umlaufBeschlossen true 11 6 false = some true ∧ umlaufBeschlossen true 10 10 true = some false ∧
+    umlaufBeschlossen false 11 6 false = some false ∧ umlaufBeschlossen true 12 6 false = none := by
+  decide
 
 example : einberufer true = .vorsitz ∧ einberufer false = .leiterOrganisation := ⟨rfl, rfl⟩
 
 example : einberufungVerlangt true 0 = true ∧ einberufungVerlangt false 1 = false ∧ einberufungVerlangt false 2 = true := by decide
-
 
 /-- Die Hälfte der Mitglieder (`≤`) und mehr als die Hälfte (`<`) fallen bei elf Mitgliedern zusammen: beide Schwellen sind sechs. -/
 theorem halb_gleich_mehr_als_halb (a : Nat) : mitgliederZahl ≤ 2 * a ↔ mitgliederZahl < 2 * a := by
@@ -217,21 +232,32 @@ theorem halb_gleich_mehr_als_halb (a : Nat) : mitgliederZahl ≤ 2 * a ↔ mitgl
 theorem stmk_beschlussfaehig_ohne_vorsitz (a : Nat) : beschlussfaehig a false = false := by
   simp [beschlussfaehig]
 
-/-- Stimmenthaltung zählt als Ablehnung: Stimmen dafür, die nicht die Mehrheit erreichen, genügen nicht, auch bei Enthaltungen. -/
-theorem beschlossen_mehrheit (anwesend dafuer : Nat) (vorsitz : Bool) (h : anwesend < 2 * dafuer) :
-    beschlossen anwesend dafuer vorsitz = true := by
-  simp [beschlossen, h]
+/-- Stimmenthaltung zählt als Ablehnung: mehr als die Hälfte dafür genügt, bei erfüllter Beschlussfähigkeit. -/
+theorem beschlossen_mehrheit (anwesend dafuer : Nat) (vorsitz : Bool) (h : anwesend < 2 * dafuer) (hd : dafuer ≤ anwesend) :
+    beschlossen true anwesend dafuer vorsitz = some true := by
+  simp [beschlossen, h, hd]
 
 /-- Der Vorsitz entscheidet einen Gleichstand; ein Gleichstand ohne Ja-Stimme des Vorsitzes ist abgelehnt. -/
-theorem beschlossen_gleichstand (anwesend dafuer : Nat) (h : 2 * dafuer = anwesend) :
-    beschlossen anwesend dafuer true = true ∧ beschlossen anwesend dafuer false = false := by
-  constructor <;> simp [beschlossen, h]
+theorem beschlossen_gleichstand (anwesend dafuer : Nat) (h : 2 * dafuer = anwesend) (hd : dafuer ≤ anwesend) :
+    beschlossen true anwesend dafuer true = some true ∧ beschlossen true anwesend dafuer false = some false := by
+  constructor <;> simp [beschlossen, h, hd]
+
+/-- Ohne Beschlussfähigkeit gibt es keinen Beschluss, auch bei klarer Mehrheit. -/
+theorem beschlossen_ohne_quorum (anwesend dafuer : Nat) (v : Bool) (hd : dafuer ≤ anwesend) :
+    beschlossen false anwesend dafuer v = some false := by
+  simp [beschlossen, hd]
 
 /-- Ein Umlauf ohne die Stimme eines Mitglieds kommt nicht zustande, auch bei klarer Mehrheit (§ 7 Abs 5 Satz 3). -/
-theorem umlauf_ohne_alle_stimmen (dafuer : Nat) (v : Bool) : umlaufBeschlossen (mitgliederZahl - 1) dafuer v = false := by
+theorem umlauf_ohne_alle_stimmen (dafuer : Nat) (v : Bool) (hd : dafuer ≤ mitgliederZahl) :
+    umlaufBeschlossen true (mitgliederZahl - 1) dafuer v = some false := by
   have h : mitgliederZahl - 1 ≠ mitgliederZahl := by
     simp only [mitgliederZahl]
     omega
-  simp [umlaufBeschlossen, h]
+  have hle : mitgliederZahl - 1 ≤ mitgliederZahl := by omega
+  unfold umlaufBeschlossen
+  simp only [hle, ite_true]
+  cases hb : beschlossen true mitgliederZahl dafuer v with
+  | none => simp [beschlossen, hd] at hb
+  | some b => simp [h]
 
 end AustrianLawLean.StmkLSRG.Landessanitaetsrat
