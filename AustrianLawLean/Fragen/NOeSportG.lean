@@ -101,4 +101,11 @@ theorem frage_ausweis_fiktion :
     fiktion .abs3 ⟨2026, 6, 1⟩ ⟨2026, 7, 2⟩ keine none ja = ja := by
   decide
 
+/-- **Frage:** Ihr 10-jähriges Kind fährt in Niederösterreich auf einem Waldweg ohne öffentlichen Verkehr Rad. Müssen Sie dafür sorgen,
+dass es einen Helm trägt?
+**Antwort:** Ja. Das gilt außerhalb von Hausgärten auf Flächen, die keine Straßen mit öffentlichem Verkehr sind, für Kinder unter 15,
+auch wenn sie nur mitgenommen werden (§ 26c NÖ Sportgesetz). -/
+theorem frage_noesportg_helm_rad : helmRad ⟨2016, 3, 1⟩ ⟨2026, 6, 1⟩ true true false = some true := by
+  decide
+
 end AustrianLawLean.Fragen.NOeSportG

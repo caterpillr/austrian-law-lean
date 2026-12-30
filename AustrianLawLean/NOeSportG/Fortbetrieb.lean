@@ -46,8 +46,8 @@ Paragraphen nach den Fassungsnachweisen nicht. Die Verweise des § 19 und des §
 2. **Beginn der Zwei-Monats-Frist (§ 20 Abs 1)** ist der Todestag (Lesart: der Text knüpft an „Wenn der Bewilligungsinhaber stirbt“,
    nennt aber keinen Beginn). Ein Ende am freien Tag rechnet das Modell mit beiden Verschiebungsregeln
    (`Grundlagen.GrundverkehrFrist.antragsfrist`), samt Unterbrechung im Frühjahr 2020.
-3. **Persönliche Voraussetzungen (§ 20 Abs 2)** sind die Z 1 bis 6 des § 15 Abs 2 wie in § 19 (Lesart; ob die
-   Haftpflichtversicherung der Z 7 dazugehört, sagt der Text nicht).
+3. **Persönliche Voraussetzungen (§ 20 Abs 2)** sind die Z 1 bis 6 des § 15 Abs 2 (Lesart: § 15a Abs 1 nennt für den
+   Geschäftsführer „die persönlichen Voraussetzungen des § 15 Abs. 2 Z 1–6“, § 20 Abs 2 sagt nur „persönliche Voraussetzungen“).
 4. **Stellvertreter (§ 20 Abs 2).** Erfüllen alle Berechtigten die Voraussetzungen, braucht es keinen; erfüllt keiner sie, braucht es
    einen. Erfüllt nur ein Teil sie, ist „sofern einer … nicht selbst erfüllt“ zweifach lesbar; das Modell sagt `offen`.
 5. **Wintersaison.** § 20 Abs 4 nennt als Beginn der Schisaison den 1. Dezember; ein Ende nennt das Gesetz nicht. „Fünftfolgend“
