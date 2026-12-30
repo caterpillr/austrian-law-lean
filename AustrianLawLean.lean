@@ -2669,6 +2669,7 @@ import AustrianLawLean.Fragen.KollektivvertragUndBetrieb
 import AustrianLawLean.Fragen.KommunalsteuerAllaussagen
 import AustrianLawLean.Fragen.KonsularBeglaubigung
 import AustrianLawLean.Fragen.Konsumentenschutz
+import AustrianLawLean.Fragen.KontenregisterKonteneinschau
 import AustrianLawLean.Fragen.KontrollmeldungAllaussagen
 import AustrianLawLean.Fragen.Konzernabschluss
 import AustrianLawLean.Fragen.Kopftuchverbot
@@ -4179,6 +4180,8 @@ import AustrianLawLean.KohleAbgG.Abgabe
 import AustrianLawLean.KohleAbgG.AbgabeAllaussagen
 import AustrianLawLean.KommStG.Kommunalsteuer
 import AustrianLawLean.KommStG.SteuerAllaussagen
+import AustrianLawLean.KontRegG.Konteneinschau
+import AustrianLawLean.KontRegG.Kontenregister
 import AustrianLawLean.KOVG.Anspruch
 import AustrianLawLean.KOVG.Auszahlung
 import AustrianLawLean.KOVG.Elternrente

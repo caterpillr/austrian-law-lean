@@ -3244,6 +3244,8 @@
 | [`KohleAbgG/AbgabeAllaussagen.lean`](AustrianLawLean/KohleAbgG/AbgabeAllaussagen.lean) | §§ 5, 6 KohleAbgG (Sätze für alle Mengen) | `abgabe_cent`, `abgabe_gerundet_gleich_abgerundet`, `abgabe_add`, `zuEntrichten_abgabe_null_gdw`, `zuEntrichten_superadditiv`, `ausfall_hoechstens`, `ausfall_kohle_hoechstens`, `ausfall_jahr_hoechstens` |
 | [`KommStG/Kommunalsteuer.lean`](AustrianLawLean/KommStG/Kommunalsteuer.lean) | §§ 1, 2, 5, 6, 9, 11 KommStG 1993 | `wesentlich_beteiligte_ist_dienstnehmerin`, `steuer_monoton`, `sprung_bei_1460` |
 | [`KommStG/SteuerAllaussagen.lean`](AustrianLawLean/KommStG/SteuerAllaussagen.lean) | § 9 KommStG 1993 für alle Bemessungsgrundlagen | `steuer_null_gdw`, `steuer_luecke`, `aufteilung` |
+| [`KontRegG/Konteneinschau.lean`](AustrianLawLean/KontRegG/Konteneinschau.lean) | §§ 8 und 9 KontRegG (Konteneinschau) | `auskunftZulaessig`, `vorlageReicht`, `verwertungsverbot` |
+| [`KontRegG/Kontenregister.lean`](AustrianLawLean/KontRegG/Kontenregister.lean) | §§ 4 Abs 2 und 5, 5 Abs 1, 7 KontRegG (Kontenregister) | `abs5Schranke`, `suchbegriffZulaessig`, `aufbewahrungNoetig`, `strafbarNach7` |
 | [`KOVG/Anspruch.lean`](AustrianLawLean/KOVG/Anspruch.lean) | §§ 1, 3, 4, 5 KOVG, VwGH 2012/11/0001 (Analogie) | `feststehend_schlaegt_offen`, `ausnahme_hebt_ausschluss`, `offen_bleibt_offen` |
 | [`KOVG/Auszahlung.lean`](AustrianLawLean/KOVG/Auszahlung.lean) | §§ 62, 64a, 65, 67, 89, 98, 100, 109 KOVG, Mitwirkung, Zusammentreffen und Auszahlung | `kovg_mitwirkung_faelle`, `staatsbuergerschaft_frist`, `pauschale_ausgenommen` |
 | [`KOVG/Elternrente.lean`](AustrianLawLean/KOVG/Elternrente.lean) | §§ 44 bis 46 KOVG | `arbeitsfaehigkeit_entfaellt`, `kovg_mindestbetrag_grenze`, `ohne_einkommen` |
