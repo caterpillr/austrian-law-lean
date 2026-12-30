@@ -529,6 +529,7 @@ import AustrianLawLean.Alltagsfristen.Uebersicht
 import AustrianLawLean.Alltagsfristen.UrhG
 import AustrianLawLean.Alltagsfristen.UVG
 import AustrianLawLean.Alltagsfristen.VbgLDBG
+import AustrianLawLean.Alltagsfristen.VeranstaltungLaender
 import AustrianLawLean.Alltagsfristen.VfGG
 import AustrianLawLean.Alltagsfristen.VlbgPflSchG
 import AustrianLawLean.Alltagsfristen.VOEG

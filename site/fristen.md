@@ -751,7 +751,7 @@ Hier geht es um GmbH und AG, auch um GmbH & Co KG ohne einen Menschen als Vollha
   Beim Firmenbuch reichen nur größere Genossenschaften und solche mit Konzern ein, binnen neun Monaten
   ([§ 22 GenG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40275603/NOR40275603.html)).
 * **Verein:** Fünf Monate für die Einnahmen-Ausgaben-Rechnung mit Vermögensübersicht ([§ 21 VerG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40029832/NOR40029832.html)), bei großen Vereinen
-  ebenso für den Jahresabschluss ([§ 22 VerG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40167773/NOR40167773.html)).
+  ebenso für den Jahresabschluss ([§ 22 VerG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40167773/NOR40167773.html), [Modell](AustrianLawLean/VerG/Rechnungslegung.lean)).
 * **Privatstiftung:** Auch sie hat fünf Monate für den Abschluss. Ins Firmenbuch kommt er nicht ([§ 18 PSG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12037024/NOR12037024.html)).
 * Die Fristen für die Steuererklärung stehen in der Tabelle oben.
 
