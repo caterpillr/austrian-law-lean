@@ -10,8 +10,8 @@ import AustrianLawLean.SchUG.Entscheidungsfristen
 
 Sieben Teile, jeder in ein oder mehrere Bilder geteilt, damit sie auf den Schirm passen: (1) Welche Schule und Sonderfälle, (2) das Jahreszeugnis, (3) die semestrierte Oberstufe, (4) Wiederholungs- und Semesterprüfung, (5) Wiederholen, wenn man nicht aufsteigen darf,
 (6) freiwillig wiederholen, (7) Widerspruch und Beschwerde.
-Fassung: RIS, Schulunterrichtsgesetz (Gesetzesnummer `10009600`), Stand 30. Dezember 2026: §§ 1 (`NOR40136221`), 20 (`NOR40247612`), 22 (`NOR40275507`), 23 (`NOR40281990`), 23a (`NOR40244999`), 25 (`NOR40275512`), 26 (`NOR40212063`), 27 (`NOR40245004`),
-32 (`NOR40212102`), 33 (`NOR40247615`), 70 (`NOR40264633`), 71 (`NOR40256599`), 73 (`NOR40273733`), 74 (`NOR12124161`), 82a (`NOR40185164`) SchUG.
+Fassung: RIS, Schulunterrichtsgesetz (Gesetzesnummer `10009600`), Stand 30. Dezember 2026: § 1 (`NOR40136221`), § 20 (`NOR40247612`), § 22 (`NOR40275507`), § 23 (`NOR40281990`), § 23a (`NOR40244999`), § 25 (`NOR40275512`), § 26 (`NOR40212063`), § 27 (`NOR40245004`),
+§ 32 (`NOR40212102`), § 33 (`NOR40247615`), § 70 (`NOR40264633`), § 71 (`NOR40256599`), § 73 (`NOR40273733`), § 74 (`NOR12124161`), § 82a (`NOR40185164`) SchUG.
 
 Fassung: RIS, Leistungsbeurteilungsverordnung (Gesetzesnummer `10009375`), Stand 30. Dezember 2026: § 22 (`NOR40189095`).
 

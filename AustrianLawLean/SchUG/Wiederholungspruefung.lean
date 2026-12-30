@@ -62,6 +62,19 @@ Gesucht am 27. Dezember 2026 (Normen `SchUG §…` und `SchUG 1986 §…` beim V
 * @nicht-modelliert 10009600/p23b/abs6: Zeugnis über die Prüfung.
 * @nicht-modelliert 10009600/p23b/abs8: Welche Regeln über Noten gelten.
 
+* @nicht-modelliert 10009375/p22/abs1: Teilprüfungen nach Lehrplan.
+* @nicht-modelliert 10009375/p22/abs2: Form der Teilprüfungen.
+* @nicht-modelliert 10009375/p22/abs3: Ablauf am Prüfungstag.
+* @nicht-modelliert 10009375/p22/abs4: Verlangen der Erziehungsberechtigten an Pflichtschulen.
+* @nicht-modelliert 10009375/p22/abs5: Zusammensetzung der Prüfung je Schulart.
+* @nicht-modelliert 10009375/p22/abs6: Dauer der schriftlichen Teilprüfung.
+* @nicht-modelliert 10009375/p22/abs7: Bekanntgabe der Uhrzeit.
+* @nicht-modelliert 10009375/p22/abs8: Befreiung am Prüfungstag und Zahl der Prüfungen.
+* @nicht-modelliert 10009375/p22/abs9: Beurteilung der Wiederholungsprüfung.
+* @nicht-modelliert 10009375/p22/abs11: Teilnahme am Unterricht bis zum neuen Termin; im Baum nur als Text.
+* @nicht-modelliert 10009375/p22/abs12: Lehrstoff der Prüfung.
+* @nicht-modelliert 10009375/p22/abs13: Keine Wiederholung der Wiederholungsprüfung; im Baum nur als Text.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: §§ 23, 23a, 23b SchUG: Zulassung und Termine der Wiederholungsprüfung, Semesterprüfung und ihre Wiederholung | `wiederholungspruefung_herbst_2027`, `hoechstens_zwei`, `semesterpruefung_wiederholen`, `aufsteigen_nach_wh`, `berechtigung_bleibt`

@@ -10,7 +10,7 @@ import AustrianLawLean.StudFG.Meldung
 Bilder: (1) Gehöre ich dazu, (2) schon ein Studium abgeschlossen, (3) Altersgrenze, (4) Studienerfolg und Anspruchsdauer, (5) Studienwechsel, (6) Antrag und Frist, (7) Zuverdienst, Meldung, Rückzahlung.
 Die Bilder prüfen nicht, ob jemand sozial bedürftig ist (§§ 7 bis 12): Das rechnet die Stipendienstelle.
 
-Fassung: RIS, Studienförderungsgesetz 1992 (Gesetzesnummer `10009824`), geltende Fassung am 30. Dezember 2026: §§ 3 (`NOR40244257`), 4 (`NOR40244258`), 6 (`NOR40244259`), 13 (`NOR40181975`), 15 (`NOR40244261`), 16 (`NOR40244262`), 17 (`NOR40244263`), 18 (`NOR40244264`), 19 (`NOR40244265`), 20 (`NOR40244266`), 26 (`NOR40244267`), 29 (`NOR40244270`), 31 (`NOR40247564`), 39 (`NOR40244275`), 48 (`NOR40244308`), 49 (`NOR40244281`), 50 (`NOR40244309`), 51 (`NOR40244283`).
+Fassung: RIS, Studienförderungsgesetz 1992 (Gesetzesnummer `10009824`), geltende Fassung am 30. Dezember 2026: § 3 (`NOR40244257`), § 4 (`NOR40244258`), § 6 (`NOR40244259`), § 13 (`NOR40181975`), § 15 (`NOR40244261`), § 16 (`NOR40244262`), § 17 (`NOR40244263`), § 18 (`NOR40244264`), § 19 (`NOR40244265`), § 20 (`NOR40244266`), § 26 (`NOR40244267`), § 29 (`NOR40244270`), § 31 (`NOR40247564`), § 39 (`NOR40244275`), § 48 (`NOR40244308`), § 49 (`NOR40244281`), § 50 (`NOR40244309`), § 51 (`NOR40244283`).
 Zum 1. Jänner 2027 und zum 1. September 2027 sind die Paragraphen unverändert.
 Studienbeihilfen-Valorisierungsverordnung 2026 (BGBl. II Nr. 221/2026): Beträge für das Studienjahr 2026/27 ab 1. September 2026 und Zuverdienstgrenze 2026.
 

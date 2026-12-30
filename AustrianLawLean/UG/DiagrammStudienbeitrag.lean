@@ -8,12 +8,12 @@ Bilder: (1a, 1b) Welches Studium, (2a) Beurlaubung, (2b) Staatsangehörigkeit un
 (7) Zahlen und Fortsetzung melden, (8) Geld zurück.
 Der Baum gilt für öffentliche Universitäten nach dem UG. Fachhochschulen, Pädagogische Hochschulen und Privatuniversitäten haben eigene Regeln.
 
-Fassung: RIS, Universitätsgesetz 2002 (Gesetzesnummer `20002128`), gelesen am 30. Dezember 2026: §§ 61 (`NOR40232349`), 62 (`NOR40269710`), 67 (`NOR40232360`), 68 (`NOR40261569`), 91 (`NOR40269698`), 92 (`NOR40269699`).
-Zum 1. Jänner 2027 und zum 1. September 2027 sind die §§ 62, 91 und 92 unverändert.
+Fassung: RIS, Universitätsgesetz 2002 (Gesetzesnummer `20002128`), gelesen am 30. Dezember 2026: § 61 (`NOR40232349`), § 62 (`NOR40269710`), § 67 (`NOR40232360`), § 68 (`NOR40261569`), § 91 (`NOR40269698`), § 92 (`NOR40269699`).
+Zum 1. Jänner 2027 und zum 1. September 2027 sind die § 62, 91 und 92 unverändert.
 
-Fassung: RIS, Studienbeitragsverordnung (Gesetzesnummer `20010724`), gelesen am 30. Dezember 2026: §§ 2 (`NOR40246753`), 3 (`NOR40246754`), 4 (`NOR40246755`), 4b (`NOR40281338`).
+Fassung: RIS, Studienbeitragsverordnung (Gesetzesnummer `20010724`), gelesen am 30. Dezember 2026: § 2 (`NOR40246753`), § 3 (`NOR40246754`), § 4 (`NOR40246755`), § 4b (`NOR40281338`).
 
-Fassung: RIS, Hochschülerinnen- und Hochschülerschaftsgesetz 2014 (Gesetzesnummer `20008892`), gelesen am 30. Dezember 2026: §§ 1 (`NOR40256615`), 2 (`NOR40231946`), 38 (`NOR40256629`).
+Fassung: RIS, Hochschülerinnen- und Hochschülerschaftsgesetz 2014 (Gesetzesnummer `20008892`), gelesen am 30. Dezember 2026: § 1 (`NOR40256615`), § 2 (`NOR40231946`), § 38 (`NOR40256629`).
 
 ## Rechtsprechung
 
@@ -246,14 +246,14 @@ def klasse : Blatt → Option Ergebnis
 theorem beitrag_wie_modell : ∀ (url gleich stud ueber beih ausl sonst ukr krank beh : Bool),
     let l : Lage := { uni := .ja, ordentlich := .ja, beurlaubt := .ofBool url, gleich := .ofBool gleich, student := .ofBool stud, ueber := .ofBool ueber, beihilfe := .ofBool beih, ausland := .ofBool ausl, sonst := .ofBool sonst, ukraine := .ofBool ukr, gehindert := .ofBool krank, behinderung := .ofBool beh }
     let g : Studienbeitrag.Gruppe := if gleich || !stud then .euEwrGleichgestellt else .drittstaatStudierende
-    let e : Erlass := { mobilitaet := ausl, gehindert := krank, behinderung50 := beh, beihilfe := beih, ldc := sonst, ukraine := ukr }
+    let e : Erlass := { Erlass.keine with mobilitaet := ausl, gehindert := krank, behinderung50 := beh, beihilfe := beih, ldc := sonst, ukraine := ukr }
     klasse (auswerten l ganz) = some (studienbeitrag g 6 (if ueber then 9 else 8) url e) := by
   decide +kernel
 
 /-- **Satz (§ 92 Abs 1, 2a):** Außerordentliche Studierende bekommen den Erlass nur aus einem Grund des Rektorats oder als Ukrainerin oder Ukrainer. -/
 theorem ausserordentlich_wie_modell : ∀ (rekt ukr beih : Bool),
     let l : Lage := { uni := .ja, ordentlich := .nein, einzeln := .ja, rektorat := .ofBool rekt, ukraine := .ofBool ukr, beihilfe := .ofBool beih }
-    klasse (auswerten l ganz) = some (studienbeitrag .ausserordentlichEinzelne 0 1 false { rektoratsgrund := rekt, ukraine := ukr, beihilfe := beih }) := by
+    klasse (auswerten l ganz) = some (studienbeitrag .ausserordentlichEinzelne 0 1 false { Erlass.keine with rektoratsgrund := rekt, ukraine := ukr, beihilfe := beih }) := by
   decide
 
 /-- **Satz (§ 62 Abs 2):** Bild 7 sagt ‚gemeldet‘ nur, wenn die Beiträge eingelangt sind, und dann ist die Meldung im Modell wirksam. -/

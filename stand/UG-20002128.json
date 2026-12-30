@@ -58,6 +58,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/UG/DiagrammStudienbeitrag.lean",
         "AustrianLawLean/UG/Studienbeitrag.lean"
       ]
     },
@@ -87,6 +88,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/UG/DiagrammStudienbeitrag.lean",
         "AustrianLawLean/UG/Pruefungen.lean",
         "AustrianLawLean/UG/Studium.lean"
       ]
@@ -130,6 +132,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/UG/DiagrammStudienbeitrag.lean",
         "AustrianLawLean/UG/Studienbeitrag.lean"
       ]
     },
@@ -144,6 +147,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/UG/DiagrammStudienbeitrag.lean",
         "AustrianLawLean/UG/Studienbeitrag.lean"
       ]
     },
@@ -160,6 +164,19 @@
         "AustrianLawLean/FHG/Anerkennung.lean"
       ],
       "notiz": "Abs 1 Z 2 zitiert (Verweis aus § 12 Abs 3 FHG)"
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40232360",
+      "hash": "sha256:63a9f88c0adf708881cf8327b8102180d6855c79f6a02f7dea36488e8975db8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/UG/DiagrammStudienbeitrag.lean"
+      ]
     }
   ]
 }

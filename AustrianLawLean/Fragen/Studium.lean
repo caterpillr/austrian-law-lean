@@ -60,10 +60,10 @@ open UG.Studienbeitrag in
     (§ 92 Abs 1 Z 7 UG). Wer aus einem Drittstaat mit Studierenden-Aufenthaltstitel kommt, zahlt dagegen ab
     dem ersten Semester 726,72 Euro. -/
 theorem frage_studienbeitrag :
-    studienbeitrag .euEwrGleichgestellt 6 8 false {} = .keineBeitragspflicht ∧
-    studienbeitrag .euEwrGleichgestellt 6 9 false {} = .zuZahlen 36336 ∧
-    studienbeitrag .euEwrGleichgestellt 6 9 false { beihilfe := true } = .erlassAufAntrag ∧
-    studienbeitrag .drittstaatStudierende 6 1 false {} = .zuZahlen 72672 := by
+    studienbeitrag .euEwrGleichgestellt 6 8 false UG.Studienbeitrag.Erlass.keine = .keineBeitragspflicht ∧
+    studienbeitrag .euEwrGleichgestellt 6 9 false UG.Studienbeitrag.Erlass.keine = .zuZahlen 36336 ∧
+    studienbeitrag .euEwrGleichgestellt 6 9 false { UG.Studienbeitrag.Erlass.keine with beihilfe := true } = .erlassAufAntrag ∧
+    studienbeitrag .drittstaatStudierende 6 1 false UG.Studienbeitrag.Erlass.keine = .zuZahlen 72672 := by
   decide
 
 open UG.Studienbeitrag HSG.Beitrag in

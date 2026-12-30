@@ -16,6 +16,17 @@ Studienbeihilfen-Valorisierungsverordnung 2026 (BGBl. II Nr. 221/2026): Zuverdie
 * Die Verlängerung der Fristen des § 15 durch Präsenzdienst, Krankheit, Schwangerschaft oder Kinderbetreuung (Abs 5), die Zeit für den zweiten Studienabschnitt (Abs 3 Z 2 im Einzelnen und Abs 4).
 * Die Höhe der Zuverdienstgrenze für 2027: Sie ist noch nicht festgesetzt.
 
+* @nicht-modelliert 10009824/p15/abs1: Berücksichtigung von Vorstudien bei der Anspruchsdauer.
+* @nicht-modelliert 10009824/p15/abs4: Vorstudium mit Studienbeihilfe im zweiten oder dritten Abschnitt.
+* @nicht-modelliert 10009824/p15/abs5: Verlängerung der Fristen durch Dienst, Krankheit, Schwangerschaft oder Kind.
+* @nicht-modelliert 10009824/p39/abs1: Antragsprinzip und Fortwirkung des Antrags.
+* @nicht-modelliert 10009824/p39/abs3: Zuständige Stelle.
+* @nicht-modelliert 10009824/p39/abs4: Formblätter.
+* @nicht-modelliert 10009824/p39/abs5: Angaben und elektronisches Verfahren.
+* @nicht-modelliert 10009824/p39/abs6: Verfahrensregeln, nicht Teil der Fristrechnung.
+* @nicht-modelliert 10009824/p39/abs7: Verfahrensregeln, nicht Teil der Fristrechnung.
+* @nicht-modelliert 10009824/p39/abs8: Verfahrensregeln, nicht Teil der Fristrechnung.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 

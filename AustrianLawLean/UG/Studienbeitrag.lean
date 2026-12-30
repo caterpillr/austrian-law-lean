@@ -115,6 +115,25 @@ ist.
   `UG/Studium.lean`. Sommersemester 2027 für Studierende mit ukrainischer Staatsangehörigkeit ist noch
   nicht geregelt.
 
+* @nicht-modelliert 20002128/p62/abs1: Fristen der Universität; der späteste Tag der Meldung steht in `UG/Studium.lean`.
+* @nicht-modelliert 20002128/p62/abs3: Wirkungsdauer der Meldung.
+* @nicht-modelliert 20002128/p62/abs4: Studienbestätigungen.
+* @nicht-modelliert 20002128/p62/abs5: Vermerk im Studierendenausweis.
+* @nicht-modelliert 20002128/p91/abs4: Einmalige Zahlung bei mehreren Studien.
+* @nicht-modelliert 20002128/p91/abs5: Zahlung im Voraus und Aufteilung zwischen den Einrichtungen.
+* @nicht-modelliert 20002128/p91/abs6: Ermächtigung zur Verordnung.
+* @nicht-modelliert 20002128/p92/abs2: Zuständigkeit des Rektorats.
+* @nicht-modelliert 20002128/p92/abs3: Nachzahlung ohne Auslandsaufenthalt.
+* @nicht-modelliert 20002128/p92/abs4: Doppelte Zahlung bei falschen Angaben.
+* @nicht-modelliert 20002128/p92/abs5a: Rückerstattung bei Studienleistungsvereinbarung.
+* @nicht-modelliert 20002128/p92/abs6: Befreiung durch Verordnung ohne Rechtsanspruch.
+* @nicht-modelliert 20010724/p4/abs1: Antragstellung je Einrichtung und Erlass von Amts wegen.
+* @nicht-modelliert 20010724/p4/abs2: Art der Nachweise.
+* @nicht-modelliert 20010724/p4/abs3: Nachweis je Semester.
+* @nicht-modelliert 20010724/p4/abs4: Dauer des gewährten Erlasses.
+* @nicht-modelliert 20010724/p4/abs6: Aufbewahrung der Nachweise.
+* @nicht-modelliert 20010724/p4/abs8: Rückerstattung bei Beurlaubung während des Semesters, in § 92 Abs 5 UG.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -140,32 +159,38 @@ def beitragStandardCent : Nat := 36336
 def beitragDrittstaatCent : Nat := 72672
 
 /-- § 91 Abs 1: Das Semester `semesterNr` liegt um mehr als zwei Semester über der vorgesehenen
-    Studienzeit (`vorgesehen` in Semestern). -/
+    Studienzeit (`vorgesehen` in Semestern).
+    * @key 20002128/p91/abs1 -/
 def ueberschritten (vorgesehen semesterNr : Nat) : Bool := decide (vorgesehen + 2 < semesterNr)
 
 /-- Gründe für den Erlass nach § 92 (Parameter, soweit modelliert). -/
 structure Erlass where
   /-- Z 1: Studien oder Praxiszeiten im Rahmen von Mobilitätsprogrammen. -/
-  mobilitaet : Bool := false
+  mobilitaet : Bool
   /-- Z 2: Auslandsstudium aufgrund des Curriculums. -/
-  auslandCurriculum : Bool := false
+  auslandCurriculum : Bool
   /-- Z 4: mehr als zwei Monate durch Krankheit, Schwangerschaft oder Betreuungspflichten am Studium
       gehindert (nur bei Überschreitung der Studienzeit nötig). -/
-  gehindert : Bool := false
+  gehindert : Bool
   /-- Z 6: Behinderung von mindestens 50 Prozent (nur bei Überschreitung nötig). -/
-  behinderung50 : Bool := false
+  behinderung50 : Bool
   /-- Z 7: Studienbeihilfe im vergangenen oder im laufenden Semester. -/
-  beihilfe : Bool := false
+  beihilfe : Bool
   /-- Z 3: Partnerschaftsabkommen der zuletzt besuchten ausländischen Einrichtung mit gegenseitigem Erlass. -/
-  partnerschaft : Bool := false
+  partnerschaft : Bool
   /-- Z 3a: Staatsangehörigkeit eines in der Studienbeitragsverordnung genannten (ärmsten) Staates. -/
-  ldc : Bool := false
+  ldc : Bool
   /-- § 4a, 4b Studienbeitragsverordnung: ukrainische Staatsangehörigkeit und ein erfasstes Semester
       (Wintersemester 2026/27). -/
-  ukraine : Bool := false
+  ukraine : Bool
   /-- § 92 Abs 2a: ein Grund, den das Rektorat für außerordentliche Studierende festgelegt hat. -/
-  rektoratsgrund : Bool := false
+  rektoratsgrund : Bool
   deriving DecidableEq, Repr
+
+/-- Kein Erlassgrund; Ausgangspunkt für Beispiele. -/
+def Erlass.keine : Erlass :=
+  { mobilitaet := false, auslandCurriculum := false, gehindert := false, behinderung50 := false, beihilfe := false,
+    partnerschaft := false, ldc := false, ukraine := false, rektoratsgrund := false }
 
 /-- Ergebnis für ein Semester. -/
 inductive Ergebnis where
@@ -194,14 +219,19 @@ def rueckerstattungAntragBis : Studium.Semesterart → Studium.Tag
   | .sommer => ⟨9, 30⟩
 
 /-- § 92 Abs 1: Gibt es einen Erlassgrund? Z 4 und 6 sind nur relevant, wenn die Studienzeit
-    überschritten ist (die Toleranz ist ohnehin beitragsfrei); Z 1, 2 und 7 gelten allgemein. -/
+    überschritten ist (die Toleranz ist ohnehin beitragsfrei); Z 1, 2 und 7 gelten allgemein.
+    * @key 20002128/p92/abs1 -/
 def hatErlassgrund (e : Erlass) (ueberschrittenZeit : Bool) : Bool :=
   e.mobilitaet || e.auslandCurriculum || e.beihilfe || e.partnerschaft || e.ldc || e.ukraine ||
     (ueberschrittenZeit && (e.gehindert || e.behinderung50))
 
 /-- §§ 91, 92 UG: Studienbeitrag für ein Semester. `vorgesehen` ist die vorgesehene Studienzeit in
     Semestern, `semesterNr` die Zahl der Semester im Studium (mit dem aktuellen), `beurlaubt` die
-    Beurlaubung (§ 92 Abs 5). -/
+    Beurlaubung (§ 92 Abs 5).
+    * @key 20002128/p91/abs2
+    * @key 20002128/p91/abs3
+    * @key 20002128/p92/abs2a
+    * @key 20002128/p92/abs5 -/
 def studienbeitrag (g : Gruppe) (vorgesehen semesterNr : Nat) (beurlaubt : Bool) (e : Erlass) :
     Ergebnis :=
   if beurlaubt then .keineBeitragspflicht
@@ -218,14 +248,14 @@ def studienbeitrag (g : Gruppe) (vorgesehen semesterNr : Nat) (beurlaubt : Bool)
 /-- Beispiele: jeder Ausgang. Bachelor mit sechs Semestern: Semester 8 frei, Semester 9 363,36 Euro,
     mit Beihilfe im Vorsemester erlassen; Drittstaat zahlt gleich 726,72 Euro; Beurlaubung befreit. -/
 example :
-    studienbeitrag .euEwrGleichgestellt 6 8 false {} = .keineBeitragspflicht ∧
-    studienbeitrag .euEwrGleichgestellt 6 9 false {} = .zuZahlen 36336 ∧
-    studienbeitrag .euEwrGleichgestellt 6 9 false { beihilfe := true } = .erlassAufAntrag ∧
-    studienbeitrag .euEwrGleichgestellt 6 9 false { gehindert := true } = .erlassAufAntrag ∧
-    studienbeitrag .euEwrGleichgestellt 6 9 true {} = .keineBeitragspflicht ∧
-    studienbeitrag .drittstaatStudierende 6 1 false {} = .zuZahlen 72672 ∧
-    studienbeitrag .drittstaatStudierende 6 1 false { beihilfe := true } = .erlassAufAntrag ∧
-    studienbeitrag .ausserordentlichEinzelne 0 1 false {} = .zuZahlen 36336 := by
+    studienbeitrag .euEwrGleichgestellt 6 8 false Erlass.keine = .keineBeitragspflicht ∧
+    studienbeitrag .euEwrGleichgestellt 6 9 false Erlass.keine = .zuZahlen 36336 ∧
+    studienbeitrag .euEwrGleichgestellt 6 9 false { Erlass.keine with beihilfe := true } = .erlassAufAntrag ∧
+    studienbeitrag .euEwrGleichgestellt 6 9 false { Erlass.keine with gehindert := true } = .erlassAufAntrag ∧
+    studienbeitrag .euEwrGleichgestellt 6 9 true Erlass.keine = .keineBeitragspflicht ∧
+    studienbeitrag .drittstaatStudierende 6 1 false Erlass.keine = .zuZahlen 72672 ∧
+    studienbeitrag .drittstaatStudierende 6 1 false { Erlass.keine with beihilfe := true } = .erlassAufAntrag ∧
+    studienbeitrag .ausserordentlichEinzelne 0 1 false Erlass.keine = .zuZahlen 36336 := by
   decide
 
 /-- Befund: Innerhalb der Toleranz (höchstens zwei Semester über der Studienzeit) fällt für
@@ -238,15 +268,15 @@ theorem innerhalb_toleranz_nichts (v n : Nat) (h : n ≤ v + 2) (e : Erlass) :
 /-- Befund: Studienbeihilfe im vergangenen oder laufenden Semester führt in der
     Überschreitungsphase zum Erlass statt zur Zahlung. -/
 theorem beihilfe_erlaesst_beitrag (v n : Nat) (h : v + 2 < n) :
-    studienbeitrag .euEwrGleichgestellt v n false { beihilfe := true } = .erlassAufAntrag := by
+    studienbeitrag .euEwrGleichgestellt v n false { Erlass.keine with beihilfe := true } = .erlassAufAntrag := by
   have : ueberschritten v n = true := by simp [ueberschritten]; omega
   simp [studienbeitrag, this, hatErlassgrund]
 
 /-- Befund: Drittstaatsangehörige mit Studierenden-Aufenthaltstitel zahlen ab dem ersten Semester
     den doppelten Satz, ohne Toleranz, wenn kein Erlassgrund vorliegt. -/
 theorem drittstaat_immer (v n : Nat) :
-    studienbeitrag .drittstaatStudierende v n false {} = .zuZahlen (2 * beitragStandardCent) := by
-  simp [studienbeitrag, hatErlassgrund, beitragDrittstaatCent, beitragStandardCent]
+    studienbeitrag .drittstaatStudierende v n false Erlass.keine = .zuZahlen (2 * beitragStandardCent) := by
+  simp [studienbeitrag, hatErlassgrund, Erlass.keine, beitragDrittstaatCent, beitragStandardCent]
 
 /-- Der Erlass erhöht nie den Betrag: Mit einem zusätzlichen Erlassgrund ist das Ergebnis nie
     `zuZahlen`, wenn es ohne Beitrag schon keine Zahlung gab. Hier konkret für EU/EWR: Ist nach der
@@ -270,20 +300,20 @@ theorem ausserordentlich_kein_erlass_nach_abs1 (v n : Nat) (e : Erlass)
 
 /-- Befund: Jeder einzelne der allgemeinen Gründe genügt; ohne Grund gibt es keinen Erlass. -/
 theorem jeder_grund_genuegt :
-    hatErlassgrund { mobilitaet := true } false = true ∧ hatErlassgrund { auslandCurriculum := true } false = true ∧
-    hatErlassgrund { beihilfe := true } false = true ∧ hatErlassgrund { partnerschaft := true } false = true ∧
-    hatErlassgrund { ldc := true } false = true ∧ hatErlassgrund { ukraine := true } false = true ∧
-    hatErlassgrund { gehindert := true } false = false ∧ hatErlassgrund { behinderung50 := true } false = false ∧
-    hatErlassgrund { gehindert := true } true = true ∧ hatErlassgrund { behinderung50 := true } true = true ∧
-    hatErlassgrund {} true = false := by
+    hatErlassgrund { Erlass.keine with mobilitaet := true } false = true ∧ hatErlassgrund { Erlass.keine with auslandCurriculum := true } false = true ∧
+    hatErlassgrund { Erlass.keine with beihilfe := true } false = true ∧ hatErlassgrund { Erlass.keine with partnerschaft := true } false = true ∧
+    hatErlassgrund { Erlass.keine with ldc := true } false = true ∧ hatErlassgrund { Erlass.keine with ukraine := true } false = true ∧
+    hatErlassgrund { Erlass.keine with gehindert := true } false = false ∧ hatErlassgrund { Erlass.keine with behinderung50 := true } false = false ∧
+    hatErlassgrund { Erlass.keine with gehindert := true } true = true ∧ hatErlassgrund { Erlass.keine with behinderung50 := true } true = true ∧
+    hatErlassgrund Erlass.keine true = false := by
   decide
 
 /-- Befund: Mit Studierenden-Aufenthaltstitel helfen Krankheit und Behinderung nicht, außerordentlichen Studierenden nur
     ein Grund des Rektorats oder die ukrainische Staatsangehörigkeit. -/
 theorem drittstaat_und_ausserordentlich :
-    studienbeitrag .drittstaatStudierende 6 9 false { gehindert := true, behinderung50 := true } = .zuZahlen beitragDrittstaatCent ∧
-    studienbeitrag .ausserordentlichEinzelne 0 1 false { rektoratsgrund := true } = .erlassAufAntrag ∧
-    studienbeitrag .ausserordentlichEinzelne 0 1 false { ukraine := true } = .erlassAufAntrag := by
+    studienbeitrag .drittstaatStudierende 6 9 false { Erlass.keine with gehindert := true, behinderung50 := true } = .zuZahlen beitragDrittstaatCent ∧
+    studienbeitrag .ausserordentlichEinzelne 0 1 false { Erlass.keine with rektoratsgrund := true } = .erlassAufAntrag ∧
+    studienbeitrag .ausserordentlichEinzelne 0 1 false { Erlass.keine with ukraine := true } = .erlassAufAntrag := by
   decide
 
 /-- Befund: Die Fristen der Studienbeitragsverordnung für Erlass und Rückerstattung. -/
@@ -303,7 +333,8 @@ def faellig : Ergebnis → Nat
 /-- § 62 Abs 2: Die Meldung der Fortsetzung des Studiums ist unwirksam, solange der ÖH-Beitrag oder
     der Studienbeitrag nicht eingelangt sind. Der Studienbeitrag zählt nur, wenn er zu zahlen ist
     (nicht bei Beitragsfreiheit; bei Erlass: er muss nicht gezahlt werden, sobald der Erlass
-    gewährt ist, hier als Parameter `erlassGewaehrt`). -/
+    gewährt ist, hier als Parameter `erlassGewaehrt`).
+    * @key 20002128/p62/abs2 -/
 def meldungWirksam (sb : Ergebnis) (erlassGewaehrt oehBetragEingelangt sbEingelangt : Bool)
     (oeh : HSG.Beitrag.Pflicht) : Bool :=
   HSG.Beitrag.vorausgesetztErfuellt oeh oehBetragEingelangt &&
