@@ -94,7 +94,7 @@ Abgefragt am 28. Dezember 2026: Norm ‚Landes-Volksabstimmungsgesetz‘ bei Vwg
 ‚Landes-Volksabstimmungsgesetz Volksbegehren‘ bei Vfgh (Rechtssätze): ein Treffer, G166/2020 ua (ECLI:AT:VFGH:2020:G166.2020, 6. Oktober 2020). Dieser
 betrifft die Gemeindeebene (§§ 58 bis 64 des Gesetzes) und nicht die hier modellierten Bestimmungen. Aus der Fundstellenliste des Gesetzes stammen
 ferner LVwG-375-1/2020-R11 (ECLI:AT:LVWGVO:2020:LVwG.375.1.2020.R11, zu § 60 Abs 1), VfGH V5/2016 ua (ECLI:AT:VFGH:2017:V5.2016) und VfGH V17/05
-(ECLI:AT:VFGH:2006:V17.2005) zu § 60 Abs 2: alle Gemeindeebene, nicht modelliert.
+(ECLI:AT:VFGH:2006:V17.2005) zu § 60 Abs 2: alle Gemeindeebene (siehe `Gemeinde`).
 Für die modellierten Landesbestimmungen wurde damit keine Entscheidung gefunden, die eine Lesart beantwortet. Eine Abfrage beim Justiz entfällt.
 
 Nachabfrage (Leser, 29. Dezember 2026, Stichwortsuche nach Norm und Begriff, Vfgh, Vwgh, Lvwg): Zu § 9 (Kaution) äußert sich nur VfGH WI-11/04
@@ -134,7 +134,7 @@ nichts zur Kaution nach den modellierten Bestimmungen. Zu § 39 Abs 4 und § 49 
 * § 1 (Geltungsbereich), § 3 bis § 5 (Behörden, Vertrauenspersonen), § 7a (Anbringen), § 8 (Antrag, Bevollmächtigte) und § 12 bis § 14 (Veröffentlichung,
   Eintragung, Abschluss; Bestätigung der Eintragung: Form).
 * § 16 bis § 18 (im Volltext nicht enthalten, siehe Befunde); § 19 bis § 23 (Volksbegehren auf Antrag von Gemeinden nach der Landesverfassung mit eigener
-  Schwelle in § 21 Abs 1, Vorlage an Landesregierung und Landtag); § 24 bis § 29 (Gemeindeebene); § 30 und § 31 (Volksabstimmung ohne Antrag).
+  Schwelle in § 21 Abs 1, Vorlage an Landesregierung und Landtag); § 24 bis § 29 (Gemeindeebene, siehe `Gemeinde`); § 30 und § 31 (Volksabstimmung ohne Antrag).
 * § 15 Abs 1 Satz 1: die Landeswahlbehörde entscheidet innerhalb von zwei Wochen nach Einlangen aller Niederschriften (Verfahrensfrist, nicht modelliert).
 * § 39 Abs 1 bis 3 und 6, § 39 Abs 4 letzter Satz (Stichtag = Tag der Anordnung); § 57 Abs 1 und 3 (Amtsblatt, Mitteilung an den Landtag).
 * § 2 Abs 2 (Antragsberechtigung: Wählerkartei, 16 Jahre) und § 49 Abs 1 (Anspruch nur bei voraussichtlicher Verhinderung).
@@ -150,7 +150,7 @@ nichts zur Kaution nach den modellierten Bestimmungen. Zu § 39 Abs 4 und § 49 
 * § 39 Abs 4 Satz 3 (außerordentliche Verhältnisse, Zwölf-Wochen-Regel) nur als Eingabe `ausserordentlich`; § 39 Abs 5 (Wahltag) nur als Eingabe `wahltag`
   mit dem Wortlaut ‚allgemeiner Vertretungskörper oder Europäisches Parlament‘.
 * § 49 Abs 4 bis 12 (Ausfolgung, Zentrales Wählerregister, Auslandsverständigung, Zustellung der Stimmkarte an Anstalten), die Uhrzeit des Freitags.
-* § 58 bis § 99 (Gemeindeebene, Volksbefragung nach der Landesverfassung, Kosten, Strafen, Übergangsbestimmungen): nicht modelliert.
+* § 58 bis § 99: Gemeindeebene siehe `Gemeinde`, Volksbefragung, Anhörung und Kostenpauschale siehe `Befragung`; hier nicht modelliert.
 * Landesverfassung (Art 33 Abs 5, Art 35): nicht gelesen; die Zahlen der Volksbegehren-Schwelle und der Mehrheit bei der Volksabstimmung sind Eingaben.
 
 Keine Rechtsauskunft. Siehe README.
