@@ -201,6 +201,7 @@ def beispiele : List (String × Diagramm) :=
     ("vorstrafe-eingang", TilgG.DiagrammTilgung.eingangDiagramm),
     ("vorstrafe-beginn", TilgG.DiagrammTilgung.beginnDiagramm),
     ("vorstrafe-dauer", TilgG.DiagrammTilgung.dauerDiagramm),
+    ("vorstrafe-grundfrist", TilgG.DiagrammTilgung.grundDiagramm),
     ("vorstrafe-mehrere", TilgG.DiagrammTilgung.mehrereDiagramm),
     ("vorstrafe-bescheinigung", TilgG.DiagrammTilgung.bescheinigungDiagramm),
     ("vorstrafe-beschraenkung", TilgG.DiagrammTilgung.beschraenkungDiagramm),

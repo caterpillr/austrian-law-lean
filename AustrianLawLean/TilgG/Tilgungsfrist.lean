@@ -219,6 +219,8 @@ structure Verurteilung where
   jugendAbsehenOderVorbehalt : Bool := false
   /-- § 3 Abs 1 Z 2 letzter Halbsatz: nur wegen Jugendstraftaten verurteilt (außerhalb der Z 1). -/
   nurJugend : Wertung := .offen
+  /-- § 9 Abs 1g: Das Urteil wurde vor dem 1. Juni 2009 ausgesprochen; dann gelten §§ 4a und 5 Abs 2 nicht. -/
+  vorJuni2009 : Wertung := .offen
   /-- § 4a, § 5 Abs 2. -/
   gruppe : Deliktgruppe := .sonstige
   /-- § 5 Abs 2 Satz 2: Das Gericht hat die Tilgbarkeit ausgesprochen. -/
@@ -260,16 +262,20 @@ def basisJahre (jugend unterbringung : Bool) (tage : Nat) : Nat :=
   else if 360 < tage then 10
   else 5
 
+/-- Steht fest, dass das Urteil vor dem 1. Juni 2009 ausgesprochen wurde? Offen zählt nicht: Es bleiben die strengeren Regeln. -/
+def vorJuni2009Festgestellt (v : Verurteilung) : Bool := v.vorJuni2009 == .ja
+
 /-- Die Einzelverurteilung ist untilgbar: § 5 Abs 1 (lebenslang) oder § 5 Abs 2 (10. Abschnitt, mehr
-    als fünf Jahre = 1800 Tage Freiheitsstrafe), außer das Gericht hat die Tilgbarkeit ausgesprochen. -/
+    als fünf Jahre = 1800 Tage Freiheitsstrafe), außer das Gericht hat die Tilgbarkeit ausgesprochen.
+    § 5 Abs 2 gilt erst für Urteile ab dem 1. Juni 2009 (§ 9 Abs 1g). -/
 def untilgbar (v : Verurteilung) : Bool :=
   v.lebenslang ||
-    (decide (v.gruppe ≠ .sonstige) && decide (1800 < v.freiheitTage) && !v.tilgbarkeitAusgesprochen)
+    (!vorJuni2009Festgestellt v && decide (v.gruppe ≠ .sonstige) && decide (1800 < v.freiheitTage) && !v.tilgbarkeitAusgesprochen)
 
 /-- § 4a Abs 1 bis 3: Die Verlängerung wirkt (unbedingte Freiheitsstrafe oder Unterbringung wegen einer
-    Tat des 10. Abschnitts, Gericht hat sie nicht beendet). -/
+    Tat des 10. Abschnitts, Gericht hat sie nicht beendet). § 4a gilt erst für Urteile ab dem 1. Juni 2009 (§ 9 Abs 1g). -/
 def verlaengerungAktiv (v : Verurteilung) : Bool :=
-  (v.unbedingt || v.unterbringung) && decide (v.gruppe ≠ .sonstige) && !v.verlaengerungBeendet
+  !vorJuni2009Festgestellt v && (v.unbedingt || v.unterbringung) && decide (v.gruppe ≠ .sonstige) && !v.verlaengerungBeendet
 
 /-- Steht fest, dass nur Jugendstraftaten abgeurteilt wurden? Offen zählt nicht: Es bleibt die längere Frist. -/
 def nurJugendFestgestellt (v : Verurteilung) : Bool := v.nurJugend == .ja
@@ -399,6 +405,16 @@ theorem nurJugend_fuenf_jahre :
     einzelfristMonate { rechtskraft := 0, jugendAbsehenOderVorbehalt := true, nurJugend := .ja } = 36 ∧
     einzelfristMonate { rechtskraft := 0, unterbringung := true, nurJugend := .ja } = 180 ∧
     einzelfristMonate { rechtskraft := 0, ersatzTage := 1200 } = 60 := by
+  decide
+
+/-- § 9 Abs 1g: Ein Urteil von vor dem 1. Juni 2009 wegen einer Sexualstraftat mit sechs Jahren unbedingter Haft wird nach 15 Jahren
+    getilgt; steht das Datum nicht fest, bleibt es bei ‚nie‘ und bei der Verlängerung. -/
+theorem vor_juni_2009_beispiel :
+    let v : Verurteilung := { rechtskraft := 0, freiheitTage := 2160, unbedingt := true, gruppe := .sexualliste }
+    einzelEnde { v with vorJuni2009 := .ja } = .am 180 ∧ einzelEnde v = .nie ∧ einzelEnde { v with vorJuni2009 := .nein } = .nie ∧
+    einzelEnde { v with freiheitTage := 720, vorJuni2009 := .ja } = .am 120 ∧
+    einzelEnde { v with freiheitTage := 720 } = .am 240 ∧
+    untilgbar { v with vorJuni2009 := .ja, lebenslang := true } = true := by
   decide
 
 /-! ## Beispiele und Sätze -/
