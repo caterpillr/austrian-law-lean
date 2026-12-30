@@ -20,7 +20,7 @@ genehmigt (§ 20 Abs 1).
 
 ## Befunde
 
-* § 22 Abs 2 lässt die Wiener Tierzuchtverordnung LGBl. Nr. 30/2010 „als Verordnung im Sinne des § 18“ weiter gelten; § 18 regelt die
+* § 22 Abs 2 lässt die Wiener Tierzuchtverordnung LGBl. Nr. 30/2010 als Verordnung im Sinne des § 18 weiter gelten; § 18 regelt die
   Datenverarbeitung, die Verordnungsermächtigung steht in § 17 (Vermutung eines Redaktionsversehens, nicht in den Materialien geprüft).
 
 ## Lesarten

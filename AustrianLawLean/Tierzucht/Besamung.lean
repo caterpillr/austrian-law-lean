@@ -14,6 +14,8 @@ Zuchtrinder brauchen eine Zuchtwertschätzung; Zuchtschweine, -schafe und -ziege
 Zuchtequiden und Hybridzuchtschweine nur, sofern dies im genehmigten Zuchtprogramm gefordert wird; ungeprüfte Tiere nur für den
 Prüfeinsatz.
 
+Die Wörter zum Rückblick und zum Alter eines Nachweises stehen in § 12 Abs 3 und 5 Wr. TZG 2021 (LWI40015613).
+
 ## Lesarten
 
 * Der Prüfeinsatz (lit. d bzw. Z 4) nennt männliche reinrassige Zuchtrinder, -schweine, -schafe und -ziegen. Für ungeprüfte Zuchtequiden
