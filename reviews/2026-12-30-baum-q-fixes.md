@@ -152,3 +152,4 @@ Mit Lean ausgewertet (Veranstaltung und Größe mit je vier Fällen für die Lä
   Oberösterreich (Meldung und Anzeige gehen immer an die Gemeinde, §§ 6, 7), Steiermark (Räume der Religionsausübung, § 1 Abs 2 Z 5), Größenklasse (gilt ab dem folgenden Geschäftsjahr),
   Frage zur Ausnahme in Niederösterreich, Einleitung der Rügeseite.
 * `main` danach ohne Konflikt eingemischt (ASVG-Restpaket). Auf dem gemischten Stand: `lake build --wfail` für alle Module des Bildexports, die geänderten Module und ihre Importeure fehlerfrei.
+* `dot_export.sh --pruefen` stimmt; alle 69 Prüfungen ohne Lean fehlerfrei, `stellen` 0 Fehler und 217 Warnungen, keine in den geänderten Modulen.
