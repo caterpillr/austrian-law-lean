@@ -4,8 +4,8 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Weingesetz 2009: Hektarhöchstmenge (§ 23 Abs 1 bis 3)
 
-Fassung: RIS, Weingesetz 2009 (Gesetzesnummer `20006524`), geltende Fassung am 30. Dezember 2026.
-§ 23 in der Fassung `NOR40181271` (Fassung ab 14. Juni 2016). Frühere Fassungen (vom 7. August 2013 bis 13. Juni 2016 und vom 18. November 2009 bis 6. August 2013): Der Reader hat sie gelesen,
+RIS, Weingesetz 2009 (Gesetzesnummer `20006524`), geltende Fassung am 30. Dezember 2026.
+Fassung: § 23 (`NOR40181271`), Weingesetz 2009 (Gesetzesnummer `20006524`), Fassung ab 14. Juni 2016. Frühere Fassungen (vom 7. August 2013 bis 13. Juni 2016 und vom 18. November 2009 bis 6. August 2013): Der Reader hat sie gelesen,
 mit gleichen Zahlen; das Modell rechnet sie nicht, und jeder Stichtag davor gibt `nichtGeprueft`.
 
 Die Verordnung nach § 23 Abs 2 Satz 3 (Senkung oder Erhöhung um bis zu 20 % für ein Jahr) ist nicht modelliert; die
