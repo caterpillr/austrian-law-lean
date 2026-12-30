@@ -7,8 +7,8 @@ import AustrianLawLean.Grundlagen.Vollendung
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: § 5 (`NOR12005709`); Gesetzesnummer `10000306` (StF BGBl. Nr. 127/1958, Änderungen BGBl. Nr. 99/1959 und 305/1959),
-geltende Fassung am 30. Dezember 2026 (RIS, ‚seit 5. Juli 1958‘). § 13 Abs 1 nach dem Gesamttext (Anmeldefrist 31. Dezember 1960).
+Fassung: § 5 (`NOR12005709`), § 13 (`NOR12005717`); Gesetzesnummer `10000306` (StF BGBl. Nr. 127/1958, Änderungen BGBl. Nr. 99/1959 und 305/1959),
+geltende Fassung am 30. Dezember 2026 (RIS, ‚seit 5. Juli 1958‘). § 13 Abs 1 (Anmeldefrist 31. Dezember 1960) in der Fassung des BGBl. Nr. 305/1959.
 Der Gesamttext nennt keinen Tag des Inkrafttretens; der Tag des Inkrafttretens ist darum eine Eingabe (`inkraft`), im Beispiel der
 5. Juli 1958 nach der RIS-Angabe (Lesart, nicht aus dem Gesetz). Die Vorfassung ist nicht gelesen.
 
@@ -39,7 +39,7 @@ Verlust eines Gegenstandes voraus (Abs 1: Wegnahme, Verlust oder Zerstörung); o
 Abgefragt am 30. Dezember 2026: die Norm § 5 bei VfGH, VwGH und Justiz (kein Treffer) und beim VfGH das Suchwort
 ‚Verfolgungssachschäden‘. Bekannt sind: VfGH B206/61 (12. Dezember 1961, Sammlungsnummer 4100) betrifft § 9 Abs 1 und
 nicht § 5; VfGH B144/65 (13. Oktober 1965, Sammlungsnummer 5097) betrifft Gutachten der Bundesentschädigungskommission; VfGH B287/65
-(28. Februar 1966, Sammlungsnummer 5216) betrifft den Härteausgleich nach § 13 Abs 3. Keiner davon wird in diesem Modul als
+(28. Februar 1966, Sammlungsnummer 5216) betrifft den Härteausgleich nach § 13 Abs 3. Die Abfragen nach der Norm § 13 (VfGH, VwGH, Justiz) ergaben keinen Treffer. Keiner davon wird in diesem Modul als
 Rechtssatz verwendet.
 
 ## Spannungen

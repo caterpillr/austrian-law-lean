@@ -42,8 +42,9 @@ damaligen Fassung des § 22 (2.200 € oder Arrest, 730 € oder Arrest).
 
 Abfragen vom 30. Dezember 2026: VwGH mit der Norm ‚GSG Slbg‘ 0 Treffer; VwGH, LVwG und OGH mit dem Suchwort ‚Seilwegegesetz‘
 (46, 9 und 8 Treffer, davon die neuesten und die Salzburger gelesen), VwGH mit dem Index L66205 (106 Treffer, erste Seite). Zu §§ 2 Abs 10,
-16 und 22 wurde keine Entscheidung gefunden (VfGH nicht abgefragt, der Index nicht vollständig gelesen). Für diese Stellen stützt sich das Modell
-auf den Wortlaut. Rechtsprechung zu § 13 Abs 3 und § 20 Abs 3 steht in `AustrianLawLean.SbgGSG.Gemeinschaft`.
+16 und 22 wurde keine Entscheidung gefunden (der Index nicht vollständig gelesen). Für diese Stellen stützt sich das Modell
+auf den Wortlaut. Die Wortsuche ‚Güter- und Seilwegegesetz‘ beim VfGH (30. Dezember 2026) ergab nur G 149/06 zum Vorarlberger Gesetz.
+Rechtsprechung zu § 13 Abs 3 und § 20 Abs 3 steht in `AustrianLawLean.SbgGSG.Gemeinschaft`.
 
 ## Lesarten
 

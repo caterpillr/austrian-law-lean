@@ -38,6 +38,10 @@ gerechnet (`none`).
   der Pflicht (§ 20 Abs 2). Ob eine Leistung in eine Kategorie fällt, ist eine Tatfrage; das Modell nimmt sie als Eingabe.
 * Die Ausnahmen des § 12 Abs 1 (Entschädigungen; Übermittlung nach § 23 Abs 1 Z 3 TDBG 2012) gehen als eine Eingabe `ausgenommen` ein.
 
+## Rechtsprechung
+
+Wortsuche im RIS am 30. Dezember 2026 (‚NÖ FTG 2025‘ und ‚Fördertransparenz‘ beim VwGH und LVwG, ‚NÖ FTG 2025‘ beim VfGH): keine Treffer. Die Lesarten dieses Moduls sind solche des Modells.
+
 ## Annahmen
 
 * Inkrafttreten am 17. März 2026 nach RIS (siehe oben).

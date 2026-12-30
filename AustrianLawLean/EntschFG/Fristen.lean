@@ -48,17 +48,16 @@ Tag danach.
 
 ## Rechtsprechung
 
-Abgefragt am 30. Dezember 2026: die Normen §§ 8, 13a und 38 bei der Justiz, beim VwGH und beim VfGH (kein Treffer); das Suchwort
-‚Entschädigungsfondsgesetz‘ bei der Justiz (9 Treffer) und beim VwGH (2 Treffer), davon nur der folgende Rechtssatz geöffnet. § 29 wurde
-nicht nach der Norm abgefragt, das LVwG nicht.
+Abgefragt am 30. Dezember 2026: nach der Norm §§ 8, 13a und 38 bei Justiz, VwGH und VfGH und § 29 bei der Justiz (kein Treffer; die
+Normsuche findet auch sonst zu diesem Gesetz nichts). Die Wortsuche ‚Entschädigungsfondsgesetz‘ ergab Treffer bei der Justiz (9,
+bis auf den Rechtssatz RS0042656 geöffnet), beim VwGH (2009/08/0016 und 2003/08/0227, beide zu § 502 Abs 6 ASVG) und beim VfGH
+(G 98/05 zu § 28 und B 783/04 zu § 34), keine beim BVwG und beim LVwG. Keine der geöffneten Entscheidungen legt §§ 8, 13a, 29 oder 38 aus.
 
-* OGH 30. September 2002, 1 Ob 149/02x (RS0117209): »Sie bringt zum Ausdruck, dass es jedenfalls unangemessen wäre, Entschädigungsansprüchen von Opfern politischer Verfolgung den auf eine verspätete Antragstellung von allenfalls wenigen Wochen gestützten Einwand der Verjährung mit Aussicht auf Erfolg entgegensetzen zu können.« Der Rechtssatz nennt keinen Paragraphen (Norm ‚allg‘) und spricht allgemein von Entschädigungsansprüchen; eine Übertragung auf § 8 oder § 13a wäre Analogie. Der Entscheidungstext ist nicht gelesen.
+* OGH 30. September 2002, 1 Ob 149/02x (RS0117209): »Sie bringt zum Ausdruck, dass es jedenfalls unangemessen wäre, Entschädigungsansprüchen von Opfern politischer Verfolgung den auf eine verspätete Antragstellung von allenfalls wenigen Wochen gestützten Einwand der Verjährung mit Aussicht auf Erfolg entgegensetzen zu können.« Der Rechtssatz nennt keinen Paragraphen (Norm ‚allg‘) und spricht allgemein von Entschädigungsansprüchen; eine Übertragung auf § 8 oder § 13a wäre Analogie. Der Entscheidungstext (ECLI:AT:OGH0002:2002:0010OB00149.02X.0930.000, gelesen am 30. Dezember 2026) betrifft einen Anspruch gegen den Bund aus Art 24 Z 2 StV 1955 und dessen Verjährung; das Entschädigungsfondsgesetz (§§ 1 und 7) dient dort nur als Wertmaßstab, zu den Antragsfristen der §§ 8, 13a, 29 und 38 sagt die Entscheidung nichts.
 
 ## Spannungen
 
-Vorläufig, nicht als Spannung geführt: 1 Ob 149/02x (RS0117209) spricht von der Unangemessenheit eines Verjährungseinwandes gegen
-wenige Wochen verspätete Anträge von Verfolgten. Das Modell folgt dem Wortlaut von § 13a (`nein` nach dem Ende). Ob der Rechtssatz
-diesen Fall meint, ist offen, solange der Entscheidungstext nicht gelesen ist.
+Keine.
 
 ## Geltungsbeginn
 

@@ -27,6 +27,10 @@ Die Sätze über Meldung und Vollständigkeit gelten ab dem 19. November 2025 (L
 Die Höchstdauer des § 5 Abs 3 gilt in der Fassung seit 1. September 2025; für Veröffentlichungen davor ist die Frage `offen`.
 Das Inkrafttreten für § 4 (Stichtag des § 19 Abs 2) ist nicht geklärt; `richtlinienPflicht` gibt vor dem 19. November 2025 `offen`.
 
+## Rechtsprechung
+
+Wortsuche im RIS am 30. Dezember 2026 (‚Fördertransparenzgesetz‘ bei Justiz, VwGH, LVwG und VfGH): keine Treffer. Die Lesarten dieses Moduls sind solche des Modells.
+
 ## Annahmen
 
 * Ein Fristende auf einem freien Tag ist offen zwischen dem rechnerischen und dem nächsten Werktag (siehe

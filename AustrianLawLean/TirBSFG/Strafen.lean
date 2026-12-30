@@ -40,9 +40,10 @@ gleich (die Novelle LGBl. Nr. 3/2026 betrifft den Ausschuss); das Modell urteilt
 
 ## Rechtsprechung
 
-Zu § 37 Abs 1 lit a nennt die Liste der Rechtssätze (Abfrage `judikatur "BergsportführerG Tir 1998"`, Lvwg) mehrere Entscheidungen
-(etwa LVwG-2025/28/2329-8, LVwG-2019/24/1093-3, LVwG-2018/24/2571-5, LVwG-2018/27/2570-4); ihr Wortlaut ist hier nicht
-ausgewertet. Zu § 35 nennt die Liste keine.
+Abfrage beim LVwG vom 30. Dezember 2026 (Wortsuche ‚Bergsportführergesetz‘, 19 Treffer, die zehn neuesten durchsucht): Zwei Entscheidungen
+wenden § 37 Abs 1 lit a und Abs 2 auf das Anbieten bzw. Führen ohne Befugnis an, LVwG Tirol 11. März 2026, LVwG-2025/28/2329-8
+(ECLI:AT:LVWGTI:2026:LVwG.2025.28.2329.8), und 3. Februar 2020, LVwG-2018/27/2570-4 (ECLI:AT:LVWGTI:2020:LVwG.2018.27.2570.4).
+Keine davon weicht vom Modell ab. Die übrigen neun Treffer sind nicht geöffnet. Zu § 35 nennt die Liste der Rechtssätze keine.
 
 ## Nicht modelliert
 
