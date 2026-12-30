@@ -42,6 +42,9 @@ Lesarten:
 * **Bis 2029** (§ 9 Abs 5): Bis Ende 2028 eingehalten; während 2029 offen (Jahresbeginn oder Jahresende); ab 2030
   nicht mehr.
 
+**Annahme:** Der Tunnel fällt unter das Gesetz (§ 1, mehr als 500 m, Bundesstraße A oder S; siehe
+`AustrianLawLean.StrassentunnelSG.Geltung`). Die Funktionen prüfen das nicht.
+
 ## Geltungsbeginn
 
 Die Funktionen für §§ 4 und 9 liefern für Stichtage vor dem 31. Dezember 2010 ‚nicht modelliert‘. Die früheren

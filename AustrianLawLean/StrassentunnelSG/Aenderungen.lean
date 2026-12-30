@@ -34,6 +34,12 @@ Lesarten:
   umweltverträglichkeitsgeprüfte Vorhaben.
 * **Ein `ja`** sagt nur, dass diese Bestimmungen nicht entgegenstehen, nicht, dass nach anderen Gesetzen nichts nötig ist.
 
+* **Ausnahmen von der Anzeigepflicht** (§ 7a Abs 6, § 10 Abs 5) wirken nur, wo sonst eine Anzeige nötig wäre; die
+  Genehmigung erheblicher Änderungen lassen sie unberührt.
+* **Gemischter Fall in Betrieb** (nur wesentlich oder nur erheblich für die Dokumentation): in § 10 nicht geregelt, `offen`.
+* **Annahme:** Der Tunnel fällt unter das Gesetz (§ 1, mehr als 500 m, Bundesstraße A oder S; siehe
+  `AustrianLawLean.StrassentunnelSG.Geltung`).
+
 ## Geltungsbeginn
 
 § 7a gibt es erst seit 31. Dezember 2010; § 10 hatte bis dahin eine andere Fassung (`NOR40077261`). Die Funktionen
@@ -49,7 +55,8 @@ gelungen. Dieses Modul zitiert keinen Rechtssatz.
 
 * `verstreichen_tag_56`: Am 56. Tag nach dem Einlangen darf die angezeigte Änderung noch nicht vorgenommen werden, am
   57. Tag schon (`verstrichen_tag_57`), wenn das 56-Tage-Ende auf einen Werktag fällt.
-* `untersagt_nie`: Eine untersagte Änderung darf nicht vorgenommen werden, außer bei Gefahr im Verzug.
+* `untersagt_rechtzeitig_nie`: Eine innerhalb der acht Wochen untersagte Änderung darf nicht vorgenommen werden, außer
+  bei Gefahr im Verzug; eine verspätete Untersagung macht das frühere Handeln nicht unzulässig (`untersagt_verspaetet`).
 * `gefahr_im_verzug_sofort`: Bei Gefahr im Verzug darf schon ab dem Einlangen gehandelt werden.
 
 ## Nicht modelliert
@@ -57,17 +64,21 @@ gelungen. Dieses Modul zitiert keinen Rechtssatz.
 * § 7a Abs 2 und 4, § 10 Abs 2 letzter Satz: Inhalt der Unterlagen und das Ermittlungsverfahren.
 * § 7a Abs 6 und § 10 Abs 5: die Bestätigung eines Ziviltechnikers auf Verlangen der Behörde.
 * § 7a Abs 8 (Kosten, wie § 7 Abs 5).
+* § 10 Abs 2 Z 1 und 2 (Dokumentation an den Sicherheitsbeauftragten vorab und seine Stellungnahme).
+* § 8 Abs 1 verweist für die Wiedereröffnung auf „§ 10 Abs. 2“, obwohl die Verfahren nach §§ 7 und 8 heute in § 10 Abs 1
+  stehen; dieser Verweis wird nicht ausgewertet.
 * Die Frage, ob eine Änderung wesentlich ist (Wertung), die Kriterien dafür.
 
 @nicht-modelliert 20004722/p10/abs3: Untersagung binnen acht Wochen: die Frist wirkt über die Vornahme (Abs 4), die Mitteilung und Kopie an die Einsatzdienste hat keine eigene Rechtsfolge
 @nicht-modelliert 20004722/p7a/abs2: Genehmigungsmaßstab (Anforderungen und Stand der Technik) und Ermittlungsverfahren
 @nicht-modelliert 20004722/p7a/abs4: Beilagen zum Antrag und zur Anzeige
+@nicht-modelliert 20004722/p10/abs5/satz2: Bestätigung eines Ziviltechnikers auf Verlangen
 @nicht-modelliert 20004722/p7a/abs8: Kostentragung wie § 7 Abs 5
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 7a und 10 StSG: Genehmigung, Anzeige, Acht-Wochen-Frist | `verstreichen_tag_56`, `verstrichen_tag_57`, `untersagt_nie`
+-- Modultabelle: §§ 7a und 10 StSG: Genehmigung, Anzeige, Acht-Wochen-Frist | `verstreichen_tag_56`, `verstrichen_tag_57`, `untersagt_rechtzeitig_nie`
 
 namespace AustrianLawLean.StrassentunnelSG.Aenderungen
 
@@ -125,9 +136,28 @@ def anzeigefaehig (v : Vorhaben) : Wertung := v.genehmigungsfaehig.und v.keineAu
 def ausgenommen (v : Vorhaben) : Wertung :=
   if v.ausfuehrungOderInstandhaltung then v.anforderungenGewahrt else .nein
 
+/-- § 10 Abs 2: unwesentlich und die Dokumentation nicht erheblich beeinflussend (beide Merkmale). -/
+def unerheblich (v : Vorhaben) : Wertung := v.wesentlich.nicht.und v.dokumentationErheblich.nicht
+
+/-- Weg ohne die Ausnahmen von der Anzeigepflicht. In Betrieb ist der gemischte Fall (nur eines der beiden Merkmale)
+weder in § 10 Abs 1 noch in Abs 2 geregelt: `offen`. -/
+def grundweg (p : Phase) (v : Vorhaben) : Weg :=
+  match p with
+  | .vorInbetriebnahme => match erheblich v with
+    | .nein => .keinVerfahren
+    | .offen => .offen
+    | .ja => match anzeigefaehig v with
+      | .ja => .anzeige
+      | .nein => .genehmigung
+      | .offen => .offen
+  | .inBetrieb =>
+    if erheblich v == .ja then .genehmigung
+    else if unerheblich v == .ja then .anzeige
+    else .offen
+
 /-- Der Weg einer Änderung nach § 7a (vor Inbetriebnahme) oder § 10 (in Betrieb). Vor der Inbetriebnahme ist bei
-UVP-Vorhaben nichts nach § 7a zu tun (Abs 7). In Betrieb: erheblich führt zu §§ 7 und 8 (Abs 1), unwesentlich zur
-Anzeige (Abs 2), außer Instandhaltung (Abs 5).
+UVP-Vorhaben nichts nach § 7a zu tun (Abs 7). § 7a Abs 6 und § 10 Abs 5 befreien nur von der Anzeigepflicht, nicht von
+der Genehmigung: Sie wirken nur, wo sonst eine Anzeige nötig wäre.
 @key 20004722/p7a/abs1
 @key 20004722/p7a/abs3
 @key 20004722/p7a/abs6/satz1
@@ -138,20 +168,12 @@ Anzeige (Abs 2), außer Instandhaltung (Abs 5).
 def weg (stichtag : Datum) (p : Phase) (v : Vorhaben) : Weg :=
   if fassungModelliert stichtag then
     if p == .vorInbetriebnahme && v.uvpDurchgefuehrt then .keinVerfahren
-    else match ausgenommen v with
-      | .ja => .keinVerfahren
-      | a =>
-        let w : Weg := match p, erheblich v with
-          | .vorInbetriebnahme, .nein => .keinVerfahren
-          | .vorInbetriebnahme, .offen => .offen
-          | .vorInbetriebnahme, .ja => match anzeigefaehig v with
-            | .ja => .anzeige
-            | .nein => .genehmigung
-            | .offen => .offen
-          | .inBetrieb, .ja => .genehmigung
-          | .inBetrieb, .nein => .anzeige
-          | .inBetrieb, .offen => .offen
-        if a == .offen && w != .keinVerfahren then .offen else w
+    else match grundweg p v with
+      | .anzeige => match ausgenommen v with
+        | .ja => .keinVerfahren
+        | .nein => .anzeige
+        | .offen => .offen
+      | w => w
   else
     .nichtModelliert
 
@@ -163,17 +185,27 @@ structure Anzeige where
   gefahrImVerzug : Wertung
   /-- Tag, an dem die Untersagung mitgeteilt wurde. -/
   untersagt : Option Datum
-  /-- Ein Genehmigungsverfahren wurde eingeleitet. -/
-  verfahrenEingeleitet : Bool
+  /-- Tag, an dem ein Genehmigungsverfahren eingeleitet wurde. -/
+  verfahrenEingeleitet : Option Datum
   /-- Tag, an dem die Nichtuntersagung beim Tunnel-Manager einlangte. -/
   nichtuntersagung : Option Datum
 
 /-- Rechnerisches Ende der acht Wochen: derselbe Wochentag acht Wochen nach dem Einlangen. -/
 def achtWochen (eingelangt : Datum) : Datum := eingelangt.plusTage 56
 
+/-- Wirkung einer Untersagung oder Verfahrenseinleitung am Tag `u` auf den Tag `tag`: Innerhalb der acht Wochen
+schließt sie die Vornahme aus. Danach (oder wenn offen ist, ob noch innerhalb) ändert sie vor ihrem Tag nichts; ab ihrem
+Tag ist offen, was gilt, denn § 7a Abs 3 und § 10 Abs 3 regeln die verspätete Reaktion nicht. -/
+def reaktion (eingelangt : Datum) (u : Option Datum) (tag : Datum) : Wertung :=
+  match u with
+  | none => .ja
+  | some u => match behoerdenfrist eingelangt (achtWochen eingelangt) u with
+    | .ja => .nein
+    | _ => if Datum.lt tag u then .ja else .offen
+
 /-- § 7a Abs 5 und § 10 Abs 4: Darf die angezeigte Änderung am Tag `tag` vorgenommen werden? Bei Gefahr im Verzug ab dem
-Einlangen; sonst nur ohne Untersagung und ohne Genehmigungsverfahren, nach Verstreichen der acht Wochen oder früher nach
-Einlangen der Nichtuntersagung.
+Einlangen; sonst nur ohne rechtzeitige Untersagung und ohne rechtzeitig eingeleitetes Genehmigungsverfahren, nach
+Verstreichen der acht Wochen oder früher nach Einlangen der Nichtuntersagung.
 @key 20004722/p7a/abs5
 @key 20004722/p10/abs4 -/
 def vornahmeErlaubt (a : Anzeige) (tag : Datum) : Option Wertung :=
@@ -181,10 +213,12 @@ def vornahmeErlaubt (a : Anzeige) (tag : Datum) : Option Wertung :=
     some (
       if Datum.lt tag a.eingelangt then .nein
       else
-        let ohneGefahr : Wertung :=
-          if a.untersagt.isSome || a.verfahrenEingeleitet then .nein
-          else if (a.nichtuntersagung.map fun n => Datum.le n tag) == some true then .ja
+        let abgewartet : Wertung :=
+          if (a.nichtuntersagung.map fun n => Datum.le n tag) == some true then .ja
           else (behoerdenfrist a.eingelangt (achtWochen a.eingelangt) tag).nicht
+        let ohneGefahr : Wertung :=
+          (reaktion a.eingelangt a.untersagt tag).und
+            ((reaktion a.eingelangt a.verfahrenEingeleitet tag).und abgewartet)
         a.gefahrImVerzug.oder ohneGefahr)
   else
     none
@@ -232,7 +266,7 @@ theorem strassentunnelsg_weg_offen : weg t .inBetrieb (v .offen .ja .ja .ja) = .
 theorem weg_vor_2010 : weg ⟨2010, 12, 30⟩ .inBetrieb (v .ja .ja .ja .ja) = .nichtModelliert := by decide
 
 /-- Anzeige am Mittwoch, 4. März 2026; acht Wochen enden Mittwoch, 29. April 2026. -/
-private def a : Anzeige := ⟨⟨2026, 3, 4⟩, .nein, none, false, none⟩
+private def a : Anzeige := ⟨⟨2026, 3, 4⟩, .nein, none, none, none⟩
 
 /-- Am 56. Tag (29. April 2026) ist die Frist noch nicht verstrichen. -/
 theorem verstreichen_tag_56 : vornahmeErlaubt a ⟨2026, 4, 29⟩ = some .nein := by decide
@@ -251,18 +285,28 @@ theorem nichtuntersagung_frueher :
     vornahmeErlaubt { a with nichtuntersagung := some ⟨2026, 3, 20⟩ } ⟨2026, 3, 20⟩ = some .ja ∧
     vornahmeErlaubt { a with nichtuntersagung := some ⟨2026, 3, 20⟩ } ⟨2026, 3, 19⟩ = some .nein := by decide
 
-/-- Eine untersagte Änderung darf auch nach den acht Wochen nicht vorgenommen werden. -/
-theorem untersagt_nie (tag d : Datum) (h1 : fassungModelliert tag = true) :
-    vornahmeErlaubt { a with untersagt := some d } tag = some .nein := by
-  have h2 : fassungModelliert ⟨2026, 3, 4⟩ = true := by decide
-  simp [vornahmeErlaubt, h1, h2, a, Wertung.oder]
+/-- Eine innerhalb der acht Wochen (hier am 30. März 2026) mitgeteilte Untersagung schließt die Vornahme auf Dauer aus. -/
+theorem untersagt_rechtzeitig_nie :
+    vornahmeErlaubt { a with untersagt := some ⟨2026, 3, 30⟩ } ⟨2026, 4, 30⟩ = some .nein ∧
+    vornahmeErlaubt { a with untersagt := some ⟨2026, 3, 30⟩ } ⟨2027, 1, 15⟩ = some .nein := by decide
 
-example : vornahmeErlaubt { a with untersagt := some ⟨2026, 3, 30⟩ } ⟨2027, 1, 15⟩ = some .nein :=
-  untersagt_nie _ _ (by decide)
+/-- Kommt die Untersagung erst nach den acht Wochen (15. Juni 2026), durfte vorher gehandelt werden; danach ist es offen. -/
+theorem untersagt_verspaetet :
+    vornahmeErlaubt { a with untersagt := some ⟨2026, 6, 15⟩ } ⟨2026, 4, 30⟩ = some .ja ∧
+    vornahmeErlaubt { a with untersagt := some ⟨2026, 6, 15⟩ } ⟨2026, 6, 15⟩ = some .offen := by decide
 
-/-- Ist ein Genehmigungsverfahren eingeleitet, bleibt es beim Nein. -/
+/-- Ein rechtzeitig eingeleitetes Genehmigungsverfahren schließt die Vornahme aus. -/
 theorem verfahren_eingeleitet_nein :
-    vornahmeErlaubt { a with verfahrenEingeleitet := true } ⟨2027, 1, 15⟩ = some .nein := by decide
+    vornahmeErlaubt { a with verfahrenEingeleitet := some ⟨2026, 4, 1⟩ } ⟨2027, 1, 15⟩ = some .nein := by decide
+
+/-- Instandhaltung befreit nicht von der Genehmigung einer erheblichen Änderung (§ 10 Abs 1). -/
+theorem instandhaltung_erheblich_genehmigung :
+    weg t .inBetrieb { v .ja .ja .ja .nein with ausfuehrungOderInstandhaltung := true, anforderungenGewahrt := .ja } =
+      .genehmigung := by decide
+
+/-- Nur eines der beiden Merkmale: § 10 regelt den Fall nicht. -/
+theorem betrieb_gemischt_offen :
+    weg t .inBetrieb (v .ja .nein .ja .ja) = .offen ∧ weg t .inBetrieb (v .nein .ja .ja .ja) = .offen := by decide
 
 /-- Bei Gefahr im Verzug darf ab dem Einlangen gehandelt werden, auch bei Untersagung (Wortlaut Abs 5 Satz 1). -/
 theorem gefahr_im_verzug_sofort :

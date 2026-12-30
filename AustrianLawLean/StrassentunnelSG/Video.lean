@@ -31,6 +31,9 @@ Lesarten:
   (bloßer Zeitablauf, an dem keine Handlung hängt; Gegenlesart: die Löschung dürfte am nächsten Werktag geschehen).
 * **Vor dem 31. Dezember 2010** liefern die Funktionen ‚nicht modelliert‘.
 
+**Annahme:** Der Tunnel fällt unter das Gesetz (§ 1, mehr als 500 m, Bundesstraße A oder S; siehe
+`AustrianLawLean.StrassentunnelSG.Geltung`) und wird von einer Überwachungszentrale überwacht (§ 4 Abs 5). Die Funktionen prüfen das nicht.
+
 ## Geltungsbeginn
 
 Das Modell folgt `NOR40125576` (seit 31. Dezember 2010). Die frühere Fassung `NOR40077255` (9. Mai 2006 bis
@@ -57,6 +60,9 @@ gelungen. Dieses Modul zitiert keinen Rechtssatz.
   vor Zugriff Unbefugter): Wertungen ohne Rechenwert.
 * Die Pflicht, die Erkennbarkeit „zum frühestmöglichen Zeitpunkt“ wieder auszuschließen (Z 7 letzter Satz): Zeitpunkt
   unbestimmt.
+* Z 7: die Zwecke der längeren Aufbewahrung (Feststellung rechtserheblicher Tatsachen, Analyse der Technik) stehen nur
+  in der Wertung ‚erforderlich‘.
+* Z 8: dass es „kurze Bildfolgen“ sind und der Zweck „Information der Öffentlichkeit“.
 * Datenschutzrecht (DSGVO, DSG).
 
 Keine Rechtsauskunft. Siehe README.
