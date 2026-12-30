@@ -1,12 +1,14 @@
 import AustrianLawLean.ABGB.Schadenersatz
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Gefährdungshaftung nach dem EKHG (§§ 1, 2, 5, 7, 8, 9, 15, 16 EKHG)
+# Gefährdungshaftung nach dem EKHG (§§ 1, 2, 3, 5, 6, 7, 8, 9, 15, 16, 17, 18 EKHG)
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Eisenbahn- und Kraftfahrzeug-
-haftpflichtgesetz, Gesetzesnummer 10001981: § 1 (`NOR12026251`), § 2 (`NOR40055770`), § 5
+haftpflichtgesetz, Gesetzesnummer `10001981`: § 1 (`NOR12026251`), § 2 (`NOR40055770`), § 5
 (`NOR12026255`), § 7 (`NOR12026257`), § 8 (`NOR12026258`), § 9 (`NOR12026259`), § 15
-(`NOR40241345`), § 16 (`NOR40241346`).
+(`NOR40241345`), § 16 (`NOR40241346`), § 17 (`NOR12026268`), § 3 (`NOR40055771`), § 6 (`NOR12026256`), § 18 (`NOR12026269`).
+Die §§ 3, 6 und 18 wurden am 30. Dezember 2026 ergänzt (geltende Fassung).
 
 Zitate:
 * **§ 1 EKHG:** „Wird durch einen Unfall beim Betrieb einer Eisenbahn oder beim Betrieb eines
@@ -55,6 +57,26 @@ Zitate:
   Geschädigte Ersätze zu leisten, die insgesamt die im Abs. 1 genannten Höchstbeträge übersteigen, so
   verringern sich die einzelnen Ersätze in dem Verhältnis, in dem ihr Gesamtbetrag zum Höchstbetrag
   steht.“
+* **§ 3 EKHG** (Auszug): „Im Falle der Tötung oder Verletzung eines durch die Eisenbahn oder das
+  Kraftfahrzeug beförderten Menschen ist dieses Bundesgesetz hinsichtlich der befördernden Eisenbahn
+  oder des befördernden Kraftfahrzeugs insofern nicht anzuwenden, als der Verletzte zur Zeit des
+  Unfalls 1. […] 2. durch das Kraftfahrzeug ohne den Willen des Halters befördert wurde oder 3. beim
+  Betrieb der Eisenbahn oder beim Betrieb des Kraftfahrzeugs tätig war.“
+* **§ 6 Abs 1 und 2 EKHG** (Auszug): „Benutzte jemand zur Zeit des Unfalls […] das Kraftfahrzeug ohne
+  den Willen des Halters, so haftet er an Stelle des […] Halters […]. Daneben bleibt der […] Halter […]
+  haftbar, wenn die Benutzung […] durch sein oder der Personen Verschulden ermöglicht worden ist, die
+  mit seinem Willen beim Betrieb […] tätig gewesen sind. (2) Der Abs. 1 gilt nicht, wenn der Benutzer
+  vom […] Halter für den Betrieb […] angestellt oder wenn ihm […] das Kraftfahrzeug vom Halter
+  überlassen war. […]“
+* **§ 18 EKHG:** „Der Ersatzberechtigte verliert die in diesem Bundesgesetz festgesetzten
+  Ersatzansprüche, wenn er nicht innerhalb dreier Monate, nachdem er von dem Schaden und von der
+  Person des Ersatzpflichtigen Kenntnis erlangt hat, diesem den Unfall anzeigt. Der Verlust tritt
+  nicht ein, wenn die Anzeige infolge eines vom Ersatzberechtigten nicht zu vertretenden Umstands
+  unterblieben ist oder der Ersatzpflichtige innerhalb der bezeichneten Frist auf andere Weise von dem
+  Schaden Kenntnis erhalten hat.“
+* **§ 17 Abs 1 EKHG:** „Die in diesem Bundesgesetz festgesetzten Ersatzansprüche verjähren in drei Jahren von dem Zeitpunkt an, in dem der
+  Ersatzberechtigte von dem Schaden und von der Person des Ersatzpflichtigen Kenntnis erlangt, ohne Rücksicht auf diese Kenntnis in 30 Jahren
+  vom Unfall an.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. (Die Beträge stehen im
 RIS mit Leerzeichen als Tausendertrennung; sie werden hier nicht hochgerechnet.)
@@ -225,9 +247,10 @@ Beträge, nichts zum Mitverschulden), Materialien 1959 nicht gefunden. (4) Die V
   (Ausgleich unter mehreren Beteiligten), § 6 (Schwarzfahrt), § 5 Abs 2 (mehrere Halter zur
   ungeteilten Hand), § 8 (mehrere Beteiligte: der Geschädigte kann sich an jeden halten, Haftung zur
   ungeteilten Hand bis zu den Höchstbeträgen; der Regress unter ihnen steht in § 11).
-* § 3 (beförderte Personen): Das Gesetz gilt nicht für Personen, die ohne den Willen des Halters befördert
-  wurden oder beim Betrieb tätig waren (`NOR40055771`). Das Modell nimmt an, dass Insassen mit Willen des
-  Halters mitfahren und nicht beim Betrieb tätig sind (so in `Faelle/HundUndFahrrad.lean`, Mia).
+* § 3 (beförderte Personen): `insasseAusgenommen` bildet den Ausschluss für das Kraftfahrzeug ab (Z 2 und 3, nur
+  Tötung oder Verletzung Beförderter gegenüber dem befördernden Fahrzeug); § 3 Z 1 (Eisenbahn, ohne Entgelt) nicht.
+  `pruefe` selbst fragt nicht danach; es nimmt an, dass Insassen mit Willen des Halters mitfahren und nicht beim
+  Betrieb tätig sind (so in `Faelle/HundUndFahrrad.lean`, Mia).
 * Beim Ausweichen vor einem Tier: andere Ansprüche des Eigentümers des Tieres (etwa für die eigene
   Verletzung) und Ansprüche eines Tierhalters, der nicht Eigentümer ist. 2 Ob 252/03b nennt nur den
   „Eigentümer des verletzten oder getöteten Tieres“; `Geschaedigter` hat dafür keinen Konstruktor.
@@ -241,7 +264,7 @@ Beträge, nichts zum Mitverschulden), Materialien 1959 nicht gefunden. (4) Die V
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 2, 5, 7, 9, 15, 16 EKHG, OGH RS0058461, RS0058467, RS0058840, RS0153202, 2 Ob 224/65, 2 Ob 25/78, 2 Ob 252/03b, ErläutRV 470 BlgNR VIII. GP | `fehler_verhindert_ausschluss`, `tier_allein_genuegt_nicht`, `verreissen_haftet_trotz_sorgfalt`, `befreit_ohne_gegenausnahme`, `anderer_verlauf_offen`, `tiereigentuemer_wortlaut_anders`, `kapital_nie_ueber_hoechstbetrag`, `rentengrenze_sinkt_mit_kapital`, `verringerung_summe_hoechstens_hoechstbetrag`
+-- Modultabelle: §§ 1, 2, 3, 5, 6, 7, 9, 15, 16, 17, 18 EKHG, OGH RS0058461, RS0058467, RS0058840, RS0153202, 2 Ob 224/65, 2 Ob 25/78, 2 Ob 252/03b, ErläutRV 470 BlgNR VIII. GP | `fehler_verhindert_ausschluss`, `tier_allein_genuegt_nicht`, `verreissen_haftet_trotz_sorgfalt`, `befreit_ohne_gegenausnahme`, `anderer_verlauf_offen`, `tiereigentuemer_wortlaut_anders`, `kapital_nie_ueber_hoechstbetrag`, `rentengrenze_sinkt_mit_kapital`, `verringerung_summe_hoechstens_hoechstbetrag`, `anzeige_wahrt`, `ueberlassen_halter_bleibt`
 
 namespace AustrianLawLean.EKHG.Haftung
 
@@ -646,5 +669,71 @@ example :
     ersatz (kapitalBegrenzt 500000000) (some (1, 4)) = 159750000 ∧
     kapitalBegrenzt (ersatz 100000000 (some (1, 4))) = ersatz (kapitalBegrenzt 100000000) (some (1, 4)) := by
   decide
+
+/-! ## Beförderte, Benützer ohne Willen des Halters, Unfallanzeige (§§ 3, 6, 18) -/
+
+/-- § 3 Eingangssatz mit Z 2 und 3 (Kraftfahrzeug): Der Ausschluss gilt nur für Tötung oder Verletzung eines
+    **beförderten** Menschen und nur gegenüber dem befördernden Fahrzeug, wenn er ohne den Willen des Halters
+    befördert wurde oder beim Betrieb tätig war. Für Sachschäden, für nicht Beförderte (auch wer beim Betrieb
+    außen hilft) und gegenüber anderen Fahrzeugen gilt er nicht. § 3 Z 1 (Eisenbahn) ist nicht abgebildet. -/
+def insasseAusgenommen (schaden : Schadensart) (befoerdert ohneWillenDesHalters taetigBeimBetrieb : Bool) : Bool :=
+  schaden != .sache && befoerdert && (ohneWillenDesHalters || taetigBeimBetrieb)
+
+/-- Befund (§ 3): Wer nicht befördert wurde (etwa eine Motorradfahrerin gegenüber dem anderen Auto), ist nie ausgenommen,
+    und ein Sachschaden ist nie ausgenommen. -/
+theorem ohne_befoerderung_oder_sache_nie_ausgenommen (s : Schadensart) (w t b : Bool) :
+    insasseAusgenommen s false w t = false ∧ insasseAusgenommen .sache b w t = false := by
+  cases s <;> cases w <;> cases t <;> cases b <;> decide
+
+/-- Wer nach § 6 haftet, wenn ein Kraftfahrzeug benützt wurde. -/
+structure Benuetzerhaftung where
+  benuetzerAnStelleDesHalters : Bool
+  halter : Bool
+  deriving DecidableEq, Repr
+
+/-- § 6: Wer das Fahrzeug ohne den Willen des Halters benützt (und nicht dafür angestellt ist und
+    nicht vom Halter überlassen bekommen hat), haftet an seiner Stelle; der Halter bleibt daneben
+    haftbar, wenn die Benützung durch Verschulden (seines oder seiner Leute) ermöglicht wurde. -/
+def benuetzer (ohneWillen angestelltOderUeberlassen ermoeglichtDurchVerschulden : Bool) :
+    Benuetzerhaftung :=
+  if ohneWillen && !angestelltOderUeberlassen then ⟨true, ermoeglichtDurchVerschulden⟩ else ⟨false, true⟩
+
+/-- § 18: Gehen die Ansprüche nach dem EKHG verloren? Ohne Anzeige binnen dreier Monate ab Kenntnis
+    von Schaden und Ersatzpflichtigem ja, außer der Ersatzberechtigte hat das Unterbleiben nicht zu
+    vertreten oder der Ersatzpflichtige hat innerhalb der Frist anders vom Schaden erfahren. Beides
+    sind Tatsachen- oder Wertungsfragen (`Wertung`). -/
+def anzeigeVerlust (rechtzeitigAngezeigt : Bool) (nichtZuVertreten andereKenntnis : Grundlagen.Wertung.Wertung) :
+    Grundlagen.Wertung.Wertung :=
+  if rechtzeitigAngezeigt then .nein
+  else Grundlagen.Wertung.Wertung.nicht (Grundlagen.Wertung.Wertung.oder nichtZuVertreten andereKenntnis)
+
+/-- Befund (§ 18): Wer rechtzeitig anzeigt, verliert nichts, gleich wie die Ausnahmen liegen. -/
+theorem anzeige_wahrt (a b : Grundlagen.Wertung.Wertung) : anzeigeVerlust true a b = .nein := rfl
+
+/-- Befund (§ 6): Wer das Fahrzeug überlassen bekommen hat, haftet nicht an Stelle des Halters. -/
+theorem ueberlassen_halter_bleibt (w v : Bool) : benuetzer w true v = ⟨false, true⟩ := by
+  cases w <;> cases v <;> rfl
+
+/-- Beispiele zu §§ 3, 6 und 18: Der Mitfahrer mit Willen des Halters ist erfasst; das gestohlene
+    Fahrzeug haftet der Dieb, der Halter nur bei ermöglichendem Verschulden; ohne Anzeige und ohne
+    Ausnahme sind die Ansprüche verloren. -/
+example :
+    insasseAusgenommen .verletzung true false false = false ∧ insasseAusgenommen .verletzung true true false = true ∧
+    insasseAusgenommen .verletzung false false true = false ∧
+    benuetzer true false false = ⟨true, false⟩ ∧ benuetzer true false true = ⟨true, true⟩ ∧
+    anzeigeVerlust false .nein .nein = .ja ∧ anzeigeVerlust false .ja .nein = .nein ∧
+    anzeigeVerlust false .nein .offen = .offen := by
+  decide
+
+/-! ## Verjährung (§ 17) -/
+
+/-- § 17 Abs 1: drei Jahre ab Kenntnis von Schaden und Ersatzpflichtigem. -/
+def verjaehrungJahre : Nat := 3
+
+/-- § 17 Abs 1: ohne Rücksicht auf die Kenntnis 30 Jahre ab dem Unfall. -/
+def hoechstfristJahre : Nat := 30
+
+/-- Beispiel zu § 17: die Fristen im Wortlaut. -/
+example : verjaehrungJahre = 3 ∧ hoechstfristJahre = 30 := by decide
 
 end AustrianLawLean.EKHG.Haftung

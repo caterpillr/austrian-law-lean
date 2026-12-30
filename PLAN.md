@@ -511,12 +511,14 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
     offen, der Baum zeigt Wege und Zuständigkeit.
 
   **I. Schaden und Haftung**
-  - [ ] Jemand hat mir Schaden zugefügt: Wer haftet? Weichen: Verschulden, Tier, Gebäude, Weg, Kraftfahrzeug, Produkt, Amt.
+  - [x] Jemand hat mir Schaden zugefügt: Wer haftet? Weichen: Verschulden, Tier, Gebäude, Weg, Kraftfahrzeug, Produkt, Amt.
     §§ 1295, 1319, 1319a, 1320 ABGB, EKHG, PHG, AHG (`ABGB.HaftungDritte`, `EKHG.Haftung`, `PHG.Haftung`, `AHG.Haftung`).
     Mehrere Bäume (Hund, Weg, Autounfall).
-  - [ ] Bis wann muss ich klagen? §§ 1486, 1489 ABGB (`ABGB.VerjaehrungSchadenersatz`, `VerjaehrungHemmung`). Module vorhanden.
-  - [ ] Unfall: Kann ich direkt die Haftpflichtversicherung des anderen belangen, und wann zahlt meine nicht? §§ 24 ff KHVG, § 11
+  - [x] Bis wann muss ich klagen? §§ 1486, 1489 ABGB (`ABGB.VerjaehrungSchadenersatz`, `VerjaehrungHemmung`). Module vorhanden.
+  - [x] Unfall: Kann ich direkt die Haftpflichtversicherung des anderen belangen, und wann zahlt meine nicht? §§ 24 ff KHVG, § 11
     VersVG (`KHVG.Direktanspruch`, `KHVG.Obliegenheit`, `VersVG.Faelligkeit`). Module vorhanden.
+
+  Stand 30. Dezember 2026: Thema I gebaut, `reviews/2026-12-30-baum-i.md`.
 
   **J. Bauen und Nachbarn**
   - [ ] Braucht mein Gartenhaus, Pool, Carport, Zaun oder meine Solaranlage eine Bewilligung? Weichen: Bundesland, Größe, Widmung.
