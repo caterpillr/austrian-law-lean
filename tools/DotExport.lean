@@ -11,6 +11,10 @@ import AustrianLawLean.ZPO.DiagrammWiedereinsetzung
 import AustrianLawLean.SPG.DiagrammAusweis
 import AustrianLawLean.VGG.DiagrammMangel
 import AustrianLawLean.ASVG.DiagrammArbeitsunfall
+import AustrianLawLean.ABGB.DiagrammKlagefrist
+import AustrianLawLean.KHVG.DiagrammUnfall
+import AustrianLawLean.ABGB.DiagrammSchaden
+import AustrianLawLean.ABGB.DiagrammSchadenSonder
 import AustrianLawLean.ASVG.DiagrammKrankengeld
 import AustrianLawLean.ASVG.DiagrammHinterbliebene
 import AustrianLawLean.ASVG.DiagrammAnmeldung
@@ -253,6 +257,28 @@ def beispiele : List (String × Diagramm) :=
     ("sv-job-weiter", ASVG.DiagrammJobEnde.weiterDiagramm),
     ("sv-job-schutz", ASVG.DiagrammJobEnde.schutzDiagramm),
     ("sv-job-danach", ASVG.DiagrammJobEnde.danachDiagramm),
+    ("schaden-wer", ABGB.DiagrammSchaden.startDiagramm),
+    ("schaden-verschulden", ABGB.DiagrammSchaden.verschuldenDiagramm),
+    ("schaden-helfer", ABGB.DiagrammSchaden.helferDiagramm),
+    ("schaden-kinder", ABGB.DiagrammSchaden.kinderDiagramm),
+    ("schaden-tier", ABGB.DiagrammSchaden.tierDiagramm),
+    ("schaden-baum", ABGB.DiagrammSchaden.baumDiagramm),
+    ("schaden-wohnung", ABGB.DiagrammSchaden.wohnungDiagramm),
+    ("schaden-gebaeude", ABGB.DiagrammSchaden.gebaeudeDiagramm),
+    ("schaden-schnee", ABGB.DiagrammSchaden.schneeDiagramm),
+    ("schaden-weg", ABGB.DiagrammSchaden.wegDiagramm),
+    ("schaden-kfz", ABGB.DiagrammSchadenSonder.kfzDiagramm),
+    ("schaden-anzeige", ABGB.DiagrammSchadenSonder.anzeigeDiagramm),
+    ("schaden-produkt", ABGB.DiagrammSchadenSonder.produktDiagramm),
+    ("schaden-amt", ABGB.DiagrammSchadenSonder.amtDiagramm),
+    ("schaden-haft", ABGB.DiagrammSchadenSonder.haftDiagramm),
+    ("schaden-unfall-direkt", KHVG.DiagrammUnfall.direktDiagramm),
+    ("schaden-unfall-fachverband", KHVG.DiagrammUnfall.fachverbandDiagramm),
+    ("schaden-unfall-regress", KHVG.DiagrammUnfall.regressDiagramm),
+    ("schaden-unfall-zahlung", KHVG.DiagrammUnfall.zahlungDiagramm),
+    ("schaden-frist-welche", ABGB.DiagrammKlagefrist.welcheDiagramm),
+    ("schaden-frist-drei", ABGB.DiagrammKlagefrist.dreiDiagramm),
+    ("schaden-frist-hemmung", ABGB.DiagrammKlagefrist.hemmungDiagramm),
     ("sv-gering-versichert", ASVG.DiagrammGeringfuegig.versichertDiagramm),
     ("sv-gering-selbst", ASVG.DiagrammGeringfuegig.selbstDiagramm),
     ("sv-gering-beitrag", ASVG.DiagrammGeringfuegig.beitragDiagramm),

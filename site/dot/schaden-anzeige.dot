@@ -1,0 +1,21 @@
+digraph "Unfallanzeige: 3 Monate für Ansprüche ohne Verschulden.\nUnsicher bei einer Frage? Sofort anzeigen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Unfallanzeige: 3 Monate für Ansprüche ohne Verschulden.\nUnsicher bei einer Frage? Sofort anzeigen."; labelloc=t; fontname="Helvetica";
+  "angezeigt" [label="Haben Sie dem, der\nhaftet (Halter,\nunbefugter Benützer,\nBahnunternehmen), den\nUnfall binnen 3\nMonaten angezeigt,\nseit Sie Schaden und\nihn kannten?", URL="docs/AustrianLawLean/EKHG/Haftung.html#AustrianLawLean.EKHG.Haftung.anzeigeVerlust", tooltip="Haben Sie dem, der haftet (Halter, unbefugter Benützer, Bahnunternehmen), den Unfall binnen 3 Monaten angezeigt, seit Sie Schaden und ihn kannten?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12026269/NOR12026269.html", fillcolor="#dbe9f7"];
+  "abgelaufen" [label="Sind diese 3 Monate\nschon vorbei?", URL="docs/AustrianLawLean/EKHG/Haftung.html#AustrianLawLean.EKHG.Haftung.anzeigeVerlust", tooltip="Sind diese 3 Monate schon vorbei?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12026269/NOR12026269.html", fillcolor="#f2f2f2"];
+  "ausnahme" [label="Hat er innerhalb der\nFrist anders vom\nSchaden erfahren, oder\nkonnten Sie nichts\ndafür, dass nicht\nangezeigt wurde?", URL="docs/AustrianLawLean/EKHG/Haftung.html#AustrianLawLean.EKHG.Haftung.anzeigeVerlust", tooltip="Hat er innerhalb der Frist anders vom Schaden erfahren, oder konnten Sie nichts dafür, dass nicht angezeigt wurde?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12026269/NOR12026269.html", fillcolor="#f2f2f2"];
+  "a-ok" [label="Frist gewahrt. Beweis\nder Anzeige behalten.\nDie Verjährung läuft\nweiter.", URL="docs/AustrianLawLean/EKHG/Haftung.html#AustrianLawLean.EKHG.Haftung.anzeigeVerlust", tooltip="Frist gewahrt. Beweis der Anzeige behalten. Die Verjährung läuft weiter.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12026269/NOR12026269.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-ausnahme" [label="Die Ansprüche sind\nnicht verloren. Zeigen\nSie jetzt an und\nsichern Sie, woher er\nes wusste (oder warum\nes nicht früher ging).", URL="docs/AustrianLawLean/EKHG/Haftung.html#AustrianLawLean.EKHG.Haftung.anzeigeVerlust", tooltip="Die Ansprüche sind nicht verloren. Zeigen Sie jetzt an und sichern Sie, woher er es wusste (oder warum es nicht früher ging).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12026269/NOR12026269.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-weg" [label="Die Ansprüche nach dem\nEKHG sind verloren.\nVerschulden, Vertrag\nund die Versicherung\ndafür bleiben. Lassen\nSie das prüfen.", URL="docs/AustrianLawLean/EKHG/Haftung.html#AustrianLawLean.EKHG.Haftung.anzeigeVerlust", tooltip="Die Ansprüche nach dem EKHG sind verloren. Verschulden, Vertrag und die Versicherung dafür bleiben. Lassen Sie das prüfen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12026269/NOR12026269.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-offen" [label="Offen: Zeigen Sie\nsofort an und geben\nSie nichts auf.\nBeraten Sie sich.", URL="docs/AustrianLawLean/EKHG/Haftung.html#AustrianLawLean.EKHG.Haftung.anzeigeVerlust", tooltip="Offen: Zeigen Sie sofort an und geben Sie nichts auf. Beraten Sie sich.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12026269/NOR12026269.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-jetzt" [label="Zeigen Sie jetzt an,\nam besten schriftlich\nund eingeschrieben,\nallen, die haften\nkönnen, und auch der\nHaftpflichtversicherung.", URL="docs/AustrianLawLean/EKHG/Haftung.html#AustrianLawLean.EKHG.Haftung.anzeigeVerlust", tooltip="Zeigen Sie jetzt an, am besten schriftlich und eingeschrieben, allen, die haften können, und auch der Haftpflichtversicherung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12026269/NOR12026269.html", fillcolor="#d0d0d0", peripheries=2];
+  "angezeigt" -> "a-ok" [label="ja"];
+  "angezeigt" -> "abgelaufen" [label="nein"];
+  "abgelaufen" -> "ausnahme" [label="ja"];
+  "ausnahme" -> "a-ausnahme" [label="ja"];
+  "ausnahme" -> "a-weg" [label="nein"];
+  "ausnahme" -> "a-offen" [label="unklar"];
+  "abgelaufen" -> "a-jetzt" [label="nein"];
+}

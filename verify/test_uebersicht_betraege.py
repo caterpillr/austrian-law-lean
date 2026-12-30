@@ -36,6 +36,7 @@ TABELLEN = [
     ["tarifgrenze1", "tarifgrenze2", "tarifgrenze3", "tarifgrenze4", "tarifgrenze5", "verkehrsabsetzbetrag", "pensionistenabsetzbetrag",
      "alleinverdiener",
      "pendlereuro", "familienbonus", "kinderzuschlag"],
+    [],  # Selbständige und kleine Betriebe: nur Beitragszeilen (verify/beitraege/betraege/UGB.json)
     ["existenzminimumMitSonderzahlung", "existenzminimumOhneSonderzahlung", "unterhaltsZuschlag", "hoechstberechnungsgrundlage"],
     ["vignettePkwJahr", "vignetteMotorradJahr", "vignettePkwZehnTage", "vignettePkwEinTag", "zulassungKostenersatz", "importEintragung", "auslaufmodellAusnahme", "reisepass", "personalausweis",
      "orfBeitrag", "telefonzuschuss", "fuehrerscheinGutachten", "verkehrspsychologie", "fuehrerscheinPruefung", "fuehrerscheinVerlaengerung", "verkehrscoaching"],
@@ -52,7 +53,7 @@ SOLL_ZEILEN: list[str] = [
     "d0563c9adf", "9cded0eae3", "194ef71b08", "3be162cc9c", "3f9c3e253a", "d2b0749754", "a76a53210f", "eb09d4f20f", "4d103fb2c3", "af2093303b",
     "0e88b805e2", "a9c62428af", "44224c8151", "0ebba49d96", "4c033f1489",
 ]
-SOLL_REST = "c43550a417"
+SOLL_REST = "725d2ae5ed"
 
 fehler: list[str] = []
 
