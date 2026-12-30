@@ -1,0 +1,86 @@
+{
+  "gesetzesnummer": "10011033",
+  "indizes": [
+    "80/04 Wettbewerbsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "SaatG",
+      "gesetzesnummer": "10011033",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR12140879",
+      "hash": "sha256:a0814cd8b27bd9ccc61e7281602c18d2c850e9b98e9ffeefba169c5b6b85b77e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SaatG/Sortenzulassung.lean"
+      ]
+    },
+    {
+      "kurz": "SaatG",
+      "gesetzesnummer": "10011033",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40033481",
+      "hash": "sha256:68fc3e9d3d843ec56d285cd5ac53a0d2f61ca0048a01e8e1bbf58384392a9be1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SaatG/Sortenzulassung.lean"
+      ]
+    },
+    {
+      "kurz": "SaatG",
+      "gesetzesnummer": "10011033",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40033476",
+      "hash": "sha256:bdd0a405af639a1968d0bf04c49d940092c40b5f1e3fd3c7312c331650a96ea0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SaatG/Sortenzulassung.lean"
+      ]
+    },
+    {
+      "kurz": "SaatG",
+      "gesetzesnummer": "10011033",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "NOR40054026",
+      "hash": "sha256:6e2f26ab66cab09fd6a12748412aab128f9883d9e209952f158fcc532dde8d62",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SaatG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "SaatG",
+      "gesetzesnummer": "10011033",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40053976",
+      "hash": "sha256:cdcee5f94f1e4bcea2610955e24e3b3c6a85e9283bc76458e4768fff1444cb16",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SaatG/Inverkehrbringen.lean"
+      ]
+    },
+    {
+      "kurz": "SaatG",
+      "gesetzesnummer": "10011033",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "NOR12140892",
+      "hash": "sha256:a4eb488704d7862656e68df043dd3be4791630247f7bc2a927a73cf8f58f877e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SaatG/Strafen.lean"
+      ]
+    }
+  ]
+}
