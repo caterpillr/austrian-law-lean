@@ -1,0 +1,235 @@
+import AustrianLawLean.VbgVolksabstG.Gemeinde
+
+/-!
+# Vorarlberger Landes-Volksabstimmungsgesetz: Volksbefragung im Land und in der Gemeinde, Anhörung und Kostenpauschale
+
+Keine Rechtsauskunft. Siehe README.
+
+Quelle: RIS, Landes-Volksabstimmungsgesetz Vorarlberg (Gesetzesnummer 20000076), Gesamtfassung in Kraft am 29. Dezember 2026, abgerufen am
+29. Dezember 2026, CC BY 4.0. Fassung je Bestimmung: § 72 `LVB40001096`, § 73 `LVB40042153`, § 74 `LVB40001098`, § 75 `LVB40035782`,
+§ 76 `LVB40035783`, § 85 `LVB40042403`, § 86 `LVB40042155`, § 89 `LVB40044189`, § 90 `LVB40042157`, § 93 `LVB40044190`.
+
+Wortlaut (Auszug):
+
+* § 72 Abs 1: „Gleichzeitig mit der Überreichung des Antrages nach § 71 ist ein Betrag von 720 Euro zu hinterlegen“.
+* § 73 Abs 2: „… eine Frist von zehn Wochen festzusetzen …“; „Die Frist ist so festzusetzen, dass sie spätestens vier Wochen nach der Entscheidung
+  beginnt.“
+* § 74 Abs 1: „Der Antrag auf Durchführung einer Volksbefragung muss von wenigstens 5000 Antragsberechtigten (§ 2 Abs. 2) unterstützt werden.“
+* § 76 Abs 4: „Wenn innerhalb eines Zeitraumes von sechs Monaten von mindestens zehn Gemeinden inhaltlich gleiche Anträge eingebracht und für
+  zulässig erklärt wurden, …“
+* § 85 Abs 1: „Für die Hinterlegung einer Kaution, für die Entscheidung über die Zulässigkeit des Antrages und für die Unterstützungserklärungen
+  gelten die §§ 59 bis 61 sinngemäß.“
+* § 86 Abs 1: „… c) die Gemeindevertretung es abgelehnt hat, einem Volksbegehren, das von wenigstens 25 % der Stimmberechtigten der Gemeinde
+  gestellt wurde, Rechnung zu tragen (§ 21 Abs. 4 des Gemeindegesetzes) oder d) die Gemeindevertretung die Durchführung einer Volksabstimmung gemäß
+  § 62 Abs. 5 abgelehnt hat.“
+* § 89 Abs 5: „… spätestens innerhalb von drei Monaten nach seiner Veröffentlichung unter einem eigenen Tagesordnungspunkt behandelt wird.“
+* § 90 Abs 2: „Wenn die Anzahl der anzuhörenden Bürger weniger als 20 beträgt, kann die Landesregierung von der Durchführung eines Verfahrens im
+  Sinne des Abs. 1 absehen“.
+* § 93 Abs 2: „… eine Pauschalentschädigung in der Höhe von 0,40 Euro und bei den Volksabstimmungen und Volksbefragungen nach dem IV., VI. und VIII.
+  Hauptstück eine Pauschalentschädigung in der Höhe von 0,86 Euro für jeden Stimmberechtigten, der im abgeschlossenen Wählerverzeichnis eingetragen
+  ist, zu leisten.“
+
+## Geltungsbeginn
+
+§ 85 gilt seit 1. Jänner 2022 (§ 98 Abs 1), §§ 73, 86 und 90 in der heutigen Fassung seit 1. Juli 2022, § 74 seit 14. Mai 2014, §§ 75 und 76 seit
+1. Jänner 2019, § 72 seit 1. Jänner 2002, §§ 89 und 93 seit 1. Jänner 2025. Die `…Ab`-Funktionen antworten erst ab dem späteren der hier
+genannten Fassungsdaten (`fassungGemeinde`, 1. Juli 2022, für die Befragung; 1. Jänner 2025 für § 93) und davor mit `none`. Verfahren im Frühjahr
+2020 fallen nicht unter diese Fassungen.
+
+## Lesarten
+
+* **Fristen:** wie in `Gemeinde` (Ende an einem Sonntag oder dienstfreien Tag: `offen` bis zum nächsten Werktag; Beginntag zählt bei Wochenfristen
+  mit).
+* **Sechs Monate (§ 76 Abs 4):** Die ersten und zehnten Anträge liegen sicher im Zeitraum, wenn der zehnte vor dem Tag sechs Monate nach dem ersten
+  eingebracht wird; an diesem Tag selbst ist `offen`, danach `nein`. Ob die zehn Anträge zur gleichen Zeit für zulässig erklärt sein müssen, sagt der
+  Text nicht.
+* **Pauschale (§ 93 Abs 3):** Der Betrag folgt dem Verbraucherpreisindex erst, wenn die Änderung zehn Prozent übersteigt. Ob und wann das seit 2025
+  geschehen ist, ist nicht gelesen; die Nennbeträge gelten nur, solange `angepasst` `.nein` ist. Die neuen Beträge sind auf ganze Cent zu runden,
+  eine Rundungsrichtung nennt der Text nicht (nicht modelliert).
+
+## Rechtsprechung
+
+Abfragen (29. Dezember 2026): Norm ‚VAbstG Vlbg 1987‘ bei Vwgh 0, Lvwg 2 (zu § 60 Abs 1, siehe `Gemeinde`), Vfgh 0, Justiz 0 Treffer. Zu den hier
+modellierten Bestimmungen keine Entscheidung gefunden.
+
+## Befunde
+
+* **Zwei Unterstützungsschwellen:** Im Land genügen zur Volksbefragung 5 000 Antragsberechtigte (§ 74 Abs 1), zur Volksabstimmung 10 000
+  (§ 34 Abs 1); in der Gemeinde ist es dieselbe Staffel wie bei der Volksabstimmung (§ 85 Abs 1 mit § 61 Abs 1).
+* **Volksbefragung als Folge (§ 86 Abs 1 lit d):** Eine abgelehnte Volksabstimmung nach § 62 Abs 5 wird zur Volksbefragung
+  (`vbgBefr_nach_ablehnung`).
+
+## Nicht modelliert
+
+* §§ 70, 71, 77 bis 84, 87, 88: Frage und Antragsform, Weiterleitung, Anordnung im Land, Abstimmungsverfahren (§ 87 Abs 3: Frist wie
+  `broschuereRechtzeitig`), Stimmzettel.
+* § 72 Abs 3, § 73 Abs 1 Satz 2 bis 4 und Abs 3, § 74 Abs 2 (Bestätigung), § 75 Abs 2 und 3 (Nachreichung wie `nachreichungRechtzeitig`), § 76
+  Abs 1, 2 und 3 Satz 2, § 86 Abs 2 und 3 (§ 64 Abs 3 bis 6), § 89 Abs 1 bis 4, § 90 Abs 1, § 93 Abs 1, Abs 3 Rundung.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 72 bis 76, 85, 86, 89, 90, 93 Vbg LVolksabstG (Volksbefragung, Anhörung, Kostenpauschale) | `vbgBefr_nach_ablehnung`, `vbgBefr_zehn_gemeinden_grenze`, `vbgBefr_index_grenze`
+
+namespace AustrianLawLean.VbgVolksabstG
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+
+/-! ## Volksbefragung im Land -/
+
+/-- § 72 Abs 2: Rückerstattung der Kaution (720 Euro) der Volksbefragung im Land: ganz, wenn die Volksbefragung durchzuführen ist (`durchzufuehren`,
+    § 75) oder der Antrag zurückgezogen wird, halb bei Unzulässigkeit oder wenigstens der Hälfte der erforderlichen 5 000 Erklärungen innerhalb der
+    Frist, sonst nichts. -/
+def kautionErstattungBefragung (durchzufuehren zurueckgezogen unzulaessig : Bool) (vorgelegt : Nat) : Nat :=
+  if durchzufuehren || zurueckgezogen then kaution
+  else if unzulaessig || halbeErreicht 5000 vorgelegt then kaution / 2
+  else 0
+
+/-- § 73 Abs 2 Satz 2: Die Zehn-Wochen-Frist beginnt spätestens vier Wochen (28 Tage) nach der Entscheidung und nicht vor ihr. -/
+def beginnBefragungZulaessig (entscheidung beginn : Datum) : Bool :=
+  Datum.le entscheidung beginn && Datum.le beginn (Datum.plusTage entscheidung 28)
+
+/-- § 74 Abs 1 und § 75 Abs 1: Die Volksbefragung ist durchzuführen, wenn mindestens 5 000 Erklärungen samt Bestätigung innerhalb der Frist
+    (`vorlageRechtzeitig`, Ende: 69. Tag nach dem Beginn) vorgelegt werden. -/
+def befragungDurchzufuehren (vorgelegt : Nat) (beginn vorlage : Datum) : Wertung :=
+  Wertung.und (Wertung.ofBool (decide (5000 ≤ vorgelegt))) (vorlageRechtzeitig beginn vorlage)
+
+/-- § 76 Abs 4: Haben mindestens zehn Gemeinden inhaltlich gleiche, für zulässig erklärte Anträge eingebracht, wobei `erster` und `zehnter` die
+    Einbringungstage des ersten und des zehnten sind, so ist die Volksbefragung durchzuführen. Weniger als zehn: `nein`; `zehnter` vor `erster`
+    ist eine unmögliche Eingabe (`none`). -/
+def zehnGemeinden (anzahl : Nat) (erster zehnter : Datum) : Option Wertung :=
+  if Datum.lt zehnter erster then none
+  else some <|
+    if anzahl < 10 then .nein
+    else if Datum.lt zehnter (Datum.plusMonate erster 6) then .ja
+    else if decide (zehnter = Datum.plusMonate erster 6) then .offen
+    else .nein
+
+/-- § 76 Abs 4: erster Antrag am 1. März 2027: der zehnte am 31. August `ja`, am 1. September `offen`, am 2. September `nein`; neun genügen nie. -/
+theorem vbgBefr_zehn_gemeinden_grenze :
+    zehnGemeinden 10 ⟨2027, 3, 1⟩ ⟨2027, 8, 31⟩ = some .ja ∧ zehnGemeinden 10 ⟨2027, 3, 1⟩ ⟨2027, 9, 1⟩ = some .offen ∧
+      zehnGemeinden 10 ⟨2027, 3, 1⟩ ⟨2027, 9, 2⟩ = some .nein ∧ zehnGemeinden 9 ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = some .nein ∧
+      zehnGemeinden 10 ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = none := by decide +kernel
+
+/-- § 74 Abs 1, § 75 Abs 1: Beginn am 1. März 2027: 5 000 Erklärungen bis 9. Mai genügen, 4 999 nicht; verspätete Vorlage am 1. Juni führt nicht
+    zur Durchführung. -/
+theorem vbgBefr_durchfuehrung_grenze :
+    befragungDurchzufuehren 5000 ⟨2027, 3, 1⟩ ⟨2027, 5, 9⟩ = .ja ∧ befragungDurchzufuehren 4999 ⟨2027, 3, 1⟩ ⟨2027, 5, 9⟩ = .nein ∧
+      befragungDurchzufuehren 5000 ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ = .nein := by decide +kernel
+
+/-- § 73 Abs 2: Entscheidung am 1. März 2027: Beginn spätestens am 29. März. -/
+theorem vbgBefr_beginn_grenze :
+    beginnBefragungZulaessig ⟨2027, 3, 1⟩ ⟨2027, 3, 29⟩ = true ∧ beginnBefragungZulaessig ⟨2027, 3, 1⟩ ⟨2027, 3, 30⟩ = false := by decide +kernel
+
+/-- § 72 Abs 2: halbe Kaution ab 2 500 Erklärungen, bei 2 499 nichts. -/
+theorem vbgBefr_kaution_grenze :
+    kautionErstattungBefragung true false false 0 = 720 ∧ kautionErstattungBefragung false false false 2500 = 360 ∧
+      kautionErstattungBefragung false false false 2499 = 0 ∧ kautionErstattungBefragung false false true 0 = 360 := by decide
+
+/-! ## Volksbefragung in der Gemeinde -/
+
+/-- § 85 Abs 1 mit § 59 Abs 2: Kaution der Volksbefragung in der Gemeinde (360 Euro), sinngemäß wie bei der Volksabstimmung. -/
+def kautionErstattungBefragungGemeinde (stimmberechtigte vorgelegt : Nat) (zurueckgezogen unzulaessig : Bool) : Nat :=
+  kautionErstattungAbstimmungGemeinde stimmberechtigte vorgelegt zurueckgezogen unzulaessig false
+
+/-- § 85 Abs 2: Die Volksbefragung ist durchzuführen, wenn die Staffel des § 61 Abs 1 (sinngemäß) innerhalb der Frist erreicht ist. -/
+def befragungGemeindeDurchzufuehren (stimmberechtigte vorgelegt : Nat) (beginn vorlage : Datum) : Wertung :=
+  durchfuehrungFestzustellen stimmberechtigte vorgelegt beginn vorlage
+
+/-- § 86 Abs 1: Gründe, aus denen der Bürgermeister eine Volksbefragung anzuordnen hat. -/
+structure BefragungsGrund where
+  /-- lit a: Die Gemeindewahlbehörde hat entschieden, dass eine Befragung durchzuführen ist. -/
+  gemeindewahlbehoerde : Bool
+  /-- lit b: Die Gemeindevertretung hat sie beschlossen. -/
+  vertretungBeschlossen : Bool
+  /-- lit c: Die Gemeindevertretung hat abgelehnt, einem Volksbegehren Rechnung zu tragen. -/
+  begehrenAbgelehnt : Bool
+  /-- lit c: Stimmberechtigte der Gemeinde. -/
+  stimmberechtigte : Nat
+  /-- lit c: gültige Eintragungen für das Volksbegehren. -/
+  eintragungen : Nat
+  /-- lit d: Die Gemeindevertretung hat die Volksabstimmung nach § 62 Abs 5 abgelehnt. -/
+  abstimmungAbgelehnt : Bool
+
+/-- § 86 Abs 1: Die Volksbefragung ist anzuordnen, wenn einer der vier Gründe vorliegt. -/
+def befragungAnzuordnen (g : BefragungsGrund) : Bool :=
+  g.gemeindewahlbehoerde || g.vertretungBeschlossen ||
+    (g.begehrenAbgelehnt && viertelErreicht g.stimmberechtigte g.eintragungen) || g.abstimmungAbgelehnt
+
+/-- Ohne einen der vier Gründe und nur mit einem Volksbegehren unter 25 % (auch wenn abgelehnt) ist nichts anzuordnen. -/
+def beispielUnterViertel : BefragungsGrund := ⟨false, false, true, 1000, 249, false⟩
+
+/-- § 86 Abs 1 lit c: Die Grenze der 25 %. -/
+theorem vbgBefr_viertel_grenze :
+    befragungAnzuordnen beispielUnterViertel = false ∧ befragungAnzuordnen { beispielUnterViertel with eintragungen := 250 } = true := by decide
+
+/-- § 62 Abs 5 und § 86 Abs 1 lit d: Lehnt die Gemeindevertretung die Volksabstimmung ab, so ist unabhängig von den übrigen Gründen die
+    Volksbefragung anzuordnen. -/
+theorem vbgBefr_nach_ablehnung (g : BefragungsGrund) (v : Bool) (h : g.abstimmungAbgelehnt = (gvFolge v .ablehnen == .volksbefragungStattdessen)) :
+    befragungAnzuordnen g = true := by
+  have : g.abstimmungAbgelehnt = true := by rw [h]; rfl
+  simp [befragungAnzuordnen, this]
+
+example : befragungAnzuordnen ⟨false, false, false, 1000, 0, true⟩ = true := vbgBefr_nach_ablehnung _ false rfl
+
+/-! ## Anhörung und Kostenpauschale -/
+
+/-- § 90 Abs 2: Die Landesregierung darf vom Anhörungsverfahren absehen, wenn weniger als 20 Bürger anzuhören sind („kann“: eine Befugnis, keine
+    Pflicht). Das Abstimmungsgeheimnis ist auch dann zu wahren. -/
+def absehenVomVerfahrenZulaessig (anzuhoerende : Nat) : Bool := decide (anzuhoerende < 20)
+
+/-- Die Grenze liegt bei 19 und 20. -/
+theorem vbgBefr_anhoerung_grenze : absehenVomVerfahrenZulaessig 19 = true ∧ absehenVomVerfahrenZulaessig 20 = false := by decide
+
+/-- Die Verfahrensarten, an die § 93 die Kosten knüpft. -/
+inductive Verfahren where
+  /-- II. Hauptstück. -/
+  | volksbegehrenLand
+  /-- IV., VI. und VIII. Hauptstück. -/
+  | abstimmungOderBefragungLand
+  /-- III., V. und VII. Hauptstück. -/
+  | gemeindeebene
+  deriving DecidableEq, Repr
+
+/-- § 93 Abs 1 und 2: Pauschalentschädigung des Landes an die Gemeinde in Cent je Stimmberechtigtem im abgeschlossenen Wählerverzeichnis. Auf der
+    Gemeindeebene trägt die Gemeinde ihre Kosten selbst (`some 0`). Wurde der Betrag nach Abs 3 angepasst oder ist das offen, gibt es `none`. -/
+def pauschaleCent (angepasst : Wertung) (art : Verfahren) (stimmberechtigte : Nat) : Option Nat :=
+  match art with
+  | .gemeindeebene => some 0
+  | .volksbegehrenLand => if angepasst == .nein then some (40 * stimmberechtigte) else none
+  | .abstimmungOderBefragungLand => if angepasst == .nein then some (86 * stimmberechtigte) else none
+
+/-- § 93 Abs 3: Eine Änderung der Indexzahl zählt erst, wenn sie zehn Prozent der Bemessungsgrundlage übersteigt. Indexzahlen als Zehntelpunkte. -/
+def indexAendert (grundlage aktuell : Nat) : Bool := decide (grundlage < 10 * (max grundlage aktuell - min grundlage aktuell))
+
+/-- § 93 Abs 3: genau zehn Prozent ändern nichts, mehr schon, in beide Richtungen (Grundlage 1 000 Zehntel). -/
+theorem vbgBefr_index_grenze :
+    indexAendert 1000 1100 = false ∧ indexAendert 1000 1101 = true ∧ indexAendert 1000 900 = false ∧ indexAendert 1000 899 = true := by decide
+
+/-- § 93 Abs 2: 1 000 Stimmberechtigte: 400 Euro beim Volksbegehren, 860 Euro bei Abstimmung oder Befragung, nichts auf der Gemeindeebene. -/
+theorem vbgBefr_pauschale_beispiel :
+    pauschaleCent .nein .volksbegehrenLand 1000 = some 40000 ∧ pauschaleCent .nein .abstimmungOderBefragungLand 1000 = some 86000 ∧
+      pauschaleCent .nein .gemeindeebene 1000 = some 0 ∧ pauschaleCent .offen .volksbegehrenLand 1000 = none := by decide
+
+/-! ## Fassungsgrenzen -/
+
+/-- §§ 74 und 75 ab `fassungGemeinde` (1. Juli 2022). -/
+def befragungDurchzufuehrenAb (stichtag : Datum) (vorgelegt : Nat) (beginn vorlage : Datum) : Option Wertung :=
+  mitFassung fassungGemeinde stichtag (befragungDurchzufuehren vorgelegt beginn vorlage)
+
+/-- §§ 85 und 61 ab `fassungGemeinde`. -/
+def befragungGemeindeDurchzufuehrenAb (stichtag : Datum) (stimmberechtigte vorgelegt : Nat) (beginn vorlage : Datum) : Option Wertung :=
+  mitFassung fassungGemeinde stichtag (befragungGemeindeDurchzufuehren stimmberechtigte vorgelegt beginn vorlage)
+
+/-- § 93 Abs 2 in der Fassung seit 1. Jänner 2025. -/
+def pauschaleCentAb (stichtag : Datum) (angepasst : Wertung) (art : Verfahren) (stimmberechtigte : Nat) : Option Nat :=
+  if Datum.le ⟨2025, 1, 1⟩ stichtag then pauschaleCent angepasst art stimmberechtigte else none
+
+/-- Vor den Fassungsdaten keine Antwort. -/
+theorem vbgBefr_fassung_grenze :
+    pauschaleCentAb ⟨2024, 12, 31⟩ .nein .volksbegehrenLand 1000 = none ∧ pauschaleCentAb ⟨2025, 1, 1⟩ .nein .volksbegehrenLand 1000 = some 40000 ∧
+      befragungDurchzufuehrenAb ⟨2022, 6, 30⟩ 5000 ⟨2027, 3, 1⟩ ⟨2027, 5, 9⟩ = none := by decide +kernel
+
+end AustrianLawLean.VbgVolksabstG
