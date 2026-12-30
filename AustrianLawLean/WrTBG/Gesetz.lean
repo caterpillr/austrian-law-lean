@@ -18,7 +18,7 @@ Modelliert: § 1 Abs 1 (Tageskind), § 3 Abs 1 bis 3 (Bewilligung), § 4 Abs 1 S
 § 12 Abs 2 (Höchstbetrag der Verwaltungsstrafe).
 
 Nicht modelliert: § 1a Abs 1 und 2 (Bildungsrahmen), § 1b (Gespräche), § 1c (Kinderschutzkonzept und Fortbildung), § 2
-(Ziele), § 3a (Sonderauskünfte), § 3b (Widerruf; die Fristen setzt die Behörde fest), § 4 Abs 2 (Meldepflicht bei Verdacht),
+(Ziele), § 3a (Sonderauskünfte), § 3b (Widerruf; die Fristen setzt die Behörde fest), § 4 Abs 1 Satz 2 und Abs 2 (Anzeige von Veränderungen und Insolvenzverfahren; Meldepflicht bei Verdacht),
 § 5 (Verordnung), § 6 (Antrag und Unterlagen), § 6a (Inklusion; die Fristen von 14 Tagen und drei Monaten und ihre
 Verschiebung sind nicht gerechnet), § 7 (Aufsicht), § 7a Abs 1 bis 8 (Datenverarbeitung), § 9 (Abgabenbefreiung), § 10
 (Vollziehung), § 11 (Übergang: die Bewilligungsfrist von 2002 und die Frist 31. 12. 2023 für Konzepte sind abgelaufen) und die
@@ -27,9 +27,10 @@ Anlagen 1 bis 4 (Leitfäden; ein Katalog im Sinn von AGENTS.md, Abschnitt 1).
 ## Geltungsbeginn
 
 `einordnung`, `bewilligungAm` und `anzeigepflichtAm` geben `offen` zurück, wenn der Stichtag vor dem Beginn der modellierten
-Fassung liegt. Für § 1 und § 4 führt das RIS frühere Fassungen ab 23. 10. 2010, für § 3 und § 1a ab 10. 12. 2022; ihr Wortlaut
-ist nicht verglichen. § 7a Abs 9 gilt in der Fassung ab 22. 10. 2024. Die Höchststrafe des § 8 Abs 1 beträgt seit 1. 1. 2002
-2 100 Euro (§ 12 Abs 2); vor 2002 ist sie in Schilling angegeben und hier nicht umgerechnet.
+Fassung liegt (`einordnung` vor 3. 3. 2018, `bewilligungAm` vor 10. 12. 2022, `anzeigepflichtAm` vor 3. 3. 2018). Die frühere
+Fassung von § 1 und § 4 (ab 23. 10. 2010) und die von § 1a und § 3 (vor 10. 12. 2022) sind nicht verglichen. § 7a Abs 9 gilt in der
+Fassung ab 22. 10. 2024. Die Höchststrafe des § 8 Abs 1 beträgt seit 1. 1. 2002 2 100 Euro (§ 12 Abs 2); vor 2002 ist sie in
+Schilling angegeben und hier nicht umgerechnet.
 
 ## Rechtsprechung
 
@@ -73,13 +74,16 @@ inductive Einordnung where
   deriving DecidableEq, Repr
 
 /-- Der Kern des § 1 Abs 1 (Fassung ab 3. 3. 2018): Tagesbetreuung ist die entgeltliche und regelmäßige Betreuung von
-    Minderjährigen bis zum vollendeten 16. Lebensjahr für einen Teil des Tages, soweit sie nicht von einer bis zum dritten Grad
-    verwandten Person, nicht unter das Wiener Kindergartengesetz fällt und nicht Übungskindergarten oder Pflichtschule betrifft.
-    Die Tatsachen schließen zuerst aus; danach entscheiden die Wertungen. Lesart: „regelmäßig“ und „für einen Teil des Tages“
-    sind Wertungen. -/
-def einordnungKern (geb stichtag : Grundlagen.Datum) (entgeltlich verwandt wkgg pflichtschule : Bool)
+    Minderjährigen bis zum vollendeten 16. Lebensjahr für einen Teil des Tages, soweit sie nicht von einer anderen Person als
+    den in Z 1 genannten (bis zum dritten Grad Verwandte, Verschwägerte, in eingetragener Partnerschaft lebende Person, Wahleltern
+    oder mit Pflege und Erziehung betraute Person: `ausgenommenePerson`), nicht unter das Wiener Kindergartengesetz fällt (`wkgg`)
+    und nicht Übungseinrichtung oder öffentliche Pflichtschule oder Schülerheim betrifft (`schulisch`; Z 4 nimmt die Betreuung im
+    Auftrag der Stadt Wien an öffentlichen Pflichtschulen wieder hinein: `imAuftragWien`). Die Tatsachen schließen zuerst aus;
+    danach entscheiden die Wertungen. Lesart: „regelmäßig“ und „für einen Teil des Tages“ sind Wertungen. -/
+def einordnungKern (geb stichtag : Grundlagen.Datum) (entgeltlich ausgenommenePerson wkgg schulisch imAuftragWien : Bool)
     (regelmaessig teilDesTages : W) : Einordnung :=
-  if !entgeltlich || verwandt || wkgg || pflichtschule || decide (16 ≤ Grundlagen.Datum.lebensalter geb stichtag) then
+  if !entgeltlich || ausgenommenePerson || wkgg || (schulisch && !imAuftragWien)
+      || decide (16 ≤ Grundlagen.Datum.lebensalter geb stichtag) then
     .keineTagesbetreuung
   else
     match Wertung.und regelmaessig teilDesTages with
@@ -88,15 +92,16 @@ def einordnungKern (geb stichtag : Grundlagen.Datum) (entgeltlich verwandt wkgg 
     | .offen => .offen
 
 /-- § 1 Abs 1 am Stichtag `stichtag`: vor dem 3. 3. 2018 `offen`, sonst der Kern. -/
-def einordnung (geb stichtag : Grundlagen.Datum) (entgeltlich verwandt wkgg pflichtschule : Bool)
+def einordnung (geb stichtag : Grundlagen.Datum) (entgeltlich ausgenommenePerson wkgg schulisch imAuftragWien : Bool)
     (regelmaessig teilDesTages : W) : Einordnung :=
   if Grundlagen.Datum.lt stichtag ⟨2018, 3, 3⟩ then .offen
-  else einordnungKern geb stichtag entgeltlich verwandt wkgg pflichtschule regelmaessig teilDesTages
+  else einordnungKern geb stichtag entgeltlich ausgenommenePerson wkgg schulisch imAuftragWien regelmaessig teilDesTages
 
 /-- Der Kern des § 3 Abs 1 bis 3 (Fassung ab 10. 12. 2022): Die Bewilligung ist zu erteilen, wenn die Anforderungen erfüllt
     sind und keine Gründe vorliegen, die das Wohl der Tageskinder gefährden (Abs 1). Ein Insolvenzverfahren oder die
     Nichteröffnung mangels kostendeckenden Vermögens schließt die Bewilligung einer Kindergruppe aus (Abs 3, „nicht zu erteilen“):
-    eine feststehende Tatsache, die vor den Wertungen wirkt. Lesart: „ist zu erteilen, wenn“ wird als hinreichend gelesen.
+    eine feststehende Tatsache, die vor den Wertungen wirkt; sie betrifft nur den Rechtsträger einer Kindergruppe. Sind die
+    Voraussetzungen nicht erfüllt, ist das `nein`; sind beide erfüllt, `ja` (Lesart: „ist zu erteilen, wenn“ meint beides).
     Die Auflagen nach Abs 4 sind nicht gerechnet. -/
 def bewilligung (insolvenz : Bool) (gefaehrdet anforderungen : W) : W :=
   if insolvenz then .nein else Wertung.und anforderungen (Wertung.nicht gefaehrdet)
@@ -106,10 +111,10 @@ def bewilligungAm (stichtag : Grundlagen.Datum) (insolvenz : Bool) (gefaehrdet a
   vorFassung ⟨2022, 12, 10⟩ stichtag (bewilligung insolvenz gefaehrdet anforderungen)
 
 /-- § 4 Abs 1 Satz 1 (Fassung ab 3. 3. 2018): Anzeige, wenn die Beendigung der Tagesbetreuung die Dauer von zwei Monaten
-    überschreitet oder dauernd ist. Lesart: `ende` ist der letzte Tag der Beendigung; eine Beendigung, die am Tag ‚zwei Monate
-    nach dem Beginn‘ endet, überschreitet die Dauer nicht. -/
+    überschreitet oder dauernd ist. Lesart: `beginn` ist der erste und `ende` der letzte Tag der Beendigung; beide Tage zählen
+    mit. Vom 1. 3. bis 30. 4. sind es zwei Monate; am 1. 5. ist die Dauer überschritten. -/
 def anzeigepflicht (dauernd : Bool) (beginn ende : Grundlagen.Datum) : Bool :=
-  dauernd || Grundlagen.Datum.lt (Grundlagen.Datum.plusMonate beginn 2) ende
+  dauernd || Grundlagen.Datum.le (Grundlagen.Datum.plusMonate beginn 2) ende
 
 /-- § 4 Abs 1 am Stichtag: vor dem 3. 3. 2018 `offen`, sonst ja oder nein. -/
 def anzeigepflichtAm (stichtag : Grundlagen.Datum) (dauernd : Bool) (beginn ende : Grundlagen.Datum) : W :=
@@ -138,20 +143,23 @@ def sprachstandFrist (geb eintritt : Grundlagen.Datum) : SprachstandFrist :=
     let frist : Grundlagen.Datum := ⟨kindergartenjahr, 10, 31⟩
     if Grundlagen.Datum.le eintritt frist then .bis frist else .offen
 
-/-- § 7a Abs 9 zweiter Satz (Fassung ab 22. 10. 2024): Die Daten der Kinder mit Behinderungen oder chronischen Erkrankungen
-    (§ 6a) sind bis zum 31. Dezember jenes Jahres aufzubewahren, in dem das Kind das siebte Lebensjahr vollendet hat. Ob das
-    Jahr der Vollendung das des Geburtstags oder das des Vortags ist, entscheiden die zwei Lesarten aus `Grundlagen/Vollendung`
-    (VwGH 95/08/0240 und 84/03/0354). Fallen sie für das Geburtsdatum auseinander (Geburt am 1. Jänner), ist das Ergebnis `none`. -/
+/-- Jahr des 7. Geburtstags nach der Lesart mit Ablauf des Vortags (VwGH 95/08/0240). -/
 def jahrSiebtesLebensjahrVortag (geb : Grundlagen.Datum) : Nat :=
   (Vollendung.tag .ablaufVortag geb 7).jahr
 
+/-- § 7a Abs 9 zweiter Satz (Fassung ab 22. 10. 2024), eine Pflicht des Magistrats als Verarbeiter: Die Daten der Kinder mit
+    Behinderungen oder chronischen Erkrankungen (§ 6a) sind bis zum 31. Dezember jenes Jahres aufzubewahren, in dem das Kind das
+    siebte Lebensjahr vollendet hat. Ob das
+    Jahr der Vollendung das des Geburtstags oder das des Vortags ist, entscheiden die zwei Lesarten aus `Grundlagen/Vollendung`
+    (VwGH 95/08/0240 und 84/03/0354). Fallen sie für das Geburtsdatum auseinander (Geburt am 1. Jänner), ist das Ergebnis `none`. -/
 def inklusionsdatenAufbewahrungBis (geb : Grundlagen.Datum) : Option Grundlagen.Datum :=
   if jahrSiebtesLebensjahrVortag geb = (Grundlagen.Datum.geburtstag geb 7).jahr then
     some ⟨jahrSiebtesLebensjahrVortag geb, 12, 31⟩
   else none
 
 /-- § 8 Abs 1 (Höchstbetrag „bis zu“) mit § 12 Abs 2: Seit dem 1. Jänner 2002 beträgt die Höchststrafe 2 100 Euro, in Cent
-    `210000`. Maßgeblich ist der Tag der Tat (Lesart). Vor dem 1. 1. 2002 nennt der Text die Schilling-Angabe 30 000 S; sie ist
+    `210000`. Der Betrag steht im heute geltenden Wortlaut; dass er zwischenzeitlich unverändert galt, ist nicht verglichen
+    (Lesart: die Fassung nach § 12 Abs 2). Maßgeblich ist der Tag der Tat (Lesart). Vor dem 1. 1. 2002 nennt der Text die Schilling-Angabe 30 000 S; sie ist
     hier nicht umgerechnet, daher `none` (nicht ‚keine Strafe‘). -/
 def hoechststrafeCent (tat : Grundlagen.Datum) : Option Nat :=
   if Grundlagen.Datum.le ⟨2002, 1, 1⟩ tat then some 210000 else none
@@ -159,26 +167,27 @@ def hoechststrafeCent (tat : Grundlagen.Datum) : Option Nat :=
 -- Beispiele und Sätze
 
 /-- Beispiel: Eine Tagesmutter betreut gegen Entgelt, regelmäßig und für einen Teil des Tages ein dreijähriges Kind. -/
-example : einordnung ⟨2023, 5, 1⟩ ⟨2026, 12, 1⟩ true false false false .ja .ja = .tagesbetreuung := by decide
+example : einordnung ⟨2023, 5, 1⟩ ⟨2026, 12, 1⟩ true false false false false .ja .ja = .tagesbetreuung := by decide
 
 /-- Gegenbeispiel: Ohne Entgelt schließt die Tatsache die Einordnung aus, auch wenn die Wertungen offen wären. -/
-example : einordnung ⟨2023, 5, 1⟩ ⟨2026, 12, 1⟩ false false false false .offen .offen = .keineTagesbetreuung := by decide
+example : einordnung ⟨2023, 5, 1⟩ ⟨2026, 12, 1⟩ false false false false false .offen .offen = .keineTagesbetreuung := by decide
 
 /-- Grenzfall: Am Tag des 16. Geburtstags ist das 16. Lebensjahr vollendet; dann ist die Betreuung keine Tagesbetreuung. -/
-example : einordnung ⟨2010, 6, 15⟩ ⟨2026, 6, 15⟩ true false false false .ja .ja = .keineTagesbetreuung := by decide
+example : einordnung ⟨2010, 6, 15⟩ ⟨2026, 6, 15⟩ true false false false false .ja .ja = .keineTagesbetreuung := by decide
 
 /-- Am Tag vor dem 16. Geburtstag ist das Kind noch minderjährig im Sinn des § 1 Abs 1. -/
-example : einordnung ⟨2010, 6, 15⟩ ⟨2026, 6, 14⟩ true false false false .ja .ja = .tagesbetreuung := by decide
+example : einordnung ⟨2010, 6, 15⟩ ⟨2026, 6, 14⟩ true false false false false .ja .ja = .tagesbetreuung := by decide
 
 /-- Eine offene Wertung bleibt offen, wenn keine Tatsache ausschließt. -/
-example : einordnung ⟨2023, 5, 1⟩ ⟨2026, 12, 1⟩ true false false false .offen .ja = .offen := by decide
+example : einordnung ⟨2023, 5, 1⟩ ⟨2026, 12, 1⟩ true false false false false .offen .ja = .offen := by decide
 
 /-- Feststehend schlägt offen: Ist die betreuende Person verwandt, ist das Ergebnis ‚keine Tagesbetreuung‘, nicht offen. -/
 theorem wrTBG_verwandt_schlaegt_offen (geb stichtag : Grundlagen.Datum) (w₁ w₂ : W) :
-    einordnungKern geb stichtag true true false false w₁ w₂ = .keineTagesbetreuung := by
+    einordnungKern geb stichtag true true false false false w₁ w₂ = .keineTagesbetreuung := by
   simp [einordnungKern]
 
-/-- Bewilligung: Ein Insolvenzverfahren schließt sie aus, auch wenn alle Wertungen ja wären. -/
+/-- Bewilligung: Ein Insolvenzverfahren beim Rechtsträger einer Kindergruppe schließt sie aus (Abs 3), auch wenn alle Wertungen ja
+    wären. Für Tagesmütter ist die Eingabe `insolvenz` auf `false` zu setzen. -/
 theorem wrTBG_insolvenz_nein (g a : W) : bewilligung true g a = .nein := by
   simp [bewilligung]
 
@@ -188,11 +197,11 @@ example : bewilligung false .nein .ja = .ja := by decide
 /-- Beispiel: Eine offene Gefährdung lässt die Bewilligung offen. -/
 example : bewilligung false .offen .ja = .offen := by decide
 
-/-- Anzeige: Eine Beendigung vom 1. März bis 1. Mai 2026 überschreitet die Dauer von zwei Monaten nicht. -/
-example : anzeigepflicht false ⟨2026, 3, 1⟩ ⟨2026, 5, 1⟩ = false := by decide
+/-- Anzeige: Eine Beendigung vom 1. März bis 30. April 2026 dauert zwei Monate und überschreitet sie nicht. -/
+example : anzeigepflicht false ⟨2026, 3, 1⟩ ⟨2026, 4, 30⟩ = false := by decide
 
-/-- Anzeige: Eine Beendigung, die am 2. Mai 2026 endet, überschreitet die Dauer von zwei Monaten. -/
-example : anzeigepflicht false ⟨2026, 3, 1⟩ ⟨2026, 5, 2⟩ = true := by decide
+/-- Anzeige: Eine Beendigung, die am 1. Mai 2026 endet, überschreitet die Dauer von zwei Monaten. -/
+example : anzeigepflicht false ⟨2026, 3, 1⟩ ⟨2026, 5, 1⟩ = true := by decide
 
 /-- Anzeige: Eine dauernde Beendigung ist anzeigepflichtig, auch wenn sie am ersten Tag endet. -/
 example : anzeigepflicht true ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = true := by decide

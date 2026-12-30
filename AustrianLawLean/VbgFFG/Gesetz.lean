@@ -13,15 +13,15 @@ Fassung vor dem 1. 4. 2021 nicht verglichen.
 Modelliert: § 2 Abs 1 (Familie) mit dem Schlussteil für beide Punkte, § 3 Abs 5 (Vorrang anderer Leistungen), § 9 (Abgabenfreiheit).
 
 Nicht modelliert: § 1 (Ziele), § 2 Abs 2 und 3 (Verwandte im Haushalt, Adoptiveltern: Eingaben für § 2 Abs 1 nach dem Wortlaut),
-§ 3 Abs 1 bis 4 (Förderungsgrundsätze, Förderungszusage, Abwicklung), § 4 (Familienzuschüsse: „können“, Höhe nach den Richtlinien
-der Landesregierung; Abs 4 Pfändungsschutz mit der Ausnahme für die Sozialhilfebehörde), § 5 (Familienpass; Richtlinien), § 6
+§ 3 Abs 1 bis 4 (Förderungsgrundsätze, Förderungszusage, Abwicklung), § 4 (Familienzuschüsse: Abs 1 verpflichtet die Landesregierung, Abs 2 „können gewährt werden“ unter Bedingungen,
+Höhe nach den Richtlinien; Abs 4 Pfändungsschutz mit der Ausnahme für die Sozialhilfebehörde), § 5 (Familienpass; Richtlinien), § 6
 (sonstige Förderungen: Ermessen), § 7 und § 8 (Familienbeirat, Geschäftsführung), § 10 und § 11 (Inkrafttreten der Novellen
 2020 und 2022).
 
 ## Geltungsbeginn
 
-Die Funktionen sind ohne Stichtag gefasst; sie geben den Wortlaut der Fassung wieder, die das RIS am 28. Dezember 2026 ausweist.
-Für § 2 Abs 1 führt das RIS keine frühere Fassung.
+`familie`, `vorrangFrei` und `abgabenbefreiung` geben den Wortlaut der Fassung wieder, die das RIS am 28. Dezember 2026 ausweist;
+`familieAm` und `abgabenbefreiungAm` geben vor dem Inkrafttreten am 27. 9. 1989 `offen`. Für § 2 Abs 1 führt das RIS keine frühere Fassung.
 
 ## Rechtsprechung
 
@@ -31,8 +31,9 @@ die hier modelliert ist.
 ## Befunde
 
 * Der Familienbegriff verlangt eine eheliche Gemeinschaft oder einen Elternteil, und in beiden Fällen ein unversorgtes Kind im
-  gemeinsamen Haushalt. Der Wortlaut sagt „eheliche Gemeinschaften“; eine Lebensgemeinschaft ohne Trauschein steht im Gesetz
-  nicht. Das Wort „unversorgt“ ist im Gesetz nicht bestimmt: Es bleibt eine Wertung, bis die Richtlinien es festlegen.
+  gemeinsamen Haushalt. Der Wortlaut sagt „eheliche Gemeinschaften“; ob eine Lebensgemeinschaft darunter fällt, sagt das Gesetz nicht
+  (Lesart: die Eingabe `eheGemeinschaft` ist dann nicht erfüllt). Lit b (ein Elternteil mit unversorgtem Kind im Haushalt)
+  bleibt davon unberührt. Das Wort „unversorgt“ ist im Gesetz nicht bestimmt: Es bleibt eine Wertung, bis die Richtlinien es festlegen.
 * § 3 Abs 5 schränkt die Förderung nur „insoweit“ ein. Wo eine gleichartige Leistung anderer Stellen erbracht wird, ist der Umfang
   der Förderung nicht gerechnet (`offen`); nur dort, wo keine gleichartige Leistung besteht, steht der Vorrang nicht entgegen.
 * § 9 befreit nur Amtshandlungen „aufgrund dieses Gesetzes“ von Landes- und Gemeindeverwaltungsabgaben. Andere Gebühren
@@ -60,7 +61,8 @@ def familie (eheGemeinschaft einElternteil kindImHaushalt : Bool) (unversorgt : 
   if !(eheGemeinschaft || einElternteil) || !kindImHaushalt then .nein else unversorgt
 
 /-- § 3 Abs 5: Förderungen sind nur insoweit zu gewähren, als nicht eine andere Gebietskörperschaft, ein Sozialversicherungsträger
-    oder eine sonstige Körperschaft öffentlichen Rechts gleichartige Leistungen erbringt. Keine gleichartige Leistung: der Vorrang
+    oder eine sonstige Körperschaft öffentlichen Rechts Leistungen für gleichartige Zwecke erbringt (Eingabe: ob das der Fall
+    ist). Keine gleichartige Leistung: der Vorrang
     steht nicht entgegen (`ja`). Eine gleichartige Leistung: der Umfang der Förderung ist nicht gerechnet (`offen`), denn „nur
     insoweit“ verlangt die Höhe der anderen Leistung. -/
 def vorrangFrei (andereGleichartig : W) : W :=

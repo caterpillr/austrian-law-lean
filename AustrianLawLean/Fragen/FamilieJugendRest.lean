@@ -21,9 +21,9 @@ open AustrianLawLean.Grundlagen.Wertung
     **Antwort:** Nein. Mit dem vollendeten 16. Lebensjahr endet die Tagesbetreuung für dieses Kind (§ 1 Abs 1 WrTBG). Die anderen Kinder,
     die noch jünger sind, bleiben davon unberührt. -/
 theorem frage_fjr_wien_sechzehn :
-    AustrianLawLean.WrTBG.Gesetz.einordnung ⟨2010, 6, 15⟩ ⟨2026, 6, 15⟩ true false false false .ja .ja =
+    AustrianLawLean.WrTBG.Gesetz.einordnung ⟨2010, 6, 15⟩ ⟨2026, 6, 15⟩ true false false false false .ja .ja =
       AustrianLawLean.WrTBG.Gesetz.Einordnung.keineTagesbetreuung ∧
-    AustrianLawLean.WrTBG.Gesetz.einordnung ⟨2010, 6, 15⟩ ⟨2026, 6, 14⟩ true false false false .ja .ja =
+    AustrianLawLean.WrTBG.Gesetz.einordnung ⟨2010, 6, 15⟩ ⟨2026, 6, 14⟩ true false false false false .ja .ja =
       AustrianLawLean.WrTBG.Gesetz.Einordnung.tagesbetreuung := by
   decide
 
@@ -52,8 +52,8 @@ theorem frage_fjr_wien_sprachstand_spaet :
       AustrianLawLean.WrTBG.Gesetz.SprachstandFrist.offen := by
   decide
 
-/-- **Frage:** Muss eine Wiener Kindergruppe die Daten zur Inklusion meines Kindes, geboren am 15. Mai 2020, über den 31. Dezember 2026
-    hinaus aufbewahren, wenn das Kind nach § 6a betreut wird?
+/-- **Frage:** Muss der Magistrat der Stadt Wien die Daten zur Inklusion meines Kindes, geboren am 15. Mai 2020, über den 31. Dezember
+    2026 hinaus aufbewahren, wenn das Kind nach § 6a betreut wird?
     **Antwort:** Ja, bis zum 31. Dezember 2027: die Daten sind bis zum Ende des Jahres aufzubewahren, in dem das Kind das siebte
     Lebensjahr vollendet (§ 7a Abs 9 WrTBG). Bei einem Geburtstag am 1. Jänner hängt das Jahr an der Lesart; dann gibt das Modell keine Antwort. -/
 theorem frage_fjr_wien_inklusion_daten :
@@ -67,7 +67,7 @@ theorem frage_fjr_wien_strafe :
     AustrianLawLean.WrTBG.Gesetz.hoechststrafeCent ⟨2002, 1, 1⟩ = some 210000 := by
   decide
 
-/-- **Frage:** Bin ich als junger Mensch im Burgenland mit 30 Jahren noch für die Jugendförderung nach dem Burgenländischen
+/-- **Frage:** Bin ich als junger Mensch im Burgenland am Tag meines 30. Geburtstags noch für die Jugendförderung nach dem Burgenländischen
     Jugendförderungsgesetz 2007 förderfähig?
     **Offen:** Das Gesetz sagt „bis zum 30. Lebensjahr“ (§ 2 Abs 1 Z 1 Bgld. JFG). Ob der Tag des 30. Geburtstags noch dazugehört,
     lässt der Wortlaut offen. -/
@@ -77,14 +77,16 @@ theorem frage_fjr_bgld_jfg_dreissig :
 
 /-- **Frage:** Bin ich im Burgenland mit 29 Jahren als junger Mensch für die Jugendförderung nach dem Burgenländischen
     Jugendförderungsgesetz 2007 förderfähig?
-    **Antwort:** Ja (§ 2 Abs 1 Z 1 Bgld. JFG). Wer am 1. Jänner 1996 geboren ist, hat am 31. Dezember 2025 29 Jahre vollendet. -/
+    **Antwort:** Ja, die Altersgrenze ist erfüllt (§ 2 Abs 1 Z 1 Bgld. JFG). Wer am 1. Jänner 1996 geboren ist, hat am 31. Dezember
+    2025 29 Jahre vollendet. Ob die Förderung gewährt wird, entscheiden die persönliche und sachliche Förderungswürdigkeit (§ 3 Abs 2);
+    einen Anspruch gibt es nicht (§ 3 Abs 3). -/
 theorem frage_fjr_bgld_jfg_neunundzwanzig :
     AustrianLawLean.BgldJFG.Gesetz.altersgrenzeAm ⟨2026, 6, 1⟩ ⟨1996, 1, 1⟩ ⟨2025, 12, 31⟩ = .ja := by
   decide
 
-/-- **Frage:** Reichen im Burgenland im Jugendbeirat vier von sieben Mitgliedern für einen Beschluss?
-    **Antwort:** Ja, für die Beschlussfähigkeit: mindestens die Hälfte der Mitglieder muss anwesend sein (§ 5 Abs 9 Bgld. JFG). Vier von
-    sieben sind mehr als die Hälfte; drei von sieben reichen nicht. -/
+/-- **Frage:** Ist der Jugendbeirat im Burgenland mit vier von sieben Mitgliedern beschlussfähig?
+    **Antwort:** Ja. Mindestens die Hälfte der Mitglieder muss anwesend sein (§ 5 Abs 9 Bgld. JFG); vier von sieben sind mehr als die
+    Hälfte. Drei von sieben reichen nicht. Der Beschluss braucht danach die einfache Mehrheit. -/
 theorem frage_fjr_bgld_jfg_beirat :
     AustrianLawLean.BgldJFG.Gesetz.beschlussfaehig 7 4 = true ∧
     AustrianLawLean.BgldJFG.Gesetz.beschlussfaehig 7 3 = false := by
