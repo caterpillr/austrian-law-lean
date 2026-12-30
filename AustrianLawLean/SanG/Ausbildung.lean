@@ -42,9 +42,9 @@ Modelle sind aus dem Wortlaut gebildet.
 
 ## Nicht modelliert
 
-* **Die Zulassung zur Ausbildung (§ 27 und § 36):** nicht modelliert.
-* **Ausschluss (§ 28) und Abschlussprüfungen (§ 30):** nicht modelliert.
-* **Verkürzte Ausbildungen (§ 34 und Anrechnung nach § 48):** nicht modelliert; für sie gelten die Höchstdauern nicht unverändert.
+* **Zulassung (§§ 27, 36, 38, 41) und Ausschluss (§ 28):** in `SanG.Zulassung`.
+* **Abschlussprüfungen (§ 30) und Stundenumfang:** in `SanG.Umfang`.
+* **Verkürzte Ausbildungen (§ 34 und Anrechnung nach § 48):** für sie gelten die Höchstdauern nicht unverändert; § 48 ist nicht modelliert.
 * **Ausbildungs- und Prüfungsverordnung (§ 49):** nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.

@@ -32,6 +32,11 @@ import AustrianLawLean.BAO.Pflichten120
 import AustrianLawLean.UGB.BilanzAnsatzInhalt
 import AustrianLawLean.UGB.PassivpostenWertansaetze
 import AustrianLawLean.UGB.UebergangNachhaltigkeitsbericht
+import AustrianLawLean.ZDG.Dauer
+import AustrianLawLean.ZDG.Bezuege
+import AustrianLawLean.FreiwG.Sozialjahr
+import AustrianLawLean.WG.Grundwehrdienst
+import AustrianLawLean.HGG.Bezuege
 
 /-!
 # Änderungs- und Regressionstests für Gesetzesnovellen
@@ -104,6 +109,13 @@ Zitierte Fassungen (alle in `stand.json` erfasst):
 * UGB § 198 (`NOR40258759` vs. `NOR40275557`, Abs 7 entfällt) und § 211 (`NOR40214163` vs. `NOR40275558`), Geschäftsjahre nach dem 31. Dezember 2026, BGBl. I Nr. 6/2026
 * BAO § 125 Abs 1 (`NOR40225602` vs. BGBl. I Nr. 129/2026 Art 13 Z 7a, ab Kalenderjahr 2027, § 323 Abs 93; die
   RIS-Gesamtfassung zeigte die neue Zahl am 30. Dezember 2026 noch nicht)
+* ZDG § 7 Abs 2: Fassung bis 28. Dezember 2026 (`NOR40263249`) vs. Fassung ab 29. Dezember 2026 (`NOR40282451`,
+  BGBl. I Nr. 126/2026; Inkrafttreten nach Art 49 Abs 1 B-VG, § 76c Abs 41 und 42 nennen noch „XX. XXXX. 202X“)
+* FreiwG § 7 Abs 1 Z 7: Fassung bis 31. Dezember 2026 vs. Fassung ab 1. Jänner 2027 (`NOR40282475`)
+* WG 2001 §§ 20 und 23: Fassung bis 31. Dezember 2026 (`NOR40218184`, `NOR40218186`) vs. Fassung ab 1. Jänner 2027
+  (`NOR40282378`, `NOR40282380`, BGBl. I Nr. 127/2026) samt § 61 Abs 38 (`NOR40282388`)
+* HGG 2001 § 5: Fassung bis 31. Dezember 2026 vs. Fassung ab 1. Jänner 2027 (`NOR40282414`) samt § 61 Abs 21
+  (`NOR40282421`)
 
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -788,5 +800,29 @@ theorem test_ustg_7_gepaeck_100_euro_2027 :
 theorem test_ustg_3_plattform_2027 :
     UStG.Lieferung.schnittstelleZ2Greift ⟨2026, 12, 31⟩ true true false true true = false ∧
     UStG.Lieferung.schnittstelleZ2Greift ⟨2027, 1, 1⟩ true true false true true = true := by decide
+
+/-- ZDG § 7 Abs 2 (BGBl. I Nr. 126/2026): Wer acht Monate Präsenzdienst geleistet hat, leistet bei Antritt bis 28. Dezember 2026
+    noch mindestens vier, ab 29. Dezember 2026 mindestens sechs Monate Zivildienst. -/
+theorem test_zdg_2026_mindestdauer :
+    ZDG.Dauer.dauerMonate { antritt := ⟨2026, 12, 28⟩, praesenzMonate := 8 } = 4 ∧
+    ZDG.Dauer.dauerMonate { antritt := ⟨2026, 12, 29⟩, praesenzMonate := 8 } = 6 := by decide
+
+/-- FreiwG § 7 Abs 1 Z 7 (`NOR40282475`): 36 begründete Wochenstunden (2 160 Minuten) sind bis 31. Dezember 2026 unzulässig, ab
+    1. Jänner 2027 zulässig. -/
+theorem test_freiwg_2027_wochenzeit :
+    FreiwG.Sozialjahr.wochenzeitZulaessig ⟨2026, 12, 31⟩ 2160 .ja = .nein ∧
+    FreiwG.Sozialjahr.wochenzeitZulaessig ⟨2027, 1, 1⟩ 2160 .ja = .ja := by decide
+
+/-- WG 2001 §§ 23, 61 Abs 38 (BGBl. I Nr. 127/2026): Ohne Eignung für eine Einsatzfunktion folgen auf den Grundwehrdienst drei Monate
+    Zeitsoldat, wenn die Person erst ab 2027 tauglich ist, sonst keine. -/
+theorem test_wg_2027_pflichtmonate :
+    WG.Grundwehrdienst.pflichtdienstMonate ⟨2026, 12, 31⟩ false = 6 ∧
+    WG.Grundwehrdienst.pflichtdienstMonate ⟨2027, 1, 1⟩ false = 9 := by decide +kernel
+
+/-- HGG 2001 §§ 3, 5, 61 Abs 21: Monatsbezug ohne Einsatz und Kaderfunktion beim Referenzbetrag vom Juli 2026, nach altem und neuem
+    Recht. -/
+theorem test_hgg_2027_monatsbezug :
+    HGG.Bezuege.monatsbezugNach ⟨2026, 12, 31⟩ 352235 false false = 62557 ∧
+    HGG.Bezuege.monatsbezugNach ⟨2027, 1, 1⟩ 352235 false false = 100035 := by decide +kernel
 
 end AustrianLawLean.Aenderungen

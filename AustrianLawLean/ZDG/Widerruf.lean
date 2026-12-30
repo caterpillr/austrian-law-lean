@@ -268,7 +268,7 @@ example : widerrufWirkt .ja true true .zivildienstserviceagentur = .ja ∧ wider
 
 /-! ## Aufhebung von Amts wegen (Abs 3) -/
 
-/-- Ein Verstoß gegen das Waffenverbot des § 5 Abs 5. Handlungen, die das Verbot nicht erfasst (Ablauf der 15 Jahre, Ausnahmebescheid),
+/-- Ein Verstoß gegen das Waffenverbot des § 5 Abs 5. Handlungen, die das Verbot nicht erfasst (Ablauf der Frist, Ausnahmebescheid),
     sind `keiner`. -/
 inductive Waffenverstoss where
   | keiner
