@@ -29,7 +29,7 @@ andere Zahlen sind keine Tatbestände. Ob die Tat den Tatbestand der Ziffer erf�
 ## Rechtsprechung
 
 Die Suche nach dem Titel „Burgenländisches Bauprodukte- und Marktüberwachungsgesetz“ (Vwgh, Lvwg, Vfgh) fand keinen Rechtssatz.
-Die Abfrage nach § 26 ist beim Reader.
+Rechtsprechung zu § 26 ist noch nicht abgefragt (RIS-WANT, Reader).
 
 ## Geltungsbeginn
 
@@ -48,12 +48,12 @@ ist nicht geprüft. Taten vor dem 26. 9. 2024 gibt das Modell nicht nach der neu
 
 ## Nicht modelliert
 
-* Abs 1 Z 22 (Baustoffliste ÖE und ETA) und Z 23 (Anordnungen der Behörde, ausgenommen Entscheidungen nach § 25a): die
+* Abs 1 Z 22 (Energieverbrauchskennzeichnung, Verordnung (EU) Nr. 2017/1369) und Z 23 (Anordnungen der Behörde, ausgenommen Entscheidungen nach § 25a): die
   Ziffern sind als Tatbestand gezählt, ihr Inhalt wird nicht geprüft.
 * Abs 2 (Gleichstellung von Datenplakette, Verpackung und Begleitunterlagen mit der Kennzeichnung).
 * Abs 4 Satz 2 (Verjährungsbeginn ab Herstellung des rechtskonformen Zustands) und § 31 VStG: nur als Text.
 * Abs 5: Zweck der Geldstrafen (Marktüberwachung), ohne Rechtsfolge für den Betroffenen.
-* Strafbemessung innerhalb des Rahmens (VStG § 19); Ersatzfreiheitsstrafe nur als Text (sechs Wochen).
+* Strafbemessung innerhalb des Rahmens (VStG §§ 19, 20: Milderung); Ersatzfreiheitsstrafe nur als Text (sechs Wochen).
 -/
 
 -- Modultabelle: § 26 Bgld. Bauprodukte- und Marktüberwachungsgesetz 2016 (Strafrahmen, Verfall, Dauerdelikt; Fassung ab 26. 9. 2024) | `bgldbauprodg_rahmen_alle_ziffern`, `bgldbauprodg_verfall_nur_faehige`
@@ -87,11 +87,17 @@ def ergebnis (tatbeginn : Datum) (z : Nat) : Ergebnis :=
     | some r => .rahmen r
     | none => .nichtGeregelt
 
-/-- Verfall nach Abs 6 als Wertung; `sichergestellt` ist die Eingabe, ob die Wirtschaftsakteurin oder der Wirtschaftsakteur
+/-- Ziffern außerhalb der Liste: `nein` (keine Befugnis). Verfall nach Abs 6 als Wertung; `sichergestellt` ist die Eingabe, ob die Wirtschaftsakteurin oder der Wirtschaftsakteur
     sicherstellt, dass die Bauprodukte nicht auf den Markt kommen. -/
 def verfall (z : Nat) (sichergestellt : AustrianLawLean.Grundlagen.Wertung.Wertung) :
     AustrianLawLean.Grundlagen.Wertung.Wertung :=
   verfallMoeglichWertung (verfallFaehig z) sichergestellt
+
+/-- Abs 4: Dauerdelikt, soweit der rechtswidrige Zustand anhält. `zustandHaeltAn` ist die Eingabe; außerhalb von 1 bis 23 gibt es
+    keines. -/
+def dauerdelikt (z : Nat) (zustandHaeltAn : AustrianLawLean.Grundlagen.Wertung.Wertung) :
+    AustrianLawLean.Grundlagen.Wertung.Wertung :=
+  if zifferGueltig z then zustandHaeltAn else .nein
 
 /-! ## Sätze und Beispiele -/
 
@@ -107,7 +113,8 @@ theorem bgldbauprodg_keine_ziffer_nicht_geregelt :
 
 /-- Verfall kommt nur bei den Ziffern von Abs 6 in Frage: für alle anderen Ziffern bleibt er aus, auch bei offener Sicherung. -/
 theorem bgldbauprodg_verfall_nur_faehige :
-    ∀ z : Fin 24, verfallFaehig z.val = false → verfall z.val .ja = .nein ∧ verfall z.val .offen = .nein := by
+    ∀ z : Fin 24, verfallFaehig z.val = false →
+      verfall z.val .ja = .nein ∧ verfall z.val .nein = .nein ∧ verfall z.val .offen = .nein := by
   decide
 
 /-- Die Sicherung schließt den Verfall aus; ohne Sicherung ist er (als Befugnis) möglich; bei offener Sicherung bleibt er offen. -/
@@ -134,6 +141,11 @@ theorem bgldbauprodg_grenze_geltungsbeginn :
 /-- Die Liste der Ziffern mit Verfallsmöglichkeit ist genau 1, 3 bis 14, 18, 19 und 21 (Abs 6), zwischen 0 und 24. -/
 theorem bgld_verfall_liste :
     (List.range 24).filter verfallFaehig = [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 18, 19, 21] := by
+  decide
+
+/-- Dauerdelikt nur, soweit der Zustand anhält (Abs 4): ohne Eingabe `ja` kein Dauerdelikt; außerhalb der Ziffern nie. -/
+theorem bgld_dauerdelikt_zustand :
+    dauerdelikt 5 .ja = .ja ∧ dauerdelikt 5 .offen = .offen ∧ dauerdelikt 24 .ja = .nein := by
   decide
 
 end AustrianLawLean.BgldBauprodG.Strafen

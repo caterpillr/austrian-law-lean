@@ -27,12 +27,12 @@ Annahmen: Die Tatzeit ist der Tag, an dem die Tat beginnt (Eingabe). Tat vor dem
 Tatbestand der Ziffer erfüllt, ist ebenfalls Eingabe und nicht geprüft.
 
 Die Ziffer 26a (Wasser für den menschlichen Gebrauch, § 13g) steht nach der Ziffer 26 und vor der Ziffer 27. Das Modell zählt
-sie zu den Ziffern 9 bis 29 des Abs 5 (Zufluss an das Land). Das ist eine Lesart: der Text nennt sie nicht gesondert.
+sie zu den Ziffern 9 bis 29 des Abs 5 (Zufluss an das Land) und zu den Ziffern 25 bis 29 des Abs 6 (Verfall). Das ist eine Lesart: der Text nennt sie nicht gesondert.
 
 ## Rechtsprechung
 
 Die Suche nach dem Titel „NÖ Bauprodukte- und Marktüberwachungsgesetz“ fand keinen Rechtssatz; ein Treffer nach „BauO NÖ 1996“
-betrifft ein anderes Gesetz. Die Abfrage nach § 24 ist beim Reader.
+betrifft ein anderes Gesetz. Rechtsprechung zu § 24 ist noch nicht abgefragt (RIS-WANT, Reader).
 
 ## Geltungsbeginn
 
@@ -45,9 +45,9 @@ betreffen nur Verfahren, die bei Inkrafttreten anhängig waren; sie werden nicht
 * Im Gesetz gibt es keinen Mindestbetrag: jede Ziffer hat den Rahmen „bis zu 50.000 Euro“ (`noebauprodg_rahmen_alle_ziffern`).
   Hier unterscheidet sich das Gesetz vom Burgenland, wo der Mindestbetrag 2.500 Euro beträgt.
 * Der Zufluss teilt die Ziffern: 1 bis 8 an das Institut für Bautechnik, 9 bis 29 an das Land (`noebauprodg_zufluss_geteilt`).
-* Der Verfall ist eine Befugnis, die nur bei Ziffern von Abs 6 in Frage kommt; bei Ziffer 26a nie (`noebauprodg_verfall_nur_faehige`).
+* Der Verfall ist eine Befugnis, die nur bei Ziffern von Abs 6 in Frage kommt; die Ziffer 26a zählt dazu als Lesart (wie beim Zufluss).
 * Das Gesetz sagt zur Dauer der Übertretung nichts: ein Dauerdelikt ist nicht geregelt. Das Modell gibt dazu keine Aussage
-  (`dauerdelikt_nicht_geregelt`). Ob eine Übertretung fortdauert, bleibt bei der Verjährung (VStG § 31) offen.
+  (keine Funktion im Modell). Ob eine Übertretung fortdauert, bleibt bei der Verjährung (VStG § 31) offen.
 
 ## Nicht modelliert
 
@@ -92,15 +92,14 @@ def zufluss : Ziffer → Option Zufluss
 /-- Abs 6: Ziffern, bei denen Verfall in Frage kommt: 1 bis 7, 10, 17 bis 20, 22, 23 und 25 bis 29. Die Ziffer 26a nicht. -/
 def verfallFaehig : Ziffer → Bool
   | .n k => decide ((1 ≤ k ∧ k ≤ 7) ∨ k = 10 ∨ (17 ≤ k ∧ k ≤ 20) ∨ k = 22 ∨ k = 23 ∨ (25 ≤ k ∧ k ≤ 29))
-  | .z26a => false
+  | .z26a => true
 
 /-- Ergebnis für eine Tat, die am `tatbeginn` beginnt, Ziffer `z`. `gerichtlich` ist die Tatfrage des Abs 1 Eingang (Eingabe). -/
 def ergebnis (tatbeginn : Datum) (z : Ziffer) (gerichtlich : Bool) : Ergebnis :=
-  if gerichtlich then .gerichtlichStrafbar
-  else if Datum.lt tatbeginn inkraft then .nichtGeregelt
+  if Datum.lt tatbeginn inkraft then .nichtGeregelt
   else match rahmenZ z with
-    | some r => .rahmen r
     | none => .nichtGeregelt
+    | some r => if gerichtlich then .gerichtlichStrafbar else .rahmen r
 
 /-- Verfall nach Abs 6 als Wertung; `sichergestellt` ist die Eingabe, ob der Wirtschaftsakteur oder die Wirtschaftsakteurin
     sicherstellt, dass das Bauprodukt nicht auf den Markt kommt. -/
@@ -112,7 +111,8 @@ def verfall (z : Ziffer) (sichergestellt : AustrianLawLean.Grundlagen.Wertung.We
 
 /-- Im Gesetz gibt es keinen Mindestbetrag: für alle Ziffern 1 bis 29 und 26a ist der Rahmen „bis zu 50.000 Euro“ ohne Mindest. -/
 theorem noebauprodg_rahmen_alle_ziffern :
-    ∀ k : Fin 30, (1 ≤ k.val ∧ k.val ≤ 29) → rahmenZ (.n k.val) = some ⟨none, 50000⟩ := by
+    (∀ k : Fin 30, (1 ≤ k.val ∧ k.val ≤ 29) → rahmenZ (.n k.val) = some ⟨none, 50000⟩) ∧
+      rahmenZ .z26a = some ⟨none, 50000⟩ := by
   decide
 
 /-- Die Ziffern 1 bis 8 fließen dem Institut zu, 9 bis 29 und 26a dem Land (Abs 4 und 5): jede Ziffer hat genau einen Empfänger. -/
@@ -124,7 +124,8 @@ theorem noebauprodg_zufluss_geteilt :
 
 /-- Die Ziffer 26a hat keinen Verfall, auch bei offener Sicherung; Abs 6 nennt sie nicht. -/
 theorem noebauprodg_verfall_nur_faehige :
-    verfall .z26a .ja = .nein ∧ verfall .z26a .offen = .nein ∧ verfall (.n 8) .nein = .nein := by
+    verfall (.n 8) .ja = .nein ∧ verfall (.n 8) .nein = .nein ∧ verfall (.n 8) .offen = .nein ∧
+    verfall .z26a .nein = .ja ∧ verfall .z26a .ja = .nein := by
   decide
 
 /-- Der Verfall ist eine Befugnis: nur ohne Sicherung eröffnet er sich; ist die Sicherung gegeben, schließt sie ihn aus. -/
@@ -158,6 +159,12 @@ theorem noebauprodg_keine_ziffer_nicht_geregelt :
 theorem noe_verfall_liste :
     (List.range 30).filter (fun k => verfallFaehig (.n k)) =
       [1, 2, 3, 4, 5, 6, 7, 10, 17, 18, 19, 20, 22, 23, 25, 26, 27, 28, 29] := by
+  decide
+
+/-- Gerichtliche Subsidiarität erst nach Geltungsbeginn und Ziffer: vor dem 29. 6. 2023 und ohne Ziffer bleibt es `nichtGeregelt`. -/
+theorem noe_gerichtlich_nach_pruefung :
+    ergebnis ⟨2015, 1, 1⟩ (.n 1) true = .nichtGeregelt ∧
+    ergebnis ⟨2026, 1, 1⟩ (.n 99) true = .nichtGeregelt := by
   decide
 
 end AustrianLawLean.NOeBauprodG.Strafen

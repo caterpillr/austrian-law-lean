@@ -30,8 +30,7 @@ ist eine Tatfrage (Eingabe, nicht geprüft).
 
 ## Rechtsprechung
 
-Die Suche nach dem Titel „Steiermärkisches Bauprodukte- und Marktüberwachungsgesetz“ fand keinen Rechtssatz. Die Abfrage nach
-§ 23 ist beim Reader.
+Die Suche nach dem Titel „Steiermärkisches Bauprodukte- und Marktüberwachungsgesetz“ fand keinen Rechtssatz. Rechtsprechung zu § 23 ist noch nicht abgefragt (RIS-WANT, Reader).
 
 ## Geltungsbeginn
 
@@ -43,8 +42,8 @@ Die modellierte Fassung gilt seit 15. 7. 2023 (Kopf des Dokuments `LST40031078`)
 
 * Der Strafrahmen hat zwei Stufen: 14.000 Euro für die Ziffer 24 (Unterrichtung der Benutzer), 50.000 Euro für alle übrigen
   Ziffern (`rahmen_z24_und_rest`). Ohne Mindestbetrag.
-* Der Zufluss teilt die Ziffern dreifach: 1 bis 8 sowie 30 und 31 an das Institut für Bautechnik, 9 bis 29 an das Land
-  (`stmkbauprodg_zufluss_geteilt`). Die Ziffern 30 und 31 kamen mit der Fassung von 2023 hinzu; davor war dieser Zufluss nicht geregelt.
+* Der Zufluss teilt die Ziffern zwischen zwei Empfängern: 1 bis 8 sowie 30 und 31 an das Institut für Bautechnik, 9 bis 29 an das Land
+  (`stmkbauprodg_zufluss_geteilt`). Die Ziffern 30 und 31 kamen mit der Fassung von 2023 hinzu.
 * Der Verfall ist eine Befugnis, die bei den Ziffern von Abs 7 in Frage kommt; bei den Ziffern 8 bis 16, 21, 24, 30 und 31
   nie (`stmkbauprodg_verfall_nur_faehige`).
 * Alle Übertretungen nach Abs 1 gelten als Dauerdelikte (Abs 4). Ob eine konkrete Übertretung fortdauert, ist eine Tatfrage.
@@ -100,6 +99,9 @@ def verfall (z : Nat) (sichergestellt : AustrianLawLean.Grundlagen.Wertung.Wertu
     AustrianLawLean.Grundlagen.Wertung.Wertung :=
   verfallMoeglichWertung (verfallFaehig z) sichergestellt
 
+/-- Abs 4: alle Übertretungen nach Abs 1 gelten als Dauerdelikte (ohne Bedingung). -/
+def dauerdelikt (z : Nat) : Bool := zifferGueltig z
+
 /-! ## Sätze und Beispiele -/
 
 /-- Für die Ziffern 1 bis 31 gilt: 14.000 Euro bei der Ziffer 24, sonst 50.000 Euro (Abs 3). -/
@@ -122,7 +124,8 @@ theorem stmkbauprodg_zufluss_geteilt :
 
 /-- Verfall kommt nur bei den Ziffern von Abs 7 in Frage: für alle anderen Zahlen bleibt er aus, auch bei offener Sicherung. -/
 theorem stmkbauprodg_verfall_nur_faehige :
-    ∀ z : Fin 32, verfallFaehig z.val = false → verfall z.val .ja = .nein ∧ verfall z.val .offen = .nein := by
+    ∀ z : Fin 32, verfallFaehig z.val = false →
+      verfall z.val .ja = .nein ∧ verfall z.val .nein = .nein ∧ verfall z.val .offen = .nein := by
   decide
 
 /-- Beispiel Ziffer 24 (Benutzer nicht unterrichtet), Tat am 1. 3. 2026: Höchststrafe 14.000 Euro, und kein Verfall. -/
@@ -145,6 +148,11 @@ theorem stmkbauprodg_grenze_geltungsbeginn :
 theorem stmk_verfall_liste :
     (List.range 32).filter verfallFaehig =
       [1, 2, 3, 4, 5, 6, 7, 17, 18, 19, 20, 22, 23, 25, 26, 27, 28, 29] := by
+  decide
+
+/-- Dauerdelikt für alle Ziffern 1 bis 31 (Abs 4), für keine andere Zahl. -/
+theorem stmk_dauerdelikt_alle :
+    (∀ z : Fin 32, dauerdelikt z.val = (1 ≤ z.val ∧ z.val ≤ 31)) ∧ dauerdelikt 0 = false := by
   decide
 
 end AustrianLawLean.StmkBauprodG.Strafen
