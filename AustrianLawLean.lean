@@ -7332,9 +7332,13 @@ import AustrianLawLean.WGG.Wohnungsvergabe
 import AustrianLawLean.WGG.ZustimmungSitzverlegung
 import AustrianLawLean.WGG.ZuverlaessigkeitBezuege
 import AustrianLawLean.WHKZG.Zuschuss
+import AustrianLawLean.WHLKG.Betreiber
+import AustrianLawLean.WHLKG.Effizienz
+import AustrianLawLean.WHLKG.Grenzwerte
 import AustrianLawLean.WHLKG.Heizanlagen
 import AustrianLawLean.WHLKG.Inspektion
 import AustrianLawLean.WHLKG.Maengel
+import AustrianLawLean.WHLKG.Mittelgross
 import AustrianLawLean.WHLKG.Strafen
 import AustrianLawLean.WHLKG.Ueberpruefung
 import AustrianLawLean.WiEReG.Eigentuemer
