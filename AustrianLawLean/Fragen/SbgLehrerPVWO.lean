@@ -12,7 +12,7 @@ namespace AustrianLawLean.Fragen.SbgLehrerPVWO
 open AustrianLawLean.SbgLehrerPVWO.Wahl
 open AustrianLawLean.Grundlagen.Wertung
 
-/-- **Frage:** Ich unterrichte in Salzburg an einer Landesschule mit 350 Landeslehrerinnen und Landeslehrern. Wie viele Mitglieder hat der Wahlausschuss
+/-- **Frage:** Zu meiner Dienststelle im Sinn der Personalvertretung gehören in Salzburg 350 Landeslehrerinnen und Landeslehrer. Wie viele Mitglieder hat der Wahlausschuss
 für die Wahl der Personalvertretung?
 **Antwort:** Fünf Mitglieder, weil die Dienststelle mehr als 300 bis 1 000 Landeslehrer hat (§ 2 der Wahlordnung). -/
 theorem frage_wahlausschuss_350 : wahlausschussGroesse ⟨2026, 12, 30⟩ 350 = some 5 := by
@@ -26,7 +26,7 @@ theorem frage_monatsfrist_maerz : monatsfristErfuellt ⟨2026, 3, 1⟩ ⟨2026, 
   decide
 
 set_option maxRecDepth 100000 in
-/-- **Frage:** In Salzburg fällt die letzte Frist auf den Karfreitag 2027, den 26. März. Ist sie an diesem Tag schon vorbei?
+/-- **Frage:** Bei einer Wahl der Salzburger Lehrer-Personalvertretung fällt der letzte Tag einer Frist auf den Karfreitag 2027, den 26. März. Endet sie schon an diesem Tag?
 **Antwort:** Nein. Der Karfreitag gilt nach § 45 Abs 4 der Wahlordnung wie ein Sonntag: Die Frist endet am nächsten Arbeitstag, am Dienstag,
 30. März 2027 (Ostermontag ist Feiertag). -/
 theorem frage_frist_karfreitag : fristende ⟨2027, 3, 26⟩ = some ⟨2027, 3, 30⟩ := by

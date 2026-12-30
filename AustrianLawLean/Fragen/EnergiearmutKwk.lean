@@ -49,11 +49,11 @@ theorem frage_effizienz :
   decide
 
 open AustrianLawLean.KWKG.Foerderung in
-/-- **Frage:** In Österreich habe ich am 1. März 2010 eine Zusicherung nach dem KWK-Gesetz in der Fassung von 2009 erhalten. Meine Anlage geht am 2. März 2014 in Betrieb. Die Frist wurde nicht verlängert. Verfällt die Zusicherung?
-    **Antwort:** Das ist offen. Die Vier-Jahres-Frist endete am 1. März 2014, einem Samstag. Rückt das Ende auf Montag, den 3. März, ist die Anlage noch rechtzeitig; ob das gilt, lässt das Gesetz offen (§ 11 Abs 4 KWK-Gesetz, § 903 ABGB). Am 1. März 2014 selbst in Betrieb gegangen, wäre die Zusicherung nicht verfallen. -/
+/-- **Frage:** In Österreich habe ich am 1. März 2011 eine Zusicherung nach dem KWK-Gesetz in der Fassung von 2009 erhalten. Meine Anlage geht am 2. März 2015 in Betrieb. Die Frist wurde nicht verlängert. Verfällt die Zusicherung?
+    **Antwort:** Das ist offen. Die Vier-Jahres-Frist endete am 1. März 2015, einem Sonntag. Rückt das Ende auf Montag, den 2. März, ist die Anlage noch rechtzeitig; ob das gilt, lässt das Gesetz offen (§ 11 Abs 4 KWK-Gesetz, § 903 ABGB). Am 1. März 2015 selbst in Betrieb gegangen, wäre die Zusicherung nicht verfallen. -/
 theorem frage_kwk_verfall :
-    verfallen ⟨2010, 3, 1⟩ ⟨2014, 3, 1⟩ .nein .ja = some .nein ∧
-    verfallen ⟨2010, 3, 1⟩ ⟨2014, 3, 2⟩ .nein .ja = some .offen := by
+    verfallen ⟨2011, 3, 1⟩ ⟨2015, 3, 1⟩ .nein .ja = some .nein ∧
+    verfallen ⟨2011, 3, 1⟩ ⟨2015, 3, 2⟩ .nein .ja = some .offen := by
   decide
 
 end AustrianLawLean.Fragen.EnergiearmutKwk

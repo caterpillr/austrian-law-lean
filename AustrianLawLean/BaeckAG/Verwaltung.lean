@@ -601,7 +601,7 @@ def strafbarNachP20 : Vorschrift → Bool
   | .p4 | .p5 | .p13 | .p14a | .p16 => false
   | .p2 | .p3 | .p6 | .p7 | .p8 | .p8aAbs4oder5 | .p8bAbs1 | .p9bis12 | .p14 | .p15Abs1 | .p17 | .p19 => true
 
-/-- Die Zuschläge (§§ 4, 5, 13) sind nicht strafbewehrt. -/
+/-- Die Zuschläge (§§ 4, 5, 13) sind nach § 20 nicht strafbewehrt. -/
 example : strafbarNachP20 .p4 = false ∧ strafbarNachP20 .p5 = false ∧ strafbarNachP20 .p13 = false := by decide
 example : strafbarNachP20 .p3 = true := by decide
 

@@ -47,7 +47,8 @@ ohne Treffer; Entscheidungstexte für Vwgh ohne Treffer (Stand 30. 12. 2026).
 * **Vier Jahre eingehalten ist sicher nicht verfallen (`verfallen_nicht_bis_vier_jahre`):** Bis zum Jahrestag `nein`.
   Danach hängt es an Verlängerung und Verschiebung: Der Jahrestag kann auf einen Samstag, Sonntag oder Feiertag fallen,
   und § 903 ABGB könnte das Ende verschieben. Bis zum nächsten Werktag (`Grundlagen.Fristende`, Kalender der Feiertage)
-  bleibt es `offen`, danach `ja` (`kwk_beispiel_verschiebung`).
+  bleibt es `offen`, danach `ja` (`kwk_beispiel_verschiebung`). Eine verspätete Inbetriebnahme vor dem 1. 2. 2015 bleibt
+  `offen`, weil die gelesene Fassung erst seither gilt (`kwk_beispiel_vor_fassung`).
 * **Die Verlängerung ist eine Eingabe:** Die Frist „kann“ verlängert werden. `verl = ja` heißt, dass die
   Abwicklungsstelle tatsächlich verlängert hat; das Vorliegen ‚besonders berücksichtigungswürdiger Gründe‘ allein genügt nicht.
 * **Erneuert nur bei mindestens halber Neuinvestition (`erneuert50_grenze`):** Genau 50 % genügen; ganzzahlig:
@@ -121,7 +122,8 @@ def spaetestesEnde (jahrestag : Datum) : AustrianLawLean.AVG.Fristen.Tag :=
     erteilt wurde. `nein`: die Regel gilt nicht, `none` (nicht geregelt). Sonst `nein` (nicht verfallen), `ja`
     (verfallen) oder `offen`. Ein Ende am Jahrestag selbst oder davor ist `nein`. Mit Verlängerung (`verl = ja`) gilt
     das Ende nach sechs Jahren, ohne Verlängerung nach vier. Vom Jahrestag bis zum nächsten Werktag `offen`.
-    Eine Zusicherung vor 2009 kann nicht nach der Fassung von 2009 erteilt sein: `offen`.
+    Eine Zusicherung vor 2009 kann nicht nach der Fassung von 2009 erteilt sein: `offen`. Ging die Anlage verspätet, aber schon
+    vor dem 1. 2. 2015 in Betrieb, ist es `offen`: Ob die gelesene Fassung so weit zurückwirkt, ist nicht geprüft.
     @key 20005916/p11/abs4/satz1
     @key 20005916/p11/abs4/satz2 -/
 def verfallen (zusicherung inbetrieb : Datum) (verl unter2009 : Wertung) : Option Wertung :=
@@ -142,7 +144,7 @@ def verfallen (zusicherung inbetrieb : Datum) (verl unter2009 : Wertung) : Optio
         else .ja
   match unter2009 with
   | .nein => none
-  | .ja => some (if zusicherung.jahr < 2009 then .offen else r)
+  | .ja => some (if zusicherung.jahr < 2009 then .offen else if r = .ja ∧ inbetrieb.lt ⟨2015, 2, 1⟩ = true then .offen else r)
   | .offen => some (if zusicherung.jahr < 2009 then .offen else if r = .nein then .nein else .offen)
 
 /-- Geltungsbeginn der Fassung von § 11 Abs 4 (§§ 2, 5, 11: seit 1. 2. 2015). -/
@@ -194,14 +196,19 @@ theorem verfallen_nicht_bis_vier_jahre (z inb : Datum) (verl unter2009 : Wertung
     verfallen z inb verl unter2009 = if unter2009 = .nein then none else some .nein := by
   cases unter2009 <;> simp [verfallen, h, hz]
 
-/-- Beispiel Verschiebung: Zusicherung am 1. 3. 2010, Jahrestag 1. 3. 2014 (ein Samstag).
-    Am Jahrestag `nein`; am Sonntag und am Montag (nächster Werktag) `offen`; ab 4. 3. 2014 `ja`
+/-- Verspätete Inbetriebnahme vor der gelesenen Fassung (Jahrestag 1. 3. 2014, Betrieb am 31. 1. 2015): `offen`; am 1. 2. 2015 `ja`. -/
+theorem kwk_beispiel_vor_fassung :
+    verfallen ⟨2010, 3, 1⟩ ⟨2015, 1, 31⟩ .nein .ja = some .offen ∧
+    verfallen ⟨2010, 3, 1⟩ ⟨2015, 2, 1⟩ .nein .ja = some .ja := by
+  decide +kernel
+
+/-- Beispiel Verschiebung: Zusicherung am 1. 3. 2011, Jahrestag 1. 3. 2015 (ein Sonntag).
+    Am Jahrestag `nein`; am Montag (nächster Werktag) `offen`; ab 3. 3. 2015 `ja`
     (Zusicherung nach der Fassung 2009, keine Verlängerung). -/
 theorem kwk_beispiel_verschiebung :
-    verfallen ⟨2010, 3, 1⟩ ⟨2014, 3, 1⟩ .nein .ja = some .nein ∧
-    verfallen ⟨2010, 3, 1⟩ ⟨2014, 3, 2⟩ .nein .ja = some .offen ∧
-    verfallen ⟨2010, 3, 1⟩ ⟨2014, 3, 3⟩ .nein .ja = some .offen ∧
-    verfallen ⟨2010, 3, 1⟩ ⟨2014, 3, 4⟩ .nein .ja = some .ja := by
+    verfallen ⟨2011, 3, 1⟩ ⟨2015, 3, 1⟩ .nein .ja = some .nein ∧
+    verfallen ⟨2011, 3, 1⟩ ⟨2015, 3, 2⟩ .nein .ja = some .offen ∧
+    verfallen ⟨2011, 3, 1⟩ ⟨2015, 3, 3⟩ .nein .ja = some .ja := by
   decide
 
 /-- Verlängerung um zwei Jahre (Eingabe `ja`): bis zum Jahrestag nach sechs Jahren (1. 3. 2016 nach 2010) `nein`. -/

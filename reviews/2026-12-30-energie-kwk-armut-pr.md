@@ -60,3 +60,8 @@ I = `EnergiearmutsG/Indikatoren.lean`, Q = `Fragen/EnergiearmutKwk.lean`.
 | 8 | Frage nennt, dass nicht verlängert wurde. |
 | 9 | Beispiel auf 20 000 kWh Wärme und 6 000 kWh Strom geändert (Satz und Antwort). |
 | 10 | `foerderungswuerdigAm` ergänzt; die Antworten nennen den 1. April 2026. |
+
+## Nachtrag (Schlussdurchsicht)
+
+`verfallen` sagte auch für eine verspätete Inbetriebnahme vor dem 1. 2. 2015 sicher `ja`, obwohl die gelesene Fassung des
+§ 11 Abs 4 erst seither gilt. Jetzt `offen` (`kwk_beispiel_vor_fassung`); Beispiel und Frage stehen auf 2011 und 2015.
