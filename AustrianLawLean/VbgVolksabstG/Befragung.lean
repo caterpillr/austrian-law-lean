@@ -41,11 +41,19 @@ genannten Fassungsdaten (`fassungGemeinde`, 1. Juli 2022, für die Befragung; 1.
 * **Fristen:** wie in `Gemeinde` (Ende an einem Sonntag oder dienstfreien Tag: `offen` bis zum nächsten Werktag; Beginntag zählt bei Wochenfristen
   mit).
 * **Sechs Monate (§ 76 Abs 4):** Die ersten und zehnten Anträge liegen sicher im Zeitraum, wenn der zehnte vor dem Tag sechs Monate nach dem ersten
-  eingebracht wird; an diesem Tag selbst ist `offen`, danach `nein`. Ob die zehn Anträge zur gleichen Zeit für zulässig erklärt sein müssen, sagt der
+  eingebracht wird; an diesem Tag und, wenn er ein freier Tag ist, bis zum nächsten Werktag ist `offen`, danach `nein`, bei mehr als zehn
+  Anträgen `offen`. Ob die zehn Anträge zur gleichen Zeit für zulässig erklärt sein müssen, sagt der
   Text nicht.
 * **Pauschale (§ 93 Abs 3):** Der Betrag folgt dem Verbraucherpreisindex erst, wenn die Änderung zehn Prozent übersteigt. Ob und wann das seit 2025
   geschehen ist, ist nicht gelesen; die Nennbeträge gelten nur, solange `angepasst` `.nein` ist. Die neuen Beträge sind auf ganze Cent zu runden,
   eine Rundungsrichtung nennt der Text nicht (nicht modelliert).
+
+## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* § 74 Abs 1 Satz 3 lässt Unterschriften während der ganzen Frist des § 73 Abs 2 (zehn Wochen) gelten; die Bestätigung nach Abs 2 setzt Unterschrift
+  und Einlangen während der ersten acht Wochen voraus. Für die ganze Frist entscheidet `befragungDurchzufuehren` nur über bestätigte Erklärungen.
 
 ## Rechtsprechung
 
@@ -63,13 +71,15 @@ modellierten Bestimmungen keine Entscheidung gefunden.
 
 * §§ 70, 71, 77 bis 84, 87, 88: Frage und Antragsform, Weiterleitung, Anordnung im Land, Abstimmungsverfahren (§ 87 Abs 3: Frist wie
   `broschuereRechtzeitig`), Stimmzettel.
-* § 72 Abs 3, § 73 Abs 1 Satz 2 bis 4 und Abs 3, § 74 Abs 2 (Bestätigung), § 75 Abs 2 und 3 (Nachreichung wie `nachreichungRechtzeitig`), § 76
-  Abs 1, 2 und 3 Satz 2, § 86 Abs 2 und 3 (§ 64 Abs 3 bis 6), § 89 Abs 1 bis 4, § 90 Abs 1, § 93 Abs 1, Abs 3 Rundung.
+* § 72 Abs 3, § 73 Abs 1 Satz 2 bis 4 und Abs 3, § 74 Abs 2 (Bestätigung binnen zwei Wochen; Einlangen in den ersten acht Wochen wie
+  `einlangenRechtzeitig`), § 75 Abs 1 Satz 3 (Entscheidung binnen drei Wochen), Abs 2 (Monatsfrist wie `nachreichungRechtzeitig`) und 3, § 76
+  Abs 1, 2, 3 (Entscheidung binnen drei Wochen) und die drei Wochen in Abs 4, § 85 Abs 2 Satz 3, § 86 Abs 2 und 3 (§ 64 Abs 3 bis 6), § 89 Abs 1
+  bis 4, § 90 Abs 1 und Abs 2 Satz 2, § 93 Abs 1, Abs 3 Rundung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 72 bis 76, 85, 86, 89, 90, 93 Vbg LVolksabstG (Volksbefragung, Anhörung, Kostenpauschale) | `vbgBefr_nach_ablehnung`, `vbgBefr_zehn_gemeinden_grenze`, `vbgBefr_index_grenze`
+-- Modultabelle: §§ 72 bis 76, 85, 86, 89, 90, 93 Vbg LVolksabstG (Volksbefragung, Anhörung, Kostenpauschale) | `vbgBefr_viertel_grenze`, `vbgBefr_zehn_gemeinden_grenze`, `vbgBefr_index_grenze`
 
 namespace AustrianLawLean.VbgVolksabstG
 
@@ -88,40 +98,49 @@ def kautionErstattungBefragung (durchzufuehren zurueckgezogen unzulaessig : Bool
   else 0
 
 /-- § 73 Abs 2 Satz 2: Die Zehn-Wochen-Frist beginnt spätestens vier Wochen (28 Tage) nach der Entscheidung und nicht vor ihr. -/
-def beginnBefragungZulaessig (entscheidung beginn : Datum) : Bool :=
-  Datum.le entscheidung beginn && Datum.le beginn (Datum.plusTage entscheidung 28)
+def beginnBefragungZulaessig (entscheidung beginn : Datum) : Wertung :=
+  if Datum.lt beginn entscheidung then .nein
+  else rechtzeitigMitOderOhneVerschiebung (Datum.plusTage entscheidung 28) beginn
 
-/-- § 74 Abs 1 und § 75 Abs 1: Die Volksbefragung ist durchzuführen, wenn mindestens 5 000 Erklärungen samt Bestätigung innerhalb der Frist
-    (`vorlageRechtzeitig`, Ende: 69. Tag nach dem Beginn) vorgelegt werden. -/
-def befragungDurchzufuehren (vorgelegt : Nat) (beginn vorlage : Datum) : Wertung :=
-  Wertung.und (Wertung.ofBool (decide (5000 ≤ vorgelegt))) (vorlageRechtzeitig beginn vorlage)
+/-- § 74 Abs 1 und § 75 Abs 1 und 2: Die Volksbefragung ist durchzuführen, wenn mindestens 5 000 Erklärungen samt Bestätigung innerhalb der Frist
+    (`vorlageRechtzeitig`) vorgelegt werden. Fehlt die Zahl wegen ungültiger Erklärungen und läuft die Nachreichung des § 75 Abs 2 noch
+    (`nachreichungMoeglich`), ist `offen`. -/
+def befragungDurchzufuehren (vorgelegt : Nat) (beginn vorlage : Datum) (nachreichungMoeglich : Bool) : Wertung :=
+  Wertung.und (if 5000 ≤ vorgelegt then .ja else if nachreichungMoeglich then .offen else .nein) (vorlageRechtzeitig beginn vorlage)
 
 /-- § 76 Abs 4: Haben mindestens zehn Gemeinden inhaltlich gleiche, für zulässig erklärte Anträge eingebracht, wobei `erster` und `zehnter` die
-    Einbringungstage des ersten und des zehnten sind, so ist die Volksbefragung durchzuführen. Weniger als zehn: `nein`; `zehnter` vor `erster`
-    ist eine unmögliche Eingabe (`none`). -/
+    Einbringungstage des ersten und des zehnten sind, so ist die Volksbefragung durchzuführen. Weniger als zehn: `nein`. Sind es mehr als zehn und
+    liegen der erste und der zehnte nicht sicher im Zeitraum, können spätere zehn darin liegen: `offen`. `zehnter` vor `erster` ist eine unmögliche
+    Eingabe (`none`). -/
 def zehnGemeinden (anzahl : Nat) (erster zehnter : Datum) : Option Wertung :=
   if Datum.lt zehnter erster then none
   else some <|
     if anzahl < 10 then .nein
     else if Datum.lt zehnter (Datum.plusMonate erster 6) then .ja
-    else if decide (zehnter = Datum.plusMonate erster 6) then .offen
-    else .nein
+    else if 10 < anzahl then .offen
+    else match rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate erster 6) zehnter with
+      | .nein => .nein
+      | _ => .offen
 
-/-- § 76 Abs 4: erster Antrag am 1. März 2027: der zehnte am 31. August `ja`, am 1. September `offen`, am 2. September `nein`; neun genügen nie. -/
+/-- § 76 Abs 4: erster Antrag am 1. März 2027: der zehnte am 31. August `ja`, am 1. September `offen`, am 2. September `nein`; neun genügen nie, bei
+    elf ist es offen. Erster Antrag am 2. April 2027: Der 2. Oktober ist ein Samstag, am Montag danach noch `offen`. -/
 theorem vbgBefr_zehn_gemeinden_grenze :
     zehnGemeinden 10 ⟨2027, 3, 1⟩ ⟨2027, 8, 31⟩ = some .ja ∧ zehnGemeinden 10 ⟨2027, 3, 1⟩ ⟨2027, 9, 1⟩ = some .offen ∧
       zehnGemeinden 10 ⟨2027, 3, 1⟩ ⟨2027, 9, 2⟩ = some .nein ∧ zehnGemeinden 9 ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = some .nein ∧
+      zehnGemeinden 11 ⟨2027, 3, 1⟩ ⟨2027, 9, 2⟩ = some .offen ∧ zehnGemeinden 10 ⟨2027, 4, 2⟩ ⟨2027, 10, 4⟩ = some .offen ∧
       zehnGemeinden 10 ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = none := by decide +kernel
 
-/-- § 74 Abs 1, § 75 Abs 1: Beginn am 1. März 2027: 5 000 Erklärungen bis 9. Mai genügen, 4 999 nicht; verspätete Vorlage am 1. Juni führt nicht
-    zur Durchführung. -/
+/-- § 74 Abs 1, § 75 Abs 1 und 2: Beginn am 1. März 2027: 5 000 Erklärungen bis 9. Mai genügen, 4 999 nicht (außer die Nachreichung läuft);
+    Vorlage am 1. Juni führt nicht zur Durchführung. -/
 theorem vbgBefr_durchfuehrung_grenze :
-    befragungDurchzufuehren 5000 ⟨2027, 3, 1⟩ ⟨2027, 5, 9⟩ = .ja ∧ befragungDurchzufuehren 4999 ⟨2027, 3, 1⟩ ⟨2027, 5, 9⟩ = .nein ∧
-      befragungDurchzufuehren 5000 ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ = .nein := by decide +kernel
+    befragungDurchzufuehren 5000 ⟨2027, 3, 1⟩ ⟨2027, 5, 9⟩ false = .ja ∧ befragungDurchzufuehren 4999 ⟨2027, 3, 1⟩ ⟨2027, 5, 9⟩ false = .nein ∧
+      befragungDurchzufuehren 4999 ⟨2027, 3, 1⟩ ⟨2027, 5, 9⟩ true = .offen ∧
+      befragungDurchzufuehren 5000 ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ false = .nein := by decide +kernel
 
-/-- § 73 Abs 2: Entscheidung am 1. März 2027: Beginn spätestens am 29. März. -/
+/-- § 73 Abs 2: Entscheidung am 1. März 2027: Beginn spätestens am 29. März (Ostermontag), am 30. März `offen`, am 31. März `nein`. -/
 theorem vbgBefr_beginn_grenze :
-    beginnBefragungZulaessig ⟨2027, 3, 1⟩ ⟨2027, 3, 29⟩ = true ∧ beginnBefragungZulaessig ⟨2027, 3, 1⟩ ⟨2027, 3, 30⟩ = false := by decide +kernel
+    beginnBefragungZulaessig ⟨2027, 3, 1⟩ ⟨2027, 3, 29⟩ = .ja ∧ beginnBefragungZulaessig ⟨2027, 3, 1⟩ ⟨2027, 3, 30⟩ = .offen ∧
+      beginnBefragungZulaessig ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ = .nein := by decide +kernel
 
 /-- § 72 Abs 2: halbe Kaution ab 2 500 Erklärungen, bei 2 499 nichts. -/
 theorem vbgBefr_kaution_grenze :
@@ -134,9 +153,13 @@ theorem vbgBefr_kaution_grenze :
 def kautionErstattungBefragungGemeinde (stimmberechtigte vorgelegt : Nat) (zurueckgezogen unzulaessig : Bool) : Nat :=
   kautionErstattungAbstimmungGemeinde stimmberechtigte vorgelegt zurueckgezogen unzulaessig false
 
-/-- § 85 Abs 2: Die Volksbefragung ist durchzuführen, wenn die Staffel des § 61 Abs 1 (sinngemäß) innerhalb der Frist erreicht ist. -/
-def befragungGemeindeDurchzufuehren (stimmberechtigte vorgelegt : Nat) (beginn vorlage : Datum) : Wertung :=
-  durchfuehrungFestzustellen stimmberechtigte vorgelegt beginn vorlage
+/-- § 85 Abs 2: Die Volksbefragung ist durchzuführen, wenn die Staffel des § 61 Abs 1 (sinngemäß) innerhalb der Frist erreicht ist; die
+    Nachreichung des § 62 Abs 2 gilt sinngemäß. -/
+def befragungGemeindeDurchzufuehren (stimmberechtigte vorgelegt : Nat) (beginn vorlage : Datum) (nachreichungMoeglich : Bool) : Wertung :=
+  durchfuehrungFestzustellen stimmberechtigte vorgelegt beginn vorlage nachreichungMoeglich
+
+/-- § 85 Abs 1: bei 2 000 Stimmberechtigten halbe Kaution (180 Euro) bei 188 Erklärungen. -/
+example : kautionErstattungBefragungGemeinde 2000 188 false false = 180 := by decide
 
 /-- § 86 Abs 1: Gründe, aus denen der Bürgermeister eine Volksbefragung anzuordnen hat. -/
 structure BefragungsGrund where
@@ -216,12 +239,13 @@ theorem vbgBefr_pauschale_beispiel :
 /-! ## Fassungsgrenzen -/
 
 /-- §§ 74 und 75 ab `fassungGemeinde` (1. Juli 2022). -/
-def befragungDurchzufuehrenAb (stichtag : Datum) (vorgelegt : Nat) (beginn vorlage : Datum) : Option Wertung :=
-  mitFassung fassungGemeinde stichtag (befragungDurchzufuehren vorgelegt beginn vorlage)
+def befragungDurchzufuehrenAb (stichtag : Datum) (vorgelegt : Nat) (beginn vorlage : Datum) (nachreichungMoeglich : Bool) : Option Wertung :=
+  mitFassung fassungGemeinde stichtag (befragungDurchzufuehren vorgelegt beginn vorlage nachreichungMoeglich)
 
 /-- §§ 85 und 61 ab `fassungGemeinde`. -/
-def befragungGemeindeDurchzufuehrenAb (stichtag : Datum) (stimmberechtigte vorgelegt : Nat) (beginn vorlage : Datum) : Option Wertung :=
-  mitFassung fassungGemeinde stichtag (befragungGemeindeDurchzufuehren stimmberechtigte vorgelegt beginn vorlage)
+def befragungGemeindeDurchzufuehrenAb (stichtag : Datum) (stimmberechtigte vorgelegt : Nat) (beginn vorlage : Datum)
+    (nachreichungMoeglich : Bool) : Option Wertung :=
+  mitFassung fassungGemeinde stichtag (befragungGemeindeDurchzufuehren stimmberechtigte vorgelegt beginn vorlage nachreichungMoeglich)
 
 /-- § 93 Abs 2 in der Fassung seit 1. Jänner 2025. -/
 def pauschaleCentAb (stichtag : Datum) (angepasst : Wertung) (art : Verfahren) (stimmberechtigte : Nat) : Option Nat :=
@@ -230,6 +254,6 @@ def pauschaleCentAb (stichtag : Datum) (angepasst : Wertung) (art : Verfahren) (
 /-- Vor den Fassungsdaten keine Antwort. -/
 theorem vbgBefr_fassung_grenze :
     pauschaleCentAb ⟨2024, 12, 31⟩ .nein .volksbegehrenLand 1000 = none ∧ pauschaleCentAb ⟨2025, 1, 1⟩ .nein .volksbegehrenLand 1000 = some 40000 ∧
-      befragungDurchzufuehrenAb ⟨2022, 6, 30⟩ 5000 ⟨2027, 3, 1⟩ ⟨2027, 5, 9⟩ = none := by decide +kernel
+      befragungDurchzufuehrenAb ⟨2022, 6, 30⟩ 5000 ⟨2027, 3, 1⟩ ⟨2027, 5, 9⟩ false = none := by decide +kernel
 
 end AustrianLawLean.VbgVolksabstG
