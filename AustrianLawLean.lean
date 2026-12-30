@@ -437,7 +437,6 @@ import AustrianLawLean.Alltagsfristen.AVG
 import AustrianLawLean.Alltagsfristen.AVRAG
 import AustrianLawLean.Alltagsfristen.BAO
 import AustrianLawLean.Alltagsfristen.BEinstG
-import AustrianLawLean.Alltagsfristen.BgldHKG
 import AustrianLawLean.Alltagsfristen.BgldJagdG
 import AustrianLawLean.Alltagsfristen.BStFG
 import AustrianLawLean.Alltagsfristen.DVG
@@ -1202,9 +1201,6 @@ import AustrianLawLean.BgldGO.Volksrechte
 import AustrianLawLean.BgldGO.Vorstand
 import AustrianLawLean.BgldGWO.Wahlrecht
 import AustrianLawLean.BgldGWO.Wahlvorschlag
-import AustrianLawLean.BgldHKV.Feuerungsanlagen
-import AustrianLawLean.BgldHKV.Maengel
-import AustrianLawLean.BgldHKV.Strafen
 import AustrianLawLean.BgldHKV.Ueberpruefung
 import AustrianLawLean.BgldIPPC.Strafen
 import AustrianLawLean.BgldJagdG.Abschuss
@@ -2404,7 +2400,6 @@ import AustrianLawLean.Fragen.Betriebsratsschutz
 import AustrianLawLean.Fragen.Betriebsratswahl
 import AustrianLawLean.Fragen.Betriebsvereinbarung
 import AustrianLawLean.Fragen.BgldGemeindebezuege
-import AustrianLawLean.Fragen.BgldHeizung
 import AustrianLawLean.Fragen.Bienen
 import AustrianLawLean.Fragen.BienenWanderung
 import AustrianLawLean.Fragen.Biersteuer

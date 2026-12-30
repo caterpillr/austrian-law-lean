@@ -439,7 +439,6 @@
 | [`Alltagsfristen/AVRAG.lean`](AustrianLawLean/Alltagsfristen/AVRAG.lean) | Übersichtsseite Fristen: Begründung der Kündigung verlangen (§ 15 AVRAG), Bewilligung der Kinderrehabilitation vorlegen (§ 14e AVRAG) | `avrag_begruendung_uebersicht`, `avrag_reha_uebersicht` |
 | [`Alltagsfristen/BAO.lean`](AustrianLawLean/Alltagsfristen/BAO.lean) | Übersichtsseite Fristen: § 212a Abs 7 BAO | `bao_nachfrist_nach_abweisung_ein_monat` |
 | [`Alltagsfristen/BEinstG.lean`](AustrianLawLean/Alltagsfristen/BEinstG.lean) | Übersichtsseite Fristen: Schlichtung (14 Tage) und Beschwerde gegen den Behindertenausschuss (6 Wochen) | `beinstg_fristen_uebersicht` |
-| [`Alltagsfristen/BgldHKG.lean`](AustrianLawLean/Alltagsfristen/BgldHKG.lean) | Übersichtsseite Fristen: Burgenland, Heizung melden und sanieren (§§ 23, 32 Bgld. HKG) | `bgldhkg_melden_vier_wochen`, `bgldhkg_sanieren_acht_wochen` |
 | [`Alltagsfristen/BgldJagdG.lean`](AustrianLawLean/Alltagsfristen/BgldJagdG.lean) | Übersichtsseite Fristen: Burgenland, Hasen in der Baumschule selbst erlegen erst nach 48 Stunden (§ 101 Bgld. JagdG) | `bgld_baumschule_48_stunden` |
 | [`Alltagsfristen/BStFG.lean`](AustrianLawLean/Alltagsfristen/BStFG.lean) | Übersichtsseite Fristen: Rechnung einer Stiftung oder eines Fonds des Bundes (§ 20 BStFG) | `bstfg_rechnung_uebermitteln` |
 | [`Alltagsfristen/DVG.lean`](AustrianLawLean/Alltagsfristen/DVG.lean) | Übersichtsseite Fristen: Vorstellung gegen ein Dienstrechtsmandat (§ 9 Abs 3 DVG) | `dvg_vorstellung_zwei_wochen` |
@@ -1198,9 +1197,6 @@
 | [`BgldGO/Vorstand.lean`](AustrianLawLean/BgldGO/Vorstand.lean) | §§ 17 Abs 1, 26, 41 Abs 1 und 2 BgldGO 2003 | `bgld_absetzung_braucht_beteiligung`, `bgld_absetzung_grenzen_beispiel`, `bgld_vorstand_groesse`, `bgld_misstrauen_vorstandsmitglied_offen` |
 | [`BgldGWO/Wahlrecht.lean`](AustrianLawLean/BgldGWO/Wahlrecht.lean) | §§ 16 bis 19a GWO Bgld (Wahlrecht, Wohnsitz, Ausschluss, Wählbarkeit) | `wohnsitz_mittelpunkt`, `hauptwohnsitz_und_ausschlussgrund`, `ausschluss_grenzen` |
 | [`BgldGWO/Wahlvorschlag.lean`](AustrianLawLean/BgldGWO/Wahlvorschlag.lean) | §§ 3, 31, 106 GWO Bgld (Stichtag, Frist 58 Tage mit Verschiebung, Unterschriften) | `bgld_frist_karfreitag`, `fristEnde_nie_frueher`, `bgld_stichtag_grenzen` |
-| [`BgldHKV/Feuerungsanlagen.lean`](AustrianLawLean/BgldHKV/Feuerungsanlagen.lean) | §§ 23 Abs 2, 25 Abs 2, 27 Abs 1, 28 Abs 1 und 2, 36a, 36b Bgld. HKG | `gas_klein_vier_jahre`, `bgldhkv_meldung_grenze`, `umfassend_fenster` |
-| [`BgldHKV/Maengel.lean`](AustrianLawLean/BgldHKV/Maengel.lean) | §§ 32 Abs 1, 2, 4, 5a, 5b, 6, 35a Abs 4 und 6, 36 Abs 1 Bgld. HKG | `bgldhkv_erneuerung_grenzen`, `sanierung_grenze`, `heizsaison_kein_verbot` |
-| [`BgldHKV/Strafen.lean`](AustrianLawLean/BgldHKV/Strafen.lean) | § 51 Abs 1 Z 19, 20, 27, 30 Bgld. HKG | `genau_zwoelf_kw`, `meldung_strafbar_grenze` |
 | [`BgldHKV/Ueberpruefung.lean`](AustrianLawLean/BgldHKV/Ueberpruefung.lean) | §§ 39 Abs 1, 42a Abs 1 Bgld. HKV 2019 | `zwoelf_kw_grenze`, `fassungsgrenze_offen`, `verordnung_gegen_gesetz` |
 | [`BgldIPPC/Strafen.lean`](AustrianLawLean/BgldIPPC/Strafen.lean) | § 29 Bgld. IPPC-Anlagengesetz (Strafrahmen 3 500 Euro, Gerichtsvorbehalt, Geltung ab 27. April 2021) | `BgldIPPC.Strafen.bgld_geldstrafe_nur_wenn` |
 | [`BgldJagdG/Abschuss.lean`](AustrianLawLean/BgldJagdG/Abschuss.lean) | §§ 82, 84, 85, 162 Burgenländisches Jagdgesetz 2017: Rehwildplan bis 1. Februar, Schweigen bis 1. April, 20 % Toleranz, Strafen | `toleranz_aufgerundet`, `plan_gilt_nur_rehwild` |
