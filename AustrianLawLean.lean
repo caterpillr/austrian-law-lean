@@ -2243,6 +2243,7 @@ import AustrianLawLean.FeiertagsruheG.Vergleich
 import AustrianLawLean.FernsehExklG.Exklusivrechte
 import AustrianLawLean.FeZG.Zuschuss
 import AustrianLawLean.FeZGV.Hoehe
+import AustrianLawLean.FGasG.Strafen
 import AustrianLawLean.FHG.Abschluss
 import AustrianLawLean.FHG.Akkreditierung
 import AustrianLawLean.FHG.Anerkennung
@@ -2554,6 +2555,7 @@ import AustrianLawLean.Fragen.CampingplatzKtnNoe
 import AustrianLawLean.Fragen.CampingplatzVerfahren
 import AustrianLawLean.Fragen.CampingplatzWeitere
 import AustrianLawLean.Fragen.ChancengleichheitLaender
+import AustrianLawLean.Fragen.ChemieGefahrgut
 import AustrianLawLean.Fragen.Datenschutz
 import AustrianLawLean.Fragen.Denkmalschutz
 import AustrianLawLean.Fragen.DienstgeberabgabeAllgemein
@@ -5923,6 +5925,7 @@ import AustrianLawLean.SPG.Videoueberwachung
 import AustrianLawLean.SPG.VorbeugenderSchutz
 import AustrianLawLean.SPG.Wegweisung
 import AustrianLawLean.SPG.Zwang
+import AustrianLawLean.SprengmG.Besitz
 import AustrianLawLean.StabAbgG.Abgabe
 import AustrianLawLean.StAGDV.Aufbewahrung
 import AustrianLawLean.StartWG.Kern
