@@ -35,6 +35,10 @@ VStG („Beraten“ statt Strafen) ist nach Abs 4 ausgeschlossen.
 Am 29. Dezember 2026 abgefragt (Titel des Gesetzes, VwGH, LVwG und VfGH): kein Rechtssatz zu diesem Gesetz verzeichnet.
 Dieses Modul trifft keine Rechtsprechungsaussage.
 
+## Befunde
+
+* Die Höchststrafe ist seit 2017 unverändert: 21 000 Euro, Ersatzfreiheitsstrafe bis zu sechs Wochen (`whlkg_strafe_hoechstens`).
+
 ## Nicht modelliert
 
 * Die Tatbestände des Abs 1 im Einzelnen (Z 1 bis 4, 6 und 7), Abs 3 Satz 2 (Mitverantwortung bei mangelnder Sorgfalt).
@@ -58,7 +62,9 @@ structure Rahmen where
 def giltAb : Datum := ⟨2017, 12, 19⟩
 
 /-- § 34 Abs 2: bis zu 21 000 Euro, Ersatzfreiheitsstrafe bis zu sechs Wochen; für eine Tat vor dem 19. Dezember 2017 `none`.
-@key 20000505/p34/abs2 -/
+@key 20000505/p34/abs2
+@nicht-modelliert 20000505/p34/abs1: Tatbestände im Einzelnen; `strafrahmen` setzt eine Übertretung nach Abs 1 voraus
+@nicht-modelliert 20000505/p34/abs4: Ausschluss des § 33a VStG, keine eigene Rechnung -/
 def strafrahmen (tat : Datum) : Option Rahmen :=
   if Datum.lt tat giltAb then none else some ⟨2100000, 6⟩
 

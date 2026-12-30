@@ -29,8 +29,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 Modelliert ist der Rechtsstand ab dem 5. Juni 2016 (Inkrafttreten des Gesetzes laut RIS). Für einen Stichtag davor liefert
-`pruefplan` „nicht modelliert“. Das Frühjahr 2020 ändert hier nichts: Die Fristen sind Pflichten aus dem Gesetz und keine
-Verfahrensfristen (COVID-19-Verwaltungsgesetze hemmen sie nicht).
+`pruefplan` „nicht modelliert“. Die Fristen sind Pflichten aus dem Gesetz und keine
+Verfahrensfristen; die COVID-19-Regeln zu Verfahrensfristen erfassen sie nicht. Ob Wiener Landesrecht im Frühjahr 2020
+Prüffristen verlängert hat, wurde nicht geprüft.
 
 ## Rechtsprechung
 
@@ -48,7 +49,23 @@ Dieses Modul trifft keine Rechtsprechungsaussage.
 * **§ 21 Abs 3.** Fällt das Ende des Überprüfungszeitraums auf einen freien Tag, sagt das Gesetz nichts über eine
   Verschiebung; bis zum nächsten Werktag ist das Ergebnis `offen`.
 
+* **Raumheizgeräte.** § 21 Abs 1 nimmt sie von der „Überprüfung und Überwachung“ aus; § 13 Abs 1 spricht zugleich von einer
+  außerordentlichen Überprüfung (§ 24) bei Raumheizgeräten. `pruefplan` sagt nur etwas über die erste und die wiederkehrende
+  Überprüfung; `ausserordentlich` prüft die Ausnahme nicht.
+* **Biogas.** § 2 Z 39 zählt Biogas zu den nicht standardisierten biogenen Brennstoffen; es ist zugleich Gas. Unter 26 kW
+  nennen Z 1 (vier Jahre) und Z 3 lit a (jährlich) verschiedene Abstände: `offen`.
+
+## Befunde
+
+* Gasheizkessel unter 26 kW werden mindestens alle vier Jahre, bis unter 50 kW alle zwei, sonst jährlich überprüft
+  (`pruefplan_gas_klein`); Blockheizkraftwerke immer jährlich.
+* Für nicht mit Gas befeuerte Warmwasserbereiter unter 26 kW ordnet die Aufzählung keinen Abstand eindeutig zu
+  (`warmwasser_lesarten`).
+
 ## Nicht modelliert
+
+* § 1 Abs 2 und 3 (Anlagen zur Raumheizung und Warmwasserbereitung, am 5. Juni 2016 schon gesetzte Kachelöfen, Angelegenheiten
+  des Bundes wie Gewerbe und Industrie): Die Funktionen setzen voraus, dass die Anlage unter das Gesetz fällt.
 
 * § 21 Abs 1 Satz 2 (kontinuierliche Überwachung über 10 MW), Abs 2 (Inhalt der Überprüfung), Abs 4 (Verständigung durch die
   Überwachungsstelle), § 22 Abs 2 bis 4 (Messung und Prüfbericht), § 22a (mittelgroße Feuerungsanlagen), § 23 Abs 2 bis 5.
@@ -69,6 +86,8 @@ open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 fossile Brennstoffe, `nichtStandardisiert` nicht standardisierte biogene. -/
 inductive Brennstoff where
   | gas
+  /-- Gas, das zugleich nicht standardisierter biogener Brennstoff ist (§ 2 Z 39). -/
+  | biogas
   | standardisiert
   | nichtStandardisiert
   deriving DecidableEq, Repr
@@ -117,7 +136,7 @@ inductive Abstand where
 /-- § 22 Abs 1 Z 1: Ist die erste Überprüfung (binnen vier Wochen) eine umfassende?
 @key 20000505/p22/abs1/z1 -/
 def erstUmfassend (a : Anlage) : Bool :=
-  a.art == .bhkw || a.brennstoff == .nichtStandardisiert || decide (400000 < a.nennwaermeW)
+  a.art == .bhkw || a.brennstoff == .nichtStandardisiert || a.brennstoff == .biogas || decide (400000 < a.nennwaermeW)
 
 /-- § 22 Abs 1 Z 2 und 3: Abstand der wiederkehrenden umfassenden Überprüfung nach der Brennstoffwärmeleistung; `none`, wenn
 unter 1 MW keine wiederkehrende umfassende vorgesehen ist.
@@ -135,13 +154,15 @@ def einfachAlle (a : Anlage) : Abstand :=
   | .bhkw => .jahre 1
   | .feuerung =>
     if 50000 ≤ a.nennwaermeW then .jahre 1
+    else if a.brennstoff == .biogas then
+      if a.nennwaermeW < 26000 then .offen else .jahre 1
     else if a.brennstoff == .gas && a.nennwaermeW < 26000 then .jahre 4
     else if a.brennstoff == .nichtStandardisiert then .jahre 1
     else .jahre 2
   | .warmwasser =>
     if a.nennwaermeW < 26000 then
       if a.brennstoff == .gas then .jahre 4 else .offen
-    else if a.brennstoff == .nichtStandardisiert then .jahre 1
+    else if a.brennstoff == .nichtStandardisiert || a.brennstoff == .biogas then .jahre 1
     else if 50000 ≤ a.nennwaermeW then .offen
     else .jahre 2
 
@@ -164,7 +185,18 @@ inductive Ergebnis where
 /-- Beginn der Geltung. -/
 def inKraft : Datum := ⟨2016, 6, 5⟩
 
-/-- §§ 21 bis 23 zusammen: Ausnahme zuerst, dann erste und wiederkehrende Überprüfungen. -/
+/-- §§ 21 bis 23 zusammen: Ausnahme zuerst, dann erste und wiederkehrende Überprüfungen.
+@nicht-modelliert 20000505/p21/abs2: Inhalt der Überprüfung (Prüfpunkte)
+@nicht-modelliert 20000505/p21/abs4: wer die Überprüfung veranlasst und die Verständigung durch die Überwachungsstelle
+@nicht-modelliert 20000505/p22/abs2: Messverfahren
+@nicht-modelliert 20000505/p22/abs3: Einhaltung der Grenzwerte nach Messergebnis
+@nicht-modelliert 20000505/p22/abs4: Prüfbericht und seine Aufbewahrung
+@nicht-modelliert 20000505/p23/abs2: Messung und Messgrößen
+@nicht-modelliert 20000505/p23/abs3: Nachweis für NOx bei atmosphärischen Brennern
+@nicht-modelliert 20000505/p23/abs4: Einhaltung der Grenzwerte nach Messergebnis
+@nicht-modelliert 20000505/p23/abs5: Prüfbericht, Aufbewahrung und Plakette
+@nicht-modelliert 20000505/p23/abs7: entfallen
+@nicht-modelliert 20000505/p23/abs8: entfallen -/
 def pruefplan (stichtag : Datum) (a : Anlage) (l : Ausnahmelage) : Ergebnis :=
   if Datum.lt stichtag inKraft then .nichtModelliert
   else if ausgenommen l then .ausgenommen
@@ -190,12 +222,12 @@ def dritterFolgemonatEnde (d : Datum) : Datum :=
   let m0 := d.monat - 1 + 3
   ⟨d.jahr + m0 / 12, m0 % 12 + 1, Datum.tageImMonat (d.jahr + m0 / 12) (m0 % 12 + 1)⟩
 
-/-- § 21 Abs 3 Satz 2: Liegt eine Überprüfung am `tag` im Überprüfungszeitraum? `none` vor dem Stichtag (das Gesetz sagt dazu
+/-- § 21 Abs 3 Satz 2 (nur wiederkehrende Überprüfungen, `n` ab 1): Liegt eine Überprüfung am `tag` im Überprüfungszeitraum? `none` vor dem Stichtag (das Gesetz sagt dazu
 nichts).
 @key 20000505/p21/abs3/satz2 -/
 def imZeitraum (inbetriebnahme : Datum) (k n : Nat) (tag : Datum) : Option Wertung :=
   let s := stichtagNr inbetriebnahme k n
-  if Datum.lt tag s then none
+  if n == 0 || Datum.lt tag s then none
   else some (rechtzeitigMitOderOhneVerschiebung (dritterFolgemonatEnde s) tag)
 
 /-- Anlässe der außerordentlichen Überprüfung nach § 24 Abs 1. -/
@@ -327,6 +359,14 @@ theorem ausserordentlich_faelle :
     ausserordentlich (.beschickungsartGeaendert false) = .keineNachParagraf24 ∧
     ausserordentlich .anzeichenEinerStoerung = .unverzueglich := by
   decide
+
+/-- Biogas: unter 26 kW offen, darüber jährlich, erste Überprüfung umfassend. Die erste Überprüfung ist keine wiederkehrende
+(`n = 0`). -/
+theorem biogas_lesart :
+    einfachAlle ⟨.feuerung, .biogas, 25999, 0⟩ = .offen ∧ einfachAlle ⟨.feuerung, .biogas, 26000, 0⟩ = .jahre 1 ∧
+    einfachAlle ⟨.warmwasser, .biogas, 30000, 0⟩ = .jahre 1 ∧ erstUmfassend ⟨.feuerung, .biogas, 10000, 0⟩ = true ∧
+    imZeitraum ⟨2022, 3, 10⟩ 4 0 ⟨2022, 3, 10⟩ = none := by
+  decide +kernel
 
 example : altanlageFristEnde = ⟨2018, 6, 5⟩ := by decide
 

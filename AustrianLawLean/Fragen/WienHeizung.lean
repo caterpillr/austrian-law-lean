@@ -15,7 +15,8 @@ namespace AustrianLawLean.Fragen.WienHeizung
 open AustrianLawLean.WHLKG.Heizanlagen AustrianLawLean.WHLKG.Maengel AustrianLawLean.WHLKG.Inspektion AustrianLawLean.WHLKG.Strafen
 
 /-- **Frage:** Sie haben in Wien eine Gastherme mit 24 kW. Muss sie alle zwei Jahre überprüft werden?
-    **Antwort:** Nein. Bei Gasgeräten unter 26 kW genügt eine Überprüfung mindestens alle vier Jahre (§ 23 Abs 1 Z 1 WHLKG). -/
+    **Antwort:** Nein. Bei Gasheizkesseln und Gas-Warmwasserbereitern unter 26 kW genügt eine Überprüfung mindestens alle vier
+    Jahre (§ 23 Abs 1 Z 1 WHLKG). -/
 theorem frage_gastherme_vier_jahre : einfachAlle ⟨.feuerung, .gas, 24000, 26000⟩ = .jahre 4 := by decide
 
 /-- **Frage:** Sie haben in Wien einen Gaskessel mit genau 26 kW. Muss er alle zwei Jahre überprüft werden?
@@ -23,12 +24,13 @@ theorem frage_gastherme_vier_jahre : einfachAlle ⟨.feuerung, .gas, 24000, 2600
 theorem frage_gas_26kw : einfachAlle ⟨.feuerung, .gas, 26000, 28000⟩ = .jahre 2 := by decide
 
 /-- **Frage:** Sie heizen in Wien mit einem Ölkessel mit 30 kW. Kommt die Überprüfung alle zwei Jahre?
-    **Antwort:** Ja. Für standardisierte Brennstoffe unter 50 kW gilt dieser Abstand (§ 23 Abs 1 Z 2 WHLKG). -/
+    **Antwort:** Ja. Für standardisierte biogene oder fossile Brennstoffe unter 50 kW gilt dieser Abstand (§ 23 Abs 1 Z 2 WHLKG). -/
 theorem frage_oelkessel : einfachAlle ⟨.feuerung, .standardisiert, 30000, 33000⟩ = .jahre 2 := by decide
 
-/-- **Frage:** Sie haben in Wien einen Kaminofen. Muss er nach diesem Gesetz überprüft werden?
-    **Antwort:** Nein. Raumheizgeräte wie Konvektoren sind von der Überprüfung nach diesem Gesetz ausgenommen; Pflichten aus anderen
-    Vorschriften, etwa zum Kehren, bleiben davon unberührt (§ 21 Abs 1 WHLKG). -/
+/-- **Frage:** Sie haben in Wien einen Kaminofen. Muss er nach diesem Gesetz regelmäßig überprüft
+    werden?
+    **Antwort:** Nein. Raumheizgeräte wie Konvektoren sind von der ersten und wiederkehrenden Überprüfung ausgenommen. Ob nach
+    einer Störung eine außerordentliche Überprüfung nötig ist, ist offen, und Kehrpflichten bleiben unberührt (§ 21 Abs 1 WHLKG). -/
 theorem frage_kaminofen :
     pruefplan ⟨2026, 12, 29⟩ ⟨.feuerung, .standardisiert, 8000, 9000⟩ ⟨false, none, false, true, false⟩ = .ausgenommen := by
   decide
@@ -61,8 +63,9 @@ theorem frage_wienheizung_fuenf_jahre : hoechstfrist (musterSanierung 150 110) =
 theorem frage_wienheizung_stilllegung : stilllegungAufzutragen true false = true := by decide
 
 /-- **Frage:** Ihr Wohnhaus in Wien hat eine Heizanlage mit 100 kW. Muss sie alle fünf Jahre inspiziert werden?
-    **Antwort:** Ja, sofern keine der Befreiungen zutrifft, etwa ein gleichwertiger Energieleistungsvertrag. Seit 15. Juli 2026
-    gilt das ab mehr als 70 kW (§ 23a Abs 1 WHLKG). -/
+    **Antwort:** Ja, sofern keine Befreiung zutrifft, etwa ein gleichwertiger Energieleistungsvertrag oder eine passende
+    Gebäudeautomatisierung. Seit 15. Juli 2026 gilt das ab mehr als 70 kW, wobei Wärme- und Kälteerzeuger zusammenzählen
+    (§ 23a Abs 1, 7 und 8 WHLKG). -/
 theorem frage_inspektion_100kw : inspektion ⟨2026, 12, 29⟩ (muster .heizung 100000) = .alle 5 := by decide
 
 /-- **Frage:** Ihre Heizung in Wien hat 60 kW. Muss sie noch regelmäßig inspiziert werden?
