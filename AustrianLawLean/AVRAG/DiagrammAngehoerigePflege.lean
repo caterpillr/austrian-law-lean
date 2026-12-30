@@ -208,7 +208,7 @@ def geldBaum : Baum LageG BlattG :=
   sicherJa "vers" "Vor dem Beginn 3 Monate\nin diesem Job voll\nversichert?" LageG.versichert norGeld linkGeld
     (sicherJa "zwei" "Höchstens 2 Monate\nseit dem Beginn?" LageG.zweiMonate norGeld linkGeld
       (sicherNein "vorb" "Schon wieder zurück?" LageG.vorbei norGeld linkGeld (.blatt .abBeginn)
-        (sicherNein "nur" "Ging es nur um die\n2 oder 4 Wochen ohne\nVereinbarung?" LageG.nurAnspruch norGeld linkGeld (.blatt .abBeginn) (.blatt .spaet)))
+        (sicherNein "nur" "Nur die 2 oder 4 Wochen\nPflegekarenz oder -teilzeit\nohne Vereinbarung? (Nein\nbei Hospiz und Kinder-Reha.)" LageG.nurAnspruch norGeld linkGeld (.blatt .abBeginn) (.blatt .spaet)))
       (sicherNein "vorb2" "Schon wieder zurück?" LageG.vorbei norGeld linkGeld (.blatt .abAntrag) (.blatt .spaet)))
     (.blatt .versicherung)
 

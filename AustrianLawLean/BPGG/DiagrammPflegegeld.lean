@@ -247,7 +247,7 @@ def stufe3Frage (l : LageM) : Wertung := Wertung.oder (abVierzehn LageM.rollstuh
 
 def mindestBaum : Baum LageM BlattM :=
   .fragen3 "taub" "Blind und so stark hörbehindert,\ndass Verständigung durch Hören\nnicht geht (ab 3 Jahren)?" (abDrei LageM.taubblind) nor4a linkMindest (.blatt .m5)
-    (.fragen2 "arme" "Ab 14 überwiegend (auch in der\nWohnung) auf den Rollstuhl angewiesen\n(Querschnitt, beide Beine amputiert,\nMS, Muskeldystrophie, Cerebralparese\nodgl.) und Arme deutlich eingeschränkt?" mitArmen nor4a linkMindest .offen (.blatt .m5)
+    (.fragen2 "arme" "Ab 14 überwiegend (auch in der\nWohnung) auf den Rollstuhl angewiesen\n(Querschnitt, beide Beine amputiert,\nMS, erbliche Muskeldystrophie oder\nCerebralparese) und Arme deutlich eingeschränkt?" mitArmen nor4a linkMindest .offen (.blatt .m5)
       (.fragen2 "inko" "Rollstuhl wie oben mit Harn- oder\nStuhlinkontinenz, oder laut\nAugenarzt blind (ab 3 Jahren)?" stufe4Frage nor4a linkMindest .offen (.blatt .m4)
         (.fragen2 "roll" "Rollstuhl wie oben, oder\nlaut Augenarzt hochgradig\nsehbehindert (ab 3 Jahren)?" stufe3Frage nor4a linkMindest .offen (.blatt .m3) (.blatt .keine))))
     (.blatt .offen)

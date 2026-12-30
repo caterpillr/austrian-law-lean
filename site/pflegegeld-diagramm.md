@@ -24,7 +24,7 @@ Den Zuschlag zählen Sie zu den Stunden und gehen damit in Bild 1.
 
 ## Bild 4: Gibt es eine Mindeststufe?
 
-Wer überwiegend auf den Rollstuhl angewiesen ist (auch in der Wohnung, nicht nur draußen) oder schwer sehbehindert ist, hat eine Mindeststufe. Ergeben die Stunden mehr, gilt die höhere Stufe. Die Stufen werden nicht addiert.
+Wer überwiegend auf den Rollstuhl angewiesen ist (auch in der Wohnung, nicht nur draußen) oder schwer sehbehindert ist, hat eine Mindeststufe. Beim Rollstuhl zählen nur die im Bild genannten Ursachen, die Liste im Gesetz ist abschließend. Ergeben die Stunden mehr, gilt die höhere Stufe. Die Stufen werden nicht addiert.
 
 <!-- SVG:pflegegeld-mindeststufe|Entscheidungsbaum: Mindeststufe bei Rollstuhl und Sehbehinderung -->
 
