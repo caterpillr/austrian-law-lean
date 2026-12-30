@@ -1,0 +1,143 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Biozidproduktegesetz 2020: Strafbestimmungen (§ 21)
+
+Fassung: RIS, Bundesrecht, Biozidproduktegesetz (Gesetzesnummer 20008465), geltende Fassung am 30. Dezember 2026.
+Fassung: § 21 (`NOR40223603`), § 25 (`NOR40256654`).
+§ 21 Abs 1 und 2 in der Fassung BGBl. I Nr. 53/2020 (Dokument `NOR40223603`, ab 18. 7. 2020 nach § 25 Abs 11, der sie
+„mit dem der Kundmachung folgenden Tag“ in Kraft setzt). Die frühere Fassung (`NOR40152292`, 1. 9. 2013 bis 17. 7. 2020) ist
+hier nicht modelliert: Für Taten davor antwortet das Modell `nichtModelliert`, nie mit den heutigen Beträgen.
+
+Die Tatbestände des § 21 Abs 1 Z 1 bis 20 und die Zuwiderhandlung nach Abs 2 sind Tatfragen. Sie gehen als Wertungen
+(`ja`, `nein`, `offen`) in `Tat` ein, nicht als 20 Aufzählungsglieder. Ob eine Handlung unter Z 7 oder Z 10 fällt, ist eine
+Rechtsfrage des Einzelfalls und steht im Modell nicht fest.
+
+* **§ 21 Abs 1 Satzteil 1:** Verwaltungsübertretung, „mit Geldstrafe von mindestens 500,- Euro bis zu 20 180,- Euro, im
+  Wiederholungsfall bis zu 40 360,- Euro“. Die Untergrenze gilt für beide Fälle. Der Schlussteil gilt für alle Ziffern 1 bis 20.
+* **§ 21 Abs 1 letzter Satz und Abs 2 letzter Satz:** „Der Versuch ist strafbar.“ Der Rahmen ist für Versuch und Vollendung
+  gleich; das Modell unterscheidet beides nicht.
+* **§ 21 Abs 2:** Zuwiderhandlung gegen die Biozidprodukteverordnung, das Gesetz, Verordnungen, Bescheide oder sonstige
+  Anordnungen, „wenn die Tat nicht bereits nach Abs. 1 strafbar ist“: „Geldstrafe bis zu 5 090,- Euro, im Wiederholungsfall bis zu
+  10 180,- Euro“. Keine Untergrenze.
+* **§ 21 Abs 3:** Tatort bei Verbringen nach Österreich (nicht modelliert, siehe unten).
+
+Ein Wiederholungsfall ist im Gesetz nicht bestimmt. Die Wertung `wiederholung` ist daher eine Eingabe, die der Rechtsanwender
+setzt (eine Lesart des Begriffs wird nicht festgelegt). Beträge in ganzen Cent.
+
+## Geltungsbeginn
+
+`strafrahmen` gibt für eine Tat vor dem 18. Juli 2020 `nichtModelliert` aus. Die Beträge der früheren Fassung sind nicht
+gelesen (sie stehen in `NOR40152292`); daher wird keine Strafe davor berechnet.
+
+## Rechtsprechung
+
+Abfrage im RIS (Normsuche „Biozidproduktegesetz“ bei Vwgh, Lvwg und Vfgh): keine Entscheidung zu § 21 gefunden.
+
+## Befunde
+
+* **Strafrahmen nach Tatbestand (`strafrahmen`):** Trifft Abs 1 zu, gilt Untergrenze 500 Euro und Obergrenze 20 180 Euro,
+  bei Wiederholung 40 360 Euro. Trifft nur Abs 2 zu, gibt es keine Untergrenze, Obergrenze 5 090 Euro, bei Wiederholung 10 180 Euro.
+* **Vorrang des Abs 1:** Ist eine Tat nach Abs 1 strafbar, tritt Abs 2 zurück (`strafrahmen_abs1_vorrang`).
+* **Keine Strafe ohne Tatbestand:** Erfüllt die Tat weder Abs 1 noch Abs 2, ist sie nach diesem Paragraphen nicht strafbar
+  (`keinTatbestand`). Das heißt nicht, dass die Handlung nach anderem Recht erlaubt ist.
+
+## Nicht modelliert
+
+* Tatort bei Verbringen nach Österreich (§ 21 Abs 3), Anwendung der Biozidprodukteverordnung in der Fassung bei Inkrafttreten (Abs 4).
+* Verantwortlichkeit (§ 22), Verfall (§ 19), Verjährung und Strafbemessung nach VStG (§ 31 VStG: ein Jahr seit 1. 7. 2013 nicht geprüft).
+* Die frühere Fassung von § 21 (vor 18. 7. 2020).
+* Die 20 Tatbestände selbst: Ihre Auslegung ist eine Tatfrage im Einzelfall und hier als Eingabe gehalten.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: § 21 Biozidproduktegesetz (Strafrahmen, Wiederholung, Stichtag 18. 7. 2020) | `strafrahmen`, `strafrahmen_abs1_vorrang`
+
+namespace AustrianLawLean.BiozidG.Strafen
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-- Geldstrafe in ganzen Cent: Untergrenze (`none`, wenn das Gesetz keine bestimmt) und Obergrenze. -/
+structure Rahmen where
+  /-- Untergrenze in Cent; `none` heißt: keine gesetzliche Untergrenze. -/
+  untergrenze : Option Nat
+  /-- Obergrenze in Cent. -/
+  obergrenze : Nat
+  deriving DecidableEq, Repr
+
+/-- Eingaben zu einer Tat nach § 21. -/
+structure Tat where
+  /-- Tag der Tat (die Fassung richtet sich danach, § 1 Abs 2 VStG). -/
+  tatzeit : Datum
+  /-- § 21 Abs 1 Z 1 bis 20: die Tat erfüllt einen der Tatbestände (Tatfrage, Eingabe). -/
+  abs1 : Wertung
+  /-- § 21 Abs 2: Zuwiderhandlung gegen die Biozidprodukteverordnung, das Gesetz, eine Verordnung, einen Bescheid
+      oder eine Anordnung (Tatfrage, Eingabe). -/
+  abs2 : Wertung
+  /-- Wiederholungsfall (Eingabe; das Gesetz bestimmt ihn nicht). -/
+  wiederholung : Wertung
+  deriving Repr
+
+/-- Ergebnis des Strafrahmens. -/
+inductive Ergebnis where
+  /-- Die Tat ist nach § 21 strafbar, mit diesem Rahmen. -/
+  | strafbar (r : Rahmen)
+  /-- Die Tat erfüllt weder Abs 1 noch Abs 2 (nicht: erlaubt). -/
+  | keinTatbestand
+  /-- Eine Tatfrage oder der Wiederholungsfall ist offen. -/
+  | offen
+  /-- Die Tat liegt vor dem 18. 7. 2020: die frühere Fassung ist hier nicht modelliert. -/
+  | nichtModelliert
+  deriving DecidableEq, Repr
+
+/-- Beginn der Fassung nach § 25 Abs 11: der Tag nach der Kundmachung von BGBl. I Nr. 53/2020 (RIS: 18. 7. 2020). -/
+def stichtag : Datum := ⟨2020, 7, 18⟩
+
+/-- Der Strafrahmen einer Tat nach § 21 Abs 1 und 2 in der Fassung ab 18. 7. 2020. -/
+def strafrahmen (t : Tat) : Ergebnis :=
+  if t.tatzeit.lt stichtag then .nichtModelliert
+  else match t.abs1 with
+    | .ja => match t.wiederholung with
+      | .ja => .strafbar ⟨some 50000, 4036000⟩
+      | .nein => .strafbar ⟨some 50000, 2018000⟩
+      | .offen => .offen
+    | .offen => .offen
+    | .nein => match t.abs2 with
+      | .ja => match t.wiederholung with
+        | .ja => .strafbar ⟨none, 1018000⟩
+        | .nein => .strafbar ⟨none, 509000⟩
+        | .offen => .offen
+      | .nein => .keinTatbestand
+      | .offen => .offen
+
+/-! ## Nicht-Leerheit: jedes Ergebnis wird erreicht -/
+
+example : strafrahmen ⟨⟨2021, 1, 1⟩, .ja, .nein, .nein⟩ = .strafbar ⟨some 50000, 2018000⟩ := by decide
+example : strafrahmen ⟨⟨2021, 1, 1⟩, .ja, .nein, .ja⟩ = .strafbar ⟨some 50000, 4036000⟩ := by decide
+example : strafrahmen ⟨⟨2021, 1, 1⟩, .nein, .ja, .nein⟩ = .strafbar ⟨none, 509000⟩ := by decide
+example : strafrahmen ⟨⟨2021, 1, 1⟩, .nein, .ja, .ja⟩ = .strafbar ⟨none, 1018000⟩ := by decide
+example : strafrahmen ⟨⟨2021, 1, 1⟩, .nein, .nein, .nein⟩ = .keinTatbestand := by decide
+example : strafrahmen ⟨⟨2021, 1, 1⟩, .offen, .nein, .nein⟩ = .offen := by decide
+example : strafrahmen ⟨⟨2020, 7, 17⟩, .ja, .nein, .nein⟩ = .nichtModelliert := by decide
+
+/-! ## Grenzen: Stichtag und Vorrang -/
+
+/-- Der Tag der Fassung zählt: am 18. 7. 2020 gilt der Rahmen, am 17. 7. 2020 nicht. -/
+example : strafrahmen ⟨⟨2020, 7, 18⟩, .ja, .nein, .nein⟩ = .strafbar ⟨some 50000, 2018000⟩ ∧
+    strafrahmen ⟨⟨2020, 7, 17⟩, .ja, .nein, .nein⟩ = .nichtModelliert := by
+  decide
+
+/-- Ist Abs 1 erfüllt, ändert Abs 2 nichts: `ja` bei Abs 1 entscheidet. -/
+theorem strafrahmen_abs1_vorrang (t : Tat) (h : t.abs1 = .ja) (hz : t.tatzeit.lt stichtag = false)
+    (hw : t.wiederholung = .nein) : strafrahmen t = .strafbar ⟨some 50000, 2018000⟩ := by
+  simp [strafrahmen, h, hz, hw]
+
+/-- Ohne Tatbestand nach Abs 1 und Abs 2 gibt es keine Strafe nach diesem Paragraphen (nach dem Stichtag). -/
+theorem keinTatbestand_nach_stichtag (t : Tat) (h1 : t.abs1 = .nein) (h2 : t.abs2 = .nein)
+    (hz : t.tatzeit.lt stichtag = false) : strafrahmen t = .keinTatbestand := by
+  simp [strafrahmen, h1, h2, hz]
+
+end AustrianLawLean.BiozidG.Strafen
