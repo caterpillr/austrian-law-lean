@@ -105,7 +105,7 @@ def pvBaum : Baum Antworten Kasten :=
       (.blatt pv_vereinf)))
 def pvDiagramm : Diagramm := zeichnen "Solaranlage (Photovoltaik) in Niederösterreich" id pvBaum
 
-def cp_bew : Kasten := ⟨"cp-bew", "Baubewilligung nötig,\nvielleicht im\nvereinfachten\nVerfahren. Erst\nbeginnen, wenn sie\nda ist\nBaubeginn vorher\nmelden.", .ende, "LNO40085453", linkNOeBO⟩
+def cp_bew : Kasten := ⟨"cp-bew", "Baubewilligung nötig,\nvielleicht im\nvereinfachten\nVerfahren. Erst\nbeginnen, wenn sie\nda ist.\nBaubeginn vorher\nmelden.", .ende, "LNO40085453", linkNOeBO⟩
 def cp_bew2 : Kasten := ⟨"cp-bew2", "Baubewilligung nötig.\nErst beginnen, wenn\nsie da ist, am besten\nrechtskräftig.\nBaubeginn vorher\nmelden.", .ende, "LNO40085452", linkNOeBO⟩
 /-- Carport in Niederösterreich. -/
 def cpBaum : Baum Antworten Kasten :=
@@ -116,7 +116,7 @@ def cpDiagramm : Diagramm := zeichnen "Carport in Niederösterreich" id cpBaum
 
 def zn_vereinf : Kasten := ⟨"zn-vereinf", "Bewilligung im\nvereinfachten\nVerfahren.\nErst beginnen, wenn\nsie da ist.\nBaubeginn vorher\nmelden.", .ende, "LNO40085453", linkNOeBO⟩
 def zn_bew : Kasten := ⟨"zn-bew", "Baubewilligung nötig.\nErst beginnen, wenn\nsie da ist, am besten\nrechtskräftig.\nBaubeginn vorher\nmelden.", .ende, "LNO40085452", linkNOeBO⟩
-def zn_bew2 : Kasten := ⟨"zn-bew2", "Baubewilligung nötig,\nvielleicht im\nvereinfachten\nVerfahren. Erst\nbeginnen, wenn sie\nda ist\nBaubeginn vorher\nmelden.", .ende, "LNO40085453", linkNOeBO⟩
+def zn_bew2 : Kasten := ⟨"zn-bew2", "Baubewilligung nötig,\nvielleicht im\nvereinfachten\nVerfahren. Erst\nbeginnen, wenn sie\nda ist.\nBaubeginn vorher\nmelden.", .ende, "LNO40085453", linkNOeBO⟩
 /-- Zaun oder Mauer in Niederösterreich. -/
 def znBaum : Baum Antworten Kasten :=
   (nurJa "zn0" "Hält es sicher keine Erde\nzurück (keine Stützmauer)?" (fun a => a 0) "LNO40085455" linkNOeBO
