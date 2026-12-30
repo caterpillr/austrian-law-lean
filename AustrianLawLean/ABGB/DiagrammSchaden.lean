@@ -421,7 +421,7 @@ def BlattW.kasten : BlattW → Kasten
   | .kunde => ⟨"weg-kunde", "Offen: Gegenüber\nKunden kann mehr\ngelten als bei einem\nbloßen Weg. Anspruch\nbeim Geschäft\nanmelden, Fotos und\nZeugen sichern,\nberaten.", .ende, "NOR12019063", lH `haftungWegehalter⟩
   | .verboten => ⟨"weg-verboten", "Gegen den Halter hilft\nder Wegmangel dann\nnicht. Andere\nSchuldige bleiben\n(Bild 2).", .ende, "NOR12019063", lH `haftungWegehalter⟩
   | .halter => ⟨"weg-haftet", "Der Halter des Weges\nhaftet (Personen- und\nSachschäden). Seine\nVersicherung melden.", .ende, "NOR12019063", lH `haftungWegehalter⟩
-  | .leicht => ⟨"weg-leicht", "So haftet der Halter\nnicht, wenn es nur\nleichte Fahrlässigkeit\nwar. Anrainerpflicht,\nVertrag und andere\nSchuldige bleiben. Bei\nBäumen auch Bild 6.", .ende, "NOR12019063", lH `haftungWegehalter⟩
+  | .leicht => ⟨"weg-leicht", "So haftet der Halter\nnicht, wenn es nur\nleichte Fahrlässigkeit\nwar. Anrainerpflicht,\nVertrag und andere\nSchuldige bleiben.\nIm Stiegenhaus oder\nprivaten Hof gilt das\nvielleicht nicht:\nberaten. Bei Bäumen\nauch Bild 6.", .ende, "NOR12019063", lH `haftungWegehalter⟩
   | .keinMangel => ⟨"weg-ok", "Ohne mangelhaften\nZustand haftet der\nHalter so nicht.\nAnrainer, Bäume (Bild\n6) oder andere\nSchuldige prüfen.", .ende, "NOR12019063", lH `haftungWegehalter⟩
   | .offen => ⟨"woffen", "Offen: Was am Weg\nzumutbar war, ist eine\nWertung. Fotos und\nZeugen sichern, Halter\nanschreiben, beraten.", .ende, "NOR12019063", lH `haftungWegehalter⟩
 
