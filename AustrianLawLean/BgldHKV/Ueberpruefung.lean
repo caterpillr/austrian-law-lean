@@ -12,7 +12,7 @@ Zitate (wörtlich, gekürzt mit […]):
 * **§ 39 Abs 1 in der früheren Fassung** (`LBG40021257`, 12. September 2019 bis 12. Oktober 2021): „Klimaanlagen mit einer Nennleistung von mehr als 12 kW“; Wärmepumpen werden dort nicht genannt.
 * **§ 42a Abs 1** (`LBG40024059`, in Kraft seit dem 13. Oktober 2021; eine frühere Fassung gibt es nicht): „Heizungsanlagen und Klimaanlagen mit einer Nennleistung von mehr als 70 kW sind von der Betreiberin oder vom Betreiber regelmäßig alle zwölf Jahre einer Inspektion […] zu unterziehen.“
 
-* **§ 36a Abs 1 Bgld. HKG** (`LBG40029805`, LGBl. Nr. 79/2026, seit 25. November 2026, gekürzt): „… mit einer Nennleistung von mehr als 70 kW sind von der Betreiberin oder dem Betreiber alle fünf Jahre, gerechnet vom Baujahr an, einer Inspektion nach dem Stand der Technik zu unterziehen. Anlagen mit einer Nennleistung von mehr als 290 kW sind davon abweichend alle drei Jahre einer Inspektion zu unterziehen.“
+* **§ 36a Abs 1 Bgld. HKG** (`LBG40029805`, LGBl. Nr. 79/2026, seit 24. November 2026, gekürzt): „… mit einer Nennleistung von mehr als 70 kW sind von der Betreiberin oder dem Betreiber alle fünf Jahre, gerechnet vom Baujahr an, einer Inspektion nach dem Stand der Technik zu unterziehen. Anlagen mit einer Nennleistung von mehr als 290 kW sind davon abweichend alle drei Jahre einer Inspektion zu unterziehen.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -69,7 +69,7 @@ def klimaWaermepumpePruefung (leistungW : Nat) (vorStichtag : Bool) : Intervall 
 def inspektionVerordnung (leistungW : Nat) : Intervall :=
   if 70000 < leistungW then .jahre 12 else .nichtGeregelt
 
-/-- § 36a Abs 1 und 2 Bgld. HKG (seit 25. November 2026), ohne die nicht gelesenen Ausnahmen des § 36b: über 70 kW alle fünf, über 290 kW alle drei Jahre. -/
+/-- § 36a Abs 1 und 2 Bgld. HKG (seit 24. November 2026), ohne die nicht gelesenen Ausnahmen des § 36b: über 70 kW alle fünf, über 290 kW alle drei Jahre. -/
 def inspektionGesetz (leistungW : Nat) : Intervall :=
   if 290000 < leistungW then .jahre 3
   else if 70000 < leistungW then .jahre 5

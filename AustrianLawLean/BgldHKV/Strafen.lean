@@ -26,9 +26,10 @@ Wie in `Feuerungsanlagen`, abgefragt am 30. Dezember 2026: 0 Treffer. Dieses Mod
 
 ## Befunde
 
-* **Eine Klimaanlage mit genau 12 kW ist zu überprüfen, das Versäumen aber nicht nach Z 30 strafbar.** § 35 Abs 1 verlangt die
-  Überprüfung „ab 12 kW“, Z 30 nennt „mehr als 12 kW“ (`genau_zwoelf_kw`). Z 30 stammt in dieser Zahl aus der Fassung, in der auch
-  § 35 noch „mehr als 12 kW“ sagte.
+* **Bei genau 12 kW passen die Bestimmungen nicht zusammen.** § 35 Abs 1 verlangt die Überprüfung „ab 12 kW“, Z 30 straft das Versäumen nur bei
+  „mehr als 12 kW“ (`genau_zwoelf_kw`), und auch § 2 Abs 1 Z 6 nennt beim Geltungsbereich 
+  „Klimaanlagen mit einer Nennleistung von mehr als 12 kW“. Ob eine Klimaanlage mit genau 12 kW nach dem Gesetz zu überprüfen ist, ist deshalb zweifelhaft; die Verordnung (§ 39 Abs 1) sagt
+  „ab 12 kW“.
 * **Die erste umfassende Überprüfung kleiner Anlagen mit nicht standardisierten Brennstoffen steht in Z 20 nicht.** Z 20 nennt § 28
   Abs 5 und 6, nicht Abs 1; Abs 5 erfasst Anlagen über 400 kW und Blockheizkraftwerke (`z20 = offen`).
 * **Z 20 und Z 34 verweisen ins Leere.** § 26 hat vier Absätze, Z 20 nennt auch Abs 5; § 37 hat neun Absätze, Z 34 nennt Abs 10.
@@ -64,18 +65,19 @@ def z19 (inbetriebnahme : Datum) (meldung : Option Datum) (tag : Datum) : Wertun
 
 /-- § 51 Abs 1 Z 20: Ist das Nichtveranlassen einer vorgeschriebenen Überprüfung (Ausnahmen des § 25 Abs 2 nicht geprüft) erfasst? `stichtag` ist der Tag der Tat. `ja` für die einfache Überprüfung (§ 27 Abs 1) und, wenn die
 erste Überprüfung eine umfassende ist, für Anlagen über 400 kW und Blockheizkraftwerke (§ 28 Abs 5). Für die übrigen ersten umfassenden
-Überprüfungen (nicht standardisierte Brennstoffe bis 400 kW) `offen`. `versaeumt`: Wurde die Überprüfung nicht veranlasst? -/
+Überprüfungen (nicht standardisierte Brennstoffe bis 400 kW) und für wiederkehrende bei Einzelraumheizgeräten (§ 26) `offen`. `versaeumt`: Wurde die Überprüfung nicht veranlasst? -/
 def z20 (a : Anlage) (ersteUeberpruefung : Bool) (versaeumt : Wertung) (stichtag : Datum) : Wertung :=
   if Datum.lt stichtag fassungAb then .offen
-  else if ersteUeberpruefung && !a.bhkw && a.nennwaermeW ≤ 400000 && a.nichtStandardisiert then Wertung.und versaeumt .offen
+  else if !ersteUeberpruefung && a.einzelraumheizgeraet then Wertung.und versaeumt .offen
+  else if ersteUeberpruefung && !a.einzelraumheizgeraet && !a.bhkw && a.nennwaermeW ≤ 400000 && a.nichtStandardisiert then Wertung.und versaeumt .offen
   else versaeumt
 
-/-- § 51 Abs 1 Z 27 für einen Emissionsmangel nach § 32 Abs 1: nicht oder nicht innerhalb der festgesetzten Frist saniert? `fristTage` ist die
+/-- § 51 Abs 1 Z 27 für einen Emissionsmangel nach § 32 Abs 1: nicht oder nicht innerhalb der festgesetzten Frist saniert? Ab 100 kW Brennstoffwärmeleistung `offen` (§ 32 Abs 5b). `fristTage` ist die
 gesetzte Frist ab der Feststellung (höchstens 56 Tage, sonst `offen`), `sanierung` der Tag der Sanierung (`none`: bis `tag` nicht saniert).
 `spaetereFrist`: Wurde danach eine Nachfrist (Abs 4 Z 2) oder eine Frist mit Bescheid (Abs 5a) gesetzt? Dann ist ein Versäumen der ersten
 Frist `offen`. Vor dem 29. September 2021 `offen`. -/
-def z27 (feststellung : Datum) (fristTage : Nat) (sanierung : Option Datum) (tag : Datum) (spaetereFrist : Bool) : Wertung :=
-  if Datum.lt feststellung fassungAb || 56 < fristTage then .offen
+def z27 (brennstoffwaermeW : Nat) (feststellung : Datum) (fristTage : Nat) (sanierung : Option Datum) (tag : Datum) (spaetereFrist : Bool) : Wertung :=
+  if Datum.lt feststellung fassungAb || 56 < fristTage || 100000 ≤ brennstoffwaermeW then .offen
   else
     let ende := feststellung.plusTage fristTage
     let versaeumt := Wertung.nicht (rechtzeitigMitOderOhneVerschiebung ende (sanierung.getD tag))
@@ -87,7 +89,7 @@ def z30 (leistungW : Nat) (versaeumt : Wertung) (stichtag : Datum) : Wertung :=
   else if leistungW ≤ 12000 then .nein
   else versaeumt
 
-/-- Genau 12 000 W: die Überprüfung ist Pflicht (§ 39 Abs 1 der Verordnung), Z 30 erfasst das Versäumen nicht; ab 12 001 W schon. -/
+/-- Genau 12 000 W: die Verordnung (§ 39 Abs 1) verlangt die Überprüfung, Z 30 erfasst das Versäumen nicht; ab 12 001 W schon. -/
 theorem genau_zwoelf_kw :
     AustrianLawLean.BgldHKV.Ueberpruefung.klimaWaermepumpePruefung 12000 false = .jahre 3 ∧
     z30 12000 .ja ⟨2027, 1, 1⟩ = .nein ∧
@@ -107,13 +109,14 @@ theorem meldung_strafbar_grenze :
 /-- § 51 Abs 1 Z 27: acht Wochen ab 1. März 2027; die späte Sanierung ist ebenso erfasst wie keine, eine kürzere gesetzte Frist zählt, und mit
 einer späteren Frist bleibt es `offen`. -/
 theorem mangel_strafbar_grenze :
-    z27 ⟨2027, 3, 1⟩ 56 (some ⟨2027, 4, 26⟩) ⟨2027, 6, 1⟩ false = .nein ∧
-    z27 ⟨2027, 3, 1⟩ 56 (some ⟨2027, 4, 27⟩) ⟨2027, 6, 1⟩ false = .ja ∧
-    z27 ⟨2027, 3, 1⟩ 14 (some ⟨2027, 4, 26⟩) ⟨2027, 6, 1⟩ false = .ja ∧
-    z27 ⟨2027, 3, 1⟩ 56 none ⟨2027, 6, 1⟩ false = .ja ∧
-    z27 ⟨2027, 3, 1⟩ 56 none ⟨2027, 4, 1⟩ false = .nein ∧
-    z27 ⟨2027, 3, 1⟩ 56 none ⟨2027, 6, 1⟩ true = .offen ∧
-    z27 ⟨2027, 3, 1⟩ 57 none ⟨2027, 6, 1⟩ false = .offen := by decide +kernel
+    z27 20000 ⟨2027, 3, 1⟩ 56 (some ⟨2027, 4, 26⟩) ⟨2027, 6, 1⟩ false = .nein ∧
+    z27 20000 ⟨2027, 3, 1⟩ 56 (some ⟨2027, 4, 27⟩) ⟨2027, 6, 1⟩ false = .ja ∧
+    z27 20000 ⟨2027, 3, 1⟩ 14 (some ⟨2027, 4, 26⟩) ⟨2027, 6, 1⟩ false = .ja ∧
+    z27 20000 ⟨2027, 3, 1⟩ 56 none ⟨2027, 6, 1⟩ false = .ja ∧
+    z27 20000 ⟨2027, 3, 1⟩ 56 none ⟨2027, 4, 1⟩ false = .nein ∧
+    z27 20000 ⟨2027, 3, 1⟩ 56 none ⟨2027, 6, 1⟩ true = .offen ∧
+    z27 20000 ⟨2027, 3, 1⟩ 57 none ⟨2027, 6, 1⟩ false = .offen ∧
+    z27 100000 ⟨2027, 3, 1⟩ 56 none ⟨2027, 6, 1⟩ false = .offen := by decide +kernel
 
 /-- § 51 Abs 1 Z 20: Die erste umfassende Überprüfung einer 80-kW-Anlage mit nicht standardisierten Brennstoffen ist `offen`, die einer
 500-kW-Anlage und die einfache erste einer Gasheizung `ja`. -/
@@ -122,6 +125,8 @@ theorem z20_kleine_nichtstandard :
     z20 { musterGasheizung with gasfeuerung := false, nennwaermeW := 500000 } true .ja ⟨2027, 1, 1⟩ = .ja ∧
     z20 musterGasheizung true .ja ⟨2027, 1, 1⟩ = .ja ∧
     z20 musterGasheizung false .nein ⟨2027, 1, 1⟩ = .nein ∧
-    z20 musterGasheizung true .ja ⟨2021, 9, 28⟩ = .offen := by decide
+    z20 musterGasheizung true .ja ⟨2021, 9, 28⟩ = .offen ∧
+    z20 { musterGasheizung with einzelraumheizgeraet := true } false .ja ⟨2027, 1, 1⟩ = .offen ∧
+    z20 { musterGasheizung with einzelraumheizgeraet := true } true .ja ⟨2027, 1, 1⟩ = .ja := by decide
 
 end AustrianLawLean.BgldHKV.Strafen

@@ -48,6 +48,8 @@ Wie in `Feuerungsanlagen`, abgefragt am 30. Dezember 2026: 0 Treffer. Dieses Mod
 
 ## Nicht modelliert
 
+* Fristen für mittelgroße Feuerungsanlagen (§ 46 Abs 5, § 47 Abs 1: angemessene Frist) und die Einschränkungen des § 2 Abs 3.
+
 * § 32 Abs 1 Satz 2 und 3 (Vermerk; Absehen von der Frist bei Weigerung), Abs 3 (Nachweis der Behebung), Abs 4 Z 1 und 3 (Aufforderung und
   Verständigung), Abs 5, 7, 8 und 9.
 * § 35a Abs 1 bis 3, 5 und 7 und die Voraussetzungen des Bescheids nach Abs 4 (Ursache nicht feststellbar, Einhaltung nicht gewährleistet), § 36 Abs 2 (sinngemäße Anwendung des § 32).
@@ -70,30 +72,30 @@ inductive Mangel where
   | anderer
   deriving DecidableEq, Repr
 
-/-- § 32 Abs 1 und 2: höchste Sanierungsfrist in Tagen. `none`, wenn die Bestimmungen für diesen Mangel keine Frist nennen
-(anderer Mangel an einer Feuerungsanlage ab 1 MW) oder die Feststellung vor dem 29. September 2021 liegt. Leistung in Watt. -/
+/-- § 32 Abs 1 und 2: höchste Sanierungsfrist in Tagen. `none`, wenn § 32 für diesen Mangel keine Frist in Wochen nennt (anderer Mangel an einer
+Feuerungsanlage ab 1 MW; Emissionsmangel ab 100 kW, § 32 Abs 5b) oder die Feststellung vor dem 29. September 2021 liegt. Leistung in Watt. -/
 def hoechstfristTage (m : Mangel) (bhkw : Bool) (brennstoffwaermeW : Nat) (feststellung : Datum) : Option Nat :=
   if Datum.lt feststellung fassungAb then none
   else match m with
-    | .emission => some 56
+    | .emission => if 100000 ≤ brennstoffwaermeW then none else some 56
     | .anderer => if bhkw || brennstoffwaermeW < 1000000 then some 56 else none
 
 /-- § 32 Abs 1 und 2, § 36 Abs 1: Darf die oder der Prüfberechtigte bzw. die Behörde eine Frist von `tage` Tagen setzen? -/
 def fristZulaessig (hoechstTage tage : Nat) : Bool := tage ≤ hoechstTage
 
-/-- § 32 Abs 1 erster Satz: Wurde der Emissionsmangel am `tag` innerhalb von längstens acht Wochen ab der `feststellung` saniert? -/
-def sanierungRechtzeitig (feststellung tag : Datum) : Wertung :=
-  if Datum.lt feststellung fassungAb || Datum.lt tag feststellung then .offen
+/-- § 32 Abs 1 erster Satz: Wurde der Emissionsmangel am `tag` innerhalb von längstens acht Wochen ab der `feststellung` saniert? Ab 100 kW `offen`: Nach Abs 5b ist dann so rasch wie möglich zu sanieren. -/
+def sanierungRechtzeitig (brennstoffwaermeW : Nat) (feststellung tag : Datum) : Wertung :=
+  if Datum.lt feststellung fassungAb || Datum.lt tag feststellung || 100000 ≤ brennstoffwaermeW then .offen
   else rechtzeitigMitOderOhneVerschiebung (feststellung.plusTage 56) tag
 
 /-- § 32 Abs 4 Z 2: Die Nachfrist darf höchstens vier Wochen betragen. -/
 def nachfristZulaessig (tage : Nat) : Bool := tage ≤ 28
 
-/-- § 32 Abs 5a erster Satz: Ende der zwölf Wochen ab Einlangen der Verständigung bei der Behörde, um die Nachfrist gekürzt. `none` bei einer
-unzulässigen Nachfrist oder einem Einlangen vor dem 29. September 2021. -/
-def behoerdenfristEnde (einlangen : Datum) (nachfristTage : Nat) : Option Datum :=
+/-- § 32 Abs 5a erster Satz: Wurde der Mangel am `tag` innerhalb der zwölf Wochen ab Einlangen der Verständigung bei der Behörde behoben, um die
+Nachfrist gekürzt? `none` bei einer unzulässigen Nachfrist oder einem Einlangen vor dem 29. September 2021; Ende an freiem Tag `offen`. -/
+def behoerdenfrist (einlangen : Datum) (nachfristTage : Nat) (tag : Datum) : Option Wertung :=
   if Datum.lt einlangen fassungAb || !nachfristZulaessig nachfristTage then none
-  else some (einlangen.plusTage (84 - nachfristTage))
+  else some (rechtzeitigMitOderOhneVerschiebung (einlangen.plusTage (84 - nachfristTage)) tag)
 
 /-- § 32 Abs 5a erster Satz: Muss die Behörde die Behebung mit Bescheid auftragen? Ein Grund genügt: nicht in der Frist behoben, kein
 Konsens über die Behebung oder weiterhin ausdrückliche Weigerung. -/
@@ -114,6 +116,7 @@ inductive Hoechstfrist where
 
 /-- Der Mangel, um dessen Frist es geht. -/
 structure Bescheidlage where
+  mangel : Mangel
   brennstoffwaermeW : Nat
   /-- durch Wartung oder Reparatur behebbar -/
   wartungOderReparatur : Bool
@@ -129,9 +132,9 @@ structure Bescheidlage where
 /-- § 32 Abs 5a und 5b: Höchstfrist im Bescheid vom `stichtag`. Vor dem 29. September 2021 `offen` (andere Fassung). -/
 def hoechstfrist (l : Bescheidlage) (stichtag : Datum) : Hoechstfrist :=
   if Datum.lt stichtag fassungAb then .offen
-  else if 100000 ≤ l.brennstoffwaermeW then .ohneVermeidbareVerzoegerung
-  else if l.wartungOderReparatur || !l.erneuerung then .achtWochen
-  else if l.emissionUeberProzent ≤ 100 && l.abgasverlustUeberProzent ≤ 20 then .dreiJahre
+  else if l.mangel == .emission && 100000 ≤ l.brennstoffwaermeW then .ohneVermeidbareVerzoegerung
+  else if 100000 ≤ l.brennstoffwaermeW || l.wartungOderReparatur || !l.erneuerung then .achtWochen
+  else if l.mangel == .emission && l.emissionUeberProzent ≤ 100 && l.abgasverlustUeberProzent ≤ 20 then .dreiJahre
   else match l.persoenlicheGruende with
     | .ja => .einJahrErmessenDreiJahre
     | .nein => .einJahr
@@ -156,10 +159,10 @@ def vomVorgehenAbzusehen (untunlich : Wertung) (ueberschreitungProzent : Nat) : 
   if 10 < ueberschreitungProzent then .nein else untunlich
 
 /-- Beispiel: ein Heizkessel mit 80 kW, der erneuert werden muss und die Grenzwerte knapp überschreitet. -/
-def musterKessel : Bescheidlage := ⟨80000, false, true, 100, 20, .nein⟩
+def musterKessel : Bescheidlage := ⟨.emission, 80000, false, true, 100, 20, .nein⟩
 
 /-- Die Grenzen der Verlängerung: 100 % und 20 % gehören zu den drei Jahren; 101 % oder 21 % lassen nur ein Jahr (außer persönliche Gründe);
-ab 100 kW gibt es keine Höchstfrist. -/
+beim Emissionsmangel ab 100 kW gibt es keine Höchstfrist, ein anderer Mangel behält die acht Wochen. -/
 theorem bgldhkv_erneuerung_grenzen :
     hoechstfrist musterKessel ⟨2027, 1, 1⟩ = .dreiJahre ∧
     hoechstfrist { musterKessel with emissionUeberProzent := 101 } ⟨2027, 1, 1⟩ = .einJahr ∧
@@ -170,41 +173,48 @@ theorem bgldhkv_erneuerung_grenzen :
     hoechstfrist { musterKessel with wartungOderReparatur := true } ⟨2027, 1, 1⟩ = .achtWochen ∧
     hoechstfrist { musterKessel with brennstoffwaermeW := 99999 } ⟨2027, 1, 1⟩ = .dreiJahre ∧
     hoechstfrist { musterKessel with brennstoffwaermeW := 100000 } ⟨2027, 1, 1⟩ = .ohneVermeidbareVerzoegerung ∧
+    hoechstfrist { musterKessel with mangel := .anderer, brennstoffwaermeW := 150000 } ⟨2027, 1, 1⟩ = .achtWochen ∧
+    hoechstfrist { musterKessel with mangel := .anderer } ⟨2027, 1, 1⟩ = .einJahr ∧
     hoechstfrist musterKessel ⟨2021, 9, 28⟩ = .offen := by decide
 
-/-- Ab 100 kW ist die Höchstfrist nie in Wochen oder Jahren bemessen, was immer sonst vorliegt. -/
-theorem ab_hundert_kw (l : Bescheidlage) (h : 100000 ≤ l.brennstoffwaermeW) :
+/-- Ein Emissionsmangel ab 100 kW hat keine Höchstfrist in Wochen oder Jahren, was immer sonst vorliegt. -/
+theorem ab_hundert_kw (l : Bescheidlage) (hm : l.mangel = .emission) (h : 100000 ≤ l.brennstoffwaermeW) :
     hoechstfrist l ⟨2027, 1, 1⟩ = .ohneVermeidbareVerzoegerung := by
   have hd : Datum.lt ⟨2027, 1, 1⟩ fassungAb = false := by decide
   unfold hoechstfrist
-  simp [h, hd]
+  simp [hm, h, hd]
 
 example : hoechstfrist { musterKessel with brennstoffwaermeW := 250000 } ⟨2027, 1, 1⟩ = .ohneVermeidbareVerzoegerung :=
-  ab_hundert_kw _ (by decide)
+  ab_hundert_kw _ rfl (by decide)
 
 /-- Acht Wochen ab 1. März 2027 (Montag) enden am 26. April; ein Tag später ist zu spät. -/
 theorem sanierung_grenze :
-    sanierungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = .ja ∧
-    sanierungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 27⟩ = .nein ∧
-    sanierungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = .offen ∧
-    sanierungRechtzeitig ⟨2021, 9, 28⟩ ⟨2021, 10, 1⟩ = .offen ∧
-    sanierungRechtzeitig ⟨2027, 3, 6⟩ ⟨2027, 5, 3⟩ = .offen := by decide +kernel
+    sanierungRechtzeitig 20000 ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = .ja ∧
+    sanierungRechtzeitig 20000 ⟨2027, 3, 1⟩ ⟨2027, 4, 27⟩ = .nein ∧
+    sanierungRechtzeitig 20000 ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = .offen ∧
+    sanierungRechtzeitig 20000 ⟨2021, 9, 28⟩ ⟨2021, 10, 1⟩ = .offen ∧
+    sanierungRechtzeitig 20000 ⟨2027, 3, 6⟩ ⟨2027, 5, 3⟩ = .offen ∧
+    sanierungRechtzeitig 100000 ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = .offen := by decide +kernel
 
-/-- § 32 Abs 2: andere Mängel haben bei Feuerungsanlagen nur unter 1 MW eine Frist, bei Blockheizkraftwerken immer; ein Emissionsmangel immer. -/
+/-- § 32 Abs 2 und 5b: andere Mängel haben bei Feuerungsanlagen nur unter 1 MW eine Frist, bei Blockheizkraftwerken immer; ein Emissionsmangel
+hat die acht Wochen nur unter 100 kW. -/
 theorem andere_maengel_grenze :
     hoechstfristTage .anderer false 999999 ⟨2027, 1, 1⟩ = some 56 ∧
     hoechstfristTage .anderer false 1000000 ⟨2027, 1, 1⟩ = none ∧
     hoechstfristTage .anderer true 1000000 ⟨2027, 1, 1⟩ = some 56 ∧
-    hoechstfristTage .emission false 5000000 ⟨2027, 1, 1⟩ = some 56 ∧
+    hoechstfristTage .emission false 99999 ⟨2027, 1, 1⟩ = some 56 ∧
+    hoechstfristTage .emission false 100000 ⟨2027, 1, 1⟩ = none ∧
     hoechstfristTage .emission false 20000 ⟨2021, 9, 28⟩ = none ∧
     fristZulaessig 56 56 = true ∧ fristZulaessig 56 57 = false := by decide
 
-/-- § 32 Abs 5a: ohne Nachfrist zwölf Wochen, mit vier Wochen Nachfrist acht; 29 Tage Nachfrist sind unzulässig. -/
+/-- § 32 Abs 5a: ohne Nachfrist zwölf Wochen (bis 24. Mai), mit vier Wochen Nachfrist acht (bis 26. April); 29 Tage Nachfrist sind unzulässig. -/
 theorem behoerdenfrist_grenzen :
-    behoerdenfristEnde ⟨2027, 3, 1⟩ 0 = some ⟨2027, 5, 24⟩ ∧
-    behoerdenfristEnde ⟨2027, 3, 1⟩ 28 = some ⟨2027, 4, 26⟩ ∧
-    behoerdenfristEnde ⟨2027, 3, 1⟩ 29 = none ∧
-    behoerdenfristEnde ⟨2021, 9, 28⟩ 0 = none ∧
+    behoerdenfrist ⟨2027, 3, 1⟩ 0 ⟨2027, 5, 24⟩ = some .ja ∧
+    behoerdenfrist ⟨2027, 3, 1⟩ 0 ⟨2027, 5, 25⟩ = some .nein ∧
+    behoerdenfrist ⟨2027, 3, 1⟩ 28 ⟨2027, 4, 26⟩ = some .ja ∧
+    behoerdenfrist ⟨2027, 3, 1⟩ 28 ⟨2027, 4, 27⟩ = some .nein ∧
+    behoerdenfrist ⟨2027, 3, 1⟩ 29 ⟨2027, 4, 1⟩ = none ∧
+    behoerdenfrist ⟨2021, 9, 28⟩ 0 ⟨2021, 10, 1⟩ = none ∧
     nachfristZulaessig 28 = true := by decide +kernel
 
 example : bescheidAuftragen .nein .nein .nein = .nein ∧ bescheidAuftragen .nein .ja .nein = .ja ∧
