@@ -3,6 +3,7 @@ import AustrianLawLean.ASVG.Invaliditaet255
 import AustrianLawLean.ASVG.Invaliditaetspension254
 import AustrianLawLean.ASVG.Witwenpension258
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WegfallFrist
 
 /-!
 # Knappschaftliche Pensionsversicherung (§§ 275 bis 289 ASVG)
@@ -210,14 +211,16 @@ def pensionDauer : Wertung → Dauer
   | nein => .laengstens24Monate
   | Wertung.offen => .offen
 
-/-- § 256 Abs 1 Satz 2 aF: weitere Zuerkennung für längstens 24 Monate, wenn die Dienstunfähigkeit weiterbesteht und der Antrag innerhalb von
-    drei Monaten nach dem Wegfall gestellt wird (`antragFristgerecht`). -/
-def weiterzuerkennung (weiterDienstunfaehig : Wertung) (antragFristgerecht : Bool) : Wertung :=
-  und weiterDienstunfaehig (ofBool antragFristgerecht)
+/-- § 256 Abs 1 Satz 2 aF: weitere Zuerkennung für längstens 24 Monate, wenn die Minderung der Arbeitsfähigkeit (hier die
+    Dienstunfähigkeit) weiterbesteht und der Antrag innerhalb von drei Monaten nach dem Wegfall gestellt wird. `befristungsEnde`:
+    letzter Tag der befristeten Pension; `antrag`: Tag des Antrags. -/
+def weiterzuerkennung (weiterGemindert : Wertung) (befristungsEnde antrag : Grundlagen.Datum) : Wertung :=
+  und weiterGemindert (Grundlagen.WegfallFrist.rechtzeitigNachWegfall befristungsEnde antrag)
 
 theorem asvg_knappschaftspension_dauer :
     pensionDauer ja = .unbefristet ∧ pensionDauer nein = .laengstens24Monate ∧ pensionDauer offen = .offen ∧
-    weiterzuerkennung ja true = ja ∧ weiterzuerkennung ja false = nein ∧ weiterzuerkennung nein true = nein := by decide
+    weiterzuerkennung ja ⟨2026, 6, 30⟩ ⟨2026, 9, 30⟩ = ja ∧ weiterzuerkennung ja ⟨2026, 6, 30⟩ ⟨2026, 10, 1⟩ = nein ∧
+    weiterzuerkennung nein ⟨2026, 6, 30⟩ ⟨2026, 9, 30⟩ = nein := by decide +kernel
 
 /-- § 277 Abs 3: ruht neben Knappschaftsvoll-, Invaliditäts-, Berufsunfähigkeits- oder Erwerbsunfähigkeitspension, fällt mit der
     Alterspension weg.

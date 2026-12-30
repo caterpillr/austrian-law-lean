@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Vollendung
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.WegfallFrist
 
 /-!
 # Witwen- und Witwerpension, Ausmaß und Aufschub (§§ 257, 258, 261, 261c ASVG)
@@ -49,8 +50,8 @@ VwGH und VfGH nicht abgefragt.
 
 * Ehedauer in vollendeten Monaten; Zeiten der eingetragenen Partnerschaft mit derselben Person zählt Abs 5 dazu.
 * Alter und Altersunterschied werden am Tag genau gerechnet; wo die zwei Zählweisen der Vollendung auseinandergehen, ist das Ergebnis `offen`.
-* Die Frist zur Weitergewährung ist ein Antrag beim Träger; ob sich ihr Ende an einem freien Tag verschiebt, lässt das Modell an solchen
-  Tagen `offen`.
+* Die Frist zur Weitergewährung rechnet `Grundlagen/WegfallFrist`: Ob sich ihr Ende an einem freien Tag verschiebt und ob sie bei
+  einem Ende am Monatsletzten bis zum Monatsletzten läuft, bleibt in den betroffenen Tagen `offen`.
 * Eine befristete Unterhaltspflicht befristet in der Regel die Pension (RS0117014); das rechnet das Modell nicht.
 * Die 30-Monats-Befristung mit den drei Fällen ist im gelesenen Stand ab 31. Dezember 2003 belegt (`NOR12115916`); für frühere Todesfälle
   ist `befristet` `offen`.
@@ -227,7 +228,7 @@ theorem asvg_befristung_ende :
     voraussichtlich dauerhaft) und spätestens drei Monate nach dem Wegfall beantragt. `antrag` ist der Tag des Antrags.
     @key 10008147/p258/abs2/s1/satz1 -/
 def weitergewaehrung (ende : Datum) (invalidBeimAblauf voraussichtlichDauerhaft : Wertung) (antrag : Datum) : Wertung :=
-  und (und invalidBeimAblauf voraussichtlichDauerhaft) (rechtzeitigMitOderOhneVerschiebung (monatsletzter ende 3) antrag)
+  und (und invalidBeimAblauf voraussichtlichDauerhaft) (AustrianLawLean.Grundlagen.WegfallFrist.rechtzeitigNachWegfall ende antrag)
 
 theorem asvg_weitergewaehrung_frist :
     weitergewaehrung ⟨2028, 7, 31⟩ ja ja ⟨2028, 10, 31⟩ = ja ∧ weitergewaehrung ⟨2028, 7, 31⟩ ja ja ⟨2028, 11, 3⟩ = nein ∧

@@ -1,0 +1,13 @@
+digraph "Bild 1b: Außerordentlich" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 1b: Außerordentlich"; labelloc=t; fontname="Helvetica";
+  "einz" [label="Außerordentlich, nur für\neinzelne Lehrveranstaltungen?", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.Gruppe", tooltip="Außerordentlich, nur für einzelne Lehrveranstaltungen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269698/NOR40269698.html", fillcolor="#dbe9f7"];
+  "k-weiter6" [label="Weiter mit Bild 6.", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.Gruppe", tooltip="Weiter mit Bild 6.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269698/NOR40269698.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-lehrgang" [label="Nicht in diesem Baum: Für\nUniversitätslehrgänge und\nandere Lehrgänge gilt ein\neigener Beitrag. Fragen Sie\ndie Universität.", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.Gruppe", tooltip="Nicht in diesem Baum: Für Universitätslehrgänge und andere Lehrgänge gilt ein eigener Beitrag. Fragen Sie die Universität.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269698/NOR40269698.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-art-offen" [label="Offen: Fragen Sie die\nStudienabteilung, wie Sie\nzugelassen sind. Zahlen Sie,\nwas vorgeschrieben ist.", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.Gruppe", tooltip="Offen: Fragen Sie die Studienabteilung, wie Sie zugelassen sind. Zahlen Sie, was vorgeschrieben ist.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269698/NOR40269698.html", fillcolor="#d0d0d0", peripheries=2];
+  "einz" -> "k-weiter6" [label="ja"];
+  "einz" -> "k-lehrgang" [label="nein"];
+  "einz" -> "k-art-offen" [label="unklar"];
+}

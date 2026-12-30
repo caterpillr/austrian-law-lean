@@ -1,0 +1,22 @@
+{
+  "gesetzesnummer": "10009375",
+  "indizes": [
+    "70/06 Schulunterricht"
+  ],
+  "normen": [
+    {
+      "kurz": "Leistungsbeurteilungsverordnung",
+      "gesetzesnummer": "10009375",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40189095",
+      "hash": "sha256:90923c47dc66d36f49e7d14550d23a8f52421c711c44c91a8432cfcc9efdbc66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/SchUG/Wiederholungspruefung.lean",
+        "AustrianLawLean/SchUG/DiagrammAufsteigen.lean"
+      ]
+    }
+  ]
+}

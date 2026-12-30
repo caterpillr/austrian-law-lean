@@ -46,7 +46,7 @@ Marktprämie im Mai und im Juli? Wie lange gilt der Herkunftsnachweis? Was zahlt
 
 ## Verwendete Normen
 
-RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten Modulen: EAG § 5 (`NOR40242352`), § 11 (`NOR40249497`), § 72
+RIS, Stand 30. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten Modulen: EAG § 5 (`NOR40283079`), § 11 (`NOR40249497`), § 72
 (`NOR40259306`), § 72a (`NOR40259307`), § 73 (`NOR40259295`), § 79 (`NOR40242346`), § 80 (`NOR40236734`), § 82 (`NOR40249534`), § 83 (`NOR40236737`), § 98 (`NOR40236752`);
 EStG 1988 § 3 (`NOR40275479`); UStG 1994 § 28 (`NOR40279898`).
 

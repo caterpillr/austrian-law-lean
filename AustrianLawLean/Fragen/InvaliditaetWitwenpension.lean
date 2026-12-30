@@ -92,7 +92,8 @@ theorem frage_geschieden_witwenpension :
 open AustrianLawLean.ASVG.Witwenpension258 in
 /-- **Frage:** Meine befristete Witwenpension in Österreich läuft aus: Kann sie weitergehen?
     **Antwort:** Ja, wenn Sie dann wie eine invalide Person nach § 255 Abs 3 ASVG anzusehen sind, und das voraussichtlich dauerhaft. Den Antrag müssen Sie spätestens drei
-    Monate nach dem Wegfall stellen (§ 258 Abs 2 ASVG). -/
+    Monate nach dem Wegfall stellen (§ 258 Abs 2 ASVG). Warten Sie nicht auf das letzte mögliche Datum: Stellen Sie ihn spätestens am
+    selben Kalendertag drei Monate nach dem letzten Tag der Pension. -/
 theorem frage_weitergewaehrung :
     weitergewaehrung ⟨2028, 7, 31⟩ ja ja ⟨2028, 10, 31⟩ = ja ∧ weitergewaehrung ⟨2028, 7, 31⟩ ja ja ⟨2028, 11, 3⟩ = nein ∧
     weitergewaehrung ⟨2028, 7, 31⟩ ja nein ⟨2028, 10, 31⟩ = nein := by decide +kernel
