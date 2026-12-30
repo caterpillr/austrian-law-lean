@@ -2,7 +2,7 @@ import AustrianLawLean.Alltagsfristen.Uebersicht
 import AustrianLawLean.VlbgPflSchG.Bewilligung
 
 /-!
-# Frist für den Pflanzenschutzmittelausweis in Vorarlberg (§ 16 Abs 8 Vlbg. Pflanzenschutzgesetz)
+# Frist für die Verlängerung des Pflanzenschutzmittelausweises in Vorarlberg (§ 16 Abs 8 Vlbg. Pflanzenschutzgesetz)
 
 Die Zeilen dieses Gesetzes auf der Seite Fristen.
 
@@ -16,7 +16,7 @@ open AustrianLawLean.Alltagsfristen.Uebersicht (Dauer Beginn Frei)
 
 /-- Die Zeilen dieses Gesetzes. -/
 inductive Zeile where
-  /-- Fortbildung beim Antrag auf den Ausweis (§ 16 Abs 8). -/
+  /-- Fortbildung beim Antrag auf Verlängerung des Ausweises (§ 16 Abs 8). -/
   | fortbildungAusweis
   deriving DecidableEq, Repr
 
