@@ -77,8 +77,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Suche im RIS am 30. 12. 2026. Unter dem Titel ‚Tiroler Lehrer-Diensthoheitsgesetz‘ ist kein Rechtssatz abgelegt (VwGH, LVwG, VfGH). Das
-Stichwort ‚Umlaufbeschluss‘ brachte beim LVwG 51 und beim VwGH 66 Treffer, nicht gelesen. Die Auslegung beruht auf dem Wortlaut. Nach den einzelnen Paragraphen (Normsuche) ist
-nicht gesucht; Entscheidungen dazu können fehlen.
+Stichwort ‚Umlaufbeschluss‘ brachte beim LVwG 51 und beim VwGH 66 Treffer, nicht gelesen. Die Auslegung beruht auf dem Wortlaut. Die Normsuche nach dem Gesetz unter ‚LDHG Tir 2014‘ (VwGH, LVwG, VfGH; 30. Dezember 2026) blieb ohne Treffer; sie unterscheidet keine
+Paragraphen. Entscheidungen unter anderer Bezeichnung können fehlen.
 
 ## Nicht modelliert
 

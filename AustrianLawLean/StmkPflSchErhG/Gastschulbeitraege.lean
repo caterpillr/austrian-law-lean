@@ -43,8 +43,12 @@ Fassung ab 5. Oktober 2023. `gastschulbeitragAm` und `kopfquoteAm` geben vor die
 
 ## Rechtsprechung
 
-Gelesen sind die hier wiedergegebenen Passagen eines Erkenntnisses und eines Beschlusses des LVwG Steiermark; beide ergingen zur damals
-geltenden Fassung.
+Gelesen sind die hier wiedergegebenen Passagen eines Erkenntnisses des VwGH sowie eines Erkenntnisses und eines Beschlusses des LVwG
+Steiermark; alle ergingen zur damals geltenden Fassung.
+
+* VwGH 3. Februar 2025, Ra 2024/10/0040 (ECLI:AT:VWGH:2025:RA2024100040.L00): Z 2 verlangt, dass das Kind lediglich zum Schulbesuch im
+  Sprengel wohnt. Ein Nebenwohnsitz, der in einem Doppelresidenzmodell nach der Scheidung der Eltern begründet ist, erfüllt das nicht
+  (im Modell: `z2` nein).
 
 * LVwG 70.6-464/2025-13 vom 27. Mai 2025 (Erkenntnis, ECLI:AT:LVWGST:2025:LVwG.70.6.464.2025.13), drei Fälle: (1) Ein sprengelangehöriges
   Kind, das erst durch einen Wohnsitzwechsel sprengelfremd wird und die Schule nach § 23 Abs 3 weiter besucht, fällt unter keinen Fall des

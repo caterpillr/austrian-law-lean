@@ -53,9 +53,17 @@ Fassung ab 5. Oktober 2023 (LGBl. Nr. 93/2023). `inFassung` und die `…Am`-Funk
 
 ## Rechtsprechung
 
-Suche im RIS am 30. Dezember 2026: beim VwGH kein Treffer zum Gesetz. Die Entscheidungen des LVwG Steiermark in den Trefferlisten (LVwG
-70.9-3251/2026-13, 70.33-1080/2026-13, 70.6-464/2025-13) betreffen Sprengel, Aufnahme und Gastschulbeiträge; zu § 30 Abs 3 oder zu den
-Terminen des § 37 ist keine Aussage daraus übernommen, die Volltexte sind nicht vollständig gelesen. Das Modell trägt keinen Rechtssatz.
+Die Normsuche nach dem Gesetz beim VwGH (‚PSchErhG Stmk 2004‘, 30. Dezember 2026) ergab 66 Dokumente; gelesen sind nur einzelne
+Entscheidungen daraus.
+
+* VwGH 28. Februar 2013, 2010/10/0208 (ECLI:AT:VWGH:2013:2010100208.X00, zur damals geltenden Fassung): An die Überschreitung des in
+  § 37 Abs 2 genannten Abrechnungstermins knüpft das Gesetz keine Rechtsfolge; die verspätete Abrechnung ist deshalb nicht rechtswidrig.
+  `abrechnungsEnde` ist also nur der im Gesetz genannte Termin, keine Ausschlussfrist.
+* VwGH 23. Jänner 2013, 2009/10/0250 (ECLI:AT:VWGH:2013:2009100250.X00, zur damals geltenden Fassung): Wann die Gemeinde für den Beitrag
+  Vorsorge treffen konnte, ist für die Rechtmäßigkeit der Vorschreibung nach § 37 Abs 1 ohne Belang.
+
+Ob eine Vorschreibung nach dem 30. November (§ 37 Abs 1) noch wirksam ist, entscheidet keine der gelesenen Stellen.
+`vorschreibungRechtzeitig` sagt deshalb nur, ob der Termin gewahrt ist, nichts über die Wirksamkeit.
 
 -/
 
@@ -102,7 +110,7 @@ der 30. November des Jahres `jahr` (der Vorschreibung; die Kosten betreffen das 
 def vorschreibungsEnde (jahr : Nat) : Datum := ⟨jahr, 11, 30⟩
 
 /-- Ist eine Vorschreibung am Tag `tag` im Jahr `jahr` rechtzeitig? Bis 30. November `ja`. Danach: ist der 30. November ein Samstag,
-Sonntag oder Feiertag (`endtagNichtSaSoFeiertag = false`), bis zum 2. Dezember `offen` (Lesart: Verschiebung um höchstens zwei Tage), sonst `nein`.
+Sonntag oder Feiertag (`endtagNichtSaSoFeiertag = false`), bis zum 2. Dezember `offen` (Lesart: Verschiebung um höchstens zwei Tage), sonst `nein`. Die Antwort betrifft nur den Termin, nicht die Wirksamkeit einer späteren Vorschreibung.
     @key p37/abs1 -/
 def vorschreibungRechtzeitig (jahr : Nat) (endtagNichtSaSoFeiertag : Bool) (tag : Datum) : Wertung.Wertung :=
   if Datum.le tag (vorschreibungsEnde jahr) then .ja

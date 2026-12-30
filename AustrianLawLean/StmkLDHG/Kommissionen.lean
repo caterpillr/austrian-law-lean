@@ -47,12 +47,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Suche im RIS am 30. 12. 2026. Unter dem Titel ‚Stmk Landeslehrer-DiensthoheitsG‘ ein Treffer: VfGH 26. 2. 1970, B144/69 (zu § 13 in der
-damaligen Fassung), nicht gelesen; bei VwGH, LVwG und Justiz keiner. Die Wortsuche ‚Landeslehrer-Diensthoheitsgesetz‘ über alle Länder ergab 56
+damaligen Fassung; er betrifft die Zulässigkeit einer Zuständigkeitsregelung, nicht die hier gerechneten Regeln); bei VwGH, LVwG und Justiz keiner. Die Wortsuche ‚Landeslehrer-Diensthoheitsgesetz‘ über alle Länder ergab 56
 Treffer beim VwGH, 4 beim LVwG und 21 beim VfGH; die gelesenen Texte betreffen die modellierten Paragraphen nicht, die übrigen sind nicht gelesen.
 Die Suche ‚Disziplinarkommission Landeslehrer Beschlussfähigkeit‘ brachte beim VwGH 2 Treffer (gelesen: eine Entscheidung von 2005 zu
 Oberösterreich, ohne Beschlussregel in den gelesenen Stellen). Die eigene Suche ‚Disziplinarkommission‘ beim LVwG brachte 241 Treffer, nicht
-gelesen. Die Auslegung beruht auf dem Wortlaut. Nach den einzelnen Paragraphen (Normsuche) ist
-nicht gesucht; Entscheidungen dazu können fehlen.
+gelesen. Die Auslegung beruht auf dem Wortlaut. Die Normsuche nach dem Gesetz (‚LDHG Stmk 1966‘, 30. Dezember 2026) ergab beim VwGH 20 Treffer zu sechs Geschäftszahlen, bei LVwG und VfGH keine;
+sie unterscheidet keine Paragraphen. Unter den sechs nennt nur VwGH 5. April 1990, 89/09/0044, einen modellierten Paragraphen: Er gibt
+§ 14 Abs 1 und 2 in der Fassung LGBl. Nr. 22/1983 wieder (Beschlussfähigkeit damals mit mindestens drei Mitgliedern, heute zwei). Zur
+heutigen Fassung folgt daraus nichts.
 
 ## Die Lesarten
 

@@ -24,7 +24,8 @@ Inkrafttreten rechtmäßig tätig waren, gelten als genehmigt (Abs 1); nicht mod
 ## Rechtsprechung
 
 Eine Suche im RIS nach dem Titel des Gesetzes fand keinen Rechtssatz (VwGH, LVwG, VfGH; 29. Dezember 2026).
-Nach den einzelnen Paragraphen (Normsuche) ist nicht gesucht; Entscheidungen dazu können fehlen.
+Auch die Normsuche nach dem Gesetz unter der angenommenen Abkürzung ‚TZG NÖ 2020‘ blieb ohne Treffer (VwGH, LVwG, VfGH, OGH;
+30. Dezember 2026); sie unterscheidet keine Paragraphen. Entscheidungen unter anderer Bezeichnung können fehlen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
