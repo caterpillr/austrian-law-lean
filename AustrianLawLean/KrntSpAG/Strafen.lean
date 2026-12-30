@@ -47,7 +47,9 @@ Die früheren Fassungen des § 34 (seit 6. Dezember 2012) sind nicht modelliert.
 
 ## Rechtsprechung
 
-Zu §§ 34 bis 34c K-SGAG ist noch keine Entscheidung herangezogen; die Lesarten sind Lesarten des Wortlauts.
+Abgefragt am 30. Dezember 2026: RIS-Normsuche „K-SGAG“ bei OGH, VwGH und VfGH (je kein Treffer), Wortsuche nach dem Gesetzestitel
+bei VwGH (14 Treffer, die zehn neuesten gelesen oder durchsucht) und nach „K-SGAG“ beim LVwG (5 Treffer).
+Zu §§ 34 bis 34c wurde dabei keine Entscheidung gefunden; die Lesarten sind Lesarten des Wortlauts.
 
 ## Nicht modelliert
 
