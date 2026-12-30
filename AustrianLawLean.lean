@@ -2703,6 +2703,7 @@ import AustrianLawLean.Fragen.Gleichheit
 import AustrianLawLean.Fragen.GlueckspielLaender
 import AustrianLawLean.Fragen.Gluecksspiel
 import AustrianLawLean.Fragen.Gluecksspielabgaben
+import AustrianLawLean.Fragen.GluecksspielKaernten
 import AustrianLawLean.Fragen.GmbH
 import AustrianLawLean.Fragen.GmbHGruendung
 import AustrianLawLean.Fragen.Grundrechte
@@ -4454,8 +4455,12 @@ import AustrianLawLean.KrntHSchG.Hinweisgeber
 import AustrianLawLean.KrntIPPC.Strafen
 import AustrianLawLean.KrntLPMG.Ausbildung
 import AustrianLawLean.KrntLPMG.Strafen
+import AustrianLawLean.KrntSpAG.Ausspielbewilligung
+import AustrianLawLean.KrntSpAG.Massnahmen
+import AustrianLawLean.KrntSpAG.Salon
 import AustrianLawLean.KrntSpAG.Spielautomaten
 import AustrianLawLean.KrntSpAG.Spielerschutz
+import AustrianLawLean.KrntSpAG.Strafen
 import AustrianLawLean.KrntTBWG.Bewilligung
 import AustrianLawLean.KrntTBWG.Strafen
 import AustrianLawLean.KrntTBWG.Wettschutz

@@ -3444,8 +3444,12 @@
 | [`Krankenanstalten/Vergleich.lean`](AustrianLawLean/Krankenanstalten/Vergleich.lean) | § 74 StKAG, § 52 Oö. KAG 1997, § 62 SKAG, § 41a Tir KAG (Vergleich 2026) | `ooe_le_tirol`, `stmk_teurer_als_ooe` |
 | [`KrntHSchG/Hinweisgeber.lean`](AustrianLawLean/KrntHSchG/Hinweisgeber.lean) | §§ 4, 7, 10, 14, 17 Abs 2 und 3, 19 K-HSchG | `krnt_gemeinde_grenze`, `krnt_rueckmeldung_grenze`, `krnt_bestaetigung_karfreitag` |
 | [`KrntIPPC/Strafen.lean`](AustrianLawLean/KrntIPPC/Strafen.lean) | § 10 Ktn. IPPC-Anlagengesetz (Strafrahmen 10 000, 35 000 und 3 000 Euro, Gerichtsvorbehalt nach § 22 VStG, Geltung ab 1. August 2021) | `KrntIPPC.Strafen.krnt_geldstrafe_nur_wenn` |
+| [`KrntSpAG/Ausspielbewilligung.lean`](AustrianLawLean/KrntSpAG/Ausspielbewilligung.lean) | § 9 Abs 2, 5 und 7 K-SGAG: Kapital, Sicherstellung, Dauer, Maßnahmen | `krnt_sicherstellung_vom_mindestkapital`, `krnt_entzug_nur_wenn_andere_nicht_reichen` |
+| [`KrntSpAG/Massnahmen.lean`](AustrianLawLean/KrntSpAG/Massnahmen.lean) | §§ 25 bis 27 K-SGAG: Beschlagnahme, Einziehung, Herausgabe, Geld im Automaten | `krnt_keine_herausgabe_nach_strafe`, `krnt_geld_aufteilung_vollstaendig` |
+| [`KrntSpAG/Salon.lean`](AustrianLawLean/KrntSpAG/Salon.lean) | § 14 Abs 2, 4, 5, 8, 10, 13 und 14 K-SGAG: Zutritt, Spiel, Schulung, Sperre, Haftung | `krnt_spiel_ohne_ausweis_nie`, `krnt_haftung_falsche_angaben_offen`, `krnt_klagefrist_je_verlust` |
 | [`KrntSpAG/Spielautomaten.lean`](AustrianLawLean/KrntSpAG/Spielautomaten.lean) | §§ 8 Abs 2, 10 Abs 2 und 5, 12 Abs 3, 4 und 9 K-SGAG | `krnt_standort_80_meter_nein`, `krnt_standort_kuerzt_dauer` |
 | [`KrntSpAG/Spielerschutz.lean`](AustrianLawLean/KrntSpAG/Spielerschutz.lean) | § 15 Abs 1 und 3 K-SGAG | `krnt_einsatz_ueber_zehn_euro_nein`, `krnt_abkuehlung_ab_120_minuten` |
+| [`KrntSpAG/Strafen.lean`](AustrianLawLean/KrntSpAG/Strafen.lean) | §§ 34, 34a und 34c K-SGAG: Strafrahmen, Geldwäsche, Verjährung | `krnt_geldwaesche_rahmen_nutzen`, `krnt_strafrahmen_hoechst` |
 | [`KrntTBWG/Bewilligung.lean`](AustrianLawLean/KrntTBWG/Bewilligung.lean) | §§ 1, 3, 5 K-TBWG | `lesart_bank_grenze` |
 | [`KrntTBWG/Strafen.lean`](AustrianLawLean/KrntTBWG/Strafen.lean) | §§ 12, 12e K-TBWG | `lesarten_schwer_verschieden` |
 | [`KrntTBWG/Wettschutz.lean`](AustrianLawLean/KrntTBWG/Wettschutz.lean) | §§ 9a, 9b, 9c, 10, 10a K-TBWG | `ohne_verlangen_keine_aufhebung` |
