@@ -119,7 +119,7 @@ def Blatt.text : Blatt → String
   | .einzeln => "Offen: Einzelgenehmigung\nbeim Landeshauptmann\nbeantragen. Die auslän-\ndische wird nur unter\nBedingungen anerkannt."
   | .papierOffen => "Offen: Hersteller oder\nLandeshauptmann fragen,\nwelche Bescheinigung\nnötig ist, vor der\nZulassung."
   | .artOffen => "Offen: Etwa Lkw\noder kleines Motor-\nrad. Vor dem\nZulassen beim\nFinanzamt fragen."
-  | .keineSchon => "Keine NoVA.\nZahlungsnachweis\naufheben. Zulassen\nwie in Bild 2."
+  | .keineSchon => "Keine NoVA.\nZahlungsnachweis\naufheben. Neu aus der\nEU gekauft? Dann beim\nFinanzamt fragen (NoVA,\nUmsatzsteuer)."
   | .keineElektro => "Keine NoVA.\nZulassen wie in\nBild 2. Neu aus der\nEU: trotzdem 20 %\nUmsatzsteuer\n(Bild 4)."
   | .behindert => "Befreit, wenn die\nBescheinigung in\nzwei Wochen ab\nZulassung beim\nFinanzamt ist und\ndas Auto gesperrt\nwird. Sonst NoVA."
   | .nova => "NoVA fällt an, auch\nbeim Übersiedeln.\nAnmelden, zahlen:\nFinanzamt Österreich,\nein Monat nach der\nZulassung (ohne:\nab Hereinbringen)."

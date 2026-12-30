@@ -103,7 +103,7 @@ def befreiungBaum : Baum Lage Blatt :=
   weiche "betrieb" "Gehört es zu einem\nBetrieb, oder verkauft\neine Gesellschaft\noder ein Verein?" "ja" "nein" "unklar" Lage.betrieb nor30 urlModell
     (.blatt .betrieb)
     (weiche "entgelt" "Bekommen Sie dafür\nGeld oder anderes\nWertvolles (auch:\nSchuldenübernahme)?" "ja, Verkauf\noder Tausch" "nein, gar\nnichts" "nur ein Teil\ndes Werts" Lage.entgelt nor30 urlModell
-      (weiche "eingriff" "Verkauf, weil eine\nEnteignung läuft\noder sicher droht?" "ja" "nein" "Tausch in einem\nBodenverfahren" Lage.eingriff nor30 urlModell
+      (weiche "eingriff" "Verkauf, weil eine\nEnteignung läuft oder\nnachweisbar unmittelbar\ndroht?" "ja" "nein" "Tausch in einem\nBodenverfahren" Lage.eingriff nor30 urlModell
         (.blatt .enteignung)
         (.blatt .weiter)
         (.blatt .tausch))

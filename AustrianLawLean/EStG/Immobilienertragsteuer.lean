@@ -322,4 +322,9 @@ theorem altvermoegen_rundung :
     steuerbetrag (einkuenfte { wohnung hwEinJahr with verkaufNach2026 := true, erloes := 100000000, ermittlung := .altUmgewidmet }) = 21000000 := by
   decide
 
+/-- Zuschlag und Absetzungen an Zahlen: 30 Prozent von 1 000 Cent sind 300 Cent; Absetzungen für Abnutzung mindern die Anschaffungskosten und erhöhen die Einkünfte. -/
+example : umwidmungszuschlag true true 1000 100000 = 300 ∧
+    einkuenfte { wohnung hwEinJahr with erloes := 1000, anschaffungskosten := 800, herstellung := 50, absetzungen := 100 } = 250 := by
+  decide
+
 end AustrianLawLean.EStG.Immobilienertragsteuer

@@ -90,9 +90,11 @@ def pflichtBaum : Baum Lage Blatt :=
 
 /-- Bild 2: Befreiung. -/
 def befreiungBaum : Baum Lage Blatt :=
-  jn "grund" "Beziehen Sie Pflegegeld,\nAMS-, Pensions-, Studien-\noder Sozialleistungen, sind\nSie Lehrling oder gehörlos?" Lage.grund nor5 urlBefreiung
+  jn "grund" "Beziehen Sie Pflegegeld,\nAMS-, Pensions-, Studien-\noder Sozialleistungen, sind\nSie Lehrling, gehörlos oder\nschwer hörbehindert?" Lage.grund nor5 urlBefreiung
     (jn "grenze" "Haushaltsnettoeinkommen\nim Monat höchstens\nIhre Grenze (allein:\n1 465,39 Euro;\n2027: 1 513,75)?" Lage.unterGrenze nor5 urlBefreiung (.blatt .antrag)
-      (jn "abzug" "Darunter, wenn 500 Euro\n(oder die höhere Miete samt\nBetriebskosten) abgezogen\nwerden?" Lage.unterNachAbzug nor5 urlBefreiung (.blatt .antrag) (.blatt .zuHoch) (.blatt .befreiungOffen))
+      (jn "abzug" "Darunter, wenn 500 Euro\n(oder die höhere Miete samt\nBetriebskosten) abgezogen\nwerden?" Lage.unterNachAbzug nor5 urlBefreiung (.blatt .antrag)
+        (jn "gesunken-hoch" "Ist Ihr Einkommen heuer\ngesunken (noch nicht in\nder Datenbank sichtbar)?" Lage.gesunken nor5 urlBefreiung (.blatt .gesunken) (.blatt .zuHoch) (.blatt .befreiungOffen))
+        (.blatt .befreiungOffen))
       (.blatt .befreiungOffen))
     (jn "gesunken" "Ist Ihr Einkommen heuer\ngesunken (noch nicht in\nder Datenbank sichtbar)?" Lage.gesunken nor5 urlBefreiung (.blatt .gesunken) (.blatt .keinGrund) (.blatt .befreiungOffen))
     (.blatt .befreiungOffen)
@@ -174,7 +176,7 @@ theorem orf_entwarnung_nur_mit_merkmalen (l : Lage) :
     (auswerten l pflichtBaum = .keineAdresse → l.unternehmen = .nein ∧ l.volljaehrig = .nein) ∧
     (auswerten l pflichtBaum = .betriebDeckt → l.betriebDeckt = .ja) ∧
     (auswerten l befreiungBaum = .keinGrund → l.grund = .nein ∧ l.gesunken = .nein) ∧
-    (auswerten l befreiungBaum = .zuHoch → l.unterGrenze = .nein ∧ l.unterNachAbzug = .nein) := by
+    (auswerten l befreiungBaum = .zuHoch → l.unterGrenze = .nein ∧ l.unterNachAbzug = .nein ∧ l.gesunken = .nein) := by
   obtain ⟨unt, voll, betr, sonder, grund, ges, grenz, abz, besch, auto⟩ := l
   refine ⟨?_, ?_, ?_, ?_⟩
   · cases unt <;> cases voll <;> cases betr <;> cases sonder <;> simp [pflichtBaum, jn, auswerten, drei, stelle]
