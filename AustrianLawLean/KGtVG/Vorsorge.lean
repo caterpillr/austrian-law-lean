@@ -63,6 +63,13 @@ kein Rechtssatz zu diesem Gesetz gefunden. Kein Rechtssatz ist zitiert.
   gelesen.
 * § 17 (Strafen für die EU-Kontrollverordnung, bis 3.630 und 7.260 Euro, von der Bezirksverwaltungsbehörde): nicht
   modelliert.
+* § 3 Abs 1 und 2 als Voraussetzung der Nutzung in § 5 Abs 3 Satz 1 (Ausbringen unter Einhaltung dieser Bestimmungen):
+  Eingabe in den Tatbestand, nicht in `Verfahren`; die Vorsichtsmaßnahmen selbst sind nicht modelliert.
+* § 12 Abs 1 (wer Entschädigung bekommt: keine Mitwirkung und keine Zustimmung) und § 14 Abs 4 und 5 (Auskunft,
+  Beseitigung): Voraussetzungen, nicht als Eingabe modelliert.
+* § 14 Abs 1 Satz 1 und Abs 2 Satz 1 („Sofern die Tat nicht den Tatbestand einer … strafbaren Handlung bildet“): die
+  Subsidiarität gegenüber gerichtlichen Straftaten ist nicht modelliert; die Strafrahmen gelten nur, wenn sie nicht greift.
+* Die Kundmachungs- und Feststellungsdaten sind Eingaben des Aktes; der Akt kann sie unvollständig zeigen (dann `offen`).
 -/
 
 namespace AustrianLawLean.KGtVG.Vorsorge
@@ -101,44 +108,51 @@ inductive Ausgang where
   | fruehereFassung
   deriving DecidableEq, Repr
 
-/-- Das Ende der dreimonatigen Frist (Lesart, Klemmregel vorwärts). -/
+/-- Das Ende der dreimonatigen Frist ab dem Einlangen der vollständigen Anzeige (Lesart: Klemmregel vorwärts). -/
 def Verfahren.ende (v : Verfahren) : Datum := Datum.plusMonate v.vollstaendig 3
 
-/-- Ist das Fristende geklemmt (der Eingang am 29., 30. oder 31. eines Monats)? -/
-def Verfahren.geklemmt (v : Verfahren) : Bool := decide (v.ende.tag < v.vollstaendig.tag)
+/-- Das späteste Ende: die Frist endet, wenn ihr Tag frei ist, am nächsten Werktag (Lesart: Regel des Zivilrechts als
+    Eingabe der Verschiebung, § 33 Abs 2 AVG wäre ebenso möglich), und bei geklemmtem Monatsende am überlaufenden Tag. -/
+def Verfahren.spaet (v : Verfahren) : Datum :=
+  spaetesEnde Regel.zivilrecht v.ende
+    (Datum.ofTag (Datum.toTag v.ende + (v.vollstaendig.tag - v.ende.tag)))
 
-/-- Der Ausgang des Verfahrens am Tag `heute`. Reihenfolge: Zulassung, Ausnahme der Kundmachung, Feststellung,
-    Untersagung, dann die Zeit nach der Frist. -/
+/-- Der Ausgang des Verfahrens am Tag `heute`. Reihenfolge: Zulassung, die Ausnahme der Kundmachung, die Untersagung,
+    die Feststellung, dann die Zeit nach der Frist. Eine Feststellung oder Kundmachung vor dem Einlangen der
+    vollständigen Anzeige ist ein Widerspruch im Akt: `offen`. -/
 def Verfahren.ausgang (v : Verfahren) (heute : Datum) : Ausgang :=
-  let g := v.geklemmt
   let kundm : Wertung.Wertung := match v.kundmachung with
     | none => .nein
-    | some k => vorAblauf k v.ende g
+    | some k => if Datum.lt k v.vollstaendig then .offen
+      else if Datum.lt heute k then .nein else vorAblauf k v.ende v.spaet
   let fest : Wertung.Wertung := match v.feststellung with
     | none => .nein
-    | some f => vorAblauf f v.ende g
-  let nachFrist : Wertung.Wertung := Wertung.Wertung.nicht (vorAblauf heute v.ende g)
+    | some f => if Datum.lt f v.vollstaendig then .offen
+      else if Datum.lt heute f then .nein else vorAblauf f v.ende v.spaet
+  let nachFrist : Wertung.Wertung := Wertung.Wertung.nicht (vorAblauf heute v.ende v.spaet)
   if Datum.lt v.vollstaendig fassungAb then .fruehereFassung
   else if v.zulassung = .nein then .nichtNachAbs3
-  else if v.zulassung = .offen then .offen
   else if kundm = .ja then .nichtNachAbs3
+  else if v.zulassung = .offen then .offen
   else if kundm = .offen then .offen
+  else if v.untersagung = .ja then .nichtNachAbs3
   else if fest = .ja then .erlaubtNachAbs3
   else if fest = .offen then .offen
-  else if v.untersagung = .ja then .nichtNachAbs3
   else if v.untersagung = .offen then .offen
-  else if nachFrist = .ja then .erlaubtNachAbs3
+  else if nachFrist = .ja then
+    (if beruehrtCovid v.vollstaendig v.spaet then .offen else .erlaubtNachAbs3)
   else if nachFrist = .nein then .nochNicht
   else .offen
 
 /-- Die Ausnahme (Kundmachung vor Ablauf) schlägt eine Feststellung: ist die Kundmachung vor Ablauf, gibt Abs 3 kein Recht,
-    gleich was festgestellt wurde. Gilt für eine Zulassung, die vorliegt, und eine frühere Fassung scheidet aus. -/
+    gleich was festgestellt wurde. Gilt für eine vorliegende Zulassung und ein Einlangen nach dem Stichtag. -/
 theorem kundmachung_schlaegt_feststellung (v : Verfahren) (heute k : Datum)
     (hf : Datum.lt v.vollstaendig fassungAb = false) (hz : v.zulassung = .ja)
-    (hk : v.kundmachung = some k) (hkv : vorAblauf k v.ende v.geklemmt = .ja) :
+    (hk : v.kundmachung = some k) (hkl : Datum.lt k v.vollstaendig = false)
+    (hh : Datum.lt heute k = false) (hkv : vorAblauf k v.ende v.spaet = .ja) :
     v.ausgang heute = .nichtNachAbs3 := by
   unfold Verfahren.ausgang
-  simp only [hf, hz, hk, hkv]
+  simp only [hf, hz, hk, hkl, hh, hkv]
   simp
 
 /-! ## Beispiele und Grenzfälle -/
@@ -167,6 +181,13 @@ example : ({ beispielVerfahren with feststellung := some ⟨2026, 3, 1⟩, kundm
 
 /-- Klemmfall: vollständig am 31. Jänner 2026, Frist endet am 30. April 2026; am 30. April offen. -/
 example : ({ beispielVerfahren with vollstaendig := ⟨2026, 1, 31⟩ }).ausgang ⟨2026, 4, 30⟩ = .offen := by decide
+
+/-- Endet die Frist am Samstag, 10. April 2027, so endet sie am nächsten Werktag, dem Montag, 12. April. Eine
+    Kundmachung am 12. April ist nicht sicher vor Ablauf: `offen`. -/
+example : ({ beispielVerfahren with vollstaendig := ⟨2027, 1, 10⟩, kundmachung := some ⟨2027, 4, 12⟩ }).ausgang
+    ⟨2027, 4, 13⟩ = .offen := by decide
+/-- Eine Feststellung, die am heutigen Tag noch nicht getroffen ist, zählt nicht. -/
+example : ({ beispielVerfahren with feststellung := some ⟨2026, 3, 1⟩ }).ausgang ⟨2026, 2, 1⟩ = .nochNicht := by decide
 
 /-- Ohne Zulassung ist Abs 3 nicht anwendbar, egal wie die Frist steht. -/
 example : ({ beispielVerfahren with zulassung := .nein }).ausgang ⟨2026, 6, 1⟩ = .nichtNachAbs3 := by decide

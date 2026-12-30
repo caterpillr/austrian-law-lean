@@ -32,8 +32,7 @@ Lesart. Wo die Klemmung greift, antwortet das Modell `offen` für die Tage, an d
 
 Ein rückwärts gerechnetes Ende, das auf einen Samstag, Sonntag oder Feiertag fällt, rückt nicht vor (`Fristfunktion.rueckwaerts`,
 vorangehender Werktag, `offen` dazwischen). Ein vorwärts gerechnetes Ende folgt der Regel, die das Modul als Eingabe
-nennt (`Regel`; für das Zivilrecht `Regel.zivilrecht`), ob die Verschiebung nach § 33 Abs 2 AVG oder § 903 ABGB gilt, lesen
-die Landesmodule nicht.
+nennt (`Regel`; für das Zivilrecht `Regel.zivilrecht`), welche Verschiebung nach § 33 Abs 2 AVG oder § 903 ABGB gilt, entscheidet das Landesmodul als Eingabe.
 
 ## Sommer 2020 (COVID-19)
 
@@ -66,41 +65,52 @@ def covidEnde : Datum := ⟨2020, 4, 30⟩
 def beruehrtCovid (von bis : Datum) : Bool :=
   Datum.le von covidEnde && Datum.le covidBeginn bis
 
-/-- Lage eines Tages zu einer Frist, die am Tag `ende` abläuft. Vor dem Ende `ja`; am Ende selbst und am Tag nach einem
-    geklemmten Ende `offen` (die Zählweise ist dort nicht geregelt); danach `nein`. -/
-def vorAblauf (tag ende : Datum) (geklemmt : Bool) : Wertung.Wertung :=
+/-- Lage eines Tages zu einer Frist, die am Tag `ende` abläuft und spätestens am Tag `spaet` endet, falls das Ende
+    auf einen freien Tag fällt oder geklemmt ist. Vor dem Ende `ja`; bis `spaet` `offen`; danach `nein`. -/
+def vorAblauf (tag ende spaet : Datum) : Wertung.Wertung :=
   if Datum.lt tag ende then .ja
-  else if tag = ende then .offen
-  else if geklemmt && tag = Datum.folgetag ende then .offen
+  else if Datum.le tag spaet then .offen
   else .nein
 
+/-- Das späteste Ende einer vorwärts gerechneten Frist: das Ende, wie es `Regel` nach einem freien Tag verschiebt, und
+    der Tag der Klemmregel (`alt`: gleicher Tag im Zielmonat, überlaufend), je der spätere. -/
+def spaetesEnde (regel : Regel) (ende alt : Datum) : Datum :=
+  let verschoben := Datum.ofTag (Ende.spaet (regel.ende argKalender (Datum.toTag ende)))
+  if Datum.le alt verschoben then verschoben else alt
+
 /-- Anzeige (Kärnten § 4 Abs 1) bzw. Antrag (Burgenland § 4 Abs 2) ist „spätestens drei Monate vor der beabsichtigten
-    Nutzung“ einzubringen: rechtzeitig, wenn der Eingang nicht nach dem rückwärts gerechneten Ende liegt. Das Ende fällt
-    auf einen freien Tag: der vorangehende Werktag gilt sicher, der Montag danach ist `offen`, nicht „nein“ (Lesart).
-    Ist der Tag geklemmt (31. Mai, Rückrechnung auf den 28. Februar), ist alles außer „ja“ `offen`. Vor dem Stichtag `offen`. -/
+    Nutzung“ einzubringen. Die Frist ist an die Landesregierung oder die Behörde gerichtet, daher rückwärts gerechnet mit
+    der Behördenregel (`rueckwaertsBehoerde`: Samstag, Sonntag und Feiertag zählen nicht; das Ende rückt nicht vor).
+    Ein Eingang am rechnerischen Ende ist rechtzeitig, ein Eingang am freien Tag davor ist `offen`, danach `nein`.
+    Fällt die Rückrechnung in einen kürzeren Monat (31. Mai, Rückrechnung auf den 28. Februar; Lesart), ist ein Eingang
+    bis zum überlaufenden Tag `offen`, sonst `nein`. Vor dem Stichtag `offen`. -/
 def anzeigeRechtzeitig (stichtag eingang nutzung : Datum) : Wertung.Wertung :=
   if Datum.lt eingang stichtag || Datum.lt eingang jahr2000 || Datum.lt nutzung jahr2000 then .offen
   else
     let ende := AustrianLawLean.Grundlagen.DatumZurueck.monateZurueck nutzung 3
+    let alt := Datum.ofTag (Datum.toTag ende + (nutzung.tag - ende.tag))
     let geklemmt := decide (ende.tag < nutzung.tag)
-    let frist := (Fristfunktion.rueckwaerts).ende argKalender (Datum.toTag ende)
+    let frist := (Fristfunktion.rueckwaertsBehoerde).ende argKalender (Datum.toTag ende)
     let r := frist.rechtzeitig (Datum.toTag eingang)
     let r' : Wertung.Wertung := if r = .nein && beruehrtCovid ende eingang then .offen else r
-    if geklemmt then (if r' = .ja then .ja else .offen) else r'
+    if geklemmt && Datum.le eingang alt then (if r' = .ja then .ja else .offen) else r'
 
 /-- Frist zur Geltendmachung (Kärnten § 12 Abs 3, Burgenland § 11 Abs 3): Der Anspruch ist rechtzeitig, wenn er binnen
     zwei Monaten nach der ersten Kenntnis (`kenntnis`, auch das Kennenmüssen) bei der Behörde einlangt. Das Ende rechnet
-    `regel` (die Verschiebung ist eine Eingabe). Ein nachgewiesenes unvorhergesehenes oder unabwendbares Ereignis
-    (`hinderung` ja) hält den Anspruch aufrecht. Vor dem Stichtag `offen`. -/
+    `regel` (die Verschiebung ist eine Eingabe); ein Ende in der COVID-19-Zeit oder bis sieben Tage danach ist bei „nein“
+    `offen`. Ein nachgewiesenes unvorhergesehenes oder unabwendbares Ereignis (`hinderung` ja) hält den Anspruch aufrecht.
+    Vor dem Stichtag `offen`. -/
 def entschaedigungRechtzeitig (stichtag : Datum) (regel : Regel) (kenntnis geltend : Datum)
     (hinderung : Wertung.Wertung) : Wertung.Wertung :=
   if Datum.lt kenntnis stichtag || Datum.lt kenntnis jahr2000 || Datum.lt geltend jahr2000 then .offen
   else
     let ende := Datum.plusMonate kenntnis 2
+    let alt := Datum.ofTag (Datum.toTag ende + (kenntnis.tag - ende.tag))
     let geklemmt := decide (ende.tag < kenntnis.tag)
     let r := (regel.ende argKalender (Datum.toTag ende)).rechtzeitig (Datum.toTag geltend)
-    let r' : Wertung.Wertung := if r = .nein && beruehrtCovid kenntnis ende then .offen else r
-    let zeit : Wertung.Wertung := if geklemmt then (if r' = .ja then .ja else .offen) else r'
+    let r' : Wertung.Wertung := if r = .nein && beruehrtCovid kenntnis (Datum.plusTage ende 7) then .offen else r
+    let zeit : Wertung.Wertung :=
+      if geklemmt && Datum.le geltend alt then (if r' = .ja then .ja else .offen) else r'
     match hinderung with
     | .ja => .ja
     | .offen => if zeit = .ja then .ja else .offen
@@ -116,8 +126,11 @@ example : anzeigeRechtzeitig ⟨2018, 2, 21⟩ ⟨2017, 12, 1⟩ ⟨2018, 3, 1�
 /-- Ende auf einem Sonntag (1. März 2026): am Sonntag selbst offen, am Montag danach nein, weil die Frist nicht vorrückt. -/
 example : anzeigeRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ = .offen := by decide
 example : anzeigeRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ = .nein := by decide
-/-- Klemmfall: drei Monate vor dem 31. Mai ist der 28. Februar 2026 (ein Samstag). Am 28. Februar ja, am 1. März offen. -/
-example : anzeigeRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 2, 28⟩ ⟨2026, 5, 31⟩ = .ja := by decide
+/-- Klemmfall: drei Monate vor dem 31. Mai ist der 28. Februar 2026 (ein Samstag, freier Tag der Behörde). Am 27. Februar ja. -/
+example : anzeigeRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 2, 27⟩ ⟨2026, 5, 31⟩ = .ja := by decide
+example : anzeigeRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 2, 28⟩ ⟨2026, 5, 31⟩ = .offen := by decide
+/-- Klemmung nur bis zum überlaufenden Tag offen: am 30. Mai eingebracht ist es verspätet. -/
+example : anzeigeRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 5, 30⟩ ⟨2026, 5, 31⟩ = .nein := by decide
 example : anzeigeRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 5, 31⟩ = .offen := by decide
 /-- COVID-19-Zeit: Ende am 1. April 2020, Eingang am 2. April 2020 ist nicht sicher „nein“. -/
 example : anzeigeRechtzeitig ⟨2020, 1, 1⟩ ⟨2020, 4, 2⟩ ⟨2020, 7, 1⟩ = .offen := by decide
