@@ -44,7 +44,7 @@ die hier modelliert ist.
 Keine Verweise auf andere Gesetzesmodule.
 -/
 
--- Modultabelle: § 2 Abs 1, § 3 Abs 5, § 9 Vlbg. FFG | `vbg_familie_ohne_kind_nein`, `vbg_vorrang_nie_nein`
+-- Modultabelle: § 2 Abs 1, § 3 Abs 5, § 9 Vlbg. FFG | `vbg_familie_ohne_kind_nein`
 
 namespace AustrianLawLean.VbgFFG.Gesetz
 
@@ -131,7 +131,7 @@ example : vorrangFrei .ja = .offen := by decide
 
 example : vorrangFrei .nein = .ja := by decide
 
-/-- Satz: Eine andere gleichartige Leistung führt nie zu einem ausdrücklichen ‚nein‘; die Förderung ist höchstens offen. -/
+/-- Ausgewiesen (entfaltet die Definition). Satz: Eine andere gleichartige Leistung führt nie zu einem ausdrücklichen ‚nein‘; die Förderung ist höchstens offen. -/
 theorem vbg_vorrang_nie_nein (w : W) : vorrangFrei w ≠ .nein := by
   cases w <;> simp [vorrangFrei]
 

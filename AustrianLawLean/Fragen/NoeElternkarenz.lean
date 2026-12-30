@@ -33,12 +33,12 @@ Stillgelegenheit ist (§ 8 NÖ MSchLG). -/
 theorem frage_noeelternkarenz_stillzeit : Arbeitszeit.stillzeitMinuten true 480 = some 90 := by decide +kernel
 
 /-- **Frage:** Sie nehmen in Niederösterreich als Mutter im Landesdienst keinen Karenzurlaub. Der Vater nimmt auch keinen,
-sondern arbeitet ein Jahr lang in Teilzeit. Haben Sie selbst bis zum vierten Geburtstag Ihres Kindes Teilzeitanspruch?
+sondern arbeitet ein Jahr lang gleichzeitig mit Ihnen in Teilzeit. Haben Sie selbst bis zum vierten Geburtstag Ihres Kindes Teilzeitanspruch?
 **Antwort:** Nein, die Teilzeit des Vaters wird abgezogen: statt bis zum Ende des vierten nur bis zum Ende des dritten Lebensjahres,
 wenn er zwölf Monate Teilzeit nimmt (§ 15f Abs 4 NÖ MSchLG). -/
 theorem frage_teilzeit_vater : Teilzeit.dauerBisMonat false 12 0 0 = some 36 := by decide +kernel
 
-/-- **Frage:** Sie nehmen als Vater in Niederösterreich keine Karenz, und Sie und die Mutter arbeiten gleichzeitig in Teilzeit. Gilt
+/-- **Frage:** Weder Sie als Vater noch die Mutter nehmen Karenz, und beide arbeiten in Niederösterreich gleichzeitig in Teilzeit. Gilt
 Ihr Anspruch bis zum vierten Geburtstag?
 **Antwort:** Nein, dann nur bis zum Ende des zweiten Lebensjahres; verkürzt die Mutter ihre Teilzeit, verlängert er sich (§ 11
 Abs 2 NÖ Vater-Karenzurlaubsgesetz). -/
@@ -50,15 +50,16 @@ theorem frage_adoption : adoptivstufe ⟨2027, 3, 1⟩ ⟨2029, 4, 1⟩ = some .
 
 /-- **Frage:** Der Vater Ihres Kindes ist im Krankenhaus, und Sie arbeiten in Niederösterreich im Landesdienst. Bekommen Sie deshalb
 Karenzurlaub?
-**Antwort:** Ja, wenn die Verhinderung nicht bloß verhältnismäßig kurz ist, für ihre Dauer (§ 15d NÖ MSchLG). -/
-theorem frage_verhinderung : Karenz.verhinderungsAnspruch ⟨2027, 3, 1⟩ .aufenthaltInAnstaltOderPflegeeinrichtung .ja = some .ja := by
+**Antwort:** Ja, wenn der Aufenthalt unvorhersehbar und unabwendbar war und die Verhinderung nicht bloß verhältnismäßig kurz ist,
+für ihre Dauer (§ 15d NÖ MSchLG). -/
+theorem frage_verhinderung : Karenz.verhinderungsAnspruch ⟨2027, 3, 1⟩ .aufenthaltInAnstaltOderPflegeeinrichtung .ja .ja = some .ja := by
   decide +kernel
 
 /-- **Frage:** Der Vater Ihres Kindes ist für ein halbes Jahr auf Dienstreise im Ausland. Haben Sie in Niederösterreich im Landesdienst
 deshalb Anspruch auf Karenzurlaub wegen Verhinderung?
 **Antwort:** Das ist offen: Eine Reise steht nicht in der abschließenden Liste; in Betracht kommt nur, dass dadurch seine Betreuung
 des Kindes wegfällt und das unvorhersehbar und unabwendbar ist (§ 15d Abs 1 und 2 NÖ MSchLG). -/
-theorem frage_dienstreise : Karenz.verhinderungsAnspruch ⟨2027, 3, 1⟩ .wegfallDesHaushaltsOderDerBetreuung .offen = some .offen := by
+theorem frage_dienstreise : Karenz.verhinderungsAnspruch ⟨2027, 3, 1⟩ .wegfallDesHaushaltsOderDerBetreuung .offen .ja = some .offen := by
   decide +kernel
 
 end AustrianLawLean.Fragen.NoeElternkarenz

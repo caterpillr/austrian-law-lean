@@ -148,19 +148,21 @@ theorem sonntagsarbeit_ausnahmen :
     sonntagsarbeitVerboten musterSonntag ⟨2021, 8, 17⟩ = none := by decide +kernel
 
 /-- § 6 Abs 4 Satz 1: Ununterbrochene Ruhezeit in Minuten in der Folgewoche: nach Sonntagsarbeit mindestens 36 Stunden
-(Wochenruhe), nach Feiertagsarbeit mindestens 24 Stunden im Anschluss an eine Nachtruhe.
+(Wochenruhe), nach Feiertagsarbeit mindestens 24 Stunden im Anschluss an eine Nachtruhe. Fiel die Arbeit auf einen Feiertag,
+der zugleich ein Sonntag ist, gelten die 36 Stunden (`warSonntag`); sonst ist die Arbeit Feiertagsarbeit.
 
 @key 20000554/p6/abs4 -/
-def mindestruheNachArbeit (warFeiertag : Bool) : Nat := if warFeiertag then 1440 else 2160
+def mindestruheNachArbeit (warSonntag : Bool) : Nat := if warSonntag then 2160 else 1440
 
 /-- § 6 Abs 4: Die Ruhezeit reicht, wenn sie lang genug ist, einen ganzen Wochentag einschließt und bei Feiertagsarbeit an eine
 Nachtruhe anschließt. Annahme: Gemeint ist die Ruhe in der Kalenderwoche nach der Arbeit; `minuten` misst nur diese. -/
-def ruheErfuellt (warFeiertag : Bool) (minuten : Nat) (ganzerWochentag nachNachtruhe : Bool) : Bool :=
-  decide (mindestruheNachArbeit warFeiertag ≤ minuten) && ganzerWochentag && (!warFeiertag || nachNachtruhe)
+def ruheErfuellt (warSonntag warFeiertag : Bool) (minuten : Nat) (ganzerWochentag nachNachtruhe : Bool) : Bool :=
+  decide (mindestruheNachArbeit warSonntag ≤ minuten) && ganzerWochentag && (!warFeiertag || nachNachtruhe)
 
-example : ruheErfuellt false 2160 true false = true ∧ ruheErfuellt false 2159 true true = false ∧
-    ruheErfuellt true 1440 true true = true ∧ ruheErfuellt true 1440 true false = false ∧
-    ruheErfuellt false 2160 false true = false := by decide +kernel
+example : ruheErfuellt true false 2160 true false = true ∧ ruheErfuellt true false 2159 true true = false ∧
+    ruheErfuellt false true 1440 true true = true ∧ ruheErfuellt false true 1440 true false = false ∧
+    ruheErfuellt true false 2160 false true = false ∧ ruheErfuellt true true 1440 true true = false ∧
+    ruheErfuellt true true 2160 true true = true := by decide +kernel
 
 /-! ## Überstunden (§ 7) -/
 

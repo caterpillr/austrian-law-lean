@@ -33,7 +33,8 @@ Ausbildungskosten, keine der hier gerechneten Bestimmungen. Der VfGH wurde nach 
 §§ 15a und 15b stehen in der gerechneten Fassung seit 1. Jänner 2015, §§ 15c, 15d und 15h seit 18. August 2021; die
 Vorfassungen von §§ 15c, 15d und 15h bis 17. August 2021 (`LNO40003734`, `LNO40003735`, `LNO40003739`) nennen den Vater statt
 des anderen Elternteils, § 15c verlangte bei der Pflege die Absicht der Annahme an Kindes statt. Sie sind nicht gerechnet. `adoptivAnspruch` und `verhinderungsAnspruch` geben für eine Übernahme bzw. ein Ereignis davor
-`none`; die übrigen Funktionen dieses Moduls prüfen den 18. August 2021 nicht.
+`none`; `spaetereKarenzMutterBis` übernimmt die Grenze von `NOeVKG.Teilzeit.spaetereKarenzBis`; die übrigen Funktionen dieses
+Moduls prüfen den 18. August 2021 nicht.
 
 ## Befunde
 
@@ -47,7 +48,7 @@ des anderen Elternteils, § 15c verlangte bei der Pflege die Absicht der Annahme
 * § 15c Abs 2 (Beginn und unverzügliche Meldung), Abs 3 zweiter bis vierter Satz (Teilung und Aufschub) und Abs 4
   (Kündigungsschutz).
 * § 15d Abs 4 und 5 (Anspruch trotz bereits genommener Karenz, Nachweis): keine Rechnung.
-* § 15e (einmalige Bezüge, Dienstzeit, Urlaubsmaß, Wegfall des Haushalts).
+* § 15e (einmalige Bezüge, Dienstzeit, Urlaubsmaß) und die Beendigung der Karenz bei Wegfall des Haushalts (§ 15e Abs 4).
 -/
 
 -- Modultabelle: §§ 15a bis 15d, 15h NÖ MSchLG (Teilung, Aufschub, Adoption, Verhinderung), keine Entscheidung | `verhinderung_nur_aufgezaehlt`, `aufschub_schuleintritt_grenzen`
@@ -81,11 +82,22 @@ example : karenzEndeMitMonat ⟨2027, 3, 1⟩ false = some ⟨2029, 2, 28⟩ ∧
 
 /-- § 15a Abs 3: Karenzurlaub im Anschluss an den des Vaters: spätestens drei Monate vor dessen Ende; hat der Vater seine Karenz
 im Anschluss an das Beschäftigungsverbot angetreten und dauert sie weniger als drei Monate, spätestens am Ende des Verbotes
-(`verbotEnde`, sonst `none`). Dieselbe Regel wie für den Vater in § 6 Abs 3 NÖ VKUG (`meldungNachMutter`).
+(`verbotEnde`, sonst `none`). Dieselbe Regel wie für den Vater in § 6 Abs 3 NÖ VKUG (`meldungNachMutter`). Fällt das Ende des Verbotes auf einen freien Tag, ist eine Meldung bis zum nächsten Werktag `offen`
+(der Text sagt nicht, ob sich das Ende verschiebt).
 
 @key 20000554/p15a/abs3 -/
 def meldungNachVater (vaterBeginn vaterEnde : Datum) (verbotEnde : Option Datum) (tag : Datum) : Wertung.Wertung :=
-  meldungNachMutter vaterBeginn vaterEnde verbotEnde tag
+  let e := meldungNachMutter vaterBeginn vaterEnde verbotEnde tag
+  match verbotEnde with
+  | some v =>
+    if !Datum.le (fristEnde vaterBeginn 3) vaterEnde && e == .nein
+        && decide (tag.toTag ≤ (Fristende.Regel.art5.ende Fristende.argKalender v.toTag).spaet) then .offen
+    else e
+  | none => e
+
+/-- Endet das Verbot am Sonntag, dem 2. Mai 2027, ist die Meldung am Montag nicht sicher verspätet. -/
+example : meldungNachVater ⟨2027, 5, 3⟩ ⟨2027, 6, 30⟩ (some ⟨2027, 5, 2⟩) ⟨2027, 5, 3⟩ = .offen ∧
+    meldungNachVater ⟨2027, 5, 3⟩ ⟨2027, 6, 30⟩ (some ⟨2027, 5, 2⟩) ⟨2027, 5, 4⟩ = .nein := by decide +kernel
 
 example : meldungNachVater ⟨2027, 5, 11⟩ ⟨2027, 11, 15⟩ (some ⟨2027, 5, 10⟩) ⟨2027, 8, 13⟩ = .ja ∧
     meldungNachVater ⟨2027, 5, 11⟩ ⟨2027, 6, 30⟩ (some ⟨2027, 5, 10⟩) ⟨2027, 5, 11⟩ = .nein := by decide +kernel
@@ -221,26 +233,29 @@ inductive Ereignis where
   deriving DecidableEq, Repr
 
 /-- § 15d Abs 1 und 2: Karenzurlaub für die Dauer der Verhinderung, wenn ein aufgezählter Fall vorliegt und die Verhinderung „nicht
-bloß verhältnismäßig kurz“ ist (Wertung). `none` für Ereignisse vor dem 18. August 2021.
+bloß verhältnismäßig kurz“ ist (Wertung). Nach Abs 2 „liegt“ ein unvorhersehbares und unabwendbares Ereignis „nur vor bei“ den
+aufgezählten Fällen: das ist eine notwendige Bedingung; ob der Fall auch unvorhersehbar und unabwendbar ist, ist eine eigene Wertung. `none` für Ereignisse vor dem 18. August 2021.
 
 @key 20000554/p15d/abs1
 @key 20000554/p15d/abs2 -/
-def verhinderungsAnspruch (tag : Datum) (e : Ereignis) (nichtBlossKurz : Wertung.Wertung) : Option Wertung.Wertung :=
+def verhinderungsAnspruch (tag : Datum) (e : Ereignis) (unvorhersehbarUnabwendbar nichtBlossKurz : Wertung.Wertung) :
+    Option Wertung.Wertung :=
   if Datum.lt tag geltungsbeginnElternteil then none
   else match e with
     | .sonstiges => some .nein
-    | _ => some nichtBlossKurz
+    | _ => some (Wertung.Wertung.und unvorhersehbarUnabwendbar nichtBlossKurz)
 
 /-- Ein anderes Ereignis als die fünf genannten gibt nie den Anspruch, gleich wie lang es dauert. -/
-theorem verhinderung_nur_aufgezaehlt (tag : Datum) (w : Wertung.Wertung) (h : Datum.lt tag geltungsbeginnElternteil = false) :
-    verhinderungsAnspruch tag .sonstiges w = some .nein := by
+theorem verhinderung_nur_aufgezaehlt (tag : Datum) (u w : Wertung.Wertung) (h : Datum.lt tag geltungsbeginnElternteil = false) :
+    verhinderungsAnspruch tag .sonstiges u w = some .nein := by
   unfold verhinderungsAnspruch
   simp [h]
 
-example : verhinderungsAnspruch ⟨2027, 3, 1⟩ .sonstiges .ja = some .nein ∧
-    verhinderungsAnspruch ⟨2027, 3, 1⟩ .tod .ja = some .ja ∧
-    verhinderungsAnspruch ⟨2027, 3, 1⟩ .schwereErkrankung .offen = some .offen ∧
-    verhinderungsAnspruch ⟨2021, 8, 17⟩ .tod .ja = none := by decide +kernel
+example : verhinderungsAnspruch ⟨2027, 3, 1⟩ .sonstiges .ja .ja = some .nein ∧
+    verhinderungsAnspruch ⟨2027, 3, 1⟩ .tod .ja .ja = some .ja ∧
+    verhinderungsAnspruch ⟨2027, 3, 1⟩ .aufenthaltInAnstaltOderPflegeeinrichtung .nein .ja = some .nein ∧
+    verhinderungsAnspruch ⟨2027, 3, 1⟩ .schwereErkrankung .ja .offen = some .offen ∧
+    verhinderungsAnspruch ⟨2021, 8, 17⟩ .tod .ja .ja = none := by decide +kernel
 
 /-- § 15d Abs 3: Ende spätestens mit dem zweiten Lebensjahr; steht dem verhinderten Vater danach noch ein Karenzurlaub zu
 (`vaterAnspruchBis`), bis zum Ende dieses Anspruchs.

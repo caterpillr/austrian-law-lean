@@ -32,13 +32,14 @@ theorem frage_fjr_wien_sechzehn :
     **Antwort:** Nein. Ein Insolvenzverfahren oder die Nichteröffnung mangels kostendeckenden Vermögens schließt die Bewilligung einer
     Kindergruppe aus (§ 3 Abs 3 WrTBG); die übrigen Voraussetzungen spielen dann keine Rolle. -/
 theorem frage_fjr_wien_insolvenz :
-    AustrianLawLean.WrTBG.Gesetz.bewilligungAm ⟨2026, 6, 1⟩ true .ja .ja = .nein := by
+    AustrianLawLean.WrTBG.Gesetz.bewilligungAm ⟨2026, 6, 1⟩ true .nein .ja = .nein ∧
+    AustrianLawLean.WrTBG.Gesetz.bewilligungAm ⟨2026, 6, 1⟩ false .nein .ja = .ja := by
   decide
 
 /-- **Frage:** Mein Kind kommt am 1. September 2026 mit vier Jahren erstmals in eine Wiener Kindergruppe und wurde am 20. August 2022
-    geboren. Reicht es, wenn die Sprachstandsfeststellung am 2. November 2026 gemacht wird?
-    **Offen:** Die Frist endet am 31. Oktober 2026, einem Samstag (§ 1a Abs 3 WrTBG). Ob sie auf Montag, den 2. November 2026,
-    verschoben wird, sagt das Gesetz nicht; das Modell rechnet keine Verschiebung. -/
+    geboren. Reicht es, wenn die Sprachstandsfeststellung am 31. Oktober 2026 gemacht wird?
+    **Antwort:** Ja, bis zu diesem Tag ist sie zu machen (§ 1a Abs 3 WrTBG). Der 31. Oktober 2026 ist ein Samstag; ob auch der Montag
+    danach noch reicht, sagt das Gesetz nicht. -/
 theorem frage_fjr_wien_sprachstand :
     AustrianLawLean.WrTBG.Gesetz.sprachstandFrist ⟨2022, 8, 20⟩ ⟨2026, 9, 1⟩ =
       AustrianLawLean.WrTBG.Gesetz.SprachstandFrist.bis ⟨2026, 10, 31⟩ := by
@@ -67,21 +68,20 @@ theorem frage_fjr_wien_strafe :
     AustrianLawLean.WrTBG.Gesetz.hoechststrafeCent ⟨2002, 1, 1⟩ = some 210000 := by
   decide
 
-/-- **Frage:** Bin ich als junger Mensch im Burgenland am Tag meines 30. Geburtstags noch für die Jugendförderung nach dem Burgenländischen
+/-- **Frage:** Bin ich im Burgenland an meinem 30. Geburtstag noch für die Jugendförderung nach dem Burgenländischen
     Jugendförderungsgesetz 2007 förderfähig?
-    **Offen:** Das Gesetz sagt „bis zum 30. Lebensjahr“ (§ 2 Abs 1 Z 1 Bgld. JFG). Ob der Tag des 30. Geburtstags noch dazugehört,
-    lässt der Wortlaut offen. -/
+    **Offen:** Das Gesetz sagt „bis zum 30. Lebensjahr“ (§ 2 Abs 1 Z 1 Bgld. JFG). Ab dem 29. Geburtstag bis zum Ende des Jahres nach
+    dem 30. Geburtstag lässt der Wortlaut das offen. -/
 theorem frage_fjr_bgld_jfg_dreissig :
     AustrianLawLean.BgldJFG.Gesetz.altersgrenzeAm ⟨2026, 6, 1⟩ ⟨1996, 1, 1⟩ ⟨2026, 1, 1⟩ = .offen := by
   decide
 
-/-- **Frage:** Bin ich im Burgenland mit 29 Jahren als junger Mensch für die Jugendförderung nach dem Burgenländischen
+/-- **Frage:** Bin ich im Burgenland mit 28 Jahren als junger Mensch für die Jugendförderung nach dem Burgenländischen
     Jugendförderungsgesetz 2007 förderfähig?
-    **Antwort:** Ja, die Altersgrenze ist erfüllt (§ 2 Abs 1 Z 1 Bgld. JFG). Wer am 1. Jänner 1996 geboren ist, hat am 31. Dezember
-    2025 29 Jahre vollendet. Ob die Förderung gewährt wird, entscheiden die persönliche und sachliche Förderungswürdigkeit (§ 3 Abs 2);
-    einen Anspruch gibt es nicht (§ 3 Abs 3). -/
-theorem frage_fjr_bgld_jfg_neunundzwanzig :
-    AustrianLawLean.BgldJFG.Gesetz.altersgrenzeAm ⟨2026, 6, 1⟩ ⟨1996, 1, 1⟩ ⟨2025, 12, 31⟩ = .ja := by
+    **Antwort:** Ja, die Altersgrenze ist erfüllt (§ 2 Abs 1 Z 1 Bgld. JFG). Ob die Förderung gewährt wird, entscheidet die
+    Förderungswürdigkeit (§ 3 Abs 2); einen Anspruch gibt es nicht (§ 3 Abs 3). -/
+theorem frage_fjr_bgld_jfg_achtundzwanzig :
+    AustrianLawLean.BgldJFG.Gesetz.altersgrenzeAm ⟨2026, 6, 1⟩ ⟨1996, 1, 1⟩ ⟨2024, 12, 31⟩ = .ja := by
   decide
 
 /-- **Frage:** Ist der Jugendbeirat im Burgenland mit vier von sieben Mitgliedern beschlussfähig?
