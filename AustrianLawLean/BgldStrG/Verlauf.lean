@@ -36,8 +36,9 @@ kannte § 6 diese Ausnahme nicht. Maßgeblich ist der Tag, an dem die Auflage be
 
 ## Befunde
 
-* **Mehr als 25 Meter (`umlegung_ab_25m`):** Eine Umlegung braucht Darstellung und Anhörung erst, wenn die Achse um mehr als 25 m
-  abweicht; bei genau 25 m nicht. Ein Neubau braucht sie immer.
+* **Mehr als 25 Meter (`umlegung_ueber_25m`):** Bei Straßen nach diesem Gesetz (keine Bundesstraßen, § 1 Abs 1) ist der Verlauf
+  einer Umlegung erst darzustellen, wenn die Achse um mehr als 25 m abweicht; bei genau 25 m nicht. Bei einem Neubau ist er immer
+  darzustellen. Die Anhörung dazu darf im Fall des Abs 3a entfallen.
 
 ## Nicht modelliert
 
@@ -45,10 +46,11 @@ kannte § 6 diese Ausnahme nicht. Maßgeblich ist der Tag, an dem die Auflage be
 * @nicht-modelliert 20000352/p6/abs4/satz1: Bedachtnahme auf die Anhörung bei der Verordnung nach § 4 Abs 5 (ohne Maß).
 * @nicht-modelliert 20000352/p6/abs4/satz2: Aus der Anhörung entstehen keine subjektiven Rechte; das Modell rechnet keinen Anspruch
   daraus.
-* Ob Übermittlung und Kundmachung „gleichzeitig“ geschehen (§ 6 Abs 2), und die Anhörung der Gemeinden selbst (Abs 3 Satz 2).
+* Ob Übermittlung und Kundmachung „gleichzeitig“ geschehen (§ 6 Abs 2), die Anhörung der Gemeinden selbst und ob alle eingelangten Äußerungen gesammelt
+  übermittelt werden (Abs 3 Satz 2).
 -/
 
--- Modultabelle: § 6 Burgenländisches Straßengesetz 2005 (Straßenverlauf, Auflage, Äußerungen) | `umlegung_ab_25m`, `aeusserung_in_der_frist`
+-- Modultabelle: § 6 Burgenländisches Straßengesetz 2005 (Straßenverlauf, Auflage, Äußerungen) | `umlegung_ueber_25m`, `aeusserung_in_der_frist`
 
 namespace AustrianLawLean.BgldStrG.Verlauf
 
@@ -74,6 +76,7 @@ inductive Vorhaben where
   deriving DecidableEq, Repr
 
 /-- **§ 6 Abs 1 Satz 1**: Ist der Verlauf vor dem Bau darzustellen und zu erläutern (und danach aufzulegen)?
+    Vorausgesetzt ist eine Straße, die das Gesetz erfasst (keine Bundesstraße, § 1 Abs 1).
     @key 20000352/p6/abs1/satz1 -/
 def darstellungNoetig (stichtag : Datum) (v : Vorhaben) : Option Bool :=
   seit stichtag (match v with
@@ -82,7 +85,7 @@ def darstellungNoetig (stichtag : Datum) (v : Vorhaben) : Option Bool :=
 
 /-- **Umlegung erst ab mehr als 25 m**: Für jede Abweichung in Zentimetern ist die Darstellung genau dann nötig, wenn sie 2500
     übersteigt. -/
-theorem umlegung_ab_25m (tag : Datum) (h : tag.lt inKraft = false) (cm : Nat) :
+theorem umlegung_ueber_25m (tag : Datum) (h : tag.lt inKraft = false) (cm : Nat) :
     darstellungNoetig tag (.umlegung cm) = some true ↔ 2500 < cm := by
   simp [darstellungNoetig, seit, h]
 
@@ -145,11 +148,16 @@ theorem aeusserung_in_der_frist (k : Fristkalender) (i : Wertung) (beginn ende t
   cases i <;> simp [aeusserungsrecht, seit, offenBis, hk, hb, he, Wertung.und, Wertung.ofBool]
 
 /-- **§ 6 Abs 3 Satz 2**: Haben die Gemeinden die Äußerungen binnen acht Tagen nach Ablauf der Auflage an die Landesregierung
-    übermittelt? Nur für Landesstraßen geregelt (`none` sonst).
+    übermittelt? Nur für Landesstraßen geregelt (`none` sonst). Vor dem Ende der Auflage ist die Antwort `offen` („nach Ablauf“).
+    Endet die Auflage an einem freien Tag und rückt ihr Ende, beginnen auch die acht Tage später: bis dahin `offen`.
     @key 20000352/p6/abs3/satz2 -/
 def weiterleitung (k : Fristkalender) (landesstrasse : Bool) (ende tag : Datum) : Option Wertung :=
   if landesstrasse && !ende.lt inKraft then
-    some (offenBis (bisSpaetestens k (ende.plusTage 8) tag) (beruehrt2020 ende (ende.plusTage 8))
+    let gerueckt := ende.plusTage ((Regel.zivilrecht.ende k ende.toTag).spaet - ende.toTag)
+    let frist := match bisSpaetestens k (ende.plusTage 8) tag with
+      | .nein => if bisSpaetestens k (gerueckt.plusTage 8) tag == .nein then .nein else .offen
+      | x => if tag.le ende then .offen else x
+    some (offenBis frist (beruehrt2020 ende (ende.plusTage 8))
       (.am (verlaengertAntrag ende (ende.plusTage 8)).toTag) tag)
   else none
 
@@ -161,7 +169,7 @@ def auflageEnde : Datum := ⟨2025, 4, 14⟩
 example : darstellungNoetig auflageBeginn .neubau = some true ∧ darstellungNoetig auflageBeginn (.umlegung 2500) = some false ∧
     darstellungNoetig auflageBeginn (.umlegung 2501) = some true ∧ darstellungNoetig ⟨2005, 9, 30⟩ .neubau = none := by decide
 example : darstellungNoetig auflageBeginn (.umlegung 3000) = some true :=
-  (umlegung_ab_25m _ (by decide) 3000).2 (by decide)
+  (umlegung_ueber_25m _ (by decide) 3000).2 (by decide)
 
 example : anhoerungDarfEntfallen auflageBeginn .ja .ja .ja = some .ja ∧ anhoerungDarfEntfallen auflageBeginn .ja .ja .nein = some .nein ∧
     anhoerungDarfEntfallen auflageBeginn .ja .offen .ja = some .offen ∧
@@ -205,6 +213,10 @@ example : aeusserungsrecht (argKalender .offen) musterAeusserung auflageBeginn �
 -- Acht Tage nach dem 14. April 2025 enden am 22. April.
 example : weiterleitung (argKalender .offen) true auflageEnde ⟨2025, 4, 22⟩ = some .ja ∧
     weiterleitung (argKalender .offen) true auflageEnde ⟨2025, 4, 23⟩ = some .nein ∧
-    weiterleitung (argKalender .offen) false auflageEnde ⟨2025, 4, 22⟩ = none := by decide +kernel
+    weiterleitung (argKalender .offen) false auflageEnde ⟨2025, 4, 22⟩ = none ∧
+    weiterleitung (argKalender .offen) true auflageEnde ⟨2025, 4, 14⟩ = some .offen := by decide +kernel
+-- Die Auflage endet am Samstag, 1. März 2025: Acht Tage ab dem gerückten Ende (3. März) reichen bis zum 11. März.
+example : weiterleitung (argKalender .offen) true ⟨2025, 3, 1⟩ ⟨2025, 3, 11⟩ = some .offen ∧
+    weiterleitung (argKalender .offen) true ⟨2025, 3, 1⟩ ⟨2025, 3, 12⟩ = some .nein := by decide +kernel
 
 end AustrianLawLean.BgldStrG.Verlauf

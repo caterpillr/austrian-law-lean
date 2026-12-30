@@ -49,7 +49,7 @@ kann nach dem Wortlaut schon 2005 liegen (siehe Spannungen).
 
 ## Nicht modelliert
 
-* @nicht-modelliert 20000352/p37a/abs2/satz3: „alle fünf Jahre zu aktualisieren“ ohne Anfangstag.
+* @nicht-modelliert 20000352/p37a/abs2/satz2: „alle fünf Jahre zu aktualisieren“ ohne Anfangstag.
 * @nicht-modelliert 20000352/p37b/abs2: Inhalt der Karten (Richtlinien, Lärmindizes).
 * @nicht-modelliert 20000352/p37b/abs3: Mitwirkung der Gemeinden auf Verlangen.
 * @nicht-modelliert 20000352/p37b/abs4: Verordnungsermächtigung.
@@ -58,7 +58,9 @@ kann nach dem Wortlaut schon 2005 liegen (siehe Spannungen).
 * @nicht-modelliert 20000352/p37c/abs5: Verordnungsermächtigung.
 * @nicht-modelliert 20000352/p37d/abs3: Würdigung der Stellungnahmen (ohne Maß).
 * @nicht-modelliert 20000352/p37d/abs4: Veröffentlichung des beschlossenen Plans.
-* § 37e (Umweltprüfung): reiner Verweis auf das Raumplanungsgesetz.
+* § 37e (Umweltprüfung des Aktionsplans samt Umweltbericht in der Auflage und Veröffentlichung der Erklärung): Voraussetzungen und
+  Verfahren stehen in §§ 16 bis 22 Bgld. RPG 2019, das nicht gelesen ist. Ob eine Auflage nach § 37d den Umweltbericht enthalten
+  muss, prüft `planAuflageEntspricht` nur über die Eingabe `unterlagenVollstaendig`.
 -/
 
 -- Modultabelle: §§ 37a bis 37d Burgenländisches Straßengesetz 2005 (Lärmkarten, Aktionspläne, Auflage, Stellungnahmen) | `interesse_nur_beim_verlauf`, `plan_folgt_karte`
@@ -87,8 +89,7 @@ inductive Gruppe where
     10. 2. 2007 und für Bundesstraßen, die das Gesetz nicht erfasst (§ 1 Abs 1; dort gilt anderes Recht).
     @key 20000352/p37a/abs1/satz1
     @key 20000352/p37a/abs2/satz1
-    @nicht-modelliert 20000352/p37a/abs1/satz2: Bekanntgabe durch die Gemeinden.
-    @nicht-modelliert 20000352/p37a/abs2/satz2: Bekanntgabe durch die Gemeinden. -/
+    @nicht-modelliert 20000352/p37a/abs1/satz2: Bekanntgabe durch die Gemeinden. -/
 def ueberSchwelle (stichtag : Datum) (bundesstrasse : Bool) (g : Gruppe) (verkehr : Nat) : Option Bool :=
   if stichtag.lt abschnittSeit || bundesstrasse then none else some (match g with
     | .ueberSechs => decide (6000000 < verkehr)
@@ -110,7 +111,8 @@ def feststellungDrei (k : Fristkalender) (tag : Datum) : Wertung := bisSpaeteste
 def aktualisierungBis (n : Nat) : Datum := ⟨2010 + 5 * n, 5, 31⟩
 
 /-- **§ 37a Abs 3**: Letzter Tag der Mitteilung nach einem Termin: ein Monat später (**Lesart**: gleicher Monatstag, sonst Monatsletzter).
-    Für den ersten Termin des Abs 1 gibt es wegen der offenen Lesart keinen.
+    Für den ersten Termin des Abs 1 gibt es wegen der offenen Lesart keinen. Ob der Tag rückt, wenn er frei
+    ist, sagt das Gesetz nicht; die Funktion nennt den rechnerischen Tag.
     @key 20000352/p37a/abs3 -/
 def mitteilungBis (termin : Datum) : Datum := termin.plusMonate 1
 
@@ -129,7 +131,7 @@ def planTermin : Gruppe → Datum
 /-- **§ 37c Abs 1**: Der Aktionsplan ist genau ein Jahr nach der Lärmkarte fällig. -/
 theorem plan_folgt_karte (g : Gruppe) : planTermin g = (karteTermin g).plusJahre 1 := by cases g <;> decide
 
-/-- **§ 37b Abs 1**: Liegt die erste Karte rechtzeitig vor? -/
+/-- **§ 37b Abs 1**: Liegt die erste Karte rechtzeitig vor („bis spätestens“; eine schon früher vorhandene Karte ist rechtzeitig)? -/
 def karteRechtzeitig (k : Fristkalender) (g : Gruppe) (tag : Datum) : Wertung := bisSpaetestens k (karteTermin g) tag
 
 /-- **§ 37c Abs 1**: Liegt der erste Aktionsplan rechtzeitig vor? -/
@@ -154,6 +156,8 @@ structure PlanAuflage where
   unterlagenVollstaendig : Bool
   /-- Beim Amt der Landesregierung und den Bezirkshauptmannschaften. -/
   amtUndBezirkshauptmannschaften : Bool
+  /-- Während der Amtsstunden einsehbar. -/
+  waehrendAmtsstunden : Bool
   anUmweltanwaltschaft : Bool
   imAmtsblatt : Bool
 
@@ -161,7 +165,7 @@ structure PlanAuflage where
     @key 20000352/p37d/abs1 -/
 def planAuflageEntspricht (a : PlanAuflage) (beginn ende : Datum) : Option Wertung :=
   if beginn.lt abschnittSeit then none else some (Wertung.und
-    (Wertung.ofBool (a.unterlagenVollstaendig && a.amtUndBezirkshauptmannschaften && a.anUmweltanwaltschaft && a.imAmtsblatt))
+    (Wertung.ofBool (a.unterlagenVollstaendig && a.amtUndBezirkshauptmannschaften && a.waehrendAmtsstunden && a.anUmweltanwaltschaft && a.imAmtsblatt))
     (Verlauf.sechsWochen beginn ende))
 
 /-- **§ 37d Abs 2**: Besteht am `tag` das Recht, zum Entwurf Stellung zu nehmen? Jede Person, schriftlich, während der Auflage.
@@ -219,13 +223,14 @@ example : massnahmeNichtEntgegen tag2025 false false = some false ∧ massnahmeN
     massnahmeNichtEntgegen tag2025 true false = some true ∧ massnahmeNichtEntgegen ⟨2007, 1, 1⟩ true true = none := by decide
 
 /-- Eine vollständige Auflage des Entwurfs. -/
-def musterPlanAuflage : PlanAuflage := ⟨true, true, true, true⟩
+def musterPlanAuflage : PlanAuflage := ⟨true, true, true, true, true⟩
 
 example : planAuflageEntspricht musterPlanAuflage tag2025 ⟨2025, 4, 14⟩ = some .ja ∧
     planAuflageEntspricht musterPlanAuflage tag2025 ⟨2025, 4, 13⟩ = some .offen ∧
     planAuflageEntspricht musterPlanAuflage tag2025 ⟨2025, 4, 12⟩ = some .nein ∧
     planAuflageEntspricht { musterPlanAuflage with unterlagenVollstaendig := false } tag2025 ⟨2025, 4, 14⟩ = some .nein ∧
     planAuflageEntspricht { musterPlanAuflage with amtUndBezirkshauptmannschaften := false } tag2025 ⟨2025, 4, 14⟩ = some .nein ∧
+    planAuflageEntspricht { musterPlanAuflage with waehrendAmtsstunden := false } tag2025 ⟨2025, 4, 14⟩ = some .nein ∧
     planAuflageEntspricht { musterPlanAuflage with anUmweltanwaltschaft := false } tag2025 ⟨2025, 4, 14⟩ = some .nein ∧
     planAuflageEntspricht { musterPlanAuflage with imAmtsblatt := false } tag2025 ⟨2025, 4, 14⟩ = some .nein ∧
     planAuflageEntspricht musterPlanAuflage ⟨2007, 1, 1⟩ ⟨2007, 3, 1⟩ = none := by decide +kernel
