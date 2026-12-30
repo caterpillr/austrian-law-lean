@@ -62,7 +62,6 @@ aus Anlass von COVID-19 eine Räumung im Frühjahr 2020 aufgeschoben haben, ist 
 
 @nicht-modelliert 10008073/p21/abs1: Zumutbarkeit nach den Wohnungsverhältnissen, eine Wertung ohne Zahl.
 @nicht-modelliert 10008073/p23/abs3: wie § 21 Abs 1, Zumutbarkeit.
-@nicht-modelliert 10008073/p23/abs4: Verweisung auf § 21 Abs 2, gerechnet in `darfGaenzlichVerhalten`.
 
 ## Befunde
 
@@ -120,7 +119,8 @@ def hoechstMonate (besondereUmstaende : Wertung) : Nat × Nat :=
 
 /-- **§ 23 Abs 2:** das späteste Ende, bis zu dem das Gericht verlängern darf, bei `n` Verlängerungsmonaten (höchstens drei,
     sonst `none`). Ob die Verlängerung am rechnerischen oder am verschobenen Ende der Frist anschließt, ist offen (beide
-    Rechenwege); bei eigenem Haushalt kommt das Zählen ab dem Todestag dazu (Lesart).
+    Rechenwege); bei eigenem Haushalt kommt das Zählen ab dem Todestag dazu (Lesart). Die „weitere Verlängerung um höchstens einen
+    Monat“ kann auch am verschobenen Ende der ersten anschließen.
     * @key 10008073/p23/abs2 -/
 def hoechstesEnde (stichtag : Datum) (eigenerHaushalt : Bool) (n : Nat) : Option Ende :=
   if Datum.lt stichtag ⟨2000, 1, 1⟩ || decide (3 < n) then none else some <|
@@ -128,7 +128,17 @@ def hoechstesEnde (stichtag : Datum) (eigenerHaushalt : Bool) (n : Nat) : Option
   let anschluss := verschoben (Datum.plusMonate frist n)
   let spaeter := verschoben (Datum.plusMonate (Datum.plusTage frist ((verschoben frist).spaet - frist.toTag)) n)
   let direkt := if eigenerHaushalt then verschoben (Datum.plusMonate stichtag (1 + n)) else anschluss
-  Ende.aus (min anschluss.frueh (min spaeter.frueh direkt.frueh)) (max anschluss.spaet (max spaeter.spaet direkt.spaet))
+  -- bei drei Monaten schließt der dritte an das verschobene Ende der ersten Verlängerung an (zwei Schritte)
+  let zweistufig := fun (start : Datum) =>
+    let a := Datum.plusMonate start 2
+    let b := Datum.plusMonate (Datum.plusTage a ((verschoben a).spaet - a.toTag)) 1
+    (verschoben b).spaet
+  let stufen := if n = 3 then
+      max (zweistufig frist) (max (zweistufig (Datum.plusTage frist ((verschoben frist).spaet - frist.toTag)))
+        (if eigenerHaushalt then zweistufig (Datum.plusMonate stichtag 1) else zweistufig frist))
+    else anschluss.spaet
+  Ende.aus (min anschluss.frueh (min spaeter.frueh direkt.frueh))
+    (max stufen (max anschluss.spaet (max spaeter.spaet direkt.spaet)))
 
 /-- **§ 23 Abs 5:** Entgelt für einen Monat vom Todestag an die gesetzlichen Erben, zu deren Erhaltung die verstorbene Person
     verpflichtet war; sonst nichts.
@@ -139,7 +149,8 @@ def sterbeEntgeltCent (unterhaltsberechtigteErben : Bool) (monatsentgeltCent : N
 /-- **§ 21 Abs 2** (nach § 23 Abs 4 und § 27 Satz 2 auch dort): darf die kranke Person oder Wöchnerin zur gänzlichen Räumung
     verhalten werden? Krank oder Wöchnerin und ein Verlassen nur mit Gesundheitsgefahr: nein. `gefahr` ist eine Wertung.
     Andere Gründe gegen eine Räumung sind hier nicht geprüft (`ja` heißt: dieser Absatz steht nicht entgegen).
-    * @key 10008073/p21/abs2 -/
+    * @key 10008073/p21/abs2
+    * @key 10008073/p23/abs4 -/
 def darfGaenzlichVerhalten (krankOderWoechnerin : Bool) (gefahr : Wertung) : Wertung :=
   if !krankOderWoechnerin then .ja else Wertung.nicht gefahr
 
@@ -179,6 +190,9 @@ example : hoechstesEnde ⟨2026, 3, 9⟩ false 2 = some (.am (Datum.toTag ⟨202
 example : hoechstesEnde ⟨2026, 3, 7⟩ false 2 = some (.offen (Datum.toTag ⟨2026, 5, 21⟩) (Datum.toTag ⟨2026, 5, 26⟩)) := by
   decide +kernel
 example : hoechstesEnde ⟨2026, 3, 9⟩ true 4 = none := by decide
+/- Drei Monate: in einem Zug gerechnet am 15. April, in zwei Schritten am 16. April. -/
+example : hoechstesEnde ⟨2026, 1, 1⟩ false 3 = some (.offen (Datum.toTag ⟨2026, 4, 15⟩) (Datum.toTag ⟨2026, 4, 16⟩)) := by
+  decide +kernel
 example : raeumungNachTod ⟨1999, 12, 31⟩ true = none := by decide
 example : raeumungNachAufloesung ⟨1999, 12, 31⟩ true = none := by decide
 example : hoechstesEnde ⟨1999, 12, 31⟩ true 2 = none := by decide

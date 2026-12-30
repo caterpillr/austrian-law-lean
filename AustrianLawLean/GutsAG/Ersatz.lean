@@ -88,7 +88,8 @@ open AustrianLawLean.Grundlagen.HemmungFruehjahr2020 (endeMonate)
 def sofortOhneAbzugCent (zeitraumMonate monatsentgeltCent : Nat) : Nat :=
   min zeitraumMonate 3 * monatsentgeltCent
 
-/-- **§ 29 Abs 2** („den Rest zur vereinbarten oder gesetzlichen Zeit“): der Rest des Zeitraums, gekürzt um die Anrechnung nach Abs 1.
+/-- **§ 29 Abs 2** („den Rest zur vereinbarten oder gesetzlichen Zeit“): der Rest des Zeitraums, gekürzt um die Anrechnung nach Abs 1. `anrechnungCent` ist nur, was aus der Zeit ab dem vierten Monat anzurechnen ist
+    (zu § 29 AngG: RS0028296, RS0028317; Übertragung auf das Gutsangestelltengesetz ist Analogie).
     * @key 10008073/p29/abs2 -/
 def restCent (zeitraumMonate monatsentgeltCent anrechnungCent : Nat) : Nat :=
   (zeitraumMonate - 3) * monatsentgeltCent - anrechnungCent
@@ -112,7 +113,8 @@ def ruecktrittDienstgeber (bedingterTag tagVersaeumt nichtAngetreten hindernisUn
 def ruecktrittDienstnehmer (austrittsgrund : Wertung) (verzoegerungBeimDienstgeber : Bool) (verzoegerungTage : Nat) : Wertung :=
   if verzoegerungBeimDienstgeber && decide (14 < verzoegerungTage) then .ja else austrittsgrund
 
-/-- **§ 31 Abs 1 Satz 2:** Ersatz bei befristetem Dienstverhältnis nach dem Rücktritt durch den Dienstgeber ohne wichtigen Grund:
+/-- **§ 31 Abs 1 Satz 2:** Ersatz bei befristetem Dienstverhältnis nach dem Rücktritt durch den Dienstgeber ohne wichtigen Grund (ebenso, wenn
+    der Dienstnehmer aus Verschulden des Dienstgebers zurücktritt; diesen Fall prüft die Funktion nicht gesondert):
     bis zu drei Monaten das ganze Entgelt, darüber der Teilbetrag für drei Monate. `none` vor dem 1. 8. 2010.
     * @key 10008073/p31/abs1/satz2 -/
 def ruecktrittsErsatzCent (stichtag : Datum) (vereinbarteMonate monatsentgeltCent : Nat) : Option Nat :=
@@ -127,7 +129,8 @@ def klagefristEnde (stichtag : Datum) : Option Ende :=
   else some (endeMonate Regel.zivilrecht (argKalender .offen) stichtag (fun d => Datum.plusMonate d 6))
 
 /-- **§ 34:** rechtzeitig gerichtlich geltend gemacht? `stichtag` ist der Tag, an dem der Anspruch erhoben werden konnte.
-    `none` auch vor 2000 (Wochentage erst ab dann gerechnet). `none` für Abfertigungen (RS0028477: die Frist gilt für sie nicht).
+    `none` auch vor 2000 (Wochentage erst ab dann gerechnet). `none` für Abfertigungen (RS0028477: die Frist gilt für sie nicht). Vorausgesetzt ist ein Ersatzanspruch, der unter § 34
+    fällt (§§ 28, 29, 31); für andere Ansprüche sagt die Funktion nichts.
     * @key 10008073/p34 -/
 def klageRechtzeitig (stichtag klage : Datum) (abfertigung : Bool) : Option Wertung :=
   if abfertigung then none else (klagefristEnde stichtag).map fun e => e.rechtzeitig klage.toTag

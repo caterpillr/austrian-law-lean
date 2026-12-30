@@ -152,6 +152,7 @@ example : (30 : Nat) < 50 := nur_interessenten_senkt ⟨2026, 1, 1⟩ true 30 50
 /-! ## § 20: Bildung -/
 
 /-- **§ 20 Abs 2**: Ist die Genehmigung eines Bildungsvertrags zu erteilen? Der Vertrag muss schriftlich zwischen allen Interessenten sein (Abs 1 lit a).
+    § 16 Abs 4 (Landes- und Gemeindestraßen) gilt für beide Wege und ist hier nicht als Eingabe geführt.
     @key 20000250/p20/abs2 -/
 def vertragZuGenehmigen (d : Datum) (schriftlichAlle : Bool) (verkehrsbedeutung satzungEntspricht : Wertung) : Option Wertung :=
   if d.lt giltAb then none
@@ -207,12 +208,13 @@ example : vonAmtsWegenMoeglich ⟨2026, 1, 1⟩ false nein ja ja = some ja ∧ v
 /-! ## § 20 Abs 9: Güter- und Seilweg -/
 
 /-- **§ 20 Abs 9 Satz 1 und 2**: Ist am Tag `tag` die Interessentschaft aus einem Bescheid über einen Güter- und Seilweg wirksam gebildet? `aufgehoben`: Tag, an dem die
-    Agrarbehörde die Bringungsrechte aufgehoben hat; `gerichtsTage`: Tage eines Verfahrens vor LVwG, VwGH oder VfGH, die nicht einzurechnen sind.
+    Agrarbehörde die Bringungsrechte aufgehoben hat; `gerichtsTageAbErlassung` und `gerichtsTageAbRechtskraft`: die nicht einzurechnenden Tage eines Verfahrens vor LVwG, VwGH oder VfGH je
+    Zählweise (Tage vor Beginn der jeweiligen Jahresfrist zählen dort nicht).
     Der Wortlaut zählt das Jahr ab der Erlassung des Bescheides, VwGH Ra 2026/07/0122 L02 ab seiner Rechtskraft: Liegt die Aufhebung nur nach einer der beiden
     Zählungen rechtzeitig, ist die Antwort `offen`. Endet ein Jahr an einem freien Tag oder im Frühjahr 2020, ebenso.
     `none`: Bescheid vor der gelesenen Fassung oder Rechtskraft vor der Erlassung.
     @key 20000250/p20/abs9 -/
-def gueterwegWirksam (erlassen rechtskraft : Datum) (aufgehoben : Option Datum) (gerichtsTage : Nat) (tag : Datum) : Option Wertung :=
+def gueterwegWirksam (erlassen rechtskraft : Datum) (aufgehoben : Option Datum) (gerichtsTageAbErlassung gerichtsTageAbRechtskraft : Nat) (tag : Datum) : Option Wertung :=
   if erlassen.lt giltAbAbs9 ∨ rechtskraft.lt erlassen then none
   else some <| match aufgehoben with
     | none => nein
@@ -220,32 +222,37 @@ def gueterwegWirksam (erlassen rechtskraft : Datum) (aufgehoben : Option Datum) 
       if tag.lt a then nein
       else if a.lt erlassen then offen
       else
-        let abErlassung := behoerdenfrist erlassen (Datum.plusTage (erlassen.plusJahre 1) gerichtsTage) a
-        let abRechtskraft := behoerdenfrist rechtskraft (Datum.plusTage (rechtskraft.plusJahre 1) gerichtsTage) a
+        let abErlassung := behoerdenfrist erlassen (Datum.plusTage (erlassen.plusJahre 1) gerichtsTageAbErlassung) a
+        let abRechtskraft := behoerdenfrist rechtskraft (Datum.plusTage (rechtskraft.plusJahre 1) gerichtsTageAbRechtskraft) a
         if abErlassung == abRechtskraft then abErlassung else offen
 
 /-- **Ohne Aufhebung der Bringungsrechte ist die Interessentschaft nie wirksam gebildet** (VwGH Ra 2026/07/0122 L02: erst nach Bedingungseintritt). -/
-theorem interessentschaft_erst_mit_bedingung (e r t : Datum) (n : Nat) (h : e.lt giltAbAbs9 = false) (hr : r.lt e = false) :
-    gueterwegWirksam e r none n t = some nein := by
+theorem interessentschaft_erst_mit_bedingung (e r t : Datum) (n m : Nat) (h : e.lt giltAbAbs9 = false) (hr : r.lt e = false) :
+    gueterwegWirksam e r none n m t = some nein := by
   simp [gueterwegWirksam, h, hr]
 
 /-- Erlassen Montag 8. Juni 2026, rechtskräftig Montag 6. Juli 2026: bis 8. Juni 2027 nach beiden Zählungen rechtzeitig, dazwischen `offen`, nach dem 6. Juli 2027 zu spät. -/
-example : gueterwegWirksam ⟨2026, 6, 8⟩ ⟨2026, 7, 6⟩ (some ⟨2027, 6, 8⟩) 0 ⟨2027, 8, 1⟩ = some ja ∧
-    gueterwegWirksam ⟨2026, 6, 8⟩ ⟨2026, 7, 6⟩ (some ⟨2027, 6, 15⟩) 0 ⟨2027, 8, 1⟩ = some offen ∧
-    gueterwegWirksam ⟨2026, 6, 8⟩ ⟨2026, 7, 6⟩ (some ⟨2027, 7, 7⟩) 0 ⟨2027, 8, 1⟩ = some nein ∧
-    gueterwegWirksam ⟨2026, 6, 8⟩ ⟨2026, 6, 8⟩ (some ⟨2027, 6, 9⟩) 0 ⟨2027, 8, 1⟩ = some nein ∧
-    gueterwegWirksam ⟨2026, 6, 8⟩ ⟨2026, 6, 8⟩ (some ⟨2027, 6, 9⟩) 1 ⟨2027, 8, 1⟩ = some ja ∧
-    gueterwegWirksam ⟨2026, 6, 8⟩ ⟨2026, 7, 6⟩ (some ⟨2027, 3, 1⟩) 0 ⟨2027, 2, 28⟩ = some nein ∧
-    gueterwegWirksam ⟨2026, 6, 8⟩ ⟨2026, 6, 7⟩ none 0 ⟨2027, 8, 1⟩ = none ∧
-    gueterwegWirksam ⟨2017, 3, 30⟩ ⟨2017, 4, 30⟩ none 0 ⟨2030, 1, 1⟩ = none := by decide +kernel
+example : gueterwegWirksam ⟨2026, 6, 8⟩ ⟨2026, 7, 6⟩ (some ⟨2027, 6, 8⟩) 0 0 ⟨2027, 8, 1⟩ = some ja ∧
+    gueterwegWirksam ⟨2026, 6, 8⟩ ⟨2026, 7, 6⟩ (some ⟨2027, 6, 15⟩) 0 0 ⟨2027, 8, 1⟩ = some offen ∧
+    gueterwegWirksam ⟨2026, 6, 8⟩ ⟨2026, 7, 6⟩ (some ⟨2027, 7, 7⟩) 0 0 ⟨2027, 8, 1⟩ = some nein ∧
+    gueterwegWirksam ⟨2026, 6, 8⟩ ⟨2026, 6, 8⟩ (some ⟨2027, 6, 9⟩) 0 0 ⟨2027, 8, 1⟩ = some nein ∧
+    gueterwegWirksam ⟨2026, 6, 8⟩ ⟨2026, 6, 8⟩ (some ⟨2027, 6, 9⟩) 1 1 ⟨2027, 8, 1⟩ = some ja ∧
+    gueterwegWirksam ⟨2026, 6, 8⟩ ⟨2026, 7, 6⟩ (some ⟨2027, 3, 1⟩) 0 0 ⟨2027, 2, 28⟩ = some nein ∧
+    gueterwegWirksam ⟨2026, 6, 8⟩ ⟨2026, 6, 7⟩ none 0 0 ⟨2027, 8, 1⟩ = none ∧
+    gueterwegWirksam ⟨2017, 3, 30⟩ ⟨2017, 4, 30⟩ none 0 0 ⟨2030, 1, 1⟩ = none := by decide +kernel
 /-- Fällt das Jahresende auf Sonntag 6. Juni 2027, ist eine Aufhebung am Montag 7. Juni `offen`; ebenso im Frühjahr 2020. -/
-example : gueterwegWirksam ⟨2026, 6, 6⟩ ⟨2026, 6, 6⟩ (some ⟨2027, 6, 7⟩) 0 ⟨2027, 7, 1⟩ = some offen ∧
-    gueterwegWirksam ⟨2019, 4, 1⟩ ⟨2019, 4, 1⟩ (some ⟨2020, 4, 15⟩) 0 ⟨2021, 1, 1⟩ = some offen := by decide +kernel
-example : gueterwegWirksam ⟨2026, 6, 8⟩ ⟨2026, 7, 6⟩ none 0 ⟨2027, 1, 1⟩ = some nein := interessentschaft_erst_mit_bedingung _ _ _ _ (by decide) (by decide)
+example : gueterwegWirksam ⟨2026, 6, 6⟩ ⟨2026, 6, 6⟩ (some ⟨2027, 6, 7⟩) 0 0 ⟨2027, 7, 1⟩ = some offen ∧
+    gueterwegWirksam ⟨2019, 4, 1⟩ ⟨2019, 4, 1⟩ (some ⟨2020, 4, 15⟩) 0 0 ⟨2021, 1, 1⟩ = some offen := by decide +kernel
+example : gueterwegWirksam ⟨2026, 6, 8⟩ ⟨2026, 7, 6⟩ none 0 0 ⟨2027, 1, 1⟩ = some nein := interessentschaft_erst_mit_bedingung _ _ _ _ _ (by decide) (by decide)
+
+/-- Ein Verfahren vor dem LVwG zwischen Erlassung und Rechtskraft verlängert nur die ab der Erlassung gezählte Frist. -/
+example : gueterwegWirksam ⟨2024, 6, 1⟩ ⟨2025, 6, 1⟩ (some ⟨2027, 3, 1⟩) 365 0 ⟨2027, 4, 1⟩ = some nein := by decide +kernel
 
 /-! ## § 23: Beiträge -/
 
 /-- **§ 23 Abs 2 Satz 1 und 2**: Anteil eines Interessenten in Cent an den veranschlagten Aufwendungen abzüglich des Gemeindebeitrags, `anteil` in Hundertstelprozent.
+    Nicht für ehemalige Weginteressentschaften und
+    Weggemeinschaften, die nach § 79 Abs 2 Satz 3 nach bisheriger Übung bzw. Satzung aufteilen.
     `none`, wenn der Gemeindebeitrag den Aufwand übersteigt, der Anteil über 100 v.H. liegt oder der Betrag nicht in ganzen Cent aufgeht (keine Rundungsregel).
     @key 20000250/p23/abs2/satz1-2 -/
 def beitragCent (aufwandCent gemeindeCent anteil : Nat) : Option Nat :=
@@ -254,7 +261,8 @@ def beitragCent (aufwandCent gemeindeCent anteil : Nat) : Option Nat :=
   else some ((aufwandCent - gemeindeCent) * anteil / 10000)
 
 /-- **§ 23 Abs 2 Satz 3**: Ist die Vorstellung am Tag `eingabe` rechtzeitig? Frist: zwei Wochen ab Zustellung. Sie läuft in einem anhängigen Verfahren; im Frühjahr 2020
-    daher auch Neubeginn am 1. Mai 2020 (dann bis 15. Mai).
+    daher auch Neubeginn am 1. Mai 2020 (dann bis 15. Mai). `eingabe` ist der Tag der Postaufgabe oder des Einlangens ohne Post
+    (§ 33 Abs 3 AVG).
     @key 20000250/p23/abs2/satz3 -/
 def vorstellungRechtzeitig (zustellung eingabe : Datum) : Option Wertung :=
   if zustellung.lt ab2000 then none
@@ -469,6 +477,7 @@ def aufloesungZuGenehmigen (aufgelassen pflichtenNach47 verbindlichkeitenGesiche
 
 /-- **§ 32 Abs 3 Satz 1**: Hat die Behörde am Tag `tag` die Interessentschaft von Amts wegen aufzulösen? `beschluss` ist der Tag des Auflösungsbeschlusses, `aufgelassen`
     der der Auflassung der Straße. `offen` an einem Jahresende, das auf einen freien Tag fällt; `none` bei Auflassung vor 2000.
+    Annahme: `beschluss` ist der genehmigte Beschluss (§ 32 Abs 2); ob ein versagter Beschluss Abs 3 sperrt, ist nicht geregelt.
     @key 20000250/p32/abs3 -/
 def vonAmtsWegenAufzuloesen (aufgelassen : Datum) (beschluss : Option Datum) (tag : Datum) : Option Wertung :=
   if aufgelassen.lt ab2000 then none

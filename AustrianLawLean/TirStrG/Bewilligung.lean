@@ -40,7 +40,7 @@ dahin nicht begonnen wurde: Ob ein Ende an einem freien Tag rückt, ist offen (L
 
 ## Befunde
 
-* **Zum Beispiel: Eine am 10. Juni 2026 rechtskräftige Straßenbaubewilligung ohne Baubeginn ist am 11. Juni 2031 erloschen (`bewilligung_braucht_beginn`); verlängert werden kann um höchstens drei Jahre, bei privaten Straßen um eines.**
+* **Zum Beispiel: Eine am 10. Juni 2026 rechtskräftige Straßenbaubewilligung ohne Baubeginn ist am 11. Juni 2031 erloschen (`bewilligung_braucht_beginn`); nach den Beispielen kann um höchstens drei Jahre verlängert werden, bei privaten Straßen um eines.**
 * **Eine nachträglich rechtzeitig beantragte Bewilligung hindert die Beseitigung, solange sie nicht versagt ist (`rechtzeitig_hindert_beseitigung`).**
 * **Ein Sondergebrauch, der die Straße wesentlich beeinträchtigt, ist auch mit Zustimmung des Straßenverwalters zu unterlassen (`zustimmung_hilft_nicht`).**
 
@@ -52,9 +52,11 @@ dahin nicht begonnen wurde: Ob ein Ende an einem freien Tag rückt, ist offen (L
 * @nicht-modelliert 20000250/p44/abs8: Anzeige der Fertigstellung ohne Frist
 * @nicht-modelliert 20000250/p46/abs1: Zustand ‚angemessen und zumutbar‘, ohne Maßstab
 * @nicht-modelliert 20000250/p48/abs5: Auftrag bei Verletzung der Erhaltungspflichten
-* @nicht-modelliert 20000250/p48/abs4: Anzeigepflichtige Vorhaben ohne Anzeige: Untersagung, dann Frist von einem Monat wie in `beseitigungAufzutragen`; die Varianten der Sätze 1 und 3 sind nicht eigens modelliert
+* @nicht-modelliert 20000250/p48/abs4: Anzeigepflichtige Vorhaben ohne Anzeige: Untersagung, dann Frist von einem Monat wie in `beseitigungAufzutragen`; die Varianten der Sätze 1 und 3 sind nicht eigens modelliert (Satz 2 rechnet `beseitigungAufzutragen` mit)
 * @nicht-modelliert 20000250/p74b/abs1: Entscheidung durch schriftlichen Bescheid
 * @nicht-modelliert 20000250/p74b/abs4: andere oder zusätzliche Auflagen bei Gefährdung der Nachbarn
+* § 48 Abs 1 Satz 1 (Untersagung der Ausführung) und Abs 3 Satz 2 bis 4 (Ansuchen binnen eines Monats, Beseitigung).
+* § 43 Abs 2 (Änderungswünsche der Eigentümer).
 * § 46 Abs 2 Satz 2 und 3 (Befund), § 48 Abs 4 Satz 3 und Abs 6 Satz 2 (Gefahr im Verzug); § 74b Abs 1, 4.
 * Die Bewilligung mit Bedingungen und Auflagen (§ 44 Abs 4 Satz 2, § 74b Abs 2) und die Voraussetzungen des § 37 Abs 1 selbst (Wertungen der Eingabe).
 -/
@@ -95,7 +97,8 @@ structure Ansuchen where
 /-- **§ 44 Abs 2 bis 4**: Ist die Bewilligung (entsprechend dem Ansuchen, allenfalls mit Auflagen) zu erteilen? `ja`: kein Zurückweisungs- und kein Abweisungsgrund.
     `nein`: abzuweisen (Abs 2) bzw. nicht zu erteilen (Abs 3, ‚darf nur erteilt werden, wenn‘). `none`: Zurückweisungsgrund (dann nicht über die Bewilligung zu
     entscheiden) oder vor 1989. Angenommen ist, dass das Ansuchen die durch Flächenwidmungs- oder Bebauungsplan bestimmte Trasse einhält: An sie ist die
-    Behörde gebunden (§ 44 Abs 5); eine Abweichung prüft das Modell nicht.
+    Behörde gebunden (§ 44 Abs 5); eine Abweichung prüft das Modell nicht. Änderungswünsche der Eigentümer, denen nach § 43 Abs 2 zu
+    entsprechen ist, sind nicht modelliert: `ja` heißt nur, dass kein Grund gegen die Bewilligung vorliegt.
     @key 20000250/p44/abs2
     @key 20000250/p44/abs3
     @key 20000250/p44/abs4 -/
@@ -288,17 +291,21 @@ example : beseitigungAufzutragen ⟨2026, 6, 10⟩ (some ⟨2026, 7, 1⟩) false
   rechtzeitig_hindert_beseitigung _ _ _ (by decide +kernel) (by decide) (by decide) (by decide)
 
 /-- **§ 48 Abs 3 Satz 1**: Ist die Fortsetzung der Arbeiten bis zum Fristablauf zu untersagen, weil vor Ablauf von sechs Wochen ab der Anzeige begonnen wurde?
-    `zugestimmtInFrist`: Die Behörde hat der Ausführung vor dem Ablauf zugestimmt. `none` bei Beginn vor der Anzeige (dann Abs 4) oder Anzeige vor 2000.
+    `zugestimmtInFrist`: Die Behörde hat der Ausführung vor dem Ablauf schriftlich zugestimmt (§ 40 Abs 5). `tag` ist der Tag der
+    Entscheidung: Nach Ablauf der sechs Wochen kann nicht mehr untersagt werden. `none` bei Beginn vor der Anzeige (dann Abs 4), Entscheidung
+    vor dem Beginn oder Anzeige vor 2000.
     @key 20000250/p48/abs3/satz1 -/
-def vorzeitigerBeginnUntersagen (anzeige beginn : Datum) (zugestimmtInFrist : Bool) : Option Wertung :=
-  if anzeige.lt ab2000 ∨ beginn.lt anzeige then none
-  else some <| if zugestimmtInFrist then nein else behoerdenfrist anzeige (Datum.plusTage anzeige 42) beginn
+def vorzeitigerBeginnUntersagen (anzeige beginn : Datum) (zugestimmtInFrist : Bool) (tag : Datum) : Option Wertung :=
+  if anzeige.lt ab2000 ∨ beginn.lt anzeige ∨ tag.lt beginn then none
+  else some <| if zugestimmtInFrist then nein
+    else und (behoerdenfrist anzeige (Datum.plusTage anzeige 42) beginn) (behoerdenfrist anzeige (Datum.plusTage anzeige 42) tag)
 
 /-- Anzeige Montag 1. Juni 2026: sechs Wochen enden Montag 13. Juli. -/
-example : vorzeitigerBeginnUntersagen ⟨2026, 6, 1⟩ ⟨2026, 7, 13⟩ false = some ja ∧
-    vorzeitigerBeginnUntersagen ⟨2026, 6, 1⟩ ⟨2026, 7, 14⟩ false = some nein ∧
-    vorzeitigerBeginnUntersagen ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ true = some nein ∧
-    vorzeitigerBeginnUntersagen ⟨2026, 6, 1⟩ ⟨2026, 5, 31⟩ false = none := by decide +kernel
+example : vorzeitigerBeginnUntersagen ⟨2026, 6, 1⟩ ⟨2026, 7, 13⟩ false ⟨2026, 7, 13⟩ = some ja ∧
+    vorzeitigerBeginnUntersagen ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ false ⟨2026, 7, 14⟩ = some nein ∧
+    vorzeitigerBeginnUntersagen ⟨2026, 6, 1⟩ ⟨2026, 7, 14⟩ false ⟨2026, 7, 14⟩ = some nein ∧
+    vorzeitigerBeginnUntersagen ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ true ⟨2026, 6, 2⟩ = some nein ∧
+    vorzeitigerBeginnUntersagen ⟨2026, 6, 1⟩ ⟨2026, 5, 31⟩ false ⟨2026, 5, 31⟩ = none := by decide +kernel
 
 /-- **§ 48 Abs 6 Satz 1**: Ist die sofortige Unterlassung eines Sondergebrauchs aufzutragen? Entscheidend ist die wesentliche Beeinträchtigung des Schutzinteresses nach
     § 2 Abs 9 lit a; die Zustimmung des Straßenverwalters ist unerheblich. `none` vor 1989.
@@ -306,7 +313,7 @@ example : vorzeitigerBeginnUntersagen ⟨2026, 6, 1⟩ ⟨2026, 7, 13⟩ false =
 def sondergebrauchUntersagen (tag : Datum) (wesentlichBeeintraechtigt : Wertung) (_zugestimmt : Bool) : Option Wertung :=
   if tag.lt giltAb then none else some wesentlichBeeintraechtigt
 
-/-- **Die Zustimmung des Straßenverwalters hilft nicht.** -/
+/-- Entfaltet nur die Definition (`rfl`). **Die Zustimmung des Straßenverwalters hilft nicht.** -/
 theorem zustimmung_hilft_nicht (t : Datum) (w : Wertung) : sondergebrauchUntersagen t w true = sondergebrauchUntersagen t w false := rfl
 
 example : sondergebrauchUntersagen ⟨2026, 1, 1⟩ ja true = some ja ∧ sondergebrauchUntersagen ⟨2026, 1, 1⟩ nein false = some nein ∧

@@ -92,7 +92,8 @@ def anwendbar (vertragsbeginn : Datum) (schauspielerVertrag : Bool) : Bool :=
 
 /-- **§ 8 Abs 2 und 3:** als monatlich gewährleistet geltende Spielgelder. `vereinbart = none`: Spielgeld ohne Gewährleistung
     eines Mindestmaßes (15). `some (zahl, monate)`: Gewährleistung von `zahl` Spielgeldern für `monate` Monate (Abs 3 rechnet das
-    Verhältnis). Bei Gastverträgen gilt Abs 2 und 3 nicht (§ 41 Abs 4): `gastvertrag` gibt `none`. `stichtag` ist der vertragliche Beginn; `none`, wenn das Gesetz nicht gilt, und bei null Monaten.
+    Verhältnis). Bei Gastverträgen gilt Abs 2 und 3 nicht (§ 41 Abs 4): `gastvertrag` gibt `none`. `stichtag` ist der vertragliche Beginn; `none`, wenn das Gesetz nicht gilt, und bei null Monaten. Für Gastverträge mit Beginn vor 2011
+    gilt § 52 SchauspG (§ 46 Abs 3), das Modell prüft das nicht.
     * @key 20007012/p8/abs2
     * @key 20007012/p8/abs3 -/
 def monatlicheGewaehrleistung (stichtag : Datum) (schauspielerVertrag : Bool) (vereinbart : Option (Nat × Nat))

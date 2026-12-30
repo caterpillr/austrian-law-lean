@@ -111,7 +111,7 @@ def beide (a b : Bool) : Wertung :=
 
 /-- **§ 41 Abs 1 Z 2 lit b:** übersteigt das Entgelt des Gastes für `tage` Anwesenheitstage den Durchschnittsbezug
     für dieselbe Zeit? Der Durchschnittsbezug je Tag ist 1/26 von `schnitt`. `none` bei null Tagen.
-    * @key 20007012/p41/abs1/z2 -/
+    * @key 20007012/p41/abs1/z2 Der Rechenweg (1/26, Cent-Rundung) gehört nur zur neuen Fassung (§ 41 Abs 1 Z 2 lit b); für die frühere ist `ueber` eine Eingabe. -/
 def uebersteigtDurchschnitt (entgelt schnitt tage : Nat) : Option Wertung :=
   if tage = 0 then none
   else some (beide (decide (runde schnitt 26 * tage < entgelt)) (decide (runde (schnitt * tage) 26 < entgelt)))
@@ -160,7 +160,8 @@ inductive Bestimmung where
 
 /-- **§ 41 Abs 4 und 5:** gilt die Bestimmung für den Gastvertrag? `hoechstens` ist das Ergebnis von `fiktivHoechstens`
     (nur neue Fassung). In der neuen Fassung nennt Abs 4 § 11 nicht mehr, § 34 ganz; Abs 5 nennt § 9 Abs 1 bis 4 und 6 bis 8
-    und § 35 Abs 3 zurück, nicht § 9 Abs 5. `none` für Beginn vor 2011. Alle anderen Paragraphen des Gesetzes nennt § 41 nicht.
+    und § 35 Abs 3 zurück, nicht § 9 Abs 5. § 34 Abs 2 (früher) ist seit 19. 7. 2024 außer Kraft (§ 46 Abs 8 letzter Satz): bei Beginn
+    ab diesem Tag `nein`, davor `offen` (maßgeblich wäre der Tag des Ereignisses). `none` für Beginn vor 2011. Alle anderen Paragraphen des Gesetzes nennt § 41 nicht.
     * @key 20007012/p41/abs4
     * @key 20007012/p41/abs5/z1 -/
 def gilt (stichtag : Datum) (b : Bestimmung) (hoechstens : Wertung) : Option Wertung :=
@@ -173,7 +174,7 @@ def gilt (stichtag : Datum) (b : Bestimmung) (hoechstens : Wertung) : Option Wer
       | _ => .nein
     | .alt =>
       match b with
-      | .p34abs2 => .ja
+      | .p34abs2 => if Datum.lt stichtag ⟨2024, 7, 19⟩ then .offen else .nein
       | _ => .nein
 
 /-- **§ 41 Abs 5 Z 2:** Die Fortzahlung nach § 35 Abs 3 endet bei einem Gast spätestens mit dem Ablauf des befristeten
@@ -254,12 +255,13 @@ example : gilt ⟨2026, 9, 1⟩ .p35abs3 .nein = some .nein := by decide
 example : gilt ⟨2026, 9, 1⟩ .p9abs5 .ja = some .nein := by decide
 example : gilt ⟨2026, 9, 1⟩ .p11 .nein = some .ja := by decide
 example : gilt ⟨2024, 9, 1⟩ .p11 .ja = some .nein := by decide
-example : gilt ⟨2024, 9, 1⟩ .p34abs2 .nein = some .ja := by decide
+example : gilt ⟨2024, 9, 1⟩ .p34abs2 .nein = some .nein := by decide
+example : gilt ⟨2024, 1, 1⟩ .p34abs2 .nein = some .offen := by decide
 example : gilt ⟨2026, 9, 1⟩ .p34abs2 .ja = some .nein := by decide
 example : gilt ⟨2024, 9, 1⟩ .p9abs1bis4und6bis8 .ja = some .nein := by decide
 example : gilt ⟨2010, 9, 1⟩ .p5 .ja = none := by decide
-example : gilt ⟨2024, 9, 1⟩ .p34abs2 .nein = some .ja :=
-  (alt_entgeltunabhaengig ⟨2024, 9, 1⟩ .p34abs2 .nein .ja (by decide)).trans (by decide)
+example : gilt ⟨2024, 1, 1⟩ .p34abs2 .nein = some .offen :=
+  (alt_entgeltunabhaengig ⟨2024, 1, 1⟩ .p34abs2 .nein .ja (by decide)).trans (by decide)
 example : gastvertrag ⟨2026, 9, 1⟩ 61 false true .ja .ja = some .nein :=
   ueber_60_kein_gast ⟨2026, 9, 1⟩ 61 false true .ja .ja .neu (by decide) (by decide)
 example : gastvertrag ⟨2026, 9, 1⟩ 1 true true .ja .ja = some .nein :=
