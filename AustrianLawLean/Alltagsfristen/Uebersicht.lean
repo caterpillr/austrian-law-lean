@@ -1158,6 +1158,7 @@ inductive Beginn
   | teilnahmeVerhandlung
   | rueckwaertsAntragKurs
   | rueckwaertsAblaufBescheinigung
+  | beschlussOderEinbeziehung
   deriving DecidableEq, Repr
 
 def beginn : Zeile → Beginn

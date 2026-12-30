@@ -1,0 +1,2 @@
+## Haus und Wohnung
+| Sie haben in Salzburg einen Güterweg oder eine andere Bringungsanlage fertiggestellt (kein Seilweg mit Personenbeförderung). | Agrarbehörde, schriftlich | vor dem ersten Betrieb und der ersten Benützung | Wer die Anlage errichtet hat | [§ 7 Abs 2 S.GSG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40016599/LSB40016599.html) · [Modell](AustrianLawLean/SbgGSG/Anlagen.lean) |
