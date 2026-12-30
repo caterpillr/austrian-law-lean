@@ -23,13 +23,13 @@ theorem frage_fortbildung_masseur : MMHmG.Ergaenzung.fortbildungErfuellt 35 = fa
     15. Jänner 2027, gemeldet wird am 20. April 2027. Ist das Zeugnis noch frisch genug?
     **Antwort:** Nein. Bei der Meldung darf es nicht älter als drei Monate sein (§ 46 Abs 1 Medizinischer Masseur- und
     Heilmasseurgesetz). -/
-theorem frage_zeugnis_alter : MMHmG.Ergaenzung.nachweisAktuell ⟨2027, 1, 15⟩ ⟨2027, 4, 20⟩ = false := by decide +kernel
+theorem frage_zeugnis_alter : MMHmG.Ergaenzung.nachweisAktuell ⟨2027, 1, 15⟩ ⟨2027, 4, 20⟩ = Wertung.nein := by decide +kernel
 
 /-- **Frage:** Sie führen in Österreich eine eigene Praxis als Heilmasseurin. Dürfen Sie an drei Standorten einen
     Berufssitz haben?
     **Antwort:** Nein. Ein oder höchstens zwei Berufssitze sind erlaubt (§ 46 Abs 4 Medizinischer Masseur- und
     Heilmasseurgesetz). -/
-theorem frage_berufssitze : MMHmG.Ergaenzung.berufssitzeZulaessig false 3 = false := by decide
+theorem frage_berufssitze : MMHmG.Ergaenzung.berufssitzeZulaessig ⟨2026, 12, 30⟩ false 3 = Wertung.nein := by decide
 
 /-- **Frage:** Sie massieren in Österreich als gewerblicher Masseur und wollen sich 2027 zum Heilmasseur aufschulen
     lassen. Geht das über die Übergangsregel für Gewerbetreibende?
@@ -40,7 +40,7 @@ theorem frage_aufschulung :
 
 /-- **Frage:** Sie arbeiten in Österreich als Ordinationsassistentin ohne die nötige Berechtigung. Kann das eine Geldstrafe
     von bis zu 5 000 Euro bringen?
-    **Antwort:** Ja, sofern die Tat nicht gerichtlich strafbar ist (§ 41 Abs 1 Medizinische Assistenzberufe-Gesetz). -/
+    **Antwort:** Ja, sofern die Tat nicht gerichtlich strafbar ist (§ 41 Abs 1 Medizinische Assistenzberufe-Gesetz, § 22 Abs 1 Verwaltungsstrafgesetz). -/
 theorem frage_strafe_mab :
     MABG.Ergaenzung.hoechststrafe ⟨2026, 12, 30⟩ Wertung.nein .ohneBerechtigung false = some 500000 := by decide
 
