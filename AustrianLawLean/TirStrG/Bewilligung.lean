@@ -52,6 +52,9 @@ dahin nicht begonnen wurde: Ob ein Ende an einem freien Tag rückt, ist offen (L
 * @nicht-modelliert 20000250/p44/abs8: Anzeige der Fertigstellung ohne Frist
 * @nicht-modelliert 20000250/p46/abs1: Zustand ‚angemessen und zumutbar‘, ohne Maßstab
 * @nicht-modelliert 20000250/p48/abs5: Auftrag bei Verletzung der Erhaltungspflichten
+* @nicht-modelliert 20000250/p48/abs4: Anzeigepflichtige Vorhaben ohne Anzeige: Untersagung, dann Frist von einem Monat wie in `beseitigungAufzutragen`; die Varianten der Sätze 1 und 3 sind nicht eigens modelliert
+* @nicht-modelliert 20000250/p74b/abs1: Entscheidung durch schriftlichen Bescheid
+* @nicht-modelliert 20000250/p74b/abs4: andere oder zusätzliche Auflagen bei Gefährdung der Nachbarn
 * § 46 Abs 2 Satz 2 und 3 (Befund), § 48 Abs 4 Satz 3 und Abs 6 Satz 2 (Gefahr im Verzug); § 74b Abs 1, 4.
 * Die Bewilligung mit Bedingungen und Auflagen (§ 44 Abs 4 Satz 2, § 74b Abs 2) und die Voraussetzungen des § 37 Abs 1 selbst (Wertungen der Eingabe).
 -/
@@ -70,7 +73,7 @@ def giltAb : Datum := ⟨1989, 4, 1⟩
 /-- Ab diesem Tag wird § 44 Abs 3 (Seveso) geprüft. -/
 def giltAbSeveso : Datum := ⟨2015, 6, 1⟩
 /-- Fristenden mit Verschiebung am freien Tag rechnet das Modell erst ab 2000 (der Kalender beginnt dort). -/
-def rechnetAb : Datum := ⟨2000, 1, 1⟩
+def ab2000 : Datum := ⟨2000, 1, 1⟩
 /-- § 74b in der gelesenen Fassung. -/
 def giltAb74b : Datum := ⟨1998, 3, 1⟩
 
@@ -129,7 +132,7 @@ example : (nein : Wertung) = nein := ohne_37_keine_bewilligung { musterAnsuchen 
 /-- Ist am Tag `tag` noch Zeit, mit der Ausführung zu beginnen? Ende `monate` nach der Rechtskraft; Ende an freiem Tag offen; Frühjahr 2020 offen bis zum
     verlängerten Ende. -/
 def beginnFristOffen (rechtskraft : Datum) (monate : Nat) (tag : Datum) : Wertung :=
-  if rechtskraft.lt rechnetAb then offen else
+  if rechtskraft.lt ab2000 then offen else
   let ende := rechtskraft.plusMonate monate
   offenBis ((endeMitOderOhne ende).rechtzeitig tag.toTag) (beruehrt2020 rechtskraft ende)
     (endeMitOderOhne (verlaengertAntrag rechtskraft ende)) tag
@@ -137,7 +140,7 @@ def beginnFristOffen (rechtskraft : Datum) (monate : Nat) (tag : Datum) : Wertun
 /-- Gemeinsame Regel für beide Bewilligungsarten: Grundfrist `grund` Monate, Verlängerung `verlaengert` Monate, höchstens `hoechst`. `beginn`: Tag des Beginns der
     Ausführung (`none`: noch nicht). -/
 def erloschen (grund hoechst : Nat) (rechtskraft : Datum) (verlaengert : Nat) (beginn : Option Datum) (tag : Datum) : Option Wertung :=
-  if rechtskraft.lt rechnetAb ∨ hoechst < verlaengert ∨ tag.lt rechtskraft then none
+  if rechtskraft.lt ab2000 ∨ hoechst < verlaengert ∨ tag.lt rechtskraft then none
   else
     let letzte := match beginn with
       | some b => if b.le tag then b else tag
@@ -254,7 +257,7 @@ example : (3 : Nat) = 3 := holz_dreijaehrig ⟨2026, 1, 1⟩ ⟨2000, 6, 1⟩ .s
     @key 20000250/p48/abs1/satz2
     @key 20000250/p48/abs2 -/
 def beseitigungAufzutragen (zustellung : Datum) (nachgeholt : Option Datum) (versagt : Bool) (tag : Datum) : Option Wertung :=
-  if zustellung.lt rechnetAb ∨ tag.lt zustellung then none
+  if zustellung.lt ab2000 ∨ tag.lt zustellung then none
   else
     let frist := antragsfrist zustellung (zustellung.plusMonate 1)
     some <|
@@ -264,7 +267,7 @@ def beseitigungAufzutragen (zustellung : Datum) (nachgeholt : Option Datum) (ver
         | none => nicht (frist tag)
 
 /-- **Ein rechtzeitiges Ansuchen hindert die Beseitigung**, solange nicht versagt ist. -/
-theorem rechtzeitig_hindert_beseitigung (z a t : Datum) (h : antragsfrist z (z.plusMonate 1) a = ja) (hz : z.lt rechnetAb = false)
+theorem rechtzeitig_hindert_beseitigung (z a t : Datum) (h : antragsfrist z (z.plusMonate 1) a = ja) (hz : z.lt ab2000 = false)
     (ht : t.lt z = false) (hat : a.le t = true) : beseitigungAufzutragen z (some a) false t = some nein := by
   simp [beseitigungAufzutragen, hz, ht, hat, h, nicht]
 
@@ -287,7 +290,7 @@ example : beseitigungAufzutragen ⟨2026, 6, 10⟩ (some ⟨2026, 7, 1⟩) false
     `zugestimmtInFrist`: Die Behörde hat der Ausführung vor dem Ablauf zugestimmt. `none` bei Beginn vor der Anzeige (dann Abs 4) oder Anzeige vor 2000.
     @key 20000250/p48/abs3/satz1 -/
 def vorzeitigerBeginnUntersagen (anzeige beginn : Datum) (zugestimmtInFrist : Bool) : Option Wertung :=
-  if anzeige.lt rechnetAb ∨ beginn.lt anzeige then none
+  if anzeige.lt ab2000 ∨ beginn.lt anzeige then none
   else some <| if zugestimmtInFrist then nein else behoerdenfrist anzeige (Datum.plusTage anzeige 42) beginn
 
 /-- Anzeige Montag 1. Juni 2026: sechs Wochen enden Montag 13. Juli. -/
