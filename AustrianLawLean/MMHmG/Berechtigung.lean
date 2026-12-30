@@ -67,16 +67,14 @@ Masseur‘ in den Entscheidungstexten bei Vwgh (3 Treffer) und Lvwg (1 Treffer):
 
 ## Nicht modelliert
 
-* @nicht-modelliert 20002351/p80/abs2: Spezialqualifikation Hydro- und Balneotherapie (eigene Berechtigung).
-* @nicht-modelliert 20002351/p85/abs2: Spezialqualifikation Hydro- und Balneotherapie.
-* @nicht-modelliert 20002351/p85/abs3: Spezialqualifikation Elektrotherapie.
 * @nicht-modelliert 20002351/p85/abs4: Zusatzbezeichnung Basismobilisation.
 * @nicht-modelliert 20007997/p39/abs2: Spezialqualifikation Hydro- und Balneotherapie.
 * @nicht-modelliert 20007997/p39/abs3: Spezialqualifikation Elektrotherapie.
 * @nicht-modelliert 20002351/p9: Qualifikationsnachweis nach Inland, EWR und Nostrifikation (§§ 9 bis 13): Eingabe.
 * @nicht-modelliert 20002351/p15: Verfahren, Behörde und Wiedererteilung der Entziehung; ob eine Entziehung vorliegt, ist Eingabe.
 * @nicht-modelliert 20002351/p16: Einschränkung der Berufsberechtigung bei Erblindung.
-* Berufsbild, Berufspflichten und Fortbildung (§§ 2 bis 7), Heilmasseur (§§ 29 ff.), Spezialqualifikationen, Strafen (§ 78).
+* Berufsbild und Berufspflichten (§§ 2 bis 7 außer den Zahlen), Berufsbild des Heilmasseurs (§§ 29 bis 35). Heilmasseur,
+  Spezialqualifikationen, Fortbildung, Aufbewahrung und Strafen stehen in `MMHmG.Ergaenzung`.
 * **Verweis im Gesetz:** § 19 Abs 1 Z 2 verweist auf „§ 8 Abs. 3“, der 2006 aufgehoben wurde, ebenso § 51 Abs 1 Z 2; beide sind nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
