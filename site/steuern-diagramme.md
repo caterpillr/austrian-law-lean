@@ -8,6 +8,7 @@ Ein Haus verkauft oder geerbt, ein Auto aus dem Ausland, die Steuererklärung od
 
 <div class="entry">
   <a class="entry-card" href="diagramme/immobilienertragsteuer.html"><b>Haus oder Wohnung verkauft</b><span>Fällt Immobilienertragsteuer an, wie viel, und wer zahlt? §§ 30 bis 30c EStG.</span></a>
+  <a class="entry-card" href="diagramme/steuererklaerung.html"><b>Steuererklärung oder Antrag</b><span>Muss ich abgeben, oder lohnt sich die Arbeitnehmerveranlagung? §§ 39 bis 42 EStG.</span></a>
   <a class="entry-card" href="diagramme/finanzamt.html"><b>Bescheid vom Finanzamt</b><span>Beschwerde, Vorlageantrag, und muss ich trotzdem zahlen?</span></a>
   <a class="entry-card" href="diagramme/selbstanzeige.html"><b>Selbstanzeige beim Finanzamt</b><span>Befreit sie von der Strafe? Finanzstrafgesetz.</span></a>
   <a class="entry-card" href="diagramme/kleinunternehmer.html"><b>Kleinunternehmer</b><span>Muss ich Umsatzsteuer verrechnen?</span></a>

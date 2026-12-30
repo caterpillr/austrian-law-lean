@@ -1859,6 +1859,8 @@ import AustrianLawLean.EStG.Arbeitgeberleistungen
 import AustrianLawLean.EStG.Bausparpraemie
 import AustrianLawLean.EStG.Belastung
 import AustrianLawLean.EStG.BetrieblicheMeldung
+import AustrianLawLean.EStG.DiagrammImmoEst
+import AustrianLawLean.EStG.DiagrammSteuererklaerung
 import AustrianLawLean.EStG.Dienstverhaeltnis
 import AustrianLawLean.EStG.EinkuenfteUndVermietung
 import AustrianLawLean.EStG.Einkunftsarten

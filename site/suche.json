@@ -1,6 +1,7 @@
 {
  "hinweis": "Zusätzliche Wörter für die Suche der Webseite, je Seite (Pfad). Hierher gehören Wörter, die Leute tippen, die aber weder im Titel noch im Menünamen stehen. Gelesen von suche_stichworte in site/build.py.",
  "stichworte": {
+  "diagramme/steuererklaerung.html": "Steuererklärung Arbeitnehmerveranlagung Antragsveranlagung Jahresausgleich Pflichtveranlagung Frist FinanzOnline",
   "diagramme/steuern.html": "steuern steuer erklärung finanzamt grunderwerbsteuer immobilienertragsteuer nova orf",
   "diagramme/immobilienertragsteuer.html": "immobilienertragsteuer immoest hausverkauf wohnung verkaufen grundstück gewinn steuer hauptwohnsitzbefreiung altvermögen umwidmung spekulationssteuer",
   "uebersichten.html": "übersichten überblick alltag themen",

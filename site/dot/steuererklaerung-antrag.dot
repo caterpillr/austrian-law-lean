@@ -1,0 +1,13 @@
+digraph "Freiwilliger Antrag: bis wann?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Freiwilliger Antrag: bis wann?"; labelloc=t; fontname="Helvetica";
+  "jahr" [label="Um welches Jahr\ngeht es?", URL="docs/AustrianLawLean/EStG/Veranlagung.html#AustrianLawLean.EStG.Veranlagung.antragRechtzeitig", tooltip="Um welches Jahr geht es?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274881/NOR40274881.html", fillcolor="#dbe9f7"];
+  "a-frist" [label="Antrag bis 31. Dezember\ndes fünften Jahres\ndanach (für 2022\nbis Ende 2027).", URL="docs/AustrianLawLean/EStG/Veranlagung.html#AustrianLawLean.EStG.Veranlagung.antragRechtzeitig", tooltip="Antrag bis 31. Dezember des fünften Jahres danach (für 2022 bis Ende 2027).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274881/NOR40274881.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-vorbei" [label="Antragsfrist vorbei.\nPflichterklärungen\ntrotzdem nachholen\n(Bild 1 bis 3).", URL="docs/AustrianLawLean/EStG/Veranlagung.html#AustrianLawLean.EStG.Veranlagung.antragRechtzeitig", tooltip="Antragsfrist vorbei. Pflichterklärungen trotzdem nachholen (Bild 1 bis 3).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274881/NOR40274881.html", fillcolor="#d0d0d0", peripheries=2];
+  "a-2021" [label="Nur noch bis\n31. Dezember 2026:\nAntrag jetzt stellen!", URL="docs/AustrianLawLean/EStG/Veranlagung.html#AustrianLawLean.EStG.Veranlagung.antragRechtzeitig", tooltip="Nur noch bis 31. Dezember 2026: Antrag jetzt stellen!", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40274881/NOR40274881.html", fillcolor="#d0d0d0", peripheries=2];
+  "jahr" -> "a-frist" [label="2022 oder\nspäter"];
+  "jahr" -> "a-vorbei" [label="2020 oder\nfrüher"];
+  "jahr" -> "a-2021" [label="2021"];
+}
