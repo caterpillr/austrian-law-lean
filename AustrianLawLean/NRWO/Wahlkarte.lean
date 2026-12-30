@@ -236,7 +236,7 @@ theorem post_zusage_grenzen :
     postZusage (AVG.Fristen.tagNr 2024 9 29) ⟨AVG.Fristen.tagNr 2024 9 28, 540⟩ = none ∧
     postZusage (AVG.Fristen.tagNr 2024 9 29) ⟨AVG.Fristen.tagNr 2024 9 28, 541⟩ = some false ∧
     postZusage (AVG.Fristen.tagNr 2024 9 29) ⟨AVG.Fristen.tagNr 2024 9 29, 0⟩ = some false ∧
-    postZusage (geltungsbeginn - 1) ⟨0, 0⟩ = none := by decide
+    postZusage (geltungsbeginn - 1) ⟨0, 0⟩ = none ∧ postZusage geltungsbeginn ⟨0, 0⟩ = some true := by decide
 
 /-- Ein Wahltag nach 2024 für die Beispiele: Sonntag, 29. September 2024. -/
 def beispielWahltag : Nat := AVG.Fristen.tagNr 2024 9 29
