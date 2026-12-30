@@ -42,3 +42,11 @@ Sexualurteilen. Der Gesetzestext sagt beides nicht ausdrücklich. Rechtsprechung
 | opfer `k-p2` bis `k-p12`, `k-p0` | Ja: §§ 84 Abs 1 und 85 StGB, Vorbehalt der Bilder 9 bis 11. |
 
 Die übrigen Blätter stehen unverändert in der Tabelle des Reviews.
+
+## Prüfungen
+
+- Die drei Bildmodule, `Tilgungsfrist` und `Anschluss` bauen mit `--wfail`; die 27 Bilder stimmen mit Lean überein, alle unter 800 pt breit.
+- 69 Prüfungen ohne Lean: 68 im ersten Lauf fehlerfrei. `zitate` war rot, weil wörtliche Zitate aus den Erläuterungen nicht im
+  RIS stehen; sie sind jetzt sinngemäß wiedergegeben, die Wiederholung von `zitate` ist fehlerfrei. Danach änderten sich nur Kommentare und dieser Bericht.
+- `main` (7e3639007) ist eingemischt.
+- Nicht gelaufen: Gate, Vollbau, npm-Bau; Seiten nicht im Browser angesehen. Keine Mutation (keine geänderte Modell-Definition).

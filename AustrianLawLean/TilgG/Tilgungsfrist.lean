@@ -129,8 +129,8 @@ Zu § 1 (Folgen der Tilgung) siehe `TilgG/Anschluss.lean`.
   (dann ist sie nicht „eigenständig“ im Sinn von § 4a Abs 4a).
 * **Verlängerte Verurteilung läuft für sich (`eigenstaendig`, Lesart):** § 4 Abs 4a nimmt nach dem Wortlaut nur die
   „Verlängerung der Tilgungsfrist gemäß § 4a“ aus, nicht wie Abs 4 die Verurteilung selbst. Das Modell stellt beide gleich.
-  Dafür spricht AB 106 BlgNR XXIV. GP zu Art VIII Z 1 (Klarstellung „in Anlehnung an die tilgungsrechtlichen Vorschriften“ zu
-  § 21 Abs 1 StGB); dagegen der Wortlaut und § 4 Abs 1 („nur gemeinsam“). Nach der Gegenlesart werden die anderen
+  Dafür spricht AB 106 BlgNR XXIV. GP zu Art VIII Z 1 (Klarstellung, angelehnt an die Tilgungsregeln zu § 21 Abs 1
+  StGB); dagegen der Wortlaut und § 4 Abs 1 („nur gemeinsam“). Nach der Gegenlesart werden die anderen
   Verurteilungen später getilgt, als das Modell sagt. Entschieden ist die Frage nach unserer Suche nicht.
 * **Zeit tilgt nur vorwärts (`getilgt_monoton`):** Was getilgt ist, bleibt es.
 * **Unbescholten erst, wenn alles getilgt ist (`ungetilgte_verhindert_unbescholtenheit`):** § 1 Abs 4.
@@ -153,7 +153,7 @@ Summe nicht (Lesart, keine Rechtsprechung gefunden).
   (endgültiges Absehen nach § 13 JGG), Verfallsersatz- und Wertersatzstrafen (§ 2 Abs 3), ‚nur Jugendstraftaten‘ bei
   mehreren Verurteilungen (§ 4 Abs 2 rechnet im Modell wie bisher nach der Strafsumme, die längere Frist).
 * Das Zusammentreffen mehrerer nach § 4a verlängerter Verurteilungen untereinander (nach AB 106 BlgNR XXIV. GP zu § 4 Abs 4a von
-  der Ausnahme „ausgenommen“; das Modell rechnet auch sie je für sich), die Gruppenbildung
+  der Ausnahme nicht erfasst; das Modell rechnet auch sie je für sich), die Gruppenbildung
   nach § 4 Abs 5 (Verhältnis des § 265 StPO, Auslandsurteil wegen derselben Tat), die Berechnung des
   Verlängerungsantrags nach § 4a Abs 3 und § 5 Abs 2 (Gericht entscheidet; im Modell ein Parameter).
 * Ob eine Verurteilung im Einzelnen Vollzug braucht oder wann „als vollzogen gelten“ (§ 2 Abs 1):

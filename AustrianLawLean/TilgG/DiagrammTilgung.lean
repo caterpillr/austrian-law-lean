@@ -32,8 +32,8 @@ StPO § 491 (`NOR40164043`).
 * **§ 4 Abs 4a:** Der Absatz nimmt nach dem Wortlaut nur die **Verlängerung** aus: Sie hindert die Tilgung anderer Urteile weder,
   noch verlängert sie deren Frist. Ob das Sexualurteil im Übrigen (Grundfrist, Strafe, Zahl) nach Abs 1 und 2 mit den anderen
   gemeinsam getilgt wird, sagt er anders als Abs 4 (Unterbringung) nicht. Die Erläuterungen (AB 106 BlgNR XXIV. GP zu Art VIII
-  Z 1) sprechen von einer Klarstellung „in Anlehnung“ an die Unterbringung; „Mehrfachverurteilungen“ wegen Sexualstraftaten
-  sollen „hievon jedoch ausgenommen sein“. Das Modell `TilgG.Tilgungsfrist.eigenstaendig` rechnet jedes solche Urteil
+  Z 1) sprechen von einer Klarstellung, angelehnt an die Unterbringung; mehrere Verurteilungen wegen
+  Sexualstraftaten sollen davon nicht erfasst sein. Das Modell `TilgG.Tilgungsfrist.eigenstaendig` rechnet jedes solche Urteil
   eigenständig (Lesart); Bild 5 sagt ‚offen‘ und rät, mit der gemeinsamen Tilgung zu rechnen.
 * **Unterbringung und Schuldspruch ohne Strafe zusammen** (§ 3 Abs 1 Z 1 und 4): Das Modell rechnet 3 Jahre, Bild 4 fragt die
   Unterbringung zuerst und sagt 15 Jahre, die längere, sichere Seite; `dauer_wie_modell` schließt diesen Fall aus.
