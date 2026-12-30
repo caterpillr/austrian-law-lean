@@ -7,7 +7,7 @@ import AustrianLawLean.AVRAG.Kuendigungsschutz15
 # Entscheidungsbaum ‚Wiedereingliederungsteilzeit: Schrittweise zurück?‘
 
 Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 143d (`NOR40270810`); AVRAG
-(`10008872`): § 13a (`NOR40268857`), § 15 (`NOR40260836`).
+(`10008872`): § 13a (`NOR40268857`), § 15 (`NOR40260836`), § 11 Abs 4.
 
 Drei Bilder: (1) geht es (§ 13a Abs 1 und 8 AVRAG), (2) verlängern und wieder einmal (§ 13a Abs 1 und 4 AVRAG, § 143d Abs 1 und 5 ASVG), (3) was
 ist, wenn man früher zurück will, wieder krank wird oder gekündigt wird. Die Weichen kommen aus `ASVG.Wiedereingliederung143d` und
@@ -31,7 +31,7 @@ Keine eigenen.
 
 Die Einzelheiten des Wiedereingliederungsplans und der Beratung, die abweichende Verteilung der Arbeitszeit, Kollektivverträge, Teilzeit nach Landesrecht.
 
-Mutation (30. Dezember 2026, `-j 1`): 116 gültige Mutanten, 79 getötet, 37 überlebt. Die Überlebenden sind vertauschte Verweisziele, Kastentexte (kein Satz hält sie fest)
+Mutation (30. Dezember 2026, `-j 1`, nach der Nacharbeit): 115 gültige Mutanten, 79 getötet, 36 überlebt. Die Überlebenden sind vertauschte Verweisziele, Kastentexte (kein Satz hält sie fest)
 und Testdaten der Proben.
 
 Keine Rechtsauskunft. Siehe README.
@@ -100,9 +100,9 @@ def BlattG.kasten : BlattG → Kasten
   | .zuKurz => ⟨"g-kurz", "Erst, wenn die 3 Monate voll sind.\nDas kann auch während des Kranken-\nstands eintreten. Dann neu prüfen.", .ende, "NOR40268857", lW `vereinbarungWirksam⟩
   | .gesperrt => ⟨"g-sperr", "Nein: in Altersteilzeit oder AlVG-\nTeilpension keine Vereinbarung; mit\nReha-Geld oder Eigenpension kein\nGeld. Andere Teilzeit mit dem\nArbeitgeber vereinbaren.", .ende, "NOR40270810", lW `ausgeschlossen⟩
   | .ausmass => ⟨"g-mass", "So nicht: ein Viertel bis die Hälfte\nweniger, mindestens 12 Stunden und\nEntgelt über der Grenze. Ändern Sie\ndas Ausmaß und prüfen Sie erneut.", .ende, "NOR40268857", lW `vereinbarungWirksam⟩
-  | .zuSpaet => ⟨"g-spaet", "Nicht mehr für diesen Krankenstand.\nNach einem neuen Krankenstand von\n6 Wochen ist es wieder möglich.", .ende, "NOR40268857", lW `antrittRechtzeitig⟩
-  | .keinAnspruch => ⟨"g-kein", "Kein Anspruch: beide müssen wollen.\nWird Ihnen deswegen gekündigt, sofort\nzur Arbeiterkammer (Anfechtung).", .ende, "NOR40268857", lK `anfechtung15⟩
-  | .vereinbaren => ⟨"g-ja", "Ja: schriftlich vereinbaren (1 bis 6\nMonate, Ausmaß, Lage), mit Bestätigung\nder Arbeitsfähigkeit, Plan und Beratung\n(fit2work). Antrag bei der Kasse; los\nerst am Tag nach der Zustellung der\nBewilligung.", .ende, "NOR40268857", lW `anspruch⟩
+  | .zuSpaet => ⟨"g-spaet", "Nicht mehr für diesen Krankenstand,\nnur nach einem neuen von 6 Wochen.\nAusnahme: Arbeitsunfähigkeit erst durch\nUrteil festgestellt (rückwirkend möglich).", .ende, "NOR40268857", lW `antrittRechtzeitig⟩
+  | .keinAnspruch => ⟨"g-kein", "Kein Anspruch: beide müssen wollen.\nKündigung, weil Sie sie wollten oder\nablehnten: sofort zur Arbeiterkammer\n(Anfechtung).", .ende, "NOR40268857", lK `anfechtung15⟩
+  | .vereinbaren => ⟨"g-ja", "Ja: schriftlich vereinbaren (1 bis 6\nMonate, Ausmaß, Lage), mit Bestätigung\nder Arbeitsfähigkeit, Plan und Beratung\n(fit2work). Antrag bei der Kasse; los\nerst am Tag nach der Zustellung der\nBewilligung. Entgelt anteilig; Abfertigung\nund Urlaubsersatz nach dem Entgelt\nvor Beginn.", .ende, "NOR40268857", lW `anspruch⟩
   | .offen => ⟨"g-offen", "Offen: Fragen Sie vor dem Ende des\nKrankenstands die Kasse, die Arbeiter-\nkammer oder fit2work.", .ende, "NOR40268857", lW `vereinbarungWirksam⟩
 
 /-! ## Zweites Bild: Verlängern und noch einmal -/
@@ -120,7 +120,6 @@ structure LageV where
 inductive BlattV where
   | verlaengern
   | keineVerlaengerung
-  | nichtZweckmaessig
   | wiederMoeglich
   | sperre
   | offen
@@ -131,17 +130,16 @@ def verlaengernBaum : Baum LageV BlattV :=
     (.fragen2 "schon" "Wurde sie schon einmal verlängert, oder\nschon zweimal geändert?" LageV.verlaengert "NOR40268857" (lW `anspruch) .offen
       (.blatt .keineVerlaengerung)
       (.fragen3 "zweck" "Ist sie arbeitsmedizinisch weiter zweckmäßig?" LageV.zweckmaessig "NOR40268857" (lW `anspruch)
-        (.blatt .verlaengern) (.blatt .nichtZweckmaessig) (.blatt .offen)))
+        (.blatt .verlaengern) (.blatt .keineVerlaengerung) (.blatt .offen)))
     (.fragen2 "achtzehn" "Ist das Ende der letzten Teilzeit mehr als\n18 Monate her?" LageV.achtzehn "NOR40270810" (lW `sperreVorbei) .offen
       (.blatt .wiederMoeglich) (.blatt .sperre))
 
 def BlattV.kasten : BlattV → Kasten
-  | .verlaengern => ⟨"v-ja", "Ja: einmal um 1 bis 3 Monate schriftlich\nvereinbaren; die Kasse muss neu\nbewilligen. Gesamt höchstens 9 Monate.\nRechtzeitig vor dem Ende beantragen.", .ende, "NOR40268857", lW `anspruch⟩
-  | .keineVerlaengerung => ⟨"v-nein", "Keine weitere Verlängerung. Danach gilt\ndie alte Arbeitszeit. Eine andere\nTeilzeit können Sie vereinbaren.", .ende, "NOR40268857", lW `anspruch⟩
-  | .nichtZweckmaessig => ⟨"v-zweck", "Ohne arbeitsmedizinische Zweckmäßigkeit\nkeine Verlängerung. Beraten lassen; bei\nneuer Krankheit krankmelden.", .ende, "NOR40268857", lW `anspruch⟩
-  | .wiederMoeglich => ⟨"v-wieder", "Die Sperre ist vorbei. Es braucht wieder\neinen Krankenstand von 6 Wochen und die\nanderen Voraussetzungen (Bild 1).", .ende, "NOR40270810", lW `sperreVorbei⟩
-  | .sperre => ⟨"v-sperre", "Neues Geld erst, wenn 18 Monate seit dem\nEnde der letzten Teilzeit abgelaufen sind.\nTag ausrechnen; bis dahin andere Teilzeit.", .ende, "NOR40270810", lW `sperreVorbei⟩
-  | .offen => ⟨"v-offen", "Offen: Fragen Sie die Kasse und die\nArbeiterkammer.", .ende, "NOR40270810", lW `anspruch⟩
+  | .verlaengern => ⟨"v-ja", "Ja: einmal um 1 bis 3\nMonate schriftlich\nvereinbaren; die Kasse\nbewilligt neu. Höchstens\n9 Monate. Vor dem Ende\nbeantragen.", .ende, "NOR40268857", lW `anspruch⟩
+  | .keineVerlaengerung => ⟨"v-nein", "Keine Verlängerung\n(schon einmal verlängert,\nzweimal geändert oder\nnicht mehr zweckmäßig).\nDann alte Arbeitszeit;\nbei Krankheit melden.", .ende, "NOR40268857", lW `anspruch⟩
+  | .wiederMoeglich => ⟨"v-wieder", "Sperre vorbei. Nötig sind\nwieder 6 Wochen Kranken-\nstand und die übrigen\nVoraussetzungen (Bild 1).", .ende, "NOR40270810", lW `sperreVorbei⟩
+  | .sperre => ⟨"v-sperre", "Neues Geld erst 18 Monate\nnach dem Ende der letzten\nTeilzeit. Tag ausrechnen;\nbis dahin andere Teilzeit.", .ende, "NOR40270810", lW `sperreVorbei⟩
+  | .offen => ⟨"v-offen", "Offen: Fragen Sie\nKasse und\nArbeiterkammer.", .ende, "NOR40270810", lW `anspruch⟩
 
 /-! ## Drittes Bild: Ende vor der Zeit -/
 
@@ -188,11 +186,11 @@ def endeBaum : Baum LageE BlattE :=
     else .blatt .anfechten
 
 def BlattE.kasten : BlattE → Kasten
-  | .zurueck => ⟨"e-zurueck", "Schriftlich verlangen. Zurück\nfrühestens 3 Wochen danach. Das\nGeld endet mit der Teilzeit.", .ende, "NOR40268857", lW `anspruch⟩
+  | .zurueck => ⟨"e-zurueck", "Schriftlich verlangen. Zurück\nfrühestens 3 Wochen danach. Das\nGeld endet mit der Teilzeit; Entgelt\nwird nicht zurückgefordert.", .ende, "NOR40268857", lW `anspruch⟩
   | .bleiben => ⟨"e-bleiben", "Kein Anspruch auf frühere Rückkehr;\nmit dem Arbeitgeber reden.\nÄnderungen höchstens zweimal.", .ende, "NOR40268857", lW `anspruch⟩
   | .wgeldWeiter => ⟨"e-weiter", "Sofort krankmelden. Das Wieder-\neingliederungsgeld läuft unverändert\nweiter.", .ende, "NOR40270810", lW `beiErkrankung⟩
-  | .krankengeld => ⟨"e-kg", "Sofort krankmelden. Dann erhöhtes\nKrankengeld; es ruht in Höhe des\nweitergezahlten Entgelts.", .ende, "NOR40270810", lW `beiErkrankung⟩
-  | .anfechten => ⟨"e-anf", "Wegen der Teilzeit (oder weil Sie sie\nwollten) anfechtbar. Sofort zur\nArbeiterkammer, am sichersten binnen\n2 Wochen. Ersatz rechnet mit dem\nvollen Entgelt (§ 13a Abs 7).", .ende, "NOR40260836", lK `anfechtung15⟩
+  | .krankengeld => ⟨"e-kg", "Sofort krankmelden. Dann Wiederein-\ngliederungsgeld in Höhe des erhöhten\nKrankengeldes; es ruht in Höhe des\nweitergezahlten Entgelts.", .ende, "NOR40270810", lW `beiErkrankung⟩
+  | .anfechten => ⟨"e-anf", "Wegen der Teilzeit, oder weil Sie sie\nwollten oder ablehnten, anfechtbar. Sofort zur\nArbeiterkammer, am sichersten binnen\n2 Wochen. Ersatz rechnet mit dem\nvollen Entgelt (§ 13a Abs 7).", .ende, "NOR40260836", lK `anfechtung15⟩
   | .offen => ⟨"e-offen", "Offen: Fragen Sie die Kasse und die\nArbeiterkammer.", .ende, "NOR40270810", lW `anspruch⟩
 
 def gehtDiagramm : Diagramm :=
@@ -223,7 +221,7 @@ theorem wied_voraussetzungen_wie_modell :
 theorem wied_verlaengern_wie_modell :
     sperreVorbei ⟨2026, 3, 31⟩ ⟨2027, 9, 30⟩ = false ∧ sperreVorbei ⟨2026, 3, 31⟩ ⟨2027, 10, 1⟩ = true ∧
     auswerten ⟨.ja, .nein, .ja, .nein⟩ verlaengernBaum = .verlaengern ∧ auswerten ⟨.ja, .ja, .ja, .nein⟩ verlaengernBaum = .keineVerlaengerung ∧
-    auswerten ⟨.ja, .nein, .nein, .nein⟩ verlaengernBaum = .nichtZweckmaessig ∧ auswerten ⟨.nein, .nein, .nein, .ja⟩ verlaengernBaum = .wiederMoeglich ∧
+    auswerten ⟨.ja, .nein, .nein, .nein⟩ verlaengernBaum = .keineVerlaengerung ∧ auswerten ⟨.nein, .nein, .nein, .ja⟩ verlaengernBaum = .wiederMoeglich ∧
     auswerten ⟨.nein, .nein, .nein, .nein⟩ verlaengernBaum = .sperre := by
   decide +kernel
 
@@ -263,14 +261,14 @@ def probenE : List LageE := [Ereignis.frueher, .krank, .gekuendigt].flatMap fun 
 /-- **Satz:** Jede Probe endet in dem hier genannten Kasten. -/
 theorem wied_proben :
     (probenG.map fun l => auswerten l gehtBaum) = [.vereinbaren, .vereinbaren, .gesperrt, .vereinbaren, .vereinbaren, .vereinbaren, .nochNicht, .zuKurz, .vereinbaren, .ausmass, .zuSpaet, .keinAnspruch, .offen, .offen, .offen, .offen, .offen, .offen] ∧
-    (probenV.map fun l => auswerten l verlaengernBaum) = [.verlaengern, .keineVerlaengerung, .verlaengern, .wiederMoeglich, .wiederMoeglich, .verlaengern, .nichtZweckmaessig, .sperre, .offen, .offen, .offen, .offen] ∧
+    (probenV.map fun l => auswerten l verlaengernBaum) = [.verlaengern, .keineVerlaengerung, .verlaengern, .wiederMoeglich, .wiederMoeglich, .verlaengern, .keineVerlaengerung, .sperre, .offen, .offen, .offen, .offen] ∧
     (probenE.map fun l => auswerten l endeBaum) = [.zurueck, .bleiben, .offen, .wgeldWeiter, .krankengeld, .offen, .anfechten, .anfechten, .anfechten] := by
   decide +kernel
 
 /-- **Satz:** Die Pfeile der Bilder, je Ausgang, Antwort und Ziel. -/
 theorem wied_kanten :
     (gehtDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung ++ "|" ++ k.nach) = ["au|ja|dauer", "dauer|ja|sperr", "sperr|ja|g-sperr", "sperr|nein|mass", "mass|ja|antritt", "antritt|ja|ag", "ag|ja|g-ja", "ag|nein|g-kein", "ag|unklar|g-offen", "antritt|nein|g-spaet", "mass|nein|g-mass", "dauer|nein|g-kurz", "au|nein|g-noch"] ∧
-    (verlaengernDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung ++ "|" ++ k.nach) = ["laeuft|ja|schon", "schon|ja|v-nein", "schon|nein|zweck", "zweck|ja|v-ja", "zweck|nein|v-zweck", "zweck|unklar|v-offen", "laeuft|nein|achtzehn", "achtzehn|ja|v-wieder", "achtzehn|nein|v-sperre"] ∧
+    (verlaengernDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung ++ "|" ++ k.nach) = ["laeuft|ja|schon", "schon|ja|v-nein", "schon|nein|zweck", "zweck|ja|v-ja", "zweck|nein|v-nein", "zweck|unklar|v-offen", "laeuft|nein|achtzehn", "achtzehn|ja|v-wieder", "achtzehn|nein|v-sperre"] ∧
     (endeDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung ++ "|" ++ k.nach) = ["was|früher zurück|zw", "zw|ja|e-zurueck", "zw|nein|e-bleiben", "zw|unklar|e-offen", "was|wieder krank|fz", "fz|ja|e-weiter", "fz|nein|e-kg", "fz|unklar|e-offen", "was|gekündigt|e-anf"] := by
   decide +kernel
 

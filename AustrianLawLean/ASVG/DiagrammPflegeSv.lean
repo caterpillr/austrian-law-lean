@@ -28,7 +28,7 @@ Rückwirkung bei § 18b: VwGH Ro 2014/08/0085, siehe `ASVG.Selbstversicherung77`
 
 Die Beitragsgrundlagen, die Pensionshöhe, Unionsrecht und Abkommen, die Zeiten der Pflegekarenz nach § 8 ASVG, die Pflege neben Gewerbe oder Landwirtschaft nach GSVG und BSVG.
 
-Mutation (30. Dezember 2026, `-j 1`): 74 gültige Mutanten, 43 getötet, 31 überlebt. Die Überlebenden sind vertauschte Verweisziele, Kastentexte (kein Satz hält sie fest)
+Mutation (30. Dezember 2026, `-j 1`, nach der Nacharbeit): 74 gültige Mutanten, 43 getötet, 31 überlebt. Die Überlebenden sind vertauschte Verweisziele, Kastentexte (kein Satz hält sie fest)
 und Testdaten der Proben.
 
 Keine Rechtsauskunft. Siehe README.
@@ -81,10 +81,10 @@ inductive BlattP where
 
 def pensionBaum : Baum LageP BlattP :=
   .fragen2 "kind" "Pflegen Sie ein behindertes Kind, für das\nes erhöhte Familienbeihilfe gibt?" LageP.kind "NOR40259096" (lF `selbstversicherungKindPflege) .offen
-    (.fragen2 "kbed" "Zu Hause, überwiegend beansprucht,\nKind unter 40, Wohnsitz in Österreich,\nkeine eigene Pension, und niemand sonst\nist dafür versichert?" LageP.kindBedingungen "NOR40259096" (lF `selbstversicherungKindPflege) .offen
-      (.blatt .kind) (.blatt .kindNicht))
-    (.fragen2 "stufe" "Hat der nahe Angehörige Pflegegeld\nab Stufe 3?" LageP.stufe3 "NOR40250330" (lP `pflegeSelbstversicherung) .offen
-      (.fragen3 "haus" "Pflegen Sie zu Hause, mit erheblicher\nArbeitskraft (etwa 14 Std./Woche),\nWohnsitz in Österreich?" LageP.haeuslich "NOR40250330" (lP `pflegeSelbstversicherung)
+    (.fragen3 "kbed" "Zu Hause, überwiegend beansprucht, Kind\nunter 40, Wohnsitz in Österreich, weder\nPension noch Beamtendienst oder Ruhe-\ngenuss, keine andere Pflege-Selbstver-\nsicherung, niemand sonst dafür versichert?" LageP.kindBedingungen "NOR40259096" (lF `selbstversicherungKindPflege)
+      (.blatt .kind) (.blatt .kindNicht) (.blatt .offen))
+    (.fragen2 "stufe" "Pflegen Sie einen nahen Angehörigen\nmit Pflegegeld ab Stufe 3?" LageP.stufe3 "NOR40250330" (lP `pflegeSelbstversicherung) .offen
+      (.fragen3 "haus" "Pflegen Sie zu Hause (auch wenn die Person\nvorübergehend stationär ist), mit erheblicher\nArbeitskraft (etwa 14 Std./Woche),\nWohnsitz in Österreich?" LageP.haeuslich "NOR40250330" (lP `pflegeSelbstversicherung)
         (.fragen2 "aus" "Haben Sie eine eigene Pension, aliquotes\nPflegekarenzgeld, schon so eine Selbst-\nversicherung, oder versichert sich\njemand anderer für diese Pflege?" LageP.ausschluss "NOR40250330" (lP `pflegeSelbstversicherung) .offen
           (.blatt .ausgeschlossen) (.blatt .angehoerige))
         (.blatt .nichtErfuellt) (.blatt .offen))
@@ -93,9 +93,9 @@ def pensionBaum : Baum LageP BlattP :=
 def BlattP.kasten : BlattP → Kasten
   | .kind => ⟨"p-kind", "Ja: Selbstversicherung nach § 18a,\nkostenlos. Antrag bei der PVA; auch\nfrühere Monate nachholen (§ 669\nAbs 3, höchstens 120 Monate).", .ende, "NOR40259096", lF `selbstversicherungKindPflege⟩
   | .kindNicht => ⟨"p-kindnein", "Nach § 18a nicht. Prüfen Sie die\nPflege als naher Angehöriger (Pflege-\ngeld Stufe 3) oder eine Weiter-\nversicherung.", .ende, "NOR40259096", lF `selbstversicherungKindPflege⟩
-  | .angehoerige => ⟨"p-ang", "Ja: Selbstversicherung nach § 18b,\nder Bund zahlt. Auch neben einem Job.\nAntrag bei der PVA: höchstens ab dem\nMonatsersten des Antragsmonats im\nVorjahr.", .ende, "NOR40250330", lS `beginnPflegeMitGrenze⟩
+  | .angehoerige => ⟨"p-ang", "Ja: Selbstversicherung nach § 18b,\nder Bund zahlt. Auch neben einem Job.\nAntrag bei der PVA: höchstens ab dem\nMonatsersten des Antragsmonats im\nVorjahr. Job aufgegeben und gänzlich\nbeansprucht: auch Weiterversicherung\nmit Bundesbeitrag (§ 77 Abs 6).", .ende, "NOR40250330", lS `beginnPflegeMitGrenze⟩
   | .keineStufe => ⟨"p-stufe", "Noch nicht: ab Pflegegeld Stufe 3.\nHöheres Pflegegeld beantragen und\ndann erneut prüfen.", .ende, "NOR40250330", lP `pflegeSelbstversicherung⟩
-  | .nichtErfuellt => ⟨"p-nein", "So nicht. Haben Sie den Job für die\nPflege aufgegeben: Weiterversicherung\nprüfen (Bund zahlt nur bei gänzlicher\nBeanspruchung, § 77 Abs 6).", .ende, "NOR40188778", lS `tragung⟩
+  | .nichtErfuellt => ⟨"p-nein", "Nach § 18b nicht: nötig sind häusliche\nPflege mit erheblicher Beanspruchung\nund Wohnsitz in Österreich. Fragen Sie\ndie PVA nach anderen Wegen.", .ende, "NOR40250330", lP `pflegeSelbstversicherung⟩
   | .ausgeschlossen => ⟨"p-aus", "Nein: eigene Pension, aliquotes\nPflegekarenzgeld oder eine Versicherung\nfür diese oder eine andere Pflege. Je\nPflegefall nur eine Person.", .ende, "NOR40250330", lP `pflegeSelbstversicherung⟩
   | .offen => ⟨"p-offen", "Offen: Fragen Sie die Pensions-\nversicherung und stellen Sie den\nAntrag sicherheitshalber.", .ende, "NOR40250330", lP `pflegeSelbstversicherung⟩
 
@@ -123,7 +123,7 @@ inductive BlattK where
 def krankenBaum : Baum LageK BlattK :=
   .fragen3 "pflicht" "Sind Sie selbst krankenversichert\n(Job, Pension, AMS-Geld, Kinder-\nbetreuungsgeld; nicht nur mitversichert)?" LageK.pflichtversichert "NOR40275015" (lF `selbstversicherungKv)
     (.blatt .versichert)
-    (.fragen3 "mit" "Ist die gepflegte Person versichert, hat\nsie Stufe 3+, pflegen Sie ganz über-\nwiegend, zu Hause, nicht als Beruf, und\nsind Partner oder verwandt?" LageK.mitversicherbar "NOR40275019" (lA `pflegend)
+    (.fragen3 "mit" "Ist die gepflegte Person versichert, hat\nsie Stufe 3+, pflegen Sie ganz über-\nwiegend, zu Hause, nicht als Beruf, und sind\nPartner, verwandt, verschwägert (auch\nStief-, Pflege-) oder Haushaltsangehörige?" LageK.mitversicherbar "NOR40275019" (lA `pflegend)
       (.blatt .mit)
       (.fragen3 "ang" "Sind Sie schon anderswo mitversichert?" LageK.angehoerig "NOR40275015" (lF `selbstversicherungKv)
         (.blatt .angehoerig)
@@ -145,7 +145,7 @@ def pensionDiagramm : Diagramm :=
   zeichnen "Pflege: Pensionsversicherung, kostenlos?\nFür Angehörige mit Wohnsitz in Österreich.\nUnsicher? Pensionsversicherung fragen." BlattP.kasten pensionBaum
 
 def krankenDiagramm : Diagramm :=
-  zeichnen "Pflege: Wie bin ich krankenversichert?" BlattK.kasten krankenBaum
+  zeichnen "Pflege: Wie bin ich krankenversichert?\nBei gewöhnlichem Aufenthalt in Österreich.\nManche Selbständige, Auslandsarbeit oder\ninternationale Organisation: Kasse fragen." BlattK.kasten krankenBaum
 
 /-! ## Vergleich mit dem Modell -/
 
@@ -205,7 +205,7 @@ theorem pflegesv_proben :
 
 /-- **Satz:** Die Pfeile der Bilder, je Ausgang, Antwort und Ziel. -/
 theorem pflegesv_kanten :
-    (pensionDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung ++ "|" ++ k.nach) = ["kind|ja|kbed", "kbed|ja|p-kind", "kbed|nein|p-kindnein", "kind|nein|stufe", "stufe|ja|haus", "haus|ja|aus", "aus|ja|p-aus", "aus|nein|p-ang", "haus|nein|p-nein", "haus|unklar|p-offen", "stufe|nein|p-stufe"] ∧
+    (pensionDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung ++ "|" ++ k.nach) = ["kind|ja|kbed", "kbed|ja|p-kind", "kbed|nein|p-kindnein", "kbed|unklar|p-offen", "kind|nein|stufe", "stufe|ja|haus", "haus|ja|aus", "aus|ja|p-aus", "aus|nein|p-ang", "haus|nein|p-nein", "haus|unklar|p-offen", "stufe|nein|p-stufe"] ∧
     (krankenDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung ++ "|" ++ k.nach) = ["pflicht|ja|k-ver", "pflicht|nein|mit", "mit|ja|k-mit", "mit|nein|ang", "ang|ja|k-ang", "ang|nein|selbst", "selbst|ja|k-frei", "selbst|nein|k-norm", "selbst|unklar|k-offen", "ang|unklar|k-offen", "mit|unklar|k-offen", "pflicht|unklar|k-offen"] := by
   decide +kernel
 

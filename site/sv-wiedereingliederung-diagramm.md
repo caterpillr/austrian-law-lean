@@ -25,7 +25,8 @@ Nach langer Krankheit können Sie mit dem Arbeitgeber für einige Monate weniger
 * **Vorher nötig:** eine ärztliche Bestätigung, dass Sie arbeitsfähig sind, ein Wiedereingliederungsplan und eine Beratung bei fit2work. Die Beratung kann entfallen, wenn alle Beteiligten, auch die Arbeitsmedizin, dem Plan zustimmen.
 * **Los geht es erst nach der Bewilligung:** frühestens am Tag nach der Zustellung der Bewilligung durch die Kasse. Vereinbaren Sie den Beginn so, dass noch Zeit dafür bleibt, und beginnen Sie spätestens 1 Monat nach dem Ende der Arbeitsunfähigkeit.
 * **Rückwirkend:** Wird die Arbeitsunfähigkeit erst nach einem Gerichtsverfahren festgestellt, kann die Vereinbarung auch rückwirkend geschlossen werden (OGH RS0132679). Lassen Sie das prüfen.
-* **Kündigung:** Eine Kündigung wegen der Teilzeit oder weil Sie sie wollten ist anfechtbar (§ 15 AVRAG). Gehen Sie sofort zur Arbeiterkammer. Die Frist für die Anfechtung ist kurz.
+* **Kündigung:** Eine Kündigung wegen der Teilzeit, weil Sie sie wollten oder weil Sie sie abgelehnt haben, ist anfechtbar (§ 15 Abs 1 AVRAG). Gehen Sie sofort zur Arbeiterkammer. Eine Frist nennt § 15 Abs 1 nicht; warten Sie nicht.
+* **Entgelt und Abfertigung:** Während der Teilzeit bekommen Sie das Entgelt im Verhältnis der Stunden; bei vorzeitigem Ende wird es nicht zurückgefordert (§ 13a Abs 6). Für Abfertigung und Urlaubsersatzleistung zählt bei einem Ende des Arbeitsverhältnisses das Entgelt vor dem Antritt (§ 13a Abs 8 mit § 11 Abs 4 AVRAG, sinngemäß).
 
 ## Nicht im Baum
 

@@ -1,8 +1,8 @@
-digraph "Reha und Kur: Was zahle ich selbst?\nBei Unterbringung auf Rechnung des Trägers." {
+digraph "Reha und Kur: Was zahle ich selbst?\nUnterbringung auf Rechnung der Kranken-\noder Pensionsversicherung. Unfallversicherung\n(AUVA): keine Zuzahlung nach diesen Regeln." {
   rankdir=TB;
   node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
   edge [fontname="Helvetica", fontsize=10];
-  label="Reha und Kur: Was zahle ich selbst?\nBei Unterbringung auf Rechnung des Trägers."; labelloc=t; fontname="Helvetica";
+  label="Reha und Kur: Was zahle ich selbst?\nUnterbringung auf Rechnung der Kranken-\noder Pensionsversicherung. Unfallversicherung\n(AUVA): keine Zuzahlung nach diesen Regeln."; labelloc=t; fontname="Helvetica";
   "zus" [label="Zahlt der Träger nur einen Zuschuss (Sie\nsuchen die Unterkunft selbst)?", URL="docs/AustrianLawLean/ASVG/RehaKur154a.html#AustrianLawLean.ASVG.RehaKur154a.zuzahlung", tooltip="Zahlt der Träger nur einen Zuschuss (Sie suchen die Unterkunft selbst)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264347/NOR40264347.html", fillcolor="#dbe9f7"];
   "schutz" [label="Sind Sie sozial besonders schutzbedürftig\n(geringes Einkommen)?", URL="docs/AustrianLawLean/ASVG/RehaKur154a.html#AustrianLawLean.ASVG.RehaKur154a.zuzahlung", tooltip="Sind Sie sozial besonders schutzbedürftig (geringes Einkommen)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264346/NOR40264346.html", fillcolor="#f2f2f2"];
   "ein" [label="Wie viel verdienen Sie im Monat, oder wie\nhoch ist Ihre Pension? (2027 in Klammern)", URL="docs/AustrianLawLean/ASVG/RehaKur154a.html#AustrianLawLean.ASVG.RehaKur154a.zuzahlung", tooltip="Wie viel verdienen Sie im Monat, oder wie hoch ist Ihre Pension? (2027 in Klammern)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264346/NOR40264346.html", fillcolor="#f2f2f2"];

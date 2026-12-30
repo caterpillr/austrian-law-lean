@@ -22,7 +22,11 @@ Pflegegeld, Pflegekarenz, Pflegeteilzeit und Angehörigenbonus zeigt der Baum [A
 * **Erhebliche Beanspruchung** nach § 18b nimmt der Verwaltungsgerichtshof bei etwa 14 Stunden in der Woche oder 60 Stunden im Monat an (VwGH Ro 2014/08/0084).
 * **Neben dem Job:** Die Versicherung nach § 18b geht auch, wenn Sie arbeiten.
 * **Rückwirkend:** Nach § 18b höchstens bis zum Monatsersten des Antragsmonats im Vorjahr (VwGH Ro 2014/08/0085). Stellen Sie den Antrag bald. Für die Pflege eines behinderten Kindes (§ 18a) können frühere Zeiten nachgeholt werden, höchstens 120 Monate (§ 669 Abs 3).
-* **Ende der Pflege:** Melden Sie es der Pensionsversicherung innerhalb von 2 Wochen.
+* **Melden innerhalb von 2 Wochen:** bei § 18a den Wegfall der erhöhten Familienbeihilfe (§ 18a Abs 6), bei § 18b das Ende der Pflege (§ 18b Abs 4), jeweils an die Pensionsversicherung.
+* **Stationärer Aufenthalt:** Ein vorübergehender Aufenthalt der gepflegten Person im Spital oder Heim unterbricht die häusliche Pflege nicht (§ 18b Abs 1).
+* **Beamtinnen und Beamte:** § 18a gilt nicht für Zeiten eines öffentlich-rechtlichen Dienstverhältnisses, das von der Vollversicherung ausnimmt (§ 5 Abs 1 Z 3), oder eines Ruhegenusses daraus, und nicht neben einer Selbstversicherung für einen anderen Pflegefall.
+* **Job aufgegeben:** Bei gänzlicher Beanspruchung zahlt der Bund auch die Beiträge einer Weiterversicherung (§ 77 Abs 6).
+* **Mitversicherung:** Nötig ist der gewöhnliche Aufenthalt im Inland (§ 123 Abs 1). Ausnahmen gelten für manche Selbständige, für Erwerbstätigkeit im Ausland und bei internationalen Organisationen (§ 123 Abs 9 und 10).
 * **Kosten:** Die Beiträge nach § 18b zahlt der Bund, nach § 18a der Bund und der Familienlastenausgleichsfonds. Sie zahlen nichts.
 * **Pflegekarenz:** Während einer Pflegekarenz sind Sie anders versichert, siehe [Angehörige pflegen](angehoerige-pflege-diagramm.md).
 

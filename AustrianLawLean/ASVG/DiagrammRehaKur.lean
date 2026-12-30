@@ -1,12 +1,13 @@
 import AustrianLawLean.Grundlagen.Entscheidungsbaum
 import AustrianLawLean.ASVG.PensionRehabilitation300
 import AustrianLawLean.ASVG.Invaliditaetspension254
+import AustrianLawLean.ASGG.Sozialklage67
 
 /-!
 # Entscheidungsbaum ‚Reha und Kur: Wer zahlt, habe ich einen Anspruch?‘
 
 Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0, ASVG (Gesetzesnummer `10008147`): § 154a (`NOR40264346`), § 155 (`NOR40264347`), § 189
-(`NOR40061177`), § 253e (`NOR40191772`), § 253f (`NOR40147040`), § 270b (`NOR40147042`), § 302 (`NOR40211783`), § 306 (`NOR40229981`), § 307d (`NOR40264358`).
+(`NOR40061177`), §§ 195 und 199 (Unfallversicherung, über `tools/saetze.py` gelesen), § 253e (`NOR40191772`), § 253f (`NOR40147040`), § 270b (`NOR40147042`), § 302 (`NOR40211783`), § 306 (`NOR40229981`), § 307d (`NOR40264358`).
 
 Drei Bilder: (1) wer zahlt, gibt es einen Anspruch, (2) die Zuzahlung (§ 154a Abs 7, §§ 155 Abs 3, 302 Abs 4, 307d Abs 6 ASVG), (3) Übergangsgeld (§ 306 ASVG). Die Weichen
 kommen aus `ASVG.RehaKur154a`, `ASVG.PensionRehabilitation300` und `ASVG.Invaliditaetspension254`.
@@ -27,7 +28,7 @@ Die 28-Tage-Grenze bei der Kur, siehe `ASVG.RehaKur154a`.
 
 Die Richtlinien zur Befreiung von der Zuzahlung, Satzungen, Reisekosten, Rehabilitationsgeld und Umschulungsgeld im Einzelnen, Höhe des Übergangsgelds, Zuschüsse nach § 201.
 
-Mutation (30. Dezember 2026, `-j 1`): 105 gültige Mutanten, 76 getötet, 29 überlebt. Die Überlebenden sind vertauschte Verweisziele, Kastentexte (kein Satz hält sie fest)
+Mutation (30. Dezember 2026, `-j 1`, nach der Nacharbeit): 116 gültige Mutanten, 85 getötet, 31 überlebt. Die Überlebenden sind vertauschte Verweisziele, Kastentexte (kein Satz hält sie fest)
 und Testdaten der Proben.
 
 Keine Rechtsauskunft. Siehe README.
@@ -47,6 +48,7 @@ open Grundlagen.Entscheidungsbaum
 open ASVG.RehaKur154a (zuzahlung zuzahlungTag kur reha zuzahlungspflichtigeTage)
 open ASVG.PensionRehabilitation300 (uebergangsgeldDemGrunde abWoche27 zuzahlungProTag)
 open ASVG.Invaliditaetspension254 (medizinischeRehabilitation beruflicheRehabilitation)
+open ASGG.Sozialklage67 (klagefrist)
 
 def lR (n : Lean.Name) : String := docs `AustrianLawLean.ASVG.RehaKur154a (`AustrianLawLean.ASVG.RehaKur154a ++ n)
 def lP (n : Lean.Name) : String := docs `AustrianLawLean.ASVG.PensionRehabilitation300 (`AustrianLawLean.ASVG.PensionRehabilitation300 ++ n)
@@ -88,9 +90,9 @@ def anspruchBaum : Baum LageA BlattA :=
 
 def BlattA.kasten : BlattA → Kasten
   | .kur => ⟨"w-kur", "Kein Anspruch: Kasse oder PVA\nentscheiden nach Ermessen. Antrag\nmit ärztlicher Begründung; bei\nAblehnung neu begründet beantragen.", .ende, "NOR40264347", lR `kur⟩
-  | .unfall => ⟨"w-unfall", "Die Unfallversicherung (AUVA) zahlt\nUnfallheilbehandlung und Reha. Dort\nbeantragen; Ablehnung: Bescheid\nverlangen, Klage binnen 4 Wochen.", .ende, "NOR40061177", lR `reha⟩
+  | .unfall => ⟨"w-unfall", "Die Unfallversicherung (AUVA) zahlt\nUnfallheilbehandlung und Reha. Dort\nbeantragen; Ablehnung: Bescheid\nverlangen, Klage binnen 4 Wochen\nab Zustellung.", .ende, "NOR40061177", lR `reha⟩
   | .medizinisch => ⟨"w-med", "Anspruch auf medizinische Reha der\nPVA, wenn sie notwendig und zweckmäßig\nist. Rehabilitationsgeld: siehe den\nBaum ‚Reha oder Pension?‘.", .ende, "NOR40147040", lI `medizinischeRehabilitation⟩
-  | .beruflich => ⟨"w-ber", "Anspruch auf berufliche Reha, wenn die\nVoraussetzungen erfüllt sind. Antrag\nbei der PVA; Ablehnung: Klage binnen\n3 Monaten ab dem Bescheid.", .ende, "NOR40191772", lI `beruflicheRehabilitation⟩
+  | .beruflich => ⟨"w-ber", "Anspruch auf berufliche Reha, wenn die\nVoraussetzungen erfüllt sind. Antrag\nbei der PVA; Ablehnung: Klage binnen\n3 Monaten ab Zustellung des Bescheids.", .ende, "NOR40191772", lI `beruflicheRehabilitation⟩
   | .ermessen => ⟨"w-erm", "Kein Anspruch: Ermessen (Kasse nach\nBehandlung, PVA bei gesunkener\nArbeitskraft). Antrag mit ärztlicher\nBegründung; bei Ablehnung neu stellen.", .ende, "NOR40264346", lR `reha⟩
   | .offen => ⟨"w-offen", "Offen: Stellen Sie den Antrag bei\nder Pensions- oder Unfallversicherung\n(sie leitet ihn weiter).", .ende, "NOR40264346", lR `reha⟩
 
@@ -148,6 +150,8 @@ def BlattZ.kasten : BlattZ → Kasten
 /-! ## Drittes Bild: Geld während der Reha -/
 
 structure LageU where
+  /-- Reha nach Arbeitsunfall oder Berufskrankheit (Unfallversicherung)? -/
+  unfall : Wertung
   /-- Rehabilitationsgeld oder Umschulungsgeld? -/
   anderesGeld : Wertung
   /-- Eigenpension? -/
@@ -158,6 +162,7 @@ structure LageU where
   woche27 : Wertung
 
 inductive BlattU where
+  | auva
   | anderes
   | pension
   | ausbildung
@@ -167,7 +172,9 @@ inductive BlattU where
   deriving DecidableEq, Repr
 
 def geldBaum : Baum LageU BlattU :=
-  .fragen3 "anderes" "Bekommen Sie Rehabilitationsgeld oder\nUmschulungsgeld?" LageU.anderesGeld "NOR40229981" (lP `uebergangsgeldDemGrunde)
+  .fragen3 "unfall" "Reha nach Arbeitsunfall oder\nBerufskrankheit (AUVA)?" LageU.unfall "NOR40061177" (lR `reha)
+    (.blatt .auva)
+  (.fragen3 "anderes" "Bekommen Sie Rehabilitationsgeld oder\nUmschulungsgeld?" LageU.anderesGeld "NOR40229981" (lP `uebergangsgeldDemGrunde)
     (.blatt .anderes)
     (.fragen3 "pens" "Beziehen Sie schon eine Pension?" LageU.pension "NOR40229981" (lP `uebergangsgeldDemGrunde)
       (.blatt .pension)
@@ -177,13 +184,15 @@ def geldBaum : Baum LageU BlattU :=
           (.blatt .uebergang) (.blatt .vorher) (.blatt .offen))
         (.blatt .offen))
       (.blatt .offen))
+    (.blatt .offen))
     (.blatt .offen)
 
 def BlattU.kasten : BlattU → Kasten
+  | .auva => ⟨"u-auva", "AUVA: bei beruflicher Ausbildung\nÜbergangsgeld (§ 199, eine Pension wird\nangerechnet). Bei Anstalts- oder Kurpflege\nFamilien- oder Taggeld, mit Bedingungen\n(§ 195). Fragen Sie die AUVA.", .ende, "NOR40061177", lR `reha⟩
   | .anderes => ⟨"u-anderes", "Kein Übergangsgeld. Ihr Geld läuft\nweiter; melden Sie die Reha.", .ende, "NOR40229981", lP `uebergangsgeldDemGrunde⟩
   | .pension => ⟨"u-pension", "Kein Übergangsgeld für Pensionisten.", .ende, "NOR40229981", lP `uebergangsgeldDemGrunde⟩
-  | .ausbildung => ⟨"u-ausb", "Übergangsgeld während der Ausbildung,\nmindestens in Höhe des Richtsatzes.\nErwerbseinkommen und AMS-Geld werden\nangerechnet.", .ende, "NOR40229981", lP `uebergangsgeldDemGrunde⟩
-  | .uebergang => ⟨"u-ueber", "Übergangsgeld ab der 27. Woche,\nmindestens in Höhe des Richtsatzes.\nAnderes Einkommen wird angerechnet.", .ende, "NOR40229981", lP `abWoche27⟩
+  | .ausbildung => ⟨"u-ausb", "Übergangsgeld während der Ausbildung,\nmindestens in Höhe des Richtsatzes.\nAngerechnet: Erwerbseinkommen,\nWiedereingliederungsgeld, AlVG-Geld,\nAMS-Beihilfe.", .ende, "NOR40229981", lP `uebergangsgeldDemGrunde⟩
+  | .uebergang => ⟨"u-ueber", "Übergangsgeld ab der 27. Woche,\nmindestens in Höhe des Richtsatzes.\nAngerechnet: Erwerbseinkommen,\nWiedereingliederungsgeld, AlVG-Geld,\nAMS-Beihilfe.", .ende, "NOR40229981", lP `abWoche27⟩
   | .vorher => ⟨"u-vorher", "Noch nicht oder gar nicht: nur bei\nReha der PVA, medizinisch erst ab der\n27. Woche. Sonst Lohnfortzahlung oder\nKrankengeld: Arbeitgeber, Kasse.", .ende, "NOR40229981", lP `abWoche27⟩
   | .offen => ⟨"u-offen", "Offen: Fragen Sie die Versicherung,\ndie die Reha bewilligt hat.", .ende, "NOR40229981", lP `uebergangsgeldDemGrunde⟩
 
@@ -191,7 +200,7 @@ def anspruchDiagramm : Diagramm :=
   zeichnen "Reha und Kur: Wer zahlt, habe ich einen Anspruch?\nFür Versicherte nach dem ASVG." BlattA.kasten anspruchBaum
 
 def zuzahlungDiagramm : Diagramm :=
-  zeichnen "Reha und Kur: Was zahle ich selbst?\nBei Unterbringung auf Rechnung des Trägers." BlattZ.kasten zuzahlungBaum
+  zeichnen "Reha und Kur: Was zahle ich selbst?\nUnterbringung auf Rechnung der Kranken-\noder Pensionsversicherung. Unfallversicherung\n(AUVA): keine Zuzahlung nach diesen Regeln." BlattZ.kasten zuzahlungBaum
 
 def geldDiagramm : Diagramm :=
   zeichnen "Reha: Welches Geld bekomme ich?" BlattU.kasten geldBaum
@@ -219,14 +228,17 @@ theorem reha_zuzahlung_wie_modell :
     auswerten ⟨.nein, .nein, .stufe3⟩ zuzahlungBaum = .s3 := by
   decide +kernel
 
+/-- **Satz:** Die Klagefrist in den Kästen zur Unfallversicherung (4 Wochen) und zur beruflichen Reha der PVA (3 Monate) ist die des Modells. -/
+theorem reha_klagefrist_wie_modell : klagefrist .sonstige = .wochen 4 ∧ klagefrist .pension = .monate 3 := by decide +kernel
+
 /-- **Satz:** Kein Übergangsgeld mit Rehabilitations- oder Umschulungsgeld oder als Pensionist; bei medizinischer Reha erst ab der 27. Woche. -/
 theorem reha_geld_wie_modell :
     uebergangsgeldDemGrunde .medizinisch true false false = .nein ∧ uebergangsgeldDemGrunde .ausbildung false true false = .nein ∧
     uebergangsgeldDemGrunde .medizinisch false false true = .nein ∧ uebergangsgeldDemGrunde .ausbildung false false false = .ja ∧
     abWoche27 ⟨2027, 1, 4⟩ ⟨2027, 7, 4⟩ = .nein ∧ abWoche27 ⟨2027, 1, 4⟩ ⟨2027, 7, 6⟩ = .ja ∧
-    auswerten ⟨.ja, .nein, .nein, .nein⟩ geldBaum = .anderes ∧ auswerten ⟨.nein, .ja, .nein, .nein⟩ geldBaum = .pension ∧
-    auswerten ⟨.nein, .nein, .ja, .nein⟩ geldBaum = .ausbildung ∧ auswerten ⟨.nein, .nein, .nein, .ja⟩ geldBaum = .uebergang ∧
-    auswerten ⟨.nein, .nein, .nein, .nein⟩ geldBaum = .vorher := by
+    auswerten ⟨.ja, .nein, .ja, .nein, .nein⟩ geldBaum = .auva ∧ auswerten ⟨.nein, .ja, .nein, .nein, .nein⟩ geldBaum = .anderes ∧
+    auswerten ⟨.nein, .nein, .ja, .nein, .nein⟩ geldBaum = .pension ∧ auswerten ⟨.nein, .nein, .nein, .ja, .nein⟩ geldBaum = .ausbildung ∧
+    auswerten ⟨.nein, .nein, .nein, .nein, .ja⟩ geldBaum = .uebergang ∧ auswerten ⟨.nein, .nein, .nein, .nein, .nein⟩ geldBaum = .vorher := by
   decide +kernel
 
 theorem rehakur_offen_sichtbar : offeneGezeichnet BlattA.kasten [anspruchBaum] = true ∧ offeneGezeichnet BlattZ.kasten [zuzahlungBaum] = true ∧ offeneGezeichnet BlattU.kasten [geldBaum] = true := by decide +kernel
@@ -251,20 +263,20 @@ def probenZ : List LageZ := werte.flatMap (fun w => [⟨w, .nein, .stufe1⟩, �
   [⟨.nein, .nein, .stufe1⟩, ⟨.nein, .nein, .stufe2⟩, ⟨.nein, .nein, .stufe3⟩]
 
 def probenU : List LageU := werte.flatMap fun w =>
-  [⟨w, .nein, .nein, .nein⟩, ⟨.nein, w, .nein, .nein⟩, ⟨.nein, .nein, w, .nein⟩, ⟨.nein, .nein, .nein, w⟩]
+  [⟨w, .nein, .nein, .nein, .nein⟩, ⟨.nein, w, .nein, .nein, .nein⟩, ⟨.nein, .nein, w, .nein, .nein⟩, ⟨.nein, .nein, .nein, w, .nein⟩, ⟨.nein, .nein, .nein, .nein, w⟩]
 
 /-- **Satz:** Jede Probe endet in dem hier genannten Kasten. -/
 theorem rehakur_proben :
     (probenA.map fun l => auswerten l anspruchBaum) = [.kur, .unfall, .medizinisch, .beruflich, .ermessen, .ermessen, .ermessen, .ermessen, .offen, .offen, .offen, .offen] ∧
     (probenZ.map fun l => auswerten l zuzahlungBaum) = [.keine, .befreit, .s1, .s2, .offen, .offen, .s1, .s2, .s3] ∧
-    (probenU.map fun l => auswerten l geldBaum) = [.anderes, .pension, .ausbildung, .uebergang, .vorher, .vorher, .vorher, .vorher, .offen, .offen, .offen, .offen] := by
+    (probenU.map fun l => auswerten l geldBaum) = [.auva, .anderes, .pension, .ausbildung, .uebergang, .vorher, .vorher, .vorher, .vorher, .vorher, .offen, .offen, .offen, .offen, .offen] := by
   decide +kernel
 
 /-- **Satz:** Die Pfeile der Bilder, je Ausgang, Antwort und Ziel. -/
 theorem rehakur_kanten :
     (anspruchDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung ++ "|" ++ k.nach) = ["kur|ja|w-kur", "kur|nein|unfall", "unfall|ja|w-unfall", "unfall|nein|besch", "besch|ja|w-med", "besch|nein|droht", "droht|ja|w-ber", "droht|nein|w-erm", "droht|unklar|w-offen", "besch|unklar|w-offen", "unfall|unklar|w-offen", "kur|unklar|w-offen"] ∧
     (zuzahlungDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung ++ "|" ++ k.nach) = ["zus|ja|z-keine", "zus|nein|schutz", "schutz|ja|z-befreit", "schutz|nein|ein", "ein|bis 1.889,77 €\n(1.932,95)|z-s1", "ein|bis 2.471,16 €\n(2.514,34)|z-s2", "ein|darüber|z-s3", "schutz|unklar|z-offen", "zus|unklar|z-offen"] ∧
-    (geldDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung ++ "|" ++ k.nach) = ["anderes|ja|u-anderes", "anderes|nein|pens", "pens|ja|u-pension", "pens|nein|ausb", "ausb|ja|u-ausb", "ausb|nein|w27", "w27|ja|u-ueber", "w27|nein|u-vorher", "w27|unklar|u-offen", "ausb|unklar|u-offen", "pens|unklar|u-offen", "anderes|unklar|u-offen"] := by
+    (geldDiagramm.kanten.map fun k => k.von ++ "|" ++ k.beschriftung ++ "|" ++ k.nach) = ["unfall|ja|u-auva", "unfall|nein|anderes", "anderes|ja|u-anderes", "anderes|nein|pens", "pens|ja|u-pension", "pens|nein|ausb", "ausb|ja|u-ausb", "ausb|nein|w27", "w27|ja|u-ueber", "w27|nein|u-vorher", "w27|unklar|u-offen", "ausb|unklar|u-offen", "pens|unklar|u-offen", "anderes|unklar|u-offen", "unfall|unklar|u-offen"] := by
   decide +kernel
 
 end AustrianLawLean.ASVG.DiagrammRehaKur

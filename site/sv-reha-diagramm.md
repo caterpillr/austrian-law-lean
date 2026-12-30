@@ -24,8 +24,9 @@ Reha nach Krankheit oder Unfall und Kur zur Vorsorge sind zwei verschiedene Ding
 * **Ablehnung:** Wo es keinen Anspruch gibt, können Sie den Antrag neu und besser begründet stellen. Wie Sie gegen einen Bescheid vorgehen, zeigt der Baum [Bescheid der ÖGK oder PVA](sv-bescheid-diagramm.md).
 * **Rehabilitationsgeld** bei befristeter Invalidität zeigt der Baum [Reha oder Pension?](sv-invaliditaet-diagramm.md).
 * **Pensionisten** bekommen kein Übergangsgeld (OGH RS0116252).
+* **Unfallversicherung:** Nach einem Arbeitsunfall gibt es bei beruflicher Ausbildung Übergangsgeld (§ 199) und bei Anstalts- oder Kurpflege unter Bedingungen Familien- oder Taggeld (§ 195). Eine Zuzahlung sehen die Regeln dieser Seite dort nicht vor.
 * **Zuzahlung:** Die Beträge je Tag stehen auch bei den [Beträgen](betraege.md). Befreiung oder Ermäßigung nach Einkommen regeln Richtlinien des Dachverbands; deren Grenzbeträge haben wir nicht geprüft. Die Höchstdauer von 28 Tagen im Jahr ist für die Kur nach dem Wortlaut nicht klar.
-* **Arbeit:** Kur- und Reha-Aufenthalte, die ein Träger der Sozialversicherung auf seine Rechnung bewilligt, stehen für die Entgeltfortzahlung einer Krankheit gleich (§ 2 Abs 2 Entgeltfortzahlungsgesetz; für Angestellte fragen Sie die Arbeiterkammer). Melden Sie den Termin rechtzeitig dem Arbeitgeber.
+* **Arbeit:** Für Arbeiterinnen und Arbeiter stehen Kur- und Reha-Aufenthalte, die ein Träger der Sozialversicherung auf seine Rechnung bewilligt, einer Krankheit gleich (§ 2 Abs 2 Entgeltfortzahlungsgesetz). Für Angestellte nennt § 8 Angestelltengesetz die Kur nicht; er sichert das Entgelt bei Verhinderung durch Krankheit oder Unglücksfall (6 bis 12 Wochen voll, dann weitere 4 Wochen halb). Ob eine Kur darunter fällt, ist nach dem Text offen. Melden Sie den Termin rechtzeitig dem Arbeitgeber.
 
 ## Nicht im Baum
 

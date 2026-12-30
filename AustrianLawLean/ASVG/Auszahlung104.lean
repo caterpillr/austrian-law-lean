@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.ASGG.Sozialurteil89
 
 /-!
 # Verfall, Aufrechnung, Auszahlung, Rückforderung und Bezug nach dem Tod (§§ 102 bis 107a ASVG)
@@ -44,8 +45,9 @@ Gesehen sind die ersten zehn Justiz-Treffer je Paragraph (§ 107: 10 von 53; § 
 
 **Art:** Novelle
 **Wortlaut:** § 89 Abs 4 Satz 2 ASGG (`NOR40243581`): Das Gericht kann die Erstattung in Teilbeträgen anordnen oder die Rückersatzpflicht ‚zum Teil oder zur Gänze entfallen lassen‘.
-**Rechtsprechung:** RS0085706 (1991) verneint eine Nachsicht durch das Gericht; RS0134885 wendet die neue Fassung auf Urteile ab dem 1. Mai 2022 an.
-**Modell:** `verzichtOderRatenErlaubt` erlaubt dem Gericht Verzicht und Raten ab Urteilen vom 1. Mai 2022, davor nur Raten.
+**Rechtsprechung:** RS0085706 (1991) verneint eine Nachsicht durch das Gericht; § 98 Abs 31 ASGG (`NOR40279873`) wendet die neue Fassung nur auf Verfahren an,
+in denen die Klage nach dem 30. April 2022 eingebracht wird; RS0134885 (9. Juli 2024) wendet sie abweichend davon schon an, wenn das Urteil nach diesem Tag liegt.
+**Modell:** `verzichtOderRatenErlaubt` folgt wie `ASGG.Sozialurteil89.nachsichtMoeglich` dem Höchstgericht (Urteilstag); davor `offen`.
 
 ## Annahmen und Lesarten
 
@@ -326,17 +328,21 @@ def nichtVerjaehrt (bekanntBeimTraeger tag : Datum) : Wertung :=
 def rueckforderung (art : Erbracht) (g : Gruende) (weiterbezug massnahmenUnterlassen : Wertung) (bekanntBeimTraeger tag : Datum) : Wertung :=
   und (und (tatbestand art g weiterbezug) (nicht massnahmenUnterlassen)) (nichtVerjaehrt bekanntBeimTraeger tag)
 
-/-- § 107 Abs 3: Darf auf die Rückforderung verzichtet (`raten = false`) oder Ratenzahlung zugelassen werden? Bei berücksichtigungswürdigen Umständen
-    (insbesondere Familie, Einkommen, Vermögen); ob der Träger es tut, ist Ermessen. `urteil`: `none` für den Träger, sonst der Tag des Urteils: Das
-    Gericht darf immer Raten gewähren, ganz oder teilweise entfallen lassen erst bei Urteilen seit dem 1. Mai 2022 (§ 89 Abs 4 ASGG, RS0134885; davor
-    nein, RS0085706).
+/-- § 107 Abs 3: Darf auf die Rückforderung verzichtet oder Ratenzahlung zugelassen werden? Bei berücksichtigungswürdigen Umständen
+    (insbesondere Familie, Einkommen, Vermögen); ob der Träger es tut, ist Ermessen. `urteil`: `none` für den Träger, sonst der Tag des Urteils: Für das
+    Gericht gilt `ASGG.Sozialurteil89.nachsichtMoeglich` (§ 89 Abs 4 ASGG; Urteile ab dem 1. Mai 2022 nach RS0134885, davor `offen`, weil die frühere
+    Fassung nicht modelliert ist).
     @key 10008147/p107/abs3/satz1
     @key 10008147/p107/abs3/z1
     @key 10008147/p107/abs3/z2 -/
-def verzichtOderRatenErlaubt (beruecksichtigungswuerdig : Wertung) (urteil : Option Datum) (raten : Bool) : Wertung :=
+def verzichtOderRatenErlaubt (beruecksichtigungswuerdig : Wertung) (urteil : Option Datum) : Wertung :=
   match urteil with
-  | some u => if !raten && u.lt ⟨2022, 5, 1⟩ then nein else beruecksichtigungswuerdig
+  | some u => ASGG.Sozialurteil89.nachsichtMoeglich u false true beruecksichtigungswuerdig
   | none => beruecksichtigungswuerdig
+
+/-- **Satz:** Vor Gericht geben `verzichtOderRatenErlaubt` und `ASGG.Sozialurteil89.nachsichtMoeglich` dieselbe Antwort. -/
+theorem asvg_nachsicht_wie_asgg (umstaende : Wertung) (urteil : Datum) :
+    verzichtOderRatenErlaubt umstaende (some urteil) = ASGG.Sozialurteil89.nachsichtMoeglich urteil false true umstaende := rfl
 
 /-- § 107 Abs 5: Rückforderung nach dem Tod von den zum Bezug der offenen Leistungen Berechtigten, soweit sie eine Leistung nach § 107a Abs 1 bezogen
     haben (Cent).
@@ -457,9 +463,9 @@ theorem asvg_rueckforderung_verjaehrt_drei_jahre :
     rueckforderung .geldleistung ⟨ja, nein, nein, nein⟩ nein nein ⟨2027, 3, 4⟩ ⟨2030, 3, 4⟩ = ja ∧
     rueckforderung .geldleistung ⟨ja, nein, nein, nein⟩ nein nein ⟨2027, 3, 4⟩ ⟨2030, 3, 5⟩ = nein ∧
     rueckforderung .geldleistung ⟨ja, nein, nein, nein⟩ nein ja ⟨2027, 3, 4⟩ ⟨2028, 3, 4⟩ = nein ∧
-    verzichtOderRatenErlaubt ja none false = ja ∧ verzichtOderRatenErlaubt ja (some ⟨2022, 4, 30⟩) false = nein ∧
-    verzichtOderRatenErlaubt ja (some ⟨2022, 5, 1⟩) false = ja ∧ verzichtOderRatenErlaubt ja (some ⟨2022, 4, 30⟩) true = ja ∧
-    verzichtOderRatenErlaubt nein (some ⟨2027, 1, 1⟩) true = nein ∧ verzichtOderRatenErlaubt offen none false = offen ∧ nachTodRueckforderbar 90000 40000 = 40000 ∧
+    verzichtOderRatenErlaubt ja none = ja ∧ verzichtOderRatenErlaubt ja (some ⟨2022, 4, 30⟩) = offen ∧
+    verzichtOderRatenErlaubt ja (some ⟨2022, 5, 1⟩) = ja ∧ verzichtOderRatenErlaubt nein (some ⟨2027, 1, 1⟩) = nein ∧
+    verzichtOderRatenErlaubt offen none = offen ∧ nachTodRueckforderbar 90000 40000 = 40000 ∧
     nachTodRueckforderbar 30000 40000 = 30000 := by decide +kernel
 
 theorem asvg_bezug_nach_tod :
