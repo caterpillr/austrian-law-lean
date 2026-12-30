@@ -157,33 +157,33 @@ open Genehmigung (Art Geschaeft)
 
 /-- **Satz:** Die Land- und Forst-Weiche folgt `zustimmungspflicht`; die Ausnahmen stehen gesammelt in `andereAusnahme`. -/
 theorem sbg_land_wie_modell (lf ausn : Bool) :
-    (grund { lf := .ofBool lf, sonst := .ofBool ausn } = .lfZustimmung ↔
+    (grund { leer with lf := .ofBool lf, sonst := .ofBool ausn } = .lfZustimmung ↔
       Genehmigung.zustimmungspflicht ⟨.eigentum, 100000, false, lf, false, false, .ofBool ausn⟩ = .ja) := by
   cases lf <;> cases ausn <;> decide
 
 /-- **Satz:** Die Bauland-Weichen folgen `anzeigepflicht14` und `selbsterklaerung`. -/
 theorem sbg_bau_wie_modell (ort ausn : Bool) :
-    let l : Lage := { bau := .ja, ort := .ofBool ort, erkl := .ofBool ausn }
+    let l : Lage := { leer with bau := .ja, ort := .ofBool ort, erkl := .ofBool ausn }
     (grund l = .anzeige ↔ Bauland.anzeigepflicht14 .ja (.ofBool ort) .eigentum (.ofBool ausn) = .ja) ∧
     (grund l = .selbsterklaerung ↔ Bauland.selbsterklaerung .ja (.ofBool ort) (.ofBool ausn) .eigentum = .ja) := by
   cases ort <;> cases ausn <;> decide
 
 /-- **Satz:** Die Ausländer-Weichen folgen `auslaender24`. -/
 theorem sbg_ausl_wie_modell (ausn beruf : Bool) :
-    let l : Lage := { ausl := .ja, nahe := .ofBool ausn, gemeinsam := .ofBool beruf }
+    let l : Lage := { leer with ausl := .ja, nahe := .ofBool ausn, gemeinsam := .ofBool beruf }
     (gesamt l = .auslZustimmung ↔ Bauland.auslaender24 .ja (.ofBool ausn) (.ofBool beruf) = .zustimmung) ∧
     (gesamt l = .auslAnzeige ↔ Bauland.auslaender24 .ja (.ofBool ausn) (.ofBool beruf) = .anzeige) := by
   cases ausn <;> cases beruf <;> decide
 
 /-- **Satz:** Beim Erwerb von Todes wegen folgt die Zustimmung `erbschaft38`. -/
 theorem sbg_erben_wie_modell (kreis lf : Bool) :
-    (gesamt { was := .erben, nahe := .ofBool kreis, lf := .ofBool lf } = .erbenZustimmung ↔
+    (gesamt { leer with was := .erben, nahe := .ofBool kreis, lf := .ofBool lf } = .erbenZustimmung ↔
       Bauland.erbschaft38 (.ofBool kreis) (.ofBool lf) = .ja) := by
   cases kreis <;> cases lf <;> decide
 
 theorem sbg_jedes_blatt :
-    [({ was := .erben, nahe := .ja } : Lage), { was := .erben, lf := .ja }, { was := .erben, bau := .ja, ort := .ja }, { was := .miete },
-      { ausl := .ja, gemeinsam := .ja }, { ausl := .ja }, { lf := .ja, sonst := .ja }, { lf := .ja }, {}, { bau := .ja }, { bau := .ja, ort := .ja }, { was := .unklar }].map gesamt =
+    [({ leer with was := .erben, nahe := .ja } : Lage), { leer with was := .erben, lf := .ja }, { leer with was := .erben, bau := .ja, ort := .ja }, { leer with was := .miete },
+      { leer with ausl := .ja, gemeinsam := .ja }, { leer with ausl := .ja }, { leer with lf := .ja, sonst := .ja }, { leer with lf := .ja }, leer, { leer with bau := .ja }, { leer with bau := .ja, ort := .ja }, { leer with was := .unklar }].map gesamt =
     [.erbenFrei, .erbenZustimmung, .erbenBau, .mieteFrei, .auslAnzeige, .auslZustimmung, .lfFrei, .lfZustimmung, .ohne, .selbsterklaerung, .anzeige, .offen] := by
   decide +kernel
 

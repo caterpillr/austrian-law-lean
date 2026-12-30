@@ -148,19 +148,19 @@ open Genehmigung (Ausnahme Recht4 Recht7 Auslaender Bauausnahme)
 
 /-- **Satz:** Im Land- und Forstbereich folgt die Weiche `genehmigungspflicht4`. -/
 theorem vbg_land_wie_modell (lf ausn : Bool) :
-    (grund { lf := .ofBool lf, sonst := .ofBool ausn } = .lfGenehmigung ↔
+    (grund { leer with lf := .ofBool lf, sonst := .ofBool ausn } = .lfGenehmigung ↔
       Genehmigung.genehmigungspflicht4 .eigentum true false ⟨false, lf, false, 100000, false, .ofBool ausn⟩ = .ja) := by
   cases lf <;> cases ausn <;> decide
 
 /-- **Satz:** Bei Ausländern folgt die Weiche `auslaenderPflicht` (Eigentum, ohne Gleichstellung). -/
 theorem vbg_ausl_wie_modell (ausn : Bool) :
-    (gesamt { ausl := .ja, nahe := .ofBool ausn } = .auslGenehmigung ↔
+    (gesamt { leer with ausl := .ja, nahe := .ofBool ausn } = .auslGenehmigung ↔
       Genehmigung.auslaenderPflicht ⟨.eigentum, false, false, false, 0, false, false, .nein, ⟨ausn, false, false, 100000, false, .nein⟩⟩ = .ja) := by
   cases ausn <;> decide +kernel
 
 /-- **Satz:** Die Bauland-Weiche folgt `erklaerungspflicht6a`, auch bei der 800-m²-Grenze. -/
 theorem vbg_bauland (ausn : Bool) :
-    (grund { bau := .ja, erkl := .ofBool ausn } = .erklaerung ↔
+    (grund { leer with bau := .ja, erkl := .ofBool ausn } = .erklaerung ↔
       Genehmigung.erklaerungspflicht6a true ⟨false, 5000, false, false, .nein, .ofBool ausn⟩ = .ja) ∧
     Genehmigung.erklaerungspflicht6a true ⟨true, 800, false, false, .nein, .nein⟩ = .nein ∧
     Genehmigung.erklaerungspflicht6a true ⟨true, 801, false, false, .nein, .nein⟩ = .ja := by
@@ -174,8 +174,8 @@ theorem vbg_erben_fremd (l : Lage) (h : l.was = .erben) (n : l.nahe = .nein) : g
   exact ⟨g, by rw [g]; rfl⟩
 
 theorem vbg_jedes_blatt :
-    [({ was := .erben, nahe := .ja } : Lage), { was := .erben }, { was := .miete }, { ausl := .ja, nahe := .ja }, { ausl := .ja },
-      { lf := .ja, sonst := .ja }, { lf := .ja }, {}, { bau := .ja, erkl := .ja }, { bau := .ja }, { was := .unklar }].map gesamt =
+    [({ leer with was := .erben, nahe := .ja } : Lage), { leer with was := .erben }, { leer with was := .miete }, { leer with ausl := .ja, nahe := .ja }, { leer with ausl := .ja },
+      { leer with lf := .ja, sonst := .ja }, { leer with lf := .ja }, leer, { leer with bau := .ja, erkl := .ja }, { leer with bau := .ja }, { leer with was := .unklar }].map gesamt =
     [.erbenFrei, .erbenFremd, .mieteFrei, .auslFrei, .auslGenehmigung, .lfFrei, .lfGenehmigung, .ohne, .baulandFrei, .erklaerung, .offen] := by
   decide +kernel
 

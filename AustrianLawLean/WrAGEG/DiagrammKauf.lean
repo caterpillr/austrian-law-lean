@@ -91,14 +91,14 @@ open Genehmigung (Art Ausnahmen Erwerber)
 
 /-- **Satz:** Der Baum sagt ‚Genehmigung‘ genau, wenn das Modell sie verlangt: Eigentum, Baurecht und Miete mit Grundbuch. -/
 theorem wien_wie_modell (ausl ausn buch : Bool) :
-    (gesamt { ausl := .ofBool ausl, nahe := .ofBool ausn } = .genehmigung ↔
+    (gesamt { leer with ausl := .ofBool ausl, nahe := .ofBool ausn } = .genehmigung ↔
       Genehmigung.genehmigungNoetig true (.mensch (!ausl)) .eigentum ⟨ausn, .nein, .nein, false⟩ = .ja) ∧
-    (gesamt { was := .miete, miete := .ofBool buch, ausl := .ja, nahe := .ofBool ausn } = .genehmigung ↔
+    (gesamt { leer with was := .miete, miete := .ofBool buch, ausl := .ja, nahe := .ofBool ausn } = .genehmigung ↔
       Genehmigung.genehmigungNoetig true (.mensch false) (if buch then .bestandGrundbuch else .bestandOhneGrundbuch) ⟨ausn, .nein, .nein, false⟩ = .ja) := by
   cases ausl <;> cases ausn <;> cases buch <;> decide
 
 theorem wien_jedes_blatt :
-    [({ was := .erben } : Lage), { was := .miete }, {}, { ausl := .ja, nahe := .ja }, { ausl := .ja }, { was := .unklar }].map gesamt =
+    [({ leer with was := .erben } : Lage), { leer with was := .miete }, leer, { leer with ausl := .ja, nahe := .ja }, { leer with ausl := .ja }, { leer with was := .unklar }].map gesamt =
     [.erben, .mieteFrei, .inland, .ausgenommen, .genehmigung, .offen] := by
   decide +kernel
 

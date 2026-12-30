@@ -27,6 +27,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Nicht modelliert
 
+* @nicht-modelliert p1/abs2: Zuschlag bei Versteigerungen.
+* @nicht-modelliert p1/abs3: Verfahren beim Zuschlag.
+* @nicht-modelliert p4/abs2: Beschwerde an das Verwaltungsgericht Wien.
 * Die Zuschlagsregeln für Versteigerungen (§ 1 Abs 2 und 3), Grundbuch und Löschung (§ 5), Strafen (§ 6, bis 21 000 Euro bei Täuschung und Umgehung), Datenschutz (§ 6b).
 * Rechtsprechung: nicht abgefragt.
 -/

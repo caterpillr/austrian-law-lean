@@ -21,6 +21,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Nicht modelliert
 
+* @nicht-modelliert p16/abs2: Erwerb von Todes wegen durch nächste Angehörige.
+* @nicht-modelliert p18/abs2: Bestätigung der Behörde auf Antrag.
+* @nicht-modelliert p18/abs3: Frist und Beilagen dieses Antrags.
+* @nicht-modelliert p26/abs3: Bestätigung der Behörde auf Antrag.
+* @nicht-modelliert p26/abs4: Frist und Beilagen dieses Antrags.
 * Die Liste der Vorbehaltsgemeinden und Katastralgemeinden, die Zulässigkeit der Zweitwohnsitznutzung (§ 17), die Kreise der Ausnahmen im Einzelnen (hier eine Wertung).
 * Rechtsprechung: nicht abgefragt.
 -/

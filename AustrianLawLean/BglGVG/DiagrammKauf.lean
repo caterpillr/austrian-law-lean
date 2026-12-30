@@ -6,7 +6,7 @@ import AustrianLawLean.BglGVG.Verfahren
 /-!
 # Entscheidungsbaum ‚Grundstück im Burgenland: Brauche ich eine Genehmigung?‘
 
-Fassung: RIS, Burgenländisches Grundverkehrsgesetz 2007, Gesetzesnummer `20000615`, Fassung vom 30. Dezember 2026 (CC BY 4.0): § 4 (`LBG40007697`), § 5 (`LBG40016162`), § 7, § 9, § 10, § 11, § 12, § 16, § 28.
+Fassung: RIS, Burgenländisches Grundverkehrsgesetz 2007, Gesetzesnummer `20000615`, Fassung vom 30. Dezember 2026 (CC BY 4.0): § 4 (`LBG40007697`), § 5 (`LBG40016162`), § 7, § 9, § 10 (`LBG40007703`), § 11 (`LBG40007704`), § 12 (`LBG40015597`), § 16, § 28 (`LBG40007721`), § 8 (`LBG40007701`).
 Der Text ist am 1. Jänner 2027 derselbe.
 
 Zwei Bilder: (1) Was erwerben Sie und wer sind Sie? (2) Grund in Land- und Forstwirtschaft oder Bauland.
@@ -155,7 +155,7 @@ def erwerb (art : Art) (lf ausn : Bool) (pachtM2 : Nat) : Erwerb :=
 
 /-- **Satz:** Im Land- und Forstbereich sagt das zweite Bild ‚Genehmigung‘ genau dann, wenn das Modell die Genehmigungspflicht feststellt; für Eigentum, Recht und Pacht über fünf Hektar. -/
 theorem bgl_land_wie_modell (lf ausn : Bool) :
-    let l : Lage := { lf := .ofBool lf, sonst := .ofBool ausn }
+    let l : Lage := { leer with lf := .ofBool lf, sonst := .ofBool ausn }
     (grund l = .lfGenehmigung ↔ Genehmigung.genehmigungspflichtFestgestellt (erwerb .eigentum lf ausn 0) = true) ∧
     (grund l = .lfGenehmigung ↔ Genehmigung.genehmigungspflichtFestgestellt (erwerb .fruchtgenuss lf ausn 0) = true) ∧
     (grund l = .lfGenehmigung ↔ Genehmigung.genehmigungspflichtFestgestellt (erwerb .bestand lf ausn 50001) = true) := by
@@ -169,7 +169,7 @@ theorem bgl_pacht_grenze :
 
 /-- **Satz:** Die Ausländer-Weichen folgen `genehmigungNoetig`. -/
 theorem bgl_ausl_wie_modell (grund nahe gem : Bool) :
-    let l : Lage := { ausl := .ja, lf := .ofBool grund, nahe := .ofBool nahe, gemeinsam := .ofBool gem }
+    let l : Lage := { leer with ausl := .ja, lf := .ofBool grund, nahe := .ofBool nahe, gemeinsam := .ofBool gem }
     (gesamt l = .auslGenehmigung ↔
       Auslaender.genehmigungNoetig ⟨2026, 12, 30⟩ ⟨.mensch false, false, .nein⟩ grund
         ⟨if nahe then .nahe else .fremd, false, false, gem⟩ = some .ja) := by
@@ -177,7 +177,7 @@ theorem bgl_ausl_wie_modell (grund nahe gem : Bool) :
 
 /-- **Satz:** Die Erklärungsfrage folgt `erklaerungEntfaellt`. -/
 theorem bgl_erkl_wie_modell (erkl : Bool) :
-    let l : Lage := { bau := .ja, ort := .ja, erkl := .ofBool erkl }
+    let l : Lage := { leer with bau := .ja, ort := .ja, erkl := .ofBool erkl }
     (grund l = .erklaerung ↔ Verfahren.erklaerungEntfaellt ⟨erkl, false, false, .nein⟩ = .nein) := by
   cases erkl <;> decide
 
@@ -195,8 +195,8 @@ theorem bgl_erben (l : Lage) (h : l.was = .erben) : gesamt l = .erben ∧ (gesam
 
 /-- **Satz:** Jedes Ergebnis ist erreichbar. -/
 theorem bgl_jedes_blatt :
-    [({ was := .erben } : Lage), { was := .miete, miete := .nein }, { ausl := .ja }, { ausl := .ja, lf := .ja, nahe := .ja }, { ausl := .ja, bau := .ja },
-      { lf := .ja, sonst := .ja }, { lf := .ja }, {}, { bau := .ja }, { bau := .ja, ort := .ja, erkl := .ja }, { bau := .ja, ort := .ja }, { was := .unklar }].map gesamt =
+    [({ leer with was := .erben } : Lage), { leer with was := .miete, miete := .nein }, { leer with ausl := .ja }, { leer with ausl := .ja, lf := .ja, nahe := .ja }, { leer with ausl := .ja, bau := .ja },
+      { leer with lf := .ja, sonst := .ja }, { leer with lf := .ja }, leer, { leer with bau := .ja }, { leer with bau := .ja, ort := .ja, erkl := .ja }, { leer with bau := .ja, ort := .ja }, { leer with was := .unklar }].map gesamt =
     [.erben, .mieteFrei, .auslAnderes, .auslFamilie, .auslGenehmigung, .lfFrei, .lfGenehmigung, .ohne, .bauOhne, .erklFrei, .erklaerung, .offen] := by
   decide +kernel
 

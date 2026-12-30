@@ -163,26 +163,26 @@ def geschaeft (lf kg fam sonst : Bool) : Geschaeft :=
 
 /-- **Satz:** Die Land- und Forst-Weichen folgen `genehmigungspflicht` (Eigentum). -/
 theorem stmk_land_wie_modell (lf fam sonst : Bool) :
-    let l : Lage := { lf := .ofBool lf, nahe := .ofBool fam, sonst := .ofBool sonst }
+    let l : Lage := { leer with lf := .ofBool lf, nahe := .ofBool fam, sonst := .ofBool sonst }
     (grund l = .lfGenehmigung ↔ Genehmigung.genehmigungspflicht (geschaeft lf false fam sonst) = some .ja) := by
   cases lf <;> cases fam <;> cases sonst <;> decide
 
 /-- **Satz:** Die Bauland-Weiche folgt `erklaerungspflicht16`. -/
 theorem stmk_bau_wie_modell (zone ausn : Bool) :
-    (grund { bau := .ja, freizeit := .ofBool zone, erkl := .ofBool ausn } = .erklaerung ↔
+    (grund { leer with bau := .ja, freizeit := .ofBool zone, erkl := .ofBool ausn } = .erklaerung ↔
       Bauland.erklaerungspflicht16 .ja (.ofBool zone) .eigentum (.ofBool ausn) = .ja) := by
   cases zone <;> cases ausn <;> decide
 
 /-- **Satz:** Die Ausländer-Weichen folgen `auslaender23`, außerhalb einer Beschränkungszone. -/
 theorem stmk_ausl_wie_modell (fam kg grund : Bool) :
-    (gesamt { ausl := .ja, nahe := .ofBool fam, sonst := .ofBool kg, lf := .ofBool grund } = .auslGenehmigung ↔
+    (gesamt { leer with ausl := .ja, nahe := .ofBool fam, sonst := .ofBool kg, lf := .ofBool grund } = .auslGenehmigung ↔
       Bauland.auslaender23 .ja (.ofBool grund) .nein (.ofBool kg) .nein (.ofBool fam) = .ja) := by
   cases fam <;> cases kg <;> cases grund <;> decide
 
 theorem stmk_jedes_blatt :
-    [({ was := .erben, nahe := .ja } : Lage), { was := .erben }, { was := .miete }, { ausl := .ja, lf := .ja }, { ausl := .ja, sonst := .ja },
-      { ausl := .ja }, { lf := .ja, ort := .ja }, { lf := .ja }, {}, { bau := .ja, freizeit := .ja, erkl := .ja }, { bau := .ja, freizeit := .ja },
-      { was := .unklar }].map gesamt =
+    [({ leer with was := .erben, nahe := .ja } : Lage), { leer with was := .erben }, { leer with was := .miete }, { leer with ausl := .ja, lf := .ja }, { leer with ausl := .ja, sonst := .ja },
+      { leer with ausl := .ja }, { leer with lf := .ja, ort := .ja }, { leer with lf := .ja }, leer, { leer with bau := .ja, freizeit := .ja, erkl := .ja }, { leer with bau := .ja, freizeit := .ja },
+      { leer with was := .unklar }].map gesamt =
     [.erbenFrei, .erbenPruefen, .mieteFrei, .auslGenehmigung, .auslKg, .auslAnderes, .lfFrei, .lfGenehmigung, .ohne, .bauFrei, .erklaerung, .offen] := by
   decide +kernel
 

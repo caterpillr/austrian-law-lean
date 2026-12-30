@@ -116,6 +116,9 @@ Kein Befund, nur Entfaltung der Definitionen: `vbg_ausschluss_gdw`, `ausschluss_
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20000597/p6a/abs3: Bebauungsfrist von zehn Jahren.
+* @nicht-modelliert 20000597/p6a/abs4: Beginn und Hemmung der Bebauungsfrist.
+* @nicht-modelliert 20000597/p6a/abs5: Pflichten von Notaren und Firmenbuch.
 * § 9 Abs 1 lit c bis k nur als Wertung `andere`; § 9 Abs 2 (Erwerb von Todes wegen durch andere Personen) nicht modelliert.
 * § 1 (Ziel, Anwendungsbereich, Eisenbahnbuch) und § 2 (Begriffe: Landwirt, Ausländer, Baugrundstück): Eingaben oder
   vorausgesetzt. §§ 7 und 8 gelten nur für Ausländer im Sinne des § 2; das Modell setzt das voraus.
@@ -566,7 +569,7 @@ structure Bauausnahme where
   ausnahme9 : Wertung
 
 /-- § 6a Abs 1 und 2: Braucht der Erwerb eines unbebauten Baugrundstücks die Bebauungserklärung?
-    @key p6a/abs1-2 -/
+    @key 20000597/p6a/abs1-2 -/
 def erklaerungspflicht6a (unbebauteBauflaeche : Bool) (a : Bauausnahme) : Wertung :=
   und (ofBool unbebauteBauflaeche) <| und (ofBool (!((a.natuerlicheErstmals && decide (a.flaecheM2 ≤ 800))
       || (a.betriebsanlageErstmals && decide (a.flaecheM2 ≤ 3000)) || a.erklaerungsfreiErworben)))

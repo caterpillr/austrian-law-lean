@@ -36,27 +36,31 @@ inductive Was where
 structure Lage where
   was : Was := .eigentum
   /-- Miete oder Pacht, die das Landesgesetz erfasst. -/
-  miete : Wertung := .nein
+  miete : Wertung := .offen
   /-- Ausländer ohne Gleichstellung. -/
-  ausl : Wertung := .nein
+  ausl : Wertung := .offen
   /-- Gemeinsamer Erwerb mit einem österreichischen oder gleichgestellten Partner. -/
-  gemeinsam : Wertung := .nein
+  gemeinsam : Wertung := .offen
   /-- Land- oder forstwirtschaftlicher Grund. -/
-  lf : Wertung := .nein
+  lf : Wertung := .offen
   /-- Baugrundstück. -/
-  bau : Wertung := .nein
+  bau : Wertung := .offen
   /-- Lage in einem besonderen Gebiet (Vorbehaltsgemeinde, Zweitwohnsitzgebiet). -/
-  ort : Wertung := .nein
+  ort : Wertung := .offen
   /-- Ausnahme für Angehörige. -/
-  nahe : Wertung := .nein
+  nahe : Wertung := .offen
   /-- Eine andere Ausnahme. -/
-  sonst : Wertung := .nein
+  sonst : Wertung := .offen
   /-- Nutzung als Freizeitwohnsitz. -/
-  freizeit : Wertung := .nein
+  freizeit : Wertung := .offen
   /-- Baugrundstück unbebaut. -/
-  unbebaut : Wertung := .nein
+  unbebaut : Wertung := .offen
   /-- Ausnahme von der Erklärung oder Anzeige. -/
-  erkl : Wertung := .nein
+  erkl : Wertung := .offen
+
+/-- Die ruhige Lage: jede Frage mit ‚nein‘ beantwortet. Die Beispiele ändern davon einzelne Antworten. -/
+def leer : Lage :=
+  { miete := .nein, ausl := .nein, gemeinsam := .nein, lf := .nein, bau := .nein, ort := .nein, nahe := .nein, sonst := .nein, freizeit := .nein, unbebaut := .nein, erkl := .nein }
 
 /-- Was das Ergebnis verlangt. -/
 inductive Folge where

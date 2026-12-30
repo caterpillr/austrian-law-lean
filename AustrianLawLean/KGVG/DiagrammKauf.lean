@@ -7,7 +7,7 @@ import AustrianLawLean.KGVG.Verfahren
 /-!
 # Entscheidungsbaum ‚Grundstück in Kärnten: Brauche ich eine Genehmigung?‘
 
-Fassung: RIS, Kärntner Grundverkehrsgesetz 2002, Gesetzesnummer `20000167`, Fassung vom 30. Dezember 2026 (CC BY 4.0): § 2, § 8 (`LKT40011866`), § 9, § 13, § 14, § 19, § 34.
+Fassung: RIS, Kärntner Grundverkehrsgesetz 2002, Gesetzesnummer `20000167`, Fassung vom 30. Dezember 2026 (CC BY 4.0): § 2, § 8 (`LKT40015102`), § 9 (`LKT40016620`), § 13 (`LKT40007467`), § 14, § 19, § 34, § 7 (`LKT40004066`).
 Der Text ist am 1. Jänner 2027 derselbe.
 
 Zwei Bilder: (1) Was erwerben Sie und wer sind Sie? (2) Land- und Forstgrund.
@@ -125,7 +125,7 @@ def geschaeft (art : Art) (lf sonst : Bool) : Rechtsgeschaeft :=
 
 /-- **Satz:** Ohne Familienausnahme sagt das zweite Bild ‚Genehmigung‘ genau dann, wenn das Modell die Pflicht feststellt. -/
 theorem ktn_land_wie_modell (lf sonst : Bool) :
-    let l : Lage := { lf := .ofBool lf, sonst := .ofBool sonst }
+    let l : Lage := { leer with lf := .ofBool lf, sonst := .ofBool sonst }
     (grund l = .lfGenehmigung ↔ Genehmigung.genehmigungspflichtFestgestellt (geschaeft .eigentum lf sonst) = true) ∧
     (grund l = .lfGenehmigung ↔ Genehmigung.genehmigungspflichtFestgestellt (geschaeft .baurecht lf sonst) = true) := by
   cases lf <;> cases sonst <;> decide
@@ -138,7 +138,7 @@ theorem ktn_familie_nur_betrieb :
 
 /-- **Satz:** Die Ausländer-Weichen folgen `genehmigungNoetig` (Eigentum, ohne Gleichstellung). -/
 theorem ktn_ausl_wie_modell (nahe gem : Bool) :
-    let l : Lage := { ausl := .ja, nahe := .ofBool nahe, gemeinsam := .ofBool gem }
+    let l : Lage := { leer with ausl := .ja, nahe := .ofBool nahe, gemeinsam := .ofBool gem }
     (gesamt l = .auslGenehmigung ↔
       Auslaender.genehmigungNoetig ⟨2026, 12, 30⟩ (.mensch false) ⟨false, none, false, .nein⟩ .eigentum
         { Auslaender.musterAusnahmen with angehoerige := nahe, gemeinsamMitInlaenderAnteil := if gem then some 5000 else none } = some .ja) := by
@@ -156,7 +156,7 @@ theorem ktn_frist :
   decide +kernel
 
 theorem ktn_jedes_blatt :
-    [({ was := .erben } : Lage), { was := .miete }, { ausl := .ja }, { lf := .ja, nahe := .ja }, { lf := .ja }, {}, { was := .unklar }].map gesamt =
+    [({ leer with was := .erben } : Lage), { leer with was := .miete }, { leer with ausl := .ja }, { leer with lf := .ja, nahe := .ja }, { leer with lf := .ja }, leer, { leer with was := .unklar }].map gesamt =
     [.erben, .mieteFrei, .auslGenehmigung, .lfFrei, .lfGenehmigung, .ohne, .offen] := by
   decide +kernel
 

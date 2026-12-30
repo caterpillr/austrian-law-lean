@@ -6,7 +6,7 @@ import AustrianLawLean.OoeGVG.Verfahren
 /-!
 # Entscheidungsbaum ‚Grundstück in Oberösterreich: Brauche ich eine Genehmigung?‘
 
-Fassung: RIS, Oö. Grundverkehrsgesetz 1994, Gesetzesnummer `10000413`, Fassung vom 30. Dezember 2026 und vom 2. Jänner 2027 (CC BY 4.0): § 1 (`LOO40006995`), § 4, § 7, § 8, § 9, § 10, § 15, § 16, § 35.
+Fassung: RIS, Oö. Grundverkehrsgesetz 1994, Gesetzesnummer `10000413`, Fassung vom 30. Dezember 2026 und vom 2. Jänner 2027 (CC BY 4.0): § 1 (`LOO40018975`), § 4 (`LOO40018977`), § 7 (`LOO40003919`), § 8 (`LOO40018980`), § 9 (`LOO40014437`), § 10 (`LOO40025107`), § 15, § 16, § 35.
 LGBl. Nr. 62/2026 ändert zum Jahreswechsel die Gründe für die Versagung (§ 4), die §§ 26 und 27 und streicht § 29. Wer eine Genehmigung braucht und bis wann, bleibt gleich.
 
 5 Bilder, die nacheinander gelesen werden; `gesamt` setzt sie zusammen.
@@ -161,29 +161,29 @@ def erwerb (art : Art) (lf ausn : Bool) : Erwerb :=
 
 /-- **Satz:** Im Land- und Forstbereich sagt der Baum ‚Genehmigung‘ genau dann, wenn das Modell die Pflicht feststellt: nur beim Eigentum. -/
 theorem ooe_land_wie_modell (lf ausn eigen : Bool) :
-    let l : Lage := { was := if eigen then .eigentum else .recht, lf := .ofBool lf, sonst := .ofBool ausn }
+    let l : Lage := { leer with was := if eigen then .eigentum else .recht, lf := .ofBool lf, sonst := .ofBool ausn }
     (grund l = .lfGenehmigung ↔
       Genehmigung.genehmigungspflichtFestgestellt (erwerb (if eigen then .eigentum else .fruchtgenuss) lf ausn) = true) := by
   cases lf <;> cases ausn <;> cases eigen <;> decide
 
 /-- **Befund:** Bei einem Recht statt Eigentum führt der Baum am Land- und Forstgrund nie zur Genehmigung. -/
 theorem ooe_recht_frei (ausn : Bool) :
-    grund { was := .recht, lf := .ja, sonst := .ofBool ausn } = .lfRecht ∧
+    grund { leer with was := .recht, lf := .ja, sonst := .ofBool ausn } = .lfRecht ∧
     Genehmigung.genehmigungspflichtFestgestellt (erwerb .baurecht true ausn) = false := by
   cases ausn <;> decide
 
 /-- **Satz:** Das Freizeitverbot folgt `freizeitErgebnis`: Der Baum sagt ‚grundsätzlich unzulässig‘ genau, wenn § 7 greift (Ergebnis nicht `nichtBetroffen`). -/
 theorem ooe_freizeit_wie_modell (vorb frei ausn : Bool) :
-    let l : Lage := { bau := .ja, ort := .ofBool vorb, freizeit := .ofBool frei, erkl := .ofBool ausn }
+    let l : Lage := { leer with bau := .ja, ort := .ofBool vorb, freizeit := .ofBool frei, erkl := .ofBool ausn }
     (grund l = .fzVerbot ↔
       Genehmigung.freizeitErgebnis ⟨true, vorb, frei, .eigentum, ausn, false, false, false⟩ .offen ≠ .nichtBetroffen) := by
   cases vorb <;> cases frei <;> cases ausn <;> decide
 
 /-- **Satz:** Die Ausländer-Weiche folgt `genehmigungNoetig` beim Eigentum und bei der Wohnmiete mit Grundbuchseintragung. -/
 theorem ooe_ausl_wie_modell (b : Bool) :
-    (gesamt { ausl := .ja } = .auslGenehmigung ∧
+    (gesamt { leer with ausl := .ja } = .auslGenehmigung ∧
       Auslaender.genehmigungNoetig ⟨2026, 12, 30⟩ ⟨.mensch false, false, none, false, .nein⟩ ⟨.eigentum, .baugrund, true, false, false, false, false, false⟩ = some .ja) ∧
-    (gesamt { was := .miete, ausl := .ja, miete := .ofBool b } = .auslGenehmigung ↔
+    (gesamt { leer with was := .miete, ausl := .ja, miete := .ofBool b } = .auslGenehmigung ↔
       Auslaender.genehmigungNoetig ⟨2026, 12, 30⟩ ⟨.mensch false, false, none, false, .nein⟩ ⟨.bestand false, .baugrund, true, b, false, false, false, false⟩ = some .ja) := by
   cases b <;> decide +kernel
 
@@ -201,8 +201,8 @@ theorem ooe_frist :
 
 /-- **Satz:** Jedes Ergebnis ist erreichbar. -/
 theorem ooe_jedes_blatt :
-    [({ was := .erben } : Lage), { was := .miete }, { ausl := .ja }, { lf := .ja, sonst := .ja }, { was := .recht, lf := .ja }, { lf := .ja }, {},
-      { bau := .ja, ort := .ja, freizeit := .ja, erkl := .ja }, { bau := .ja, ort := .ja, freizeit := .ja }, { was := .unklar }].map gesamt =
+    [({ leer with was := .erben } : Lage), { leer with was := .miete }, { leer with ausl := .ja }, { leer with lf := .ja, sonst := .ja }, { leer with was := .recht, lf := .ja }, { leer with lf := .ja }, leer,
+      { leer with bau := .ja, ort := .ja, freizeit := .ja, erkl := .ja }, { leer with bau := .ja, ort := .ja, freizeit := .ja }, { leer with was := .unklar }].map gesamt =
     [.erben, .mieteFrei, .auslGenehmigung, .lfFrei, .lfRecht, .lfGenehmigung, .ohne, .fzFrei, .fzVerbot, .offen] := by
   decide +kernel
 

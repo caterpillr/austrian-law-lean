@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Salzburger Grundverkehrsgesetz 2023 (S.GVG 2023), Gesetzesnummer `20001397`, Fassung vom 30. Dezember 2026 (CC BY 4.0).
-Dokumentnummern: § 14 (`LSB40029598`), § 24 (`LSB40029602`), § 28 (`LSB40029604`), § 38, § 48 (`LSB40029618`). Die Land- und Forstwirtschaft steht in `SbgGVG.Genehmigung`.
+Dokumentnummern: § 11 (`LSB40026422`), § 14 (`LSB40029598`), § 24 (`LSB40029602`), § 28 (`LSB40029604`), § 38, § 48 (`LSB40029618`). Die Land- und Forstwirtschaft steht in `SbgGVG.Genehmigung`.
 
 Zitate (wörtlich, RIS):
 * **§ 14 Abs 1 (Einleitung):** „Unter Lebenden abgeschlossene Rechtsgeschäfte sind der/dem Grundverkehrsbeauftragten (§ 45) anzuzeigen, wenn sie die Einräumung, Begründung oder Übertragung eines der folgenden Rechte an Baugrundstücken zum Gegenstand haben:“
@@ -20,6 +20,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Nicht modelliert
 
+* @nicht-modelliert p11/abs2: Ziel des Abschnitts.
+* @nicht-modelliert p11/abs3: zuständige Behörde.
+* @nicht-modelliert p14/abs3: Berechnung der Dauer befristeter Mietverträge.
+* @nicht-modelliert p28/abs2: Frist für die Aufnahme der Nutzung.
+* @nicht-modelliert p28/abs3: Bestätigung der Anzeige.
+* @nicht-modelliert p28/abs4: Verweis auf § 27 Abs 4.
+* @nicht-modelliert p38/abs2: Zweitwohnsitzregeln beim Erwerb von Todes wegen.
+* @nicht-modelliert p38/abs4: Bedingungen der Zustimmung.
+* @nicht-modelliert p38/abs5: Schenkungen auf den Todesfall.
+* @nicht-modelliert p38/abs6: Zuständige Behörden.
 * Welche Grundstücke Baugrundstücke sind (§ 12), die Voraussetzungen der Erklärungen (§§ 16 bis 19, 25, 26), die Kreise und Vermutungen der Ausnahmen im Einzelnen (hier eine Wertung).
 * Rechtsprechung: nicht abgefragt.
 -/

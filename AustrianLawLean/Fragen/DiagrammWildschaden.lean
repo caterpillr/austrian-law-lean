@@ -57,13 +57,16 @@ inductive Ursache where
 structure Lage where
   ursache : Ursache := .wild
   /-- Eigene Vereinbarung mit der Jagd über Schäden. -/
-  vertrag : Wertung := .nein
+  vertrag : Wertung := .offen
   /-- Ganzjährig geschontes Wild. -/
-  geschont : Wertung := .nein
+  geschont : Wertung := .offen
   /-- Grund, auf dem die Jagd ruht. -/
-  ruht : Wertung := .nein
+  ruht : Wertung := .offen
   /-- Besonders geschützte Kultur ohne übliche Schutzvorkehrung. -/
-  ohneSchutz : Wertung := .nein
+  ohneSchutz : Wertung := .offen
+
+/-- Jede Frage mit ‚nein‘ beantwortet. -/
+def leer : Lage := { vertrag := .nein, geschont := .nein, ruht := .nein, ohneSchutz := .nein }
 
 inductive Blatt where
   | weiter
@@ -153,8 +156,8 @@ theorem wild_fristen :
   decide +kernel
 
 theorem wild_jedes_blatt :
-    [({ vertrag := .ja } : Lage), { ursache := .tier }, { geschont := .ja }, { ruht := .ja }, { ohneSchutz := .ja }, {},
-      { ursache := .jagd }, { geschont := .offen }].map gesamt =
+    [({ leer with vertrag := .ja } : Lage), { leer with ursache := .tier }, { leer with geschont := .ja }, { leer with ruht := .ja }, { leer with ohneSchutz := .ja }, leer,
+      { leer with ursache := .jagd }, { leer with geschont := .offen }].map gesamt =
     [.vertrag, .tier, .meistNicht, .meistNicht, .meistNicht, .zahlt, .jagdschaden, .melden] := by
   decide +kernel
 

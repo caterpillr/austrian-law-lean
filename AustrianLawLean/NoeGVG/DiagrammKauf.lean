@@ -6,7 +6,7 @@ import AustrianLawLean.NoeGVG.Verfahren
 /-!
 # Entscheidungsbaum ‚Grundstück in Niederösterreich: Brauche ich eine Genehmigung?‘
 
-Fassung: RIS, NÖ Grundverkehrsgesetz 2007, Gesetzesnummer `20001061`, Fassung vom 30. Dezember 2026 (CC BY 4.0): § 2, § 4 (`LNO40005249`), § 5, § 10, § 17, § 18, § 25, § 38.
+Fassung: RIS, NÖ Grundverkehrsgesetz 2007, Gesetzesnummer `20001061`, Fassung vom 30. Dezember 2026 (CC BY 4.0): § 2, § 4 (`LNO40041028`), § 5 (`LNO40041029`), § 10 (`LNO40088270`), § 17 (`LNO40012347`), § 18 (`LNO40041042`), § 25, § 38.
 Der Text ist am 1. Jänner 2027 derselbe.
 
 Zwei Bilder: (1) Was erwerben Sie und wer sind Sie? (2) Land- und Forstwirtschaft.
@@ -124,7 +124,7 @@ def geschaeft (art : Art) (lf familie sonst : Bool) : Rechtsgeschaeft :=
 
 /-- **Satz:** Das zweite Bild sagt ‚Genehmigung‘ genau dann, wenn das Modell die Genehmigungspflicht feststellt. -/
 theorem noe_land_wie_modell (lf familie sonst : Bool) :
-    let l : Lage := { lf := .ofBool lf, nahe := .ofBool familie, sonst := .ofBool sonst }
+    let l : Lage := { leer with lf := .ofBool lf, nahe := .ofBool familie, sonst := .ofBool sonst }
     (grund l = .lfGenehmigung ↔ Genehmigung.genehmigungspflichtFestgestellt (geschaeft .eigentum lf familie sonst) = true) ∧
     (grund l = .lfGenehmigung ↔ Genehmigung.genehmigungspflichtFestgestellt (geschaeft .nutzung lf familie sonst) = true) := by
   cases lf <;> cases familie <;> cases sonst <;> decide
@@ -140,7 +140,7 @@ theorem noe_grenzen :
 
 /-- **Satz:** Die Ausländer-Weichen folgen `genehmigungNoetig` (Eigentum, keine Gleichstellung). -/
 theorem noe_ausl_wie_modell (nahe gem : Bool) :
-    let l : Lage := { ausl := .ja, nahe := .ofBool nahe, gemeinsam := .ofBool gem }
+    let l : Lage := { leer with ausl := .ja, nahe := .ofBool nahe, gemeinsam := .ofBool gem }
     (gesamt l = .auslGenehmigung ↔
       Auslaender.genehmigungNoetig ⟨2026, 12, 30⟩ (.mensch false) ⟨.nein, .nein, false, false⟩ .eigentum .nein
         ⟨gem, none, nahe, none, ⟨2026, 12, 30⟩, false, false, false⟩ = some .ja) := by
@@ -153,7 +153,7 @@ theorem noe_erben (l : Lage) (h : l.was = .erben) : gesamt l = .erben ∧ (gesam
   exact ⟨g, by rw [g]; rfl⟩
 
 /-- **Satz:** Österreicher mit anderem als Land- und Forstgrund brauchen nichts. -/
-theorem noe_bauland : gesamt {} = .ohne ∧ gesamt { bau := .ja } = .ohne ∧ (gesamt { bau := .ja }).folge = .keine := by
+theorem noe_bauland : gesamt leer = .ohne ∧ gesamt { leer with bau := .ja } = .ohne ∧ (gesamt { leer with bau := .ja }).folge = .keine := by
   decide +kernel
 
 /-- **Satz:** Die Frist: drei Monate ab Vertrag. -/
@@ -164,7 +164,7 @@ theorem noe_frist :
 
 /-- **Satz:** Jedes Ergebnis ist erreichbar. -/
 theorem noe_jedes_blatt :
-    [({ was := .erben } : Lage), { was := .miete }, { ausl := .ja }, { lf := .ja, nahe := .ja }, { lf := .ja }, {}, { was := .unklar }].map gesamt =
+    [({ leer with was := .erben } : Lage), { leer with was := .miete }, { leer with ausl := .ja }, { leer with lf := .ja, nahe := .ja }, { leer with lf := .ja }, leer, { leer with was := .unklar }].map gesamt =
     [.erben, .mieteFrei, .auslGenehmigung, .lfFrei, .lfGenehmigung, .ohne, .offen] := by
   decide +kernel
 

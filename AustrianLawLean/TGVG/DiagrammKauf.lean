@@ -4,7 +4,7 @@ import AustrianLawLean.TGVG.Pflichten
 /-!
 # Entscheidungsbaum ‚Grundstück in Tirol: Brauche ich eine Genehmigung?‘
 
-Fassung: RIS, Tiroler Grundverkehrsgesetz 1996, Gesetzesnummer `20000005`, Fassung vom 30. Dezember 2026 (CC BY 4.0): § 1, § 4, § 5, § 9, § 10, § 12, § 14a, § 15, § 16, § 23, § 31, § 36.
+Fassung: RIS, Tiroler Grundverkehrsgesetz 1996, Gesetzesnummer `20000005`, Fassung vom 30. Dezember 2026 (CC BY 4.0): § 1, § 4 (`LTI40050725`), § 5 (`LTI40050726`), § 9 (`LTI40046998`), § 10 (`LTI40038838`), § 12 (`LTI40050731`), § 14a (`LTI40050733`), § 15, § 16, § 23, § 31, § 36.
 Der Text ist am 1. Jänner 2027 derselbe.
 
 Drei Bilder: (1) Was erwerben Sie und wer sind Sie? (2) Land- und Forstgrund. (3) Bauland.
@@ -165,22 +165,22 @@ open Pflichten
 
 /-- **Satz:** Die Land- und Forst-Weiche folgt `pflicht4Regel`; die Ausnahme ‚alle Felder ungeteilt an einen Angehörigen‘ steht hier für die gesammelten Ausnahmen. -/
 theorem tir_land_wie_modell (lf ausn : Bool) :
-    (grund { lf := .ofBool lf, sonst := .ofBool ausn } = .lfGenehmigung ↔
+    (grund { leer with lf := .ofBool lf, sonst := .ofBool ausn } = .lfGenehmigung ↔
       pflicht4Regel (if lf then .landwirtschaftlich else .unbebautesBaugrundstueck) .eigentum
         (if ausn then .angehoerige .verwandtGeradeLinie true else .keine) = .ja) := by
   cases lf <;> cases ausn <;> decide
 
 /-- **Satz:** Die Bauland-Weichen folgen `erklaerung9Regel` und `erklaerung14aRegel`. -/
 theorem tir_bau_wie_modell (ausn : Bool) :
-    (grund { bau := .ja, unbebaut := .ja, erkl := .ofBool ausn } = .erklaerung ↔
+    (grund { leer with bau := .ja, unbebaut := .ja, erkl := .ofBool ausn } = .erklaerung ↔
       erklaerung9Regel .unbebautesBaugrundstueck .eigentum (if ausn then .scheidung true true else .keine) = .ja) ∧
-    (grund { bau := .ja, ort := .ja, freizeit := .ofBool ausn } = .vorbehaltErklaerung ↔
+    (grund { leer with bau := .ja, ort := .ja, freizeit := .ofBool ausn } = .vorbehaltErklaerung ↔
       erklaerung14aRegel true ausn .bebautesBaugrundstueck .eigentum .keine .keine .nein .keine = .ja) := by
   cases ausn <;> decide
 
 /-- **Satz:** Die Ausländer-Weiche folgt `pflicht12Regel`; eine Scheidungsaufteilung befreit nur beim Baugrund. -/
 theorem tir_ausl_wie_modell (sch : Bool) :
-    (gesamt { ausl := .ja, nahe := .ofBool sch } = .auslGenehmigung ↔
+    (gesamt { leer with ausl := .ja, nahe := .ofBool sch } = .auslGenehmigung ↔
       pflicht12Regel .ja .unbebautesBaugrundstueck .eigentum (if sch then .scheidung true true else .keine) = .ja) ∧
     pflicht12Regel .ja .landwirtschaftlich .eigentum (.scheidung true true) ≠ .nein := by
   cases sch <;> decide
@@ -193,9 +193,9 @@ theorem tir_erben (l : Lage) (h : l.was = .erben) (n : l.nahe = .nein) : gesamt 
   exact ⟨g, by rw [g]; rfl⟩
 
 theorem tir_jedes_blatt :
-    [({ was := .erben, nahe := .ja } : Lage), { was := .erben }, { was := .miete }, { ausl := .ja, nahe := .ja }, { ausl := .ja },
-      { lf := .ja, sonst := .ja }, { lf := .ja }, {}, { bau := .ja, unbebaut := .ja, erkl := .ja }, { bau := .ja, unbebaut := .ja },
-      { bau := .ja }, { bau := .ja, ort := .ja }, { was := .unklar }].map gesamt =
+    [({ leer with was := .erben, nahe := .ja } : Lage), { leer with was := .erben }, { leer with was := .miete }, { leer with ausl := .ja, nahe := .ja }, { leer with ausl := .ja },
+      { leer with lf := .ja, sonst := .ja }, { leer with lf := .ja }, leer, { leer with bau := .ja, unbebaut := .ja, erkl := .ja }, { leer with bau := .ja, unbebaut := .ja },
+      { leer with bau := .ja }, { leer with bau := .ja, ort := .ja }, { leer with was := .unklar }].map gesamt =
     [.erbenFrei, .erbenAndere, .mieteFrei, .auslFrei, .auslGenehmigung, .lfFrei, .lfGenehmigung, .ohne, .bauFrei, .erklaerung, .vorbehaltFrei, .vorbehaltErklaerung, .offen] := by
   decide +kernel
 
