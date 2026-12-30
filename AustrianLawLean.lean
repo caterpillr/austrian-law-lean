@@ -444,6 +444,7 @@ import AustrianLawLean.Alltagsfristen.EO
 import AustrianLawLean.Alltagsfristen.FAGG
 import AustrianLawLean.Alltagsfristen.GBRG
 import AustrianLawLean.Alltagsfristen.GebAG
+import AustrianLawLean.Alltagsfristen.GenVG
 import AustrianLawLean.Alltagsfristen.GutsAngG
 import AustrianLawLean.Alltagsfristen.HDG
 import AustrianLawLean.Alltagsfristen.HEG
@@ -451,6 +452,7 @@ import AustrianLawLean.Alltagsfristen.HeimAufG
 import AustrianLawLean.Alltagsfristen.IO
 import AustrianLawLean.Alltagsfristen.KBGG
 import AustrianLawLean.Alltagsfristen.KKBBG
+import AustrianLawLean.Alltagsfristen.KrntHSchG
 import AustrianLawLean.Alltagsfristen.KrntLPMG
 import AustrianLawLean.Alltagsfristen.KSchG
 import AustrianLawLean.Alltagsfristen.KtnFLG
@@ -462,11 +464,13 @@ import AustrianLawLean.Alltagsfristen.NoeMSchLG
 import AustrianLawLean.Alltagsfristen.NOePPAG
 import AustrianLawLean.Alltagsfristen.NOeWVTriesting
 import AustrianLawLean.Alltagsfristen.OoeAbgG
+import AustrianLawLean.Alltagsfristen.OoeHSchG
 import AustrianLawLean.Alltagsfristen.OoeVaeKG
 import AustrianLawLean.Alltagsfristen.RPflG
 import AustrianLawLean.Alltagsfristen.SbgHebV
 import AustrianLawLean.Alltagsfristen.SchFG
 import AustrianLawLean.Alltagsfristen.StHebAG
+import AustrianLawLean.Alltagsfristen.StHSchG
 import AustrianLawLean.Alltagsfristen.StmkKSG
 import AustrianLawLean.Alltagsfristen.StmkStrG
 import AustrianLawLean.Alltagsfristen.StmkVolksrechteG
@@ -484,6 +488,7 @@ import AustrianLawLean.Alltagsfristen.VbgLDBG
 import AustrianLawLean.Alltagsfristen.VfGG
 import AustrianLawLean.Alltagsfristen.VlbgPflSchG
 import AustrianLawLean.Alltagsfristen.VwGG
+import AustrianLawLean.Alltagsfristen.WHLKG
 import AustrianLawLean.Alltagsfristen.WrKHG
 import AustrianLawLean.Alltagsfristen.ZPO
 import AustrianLawLean.Alltagsfristen.ZPOASRUN
@@ -744,7 +749,11 @@ import AustrianLawLean.ASVG.DiagrammInvaliditaet
 import AustrianLawLean.ASVG.DiagrammJobEnde
 import AustrianLawLean.ASVG.DiagrammKrankengeld
 import AustrianLawLean.ASVG.DiagrammMitversicherung
+import AustrianLawLean.ASVG.DiagrammPflegeSv
+import AustrianLawLean.ASVG.DiagrammRehaKur
+import AustrianLawLean.ASVG.DiagrammRueckforderung
 import AustrianLawLean.ASVG.DiagrammWahlarzt
+import AustrianLawLean.ASVG.DiagrammWiedereingliederung
 import AustrianLawLean.ASVG.DiagrammWitwenpension
 import AustrianLawLean.ASVG.DiagrammWochengeld
 import AustrianLawLean.ASVG.Dienstgeber35
@@ -763,6 +772,7 @@ import AustrianLawLean.ASVG.Erstattungsfaehigkeit30b
 import AustrianLawLean.ASVG.Erstattungskodex351c
 import AustrianLawLean.ASVG.Faelligkeit58
 import AustrianLawLean.ASVG.Formalversicherung21
+import AustrianLawLean.ASVG.FortgeltungAltrecht551
 import AustrianLawLean.ASVG.FreiwilligeVersicherung16
 import AustrianLawLean.ASVG.Gesamtrente210
 import AustrianLawLean.ASVG.Gesamtvertrag341
@@ -793,6 +803,7 @@ import AustrianLawLean.ASVG.MehrfachGeringfuegig471g
 import AustrianLawLean.ASVG.Meldungen
 import AustrianLawLean.ASVG.Mitwirkung457
 import AustrianLawLean.ASVG.Mutterschaft157
+import AustrianLawLean.ASVG.NachantraegeAltfaelle547
 import AustrianLawLean.ASVG.Nettoeinkommen292
 import AustrianLawLean.ASVG.NeutraleZeiten234
 import AustrianLawLean.ASVG.NsVerfolgte500
@@ -812,6 +823,7 @@ import AustrianLawLean.ASVG.RezeptgebuehrAufwertung
 import AustrianLawLean.ASVG.Richtsatz293
 import AustrianLawLean.ASVG.Rueckforderung69
 import AustrianLawLean.ASVG.Ruhen89
+import AustrianLawLean.ASVG.Sachverhalt539a
 import AustrianLawLean.ASVG.Schiedskommissionen344
 import AustrianLawLean.ASVG.Schutzfrist122
 import AustrianLawLean.ASVG.Selbstversicherung77
@@ -863,6 +875,7 @@ import AustrianLawLean.AUeG.Pflichten
 import AustrianLawLean.AUeG.Vereinbarung
 import AustrianLawLean.Aufbewahrung.DiagrammDarfDasWeg
 import AustrianLawLean.Aufbewahrung.FMG1999
+import AustrianLawLean.Aufbewahrung.StHSchG
 import AustrianLawLean.Aufbewahrung.Uebersicht
 import AustrianLawLean.AUG.Verfahren
 import AustrianLawLean.AuslBG.Punkte
@@ -1248,6 +1261,8 @@ import AustrianLawLean.BgldStrG.Baulast
 import AustrianLawLean.BgldStrG.Benuetzung
 import AustrianLawLean.BgldStrG.Enteignung
 import AustrianLawLean.BgldStrG.Gueterweg
+import AustrianLawLean.BgldStrG.Umgebungslaerm
+import AustrianLawLean.BgldStrG.Verlauf
 import AustrianLawLean.BgldUHG.Anwendung
 import AustrianLawLean.BgldVergRSG.Gebuehren
 import AustrianLawLean.BgldVergRSG.Nachpruefung
@@ -2542,6 +2557,7 @@ import AustrianLawLean.Fragen.Genossenschaften
 import AustrianLawLean.Fragen.GenossenschaftenSpaltungInsolvenz
 import AustrianLawLean.Fragen.Genossenschaftswohnung
 import AustrianLawLean.Fragen.Genussmittelsteuern
+import AustrianLawLean.Fragen.GenVerschG
 import AustrianLawLean.Fragen.Gerichte
 import AustrianLawLean.Fragen.Gerichtsstand
 import AustrianLawLean.Fragen.GerichtsstandBesonders
@@ -2599,6 +2615,7 @@ import AustrianLawLean.Fragen.Heimopfer
 import AustrianLawLean.Fragen.HeimopferVerfahren
 import AustrianLawLean.Fragen.Heizkosten
 import AustrianLawLean.Fragen.Hinterbliebenenrenten
+import AustrianLawLean.Fragen.HinweisgeberLaender
 import AustrianLawLean.Fragen.HoefeErbe
 import AustrianLawLean.Fragen.HoefeNotwege
 import AustrianLawLean.Fragen.Hunde
@@ -2971,6 +2988,7 @@ import AustrianLawLean.Fragen.SozialhilfeOberoesterreich
 import AustrianLawLean.Fragen.SozialhilfeSalzburg
 import AustrianLawLean.Fragen.SozialunterstuetzungLaender
 import AustrianLawLean.Fragen.Sozialversicherung
+import AustrianLawLean.Fragen.SozialversicherungSchein
 import AustrianLawLean.Fragen.Spaltung
 import AustrianLawLean.Fragen.SpitalAerzteUndSchutz
 import AustrianLawLean.Fragen.SpitalAkteUndBeschwerde
@@ -3001,6 +3019,7 @@ import AustrianLawLean.Fragen.StrassengesetzeAnrainer
 import AustrianLawLean.Fragen.StrassengesetzeRest
 import AustrianLawLean.Fragen.StrassenKosten
 import AustrianLawLean.Fragen.StrassenKtnVbg
+import AustrianLawLean.Fragen.StrassenlaermBgld
 import AustrianLawLean.Fragen.StrassenLaermMaut
 import AustrianLawLean.Fragen.StrassenMautVbg
 import AustrianLawLean.Fragen.StrassenPflichten
@@ -3147,6 +3166,7 @@ import AustrianLawLean.Fragen.WettenSorgfalt
 import AustrianLawLean.Fragen.WienerKindergarten
 import AustrianLawLean.Fragen.WienFischereirecht
 import AustrianLawLean.Fragen.WienFischfang
+import AustrianLawLean.Fragen.WienHeizung
 import AustrianLawLean.Fragen.WienKindergartenBetrieb
 import AustrianLawLean.Fragen.WildschadenSbgKtnWien
 import AustrianLawLean.Fragen.WildschadenWest
@@ -3370,6 +3390,8 @@ import AustrianLawLean.GenG.VereinWirdGenossenschaft
 import AustrianLawLean.GenG.Vorstand
 import AustrianLawLean.GenInsG.Beitraege
 import AustrianLawLean.GenSpaltG.Spaltung
+import AustrianLawLean.GenVerschG.Austritt
+import AustrianLawLean.GenVerschG.Beschluss
 import AustrianLawLean.Gerichte.Diagramm
 import AustrianLawLean.Gerichte.Uebersicht
 import AustrianLawLean.GesAusG.Abfindung
@@ -4256,6 +4278,7 @@ import AustrianLawLean.KraftlG.Aufgebot
 import AustrianLawLean.Krankenanstalten.Anstaltsart
 import AustrianLawLean.Krankenanstalten.Kostenbeitrag
 import AustrianLawLean.Krankenanstalten.Vergleich
+import AustrianLawLean.KrntHSchG.Hinweisgeber
 import AustrianLawLean.KrntIPPC.Strafen
 import AustrianLawLean.KrntLPMG.Ausbildung
 import AustrianLawLean.KrntLPMG.Strafen
@@ -4988,6 +5011,7 @@ import AustrianLawLean.OoeGVG.Verfahren
 import AustrianLawLean.OoeGVG.Zwangsversteigerung
 import AustrianLawLean.OoeHHG.Hundehaltung
 import AustrianLawLean.OoeHKG.Heilvorkommen
+import AustrianLawLean.OoeHSchG.Hinweisgeber
 import AustrianLawLean.OoeJagdG.Abschuss
 import AustrianLawLean.OoeJagdG.Grund
 import AustrianLawLean.OoeJagdG.Jagdkarte
@@ -5827,6 +5851,7 @@ import AustrianLawLean.StmkGVG.Genehmigung
 import AustrianLawLean.StmkGWO.Wahlrecht
 import AustrianLawLean.StmkGWO.Wahlvorschlag
 import AustrianLawLean.StmkHebAG.Pruefintervalle
+import AustrianLawLean.StmkHSchG.Hinweisgeber
 import AustrianLawLean.StmkJagdG.Abschuss
 import AustrianLawLean.StmkJagdG.Grund
 import AustrianLawLean.StmkJagdG.Jagdgebiet
@@ -6914,6 +6939,8 @@ import AustrianLawLean.VbgVAG.Verfahren
 import AustrianLawLean.VbgVergNG.Gebuehren
 import AustrianLawLean.VbgVergNG.Nachpruefung
 import AustrianLawLean.VbgVolksabstG.Abstimmung
+import AustrianLawLean.VbgVolksabstG.Befragung
+import AustrianLawLean.VbgVolksabstG.Gemeinde
 import AustrianLawLean.VbgWBFG.Antragsberechtigung
 import AustrianLawLean.VbgWBFG.Foerderungswerber
 import AustrianLawLean.VbgWBFG.Rueckforderung
@@ -7258,6 +7285,10 @@ import AustrianLawLean.WGG.Wohnungsvergabe
 import AustrianLawLean.WGG.ZustimmungSitzverlegung
 import AustrianLawLean.WGG.ZuverlaessigkeitBezuege
 import AustrianLawLean.WHKZG.Zuschuss
+import AustrianLawLean.WHLKG.Heizanlagen
+import AustrianLawLean.WHLKG.Inspektion
+import AustrianLawLean.WHLKG.Maengel
+import AustrianLawLean.WHLKG.Strafen
 import AustrianLawLean.WHLKG.Ueberpruefung
 import AustrianLawLean.WiEReG.Eigentuemer
 import AustrianLawLean.WKG.Grundumlage
