@@ -5,6 +5,7 @@ import AustrianLawLean.VOG.Ausschluss
 import AustrianLawLean.VOG.Antrag
 import AustrianLawLean.StPO.OpferSchutzInformation
 import AustrianLawLean.StPO.Rechte
+import AustrianLawLean.StPO.Mandatsverfahren
 import AustrianLawLean.StPO.VorschussBundOpfer
 import AustrianLawLean.SPG.Betretungsverbot
 import AustrianLawLean.EO.Gewaltschutz
@@ -15,7 +16,7 @@ import AustrianLawLean.EO.Gewaltschutz
 Fassung: RIS, geltende Fassung am 30. Dezember 2026, verglichen mit dem 1. Jänner 2027 (die verwendeten Paragraphen gleich),
 CC BY 4.0. StPO §§ 66 (`NOR40267162`), 66a (`NOR40250148`), 66b (`NOR40267163`), 67 (`NOR40229378`), 68 (`NOR40217875`),
 172 (`NOR40181047`), 87 (`NOR40050546`), 88 (`NOR40124599`), 194 (`NOR40164027`), 195 (`NOR40267189`), 196
-(`NOR40181051`), 373a (`NOR40093435`); VOG §§ 1 (`NOR40218026`), 2, 6a (`NOR40149735`), 7 (`NOR40149736`), 16, 8
+(`NOR40181051`), 373a (`NOR40093435`), 491 (`NOR40164043`); VOG §§ 1 (`NOR40218026`), 2, 6a (`NOR40149735`), 7 (`NOR40149736`), 16, 8
 (`NOR40218027`), 9 (`NOR40278484`), 10 (`NOR40218028`); SPG § 38a (`NOR40235793`); EO §§ 382b (`NOR40233896`), 382c
 (`NOR40233899`), 382d (`NOR40233901`), 382e (`NOR40233916`), 387 (`NOR40233907`); ABGB § 211 (`NOR40233200`).
 
@@ -26,7 +27,7 @@ Verbrechensopfergesetz.
 
 * **Gefahr zuerst (`notruf_zuerst`):** Wer die Gefahr nicht verneint, landet beim Notruf.
 * **Vergleiche mit den Modellen:** `kreis_wie_modell`, `ausschluss_wie_modell`, `begleitung_wie_modell`, `beweisverfahren_wie_modell`,
-  `kurator_wie_modell`, `pauschale_wie_modell`, `zahlen_wie_modell`.
+  `kurator_wie_modell`, `einspruch_wie_modell`, `pauschale_wie_modell`, `zahlen_wie_modell`.
 
 ## Lesarten und Vorbehalte
 
@@ -45,8 +46,8 @@ Verbrechensopfergesetz.
 Anzeige, Verfahren bei Privatanklage, Schadenersatz im Zivilverfahren, die Pauschale vor dem 1. April 2013 (§ 16 Abs 10 und
 13 VOG), Bestattungskosten und Krisenintervention für Taten vor dem 1. April 2013, Leistungen nach §§ 3 bis 5 VOG (Verdienstentgang,
 Heilfürsorge, mit einkommensabhängigen Grenzen), Hilfe für Hinterbliebene nach § 8 Abs 2 VOG, Verfahren beim
-Sozialministeriumservice, Ansprüche nach dem Amtshaftungsgesetz. Bild 7 (Akte) und die Frage nach der Zeugenschaft haben kein
-Modell.
+Sozialministeriumservice, Ansprüche nach dem Amtshaftungsgesetz. Die Fragen zur Einstellung (Bild 7) und zur
+Zeugenschaft haben kein Modell.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -87,6 +88,7 @@ structure Lage where
   vog : Wertung := .offen
   wegenStrafe : Wertung := .offen
   besonders : Wertung := .offen
+  strafverfuegung : Wertung := .offen
   einstellung : Wertung := .offen
   staatsanwalt : Wertung := .offen
   konflikt : Wertung := .offen
@@ -133,6 +135,7 @@ inductive Blatt where
   | freiAmts
   | freiAntrag
   | akte
+  | einspruch
   | fortAntrag
   | fortGericht
   | fortUnklar
@@ -178,6 +181,7 @@ def linkSpg (n : Lean.Name) : String := docs `AustrianLawLean.SPG.Betretungsverb
 def linkEo (n : Lean.Name) : String := docs `AustrianLawLean.EO.Gewaltschutz (`AustrianLawLean.EO.Gewaltschutz ++ n)
 def linkOs (n : Lean.Name) : String := docs `AustrianLawLean.StPO.OpferSchutzInformation (`AustrianLawLean.StPO.OpferSchutzInformation ++ n)
 def linkR (n : Lean.Name) : String := docs `AustrianLawLean.StPO.Rechte (`AustrianLawLean.StPO.Rechte ++ n)
+def linkM (n : Lean.Name) : String := docs `AustrianLawLean.StPO.Mandatsverfahren (`AustrianLawLean.StPO.Mandatsverfahren ++ n)
 def linkVs (n : Lean.Name) : String := docs `AustrianLawLean.StPO.VorschussBundOpfer (`AustrianLawLean.StPO.VorschussBundOpfer ++ n)
 def linkVa (n : Lean.Name) : String := docs `AustrianLawLean.VOG.Anspruch (`AustrianLawLean.VOG.Anspruch ++ n)
 def linkVs8 (n : Lean.Name) : String := docs `AustrianLawLean.VOG.Ausschluss (`AustrianLawLean.VOG.Ausschluss ++ n)
@@ -193,6 +197,7 @@ def p68 : String := "NOR40217875"
 def p172 : String := "NOR40181047"
 def p87 : String := "NOR40050546"
 def p195 : String := "NOR40267189"
+def p491 : String := "NOR40164043"
 def p373a : String := "NOR40093435"
 def v1 : String := "NOR40218026"
 def v7 : String := "NOR40149736"
@@ -252,10 +257,12 @@ def haftBaum : Baum Lage Blatt :=
  (.blatt .freiAntrag)
 
 def akteBaum : Baum Lage Blatt :=
-  Baum.fragen3 "einstellung" "Wurde das Verfahren\neingestellt und wollen\nSie, dass es weitergeht?" Lage.einstellung p195 (linkR `hatRecht)
+  neinSonst "strafverf" "Haben Sie eine Strafverfügung\n(Strafe ohne Verhandlung)\nbekommen und sind damit\nnicht einverstanden?" Lage.strafverfuegung p491 (linkM `einspruchKommtZu)
+ (Baum.fragen3 "einstellung" "Wurde das Verfahren\neingestellt und wollen\nSie, dass es weitergeht?" Lage.einstellung p195 (linkR `hatRecht)
  (Baum.fragen3 "sta" "Hat die Staatsanwaltschaft\neingestellt (nicht das\nGericht, keine Diversion)?" Lage.staatsanwalt p195 (linkR `hatRecht)
  (.blatt .fortAntrag) (.blatt .fortGericht) (.blatt .fortUnklar))
- (.blatt .akte) (.blatt .fortUnklar)
+ (.blatt .akte) (.blatt .fortUnklar))
+ (.blatt .einspruch)
 
 def kinderBaum : Baum Lage Blatt :=
   Baum.fragen3 "vertreter" "Ist die Person, die das\nKind vertritt, selbst\nverdächtig, in einem\nInteressenkonflikt oder\nnicht verfügbar?" Lage.konflikt p66a (linkOs `kuratorAnzuregen)
@@ -325,6 +332,7 @@ def Blatt.kasten : Blatt → Kasten
   | .freiAmts => ⟨"k-frei-amts", "Sie werden von selbst\nverständigt, wenn der\nBeschuldigte aus der\nUntersuchungshaft\nfreikommt. Verlangen Sie\ndazu die Verständigung über\nFlucht und Entlassung aus\nder Strafhaft.", .ende, p172, linkOs `besondersSchutzbeduerftig⟩
   | .freiAntrag => ⟨"k-frei-antrag", "Beantragen Sie die\nVerständigung über die\nFreilassung, Flucht und\nEntlassung. Sonst erfahren\nSie davon vielleicht\nnichts.", .ende, p172, linkOs `besondersSchutzbeduerftig⟩
   | .akte => ⟨"k-akte", "Sie dürfen Akteneinsicht\nnehmen, soweit Ihre\nInteressen betroffen sind,\nauch ohne\nPrivatbeteiligung.", .ende, p68, linkOs `beurteilungDerSchutzbeduerftigkeit⟩
+  | .einspruch => ⟨"k-einspruch", "Sie können binnen 4 Wochen ab\nZustellung schriftlich\nEinspruch erheben, beim\nGericht, das die Strafverfügung\nerlassen hat. Dann gibt es eine\nVerhandlung. Ohne Einspruch\nwirkt sie wie ein Urteil.\nSofort beraten lassen.", .ende, p491, linkM `einspruchErhoben⟩
   | .fortAntrag => ⟨"k-fort", "Fortführung verlangen bei\nder Staatsanwaltschaft:\nbinnen 14 Tagen ab der\nVerständigung; wer binnen\n14 Tagen eine Begründung\nverlangt hat, 14 Tage ab\nderen Zustellung. Nur wenn\nSie nicht verständigt\nwurden: 3 Monate ab\nEinstellung. Gründe genau\nnennen. Abgewiesen: 90 Euro\n(Minderjährige nichts).", .ende, p195, linkR `hatRecht⟩
   | .kurator => ⟨"k-kurator", "Regen Sie beim\nPflegschaftsgericht einen\nKurator an und verständigen\nSie die Kinder- und\nJugendhilfe.", .ende, p66a, linkOs `kuratorAnzuregen⟩
   | .vertretung => ⟨"k-vertr", "Die gesetzliche Vertretung\nstellt die Anträge. Stellt\nsie eine nötige\neinstweilige Verfügung\nnicht unverzüglich, kann\ndie Kinder- und Jugendhilfe\nsie beantragen.", .ende, a211, linkOs `kuratorAnzuregen⟩
@@ -371,7 +379,7 @@ def vorschussDiagramm : Diagramm :=
 def haftDiagramm : Diagramm :=
   zeichnen "Freilassung\nBild 6 von 12" Blatt.kasten haftBaum
 def akteDiagramm : Diagramm :=
-  zeichnen "Akte und Einstellung\nBild 7 von 12" Blatt.kasten akteBaum
+  zeichnen "Strafverfügung, Einstellung, Akte\nBild 7 von 12" Blatt.kasten akteBaum
 def kinderDiagramm : Diagramm :=
   zeichnen "Kinder im Verfahren\nBild 8 von 12" Blatt.kasten kinderBaum
 def tatDiagramm : Diagramm :=
@@ -463,6 +471,12 @@ theorem kurator_wie_modell (verdaechtig widerstreit keiner : Bool) :
       auswerten { konflikt := .ofBool (verdaechtig || widerstreit || keiner) } kinderBaum = .kurator := by
   cases verdaechtig <;> cases widerstreit <;> cases keiner <;> decide
 
+/-- **Satz (§ 491 Abs 6 StPO):** Dem Opfer kommt im Modell der Einspruch gegen die Strafverfügung zu, und Bild 7 nennt ihn jedem, der die erste Frage nicht verneint. -/
+theorem einspruch_wie_modell (l : Lage) (h : l.strafverfuegung ≠ .nein) :
+    StPO.Mandatsverfahren.einspruchKommtZu .opfer = true ∧ auswerten l akteBaum = .einspruch := by
+  refine ⟨rfl, ?_⟩
+  simp [akteBaum, neinSonst, auswerten, h]
+
 /-- Antworten von Bild 12 für Taten ab dem 1. April 2013. -/
 def lagePauschale (schwer laenger dauer : Bool) (pflege : Nat) : Lage :=
   { tatAb2013 := .ja, dauerfolgen := .ofBool dauer, pflege5 := .ofBool (decide (5 ≤ pflege)), schwer := .ofBool schwer, laenger3 := .ofBool laenger }
@@ -496,7 +510,7 @@ theorem zahlen_wie_modell :
 /-! ## Erreichbarkeit und Zeichnung -/
 
 /-- **Satz:** Jedes Ergebnis steht in einem Bild. -/
-theorem jedes_blatt : (baeume.flatMap Baum.blaetter).eraseDups.length = 53 := by
+theorem jedes_blatt : (baeume.flatMap Baum.blaetter).eraseDups.length = 54 := by
   decide +kernel
 
 /-- **Satz:** Alle zwölf Bilder sind wohlgeformt, verlinkt, und kein ‚Offen‘-Kasten liegt nur hinter einem nicht gezeichneten Pfeil. -/
@@ -507,7 +521,7 @@ theorem bilder_in_ordnung :
 /-- **Satz:** Die Bilder beginnen bei ihren ersten Fragen. -/
 theorem bilder_anfang :
     diagramme.map (fun d => (d.knoten.filter (fun k => decide (k.art = .anfang))).map (·.id)) =
-      [["gefahr"], ["verbot"], ["u14"], ["ersatz"], ["zuerkannt"], ["besonders"], ["einstellung"], ["vertreter"], ["begraebnis"], ["beteiligt"], ["kind"], ["ab2013"]] := by
+      [["gefahr"], ["verbot"], ["u14"], ["ersatz"], ["zuerkannt"], ["besonders"], ["strafverf"], ["vertreter"], ["begraebnis"], ["beteiligt"], ["kind"], ["ab2013"]] := by
   decide +kernel
 
 end AustrianLawLean.StPO.DiagrammOpfer

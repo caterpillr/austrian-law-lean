@@ -89,8 +89,8 @@ dieser Bericht.
 ## Zweifel
 
 * § 65 Z 1 lit b StPO (Zeugen ohne Todesfall): offen gelassen (Punkt 10).
-* § 491 Abs 6 StPO gibt dem Opfer binnen vier Wochen den Einspruch gegen eine Strafverfügung. Kein Bild nennt ihn; das Review
-  hat ihn nicht verlangt. Sollte er in Bild 4 oder 7?
+* § 491 Abs 6 StPO (Einspruch des Opfers gegen eine Strafverfügung): Der Koordinator hat ihn in Bild 7 (Opfer) als erste Frage
+  ergänzt, mit dem Satz `einspruch_wie_modell` und einer Zeile auf der Seite.
 * § 16 Abs 13 VOG: Für Bestattungskosten gelten die heutigen § 7 Sätze 1 und 2 erst für Taten ab April 2013; der Kasten sagt
   nur „andere Regeln“.
 * Bild 7 (Selbstanzeige): „Offen, welches Delikt“ rechnet mit 10 Jahren; bei gerichtlicher Zuständigkeit und § 49a gelten

@@ -18,7 +18,7 @@ Nach einer Straftat können Sie Schutz, Rechte im Strafverfahren und Hilfe vom S
 
 <!-- SVG:opfer-haft|Entscheidungsbaum: Werde ich von der Freilassung verständigt? -->
 
-<!-- SVG:opfer-akte|Entscheidungsbaum: Akteneinsicht und eingestelltes Verfahren -->
+<!-- SVG:opfer-akte|Entscheidungsbaum: Strafverfügung, eingestelltes Verfahren und Akteneinsicht -->
 
 <!-- SVG:opfer-kinder|Entscheidungsbaum: Kinder im Verfahren -->
 
@@ -35,7 +35,7 @@ Nach einer Straftat können Sie Schutz, Rechte im Strafverfahren und Hilfe vom S
 ## Was Sie wissen sollten
 
 * **Holen Sie sich Begleitung.** Eine Opferschutzeinrichtung hilft bei Anträgen, Fristen und Terminen.
-* **Fristen sind kurz.** Nach einem Betretungsverbot: den Antrag auf eine einstweilige Verfügung in den ersten Tagen stellen. Fortführung eines eingestellten Verfahrens: 14 Tage ab Verständigung. Ersatzansprüche im Strafverfahren: bis zum Schluss des Beweisverfahrens. Verbrechensopfergesetz: in der Regel 3 Jahre.
+* **Fristen sind kurz.** Nach einem Betretungsverbot: den Antrag auf eine einstweilige Verfügung in den ersten Tagen stellen. Fortführung eines eingestellten Verfahrens: 14 Tage ab Verständigung. Einspruch gegen eine Strafverfügung: 4 Wochen ab Zustellung (§ 491 Abs. 6 StPO); auch das Opfer darf ihn erheben. Ersatzansprüche im Strafverfahren: bis zum Schluss des Beweisverfahrens. Verbrechensopfergesetz: in der Regel 3 Jahre.
 * **Sie dürfen Fragen ablehnen, die für Sie unzumutbar sind,** wenn Sie besonders schutzbedürftig sind. Das gilt jedenfalls bei sexuellen Straftaten, wenn ein Betretungsverbot möglich wäre und unter 18. Ist Ihre Aussage unbedingt nötig, kann man Sie trotzdem dazu verpflichten (§ 158 Abs. 2 StPO).
 * **Kinder:** Vertritt die verdächtige Person das Kind, regen Sie beim Pflegschaftsgericht einen Kurator an.
 * **Gericht für die einstweilige Verfügung:** Läuft schon ein Zivilverfahren, etwa die Scheidung, ist dieses Gericht zuständig, sonst das Bezirksgericht an Ihrem Wohnort.
@@ -57,6 +57,7 @@ Die Sätze stehen in [DiagrammOpfer](AustrianLawLean/StPO/DiagrammOpfer.lean). B
 * Bild 10: Für die Pauschale sagt es genau das, was das Modell sagt: ausgeschlossen, offen oder nicht.
 * Bild 12: Bei Taten ab dem 1. April 2013 und vorsätzlicher Körperverletzung nennt es den Betrag des Modells.
 * Bild 3 gibt „jedenfalls“ und „verlangen“ so aus wie das [Modell](AustrianLawLean/StPO/OpferSchutzInformation.lean), wenn man ihm dessen Gruppeneinordnung als Antwort gibt; Bild 8 ebenso für den Kurator. Ob die Antwort selbst richtig ist, prüft kein Satz.
+* Bild 7: Wer die Frage nach der Strafverfügung nicht verneint, liest vom Einspruch, der dem Opfer auch im [Modell](AustrianLawLean/StPO/Mandatsverfahren.lean) zusteht.
 * Die Zahlen (2 und 4 Wochen, 6 und 12 Monate, die Dreijahresfrist) stimmen mit den Modellen überein.
 
 Nicht bewiesen sind die Fragen ohne Modell (etwa zu Zeugenschaft, Einstellung, Tatzeit und Bestattungskosten) und dass die Texte in den Kästen das Gesetz richtig wiedergeben.
