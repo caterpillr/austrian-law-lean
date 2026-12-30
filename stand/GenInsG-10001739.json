@@ -1,0 +1,63 @@
+{
+  "gesetzesnummer": "10001739",
+  "indizes": [
+    "23/03 Sonstiges Insolvenzrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "GenInsG",
+      "gesetzesnummer": "10001739",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40263715",
+      "hash": "sha256:b4e403e13481e0fdc59c50cb22a662825ed6255503f3ec5ea7596a4090ab4c2b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/GenInsG/Beitraege.lean"
+      ],
+      "historisch": [
+        "NOR40120709"
+      ]
+    },
+    {
+      "kurz": "GenInsG",
+      "gesetzesnummer": "10001739",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40120710",
+      "hash": "sha256:828146513e8e32608325e0c3e72412ffc29661d3e525aa923c6580b302bc2862",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/GenInsG/Beitraege.lean"
+      ]
+    },
+    {
+      "kurz": "GenInsG",
+      "gesetzesnummer": "10001739",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40120712",
+      "hash": "sha256:40d2f468c9e775d82a26cfd195bc94095cba75335535d2e35a98a860f7869c77",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/GenInsG/Beitraege.lean"
+      ]
+    },
+    {
+      "kurz": "GenInsG",
+      "gesetzesnummer": "10001739",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40120714",
+      "hash": "sha256:b2dc29f5abbe64d323484fc67119c86465027a45de61d041c653f08fb72478c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/GenInsG/Beitraege.lean"
+      ]
+    }
+  ]
+}

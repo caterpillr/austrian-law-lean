@@ -394,6 +394,83 @@
       "dateien": [
         "AustrianLawLean/BgldStrG/Benuetzung.lean"
       ]
+    },
+    {
+      "kurz": "Bgld. StrG 2005",
+      "gesetzesnummer": "20000352",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LBG40020483",
+      "hash": "sha256:e16454011626a7d4b72a427a0ccfa269b5e03b189651b22d11b052832fcb1beb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "historisch": [
+        "LBG40005843"
+      ],
+      "dateien": [
+        "AustrianLawLean/BgldStrG/Verlauf.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. StrG 2005",
+      "gesetzesnummer": "20000352",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "37a",
+      "dokumentnummer": "LBG40007626",
+      "hash": "sha256:cbdb8f61d9c9ecd98b021478ca993ae684458660dda41afc6128ceb9bbc22552",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldStrG/Umgebungslaerm.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. StrG 2005",
+      "gesetzesnummer": "20000352",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "37b",
+      "dokumentnummer": "LBG40028079",
+      "hash": "sha256:8f67ae8e2b425284da97c2a69b884d3c645a44856ec1ade203366958aa5cf6ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "historisch": [
+        "LBG40007627",
+        "LBG40020484"
+      ],
+      "dateien": [
+        "AustrianLawLean/BgldStrG/Umgebungslaerm.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. StrG 2005",
+      "gesetzesnummer": "20000352",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "37c",
+      "dokumentnummer": "LBG40007628",
+      "hash": "sha256:59c0c10f05259aa5ff05f96c94c3eced5466432e470b8d748c3149959f1c66c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldStrG/Umgebungslaerm.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. StrG 2005",
+      "gesetzesnummer": "20000352",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "37d",
+      "dokumentnummer": "LBG40007629",
+      "hash": "sha256:a82baa144fc15863b1b3fa0121342aeddb1b6a5ca8bf90ac939ddf25bc4a8bc1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldStrG/Umgebungslaerm.lean"
+      ]
     }
   ]
 }

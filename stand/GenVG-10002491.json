@@ -1,0 +1,155 @@
+{
+  "gesetzesnummer": "10002491",
+  "indizes": [
+    "21/04 Genossenschaftsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "GenVG",
+      "gesetzesnummer": "10002491",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40263717",
+      "hash": "sha256:e563b7def9ec6f1413568e7918fccb10c37605cf143c428015de032114b2ca0c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "historisch": [
+        "NOR12032177"
+      ],
+      "dateien": [
+        "AustrianLawLean/GenVerschG/Beschluss.lean"
+      ]
+    },
+    {
+      "kurz": "GenVG",
+      "gesetzesnummer": "10002491",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12032178",
+      "hash": "sha256:ee72eea61a7e120fed61f1f37ab328e49cf3b6011aaad42f3fa628012a15e9d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/GenVerschG/Beschluss.lean"
+      ]
+    },
+    {
+      "kurz": "GenVG",
+      "gesetzesnummer": "10002491",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12036752",
+      "hash": "sha256:751689cb1c0d51b9aa921644b4d372faf432da9d9086fd1a23e3683591a04dcc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "historisch": [
+        "NOR12035611"
+      ],
+      "dateien": [
+        "AustrianLawLean/GenVerschG/Beschluss.lean"
+      ]
+    },
+    {
+      "kurz": "GenVG",
+      "gesetzesnummer": "10002491",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12035613",
+      "hash": "sha256:d0901d4eda0dc90f3ee6ad918ba0c901484a62f6eb76ecd7cae97febdeec4556",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/GenVerschG/Austritt.lean"
+      ]
+    },
+    {
+      "kurz": "GenVG",
+      "gesetzesnummer": "10002491",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40263718",
+      "hash": "sha256:0a2f83bb2d33c01f8bf1e243ab762c38438f166620b686258b1c39874335feae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "historisch": [
+        "NOR12035614"
+      ],
+      "dateien": [
+        "AustrianLawLean/GenVerschG/Austritt.lean"
+      ]
+    },
+    {
+      "kurz": "GenVG",
+      "gesetzesnummer": "10002491",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12035615",
+      "hash": "sha256:64cc8a141bf7881d2904e02cc15a4f97722be11f7e0860de4704ddced90363b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/GenVerschG/Austritt.lean"
+      ]
+    },
+    {
+      "kurz": "GenVG",
+      "gesetzesnummer": "10002491",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40263719",
+      "hash": "sha256:3986d890440968c39deaf5307f91d2eef46751e627ae6cac27e537e0bea56613",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "historisch": [
+        "NOR12032186"
+      ],
+      "dateien": [
+        "AustrianLawLean/GenVerschG/Austritt.lean"
+      ]
+    },
+    {
+      "kurz": "GenVG",
+      "gesetzesnummer": "10002491",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12032187",
+      "hash": "sha256:7f3448bbca83d10d23d1403619ad85c007c716c5ca6ca9eca72f925a81e4d78e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/GenVerschG/Austritt.lean"
+      ]
+    },
+    {
+      "kurz": "GenVG",
+      "gesetzesnummer": "10002491",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12035616",
+      "hash": "sha256:20f4233e342af14e448670a8661b642112067ed9e94fedb4b834c90201e819fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/GenVerschG/Austritt.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "GenVG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GenVerschG/Beschluss.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GenVG §13",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GenVerschG/Austritt.lean"
+      ]
+    }
+  ]
+}

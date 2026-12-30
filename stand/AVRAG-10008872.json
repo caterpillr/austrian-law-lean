@@ -202,6 +202,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammWiedereingliederung.lean",
         "AustrianLawLean/ASVG/Wiedereingliederung143d.lean"
       ]
     },
@@ -215,6 +216,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/ASVG/DiagrammWiedereingliederung.lean",
         "AustrianLawLean/AVRAG/Kuendigungsschutz15.lean"
       ]
     },
