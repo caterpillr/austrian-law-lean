@@ -5,23 +5,25 @@ import AustrianLawLean.GrEStG.Erklaerung
 /-!
 # Grunderwerbsteuer: Selbstberechnung, Fälligkeit, Haftung, Aufbewahrung (§§ 11, 12, 13, 15, 16 GrEStG)
 
-Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0, Grunderwerbsteuergesetz 1987 (Gesetzesnummer `10004531`): § 11 (`NOR40254516`), § 12
-(`NOR40269934`), § 13 (`NOR40269935`), § 15 (`NOR40218872`), § 16 (`NOR40269936`), alle im RIS bis 31. 12. 2026. Fassungen ab 1. 1. 2027
+Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0, Grunderwerbsteuergesetz 1987 (Gesetzesnummer `10004531`): § 11 (`NOR40254516`), § 12
+(`NOR40269934`), § 13 (`NOR40269935`), § 15 (`NOR40218872`), § 16 (`NOR40269936`), alle im RIS bis 30. 9. 2027 (§ 18 Abs 2x, BGBl. I Nr. 129/2026); § 13 Abs 4 tritt
+mit 1. Oktober 2027 wieder in Kraft (§ 18 Abs 2y Satz 1, `NOR40282691`). Fassungen ab 1. 10. 2027
 (BGBl. I Nr. 97/2025, § 18 Anm. 1) in den Dokumenten `NOR40273545` (§ 11), `NOR40273546` (§ 12), `NOR40273547` (§ 13), `NOR40273548`
 (§ 15) und `NOR40273549` (§ 16).
 Zum Vergleich gelesen: § 11 von 2012 (`NOR40124250`), § 13 von 2012 (`NOR40025109`) und 2016
 (`NOR40173909`).
 
 Zitate:
-* **§ 11 Abs 1 GrEStG** (bis 2026): „Rechtsanwälte und Notare (Parteienvertreter) sind nach Maßgabe der §§ 12, 13 und 15 befugt, die Steuer für Erwerbsvorgänge, die diesem Bundesgesetz unterliegen, als Bevollmächtigte eines Steuerschuldners selbst zu berechnen, wenn die Selbstberechnung innerhalb der Frist für die Vorlage der Abgabenerklärung (§ 10) erfolgt. Diese Frist ist nicht erstreckbar. Die Anwendung des § 17 ist von der Selbstberechnung ausgenommen.“
+* **§ 11 Abs 1 GrEStG** (bis September 2027): „Rechtsanwälte und Notare (Parteienvertreter) sind nach Maßgabe der §§ 12, 13 und 15 befugt, die Steuer für Erwerbsvorgänge, die diesem Bundesgesetz unterliegen, als Bevollmächtigte eines Steuerschuldners selbst zu berechnen, wenn die Selbstberechnung innerhalb der Frist für die Vorlage der Abgabenerklärung (§ 10) erfolgt. Diese Frist ist nicht erstreckbar. Die Anwendung des § 17 ist von der Selbstberechnung ausgenommen.“
 * **§ 11 Abs 2 Satz 1 und 2 GrEStG:** „Das Finanzamt Österreich kann die Befugnisse gemäß Abs. 1 mit Bescheid aberkennen, wenn der Parteienverteter vorsätzlich oder wiederholt grob fahrlässig die Bestimmungen der §§ 11, 13 und 15 verletzt. Die Aberkennung kann für mindestens drei Jahre oder unbefristet erfolgen.“
 * **§ 11 Abs 2 Satz 4 GrEStG:** „Bei unbefristeter Aberkennung kann frühestens fünf Jahre nach Aberkennung auf Antrag des Parteienvertreters der Aberkennungsbescheid aufgehoben werden, wenn glaubhaft ist, daß der Parteienvertreter in Hinkunft seinen abgabenrechtlichen Pflichten nachkommen wird.“
 * **§ 11 Abs 3 GrEStG:** „Der Steuerschuldner hat dem selbstberechnenden Parteienvertreter die Grundlagen für die Selbstberechnung anzugeben und deren Richtigkeit und Vollständigkeit schriftlich zu bestätigen. Entsprechen die der Selbstberechnung zugrundeliegenden Angaben nicht den tatsächlichen Gegebenheiten, haben die in § 9 genannten Personen die Verpflichtungen des § 10 zu erfüllen; § 10 Abs. 1 letzter Satz ist nicht anzuwenden.“
 * **§ 12 Satz 1 GrEStG:** „Der Parteienvertreter ist befugt, gegenüber dem Grundbuchsgericht je Erwerbsvorgang elektronisch zu erklären, dass eine Selbstberechnung gemäß § 11 vorgenommen worden ist und die Grunderwerbsteuer sowie die Eintragungsgebühr nach dem Gerichtsgebührengesetz, soweit dieses die gemeinsame Entrichtung mit der Grunderwerbsteuer vorsieht, gemäß § 13 abgeführt werden.“
-* **§ 13 Abs 1 Satz 1 GrEStG** (bis 2026): „Parteienvertreter haben für Erwerbsvorgänge, für die sie eine Selbstberechnung vornehmen, spätestens am 15. Tag (Fälligkeitstag) des auf den Kalendermonat (Anmeldungszeitraum), in dem die Selbstberechnung erfolgt, zweitfolgenden Kalendermonats eine Anmeldung über die selbst berechneten Erwerbsvorgänge beim Finanzamt Österreich vorzulegen;“
+* **§ 13 Abs 1 Satz 1 GrEStG** (bis September 2027): „Parteienvertreter haben für Erwerbsvorgänge, für die sie eine Selbstberechnung vornehmen, spätestens am 15. Tag (Fälligkeitstag) des auf den Kalendermonat (Anmeldungszeitraum), in dem die Selbstberechnung erfolgt, zweitfolgenden Kalendermonats eine Anmeldung über die selbst berechneten Erwerbsvorgänge beim Finanzamt Österreich vorzulegen;“
 * **§ 13 Abs 1 Satz 7 und 8 GrEStG:** „Im Zweifel ist bei den betreffenden Steuerschuldnern eine verhältnismäßige Entrichtung anzunehmen.“ und „Die Anmeldung gilt als Abgabenerklärung.“
 * **§ 13 Abs 3 GrEStG:** „Ein gemäß § 201 BAO festgesetzter Steuerbetrag hat den im Abs. 1 genannten Fälligkeitstag. Die selbstzuberechnende Steuer ist spätestens am Fälligkeitstag zu entrichten.“
 * **§ 13 Abs 4 GrEStG:** „Die Parteienvertreter haften für die Entrichtung der selbstberechneten Steuer.“
+* **§ 18 Abs 2y Satz 1 GrEStG:** „Mit 1. Oktober 2027 tritt § 13 Abs. 4 in der Fassung vor dem Bundesgesetz BGBl. I Nr. 97/2025 wieder in Kraft.“
 * **§ 15 Abs 1 GrEStG:** »sieben Jahre aufzubewahren«, »wenn sie in den Urkundensammlungen des Grundbuchs und des Firmenbuchs (§ 91b GOG) oder Urkundenarchiven von Körperschaften des öffentlichen Rechts (§ 91c GOG) abrufbar sind« und »§ 132 BAO ist anzuwenden.«
 * **§ 16 Abs 2 GrEStG:** „Wird die Finanzmarktaufsichtsbehörde (FMA) über den Erwerb oder die Veräußerung eines Anteils an den Stimmrechten gemäß § 130 BörseG 2018, in der jeweils geltenden Fassung, in einem Ausmaß von mindestens 75% unterrichtet, hat sie diesen Umstand dem Finanzamt Österreich ohne unnötigen Aufschub elektronisch mitzuteilen.“
 * **§ 210 Abs 3 BAO** (`NOR40013957`, siehe `BAO/Saeumnis`): Fällt ein Fälligkeitstag auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember, gilt der nächste andere Tag.
@@ -43,30 +45,30 @@ nicht gelesen.
 ## Spannungen
 
 **Wortlautfragen:**
-* § 15 Abs 1 in der Fassung ab 2027 verlangt weiter die Bestätigung »gemäß § 11 Abs. 3«; in der neuen Fassung steht in § 11 Abs 3 die Aberkennung, die Bestätigung in
+* § 15 Abs 1 in der Fassung ab Oktober 2027 verlangt weiter die Bestätigung »gemäß § 11 Abs. 3«; in der neuen Fassung steht in § 11 Abs 3 die Aberkennung, die Bestätigung in
   § 11 Abs 4.
 * Die Aberkennung nach § 11 Abs 2 erfasst in der Fassung 2012 (`NOR40124250`) nur Verletzungen der §§ 13 und 15, in der geltenden auch des § 11.
-* § 13 in der Fassung ab 2027 enthält keinen Haftungssatz; die alte Fassung ließ die Parteienvertreter haften. BGBl. I Nr. 97/2025 Art 5 Z 8 fasst § 13 neu,
-  ohne Haftungssatz (Kundmachung am 23. Dezember 2026 gelesen). `haftet` bleibt dort offen.
+* Das RIS führt § 13 ab Oktober 2027 (`NOR40273547`) ohne Haftungssatz; § 18 Abs 2y Satz 1 (BGBl. I Nr. 129/2026) setzt § 13 Abs 4 der früheren Fassung
+  mit 1. Oktober 2027 wieder in Kraft. Die Haftung gilt damit durchgehend.
 
 ## Befunde
 
 * **Gleicher Tag für Erklärung und Selbstberechnung (`selbstberechnung_bis_erklaerungsfrist`):** Die Selbstberechnung muss innerhalb der Erklärungsfrist erfolgen, die Frist ist
   nicht erstreckbar.
 * **Fälligkeit nach dem Monat der Selbstberechnung (`grestg_faelligkeit_beispiele`):** Nicht nach dem Monat der Entstehung.
-* **Die Anmeldung entfällt ab 2027 (`anmeldung_nur_alte_fassung`).**
-* **Haftung am Jahreswechsel (`haftung_grenzen`):** Bei Selbstberechnung im November 2026 (fällig 15. Jänner 2027) ist die Haftung offen.
+* **Die Anmeldung entfällt ab Oktober 2027 (`anmeldung_nur_alte_fassung`).**
+* **Haftung durchgehend (`haftung_durchgehend`):** Die Parteienvertreter haften für die Entrichtung der selbstberechneten Steuer, auch ab 1. Oktober 2027.
 * **Verteilung der Zahlung erhält die Summe (`verteilung_erhaelt_summe`):** Im Zweifel tragen die Steuerschuldner anteilig.
 
 **Annahmen:** Kalender und Fassung sind Eingaben. Die Aufbewahrung rechnet nach § 132 BAO (`BAO.AufzeichnungenUndKasse`) mit dem Bezugsjahr der Unterlagen.
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 1`, 23. Dezember 2026, die bei der Review-Behebung geänderten Definitionen (`befugt`, `erklaerungAnGrundbuch`, `anmeldungNoetig`, `haftet`, `aufbewahrung`): 32 gültige Mutanten, 27 getötet, 5 überlebt, alle in `haftet` und gleichwertig (kein Fälligkeitstag liegt um den 1. Jänner 2027).
+`tools/mutiere.py`, `-j 1`, 23. Dezember 2026, die bei der Review-Behebung geänderten Definitionen (`befugt`, `erklaerungAnGrundbuch`, `anmeldungNoetig`, `haftet`, `aufbewahrung`): 32 gültige Mutanten, 27 getötet, 5 überlebt, alle in `haftet` und gleichwertig (kein Fälligkeitstag liegt um den 1. Jänner 2027). 30. Dezember 2026: `haftet` hängt seit § 18 Abs 2y Satz 1 an keiner Eingabe mehr: 1 Mutant, getötet.
 
 ## Nicht modelliert
 
-* § 12: Form und Inhalt der Selbstberechnungserklärung (Verordnung), die Vorgangsnummer der Fassung ab 2027.
+* § 12: Form und Inhalt der Selbstberechnungserklärung (Verordnung), die Vorgangsnummer der Fassung ab Oktober 2027.
 * § 13 Abs 1 Satz 2 bis 6, Abs 2: elektronische Übermittlung, Urkundenarchiv, Verordnungsermächtigung, Angaben in der Anmeldung, Vermerk auf der Urkunde.
 * § 15 Abs 2: Prüfungsbefugnis des Finanzamts.
 * § 16 Abs 1, Abs 3 nF: Mitteilung der richtigen Bemessungsgrundlage an das Grundbuchsgericht (Pflicht der Behörde) und Verordnungsermächtigung.
@@ -193,7 +195,7 @@ theorem grestg_faelligkeit_beispiele :
     faelligkeit kalender2026 ⟨2026, 6, 1⟩ = tagNr 2026 8 17 := by
   decide
 
-/-- Alte Fassung: Anmeldung über die selbst berechneten Vorgänge; ab 2027 sieht § 13 keine Anmeldung mehr vor. `f` ist die Fassung am Tag der
+/-- Alte Fassung: Anmeldung über die selbst berechneten Vorgänge; ab Oktober 2027 sieht § 13 keine Anmeldung mehr vor. `f` ist die Fassung am Tag der
     Selbstberechnung, an der die Pflicht hängt (`Uebergang.verfahrensfassung`, Lesart).
     @key 10004531/p13/abs1/satz1 -/
 def anmeldungNoetig : Fassung → Bool
@@ -204,19 +206,13 @@ def anmeldungNoetig : Fassung → Bool
 theorem anmeldung_nur_alte_fassung : anmeldungNoetig .alt = true ∧ anmeldungNoetig .neuAb2027 = false := by
   decide
 
-/-- § 13 Abs 4: Haftet der Parteienvertreter für die Entrichtung der am Tag `selbstberechnet` berechneten Steuer? Die Haftung ist materielles Recht,
-    maßgeblich ist also die Fassung zur Zeit der Verwirklichung; ob das die Selbstberechnung oder die Nichtentrichtung am Fälligkeitstag ist, ist nicht
-    entschieden: beide Lesarten, `offen`, wo sie auseinanderfallen (Selbstberechnung 2026, fällig 2027). Ab 2027 enthält § 13 keinen Haftungssatz
-    (BGBl. I Nr. 97/2025), ob anderes Recht haftbar macht, ist offen.
-    @key 10004531/p13/abs4 -/
-def haftet (k : Kalender) (selbstberechnet : Datum) : Wertung :=
-  if Datum.lt selbstberechnet (Uebergang.stichtag .verfahren2027) && faelligkeit k selbstberechnet < tagNr 2027 1 1 then .ja else .offen
+/-- § 13 Abs 4: Haftet der Parteienvertreter für die Entrichtung der selbstberechneten Steuer? Ja, unabhängig vom Tag der Selbstberechnung: Bis
+    30. September 2027 nach § 13 Abs 4, ab 1. Oktober 2027 tritt derselbe Absatz wieder in Kraft (§ 18 Abs 2y Satz 1).
+    @key 10004531/p13/abs4, 10004531/p18/abs2y/satz1 -/
+def haftet : Wertung := .ja
 
-/-- Befund: Selbstberechnung im Oktober 2026 (fällig 15. Dezember): Haftung; im November 2026 (fällig 15. Jänner 2027) und ab 2027 offen. -/
-theorem haftung_grenzen :
-    haftet kalender2026 ⟨2026, 10, 31⟩ = .ja ∧ haftet kalender2026 ⟨2026, 11, 1⟩ = .offen ∧
-    haftet kalender2026 ⟨2027, 1, 1⟩ = .offen := by
-  decide
+/-- Befund: Die Haftung gilt durchgehend. -/
+theorem haftung_durchgehend : haftet = .ja := rfl
 
 /-- § 13 Abs 1 Satz 7: Im Zweifel verhältnismäßig: Zähler der Anteile der Zahlung je Steuerschuldner (Cent mal Cent), gemeinsamer Nenner ist die
     Summe der Steuerbeträge. Der Text nennt keine Rundung, darum keine.

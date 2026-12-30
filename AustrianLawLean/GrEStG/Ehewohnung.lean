@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Wertung
 # Grunderwerbsteuer: Wohnstätte unter Ehegatten und eingetragenen Partnern (GrEStG § 3 Abs 1 Z 7 und 7a)
 
 Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0, Grunderwerbsteuergesetz 1987 (Gesetzesnummer `10004531`): § 3 (`NOR40269927`), § 18
-(`NOR40273550`). Ältere Fassungen des § 3: 2014 (`NOR40162263`), 1. Jänner 2016 bis 14. August 2018 (`NOR40178349`, ohne die Schenkung auf den
+(`NOR40282691`). Ältere Fassungen des § 3: 2014 (`NOR40162263`), 1. Jänner 2016 bis 14. August 2018 (`NOR40178349`, ohne die Schenkung auf den
 Todesfall in Z 7a), 15. August 2018 bis 31. Dezember 2019 (`NOR40205217`, erstmals mit ihr).
 
 Zitate:

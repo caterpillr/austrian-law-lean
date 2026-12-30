@@ -533,7 +533,7 @@ theorem befund_bezg_untergrenze : Leerlauf untergrenzeRegel := by
 /-- Die belegten Einträge: Eintrag, Aussage und Beweis. -/
 def belegte : List BelegterEintrag :=
   [ ⟨{ art := .mehrdeutigkeit, titel := "Vignette: „ab dem 1. Dezember 2026 zur Benützung […] berechtigen“ wörtlich oder als Beginn der Gültigkeit",
-       normen := ["BStMG § 11 (NOR40272738)", "BStMG § 12 (NOR40272739)"], modul := "BStMG.Vignette",
+       normen := ["BStMG § 11 (NOR40272738)", "BStMG § 12 (NOR40282979)"], modul := "BStMG.Vignette",
        satz := "AustrianLawLean.Befunde.Register.befund_vignette", offenesRecht := none }, _, befund_vignette⟩,
     ⟨{ art := .mehrdeutigkeit, titel := "KSchG § 3 Abs 1: „zwölf Monaten und 14 Tagen“, erst die Monate oder erst die Tage",
        normen := ["KSchG § 3 (NOR40204682)"], modul := "KSchG.Ruecktritt",

@@ -1,16 +1,17 @@
 import AustrianLawLean.ZDG.Widerruf
+import AustrianLawLean.ZDG.Verlaengerung
 
 /-!
 # Zivildienstpflicht erlöschen lassen, um Polizist oder Soldat zu werden (§ 6b ZDG)
 
-Fassung: RIS, geltende Fassung am 27. Dezember 2026, Gesetzesnummer `10005603`: § 6b (`NOR40211679`, gilt seit 1. Jänner 2019).
+Fassung: RIS, geltende Fassung am 30. Dezember 2026, Gesetzesnummer `10005603`: § 6b (`NOR40282450`). Zum Vergleich: die vom 1. Jänner 2019
+bis 28. Dezember 2026 geltende Fassung (`NOR40211679`). BGBl. I Nr. 126/2026 lässt auch einen Dienst nach § 12c Abs 1 genügen und hebt Z 2
+(rechtskundiger Dienst beim Bundesamt für Fremdenwesen und Asyl) auf.
 
 Zitate:
-* **§ 6b Abs 1 Satz 1:** „Der Zivildienstpflichtige kann nach Ableistung des ordentlichen Zivildienstes insgesamt zwei Mal das Erlöschen
-  seiner Zivildienstpflicht beantragen, um Dienst als 1. Organ des öffentlichen Sicherheitsdienstes gemäß § 5 Abs. 2 des
-  Sicherheitspolizeigesetzes (SPG), BGBl. Nr. 566/1991, oder 2. Bediensteter des rechtskundigen Dienstes beim Bundesamt für
-  Fremdenwesen und Asyl, der gemäß § 58 Abs. 7 des Asylgesetzes 2005, BGBl I Nr. 100/2005, zur Ausübung exekutivdienstlicher Befehls- und
-  Zwangsgewalt ermächtigt ist, oder 3. Soldat, der dem Bundesheer auf Grund eines Dienstverhältnisses oder als Präsenz- oder
+* **§ 6b Abs 1 Satz 1:** „Der Zivildienstpflichtige kann nach Ableistung des ordentlichen Zivildienstes oder eines Dienstes nach § 12c Abs. 1 insgesamt
+  zwei Mal das Erlöschen seiner Zivildienstpflicht beantragen, um Dienst als 1. Organ des öffentlichen Sicherheitsdienstes gemäß § 5 Abs. 2 des
+  Sicherheitspolizeigesetzes (SPG), BGBl. Nr. 566/1991, oder (Anm.: Z 2 aufgehoben durch Art. 1 Z 10, BGBl. I Nr. 126/2026) 3. Soldat, der dem Bundesheer auf Grund eines Dienstverhältnisses oder als Präsenz- oder
   Ausbildungsdienstleistender angehört, oder 4. Angehöriger eines sonstigen Wachkörpers oder 5. sonstiger öffentlich Bediensteter, zu
   dessen Dienstausübung das Führen einer Schusswaffe erforderlich ist, versehen zu können.“
 * **§ 6b Abs 1 Satz 2:** „Dazu muss er glaubhaft machen, dass er Dienst in einer von den Z 1 bis 5 umfassten Verwendungen nur deshalb nicht
@@ -47,7 +48,8 @@ Zur Frage, ob ein abgelehnter Antrag mitzählt, hat keine der drei etwas Tragend
 ## Geltungsbeginn
 
 Modelliert ist § 6b in der seit 1. Jänner 2019 geltenden Fassung (Abs 1 und 4: § 76c Abs 37 ZDG; Abs 2, 3 und 5: BGBl. I Nr. 83/2010,
-§ 76c Abs 26; gelesen in `NOR40270926`). Für frühere Stichtage geben `voraussetzungen` und `wiederZivildienstpflichtig` `none`. Die übrigen
+§ 76c Abs 26; gelesen in `NOR40270926`; Änderung durch BGBl. I Nr. 126/2026 seit 29. Dezember 2026, siehe
+`ZDG.Verlaengerung`). Für frühere Stichtage geben `voraussetzungen` und `wiederZivildienstpflichtig` `none`. Die übrigen
 Funktionen sind Bausteine dieser Fassung ohne eigenen Stichtag.
 
 ## Befunde
@@ -107,13 +109,16 @@ inductive Verwendung where
 
 /-- § 6b Abs 1 Z 1 bis 5: die erfassten Verwendungen.
     @key 10005603/p6b/abs1/z1
-    @key 10005603/p6b/abs1/z2
     @key 10005603/p6b/abs1/z3
     @key 10005603/p6b/abs1/z4
     @key 10005603/p6b/abs1/z5 -/
 def erfasst : Verwendung → Bool
   | .andere => false
   | _ => true
+
+/-- § 6b Abs 1 am Tag `stichtag`: seit 29. Dezember 2026 ohne Z 2 (rechtskundiger Dienst beim BFA). -/
+def erfasstAm (stichtag : Datum) (v : Verwendung) : Bool :=
+  erfasst v && !(decide (v = .bfaRechtskundig) && !Datum.lt stichtag Verlaengerung.abNovelle2026)
 
 /-- § 6b Abs 2 Satz 2: Ist eine Eignungserklärung der personalführenden Stelle vorzulegen?
     @key 10005603/p6b/abs2/satz2 -/
@@ -139,6 +144,8 @@ structure Antrag where
   schriftlich : Bool
   /-- Abs 2 Satz 2: Eignungserklärung liegt bei. -/
   eignungserklaerung : Bool
+  /-- Abs 1 seit 29. Dezember 2026: ein Dienst nach § 12c Abs 1 ist abgeleistet. -/
+  dienst12c : Bool
 
 /-- § 6b Abs 1 bis 3: Liegen die Voraussetzungen für die Feststellung des Erlöschens vor? `none` vor 2019.
     @key 10005603/p6b/abs1/satz1
@@ -150,7 +157,8 @@ structure Antrag where
     @key 10005603/p6b/abs1/s1/satz2 -/
 def voraussetzungen (a : Antrag) (stichtag : Datum) : Option Wertung :=
   if Datum.lt stichtag abNovelle2019 then none
-  else some (((Wertung.ofBool (a.abgeleistet && decide (a.bisher < 2) && erfasst a.verwendung && a.erklaerung && a.schriftlich &&
+  else some (((Wertung.ofBool ((a.abgeleistet || (a.dienst12c && !Datum.lt stichtag Verlaengerung.abNovelle2026)) && decide (a.bisher < 2) &&
+    erfasstAm stichtag a.verwendung && a.erklaerung && a.schriftlich &&
     (!eignungserklaerungNoetig a.verwendung || a.eignungserklaerung))).und a.nurWegenZivildienst).und
     (if a.bisher + a.abgelehnt < 2 then .ja else .offen))
 
@@ -159,9 +167,9 @@ theorem soldat_ohne_eignungserklaerung (a : Antrag) (t : Datum) (h : a.verwendun
     voraussetzungen { a with eignungserklaerung := e } t = voraussetzungen a t := by
   simp [voraussetzungen, h, eignungserklaerungNoetig]
 
-example : voraussetzungen ⟨true, 0, 0, .soldat, .ja, true, true, false⟩ ⟨2027, 1, 4⟩ =
-    voraussetzungen ⟨true, 0, 0, .soldat, .ja, true, true, true⟩ ⟨2027, 1, 4⟩ :=
-  soldat_ohne_eignungserklaerung ⟨true, 0, 0, .soldat, .ja, true, true, true⟩ _ rfl false
+example : voraussetzungen ⟨true, 0, 0, .soldat, .ja, true, true, false, false⟩ ⟨2027, 1, 4⟩ =
+    voraussetzungen ⟨true, 0, 0, .soldat, .ja, true, true, true, false⟩ ⟨2027, 1, 4⟩ :=
+  soldat_ohne_eignungserklaerung ⟨true, 0, 0, .soldat, .ja, true, true, true, false⟩ _ rfl false
 
 /-- Befund: Ein dritter Antrag scheitert. -/
 theorem drittes_mal_nein (a : Antrag) (t : Datum) (h : 2 ≤ a.bisher) (ht : Datum.lt t abNovelle2019 = false) :
@@ -170,23 +178,26 @@ theorem drittes_mal_nein (a : Antrag) (t : Datum) (h : 2 ≤ a.bisher) (ht : Dat
   simp only [voraussetzungen, ht, Bool.false_eq_true, ite_false, decide_eq_false this, Bool.and_false, Bool.false_and]
   cases a.nurWegenZivildienst <;> split <;> rfl
 
-example : voraussetzungen ⟨true, 2, 0, .sicherheitsdienst, .ja, true, true, true⟩ ⟨2027, 1, 4⟩ = some .nein :=
+example : voraussetzungen ⟨true, 2, 0, .sicherheitsdienst, .ja, true, true, true, false⟩ ⟨2027, 1, 4⟩ = some .nein :=
   drittes_mal_nein _ _ (by decide) (by decide)
 
 /-- Beispiel zur Lesart: Eine Feststellung und eine Ablehnung liegen zurück: Ob noch ein Antrag möglich ist, bleibt offen. -/
-example : voraussetzungen ⟨true, 1, 1, .soldat, .ja, true, true, true⟩ ⟨2027, 1, 4⟩ = some .offen := by decide
+example : voraussetzungen ⟨true, 1, 1, .soldat, .ja, true, true, true, false⟩ ⟨2027, 1, 4⟩ = some .offen := by decide
 
 /-- Beispiele: Polizei mit Eignungserklärung ja, ohne sie nein; das zweite Mal geht; vor Ableistung nein; bei offener Wertung offen. -/
 example :
-    voraussetzungen ⟨true, 0, 0, .sicherheitsdienst, .ja, true, true, true⟩ ⟨2027, 1, 4⟩ = some .ja ∧
-    voraussetzungen ⟨true, 0, 0, .sicherheitsdienst, .ja, true, true, false⟩ ⟨2027, 1, 4⟩ = some .nein ∧
-    voraussetzungen ⟨true, 1, 0, .wachkoerper, .ja, true, true, true⟩ ⟨2027, 1, 4⟩ = some .ja ∧
-    voraussetzungen ⟨false, 0, 0, .soldat, .ja, true, true, true⟩ ⟨2027, 1, 4⟩ = some .nein ∧
-    voraussetzungen ⟨true, 0, 0, .andere, .ja, true, true, true⟩ ⟨2027, 1, 4⟩ = some .nein ∧
-    voraussetzungen ⟨true, 0, 0, .bfaRechtskundig, .offen, true, true, true⟩ ⟨2027, 1, 4⟩ = some .offen ∧
-    voraussetzungen ⟨true, 0, 0, .mitSchusswaffe, .ja, false, true, true⟩ ⟨2027, 1, 4⟩ = some .nein ∧
-    voraussetzungen ⟨true, 0, 0, .soldat, .ja, true, false, true⟩ ⟨2027, 1, 4⟩ = some .nein ∧
-    voraussetzungen ⟨true, 0, 0, .soldat, .ja, true, true, true⟩ ⟨2018, 12, 31⟩ = none := by decide
+    voraussetzungen ⟨true, 0, 0, .sicherheitsdienst, .ja, true, true, true, false⟩ ⟨2027, 1, 4⟩ = some .ja ∧
+    voraussetzungen ⟨true, 0, 0, .sicherheitsdienst, .ja, true, true, false, false⟩ ⟨2027, 1, 4⟩ = some .nein ∧
+    voraussetzungen ⟨true, 1, 0, .wachkoerper, .ja, true, true, true, false⟩ ⟨2027, 1, 4⟩ = some .ja ∧
+    voraussetzungen ⟨false, 0, 0, .soldat, .ja, true, true, true, false⟩ ⟨2027, 1, 4⟩ = some .nein ∧
+    voraussetzungen ⟨true, 0, 0, .andere, .ja, true, true, true, false⟩ ⟨2027, 1, 4⟩ = some .nein ∧
+    voraussetzungen ⟨true, 0, 0, .bfaRechtskundig, .offen, true, true, true, false⟩ ⟨2026, 12, 28⟩ = some .offen ∧
+    voraussetzungen ⟨true, 0, 0, .bfaRechtskundig, .ja, true, true, true, false⟩ ⟨2027, 1, 4⟩ = some .nein ∧
+    voraussetzungen ⟨false, 0, 0, .soldat, .ja, true, true, true, true⟩ ⟨2027, 1, 4⟩ = some .ja ∧
+    voraussetzungen ⟨false, 0, 0, .soldat, .ja, true, true, true, true⟩ ⟨2026, 12, 28⟩ = some .nein ∧
+    voraussetzungen ⟨true, 0, 0, .mitSchusswaffe, .ja, false, true, true, false⟩ ⟨2027, 1, 4⟩ = some .nein ∧
+    voraussetzungen ⟨true, 0, 0, .soldat, .ja, true, false, true, false⟩ ⟨2027, 1, 4⟩ = some .nein ∧
+    voraussetzungen ⟨true, 0, 0, .soldat, .ja, true, true, true, false⟩ ⟨2018, 12, 31⟩ = none := by decide
 
 /-- § 6b Abs 3 und 4: Ist die Person wieder zivildienstpflichtig, weil die Aufnahme in eine der Verwendungen nicht rechtzeitig erfolgt ist?
     `beginn`: Rechtskraft des Bescheides (Lesart), `aufnahme`: Tag der tatsächlichen Aufnahme, `none`: (noch) keine; `nachgewiesen`: Die
@@ -246,5 +257,9 @@ example : grundwehrdienstNach .widerruf 6 0 = 6 ∧ grundwehrdienstNach .aufhebu
 /-- Beispiel: Ein Bescheid, der am 1. Jänner 2019 rechtskräftig wird, fällt schon unter die geltende Fassung. -/
 example : wiederZivildienstpflichtig ⟨2019, 1, 1⟩ none true ⟨2019, 6, 1⟩ = some .nein := by
   decide +kernel
+
+/-! Grenztage und Grenzzahlen (Gegenproben zur Mutationsprüfung). -/
+example : erfasstAm ⟨2026, 12, 29⟩ .bfaRechtskundig = false ∧
+    voraussetzungen ⟨false, 0, 0, .soldat, .ja, true, true, true, true⟩ ⟨2026, 12, 29⟩ = some .ja := by decide
 
 end AustrianLawLean.ZDG.Erloeschen
