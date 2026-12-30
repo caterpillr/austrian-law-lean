@@ -1,4 +1,5 @@
 import AustrianLawLean.Betraege.Uebersicht
+import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.SprengmG.Besitz
 
 /-!
@@ -20,6 +21,12 @@ open AustrianLawLean.Betraege.Uebersicht (Jahr)
 def sprengmittelStrafe : Jahr → List Nat
   | .j2026 => [360000]
   | .j2027 => [360000]
+
+/-- Betrag in Cent für eine Tat am Tag `stichtag`; vor dem 1. Jänner 2017 `none`. -/
+def sprengmittelStrafeAm (stichtag : AustrianLawLean.Grundlagen.Datum) : Option (Nat) :=
+  if AustrianLawLean.Grundlagen.Datum.lt stichtag ⟨2017, 1, 1⟩ then none else some 360000
+
+example : sprengmittelStrafeAm ⟨2016, 12, 31⟩ = none ∧ sprengmittelStrafeAm ⟨2017, 1, 1⟩ = some 360000 := by decide
 
 theorem zeileSprengmittelStrafe : sprengmittelStrafe .j2026 = [360000] ∧ sprengmittelStrafe .j2027 = [360000] := by decide
 

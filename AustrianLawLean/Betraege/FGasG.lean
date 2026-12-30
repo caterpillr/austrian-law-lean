@@ -1,4 +1,5 @@
 import AustrianLawLean.Betraege.Uebersicht
+import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.FGasG.Strafen
 
 /-!
@@ -20,6 +21,12 @@ open AustrianLawLean.Betraege.Uebersicht (Jahr)
 def fGasStrafe : Jahr → List Nat
   | .j2026 => [36000, 1900000, 3800000]
   | .j2027 => [36000, 1900000, 3800000]
+
+/-- Betrag in Cent für eine Tat am Tag `stichtag`; vor dem 23. Dezember 2020 `none`. -/
+def fGasStrafeAm (stichtag : AustrianLawLean.Grundlagen.Datum) : Option (List Nat) :=
+  if AustrianLawLean.Grundlagen.Datum.lt stichtag ⟨2020, 12, 23⟩ then none else some [36000, 1900000, 3800000]
+
+example : fGasStrafeAm ⟨2020, 12, 22⟩ = none ∧ fGasStrafeAm ⟨2020, 12, 23⟩ = some [36000, 1900000, 3800000] := by decide
 
 theorem zeileFGasStrafe : fGasStrafe .j2026 = [36000, 1900000, 3800000] ∧ fGasStrafe .j2027 = [36000, 1900000, 3800000] := by decide
 
