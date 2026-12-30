@@ -506,6 +506,7 @@ import AustrianLawLean.Alltagsfristen.SbgGSG
 import AustrianLawLean.Alltagsfristen.SbgHebV
 import AustrianLawLean.Alltagsfristen.SbgSchOAG
 import AustrianLawLean.Alltagsfristen.SchFG
+import AustrianLawLean.Alltagsfristen.SERG2027
 import AustrianLawLean.Alltagsfristen.SOHAG
 import AustrianLawLean.Alltagsfristen.StEG
 import AustrianLawLean.Alltagsfristen.StHebAG
@@ -5683,6 +5684,11 @@ import AustrianLawLean.SbgPSMG.Verwendung
 import AustrianLawLean.SbgSBG.Zulassung
 import AustrianLawLean.SbgSchOAG.Schulsachaufwand
 import AustrianLawLean.SbgSchOAG.Sprengel
+import AustrianLawLean.SbgSERG.Abloesung
+import AustrianLawLean.SbgSERG.Aenderungen
+import AustrianLawLean.SbgSERG.Bestand
+import AustrianLawLean.SbgSERG.Nutzung
+import AustrianLawLean.SbgSERG.Verfahren
 import AustrianLawLean.SbgSG.Pflichten
 import AustrianLawLean.SbgSG.Sammlung
 import AustrianLawLean.SbgSHG.Ansprueche

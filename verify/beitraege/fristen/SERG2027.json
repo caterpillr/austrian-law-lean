@@ -1,0 +1,21 @@
+{
+ "modul": "AustrianLawLean/Alltagsfristen/SERG2027.lean",
+ "ab_wann": {
+  "kenntnisEintritt": "Kenntnis vom Schaden",
+  "eintrittEreignis": "Eintragung der Teilung oder Sperrung der Gebühr"
+ },
+ "zeilen": [
+  {
+   "summe": "bc4a401395",
+   "id": "elementarMeldung"
+  },
+  {
+   "summe": "1ba041b50c",
+   "id": "trennstueckAntrag"
+  },
+  {
+   "summe": "88299f4fdd",
+   "id": "wiederherstellung"
+  }
+ ]
+}
