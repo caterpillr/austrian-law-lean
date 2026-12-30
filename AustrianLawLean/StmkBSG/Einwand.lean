@@ -18,7 +18,14 @@ Wortlaut Satz 3 wie oben). Die Novelle LGBl. Nr. 5/2010 (Fassung ab 30. Jänner 
 den Abs 3, nicht Abs 1. Vor dem 1. Mai 2000 galt das Landesbediensteten-Schutzgesetz (LSG); es ist nicht modelliert,
 daher gibt die Funktion dafür `none`.
 
+Weiter: **§ 9 Abs 1 Satz 1**: „Der Dienstgeber kann Sicherheitsvertrauenspersonen bestellen, sofern dies zur Einhaltung der Vorschriften
+dieses Gesetzes erforderlich oder wegen des Gefährdungspotentials notwendig ist.“ **§ 9 Abs 2 Satz 2**: „Die Bestellung der
+Sicherheitsvertrauenspersonen bedarf der Zustimmung der Dienststellenpersonalvertretung.“
+
 Lesarten (das Gesetz sagt dazu nichts):
+* Gezählt werden nur Einwände, die binnen der vier Wochen erhoben wurden (`fristgerechteEinwaende`); ein späterer Einwand zählt nicht.
+  Das Ende der vier Wochen rechnet das Modell nicht.
+* Die Person, für die die Bestellung gilt, fällt unter das Gesetz (`Geltungsbereich.erfasst`).
 * Die Zahl der Bediensteten ist die Zahl der Bediensteten der Dienststelle, für die die Person bestellt werden soll (Annahme).
 * Die vier Wochen laufen ab der Information nach Satz 2 (Lesart; der Text nennt keinen Anfang).
 
@@ -42,11 +49,10 @@ Wortlaut von Abs 1 Satz 3; die Fassung seit 2010 ändert an diesem Satz nichts.
 
 ## Nicht modelliert
 
-* § 9 Abs 1 Satz 1 und 2 (Information aller Bediensteten als Voraussetzung der Frist).
-* § 9 Abs 2 (Zustimmung der Dienststellenpersonalvertretung; Vorrang eines Mitglieds der Personalvertretung).
-* § 9 Abs 3 (Abberufung aus wichtigem Grund; der Schlussteil verlangt die Abberufung bei der Hälfte der Bediensteten,
-  der Wortlaut ist im RIS gelesen, aber nicht modelliert).
-* § 9 Abs 4 (Rechte der einzelnen Bediensteten, wenn keine Sicherheitsvertrauensperson bestellt wird).
+* § 9 Abs 1 Satz 2 (Information aller Bediensteten als Anlass der Frist) und der Lauf der vier Wochen.
+* § 9 Abs 2 Satz 1 (nach Möglichkeit ein Mitglied der Personalvertretung; Sollvorschrift ohne genannte Rechtsfolge).
+* § 9 Abs 3 steht im Modul `Abberufung`.
+* § 9 Abs 4 (Rechte der einzelnen Bediensteten, wenn keine Sicherheitsvertrauensperson bestellt wird) und § 10.
 -/
 
 -- Modultabelle: § 9 Abs 1 Satz 3 Stmk BSG (Einwand der Hälfte der Bediensteten) | `andereBestellen`
@@ -62,16 +68,16 @@ def geltungsbeginn : Datum := ⟨2000, 5, 1⟩
 def halbeErreicht (bedienstete einwaende : Nat) : Bool := decide (bedienstete ≤ 2 * einwaende)
 
 /-- § 9 Abs 1 Satz 3: Muss eine andere Person bestellt werden? `ja`, wenn mindestens die Hälfte der Bediensteten binnen vier
-Wochen Einwände erhebt. Sonst `offen`: der Satz sagt nicht, dass die Bestellung ohne Einwände bestehen bleibt.
+Wochen Einwände erhebt (nur fristgerechte Einwände zählen). Sonst `offen`: der Satz sagt nicht, dass die Bestellung ohne Einwände bestehen bleibt.
 `none`, wenn das Datum vor dem 1. Mai 2000 liegt, wenn es keine Bediensteten gibt oder wenn mehr Einwände als Bedienstete
 gezählt sind (unmögliche Eingabe).
 
 @key 20000224/p9/abs1/satz3 -/
-def andereBestellen (stichtag : Datum) (bedienstete einwaende : Nat) : Option Wertung.Wertung :=
+def andereBestellen (stichtag : Datum) (bedienstete fristgerechteEinwaende : Nat) : Option Wertung.Wertung :=
   if Datum.lt stichtag geltungsbeginn then none
   else if bedienstete = 0 then none
-  else if bedienstete < einwaende then none
-  else if halbeErreicht bedienstete einwaende then some .ja
+  else if bedienstete < fristgerechteEinwaende then none
+  else if halbeErreicht bedienstete fristgerechteEinwaende then some .ja
   else some .offen
 
 example : andereBestellen ⟨2026, 12, 31⟩ 10 5 = some .ja ∧ andereBestellen ⟨2026, 12, 31⟩ 10 4 = some .offen := by
@@ -85,5 +91,38 @@ example : andereBestellen ⟨2026, 12, 31⟩ 6 3 = some .ja ∧ andereBestellen 
 
 example : andereBestellen ⟨1999, 12, 31⟩ 10 10 = none ∧ andereBestellen ⟨2000, 5, 1⟩ 3 1 = some .offen ∧ andereBestellen ⟨2026, 12, 31⟩ 3 4 = none := by
   decide
+
+/-- § 9 Abs 1 und 2: Steht dieser Bestellung etwas aus diesen Sätzen entgegen? `nein`, wenn die Bestellung weder erforderlich noch
+notwendig ist (Abs 1 Satz 1), wenn eine Dienststellenpersonalvertretung besteht und nicht zustimmt (Abs 2 Satz 2) oder wenn die
+Hälfte fristgerecht Einwände erhoben hat (Abs 1 Satz 3, gegen diese Person). Sonst `offen`: die Sätze nennen notwendige
+Bedingungen und sagen nicht, dass die Bestellung damit gültig ist. `none` wie `andereBestellen`.
+
+@key 20000224/p9/abs1/satz1
+@key 20000224/p9/abs2/satz2 -/
+def bestellungZulaessig (stichtag : Datum) (noetig : Wertung.Wertung) (pvBesteht pvStimmtZu : Bool)
+    (bedienstete fristgerechteEinwaende : Nat) : Option Wertung.Wertung :=
+  match andereBestellen stichtag bedienstete fristgerechteEinwaende with
+  | none => none
+  | some einwand =>
+    if pvBesteht && !pvStimmtZu then some .nein
+    else match einwand, noetig with
+      | .ja, _ => some .nein
+      | _, .nein => some .nein
+      | _, _ => some .offen
+
+example : bestellungZulaessig ⟨2027, 2, 1⟩ .ja true false 10 0 = some .nein ∧ bestellungZulaessig ⟨2027, 2, 1⟩ .ja true true 10 4 = some .offen
+    ∧ bestellungZulaessig ⟨2027, 2, 1⟩ .ja false false 10 5 = some .nein ∧ bestellungZulaessig ⟨2027, 2, 1⟩ .nein false false 10 0 = some .nein
+    ∧ bestellungZulaessig ⟨1999, 2, 1⟩ .ja false false 10 0 = none := by
+  decide
+
+/-- Ohne Zustimmung der bestehenden Personalvertretung ist die Bestellung ab dem Inkrafttreten nie zulässig, gleich wie viele
+Bedienstete Einwände erheben (bei möglichen Zahlen). -/
+theorem stmkbsg_ohne_zustimmung_nicht (noetig : Wertung.Wertung) (n e : Nat) (w : Wertung.Wertung)
+    (h : andereBestellen ⟨2027, 2, 1⟩ n e = some w) :
+    bestellungZulaessig ⟨2027, 2, 1⟩ noetig true false n e = some .nein := by
+  simp [bestellungZulaessig, h]
+
+example : bestellungZulaessig ⟨2027, 2, 1⟩ .ja true false 20 1 = some .nein :=
+  stmkbsg_ohne_zustimmung_nicht .ja 20 1 .offen (by decide)
 
 end AustrianLawLean.StmkBSG.Einwand

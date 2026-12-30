@@ -28,6 +28,8 @@ Lesarten (das Gesetz sagt dazu nichts):
   das selbst). Die Zählweise (Jahrestag, vollendet mit dem Tag, der die Zahl der Jahre trägt) ist Annahme im Kopf.
 * § 14 nennt die Aufzeichnungen in drei Ziffern; der Text sagt nicht, dass die Liste abschließend ist. Darum gibt
   `aufzeichnungsPflicht` bei fehlenden Tatsachen `offen` und nie `nein`.
+* Die Frist zur Aufbewahrung ist eine Mindestdauer ohne Handlung am Ende; sie wird nicht auf den nächsten Werktag verschoben (Lesart).
+* Die Bediensteten fallen unter das Gesetz (`Geltungsbereich.erfasst`).
 * Die Unterlagen des § 46 Abs 6 entstehen nur, wenn eine Untersuchungspflicht nach § 46 Abs 4 und 5 bestand; diese Tatsache
   ist Eingabe.
 
@@ -55,23 +57,30 @@ open AustrianLawLean.Grundlagen
 /-- Inkrafttreten des Gesetzes (§ 66 Abs 1): der 1. Mai 2000. -/
 def geltungsbeginn : Datum := ⟨2000, 5, 1⟩
 
-/-- § 14 Z 1 bis 3: Muss der Dienstgeber über ein Ereignis Aufzeichnungen führen? `ja`, wenn der Unfall tödlich war oder mehr
-als drei Kalendertage Arbeitsausfall zur Folge hatte. Beinahe-Ereignisse zählen nur, wenn sie gemeldet wurden und die
-Einordnung „tödlich oder schwer“ zutrifft (`beinaheSchwer = ja`). Sonst `offen`: die Liste ist nicht ausdrücklich abschließend.
+/-- § 14 Z 1 bis 3: Muss der Dienstgeber über ein Ereignis Aufzeichnungen führen? `ja` bei einem Dienstunfall, der tödlich war oder
+mehr als drei Kalendertage Arbeitsausfall zur Folge hatte. Ein Ereignis, das beinahe zu einem Unfall geführt hätte, zählt, wenn es
+gemeldet wurde und der drohende Unfall „tödlich oder schwer“ gewesen wäre (`beinaheSchwer = ja`). Sonst `offen`: die Liste ist nicht
+ausdrücklich abschließend. `none` für ein Ereignis vor dem 1. Mai 2000.
 
 @key 20000224/p14 -/
-def aufzeichnungsPflicht (toedlich : Bool) (ausfallTage : Nat) (gemeldet : Bool) (beinaheSchwer : Wertung.Wertung) : Wertung.Wertung :=
-  if toedlich || decide (3 < ausfallTage) then .ja
-  else match beinaheSchwer with
-    | .ja => if gemeldet then .ja else .offen
-    | _ => .offen
+def aufzeichnungsPflicht (ereignisTag : Datum) (dienstunfall toedlich : Bool) (ausfallTage : Nat) (beinaheEreignis gemeldet : Bool)
+    (beinaheSchwer : Wertung.Wertung) : Option Wertung.Wertung :=
+  if Datum.lt ereignisTag geltungsbeginn then none
+  else if dienstunfall && (toedlich || decide (3 < ausfallTage)) then some .ja
+  else match beinaheEreignis, gemeldet, beinaheSchwer with
+    | true, true, .ja => some .ja
+    | _, _, _ => some .offen
 
-example : aufzeichnungsPflicht true 0 false .offen = .ja ∧ aufzeichnungsPflicht false 4 false .offen = .ja
-    ∧ aufzeichnungsPflicht false 3 false .offen = .offen := by
+example : aufzeichnungsPflicht ⟨2027, 3, 1⟩ true true 0 false false .offen = some .ja
+    ∧ aufzeichnungsPflicht ⟨2027, 3, 1⟩ true false 4 false false .offen = some .ja
+    ∧ aufzeichnungsPflicht ⟨2027, 3, 1⟩ true false 3 false false .offen = some .offen
+    ∧ aufzeichnungsPflicht ⟨2027, 3, 1⟩ false false 4 false false .offen = some .offen := by
   decide
 
-example : aufzeichnungsPflicht false 0 true .ja = .ja ∧ aufzeichnungsPflicht false 0 false .ja = .offen
-    ∧ aufzeichnungsPflicht false 0 true .nein = .offen := by
+example : aufzeichnungsPflicht ⟨2027, 3, 1⟩ false false 0 true true .ja = some .ja
+    ∧ aufzeichnungsPflicht ⟨2027, 3, 1⟩ false false 0 true false .ja = some .offen
+    ∧ aufzeichnungsPflicht ⟨2027, 3, 1⟩ false false 0 true true .nein = some .offen
+    ∧ aufzeichnungsPflicht ⟨2000, 4, 30⟩ true true 0 false false .offen = none := by
   decide
 
 /-- § 14 Schlussteil: „mindestens fünf Jahre“ ab der Aufzeichnung. Der Tag, an dem die Frist vollendet ist, ist der Jahrestag
@@ -87,7 +96,7 @@ example : aufzeichnungenBis ⟨2027, 3, 1⟩ = some ⟨2032, 3, 1⟩ ∧ aufzeic
 
 /-- § 46 Abs 6: Die Unterlagen nach Abs 4 und 5 sind „mindestens 40 Jahre“ nach dem Ausscheiden aufzubewahren. Gibt die Funktion
 den Jahrestag nach 40 Jahren zurück, ist das der letzte Tag der Aufbewahrung in der Lesart der Zählweise im Kopf. `none`, wenn
-keine Untersuchungspflicht bestand (keine Unterlagen), und vor dem 1. Mai 2000.
+keine Untersuchungspflicht bestand (keine Unterlagen nach Abs 4), und bei einem Ausscheiden vor dem 1. Mai 2000.
 
 @key 20000224/p46/abs6 -/
 def unterlagenBis (untersuchungspflicht : Bool) (ausgeschiedenAm : Datum) : Option Datum :=
