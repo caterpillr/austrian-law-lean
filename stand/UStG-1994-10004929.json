@@ -73,6 +73,9 @@
       "dateien": [
         "AustrianLawLean/UStG/DiagrammKleinunternehmer.lean",
         "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean"
+      ],
+      "bekannt": [
+        "NOR40282582"
       ]
     },
     {

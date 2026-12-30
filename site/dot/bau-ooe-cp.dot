@@ -1,0 +1,31 @@
+digraph "Carport in Oberösterreich" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Carport in Oberösterreich"; labelloc=t; fontname="Helvetica";
+  "cp0" [label="Sicher keine Schutzzone und\nkein geschütztes Ortsbild?", URL="docs/AustrianLawLean/OoeBauO/Querschnitt.html#AustrianLawLean.OoeBauO.verfahren", tooltip="Sicher keine Schutzzone und kein geschütztes Ortsbild?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025040/LOO40025040.html", fillcolor="#dbe9f7"];
+  "cp1" [label="Nur Dach und Stützen, an den\nSeiten offen?", URL="docs/AustrianLawLean/OoeBauO/Querschnitt.html#AustrianLawLean.OoeBauO.verfahren", tooltip="Nur Dach und Stützen, an den Seiten offen?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025040/LOO40025040.html", fillcolor="#f2f2f2"];
+  "cp2" [label="Bebaute Fläche (Außenmaße)\nhöchstens 15 m²?", URL="docs/AustrianLawLean/OoeBauO/Querschnitt.html#AustrianLawLean.OoeBauO.verfahren", tooltip="Bebaute Fläche (Außenmaße) höchstens 15 m²?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025040/LOO40025040.html", fillcolor="#f2f2f2"];
+  "cp3" [label="Liegt Ihr Grundstück im\nBauland (Flächenwidmungsplan)?", URL="docs/AustrianLawLean/OoeBauO/Querschnitt.html#AustrianLawLean.OoeBauO.verfahren", tooltip="Liegt Ihr Grundstück im Bauland (Flächenwidmungsplan)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025040/LOO40025040.html", fillcolor="#f2f2f2"];
+  "cp4" [label="Halten Sie sicher alle\nAbstände zu Grenzen und\nGebäuden ein?", URL="docs/AustrianLawLean/OoeBauO/Querschnitt.html#AustrianLawLean.OoeBauO.verfahren", tooltip="Halten Sie sicher alle Abstände zu Grenzen und Gebäuden ein?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025040/LOO40025040.html", fillcolor="#f2f2f2"];
+  "cp5" [label="Frei stehend, ein Geschoß, zu\nebener Erde (nicht angebaut,\nnicht angehoben)?", URL="docs/AustrianLawLean/OoeBauO/Querschnitt.html#AustrianLawLean.OoeBauO.verfahren", tooltip="Frei stehend, ein Geschoß, zu ebener Erde (nicht angebaut, nicht angehoben)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025040/LOO40025040.html", fillcolor="#f2f2f2"];
+  "cp6" [label="Bebaute Fläche höchstens\n50 m²?", URL="docs/AustrianLawLean/OoeBauO/Querschnitt.html#AustrianLawLean.OoeBauO.verfahren", tooltip="Bebaute Fläche höchstens 50 m²?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025040/LOO40025040.html", fillcolor="#f2f2f2"];
+  "cp-frei" [label="Frei: ohne Antrag\nsofort beginnen.\nWidmung, Abstände,\nBebauungsplan und\nandere Gesetze gelten\ntrotzdem.", URL="docs/AustrianLawLean/OoeBauO/Querschnitt.html#AustrianLawLean.OoeBauO.verfahren", tooltip="Frei: ohne Antrag sofort beginnen. Widmung, Abstände, Bebauungsplan und andere Gesetze gelten trotzdem.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025040/LOO40025040.html", fillcolor="#d0d0d0", peripheries=2];
+  "cp-anz" [label="Bauanzeige. 8 Wochen\nab vollständiger\nAnzeige warten. Früher\nnur mit schriftlicher\nMitteilung; bei\nAuflagen erst ab\nRechtskraft.", URL="docs/AustrianLawLean/OoeBauO/Querschnitt.html#AustrianLawLean.OoeBauO.verfahren", tooltip="Bauanzeige. 8 Wochen ab vollständiger Anzeige warten. Früher nur mit schriftlicher Mitteilung; bei Auflagen erst ab Rechtskraft.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025038/LOO40025038.html", fillcolor="#d0d0d0", peripheries=2];
+  "cp-offen" [label="Offen: Noch nicht\nbeginnen, erst\ndas Bauamt fragen.", URL="docs/AustrianLawLean/OoeBauO/Querschnitt.html#AustrianLawLean.OoeBauO.verfahren", tooltip="Offen: Noch nicht beginnen, erst das Bauamt fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025040/LOO40025040.html", fillcolor="#d0d0d0", peripheries=2];
+  "cp-offen2" [label="Offen: Noch nicht\nbeginnen.\nMit Wänden ist es eine\nGarage: andere Grenzen,\nmit einem Geschoß bis\n35 m² Anzeige, sonst\nBewilligung.", URL="docs/AustrianLawLean/OoeBauO/Querschnitt.html#AustrianLawLean.OoeBauO.verfahren", tooltip="Offen: Noch nicht beginnen. Mit Wänden ist es eine Garage: andere Grenzen, mit einem Geschoß bis 35 m² Anzeige, sonst Bewilligung.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025040/LOO40025040.html", fillcolor="#d0d0d0", peripheries=2];
+  "cp0" -> "cp1" [label="ja"];
+  "cp1" -> "cp2" [label="ja"];
+  "cp2" -> "cp3" [label="ja"];
+  "cp3" -> "cp4" [label="ja"];
+  "cp4" -> "cp5" [label="ja"];
+  "cp5" -> "cp-frei" [label="ja"];
+  "cp5" -> "cp-anz" [label="nein oder\nweiß nicht"];
+  "cp4" -> "cp-anz" [label="nein oder\nweiß nicht"];
+  "cp3" -> "cp-anz" [label="nein oder\nweiß nicht"];
+  "cp2" -> "cp6" [label="nein oder\nweiß nicht"];
+  "cp6" -> "cp-anz" [label="ja"];
+  "cp6" -> "cp-offen" [label="nein oder\nweiß nicht"];
+  "cp1" -> "cp-offen2" [label="nein oder\nweiß nicht"];
+  "cp0" -> "cp-offen" [label="nein oder\nweiß nicht"];
+}

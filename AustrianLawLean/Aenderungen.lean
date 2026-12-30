@@ -25,6 +25,13 @@ import AustrianLawLean.StPO.BeitragKostenAngeklagter
 import AustrianLawLean.StGB.Hehlerei
 import AustrianLawLean.VbVG.Geldbusse
 import AustrianLawLean.GrEStG.Tarif
+import AustrianLawLean.UGB.Rechnungslegung
+import AustrianLawLean.UStG.Ausfuhr
+import AustrianLawLean.UStG.Lieferung
+import AustrianLawLean.BAO.Pflichten120
+import AustrianLawLean.UGB.BilanzAnsatzInhalt
+import AustrianLawLean.UGB.PassivpostenWertansaetze
+import AustrianLawLean.UGB.UebergangNachhaltigkeitsbericht
 import AustrianLawLean.ZDG.Dauer
 import AustrianLawLean.ZDG.Bezuege
 import AustrianLawLean.FreiwG.Sozialjahr
@@ -98,6 +105,10 @@ Zitierte Fassungen (alle in `stand.json` erfasst):
   § 41 (`NOR40274881` vs. `NOR40280878`, ab 1. Jänner 2027), § 67 (`NOR40280879` vs. `NOR40280837`, ab 1. Jänner 2028),
   KStG § 24 (`NOR40269397` vs. `NOR40279876`, ab 1. Jänner 2028), BAO § 211 (`NOR40274683` vs. `NOR40274685`, ab
   1. Jänner 2027) und die Verordnung über Mitteilungen nach § 109a EStG (BGBl. II Nr. 336/2026, in keinem Modul)
+* UGB § 189 (`NOR40275554` vs. `NOR40283046`, ab Geschäftsjahren ab 1. Jänner 2027, BGBl. I Nr. 130/2026, § 906 Abs 58)
+* UGB § 198 (`NOR40258759` vs. `NOR40275557`, Abs 7 entfällt) und § 211 (`NOR40214163` vs. `NOR40275558`), Geschäftsjahre nach dem 31. Dezember 2026, BGBl. I Nr. 6/2026
+* BAO § 125 Abs 1 (`NOR40225602` vs. BGBl. I Nr. 129/2026 Art 13 Z 7a, ab Kalenderjahr 2027, § 323 Abs 93; die
+  RIS-Gesamtfassung zeigte die neue Zahl am 30. Dezember 2026 noch nicht)
 * ZDG § 7 Abs 2: Fassung bis 28. Dezember 2026 (`NOR40263249`) vs. Fassung ab 29. Dezember 2026 (`NOR40282451`,
   BGBl. I Nr. 126/2026; Inkrafttreten nach Art 49 Abs 1 B-VG, § 76c Abs 41 und 42 nennen noch „XX. XXXX. 202X“)
 * FreiwG § 7 Abs 1 Z 7: Fassung bis 31. Dezember 2026 vs. Fassung ab 1. Jänner 2027 (`NOR40282475`)
@@ -747,6 +758,48 @@ theorem test_grestg_jahresbetraege :
     GrEStG.Tarif.jahresbetrag 1050000 5 true true ⟨2026, 12, 29⟩ = .betrag 231000 ∧
     GrEStG.Tarif.jahresbetrag 1050000 5 true true ⟨2027, 9, 30⟩ = .betrag 231000 ∧
     GrEStG.Tarif.jahresbetrag 1050000 5 true true ⟨2027, 10, 1⟩ = .nichtZulaessig := by decide
+
+/-- Änderungstest § 189 UGB (BGBl. I Nr. 130/2026): Jedes Jahr 800 000 Euro Umsatz: für das Geschäftsjahr 2026 pflichtig, ab 2027 nicht
+    mehr (§ 906 Abs 58 Satz 2). Jedes Jahr 1 100 000 Euro: auch 2027 pflichtig. -/
+theorem test_ugb_189_grenze_2027 :
+    UGB.Rechnungslegung.pflicht ⟨2026, 12, 31⟩ (fun _ => 80000000) 4 = some true ∧
+    UGB.Rechnungslegung.pflicht ⟨2027, 1, 1⟩ (fun _ => 80000000) 4 = some false ∧
+    UGB.Rechnungslegung.pflicht ⟨2027, 1, 1⟩ (fun _ => 110000000) 4 = some true := by decide
+
+/-- Änderungstest § 125 BAO (BGBl. I Nr. 129/2026): Ein Hof mit 800 000 Euro Umsatz jedes Jahr ist 2026 buchführungspflichtig, 2027 nicht
+    mehr, weil schon die Umsätze 2025 und 2026 an einer Million gemessen werden. -/
+theorem test_bao_125_grenze_2027 :
+    BAO.Pflichten120.pflicht (fun _ => 80000000) 2026 = some true ∧
+    BAO.Pflichten120.pflicht (fun _ => 80000000) 2027 = some false := by decide
+
+/-- Änderungstest §§ 198, 211 UGB (BGBl. I Nr. 6/2026): Für Geschäftsjahre ab 2027 wird nach § 198 Abs 7 kein Disagio mehr neu
+    abgegrenzt (Fortführung alter Posten: § 908 Abs 11 Satz 3); der wesentliche Finanzierungsaufwand wirkt im Erfüllungsbetrag. -/
+theorem test_ugb_198_211_disagio_2027 :
+    UGB.BilanzAnsatzInhalt.disagio ⟨2026, 1, 1⟩ 100000 95000 = some 5000 ∧
+    UGB.BilanzAnsatzInhalt.disagio ⟨2027, 1, 1⟩ 100000 95000 = none ∧
+    UGB.PassivpostenWertansaetze.aufwandUeberLaufzeit ⟨2026, 1, 1⟩ .ja .ja = none ∧
+    UGB.PassivpostenWertansaetze.aufwandUeberLaufzeit ⟨2027, 1, 1⟩ .ja .ja = some .ja := by decide
+
+/-- Die Datumsgrenzen in den beiden Fachmodulen stimmen mit § 908 Abs 11 UGB überein. -/
+theorem test_ugb_198_211_uebergang_908 (d : Grundlagen.Datum) :
+    ((UGB.BilanzAnsatzInhalt.disagio d 2 1).isSome = UGB.UebergangNachhaltigkeitsbericht.paragraf198Abs7Anzuwenden d) ∧
+    ((UGB.PassivpostenWertansaetze.aufwandUeberLaufzeit d .ja .ja).isSome =
+      UGB.UebergangNachhaltigkeitsbericht.paragraf211Neu d) := by
+  unfold UGB.BilanzAnsatzInhalt.disagio UGB.PassivpostenWertansaetze.aufwandUeberLaufzeit
+    UGB.UebergangNachhaltigkeitsbericht.paragraf198Abs7Anzuwenden UGB.UebergangNachhaltigkeitsbericht.paragraf211Neu
+  constructor <;> split <;> simp_all
+
+/-! ## UStG, Abgabenänderungsgesetz 2026 (BGBl. I Nr. 129/2026), ab 1. Jänner 2027 -/
+
+/-- § 7 Abs 1 Z 3 lit c: Gepäckausfuhr ab 2027 erst bei mehr als 100 Euro (bis Ende 2026: 75 Euro), nach dem Tag der Lieferung. -/
+theorem test_ustg_7_gepaeck_100_euro_2027 :
+    UStG.Ausfuhr.gepaeckVoraussetzungen ⟨⟨2026, 12, 31⟩, ⟨2027, 1, 15⟩, false, 8000⟩ = true ∧
+    UStG.Ausfuhr.gepaeckVoraussetzungen ⟨⟨2027, 1, 1⟩, ⟨2027, 1, 15⟩, false, 8000⟩ = false := by decide
+
+/-- § 3 Abs 3a Z 2: ab 2027 zählt die Eigenschaft als Abnehmer nach Art 3 Abs 4 statt als Nichtunternehmer. -/
+theorem test_ustg_3_plattform_2027 :
+    UStG.Lieferung.schnittstelleZ2Greift ⟨2026, 12, 31⟩ true true false true true = false ∧
+    UStG.Lieferung.schnittstelleZ2Greift ⟨2027, 1, 1⟩ true true false true true = true := by decide
 
 /-- ZDG § 7 Abs 2 (BGBl. I Nr. 126/2026): Wer acht Monate Präsenzdienst geleistet hat, leistet bei Antritt bis 28. Dezember 2026
     noch mindestens vier, ab 29. Dezember 2026 mindestens sechs Monate Zivildienst. -/

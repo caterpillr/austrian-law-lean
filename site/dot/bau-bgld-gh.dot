@@ -1,0 +1,20 @@
+digraph "Gartenhaus im Burgenland" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Gartenhaus im Burgenland"; labelloc=t; fontname="Helvetica";
+  "gh0" [label="Sicher keine Schutzzone und\nkein geschütztes Ortsbild?", URL="docs/AustrianLawLean/BgldBauG/Querschnitt.html#AustrianLawLean.BgldBauG.verfahren", tooltip="Sicher keine Schutzzone und kein geschütztes Ortsbild?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40020734/LBG40020734.html", fillcolor="#dbe9f7"];
+  "gh1" [label="Bauland oder Grünfläche-\nHausgärten?", URL="docs/AustrianLawLean/BgldBauG/Querschnitt.html#AustrianLawLean.BgldBauG.verfahren", tooltip="Bauland oder Grünfläche- Hausgärten?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40020734/LBG40020734.html", fillcolor="#f2f2f2"];
+  "gh2" [label="Grundfläche aller Geschoße\nzusammen höchstens 20 m²?", URL="docs/AustrianLawLean/BgldBauG/Querschnitt.html#AustrianLawLean.BgldBauG.verfahren", tooltip="Grundfläche aller Geschoße zusammen höchstens 20 m²?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40020734/LBG40020734.html", fillcolor="#f2f2f2"];
+  "gh3" [label="Steht es frei (nicht an ein\nGebäude angebaut)?", URL="docs/AustrianLawLean/BgldBauG/Querschnitt.html#AustrianLawLean.BgldBauG.verfahren", tooltip="Steht es frei (nicht an ein Gebäude angebaut)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40020734/LBG40020734.html", fillcolor="#f2f2f2"];
+  "gh-mit" [label="Schriftliche\nMitteilung samt\nUnterlagen an die\nBaubehörde, mindestens\n14 Tage vor Baubeginn.\nNur wenn baupolizeiliche\nInteressen nicht\nwesentlich betroffen\nsind.", URL="docs/AustrianLawLean/BgldBauG/Querschnitt.html#AustrianLawLean.BgldBauG.verfahren", tooltip="Schriftliche Mitteilung samt Unterlagen an die Baubehörde, mindestens 14 Tage vor Baubeginn. Nur wenn baupolizeiliche Interessen nicht wesentlich betroffen sind.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40020734/LBG40020734.html", fillcolor="#d0d0d0", peripheries=2];
+  "gh-offen" [label="Offen: Noch nicht\nbeginnen, erst\ndas Bauamt fragen.", URL="docs/AustrianLawLean/BgldBauG/Querschnitt.html#AustrianLawLean.BgldBauG.verfahren", tooltip="Offen: Noch nicht beginnen, erst das Bauamt fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40020734/LBG40020734.html", fillcolor="#d0d0d0", peripheries=2];
+  "gh0" -> "gh1" [label="ja"];
+  "gh1" -> "gh2" [label="ja"];
+  "gh2" -> "gh3" [label="ja"];
+  "gh3" -> "gh-mit" [label="ja"];
+  "gh3" -> "gh-offen" [label="nein oder\nweiß nicht"];
+  "gh2" -> "gh-offen" [label="nein oder\nweiß nicht"];
+  "gh1" -> "gh-offen" [label="nein oder\nweiß nicht"];
+  "gh0" -> "gh-offen" [label="nein oder\nweiß nicht"];
+}

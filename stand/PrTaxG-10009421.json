@@ -1,0 +1,99 @@
+{
+  "gesetzesnummer": "10009421",
+  "indizes": [
+    "70/11 Sonstiges Schulen"
+  ],
+  "normen": [
+    {
+      "kurz": "PrTaxG",
+      "gesetzesnummer": "10009421",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40250473",
+      "hash": "sha256:5b7e4a45e58e2e89cd190b18bbc45dec026ece354167868d111b21948be47b85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/PrTaxG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "PrTaxG",
+      "gesetzesnummer": "10009421",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40250474",
+      "hash": "sha256:115486d2e9e0962205465675311aae787364daa7f5506181db853571c301ae6d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/PrTaxG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "PrTaxG",
+      "gesetzesnummer": "10009421",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12128713",
+      "hash": "sha256:073d861c1394aa7fbef7b6de3eb3227e0897321cdf707e7b53963122c918fc91",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/PrTaxG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "PrTaxG",
+      "gesetzesnummer": "10009421",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12120052",
+      "hash": "sha256:cd5eab0c74242eaee281364a27055114e05f19240013e478ad4a1ea7ef05ec3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/PrTaxG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "PrTaxG",
+      "gesetzesnummer": "10009421",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40250475",
+      "hash": "sha256:1c9de77ba9ffe870e1c587f6f2f9263e4714b5546d4ad15f66afb5b0c5527cb5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/PrTaxG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "PrTaxG",
+      "gesetzesnummer": "10009421",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "NOR40146768",
+      "hash": "sha256:17e5e333cc23e42fc7841557ed27b582aa40500394b412eae8bc5fde3005ae80",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/PrTaxG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "PrTaxG",
+      "gesetzesnummer": "10009421",
+      "art": "§",
+      "nummer": "6b",
+      "dokumentnummer": "NOR40182237",
+      "hash": "sha256:b44f5ffeccee55b97e1618d41f94380fe973c3beb9bdfd49708b65b8a1171beb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/PrTaxG/Entschaedigung.lean"
+      ]
+    }
+  ]
+}
