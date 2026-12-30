@@ -42,7 +42,8 @@ keine Treffer. Die Entscheidungstexte sind nicht durchsucht.
 * **Länger als drei Jahre:** nach Kalendertagen: Ein Dienstverhältnis vom 1. Jänner 2027 bis 31. Dezember 2029 dauert genau
   drei Jahre und ist nicht länger.
 * **Kundmachungsfrist:** rückwärts gerechnete Frist; keine Verschiebung an Wochenenden. Ein Kundmachungstag mit höherer
-  Monatszahl als der Prüfungstag, zu dem die zwei Monate nur durch Kürzen auf den Monatsletzten reichen, ist `offen`.
+  Tageszahl als der Prüfungstag, zu dem die zwei Monate nur durch Kürzen auf den Monatsletzten reichen, ist `offen`.
+* **Sechs Monate (Abs 7):** gerechnet ab der ersten Teilprüfung; der Wortlaut nennt keinen Beginn.
 * **Wiederholungsgrenze:** drei Antritte sind die erste Prüfung und zwei Wiederholungen.
 
 ## Geltungsbeginn
