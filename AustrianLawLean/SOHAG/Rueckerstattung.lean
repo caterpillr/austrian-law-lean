@@ -92,6 +92,16 @@ def mitFruehjahr2020 (a b : Datum) (w : Wertung) : Wertung :=
 
 /-! ## Aufrollung (§ 13 Abs 4) -/
 
+/-- § 13 Abs 4 Satz 1: ob eine Aufrollung zum Ausgleich monatlicher Überbezüge vorgenommen werden kann: bei wechselnden
+    Einkommen (nach VwGH Ra 2022/10/0131 regelmäßige, verschieden hohe), wechselnden Anspruchszeiten oder
+    Vorschussleistungen. „kann“: keine Pflicht; in anderen Fällen schweigt der Satz, deshalb `offen`, nie `nein`
+    (§ 13 Abs 5 wendet Abs 4 sinngemäß auf Leistungen Dritter an).
+    @key p13/abs4/satz1
+    @nicht-modelliert p13/abs4/satz3: Vorbehalt: Rückerstattung (§ 28) und Kostenersatz (§§ 30 bis 32) werden ohne Bezug zur Aufrollung gerechnet.
+    @nicht-modelliert p13/abs4/satz4-5: Anmerkung des RIS zur Novelle (LGBl. Nr. 6/2020), kein Norminhalt. -/
+def aufrollungErlaubt (wechselndesEinkommen wechselndeAnspruchszeiten vorschuss : Bool) : Wertung :=
+  if wechselndesEinkommen || wechselndeAnspruchszeiten || vorschuss then .ja else .offen
+
 /-- § 13 Abs 4 Satz 2: ob der monatliche Einbehalt die 15 % der zuerkannten Richtsätze nicht übersteigt.
     @key p13/abs4/satz2
     @nicht-modelliert p13/abs1: Auszahlung.
@@ -158,6 +168,12 @@ def rueckerstattungVerjaehrt (u : Unrecht) (zugekommen : Datum) : Wertung :=
   else if und u.verschwiegenOderFalsch (und u.bewusst u.eigeneVerhaeltnisse) = .ja then .nein
   else .offen
 
+/-- § 28 Abs 4 Satz 1: ob die Behörde über die Rückerstattung mit Bescheid absprechen muss: auf Antrag des Trägers der
+    Sozialhilfe, wenn kein Vergleich nach Abs 3 versucht wird oder zustande kommt. Ohne Antrag oder bei Vergleich
+    schweigt der Satz (`offen`). @key p28/abs4/satz1 -/
+def bescheidUeberRueckerstattung (vergleichZustande antragTraeger : Bool) : Wertung :=
+  if !vergleichZustande && antragTraeger then .ja else .offen
+
 /-- § 28 Abs 4 Satz 2: ob die Kürzung der laufenden Leistung zur Rückerstattung die 50 % nicht übersteigt.
     @key p28/abs4/satz2 -/
 def kuerzungHoechstgrenzeEingehalten (laufendCent kuerzungCent : Nat) : Bool :=
@@ -168,7 +184,7 @@ def kuerzungHoechstgrenzeEingehalten (laufendCent kuerzungCent : Nat) : Bool :=
 /-- § 30 Abs 2: ob der Ersatz gegenüber der leistungsbeziehenden Person nach diesem Absatz ausgeschlossen ist (`false`
     heißt nur, dass § 30 Abs 2 nicht greift: § 34 Abs 1 (wirtschaftliche Existenz) und Abs 5 (Nachsicht) bleiben): Leistungen für die
     Zeit vor der Volljährigkeit (Z 1), oder die Summe im Kalenderjahr übersteigt das Sechsfache des
-    Richtsatzes nicht (Z 2). @key p30/abs2/z1 @key p30/abs2/z2
+    Richtsatzes nicht (Z 2). @key p30/abs2/satz1 @key p30/abs2/z1 @key p30/abs2/z2 @key p30/abs2/s1
     @nicht-modelliert p30/abs1: Ersatz bei erworbenem Vermögen, Voraussetzung im Aufrufer.
     @nicht-modelliert p30/abs3: Haftung der Erben bis zum Wert des Nachlasses. -/
 def ersatzAusgeschlossen (vorVolljaehrigkeit : Bool) (summeImJahrCent basisCent : Nat) : Bool :=
@@ -198,8 +214,9 @@ def angehoerigenErsatzVerboten (wer : Angehoeriger) (bezugNachVolljaehrigkeit : 
 /-- § 33 Abs 1 Satz 1: letzter Tag, an dem ein Ersatzanspruch für Hilfe im Jahr `jahr` noch nicht verjährt ist. -/
 def verjaehrungsEnde (jahr : Nat) : Datum := ⟨jahr + 3, 12, 31⟩
 
-/-- § 33: ob der Anspruch am Tag `zugang` (Zugang der Geltendmachung) noch nicht verjährt ist. Sichergestellte
-    Ansprüche (§ 16 Abs 2) verjähren nie (Abs 2). @key p33/abs1/satz1 @key p33/abs2 -/
+/-- § 33: ob der Anspruch am Tag `zugang` (Zugang der Geltendmachung) noch nicht verjährt ist. Nur dieser Zugang an die
+    ersatzpflichtige Person unterbricht die Verjährung (Abs 1 Satz 2); was danach läuft, sagt der Text nicht.
+    Sichergestellte Ansprüche (§ 16 Abs 2) verjähren nie (Abs 2). @key p33/abs1/satz1 @key p33/abs1/satz2 @key p33/abs2 -/
 def geltendmachungRechtzeitig (jahr : Nat) (zugang : Datum) (sichergestellt : Bool) : Wertung :=
   if sichergestellt then .ja
   else rechtzeitigMitOderOhneVerschiebung (verjaehrungsEnde jahr) zugang
@@ -210,6 +227,14 @@ def geltendmachungRechtzeitig (jahr : Nat) (zugang : Datum) (sichergestellt : Bo
 def drittantragRechtzeitig (beginnHilfe antrag : Datum) : Wertung :=
   let ende := beginnHilfe.plusMonate 4
   mitFruehjahr2020 beginnHilfe ende (rechtzeitigMitOderOhneVerschiebung ende antrag)
+
+/-- § 35 Abs 2: Ein Anspruch nach Abs 1 besteht „nur, wenn“ der Antrag rechtzeitig ist (Z 1) und die helfende Person Ersatz
+    nach keiner anderen gesetzlichen Grundlage trotz angemessener Rechtsverfolgung erhält (Z 2). `nein`, wenn eine
+    Voraussetzung fehlt; sonst `offen`, weil noch Abs 1 (Dringlichkeit) zu prüfen ist. `rechtzeitig`: Ergebnis von
+    `drittantragRechtzeitig`; `andererErsatz`: sie erhält Ersatz aus anderem Grund; `rechtsverfolgung`: sie hat
+    angemessen versucht, ihn dort zu bekommen. @key p35/abs2/satz1 @key p35/abs2/z2 -/
+def drittanspruchNachAbs2 (rechtzeitig : Wertung) (andererErsatz : Bool) (rechtsverfolgung : Wertung) : Wertung :=
+  if rechtzeitig = .nein || andererErsatz || rechtsverfolgung = .nein then .nein else .offen
 
 /-- § 35 Abs 3: Ersatz höchstens bis zum Betrag, der bei Sozialhilfe aufgelaufen wäre. @key p35/abs3 -/
 def drittersatzCent (kostenCent sozialhilfeCent : Nat) : Nat := min kostenCent sozialhilfeCent
@@ -251,6 +276,14 @@ theorem drittersatz_grenzen (k s : Nat) : drittersatzCent k s ≤ k ∧ dritters
   ⟨Nat.min_le_left k s, Nat.min_le_right k s⟩
 
 /-! ## Beispiele -/
+
+example : aufrollungErlaubt true false false = .ja ∧ aufrollungErlaubt false true false = .ja ∧
+    aufrollungErlaubt false false true = .ja ∧ aufrollungErlaubt false false false = .offen ∧
+    bescheidUeberRueckerstattung false true = .ja ∧ bescheidUeberRueckerstattung true true = .offen ∧
+    bescheidUeberRueckerstattung false false = .offen ∧
+    drittanspruchNachAbs2 .ja false .ja = .offen ∧ drittanspruchNachAbs2 .nein false .ja = .nein ∧
+    drittanspruchNachAbs2 .ja true .ja = .nein ∧ drittanspruchNachAbs2 .ja false .nein = .nein ∧
+    drittanspruchNachAbs2 .offen false .offen = .offen := by decide
 
 example : einbehaltHoechstgrenzeEingehalten 100000 15000 = true ∧ einbehaltHoechstgrenzeEingehalten 100000 15001 = false ∧
     kuerzungHoechstgrenzeEingehalten 100000 50000 = true ∧ kuerzungHoechstgrenzeEingehalten 100000 50001 = false ∧

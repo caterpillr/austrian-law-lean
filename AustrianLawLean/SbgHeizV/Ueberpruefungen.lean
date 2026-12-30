@@ -62,11 +62,11 @@ Am 30. Dezember 2026 abgefragt: `ris.py judikatur "Heizungsanlagen-Verordnung" -
 
 * Der Anwendungsbereich (§ 1 Abs 2: nur Anlagen zur Raumheizung oder Warmwasserbereitung) wird vorausgesetzt.
 
-* § 24 Abs 2 (Inhalt der erstmaligen und wiederkehrenden Kontrolle), Abs 4 (Verständigung und Vermeidung der Heizperiode).
+* § 24 Abs 2 (Inhalt der erstmaligen und wiederkehrenden Kontrolle), Abs 4 Satz 3 (Verständigung und Vermeidung der Heizperiode).
 * § 25 Abs 2 und 3, § 26 Abs 2 bis 4, § 26a (Messverfahren, Beurteilungswert, kontinuierliche Überwachung), Anlage 2.
 * Der Umfang der außerordentlichen Überprüfung.
 * § 29 Abs 1 und 2 (Bekanntgabe, Meldung an die Landesregierung) und die vom Prüforgan festgesetzte angemessene Frist des Abs 4 (Wertung).
-* § 30 Abs 1 (Brennstofflager), Abs 2 Z 2 bis 4, Abs 3 Satz 1 und die Stilllegung von Kleinfeuerungsanlagen bei Grenzwerten des 2. Abschnitts (Satz 2 zweiter Fall), Abs 4 (Entsorgungsauftrag).
+* § 30 Abs 1 (Brennstofflager) und die Stilllegung von Kleinfeuerungsanlagen bei Grenzwerten des 2. Abschnitts (Satz 2 zweiter Fall), Abs 4 (Entsorgungsauftrag).
 * §§ 31 und 33 (Prüfberechtigte, Qualitätssicherung), §§ 34 bis 37; die Grenzwerte der §§ 18 bis 20a; Strafen (nicht in dieser Verordnung).
 
 Keine Rechtsauskunft. Siehe README.
@@ -176,6 +176,16 @@ example : pflichtAbs1 ⟨50000, false, 2000, false, .nein, false, false⟩ ⟨20
 /-- Laufende Nummer des Kalendermonats. -/
 def monatsIndex (d : Datum) : Nat := 12 * d.jahr + (d.monat - 1)
 
+/-- § 24 Abs 3 Satz 1: Die wiederkehrende Überprüfung fällt im Jahr `jahr` auf den Jahrestag der erstmaligen Inbetriebnahme. Ob sie in diesem Jahr überhaupt fällig ist, sagen die Intervalle der §§ 25 und 26; für Altanlagen gilt § 38 Abs 3 Z 1.
+
+@key 20000675/p24/abs3/satz1 -/
+def stichtagImJahr (erstInbetriebnahme : Datum) (jahr : Nat) : Datum :=
+  erstInbetriebnahme.plusJahre (jahr - erstInbetriebnahme.jahr)
+
+theorem stichtag_jahrestag :
+    stichtagImJahr ⟨2024, 3, 15⟩ 2027 = ⟨2027, 3, 15⟩ := by
+  decide
+
 /-- § 24 Abs 3 Satz 2: Liegt der Tag `pruefung` im Überprüfungszeitraum (drei Kalendermonate vor bis drei Kalendermonate nach dem Monat des Stichtages)?
 
 @key 20000675/p24/abs3/satz2 -/
@@ -222,6 +232,15 @@ inductive Pruefer where
   | pflichtEntfallen
   | offen
   deriving DecidableEq, Repr
+
+/-- § 24 Abs 4 Satz 1: Die über die Anlage Verfügungsberechtigten haben die Überprüfungen zu veranlassen und sich dabei eines Fachunternehmens oder einer Fachperson nach § 31 zu bedienen. `veranlasst`: sie haben sie veranlasst; `fachkraft`: eine Stelle nach § 31 hat geprüft.
+
+@key 20000675/p24/abs4/satz1 -/
+def veranlassungErfuellt (veranlasst fachkraft : Bool) : Bool := veranlasst && fachkraft
+
+theorem veranlassung_faelle :
+    veranlassungErfuellt true true = true ∧ veranlassungErfuellt true false = false ∧ veranlassungErfuellt false true = false := by
+  decide
 
 /-- § 24 Abs 4 Satz 2 und Abs 5: Die Überwachungsstelle prüft, soweit nicht spätestens zu Beginn des Überprüfungszeitraumes schriftlich eine andere prüfberechtigte Person angekündigt wird.
 `schriftlich`: Tag der schriftlichen Mitteilung (`none`: keine); `beginn`: erster Tag des Zeitraums; `anderePersonGeprueft`: eine andere prüfberechtigte Person hat schon überprüft.
@@ -579,6 +598,76 @@ theorem info_frist :
     infoWegenFehlenderPruefung false ⟨2026, 6, 1⟩ none ⟨2026, 9, 1⟩ = .nein := by
   decide +kernel
 
+/-- § 30 Abs 2: Die Überwachungsstelle hat die Behörde unverzüglich zu informieren, wenn einer der vier Fälle vorliegt. `fehlt`: Ergebnis von `infoWegenFehlenderPruefung` (Z 1); `nichtBehoben`: festgestellte Mängel sind nicht fristgerecht behoben (Z 2); `verfeuert`: unzulässige Brenn- oder Kraftstoffe werden verfeuert, `vorbereitet`: sie sind augenscheinlich zum Verfeuern vorbereitet (Z 3); `gefahr`: Gefahr im Verzug (Z 4). `nein` heißt nur, dass Abs 2 keine Pflicht begründet.
+
+@key 20000675/p30/abs2/satz1
+@key 20000675/p30/abs2/z2
+@key 20000675/p30/abs2/z3
+@key 20000675/p30/abs2/z4 -/
+def behoerdeInformieren (fehlt : Wertung) (nichtBehoben verfeuert : Bool) (vorbereitet gefahr : Wertung) : Wertung :=
+  Wertung.oder fehlt (Wertung.oder (Wertung.ofBool nichtBehoben)
+    (Wertung.oder (Wertung.ofBool verfeuert) (Wertung.oder vorbereitet gefahr)))
+
+theorem informieren_faelle :
+    behoerdeInformieren .nein false false .nein .nein = .nein ∧ behoerdeInformieren .ja false false .nein .nein = .ja ∧
+    behoerdeInformieren .nein true false .nein .nein = .ja ∧ behoerdeInformieren .nein false true .nein .nein = .ja ∧
+    behoerdeInformieren .nein false false .ja .nein = .ja ∧ behoerdeInformieren .nein false false .nein .ja = .ja ∧
+    behoerdeInformieren .nein false false .nein .offen = .offen := by
+  decide
+
+/-! Mutation: Die Reihenfolge der vier Gründe in `behoerdeInformieren` zu vertauschen ändert nichts, weil `oder` kommutativ ist (gleichwertiger Mutant). -/
+
+/-- Was die Behörde bei einem festgestellten Verstoß zu tun hat. -/
+inductive Behoerdenfolge where
+  /-- Abstellung auftragen oder den sonst zuständigen Stellen Mitteilung machen. -/
+  | abstellungOderMitteilung
+  /-- § 30 Abs 3 erster Satz verlangt nichts. -/
+  | keine
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 30 Abs 3 erster Satz: Folge bei festgestellten Verstößen nach Abs 2 (`festgestellt`).
+
+@key 20000675/p30/abs3/satz1 -/
+def behoerdeFolge (festgestellt : Wertung) : Behoerdenfolge :=
+  match festgestellt with
+  | .ja => .abstellungOderMitteilung
+  | .nein => .keine
+  | .offen => .offen
+
+theorem behoerde_folge_faelle :
+    behoerdeFolge .ja = .abstellungOderMitteilung ∧ behoerdeFolge .nein = .keine ∧ behoerdeFolge .offen = .offen := by
+  decide
+
+/-! ## Altanlagen: Übergang 2010 (§ 38 Abs 3) -/
+
+/-- § 38 Abs 3 erster Satz: Die Ziffern gelten für Feuerungsanlagen, die vor dem 1. Juli 2010 errichtet wurden.
+
+@key 20000675/p38/abs3/satz1 -/
+def altanlage (errichtet : Datum) : Bool := Datum.lt errichtet ⟨2010, 7, 1⟩
+
+/-- § 38 Abs 3 Z 2: Verfügungsberechtigte nicht fanggebundener Altanlagen mussten bis längstens 1. Jänner 2011 eine Überwachungsstelle einsetzen. `none`: die Ziffer erfasst die Anlage nicht.
+
+@key 20000675/p38/abs3/z2 -/
+def ueberwachungsstelleRechtzeitig (errichtet : Datum) (fanggebunden : Bool) (eingesetzt : Datum) : Option Wertung :=
+  if altanlage errichtet && !fanggebunden then some (fristgerecht ⟨2011, 1, 1⟩ eingesetzt) else none
+
+/-- § 38 Abs 3 Z 3: Die Gasverteilerunternehmen mussten die Liste der angeschlossenen Feuerungsanlagen bis spätestens 1. Jänner 2011 übermitteln.
+
+@key 20000675/p38/abs3/z3 -/
+def gaslisteRechtzeitig (uebermittelt : Datum) : Wertung := fristgerecht ⟨2011, 1, 1⟩ uebermittelt
+
+/-- Am 1. Juli 2010 errichtet ist keine Altanlage; der 1. Jänner 2011 ist ein Samstag, der 3. Jänner bleibt offen, der 4. ist zu spät. -/
+theorem uebergang_2011 :
+    altanlage ⟨2010, 6, 30⟩ = true ∧ altanlage ⟨2010, 7, 1⟩ = false ∧
+    ueberwachungsstelleRechtzeitig ⟨2005, 1, 1⟩ false ⟨2011, 1, 1⟩ = some .ja ∧
+    ueberwachungsstelleRechtzeitig ⟨2005, 1, 1⟩ false ⟨2011, 1, 4⟩ = some .nein ∧
+    ueberwachungsstelleRechtzeitig ⟨2005, 1, 1⟩ true ⟨2011, 1, 1⟩ = none ∧
+    ueberwachungsstelleRechtzeitig ⟨2012, 1, 1⟩ false ⟨2011, 1, 1⟩ = none ∧
+    gaslisteRechtzeitig ⟨2011, 1, 1⟩ = .ja ∧ gaslisteRechtzeitig ⟨2011, 1, 4⟩ = .nein ∧
+    ueberwachungsstelleRechtzeitig ⟨2005, 1, 1⟩ false ⟨2011, 1, 2⟩ = some .offen ∧ gaslisteRechtzeitig ⟨2011, 1, 2⟩ = .offen := by
+  decide +kernel
+
 /-- § 30 Abs 3 Satz 2 erster Fall (nicht der zweite zu Kleinfeuerungen): Stilllegung bei fruchtlosem Ablauf der Frist zur Behebung von Mängeln nach § 29 Abs 3.
 
 @key 20000675/p30/abs3/satz2 -/
@@ -609,6 +698,8 @@ theorem pruefbericht_frist :
 Nicht modellierte Stellen mit Grund:
 
 @nicht-modelliert 20000675/p24/abs2: Prüfliste der Inhalte (Typenschild, Verbrennungsluft, Förderdruck), ohne Zahl und Rechtsfolge
+@nicht-modelliert 20000675/p24/abs4/satz3: „rechtzeitig“ verständigen und die Heizperiode „möglichst“ vermeiden sind unbestimmt und ohne Rechtsfolge
+@nicht-modelliert 20000675/p27/abs2/satz2: Der Mindestumfang verweist auf die Messungen nach § 25 Abs 2 und Anlage 2, die nicht modelliert sind
 @nicht-modelliert 20000675/p25/abs2: Messverfahren nach den Regeln der Technik und Anlage 2
 @nicht-modelliert 20000675/p25/abs3: Beurteilung von Messwerten gegen die Grenzwerte der §§ 18 bis 20a, die nicht modelliert sind
 @nicht-modelliert 20000675/p26/abs2: Messverfahren bei der umfassenden Überprüfung

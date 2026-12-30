@@ -3,7 +3,7 @@ import AustrianLawLean.SbgHeizV.Errichtung
 /-!
 # Meldung einer Heizung in Salzburg für die Übersicht (§ 12 Abs 2 HeizV 2010)
 
-Errichtung, Austausch und Stilllegung sind binnen vier Wochen der Überwachungsstelle zu melden (§ 12 Abs 2).
+Errichtung, Austausch (auch wesentlicher Teile) und Stilllegung sind binnen vier Wochen der Überwachungsstelle zu melden (§ 12 Abs 2).
 
 Keine Rechtsauskunft. Siehe README.
 -/

@@ -37,4 +37,11 @@ theorem sohag_frist_bescheidantrag :
     bescheidantragRechtzeitig ⟨2026, 3, 7⟩ ⟨2026, 3, 23⟩ = ja ∧
     bescheidantragRechtzeitig ⟨2026, 3, 7⟩ ⟨2026, 3, 24⟩ = nein := by decide +kernel
 
+/-- Weitergewährung: bei Antrag am 10. März 2026 und Entscheidung danach steht § 24 Abs 1 Satz 4 einem Beginn am 1. März
+entgegen, ab dem 10. März nicht. -/
+theorem sohag_weitergewaehrung_antrag :
+    weitergewaehrungZulaessig true ja = ja ∧
+    beginnNichtGesperrt ⟨2025, 3, 1⟩ ⟨2026, 3, 10⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ = nein ∧
+    beginnNichtGesperrt ⟨2025, 3, 1⟩ ⟨2026, 3, 10⟩ ⟨2026, 3, 10⟩ ⟨2026, 4, 1⟩ = ja := by decide +kernel
+
 end AustrianLawLean.Alltagsfristen.SOHAG

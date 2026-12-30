@@ -73,10 +73,8 @@ sie nicht, die frühere Fassung verlangte sie („weiterhin“). (3) Eine Summe 
 
 ## Nicht modelliert
 
-* Die Kürzung oder Nichtgewährung im Einzelfall über Abs 1 hinaus (Abs 4), der Schutz des Wohnbedarfs der
-  Angehörigen (Abs 7 und Satz 2 des § 7 Abs 4a), die Aufzählung der fehlenden Bereitschaft (Abs 2 Z 1 und 2),
-  Ermahnung vor der Kürzung in der Fassung 2020 bis 2022, Vorrang der Geldleistung beim Anrechnen (Abs 6
-  Satz 2).
+* Die Kürzung oder Nichtgewährung im Einzelfall über Abs 1 hinaus (Abs 4), die Aufzählung der fehlenden Bereitschaft (Abs 2 Z 1 und 2),
+  Ermahnung vor der Kürzung in der Fassung 2020 bis 2022, die Sachleistungen nach Abs 7 Satz 2.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -134,8 +132,7 @@ def recht (verletzung bescheid : Datum) (altGekuerzt : Bool) : Recht :=
 /-- Die Kürzung der Stufe `stufe`: `none` heißt, das Modell kennt keinen sicheren Wert. 2020 bis 2022 ging bei
     Verletzungen nach Abs 1 Z 1 eine einmalige Ermahnung voraus (§ 19 Abs 2 alt); die Stufe zählt erst danach.
     @nicht-modelliert p19/abs2: Beispiele fehlender Bereitschaft; der Fall der Z 3 ist in `folge` eine Eingabe.
-    @nicht-modelliert p19/abs4: weitere Kürzung im Einzelfall, Ermessen ohne Grenze.
-    @nicht-modelliert p19/abs7: Schutz des Wohnbedarfs der Angehörigen, eine Wertung am Einzelfall. -/
+    @nicht-modelliert p19/abs4: weitere Kürzung im Einzelfall, Ermessen ohne Grenze. -/
 def kuerzung (stufe : Nat) (verletzung bescheid : Datum) (altGekuerzt : Bool) : Option Kuerzung :=
   match recht verletzung bescheid altGekuerzt with
   | .alt => tabelleAlt stufe
@@ -154,6 +151,38 @@ def integrationProzent : Nat := 25
 /-- § 19 Abs 5 Satz 2: Dauer in Monaten: die Dauer der Pflichtverletzung, mindestens drei.
     @key p19/abs5/satz2 -/
 def integrationMonate (dauerVerletzung : Nat) : Nat := max 3 dauerVerletzung
+
+/-- Ergebnis des § 19 Abs 5. -/
+inductive Integrationsfolge where
+  | kuerzt (k : Kuerzung)
+  | keineNachAbs5
+  deriving DecidableEq, Repr
+
+/-- § 19 Abs 5: Bei schuldhafter Verletzung der Pflichten nach § 16c Abs 1 Integrationsgesetz wird, unabhängig von einer
+    Kürzung nach Abs 1, um 25 % für die Dauer der Verletzung, mindestens drei Monate, gekürzt. `none`: die Schuld ist
+    nicht geklärt. @key p19/abs5/satz1 -/
+def integrationKuerzung (schuldhaftVerletzt : Wertung) (dauerVerletzung : Nat) : Option Integrationsfolge :=
+  match schuldhaftVerletzt with
+  | .ja => some (.kuerzt ⟨integrationProzent, integrationMonate dauerVerletzung⟩)
+  | .nein => some .keineNachAbs5
+  | .offen => none
+
+/-- § 19 Abs 6 Satz 1: Berechnungsgrundlage für die Kürzung nach Abs 1 bis 5 sind die der Person grundsätzlich
+    zustehenden Richtsätze und Zuschläge nach § 7 Abs 2 bis 4 (in Cent). @key p19/abs6/satz1 -/
+def berechnungsgrundlage (richtsaetzeCent zuschlaegeCent : Nat) : Nat := richtsaetzeCent + zuschlaegeCent
+
+/-- § 19 Abs 6 Satz 2: Die Kürzung ist vorrangig auf die Geldleistung anzurechnen. Ergebnis: Teil, der von der
+    Geldleistung abgeht, und Rest. @key p19/abs6/satz2 -/
+def anrechnung (kuerzungCent geldCent : Nat) : Nat × Nat :=
+  (min kuerzungCent geldCent, kuerzungCent - geldCent)
+
+/-- § 19 Abs 7 Satz 1, sinngemäß auch für die Halbierung nach § 7 Abs 4a (dort Satz 2): Die Deckung des Wohnbedarfs
+    unterhaltsberechtigter Angehöriger im Haushalt darf durch Sanktionen nicht gefährdet werden. `ja`: die Sanktion
+    steht dem nicht entgegen. `gefaehrdet`: die Sanktion würde den Wohnbedarf gefährden (Einzelfall).
+    @key p19/abs7/satz1 @key p7/abs4a/satz2
+    @nicht-modelliert p19/abs7/satz2: „soll vorzugsweise“ Sachleistungen, Ordnungsvorschrift. -/
+def sanktionWahrtWohnbedarf (unterhaltsberechtigteImHaushalt : Bool) (gefaehrdet : Wertung) : Wertung :=
+  if unterhaltsberechtigteImHaushalt then nicht gefaehrdet else .ja
 
 /-- Betrag der Kürzung in Cent, nur wenn er auf den Cent aufgeht. -/
 def betrag (grundlageCent prozent : Nat) : Option Nat :=
@@ -207,6 +236,7 @@ def wiedergewaehrungNichtGesperrt (einstellung gewaehrung : Datum)
     Abs 4a (oder ein Fall des § 12 Abs 3) nicht glaubhaft gemacht oder nachgewiesen ist. `antrag` ist der Tag der
     Antragstellung, `tag` der Bezugstag; in Cent, nur wenn die Hälfte aufgeht. Bezug vor der Novelle: keine Kürzung
     dieser Art. Antrag vor, Bezug nach der Novelle ohne Nachweis: `none`. @key p7/abs4a/satz1
+    @nicht-modelliert p7/abs4a/satz3-4: Anmerkung des RIS zur Novelle (LGBl. Nr. 98/2025), kein Norminhalt.
     @nicht-modelliert p7/abs1: Form und Zahl der Leistungen (zwölfmal im Jahr), keine Rechenfolge hier.
     @nicht-modelliert p7/abs2: Richtsätze, gerechnet in `SOHAG/Richtsaetze.lean`.
     @nicht-modelliert p7/abs3: Alleinerzieherbonus, gerechnet in `SOHAG/Richtsaetze.lean`.
@@ -276,6 +306,13 @@ example : folge ⟨2026, 7, 1⟩ true false false .ja = .einstellung ∧ folge �
     wiedergewaehrungNichtGesperrt ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ .ja .nein = .ja ∧
     wiedergewaehrungNichtGesperrt ⟨2025, 3, 1⟩ ⟨2025, 5, 1⟩ .nein .nein = .ja ∧
     wiedergewaehrungNichtGesperrt ⟨2025, 12, 1⟩ ⟨2026, 3, 1⟩ .nein .nein = .offen := by decide +kernel
+
+/-- Beispiele zu § 19 Abs 5 bis 7. -/
+example : integrationKuerzung .ja 1 = some (.kuerzt ⟨25, 3⟩) ∧ integrationKuerzung .nein 1 = some .keineNachAbs5 ∧
+    integrationKuerzung .offen 1 = none ∧ berechnungsgrundlage 100000 12000 = 112000 ∧
+    anrechnung 30000 100000 = (30000, 0) ∧ anrechnung 30000 20000 = (20000, 10000) ∧
+    sanktionWahrtWohnbedarf true .ja = .nein ∧ sanktionWahrtWohnbedarf true .nein = .ja ∧
+    sanktionWahrtWohnbedarf true .offen = .offen ∧ sanktionWahrtWohnbedarf false .ja = .ja := by decide
 
 /-- Beispiele zu § 7 Abs 4a. -/
 example : richtsatzNachAbs4a ⟨2026, 2, 1⟩ ⟨2026, 3, 1⟩ 100000 false = some 50000 ∧

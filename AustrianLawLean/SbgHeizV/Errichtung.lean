@@ -43,16 +43,13 @@ Am 30. Dezember 2026 abgefragt: `ris.py judikatur "Heizungsanlagen-Verordnung" -
 ## Nicht modelliert
 
 * Der Anwendungsbereich (§ 1 Abs 2: nur Anlagen zur Raumheizung oder Warmwasserbereitung) wird vorausgesetzt.
-* § 12 Abs 4 Satz 2 (Aufbewahrung des Anlagendatenblatts auf die Dauer des Bestandes).
-* § 21: dass Pellets und Hackgut nur aus naturbelassenem unbehandeltem Holz sein dürfen, und Unterschiede zwischen Feuerungsanlagen und Blockheizkraftwerken bei den Brennstoffen.
-
 * § 12 Abs 5 (Einzelraumheizgeräte werden nicht in der Datenbank erfasst; die Meldepflicht bleibt).
-* § 12 Abs 1 (Verweis auf Bau- und Gassicherheitsrecht), Abs 2 Z 1 bis 5 und Abs 2a Z 1 bis 4 (Inhalt der Meldung), Abs 3 Z 1 und 2 (Mitteilung der Anlagennummer).
+* § 12 Abs 1 (Verweis auf Bau- und Gassicherheitsrecht), Abs 2 Z 1 bis 5 und Abs 2a Z 1 bis 4 (Inhalt der Meldung).
 * § 13 (Anforderungen beim Errichten: Pufferspeicher, Dimensionierung, Brennwerttechnik), § 14 Abs 2 und 3 (Förderdruck, Betriebsbereitschaftsverluste), § 16 bis 20a (Betrieb und Grenzwerte), § 22 (Lagerung).
 * § 15 Abs 3 bis 5 und die Abweichungen wegen unverhältnismäßig großen Aufwands.
-* § 21 Abs 1: technische Anforderungen an gasförmige und flüssige Kraftstoffe und an biogene Brennstoffe (Herkunft); Schwefelgehalte der Heizöle extra leicht.
-* § 23 Abs 1 bis 3 und 6 (Pflichten, Berichte).
-* § 38 Abs 1 und 2 (Außerkrafttreten, Kleinfeuerungen) und Abs 3 Z 2 und 3; § 39 Abs 1, 3, 5 und 6.
+* § 21 Abs 1: Die Herkunftsbeschreibungen von Flüssiggas, Biogas und Kohle werden nicht geprüft; die Art ist Eingabe.
+* § 23 Abs 1 (Sammelpflicht), Abs 6 (An- und Abfahrzeiten), das Zugänglichmachen der Unterlagen für die Prüforgane.
+* § 38 Abs 1 und 2 (Außerkrafttreten, Kleinfeuerungen); § 39 Abs 1, 3, 5 und 6.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -62,7 +59,7 @@ namespace AustrianLawLean.SbgHeizV.Errichtung
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
-open AustrianLawLean.SbgHeizV.Ueberpruefungen (fristgerecht vierWochenNach)
+open AustrianLawLean.SbgHeizV.Ueberpruefungen (fristgerecht vierWochenNach Pflicht)
 
 /-! ## Meldungen und Unterlagen (§§ 12, 23) -/
 
@@ -92,6 +89,61 @@ def erfassungRechtzeitig (eingang erfasst : Datum) : Wertung :=
 theorem erfassungsfrist :
     erfassungRechtzeitig ⟨2027, 10, 4⟩ ⟨2027, 10, 18⟩ = .ja ∧ erfassungRechtzeitig ⟨2027, 10, 4⟩ ⟨2027, 10, 19⟩ = .nein := by
   decide +kernel
+
+/-- Wer die Anlagennummer nach § 12 Abs 3 zweiter Satz bekommt. -/
+inductive NummernEmpfaenger where
+  | verfuegungsberechtigte
+  | pruefOrgan
+  deriving DecidableEq, Repr
+
+/-- § 12 Abs 3 zweiter Satz, Z 1 und 2: Die Überwachungsstelle teilt die Anlagennummer umgehend den Verfügungsberechtigten mit, den Prüforganen nur, wenn die Verfügungsberechtigten das verlangen (`verlangt`). Eine Zahl für „umgehend“ nennt der Text nicht.
+
+@key 20000675/p12/abs3/satz2
+@key 20000675/p12/abs3/z1
+@key 20000675/p12/abs3/z2 -/
+def anlagennummerMitzuteilen (an : NummernEmpfaenger) (verlangt : Bool) : Bool :=
+  match an with
+  | .verfuegungsberechtigte => true
+  | .pruefOrgan => verlangt
+
+theorem anlagennummer_faelle :
+    anlagennummerMitzuteilen .verfuegungsberechtigte false = true ∧ anlagennummerMitzuteilen .pruefOrgan false = false ∧
+    anlagennummerMitzuteilen .pruefOrgan true = true := by
+  decide
+
+/-- § 12 Abs 4 Satz 2: Das Anlagendatenblatt ist für die Dauer des Bestandes der Anlage bei ihr aufzubewahren. `bestandEndet`: letzter Tag des Bestandes (`none`: die Anlage besteht).
+
+@key 20000675/p12/abs4/satz2 -/
+def datenblattNochAufzubewahren (bestandEndet : Option Datum) (heute : Datum) : Bool :=
+  bestandEndet.all fun ende => Datum.le heute ende
+
+theorem datenblatt_bestand :
+    datenblattNochAufzubewahren none ⟨2060, 1, 1⟩ = true ∧ datenblattNochAufzubewahren (some ⟨2040, 3, 1⟩) ⟨2040, 3, 1⟩ = true ∧
+    datenblattNochAufzubewahren (some ⟨2040, 3, 1⟩) ⟨2040, 3, 2⟩ = false := by
+  decide
+
+/-- § 23 Abs 2: Prüfberichte sind für jede Anlage, die zu überprüfen oder zu inspizieren ist, im Aufstellungsraum sicher zu verwahren. Eine Dauer nennt der Text nicht. `pflicht`: Ergebnis nach § 24 Abs 1. Von der Überprüfung ausgenommene Anlagen können noch zu inspizieren sein, deshalb dort offen.
+
+@key 20000675/p23/abs2 -/
+def pruefberichtZuVerwahren (pflicht : Pflicht) : Wertung :=
+  match pflicht with
+  | .wiederkehrend | .nutzungskontrolleZweiJahre => .ja
+  | .ausgenommen | .offen => .offen
+
+theorem pruefbericht_verwahren_faelle :
+    pruefberichtZuVerwahren .wiederkehrend = .ja ∧ pruefberichtZuVerwahren .nutzungskontrolleZweiJahre = .ja ∧
+    pruefberichtZuVerwahren .ausgenommen = .offen ∧ pruefberichtZuVerwahren .offen = .offen := by
+  decide
+
+/-- § 23 Abs 3: Belege über die Brenn- und Kraftstoffe (Rechnungen, Lieferscheine) sind zumindest bis zur nächsten wiederkehrenden Überprüfung aufzubewahren. `true`: Diese Bestimmung verlangt das Aufheben noch.
+
+@key 20000675/p23/abs3 -/
+def belegeNochAufzubewahren (naechsteUeberpruefung heute : Datum) : Bool :=
+  Datum.le heute naechsteUeberpruefung
+
+theorem belege_grenze :
+    belegeNochAufzubewahren ⟨2027, 5, 10⟩ ⟨2027, 5, 10⟩ = true ∧ belegeNochAufzubewahren ⟨2027, 5, 10⟩ ⟨2027, 5, 11⟩ = false := by
+  decide
 
 /-- § 12 Abs 2a: zusätzliche Daten (Inbetriebnahme, NACE-Code, Betriebsstunden, geplante Änderungen) sind ab 1 MW Brennstoffwärmeleistung zu melden (neu und bestehend).
 
@@ -211,8 +263,23 @@ theorem zusammenrechnung_grenzen :
 /-- Beginn der Fassung von § 21. -/
 def ab21 : Datum := ⟨2021, 7, 1⟩
 
-/-- Brennstoffarten, soweit § 21 an ihnen eine Grenze anknüpft. -/
+/-- Brenn- und Kraftstoffe nach der Tabelle des § 21 Abs 1 und sonstige (Abs 3). -/
 inductive Brennstoff where
+  | erdgas
+  /-- Flüssiggas: Propan, Propen, Butan, Buten und Gemische. -/
+  | fluessiggas
+  /-- Biogas, auch Klär- und Deponiegas. -/
+  | biogas
+  /-- Holzgas: die Tabelle beschreibt es als Gas aus naturbelassenem unbehandeltem Holz. -/
+  | holzgas (ausNaturbelassenemHolz : Bool)
+  /-- Heizöl extra leicht, schwefelfrei oder mit biogenen Komponenten; `schwefel` in Zehntausendstel Massenprozent (10 sind 0,0010 %). -/
+  | heizoelExtraLeicht (schwefel : Nat)
+  /-- Holz- und Rindenpellets. -/
+  | pellets (naturbelassen : Bool)
+  | hackgut (naturbelassen : Bool)
+  | diesel
+  /-- Biogene Kraftstoffe. -/
+  | biogenerKraftstoff (ueberwiegendNaturbelassen : Bool)
   /-- `schwefel` in Hundertstel Massenprozent. -/
   | heizoelLeicht (schwefel : Nat)
   /-- `schwefel` in Hundertstel Massenprozent. -/
@@ -230,7 +297,7 @@ inductive Brennstoff where
   | sonstig (geeignet bewilligt : Bool)
 
 /-- § 21: Darf der Brennstoff verfeuert werden? `.ja` heißt: diese Bestimmung steht (nach den modellierten Grenzen) nicht im Weg.
-`bhkw`: Blockheizkraftwerk. Die Tabelle erlaubt die drei Heizöle „nur in Feuerungsanlagen“ über der Grenze; ob sie im Blockheizkraftwerk zulässig sind, bleibt offen (Lesart). Ein zu hoher Schwefelgehalt schadet immer.
+`bhkw`: Blockheizkraftwerk. Diesel und biogene Kraftstoffe führt die Tabelle als Kraftstoffe; ob sie in einer Feuerungsanlage zulässig sind, bleibt offen (Lesart). Die Tabelle erlaubt die drei Heizöle „nur in Feuerungsanlagen“ über der Grenze; ob sie im Blockheizkraftwerk zulässig sind, bleibt offen (Lesart). Ein zu hoher Schwefelgehalt schadet immer.
 
 @key 20000675/p21/abs1
 @key 20000675/p21/abs2
@@ -238,6 +305,12 @@ inductive Brennstoff where
 def zulaessig (b : Brennstoff) (bhkw : Bool) (nwlW bwlW : Nat) (stichtag : Datum) : Wertung :=
   if Datum.lt stichtag ab21 then .offen else
   match b with
+  | .erdgas | .fluessiggas | .biogas => .ja
+  | .holzgas natur => if natur then .ja else .nein
+  | .heizoelExtraLeicht s => if s ≤ 10 then .ja else .nein
+  | .pellets natur | .hackgut natur => if natur then .ja else .nein
+  | .diesel => if bhkw then .ja else .offen
+  | .biogenerKraftstoff natur => if !natur then .nein else if bhkw then .ja else .offen
   | .heizoelLeicht s => if 20 < s then .nein else if bhkw then .offen else if 400000 < nwlW then .ja else .nein
   | .heizoelMittel s =>
     if 40 < s then .nein
@@ -250,6 +323,20 @@ def zulaessig (b : Brennstoff) (bhkw : Bool) (nwlW bwlW : Nat) (stichtag : Datum
   | .stueckholz natur w => if natur && decide (w ≤ 20) then .ja else .nein
   | .anzuendmaterial nur => if nur then .ja else .nein
   | .sonstig geeignet bewilligt => if geeignet && bewilligt then .ja else .nein
+
+/-- Gas, Heizöl extra leicht, Pellets, Hackgut und die Kraftstoffe, je mit ihrer Grenze. -/
+theorem sbgheizv_gas_holz_oel :
+    zulaessig .erdgas false 20000 25000 ⟨2026, 1, 1⟩ = .ja ∧ zulaessig .fluessiggas false 20000 25000 ⟨2026, 1, 1⟩ = .ja ∧
+    zulaessig .biogas true 20000 25000 ⟨2026, 1, 1⟩ = .ja ∧ zulaessig (.holzgas true) false 20000 25000 ⟨2026, 1, 1⟩ = .ja ∧
+    zulaessig (.holzgas false) false 20000 25000 ⟨2026, 1, 1⟩ = .nein ∧
+    zulaessig (.heizoelExtraLeicht 10) false 20000 25000 ⟨2026, 1, 1⟩ = .ja ∧ zulaessig (.heizoelExtraLeicht 11) false 20000 25000 ⟨2026, 1, 1⟩ = .nein ∧
+    zulaessig (.pellets true) false 20000 25000 ⟨2026, 1, 1⟩ = .ja ∧ zulaessig (.pellets false) false 20000 25000 ⟨2026, 1, 1⟩ = .nein ∧
+    zulaessig (.hackgut true) false 20000 25000 ⟨2026, 1, 1⟩ = .ja ∧ zulaessig (.hackgut false) false 20000 25000 ⟨2026, 1, 1⟩ = .nein ∧
+    zulaessig .diesel true 20000 25000 ⟨2026, 1, 1⟩ = .ja ∧ zulaessig .diesel false 20000 25000 ⟨2026, 1, 1⟩ = .offen ∧
+    zulaessig (.biogenerKraftstoff true) true 20000 25000 ⟨2026, 1, 1⟩ = .ja ∧ zulaessig (.biogenerKraftstoff true) false 20000 25000 ⟨2026, 1, 1⟩ = .offen ∧
+    zulaessig (.biogenerKraftstoff false) true 20000 25000 ⟨2026, 1, 1⟩ = .nein ∧
+    zulaessig .erdgas false 20000 25000 ⟨2021, 6, 30⟩ = .offen := by
+  decide
 
 /-- Heizöl leicht erst über 400 kW Nennwärmeleistung und höchstens 0,20 % Schwefel; im Blockheizkraftwerk offen. -/
 theorem heizoel_leicht_grenze :
@@ -272,6 +359,18 @@ theorem kohle_und_holz_grenzen :
     zulaessig (.stueckholz true 20) false 20000 25000 ⟨2026, 1, 1⟩ = .ja ∧ zulaessig (.stueckholz true 21) false 20000 25000 ⟨2026, 1, 1⟩ = .nein ∧
     zulaessig (.anzuendmaterial false) false 20000 25000 ⟨2026, 1, 1⟩ = .nein ∧ zulaessig (.sonstig true false) false 20000 25000 ⟨2026, 1, 1⟩ = .nein ∧
     zulaessig .petrolkoks false 20000 25000 ⟨2021, 6, 30⟩ = .offen := by
+  decide
+
+/-- Die Grenzen der §-21-Tabelle von beiden Seiten: Stichtag der Fassung, Blockheizkraftwerk, Heizöl mittel an 5 MW, Kohle an ihren Schwefelgrenzen, Petrolkoks, Anzündmaterial und sonstige Stoffe. -/
+example :
+    zulaessig .erdgas false 20000 25000 ⟨2021, 7, 1⟩ = .ja ∧
+    zulaessig (.heizoelMittel 30) true 6000000 6000000 ⟨2026, 1, 1⟩ = .offen ∧ zulaessig .heizoelSchwer true 11000000 11000000 ⟨2026, 1, 1⟩ = .offen ∧
+    zulaessig (.heizoelMittel 30) false 5000001 5000001 ⟨2026, 1, 1⟩ = .ja ∧ zulaessig (.heizoelMittel 30) false 5000000 6000000 ⟨2026, 1, 1⟩ = .offen ∧
+    zulaessig (.heizoelMittel 30) false 6000000 5000000 ⟨2026, 1, 1⟩ = .offen ∧ zulaessig (.heizoelMittel 30) false 5000001 4000000 ⟨2026, 1, 1⟩ = .offen ∧
+    zulaessig (.heizoelMittel 30) false 4000000 5000001 ⟨2026, 1, 1⟩ = .offen ∧
+    zulaessig (.kohle 201) false 400001 450000 ⟨2026, 1, 1⟩ = .nein ∧ zulaessig (.kohle 301) false 400000 450000 ⟨2026, 1, 1⟩ = .nein ∧
+    zulaessig .petrolkoks false 20000 25000 ⟨2026, 1, 1⟩ = .nein ∧ zulaessig (.anzuendmaterial true) false 20000 25000 ⟨2026, 1, 1⟩ = .ja ∧
+    zulaessig (.sonstig true true) false 20000 25000 ⟨2026, 1, 1⟩ = .ja := by
   decide
 
 /-! ## Altanlagen und Übergangsrecht (§§ 38, 39) -/
@@ -340,8 +439,6 @@ Nicht modellierte Stellen mit Grund:
 @nicht-modelliert 20000675/p15/abs5: Abweichung bei unverhältnismäßig großem Aufwand (Wertung) mit Dokumentation im Prüfbericht
 @nicht-modelliert 20000675/p20b/abs3: Mischungsformel nach den Regeln der Technik
 @nicht-modelliert 20000675/p23/abs1: Sammelpflicht, die auf die §§ 24 bis 29 und die Brennstoffe verweist
-@nicht-modelliert 20000675/p23/abs2: Aufbewahrung der Prüfberichte im Aufstellungsraum, ohne Dauer
-@nicht-modelliert 20000675/p23/abs3: Belege über Brennstoffe bis zur nächsten Überprüfung, ohne eigene Zahl
 @nicht-modelliert 20000675/p23/abs6: An- und Abfahrzeiten möglichst kurz (Wertung)
 @nicht-modelliert 20000675/p39/abs1: Inkrafttreten der Novelle LGBl Nr 56/2014
 @nicht-modelliert 20000675/p39/abs2/satz1: Inkrafttreten der Novelle LGBl Nr 52/2019

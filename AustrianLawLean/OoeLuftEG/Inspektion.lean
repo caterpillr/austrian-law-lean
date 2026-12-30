@@ -141,6 +141,18 @@ def vorlageRechtzeitig (bericht vorlage : Datum) (inDatenbank : Bool) : Vorlage 
   else if inDatenbank then .keinePflicht
   else .rechtzeitig ((endeMitOderOhne (Datum.plusTage bericht 28)).rechtzeitig vorlage.toTag)
 
+/-- § 29a Abs 7: Der Prüfbericht ist bis zur jeweils nächsten Inspektion aufzubewahren, außer das Ergebnis muss schon in der Oö. Heizungs- und Klimaanlagendatenbank stehen (dritter Satz). `naechste`: Tag der nächsten Inspektion. Außerhalb der geprüften Fassung (vor dem 1. Mai 2026 und ab dem 1. Mai 2032) `offen`. -/
+def berichtAufzubewahren (inDatenbank : Bool) (naechste heute : Datum) : Wertung :=
+  if Datum.lt heute inkraftAb ∨ Datum.le fassungBis heute then .offen
+  else if inDatenbank then .nein
+  else Wertung.ofBool (Datum.le heute naechste)
+
+theorem bericht_aufbewahren_grenze :
+    berichtAufzubewahren false ⟨2030, 5, 1⟩ ⟨2030, 5, 1⟩ = .ja ∧ berichtAufzubewahren false ⟨2030, 5, 1⟩ ⟨2030, 5, 2⟩ = .nein ∧
+    berichtAufzubewahren true ⟨2030, 5, 1⟩ ⟨2027, 5, 1⟩ = .nein ∧ berichtAufzubewahren false ⟨2035, 1, 1⟩ ⟨2032, 5, 1⟩ = .offen ∧
+    berichtAufzubewahren false ⟨2030, 5, 1⟩ ⟨2026, 4, 30⟩ = .offen ∧ berichtAufzubewahren false ⟨2030, 5, 1⟩ ⟨2026, 5, 1⟩ = .ja := by
+  decide +kernel
+
 /-- § 29a Abs 7: Bericht am 1. 6. 2026 (Montag): am 29. 6. 2026 noch rechtzeitig, am 30. nicht. -/
 theorem ooelufteg_vorlage_grenze :
     vorlageRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 29⟩ false = .rechtzeitig .ja ∧

@@ -15,16 +15,18 @@ open AustrianLawLean.KontRegG.Konteneinschau
 
 /-- **Frage:** Die Finanzbehörde in Österreich will bei mir nachsehen, welche Konten ich habe. Darf sie das im Verfahren zu meiner
 Einkommensteuer tun, ohne dass eine Außenprüfung läuft?
-**Antwort:** Nein, nur wenn die Behörde Bedenken hat, Ermittlungen nach § 161 Abs 2 BAO einleitet und Sie vorher gehört wurden (Einsicht ins Kontenregister, § 4 Abs 5 KontRegG).
-Auskunft aus dem Register gibt es außerdem nur, wenn sie zweckmäßig und angemessen ist (§ 4 Abs 1 Z 3) und im Einzelfall (§ 4 Abs 3a); das ist hier nicht geprüft.
-Eine Bankauskunft (§ 8) braucht zusätzlich einen Ergänzungsauftrag, nach dem Zweifel bleiben (so lesen wir § 8 Abs 3), und die Voraussetzungen des § 8 Abs 1.
-In dieser Fassung gilt das seit dem 23. Jänner 2021; für frühere Fälle ist die Antwort offen.
-Jedes Auskunftsverlangen an die Bank (§ 8) braucht außerdem die Bewilligung des Bundesfinanzgerichts (§ 9 KontRegG); die Einsicht ins Register nicht. -/
+**Antwort:** Nur unter Bedingungen. Die Behörde muss Bedenken gegen Ihre Abgabenerklärung haben, Ermittlungen einleiten und Sie
+vorher anhören (§ 4 Abs 5 KontRegG); die Auskunft muss außerdem zweckmäßig und angemessen sein (§ 4 Abs 1). Will sie Auskunft von
+Ihrer Bank, braucht sie zusätzlich einen Ergänzungsauftrag, nach dem Zweifel bleiben, und die Bewilligung des Bundesfinanzgerichts
+(§§ 8 und 9). Gegen die Bewilligung gibt es einen Rekurs; hält das Gericht sie für unrechtmäßig, dürfen die so gewonnenen Beweise
+in diesem Verfahren nicht verwertet werden (§ 9 Abs 4 und 5). Die Schranke für dieses Verfahren gilt seit dem 23. Jänner 2021;
+für frühere Fälle ist die Antwort offen. -/
 theorem frage_veranlagung_bankauskunft :
     auskunftZulaessig ⟨2026, 12, 30⟩ .veranlagung
         ⟨true, .ja, false, .ja, .ja, .ja, .ja, false, false⟩
         ⟨false, false, false, false, false⟩ = .nein ∧
-    abs5Schranke ⟨2026, 12, 30⟩ .veranlagung ⟨false, false, false⟩ = .nein := by
+    abs5Schranke ⟨2026, 12, 30⟩ .veranlagung ⟨false, false, false⟩ = .nein ∧
+    verwertungsverbot ⟨2026, 12, 30⟩ .zuUnrecht false = .ja := by
   decide
 
 /-- **Frage:** Darf die Behörde in Österreich im Kontenregister nach allen Personen aus einer Region suchen?

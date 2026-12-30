@@ -451,7 +451,7 @@
 | [`Alltagsfristen/HDG.lean`](AustrianLawLean/Alltagsfristen/HDG.lean) | Übersichtsseite Fristen: Überprüfung einer im Einsatz verhängten Disziplinarstrafe beantragen (§ 82 Abs 6 HDG) | `hdg_ueberpruefung_vier_wochen` |
 | [`Alltagsfristen/HEG.lean`](AustrianLawLean/Alltagsfristen/HEG.lean) | Übersichtsseite Fristen: Einkommensänderungen bei Leistungen nach dem HEG binnen zwei Wochen anzeigen (§ 37 HEG) | `heg_anzeige_zwei_wochen` |
 | [`Alltagsfristen/HeimAufG.lean`](AustrianLawLean/Alltagsfristen/HeimAufG.lean) | Übersichtsseite Fristen: Rekurs gegen eine für zulässig erklärte Freiheitsbeschränkung (§ 16 HeimAufG) | `heimaufg_fristen_uebersicht` |
-| [`Alltagsfristen/HeizVSbg.lean`](AustrianLawLean/Alltagsfristen/HeizVSbg.lean) | Übersichtsseite Fristen: Sanierung nach einer Grenzwertüberschreitung (§ 29 Abs 3 Salzburger HeizV 2010) | `heizvsbg_frist_sanierung` |
+| [`Alltagsfristen/HeizVSbg.lean`](AustrianLawLean/Alltagsfristen/HeizVSbg.lean) | Übersichtsseite Fristen: Sanierung und erste Überprüfung einer Heizung (§§ 25, 29 Abs 3 Salzburger HeizV 2010) | `heizvsbg_frist_sanierung`, `heizvsbg_frist_erstpruefung` |
 | [`Alltagsfristen/IO.lean`](AustrianLawLean/Alltagsfristen/IO.lean) | Übersichtsseite Fristen: Antrag beim Tilgungsplan (§ 201 Abs 2 IO) | `io_tilgung_dreissig_tage` |
 | [`Alltagsfristen/KBGG.lean`](AustrianLawLean/Alltagsfristen/KBGG.lean) | Übersichtsseite Fristen: Antrag auf Kinderbetreuungsgeld und Partnerschaftsbonus (§§ 4, 5b KBGG) | `kbgg_fristen_uebersicht` |
 | [`Alltagsfristen/KKBBG.lean`](AustrianLawLean/Alltagsfristen/KKBBG.lean) | Übersichtsseite Fristen: Kärnten, Antrag, Anzeige und Auflassung einer Kinderbetreuung (§§ 6, 8, 9 K-KBBG) | `kkbbg_antrag_vier_monate`, `kkbbg_auflassung_vier_wochen` |
@@ -468,6 +468,7 @@
 | [`Alltagsfristen/NOeWVTriesting.lean`](AustrianLawLean/Alltagsfristen/NOeWVTriesting.lean) | Übersichtsseite Fristen: Veränderungsanzeige an den Triestingtal-Wasserverband (§ 29) | `triestingtal_zwei_wochen` |
 | [`Alltagsfristen/OoeAbgG.lean`](AustrianLawLean/Alltagsfristen/OoeAbgG.lean) | Übersichtsseite Fristen: Selbst zu berechnende Abgaben in Oberösterreich (§ 12 Oö. AbgG) | `ooeabgg_fuenf_tage` |
 | [`Alltagsfristen/OoeHSchG.lean`](AustrianLawLean/Alltagsfristen/OoeHSchG.lean) | Übersichtsseite Fristen: Oberösterreich, Meldestelle und Vergeltung nach einem Hinweis (§§ 6, 19 Oö. HSchG) | `ooe_fristen_uebersicht` |
+| [`Alltagsfristen/OoeLuftEG.lean`](AustrianLawLean/Alltagsfristen/OoeLuftEG.lean) | Übersichtsseite Fristen: Überprüfung einer Heizung vor der Inbetriebnahme (§ 22 Oö. LuftEG 2002) | `ooelufteg_vor_inbetriebnahme` |
 | [`Alltagsfristen/OoeVaeKG.lean`](AustrianLawLean/Alltagsfristen/OoeVaeKG.lean) | Übersichtsseite Fristen: Karenzmeldungen oberösterreichischer Väter, acht Wochen nach der Geburt und drei Monate vor Ende der Karenz der Mutter (§ 2 Abs 5, § 3 Abs 3 Oö. VKG) | `ooe_vater_karenz_meldungen` |
 | [`Alltagsfristen/RPflG.lean`](AustrianLawLean/Alltagsfristen/RPflG.lean) | Übersichtsseite Fristen: Vorstellung an den Richter binnen vierzehn Tagen (§ 12 RPflG) | `rpflg_vorstellungsfrist` |
 | [`Alltagsfristen/SbgHebV.lean`](AustrianLawLean/Alltagsfristen/SbgHebV.lean) | Übersichtsseite Fristen: jährliche Überprüfung eines Personenaufzugs in Salzburg (§ 5 Hebeanlagenverordnung) | `sbg_aufzug_jaehrlich`, `sbg_aufzug_abhilfe`, `sbg_aufzug_behoerde` |
@@ -873,6 +874,8 @@
 | [`AUeG/Vereinbarung.lean`](AustrianLawLean/AUeG/Vereinbarung.lean) | § 11 AÜG, OGH RS0051721, RS0029094 | `mehr_angaben_weniger_maengel`, `grundgehalt_nie_durch_verweis`, `z8_verboten_nur_ohne_sachlichen_grund`, `keine_folgepflicht_bei_verweigerung` |
 | [`Aufbewahrung/DiagrammDarfDasWeg.lean`](AustrianLawLean/Aufbewahrung/DiagrammDarfDasWeg.lean) | Entscheidungsbaum ‚Darf das weg?‘ als Diagramm | `streit_geht_vor`, `unbekannt_behalten`, `darfDasWeg_antwort_hat_pfeil` |
 | [`Aufbewahrung/FMG1999.lean`](AustrianLawLean/Aufbewahrung/FMG1999.lean) | Übersichtsseite Aufbewahrung: Futtermittelbetriebe (§ 18 Abs 2 FMG 1999) | `zahl_futtermittel` |
+| [`Aufbewahrung/HeizVSbg.lean`](AustrianLawLean/Aufbewahrung/HeizVSbg.lean) | Übersichtsseite Aufbewahrung: Unterlagen zur Heizung in Salzburg (§§ 12, 23 HeizV 2010) | `zahl_heizvsbg_unterlagen` |
+| [`Aufbewahrung/OoeLuftEG.lean`](AustrianLawLean/Aufbewahrung/OoeLuftEG.lean) | Übersichtsseite Aufbewahrung: Inspektionsbericht der Heizung in Oberösterreich (§ 29a Abs 7 Oö. LuftEG 2002) | `zahl_ooelufteg_bericht` |
 | [`Aufbewahrung/StHSchG.lean`](AustrianLawLean/Aufbewahrung/StHSchG.lean) | Übersichtsseite Aufbewahrung: Steiermark, Daten aus Hinweisen (§ 21 StHSchG) | `zahl_stmk_hinweise` |
 | [`Aufbewahrung/Uebersicht.lean`](AustrianLawLean/Aufbewahrung/Uebersicht.lean) | Zeilen der Übersichtsseite Aufbewahren und Löschen | `zahl_steuer`, `zahl_gewaehrleistung`, `zahl_verjaehrung`, `zahl_gesundheit`, `zahl_hinweisdaten`, `beispiel_rechnung` |
 | [`AUG/Verfahren.lean`](AustrianLawLean/AUG/Verfahren.lean) | §§ 4, 8, 9, 10, 15 AUG | `uebereinkommen_immer_weg`, `grenze_10_01_euro`, `grenze_21_jahre`, `aufschub_91_offen` |

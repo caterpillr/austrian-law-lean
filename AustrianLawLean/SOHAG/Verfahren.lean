@@ -73,8 +73,7 @@ Vor 2020 wird bei den Ruhensregeln nicht unterschieden: Sie setzen eine Leistung
 ## Nicht modelliert
 
 * § 17 Z 3 bei Ausschluss nach § 5 Abs 5 Z 4; § 23 Abs 1, 3, 4 und 6; § 24 Abs 2 bis 4 außer der
-  Aliquotierung; § 25 Abs 2 bis 4 (Säumnisbeschwerde, Übergang der Zuständigkeit, Soforthilfe); § 26; § 27 Abs 1
-  und 4 Satz 1 und 2.
+  Aliquotierung; § 25 Abs 2 und 3 (Säumnisbeschwerde, Übergang der Zuständigkeit); § 26; § 27 Abs 1.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -105,7 +104,10 @@ def monatsNr (d : Datum) : Nat := d.jahr * 12 + d.monat
     Gesundheitsvorsorge bezieht. `leistungNachAbs7`: Die Person erhält die Leistung als Pauschale nach § 7 Abs 7
     (Unterbringung in einer Einrichtung nach § 63 Oö. SHG 1998 oder § 12 Abs 2 Z 2 Oö. ChG); ob auch diese ruht,
     ist `offen`.
+    @key p17/z1/satz1
     @key p17/z1/satz2
+    @key p17/z1/satz3
+    @key p17/z1/satz4
     @nicht-modelliert p17/t1: Eingangssatz; die Ausnahme der Einstellung nach § 27 prüft der Aufrufer. -/
 def ruhtStationaer (eintritt : Datum) (austritt : Option Datum) (monat : Datum)
     (kostenGetragen leistungNachAbs7 : Bool) : Wertung :=
@@ -152,6 +154,15 @@ def beginnNichtGesperrt (erstantrag antrag beginn entscheidung : Datum) : Wertun
   else if Datum.lt antrag novelle2026 then .offen
   else .nein
 
+/-- § 24 Abs 1 Satz 3: ob eine neuerliche Zuerkennung befristeter Leistungen zulässig ist: Antrag auf Weitergewährung und
+    weiterhin vorliegende Anspruchsvoraussetzungen (`voraussetzungen`). Ohne einen solchen Antrag sagt der Satz nichts
+    (`offen`). @key p24/abs1/satz3
+    @nicht-modelliert p24/abs1/satz1: Formvorschrift (schriftlicher Bescheid) ohne eigene Rechtsfolge.
+    @nicht-modelliert p24/abs1/satz5-6: Anmerkung des RIS zur Novelle (LGBl. Nr. 98/2025), kein Norminhalt.
+    @nicht-modelliert p24/abs4/satz1: Grundsatz („grundsätzlich situationsbezogen“) ohne Rechenregel; die Beträge je Monat gibt der Aufrufer ein. -/
+def weitergewaehrungZulaessig (antrag : Bool) (voraussetzungen : Wertung) : Wertung :=
+  if antrag then voraussetzungen else .offen
+
 /-- § 24 Abs 4 Satz 2: tageweise Aliquotierung im ersten und letzten Monat; `tage` Bezugstage von `tageImMonat`
     Tagen; in Cent nur, wenn der Betrag aufgeht. @key p24/abs4/satz2 -/
 def aliquot (monatsCent tage tageImMonat : Nat) : Option Nat :=
@@ -177,18 +188,25 @@ def bescheidantragRechtzeitig (empfang antrag : Datum) : Wertung :=
     (die Pflicht, ohne unnötigen Aufschub zu entscheiden, kann schon früher verletzt sein).
     @key p25/abs1
     @nicht-modelliert p25/abs2: Säumnisbeschwerde mit eigenen Fristen des Verwaltungsgerichts.
-    @nicht-modelliert p25/abs3: Übergang der Zuständigkeit.
-    @nicht-modelliert p25/abs4: Soforthilfe bei unmittelbarer Gefährdung. -/
+    @nicht-modelliert p25/abs3: Übergang der Zuständigkeit. -/
 def hoechstfristUeberschritten (antrag tag : Datum) : Wertung :=
   let rechnerisch := antrag.plusMonate 3
   if beruehrtFruehjahr2020 antrag rechnerisch && !Datum.le tag rechnerisch then .offen
   else nicht (rechtzeitigMitOderOhneVerschiebung rechnerisch tag)
+
+/-- § 25 Abs 4: ob der regionale Träger der Sozialhilfe die erforderliche Soforthilfe als Vorleistung zur Verfügung
+    stellen muss: wenn eine unmittelbare Gefährdung des Lebensunterhalts oder des Wohnbedarfs glaubhaft gemacht
+    werden kann (unabhängig von der Entscheidungsfrist des Abs 1). „wenn und insoweit“: nur im Umfang der Gefährdung.
+    @key p25/abs4 -/
+def soforthilfePflicht (lebensunterhaltGefaehrdet wohnbedarfGefaehrdet : Wertung) : Wertung :=
+  oder lebensunterhaltGefaehrdet wohnbedarfGefaehrdet
 
 /-! ## Mitwirkung (§ 23) und Einstellung (§ 27) -/
 
 /-- § 23 Abs 5 Satz 1: Die Frist zur Mitwirkung muss mindestens eine Woche betragen (notwendige Bedingung der
     Angemessenheit). @key p23/abs5/satz1
     @nicht-modelliert p23/abs1: Mitwirkungspflicht dem Grunde nach.
+    @nicht-modelliert p23/abs5/satz2: Formvorschrift für das Ersuchen ohne eigene Rechtsfolge.
     @nicht-modelliert p23/abs3: Auskunftspflicht der Arbeitgeber.
     @nicht-modelliert p23/abs4: Auskunftspflicht Dritter.
     @nicht-modelliert p23/abs6: Sachverständige.
@@ -222,6 +240,36 @@ def interesseRechtzeitig (tod geltendmachung : Datum) : Wertung :=
   if beruehrtFruehjahr2020 tod rechnerisch && !Datum.le geltendmachung rechnerisch then .offen
   else rechtzeitigMitOderOhneVerschiebung rechnerisch geltendmachung
 
+/-- Wer nach einem Todesfall gemeint ist. -/
+inductive NachTod where
+  | verstorbene
+  /-- Haushaltsangehörige, die Leistungen beziehen. -/
+  | haushaltsangehoerige
+  deriving DecidableEq, Repr
+
+/-- § 27 Abs 3 Satz 1: ob die Leistung mit dem Tod als eingestellt gilt. Für die verstorbene Person ab dem Todestag; die
+    Ansprüche der haushaltsangehörigen Leistungsbeziehenden bleiben unberührt. @key p27/abs3/satz1 -/
+def durchTodEingestellt (wer : NachTod) (tod tag : Datum) : Bool :=
+  decide (wer = .verstorbene) && Datum.le tod tag
+
+/-- Was sich geändert hat (§ 27 Abs 4). -/
+inductive Aenderung where
+  | keine
+  /-- Nur die Höhe der Leistungen Dritter und eigenen Mittel nach § 6 Abs 5 Z 1 wechselt. -/
+  | nurHoeheDritterMittel
+  /-- Eine andere für das Ausmaß maßgebende Voraussetzung ändert sich. -/
+  | sonstige
+  deriving DecidableEq, Repr
+
+/-- § 27 Abs 4 Satz 1 und 2: ob mit Bescheid neu zu bemessen ist. `mehrmalsOderErheblich`: der Richtsatz wird
+    voraussichtlich mehrmals oder erheblich überschritten. Ohne Änderung sagt der Absatz nichts (`offen`).
+    @key p27/abs4/satz1 @key p27/abs4/satz2 -/
+def neubemessungsbescheid (a : Aenderung) (mehrmalsOderErheblich : Wertung := .offen) : Wertung :=
+  match a with
+  | .keine => .offen
+  | .nurHoeheDritterMittel => mehrmalsOderErheblich
+  | .sonstige => .ja
+
 /-! ## Sätze -/
 
 /-- **Satz:** Im Eintrittsmonat ruht der Anspruch nicht, gleich wie lange der Aufenthalt dauert. -/
@@ -252,6 +300,17 @@ theorem weitergewaehrung_rueckwirkung_2026 (e a b d : Datum) (hb : Datum.lt b e 
   · intro h h'; simp [beginnNichtGesperrt, hb, hab, h, h']
 
 /-! ## Beispiele -/
+
+example : weitergewaehrungZulaessig true .ja = .ja ∧ weitergewaehrungZulaessig true .nein = .nein ∧
+    weitergewaehrungZulaessig false .ja = .offen ∧
+    soforthilfePflicht .ja .nein = .ja ∧ soforthilfePflicht .nein .ja = .ja ∧ soforthilfePflicht .nein .nein = .nein ∧
+    soforthilfePflicht .offen .nein = .offen ∧
+    durchTodEingestellt .verstorbene ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = true ∧
+    durchTodEingestellt .verstorbene ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = false ∧
+    durchTodEingestellt .haushaltsangehoerige ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ = false ∧
+    neubemessungsbescheid .sonstige = .ja ∧ neubemessungsbescheid .nurHoeheDritterMittel .ja = .ja ∧
+    neubemessungsbescheid .nurHoeheDritterMittel .nein = .nein ∧ neubemessungsbescheid .nurHoeheDritterMittel = .offen ∧
+    neubemessungsbescheid .keine = .offen := by decide
 
 /-- Spital vom 20. März bis 10. Juni 2026: ruht im April und Mai, nicht im März und Juni. -/
 example : ruhtStationaer ⟨2026, 3, 20⟩ (some ⟨2026, 6, 10⟩) ⟨2026, 3, 25⟩ true false = .nein ∧
