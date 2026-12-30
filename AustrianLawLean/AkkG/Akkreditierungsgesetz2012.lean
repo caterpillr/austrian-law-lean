@@ -46,7 +46,7 @@ modelliert.
   für alle Z 1 bis 4. Das Modell macht daraus eine Bedingung, die jede der Z trägt.
 * **Wertungen:** Die Tatbestandsmerkmale ‚wesentliche Akkreditierungsanforderungen‘ (§ 14 Z 1) und „wiederholt“ (§ 14 Z 4) stehen in den
   Eingaben vom Typ `Wertung` ohne Voreinstellung.
-* **§ 14 Z 3 („während der Aussetzung ausgeübt“):** Trägt der Schlussteil auch für Z 3, bliebe Z 3 nach einer Aussetzung fast leer. Liest man
+* **§ 14 Z 3 (‚während der Aussetzung ausgeübt‘):** Trägt der Schlussteil auch für Z 3, bliebe Z 3 nach einer Aussetzung fast leer. Liest man
   ihn nur für die übrigen Gründe, führt Z 3 immer zum Entzug. Das Modell sagt `offen`, wenn Z 3 erfüllt ist und Aussetzungsgründe vorliegen.
 
 ## Rechtsprechung
