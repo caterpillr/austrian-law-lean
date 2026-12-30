@@ -32,7 +32,7 @@ Fassung: RIS, Anti-Doping-Bundesgesetz 2021 (Gesetzesnummer `20011421`), geltend
 
 ## Rechtsprechung
 
-Gesucht am 30. Dezember 2026 nach dem Gesetz in Justiz, Vwgh, Vfgh und Lvwg. Ergebnis: siehe Prüfbericht; zu §§ 24 und 25 ist kein Rechtssatz bekannt.
+Gesucht am 30. Dezember 2026 im RIS: Justiz nach den Normen ADBG §§ 12, 20, 23, 24, 25 und nach Wörtern, VfGH, VwGH, BVwG und DSK nach ‚Anti-Doping‘; LVwG nicht. Zu §§ 24 und 25 wurde kein Rechtssatz gefunden.
 
 ## Spannungen
 

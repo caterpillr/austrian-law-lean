@@ -55,3 +55,7 @@ Hinweis (kein Fund): Die Angaben zur Rechtsprechung in Köpfen und Prüfblatt si
 | 17 | Lesart im Kopf erklärt. |
 | 18 | Geklemmtes Ende nach 24 Monaten: nach den Schranken offen. |
 | 19 | Anführungszeichen berichtigt. |
+
+## Nach dem Review ergänzt (Rechtsprechung)
+
+Die Suche lag beim Review noch nicht vor. Wegen EuGH C-474/24 (BVwG W108 2250401-1) ist `informationDarfUnterbleiben` außerhalb der Ausnahmen jetzt offen; die bisherige Funktion heißt `informationDarfUnterbleibenWortlaut`; neu `information_abwaegung_c47424` und ein Eintrag unter „Spannungen“. Diese Ergänzung wurde nicht unabhängig geprüft.
