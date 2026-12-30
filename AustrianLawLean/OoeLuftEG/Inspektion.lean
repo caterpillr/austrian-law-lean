@@ -63,7 +63,7 @@ inductive Intervall where
   deriving DecidableEq, Repr
 
 /-- Beginn der geprüften Fassung und Beginn der späteren (nicht geprüften) Fassung. -/
-def fassungAb : Datum := ⟨2026, 5, 1⟩
+def inkraftAb : Datum := ⟨2026, 5, 1⟩
 /-- Beginn der angekündigten Fassung `LOO40026805`. -/
 def fassungBis : Datum := ⟨2032, 5, 1⟩
 
@@ -83,7 +83,7 @@ def intervallNachLeistung (nennW : Nat) (b : Brennstoff) : Intervall :=
 
 /-- § 29a Abs 1, 1a und 1b: `gebaeudeautomation` ist die Ausstattung nach § 7 Abs 2 (feststehender Ausschluss), `vertragOderVersorger` ein Energieleistungsvertrag oder Betrieb durch ein Versorgungsunternehmen; dann hängt die Ausnahme an der Gleichwertigkeit. `none` außerhalb der geprüften Fassung. -/
 def inspektion (tag : Datum) (nennW : Nat) (b : Brennstoff) (gebaeudeautomation vertragOderVersorger : Bool) : Option Intervall :=
-  if Datum.lt tag fassungAb ∨ Datum.le fassungBis tag then none
+  if Datum.lt tag inkraftAb ∨ Datum.le fassungBis tag then none
   else some (match intervallNachLeistung nennW b with
     | .nichtGeregelt => .nichtGeregelt
     | i => if gebaeudeautomation then .nichtErforderlich
@@ -108,7 +108,7 @@ theorem automation_entfaellt (w : Nat) (h : 100000 < w) (v : Bool) :
   have h1 : ¬ (w ≤ 70000) := by omega
   have h2 : ¬ (w < 100000) := by omega
   have h3 : ¬ (w = 100000) := by omega
-  simp [inspektion, intervallNachLeistung, h1, h2, h3, fassungAb, fassungBis, Datum.lt, Datum.le]
+  simp [inspektion, intervallNachLeistung, h1, h2, h3, inkraftAb, fassungBis, Datum.lt, Datum.le]
 
 example : inspektion ⟨2026, 12, 30⟩ 120000 .gas true false = some .nichtErforderlich :=
   automation_entfaellt 120000 (by decide) false
@@ -137,7 +137,7 @@ inductive Vorlage where
 
 /-- § 29a Abs 7: Der Prüfbericht ist der Landesregierung binnen vier Wochen nach der Berichterstellung vorzulegen, außer die Ergebnisse müssen schon in der Datenbank stehen (letzter Satz). Außerhalb der geprüften Fassung (vor dem 1. Mai 2026 und ab dem 1. Mai 2032, wo Abs 7 nach Art II Abs 5 der Novelle entfällt) `nichtGeprueft`. -/
 def vorlageRechtzeitig (bericht vorlage : Datum) (inDatenbank : Bool) : Vorlage :=
-  if Datum.lt bericht fassungAb ∨ Datum.le fassungBis bericht ∨ Datum.lt vorlage ⟨2000, 1, 1⟩ then .nichtGeprueft
+  if Datum.lt bericht inkraftAb ∨ Datum.le fassungBis bericht ∨ Datum.lt vorlage ⟨2000, 1, 1⟩ then .nichtGeprueft
   else if inDatenbank then .keinePflicht
   else .rechtzeitig ((endeMitOderOhne (Datum.plusTage bericht 28)).rechtzeitig vorlage.toTag)
 

@@ -57,11 +57,11 @@ def ueberSchwelle : Gaslager → Bool
   | .biogas l => decide (2000 < l)
 
 /-- Beginn der geprüften Fassung des § 19 Abs 1 und 2. -/
-def fassung19 : Datum := ⟨2014, 8, 1⟩
+def inkraft19 : Datum := ⟨2014, 8, 1⟩
 
 /-- § 19 Abs 1: Bewilligung nach diesem Landesgesetz erforderlich. `bewilligung38`: für die Anlage ist eine Bewilligung nach § 38 erforderlich (dann entfällt die nach § 19). `none` vor dem 1. August 2014. -/
 def bewilligung19 (tag : Datum) (lager : Gaslager) (bewilligung38 : Bool) : Option Bool :=
-  if Datum.lt tag fassung19 then none
+  if Datum.lt tag inkraft19 then none
   else some (ueberSchwelle lager && !bewilligung38)
 
 /-- § 19 Abs 1: Die Schwellen sind „mehr als“: genau 35 kg, 150 l oder 2 m³ brauchen keine Bewilligung, ein Gramm bzw. Liter mehr schon. -/
@@ -72,7 +72,7 @@ theorem lager_grenzen :
   decide
 
 /-- § 19 Abs 1 Schlussteil: Mit einer Bewilligungspflicht nach § 38 gibt es nie eine zusätzliche Bewilligung nach § 19, gleich wie groß das Lager ist. -/
-theorem bewilligung38_verdraengt (tag : Datum) (l : Gaslager) (h : Datum.lt tag fassung19 = false) :
+theorem bewilligung38_verdraengt (tag : Datum) (l : Gaslager) (h : Datum.lt tag inkraft19 = false) :
     bewilligung19 tag l true = some false := by
   simp [bewilligung19, h]
 
@@ -111,7 +111,7 @@ theorem jedes_merkmal_genuegt :
   decide
 
 /-- Beginn der geprüften Fassung des § 21. -/
-def fassung21 : Datum := ⟨2018, 9, 1⟩
+def inkraft21 : Datum := ⟨2018, 9, 1⟩
 
 /-- § 21 Abs 1 Z 1: feste oder flüssige Brennstoffe, Nennwärmeleistung in Watt, Lagermenge flüssiger Brennstoffe in Litern. -/
 def anzeigeFestFluessig (nennW lagerL : Nat) : Bool :=
@@ -125,7 +125,7 @@ inductive Brennstoffart where
 
 /-- § 21 Abs 1: Anzeigepflicht vor der Ausführung. Gasanlagen mit Bewilligung nach § 19 oder § 38 sind nicht anzeigepflichtig. `none` vor dem 1. September 2018. -/
 def anzeigepflichtig (tag : Datum) : Brennstoffart → Option Bool
-  | a => if Datum.lt tag fassung21 then none else some (match a with
+  | a => if Datum.lt tag inkraft21 then none else some (match a with
     | .festOderFluessig n l => anzeigeFestFluessig n l
     | .gasfoermig w b => decide (1000000 ≤ w) && !b)
 
@@ -146,7 +146,7 @@ example : anzeigepflichtig ⟨2018, 8, 31⟩ (.gasfoermig 2000000 false) = none 
 example : anzeigepflichtig ⟨2018, 9, 1⟩ (.festOderFluessig 60000 0) = some true := by decide
 
 /-- Beginn der geprüften Fassung des § 42. -/
-def fassung42 : Datum := ⟨2020, 12, 11⟩
+def inkraft42 : Datum := ⟨2020, 12, 11⟩
 
 /-- Liter brennbarer Flüssigkeit je Gefahrenkategorie in einer Lagerstätte. -/
 structure Lagerstaette where
@@ -179,7 +179,7 @@ def musterKeineAusnahme : Ausnahmen := ⟨false, false, false⟩
 
 /-- § 42 Abs 1 und 2: Anzeige vor der Ausführung. `none` vor dem 11. Dezember 2020. -/
 def lagerAnzeige (tag : Datum) (a : Ausnahmen) (s : Lagerstaette) : Option Wertung :=
-  if Datum.lt tag fassung42 then none
+  if Datum.lt tag inkraft42 then none
   else if a.mitFeuerungsanlage || a.bundesGenehmigung || a.anderesLandesrecht then some .nein
   else some (if abs1Schwelle s then .ja else gemeinsamLagerung s)
 
