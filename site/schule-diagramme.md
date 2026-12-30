@@ -9,4 +9,5 @@ Ein „Nicht genügend“ im Zeugnis, Studienbeihilfe, Studienbeitrag: Diese Bil
 <div class="entry">
   <a class="entry-card" href="diagramme/studienbeihilfe.html"><b>Studienbeihilfe: Bekomme ich sie?</b><span>Voraussetzungen, Studienerfolg, Studienwechsel, Antrag, Zuverdienst.</span></a>
   <a class="entry-card" href="diagramme/aufsteigen.html"><b>„Nicht genügend“: Darf ich aufsteigen?</b><span>Aufsteigen, Wiederholungsprüfung, Wiederholen, Widerspruch mit Frist.</span></a>
+  <a class="entry-card" href="diagramme/studienbeitrag.html"><b>Muss ich Studienbeitrag zahlen?</b><span>Studienzeit, Erlass, ÖH-Beitrag, Zahlen, Geld zurück.</span></a>
 </div>

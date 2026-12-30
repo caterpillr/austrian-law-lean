@@ -1,10 +1,15 @@
 import AustrianLawLean.HSG.Beitrag
+import AustrianLawLean.UG.Studium
 
 /-!
 # Studienbeitrag und Erlass (§§ 62, 91, 92 UG)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026, Universitätsgesetz 2002. § 62
-(`NOR40269710`), § 91 (`NOR40269698`), § 92 (`NOR40269699`).
+Fassung: RIS, geltende Fassung am 4. Dezember 2026, Universitätsgesetz 2002 (Gesetzesnummer `20002128`). § 62
+(`NOR40269710`), § 91 (`NOR40269698`), § 92 (`NOR40269699`). Am 30. Dezember 2026 gelesen, ebenso
+die Fassungen vom 1. Jänner und 1. September 2027: unverändert.
+
+Fassung: RIS, Studienbeitragsverordnung (Gesetzesnummer `20010724`), gelesen am 30. Dezember 2026:
+§ 2 (`NOR40246753`), § 3 (`NOR40246754`), § 4 (`NOR40246755`), § 4a (`NOR40281337`), § 4b (`NOR40281338`).
 
 Zitate:
 * **§ 62 Abs 1 Satz 4 UG:** „Die Studierenden sind verpflichtet, für das Wintersemester bis
@@ -53,12 +58,25 @@ Zitate:
   unbeschadet strafrechtlicher Verantwortlichkeit den doppelten Studienbeitrag zu entrichten.“
 * **§ 92 Abs 5 Satz 1 UG:** „Studierende, die beurlaubt sind, haben keinen Studienbeitrag zu
   entrichten.“
+* **§ 4 Abs 5 Studienbeitragsverordnung (Auszug):** „Der Antrag auf Erlass des Studienbeitrages ist
+  bis längstens 30. September bzw. 28. oder 29. Februar (letzter Tag vor Beginn des betreffenden
+  Semesters) zu stellen, sofern von der jeweiligen Universität oder Pädagogischen Hochschule keine
+  abweichende Regelung getroffen wird.“
+* **§ 4 Abs 7 Satz 1 Studienbeitragsverordnung:** „Wenn die Nachweise für den Erlass nicht
+  fristgerecht erbracht werden können, kann ein Antrag auf Rückerstattung des Studienbeitrages für
+  das Wintersemester bis 28. oder 29. Februar, ein Antrag auf Rückerstattung des Studienbeitrages für
+  das Sommersemester bis 30. September gestellt werden.“
+* **§ 4b Studienbeitragsverordnung:** „Studierenden mit ukrainischer Staatsangehörigkeit an
+  Universitäten gemäß § 1 Z 1 ist der Studienbeitrag für das Wintersemester 2026/2027 zu erlassen bzw.
+  rückzuerstatten.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine eigene.
+Keine eigene. Zur Frage, ob bei mehreren Studien schon die Überschreitung in einem genügt, fand die
+Volltextsuche beim VwGH und BVwG (30. 12. 2026) keine Entscheidung; der Wortlaut des § 91 Abs 1
+(„eines … Studiums“) spricht dafür.
 
 ## Befunde
 
@@ -73,6 +91,9 @@ Keine eigene.
 * **Der ÖH-Beitrag bleibt (`erlass_betrifft_oeh_nicht`):** Auch bei Erlass des Studienbeitrags
   ist die Meldung der Fortsetzung erst wirksam, wenn der ÖH-Beitrag eingelangt ist (§ 62 Abs 2 UG,
   § 38 Abs 4 HSG 2014).
+* **Außerordentliche bekommen keinen Erlass nach Abs 1 (`ausserordentlich_kein_erlass_nach_abs1`):**
+  § 92 Abs 1 gilt nur für ordentliche Studierende. Außerordentlichen kann nur das Rektorat nach Abs 2a
+  Gründe festlegen. Frühere Fassungen dieses Moduls gaben ihnen auch den Erlass nach Abs 1.
 * **Drittstaaten zahlen doppelt (`drittstaat_immer`):** Studierende aus Drittstaaten mit
   Studierenden-Aufenthaltstitel zahlen ab dem ersten Semester 726,72 Euro, ohne Toleranzsemester.
   Die Erlassgründe nach § 92 gelten für sie nur, soweit sie nicht auf das Überschreiten abstellen.
@@ -86,17 +107,18 @@ ist.
 
 ## Nicht modelliert
 
-* Die Studienbeitragsverordnung (Berechnung der Studienzeit nach Beurlaubung, Wechsel, Mehrfachstudien),
-  die Personengruppenverordnung, Erweiterungsstudien (§ 91 Abs 1 Z 3 und 4), die Aufteilung bei
-  mehreren Universitäten (§ 91 Abs 5), Erlass nach § 92 Abs 1 Z 3, 3a, Abs 2a, 6 (Befreiung durch
-  Verordnung), nachträgliche Entrichtung nach § 92 Abs 3, Rückerstattung nach § 92 Abs 5 und 5a.
-* Die Frist für die Zahlung (§ 61 Abs 1, § 62 Abs 1, nach Semesterart; Datumsregeln siehe
-  `UG/Studium.lean`).
+* Die Zählung der Semester (§ 3 Studienbeitragsverordnung: je Studium, ein Wechsel der Universität zählt
+  nicht mit), die Personengruppenverordnung, Erweiterungsstudien (§ 91 Abs 1 Z 3 und 4), die Aufteilung bei
+  mehreren Universitäten (§ 91 Abs 5), die Befreiung durch Verordnung (§ 92 Abs 6), nachträgliche
+  Entrichtung nach § 92 Abs 3, Rückerstattung nach § 92 Abs 5 und 5a, die Liste der Staaten nach Z 3a.
+* Die Frist der Universität für die Zahlung (§ 61 Abs 1, § 62 Abs 1); spätester Tag der Meldung siehe
+  `UG/Studium.lean`. Sommersemester 2027 für Studierende mit ukrainischer Staatsangehörigkeit ist noch
+  nicht geregelt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 62, 91, 92 UG | `innerhalb_toleranz_nichts`, `beihilfe_erlaesst_beitrag`, `drittstaat_immer`, `erlass_betrifft_oeh_nicht`
+-- Modultabelle: §§ 62, 91, 92 UG | `innerhalb_toleranz_nichts`, `beihilfe_erlaesst_beitrag`, `drittstaat_immer`, `erlass_betrifft_oeh_nicht`, `ausserordentlich_kein_erlass_nach_abs1`
 
 namespace AustrianLawLean.UG.Studienbeitrag
 
@@ -134,6 +156,15 @@ structure Erlass where
   behinderung50 : Bool := false
   /-- Z 7: Studienbeihilfe im vergangenen oder im laufenden Semester. -/
   beihilfe : Bool := false
+  /-- Z 3: Partnerschaftsabkommen der zuletzt besuchten ausländischen Einrichtung mit gegenseitigem Erlass. -/
+  partnerschaft : Bool := false
+  /-- Z 3a: Staatsangehörigkeit eines in der Studienbeitragsverordnung genannten (ärmsten) Staates. -/
+  ldc : Bool := false
+  /-- § 4a, 4b Studienbeitragsverordnung: ukrainische Staatsangehörigkeit und ein erfasstes Semester
+      (Wintersemester 2026/27). -/
+  ukraine : Bool := false
+  /-- § 92 Abs 2a: ein Grund, den das Rektorat für außerordentliche Studierende festgelegt hat. -/
+  rektoratsgrund : Bool := false
   deriving DecidableEq, Repr
 
 /-- Ergebnis für ein Semester. -/
@@ -148,10 +179,24 @@ inductive Ergebnis where
   | zuZahlen (cent : Nat)
   deriving DecidableEq, Repr
 
+/-- § 4 Abs 5 Studienbeitragsverordnung: letzter Tag für den Antrag auf Erlass, wenn die Universität
+    nichts anderes regelt (im Sommersemester 28. oder 29. Februar, hier der 28.).
+    * @key 20010724/p4/abs5/satz1 -/
+def erlassAntragBis : Studium.Semesterart → Studium.Tag
+  | .winter => ⟨9, 30⟩
+  | .sommer => ⟨2, 28⟩
+
+/-- § 4 Abs 7 Studienbeitragsverordnung: letzter Tag für den Antrag auf Rückerstattung, wenn die
+    Nachweise nicht rechtzeitig erbracht werden konnten.
+    * @key 20010724/p4/abs7/satz1 -/
+def rueckerstattungAntragBis : Studium.Semesterart → Studium.Tag
+  | .winter => ⟨2, 28⟩
+  | .sommer => ⟨9, 30⟩
+
 /-- § 92 Abs 1: Gibt es einen Erlassgrund? Z 4 und 6 sind nur relevant, wenn die Studienzeit
     überschritten ist (die Toleranz ist ohnehin beitragsfrei); Z 1, 2 und 7 gelten allgemein. -/
 def hatErlassgrund (e : Erlass) (ueberschrittenZeit : Bool) : Bool :=
-  e.mobilitaet || e.auslandCurriculum || e.beihilfe ||
+  e.mobilitaet || e.auslandCurriculum || e.beihilfe || e.partnerschaft || e.ldc || e.ukraine ||
     (ueberschrittenZeit && (e.gehindert || e.behinderung50))
 
 /-- §§ 91, 92 UG: Studienbeitrag für ein Semester. `vorgesehen` ist die vorgesehene Studienzeit in
@@ -168,7 +213,7 @@ def studienbeitrag (g : Gruppe) (vorgesehen semesterNr : Nat) (beurlaubt : Bool)
     | .drittstaatStudierende =>
         if hatErlassgrund e false then .erlassAufAntrag else .zuZahlen beitragDrittstaatCent
     | .ausserordentlichEinzelne =>
-        if hatErlassgrund e false then .erlassAufAntrag else .zuZahlen beitragStandardCent
+        if e.rektoratsgrund || e.ukraine then .erlassAufAntrag else .zuZahlen beitragStandardCent
 
 /-- Beispiele: jeder Ausgang. Bachelor mit sechs Semestern: Semester 8 frei, Semester 9 363,36 Euro,
     mit Beihilfe im Vorsemester erlassen; Drittstaat zahlt gleich 726,72 Euro; Beurlaubung befreit. -/
@@ -216,6 +261,12 @@ theorem zuZahlen_nur_ohne_erlass (v n : Nat) (b : Bool) (e : Erlass) (c : Nat)
     · simp [h1] at h
       by_cases h2 : hatErlassgrund e true = true <;> simp [h2] at h ⊢
     · simp at h1; simp [h1] at h
+
+/-- Befund: Außerordentliche Studierende bekommen aus den Gründen des § 92 Abs 1 keinen Erlass. -/
+theorem ausserordentlich_kein_erlass_nach_abs1 (v n : Nat) (e : Erlass)
+    (h : e.rektoratsgrund = false) (hu : e.ukraine = false) :
+    studienbeitrag .ausserordentlichEinzelne v n false e = .zuZahlen beitragStandardCent := by
+  simp [studienbeitrag, h, hu]
 
 /-! ## Meldung der Fortsetzung (§ 62 Abs 2 UG, § 38 Abs 4 HSG 2014) -/
 

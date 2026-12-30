@@ -1,0 +1,18 @@
+digraph "Bild 8: Geld zurück" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 8: Geld zurück"; labelloc=t; fontname="Helvetica";
+  "zuv" [label="Studienbeitrag gezahlt,\nobwohl ein Erlassgrund\nbestand?", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.rueckerstattungAntragBis", tooltip="Studienbeitrag gezahlt, obwohl ein Erlassgrund bestand?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40246755/NOR40246755.html", fillcolor="#dbe9f7"];
+  "spaet" [label="Unerwartet mitten im Semester\nbeurlaubt (bis 30. November\noder 30. April), für mehr als\ndie Hälfte des Semesters?", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.studienbeitrag", tooltip="Unerwartet mitten im Semester beurlaubt (bis 30. November oder 30. April), für mehr als die Hälfte des Semesters?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269699/NOR40269699.html", fillcolor="#f2f2f2"];
+  "k-rueck" [label="Rückerstattung beantragen, wo\nSie bezahlt haben: bis\nEnde Februar (Winter) oder\n30. September (Sommer).", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.rueckerstattungAntragBis", tooltip="Rückerstattung beantragen, wo Sie bezahlt haben: bis Ende Februar (Winter) oder 30. September (Sommer).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40246755/NOR40246755.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-rueck-url" [label="Rückerstattung auf Antrag, bis\nEnde Februar (Winter) oder\n30. September (Sommer).", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.rueckerstattungAntragBis", tooltip="Rückerstattung auf Antrag, bis Ende Februar (Winter) oder 30. September (Sommer).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40246755/NOR40246755.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-rueck-nein" [label="Keine Rückerstattung aus\ndiesen Gründen. Andere Gründe\nfragen Sie bei der Uni.", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.rueckerstattungAntragBis", tooltip="Keine Rückerstattung aus diesen Gründen. Andere Gründe fragen Sie bei der Uni.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269699/NOR40269699.html", fillcolor="#d0d0d0", peripheries=2];
+  "k-rueck-offen" [label="Offen: Stellen Sie den Antrag\nauf Rückerstattung innerhalb\nder Frist.", URL="docs/AustrianLawLean/UG/Studienbeitrag.html#AustrianLawLean.UG.Studienbeitrag.rueckerstattungAntragBis", tooltip="Offen: Stellen Sie den Antrag auf Rückerstattung innerhalb der Frist.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40246755/NOR40246755.html", fillcolor="#d0d0d0", peripheries=2];
+  "zuv" -> "k-rueck" [label="ja"];
+  "zuv" -> "spaet" [label="nein"];
+  "spaet" -> "k-rueck-url" [label="ja"];
+  "spaet" -> "k-rueck-nein" [label="nein"];
+  "spaet" -> "k-rueck-offen" [label="unklar"];
+  "zuv" -> "k-rueck-offen" [label="unklar"];
+}

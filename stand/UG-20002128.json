@@ -43,6 +43,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Studienwechsel.lean",
+        "AustrianLawLean/UG/DiagrammStudienbeitrag.lean",
         "AustrianLawLean/UG/Studium.lean"
       ]
     },
