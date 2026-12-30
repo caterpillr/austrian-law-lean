@@ -30,6 +30,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/VbgLDBG/Berufsausweis.lean",
         "AustrianLawLean/VbgLDBG/Fristen.lean"
       ]
     },
@@ -44,7 +45,64 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/VbgLDBG/Berufsausweis.lean",
         "AustrianLawLean/VbgLDBG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "VbgLDBG",
+      "gesetzesnummer": "20000091",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LVB40011738",
+      "hash": "sha256:82c3943e902950f18ff5face1e378ccb542588c2e3cf47835f097d9c5d502541",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgLDBG/Berufsausweis.lean"
+      ]
+    },
+    {
+      "kurz": "VbgLDBG",
+      "gesetzesnummer": "20000091",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LVB40011739",
+      "hash": "sha256:a0292e1dcda6f677f58939bf61fada917e0b320ecdad7c750ea2fca79667c203",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgLDBG/Berufsausweis.lean"
+      ]
+    },
+    {
+      "kurz": "VbgLDBG",
+      "gesetzesnummer": "20000091",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LVB40011742",
+      "hash": "sha256:160dbad020ce5d4c8baf3ccd18e6253c0976acf664539664471ee430bcdca8ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgLDBG/Berufsausweis.lean"
+      ]
+    },
+    {
+      "kurz": "VbgLDBG",
+      "gesetzesnummer": "20000091",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LVB40011747",
+      "hash": "sha256:b194e9465aa7a9d30cc0d5de7ed43cdbae964f7fa1b2715e46632bfe2417ce20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VbgLDBG/Berufsausweis.lean"
       ]
     }
   ]
