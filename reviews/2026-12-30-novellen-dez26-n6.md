@@ -74,4 +74,4 @@ Nicht nachgelesen: AlVG §§ 3, 42, 70, IG-L 2027 § 50 und § 55, ASVG § 31d.
 
 ## Gate
 
-Volles Gate am 30. 12. 2026 auf `12439f772` (gemeinsam mit PR #1588): alle Spalten 0 (Negativkontrollen nicht nötig, Prüfcode unverändert).
+Volles Gate am 30. 12. 2026 auf `12439f772` (gemeinsam mit PR #1588): alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
