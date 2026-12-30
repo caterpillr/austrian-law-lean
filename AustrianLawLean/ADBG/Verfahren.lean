@@ -15,7 +15,7 @@ Fassung: RIS, Anti-Doping-Bundesgesetz 2021 (Gesetzesnummer `20011421`), geltend
 
 ## Geltungsbeginn
 
-Das Gesetz gilt seit 1. Jänner 2021 (§ 35 Abs 1). Nach § 36 Abs 2 richten sich Verfahren wegen Verstößen gegen das ADBG 2007 nach den Verfahrensbestimmungen zur Zeit des Verstoßes, außer das neue Recht ist günstiger. Das Begehren, die Kosten, die Veröffentlichung und die Rückerstattung nehmen den Tag des Verstoßes; vor 2021 ist das Ergebnis offen. Die Höchstdauern der Entscheidung rechnen ab dem Beginn des Verfahrens und sind für einen Beginn vor 2021 offen; bei einem Verstoß vor 2021 gelten sie nur, soweit das neue Verfahrensrecht anzuwenden ist. Spätere Änderungen nennt § 35 Abs 2 und 3 für § 5 Abs 3 und 5 und § 8 Abs 3 und 5; die hier gerechneten Stellen (§ 5 Abs 7, § 8 Abs 4 und das Ende des Abs 3 zur Beschlussfassung, §§ 7, 10, 20, 21, 23) sind davon nicht in ihren Zahlen und Fristen berührt. Die Änderung des § 8 Abs 3 betraf die Fassung vor dem 25. Juli 2025; ihr damaliger Wortlaut wurde nicht verglichen.
+Das Gesetz gilt seit 1. Jänner 2021 (§ 35 Abs 1). Nach § 36 Abs 2 richten sich Verfahren wegen Verstößen gegen das ADBG 2007 nach den Verfahrensbestimmungen zur Zeit des Verstoßes, außer das neue Recht ist günstiger. Das Begehren, die Kosten, die Veröffentlichung und die Rückerstattung nehmen den Tag des Verstoßes; vor 2021 ist das Ergebnis offen. Die Höchstdauern der Entscheidung rechnen ab dem Beginn des Verfahrens und sind für einen Beginn vor 2021 offen; bei einem Verstoß vor 2021 gelten sie nur, soweit das neue Verfahrensrecht anzuwenden ist. Spätere Änderungen nennt § 35 Abs 2 und 3 für § 5 Abs 3 und 5 und § 8 Abs 3 und 5; die hier gerechneten Stellen (§ 5 Abs 7, § 8 Abs 4 und das Ende des Abs 3 zur Beschlussfassung, §§ 7, 10, 20, 21, 23) sind davon nicht in ihren Zahlen und Fristen berührt. Im Vergleich mit der Fassung vom 1. Juni 2021 unterscheiden sich in §§ 7, 8 und 10 nur die Bezeichnungen des Ministeriums; spätere Zwischenfassungen wurden nicht verglichen.
 
 ## Annahmen (Lesarten)
 
@@ -28,9 +28,23 @@ Das Gesetz gilt seit 1. Jänner 2021 (§ 35 Abs 1). Nach § 36 Abs 2 richten sic
 
 ## Rechtsprechung
 
-Gesucht am 30. Dezember 2026 nach dem Gesetz in Justiz, Vwgh, Vfgh und Lvwg. Ergebnis: siehe Prüfbericht; zu den hier gerechneten Fristen und Beträgen ist kein Rechtssatz bekannt.
+Gesucht am 30. Dezember 2026 im RIS: Justiz nach den Normen ADBG §§ 12, 20, 23, 24, 25 und nach Wörtern, VfGH, VwGH, BVwG und DSK nach ‚Anti-Doping‘; LVwG nicht. Zu den hier gerechneten Fristen und Beträgen wurde kein Rechtssatz gefunden.
+
+* BVwG 30. 10. 2026, W108 2250401-1 (ECLI:AT:BVWG:2026:W108.2250401.1.00), nach EuGH 14. 7. 2026, C-474/24: Veröffentlichung mit Namen (siehe Spannungen).
+* OGH 28. 9. 2011, 7 Ob 119/11t (RS0127360), und 18. 2. 2015, 3 Ob 157/14f (RS0130050), beide zum ADBG 2007: Dopingverfahren sind vereinsrechtliche Streitigkeiten; zum Rechtsweg nach der Schiedskommission. Nicht übertragen, das Modell rechnet den Rechtsweg nicht.
+* VfGH 16. 12. 2025, G 164/2025: Antrag auf Aufhebung des ganzen Gesetzes zurückgewiesen; über den Inhalt sagt das nichts.
 
 ## Spannungen
+
+### Veröffentlichung mit Namen: Abwägung auch außerhalb der gesetzlichen Ausnahmen
+
+**Art:** Unionsrecht
+
+**Wortlaut:** § 21 Abs 3 und § 23 Abs 14: „Bei besonders schutzbedürftigen Personen, Freizeitsportlerinnen und Freizeitsportlern sowie Personen, die durch die Bekanntgabe von Informationen oder sonstigen Hinweisen wesentlich an der Aufdeckung von potentiellen Anti-Doping-Verstößen beigetragen haben, kann diese Information unterbleiben.“ (`NOR40229470`, `NOR40229472`)
+
+**Rechtsprechung:** EuGH 14. 7. 2026, C-474/24, wiedergegeben in BVwG 30. 10. 2026, W108 2250401-1 (ECLI:AT:BVWG:2026:W108.2250401.1.00): Die Veröffentlichungspflicht ist mit der DSGVO vereinbar, »sofern diese Regelung es den Verantwortlichen ermöglicht, außerhalb dieser Ausnahmen vor einer solchen Veröffentlichung eine individuelle Abwägung der beteiligten Interessen vorzunehmen«.
+
+**Modell:** `informationDarfUnterbleiben` ist außerhalb der Ausnahmen offen, `informationDarfUnterbleibenWortlaut` nein (`information_abwaegung_c47424`). Das BVwG hat so zu § 5 Abs 6 Z 4 entschieden; die Anwendung auf § 21 Abs 3 und § 23 Abs 14 ist eine Lesart des Modells.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -41,6 +55,7 @@ Gesucht am 30. Dezember 2026 nach dem Gesetz in Justiz, Vwgh, Vfgh und Lvwg. Erg
 
 ## Befunde
 
+* Ein Nein zum Unterbleiben der Namensnennung trägt der Wortlaut allein nicht: Außerhalb der Ausnahmen ist nach dem EuGH abzuwägen.
 * Alle Überprüfungsbegehren, für die das Gesetz eine Frist nennt, haben vier Wochen ab Zustellung.
 * Der betroffenen Person werden bei bestätigtem Verstoß nie mehr als 6 500 Euro Verfahrenskosten zusätzlich zum Vorschuss auferlegt (bei den Verfahren des § 23 Abs 10: 3 250 Euro).
 * Die Fristen für die Entscheidung der beiden Kommissionen haben im Gesetz keine genannte Rechtsfolge, wenn sie überschritten werden.
@@ -56,7 +71,7 @@ Gesucht am 30. Dezember 2026 nach dem Gesetz in Justiz, Vwgh, Vfgh und Lvwg. Erg
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 5 Abs 7, 7, 8, 10, 20, 21, 23 ADBG 2021: Fristen, Kosten, Beschlussfähigkeit, Veröffentlichung | `usk_ersatz_hoechstens`, `doping_ueberpruefung_vier_wochen`
+-- Modultabelle: §§ 5 Abs 7, 7, 8, 10, 20, 21, 23 ADBG 2021: Fristen, Kosten, Beschlussfähigkeit, Veröffentlichung | `usk_ersatz_hoechstens`, `information_abwaegung_c47424`
 
 namespace AustrianLawLean.ADBG.Verfahren
 
@@ -501,13 +516,28 @@ def offenlegungsZiffern : List Nat := [3, 9, 10, 11]
 /-- @key p21/abs3/satz2
     @key p21/abs3/satz3
     @key p23/abs14
-    Darf die Information mit Namen unterbleiben? `ziffern`: die festgestellten Verstöße nach § 1 Abs 2. Trifft die Offenlegungspflicht für Freizeitsportler mit besonderer Schutzbedürftigkeit
+    Darf die Information mit Namen nach dem Wortlaut unterbleiben? `ziffern`: die festgestellten Verstöße nach § 1 Abs 2. Trifft die Offenlegungspflicht für Freizeitsportler mit besonderer Schutzbedürftigkeit
     oder mit einem wesentlichen Beitrag zur Aufdeckung zusammen, ordnet der Text keinen Vorrang an (offen). -/
-def informationDarfUnterbleiben (schutzbeduerftig freizeitsport hinweisgeber : Bool) (ziffern : List Nat) : Wertung :=
+def informationDarfUnterbleibenWortlaut (schutzbeduerftig freizeitsport hinweisgeber : Bool) (ziffern : List Nat) : Wertung :=
   if freizeitsport && ziffern.any (offenlegungsZiffern.contains ·) then
     if schutzbeduerftig || hinweisgeber then offen else nein
   else if schutzbeduerftig || freizeitsport || hinweisgeber then ja
   else nein
+
+/-- @key p21/abs3/satz2
+    @key p23/abs14
+    Wie der Wortlaut, aber wo er nein sagt, ist nach EuGH C-474/24 im Einzelfall abzuwägen: offen. -/
+def informationDarfUnterbleiben (schutzbeduerftig freizeitsport hinweisgeber : Bool) (ziffern : List Nat) : Wertung :=
+  match informationDarfUnterbleibenWortlaut schutzbeduerftig freizeitsport hinweisgeber ziffern with
+  | .nein => offen
+  | w => w
+
+/-- Rechtsprechungssatz (EuGH C-474/24; BVwG, ECLI:AT:BVWG:2026:W108.2250401.1.00): Ohne Abwägung steht nie fest, dass der Name veröffentlicht werden muss. -/
+theorem information_abwaegung_c47424 (s f h : Bool) (z : List Nat) : informationDarfUnterbleiben s f h z ≠ nein := by
+  unfold informationDarfUnterbleiben
+  split
+  · simp
+  · assumption
 
 /-- @key p10/abs5
     Muss die Dopingkontrolleinrichtung den nach § 10 Abs 3 oder 4 erhaltenen Kostenersatz rückerstatten? `angerufen`: Die Schiedskommission, der CAS oder ein Zivilgericht wurde angerufen (dessen Feststellung genügt in dieser Lesart auch allein). -/
@@ -521,9 +551,10 @@ example : informationRechtzeitig ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 2
     informationRechtzeitig ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 22⟩ = offen ∧
     informationRechtzeitig ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 23⟩ = nein := by decide +kernel
 
-example : informationDarfUnterbleiben false true false [1] = ja ∧ informationDarfUnterbleiben false true false [9] = nein ∧
-    informationDarfUnterbleiben true true false [3] = offen ∧ informationDarfUnterbleiben false false false [1] = nein ∧
-    informationDarfUnterbleiben true false false [3] = ja := by decide
+example : informationDarfUnterbleiben false true false [1] = ja ∧ informationDarfUnterbleiben false true false [9] = offen ∧
+    informationDarfUnterbleiben true true false [3] = offen ∧ informationDarfUnterbleiben false false false [1] = offen ∧
+    informationDarfUnterbleiben true false false [3] = ja ∧ informationDarfUnterbleibenWortlaut false true false [9] = nein ∧
+    informationDarfUnterbleibenWortlaut false false false [1] = nein := by decide
 
 example : verbandsersatzRueckzuerstatten ⟨2027, 1, 1⟩ true ja = ja ∧ verbandsersatzRueckzuerstatten ⟨2027, 1, 1⟩ false ja = nein ∧
     verbandsersatzRueckzuerstatten ⟨2020, 1, 1⟩ true ja = offen := by decide
