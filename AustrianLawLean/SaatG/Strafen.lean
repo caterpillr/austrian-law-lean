@@ -1,0 +1,151 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Saatgutgesetz 1997: Verwaltungsstrafen (§ 71 Abs 1 bis 2)
+
+RIS, Saatgutgesetz 1997 (Gesetzesnummer `10011033`), geltende Fassung am 30. Dezember 2026.
+## Geltungsbeginn
+
+Das Gesetz tritt am 1. Juli 1997 in Kraft (§ 80 Abs 1). § 80 Abs 3 setzt § 71 Abs 1 Z 1 und Z 2 in der Fassung BGBl. I Nr. 108/2001 mit 1. Jänner 2002 in Kraft.
+Fassung: § 71 (`NOR40054026`), Saatgutgesetz 1997 (Gesetzesnummer `10011033`), seit 16. Juli 2004. Frühere Fassungen (2002, 2000, 1997)
+sind nicht gelesen; für eine Tat vor dem 16. Juli 2004 gibt das Modell `none` aus, weil der Höchstbetrag dort nicht
+geprüft ist.
+
+Die Beträge stehen im Gesetz selbst (14 530 €, 21 800 €, 3 630 €, 7 270 €). Die Anmerkungen des RIS zu § 71 nennen
+keine Wertanpassung.
+
+Nicht modelliert: die Verfolgungsverjährung von zwei Jahren (§ 71 Abs 3; ihr Beginn richtet sich nach dem VStG und
+ist nicht geprüft), der Verfall (§ 72) und die Strafbarkeit des Versuchs (§ 71 Abs 2; sie ändert keinen Betrag).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: § 71 Abs 1 Z 1 und 2 Saatgutgesetz 1997 (Geldstrafen je Gruppe, Wiederholungsfall) | `hoechststrafe_beispiele`, `fuenf_abs5_und_abs6`, `wiederholung_nie_niedriger`
+
+namespace AustrianLawLean.SaatG.Strafen
+
+open AustrianLawLean.Grundlagen
+
+/-- Beginn der Fassung von § 71 (16. Juli 2004). -/
+def fassungBeginn : Datum := ⟨2004, 7, 16⟩
+
+/-- Die beiden Gruppen des § 71 Abs 1: Z 1 mit bis zu 14 530 €, Z 2 mit bis zu 3 630 €. -/
+inductive Gruppe where
+  /-- § 71 Abs 1 Z 1: „Geldstrafe bis zu 14 530 €, im Wiederholungsfall bis zu 21 800 €“. -/
+  | z1
+  /-- § 71 Abs 1 Z 2: „Geldstrafe bis zu 3 630 €, im Wiederholungsfall bis zu 7 270 €“. -/
+  | z2
+  deriving DecidableEq, Repr
+
+/-- Höchstbetrag der Geldstrafe in Euro je Gruppe; `wiederholt` ist die Tatsache, dass der Täter schon einmal
+    bestraft wurde (Eingabe ohne Vorgabewert). -/
+def Gruppe.hoechstbetrag : Gruppe → Bool → Nat
+  | .z1, false => 14530
+  | .z1, true => 21800
+  | .z2, false => 3630
+  | .z2, true => 7270
+
+/-- Die Tatbestände des § 71 Abs 1, in der Reihenfolge der Buchstaben. Z 1 lit a bis l, Z 2 lit a bis l. -/
+inductive Tatbestand where
+  /-- Z 1 lit a: § 7 Z 1 bis 4 und Z 8, Saatgut in Verkehr bringen. -/
+  | z1a
+  /-- Z 1 lit b: § 32 Abs 1 und 2, Vermehrungssaatgut, Zertifiziertes Saatgut oder Standardsaatgut einführen. -/
+  | z1b
+  /-- Z 1 lit c: § 33 Abs 1, Handelssaatgut einführen. -/
+  | z1c
+  /-- Z 1 lit d: § 33 Abs 2, Behelfssaatgut einführen. -/
+  | z1d
+  /-- Z 1 lit e: § 33 Abs 3, Versuchssaatgut einführen. -/
+  | z1e
+  /-- Z 1 lit f: § 33 Abs 4, Saatgutmischungen einführen. -/
+  | z1f
+  /-- Z 1 lit g: § 34, Pflanzgut von Kartoffeln einführen. -/
+  | z1g
+  /-- Z 1 lit h: § 36 Abs 1, Saatgut einführen. -/
+  | z1h
+  /-- Z 1 lit i: § 43 Abs 2, vorläufig beschlagnahmtes Saatgut nicht im Betrieb belassen. -/
+  | z1i
+  /-- Z 1 lit j: § 43 Abs 4, über vorläufig beschlagnahmtes Saatgut verfügen. -/
+  | z1j
+  /-- Z 1 lit k: § 70 Abs 3, Erntegut in Verkehr bringen. -/
+  | z1k
+  /-- Z 1 lit l: § 5 Abs 6, genetisch verändertes Saatgut in Verkehr bringen. -/
+  | z1l
+  /-- Z 2 lit a: § 7 Z 5 und 6, Saatgut in Verkehr bringen. -/
+  | z2a
+  /-- Z 2 lit b: § 9, Melde- und Aufzeichnungspflichten nicht erfüllen. -/
+  | z2b
+  /-- Z 2 lit c: § 15 Abs 1, Saatgut kennzeichnen. -/
+  | z2c
+  /-- Z 2 lit d: § 15 Abs 2, Saatgut verpacken. -/
+  | z2d
+  /-- Z 2 lit e: § 15 Abs 3, Saatgut verschließen. -/
+  | z2e
+  /-- Z 2 lit f: § 14, Saatgut mit nicht festgesetzter Beschaffenheit in Verkehr bringen. -/
+  | z2f
+  /-- Z 2 lit g: § 31, Pflichten nicht erfüllen. -/
+  | z2g
+  /-- Z 2 lit h: § 44 Abs 1 und 2, Pflichten bei der Überwachung oder Saatgutverkehrskontrolle nicht erfüllen. -/
+  | z2h
+  /-- Z 2 lit i: § 70 Abs 1, für Saatgut und Sorten werben. -/
+  | z2i
+  /-- Z 2 lit j: § 70 Abs 2, über Saatgut irreführen. -/
+  | z2j
+  /-- Z 2 lit k: § 5 Abs 5, Saatgut in Verkehr bringen. -/
+  | z2k
+  /-- Z 2 lit l: § 40 Abs 4, Pflichten nicht erfüllen. -/
+  | z2l
+  deriving DecidableEq, Repr
+
+/-- Die Gruppe eines Tatbestands. Die Unterscheidung innerhalb von § 5 geht durch die Absätze: Abs 5 in Z 2, Abs 6 in
+    Z 1. -/
+def gruppe : Tatbestand → Gruppe
+  | .z1a | .z1b | .z1c | .z1d | .z1e | .z1f | .z1g | .z1h | .z1i | .z1j | .z1k | .z1l => .z1
+  | .z2a | .z2b | .z2c | .z2d | .z2e | .z2f | .z2g | .z2h | .z2i | .z2j | .z2k | .z2l => .z2
+
+/-- Höchstbetrag der Geldstrafe für eine Tat nach § 71 Abs 1, begangen am `stichtag` (Tag der Tat). Vor dem 16. Juli 2004 gibt es
+    keinen geprüften Wortlaut: `none`. -/
+def hoechststrafe (stichtag : Datum) (t : Tatbestand) (wiederholt : Bool) : Option Nat :=
+  if Datum.lt stichtag fassungBeginn then none else some ((gruppe t).hoechstbetrag wiederholt)
+
+/-- Der Vorrang nach § 71 Abs 1 Eingangssatz („Sofern die Tat nicht den Tatbestand einer in die Zuständigkeit der
+    Gerichte fallenden strafbaren Handlung bildet oder nach anderen Bestimmungen mit strengerer Strafe bedroht ist“).
+    Eingabe: ob eine andere Vorschrift mit strengerer Strafe greift. Ergebnis: ob § 71 hier gilt. -/
+def subsidiaritaet (andereStrengere : Wertung.Wertung) : Wertung.Wertung :=
+  match andereStrengere with
+  | .ja => .nein
+  | .nein => .ja
+  | .offen => .offen
+
+/-- § 5 Abs 5 und Abs 6 liegen in verschiedenen Gruppen: Abs 6 (genetisch verändertes Saatgut) mit 14 530 €, Abs 5 mit
+    3 630 €. Die Gruppen teilen sich nicht nach dem Paragraphen allein, sondern nach dem Absatz. -/
+theorem fuenf_abs5_und_abs6 :
+    gruppe .z1l = .z1 ∧ gruppe .z2k = .z2 ∧
+    hoechststrafe ⟨2026, 5, 1⟩ .z1l false = some 14530 ∧
+    hoechststrafe ⟨2026, 5, 1⟩ .z2k false = some 3630 := by
+  decide
+
+/-- Beispiele der Höchstbeträge: Ein Verstoß nach § 71 Abs 1 Z 1 im Mai 2026 kostet höchstens 14 530 €, beim zweiten
+    Mal höchstens 21 800 €. Eine Z 2-Tat (zum Beispiel Kennzeichnung, § 15 Abs 1) höchstens 3 630 € und beim zweiten
+    Mal 7 270 €. Vor dem 16. Juli 2004 nennt das Modell keinen Betrag. -/
+theorem hoechststrafe_beispiele :
+    hoechststrafe ⟨2026, 5, 1⟩ .z1a false = some 14530 ∧
+    hoechststrafe ⟨2026, 5, 1⟩ .z1a true = some 21800 ∧
+    hoechststrafe ⟨2026, 5, 1⟩ .z2c false = some 3630 ∧
+    hoechststrafe ⟨2026, 5, 1⟩ .z2c true = some 7270 ∧
+    hoechststrafe ⟨2004, 7, 15⟩ .z1a false = none ∧
+    hoechststrafe ⟨2004, 7, 16⟩ .z1a false = some 14530 := by
+  decide
+
+/-- Allgemein: Der Wiederholungsfall hebt den Höchstbetrag nie an, er senkt ihn nie. -/
+theorem wiederholung_nie_niedriger (g : Gruppe) : g.hoechstbetrag false ≤ g.hoechstbetrag true := by
+  cases g <;> decide
+
+/-- Vorrang: Gibt es eine strengere andere Vorschrift, greift § 71 nicht; fehlt die Feststellung, bleibt es offen.
+    Beispiel: `subsidiaritaet .ja = .nein`, `subsidiaritaet .offen = .offen`. -/
+theorem subsidiaritaet_beispiele :
+    subsidiaritaet .ja = .nein ∧ subsidiaritaet .nein = .ja ∧ subsidiaritaet .offen = .offen := by
+  decide
+
+end AustrianLawLean.SaatG.Strafen
