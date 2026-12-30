@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.DatumOrdnung
 import AustrianLawLean.AVG.Fristen
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.VStG.TilgungAnsprueche55
 
 /-!
 # Kärnten: K-TBWG, Zuverlässigkeit, fachliche Befähigung, Kreditwürdigkeit, Anzeige (§§ 1, 4, 5, 6)
@@ -25,8 +26,9 @@ Fassungen und die Übergangsbestimmungen des § 14 (Bewilligungen aus dem Gesetz
 ## Lesarten
 
 * **Fünf Jahre.** Am fünften Jahrestag der letzten Bestrafung ist offen, ob sie schon vergangen sind.
-* **Tilgung.** § 4 Abs 1 Z 3 zählt die Bestrafungen ab der letzten. Ob eine nach § 55 Abs 1 VStG schon getilgte Strafe
-  noch mitzählt, sagt das Gesetz nicht (§ 55 Abs 2 VStG schließt nur die Erwähnung in Auskünften für ein Strafverfahren
+* **Tilgung.** § 4 Abs 1 Z 3 zählt die Bestrafungen ab der letzten. Die Tilgung nach § 55 Abs 1 VStG rechnet
+  `VStG.TilgungAnsprueche55.getilgt`; wo diese keine Antwort hat (Rechtskraft vor dem 1. März 2013), gilt die Strafe nicht als
+  sicher ungetilgt. Ob eine schon getilgte Strafe noch mitzählt, sagt das Gesetz nicht (§ 55 Abs 2 VStG schließt nur die Erwähnung in Auskünften für ein Strafverfahren
   und die Strafbemessung aus): Stehen mehr als zwei Strafen nur unter Einrechnung getilgter fest, ist das
   Ergebnis `offen`. Der Tag der Bestrafung ist der Tag der Rechtskraft (Eingabe).
 * **Anzeigefrist.** ‚Eine Woche vor Beginn‘ ist eine rückwärts gerechnete Frist. Fällt der letzte Tag auf ein
@@ -76,19 +78,17 @@ open AustrianLawLean.AVG.Fristen (Kalender frei verschiebe maxVerschiebung kalen
 /-- Beginn der Fassung des § 4. -/
 def zuverlaessigkeitAb : Datum := ⟨2017, 1, 1⟩
 
-/-- Fünf Jahre nach der Rechtskraft (`r`) ist die Strafe am Tag `tag` getilgt (§ 55 Abs 1 VStG). -/
-def getilgt (r stichtag : Datum) : Bool := Datum.lt (r.plusJahre 5) stichtag
-
 /-- § 4 Abs 1 Z 3 K-TBWG: Schließt die Vorstrafenlage am Tag `tag` die Zuverlässigkeit aus? `strafen`: Tage der
     Rechtskraft aller einschlägigen Bestrafungen (auch vergleichbare aus anderen Ländern), bis zum Tag `tag`.
-    `ja` nur, wenn mehr als zwei nicht getilgte und die letzte weniger als fünf Jahre alt ist.
+    `ja` nur, wenn mehr als zwei sicher nicht getilgte (`VStG.TilgungAnsprueche55.getilgt`) und die letzte weniger als fünf Jahre
+    alt ist.
     @key 10000213/p4/abs1/z3 -/
 def mehrAlsZweimal (stichtag : Datum) (strafen : List Datum) : Option Wertung :=
   if Datum.lt stichtag zuverlaessigkeitAb ∨ strafen.any (fun s => Datum.lt stichtag s) then none
   else some (
     if strafen.length ≤ 2 then .nein
     else if strafen.all (fun s => Datum.lt (s.plusJahre 5) stichtag) then .nein
-    else if 2 < (strafen.filter (fun s => !getilgt s stichtag)).length ∧
+    else if 2 < (strafen.filter (fun s => VStG.TilgungAnsprueche55.getilgt s stichtag = some false)).length ∧
         strafen.any (fun s => Datum.lt stichtag (s.plusJahre 5)) then .ja
     else .offen)
 
@@ -209,18 +209,22 @@ example : befaehigt ⟨2026, 6, 1⟩ (some .lehrabschlussHandel) 12 .ja .nein = 
 /-- Drei nicht getilgte Strafen mit einer jungen letzten schließen die Zuverlässigkeit aus. -/
 theorem drei_frische_strafen (tag a b c : Datum) (hab : Datum.lt tag zuverlaessigkeitAb = false)
     (ha : Datum.lt tag a = false) (hb : Datum.lt tag b = false) (hc : Datum.lt tag c = false)
-    (ta : getilgt a tag = false) (tb : getilgt b tag = false) (tc : getilgt c tag = false)
-    (hj : Datum.lt tag (c.plusJahre 5) = true) :
+    (ta : VStG.TilgungAnsprueche55.getilgt a tag = some false) (tb : VStG.TilgungAnsprueche55.getilgt b tag = some false)
+    (tc : VStG.TilgungAnsprueche55.getilgt c tag = some false)
+    (hc' : Datum.lt (c.plusJahre 5) tag = false) (hj : Datum.lt tag (c.plusJahre 5) = true) :
     mehrAlsZweimal tag [a, b, c] = some .ja := by
-  have hc' : Datum.lt (c.plusJahre 5) tag = false := by simpa [getilgt] using tc
   simp [mehrAlsZweimal, hab, ha, hb, hc, ta, tb, tc, hj, hc']
 
 example : mehrAlsZweimal ⟨2026, 6, 1⟩ [⟨2024, 1, 1⟩, ⟨2025, 1, 1⟩, ⟨2026, 1, 1⟩] = some .ja ∧
     mehrAlsZweimal ⟨2026, 6, 1⟩ [⟨2025, 1, 1⟩, ⟨2026, 1, 1⟩] = some .nein ∧
+    mehrAlsZweimal ⟨2026, 6, 1⟩ [⟨2018, 1, 1⟩, ⟨2025, 1, 1⟩, ⟨2026, 1, 1⟩] = some .offen ∧
     mehrAlsZweimal ⟨2026, 6, 1⟩ [⟨2018, 1, 1⟩, ⟨2019, 1, 1⟩, ⟨2026, 1, 1⟩] = some .offen ∧
     mehrAlsZweimal ⟨2026, 6, 1⟩ [⟨2019, 1, 1⟩, ⟨2020, 1, 1⟩, ⟨2021, 5, 31⟩] = some .nein ∧
     mehrAlsZweimal ⟨2026, 6, 1⟩ [⟨2019, 1, 1⟩, ⟨2020, 1, 1⟩, ⟨2021, 6, 1⟩] = some .offen ∧
     mehrAlsZweimal ⟨2016, 6, 1⟩ [] = none := by decide
+
+/-- Drei Strafen mit Rechtskraft vor dem 1. März 2013, noch keine fünf Jahre alt: Ob sie getilgt sind, ist nicht sicher. -/
+example : mehrAlsZweimal ⟨2017, 6, 1⟩ [⟨2012, 6, 1⟩, ⟨2012, 8, 1⟩, ⟨2012, 9, 1⟩] = some .offen := by decide
 
 /-- § 4 Abs 1: Ein Gewerbeausschluss reicht, ohne alle Gründe gibt es `nein`. -/
 example : nichtZuverlaessig ⟨2026, 6, 1⟩ ⟨.ja, .nein, []⟩ = some .ja ∧

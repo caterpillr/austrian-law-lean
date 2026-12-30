@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # StKBFG 2019 – Sozialstaffel der Elternbeiträge und Sozialstaffel-Beitragsersatz (§§ 9 und 10)
@@ -105,7 +106,6 @@ Keine Rechtsauskunft. Siehe README.
 @nicht-modelliert p9/abs1/z2/satz1: die Wahl zum Beginn des Betriebsjahres und der einmalige Wechsel sind in der Eingabe `staffelAngeboten` enthalten
 @nicht-modelliert p9/abs1/z2/satz3: welche Leistungen als Beiträge zählen
 @nicht-modelliert p9/abs4: Verordnungsauftrag; das Einkommen ist eine Eingabe
-@nicht-modelliert p9/abs6/satz1: Pflicht, Nachweise zu verlangen und aufzubewahren
 @nicht-modelliert p9/abs6/satz2: Nachzahlung und Rückerstattung bei falschen Unterlagen
 @nicht-modelliert p9/abs6/satz4: Kontrollrecht des Landes
 @nicht-modelliert p9/abs6/satz5: Auskunftspflicht
@@ -191,8 +191,9 @@ Stunden gerade (‚je zwei‘). -/
 def rechenbar (imPflichtjahr hauptferien : Bool) (stunden : Nat) : Bool :=
   decide (5 ≤ stunden ∧ beitragsStunden imPflichtjahr hauptferien stunden % 2 = 0)
 
-/-- § 9 Abs 2 erster Satz, Spaltenkopf: monatlicher Höchstbeitrag bei `stunden` täglichen Betreuungsstunden; sonst sagt der
-Text nichts (`none`). -/
+/-- § 9 Abs 2 erster Satz, Spaltenkopf: der Tabellenwert je Monat bei `stunden` täglichen Betreuungsstunden, wobei die
+Sozialstaffel angeboten wird und die Einkommensunterlagen vorliegen (sonst `hoechstbeitragMonat`); bei Stundenzahlen, zu denen
+der Text nichts sagt, `none`. -/
 def monatsbeitrag (s : Staffel) (einkommen weitereKinder stunden : Nat) (imPflichtjahr hauptferien : Bool) : Option Nat :=
   if rechenbar imPflichtjahr hauptferien stunden then
     some (beitragsStunden imPflichtjahr hauptferien stunden / 2 * tarif s einkommen weitereKinder)
@@ -261,8 +262,9 @@ structure Fall where
   arbeitsplatzSteiermark : Bool
   /-- § 9 Abs 6 dritter Satz: ausreichende Einkommensunterlagen liegen vor. -/
   unterlagen : Bool
-  /-- § 9 Abs 1 Z 1 zweiter Satz: ein Anlassfall des § 4 Abs 4 (verspäteter Antrag). -/
-  anlassfallAbsVier : Bool
+  /-- § 9 Abs 1 Z 1 zweiter Satz: Die Förderung für die Gruppe fehlt ausschließlich wegen eines Anlassfalls des § 4 Abs 4 (die
+  Ausnahmegenehmigung kann nur wegen verspäteter Antragstellung nicht erteilt werden), aus keinem anderen Grund. -/
+  nurVerspaeteterAntrag : Bool
   /-- § 9 Abs 1 Z 1 zweiter Satz: Betrieb in den Hauptferien stillgelegt und nur wochenweise geöffnet. -/
   nurWochenweise : Bool
   deriving DecidableEq
@@ -272,7 +274,7 @@ geöffneten Einrichtungen gewährt; für andere ist es offen (`none`, Lesart im 
 @key p9/abs1/z1/satz1 p9/abs1/z1/satz2 -/
 def Fall.gruppeErfuellt (f : Fall) : Option Bool :=
   if f.gruppeFoerdert || f.nurWegenKinderzahl then some true
-  else if f.anlassfallAbsVier then (if f.nurWochenweise then some true else none)
+  else if f.nurVerspaeteterAntrag then (if f.nurWochenweise then some true else none)
   else some false
 
 /-- § 9 Abs 1: die Voraussetzungen für den Beitragsersatz. Fehlt die Sozialstaffel oder der Bezug zur Steiermark, ist die Antwort
@@ -330,6 +332,15 @@ def hoechstbeitragMonat (s : Staffel) (f : Fall) (einkommen weitereKinder stunde
     some (beitragsStunden imPflichtjahr hauptferien stunden / 2 *
       (if f.unterlagen then tarif s einkommen weitereKinder else stufenBetrag s 10))
   else none
+
+/-- § 9 Abs 6 erster Satz (nach § 10 Abs 3 sinngemäß auch für Arbeitgeberinnen und Arbeitgeber von Tageseltern): Wer die ermäßigten
+Elternbeiträge einhebt, muss die für den Beitragsersatz maßgeblichen Unterlagen mindestens drei Jahre aufbewahren. Ab wann die
+drei Jahre laufen, sagt der Text nicht. Innerhalb von drei Jahren ab `entstanden` (Tag, an dem die Unterlage vorliegt) gibt die
+Funktion `ja`, danach `offen`; ohne ermäßigte Beiträge regelt der Satz nichts (`none`), ebenso vor dem 11. September 2023.
+@key p9/abs6/satz1 -/
+def aufzubewahren (ermaessigtEingehoben : Bool) (entstanden stichtag : Datum) : Option Wertung.Wertung :=
+  if !ermaessigtEingehoben || Datum.lt stichtag inkraft2023 then none
+  else some (if Datum.le stichtag (entstanden.plusJahre 3) then .ja else .offen)
 
 /-- § 10 Abs 1 Z 1 bis 3 (‚bis zum Schuleintritt‘ ist vorausgesetzt): die Voraussetzungen für Arbeitgeberinnen und Arbeitgeber von Tageseltern.
 @key p10/abs1 -/
@@ -434,6 +445,19 @@ theorem ohne_unterlagen_hoechstbeitrag (s : Staffel) (f : Fall) (hu : f.unterlag
     hoechstbeitragMonat s f e k stunden pj hf = some (beitragsStunden pj hf stunden / 2 * stufenBetrag s 10) := by
   simp [hoechstbeitragMonat, hu, ha, hr]
 
+/-- Wird die Sozialstaffel angeboten und liegen die Unterlagen vor, ist der Höchstbeitrag der Tabellenwert. -/
+theorem hoechstbeitrag_gleich_monatsbeitrag (s : Staffel) (f : Fall) (ha : f.staffelAngeboten = true) (hu : f.unterlagen = true)
+    (e k stunden : Nat) (pj hf : Bool) :
+    hoechstbeitragMonat s f e k stunden pj hf = monatsbeitrag s e k stunden pj hf := by
+  simp [hoechstbeitragMonat, monatsbeitrag, ha, hu]
+
+/-- § 9 Abs 6: drei Jahre Aufbewahrung. Am dritten Jahrestag sicher, am Tag danach offen; ohne ermäßigte Beiträge und vor dem
+11. September 2023 keine Antwort. -/
+theorem stkbfg_aufbewahrung_drei_jahre :
+    aufzubewahren true ⟨2024, 3, 1⟩ ⟨2027, 3, 1⟩ = some .ja ∧ aufzubewahren true ⟨2024, 3, 1⟩ ⟨2027, 3, 2⟩ = some .offen ∧
+    aufzubewahren false ⟨2024, 3, 1⟩ ⟨2025, 3, 1⟩ = none ∧ aufzubewahren true ⟨2023, 9, 11⟩ ⟨2023, 9, 11⟩ = some .ja ∧
+    aufzubewahren true ⟨2023, 9, 1⟩ ⟨2023, 9, 10⟩ = none := by decide
+
 /-- § 10 Abs 4: die beiden Anteile ergeben zusammen den ganzen Betrag (in Millionstel Euro: das Hundertfache). -/
 theorem stkbfg_anteile_summe (d : Nat) : (anteile d).1 + (anteile d).2 = 100 * d := by
   simp only [anteile]; omega
@@ -449,13 +473,13 @@ example : ohne_unterlagen_hoechstbeitrag kindergartenStaffel { musterFall with u
 /-- § 9 Abs 1 Z 1 zweiter Satz: beim verspäteten Antrag wird der Ersatz bei nur wochenweise geöffneten Einrichtungen gewährt, sonst
 ist er offen; ohne Unterlagen bleibt er null. -/
 theorem spaeter_antrag_offen :
-    ersatzMonat kindergartenStaffel { musterFall with gruppeFoerdert := false, anlassfallAbsVier := true } 250000 0 8 false false
+    ersatzMonat kindergartenStaffel { musterFall with gruppeFoerdert := false, nurVerspaeteterAntrag := true } 250000 0 8 false false
       true = none ∧
     ersatzMonat kindergartenStaffel
-      { musterFall with gruppeFoerdert := false, anlassfallAbsVier := true, nurWochenweise := true } 250000 0 8 false true true =
+      { musterFall with gruppeFoerdert := false, nurVerspaeteterAntrag := true, nurWochenweise := true } 250000 0 8 false true true =
       some 8028 ∧
     ersatzMonat kindergartenStaffel
-      { musterFall with gruppeFoerdert := false, anlassfallAbsVier := true, unterlagen := false } 250000 0 8 false false true =
+      { musterFall with gruppeFoerdert := false, nurVerspaeteterAntrag := true, unterlagen := false } 250000 0 8 false false true =
       some 0 := by decide
 
 /-- Eine Woche in den Hauptferien: ein Viertel von 80,28 Euro. -/
@@ -536,4 +560,4 @@ example : beitragsStunden true false 8 = 2 ∧ beitragsStunden false false 8 = 8
 
 end AustrianLawLean.StKBFG.Sozialstaffel
 
--- Modultabelle: §§ 9 und 10 StKBFG 2019 (Sozialstaffel der Elternbeiträge und Beitragsersatz) | `beitrag_monoton_einkommen`, `beitrag_plus_ersatz`, `ohne_unterlagen_kein_ersatz`
+-- Modultabelle: §§ 9 und 10 StKBFG 2019 (Sozialstaffel der Elternbeiträge und Beitragsersatz) | `beitrag_monoton_einkommen`, `beitrag_plus_ersatz`, `ohne_unterlagen_kein_ersatz`, `stkbfg_aufbewahrung_drei_jahre`

@@ -50,9 +50,9 @@ Zitate (wörtlich, gekürzt mit …):
 ## Nicht modelliert
 
 * § 9b Abs 8 und Abs 5 Satz 3 (Sperre durch das Unternehmen): kein Rechenergebnis, siehe ‚Lesarten‘.
-* § 9a Abs 1 bis 5 im Übrigen (Terminalbegriff, Anzeige, Gutachten, Genehmigungsfiktion), § 9b Abs 2 bis 6 im Übrigen
+* § 9a Abs 1 bis 4 (Terminalbegriff, Anzeige, Gutachten; die Genehmigungsfiktion des Abs 5 steht in `KrntTBWG.Terminals`), § 9b Abs 2 bis 6 im Übrigen
   (Karteninhalt, Verzeichnisse, Fortbildung), § 9b Abs 7 bis 10, § 9c im Übrigen (Verweise auf das FM-GwG), § 10 Satz 2 und 3 (Auflagen),
-  § 10a Abs 1 (verbotene Ereignisse), § 12g (Verjährung von drei und fünf Jahren: Fristrechnung nach § 31 VStG).
+  § 10a Abs 1 (verbotene Ereignisse). Die Verjährung nach § 12g steht in `KrntTBWG.Terminals`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

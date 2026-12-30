@@ -35,8 +35,9 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 § 4 Abs 2, 4 und 5: Die Prozentsätze und die Befugnis des Abs 5 stehen wortgleich schon in den Fassungen ab 1. Jänner 2024
 (`LST40031632`, `LST40032736`, `LST40034624`, gelesen am 30. Dezember 2026). `kuerzungSpaetAm` gibt für Monate davor `none`; frühere
 Fassungen sind nicht geprüft. § 1 Abs 4: Die Regeln zu September, Ferien, Schließtagen und Zusammenlegung sind mit LGBl. Nr. 83/2026
-neu (§ 29a Abs 7: 14. September 2026); die Vorfassung (`LST40031631`) hatte sie nicht. Die Funktionen dazu sind nur für Zeiten ab
-diesem Tag zu verwenden.
+neu (§ 29a Abs 7: 14. September 2026); die Vorfassung (`LST40031631`, gelesen für 1. Jänner 2026) kannte nur die Zeiten der
+Gefährdung und der Stilllegung nach § 46 Abs 3 StKBBG und vier Wochen bei Saisonbetrieben. Die Funktionen zu September, Ferien,
+Schließtagen und Zusammenlegung geben vor dem 14. September 2026 `none`, jene zur Gefährdung und zu § 46 vor dem 1. Jänner 2026.
 
 ## Rechtsprechung
 
@@ -86,6 +87,9 @@ open AustrianLawLean.Grundlagen
 /-- Beginn der ältesten geprüften Fassung mit diesen Prozentsätzen. -/
 def inkraft2024 : Datum := ⟨2024, 1, 1⟩
 
+/-- Beginn der Fassung LGBl. Nr. 83/2026 des § 1 Abs 4 (§ 29a Abs 7). -/
+def inkraft2026 : Datum := ⟨2026, 9, 14⟩
+
 /-- § 4 Abs 4: Kürzung in Prozent für den `n`-ten angefangenen Betriebsmonat eines Anlassfalls (ab 1).
 @key p4/abs4 -/
 def kuerzungSpaet : Nat → Nat
@@ -122,10 +126,12 @@ def weihnachtsferienBeginn (j : Nat) : Datum :=
   if Datum.wochentag ⟨j, 12, 23⟩ = 0 then ⟨j, 12, 23⟩ else ⟨j, 12, 24⟩
 
 /-- § 1 Abs 4 Z 4: wie viele Ferienwochen (ohne die Weihnachtsferien) als Betriebszeit zählen: ‚bis zu einem Ausmaß von
-maximal drei Kalenderwochen‘, neben den Weihnachtsferien zwei. `mitWeihnachtsferien`: die Ferien schließen daran an. Mehr als
+maximal drei Kalenderwochen‘, neben den Weihnachtsferien zwei. `ferienBeginn`: erster Tag der Ferien; vor dem 14. September
+2026 `none`. `mitWeihnachtsferien`: die Ferien schließen daran an. Mehr als
 zwei Wochen neben den Weihnachtsferien: der Text sagt nicht, ob die erste Alternative gilt (`none`). -/
-def ferienBetriebswochen (wochen : Nat) (mitWeihnachtsferien : Bool) : Option Nat :=
-  if mitWeihnachtsferien then (if wochen ≤ 2 then some wochen else none) else some (min wochen 3)
+def ferienBetriebswochen (ferienBeginn : Datum) (wochen : Nat) (mitWeihnachtsferien : Bool) : Option Nat :=
+  if Datum.lt ferienBeginn inkraft2026 then none
+  else if mitWeihnachtsferien then (if wochen ≤ 2 then some wochen else none) else some (min wochen 3)
 
 /-- § 1 Abs 4 Z 3 und 5: welche Unterbrechung als Betriebszeit zählt. -/
 inductive Unterbrechung where
@@ -138,19 +144,22 @@ inductive Unterbrechung where
 
 /-- § 1 Abs 4 Z 3 und 5: Schließtage, kurzfristige Stilllegung wegen Gefährdung, Stilllegung nach § 46 Abs 3 StKBBG und
 Zusammenlegung von Gruppen sind als Betriebszeiten zu rechnen; für `sonstige` Unterbrechungen sagen Z 3 und 5 nichts (`none`).
+`tag`: Tag der Unterbrechung. Gefährdung und § 46 zählten schon nach der Vorfassung; die übrigen erst ab 14. September 2026.
 @key p1/abs4 -/
-def zaehltAlsBetriebszeit : Unterbrechung → Option Bool
+def zaehltAlsBetriebszeit (tag : Datum) : Unterbrechung → Option Bool
   | .sonstige => none
-  | _ => some true
+  | .gefaehrdung | .stilllegungNachParagraf46 => if Datum.lt tag ⟨2026, 1, 1⟩ then none else some true
+  | _ => if Datum.lt tag inkraft2026 then none else some true
 
 /-- § 1 Abs 4 Z 2: in den Hauptferien ist bei nur zeitweiser Stilllegung je vier durchgehende Wochen ein voller Betriebsmonat.
-Kürzere Restzeiten bleiben unberücksichtigt. -/
-def sommerMonate (durchgehendeWochen : Nat) : Nat := durchgehendeWochen / 4
+Kürzere Restzeiten bleiben unberücksichtigt. `beginn`: erster Tag des Betriebszeitraums; vor dem 14. September 2026 `none`. -/
+def sommerMonate (beginn : Datum) (durchgehendeWochen : Nat) : Option Nat :=
+  if Datum.lt beginn inkraft2026 then none else some (durchgehendeWochen / 4)
 
 /-- § 1 Abs 4 Z 1: der September gilt als voller Betriebsmonat, wenn der Betrieb mit Beginn des Betriebsjahres aufgenommen wird;
-sonst sagt Z 1 nichts (`none`). -/
-def septemberVoll (betriebMitBeginnAufgenommen : Bool) : Option Bool :=
-  if betriebMitBeginnAufgenommen then some true else none
+sonst sagt Z 1 nichts (`none`). `betriebsbeginn`: erster Tag des Betriebsjahres; vor dem 14. September 2026 `none`. -/
+def septemberVoll (betriebsbeginn : Datum) (betriebMitBeginnAufgenommen : Bool) : Option Bool :=
+  if Datum.lt betriebsbeginn inkraft2026 then none else if betriebMitBeginnAufgenommen then some true else none
 
 /-! ## Sätze -/
 
@@ -210,13 +219,24 @@ theorem weihnachtsbeginn_beispiel :
     weihnachtsferienBeginn 2024 = ⟨2024, 12, 23⟩ ∧ weihnachtsferienBeginn 2025 = ⟨2025, 12, 24⟩ := by decide +kernel
 
 /-- § 1 Abs 4 Z 4: höchstens drei Wochen zählen, neben den Weihnachtsferien zwei; darüber bleibt es offen. -/
-example : ferienBetriebswochen 2 true = some 2 ∧ ferienBetriebswochen 3 false = some 3 ∧ ferienBetriebswochen 5 false = some 3 ∧
-    ferienBetriebswochen 3 true = none := by decide
+theorem stkbfg_ferien_wochen :
+    ferienBetriebswochen ⟨2026, 12, 24⟩ 2 true = some 2 ∧ ferienBetriebswochen ⟨2027, 2, 1⟩ 3 false = some 3 ∧
+    ferienBetriebswochen ⟨2027, 7, 5⟩ 5 false = some 3 ∧ ferienBetriebswochen ⟨2026, 12, 24⟩ 3 true = none ∧
+    ferienBetriebswochen ⟨2026, 9, 14⟩ 1 false = some 1 ∧ ferienBetriebswochen ⟨2026, 9, 13⟩ 1 false = none ∧
+    ferienBetriebswochen ⟨2026, 9, 13⟩ 1 true = none := by decide
 
-/-- § 1 Abs 4 Z 2 und 1. -/
-example : sommerMonate 3 = 0 ∧ sommerMonate 4 = 1 ∧ sommerMonate 9 = 2 ∧ septemberVoll true = some true ∧
-    septemberVoll false = none ∧ zaehltAlsBetriebszeit .schliesstag = some true ∧
-    zaehltAlsBetriebszeit .sonstige = none := by decide
+/-- § 1 Abs 4 Z 1, 2, 3 und 5 mit den Stichtagen beidseitig. -/
+theorem stkbfg_betriebszeit_stichtage :
+    sommerMonate ⟨2027, 7, 5⟩ 3 = some 0 ∧ sommerMonate ⟨2027, 7, 5⟩ 4 = some 1 ∧ sommerMonate ⟨2027, 7, 5⟩ 9 = some 2 ∧
+    sommerMonate ⟨2026, 9, 14⟩ 4 = some 1 ∧ sommerMonate ⟨2026, 9, 13⟩ 4 = none ∧
+    septemberVoll ⟨2026, 9, 14⟩ true = some true ∧ septemberVoll ⟨2026, 9, 14⟩ false = none ∧
+    septemberVoll ⟨2026, 9, 13⟩ true = none ∧
+    zaehltAlsBetriebszeit ⟨2026, 9, 14⟩ .schliesstag = some true ∧ zaehltAlsBetriebszeit ⟨2026, 9, 13⟩ .schliesstag = none ∧
+    zaehltAlsBetriebszeit ⟨2026, 9, 14⟩ .zusammenlegung = some true ∧ zaehltAlsBetriebszeit ⟨2026, 9, 13⟩ .zusammenlegung = none ∧
+    zaehltAlsBetriebszeit ⟨2026, 1, 1⟩ .gefaehrdung = some true ∧ zaehltAlsBetriebszeit ⟨2025, 12, 31⟩ .gefaehrdung = none ∧
+    zaehltAlsBetriebszeit ⟨2026, 1, 1⟩ .stilllegungNachParagraf46 = some true ∧
+    zaehltAlsBetriebszeit ⟨2025, 12, 31⟩ .stilllegungNachParagraf46 = none ∧
+    zaehltAlsBetriebszeit ⟨2027, 1, 1⟩ .sonstige = none := by decide
 
 end AustrianLawLean.StKBFG.Kuerzung
 

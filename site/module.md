@@ -483,6 +483,7 @@
 | [`Alltagsfristen/KKBBG.lean`](AustrianLawLean/Alltagsfristen/KKBBG.lean) | Übersichtsseite Fristen: Kärnten, Antrag, Anzeige und Auflassung einer Kinderbetreuung (§§ 6, 8, 9 K-KBBG) | `kkbbg_antrag_vier_monate`, `kkbbg_auflassung_vier_wochen` |
 | [`Alltagsfristen/KrntHSchG.lean`](AustrianLawLean/Alltagsfristen/KrntHSchG.lean) | Übersichtsseite Fristen: Kärnten, Meldestelle und Vergeltung nach einem Hinweis (§§ 10, 17 K-HSchG) | `krnt_fristen_uebersicht` |
 | [`Alltagsfristen/KrntLPMG.lean`](AustrianLawLean/Alltagsfristen/KrntLPMG.lean) | Übersichtsseite Fristen: Kärnten, Kurs vor Ablauf und vor Neuausstellung (§ 6 Abs 9, 9a K-LPG) | `ktn_lpmg_verlaengerungsfrist`, `ktn_lpmg_neuausstellungsfrist` |
+| [`Alltagsfristen/KrntTBWG.lean`](AustrianLawLean/Alltagsfristen/KrntTBWG.lean) | Übersichtsseite Fristen: Bankbestätigung und Anzeige für Wettunternehmen in Kärnten (§§ 1 Abs 4, 5 Abs 2 K-TBWG) | `ktbwg_bankbestaetigung_frist`, `ktbwg_anzeige_frist` |
 | [`Alltagsfristen/KSchG.lean`](AustrianLawLean/Alltagsfristen/KSchG.lean) | Übersichtsseite Fristen: Ware ohne Vereinbarung binnen 30 Tagen (§ 7a KSchG) | `kschg_lieferung_dreissig_tage` |
 | [`Alltagsfristen/KtnFLG.lean`](AustrianLawLean/Alltagsfristen/KtnFLG.lean) | Übersichtsseite Fristen: Kärnten, Kostenbeitrag bestreiten und Entschädigung beantragen (§§ 116, 17 K-FLG) | `ktnflg_fristen_uebersicht` |
 | [`Alltagsfristen/KtnOG.lean`](AustrianLawLean/Alltagsfristen/KtnOG.lean) | Übersichtsseite Fristen: Kärntner Landesdienst, Auskunft über die Beurteilung binnen drei Tagen (§ 10 Abs 1 K-OG) | `ktnog_auskunft_frist` |
@@ -941,6 +942,7 @@
 | [`AUeG/Pflichten.lean`](AustrianLawLean/AUeG/Pflichten.lean) | §§ 6, 12 AÜG, OGH RS0119354 | `ueberlasser_beendet_nur_bei_wissen_und_aufforderung`, `z9_nur_bei_auswaertsarbeit`, `ende_mitteilung_nur_ab_drei_monaten` |
 | [`AUeG/Vereinbarung.lean`](AustrianLawLean/AUeG/Vereinbarung.lean) | § 11 AÜG, OGH RS0051721, RS0029094 | `mehr_angaben_weniger_maengel`, `grundgehalt_nie_durch_verweis`, `z8_verboten_nur_ohne_sachlichen_grund`, `keine_folgepflicht_bei_verweigerung` |
 | [`Aufbewahrung/BgldHKG.lean`](AustrianLawLean/Aufbewahrung/BgldHKG.lean) | Übersichtsseite Aufbewahrung: Prüfbericht zur Heizung im Burgenland (§ 25 Abs 6 Bgld. HKG) | `zahl_bgldhkg_pruefbericht` |
+| [`Aufbewahrung/BgldWettGebG.lean`](AustrianLawLean/Aufbewahrung/BgldWettGebG.lean) | Übersichtsseite Aufbewahrung: Belege von Wettunternehmen im Burgenland (§ 2h Abs 6) | `zahl_bgld_wettbelege` |
 | [`Aufbewahrung/DiagrammDarfDasWeg.lean`](AustrianLawLean/Aufbewahrung/DiagrammDarfDasWeg.lean) | Entscheidungsbaum ‚Darf das weg?‘ als Diagramm | `streit_geht_vor`, `unbekannt_behalten`, `darfDasWeg_antwort_hat_pfeil` |
 | [`Aufbewahrung/FMG1999.lean`](AustrianLawLean/Aufbewahrung/FMG1999.lean) | Übersichtsseite Aufbewahrung: Futtermittelbetriebe (§ 18 Abs 2 FMG 1999) | `zahl_futtermittel` |
 | [`Aufbewahrung/HeizVSbg.lean`](AustrianLawLean/Aufbewahrung/HeizVSbg.lean) | Übersichtsseite Aufbewahrung: Unterlagen zur Heizung in Salzburg (§§ 12, 23 HeizV 2010) | `zahl_heizvsbg_unterlagen` |
@@ -949,6 +951,7 @@
 | [`Aufbewahrung/MusThG.lean`](AustrianLawLean/Aufbewahrung/MusThG.lean) | Übersichtsseite Aufbewahrung: Dokumentation der Musiktherapie (§ 30 Abs 4 MusThG) | `zahl_musiktherapie_dokumentation` |
 | [`Aufbewahrung/OoeLuftEG.lean`](AustrianLawLean/Aufbewahrung/OoeLuftEG.lean) | Übersichtsseite Aufbewahrung: Inspektionsbericht der Heizung in Oberösterreich (§ 29a Abs 7 Oö. LuftEG 2002) | `zahl_ooelufteg_bericht` |
 | [`Aufbewahrung/StHSchG.lean`](AustrianLawLean/Aufbewahrung/StHSchG.lean) | Übersichtsseite Aufbewahrung: Steiermark, Daten aus Hinweisen (§ 21 StHSchG) | `zahl_stmk_hinweise` |
+| [`Aufbewahrung/StKBFG.lean`](AustrianLawLean/Aufbewahrung/StKBFG.lean) | Übersichtsseite Aufbewahrung: Sozialstaffel-Unterlagen in der Steiermark (§ 9 Abs 6 StKBFG) | `zahl_stkbfg_unterlagen` |
 | [`Aufbewahrung/Uebersicht.lean`](AustrianLawLean/Aufbewahrung/Uebersicht.lean) | Zeilen der Übersichtsseite Aufbewahren und Löschen | `zahl_steuer`, `zahl_gewaehrleistung`, `zahl_verjaehrung`, `zahl_gesundheit`, `zahl_hinweisdaten`, `beispiel_rechnung` |
 | [`Aufbewahrung/WHLKG.lean`](AustrianLawLean/Aufbewahrung/WHLKG.lean) | Übersichtsseite Aufbewahrung: Unterlagen zur Heizung in Wien (§ 20 Abs 2 und 3 WHLKG) | `zahl_whlkg_unterlagen` |
 | [`AUG/Verfahren.lean`](AustrianLawLean/AUG/Verfahren.lean) | §§ 4, 8, 9, 10, 15 AUG | `uebereinkommen_immer_weg`, `grenze_10_01_euro`, `grenze_21_jahre`, `aufschub_91_offen` |
@@ -1375,7 +1378,7 @@
 | [`BgldWettGebG/Gebuehren.lean`](AustrianLawLean/BgldWettGebG/Gebuehren.lean) | §§ 3 bis 5, Anlage 1 Bgld. Wettgebührengesetz | `anmerkung3_eingehalten`, `verteilungsregel_verletzt` |
 | [`BgldWettGebG/Sorgfalt.lean`](AustrianLawLean/BgldWettGebG/Sorgfalt.lean) | §§ 2a, 2b, 2e, 2g, 9, 10 Bgld. Gesetz 20000338 | `ausweis_auch_sorgfalt` |
 | [`BgldWettGebG/Strafen.lean`](AustrianLawLean/BgldWettGebG/Strafen.lean) | § 11 Bgld. Gesetz 20000338 | `bgld_lesarten_gleich_gdw` |
-| [`BgldWettGebG/Voraussetzungen.lean`](AustrianLawLean/BgldWettGebG/Voraussetzungen.lean) | §§ 1, 2, 2h, 13a Bgld. Wettgesetz 1919 (Strafen, Verfall, Aufbewahrung, Belohnung) | `vermittlung_nur_totalisateur`, `kein_arrest_fuer_dulden` |
+| [`BgldWettGebG/Voraussetzungen.lean`](AustrianLawLean/BgldWettGebG/Voraussetzungen.lean) | §§ 1, 2, 2h, 13a Bgld. Wettgesetz 1919 (Strafen, Verfall, Aufbewahrung, Belohnung) | `vermittlung_nur_totalisateur`, `kein_arrest_fuer_dulden`, `jugendliche_arrest`, `meldestelle_schweigt` |
 | [`BgldWFG/Foerderungswerber.lean`](AustrianLawLean/BgldWFG/Foerderungswerber.lean) | §§ 3 Z 10, 13, 14, 18 Bgld. WFG 2018 | `fuenf_jahre_einkuenfte_genuegen`, `beispiel_interessensgemeinschaft_offen` |
 | [`BgldWFG/Grundsaetze.lean`](AustrianLawLean/BgldWFG/Grundsaetze.lean) | § 4 Abs 1 Z 1, 5, 6 Bgld. WFG 2018 | `eigenmittel_grenze`, `darlehen_grenze` |
 | [`BgldWFG/Rueckforderung.lean`](AustrianLawLean/BgldWFG/Rueckforderung.lean) | §§ 6, 17 Abs 5 und 6, 19, 24 Abs 4 Bgld. WFG 2018 | `ohne_mahnung_kein_grund`, `altrecht_1954_ungeregelt`, `tilgung_gesperrt_in_kuendigungsfrist` |
@@ -5054,7 +5057,7 @@
 | [`StKAG/Patient.lean`](AustrianLawLean/StKAG/Patient.lean) | §§ 36, 68, 70 und 71 StKAG (Aufbewahrung, Begleitperson, Entlassung, Obduktion) | `begleitung_steiermark_salzburg` |
 | [`StKBFG/Betreuung.lean`](AustrianLawLean/StKBFG/Betreuung.lean) | § 2 Abs 1, § 3 Abs 1 und 2, § 5 Abs 1 und 2, § 6, § 8 Abs 1 und 2, § 13 Abs 3 und 4 StKBFG 2019 | `erfuelltMindestzahl`, `gebuehrt`, `kostenbeitrag`, `rueckzahlung` |
 | [`StKBFG/Kuerzung.lean`](AustrianLawLean/StKBFG/Kuerzung.lean) | § 1 Abs 4 und § 4 Abs 2, 4 und 5 StKBFG 2019 (volle Betriebsmonate, Kürzung) | `kuerzungSpaet_monoton`, `hoechstkuerzungPersonal_monoton` |
-| [`StKBFG/Sozialstaffel.lean`](AustrianLawLean/StKBFG/Sozialstaffel.lean) | §§ 9 und 10 StKBFG 2019 (Sozialstaffel der Elternbeiträge und Beitragsersatz) | `beitrag_monoton_einkommen`, `beitrag_plus_ersatz`, `ohne_unterlagen_kein_ersatz` |
+| [`StKBFG/Sozialstaffel.lean`](AustrianLawLean/StKBFG/Sozialstaffel.lean) | §§ 9 und 10 StKBFG 2019 (Sozialstaffel der Elternbeiträge und Beitragsersatz) | `beitrag_monoton_einkommen`, `beitrag_plus_ersatz`, `ohne_unterlagen_kein_ersatz`, `stkbfg_aufbewahrung_drei_jahre` |
 | [`StKBFG/Ueberbrueckung.lean`](AustrianLawLean/StKBFG/Ueberbrueckung.lean) | § 3 Abs 5 und 6 StKBFG 2019 (Überbrückungshilfe für Tageseltern) | `stunden_antiton`, `stkbfg_stunden_grenzen` |
 | [`StKJHG/Adoption.lean`](AustrianLawLean/StKJHG/Adoption.lean) | §§ 36 Abs 1, 3 bis 5, 37, 38 StKJHG | `stkjhg_vorstrafe_schliesst_eignung_aus`, `stkjhg_vermittlung_nur_traeger` |
 | [`StKJHG/Anwaltschaft.lean`](AustrianLawLean/StKJHG/Anwaltschaft.lean) | §§ 39, 40 StKJHG | `stkjhg_ohne_neubestellung_weiter` |

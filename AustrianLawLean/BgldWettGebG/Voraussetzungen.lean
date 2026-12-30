@@ -1,5 +1,7 @@
 import AustrianLawLean.Grundlagen.DatumOrdnung
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.VStG.Jugendliche58
+import AustrianLawLean.VStG.TatStrafe2
 
 /-!
 # Burgenland: Wettgesetz von 1919, Bewilligung, Strafen, Aufbewahrung, Anzeigerlohn (§§ 1, 2, 2h, 13a)
@@ -27,21 +29,30 @@ Jede Funktion nimmt den maßgeblichen Tag und gibt vor dem Beginn der jeweiligen
 
 * **Arrest.** § 2 Abs 1 nennt drei Tage bis sechs Monate. § 12 Abs 1 VStG (Gesetzesnummer 10005770,
   Fassung am 30. Dezember 2026) lässt aber keine längere als sechs Wochen zu, mehr als zwei Wochen nur wegen besonderer
-  Erschwerungsgründe; § 11 VStG verlangt, dass der Arrest notwendig ist; § 20 VStG erlaubt, die Mindeststrafe bis zur
-  Hälfte zu unterschreiten (zwei Tage, `offen` ohne diese Voraussetzung nie `ja`). Art 3 Abs 2 des BVG über den
+  Erschwerungsgründe (`VStG.TatStrafe2.dauerZulaessig`); § 11 VStG verlangt, dass der Arrest notwendig ist; § 20 VStG erlaubt,
+  die Mindeststrafe bis zur Hälfte zu unterschreiten (zwei Tage).
+* **Alter.** Über Personen unter 14 (§ 4 Abs 1 VStG, nicht strafbar) und unter 16 Jahren wird kein Arrest verhängt; mit 16 oder
+  17 höchstens zwei Wochen und nur aus besonderen Gründen (§ 58 Abs 2 VStG, `VStG.Jugendliche58.freiheitsstrafeZulaessig`). Für
+  Jugendliche erlaubt § 20 VStG die halbe Mindeststrafe ohne weitere Voraussetzung. Dass Jugendliche reif genug für die Einsicht
+  waren (§ 4 Abs 2 VStG), ist vorausgesetzt. Art 3 Abs 2 des BVG über den
   Schutz der persönlichen Freiheit (`NOR12012286`) erlaubt Verwaltungsbehörden ebenfalls nur bis zu sechs Wochen, einer
   unabhängigen Behörde bis zu drei Monaten.
-* **§ 2a Abs 4 neben § 2h Abs 1.** § 2a Abs 4 verlangt bei begründetem Verdacht, bis zur Entscheidung der
-  Geldwäschemeldestelle jede weitere Abwicklung zu unterlassen; § 2h Abs 1 erlaubt die Fortsetzung nach dem Schweigen.
-  `fortsetzen` gibt nach dem Schweigen nur dann `ja`, wenn ein begründeter Verdacht nach § 2a Abs 4 ausscheidet; sonst
-  `offen`. Die Ausnahme des § 2a Abs 4 (Aufschub erschwert die Ermittlung) ist nicht modelliert.
+* **Verdacht, Zweifel und Schweigen.** § 2h Abs 1 Satz 1 verlangt bei Kenntnis, Verdacht oder berechtigtem Grund zur Annahme, bis
+  zur Klärung jede weitere Abwicklung zu unterlassen; Satz 2 nennt die Ausnahme, dass das nicht möglich ist oder die Verfolgung
+  behindern könnte; § 2a Abs 4 sagt bei begründetem Verdacht dasselbe bis zur Entscheidung der Geldwäschemeldestelle. Satz 3: „Im
+  Zweifel dürfen Geldeingänge durchgeführt werden und sind Geldausgänge zu unterlassen.“ Satz 4 und 5 erlauben, die Äußerung zu
+  verlangen, und die Fortsetzung, wenn sie bis zum Ende des folgenden Arbeitstags ausbleibt. Wie sich das Schweigen zum Verdacht und
+  zum Zweifel verhält, sagt der Text nicht: Dort ist das Ergebnis nach dem Schweigen `offen`. Ohne Verdacht und Zweifel steht vor
+  Ablauf der Frist weder ein Verbot noch eine Erlaubnis im Text (`offen`).
 * **Mitwirken im Betriebsraum.** § 2 Abs 1 bedroht auch das Mitwirken an Wetten ohne Bewilligung mit Arrest, Abs 3 Z 1 das
   Mitwirken bei Wetten im Betriebsraum eines anderen mit derselben Strafe wie Abs 2 (Geldstrafe). Ob dort Abs 3 Z 1 vorgeht
   (kein Arrest) oder auch Abs 1 gilt, sagt der Text nicht: `arrestDroht` ist für `.mitwirkenImRaum` `offen`.
 * **Verfall bei Abs 3.** Abs 4 verbindet den Verfall mit der Bestrafung nach Abs 1 und 2. Abs 3 lautet „Derselben Strafe unterliegt“;
   ob damit auch der Verfall gemeint ist, ist `offen`.
 * **Folgender Arbeitstag.** Der Tag wird als Eingabe übergeben (Samstag, Sonntag und Feiertage zählen nicht dazu).
-* **Belohnung.** Das Gesetz sagt nichts zum Runden; ergibt ein Fünftel keine ganzen Cent, ist der Betrag `none`.
+* **Belohnung.** Das Gesetz sagt nichts zum Runden; ergibt ein Fünftel keine ganzen Cent, ist der Betrag `none`. § 13a ändert nur
+  die Höhe in § 11 des Gesetzes RGBl. Nr. 53/1890. Wer unter welchen Voraussetzungen Anspruch auf eine Belohnung hat und ob jenes
+  Gesetz noch gilt, ist nicht gelesen.
 
 ## Rechtsprechung
 
@@ -56,12 +67,15 @@ ausgesprochene Verfall durch das Erkenntnis VGW-002/069/4286/2016 vom 7. März 2
 
 * Sicher mit Arrest bedroht ist nach dem Modell nur das Wetten ohne Bewilligung (Abs 1); beim Mitwirken im Betriebsraum eines
   anderen ist es offen, beim Erlauben und Dulden droht nur Geldstrafe (`kein_arrest_fuer_dulden`).
+* Unter 16 Jahren gibt es keinen Arrest, mit 16 oder 17 höchstens zwei Wochen (`jugendliche_arrest`).
 
 ## Nicht modelliert
 
 * § 1 Abs 3 und 4a (Vertrauenswürdigkeit und Entzug): Wertung der Behörde, keine Rechnung. § 1 Abs 4 und 5.
 * § 2 Abs 5 und 6 (Behörde, Ersatzarrest); Verjährung nach § 31 VStG.
-* § 2h Abs 1a bis 5 und 7 bis 11 (Meldepflichten, Gruppe, Schulung), § 2h Abs 1 Satz 1 bis 3; §§ 2a bis 2g.
+* § 2h Abs 1a bis 5 und 7 bis 11 (Meldepflichten, Gruppe, Schulung), die Pflicht zur Meldung selbst (§ 2h Abs 1 Satz 1 und 2);
+  §§ 2a bis 2g (§ 2a Abs 4 geht nur in die Eingabe `verdacht` ein).
+* Das Gesetz RGBl. Nr. 53/1890 (§ 13a ändert seinen § 11): Anspruch, Voraussetzungen und Fortgeltung.
 * § 2h Abs 6 Schlussteil (Verweis auf § 21 Abs 2, 4, 5 und 6 FM-GwG, nicht gelesen).
 * § 11 (Strafen für Verstöße gegen §§ 2a bis 9, darunter § 2h): in `BgldWettGebG.Strafen`.
 * Die übrigen Gebühren: in `BgldWettGebG.Gebuehren`.
@@ -69,12 +83,13 @@ ausgesprochene Verfall durch das Erkenntnis VGW-002/069/4286/2016 vom 7. März 2
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 2, 2h, 13a Bgld. Wettgesetz 1919 (Strafen, Verfall, Aufbewahrung, Belohnung) | `vermittlung_nur_totalisateur`, `kein_arrest_fuer_dulden`
+-- Modultabelle: §§ 1, 2, 2h, 13a Bgld. Wettgesetz 1919 (Strafen, Verfall, Aufbewahrung, Belohnung) | `vermittlung_nur_totalisateur`, `kein_arrest_fuer_dulden`, `jugendliche_arrest`, `meldestelle_schweigt`
 
 namespace AustrianLawLean.BgldWettGebG.Voraussetzungen
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.VStG.Jugendliche58 (Stufe)
 
 /-- Die Tätigkeit nach § 1 Abs 1 (Wetten aus Anlass sportlicher Veranstaltungen). -/
 inductive Geschaeft where
@@ -116,16 +131,22 @@ def arrestDroht (stichtag : Datum) (t : Tat) : Option Wertung :=
 def geldstrafeHoechstbetrag (stichtag : Datum) : Option Nat :=
   if Datum.lt stichtag strafenAb then none else some 2180
 
-/-- § 2 Abs 1 mit §§ 11, 12 Abs 1 und 20 VStG: Ist Arrest von `tage` Tagen zulässig? `notwendig` (§ 11 VStG),
-    `erschwert` (besondere Erschwerungsgründe), `gemildert` (§ 20 VStG).
+/-- § 2 Abs 1 mit §§ 11, 12 Abs 1, 20 und 58 Abs 2 VStG: Ist Arrest von `tage` Tagen zulässig? `alter`: Altersstufe zur Tatzeit;
+    `notwendig` (§ 11 VStG); `erschwert` (besondere Erschwerungsgründe, § 12 Abs 1, nur Erwachsene); `gemildert` (§ 20 VStG, nur
+    Erwachsene: bei Jugendlichen gilt die halbe Mindeststrafe ohne weiteres); `besondereGruende` (§ 58 Abs 2, nur mit 16 oder 17).
     @key 20000338/p2/abs1 -/
-def arrestZulaessig (stichtag : Datum) (t : Tat) (tage : Nat) (notwendig erschwert gemildert : Wertung) : Option Wertung :=
+def arrestZulaessig (stichtag : Datum) (t : Tat) (tage : Nat) (notwendig erschwert gemildert : Wertung) (alter : Stufe)
+    (besondereGruende : Wertung) : Option Wertung :=
   if Datum.lt stichtag strafenAb then none
-  else (arrestDroht stichtag t).map fun droht => Wertung.und droht (
-    if tage < 2 ∨ 42 < tage then .nein
-    else if tage < 3 then Wertung.und notwendig gemildert
-    else if tage ≤ 14 then notwendig
-    else Wertung.und notwendig erschwert)
+  else (arrestDroht stichtag t).bind fun droht =>
+    let untereGrenze := Wertung.ofBool (decide (2 ≤ tage))
+    match alter with
+    | .unmuendig | .unter16 => some .nein
+    | .ab16 => (AustrianLawLean.VStG.Jugendliche58.freiheitsstrafeZulaessig .ab16 tage droht notwendig besondereGruende).map
+        (Wertung.und untereGrenze)
+    | .erwachsen => some (Wertung.und droht (Wertung.und untereGrenze (Wertung.und notwendig
+        (Wertung.und (AustrianLawLean.VStG.TatStrafe2.dauerZulaessig (tage * 24) erschwert)
+          (if tage < 3 then gemildert else .ja)))))
 
 /-- § 2 Abs 4: Ist mit der Bestrafung der Verfall einer Sache zu verbinden? Sie muss bei Ergreifung auf frischer Tat
     vorgefunden, zur Tat verwendet und eine Sache des Übertreters sein.
@@ -135,17 +156,26 @@ def verfall (stichtag : Datum) (t : Tat) (aufFrischerTatVorgefunden verwendet de
   else if !(aufFrischerTatVorgefunden && verwendet && desUebertreters) then some .nein
   else some (match t with | .wetten | .erlauben => .ja | .mitwirkenImRaum | .dulden => .offen)
 
-/-- § 2h Abs 1: Darf die Transaktion nach dem Schweigen der Geldwäschemeldestelle am Tag `tag` fortgesetzt werden?
-    `folgenderArbeitstag`: der auf den Tag des Verlangens folgende Arbeitstag. `begruendeterVerdacht`: § 2a Abs 4; nur bei `nein`
-    gibt die Funktion `ja`.
+/-- § 2h Abs 1: Darf die Transaktion am Tag `stichtag` abgewickelt werden, nachdem die Geldwäschemeldestelle um eine Äußerung
+    gebeten wurde? `folgenderArbeitstag`: der auf den Tag des Verlangens folgende Arbeitstag. `verdacht`: Kenntnis, Verdacht oder
+    berechtigter Grund zur Annahme (Satz 1, § 2a Abs 4). `zweifel`: ein Zweifel nach Satz 3. `geldausgang`: es geht Geld hinaus
+    (sonst herein). `unterlassenUnmoeglichOderSchaedlich`: Ausnahme nach Satz 2.
+    @key 20000338/p2h/abs1/satz1 @key 20000338/p2h/abs1/satz2 @key 20000338/p2h/abs1/satz3
     @key 20000338/p2h/abs1/satz4 @key 20000338/p2h/abs1/satz5 -/
-def fortsetzen (folgenderArbeitstag stichtag : Datum) (geaeussert angeordnetUnterbleiben : Bool)
-    (begruendeterVerdacht : Wertung) : Option Wertung :=
+def fortsetzen (folgenderArbeitstag stichtag : Datum) (geaeussert angeordnetUnterbleiben geldausgang : Bool)
+    (verdacht zweifel unterlassenUnmoeglichOderSchaedlich : Wertung) : Option Wertung :=
   if Datum.lt stichtag ⟨2020, 12, 19⟩ then none
   else if angeordnetUnterbleiben then some .nein
   else if geaeussert then some .offen
-  else if Datum.le stichtag folgenderArbeitstag then some .nein
-  else some (if begruendeterVerdacht = .nein then .ja else .offen)
+  else
+    let vorAblauf := Datum.le stichtag folgenderArbeitstag
+    some (
+      if verdacht = .ja then
+        if vorAblauf && unterlassenUnmoeglichOderSchaedlich = .nein then .nein else .offen
+      else if zweifel = .ja ∧ geldausgang = true then (if vorAblauf then .nein else .offen)
+      else if verdacht = .offen ∨ zweifel = .offen then .offen
+      else if zweifel = .ja then .ja
+      else if vorAblauf then .offen else .ja)
 
 /-- § 2h Abs 6 Z 1 und 2: Läuft am Tag `tag` die Aufbewahrungsfrist von fünf Jahren noch? `ende`: Beendigung der
     Geschäftsbeziehung oder Tag der gelegentlichen Transaktion. `false` sagt nur, dass diese Frist vorbei ist.
@@ -153,7 +183,8 @@ def fortsetzen (folgenderArbeitstag stichtag : Datum) (geaeussert angeordnetUnte
 def aufzubewahren (ende stichtag : Datum) : Option Bool :=
   if Datum.lt stichtag ⟨2020, 12, 19⟩ then none else some (Datum.le stichtag (ende.plusJahre 5))
 
-/-- § 13a: Belohnung des Anzeigers in Cent, 20 Prozent der über die ordentliche Gebühr eingegangenen Beträge.
+/-- § 13a: Höhe der Belohnung des Anzeigers in Cent, falls nach § 11 des Gesetzes RGBl. Nr. 53/1890 eine zusteht: 20 Prozent der
+    über die ordentliche Gebühr eingegangenen Beträge. Ob eine zusteht, sagt diese Funktion nicht.
     @key 20000338/p13a -/
 def belohnung (stichtag : Datum) (ueberOrdentlicheGebuehrCent : Nat) : Option Nat :=
   if Datum.lt stichtag ⟨1920, 5, 4⟩ then none
@@ -168,7 +199,6 @@ def belohnung (stichtag : Datum) (ueberOrdentlicheGebuehrCent : Nat) : Option Na
 @nicht-modelliert 20000338/p1/abs5: Abzüge und Leistungen beim Totalisateur werden von der Behörde festgesetzt.
 @nicht-modelliert 20000338/p2/abs5: Zuständigkeit der Behörde.
 @nicht-modelliert 20000338/p2/abs6: Bemessung der Ersatzarreststrafe; Ermessen nach dem VStG, nicht Teil dieses Pakets.
-@nicht-modelliert 20000338/p2h/abs1/satz1-3: Meldung, Unterlassen bei Verdacht und Zweifelsregel; die Funktion `fortsetzen` setzt erst beim Verlangen um eine Entscheidung an.
 @nicht-modelliert 20000338/p2h/abs1/satz6: Verweis auf § 16 Abs 4 FM-GwG.
 @nicht-modelliert 20000338/p2h/abs1a: Weiterleitung an die Meldestelle eines anderen Mitgliedstaats; Organisationspflicht.
 @nicht-modelliert 20000338/p2h/abs2: Auskunftspflichten ohne Frist oder Betrag.
@@ -207,18 +237,45 @@ example : arrestDroht ⟨2026, 1, 1⟩ .wetten = some .ja ∧ arrestDroht ⟨202
     geldstrafeHoechstbetrag ⟨2026, 1, 1⟩ = some 2180 ∧ arrestDroht ⟨2017, 7, 25⟩ .wetten = none ∧
     geldstrafeHoechstbetrag ⟨2017, 7, 25⟩ = none := by decide
 
-/-- Grenzen: 1 Tag nie, 2 Tage nur bei Milderung, ab 15 Tagen nur bei Erschwerung, 43 Tage nie. -/
-example : arrestZulaessig ⟨2026, 1, 1⟩ .wetten 1 .ja .ja .ja = some .nein ∧
-    arrestZulaessig ⟨2026, 1, 1⟩ .wetten 2 .ja .nein .nein = some .nein ∧
-    arrestZulaessig ⟨2026, 1, 1⟩ .wetten 2 .ja .nein .ja = some .ja ∧
-    arrestZulaessig ⟨2026, 1, 1⟩ .wetten 3 .ja .nein .nein = some .ja ∧
-    arrestZulaessig ⟨2026, 1, 1⟩ .wetten 3 .nein .nein .nein = some .nein ∧
-    arrestZulaessig ⟨2026, 1, 1⟩ .wetten 14 .ja .nein .nein = some .ja ∧
-    arrestZulaessig ⟨2026, 1, 1⟩ .wetten 15 .ja .nein .nein = some .nein ∧
-    arrestZulaessig ⟨2026, 1, 1⟩ .wetten 42 .ja .ja .nein = some .ja ∧
-    arrestZulaessig ⟨2026, 1, 1⟩ .wetten 43 .ja .ja .ja = some .nein ∧
-    arrestZulaessig ⟨2026, 1, 1⟩ .erlauben 5 .ja .ja .ja = some .nein ∧
-    arrestZulaessig ⟨2017, 7, 25⟩ .wetten 5 .ja .ja .ja = none := by decide
+/-- Erwachsene: 1 Tag nie, 2 Tage nur bei Milderung, ab 15 Tagen nur bei Erschwerung, 43 Tage nie. -/
+example : arrestZulaessig ⟨2026, 1, 1⟩ .wetten 1 .ja .ja .ja .erwachsen .ja = some .nein ∧
+    arrestZulaessig ⟨2026, 1, 1⟩ .wetten 2 .ja .nein .nein .erwachsen .ja = some .nein ∧
+    arrestZulaessig ⟨2026, 1, 1⟩ .wetten 2 .ja .nein .ja .erwachsen .nein = some .ja ∧
+    arrestZulaessig ⟨2026, 1, 1⟩ .wetten 3 .ja .nein .nein .erwachsen .nein = some .ja ∧
+    arrestZulaessig ⟨2026, 1, 1⟩ .wetten 3 .nein .nein .nein .erwachsen .ja = some .nein ∧
+    arrestZulaessig ⟨2026, 1, 1⟩ .wetten 14 .ja .nein .nein .erwachsen .nein = some .ja ∧
+    arrestZulaessig ⟨2026, 1, 1⟩ .wetten 15 .ja .nein .nein .erwachsen .ja = some .nein ∧
+    arrestZulaessig ⟨2026, 1, 1⟩ .wetten 42 .ja .ja .nein .erwachsen .nein = some .ja ∧
+    arrestZulaessig ⟨2026, 1, 1⟩ .wetten 43 .ja .ja .ja .erwachsen .ja = some .nein ∧
+    arrestZulaessig ⟨2026, 1, 1⟩ .erlauben 5 .ja .ja .ja .erwachsen .ja = some .nein ∧
+    arrestZulaessig ⟨2017, 7, 25⟩ .wetten 5 .ja .ja .ja .erwachsen .ja = none := by decide
+
+/-- § 58 Abs 2 VStG: unter 16 nie, mit 16 oder 17 höchstens zwei Wochen und nur aus besonderen Gründen (die halbe Mindeststrafe
+    von zwei Tagen ohne Milderung), ein Tag nie. -/
+theorem jugendliche_arrest :
+    arrestZulaessig ⟨2026, 1, 1⟩ .wetten 3 .ja .ja .ja .unmuendig .ja = some .nein ∧
+    arrestZulaessig ⟨2026, 1, 1⟩ .wetten 3 .ja .ja .ja .unter16 .ja = some .nein ∧
+    arrestZulaessig ⟨2026, 1, 1⟩ .wetten 14 .ja .nein .nein .ab16 .ja = some .ja ∧
+    arrestZulaessig ⟨2026, 1, 1⟩ .wetten 15 .ja .ja .ja .ab16 .ja = some .nein ∧
+    arrestZulaessig ⟨2026, 1, 1⟩ .wetten 2 .ja .nein .nein .ab16 .ja = some .ja ∧
+    arrestZulaessig ⟨2026, 1, 1⟩ .wetten 1 .ja .ja .ja .ab16 .ja = some .nein ∧
+    arrestZulaessig ⟨2026, 1, 1⟩ .wetten 3 .ja .nein .nein .ab16 .nein = some .nein ∧
+    arrestZulaessig ⟨2026, 1, 1⟩ .wetten 3 .ja .nein .nein .ab16 .offen = some .offen ∧
+    arrestZulaessig ⟨2026, 1, 1⟩ .wetten 3 .nein .nein .nein .ab16 .ja = some .nein ∧
+    arrestZulaessig ⟨2026, 1, 1⟩ .erlauben 3 .ja .ja .ja .ab16 .ja = some .nein := by decide
+
+/-- Sechs Wochen sind die Obergrenze für jedes Alter. -/
+theorem nie_mehr_als_sechs_wochen (tag : Datum) (t : Tat) (tage : Nat) (n e g b : Wertung) (a : Stufe)
+    (h : Datum.lt tag strafenAb = false) (ht : 42 < tage) : arrestZulaessig tag t tage n e g a b = some .nein := by
+  have h14 : ¬ tage ≤ 14 := by omega
+  have h2 : 2 ≤ tage := by omega
+  have hd : AustrianLawLean.VStG.TatStrafe2.dauerZulaessig (tage * 24) e = .nein := by
+    unfold AustrianLawLean.VStG.TatStrafe2.dauerZulaessig
+    rw [ite_eq_right (by omega), ite_eq_left (by omega)]
+  unfold arrestZulaessig
+  rw [h]
+  cases t <;> cases a <;> cases n <;> cases g <;> cases b <;>
+    simp [arrestDroht, h, AustrianLawLean.VStG.Jugendliche58.freiheitsstrafeZulaessig, hd, h14, h2, Wertung.und, Wertung.ofBool]
 
 example : verfall ⟨2026, 1, 1⟩ .wetten true true true = some .ja ∧ verfall ⟨2026, 1, 1⟩ .erlauben true true true = some .ja ∧
     verfall ⟨2026, 1, 1⟩ .dulden true true true = some .offen ∧
@@ -226,19 +283,36 @@ example : verfall ⟨2026, 1, 1⟩ .wetten true true true = some .ja ∧ verfall
     verfall ⟨2026, 1, 1⟩ .wetten false true true = some .nein ∧ verfall ⟨2026, 1, 1⟩ .wetten true false true = some .nein ∧
     verfall ⟨2026, 1, 1⟩ .wetten true true false = some .nein := by decide
 
-/-- Verlangen am Freitag, dem 29. Mai 2026: der folgende Arbeitstag ist Montag, der 1. Juni. -/
-example : fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ false false .nein = some .nein ∧
-    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ false false .nein = some .ja ∧
-    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ false false .ja = some .offen ∧
-    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ false false .offen = some .offen ∧
-    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ false true .nein = some .nein ∧
-    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ true false .nein = some .offen ∧
-    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 5, 29⟩ true false .nein = some .offen := by decide
+/-- Verlangen am Freitag, dem 29. Mai 2026: der folgende Arbeitstag ist Montag, der 1. Juni. Ohne Verdacht und Zweifel ist es
+    bis dahin offen, danach erlaubt; mit Verdacht oder, bei Auszahlungen, mit Zweifel nie erlaubt. -/
+theorem meldestelle_schweigt :
+    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ false false true .nein .nein .nein = some .offen ∧
+    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ false false true .nein .nein .nein = some .ja ∧
+    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ false false true .ja .nein .nein = some .nein ∧
+    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ false false true .ja .nein .ja = some .offen ∧
+    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ false false true .ja .nein .offen = some .offen ∧
+    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ false false true .ja .nein .nein = some .offen ∧
+    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ false false true .nein .ja .nein = some .nein ∧
+    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ false false true .nein .ja .nein = some .offen ∧
+    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ false false false .nein .ja .nein = some .ja ∧
+    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ false false false .nein .ja .nein = some .ja ∧
+    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ false false true .offen .nein .nein = some .offen ∧
+    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ false false true .nein .offen .nein = some .offen ∧
+    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ false false false .offen .ja .nein = some .offen ∧
+    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ false true true .nein .nein .nein = some .nein ∧
+    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ true false true .nein .nein .nein = some .offen ∧
+    fortsetzen ⟨2026, 6, 1⟩ ⟨2026, 5, 29⟩ true false true .nein .nein .nein = some .offen ∧
+    fortsetzen ⟨2020, 12, 1⟩ ⟨2020, 12, 18⟩ false false true .nein .nein .nein = none ∧
+    fortsetzen ⟨2020, 12, 18⟩ ⟨2020, 12, 19⟩ false false true .nein .nein .nein = some .ja := by decide
+
+-- Mutation: Im Arm `.ab16` des Arrests bleibt nur das Vertauschen von `notwendig` und `besondereGruende` unentdeckt; beide sind
+-- Glieder derselben Und-Verknüpfung (gleichwertig).
 
 /-- Mitwirken im Betriebsraum eines anderen: offen, ob Arrest droht; mehr als sechs Wochen sind jedenfalls unzulässig. -/
 example : arrestDroht ⟨2026, 1, 1⟩ .mitwirkenImRaum = some .offen ∧
-    arrestZulaessig ⟨2026, 1, 1⟩ .mitwirkenImRaum 5 .ja .nein .nein = some .offen ∧
-    arrestZulaessig ⟨2026, 1, 1⟩ .mitwirkenImRaum 43 .ja .ja .ja = some .nein := by decide
+    arrestZulaessig ⟨2026, 1, 1⟩ .mitwirkenImRaum 5 .ja .nein .nein .erwachsen .ja = some .offen ∧
+    arrestZulaessig ⟨2026, 1, 1⟩ .mitwirkenImRaum 43 .ja .ja .ja .erwachsen .ja = some .nein ∧
+    arrestZulaessig ⟨2026, 1, 1⟩ .mitwirkenImRaum 5 .ja .nein .nein .ab16 .ja = some .offen := by decide
 
 /-- Fünf Jahre ab dem 1. März 2021: am 1. März 2026 noch, am 2. März nicht mehr. -/
 example : aufzubewahren ⟨2021, 3, 1⟩ ⟨2026, 3, 1⟩ = some true ∧ aufzubewahren ⟨2021, 3, 1⟩ ⟨2026, 3, 2⟩ = some false ∧

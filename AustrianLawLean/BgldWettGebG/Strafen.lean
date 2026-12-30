@@ -46,8 +46,8 @@ nicht geprüft; vor diesem Tag macht das Modell keine Aussage.
   eine Verantwortungsregel und ein Veröffentlichungsverfahren, kein Höchstbetrag; nicht modelliert.
 * § 11 Abs 6 (Umstände für die Strafbemessung): Wertung im Einzelfall, kein Rechenbaustein; nicht modelliert.
 * § 11 Abs 8 (Strafregisterauskunft vor Verhängung): Verfahrensregel; nicht modelliert.
-* § 2 Abs 1 bis 6 (Arrest von drei Tagen bis sechs Monaten, Geldstrafe bis 2 180 Euro bei Wetten ohne Bewilligung): eigene
-  Vorschrift, nicht modelliert (gehört zu den Bewilligungsregeln).
+* § 2 (Arrest und Geldstrafe bei Wetten ohne Bewilligung, Verfall): in `BgldWettGebG.Voraussetzungen`; § 2 Abs 5 und 6 sind
+  nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
