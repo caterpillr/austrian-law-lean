@@ -31,8 +31,8 @@ Messung davor `nichtErfasst`.
 
 ## Rechtsprechung
 
-Am 30. Dezember 2026 gesucht (Stand der Abfrage in `reviews/2026-12-30-whlkg-vertiefung.md`): kein Rechtssatz zu §§ 16 bis 18
-gefunden. Dieses Modul trifft keine Rechtsprechungsaussage.
+Am 28. Dezember 2026 gesucht (Titel des Gesetzes; VwGH, LVwG und VfGH): kein Rechtssatz zu diesem Gesetz verzeichnet.
+Dieses Modul trifft keine Rechtsprechungsaussage.
 
 ## Lesarten
 
@@ -46,7 +46,7 @@ gefunden. Dieses Modul trifft keine Rechtsprechungsaussage.
 
 ## Befunde
 
-* Ein Gasgerät unter 50 kW darf 100 mg CO je m³ nicht überschreiten, ein Warmwasserbereiter das Doppelte
+* Nach § 16 Abs 1 darf ein Gasgerät unter 50 kW 100 mg CO je m³ nicht überschreiten, ein Warmwasserbereiter das Doppelte
   (`gas_co_warmwasser_doppelt`).
 * Ob ein Einzelofen bis 15 kW eine NOx-Grenze hat, sagt die Tabelle nicht eindeutig (`einzelofen_15kw_offen`).
 
@@ -128,10 +128,8 @@ def noxZeile (g : Geraet) (leistungW hoch niedrig : Nat) : Grenze :=
     | .einzelofen => .offen
     | _ => .keine)
 
-/-- § 16 Abs 1: Grenzwerte für Feuerungsanlagen unter 50 kW Nennwärmeleistung; ab 50 kW `nichtErfasst` (§ 17).
-@key 20000505/p16/abs1 -/
-def klein (a : Aggregat) (g : Geraet) (leistungW : Nat) (q : Groesse) : Grenze :=
-  if 50000 ≤ leistungW then .nichtErfasst else
+/-- Die Tabelle des § 16 Abs 1 ohne die Leistungsschwelle von 50 kW; § 17 wendet sie ab 50 kW für biogene Brennstoffe an. -/
+def abs1Tabelle (a : Aggregat) (g : Geraet) (leistungW : Nat) (q : Groesse) : Grenze :=
   match a, q with
   | .festHaendisch, .abgasverlust => .hoechstens 20
   | .festAutomatisch, .abgasverlust => .hoechstens 19
@@ -147,6 +145,11 @@ def klein (a : Aggregat) (g : Geraet) (leistungW : Nat) (q : Groesse) : Grenze :
   | .gas, .co => .hoechstens (if g = .warmwasserbereiter then 200 else 100)
   | .gas, .nox => noxZeile g leistungW 300 120
   | _, _ => .keine
+
+/-- § 16 Abs 1: Grenzwerte für Feuerungsanlagen unter 50 kW Nennwärmeleistung; ab 50 kW `nichtErfasst` (§ 17).
+@key 20000505/p16/abs1 -/
+def klein (a : Aggregat) (g : Geraet) (leistungW : Nat) (q : Groesse) : Grenze :=
+  if 50000 ≤ leistungW then .nichtErfasst else abs1Tabelle a g leistungW q
 
 /-- § 16 Abs 2 Z 1 bis 3: die Tabellen für nicht standardisierte biogene Brennstoffe, ohne den Teillastzuschlag. -/
 def biogenTabelle (a : Aggregat) (q : Groesse) : Grenze :=
@@ -191,6 +194,13 @@ Anlage.
 def kleinBiogenErst (a : Aggregat) (teillastUnterHalb : Bool) (leistungW : Nat) (q : Groesse) : Grenze :=
   if 50000 ≤ leistungW then .nichtErfasst else mitTeillast a teillastUnterHalb q (biogenTabelle a q)
 
+/-- Der Anlass der Überprüfung: § 16 Abs 2 gilt für die erstmalige, § 17 Z 1 erstreckt ihn auf die umfassende wiederkehrende. -/
+inductive Anlass where
+  | erstmalig
+  | umfassendWiederkehrend
+  | einfachWiederkehrend
+  deriving DecidableEq, Repr
+
 /-- Die Anlage ab 50 kW, für die § 17 gefragt wird. -/
 structure Gross where
   aggregat : Aggregat
@@ -198,6 +208,10 @@ structure Gross where
   /-- Brennstoffwärmeleistung in kW. -/
   brennstoffKw : Nat
   biogen : Bool
+  /-- Standardisierter biogener Brennstoff (§ 2 Z 48); § 16 Abs 2 erfasst nur nicht standardisierte (Z 39). -/
+  standardisiert : Bool
+  anlass : Anlass
+  geraet : Geraet
   teillastUnterHalb : Bool
   /-- Enthält die FAV für diese Größe eine Vorgabe für die mit diesem biogenen Brennstoff betriebene Anlage? -/
   favRegelt : Wertung := .offen
@@ -212,9 +226,10 @@ def fluessigUeber3MW : Groesse → Grenze
   | .so2 => .hoechstens 170
   | _ => .keine
 
-/-- § 17: Grenzwerte ab 50 kW. Für nicht biogene Brennstoffe gilt die FAV; für biogene, soweit die FAV nichts vorgibt, § 16 Abs 2 mit den
-Abweichungen der Z 1 bis 4. Die Unterscheidung zwischen standardisiert und nicht standardisiert trifft § 17 nicht; das Modell wendet
-die Werte des § 16 Abs 2 an, die der Text nennt.
+/-- § 17: Grenzwerte ab 50 kW. Für nicht biogene Brennstoffe gilt die FAV; für biogene, soweit die FAV nichts vorgibt, § 16 mit den
+Abweichungen der Z 1 bis 4: Abs 2 für nicht standardisierte Brennstoffe bei erstmaliger und umfassender wiederkehrender Überprüfung
+(Z 1), sonst die Tabelle des Abs 1. Für flüssige biogene Brennstoffe über 3 MW ersetzt Z 4 die Werte des Abs 2 Z 2; wo Abs 2 nicht
+anzuwenden ist, lässt der Text offen, ob Z 4 gilt. Ab 1 MW Brennstoffwärmeleistung gilt daneben § 18a.
 @key 20000505/p17 -/
 def gross (l : Gross) (q : Groesse) : Grenze :=
   if l.leistungW < 50000 then .nichtErfasst
@@ -223,7 +238,9 @@ def gross (l : Gross) (q : Groesse) : Grenze :=
     | .ja => .fav
     | .offen => .offen
     | .nein =>
-      if l.aggregat == .fluessig && decide (3000 < l.brennstoffKw) then fluessigUeber3MW q
+      let abs2 := !l.standardisiert && l.anlass != .einfachWiederkehrend
+      if l.aggregat == .fluessig && decide (3000 < l.brennstoffKw) then (if abs2 then fluessigUeber3MW q else .offen)
+      else if !abs2 then abs1Tabelle l.aggregat l.geraet l.leistungW q
       else if l.aggregat == .fluessig && q == .abgasverlust && decide (2000 < l.brennstoffKw) then .keine
       else mitTeillast l.aggregat (l.teillastUnterHalb && decide (l.leistungW ≤ 100000)) q (biogenTabelle l.aggregat q)
 
@@ -301,7 +318,7 @@ theorem whlkg_stichtag_grenze :
 theorem gas_co_warmwasser_doppelt (w : Nat) (h : w < 50000) :
     klein .gas .warmwasserbereiter w .co = .hoechstens 200 ∧ klein .gas .uebrige w .co = .hoechstens 100 := by
   have h' : ¬ 50000 ≤ w := by omega
-  simp [klein, h']
+  simp [klein, abs1Tabelle, h']
 
 example : klein .gas .warmwasserbereiter 24000 .co = .hoechstens 200 := (gas_co_warmwasser_doppelt 24000 (by decide)).1
 
@@ -310,13 +327,13 @@ theorem einzelofen_15kw_offen (a : Aggregat) (w : Nat) (h : w ≤ 15000) :
     klein a .einzelofen w .nox = .offen ∧ klein a .uebrige w .nox = .keine := by
   have h1 : ¬ 50000 ≤ w := by omega
   have h2 : ¬ 15000 < w := by omega
-  cases a <;> simp [klein, noxZeile, h1, h2]
+  cases a <;> simp [klein, abs1Tabelle, noxZeile, h1, h2]
 
 example : klein .gas .einzelofen 15000 .nox = .offen := (einzelofen_15kw_offen .gas 15000 (by decide)).1
 example : klein .gas .einzelofen 15001 .nox = .hoechstens 300 := by decide
 example : klein .fluessig .uebrige 15001 .nox = .hoechstens 150 := by decide
 
-/-- Ab 50 kW sagt § 16 nichts, unter 50 kW sagt § 17 nichts. -/
+/-- § 16 sagt ab 50 kW nichts (für § 17 unter 50 kW siehe `gross_unter_fuenfzig`). -/
 theorem fuenfzig_kw_grenze (a : Aggregat) (g : Geraet) (q : Groesse) (w : Nat) (h : 50000 ≤ w) :
     klein a g w q = .nichtErfasst := by
   simp [klein, h]
@@ -324,19 +341,34 @@ theorem fuenfzig_kw_grenze (a : Aggregat) (g : Geraet) (q : Groesse) (w : Nat) (
 example : klein .gas .uebrige 50000 .co = .nichtErfasst := fuenfzig_kw_grenze _ _ _ _ (by decide)
 example : klein .gas .uebrige 49999 .co = .hoechstens 100 := by decide
 
+/-- § 17 sagt unter 50 kW nichts. -/
+theorem gross_unter_fuenfzig (l : Gross) (q : Groesse) (h : l.leistungW < 50000) : gross l q = .nichtErfasst := by
+  simp [gross, h]
+
+example : gross ⟨.gas, 49999, 60, true, false, .erstmalig, .uebrige, false, .nein⟩ .co = .nichtErfasst :=
+  gross_unter_fuenfzig _ _ (by decide)
+
 /-- Der Teillastzuschlag macht aus 800 mg CO 1 200 mg, ab 50 kW nur bis 100 kW. -/
 theorem teillast_grenzen :
     kleinBiogenErst .festHaendisch true 40000 .co = .hoechstens 1200 ∧
     kleinBiogenErst .festHaendisch false 40000 .co = .hoechstens 800 ∧
-    gross ⟨.festAutomatisch, 100000, 110, true, true, .nein⟩ .co = .hoechstens 1200 ∧
-    gross ⟨.festAutomatisch, 100001, 110, true, true, .nein⟩ .co = .hoechstens 800 := by decide
+    gross ⟨.festAutomatisch, 100000, 110, true, false, .erstmalig, .uebrige, true, .nein⟩ .co = .hoechstens 1200 ∧
+    gross ⟨.festAutomatisch, 100001, 110, true, false, .umfassendWiederkehrend, .uebrige, true, .nein⟩ .co = .hoechstens 800 := by decide
+
+/-- Pellets (standardisiert) mit 80 kW: Abs 2 gilt nicht, CO bis 1 500 mg statt 800 mg; dasselbe bei einfacher Überprüfung eines nicht
+standardisierten Brennstoffs. -/
+theorem standardisiert_abs1 :
+    gross ⟨.festAutomatisch, 80000, 90, true, true, .erstmalig, .uebrige, false, .nein⟩ .co = .hoechstens 1500 ∧
+    gross ⟨.festAutomatisch, 80000, 90, true, false, .einfachWiederkehrend, .uebrige, false, .nein⟩ .co = .hoechstens 1500 ∧
+    gross ⟨.festAutomatisch, 80000, 90, true, false, .umfassendWiederkehrend, .uebrige, false, .nein⟩ .co = .hoechstens 800 ∧
+    gross ⟨.fluessig, 2700000, 3001, true, true, .erstmalig, .uebrige, false, .nein⟩ .co = .offen := by decide
 
 /-- Flüssige biogene Brennstoffe: Der Abgasverlust von 10 % gilt bis 2 MW Brennstoffwärmeleistung, die eigenen Werte ab über 3 MW. -/
 theorem fluessig_biogen_grenzen :
-    gross ⟨.fluessig, 1800000, 2000, true, false, .nein⟩ .abgasverlust = .hoechstens 10 ∧
-    gross ⟨.fluessig, 1800000, 2001, true, false, .nein⟩ .abgasverlust = .keine ∧
-    gross ⟨.fluessig, 2700000, 3000, true, false, .nein⟩ .co = .hoechstens 100 ∧
-    gross ⟨.fluessig, 2700000, 3001, true, false, .nein⟩ .co = .hoechstens 80 := by decide
+    gross ⟨.fluessig, 1800000, 2000, true, false, .erstmalig, .uebrige, false, .nein⟩ .abgasverlust = .hoechstens 10 ∧
+    gross ⟨.fluessig, 1800000, 2001, true, false, .erstmalig, .uebrige, false, .nein⟩ .abgasverlust = .keine ∧
+    gross ⟨.fluessig, 2700000, 3000, true, false, .erstmalig, .uebrige, false, .nein⟩ .co = .hoechstens 100 ∧
+    gross ⟨.fluessig, 2700000, 3001, true, false, .erstmalig, .uebrige, false, .nein⟩ .co = .hoechstens 80 := by decide
 
 /-- Ohne Antwort auf die Frage, ob die FAV etwas vorgibt, bleibt ab 50 kW alles offen; bei fossilen Brennstoffen gilt die FAV. -/
 theorem gross_fav (l : Gross) (q : Groesse) (h : 50000 ≤ l.leistungW) :
@@ -348,7 +380,7 @@ theorem gross_fav (l : Gross) (q : Groesse) (h : 50000 ≤ l.leistungW) :
   · intro hb hf
     simp [gross, h', hb, hf]
 
-example : gross ⟨.gas, 80000, 90, false, false, .offen⟩ .nox = .fav := (gross_fav _ _ (by decide)).1 rfl
+example : gross ⟨.gas, 80000, 90, false, false, .erstmalig, .uebrige, false, .offen⟩ .nox = .fav := (gross_fav _ _ (by decide)).1 rfl
 
 /-- Bei Heizöl-Blockheizkraftwerken wird der NOx-Wert mit der Größe nie lockerer. -/
 theorem bhkw_oel_nox_sinkt (a b : Nat) (h : a ≤ b) :

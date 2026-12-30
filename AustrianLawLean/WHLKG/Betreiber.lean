@@ -34,8 +34,8 @@ COVID-19-Regeln des Frühjahrs 2020 zu Verfahrens- und Behördenfristen erfassen
 
 ## Rechtsprechung
 
-Am 30. Dezember 2026 gesucht (Stand der Abfrage in `reviews/2026-12-30-whlkg-vertiefung.md`): kein Rechtssatz zu §§ 12, 20a oder
-22a gefunden. Dieses Modul trifft keine Rechtsprechungsaussage.
+Am 28. Dezember 2026 gesucht (Titel des Gesetzes; VwGH, LVwG und VfGH): kein Rechtssatz zu diesem Gesetz verzeichnet.
+Dieses Modul trifft keine Rechtsprechungsaussage.
 
 ## Lesarten
 
@@ -47,7 +47,8 @@ Am 30. Dezember 2026 gesucht (Stand der Abfrage in `reviews/2026-12-30-whlkg-ver
 
 ## Befunde
 
-* Eine mittelgroße Feuerungsanlage wird bis 20 MW alle drei Jahre gemessen, darüber jährlich (`messabstand_grenzen`).
+* Eine mittelgroße Feuerungsanlage wird nach § 22a bis 20 MW mindestens alle drei Jahre gemessen, darüber jährlich
+  (`messabstand_grenzen`); über 10 MW verlangt § 21 Abs 1 Satz 2 außerdem eine kontinuierliche Überwachung (nicht modelliert).
 * Die Frist zur Anzeige alter Anlagen endete an einem Feiertag; der 2. Jänner 2024 ist offen (`anzeige_bestand_feiertag`).
 
 ## Nicht modelliert
@@ -108,6 +109,8 @@ def aussetzung (anforderungenEingehalten : Bool) (erheblicheVerschlechterung : W
 inductive Schritt where
   /-- Die Anforderungen sind eingehalten. -/
   | nichts
+  /-- Die Betreiberin sorgt selbst ohne vermeidbare Verzögerung für die Einhaltung. -/
+  | betreiberSorgt
   /-- Die Betreiberin hat ohne vermeidbare Verzögerung selbst herzustellen; kommt sie dem nicht nach, fordert die Behörde auf. -/
   | behoerdeFordertAuf
   /-- Die gesetzte Frist läuft noch. -/
@@ -118,8 +121,9 @@ inductive Schritt where
 
 /-- § 20a Abs 7: Was folgt als Nächstes?
 @key 20000505/p20a/abs7 -/
-def abhilfe (eingehalten aufgefordert fristAbgelaufen : Bool) : Schritt :=
+def abhilfe (eingehalten kommtNach aufgefordert fristAbgelaufen : Bool) : Schritt :=
   if eingehalten then .nichts
+  else if kommtNach then .betreiberSorgt
   else if !aufgefordert then .behoerdeFordertAuf
   else if !fristAbgelaufen then .fristLaeuft else .bescheid
 
@@ -190,12 +194,13 @@ theorem aussetzung_braucht_beides (e : Wertung) : aussetzung true e = .nein ∧ 
 example : aussetzung false .ja = .ja := (aussetzung_braucht_beides .ja).2
 
 /-- Ohne Aufforderung oder während der Frist gibt es keinen Bescheid. -/
-theorem bescheid_nur_nach_frist (e a f : Bool) (h : abhilfe e a f = .bescheid) : e = false ∧ a = true ∧ f = true := by
-  cases e <;> cases a <;> cases f <;> simp [abhilfe] at h ⊢
+theorem bescheid_nur_nach_frist (e n a f : Bool) (h : abhilfe e n a f = .bescheid) :
+    e = false ∧ n = false ∧ a = true ∧ f = true := by
+  cases e <;> cases n <;> cases a <;> cases f <;> simp [abhilfe] at h ⊢
 
-example : (false = false) ∧ true = true ∧ true = true := bescheid_nur_nach_frist false true true (by decide)
-example : abhilfe false false true = .behoerdeFordertAuf ∧ abhilfe false true false = .fristLaeuft ∧ abhilfe true true true = .nichts :=
-  by decide
+example : (false = false) ∧ (false = false) ∧ true = true ∧ true = true := bescheid_nur_nach_frist false false true true (by decide)
+example : abhilfe false false false true = .behoerdeFordertAuf ∧ abhilfe false false true false = .fristLaeuft ∧
+    abhilfe false true true true = .betreiberSorgt ∧ abhilfe true false true true = .nichts := by decide
 
 /-- Aufzeichnungen der Z 2 bis 5 dürfen vor Ablauf von sechs Jahren nicht weg. -/
 theorem aufbewahrung_sechs (z j : Nat) (hz : 2 ≤ z) (hz' : z ≤ 5) (hj : j < 6) : vernichtbar z j = .nein := by

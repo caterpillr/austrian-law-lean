@@ -30,15 +30,17 @@ Modelliert ist die Fassung seit dem 15. Juli 2026.
 
 ## Rechtsprechung
 
-Am 30. Dezember 2026 gesucht (Stand der Abfrage in `reviews/2026-12-30-whlkg-vertiefung.md`): kein Rechtssatz zu §§ 14a oder
-14b gefunden. Dieses Modul trifft keine Rechtsprechungsaussage.
+Am 28. Dezember 2026 gesucht (Titel des Gesetzes; VwGH, LVwG und VfGH): kein Rechtssatz zu diesem Gesetz verzeichnet.
+Dieses Modul trifft keine Rechtsprechungsaussage.
 
 ## Lesarten
 
 * **§ 14b Abs 1, Beleuchtung.** Die Frist „bis zum 31. Dezember 2027“ steht vor den Beleuchtungssteuerungen; für die Systeme der
   Gebäudeautomatisierung nennt der Satz keine. Das Modell führt sie als bereits bestehende Pflicht.
 * **§ 14b Abs 1 und 1a, „wenn technisch und wirtschaftlich realisierbar“.** Die technische Realisierbarkeit ist eine Wertung, die
-  wirtschaftliche wird nach Abs 3 gerechnet, soweit Kosten und erwartete Einsparungen vorliegen.
+  wirtschaftliche wird für die Gebäudeautomatisierung nach Abs 3 gerechnet (`realisierbarAutomatisierung`); Abs 3 nennt die
+  Beleuchtungssteuerung nicht, für sie ist die Realisierbarkeit eine Wertung.
+* **Nennleistung.** Abs 1 sagt „effektiven Nennleistung“, Abs 1a „Nennleistung“; das Modell führt einen Wert und unterscheidet beide nicht.
 * **§ 14a Abs 3, „vor der Inbetriebnahme“.** Eine Anzeige am Tag der Inbetriebnahme ist `offen`.
 
 ## Befunde
@@ -50,7 +52,7 @@ Am 30. Dezember 2026 gesucht (Stand der Abfrage in `reviews/2026-12-30-whlkg-ver
 
 ## Nicht modelliert
 
-* § 14a Abs 1 (Voraussetzungen der Geräte bei Neubauten über die Realisierbarkeit hinaus), Abs 3 Satz 3 bis 5 (Verbesserungsauftrag;
+* § 14a Abs 1 (hydraulisches Abgleichssystem als Alternative im Neubau), Abs 3 Satz 3 bis 5 (Verbesserungsauftrag;
   die Folge „von einer Realisierbarkeit auszugehen“ ist als Eingabe nicht gebraucht).
 * § 14b Abs 1b, 1c, 2, 2a, 4 bis 9 (Ausstattungsmerkmale, Wohngebäude, Bewertung, hydraulischer Abgleich): Inhalt ohne Zahl oder
   eigene Rechnung.
@@ -124,7 +126,7 @@ inductive Ausstattung where
   deriving DecidableEq, Repr
 
 /-- § 14b Abs 1 (über 290 kW) und Abs 1a (über 70 kW) für Nicht-Wohngebäude; `nennW` ist die Nennleistung der Anlage in Watt.
-`realisierbar` fasst die technische Wertung und die Rechnung nach Abs 3 zusammen.
+`realisierbar` ist die Wertung zur angefragten Ausstattung (für die Automatisierung siehe `realisierbarAutomatisierung`).
 @key 20000505/p14b/abs1
 @key 20000505/p14b/abs1a
 @nicht-modelliert 20000505/p14b/abs1b: Auslegungsziele für die Raumklimaqualität
@@ -147,8 +149,9 @@ def ausruestung (stichtag : Datum) (wohngebaeude : Bool) (nennW : Nat) (realisie
         if decide (290000 < nennW) then (match a with | .automatisierung => .besteht | .beleuchtung => .bis ⟨2027, 12, 31⟩)
         else .bis ⟨2029, 12, 31⟩)
 
-/-- Die technische Wertung und die Rechnung nach § 14b Abs 3 zusammen. -/
-def realisierbar (technisch : Wertung) (kosten einsparungen : Nat) : Wertung :=
+/-- Die technische Wertung und die Rechnung nach § 14b Abs 3 zusammen. Abs 3 rechnet nur die Systeme der
+Gebäudeautomatisierung; für die Beleuchtungssteuerung ist die Realisierbarkeit eine Wertung des Aufrufers. -/
+def realisierbarAutomatisierung (technisch : Wertung) (kosten einsparungen : Nat) : Wertung :=
   technisch.und (if automatisierungWirtschaftlich kosten einsparungen then .ja else .nein)
 
 /-! ## Sätze -/
@@ -185,8 +188,8 @@ theorem automatisierung_stufen :
 /-- Sind die Kosten gleich den Einsparungen, ist die Ausrüstung nicht mehr wirtschaftlich. -/
 theorem wirtschaftlich_grenze :
     automatisierungWirtschaftlich 999 1000 = true ∧ automatisierungWirtschaftlich 1000 1000 = false ∧
-    realisierbar .ja 1000 1000 = .nein ∧ realisierbar .offen 1000 1000 = .nein ∧ realisierbar .offen 1 1000 = .offen ∧
-    realisierbar .ja 1 1000 = .ja := by decide
+    realisierbarAutomatisierung .ja 1000 1000 = .nein ∧ realisierbarAutomatisierung .offen 1000 1000 = .nein ∧ realisierbarAutomatisierung .offen 1 1000 = .offen ∧
+    realisierbarAutomatisierung .ja 1 1000 = .ja := by decide
 
 /-- Ohne Austausch und ohne Neubau besteht keine Pflicht nach § 14a Abs 1 und 2. -/
 theorem ohne_anlass (s : Datum) (r : Wertung) (h : Datum.lt s giltAb = false) :
