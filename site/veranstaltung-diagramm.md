@@ -157,6 +157,8 @@ Verspätete Anträge darf die Behörde ohne weitere Prüfung zurückweisen oder 
 * h) Brauchtumsfeuer
 * i) Filme im Freien bis 500 Besucher, Informationsfilme, Rundfunkwiedergaben, Filme unter 15 Minuten; die Vorschriften über Veranstaltungsstätten gelten trotzdem
 
+**Umherziehende:** Haben Sie schon eine Bewilligung aus einem anderen Bundesland oder eine gleichwertige aus einem Staat der EU oder des EWR, brauchen Sie keine eigene Salzburger Bewilligung (§ 6 Abs 5). Das steht nicht im Bild.
+
 Die Gemeinde kann kleine Veranstaltungen ohne Technik für bestimmte Orte im Freien durch Verordnung von der Anmeldung ausnehmen. Das steht nicht im Bild.
 
 **Verbotene Tage:** Am Karfreitag und am 24. Dezember sind störende Veranstaltungen verboten. **Zu spät angemeldet:** Die Behörde kann untersagen; ohne Bescheinigung darf nicht begonnen werden.
