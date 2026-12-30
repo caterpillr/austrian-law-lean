@@ -1,10 +1,11 @@
 import AustrianLawLean.VbgVolksabstG.Abstimmung
+import AustrianLawLean.VbgVolksabstG.Befragung
 
 /-!
 # Fragen: Volksbegehren und Volksabstimmung in Vorarlberg
 
-Beispielfragen an das Modul `VbgVolksabstG.Abstimmung` (Landes-Volksabstimmungsgesetz Vorarlberg, Gesetzesnummer 20000076, Fassung in Kraft am
-29. Dezember 2026). Die Antworten gelten im Modell (siehe Dateikopf des Moduls), nicht für jeden Einzelfall. Keine Rechtsauskunft. Siehe README.
+Beispielfragen an die Module `VbgVolksabstG.Abstimmung`, `VbgVolksabstG.Gemeinde` und `VbgVolksabstG.Befragung` (Landes-Volksabstimmungsgesetz Vorarlberg, Gesetzesnummer 20000076, Fassung in Kraft am
+29. Dezember 2026). Die Antworten gelten im Modell (siehe die Dateiköpfe der Module), nicht für jeden Einzelfall. Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.VolksrechteVbg
@@ -39,6 +40,39 @@ theorem frage_vbg_16_wochen :
     AustrianLawLean.VbgVolksabstG.abstimmungstagVbg ⟨2027, 1, 3⟩ ⟨2027, 5, 2⟩ .nein .nein = .nein ∧
       AustrianLawLean.VbgVolksabstG.abstimmungstagVbg ⟨2027, 1, 3⟩ ⟨2027, 5, 2⟩ .nein .ja = .offen ∧
       AustrianLawLean.VbgVolksabstG.abstimmungstagVbg ⟨2027, 1, 3⟩ ⟨2027, 4, 25⟩ .nein .nein = .ja := by
+  decide +kernel
+
+/-- **Frage:** Ihre Gemeinde in Vorarlberg hat 2 000 Stimmberechtigte. Genügen 374 Unterstützungserklärungen für eine Volksabstimmung in der
+Gemeinde?
+**Antwort:** Nein, Sie brauchen mindestens 375. Gezählt werden 20 % der ersten 1 500 und 15 % der restlichen 500 Stimmberechtigten
+(§ 61 Abs 1 des Landes-Volksabstimmungsgesetzes). -/
+theorem frage_vbg_gemeinde_unterstuetzer :
+    AustrianLawLean.VbgVolksabstG.unterstuetzungGenuegt 2000 374 = false ∧ AustrianLawLean.VbgVolksabstG.unterstuetzungGenuegt 2000 375 = true := by
+  decide
+
+/-- **Frage:** Die Gemeindevertretung Ihrer Gemeinde in Vorarlberg lehnt ab, eine von genügend Unterstützern verlangte Volksabstimmung
+durchzuführen. Ist die Sache damit erledigt?
+**Antwort:** Nein, dann findet anstelle der Volksabstimmung eine Volksbefragung statt. Die Ablehnung ist zu begründen und zu veröffentlichen
+(§ 62 Abs 5 und § 86 Abs 1 lit d des Landes-Volksabstimmungsgesetzes). -/
+theorem frage_vbg_abgelehnte_abstimmung :
+    AustrianLawLean.VbgVolksabstG.gvFolge false .ablehnen = .volksbefragungStattdessen ∧
+      AustrianLawLean.VbgVolksabstG.befragungAnzuordnen ⟨false, false, false, 1000, 0, true⟩ = true := by
+  decide
+
+/-- **Frage:** In Ihrer Vorarlberger Gemeinde wird eine Volksabstimmung über die Widmung Ihres Grundstücks beantragt. Können Sie sich als
+Eigentümer in dem Verfahren über die Zulässigkeit als Partei beteiligen?
+**Antwort:** Nein, so hat das Landesverwaltungsgericht Vorarlberg 2020 zur damaligen Fassung des Gesetzes entschieden (LVwG-375-1/2020-R11). Die
+Entscheidung betrifft raumplanungsrechtliche Fragen (§ 60 Abs 1 des Landes-Volksabstimmungsgesetzes). -/
+theorem frage_vbg_eigentuemer_partei :
+    AustrianLawLean.VbgVolksabstG.parteistellungZulaessigkeit .eigentuemerBeiWidmungsfrage = .nein := by
+  decide
+
+/-- **Frage:** Sie wollen in Vorarlberg eine Volksbefragung auf Landesebene. Reichen dafür 5 000 Unterstützungserklärungen, die Sie innerhalb der
+festgesetzten Frist vorlegen?
+**Antwort:** Ja, mit 5 000 Erklärungen samt der Bestätigung des Bürgermeisters ist die Befragung durchzuführen (§ 74 Abs 1 und § 75 Abs 1 des
+Landes-Volksabstimmungsgesetzes). Voraussetzung ist, dass der Antrag zuvor für zulässig erklärt wurde. -/
+theorem frage_vbg_befragung_5000 :
+    AustrianLawLean.VbgVolksabstG.befragungDurchzufuehren 5000 ⟨2027, 3, 1⟩ ⟨2027, 5, 9⟩ false = .ja := by
   decide +kernel
 
 end AustrianLawLean.Fragen.VolksrechteVbg
