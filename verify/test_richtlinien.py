@@ -1388,7 +1388,7 @@ class TestRichtlinienWebseite(unittest.TestCase):
         self.assertIn('<a class="entry-card" href="richtlinien/bmf.html"><b>BMF-Richtlinien (Findok) →</b>', uebersicht_md)
         self.assertIn("Bundesministerium für Finanzen", uebersicht_md)
         self.assertIn("CC0 1.0", uebersicht_md)
-        self.assertIn("121 Stellen aus 13 Richtlinien", uebersicht_md)
+        self.assertIn("122 Stellen aus 13 Richtlinien", uebersicht_md)
         self.assertIn("2026-12-28", uebersicht_md)
 
         # Text der Seite und die Zellen ihrer Tabellen (die Stellentabelle geht als Einschub an Astro)
