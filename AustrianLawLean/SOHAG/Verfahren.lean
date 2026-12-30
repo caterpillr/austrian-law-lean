@@ -46,11 +46,23 @@ Abgefragt am 30. 12. 2026 (`ris.py judikatur "SHG AusführungsG OÖ 2020 §17|23
 
 ## Befunde
 
-* **Befristet auch bei dauerhafter Erwerbsunfähigkeit (`nie_unbefristet`):** Ein unbefristeter Bescheid ist nach
-  dem VwGH nicht zulässig.
+* **Befristet auch bei dauerhafter Erwerbsunfähigkeit:** Ein unbefristeter Bescheid ist nach dem VwGH nicht
+  zulässig (`befristungZulaessig`; `nie_unbefristet` entfaltet nur die Definition).
 * **Rückwirkung bei der Weitergewährung endet 2026 (`weitergewaehrung_rueckwirkung_2026`):** Vor Februar 2026
   durfte eine Weitergewährung nach dem VwGH vor den Antrag zurückreichen; seither nennt das Gesetz den
   Antragstag als frühesten Beginn.
+
+## Spannungen
+
+### Kein unbefristeter Bescheid trotz des Ausnahmesatzes für dauerhaft Erwerbsunfähige
+**Art:** Materialien
+
+**Wortlaut:** § 24 Abs 1 Satz 2 „Bescheide über die Leistung der Sozialhilfe sind mit längstens zwölf
+Monaten zu befristen, es sei denn, die bezugsberechtigte Person ist dauerhaft erwerbsunfähig.“ (`LOO40026614`)
+
+**Rechtsprechung:** VwGH Ra 2023/10/0004, 26. 8. 2024 (zur Fassung vor Februar 2026): »Mit Blick auf diese Klarstellung sind dem Oö. SOHAG unbefristete Bescheide (über die Leistung von Sozialhilfe) fremd.«
+
+**Modell:** folgt dem VwGH: `befristungZulaessig none` ist `.nein`, eine längere Befristung bei dauerhafter Erwerbsunfähigkeit zulässig.
 
 **Annahmen:** (1) Der Ablauf der 14-Tage-Frist rückt nach § 33 Abs 2 AVG (§ 20). (2) Ob die Entscheidungsfrist an
 einem freien Tag rückt, bleibt offen (beide Enden). (3) Aliquotierung: der erste Bezugstag zählt mit; ein nicht
@@ -67,7 +79,7 @@ Vor 2020 wird bei den Ruhensregeln nicht unterschieden: Sie setzen eine Leistung
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 17, 23 bis 25, 27 Oö. SOHAG (Ruhen, Bescheid, Fristen, Einstellung) | `nie_unbefristet`, `weitergewaehrung_rueckwirkung_2026`
+-- Modultabelle: §§ 17, 23 bis 25, 27 Oö. SOHAG (Ruhen, Bescheid, Fristen, Einstellung) | `weitergewaehrung_rueckwirkung_2026`, `mehr_als_zwei_wochen_nie_sicher_frei`
 
 namespace AustrianLawLean.SOHAG.Verfahren
 
@@ -88,13 +100,21 @@ def monatsNr (d : Datum) : Nat := d.jahr * 12 + d.monat
 /-- § 17 Z 1: Ruhen während eines stationären Aufenthalts, dessen Kosten ein Sozialversicherungsträger, der Bund,
     ein Land, eine Gemeinde oder ein Sozialhilfeträger trägt; nicht im Eintritts- und im Austrittsmonat.
     `monat` ist ein beliebiger Tag des Monats, `austritt = none` heißt, der Aufenthalt dauert an.
+    Trägt keine dieser Stellen die Kosten, ist das Ergebnis `offen`: **Lesart** offen, ob sich „für dessen
+    Kosten … aufkommt“ auch auf Krankenanstalt und Oö. Einrichtung oder nur auf Rehabilitation und
+    Gesundheitsvorsorge bezieht. `leistungNachAbs7`: Die Person erhält die Leistung als Pauschale nach § 7 Abs 7
+    (Unterbringung in einer Einrichtung nach § 63 Oö. SHG 1998 oder § 12 Abs 2 Z 2 Oö. ChG); ob auch diese ruht,
+    ist `offen`.
     @key p17/z1/satz2
     @nicht-modelliert p17/t1: Eingangssatz; die Ausnahme der Einstellung nach § 27 prüft der Aufrufer. -/
-def ruhtStationaer (eintritt : Datum) (austritt : Option Datum) (monat : Datum) (kostenGetragen : Bool) : Bool :=
-  kostenGetragen && decide (monatsNr eintritt < monatsNr monat) &&
+def ruhtStationaer (eintritt : Datum) (austritt : Option Datum) (monat : Datum)
+    (kostenGetragen leistungNachAbs7 : Bool) : Wertung :=
+  if !(decide (monatsNr eintritt < monatsNr monat) &&
     (match austritt with
      | some a => decide (monatsNr monat < monatsNr a)
-     | none => true)
+     | none => true)) then .nein
+  else if !kostenGetragen || leistungNachAbs7 then .offen
+  else .ja
 
 /-- § 17 Z 2: Ruhen beim Aufenthalt außerhalb Oberösterreichs, außer er ist nachweislich notwendig und
     übersteigt pro Jahr zwei Wochen (14 Tage) nicht. `tageImJahr` sind alle Tage des Jahres auswärts. Über 14 Tage
@@ -177,11 +197,14 @@ def mitwirkungsfristMindestensEingehalten (tage : Nat) : Bool := decide (7 ≤ t
 
 /-- § 23 Abs 2: ob die Behörde bei fehlender Mitwirkung den Antrag zurückweisen darf: Mitwirkung nicht
     innerhalb angemessener Frist, nachweislicher Hinweis auf die Folgen und keine ausreichende
-    Entscheidungsgrundlage. Ein Verschulden ist nicht nötig (VwGH Ra 2023/10/0352).
+    Entscheidungsgrundlage. Ein Verschulden ist nicht nötig (VwGH Ra 2023/10/0352). `fristTage` ist die gesetzte Frist
+    in Tagen: unter einer Woche ist sie nicht angemessen (§ 23 Abs 5); ob eine längere angemessen ist, ist eine
+    Wertung. `mitgewirkt` heißt Mitwirkung innerhalb dieser Frist.
     @key p23/abs2 -/
-def zurueckweisungZulaessig (mitgewirkt nachweislichHingewiesen : Bool) (grundlageReicht : Wertung := .offen) :
-    Wertung :=
-  und (ofBool (!mitgewirkt && nachweislichHingewiesen)) (nicht grundlageReicht)
+def zurueckweisungZulaessig (mitgewirkt nachweislichHingewiesen : Bool) (fristTage : Nat)
+    (grundlageReicht angemessen : Wertung := .offen) : Wertung :=
+  und (ofBool (!mitgewirkt && nachweislichHingewiesen && mitwirkungsfristMindestensEingehalten fristTage))
+    (und angemessen (nicht grundlageReicht))
 
 /-- § 27 Abs 2: ob die Leistung von Gesetzes wegen als eingestellt gilt, weil sie seit `seit` von der Person von
     sich aus nicht in Anspruch genommen wird und keine Entscheidung nach Abs 1 ergeht. Genau drei Monate sind
@@ -202,7 +225,8 @@ def interesseRechtzeitig (tod geltendmachung : Datum) : Wertung :=
 /-! ## Sätze -/
 
 /-- **Satz:** Im Eintrittsmonat ruht der Anspruch nicht, gleich wie lange der Aufenthalt dauert. -/
-theorem eintrittsmonat_ruht_nicht (e : Datum) (a : Option Datum) (k : Bool) : ruhtStationaer e a e k = false := by
+theorem eintrittsmonat_ruht_nicht (e : Datum) (a : Option Datum) (k p : Bool) :
+    ruhtStationaer e a e k p = .nein := by
   simp [ruhtStationaer]
 
 /-- **Satz:** Bei mehr als 14 Tagen auswärts im Jahr steht nie fest, dass der Anspruch nicht ruht. -/
@@ -210,7 +234,7 @@ theorem mehr_als_zwei_wochen_nie_sicher_frei (t : Nat) (w : Wertung) (h : 14 < t
   have : ¬ t ≤ 14 := by omega
   cases w <;> simp [ruhtAuswaerts, this]
 
-/-- **Satz:** Ein unbefristeter Bescheid ist auch bei dauerhafter Erwerbsunfähigkeit nicht zulässig. -/
+/-- **Ausgewiesen (entfaltet nur die Definition):** Ein unbefristeter Bescheid ist auch bei dauerhafter Erwerbsunfähigkeit nicht zulässig. -/
 theorem nie_unbefristet (w : Wertung) : befristungZulaessig none w = .nein := rfl
 
 /-- **Satz:** Bis zu zwölf Monaten hängt die Befristung nicht von der Erwerbsfähigkeit ab. -/
@@ -230,12 +254,13 @@ theorem weitergewaehrung_rueckwirkung_2026 (e a b d : Datum) (hb : Datum.lt b e 
 /-! ## Beispiele -/
 
 /-- Spital vom 20. März bis 10. Juni 2026: ruht im April und Mai, nicht im März und Juni. -/
-example : ruhtStationaer ⟨2026, 3, 20⟩ (some ⟨2026, 6, 10⟩) ⟨2026, 3, 25⟩ true = false ∧
-    ruhtStationaer ⟨2026, 3, 20⟩ (some ⟨2026, 6, 10⟩) ⟨2026, 4, 1⟩ true = true ∧
-    ruhtStationaer ⟨2026, 3, 20⟩ (some ⟨2026, 6, 10⟩) ⟨2026, 5, 31⟩ true = true ∧
-    ruhtStationaer ⟨2026, 3, 20⟩ (some ⟨2026, 6, 10⟩) ⟨2026, 6, 1⟩ true = false ∧
-    ruhtStationaer ⟨2025, 12, 1⟩ none ⟨2026, 1, 1⟩ true = true ∧
-    ruhtStationaer ⟨2026, 3, 20⟩ none ⟨2026, 4, 1⟩ false = false := by decide
+example : ruhtStationaer ⟨2026, 3, 20⟩ (some ⟨2026, 6, 10⟩) ⟨2026, 3, 25⟩ true false = .nein ∧
+    ruhtStationaer ⟨2026, 3, 20⟩ (some ⟨2026, 6, 10⟩) ⟨2026, 4, 1⟩ true false = .ja ∧
+    ruhtStationaer ⟨2026, 3, 20⟩ (some ⟨2026, 6, 10⟩) ⟨2026, 5, 31⟩ true false = .ja ∧
+    ruhtStationaer ⟨2026, 3, 20⟩ (some ⟨2026, 6, 10⟩) ⟨2026, 6, 1⟩ true false = .nein ∧
+    ruhtStationaer ⟨2025, 12, 1⟩ none ⟨2026, 1, 1⟩ true false = .ja ∧
+    ruhtStationaer ⟨2026, 3, 20⟩ none ⟨2026, 4, 1⟩ false false = .offen ∧
+    ruhtStationaer ⟨2025, 12, 1⟩ none ⟨2026, 1, 1⟩ true true = .offen := by decide
 
 example : ruhtAuswaerts 14 .ja = .nein ∧ ruhtAuswaerts 15 .ja = .offen ∧ ruhtAuswaerts 15 .nein = .ja ∧ ruhtAuswaerts 3 .nein = .ja ∧
     ruhtAuswaerts 3 = .offen ∧ ruhtHaft true false false = true ∧ ruhtHaft true true false = false ∧
@@ -269,9 +294,10 @@ example : hoechstfristUeberschritten ⟨2026, 2, 10⟩ ⟨2026, 5, 10⟩ = .nein
     hoechstfristUeberschritten ⟨2026, 2, 10⟩ ⟨2026, 5, 12⟩ = .ja := by decide +kernel
 
 example : mitwirkungsfristMindestensEingehalten 6 = false ∧ mitwirkungsfristMindestensEingehalten 7 = true ∧
-    zurueckweisungZulaessig false true .nein = .ja ∧ zurueckweisungZulaessig false false .nein = .nein ∧
-    zurueckweisungZulaessig true true .nein = .nein ∧ zurueckweisungZulaessig false true .ja = .nein ∧
-    zurueckweisungZulaessig false true = .offen := by decide
+    zurueckweisungZulaessig false true 7 .nein .ja = .ja ∧ zurueckweisungZulaessig false true 3 .nein .ja = .nein ∧
+    zurueckweisungZulaessig false false 7 .nein .ja = .nein ∧ zurueckweisungZulaessig true true 7 .nein .ja = .nein ∧
+    zurueckweisungZulaessig false true 7 .ja .ja = .nein ∧ zurueckweisungZulaessig false true 7 .nein .nein = .nein ∧
+    zurueckweisungZulaessig false true 14 = .offen := by decide
 
 /-- Nicht abgeholt seit 15. Januar 2026. -/
 example : giltAlsEingestellt ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ true false = .nein ∧

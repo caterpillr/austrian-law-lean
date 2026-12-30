@@ -31,12 +31,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Die Anzeigefrist (§ 28) und die Antragsfrist Dritter (§ 35) werden, wenn sie den Zeitraum vom 22. März bis
-30. April 2020 berühren, nie mit `nein` beantwortet
-(COVID-19-Fristenhemmung, nicht gerechnet). Seit 1. Januar 2020 (§ 45 Abs 1); Kostenersatz und Rückerstattung für frühere Leistungen richten sich nach § 44
-Abs 5 ebenfalls nach diesem Gesetz (§ 33 wird deshalb ohne Stichtag gerechnet). Die Änderung des § 28 Abs 2 und
-der § 13 Abs 5 gelten seit 1. Februar 2026 (LGBl. Nr. 98/2025). Artikel III dieser Novelle enthält dafür keine
-Übergangsregel.
+Das Gesetz gilt seit 1. Januar 2020 (§ 45 Abs 1); Kostenersatz und Rückerstattung für frühere Leistungen richten
+sich nach § 44 Abs 5 ebenfalls nach diesem Gesetz (§ 33 wird deshalb ohne Stichtag gerechnet). Die Änderungen
+des § 28 Abs 2 und des § 13 Abs 5 gelten seit 1. Februar 2026 (LGBl. Nr. 98/2025); Artikel III dieser Novelle
+enthält dafür keine Übergangsregel.
+
+Berühren die Anzeigefrist (§ 28) oder die Antragsfrist Dritter (§ 35) den Zeitraum vom 22. März bis
+30. April 2020 (COVID-19-Fristenhemmung, nicht gerechnet), so ist die Antwort nie `nein`.
 
 ## Rechtsprechung
 
@@ -53,9 +54,9 @@ Abgefragt am 30. 12. 2026 (`ris.py judikatur "SHG AusführungsG OÖ 2020 §13|28
   Tatsachen als den eigenen Einkommens-, Vermögens- und Wohnverhältnissen zählen erst seit dann.
 * **Altfälle mit unbewusstem Verschweigen sind offen (`altfall_unbewusst_offen`):** Wird über eine vor Februar 2026
   zugekommene Leistung danach entschieden, regelt das Gesetz den Übergang nicht.
-* **Kein Unterhaltsersatz von Kindern und Enkeln (`kinder_kein_unterhaltsersatz`):** Als unterhaltspflichtige
+* **Kein Unterhaltsersatz von Kindern und Enkeln:** Als unterhaltspflichtige
   Angehörige dürfen Kinder, Enkel und Großeltern nicht zum Ersatz herangezogen werden; als Erben haften sie bis
-  zum Wert des Nachlasses (§ 30 Abs 3).
+  zum Wert des Nachlasses (§ 30 Abs 3); für andere Ansprüche gegen sie gilt § 32 Abs 1.
 
 **Annahmen:** (1) Die Grenze des § 30 Abs 2 Z 2 ist das Sechsfache des Basiswerts, der in Cent eingegeben wird.
 (2) Der Eintritt der Verjährung an einem freien 31. Dezember: beide Enden (`offen` dazwischen). (3) Die
@@ -63,6 +64,8 @@ Verjährungsfrist läuft für die Hilfe jedes Kalenderjahres gesondert ab dessen
 
 ## Nicht modelliert
 
+* § 44 Abs 5: Für Leistungen vor 2020 gilt dieses Gesetz; `rueckerstattung` gibt dafür trotzdem `offen`, weil
+  Anzeigepflicht und Tatbestände damals aus dem früheren Recht stammten.
 * § 28 Abs 3, 5, 6 und 8; § 29; § 30 Abs 1 (Sicherstellung) außer als Eingabe und Abs 3; § 31 Abs 1 (sittliche
   Rechtfertigung, Gefährdung des Erfolgs); § 32; § 33 Abs 1 Satz 2 (Wirkung der Unterbrechung); § 34; § 35 Abs 1
   und 2 Z 2 außer der Frist und der Höhe; § 39 Abs 1 (Tatbestand) und die Verjährung nach dem VStG.
@@ -70,7 +73,7 @@ Verjährungsfrist läuft für die Hilfe jedes Kalenderjahres gesondert ab dessen
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 13, 28 bis 35, 39 Oö. SOHAG (Anzeige, Rückerstattung, Kostenersatz, Strafe) | `bewusst_egal_ab_2026`, `kinder_kein_unterhaltsersatz`
+-- Modultabelle: §§ 13, 28, 30, 31, 33, 35, 39 Oö. SOHAG (Anzeige, Rückerstattung, Kostenersatz, Strafe) | `bewusst_egal_ab_2026`, `sechsfaches_grenze`
 
 namespace AustrianLawLean.SOHAG.Rueckerstattung
 
@@ -129,8 +132,7 @@ def pflichtAlt (u : Unrecht) : Wertung :=
 def pflichtNeu (u : Unrecht) : Wertung :=
   und (ofBool u.zuUnrecht) (oder u.anzeigeVerletzt u.verschwiegenOderFalsch)
 
-/-- Ob nach § 28 Abs 2 zurückzuerstatten ist (§ 44 Abs 5 betrifft nur Leistungen nach dem früheren
-    Mindestsicherungsgesetz und ist hier nicht gerechnet): nach dem Tag, an dem die Leistung zugekommen ist, und dem Tag des
+/-- Ob nach § 28 Abs 2 zurückzuerstatten ist (§ 44 Abs 5 wendet dieses Gesetz auch auf frühere Leistungen an; hier nicht gerechnet, deshalb `offen`): nach dem Tag, an dem die Leistung zugekommen ist, und dem Tag des
     Bescheids. Zugekommen vor der Novelle und entschieden danach: nur wenn beide Fassungen gleich ausgehen, sonst
     `offen`. Vor 2020 `offen`.
     @nicht-modelliert p28/abs3: Vergleich.
@@ -163,7 +165,8 @@ def kuerzungHoechstgrenzeEingehalten (laufendCent kuerzungCent : Nat) : Bool :=
 
 /-! ## Kostenersatz (§§ 30, 31, 33, 35) -/
 
-/-- § 30 Abs 2: ob der Ersatz gegenüber der leistungsbeziehenden Person ausgeschlossen ist: Leistungen für die
+/-- § 30 Abs 2: ob der Ersatz gegenüber der leistungsbeziehenden Person nach diesem Absatz ausgeschlossen ist (`false`
+    heißt nur, dass § 30 Abs 2 nicht greift: § 34 Abs 1 (wirtschaftliche Existenz) und Abs 5 (Nachsicht) bleiben): Leistungen für die
     Zeit vor der Volljährigkeit (Z 1), oder die Summe im Kalenderjahr übersteigt das Sechsfache des
     Richtsatzes nicht (Z 2). @key p30/abs2/z1 @key p30/abs2/z2
     @nicht-modelliert p30/abs1: Ersatz bei erworbenem Vermögen, Voraussetzung im Aufrufer.
@@ -180,7 +183,9 @@ inductive Angehoeriger where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 31 Abs 2: ob die angehörige Person nicht zum Ersatz herangezogen werden darf. `bezugNachVolljaehrigkeit`:
+/-- § 31 Abs 2: ob die angehörige Person nicht **nach § 31 Abs 1** (Unterhaltspflicht) zum Ersatz herangezogen
+    werden darf. Ersatzpflichten aus anderem Grund bleiben, besonders aus Ansprüchen der leistungsbeziehenden
+    Person gegen sie (§ 32 Abs 1, etwa aus einem Übergabsvertrag) und als Erbin oder Erbe (§ 30 Abs 3). `bezugNachVolljaehrigkeit`:
     die Person hat nach Erreichen der Volljährigkeit Leistungen bezogen. Ein `false` sagt nicht, dass Ersatz zu
     leisten ist (Abs 1). @key p31/abs2
     @nicht-modelliert p31/abs1: Ersatz im Rahmen der Unterhaltspflicht mit sittlicher Rechtfertigung, Wertung. -/
@@ -230,7 +235,7 @@ theorem altfall_unbewusst_offen (z b : Datum) (h1 : Datum.lt z geltungsbeginn = 
     rueckerstattung ⟨true, .nein, .ja, .nein, .ja⟩ z b = .offen := by
   simp [rueckerstattung, pflichtAlt, pflichtNeu, h1, hz, hb, ofBool, und, oder]
 
-/-- **Satz:** Als Unterhaltspflichtige dürfen Kinder, Enkel und Großeltern nicht zum Ersatz herangezogen werden. -/
+/-- **Ausgewiesen (entfaltet nur die Definition):** Als Unterhaltspflichtige dürfen Kinder, Enkel und Großeltern nicht zum Ersatz herangezogen werden. -/
 theorem kinder_kein_unterhaltsersatz (b : Bool) : angehoerigenErsatzVerboten .kind b = true ∧
     angehoerigenErsatzVerboten .enkelkind b = true ∧ angehoerigenErsatzVerboten .grosselternteil b = true :=
   ⟨rfl, rfl, rfl⟩

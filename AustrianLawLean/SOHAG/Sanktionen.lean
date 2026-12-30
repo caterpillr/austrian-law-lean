@@ -51,7 +51,8 @@ Rechtsprechung zur Höhe oder Dauer der Kürzung gefunden.
 
 * **Neue Stufen (`neu_strenger_je_stufe`):** Seit Februar 2026 kürzt die erste Stufe um 30 % für einen Monat (vorher
   10 %), die zweite um 50 % für drei Monate (vorher 20 %); eine dritte Stufe gibt es nicht mehr. Nach der
-  dreimonatigen Kürzung um 50 % folgt bei einer weiteren Verletzung (Annahme 2) die Einstellung, im Fall der
+  dreimonatigen Kürzung um 50 % folgt bei einer weiteren Verletzung (Annahme 2) die Einstellung, nach dreimonatiger
+  Halbierung nach § 7 Abs 4a ohne weiteres, im Fall der
   Ausbildungspflicht (Abs 3a) statt dessen eine Kürzung um 50 %.
 * **Wer schon gekürzt war, bleibt in der alten Tabelle (`alte_kuerzung_behaelt_alte_saetze`):** Für die Dauer der
   zuerkannten Leistung gelten nach Artikel III Abs 2 die alten Sätze.
@@ -62,8 +63,10 @@ Rechtsprechung zur Höhe oder Dauer der Kürzung gefunden.
 * **Mehrere Verletzungen werden addiert (`summe_drei_erste`):** Drei gleichzeitige, verschiedene Verletzungen der ersten
   Stufe ergeben seit Februar 2026 eine Kürzung um 90 %.
 
+**Reichweite:** Die Summe und die Staffel gelten für die zuerkannte Leistung.
+
 **Annahmen:** (1) Die Stufe ist die wievielte Kürzung, eine Eingabe; wann eine Verletzung eine neue Stufe
-auslöst, sagt das Gesetz nicht. (2) Die Einstellung nach Abs 3 setzt im Modell eine weitere Pflichtverletzung
+auslöst, sagt das Gesetz nicht. (2) Die Einstellung nach Abs 3 Z 1 setzt im Modell eine weitere Pflichtverletzung
 nach der dreimonatigen Kürzung voraus (Eingabe `weitereVerletzung`, Voreinstellung offen): Der Wortlaut nennt
 sie nicht, die frühere Fassung verlangte sie („weiterhin“). (3) Eine Summe über 100 % ist `none`.
 (4) Prozentbeträge in Cent sind nur dort ein Betrag, wo sie aufgehen; eine Rundung sagt das Gesetz nicht.
@@ -145,7 +148,7 @@ def summe (anteile : List Nat) : Option Nat :=
   let s := anteile.foldl (· + ·) 0
   if s ≤ 100 then some s else none
 
-/-- § 19 Abs 5: Kürzung um 25 % bei Verletzung der Pflichten nach § 16c Abs 1 Integrationsgesetz. -/
+/-- § 19 Abs 5: Kürzung um 25 % bei schuldhafter Verletzung der Pflichten nach § 16c Abs 1 Integrationsgesetz. -/
 def integrationProzent : Nat := 25
 
 /-- § 19 Abs 5 Satz 2: Dauer in Monaten: die Dauer der Pflichtverletzung, mindestens drei.
@@ -168,14 +171,19 @@ inductive Folge where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 19 Abs 3 und 3a (Fassung ab 1. Februar 2026): `dreiMonateHalbiert` heißt, die Leistung wurde bereits für
-    drei Monate um 50 % gekürzt (Abs 3 Z 1) oder nach § 7 Abs 4a nur zur Hälfte gewährt (Z 2);
-    `ausbildungspflichtFall` ist der Fall des Abs 2 Z 3. Vor der Novelle `offen`.
+/-- § 19 Abs 3 und 3a (Fassung ab 1. Februar 2026): `dreiMonateGekuerzt` heißt, die Leistung wurde nach Abs 1
+    bereits für drei Monate um 50 % gekürzt (Abs 3 Z 1); `dreiMonateNachAbs4a`, der Anspruch wurde nach § 7
+    Abs 4a bereits für drei Monate nur zu 50 % gewährt (Z 2). Nach Z 2 ist nach dem Wortlaut ohne weiteres
+    einzustellen. Für Z 1 setzt das Modell eine weitere Pflichtverletzung voraus (**Lesart**, Annahme 2: die
+    frühere Fassung sagte „weiterhin“, die geltende nicht). `ausbildungspflichtFall` ist der Fall des Abs 2 Z 3.
+    Vor der Novelle `offen`.
     @key p19/abs3 @key p19/abs3a -/
-def folge (tag : Datum) (dreiMonateHalbiert ausbildungspflichtFall : Bool)
+def folge (tag : Datum) (dreiMonateGekuerzt dreiMonateNachAbs4a ausbildungspflichtFall : Bool)
     (weitereVerletzung : Wertung := .offen) : Folge :=
   if Datum.lt tag novelle2026 then .offen
-  else if !dreiMonateHalbiert then .keine
+  else if dreiMonateNachAbs4a && !ausbildungspflichtFall then .einstellung
+  else if dreiMonateNachAbs4a && !dreiMonateGekuerzt then .offen
+  else if !dreiMonateGekuerzt then .keine
   else match weitereVerletzung with
     | .ja => if ausbildungspflichtFall then .kuerzungUmHalbe else .einstellung
     | .nein => .offen
@@ -222,8 +230,8 @@ theorem neu_strenger_je_stufe (s : Nat) (a n : Kuerzung) (ha : tabelleAlt s = so
   | 2, ha, hn => cases ha; cases hn; decide
   | 3, _, hn => cases hn
 
-/-- **Satz (Art III Abs 2):** Wer schon vor der Novelle gekürzt war, wird nach den alten Sätzen gekürzt, gleich wann
-    die neue Verletzung liegt und der Bescheid ergeht. -/
+/-- **Satz (Art III Abs 2):** Wer schon vor der Novelle gekürzt war, wird nach den alten Sätzen gekürzt, gleich wann innerhalb der schon zuerkannten Leistung
+    die neue Verletzung liegt und der Bescheid ergeht (innerhalb der zuerkannten Leistung, `altGekuerzt`). -/
 theorem alte_kuerzung_behaelt_alte_saetze (s : Nat) (verletzung bescheid : Datum)
     (h : Datum.lt verletzung geltungsbeginn = false) : kuerzung s verletzung bescheid true = tabelleAlt s := by
   simp [kuerzung, recht, h]
@@ -258,9 +266,10 @@ example : kuerzung 1 ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ false = some ⟨30, 1⟩ 
   decide +kernel
 
 /-- Beispiele zu Einstellung und Wiedergewährung: Einstellung am 1. März 2026, Sperre bis zum 1. September 2026. -/
-example : folge ⟨2026, 7, 1⟩ true false .ja = .einstellung ∧ folge ⟨2026, 7, 1⟩ true true .ja = .kuerzungUmHalbe ∧
-    folge ⟨2026, 7, 1⟩ true true .nein = .offen ∧ folge ⟨2026, 7, 1⟩ false false .ja = .keine ∧
-    folge ⟨2026, 7, 1⟩ true false = .offen ∧ folge ⟨2026, 1, 31⟩ true false .ja = .offen ∧
+example : folge ⟨2026, 7, 1⟩ true false false .ja = .einstellung ∧ folge ⟨2026, 7, 1⟩ true false true .ja = .kuerzungUmHalbe ∧
+    folge ⟨2026, 7, 1⟩ true false true .nein = .offen ∧ folge ⟨2026, 7, 1⟩ false false false .ja = .keine ∧
+    folge ⟨2026, 7, 1⟩ true false false = .offen ∧ folge ⟨2026, 1, 31⟩ true false false .ja = .offen ∧
+    folge ⟨2026, 7, 1⟩ false true false = .einstellung ∧ folge ⟨2026, 7, 1⟩ false true true .ja = .offen ∧
     wiedergewaehrungNichtGesperrt ⟨2026, 3, 1⟩ ⟨2026, 8, 31⟩ .nein .nein = .nein ∧
     wiedergewaehrungNichtGesperrt ⟨2026, 3, 1⟩ ⟨2026, 9, 1⟩ .nein .nein = .offen ∧
     wiedergewaehrungNichtGesperrt ⟨2026, 3, 1⟩ ⟨2026, 9, 2⟩ .nein .nein = .ja ∧

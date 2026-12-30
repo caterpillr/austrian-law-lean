@@ -21,7 +21,7 @@ open AustrianLawLean.Grundlagen
     **Antwort:** Nein, solange das Kind das dritte Lebensjahr noch nicht vollendet hat, Sie es überwiegend selbst
     betreuen und deshalb keine Arbeit aufnehmen können (§ 12 Abs 3 Z 3 Oö. SOHAG). -/
 theorem frage_kind_unter_drei :
-    Arbeitskraft.kinderbetreuung ⟨2024, 5, 1⟩ ⟨2026, 12, 30⟩ true true .ja = .ja := by decide +kernel
+    Arbeitskraft.kinderbetreuung ⟨2024, 5, 1⟩ ⟨2026, 12, 30⟩ true true true .ja = .ja := by decide +kernel
 
 /-- **Frage:** Ihnen wird in Oberösterreich im März 2026 erstmals die Sozialhilfe gekürzt, weil Sie im März Einkünfte
     verschwiegen haben. Wie stark und wie lange?
@@ -37,11 +37,12 @@ theorem frage_alte_kuerzung :
     Sanktionen.kuerzung 2 ⟨2026, 3, 1⟩ ⟨2026, 3, 20⟩ true = some ⟨20, 3⟩ := by decide +kernel
 
 /-- **Frage:** Sie liegen in Oberösterreich vom 20. März bis 10. Juni 2026 auf Kosten der Krankenkasse im Spital. Ruht
-    Ihre Sozialhilfe im März?
-    **Antwort:** Nein, im Eintrittsmonat und im Austrittsmonat ruht sie nicht, wohl aber im April und Mai
+    Ihre Sozialhilfe im März und im April?
+    **Antwort:** Im März nein, im April ja: Im Eintrittsmonat und im Austrittsmonat ruht sie nicht, dazwischen schon
     (§ 17 Z 1 Oö. SOHAG). -/
 theorem frage_spital :
-    Verfahren.ruhtStationaer ⟨2026, 3, 20⟩ (some ⟨2026, 6, 10⟩) ⟨2026, 3, 25⟩ true = false := by decide
+    Verfahren.ruhtStationaer ⟨2026, 3, 20⟩ (some ⟨2026, 6, 10⟩) ⟨2026, 3, 25⟩ true false = .nein ∧
+    Verfahren.ruhtStationaer ⟨2026, 3, 20⟩ (some ⟨2026, 6, 10⟩) ⟨2026, 4, 25⟩ true false = .ja := by decide
 
 /-- **Frage:** Sie haben in Oberösterreich am 10. Februar 2026 Sozialhilfe beantragt. Ist die Behörde säumig, wenn
     am 1. Juni 2026 noch kein Bescheid da ist?
@@ -51,16 +52,17 @@ theorem frage_saeumig :
 
 /-- **Frage:** Sie haben in Oberösterreich im März 2026 versehentlich falsche Angaben zu Ihrem Einkommen gemacht und
     deshalb zu viel Sozialhilfe bekommen. Müssen Sie zurückzahlen, obwohl es keine Absicht war?
-    **Antwort:** Ja. Seit Februar 2026 genügt die fehlerhafte Angabe, sie muss nicht bewusst sein (§ 28 Abs 2
+    **Antwort:** Ja. Seit Februar 2026 genügt die fehlerhafte oder unvollständige Angabe wesentlicher Tatsachen, sie muss nicht bewusst sein (§ 28 Abs 2
     Oö. SOHAG). -/
 theorem frage_versehen :
     Rueckerstattung.rueckerstattung Rueckerstattung.musterUnbewusst ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ = .ja := by
   decide +kernel
 
 /-- **Frage:** Ihre Mutter hat in Oberösterreich Sozialhilfe bezogen. Kann das Land die Kosten von Ihnen als ihrem Kind
-    zurückverlangen?
-    **Antwort:** Nein, wegen Ihrer Unterhaltspflicht dürfen Sie als Kind nicht zum Ersatz herangezogen werden (§ 31 Abs 2
-    Oö. SOHAG). Für das, was Sie von ihr erben, gilt etwas anderes (§ 30 Abs 3). -/
+    allein wegen Ihrer Unterhaltspflicht zurückverlangen?
+    **Antwort:** Nein, wegen der Unterhaltspflicht dürfen Kinder nicht zum Ersatz herangezogen werden (§ 31 Abs 2
+    Oö. SOHAG). Anderes gilt für Ansprüche, die Ihre Mutter gegen Sie hat (§ 32 Abs 1, etwa aus einem
+    Übergabsvertrag), und für das, was Sie von ihr erben (§ 30 Abs 3). -/
 theorem frage_kind_ersatz :
     Rueckerstattung.angehoerigenErsatzVerboten .kind true = true := rfl
 

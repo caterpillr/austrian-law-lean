@@ -41,7 +41,7 @@ Abgefragt am 30. 12. 2026 (`ris.py judikatur "SHG AusführungsG OÖ 2020 §12" -
 
 ## Befunde
 
-* **Die Aufzählung ist nicht abschließend (`ohne_tatbestand_nie_nein_sicher`):** Trifft keine Ziffer zu,
+* **Die Aufzählung ist nicht abschließend:** Trifft keine Ziffer zu,
   antwortet das Modell `offen`, nie `nein`: Die Ausnahmen gelten „insbesondere“, und Abs 2 verlangt eine
   Zumutbarkeitsprüfung.
 
@@ -49,7 +49,8 @@ Abgefragt am 30. 12. 2026 (`ris.py judikatur "SHG AusführungsG OÖ 2020 §12" -
 am dritten Geburtstag selbst `offen` (Lesart nach § 902 ABGB oder § 32 AVG nicht entschieden); Geburtstag am
 29. Februar: der 28. Februar des dritten Jahres ist der Tag des dritten Geburtstags im Modell und daher
 `offen`. (2) Das Regelpensionsalter nach dem ASVG ist eine Eingabe. (3) Die Geldleistung des Bundes
-(Schlussteil der Z 7) gilt für beide Buchstaben der Z 7.
+(Schlussteil der Z 7, „dieser Maßnahme“) ist für lit b Voraussetzung; ob auch für lit a, ist offen (**Lesart**:
+ohne Geldleistung ist lit a `offen`).
 
 ## Nicht modelliert
 
@@ -58,7 +59,7 @@ am dritten Geburtstag selbst `offen` (Lesart nach § 902 ABGB oder § 32 AVG nic
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 12 Abs 3 bis 5 Oö. SOHAG (Ausnahmen vom Einsatz der Arbeitskraft) | `ohne_tatbestand_nie_nein_sicher`, `kind_unter_drei_ausgenommen`
+-- Modultabelle: § 12 Abs 3 bis 5 Oö. SOHAG (Ausnahmen vom Einsatz der Arbeitskraft) | `kind_unter_drei_ausgenommen`, `regelpension_ausgenommen`
 
 namespace AustrianLawLean.SOHAG.Arbeitskraft
 
@@ -76,9 +77,9 @@ def kindUnterDrei (geburt tag : Datum) : Wertung :=
 
 /-- § 12 Abs 3 Z 3: Elternteil, der das Kind im gemeinsamen Haushalt überwiegend selbst pflegt oder erzieht, und
     wegen mangelnder Betreuungsmöglichkeit keine Beschäftigung aufnehmen kann. -/
-def kinderbetreuung (geburtKind tag : Datum) (imHaushaltUndUnterhaltsberechtigt ueberwiegendSelbst : Bool)
+def kinderbetreuung (geburtKind tag : Datum) (istElternteil imHaushaltUndUnterhaltsberechtigt ueberwiegendSelbst : Bool)
     (keineBetreuungsmoeglichkeit : Wertung := .offen) : Wertung :=
-  und (ofBool (imHaushaltUndUnterhaltsberechtigt && ueberwiegendSelbst))
+  und (ofBool (istElternteil && imHaushaltUndUnterhaltsberechtigt && ueberwiegendSelbst))
     (und (kindUnterDrei geburtKind tag) keineBetreuungsmoeglichkeit)
 
 /-- § 12 Abs 3 Z 4 lit a: überwiegende Betreuung von nahen Angehörigen, Lebensgefährtin, Lebensgefährten,
@@ -123,8 +124,9 @@ def qualifizierungLitB (q : Qualifizierung) : Wertung :=
 
 /-- § 12 Abs 3 Z 7 mit Abs 5. @key p12/abs3/z7 @key p12/abs5 -/
 def qualifizierung (q : Qualifizierung) : Wertung :=
-  und (ofBool (!q.faelltUnterZ5 && q.einvernehmen && q.bundesleistung && !q.selbstGeloest))
-    (oder (qualifizierungLitA q) (qualifizierungLitB q))
+  und (ofBool (!q.faelltUnterZ5 && q.einvernehmen && !q.selbstGeloest))
+    (oder (und (qualifizierungLitA q) (if q.bundesleistung then .ja else .offen))
+      (und (qualifizierungLitB q) (ofBool q.bundesleistung)))
 
 /-- Die festgestellten Umstände zu den Ziffern des § 12 Abs 3. Z 3, Z 4 lit a und Z 7 werden mit `kinderbetreuung`,
     `pflege` und `qualifizierung` vorher ausgewertet; ohne Kind, Pflegefall oder Maßnahme ist ihr Wert `nein`. -/
@@ -155,7 +157,7 @@ def ausnahme (u : Umstaende) (tag : Datum) : Wertung :=
   if Datum.lt tag geltungsbeginn then .offen
   else if tatbestand u = .ja then .ja else .offen
 
-/-- **Satz:** Die Antwort ist nie ein sicheres Nein. -/
+/-- **Ausgewiesen (entfaltet nur die Definition):** Die Antwort ist nie ein sicheres Nein. -/
 theorem ohne_tatbestand_nie_nein_sicher (u : Umstaende) (tag : Datum) : ausnahme u tag ≠ .nein := by
   unfold ausnahme
   repeat' split
@@ -174,7 +176,7 @@ theorem regelpension_ausgenommen (u : Umstaende) (tag : Datum) (ht : Datum.lt ta
 /-- **Satz:** Bis zum Tag vor dem dritten Geburtstag gilt die Ausnahme für den betreuenden Elternteil, wenn die
     übrigen Voraussetzungen feststehen. -/
 theorem kind_unter_drei_ausgenommen (geburt tag : Datum) (h : Datum.lt tag (Datum.plusJahre geburt 3) = true) :
-    kinderbetreuung geburt tag true true .ja = .ja := by
+    kinderbetreuung geburt tag true true true .ja = .ja := by
   simp [kinderbetreuung, kindUnterDrei, h, ofBool, und]
 
 /-- **Satz:** Pflegegeld der Stufe 2 reicht nicht, was immer sonst gilt. -/
@@ -194,7 +196,8 @@ example : kindUnterDrei ⟨2023, 3, 15⟩ ⟨2026, 3, 14⟩ = .ja ∧ kindUnterD
 
 /-- Beispiel: Kind am 29. Februar 2024 geboren; am 27. Februar 2027 unter drei, am 28. Februar 2027 offen. -/
 example : kindUnterDrei ⟨2024, 2, 29⟩ ⟨2027, 2, 27⟩ = .ja ∧ kindUnterDrei ⟨2024, 2, 29⟩ ⟨2027, 2, 28⟩ = .offen ∧
-    kinderbetreuung ⟨2024, 2, 29⟩ ⟨2027, 2, 27⟩ true true .ja = .ja := by decide +kernel
+    kinderbetreuung ⟨2024, 2, 29⟩ ⟨2027, 2, 27⟩ true true true .ja = .ja ∧
+    kinderbetreuung ⟨2024, 2, 29⟩ ⟨2027, 2, 27⟩ false true true .ja = .nein := by decide +kernel
 
 /-- Muster: keine Ziffer trifft zu. -/
 def musterKeine : Umstaende :=
@@ -220,6 +223,7 @@ example : qualifizierung musterLehre = .ja ∧
     qualifizierung { musterLehre with weiterfuehrendeAusbildung := true, verwertbar := .ja } = .nein ∧
     qualifizierung { musterLehre with weiterfuehrendeAusbildung := true } = .offen ∧
     qualifizierung { musterLehre with selbstGeloest := true } = .nein ∧
+    qualifizierung { musterLehre with bundesleistung := false } = .offen ∧
     qualifizierungLitB { musterLehre with massnahmeMonate := 2, erleichtertEingliederung := .ja } = .nein ∧
     qualifizierungLitB { musterLehre with massnahmeMonate := 3, erleichtertEingliederung := .ja } = .ja := by decide
 
