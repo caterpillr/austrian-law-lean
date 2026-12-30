@@ -3125,6 +3125,7 @@ import AustrianLawLean.Fragen.Tierrecht
 import AustrianLawLean.Fragen.Tiertransport
 import AustrianLawLean.Fragen.Tierversuche
 import AustrianLawLean.Fragen.Tierzucht
+import AustrianLawLean.Fragen.TierzuchtHaltung
 import AustrianLawLean.Fragen.Tilgung
 import AustrianLawLean.Fragen.TimesharingDokument
 import AustrianLawLean.Fragen.TirBSFG
@@ -4568,7 +4569,10 @@ import AustrianLawLean.KtnWBFG.Rueckzahlung
 import AustrianLawLean.KtnWBFG.Sanierung
 import AustrianLawLean.KtnWBFG.Vergabe
 import AustrianLawLean.KtnWBHG.Beihilfe
+import AustrianLawLean.KTZG.Besamung
+import AustrianLawLean.KTZG.Gemeinden
 import AustrianLawLean.KTZG.Strafen
+import AustrianLawLean.KTZG.Zucht
 import AustrianLawLean.KWKG.Effizienz
 import AustrianLawLean.KWKG.Foerderung
 import AustrianLawLean.LAG.Abfertigung
@@ -4993,7 +4997,10 @@ import AustrianLawLean.NOeStrG.Enteignung
 import AustrianLawLean.NOeStrG.Kosten
 import AustrianLawLean.NOeStrG.Sondernutzung
 import AustrianLawLean.NOeStrG.Wiederherstellung
+import AustrianLawLean.NOeTZG.Besamung
+import AustrianLawLean.NOeTZG.Gemeinden
 import AustrianLawLean.NOeTZG.Strafen
+import AustrianLawLean.NOeTZG.Zucht
 import AustrianLawLean.NOeVAG.Anzeige
 import AustrianLawLean.NOeVAG.Betrieb
 import AustrianLawLean.NOeVAG.Geltung
@@ -5191,7 +5198,9 @@ import AustrianLawLean.OoeTanzG.Befugnis
 import AustrianLawLean.OoeTanzG.Betrieb
 import AustrianLawLean.OoeTanzG.Bewilligung
 import AustrianLawLean.OoeTourismusG.Campieren
+import AustrianLawLean.OoeTZG.Besamung
 import AustrianLawLean.OoeTZG.Strafen
+import AustrianLawLean.OoeTZG.Zucht
 import AustrianLawLean.OoeVaeKG.Karenz
 import AustrianLawLean.OoeWBFG.Beihilfe
 import AustrianLawLean.OoeWBFG.FoerderbarePerson
@@ -6403,6 +6412,7 @@ import AustrianLawLean.THRG.Hoefe
 import AustrianLawLean.TiermehlG.Geltung
 import AustrianLawLean.TiermehlG.Strafen
 import AustrianLawLean.TiermehlG.Verfuetterung
+import AustrianLawLean.Tierzucht.Halter
 import AustrianLawLean.Tierzucht.Strafrahmen
 import AustrianLawLean.Tierzucht.Vergleich
 import AustrianLawLean.TilgG.Anschluss
@@ -7194,7 +7204,9 @@ import AustrianLawLean.VKrG.Vertragsform
 import AustrianLawLean.VlbgPflSchG.Bewilligung
 import AustrianLawLean.VlbgPflSchG.Strafen
 import AustrianLawLean.VlbgPKSG.Entschaedigung
+import AustrianLawLean.VlbgTZG.Besamung
 import AustrianLawLean.VlbgTZG.Strafen
+import AustrianLawLean.VlbgTZG.Zucht
 import AustrianLawLean.VoBG.Einleitung
 import AustrianLawLean.VoBG.Eintragung
 import AustrianLawLean.VOEG.Anspruch
