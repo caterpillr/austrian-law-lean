@@ -835,12 +835,15 @@ theorem test_hgg_2027_monatsbezug :
 /-- EStG nach BGBl. I Nr. 129/2026: Buchwertabgänge bei der Basispauschalierung (§ 17 Abs 1) ab 2027 abziehbar. -/
 theorem test_estg17_buchwertabgang :
     EStG.Pauschalierung.basisGewinnImJahr 2027 .sonstige 10000000 0 2000000 = some 6500000 ∧
-    EStG.Pauschalierung.basisGewinnImJahr 2026 .sonstige 10000000 0 2000000 = none := by decide
+    EStG.Pauschalierung.basisGewinnImJahr 2026 .sonstige 10000000 0 2000000 = none ∧
+    EStG.Pauschalierung.basisGewinnImJahr 2026 .sonstige 10000000 0 0 = some 8500000 ∧
+    EStG.Pauschalierung.basisGewinnImJahr 2025 .sonstige 10000000 0 0 = none := by decide
 
 /-- § 37 Abs 5 Z 3: Bis 2026 muss ein 60-Jähriger die Erwerbstätigkeit einstellen, ab 2027 genügt die Veräußerung. -/
 theorem test_estg37_2027 :
-    EStG.Progressionsermaessigung.ausserordentlichGrundImJahr 2026 true false .nein 60 false 0 0 false false = .nein ∧
-    EStG.Progressionsermaessigung.ausserordentlichGrundImJahr 2027 true false .nein 60 false 0 0 false false = .ja := by decide
+    EStG.Progressionsermaessigung.ausserordentlichGrundImJahr 2026 true false .nein 60 false 2026 0 0 0 false false = .nein ∧
+    EStG.Progressionsermaessigung.ausserordentlichGrundImJahr 2027 true false .nein 60 false 2027 0 0 0 false false = .ja ∧
+    EStG.Progressionsermaessigung.ausserordentlichGrundImJahr 2026 true false .nein 61 true 2027 3000000 0 3000000 false false = .ja := by decide
 
 /-- § 63 Abs 3: Ab 2027 genügt auch Pflegemehraufwand für den Freibetragsbescheid. -/
 theorem test_estg63_pflege :

@@ -4,12 +4,13 @@ import AustrianLawLean.EStG.Tarif
 /-!
 # Steuerabsetzbeträge und Familienbonus Plus (§ 33 Abs 2, 3a, 4 bis 8 EStG 1988)
 
-Fassung: RIS, geltende Fassung vom 15. Dezember 2026
+Fassung: RIS, geltende Fassung vom 30. Dezember 2026
 (<https://ris.bka.gv.at/eli/bgbl/1988/400/P33/NOR40282717>) sowie bereits kundgemachte Fassung ab
 1. Jänner 2027 (<https://ris.bka.gv.at/eli/bgbl/1988/400/P33/NOR40282789>) und
 Inflationsanpassungsverordnung 2027, BGBl. II Nr. 260/2026, § 3
 (<https://ris.bka.gv.at/eli/bgbl/ii/2026/260/P3/NOR40280617>).
 EStG 1988 (Gesetzesnummer `10004570`): § 124b (`NOR40282710`, Z 475).
+Zitate ohne Änderungsvermerk wurden am 15. Dezember 2026 gelesen, damals: § 33 `NOR40279893`, § 33 `NOR40279911`, § 124b `NOR40280839`.
 
 § 33 Abs 1a EStG 1988 (Auszug): „Die für die Anwendung der Steuersätze für Einkommensteile bis eine
 Million Euro festgesetzten Grenzbeträge sowie die für die Anwendung des Abs. 4, des Abs. 5 Z 1 bis 3,

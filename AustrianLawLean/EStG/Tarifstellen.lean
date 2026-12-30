@@ -6,7 +6,8 @@ import AustrianLawLean.EStG.Tarif
 /-!
 # Tarif, Absetzbeträge und Inflationsanpassung: Stellen von § 33 und § 33a EStG 1988
 
-Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 33 (`NOR40282717`), § 33a (`NOR40247560`).
+Fassung: RIS, geltende Fassung vom 30. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 33 (`NOR40282717`), § 33a (`NOR40247560`).
+Zitate ohne Änderungsvermerk wurden am 15. Dezember 2026 gelesen, damals: § 33 `NOR40279893`.
 
 § 33 ist der längste Paragraph dieses Teils des Gesetzes: der Tarif (Abs 1), die Inflationsanpassung (Abs 1a), die Reihenfolge der Abzüge (Abs 2), Kinderabsetzbetrag (Abs 3), Familienbonus Plus (Abs 3a), Alleinverdiener-, Alleinerzieher- und Unterhaltsabsetzbetrag (Abs 4), Verkehrsabsetzbetrag und Pendlereuro (Abs 5), Pensionistenabsetzbetrag (Abs 6), Kindermehrbetrag und Erstattung (Abs 7 und 8) und der Durchschnittssteuersatz (Abs 10); § 33a regelt die Inflationsanpassung. Der Tarif und die Absetzbeträge sind in den Modulen `EStG.Tarif` und `EStG.Absetzbetraege` (mit `EStG.AbsetzbetraegeAllaussagen`) modelliert. Dieses Modul ordnet jede Stelle von § 33 und § 33a einer Deklaration zu: Es weist die Zahlen des Gesetzestexts an den bestehenden Definitionen nach (jede Stufengrenze, jeder Betrag, jede Einschleifgrenze, beidseitig) und ergänzt, was dort fehlt: Kinderabsetzbetrag, Partnerbegriff des Familienbonus Plus, Wahl des Alleinverdienerabsetzbetrags zwischen den Partnern, Berechtigung zum Kindermehrbetrag, Durchschnittssteuersatz, Inflationsrate und Anpassung nach § 33a.
 
@@ -408,7 +409,7 @@ theorem abs6_betraege_und_grenzen_2026 :
     Einkommensteuer unter 700 Euro ergibt (dann nur der Familienbeihilfeberechtigte).
     Wortlaut bis 2025; den Vorbehalt des BGBl. I Nr. 129/2026 zu lit a rechnet
     `kindermehrbetragBerechtigtImJahr`.
-    @key p33/abs7/satz1, p33/abs7/strich1, p33/abs7/strich2, p33/abs7/lita, p33/abs7/litb -/
+    @key p33/abs7/satz1, p33/abs7/strich1, p33/abs7/strich2, p33/abs7/litb -/
 def kindermehrbetragBerechtigt (tageMitEinkuenften : Nat) (ganzesJahrNurTransferleistungen : Bool)
     (kinder : Nat) (avabOderAeab partnerSteuerUnter700 familienbeihilfeberechtigt : Bool) : Bool :=
   (30 ≤ tageMitEinkuenften || ganzesJahrNurTransferleistungen) && 0 < kinder &&
@@ -416,7 +417,8 @@ def kindermehrbetragBerechtigt (tageMitEinkuenften : Nat) (ganzesJahrNurTransfer
 
 /-- Wie `kindermehrbetragBerechtigt`, nach Kalenderjahr: Lit a gilt seit BGBl. I Nr. 129/2026 nur, „sofern nicht
     der (Ehe)Partner nach lit. b Anspruch auf den Kindermehrbetrag hat“ (`Absetzbetraege.kindermehrLitA`; für 2026
-    offen). -/
+    offen).
+    @key p33/abs7/lita -/
 def kindermehrbetragBerechtigtImJahr (jahr tageMitEinkuenften : Nat) (ganzesJahrNurTransferleistungen : Bool)
     (kinder : Nat) (avabOderAeab partnerAnspruchLitB partnerSteuerUnter700 familienbeihilfeberechtigt : Bool) :
     Wertung :=

@@ -3,10 +3,11 @@ import AustrianLawLean.EStG.Absetzbetraege
 /-!
 # Werbungskosten, Pauschbetrag und Pendlerpauschale (§ 16 Abs 1 Z 6, Z 7a und Abs 3 EStG 1988)
 
-Fassung: RIS, geltende Fassung vom 15. Dezember 2026. EStG 1988 § 16 (`NOR40282686`; ab 1. Jänner 2027
+Fassung: RIS, geltende Fassung vom 30. Dezember 2026. EStG 1988 § 16 (`NOR40282686`; ab 1. Jänner 2027
 `NOR40282687`, BGBl. I Nr. 62/2026, siehe unten), § 33 (`NOR40282717`). Der Pendlereuro selbst steht in `Absetzbetraege.pendlereuroCent` (§ 33 Abs 5 Z 4,
 dort modelliert, hier nicht doppelt); hier kommt nur die Anwendung der Fahrtage und des Dienstwagens
 auf ihn dazu.
+Zitate ohne Änderungsvermerk wurden am 15. Dezember 2026 gelesen, damals: § 16 `NOR40274823`, § 16 (ab 2027) `NOR40279888`, § 33 `NOR40279893`.
 
 Zitate:
 * **§ 16 Abs 1 Satz 1 EStG:** „Werbungskosten sind die Aufwendungen oder Ausgaben zur Erwerbung,

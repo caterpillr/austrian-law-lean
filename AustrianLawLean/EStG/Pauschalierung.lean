@@ -4,8 +4,9 @@ import AustrianLawLean.UStG.Kleinunternehmer
 /-!
 # Pauschalierung: Basispauschalierung und Kleinunternehmerpauschalierung (§ 17 EStG 1988)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. EStG 1988 § 17 (`NOR40282695`);
+Fassung: RIS, geltende Fassung am 30. Dezember 2026, CC BY 4.0. EStG 1988 § 17 (`NOR40282695`);
 § 10 (`NOR40279887`) steht im Modul `EStG.Gewinnermittlung`.
+Zitate ohne Änderungsvermerk wurden am 4. Dezember 2026 gelesen, damals: § 17 `NOR40279889`.
 
 Zitate:
 * **§ 17 Abs 1 EStG** (gekürzt): „Bei den Einkünften aus einer Tätigkeit im Sinne des § 22 oder des
@@ -89,7 +90,7 @@ Abgefragt: `ris.py judikatur "EStG 1988 §17" --gericht Vwgh` (70 Treffer, 10 ge
   nur als Zahl `sperrfrist` mit einer Prüffunktion modelliert, nicht das Wirtschaftsjahr selbst.
 * Der Betrag der Umsätze „im Sinne des § 125 Abs. 1 der Bundesabgabenordnung“ ist Eingabe.
 
-**Änderung BGBl. I Nr. 129/2026** (§ 17 Abs 1 letzter Satz, `NOR40282695`, in Kraft seit 29. Dezember 2026, ohne eigene Übergangsbestimmung): „Gesondert zu berücksichtigen sind Betriebsausgaben aus Buchwertabgängen, die im Zusammenhang stehen mit Einkünften aus realisierten Wertsteigerungen (bzw. der Entnahme) von Kapitalvermögen im Sinne des § 27 Abs. 3, von Derivaten im Sinne des § 27 Abs. 4 oder Kryptowährungen im Sinne des § 27 Abs. 4a sowie Einkünften aus der Veräußerung (bzw. der Entnahme) von Grundstücken im Sinne des § 30.“ Modelliert in `basisGewinnImJahr`: ab der Veranlagung 2027 abziehbar, 2026 offen.
+**Änderung BGBl. I Nr. 129/2026** (§ 17 Abs 1 letzter Satz, `NOR40282695`, in Kraft seit 29. Dezember 2026, ohne eigene Übergangsbestimmung): „Gesondert zu berücksichtigen sind Betriebsausgaben aus Buchwertabgängen, die im Zusammenhang stehen mit Einkünften aus realisierten Wertsteigerungen (bzw. der Entnahme) von Kapitalvermögen im Sinne des § 27 Abs. 3, von Derivaten im Sinne des § 27 Abs. 4 oder Kryptowährungen im Sinne des § 27 Abs. 4a sowie Einkünften aus der Veräußerung (bzw. der Entnahme) von Grundstücken im Sinne des § 30.“ Modelliert in `basisGewinnImJahr`: ab der Veranlagung 2027 abziehbar, 2026 offen; vor 2026 gibt die Funktion nichts an, weil die damals geltenden Sätze (§ 124b Z 474: 2025 13,5 %, höchstens 43 200 Euro) nicht modelliert sind.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -321,17 +322,20 @@ theorem mischbetrieb_fall :
     „Gesondert zu berücksichtigen sind Betriebsausgaben aus Buchwertabgängen“, die mit Einkünften aus realisierten
     Wertsteigerungen (oder der Entnahme) von Kapitalvermögen, aus Derivaten, Kryptowährungen oder Grundstücken
     zusammenhängen. Gewinn in Cent: Gewinn der Basispauschalierung minus `buchwertabgaengeCent` (nur diese Art,
-    vom Aufrufer genannt). Ab der Veranlagung 2027 abziehbar; 2026 ist offen, ob der Satz schon gilt, und für
-    frühere Jahre nennt der Text den Abzug nicht: Dann `none`, außer es gibt keinen Buchwertabgang.
+    vom Aufrufer genannt). Ab der Veranlagung 2027 abziehbar; 2026 ist offen, ob der Satz schon gilt, deshalb dann
+    `none` bei Buchwertabgängen. Vor der Veranlagung 2026 immer `none`: die Sätze ab 2026 (6 % und 15 %) gelten dort
+    nicht (§ 124b Z 474: 2025 im zweiten Fall 13,5 %, höchstens 43 200 Euro), die alten sind nicht modelliert.
     Stelle: § 17 Abs 1 letzter Satz. -/
 def basisGewinnImJahr (jahr : Nat) (t : Taetigkeit) (u zusaetzlich buchwertabgaengeCent : Nat) : Option Int :=
-  if 2027 ≤ jahr ∨ buchwertabgaengeCent = 0 then some (basisGewinn t u zusaetzlich - (buchwertabgaengeCent : Int))
+  if 2027 ≤ jahr ∨ (jahr = 2026 ∧ buchwertabgaengeCent = 0) then some (basisGewinn t u zusaetzlich - (buchwertabgaengeCent : Int))
   else none
 
 theorem buchwertabgang_beispiele :
     basisGewinnImJahr 2027 .sonstige 10000000 0 2000000 = some 6500000 ∧
     basisGewinnImJahr 2026 .sonstige 10000000 0 2000000 = none ∧
     basisGewinnImJahr 2026 .sonstige 10000000 0 0 = some 8500000 ∧
-    basisGewinnImJahr 2027 .beratungUndAehnliche 10000000 1000000 500000 = some 7900000 := by decide
+    basisGewinnImJahr 2027 .beratungUndAehnliche 10000000 1000000 500000 = some 7900000 ∧
+    basisGewinnImJahr 2025 .sonstige 10000000 0 0 = none ∧
+    basisGewinnImJahr 2025 .sonstige 10000000 0 2000000 = none := by decide
 
 end AustrianLawLean.EStG.Pauschalierung

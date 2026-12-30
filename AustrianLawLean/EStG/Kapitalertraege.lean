@@ -4,9 +4,10 @@ import AustrianLawLean.KStG.Koerperschaftsteuer
 /-!
 # Kapitalertragsteuer auf Ausschüttungen (§§ 27, 27a, 93, 94, 95, 97 EStG 1988)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026. EStG 1988 § 27 (`NOR40282696`), § 27a
+Fassung: RIS, geltende Fassung am 30. Dezember 2026. EStG 1988 § 27 (`NOR40282696`), § 27a
 (`NOR40263362`), § 93 (`NOR40282706`), § 94 (`NOR40274899`), § 95 (`NOR40274900`), § 97
 (`NOR40254919`).
+Zitate ohne Änderungsvermerk wurden am 4. Dezember 2026 gelesen, damals: § 27 `NOR40278425`, § 93 `NOR40254915`.
 
 Zitate:
 * **§ 27 Abs 7 EStG:** „Steuerfrei sind 75% der Ausschüttungen aus Anteilen und Genussrechten an natürliche Personen bis zu einer Höhe von 15 000 Euro pro Kalenderjahr, die von Mittelstandsfinanzierungsgesellschaften im Sinne des § 6b Abs. 1 des Körperschaftsteuergesetzes 1988 in der Fassung des Bundesgesetzes BGBl. I Nr. 106/2017 ausgegeben worden sind.“

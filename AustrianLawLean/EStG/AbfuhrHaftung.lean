@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -557,15 +558,19 @@ theorem faelligkeit_november :
     nach dem 31. Dezember 2025): Auch wenn nach dem 15. Jänner bis zum 15. Februar nur eine Neuberechnung der
     Lohnsteuer für das Vorjahr vorgenommen wird, ist die Lohnsteuer bis zum 15. Februar abzuführen (`kj` ist das
     laufende Jahr, `tag` der Tag der Neuberechnung). `none` für `kj` vor 2027 (dort sagt Abs 2 nur etwas zu
-    Bezügen) und außerhalb der Spanne.
+    Bezügen) und außerhalb der Spanne. Fällt der 15. Februar auf einen Samstag, Sonntag, Feiertag, Karfreitag oder
+    24. Dezember, rücken Ende der Spanne und Fälligkeit auf den nächsten anderen Tag (§ 108 Abs 3, § 210 Abs 3 BAO).
     @key p79/abs2/satz1 -/
 def abfuhrVorjahresNeuberechnung (kj : Nat) (tag : Datum) : Option Datum :=
-  if 2027 ≤ kj then abfuhrVorjahresbezug kj tag true else none
+  let ende := AustrianLawLean.Grundlagen.Fristende.fristendeBao108 ⟨kj, 2, 15⟩
+  if 2027 ≤ kj && Datum.lt ⟨kj, 1, 15⟩ tag && Datum.le tag ende then some ende else none
 
 theorem neuberechnung_abfuhr_grenzen :
     abfuhrVorjahresNeuberechnung 2027 ⟨2027, 1, 16⟩ = some ⟨2027, 2, 15⟩ ∧
     abfuhrVorjahresNeuberechnung 2027 ⟨2027, 1, 15⟩ = none ∧
     abfuhrVorjahresNeuberechnung 2027 ⟨2027, 2, 16⟩ = none ∧
-    abfuhrVorjahresNeuberechnung 2026 ⟨2026, 2, 1⟩ = none := by decide
+    abfuhrVorjahresNeuberechnung 2026 ⟨2026, 2, 1⟩ = none ∧
+    abfuhrVorjahresNeuberechnung 2031 ⟨2031, 2, 17⟩ = some ⟨2031, 2, 17⟩ ∧
+    abfuhrVorjahresNeuberechnung 2031 ⟨2031, 2, 18⟩ = none := by decide +kernel
 
 end AustrianLawLean.EStG.AbfuhrHaftung

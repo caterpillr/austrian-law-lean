@@ -4,7 +4,8 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Sonstige Einkünfte und gemeinsame Vorschriften zu den Einkünften (§§ 29, 32 EStG 1988)
 
-Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 29 (`NOR40274851`), § 32 (`NOR40282697`).
+Fassung: RIS, geltende Fassung vom 30. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 29 (`NOR40274851`), § 32 (`NOR40282697`).
+Zitate ohne Änderungsvermerk wurden am 15. Dezember 2026 gelesen, damals: § 32 `NOR40263363`.
 
 § 29 sagt, welche „sonstigen Einkünfte“ es gibt (nur die dort genannten), § 32 erweitert den Einkünftebegriff um Entschädigungen, nachträgliche Einkünfte und Kapitalherabsetzungen, regelt Übertragungen bei Personengesellschaften und – in Abs 4 – die Anrechnung der Kapitalertragsteuer bei Dividenden rund um den Record-Tag. Das Modul rechnet die Freigrenze von 220 Euro (§ 29 Z 3), die Renten gegen Gegenleistung (§ 29 Z 1) und die Mindestvoraussetzungen der Anrechnung (§ 32 Abs 4 Z 2) nach. Die Einkünfte aus Grundstücksveräußerungen und Spekulationsgeschäften (§ 29 Z 2) stehen in den Modulen `EStG.Immobilienertragsteuer` und `EStG.Altbestand`; Kapitalerträge und die Kapitalertragsteuer in `EStG.Kapitalertraege`.
 
@@ -96,7 +97,7 @@ Keine belegten Spannungen zwischen Wortlaut und Rechtsprechung (keine Rechtssät
 * @nicht-modelliert p32/abs4/z2/satz3: Die Regeln zur Anrechnung gelten sinngemäß für die Entlastung an der Quelle: Die Entlastung an der Quelle ist im Modell nicht abgebildet.
 * @nicht-modelliert p32/abs4/s1: Begriffsbestimmung: Zentralverwahrer sind juristische Personen nach der Verordnung (EU) Nr. 909/2014; Verweis auf Unionsrecht.
 
-**Änderungen BGBl. I Nr. 129/2026:** § 32 Abs 4 Z 2 gilt „sinngemäß für die Entlastung von Kapitalertragsteuern an der Quelle“ (seit 29. Dezember 2026). § 32 Abs 5 (Photovoltaik, ab der Veranlagung 2027, `NOR40282711`, § 124b Z 508): „Einkünfte aus dem Betrieb einer Photovoltaikanlage, die in einem engen Zusammenhang mit einer anderen Einkunftsquelle betrieben wird, gelten in vollem Umfang als Einkünfte aus dieser Einkunftsquelle.“ (`photovoltaikZurAnderenQuelle`). Ab 11. Oktober 2027 (`NOR40282712`, § 124b Z 507) ist der Record-Tag „der Tag, an dem die Anteile erstmals ohne Auszahlungsanspruch gehandelt werden“ (`recordTagNachFassung`). Nicht modelliert: Keine Betriebsaufgabe bei bestehenden Anlagen, keine Wirkung für die Umsatzsteuer.
+**Änderungen BGBl. I Nr. 129/2026:** § 32 Abs 4 Z 2 gilt „sinngemäß für die Entlastung von Kapitalertragsteuern an der Quelle“ (seit 29. Dezember 2026). § 32 Abs 5 (Photovoltaik, ab der Veranlagung 2027, `NOR40282711`, § 124b Z 508): „Einkünfte aus dem Betrieb einer Photovoltaikanlage, die in einem engen Zusammenhang mit einer anderen Einkunftsquelle betrieben wird, gelten in vollem Umfang als Einkünfte aus dieser Einkunftsquelle.“ Satz 2: „Dies gilt nur, wenn der Betrieb der Photovoltaikanlage gegenüber der anderen Einkunftsquelle nachhaltig von untergeordneter Bedeutung ist.“ (beides `photovoltaikZurAnderenQuelle`). Satz 3 (Aufteilung bei engem Zusammenhang mit mehreren Einkunftsquellen) ist nicht modelliert: Er sagt weder, nach welchem Maßstab aufzuteilen ist, noch wie „diese“ und „untergeordnet“ sich auf die einzelnen Quellen beziehen. Ab 11. Oktober 2027 (`NOR40282712`, § 124b Z 507) ist der Record-Tag „der Tag, an dem die Anteile erstmals ohne Auszahlungsanspruch gehandelt werden“ (`recordTagNachFassung`). Nicht modelliert: Keine Betriebsaufgabe bei bestehenden Anlagen, keine Wirkung für die Umsatzsteuer.
 
 Keine Rechtsauskunft. Siehe README.
 -/

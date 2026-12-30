@@ -3,8 +3,9 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Zulagen und Zuschläge (§ 68 EStG 1988)
 
-Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 68 (`NOR40282703`).
+Fassung: RIS, geltende Fassung vom 30. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 68 (`NOR40282703`).
 Das Modul rechnet die Steuerfreiheit von Schmutz-, Erschwernis- und Gefahrenzulagen sowie von Zuschlägen für Sonntags-, Feiertags- und Nachtarbeit (400 Euro monatlich, bei überwiegender Nachtarbeit 600 Euro) und von Zuschlägen für die ersten zehn Überstunden (zusätzlich 120 Euro) und prüft, wann Arbeitszeit eine Überstunde und eine Zulage begünstigt ist. Die Besteuerung nach dem Tarif steht in `Tarif`, die Lohnsteuer im Ganzen in `Lohnsteuer`.
+Zitate ohne Änderungsvermerk wurden am 15. Dezember 2026 gelesen, damals: § 68 `NOR40278426`.
 
 Zitate:
 * **§ 68 EStG 1988:**

@@ -33,8 +33,9 @@ def thema : Zeile → Thema
 /-- § 37 Abs 5 Z 3 (Veranlagung 2027): mit 60 Jahren ja, mit 59 nein. -/
 theorem estg_betriebsaufgabe_alter_zeile :
     alter .betriebsaufgabeErmaessigung = 60 ∧
-    AustrianLawLean.EStG.Progressionsermaessigung.ausserordentlichGrundImJahr 2027 true false .nein 60 false 0 0 false false = .ja ∧
-    AustrianLawLean.EStG.Progressionsermaessigung.ausserordentlichGrundImJahr 2027 true false .nein 59 false 0 0 false false = .nein := by
+    AustrianLawLean.EStG.Progressionsermaessigung.ausserordentlichGrundImJahr 2027 true false .nein 60 false 2027 0 0 0 false false = .ja ∧
+    AustrianLawLean.EStG.Progressionsermaessigung.ausserordentlichGrundImJahr 2027 true false .nein 59 false 2027 0 0 0 false false = .nein ∧
+    AustrianLawLean.EStG.Progressionsermaessigung.ausserordentlichGrundImJahr 2026 true false .nein 60 true 2027 0 0 5500000 false false = .ja := by
   decide
 
 end AustrianLawLean.Altersgrenzen.EStG

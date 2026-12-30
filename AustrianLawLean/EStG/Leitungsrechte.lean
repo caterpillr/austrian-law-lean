@@ -5,7 +5,8 @@ import AustrianLawLean.EStG.Abzugsteuer
 /-!
 # Abzugsteuer auf Entgelte für Leitungsrechte und Hochwasserschutz (§ 107 EStG 1988)
 
-Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 107 (`NOR40282709`).
+Fassung: RIS, geltende Fassung vom 30. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 107 (`NOR40282709`).
+Zitate ohne Änderungsvermerk wurden am 15. Dezember 2026 gelesen, damals: § 107 `NOR40263377`.
 
 Einkünfte aus der Einräumung von Leitungsrechten an Infrastrukturbetreiber und von Rechten für Hochwasserschutzanlagen unterliegen einer Abzugsteuer von 10 % und sind mit ihr grundsätzlich abgegolten; auf Antrag gilt die Regelbesteuerung.
 Das Modul ergänzt `EStG.Abzugsteuer` (Abzugsteuer bei beschränkter Steuerpflicht, §§ 99 bis 101): Die Haftung des Abzugsverpflichteten und die ausnahmsweise Vorschreibung an den Empfänger (Abs 6, Abs 10) haben denselben Wortlaut wie § 100 Abs 2 und 3, deshalb wird

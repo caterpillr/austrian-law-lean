@@ -4,7 +4,8 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Werbungskosten im Überblick (§ 16 EStG 1988)
 
-Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 16 (`NOR40282686`).
+Fassung: RIS, geltende Fassung vom 30. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 16 (`NOR40282686`).
+Zitate ohne Änderungsvermerk wurden am 15. Dezember 2026 gelesen, damals: § 16 `NOR40274823`.
 
 Das Modul bringt die allgemeinen Regeln des § 16 (Abzugsfähigkeit, Renten, Krankenversicherung, Erstattungen, Grundanteil bei Gebäuden) und verbindet sie mit den Pauschalen des Moduls `AustrianLawLean.EStG.Werbungskosten` durch Sätze, die dessen Rechnungen für die Pendlerpauschale bestätigen.
 

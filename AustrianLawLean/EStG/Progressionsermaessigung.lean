@@ -3,7 +3,8 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Schulderlass, Progressionsermäßigung und Patentverwertung (§§ 36, 37, 38 EStG 1988)
 
-Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 36 (`NOR40240429`), § 37 (`NOR40282700`), § 38 (`NOR40087697`).
+Fassung: RIS, geltende Fassung vom 30. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 36 (`NOR40240429`), § 37 (`NOR40282700`), § 38 (`NOR40087697`).
+Zitate ohne Änderungsvermerk wurden am 15. Dezember 2026 gelesen, damals: § 37 `NOR40275480`.
 
 § 36 mildert die Steuer auf Gewinne aus einem Schulderlass im Insolvenzverfahren; § 37 ermäßigt die Progression (halber Durchschnittssteuersatz für außerordentliche Einkünfte und besondere Waldnutzungen) oder verteilt bestimmte Einkünfte auf drei oder fünf Jahre; § 38 gibt dem Erfinder dieselbe Ermäßigung für Einkünfte aus der Verwertung von Patenten. Das Modul rechnet den Schulderlass, den ermäßigten Satz, die Verteilung samt Grenzen (sieben Jahre, 60. Lebensjahr, 22 000 und 730 Euro) und die Voraussetzungen des § 38 nach. Der Veräußerungsgewinn und sein Freibetrag stehen in `EStG.Mitunternehmerverluste` (§ 24), der Tarif in `EStG.Tarif`.
 
@@ -142,12 +143,13 @@ Keine belegten Spannungen zwischen Wortlaut und Rechtsprechung (keine Rechtssät
 * @nicht-modelliert p38/abs3/satz2: Der aufrechte Patentschutz ist auf Verlangen der Abgabenbehörde nachzuweisen: Beweislastvorschrift.
 
 **Änderung BGBl. I Nr. 129/2026** (§ 37 Abs 5, `NOR40282700`): erstmalig bei der Veranlagung 2027 (§ 124b Z 510, `NOR40282710`); die Zitate oben zu Z 2 und 3 sind die Fassung bis zur Veranlagung 2026 (`NOR40275480`). Neu:
+* § 37 Abs 5 Satz 1: „Außerordentliche Einkünfte sind Veräußerungs- und Übergangsgewinne, wenn die Betriebsveräußerung oder -aufgabe (des gesamten Betriebs oder gesamten Mitunternehmeranteils) aus folgenden Gründen erfolgt:“
 * § 37 Abs 5 Z 3 Satz 1: „Der Steuerpflichtige hat das 60. Lebensjahr vollendet und ein Betrieb oder Mitunternehmeranteil wird veräußert oder aufgegeben.“
 * § 37 Abs 5 Z 3 lit a: „Die Begünstigung nach dieser Ziffer kann der Steuerpflichtige nur einmal im Leben für alle in einem Veranlagungsjahr anfallenden Veräußerungs- und Aufgabegewinne in Anspruch nehmen.“
 * § 37 Abs 5 Z 3 lit b: „Die Veräußerung oder Aufgabe eines Mitunternehmeranteils begründet keine außerordentlichen Einkünfte, wenn der Gesellschafter zum Zeitpunkt der Veräußerung oder Aufgabe kapitalistischer Mitunternehmer (§ 23a Abs. 2) ist oder in einem Zeitraum von sieben Jahren davor war.“
 * § 124b Z 510 Satz 2: „Für Tätigkeiten ab dem 1. Jänner 2027 liegt eine begünstigungsschädliche Erwerbstätigkeit im Sinne des § 37 Abs. 5 in der Fassung vor dem BGBl. I Nr. 129/2026 nicht vor, wenn die (Betriebs-)Einnahmen aus den ausgeübten Tätigkeiten 55.000 Euro im Kalenderjahr nicht übersteigen.“
 
-Modelliert in `ausserordentlichGrund2027`, `ausserordentlichGrundImJahr` und `altfallSchaedlich`; `ausserordentlichGrund` und `erwerbstaetigkeitLiegtVor` gelten bis 2026. Nicht modelliert: Die Zurückbehaltung von Wirtschaftsgütern und eines kapitalistischen Anteils ist unschädlich (sie fließt in die Eingabe zum ganzen Betrieb ein).
+Modelliert in `ausserordentlichGrund2027`, `ausserordentlichGrundAlt` (mit `altfallSchaedlich`) und `ausserordentlichGrundImJahr`; `ausserordentlichGrund` und `erwerbstaetigkeitLiegtVor` sind die alte Fassung ohne die Übergangsregel. Nicht modelliert: Die Zurückbehaltung von Wirtschaftsgütern und eines kapitalistischen Anteils ist unschädlich (sie fließt in die Eingabe zum ganzen Betrieb ein).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -549,15 +551,6 @@ def ausserordentlichGrund2027 (gesamterBetrieb gestorben : Bool) (erwerbsunfaehi
       (Wertung.oder erwerbsunfaehig
         (Wertung.ofBool (60 ≤ alterJahre && !schonInAnspruchGenommen && !kapitalistisch))))
 
-/-- Welche Fassung des Abs 5 gilt, richtet sich nach dem Veranlagungsjahr (§ 124b Z 510): bis 2026 die alte mit
-    Einstellung der Erwerbstätigkeit, ab 2027 die neue. -/
-def ausserordentlichGrundImJahr (jahr : Nat) (gesamterBetrieb gestorben : Bool) (erwerbsunfaehig : Wertung)
-    (alterJahre : Nat) (taetigkeitBeendet : Bool) (gesamtumsatzCent gesamteEinkuenfteCent : Nat)
-    (schonInAnspruchGenommen kapitalistisch : Bool) : Wertung :=
-  if jahr < 2027 then
-    ausserordentlichGrund gestorben erwerbsunfaehig alterJahre taetigkeitBeendet gesamtumsatzCent gesamteEinkuenfteCent
-  else ausserordentlichGrund2027 gesamterBetrieb gestorben erwerbsunfaehig alterJahre schonInAnspruchGenommen kapitalistisch
-
 /-- § 124b Z 510 Satz 2: Für Tätigkeiten ab dem 1. Jänner 2027 liegt eine für die alte Begünstigung schädliche
     Erwerbstätigkeit nicht vor, wenn die (Betriebs-)Einnahmen 55 000 Euro im Kalenderjahr nicht übersteigen.
     `taetigkeitsJahr` ist das Kalenderjahr der Tätigkeit (Cent). Darüber bleibt es bei der alten Definition
@@ -566,15 +559,53 @@ def altfallSchaedlich (taetigkeitsJahr gesamtumsatzCent gesamteEinkuenfteCent ei
   erwerbstaetigkeitLiegtVor gesamtumsatzCent gesamteEinkuenfteCent &&
     !(2027 ≤ taetigkeitsJahr && decide (einnahmenCent ≤ 5500000))
 
+/-- § 37 Abs 5 Z 1 bis 3 alte Fassung, für eine Aufgabe bis zur Veranlagung 2026 (§ 124b Z 510): wie
+    `ausserordentlichGrund`, aber ob eine weitere Tätigkeit schadet, richtet sich nach `altfallSchaedlich`
+    (Kalenderjahr der Tätigkeit, Einnahmen): ab 1. Jänner 2027 schaden Tätigkeiten bis 55 000 Euro Einnahmen nicht,
+    davor bleibt es bei 22 000 Euro Umsatz und 730 Euro Einkünften. -/
+def ausserordentlichGrundAlt (gestorben : Bool) (erwerbsunfaehig : Wertung) (alterJahre : Nat)
+    (taetigkeitBeendet : Bool) (taetigkeitsJahr gesamtumsatzCent gesamteEinkuenfteCent einnahmenCent : Nat) : Wertung :=
+  Wertung.oder (Wertung.ofBool gestorben)
+    (Wertung.oder erwerbsunfaehig
+      (Wertung.ofBool (60 ≤ alterJahre && taetigkeitBeendet &&
+        !altfallSchaedlich taetigkeitsJahr gesamtumsatzCent gesamteEinkuenfteCent einnahmenCent)))
+
+/-- Welche Fassung des Abs 5 gilt, richtet sich nach dem Veranlagungsjahr der Veräußerung oder Aufgabe (`jahr`,
+    § 124b Z 510): bis 2026 die alte mit Einstellung der Erwerbstätigkeit, ab 2027 die neue. `taetigkeitBeendet`,
+    `taetigkeitsJahr`, `gesamtumsatzCent`, `gesamteEinkuenfteCent` und `einnahmenCent` betreffen die weitere Tätigkeit
+    nach der alten Fassung (ein Kalenderjahr); `gesamterBetrieb`, `schonInAnspruchGenommen` und `kapitalistisch`
+    nur die neue. Die alte Fassung wird hier nicht auf den ganzen Betrieb geprüft: ihr Satz 1 nennt ihn nicht. -/
+def ausserordentlichGrundImJahr (jahr : Nat) (gesamterBetrieb gestorben : Bool) (erwerbsunfaehig : Wertung)
+    (alterJahre : Nat) (taetigkeitBeendet : Bool) (taetigkeitsJahr gesamtumsatzCent gesamteEinkuenfteCent einnahmenCent : Nat)
+    (schonInAnspruchGenommen kapitalistisch : Bool) : Wertung :=
+  if jahr < 2027 then
+    ausserordentlichGrundAlt gestorben erwerbsunfaehig alterJahre taetigkeitBeendet taetigkeitsJahr gesamtumsatzCent
+      gesamteEinkuenfteCent einnahmenCent
+  else ausserordentlichGrund2027 gesamterBetrieb gestorben erwerbsunfaehig alterJahre schonInAnspruchGenommen kapitalistisch
+
 theorem abs5_ab_2027 :
-    ausserordentlichGrundImJahr 2026 true false .nein 60 false 0 0 false false = .nein ∧
-    ausserordentlichGrundImJahr 2027 true false .nein 60 false 0 0 false false = .ja ∧
-    ausserordentlichGrundImJahr 2027 true false .nein 59 false 0 0 false false = .nein ∧
-    ausserordentlichGrundImJahr 2027 true false .nein 60 false 0 0 true false = .nein ∧
-    ausserordentlichGrundImJahr 2027 true false .nein 60 false 0 0 false true = .nein ∧
-    ausserordentlichGrundImJahr 2027 false true .nein 30 false 0 0 false false = .nein ∧
-    ausserordentlichGrundImJahr 2027 true true .nein 30 false 0 0 true true = .ja ∧
-    ausserordentlichGrundImJahr 2027 true false .offen 30 false 0 0 false false = .offen := by decide
+    ausserordentlichGrundImJahr 2026 true false .nein 60 false 2026 0 0 0 false false = .nein ∧
+    ausserordentlichGrundImJahr 2027 true false .nein 60 false 2027 0 0 0 false false = .ja ∧
+    ausserordentlichGrundImJahr 2027 true false .nein 59 false 2027 0 0 0 false false = .nein ∧
+    ausserordentlichGrundImJahr 2027 true false .nein 60 false 2027 0 0 0 true false = .nein ∧
+    ausserordentlichGrundImJahr 2027 true false .nein 60 false 2027 0 0 0 false true = .nein ∧
+    ausserordentlichGrundImJahr 2027 false true .nein 30 false 2027 0 0 0 false false = .nein ∧
+    ausserordentlichGrundImJahr 2027 true true .nein 30 false 2027 0 0 0 true true = .ja ∧
+    ausserordentlichGrundImJahr 2027 true false .offen 30 false 2027 0 0 0 false false = .offen := by decide
+
+/-- Aufgabe 2026 mit 61 Jahren: 30 000 Euro Umsatz und Einnahmen aus Tätigkeit 2027 schaden nicht, 2026 schaden sie;
+    55 000,01 Euro Einnahmen 2027 schaden. Ohne Einstellung bleibt es bei nein. -/
+theorem abs5_altfall_ergebnis :
+    ausserordentlichGrundImJahr 2026 true false .nein 61 true 2027 3000000 0 3000000 false false = .ja ∧
+    ausserordentlichGrundImJahr 2026 true false .nein 61 true 2027 3000000 0 5500000 false false = .ja ∧
+    ausserordentlichGrundImJahr 2026 true false .nein 61 true 2027 3000000 0 5500001 false false = .nein ∧
+    ausserordentlichGrundImJahr 2026 true false .nein 61 true 2026 3000000 0 3000000 false false = .nein ∧
+    ausserordentlichGrundImJahr 2026 true false .nein 61 true 2026 2200000 73000 6000000 false false = .ja ∧
+    ausserordentlichGrundImJahr 2026 true false .nein 61 false 2027 0 0 0 false false = .nein ∧
+    ausserordentlichGrundImJahr 2026 true false .nein 59 true 2027 0 0 0 false false = .nein ∧
+    ausserordentlichGrundImJahr 2026 true false .nein 60 true 2027 0 0 0 false false = .ja ∧
+    ausserordentlichGrundImJahr 2026 true true .nein 30 false 2027 0 0 0 false false = .ja ∧
+    ausserordentlichGrundImJahr 2026 true false .offen 30 false 2027 0 0 0 false false = .offen := by decide
 
 theorem abs5_altfall_grenze :
     altfallSchaedlich 2027 3000000 0 5500000 = false ∧ altfallSchaedlich 2027 3000000 0 5500001 = true ∧

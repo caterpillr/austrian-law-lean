@@ -3,7 +3,8 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Einkunftsarten, Einkommen und zeitliche Zuordnung (§§ 2, 15, 19, 21, 22, 23 EStG 1988)
 
-Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 2 (`NOR40246516`), § 15 (`NOR40282694`), § 19 (`NOR40246107`), § 21 (`NOR40218825`), § 23 (`NOR40078674`), § 22 (`NOR40254896`, abgerufen am 28. Dezember 2026).
+Fassung: RIS, geltende Fassung vom 30. Dezember 2026, CC BY 4.0, EStG 1988 (Gesetzesnummer `10004570`): § 2 (`NOR40246516`), § 15 (`NOR40282694`), § 19 (`NOR40246107`), § 21 (`NOR40218825`), § 23 (`NOR40078674`), § 22 (`NOR40254896`, abgerufen am 28. Dezember 2026).
+Zitate ohne Änderungsvermerk wurden am 15. Dezember 2026 gelesen, damals: § 15 `NOR40254894`.
 
 Das Modul beantwortet, welche Einkunftsart vorliegt und wie das Einkommen aus den Einkünften entsteht (§ 2), was Einnahmen und geldwerte Vorteile sind (§ 15), wann sie zufließen (§ 19), was zu den Einkünften aus Land- und Forstwirtschaft (§ 21) und aus Gewerbebetrieb (§ 23) zählt. Wertungen des Gesetzes (Gewinnabsicht, gewichtiger Grund, kurze Zeit) bleiben Eingaben vom Typ `Wertung`.
 

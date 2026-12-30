@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.EStG.Lohnzettel
 import AustrianLawLean.EStG.Sonderzahlungen
@@ -602,17 +603,20 @@ theorem zeitpunkt_november :
 /-- § 77 Abs 5 Satz 3 (BGBl. I Nr. 129/2026, in Kraft ab 1. Jänner 2027, erstmalig für das Veranlagungsjahr 2026
     bzw. Lohnzahlungszeiträume nach dem 31. Dezember 2025, § 124b Z 513): Der Arbeitgeber kann Änderungen der
     Lohnsteuerberechnung für das Vorjahr (auch Berichtigungen nach § 240 Abs 1 BAO) durch Aufrollen bis zum
-    15. Februar vornehmen. `none` für Vorjahre vor 2026 (der Satz gilt dort nicht), sonst ob bis zum 15. Februar
+    15. Februar vornehmen. Fällt der 15. Februar auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember,
+    zählt der nächste andere Tag (§ 108 Abs 3 BAO). `none` für Vorjahre vor 2026 (der Satz gilt dort nicht), sonst ob bis zum 15. Februar
     des Folgejahres aufgerollt wird.
     @key p77/abs5/satz3 -/
 def aenderungDurchAufrollenZulaessig (fuerJahr : Nat) (vorgenommen : Datum) : Option Bool :=
   if fuerJahr < 2026 then none
-  else some (vorgenommen.jahr = fuerJahr + 1 && Datum.le vorgenommen ⟨fuerJahr + 1, 2, 15⟩)
+  else some (vorgenommen.jahr = fuerJahr + 1 && Datum.le vorgenommen (AustrianLawLean.Grundlagen.Fristende.fristendeBao108 ⟨fuerJahr + 1, 2, 15⟩))
 
 theorem aufrollen_aenderung_grenzen :
     aenderungDurchAufrollenZulaessig 2026 ⟨2027, 2, 15⟩ = some true ∧
     aenderungDurchAufrollenZulaessig 2026 ⟨2027, 2, 16⟩ = some false ∧
     aenderungDurchAufrollenZulaessig 2026 ⟨2028, 1, 1⟩ = some false ∧
-    aenderungDurchAufrollenZulaessig 2025 ⟨2026, 1, 1⟩ = none := by decide
+    aenderungDurchAufrollenZulaessig 2025 ⟨2026, 1, 1⟩ = none ∧
+    aenderungDurchAufrollenZulaessig 2030 ⟨2031, 2, 17⟩ = some true ∧
+    aenderungDurchAufrollenZulaessig 2030 ⟨2031, 2, 18⟩ = some false := by decide +kernel
 
 end AustrianLawLean.EStG.LohnkontoEinbehaltung
