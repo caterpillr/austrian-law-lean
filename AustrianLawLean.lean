@@ -3292,6 +3292,7 @@ import AustrianLawLean.Fragen.WasserschutzUndHochwasser
 import AustrianLawLean.Fragen.WasserWald
 import AustrianLawLean.Fragen.Wegzug
 import AustrianLawLean.Fragen.Wehrpflicht
+import AustrianLawLean.Fragen.Wein
 import AustrianLawLean.Fragen.Weiterbildung
 import AustrianLawLean.Fragen.Wertpapiere
 import AustrianLawLean.Fragen.Wertung
@@ -7483,6 +7484,8 @@ import AustrianLawLean.WEG.Verwaltervertrag
 import AustrianLawLean.WEG.Verwaltung
 import AustrianLawLean.WEG.VorlaeufigesWohnungseigentum
 import AustrianLawLean.WEG.Vorzugspfandrecht
+import AustrianLawLean.WeinG.Hoechstmenge
+import AustrianLawLean.WeinG.Meldungen
 import AustrianLawLean.WerbeAbgG.Abgabe
 import AustrianLawLean.WettbG.Anmeldegebuehr
 import AustrianLawLean.WettbG.Ermittlung
