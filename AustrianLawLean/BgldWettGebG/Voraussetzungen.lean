@@ -147,6 +147,29 @@ def belohnung (stichtag : Datum) (ueberOrdentlicheGebuehrCent : Nat) : Option Na
   if Datum.lt stichtag ⟨1920, 5, 4⟩ then none
   else if ueberOrdentlicheGebuehrCent % 5 = 0 then some (ueberOrdentlicheGebuehrCent / 5) else none
 
+/-! Stellen ohne eigenes Modell:
+
+@nicht-modelliert 20000338/p1/abs1: Grundregel der Bewilligungspflicht; das Modul prüft nur, ob eine Bewilligung in Betracht kommt (Abs 2).
+@nicht-modelliert 20000338/p1/abs3: Vertrauenswürdigkeit ist eine Wertung; die Benennung als Buchmacher hat keine Rechtsfolge.
+@nicht-modelliert 20000338/p1/abs4: Bedingungen und Einschränkungen stehen im Ermessen der Landesregierung.
+@nicht-modelliert 20000338/p1/abs4a: Entziehung bei Wegfall einer Voraussetzung; nicht Teil dieses Pakets.
+@nicht-modelliert 20000338/p1/abs5: Abzüge und Leistungen beim Totalisateur werden von der Behörde festgesetzt.
+@nicht-modelliert 20000338/p2/abs5: Zuständigkeit der Behörde.
+@nicht-modelliert 20000338/p2/abs6: Bemessung der Ersatzarreststrafe; Ermessen nach dem VStG, nicht Teil dieses Pakets.
+@nicht-modelliert 20000338/p2h/abs1/satz1-3: Meldung, Unterlassen bei Verdacht und Zweifelsregel; die Funktion `fortsetzen` setzt erst beim Verlangen um eine Entscheidung an.
+@nicht-modelliert 20000338/p2h/abs1/satz6: Verweis auf § 16 Abs 4 FM-GwG.
+@nicht-modelliert 20000338/p2h/abs1a: Weiterleitung an die Meldestelle eines anderen Mitgliedstaats; Organisationspflicht.
+@nicht-modelliert 20000338/p2h/abs2: Auskunftspflichten ohne Frist oder Betrag.
+@nicht-modelliert 20000338/p2h/abs3: Befugnis der Meldestelle zur Anordnung; eine Anordnung ist die Eingabe `angeordnetUnterbleiben`.
+@nicht-modelliert 20000338/p2h/abs4: Schutz meldender Personen; Organisationspflicht.
+@nicht-modelliert 20000338/p2h/abs5: Verschwiegenheit; Verhaltenspflicht.
+@nicht-modelliert 20000338/p2h/abs7: Gruppenweite Strategien; Organisationspflicht.
+@nicht-modelliert 20000338/p2h/abs8: Schulung der Beschäftigten; Organisationspflicht.
+@nicht-modelliert 20000338/p2h/abs9: Bestellung eines Mitglieds des Leitungsorgans, soweit angemessen.
+@nicht-modelliert 20000338/p2h/abs10: Internes Meldeverfahren; Organisationspflicht.
+@nicht-modelliert 20000338/p2h/abs11: Kein Rückgriff auf Dritte; Verbot ohne Rechnung.
+-/
+
 /-! ## Sätze und Beispiele -/
 
 /-- Vermitteln kann nur dem Totalisateur bewilligt werden. -/
