@@ -1250,6 +1250,7 @@ import AustrianLawLean.Betraege.BgldJagdG
 import AustrianLawLean.Betraege.EKHG
 import AustrianLawLean.Betraege.EStG
 import AustrianLawLean.Betraege.EUVollstrAHG
+import AustrianLawLean.Betraege.FGasG
 import AustrianLawLean.Betraege.GebAG
 import AustrianLawLean.Betraege.IGL2027
 import AustrianLawLean.Betraege.IngG
@@ -1262,6 +1263,7 @@ import AustrianLawLean.Betraege.OoeWBVO
 import AustrianLawLean.Betraege.PatientenEntschaedigung
 import AustrianLawLean.Betraege.PHG
 import AustrianLawLean.Betraege.RPflG
+import AustrianLawLean.Betraege.SprengmG
 import AustrianLawLean.Betraege.StEG
 import AustrianLawLean.Betraege.TirSBBG
 import AustrianLawLean.Betraege.Uebersicht

@@ -1244,6 +1244,7 @@
 | [`Betraege/EKHG.lean`](AustrianLawLean/Betraege/EKHG.lean) | Übersichtsseite Beträge: Höchstbeträge nach §§ 15, 16 EKHG | `zeileHoechstbetraege` |
 | [`Betraege/EStG.lean`](AustrianLawLean/Betraege/EStG.lean) | Übersichtsseite Beträge: Aktivitätsfreibetrag (§ 105a Abs 4 EStG) | `zeileAktivitaetsfreibetrag` |
 | [`Betraege/EUVollstrAHG.lean`](AustrianLawLean/Betraege/EUVollstrAHG.lean) | Übersichtsseite Beträge: Schwelle der Vollstreckungsamtshilfe in der EU (§ 15 Abs 3 EU-VollstrAHG) | `zeileAmtshilfeSchwelle` |
+| [`Betraege/FGasG.lean`](AustrianLawLean/Betraege/FGasG.lean) | Übersichtsseite Beträge: Geldstrafe nach § 7 Abs 1 Fluorierte Treibhausgase-Gesetz 2009 | `zeileFGasStrafe` |
 | [`Betraege/GebAG.lean`](AustrianLawLean/Betraege/GebAG.lean) | Übersichtsseite Beträge: Dolmetschgebühr je halbe Stunde (§ 54 Abs 1 Z 2 GebAG), Gebühr für die elektronische Übermittlung (§ 31 Abs 1a) | `zeileDolmetschen`, `zeileUebermittlung` |
 | [`Betraege/IGL2027.lean`](AustrianLawLean/Betraege/IGL2027.lean) | Übersichtsseite Beträge: Geldstrafe, Organmandat und vorläufige Sicherheit nach IG-L | `zeileIglStrafen` |
 | [`Betraege/IngG.lean`](AustrianLawLean/Betraege/IngG.lean) | Übersichtsseite Beträge: Strafrahmen für das Führen der Bezeichnung Ingenieur ohne Berechtigung (§ 12 IngG 2017) | `zeileIngTitel` |
@@ -1255,6 +1256,7 @@
 | [`Betraege/PatientenEntschaedigung.lean`](AustrianLawLean/Betraege/PatientenEntschaedigung.lean) | Übersichtsseite Beträge: Grenzen der Patientenentschädigung in Niederösterreich, Vorarlberg und im Burgenland | `zeileEntschaedigungNoe`, `betraege_entschaedigung_grenzen` |
 | [`Betraege/PHG.lean`](AustrianLawLean/Betraege/PHG.lean) | Übersichtsseite Beträge: Selbstbehalt bei Sachschäden nach § 2 PHG | `zeileSelbstbehalt` |
 | [`Betraege/RPflG.lean`](AustrianLawLean/Betraege/RPflG.lean) | Übersichtsseite Beträge: Wertgrenzen der Richterzuständigkeit (§§ 18, 19 RPflG) | `zeileVerlassenschaft`, `zeileVermoegen` |
+| [`Betraege/SprengmG.lean`](AustrianLawLean/Betraege/SprengmG.lean) | Übersichtsseite Beträge: Verwaltungsstrafe nach dem Sprengmittelgesetz 2010 (§ 44 Abs 1a) | `zeileSprengmittelStrafe` |
 | [`Betraege/StEG.lean`](AustrianLawLean/Betraege/StEG.lean) | Übersichtsseite Beträge: Haftentschädigung je Tag nach § 5 Abs 2 StEG | `zeileHafttag` |
 | [`Betraege/TirSBBG.lean`](AustrianLawLean/Betraege/TirSBBG.lean) | Übersichtsseite Beträge: Tirol, Berufsbezeichnung ohne Berechtigung (§ 59 Abs 1 Tiroler SBBG) | `zeileSozialbezeichnungTirol` |
 | [`Betraege/Uebersicht.lean`](AustrianLawLean/Betraege/Uebersicht.lean) | Jahreswerte 2026 und 2027 aus den Fachmodulen (ASVG, BPGG, EStG, EO, FLAG, KBGG, GebG, BStMG, ORF) | `zeileHoechstbeitragsgrundlage`, `zeileRichtsatzAlleinstehend`, `zeileExistenzminimumOhneSonderzahlung` |
