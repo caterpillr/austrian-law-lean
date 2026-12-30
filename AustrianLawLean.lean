@@ -3110,6 +3110,7 @@ import AustrianLawLean.Fragen.Vorsorgekasse
 import AustrianLawLean.Fragen.VwGGAufwandersatzAllaussagen
 import AustrianLawLean.Fragen.Waehlerevidenz
 import AustrianLawLean.Fragen.WaehlerevidenzVerlegung
+import AustrianLawLean.Fragen.WaermeKaelteleitung
 import AustrianLawLean.Fragen.Waffen
 import AustrianLawLean.Fragen.Waffenbesitz
 import AustrianLawLean.Fragen.WaffenErbenUndFinden
@@ -7241,6 +7242,9 @@ import AustrianLawLean.WKJHG.Adoption
 import AustrianLawLean.WKJHG.JungeErwachsene
 import AustrianLawLean.WKJHG.Pflege
 import AustrianLawLean.WKJHG.Strafen
+import AustrianLawLean.WKLAG.Foerderhoehe
+import AustrianLawLean.WKLAG.Fristen
+import AustrianLawLean.WKLAG.Voraussetzungen
 import AustrianLawLean.WKlG.Altbestand
 import AustrianLawLean.WKlG.Anlagen
 import AustrianLawLean.WKlG.Bebauung

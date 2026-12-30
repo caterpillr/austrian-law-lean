@@ -6264,6 +6264,9 @@
 | [`WKJHG/JungeErwachsene.lean`](AustrianLawLean/WKJHG/JungeErwachsene.lean) | §§ 33, 36 WKJHG 2013 | `wkjhg_ohne_erziehungshilfe`, `wkjhg_hilfe_monoton`, `rueckwirkend_schalttag` |
 | [`WKJHG/Pflege.lean`](AustrianLawLean/WKJHG/Pflege.lean) | §§ 38, 41, 44a WKJHG 2013 | `verwandte_ohne_bewilligung`, `krise_braucht_ausbildung`, `wkjhg_ausschluss_schlaegt_offen` |
 | [`WKJHG/Strafen.lean`](AustrianLawLean/WKJHG/Strafen.lean) | § 53 WKJHG 2013 | `betraege_nach_absatz` |
+| [`WKLAG/Foerderhoehe.lean`](AustrianLawLean/WKLAG/Foerderhoehe.lean) | §§ 5 Abs 2 und 5, 6 Abs 2 Wärme- und Kälteleitungsausbaugesetz | `hoechstgrenzenAm`, `hoechstgrenzen_monoton`, `landGrenzeOk` |
+| [`WKLAG/Fristen.lean`](AustrianLawLean/WKLAG/Fristen.lean) | §§ 8 Abs 2, 15 Abs 3 Wärme- und Kälteleitungsausbaugesetz | `beginnRechtzeitig`, `abschlussInFrist`, `umstellungsplanRueckzug` |
+| [`WKLAG/Voraussetzungen.lean`](AustrianLawLean/WKLAG/Voraussetzungen.lean) | §§ 2 Abs 1, 4 Abs 3 und 4, 15 Abs 4 Wärme- und Kälteleitungsausbaugesetz | `beginnFoerderfaehig`, `kompressorAnteilOk`, `kumulierungOk`, `mittelFuerAnsuchen` |
 | [`WKlG/Altbestand.lean`](AustrianLawLean/WKlG/Altbestand.lean) | § 23 Abs 1, 4, 5 und 9 Wiener Kleingartengesetz 1996, VwGH 2001/05/1212, LVwG Wien VGW-112/067/10792/2024 | `nur_kleingartenhaeuser`, `nachbarabstand_braucht_zustimmung`, `zubau_nach_1991_nicht_erfasst`, `daemmung_abs9_grenzen` |
 | [`WKlG/Anlagen.lean`](AustrianLawLean/WKlG/Anlagen.lean) | §§ 12 Abs 5, 14 Abs 1 und 2, 15 Wiener Kleingartengesetz 1996, VwGH 2013/05/0169 | `dach_waende_grenzen`, `wegabstand_breit_lesarten`, `senkgrube_grenzen` |
 | [`WKlG/Bebauung.lean`](AustrianLawLean/WKlG/Bebauung.lean) | §§ 1, 2, 3, 5, 7, 12 bis 16 Wiener Kleingartengesetz 1996, VwGH 2003/05/0032, 2009/05/0012, 2013/05/0043, 2005/05/0316 | `flaeche_zulaessig_gdw`, `volle_flaeche_ab`, `plan_erhoeht_nie`, `balkon_freibetrag`, `abstand_sprung_10m`, `haus_terrasse_drittel`, `grenzen_reichen_nicht` |
