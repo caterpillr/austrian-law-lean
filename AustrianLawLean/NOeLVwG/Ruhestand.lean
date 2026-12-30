@@ -13,6 +13,8 @@ nach dem Index gilt. Eine Stichtagsfunktion ist deshalb nicht nötig.
 
 ## Quellen
 
+Art 134 Abs 7 B-VG (Wortlaut nach VfGH G 396/2018, ECLI:AT:VFGH:2019:G396.2018, und G 29/2018 ua, ECLI:AT:VFGH:2018:G29.2018): »… dass die Altersgrenze, mit deren Erreichung die Mitglieder der Verwaltungsgerichte der Länder in den dauernden Ruhestand treten oder ihr Dienstverhältnis endet, durch Landesgesetz bestimmt wird.« Die Altersgrenze steht also im Landesgesetz; die Verfassung nennt sie nicht.
+
 § 5 Abs 2 Z 1: „mit Ablauf des Jahres, in dem das Mitglied des Landesverwaltungsgerichtes das 65. Lebensjahr vollendet hat, durch Pensionierung bzw. Übertritt in den Ruhestand von Gesetzes wegen,“
 § 5 Abs 2 Z 3 und Z 4 mit dem Schlussteil (Schlussteil zu Z 3 und Z 4:) „Das Amt endet im Fall der Z 3 und 4 auch dann, wenn die Rechtsfolge der Verurteilung bedingt nachgesehen wurde.“
 § 27 Abs 2: „Die Wirksamkeit einer Pensionierung bzw. Versetzung in den Ruhestand oder Ausscheidung eines Mitgliedes des Landesverwaltungsgerichtes kann erst mit dem Zeitpunkt einer Amtsenthebung gemäß § 5 Abs. 3 Z 2 wirksam werden.“
@@ -60,7 +62,7 @@ Strafdauer, bedingt oder unbedingt) sind Eingaben ohne Voreinstellung.
 
 ## Rechtsprechung
 
-Noch nicht abgefragt.
+RIS-Suche am 30. Dezember 2026: Vfgh und Vwgh ohne Entscheidung zu dieser Regel (Treffer betreffen andere Gesetze, zum Beispiel Wien, G 29/2018); keine Entscheidung zur Altersgrenze gelesen.
 
 ## Stand der Suche
 

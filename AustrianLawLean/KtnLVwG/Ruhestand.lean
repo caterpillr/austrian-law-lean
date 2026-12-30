@@ -19,6 +19,8 @@ alle Richter.
 
 ## Quellen
 
+Art 134 Abs 7 B-VG (Wortlaut nach VfGH G 396/2018, ECLI:AT:VFGH:2019:G396.2018, und G 29/2018 ua, ECLI:AT:VFGH:2018:G29.2018): »… dass die Altersgrenze, mit deren Erreichung die Mitglieder der Verwaltungsgerichte der Länder in den dauernden Ruhestand treten oder ihr Dienstverhältnis endet, durch Landesgesetz bestimmt wird.« Die Altersgrenze steht also im Landesgesetz; die Verfassung nennt sie nicht.
+
 § 21 Abs 5 erster Satz: „Landesverwaltungsrichter treten mit Ablauf des 65. Jahres nach dem Jahr ihrer Geburt in den Ruhestand.“
 § 21 Abs 5 letzter Satz: „Eine amtswegige Versetzung in den Ruhestand ist ausgeschlossen.“
 § 5 Abs 2 lit b: „Das Amt als Landesverwaltungsrichter endet … mit der Versetzung oder dem Übertritt in den Ruhestand“.
@@ -52,7 +54,7 @@ endet mit diesem Tag (§ 5 Abs 2 lit b). Beispiele und Sätze unten.
 
 ## Rechtsprechung
 
-Noch nicht abgefragt.
+RIS-Suche am 30. Dezember 2026: Vwgh Ro 2016/12/0019 (21. 2. 2017) betrifft die Vorrückung eines Kärntner Richters, nicht den Ruhestand; Ro 2016/12/0029 und Ra 2015/12/0003 sind nicht gelesen. Keine Entscheidung zu § 21 Abs 5 gefunden.
 
 ## Stand der Suche
 
