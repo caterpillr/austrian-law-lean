@@ -105,13 +105,13 @@
 <!-- z&#45;beschwerde -->
 <g id="node4" class="node">
 <title>z&#45;beschwerde</title>
-<g id="a_node4"><a xlink:href="docs/AustrianLawLean/ORFBeitrG/Verfahren.html#AustrianLawLean.ORFBeitrG.Verfahren.zahlweiseZulaessig" xlink:title="Beschwerde an das Bundesverwaltungsgericht, Frist laut Bescheid (meist vier Wochen).">
+<g id="a_node4"><a xlink:href="docs/AustrianLawLean/ORFBeitrG/Verfahren.html#AustrianLawLean.ORFBeitrG.Verfahren.zahlweiseZulaessig" xlink:title="Beschwerde an das Bundesverwaltungsgericht, binnen vier Wochen ab Zustellung.">
 <path fill="#d0d0d0" stroke="black" d="M350.38,-66C350.38,-66 208.38,-66 208.38,-66 202.38,-66 196.38,-60 196.38,-54 196.38,-54 196.38,-16 196.38,-16 196.38,-10 202.38,-4 208.38,-4 208.38,-4 350.38,-4 350.38,-4 356.38,-4 362.38,-10 362.38,-16 362.38,-16 362.38,-54 362.38,-54 362.38,-60 356.38,-66 350.38,-66"/>
 <path fill="none" stroke="black" d="M354.38,-70C354.38,-70 204.38,-70 204.38,-70 198.38,-70 192.38,-64 192.38,-58 192.38,-58 192.38,-12 192.38,-12 192.38,-6 198.38,0 204.38,0 204.38,0 354.38,0 354.38,0 360.38,0 366.38,-6 366.38,-12 366.38,-12 366.38,-58 366.38,-58 366.38,-64 360.38,-70 354.38,-70"/>
 <text xml:space="preserve" text-anchor="middle" x="279.38" y="-51.55" font-family="Helvetica,sans-Serif" font-size="11.00">Beschwerde an das</text>
 <text xml:space="preserve" text-anchor="middle" x="279.38" y="-38.05" font-family="Helvetica,sans-Serif" font-size="11.00">Bundesverwaltungsgericht,</text>
-<text xml:space="preserve" text-anchor="middle" x="279.38" y="-24.55" font-family="Helvetica,sans-Serif" font-size="11.00">Frist laut Bescheid (meist</text>
-<text xml:space="preserve" text-anchor="middle" x="279.38" y="-11.05" font-family="Helvetica,sans-Serif" font-size="11.00">vier Wochen).</text>
+<text xml:space="preserve" text-anchor="middle" x="279.38" y="-24.55" font-family="Helvetica,sans-Serif" font-size="11.00">binnen vier Wochen ab</text>
+<text xml:space="preserve" text-anchor="middle" x="279.38" y="-11.05" font-family="Helvetica,sans-Serif" font-size="11.00">Zustellung.</text>
 </a>
 </g>
 </g>

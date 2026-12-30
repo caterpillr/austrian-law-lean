@@ -20,8 +20,9 @@ Der ORF-Beitrag fällt je Adresse an, egal ob jemand fernsieht. Mit wenig Einkom
 
 ## Was Sie wissen sollten
 
-* **Die Befreiung braucht zweierlei:** einen Grund (etwa Pflegegeld oder Arbeitslosengeld) und ein Haushaltseinkommen unter der Grenze. Die Grenze liegt 12 Prozent über dem Ausgleichszulagenrichtsatz.
-* **Für den Haushalt.** Die Befreiung gilt für alle, die mit Ihnen im Haushalt leben. Wann sie beginnt, sagt das Gesetz nicht.
+* **Die Befreiung braucht meist zweierlei:** einen Grund (etwa Pflegegeld oder Arbeitslosengeld) und ein Haushaltseinkommen unter der Grenze. Die Grenze liegt 12 Prozent über dem Ausgleichszulagenrichtsatz. Daneben befreit das Gesetz auch, wenn das Haushaltseinkommen im Jahr gesunken ist und die Datenbank das noch nicht zeigt; ob dafür ein Grund nötig ist, sagt es nicht.
+* **Für den Haushalt.** Den Antrag kann jede Person stellen, die selbst den Beitrag schuldet (ab 18 und dort gemeldet) und den Grund hat. Die Befreiung gilt dann für alle im gemeinsamen Haushalt. Wann sie beginnt, sagt das Gesetz nicht. Sie endet, wenn der Hauptwohnsitz abgemeldet wird: nach einem Umzug neu beantragen.
+* **Betriebe.** Im Gründungsjahr ist der Beitrag rückwirkend für das ganze Jahr zu zahlen, außer für dieses Jahr gilt eine Befreiung von der Kommunalsteuer nach § 8 Z 2 KommStG.
 * **Mehrere Personen.** Der Richtsatz für Paare und Familien ist höher. Welcher genau gilt, sagt das Gesetz nicht.
 * **Landesabgaben.** In manchen Ländern wird mit dem Beitrag eine Landesabgabe eingehoben. Deren Höhe und Befreiung stehen hier nicht.
 * **Alte Befreiungen** von der Rundfunkgebühr gelten weiter. Die frühere Fernmeldegebührenordnung betrifft nur noch laufende alte Verfahren.

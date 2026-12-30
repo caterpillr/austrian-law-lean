@@ -5,7 +5,8 @@ import AustrianLawLean.ORFBeitrG.Verfahren
 # Entscheidungsbaum ‚ORF-Beitrag: Muss ich zahlen, kann ich befreit werden?‘
 
 Drei Bäume: (1) Beitragspflicht (§§ 3, 4, 6 ORF-Beitrags-Gesetz 2024), (2) Befreiung (§§ 5, 15), (3) Zahlen und Bescheid (§§ 12, 15, 17 ORF-Beitrags-Gesetz,
-§ 7 Abs 4 VwGVG). Fassung: RIS, Abfragen zum 30. Dezember 2026 und zum 1. Jänner 2027, die §§ 3, 5, 8, 9, 10, 12, 15 und 17 wortgleich. Ab 1. Jänner 2028
+§ 7 Abs 4 VwGVG, `NOR40235305`, vier Wochen). Fassung: RIS, Abfragen zum 30. Dezember 2026 und zum 1. Jänner 2027, die §§ 3, 5, 8, 9, 10, 12, 15 und
+17 wortgleich. Ab 1. Jänner 2028
 neue Fassungen von § 4 und § 5 (`ORFBeitrG.Befreiung`). Die Grenze 2027 rechnet mit dem Richtsatz 1 351,57 Euro (BGBl. II Nr. 386/2026).
 
 ## Befunde
@@ -80,7 +81,7 @@ def jn (id text : String) (wert : Lage → Wertung) (nor url : String) (ja nein 
 def pflichtBaum : Baum Lage Blatt :=
   jn "unternehmen" "Geht es um ein\nUnternehmen?" Lage.unternehmen nor4 urlBetrieb (.blatt .betrieb)
     (jn "volljaehrig" "Ist an der Adresse\njemand ab 18 mit\nHauptwohnsitz im\nMelderegister?" Lage.volljaehrig nor3 urlPflicht
-      (jn "betrieb" "Zahlt für die Adresse ein\nBetrieb, den Sie führen\noder in dessen\nUnterkunft Sie wohnen\n(auch: befreit)?" Lage.betriebDeckt nor3 urlPflicht
+      (jn "betrieb" "Zahlt für die Adresse ein\nBetrieb (auch: befreit),\nden eine dort Gemeldete\nselbst führt, oder wohnen\ndie dort Gemeldeten in\nseinen Unterkünften?" Lage.betriebDeckt nor3 urlPflicht
         (.blatt .betriebDeckt)
         (jn "sonder" "Diplomatisches Vorrecht,\nHaft in einer Justizanstalt\noder Unterkunft einer\nöffentlichen Einrichtung?" Lage.sonderfall nor3 urlPflicht
           (.blatt .sonderfall) (.blatt .zahlen) (.blatt .pflichtOffen))
@@ -90,13 +91,13 @@ def pflichtBaum : Baum Lage Blatt :=
 
 /-- Bild 2: Befreiung. -/
 def befreiungBaum : Baum Lage Blatt :=
-  jn "grund" "Beziehen Sie Pflegegeld,\nAMS-, Pensions-, Studien-\noder Sozialleistungen, sind\nSie Lehrling, gehörlos oder\nschwer hörbehindert?" Lage.grund nor5 urlBefreiung
+  jn "grund" "Hat jemand in Ihrem\nHaushalt, ab 18 und dort\ngemeldet (auch Sie):\nPflegegeld, AMS-,\nPensions-, Studien- oder\nSozialleistungen, ist\nLehrling, gehörlos oder\nschwer hörbehindert?" Lage.grund nor5 urlBefreiung
     (jn "grenze" "Haushaltsnettoeinkommen\nim Monat höchstens\nIhre Grenze (allein:\n1 465,39 Euro;\n2027: 1 513,75)?" Lage.unterGrenze nor5 urlBefreiung (.blatt .antrag)
       (jn "abzug" "Darunter, wenn 500 Euro\n(oder die höhere Miete samt\nBetriebskosten) abgezogen\nwerden?" Lage.unterNachAbzug nor5 urlBefreiung (.blatt .antrag)
-        (jn "gesunken-hoch" "Ist Ihr Einkommen heuer\ngesunken (noch nicht in\nder Datenbank sichtbar)?" Lage.gesunken nor5 urlBefreiung (.blatt .gesunken) (.blatt .zuHoch) (.blatt .befreiungOffen))
+        (jn "gesunken-hoch" "Ist das Einkommen Ihres\nHaushalts heuer gesunken\n(auch nur bei Partner oder\nanderen; noch nicht in der\nDatenbank sichtbar)?" Lage.gesunken nor5 urlBefreiung (.blatt .gesunken) (.blatt .zuHoch) (.blatt .befreiungOffen))
         (.blatt .befreiungOffen))
       (.blatt .befreiungOffen))
-    (jn "gesunken" "Ist Ihr Einkommen heuer\ngesunken (noch nicht in\nder Datenbank sichtbar)?" Lage.gesunken nor5 urlBefreiung (.blatt .gesunken) (.blatt .keinGrund) (.blatt .befreiungOffen))
+    (jn "gesunken" "Ist das Einkommen Ihres\nHaushalts heuer gesunken\n(auch nur bei Partner oder\nanderen; noch nicht in der\nDatenbank sichtbar)?" Lage.gesunken nor5 urlBefreiung (.blatt .gesunken) (.blatt .keinGrund) (.blatt .befreiungOffen))
     (.blatt .befreiungOffen)
 
 /-- Bild 3: Zahlen und Rechtsmittel. -/
@@ -106,20 +107,20 @@ def zahlungBaum : Baum Lage Blatt :=
     (.blatt .zahlung) (.blatt .bescheidOffen)
 
 def Blatt.text : Blatt → String
-  | .betrieb => "Betrieb: Beitrag,\nwenn im Vorjahr\nKommunalsteuer:\n1 bis 50 Beiträge\nnach Löhnen, höchstens\n100. Meldung bis\n15. April."
+  | .betrieb => "Betrieb: Beitrag,\nwenn im Vorjahr\nKommunalsteuer:\n1 bis 50 Beiträge\nnach Löhnen, höchstens\n100. Neu gegründet:\nauch für das erste\nJahr, rückwirkend.\nMeldung bis 15. April."
   | .keineAdresse => "Keine private\nPflicht für diese\nAdresse (Neben-\nwohnsitz zählt\nnicht)."
   | .betriebDeckt => "Keine private\nPflicht: Der\nBetrieb zahlt\noder ist befreit."
   | .sonderfall => "Offen: Dann kann\nkeine Pflicht\nbestehen. Beim\nORF-Service\nklären."
   | .zahlen => "Ja: 15,30 Euro\nmonatlich (183,60\nim Jahr), einmal\nje Adresse; alle\nhaften. Ab dem\nMonat nach der\nAnmeldung. Sofort\nmelden."
   | .pflichtOffen => "Offen: Im Melde-\nregister nachsehen\noder beim ORF-\nService fragen."
-  | .antrag => "Antrag stellen:\nLeistung, Haushalt,\nEinkommen belegen.\nHöchstens 5 Jahre,\nWegfall melden.\nRasch beantragen."
-  | .keinGrund => "Keine Befreiung:\nKein Grund nach\ndem Gesetz."
+  | .antrag => "Antrag stellt die\nPerson mit dem Grund:\nLeistung, Haushalt,\nEinkommen belegen.\nHöchstens 5 Jahre,\nWegfall melden. Beim\nUmzug neu beantragen."
+  | .keinGrund => "Keine Befreiung:\nNiemand im Haushalt\nhat einen Grund\nnach dem Gesetz."
   | .gesunken => "Offen: Antrag\nbeim ORF-Service\nstellen (Einkommen\ngesunken)."
   | .zuHoch => "Keine Befreiung:\nEinkommen zu hoch\n(bei mehreren\nPersonen zuerst die\nhöhere Grenze\nprüfen)."
   | .befreiungOffen => "Offen: Bezüge und\nEinkommen prüfen\nund Antrag\nstellen."
   | .zahlung => "Innerhalb 14 Tagen nach\nder Zahlungsaufforderung\n(jährlich), mit SEPA auf\nAntrag alle 2 oder 6\nMonate. Sonst Bescheid\nund bis 10 % Zuschlag.\nBescheid verlangen ist\nmöglich."
   | .einspruch => "Einspruch beim ORF-\nBeitragsservice binnen\nzwei Wochen; der Bescheid\ntritt außer Kraft."
-  | .beschwerde => "Beschwerde an das\nBundesverwaltungsgericht,\nFrist laut Bescheid (meist\nvier Wochen)."
+  | .beschwerde => "Beschwerde an das\nBundesverwaltungsgericht,\nbinnen vier Wochen ab\nZustellung."
   | .bescheidOffen => "Offen: Binnen zwei Wochen\nEinspruch erheben und die\nBelehrung im Bescheid\nlesen."
 
 def Blatt.kennung : Blatt → String
