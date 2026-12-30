@@ -53,6 +53,7 @@ import AustrianLawLean.AVG.DiagrammBescheid
 import AustrianLawLean.ZustG.DiagrammHinterlegung
 import AustrianLawLean.GewO.DiagrammGewerbe
 import AustrianLawLean.GewO.DiagrammBetriebsanlage
+import AustrianLawLean.UStG.DiagrammKleinunternehmer
 import AustrianLawLean.EO.DiagrammPfaendung
 import AustrianLawLean.ZPO.DiagrammEinspruch
 import AustrianLawLean.IO.DiagrammPrivatkonkurs
@@ -344,6 +345,11 @@ def beispiele : List (String × Diagramm) :=
     ("betrieb-verfahren", GewO.DiagrammBetriebsanlage.diagramm3),
     ("betrieb-beginn", GewO.DiagrammBetriebsanlage.diagramm4),
     ("betrieb-gastgarten", GewO.DiagrammBetriebsanlage.diagramm5),
+    ("klein-grenze", UStG.DiagrammKleinunternehmer.diagramm1),
+    ("klein-rechnung", UStG.DiagrammKleinunternehmer.diagramm2),
+    ("klein-bezug", UStG.DiagrammKleinunternehmer.diagramm3),
+    ("klein-waren", UStG.DiagrammKleinunternehmer.diagramm4),
+    ("klein-verzicht", UStG.DiagrammKleinunternehmer.diagramm5),
     ("hinterlegung", ZustG.DiagrammHinterlegung.hinterlegungDiagramm),
     ("zustellung-andere", ZustG.DiagrammHinterlegung.andereDiagramm),
     ("zahlungsbefehl-schreiben", ZPO.DiagrammEinspruch.schreibenDiagramm),

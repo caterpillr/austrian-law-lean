@@ -1,0 +1,20 @@
+digraph "Waren aus der EU (Bild 4 von 5)\nJeden Einkauf einzeln prüfen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Waren aus der EU (Bild 4 von 5)\nJeden Einkauf einzeln prüfen."; labelloc=t; fontname="Helvetica";
+  "sonder" [label="Neues Fahrzeug, Alkohol,\nTabak oder Energie aus\neinem EU-Staat?", URL="docs/AustrianLawLean/UStG/Handelsfaelle.html#AustrianLawLean.UStG.Handelsfaelle.unterErwerbsschwelle", tooltip="Neues Fahrzeug, Alkohol, Tabak oder Energie aus einem EU-Staat?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254357/NOR40254357.html", fillcolor="#dbe9f7"];
+  "uid" [label="Mit UID-Nummer gekauft\noder auf die Schwelle\nverzichtet?", URL="docs/AustrianLawLean/UStG/Handelsfaelle.html#AustrianLawLean.UStG.Handelsfaelle.unterErwerbsschwelle", tooltip="Mit UID-Nummer gekauft oder auf die Schwelle verzichtet?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254357/NOR40254357.html", fillcolor="#f2f2f2"];
+  "elf" [label="EU-Einkäufe voriges Jahr\noder heuer (samt diesem)\nüber 11 000 Euro?", URL="docs/AustrianLawLean/UStG/Handelsfaelle.html#AustrianLawLean.UStG.Handelsfaelle.unterErwerbsschwelle", tooltip="EU-Einkäufe voriges Jahr oder heuer (samt diesem) über 11 000 Euro?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254357/NOR40254357.html", fillcolor="#f2f2f2"];
+  "waren-sonder" [label="Offen: Sonderregeln,\nmeist Steuer in Österreich.\nBeim Finanzamt fragen.", URL="docs/AustrianLawLean/UStG/Handelsfaelle.html#AustrianLawLean.UStG.Handelsfaelle.unterErwerbsschwelle", tooltip="Offen: Sonderregeln, meist Steuer in Österreich. Beim Finanzamt fragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254357/NOR40254357.html", fillcolor="#d0d0d0", peripheries=2];
+  "waren-selbst" [label="Erwerbsteuer in Österreich\nzahlen und dem Finanzamt\nmelden.", URL="docs/AustrianLawLean/UStG/Handelsfaelle.html#AustrianLawLean.UStG.Handelsfaelle.unterErwerbsschwelle", tooltip="Erwerbsteuer in Österreich zahlen und dem Finanzamt melden.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254357/NOR40254357.html", fillcolor="#d0d0d0", peripheries=2];
+  "waren-kein" [label="Keine Erwerbsteuer für\ndiese Ware.", URL="docs/AustrianLawLean/UStG/Handelsfaelle.html#AustrianLawLean.UStG.Handelsfaelle.unterErwerbsschwelle", tooltip="Keine Erwerbsteuer für diese Ware.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40254357/NOR40254357.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Beim Finanzamt oder\nder Steuerberatung fragen,\nbevor Sie abrechnen.", URL="docs/AustrianLawLean/UStG/Kleinunternehmer.html#AustrianLawLean.UStG.Kleinunternehmer.lage", tooltip="Offen: Beim Finanzamt oder der Steuerberatung fragen, bevor Sie abrechnen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40273856/NOR40273856.html", fillcolor="#d0d0d0", peripheries=2];
+  "sonder" -> "waren-sonder" [label="ja"];
+  "sonder" -> "uid" [label="nein"];
+  "uid" -> "waren-selbst" [label="ja"];
+  "uid" -> "elf" [label="nein"];
+  "elf" -> "waren-selbst" [label="ja"];
+  "elf" -> "waren-kein" [label="nein"];
+  "sonder" -> "offen" [label="unklar"];
+}

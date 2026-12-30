@@ -526,8 +526,8 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
 
   **K. Selbstständig**
   - [x] Brauche ich eine Gewerbeberechtigung, und welche? §§ 1, 2, 5, 8, 13, 14, 16, 94, 95, 339, 340 GewO (`GewO.DiagrammGewerbe`).
-  - [ ] Kleinunternehmer: Muss ich Umsatzsteuer verrechnen, lohnt der Verzicht? § 6 UStG (`UStG.Kleinunternehmer.befreit`).
-    Module vorhanden für die Befreiung; die Einkommensteuer-Seite ist eigens zu prüfen.
+  - [x] Kleinunternehmer: Muss ich Umsatzsteuer verrechnen, lohnt der Verzicht? §§ 6, 11, 19 und Art 1 UStG (`UStG.DiagrammKleinunternehmer`).
+    Ob sich der Verzicht lohnt, bleibt offen; die Einkommensteuer ist zurückgehalten.
   - [x] Werkstatt oder Gastgarten: Brauche ich eine Betriebsanlagengenehmigung? §§ 74 bis 81, 359b GewO und 2. Genehmigungsfreistellungsverordnung
     (`GewO.DiagrammBetriebsanlage`, `Freistellungsverordnung`).
 

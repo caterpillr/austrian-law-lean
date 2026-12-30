@@ -6817,6 +6817,7 @@ import AustrianLawLean.UStG.Ausfuhr
 import AustrianLawLean.UStG.Belegformen
 import AustrianLawLean.UStG.Bemessungsaenderung
 import AustrianLawLean.UStG.BinnenmarktUndEinfuhr
+import AustrianLawLean.UStG.DiagrammKleinunternehmer
 import AustrianLawLean.UStG.Differenzbesteuerung
 import AustrianLawLean.UStG.Durchschnittssaetze
 import AustrianLawLean.UStG.EinfuhrVerfahren
