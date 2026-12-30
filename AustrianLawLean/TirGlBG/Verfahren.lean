@@ -8,16 +8,23 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Fassung vom 29. Dezember 2026 (Gesetzesnummer 20001057). Quellen (RIS, Landesnormen, CC BY 4.0): § 11b
 (LTI40056159), § 11c (LTI40056160), § 16 (LTI40054466), § 17 (LTI40054467), § 23 (LTI40056127; vorher LTI40054473), § 42
-(LTI40056137; vorher LTI40054492), § 46 (LTI40056141), § 56 (LTI40056147), § 88 (LTI40056157).
+(LTI40056137; vorher LTI40054492), § 46 (LTI40056141), § 56 (LTI40056147; die Literae b bis d kamen mit dem 12. 11. 2026, vorher LTI40054506), § 88 (LTI40056157).
 
 ## Geltungsbeginn
 
-Das Gesetz gilt seit 1. 6. 2026 (§ 88 Abs 1). Vorgänge davor ergeben `none`; das Vorgängergesetz ist nicht modelliert. § 11b
+Das Gesetz gilt seit 1. 6. 2026 (§ 88 Abs 1). Funktionen mit dem Datum des Vorfalls ergeben davor `none`; das Vorgängergesetz ist nicht modelliert. § 11b
 (Auskunft über Entgelthöhen) wird hier erst ab 12. 11. 2026 angewendet, dem Beginn der im RIS geführten Fassung; eine frühere
 Fassung führt das RIS nicht. Seit 12. 11. 2026 nennt § 42 Abs 1 auch die Verletzung des Diskriminierungsverbotes für Eltern und
 pflegende Angehörige (lit e); die frühere Fassung (LTI40054492) hatte diese Litera nicht.
 
 Die Fristenunterbrechungen des Frühjahrs 2020 (COVID-19) spielen keine Rolle: Das Gesetz gilt erst ab dem 1. 6. 2026.
+
+**Fristende am freien Tag (Annahme):** Für Anträge und Klagen rückt das Ende nach § 33 Abs 2 AVG oder Art 5 EuFrÜb
+(`rechtzeitigAvgOderArt5`; welche der beiden gilt, sagt das Gesetz nicht). Für Höchstfristen, die Dienstgeber, Kommission oder
+Organe binden, sagt weder das Gesetz noch eine Entscheidung, dass sie sich verschieben: zwischen rechnerischem und
+verschobenem Ende `offen` (`rechtzeitigMitOderOhneVerschiebung`).
+
+Funktionen ohne Datum des Vorfalls prüfen den Geltungsbeginn nicht; sie gelten nur für Vorgänge ab dem 1. 6. 2026.
 
 ## Befunde
 
@@ -31,7 +38,17 @@ Die Fristenunterbrechungen des Frühjahrs 2020 (COVID-19) spielen keine Rolle: D
 
 ## Rechtsprechung
 
-Zu diesem Gesetz führt das RIS keine Rechtssätze (Abfrage nach dem Titel am 29. 12. 2026).
+Die Normsuche des VwGH zum Gesetz ergab am 30. 12. 2026 sechs Rechtssätze zu drei Geschäftszahlen. Fünf davon sind gelesen;
+keiner geht für die hier modellierten Regeln über den Gesetzestext hinaus, darum folgt daraus kein eigener Satz.
+
+* VwGH 15. 9. 2025, Ra 2024/12/0055 (ECLI:AT:VWGH:2025:RA2024120055.L01), und VwGH 14. 5. 2025, Ra 2024/12/0082
+  (ECLI:AT:VWGH:2025:RA2024120082.L04): Der Ersatz nach § 17 Abs 2 lit a setzt voraus, dass die Beamtin oder der Beamte bei
+  diskriminierungsfreier Auswahl aufgestiegen wäre; die Dienstbehörde kann das auch mit Beweisen widerlegen, die erst im
+  Schadenersatzverfahren gewonnen wurden. Im Modell ist das die Wahl des `Aufstiegsfall`.
+* VwGH 24. 10. 2023, Ra 2022/12/0080 (ECLI:AT:VWGH:2023:RA2022120080.L01 und L02): Das Gutachten der Gleichbehandlungskommission
+  ist ein Beweismittel; die Beweislastregel des § 24 gilt nur im ordentlichen Rechtsweg. Beides ist hier nicht modelliert.
+* VwGH 14. 5. 2025, Ra 2024/12/0082 (erster Rechtssatz): zur Begründung der Entscheidung über die bessere Eignung
+  (Verfahrensrecht, nicht modelliert).
 
 ## Spannungen
 
@@ -39,8 +56,6 @@ Keine bekannt.
 
 ## Nicht modelliert
 
-* Das Ende einer Frist am freien Tag bei Verfahrensfristen ist als offen zwischen § 33 Abs 2 AVG und Art 5 EuFrÜb gerechnet
-  (`Grundlagen.Fristende.rechtzeitigAvgOderArt5`); welche Regel für die Kommission gilt, sagt das Gesetz nicht.
 * Die Länge der Hemmung nach § 23 Abs 11: Ist sie nicht ausgeschlossen, bleibt ein Antrag nach Fristende `offen`.
 * Die Dienstrechtsgesetze, auf die § 42 Abs 1 lit e und § 46 Abs 1 verweisen; das Verfahren der Kommission (§§ 39 bis 41, 43);
   die Vertrauenspersonen (§ 47, § 88 Abs 6); die statistischen Erhebungen (§ 11e); der Bericht nach § 11c Abs 1 lit a bis g.
@@ -144,7 +159,7 @@ example : antragKommissionTir .gebot ⟨2026, 7, 2⟩ ⟨2026, 7, 1⟩ ⟨2026, 
 Monaten“, zu erstatten. `angemessen` wird nur innerhalb der drei Monate gebraucht; der Beginn ist der Zugang des Vorschlags
 (Lesart, der Text nennt ihn nicht). -/
 def mitteilungRechtzeitigTir (vorschlag mitteilung : Datum) (angemessen : Wertung) : Wertung :=
-  Wertung.und (rechtzeitigAvgOderArt5 (Datum.plusMonate vorschlag 3) mitteilung) angemessen
+  Wertung.und (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate vorschlag 3) mitteilung) angemessen
 
 example : mitteilungRechtzeitigTir ⟨2027, 1, 4⟩ ⟨2027, 4, 6⟩ .ja = .nein := by decide +kernel
 example : mitteilungRechtzeitigTir ⟨2027, 1, 4⟩ ⟨2027, 3, 4⟩ .offen = .offen := by decide +kernel
@@ -154,7 +169,7 @@ example : mitteilungRechtzeitigTir ⟨2027, 1, 4⟩ ⟨2027, 3, 4⟩ .ja = .ja :
 
 /-- § 46 Abs 1: Das erste Schlichtungsgespräch ist binnen vier Wochen ab Antragstellung durchzuführen. -/
 def erstesGespraechRechtzeitigTir (antrag gespraech : Datum) : Wertung :=
-  rechtzeitigAvgOderArt5 (Datum.plusTage antrag 28) gespraech
+  rechtzeitigMitOderOhneVerschiebung (Datum.plusTage antrag 28) gespraech
 
 example : erstesGespraechRechtzeitigTir ⟨2027, 2, 1⟩ ⟨2027, 3, 1⟩ = .ja := by decide +kernel
 example : erstesGespraechRechtzeitigTir ⟨2027, 2, 1⟩ ⟨2027, 3, 2⟩ = .nein := by decide +kernel
@@ -169,13 +184,15 @@ inductive Schlichtung where
 /-- `beendeteGespraeche` zählt die abgehaltenen Gespräche. `none` bei mehr als zwei (§ 46 Abs 5 lässt kein drittes zu). -/
 def schlichtungTir (zurueckgezogen einigung : Bool) (beendeteGespraeche : Nat) : Option Schlichtung :=
   if 2 < beendeteGespraeche then none
-  else if zurueckgezogen || einigung then some (.beendet false)
+  else if einigung then some (.beendet false)
   else if beendeteGespraeche == 2 then some (.beendet true)
+  else if zurueckgezogen then some (.beendet false)
   else some .laeuft
 
 example : schlichtungTir false false 1 = some .laeuft := by decide
 example : schlichtungTir false false 2 = some (.beendet true) := by decide
 example : schlichtungTir true false 1 = some (.beendet false) := by decide
+example : schlichtungTir true false 2 = some (.beendet true) := by decide
 example : schlichtungTir false false 3 = none := by decide
 
 /-! ## Anträge von Beamtinnen und Beamten (§ 23 Abs 6 bis 9) -/
@@ -188,7 +205,7 @@ inductive BeamtenAnspruch where
   | aufstieg
   /-- Abs 8: Rechtsunwirksamkeit der Kündigung einer provisorischen Beamtin oder eines provisorischen Beamten (§ 19 erster Satz). -/
   | kuendigungProvisorisch
-  /-- Abs 9: Belästigung (§ 20), gegen das Land beim Dienstbehörde oder gegen den Belästiger bei Gericht. -/
+  /-- Abs 9: Belästigung (§ 20), gegen das Land bei der Dienstbehörde oder gegen den Belästiger bei Gericht. -/
   | belaestigung
   deriving DecidableEq, Repr
 
@@ -202,11 +219,15 @@ def beamtenEndeTir : BeamtenAnspruch → Datum → Option Datum
 
 /-- Ist der Antrag rechtzeitig? `vorfall` begrenzt die Geltung (ab 1. 6. 2026). `hemmung`: Wurde ein Schlichtungsverfahren oder
 eine Prüfung durch die Kommission beantragt (§ 23 Abs 11)? Steht das nicht fest auf `nein`, ist ein Antrag nach Fristende offen
-(die Länge der Hemmung wird nicht gerechnet). Beim Anspruch ohne genannten Beginn (Abs 6) ist die Antwort offen. -/
+(die Länge der Hemmung wird nicht gerechnet). Beim Anspruch ohne genannten Beginn (Abs 6) `ja`, solange drei Jahre ab dem Vorfall laufen (früher kann die Frist nicht
+beginnen), danach `offen`. -/
 def beamtenRechtzeitigTir (a : BeamtenAnspruch) (vorfall beginn antrag : Datum) (hemmung : Wertung) : Option Wertung :=
   if !Datum.le geltungsbeginn vorfall then none
   else some (match beamtenEndeTir a beginn with
-    | none => .offen
+    | none =>
+      match rechtzeitigAvgOderArt5 (Datum.plusJahre vorfall 3) antrag with
+      | .ja => .ja
+      | _ => .offen
     | some ende =>
       match rechtzeitigAvgOderArt5 ende antrag, hemmung with
       | .nein, .nein => .nein
@@ -221,6 +242,8 @@ example : beamtenRechtzeitigTir .aufstieg ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ ⟨2
 example : beamtenRechtzeitigTir .kuendigungProvisorisch ⟨2027, 2, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 2, 15⟩ .nein = some .ja := by
   decide +kernel
 example : beamtenRechtzeitigTir .kuendigungProvisorisch ⟨2027, 2, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 2, 16⟩ .nein = some .nein := by
+  decide +kernel
+example : beamtenRechtzeitigTir .arbeitsbedingungen ⟨2027, 2, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 2, 2⟩ .nein = some .ja := by
   decide +kernel
 example : beamtenRechtzeitigTir .arbeitsbedingungen ⟨2027, 2, 1⟩ ⟨2027, 2, 1⟩ ⟨2035, 1, 1⟩ .nein = some .offen := by decide
 example : beamtenRechtzeitigTir .belaestigung ⟨2026, 5, 31⟩ ⟨2026, 5, 31⟩ ⟨2026, 7, 1⟩ .nein = none := by decide
@@ -242,7 +265,7 @@ def auskunftEndeTir (v : Verlangen) (verlangt : Datum) : Datum :=
 /-- Ist die Antwort am Tag `antwort` rechtzeitig? `none`: Verlangen vor dem 12. 11. 2026. -/
 def auskunftRechtzeitigTir (v : Verlangen) (verlangt antwort : Datum) : Option Wertung :=
   if !Datum.le pflichtverletzungBeginn verlangt then none
-  else some (rechtzeitigAvgOderArt5 (auskunftEndeTir v verlangt) antwort)
+  else some (rechtzeitigMitOderOhneVerschiebung (auskunftEndeTir v verlangt) antwort)
 
 example : auskunftRechtzeitigTir .auskunft ⟨2027, 1, 11⟩ ⟨2027, 2, 8⟩ = some .ja := by decide +kernel
 example : auskunftRechtzeitigTir .auskunft ⟨2027, 1, 11⟩ ⟨2027, 2, 9⟩ = some .nein := by decide +kernel
@@ -297,7 +320,7 @@ theorem kein_bericht_unter_100_tirol (n jahr : Nat) (h : n < 100) : berichtPflic
 example : berichtPflichtTir (.gemeinde 40) 2040 = .keiner := kein_bericht_unter_100_tirol 40 2040 (by decide)
 
 /-- § 11c Abs 5: Ungerechtfertigte geschlechtsspezifische Entgeltunterschiede sind binnen sechs Monaten nach Berichtserstellung
-zu beheben. `true` heißt: die Abhilfepflicht besteht. -/
+zu beheben. `ja` heißt: die Abhilfepflicht besteht. -/
 def abhilfePflichtTir (unterschiede gerechtfertigt : Wertung) : Wertung :=
   Wertung.und unterschiede (Wertung.nicht gerechtfertigt)
 

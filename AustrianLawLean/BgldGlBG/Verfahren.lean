@@ -7,14 +7,21 @@ import AustrianLawLean.Grundlagen.Fristende
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Fassung vom 29. Dezember 2026 (Gesetzesnummer 20001598). Quellen (RIS, Landesnormen, CC BY 4.0): § 14
-(LBG40029664), § 15 (LBG40029665), § 26 (LBG40029676), § 27 (LBG40029677), § 32 (LBG40029682), § 50 (LBG40029700).
+(LBG40029664), § 15 (LBG40029665), § 26 (LBG40029676), § 27 (LBG40029677), § 32 (LBG40029682), § 50 (LBG40029700), § 67 (LBG40029717).
 
 ## Geltungsbeginn
 
-Das Gesetz gilt seit 1. 10. 2026 (§ 68 Abs 1). Vorgänge davor ergeben `none`; das Bgld. L-GBG und das Bgld. ADG sind nicht
-modelliert, ebenso die Übergangsbestimmungen des § 67 für laufende Verfahren.
+Das Gesetz gilt seit 1. 10. 2026 (§ 68 Abs 1). Funktionen mit dem Datum des Vorfalls ergeben davor `none`; das Bgld. L-GBG und das Bgld. ADG sind nicht
+modelliert, ebenso die Übergangsbestimmungen des § 67 für laufende Verfahren (modelliert ist nur § 67 Abs 9, erstes Berichtsjahr).
 
 Die Fristenunterbrechungen des Frühjahrs 2020 (COVID-19) spielen keine Rolle: Das Gesetz gilt erst ab dem 1. 10. 2026.
+
+**Fristende am freien Tag (Annahme):** Für Anträge und Klagen rückt das Ende nach § 33 Abs 2 AVG oder Art 5 EuFrÜb
+(`rechtzeitigAvgOderArt5`; welche der beiden gilt, sagt das Gesetz nicht). Für Höchstfristen, die Dienstgeber, Kommission oder
+Organe binden, sagt weder das Gesetz noch eine Entscheidung, dass sie sich verschieben: zwischen rechnerischem und
+verschobenem Ende `offen` (`rechtzeitigMitOderOhneVerschiebung`).
+
+Funktionen ohne Datum des Vorfalls prüfen den Geltungsbeginn nicht; sie gelten nur für Vorgänge ab dem 1. 10. 2026.
 
 ## Befunde
 
@@ -23,13 +30,14 @@ Die Fristenunterbrechungen des Frühjahrs 2020 (COVID-19) spielen keine Rolle: D
   Belästigung noch laufen, `nein`, wenn sie auch ab der Kenntnis abgelaufen sind, dazwischen `offen`.
 * **Hemmung.** Schlichtungsverfahren, Prüfungsantrag bei der oder dem Gleichbehandlungsbeauftragten und die Befassung einer
   Kontaktperson hemmen die Fristen des § 50 Abs 4. Die Länge rechnet das Modell nicht: Ein Antrag nach Fristende ist dann `offen`.
-* **Entgeltbericht: Gemeinden ab 250 Bediensteten sind nicht eigens genannt.** § 15 Abs 3 nennt Gemeinden mit 150 bis 249 und
+* **Entgeltbericht: Für Gemeinden ab 250 Bediensteten fehlt der Rhythmus nach 2026.** § 67 Abs 9 Z 1 verlangt den Bericht ab 150
+  Bediensteten erstmals für 2026; § 15 Abs 3 nennt Gemeinden mit 150 bis 249 und
   100 bis 149 und nimmt die unter 100 aus; für größere verweist er nicht, Abs 2 nennt nur die Bedienstetenzahl des Landes. Das
   Modell sagt dort `nichtGenannt`, nicht ‚kein Bericht‘.
 
 ## Rechtsprechung
 
-Zu diesem Gesetz führt das RIS keine Rechtssätze (Abfrage nach dem Titel am 29. 12. 2026).
+Keine Rechtssätze gefunden: VwGH (Norm ‚Bgld GADG‘) und OGH (Suchworte) ohne Treffer (30. 12. 2026).
 
 ## Spannungen
 
@@ -37,14 +45,14 @@ Keine bekannt.
 
 ## Nicht modelliert
 
-* Das Verfahren der Kommission (§§ 48, 51, 52) und die Kontaktpersonen; die Fristen der Organe der Gemeinden nach § 50 Abs 7
-  an die Antragstellerin laufen ab Einlangen, die Rechtsfolge eines Versäumnisses nennt das Gesetz nicht.
+* Das Verfahren der Kommission (§§ 48, 51, 52) und die Kontaktpersonen. Für die Gutachtensfrist der Kommission (§ 50 Abs 7,
+  `gutachtenEndeBgld`) nennt das Gesetz keine Rechtsfolge eines Versäumnisses.
 * Die Länge der Hemmung nach § 32 Abs 11 und § 50 Abs 4.
 * Die Frauenförderung (§§ 18, 19), die Entgeltbewertung (§ 16) und die statistischen Erhebungen (§ 17).
 * Ob eine Auskunft in angemessener Frist kommt und ob Entgeltunterschiede gerechtfertigt sind: Wertungen.
 -/
 
--- Modultabelle: §§ 14, 15, 26, 27, 32 Abs 6 bis 9, 50 Bgld. GADG | `aufstiegErsatzBgld`, `antragKommissionBgld`, `beamtenRechtzeitigBgld`, `berichtPflichtBgld`
+-- Modultabelle: §§ 14, 15, 26, 27, 32 Abs 6 bis 9, 50, 67 Abs 9 Bgld. GADG | `aufstiegErsatzBgld`, `antragKommissionBgld`, `beamtenRechtzeitigBgld`, `berichtPflichtBgld`
 
 namespace AustrianLawLean.BgldGlBG
 
@@ -135,13 +143,14 @@ inductive Gemeinderatsbericht where
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- § 50 Abs 9 am Tag `heute`. -/
+/-- § 50 Abs 9 am Tag `heute`. `befolgt`: **innerhalb der zwei Monate** nachgekommen. Die zwei Monate zählen ab dem Tag des
+Vorschlags (Lesart, der Text nennt den Beginn nicht). -/
 def gemeinderatsberichtBgld (gemeindeOrgan : Bool) (vorschlag heute : Datum) (befolgt : Wertung) : Gemeinderatsbericht :=
   if !gemeindeOrgan then .nichtGeregelt
   else match befolgt with
     | .ja => .nein
     | w =>
-      match rechtzeitigAvgOderArt5 (Datum.plusMonate vorschlag 2) heute with
+      match rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate vorschlag 2) heute with
       | .ja => .nochNicht
       | .nein => if w == .nein then .berichten else .offen
       | .offen => .offen
@@ -172,11 +181,15 @@ def beamtenEndeBgld : BeamtenAnspruch → Datum → Option Datum
   | .kuendigungProvisorisch, beginn => some (Datum.plusTage beginn 14)
   | .belaestigung, beginn => some (Datum.plusJahre beginn 3)
 
-/-- Wie bei der Kommission: `hemmung` nach § 32 Abs 11; steht sie nicht fest auf `nein`, bleibt ein Antrag nach Fristende offen. -/
+/-- `hemmung` nach § 32 Abs 11 (Schlichtungsverfahren oder Prüfungsantrag); steht sie nicht fest auf `nein`, bleibt ein Antrag nach
+Fristende offen. Ohne genannten Beginn (Abs 6) `ja`, solange drei Jahre ab dem Vorfall laufen, danach `offen`. -/
 def beamtenRechtzeitigBgld (a : BeamtenAnspruch) (vorfall beginn antrag : Datum) (hemmung : Wertung) : Option Wertung :=
   if !Datum.le geltungsbeginn vorfall then none
   else some (match beamtenEndeBgld a beginn with
-    | none => .offen
+    | none =>
+      match rechtzeitigAvgOderArt5 (Datum.plusJahre vorfall 3) antrag with
+      | .ja => .ja
+      | _ => .offen
     | some ende =>
       match rechtzeitigAvgOderArt5 ende antrag, hemmung with
       | .nein, .nein => .nein
@@ -198,7 +211,7 @@ example : beamtenRechtzeitigBgld .belaestigung ⟨2026, 9, 30⟩ ⟨2026, 9, 30�
 Antrag gestellt wird“; eine Klarstellung „binnen angemessener Frist, längstens binnen zwei Monaten“. Dieselbe Grenze für beide. -/
 def auskunftRechtzeitigBgld (verlangt antwort : Datum) (angemessen : Wertung) : Option Wertung :=
   if !Datum.le geltungsbeginn verlangt then none
-  else some (Wertung.und (rechtzeitigAvgOderArt5 (Datum.plusMonate verlangt 2) antwort) angemessen)
+  else some (Wertung.und (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate verlangt 2) antwort) angemessen)
 
 example : auskunftRechtzeitigBgld ⟨2027, 1, 4⟩ ⟨2027, 3, 4⟩ .ja = some .ja := by decide +kernel
 example : auskunftRechtzeitigBgld ⟨2027, 1, 4⟩ ⟨2027, 3, 5⟩ .ja = some .nein := by decide +kernel
@@ -220,28 +233,28 @@ inductive Bericht where
   | nichtGenannt
   deriving DecidableEq, Repr
 
-/-- § 15 Abs 2 und 3. Für das Land: jedes Kalenderjahr; 2026 ist offen (`nichtGenannt`), weil das Gesetz erst am 1. 10. 2026
-in Kraft tritt und kein erstes Berichtsjahr nennt. 150 bis 249: 2026, 2029, 2032 …; 100 bis 149: 2030, 2033 …; unter 100 frei;
-ab 250 nicht genannt. -/
+/-- § 15 Abs 2 und 3, § 67 Abs 9. Land: jedes Kalenderjahr, erstmals 2026. 150 bis 249: 2026, 2029, 2032 …; 100 bis 149: 2030,
+2033 …; unter 100 frei. Gemeinden ab 250: erstmals 2026 (§ 67 Abs 9 Z 1), für spätere Jahre nennt § 15 Abs 3 sie nicht. -/
 def berichtPflichtBgld (t : Traeger) (jahr : Nat) : Bericht :=
   if jahr < 2026 then .keiner
   else match t with
-    | .land => if jahr == 2026 then .nichtGenannt else .faellig ⟨jahr + 1, 6, 7⟩
+    | .land => .faellig ⟨jahr + 1, 6, 7⟩
     | .gemeinde n =>
       if n < 100 then .freiwillig
-      else if 250 ≤ n then .nichtGenannt
+      else if 250 ≤ n then (if jahr == 2026 then .faellig ⟨2027, 6, 7⟩ else .nichtGenannt)
       else if 150 ≤ n then
         if (jahr - 2026) % 3 == 0 then .faellig ⟨jahr + 1, 6, 7⟩ else .keiner
       else
         if 2030 ≤ jahr && (jahr - 2030) % 3 == 0 then .faellig ⟨jahr + 1, 6, 7⟩ else .keiner
 
-example : berichtPflichtBgld .land 2026 = .nichtGenannt ∧ berichtPflichtBgld .land 2027 = .faellig ⟨2028, 6, 7⟩ := by decide
+example : berichtPflichtBgld .land 2026 = .faellig ⟨2027, 6, 7⟩ ∧ berichtPflichtBgld .land 2027 = .faellig ⟨2028, 6, 7⟩ := by decide
 example : berichtPflichtBgld (.gemeinde 99) 2030 = .freiwillig := by decide
 example : berichtPflichtBgld (.gemeinde 100) 2026 = .keiner ∧ berichtPflichtBgld (.gemeinde 149) 2030 = .faellig ⟨2031, 6, 7⟩ := by
   decide
 example : berichtPflichtBgld (.gemeinde 150) 2026 = .faellig ⟨2027, 6, 7⟩ ∧ berichtPflichtBgld (.gemeinde 249) 2027 = .keiner := by
   decide
-example : berichtPflichtBgld (.gemeinde 250) 2027 = .nichtGenannt := by decide
+example : berichtPflichtBgld (.gemeinde 250) 2026 = .faellig ⟨2027, 6, 7⟩ ∧
+    berichtPflichtBgld (.gemeinde 250) 2027 = .nichtGenannt := by decide
 
 /-- § 15 Abs 6: Ungerechtfertigte geschlechtsspezifische Entgeltunterschiede sind binnen sechs Monaten nach Berichterstellung zu
 beheben. -/

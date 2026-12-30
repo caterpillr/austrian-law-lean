@@ -30,7 +30,7 @@ Live übertragene zeitbasierte Medien sind immer ausgenommen.
 * Die Anforderungen selbst (Verordnung, Norm EN 301 549), die Erklärung zur Barrierefreiheit (Mustererklärung), die Überwachung
   und die Beschwerdestelle.
 * Ob Karten, Inhalte Dritter, Kulturerbestücke oder eine unverhältnismäßige Belastung vorliegen: Eingaben als Wertung.
-* Die Beginnzeitpunkte der Pflicht nach Art der Website (Übergangsrecht der Vorgängergesetze).
+* Die Beginnzeitpunkte der Pflicht nach Art der Website (Kärnten: § 78 Abs 4 K-LGlBG 2022).
 -/
 
 namespace AustrianLawLean.Grundlagen.LandesWebzugang
@@ -104,7 +104,7 @@ def ausgenommen (land : Land) (i : Inhalt) : Wertung :=
       (Wertung.oder i.sonstigeAusnahme i.unverhaeltnismaessig))
 
 /-- Die Frist für die Antwort auf eine Mängelmeldung oder eine Anfrage zu ausgenommenen Inhalten: letzter Tag nach dem Eingang,
-ohne Verschiebung auf einen Werktag. -/
+ohne Verschiebung auf einen Werktag (Lesart: ob sich diese Höchstfrist an einem freien Tag verlängert, sagt kein Text). -/
 def antwortEnde (land : Land) (eingang : Datum) : Datum :=
   match land with
   | .burgenland => Datum.plusTage eingang 28
