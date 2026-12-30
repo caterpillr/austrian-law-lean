@@ -17,6 +17,7 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Geltungsbeginn
 
+* § 4 Abs 2 (`suchbegriffZulaessig`) und § 5 Abs 1 (`aufbewahrungNoetig`) haben keinen Stichtag: Sie gelten für die geltende Fassung.
 * § 4 Abs 5 in der Fassung seit 23. 1. 2021 (BGBl. I Nr. 25/2021, § 15 Abs 6). Vor diesem Tag ist die Schranke `offen`.
 * § 7: die Strafbarkeit „Pflichten des § 3“ gilt seit 20. 7. 2022 (`NOR40246335`); vom 2. 8. 2016 bis 19. 7. 2022 nennt § 7 nur die
   ‚Übermittlungspflicht des § 3‘ (RIS-Text der Fassung 2016 bis 2022). Vor dem 2. 8. 2016 ist nichts gelesen: `offen`.
@@ -29,8 +30,8 @@ Keine Rechtsauskunft. Siehe README.
   in einer Außenprüfung und in anderen Verfahren gilt sie nicht.
 * **Satz:** Ein Suchbegriff ist nur zulässig, wenn er eine konkrete Person, ein konkretes Konto oder ein konkretes Schließfach
   nennt (`suchbegriffZulaessig`, § 4 Abs 2 Satz 1 „dürfen nur …“).
-* **Satz:** Wer die Meldepflicht nach § 3 vorsätzlich verletzt, wird mit bis zu 200 000 Euro bestraft; das Gericht ahndet es nie
-  (`strafbarNach7`, § 7 Abs 1 und Abs 3). Der Strafrahmen ist in beiden Fassungen gleich (`hoechststrafe`).
+* **Satz:** Wer die Meldepflicht nach § 3 vorsätzlich verletzt, wird mit bis zu 200 000 Euro bestraft; vom Gericht wird es nicht geahndet (§ 7 Abs 3, ab der Fassung 2016)
+  (`strafbarNach7`, § 7 Abs 1 und Abs 3). `hoechststrafe` nennt die Beträge ohne Stichtag (in beiden gelesenen Fassungen gleich).
 * **Satz:** Die Daten eines Kontos im Jahr j der Auflösung sind bis zum Ende des Jahres j+10 aufzubewahren (`aufbewahrungNoetig`, § 5 Abs 1).
   Lesart: zehn Jahre ab dem 31. Dezember des Auflösungsjahres, also bis einschließlich 31. Dezember des zehnten Folgejahres.
 
@@ -59,14 +60,15 @@ Absätzen 2 und 5 und zu § 5 Abs 1 und § 7 gibt es keinen Rechtssatz; die Tref
   nicht modelliert.
 * § 4 Abs 3 (Protokollierung, zehn Jahre aufbewahren, dann löschen) und § 4 Abs 4 und 6 (Auskunftsrecht und Information der
   Abgabepflichtigen): Ordnungs- und Auskunftspflichten ohne eigene Frist außer der genannten.
-* § 4 Abs 3a (Einzelfall, eigenes Personal): Organisation ohne Rechtsfolge in diesem Modul.
+* § 4 Abs 1a (Europol und Geldwäschemeldestelle), § 4 Abs 3a (Auskunft „nur im Einzelfall“ und durch eigens ermächtigtes Personal: eine
+  Voraussetzung, die hier nicht geprüft ist) und § 4 Abs 7 (Verfassungsmehrheit).
+* §§ 1 bis 3 (Register, Daten, Meldepflichten) und § 6 (Verordnung); § 3 kommt nur als Art der Pflicht in § 7 vor.
 * § 5 Abs 2 bis 5 (Verantwortlicher, Auftragsverarbeiterin, Auswertungen, Kennzeichnung erloschener Konten): eigene Regeln, nicht modelliert.
-* § 7 Abs 2 (grobe Fahrlässigkeit) ist im Befund oben nur als Strafrahmen von 100 000 Euro modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4 Abs 2 und 5, 5 Abs 1, 7 KontRegG (Kontenregister) | `abs5Schranke`, `suchbegriffZulaessig`, `aufbewahrungNoetig`, `strafbarNach7`
+-- Modultabelle: §§ 4 Abs 2 und 5, 5 Abs 1, 7 KontRegG (Kontenregister) | `abs5_drei_angaben_noetig`, `gericht_ahndet_nicht_ab_2016`, `strafbar_grenze_2022`
 
 set_option autoImplicit false
 
@@ -135,7 +137,7 @@ def suchbegriffZulaessig : Suchbegriff → Bool
   | .kategorie => false
   | _ => true
 
-/-- § 5 Abs 1: die Daten sind „zehn Jahre ab Ablauf des Jahres der Auflösung“ aufzubewahren.
+/-- § 5 Abs 1 (ohne Stichtag, geltende Fassung): die Daten sind „zehn Jahre ab Ablauf des Jahres der Auflösung“ aufzubewahren.
 Lesart: das letzte Jahr ist das zehnte Jahr nach dem Auflösungsjahr (bis 31. 12.). -/
 def letztesAufbewahrungsjahr (aufloesung : Datum) : Nat :=
   aufloesung.jahr + 10
@@ -165,7 +167,7 @@ inductive Ahndung where
   | gericht
   deriving DecidableEq, Repr
 
-/-- Höchstbetrag der Geldstrafe in Euro nach § 7 Abs 1 und 2 (in beiden Fassungen gleich).
+/-- Höchstbetrag der Geldstrafe in Euro nach § 7 Abs 1 und 2 (ohne Stichtag; ob die Tat strafbar ist, sagt `strafbarNach7`).
 Bei leichter Fahrlässigkeit nennt § 7 keinen Betrag. -/
 def hoechststrafe : Schuld → Option Nat
   | .vorsatz => some 200000
@@ -174,7 +176,7 @@ def hoechststrafe : Schuld → Option Nat
 
 /-- Ist die Verletzung nach § 7 strafbar? Die Fassung am Tag `stichtag` bestimmt, welche Pflichten genannt sind:
 vom 2. 8. 2016 bis 19. 7. 2022 nur die Übermittlungspflicht, seit 20. 7. 2022 alle Pflichten des § 3.
-Gericht: `nein` (§ 7 Abs 3). Leichte Fahrlässigkeit ist in § 7 nicht genannt: `offen`. Vor dem 2. 8. 2016 `offen`.
+Gericht: `nein` heißt nicht zuständig, nicht straflos (§ 7 Abs 3). Leichte Fahrlässigkeit ist in § 7 nicht genannt: `offen`. Vor dem 2. 8. 2016 `offen`.
 Andere Pflichten vor dem 20. 7. 2022 sind `offen`, weil der Text sie nicht nennt und die Frage nach anderen Vorschriften offen bleibt. -/
 def strafbarNach7 (stichtag : Datum) (p : Pflicht) (s : Schuld) (a : Ahndung) : Wertung :=
   if stichtag.lt fassung2016 then .offen
@@ -202,11 +204,12 @@ theorem abs5_drei_angaben_noetig (a : Abs5Angaben) (h : abs5SchrankeFrei .veranl
   simp only [abs5SchrankeFrei, Bool.and_eq_true] at h
   exact ⟨h.1.1, h.1.2, h.2⟩
 
-/-- § 4 Abs 2: eine Kategorie ist nie ein zulässiger Suchbegriff. -/
+/-- § 4 Abs 2: eine Kategorie ist kein zulässiger Suchbegriff (entfaltet die Definition). -/
 theorem suchbegriff_kategorie_nein : suchbegriffZulaessig .kategorie = false := rfl
 
-/-- § 7 Abs 3: das Gericht ahndet nie, unabhängig von Pflicht und Schuld; vor dem 2. 8. 2016 ist die Fassung nicht gelesen (`offen`). -/
-theorem gericht_ahndet_nie (stichtag : Datum) (p : Pflicht) (s : Schuld)
+/-- § 7 Abs 3: ab 2. 8. 2016 ist für das Gericht unabhängig von Pflicht und Schuld `nein` (das Gericht ist nicht zuständig; strafbar
+bleibt die Tat vor der Finanzstrafbehörde); vor dem 2. 8. 2016 ist die Fassung nicht gelesen (`offen`). -/
+theorem gericht_ahndet_nicht_ab_2016 (stichtag : Datum) (p : Pflicht) (s : Schuld)
     (h : stichtag.lt fassung2016 = false) :
     strafbarNach7 stichtag p s .gericht = .nein := by
   unfold strafbarNach7

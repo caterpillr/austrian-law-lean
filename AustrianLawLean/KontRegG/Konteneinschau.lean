@@ -11,7 +11,7 @@ werden nach ihren Inkrafttretensdaten im Abschnitt Geltungsbeginn genannt.
 
 Das Modul rechnet, **wann die Abgabenbehörde im Ermittlungsverfahren Auskunft über Tatsachen einer Geschäftsverbindung
 von Kreditinstituten verlangen darf** (§ 8 Abs 1), **ob die Schranke für das Veranlagungsverfahren greift** (§ 8 Abs 3),
-**ob ein Verlangen mit den vorgelegten Unterlagen zur Bewilligung kommen kann** (§ 9 Abs 2) und **ob ein Verwertungsverbot
+**ob die Unterlagen für die Bewilligung vollständig vorliegen** (§ 9 Abs 2) und **ob ein Verwertungsverbot
 nach § 9 Abs 5 besteht**.
 
 Keine Rechtsauskunft. Siehe README.
@@ -25,26 +25,32 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Sätze und Beispiele
 
-* **Satz:** Das Auskunftsverlangen nach § 8 Abs 1 setzt ein Ermittlungsverfahren nach § 165 BAO voraus und die drei
-  Voraussetzungen zusammen: Zweifel (Z 1), Eignung (Z 2) und Verhältnismäßigkeit (Z 3) (`abs1`).
-* **Satz:** Im Veranlagungsverfahren (Einkommen-, Körperschaft- und Umsatzsteuer) außerhalb einer Außenprüfung ist das Verlangen
-  nur zulässig, wenn nach einem Ergänzungsauftrag Zweifel bleiben, die Behörde Bedenken hat, Ermittlungen einleitet und der
-  Abgabepflichtige vorher gehört wurde (`abs3SchrankeFrei`, § 8 Abs 3 Satz 1).
-* **Satz:** Ist der Abgabepflichtige nicht Inhaber des Kontos, darf das schriftliche Verlangen erst nach der Stellungnahme des
-  Inhabers gestellt werden (`abs4Wert`, § 8 Abs 4 Satz 1: „erst dann gestellt werden, wenn der Inhaber des Kontos vorher Gelegenheit zur Stellungnahme hatte“).
-* **Satz:** Ein Verlangen braucht die Bewilligung des Bundesfinanzgerichts und die Unterlagen nach § 9 Abs 2 (`vorlageReicht`).
-  Fehlt eine Unterlage, ist die Vorlage nicht vollständig.
-* **Satz:** Hat das Bundesfinanzgericht eine Konteneinschau zu Unrecht bewilligt, gilt ein Verwertungsverbot für die dabei
-  gewonnenen Beweise im selben Verfahren (`verwertungsverbot`, § 9 Abs 5).
+* **Satz:** Ist die Auskunft im Veranlagungsverfahren zulässig (`ja`), dann liegen Ergänzungsauftrag, verbliebene Zweifel, Bedenken,
+  Ermittlungen und Stellungnahme vor und § 8 Abs 1 ist erfüllt (`veranlagung_ja_braucht_alles`, § 8 Abs 1 und 3).
+* **Satz:** Ist der Abgabepflichtige nicht Inhaber des Kontos, ist die Auskunft ohne vorherige Gelegenheit des Inhabers zur Stellungnahme
+  nie `ja` (`nichtInhaber_ohne_gehoer`, § 8 Abs 4 Satz 1: „erst dann gestellt werden, wenn der Inhaber des Kontos vorher Gelegenheit zur Stellungnahme hatte“).
+* **Satz:** Ohne Ermittlungsverfahren ist § 8 Abs 1 nicht erfüllt (`abs1_ohne_ermittlung`; entfaltet die Definition).
+* **Satz:** Ab dem 2. 7. 2026 gibt § 9 Abs 5 ohne überschießende Auskunft genau dann ein Verwertungsverbot, wenn das Bundesfinanzgericht
+  zu Unrecht bewilligt sieht (`verwertung_ja_gdw`).
+* **Rechtsprechungssatz:** Eine Auskunft, die über die eingeschränkte Bewilligung hinausgeht, unterliegt dem Verwertungsverbot, auch wenn
+  kein Rekurs entschieden ist (`ueberschiessend_verboten`, VwGH Ra 2023/13/0036, ECLI:AT:VWGH:2023:RA2023130036.L05).
+
+## Lesarten
+
+* **§ 8 Abs 3, Ergänzungsauftrag.** Der Wortlaut sagt „nach Ausräumung von Zweifeln durch einen Ergänzungsauftrag“. Ob die Zweifel nach
+  dem Ergänzungsauftrag verbleiben müssen oder ob er nur ergangen sein muss, sagt er nicht klar: Ist er ergangen und sind die Zweifel
+  ausgeräumt, bleibt die Antwort `offen` (`ergaenzung_ohne_zweifel_offen`); ohne Ergänzungsauftrag `nein`.
+* **§ 8 Abs 1, § 165 BAO.** Das Gesetz verlangt das Ermittlungsverfahren nach Maßgabe des § 165 BAO; danach sollen andere Personen erst befragt werden,
+  wenn die Verhandlungen mit dem Abgabepflichtigen nicht zum Ziel führen oder keinen Erfolg versprechen. § 165 BAO ist eine Sollvorschrift;
+  welche Folge ein Verstoß hat, sagt § 8 nicht. Ist diese Nachrangigkeit nicht gewahrt oder offen, ist das Ergebnis deshalb höchstens `offen`.
 
 ## Befunde
 
-* **Befund:** Die Schranke des § 8 Abs 3 ist eine Ausnahme vom Verbot im Veranlagungsverfahren. Ohne die Ausnahme ist die Auskunft
-  dort `nein`, nicht `offen`; das gilt nur ab dem 23. 1. 2021 und nicht für Außenprüfungen.
+* **Befund:** Im Veranlagungsverfahren (außerhalb einer Außenprüfung) ist die Bankauskunft ohne Ergänzungsauftrag, Bedenken,
+  Ermittlungen nach § 161 Abs 2 BAO oder vorherige Stellungnahme `nein`, ab dem 23. 1. 2021.
 * **Befund:** § 9 Abs 3 nennt „tunlichst binnen 3 Tagen“ für die Entscheidung des Bundesfinanzgerichts. Das ist eine Sollvorschrift
   ohne Rechtsfolge; das Modell rechnet daraus keine Frist.
-* **Befund:** Das Verwertungsverbot nach § 9 Abs 5 greift nur, wenn das Bundesfinanzgericht im Rekurs entschieden hat, dass die
-  Einschau zu Unrecht bewilligt war. Ist der Rekurs anhängig, bleibt es `offen`.
+* **Befund:** Ist der Rekurs nach § 9 Abs 4 anhängig, bleibt das Verwertungsverbot `offen`, soweit keine überschießende Auskunft vorliegt.
 
 ## Rechtsprechung
 
@@ -52,29 +58,28 @@ Abfragen am 30. 12. 2026 nach Norm, Gerichte Vwgh, Vfgh, Lvwg und Justiz: § 8 (
 Zu § 8 Abs 3 (Veranlagung) gibt es keinen Rechtssatz.
 
 * **VwGH Ro 2022/13/0031** (ECLI:AT:VWGH:2022:RO2022130031.J07, 15. 12. 2022): Die Voraussetzungen werden »auf Basis aller dieser vorzulegenden Unterlagen« geprüft,
-  nicht nur auf dem Auskunftsverlangen (Z 2). Das stützt `vorlageReicht`: eine fehlende Unterlage verhindert die Bewilligung.
+  nicht nur auf dem Auskunftsverlangen. Das Modell prüft nur, ob die Unterlagen vorliegen (`vorlageVollstaendigAb`).
 * **VwGH Ro 2022/13/0031** (J08, J04): Auskunftsverlangen nach § 143 BAO sind verfahrensleitende Verfügungen; die Entscheidung des Senats über einen Rekurs
   nach § 9 Abs 4 ist durch die »Sache« eingeschränkt, nämlich »auf Basis - ausschließlich - der von der Abgabenbehörde vorzulegenden Unterlagen«.
-  Das Modell nennt das nicht; es verlangt nur die Vorlage.
+  Das Modell nennt das nicht.
 * **VwGH Ra 2023/13/0036** (ECLI:AT:VWGH:2023:RA2023130036.L03, 28. 6. 2023): Dass das Gericht nur »zur Gänze« bewilligen oder verweigern darf,
-  »ergibt sich aus dem Wortlaut des Gesetzes nicht«. Das Modell fragt nur nach dem ganzen Verlangen; eine Teilbewilligung bleibt außerhalb.
+  »ergibt sich aus dem Wortlaut des Gesetzes nicht«. Eine Teilbewilligung (weniger als beantragt) ist also möglich; das Modell rechnet sie nicht.
+* **VwGH Ra 2023/13/0036** (ECLI:AT:VWGH:2023:RA2023130036.L05): Bei einer überschießenden Auskunft »unterliegt diese überschießende Auskunft im Abgabenverfahren einem Verwertungsverbot« (`ueberschiessend_verboten`). Der Rechtssatz erging zur Fassung vor dem 2. 7. 2026; das Modell wendet ihn ab diesem Tag an.
 
 ## Nicht modelliert
 
 * § 8 Abs 1a (Amt für Betrugsbekämpfung, Verfahren zu Scheinunternehmen nach § 8 SBBG): eigene Voraussetzungen; hier nicht geprüft.
-* § 8 Abs 2 (Schriftform, Unterfertigung durch den Leiter, Dokumentation): die Unterfertigung geht als Tatsache in die Vorlage
-  nach § 9 Abs 2 Z 2 ein; die Zuständigkeit der Unterfertiger (Bereichsleiter, Fachbereichsleiter) ist nicht geprüft.
-* § 8 Abs 3 Satz 2 und 3 (Würdigung aktenkundig; § 8 Abs 1 sinngemäß): Dokumentation ohne eigene Rechtsfolge; § 8 Abs 1 gilt in `abs3SchrankeFrei`
-  über `auskunftZulaessig` ohnehin.
-* § 9 Abs 1, 3 und 4 (Einzelrichter, Entscheidungsfrist „tunlichst“, Rekurs an einen Senat): Zuständigkeit und Sollvorschrift.
-* Teilbewilligung eines Verlangens (VwGH Ra 2023/13/0036, L03): offen, siehe Rechtsprechung.
-* § 8 Abs 4 Satz 2 (Stellungnahme und Würdigung aktenkundig) und die Mitteilung an das Kreditinstitut (VwGH Ra 2023/13/0036, L05: nur der Spruch): Dokumentation und Mitteilung, nicht modelliert.
-* § 10 und § 11 (Rechtsschutzbeauftragter): Pflichten gegenüber einer Stelle, nicht modelliert.
+* § 8 Abs 2 (Schriftform, Unterfertigung, Dokumentation): die Unterfertigung geht als Tatsache in die Vorlage nach § 9 Abs 2 Z 2 ein;
+  die Zuständigkeit der Unterfertiger ist nicht geprüft.
+* § 8 Abs 3 Satz 2 (Würdigung aktenkundig): Dokumentation ohne eigene Rechtsfolge.
+* § 8 Abs 4 Satz 2 (Stellungnahme und Würdigung aktenkundig) und die Mitteilung an das Kreditinstitut (VwGH Ra 2023/13/0036, L05).
+* § 9 Abs 1, 3 und 4 (Einzelrichter, Entscheidungsfrist „tunlichst“, Rekurs an einen Senat), die Bewilligung selbst und die Teilbewilligung.
+* § 10 und § 11 (Rechtsschutzbeauftragter).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 8 und 9 KontRegG (Konteneinschau) | `auskunftZulaessig`, `vorlageReicht`, `verwertungsverbot`
+-- Modultabelle: §§ 8 und 9 KontRegG (Konteneinschau) | `veranlagung_ja_braucht_alles`, `nichtInhaber_ohne_gehoer`, `ueberschiessend_verboten`
 
 set_option autoImplicit false
 
@@ -93,7 +98,7 @@ def fassung2026 : Datum := ⟨2026, 7, 2⟩
 /-- Die Tatsachen und Wertungen für § 8 Abs 1 Z 1 bis 3. Tatsachen sind `Bool` ohne Voreinstellung, Wertungen `Wertung`
 ohne Voreinstellung; jede Angabe muss aus den Akten oder einer ausgewiesenen Annahme kommen. -/
 structure Auskunft where
-  /-- In einem Ermittlungsverfahren nach § 165 BAO (Tatsache). -/
+  /-- Die Auskunft wird in einem Ermittlungsverfahren verlangt (Tatsache). -/
   imErmittlungsverfahren : Bool
   /-- Begründete Zweifel an der Richtigkeit der Angaben des Abgabepflichtigen (Z 1, Wertung). -/
   zweifel : Wertung
@@ -105,6 +110,8 @@ structure Auskunft where
   geeignet : Wertung
   /-- Der Eingriff steht nicht außer Verhältnis zum Zweck (Z 3, Wertung). -/
   verhaeltnismaessig : Wertung
+  /-- Die Nachrangigkeit nach § 165 BAO ist gewahrt: die Verhandlungen mit dem Abgabepflichtigen führen nicht zum Ziel oder versprechen keinen Erfolg (Wertung). -/
+  nachrangigkeit : Wertung
   /-- Der Abgabepflichtige ist nicht Inhaber des Kontos, sondern vertretungsbefugt, Treugeber oder wirtschaftlicher Eigentümer (§ 8 Abs 4). -/
   nichtInhaber : Bool
   /-- Der Inhaber hatte vorher Gelegenheit zur Stellungnahme (§ 8 Abs 4). -/
@@ -112,8 +119,10 @@ structure Auskunft where
 
 /-- Die Angaben für § 8 Abs 3 Satz 1: Ausnahme im Veranlagungsverfahren außerhalb einer Außenprüfung. -/
 structure Abs3Angaben where
-  /-- Lesart: nach einem Ergänzungsauftrag nach § 161 Abs 1 BAO sind die Zweifel nicht ausgeräumt (Tatsache). -/
-  ergaenzungsErfolglos : Bool
+  /-- Ein Ergänzungsauftrag nach § 161 Abs 1 BAO ist ergangen (Tatsache). -/
+  ergaenzungsauftrag : Bool
+  /-- Die Zweifel sind danach nicht ausgeräumt (Tatsache). -/
+  zweifelVerblieben : Bool
   /-- Die Abgabenbehörde hat Bedenken gegen die Richtigkeit der Abgabenerklärung (Tatsache). -/
   bedenken : Bool
   /-- Ermittlungen gemäß § 161 Abs 2 BAO sind eingeleitet (Tatsache). -/
@@ -125,18 +134,23 @@ structure Abs3Angaben where
 def z1 (a : Auskunft) : Wertung :=
   Wertung.oder a.zweifel (if a.keineAngabenTrotzAufforderung then a.annahme else .nein)
 
-/-- § 8 Abs 1: „wenn … 1., 2. und 3.“, im Ermittlungsverfahren nach § 165 BAO. Ohne Ermittlungsverfahren `nein`. -/
+/-- § 8 Abs 1: „wenn … 1., 2. und 3.“, im Ermittlungsverfahren. Ohne Ermittlungsverfahren `nein`. Ist die Nachrangigkeit nach § 165 BAO
+nicht gewahrt oder offen, ist das Ergebnis höchstens `offen` (Lesart, siehe Kopf). -/
 def abs1 (a : Auskunft) : Wertung :=
   if a.imErmittlungsverfahren then
-    Wertung.und (z1 a) (Wertung.und a.geeignet a.verhaeltnismaessig)
+    Wertung.und (Wertung.und (z1 a) (Wertung.und a.geeignet a.verhaeltnismaessig)) (Wertung.oder a.nachrangigkeit .offen)
   else .nein
 
-/-- § 8 Abs 3 Satz 1: im Veranlagungsverfahren außerhalb einer Außenprüfung nur mit Ausnahme.
-Lesart: für Außenprüfungen und andere Verfahren steht die Schranke nicht entgegen. -/
-def abs3SchrankeFrei (v : Verfahren) (b : Abs3Angaben) : Bool :=
+/-- § 8 Abs 3 Satz 1: im Veranlagungsverfahren außerhalb einer Außenprüfung nur mit Ausnahme. Ohne Ergänzungsauftrag, Bedenken,
+Ermittlungen oder Stellungnahme `nein`; sind nach dem Ergänzungsauftrag die Zweifel ausgeräumt, `offen` (Lesart, siehe Kopf).
+Für Außenprüfungen und andere Verfahren steht die Schranke nicht entgegen (Lesart). -/
+def abs3Schranke (v : Verfahren) (b : Abs3Angaben) : Wertung :=
   match v with
-  | .veranlagung => b.ergaenzungsErfolglos && b.bedenken && b.ermittlung && b.stellungnahme
-  | _ => true
+  | .veranlagung =>
+    if b.ergaenzungsauftrag && b.bedenken && b.ermittlung && b.stellungnahme then
+      (if b.zweifelVerblieben then .ja else .offen)
+    else .nein
+  | _ => .ja
 
 /-- § 8 Abs 4 Satz 1: „erst dann gestellt werden, wenn der Inhaber des Kontos vorher Gelegenheit zur Stellungnahme hatte“.
 Ist der Abgabepflichtige nicht Inhaber, ist das Verlangen ohne Stellungnahme des Inhabers `nein`; vor dem 24. 12. 2025 `offen`. -/
@@ -145,13 +159,11 @@ def abs4Wert (stichtag : Datum) (a : Auskunft) : Wertung :=
     abFassung fassung2025 stichtag (if a.inhaberGehoert then .ja else .nein)
   else .ja
 
-/-- Ist ein Auskunftsverlangen nach § 8 zulässig? Nicht geprüft: die Bewilligung durch das Bundesfinanzgericht (§ 9) und die Form nach § 8 Abs 2 (dafür `vorlageReicht`). Die Schranke des Abs 3 (Veranlagung) und Abs 1 und Abs 4
-stehen nebeneinander; Abs 1 gilt nach Abs 3 Satz 3 „sinngemäß“. Vor dem 23. 1. 2021 `offen`. -/
+/-- Ist ein Auskunftsverlangen nach § 8 Abs 1 zulässig? Nicht geprüft: § 8 Abs 1a, die Bewilligung durch das Bundesfinanzgericht (§ 9)
+und die Form nach § 8 Abs 2. Schranke des Abs 3 und Abs 1 stehen nebeneinander (Abs 3 Satz 3: Abs 1 gilt „sinngemäß“), dazu Abs 4.
+Vor dem 23. 1. 2021 `offen`. -/
 def auskunftZulaessig (stichtag : Datum) (v : Verfahren) (a : Auskunft) (b : Abs3Angaben) : Wertung :=
-  if abs3SchrankeFrei v b then
-    Wertung.und (abFassung fassung2021 stichtag (abs1 a)) (abs4Wert stichtag a)
-  else
-    abFassung fassung2021 stichtag .nein
+  Wertung.und (abFassung fassung2021 stichtag (Wertung.und (abs3Schranke v b) (abs1 a))) (abs4Wert stichtag a)
 
 /-- Die Unterlagen nach § 9 Abs 2 Z 1 bis 3 und die Unterfertigung nach § 8 Abs 2. Alle Angaben sind Tatsachen. -/
 structure Unterlagen where
@@ -170,9 +182,9 @@ structure Unterlagen where
 def vorlageVollstaendig (u : Unterlagen) : Bool :=
   u.anhoerungNachgewiesen && u.unterfertigt && u.begruendet && (!u.nichtInhaber || u.wuerdigungStellungnahme)
 
-/-- Kann das Bewilligungsverfahren mit dieser Vorlage beginnen? Die Bewilligung selbst entscheidet das Bundesfinanzgericht.
+/-- Liegen die Unterlagen nach § 9 Abs 2 vollständig vor? Die Bewilligung selbst entscheidet das Bundesfinanzgericht.
 `nein`, wenn eine Unterlage fehlt; vor dem 2. 7. 2026 `offen`. -/
-def vorlageReicht (stichtag : Datum) (u : Unterlagen) : Wertung :=
+def vorlageVollstaendigAb (stichtag : Datum) (u : Unterlagen) : Wertung :=
   abFassung fassung2026 stichtag (if vorlageVollstaendig u then .ja else .nein)
 
 /-- Ausgang des Rekurses nach § 9 Abs 4 gegen die Bewilligung. -/
@@ -187,11 +199,13 @@ inductive Rekurs where
   | zuUnrecht
   deriving DecidableEq, Repr
 
-/-- Verwertungsverbot nach § 9 Abs 5: `ja` = Beweise aus dieser Einschau dürfen im Verfahren nicht verwertet werden;
-`nein` = § 9 Abs 5 gibt kein Verbot (andere Gründe sind nicht geprüft); `offen` bei anhängigem Rekurs oder vor dem 2. 7. 2026. -/
-def verwertungsverbot (stichtag : Datum) (r : Rekurs) : Wertung :=
+/-- Verwertungsverbot nach § 9 Abs 5: `ja` = Beweise aus der Einschau dürfen im Verfahren nicht verwertet werden. `ueberschiessend`: die
+Auskunft ging über die Bewilligung hinaus (dann nach VwGH Ra 2023/13/0036, L05, `ja` für den überschießenden Teil). Sonst nach dem
+Ausgang des Rekurses: `nein` = § 9 Abs 5 gibt kein Verbot (andere Gründe sind nicht geprüft). Vor dem 2. 7. 2026 `offen`. -/
+def verwertungsverbot (stichtag : Datum) (r : Rekurs) (ueberschiessend : Bool) : Wertung :=
   abFassung fassung2026 stichtag
-    (match r with
+    (if ueberschiessend then .ja
+     else match r with
       | .zuUnrecht => .ja
       | .bestaetigt => .nein
       | .keinRekurs => .nein
@@ -199,48 +213,96 @@ def verwertungsverbot (stichtag : Datum) (r : Rekurs) : Wertung :=
 
 /-! ## Sätze -/
 
-/-- Im Veranlagungsverfahren steht die Schranke des § 8 Abs 3 nur dann nicht entgegen, wenn alle vier Angaben vorliegen. -/
-theorem abs3_veranlagung_vier_noetig (b : Abs3Angaben) (h : abs3SchrankeFrei .veranlagung b = true) :
-    b.ergaenzungsErfolglos = true ∧ b.bedenken = true ∧ b.ermittlung = true ∧ b.stellungnahme = true := by
-  simp only [abs3SchrankeFrei, Bool.and_eq_true] at h
-  exact ⟨h.1.1.1, h.1.1.2, h.1.2, h.2⟩
+/-- Wer im Veranlagungsverfahren `ja` erhält, hat Ergänzungsauftrag, verbliebene Zweifel, Bedenken, Ermittlungen, Stellungnahme und
+die Voraussetzungen des § 8 Abs 1. -/
+theorem veranlagung_ja_braucht_alles (t : Datum) (a : Auskunft) (b : Abs3Angaben)
+    (h : auskunftZulaessig t .veranlagung a b = .ja) :
+    b.ergaenzungsauftrag = true ∧ b.zweifelVerblieben = true ∧ b.bedenken = true ∧ b.ermittlung = true ∧
+    b.stellungnahme = true ∧ abs1 a = .ja := by
+  obtain ⟨e, z, bd, er, st⟩ := b
+  unfold auskunftZulaessig abFassung abs3Schranke at h
+  generalize abs4Wert t a = w at h
+  generalize abs1 a = x at h ⊢
+  cases e <;> cases z <;> cases bd <;> cases er <;> cases st <;> cases x <;> cases w <;>
+    cases hlt : t.lt fassung2021 <;> simp [hlt, Wertung.und] at h ⊢
 
-/-- Ohne Ermittlungsverfahren nach § 165 BAO ist die Auskunft nicht zulässig, egal welche Wertungen gelten. -/
+/-- § 8 Abs 4: ohne Stellungnahme des Inhabers ist die Auskunft bei einem Nicht-Inhaber nie `ja`. -/
+theorem nichtInhaber_ohne_gehoer (t : Datum) (v : Verfahren) (a : Auskunft) (b : Abs3Angaben)
+    (hn : a.nichtInhaber = true) (hg : a.inhaberGehoert = false) :
+    auskunftZulaessig t v a b ≠ .ja := by
+  unfold auskunftZulaessig
+  generalize abFassung fassung2021 t (Wertung.und (abs3Schranke v b) (abs1 a)) = x
+  unfold abs4Wert abFassung
+  simp only [hn, hg]
+  cases x <;> cases hlt : t.lt fassung2025 <;> simp [Wertung.und]
+
+/-- Ohne Ermittlungsverfahren ist § 8 Abs 1 nicht erfüllt, egal welche Wertungen gelten (entfaltet die Definition). -/
 theorem abs1_ohne_ermittlung (a : Auskunft) (h : a.imErmittlungsverfahren = false) :
     abs1 a = .nein := by
   simp [abs1, h]
 
-/-- Ein Verwertungsverbot nach § 9 Abs 5 gibt es nur bei einer Bewilligung zu Unrecht. -/
-theorem verwertung_nur_zu_unrecht (t : Datum) (h : t.lt fassung2026 = false) :
-    verwertungsverbot t .bestaetigt = .nein ∧ verwertungsverbot t .zuUnrecht = .ja := by
+/-- Lesart § 8 Abs 3: Ergänzungsauftrag ergangen, Zweifel ausgeräumt, alles andere erfüllt: `offen`; ohne Ergänzungsauftrag `nein`. -/
+theorem ergaenzung_ohne_zweifel_offen :
+    abs3Schranke .veranlagung ⟨true, false, true, true, true⟩ = .offen ∧
+    abs3Schranke .veranlagung ⟨false, false, true, true, true⟩ = .nein ∧
+    abs3Schranke .veranlagung ⟨true, true, true, true, true⟩ = .ja := by
+  decide
+
+/-- Ab dem 2. 7. 2026 und ohne überschießende Auskunft: Verbot genau dann, wenn die Bewilligung zu Unrecht war. -/
+theorem verwertung_ja_gdw (t : Datum) (r : Rekurs) (h : t.lt fassung2026 = false) :
+    verwertungsverbot t r false = .ja ↔ r = .zuUnrecht := by
+  unfold verwertungsverbot abFassung
+  cases r <;> simp [h]
+
+/-- Rechtsprechungssatz (VwGH Ra 2023/13/0036, ECLI:AT:VWGH:2023:RA2023130036.L05): überschießende Auskunft ist verwertungsverboten,
+auch ohne Rekurs und bei bestätigter Bewilligung. -/
+theorem ueberschiessend_verboten (t : Datum) (r : Rekurs) (h : t.lt fassung2026 = false) :
+    verwertungsverbot t r true = .ja := by
   unfold verwertungsverbot abFassung
   simp [h]
 
-/-- Beispiel: Veranlagung ohne Ausnahme ist nicht zulässig; mit allen vier Angaben ist sie es (bei sicherer Abs 1 Lage). -/
+/-- Beispiel: Veranlagung ohne Ausnahme ist nicht zulässig; mit allen Angaben ist sie es. -/
 example :
     auskunftZulaessig ⟨2026, 12, 30⟩ .veranlagung
-        ⟨true, .ja, false, .ja, .ja, .ja, false, false⟩
-        ⟨false, false, false, false⟩ = .nein ∧
+        ⟨true, .ja, false, .ja, .ja, .ja, .ja, false, false⟩
+        ⟨false, false, false, false, false⟩ = .nein ∧
     auskunftZulaessig ⟨2026, 12, 30⟩ .veranlagung
-        ⟨true, .ja, false, .ja, .ja, .ja, false, false⟩
-        ⟨true, true, true, true⟩ = .ja ∧
+        ⟨true, .ja, false, .ja, .ja, .ja, .ja, false, false⟩
+        ⟨true, true, true, true, true⟩ = .ja ∧
     auskunftZulaessig ⟨2026, 12, 30⟩ .aussenpruefung
-        ⟨true, .ja, false, .ja, .ja, .ja, false, false⟩
-        ⟨false, false, false, false⟩ = .ja := by
+        ⟨true, .ja, false, .ja, .ja, .ja, .ja, false, false⟩
+        ⟨false, false, false, false, false⟩ = .ja := by
   decide
 
-/-- Beispiel: Vor dem 23. 1. 2021 ist das Verlangen `offen`, auch wenn alles stimmt. -/
+/-- Beispiel: Vor dem 23. 1. 2021, bei offener Nachrangigkeit oder offener Eignung bleibt es `offen`; § 8 Abs 4 mit und ohne Gehör. -/
 example :
     auskunftZulaessig ⟨2021, 1, 22⟩ .aussenpruefung
-        ⟨true, .ja, false, .ja, .ja, .ja, false, false⟩
-        ⟨false, false, false, false⟩ = .offen := by
+        ⟨true, .ja, false, .ja, .ja, .ja, .ja, false, false⟩ ⟨false, false, false, false, false⟩ = .offen ∧
+    auskunftZulaessig ⟨2026, 12, 30⟩ .aussenpruefung
+        ⟨true, .ja, false, .ja, .ja, .ja, .nein, false, false⟩ ⟨false, false, false, false, false⟩ = .offen ∧
+    auskunftZulaessig ⟨2026, 12, 30⟩ .aussenpruefung
+        ⟨true, .ja, false, .ja, .offen, .ja, .ja, false, false⟩ ⟨false, false, false, false, false⟩ = .offen ∧
+    auskunftZulaessig ⟨2026, 12, 30⟩ .aussenpruefung
+        ⟨true, .ja, false, .ja, .ja, .ja, .ja, true, false⟩ ⟨false, false, false, false, false⟩ = .nein ∧
+    auskunftZulaessig ⟨2026, 12, 30⟩ .aussenpruefung
+        ⟨true, .ja, false, .ja, .ja, .ja, .ja, true, true⟩ ⟨false, false, false, false, false⟩ = .ja := by
   decide
 
-/-- Beispiel: Fehlt der Anhörungsnachweis, ist die Vorlage unvollständig; bei einem Nicht-Inhaber fehlt ohne Würdigung der Stellungnahme ebenfalls. -/
+/-- Beispiel: Fehlt der Anhörungsnachweis oder bei einem Nicht-Inhaber die Würdigung, ist die Vorlage unvollständig. -/
 example :
-    vorlageReicht ⟨2026, 12, 30⟩ ⟨false, true, true, false, false⟩ = .nein ∧
-    vorlageReicht ⟨2026, 12, 30⟩ ⟨true, true, true, true, false⟩ = .nein ∧
-    vorlageReicht ⟨2026, 12, 30⟩ ⟨true, true, true, true, true⟩ = .ja := by
+    vorlageVollstaendigAb ⟨2026, 12, 30⟩ ⟨false, true, true, false, false⟩ = .nein ∧
+    vorlageVollstaendigAb ⟨2026, 12, 30⟩ ⟨true, true, true, true, false⟩ = .nein ∧
+    vorlageVollstaendigAb ⟨2026, 12, 30⟩ ⟨true, true, true, true, true⟩ = .ja ∧
+    vorlageVollstaendigAb ⟨2026, 7, 1⟩ ⟨true, true, true, false, false⟩ = .offen := by
+  decide
+
+/-- Beispiel: Ausgänge des Rekurses. -/
+example :
+    verwertungsverbot ⟨2026, 12, 30⟩ .keinRekurs false = .nein ∧
+    verwertungsverbot ⟨2026, 12, 30⟩ .anhaengig false = .offen ∧
+    verwertungsverbot ⟨2026, 12, 30⟩ .bestaetigt false = .nein ∧
+    verwertungsverbot ⟨2026, 12, 30⟩ .zuUnrecht false = .ja ∧
+    verwertungsverbot ⟨2026, 7, 1⟩ .zuUnrecht true = .offen := by
   decide
 
 end AustrianLawLean.KontRegG.Konteneinschau
