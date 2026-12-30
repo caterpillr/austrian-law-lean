@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.GrundverkehrFrist
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Landesrecht Niederösterreich, Stand 29. Dezember 2026 (Gesetzesnummer 20000652). § 28 (`LNO40020086`), § 30a
+Fassung: RIS, Landesrecht Niederösterreich, Stand 29. Dezember 2026 (Gesetzesnummer `20000652`). § 28 (`LNO40020086`), § 30a
 (`LNO40020089`) und § 30b (`LNO40020096`) gelten seit 8. Juni 2016.
 
 Zitate (wörtlich):
