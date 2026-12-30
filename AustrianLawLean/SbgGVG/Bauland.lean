@@ -1,0 +1,110 @@
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Salzburger Grundverkehrsgesetz 2023: Baugrundstücke, Ausländer, Erwerb von Todes wegen (§§ 14, 24, 28, 38)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, Salzburger Grundverkehrsgesetz 2023 (S.GVG 2023), Gesetzesnummer `20001397`, Fassung vom 30. Dezember 2026 (CC BY 4.0).
+Dokumentnummern: § 14 (`LSB40029598`), § 24 (`LSB40029602`), § 28 (`LSB40029604`), § 38, § 48 (`LSB40029618`). Die Land- und Forstwirtschaft steht in `SbgGVG.Genehmigung`.
+
+Zitate (wörtlich, RIS):
+* **§ 14 Abs 1 (Einleitung):** „Unter Lebenden abgeschlossene Rechtsgeschäfte sind der/dem Grundverkehrsbeauftragten (§ 45) anzuzeigen, wenn sie die Einräumung, Begründung oder Übertragung eines der folgenden Rechte an Baugrundstücken zum Gegenstand haben:“
+* **§ 24 Abs 1 (Einleitung):** „Unter Lebenden abgeschlossene Rechtsgeschäfte, bei welchen der Rechtserwerber ein nicht-gleichgestellter Ausländer (§ 22) ist, bedürfen, sofern nicht ein bloß anzeigepflichtiges Rechtsgeschäft gemäß § 28 vorliegt, zu ihrer vollen Wirksamkeit einer Zustimmung“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Befunde
+
+* **Befund:** Die Anzeige für Bauland gibt es nur in Zweitwohnung-Beschränkungsgemeinden und -gebieten (§ 11 Abs 1). Bei jedem Baugrundstück braucht der Vertrag aber eine Selbsterklärung (§ 14 Abs 4, `selbsterklaerung_bei_jedem_baugrund`).
+
+## Nicht modelliert
+
+* Welche Grundstücke Baugrundstücke sind (§ 12), die Voraussetzungen der Erklärungen (§§ 16 bis 19, 25, 26), die Kreise und Vermutungen der Ausnahmen im Einzelnen (hier eine Wertung).
+* Rechtsprechung: nicht abgefragt.
+-/
+
+-- Modultabelle: §§ 14, 24, 28, 38 S.GVG 2023 (Baugrund, Ausländer, Todesfall) | `anzeigepflicht14`, `auslaender24`, `erbschaft38`, `selbsterklaerung_bei_jedem_baugrund`
+
+set_option autoImplicit false
+
+namespace AustrianLawLean.SbgGVG.Bauland
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-- Die Rechte des § 14 Abs 1 und § 24 Abs 1, soweit sie hier vorkommen. -/
+inductive Recht where
+  | eigentum
+  | fruchtgenuss
+  | baurecht
+  /-- Miete oder Pacht, die aufgrund Befristung oder Kündigungsverzicht mehr als zehn Jahre dauert (§ 14 Abs 1 Z 5). -/
+  | bestandLang
+  /-- Miete oder Pacht bis zehn Jahre. -/
+  | bestandKurz
+  deriving DecidableEq, Repr
+
+/-- § 14 Abs 1: Rechte an Baugrundstücken, die angezeigt werden (Z 1 bis 5).
+    @key p14/abs1 -/
+def rechtAnzeige : Recht → Bool
+  | .bestandKurz => false
+  | _ => true
+
+/-- § 14 Abs 1 und 2: Anzeige beim Grundverkehrsbeauftragten in einer Zweitwohnung-Beschränkungsgemeinde oder einem -gebiet.
+    `ausnahme` fasst die Ausnahmen des § 14 Abs 2 zusammen.
+    @key p11/abs1, p14/abs1-2 -/
+def anzeigepflicht14 (baugrundstueck beschraenkung : Wertung) (recht : Recht) (ausnahme : Wertung) : Wertung :=
+  Wertung.und (Wertung.und baugrundstueck (Wertung.und beschraenkung (Wertung.ofBool (rechtAnzeige recht)))) (Wertung.nicht ausnahme)
+
+/-- § 14 Abs 4: Selbsterklärung im Vertrag bei einem Baugrundstück, wenn es nicht in einem Beschränkungsgebiet liegt
+    oder eine Ausnahme von der Anzeige vorliegt (dann in der Selbsterklärung zu nennen).
+    @key p14/abs4 -/
+def selbsterklaerung (baugrundstueck beschraenkung ausnahme : Wertung) (recht : Recht) : Wertung :=
+  Wertung.und (Wertung.und baugrundstueck (Wertung.ofBool (rechtAnzeige recht))) (Wertung.oder (Wertung.nicht beschraenkung) ausnahme)
+
+inductive Folge24 where
+  | frei
+  | zustimmung
+  /-- § 28: nur Anzeige, weil der Hauptwohnsitz für Beruf oder Ruhestand begründet wird. -/
+  | anzeige
+  | offen
+  deriving DecidableEq, Repr
+
+/-- §§ 24 und 28: Folge für einen nicht gleichgestellten Ausländer bei Geschäften unter Lebenden. `ausnahme` fasst § 24 Abs 2 zusammen.
+    @key p24/abs1-2, p28/abs1 -/
+def auslaender24 (auslaender ausnahme hauptwohnsitzBeruf : Wertung) : Folge24 :=
+  match Wertung.und auslaender (Wertung.nicht ausnahme) with
+  | .nein => .frei
+  | .offen => .offen
+  | .ja => match hauptwohnsitzBeruf with
+    | .ja => .anzeige
+    | .nein => .zustimmung
+    | .offen => .offen
+
+/-- § 38 Abs 1 und 3: Zustimmung beim Erwerb von Todes wegen. `naechsterKreis`: Die Person gehört zu den in Abs 3 genannten.
+    @key p38/abs1, p38/abs3 -/
+def erbschaft38 (naechsterKreis landForstOderAuslaender : Wertung) : Wertung :=
+  Wertung.und (Wertung.nicht naechsterKreis) landForstOderAuslaender
+
+/-- **Satz:** Bei jedem Baugrundstück braucht es entweder die Anzeige oder die Selbsterklärung, wenn das Recht erfasst ist.
+    @key p14/abs4 -/
+theorem selbsterklaerung_bei_jedem_baugrund (b a : Wertung) (r : Recht) (hr : rechtAnzeige r = true) (hb : b ≠ .offen) (ha : a ≠ .offen) :
+    Wertung.oder (anzeigepflicht14 .ja b r a) (selbsterklaerung .ja b a r) = .ja := by
+  cases b <;> cases a <;> simp_all [anzeigepflicht14, selbsterklaerung] <;> rfl
+
+/-- **Beispiele:** Alle Zweige. -/
+example : anzeigepflicht14 .ja .ja .eigentum .nein = .ja ∧ anzeigepflicht14 .ja .nein .eigentum .nein = .nein
+    ∧ anzeigepflicht14 .ja .ja .fruchtgenuss .nein = .ja ∧ anzeigepflicht14 .ja .ja .baurecht .nein = .ja
+    ∧ anzeigepflicht14 .ja .ja .bestandLang .nein = .ja ∧ anzeigepflicht14 .ja .ja .bestandKurz .nein = .nein
+    ∧ anzeigepflicht14 .ja .ja .eigentum .ja = .nein ∧ anzeigepflicht14 .nein .ja .eigentum .nein = .nein
+    ∧ anzeigepflicht14 .ja .offen .eigentum .nein = .offen ∧ selbsterklaerung .ja .nein .nein .eigentum = .ja
+    ∧ selbsterklaerung .ja .ja .ja .eigentum = .ja ∧ selbsterklaerung .ja .ja .nein .eigentum = .nein
+    ∧ selbsterklaerung .nein .nein .nein .eigentum = .nein ∧ selbsterklaerung .ja .nein .nein .bestandKurz = .nein := by
+  decide
+
+example : auslaender24 .ja .nein .nein = .zustimmung ∧ auslaender24 .ja .nein .ja = .anzeige ∧ auslaender24 .ja .ja .nein = .frei
+    ∧ auslaender24 .nein .nein .nein = .frei ∧ auslaender24 .ja .offen .nein = .offen ∧ auslaender24 .offen .nein .nein = .offen
+    ∧ auslaender24 .ja .nein .offen = .offen ∧ erbschaft38 .ja .ja = .nein ∧ erbschaft38 .nein .ja = .ja
+    ∧ erbschaft38 .nein .nein = .nein ∧ erbschaft38 .offen .ja = .offen := by
+  decide
+
+end AustrianLawLean.SbgGVG.Bauland

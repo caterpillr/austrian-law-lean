@@ -1,0 +1,95 @@
+import AustrianLawLean.Grundlagen.Grunderwerb
+import AustrianLawLean.WrAGEG.Genehmigung
+
+/-!
+# Entscheidungsbaum ‚Grundstück in Wien: Brauche ich eine Genehmigung?‘
+
+Fassung: RIS, Wiener Ausländergrunderwerbsgesetz, Gesetzesnummer `20000055`, Fassung vom 30. Dezember 2026 (CC BY 4.0): § 1 (`LWI40012922`), § 2 (`LWI40001342`), § 3 (`LWI40012923`), § 5 (`LWI40012924`).
+Der Text ist am 1. Jänner 2027 derselbe.
+
+Die Weichen kommen aus `WrAGEG.Genehmigung`.
+
+## Befunde
+
+* **Befund:** Österreicher brauchen in Wien keine grundverkehrsrechtliche Genehmigung; Wien hat für sie kein solches Gesetz. Zur Widmung oder zu Förderungen sagt der Baum nichts.
+* **Befund:** Das Gesetz nennt keine Frist; ohne Genehmigung ist der Erwerb nicht gültig und wird nicht eingetragen.
+
+## Nicht modelliert
+
+* Die Versteigerung (§ 1 Abs 2 und 3) und die Erteilung (§ 4).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: Grunderwerb in Wien als Entscheidungsbaum | `wien_wie_modell`, `wien_jedes_blatt`
+
+set_option autoImplicit false
+
+namespace AustrianLawLean.WrAGEG.DiagrammKauf
+
+open Grundlagen.Diagramm
+open Grundlagen.DiagrammLinks (docs alleKnotenVerlinkt)
+open Grundlagen.Wertung (Wertung)
+open Grundlagen.Entscheidungsbaum
+open Grundlagen.Grunderwerb
+
+inductive Blatt where
+  | erben
+  | mieteFrei
+  | inland
+  | ausgenommen
+  | genehmigung
+  | offen
+  deriving DecidableEq, Repr
+
+def lg (n : Lean.Name) : String := docs `AustrianLawLean.WrAGEG.Genehmigung (`AustrianLawLean.WrAGEG.Genehmigung ++ n)
+
+def auslFrage : Baum Lage Blatt :=
+  .fragen2 "ausl" "Sind Sie Ausländer (nicht österreichische\nStaatsbürgerschaft), oder eine Firma oder\nein Verein, der überwiegend Ausländern\ngehört oder im Ausland sitzt?" Lage.ausl "LWI40001342" (lg `istAuslaender) .offen
+    (.fragen2 "ausn" "Berechtigt aus EU- oder EWR-Freiheit\noder Staatsvertrag, gemeinsam mit\nösterreichischem Ehegatten oder Partner,\noder ein fremder Staat?" Lage.nahe "LWI40012923" (lg `ausgenommen) .offen
+      (.blatt .ausgenommen) (.blatt .genehmigung))
+    (.blatt .inland)
+
+def baum : Baum Lage Blatt :=
+  wasFrage "LWI40012922" (lg `Art) auslFrage auslFrage
+    (.fragen2 "buch" "Soll die Miete oder Pacht ins\nGrundbuch eingetragen werden?" Lage.miete "LWI40012922" (lg `artErfasst) .offen auslFrage (.blatt .mieteFrei))
+    (.blatt .erben) (.blatt .offen)
+
+def Blatt.folge : Blatt → Folge
+  | .erben | .mieteFrei | .inland | .ausgenommen => .keine
+  | .genehmigung => .genehmigung
+  | .offen => .offen
+
+def Blatt.kasten : Blatt → Kasten
+  | .erben => ⟨"erben", "Keine Genehmigung: Das Gesetz gilt\nfür Erwerbe unter Lebenden.", .ende, "LWI40012922", lg `genehmigungNoetig⟩
+  | .mieteFrei => ⟨"miete-frei", "Keine Genehmigung: Eine Miete ohne\nGrundbuch ist nicht erfasst.", .ende, "LWI40012922", lg `artErfasst⟩
+  | .inland => ⟨"inland", "Keine Genehmigung. Die Staats-\nbürgerschaft weisen Sie nach.", .ende, "LWI40001342", lg `istAuslaender⟩
+  | .ausgenommen => ⟨"ausgenommen", "Keine Genehmigung. Für das Grundbuch\nstellt der Magistrat auf Verlangen\neine Negativbestätigung aus.", .ende, "LWI40012924", lg `ausgenommen⟩
+  | .genehmigung => ⟨"genehmigung", "Genehmigung des Magistrats nötig. Ohne\nsie ist der Erwerb nicht gültig und\nwird nicht eingetragen. Keine Frist.", .ende, "LWI40012922", lg `genehmigungNoetig⟩
+  | .offen => ⟨"offen", "Offen: Beantragen Sie beim Magistrat\ndie Genehmigung oder die Bestätigung,\ndass keine nötig ist.", .ende, "LWI40012924", lg `genehmigungNoetig⟩
+
+def diagramm : Diagramm :=
+  zeichnen "Wien: Brauche ich eine Genehmigung?\nUnsicher? Beim Magistrat fragen, bevor Sie ins Grundbuch gehen." Blatt.kasten baum
+
+/-! ## Vergleich mit dem Modell -/
+
+open Genehmigung (Art Ausnahmen Erwerber)
+
+/-- **Satz:** Der Baum sagt ‚Genehmigung‘ genau, wenn das Modell sie verlangt: Eigentum, Baurecht und Miete mit Grundbuch. -/
+theorem wien_wie_modell (ausl ausn buch : Bool) :
+    (auswerten { ausl := .ofBool ausl, nahe := .ofBool ausn } baum = .genehmigung ↔
+      Genehmigung.genehmigungNoetig true (.mensch (!ausl)) .eigentum ⟨ausn, .nein, .nein, false⟩ = .ja) ∧
+    (auswerten { was := .miete, miete := .ofBool buch, ausl := .ja, nahe := .ofBool ausn } baum = .genehmigung ↔
+      Genehmigung.genehmigungNoetig true (.mensch false) (if buch then .bestandGrundbuch else .bestandOhneGrundbuch) ⟨ausn, .nein, .nein, false⟩ = .ja) := by
+  cases ausl <;> cases ausn <;> cases buch <;> decide
+
+theorem wien_jedes_blatt :
+    [({ was := .erben } : Lage), { was := .miete }, {}, { ausl := .ja, nahe := .ja }, { ausl := .ja }, { was := .unklar }].map (auswerten · baum) =
+    [.erben, .mieteFrei, .inland, .ausgenommen, .genehmigung, .offen] := by
+  decide +kernel
+
+theorem wien_bilder :
+    diagramm.Wohlgeformt ∧ alleKnotenVerlinkt diagramm = true ∧ (diagramm.knoten.filter fun k => decide (k.art = .anfang)).map (·.id) = ["was"] := by
+  decide +kernel
+
+end AustrianLawLean.WrAGEG.DiagrammKauf
