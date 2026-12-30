@@ -1,0 +1,27 @@
+digraph "Demonstration: dabei sein" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Demonstration: dabei sein"; labelloc=t; fontname="Helvetica";
+  "aufgeloest" [label="Wurde die Versammlung\nfür aufgelöst erklärt?", URL="docs/AustrianLawLean/VersG/Anzeige.html#AustrianLawLean.VersG.Anzeige.verlassenspflicht", tooltip="Wurde die Versammlung für aufgelöst erklärt?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12004662/NOR12004662.html", fillcolor="#dbe9f7"];
+  "waffe" [label="Haben Sie eine Waffe oder einen\nGegenstand, der nur der Gewalt\ndient, dabei?", URL="docs/AustrianLawLean/VersG/Ordnung.html#AustrianLawLean.VersG.Ordnung.verbotNachParagraph9a", tooltip="Haben Sie eine Waffe oder einen Gegenstand, der nur der Gewalt dient, dabei?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40034323/NOR40034323.html", fillcolor="#f2f2f2"];
+  "vermummt-w" [label="Verhüllen Sie auch Ihr Gesicht,\num nicht erkannt zu werden (oder\nhaben Sie Sachen dafür)?", URL="docs/AustrianLawLean/VersG/Ordnung.html#AustrianLawLean.VersG.Ordnung.vermummungFolge", tooltip="Verhüllen Sie auch Ihr Gesicht, um nicht erkannt zu werden (oder haben Sie Sachen dafür)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40034322/NOR40034322.html", fillcolor="#f2f2f2"];
+  "vermummt" [label="Verhüllen Sie Ihr Gesicht, um\nnicht erkannt zu werden (oder\nhaben Sie Sachen dafür)?", URL="docs/AustrianLawLean/VersG/Ordnung.html#AustrianLawLean.VersG.Ordnung.vermummungFolge", tooltip="Verhüllen Sie Ihr Gesicht, um nicht erkannt zu werden (oder haben Sie Sachen dafür)?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40034322/NOR40034322.html", fillcolor="#f2f2f2"];
+  "w-verlassen" [label="Alle müssen sofort gehen,\nauch Zuschauer. Sonst\nZwang und Strafe.\nBeschwerde gegen die\nAuflösung: 6 Wochen.", URL="docs/AustrianLawLean/VersG/Anzeige.html#AustrianLawLean.VersG.Anzeige.verlassenspflicht", tooltip="Alle müssen sofort gehen, auch Zuschauer. Sonst Zwang und Strafe. Beschwerde gegen die Auflösung: 6 Wochen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12004662/NOR12004662.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-gericht" [label="Verboten. Mit Waffe und\nverhülltem Gesicht straft das\nGericht: bis 6 Monate Haft\noder 360 Tagessätze.", URL="docs/AustrianLawLean/VersG/Ordnung.html#AustrianLawLean.VersG.Ordnung.vermummungFolge", tooltip="Verboten. Mit Waffe und verhülltem Gesicht straft das Gericht: bis 6 Monate Haft oder 360 Tagessätze.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40034322/NOR40034322.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-waffe" [label="Verboten: ohne sie kommen.\nVerwaltungsstrafe bis 720\nEuro oder 6 Wochen\nArrest.", URL="docs/AustrianLawLean/VersG/Ordnung.html#AustrianLawLean.VersG.Ordnung.verbotNachParagraph9a", tooltip="Verboten: ohne sie kommen. Verwaltungsstrafe bis 720 Euro oder 6 Wochen Arrest.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40034323/NOR40034323.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-vermummt" [label="Verboten. Die Behörde\nkann davon absehen, wenn\nkeine Gefahr droht. Das\nwissen Sie vorher nicht:\nunverhüllt kommen.", URL="docs/AustrianLawLean/VersG/Ordnung.html#AustrianLawLean.VersG.Ordnung.vermummungFolge", tooltip="Verboten. Die Behörde kann davon absehen, wenn keine Gefahr droht. Das wissen Sie vorher nicht: unverhüllt kommen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40034322/NOR40034322.html", fillcolor="#d0d0d0", peripheries=2];
+  "w-teilnehmen" [label="Von Waffen- und\nVermummungsverbot sind Sie\nnicht betroffen. Folgen Sie\nAnordnungen der Polizei\nund der Leitung.", URL="docs/AustrianLawLean/VersG/Ordnung.html#AustrianLawLean.VersG.Ordnung.verbotNachParagraph9a", tooltip="Von Waffen- und Vermummungsverbot sind Sie nicht betroffen. Folgen Sie Anordnungen der Polizei und der Leitung.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40034323/NOR40034323.html", fillcolor="#d0d0d0", peripheries=2];
+  "aufgeloest" -> "w-verlassen" [label="ja"];
+  "aufgeloest" -> "waffe" [label="nein"];
+  "waffe" -> "vermummt-w" [label="ja"];
+  "vermummt-w" -> "w-gericht" [label="ja"];
+  "vermummt-w" -> "w-waffe" [label="nein"];
+  "vermummt-w" -> "w-gericht" [label="unklar"];
+  "waffe" -> "vermummt" [label="nein"];
+  "vermummt" -> "w-vermummt" [label="ja"];
+  "vermummt" -> "w-teilnehmen" [label="nein"];
+  "vermummt" -> "w-vermummt" [label="unklar"];
+  "waffe" -> "vermummt-w" [label="unklar"];
+  "aufgeloest" -> "w-verlassen" [label="unklar"];
+}

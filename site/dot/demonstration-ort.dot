@@ -1,0 +1,18 @@
+digraph "Demonstration: Ort und Zeit" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Demonstration: Ort und Zeit"; labelloc=t; fontname="Helvetica";
+  "parlament" [label="Unter freiem Himmel, höchstens\n300 m vom Parlament oder Landtag,\nwährend dort getagt wird?", URL="docs/AustrianLawLean/VersG/Ordnung.html#AustrianLawLean.VersG.Ordnung.verbotNachParagraph7", tooltip="Unter freiem Himmel, höchstens 300 m vom Parlament oder Landtag, während dort getagt wird?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12006856/NOR12006856.html", fillcolor="#dbe9f7"];
+  "andere" [label="Gleichzeitig mit einer anderen,\nrechtmäßigen Versammlung am\nselben Ort oder in deren\nSchutzbereich?", URL="docs/AustrianLawLean/VersG/Ordnung.html#AustrianLawLean.VersG.Ordnung.verbotNachParagraph7a", tooltip="Gleichzeitig mit einer anderen, rechtmäßigen Versammlung am selben Ort oder in deren Schutzbereich?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193093/NOR40193093.html", fillcolor="#f2f2f2"];
+  "v-bann" [label="Verboten: Dort darf keine\nVersammlung stattfinden.\nDie Behörde löst sie\nauf.", URL="docs/AustrianLawLean/VersG/Ordnung.html#AustrianLawLean.VersG.Ordnung.verbotNachParagraph7", tooltip="Verboten: Dort darf keine Versammlung stattfinden. Die Behörde löst sie auf.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR12006856/NOR12006856.html", fillcolor="#d0d0d0", peripheries=2];
+  "v-schutz" [label="Verboten: ohne Festlegung\n50 m um die andere,\nhöchstens 150 m.", URL="docs/AustrianLawLean/VersG/Ordnung.html#AustrianLawLean.VersG.Ordnung.verbotNachParagraph7a", tooltip="Verboten: ohne Festlegung 50 m um die andere, höchstens 150 m.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193093/NOR40193093.html", fillcolor="#d0d0d0", peripheries=2];
+  "v-prueft" [label="Offen: Die Behörde untersagt,\nwenn der Zweck gegen Straf-\ngesetze verstößt oder\nSicherheit oder öffentliches\nWohl gefährdet sind, nur als\nletztes Mittel. Eine Frist\ndafür nennt das Gesetz nicht.", URL="docs/AustrianLawLean/VersG/Untersagung.html#AustrianLawLean.VersG.Untersagung.untersagung", tooltip="Offen: Die Behörde untersagt, wenn der Zweck gegen Straf- gesetze verstößt oder Sicherheit oder öffentliches Wohl gefährdet sind, nur als letztes Mittel. Eine Frist dafür nennt das Gesetz nicht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193088/NOR40193088.html", fillcolor="#d0d0d0", peripheries=2];
+  "v-offen" [label="Offen: Bei der Behörde\nden Schutzbereich und die\nSitzungszeiten erfragen.", URL="docs/AustrianLawLean/VersG/Ordnung.html#AustrianLawLean.VersG.Ordnung.verbotNachParagraph7a", tooltip="Offen: Bei der Behörde den Schutzbereich und die Sitzungszeiten erfragen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40193093/NOR40193093.html", fillcolor="#d0d0d0", peripheries=2];
+  "parlament" -> "v-bann" [label="ja"];
+  "parlament" -> "andere" [label="nein"];
+  "andere" -> "v-schutz" [label="ja"];
+  "andere" -> "v-prueft" [label="nein"];
+  "andere" -> "v-offen" [label="unklar"];
+  "parlament" -> "v-offen" [label="unklar"];
+}
