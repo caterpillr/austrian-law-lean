@@ -35,8 +35,8 @@ Wenn Sie noch nichts unterschrieben haben: Beginnen Sie bei Bild 5.
 * **Der Verlust kommt von selbst:** Wenn die Voraussetzungen vorliegen, verlieren Sie die Staatsbürgerschaft mit dem Erwerb, ohne Bescheid. Ob das so war, stellt die Behörde fest.
 * **EU-Recht:** Nur bei besonders gewichtigen Umständen Ihres Privat- und Familienlebens steht das EU-Recht dem Verlust entgegen (VwGH Ra 2021/01/0356). Dass Sie die Beibehaltung nicht beantragt haben, wiegt dabei schwer (VwGH Ra 2023/01/0110).
 * **Zurück als früheres Kind:** Wer die Staatsbürgerschaft ohne volle Handlungsfähigkeit verloren hat, kann sie binnen zwei Jahren nach deren Erreichen beantragen. Dafür braucht es rechtmäßigen Aufenthalt in Österreich und weitere Voraussetzungen (§ 12 Abs 1 Z 2).
-* **Zurück nach 10 Jahren:** Wer die Staatsbürgerschaft mindestens zehn Jahre hatte und in Österreich lebt, braucht die übliche Wartezeit nicht. Die andere Staatsangehörigkeit muss man dann in der Regel aufgeben (§ 10 Abs 3 und 4). Mehr dazu: [Kann ich Österreicherin oder Österreicher werden?](staatsbuergerschaft-diagramm.md)
-* **Nachkommen Verfolgter:** Wer nach § 58c Staatsbürger war und durch eine fremde Staatsangehörigkeit verloren hat, kann die Anzeige nur dann wieder nutzen, wenn er vom österreichischen Pass nichts wusste (§ 58c Abs 5).
+* **Zurück nach 10 Jahren:** Wer die Staatsbürgerschaft mindestens zehn Jahre hatte, sie nicht durch Entziehung verloren hat und in Österreich lebt, braucht die übliche Wartezeit nicht. Die andere Staatsangehörigkeit muss man dann in der Regel aufgeben (§ 10 Abs 3 und 4). Mehr dazu: [Kann ich Österreicherin oder Österreicher werden?](staatsbuergerschaft-diagramm.md)
+* **Nachkommen Verfolgter:** Haben Sie selbst die Staatsbürgerschaft durch den Erwerb einer fremden verloren, gibt es die Anzeige für Nachkommen nur, wenn Sie damals nichts von Ihrer österreichischen Staatsbürgerschaft wussten (§ 58c Abs 5).
 
 ## Nicht im Baum
 
