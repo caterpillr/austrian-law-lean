@@ -125,13 +125,16 @@ def antragZahlNichtEntgegen (tag : Datum) (bisherImJahr : Nat) : Wertung :=
 
 /-- § 6 Abs 5: Die geprüfte Stelle hat „binnen sechs Wochen“ Gelegenheit zur Stellungnahme, bei Prüfungen nach § 2 Abs 1 Z 8 bis 17
 (`gemeindePruefung`, Tatsache) „drei Monate“. Gerechnet ab dem Tag der Bekanntgabe (`bekanntgabe`), der Tag selbst zählt nicht mit (Lesart).
-Eine längere gesetzliche Frist ist nicht geprüft (Vorbehalt des Textes). Am Eingang `eingang`: `ja` bis zum rechnerischen Ende, `nein`
+Eine längere gesetzliche Frist geht vor (Vorbehalt des Textes):
+steht nicht fest, dass es keine gibt (`keineLaengereFrist`), wird aus `nein` ein `offen`. Am Eingang `eingang`: `ja` bis zum rechnerischen Ende, `nein`
 nach dem verschobenen, dazwischen `offen`. Stelle: § 6 Abs 5. -/
-def stellungnahmeRechtzeitig (bekanntgabe eingang : Datum) (gemeindePruefung : Bool) : Wertung :=
+def stellungnahmeRechtzeitig (bekanntgabe eingang : Datum) (gemeindePruefung : Bool) (keineLaengereFrist : Wertung) : Wertung :=
   let rechnerisch := if gemeindePruefung then bekanntgabe.plusMonate 3 else bekanntgabe.plusTage 42
   if Datum.lt bekanntgabe fassungStichtagOoe || Datum.lt eingang bekanntgabe
       || fruehjahr2020Beruehrt bekanntgabe rechnerisch then .offen
-  else Fristende.rechtzeitigMitOderOhneVerschiebung rechnerisch eingang
+  else match Fristende.rechtzeitigMitOderOhneVerschiebung rechnerisch eingang with
+    | .nein => if keineLaengereFrist = .ja then .nein else .offen
+    | e => e
 
 /-- § 8 Abs 1 Satz 1: Der Tätigkeitsbericht über das vorangegangene Kalenderjahr ist „jährlich bis spätestens 15. April“ zu erstatten; `jahr`
 ist das Jahr des 15. April. Ob der Tag auf den nächsten Werktag rückt, sagt der Text nicht, darum beide Enden: `ja` bis 15. April, `nein`
@@ -206,13 +209,14 @@ theorem beispiel_ooe_klub :
 
 /-- **Beispiel (Stellungnahme, Gemeinde):** Bekanntgabe am Montag, 2. Februar 2026; drei Monate bis Samstag, 2. Mai 2026, verschoben auf
 Montag, 4. Mai 2026 (Lesart). Am 2. Mai rechtzeitig, am 4. Mai `offen`, am 5. Mai zu spät. Ohne Gemeindeprüfung (sechs Wochen) endet es
-am Montag, 16. März 2026. -/
+am Montag, 16. März 2026. Gerechnet ist, dass kein anderes Gesetz eine längere Frist bestimmt. -/
 theorem beispiel_ooe_stellungnahme :
-    stellungnahmeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 5, 2⟩ true = .ja ∧
-      stellungnahmeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 5, 4⟩ true = .offen ∧
-      stellungnahmeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 5, 5⟩ true = .nein ∧
-      stellungnahmeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 3, 16⟩ false = .ja ∧
-      stellungnahmeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 3, 17⟩ false = .nein := by
+    stellungnahmeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 5, 2⟩ true .ja = .ja ∧
+      stellungnahmeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 5, 4⟩ true .ja = .offen ∧
+      stellungnahmeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 5, 5⟩ true .ja = .nein ∧
+      stellungnahmeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 3, 16⟩ false .ja = .ja ∧
+      stellungnahmeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 3, 17⟩ false .ja = .nein ∧
+      stellungnahmeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 3, 17⟩ false .offen = .offen := by
   decide +kernel
 
 /-- **Beispiel (Leitung):** Amtsantritt am 1. April 2026; sechs Jahre sind am 1. April 2032 vollendet. Am 31. März 2032 läuft die Periode noch,

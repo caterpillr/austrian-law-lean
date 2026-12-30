@@ -43,7 +43,7 @@ Abgefragt am 30. 12. 2026 (‚Oö. LVBG §25a‘ bei Justiz und VwGH, nur Rechts
 
 * Am Tag, an dem das Lebensjahr vollendet ist (dem Geburtstag), und am Tag des Schuleintritts selbst ist der Anspruch offen.
 * „Binnen einer Woche“ endet am gleichen Wochentag der nächsten Woche (§ 902 ABGB); auf Samstag, Sonn- oder Feiertag folgt der
-  nächste Werktag (§ 903 ABGB), ebenso bei den acht Wochen des Abs 9.
+  nächste Werktag (§ 903 ABGB, für den Samstag Art 5 EuFrÜb), ebenso bei den acht Wochen des Abs 9.
 * „Vier Wochen nach dem Ablauf des vierten Lebensjahres“: letzter Tag ist der 28. Tag nach dem Tag vor dem vierten Geburtstag.
 
 ## Nicht modelliert

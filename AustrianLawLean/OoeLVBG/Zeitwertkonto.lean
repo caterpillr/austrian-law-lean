@@ -37,8 +37,8 @@ Entscheidungstexte): kein Treffer.
 
 ## Befunde
 
-* **Vierzehn Monatsbezüge sind ein Jahr** (`vierzehn_bezuege_ein_jahr`): Wer alle Wochenstunden aus dem Konto nimmt, braucht für
-  ein Jahr Freistellung ein Guthaben von genau vierzehn Monatsbezügen.
+* **Vierzehn Monatsbezüge reichen für ein Jahr** (`vierzehn_bezuege_ein_jahr`): Wer alle Wochenstunden aus dem Konto nimmt, bekommt
+  für ein Guthaben von vierzehn Monatsbezügen zwölf Monate Freistellung.
 * **Monate und Tage zusammen** (`dauer_gerundet_auf_tage`): Die volle Monatszahl mit den aufgerundeten Resttagen ist die auf ganze
   Tage aufgerundete Dauer.
 * **Die Gutschrift verliert nie** (`gutschrift_nie_weniger`).
@@ -46,7 +46,7 @@ Entscheidungstexte): kein Treffer.
 ## Lesarten
 
 * Ein Alter ist mit dem Beginn des Geburtstags vollendet (§ 902 ABGB).
-* Fällt der 31. Oktober auf Samstag, Sonn- oder Feiertag, zählt der nächste Werktag (§ 903 ABGB). Bei der rückwärts gerechneten
+* Fällt der 31. Oktober auf Samstag, Sonn- oder Feiertag, zählt der nächste Werktag (§ 903 ABGB, für den Samstag Art 5 EuFrÜb). Bei der rückwärts gerechneten
   Frist von sechs Monaten ist offen, ob der vorangehende Werktag an die Stelle des Tages tritt.
 * Gerundet wird kaufmännisch; das Gesetz nennt keine Art der Rundung.
 * Monatsbezug je Wochenstunde: Monatsbezug durch die Wochenstunden des letzten Monats. Ein „Monat“ der Konsumationsphase hat für die
@@ -340,6 +340,8 @@ structure Lage where
   zustimmung : Bool
   schwerwiegendeGruende : Wertung
   dienstUeber65Verlaengert : Bool
+  /-- § 25c Abs 9: die Konsumationsphase hat schon begonnen; dann gebührt nur der Rest, den das Modell nicht rechnet. -/
+  konsumationBegonnen : Bool
   deriving Repr
 
 /-- Der letzte Tag des Monats eines Datums. -/
@@ -356,7 +358,7 @@ def nach65 (geburt stichtag : Datum) : Wertung :=
 /-- § 25c Abs 8: ob das Gesamtguthaben auszubezahlen ist.
 @key 10000420/p25c/abs8 -/
 def auszuzahlen (l : Lage) : Option Wertung :=
-  if Datum.lt l.stichtag ⟨2015, 1, 1⟩ then none
+  if Datum.lt l.stichtag ⟨2015, 1, 1⟩ || l.konsumationBegonnen then none
   else
     let z1 := if l.z1Grund then l.dauerhaftUnmoeglich else .nein
     let z2 := Wertung.ofBool (l.altersteilzeitAntragUndVoraussetzungen && l.ansuchen && l.zustimmung)
@@ -367,7 +369,7 @@ def auszuzahlen (l : Lage) : Option Wertung :=
 def musterLage : Lage :=
   { stichtag := ⟨2027, 1, 15⟩, geburt := ⟨1980, 5, 2⟩, z1Grund := false, dauerhaftUnmoeglich := .nein,
     altersteilzeitAntragUndVoraussetzungen := false, ansuchen := false, zustimmung := false, schwerwiegendeGruende := .nein,
-    dienstUeber65Verlaengert := false }
+    dienstUeber65Verlaengert := false, konsumationBegonnen := false }
 
 theorem ooelvbg_auszahlung_beispiele :
     auszuzahlen musterLage = some .nein ∧
@@ -381,6 +383,7 @@ theorem ooelvbg_auszahlung_beispiele :
     auszuzahlen { musterLage with geburt := ⟨1962, 1, 2⟩, stichtag := ⟨2027, 2, 1⟩ } = some .ja ∧
     auszuzahlen { musterLage with geburt := ⟨1962, 1, 1⟩, stichtag := ⟨2027, 1, 15⟩ } = some .offen ∧
     auszuzahlen { musterLage with geburt := ⟨1962, 1, 2⟩, stichtag := ⟨2027, 2, 1⟩, dienstUeber65Verlaengert := true } = some .nein ∧
+    auszuzahlen { musterLage with konsumationBegonnen := true } = none ∧
     auszuzahlen { musterLage with stichtag := ⟨2014, 12, 31⟩ } = none := by
   decide +kernel
 

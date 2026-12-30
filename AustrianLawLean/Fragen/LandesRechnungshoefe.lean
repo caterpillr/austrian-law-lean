@@ -41,9 +41,9 @@ theorem frage_krnt_grossvorhaben :
 in Oberösterreich eine Stellungnahme abgeben? **Antwort:** Ja, Sie haben drei Monate: Bis Samstag, 2. Mai 2026, ist sie jedenfalls
 rechtzeitig (§ 6 Abs 5 Oö. Landesrechnungshofgesetz). Ob der Montag, 4. Mai 2026, noch zählt, ist offen; ab 5. Mai ist es zu spät. -/
 theorem frage_ooe_stellungnahme :
-    AustrianLawLean.OoeLRH.Pruefung.stellungnahmeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 5, 2⟩ true = .ja ∧
-      AustrianLawLean.OoeLRH.Pruefung.stellungnahmeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 5, 4⟩ true = .offen ∧
-      AustrianLawLean.OoeLRH.Pruefung.stellungnahmeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 5, 5⟩ true = .nein := by
+    AustrianLawLean.OoeLRH.Pruefung.stellungnahmeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 5, 2⟩ true .ja = .ja ∧
+      AustrianLawLean.OoeLRH.Pruefung.stellungnahmeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 5, 4⟩ true .ja = .offen ∧
+      AustrianLawLean.OoeLRH.Pruefung.stellungnahmeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 5, 5⟩ true .ja = .nein := by
   decide +kernel
 
 /-- **Frage (Oberösterreich):** Ein Landtagsklub in Oberösterreich mit weniger als einem Viertel der Abgeordneten hat am 15. Jänner 2026 ein Verlangen auf eine Sonderprüfung gestellt, der

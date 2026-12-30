@@ -33,7 +33,8 @@ theorem frage_weitergabe_befugt :
 
 /-- **Frage:** Sie haben in Österreich Sprengmittel ohne Schein und geben sie freiwillig bei der Behörde ab, bevor Polizei oder
     Staatsanwaltschaft von Ihrer Tat erfahren haben. Werden Sie dafür vom Strafgericht bestraft?
-    **Antwort:** Nein. Es genügt auch, der Behörde bekanntzugeben, wo sich die Sprengmittel befinden (§ 43 Abs 2
+    **Antwort:** Nein. Es genügt auch, der Behörde bekanntzugeben, wo sich die Sprengmittel befinden. Eine Verwaltungsstrafe ist damit
+    nicht sicher ausgeschlossen (§ 43 Abs 2
     Sprengmittelgesetz 2010). -/
 theorem frage_freiwillige_uebergabe :
     gerichtlich ⟨⟨2026, 3, 1⟩, .nein, .ja, .nein, .nein, .nein, .nein, .ja⟩ = .straflosFreiwillig := by
@@ -70,14 +71,14 @@ theorem frage_tat_vor_2010 :
 
 /-- **Frage:** Sie wollen in Österreich ein Erzeugnis mit fluorierten Treibhausgasen anbieten, für das bereits ein EU-Verbot gilt,
     und können nicht nachweisen, dass es vor dem Verbotsdatum erstmals in Verkehr gebracht wurde. Dürfen Sie das?
-    **Antwort:** Nein. Das gilt für die Erzeugnisse der alten Verbotsliste, die heute in Anhang IV der Verordnung (EU) 2024/573 steht;
-    für Erzeugnisse, die erst die neue Verordnung aufgenommen hat, ist es offen (§ 6b Fluorierte Treibhausgase-Gesetz 2009). -/
+    **Antwort:** Nein, sobald das für das Erzeugnis festgelegte Datum erreicht ist. Das gilt für die Erzeugnisse der alten Verbotsliste,
+    die nach unserem Verständnis heute in Anhang IV der Verordnung (EU) 2024/573 steht; für Erzeugnisse, die erst die neue Verordnung aufgenommen hat, ist es offen (§ 6b Fluorierte Treibhausgase-Gesetz 2009). -/
 theorem frage_verkaufsverbot_ohne_nachweis :
-    verkaufsverbot ⟨⟨2026, 3, 1⟩, .ja, .nein⟩ = .verboten := by
+    verkaufsverbot ⟨⟨2026, 3, 1⟩, .ja, ⟨2022, 1, 1⟩, .nein⟩ = .verboten := by
   decide
 
 /-- **Frage:** Sah das Gesetz in Österreich für eine 2023 unterlassene vorgeschriebene Dichtheitsprüfung eine Mindeststrafe vor?
-    **Antwort:** Ja, mindestens 360 Euro und höchstens 19 000 Euro, im Wiederholungsfall bis 38 000 Euro. Ob die Tat inzwischen
+    **Antwort:** Ja, wenn die unterlassene Prüfung zu den schwereren Verstößen nach § 7 Abs 1 zählt: dann mindestens 360 Euro und höchstens 19 000 Euro, im Wiederholungsfall bis 38 000 Euro. Ob die Tat inzwischen
     verjährt ist, müssen Sie gesondert prüfen (§ 7 Abs 1 Fluorierte Treibhausgase-Gesetz 2009). -/
 theorem frage_treibhausgas_strafe :
     strafrahmen ⟨⟨2023, 3, 1⟩, .ja, .nein, .nein, .offen⟩ = .strafbar ⟨some 36000, 1900000⟩ := by

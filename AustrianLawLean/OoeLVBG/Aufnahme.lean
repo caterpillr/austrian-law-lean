@@ -221,7 +221,9 @@ def mslJahre (stufe : Nat) : Option Nat :=
   else some 2
 
 /-- § 22 Abs 1a und 2, § 64a Abs 4: ob am Tag nach der letzten Vorrückung die nächste eingetreten ist. Mit Beförderungsrichtlinien
-(außer msl) `none`. Für Lehrkräfte ohne eigene Dauern sagt Abs 2 nur ‚frühestens‘: nach zwei Jahren ist es `offen`.
+(außer msl) `none`. Zeiten, die für dienstzeitabhängige Rechte nicht zählen (Karenzurlaub, § 48 Abs 2; Bildungskarenz,
+§ 48a Abs 4), verschieben die Vorrückung; liegt eine solche Zeit seit der letzten Vorrückung (`ohneNichtZaehlendeZeit = false`), ist das
+Ergebnis `none`. Für Lehrkräfte ohne eigene Dauern sagt Abs 2 nur ‚frühestens‘: nach zwei Jahren ist es `offen`.
 @key 10000420/p22/abs1a/satz1
 @key 10000420/p64a/abs4
 @nicht-modelliert 10000420/p22/abs1: Geltung nur ohne Oö. GG 2001 (Annahme dieser Funktionen), Präklusion nicht ausgearbeitet
@@ -231,8 +233,8 @@ def mslJahre (stufe : Nat) : Option Nat :=
 @nicht-modelliert 10000420/p64a/abs5: Entgelttabelle, in diesem Paket nicht ausgearbeitet
 @nicht-modelliert 10000420/p64a/abs6: Ermächtigung zur Erhöhung der Beträge durch Verordnung
 @nicht-modelliert 10000420/p64a/abs7: Rückwirkung solcher Verordnungen -/
-def vorrueckung (gruppe : Gruppe) (richtlinien : Bool) (letzte stichtag : Datum) : Option Wertung :=
-  if Datum.lt stichtag ⟨2017, 1, 1⟩ then none
+def vorrueckung (gruppe : Gruppe) (richtlinien ohneNichtZaehlendeZeit : Bool) (letzte stichtag : Datum) : Option Wertung :=
+  if Datum.lt stichtag ⟨2017, 1, 1⟩ || !ohneNichtZaehlendeZeit then none
   else match gruppe with
     | .msl stufe => (mslJahre stufe).map fun n => Wertung.ofBool (Datum.le (letzte.plusJahre n) stichtag)
     | .bedienstete => if richtlinien then none else some (Wertung.ofBool (Datum.le (letzte.plusJahre 2) stichtag))
@@ -245,18 +247,19 @@ def erfahrungsMonate (eintritt : Datum) (monate : Nat) : Option Nat :=
   if Datum.le eintritt ⟨2016, 12, 31⟩ then none else some (min monate 54)
 
 theorem vorrueckung_beispiele :
-    vorrueckung .bedienstete false ⟨2025, 7, 1⟩ ⟨2027, 7, 1⟩ = some .ja ∧
-    vorrueckung .bedienstete false ⟨2025, 7, 1⟩ ⟨2027, 6, 30⟩ = some .nein ∧
-    vorrueckung .bedienstete true ⟨2025, 7, 1⟩ ⟨2027, 7, 1⟩ = none ∧
-    vorrueckung .lehrkraft false ⟨2025, 7, 1⟩ ⟨2027, 7, 1⟩ = some .offen ∧
-    vorrueckung .lehrkraft false ⟨2025, 7, 1⟩ ⟨2027, 6, 30⟩ = some .nein ∧
-    vorrueckung (.msl 4) false ⟨2025, 7, 1⟩ ⟨2027, 7, 1⟩ = some .ja ∧
-    vorrueckung (.msl 7) false ⟨2025, 7, 1⟩ ⟨2027, 7, 1⟩ = some .nein ∧
-    vorrueckung (.msl 7) false ⟨2025, 7, 1⟩ ⟨2028, 7, 1⟩ = some .ja ∧
-    vorrueckung (.msl 10) false ⟨2025, 7, 1⟩ ⟨2029, 6, 30⟩ = some .nein ∧
-    vorrueckung (.msl 13) false ⟨2025, 7, 1⟩ ⟨2027, 7, 1⟩ = some .ja ∧
-    vorrueckung (.msl 14) false ⟨2025, 7, 1⟩ ⟨2040, 7, 1⟩ = none ∧
-    vorrueckung .bedienstete false ⟨2014, 1, 1⟩ ⟨2016, 12, 31⟩ = none ∧
+    vorrueckung .bedienstete false true ⟨2025, 7, 1⟩ ⟨2027, 7, 1⟩ = some .ja ∧
+    vorrueckung .bedienstete false true ⟨2025, 7, 1⟩ ⟨2027, 6, 30⟩ = some .nein ∧
+    vorrueckung .bedienstete true true ⟨2025, 7, 1⟩ ⟨2027, 7, 1⟩ = none ∧
+    vorrueckung .lehrkraft false true ⟨2025, 7, 1⟩ ⟨2027, 7, 1⟩ = some .offen ∧
+    vorrueckung .lehrkraft false true ⟨2025, 7, 1⟩ ⟨2027, 6, 30⟩ = some .nein ∧
+    vorrueckung (.msl 4) false true ⟨2025, 7, 1⟩ ⟨2027, 7, 1⟩ = some .ja ∧
+    vorrueckung (.msl 7) false true ⟨2025, 7, 1⟩ ⟨2027, 7, 1⟩ = some .nein ∧
+    vorrueckung (.msl 7) false true ⟨2025, 7, 1⟩ ⟨2028, 7, 1⟩ = some .ja ∧
+    vorrueckung (.msl 10) false true ⟨2025, 7, 1⟩ ⟨2029, 6, 30⟩ = some .nein ∧
+    vorrueckung (.msl 13) false true ⟨2025, 7, 1⟩ ⟨2027, 7, 1⟩ = some .ja ∧
+    vorrueckung (.msl 14) false true ⟨2025, 7, 1⟩ ⟨2040, 7, 1⟩ = none ∧
+    vorrueckung .bedienstete false true ⟨2014, 1, 1⟩ ⟨2016, 12, 31⟩ = none ∧
+    vorrueckung .bedienstete false false ⟨2025, 7, 1⟩ ⟨2027, 7, 1⟩ = none ∧
     erfahrungsMonate ⟨2026, 9, 1⟩ 53 = some 53 ∧ erfahrungsMonate ⟨2026, 9, 1⟩ 55 = some 54 ∧
     erfahrungsMonate ⟨2016, 12, 31⟩ 55 = none ∧ erfahrungsMonate ⟨2017, 1, 1⟩ 120 = some 54 := by
   decide +kernel

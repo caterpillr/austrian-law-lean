@@ -53,7 +53,7 @@ theorem frage_vertragsbediensteteooezeit_bildungsteilzeit : Bildungskarenz.herab
 /-- **Frage:** Kann das Land Oberösterreich Sie ohne österreichische Staatsbürgerschaft als Vertragsbedienstete aufnehmen, wenn Sie auch
 nicht gleichgestellt sind und sich niemand Geeigneter mit Staatsbürgerschaft findet?
 **Antwort:** Ja, auf einem nicht vorbehaltenen Arbeitsplatz kann von der Voraussetzung abgesehen werden; einen Anspruch haben Sie
-darauf nicht. Wer nach § 3 Abs 2 gleichgestellt ist, braucht diese Nachsicht nicht (§§ 3 und 11 Oö. LVBG). -/
+darauf nicht. Wer nach § 3 Abs 2 gleichgestellt ist, braucht diese Nachsicht auf einem solchen Arbeitsplatz nicht (§§ 3 und 11 Oö. LVBG). -/
 theorem frage_vertragsbediensteteooezeit_aufnahme :
     Aufnahme.aufnahme { Aufnahme.musterBewerbung with staat := .sonst, absehensGrund := .ja } = some .nurMitAbsehen := by
   decide +kernel

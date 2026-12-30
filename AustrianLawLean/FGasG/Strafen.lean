@@ -28,8 +28,10 @@ Früher: `nichtModelliert`.
 Abs 1), die am 11. 3. 2024 in Kraft getreten ist. Nach Art 37 Abs 5 sind Bezugnahmen auf die alte Verordnung als solche auf die
 neue zu verstehen, nach der Entsprechungstabelle in Anhang X; dem früheren Anhang III entspricht danach Anhang IV (Text über
 CELLAR, CELEX 32024R0573). Für das Verkaufsverbot liest das Modell den Verweis so. Ob die österreichische Strafnorm auch die
-geänderten Pflichten der neuen Verordnung erfasst, ist eine Lesart, zu der keine Entscheidung gefunden wurde: Für Taten ab dem
-11. 3. 2024 ist sie die Eingabe `neueVoErfasst`, ohne deren `ja` kein Strafrahmen feststeht.
+geänderten Pflichten der neuen Verordnung erfasst, ist eine Lesart, zu der keine Entscheidung gefunden wurde. Einzelne Artikel der
+alten Verordnung gelten nach Art 37 Abs 2 und 3 weiter (Art 12 bis 31. 12. 2024; Art 14 Abs 2 und Art 19 für den Berichtszeitraum
+2023). Für Taten ab dem 11. 3. 2024 ist die Frage die Eingabe `neueVoErfasst` (`ja`, wenn die verletzte alte Pflicht noch weiter gilt
+oder die Strafnorm die neue Pflicht erfasst), ohne deren `ja` kein Strafrahmen feststeht.
 
 ## Rechtsprechung
 
@@ -37,7 +39,8 @@ Normsuchen im RIS am 30. 12. 2026 zu §§ 6b und 7 (VwGH und LVwG): kein Rechtss
 
 ## Nicht modelliert
 
-* Die Pflichten und Verbotsdaten der beiden EU-Verordnungen selbst (Anhang III alt, Anhang IV neu: Eingabe `inVerbotsliste`).
+* Die Pflichten und Verbotsdaten der beiden EU-Verordnungen selbst (Anhang III alt, Anhang IV neu: Eingaben `inVerbotsliste` und
+  `verbotsdatum`), auch die Ausnahmen des Art 11 Abs 1 bis 3 der Verordnung (EU) Nr. 517/2014.
 * § 7 Abs 1 Z 1 lit a bis n und Z 2 lit a bis c als Einzeltatbestände (Eingabe `abs1`).
 * § 3 (Zertifizierung), §§ 4 bis 6a (Prüfstellen, Überwachung, Marktüberwachung), § 8 (Vollziehung): nicht geprüft.
 * Verjährung (§ 31 VStG), Strafbemessung, günstigeres Recht (§ 1 Abs 2 VStG), Versuch (Eingabe nicht gesondert).
@@ -72,8 +75,9 @@ structure Verstoss where
   abs2 : Wertung
   /-- Wiederholungsfall (Eingabe; ob er vorliegt, ist nicht im Gesetz bestimmt). -/
   wiederholung : Wertung
-  /-- Nur für Taten ab dem 11. 3. 2024: Die Strafnorm erfasst die Tat über Art 37 Abs 5 der Verordnung (EU) 2024/573 (Lesart,
-      Rechtsfrage). Vor diesem Tag ohne Bedeutung. -/
+  /-- Nur für Taten ab dem 11. 3. 2024: Die Strafnorm erfasst die Tat, weil die verletzte Pflicht der alten Verordnung nach
+      Art 37 Abs 2 oder 3 der Verordnung (EU) 2024/573 weiter gilt, oder über Art 37 Abs 5 (Lesart, Rechtsfrage). Vor diesem Tag ohne
+      Bedeutung. -/
   neueVoErfasst : Wertung
   deriving Repr
 
@@ -81,7 +85,8 @@ structure Verstoss where
 inductive Ergebnis where
   /-- Strafbar nach § 7 mit diesem Rahmen. -/
   | strafbar (r : Rahmen)
-  /-- Weder Abs 1 noch Abs 2 erfüllt. Das heißt nicht, dass die Handlung erlaubt ist. -/
+  /-- Weder Abs 1 noch Abs 2 erfüllt, oder (ab 11. 3. 2024) die Strafnorm erfasst die Tat nicht. Das heißt nicht, dass die Handlung
+      erlaubt ist. -/
   | keinTatbestand
   /-- Eine Tatfrage oder der Wiederholungsfall ist offen. -/
   | offen
@@ -149,17 +154,22 @@ structure Erzeugnis where
   tag : Datum
   /-- Das Erzeugnis gehört zu den Erzeugnissen der Verbotsliste, deren Verbot an einem festgelegten Datum wirksam ist. Ab dem
       11. 3. 2024: Steht es erst im neuen Anhang IV und stand es nicht im alten Anhang III, ist die Eingabe `.offen` (ob der Verweis
-      des § 6b so weit reicht, ist nicht entschieden). -/
+      des § 6b so weit reicht, ist nicht entschieden). Greift eine Ausnahme des Art 11 Abs 1 bis 3 der Verordnung (EU) Nr. 517/2014
+      (Militärausrüstung, Ökodesign, Ausnahme der Kommission), ist die Eingabe `.nein`. -/
   inVerbotsliste : Wertung
+  /-- Das für dieses Erzeugnis in der Verbotsliste festgelegte Datum des Verbots (Tatsache aus dem Anhang). -/
+  verbotsdatum : Datum
   /-- Nachweis, dass das Erzeugnis vor dem jeweils festgelegten Datum erstmals in Verkehr gebracht worden ist (`ja` = erbracht). -/
   nachweis : Wertung
   deriving Repr
 
 /-- § 6b: Erzeugnisse der Verbotsliste dürfen nicht angeboten oder verkauft werden, wenn nicht nachgewiesen werden kann, dass sie
     vor dem Verbotsdatum erstmals in Verkehr gebracht worden sind. Lesart: `nachweis = nein` heißt „nicht nachgewiesen werden kann“,
-    `offen` bleibt offen. -/
+    `offen` bleibt offen. Vor dem festgelegten Datum des Verbots (`verbotsdatum`) verbietet § 6b nichts: was bis dahin angeboten wird,
+    ist vor dem Verbotsdatum in Verkehr. -/
 def verkaufsverbot (e : Erzeugnis) : Verbot :=
   if e.tag.lt stichtag6b then .nichtModelliert
+  else if e.tag.lt e.verbotsdatum then .nichtVerboten
   else match Wertung.und e.inVerbotsliste (Wertung.nicht e.nachweis) with
     | .ja => .verboten
     | .nein => .nichtVerboten
@@ -181,13 +191,17 @@ example : strafrahmen ⟨⟨2024, 3, 11⟩, .ja, .nein, .nein, .offen⟩ = .offe
 example : strafrahmen ⟨⟨2026, 3, 1⟩, .ja, .nein, .nein, .ja⟩ = .strafbar ⟨some 36000, 1900000⟩ := by decide
 example : strafrahmen ⟨⟨2026, 3, 1⟩, .ja, .nein, .nein, .nein⟩ = .keinTatbestand := by decide
 
-example : verkaufsverbot ⟨⟨2021, 3, 1⟩, .ja, .nein⟩ = .verboten := by decide
-example : verkaufsverbot ⟨⟨2021, 3, 1⟩, .ja, .ja⟩ = .nichtVerboten := by decide
-example : verkaufsverbot ⟨⟨2021, 3, 1⟩, .nein, .nein⟩ = .nichtVerboten := by decide
-example : verkaufsverbot ⟨⟨2021, 3, 1⟩, .ja, .offen⟩ = .offen := by decide
+example : verkaufsverbot ⟨⟨2021, 3, 1⟩, .ja, ⟨2020, 1, 1⟩, .nein⟩ = .verboten := by decide
+example : verkaufsverbot ⟨⟨2021, 3, 1⟩, .ja, ⟨2020, 1, 1⟩, .ja⟩ = .nichtVerboten := by decide
+example : verkaufsverbot ⟨⟨2021, 3, 1⟩, .nein, ⟨2020, 1, 1⟩, .nein⟩ = .nichtVerboten := by decide
+example : verkaufsverbot ⟨⟨2021, 3, 1⟩, .ja, ⟨2020, 1, 1⟩, .offen⟩ = .offen := by decide
 /- Erst im neuen Anhang IV aufgeführt: offen. -/
-example : verkaufsverbot ⟨⟨2026, 3, 1⟩, .offen, .nein⟩ = .offen := by decide
-example : verkaufsverbot ⟨⟨2020, 12, 22⟩, .ja, .nein⟩ = .nichtModelliert := by decide
-example : verkaufsverbot ⟨⟨2020, 12, 23⟩, .ja, .nein⟩ = .verboten := by decide
+example : verkaufsverbot ⟨⟨2026, 3, 1⟩, .offen, ⟨2020, 1, 1⟩, .nein⟩ = .offen := by decide
+example : verkaufsverbot ⟨⟨2020, 12, 22⟩, .ja, ⟨2020, 1, 1⟩, .nein⟩ = .nichtModelliert := by decide
+example : verkaufsverbot ⟨⟨2020, 12, 23⟩, .ja, ⟨2020, 1, 1⟩, .nein⟩ = .verboten := by decide
+
+/- Vor dem Verbotsdatum (hier 1. 1. 2025) verbietet § 6b nichts. -/
+example : verkaufsverbot ⟨⟨2024, 12, 31⟩, .ja, ⟨2025, 1, 1⟩, .nein⟩ = .nichtVerboten := by decide
+example : verkaufsverbot ⟨⟨2025, 1, 1⟩, .ja, ⟨2025, 1, 1⟩, .nein⟩ = .verboten := by decide
 
 end AustrianLawLean.FGasG.Strafen

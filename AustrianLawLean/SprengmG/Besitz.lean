@@ -43,8 +43,8 @@ zitiert).
   Anspruch nach Abs 2 (`nein`). Sind alle erfüllt, ist der Schein auszustellen (`ja`); die Höchstmenge und die Auflagen nach
   Abs 3 sind nicht modelliert.
 * **Befristung (`befristungEingehalten`):** Vor dem fünften Jahrestag des Beginns eingehalten, danach nicht; am Jahrestag offen.
-* **Strafbarkeit nach § 43:** Fahrlässigkeit genügt. Eine Tat ist gerichtlich strafbar, wenn ein Tatbestand des Abs 1 sicher
-  zutrifft und die freiwillige Übergabe nach Abs 2 nicht sicher vorliegt (`gerichtlich`). Ein Verhalten ohne Tatbestand ist
+* **Strafbarkeit nach § 43:** Fahrlässigkeit genügt (nach dem Gesetzestext; das Verschulden ist nicht modelliert). Eine Tat ist gerichtlich strafbar, wenn ein Tatbestand des Abs 1 sicher
+  zutrifft und die freiwillige Übergabe nach Abs 2 sicher nicht vorliegt (`gerichtlich`); ist sie offen, ist das Ergebnis `offen`. Ein Verhalten ohne Tatbestand ist
   `keinTatbestand`, das heißt nicht „erlaubt“.
 * **Ausnahmen:** Die Ausnahmen nach § 2 Abs 1 und 2 (das Gesetz gilt nicht) betreffen alle drei Tatbestände
   (`ausgenommen`). Die Ausnahmen nach § 2 Abs 4 bis 6 (Beschäftigte, Transport) und § 6 Abs 6 (Obhut im Nachlass, Erben und
@@ -191,9 +191,11 @@ def anspruchSprengmittelschein (a : Antrag) : Wertung :=
 
 /-- § 24 Abs 3 Satz 2: Die Gültigkeit hinsichtlich des Erwerbs ist auf höchstens fünf Jahre zu befristen. Endet sie vor dem
     fünften Jahrestag des Beginns, ist das eingehalten (`ja`), nach ihm nicht (`nein`). Am Jahrestag selbst ist es `offen`: Der
-    Text sagt nicht, ob der Beginntag mitzählt. Für einen Beginn am 29. Februar ist der Jahrestag der 28. Februar. -/
+    Text sagt nicht, ob der Beginntag mitzählt. Für einen Beginn am 29. Februar ist der Jahrestag der 28. Februar. Liegt das Ende vor
+    dem Beginn, ist die Eingabe unmöglich: `offen`. -/
 def befristungEingehalten (beginn ende : Datum) : Wertung :=
-  if ende.lt (beginn.plusJahre 5) then .ja
+  if ende.lt beginn then .offen
+  else if ende.lt (beginn.plusJahre 5) then .ja
   else if ende.le (beginn.plusJahre 5) then .offen
   else .nein
 
@@ -207,7 +209,8 @@ structure GerichtsTat where
   herstellenOderHandeln : Wertung
   /-- § 43 Abs 1 Z 2, erster Teil: die Person besitzt Sprengmittel. -/
   besitzt : Wertung
-  /-- § 22: für den Besitz liegt ein Sprengmittelschein vor (`nein` = ohne Schein). Eingabe. -/
+  /-- § 22: für den Besitz liegt ein Sprengmittelschein vor, der Art und Menge deckt (`nein` = ohne Schein). Bei Überschreitung der
+      bewilligten Höchstmenge ist die Eingabe `.offen`. Die Befristung des § 24 Abs 3 betrifft nur den Erwerb. -/
   scheinVorhanden : Wertung
   /-- Das Gesetz gilt für den Fall nicht: § 2 Abs 1 (Gegenstände, auf die ein anderes Gesetz anzuwenden ist) oder § 2 Abs 2
       (Gebietskörperschaften, Amtstätigkeit, Berechtigung nach Völkerrecht oder anderen Gesetzen). Betrifft alle Tatbestände. -/
@@ -317,7 +320,7 @@ def verwaltung (t : VerwTat) : VerwErgebnis :=
         | .nein => .keinVerstoss
         | _ => .offen
 
-/-- Ein Verstoß nur gegen eine Verordnung, der unter keine Z des § 44 Abs 1 fällt, ist nach § 44 nicht strafbar, gleich wann ab
+/-- Liegt kein Tatbestand des § 43 vor, ist ein Verstoß nur gegen eine Verordnung, der unter keine Z des § 44 Abs 1 fällt, nach § 44 nicht strafbar, gleich wann ab
     dem 1. 1. 2017 er begangen wurde. -/
 theorem verwaltung_nur_verordnung (d : Datum) (v : Wertung) (h : d.lt stichtag44 = false) :
     verwaltung ⟨d, .nein, .nein, v, .keinTatbestand⟩ = .keinVerstoss := by

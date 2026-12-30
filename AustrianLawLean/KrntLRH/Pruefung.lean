@@ -74,6 +74,7 @@ Ein Ereignis vor dem Stichtag der Stelle ist `offen`.
   über Funktionen, nicht gerechnet), Gelöbnis, Verzicht, Abberufung, Verfassungsgerichtshof.
 * § 8: die Zuständigkeiten nach Gebarung und Beteiligung (Abs 1 lit a bis f, Abs 2, Abs 3). Die Einwohnergrenze der Gemeinden ist in
   `ausloeserGemeinde` gerechnet.
+* § 13 Abs 3 Satz 3 (weitere Voraussetzung: auffällige Entwicklung bei Schulden oder Haftungen).
 * § 13 Abs 3 Satz 2: die Zahl von zwei Anträgen je Jahr. Der Beginn dieser Fassung ist im § 21 Abs 9 an den Beginn der XXXII.
   Gesetzgebungsperiode gebunden, ein Datum steht im Text nicht. Ohne dieses Datum wird nichts gezählt.
 * § 13 Abs 4 bis 6: Form, Anzahl der Verlangen der Kontrollausschuss-Mitglieder (höchstens zweimal im Jahr), Zurücknahme.
