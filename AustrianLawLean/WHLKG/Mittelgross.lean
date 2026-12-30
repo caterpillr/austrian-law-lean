@@ -31,7 +31,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Am 30. Dezember 2026 gesucht (Stand der Abfrage in `reviews/2026-12-30-whlkg-vertiefung.md`): kein Rechtssatz zu § 18a gefunden.
+Am 28. Dezember 2026 gesucht (Titel des Gesetzes; VwGH, LVwG und VfGH): kein Rechtssatz zu diesem Gesetz verzeichnet.
 Dieses Modul trifft keine Rechtsprechungsaussage.
 
 ## Spannungen
@@ -46,13 +46,16 @@ Dieses Modul trifft keine Rechtsprechungsaussage.
   niedrigem Heizwert in der Eisen- und Stahlindustrie“: zwei Werte für denselben Fall in der Stahlindustrie; dort ist das Ergebnis
   `offen`.
 * **Abs 2 Z 3, Fußnoten (3) und (4) bzw. (5).** Für einen Dieselmotor mit Baubeginn vor dem 18. Mai 2006 und 1 bis 5 MW nennen
-  sie verschiedene NOx-Werte, ohne eine Rangfolge: `offen`.
+  sie verschiedene NOx-Werte, ohne eine Rangfolge: `offen`. Ebenso bei flüssigen Brennstoffen über 5 bis 20 MW (1 850 und 225).
+* **Abs 2 Z 5 Fußnote (4) neben (5), (6) und (7).** Für Motoren in isolierten Netzen vor 2025 treffen der Übergangswert der
+  Fußnote (4) und der Wert einer dieser Fußnoten zusammen; eine Rangfolge nennt der Text nicht: `offen`.
 * **Feste Brennstoffe in Motoren und Gasturbinen.** Die Tabellen der Z 3 und Z 5 haben dafür keine Spalte: `offen`.
 * **„Bis 01.01.2025“.** Ob der 1. Jänner selbst noch erfasst ist, ist offen; an diesem Tag führt das Modell beide Werte.
 
 ## Befunde
 
-* Für eine bestehende Anlage von 1 bis 5 MW gilt § 18a erst ab 2030, für eine größere ab 2025 (`bestehend_beginn`).
+* Für eine bestehende Anlage von 1 bis 5 MW gilt § 18a erst ab 2030, für eine größere außerhalb isolierter Netze ab 2025
+  (`bestehend_beginn`, `bestehend_gross_beginn`).
 * Ob eine nach dem 19. Dezember 2018 in Betrieb genommene Anlage mit höchstens 500 Betriebsstunden befreit ist, ist seit
   13. Juli 2022 offen (`abs4_neu_offen`).
 
@@ -61,7 +64,7 @@ Dieses Modul trifft keine Rechtsprechungsaussage.
 * § 18a Abs 1 (Bezugsbedingungen): Die Messwerte sind bereits darauf umgerechnet.
 * § 18a Abs 6 (strengere Werte durch Verordnung der Landesregierung): Ob eine solche Verordnung besteht, ist nicht geprüft; das
   Modell gibt die Werte des Gesetzes.
-* Die Angabe „mg/Nm³“ für die Tabellen und die Definitionen der Brennstoffe in § 2: Die Einordnung ist Eingabe.
+* Die Definitionen der Brennstoffe und Netze in § 2: Die Einordnung der Anlage ist Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -131,15 +134,13 @@ structure Anlage where
   drehzahl : Nat
   /-- Stickstoffgehalt des Schweröls in Hundertstelprozent (30 sind 0,3 %). -/
   stickstoff : Nat
-  /-- Zweistoffmotor: gerade im Betrieb mit gasförmigem Brennstoff. -/
-  gasBetrieb : Bool
   /-- Last der Gasturbine in Prozent. -/
   lastProzent : Nat
   deriving Repr
 
 /-- Eine Anlage ohne Besonderheiten, die Ausgangsgröße der Beispiele. -/
 def muster (kw : Nat) (inbetriebnahme : Datum) (bauart : Bauart) (brennstoff : Brennstoff) : Anlage :=
-  ⟨kw, inbetriebnahme, bauart, brennstoff, false, false, false, false, false, false, false, false, false, 1500, 0, false, 100⟩
+  ⟨kw, inbetriebnahme, bauart, brennstoff, false, false, false, false, false, false, false, false, false, 1500, 0, 100⟩
 
 /-- Was § 18a zu einer Anlage an einem Tag sagt. -/
 inductive Grenze where
@@ -178,6 +179,9 @@ def bis2025 (stichtag : Datum) (wert : Nat) (tabelle : Option Nat) : List Nat :=
   if Datum.lt stichtag ⟨2025, 1, 1⟩ then [wert]
   else if stichtag = ⟨2025, 1, 1⟩ then wert :: (match tabelle with | some n => [n] | none => [])
   else []
+
+/-- Betrieb mit gasförmigem Brennstoff; folgt aus dem Brennstoff, für den gefragt wird. -/
+def Anlage.gasBetrieb (a : Anlage) : Bool := a.brennstoff == .erdgas || a.brennstoff == .andereGase
 
 /-- Koksofengas in der Stahlindustrie. -/
 def Anlage.koksStahl (a : Anlage) : Bool := a.koksofengas && a.eisenStahl
@@ -233,7 +237,7 @@ def z3 (a : Anlage) (s : Stoff) : Grenze :=
     (match a.brennstoff with
     | .andereFluessig => .hoechstens 120
     | .andereGase =>
-      if a.koksofengas && !a.eisenStahl then .offen
+      if (a.koksofengas || a.hochofengas) && !a.eisenStahl then .offen
       else aus (some 15) ((if a.biogas then [60] else []) ++ (if a.koksStahl then [130] else []) ++
         (if a.hochofengas && a.eisenStahl then [65] else []))
     | _ => .keine)
@@ -274,14 +278,15 @@ def z4 (stichtag : Datum) (a : Anlage) (s : Stoff) : Grenze :=
   | .staub, .andereFluessig => aus (some 20) (if bis5 then [50] else [])
   | .staub, _ => .keine
 
-/-- Fußnote (4) der Z 5: die Werte „Bis zum 01.01.2025“ für Motoren in kleinen isolierten Netzen. -/
-def z5Isoliert (a : Anlage) : Option Nat :=
+/-- Fußnote (4) der Z 5: die Werte „Bis zum 01.01.2025“ für Motoren in kleinen isolierten Netzen. Der Wert 1 850 für Dieselmotoren über
+20 MW hängt nicht an der Drehzahl; bei mehr als 1 200 U/min nennt die Fußnote zugleich 750. -/
+def z5Isoliert (a : Anlage) : List Nat :=
   match a.bauart with
-  | .zweistoffmotor => some (if a.gasBetrieb then 380 else 1850)
+  | .zweistoffmotor => [if a.gasBetrieb then 380 else 1850]
   | .dieselmotor =>
-    if a.drehzahl = 1200 then some (if decide (a.leistungKw ≤ 20000) then 1300 else 1850)
-    else if decide (1200 < a.drehzahl) then some 750 else none
-  | _ => none
+    (if 20000 < a.leistungKw then [1850] else if a.drehzahl = 1200 then [1300] else []) ++
+    (if 1200 < a.drehzahl then [750] else [])
+  | _ => []
 
 /-- Z 5: neue Motoren und Gasturbinen, ohne die Ausnahme der Fußnote (3) (siehe `z5Motorstunden`). -/
 def z5 (stichtag : Datum) (a : Anlage) (s : Stoff) : Grenze :=
@@ -301,8 +306,7 @@ def z5 (stichtag : Datum) (a : Anlage) (s : Stoff) : Grenze :=
         | _ => .hoechstens 75)
     else
       let basis := if a.brennstoff == .erdgas then 95 else 190
-      let iso := if a.isoliertesNetz then
-        (match z5Isoliert a with | some w => bis2025 stichtag w (some basis) | none => []) else []
+      let iso := if a.isoliertesNetz then (z5Isoliert a).flatMap (fun w => bis2025 stichtag w (some basis)) else []
       let fuenf := if (a.brennstoff == .gasoel || a.brennstoff == .andereFluessig) && a.bauart == .zweistoffmotor && !a.gasBetrieb
         then [225] else []
       let sechs := if a.brennstoff == .andereFluessig && a.bauart == .dieselmotor && decide (a.drehzahl = 1200) &&
@@ -327,10 +331,10 @@ def beginnBestehend (a : Anlage) : Datum :=
 @nicht-modelliert 20000505/p18a/abs6: strengere Werte durch Verordnung der Landesregierung -/
 def grenze (stichtag : Datum) (a : Anlage) (s : Stoff) : Grenze :=
   if Datum.lt stichtag giltAb || decide (a.leistungKw < 1000) || decide (50000 ≤ a.leistungKw) then .nichtErfasst
+  else if a.bestehend && Datum.lt stichtag (beginnBestehend a) then .nochNicht
   else if a.bauart != .sonstige && a.fest then .offen
   else if a.bestehend then
-    if Datum.lt stichtag (beginnBestehend a) then .nochNicht
-    else if a.bauart == .sonstige then (if a.leistungKw ≤ 5000 then z1 a s else z2 stichtag a s)
+    if a.bauart == .sonstige then (if a.leistungKw ≤ 5000 then z1 a s else z2 stichtag a s)
     else z3 a s
   else if a.bauart == .sonstige then z4 stichtag a s
   else z5 stichtag a s
@@ -376,7 +380,7 @@ def befreit (stichtag : Datum) (a : Anlage) (jahre : List Nat) : Wertung :=
     | some false => .nein
     | some true => if a.bestehend || Datum.lt stichtag abs4Neu then .ja else .offen
 
-/-- § 18a Abs 4 Satz 2: Werden in einer solchen Anlage feste Brennstoffe verfeuert, gilt für Staub 200 mg (bestehend) bzw. 100 mg (neu). -/
+/-- § 18a Abs 4 Satz 2: Werden in einer nach Satz 1 befreiten Anlage (das prüft diese Funktion nicht, siehe `befreit`) feste Brennstoffe verfeuert, gilt für Staub 200 mg (bestehend) bzw. 100 mg (neu). -/
 def staubTrotzBefreiung (a : Anlage) : Option Nat :=
   if a.fest then some (if a.bestehend then 200 else 100) else none
 
@@ -384,17 +388,30 @@ def staubTrotzBefreiung (a : Anlage) : Option Nat :=
 
 /-- Eine bestehende Anlage bis 5 MW hat vor 2030 keinen Wert nach § 18a, eine größere außerhalb isolierter Netze schon ab 2025. -/
 theorem bestehend_beginn (s : Datum) (a : Anlage) (q : Stoff) (hb : a.bestehend = true) (h1 : Datum.lt s giltAb = false)
-    (h2 : 1000 ≤ a.leistungKw) (h3 : a.leistungKw ≤ 5000) (h4 : Datum.lt s ⟨2030, 1, 1⟩ = true)
-    (ha : a.bauart = .sonstige) : grenze s a q = .nochNicht := by
+    (h2 : 1000 ≤ a.leistungKw) (h3 : a.leistungKw ≤ 5000) (h4 : Datum.lt s ⟨2030, 1, 1⟩ = true) : grenze s a q = .nochNicht := by
   have h5 : ¬ a.leistungKw < 1000 := by omega
   have h6 : ¬ 50000 ≤ a.leistungKw := by omega
-  simp [grenze, hb, ha, h1, h5, h6, beginnBestehend, h3, h4]
+  simp [grenze, hb, h1, h5, h6, beginnBestehend, h3, h4]
 
 example : grenze ⟨2029, 12, 31⟩ (muster 5000 ⟨2015, 1, 1⟩ .sonstige .erdgas) .nox = .nochNicht :=
-  bestehend_beginn _ _ _ (by decide) (by decide) (by decide) (by decide) (by decide) rfl
+  bestehend_beginn _ _ _ (by decide) (by decide) (by decide) (by decide) (by decide)
 example : grenze ⟨2030, 1, 1⟩ (muster 5000 ⟨2015, 1, 1⟩ .sonstige .erdgas) .nox = .hoechstens 250 := by decide
 example : grenze ⟨2025, 1, 1⟩ (muster 5001 ⟨2015, 1, 1⟩ .sonstige .erdgas) .nox = .hoechstens 200 := by decide
 example : grenze ⟨2024, 12, 31⟩ (muster 5001 ⟨2015, 1, 1⟩ .sonstige .erdgas) .nox = .nochNicht := by decide
+
+/-- Über 5 MW und außerhalb isolierter Netze setzt § 18a seit 2025 einen Stand: vor 2025 `nochNicht`. -/
+theorem bestehend_gross_beginn (s : Datum) (a : Anlage) (q : Stoff) (hb : a.bestehend = true) (h1 : Datum.lt s giltAb = false)
+    (h2 : 5000 < a.leistungKw) (h3 : a.leistungKw < 50000) (hi : a.isoliertesNetz = false) :
+    grenze s a q = .nochNicht ↔ Datum.lt s ⟨2025, 1, 1⟩ = true ∨
+      (if a.bauart != .sonstige && a.fest then Grenze.offen else if a.bauart == .sonstige then z2 s a q else z3 a q) = .nochNicht := by
+  have h4 : ¬ a.leistungKw ≤ 5000 := by omega
+  have h5 : ¬ a.leistungKw < 1000 := by omega
+  have h6 : ¬ 50000 ≤ a.leistungKw := by omega
+  cases hs : Datum.lt s ⟨2025, 1, 1⟩ <;> cases hbau : a.bauart <;> cases hf : a.fest <;>
+    simp [grenze, hb, h1, h4, h5, h6, hi, hs, hbau, hf, beginnBestehend]
+
+example : grenze ⟨2024, 12, 31⟩ (muster 5001 ⟨2015, 1, 1⟩ .sonstige .erdgas) .nox = .nochNicht :=
+  (bestehend_gross_beginn _ _ _ (by decide) (by decide) (by decide) (by decide) rfl).2 (.inl (by decide))
 
 /-- Unter 1 MW und ab 50 MW sowie vor dem 26. Jänner 2019 sagt § 18a nichts. -/
 theorem ausserhalb (s : Datum) (a : Anlage) (q : Stoff) (h : a.leistungKw < 1000 ∨ 50000 ≤ a.leistungKw) :
@@ -429,14 +446,27 @@ theorem fussnoten_faelle :
     grenze s { muster 2000 ⟨2015, 1, 1⟩ .sonstige .festeBiomasse with stroh := true } .so2 = .hoechstens 300 ∧
     grenze s { muster 2000 ⟨2015, 1, 1⟩ .sonstige .festeBiomasse with nurHolz := true } .so2 = .keine := by decide
 
-/-- Motoren: Ein alter Dieselmotor mit 2 MW hat zwei NOx-Werte (1 850 und 250), mit 6 MW nur 1 850 und 225, also jeweils `offen`; ohne
-Altbau gilt 250 bis 5 MW. -/
+/-- Motoren: Ein alter Dieselmotor mit 2 MW hat zwei NOx-Werte (1 850 und 250): `offen`. Mit 6 MW gilt für Gasöl 1 850 und für andere
+flüssige Brennstoffe stehen 1 850 und 225 nebeneinander. Ein neuerer Motor hat 250 bis 5 MW. -/
 theorem motoren_faelle :
     let s : Datum := ⟨2030, 6, 1⟩
     let a := muster 2000 ⟨2015, 1, 1⟩ .dieselmotor .gasoel
     grenze s { a with bauVor2006 := true } .nox = .offen ∧ grenze s a .nox = .hoechstens 250 ∧
     grenze s { a with leistungKw := 6000 } .nox = .hoechstens 190 ∧
-    grenze s { a with leistungKw := 6000, brennstoff := .andereFluessig } .nox = .hoechstens 225 := by decide
+    grenze s { a with leistungKw := 6000, brennstoff := .andereFluessig } .nox = .hoechstens 225 ∧
+    grenze s { a with leistungKw := 6000, bauVor2006 := true } .nox = .hoechstens 1850 ∧
+    grenze s { a with leistungKw := 6000, brennstoff := .andereFluessig, bauVor2006 := true } .nox = .offen := by decide
+
+/-- Zweistoffmotoren: Der Betrieb folgt aus dem Brennstoff (380 bei Gas, 1 850 bei flüssigem Brennstoff, Z 3). Neue Dieselmotoren in
+isolierten Netzen vor 2025: über 20 MW 1 850, bei mehr als 1 200 U/min daneben 750, mit 1 200 U/min bis 20 MW 1 300. -/
+theorem zweistoff_und_isoliert :
+    grenze ⟨2030, 6, 1⟩ (muster 8000 ⟨2015, 1, 1⟩ .zweistoffmotor .erdgas) .nox = .hoechstens 380 ∧
+    grenze ⟨2030, 6, 1⟩ (muster 8000 ⟨2015, 1, 1⟩ .zweistoffmotor .gasoel) .nox = .hoechstens 1850 ∧
+    grenze ⟨2024, 6, 1⟩ { muster 25000 ⟨2020, 1, 1⟩ .dieselmotor .gasoel with isoliertesNetz := true, drehzahl := 750 } .nox
+      = .hoechstens 1850 ∧
+    grenze ⟨2024, 6, 1⟩ { muster 25000 ⟨2020, 1, 1⟩ .dieselmotor .gasoel with isoliertesNetz := true, drehzahl := 1500 } .nox = .offen ∧
+    grenze ⟨2024, 6, 1⟩ { muster 8000 ⟨2020, 1, 1⟩ .dieselmotor .gasoel with isoliertesNetz := true, drehzahl := 1200 } .nox
+      = .hoechstens 1300 := by decide
 
 /-- Für feste Brennstoffe in Motoren haben die Tabellen keine Spalte. -/
 theorem motor_fest_offen : grenze ⟨2030, 6, 1⟩ (muster 2000 ⟨2020, 1, 1⟩ .dieselmotor .festeBiomasse) .nox = .offen := by decide
@@ -453,8 +483,7 @@ theorem isoliert_bis2025 :
     grenze ⟨2024, 12, 31⟩ a .so2 = .hoechstens 700 ∧ grenze ⟨2025, 1, 1⟩ a .so2 = .offen ∧
     grenze ⟨2025, 1, 2⟩ a .so2 = .hoechstens 350 := by decide
 
-/-- Der gewichtete Grenzwert liegt nie über dem größten und nie unter dem kleinsten Einzelwert: Hält ein Messwert jeden einzelnen
-Wert ein, hält er den gemischten ein; überschreitet er jeden, überschreitet er auch diesen. -/
+/-- Hält ein Messwert jeden einzelnen Grenzwert ein, hält er den gewichteten ein (die Gegenrichtung ist `misch_darueber`). -/
 theorem misch_zwischen (l : List (Nat × Nat)) (m : Nat) :
     (∀ p ∈ l, m ≤ p.1) → m * summeLeistung l ≤ gewichtet l := by
   intro h
