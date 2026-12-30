@@ -25,7 +25,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 Gerechnet wird für Tage ab dem 26. November 2015, davor `offen`. Der Tag ist eine vorsichtig gewählte Grenze (Inkrafttreten des § 3
-Abs 2, § 23 Abs 3); die früheren Fassungen des § 3 Abs 3 bis 6 sind nicht gelesen.
+Abs 2, § 23 Abs 3). In den früheren Fassungen ab dem 31. Dezember 2014 lauten § 3 Abs 3 bis 6 gleich; das Modell
+rechnet trotzdem erst ab der genannten Grenze. Ältere Fassungen sind nicht gelesen.
 
 ## Rechtsprechung
 
@@ -207,5 +208,14 @@ example : ({ musterMittel with abverkaufsEnde := none } : Mittel).keinHindernis 
 example : ({ musterMittel with registriert := true } : Mittel).keinHindernis ⟨2027, 2, 2⟩ = .offen ∧
     ({ musterMittel with abverkaufsEnde := none, abweichung := .bis ⟨2026, 1, 1⟩ } : Mittel).lagern true ⟨2026, 12, 30⟩
       = .unzulaessig := by decide +kernel
+
+/-- Die drei allgemeinen Sätze an Daten: Strafrahmen, Aufbrauchsfrist am 30. 12. 2026, Lagern am 2. 2. 2027. -/
+example : Strafen.hoechstbetrag .z5 false < Strafen.hoechstbetrag .z6 false := lagern_teurer_als_verwenden false
+
+example : musterMittel.registerErfuellt ⟨2026, 12, 30⟩ = .ja :=
+  aufbrauch_ersetzt_register musterMittel ⟨2026, 1, 31⟩ ⟨2026, 12, 30⟩ rfl (by decide +kernel)
+
+example : musterMittel.lagern true ⟨2027, 2, 2⟩ = .unzulaessig :=
+  lagern_nach_ablauf_unzulaessig musterMittel ⟨2027, 2, 2⟩ (by decide +kernel)
 
 end AustrianLawLean.StmkPSMG.Aufbrauchsfrist

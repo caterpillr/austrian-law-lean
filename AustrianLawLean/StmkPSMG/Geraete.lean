@@ -197,4 +197,16 @@ example : (⟨.inGebrauch2012, some ⟨2016, 7, 1⟩, .nein, .nein⟩ : Geraet).
 example : naechsteFrist ⟨2014, 3, 1⟩ = (⟨2019, 3, 1⟩, ⟨2019, 3, 1⟩) ∧
     naechsteFrist ⟨2022, 5, 5⟩ = (⟨2025, 5, 5⟩, ⟨2025, 5, 5⟩) := by decide
 
+/-- Die allgemeinen Sätze an Daten: Überprüfung am 5. 5. 2022, Stichtag vor dem Geltungsbeginn, ausgenommenes Gerät. -/
+example : naechsteFrist ⟨2022, 5, 5⟩ = (⟨2025, 5, 5⟩, ⟨2025, 5, 5⟩) :=
+  abstand_nach_2020 ⟨2022, 5, 5⟩ (by decide) (by decide)
+
+example : (⟨.sonst, none, .nein, .nein⟩ : Geraet).ordnungsgemaess ⟨2014, 6, 1⟩ = .offen :=
+  geraet_vor_geltungsbeginn _ _ (by decide)
+
+example : (⟨.sonst, none, .ja, .nein⟩ : Geraet).ordnungsgemaess ⟨2026, 12, 30⟩ = .ja :=
+  ausgenommen_ja _ _ rfl (by decide)
+
+example : (⟨.inGebrauch2012, none, .nein, .nein⟩ : Geraet).ordnungsgemaess ⟨2016, 11, 29⟩ = .nein := altgeraet_ab_2016.2.2
+
 end AustrianLawLean.StmkPSMG.Geraete

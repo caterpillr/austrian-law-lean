@@ -30,6 +30,7 @@ Zitate (wörtlich):
   Verwaltungsabgaben um jeweils sechs Jahre, wenn der Antrag vor Ablauf der Gültigkeit gestellt und die Teilnahme an einem
   Fortbildungskurs, der innerhalb der Gültigkeit der zu verlängernden Ausbildungsbescheinigung absolviert worden ist, nachgewiesen
   wird. Der Antrag darf frühestens zwei Jahre vor Ablauf der Gültigkeit der Ausbildungsbescheinigung gestellt werden.“
+  „Überdies muss die Verlässlichkeit gegeben sein und eine diesbezügliche schriftliche Erklärung angeschlossen sein.“
 * **§ 6 Abs 13:** „Die Behörde hat die Ausbildungsbescheinigung mit Bescheid zu entziehen, wenn die Verlässlichkeit (Abs.7) nicht
   mehr gegeben ist oder die mangelnde geistige bzw. körperliche Eignung amtsärztlich festgestellt wird.“
 * **§ 22 Abs 3:** „Personen, welche über einen Sachkundenachweis im Sinne des § 3 Abs. 2 Z 1 des Steiermärkischen
@@ -87,6 +88,13 @@ Zuordnung der Stellen:
 * @nicht-modelliert p6@LST40018060/abs12: Zuständigkeit und Aufsicht über Kurse, keine Rechtsfolge für die antragstellende Person.
 * @nicht-modelliert p6@LST40018060/abs1/satz1: Antrag erstmals ab 1. März 2013, liegt vor dem Geltungsbeginn.
 * @nicht-modelliert p6@LST40018060/abs13/satz2: Pflicht zur Rückstellung; die Strafe steht in `StmkPSMG.Strafen`.
+* @nicht-modelliert p6@LST40018060/abs3: außer Kraft seit 31. Dezember 2014 (§ 23a Abs 2).
+* @nicht-modelliert p6@LST40018060/abs4: außer Kraft seit 31. Dezember 2014 (§ 23a Abs 2).
+* @nicht-modelliert p6@LST40018060/abs5: außer Kraft seit 31. Dezember 2014 (§ 23a Abs 2).
+* @nicht-modelliert p22@LST40018061/abs1: Übergang bis 25. November 2015 (Verwendung mit altem Sachkundenachweis).
+* @nicht-modelliert p22@LST40018061/abs2: Übergang bis 25. November 2013 (Arbeitskräfte unter Verantwortung).
+* @nicht-modelliert p22@LST40018061/abs6: Übergang bis 31. Dezember 2014 (Mittel mit alter Kennzeichnung).
+* @nicht-modelliert p22@LST40018061/abs7: Übergang bis 25. November 2015 (Haus- und Kleingarten).
 * @nicht-modelliert p22@LST40018061/abs4: galt nur für Anträge bis 25. November 2013.
 -/
 
@@ -244,6 +252,8 @@ def Erstantrag.fortbildungErfuellt (a : Erstantrag) : Wertung :=
     die Bescheinigung ist auszustellen (ausgestellt wird sie erst nach Entrichtung der Gebühren, `ausstellung`).
 
 @key p6@LST40018060/abs1/satz2
+@key p6@LST40018060/abs1/z1
+@key p6@LST40018060/abs1/z2
 @key p6@LST40018060/abs8 -/
 def Erstantrag.stattgeben (a : Erstantrag) : Wertung :=
   if Datum.lt a.antragstag geltungsbeginn then .offen
@@ -478,5 +488,23 @@ example : ({ musterVerlaengerung with ablauf := ⟨2027, 1, 16⟩, antragstag :=
 /-- Ablauf am 15. April 2020: ein Antrag Ende Mai 2020 ist wegen der Fristenunterbrechung `offen`. -/
 example : ({ musterVerlaengerung with gueltigAb := ⟨2014, 4, 15⟩, ablauf := ⟨2020, 4, 15⟩, antragstag := ⟨2020, 5, 20⟩ }
     : Verlaengerung).fenster = .offen := by decide +kernel
+
+/-- Die Sätze zur Verlässlichkeit an Daten, Antrag am 30. 12. 2026. -/
+example : verlaesslich ⟨[], [⟨2025, 6, 1⟩]⟩ ⟨2026, 12, 30⟩ = .ja := eine_strafe_schadet_nicht ⟨2025, 6, 1⟩ ⟨2026, 12, 30⟩
+
+example : verlaesslich ⟨[], [⟨2023, 5, 2⟩, ⟨2025, 6, 1⟩]⟩ ⟨2026, 12, 30⟩ = .nein :=
+  zwei_strafen_schaden _ _ _ (by decide) (by decide)
+
+example : verlaesslich ⟨[⟨2024, 1, 10⟩], []⟩ ⟨2026, 12, 30⟩ = .nein :=
+  eine_verurteilung_schadet ⟨2024, 1, 10⟩ ⟨2026, 12, 30⟩ [] (by decide)
+
+/-- Verlängerung ohne Fortbildungskurs, und ein Antrag einen Monat nach Ablauf am 15. 6. 2026. -/
+example : ({ musterVerlaengerung with fortbildung := none } : Verlaengerung).ergebnis = .nein :=
+  verlaengerung_ohne_fortbildung_nein _ rfl (by decide +kernel)
+
+example : ({ musterVerlaengerung with ablauf := ⟨2026, 6, 15⟩, antragstag := ⟨2026, 7, 15⟩ } : Verlaengerung).ergebnis = .nein :=
+  verlaengerung_nach_ablauf_nein _ (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+example : entziehung .nein true = .ja := entziehung_unverlaesslich true
 
 end AustrianLawLean.StmkPSMG.Bescheinigung
