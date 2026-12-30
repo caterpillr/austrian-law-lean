@@ -58,6 +58,11 @@ Lesart: Der Betrag nach Abs 1 wird gerundet, bevor Abs 2 darauf die Staffel anwe
 Gehälter in Cent. `erhoehung2027 b` und `erhoehung2028 b` sind die Staffeln des § 37a, `gehalt2027` und
 `gehalt2028` die Gehaltshöhe nach den Erhöhungen, jeweils gerundet. Zulagen sind in Cent; `zulage2027` rechnet
 `z * 10100` in Zehntausendstel-Cent und rundet, `zulage2028` wendet darauf noch einmal 1,01 an und rundet erneut.
+## Rechtsprechung
+
+RIS-Suche am 30. Dezember 2026 (Normsuche § 24 und Wortsuchen bei Vwgh, Lvwg, Vfgh): keine Entscheidung zu
+den modellierten Stellen gefunden.
+
 -/
 
 namespace AustrianLawLean.BgldLVwG.Bezugsanpassung

@@ -29,8 +29,9 @@ eine Gesamtfläche von fünf Hektar oder zumindest eine Futterfläche von drei H
 
 ## Rechtsprechung
 
-Titelsuche „Kärntner Landwirtschaftsgesetz“ bei Vwgh, Lvwg, Vfgh ohne Treffer. Normsuche zu § 6b Abs 3 noch nicht abgefragt.
-Keine Rechtssätze eingebunden.
+RIS-Suche am 30. Dezember 2026: Volltextsuche ‚Almkataster‘ beim Lvwg (4 Treffer, zum Flurverfassungs- und
+Grundverkehrsrecht) und beim Vwgh (8 Treffer, zu Agrarbeihilfen und Weidewirtschaft); nach den Trefferlisten keiner zu § 6b K-LWG,
+die Texte sind nicht gelesen. Keine Rechtssätze eingebunden.
 
 ## Befunde
 

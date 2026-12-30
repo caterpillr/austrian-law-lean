@@ -26,10 +26,11 @@ Schein ohne Datum, das ist nur für Taten ab 1. 4. 2016 belegt.
 
 ## Rechtsprechung
 
-Die Titelsuche im RIS ergab Entscheidungen zum Schieß- und Sprengmittelgesetz 1935 (BGBl. Nr. 196/1935; Vwgh 90/04/0024, 82/01/0011,
-88/13/0169, 2515/78 u. a.) und eine Justiz-Entscheidung zu § 1 des Vorgängergesetzes (2 Ob 79/98a, RS0111717). Sie betreffen das
-Vorgängergesetz und sind hier nicht zitiert. Zwei Vfgh-Treffer zum Titel sind nicht gelesen. Eine Normsuche zu § 43 und § 44 des
-Gesetzes von 2010 ist nicht gelaufen (kein Rechtssatz zu den modellierten Stellen im Zwischenspeicher).
+Die Titelsuche im RIS ergab Entscheidungen zum Schieß- und Sprengmittelgesetz 1935 (BGBl. Nr. 196/1935; Vwgh
+90/04/0024, 82/01/0011, 88/13/0169, 2515/78 u. a.) und eine Justiz-Entscheidung zu § 1 des Vorgängergesetzes (2 Ob 79/98a,
+RS0111717). Sie betreffen das Vorgängergesetz und sind hier nicht zitiert. Weitere Suche am 30. Dezember 2026: Volltext beim Lvwg und
+Vwgh zum Sprengmittelgesetz 2010; ein Treffer (LVwG-AV-57/001-2015, zu § 42, nicht gelesen), keiner zu §§ 5, 24, 43 oder 44. Keine
+Rechtssätze eingebunden.
 
 ## Befunde
 

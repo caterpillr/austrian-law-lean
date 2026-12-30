@@ -104,8 +104,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine Rechtssätze zu diesem Gesetz im RIS (Suche nach dem Titel bei Vwgh, Lvwg und Vfgh ohne Treffer, Stand 30. 12. 2026). Eine Suche nach
-§ 17 Abs 2 oder § 8 Abs 4 mit dem Gesetzestitel ist nicht erfolgt. Die Auslegung beruht deshalb allein auf dem Wortlaut.
+RIS-Suche am 30. Dezember 2026 (Vwgh, Lvwg, Vfgh, nach Titel und Worten): ein Rechtssatz, VwGH
+2002/09/0017 vom 6. 4. 2005 (ECLI:AT:VWGH:2005:2002090017.X01), zu § 9 in einer früheren Fassung (Stadtschulrat als Dienstbehörde);
+er betrifft keine hier modellierte Stelle. Die Auslegung beruht deshalb auf dem Wortlaut.
 
 -/
 

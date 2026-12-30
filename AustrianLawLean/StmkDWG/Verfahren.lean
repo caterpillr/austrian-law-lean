@@ -21,7 +21,9 @@ Modelliert ist § 10 in der Fassung ab 29. Jänner 2022 (§ 18 Abs 3 Stmk.: LGBl
 
 ## Rechtsprechung
 
-Nicht abgefragt in dieser Fassung. Die Abfrage (Landesrecht Steiermark, Gesetzesnummer 20000057) ist beim Reader angefordert; ihr Ergebnis wird im Bericht nachgetragen. Bis dahin ist jede Aussage „offen“ ohne Rechtsprechungsbeleg.
+RIS-Suche am 30. Dezember 2026 (Volltext beim Vwgh ‚Dokumentenweiterverwendungsgesetz‘, beim Lvwg
+‚Weiterverwendung von Dokumenten Steiermark‘): keine Entscheidung zu diesem Gesetz gefunden (ein Treffer betrifft nach seinen Normen das
+Abfallwirtschaftsgesetz). Keine Rechtssätze eingebunden.
 
 ## Spannungen
 

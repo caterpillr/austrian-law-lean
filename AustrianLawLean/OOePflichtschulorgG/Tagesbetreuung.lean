@@ -45,6 +45,12 @@ Die Funktionen gelten für Stichtage ab 1. September 2011 (Fassung `LOO40012416`
 Fassung stehen oder erst mit LGBl. Nr. 60/2012 hineingekommen sind, ist aus dem RIS allein nicht ablesbar; offen, bis die
 Änderungsnorm gelesen ist.
 
+## Rechtsprechung
+
+RIS-Suche am 30. Dezember 2026 (Vwgh, Lvwg, Vfgh; Worte ‚Tagesbetreuung‘ und ‚ganztägige‘ mit dem
+Gesetzestitel): keine Entscheidung zu § 3a gefunden; der einzige Treffer beim Vwgh (Ra 2024/10/0040) führt § 53 des Gesetzes an und
+ist nicht gelesen.
+
 ## Befunde
 
 * **Ein Schulbeginn über 12 gilt nur, wenn die Tagesbetreuung sonst nicht zustande käme.** Ohne diese Bedingung bleibt es bei 15 (§ 3a

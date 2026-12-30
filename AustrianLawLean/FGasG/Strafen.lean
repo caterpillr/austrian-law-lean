@@ -33,6 +33,11 @@ dem Tag nach der Kundmachung von BGBl. I Nr. 140/2020 in Kraft (RIS: 23. 12. 202
 * Wiederholungsfall: das Gesetz bestimmt ihn nicht; Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
+## Rechtsprechung
+
+RIS-Suche am 30. Dezember 2026 (Volltext ‚Fluorierte Treibhausgase-Gesetz‘ beim Vwgh und beim Lvwg): keine
+Treffer. Keine Rechtssätze eingebunden.
+
 -/
 
 -- Modultabelle: §§ 6b, 7 Fluorierte Treibhausgase-Gesetz 2009 (Strafrahmen, Verkaufsverbot) | `strafrahmen`, `verkaufsverbot`

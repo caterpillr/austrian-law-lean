@@ -45,6 +45,13 @@ Landesverwaltungsrichters der Gehaltsstufe 1.“
   Prozentsatz keinen ganzen Cent, ist der Betrag `none` („nicht in ganzen Cent und keine Rundungsregel gelesen“),
   nicht gerundet. Ob das K-DRG 1994 eine Rundung vorsieht, ist nicht geprüft.
 
+## Rechtsprechung
+
+RIS-Suche am 30. Dezember 2026 (Normsuche § 24 und Wortsuchen bei Vwgh, Lvwg, Vfgh): LVwG Kärnten,
+18. 11. 2014, KLVwG-1470/38/2014, stellt die besoldungsrechtliche Stellung nach § 24 Abs 4 und 6 fest; VwGH Ro 2016/12/0019 und
+Ro 2016/12/0029 betreffen den Vorrückungsstichtag, Ra 2015/12/0003 das Dienstrecht. Keine dieser Entscheidungen ist für die
+Rechenregeln dieses Moduls ausgewertet.
+
 ## Befunde
 
 * **Verwendungszulage des Vizepräsidenten (15 %):** Der Prozentsatz ergibt aus der Gehaltsstufe 1

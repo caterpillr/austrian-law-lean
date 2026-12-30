@@ -72,9 +72,13 @@ sonst nach Worten (Lvwg, Vwgh, Vfgh, Justiz); die längeren Trefferlisten sind n
   sechs Wochen), nicht modelliert.
 * LVwG Niederösterreich, 10. 11. 2026, LVwG-VG-11/001-2026, Rechtssatz: betrifft den Kostenersatz nach § 21; die Funktionen
   dieses Moduls berühren das nicht.
-* LVwG Niederösterreich, 2. 9. 2026, LVwG-VG-7/002-2026: nur die Trefferliste gelesen, nicht ausgewertet.
-* Zu § 17 Abs 7 und zu § 19 ist nicht eigens gesucht worden, zu § 20 nur nach Worten beim LVwG (ohne Treffer). Die
-  Lesarten oben sind solche des Modells, keine Rechtsprechung.
+* LVwG Niederösterreich, 2. 9. 2026, LVwG-VG-7/002-2026: wendet unter anderem § 12 Abs 1 und § 19 Abs 3 an; zu den hier
+  offenen Fragen sagt die Entscheidung nach einer Wortsuche im Volltext nichts.
+* Zu § 17 Abs 7: Suche beim Lvwg am 30. Dezember 2026 nach Worten; in den 41 Treffern zu ‚Nichtigerklärung Vertrag 30 Tagen
+  Niederösterreich Vergabe‘ nennt keine Entscheidung zum NÖ Gesetz den § 17 Abs 7. Zu § 19 Abs 2 und 4 keine Auslegung gefunden
+  (nur die ersten Treffer gesichtet). Zu § 20 nur nach Worten beim LVwG (ohne Treffer). Die Lesarten oben sind solche des Modells.
+* Zur Verschiebung eines Fristendes nach § 33 Abs 2 AVG bei Nachprüfungsanträgen: VwGH 10. 12. 2009, 2008/04/0140
+  (ECLI:AT:VWGH:2009:2008040140.X01), zum steirischen Vergaberechtsschutz: der nächste Werktag, nicht der vorhergehende.
 
 ## Befunde
 

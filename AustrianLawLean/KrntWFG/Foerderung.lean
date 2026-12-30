@@ -32,8 +32,9 @@ Wortlaut, auf den sich die Sätze stützen:
 
 ## Rechtsprechung
 
-Titelsuche „Kärntner Wirtschaftsförderungsgesetz“ bei Vwgh, Lvwg, Vfgh ohne Treffer. Normsuche zu § 9 und § 35 noch nicht abgefragt
-(Stand dieses Moduls: keine Rechtsprechung eingebunden). Keine Rechtssätze.
+RIS-Suche am 30. Dezember 2026: Titelsuche bei Vwgh, Lvwg und Vfgh sowie eine Volltextsuche beim Lvwg
+(‚K-WFG Rückforderung Verzinsung‘) ohne Treffer; die Volltextsuche beim Vfgh zur Zustimmung der Landesregierung ergab nur UA 5/2015
+(Untersuchungsausschuss, nicht zu § 35 gelesen). Keine Rechtssätze eingebunden.
 
 ## Befunde
 
