@@ -46,7 +46,7 @@ theorem frage_rueckkehr_testpool :
     Pflichten.rueckkehrNachLaufbahnende true ⟨2027, 3, 2⟩ ⟨2027, 9, 1⟩ true true true = nein := by
   decide +kernel
 
-/-- **Frage:** Ein Trainer in Österreich wurde für mehr als zwei Jahre wegen Dopings gesperrt, die Sperre begann am 1. März 2027 und endete am 1. März 2029. Darf Ihr Verein ihn am 2. März 2029 wieder einsetzen?
+/-- **Frage:** Ein Trainer in Österreich wurde für mehr als zwei Jahre wegen Dopings gesperrt, die Sperre begann am 1. März 2027 und endete am 1. März 2029. Darf Ihr Bundes-Sportfachverband ihn am 2. März 2029 wieder einsetzen?
     **Antwort:** Nein. Bei mehr als 24 Monaten Sperre darf er insgesamt sechs Jahre ab Beginn der Sperre nicht eingesetzt werden (§ 24 Abs 4 ADBG 2021). -/
 theorem frage_betreuer_nach_sperre :
     Pflichten.nachSperreNichtAusgeschlossen ⟨⟨2027, 3, 1⟩, some ⟨2029, 3, 1⟩⟩ ⟨2029, 3, 2⟩ = nein := by

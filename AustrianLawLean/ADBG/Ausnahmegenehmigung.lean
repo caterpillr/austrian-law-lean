@@ -41,7 +41,7 @@ Gesucht am 30. Dezember 2026 im RIS: Justiz nach den Normen ADBG §§ 12, 20, 23
 
 * Außerhalb des Nationalen Testpools kann man die Genehmigung nicht vorher beantragen, sondern erst, wenn ein Dopingkontrollverfahren läuft.
 * Die Genehmigung schließt nur die Verstöße des § 1 Abs 2 Z 1 bis 3 und 6 aus, nicht etwa das Umgehen oder Stören einer Kontrolle.
-* Wird sie nicht gewährt, hat man vier Wochen für die Überprüfung durch die Schiedskommission (Modul `ADBG/Verfahren`).
+* Wird sie nicht gewährt und ist nicht der internationale Sportfachverband zuständig, hat man vier Wochen für die Überprüfung durch die Schiedskommission (§ 12 Abs 6; Modul `ADBG/Verfahren`).
 
 ## Nicht modelliert
 

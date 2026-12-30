@@ -15,7 +15,7 @@ Fassung: RIS, Anti-Doping-Bundesgesetz 2021 (Gesetzesnummer `20011421`), geltend
 
 ## Geltungsbeginn
 
-§§ 24 und 25 gelten seit 1. Jänner 2021 (§ 35 Abs 1), ohne spätere Änderung. Sportorganisationen hatten ihre Reglements bis 30. Juni 2021 anzupassen (§ 36 Abs 3). Jede Funktion mit einem Datum nimmt Tage ab 2021; für frühere Tage ist das Ergebnis offen.
+§§ 24 und 25 gelten seit 1. Jänner 2021 (§ 35 Abs 1), ohne spätere Änderung. Sportorganisationen hatten ihre Reglements bis 30. Juni 2021 anzupassen (§ 36 Abs 3). Die Funktionen rechnen mit Tagen ab 2021; für frühere Tage ist das Ergebnis offen oder das Modell sagt nichts darüber (ein `nein` aus einem anderen Grund, etwa dem Segment, hängt an keinem Datum).
 
 ## Annahmen (Lesarten)
 
@@ -43,7 +43,7 @@ Gesucht am 30. Dezember 2026 im RIS: Justiz nach den Normen ADBG §§ 12, 20, 23
 
 ## Befunde
 
-* Wer im Nationalen Testpool war und zurückkommt, muss sich sechs Monate vor dem ersten Wettkampf melden.
+* Wer beim Ende der aktiven Laufbahn im Nationalen Testpool war und zurückkommt, muss sich sechs Monate vor dem ersten Wettkampf melden.
 * Wer während einer Sperre aufhört und zurückkommt, braucht mindestens sechs Monate Vorlauf, und länger, wenn beim Ausscheiden mehr als sechs Monate Sperre übrig waren.
 * Eine Betreuungsperson mit einer Sperre von mehr als 24 Monaten darf sechs Jahre ab Beginn der Sperre nicht eingesetzt werden.
 
@@ -236,7 +236,7 @@ def mannschaftsMeldungRechtzeitig (wochenbeginn meldung : Datum) : Wertung :=
   else if Datum.lt meldung wochenbeginn then ja else nein
 
 /-- @key p25/abs6/z4/satz2
-    Das 60-Minuten-Fenster eines abwesenden Mannschaftsmitglieds: zwischen 5.00 und 23.00 Uhr und frühestens zwei Stunden nach der Benachrichtigung. -/
+    Das 60-Minuten-Fenster eines abwesenden Mannschaftsmitglieds: zwischen 5.00 und 23.00 Uhr und frühestens zwei Stunden nach der Benachrichtigung. Lesart: Benachrichtigung und Beginn liegen am selben Tag; über eine Benachrichtigung am Vortag sagt die Funktion nichts. -/
 def abwesenheitsfensterZulaessig (beginnMinute benachrichtigtMinute : Nat) : Bool :=
   stundenfensterZulaessig beginnMinute && decide (benachrichtigtMinute + 120 ≤ beginnMinute)
 

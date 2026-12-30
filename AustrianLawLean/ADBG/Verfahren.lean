@@ -15,7 +15,7 @@ Fassung: RIS, Anti-Doping-Bundesgesetz 2021 (Gesetzesnummer `20011421`), geltend
 
 ## Geltungsbeginn
 
-Das Gesetz gilt seit 1. Jänner 2021 (§ 35 Abs 1). Nach § 36 Abs 2 richten sich Verfahren wegen Verstößen gegen das ADBG 2007 nach den Verfahrensbestimmungen zur Zeit des Verstoßes, außer das neue Recht ist günstiger. Das Begehren, die Kosten, die Veröffentlichung und die Rückerstattung nehmen den Tag des Verstoßes; vor 2021 ist das Ergebnis offen. Die Höchstdauern der Entscheidung rechnen ab dem Beginn des Verfahrens und sind für einen Beginn vor 2021 offen; bei einem Verstoß vor 2021 gelten sie nur, soweit das neue Verfahrensrecht anzuwenden ist. Spätere Änderungen nennt § 35 Abs 2 und 3 für § 5 Abs 3 und 5 und § 8 Abs 3 und 5; die hier gerechneten Stellen (§ 5 Abs 7, § 8 Abs 4 und das Ende des Abs 3 zur Beschlussfassung, §§ 7, 10, 20, 21, 23) sind davon nicht in ihren Zahlen und Fristen berührt. Im Vergleich mit der Fassung vom 1. Juni 2021 unterscheiden sich in §§ 7, 8 und 10 nur die Bezeichnungen des Ministeriums; spätere Zwischenfassungen wurden nicht verglichen.
+Das Gesetz gilt seit 1. Jänner 2021 (§ 35 Abs 1). Nach § 36 Abs 2 richten sich Verfahren wegen Verstößen gegen das ADBG 2007 nach den Verfahrensbestimmungen zur Zeit des Verstoßes, außer das neue Recht ist günstiger. Das Begehren, die Kosten, die Rechtzeitigkeit der Veröffentlichung und die Rückerstattung nehmen den Tag des Verstoßes; vor 2021 ist das Ergebnis offen (ob die Namensnennung unterbleiben darf, hängt in diesem Modell an keinem Datum). Die Höchstdauern der Entscheidung rechnen ab dem Beginn des Verfahrens und sind für einen Beginn vor 2021 offen; bei einem Verstoß vor 2021 gelten sie nur, soweit das neue Verfahrensrecht anzuwenden ist. Spätere Änderungen nennt § 35 Abs 2 und 3 für § 5 Abs 3 und 5 und § 8 Abs 3 und 5; die hier gerechneten Stellen (§ 5 Abs 7, § 8 Abs 4 und das Ende des Abs 3 zur Beschlussfassung, §§ 7, 10, 20, 21, 23) sind davon nicht in ihren Zahlen und Fristen berührt. Im Vergleich mit der Fassung vom 1. Juni 2021 unterscheiden sich in §§ 7, 8 und 10 nur die Bezeichnungen des Ministeriums; spätere Zwischenfassungen wurden nicht verglichen.
 
 ## Annahmen (Lesarten)
 
@@ -42,9 +42,9 @@ Gesucht am 30. Dezember 2026 im RIS: Justiz nach den Normen ADBG §§ 12, 20, 23
 
 **Wortlaut:** § 21 Abs 3 und § 23 Abs 14: „Bei besonders schutzbedürftigen Personen, Freizeitsportlerinnen und Freizeitsportlern sowie Personen, die durch die Bekanntgabe von Informationen oder sonstigen Hinweisen wesentlich an der Aufdeckung von potentiellen Anti-Doping-Verstößen beigetragen haben, kann diese Information unterbleiben.“ (`NOR40229470`, `NOR40229472`)
 
-**Rechtsprechung:** EuGH 14. 7. 2026, C-474/24, wiedergegeben in BVwG 30. 10. 2026, W108 2250401-1 (ECLI:AT:BVWG:2026:W108.2250401.1.00): Die Veröffentlichungspflicht ist mit der DSGVO vereinbar, »sofern diese Regelung es den Verantwortlichen ermöglicht, außerhalb dieser Ausnahmen vor einer solchen Veröffentlichung eine individuelle Abwägung der beteiligten Interessen vorzunehmen«.
+**Rechtsprechung:** EuGH 14. 7. 2026, C-474/24, wiedergegeben in BVwG 30. 10. 2026, W108 2250401-1 (ECLI:AT:BVWG:2026:W108.2250401.1.00): Eine solche Veröffentlichungspflicht steht Art. 5 Abs. 1 lit. a und c und Art. 6 Abs. 3 DSGVO nicht entgegen, »sofern diese Regelung es den Verantwortlichen ermöglicht, außerhalb dieser Ausnahmen vor einer solchen Veröffentlichung eine individuelle Abwägung der beteiligten Interessen vorzunehmen«.
 
-**Modell:** `informationDarfUnterbleiben` ist außerhalb der Ausnahmen offen, `informationDarfUnterbleibenWortlaut` nein (`information_abwaegung_c47424`). Das BVwG hat so zu § 5 Abs 6 Z 4 entschieden; die Anwendung auf § 21 Abs 3 und § 23 Abs 14 ist eine Lesart des Modells.
+**Modell:** `informationDarfUnterbleiben` ist außerhalb der Ausnahmen offen, `informationDarfUnterbleibenWortlaut` nein (`information_abwaegung_c47424`). Das BVwG hat so zu § 5 Abs 6 Z 4 entschieden; die Anwendung auf § 21 Abs 3 und § 23 Abs 14 ist eine Lesart des Modells, die auf andere Personen als Sportler eine Analogie.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -57,11 +57,12 @@ Gesucht am 30. Dezember 2026 im RIS: Justiz nach den Normen ADBG §§ 12, 20, 23
 
 * Ein Nein zum Unterbleiben der Namensnennung trägt der Wortlaut allein nicht: Außerhalb der Ausnahmen ist nach dem EuGH abzuwägen.
 * Alle Überprüfungsbegehren, für die das Gesetz eine Frist nennt, haben vier Wochen ab Zustellung.
-* Der betroffenen Person werden bei bestätigtem Verstoß nie mehr als 6 500 Euro Verfahrenskosten zusätzlich zum Vorschuss auferlegt (bei den Verfahren des § 23 Abs 10: 3 250 Euro).
+* Für das Verfahren vor der Schiedskommission werden der betroffenen Person bei bestätigtem Verstoß höchstens 6 500 Euro zusätzlich zum Vorschuss auferlegt (bei den Verfahren des § 23 Abs 10: 3 250 Euro). Die Kosten der Kontrolle, des Labors und der Rechtskommission (§ 10) fallen nicht darunter.
 * Die Fristen für die Entscheidung der beiden Kommissionen haben im Gesetz keine genannte Rechtsfolge, wenn sie überschritten werden.
 
 ## Nicht modelliert
 
+* § 4 Abs 3 (Ausschluss von der Bundes-Sportförderung).
 * § 23 Abs 1 Satz 2 (Prüfungsmaßstab), Abs 3 (sinngemäße Anwendung der ZPO, Verfahrensordnung, Öffentlichkeit), Abs 4 Satz 6 ff (Berufung an den CAS, Zivilrechtsweg), Abs 12 und 13 (Verfahrensordnung, Zustellung).
 * Die Höhe der Einbringungsgebühr nach Tarifpost 2 GGG: Eingabe.
 * Bestellung, Qualifikation und Funktionsgebühren der Mitglieder (§§ 7, 8).
@@ -85,7 +86,7 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
     @nicht-modelliert 20011421/p5/abs3: Verschwiegenheit und Befangenheit
     @nicht-modelliert 20011421/p5/abs4: Lichtbildausweise
     @nicht-modelliert 20011421/p5/abs5: Trägergesellschaft
-    @nicht-modelliert 20011421/p5/abs6: Informationspflichten ohne Frist
+    @nicht-modelliert 20011421/p5/abs6: Information und Veröffentlichung durch die Dopingkontrolleinrichtung; auch Z 4 kennt ein Unterbleiben, nimmt aber anders als § 21 Abs 3 Hinweisgeber nicht aus
     @nicht-modelliert 20011421/p7/abs1: Unabhängigkeit und Aufgabe der Rechtskommission
     @nicht-modelliert 20011421/p7/abs2: Zusammensetzung und Qualifikation
     @nicht-modelliert 20011421/p7/abs5: Verfahrensordnung
@@ -532,7 +533,7 @@ def informationDarfUnterbleiben (schutzbeduerftig freizeitsport hinweisgeber : B
   | .nein => offen
   | w => w
 
-/-- Rechtsprechungssatz (EuGH C-474/24; BVwG, ECLI:AT:BVWG:2026:W108.2250401.1.00): Ohne Abwägung steht nie fest, dass der Name veröffentlicht werden muss. -/
+/-- Ausgewiesen (entfaltet die Definition; Lesart nach EuGH C-474/24; BVwG, ECLI:AT:BVWG:2026:W108.2250401.1.00): Ohne Abwägung steht nie fest, dass der Name veröffentlicht werden muss. -/
 theorem information_abwaegung_c47424 (s f h : Bool) (z : List Nat) : informationDarfUnterbleiben s f h z ≠ nein := by
   unfold informationDarfUnterbleiben
   split
