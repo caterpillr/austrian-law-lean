@@ -34,8 +34,8 @@ nicht abgefragt.
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz**
-* § 236 lit a nennt nach den Versicherten der 21. Novelle den Betrag von 360,02 € ohne Bezeichnung der Personen; das Modell
-  bezieht ihn auf die übrigen in § 236 genannten Personen. Gegenlesart: Für sie sagt die lit a nichts.
+* § 236 lit a nennt zwei Beträge und nur eine Gruppe („Versicherten nach Art. II Abs. 1 der 21. Novelle“); welcher Betrag für diese
+  Gruppe gilt, lässt der Satzbau offen. Das Modell nennt für die Pensionsversicherung beide Beträge, ohne sich festzulegen.
 * § 236 nennt als Beträge ab 2002 die kundgemachten Werte bis 2026; für 2027 ist keine Zahl gelesen.
 
 ## Befunde
@@ -157,18 +157,19 @@ def werte236Cent : Nat → Option (Nat × Nat)
   | _ => none
 
 /-- § 236 (mit § 25 Abs 4 abweichend): Mindestbeitragsgrundlage in Cent für die in Art II Abs 3 der 24. Novelle zum GSPVG oder
-    Art II Abs 6 der 5. Novelle zum GSKVG 1971 bezeichneten Personen; sonst `none`. In der Pensionsversicherung der höhere Betrag bei
-    Versicherten nach Art II Abs 1 der 21. Novelle, sonst der niedrigere (Lesart); in der Krankenversicherung der niedrigere.
+    Art II Abs 6 der 5. Novelle zum GSKVG 1971 bezeichneten Personen; sonst die leere Liste, ebenso für Jahre ohne
+    gelesenen Wert. In der Krankenversicherung ein Betrag; in der Pensionsversicherung die beiden Beträge der lit a: Welcher davon für
+    Versicherte nach Art II Abs 1 der 21. Novelle gilt und welcher für die übrigen, ist nach dem Wortlaut offen.
     @key p236/t1/satz1
     @key p236/lita
     @key p236/litb/satz1
     @key p236/s1/satz1 -/
-def mindestgrundlage236Cent (genannteAltperson nachArtIIAbs1Der21Novelle : Bool) (z : Zweig236) (jahr : Nat) : Option Nat :=
-  if !genannteAltperson then none else
-  (werte236Cent jahr).map fun w =>
-    match z with
-    | .pension => if nachArtIIAbs1Der21Novelle then w.1 else w.2
-    | .kranken => w.2
+def mindestgrundlage236Cent (genannteAltperson : Bool) (z : Zweig236) (jahr : Nat) : List Nat :=
+  if !genannteAltperson then [] else
+  match werte236Cent jahr, z with
+  | some w, .pension => [w.1, w.2]
+  | some w, .kranken => [w.2]
+  | none, _ => []
 
 /-! ## § 248: Vereinbarungen zum Nachteil -/
 
@@ -220,12 +221,9 @@ theorem gsvg_altfaelle_versicherung :
 
 /-- Mindestbeitragsgrundlagen: die Werte 2026 und die Grenzjahre der Liste. -/
 theorem gsvg_mindestgrundlage_236 :
-    mindestgrundlage236Cent true true .pension 2026 = some 128726 ∧
-    mindestgrundlage236Cent true false .pension 2026 = some 71871 ∧
-    mindestgrundlage236Cent true true .kranken 2026 = some 71871 ∧
-    mindestgrundlage236Cent true true .pension 2002 = some 65644 ∧
-    mindestgrundlage236Cent true true .pension 2001 = none ∧ mindestgrundlage236Cent true true .pension 2027 = none ∧
-    mindestgrundlage236Cent false true .pension 2026 = none := by decide
+    mindestgrundlage236Cent true .pension 2026 = [128726, 71871] ∧ mindestgrundlage236Cent true .kranken 2026 = [71871] ∧
+    mindestgrundlage236Cent true .pension 2002 = [65644, 36650] ∧ mindestgrundlage236Cent true .pension 2001 = [] ∧
+    mindestgrundlage236Cent true .kranken 2027 = [] ∧ mindestgrundlage236Cent false .pension 2026 = [] := by decide
 
 /-- Die abgelesenen Werte aller Jahre der Liste, ausgewiesen. -/
 theorem gsvg_werte_236_liste :

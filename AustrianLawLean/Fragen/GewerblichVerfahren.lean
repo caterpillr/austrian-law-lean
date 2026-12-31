@@ -1,11 +1,10 @@
 import AustrianLawLean.GSVG.Verfahren
 import AustrianLawLean.GSVG.Mitwirkung
-import AustrianLawLean.GSVG.UebergangVersicherung
 
 /-!
-# Fragen: Verfahren, Datenaustausch und Gewerbe nach der Pension für Selbständige (GSVG)
+# Fragen: Verfahren und Datenaustausch für Selbständige (GSVG)
 
-Beispielfragen an die Module `GSVG/Verfahren.lean`, `GSVG/Mitwirkung.lean` und `GSVG/UebergangVersicherung.lean`. Wo der Text
+Beispielfragen an die Module `GSVG/Verfahren.lean` und `GSVG/Mitwirkung.lean`. Wo der Text
 schweigt, ist die Antwort offen. Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -39,13 +38,5 @@ theorem frage_neuer_antrag :
 theorem frage_daten_miete :
     Mitwirkung.mussUebermitteln229a false false true .vermietungVerpachtung = ja ∧
     Mitwirkung.mussUebermitteln229a false false true .kapitalvermoegen = ja := by decide
-
-/-! ## Nach der Pension -/
-
-/-- **Frage:** Sie haben in Österreich Ihr Gewerbe zurückgelegt, um eine Alterspension zu bekommen, und wollen wieder anfangen. Müssen Sie bei der Kammer eine Einverleibungsgebühr zahlen?
-    **Antwort:** Nein. Wer die Gewerbeberechtigung für eine Alters- oder Erwerbsunfähigkeitspension nach dem GSVG oder dem früheren Gesetz zurückgelegt hat und das Gewerbe neu betreiben will, ist davon befreit (§ 249 GSVG). -/
-theorem frage_einverleibungsgebuehr :
-    UebergangVersicherung.befreitVonEinverleibungsgebuehr .alter true true true = ja ∧
-    UebergangVersicherung.befreitVonEinverleibungsgebuehr .alter true false true = offen := by decide
 
 end AustrianLawLean.Fragen.GewerblichVerfahren

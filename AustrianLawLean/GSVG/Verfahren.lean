@@ -196,7 +196,8 @@ inductive Vorfrage where
   | keine
   /-- Der Versicherungsträger beantragt das Verfahren beim Krankenversicherungsträger und setzt sein Verfahren aus. -/
   | aussetzen
-  /-- Der Krankenversicherungsträger hat rechtzeitig entschieden. -/
+  /-- Der Krankenversicherungsträger hat rechtzeitig entschieden; das eigene Verfahren bleibt bis zur Rechtskraft dieser
+      Entscheidung ausgesetzt (Satz 3). -/
   | kasseHatEntschieden
   /-- Die Frist ist ohne Entscheidung abgelaufen: Der Versicherungsträger entscheidet die Vorfrage selbst. -/
   | versicherungstraegerEntscheidet
