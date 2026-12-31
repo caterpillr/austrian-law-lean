@@ -1,0 +1,25 @@
+{
+  "gesetzesnummer": "10006095",
+  "indizes": [
+    "46/01 Bundesstatistikgesetz"
+  ],
+  "normen": [
+    {
+      "kurz": "BStatG 2000",
+      "gesetzesnummer": "10006095",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40112758",
+      "hash": "sha256:1b915d050d4c3c2fec6aca75dfcdc708ec77b3c2ab2f9f615f010cf283a07d40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "historisch": [
+        "NOR40042663"
+      ],
+      "notiz": "Abs 4, 6 und 7 Z 1 modelliert; Fassung seit 1. 1. 2010",
+      "dateien": [
+        "AustrianLawLean/BStatG/Klassifikation.lean"
+      ]
+    }
+  ]
+}

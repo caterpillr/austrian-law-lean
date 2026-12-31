@@ -1,0 +1,31 @@
+{
+  "gesetzesnummer": "20001533",
+  "normen": [
+    {
+      "kurz": "ApoKG 2001",
+      "gesetzesnummer": "20001533",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40179682",
+      "hash": "sha256:5fb4bef9f124de5e80c0f36f61079d3a09334f30daed1e29c74e7049f2f63f34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/ApoKG/Disziplinar.lean"
+      ]
+    },
+    {
+      "kurz": "ApoKG 2001",
+      "gesetzesnummer": "20001533",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40023386",
+      "hash": "sha256:78becd3cc3b5565f1001fdce6c8edc1e59951f075e26ef527d823a2b6cfcda41",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/ApoKG/Disziplinar.lean"
+      ]
+    }
+  ]
+}

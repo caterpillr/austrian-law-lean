@@ -1,0 +1,38 @@
+{
+  "gesetzesnummer": "20004583",
+  "indizes": [
+    "46/02 Sonstiges Statistik"
+  ],
+  "normen": [
+    {
+      "kurz": "RZG",
+      "gesetzesnummer": "20004583",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40240740",
+      "hash": "sha256:1c579e09ac0e1d3b4ce8fc3a5179123615a46bbc336204e6650a7b399af34176",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/RZG/Stichtag.lean"
+      ]
+    },
+    {
+      "kurz": "RZG",
+      "gesetzesnummer": "20004583",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40240745",
+      "hash": "sha256:6e44f41d05de45e4ff93ba48ea0d77797b95712efc0a0ff3ed0130961e4779e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "historisch": [
+        "NOR40112700"
+      ],
+      "notiz": "Abs 2 bis 4 modelliert; gegenüber NOR40112700 (1. 1. 2020) wörtlich gleich",
+      "dateien": [
+        "AustrianLawLean/RZG/Stichtag.lean"
+      ]
+    }
+  ]
+}
