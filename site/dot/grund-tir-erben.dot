@@ -1,0 +1,11 @@
+digraph "Tirol: Erbschaft\nUnsicher? Dann nein." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Tirol: Erbschaft\nUnsicher? Dann nein."; labelloc=t; fontname="Helvetica";
+  "gesetzlich" [label="Gehören Sie zu den gesetzlichen Erben\nund weicht kein Übereinkommen der\nErben von Gesetz oder Testament ab?", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.ausnahme5Fuer", tooltip="Gehören Sie zu den gesetzlichen Erben und weicht kein Übereinkommen der Erben von Gesetz oder Testament ab?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050726/LTI40050726.html", fillcolor="#dbe9f7"];
+  "erben-frei" [label="Keine Genehmigung und keine Erklärung.\nDas Verlassenschaftsgericht hält das\nim Einantwortungsbeschluss fest.", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.ausnahme5Fuer", tooltip="Keine Genehmigung und keine Erklärung. Das Verlassenschaftsgericht hält das im Einantwortungsbeschluss fest.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050726/LTI40050726.html", fillcolor="#d0d0d0", peripheries=2];
+  "erben-andere" [label="Anzeige bei der Grundverkehrsbehörde\nbinnen 8 Wochen, wenn Feld, unbebautes\nBauland, Vorbehaltsgemeinde oder\nAusländer betroffen sind (rechnen Sie ab\nZustellung der Einantwortung).\nDem Gericht binnen 6 Monaten ab Rechts-\nkraft den Bescheid vorlegen, sonst\nVersteigerung. Strafe bis 80.000 €.", URL="docs/AustrianLawLean/TGVG/Pflichten.html#AustrianLawLean.TGVG.Pflichten.ausnahme5Fuer", tooltip="Anzeige bei der Grundverkehrsbehörde binnen 8 Wochen, wenn Feld, unbebautes Bauland, Vorbehaltsgemeinde oder Ausländer betroffen sind (rechnen Sie ab Zustellung der Einantwortung). Dem Gericht binnen 6 Monaten ab Rechts- kraft den Bescheid vorlegen, sonst Versteigerung. Strafe bis 80.000 €.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40050726/LTI40050726.html", fillcolor="#d0d0d0", peripheries=2];
+  "gesetzlich" -> "erben-frei" [label="ja"];
+  "gesetzlich" -> "erben-andere" [label="nein"];
+}

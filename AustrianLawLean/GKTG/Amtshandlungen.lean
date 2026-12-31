@@ -356,6 +356,15 @@ theorem bemessung_summe_beispiel :
     bemessungsgrundlage ⟨3502, [⟨6997, 6997⟩, ⟨6997, 6997⟩], 0⟩ = 7001 ∧
     gebuehr13 .vo2023 (bemessungsgrundlage ⟨3502, [⟨6997, 6997⟩, ⟨6997, 6997⟩], 0⟩) = 2570 := by decide
 
+/-- **Aufrunden oder kaufmännisch runden (Issue #944, Anwendung):** Zwei Unternehmen mit 139,99 und 140,02 Euro Wert und je
+    120 Euro Schulden (das Viertel greift) sind genau 70,0025 Euro wert, also mehr als 70 Euro. Aufgerundet (Modell) sind es
+    70,01 Euro (Z 2: 25,70 Euro); kaufmännisch gerundet wären es 70,00 Euro und damit Z 1 (17,10 Euro). Keine Fundstelle gibt
+    eine der Rechenweisen vor. -/
+theorem bemessung_kaufmaennisch_beispiel :
+    bemessungViertelcent ⟨0, [⟨13999, 12000⟩, ⟨14002, 12000⟩], 0⟩ = 28001 ∧
+    bemessungsgrundlage ⟨0, [⟨13999, 12000⟩, ⟨14002, 12000⟩], 0⟩ = 7001 ∧ (28001 + 2) / 4 = 7000 ∧
+    gebuehr13 .vo2023 7001 = 2570 ∧ gebuehr13 .vo2023 7000 = 1710 := by decide
+
 /-- **Überschuldet (Anwendung von § 3 Abs 1):** 20 000 Euro Aktiven, 50 000 Euro Schulden: Bemessungsgrundlage 20 000 Euro,
     Gebühr nach § 13 Abs 1 seit 2023 1 394,30 Euro, genau so viel wie ohne Schulden. -/
 theorem ueberschuldet_beispiel :

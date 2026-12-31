@@ -62,16 +62,15 @@ theorem frage_stmk_kinderfest_melden :
 
 /-- **Frage:** Bei meinem öffentlichen Sommerfest in der Steiermark kommen insgesamt 250 Gäste, aber 350 können gleichzeitig
 dort sein (sonst wie beim Kinderfest). Genügt wieder eine Meldung?
-    **Antwort:** Offen: Der Wortlaut des § 2 Z 9 („nicht mehr als 300 Personen erwartet werden oder … gleichzeitig …“)
-    lässt zwei Lesarten zu. Nach der strengeren Lesart des Modells (beide Zahlen höchstens 300) ist das keine
-    Kleinveranstaltung, sondern eine Anzeige spätestens sechs Wochen vor Beginn (§ 8 Abs 2); genügt die Gesamtzahl
-    allein, wäre es eine Meldung zwei Wochen vorher. Für die Meldung spricht das amtliche Formular zur Kleinveranstaltung, das
-    nur auf die erwartete Zahl abstellt; gerichtlich geklärt ist die Frage nicht (siehe Dateikopf von
-    StmkVAG/Anzeige.lean). Der Satz zeigt das Ergebnis in der Lesart des Modells und dass die andere Lesart den Fall als
-    klein einstuft. Im Zweifel vorher bei der Behörde fragen. -/
+    **Antwort:** Offen; sicher gehen Sie, wenn Sie das Fest spätestens sechs Wochen vor Beginn anzeigen (§ 8 Abs 2
+    Stmk. Veranstaltungsgesetz). Das Gesetz spricht von „nicht mehr als 300 Personen erwartet werden oder“ gleichzeitig höchstens
+    300 Besuchern, und ob Ihre 250 erwarteten Gäste allein für die bloße Meldung genügen, sagt es nicht klar. Das Meldeformular
+    und der Veranstaltungsleitfaden des Landes für Vereine (21. Oktober 2014) sprechen dafür, dass eine Meldung zwei Wochen
+    vorher reicht; ein Gericht hat das nicht entschieden. Fragen Sie vorher bei der Behörde. -/
 theorem frage_stmk_fest_anzeigen :
-    StmkVAG.Anzeige.verfahren ⟨250, 350, 10, 20, 1, .nein⟩ = StmkVAG.Anzeige.Verfahren.anzeigen ∧
-      StmkVAG.Anzeige.kleinTatsachenEineZahl ⟨250, 350, 10, 20, 1, .nein⟩ := by
+    StmkVAG.Anzeige.verfahren ⟨250, 350, 10, 20, 1, .nein⟩ = StmkVAG.Anzeige.Verfahren.offen ∧
+      StmkVAG.Anzeige.kleinTatsachenNachDauer ⟨250, 350, 10, 20, 1, .nein⟩ ∧
+      ¬ StmkVAG.Anzeige.kleinTatsachen ⟨250, 350, 10, 20, 1, .nein⟩ := by
   decide
 
 /-- **Frage:** Ich will in Kärnten eine Veranstaltung der Gruppe lit. d bis h (etwa Peep-Show-Vorführungen oder

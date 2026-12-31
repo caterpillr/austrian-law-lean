@@ -127,7 +127,13 @@ Entscheidung gefunden; alle Treffer betreffen ältere Fassungen. Zu § 132 Abs 3
   Der VwGH spricht in Ra 2016/02/0045 (siehe Rechtsprechung) von der „Begutachtungsfrist (samt Nachfrist)“ und unterscheidet in
   dieser Wendung Frist und Nachfrist; ob „Begutachtungsfrist“ in Z 2 die alte Nachfrist mitmeint, sagen weder Wortlaut noch
   Materialien. Das Modell folgt dem Wortlaut der Z 3, die den Jänner nicht nennt (siehe Befund `jaenner_2027`); das ist eine
-  **Lesart**, keine Entscheidung. Rechtsprechung zu § 132 Abs 37 gibt es erst ab dem 19. Mai 2027.
+  **Lesart**, keine Entscheidung. Für sie spricht (Argument des Modells): Gälte nach Z 2 für jede alte Plakette die alte
+  Nachfrist weiter, wäre Z 3 Satz 1 für Fahrzeuge ohne Austauschplakette weitgehend überflüssig. Rechtsprechung zu
+  § 132 Abs 37 gibt es erst ab dem 19. Mai 2027.
+* **Gegenmeinung zum Jänner** (keine Norm, keine Entscheidung; abgerufen am 31. Dezember 2026): Die Information der Bundesinnung der
+  Fahrzeugtechniker auf wko.at (Stand 07/2026, Pkt. 5) und die Fragenseite des ÖAMTC zur Novelle zählen auch den Jänner zu
+  den Übergangsmonaten. Das Merkblatt des Landes Niederösterreich zu den Begutachtungsfristen nennt dagegen
+  nur ‚Februar bis Juli‘ und ‚August bis Oktober‘. Keine der drei Stellen begründet den Jänner aus dem Wortlaut.
 * Ebenda, S. 15, zur Austauschplakette: Die folgenden Termine sind „einmal, zweimal oder dreimal im
   Zweijahresabstand und danach jährlich zu absolvieren, wobei jedenfalls im zehnten Jahr nach der
   Erstzulassung und danach jährlich eine Begutachtung zu erfolgen hat und sich der Zeitraum zwischen
@@ -213,7 +219,9 @@ Stichtag; davor gilt das Fenster der neuen Fassung. (6) **Lesart:** Die Verläng
 2027“ (§ 132 Abs 37 Z 3 Satz 2) gilt für alle Fahrzeuge, auch nach Z 1 und Z 2, die nie eine Nachfrist
 hatten; das Modell folgt damit dem Wortlaut („Fahrzeuge“), die Materialien begründen die Übergangsregel aber
 nur mit dem Wegfall der Nachfrist (Beispiel Stichtag Juni). Für Lkw ist das die **Lesart (Wortlaut)**, nicht „offen“:
-`fristgerecht2027` sagt dort `ja`. Dafür spricht auch ein Argument aus dem Verwaltungsstrafrecht (Argument des Modells, keine
+`fristgerecht2027` sagt dort `ja`. Das Merkblatt des Landes Niederösterreich (Verwaltungsauskunft, abgerufen am 31. Dezember 2026) führt die
+Fahrzeuge der Klassen N und O3/O4 in seiner Tabelle und nennt die Verlängerung für August bis Oktober ohne Ausnahme für
+eine Klasse; ein eigenes Beispiel für Lastkraftwagen gibt es dort nicht. Dafür spricht auch ein Argument aus dem Verwaltungsstrafrecht (Argument des Modells, keine
 belegte Lehrmeinung oder Entscheidung, keine Fundstelle gesucht): Eine Reduktion auf Fahrzeuge mit früherer Nachfrist erweiterte
 den Tatbestand des § 36 lit e KFG (keine „den Vorschriften entsprechende Begutachtungsplakette“) zulasten des Zulassungsbesitzers
 über den Wortlaut hinaus, was bei Strafnormen (Bestimmtheit, Art 7 EMRK) heikel wäre. Ein Beleg gegen die Wortlautlesart ist nicht

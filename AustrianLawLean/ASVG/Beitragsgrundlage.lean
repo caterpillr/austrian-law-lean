@@ -138,7 +138,7 @@ Richtsätze 2027 werden abweichend von § 293 Abs 2 mit 1,033 vervielfacht (§ 8
 `NOR40279636`), nicht mit dem Anpassungsfaktor (`werte2027_nach_formel`).
 
 **Annahmen:** (1) Beträge in Cent, Prozentsätze in Hundertstel Prozent (Basispunkten). (2) Beiträge
-werden abgerundet; der Normtext sagt dazu nichts (Annahme). (3) Die tägliche Höchstbeitragsgrundlage ist
+werden abgerundet; der Normtext sagt dazu nichts (Annahme; die ELDA-Abrechnungsvorgabe rundet je Verrechnungsposition kaufmännisch, `beitragElda`). (3) Die tägliche Höchstbeitragsgrundlage ist
 Parameter (`hbgTag`); 2026 sind es 231 Euro, 2027 247 Euro. Die Rundung „auf den vollen Eurobetrag“ ist
 als kaufmännische Rundung gelesen (stimmt mit den Kundmachungen für 2026 und 2027 überein). Die Person nach § 51 Abs 7 ist ein Parameter. (4) „Auf den
 Kalendertag entfällt im Durchschnitt“ wird als `Beitragsgrundlage ≤ hbgTag · Tage` gerechnet (gleich
@@ -223,8 +223,16 @@ def summeBeitragsgrundlagen (hbgTag : Nat) (es : List Entgelt) : Nat :=
   (es.map (beitragsgrundlageMonat hbgTag)).foldl (· + ·) 0
 
 /-- Beitrag in Cent aus einer Beitragsgrundlage und einem Satz in Basispunkten (Hundertstel Prozent);
-    abgerundet (Annahme, der Normtext regelt die Rundung nicht). -/
+    abgerundet (Annahme, der Normtext regelt die Rundung nicht). Die Abrechnungsvorgabe des Dachverbands rundet anders
+    (`beitragElda`). -/
 def beitrag (bgl bp : Nat) : Nat := bgl * bp / 10000
+
+/-- **Verwaltungspraxis, keine Norm:** ELDA-Organisationsbeschreibung DM des Dachverbands der österreichischen Sozialversicherungen,
+    43. Ergänzung 09/2026 (Fassung 43.3.0 vom 21. Dezember 2026), D.61 und D.62, S. 162 f: Der Beitrag einer
+    Verrechnungsposition ist Verrechnungsbasis mal Prozentsatz, ‚kaufmännisch gerundet auf zwei Nachkommastellen‘
+    (abgerufen am 31. Dezember 2026). Cent und Basispunkte wie `beitrag`. Welche Sätze in einer Verrechnungsposition
+    zusammengefasst sind, hängt am Tarif und ist nicht modelliert. -/
+def beitragElda (bgl bp : Nat) : Nat := (bgl * bp + 5000) / 10000
 
 /-- § 51 Abs 1 Z 1 lit f: Krankenversicherung 7,65 %. -/
 def kvGesamt : Nat := 765
@@ -340,6 +348,31 @@ theorem anteile_nie_mehr_als_ganzes (bgl : Nat) :
 theorem rundung_anteile :
     beitrag 100 kvDn + beitrag 100 kvDg = 6 ∧ beitrag 100 kvGesamt = 7 := by
   decide
+
+/-- **Satz (die beiden Rundungen liegen höchstens einen Cent auseinander):** je Verrechnungsposition. -/
+theorem beitragElda_um_hoechstens_einen_cent (bgl bp : Nat) :
+    beitrag bgl bp ≤ beitragElda bgl bp ∧ beitragElda bgl bp ≤ beitrag bgl bp + 1 := by
+  simp only [beitrag, beitragElda]
+  omega
+
+/-- Befund: Wird jeder Anteil als eigene Position kaufmännisch gerundet, können die Beitragsteile zusammen um einen
+    Cent mehr sein als der Gesamtbeitrag (anders als beim Abrunden, `anteile_nie_mehr_als_ganzes`): Bei einer Grundlage
+    von 1 000,14 Euro ergeben 3,87 % und 3,78 % zusammen 76,52 Euro, 7,65 % aber 76,51 Euro. -/
+theorem elda_anteile_mehr_als_ganzes :
+    beitragElda 100014 kvDn + beitragElda 100014 kvDg = 7652 ∧ beitragElda 100014 kvGesamt = 7651 ∧
+    beitrag 100014 kvDn + beitrag 100014 kvDg ≤ beitrag 100014 kvGesamt := by
+  decide
+
+/-- Befund: Eine eigene Position zu 1,1 % (Unfallversicherung) erreicht 12,95 Euro kaufmännisch gerundet ab einer
+    Grundlage von 1 176,82 Euro, abgerundet erst ab 1 177,28 Euro (Schwellen beidseitig). Ob dieser Anteil im
+    konkreten Tarif eine eigene Position ist, ist nicht geprüft. -/
+theorem elda_schwelle_unfall :
+    beitragElda 117682 uv = 1295 ∧ beitragElda 117681 uv = 1294 ∧
+    beitrag 117728 uv = 1295 ∧ beitrag 117727 uv = 1294 := by
+  decide
+
+/-- Grenze der kaufmännischen Rundung: Ein halber Cent wird aufgerundet, ein Zehntausendstel Cent darunter nicht. -/
+theorem beitragElda_halber_cent : beitragElda 100 50 = 1 ∧ beitragElda 4999 1 = 0 := by decide
 
 /-- Befund (§ 108 Abs 3 ASVG ab 1. Jänner 2027): Die Höchstbeitragsgrundlage 2027 ist bei jeder
     Aufwertungszahl um genau 5 Euro höher, als sie ohne den Zuschlag (Fassung bis 31. Dezember 2026,

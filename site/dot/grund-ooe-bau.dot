@@ -1,0 +1,28 @@
+digraph "Oberösterreich: Bauland\nUnsicher bei einer Ausnahme? Dann nein.\nAntrag binnen 4 Wochen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Oberösterreich: Bauland\nUnsicher bei einer Ausnahme? Dann nein.\nAntrag binnen 4 Wochen."; labelloc=t; fontname="Helvetica";
+  "bau" [label="Ist es Baugrund (Bauland, oder ein Wohn-\nhaus außerhalb des Baulandes)?", URL="docs/AustrianLawLean/OoeGVG/Genehmigung.html#AustrianLawLean.OoeGVG.Genehmigung.betroffenFestgestellt", tooltip="Ist es Baugrund (Bauland, oder ein Wohn- haus außerhalb des Baulandes)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40003919/LOO40003919.html", fillcolor="#dbe9f7"];
+  "vorbehalt" [label="Liegt es in einem Vorbehaltsgebiet\n(Verordnung, Gemeinde fragen)?", URL="docs/AustrianLawLean/OoeGVG/Genehmigung.html#AustrianLawLean.OoeGVG.Genehmigung.betroffenFestgestellt", tooltip="Liegt es in einem Vorbehaltsgebiet (Verordnung, Gemeinde fragen)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40003919/LOO40003919.html", fillcolor="#f2f2f2"];
+  "freizeit" [label="Wollen Sie es als Freizeitwohnsitz\nnutzen?", URL="docs/AustrianLawLean/OoeGVG/Genehmigung.html#AustrianLawLean.OoeGVG.Genehmigung.betroffenFestgestellt", tooltip="Wollen Sie es als Freizeitwohnsitz nutzen?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40003919/LOO40003919.html", fillcolor="#f2f2f2"];
+  "fzfam" [label="Nahe Angehörige (beim Eigentum: wer\nübergibt, ist seit 10 Jahren\nEigentümer)?", URL="docs/AustrianLawLean/OoeGVG/Genehmigung.html#AustrianLawLean.OoeGVG.Genehmigung.ausnahmeFreizeitFestgestellt", tooltip="Nahe Angehörige (beim Eigentum: wer übergibt, ist seit 10 Jahren Eigentümer)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40003919/LOO40003919.html", fillcolor="#f2f2f2"];
+  "fzsonst" [label="Widmung Zweitwohnungsgebiet, oder die\nletzten 5 Jahre nur Freizeitwohnsitz?", URL="docs/AustrianLawLean/OoeGVG/Genehmigung.html#AustrianLawLean.OoeGVG.Genehmigung.ausnahmeFreizeitFestgestellt", tooltip="Widmung Zweitwohnungsgebiet, oder die letzten 5 Jahre nur Freizeitwohnsitz?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40003919/LOO40003919.html", fillcolor="#f2f2f2"];
+  "fz-frei" [label="Ausnahme vom Verbot. Fürs Grundbuch\neine Erklärung oder Bestätigung, dass\nder Erwerb frei ist.", URL="docs/AustrianLawLean/OoeGVG/Genehmigung.html#AustrianLawLean.OoeGVG.Genehmigung.ausnahmeFreizeitFestgestellt", tooltip="Ausnahme vom Verbot. Fürs Grundbuch eine Erklärung oder Bestätigung, dass der Erwerb frei ist.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40003919/LOO40003919.html", fillcolor="#d0d0d0", peripheries=2];
+  "fz-verbot" [label="Freizeitwohnsitz dort grundsätzlich\nunzulässig. Genehmigung nur, wenn die\nGründe des Verbots dort fehlen.\nAntrag binnen 4 Wochen.", URL="docs/AustrianLawLean/OoeGVG/Genehmigung.html#AustrianLawLean.OoeGVG.Genehmigung.freizeitErgebnis", tooltip="Freizeitwohnsitz dort grundsätzlich unzulässig. Genehmigung nur, wenn die Gründe des Verbots dort fehlen. Antrag binnen 4 Wochen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40003919/LOO40003919.html", fillcolor="#d0d0d0", peripheries=2];
+  "ohne" [label="Keine Genehmigung. Fürs Grundbuch eine\nErklärung oder Bestätigung, dass der\nErwerb frei ist. Ein Freizeitwohnsitz\nkann nach der Raumordnung verboten sein.", URL="docs/AustrianLawLean/OoeGVG/Genehmigung.html#AustrianLawLean.OoeGVG.Genehmigung.betroffenFestgestellt", tooltip="Keine Genehmigung. Fürs Grundbuch eine Erklärung oder Bestätigung, dass der Erwerb frei ist. Ein Freizeitwohnsitz kann nach der Raumordnung verboten sein.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40003919/LOO40003919.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Stellen Sie den Antrag binnen 4\nWochen ab dem Vertrag und lassen Sie\nfeststellen, was gilt. Frist vorbei?\nSofort nachholen.", URL="docs/AustrianLawLean/OoeGVG/Verfahren.html#AustrianLawLean.OoeGVG.Verfahren.antragRechtzeitig", tooltip="Offen: Stellen Sie den Antrag binnen 4 Wochen ab dem Vertrag und lassen Sie feststellen, was gilt. Frist vorbei? Sofort nachholen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025107/LOO40025107.html", fillcolor="#d0d0d0", peripheries=2];
+  "bau" -> "vorbehalt" [label="ja"];
+  "vorbehalt" -> "freizeit" [label="ja"];
+  "freizeit" -> "fzfam" [label="ja"];
+  "fzfam" -> "fz-frei" [label="ja"];
+  "fzfam" -> "fzsonst" [label="nein"];
+  "fzsonst" -> "fz-frei" [label="ja"];
+  "fzsonst" -> "fz-verbot" [label="nein"];
+  "freizeit" -> "ohne" [label="nein"];
+  "freizeit" -> "offen" [label="weiß nicht"];
+  "vorbehalt" -> "ohne" [label="nein"];
+  "vorbehalt" -> "offen" [label="weiß nicht"];
+  "bau" -> "ohne" [label="nein"];
+  "bau" -> "offen" [label="weiß nicht"];
+}
