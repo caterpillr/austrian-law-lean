@@ -59,8 +59,8 @@ Verwaltungsgerichtshof und Verfassungsgerichtshof sind nicht abgefragt. Zu den L
 
 ## Nicht modelliert
 
-* Der Antrag der provisorischen Beamtin oder des provisorischen Beamten nach § 20 Abs 3 (14 Tage ohne genannten Beginn; neun Monate
-  für den Ersatz ab Kenntnis) ist nicht eigens gerechnet.
+* Der Antrag der provisorischen Beamtin oder des provisorischen Beamten nach § 20 Abs 3 (14 Tage, neun Monate für den
+  Ersatz) ist nicht eigens gerechnet. Der Beginn mit Ablauf des Tages der Kenntnis (Satz 3) gilt nach der hier gewählten Lesart für beide.
 * Die Fristen des § 36 Abs 4, 7 und 8 (Kommission) mit der Sonderregel des § 55 Abs 1: ohne die Sonderregel gerechnet (`gutachtenAntragFrist`,
   `gutachtenFrist`), ein Ereignis zwischen 16. 3. und 30. 4. 2020 ist hier nicht verschoben.
 * Die Verordnungsermächtigung der Landesregierung in § 55 Abs 2 (abweichende Regelung je nach Ausbreitung): ihr Inhalt ist nicht im Modell.
@@ -84,8 +84,8 @@ def neunMonate (kenntnis : Datum) : Datum := kenntnis.plusMonate 9
 def neunMonateNachUnterlassen (einbringung : Datum) : Datum := (einbringung.plusMonate 6).plusMonate 9
 
 /-- Vierzehn Tage ab Zugang der Kündigung (§ 20 Abs 1 Z 2: Anfechtung). Die Feststellungsklage (Z 3) läuft vierzehn Tage ab dem Ende des
-Dienstverhältnisses; für sie ist die Eingabe das Ende, dieselbe Rechnung. Der Antrag des provisorischen Beamten nach Abs 3 Satz 1 hat keinen
-Beginn im Wortlaut und ist nicht gerechnet. -/
+Dienstverhältnisses; für sie ist die Eingabe das Ende, dieselbe Rechnung. Der Antrag des provisorischen Beamten nach Abs 3 Satz 1 läuft
+ebenso lang, ab Ablauf des Tages der Kenntnis (Lesart: Satz 3 gilt auch für Satz 1). -/
 def vierzehnTage (zugang : Datum) : Datum := zugang.plusTage 14
 
 /-- Drei Jahre (§ 20 Abs 1 Z 5 mit § 1486 ABGB; § 20 Abs 2 für Belästigung). -/

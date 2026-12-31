@@ -346,8 +346,8 @@ def geraetUnerlaesslich (g : Geraet) (waschgelegenheitZumutbar : Bool) : Wertung
 theorem waschmaschine_gdw (z : Bool) : geraetUnerlaesslich .waschmaschine z = ja ↔ z = false := by
   cases z <;> decide
 
-/-- Ob eine Hausratleistung möglich ist (§ 6 Abs 1 mit § 1 Abs 1 und 2): ausgeschlossen vor der Zusage (§ 5 Abs 2 gilt hier als
-    Eingabe `vorZusage`), sonst `und` aus Unerlässlichkeit, Kostengünstigkeit (Wertung der Eingabe), Bezug der Hilfen nach dem SUG und
+/-- Ob eine Hausratleistung möglich ist (§ 6 Abs 1 mit § 1 Abs 1 und 2): ausgeschlossen, wenn das Rechtsgeschäft vor der Zusage
+    zustande gekommen ist (§ 6 Abs 3 Z 2, Eingabe `vorZusage`), sonst `und` aus Unerlässlichkeit, Kostengünstigkeit (Wertung der Eingabe), Bezug der Hilfen nach dem SUG und
     dem Umstand, dass der Bedarf nicht anders gedeckt werden kann. `ja` heißt: die Leistung „kann“ gewährt werden, nicht: sie steht zu. -/
 def hausratMoeglich (g : Geraet) (kostenguenstig hilfenBezug nichtAnderweitigDeckbar : Wertung)
     (waschgelegenheitZumutbar vorZusage : Bool) : Wertung :=
