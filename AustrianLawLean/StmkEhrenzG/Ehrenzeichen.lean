@@ -11,7 +11,7 @@ Wortlaut aus dem RIS, Stand 2026-12-30. §§ 4a bis 4d gelten in dieser Fassung 
 § 4a ist seit 1. Juni 2008 in Kraft (§ 6 Abs 1, LGBl. Nr. 47/2008). Die früheren Fassungen sind nicht geprüft: Für Urteile, deren
 Rechtskraft vor dem 29. März 2024 liegt, geben die Funktionen `offen`, und die Geldstrafe vor diesem Tag `none`.
 
-Modelliert: der Widerruf von Gesetzes wegen nach § 4a Abs 1 (vier Ausloeser, Rechtskraft durch ein inländisches Gericht),
+Modelliert: der Widerruf von Gesetzes wegen nach § 4a Abs 1 (vier Auslöser, Rechtskraft durch ein inländisches Gericht),
 die Aberkennung nach § 4b Abs 1 Z 1 (ausländisches Urteil, Wertung der Grundsätze der EMRK), die Aberkennung nach § 4b Abs 1
 Z 2 (Rolle und Beteiligung als Wertungen) und die Geldstrafe nach § 4d (bis 220 Euro).
 
@@ -23,7 +23,7 @@ und Stufen; die Verleihung liegt bei der Landesregierung, Wertungen wie „beson
 
 ## Lesarten (nicht im Wortlaut entschieden)
 
-* **Ein Ausloeser reicht, der Schlussteil gilt für alle vier.** Der Gesetzestext nennt die Punkte 1 bis 4 mit „oder“ und setzt
+* **Ein Auslöser reicht, der Schlussteil gilt für alle vier.** Der Gesetzestext nennt die Punkte 1 bis 4 mit „oder“ und setzt
   einen gemeinsamen Schlussteil dahinter: die Verurteilung und ihre Rechtsfolge gelten für jeden Punkt. Die Funktion `ausloeser`
   verlangt also einen Punkt, nicht alle.
 * **Freiheitsstrafe: „nicht bedingt nachgesehen“ gilt nur für die sechs Monate.** Die Ein-Jahres-Grenze nennt keine Bedingung.
@@ -34,7 +34,7 @@ und Stufen; die Verleihung liegt bei der Landesregierung, Wertungen wie „beson
 * **Mehrere Delikte.** Das Gesetz sagt „wegen einer oder mehrerer … Handlungen“. Für Punkt 1 genügt ein Delikt, das mit Vorsatz
   begangen wurde und von Amts wegen zu verfolgen ist. Sind nur einige der Delikte so, ist die Antwort `offen`, weil nicht feststeht,
   ob die Strafe auf sie zurückgeht.
-* **§ 4b Abs 1 Z 1 übernimmt den Maßstab des § 4a.** „Im Sinne des § 4a Abs 1“ liest die Funktion als dieselben Ausloeser für ein
+* **§ 4b Abs 1 Z 1 übernimmt den Maßstab des § 4a.** „Im Sinne des § 4a Abs 1“ liest die Funktion als dieselben Auslöser für ein
   ausländisches Urteil. Dass die Tat in Österreich strafbar wäre, ist eine eigene Wertung (`inOesterreichStrafbar`), die mit der
   EMRK-Wertung verknüpft wird.
 * **Gericht und Rechtskraft.** „Durch ein inländisches Gericht“ ist eine Eingabe; eine ausländische Verurteilung kommt nur über § 4b.
@@ -58,14 +58,14 @@ Keine Entscheidung im RIS gefunden: Die Suche nach dem Titel „Ehrenzeichen des
 
 ## Befunde
 
-* Der Widerruf nach § 4a Abs 1 ist eine Rechtsfolge kraft Gesetzes: Ein inländisches Urteil mit einem Ausloeser macht das Ehrenzeichen
+* Der Widerruf nach § 4a Abs 1 ist eine Rechtsfolge kraft Gesetzes: Ein inländisches Urteil mit einem Auslöser macht das Ehrenzeichen
   unwirksam, ohne dass die Landesregierung entscheidet (`stmkEhrenzG_einzelner_ausloeser_reicht`).
 * Der Höchstbetrag der Geldstrafe nach § 4d ist 220 Euro (22 000 Cent). Die Subsidiaritätsklausel und der Verfall werden nicht
   gerechnet.
 
 ## Stand der Suche
 
-Für diese Vorschriften ist keine Materialie gelesen worden. Ob ein früherer Wortlaut des § 4a andere Ausloeser nannte, ist offen.
+Für diese Vorschriften ist keine Materialie gelesen worden. Ob ein früherer Wortlaut des § 4a andere Auslöser nannte, ist offen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -139,7 +139,7 @@ structure Delikt where
   vonAmtsWegen : Bool
   deriving Repr
 
-/-- Eine rechtskräftige Verurteilung, wie sie § 4a Abs 1 und § 4b Abs 1 als Ausloeser anspricht. -/
+/-- Eine rechtskräftige Verurteilung, wie sie § 4a Abs 1 und § 4b Abs 1 als Auslöser anspricht. -/
 structure Verurteilung where
   /-- Durch ein inländisches Gericht (§ 4a Abs 1). -/
   inlaendisch : Bool
@@ -164,7 +164,7 @@ def z1Erfuellt (v : Verurteilung) : Bool :=
 
 /-- Die Freiheitsstrafe nach § 4a Abs 1 Z 1 allein, mit den Grenzen der Lesarten: Liegt eine Delikt-Mischung vor (nur ein Teil
     der Delikte ist mit Vorsatz und von Amts wegen zu verfolgen), oder ist die Strafe teilbedingt und liegt zwischen sechs und
-    zwölf Monaten, ist die Antwort `offen`, weil der Text nicht entscheidet. `@key p4a/abs1 -/
+    zwölf Monaten, ist die Antwort `offen`, weil der Text nicht entscheidet. @key p4a/abs1 -/
 def widerrufAusFreiheit (v : Verurteilung) : Wertung :=
   match v.freiheitsstrafe with
   | none => .nein
@@ -183,7 +183,7 @@ def z234Erfuellt (v : Verurteilung) : Bool :=
       || d.gruppe == .sexualitaet || d.gruppe == .republik))
     || d.gruppe == .verbotsgesetz)
 
-/-- Die Ausloeser des § 4a Abs 1 (Z 1 bis 4), ohne Gericht und Rechtskraft (ob Z 1 bei gemischten Delikten greift, siehe
+/-- Die Auslöser des § 4a Abs 1 (Z 1 bis 4), ohne Gericht und Rechtskraft (ob Z 1 bei gemischten Delikten greift, siehe
     `widerrufAusFreiheit`). -/
 def ausloeser (v : Verurteilung) : Bool :=
   z1Erfuellt v || z234Erfuellt v
@@ -200,7 +200,7 @@ def widerruf (v : Verurteilung) : Wertung :=
 /-- § 4b Abs 1 Z 1: Aberkennung nach einem ausländischen oder internationalen Urteil, das „die Grundsätze der Europäischen
     Menschenrechtskonvention oder vergleichbare Grundsätze beachtet“ (Wertung `emrkGericht`), wegen Handlungen, die „auch in
     Österreich gerichtlich strafbar wären“ (Wertung `inOesterreichStrafbar`) und im Sinne des § 4a Abs 1 sind. Die Verknüpfung ist
-    „und“. Ohne ausländisches Urteil oder ohne Ausloeser `nein`;
+    „und“. Ohne ausländisches Urteil oder ohne Auslöser `nein`;
     wo Z 1 offen ist, bleibt es offen. Vor der Fassung von 2024 `offen`. @key p4b/abs1 -/
 def aberkennungAuslaendisch (v : Verurteilung) (emrkGericht inOesterreichStrafbar : Wertung) : Wertung :=
   if !inFassung v.rechtskraftAm then .offen
@@ -251,14 +251,14 @@ example : widerruf { beispielSiebenMonate with delikte := [{ gruppe := .andere, 
 /-- Genau sechs Monate unbedingt reichen nicht; sechs Monate und ein Tag schon. -/
 example : laengerAls 6 0 6 = false ∧ laengerAls 6 1 6 = true := by decide
 
-/-- Der Schlussteil: ein einzelner Ausloeser reicht. Ein Delikt gegen Leib und Leben mit Vorsatz löst den Widerruf aus, auch ohne
+/-- Der Schlussteil: ein einzelner Auslöser reicht. Ein Delikt gegen Leib und Leben mit Vorsatz löst den Widerruf aus, auch ohne
     Freiheitsstrafe. -/
 def beispielNurLeibUndLeben : Verurteilung :=
   { inlaendisch := true, rechtskraeftig := true, rechtskraftAm := ⟨2025, 1, 10⟩, freiheitsstrafe := none, delikte := [{ gruppe := Deliktsgruppe.leibUndLeben, vorsatz := true, vonAmtsWegen := false }] }
 
 example : widerruf beispielNurLeibUndLeben = .ja := rfl
 
-/-- Satz: Ein einzelner Ausloeser nach Z 2 bis 4 reicht. Ist ein inländisches, rechtskräftiges Urteil in der Fassung von 2024
+/-- Satz: Ein einzelner Auslöser nach Z 2 bis 4 reicht. Ist ein inländisches, rechtskräftiges Urteil in der Fassung von 2024
     mit einem solchen Delikt gegeben, ist der Widerruf `ja`; eine Freiheitsstrafe ist dafür nicht nötig. -/
 theorem stmkEhrenzG_einzelner_ausloeser_reicht (v : Verurteilung) (hf : inFassung v.rechtskraftAm = true)
     (hi : v.inlaendisch = true) (hr : v.rechtskraeftig = true) (hz : z234Erfuellt v = true) :

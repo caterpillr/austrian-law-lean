@@ -149,7 +149,7 @@ theorem tagesgebuehrDrittel_monoton {a b : Nat} (h : a ≤ b) :
   repeat' split
   all_goals omega
 
-/-- **§ 8 Abs 4 Satz 1:** Werden Verpflegung kostenlos zur Verfügung gestellt, besteht kein Anspruch auf Tagesgebühr. Dazu § 11
+/-- **§ 8 Abs 4 Satz 1:** Wird die Verpflegung kostenlos zur Verfügung gestellt, besteht kein Anspruch auf Tagesgebühr. Dazu § 11
 Abs 2: Bei Dienstverrichtungen im Dienstort gibt es keine Tagesgebühr. Die freie Unterkunft nimmt der Tagesgebühr nichts; sie
 wirkt nur auf die Nächtigungsgebühr (`nachtigungsgebuehrEntfaellt`). -/
 def tagesgebuehrGesamt (dienstreise verpflegungKostenlos : Bool) (minuten : Nat) : Nat :=

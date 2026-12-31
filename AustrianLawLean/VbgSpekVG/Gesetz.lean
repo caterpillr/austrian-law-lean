@@ -146,7 +146,7 @@ theorem vbgspekvg_beispiel_swap_ohne_zeitpunkte : derivatSteht { beispielSwap wi
 
 /-! ## § 6: Veranlagungen -/
 
-/-- Die Formen des § 6 Abs 1 Vorarlberg (lit a bis d) und die übrigen Formen. -/
+/-- Die Formen des § 6 Abs 1 Vorarlberg (lit a bis c) und die übrigen Formen. -/
 inductive Veranlagung where
   /-- Spar-, Sicht- und Termineinlagen in Euro (lit a). -/
   | einlagen

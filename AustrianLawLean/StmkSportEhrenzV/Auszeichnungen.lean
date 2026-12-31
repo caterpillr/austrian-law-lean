@@ -238,8 +238,8 @@ example : leistungsStufe? .olympiaUndParalympics 6 = some .gold ∧
 /-- Die Youth Olympic Games stehen in Silber (§ 3 Abs 2 Z 3), obwohl der Platz 1 bis 6 ist. -/
 example : leistungsStufe? .youthOlympicGames 6 = some .silber := by decide
 
-/-- Zwölf Jahre Funktionärin im Verein: Bronze ja; Silber offen, denn 15 Jahre im Verein fehlen, und die Summe reicht nur,
-    wenn Zeiten zusammengezählt werden dürfen (§ 4 Abs 2). -/
+/-- Zwölf Jahre Funktionärin im Verein: Bronze ja; Silber nein, denn auf die 15 Jahre im Verein fehlen drei, und
+    andere Zeiten, die man dazuzählen könnte, gibt es nicht (§ 4 Abs 2). -/
 example : verdienstBronze ⟨144, 0, 0⟩ = .ja ∧ verdienstSilber ⟨144, 0, 0⟩ = .nein := ⟨rfl, rfl⟩
 
 /-- Genau 120 Monate im Verein reichen für Bronze; 119 allein sind nein. -/

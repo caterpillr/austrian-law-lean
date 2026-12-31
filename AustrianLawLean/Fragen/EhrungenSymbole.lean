@@ -53,7 +53,7 @@ theorem frage_ooe_verein_ehrenzeichen :
 theorem frage_ooe_aufloesung :
     OoeLSG.Landessymbole.erlischt ⟨false, true, false, false, nein, false⟩ = ja := by decide
 
-/-- **Frage:** Ein Verein in Oberösterreich leistet besonders viel für das Land und wird das Landeswappen als Ehrenzeichen führen.
+/-- **Frage:** Ein Verein in Oberösterreich leistet besonders viel für das Land und möchte das Landeswappen als Ehrenzeichen führen.
     Muss die Landesregierung ihm das Recht zur Führung des Landeswappens verleihen?
     **Antwort:** Nein. Die Landesregierung kann verleihen, muss es aber nicht (§ 8 Abs 1 LSG OÖ); ob sie es tut, entscheidet sie
     selbst. -/
