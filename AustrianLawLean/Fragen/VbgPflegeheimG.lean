@@ -1,0 +1,54 @@
+import AustrianLawLean.VbgPflegeheimG.Anzeige
+
+/-!
+# Fragen: Pflegeheime in Vorarlberg (Anzeigen nach dem Pflegeheimgesetz)
+
+Beispielfragen an das Modul zum Vorarlberger Pflegeheimgesetz (§§ 15, 16, 19). Die Antworten gelten im Modell (Annahmen im Dateikopf
+von `VbgPflegeheimG/Anzeige.lean`). Wo der Text offen lässt, ist die Antwort „Das ist offen“. Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.VbgPflegeheimG
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.VbgPflegeheimG.Anzeige
+
+/-- **Frage:** Sie planen in Vorarlberg ein Pflegeheim und haben die vollständige Anzeige am 31. März 2027 eingereicht. Dürfen Sie
+    am 1. April 2027 mit dem Bau beginnen?
+    **Antwort:** Nein. Vor Ablauf der zwei Monate dürfen Sie ohne schriftliche Erklärung der Landesregierung nicht beginnen (§ 15 Abs 3). -/
+theorem frage_bau_vor_ablauf :
+    baubeginn (untersagungsEndeOffen ⟨2027, 3, 31⟩) none false (⟨2027, 4, 1⟩ : Datum).toTag = .nein := by
+  decide +kernel
+
+/-- **Frage:** Sie haben in Vorarlberg dieselbe Anzeige eingereicht, aber die Landesregierung erklärt Ihnen am 20. März 2027 schriftlich, dass keine Untersagungsgründe
+    bestehen. Dürfen Sie am 20. März beginnen?
+    **Antwort:** Ja, ab dem Tag der Erklärung (§ 15 Abs 3). Am 19. März wäre es noch nicht erlaubt. -/
+theorem frage_bau_mit_erklaerung :
+    baubeginn (untersagungsEndeOffen ⟨2027, 3, 31⟩) (some (⟨2027, 3, 20⟩ : Datum).toTag) false (⟨2027, 3, 20⟩ : Datum).toTag = .ja ∧
+      baubeginn (untersagungsEndeOffen ⟨2027, 3, 31⟩) (some (⟨2027, 3, 20⟩ : Datum).toTag) false (⟨2027, 3, 19⟩ : Datum).toTag = .nein := by
+  decide +kernel
+
+/-- **Frage:** Sie verpachten Ihr Pflegeheim in Vorarlberg an einen anderen Träger. Müssen Sie das anzeigen?
+    **Antwort:** Ja, nach § 16 Abs 4 als Anzeige der Betriebsaufnahme. Nach § 15 (Errichtung) ist eine Verpachtung nicht anzuzeigen. -/
+theorem frage_verpachtung :
+    pflichtZu15 .verpachtung = .nein ∧ pflichtZu16 .verpachtung = .ja := by
+  decide
+
+/-- **Frage:** Sie bauen in Vorarlberg an einem bestehenden Pflegeheim an. Ist das anzuzeigen?
+    **Antwort:** Ja, wenn der Zubau nicht bloß geringfügig ist (§ 15 Abs 4 und § 16 Abs 4). Bei einem geringfügigen Zubau gibt es keine Anzeige
+    nach diesen Bestimmungen. Ob er geringfügig ist, ist eine Frage des Einzelfalls und wird hier vorgegeben. -/
+theorem frage_zubau :
+    pflichtZu15 (.zuUmbau false) = .nein ∧ pflichtZu15 (.zuUmbau true) = .ja ∧
+      pflichtZu16 (.zuUmbau false) = .nein ∧ pflichtZu16 (.zuUmbau true) = .ja := by
+  decide
+
+/-- **Frage:** In Vorarlberg hat die Behörde auf Ihre vollständige Anzeige vom 31. März 2027 nicht innerhalb von zwei Monaten reagiert. Dürfen Sie
+    dann ab dem 1. Juni 2027 beginnen?
+    **Antwort:** Das ist offen. Nach dem Wortlaut kann die Behörde nach Ablauf der zwei Monate nicht mehr untersagen (§ 15 Abs 3; das ist
+    eine Lesart der Frist). Ausdrücklich erlaubt der Text den Beginn danach aber nicht. -/
+theorem frage_schweigen_offen :
+    untersagungNoch (untersagungsEndeOffen ⟨2027, 3, 31⟩) (⟨2027, 6, 1⟩ : Datum).toTag = .nein ∧
+      baubeginn (untersagungsEndeOffen ⟨2027, 3, 31⟩) none false (⟨2027, 6, 1⟩ : Datum).toTag = .offen := by
+  decide +kernel
+
+end AustrianLawLean.Fragen.VbgPflegeheimG
