@@ -6,7 +6,7 @@ import AustrianLawLean.Landtag.Fristen
 Keine Rechtsauskunft. Siehe README.
 
 Quelle: Geschäftsordnung des Landtages Steiermark 2005 (GeoLT 2005, Gesetzesnummer 20000230). Fassungen (RIS-Text vom
-30. 12. 2026): § 9 `LST40020252` (seit 19. August 2016), § 30 `LST40027897` und § 31 `LST40027898` (seit 26. Mai 2021),
+30. 12. 2026): § 9 `LST40020252` (seit 19. August 2016), § 30 `LST40027897`, § 31 `LST40027898` und § 33 `LST40027900` (seit 26. Mai 2021), § 40 `LST40022301` (seit 1. Februar 2018),
 § 57 `LST40034695` (seit 29. August 2025), § 64 `LST40003909` und § 66 `LST40003911` (seit 25. Oktober 2005), § 67
 `LST40027907` (seit 26. Mai 2021), § 68 `LST40020268` (seit 19. August 2016), § 69 `LST40034696` und § 71 `LST40034697` (seit
 29. August 2025). Wortlaut der gerechneten Sätze:
@@ -37,7 +37,14 @@ modellierten Fassung liegt. Frühere Fassungen sind nicht gelesen.
 * **Werktage:** Die Geschäftsordnung sagt nicht, ob der Samstag ein Werktag ist. Wo beide Zählungen verschieden ausgehen, ist das
   Ergebnis `offen`.
 * **Ende am Wochenende:** Bei Monatsfristen bis zum nächsten Werktag `offen`.
+* **Aussprache und Einberufung:** Der dritte Werktag vor der Ausschusssitzung (§ 33) und die fünf Werktage des § 40 Abs 6
+  lassen den Samstag offen.
 * **24 Stunden:** wie ein voller Diensttag zur Uhrzeit des Sitzungsbeginns gerechnet.
+
+## Rechtsprechung
+
+Keine gefunden: Die RIS-Suche nach dem Titel ‚Geschäftsordnung des Landtages Steiermark‘ beim VwGH, beim VfGH und bei den
+Landesverwaltungsgerichten (Stand 31. Dezember 2026) ergab keinen Rechtssatz zu diesem Gesetz.
 
 ## Befunde
 
@@ -45,18 +52,17 @@ modellierten Fassung liegt. Frühere Fassungen sind nicht gelesen.
   Verlangen am 1. April weder sicher rechtzeitig noch sicher verspätet.
 * **Aktuelle Stunde (`aktuelle_stunde_dauer_mit_verlaengerung`):** Die Regierung verlängert sie erst ab der 16. Minute ihrer
   Redezeit.
-* **Ein Rückzug geht nur vor der Antwort (`ruecknahme_nach_antwort_nicht`):** § 66 Abs 2.
 
 ## Nicht modelliert
 
-* § 57 Abs 3 bis 7 (Redezeitentabelle) außer der Untergrenze von 15 Minuten je Klub; § 67 Abs 6; § 68 Abs 3; § 69 Abs 5, 7, 8;
+* § 33 Abs 1 Z 1, Abs 2 und 3; § 40 Abs 1 bis 5; § 57 Abs 3 bis 7 (Redezeitentabelle) außer der Untergrenze von 15 Minuten je Klub; § 67 Abs 6; § 68 Abs 3; § 69 Abs 5, 7, 8;
   § 71 Abs 2, 3 und 5 und die Auswahl zwischen mehreren Verlangen.
 * § 30 Abs 3 bis 5; § 31 Abs 1a bis 9; § 64 Abs 1.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: GeoLT Steiermark §§ 9, 30, 31, 57, 64, 66, 67, 68, 69, 71: Anfragen, Besprechung, Befragung, Aktuelle Stunde | `antwortRechtzeitig`, `besprechungRechtzeitig`, `befragungEingebracht`, `besprechung_samstag_offen`
+-- Modultabelle: GeoLT Steiermark §§ 9, 30, 31, 33, 40, 57, 64, 66, 67, 68, 69, 71: Anfragen, Besprechung, Befragung, Aktuelle Stunde | `antwortRechtzeitig`, `besprechungRechtzeitig`, `befragungEingebracht`, `besprechung_samstag_offen`
 
 namespace AustrianLawLean.StmkLTGO.Anfragen
 
@@ -77,7 +83,7 @@ def anfrageFoermlich (unterschriften : Nat) : Bool := decide (2 ≤ unterschrift
 def antwortRechtzeitig (eingebracht eingang : Datum) : Option Wertung :=
   if giltAb2005.le eingebracht then some (rechtzeitig (eingebracht.plusMonate 2).toTag eingang.toTag) else none
 
-/-- § 66 Abs 2: Rückzug nur bis zum Einlangen der Beantwortung. -/
+/-- § 66 Abs 2 (der Satz danach entfaltet nur diese Definition): Rückzug nur bis zum Einlangen der Beantwortung. -/
 def ruecknahmeMoeglich (antwortEingelangt : Bool) : Bool := !antwortEingelangt
 
 theorem ruecknahme_nach_antwort_nicht : ruecknahmeMoeglich true = false ∧ ruecknahmeMoeglich false = true := by decide
@@ -143,6 +149,34 @@ def befragungEingebracht (sitzung tag : Datum) (minute : Nat) : Option Wertung :
 def befragungBegruendung : Nat := 2
 def befragungAntwort : Nat := 5
 
+/-- Beginn der Fassungen der §§ 30 und 31. -/
+def giltAb2021 : Datum := ⟨2021, 5, 26⟩
+
+/-! ## Aussprache im Ausschuss und Einberufung (§§ 33, 40) -/
+
+/-- § 33 Abs 1 Z 2: Die Obleute müssen die Aussprache auf die Tagesordnung setzen, wenn ein Mitglied es „spätestens am dritten
+    Werktag vor der Ausschusssitzung“ schriftlich verlangt und seit mehr als sechs Monaten keine stattgefunden hat
+    (`seitMehrAlsSechsMonaten`). Ob der Samstag zählt, ist offen. -/
+def ausspracheAufVerlangen (seitMehrAlsSechsMonaten : Bool) (sitzung verlangt : Datum) : Option Wertung :=
+  if giltAb2021.le sitzung then
+    some (Wertung.und (Wertung.ofBool seitMehrAlsSechsMonaten)
+      (zwischen (werktagVor 3 sitzung.toTag) (werktagVorMitSamstag 3 sitzung.toTag) verlangt.toTag))
+  else none
+
+/-- § 40 Abs 6: Auf Verlangen eines Fünftels der Mitglieder oder der Landesregierung ist der Landtag „binnen fünf Werktagen
+    einzuberufen“; `einberufen` ist der Tag der Einberufung. -/
+def einberufungRechtzeitig (verlangt einberufen : Datum) : Option Wertung :=
+  if (⟨2018, 2, 1⟩ : Datum).le verlangt then
+    some (zwischen (werktagNachMitSamstag 5 verlangt.toTag) (werktagNach 5 verlangt.toTag) einberufen.toTag)
+  else none
+
+example : ausspracheAufVerlangen true ⟨2026, 3, 24⟩ ⟨2026, 3, 19⟩ = some .ja ∧
+    ausspracheAufVerlangen true ⟨2026, 3, 24⟩ ⟨2026, 3, 20⟩ = some .offen ∧
+    ausspracheAufVerlangen true ⟨2026, 3, 24⟩ ⟨2026, 3, 23⟩ = some .nein ∧
+    ausspracheAufVerlangen false ⟨2026, 3, 24⟩ ⟨2026, 3, 19⟩ = some .nein := by decide +kernel
+example : einberufungRechtzeitig ⟨2026, 3, 25⟩ ⟨2026, 3, 31⟩ = some .ja ∧
+    einberufungRechtzeitig ⟨2026, 3, 25⟩ ⟨2026, 4, 1⟩ = some .offen := by decide +kernel
+
 /-! ## Aktuelle Stunde (§ 71) -/
 
 /-- § 71 Abs 1: nicht in Sondersitzungen, unterfertigt von zwei Abgeordneten des Klubs, je Klub einmal je ordentlicher Tagung. -/
@@ -183,9 +217,6 @@ def urlaubsorgan (beginn ende : Datum) : Option Urlaubsorgan :=
     else none
   else none
 
-/-- Beginn der Fassungen der §§ 30 und 31. -/
-def giltAb2021 : Datum := ⟨2021, 5, 26⟩
-
 /-- § 30 Abs 1: Die Landesregierung kommt binnen drei Monaten nach dem Ausschussbeschluss nach (Stellungnahme oder
     Zwischenbericht). -/
 def regierungsantwortRechtzeitig (beschluss eingang : Datum) : Option Wertung :=
@@ -200,9 +231,14 @@ def rechnungshofFristAusreichend (ersuchen fristende : Datum) : Option Bool :=
 def untersuchungsausschussEnde (konstituiert : Datum) (verlaengert : Bool) : Option Datum :=
   if giltAb2021.le konstituiert then some (konstituiert.plusMonate (if verlaengert then 15 else 12)) else none
 
-/-- § 31 Abs 11: Bericht spätestens vier Monate vor Ablauf der Gesetzgebungsperiode. -/
-def berichtRechtzeitig (periodenende bericht : Datum) : Option Wertung :=
-  if giltAb2021.le bericht then some (monateVorher periodenende 4 bericht) else none
+/-- § 31 Abs 11 Satz 1: Bericht spätestens vier Monate vor Ablauf der Gesetzgebungsperiode. -/
+def berichtRechtzeitig (vorzeitigAufgeloest : Bool) (periodenende bericht : Datum) : Option Wertung :=
+  if giltAb2021.le bericht && !vorzeitigAufgeloest then some (monateVorher periodenende 4 bericht) else none
+
+/-- § 31 Abs 11 Satz 2: Bei vorzeitiger Auflösung muss der Landtag den Bericht spätestens eine Woche nach der Sitzung mit dem
+    Auflösungsbeschluss behandeln können; `behandlungsTag` ist der Tag, an dem er das nach dem Einlangen des Berichtes kann. -/
+def berichtBeiAufloesungRechtzeitig (aufloesungsSitzung behandlungsTag : Datum) : Option Wertung :=
+  if giltAb2021.le aufloesungsSitzung then some (rechtzeitig (aufloesungsSitzung.toTag + 7) behandlungsTag.toTag) else none
 
 /-- § 57 Abs 1 und 2: höchstens zehn Minuten je Wortmeldung, für die Generalrede zum Landesbudget je Klub 30. -/
 def redezeitHoechstens (generalredeBudget : Bool) : Nat := if generalredeBudget then 30 else 10
@@ -256,9 +292,12 @@ example : rechnungshofFristAusreichend ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = some 
     rechnungshofFristAusreichend ⟨2026, 3, 2⟩ ⟨2026, 4, 1⟩ = some false := by decide +kernel
 example : untersuchungsausschussEnde ⟨2026, 3, 2⟩ false = some ⟨2027, 3, 2⟩ ∧
     untersuchungsausschussEnde ⟨2026, 3, 2⟩ true = some ⟨2027, 6, 2⟩ := by decide +kernel
-example : berichtRechtzeitig ⟨2029, 11, 24⟩ ⟨2029, 7, 24⟩ = some .ja ∧
-    berichtRechtzeitig ⟨2029, 11, 24⟩ ⟨2029, 7, 25⟩ = some .nein ∧
-    berichtRechtzeitig ⟨2029, 6, 30⟩ ⟨2029, 2, 28⟩ = some .ja := by decide +kernel
+example : berichtRechtzeitig false ⟨2029, 11, 24⟩ ⟨2029, 7, 24⟩ = some .ja ∧
+    berichtRechtzeitig false ⟨2029, 11, 24⟩ ⟨2029, 7, 25⟩ = some .nein ∧
+    berichtRechtzeitig false ⟨2029, 6, 30⟩ ⟨2029, 2, 28⟩ = some .ja ∧
+    berichtRechtzeitig true ⟨2029, 11, 24⟩ ⟨2029, 7, 24⟩ = none := by decide +kernel
+example : berichtBeiAufloesungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 3, 10⟩ = some .ja ∧
+    berichtBeiAufloesungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 3, 11⟩ = some .nein := by decide +kernel
 example : redezeitHoechstens true = 30 ∧ redezeitHoechstens false = 10 ∧ tabelleZulaessigFuerKlub 15 = true ∧
     tabelleZulaessigFuerKlub 14 = false := by decide
 

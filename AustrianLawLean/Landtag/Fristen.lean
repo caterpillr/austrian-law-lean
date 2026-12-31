@@ -39,7 +39,9 @@ open AustrianLawLean.AVG.Fristen (Tag wtNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Ist eine Handlung am Tag `tag` rechtzeitig, wenn die Frist rechnerisch am Tag `rechnerisch` endet? Bis dahin `ja`; fällt
-    das Ende auf einen Samstag, Sonntag oder Feiertag, ist die Zeit bis zum nächsten Werktag `offen`; danach `nein`. -/
+    das Ende auf einen Samstag, Sonntag oder Feiertag, ist die Zeit bis zum nächsten Werktag `offen`; danach `nein`. Auch ein Ende
+    am Karfreitag bleibt bis zum nächsten Werktag `offen` (die Voreinstellung des Feiertagskalenders). Beim Zählen von
+    Werktagen (`arbeitsfrei`) ist der Karfreitag dagegen ein Werktag. -/
 def rechtzeitig (rechnerisch tag : Tag) : Wertung :=
   (Ende.aus rechnerisch (Regel.art5.ende argKalender rechnerisch).spaet).rechtzeitig tag
 

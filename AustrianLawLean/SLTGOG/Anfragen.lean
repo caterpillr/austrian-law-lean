@@ -6,7 +6,7 @@ import AustrianLawLean.Landtag.Fristen
 Keine Rechtsauskunft. Siehe README.
 
 Quelle: Salzburger Landtags-Geschäftsordnungsgesetz (LTGOG, Gesetzesnummer 10001124). Fassungen (RIS-Text vom 30. 12. 2026):
-§ 24a `LSB40028120` (seit 1. Dezember 2022), § 63 `LSB40009249` (seit 1. Mai 2008), § 64 `LSB12014172` (seit 27. April 1999),
+§ 24a `LSB40028120` (seit 1. Dezember 2022), § 63 `LSB40009249` (seit 1. Mai 2008), § 64 `LSB12014172` (seit 27. April 1999), § 74 `LSB40000329` (seit 15. September 1999), § 76 `LSB40009250` (seit 1. Mai 2008),
 § 77 `LSB40029277` (seit 1. Juli 2025), § 78 `LSB40021329` (seit 13. Juni 2018), § 78a `LSB40029278` (seit 1. Juli 2025),
 § 79 `LSB40029279` und § 80 `LSB40029280` (seit 1. Juli 2025).
 Wortlaut der gerechneten Sätze:
@@ -22,6 +22,8 @@ Wortlaut der gerechneten Sätze:
   Wochen“.
 * § 78a Abs 1: „Von den derselben Landtagspartei zugehörigen Mitgliedern des Landtages dürfen in einer Sitzung des Landtages nicht
   mehrere Anfragen an dasselbe Mitglied der Landesregierung gestellt werden.“
+* § 63 Abs 2: „spätestens am 5. Tag, der dem Tag der Landtagssitzung folgt“; Abs 3: „längstens aber binnen drei Wochen“;
+  § 64 Abs 2: „innerhalb von sechs Wochen ab Einlangen des Begehrens beim Amt der Landesregierung“.
 * § 24a Abs 2: „bis spätestens 12:00 Uhr des 2. Tages vor der Wahl“.
 * § 79 Abs 2: „längstens binnen sechs Wochen ab Zustellung“; § 80 Abs 3: „längstens binnen sechs Wochen ab Einbringung des
   Begehrens zu gewähren“, Abs 4: „innerhalb von längstens drei Wochen“ und „spätestens eine Woche vor der Sitzung“.
@@ -39,13 +41,19 @@ modellierten Fassung liegt. Frühere Fassungen der §§ 24a, 63, 77, 78, 78a, 79
   einen arbeitsfreien Tag fallen: nach 16:00 bzw. 12:00 des vorangehenden Werktages `offen`.
 * **Verweis bei Übertragung:** Abs 1a nennt die Frist „gemäß Abs. 1 erster Satz“, also sechs Wochen; die Verlängerung um eine
   Woche steht im zweiten Satz. Ob der Verweis bei Übertragung schon in der siebenten Woche verlangt werden kann, ist `offen`.
+* **Verweis (§ 77 Abs 1a):** Für die Form der Einbringung gilt § 60 Abs 5 zweiter Satz. War die Antwortfrist beim Einbringen
+  noch offen, bei der Sitzung aber abgelaufen, ist das Ergebnis `offen`.
+* **Zwischen den Sitzungen (§ 78 Abs 5):** Ob die Verlängerung um eine Woche bei Übertragung mitgilt, ist `offen`.
+
+## Rechtsprechung
+
+Keine gefunden: Die RIS-Suche nach dem Titel ‚Landtags-Geschäftsordnungsgesetz‘ beim VwGH, beim VfGH und bei den
+Landesverwaltungsgerichten (Stand 31. Dezember 2026) ergab keinen Rechtssatz zu diesem Gesetz.
 
 ## Befunde
 
 * **Übertragung verlängert die Antwort, nicht klar den Verweis (`verweis_siebente_woche_offen`):** Nach Zustellung an einem
   Montag ist die Antwort bei Übertragung nach sechseinhalb Wochen noch rechtzeitig, der Verweis aber `offen`.
-* **Debatte nur auf Weg eins oder zwei (`debatte_nur_muendlich_oder_begehrt`):** Ohne mündliche Antwort und ohne Begehren einer
-  Landtagspartei gibt es keine Debatte.
 * **Verweigerung der Akteneinsicht ohne Beginn:** § 80 Abs 4 nennt keinen Beginn der drei Wochen
   (`verweigerungBegruendetRechtzeitig` antwortet darüber hinaus `offen`).
 * **Dringliche zwischen den Sitzungen ist viel schneller:** Die Antwort ist dort in zwei Wochen fällig statt in sechs
@@ -61,7 +69,7 @@ modellierten Fassung liegt. Frühere Fassungen der §§ 24a, 63, 77, 78, 78a, 79
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: LTGOG Salzburg §§ 24a, 63, 64, 77, 78, 78a, 79, 80: Anfragen, Auskunft, Akteneinsicht, Verweis, Dringlichkeit, Fragestunde, Befragung | `antwortRechtzeitig`, `verweisVerlangbar`, `dringlicheEingebracht`, `verweis_siebente_woche_offen`
+-- Modultabelle: LTGOG Salzburg §§ 24a, 63, 64, 74, 76, 77, 78, 78a, 79, 80: Anfragen, Auskunft, Akteneinsicht, Verweis, Dringlichkeit, Fragestunde, Befragung | `antwortRechtzeitig`, `verweisVerlangbar`, `dringlicheEingebracht`, `verweis_siebente_woche_offen`
 
 namespace AustrianLawLean.SLTGOG.Anfragen
 
@@ -87,23 +95,39 @@ def antwortRechtzeitig (uebertragen : Bool) (zugestellt eingang : Datum) : Optio
 
 /-- § 76 Abs 3: Unterrichtung über die Unzuständigkeit binnen zwei Wochen ab Zustellung. -/
 def mitteilungRechtzeitig (zugestellt mitgeteilt : Datum) : Option Wertung :=
-  if giltAb2025.le zugestellt then some (rechtzeitig (zugestellt.toTag + 14) mitgeteilt.toTag) else none
+  if (⟨2008, 5, 1⟩ : Datum).le zugestellt then some (rechtzeitig (zugestellt.toTag + 14) mitgeteilt.toTag) else none
+
+/-- Bis zur Minute `uhr` des zweiten Tages vor `sitzung`; fällt er auf einen arbeitsfreien Tag, ist der Zeitraum nach dem
+    vorangehenden Werktag `offen`. -/
+def vorSitzung (sitzung tag : Datum) (minute uhr : Nat) : Wertung :=
+  let letzter := sitzung.toTag - 2
+  let spaet : Bool := decide (letzter < tag.toTag) || (tag.toTag == letzter && decide (uhr < minute))
+  let frueh := letzterWerktagBis letzter
+  let sicher : Bool := decide (tag.toTag < frueh) || (tag.toTag == frueh && decide (minute ≤ uhr))
+  if spaet then .nein else if sicher then .ja else .offen
 
 /-- § 77 Abs 1a: Kann am Tag `sitzung` (der nächsten Sitzung) der Verweis verlangt werden? `eingang` ist der Tag der Antwort
     oder Ablehnung, `none`, wenn nichts kam; `mitteilung` die Mitteilung nach § 76 Abs 3. Bei Übertragung ist zwischen der
-    sechsten und der siebenten Woche zu rechnen, beide Lesarten, `offen`, wo sie verschieden ausgehen. -/
-def verweisVerlangbar (uebertragen mitteilung : Bool) (zugestellt sitzung : Datum) (eingang : Option Datum) : Option Wertung :=
+    sechsten und der siebenten Woche zu rechnen, beide Lesarten, `offen`, wo sie verschieden ausgehen. Für die Einbringung
+    gilt § 60 Abs 5 zweiter Satz: in der vorbereitenden Präsidialkonferenz (`konferenz`, `inKonferenz`), sonst bis 16 Uhr des
+    zweiten Tages vor der Sitzung (`eingebracht`, `minute`). Ist die Antwortfrist bei der Einbringung noch nicht abgelaufen,
+    wohl aber bei der Sitzung, ist das Ergebnis `offen`. -/
+def verweisVerlangbar (uebertragen mitteilung konferenz inKonferenz : Bool) (zugestellt sitzung eingebracht : Datum)
+    (minute : Nat) (eingang : Option Datum) : Option Wertung :=
   if giltAb2025.le zugestellt then
     let versaeumt (tage : Nat) : Wertung :=
       let ende := zugestellt.toTag + tage
       let zuSpaet := match eingang with
         | none => Wertung.ja
         | some e => Wertung.nicht (rechtzeitig ende e.toTag)
-      Wertung.und (Wertung.nicht (rechtzeitig ende sitzung.toTag)) zuSpaet
+      let abgelaufen := if rechtzeitig ende eingebracht.toTag == .nein then Wertung.ja
+        else if rechtzeitig ende sitzung.toTag == .nein then .offen else .nein
+      Wertung.und abgelaufen zuSpaet
     let w := if uebertragen then
         (if versaeumt 42 == versaeumt 49 then versaeumt 42 else .offen)
       else versaeumt 42
-    some (Wertung.und (Wertung.ofBool (!mitteilung)) w)
+    let form := if konferenz then Wertung.ofBool inKonferenz else vorSitzung sitzung eingebracht minute 960
+    some (Wertung.und (Wertung.und (Wertung.ofBool (!mitteilung)) form) w)
   else none
 
 /-- § 77 Abs 1 letzter Satz: Das Verlangen nach mündlicher Antwort kam am `tag` zur Minute `minute`; die Sitzung ist am
@@ -117,7 +141,7 @@ def muendlichVerlangtRechtzeitig (sitzung tag : Datum) (minute : Nat) : Option W
     some (if spaet then .nein else if sicher then .ja else .offen)
   else none
 
-/-- § 77 Abs 3: Debatte nur, wenn mündlich geantwortet wurde oder eine Landtagspartei sie rechtzeitig begehrt. -/
+/-- § 77 Abs 3 (der Satz danach entfaltet nur diese Definition): Debatte nur, wenn mündlich geantwortet wurde oder eine Landtagspartei sie rechtzeitig begehrt. -/
 def debatte (muendlichBeantwortet parteiBegehrtRechtzeitig : Bool) : Bool := muendlichBeantwortet || parteiBegehrtRechtzeitig
 
 theorem debatte_nur_muendlich_oder_begehrt (m p : Bool) : debatte m p = true ↔ m = true ∨ p = true := by
@@ -126,18 +150,10 @@ theorem debatte_nur_muendlich_oder_begehrt (m p : Bool) : debatte m p = true ↔
 /-! ## Dringliche Anfragen (§ 78) -/
 
 /-- § 78 Abs 1: Berechtigt ist eine Landtagspartei mit mindestens zwei Mitgliedern, eine Anfrage je Sitzung, mit höchstens fünf
-    Unterfragen und der Unterschrift nach Satz 4. `schonInSitzung` zählt die früheren Begehren der Partei. -/
-def dringlicheZulaessig (mitglieder schonInSitzung unterfragen : Nat) (vorsitzUnterschrift : Bool) : Bool :=
-  decide (2 ≤ mitglieder) && schonInSitzung == 0 && decide (unterfragen ≤ 5) && vorsitzUnterschrift
-
-/-- Bis zur Minute `uhr` des zweiten Tages vor `sitzung`; fällt er auf einen arbeitsfreien Tag, ist der Zeitraum nach dem
-    vorangehenden Werktag `offen`. -/
-def vorSitzung (sitzung tag : Datum) (minute uhr : Nat) : Wertung :=
-  let letzter := sitzung.toTag - 2
-  let spaet : Bool := decide (letzter < tag.toTag) || (tag.toTag == letzter && decide (uhr < minute))
-  let frueh := letzterWerktagBis letzter
-  let sicher : Bool := decide (tag.toTag < frueh) || (tag.toTag == frueh && decide (minute ≤ uhr))
-  if spaet then .nein else if sicher then .ja else .offen
+    Unterfragen, kurz begründeter Dringlichkeit und der Unterschrift nach Satz 4. `schonInSitzung` zählt die früheren Begehren der Partei. -/
+def dringlicheZulaessig (mitglieder schonInSitzung unterfragen : Nat) (vorsitzUnterschrift dringlichkeitBegruendet : Bool) :
+    Bool :=
+  decide (2 ≤ mitglieder) && schonInSitzung == 0 && decide (unterfragen ≤ 5) && vorsitzUnterschrift && dringlichkeitBegruendet
 
 /-- § 78 Abs 1 letzter Satz: Ist die Anfrage rechtzeitig eingebracht? Findet eine vorbereitende Präsidialkonferenz statt, ist
     sie dort einzubringen (`inKonferenz`), sonst bis 16:00 Uhr des zweiten Tages davor. -/
@@ -161,9 +177,14 @@ def behandlungHoechstens : Nat := 45
 /-- § 78 Abs 5: zwei dringliche Anfragen je Landtagspartei zwischen zwei Sitzungen. -/
 def zwischenDringlicheZulaessig (schon : Nat) : Bool := decide (schon < 2)
 
-/-- § 78 Abs 5: Antwort zwischen den Sitzungen binnen zwei Wochen. -/
-def zwischenzeitlicheAntwortRechtzeitig (zugestellt eingang : Datum) : Option Wertung :=
-  if (⟨2018, 6, 13⟩ : Datum).le zugestellt then some (rechtzeitig (zugestellt.toTag + 14) eingang.toTag) else none
+/-- § 78 Abs 5: Antwort zwischen den Sitzungen binnen zwei Wochen. § 77 Abs 1 gilt sinngemäß; ob dazu auch die Verlängerung
+    um eine Woche bei Übertragung gehört, sagt der Text nicht, darum ist die dritte Woche dann `offen`. -/
+def zwischenzeitlicheAntwortRechtzeitig (uebertragen : Bool) (zugestellt eingang : Datum) : Option Wertung :=
+  if (⟨2018, 6, 13⟩ : Datum).le zugestellt then
+    let zwei := rechtzeitig (zugestellt.toTag + 14) eingang.toTag
+    let drei := rechtzeitig (zugestellt.toTag + 21) eingang.toTag
+    some (if uebertragen && zwei != drei then .offen else zwei)
+  else none
 
 /-- § 78 Abs 5: Mitteilung nach § 76 Abs 3 zwischen den Sitzungen binnen einer Woche. -/
 def zwischenzeitlicheMitteilungRechtzeitig (zugestellt mitgeteilt : Datum) : Option Wertung :=
@@ -200,7 +221,8 @@ def akteneinsichtRechtzeitig (eingebracht gewaehrt : Datum) : Option Wertung :=
   if giltAb2025.le eingebracht then some (rechtzeitig (eingebracht.toTag + 42) gewaehrt.toTag) else none
 
 /-- § 80 Abs 4: Die Verweigerung ist „innerhalb von längstens drei Wochen“ zu begründen; ab wann, sagt der Satz nicht.
-    Binnen drei Wochen ab der Einbringung ist es in jeder Lesart rechtzeitig, danach `offen`. -/
+    Binnen drei Wochen ab der Einbringung ist es in jeder Lesart rechtzeitig, danach `offen`; `nein` gibt die Funktion nie, weil
+    ohne Beginn kein letzter Tag feststeht. -/
 def verweigerungBegruendetRechtzeitig (eingebracht begruendet : Datum) : Option Wertung :=
   if giltAb2025.le eingebracht then
     some (if begruendet.toTag ≤ eingebracht.toTag + 21 then .ja else .offen)
@@ -276,14 +298,17 @@ example : antwortRechtzeitig false ⟨2026, 3, 2⟩ ⟨2026, 4, 13⟩ = some .ja
 
 /-- Bei Übertragung ist der Verweis in der siebenten Woche weder sicher verlangbar noch sicher ausgeschlossen. -/
 theorem verweis_siebente_woche_offen :
-    verweisVerlangbar true false ⟨2026, 3, 2⟩ ⟨2026, 4, 16⟩ none = some .offen ∧
+    verweisVerlangbar true false false false ⟨2026, 3, 2⟩ ⟨2026, 4, 16⟩ ⟨2026, 4, 14⟩ 600 none = some .offen ∧
     antwortRechtzeitig true ⟨2026, 3, 2⟩ ⟨2026, 4, 16⟩ = some .ja := by decide +kernel
 
-example : verweisVerlangbar false false ⟨2026, 3, 2⟩ ⟨2026, 4, 16⟩ none = some .ja ∧
-    verweisVerlangbar false true ⟨2026, 3, 2⟩ ⟨2026, 4, 16⟩ none = some .nein ∧
-    verweisVerlangbar false false ⟨2026, 3, 2⟩ ⟨2026, 4, 13⟩ none = some .nein ∧
-    verweisVerlangbar false false ⟨2026, 3, 2⟩ ⟨2026, 4, 30⟩ (some ⟨2026, 4, 1⟩) = some .nein ∧
-    verweisVerlangbar true false ⟨2026, 3, 2⟩ ⟨2026, 5, 7⟩ none = some .ja := by decide +kernel
+example : verweisVerlangbar false false false false ⟨2026, 3, 2⟩ ⟨2026, 4, 16⟩ ⟨2026, 4, 14⟩ 600 none = some .ja ∧
+    verweisVerlangbar false true false false ⟨2026, 3, 2⟩ ⟨2026, 4, 16⟩ ⟨2026, 4, 14⟩ 600 none = some .nein ∧
+    verweisVerlangbar false false false false ⟨2026, 3, 2⟩ ⟨2026, 4, 16⟩ ⟨2026, 4, 14⟩ 961 none = some .nein ∧
+    verweisVerlangbar false false true false ⟨2026, 3, 2⟩ ⟨2026, 4, 16⟩ ⟨2026, 4, 14⟩ 600 none = some .nein ∧
+    verweisVerlangbar false false false false ⟨2026, 3, 2⟩ ⟨2026, 4, 14⟩ ⟨2026, 4, 12⟩ 600 none = some .offen ∧
+    verweisVerlangbar false false false false ⟨2026, 3, 2⟩ ⟨2026, 4, 13⟩ ⟨2026, 4, 10⟩ 600 none = some .nein ∧
+    verweisVerlangbar false false false false ⟨2026, 3, 2⟩ ⟨2026, 4, 30⟩ ⟨2026, 4, 28⟩ 600 (some ⟨2026, 4, 1⟩) = some .nein ∧
+    verweisVerlangbar true false false false ⟨2026, 3, 2⟩ ⟨2026, 5, 7⟩ ⟨2026, 5, 5⟩ 600 none = some .ja := by decide +kernel
 example : mitteilungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = some .ja ∧
     mitteilungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = some .nein := by decide +kernel
 -- Sitzung am Mittwoch, 11. März 2026: mündlich verlangbar bis Dienstag 12:00.
@@ -299,13 +324,15 @@ example : dringlicheEingebracht false false ⟨2026, 3, 11⟩ ⟨2026, 3, 9⟩ 9
     dringlicheEingebracht false false ⟨2018, 6, 12⟩ ⟨2018, 6, 1⟩ 0 = none := by decide +kernel
 example : dringlicheBeantwortungRechtzeitig ⟨2026, 3, 11⟩ ⟨2026, 3, 16⟩ = some .ja ∧
     dringlicheBeantwortungRechtzeitig ⟨2026, 3, 11⟩ ⟨2026, 3, 17⟩ = some .nein := by decide +kernel
-example : dringlicheZulaessig 2 0 5 true = true ∧ dringlicheZulaessig 1 0 1 true = false ∧
-    dringlicheZulaessig 3 1 1 true = false ∧ dringlicheZulaessig 3 0 6 true = false ∧
-    dringlicheZulaessig 3 0 5 false = false := by decide
+example : dringlicheZulaessig 2 0 5 true true = true ∧ dringlicheZulaessig 1 0 1 true true = false ∧
+    dringlicheZulaessig 3 1 1 true true = false ∧ dringlicheZulaessig 3 0 6 true true = false ∧
+    dringlicheZulaessig 3 0 5 false true = false ∧ dringlicheZulaessig 2 0 5 true false = false := by decide
 example : redezeitDringlich true true = 10 ∧ redezeitDringlich true false = 5 ∧ redezeitDringlich false true = 5 := by decide
 example : behandlungHoechstens = 45 ∧ redezeitDringlichkeit = 5 := by decide
 example : zwischenDringlicheZulaessig 1 = true ∧ zwischenDringlicheZulaessig 2 = false := by decide
-example : zwischenzeitlicheAntwortRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = some .nein ∧
+example : zwischenzeitlicheAntwortRechtzeitig true ⟨2026, 3, 2⟩ ⟨2026, 3, 20⟩ = some .offen ∧
+    zwischenzeitlicheAntwortRechtzeitig true ⟨2026, 3, 2⟩ ⟨2026, 3, 25⟩ = some .nein ∧
+    zwischenzeitlicheAntwortRechtzeitig false ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = some .nein ∧
     antwortRechtzeitig false ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = some .ja ∧
     zwischenzeitlicheMitteilungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 9⟩ = some .ja ∧
     zwischenzeitlicheMitteilungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 10⟩ = some .nein := by decide +kernel

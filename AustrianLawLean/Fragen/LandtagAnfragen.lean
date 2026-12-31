@@ -15,8 +15,9 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- **Frage:** Sie fragen als Mitglied des Kärntner Landtages schriftlich beim Landesrat nach, und die Anfrage wird ihm am 2. März
     2026 schriftlich mitgeteilt. Seine Antwort kommt am 3. April: Ist sie noch rechtzeitig?
-    **Antwort:** Nein. Er hat innerhalb eines Monats ab der schriftlichen Mitteilung zu antworten, also bis 2. April
-    (§ 22 Abs 6 K-LTGO). -/
+    **Antwort:** Nein. Er hat innerhalb eines Monats ab der schriftlichen Mitteilung schriftlich zu antworten, also bis
+    2. April. Haben Sie eine mündliche Antwort verlangt und ist in diesem Monat eine Sitzung, antwortet er stattdessen dort
+    mündlich, wenn er nicht verhindert ist (§ 22 Abs 6 K-LTGO). -/
 theorem frage_kaernten_anfrage_antwortfrist :
     KLTGO.Anfragen.schriftlichRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 3⟩ = some .nein ∧
     KLTGO.Anfragen.schriftlichRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = some .ja := by
@@ -30,8 +31,8 @@ theorem frage_kaernten_akteneinsicht :
     KLTGO.Anfragen.einsichtRechtzeitig ⟨2026, 4, 2⟩ ⟨2026, 4, 15⟩ = some true := by
   decide +kernel
 
-/-- **Frage:** Sie stellen im Salzburger Landtag eine schriftliche Anfrage, die der Landeshauptmann an ein anderes Regierungsmitglied
-    weitergibt; sie wird am 2. März 2026 zugestellt. Kommt die Antwort am 20. April noch rechtzeitig?
+/-- **Frage:** Sie richten im Salzburger Landtag eine schriftliche Anfrage an die Landesregierung, und der Landeshauptmann
+    überträgt die Beantwortung an ein anderes Regierungsmitglied; sie wird am 2. März 2026 zugestellt. Kommt die Antwort am 20. April noch rechtzeitig?
     **Antwort:** Ja. Die Frist beträgt sechs Wochen und verlängert sich bei einer solchen Übertragung um eine Woche
     (§ 77 Abs 1 LTGOG). -/
 theorem frage_salzburg_uebertragene_anfrage :
@@ -39,12 +40,13 @@ theorem frage_salzburg_uebertragene_anfrage :
     SLTGOG.Anfragen.antwortRechtzeitig true ⟨2026, 3, 2⟩ ⟨2026, 4, 21⟩ = some .nein := by
   decide +kernel
 
-/-- **Frage:** Ihre Anfrage im Salzburger Landtag wurde weitergegeben, am 2. März 2026 zugestellt und bis 16. April nicht beantwortet.
-    Können Sie in der Sitzung an diesem Tag schon einen Verweis für das Regierungsmitglied verlangen?
+/-- **Frage:** Ihre Anfrage an die Salzburger Landesregierung wurde übertragen, am 2. März 2026 zugestellt und nicht beantwortet.
+    Eine Präsidialkonferenz findet nicht statt. Sie bringen am 14. April um 10 Uhr das Verlangen nach einem Verweis für das Regierungsmitglied zur Sitzung am 16. April ein: Geht
+    das schon?
     **Antwort:** Offen. Der Verweis knüpft an die Frist des ersten Satzes (sechs Wochen) an, die Verlängerung um eine Woche steht im
     zweiten; der Text sagt nicht, welche gilt (§ 77 Abs 1 und 1a LTGOG). -/
 theorem frage_salzburg_verweis_bei_uebertragung :
-    SLTGOG.Anfragen.verweisVerlangbar true false ⟨2026, 3, 2⟩ ⟨2026, 4, 16⟩ none = some .offen := by
+    SLTGOG.Anfragen.verweisVerlangbar true false false false ⟨2026, 3, 2⟩ ⟨2026, 4, 16⟩ ⟨2026, 4, 14⟩ 600 none = some .offen := by
   decide +kernel
 
 /-- **Frage:** Im steirischen Landtag redet ein Regierungsmitglied in der Aktuellen Stunde 15 Minuten. Verlängert sich die Stunde
