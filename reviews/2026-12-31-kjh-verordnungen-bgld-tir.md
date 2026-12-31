@@ -45,3 +45,30 @@ Schlüssel 1,75/1,25/0,75 samt Lesart und Untergrenze 5,5; Gruppengrößen Abs 1
 ## Offen
 
 Alte Fassungen (§§ 10, 14 Bgld; § 6 Tirol) und Rechtsprechung nicht nachgelesen. § 11 Abs 6 Z 2 verweist auf „Abs. 3“ (gemeint wohl Abs 4): Fehlerverdacht, Fassungsgeschichte prüfen. `stand/`-Einträge und `-- Modultabelle:` sah ich für beide Module nicht.
+
+## Erledigung
+
+| Befund | Erledigung |
+| --- | --- |
+| 1 Einstellung (Fragen) | Frage auf Einstellung am 30. Juli umgestellt; Ja (Pflicht bis zum Ende der Frist); Theorem geändert. |
+| 2 Tirol Personen in Ausbildung | `ausbildungsEinsatz` mit Dienstart, zwei Dritteln, Rufbereitschaft, Nachtdienstteam; Frage angepasst. |
+| 3 Krisenzentrum Mindest-VZÄ | `krisenMindestVZAE` addiert Leitung und Biografiearbeit (Ergebnis 11). |
+| 4 Eltern-Kind-Familien | neue Funktion `familienGruppe` (§ 15 Abs 2, fünf Familien, ohne Zustimmung). |
+| 5 Bestand § 22 | Lesart im Kopf: Bestandsfrist nicht als Eingabe; offen. |
+| 6 Frühere Fassung §§ 10 Abs 3, 6, 14 Abs 6 | Guard auf 1. 10. 2019 (`fassung2019Ab`); Begründung im Kopf korrigiert. |
+| 7 Einschulung am Monatsende | Lesart im Kopf und Docstring; Person nach § 11 Abs 5 Z 2 offen (nicht modelliert). |
+| 8 Zusatz-VZÄ Abs 7 | Lesart im Kopf. |
+| 9 Zwei VZÄ-Definitionen | `vollzeitStunden` entfernt; Spannung im Kopf. |
+| 10 COVID, Stichtage | `fruehjahr2020Beruehrt` in den Fristen; Tirol-Funktionen mit Stichtag (§ 6 ab 2023, Fassung ab 2021). |
+| 11 Kalendertag statt Fristende | im Kopf und im Prüfblatt offen gelassen (keine Verschiebung gerechnet). |
+| 12 Leitungsausbildung 36 Monate | Lesart im Kopf. |
+| 13 Lebensalter am Geburtstag | `altersgrenzePflicht` (Bgld) und Tirol § 3 Abs 3: `offen` am Geburtstag. |
+| 14 Platzzahl stationär | `platzzahlZulaessig` mit Angebotsart; Grünfläche mit Angebotsart. |
+| 15 Ordnungsgemäße Besorgung | in `absatz2` als Eingabe ausgewiesen. |
+| 16 Rückwärtsfrist | Lesart im Kopf; Monatsende offen (PR.md). |
+| 17 Nicht modelliert (Bgld) | Liste neu gefasst, Zahlen genannt. |
+| 18 Nicht modelliert (Tirol) | § 6 Abs 2 und § 10 Abs 2 lit g genannt. |
+| 19 Frage Zusatzqualifikation | Antwort: Ja, sonst keine fachliche Qualifikation. |
+| 20 Titelsuche | im Kopf und Prüfblatt als Titelsuche bezeichnet; Rechtsprechung offen. |
+| 21 Frage Platzzahl | Antwort mit „stationär“. |
+| 22 Klasse 4 | Verweise bereinigt (§ 11 Abs 9); Berichtsjahr korrigiert; Datumsrechnung mit `plusMonate`. |
