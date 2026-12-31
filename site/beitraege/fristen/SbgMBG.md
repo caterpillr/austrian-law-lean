@@ -1,0 +1,2 @@
+## Arbeit
+| Stadt Salzburg: den Erholungsurlaub eines Kalenderjahres verbrauchen, bevor er verfällt (Hemmung nach § 79 Abs 2 bis 4 möglich; beim unionsrechtlichen Mindesturlaub nur, wenn der Dienstgeber dazu aufgefordert hat) | 1 Jahr | Ende des Urlaubsjahres | nicht sicher, früher handeln | Der Urlaub verfällt | [§ 79 MBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40013847/LSB40013847.html) · [Modell](AustrianLawLean/SbgMBG/Urlaub.lean) |

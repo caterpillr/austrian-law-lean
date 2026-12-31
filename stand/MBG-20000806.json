@@ -1,0 +1,114 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000806",
+  "normen": [
+    {
+      "kurz": "MBG",
+      "gesetzesnummer": "20000806",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LSB40026503",
+      "dateien": [
+        "AustrianLawLean/SbgMBG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "MBG",
+      "gesetzesnummer": "20000806",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LSB40028275",
+      "dateien": [
+        "AustrianLawLean/SbgMBG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "MBG",
+      "gesetzesnummer": "20000806",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "LSB40026515",
+      "dateien": [
+        "AustrianLawLean/SbgMBG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "MBG",
+      "gesetzesnummer": "20000806",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "174",
+      "dokumentnummer": "LSB40023373",
+      "dateien": [
+        "AustrianLawLean/SbgMBG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "MBG",
+      "gesetzesnummer": "20000806",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "LSB40030047",
+      "dateien": [
+        "AustrianLawLean/SbgMBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "MBG",
+      "gesetzesnummer": "20000806",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "LSB40013847",
+      "dateien": [
+        "AustrianLawLean/SbgMBG/Urlaub.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "MBG §26",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/SbgMBG/Kuendigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MBG §27",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/SbgMBG/Kuendigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MBG §27",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/SbgMBG/Kuendigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MBG §74",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/SbgMBG/Urlaub.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MBG §79",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/SbgMBG/Urlaub.lean"
+      ]
+    }
+  ]
+}

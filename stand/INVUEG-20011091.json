@@ -1,0 +1,35 @@
+{
+  "gesetzesnummer": "20011091",
+  "normen": [
+    {
+      "kurz": "INVUEG",
+      "gesetzesnummer": "20011091",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40270745",
+      "dateien": [
+        "AustrianLawLean/INVUEG/Uebergabe.lean"
+      ]
+    },
+    {
+      "kurz": "INVUEG",
+      "gesetzesnummer": "20011091",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40270750",
+      "dateien": [
+        "AustrianLawLean/INVUEG/Uebergabe.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "INVUEG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/INVUEG/Uebergabe.lean"
+      ]
+    }
+  ]
+}

@@ -3491,6 +3491,70 @@
       "dateien": [
         "AustrianLawLean/OoeLRH/Pruefung.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdBedG Bgld 1971 §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BgldGBedG/Dienstverhaeltnis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdBedG Bgld 1971 §8",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/BgldGBedG/Dienstverhaeltnis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdBedG Bgld 1971 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BgldGBedG/Dienstverhaeltnis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdBedG Bgld 1971 §11",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/BgldGBedG/Dienstverhaeltnis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdBedG Bgld 1971 §22",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BgldGBedG/Mehraufwand.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdBedG Bgld 1971 §22",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/BgldGBedG/Mehraufwand.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdBedG Bgld 1971 §27",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BgldGBedG/Mehraufwand.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GdBedG Bgld 1971 §27",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/BgldGBedG/Mehraufwand.lean"
+      ]
     }
   ]
 }

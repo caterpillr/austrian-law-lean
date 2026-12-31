@@ -529,6 +529,86 @@
       "dateien": [
         "AustrianLawLean/GebAG/Sachverstaendige.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebAG §43",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GebAG/TarifAerzte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebAG §43",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GebAG/TarifAerzte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebAG §46",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GebAG/TarifTier.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebAG §47",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GebAG/TarifUntersuchung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebAG §49",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GebAG/TarifUntersuchung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebAG §49",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GebAG/TarifUntersuchung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebAG §48",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GebAG/TarifKfz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebAG §48",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GebAG/TarifKfz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebAG §51",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GebAG/TarifSchaetzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebAG §51",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GebAG/TarifSchaetzung.lean"
+      ]
     }
   ]
 }

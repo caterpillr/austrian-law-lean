@@ -1,0 +1,25 @@
+{
+  "gesetzesnummer": "20007942",
+  "normen": [
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR40141879",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Disziplinar.lean"
+      ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR40141882",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Disziplinar.lean"
+      ]
+    }
+  ]
+}
