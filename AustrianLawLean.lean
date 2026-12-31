@@ -2800,6 +2800,7 @@ import AustrianLawLean.Fragen.GrundverkehrAuslaender
 import AustrianLawLean.Fragen.GrundverkehrAusnahmen
 import AustrianLawLean.Fragen.GrundverkehrDrei
 import AustrianLawLean.Fragen.GrundverkehrVerfahren
+import AustrianLawLean.Fragen.Grundversorgung2
 import AustrianLawLean.Fragen.GrundversorgungBgld2027
 import AustrianLawLean.Fragen.GrundversorgungLand
 import AustrianLawLean.Fragen.Haftentschaedigung
@@ -5730,6 +5731,7 @@ import AustrianLawLean.SbgFischG.Fischkarte
 import AustrianLawLean.SbgFischG.Novelle2027
 import AustrianLawLean.SbgFischG.Pacht
 import AustrianLawLean.SbgFischG.Verbote
+import AustrianLawLean.SbgFluechtUnterkG.Gesetz
 import AustrianLawLean.SbgFwG.Kosten
 import AustrianLawLean.SbgFwG.Mitglieder
 import AustrianLawLean.SbgGO.Aufsicht
@@ -6302,6 +6304,7 @@ import AustrianLawLean.StmkGO.Sitzung
 import AustrianLawLean.StmkGO.Vorstand
 import AustrianLawLean.StmkGPVG.Wahl
 import AustrianLawLean.StmkGrvG.Gesetz
+import AustrianLawLean.StmkGrvGDVO.Verordnung
 import AustrianLawLean.StmkGVBG.Aufloesung
 import AustrianLawLean.StmkGVBG.Aufnahme
 import AustrianLawLean.StmkGVBG.Befreiung
@@ -7959,6 +7962,7 @@ import AustrianLawLean.WrGarG.Lagerung
 import AustrianLawLean.WrGarG.Parkeinrichtungen
 import AustrianLawLean.WrGarG.Stellplatzverpflichtung
 import AustrianLawLean.WrGarG.Tankstellen
+import AustrianLawLean.WrGrvG.Gesetz
 import AustrianLawLean.WrGWO.Wahlrecht
 import AustrianLawLean.WrIPPC.Strafen
 import AustrianLawLean.WrJagdG.Abschuss
