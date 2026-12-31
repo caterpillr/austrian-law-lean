@@ -43,7 +43,9 @@ Fassungen sind nicht geprüft: Das Modell antwortet nur für die heutige Fassung
 
 ## Rechtsprechung
 
-Abfrage steht aus: Die Gerichte und der VwGH sind für das NÖ Bienenzuchtgesetz noch nicht gefragt (RIS-Wunsch, Reader).
+Volltextsuche im RIS am 31. Dezember 2026 (LVwG, VwGH, VfGH, Justiz; Suchworte ‚Wanderbienenstand‘, ‚Bienenzuchtgesetz‘,
+‚Belegstelle UND Bienen‘): kein Treffer mit §§ 2 oder 7 des
+NÖ Gesetzes in den angezeigten Normen. Entscheidungstexte nicht vollständig gelesen.
 
 ## Befunde
 

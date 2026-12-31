@@ -40,7 +40,13 @@ Jahr 2000 `none`, weil die Tageszählung der Fristbausteine dort nicht gilt (`Gr
 
 ## Rechtsprechung
 
-Abfrage steht aus (RIS-Wunsch, Reader).
+* VwGH 17. Juni 2010, 2008/07/0140, ECLI:AT:VWGH:2010:2008070140.X00, zum Widerruf der Bewilligung einer Reinzuchtbelegstelle
+  (§ 9 Abs 2 in der Fassung LGBl. 6320-3): »Eine nachträglich geänderte fachliche Beurteilung des schon seit dem Zeitpunkt der Bewilligung unverändert gebliebenen Sachverhaltes vermag jedoch einen Widerruf nicht zu rechtfertigen.«
+  Der Widerruf ist hier nicht modelliert.
+
+Volltextsuche im RIS am 31. Dezember 2026 (LVwG, VwGH, VfGH, Justiz; Suchworte ‚Wanderbienenstand‘, ‚Bienenzuchtgesetz‘,
+‚Belegstelle UND Bienen‘): zu §§ 9 und 10 außerdem LVwG NÖ 4. April 2017, LVwG-AV-1117/001-2016 (Bewilligung einer Belegstelle für eine
+andere Bienenrasse; nur überflogen, nicht ausgewertet).
 
 ## Befunde
 

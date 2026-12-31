@@ -46,7 +46,9 @@ bzw. den 29. November 2000 (20000068). Ob das auch das Inkrafttreten ist, ist un
 
 ## Rechtsprechung
 
-Abfrage steht aus (RIS-Wunsch, Reader).
+Volltextsuche im RIS am 31. Dezember 2026 (LVwG, VwGH, VfGH, Justiz; Suchworte ‚Wanderbienenstand‘, ‚Bienenzuchtgesetz‘,
+‚Belegstelle UND Bienen‘): dazu ‚Belegstelle UND Burgenland‘
+beim LVwG. Unter den angezeigten Treffern keine Entscheidung zu den beiden Verordnungen.
 
 ## Befunde
 

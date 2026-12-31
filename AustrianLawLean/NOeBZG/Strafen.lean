@@ -39,7 +39,9 @@ der Fassung bis 2025 sind hier nicht gerechnet.
 
 ## Rechtsprechung
 
-Abfrage steht aus (RIS-Wunsch, Reader).
+Volltextsuche im RIS am 31. Dezember 2026 (LVwG, VwGH, VfGH, Justiz; Suchworte ‚Wanderbienenstand‘, ‚Bienenzuchtgesetz‘,
+‚Belegstelle UND Bienen‘): zu § 12 nur LVwG NÖ 11. November 2025,
+LVwG-S-235/001-2025 (§ 5 und § 12 Abs 1 Z 4; dieser Tatbestand ist nicht modelliert, die Entscheidung nicht gelesen).
 
 ## Befunde
 
@@ -51,7 +53,7 @@ Abfrage steht aus (RIS-Wunsch, Reader).
 * § 12 Abs 1 Z 1 bis 5 und 7 bis 17: die Tatbestände sind nur als Verweise geführt; ihre Voraussetzungen stehen in den Modulen
   `NOeBZG/Abstand`, `NOeBZG/Wanderung`, `NOeBZG/Schutzgebiet`.
 * § 12 Abs 4 (Verfall bei erschwerenden Umständen): Wertung.
-* § 12 Abs 1 Z 8 alt: die Alternative „ohne im Besitz einer Wanderkarte“ (Fassung bis 2025) ist nicht modelliert; die Fassung ab 2026 ist allein dargestellt.
+* § 12 Abs 1 Z 8 alt: die Alternative ‚ohne im Besitz einer Wanderkarte‘ (Fassung bis 2025) ist nicht modelliert; die Fassung ab 2026 ist allein dargestellt.
 
 Keine Rechtsauskunft. Siehe README.
 -/

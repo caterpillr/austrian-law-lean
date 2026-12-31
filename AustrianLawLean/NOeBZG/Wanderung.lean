@@ -37,7 +37,7 @@ hier nicht eingegeben wird. Die Meldefrist (Abs 1) und die Werktagsfrist (Abs 3)
 **Annahmen (Lesarten):**
 (1) Meldefrist (§ 8 Abs 1): `Grundlagen.Bienenfrist.vorlaufW 5`. Der letzte Tag, an dem gemeldet werden kann, ist der fünfte Tag
 vor der Zuwanderung; fällt er auf einen freien Tag, gilt die dortige Lesart (`offen`).
-(2) „Drei Werktage nach der Meldung“ (§ 8 Abs 3): Werktage sind alle Tage außer Samstag, Sonntag und gesetzlichen Feiertagen
+(2) ‚Drei Werktage nach der Meldung‘ (§ 8 Abs 3): Werktage sind alle Tage außer Samstag, Sonntag und gesetzlichen Feiertagen
 (einschließlich Karfreitag und 24. Dezember nach § 33 Abs 2 AVG; **Lesart**, der Landesgesetz-Text nennt den Begriff nicht).
 Die Frist beginnt mit dem Tag nach der Meldung; das Ende der dritten Werktag ist der letzte Tag der Untersagungsfrist.
 (3) Die Untersagung ist eine Tatsache der Eingabe (ausgesprochen oder nicht), keine Wertung.
@@ -52,7 +52,9 @@ Lesart: die Meldung an den Bürgermeister ist eine Frist vor einer Behörde).
 
 ## Rechtsprechung
 
-Abfrage steht aus (RIS-Wunsch, Reader).
+Volltextsuche im RIS am 31. Dezember 2026 (LVwG, VwGH, VfGH, Justiz; Suchworte ‚Wanderbienenstand‘, ‚Bienenzuchtgesetz‘,
+‚Belegstelle UND Bienen‘): kein Treffer mit §§ 6 oder 8 des
+NÖ Gesetzes in den angezeigten Normen. Entscheidungstexte nicht vollständig gelesen.
 
 ## Befunde
 
