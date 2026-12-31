@@ -198,8 +198,19 @@ def Klasse.automatisch : Klasse → Bool
   | .pellets _ | .holzAuto | .biogenAuto => true
   | _ => false
 
+/-- Passt die Spalte „unter/ab 50 kW“ zur Leistung `p` (Zehntel kW)? Für die übrigen Klassen immer. -/
+def Klasse.passtZurLeistung (k : Klasse) (p : Nat) : Bool :=
+  match k with
+  | .biogenHand ab50 | .fossilHand ab50 => ab50 == decide (500 ≤ p)
+  | _ => true
+
+/-- § 6 Abs 3 Z 3 nennt nur Zentralheizgeräte: die Pufferspeicherausnahme gilt nicht für Pellets-Raumheizgeräte. -/
+def Klasse.pufferAusnahmeMoeglich : Klasse → Bool
+  | .pellets .zentralheizgeraet | .holzAuto | .biogenAuto => true
+  | _ => false
+
 /-- § 6 Abs 2 und 3: Muss dieser Wert an diesem Betriebspunkt nachgewiesen werden? `p` = Nennwärmeleistung in Zehntel kW. Bei
-Nennlast immer; bei Teillast nie für Gas, bei handbeschickten Geräten unter 8 kW nie, sonst bei festen Brennstoffen nur CO und OGC
+Nennlast immer; bei Teillast nie für Gas (Lesart: § 6 beschreibt dafür keinen Nachweis; §§ 4 und 5 gelten trotzdem), bei handbeschickten Geräten unter 8 kW nie, sonst bei festen Brennstoffen nur CO und OGC
 (§ 6 Abs 3 Z 2 lit b und Z 3) und bei flüssigen alle Werte. Ein automatisch beschicktes Zentralheizgerät unter 10 kW in
 Kombination mit einem Pufferspeicher (`mitPuffer`) ist nur bei Nennlast nachzuweisen (§ 6 Abs 3 Z 3). -/
 def nachzuweisen (k : Klasse) (g : Parameter) (l : Last) (p : Nat) (mitPuffer : Bool) : Bool :=
@@ -209,7 +220,7 @@ def nachzuweisen (k : Klasse) (g : Parameter) (l : Last) (p : Nat) (mitPuffer : 
     match k with
     | .gas _ _ => false
     | .oelBiogen | .oelFossil => true
-    | _ => !(k.handbeschickt && p < 80) && !(k.automatisch && mitPuffer && decide (p < 100)) && (g == .co || g == .ogc)
+    | _ => !(k.handbeschickt && p < 80) && !(k.pufferAusnahmeMoeglich && mitPuffer && decide (p < 100)) && (g == .co || g == .ogc)
 
 /-- Die Zusätze zu einem Messwert: Gerät mit atmosphärischem Brenner, für das die Fußnote zu Z 4 gilt (Durchlauferhitzer,
 Vorratswasserheizer, Raumheizgerät), und der Stickstoffgehalt des Heizöls in mg/kg (§ 6 Abs 4). -/
@@ -269,6 +280,7 @@ am `stichtag`. `union` = eine Durchführungsmaßnahme nach § 11b erfasst das Ge
 def emission (stichtag : Datum) (union : Wertung) (k : Klasse) (g : Parameter) (l : Last) (p : Nat) (z : Zusatz)
     (messwert : Nat) : Urteil :=
   if 4000 < p then .keineKleinfeuerung
+  else if !k.passtZurLeistung p then .offen
   else if Datum.lt stichtag beginnAnforderungen then .offen
   else match union with
     | .ja => .unionsrecht
@@ -292,6 +304,14 @@ def musterTag : Datum := ⟨2026, 12, 29⟩
 theorem co_grenze_holz_raum :
     emission musterTag .nein (.holzHand .raumheizgeraet) .co .nenn 90 musterZusatz 11000 = .eingehalten ∧
     emission musterTag .nein (.holzHand .raumheizgeraet) .co .nenn 90 musterZusatz 11001 = .ueberschritten := by
+  decide
+
+/-- Widerspricht die Spalte der Leistung, bleibt es offen; 49,9 kW gehören zur Spalte unter 50 kW, 50 kW nicht. -/
+theorem spalte_50kw :
+    emission musterTag .nein (.fossilHand false) .co .nenn 499 musterZusatz 11000 = .eingehalten ∧
+    emission musterTag .nein (.fossilHand false) .co .nenn 500 musterZusatz 11000 = .offen ∧
+    emission musterTag .nein (.fossilHand true) .co .nenn 500 musterZusatz 5000 = .eingehalten ∧
+    emission musterTag .nein (.fossilHand true) .co .nenn 499 musterZusatz 5000 = .offen := by
   decide
 
 /-- Pellets-Zentralheizgerät: bei Teillast 375 statt 250 mg/MJ CO, Staub ist bei Teillast nicht nachzuweisen. -/
@@ -383,10 +403,10 @@ oder 30 % (automatisch) der Nennwärmeleistung, bei Holzpellets unter 8 kW bei 2
 @key 20000505/p6/abs3/z1
 @nicht-modelliert 20000505/p6/abs1: Prüfverfahren nach den Regeln der Technik
 @nicht-modelliert 20000505/p6/abs3/z2: Ablauf der Abbrandperioden und Messzeiten (nur der Teillastnachweis in `nachzuweisen`)
-@nicht-modelliert 20000505/p6/abs3/z3: Messzeiten und Staubmittel bei automatischer Beschickung; die Pufferspeicherausnahme und der Teillastnachweis stehen in `nachzuweisen`
+@nicht-modelliert 20000505/p6/abs3/z3: Messzeiten und Staubmittel bei automatischer Beschickung; die Pufferspeicherausnahme für die Emissionen und der Teillastnachweis stehen in `nachzuweisen`; die Ausnahme für die Wirkungsgrade und die Angabe auf Typenschild und Dokumentation (letzter Satz) fehlen
 @nicht-modelliert 20000505/p6/abs5: Prüfgase -/
 def teillastpunkt (k : Klasse) (p : Nat) (mitPuffer : Bool) : Teillastpunkt :=
-  if k.automatisch && mitPuffer && decide (p < 100) then .nichtNachzuweisen else
+  if k.pufferAusnahmeMoeglich && mitPuffer && decide (p < 100) then .nichtNachzuweisen else
   match k with
   | .gas _ _ => .nichtNachzuweisen
   | .oelBiogen | .oelFossil => .herstellerangabe
@@ -406,7 +426,7 @@ theorem teillastpunkt_pellets :
 theorem nachweis_und_punkt (p : Nat) :
     nachzuweisen (.holzHand .raumheizgeraet) .co .teil p false = true ↔
       teillastpunkt (.holzHand .raumheizgeraet) p false ≠ .nichtNachzuweisen := by
-  by_cases h : p < 80 <;> simp [nachzuweisen, teillastpunkt, Klasse.handbeschickt, Klasse.automatisch, h]
+  by_cases h : p < 80 <;> simp [nachzuweisen, teillastpunkt, Klasse.handbeschickt, Klasse.pufferAusnahmeMoeglich, h]
 
 example : nachzuweisen (.holzHand .raumheizgeraet) .co .teil 80 false = true := by decide
 
@@ -651,7 +671,7 @@ def hinweisPuffer (a : Puffer) (o : Ort) : Wertung :=
   match o with
   | .dokumentation => grund
   | .typenschild =>
-    if a.aufEtikett then .nein
+    if a.aufEtikett then (if a.teillastGescheitert && a.handbeschickt then .offen else .nein)
     else if a.ortsfesterOfen then
       (if a.teillastGescheitert && a.handbeschickt then .offen else .nein)
     else grund
@@ -666,7 +686,8 @@ theorem puffer_50kw :
     hinweisPuffer { musterPuffer with handbeschickt := false, automatisch := true, p := 500 } .typenschild = .nein ∧
     hinweisPuffer { musterPuffer with erforderlich := .offen } .dokumentation = .offen ∧
     hinweisPuffer { musterPuffer with aufEtikett := true } .typenschild = .nein ∧
-    hinweisPuffer { musterPuffer with aufEtikett := true } .dokumentation = .ja := by
+    hinweisPuffer { musterPuffer with aufEtikett := true } .dokumentation = .ja ∧
+    hinweisPuffer { musterPuffer with aufEtikett := true, teillastGescheitert := true } .typenschild = .offen := by
   decide
 
 /-- Ortsfest gesetzter Ofen: ohne gescheiterten Teillastnachweis kein Hinweis auf dem Typenschild, mit ihm offen. -/
@@ -686,6 +707,7 @@ inductive Haltepflicht where
   deriving DecidableEq, Repr
 
 /-- § 11d Abs 4 Satz 1: zehn Jahre nach Herstellung des letzten Exemplars zur Einsicht bereithalten. Am zehnten Jahrestag noch ja.
+Vorausgesetzt ist, dass für das Gerät eine Durchführungsmaßnahme gilt (§ 11d Abs 1).
 @key 20000505/p11d/abs4/satz1
 @nicht-modelliert 20000505/p11d/abs1: Pflicht zur Konformitätsbewertung nach Unionsrecht
 @nicht-modelliert 20000505/p11d/abs2: Veröffentlichung einer Bewertung durch die Behörde
@@ -725,7 +747,9 @@ theorem vorlage_fruehjahr_2020 :
 
 /-! ## Unterlagen zur Energiekennzeichnung (§ 11f Abs 2) -/
 
-/-- § 11f Abs 2 Satz 1: Lieferantinnen und Lieferanten halten die technische Dokumentation fünf Jahre nach der Herstellung der
+/-- Vorausgesetzt ist ein delegierter Rechtsakt für das Gerät (§ 11f Abs 1).
+
+§ 11f Abs 2 Satz 1: Lieferantinnen und Lieferanten halten die technische Dokumentation fünf Jahre nach der Herstellung der
 letzten Kleinfeuerung zur Einsicht bereit. Der Jahrestag zählt noch. Die Vorlagefrist des Satzes 2 (zehn Arbeitstage) ist nicht
 modelliert.
 @key 20000505/p11f/abs2/satz1

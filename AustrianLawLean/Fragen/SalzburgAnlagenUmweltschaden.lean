@@ -81,7 +81,7 @@ theorem frage_verkehrswert :
 
 /-- **Frage:** Sie haben in Salzburg trotz eines eingetretenen Umweltschadens die Behörde nicht informiert. Kann Sie dafür eine Strafe nach
 dem Umweltschutzgesetz treffen?
-    **Antwort:** Das ist offen. Die Strafbestimmung nennt dafür einen Absatz, der eine andere Pflicht regelt (§ 45 Abs 1 Z 1
+    **Antwort:** Das ist offen. Die Strafbestimmung nennt dafür eine Ziffer, die eine andere Pflicht regelt (§ 45 Abs 1 Z 1
 Salzburger UUIG). -/
 theorem frage_information : Strafen.strafe45 ⟨2026, 1, 1⟩ .informationSchaden .nein = .offen := by decide +kernel
 

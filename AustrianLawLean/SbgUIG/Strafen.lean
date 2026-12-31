@@ -8,7 +8,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Salzburg, Umweltschutz- und Umweltinformationsgesetz (Gesetzesnummer 20000403), geltende Fassung am
 31. Dezember 2026. § 15 (`LSB40024894`) gilt in der Fassung LGBl. Nr. 33/2021; die Fassung seit 1. Juni 2014 (`LSB40016181`) hat dieselben
-Strafrahmen und Tatbestände (in Z 7 fehlt nur der Verweis „gemäß § 12 Abs 9“). § 45: `LSB40011640`, seit 1. Juli 2010.
+Strafrahmen und Tatbestände (in Z 7 fehlt der Verweis ‚gemäß § 12 Abs 9‘, und es heißt ‚Störfälle‘ statt ‚Vorfälle‘). § 45: `LSB40011640`, seit 1. Juli 2010.
 
 ## Zitate (wörtlich, RIS)
 
@@ -174,7 +174,7 @@ def verweisfehler : Tat45 → Bool
 /-- § 45: Strafrahmen am Tattag, bei den zwei Verweisfehlern `offen`.
     @key 20000403/p45/abs1
     @key 20000403/p45/abs2
-    @key 20000403/p45/abs4 -/
+    @key 20000403/p45/abs4  Vorausgesetzt ist, dass der Abschnitt auf den Schaden anzuwenden ist (§ 52 Abs 4: Altschäden fallen nicht darunter; `abschnitt4`). -/
 def strafe45 (tattag : Datum) (t : Tat45) (gerichtlich : Wertung) : Strafe :=
   if Datum.lt tattag inkrafttreten45 then .vorFassung
   else match gerichtlich with

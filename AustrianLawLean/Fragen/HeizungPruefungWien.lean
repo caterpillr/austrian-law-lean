@@ -20,7 +20,7 @@ theorem frage_holzofen_co :
     emission musterTag .nein (.holzHand .raumheizgeraet) .co .nenn 90 musterZusatz 12000 = .ueberschritten := by
   decide
 
-/-- **Frage:** Darf ein Pelletskessel zur Zentralheizung in Wien bei Teillast mehr Kohlenmonoxid ausstoßen als bei voller
+/-- **Frage:** Darf ein Pelletskessel mit 15 kW zur Zentralheizung in Wien ohne Pufferspeicher bei Teillast mehr Kohlenmonoxid ausstoßen als bei voller
 Leistung, wenn keine unionsrechtliche Durchführungsmaßnahme für ihn gilt?
 **Antwort:** Ja. Bei Teillast mit 30 Prozent der Leistung darf der Wert um die Hälfte höher sein, also 375 statt 250 mg/MJ
 (§ 4 Z 2 WHLKG). -/
@@ -45,7 +45,7 @@ theorem frage_pellets_klein :
   decide
 
 /-- **Frage:** Ein Hersteller hat in Wien das letzte Exemplar eines Heizgeräts am 10. Mai 2020 gebaut. Muss er die
-Konformitätsunterlagen am 11. Mai 2030 noch bereithalten?
+Konformitätsunterlagen, die eine unionsrechtliche Durchführungsmaßnahme verlangt, am 11. Mai 2030 noch bereithalten?
 **Antwort:** Nein. Die zehn Jahre enden mit dem 10. Mai 2030 (§ 11d Abs 4 WHLKG). -/
 theorem frage_unterlagen : bereithalten ⟨2020, 5, 10⟩ ⟨2030, 5, 11⟩ = .endetNachDiesemAbsatz := by decide
 

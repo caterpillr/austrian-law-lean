@@ -100,8 +100,8 @@ structure Taetigkeit where
     @key 20000403/p35/abs1 -/
 def tatbestand35 (s : Schutzgut) (t : Taetigkeit) : Wertung :=
   match s with
-  | .natur => Wertung.oder t.anhang2 (Wertung.und t.beruflich t.verschulden)
-  | .boden => t.anhang2Z11bis13
+  | .natur => Wertung.und t.beruflich (Wertung.oder t.anhang2 t.verschulden)
+  | .boden => Wertung.und t.anhang2Z11bis13 t.beruflich
 
 /-- Gegenlesart: Gilt § 36 Z 2 wörtlich, ist nur eine Tätigkeit des Anhangs 2 „beruflich“, und lit b läuft leer. -/
 def tatbestand35Woertlich (s : Schutzgut) (t : Taetigkeit) : Wertung :=
@@ -244,7 +244,7 @@ def eigentuemerHaftet (uneinbringlich zugestimmt geduldet unterlassen : Wertung)
   let b := eigentuemerLesartB zugestimmt geduldet unterlassen
   Wertung.und uneinbringlich (if a = b then a else .offen)
 
-/-- § 41 Abs 5 Z 2: Haftet der Rechtsnachfolger des Eigentümers? Kenntnis oder Kennenmüssen. -/
+/-- § 41 Abs 5 Z 2: Haftet der Rechtsnachfolger des Eigentümers? Kenntnis oder Kennenmüssen.  Lesart: ‚deren Rechtsnachfolger‘ verlangt nicht, dass der Vorgänger selbst nach Z 1 haftet. -/
 def nachfolgerHaftet (uneinbringlich kannte mussteKennen : Wertung) : Wertung :=
   Wertung.und uneinbringlich (Wertung.oder kannte mussteKennen)
 
@@ -295,6 +295,7 @@ def umweltbeschwerde (stichtag : Datum) (schaden : Wertung) (b : Beschwerdefuehr
 
 /-- Zwei Wochen ab einem Auslöser (§ 43 Abs 4 Z 2), Ende an freien Tagen nach § 33 Abs 2 AVG, Frühjahr 2020 als `offen`. -/
 def zweiWochen (ausloeser erklaerung : Datum) : Wertung :=
+  if Datum.lt erklaerung ausloeser then .offen else
   let ende := Datum.plusTage ausloeser 14
   AustrianLawLean.Grundlagen.GrundverkehrFrist.offenBis
     (Wertung.ofBool (Datum.le erklaerung (AustrianLawLean.Grundlagen.Fristende.fristendeAvg33 ende)))
@@ -343,7 +344,7 @@ theorem eigene_verursachung_sperrt (b v : Wertung) :
     kostenfrei ⟨v, .nein, .nein, b, .ja⟩ = .nein := by
   cases b <;> cases v <;> rfl
 
-/-- Die zwei Lesarten zum Eigentümer gehen nur auseinander, wenn er zugestimmt hat. -/
+/-- Steht fest, dass der Eigentümer nicht zugestimmt hat, sind die zwei Lesarten gleich. -/
 theorem lesarten_ohne_zustimmung (g u : Wertung) :
     eigentuemerLesartA .nein g u = eigentuemerLesartB .nein g u := by
   cases g <;> cases u <;> rfl

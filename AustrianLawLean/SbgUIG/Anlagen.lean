@@ -124,7 +124,7 @@ def anwendbar (a : Anlage) (bundessache : Wertung) : Wertung :=
   Wertung.und (erfasstNachAbs1 a) (Wertung.nicht bundessache)
 
 /-- § 2 Z 2 Satz 3: Erreicht die Änderung für sich genommen den Schwellenwert? Genau am Wert einer ‚mehr als‘-Schwelle ist das wie bei
-    § 1 Abs 1 `offen`. -/
+    § 1 Abs 1 `offen`.  Nur die wesentliche Änderung: Errichtung, Betrieb und das Sanierungskonzept nach § 10 Abs 4 sind nicht abgebildet. -/
 def aenderungErreicht (a : Anlage) : Wertung := erfasstNachAbs1 a
 
 /-- Welches Verfahren eine Änderung braucht. -/
@@ -168,7 +168,7 @@ def anzeigeRechtzeitig (ausfuehrung eingang : Datum) : Wertung :=
 /-- Frist einer Person im Verfahren, mit § 33 Abs 2 AVG und dem Frühjahr 2020. -/
 def verfahrensfrist (beginn ende eingang : Datum) : Wertung :=
   offenBis (Wertung.ofBool (Datum.le eingang (fristendeAvg33 ende))) (beruehrt2020 beginn ende)
-    (endeAvgOderArt5 (spaeter (verlaengertAntrag beginn ende) ⟨2020, 5, 1⟩)) eingang
+    (endeAvgOderArt5 (spaeter (verlaengertAntrag beginn ende) (Datum.plusTage ⟨2020, 5, 1⟩ (ende.toTag - beginn.toTag)))) eingang
 
 /-- § 4 Abs 4 und 7: Ist die Stellungnahme innerhalb der sechswöchigen Auflagefrist eingelangt? Auflage vor dem 1. Juni 2014 oder Eingang vor Beginn der Auflage: `offen`.
     Eingang ist der Tag, an dem die Stellungnahme bei der Behörde einlangt; die Postlaufzeit (§ 33 Abs 3 AVG) ist nicht gerechnet.
@@ -218,7 +218,7 @@ def zukunftstechnikDauerZulaessig (beginn ende : Datum) : Wertung :=
     @key 20000403/p10/abs1 -/
 def mitteilungRechtzeitig (veroeffentlichung eingang : Datum) : Wertung :=
   let ende := Datum.plusJahre veroeffentlichung 1
-  if Datum.lt veroeffentlichung inkrafttreten then .offen
+  if Datum.lt veroeffentlichung inkrafttreten || Datum.lt eingang veroeffentlichung then .offen
   else offenBis (rechtzeitigAvgOderArt5 ende eingang) (beruehrt2020 veroeffentlichung ende)
     (endeAvgOderArt5 (verlaengertAntrag veroeffentlichung ende)) eingang
 
@@ -335,6 +335,9 @@ example : anzeigeRechtzeitig ⟨2026, 7, 12⟩ ⟨2026, 6, 12⟩ = .ja ∧ anzei
 example : anzeigeRechtzeitig ⟨2020, 5, 4⟩ ⟨2020, 4, 8⟩ = .offen ∧ anzeigeRechtzeitig ⟨2020, 5, 4⟩ ⟨2025, 1, 1⟩ = .nein ∧ anzeigeRechtzeitig ⟨2014, 5, 31⟩ ⟨2014, 4, 1⟩ = .offen := by
   decide +kernel
 /- Veröffentlichung am 29. Februar 2024: ein Jahr endet am 28. Februar 2025. -/
+/- Frühjahr 2020: Die sechs Wochen ab 2. März laufen ab 1. Mai neu (bis 12. Juni). -/
+example : stellungnahmeRechtzeitig ⟨2020, 3, 2⟩ ⟨2020, 6, 1⟩ = .offen := by decide +kernel
+example : mitteilungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = .offen := by decide +kernel
 example : mitteilungRechtzeitig ⟨2024, 2, 29⟩ ⟨2025, 2, 28⟩ = .ja ∧ mitteilungRechtzeitig ⟨2024, 2, 29⟩ ⟨2025, 3, 1⟩ = .nein := by
   decide +kernel
 

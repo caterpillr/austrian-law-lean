@@ -131,7 +131,8 @@ example : 22 ≤ 22 ∧ 11 ≤ 11 := mindestens_elf_frauen_tir ⟨2027, 7, 1⟩ 
 /-- Ist am Tag `heute` die Bestellung ohne Vorschlag eröffnet (Land: „kann“; Gemeinde, § 56 lit q: „ist … zu bestellen“), weil das Vorschlagsrecht nicht binnen vier Wochen nach der Aufforderung
 ausgeübt wurde? Im Landesdienst hat die Beauftragte für die Allgemeine Verwaltung das Vorschlagsrecht, in der Gemeinde die
 Dienstnehmervertretung. `vorschlagAm`: `none`, solange keiner erstattet ist; ein Vorschlag nach `heute` zählt am `heute` noch nicht.
-Für Nachbestellungen gilt das nicht (§ 54 Abs 3 Satz 2: unverzüglich). `none` als Ergebnis: Aufforderung vor dem
+Gedacht für die Bestellung; bei Nachbestellungen sind die Vorschläge „unverzüglich“ zu erstatten (§ 54 Abs 3 Satz 2),
+was diese Funktion nicht prüft. `none` als Ergebnis: Aufforderung vor dem
 12. 11. 2026.
 @key 20001057/p47@LTI40056142/abs1/satz3 -/
 def ohneVorschlagTir (aufforderung heute : Datum) (vorschlagAm : Option Datum) : Option Wertung :=
@@ -163,14 +164,19 @@ example : vertrauenspersonGemeindeTir true = some 1 ∧ vertrauenspersonGemeinde
 def funktionsablaufTir (bestellt : Datum) : Datum := Datum.plusJahre bestellt 5
 
 /-- § 53 Abs 2: Bleibt die Person nach Ablauf der fünf Jahre im Amt? `none`: die fünf Jahre sind am `tag` noch nicht vorbei
-(diese Regel greift nicht).
+(diese Regel greift nicht). `uebergangsVertrauensperson`: Vertrauensperson nach § 47 Abs 1, die am 12. 11. 2026 im Amt war;
+sie bleibt nur bis zum Ablauf des 30. 6. 2027 (§ 88 Abs 6, Lesart: geht § 53 Abs 2 vor).
 @key 20001057/p53@LTI40054503 -/
-def nachAblaufImAmtTir (bestellt tag : Datum) (neueBestellt : Bool) : Option Bool :=
-  if !Datum.lt (funktionsablaufTir bestellt) tag then none else some (!neueBestellt)
+def nachAblaufImAmtTir (uebergangsVertrauensperson : Bool) (bestellt tag : Datum) (neueBestellt : Bool) : Option Bool :=
+  if uebergangsVertrauensperson && Datum.lt ⟨2027, 6, 30⟩ tag then some false
+  else if !Datum.lt (funktionsablaufTir bestellt) tag then none else some (!neueBestellt)
 
-example : nachAblaufImAmtTir ⟨2027, 7, 1⟩ ⟨2032, 9, 1⟩ false = some true := by decide
-example : nachAblaufImAmtTir ⟨2027, 7, 1⟩ ⟨2032, 9, 1⟩ true = some false := by decide
-example : nachAblaufImAmtTir ⟨2027, 7, 1⟩ ⟨2032, 7, 1⟩ false = none := by decide
+example : nachAblaufImAmtTir false ⟨2027, 7, 1⟩ ⟨2032, 9, 1⟩ false = some true := by decide
+example : nachAblaufImAmtTir false ⟨2027, 7, 1⟩ ⟨2032, 9, 1⟩ true = some false := by decide
+example : nachAblaufImAmtTir false ⟨2027, 7, 1⟩ ⟨2032, 7, 1⟩ false = none := by decide
+
+example : nachAblaufImAmtTir true ⟨2021, 6, 1⟩ ⟨2027, 6, 30⟩ false = some true ∧
+    nachAblaufImAmtTir true ⟨2021, 6, 1⟩ ⟨2027, 7, 1⟩ false = some false := by decide
 
 /-- Warum eine Funktion ruhen kann (§ 54 Abs 1). -/
 inductive Ruhensgrund where
@@ -258,7 +264,8 @@ example : nachbestellungTir false .ja = none ∧ nachbestellungTir true .ja = so
 /-! ## Frauenförderungsprogramm (§ 28 Abs 1, § 56 lit e) -/
 
 /-- Muss ein Frauenförderungsprogramm erlassen werden? `bediensteteGanzjaehrig` zählt nur für Gemeinden. Im Landesdienst
-verlangt § 28 Abs 1 das Programm ohne weitere Voraussetzung.
+verlangt § 28 Abs 1 das Programm ohne weitere Voraussetzung. Nur das Ob: der Zeitraum von sechs Jahren, die
+zweijährige Ermittlung der Frauenanteile und die Anhörung sind hier nicht abgebildet.
 @key 20001057/p28@LTI40056130/abs1/satz1
 @key 20001057/p56@LTI40056147/lite -/
 def programmPflichtTir (t : Traeger) (unterrepraesentiert : Wertung) : Wertung :=

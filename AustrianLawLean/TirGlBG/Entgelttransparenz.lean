@@ -281,7 +281,7 @@ example : fehltInAusschreibungTir ⟨2027, 1, 4⟩ ⟨true, false, true, false�
   decide
 example : fehltInAusschreibungTir ⟨2026, 11, 11⟩ ⟨false, false, false, false⟩ = none := by decide
 
-/-- **Satz (Ausschreibung):** Ab dem 12. 11. 2026 fehlt genau dann nichts, wenn alle vier Angaben vorliegen. -/
+/-- **Satz (Ausschreibung, ausgewiesen: entfaltet die Definition):** Ab dem 12. 11. 2026 fehlt genau dann nichts, wenn alle vier Angaben vorliegen. -/
 theorem ausschreibung_vollstaendig_gdw_tir (tag : Datum) (a : Ausschreibung) (h : Datum.le pflichtverletzungBeginn tag = true) :
     fehltInAusschreibungTir tag a = some [] ↔ a = musterAusschreibungTir := by
   unfold fehltInAusschreibungTir musterAusschreibungTir
@@ -304,7 +304,8 @@ inductive Entgeltkriterien where
   | entwicklung
   deriving DecidableEq, Repr
 
-/-- Muss der Dienstgeber am Tag `tag` über diese Kriterien informieren? `none`: vor dem 12. 11. 2026.
+/-- Muss der Dienstgeber am Tag `tag` über diese Kriterien informieren? `none`: vor dem 12. 11. 2026. Die Form der
+Information (Zugänglichkeit) ist nicht abgebildet.
 @key 20001057/p11a@LTI40056158/t1/satz1
 @key 20001057/p56@LTI40056147/litb -/
 def informationspflichtTir (tag : Datum) (t : Traeger) (k : Entgeltkriterien) : Option Bool :=

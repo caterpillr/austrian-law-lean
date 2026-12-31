@@ -22,8 +22,8 @@ theorem frage_tirol_gehaltsfrage :
 /-- **Frage:** Eine Tiroler Gemeinde schreibt 2027 eine Planstelle aus und nennt kein Mindestgehalt. Fehlt da etwas?
     **Antwort:** Ja, die Ausschreibung muss das monatliche Mindestgehalt und die zugrunde liegenden Rechtsvorschriften nennen. Sie muss auch darauf hinweisen, dass sich der Betrag durch Vordienstzeiten und weitere Bestandteile erhöhen kann (§ 7 Abs 2 und § 56 Tir. GlBG). -/
 theorem frage_tirol_ausschreibung :
-    fehltInAusschreibungTir ⟨2027, 3, 1⟩ ⟨false, false, false, true⟩ =
-      some [.mindestgehalt, .rechtsvorschriften, .hinweisErhoehung] := by
+    fehltInAusschreibungTir ⟨2027, 3, 1⟩ ⟨false, true, true, true⟩ =
+      some [.mindestgehalt] := by
   decide
 
 /-- **Frage:** Sie arbeiten in einer Tiroler Gemeinde mit 40 Bediensteten. Muss die Gemeinde Ihnen erklären, nach welchen Kriterien sich Ihr Entgelt weiterentwickelt?
@@ -46,7 +46,7 @@ theorem frage_tirol_entgeltbewertung :
     abhilfeAusBerichtTir .land 2026 2 .nein = .ja := by
   decide +kernel
 
-/-- **Frage:** Sie sind seit 2026 Vertrauensperson für Gleichbehandlung im Tiroler Landesdienst. Bleiben Sie im Frühjahr 2027 im Amt, obwohl das Gesetz die Bestellung geändert hat?
+/-- **Frage:** Sie sind seit 2026 Vertrauensperson für Gleichbehandlung im Tiroler Landesdienst außerhalb der Tirol Kliniken. Bleiben Sie im Frühjahr 2027 im Amt, obwohl das Gesetz die Bestellung geändert hat?
     **Antwort:** Ja, wer am 12. November 2026 im Amt war, bleibt bis zum Ablauf des 30. Juni 2027, außer die Funktion endet vorher, etwa durch Verzicht. Die neuen Vertrauenspersonen werden mit Wirksamkeit ab 1. Juli 2027 bestellt (§ 54 Abs 2 und § 88 Abs 6 Tir. GlBG). -/
 theorem frage_tirol_vertrauensperson_uebergang :
     uebergangImAmtTir true none ⟨2027, 4, 1⟩ = some .ja ∧

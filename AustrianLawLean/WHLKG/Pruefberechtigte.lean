@@ -61,7 +61,7 @@ Modul trifft keine Rechtsprechungsaussage.
 
 * **Ziviltechnikerinnen und Ziviltechniker dürfen Klimaanlagen prüfen, aber nicht inspizieren.** Sie sind fachkundig nach § 31
   Abs 1 Z 3, die Inspektion nach § 23a steht aber nur Z 1, 2 und 5 offen (`ziviltechnik_keine_inspektion`).
-* **Nach Ablauf der Übergangsfrist genügt die alte Bestellung nicht mehr** (`uebergang_ende`).
+* **Nach Ablauf der Übergangsfrist genügt die alte Bestellung nicht mehr** (Beispiele unter `uebergang_ende`).
 
 ## Nicht modelliert
 
@@ -72,7 +72,7 @@ Modul trifft keine Rechtsprechungsaussage.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 27, 28 und 31 WHLKG 2015 | `ziviltechnik_keine_inspektion`, `entzug_pflicht`, `uebergang_ende`
+-- Modultabelle: §§ 27, 28 und 31 WHLKG 2015 | `ziviltechnik_keine_inspektion`
 
 namespace AustrianLawLean.WHLKG.Pruefberechtigte
 
@@ -166,6 +166,8 @@ def inspektion (stichtag : Datum) (b : Befaehigung) (kenntnisseAbs2 : Wertung) :
   if Datum.lt stichtag beginnFassung2026 then .offen
   else match b with
     | .heizungLueftungstechnik | .kaelteKlimatechnik | .ingenieurbuero => fachkundig stichtag b kenntnisseAbs2
+    -- § 31 Abs 3 Satz 2 stellt Nachweise gleich; welcher Ziffer das gleichwertige Zeugnis entspricht, sagt der Text nicht.
+    | .gleichwertigesZeugnis => .offen
     | _ => .nein
 
 /-- § 28 Abs 3: Die Überprüfung (seit 15. Juli 2026 auch die Inspektion) darf nur unabhängig erfolgen: kein Abhängigkeitsverhältnis
@@ -235,7 +237,7 @@ def herstellerSchulungSteht (nurHerstellerSchulung ausProduktbereich : Bool) : B
   !nurHerstellerSchulung || ausProduktbereich
 
 /-- § 28 Abs 7: Ein Messgerät darf am `tag` eingesetzt werden, wenn es vor dem ersten Einsatz geprüft wurde und die letzte Prüfung
-höchstens zwölf Monate zurückliegt. `pruefungen` = Tag der letzten Prüfung, `none` = noch nie geprüft.
+höchstens zwölf Monate zurückliegt. `letztePruefung` = Tag der letzten Prüfung, `none` = noch nie geprüft.
 @key 20000505/p28/abs7/satz1 -/
 def messgeraetPruefstand (letztePruefung : Option Datum) (tag : Datum) : Bool :=
   match letztePruefung with
@@ -280,7 +282,7 @@ structure Entzugslage where
   verhaeltnismaessig : Wertung
   deriving DecidableEq, Repr
 
-/-- § 28 Abs 10: Muss die Behörde die Prüfnummer auf Dauer entziehen? Z 3 nur, wenn der Entzug nicht unverhältnismäßig ist, Z 4
+/-- § 28 Abs 10 (ausgewiesen: die Sätze darunter werten die Definition an Beispielen aus): Muss die Behörde die Prüfnummer auf Dauer entziehen? Z 3 nur, wenn der Entzug nicht unverhältnismäßig ist, Z 4
 außerdem erst nach der Frist.
 @key 20000505/p28/abs10/z1
 @key 20000505/p28/abs10/z2
@@ -311,11 +313,12 @@ unverhältnismäßig ist: Voraussetzungen der Befugnis, keine Pflicht.
 @nicht-modelliert 20000505/p28/abs2: Anerkennung der Prüfberechtigungen anderer Bundesländer
 @nicht-modelliert 20000505/p28/abs8: Vorlage von Unterlagen auf Verlangen
 @nicht-modelliert 20000505/p28/abs11: Eintragung und Streichung im Verzeichnis -/
-def entzugAufZeitZulaessig (verstoss : Wertung) (fristEingeraeumt : Bool) (verhaeltnismaessig : Wertung) : Wertung :=
-  Wertung.und (.ofBool fristEingeraeumt) (Wertung.und verstoss verhaeltnismaessig)
+def entzugAufZeitZulaessig (verstoss : Wertung) (fristEingeraeumt maengelBehoben : Bool) (verhaeltnismaessig : Wertung) : Wertung :=
+  if maengelBehoben then .nein
+  else Wertung.und (.ofBool fristEingeraeumt) (Wertung.und verstoss verhaeltnismaessig)
 
-example : entzugAufZeitZulaessig .ja true .ja = .ja ∧ entzugAufZeitZulaessig .ja false .ja = .nein ∧
-    entzugAufZeitZulaessig .offen true .ja = .offen := by decide
+example : entzugAufZeitZulaessig .ja true false .ja = .ja ∧ entzugAufZeitZulaessig .ja false false .ja = .nein ∧
+    entzugAufZeitZulaessig .offen true false .ja = .offen ∧ entzugAufZeitZulaessig .ja true true .ja = .nein := by decide
 
 /-! ## Übergang (§ 27 Abs 5 und 6) -/
 
