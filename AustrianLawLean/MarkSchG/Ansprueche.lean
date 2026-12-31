@@ -38,7 +38,8 @@ Abfrage `ris.py judikatur "MSchG §N" --gericht Justiz` für §§ 52 bis 55a (er
 * **RS0120905 (OGH):** »Inhaber des Unternehmens ist die natürliche oder juristische Person, die das Unternehmen kraft eigenen Rechts und im eigenen Namen betreibt.«
 * **RS0130521 (OGH 4Ob170/15a):** »Ist keine Erschöpfung des Markenrechts eingetreten, besteht der Auskunftsanspruch nach § 55a MSchG grundsätzlich auch beim Vertrieb von Originalware.« Der Anspruch kann bei einmaligem Verstoß ohne schwere wirtschaftliche Folgen und Gefahr der Marktabschottung unverhältnismäßig sein; das ist die Eingabe `unverhaeltnismaessig`.
 * **RS0067054 (OGH):** »Der Rechnungslegungsanspruch besteht grundsätzlich unabhängig von einem Verschulden des Verletzers.«
-* **RS0124707 (OGH 17Ob40/08v):** Ein Mitarbeiter, der nach § 53 Abs 2 in Anspruch genommen wird, schuldet Rechnungslegung nur bei Verschulden und schlüssiger Behauptung eines Gewinns oder Schadens. Nicht gerechnet: `pflichtenNach54` sagt für den Mitarbeiter außerhalb des Ausschlusses nichts.
+* **RS0124707 (OGH 17Ob40/08v, als Rechtssatz):** »Wird eine Markenrechtsverletzung im Betrieb eines Unternehmens begangen, so ist ein Mitarbeiter oder Beauftragter dieses Unternehmens, der nach § 53 Abs 2 MSchG in Anspruch genommen wird, nur dann zur Rechnungslegung nach § 55 MSchG iVm § 151 PatentG verpflichtet, wenn ihn ein Verschulden an der Markenrechtsverletzung trifft und der Verletzte schlüssig behauptet, dass ein Schadenersatzanspruch von einer Rechnungslegung abhängt und/oder dass der Beklagte selbst einen Gewinn aus der Markenrechtsverletzung gezogen hat.« Gerechnet in `rechnungslegung`; im zweiten Fall beschränkt auf den eigenen Gewinn (nicht gerechnet).
+* Auskunft des Mitarbeiters: § 54 Abs 2 geht § 55a Abs 1 vor (`auskunft`, Eingabe `nach54`). Trifft die Pflicht den Inhaber nicht (weder Wissen noch Vorteil), bleibt der Mitarbeiter als Verletzer verpflichtet.
 
 ## Spannungen
 
@@ -48,19 +49,20 @@ Abfrage `ris.py judikatur "MSchG §N" --gericht Justiz` für §§ 52 bis 55a (er
 **Rechtsprechung:** RS0118283 verlangt zusätzlich, dass die andere Maßnahme dem Markeninhaber zumutbar ist.
 **Modell:** `vernichtung` folgt der Rechtsprechung; `vernichtung_wortlaut_und_rechtsprechung` zeigt den Unterschied.
 
-**Annahmen:** Ob ein Mittel milder und zumutbar ist, ob Umstände eine Entschädigung begründen, ob die Auskunft unverhältnismäßig wäre und ob ein berechtigtes Interesse an der Veröffentlichung besteht, sind Wertungen. `privatgeschaeft` heißt Privatgeschäft ohne Vorteil und Billigung des Inhabers.
+**Annahmen:** Ob ein Mittel milder und zumutbar ist, ob Nachteile ohne Vermögensschaden eingetreten sind und Umstände eine Entschädigung begründen, ob die Auskunft unverhältnismäßig wäre und ob ein berechtigtes Interesse an der Veröffentlichung besteht, sind Wertungen. `privatgeschaeft` heißt Privatgeschäft ohne Vorteil und Billigung des Inhabers.
 
 ## Nicht modelliert
 
-* Zollbeschlagnahme (Verordnung (EU) Nr. 608/2013, Produktpirateriegesetz 2020): Waren im Verdacht einer Verletzung können nach Art 23 der Verordnung ohne Urteil vernichtet werden, wenn der Rechteinhaber bestätigt und zustimmt und der Besitzer zustimmt oder fristgerecht weder zustimmt noch widerspricht. Die Ansprüche dieses Moduls sind damit nicht abschließend.
+* Zollbeschlagnahme (Verordnung (EU) Nr. 608/2013, Art 23 und 26 gelesen): Waren im Verdacht einer Verletzung können ohne Urteil vernichtet werden; Schweigen gegenüber den Zollbehörden kann als Zustimmung gelten (§ 3 Produktpirateriegesetz 2020, `ProdPiratG2020.Kosten.vernichtungFiktion`; Fristen nach `ProdPiratG2020.Kosten.widerspruchsfristArbeitstage`). Antrag, Rechteinhaber-Erklärung und Klage nach Art 23 sind hier nicht gerechnet. Die Ansprüche dieses Moduls sind damit nicht abschließend.
 * Abmahnkosten: im MSchG nicht geregelt.
 * @nicht-modelliert 10002180/p52/abs1: Grundsatz; die Maßnahmen rechnen `vernichtung` und `markeEntfernenGenuegt`
-* @nicht-modelliert 10002180/p55/t1: Verweisung; § 149 und § 151 PatG rechnen `urteilsveroeffentlichung` und `pruefkostenTraegtVerletzer`, § 154 `MarkSchG.Durchsetzung`, § 119 Abs 2 `oeffentlichkeitAusschluss`
+* Rechnungslegung im Fall des Gewinns eines Mitarbeiters: Sie ist dann auf den eigenen Gewinn beschränkt (RS0124707); die Art und der Umfang der Rechnungslegung.
+* @nicht-modelliert 10002180/p55/t1: Verweisung; § 149 und § 151 PatG rechnen `urteilsveroeffentlichung`, `rechnungslegung` und `pruefkostenTraegtVerletzer`, § 154 `MarkSchG.Durchsetzung`, § 119 Abs 2 `oeffentlichkeitAusschluss`
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 51, 52, 53, 54, 55, 55a MSchG 1970, OGH RS0118283, RS0125255 | `marke_vernichtung_beispiele`, `vernichtung_wortlaut_und_rechtsprechung`, `marke_unternehmerhaftung_beispiele`, `marke_auskunft_beispiele`
+-- Modultabelle: §§ 51, 52, 53, 54, 55, 55a MSchG 1970, § 151 PatG, OGH RS0118283, RS0125255, RS0124707 | `marke_vernichtung_beispiele`, `vernichtung_wortlaut_und_rechtsprechung`, `marke_unternehmerhaftung_beispiele`, `marke_auskunft_beispiele`
 
 namespace AustrianLawLean.MarkSchG.Ansprueche
 
@@ -114,7 +116,9 @@ def Gegenstand.erfasst : Gegenstand → Wertung
   | .eingriffsgegenstand => .ja
   | .eingriffsmittel d => d
 
-/-- § 52 Abs 2 und 5 Satz 1: Kann der Verletzte Vernichtung (Gegenstände) oder Unbrauchbarmachung (Mittel) verlangen? `dritteBetroffen`:
+/-- § 52 Abs 2 und 5 Satz 1: Kann der Verletzte Vernichtung (Gegenstände) oder Unbrauchbarmachung (Mittel) verlangen? Das Ergebnis gilt nur
+    „soweit“: `dritteBetroffen` und das mildere Mittel beurteilt man je Sache oder Teil. `eingriffsgegenstand` meint markenverletzende
+    Ware oder Vorräte. `dritteBetroffen`:
     Die Maßnahme griffe in dingliche Rechte Dritter ein. `milderesMittel`: Der Zustand lässt sich schonender beseitigen; `zumutbar`:
     diese andere Maßnahme ist dem Markeninhaber zumutbar (RS0118283).
     @key 10002180/p52/abs2
@@ -131,9 +135,14 @@ def vernichtung (g : Gegenstand) (dritteBetroffen milderesMittel zumutbar : Wert
 def markeEntfernenGenuegt (andereWaereUnverhaeltnismaessigeHaerte : Wertung) : Wertung :=
   und andereWaereUnverhaeltnismaessigeHaerte .offen
 
-/-- § 52 Abs 3: Sind Teile, deren Bestand und Benutzung die Marke nicht verletzen, von der Vernichtung auszunehmen? Ja, soweit möglich
-    und wenn der Verpflichtete die Kosten im Voraus zahlt; das Gericht muss die Teile im Urteil bezeichnen (Satz 1).
-    @key 10002180/p52/abs3/satz1
+/-- § 52 Abs 3 Satz 1: Muss das Gericht die nicht verletzenden Teile im Urteil bezeichnen? Ja, wenn die Sache solche Teile enthält und das
+    Urteil die Vernichtung oder Unbrauchbarmachung ausspricht; unabhängig von den Kosten.
+    @key 10002180/p52/abs3/satz1 -/
+def teileImUrteilBezeichnen (teileUnverletzend : Wertung) (urteilVernichtungOderUnbrauchbarmachung : Bool) : Anspruchsfolge :=
+  folgtWenn (und teileUnverletzend (ofBool urteilVernichtungOderUnbrauchbarmachung))
+
+/-- § 52 Abs 3 Satz 2: Sind diese Teile bei der Vollstreckung auszunehmen? Ja, soweit möglich und wenn der Verpflichtete die Kosten im Voraus
+    zahlt.
     @key 10002180/p52/abs3/satz2 -/
 def teileAusnehmen (teileUnverletzend trennungMoeglich : Wertung) (kostenImVorausBezahlt : Bool) : Anspruchsfolge :=
   folgtWenn (und teileUnverletzend (und trennungMoeglich (ofBool kostenImVorausBezahlt)))
@@ -144,19 +153,28 @@ def teileAusnehmen (teileUnverletzend trennungMoeglich : Wertung) (kostenImVorau
 def vernichtungStattUnbrauchbarmachung (unbrauchbarTeurer : Wertung) (kostenImVorausBezahlt : Bool) : Anspruchsfolge :=
   folgtWenn (und unbrauchbarTeurer (ofBool (!kostenImVorausBezahlt)))
 
-/-- § 52 Abs 6: Entschädigung bei Überlassung statt Vernichtung: angemessen und nicht über den Herstellungskosten (in Cent). Die
-    Überlassung verlangt der Verletzte vom Eigentümer.
-    @key 10002180/p52/abs6 -/
+/-- § 52 Abs 6: Entschädigung bei Überlassung statt Vernichtung: angemessen und nicht über den Herstellungskosten (in Cent). -/
 def entschaedigungZulaessig (betrag herstellungskosten : Nat) (angemessen : Wertung) : Wertung :=
   und angemessen (ofBool (decide (betrag ≤ herstellungskosten)))
 
+/-- § 52 Abs 6: Kann der Verletzte „statt der Vernichtung“ vom Eigentümer die Überlassung verlangen? Wenn er Vernichtung oder
+    Unbrauchbarmachung verlangen könnte (`vernichtung`) und er eine zulässige Entschädigung anbietet. Ohne diesen Anspruch trägt Abs 6 nichts.
+    @key 10002180/p52/abs6 -/
+def ueberlassungVerlangbar (vernichtungsanspruch : Anspruchsfolge) (betrag herstellungskosten : Nat) (angemessen : Wertung) :
+    Anspruchsfolge :=
+  match vernichtungsanspruch with
+  | .besteht => folgtWenn (entschaedigungZulaessig betrag herstellungskosten angemessen)
+  | .offen => .offen
+  | _ => .nichtAusDieser
+
 /-! ## § 53 Abs 4 und 5 -/
 
-/-- § 53 Abs 4: Entschädigung für Nachteile ohne Vermögensschaden. Nur bei unbefugter, schuldhafter Verletzung und soweit die
-    besonderen Umstände sie begründen.
+/-- § 53 Abs 4: Entschädigung für Nachteile ohne Vermögensschaden. Nur bei unbefugter, schuldhafter Verletzung, wenn der Verletzte solche
+    Nachteile erlitten hat (`nachteilOhneVermoegensschaden`) und soweit die besonderen Umstände sie begründen. Die Höhe ist nicht gerechnet.
     @key 10002180/p53/abs4 -/
-def immaterielleEntschaedigung (unbefugt : Bool) (v : Verletzung.Verschulden) (besondereUmstaende : Wertung) : Anspruchsfolge :=
-  if unbefugt && Verletzung.schuldhaft v then folgtWenn besondereUmstaende else .nichtAusDieser
+def immaterielleEntschaedigung (unbefugt : Bool) (v : Verletzung.Verschulden) (nachteilOhneVermoegensschaden besondereUmstaende : Wertung) :
+    Anspruchsfolge :=
+  if unbefugt && Verletzung.schuldhaft v then folgtWenn (und nachteilOhneVermoegensschaden besondereUmstaende) else .nichtAusDieser
 
 /-- § 53 Abs 5: Wie viel kann der Verletzte von einem Schuldner noch verlangen? Schulden mehrere dasselbe, haftet jeder für das Ganze, der
     Gläubiger erhält es aber nur einmal. Sonst (kein gemeinsamer Anspruch) sagt Abs 5 nichts.
@@ -193,12 +211,13 @@ inductive Schuldner where
   | mitarbeiterOderBeauftragter
   deriving DecidableEq, Repr
 
-/-- § 54 Abs 2: Entgelt, Rechnungslegung und Auskunft bei einer Verletzung im Betrieb: nur der Inhaber, außer er wusste weder davon noch
-    zog er einen Vorteil. Ob der Mitarbeiter dann zahlt, sagt Abs 2 nicht.
+/-- § 54 Abs 2: Entgelt, Rechnungslegung und Auskunft bei einer Verletzung im Betrieb, die einen Anspruch auf angemessenes Entgelt begründet
+    (`entgeltBegruendend`, § 53 Abs 1): nur der Inhaber, außer er wusste weder davon noch zog er einen Vorteil. Ob der Mitarbeiter dann zahlt,
+    sagt Abs 2 nicht.
     @key 10002180/p54/abs2 -/
-def Schuldner.pflichtenNach54 (s : Schuldner) (verletzungImBetriebDurchHilfsperson inhaberWusste inhaberVorteil : Wertung) :
+def Schuldner.pflichtenNach54 (s : Schuldner) (entgeltBegruendend verletzungImBetriebDurchHilfsperson inhaberWusste inhaberVorteil : Wertung) :
     Anspruchsfolge :=
-  let trifftInhaber := und verletzungImBetriebDurchHilfsperson (oder inhaberWusste inhaberVorteil)
+  let trifftInhaber := und entgeltBegruendend (und verletzungImBetriebDurchHilfsperson (oder inhaberWusste inhaberVorteil))
   match s with
   | .unternehmensinhaber => folgtWenn trifftInhaber
   | .mitarbeiterOderBeauftragter => ausgeschlossenWenn trifftInhaber
@@ -210,6 +229,39 @@ def inhaberHaftetNach53 (verletzungImBetriebDurchHilfsperson bekannt mussteBekan
   folgtWenn (und verletzungImBetriebDurchHilfsperson (oder bekannt mussteBekanntSein))
 
 /-! ## § 55 mit dem Patentgesetz und § 55a -/
+
+/-- Wer zur Rechnungslegung in Anspruch genommen wird. -/
+inductive Rechnungspflichtiger where
+  /-- Wer selbst verletzt hat und nicht als Hilfsperson im Betrieb eines anderen. -/
+  | verletzer
+  /-- Der Inhaber des Unternehmens, für die Tat einer Hilfsperson. -/
+  | unternehmensinhaber (wusste vorteil : Wertung)
+  /-- Der Mitarbeiter oder Beauftragte; `nach53Abs2`: er wird auf Schadenersatz oder Gewinn in Anspruch genommen (§ 53 Abs 2);
+      `anspruchHaengtAb`: der Verletzte behauptet schlüssig, dass ein Schadenersatzanspruch von der Rechnungslegung abhängt oder dass
+      die Person selbst Gewinn gezogen hat (RS0124707). -/
+  | hilfsperson (wusste vorteil : Wertung) (nach53Abs2 : Bool) (verschulden : Bool) (anspruchHaengtAb : Wertung)
+  deriving DecidableEq, Repr
+
+/-- § 55 mit § 151 Satz 1 PatG: Schuldet die Person Rechnungslegung? Ein Verschulden braucht es beim Verletzer nicht (RS0067054). Im Betrieb
+    trifft die Pflicht nur den Inhaber (§ 54 Abs 2), außer er wusste weder davon noch zog er einen Vorteil. Greift das nicht, haftet der
+    Mitarbeiter, der nach § 53 Abs 2 in Anspruch genommen wird, nur bei Verschulden und schlüssiger Behauptung (RS0124707); wird er anders in
+    Anspruch genommen, ist es offen. `verletzung`: die Marke wurde unbefugt benutzt (§ 53 Abs 1).
+    @key 10002180/p55/t1 -/
+def rechnungslegung (verletzung : Wertung) : Rechnungspflichtiger → Anspruchsfolge
+  | .verletzer => folgtWenn verletzung
+  | .unternehmensinhaber w v => Schuldner.unternehmensinhaber.pflichtenNach54 verletzung .ja w v
+  | .hilfsperson w v nach53 schuld haengt =>
+      match Schuldner.mitarbeiterOderBeauftragter.pflichtenNach54 verletzung .ja w v with
+      | .ausgeschlossen => .ausgeschlossen
+      | .offen => .offen
+      | _ =>
+        if verletzung = .nein then .nichtAusDieser
+        else if !nach53 then .offen
+        else if !schuld then .ausgeschlossen
+        else match und verletzung haengt with
+          | .ja => .besteht
+          | .nein => .ausgeschlossen
+          | .offen => .offen
 
 /-- § 55 mit § 151 PatG: Zahlt der Verletzer die Kosten der Sachverständigenprüfung? Wenn sie einen höheren Betrag ergibt als die
     Rechnungslegung (in Cent).
@@ -258,17 +310,23 @@ def Auskunftsperson.verpflichtet : Auskunftsperson → Wertung
   | .andere => .nein
 
 /-- § 55a Abs 1: Auskunft über Ursprung und Vertriebswege. Der Verletzte; nicht, wenn die Auskunft unverhältnismäßig zur Schwere der
-    Verletzung wäre oder gegen Verschwiegenheitspflichten verstieße.
+    Verletzung wäre oder gegen Verschwiegenheitspflichten verstieße. `nach54`: Ergebnis von `Schuldner.pflichtenNach54` für die in
+    Anspruch genommene Person (bei Personen außerhalb eines solchen Betriebsfalls `.nichtAusDieser`); schließt es sie aus, geht das vor.
     @key 10002180/p55a/abs1/satz1
     @key 10002180/p55a/abs1/z1
     @key 10002180/p55a/abs1/z2
     @key 10002180/p55a/abs1/z3 -/
-def auskunft (verletztWorden : Wertung) (p : Auskunftsperson) (unverhaeltnismaessig verschwiegenheitVerletzt : Wertung) :
-    Anspruchsfolge :=
-  match und verletztWorden (und p.verpflichtet (und (nicht unverhaeltnismaessig) (nicht verschwiegenheitVerletzt))) with
-  | .ja => .besteht
-  | .offen => .offen
-  | .nein => if oder unverhaeltnismaessig verschwiegenheitVerletzt = .ja then .ausgeschlossen else .nichtAusDieser
+def auskunft (verletztWorden : Wertung) (p : Auskunftsperson) (unverhaeltnismaessig verschwiegenheitVerletzt : Wertung)
+    (nach54 : Anspruchsfolge) : Anspruchsfolge :=
+  let nach55a : Anspruchsfolge :=
+    match und verletztWorden (und p.verpflichtet (und (nicht unverhaeltnismaessig) (nicht verschwiegenheitVerletzt))) with
+    | .ja => .besteht
+    | .offen => .offen
+    | .nein => if oder unverhaeltnismaessig verschwiegenheitVerletzt = .ja then .ausgeschlossen else .nichtAusDieser
+  match nach54 with
+  | .ausgeschlossen => .ausgeschlossen
+  | .offen => if nach55a = .besteht then .offen else nach55a
+  | _ => nach55a
 
 /-- Was nach § 55a Abs 2 dazugehört. -/
 inductive Angabe where
@@ -317,13 +375,19 @@ theorem marke_beseitigung_nebenfragen :
     teileAusnehmen .ja .nein true = .nichtAusDieser ∧ teileAusnehmen .offen .ja true = .offen ∧
     vernichtungStattUnbrauchbarmachung .ja false = .besteht ∧ vernichtungStattUnbrauchbarmachung .ja true = .nichtAusDieser ∧
     vernichtungStattUnbrauchbarmachung .nein false = .nichtAusDieser ∧
+    teileImUrteilBezeichnen .ja true = .besteht ∧ teileImUrteilBezeichnen .ja false = .nichtAusDieser ∧
+    teileImUrteilBezeichnen .nein true = .nichtAusDieser ∧ teileImUrteilBezeichnen .offen true = .offen ∧
+    ueberlassungVerlangbar .besteht 500 500 .ja = .besteht ∧ ueberlassungVerlangbar .besteht 501 500 .ja = .nichtAusDieser ∧
+    ueberlassungVerlangbar .besteht 500 500 .offen = .offen ∧ ueberlassungVerlangbar .offen 500 500 .ja = .offen ∧
+    ueberlassungVerlangbar .ausgeschlossen 500 500 .ja = .nichtAusDieser ∧
     entschaedigungZulaessig 500 500 .ja = .ja ∧ entschaedigungZulaessig 501 500 .ja = .nein ∧ entschaedigungZulaessig 400 500 .offen = .offen := by
   decide
 
 theorem marke_immaterielle_entschaedigung_beispiele :
-    immaterielleEntschaedigung true .leicht .ja = .besteht ∧ immaterielleEntschaedigung true .keines .ja = .nichtAusDieser ∧
-    immaterielleEntschaedigung false .vorsatz .ja = .nichtAusDieser ∧ immaterielleEntschaedigung true .vorsatz .offen = .offen ∧
-    immaterielleEntschaedigung true .vorsatz .nein = .nichtAusDieser ∧
+    immaterielleEntschaedigung true .leicht .ja .ja = .besteht ∧ immaterielleEntschaedigung true .keines .ja .ja = .nichtAusDieser ∧
+    immaterielleEntschaedigung false .vorsatz .ja .ja = .nichtAusDieser ∧ immaterielleEntschaedigung true .vorsatz .ja .offen = .offen ∧
+    immaterielleEntschaedigung true .vorsatz .ja .nein = .nichtAusDieser ∧ immaterielleEntschaedigung true .vorsatz .nein .ja = .nichtAusDieser ∧
+    immaterielleEntschaedigung true .vorsatz .offen .ja = .offen ∧
     vonEinemVerlangbar true 100000 40000 = some 60000 ∧ vonEinemVerlangbar false 100000 40000 = none := by decide
 
 /-- Der Betrieb muss für Mitarbeiter einstehen: Unterlassung ohne Verschulden, Entgelt außer bei Unwissen ohne Vorteil, Schadenersatz nur
@@ -333,11 +397,26 @@ theorem marke_unternehmerhaftung_beispiele :
     t.unterlassung true = .besteht ∧ t.unterlassung false = .nichtAusDieser ∧ ({ t with privatgeschaeft := .ja } : Tat54).unterlassung true = .nichtAusDieser ∧
     ({ t with imBetrieb := .nein } : Tat54).unterlassung true = .nichtAusDieser ∧ ({ t with hilfsperson := .offen } : Tat54).unterlassung true = .offen ∧
     t.beseitigung true true = .besteht ∧ t.beseitigung true false = .nichtAusDieser ∧ t.beseitigung false true = .nichtAusDieser ∧
-    Schuldner.unternehmensinhaber.pflichtenNach54 .ja .nein .nein = .nichtAusDieser ∧
-    Schuldner.unternehmensinhaber.pflichtenNach54 .ja .nein .ja = .besteht ∧ Schuldner.unternehmensinhaber.pflichtenNach54 .ja .ja .nein = .besteht ∧
-    Schuldner.mitarbeiterOderBeauftragter.pflichtenNach54 .ja .ja .nein = .ausgeschlossen ∧
-    Schuldner.mitarbeiterOderBeauftragter.pflichtenNach54 .ja .nein .nein = .nichtAusDieser ∧
-    Schuldner.mitarbeiterOderBeauftragter.pflichtenNach54 .ja .offen .nein = .offen ∧
+    Schuldner.unternehmensinhaber.pflichtenNach54 .ja .ja .nein .nein = .nichtAusDieser ∧
+    Schuldner.unternehmensinhaber.pflichtenNach54 .ja .ja .nein .ja = .besteht ∧
+    Schuldner.unternehmensinhaber.pflichtenNach54 .ja .ja .ja .nein = .besteht ∧
+    Schuldner.mitarbeiterOderBeauftragter.pflichtenNach54 .ja .ja .ja .nein = .ausgeschlossen ∧
+    Schuldner.mitarbeiterOderBeauftragter.pflichtenNach54 .ja .ja .nein .nein = .nichtAusDieser ∧
+    Schuldner.mitarbeiterOderBeauftragter.pflichtenNach54 .ja .ja .offen .nein = .offen ∧
+    Schuldner.unternehmensinhaber.pflichtenNach54 .nein .ja .ja .ja = .nichtAusDieser ∧
+    Schuldner.mitarbeiterOderBeauftragter.pflichtenNach54 .nein .ja .ja .ja = .nichtAusDieser ∧
+    rechnungslegung .ja .verletzer = .besteht ∧ rechnungslegung .nein .verletzer = .nichtAusDieser ∧ rechnungslegung .offen .verletzer = .offen ∧
+    rechnungslegung .ja (.unternehmensinhaber .ja .nein) = .besteht ∧ rechnungslegung .ja (.unternehmensinhaber .nein .ja) = .besteht ∧
+    rechnungslegung .ja (.unternehmensinhaber .nein .nein) = .nichtAusDieser ∧
+    rechnungslegung .ja (.hilfsperson .ja .nein true true .ja) = .ausgeschlossen ∧
+    rechnungslegung .ja (.hilfsperson .offen .nein true true .ja) = .offen ∧
+    rechnungslegung .ja (.hilfsperson .nein .nein true true .ja) = .besteht ∧
+    rechnungslegung .ja (.hilfsperson .nein .nein true false .ja) = .ausgeschlossen ∧
+    rechnungslegung .ja (.hilfsperson .nein .nein true true .nein) = .ausgeschlossen ∧
+    rechnungslegung .ja (.hilfsperson .nein .nein true true .offen) = .offen ∧
+    rechnungslegung .ja (.hilfsperson .nein .nein false true .ja) = .offen ∧
+    rechnungslegung .nein (.hilfsperson .nein .nein true true .ja) = .nichtAusDieser ∧
+    rechnungslegung .offen (.hilfsperson .nein .nein true true .ja) = .offen ∧
     inhaberHaftetNach53 .ja .nein .ja = .besteht ∧ inhaberHaftetNach53 .ja .ja .nein = .besteht ∧ inhaberHaftetNach53 .ja .nein .nein = .nichtAusDieser ∧
     inhaberHaftetNach53 .nein .ja .ja = .nichtAusDieser := by decide
 
@@ -353,13 +432,17 @@ theorem marke_urteil_und_pruefung_beispiele :
 
 /-- Auskunft schuldet der Verletzer und der gewerbsmäßig Beteiligte, aber nicht, wenn sie unverhältnismäßig oder verboten wäre. -/
 theorem marke_auskunft_beispiele :
-    auskunft .ja .verletzer .nein .nein = .besteht ∧ auskunft .ja (.besitzer .ja) .nein .nein = .besteht ∧
-    auskunft .ja (.besitzer .nein) .nein .nein = .nichtAusDieser ∧ auskunft .ja (.nutzer .offen) .nein .nein = .offen ∧
-    auskunft .ja (.anbieter .ja) .nein .nein = .besteht ∧ auskunft .ja .andere .nein .nein = .nichtAusDieser ∧
-    auskunft .nein .verletzer .nein .nein = .nichtAusDieser ∧ auskunft .ja .verletzer .ja .nein = .ausgeschlossen ∧
-    auskunft .ja .verletzer .nein .ja = .ausgeschlossen ∧ auskunft .ja .verletzer .offen .nein = .offen ∧
+    auskunft .ja .verletzer .nein .nein .nichtAusDieser = .besteht ∧ auskunft .ja (.besitzer .ja) .nein .nein .nichtAusDieser = .besteht ∧
+    auskunft .ja (.besitzer .nein) .nein .nein .nichtAusDieser = .nichtAusDieser ∧ auskunft .ja (.nutzer .offen) .nein .nein .nichtAusDieser = .offen ∧
+    auskunft .ja (.anbieter .ja) .nein .nein .nichtAusDieser = .besteht ∧ auskunft .ja .andere .nein .nein .nichtAusDieser = .nichtAusDieser ∧
+    auskunft .nein .verletzer .nein .nein .nichtAusDieser = .nichtAusDieser ∧ auskunft .ja .verletzer .ja .nein .nichtAusDieser = .ausgeschlossen ∧
+    auskunft .ja .verletzer .nein .ja .nichtAusDieser = .ausgeschlossen ∧ auskunft .ja .verletzer .offen .nein .nichtAusDieser = .offen ∧
     auskunftUmfasst .besteht .namenUndAnschriften .ja = .besteht ∧ auskunftUmfasst .besteht .mengenUndPreise .nein = .nichtAusDieser ∧
-    auskunftUmfasst .besteht .sonstiges .ja = .nichtAusDieser ∧ auskunftUmfasst .ausgeschlossen .mengenUndPreise .ja = .ausgeschlossen := by
+    auskunftUmfasst .besteht .sonstiges .ja = .nichtAusDieser ∧ auskunftUmfasst .ausgeschlossen .mengenUndPreise .ja = .ausgeschlossen ∧
+    auskunft .ja .verletzer .nein .nein (Schuldner.mitarbeiterOderBeauftragter.pflichtenNach54 .ja .ja .ja .nein) = .ausgeschlossen ∧
+    auskunft .ja .verletzer .nein .nein (Schuldner.mitarbeiterOderBeauftragter.pflichtenNach54 .ja .ja .nein .nein) = .besteht ∧
+    auskunft .ja .verletzer .nein .nein (Schuldner.mitarbeiterOderBeauftragter.pflichtenNach54 .ja .ja .offen .nein) = .offen ∧
+    auskunft .ja .andere .nein .nein .offen = .nichtAusDieser ∧ auskunft .ja .verletzer .ja .nein .offen = .ausgeschlossen := by
   decide
 
 /-- Beseitigung trifft den Inhaber nur bei einer Tat im Betrieb durch eine Hilfsperson; eine Vierwochenfrist, die am Karfreitag endet,

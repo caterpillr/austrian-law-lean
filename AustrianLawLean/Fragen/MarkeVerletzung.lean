@@ -19,10 +19,12 @@ open AustrianLawLean.MarkSchG.Verletzung AustrianLawLean.MarkSchG.Ansprueche Aus
   AustrianLawLean.MarkSchG.Strafen
 
 /-- **Frage:** Ich habe in Österreich eine Abmahnung wegen einer Marke bekommen. Muss ich zahlen? **Antwort:** Offen, das hängt davon ab, ob Sie die
-    Marke wirklich unbefugt benutzt haben. Wenn ja, schulden Sie ein angemessenes Entgelt, auch ohne Verschulden. Schadenersatz oder Ihren
-    Gewinn kann der Inhaber nur bei Verschulden stattdessen verlangen, das Doppelte des Entgelts nur bei grober Fahrlässigkeit oder Vorsatz. -/
+    Marke im geschäftlichen Verkehr unbefugt benutzt haben. Dann kann der Inhaber zuerst Unterlassung verlangen, auch ohne Verschulden. Ein
+    angemessenes Entgelt schulden Sie ebenfalls ohne Verschulden; Schadenersatz oder Ihren Gewinn kann er stattdessen nur bei Verschulden
+    verlangen, das Doppelte des Entgelts nur bei grober Fahrlässigkeit oder Vorsatz. Ob Sie Abmahnkosten zahlen müssen, regelt das
+    Markenschutzgesetz nicht; das ist hier nicht beantwortet. -/
 theorem frage_abmahnung_zahlen :
-    ansprueche false .vorsatz = ⟨false, false, false⟩ ∧ ansprueche true .keines = ⟨true, false, false⟩ ∧
+    unterlassungsklage true false = true ∧ ansprueche false .vorsatz = ⟨false, false, false⟩ ∧ ansprueche true .keines = ⟨true, false, false⟩ ∧
     ansprueche true .leicht = ⟨true, true, false⟩ ∧ ansprueche true .grob = ⟨true, true, true⟩ := by decide
 
 private def weiterverkauf : Benutzung :=
@@ -39,11 +41,14 @@ theorem frage_originalware_weiterverkaufen :
 
 private def unwissend : Tat := ⟨.marke .ja, .ja, .nein, .nein, .nein, .nein⟩
 
-/-- **Frage:** Ich habe in Österreich ohne Wissen gefälschte Ware verkauft. Mache ich mich strafbar? **Antwort:** Nein, strafbar ist nur, wer die Marke
-    vorsätzlich verletzt. Zivilrechtlich kann der Inhaber trotzdem Unterlassung verlangen und ein angemessenes Entgelt. Auch die Vernichtung
-    der gefälschten Ware kann er begehren, wenn kein schonenderes, ihm zumutbares Mittel besteht. -/
+/-- **Frage:** Ich habe in Österreich ohne Wissen gefälschte Ware verkauft. Mache ich mich strafbar? **Antwort:** Nein, wenn Sie es wirklich nicht
+    wussten: Wer die Fälschung ernstlich für möglich hält und sich damit abfindet, handelt aber schon vorsätzlich (§ 5 Abs 1 StGB).
+    Zivilrechtlich kann der Inhaber auch ohne Verschulden Unterlassung und ein angemessenes Entgelt verlangen; bei Fahrlässigkeit stattdessen
+    Schadenersatz oder Ihren Gewinn, bei grober Fahrlässigkeit das doppelte Entgelt. Auch die Vernichtung der Ware kann er begehren, wenn kein
+    schonenderes, ihm zumutbares Mittel besteht. -/
 theorem frage_unwissentlich_gefaelschte_ware :
-    unwissend.strafbar = .nein ∧ unterlassungsklage true false = true ∧ ansprueche true .keines = ⟨true, false, false⟩ ∧
+    unwissend.strafbar = .nein ∧ ({ unwissend with vorsaetzlich := .ja } : Tat).strafbar = .ja ∧ unterlassungsklage true false = true ∧
+    ansprueche true .keines = ⟨true, false, false⟩ ∧ ansprueche true .leicht = ⟨true, true, false⟩ ∧ ansprueche true .grob = ⟨true, true, true⟩ ∧
     vernichtung .eingriffsgegenstand .nein .nein .offen = .besteht ∧
     vernichtung .eingriffsgegenstand .nein .ja .ja = .ausgeschlossen := by decide
 
@@ -53,32 +58,40 @@ theorem frage_unwissentlich_gefaelschte_ware :
     kennen mussten (§ 54 MSchG). -/
 theorem frage_haftung_fuer_mitarbeiter :
     (⟨.ja, .ja, .nein⟩ : Tat54).unterlassung true = .besteht ∧ (⟨.ja, .ja, .ja⟩ : Tat54).unterlassung true = .nichtAusDieser ∧
-    Schuldner.unternehmensinhaber.pflichtenNach54 .ja .nein .ja = .besteht ∧
-    Schuldner.unternehmensinhaber.pflichtenNach54 .ja .nein .nein = .nichtAusDieser ∧
+    Schuldner.unternehmensinhaber.pflichtenNach54 .ja .ja .nein .ja = .besteht ∧
+    Schuldner.unternehmensinhaber.pflichtenNach54 .ja .ja .nein .nein = .nichtAusDieser ∧
     inhaberHaftetNach53 .ja .nein .ja = .besteht ∧ inhaberHaftetNach53 .ja .nein .nein = .nichtAusDieser := by decide
 
 /-- **Frage:** Wie lange kann der Inhaber einer Marke in Österreich Geld von mir verlangen? **Antwort:** Drei Jahre ab dem Zeitpunkt, zu dem er Schaden und
-    Verletzer kennt, gerechnet bis zum nächsten Werktag. Eine Klage auf Rechnungslegung, die er rechtzeitig einbringt und gehörig fortsetzt,
-    hält die Frist auch für das Geld offen. Stammt der Schaden aus einer vorsätzlichen Straftat mit mehr als einem Jahr Strafdrohung, etwa
-    aus gewerbsmäßiger Markenverletzung, sind es bis zu 30 Jahre. -/
+    Verletzer kennt, gerechnet bis zum nächsten Werktag; eine rechtzeitige Klage auf Rechnungslegung hält die Frist offen, solange ihr
+    Verfahren läuft. Vergleichsgespräche oder ein Anerkenntnis können die Frist hemmen oder unterbrechen, dann ist ein späteres Ergebnis offen.
+    Gegen den Täter selbst einer gewerbsmäßigen (vorsätzlichen) Markenverletzung sind es für Schadenersatz bis zu 30 Jahre; für Entgelt und
+    Gewinn ist das offen, und gegen Dritte gilt die lange Frist nicht. -/
 theorem frage_wie_lange_geld :
-    geldklageRechtzeitig markenfall none .nein ⟨2029, 3, 5⟩ = some .ja ∧ geldklageRechtzeitig markenfall none .nein ⟨2029, 3, 6⟩ = some .nein ∧
-    geldklageRechtzeitig markenfall (some ⟨2029, 3, 5⟩) .ja ⟨2030, 1, 8⟩ = some .ja ∧
-    geldklageRechtzeitig { markenfall with vorsatzstraftat := true } none .nein ⟨2040, 3, 6⟩ = some .ja := by decide +kernel
+    geldklageRechtzeitig markenfall .entgelt .dritter none false false ⟨2029, 3, 5⟩ = .ja ∧
+    geldklageRechtzeitig markenfall .entgelt .dritter none false false ⟨2029, 3, 6⟩ = .nein ∧
+    geldklageRechtzeitig markenfall .entgelt .dritter none false true ⟨2029, 3, 6⟩ = .offen ∧
+    geldklageRechtzeitig markenfall .entgelt .dritter (some ⟨⟨2029, 3, 5⟩, .ja, none⟩) false false ⟨2030, 1, 8⟩ = .ja ∧
+    geldklageRechtzeitig { markenfall with vorsatzstraftat := true } .schadenersatz .selbst none false false ⟨2040, 3, 6⟩ = .ja ∧
+    geldklageRechtzeitig { markenfall with vorsatzstraftat := true } .gewinn .selbst none false false ⟨2040, 3, 6⟩ = .offen ∧
+    geldklageRechtzeitig { markenfall with vorsatzstraftat := true } .schadenersatz .dritter none false false ⟨2040, 3, 6⟩ = .nein := by
+  decide +kernel
 
 /-- **Frage:** Ist eine Markenverletzung in Österreich strafbar? **Antwort:** Ja, wer im geschäftlichen Verkehr vorsätzlich eine Marke verletzt, dem droht
-    eine Geldstrafe bis zu 360 Tagessätzen, bei gewerbsmäßiger Begehung Freiheitsstrafe bis zu zwei Jahren. Verfolgt wird das nur, wenn der
-    Verletzte es verlangt (§§ 60 und 60a MSchG). -/
+    eine Geldstrafe bis zu 360 Tagessätzen, bei gewerbsmäßiger Begehung Freiheitsstrafe bis zu zwei Jahren. Verfolgt wird nur auf Verlangen
+    des Verletzten, der selbst Privatanklage erheben muss; hat er ausdrücklich verzichtet oder verziehen, ist er dazu nicht berechtigt
+    (§§ 60 und 60a MSchG, § 71 Abs 4 StPO). -/
 theorem frage_ist_markenverletzung_strafbar :
     ware.strafbar = .ja ∧ ware.hoechststrafe = .geldstrafe 360 ∧
     ({ ware with gewerbsmaessig := .ja } : Tat).hoechststrafe = .freiheitsstrafe 24 ∧
     ({ ware with imGeschaeftlichenVerkehr := .nein } : Tat).strafbar = .nein ∧
-    verfolgung true = .besteht ∧ verfolgung false = .ausgeschlossen := by decide
+    verfolgungAusgeschlossen true false false = .nichtAusDieser ∧ verfolgungAusgeschlossen false false false = .ausgeschlossen ∧
+    verfolgungAusgeschlossen true true false = .ausgeschlossen ∧ verfolgungAusgeschlossen true false true = .ausgeschlossen := by decide
 
 /-- **Frage:** Ich habe jahrelang zugesehen, wie jemand in Österreich eine ähnliche eingetragene Marke benutzt. Kann ich ihn noch klagen? **Antwort:**
-    Nein, wenn Sie die Benutzung fünf aufeinanderfolgende Jahre nach der Eintragung seiner Marke in Kenntnis geduldet haben, soweit es um die
-    benutzten Waren geht. Das gilt nicht, wenn er die Marke bösgläubig angemeldet hat. Solange die fünf Jahre nicht voll sind, hindert die
-    Duldung Ihre Klage nicht. -/
+    Offen, das hängt davon ab. Haben Sie die Benutzung fünf aufeinanderfolgende Jahre nach der Eintragung seiner Marke in Kenntnis geduldet,
+    können Sie ihr für die benutzten Waren nicht mehr widersprechen, außer er hat die Marke bösgläubig angemeldet. Vor Ablauf der fünf Jahre
+    hindert die Duldung Ihre Klage nicht. -/
 theorem frage_geduldet_noch_klagen :
     verwirkung .registriert (some ⟨2021, 1, 4⟩) ⟨2020, 1, 1⟩ ⟨2027, 1, 4⟩ .nein .ja = .ausgeschlossen ∧
     verwirkung .registriert (some ⟨2021, 1, 4⟩) ⟨2020, 1, 1⟩ ⟨2027, 1, 4⟩ .ja .ja = .nichtAusDieser ∧

@@ -1002,7 +1002,8 @@ theorem benutzung_unbewiesen :
     Waren oder Dienstleistungen) nicht mehr widersetzen, wenn er sie fünf aufeinanderfolgende Jahre
     (60 Monate) in Kenntnis geduldet hat, es sei denn, die Anmeldung der jüngeren Marke war
     bösgläubig. `duldungsMonate` zählt erst ab der Eintragung der jüngeren Marke (EuGH C-482/09); die tagesgenaue Rechnung mit diesem
-    Beginn steht in `MarkSchG.Durchsetzung.verwirkung`.
+    Beginn steht in `MarkSchG.Durchsetzung.verwirkung`. Hier zählt der Aufrufer volle Monate; dort ist am fünften Jahrestag selbst
+    offen, welcher Tag die fünf Jahre vollendet.
     @key 10002180/p58/abs1/satz1 -/
 def kannSichWidersetzen (duldungsMonate : Nat) (inKenntnis boesglaeubigeAnmeldung : Bool) : Bool :=
   !(60 ≤ duldungsMonate && inKenntnis) || boesglaeubigeAnmeldung

@@ -134,6 +134,7 @@ Verfeinerung (`verbot_bestimmt_bleibt`, `hatVerbotsrecht_mono`, `hatVerbotsrecht
 * Die Höhe des angemessenen Entgelts (Parameter in Cent).
 * §§ 51 Abs 2, 52, 53 Abs 4 und 5, 54, 55a: `MarkSchG.Ansprueche`; Verjährung und einstweilige Verfügung: `MarkSchG.Durchsetzung`.
 
+Keine Rechtsauskunft. Siehe README.
 -/
 
 -- Modultabelle: §§ 10, 10a, 10b, 51, 53 MSchG 1970, OGH RS0127999, RS0120365 | `doppelidentitaet_ohne_verwechslung`, `bekannte_marke_auch_bei_unaehnlichen_waren`, `erschoepfung_geht_vor`, `entgelt_monoton_im_verschulden`, `verbot_bestimmt_bleibt`, `hatVerbotsrecht_bestimmt_bleibt` (verbleibende `Bool`: Parameter `MarkSchG.Verletzung.Benutzung.geschaeftlichInland` `true` — RS0127999 verlangt bei Werbung im Internet einen »über die bloße Abrufbarkeit einer Website hinausgehenden Inlandsbezug«; dessen Einordnung als Wertung ist Auslegung und noch nicht umgestellt — sowie Tatsachenparameter `MarkSchG.Verletzung.Benutzung.zugestimmt` und `MarkSchG.Verletzung.Benutzung.imEwrInVerkehrGebracht` `false` = streng gegen den Dritten)

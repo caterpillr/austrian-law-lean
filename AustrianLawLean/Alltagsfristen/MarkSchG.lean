@@ -84,9 +84,9 @@ theorem markschg_rekurs_und_berufung_zwei_monate :
 /-- Drei Jahre ab Kenntnis von Schaden und Verletzer: am letzten Tag rechtzeitig, am Tag danach zu spät. -/
 theorem markschg_geld_drei_jahre :
     dauer .markeGeld = .jahre 3 ∧
-    AustrianLawLean.MarkSchG.Durchsetzung.geldklageRechtzeitig AustrianLawLean.MarkSchG.Durchsetzung.markenfall none .nein
-      ⟨2029, 3, 5⟩ = some .ja ∧
-    AustrianLawLean.MarkSchG.Durchsetzung.geldklageRechtzeitig AustrianLawLean.MarkSchG.Durchsetzung.markenfall none .nein
-      ⟨2029, 3, 6⟩ = some .nein := by decide +kernel
+    AustrianLawLean.MarkSchG.Durchsetzung.geldklageRechtzeitig AustrianLawLean.MarkSchG.Durchsetzung.markenfall .entgelt .dritter none false false
+      ⟨2029, 3, 5⟩ = .ja ∧
+    AustrianLawLean.MarkSchG.Durchsetzung.geldklageRechtzeitig AustrianLawLean.MarkSchG.Durchsetzung.markenfall .entgelt .dritter none false false
+      ⟨2029, 3, 6⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.Alltagsfristen.MarkSchG

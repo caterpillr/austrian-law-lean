@@ -6,13 +6,15 @@ import AustrianLawLean.MarkSchG.Ansprueche
 
 Fassung: RIS, geltende Fassung vom 31. Dezember 2026, CC BY 4.0, MSchG (Gesetzesnummer `10002180`): § 60 (`NOR40071370`), § 60a (`NOR40152732`), § 60b (`NOR12041101`), § 60c (`NOR40024991`).
 
-Ergänzend gelesen (RIS, geltende Fassung vom 31. Dezember 2026): StGB (Gesetzesnummer `10002296`): § 7 (`NOR12029548`), § 57 (`NOR40166555`), § 58 (`NOR40234378`), § 70 (`NOR40173609`).
+Ergänzend gelesen (RIS, geltende Fassung vom 31. Dezember 2026): StGB (Gesetzesnummer `10002296`): § 5 (`NOR12029546`), § 7 (`NOR12029548`), § 57 (`NOR40166555`), § 58 (`NOR40234378`), § 70 (`NOR40173609`). StPO (Gesetzesnummer `10002326`): § 71 (`NOR40267165`).
 
 Zitate:
 * **§ 60 Abs 1 MSchG:** „Wer im geschäftlichen Verkehr eine Marke verletzt, ist vom Gericht mit Geldstrafe bis zu 360 Tagessätzen zu bestrafen.“ „Wer die Tat gewerbsmäßig begeht, ist mit Freiheitsstrafe bis zu zwei Jahren zu bestrafen.“
 * **§ 60 Abs 3 MSchG:** „Der Inhaber oder Leiter eines Unternehmens ist zu bestrafen, wenn er eine im Betrieb des Unternehmens von einem Bediensteten oder Beauftragten begangene Verletzung nach Abs. 1 oder 2 nicht verhindert.“
 * **§ 60 Abs 5 MSchG:** „Die in den Abs. 1 und 2 bezeichneten Strafbestimmungen sind auf Bedienstete oder Beauftragte nicht anzuwenden, die die Handlung im Auftrag ihres Dienstgebers oder Auftraggebers vorgenommen haben, sofern ihnen wegen ihrer wirtschaftlichen Abhängigkeit nicht zugemutet werden konnte, die Vornahme dieser Handlung abzulehnen.“
 * **§ 60a MSchG:** „Die im § 60 bezeichneten Vergehen werden nur auf Verlangen des Verletzten verfolgt.“ „Die Gerichtsbarkeit in Strafsachen nach diesem Abschnitt steht dem Landesgericht für Strafsachen Wien zu.“
+* **§ 71 Abs 4 Satz 2 StPO:** „Zur Anklage nicht berechtigt ist, wer ausdrücklich darauf verzichtet oder die Begehung der strafbaren Handlung verziehen hat.“
+* **§ 5 Abs 1 StGB:** „dazu genügt es, daß der Täter diese Verwirklichung ernstlich für möglich hält und sich mit ihr abfindet“.
 * **§ 60c MSchG:** „Wer den Vorschriften einer auf Grund des § 9 erlassenen Verordnung zuwiderhandelt, wird von der Bezirksverwaltungsbehörde mit Geld bis zu 72 € oder mit Arrest bis zu einem Monat bestraft.“
 
 Quelle aller Zitate: RIS, CC BY 4.0.
@@ -25,11 +27,13 @@ Quelle aller Zitate: RIS, CC BY 4.0.
 
 Abfrage `ris.py judikatur "MSchG §60" --gericht Justiz` (ein Rechtssatz, RS0120884, zur Einfuhr im Zollverfahren); 13Os39/06v im Volltext gelesen: Freispruch, weil Waren im externen Versand- oder Zolllagerverfahren nicht „eingeführt“ sind. §§ 60a bis 60c: je 0 Treffer unter der Norm.
 
-**Annahmen:** (1) Strafbar ist nur Vorsatz (§ 7 Abs 1 StGB; § 60 sagt nichts anderes). (2) Gewerbsmäßigkeit (§ 70 StGB: Absicht fortlaufenden Einkommens von monatlich mehr als 400 Euro und ein Merkmal der Ziffern) ist eine Wertung. (3) Die Verjährungsfrist folgt aus § 57 Abs 3 StGB nach der Strafdrohung; § 58 Abs 4 StGB: das Fehlen des Verlangens hemmt nicht.
+**Annahmen:** (1) Strafbar ist nur Vorsatz (§ 7 Abs 1 StGB; § 60 sagt nichts anderes); Vorsatz liegt schon vor, wenn man die Verletzung ernstlich für möglich hält und sich damit abfindet (§ 5 Abs 1 StGB). (2) Gewerbsmäßigkeit (§ 70 StGB: Absicht fortlaufenden Einkommens von monatlich mehr als 400 Euro und ein Merkmal der Ziffern) ist eine Wertung. (3) Die Verjährungsfrist folgt aus § 57 Abs 3 StGB nach der Strafdrohung; § 58 Abs 4 StGB: das Fehlen des Verlangens hemmt nicht.
 
 ## Nicht modelliert
 
 * Verbandsverantwortlichkeit (VbVG), Zusammenspiel mit § 60 Abs 4, Beteiligung und Versuch.
+* Die Verlängerungen der Verjährung nach § 58 StGB (etwa während eines Verfahrens oder bei einer neuen Tat); `Tat.verjaehrung` gibt nur die Frist nach § 57 Abs 3.
+* Verordnungen nach § 9: Eine Suche im RIS (Bundesrecht, Fassung 31. Dezember 2026) fand keine; die Strafe nach § 60c ist ohne ihren Inhalt gerechnet.
 * Frist der Privatanklage: § 71 Abs 3 StPO kennt für Markenverletzungen keine eigene (die Sechs-Wochen-Frist betrifft Ausforschungen nach §§ 111, 113, 115 StGB).
 * @nicht-modelliert 10002180/p60a/abs3/satz1: Verweisung auf das 17. Hauptstück der StPO für Ansprüche nach § 53 im Strafverfahren, Verfahrensrecht
 * @nicht-modelliert 10002180/p60a/abs3/satz2: Berufung beider Teile gegen den Zuspruch, für jede Partei gleich
@@ -117,16 +121,23 @@ def Tat.verjaehrung (t : Tat) : Option StGB.AllgemeinerTeil.Verjaehrung :=
 def leiterStrafbar (verletzungImBetriebDurchHilfsperson nichtVerhindert vorsaetzlich : Wertung) : Wertung :=
   und verletzungImBetriebDurchHilfsperson (und nichtVerhindert vorsaetzlich)
 
-/-- § 60 Abs 4: Bei einer juristischen Person (oder einem anderen Rechtssubjekt, das keine natürliche Person ist) trifft es die Organe, die
-    sich der Unterlassung schuldig gemacht haben.
+/-- § 60 Abs 4: Ist der Inhaber eine juristische Person (oder ein anderes Rechtssubjekt, das keine natürliche Person ist), ist Abs 3 auf die
+    Organe anzuwenden, „wenn sie sich einer solchen Unterlassung schuldig gemacht haben“: Die Verletzung im Betrieb, das Nichtverhindern und
+    der Vorsatz sind dieselben wie bei `leiterStrafbar`. `nichtAusDieser`: Abs 4 trifft die Person nicht; als Leiter nach Abs 3 kann sie
+    trotzdem strafbar sein.
     @key 10002180/p60/abs4 -/
-def organStrafbar (inhaberNichtNatuerlich istOrgan : Bool) (unterlassungSchuldhaft : Wertung) : Wertung :=
-  und (ofBool (inhaberNichtNatuerlich && istOrgan)) unterlassungSchuldhaft
+def organStrafbar (inhaberNichtNatuerlich istOrgan : Bool) (verletzungImBetriebDurchHilfsperson nichtVerhindert vorsaetzlich : Wertung) :
+    Anspruchsfolge :=
+  if !(inhaberNichtNatuerlich && istOrgan) then .nichtAusDieser
+  else folgtWenn (leiterStrafbar verletzungImBetriebDurchHilfsperson nichtVerhindert vorsaetzlich)
 
-/-- § 60a Abs 1: Verfolgt wird nur auf Verlangen des Verletzten (Privatanklage).
+/-- § 60a Abs 1 mit § 71 StPO: Ist die Verfolgung ausgeschlossen? Verfolgt wird nur auf Verlangen des Verletzten (Privatanklage, die der
+    Verletzte selbst erheben muss; die Staatsanwaltschaft ermittelt nicht), und nicht berechtigt ist, wer ausdrücklich darauf verzichtet oder
+    die Tat verziehen hat (§ 71 Abs 4 Satz 2 StPO). `nichtAusDieser`: diese Gründe stehen nicht entgegen; damit ist nicht gesagt, dass die
+    Anklage durchgeht (Tatbestand, Verjährung).
     @key 10002180/p60a/abs1 -/
-def verfolgung (verlangenDesVerletzten : Bool) : Anspruchsfolge :=
-  if verlangenDesVerletzten then .besteht else .ausgeschlossen
+def verfolgungAusgeschlossen (verlangenDesVerletzten verzichtet verziehen : Bool) : Anspruchsfolge :=
+  if !verlangenDesVerletzten || verzichtet || verziehen then .ausgeschlossen else .nichtAusDieser
 
 /-- § 60a Abs 2: Zuständig ist das Landesgericht für Strafsachen Wien (Privatanklagen ab 2014).
     @key 10002180/p60a/abs2 -/
@@ -166,7 +177,10 @@ theorem marke_strafbarkeit_beispiele :
     ({ ware with angriff := .kennzeichen .ja .ja } : Tat).strafbar = .ja ∧ ({ ware with angriff := .kennzeichen .ja .nein } : Tat).strafbar = .nein ∧
     leiterStrafbar .ja .ja .ja = .ja ∧ leiterStrafbar .ja .ja .nein = .nein ∧ leiterStrafbar .ja .nein .ja = .nein ∧
     leiterStrafbar .nein .ja .ja = .nein ∧ leiterStrafbar .offen .ja .ja = .offen ∧
-    organStrafbar true true .ja = .ja ∧ organStrafbar false true .ja = .nein ∧ organStrafbar true false .ja = .nein := by decide
+    organStrafbar true true .ja .ja .ja = .besteht ∧ organStrafbar false true .ja .ja .ja = .nichtAusDieser ∧
+    organStrafbar true false .ja .ja .ja = .nichtAusDieser ∧ organStrafbar true true .nein .ja .ja = .nichtAusDieser ∧
+    organStrafbar true true .ja .nein .ja = .nichtAusDieser ∧ organStrafbar true true .ja .ja .nein = .nichtAusDieser ∧
+    organStrafbar true true .ja .ja .offen = .offen := by decide
 
 theorem marke_strafrahmen_beispiele :
     ware.hoechststrafe = .geldstrafe 360 ∧ ({ ware with gewerbsmaessig := .ja } : Tat).hoechststrafe = .freiheitsstrafe 24 ∧
@@ -179,7 +193,8 @@ theorem marke_strafverjaehrung :
     ({ ware with vorsaetzlich := .nein } : Tat).verjaehrung = none := by decide
 
 theorem marke_privatanklage_beispiele :
-    verfolgung true = .besteht ∧ verfolgung false = .ausgeschlossen ∧ straflandesgerichtWien ⟨2014, 1, 1⟩ = .ja ∧
+    verfolgungAusgeschlossen true false false = .nichtAusDieser ∧ verfolgungAusgeschlossen false false false = .ausgeschlossen ∧
+    verfolgungAusgeschlossen true true false = .ausgeschlossen ∧ verfolgungAusgeschlossen true false true = .ausgeschlossen ∧ straflandesgerichtWien ⟨2014, 1, 1⟩ = .ja ∧
     straflandesgerichtWien ⟨2013, 12, 31⟩ = .offen ∧ verwaltungsstrafe false .ja = none ∧
     verwaltungsstrafe true .nein = some ⟨7200, 1, .nein, true⟩ := by decide +kernel
 

@@ -15,7 +15,7 @@ Quelle aller Zitate: RIS, CC BY 4.0.
 
 ## Geltung
 
-Die Regeln zum EWR und zur Schweiz in Abs 1, 4 und 5 gelten seit 1. Jänner 2014 (§ 81a Abs 6); die Funktionen rechnen die heutige Fassung und haben keinen Tag.
+Die heutige Fassung von § 61 Abs 1 Satz 1 und Abs 4 (Sitz im EWR oder in der Schweiz) gilt seit 14. Jänner 2019 (§ 81c Abs 1); die Fassung zum 1. Juni 2018 (`NOR40152733`) verlangte Wohnsitz oder Niederlassung „im Inland“. Die Funktionen rechnen die heutige Fassung und haben keinen Tag.
 
 ## Rechtsprechung
 
@@ -23,6 +23,7 @@ Abfragen `ris.py judikatur "MSchG §61"` und `"MSchG §61a"` mit `--gericht Just
 
 ## Nicht modelliert
 
+* @nicht-modelliert 10002180/p61/abs1/satz3: „Sind mehrere Personen bevollmächtigt, so ist auch jeder einzelne allein zur Vertretung befugt“ ergibt für jede bevollmächtigte Person dasselbe; eine Funktion gäbe nur ihre Eingabe zurück
 * Berufsrecht der Rechtsanwälte, Patentanwälte und Notare (Abs 1 verweist darauf); Gerichtszuständigkeit nach § 83c JN, die § 61a ergänzt.
 
 Keine Rechtsauskunft. Siehe README.
@@ -96,10 +97,6 @@ def handlungWirksamkeit (nachweisDa : Bool) (n : Nachreichung) : Wirksamkeit :=
   | .inFristNachgereicht => .wirksam
   | .fristVersaeumt => .unwirksam
 
-/-- § 61 Abs 1 Satz 3: Von mehreren Bevollmächtigten ist jeder allein befugt.
-    @key 10002180/p61/abs1/satz3 -/
-def alleinBefugt (bevollmaechtigte : Nat) (istBevollmaechtigt : Bool) : Bool := decide (0 < bevollmaechtigte) && istBevollmaechtigt
-
 /-- Wo Rechte geltend gemacht werden. -/
 inductive Stelle where
   | patentamt
@@ -140,13 +137,15 @@ inductive Vorgang where
   deriving DecidableEq, Repr
 
 /-- § 61 Abs 5 und 7: Darf der Vertreter das? Rechtsanwalt, Patentanwalt, Notar kraft Gesetzes, soweit die Vollmacht nicht beschränkt ist
-    (Abs 6); andere Vertreter auf eine Marke nur mit ausdrücklicher Vollmacht verzichten, sonst ist der Umfang ihrer Vollmacht offen.
+    (Abs 6). Bei Rechtsmitteln gilt das vor den Rechtsmittelinstanzen nur, „soweit er gesetzlich dazu befugt ist“
+    (`vorInstanzBefugt`). Andere Vertreter dürfen auf eine Marke nur mit ausdrücklicher Vollmacht verzichten, sonst ist der Umfang ihrer
+    Vollmacht offen.
     @key 10002180/p61/abs5
     @key 10002180/p61/abs6/satz1
     @key 10002180/p61/abs7 -/
-def befugt (b : Beruf) (v : Vorgang) (vollmachtBeschraenktDavon verzichtAusdruecklich : Bool) : Wertung :=
+def befugt (b : Beruf) (v : Vorgang) (vollmachtBeschraenktDavon verzichtAusdruecklich : Bool) (vorInstanzBefugt : Wertung) : Wertung :=
   if vollmachtBeschraenktDavon then .nein
-  else if b.freierBeruf then .ja
+  else if b.freierBeruf then (if v = .rechtsmittel then vorInstanzBefugt else .ja)
   else match v with
   | .verzichten => if verzichtAusdruecklich then .ja else .nein
   | _ => .offen
@@ -158,10 +157,11 @@ inductive Ereignis where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 61 Abs 6 Satz 2: Hebt das Ereignis die Vollmacht auf? Tod und Änderung der Handlungsfähigkeit nicht; anderes (Widerruf) offen.
+/-- § 61 Abs 6 Satz 2: Hebt das Ereignis die Vollmacht auf? Die Vollmacht nach Abs 5 (Rechtsanwalt, Patentanwalt, Notar) nicht durch Tod
+    oder Änderung der Handlungsfähigkeit. Für andere Vertreter sagt das MSchG dazu nichts (offen), ebenso bei anderen Ereignissen.
     @key 10002180/p61/abs6/satz2 -/
-def vollmachtAufgehoben : Ereignis → Wertung
-  | .tod | .handlungsfaehigkeitAendert => .nein
+def vollmachtAufgehoben (b : Beruf) : Ereignis → Wertung
+  | .tod | .handlungsfaehigkeitAendert => if b.freierBeruf then .nein else .offen
   | .andere => .offen
 
 /-- Wo ein Markeninhaber ohne Wohnsitz und Niederlassung im Inland für Markenangelegenheiten als ansässig gilt. -/
@@ -192,8 +192,7 @@ theorem marke_vertreter_beispiele :
     nachweisGenuegt .andere .schriftlich = true ∧ nachweisGenuegt .andere .berufung = false ∧ nachweisGenuegt .notar .berufung = true ∧
     nachweisGenuegt .patentanwalt .keiner = false ∧
     handlungWirksamkeit true .fristVersaeumt = .wirksam ∧ handlungWirksamkeit false .fristLaeuft = .schwebend ∧
-    handlungWirksamkeit false .inFristNachgereicht = .wirksam ∧ handlungWirksamkeit false .fristVersaeumt = .unwirksam ∧
-    alleinBefugt 3 true = true ∧ alleinBefugt 3 false = false ∧ alleinBefugt 0 true = false ∧ alleinBefugt 1 true = true := by decide
+    handlungWirksamkeit false .inFristNachgereicht = .wirksam ∧ handlungWirksamkeit false .fristVersaeumt = .unwirksam := by decide
 
 /-- Wer außerhalb von EWR und Schweiz sitzt, braucht einen Vertreter, vor der Nichtigkeitsabteilung einen Anwalt oder Notar. -/
 theorem marke_vertreterpflicht_beispiele :
@@ -202,10 +201,14 @@ theorem marke_vertreterpflicht_beispiele :
     vertreterNoetig true .nichtigkeitsabteilung = .keiner := by decide
 
 theorem marke_vollmacht_beispiele :
-    befugt .patentanwalt .verzichten false false = .ja ∧ befugt .andere .verzichten false false = .nein ∧
-    befugt .andere .verzichten false true = .ja ∧ befugt .andere .anmelden false false = .offen ∧
-    befugt .rechtsanwalt .anmelden true false = .nein ∧ vollmachtAufgehoben .tod = .nein ∧
-    vollmachtAufgehoben .handlungsfaehigkeitAendert = .nein ∧ vollmachtAufgehoben .andere = .offen := by decide
+    befugt .patentanwalt .verzichten false false .offen = .ja ∧ befugt .andere .verzichten false false .ja = .nein ∧
+    befugt .andere .verzichten false true .nein = .ja ∧ befugt .andere .anmelden false false .ja = .offen ∧
+    befugt .rechtsanwalt .anmelden true false .ja = .nein ∧ befugt .patentanwalt .rechtsmittel false false .nein = .nein ∧
+    befugt .patentanwalt .rechtsmittel false false .offen = .offen ∧ befugt .rechtsanwalt .rechtsmittel false false .ja = .ja ∧
+    befugt .andere .rechtsmittel false false .ja = .offen ∧
+    vollmachtAufgehoben .notar .tod = .nein ∧ vollmachtAufgehoben .rechtsanwalt .handlungsfaehigkeitAendert = .nein ∧
+    vollmachtAufgehoben .andere .tod = .offen ∧ vollmachtAufgehoben .andere .handlungsfaehigkeitAendert = .offen ∧
+    vollmachtAufgehoben .notar .andere = .offen := by decide
 
 theorem marke_gerichtsort_beispiele :
     fiktiveOrte true true true = [] ∧ fiktiveOrte false true false = [.sitzDesVertreters] ∧
