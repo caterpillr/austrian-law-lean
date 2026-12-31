@@ -167,6 +167,7 @@ UEBERSICHT_GRUPPEN = [
         ("site/landesabgaben.md", "landesabgaben.html", "Abgaben in Land und Gemeinde", "Übernachten, Zweitwohnung, Hund, ORF und Bauen: die neun Länder nebeneinander."),
     ]),
     ("Familie und Alter", [
+        ("site/lehrplaene.md", "lehrplaene.html", "Lehrpläne", "Welcher Lehrplan für welche Schule gilt, Bund und Länder, mit Link ins RIS."),
         ("site/altersgrenzen.md", "altersgrenzen.html", "Altersgrenzen", "Was ab welchem Geburtstag gilt, von der Geburt bis zur Pension."),
         ("site/jugendschutz.md", "jugendschutz.html", "Jugendschutz", "Ausgehzeiten, Alkohol, Nikotin, Übernachten: die neun Länder nebeneinander."),
         ("site/bestattung.md", "bestattung.html", "Todesfall und Bestattung", "Wer entscheidet, wie lange Zeit ist, Urne daheim: die neun Länder nebeneinander."),
@@ -2471,7 +2472,7 @@ FRAGEN_GRUPPE = {
     "BerufsreifepruefungLehrgang": 2,  # AustrianLawLean/Fragen/BerufsreifepruefungLehrgang.lean
     "FSVGPensionsfonds": 2,  # AustrianLawLean/Fragen/FSVGPensionsfonds.lean
     "TirMindestsicherungVerfahren": 2,  # AustrianLawLean/Fragen/TirMindestsicherungVerfahren.lean
-    "Unternehmenssteuern": 5, "Erdgasabgabe": 5, "KommunalsteuerAllaussagen": 5, "Unternehmensabgaben": 5, "Bundesgebuehren": 5, "Tourismusabgaben": 5, "Landesabgabenuebersicht": 5, "Vergnuegungssteuer": 5, "Abfallgebuehren": 5, "Kohleabgabe": 5, "Gemeindeabgaben1": 5, "Gemeindeabgaben2": 5, "Gebuehrengruende": 5, "Gemeindegrundabgabe": 5, "Landesabgaben1": 5, "Landesabgaben2": 5, "Sonderabgaben": 5, "Windkraftabgabe": 5, "Naturabgaben": 5, "Verwaltungsabgaben": 5, "Jagdabgaben": 5, "Landesumlagen": 5, "Abschluss1": 5, "Abschluss2": 5, "Verwaltungsverfahren": 6, "Wohnungseigentum": 3, "Wohnungskauf": 3, "LandarbeitsG": 2, "Urlaubskarenz": 2, "Personenstand": 1, "Schulorganisation": 2, "Schulversuche": 2, "Lebensmittel": 4, "Kontrollgebuehren": 4, "Lehrerdienstrecht": 2, "Pensionskasse": 2, "Nationalrat": 7, "Freiberufler": 2, "FsvgBeitragAllaussagen": 2, "Abgabenexekution": 5, "Eisenbahn": 6, "PensionskasseErtrag": 2, "EisenbahnkreuzungAllgemein": 6, "Paketsteuer": 5, "Umweltinformation": 7, "Finanzgebarung": 7,
+    "Unternehmenssteuern": 5, "Erdgasabgabe": 5, "KommunalsteuerAllaussagen": 5, "Unternehmensabgaben": 5, "Bundesgebuehren": 5, "Tourismusabgaben": 5, "Landesabgabenuebersicht": 5, "Vergnuegungssteuer": 5, "Abfallgebuehren": 5, "Kohleabgabe": 5, "Gemeindeabgaben1": 5, "Gemeindeabgaben2": 5, "Gebuehrengruende": 5, "Gemeindegrundabgabe": 5, "Landesabgaben1": 5, "Landesabgaben2": 5, "Sonderabgaben": 5, "Windkraftabgabe": 5, "Naturabgaben": 5, "Verwaltungsabgaben": 5, "Jagdabgaben": 5, "Landesumlagen": 5, "Abschluss1": 5, "Abschluss2": 5, "Verwaltungsverfahren": 6, "Wohnungseigentum": 3, "Wohnungskauf": 3, "LandarbeitsG": 2, "Urlaubskarenz": 2, "Personenstand": 1, "Schulorganisation": 2, "Schulversuche": 2, "Lehrplaene": 2, "Lebensmittel": 4, "Kontrollgebuehren": 4, "Lehrerdienstrecht": 2, "Pensionskasse": 2, "Nationalrat": 7, "Freiberufler": 2, "FsvgBeitragAllaussagen": 2, "Abgabenexekution": 5, "Eisenbahn": 6, "PensionskasseErtrag": 2, "EisenbahnkreuzungAllgemein": 6, "Paketsteuer": 5, "Umweltinformation": 7, "Finanzgebarung": 7,
     "Verwaltungsstrafe": 6,  # AustrianLawLean/Fragen/Verwaltungsstrafe.lean
     "Kurabgabe": 5,  # AustrianLawLean/Fragen/Kurabgabe.lean
     "Alkoholkontrolle": 6,  # AustrianLawLean/Fragen/Alkoholkontrolle.lean
@@ -3497,6 +3498,14 @@ def umfang_karte_block() -> str:
     return einschub({"umfangKarte": {"daten": "umfang-karte.json"}})
 
 
+def lehrplaene_block() -> str:
+    """`<!-- LEHRPLAENE -->` auf lehrplaene.html: die Tabellen aus `site/lehrplaene.json` (tools/lehrplaene_seite.py)."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import katalog as kt
+    import lehrplaene_seite as ls
+    return ls.seite(ls.laden(), kt.laden()["eintraege"], stand_gesamt(), ls.titel_karte())
+
+
 def kataloge_block() -> str:
     """`<!-- KATALOGE -->` auf karte.html: beide Anteile und die Tabellen aus `site/katalog.json` (tools/katalog.py, `seite`)."""
     sys.path.insert(0, str(ROOT / "tools"))
@@ -3900,6 +3909,7 @@ def main() -> None:
             "AUSPROBIEREN_BEISPIELE": lambda: ausprobieren_tabelle(ausprobieren_liste),
             "UMFANG_KARTE": umfang_karte_block,
             "KATALOGE": kataloge_block,
+            "LEHRPLAENE": lehrplaene_block,
             "UEBERSICHTEN": uebersichten_tabelle,
             **{f"GRUNDRECHTE_{name}": block for name, block in grundrechte_bloecke.items()},
         }

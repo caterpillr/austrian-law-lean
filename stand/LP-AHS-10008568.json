@@ -1,0 +1,115 @@
+{
+  "gesetzesnummer": "10008568",
+  "indizes": [
+    "64/02 Bundeslehrer",
+    "70/02 Schulorganisation",
+    "70/07 Schule und Kirche",
+    "70/09 Minderheiten-Schulrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "LP-AHS",
+      "gesetzesnummer": "10008568",
+      "art": "Art. 1 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR40264235",
+      "hash": "sha256:ea6d892ab6822a406e9a96131e0f99250c9ca68843fc8b82038eb888ef0f3442",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Lehrplaene/AHS.lean"
+      ]
+    },
+    {
+      "kurz": "LP-AHS",
+      "gesetzesnummer": "10008568",
+      "art": "Art. 1 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR40186525",
+      "hash": "sha256:687eb792b61d2607eb17ec70a0fae6f2f6bd1ba1d9c891e817918ec8331abda1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Lehrplaene/AHS.lean"
+      ]
+    },
+    {
+      "kurz": "LP-AHS",
+      "gesetzesnummer": "10008568",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR40070505",
+      "hash": "sha256:b298f186b18892351a834c991ef49401a260bc243d41e7bbc215d667aa34a129",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Lehrplaene/AHS.lean"
+      ]
+    },
+    {
+      "kurz": "LP-AHS",
+      "gesetzesnummer": "10008568",
+      "art": "Art. 3 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR40070506",
+      "hash": "sha256:1014e58587b1c1a146e252b6878b6a04ab7dba386af0aa7551e40ebe972bb588",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Lehrplaene/AHS.lean"
+      ]
+    },
+    {
+      "kurz": "LP-AHS",
+      "gesetzesnummer": "10008568",
+      "art": "Art. 3 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR40281735",
+      "hash": "sha256:1a7bc53894a577004b139c19232293f746fe84a2950d0fc21bf2342a0e06bb96",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Lehrplaene/AHS.lean"
+      ]
+    },
+    {
+      "kurz": "LP-AHS",
+      "gesetzesnummer": "10008568",
+      "art": "Art. 3 §",
+      "nummer": "3",
+      "dokumentnummer": "NOR40070508",
+      "hash": "sha256:d661cb5ab55e935240f26304b17fa011e0715ee3bd034fdfc5111f4e015c2224",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Lehrplaene/AHS.lean"
+      ]
+    },
+    {
+      "kurz": "LP-AHS",
+      "gesetzesnummer": "10008568",
+      "art": "Art. 3 §",
+      "nummer": "4",
+      "dokumentnummer": "NOR40255194",
+      "hash": "sha256:d21e6ce0aaff7daace43231d354a14ce7687875cb8db3c4ea4bfb15cfe595dc2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Lehrplaene/AHS.lean"
+      ]
+    },
+    {
+      "kurz": "LP-AHS",
+      "gesetzesnummer": "10008568",
+      "art": "Art.",
+      "nummer": "4",
+      "dokumentnummer": "NOR40070512",
+      "hash": "sha256:7d8dcece2d262723ef38e4bf221933e5a122b62c0a4bbef5ab548faf93fadcbc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Lehrplaene/AHS.lean"
+      ]
+    }
+  ]
+}
