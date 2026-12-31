@@ -39,7 +39,7 @@ theorem frage_bienen_noe_wanderung_meldung :
     Montag, 10. Mai 2027, nichts kam (und nichts untersagt wurde)?
     **Antwort:** Ja: Wird die Aufstellung innerhalb von drei Werktagen nach der Meldung nicht untersagt, gilt sie als bewilligt
     (§ 8 Abs 3). Hier sind das Dienstag, Mittwoch und Freitag, 7. Mai 2027 (der Donnerstag, 6. Mai, ist Feiertag); wurde sie
-    untersagt, gilt sie nicht als bewilligt. Das Modell rechnet die Werktage nach § 33 Abs 2 AVG (Lesart). -/
+    innerhalb dieser Frist untersagt, gilt sie nicht als bewilligt. -/
 theorem frage_bienen_noe_wanderung_bewilligt :
     AustrianLawLean.NOeBZG.Wanderung.zuwanderungBewilligt ⟨2027, 5, 3⟩ ⟨2027, 5, 10⟩ none = .ja ∧
     AustrianLawLean.NOeBZG.Wanderung.zuwanderungBewilligt ⟨2027, 5, 3⟩ ⟨2027, 5, 10⟩ (some ⟨2027, 5, 7⟩) = .nein := by
@@ -58,8 +58,8 @@ theorem frage_bienen_noe_vatervoelker_120 :
     **Antwort:** Nein, die Geldstrafe ist höchstens 2 500 Euro (§ 12 Abs 2 NÖ Bienenzuchtgesetz). Die frühere Wanderkarte-Übertretung
     nach § 12 Abs 1 Z 6 ist seit 1. Jänner 2026 aufgehoben (§ 14 Abs 2); für Taten davor ist das offen. -/
 theorem frage_bienen_noe_strafe_hoechstbetrag :
-    AustrianLawLean.NOeBZG.Strafen.strafeZulaessig 250000 = true ∧
-    AustrianLawLean.NOeBZG.Strafen.strafeZulaessig 250001 = false ∧
+    AustrianLawLean.NOeBZG.Strafen.strafeImHoechstmass 250000 = true ∧
+    AustrianLawLean.NOeBZG.Strafen.strafeImHoechstmass 250001 = false ∧
     AustrianLawLean.NOeBZG.Strafen.wanderkarteUebertretung ⟨2026, 1, 1⟩ = some false := by
   decide +kernel
 
@@ -68,8 +68,8 @@ theorem frage_bienen_noe_strafe_hoechstbetrag :
     Belegstelle Mitterpullendorf, Burgenland). Wandervölker, die bei Inkrafttreten der Verordnung dort standen, müssen mit dem Ende
     der Tracht abziehen. -/
 theorem frage_bienen_bgld_neue_wanderung :
-    AustrianLawLean.BgldBelegstellen.Schutzgebiet.neueWanderungZulaessig true = false ∧
-    AustrianLawLean.BgldBelegstellen.Schutzgebiet.wandervolkDarfBleiben false = false := by
+    AustrianLawLean.BgldBelegstellen.Schutzgebiet.neueWanderungVerboten true = true ∧
+    AustrianLawLean.BgldBelegstellen.Schutzgebiet.wandervolkMussAbziehen true false = some true := by
   decide
 
 /-- **Frage:** Reicht das Schutzgebiet der Belegstelle Mitterpullendorf (Burgenland) 5 km weit, und darüber hinaus nicht mehr?

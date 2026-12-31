@@ -51,3 +51,13 @@ oder fehlendes Beispiel, 4 Prosa.
 22. Kopf Abstand „enthält keinen Stichtag“, es gibt aber `genuegtAm`; `stichtagFassung` ist in beiden Modulen ungenutzt.
 23. Docstring NÖ `standvoelkerFrist`: „Gibt die Verbringung am Tag … die Frist ein?“ (gemeint: wahrt).
 24. Frage Meldung: „schriftlich gemeldet, genügt sie“, die Schriftform ist keine Eingabe von `meldefristW`.
+
+## Erledigung
+
+| Fund | Was geschah |
+|---|---|
+| 1 bis 4 | `genuegt` dreiwertig; Verbot statt Zulässigkeit (Burgenland); Bestand bei Inkrafttreten als Eingabe; zwei Werktagsenden. |
+| 5, 6, 8 | `entfernungspflicht`, `bewilligungVerboten` und `untersagungsgrund` mit Wertungen; unmögliche Daten und Untersagung vor der Meldung `offen`. |
+| 7 | `strafeImHoechstmass`; die Mindeststrafe ist als nicht geprüft genannt. |
+| 9 | Unverändert: ganze Kilometer, als Lesart im Kopf. |
+| 10 bis 24 | Befunde, Fragentext und Docstrings auf das Bewiesene zurückgenommen; fehlende Beispiele ergänzt, `stichtagFassung` entfernt. |

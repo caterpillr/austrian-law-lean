@@ -26,7 +26,7 @@ nur angedeutet, weil er Gegenstand des Verlangens ist (nicht modelliert).
 
 **Annahmen (Lesarten):**
 (1) § 10 Abs 2 „soll mindestens 5 km“ ist eine Ordnungsvorschrift ohne Rechtsfolge; die harte Grenze ist „darf höchstens 10 km“.
-Das Modell gibt für einen Radius unter 5 km nicht „Nein“, sondern meldet den Unterschreiten gesondert (`radiusSollUnterschritten`).
+Das Modell gibt für einen Radius unter 5 km nicht „Nein“, sondern meldet das Unterschreiten gesondert (`radiusSollUnterschritten`).
 (2) „Umkreis“ misst die Luftlinie vom Standort der Belegstelle; die Eingabe ist ein Radius in ganzen Kilometern.
 (3) § 10 Abs 3: Die Zahl der Königinnen ist die Zahl der gleichzeitig begatteten Königinnen (`gleichzeitig`). „Mindestens 10 …
 während der Betriebszeit“ gilt nur, solange die Belegstelle betrieben wird (Eingabe `inBetrieb`).
@@ -40,21 +40,23 @@ Jahr 2000 `none`, weil die Tageszählung der Fristbausteine dort nicht gilt (`Gr
 
 ## Rechtsprechung
 
-* VwGH 17. Juni 2010, 2008/07/0140, ECLI:AT:VWGH:2010:2008070140.X00, zum Widerruf der Bewilligung einer Reinzuchtbelegstelle
-  (§ 9 Abs 2 in der Fassung LGBl. 6320-3): »Eine nachträglich geänderte fachliche Beurteilung des schon seit dem Zeitpunkt der Bewilligung unverändert gebliebenen Sachverhaltes vermag jedoch einen Widerruf nicht zu rechtfertigen.«
+* VwGH 17. Juni 2010, zum Widerruf der Bewilligung einer Reinzuchtbelegstelle (§ 9 Abs 2 in der Fassung LGBl. 6320-3):
+  2008/07/0140, ECLI:AT:VWGH:2010:2008070140.X00: »Eine nachträglich geänderte fachliche Beurteilung des schon seit dem Zeitpunkt der Bewilligung unverändert gebliebenen Sachverhaltes vermag jedoch einen Widerruf nicht zu rechtfertigen.«
   Der Widerruf ist hier nicht modelliert.
 
 Volltextsuche im RIS am 31. Dezember 2026 (LVwG, VwGH, VfGH, Justiz; Suchworte ‚Wanderbienenstand‘, ‚Bienenzuchtgesetz‘,
-‚Belegstelle UND Bienen‘): zu §§ 9 und 10 außerdem LVwG NÖ 4. April 2017, LVwG-AV-1117/001-2016 (Bewilligung einer Belegstelle für eine
-andere Bienenrasse; nur überflogen, nicht ausgewertet).
+‚Belegstelle UND Bienen‘): zu §§ 9 und 10 außerdem LVwG NÖ 4. April 2017, LVwG-AV-1117/001-2016 (Antrag für eine Belegstelle der
+Buckfastbiene abgewiesen, weil die Verordnung nach § 11 nur die Carnica zulässt).
 
 ## Befunde
 
 * Die Untergrenze von 5 km ist nur eine Sollvorschrift; das Modell meldet ein Unterschreiten, ohne eine Rechtsfolge zu erfinden (`noe_beispiel_radius`).
-* Die Mindestzahl von 10 Vatervölkern gilt nur während des Betriebs; sonst wächst die Zahl mit den Königinnen (`noe_vatervoelker_mono`).
+* Die Mindestzahl von 10 Vatervölkern gilt nur während des Betriebs (`noe_beispiel_vatervoelker`); mehr Königinnen verlangen nie weniger
+  (`noe_vatervoelker_mono`).
 
 ## Nicht modelliert
 
+* § 11 und die Verordnung über die zugelassenen Bienenrassen: Sie kann eine Bewilligung ausschließen.
 * § 9 Abs 1 und 2: Antrag, Bewilligung, Auflagen und Widerruf (Ermessen und Abwägung; Wertungen, nicht modelliert).
 * § 9 Abs 3: „abgelegen“ und „möglichst bienenleer“ (Wertung); nur die Tatsachen-Verbote sind eingegeben.
 * § 10 Abs 4 (Wandervölker dürfen nicht in das Schutzgebiet eingebracht werden): Verbot ohne Frist, nicht als Funktion geführt (Verstoß in § 12 Abs 1 Z 12).
@@ -98,9 +100,6 @@ theorem noe_beispiel_vatervoelker :
     vatervoelker 0 false = 0 := by
   decide
 
-/-- Die Fassung seit dem 1. Jänner 2015 (Stichtag der Kopfzeile). -/
-def stichtagFassung : Datum := ⟨2015, 1, 1⟩
-
 /-- Wie `vatervoelker`, aber für einen Stichtag: vor 2015 `none` (nicht geprüft). -/
 def vatervoelkerAm (stichtag : Datum) (koeniginnen : Nat) (inBetrieb : Bool) : Option Nat :=
   if stichtag.jahr < 2015 then none else some (vatervoelker koeniginnen inBetrieb)
@@ -116,7 +115,7 @@ theorem noe_vatervoelker_mono (a b : Nat) (h : a ≤ b) (betrieb : Bool) : vater
     exact Nat.max_le.mpr ⟨Nat.le_max_left _ _, Nat.le_trans h1 (Nat.le_max_right _ _)⟩
 
 /-- § 10 Abs 5: Die Frist „innerhalb eines Jahres ab Erlassung“ (Lesart: letzter Tag der Jahrestag, Verschiebung offen). Gibt die
-    Verbringung am Tag `verbringung` die Frist ein? `ja`, `nein` oder `offen` (Zählweise im Kopf). -/
+    Verbringung am Tag `verbringung` die Frist? `ja`, `nein` oder `offen` (Zählweise im Kopf). -/
 def standvoelkerFrist (erlassung verbringung : Datum) : Option Wertung :=
   if erlassung.jahr < 2000 then none
   else AustrianLawLean.Grundlagen.Bienenfrist.bisW (Datum.plusJahre erlassung 1) verbringung
@@ -128,15 +127,19 @@ theorem noe_beispiel_standvoelker :
     standvoelkerFrist ⟨1999, 3, 15⟩ ⟨2000, 3, 14⟩ = none := by
   decide +kernel
 
-/-- § 9 Abs 3: Eine Reinzuchtbelegstelle darf nicht bewilligt werden, wo Wanderimker die Tracht aufsuchen oder Forschungs-
-    einrichtungen beeinflusst würden. „Abgelegen“ und „möglichst bienenleer“ sind Wertungen; das Modell gibt nur die
-    Verbotsfälle, die als Tatsache feststehen (`trachtWanderimker`, `forschungBeeinflusst`), als `nein` aus. -/
-def bewilligungVerboten (trachtWanderimker forschungBeeinflusst : Bool) : Bool :=
-  trachtWanderimker || forschungBeeinflusst
+/-- § 9 Abs 3 Satz 2: Ist die Errichtung an diesem Ort verboten? Weil das Gebiet nachweislich von Wanderimkern aufgesucht wird
+    (Tatsache) oder eine Beeinflussung von Bienenständen oder Forschungseinrichtungen anzunehmen ist (Prognose, Wertung). `nein`
+    heißt nicht „bewilligungsfähig“: Abgelegenheit, Bienenleere (Satz 1) und § 11 sind nicht geprüft. -/
+def bewilligungVerboten (trachtWanderimker : Bool) (beeinflussung : Wertung) : Wertung :=
+  Wertung.oder (Wertung.ofBool trachtWanderimker) beeinflussung
 
-/-- Nicht-Leerheit: Die Tracht der Wanderimker verbietet die Bewilligung, auch wenn die Gegend sonst leer ist. -/
+/-- Nicht-Leerheit: jeder der beiden Verbotsgründe und die offene Prognose. -/
 theorem noe_beispiel_bewilligung :
-    bewilligungVerboten true false = true ∧ bewilligungVerboten false false = false := by
+    bewilligungVerboten true .nein = .ja ∧ bewilligungVerboten false .ja = .ja ∧ bewilligungVerboten false .nein = .nein ∧
+    bewilligungVerboten false .offen = .offen := by
   decide
+
+example : standvoelkerFrist ⟨2027, 3, 15⟩ ⟨2028, 3, 15⟩ = some .ja := by decide +kernel
+example : vatervoelkerAm ⟨2014, 12, 31⟩ 50 true = none ∧ vatervoelkerAm ⟨2015, 1, 1⟩ 50 true = some 10 := by decide
 
 end AustrianLawLean.NOeBZG.Schutzgebiet

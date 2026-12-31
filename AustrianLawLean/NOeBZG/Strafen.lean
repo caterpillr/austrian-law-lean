@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Datum
 # NÖ Bienenzuchtgesetz (NOeBZG): Strafen und Verwaltungsübertretungen (§ 12)
 
 Fassung: RIS, Landesrecht Niederösterreich, Fassung vom 31. Dezember 2026 (Gesetzesnummer `20000612`). Dokumentnummern:
-§ 12 `LNO40082344` (in Kraft seit 1. Jänner 2026; Fassung bis 31. Dezember 2025 (Fassung bis 2025, im Zwischenspeicher)), § 14 Abs 2 `LNO40082346`.
+§ 12 `LNO40082344` (in Kraft seit 1. Jänner 2026; Fassung bis 31. Dezember 2025: `LNO40004733`), § 14 Abs 2 `LNO40082346`.
 
 Fassung: § 12 (`LNO40082344`), Gesetzesnummer 20000612, Fassung vom 31. Dezember 2026.
 
@@ -20,11 +20,11 @@ Zitate (wörtlich, Fassung vom 31. Dezember 2026):
   am 1. Jänner 2026 in Kraft. Gleichzeitig tritt § 12 Abs. 1 Z 6 außer Kraft.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Wortlaut im Zwischenspeicher:
-`.ris-cache/LNO40082344.txt`, der Zwischenspeicher der Fassung bis 2025 (Fassung bis 2025), `.ris-cache/LNO40082346.txt`.
+`.ris-cache/LNO40082344.txt`, `.ris-cache/LNO40004733.txt` (Fassung bis 2025), `.ris-cache/LNO40082346.txt`.
 
 **Annahmen (Lesarten):**
 (1) Die Höchststrafe von 2 500 Euro gilt für jede Übertretung nach Abs 1 (Geldstrafe bis zu; die Betragsgrenze ist in Cent
-eingegeben, 250 000 Cent). Eine niedrigere Strafe ist immer zulässig.
+eingegeben, 250 000 Cent). Geprüft wird nur diese Obergrenze; die Mindeststrafe nach dem VStG ist nicht modelliert.
 (2) Für Taten vor dem 1. Jänner 2026 gilt die Wanderkarte-Übertretung (Z 6 alt) nur bei Einhaltung von § 1 Abs 2 VStG
 (mildere spätere Rechtslage). Das Modell antwortet dafür `none` und nicht „strafbar“ und nicht „straflos“, denn die Frage hängt von
 dem Zeitpunkt der Bestrafung ab, der nicht eingegeben wird.
@@ -41,17 +41,18 @@ der Fassung bis 2025 sind hier nicht gerechnet.
 
 Volltextsuche im RIS am 31. Dezember 2026 (LVwG, VwGH, VfGH, Justiz; Suchworte ‚Wanderbienenstand‘, ‚Bienenzuchtgesetz‘,
 ‚Belegstelle UND Bienen‘): zu § 12 nur LVwG NÖ 11. November 2025,
-LVwG-S-235/001-2025 (§ 5 und § 12 Abs 1 Z 4; dieser Tatbestand ist nicht modelliert, die Entscheidung nicht gelesen).
+LVwG-S-235/001-2025 (§ 5 und § 12 Abs 1 Z 4; dieser Tatbestand ist nicht modelliert).
 
 ## Befunde
 
-* Die Höchststrafe von 2 500 Euro ist in den Fassungen unverändert (`noe_beispiel_hoechststrafe`).
+* Die Obergrenze von 2 500 Euro (`noe_beispiel_hoechststrafe`) stand schon in der Fassung bis 2025 (`LNO40004733`).
 * Die Wanderkarte-Übertretung ist seit 2026 aufgehoben; für Taten davor bleibt die Frage offen (`noe_beispiel_wanderkarte`).
 
 ## Nicht modelliert
 
 * § 12 Abs 1 Z 1 bis 5 und 7 bis 17: die Tatbestände sind nur als Verweise geführt; ihre Voraussetzungen stehen in den Modulen
   `NOeBZG/Abstand`, `NOeBZG/Wanderung`, `NOeBZG/Schutzgebiet`.
+* § 13 (Zuständigkeit).
 * § 12 Abs 4 (Verfall bei erschwerenden Umständen): Wertung.
 * § 12 Abs 1 Z 8 alt: die Alternative ‚ohne im Besitz einer Wanderkarte‘ (Fassung bis 2025) ist nicht modelliert; die Fassung ab 2026 ist allein dargestellt.
 
@@ -70,13 +71,13 @@ def stichtag2026 : Datum := ⟨2026, 1, 1⟩
 /-- § 12 Abs 2: Die Geldstrafe ist höchstens 2 500 Euro, in Cent. -/
 def hoechststrafeCent : Nat := 250000
 
-/-- § 12 Abs 2: Ist die Geldstrafe von `betragCent` Cent zulässig? (Höchstgrenze, eine geringere Strafe ist immer zulässig.) -/
-def strafeZulaessig (betragCent : Nat) : Bool :=
+/-- § 12 Abs 2: Hält die Geldstrafe von `betragCent` Cent die Obergrenze ein? Die Mindeststrafe nach dem VStG ist nicht geprüft. -/
+def strafeImHoechstmass (betragCent : Nat) : Bool :=
   decide (betragCent ≤ hoechststrafeCent)
 
 /-- Nicht-Leerheit: 2 500 Euro sind zulässig, 2 500,01 Euro nicht. -/
 theorem noe_beispiel_hoechststrafe :
-    strafeZulaessig 250000 = true ∧ strafeZulaessig 250001 = false ∧ strafeZulaessig 0 = true := by
+    strafeImHoechstmass 250000 = true ∧ strafeImHoechstmass 250001 = false := by
   decide
 
 /-- § 12 Abs 1 Z 6 (Wanderkarte) ist seit 1. Jänner 2026 aufgehoben (§ 14 Abs 2). Für eine Tat ab diesem Tag gibt es diese

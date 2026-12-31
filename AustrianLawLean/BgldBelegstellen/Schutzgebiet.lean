@@ -79,14 +79,15 @@ def radiusMeter : Nat := 5000
 def imSchutzgebiet (abstandM : Nat) : Bool :=
   decide (abstandM ≤ radiusMeter)
 
-/-- § 2 Z 1: Eine neue Wanderung in das Schutzgebiet ist unzulässig. `zielImSchutz`: die Wanderung endet dort (Tatsache). -/
-def neueWanderungZulaessig (zielImSchutz : Bool) : Bool :=
-  !zielImSchutz
+/-- § 2 Z 1 Satz 2: Ist die neue Wanderung nach diesem Verbot unzulässig? `zielImSchutz`: sie endet im Schutzgebiet (Tatsache).
+    `false` heißt nur, dass dieses Verbot nicht greift. -/
+def neueWanderungVerboten (zielImSchutz : Bool) : Bool :=
+  zielImSchutz
 
-/-- § 2 Z 1 Satz 1: Ein Wandervolk, das bei Inkrafttreten im Schutzgebiet steht, darf nur bleiben, solange die Tracht dauert
-    (`trachtLaeuft`); mit ihrem Ende ist es sofort abzuziehen. -/
-def wandervolkDarfBleiben (trachtLaeuft : Bool) : Bool :=
-  trachtLaeuft
+/-- § 2 Z 1 Satz 1: Muss ein Wandervolk jetzt abziehen? Die Regel betrifft nur Völker, die bei Inkrafttreten im Schutzgebiet standen
+    (sonst `none`: für später eingebrachte gilt das Verbot neuer Wanderungen). Sie ziehen mit Beendigung der Tracht sofort ab. -/
+def wandervolkMussAbziehen (beiInkrafttretenDort trachtLaeuft : Bool) : Option Bool :=
+  if beiInkrafttretenDort then some (!trachtLaeuft) else none
 
 /-- § 2 Z 2: Standvölker sind innerhalb eines Jahres nach Inkrafttreten aus dem Schutzgebiet zu verbringen. Die Verbringung am Tag
     `verbringung` wahrt die Frist (`ja`), versäumt sie (`nein`), oder ist offen (Verschiebung, Kopf Nr. 2). `inkraft` ist eine
@@ -100,14 +101,15 @@ theorem bgld_beispiel_radius :
     imSchutzgebiet 4990 = true ∧ imSchutzgebiet 5000 = true ∧ imSchutzgebiet 5001 = false := by
   decide
 
-/-- Nicht-Leerheit: Eine neue Wanderung in das Schutzgebiet ist unzulässig; eine Wanderung, die daran vorbeiführt, ist es nicht. -/
+/-- Nicht-Leerheit: Das Verbot trifft die Wanderung in das Schutzgebiet, nicht die daran vorbei. -/
 theorem bgld_beispiel_wanderung :
-    neueWanderungZulaessig true = false ∧ neueWanderungZulaessig false = true := by
+    neueWanderungVerboten true = true ∧ neueWanderungVerboten false = false := by
   decide
 
-/-- Nicht-Leerheit: Ein Wandervolk darf nur bleiben, solange die Tracht läuft. -/
+/-- Nicht-Leerheit: Ein bei Inkrafttreten dort stehendes Volk bleibt während der Tracht und zieht danach ab. -/
 theorem bgld_beispiel_wandervolk :
-    wandervolkDarfBleiben true = true ∧ wandervolkDarfBleiben false = false := by
+    wandervolkMussAbziehen true true = some false ∧ wandervolkMussAbziehen true false = some true ∧
+    wandervolkMussAbziehen false false = none := by
   decide
 
 /-- Nicht-Leerheit: Inkrafttreten am 15. März 2027 — verbracht am 15. März 2028 (Mittwoch, ein Werktag) ist die Frist gewahrt

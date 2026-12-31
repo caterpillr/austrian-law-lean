@@ -5,8 +5,8 @@ import AustrianLawLean.Grundlagen.FristendeWerktag
 # NÖ Bienenzuchtgesetz (NOeBZG): Wanderung mit Bienen, Meldung und Untersagung (§ 6, § 8)
 
 Fassung: RIS, Landesrecht Niederösterreich, Fassung vom 31. Dezember 2026 (Gesetzesnummer `20000612`). Dokumentnummern:
-§ 6 `LNO40082338` (in Kraft seit 1. Jänner 2026), § 8 `LNO40082340` (in Kraft seit 1. Jänner 2026; Fassung bis 31. Dezember 2025
-(Fassung bis 2025, im Zwischenspeicher)), § 14 `LNO40082346`.
+§ 6 `LNO40082338` (in Kraft seit 1. Jänner 2026), § 8 `LNO40082340` (in Kraft seit 1. Jänner 2026; Fassung bis 31. Dezember 2025:
+`LNO40004729`), § 14 `LNO40082346`.
 
 Fassung: § 6 (`LNO40082338`), Gesetzesnummer 20000612, Fassung vom 31. Dezember 2026.
 
@@ -27,19 +27,20 @@ Zitate (wörtlich, Fassung vom 31. Dezember 2026):
   Aufstellung nicht fristgerecht gemeldet wurde und ein Untersagungsgrund vorliegt.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Wortlaut im Zwischenspeicher:
-`.ris-cache/LNO40082338.txt`, `.ris-cache/LNO40082340.txt`, der Zwischenspeicher der Fassung bis 2025 (Fassung bis 2025).
+`.ris-cache/LNO40082338.txt`, `.ris-cache/LNO40082340.txt`, `.ris-cache/LNO40004729.txt` (Fassung bis 2025).
 
 **Fassung vor 2026 (LGBl. Nr. 104/2025):** Bis 31. Dezember 2025 verlangte § 8 eine Wanderkarte (Vorlage einer Ausfertigung bei
 der Meldung; Untersagung auch, wenn keine gültige Wanderkarte vorgelegt wurde, Abs 2 Z 1). Diese Tatsache ist seit 1. Jänner 2026
-gestrichen. Das Modell beantwortet die Untersagung für Meldungen vor dem 1. Jänner 2026 mit `none`, weil die Wanderkarte-Tatsache
-hier nicht eingegeben wird. Die Meldefrist (Abs 1) und die Werktagsfrist (Abs 3) sind in beiden Fassungen gleich.
+gestrichen. Seuche und Gefahr waren schon damals Untersagungsgründe. Steht für eine Meldung vor dem 1. Jänner 2026 keiner von beiden
+fest, antwortet `untersagungsgrund` mit `none`, weil die Wanderkarte-Tatsache hier nicht eingegeben wird. Die Meldefrist (Abs 1) und die Werktagsfrist (Abs 3) sind in beiden Fassungen gleich.
 
 **Annahmen (Lesarten):**
 (1) Meldefrist (§ 8 Abs 1): `Grundlagen.Bienenfrist.vorlaufW 5`. Der letzte Tag, an dem gemeldet werden kann, ist der fünfte Tag
 vor der Zuwanderung; fällt er auf einen freien Tag, gilt die dortige Lesart (`offen`).
-(2) ‚Drei Werktage nach der Meldung‘ (§ 8 Abs 3): Werktage sind alle Tage außer Samstag, Sonntag und gesetzlichen Feiertagen
-(einschließlich Karfreitag und 24. Dezember nach § 33 Abs 2 AVG; **Lesart**, der Landesgesetz-Text nennt den Begriff nicht).
-Die Frist beginnt mit dem Tag nach der Meldung; das Ende der dritten Werktag ist der letzte Tag der Untersagungsfrist.
+(2) ‚Drei Werktage nach der Meldung‘ (§ 8 Abs 3): Das Gesetz sagt nicht, was ein Werktag ist. Die Frist beginnt mit dem Tag nach
+der Meldung. Das Modell rechnet zwei Enden: früh (Werktag ist jeder Tag außer Sonntag und Feiertag, also auch Samstag, Karfreitag
+und 24. Dezember) und spät (auch diese drei sind keine Werktage, wie bei der Verschiebung nach § 33 Abs 2 AVG). Was dazwischen
+liegt, ist `offen`.
 (3) Die Untersagung ist eine Tatsache der Eingabe (ausgesprochen oder nicht), keine Wertung.
 (4) Die Zustimmung und die Haftpflicht (§ 6 Z 1 und 2) sind Tatsachen bzw. Wertungen der Eingabe; „ausreichend“ ist eine Wertung.
 
@@ -60,10 +61,15 @@ NÖ Gesetzes in den angezeigten Normen. Entscheidungstexte nicht vollständig ge
 
 * Seit 1. Jänner 2026 entfällt die Wanderkarte; die Untersagung wegen fehlender Wanderkarte gibt es nicht mehr. Vor diesem Tag antwortet das Modell `none` (`noe_beispiel_untersagung`).
 * Die drei Werktage der Untersagungsfrist überspringen Feiertage: Im Mai 2027 verschiebt Christi Himmelfahrt das Ende vom Donnerstag auf den Freitag (`noe_beispiel_werktagsfrist`).
-* Eine Untersagung nach Fristablauf ändert nichts mehr: die Zuwanderung gilt dann als bewilligt (`noe_beispiel_werktagsfrist`).
+* Eine Untersagung nach dem späten Fristende ändert im Beispiel nichts: die Zuwanderung gilt als bewilligt (`noe_beispiel_werktagsfrist`).
+* Ob der Samstag ein Werktag ist, kann die Antwort ändern (`noe_beispiel_samstag`).
 
 ## Nicht modelliert
 
+* § 1 Abs 6 bis 8: ob ein Stand Wanderbienenstand und das Verbringen eine Wanderung ist, wird vorausgesetzt. Kein Wandern ist das
+  Verbringen anlässlich eines Erwerbs oder einer Veräußerung und im Radius von 5 km um den Heimbienenstand zur Entwicklung von
+  Ablegervölkern (§ 1 Abs 8).
+* § 10 Abs 4 (keine Wandervölker in ein Schutzgebiet).
 * § 6 Z 2: was eine ausreichende Haftpflicht ist (Wertung, nur als Eingabe).
 * § 8 Abs 1 Z 1 bis 5: Inhalt der schriftlichen Meldung (Pflichtangaben; nur Verweis).
 * § 8 Abs 4: Die Entfernung wird nur als Pflicht (Tatsachen) gerechnet, nicht die Zuständigkeit des Bürgermeisters.
@@ -71,22 +77,22 @@ NÖ Gesetzes in den angezeigten Normen. Entscheidungstexte nicht vollständig ge
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 6 und 8 NÖ Bienenzuchtgesetz, Wanderung mit Bienen, Meldung und Untersagung | `noe_beispiel_wanderung`, `noe_beispiel_meldefrist`, `noe_beispiel_untersagung`, `noe_beispiel_werktagsfrist`, `noe_beispiel_entfernung`
+-- Modultabelle: §§ 6 und 8 NÖ Bienenzuchtgesetz, Wanderung mit Bienen, Meldung und Untersagung | `noe_beispiel_wanderung`, `noe_beispiel_meldefrist`, `noe_beispiel_untersagung`, `noe_beispiel_werktagsfrist`, `noe_beispiel_samstag`, `noe_beispiel_entfernung`
 
 namespace AustrianLawLean.NOeBZG.Wanderung
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- § 6: Zulässig ist die Wanderung, wenn die Zustimmung des Grundeigentümers eingeholt und eine ausreichende Haftpflicht
-    abgeschlossen ist. Die Zustimmung ist eine Tatsache; `Wertung.und` liefert `nein`, sobald eine Voraussetzung fehlt, und
-    `offen` nur, wenn die Haftpflicht offen ist (`ausreichend` ist eine Wertung, § 6 Z 2). -/
-def wanderungZulaessig (zustimmung : Bool) (haftpflicht : Wertung) : Wertung :=
+/-- § 6: Die zwei Voraussetzungen der Wanderung, Zustimmung des Grundeigentümers und ausreichende Haftpflicht. `ja` heißt nur, dass
+    § 6 nicht entgegensteht; Meldung und Untersagung (§ 8) und das Schutzgebiet (§ 10 Abs 4) sind nicht geprüft. -/
+def wanderungNachParagraf6 (zustimmung : Bool) (haftpflicht : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool zustimmung) haftpflicht
 
-/-- Nicht-Leerheit: ohne Zustimmung ist die Wanderung nie zulässig, auch bei ausreichender Haftpflicht. -/
+/-- Nicht-Leerheit: ohne Zustimmung oder ohne ausreichende Haftpflicht steht § 6 entgegen. -/
 theorem noe_beispiel_wanderung :
-    wanderungZulaessig false .ja = .nein ∧ wanderungZulaessig true .ja = .ja ∧ wanderungZulaessig true .offen = .offen := by
+    wanderungNachParagraf6 false .ja = .nein ∧ wanderungNachParagraf6 true .nein = .nein ∧
+    wanderungNachParagraf6 true .ja = .ja ∧ wanderungNachParagraf6 true .offen = .offen := by
   decide
 
 /-- Die Fassung des LGBl. Nr. 104/2025 gilt seit 1. Jänner 2026 (Stichtag für § 8 Abs 2). -/
@@ -110,60 +116,90 @@ theorem noe_beispiel_meldefrist :
   decide +kernel
 
 /-- § 8 Abs 2: Die Aufstellung ist zu untersagen, wenn eine anzeigepflichtige Seuche im Umkreis von 3 km festgestellt ist oder die
-    Sicherheit gefährdet wäre. Die Fassung ab 1. Jänner 2026 (Tatsachen `seucheIn3km`, `sicherheitGefaehrdet`); für Meldungen
-    davor `none`, weil dort die Wanderkarte-Tatsache der alten Fassung fehlt (Kopf). -/
-def untersagungsgrund (meldung : Datum) (seucheIn3km sicherheitGefaehrdet : Bool) : Option Bool :=
-  if meldung.jahr < 2000 || meldung.toTag < stichtag2026.toTag then none
-  else some (seucheIn3km || sicherheitGefaehrdet)
+    Sicherheit gefährdet würde (Prognose, darum eine Wertung). Für Meldungen vor dem 1. Jänner 2026 kam die Wanderkarte dazu: steht
+    dort weder Seuche noch Gefahr fest, `none`. -/
+def untersagungsgrund (meldung : Datum) (seucheIn3km : Bool) (sicherheitGefaehrdet : Wertung) : Option Wertung :=
+  if meldung.jahr < 2000 || !meldung.gueltig then none
+  else
+    let grund := Wertung.oder (Wertung.ofBool seucheIn3km) sicherheitGefaehrdet
+    if meldung.toTag < stichtag2026.toTag then (if grund = .ja then some .ja else none)
+    else some grund
 
-/-- Nicht-Leerheit: Vor dem 1. Jänner 2026 `none`; danach gilt der Grund oder nicht. -/
+/-- Nicht-Leerheit: beide Gründe, die offene Prognose und die alte Fassung. -/
 theorem noe_beispiel_untersagung :
-    untersagungsgrund ⟨2025, 12, 31⟩ false false = none ∧ untersagungsgrund ⟨2026, 1, 1⟩ false false = some false ∧
-    untersagungsgrund ⟨2026, 1, 1⟩ true false = some true := by
+    untersagungsgrund ⟨2025, 12, 31⟩ false .nein = none ∧ untersagungsgrund ⟨2025, 6, 1⟩ true .nein = some .ja ∧
+    untersagungsgrund ⟨2026, 1, 1⟩ false .nein = some .nein ∧ untersagungsgrund ⟨2026, 1, 1⟩ true .nein = some .ja ∧
+    untersagungsgrund ⟨2026, 1, 1⟩ false .ja = some .ja ∧ untersagungsgrund ⟨2026, 1, 1⟩ false .offen = some .offen := by
   decide +kernel
 
-/-- Der nächste Werktag ab `t` (einschließlich), nach § 33 Abs 2 AVG gerechnet (Lesart, Kopf Nr. 2). -/
+/-- Der nächste Tag ab `t` (einschließlich), wenn Samstag, Karfreitag und 24. Dezember keine Werktage sind (späte Lesart). -/
 def naechsterWerktag (t : Nat) : Nat :=
   AustrianLawLean.Grundlagen.Fristende.werktagAvg t
 
-/-- § 8 Abs 3: Das Ende der Untersagungsfrist ist der dritte Werktag nach dem Tag der Meldung (als Tageszahl). -/
-def untersagungsfristEnde (meldung : Datum) : Option Nat :=
-  if meldung.jahr < 2000 then none
-  else some (naechsterWerktag (naechsterWerktag (naechsterWerktag (meldung.toTag + 1) + 1) + 1))
+/-- Der nächste Tag ab `t`, der weder Sonntag noch gesetzlicher Feiertag ist (frühe Lesart: der Samstag zählt). -/
+def naechsterWerktagMitSamstag (t : Nat) : Nat :=
+  (((List.range 10).map (t + ·)).find? fun d =>
+    decide (AustrianLawLean.AVG.Fristen.wtNr d ≠ 6) &&
+      !AustrianLawLean.Grundlagen.Fristende.anerkannterFeiertag (AustrianLawLean.Grundlagen.Fristende.argKalender .nein) d).getD (t + 10)
 
-/-- § 8 Abs 3: Ist die Zuwanderung am Tag `tag` bewilligt? `untersagtAm` ist der Tag der Untersagung, falls sie ausgesprochen
-    wurde. Eine Untersagung bis zum Ende der Frist (einschließlich) ergibt `nein`; eine spätere ändert nichts (dann gilt die
-    Zuwanderung als bewilligt). `ja`, wenn die Frist am Tag `tag` abgelaufen ist und keine Untersagung kam; sonst `offen`. -/
+/-- § 8 Abs 3: der dritte Werktag nach dem Tag der Meldung in der gewählten Zählweise (als Tageszahl). -/
+def dritterWerktag (naechster : Nat → Nat) (meldung : Datum) : Nat :=
+  naechster (naechster (naechster (meldung.toTag + 1) + 1) + 1)
+
+/-- § 8 Abs 3: Ist die Zuwanderung am Tag `tag` bewilligt? `untersagtAm` ist der Tag der Untersagung. Eine Untersagung bis zum frühen
+    Fristende ergibt `nein`, eine zwischen frühem und spätem Ende `offen`, eine spätere ändert nichts. `ja` erst, wenn auch das späte
+    Ende vorbei ist. Eine Untersagung vor der Meldung ist eine unmögliche Eingabe (`offen`). -/
 def zuwanderungBewilligt (meldung tag : Datum) (untersagtAm : Option Datum) : Wertung :=
-  if tag.jahr < 2000 || fruehjahr2020 meldung || fruehjahr2020 tag then .offen
-  else match untersagungsfristEnde meldung with
-    | none => .offen
-    | some ende =>
-      if fruehjahr2020 (Datum.ofTag ende) then .offen
-      else match untersagtAm with
-        | some d => if d.toTag ≤ ende && d.toTag ≤ tag.toTag then .nein
-                    else if ende < tag.toTag then .ja else .offen
-        | none => if ende < tag.toTag then .ja else .offen
+  if tag.jahr < 2000 || meldung.jahr < 2000 || !meldung.gueltig || !tag.gueltig || fruehjahr2020 meldung || fruehjahr2020 tag then .offen
+  else
+    let frueh := dritterWerktag naechsterWerktagMitSamstag meldung
+    let spaet := dritterWerktag naechsterWerktag meldung
+    if fruehjahr2020 (Datum.ofTag spaet) then .offen
+    else
+      let ohne : Wertung := if spaet < tag.toTag then .ja else .offen
+      match untersagtAm with
+      | none => ohne
+      | some d =>
+        if d.toTag < meldung.toTag || !d.gueltig then .offen
+        else if tag.toTag < d.toTag then ohne
+        else if d.toTag ≤ frueh then .nein
+        else if d.toTag ≤ spaet then .offen
+        else ohne
 
 /-- Nicht-Leerheit mit Feiertag: Gemeldet am Montag, 3. Mai 2027, endet die Frist am Freitag, 7. Mai 2027: Dienstag, Mittwoch und
     (nach dem Feiertag am Donnerstag, 6. Mai, Christi Himmelfahrt) Freitag sind die drei Werktage. -/
 theorem noe_beispiel_werktagsfrist :
-    untersagungsfristEnde ⟨2027, 5, 3⟩ = some (Datum.mk 2027 5 7).toTag ∧
+    dritterWerktag naechsterWerktag ⟨2027, 5, 3⟩ = (Datum.mk 2027 5 7).toTag ∧
+    dritterWerktag naechsterWerktagMitSamstag ⟨2027, 5, 3⟩ = (Datum.mk 2027 5 7).toTag ∧
     zuwanderungBewilligt ⟨2027, 5, 3⟩ ⟨2027, 5, 7⟩ none = .offen ∧
     zuwanderungBewilligt ⟨2027, 5, 3⟩ ⟨2027, 5, 10⟩ none = .ja ∧
     zuwanderungBewilligt ⟨2027, 5, 3⟩ ⟨2027, 5, 10⟩ (some ⟨2027, 5, 10⟩) = .ja ∧
-    zuwanderungBewilligt ⟨2027, 5, 3⟩ ⟨2027, 5, 10⟩ (some ⟨2027, 5, 7⟩) = .nein := by
+    zuwanderungBewilligt ⟨2027, 5, 3⟩ ⟨2027, 5, 10⟩ (some ⟨2027, 5, 7⟩) = .nein ∧
+    zuwanderungBewilligt ⟨2027, 5, 3⟩ ⟨2027, 5, 10⟩ (some ⟨2027, 5, 1⟩) = .offen ∧
+    zuwanderungBewilligt ⟨2020, 4, 1⟩ ⟨2020, 5, 10⟩ none = .offen := by
   decide +kernel
 
-/-- § 8 Abs 4: Die Entfernung ist anzuordnen, wenn die Aufstellung nicht fristgerecht gemeldet wurde und ein Untersagungsgrund
-    vorliegt (Tatsachen). -/
-def entfernungAnzuordnen (fristgerecht untersagungsgrund : Bool) : Bool :=
-  !fristgerecht && untersagungsgrund
+/-- Die Samstagsfrage: Gemeldet am Donnerstag, 20. Mai 2027, endet die Frist mit dem Samstag als Werktag am Montag, 24. Mai, sonst
+    am Dienstag, 25. Mai. Eine Untersagung am 25. Mai lässt die Antwort offen. -/
+theorem noe_beispiel_samstag :
+    dritterWerktag naechsterWerktagMitSamstag ⟨2027, 5, 20⟩ = (Datum.mk 2027 5 24).toTag ∧
+    dritterWerktag naechsterWerktag ⟨2027, 5, 20⟩ = (Datum.mk 2027 5 25).toTag ∧
+    zuwanderungBewilligt ⟨2027, 5, 20⟩ ⟨2027, 5, 26⟩ (some ⟨2027, 5, 25⟩) = .offen ∧
+    zuwanderungBewilligt ⟨2027, 5, 20⟩ ⟨2027, 5, 26⟩ (some ⟨2027, 5, 24⟩) = .nein ∧
+    zuwanderungBewilligt ⟨2027, 5, 20⟩ ⟨2027, 5, 26⟩ none = .ja := by
+  decide +kernel
 
-/-- Nicht-Leerheit: Nur eine verspätete Meldung mit Untersagungsgrund verlangt die Entfernung. -/
+example : meldefristW ⟨2020, 4, 1⟩ ⟨2020, 5, 20⟩ = some .offen ∧ meldefristW ⟨1999, 5, 3⟩ ⟨1999, 5, 8⟩ = none := by decide +kernel
+
+/-- § 8 Abs 4: Besteht nach dieser Bestimmung die Pflicht, die Entfernung anzuordnen? Sie verlangt eine nicht fristgerechte Meldung
+    und einen Untersagungsgrund. `nein` heißt nur, dass Abs 4 keine Pflicht begründet. -/
+def entfernungspflicht (fristgerecht untersagungsgrund : Wertung) : Wertung :=
+  Wertung.und fristgerecht.nicht untersagungsgrund
+
+/-- Nicht-Leerheit: Nur eine verspätete Meldung mit Untersagungsgrund löst die Pflicht aus; offene Vorfragen bleiben offen. -/
 theorem noe_beispiel_entfernung :
-    entfernungAnzuordnen false true = true ∧ entfernungAnzuordnen true true = false ∧
-    entfernungAnzuordnen false false = false := by
+    entfernungspflicht .nein .ja = .ja ∧ entfernungspflicht .ja .ja = .nein ∧ entfernungspflicht .nein .nein = .nein ∧
+    entfernungspflicht .offen .ja = .offen ∧ entfernungspflicht .nein .offen = .offen := by
   decide
 
 end AustrianLawLean.NOeBZG.Wanderung

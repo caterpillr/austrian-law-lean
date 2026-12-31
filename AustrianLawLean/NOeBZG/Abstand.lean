@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # NÖ Bienenzuchtgesetz (NOeBZG): Mindestabstände der Bienenstände und Wanderbienenstände (§ 2, § 7)
@@ -28,8 +29,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Die W
 **Annahmen (Lesarten):**
 (1) Der Abstand wird von der Flugöffnung aus gemessen (§ 2 Abs 1 Satz 1); die Eingabe ist ein Abstand in ganzen Metern.
 (2) § 2 Abs 2 Satz 3 („Unter diesen Voraussetzungen kann auch der gegenüber anderen Grundstücken einzuhaltende Abstand auf 4 m
-verringert werden“) wird auf die 5 m der übrigen Seiten zu anderen Grundstücken bezogen (**Lesart**). Ob auch die 10 m gegenüber
-der Flugfront auf 4 m sinken, sagt der Wortlaut nicht; das Modell lässt sie bei 10 m.
+verringert werden“) wird auf die 5 m der übrigen Seiten zu anderen Grundstücken bezogen (**Lesart**). Der Satz kann aber auch die 10 m an der
+Flugfront erfassen: Mit Hindernis antwortet `genuegt` dort für 4 bis 9 m `offen`.
 (3) „Kann … verringert werden“ ist eine Befugnis: Mit dem Hindernis darf der Mindestabstand auf den genannten Wert sinken,
 ohne Hindernis gilt er unverändert (kein Gegenschluss auf andere Fälle).
 (4) Das Hindernis ist eine Tatsache (Eingabe), keine Wertung. Die Beispiele („Mauer, Planke, dichte Pflanzung“) sind nicht
@@ -39,7 +40,7 @@ abschließend.
 ## Geltungsbeginn
 
 Die Fassung gilt für § 2 und § 7 seit 1. Jänner 2015 (RIS-Erfassungsstichtag; beide unverändert seit diesem Tag). Ältere
-Fassungen sind nicht geprüft: Das Modell antwortet nur für die heutige Fassung und enthält keinen Stichtag.
+Fassungen sind nicht geprüft: `genuegtAm` antwortet vor 2015 `none`.
 
 ## Rechtsprechung
 
@@ -49,9 +50,9 @@ NÖ Gesetzes in den angezeigten Normen. Entscheidungstexte nicht vollständig ge
 
 ## Befunde
 
-* Die Mindestabstände von 10 m (Flugfront), 5 m (übrige Seiten) und 15 m (Verkehrsfläche) gelten ohne Hindernis; ein Hindernis nach § 2 Abs 2 senkt sie nur auf die dort genannten Werte (`noe_hindernis_senkt`, `noe_beispiel_verkehrsflaeche`).
+* Die Mindestabstände von 10 m (Flugfront), 5 m (übrige Seiten) und 15 m (Verkehrsfläche) gelten ohne Hindernis; ein Hindernis nach § 2 Abs 2 erhöht keinen davon (`noe_hindernis_senkt`); die verringerten Werte zeigen `noe_beispiel_verkehrsflaeche` und `noe_beispiel_hindernis_grundgrenze`.
 * Ein Wanderbienenstand unter 200 m genügt nur mit Vereinbarung aller Nachbarn (`noe_beispiel_wanderstand`).
-* Offen bleibt die Lesart Nr. 2: ob die 10 m gegenüber der Flugfront mit dem Hindernis ebenfalls sinken. Das Modell rechnet die engere Lesart (10 m bleiben); die weitere (4 m) ist nicht als Gegenfunktion gerechnet und steht als offener Punkt im PR-Text.
+* Ob mit Hindernis auch die 10 m an der Flugfront auf 4 m sinken, ist offen (Lesart Nr. 2, `noe_beispiel_flugfront`).
 
 ## Nicht modelliert
 
@@ -67,6 +68,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.NOeBZG.Abstand
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Die Lage des Bienenstands zur Grenze, die der Abstand misst (§ 2 Abs 1 und Abs 2). Ob eine Grenze eine öffentliche
     Verkehrsfläche ist, ist eine Tatsache der Eingabe. -/
@@ -90,43 +92,52 @@ def mindestMeter (lage : Lage) (hindernis : Bool) : Nat :=
   | .verkehrsflaecheFlugfront => if hindernis then 10 else 15
   | .verkehrsflaecheUebrige => if hindernis then 4 else 15
 
-/-- Genügt ein Abstand von `abstand` Metern der Vorschrift für diese Lage? Die Grenze zählt mit (‚mindestens‘). -/
-def genuegt (lage : Lage) (hindernis : Bool) (abstand : Nat) : Bool :=
-  decide (mindestMeter lage hindernis ≤ abstand)
-
-/-- Die Fassung seit dem 1. Jänner 2015 (Stichtag der Kopfzeile; vor diesem Tag nicht geprüft). -/
-def stichtagFassung : Datum := ⟨2015, 1, 1⟩
+/-- Genügt ein Abstand von `abstand` Metern der Vorschrift für diese Lage? Die Grenze zählt mit (‚mindestens‘). An der Flugfront
+    zur Grundgrenze ist mit Hindernis für 4 bis 9 m offen, ob § 2 Abs 2 letzter Satz die 10 m senkt (Lesart Nr. 2). -/
+def genuegt (lage : Lage) (hindernis : Bool) (abstand : Nat) : Wertung :=
+  if mindestMeter lage hindernis ≤ abstand then .ja
+  else if lage = .grundgrenzeFlugfront ∧ hindernis = true ∧ 4 ≤ abstand then .offen
+  else .nein
 
 /-- Wie `genuegt`, aber für einen Stichtag: vor 2015 `none` (nicht geprüft), sonst die heutige Vorschrift. -/
-def genuegtAm (stichtag : Datum) (lage : Lage) (hindernis : Bool) (abstand : Nat) : Option Bool :=
+def genuegtAm (stichtag : Datum) (lage : Lage) (hindernis : Bool) (abstand : Nat) : Option Wertung :=
   if stichtag.jahr < 2015 then none else some (genuegt lage hindernis abstand)
 
+example : genuegtAm ⟨2014, 12, 31⟩ .grundgrenzeUebrige false 5 = none ∧ genuegtAm ⟨2015, 1, 1⟩ .grundgrenzeUebrige false 5 = some .ja := by decide
+
 /-- Was bei einem Abstand genügt, genügt auch bei jedem größeren. -/
-theorem noe_genuegt_mono (lage : Lage) (hindernis : Bool) (a b : Nat) (h : genuegt lage hindernis a = true) (hab : a ≤ b) :
-    genuegt lage hindernis b = true := by
+theorem noe_genuegt_mono (lage : Lage) (hindernis : Bool) (a b : Nat) (h : genuegt lage hindernis a = .ja) (hab : a ≤ b) :
+    genuegt lage hindernis b = .ja := by
   unfold genuegt at h ⊢
-  simp only [decide_eq_true_eq] at h ⊢
-  omega
+  by_cases ha : mindestMeter lage hindernis ≤ a
+  · rw [ite_eq_left (Nat.le_trans ha hab)]
+  · rw [ite_eq_right ha] at h
+    split at h <;> exact absurd h (by decide)
 
 /-- Ein Hindernis verringert den Mindestabstand nie; es erlaubt nur, mit weniger Abstand zu bauen. -/
 theorem noe_hindernis_senkt (lage : Lage) : mindestMeter lage true ≤ mindestMeter lage false := by
   cases lage <;> simp [mindestMeter] <;> omega
 
-/-- Nicht-Leerheit: Mit 9 m zur Grundgrenze an der Flugfront genügt es nicht, mit 10 m schon. -/
+/-- Nicht-Leerheit: Ohne Hindernis genügen an der Flugfront 9 m nicht, 10 m schon; mit Hindernis ist 4 bis 9 m offen, 3 m nicht genug. -/
 theorem noe_beispiel_flugfront :
-    genuegt .grundgrenzeFlugfront false 9 = false ∧ genuegt .grundgrenzeFlugfront false 10 = true := by
+    genuegt .grundgrenzeFlugfront false 9 = .nein ∧ genuegt .grundgrenzeFlugfront false 10 = .ja ∧
+    genuegt .grundgrenzeFlugfront true 9 = .offen ∧ genuegt .grundgrenzeFlugfront true 4 = .offen ∧
+    genuegt .grundgrenzeFlugfront true 3 = .nein := by
   decide
 
-/-- Nicht-Leerheit: Gegenüber einer Verkehrsfläche genügen 4 m nur mit Hindernis; 14 m genügen ohne nicht, 15 m schon. -/
+/-- Nicht-Leerheit: Gegenüber einer Verkehrsfläche genügen mit Hindernis an der Flugfront 10 m, an den übrigen Seiten 4 m; ohne
+    Hindernis braucht es 15 m. -/
 theorem noe_beispiel_verkehrsflaeche :
-    genuegt .verkehrsflaecheUebrige true 4 = true ∧ genuegt .verkehrsflaecheUebrige false 4 = false ∧
-    genuegt .verkehrsflaecheFlugfront false 14 = false ∧ genuegt .verkehrsflaecheFlugfront false 15 = true := by
+    genuegt .verkehrsflaecheUebrige true 4 = .ja ∧ genuegt .verkehrsflaecheUebrige true 3 = .nein ∧
+    genuegt .verkehrsflaecheUebrige false 4 = .nein ∧ genuegt .verkehrsflaecheFlugfront true 10 = .ja ∧
+    genuegt .verkehrsflaecheFlugfront true 9 = .nein ∧ genuegt .verkehrsflaecheFlugfront false 14 = .nein ∧
+    genuegt .verkehrsflaecheFlugfront false 15 = .ja := by
   decide
 
 /-- Nicht-Leerheit für § 2 Abs 2: Mit Hindernis genügen 4 m zu einem anderen Grundstück, ohne Hindernis 4 m nicht (5 m schon). -/
 theorem noe_beispiel_hindernis_grundgrenze :
-    genuegt .grundgrenzeUebrige true 4 = true ∧ genuegt .grundgrenzeUebrige false 4 = false ∧
-    genuegt .grundgrenzeUebrige false 5 = true := by
+    genuegt .grundgrenzeUebrige true 4 = .ja ∧ genuegt .grundgrenzeUebrige false 4 = .nein ∧
+    genuegt .grundgrenzeUebrige false 5 = .ja := by
   decide
 
 /-- § 7 Abs 1 und Abs 2: Ein Wanderbienenstand steht mindestens 200 m (Luftlinie) von anderen Bienenständen, außer alle Nachbarn
