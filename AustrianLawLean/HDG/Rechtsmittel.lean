@@ -120,7 +120,9 @@ def beruehrtFruehjahr2020 (beginn ende : Datum) : Bool :=
   Datum.le beginn ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 22⟩ ende
 
 /-- Rechtzeitigkeit einer Eingabe des Beschuldigten binnen `tage` Tagen ab `beginn` (§§ 32 Abs 2 und 33 Abs 2 AVG über § 23 HDG).
-    Eine Eingabe vor `beginn` ist `offen`. -/
+    Eine Eingabe vor `beginn` ist `offen`. `eingebracht` ist der Tag, an dem die Eingabe auf den Dienstweg oder zur Post
+    gegeben wird; die Tage des Dienstweges zählen so nicht mit (§ 31 HDG).
+    @key 20008766/p31/t1 -/
 def binnenTagen (tage : Nat) (beginn eingebracht : Datum) : Wertung :=
   if Datum.lt eingebracht beginn then .offen
   else
