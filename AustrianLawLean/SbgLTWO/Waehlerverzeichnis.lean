@@ -63,7 +63,8 @@ diesen Bestimmungen.
 
 Die Führung der Verzeichnisse und Muster (§ 23), Abschriften der Auslandsevidenz (§ 22a Abs 7 und 8), Kundmachungsinhalt
 (§ 25 Abs 2), Richtigstellung nach Rechtskraft (§ 30 Abs 2 und 3), Abschluss und Zahlenmeldungen (§§ 32, 32a),
-die Online-Prüfung nach § 25 Abs 3 in der Fassung 2027.
+die Online-Prüfung nach § 25 Abs 3 in der Fassung 2027; die Wiederholungswahl nach Aufhebung (§§ 103 bis 105: altes
+Verzeichnis unverändert).
 -/
 
 -- Modultabelle: §§ 22a, 24, 25, 27, 28, 29, 30, 31 Salzburger Landtagswahlordnung 1998 (Wählerverzeichnis, bis 2026 und ab 2027) | `antrag_nach_einsicht_unzulaessig`, `abschriften_spaeter_ab_2027`, `evidenz_nach_zehn_jahren_nie`
