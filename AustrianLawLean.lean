@@ -3212,6 +3212,7 @@ import AustrianLawLean.Fragen.SpitalsalltagUndLeitung
 import AustrianLawLean.Fragen.SpitalUndAmbulatorium
 import AustrianLawLean.Fragen.SpitalUndBundesgeld
 import AustrianLawLean.Fragen.Staatsbuergerschaft
+import AustrianLawLean.Fragen.StadtrechteRest
 import AustrianLawLean.Fragen.Starkstromwege
 import AustrianLawLean.Fragen.StartUpBeteiligung
 import AustrianLawLean.Fragen.StatistikGeodaten1
@@ -4106,6 +4107,8 @@ import AustrianLawLean.IGL2027.Rechtsschutz
 import AustrianLawLean.IGL2027.Strafen
 import AustrianLawLean.IngG.Durchfuehrung2018
 import AustrianLawLean.IngG.Ingenieurgesetz2017
+import AustrianLawLean.InnsbruckStR.Gemeinderat
+import AustrianLawLean.InnsbruckStR.Sitzung
 import AustrianLawLean.IntG.Strafen
 import AustrianLawLean.IntG.Vereinbarung
 import AustrianLawLean.IntG.Zielgruppen
@@ -6248,6 +6251,7 @@ import AustrianLawLean.StmkGVG.Genehmigung
 import AustrianLawLean.StmkGWO.Wahlrecht
 import AustrianLawLean.StmkGWO.Wahlvorschlag
 import AustrianLawLean.StmkHebAG.Pruefintervalle
+import AustrianLawLean.StmkHeilpaed.Organisation
 import AustrianLawLean.StmkHSchG.Hinweisgeber
 import AustrianLawLean.StmkJagdG.Abschuss
 import AustrianLawLean.StmkJagdG.Grund

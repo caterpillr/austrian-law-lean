@@ -1,6 +1,9 @@
 {
   "land": "Kärnten",
   "gesetzesnummer": "20000113",
+  "indizes": [
+    "55 Kulturförderung"
+  ],
   "normen": [
     {
       "kurz": "K-KulturFG",
