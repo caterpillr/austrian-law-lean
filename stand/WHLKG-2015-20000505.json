@@ -306,6 +306,185 @@
       "dateien": [
         "AustrianLawLean/Aufbewahrung/WHLKG.lean"
       ]
+    },
+    {
+      "kurz": "WHLKG 2015",
+      "gesetzesnummer": "20000505",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40010904",
+      "hash": "sha256:8c7a1ba5acd48759b53fe845548276b857c55190a30ffe4f0d62328af6bfb793",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WHLKG/Inverkehrbringen.lean"
+      ]
+    },
+    {
+      "kurz": "WHLKG 2015",
+      "gesetzesnummer": "20000505",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40010905",
+      "hash": "sha256:09787be1c4f68e2834827127b3020359d036527288e004cee7ccd987793d9c35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WHLKG/Inverkehrbringen.lean"
+      ]
+    },
+    {
+      "kurz": "WHLKG 2015",
+      "gesetzesnummer": "20000505",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40010906",
+      "hash": "sha256:b62854d8c2f27cad569d60267811c782ed9aec25ffb80725bc48d0e04dda0e17",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WHLKG/Inverkehrbringen.lean"
+      ]
+    },
+    {
+      "kurz": "WHLKG 2015",
+      "gesetzesnummer": "20000505",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LWI40010907",
+      "hash": "sha256:64a50c2a36634a8d5dc87c4ca28135b8967f374afc55c2196d25f00bce186127",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WHLKG/Inverkehrbringen.lean"
+      ]
+    },
+    {
+      "kurz": "WHLKG 2015",
+      "gesetzesnummer": "20000505",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LWI40012084",
+      "hash": "sha256:b156a01c1b11a5b18aa9c6a8082b9580b5b68d6cd295a14967a0dadc0956d8ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WHLKG/Inverkehrbringen.lean"
+      ]
+    },
+    {
+      "kurz": "WHLKG 2015",
+      "gesetzesnummer": "20000505",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LWI40010911",
+      "hash": "sha256:dfd34746b30520a2cfdcd7713accd11503c30c44319d71c48f78c86247ffea70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WHLKG/Inverkehrbringen.lean"
+      ]
+    },
+    {
+      "kurz": "WHLKG 2015",
+      "gesetzesnummer": "20000505",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LWI40012086",
+      "hash": "sha256:aa598c072449b10a329f2b2b9ff9ec1a606fbffeef6f1b001e1f4f5eb997a33d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WHLKG/Inverkehrbringen.lean"
+      ]
+    },
+    {
+      "kurz": "WHLKG 2015",
+      "gesetzesnummer": "20000505",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "11d",
+      "dokumentnummer": "LWI40012099",
+      "hash": "sha256:2976695ea9fa23c9550544c124083d6b6f4fe6294c76772f2a11a899be2ea09a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WHLKG/Inverkehrbringen.lean"
+      ]
+    },
+    {
+      "kurz": "WHLKG 2015",
+      "gesetzesnummer": "20000505",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "11f",
+      "dokumentnummer": "LWI40012101",
+      "hash": "sha256:0b784635766557370f6f6c9943247936a8f3aa454b910f599b7f2c3f90010bb5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WHLKG/Inverkehrbringen.lean"
+      ]
+    },
+    {
+      "kurz": "WHLKG 2015",
+      "gesetzesnummer": "20000505",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LWI40018233",
+      "hash": "sha256:650f461ca4f4c5ec42bdd0bf818950cfbc6739bc47ff2c718a793abce7279387",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WHLKG/Pruefberechtigte.lean"
+      ],
+      "historisch": [
+        "LWI40010928",
+        "LWI40012109"
+      ]
+    },
+    {
+      "kurz": "WHLKG 2015",
+      "gesetzesnummer": "20000505",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LWI40018234",
+      "hash": "sha256:ad7bc26a498f437b531f67f4afe36d1d06ebe72f3f4f1584467642019faf3cbe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WHLKG/Pruefberechtigte.lean"
+      ],
+      "historisch": [
+        "LWI40010929",
+        "LWI40013296"
+      ]
+    },
+    {
+      "kurz": "WHLKG 2015",
+      "gesetzesnummer": "20000505",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LWI40013298",
+      "hash": "sha256:be03e3eb6c0e522f13ca47e01747f2780d06b0d7c2112df3985e8cac623b721a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WHLKG/Pruefberechtigte.lean"
+      ],
+      "historisch": [
+        "LWI40012093"
+      ]
     }
   ]
 }

@@ -2532,6 +2532,9 @@ import AustrianLawLean.ForstG.Betreten
 import AustrianLawLean.ForstG.Bewuchshoehe
 import AustrianLawLean.ForstG.Deckungsschutz
 import AustrianLawLean.ForstG.Faellung
+import AustrianLawLean.ForstG.Feststellung
+import AustrianLawLean.ForstG.Fristen
+import AustrianLawLean.ForstG.Genossenschaft
 import AustrianLawLean.ForstG.Rodung
 import AustrianLawLean.ForstG.Rodungsanmeldung
 import AustrianLawLean.ForstG.Strafen
@@ -2539,6 +2542,7 @@ import AustrianLawLean.ForstG.Teilung
 import AustrianLawLean.ForstG.Wald
 import AustrianLawLean.ForstG.WaldAllaussagen
 import AustrianLawLean.ForstG.Waldboden
+import AustrianLawLean.ForstG.Waldbrandkosten
 import AustrianLawLean.ForstG.Wiederbewaldung
 import AustrianLawLean.ForstG.WiederbewaldungAllaussagen
 import AustrianLawLean.FPG.Abschiebung
@@ -2740,6 +2744,7 @@ import AustrianLawLean.Fragen.Energieabgaben
 import AustrianLawLean.Fragen.EnergiearmutKwk
 import AustrianLawLean.Fragen.Energieausweis
 import AustrianLawLean.Fragen.Energiegemeinschaften
+import AustrianLawLean.Fragen.EntgelttransparenzTirol
 import AustrianLawLean.Fragen.Entschaedigungen
 import AustrianLawLean.Fragen.ErbeUndStiften
 import AustrianLawLean.Fragen.Erdgasabgabe
@@ -2815,6 +2820,7 @@ import AustrianLawLean.Fragen.FMedGVerfahren
 import AustrianLawLean.Fragen.FoerdertransparenzFristen
 import AustrianLawLean.Fragen.FoerderungKaernten
 import AustrianLawLean.Fragen.Formvorschriften
+import AustrianLawLean.Fragen.ForstgVerfahren
 import AustrianLawLean.Fragen.Forstnachbarn
 import AustrianLawLean.Fragen.Freiberufler
 import AustrianLawLean.Fragen.FreieBerufeZugang
@@ -2939,6 +2945,7 @@ import AustrianLawLean.Fragen.Heimopfer
 import AustrianLawLean.Fragen.HeimopferVerfahren
 import AustrianLawLean.Fragen.Heizkosten
 import AustrianLawLean.Fragen.HeizungBurgenland
+import AustrianLawLean.Fragen.HeizungPruefungWien
 import AustrianLawLean.Fragen.HeizungSalzburg
 import AustrianLawLean.Fragen.Hinterbliebenenrenten
 import AustrianLawLean.Fragen.HinweisgeberLaender
@@ -3303,6 +3310,7 @@ import AustrianLawLean.Fragen.RufbereitschaftUndStundenaufzeichnung
 import AustrianLawLean.Fragen.SaatgutDuenger
 import AustrianLawLean.Fragen.SachverstaendigenGebuehr
 import AustrianLawLean.Fragen.SachverstaendigenTarife
+import AustrianLawLean.Fragen.SalzburgAnlagenUmweltschaden
 import AustrianLawLean.Fragen.SalzburgNovellen2027
 import AustrianLawLean.Fragen.Sammlungen
 import AustrianLawLean.Fragen.SammlungenPflichten
@@ -6162,7 +6170,10 @@ import AustrianLawLean.SbgStrG.Enteignung
 import AustrianLawLean.SbgStrG.Genossenschaft
 import AustrianLawLean.SbgSUVSB.Sonderbedarfe
 import AustrianLawLean.SbgSUVW.Wohnen
+import AustrianLawLean.SbgUIG.Anlagen
+import AustrianLawLean.SbgUIG.Strafen
 import AustrianLawLean.SbgUIG.Umweltinformation
+import AustrianLawLean.SbgUIG.Umweltschaden
 import AustrianLawLean.SbgVAG.Anmeldung
 import AustrianLawLean.SbgVAG.Bewilligung
 import AustrianLawLean.SbgVAG.Staetten
@@ -7180,7 +7191,9 @@ import AustrianLawLean.TirFischG.Versagung
 import AustrianLawLean.TirGemKUFG.Fristen
 import AustrianLawLean.TirGemKUFG.Hinterbliebene
 import AustrianLawLean.TirGemKUFG.Versehrtenrente
+import AustrianLawLean.TirGlBG.Entgelttransparenz
 import AustrianLawLean.TirGlBG.Entschaedigung
+import AustrianLawLean.TirGlBG.Organe
 import AustrianLawLean.TirGlBG.Verfahren
 import AustrianLawLean.TirGO.Aufsicht
 import AustrianLawLean.TirGO.Gemeindegut
@@ -8211,8 +8224,10 @@ import AustrianLawLean.WHLKG.Effizienz
 import AustrianLawLean.WHLKG.Grenzwerte
 import AustrianLawLean.WHLKG.Heizanlagen
 import AustrianLawLean.WHLKG.Inspektion
+import AustrianLawLean.WHLKG.Inverkehrbringen
 import AustrianLawLean.WHLKG.Maengel
 import AustrianLawLean.WHLKG.Mittelgross
+import AustrianLawLean.WHLKG.Pruefberechtigte
 import AustrianLawLean.WHLKG.Strafen
 import AustrianLawLean.WHLKG.Ueberpruefung
 import AustrianLawLean.WienVergaberechtsschutz.Fristen
