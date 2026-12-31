@@ -1,0 +1,594 @@
+{
+ "stand": "2026-12-31",
+ "gruppen": [
+  {
+   "name": "Volksschule",
+   "text": "",
+   "zeilen": [
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "10009275",
+     "titel": "Lehrplan der Volksschule",
+     "schulart": "Volksschule und Vorschulstufe",
+     "anlagen": 6,
+     "hinweis": "Seit dem Schuljahr 2026/27 in allen vier Klassen der neue Lehrplan (Anlage A). Enthält auch die alten Sonderschul-Lehrpläne, die schulstufenweise von 2025 bis 2029 auslaufen."
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "10009286",
+     "titel": "Lehrpläne für Minderheiten-Volksschulen und für den Unterricht in Minderheitensprachen in Volksschulen in den Bundesländern Burgenland und Kärnten",
+     "schulart": "Minderheiten-Volksschulen (Burgenland, Kärnten) und Unterricht in Minderheitensprachen",
+     "anlagen": 3
+    }
+   ]
+  },
+  {
+   "name": "Mittelschule",
+   "text": "",
+   "zeilen": [
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20007850",
+     "titel": "Lehrpläne der Mittelschulen",
+     "schulart": "Mittelschule",
+     "anlagen": 11,
+     "hinweis": "Seit dem Schuljahr 2026/27 gilt in allen vier Klassen die Fassung von 2023."
+    }
+   ]
+  },
+  {
+   "name": "Polytechnische Schule",
+   "text": "",
+   "zeilen": [
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "10010046",
+     "titel": "Lehrplan der Polytechnischen Schule und Lehrplan für das Berufsvorbereitungsjahr",
+     "schulart": "Polytechnische Schule und Berufsvorbereitungsjahr",
+     "anlagen": 2,
+     "hinweis": "Die Anlage für das Berufsvorbereitungsjahr gilt seit 1. September 2025."
+    }
+   ]
+  },
+  {
+   "name": "Sonderschule",
+   "text": "",
+   "zeilen": [
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20012709",
+     "titel": "Lehrpläne der Sonderschulen",
+     "schulart": "Sonderschulen",
+     "anlagen": 7,
+     "hinweis": "Neu schulstufenweise: 1. und 5. Schulstufe seit 2025/26, 2. und 6. seit 2026/27, die weiteren bis 2029/30. Davor gelten die alten Sonderschul-Lehrpläne in der Volksschul-Verordnung."
+    }
+   ]
+  },
+  {
+   "name": "AHS (Gymnasium und andere allgemeinbildende höhere Schulen)",
+   "text": "",
+   "zeilen": [
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "10008568",
+     "titel": "Lehrpläne – allgemeinbildende höhere Schulen",
+     "schulart": "Allgemeinbildende höhere Schulen",
+     "anlagen": 17,
+     "hinweis": "Ab dem Schuljahr 2027/28 läuft eine neue Fassung an (beim Gymnasium 1. bis 5. Klasse, dann aufsteigend)."
+    }
+   ]
+  },
+  {
+   "name": "Berufsschule",
+   "text": "",
+   "zeilen": [
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20009625",
+     "titel": "Lehrpläne für Berufsschulen (Lehrplan 2016)",
+     "schulart": "Berufsschulen (Lehre)",
+     "anlagen": 211,
+     "hinweis": "Die Bildungsdirektion kann zusätzliche Bestimmungen erlassen."
+    }
+   ]
+  },
+  {
+   "name": "HTL, HAK, HUM und Fachschulen",
+   "text": "Bei den technischen Schulen gibt es ältere und neuere Verordnungen. Welche für Ihr Kind gilt, hängt vom Ausbildungszweig und vom Eintrittsjahr ab.",
+   "zeilen": [
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20009288",
+     "titel": "Lehrpläne der Höheren technischen und gewerblichen Lehranstalten 2015 sowie Bekanntmachung der Lehrpläne für den Religionsunterricht",
+     "schulart": "HTL und technische höhere Lehranstalten (ab 2015)",
+     "anlagen": 33
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20012030",
+     "titel": "Lehrpläne der Sonderformen der Höheren technischen und gewerblichen Lehranstalten sowie Lehrplan des Vorbereitungslehrganges für Berufstätige für technische Fachrichtungen",
+     "schulart": "Sonderformen der HTL und Vorbereitungslehrgang",
+     "anlagen": 20
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "10008618",
+     "titel": "Lehrpläne - Höhere technische und gewerbliche Lehranstalten",
+     "schulart": "HTL (alte Verordnung von 1986)",
+     "anlagen": 0,
+     "hinweis": "Läuft seit 2016 aus. Im RIS stehen nur noch Bestimmungen zum In- und Außerkrafttreten, keine Lehrpläne."
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20009628",
+     "titel": "Lehrpläne für technische, gewerbliche und kunstgewerbliche Fachschulen 2016",
+     "schulart": "Technische, gewerbliche und kunstgewerbliche Fachschulen (ab 2016)",
+     "anlagen": 31
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "10008594",
+     "titel": "Lehrpläne für technische, gewerbliche und kunstgewerbliche Fachschulen; Bekanntmachung der Lehrpläne für den Religionsunterricht",
+     "schulart": "Ältere Fachschulen (Textiltechnik, Textilchemie, Mode für Hörbehinderte)",
+     "anlagen": 6,
+     "hinweis": "Nach § 1 nur noch für fünf Fachschulen (Textiltechnik in drei Zweigen, Textilchemie, Mode und Bekleidungstechnik für Hörbehinderte). Ob diese noch geführt werden, ist offen."
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "10008944",
+     "titel": "Lehrpläne – Handelsakademie und Handelsschule",
+     "schulart": "Handelsakademie (HAK) und Handelsschule (HAS)",
+     "anlagen": 20
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20009369",
+     "titel": "Lehrpläne der humanberuflichen Schulen",
+     "schulart": "Humanberufliche Schulen (etwa HLW, Tourismus, Mode)",
+     "anlagen": 36
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20005911",
+     "titel": "Lehrpläne – Meisterschulen, Werkmeisterschulen und Bauhandwerkerschulen",
+     "schulart": "Meister-, Werkmeister- und Bauhandwerkerschulen",
+     "anlagen": 37
+    }
+   ]
+  },
+  {
+   "name": "Elementar- und Sozialpädagogik",
+   "text": "",
+   "zeilen": [
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20009623",
+     "titel": "Lehrpläne der Bildungsanstalt für Elementarpädagogik und der Bildungsanstalt für Sozialpädagogik 2016",
+     "schulart": "Bildungsanstalt für Elementarpädagogik und für Sozialpädagogik",
+     "anlagen": 2
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20009975",
+     "titel": "Lehrpläne des Kollegs der Bildungsanstalten für Elementarpädagogik, Hortpädagogik und Sozialpädagogik",
+     "schulart": "Kollegs für Elementar-, Hort- und Sozialpädagogik",
+     "anlagen": 3
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "10008880",
+     "titel": "Lehrpläne – Bildungsanstalt für Sozialpädagogik",
+     "schulart": "Bildungsanstalt für Sozialpädagogik (alte Verordnung)",
+     "anlagen": 1,
+     "hinweis": "Nur noch der Lehrgang für Inklusive Sozialpädagogik (Anlage III); die übrigen Lehrpläne sind seit 2016/17 auslaufend außer Kraft."
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20000090",
+     "titel": "Lehrplan – Lehrgang für Inklusive Elementarpädagogik",
+     "schulart": "Lehrgang Inklusive Elementarpädagogik",
+     "anlagen": 1
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20011657",
+     "titel": "Lehrplan des Lehrgangs für Früherziehung (einschließlich des Lehrgangs für Berufstätige); Bekanntmachung der Lehrpläne für den Religionsunterricht",
+     "schulart": "Lehrgang für Früherziehung",
+     "anlagen": 1
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20010645",
+     "titel": "Lehrplan der Fachschule für pädagogische Assistenzberufe (einschließlich der Fachschule für Berufstätige)",
+     "schulart": "Fachschule für pädagogische Assistenzberufe",
+     "anlagen": 1
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20012287",
+     "titel": "Lehrplan des Aufbaulehrgangs der Bildungsanstalt für Elementarpädagogik (einschließlich des Aufbaulehrgangs für Berufstätige)",
+     "schulart": "Aufbaulehrgang der Bildungsanstalt für Elementarpädagogik",
+     "anlagen": 1
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20012333",
+     "titel": "Lehrplan des Lehrganges der Bildungsanstalt für Elementarpädagogik für Absolventinnen und Absolventen der Bildungsanstalt für Sozialpädagogik",
+     "schulart": "Lehrgang der Bildungsanstalt für Elementarpädagogik für Absolventinnen und Absolventen",
+     "anlagen": 1
+    }
+   ]
+  },
+  {
+   "name": "Land- und Forstwirtschaft: Schulen des Bundes",
+   "text": "",
+   "zeilen": [
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20009603",
+     "titel": "Lehrpläne für Höhere land- und forstwirtschaftliche Lehranstalten",
+     "schulart": "Höhere land- und forstwirtschaftliche Lehranstalten",
+     "anlagen": 15
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20009968",
+     "titel": "Lehrplan der zweijährigen Forstfachschule",
+     "schulart": "Forstfachschule (zwei Jahre)",
+     "anlagen": 1
+    }
+   ]
+  },
+  {
+   "name": "Land- und Forstwirtschaft: Schulen der Länder",
+   "text": "Die Länder regeln ihre Berufs- und Fachschulen selbst. Wo keine Verordnung genannt ist, haben wir keine gefunden; das heißt nicht, dass es keine Lehrpläne gibt.",
+   "zeilen": [
+    {
+     "kreis": "Burgenland",
+     "gesetzesnummer": "20001157",
+     "titel": "Landwirtschaftliche Fachschul-Lehrpläneverordnung 2017",
+     "schulart": "Landwirtschaftliche Fachschulen",
+     "anlagen": 5,
+     "hinweis": "Eine Lehrplan-Verordnung für Berufsschulen haben wir nicht gefunden."
+    },
+    {
+     "kreis": "Kärnten",
+     "gesetzesnummer": "20000290",
+     "titel": "Kärntner landwirtschaftliche Schulverordnung",
+     "schulart": "Landwirtschaftliche Schulen",
+     "anlagen": 1,
+     "hinweis": "Die Lehrpläne selbst stehen im Landesgesetzblatt."
+    },
+    {
+     "kreis": "Niederösterreich",
+     "gesetzesnummer": "20001353",
+     "titel": "NÖ Landwirtschaftliche Schulorganisations- und Lehrplanverordnung",
+     "schulart": "Land- und forstwirtschaftliche Schulen",
+     "anlagen": 48
+    },
+    {
+     "kreis": "Oberösterreich",
+     "gesetzesnummer": "10000559",
+     "titel": "Verordnung, mit der die Lehrpläne für land- und forstwirtschaftliche Berufs- und Fachschulen erlassen werden",
+     "schulart": "Land- und forstwirtschaftliche Berufs- und Fachschulen",
+     "anlagen": 2,
+     "hinweis": "Die Lehrpläne selbst stehen im Landesgesetzblatt."
+    },
+    {
+     "kreis": "Oberösterreich",
+     "gesetzesnummer": "20000240",
+     "titel": "Kundmachung betreffend Lehrpläne für den Religionsunterricht an den land- und forstwirtschaftlichen Berufsschulen und Fachschulen",
+     "schulart": "Religionsunterricht an land- und forstwirtschaftlichen Berufsschulen",
+     "anlagen": 1,
+     "hinweis": "Der Text der Lehrpläne steht im Landesgesetzblatt."
+    },
+    {
+     "kreis": "Salzburg",
+     "gesetzesnummer": "20000971",
+     "titel": "Landwirtschaftliche Lehrpläneverordnung 2015",
+     "schulart": "Landwirtschaftliche Schulen",
+     "anlagen": 4
+    },
+    {
+     "kreis": "Steiermark",
+     "gesetzesnummer": "20000346",
+     "titel": "Land- und forstwirtschaftliche Berufsschulverordnung",
+     "schulart": "Land- und forstwirtschaftliche Berufsschulen",
+     "anlagen": 1
+    },
+    {
+     "kreis": "Steiermark",
+     "gesetzesnummer": "20000347",
+     "titel": "Land- und forstwirtschaftliche Fachschulverordnung",
+     "schulart": "Land- und forstwirtschaftliche Fachschulen",
+     "anlagen": 17
+    },
+    {
+     "kreis": "Tirol",
+     "gesetzesnummer": "20000950",
+     "titel": "Landwirtschaftliche Lehrplanverordnung 2023, Tiroler",
+     "schulart": "Landwirtschaftliche Schulen",
+     "anlagen": 9
+    },
+    {
+     "kreis": "Tirol",
+     "gesetzesnummer": "20000719",
+     "titel": "Forstliche Lehrplanverordnung, Tiroler",
+     "schulart": "Lehrgänge für Waldaufseher",
+     "anlagen": 2,
+     "hinweis": "Kurse, keine Schule."
+    },
+    {
+     "kreis": "Vorarlberg",
+     "gesetzesnummer": "20001658",
+     "titel": "Verordnung der Bildungsdirektion für Vorarlberg über den Lehrplan der Landwirtschaftlichen Fachschule, Fachrichtung Landwirtschaft",
+     "schulart": "Landwirtschaftliche Fachschule, Fachrichtung Landwirtschaft",
+     "anlagen": 1
+    },
+    {
+     "kreis": "Vorarlberg",
+     "gesetzesnummer": "20001659",
+     "titel": "Verordnung der Bildungsdirektion für Vorarlberg über den Lehrplan der Landwirtschaftlichen Fachschule für Berufstätige, Fachrichtung Landwirtschaft",
+     "schulart": "Landwirtschaftliche Fachschule für Berufstätige, Fachrichtung Landwirtschaft",
+     "anlagen": 1
+    },
+    {
+     "kreis": "Vorarlberg",
+     "gesetzesnummer": "20001660",
+     "titel": "Verordnung der Bildungsdirektion für Vorarlberg über den Lehrplan der Landwirtschaftlichen Fachschule, Fachrichtung Ländliche Hauswirtschaft",
+     "schulart": "Landwirtschaftliche Fachschule, Fachrichtung Ländliche Hauswirtschaft",
+     "anlagen": 1
+    },
+    {
+     "kreis": "Vorarlberg",
+     "gesetzesnummer": "20001661",
+     "titel": "Verordnung der Bildungsdirektion für Vorarlberg über den Lehrplan der Landwirtschaftlichen Fachschule für Berufstätige, Fachrichtung Feldgemüsebau",
+     "schulart": "Landwirtschaftliche Fachschule für Berufstätige, Fachrichtung Feldgemüsebau",
+     "anlagen": 1
+    }
+   ]
+  },
+  {
+   "name": "Religionsunterricht",
+   "text": "Die Lehrpläne für den Religionsunterricht erlassen die Kirchen und Religionsgesellschaften; der Staat macht sie nur bekannt.",
+   "zeilen": [
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20003080",
+     "titel": "Lehrpläne für den katholischen Religionsunterricht an VS, MS, Unterstufe AHS, allgemeinen Sonderschulen, im Berufsvorbereitungsjahr an Sonderschulen, Berufsschulen, BMS und BHS (einschließlich des Lehrgangs für Früherziehung inklusive des Lehrgangs für Berufstätige, einschließlich des Aufbaulehrgangs der Bildungsanstalt für Elementarpädagogik inklusive des Aufbaulehrgangs für Berufstätige und ausgenommen Bildungsanstalten für Elementarpädagogik und Sozialpädagogik sowie deren Kollegs und Sonderformen)",
+     "schulart": "Katholisch, Volksschule bis BMHS",
+     "anlagen": 18,
+     "hinweis": "Für Kollegs und Bildungsanstalten gelten eigene Lehrpläne."
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20009503",
+     "titel": "Lehrplan für den katholischen Religionsunterricht an allgemein bildenden höheren Schulen",
+     "schulart": "Katholisch, AHS",
+     "anlagen": 2
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20009936",
+     "titel": "Lehrplan für den katholischen Religionsunterricht an Polytechnischen Schulen",
+     "schulart": "Katholisch, Polytechnische Schule",
+     "anlagen": 1
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20009935",
+     "titel": "Lehrplan für den katholischen Religionsunterricht an der Sonderschule für Kinder mit erhöhtem Förderbedarf",
+     "schulart": "Katholisch, Sonderschule für Kinder mit erhöhtem Förderbedarf",
+     "anlagen": 1
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20001606",
+     "titel": "Lehrplan - Kath. Religionsunterricht des Berufsvorbereitungsjahres an Sonderschulen",
+     "schulart": "Katholisch, Berufsvorbereitungsjahr an Sonderschulen",
+     "anlagen": 1,
+     "hinweis": "Ob dieser Lehrplan neben dem allgemeinen katholischen weitergilt, ist offen."
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20009665",
+     "titel": "Lehrplan für den katholischen Religionsunterricht an Bildungsanstalten für Elementarpädagogik",
+     "schulart": "Katholisch, Bildungsanstalten für Elementarpädagogik",
+     "anlagen": 1
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20009664",
+     "titel": "Lehrplan für den katholischen Religionsunterricht an Bildungsanstalten für Sozialpädagogik",
+     "schulart": "Katholisch, Bildungsanstalten für Sozialpädagogik",
+     "anlagen": 1
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20009666",
+     "titel": "Lehrplan für den katholischen Religionsunterricht an Kollegs für Elementarpädagogik",
+     "schulart": "Katholisch, Kollegs für Elementarpädagogik",
+     "anlagen": 1
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20009669",
+     "titel": "Lehrplan für den katholischen Religionsunterricht an Kollegs für Sozialpädagogik",
+     "schulart": "Katholisch, Kollegs für Sozialpädagogik",
+     "anlagen": 1
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20011124",
+     "titel": "Lehrplan für den katholischen Religionsunterricht an Kollegs berufsbildender höherer Schulen (ausgenommen Kollegs der Bildungsanstalten)",
+     "schulart": "Katholisch, Kollegs berufsbildender höherer Schulen",
+     "anlagen": 1
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20009655",
+     "titel": "Lehrplan für den katholischen Religionsunterricht an Lehrgängen für Inklusive Elementarpädagogik",
+     "schulart": "Katholisch, Lehrgänge für Inklusive Elementarpädagogik",
+     "anlagen": 1
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20010867",
+     "titel": "Lehrpläne für den Evangelischen Religionsunterricht",
+     "schulart": "Evangelisch, alle Schularten",
+     "anlagen": 5,
+     "hinweis": "Ersetzt die älteren evangelischen Lehrpläne ab 2020/21 klassenweise aufsteigend."
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "10009874",
+     "titel": "Lehrplan – Evangelischer Religionsunterricht an Hauptschulen",
+     "schulart": "Evangelisch, Hauptschulen (alte Bezeichnung)",
+     "anlagen": 1,
+     "hinweis": "Nennt Hauptschulen, heute Mittelschulen. Ob er neben den Lehrplänen von 2019/20 noch gilt, ist offen."
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20001986",
+     "titel": "Lehrplan – Evangelischer Religionsunterricht an Hauptschulen",
+     "schulart": "Evangelisch, Hauptschulen",
+     "anlagen": 1,
+     "hinweis": "Ersetzt durch die evangelischen Lehrpläne von 2019/20, ab dem Schuljahr 2020/21 klassenweise aufsteigend (siehe die Zeile „Evangelisch, alle Schularten“)."
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20001732",
+     "titel": "Lehrplan – Evangelischer Religionsunterricht des Berufsvorbereitungsjahres an Sonderschulen",
+     "schulart": "Evangelisch, Berufsvorbereitungsjahr an Sonderschulen",
+     "anlagen": 1,
+     "hinweis": "Ersetzt durch die evangelischen Lehrpläne von 2019/20, ab dem Schuljahr 2020/21 klassenweise aufsteigend (siehe die Zeile „Evangelisch, alle Schularten“)."
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20009660",
+     "titel": "Lehrplan für den evangelischen Religionsunterricht an der Oberstufe der Allgemein bildenden höheren Schulen",
+     "schulart": "Evangelisch, AHS-Oberstufe",
+     "anlagen": 1,
+     "hinweis": "Ersetzt durch die evangelischen Lehrpläne von 2019/20, ab dem Schuljahr 2020/21 klassenweise aufsteigend (siehe die Zeile „Evangelisch, alle Schularten“)."
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20006276",
+     "titel": "Lehrplan – Evangelischer Religionsunterricht an berufsbildenden Schulen",
+     "schulart": "Evangelisch, berufsbildende Schulen",
+     "anlagen": 2,
+     "hinweis": "Ersetzt durch die evangelischen Lehrpläne von 2019/20, ab dem Schuljahr 2020/21 klassenweise aufsteigend (siehe die Zeile „Evangelisch, alle Schularten“)."
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20005887",
+     "titel": "Lehrplan – griechisch-orientalischer (orthodoxer) Religionsunterricht Volksschule",
+     "schulart": "Orthodox, Volksschule",
+     "anlagen": 1
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20006870",
+     "titel": "Lehrplan – griechisch-orientalischer (orthodoxer) Religionsunterricht",
+     "schulart": "Orthodox, Pflichtschulen, AHS-Unterstufe, Polytechnische Schule",
+     "anlagen": 1,
+     "hinweis": "Ob er den Volksschul-Lehrplan ersetzt, ist offen."
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20009533",
+     "titel": "Lehrplan - griechisch-orientalischer (orthodoxer) Religionsunterricht ",
+     "schulart": "Orthodox, Oberstufe",
+     "anlagen": 2
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20003341",
+     "titel": "Lehrplan – orientalisch-orthodoxen Religionsunterricht",
+     "schulart": "Orientalisch-orthodox",
+     "anlagen": 4
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20007378",
+     "titel": "Lehrpläne - islam. Religionsunterricht an Pflichtschulen, mittleren und höheren Schulen",
+     "schulart": "Islamisch",
+     "anlagen": 8
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20008767",
+     "titel": "Lehrpläne – Alevitischer Religionsunterricht an Volksschulen, Hauptschulen, NMS, AHS, BMS, BHS",
+     "schulart": "Alevitisch",
+     "anlagen": 5
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20008912",
+     "titel": "Lehrpläne - freikirchlicher Religionsunterricht an Pflichtschulen sowie mittleren und höheren Schulen",
+     "schulart": "Freikirchlich",
+     "anlagen": 3
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20005883",
+     "titel": "Lehrplan – buddhistischer Religionsunterricht",
+     "schulart": "Buddhistisch",
+     "anlagen": 3
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "20009528",
+     "titel": "Lehrpläne für den neuapostolischen Religionsunterricht an Pflichtschulen, mittleren und höheren Schulen",
+     "schulart": "Neuapostolisch",
+     "anlagen": 1
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "10009666",
+     "titel": "Lehrplan – Religionsunterricht der Kirche Jesu Christi der Heiligen der Letzten Tage",
+     "schulart": "Kirche Jesu Christi der Heiligen der Letzten Tage",
+     "anlagen": 1
+    }
+   ]
+  },
+  {
+   "name": "Sport und Sonstiges",
+   "text": "",
+   "zeilen": [
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "10009684",
+     "titel": "Lehrplan für Bewegung und Sport an allgemein bildenden höheren Schulen (Oberstufe), berufsbildenden mittleren und höheren Schulen (ausgenommen Bildungsanstalten) und Höheren land- und forstwirtschaftlichen Lehranstalten",
+     "schulart": "Bewegung und Sport an AHS-Oberstufe und berufsbildenden Schulen",
+     "anlagen": 1
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "10009845",
+     "titel": "Lehrpläne - Ausbildung von Leibeserziehern und Sportlehrern",
+     "schulart": "Ausbildung von Leibeserziehern und Sportlehrern",
+     "anlagen": 39
+    },
+    {
+     "kreis": "Bund",
+     "gesetzesnummer": "10009537",
+     "titel": "Lehrplan für den ergänzenden Unterricht am Lycée Français",
+     "schulart": "Ergänzender Unterricht am Lycée Français in Wien",
+     "anlagen": 1
+    },
+    {
+     "kreis": "Kärnten",
+     "gesetzesnummer": "20000716",
+     "titel": "Kärntner Fischereilehrplanverordnung – K-FLV",
+     "schulart": "Fischerei-Unterweisungen und Fachkurs",
+     "anlagen": 0,
+     "hinweis": "Kein Lehrplan einer Schule."
+    }
+   ]
+  }
+ ],
+ "laender_ohne_fund": [
+  "Wien"
+ ]
+}

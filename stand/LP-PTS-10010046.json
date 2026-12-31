@@ -1,0 +1,87 @@
+{
+  "gesetzesnummer": "10010046",
+  "indizes": [
+    "70/02 Schulorganisation",
+    "70/07 Schule und Kirche"
+  ],
+  "normen": [
+    {
+      "kurz": "LP-PTS",
+      "gesetzesnummer": "10010046",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR12126812",
+      "hash": "sha256:5b61449f3560fc9a0e594b4a7ad4f65a0c0c5f942dfe4e0323ef5f223960e564",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Lehrplaene/PolytechnischeSchule.lean"
+      ]
+    },
+    {
+      "kurz": "LP-PTS",
+      "gesetzesnummer": "10010046",
+      "art": "Art. 1 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR12126813",
+      "hash": "sha256:3f11efe7b70db302a31e78da8768f51386f5351dbef9fdfc177c977eec5ced3f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Lehrplaene/PolytechnischeSchule.lean"
+      ]
+    },
+    {
+      "kurz": "LP-PTS",
+      "gesetzesnummer": "10010046",
+      "art": "Art. 1 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR12126814",
+      "hash": "sha256:62cfdc67db698d0a60bb81c7adb2eeda6bc5c1ab9ebc8f4b556066cfd15da85d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Lehrplaene/PolytechnischeSchule.lean"
+      ]
+    },
+    {
+      "kurz": "LP-PTS",
+      "gesetzesnummer": "10010046",
+      "art": "Art. 1 §",
+      "nummer": "3",
+      "dokumentnummer": "NOR40271473",
+      "hash": "sha256:2d8e3687d7a2f0cc78c538ec04d928829467467508c2d0d06ab088d9c34ff6b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Lehrplaene/PolytechnischeSchule.lean"
+      ]
+    },
+    {
+      "kurz": "LP-PTS",
+      "gesetzesnummer": "10010046",
+      "art": "Art. 1 §",
+      "nummer": "4",
+      "dokumentnummer": "NOR12126816",
+      "hash": "sha256:551f09e86511f86ec6437f58c6d6c98a2a8bd471b5f7b575f14438fec07bcd39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Lehrplaene/PolytechnischeSchule.lean"
+      ]
+    },
+    {
+      "kurz": "LP-PTS",
+      "gesetzesnummer": "10010046",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR12126817",
+      "hash": "sha256:c3c93c6cbb41b00aa0196c6488a0d9bb8a0c1f28bcc073c6451feccf13abaecb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Lehrplaene/PolytechnischeSchule.lean"
+      ]
+    }
+  ]
+}
