@@ -19,14 +19,13 @@ open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.TAeKG.Disziplinar in
 /-- **Frage:** Ich bin Tierärztin in Österreich. Mein Fehlverhalten endete am 3. März 2021. Die Tierärztekammer hat erst am
     4. März 2026 einen Einleitungsbeschluss gefasst. Darf sie mich noch disziplinär verfolgen?
-    **Antwort:** Nein, wenn keine Hemmung (§ 62 Abs 2) den Lauf der Fünf-Jahres-Frist gehemmt hat, keine strafrechtliche Frist länger
-    läuft (§ 62 Abs 3) und Sie kein gleichartiges neues Vergehen begangen haben (§ 62 Abs 4). Fünf Jahre nach dem Ende des
-    Verhaltens ist die Verfolgung ausgeschlossen, wenn bis dahin kein Einleitungsbeschluss gefasst ist (§ 62 Abs 1 Z 2 TÄKG).
-    Diese Frist endete am 3. März 2026. Schon sie genügt, auch wenn die Frist ab Kenntnis des Disziplinaranwalts (Z 1) eingehalten
-    ist, etwa bei Kenntnis am 1. Juni 2025 und Verfolgungshandlung am 1. Juli 2025. -/
+    **Antwort:** Nein, wenn die Tat nicht zugleich gerichtlich strafbar ist und deshalb länger verjährt, Sie kein neues
+    gleichartiges Vergehen begangen haben und die Frist nicht gehemmt war (§ 62 Abs 2 bis 4 TÄKG). Die Frist von fünf Jahren
+    nach dem Ende des Verhaltens endete dann am 3. März 2026 (§ 62 Abs 1 Z 2 TÄKG). Der Beschluss kam zu spät. -/
 theorem frage_tierarztin_fuenf_jahre :
     z1 ⟨2025, 6, 1⟩ 0 (some ⟨2025, 7, 1⟩) ⟨2026, 3, 4⟩ = .ja ∧
-    verfolgbar ⟨2025, 6, 1⟩ ⟨2021, 3, 3⟩ 0 0 (some ⟨2025, 7, 1⟩) (some ⟨2026, 3, 4⟩) ⟨2026, 3, 4⟩ = .nein := by
+    verfolgbar ⟨2025, 6, 1⟩ ⟨2021, 3, 3⟩ 0 0 (some ⟨2025, 7, 1⟩) (some ⟨2026, 3, 4⟩) .nein .nein ⟨2026, 3, 4⟩ = .nein ∧
+    verfolgbar ⟨2025, 6, 1⟩ ⟨2021, 3, 3⟩ 0 0 (some ⟨2025, 7, 1⟩) (some ⟨2026, 3, 4⟩) .ja .nein ⟨2026, 3, 4⟩ = .ja := by
   decide +kernel
 
 open AustrianLawLean.TAeKG.Disziplinar in
@@ -45,22 +44,24 @@ open AustrianLawLean.ApoKG.Disziplinar AustrianLawLean.Kammern.Disziplinarfriste
 /-- **Frage:** Ich bin Apothekerin in Österreich. Mein Verhalten endete am 1. März 2016. Der Erfolg, der zum Vorwurf gehört,
     trat erst am 1. Juni 2016 ein. Die Apothekerkammer hat am 1. April 2021 den Einleitungsbeschluss gefasst. Ist das noch
     rechtzeitig?
-    **Antwort:** Ja, was die Fünf-Jahres-Frist betrifft. Tritt der Erfolg nach dem Ende des Verhaltens ein, läuft die Frist erst
-    ab diesem Zeitpunkt (§ 40 Abs 1 ApoKG, Schlussteil); das gilt, wenn der Erfolg zum Tatbestand gehört. Die Frist ab Kenntnis (Z 1)
-    prüft diese Antwort nicht. Die Zehn-Jahres-Frist (Z 3) endete aber am 1. Juni 2026: Wurde bis dahin kein Disziplinarerkenntnis
-    gefällt, ist die Verfolgung am 31. Dezember 2026 ausgeschlossen, wenn keine Hemmung (Abs 2, 5) und keine längere strafrechtliche
-    Frist (Abs 3) läuft und Sie kein neues Disziplinarvergehen begangen haben (Abs 4). -/
+    **Antwort:** Ja, für die Frist von fünf Jahren: Gehört der Erfolg zum Tatbestand, läuft sie erst ab dem 1. Juni 2016
+    (§ 40 Abs 1 ApoKG). Vorausgesetzt ist auch, dass die Apothekerkammer innerhalb eines Jahres ab Kenntnis eine Verfolgungshandlung gesetzt hat.
+    Ohne Disziplinarerkenntnis ist die Verfolgung am 31. Dezember 2026 dennoch ausgeschlossen, weil die Zehn-Jahres-Frist am
+    1. Juni 2026 endete. Das gilt nicht, wenn die Frist gehemmt ist, die Tat gerichtlich strafbar ist und länger verjährt oder
+    Sie ein neues Disziplinarvergehen begangen haben (§ 40 Abs 2 bis 5 ApoKG). -/
 theorem frage_apothekerin_schlussteil :
     z2 (beginnMitErfolg ⟨2016, 3, 1⟩ (some ⟨2016, 6, 1⟩)) 0 (some ⟨2021, 4, 1⟩) ⟨2021, 4, 1⟩ = .ja ∧
-    z3 (beginnMitErfolg ⟨2016, 3, 1⟩ (some ⟨2016, 6, 1⟩)) 0 none ⟨2026, 12, 31⟩ = .nein := by
+    z3 (beginnMitErfolg ⟨2016, 3, 1⟩ (some ⟨2016, 6, 1⟩)) 0 none ⟨2026, 12, 31⟩ = .nein ∧
+    verfolgbarApo ⟨2021, 3, 1⟩ ⟨2016, 3, 1⟩ (some ⟨2016, 6, 1⟩) ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ false (some ⟨2021, 3, 15⟩)
+      (some ⟨2021, 4, 1⟩) none .nein .nein .nein ⟨2026, 12, 31⟩ = .nein := by
   decide +kernel
 
 open AustrianLawLean.ApoKG.Disziplinar in
 /-- **Frage:** Ich bin Apotheker in Österreich. Mir wurde das Verbot der Ausübung des Apothekerberufs rechtskräftig am
     5. Mai 2020 auferlegt, und ich habe keine andere noch nicht getilgte Strafe. Wann wird es getilgt?
-    **Antwort:** Das ist offen. Die Tilgungsfrist beträgt fünfzehn Jahre ab Rechtskraft (§ 67 Abs 4 Z 4 ApoKG). Sie endet am
-    Samstag, 5. Mai 2035. Ob das Ende nach § 84 StPO (über § 70 Abs 1 ApoKG) auf Montag, 7. Mai, rückt und die Tilgung erst am
-    8. Mai eintritt, ist eine offene Lesart. Am 8. Mai 2035 ist das Verbot nach beiden Lesarten getilgt. -/
+    **Antwort:** Das ist offen. Die Tilgungsfrist von fünfzehn Jahren ab Rechtskraft endet am Samstag, 5. Mai 2035 (§ 67 Abs 4
+    Z 4 ApoKG). Ob das Ende auf Montag, 7. Mai, rückt und das Verbot erst am 8. Mai getilgt ist, ist unklar. Ab dem 8. Mai 2035
+    ist es jedenfalls getilgt. -/
 theorem frage_apotheker_verbot_tilgung :
     getilgtAm ⟨2036, 1, 1⟩ ⟨2035, 5, 6⟩ [[(.verbot, some ⟨2020, 5, 5⟩)]] = some .offen := by
   decide +kernel

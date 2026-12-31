@@ -49,12 +49,14 @@ theorem frage_sbg_urlaub_220 :
   decide
 
 /-- **Frage:** Sie sind Vertragsbedienstete(r) der Stadt Salzburg. Verfällt Ihr Erholungsurlaub des Jahres 2026 am 31. Dezember 2027, wenn Sie ihn nicht verbraucht haben? (§ 79 Abs 1 MBG)
-    **Antwort:** Nein. Der Urlaub ist bis zum 31. Dezember 2027 zu verbrauchen; erst danach verfällt er, wenn keine Hemmung nach § 79
-    Abs 2 bis 4 vorliegt. Für den Mindesturlaub von vier Wochen setzt der Verfall nach EuGH C-684/16 außerdem voraus, dass die Stadt
-    Sie zum Verbrauch aufgefordert und auf den Verfall hingewiesen hat; sonst ist er offen. -/
+    **Antwort:** Nein. Er verfällt erst danach. Konnten Sie ihn aus dienstlichen Gründen, wegen Krankheit, Unfall oder
+    Beschäftigungsverbot nicht verbrauchen, haben Sie bis Ende 2028 Zeit; nach einer Karenz oder einer längeren Verhinderung
+    kann er noch später verfallen (§ 79 Abs 1 bis 4 MBG). Beim Mindesturlaub von vier Wochen verfällt er nach EU-Recht nur, wenn
+    die Stadt Sie zum Verbrauch aufgefordert und auf den Verfall hingewiesen hat. -/
 theorem frage_sbg_urlaub_verfall :
-    verfallen 2026 ⟨2027, 12, 31⟩ true true .nein = .nein ∧ verfallen 2026 ⟨2028, 1, 1⟩ true true .ja = .ja ∧
-    verfallen 2026 ⟨2028, 1, 1⟩ true true .nein = .offen := by
+    verfallen 2026 ⟨2027, 12, 31⟩ false none none true .nein = .nein ∧ verfallen 2026 ⟨2028, 1, 1⟩ false none none true .ja = .ja ∧
+    verfallen 2026 ⟨2028, 1, 1⟩ false none none true .nein = .offen ∧
+    verfallen 2026 ⟨2028, 12, 31⟩ true none none false .ja = .nein := by
   decide
 
 end AustrianLawLean.Fragen.MagistratsBedienstete

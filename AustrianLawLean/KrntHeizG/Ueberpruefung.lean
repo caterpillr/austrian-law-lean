@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.KrntHeizG.Begriffe
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Kärntner Heizungsanlagengesetz (K-HeizG): Umfassende Überprüfung von Feuerungsanlagen (§ 21 Abs 2 lit b)
@@ -21,8 +22,8 @@ geprüft ist die Fassung in Kraft am 31. Dezember 2026.
   Modell gibt daher nur an, was der Gesetzestext selbst vorschreibt. Liegt eine Anlage unter der untersten Grenze (unter 1 MW
   Brennstoffwärmeleistung, Z 2 und 3), so sagt das Gesetz nichts über ein Intervall: `nichtGeregelt`, nicht „keine
   Überprüfung nötig“. Welches Intervall die Verordnung setzt, ist nicht modelliert.
-* **Z 1 ist eine Erstprüfung**, keine Wiederholung: „spätestens innerhalb von vier Wochen nach Inbetriebnahme“. Die Frist von vier
-  Wochen wird hier nicht berechnet (Fristende offen, siehe Abschnitt „Nicht modelliert“).
+* **Z 1 ist eine Erstprüfung**, keine Wiederholung: „spätestens innerhalb von vier Wochen nach Inbetriebnahme“
+  (`fristErstpruefung`: 28 Tage, Ende nach Art 5 EuFrÜb auf den nächsten Werktag, Lesart).
 * **§ 2 Abs 3.** Der 6. Abschnitt (mit § 21) gilt nicht für Heizungsanlagen, die Betriebsvorschriften des Gewerbe-,
   Abfallwirtschafts-, Kessel- oder Elektrizitätsrechts des Bundes unterliegen (Eingabe `bundesrecht`, Tatsache): eigener Ausgang.
 * **Nennwärme und Brennstoffwärme.** Z 1 spricht von der Nennwärmeleistung (über 400 kW), Z 2 und 3 von der Brennstoffwärmeleistung.
@@ -32,17 +33,17 @@ geprüft ist die Fassung in Kraft am 31. Dezember 2026.
 
 * Ob sich das Prüfintervall einer Kombination nach § 20a Abs 1 nach der Summe richtet: Die Funktionen nehmen die Leistung einer
   Anlage als Eingabe.
-* Die Verordnung nach § 21 Abs 1 lit c (Prüfintervalle, Prüfumfang, Prüfmethoden) und die Verordnung über Ausnahmen (§ 21 Abs 3a).
-* Die einfachen Überprüfungen nach § 21 Abs 2 lit a und Abs 3 (Emissionsmessungen).
-* Die Frist von vier Wochen nach Inbetriebnahme (Z 1): Ihr Ende ist nicht berechnet.
+* Die Intervalle und Ausnahmen der Verordnung stehen in `KrntHeizG.Verordnung` (K-HeizVO §§ 14 bis 16), nicht hier.
+* Prüfumfang und Prüfmethoden der Verordnung.
 * Kleinfeuerungen mit nicht standardisierten biogenen Brennstoffen und Blockheizkraftwerke (Z 1) sind als Tatsachen-Eingaben
   erfasst, aber nicht weiter definiert.
 * § 22 Abs 2 (Mängelbeseitigung, „ehestmöglich“), § 26 Abs 5 (Nachprüfung innerhalb von vier Wochen nach Mängelbehebung durch
   die Behörde) und § 26 Abs 7 (Mängelfristen durch Verordnung).
 
-@nicht-modelliert 20000257/p21/abs1: Verordnungsermächtigung der Landesregierung (Brennstoffe, Emissionsgrenzwerte, Prüfintervalle, Prüfmethoden); die Verordnung ist nicht modelliert.
+@nicht-modelliert 20000257/p21/abs1: Verordnungsermächtigung der Landesregierung; die Intervalle der K-HeizVO rechnet `AustrianLawLean.KrntHeizG.Verordnung`.
 @nicht-modelliert 20000257/p21/abs1a: Abweichungen und Ausnahmen der Verordnung für mittelgroße Anlagen; nicht modelliert.
-@nicht-modelliert 20000257/p21/abs2/lita: einfache Überprüfungen und vereinfachte Emissionsmessungen; kein Intervall im Gesetz.
+@nicht-modelliert 20000257/p21/abs2/lita: einfache Überprüfungen; kein Intervall im Gesetz, die der K-HeizVO rechnet `AustrianLawLean.KrntHeizG.Verordnung`.
+@nicht-modelliert 20000257/p21/abs2/litb: Einleitungssatz („umfassende Überprüfungen“); die Fälle stehen in Z 1 bis 3.
 @nicht-modelliert 20000257/p21/abs2/litc: regelmäßige Inspektionen nach der Gebäude-Richtlinie; nicht modelliert.
 @nicht-modelliert 20000257/p21/abs3: Ersatz der einfachen durch umfassende Überprüfung und Messregeln; nicht modelliert.
 @nicht-modelliert 20000257/p21/abs3a: Ausnahmen von den Überprüfungen durch Verordnung und Kenntnisnachweis der Prüforgane; nicht modelliert.
@@ -105,7 +106,7 @@ def wiederkehrend (tag : Datum) (bundesrecht : Bool) (brennstoffwaerme : Nat) : 
 
 /-- § 21 Abs 2 lit b Z 1: Die Verordnung muss eine umfassende Überprüfung spätestens vier Wochen nach Inbetriebnahme für Feuerungsanlagen mit
 Nennwärmeleistung über 400 kW, für Kleinfeuerungen mit nicht standardisierten biogenen Brennstoffen und für Blockheizkraftwerke vorsehen
-(„jedenfalls“, Abs 2; die Betreiberpflicht folgt aus § 22 Abs 1 und der Verordnung). Die Frist wird nicht berechnet. Vor dem 21. Dezember 2018 `none`
+(„jedenfalls“, Abs 2; die Betreiberpflicht folgt aus § 22 Abs 1 und der Verordnung). Die Frist rechnet `fristErstpruefung`. Vor dem 21. Dezember 2018 `none`
 (Modellgrenze, siehe Kopf). Eingaben sind Tatsachen (kein Vorgabewert); `zweckDerKleinfeuerung` sagt, ob die Einrichtung außer der
 Leistungsgrenze auch die übrigen Merkmale des § 3 Z 33 erfüllt (Raumheizung oder Warmwasser).
 @key 20000257/p21/abs2/z1 -/
@@ -116,6 +117,24 @@ def ersteUeberpruefung (tag : Datum) (bundesrecht : Bool) (nennwaerme : Nat)
         else if decide (400 < nennwaerme) || (kleinfeuerung nennwaerme && zweckDerKleinfeuerung && nichtStandardisiertBiogen) ||
           blockheizkraftwerk then .vorgeschrieben
         else .nichtGeregelt)
+
+/-- § 21 Abs 2 lit b Z 1 (ebenso § 15 Abs 1 und § 16 Abs 1 Z 1 K-HeizVO): Ende der Frist „innerhalb von vier Wochen nach
+Inbetriebnahme“: 28 Tage, auf einem Samstag, Sonntag oder Feiertag nach Art 5 EuFrÜb auf den nächsten Werktag (Lesart).
+@key 20000257/p21/abs2/z1 -/
+def fristErstpruefung (inbetriebnahme : Datum) : AustrianLawLean.Grundlagen.Fristende.Ende :=
+  let d := Datum.plusTage inbetriebnahme 28
+  AustrianLawLean.Grundlagen.Fristende.Regel.zivilrecht.ende (AustrianLawLean.Grundlagen.Fristende.argKalender .offen)
+    (AustrianLawLean.AVG.Fristen.tagNr d.jahr d.monat d.tag)
+
+/-- Inbetriebnahme Montag, 4. Jänner 2027: Ende Montag, 1. Februar. Inbetriebnahme Samstag, 2. Jänner 2027: rechnerisch
+Samstag, 30. Jänner, verschoben auf Montag, 1. Februar. Inbetriebnahme Sonntag, 3. Jänner: ebenfalls 1. Februar. Am 2. Oktober 2026
+(Freitag) fällt das Ende auf Freitag, 30. Oktober. -/
+theorem frist_erstpruefung_beispiele :
+    fristErstpruefung ⟨2027, 1, 4⟩ = .am (AustrianLawLean.AVG.Fristen.tagNr 2027 2 1) ∧
+      fristErstpruefung ⟨2027, 1, 2⟩ = .am (AustrianLawLean.AVG.Fristen.tagNr 2027 2 1) ∧
+      fristErstpruefung ⟨2027, 1, 3⟩ = .am (AustrianLawLean.AVG.Fristen.tagNr 2027 2 1) ∧
+      fristErstpruefung ⟨2026, 10, 2⟩ = .am (AustrianLawLean.AVG.Fristen.tagNr 2026 10 30) := by
+  decide +kernel
 
 /-- Ausgewiesen (folgt aus der Definition): Am 20. Dezember 2018, dem Tag vor dem Geltungsbeginn, gibt es kein Ergebnis. -/
 theorem vor_giltab_none (b : Nat) : wiederkehrend ⟨2018, 12, 20⟩ false b = none := by
@@ -152,5 +171,10 @@ theorem klein_nichts_geregelt :
       ersteUeberpruefung ⟨2026, 1, 1⟩ false 300 false true false = some .nichtGeregelt ∧
       wiederkehrend ⟨2026, 1, 1⟩ false 300 = some .nichtGeregelt := by
   decide
+
+/-- Fällt das Ende auf den Karfreitag (26. März 2027), ist offen, ob es auf Dienstag, 30. März, rückt. -/
+theorem frist_erstpruefung_karfreitag :
+    fristErstpruefung ⟨2027, 2, 26⟩ = .offen (AustrianLawLean.AVG.Fristen.tagNr 2027 3 26) (AustrianLawLean.AVG.Fristen.tagNr 2027 3 30) := by
+  decide +kernel
 
 end AustrianLawLean.KrntHeizG.Ueberpruefung

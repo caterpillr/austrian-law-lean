@@ -16,8 +16,17 @@ Zitate: „vier Jahren“ und „auf Ansuchen“ aus § 8; „innerhalb von vier
 
 ## Geltungsbeginn
 
-Für Dienstverhältnisse, die vor dem 1. Jänner 2015 begonnen haben, antwortet das Modell `none`: die Fassung davor ist nicht gelesen,
-und ob sie eine entsprechende Frist kannte, ist offen. § 8 ist seit 2006 unverändert und gilt für alle Dienstverhältnisse, die nach dem Wortlaut erfasst sind.
+§ 8 ist seit 2006 unverändert. § 11 Abs 2 in der geltenden Fassung gilt seit 1. Jänner 2015; die Fassung davor hatte nur eine Vorschrift zur
+Prüfungskommission (§ 11, Fassung bis 31. Dezember 2014, gelesen).
+
+**Keine neuen Beamtenverhältnisse seit 2015.** Gemeinden dürfen seit dem 1. Jänner 2015 kein öffentlich-rechtliches Dienstverhältnis
+begründen; ein Bescheid dennoch ist unwirksam (§ 1 Abs 3 Bgld. GemBG 2014, LGBl. Nr. 42/2014; Ausnahme: Magistratsdirektorin oder
+Magistratsdirektor der Freistädte, die nicht unter den I. Teil fallen). Ein Beginn ab 2015 ist deshalb unmöglich: `grundausbildungsFrist`
+gibt dafür `none`. Für vor 2015 begonnene Verhältnisse rechnet das Modell die Frist des Abs 2 ab dem Beginn, wenn sie nicht vor 2015 endet;
+ob die neue Fassung für sie gilt, sagt der Text nicht (Eingabe `gilt`).
+
+Personenkreis: Der I. Teil des Gesetzes (mit §§ 8 und 11) gilt nicht für die Beamtinnen und Beamten der Freistädte Eisenstadt und Rust
+(§ 1 Abs 2). Das Modell setzt das als Annahme voraus.
 
 ## Lesarten
 
@@ -40,8 +49,9 @@ Wortsuche zur Definitivstellung und zur Grundausbildung, Justiz): kein Treffer. 
 
 * **Ohne Ansuchen wird nichts definitiv** (`bgld_ohne_ansuchen`): Das gilt unabhängig von Dienstzeit und Prüfung.
 * **Die Verlängerung kann die Frist auf sieben Jahre bringen** (`bgld_frist_verlaengert_gedeckelt`): Mit Zeiten von mehr als drei Jahren nach Z 1
-  endet die Grundausbildung bei einem Beginn am 1. September 2020 am 1. September 2027.
-* **Nach dem Fristende ist der Abschluss nicht rechtzeitig** (`bgld_rechtzeitig_beispiele`); eine Folge nennt das Gesetz nicht.
+  endet die Grundausbildung bei einem Beginn am 1. September 2013 am 1. September 2020.
+* **Nach dem Fristende ist der Abschluss nicht rechtzeitig, wenn die Frist für das Verhältnis gilt** (`bgld_rechtzeitig_beispiele`);
+  eine Folge nennt das Gesetz nicht.
 
 ## Nicht modelliert
 
@@ -81,27 +91,33 @@ def verlaengerungTage (beginn : Datum) (z1 z2 : Nat) : Nat :=
   let b := min z2 kappe2
   if a > 0 && b > 0 then min (a + b) kappe3 else a + b
 
-/-- Letzter Tag der Grundausbildung nach § 11 Abs 2 (vier Jahre nach Beginn des Dienstverhältnisses, Jahrestag als letzter Tag), verlängert
-um die Zeiten nach Abs 5. `none` vor dem 1. Jänner 2015: diese Fassung ist nicht gelesen.
+/-- Letzter Tag der Grundausbildung nach § 11 Abs 2 (vier Jahre nach Beginn des Dienstverhältnisses, Jahrestag als letzter Tag),
+verlängert um die Zeiten nach Abs 5. `none`, wenn der Beginn ab 2015 liegt (unmöglich, § 1 Abs 3 Bgld. GemBG 2014) oder die Frist vor
+2015 endete (die Vorschrift gab es nicht).
 @key 10000095/p11@LBG40018513/abs2
 @key 10000095/p11@LBG40018513/abs5
 @nicht-modelliert 10000095/p11@LBG40018513/abs1: Verweis auf die dienstliche Ausbildung nach dem LBDG 1997; keine Frist.
 @nicht-modelliert 10000095/p11@LBG40018513/abs3: Grundausbildungsverordnung Gemeinden; kein Datum im Modell.
 @nicht-modelliert 10000095/p11@LBG40018513/abs4: Fürsorgepflicht des Dienstgebers; keine Rechenregel. -/
 def grundausbildungsFrist (beginn : Datum) (z1 z2 : Nat) : Option Datum :=
-  if Datum.lt beginn ⟨2015, 1, 1⟩ then none
-  else some (Datum.plusTage (beginn.plusJahre 4) (verlaengerungTage beginn z1 z2))
+  if Datum.le ⟨2015, 1, 1⟩ beginn then none
+  else
+    let frist := Datum.plusTage (beginn.plusJahre 4) (verlaengerungTage beginn z1 z2)
+    if Datum.lt frist ⟨2015, 1, 1⟩ then none else some frist
 
 /-- Ist die Grundausbildung rechtzeitig abgeschlossen? `ja` bis zum letzten Tag der Frist, `offen` bis zum Ende nach § 33 Abs 2 AVG
-(die Verschiebung ist nicht gesichert), danach `nein`. Vor 2015 `offen`.
+(die Verschiebung ist nicht gesichert). Danach `nein`, wenn `gilt` feststeht (`.ja`: die Frist gilt für das vor 2015 begonnene
+Verhältnis; der Text sagt es nicht), sonst `offen`. Ohne berechenbare Frist `offen`.
 @key 10000095/p11@LBG40018513/abs2 -/
-def rechtzeitig (beginn abschluss : Datum) (z1 z2 : Nat) : Wertung :=
+def rechtzeitig (beginn abschluss : Datum) (z1 z2 : Nat) (gilt : Wertung) : Wertung :=
   match grundausbildungsFrist beginn z1 z2 with
   | none => .offen
   | some frist =>
     if Datum.le abschluss frist then .ja
     else if Datum.toTag abschluss ≤ (Regel.avg33.ende (argKalender .offen) (Datum.toTag frist)).spaet then .offen
-    else .nein
+    else match gilt with
+      | .ja => .nein
+      | _ => .offen
 
 /-- Ohne Ansuchen wird nichts definitiv.
 @key 10000095/p8@LBG40008398 -/
@@ -113,40 +129,55 @@ theorem bgld_beides_noetig :
     definitiv true true false = false ∧ definitiv true false true = false ∧ definitiv true true true = true := by
   decide
 
-/-- Beispiel: Der vierte Jahrestag ist der 1. März 2024. Am Vortag sind die vier Jahre nicht verstrichen, am Jahrestag schon (Lesart).
+/-- Beispiel: Der vierte Jahrestag ist der 1. März 2018. Am Vortag sind die vier Jahre nicht verstrichen, am Jahrestag schon (Lesart).
 @key 10000095/p8@LBG40008398 -/
 theorem bgld_vierJahre_beispiel :
-    vierJahreVerstrichen ⟨2020, 3, 1⟩ ⟨2024, 2, 29⟩ = false ∧ vierJahreVerstrichen ⟨2020, 3, 1⟩ ⟨2024, 3, 1⟩ = true := by
+    vierJahreVerstrichen ⟨2014, 3, 1⟩ ⟨2018, 2, 28⟩ = false ∧ vierJahreVerstrichen ⟨2014, 3, 1⟩ ⟨2018, 3, 1⟩ = true := by
   decide
 
-/-- Beispiel ohne Verlängerung: Beginn 1. September 2020, letzter Tag der Grundausbildung der 1. September 2024.
+/-- Beispiel ohne Verlängerung: Beginn 1. September 2013, letzter Tag der Grundausbildung der 1. September 2017.
 @key 10000095/p11@LBG40018513/abs2 -/
-theorem bgld_frist_vier_jahre : grundausbildungsFrist ⟨2020, 9, 1⟩ 0 0 = some ⟨2024, 9, 1⟩ := by
+theorem bgld_frist_vier_jahre : grundausbildungsFrist ⟨2013, 9, 1⟩ 0 0 = some ⟨2017, 9, 1⟩ := by
   decide +kernel
 
-/-- Beispiel mit Mutterschutz: 400 Tage nach Z 1 verschieben das Fristende auf den 6. Oktober 2025.
+/-- Die Grenzen beim Beginn und beim Fristende: Beginn 31. Dezember 2014 noch gerechnet, ab 1. Jänner 2015 unmöglich; eine Frist, die
+am 31. Dezember 2014 endete, gibt es nicht, am 1. Jänner 2015 schon.
+@key 10000095/p11@LBG40018513/abs2 -/
+theorem bgld_frist_grenzen :
+    grundausbildungsFrist ⟨2014, 12, 31⟩ 0 0 = some ⟨2018, 12, 31⟩ ∧ grundausbildungsFrist ⟨2015, 1, 1⟩ 0 0 = none ∧
+      grundausbildungsFrist ⟨2010, 12, 31⟩ 0 0 = none ∧ grundausbildungsFrist ⟨2011, 1, 1⟩ 0 0 = some ⟨2015, 1, 1⟩ := by
+  decide +kernel
+
+/-- Beispiel mit Mutterschutz: 400 Tage nach Z 1 verschieben das Fristende auf den 6. Oktober 2018.
 @key 10000095/p11@LBG40018513/abs5 -/
-theorem bgld_frist_mutterschutz : grundausbildungsFrist ⟨2020, 9, 1⟩ 400 0 = some ⟨2025, 10, 6⟩ := by
+theorem bgld_frist_mutterschutz : grundausbildungsFrist ⟨2013, 9, 1⟩ 400 0 = some ⟨2018, 10, 6⟩ := by
   decide +kernel
 
-/-- 1.200 Tage nach Z 1 ergeben nur die Tage bis zum dritten Jahrestag (1.095 Tage), Fristende 1. September 2027.
+/-- 1.200 Tage nach Z 1 ergeben nur die Tage bis zum dritten Jahrestag (1.096 Tage, mit dem Schalttag 2016), Fristende 1. September 2020.
 @key 10000095/p11@LBG40018513/abs5 -/
-theorem bgld_frist_verlaengert_gedeckelt : grundausbildungsFrist ⟨2020, 9, 1⟩ 1200 0 = some ⟨2027, 9, 1⟩ := by
+theorem bgld_frist_verlaengert_gedeckelt : grundausbildungsFrist ⟨2013, 9, 1⟩ 1200 0 = some ⟨2020, 9, 1⟩ := by
   decide +kernel
 
-/-- Zusammentreffen: 1.000 Tage nach Z 1 und 700 nach Z 2 ergeben nur 1.095 Tage, 900 Tage nach Z 2 allein nur 730.
+/-- Zusammentreffen: 1.000 Tage nach Z 1 und 700 nach Z 2 ergeben nur 1.096 Tage, 900 Tage nach Z 2 allein nur 730.
 @key 10000095/p11@LBG40018513/abs5 -/
 theorem bgld_zusammentreffen :
-    verlaengerungTage ⟨2020, 9, 1⟩ 1000 700 = 1095 ∧ verlaengerungTage ⟨2020, 9, 1⟩ 0 900 = 730 := by
+    verlaengerungTage ⟨2013, 9, 1⟩ 1000 700 = 1096 ∧ verlaengerungTage ⟨2013, 9, 1⟩ 0 900 = 730 := by
   decide +kernel
 
-/-- Der 1. September 2024 ist ein Sonntag: Am Tag selbst rechtzeitig, am Montag `offen`, am Dienstag nicht rechtzeitig. Vor 2015 `offen`.
+/-- Der 1. September 2018 ist ein Samstag: Am Tag selbst rechtzeitig, am Montag `offen`, am Dienstag nicht rechtzeitig, wenn die Frist
+gilt, sonst `offen`. Ohne berechenbare Frist `offen`.
 @key 10000095/p11@LBG40018513/abs2 -/
 theorem bgld_rechtzeitig_beispiele :
-    rechtzeitig ⟨2020, 9, 1⟩ ⟨2024, 9, 1⟩ 0 0 = .ja ∧
-      rechtzeitig ⟨2020, 9, 1⟩ ⟨2024, 9, 2⟩ 0 0 = .offen ∧
-      rechtzeitig ⟨2020, 9, 1⟩ ⟨2024, 9, 3⟩ 0 0 = .nein ∧
-      rechtzeitig ⟨2014, 9, 1⟩ ⟨2016, 1, 1⟩ 0 0 = .offen := by
+    rechtzeitig ⟨2014, 9, 1⟩ ⟨2018, 9, 1⟩ 0 0 .ja = .ja ∧
+      rechtzeitig ⟨2014, 9, 1⟩ ⟨2018, 9, 3⟩ 0 0 .ja = .offen ∧
+      rechtzeitig ⟨2014, 9, 1⟩ ⟨2018, 9, 4⟩ 0 0 .ja = .nein ∧
+      rechtzeitig ⟨2014, 9, 1⟩ ⟨2018, 9, 4⟩ 0 0 .offen = .offen ∧
+      rechtzeitig ⟨2015, 9, 1⟩ ⟨2016, 1, 1⟩ 0 0 .ja = .offen := by
+  decide +kernel
+
+/-- Zeiten nach Z 1 und Z 2 haben verschiedene Höchstgrenzen (drei und zwei Jahre): 900 Tage nach Z 1 zählen ganz. -/
+theorem bgld_z1_z2_grenzen :
+    rechtzeitig ⟨2013, 3, 1⟩ ⟨2019, 8, 1⟩ 900 0 .ja = .ja ∧ rechtzeitig ⟨2013, 3, 1⟩ ⟨2019, 8, 1⟩ 0 900 .ja = .nein := by
   decide +kernel
 
 end AustrianLawLean.BgldGBedG.Dienstverhaeltnis

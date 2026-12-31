@@ -28,7 +28,7 @@ geben für frühere Tage `none`, ebenso für Verfolgungen und Strafen, deren Beg
 
 ## Rechtsprechung
 
-Abgefragt am 31. Dezember 2026 im RIS: Justiz, VwGH, VfGH und LVwG zu „Apothekerkammergesetz 2001“ (Rechtssätze und
+Abgefragt am 31. Dezember 2026 im RIS: Justiz, VwGH, VfGH und LVwG zu *Apothekerkammergesetz 2001* (Rechtssätze und
 Entscheidungstexte) und zu „ApoKG“ und „Apothekerkammer“ mit „Disziplinar“ oder „Verjährung“: je 0 Treffer. Der Zwischenspeicher
 des Gesetzes enthält keine Entscheidung zu § 40 oder § 67; die Treffer zur Verjährung betreffen das VStG. Die Modelle folgen dem
 Wortlaut.
@@ -46,8 +46,8 @@ dem verschobenen Tag gibt das Modell `offen`. § 70 Abs 3 nennt außerdem das AV
   der Z 2 und Z 3 erst dann (Beispiel: Beendigung 1. März 2016, Erfolg 1. Juni 2016; der Einleitungsbeschluss am 1. April 2021 ist
   rechtzeitig, ohne den Schlussteil wäre er es nicht, `z2`).
 * **Hemmung je Frist:** Die Z 1 beginnt mit der Kenntnis, die Z 2 und Z 3 mit der Beendigung oder dem Erfolg; ein Verfahren hemmt
-  nur die Frist, in deren Lauf es fällt (`apo_hemmung_je_frist`). Verfolgbar ist nur, wer in allen drei Fristen steht
-  (`apo_verfolgbar_gdw`).
+  nur die Frist, in deren Lauf es fällt (`apo_hemmung_je_frist`). Ohne längere strafrechtliche Frist und ohne neues Vergehen ist verfolgbar nur,
+  wer in allen drei Fristen steht (`apo_verfolgbar_gdw`, `apo_nein_nur_wenn_ausgeschlossen`).
 * **Ein Erkenntnis, zwei Strafen, ein Jahr Zuschlag:** § 67 Abs 5 verlängert nach der Zahl der Verurteilungen, nicht der Strafen
   (`apo_ein_erkenntnis_zwei_strafen`).
 * **Verweis: zwei Jahre Tilgung, anders als in der Tierärztekammer:** § 67 Abs 4 Z 1 nennt zwei Jahre, § 65 Abs 2 Z 1 TÄKG ein
@@ -73,9 +73,8 @@ uneinbringlich, ist nichts getilgt (`getilgtAm`: `nein`). (7) COVID-19 (22. Mär
 
 ## Nicht modelliert
 
-* § 40 Abs 3: Ist die strafrechtliche Verjährungsfrist länger als die Fristen der Z 2 und Z 3, tritt sie an deren Stelle (eigene
-  Eingabe, folgt mit dem StGB). `verfolgbarApo` gilt deshalb nur, wenn diese Frist nicht eingreift.
-* § 40 Abs 4: Wird innerhalb der Verjährungsfrist neuerlich ein Disziplinarvergehen (nicht notwendig ein gleichartiges) begangen, bleibt die Verfolgung bis zum Ende der späteren Frist zulässig.
+* § 40 Abs 3 und 4: Ob die strafrechtliche Frist länger ist (StGB) und ob neuerlich ein Disziplinarvergehen begangen wurde, sind
+  Eingaben (`strafrecht2`, `strafrecht3`, `neuesVergehen` in `verfolgbarApo`); gerechnet werden sie nicht.
 * § 41 Abs 2 bis 5: bedingte Strafnachsicht und ihr Widerruf.
 * § 41 Strafarten und Höchstbeträge; § 67 Abs 3: der Feststellungsantrag beim Disziplinarrat; § 67 Abs 2: Verwertungsverbot getilgter
   Strafen (als Hinweis, nicht als Frist).
@@ -88,7 +87,7 @@ uneinbringlich, ist nichts getilgt (`getilgtAm`: `nein`). (7) COVID-19 (22. Mär
 Die gemeinsamen Bausteine stehen in `AustrianLawLean.Kammern.Disziplinarfristen`; hier stehen nur die Fristen des ApoKG.
 -/
 
--- Modultabelle: §§ 40 und 67 ApoKG (Verjährung, Tilgung der Disziplinarstrafen) | `apo_verfolgbar_gdw`, `apo_hemmung_je_frist`, `apo_ein_erkenntnis_zwei_strafen`
+-- Modultabelle: §§ 40 und 67 ApoKG (Verjährung, Tilgung der Disziplinarstrafen) | `apo_verfolgbar_gdw`, `apo_nein_nur_wenn_ausgeschlossen`, `apo_hemmung_je_frist`, `apo_ein_erkenntnis_zwei_strafen`
 
 namespace AustrianLawLean.ApoKG.Disziplinar
 
@@ -126,21 +125,34 @@ structure Hemmung where
   mitgliedschaft : Nat
   deriving DecidableEq, Repr
 
-/-- § 40 Abs 1 bis 5: Die Verfolgung ist ausgeschlossen, wenn Z 1, Z 2 oder Z 3 eintritt; verfolgbar nur, wenn alle drei Fristen
-    halten. `h1`, `h2`, `h3` sind die Hemmungen im Lauf der Z 1, Z 2 und Z 3. Die Mitgliedschaftstage hemmen Z 1 und Z 2
-    (Abs 2), die Z 3 nur, wenn das Mitglied ausgeschieden ist (Abs 5; Lesart, Annahme 5). Nicht berücksichtigt sind die Fälle
-    des Abs 3 und 4 (siehe Nicht modelliert). -/
+/-- § 40 Abs 1 bis 5: Die Verfolgung ist ausgeschlossen, wenn Z 1, Z 2 oder Z 3 eintritt, außer Abs 3 oder Abs 4 halten sie offen.
+    `strafrecht2` und `strafrecht3` (Abs 3) sind die Wertungen, ob das Vergehen zugleich gerichtlich strafbar ist, die
+    strafrechtliche Verjährungsfrist länger ist als die Fristen der Z 2 und 3 und der Einleitungsbeschluss (Z 2) bzw. das
+    Erkenntnis (Z 3) noch in sie fällt; sie ersetzen nur Z 2 und Z 3, nicht Z 1. `neuesVergehen` (Abs 4) ist die Wertung, ob
+    innerhalb der Verjährungsfrist neuerlich ein Disziplinarvergehen (nicht notwendig ein gleichartiges) begangen wurde, dessen
+    Verjährungsfrist noch läuft; sie hält auch Z 1 offen. `h1`, `h2`, `h3` sind die Hemmungen im Lauf der Z 1, Z 2 und Z 3. Die
+    Mitgliedschaftstage hemmen Z 1 und Z 2 (Abs 2), die Z 3 nur, wenn das Mitglied ausgeschieden ist (Abs 5; Lesart, Annahme 5).
+@key 20001533/p40/abs1
+@key 20001533/p40/abs2
+@key 20001533/p40/abs3
+@key 20001533/p40/abs4
+@key 20001533/p40/abs5 -/
 def verfolgbarApo (kenntnis beendigung : Datum) (erfolg : Option Datum) (h1 h2 h3 : Hemmung)
-    (ausgeschieden : Bool) (verfolgung einleitung erkenntnis : Option Datum) (heute : Datum) : Wertung :=
+    (ausgeschieden : Bool) (verfolgung einleitung erkenntnis : Option Datum)
+    (strafrecht2 strafrecht3 neuesVergehen : Wertung) (heute : Datum) : Wertung :=
   let beginn := beginnMitErfolg beendigung erfolg
-  Wertung.und (Wertung.und (z1 kenntnis (h1.verfahren + h1.mitgliedschaft) verfolgung heute)
-      (z2 beginn (h2.verfahren + h2.mitgliedschaft) einleitung heute))
-    (z3 beginn (h3.verfahren + (if ausgeschieden then h3.mitgliedschaft else 0)) erkenntnis heute)
+  Wertung.oder
+    (Wertung.und
+      (Wertung.und (z1 kenntnis (h1.verfahren + h1.mitgliedschaft) verfolgung heute)
+        (Wertung.oder (z2 beginn (h2.verfahren + h2.mitgliedschaft) einleitung heute) strafrecht2))
+      (Wertung.oder (z3 beginn (h3.verfahren + (if ausgeschieden then h3.mitgliedschaft else 0)) erkenntnis heute) strafrecht3))
+    neuesVergehen
 
-/-- § 40 Abs 1: verfolgbar genau dann, wenn Z 1, Z 2 und Z 3 eingehalten sind. -/
+/-- § 40 Abs 1: ohne die Umstände der Abs 3 und 4 verfolgbar genau dann, wenn Z 1, Z 2 und Z 3 eingehalten sind. -/
 theorem apo_verfolgbar_gdw (kenntnis beendigung : Datum) (erfolg : Option Datum) (h1 h2 h3 : Hemmung)
     (ausgeschieden : Bool) (verfolgung einleitung erkenntnis : Option Datum) (heute : Datum) :
-    verfolgbarApo kenntnis beendigung erfolg h1 h2 h3 ausgeschieden verfolgung einleitung erkenntnis heute = .ja ↔
+    verfolgbarApo kenntnis beendigung erfolg h1 h2 h3 ausgeschieden verfolgung einleitung erkenntnis .nein .nein .nein heute
+        = .ja ↔
       z1 kenntnis (h1.verfahren + h1.mitgliedschaft) verfolgung heute = .ja ∧
       z2 (beginnMitErfolg beendigung erfolg) (h2.verfahren + h2.mitgliedschaft) einleitung heute = .ja ∧
       z3 (beginnMitErfolg beendigung erfolg) (h3.verfahren + (if ausgeschieden then h3.mitgliedschaft else 0))
@@ -149,26 +161,61 @@ theorem apo_verfolgbar_gdw (kenntnis beendigung : Datum) (erfolg : Option Datum)
   generalize z1 kenntnis _ verfolgung heute = a
   generalize z2 _ _ einleitung heute = b
   generalize z3 _ _ erkenntnis heute = c
-  cases a <;> cases b <;> cases c <;> simp [Wertung.und]
+  cases a <;> cases b <;> cases c <;> simp [Wertung.und, Wertung.oder]
+
+/-- § 40 Abs 3 und 4: `nein` gibt es nur, wenn ein neues Vergehen ausgeschlossen ist (Abs 4) und die Z 1 abgelaufen ist oder die
+    längere strafrechtliche Frist (Abs 3) für die abgelaufene Z 2 oder Z 3 ausgeschlossen ist. -/
+theorem apo_nein_nur_wenn_ausgeschlossen (kenntnis beendigung : Datum) (erfolg : Option Datum) (h1 h2 h3 : Hemmung)
+    (ausgeschieden : Bool) (verfolgung einleitung erkenntnis : Option Datum)
+    (strafrecht2 strafrecht3 neuesVergehen : Wertung) (heute : Datum)
+    (h : verfolgbarApo kenntnis beendigung erfolg h1 h2 h3 ausgeschieden verfolgung einleitung erkenntnis
+      strafrecht2 strafrecht3 neuesVergehen heute = .nein) :
+    neuesVergehen = .nein ∧
+      (z1 kenntnis (h1.verfahren + h1.mitgliedschaft) verfolgung heute = .nein ∨ strafrecht2 = .nein ∨ strafrecht3 = .nein) := by
+  simp only [verfolgbarApo] at h
+  revert h
+  generalize z1 kenntnis _ verfolgung heute = a
+  generalize z2 _ _ einleitung heute = b
+  generalize z3 _ _ erkenntnis heute = c
+  cases a <;> cases b <;> cases c <;> cases strafrecht2 <;> cases strafrecht3 <;> cases neuesVergehen <;>
+    simp [Wertung.und, Wertung.oder]
+
+/-- § 40 Abs 3 und 4: Ein Fall, in dem Z 2 und Z 3 abgelaufen sind, bleibt mit offener strafrechtlicher Frist oder offenem neuen
+    Vergehen `offen`; mit beiden strafrechtlichen Fristen noch laufend ist er `ja`; eine einzelne laufende hilft nur für ihre Frist;
+    die abgelaufene Z 1 hebt Abs 3 nicht auf. -/
+theorem apo_abs3_abs4_halten_offen :
+    verfolgbarApo ⟨2024, 1, 1⟩ ⟨2016, 3, 1⟩ none ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ false (some ⟨2024, 2, 1⟩) (some ⟨2024, 2, 1⟩) none
+      .offen .offen .nein ⟨2026, 6, 1⟩ = .offen ∧
+    verfolgbarApo ⟨2024, 1, 1⟩ ⟨2016, 3, 1⟩ none ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ false (some ⟨2024, 2, 1⟩) (some ⟨2024, 2, 1⟩) none
+      .ja .ja .nein ⟨2026, 6, 1⟩ = .ja ∧
+    verfolgbarApo ⟨2024, 1, 1⟩ ⟨2016, 3, 1⟩ none ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ false (some ⟨2024, 2, 1⟩) (some ⟨2024, 2, 1⟩) none
+      .ja .nein .nein ⟨2026, 6, 1⟩ = .nein ∧
+    verfolgbarApo ⟨2024, 1, 1⟩ ⟨2016, 3, 1⟩ none ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ false (some ⟨2024, 2, 1⟩) (some ⟨2024, 2, 1⟩) none
+      .nein .nein .offen ⟨2026, 6, 1⟩ = .offen ∧
+    verfolgbarApo ⟨2020, 1, 1⟩ ⟨2016, 3, 1⟩ none ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ false none (some ⟨2016, 6, 1⟩) none
+      .ja .ja .nein ⟨2026, 6, 1⟩ = .nein := by
+  decide +kernel
 
 /-- Beispiel zum Satz: alle drei Fristen eingehalten. -/
 example : verfolgbarApo ⟨2026, 3, 3⟩ ⟨2026, 3, 3⟩ none ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ false (some ⟨2026, 3, 3⟩) (some ⟨2026, 3, 3⟩)
-    (some ⟨2026, 3, 3⟩) ⟨2026, 3, 3⟩ = .ja := by decide +kernel
+    (some ⟨2026, 3, 3⟩) .nein .nein .nein ⟨2026, 3, 3⟩ = .ja := by decide +kernel
 
 /-- § 40 Abs 2: Beendigung 1. 1. 2021, Verfahren nach der StPO vom 1. 2. 2021 bis 1. 2. 2022 (365 Tage, im Lauf der Z 2 und
     Z 3), Kenntnis erst am 1. 1. 2023, erste Verfolgungshandlung am 3. 6. 2024: Die Z 1 ist abgelaufen. -/
 theorem apo_hemmung_je_frist :
     verfolgbarApo ⟨2023, 1, 1⟩ ⟨2021, 1, 1⟩ none ⟨0, 0⟩ ⟨365, 0⟩ ⟨365, 0⟩ false (some ⟨2024, 6, 3⟩) (some ⟨2024, 6, 3⟩)
-      (some ⟨2024, 6, 3⟩) ⟨2024, 6, 3⟩ = .nein ∧
+      (some ⟨2024, 6, 3⟩) .nein .nein .nein ⟨2024, 6, 3⟩ = .nein ∧
     z1 ⟨2023, 1, 1⟩ 365 (some ⟨2024, 6, 3⟩) ⟨2024, 6, 3⟩ = .ja := by decide +kernel
 
 /-- Die Antwort zur Verfolgung für den Tag `stichtag`; `none`, wenn Kenntnis oder Beendigung vor dem 18. Jänner 2016 liegen
     oder der Stichtag davor liegt (Übergang, siehe Kopf). -/
 def verfolgbarAm (stichtag kenntnis beendigung : Datum) (erfolg : Option Datum) (h1 h2 h3 : Hemmung)
-    (ausgeschieden : Bool) (verfolgung einleitung erkenntnis : Option Datum) (heute : Datum) : Option Wertung :=
+    (ausgeschieden : Bool) (verfolgung einleitung erkenntnis : Option Datum)
+    (strafrecht2 strafrecht3 neuesVergehen : Wertung) (heute : Datum) : Option Wertung :=
   if Datum.le fassungVerjaehrungAb kenntnis && Datum.le fassungVerjaehrungAb beendigung then
     inFassung fassungVerjaehrungAb stichtag
-      (verfolgbarApo kenntnis beendigung erfolg h1 h2 h3 ausgeschieden verfolgung einleitung erkenntnis heute)
+      (verfolgbarApo kenntnis beendigung erfolg h1 h2 h3 ausgeschieden verfolgung einleitung erkenntnis
+        strafrecht2 strafrecht3 neuesVergehen heute)
   else none
 /-- Beispiel (Schlussteil): Beendigung am 1. März 2016, Einleitungsbeschluss am 1. April 2021. Ohne Erfolg nach der Beendigung
     endet die Z 2 am 1. März 2021, der Beschluss ist zu spät. -/
@@ -188,16 +235,20 @@ example : z1 ⟨2026, 3, 3⟩ 30 (some ⟨2027, 4, 2⟩) ⟨2027, 4, 2⟩ = .ja 
     (nicht im Lauf der Z 1 und Z 2). Scheidet das Mitglied aus (Abs 5), hemmt das auch die Z 3, und das Erkenntnis ist rechtzeitig. Ohne Ausscheiden endet
     die Z 3 am Sonntag, 1. März 2026 (verschoben: Montag, 2. März); das Erkenntnis am 1. Juni 2026 ist zu spät: `nein`. -/
 example : verfolgbarApo ⟨2016, 3, 1⟩ ⟨2016, 3, 1⟩ none ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 200⟩ true (some ⟨2016, 6, 1⟩) (some ⟨2016, 6, 1⟩)
-    (some ⟨2026, 6, 1⟩) ⟨2026, 6, 1⟩ = .ja := by
+    (some ⟨2026, 6, 1⟩) .nein .nein .nein ⟨2026, 6, 1⟩ = .ja := by
   decide +kernel
 
 example : verfolgbarApo ⟨2016, 3, 1⟩ ⟨2016, 3, 1⟩ none ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 200⟩ false (some ⟨2016, 6, 1⟩) (some ⟨2016, 6, 1⟩)
-    (some ⟨2026, 6, 1⟩) ⟨2026, 6, 1⟩ = .nein := by
+    (some ⟨2026, 6, 1⟩) .nein .nein .nein ⟨2026, 6, 1⟩ = .nein := by
   decide +kernel
 
 /-- Beispiel: Vor dem 18. Jänner 2016 gibt es keine Antwort. -/
-example : verfolgbarAm ⟨2016, 1, 17⟩ ⟨2016, 1, 1⟩ ⟨2016, 1, 1⟩ none ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ false none none none ⟨2016, 1, 17⟩ = none := by
+example : verfolgbarAm ⟨2016, 1, 17⟩ ⟨2016, 1, 1⟩ ⟨2016, 1, 1⟩ none ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ false none none none .nein .nein .nein ⟨2016, 1, 17⟩ = none := by
   decide +kernel
+
+/-- Beispiel (am Geltungsbeginn): ab dem 18. Jänner 2016 gibt es eine Antwort. -/
+example : verfolgbarAm ⟨2016, 1, 18⟩ ⟨2016, 1, 18⟩ ⟨2016, 1, 18⟩ none ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ false (some ⟨2016, 1, 18⟩)
+    (some ⟨2016, 1, 18⟩) (some ⟨2016, 1, 18⟩) .nein .nein .nein ⟨2016, 1, 18⟩ = some .ja := by decide +kernel
 
 /-! ## Tilgung der Disziplinarstrafen (§ 67 Abs 4 und 5) -/
 
@@ -221,12 +272,17 @@ def Strafe.jahre : Strafe → Nat
   | .verbot => 15
 
 /-- Rechnerisches Tilgungsende der noch nicht getilgten Verurteilungen (§ 67 Abs 4 und 5); der Beginn ist die Rechtskraft, bei
-    einer Geldstrafe die vollständige Zahlung oder die Feststellung der Uneinbringlichkeit. `none`, wenn ein Beginn fehlt. -/
+    einer Geldstrafe die vollständige Zahlung oder die Feststellung der Uneinbringlichkeit. `none`, wenn ein Beginn fehlt.
+@key 20001533/p67/abs4
+@key 20001533/p67/abs5
+@nicht-modelliert 20001533/p67/abs2: Verbot, getilgte Strafen zu berücksichtigen; Verwertungsverbot ohne Rechenregel.
+@nicht-modelliert 20001533/p67/abs3: Feststellungsantrag beim Disziplinarrat; Verfahren ohne Frist. -/
 def tilgungsEndeApo (verurteilungen : List (Verurteilung Strafe)) : Option Datum :=
   tilgungsEnde Strafe.jahre verurteilungen
 
 /-- Die Tilgung am Tag `tag` (`Kammern.Disziplinarfristen.tilgungsStand`): `nein`, solange eine Geldstrafe weder bezahlt noch
-    uneinbringlich ist; `none` vor dem 1. September 2001 (Übergang, siehe Kopf) oder bei unvollständiger Eingabe. -/
+    uneinbringlich ist; `none` vor dem 1. September 2001 (Übergang, siehe Kopf) oder bei unvollständiger Eingabe.
+@key 20001533/p67/abs1 -/
 def getilgtAm (stichtag tag : Datum) (verurteilungen : List (Verurteilung Strafe)) : Option Wertung :=
   tilgungsStand Strafe.jahre (· == .geldstrafe) regel fassungTilgungAb stichtag tag verurteilungen
 
@@ -266,5 +322,15 @@ example : tilgungsEndeApo [[(.geldstrafe, none)], [(.verweis, some ⟨2020, 5, 4
 /-- Verweis: die Apothekerkammer tilgt nach zwei Jahren, die Tierärztekammer nach einem (§ 65 Abs 2 Z 1 TÄKG). Konstantenvergleich, ausgewiesen. -/
 theorem apo_verweis_tilgung_laenger_als_takg :
     AustrianLawLean.TAeKG.Disziplinar.Strafe.jahre .verweis < Strafe.jahre .verweis := by decide +kernel
+
+/-- Geltungsbeginn 18. Jänner 2016 für Kenntnis, Beendigung und Stichtag; Ausscheiden (Abs 5) und die Ereignisse werden
+unverändert weitergereicht. -/
+theorem apo_fassung_und_weitergabe :
+    verfolgbarAm ⟨2026, 6, 1⟩ ⟨2016, 3, 1⟩ ⟨2016, 3, 1⟩ none ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 200⟩ true (some ⟨2016, 6, 1⟩) (some ⟨2016, 6, 1⟩)
+      (some ⟨2026, 6, 1⟩) .nein .nein .nein ⟨2026, 6, 1⟩ = some .ja ∧
+    verfolgbarAm ⟨2026, 6, 1⟩ ⟨2010, 3, 1⟩ ⟨2016, 3, 1⟩ none ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ false none none none .nein .nein .nein ⟨2026, 6, 1⟩ = none ∧
+    verfolgbarAm ⟨2026, 6, 1⟩ ⟨2016, 3, 1⟩ ⟨2010, 3, 1⟩ none ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ false none none none .nein .nein .nein ⟨2026, 6, 1⟩ = none ∧
+    verfolgbarAm ⟨2010, 6, 1⟩ ⟨2016, 3, 1⟩ ⟨2016, 3, 1⟩ none ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ false none none none .nein .nein .nein ⟨2026, 6, 1⟩ = none := by
+  decide +kernel
 
 end AustrianLawLean.ApoKG.Disziplinar

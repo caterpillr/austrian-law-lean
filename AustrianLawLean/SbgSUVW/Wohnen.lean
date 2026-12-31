@@ -31,7 +31,7 @@ gilt seit 1. Jänner 2021 (§ 6). Beispiel für den Tag davor: `beispiel_vor_202
 
 ## Rechtsprechung
 
-Keine. Suche nach „Sozialunterstützungsverordnung-Wohnen“ bei Vwgh, Lvwg und Vfgh ohne Rechtssatz zu dieser Verordnung. Die Rechtsprechung
+Keine. Suche nach *Sozialunterstützungsverordnung-Wohnen* bei Vwgh, Lvwg und Vfgh ohne Rechtssatz zu dieser Verordnung. Die Rechtsprechung
 zu § 1 Abs 2 und 3 ist nicht abgefragt. Aussagen des Modells über die Auslegung der Tabelle stammen nur aus dem Wortlaut.
 
 ## Spannungen
@@ -143,7 +143,10 @@ def kopfquote (kosten personen : Nat) : Option Nat :=
     oder in einer Einrichtung der Hilfe zur Teilhabe ist und in seiner Freizeit regelmäßig im Haushalt der hilfesuchenden Person aufhält (§ 3 Abs 3 Z 1 und 2;
     der Schlussteil gilt für beide Punkte). Lesart: Ist nur einer erfüllt, greift die Sonderregel nicht.
     `false` heißt nicht, dass ein ständig im Haushalt lebendes, unterstütztes Kind nicht zählt (§ 3 Abs 3 Satz 1).
-    @key p3/abs3/satz2 -/
+    @key p3/abs3/satz2
+    @key p3/abs3/z1
+    @key p3/abs3/z2
+    @key p3/abs3/s1 -/
 def kindInErziehungZaehltFestgestellt (massnahmeOderEinrichtung regelmaessigImHaushalt : Bool) : Bool :=
   massnahmeOderEinrichtung && regelmaessigImHaushalt
 

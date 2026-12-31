@@ -2,6 +2,7 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Kuendigungstermin
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.SbgGVBG.Dienstverhaeltnis
 
 /-!
 # Magistrats-Bedienstetengesetz Salzburg: Kündigung und Kündigungsfristen (§§ 26, 27, 86, 174 Abs 10)
@@ -49,7 +50,8 @@ Dienstverhältnisse vor dem 1. März 2020 (`LSB40013942`) ist das Ergebnis mit e
 * **Volle Monate:** Sechs Monate sind vollendet, wenn der Beginn um sechs Kalendermonate fortgeschritten ist (`Datum.plusMonate`). Ein
   Beginn am 31. August endet im Februar am letzten Tag des Monats.
 * **Vorzeit (§ 174 Abs 10 über § 27):** Die Dienstzeiten zählen zusammen (Lesart: die vollen Monate der Vorzeit und die des laufenden
-  Dienstverhältnisses werden addiert); die Lücke zählt nicht. Die vollen Monate der Vorzeit sind eine Eingabe (`vollerMonate`). Nur eine
+  Dienstverhältnisses werden addiert); die Lücke zählt nicht. Die vollen Monate der Vorzeit werden aus ihrem Beginn und Ende gerechnet
+  (`vorzeitMonate`; der Endtag zählt mit), eine Vorzeit, die vor ihrem Beginn endet, zählt nicht. Nur eine
   Vorzeit je Dienstverhältnis wird berücksichtigt. Folge: Resttage beider Zeiten gehen verloren (zweimal elfeinhalb Monate ergeben
   22 statt 23 Monate).
 * **Karenzurlaub (§ 86 Abs 1):** Die Dauer ‚ununterbrochen‘ nach § 26 Abs 1 und die Stufen des § 27 sind Rechte, die von der Dauer des
@@ -61,6 +63,10 @@ Dienstverhältnisse vor dem 1. März 2020 (`LSB40013942`) ist das Ergebnis mit e
 * **§ 26 Abs 1 nennt keine Vorzeit:** Die Dauer „ununterbrochen“ zählt das eine Dienstverhältnis. Der Verweis des § 27 auf § 174 Abs 10
   gilt für die Frist; eine Übertragung auf § 26 ist Analogie und wird nicht gezogen.
 * **Probe und Befristung:** Das Modell setzt ein unbefristetes Dienstverhältnis außerhalb der Probezeit voraus (§ 24 Abs 1 Z 8, Abs 2).
+* **Staffel:** Die Stufen des § 27 sind wortgleich mit § 117 Gem-VBG; das Modell nutzt dieselbe Funktion
+  (`SbgGVBG.Dienstverhaeltnis.kuendigungsfrist`) mit den vollen Monaten.
+* **Anfechtungsfrist (§ 26 Abs 6):** sechs Monate ab Zugang, das Ende auf einem Samstag, Sonntag oder Feiertag rückt nach Art 5 EuFrÜb
+  auf den nächsten Werktag (Lesart). Sie gilt nur, wenn das Magistrats-Personalvertretungsgesetz anzuwenden ist.
 * **Ende der Frist:** Ab dem 1. August 2024 („mit dem Ablauf einer Kalenderwoche“) endet die Wochenfrist am Sonntag der Kalenderwoche,
   in die der Tag ‚Zugang plus n Wochen‘ fällt. Davor („mit dem Ablauf einer Woche“) übernimmt das Modell `Kuendigungstermin.endeWochen`
   mit beiden Lesarten (Spanne zwischen zwei Tagen). Monate: `Kuendigungstermin.endeMonate`.
@@ -87,7 +93,7 @@ Landesverwaltungsgericht, Rechtssätze). Keine Treffer. Keine Entscheidung zu §
 * § 26 Abs 2 (Gründe: gröbliche Verletzung, Arbeitserfolg, Anfallsalter, Ruhegenuss) sind Wertungen und Tatsachen, die eigene
   Eingaben verlangen; sie stehen im Modell nicht.
 * § 26 Abs 3 (Bildungskarenz ist kein Grund), Abs 4 (Anfallsalter der Frauen: Wirksamwerden erst mit dem Leistungsbeginn), Abs 5
-  (Schutzfristen nach dem MSchG über § 211) und Abs 6 (Anfechtung innerhalb von sechs Monaten bei Personalvertretung).
+  (Schutzfristen nach dem MSchG über § 211).
 * § 174 Abs 1 bis 9 (Dienstverhinderung und Fortzahlung, Zusammenrechnung, Zuschuss, Ende des Anspruchs): eigener Baustein.
 * Mehrere Vorzeiten; eine Gebietskörperschaft außerhalb der Stadt (Eingabe, keine Rechenregel).
 * § 24 Abs 2 (Probe, jederzeit lösbar) und § 24 Abs 1 Z 8 (Befristung): nicht umgesetzt; die Fragen setzen ein unbefristetes Dienstverhältnis außerhalb der Probe voraus.
@@ -100,7 +106,8 @@ namespace AustrianLawLean.SbgMBG.Kuendigung
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (Ende)
+open AustrianLawLean.Grundlagen.Fristende (Ende Regel argKalender)
+open AustrianLawLean.GemVBG (Frist)
 
 /-- Fassung von § 26 Abs 1 „zwei Jahre“ gilt ab dem 1. Jänner 2023 (`LSB40026503`).
 @key 20000806/p26/abs1 -/
@@ -163,18 +170,12 @@ hier nicht entschieden.
 @nicht-modelliert 20000806/p26/abs3: Bildungskarenz als Kündigungsgrund ausgeschlossen; keine eigene Rechenregel.
 @nicht-modelliert 20000806/p26/abs4: Anfallsalter der Frauen; Wirksamwerden erst mit dem Leistungsbeginn, eigene Tatsache.
 @nicht-modelliert 20000806/p26/abs5: Schutzfristen nach dem MSchG über § 211; anderes Gesetz.
-@nicht-modelliert 20000806/p26/abs6: Anfechtung innerhalb von sechs Monaten bei Personalvertretung; eigene Frist. -/
+-/
 def formOk (beginn zugang : Datum) (ohneAnrechnungTage : Nat) (schriftlich grundAngegeben : Bool) : Wertung :=
   match beschraenkung beginn zugang ohneAnrechnungTage with
   | .nichtGeregelt => .offen
   | .greiftNicht => .offen
   | .greift => if schriftlich && grundAngegeben then .ja else .nein
-
-/-- Die Frist nach § 27: Wochen oder Monate. -/
-inductive Frist where
-  | wochen (n : Nat)
-  | monate (n : Nat)
-  deriving DecidableEq, Repr
 
 /-- Eine Vorzeit bei einer Gebietskörperschaft (§ 174 Abs 10). Alle Felder sind Tatsachen; eine Vorzeit je Dienstverhältnis. -/
 structure Vorzeit where
@@ -186,8 +187,14 @@ structure Vorzeit where
   gebietskoerperschaft : Bool
   /-- Das frühere Dienstverhältnis wurde durch Kündigung seitens des Dienstgebers oder durch Zeitablauf aufgelöst. -/
   durchDienstgeberOderZeitablauf : Bool
-  /-- Volle Kalendermonate der Vorzeit (Tatsache, Eingabe). -/
-  vollerMonate : Nat
+
+/-- Die vollen Kalendermonate der Vorzeit, aus Beginn und Ende gerechnet (der Endtag zählt mit: vom 1. bis zum 31. Jänner ist ein
+Monat). Endet die Vorzeit vor ihrem Beginn, sind es null.
+@key 20000806/p174/abs10 -/
+def vorzeitMonate (v : Vorzeit) : Nat :=
+  let bis := Datum.folgetag v.ende
+  let diff := (bis.jahr * 12 + bis.monat) - (v.beginn.jahr * 12 + v.beginn.monat)
+  if Datum.le (v.beginn.plusMonate diff) bis then diff else diff - 1
 
 /-- Die Vorzeit wird der Dauer zugerechnet: Gebietskörperschaft, Auflösung durch den Dienstgeber oder Zeitablauf, und höchstens
 sechs Wochen (42 Tage) Lücke zwischen Ende und Aufnahme (Tage zwischen beiden nicht mitgezählt; Differenz der Tage höchstens 43).
@@ -202,34 +209,35 @@ sechs Wochen (42 Tage) Lücke zwischen Ende und Aufnahme (Tage zwischen beiden n
 @nicht-modelliert 20000806/p174/abs8: Beschäftigungsverbot nach dem MSchG; anderes Gesetz.
 @nicht-modelliert 20000806/p174/abs9: 365-Tage-Grenze und Verständigung; eigener Baustein. -/
 def zurechenbar (v : Vorzeit) (aufnahme : Datum) : Bool :=
-  v.gebietskoerperschaft && v.durchDienstgeberOderZeitablauf && Datum.le v.ende aufnahme
+  v.gebietskoerperschaft && v.durchDienstgeberOderZeitablauf && Datum.le v.beginn v.ende && Datum.le v.ende aufnahme
     && (Datum.toTag aufnahme - Datum.toTag v.ende ≤ 43)
 
 /-- Ist die Dauer mit `n` Monaten vollendet, mit einer zurechenbaren Vorzeit (§ 174 Abs 10; Lesart: die vollen Monate beider Zeiten
-addieren sich). Die Vorzeit zählt `vollerMonate` Monate, es fehlen dann `n - vollerMonate` Monate im laufenden Dienstverhältnis, gezählt
+addieren sich). Die Vorzeit zählt `vorzeitMonate` Monate, es fehlen dann `n - vorzeitMonate` Monate im laufenden Dienstverhältnis, gezählt
 ab `dauerBeginn` (§ 86 Abs 1). Die Lücke zur Vorzeit misst am wirklichen Beginn.
 @key 20000806/p27 -/
 def vollendetMit (beginn d : Datum) (ohneAnrechnungTage : Nat) (vorzeit : Option Vorzeit) (n : Nat) : Bool :=
   let ab := dauerBeginn beginn ohneAnrechnungTage
   match vorzeit with
-  | some v => if zurechenbar v beginn then vollendet ab d (n - v.vollerMonate) else vollendet ab d n
+  | some v => if zurechenbar v beginn then vollendet ab d (n - vorzeitMonate v) else vollendet ab d n
   | none => vollendet ab d n
 
 /-- Die Stufen des § 27: „weniger als 6 Monaten 1 Woche“, „6 Monaten 2 Wochen“, „1 Jahr 1 Monat“, „2 Jahren 2 Monate“,
 „5 Jahren 3 Monate“, „10 Jahren 4 Monate“, „15 Jahren 5 Monate“. Nach 15 Jahren keine weitere Stufe (Lesart: es bleibt bei 5 Monaten).
+Die Staffel ist die des § 117 Gem-VBG (`SbgGVBG.Dienstverhaeltnis.kuendigungsfrist`), gerechnet mit der höchsten erreichten Schwelle.
 `none`: Zugang vor dem 1. September 2012 (nicht gelesen).
 @key 20000806/p27 -/
 def kuendigungsfristMit (beginn zugang : Datum) (ohneAnrechnungTage : Nat) (vorzeit : Option Vorzeit) : Option Frist :=
   let voll := vollendetMit beginn zugang ohneAnrechnungTage vorzeit
   if !Datum.le fassungEinJahr zugang then none
-  else some <|
-    if voll 180 then .monate 5
-    else if voll 120 then .monate 4
-    else if voll 60 then .monate 3
-    else if voll 24 then .monate 2
-    else if voll 12 then .monate 1
-    else if voll 6 then .wochen 2
-    else .wochen 1
+  else some <| AustrianLawLean.SbgGVBG.Dienstverhaeltnis.kuendigungsfrist <|
+    if voll 180 then 180
+    else if voll 120 then 120
+    else if voll 60 then 60
+    else if voll 24 then 24
+    else if voll 12 then 12
+    else if voll 6 then 6
+    else 0
 
 /-- Die Stufen des § 27 ohne Vorzeit. -/
 def kuendigungsfrist (beginn zugang : Datum) (ohneAnrechnungTage : Nat) : Option Frist :=
@@ -272,28 +280,36 @@ theorem karenzurlaub_beispiel :
     kuendigungsfrist ⟨2021, 3, 1⟩ ⟨2023, 6, 1⟩ 365 = some (.monate 1) ∧
     formOk ⟨2021, 3, 1⟩ ⟨2023, 6, 1⟩ 365 false false = .offen := by decide +kernel
 
+/-- Volle Monate der Vorzeit: der Endtag zählt mit; eine Vorzeit mit Ende vor dem Beginn zählt nicht.
+@key 20000806/p174/abs10 -/
+theorem vorzeit_monate :
+    vorzeitMonate ⟨⟨2020, 1, 1⟩, ⟨2020, 1, 31⟩, true, true⟩ = 1 ∧ vorzeitMonate ⟨⟨2020, 1, 1⟩, ⟨2020, 1, 30⟩, true, true⟩ = 0 ∧
+    vorzeitMonate ⟨⟨2020, 1, 1⟩, ⟨2021, 11, 30⟩, true, true⟩ = 23 ∧ vorzeitMonate ⟨⟨2021, 1, 15⟩, ⟨2021, 3, 14⟩, true, true⟩ = 2 ∧
+    vorzeitMonate ⟨⟨2021, 1, 15⟩, ⟨2021, 3, 13⟩, true, true⟩ = 1 ∧ vorzeitMonate ⟨⟨2021, 3, 1⟩, ⟨2020, 1, 1⟩, true, true⟩ = 0 ∧
+    zurechenbar ⟨⟨2021, 3, 1⟩, ⟨2020, 1, 1⟩, true, true⟩ ⟨2020, 1, 2⟩ = false := by decide +kernel
+
 /-- Die Lücke der Vorzeit: Ende 1. März 2020, Aufnahme 12. April 2020 (41 Tage dazwischen) und 13. April 2020 (42) zählen,
 14. April 2020 (43) nicht.
 @key 20000806/p174/abs10 -/
 theorem vorzeit_sechs_wochen :
-    zurechenbar ⟨⟨2010, 1, 1⟩, ⟨2020, 3, 1⟩, true, true, 122⟩ ⟨2020, 4, 12⟩ = true ∧
-    zurechenbar ⟨⟨2010, 1, 1⟩, ⟨2020, 3, 1⟩, true, true, 122⟩ ⟨2020, 4, 13⟩ = true ∧
-    zurechenbar ⟨⟨2010, 1, 1⟩, ⟨2020, 3, 1⟩, true, true, 122⟩ ⟨2020, 4, 14⟩ = false := by decide
+    zurechenbar ⟨⟨2010, 1, 1⟩, ⟨2020, 3, 1⟩, true, true⟩ ⟨2020, 4, 12⟩ = true ∧
+    zurechenbar ⟨⟨2010, 1, 1⟩, ⟨2020, 3, 1⟩, true, true⟩ ⟨2020, 4, 13⟩ = true ∧
+    zurechenbar ⟨⟨2010, 1, 1⟩, ⟨2020, 3, 1⟩, true, true⟩ ⟨2020, 4, 14⟩ = false := by decide
 
 /-- Eine Vorzeit, die der Dienstnehmer selbst gekündigt hat, zählt nicht (§ 174 Abs 10: Kündigung seitens des Dienstgebers oder
 Zeitablauf).
 @key 20000806/p174/abs10 -/
 theorem vorzeit_nur_dienstgeber :
-    zurechenbar ⟨⟨2010, 1, 1⟩, ⟨2020, 3, 1⟩, true, false, 122⟩ ⟨2020, 3, 2⟩ = false := by decide
+    zurechenbar ⟨⟨2010, 1, 1⟩, ⟨2020, 3, 1⟩, true, false⟩ ⟨2020, 3, 2⟩ = false := by decide
 
 /-- Nicht-Leerheit: eine zurechenbare Vorzeit verlängert die Dauer. Ohne Vorzeit ergibt der 1. Jänner 2022 bis 1. Juni 2023
-(17 Monate) einen Monat. Mit einer Vorzeit von 23 vollen Monaten (1. Jänner 2020 bis 1. Dezember 2021, Lücke 30 Tage) sind es
+(17 Monate) einen Monat. Mit einer Vorzeit von 23 vollen Monaten (1. Jänner 2020 bis 30. November 2021, Lücke 31 Tage) sind es
 40 Monate, und die Stufe ist zwei Monate.
 @key 20000806/p27 -/
 theorem vorzeit_verlaengert_stufe :
     kuendigungsfristMit ⟨2022, 1, 1⟩ ⟨2023, 6, 1⟩ 0 none = some (.monate 1) ∧
     kuendigungsfristMit ⟨2022, 1, 1⟩ ⟨2023, 6, 1⟩ 0
-        (some ⟨⟨2020, 1, 1⟩, ⟨2021, 12, 1⟩, true, true, 23⟩) = some (.monate 2) := by decide +kernel
+        (some ⟨⟨2020, 1, 1⟩, ⟨2021, 11, 30⟩, true, true⟩) = some (.monate 2) := by decide +kernel
 
 /-- Wer nach zwei anrechenbaren Jahren nicht schriftlich kündigt, für den ist die Form nicht gewahrt.
 @key 20000806/p26/abs1 -/
@@ -348,12 +364,37 @@ theorem kuendigungsende_vor_2024 :
       = some (Ende.offen (Datum.toTag ⟨2024, 7, 15⟩) (Datum.toTag ⟨2024, 7, 21⟩)) ∧
     kuendigungsende ⟨2010, 1, 1⟩ ⟨2012, 8, 31⟩ 0 none = none := by decide +kernel
 
+/-- Ende der Anfechtungsfrist (§ 26 Abs 6): sechs Monate ab dem Zugang der Kündigung; auf einem Samstag, Sonntag oder
+Feiertag nach Art 5 EuFrÜb der nächste Werktag (Lesart).
+@key 20000806/p26/abs6 -/
+def anfechtungsEnde (zugang : Datum) : Ende :=
+  let d := zugang.plusMonate 6
+  Regel.zivilrecht.ende (argKalender .offen) (AustrianLawLean.AVG.Fristen.tagNr d.jahr d.monat d.tag)
+
+/-- Ist die Anfechtung der Kündigung vor Gericht am Tag `klage` rechtzeitig (§ 26 Abs 6)? Die Frist gilt für Vertragsbedienstete, auf
+die das Magistrats-Personalvertretungsgesetz anzuwenden ist (`personalvertretung`); sonst sagt § 26 Abs 6 nichts (`offen`).
+@key 20000806/p26/abs6 -/
+def anfechtungRechtzeitig (personalvertretung : Bool) (zugang klage : Datum) : Wertung :=
+  if !personalvertretung then .offen
+  else (anfechtungsEnde zugang).rechtzeitig (AustrianLawLean.AVG.Fristen.tagNr klage.jahr klage.monat klage.tag)
+
+/-- Zugang 15. März 2027: rechtzeitig bis 15. September 2027 (Mittwoch), am 16. nicht mehr. Zugang 2. Juli 2026: das Ende fällt auf
+Samstag, 2. Jänner 2027, und rückt auf Montag, 4. Jänner. Ohne Personalvertretung `offen`.
+@key 20000806/p26/abs6 -/
+theorem sbgmbg_anfechtung_beispiele :
+    anfechtungRechtzeitig true ⟨2027, 3, 15⟩ ⟨2027, 9, 15⟩ = .ja ∧
+      anfechtungRechtzeitig true ⟨2027, 3, 15⟩ ⟨2027, 9, 16⟩ = .nein ∧
+      anfechtungRechtzeitig true ⟨2026, 7, 2⟩ ⟨2027, 1, 4⟩ = .ja ∧
+      anfechtungRechtzeitig true ⟨2026, 7, 2⟩ ⟨2027, 1, 5⟩ = .nein ∧
+      anfechtungRechtzeitig false ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ = .offen := by decide +kernel
+
 /-- Nach einer anrechenbaren Dauer von mindestens zwei Jahren beträgt die Frist mindestens zwei Monate (Zugang ab September 2012).
 @key 20000806/p27 -/
 theorem frist_nach_zwei_jahren_mindestens_zwei_monate (beginn zugang : Datum) (ohne : Nat)
     (hf : Datum.le fassungEinJahr zugang = true) (hd : vollendet (dauerBeginn beginn ohne) zugang 24 = true) :
     ∃ n, kuendigungsfrist beginn zugang ohne = some (.monate n) ∧ 2 ≤ n := by
   unfold kuendigungsfrist kuendigungsfristMit vollendetMit
+  unfold AustrianLawLean.SbgGVBG.Dienstverhaeltnis.kuendigungsfrist
   by_cases h180 : vollendet (dauerBeginn beginn ohne) zugang 180 = true
   · exact ⟨5, by simp [hf, h180], by decide⟩
   · by_cases h120 : vollendet (dauerBeginn beginn ohne) zugang 120 = true
@@ -364,5 +405,13 @@ theorem frist_nach_zwei_jahren_mindestens_zwei_monate (beginn zugang : Datum) (o
 
 example : ∃ n, kuendigungsfrist ⟨2020, 1, 1⟩ ⟨2024, 1, 1⟩ 0 = some (.monate n) ∧ 2 ≤ n :=
   frist_nach_zwei_jahren_mindestens_zwei_monate _ _ _ (by decide) (by decide +kernel)
+
+/-- Elf Monate sind noch zwei Wochen. Eine Vorzeit darf am Aufnahmetag enden und nur einen Tag dauern, aber nicht danach enden. Endet die
+Anfechtungsfrist am Karfreitag (26. März 2027), ist offen, ob sie weiterläuft. -/
+theorem sbgmbg_randfaelle :
+    kuendigungsfrist ⟨2020, 3, 1⟩ ⟨2021, 2, 1⟩ 0 = some (.wochen 2) ∧
+    zurechenbar ⟨⟨2020, 3, 1⟩, ⟨2020, 3, 1⟩, true, true⟩ ⟨2020, 3, 1⟩ = true ∧
+    zurechenbar ⟨⟨2020, 1, 1⟩, ⟨2020, 3, 2⟩, true, true⟩ ⟨2020, 3, 1⟩ = false ∧
+    anfechtungRechtzeitig true ⟨2026, 9, 26⟩ ⟨2027, 3, 30⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.SbgMBG.Kuendigung

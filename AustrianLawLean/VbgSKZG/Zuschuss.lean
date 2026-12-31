@@ -18,7 +18,7 @@ Zitate (wörtlich, Auszüge in „…“):
 * **§ 8 Abs 3:** „tritt mit Ablauf des 31. Dezember 2026 außer Kraft.“
 * **§ 1 Abs 2:** „Auf die Gewährung eines Stromkostenzuschusses besteht kein Rechtsanspruch.“
 
-Quelle: RIS, CC BY 4.0. Keine Rechtsprechung: Suche nach „Landes-Stromkostenzuschussgesetz“ bei Vwgh, Lvwg und Vfgh ohne Rechtssatz.
+Quelle: RIS, CC BY 4.0. Keine Rechtsprechung: Suche nach *Landes-Stromkostenzuschussgesetz* bei Vwgh, Lvwg und Vfgh ohne Rechtssatz.
 
 ## Geltungsbeginn
 

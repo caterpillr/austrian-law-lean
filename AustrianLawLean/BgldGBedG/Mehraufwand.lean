@@ -19,6 +19,10 @@ Für Beförderungen vor 1. Jänner 2015 antwortet das Modell `none`: § 46a Abs 
 das alte Recht, das nicht gelesen ist. Ab 1. Jänner 2015 gilt lit b in der Fassung 2015 bis zum 31. Oktober 2015 (28 Jahre), ab 1. November 2015
 die Dienstklasse-VI-Regel.
 
+Personenkreis: Der I. Teil des Gesetzes (mit §§ 22 und 27) gilt nicht für die Beamtinnen und Beamten der Freistädte Eisenstadt und Rust
+(§ 1 Abs 2). Das Modell setzt das als Annahme voraus. Neue Beamtenverhältnisse kann eine Gemeinde seit 2015 nicht mehr begründen
+(§ 1 Abs 3 Bgld. GemBG 2014); §§ 22 und 27 betreffen die bestehenden.
+
 ## Lesarten
 
 * **Maßgeblicher Tag:** Die Fassung richtet sich nach dem Tag der Beförderung (Wirksamkeit), nicht nach dem Tag der Entscheidung. Der Text

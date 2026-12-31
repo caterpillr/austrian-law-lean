@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.SbgGVBG.Urlaub
 
 /-!
 # Magistrats-Bedienstetengesetz Salzburg: Erholungsurlaub und Verfall (§§ 74 Abs 2, 3, 5 und 79 Abs 1 MBG)
@@ -44,6 +45,10 @@ gelesenen Fassungen); für frühere Eintritte ist das Ergebnis nicht verlässlic
   Gesamtbetrag oder jeder Monatsteil zu runden ist. Das Modell führt beide Lesarten (`Rundung.gesamt` und `Rundung.jeMonat`); die
   Lesart ist nicht entschieden und wird beim Aufruf gewählt. `Rundung.jeMonat` kann bei zwölf Monaten mehr ergeben als das
   Jahresausmaß (200 Stunden: 204); das ist eine Folge dieser Lesart, kein Befund zum Gesetz.
+* **Verschiebungen (§ 79 Abs 2 bis 4):** Die Rechnung ist die des § 43 Gem-VBG (`SbgGVBG.Urlaub.verfallstag`): folgendes Jahr, 18 Monate
+  nach dem Ende der Karenz, ein Jahr nach dem Ende einer längeren Verhinderung. Abs 2 nennt mehr Gründe als § 43 Abs 1 Gem-VBG
+  (dienstlich, Krankheit, Unfall, Gebrechen, Beschäftigungsverbot), die Rechnung ist dieselbe. Treffen mehrere Gründe zu, gilt der
+  späteste Tag (Lesart wie dort).
 * **Verfall (§ 79 Abs 1):** Der Verfall tritt mit dem Ablauf des 31. Dezember des Folgejahres ein; am 31. Dezember selbst ist der
   Anspruch noch da.
 
@@ -71,8 +76,8 @@ hinausgehende Teil verfällt nach dem Wortlaut.
 * **Die Rundung ändert das Ergebnis** (`eintritt_rundung_beispiel`): Bei 200 Stunden Jahresausmaß und drei Monaten ergeben sich nach
   Gesamtrundung 50, nach Monatsrundung 51 Stunden. Der Text entscheidet das nicht.
 * **Bis zum Jahresende des Folgejahres verfällt nichts** (`verfall_vor_frist`): Abs 2 bis 4 können den Verfall nur hinausschieben, nie
-  vorziehen. Ob der Verfall nach dem 31. Dezember eintritt, hängt an der Hemmung und beim Mindesturlaub am Hinwirken des Dienstgebers
-  (siehe Spannungen); steht eines davon nicht fest, antwortet das Modell `offen`.
+  vorziehen. Beim Mindesturlaub hängt der Verfall zusätzlich am Hinwirken des Dienstgebers (siehe Spannungen); steht es nicht fest,
+  antwortet das Modell `offen`.
 
 ## Rechtsprechung
 
@@ -89,8 +94,7 @@ Erholungsurlaub` (Landesverwaltungsgericht, Rechtssätze). Keine Entscheidung zu
 * § 77 (Beamtinnen und Beamte: ein unmittelbar vorangegangenes Vertragsbedienstetenverhältnis zur Stadt wird im ersten Kalenderjahr
   vorangesetzt und ändert die Rechnung nach § 74 Abs 3, die `eintrittsStunden` dann nicht abbildet).
 * § 74 Abs 7 (Verbrauch tage- oder halbtageweise): keine Rechenregel über Stunden hinaus.
-* § 79 Abs 2 bis 4 (Hemmung durch Dienst, Krankheit, Beschäftigungsverbot, Karenz; ein Jahr nach längerer Verhinderung): als Eingabe
-  `hemmungAusgeschlossen`, nicht gerechnet.
+* Ob ein Verbrauch aus den Gründen des Abs 2 nicht möglich war (Tatsache, Eingabe).
 * Die Fassungen 2012 bis 2015 mit Dienstalter und Dienstklasse.
 
 -/
@@ -146,22 +150,27 @@ def eintrittsStunden (r : Rundung) (jahresausmass monate : Nat) : Nat :=
 @key 20000806/p74/abs3 -/
 def monateImEintrittsjahr (beginn : Datum) : Nat := 13 - beginn.monat
 
-/-- Der Verfall nach § 79 Abs 1 am Tag `d` für den Urlaub des Jahres `urlaubsjahr`. Ergebnis `nein`: bis zum 31. Dezember des
-Folgejahres ist der Anspruch nicht verfallen (auch am 31. Dezember selbst). Danach `ja`, wenn keine Hemmung nach § 79 Abs 2 bis 4
-in Betracht kommt (Eingabe `hemmungAusgeschlossen`); sonst `offen`. Mit EuGH C-684/16: gehört der Teil zu den ersten vier Wochen
+/-- Der Verfall nach § 79 Abs 1 bis 4 am Tag `d` für den Urlaub des Jahres `urlaubsjahr`. `nein`: bis zum Verfallstag (auch an ihm)
+ist der Anspruch da. `grundAbs2`: der Verbrauch war aus dienstlichen Gründen, wegen Krankheit, Unfall, Gebrechen oder
+Beschäftigungsverbot nicht möglich; `karenzEnde`: Ende einer Karenz, bei deren Beginn der Urlaub gebührte; `krankheitsEnde`: Ende
+einer längeren Verhinderung, die den Verbrauch unmöglich machte. Mit EuGH C-684/16: gehört der Teil zu den ersten vier Wochen
 (`mindesturlaub`), braucht `ja` zusätzlich, dass der Dienstgeber zum Verbrauch aufgefordert und auf den Verfall hingewiesen hat
-(`hingewirkt = .ja`), sonst `offen`.
+(`hingewirkt = .ja`), sonst `offen`. Für Urlaubsjahre vor 2012 `offen` nach dem 31. Dezember des Folgejahres.
 @key 20000806/p79/abs1
-@nicht-modelliert 20000806/p79/abs2: Hemmung durch Dienst, Krankheit, Unfall, Beschäftigungsverbot; als Eingabe, nicht gerechnet.
-@nicht-modelliert 20000806/p79/abs3: Karenz nach dem MSchG oder VKG, achtzehn Monate; eigener Baustein.
-@nicht-modelliert 20000806/p79/abs4: Verhinderung über längere Zeit, ein Jahr nach Ende; eigener Baustein. -/
-def verfallen (urlaubsjahr : Nat) (d : Datum) (hemmungAusgeschlossen mindesturlaub : Bool) (hingewirkt : Wertung) : Wertung :=
+@key 20000806/p79/abs2
+@key 20000806/p79/abs3
+@key 20000806/p79/abs4 -/
+def verfallen (urlaubsjahr : Nat) (d : Datum) (grundAbs2 : Bool) (karenzEnde krankheitsEnde : Option Datum)
+    (mindesturlaub : Bool) (hingewirkt : Wertung) : Wertung :=
   if Datum.le d ⟨urlaubsjahr + 1, 12, 31⟩ then .nein
-  else if !hemmungAusgeschlossen then .offen
-  else if !mindesturlaub then .ja
-  else match hingewirkt with
-    | .ja => .ja
-    | _ => .offen
+  else match AustrianLawLean.SbgGVBG.Urlaub.verfallstag urlaubsjahr grundAbs2 karenzEnde krankheitsEnde with
+    | none => .offen
+    | some ende =>
+      if Datum.le d ende then .nein
+      else if !mindesturlaub then .ja
+      else match hingewirkt with
+        | .ja => .ja
+        | _ => .offen
 
 /-! ## Beispiele und Sätze -/
 
@@ -209,26 +218,35 @@ theorem sbgmbg_monate_beispiele :
 
 /-- Vor dem Jahresende des Folgejahres verfällt nichts: `nein`, unabhängig von Hemmung und Hinwirken.
 @key 20000806/p79/abs1 -/
-theorem verfall_vor_frist (j : Nat) (d : Datum) (h : Datum.le d ⟨j + 1, 12, 31⟩ = true) (hem mind : Bool) (hin : Wertung) :
-    verfallen j d hem mind hin = .nein := by
+theorem verfall_vor_frist (j : Nat) (d : Datum) (h : Datum.le d ⟨j + 1, 12, 31⟩ = true) (g : Bool) (k m : Option Datum)
+    (mind : Bool) (hin : Wertung) : verfallen j d g k m mind hin = .nein := by
   unfold verfallen
   simp [h]
 
-example : verfallen 2026 ⟨2027, 6, 1⟩ false true .nein = .nein :=
-  verfall_vor_frist _ _ (by decide) _ _ _
+example : verfallen 2026 ⟨2027, 6, 1⟩ false none none true .nein = .nein :=
+  verfall_vor_frist _ _ (by decide) _ _ _ _ _
 
-/-- Nicht-Leerheit: Urlaub 2026 verfällt am 1. Jänner 2028, wenn keine Hemmung im Raum steht und der Dienstgeber hingewirkt hat
-(`ja`); ohne den Ausschluss der Hemmung bleibt es `offen`; am 31. Dezember 2027 ist er noch da (`nein`).
-@key 20000806/p79/abs1 -/
+/-- Nicht-Leerheit: Urlaub 2026 verfällt am 1. Jänner 2028 ohne Verschiebung, wenn der Dienstgeber hingewirkt hat (`ja`); am
+31. Dezember 2027 ist er noch da. Mit einem Grund nach Abs 2 erst nach dem 31. Dezember 2028; nach einer Karenz bis 30. Juni 2027
+nach 18 Monaten (30. Dezember 2028); nach längerer Verhinderung bis 1. März 2028 ein Jahr später (1. März 2029).
+@key 20000806/p79/abs1
+@key 20000806/p79/abs2
+@key 20000806/p79/abs3
+@key 20000806/p79/abs4 -/
 theorem sbgmbg_verfall_beispiele :
-    verfallen 2026 ⟨2027, 12, 31⟩ true true .ja = .nein ∧ verfallen 2026 ⟨2028, 1, 1⟩ true true .ja = .ja ∧
-    verfallen 2026 ⟨2028, 1, 1⟩ false true .ja = .offen := by decide
+    verfallen 2026 ⟨2027, 12, 31⟩ false none none true .ja = .nein ∧ verfallen 2026 ⟨2028, 1, 1⟩ false none none true .ja = .ja ∧
+    verfallen 2026 ⟨2028, 12, 31⟩ true none none false .ja = .nein ∧ verfallen 2026 ⟨2029, 1, 1⟩ true none none false .ja = .ja ∧
+    verfallen 2026 ⟨2028, 12, 30⟩ false (some ⟨2027, 6, 30⟩) none false .ja = .nein ∧
+    verfallen 2026 ⟨2028, 12, 31⟩ false (some ⟨2027, 6, 30⟩) none false .ja = .ja ∧
+    verfallen 2026 ⟨2029, 3, 1⟩ false none (some ⟨2028, 3, 1⟩) false .ja = .nein ∧
+    verfallen 2026 ⟨2029, 3, 2⟩ false none (some ⟨2028, 3, 1⟩) false .ja = .ja ∧
+    verfallen 2010 ⟨2030, 1, 1⟩ false none none false .ja = .offen := by decide
 
 /-- § 79 Abs 1 mit EuGH C-684/16: Ohne feststehende Aufforderung bleibt der Verfall des Mindesturlaubs offen; der Teil über vier
 Wochen verfällt nach dem Wortlaut.
 @key 20000806/p79/abs1 -/
 theorem sbgmbg_verfall_ohne_aufforderung :
-    verfallen 2026 ⟨2028, 1, 1⟩ true true .nein = .offen ∧ verfallen 2026 ⟨2028, 1, 1⟩ true true .offen = .offen ∧
-    verfallen 2026 ⟨2028, 1, 1⟩ true false .nein = .ja := by decide
+    verfallen 2026 ⟨2028, 1, 1⟩ false none none true .nein = .offen ∧ verfallen 2026 ⟨2028, 1, 1⟩ false none none true .offen = .offen ∧
+    verfallen 2026 ⟨2028, 1, 1⟩ false none none false .nein = .ja := by decide
 
 end AustrianLawLean.SbgMBG.Urlaub

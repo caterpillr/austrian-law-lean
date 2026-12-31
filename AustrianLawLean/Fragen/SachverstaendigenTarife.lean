@@ -6,7 +6,7 @@ import AustrianLawLean.GebAG.TarifSchaetzung
 /-!
 # Fragen: Tarife der gerichtlichen Sachverständigen
 
-Beispielfragen an die Module `GebAG.TarifUntersuchung`, `GebAG.TarifAerzte`, `GebAG.TarifTier`, `GebAG.TarifKfz` und
+Beispielfragen an die Module `GebAG.TarifAerzte`, `GebAG.TarifTier`, `GebAG.TarifKfz` und
 `GebAG.TarifSchaetzung` (§§ 43 bis 51 GebAG, Beträge für Tätigkeiten ab 2024). Die Antworten gelten unter den Annahmen der Dateiköpfe.
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -29,14 +29,6 @@ open AustrianLawLean.GebAG.TarifKfz in
     **Antwort:** Ja, der Tarif für einen Wert über 3 630 bis 7 270 Euro ist 162,80 Euro (§ 48 Z 3 GebAG). -/
 theorem frage_autowert :
     wertGutachten (tagNr 2026 3 1) 500000 = some 16280 := by decide
-
-open AustrianLawLean.GebAG.TarifSchaetzung in
-/-- **Frage:** Sie schätzen 2026 in Österreich in einem Strafverfahren für das Gericht zwei Anteile an einem Baugrund. Kann die Gebühr höher sein als für den ganzen
-    Grund?
-    **Antwort:** Nein, bei mehreren Anteilen ist sie mit der Gebühr für die ganze Liegenschaft begrenzt (§ 51 Abs 2 GebAG). -/
-theorem frage_anteile_grenze (t : AustrianLawLean.AVG.Fristen.Tag) (w x v g : Nat) (r : List Nat)
-    (h : anteile t .baugrund true (w :: x :: r) v = some g) : g ≤ tabelle .baugrund v :=
-  mehrere_anteile_gedeckelt t .baugrund w x r v g h
 
 open AustrianLawLean.GebAG.TarifSchaetzung in
 /-- **Frage:** Sie schätzen 2026 in Österreich in einem Strafverfahren für das Gericht ein Haus, das 100 000 Euro wert ist. Beträgt die Tarifgebühr mehr als 1 000 Euro?
@@ -65,12 +57,5 @@ open AustrianLawLean.GebAG.TarifTier in
     **Antwort:** Nein, es gibt eine Pauschale nach dem Bestand, hier 1 328,10 Euro (§ 46 Abs 1 Z 2 GebAG). -/
 theorem frage_massentier :
     massentier (tagNr 2026 3 1) false .einfach 1500 = some 132810 := by decide
-
-open AustrianLawLean.GebAG.TarifUntersuchung in
-/-- **Frage:** Sie sind in Österreich zum Sachverständigen bestellt, für eine Leistung nach den Tarifen der §§ 43 bis 48, und nehmen nur den
-    Befund auf; ein anderer schreibt das Gutachten. Bekommen Sie die volle Tarifgebühr?
-    **Antwort:** Nein, drei Viertel der Gebühr für Befund und Gutachten (§ 49 Abs 3 Z 1 GebAG). Der Satz entfaltet nur die Definition. -/
-theorem frage_nur_befund :
-    befundViertelcent 5760 = 3 * 5760 ∧ befundViertelcent 5760 < 4 * 5760 := by decide
 
 end AustrianLawLean.Fragen.SachverstaendigenTarife

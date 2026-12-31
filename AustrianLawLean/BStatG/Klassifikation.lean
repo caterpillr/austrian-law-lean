@@ -115,7 +115,11 @@ def abaenderungMoeglich (einbringung tag : Datum) : Wertung :=
 
 /-- § 21 Abs 7 Z 1 BStatG: Die Zuordnung wird „mit Ablauf der Frist gemäß Abs. 4, wenn kein Antrag … gestellt wird“ wirksam. `ja` ab dem
     Tag nach dem spätesten Ende, `nein` bis zum frühesten Ende (Tag des Ablaufs eingeschlossen), `offen` dazwischen.
-    @key 10006095/p21/abs7/satz1 -/
+    @key 10006095/p21/abs7/satz1
+    @key 10006095/p21/abs7/z1
+    @nicht-modelliert 10006095/p21/abs7/z2: Wirksamkeit mit Zurückziehung des Antrags; kein Fristwert, der Tag ist eine Tatsache.
+    @nicht-modelliert 10006095/p21/abs7/z3: Wirksamkeit mit Mitteilung der Änderung der Zuordnung; der Tag ist eine Tatsache.
+    @nicht-modelliert 10006095/p21/abs7/z4: Wirksamkeit mit Einlangen der schriftlichen Zustimmung; der Tag ist eine Tatsache. -/
 def wirksamOhneAntrag (zusendung tag : Datum) : Wertung :=
   if ungeklaert zusendung then .offen else
   let e := endeAvgOderArt5 (vierWochenRechnerisch zusendung)

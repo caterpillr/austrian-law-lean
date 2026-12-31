@@ -1,0 +1,2 @@
+## Haus und Wohnung
+| Sie haben in Kärnten eine Heizanlage über 400 kW, ein Blockheizkraftwerk oder eine kleine Heizung für nicht genormte Biomasse in Betrieb genommen. | Prüfberechtigte Person (Überprüfung, keine Meldung) | Pflicht: erste umfassende Überprüfung binnen vier Wochen. | wer über die Anlage verfügt | [§ 21 Abs 2 K-HeizG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40014794/LKT40014794.html) · [Modell](AustrianLawLean/KrntHeizG/Ueberpruefung.lean) |
