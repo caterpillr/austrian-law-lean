@@ -2123,6 +2123,7 @@ FRAGEN_GRUPPE = {
     "HeizungBurgenland": 3,  # AustrianLawLean/Fragen/HeizungBurgenland.lean (Heizungen: Überprüfung, Mängel, Strafen)
     "EnergiearmutKwk": 3,  # AustrianLawLean/Fragen/EnergiearmutKwk.lean (Energiearmuts-Definitions-Gesetz, KWK-Gesetz)
     "WaldWeide": 3,  # AustrianLawLean/Fragen/WaldWeide.lean (Vorarlberg und Tirol: Ablösung von Wald- und Weiderechten)
+    "ServitutenTirVlbg": 3,  # AustrianLawLean/Fragen/ServitutenTirVlbg.lean (Tirol und Vorarlberg: Holzbezug, UVP, Fristen)
     "DPMG": 5,  # AustrianLawLean/Fragen/DPMG.lean (Digitale Plattformen-Meldepflichtgesetz)
     "ArbeitBesondereBerufeAusbau": 2,  # AustrianLawLean/Fragen/ArbeitBesondereBerufeAusbau.lean (KA-AZG, BäckAG)
     "StmkGemVerbOG": 6,  # AustrianLawLean/Fragen/StmkGemVerbOG.lean (Steiermärkisches Gemeindeverbandsorganisationsgesetz: Vertreter, Ausscheiden, Beiträge, Fristen)

@@ -3368,6 +3368,7 @@ import AustrianLawLean.Fragen.SchwangerArbeiten
 import AustrianLawLean.Fragen.SeBetriebsrat
 import AustrianLawLean.Fragen.SeilbahnBetrieb
 import AustrianLawLean.Fragen.Selbstaendigenvorsorge
+import AustrianLawLean.Fragen.ServitutenTirVlbg
 import AustrianLawLean.Fragen.Seuchen
 import AustrianLawLean.Fragen.SFBG
 import AustrianLawLean.Fragen.SicherAmArbeitsplatz
@@ -7336,6 +7337,8 @@ import AustrianLawLean.TirWFG.Mietzins
 import AustrianLawLean.TirWFG.Nutzung
 import AustrianLawLean.TirWFG.Sanierungsmiete
 import AustrianLawLean.TirWWSG.Ablosung
+import AustrianLawLean.TirWWSG.Holzbezug
+import AustrianLawLean.TirWWSG.Verfahren
 import AustrianLawLean.TJG.Aufenthalt
 import AustrianLawLean.TJG.Querschnitt
 import AustrianLawLean.TKBG.Anmeldung
@@ -8017,6 +8020,7 @@ import AustrianLawLean.VlbgPflSchG.Bewilligung
 import AustrianLawLean.VlbgPflSchG.Strafen
 import AustrianLawLean.VlbgPKSG.Entschaedigung
 import AustrianLawLean.VlbgSAG.Ablosung
+import AustrianLawLean.VlbgSAG.Verfahren
 import AustrianLawLean.VlbgSpitalG.Kostenbeitrag
 import AustrianLawLean.VlbgSportbeirat.Statut
 import AustrianLawLean.VlbgTZG.Besamung
