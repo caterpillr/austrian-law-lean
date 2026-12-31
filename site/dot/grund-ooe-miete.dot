@@ -1,0 +1,22 @@
+digraph "Oberösterreich: Miete oder Pacht\nUnsicher? Antrag binnen 4 Wochen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Oberösterreich: Miete oder Pacht\nUnsicher? Antrag binnen 4 Wochen."; labelloc=t; fontname="Helvetica";
+  "mietausl" [label="Sind Sie ausländisch und nicht befreit?\n(EU-Bürger, EWR-Freiheit,\nStaatsvertrag)", URL="docs/AustrianLawLean/OoeGVG/Auslaender.html#AustrianLawLean.OoeGVG.Auslaender.ausgenommen", tooltip="Sind Sie ausländisch und nicht befreit? (EU-Bürger, EWR-Freiheit, Staatsvertrag)", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40014437/LOO40014437.html", fillcolor="#dbe9f7"];
+  "mietpflicht" [label="Wohnmiete mit Eintragung ins Grundbuch,\nFreizeitwohnsitz im Vorbehaltsgebiet,\nPacht über 1 ha (mit schon Gepachtetem),\noder Feld dauerhaft anders genutzt?", URL="docs/AustrianLawLean/OoeGVG/Auslaender.html#AustrianLawLean.OoeGVG.Auslaender.artGenehmigungspflichtig", tooltip="Wohnmiete mit Eintragung ins Grundbuch, Freizeitwohnsitz im Vorbehaltsgebiet, Pacht über 1 ha (mit schon Gepachtetem), oder Feld dauerhaft anders genutzt?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40018980/LOO40018980.html", fillcolor="#f2f2f2"];
+  "freizeitm" [label="Mieten Sie ein Baugrundstück als\nFreizeitwohnsitz?", URL="docs/AustrianLawLean/OoeGVG/Genehmigung.html#AustrianLawLean.OoeGVG.Genehmigung.betroffenFestgestellt", tooltip="Mieten Sie ein Baugrundstück als Freizeitwohnsitz?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40003919/LOO40003919.html", fillcolor="#f2f2f2"];
+  "ausl-gen" [label="Genehmigung nötig. Antrag binnen 4\nWochen ab dem Vertrag. Vorher nicht\nausüben. Regeln für Feld und Freizeit-\nwohnsitz gelten auch.", URL="docs/AustrianLawLean/OoeGVG/Auslaender.html#AustrianLawLean.OoeGVG.Auslaender.genehmigungNoetig", tooltip="Genehmigung nötig. Antrag binnen 4 Wochen ab dem Vertrag. Vorher nicht ausüben. Regeln für Feld und Freizeit- wohnsitz gelten auch.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40018980/LOO40018980.html", fillcolor="#d0d0d0", peripheries=2];
+  "miete-frei" [label="Keine Genehmigung nach diesem\nGesetz für diese Miete oder Pacht.", URL="docs/AustrianLawLean/OoeGVG/Auslaender.html#AustrianLawLean.OoeGVG.Auslaender.artGenehmigungspflichtig", tooltip="Keine Genehmigung nach diesem Gesetz für diese Miete oder Pacht.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40018980/LOO40018980.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Stellen Sie den Antrag binnen 4\nWochen ab dem Vertrag und lassen Sie\nfeststellen, was gilt. Frist vorbei?\nSofort nachholen.", URL="docs/AustrianLawLean/OoeGVG/Verfahren.html#AustrianLawLean.OoeGVG.Verfahren.antragRechtzeitig", tooltip="Offen: Stellen Sie den Antrag binnen 4 Wochen ab dem Vertrag und lassen Sie feststellen, was gilt. Frist vorbei? Sofort nachholen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025107/LOO40025107.html", fillcolor="#d0d0d0", peripheries=2];
+  "weiter" [label="Weiter mit dem Bild\n‚Welcher Grund?‘", URL="docs/AustrianLawLean/OoeGVG/Genehmigung.html#AustrianLawLean.OoeGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Weiter mit dem Bild ‚Welcher Grund?‘", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40018977/LOO40018977.html", fillcolor="#d0d0d0", peripheries=2];
+  "mietausl" -> "mietpflicht" [label="ja"];
+  "mietpflicht" -> "ausl-gen" [label="ja"];
+  "mietpflicht" -> "miete-frei" [label="nein"];
+  "mietpflicht" -> "offen" [label="weiß nicht"];
+  "mietausl" -> "freizeitm" [label="nein"];
+  "freizeitm" -> "weiter" [label="ja"];
+  "freizeitm" -> "miete-frei" [label="nein"];
+  "freizeitm" -> "offen" [label="weiß nicht"];
+  "mietausl" -> "offen" [label="weiß nicht"];
+}

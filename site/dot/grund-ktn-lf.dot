@@ -1,0 +1,36 @@
+digraph "Kärnten: Land- und Forstgrund\nUnsicher bei einer Ausnahme? Dann nein.\nAntrag binnen 4 Wochen ab Vertrag." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Kärnten: Land- und Forstgrund\nUnsicher bei einer Ausnahme? Dann nein.\nAntrag binnen 4 Wochen ab Vertrag."; labelloc=t; fontname="Helvetica";
+  "lf" [label="Ist der Grund land- oder\nforstwirtschaftlich und kein Bauland?\n(Hofgebäude zählen, auch im Dorfgebiet)", URL="docs/AustrianLawLean/KGVG/Genehmigung.html#AustrianLawLean.KGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Ist der Grund land- oder forstwirtschaftlich und kein Bauland? (Hofgebäude zählen, auch im Dorfgebiet)", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015102/LKT40015102.html", fillcolor="#dbe9f7"];
+  "lfpaar" [label="Zwischen Ehegatten oder eingetr. Partnern:\nMiteigentum oder Gütergemeinschaft, oder\nganzer Betrieb (Übergabe, Pacht,\nFruchtgenuss)?", URL="docs/AustrianLawLean/KGVG/Ausnahmen.html#AustrianLawLean.KGVG.Ausnahmen.familienAusnahme", tooltip="Zwischen Ehegatten oder eingetr. Partnern: Miteigentum oder Gütergemeinschaft, oder ganzer Betrieb (Übergabe, Pacht, Fruchtgenuss)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015102/LKT40015102.html", fillcolor="#f2f2f2"];
+  "lffam" [label="Kind, Eltern, Enkel, Wahlkind, Geschwister,\nNichte, Neffe: Übergabe oder Pacht des\nganzen Betriebs?", URL="docs/AustrianLawLean/KGVG/Ausnahmen.html#AustrianLawLean.KGVG.Ausnahmen.familienAusnahme", tooltip="Kind, Eltern, Enkel, Wahlkind, Geschwister, Nichte, Neffe: Übergabe oder Pacht des ganzen Betriebs?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015102/LKT40015102.html", fillcolor="#f2f2f2"];
+  "lfklein" [label="Nur Fruchtgenuss, Pacht oder Nutzung,\nohne Hofgebäude, insgesamt bis 2 ha?", URL="docs/AustrianLawLean/KGVG/Genehmigung.html#AustrianLawLean.KGVG.Genehmigung.ausnahmeFestgestellt", tooltip="Nur Fruchtgenuss, Pacht oder Nutzung, ohne Hofgebäude, insgesamt bis 2 ha?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015102/LKT40015102.html", fillcolor="#f2f2f2"];
+  "lfarr" [label="Eigenes Grundstück vergrößern, nur für\nArrondierung, Zufahrt oder Parkplatz, in\n10 Jahren höchstens 500 m²?", URL="docs/AustrianLawLean/KGVG/Genehmigung.html#AustrianLawLean.KGVG.Genehmigung.ausnahmeFestgestellt", tooltip="Eigenes Grundstück vergrößern, nur für Arrondierung, Zufahrt oder Parkplatz, in 10 Jahren höchstens 500 m²?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015102/LKT40015102.html", fillcolor="#f2f2f2"];
+  "lfmiteig" [label="Unter Miteigentümern: Gemeinschaft\naufheben oder Anteile verändern?", URL="docs/AustrianLawLean/KGVG/Ausnahmen.html#AustrianLawLean.KGVG.Ausnahmen.sachAusnahme", tooltip="Unter Miteigentümern: Gemeinschaft aufheben oder Anteile verändern?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015102/LKT40015102.html", fillcolor="#f2f2f2"];
+  "lfsonst" [label="Agrarverfahren, Teilung (§§ 13, 15), öffent-\nlicher Zweck, Enteignung, Ausgedinge\n(nur Nutzung), oder nur Wege-, Leitungs-\nund Weiderechte?", URL="docs/AustrianLawLean/KGVG/Genehmigung.html#AustrianLawLean.KGVG.Genehmigung.ausnahmeFestgestellt", tooltip="Agrarverfahren, Teilung (§§ 13, 15), öffent- licher Zweck, Enteignung, Ausgedinge (nur Nutzung), oder nur Wege-, Leitungs- und Weiderechte?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015102/LKT40015102.html", fillcolor="#f2f2f2"];
+  "nurwohnen" [label="Bekommen Sie nur ein Wohn- oder\nGebrauchsrecht (ohne Fruchtgenuss und\nohne Eigentum)?", URL="docs/AustrianLawLean/KGVG/Genehmigung.html#AustrianLawLean.KGVG.Genehmigung.Art", tooltip="Bekommen Sie nur ein Wohn- oder Gebrauchsrecht (ohne Fruchtgenuss und ohne Eigentum)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015102/LKT40015102.html", fillcolor="#f2f2f2"];
+  "lf-frei" [label="Keine Genehmigung. Auf Antrag bestätigt\ndas die Bezirksverwaltungsbehörde\n(Negativbestätigung).", URL="docs/AustrianLawLean/KGVG/Ausnahmen.html#AustrianLawLean.KGVG.Ausnahmen.genehmigungsfrei", tooltip="Keine Genehmigung. Auf Antrag bestätigt das die Bezirksverwaltungsbehörde (Negativbestätigung).", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015102/LKT40015102.html", fillcolor="#d0d0d0", peripheries=2];
+  "wohnrecht" [label="Offen: Dieses Recht nennt § 8 nicht.\nFragen Sie die Behörde oder stellen Sie\nden Antrag binnen 4 Wochen ab Vertrag.", URL="docs/AustrianLawLean/KGVG/Genehmigung.html#AustrianLawLean.KGVG.Genehmigung.Art", tooltip="Offen: Dieses Recht nennt § 8 nicht. Fragen Sie die Behörde oder stellen Sie den Antrag binnen 4 Wochen ab Vertrag.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015102/LKT40015102.html", fillcolor="#d0d0d0", peripheries=2];
+  "lf-gen" [label="Genehmigung nötig (Grundverkehrs-\nkommission). Antrag binnen 4 Wochen ab\nVertrag bei der Bezirksverwaltungs-\nbehörde. Vorher nicht durchführen.", URL="docs/AustrianLawLean/KGVG/Genehmigung.html#AustrianLawLean.KGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Genehmigung nötig (Grundverkehrs- kommission). Antrag binnen 4 Wochen ab Vertrag bei der Bezirksverwaltungs- behörde. Vorher nicht durchführen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015102/LKT40015102.html", fillcolor="#d0d0d0", peripheries=2];
+  "ohne" [label="Kein Land- und Forstgrund: keine\nweitere Genehmigung nach diesem\nGesetz.", URL="docs/AustrianLawLean/KGVG/Genehmigung.html#AustrianLawLean.KGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Kein Land- und Forstgrund: keine weitere Genehmigung nach diesem Gesetz.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40015102/LKT40015102.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Antrag binnen 4 Wochen ab Vertrag\nbei der Bezirksverwaltungsbehörde.\nFrist vorbei? Sofort nachholen: Strafe\nmöglich, nach 2 Jahren unwirksam.", URL="docs/AustrianLawLean/KGVG/Verfahren.html#AustrianLawLean.KGVG.Verfahren.antragRechtzeitig", tooltip="Offen: Antrag binnen 4 Wochen ab Vertrag bei der Bezirksverwaltungsbehörde. Frist vorbei? Sofort nachholen: Strafe möglich, nach 2 Jahren unwirksam.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40016620/LKT40016620.html", fillcolor="#d0d0d0", peripheries=2];
+  "lf" -> "lfpaar" [label="ja"];
+  "lfpaar" -> "lf-frei" [label="ja"];
+  "lfpaar" -> "lffam" [label="nein"];
+  "lffam" -> "lf-frei" [label="ja"];
+  "lffam" -> "lfklein" [label="nein"];
+  "lfklein" -> "lf-frei" [label="ja"];
+  "lfklein" -> "lfarr" [label="nein"];
+  "lfarr" -> "lf-frei" [label="ja"];
+  "lfarr" -> "lfmiteig" [label="nein"];
+  "lfmiteig" -> "lf-frei" [label="ja"];
+  "lfmiteig" -> "lfsonst" [label="nein"];
+  "lfsonst" -> "lf-frei" [label="ja"];
+  "lfsonst" -> "nurwohnen" [label="nein"];
+  "nurwohnen" -> "wohnrecht" [label="ja"];
+  "nurwohnen" -> "lf-gen" [label="nein"];
+  "lf" -> "ohne" [label="nein"];
+  "lf" -> "offen" [label="weiß nicht"];
+}

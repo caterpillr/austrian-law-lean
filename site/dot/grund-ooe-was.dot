@@ -1,0 +1,16 @@
+digraph "Oberösterreich: Was bekommen Sie?\nUnsicher? Antrag binnen 4 Wochen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Oberösterreich: Was bekommen Sie?\nUnsicher? Antrag binnen 4 Wochen."; labelloc=t; fontname="Helvetica";
+  "was" [label="Was bekommen Sie?", URL="docs/AustrianLawLean/OoeGVG/Genehmigung.html#AustrianLawLean.OoeGVG.Genehmigung.Art", tooltip="Was bekommen Sie?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40018975/LOO40018975.html", fillcolor="#dbe9f7"];
+  "person" [label="Weiter mit dem Bild\n‚Wer sind Sie?‘", URL="docs/AustrianLawLean/OoeGVG/Genehmigung.html#AustrianLawLean.OoeGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Weiter mit dem Bild ‚Wer sind Sie?‘", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40018977/LOO40018977.html", fillcolor="#d0d0d0", peripheries=2];
+  "mietweiter" [label="Weiter mit dem Bild\n‚Miete oder Pacht‘", URL="docs/AustrianLawLean/OoeGVG/Genehmigung.html#AustrianLawLean.OoeGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Weiter mit dem Bild ‚Miete oder Pacht‘", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40018977/LOO40018977.html", fillcolor="#d0d0d0", peripheries=2];
+  "erben" [label="Keine Genehmigung nach diesem\nGesetz: Es regelt Erwerbe unter\nLebenden.", URL="docs/AustrianLawLean/OoeGVG/Genehmigung.html#AustrianLawLean.OoeGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Keine Genehmigung nach diesem Gesetz: Es regelt Erwerbe unter Lebenden.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40018977/LOO40018977.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Stellen Sie den Antrag binnen 4\nWochen ab dem Vertrag und lassen Sie\nfeststellen, was gilt. Frist vorbei?\nSofort nachholen.", URL="docs/AustrianLawLean/OoeGVG/Verfahren.html#AustrianLawLean.OoeGVG.Verfahren.antragRechtzeitig", tooltip="Offen: Stellen Sie den Antrag binnen 4 Wochen ab dem Vertrag und lassen Sie feststellen, was gilt. Frist vorbei? Sofort nachholen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025107/LOO40025107.html", fillcolor="#d0d0d0", peripheries=2];
+  "was" -> "person" [label="Eigentum\n(Kauf, Schenkung,\nTausch)"];
+  "was" -> "person" [label="Baurecht,\nFruchtgenuss,\nWohnrecht"];
+  "was" -> "mietweiter" [label="nur Miete\noder Pacht"];
+  "was" -> "erben" [label="Erbschaft oder\nVermächtnis"];
+  "was" -> "offen" [label="weiß nicht"];
+}
