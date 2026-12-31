@@ -614,6 +614,7 @@ import AustrianLawLean.Altersgrenzen.StmkGVBG
 import AustrianLawLean.Altersgrenzen.TirBSFG
 import AustrianLawLean.Altersgrenzen.TirSBBG
 import AustrianLawLean.Altersgrenzen.Uebersicht
+import AustrianLawLean.Altersgrenzen.UG
 import AustrianLawLean.AlVG.Altersteilzeit82
 import AustrianLawLean.AlVG.Altersteilzeit82Allaussagen
 import AustrianLawLean.AlVG.Altersteilzeitgeld
@@ -2608,6 +2609,7 @@ import AustrianLawLean.Fragen.AsvgUnfall
 import AustrianLawLean.Fragen.Asyl
 import AustrianLawLean.Fragen.Aufbewahren
 import AustrianLawLean.Fragen.Aufenthalt
+import AustrianLawLean.Fragen.AufnahmeUndLehrgaenge
 import AustrianLawLean.Fragen.Aufsichtsorgane
 import AustrianLawLean.Fragen.AufsichtsorganeSbgStmk
 import AustrianLawLean.Fragen.Aufzuege
@@ -7424,15 +7426,20 @@ import AustrianLawLean.UFGAE.Beguenstigte
 import AustrianLawLean.UFGAE.Zuwendung
 import AustrianLawLean.UG.Anerkennung
 import AustrianLawLean.UG.Arbeiten
+import AustrianLawLean.UG.Aufnahmeverfahren
+import AustrianLawLean.UG.Ausserordentliche
 import AustrianLawLean.UG.Beurlaubung
 import AustrianLawLean.UG.Beurteilung
+import AustrianLawLean.UG.Curricula
 import AustrianLawLean.UG.DiagrammStudienbeitrag
 import AustrianLawLean.UG.Grade
 import AustrianLawLean.UG.Nostrifizierung
+import AustrianLawLean.UG.Numerusclausus
 import AustrianLawLean.UG.Pruefungen
 import AustrianLawLean.UG.Pruefungsverfahren
 import AustrianLawLean.UG.Studienbeitrag
 import AustrianLawLean.UG.StudienbeitragVerfahren
+import AustrianLawLean.UG.Studienformen
 import AustrianLawLean.UG.Studierende
 import AustrianLawLean.UG.Studium
 import AustrianLawLean.UG.Universitaetsreife
