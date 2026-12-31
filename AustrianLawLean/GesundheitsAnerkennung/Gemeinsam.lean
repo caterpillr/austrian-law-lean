@@ -115,7 +115,8 @@ inductive Gleichwertigkeit where
   deriving DecidableEq, Repr
 
 /-- Gleichwertigkeit nach Umfang und Inhalt; einschlägige Berufserfahrung ist zu berücksichtigen, „sofern diese fehlende
-    Inhalte abdeckt“. `erfahrungDecktAlles` heißt: Die Erfahrung deckt **alle** fehlenden Inhalte ab. -/
+    Inhalte abdeckt“. `erfahrungDecktAlles` heißt: Die Erfahrung deckt **alle** fehlenden Inhalte ab. Lesart: Damit ist auch der
+Gesamtumfang erfüllt; der Text nennt die Erfahrung nur für fehlende Inhalte. -/
 def gleichwertigkeit (nachAusbildung erfahrungDecktAlles : Wertung) : Gleichwertigkeit :=
   match Wertung.oder nachAusbildung erfahrungDecktAlles with
   | .ja => .gegeben

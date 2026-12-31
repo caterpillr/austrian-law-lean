@@ -118,7 +118,7 @@ def urkundeGilt (antrag : Datum) (faelltUnterEwrRegel festgestellt bedingungenVo
     (if faelltUnterEwrRegel then none
      else some (drittlandUrkundeGilt festgestellt bedingungenVorgeschrieben bedingungenErfuellt))).join
 
-/-- § 21 Abs 3: Die Berechtigung entsteht erst mit der Eintragung.
+/-- § 21 Abs 3: Die Berechtigung entsteht erst mit der Eintragung (vorausgesetzt ist, dass eine Maßnahme oder Bedingung vorgeschrieben wurde).
     @key 20001744/p21/abs3 -/
 def berechtigtNachBedingungen (antrag : Datum) (eingetragen : Bool) : Option Wertung :=
   Berufsanerkennung.abFassung geltungsbeginn21 antrag (berechtigtNachAuflage eingetragen)

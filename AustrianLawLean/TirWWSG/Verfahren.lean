@@ -86,7 +86,7 @@ Siehe die Suche im Bericht `reviews/2026-12-31-servituten-fristen-tir-vlbg.md`.
 ## Nicht modelliert
 
 * § 38a Abs 1, 2 und 4 (Schritte, Ziel, Änderungen), § 38b Abs 1 und 4, § 38c (Inhalt der Erklärung), § 38d Abs 1, § 38e
-  (grenzüberschreitende Konsultation), § 38f Abs 1 bis 3, § 38g.
+  (grenzüberschreitende Konsultation), § 38f Abs 1 bis 3.
 * § 48 Abs 1 bis 3, 5, 6, 9 und 11 (Parteistellung), § 48 Abs 10 letzte Sätze (missbräuchliche neue Einwendungen, unionsrechtliche
   Beschränkung der Beschwerden von Organisationen).
 * § 56 Abs 2 und 3 und die Verjährung der Strafbarkeit nach § 31 VStG.
@@ -128,7 +128,7 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder)
 @nicht-modelliert p48/abs5: Parteien im UVP-Verfahren.
 @nicht-modelliert p48/abs6: Subjektive Rechte des Landesumweltanwalts und der Gemeinde.
 @nicht-modelliert p48/abs9: Begriff der anerkannten Umweltorganisation.
-@nicht-modelliert p48/abs11: Sinngemäße Geltung für die Schaffung von Reinweide.
+@nicht-modelliert p48/abs11: Sinngemäße Geltung für die Schaffung von Reinweide; die Funktionen zu § 48 unterscheiden die Verfahrensarten nicht.
 @nicht-modelliert p56/abs2: Verwendung der Geldstrafen.
 @nicht-modelliert p56/abs3: Privatrechtliche Ansprüche im Straferkenntnis. -/
 def fassungBeginn : Datum := ⟨2026, 5, 23⟩
@@ -140,7 +140,8 @@ def neuesRecht (eingeleitet : Datum) : Bool := Datum.le fassungBeginn eingeleite
 example : neuesRecht ⟨2026, 5, 22⟩ = false ∧ neuesRecht ⟨2026, 5, 23⟩ = true := by decide
 
 /-- § 38a Abs 3: Braucht die Trennung von Wald und Weide eine Umweltverträglichkeitsprüfung? `rodungReineWeide`: Rodung zur
-Schaffung reiner Weide in einem Neuregulierungs- oder Regulierungsverfahren; `flaecheQm`: zusammenhängende Fläche in Quadratmetern.
+Schaffung reiner Weide in einem Neuregulierungs- oder Regulierungsverfahren oder, weil die §§ 38a bis 38f dafür sinngemäß gelten
+(§ 38g), in einem Verfahren nach § 22 Abs 1; `flaecheQm`: zusammenhängende Fläche in Quadratmetern.
 @key p38a/abs3 -/
 def uvpPflichtig (eingeleitet : Datum) (rodungReineWeide : Bool) (flaecheQm : Nat) : Option Bool :=
   if neuesRecht eingeleitet then some (rodungReineWeide && decide (200000 < flaecheQm)) else none
@@ -170,9 +171,12 @@ Postaufgabe (§ 33 Abs 3 AVG, Postlauf zählt nicht). Ein Antrag vor der Zustell
 def antragRechtzeitig (eingeleitet zustellung antrag : Datum) : Option Bool :=
   if Datum.lt antrag zustellung then none else (antragEnde eingeleitet zustellung).map fun e => Datum.le antrag e
 
-/-- § 38b Abs 2 Satz 2: Ende der drei Monate, in denen die Behörde über den Antrag (Einlangen `einlangen`) entscheiden muss. @key p38b/abs2/satz2 -/
-def entscheidungEnde (eingeleitet einlangen : Datum) : Option Datum :=
-  if !neuesRecht eingeleitet || Datum.lt einlangen fassungBeginn then none else some (Fristende.fristendeAvg33 (einlangen.plusMonate 3))
+/-- § 38b Abs 2 Satz 2: Ende der drei Monate, in denen die Behörde über den Antrag (Einlangen `einlangen`) entscheiden muss. Ob sich dieses Ende
+einer Frist der Behörde am Wochenende verschiebt, bleibt offen (Spanne). @key p38b/abs2/satz2 -/
+def entscheidungEnde (eingeleitet einlangen : Datum) : Option Fristende.Ende :=
+  if !neuesRecht eingeleitet || Datum.lt einlangen fassungBeginn then none else
+  let r := einlangen.plusMonate 3
+  some (Fristende.Ende.aus r.toTag (Fristende.fristendeAvg33 r).toTag)
 
 /-- § 38b Abs 2 (Verfahren vom 25. Mai 2026): Zustellung am 1. Juni 2026: sechs Wochen später ist der 13. Juli (Montag). Zustellung
 am 6. Juni 2026 (Samstag): rechnerisch 18. Juli (Samstag), verschoben auf den 20. Juli. Die drei Monate ab dem 1. Juni enden am
@@ -182,7 +186,7 @@ theorem tir_uvp_antragsfrist :
     antragRechtzeitig ⟨2026, 5, 25⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 13⟩ = some true ∧
     antragRechtzeitig ⟨2026, 5, 25⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 14⟩ = some false ∧
     antragEnde ⟨2026, 5, 25⟩ ⟨2026, 6, 6⟩ = some ⟨2026, 7, 20⟩ ∧
-    entscheidungEnde ⟨2026, 5, 25⟩ ⟨2026, 6, 1⟩ = some ⟨2026, 9, 1⟩ ∧ antragEnde ⟨2026, 5, 22⟩ ⟨2026, 6, 1⟩ = none ∧
+    entscheidungEnde ⟨2026, 5, 25⟩ ⟨2026, 6, 1⟩ = some (.am (Datum.toTag ⟨2026, 9, 1⟩)) ∧ antragEnde ⟨2026, 5, 22⟩ ⟨2026, 6, 1⟩ = none ∧
     antragRechtzeitig ⟨2026, 5, 25⟩ ⟨2026, 6, 1⟩ ⟨2026, 5, 31⟩ = none := by
   decide +kernel
 
@@ -192,12 +196,14 @@ inductive Verlautbarung where
   | uvpEntscheidung
   /-- § 38d Abs 2: Umweltverträglichkeitserklärung und Planentwurf. -/
   | uvpUnterlagen
-  /-- § 38d Abs 3: Hinweis an der Amtstafel. -/
+  /-- § 38d Abs 3 (und § 38f Abs 4): Hinweis an der Amtstafel im UVP-Verfahren; der Hinweis nach § 43 ist `planAmtstafelHinweis`. -/
   | amtstafelHinweis
   /-- § 38f Abs 4: Bescheid über die Trennung. -/
   | trennungsBescheid
   /-- § 43: Einsicht bei der Behörde, wenn das Internet technisch nicht möglich ist. -/
   | planEinsicht
+  /-- § 43: Hinweis an der Amtstafel auf die Verlautbarung von Plan, Anhang oder Provisorium. -/
+  | planAmtstafelHinweis
   deriving DecidableEq, Repr
 
 /-- § 38b Abs 3, § 38d Abs 2 und 3, § 38f Abs 4 und § 43: die Mindestdauer in Tagen. @key p38b/abs3 @key p38d/abs2/satz1
@@ -208,10 +214,11 @@ def mindestTage : Verlautbarung → Nat
   | .amtstafelHinweis => 42
   | .trennungsBescheid => 42
   | .planEinsicht => 14
+  | .planAmtstafelHinweis => 14
 
 /-- § 38b Abs 3 und Gleiches: Reicht eine Verlautbarung von `tage` Tagen? -/
 def dauerAusreichend (eingeleitet : Datum) (v : Verlautbarung) (tage : Nat) : Option Bool :=
-  if v = .planEinsicht ∨ neuesRecht eingeleitet then some (decide (mindestTage v ≤ tage)) else none
+  if v = .planEinsicht ∨ v = .planAmtstafelHinweis ∨ neuesRecht eingeleitet then some (decide (mindestTage v ≤ tage)) else none
 
 /-- Die Mindestdauern, jeweils mit dem letzten zu kurzen und dem ersten ausreichenden Tag; in einem älteren Verfahren antwortet nur
 § 43 (nicht von Art III Abs 3 erfasst). -/
@@ -219,7 +226,8 @@ example : dauerAusreichend ⟨2026, 6, 1⟩ .uvpEntscheidung 27 = some false ∧
     dauerAusreichend ⟨2026, 6, 1⟩ .uvpUnterlagen 41 = some false ∧ dauerAusreichend ⟨2026, 6, 1⟩ .uvpUnterlagen 42 = some true ∧
     dauerAusreichend ⟨2026, 6, 1⟩ .amtstafelHinweis 42 = some true ∧ dauerAusreichend ⟨2026, 6, 1⟩ .trennungsBescheid 42 = some true ∧
     dauerAusreichend ⟨2026, 6, 1⟩ .planEinsicht 13 = some false ∧ dauerAusreichend ⟨2026, 6, 1⟩ .planEinsicht 14 = some true ∧
-    dauerAusreichend ⟨2026, 5, 22⟩ .trennungsBescheid 42 = none ∧ dauerAusreichend ⟨2026, 5, 22⟩ .planEinsicht 14 = some true := by
+    dauerAusreichend ⟨2026, 5, 22⟩ .trennungsBescheid 42 = none ∧ dauerAusreichend ⟨2026, 5, 22⟩ .planEinsicht 14 = some true ∧
+    dauerAusreichend ⟨2026, 5, 22⟩ .planAmtstafelHinweis 13 = some false ∧ dauerAusreichend ⟨2026, 5, 22⟩ .planAmtstafelHinweis 14 = some true := by
   decide
 
 /-- § 48 Abs 4 Satz 3 und Abs 10: Ab wann gilt der Bescheid anerkannten Umweltorganisationen als zugestellt: zwei Wochen (14 Tage)

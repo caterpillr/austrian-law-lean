@@ -49,6 +49,9 @@ Gesetz; die ordentlichen Gerichte wurden nicht abgefragt. Ein Rechtsprechungssat
 * @nicht-modelliert 20005868/p14a/abs2: elektronische Einbringung und beglaubigte Kopien.
 * @nicht-modelliert 20005868/p14a/abs4: Verfahren über den einheitlichen Ansprechpartner.
 * @nicht-modelliert 20005868/p14a/abs8: Amtshilfe.
+* @nicht-modelliert 20005868/p14b/abs1/z2: Zusatzausbildung, sofern fachlich erforderlich.
+* @nicht-modelliert 20005868/p14b/abs1/z3: Bewertung durch die Ausbildungseinrichtung.
+* @nicht-modelliert 20005868/p14b/abs1/z4: Absolvierung im Dienstverhältnis ist möglich, nicht verlangt.
 * @nicht-modelliert 20005868/p14b/abs2: schriftliche Zustimmung; `lehrgangZustimmungErfuellt` prüft nur, ob sie vorliegt.
 * @nicht-modelliert 20005868/p14c/abs1: Begriff der Eignungsprüfung.
 * @nicht-modelliert 20005868/p14c/abs2: Verzeichnis der Sachgebiete.
@@ -103,13 +106,15 @@ def wahlrecht (antrag : Datum) (n : Niveau) : Option Wahl :=
       | .c | .d | .e => .antragsteller)
 
 /-- § 14 Abs 1: Anerkennbar ist ein von einer Behörde eines EWR-Staats oder der Schweiz ausgestellter Qualifikationsnachweis,
-    nicht aber einer auf dem Niveau des Art 11 lit a der Richtlinie.
+    oder ein nach Abs 1d gleichgestelltes Drittlanddiplom (`drittlandGleichgestellt`, siehe `drittlanddiplom`), nicht aber einer auf
+    dem Niveau des Art 11 lit a der Richtlinie.
     @key 20005868/p14/abs1 -/
-def anerkennbar (antrag : Datum) (vonEwrBehoerdeAusgestellt : Bool) (n : Niveau) : Option Bool :=
-  Berufsanerkennung.abFassung geltungsbeginn2025 antrag (vonEwrBehoerdeAusgestellt && decide (n ≠ .a))
+def anerkennbar (antrag : Datum) (vonEwrBehoerdeAusgestellt : Bool) (drittlandGleichgestellt : Wertung) (n : Niveau) : Option Wertung :=
+  Berufsanerkennung.abFassung geltungsbeginn2025 antrag
+    (Wertung.und (Wertung.oder (Wertung.ofBool vonEwrBehoerdeAusgestellt) drittlandGleichgestellt) (Wertung.ofBool (decide (n ≠ .a))))
 
-example : anerkennbar ⟨2027, 1, 4⟩ true .b = some true ∧ anerkennbar ⟨2027, 1, 4⟩ true .a = some false ∧
-    anerkennbar ⟨2027, 1, 4⟩ false .e = some false := by decide
+example : anerkennbar ⟨2027, 1, 4⟩ true .nein .b = some .ja ∧ anerkennbar ⟨2027, 1, 4⟩ true .nein .a = some .nein ∧
+    anerkennbar ⟨2027, 1, 4⟩ false .nein .e = some .nein ∧ anerkennbar ⟨2027, 1, 4⟩ false .ja .e = some .ja := by decide
 
 /-- § 14 Abs 1a Z 1 und 2, Abs 1c: Ist eine Ausgleichsmaßnahme vorzuschreiben? Z 1: wesentlich andere Ausbildungsinhalte.
     Z 2: in Österreich reglementierte Tätigkeiten fehlen im Herkunftsstaat **und** die geforderte Ausbildung dazu ist
@@ -126,10 +131,11 @@ def ausgleichVorgeschrieben (antrag : Datum) (inhalteWesentlichAnders taetigkeit
 def lehrgangZulaessigLang (antrag : Datum) (monate : Nat) : Option Bool :=
   Berufsanerkennung.abFassung geltungsbeginn2025 antrag (lehrgangsDauerInGrenze monate)
 
-/-- § 14 Abs 1d: Drittlanddiplom: Berechtigung in einem EWR-Staat oder der Schweiz und drei Jahre rechtmäßige Ausübung dort.
+/-- § 14 Abs 1d: Drittlanddiplom: Berechtigung in einem EWR-Staat oder der Schweiz und drei Jahre rechtmäßige Ausübung dort, über die dieser Staat
+    eine Bescheinigung ausstellt (`monateBescheinigt`: die bescheinigten Monate).
     @key 20005868/p14/abs1d -/
-def drittlanddiplom (antrag : Datum) (berechtigtDort : Wertung) (monateRechtmaessig : Nat) : Option Wertung :=
-  Berufsanerkennung.abFassung geltungsbeginn2025 antrag (drittlandGleichgestellt berechtigtDort monateRechtmaessig)
+def drittlanddiplom (antrag : Datum) (berechtigtDort : Wertung) (monateBescheinigt : Nat) : Option Wertung :=
+  Berufsanerkennung.abFassung geltungsbeginn2025 antrag (drittlandGleichgestellt berechtigtDort monateBescheinigt)
 
 /-- § 14 Abs 2a: Nachweis aus einem Staat, in dem der Beruf nicht reglementiert ist: ein Jahr Ausübung in Vollzeit (oder
     gleichwertiger Teilzeit) in den vorhergehenden zehn Jahren, außer der Nachweis bestätigt eine reglementierte Ausbildung.
@@ -177,7 +183,7 @@ def neueNachweiseNoetig (antrag aussetzungsantrag fortsetzungsantrag : Datum) : 
 def verfahrenEinzustellen (antrag aussetzungsantrag tag : Datum) (fortsetzungsantrag : Option Datum) : Option Wertung :=
   (Berufsanerkennung.abFassung geltungsbeginn2025 antrag (einzustellen aussetzungsantrag tag fortsetzungsantrag)).join
 
-/-- § 14a Abs 6: Berechtigt nach erfüllter Ausgleichsmaßnahme erst mit Eintragung in die Musiktherapeutenliste.
+/-- § 14a Abs 6: Berechtigt nach erfüllter Ausgleichsmaßnahme erst mit Eintragung (vorausgesetzt ist, dass eine Maßnahme oder Bedingung vorgeschrieben wurde) in die Musiktherapeutenliste.
     @key 20005868/p14a/abs6/satz3 -/
 def berechtigtNachAusgleich (antrag : Datum) (eingetragen : Bool) : Option Wertung :=
   Berufsanerkennung.abFassung geltungsbeginn2025 antrag (berechtigtNachAuflage eingetragen)
@@ -200,14 +206,16 @@ def lehrgangZustimmungZuErteilen (antrag : Datum) (kompetenzenVermittelt anleitu
 def lehrgangZustimmungErfuellt (antrag : Datum) (zustimmung schriftlich : Bool) : Option Bool :=
   Berufsanerkennung.abFassung geltungsbeginn2016 antrag (zustimmung && schriftlich)
 
-/-- § 14b Abs 1 Z 1 und Abs 5: Im Lehrgang nur unselbständig unter Anleitung und Aufsicht einer zur eigenverantwortlichen
-    Ausübung berechtigten Person, an oder in Verbindung mit einer Ausbildungseinrichtung.
-    @key 20005868/p14b/abs1
+/-- § 14b Abs 1 Z 1 und Abs 5: Im Lehrgang nur unselbständig (mitverantwortlich) in Österreich unter der Verantwortung einer zur
+    eigenverantwortlichen Ausübung berechtigten Person, an oder in Verbindung mit einer Ausbildungseinrichtung. Die Zusatzausbildung
+    (Z 2) und die Bewertung (Z 3) sind nicht gerechnet, darum höchstens `offen`.
+    @key 20005868/p14b/abs1/satz1
+    @key 20005868/p14b/abs1/z1
     @key 20005868/p14b/abs5 -/
-def lehrgangAusuebungZulaessig (antrag : Datum) (unselbstaendig unterEigenverantwortlich
+def lehrgangAusuebungZulaessig (antrag : Datum) (unselbstaendig inOesterreich unterEigenverantwortlich
     anOderMitEinrichtung : Bool) : Option Wertung :=
   Berufsanerkennung.abFassung geltungsbeginn2016 antrag
-    (Wertung.und (Wertung.ofBool (unselbstaendig && unterEigenverantwortlich && anOderMitEinrichtung)) .offen)
+    (Wertung.und (Wertung.ofBool (unselbstaendig && inOesterreich && unterEigenverantwortlich && anOderMitEinrichtung)) .offen)
 
 /-- § 14b Abs 4 Satz 1: Nur Tätigkeiten in unmittelbarem Zusammenhang mit den zu erlernenden Kompetenzen (notwendig).
     @key 20005868/p14b/abs4 -/
@@ -253,12 +261,13 @@ theorem wahlrecht_nur_ab_niveau_c (antrag : Datum) (n : Niveau) (h : wahlrecht a
   unfold wahlrecht Berufsanerkennung.abFassung at h
   cases n <;> split at h <;> simp at h ⊢
 
-/-- Ohne reglementierte Ausbildung entscheidet allein, ob mindestens zwölf Monate ausgeübt wurden. -/
+/-- Ohne reglementierte Ausbildung entscheidet allein, ob mindestens zwölf Monate ausgeübt wurden (ausgewiesen, entfaltet die
+Definition). -/
 theorem nichtReglementiert_ohne_ausbildung (antrag : Datum) (h : Datum.le geltungsbeginn2025 antrag = true) (m : Nat) :
     nichtReglementiertGenuegt antrag false m = some (decide (12 ≤ m)) := by
   simp [nichtReglementiertGenuegt, Berufsanerkennung.abFassung, h]
 
-/-- Die Unterscheidung des Niveaus ist eine Besonderheit der Musiktherapie: § 18 Abs 5 SanG und § 10 Abs 5 MMHmG geben die
+/-- Anders als bei der Musiktherapie geben § 18 Abs 5 SanG und § 10 Abs 5 MMHmG die
     Wahl ohne Niveauvoraussetzung (`SanG.Anerkennung.wahlrecht_immer`, `MMHmG.Anerkennung`). -/
 example : wahlrecht ⟨2025, 1, 1⟩ .c = some .antragsteller ∧ wahlrecht ⟨2025, 1, 1⟩ .b = some .nichtGeregelt ∧
     wahlrecht ⟨2025, 1, 1⟩ .a = some .keineAnerkennung ∧ wahlrecht ⟨2024, 12, 31⟩ .c = none := by decide
@@ -298,8 +307,9 @@ example : lehrgangZustimmungZuErteilen ⟨2027, 1, 4⟩ .ja .ja = some .ja ∧
     lehrgangZustimmungZuErteilen ⟨2027, 1, 4⟩ .ja .nein = some .nein ∧
     lehrgangZustimmungErfuellt ⟨2027, 1, 4⟩ true false = some false ∧
     lehrgangZustimmungZuErteilen ⟨2016, 1, 17⟩ .ja .ja = none := by decide
-example : lehrgangAusuebungZulaessig ⟨2027, 1, 4⟩ true true true = some .offen ∧
-    lehrgangAusuebungZulaessig ⟨2027, 1, 4⟩ true false true = some .nein := by decide
+example : lehrgangAusuebungZulaessig ⟨2027, 1, 4⟩ true true true true = some .offen ∧
+    lehrgangAusuebungZulaessig ⟨2027, 1, 4⟩ true true false true = some .nein ∧
+    lehrgangAusuebungZulaessig ⟨2027, 1, 4⟩ true false true true = some .nein := by decide
 example : lehrgangTaetigkeit ⟨2027, 1, 4⟩ .nein = some .nein ∧ lehrgangTaetigkeit ⟨2027, 1, 4⟩ .ja = some .offen := by
   decide
 example : lehrgangAufzeichnungenGenuegen ⟨2027, 1, 4⟩ false true true false = some true ∧

@@ -72,8 +72,9 @@ nicht.
   `AustrianLawLean.HEG.Ueberleitung`; die Richtsätze und die Valorisierung bleiben Eingaben.
 * **§ 37 Satz 3 und 4 (Ersatzpflicht für den Schaden aus der Unterlassung).** Der Entfall der Anzeigepflicht nach Satz 2 ist
   die Eingabe `nachErsterPensionsmeldung`. Ersatztatbestände sind Tatsachen; das Modell rechnet sie nicht.
-* **§ 4 bis § 6, § 8 bis § 9 (Kostenersatz, Datenschutz, Steuerfreiheit, Zusammentreffen).** Verfahrensregeln ohne Rechenregel
-  im Modell; § 2 steht in `AustrianLawLean.HEG.Dienstbeschaedigung`.
+* **§ 4 bis § 6 (Kostenersatz, Datenschutz).** Verfahrensregeln ohne Rechenregel im Modell; § 2 steht in
+  `AustrianLawLean.HEG.Dienstbeschaedigung`.
+* **§ 7, § 8 (Steuerfreiheit), § 9 (Zusammentreffen).** Rechtsfolgen, noch nicht modelliert.
 * **§ 10, § 12, § 15, § 17, § 20, § 21, § 27, § 31 bis § 36, § 40 bis § 43 (Übergangsrecht).** Wahrung bestehender Rechte,
   Zuständigkeit für Altfälle, Regress und Verfahren.
 * **§ 44 bis § 46 (Außerkrafttreten des HVG, Vollziehung, Inkrafttreten).** Keine Rechtsfolge für die Entscheidung im Einzelfall.

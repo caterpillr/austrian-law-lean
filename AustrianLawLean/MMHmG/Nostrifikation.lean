@@ -102,10 +102,17 @@ structure Unterlagen where
   lehrveranstaltungen : Bool
   abschlussurkunde : Bool
 
+/-- § 12 Abs 5 Satz 2, § 42 Abs 5 Satz 2: Die bestandene Prüfung anstelle der Urkunde, wenn deren Vorlage unmöglich ist; bei
+    gewährtem Asyl `ja`, sonst höchstens `offen`. -/
+def ersatzpruefung (asylGewaehrt : Wertung) (urkundeUnmoeglich pruefungBestanden : Bool) : Wertung :=
+  Wertung.und (Wertung.ofBool (urkundeUnmoeglich && pruefungBestanden)) (Wertung.oder asylGewaehrt .offen)
+
 /-- § 12 Abs 2 und 5, § 42 Abs 2 und 5: Nachweise vollständig? Der Reisepass entfällt bei gewährtem Asyl; fehlt Z 3 oder 4,
     ist die Verzichtsentscheidung (`verzicht`, Abs 4) maßgeblich. Ist die Vorlage der Urkunde nach Z 5 unmöglich
     (`urkundeUnmoeglich`), tritt die bestandene kommissionelle Prüfung (§ 24 bzw. § 54) an ihre Stelle: bei gewährtem Asyl
-    `ja`, sonst `offen` (Abs 5 Satz 2 steht beim Absatz über Flüchtlinge).
+    `ja`, sonst `offen` (Abs 5 Satz 2 steht beim Absatz über Flüchtlinge). Die Prüfung ist „der Nachweis der gleichwertigen
+    Qualifikation“ und ersetzt darum auch Z 3; ob sie die Aufstellung nach Z 4 ersetzt, sagt der Text nicht (`offen`, soweit nicht
+    schon davon abgesehen wird).
     @key 20002351/p12/abs2
     @key 20002351/p12/abs5
     @key 20002351/p42/abs2
@@ -117,8 +124,10 @@ def unterlagenVollstaendig (antrag : Datum) (asylGewaehrt : Wertung) (u : Unterl
       (Wertung.und (Wertung.oder (Wertung.ofBool u.reisepass) (reisepassNoetig asylGewaehrt).nicht)
         (Wertung.und (Wertung.ofBool u.anknuepfung)
           (Wertung.oder (Wertung.ofBool u.abschlussurkunde)
-            (Wertung.und (Wertung.ofBool (urkundeUnmoeglich && pruefungBestanden)) (Wertung.oder asylGewaehrt .offen)))))
-      (if u.vergleichbarkeit && u.lehrveranstaltungen then .ja else verzicht))
+            (ersatzpruefung asylGewaehrt urkundeUnmoeglich pruefungBestanden))))
+      (if u.vergleichbarkeit && u.lehrveranstaltungen then .ja
+       else if u.lehrveranstaltungen then Wertung.oder verzicht (ersatzpruefung asylGewaehrt urkundeUnmoeglich pruefungBestanden)
+       else Wertung.oder verzicht (Wertung.und (ersatzpruefung asylGewaehrt urkundeUnmoeglich pruefungBestanden) .offen)))
 
 /-- § 12 Abs 4, § 42 Abs 4: Absehen von Z 3 und 4 ist möglich, wenn die Nichtbeibringbarkeit glaubhaft ist und die übrigen
     Urkunden reichen; Ermessen.
@@ -132,13 +141,18 @@ def unterlagenVerzichtbar (antrag : Datum) (nichtBeibringbarGlaubhaft restReicht
 def gutachtenPflicht (antrag : Datum) (vonUnterlagenAbgesehen : Bool) : Option (Option Bool) :=
   Berufsanerkennung.abFassung geltungsbeginn12 antrag (if vonUnterlagenAbgesehen then some true else none)
 
-/-- § 12 Abs 6 und 7, § 42 Abs 6 und 7: Gleichwertigkeit mit Berücksichtigung der Berufserfahrung.
+/-- § 12 Abs 6 und 7, § 42 Abs 6 und 7: Gleichwertigkeit mit Berücksichtigung der Berufserfahrung. Wurde die Ersatzprüfung nach
+    Abs 5 bestanden (`ersatzpruefungBestanden`), sind Bedingungen nicht sicher (Lesart: die Prüfung ist der Nachweis der
+    gleichwertigen Qualifikation): statt `mitBedingungen` dann `offen`.
     @key 20002351/p12/abs6
     @key 20002351/p12/abs7
     @key 20002351/p42/abs6
     @key 20002351/p42/abs7 -/
-def ergebnis (antrag : Datum) (nachAusbildung erfahrungDecktAlles : Wertung) : Option Gleichwertigkeit :=
-  Berufsanerkennung.abFassung geltungsbeginn12 antrag (gleichwertigkeit nachAusbildung erfahrungDecktAlles)
+def ergebnis (antrag : Datum) (nachAusbildung erfahrungDecktAlles : Wertung) (ersatzpruefungBestanden : Bool) :
+    Option Gleichwertigkeit :=
+  Berufsanerkennung.abFassung geltungsbeginn12 antrag
+    (let g := gleichwertigkeit nachAusbildung erfahrungDecktAlles
+     if ersatzpruefungBestanden && g = .mitBedingungen then .offen else g)
 
 /-- § 12 Abs 8, § 42 Abs 8: Bei nicht gänzlicher Gleichwertigkeit eine oder beide Bedingungen (Ergänzungsprüfung,
     Praktikum).
@@ -158,7 +172,7 @@ def urkundeGilt (antrag : Datum) (faelltUnterEwrRegel festgestellt bedingungenVo
     (if faelltUnterEwrRegel then none
      else some (drittlandUrkundeGilt festgestellt bedingungenVorgeschrieben bedingungenErfuellt))).join
 
-/-- § 13 Abs 3, § 43 Abs 3: Die Berechtigung entsteht erst mit der Eintragung.
+/-- § 13 Abs 3, § 43 Abs 3: Die Berechtigung entsteht erst mit der Eintragung (vorausgesetzt ist, dass eine Maßnahme oder Bedingung vorgeschrieben wurde).
     @key 20002351/p13/abs3
     @key 20002351/p43/abs3 -/
 def berechtigtNachBedingungen (antrag : Datum) (eingetragen : Bool) : Option Wertung :=
@@ -190,11 +204,14 @@ example : unterlagenVollstaendig ⟨2027, 1, 4⟩ .ja ⟨true, true, true, true,
     unterlagenVollstaendig ⟨2027, 1, 4⟩ .nein ⟨true, true, true, true, false⟩ .nein true true = some .offen ∧
     unterlagenVollstaendig ⟨2027, 1, 4⟩ .ja ⟨true, true, true, true, false⟩ .nein true false = some .nein ∧
     unterlagenVollstaendig ⟨2027, 1, 4⟩ .ja ⟨true, true, true, true, false⟩ .nein false true = some .nein := by decide
+example : unterlagenVollstaendig ⟨2027, 1, 4⟩ .ja ⟨true, true, false, true, false⟩ .nein true true = some .ja ∧
+    unterlagenVollstaendig ⟨2027, 1, 4⟩ .ja ⟨true, true, false, false, false⟩ .nein true true = some .offen := by decide
 example : unterlagenVerzichtbar ⟨2027, 1, 4⟩ .ja .ja = some .offen ∧
     unterlagenVerzichtbar ⟨2027, 1, 4⟩ .ja .nein = some .nein := by decide
 example : gutachtenPflicht ⟨2027, 1, 4⟩ true = some (some true) ∧ gutachtenPflicht ⟨2027, 1, 4⟩ false = some none := by
   decide
-example : ergebnis ⟨2027, 1, 4⟩ .nein .nein = some .mitBedingungen ∧ ergebnis ⟨2027, 1, 4⟩ .nein .ja = some .gegeben := by
+example : ergebnis ⟨2027, 1, 4⟩ .nein .nein false = some .mitBedingungen ∧ ergebnis ⟨2027, 1, 4⟩ .nein .ja false = some .gegeben ∧
+    ergebnis ⟨2027, 1, 4⟩ .nein .nein true = some .offen := by
   decide
 example : bedingungZulaessig ⟨2027, 1, 4⟩ .mitBedingungen true false = some true ∧
     bedingungZulaessig ⟨2027, 1, 4⟩ .mitBedingungen false false = some false ∧

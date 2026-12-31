@@ -45,8 +45,9 @@ Die Überleitung setzt mit dem 1. Juli 2016 ein (§ 46 Abs 1). Bestehende Anspr�
 
 ## Nicht modelliert
 
-* § 10, § 12, § 15, § 17, § 20, § 21, § 27, § 31 bis § 36, § 40 bis § 43: Wahrung der Ansprüche, Überleitung der Renten,
-  Zuständigkeit für Altfälle, Regress und Pfändung sowie die Verfahrensregeln des Übergangsrechts; keine eigene Rechenregel im Modell.
+* § 10, § 15, § 27, § 31 bis § 33, § 35, § 36, § 40 bis § 42: Wahrung der Ansprüche, Überleitung der Renten, Zuständigkeit für
+  Altfälle und Verfahren des Übergangsrechts.
+* Rechtsfolgen, noch nicht modelliert: § 12 Abs 1, § 17, § 20, § 21, § 22 Satz 2 (Familienzuschlag), § 34, § 43.
 * § 13 Abs 2 Satz 2. § 18 Abs 4 (berufskundliche Einschätzung). § 23 Abs 1: die Anpassung selbst (Faktor nach dem ASVG),
   § 23 Abs 3 Satz 4 (§ 56 Abs 3 Z 3 lit c HVG), § 23 Abs 4 und 5. § 25 Abs 1 (Anpassung, keine Neufeststellungen) und Abs 6.
   § 38 Satz 2 (Anrechnung des Sterbevierteljahres).
@@ -161,15 +162,16 @@ inductive Schranke where
 
 /-- § 22: Waisen, die eine Einrichtung nach § 3 StudFG 1992 besuchen (`besuchtEinrichtung`), gebührt die Waisenrente „längstens
     bis zur Vollendung des 27. Lebensjahres nur dann“, wenn sie ein ordentliches Studium (`ordentlichesStudium`), das vor dem
-    1. Juli 2016 begonnen wurde, ernsthaft und zielstrebig betreiben. `tag` ist der Tag des Bezugs. Ohne eine solche Einrichtung oder
+    1. Juli 2016 begonnen wurde, ernsthaft und zielstrebig betreiben. `tag` ist der Tag des Bezugs. § 22 steht im Übergangsrecht (Lesart: er
+    gilt für übergeleitete Waisenrenten nach dem HVG, `uebergeleitet`; für andere ist es `offen`). Ohne eine solche Einrichtung oder
     vor dem 18. Geburtstag (Lesart: dort gelten die Altersregeln des ASVG) ist es `offen`. -/
-def waisenrenteStudium (geburt tag : Datum) (besuchtEinrichtung ordentlichesStudium : Bool) (studienbeginn : Datum)
+def waisenrenteStudium (geburt tag : Datum) (uebergeleitet besuchtEinrichtung ordentlichesStudium : Bool) (studienbeginn : Datum)
     (ernsthaft : Wertung) : Option Schranke :=
   if tag.lt inkrafttreten then none
   else
     let bis := AustrianLawLean.Grundlagen.Vollendung.einig (fun l => tag.le (AustrianLawLean.Grundlagen.Vollendung.tag l geburt 27))
     some <|
-      if !besuchtEinrichtung || tag.lt (AustrianLawLean.Grundlagen.Datum.geburtstag geburt 18) then .offen
+      if !uebergeleitet || !besuchtEinrichtung || tag.lt (AustrianLawLean.Grundlagen.Datum.geburtstag geburt 18) then .offen
       else if bis = .nein then .ausgeschlossen
       else if !ordentlichesStudium || !studienbeginn.lt inkrafttreten then .ausgeschlossen
       else if ernsthaft = .nein then .ausgeschlossen
@@ -291,12 +293,18 @@ def einstellungAbMonat (monate : List Monat) (startIndex : Nat) : Option Nat :=
 def einkommenWitwe (sonstiges witwenrente zusatzrente : Nat) : Nat := sonstiges + witwenrente + zusatzrente
 
 /-- § 26 Abs 1: Die einkommensabhängigen Leistungen sind bei Wegfall der Grundrentenleistung einzustellen. Abs 2 (Erhöhungsbetrag
-    bei Minderung unter 50 vH) ist `Entschaedigung.erhoehungVerlangtEinstellung`. -/
+    bei Minderung unter 50 vH) ist `Entschaedigung.erhoehungVerlangtEinstellung`; dessen `nein` sagt nur, dass § 26 Abs 2 nichts verlangt,
+    darum bleibt es hier `offen` (etwa Einstellung wegen des Einkommens nach § 25 Abs 2). -/
 def einkommensleistungEinstellen (grundrenteWeg : Bool) (mdeVorher mdeJetzt : Nat) (l : Einkommensleistung) : Wertung :=
   if grundrenteWeg then .ja
   else match l with
-    | .erhoehungsbetrag => erhoehungVerlangtEinstellung mdeVorher mdeJetzt
+    | .erhoehungsbetrag => match erhoehungVerlangtEinstellung mdeVorher mdeJetzt with
+      | .ja => .ja
+      | _ => .offen
     | _ => .offen
+
+example : einkommensleistungEinstellen false 60 60 .erhoehungsbetrag = .offen ∧ einkommensleistungEinstellen true 60 60 .erhoehungsbetrag = .ja := by
+  decide
 
 /-- Rechte aus der Zeit vor dem 1. Juli 2016, an die §§ 28 und 30 knüpfen. -/
 structure Heilfuersorgelage where
@@ -422,20 +430,21 @@ example : sechsUeber [beispielMonat 100000, beispielMonat 5] 0 0 = none :=
 /-- § 22: Nach dem 27. Geburtstag ist die Waisenrente nach dieser Vorschrift ausgeschlossen, am Geburtstag selbst ist es offen, am
     Tag davor steht sie (bei rechtzeitig begonnenem, ernsthaft betriebenem Studium) nicht entgegen. -/
 theorem waise_nach_27 :
-    waisenrenteStudium ⟨1995, 3, 10⟩ ⟨2022, 3, 9⟩ true true ⟨2015, 10, 1⟩ .ja = some .stehtNichtEntgegen ∧
-    waisenrenteStudium ⟨1995, 3, 10⟩ ⟨2022, 3, 10⟩ true true ⟨2015, 10, 1⟩ .ja = some .offen ∧
-    waisenrenteStudium ⟨1995, 3, 10⟩ ⟨2022, 3, 11⟩ true true ⟨2015, 10, 1⟩ .ja = some .ausgeschlossen ∧
-    waisenrenteStudium ⟨1996, 2, 29⟩ ⟨2023, 2, 27⟩ true true ⟨2015, 10, 1⟩ .ja = some .stehtNichtEntgegen ∧
-    waisenrenteStudium ⟨1996, 2, 29⟩ ⟨2023, 3, 2⟩ true true ⟨2015, 10, 1⟩ .ja = some .ausgeschlossen ∧
-    waisenrenteStudium ⟨1995, 3, 10⟩ ⟨2017, 3, 9⟩ true true ⟨2016, 7, 1⟩ .ja = some .ausgeschlossen ∧
-    waisenrenteStudium ⟨1995, 3, 10⟩ ⟨2017, 3, 9⟩ true true ⟨2016, 6, 30⟩ .ja = some .stehtNichtEntgegen ∧
-    waisenrenteStudium ⟨1995, 3, 10⟩ ⟨2017, 3, 9⟩ true true ⟨2015, 10, 1⟩ .offen = some .offen ∧
-    waisenrenteStudium ⟨1995, 3, 10⟩ ⟨2017, 3, 9⟩ true true ⟨2015, 10, 1⟩ .nein = some .ausgeschlossen ∧
-    waisenrenteStudium ⟨1995, 3, 10⟩ ⟨2017, 3, 9⟩ true false ⟨2015, 10, 1⟩ .ja = some .ausgeschlossen ∧
-    waisenrenteStudium ⟨1995, 3, 10⟩ ⟨2017, 3, 9⟩ false false ⟨2016, 10, 1⟩ .ja = some .offen ∧
-    waisenrenteStudium ⟨2005, 3, 10⟩ ⟨2022, 1, 10⟩ true true ⟨2021, 10, 1⟩ .ja = some .offen ∧
-    waisenrenteStudium ⟨2004, 3, 10⟩ ⟨2023, 3, 10⟩ true true ⟨2021, 10, 1⟩ .ja = some .ausgeschlossen ∧
-    waisenrenteStudium ⟨1995, 3, 10⟩ ⟨2016, 6, 30⟩ true true ⟨2015, 10, 1⟩ .ja = none := by
+    waisenrenteStudium ⟨1995, 3, 10⟩ ⟨2022, 3, 9⟩ true true true ⟨2015, 10, 1⟩ .ja = some .stehtNichtEntgegen ∧
+    waisenrenteStudium ⟨1995, 3, 10⟩ ⟨2022, 3, 10⟩ true true true ⟨2015, 10, 1⟩ .ja = some .offen ∧
+    waisenrenteStudium ⟨1995, 3, 10⟩ ⟨2022, 3, 11⟩ true true true ⟨2015, 10, 1⟩ .ja = some .ausgeschlossen ∧
+    waisenrenteStudium ⟨1996, 2, 29⟩ ⟨2023, 2, 27⟩ true true true ⟨2015, 10, 1⟩ .ja = some .stehtNichtEntgegen ∧
+    waisenrenteStudium ⟨1996, 2, 29⟩ ⟨2023, 3, 2⟩ true true true ⟨2015, 10, 1⟩ .ja = some .ausgeschlossen ∧
+    waisenrenteStudium ⟨1995, 3, 10⟩ ⟨2017, 3, 9⟩ true true true ⟨2016, 7, 1⟩ .ja = some .ausgeschlossen ∧
+    waisenrenteStudium ⟨1995, 3, 10⟩ ⟨2017, 3, 9⟩ true true true ⟨2016, 6, 30⟩ .ja = some .stehtNichtEntgegen ∧
+    waisenrenteStudium ⟨1995, 3, 10⟩ ⟨2017, 3, 9⟩ true true true ⟨2015, 10, 1⟩ .offen = some .offen ∧
+    waisenrenteStudium ⟨1995, 3, 10⟩ ⟨2017, 3, 9⟩ true true true ⟨2015, 10, 1⟩ .nein = some .ausgeschlossen ∧
+    waisenrenteStudium ⟨1995, 3, 10⟩ ⟨2017, 3, 9⟩ true true false ⟨2015, 10, 1⟩ .ja = some .ausgeschlossen ∧
+    waisenrenteStudium ⟨1995, 3, 10⟩ ⟨2017, 3, 9⟩ true false false ⟨2016, 10, 1⟩ .ja = some .offen ∧
+    waisenrenteStudium ⟨2005, 3, 10⟩ ⟨2022, 1, 10⟩ true true true ⟨2021, 10, 1⟩ .ja = some .offen ∧
+    waisenrenteStudium ⟨2004, 3, 10⟩ ⟨2023, 3, 10⟩ true true true ⟨2021, 10, 1⟩ .ja = some .ausgeschlossen ∧
+    waisenrenteStudium ⟨2000, 3, 10⟩ ⟨2022, 1, 10⟩ false true true ⟨2016, 10, 1⟩ .ja = some .offen ∧
+    waisenrenteStudium ⟨1995, 3, 10⟩ ⟨2016, 6, 30⟩ true true true ⟨2015, 10, 1⟩ .ja = none := by
   decide
 
 theorem heg_zustaendigkeit_grenze :

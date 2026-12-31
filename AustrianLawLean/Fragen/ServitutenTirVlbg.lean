@@ -15,7 +15,8 @@ namespace AustrianLawLean.Fragen.ServitutenTirVlbg
 erst Monate später. Ist Ihr Holzanspruch dann verloren?
     **Antwort:** Nein, der Gesetzestext nimmt Ihnen den Anspruch nicht. Sie müssen dann aber beweisen, welche Schäden vom Brand
 stammen, und im Zweifel einen Abzug für spätere Schäden hinnehmen. Melden sollten Sie innerhalb von vier Wochen ab Kenntnis (§ 35
-Abs 1 Wald- und Weideservitutengesetz). -/
+Abs 1 Wald- und Weideservitutengesetz). Haben Sie den Bau inzwischen ohne das Holzrecht wiederhergestellt, können Sie das verbaute
+oder ersparte Holz nicht mehr nachfordern (§ 36). -/
 theorem frage_tir_spaete_meldung :
     AustrianLawLean.TirWWSG.Holzbezug.meldeFolge ⟨2026, 6, 1⟩ ⟨2026, 10, 1⟩ = some .beweislastUndAbzug := by
   decide +kernel
@@ -43,11 +44,11 @@ theorem frage_vlbg_antrag :
 
 /-- **Frage:** Ihre Standortgemeinde in Vorarlberg ist mit der Feststellung nicht einverstanden, dass keine Umweltverträglichkeitsprüfung
 nötig ist. Kann die Gemeinde dagegen nach diesem Gesetz Beschwerde erheben?
-    **Antwort:** Nein, dieses Gesetz gibt der Gemeinde dagegen kein Beschwerderecht; es nennt dafür den Naturschutzanwalt und anerkannte
-Umweltorganisationen. Die Rechte der Parteien dieses Verfahrens, also der Eigentümer und Nutzungsberechtigten der Liegenschaften,
-bleiben davon unberührt (§ 43b Abs 3 und § 43g Abs 1 Servituten-Ablösungsgesetz). -/
+    **Antwort:** Das ist offen: Das Gesetz nennt dafür nur den Naturschutzanwalt und anerkannte Umweltorganisationen als
+beschwerdeberechtigt. Ist die Gemeinde selbst Eigentümerin oder Nutzungsberechtigte der Liegenschaften, bleiben ihre Rechte als Partei
+davon unberührt (§ 43b Abs 3 und § 43g Abs 1 Servituten-Ablösungsgesetz). -/
 theorem frage_vlbg_gemeinde :
-    AustrianLawLean.VlbgSAG.Verfahren.beschwerde ⟨2026, 6, 1⟩ .uvpFeststellung .standortgemeinde ⟨.ja, .ja, .ja, .ja⟩ = some .nein := by
+    AustrianLawLean.VlbgSAG.Verfahren.beschwerde ⟨2026, 6, 1⟩ .uvpFeststellung .standortgemeinde ⟨.ja, .ja, .ja, .ja⟩ = none := by
   decide
 
 /-- **Frage:** Ein Verfahren zur Ablösung eines Weiderechts in Vorarlberg wurde am 1. September 2025 eingeleitet. Kann sich die Behörde
@@ -55,7 +56,7 @@ mit ihrem Plan beliebig viel Zeit lassen?
     **Antwort:** Nein, er muss ohne unnötigen Aufschub und spätestens bis 1. September 2028 ergehen (§ 43 Abs 1
 Servituten-Ablösungsgesetz). -/
 theorem frage_vlbg_plan_drei_jahre :
-    AustrianLawLean.VlbgSAG.Verfahren.planEnde ⟨2025, 9, 1⟩ = some ⟨2028, 9, 1⟩ := by
+    AustrianLawLean.VlbgSAG.Verfahren.planEnde ⟨2025, 9, 1⟩ = some (.am (AustrianLawLean.Grundlagen.Datum.toTag ⟨2028, 9, 1⟩)) := by
   decide +kernel
 
 end AustrianLawLean.Fragen.ServitutenTirVlbg

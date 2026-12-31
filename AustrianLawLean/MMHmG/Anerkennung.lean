@@ -66,7 +66,8 @@ inductive Beruf where
   deriving DecidableEq, Repr
 
 /-- § 10 Abs 1 und 5, § 39 Abs 1 und 3, § 40 Abs 1 und 3: Ausgang des Antrags. Für Lehraufgaben ist eine Berufsberechtigung
-    als Heilmasseur Voraussetzung; fehlt sie, ist der Antrag nicht anzuerkennen (`none` im inneren `Option`).
+    als Heilmasseur Voraussetzung; fehlt sie, ist der Antrag nicht anzuerkennen (`none` im inneren `Option`). Annahme: Es liegt ein
+    Qualifikationsnachweis aus dem EWR oder der Schweiz oder ein gleichgestellter vor.
     @key 20002351/p10/abs1
     @key 20002351/p10/abs5
     @key 20002351/p39/abs1

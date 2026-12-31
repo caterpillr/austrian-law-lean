@@ -65,7 +65,8 @@ def geltungsbeginn18 : Datum := ⟨2016, 1, 18⟩
 def geltungsbeginn18a : Datum := ⟨2021, 3, 25⟩
 
 /-- § 18 Abs 1 und 5: Die Anerkennung wird erteilt; bei wesentlichem Unterschied unter der Bedingung eines höchstens
-    dreijährigen Anpassungslehrgangs oder einer Eignungsprüfung.
+    dreijährigen Anpassungslehrgangs oder einer Eignungsprüfung. Annahme: Es liegt ein Qualifikationsnachweis aus dem EWR oder der
+    Schweiz oder ein gleichgestellter vor.
     @key 20001744/p18/abs1
     @key 20001744/p18/abs5 -/
 def ausgang (antrag : Datum) (wesentlichVerschieden : Wertung) : Option Ausgang :=
@@ -155,7 +156,7 @@ theorem wahlrecht_immer (antrag : Datum) (h : Datum.le geltungsbeginn18 antrag =
     wahlBeimAntragsteller antrag = some true := by
   simp [wahlBeimAntragsteller, Berufsanerkennung.abFassung, h]
 
-/-- Ein Gesundheitszeugnis, das bei der Vorlage mehr als drei Monate alt ist, wahrt die Grenze nicht: Ausgestellt am
+/-- Die Grenze von drei Monaten an einem Beispiel: Ein Gesundheitszeugnis, ausgestellt am
     4. 1. 2027, wahrt es am 4. 4. 2027 (Sonntag) die Grenze, am 5. 4. ist es `offen` (Verschiebung wegen des Sonntags), am
     6. 4. nicht mehr. -/
 theorem gesundheitsnachweis_drei_monate :

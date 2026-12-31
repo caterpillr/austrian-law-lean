@@ -76,8 +76,8 @@ Siehe die Suche im Bericht `reviews/2026-12-31-servituten-fristen-tir-vlbg.md`.
 
 * **Eine ausländische Umweltorganisation ohne Einwendungen wird nicht beteiligt, darf aber den Bescheid nach § 43f Abs 1 bekämpfen**
   (`vlbg_auslaendisch_ohne_einwendung`): die Beteiligung braucht die lit a bis d, die Beschwerde nur a bis c.
-* **Gegen die Feststellung der UVP-Pflicht (§ 43b Abs 2) hat die Standortgemeinde nach § 43g Abs 1 kein Beschwerderecht**
-  (`vlbg_gemeinde_nicht_gegen_feststellung`).
+* **Gegen die Feststellung der UVP-Pflicht (§ 43b Abs 2) nennt § 43g Abs 1 für die Standortgemeinde kein Beschwerderecht**
+  (`vlbg_gemeinde_feststellung_ungeregelt`).
 
 ## Nicht modelliert
 
@@ -92,7 +92,7 @@ Siehe die Suche im Bericht `reviews/2026-12-31-servituten-fristen-tir-vlbg.md`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 26, 43, 43a, 43b, 43c, 43d, 43f, 43g und 46 Servituten-Ablösungsgesetz (Vorarlberg): Holzbezugszeitraum, Frist für den Plan, UVP-Schwelle, Fristen, Zustellfiktion und Beschwerderecht | `vlbg_auslaendisch_ohne_einwendung`, `vlbg_gemeinde_nicht_gegen_feststellung`
+-- Modultabelle: §§ 26, 43, 43a, 43b, 43c, 43d, 43f, 43g und 46 Servituten-Ablösungsgesetz (Vorarlberg): Holzbezugszeitraum, Frist für den Plan, UVP-Schwelle, Fristen, Zustellfiktion und Beschwerderecht | `vlbg_auslaendisch_ohne_einwendung`, `vlbg_gemeinde_feststellung_ungeregelt`
 
 namespace AustrianLawLean.VlbgSAG.Verfahren
 
@@ -160,14 +160,17 @@ theorem vlbg_bezug_bis_zehn (t : Datum) (ht : Datum.lt t ⟨1921, 12, 10⟩ = fa
   simp [ht]
 
 /-- § 43 Abs 1 Satz 2: Letzter Tag, an dem der Bescheid (Plan) spätestens ergehen muss: drei Jahre nach Einleitung des
-Servitutsverfahrens, verschoben nach § 33 Abs 2 AVG. `none` für eine Einleitung vor dem 16. Juli 2025. @key p43/abs1/satz2 -/
-def planEnde (eingeleitet : Datum) : Option Datum :=
-  if Datum.lt eingeleitet fassungBeginn then none else some (Fristende.fristendeAvg33 (eingeleitet.plusJahre 3))
+Servitutsverfahrens. Ob sich diese Höchstfrist der Behörde am Wochenende nach § 33 Abs 2 AVG verschiebt, bleibt offen (Spanne). `none` für eine Einleitung vor dem 16. Juli 2025. @key p43/abs1/satz2 -/
+def planEnde (eingeleitet : Datum) : Option Fristende.Ende :=
+  if Datum.lt eingeleitet fassungBeginn then none else
+  let r := eingeleitet.plusJahre 3
+  some (Fristende.Ende.aus r.toTag (Fristende.fristendeAvg33 r).toTag)
 
-/-- § 43 Abs 1: Einleitung am 1. September 2025: spätestens am 1. September 2028 (Freitag). Am 16. Juli 2025 (erster Tag): 17. Juli
-2028 (der 16. ist ein Sonntag). Vor dem 16. Juli 2025 keine Antwort. -/
+/-- § 43 Abs 1: Einleitung am 1. September 2025: spätestens am 1. September 2028 (Freitag). Am 16. Juli 2025 (erster Tag): der 16. Juli
+2028 ist ein Sonntag, offen bis zum 17. Juli. Vor dem 16. Juli 2025 keine Antwort. -/
 theorem vlbg_plan_drei_jahre :
-    planEnde ⟨2025, 9, 1⟩ = some ⟨2028, 9, 1⟩ ∧ planEnde ⟨2025, 7, 16⟩ = some ⟨2028, 7, 17⟩ ∧ planEnde ⟨2025, 7, 15⟩ = none := by
+    planEnde ⟨2025, 9, 1⟩ = some (.am (Datum.toTag ⟨2028, 9, 1⟩)) ∧
+    planEnde ⟨2025, 7, 16⟩ = some (.offen (Datum.toTag ⟨2028, 7, 16⟩) (Datum.toTag ⟨2028, 7, 17⟩)) ∧ planEnde ⟨2025, 7, 15⟩ = none := by
   decide +kernel
 
 /-- § 43a Abs 2 Satz 1: Braucht die Trennung von Wald und Weide eine Umweltverträglichkeitsprüfung? `flaecheQm`: zusammenhängende
@@ -190,15 +193,18 @@ def antragEnde (zustellung : Datum) : Option Datum := wochenEnde 6 zustellung
 zur Umweltverträglichkeitserklärung). @key p43b/abs3/satz2 @key p43c/abs3/satz2 -/
 def stellungnahmeEnde (zustellung : Datum) : Option Datum := wochenEnde 4 zustellung
 
-/-- § 43b Abs 2 Satz 2: Ende der drei Monate für den Feststellungsbescheid nach dem Einlangen des Antrags. @key p43b/abs2/satz2 -/
-def entscheidungEnde (einlangen : Datum) : Option Datum :=
-  if Datum.lt einlangen fassungBeginn then none else some (Fristende.fristendeAvg33 (einlangen.plusMonate 3))
+/-- § 43b Abs 2 Satz 2: Ende der drei Monate für den Feststellungsbescheid nach dem Einlangen des Antrags. Ob sich dieses Ende einer
+Frist der Behörde am Wochenende verschiebt, bleibt offen (Spanne). @key p43b/abs2/satz2 -/
+def entscheidungEnde (einlangen : Datum) : Option Fristende.Ende :=
+  if Datum.lt einlangen fassungBeginn then none else
+  let r := einlangen.plusMonate 3
+  some (Fristende.Ende.aus r.toTag (Fristende.fristendeAvg33 r).toTag)
 
 /-- § 43b: Zustellung am 2. März 2026 (Montag): Antrag bis 13. April, Stellungnahme bis 30. März; Entscheidung bei Einlangen am
 2. März bis 2. Juni. Zustellung am 6. März 2026 (Freitag): 17. April. Vor dem 16. Juli 2025 keine Antwort. -/
 theorem vlbg_uvp_fristen :
     antragEnde ⟨2026, 3, 2⟩ = some ⟨2026, 4, 13⟩ ∧ stellungnahmeEnde ⟨2026, 3, 2⟩ = some ⟨2026, 3, 30⟩ ∧
-    entscheidungEnde ⟨2026, 3, 2⟩ = some ⟨2026, 6, 2⟩ ∧ antragEnde ⟨2026, 3, 6⟩ = some ⟨2026, 4, 17⟩ ∧
+    entscheidungEnde ⟨2026, 3, 2⟩ = some (.am (Datum.toTag ⟨2026, 6, 2⟩)) ∧ antragEnde ⟨2026, 3, 6⟩ = some ⟨2026, 4, 17⟩ ∧
     antragEnde ⟨2025, 7, 15⟩ = none ∧ antragEnde ⟨2025, 7, 16⟩ = some ⟨2025, 8, 27⟩ := by
   decide +kernel
 
@@ -289,21 +295,22 @@ inductive Beschwerdefuehrer where
   deriving DecidableEq, Repr
 
 /-- § 43g Abs 1 Satz 1 und 2: Beschwerderecht an das Landesverwaltungsgericht. Die Organisationen beschränkt Abs 2 auf unionsrechtlich
-bedingte Vorschriften (nicht geprüft). @key p43g/abs1/satz1-2 -/
+bedingte Vorschriften (nicht geprüft). Für die Standortgemeinde und ausländische Organisationen nennt § 43g gegen die Feststellung
+der UVP-Pflicht nichts (`none`; die Gemeinde kann als Eigentümerin selbst Partei sein). @key p43g/abs1/satz1-2 -/
 def beschwerde (stichtag : Datum) (e : Entscheidung) (wer : Beschwerdefuehrer) (v : Auslandsvoraussetzungen) : Option Wertung :=
-  if Datum.lt stichtag fassungBeginn then none else some <|
+  if Datum.lt stichtag fassungBeginn then none else
   match e, wer with
-  | _, .naturschutzanwalt => .ja
-  | _, .anerkannteOrganisation => .ja
-  | .uvpFeststellung, _ => .nein
-  | .trennungsBescheid, .standortgemeinde => .ja
-  | .trennungsBescheid, .auslaendischeOrganisation => bisC v
+  | _, .naturschutzanwalt => some .ja
+  | _, .anerkannteOrganisation => some .ja
+  | .uvpFeststellung, _ => none
+  | .trennungsBescheid, .standortgemeinde => some .ja
+  | .trennungsBescheid, .auslaendischeOrganisation => some (bisC v)
 
-/-- § 43g Abs 1: Die Standortgemeinde und ausländische Organisationen haben gegen die Feststellung nach § 43b Abs 2 kein
-Beschwerderecht aus § 43g. @key p43g/abs1 -/
-theorem vlbg_gemeinde_nicht_gegen_feststellung (v : Auslandsvoraussetzungen) :
-    beschwerde ⟨2026, 6, 1⟩ .uvpFeststellung .standortgemeinde v = some .nein ∧
-    beschwerde ⟨2026, 6, 1⟩ .uvpFeststellung .auslaendischeOrganisation v = some .nein ∧
+/-- § 43g Abs 1: Für die Standortgemeinde und ausländische Organisationen nennt § 43g gegen die Feststellung nach § 43b Abs 2 kein
+Beschwerderecht (`none`), gegen den Bescheid zur Trennung schon. @key p43g/abs1 -/
+theorem vlbg_gemeinde_feststellung_ungeregelt (v : Auslandsvoraussetzungen) :
+    beschwerde ⟨2026, 6, 1⟩ .uvpFeststellung .standortgemeinde v = none ∧
+    beschwerde ⟨2026, 6, 1⟩ .uvpFeststellung .auslaendischeOrganisation v = none ∧
     beschwerde ⟨2026, 6, 1⟩ .trennungsBescheid .standortgemeinde v = some .ja ∧
     beschwerde ⟨2025, 7, 15⟩ .trennungsBescheid .standortgemeinde v = none := ⟨rfl, rfl, rfl, rfl⟩
 

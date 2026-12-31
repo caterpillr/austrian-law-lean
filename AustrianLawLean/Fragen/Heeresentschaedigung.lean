@@ -40,12 +40,12 @@ theorem frage_einkommen_pension :
     einstellungAbMonat (List.replicate 6 ⟨200000, 100000, true⟩) 24204 = none := by
   decide
 
-/-- **Frage:** Sie sind Waise, beziehen in Österreich eine Waisenrente nach einem Todesfall beim Bundesheer, sind 23 Jahre alt und
-    haben Ihr ordentliches Studium an einer Universität erst nach dem 30. Juni 2016 begonnen. Gibt die Sonderregel für Studierende bis 27 Ihnen die Rente?
+/-- **Frage:** Sie beziehen in Österreich eine Waisenrente nach dem früheren Heeresversorgungsgesetz, die in das neue Gesetz übergeleitet
+    wurde, sind 23 Jahre alt und haben Ihr ordentliches Studium an einer Universität erst nach dem 30. Juni 2016 begonnen. Gibt die Sonderregel für Studierende bis 27 Ihnen die Rente?
     **Antwort:** Nein. Die Sonderregel verlangt ein ordentliches Studium, das vor dem 1. Juli 2016 begonnen wurde (§ 22
     Heeresentschädigungsgesetz). -/
 theorem frage_heeresentschaedigung_waise_studium :
-    waisenrenteStudium ⟨1998, 3, 10⟩ ⟨2022, 1, 10⟩ true true ⟨2016, 10, 1⟩ .ja = some .ausgeschlossen := by
+    waisenrenteStudium ⟨1998, 3, 10⟩ ⟨2022, 1, 10⟩ true true true ⟨2016, 10, 1⟩ .ja = some .ausgeschlossen := by
   decide
 
 /-- **Frage:** Bekommen Sie in Österreich als Bezieher eines Erhöhungsbetrages nach dem Heeresentschädigungsgesetz die
