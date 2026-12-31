@@ -40,6 +40,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   müssen dann beendet sein).
 * **Post (§ 9 Abs 1):** Für den Wahlvorschlag zählt das Einlangen, nicht die Aufgabe (§ 33 Abs 5 Wahlordnung). Andere Wege
   (§ 33 Abs 7) sind `offen`, weil § 9 Abs 1 zwei Wege nennt.
+* **Uhrzeit beim Briefwahlantrag (§ 33 Abs 5):** „Anbringen sind rechtzeitig eingebracht, wenn sie an Arbeitstagen in der Zeit zwischen
+  8 Uhr und 12 Uhr einlangen.“ Am letzten Tag ist ein Antrag außerhalb dieser Zeit deshalb nicht sicher rechtzeitig (`offen`).
 
 ## Nicht modelliert
 
@@ -69,10 +71,19 @@ def wahlvorschlagFormGewahrt (persoenlich bescheinigtePost angerufen : Wertung) 
   | _ => .offen
 
 /-- § 11 Abs 1: Antrag auf Briefwahl ab dem Tag der Wahlkundmachung bis spätestens am dritten Arbeitstag (§ 33 Abs 6) vor dem Wahltag.
+    Am letzten Tag ist der Antrag zwischen 8 und 12 Uhr sicher rechtzeitig (§ 33 Abs 5; `minute` ab Mitternacht), sonst oder ohne
+    Uhrzeit `offen`.
     @key p11/abs1 -/
-def briefwahlAntragRechtzeitig (wahltag kundmachung antrag : Datum) : Wertung :=
+def briefwahlAntragRechtzeitig (wahltag kundmachung antrag : Datum) (minute : Option Nat) : Wertung :=
   if Datum.lt wahltag inkraft ∨ Datum.lt wahltag kundmachung = true then .offen
-  else Wertung.und (Wertung.ofBool (Datum.le kundmachung antrag)) (spaetestensWoArbeitstagVor wahltag antrag 3)
+  else
+    let uhrzeit : Wertung :=
+      if antrag.toTag = woArbeitstagVor wahltag.toTag 3 then
+        match minute with
+        | some m => if 480 ≤ m ∧ m ≤ 720 then .ja else .offen
+        | none => .offen
+      else .ja
+    Wertung.und (Wertung.und (Wertung.ofBool (Datum.le kundmachung antrag)) (spaetestensWoArbeitstagVor wahltag antrag 3)) uhrzeit
 
 /-- § 23 Abs 2: Der Briefumschlag muss bis zum Ablauf der Wahlzeit bei der Wahlkommission einlangen. `minute` und `wahlzeitEnde` sind
     Minuten nach Mitternacht. @key p23/abs2 -/
@@ -83,13 +94,18 @@ def briefumschlagRechtzeitig (wahltag einlangen : Datum) (minute wahlzeitEnde : 
   else Wertung.ofBool (decide (minute ≤ wahlzeitEnde))
 
 set_option maxRecDepth 100000 in
-/-- Wahltag Sonntag, 6. Juni 2027, Kundmachung am 25. Mai: Antrag am 2. Juni rechtzeitig (dritter Arbeitstag vor dem Wahltag), am 3. zu
-    spät; vor der Kundmachung zu früh. Briefumschlag am Wahltag um 14:00 bei Wahlzeit bis 14:00 rechtzeitig, um 14:01 nicht. -/
+/-- Wahltag Sonntag, 6. Juni 2027, Kundmachung am 25. Mai: Antrag am 2. Juni zwischen 8 und 12 Uhr rechtzeitig (dritter Arbeitstag
+    vor dem Wahltag), davor und danach `offen`, am 1. ohne Uhrzeit rechtzeitig, am 3. zu spät; vor der Kundmachung zu früh. Briefumschlag am Wahltag um 14:00 bei Wahlzeit bis 14:00 rechtzeitig, um 14:01 nicht. -/
 theorem stmkgpvwo_briefwahl :
-    briefwahlAntragRechtzeitig ⟨2027, 6, 6⟩ ⟨2027, 5, 25⟩ ⟨2027, 6, 2⟩ = .ja ∧
-    briefwahlAntragRechtzeitig ⟨2027, 6, 6⟩ ⟨2027, 5, 25⟩ ⟨2027, 6, 3⟩ = .nein ∧
-    briefwahlAntragRechtzeitig ⟨2027, 6, 6⟩ ⟨2027, 5, 25⟩ ⟨2027, 5, 24⟩ = .nein ∧
-    briefwahlAntragRechtzeitig ⟨2027, 6, 6⟩ ⟨2027, 6, 7⟩ ⟨2027, 6, 7⟩ = .offen ∧
+    briefwahlAntragRechtzeitig ⟨2027, 6, 6⟩ ⟨2027, 5, 25⟩ ⟨2027, 6, 2⟩ (some 480) = .ja ∧
+    briefwahlAntragRechtzeitig ⟨2027, 6, 6⟩ ⟨2027, 5, 25⟩ ⟨2027, 6, 2⟩ (some 720) = .ja ∧
+    briefwahlAntragRechtzeitig ⟨2027, 6, 6⟩ ⟨2027, 5, 25⟩ ⟨2027, 6, 2⟩ (some 479) = .offen ∧
+    briefwahlAntragRechtzeitig ⟨2027, 6, 6⟩ ⟨2027, 5, 25⟩ ⟨2027, 6, 2⟩ (some 721) = .offen ∧
+    briefwahlAntragRechtzeitig ⟨2027, 6, 6⟩ ⟨2027, 5, 25⟩ ⟨2027, 6, 2⟩ none = .offen ∧
+    briefwahlAntragRechtzeitig ⟨2027, 6, 6⟩ ⟨2027, 5, 25⟩ ⟨2027, 6, 1⟩ none = .ja ∧
+    briefwahlAntragRechtzeitig ⟨2027, 6, 6⟩ ⟨2027, 5, 25⟩ ⟨2027, 6, 3⟩ none = .nein ∧
+    briefwahlAntragRechtzeitig ⟨2027, 6, 6⟩ ⟨2027, 5, 25⟩ ⟨2027, 5, 24⟩ none = .nein ∧
+    briefwahlAntragRechtzeitig ⟨2027, 6, 6⟩ ⟨2027, 6, 7⟩ ⟨2027, 6, 7⟩ none = .offen ∧
     briefumschlagRechtzeitig ⟨2027, 6, 6⟩ ⟨2027, 6, 6⟩ 840 840 = .ja ∧
     briefumschlagRechtzeitig ⟨2027, 6, 6⟩ ⟨2027, 6, 6⟩ 841 840 = .nein ∧
     briefumschlagRechtzeitig ⟨2027, 6, 6⟩ ⟨2027, 6, 7⟩ 0 840 = .nein := by
@@ -108,8 +124,8 @@ set_option maxRecDepth 100000 in
 theorem stmkgpvwo_raender :
     auflageRechtzeitig ⟨1999, 12, 31⟩ ⟨1999, 12, 31⟩ = .offen ∧
     auflageRechtzeitig ⟨2000, 1, 1⟩ ⟨2000, 1, 1⟩ = .nein ∧
-    briefwahlAntragRechtzeitig ⟨2000, 1, 1⟩ ⟨2000, 1, 1⟩ ⟨2000, 1, 1⟩ = .nein ∧
-    briefwahlAntragRechtzeitig ⟨2027, 6, 6⟩ ⟨2027, 5, 25⟩ ⟨2027, 5, 25⟩ = .ja ∧
+    briefwahlAntragRechtzeitig ⟨2000, 1, 1⟩ ⟨2000, 1, 1⟩ ⟨2000, 1, 1⟩ none = .nein ∧
+    briefwahlAntragRechtzeitig ⟨2027, 6, 6⟩ ⟨2027, 5, 25⟩ ⟨2027, 5, 25⟩ none = .ja ∧
     briefumschlagRechtzeitig ⟨1999, 12, 31⟩ ⟨1999, 12, 31⟩ 0 840 = .offen ∧
     briefumschlagRechtzeitig ⟨2000, 1, 1⟩ ⟨2000, 1, 1⟩ 0 840 = .ja ∧
     briefumschlagRechtzeitig ⟨2027, 6, 6⟩ ⟨2027, 6, 5⟩ 900 840 = .ja := by
