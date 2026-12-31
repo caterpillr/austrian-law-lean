@@ -3,9 +3,9 @@ import AustrianLawLean.GesundheitsAnerkennung.Gemeinsam
 /-!
 # Nostrifikation ausländischer Massageausbildungen (§§ 11 bis 13, 41 bis 43 MMHmG)
 
-Fassung: RIS, geltende Fassung am 31. Dezember 2026. Medizinischer Masseur- und Heilmasseurgesetz (MMHmG), Gesetzesnummer
-`20002351`. Dokumentnummern: § 11 `NOR40097324` und § 41 `NOR40097328` (seit 20. 10. 2007), § 12 `NOR40161811` und § 42
-`NOR40161815` (seit 25. 4. 2014), § 13 `NOR40037423` und § 43 `NOR40037453` (seit 1. 4. 2003).
+Fassung: RIS, geltende Fassung am 31. Dezember 2026. Medizinischer Masseur- und Heilmasseurgesetz (MMHmG),
+Gesetzesnummer `20002351`. Dokumentnummern: § 11 (`NOR40097324`) und § 41 (`NOR40097328`) (seit 20. 10. 2007), § 12 (`NOR40161811`) und § 42
+(`NOR40161815`) (seit 25. 4. 2014), § 13 (`NOR40037423`) und § 43 (`NOR40037453`) (seit 1. 4. 2003).
 
 Zitate (am 31. Dezember 2026 gegen den RIS-Text gelesen):
 * **§ 12 Abs 6:** „Zur Beurteilung der ausländischen Ausbildung ist im Falle des Abs. 4 jedenfalls ein Sachverständigengutachten
@@ -22,6 +22,8 @@ Die Funktionen nehmen den Tag des Antrags (`antrag`) und antworten `none` vor de
 
 ## Lesarten
 
+* **Asyl.** Der Text nennt Asyl nach dem Asylgesetz 1997. `asylGewaehrt` ist eine Wertung; ob Asyl nach einem späteren
+  Asylgesetz genügt, lässt das Modell offen.
 * **Zuständigkeit.** „dann“ und „schließlich“ geben eine Rangfolge: Der erste vorhandene Anknüpfungspunkt entscheidet. Ein
   Ort im Ausland zählt nicht.
 * **Ausbildung für Lehraufgaben.** § 42 Abs 1 nennt für Lehraufgaben nur „Dies gilt auch“; die Antragsberechtigung wird
@@ -43,6 +45,7 @@ Gesetz; die ordentlichen Gerichte wurden nicht abgefragt. Ein Rechtsprechungssat
 * @nicht-modelliert 20002351/p43/abs1: wer über die Zulassung zur Ergänzung entscheidet.
 * @nicht-modelliert 20002351/p43/abs2: Verweis auf die Ausbildungsregeln (ohne die in § 13 Abs 2 Z 2 genannte Durchführung
   der Prüfungen).
+* §§ 44 (Fortbildungsbewilligung) und 63 bis 66 (Spezialqualifikationen): nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -99,16 +102,22 @@ structure Unterlagen where
   lehrveranstaltungen : Bool
   abschlussurkunde : Bool
 
-/-- § 12 Abs 2 und 5 Satz 1, § 42 Abs 2 und 5 Satz 1: Nachweise vollständig? Ohne Reisepass nur bei gewährtem Asyl; fehlt
-    Z 3 oder 4, entscheidet der Verzicht (`unterlagenVerzichtbar`). Kann die Urkunde nach Z 5 nicht vorgelegt werden, tritt die
-    kommissionelle Prüfung an ihre Stelle (`urkundeErsatz`).
+/-- § 12 Abs 2 und 5, § 42 Abs 2 und 5: Nachweise vollständig? Der Reisepass entfällt bei gewährtem Asyl; fehlt Z 3 oder 4,
+    ist die Verzichtsentscheidung (`verzicht`, Abs 4) maßgeblich. Ist die Vorlage der Urkunde nach Z 5 unmöglich
+    (`urkundeUnmoeglich`), tritt die bestandene kommissionelle Prüfung (§ 24 bzw. § 54) an ihre Stelle: bei gewährtem Asyl
+    `ja`, sonst `offen` (Abs 5 Satz 2 steht beim Absatz über Flüchtlinge).
     @key 20002351/p12/abs2
     @key 20002351/p12/abs5
     @key 20002351/p42/abs2
     @key 20002351/p42/abs5 -/
-def unterlagenVollstaendig (antrag : Datum) (asylGewaehrt : Bool) (u : Unterlagen) (verzicht : Wertung) : Option Wertung :=
+def unterlagenVollstaendig (antrag : Datum) (asylGewaehrt : Wertung) (u : Unterlagen) (verzicht : Wertung)
+    (urkundeUnmoeglich pruefungBestanden : Bool) : Option Wertung :=
   Berufsanerkennung.abFassung geltungsbeginn12 antrag
-    (Wertung.und (Wertung.ofBool ((!reisepassNoetig asylGewaehrt || u.reisepass) && u.anknuepfung && u.abschlussurkunde))
+    (Wertung.und
+      (Wertung.und (Wertung.oder (Wertung.ofBool u.reisepass) (reisepassNoetig asylGewaehrt).nicht)
+        (Wertung.und (Wertung.ofBool u.anknuepfung)
+          (Wertung.oder (Wertung.ofBool u.abschlussurkunde)
+            (Wertung.und (Wertung.ofBool (urkundeUnmoeglich && pruefungBestanden)) (Wertung.oder asylGewaehrt .offen)))))
       (if u.vergleichbarkeit && u.lehrveranstaltungen then .ja else verzicht))
 
 /-- § 12 Abs 4, § 42 Abs 4: Absehen von Z 3 und 4 ist möglich, wenn die Nichtbeibringbarkeit glaubhaft ist und die übrigen
@@ -117,11 +126,6 @@ def unterlagenVollstaendig (antrag : Datum) (asylGewaehrt : Bool) (u : Unterlage
     @key 20002351/p42/abs4 -/
 def unterlagenVerzichtbar (antrag : Datum) (nichtBeibringbarGlaubhaft restReicht : Wertung) : Option Wertung :=
   Berufsanerkennung.abFassung geltungsbeginn12 antrag (unterlagenVerzicht nichtBeibringbarGlaubhaft restReicht)
-
-/-- § 12 Abs 5 Satz 2, § 42 Abs 5 Satz 2: Kann die Urkunde nach Z 5 nicht vorgelegt werden, ist die gleichwertige
-    Qualifikation durch eine mit Erfolg abgelegte kommissionelle Prüfung nachzuweisen (§ 24 bzw. § 54). -/
-def urkundeErsatz (antrag : Datum) (urkundeVorlegbar pruefungBestanden : Bool) : Option Bool :=
-  Berufsanerkennung.abFassung geltungsbeginn12 antrag (urkundeVorlegbar || pruefungBestanden)
 
 /-- § 12 Abs 6 Satz 3, § 42 Abs 6 Satz 3: Wird von Unterlagen abgesehen, ist jedenfalls ein Sachverständigengutachten
     einzuholen. Aus dem Fehlen des Verzichts folgt nichts (`none` im inneren `Option`: nicht geregelt). -/
@@ -140,15 +144,19 @@ def ergebnis (antrag : Datum) (nachAusbildung erfahrungDecktAlles : Wertung) : O
     Praktikum).
     @key 20002351/p12/abs8
     @key 20002351/p42/abs8 -/
-def bedingungZulaessig (antrag : Datum) (ergaenzungspruefung praktikum : Bool) : Option Bool :=
-  Berufsanerkennung.abFassung geltungsbeginn12 antrag (ergaenzungspruefung || praktikum)
+def bedingungZulaessig (antrag : Datum) (g : Gleichwertigkeit) (ergaenzungspruefung praktikum : Bool) : Option Bool :=
+  (Berufsanerkennung.abFassung geltungsbeginn12 antrag
+    (if g = .mitBedingungen then some (ergaenzungspruefung || praktikum) else none)).join
 
-/-- § 11, § 41 Abs 1: Gilt die ausländische Urkunde als Qualifikationsnachweis?
+/-- § 11, § 41 Abs 1: Gilt die ausländische Urkunde als Qualifikationsnachweis? Für Urkunden, die unter die
+    EWR-Regel fallen, sagt die Bestimmung nichts (`none`).
     @key 20002351/p11
     @key 20002351/p41/abs1 -/
-def urkundeGilt (antrag : Datum) (festgestellt bedingungenVorgeschrieben bedingungenErfuellt : Bool) : Option Bool :=
-  Berufsanerkennung.abFassung geltungsbeginn11 antrag
-    (drittlandUrkundeGilt festgestellt bedingungenVorgeschrieben bedingungenErfuellt)
+def urkundeGilt (antrag : Datum) (faelltUnterEwrRegel festgestellt bedingungenVorgeschrieben bedingungenErfuellt : Bool) :
+    Option Bool :=
+  (Berufsanerkennung.abFassung geltungsbeginn11 antrag
+    (if faelltUnterEwrRegel then none
+     else some (drittlandUrkundeGilt festgestellt bedingungenVorgeschrieben bedingungenErfuellt))).join
 
 /-- § 13 Abs 3, § 43 Abs 3: Die Berechtigung entsteht erst mit der Eintragung.
     @key 20002351/p13/abs3
@@ -175,20 +183,24 @@ example : antragsberechtigt .medizinischerMasseur ⟨2027, 1, 4⟩ true true fal
     antragsberechtigt .heilmasseur ⟨2014, 4, 24⟩ true true true = none := by decide
 example : antragsberechtigt .lehraufgaben ⟨2027, 1, 4⟩ true true false = some false :=
   lehraufgaben_ohne_berechtigung ⟨2027, 1, 4⟩ (by decide) true true
-example : unterlagenVollstaendig ⟨2027, 1, 4⟩ true ⟨false, true, true, true, true⟩ .nein = some .ja ∧
-    unterlagenVollstaendig ⟨2027, 1, 4⟩ false ⟨false, true, true, true, true⟩ .ja = some .nein ∧
-    unterlagenVollstaendig ⟨2027, 1, 4⟩ false ⟨true, true, false, true, true⟩ .offen = some .offen := by decide
+example : unterlagenVollstaendig ⟨2027, 1, 4⟩ .ja ⟨false, true, true, true, true⟩ .nein false false = some .ja ∧
+    unterlagenVollstaendig ⟨2027, 1, 4⟩ .nein ⟨false, true, true, true, true⟩ .ja false false = some .nein ∧
+    unterlagenVollstaendig ⟨2027, 1, 4⟩ .nein ⟨true, true, false, true, true⟩ .offen false false = some .offen := by decide
+example : unterlagenVollstaendig ⟨2027, 1, 4⟩ .ja ⟨true, true, true, true, false⟩ .nein true true = some .ja ∧
+    unterlagenVollstaendig ⟨2027, 1, 4⟩ .nein ⟨true, true, true, true, false⟩ .nein true true = some .offen ∧
+    unterlagenVollstaendig ⟨2027, 1, 4⟩ .ja ⟨true, true, true, true, false⟩ .nein true false = some .nein ∧
+    unterlagenVollstaendig ⟨2027, 1, 4⟩ .ja ⟨true, true, true, true, false⟩ .nein false true = some .nein := by decide
 example : unterlagenVerzichtbar ⟨2027, 1, 4⟩ .ja .ja = some .offen ∧
     unterlagenVerzichtbar ⟨2027, 1, 4⟩ .ja .nein = some .nein := by decide
-example : urkundeErsatz ⟨2027, 1, 4⟩ false true = some true ∧ urkundeErsatz ⟨2027, 1, 4⟩ false false = some false := by
-  decide
 example : gutachtenPflicht ⟨2027, 1, 4⟩ true = some (some true) ∧ gutachtenPflicht ⟨2027, 1, 4⟩ false = some none := by
   decide
 example : ergebnis ⟨2027, 1, 4⟩ .nein .nein = some .mitBedingungen ∧ ergebnis ⟨2027, 1, 4⟩ .nein .ja = some .gegeben := by
   decide
-example : bedingungZulaessig ⟨2027, 1, 4⟩ true false = some true ∧ bedingungZulaessig ⟨2027, 1, 4⟩ false false = some false := by
-  decide
-example : urkundeGilt ⟨2027, 1, 4⟩ true true true = some true ∧ urkundeGilt ⟨2027, 1, 4⟩ false false true = some false := by
+example : bedingungZulaessig ⟨2027, 1, 4⟩ .mitBedingungen true false = some true ∧
+    bedingungZulaessig ⟨2027, 1, 4⟩ .mitBedingungen false false = some false ∧
+    bedingungZulaessig ⟨2027, 1, 4⟩ .offen true false = none := by decide
+example : urkundeGilt ⟨2027, 1, 4⟩ false true true true = some true ∧
+    urkundeGilt ⟨2027, 1, 4⟩ false false false true = some false ∧ urkundeGilt ⟨2027, 1, 4⟩ true true true true = none := by
   decide
 example : berechtigtNachBedingungen ⟨2027, 1, 4⟩ false = some .nein ∧
     berechtigtNachBedingungen ⟨2027, 1, 4⟩ true = some .offen := by decide

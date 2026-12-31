@@ -4,7 +4,7 @@ import AustrianLawLean.GesundheitsAnerkennung.Gemeinsam
 # Anerkennung ausländischer Ausbildungen als Sanitäterin oder Sanitäter (§§ 18, 18a SanG)
 
 Fassung: RIS, geltende Fassung am 31. Dezember 2026. Sanitätergesetz (SanG), Gesetzesnummer `20001744`.
-Dokumentnummern: § 18 `NOR40179793` (seit 18. 1. 2016), § 18a `NOR40231551` (seit 25. 3. 2021).
+Dokumentnummern: § 18 (`NOR40179793`) (seit 18. 1. 2016), § 18a (`NOR40231551`) (seit 25. 3. 2021).
 
 Zitate (am 31. Dezember 2026 gegen den RIS-Text gelesen):
 * **§ 18 Abs 5:** „Die Anerkennung ist an die Bedingung der erfolgreichen Absolvierung eines höchstens dreijährigen
@@ -41,11 +41,16 @@ Gesetz; die ordentlichen Gerichte wurden nicht abgefragt. Ein Rechtsprechungssat
 * @nicht-modelliert 20001744/p18/abs7: Begriff der Eignungsprüfung.
 * @nicht-modelliert 20001744/p18/abs8: Verordnungsermächtigung.
 * @nicht-modelliert 20001744/p18/abs13: Amtshilfe.
+* @nicht-modelliert 20001744/p18/abs10/satz3: Anwendung des § 6 Dienstleistungsgesetz.
+* @nicht-modelliert 20001744/p18/abs11/satz1: Recht, die Aussetzung zu beantragen.
+* @nicht-modelliert 20001744/p18/abs11/satz2: Fortsetzung auf Antrag.
+* @nicht-modelliert 20001744/p18/abs12/satz2: Unterrichtung und Überprüfung der Meldung.
+* @nicht-modelliert 20001744/p18a/abs2: Verweis; die Funktionen dieses Moduls gelten auch für den partiellen Zugang.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 18, 18a SanG | `wahlrecht_immer`, `gesundheitsnachweis_drei_monate`
+-- Modultabelle: §§ 18, 18a SanG | `gesundheitsnachweis_drei_monate`
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung
 
@@ -75,8 +80,8 @@ def lehrgangZulaessigLang (antrag : Datum) (monate : Nat) : Option Bool :=
 
 /-- § 18 Abs 2: Drittlanddiplom: Berechtigung in einem EWR-Staat oder der Schweiz und drei Jahre ausgeübte Tätigkeiten dort.
     @key 20001744/p18/abs2 -/
-def drittlanddiplom (antrag : Datum) (berechtigtDort : Wertung) (monateAusgeuebt : Nat) : Option Wertung :=
-  Berufsanerkennung.abFassung geltungsbeginn18 antrag (drittlandGleichgestellt berechtigtDort monateAusgeuebt)
+def drittlanddiplom (antrag : Datum) (berechtigtDort : Wertung) (monateBescheinigt : Nat) : Option Wertung :=
+  Berufsanerkennung.abFassung geltungsbeginn18 antrag (drittlandGleichgestellt berechtigtDort monateBescheinigt)
 
 /-- Die Nachweise des § 18 Abs 9. -/
 structure Unterlagen where
@@ -100,7 +105,7 @@ def nachweiseFrisch (antrag gesundheit vertrauen vorlage : Datum) : Option Wertu
   Berufsanerkennung.abFassung geltungsbeginn18 antrag (PsychThG.Anerkennung.nachweiseFrisch gesundheit vertrauen vorlage)
 
 /-- § 18 Abs 10: Ist die Behörde am Tag `tag` noch in der Frist zur Empfangsbestätigung (ein Monat ab Eingang)?
-    @key 20001744/p18/abs10 -/
+    @key 20001744/p18/abs10/satz1 -/
 def empfangsbestaetigungOffen (eingang tag : Datum) : Option Wertung :=
   Berufsanerkennung.abFassung geltungsbeginn18 eingang (bestaetigungsfrist eingang tag)
 
@@ -110,24 +115,25 @@ def entscheidungOffen (antrag vollstaendig tag : Datum) : Option Wertung :=
   Berufsanerkennung.abFassung geltungsbeginn18 antrag (entscheidungsfrist vollstaendig tag)
 
 /-- § 18 Abs 11: Neue Nachweise mit dem Fortsetzungsantrag nach einer Aussetzung von mehr als sechs Monaten.
-    @key 20001744/p18/abs11 -/
+    @key 20001744/p18/abs11/satz3
+    @key 20001744/p18/abs11/z1
+    @key 20001744/p18/abs11/z2 -/
 def neueNachweiseNoetig (antrag aussetzungsantrag fortsetzungsantrag : Datum) : Option Bool :=
   (Berufsanerkennung.abFassung geltungsbeginn18 antrag (neueNachweise aussetzungsantrag fortsetzungsantrag)).join
 
 /-- § 18 Abs 11 letzter Satz: Ist das Verfahren am Tag `tag` einzustellen?
     @key 20001744/p18/abs11/s1 -/
 def verfahrenEinzustellen (antrag aussetzungsantrag tag : Datum) (fortsetzungsantrag : Option Datum) : Option Wertung :=
-  Berufsanerkennung.abFassung geltungsbeginn18 antrag (einzustellen aussetzungsantrag tag fortsetzungsantrag)
+  (Berufsanerkennung.abFassung geltungsbeginn18 antrag (einzustellen aussetzungsantrag tag fortsetzungsantrag)).join
 
 /-- § 18 Abs 12: Ist die Meldung gefälschter Nachweise am Tag `tag` noch binnen drei Tagen ab der rechtskräftigen
     gerichtlichen Entscheidung?
-    @key 20001744/p18/abs12 -/
+    @key 20001744/p18/abs12/satz1 -/
 def meldungOffen (antrag rechtskraft tag : Datum) : Option Wertung :=
   Berufsanerkennung.abFassung geltungsbeginn18 antrag (meldefrist rechtskraft tag)
 
 /-- § 18a Abs 1: Partieller Zugang zu einer Tätigkeit als Sanitäter (nach Abs 2 gelten § 18 Abs 2 bis 13).
-    @key 20001744/p18a/abs1
-    @key 20001744/p18a/abs2 -/
+    @key 20001744/p18a/abs1 -/
 def partiellerZugangZuGewaehren (antrag : Datum) (qualifiziertOhneEinschraenkung ganzeAusbildungNoetig trennbar
     keineZwingendenGruende : Wertung) : Option Wertung :=
   Berufsanerkennung.abFassung geltungsbeginn18a antrag
@@ -143,15 +149,15 @@ def partiellPflichtenErfuellt (antrag : Datum) (herkunftsbezeichnung deutscheErf
 
 /-! ## Sätze -/
 
-/-- Die Wahl zwischen Anpassungslehrgang und Eignungsprüfung steht ab dem 18. 1. 2016 ohne Niveauvoraussetzung der
+/-- Ausgewiesen (entfaltet nur die Definition): Die Wahl zwischen Anpassungslehrgang und Eignungsprüfung steht ab dem 18. 1. 2016 ohne Niveauvoraussetzung der
     antragstellenden Person zu (anders als bei der Musiktherapie, `MusThG.Anerkennung.wahlrecht`). -/
 theorem wahlrecht_immer (antrag : Datum) (h : Datum.le geltungsbeginn18 antrag = true) :
     wahlBeimAntragsteller antrag = some true := by
   simp [wahlBeimAntragsteller, Berufsanerkennung.abFassung, h]
 
 /-- Ein Gesundheitszeugnis, das bei der Vorlage mehr als drei Monate alt ist, wahrt die Grenze nicht: Ausgestellt am
-    4. 1. 2027, ist es am 5. 4. 2027 (der 4. war ein Sonntag) noch zulässig, am 6. 4. nicht mehr; die Verschiebung bleibt
-    `offen`. -/
+    4. 1. 2027, wahrt es am 4. 4. 2027 (Sonntag) die Grenze, am 5. 4. ist es `offen` (Verschiebung wegen des Sonntags), am
+    6. 4. nicht mehr. -/
 theorem gesundheitsnachweis_drei_monate :
     nachweiseFrisch ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ ⟨2027, 4, 4⟩ = some .ja ∧
     nachweiseFrisch ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ ⟨2027, 4, 5⟩ = some .offen ∧
