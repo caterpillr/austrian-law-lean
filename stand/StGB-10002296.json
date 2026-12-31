@@ -46,6 +46,7 @@
       "dateien": [
         "AustrianLawLean/DMSG/Strafen.lean",
         "AustrianLawLean/Faelle/EinbruchUndNotwehr.lean",
+        "AustrianLawLean/MarkSchG/Strafen.lean",
         "AustrianLawLean/StGB/AllgemeinerTeil.lean",
         "AustrianLawLean/StGB/Koerperverletzung.lean"
       ]
@@ -101,8 +102,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/StGB/AllgemeinerTeil.lean",
-        "AustrianLawLean/Faelle/EinbruchUndNotwehr.lean"
+        "AustrianLawLean/Faelle/EinbruchUndNotwehr.lean",
+        "AustrianLawLean/MarkSchG/Strafen.lean",
+        "AustrianLawLean/StGB/AllgemeinerTeil.lean"
       ]
     },
     {
@@ -1355,6 +1357,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/MarkSchG/Strafen.lean",
         "AustrianLawLean/StGB/Begriffsbestimmungen.lean"
       ]
     },
@@ -1719,6 +1722,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/MarkSchG/Strafen.lean",
         "AustrianLawLean/StGB/Verjaehrungsablauf.lean"
       ]
     },

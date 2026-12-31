@@ -1,0 +1,104 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000095",
+  "normen": [
+    {
+      "kurz": "GBedG",
+      "gesetzesnummer": "10000095",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LBG40008398",
+      "hash": "sha256:10831e5ac1eb648aa7007352a7a73733d0a459e5d66c1b566eaed854e990305d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldGBedG/Dienstverhaeltnis.lean"
+      ]
+    },
+    {
+      "kurz": "GBedG",
+      "gesetzesnummer": "10000095",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LBG40018513",
+      "hash": "sha256:878f6e0ae09bc3bc498b598ead6a1f53bcb957c244d16d4e7c7c417ca26e3685",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldGBedG/Dienstverhaeltnis.lean"
+      ]
+    },
+    {
+      "kurz": "GBedG",
+      "gesetzesnummer": "10000095",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40029389",
+      "hash": "sha256:d0fd1cff2d3b3ce971aae1e1b5286b0e7915f13b57d2545a15a7b2a6d7a352e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldGBedG/Entschaedigungen.lean"
+      ]
+    },
+    {
+      "kurz": "GBedG",
+      "gesetzesnummer": "10000095",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "18a",
+      "dokumentnummer": "LBG40028126",
+      "hash": "sha256:7c58193fe3de1124cc0e8df1613e5dff9fdb39998a6a87f3be422f2fac8a5d79",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldGBedG/Entschaedigungen.lean"
+      ]
+    },
+    {
+      "kurz": "GBedG",
+      "gesetzesnummer": "10000095",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LBG40028124",
+      "hash": "sha256:b4af5c80dac2c3c3102df4893b617c290d69013a5da758adcea8827506cc0650",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldGBedG/Mehraufwand.lean"
+      ]
+    },
+    {
+      "kurz": "GBedG",
+      "gesetzesnummer": "10000095",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LBG40008426",
+      "hash": "sha256:216786d29f64659665fbcbfe925727580d4cf7fe16950b476108bb031f948e95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldGBedG/Mehraufwand.lean"
+      ]
+    },
+    {
+      "kurz": "GBedG",
+      "gesetzesnummer": "10000095",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LBG40016130",
+      "hash": "sha256:f67bd818fdbc758c8ee19df694fc5418e65c85ffc224fd8557b4a69783323ee1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldGBedG/Einmalzahlung.lean"
+      ]
+    }
+  ]
+}

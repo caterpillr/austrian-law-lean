@@ -147,13 +147,10 @@ und `hatVerbotsrecht` (Verletzung) ist Issue #601 vollständig erledigt. Regel d
   Ursprungsbezeichnungen, Weine, Spezialitäten, Sortenbezeichnungen) außer als Sammelwertung
   `sonstigerAusschluss`, § 4 Abs 3, § 5, § 6.
 * Das Registrierungsverfahren (§§ 16 ff; Widerspruch siehe `MarkSchG.Widerspruch`), die Benutzungsschonfrist, die
-  Verkehrsbeschränkungen und die Benutzungsformen des § 33a (gerechnet in `MarkSchG.Verfall`), § 58 Abs 2 und 3, die
+  Verkehrsbeschränkungen und die Benutzungsformen des § 33a (gerechnet in `MarkSchG.Verfall`), § 58 Abs 1 Satz 2, Abs 2 und 3 (gerechnet in `MarkSchG.Durchsetzung`), die
   Unionsmarke und internationale Registrierungen (§ 2 Abs 2 und 3).
 * Umschreibung (§ 11) und Lizenzen (§ 14) stehen in `UebertragungLizenz`; die übrigen Löschungsgründe in `Verfall` und `Loeschung`.
 
-* @nicht-modelliert 10002180/p58/abs1/satz2: angemeldete oder notorisch bekannte Marke als ältere Marke; die Funktion fragt nur Duldung und Bösgläubigkeit
-* @nicht-modelliert 10002180/p58/abs2: Umkehrrecht des Inhabers der jüngeren Marke, hier nicht gerechnet
-* @nicht-modelliert 10002180/p58/abs3: Verwirkung gegenüber einer jüngeren Unionsmarke nach Unionsrecht, hier nicht gerechnet
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -1004,7 +1001,9 @@ theorem benutzung_unbewiesen :
 /-- § 58 Abs 1: Der Inhaber der älteren Marke kann sich der Benutzung der jüngeren (für die benutzten
     Waren oder Dienstleistungen) nicht mehr widersetzen, wenn er sie fünf aufeinanderfolgende Jahre
     (60 Monate) in Kenntnis geduldet hat, es sei denn, die Anmeldung der jüngeren Marke war
-    bösgläubig.
+    bösgläubig. `duldungsMonate` zählt erst ab der Eintragung der jüngeren Marke (EuGH C-482/09); die tagesgenaue Rechnung mit diesem
+    Beginn steht in `MarkSchG.Durchsetzung.verwirkung`. Hier zählt der Aufrufer volle Monate; dort ist am fünften Jahrestag selbst
+    offen, welcher Tag die fünf Jahre vollendet.
     @key 10002180/p58/abs1/satz1 -/
 def kannSichWidersetzen (duldungsMonate : Nat) (inKenntnis boesglaeubigeAnmeldung : Bool) : Bool :=
   !(60 ≤ duldungsMonate && inKenntnis) || boesglaeubigeAnmeldung

@@ -1,0 +1,163 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000806",
+  "normen": [
+    {
+      "kurz": "MBG",
+      "gesetzesnummer": "20000806",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LSB40026503",
+      "hash": "sha256:c3699f5d9139e463c968d6d70fe6c62886a9c8c25e108914be8deac2de3473a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgMBG/Kuendigung.lean"
+      ],
+      "historisch": [
+        "LSB40013794"
+      ]
+    },
+    {
+      "kurz": "MBG",
+      "gesetzesnummer": "20000806",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LSB40028275",
+      "hash": "sha256:4bfc4cf4009f027cdf0aa8118f5942f4a227dbb2b531e639f271effe34ea44ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgMBG/Kuendigung.lean"
+      ],
+      "historisch": [
+        "LSB40013795"
+      ]
+    },
+    {
+      "kurz": "MBG",
+      "gesetzesnummer": "20000806",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "LSB40026515",
+      "hash": "sha256:7ff1872bbbc0f8e08e302835b523767097bda34cfbabc7051cea5ecb3a5966ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgMBG/Kuendigung.lean"
+      ],
+      "historisch": [
+        "LSB40013854"
+      ]
+    },
+    {
+      "kurz": "MBG",
+      "gesetzesnummer": "20000806",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "174",
+      "dokumentnummer": "LSB40023373",
+      "hash": "sha256:4b67ac628b8f6e7c4c4c8c638fb3ef3633048bbac82dc19509637b60dc76dadc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgMBG/Kuendigung.lean"
+      ],
+      "historisch": [
+        "LSB40013942"
+      ]
+    },
+    {
+      "kurz": "MBG",
+      "gesetzesnummer": "20000806",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "LSB40030047",
+      "hash": "sha256:05f316a838221aef4b75c66e02dbdfb62320bf336565b899b32d5aef51352b11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgMBG/Urlaub.lean"
+      ],
+      "historisch": [
+        "LSB40013842",
+        "LSB40017894",
+        "LSB40030039"
+      ]
+    },
+    {
+      "kurz": "MBG",
+      "gesetzesnummer": "20000806",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "LSB40013847",
+      "hash": "sha256:d910dfe7097dfecda722461273c16072ffbe345534c90fd85e09f8f9af23f390",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgMBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "MBG",
+      "gesetzesnummer": "20000806",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "221",
+      "dokumentnummer": "LSB40026314",
+      "hash": "sha256:95d3f361e95b716518ca47008d4dcf69fae710a0c5360c15417ad5ea80cbe3dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgMBG/Urlaub.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "MBG §26",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/SbgMBG/Kuendigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MBG §27",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/SbgMBG/Kuendigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MBG §27",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/SbgMBG/Kuendigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MBG §74",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/SbgMBG/Urlaub.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MBG §79",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/SbgMBG/Urlaub.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "gesetzesnummer": "20007942",
+  "normen": [
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR40141879",
+      "hash": "sha256:6b3dde35260b5e4c449bd3f8a537998c73ff21c9f5dcb421709d71d959fc84a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Disziplinar.lean"
+      ]
+    },
+    {
+      "kurz": "TÄKG 2012",
+      "gesetzesnummer": "20007942",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR40141882",
+      "hash": "sha256:cbdeb400ca6893b694ad85a9658bf4de126a1a31a670a04f3c86da1f060e5246",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/TAeKG/Disziplinar.lean"
+      ]
+    }
+  ]
+}

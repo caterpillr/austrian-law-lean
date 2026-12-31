@@ -6,8 +6,9 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Das Produktpirateriegesetz 2020 (Gesetzesnummer 20010791) führt die EU-Produktpiraterie-Verordnung (EU) Nr. 608/2013
 (im Gesetz „EU-Produktpiraterie-Verordnung 2014“) für Österreich durch. Es betrifft Waren, die Zollbehörden wegen
-Verdachts auf Verletzung geistigen Eigentums zurückhalten. Die Verordnung selbst (Fristen, Antrag, Art 5, 17, 18, 23, 24, 26)
-ist nicht gelesen; das Modul nimmt ihre Voraussetzungen als Eingaben.
+Verdachts auf Verletzung geistigen Eigentums zurückhalten. Die Verordnung selbst (Antrag, Art 5, 17, 18, 24)
+ist nicht gelesen; das Modul nimmt ihre Voraussetzungen als Eingaben. Gelesen sind Art 23 und 26 (Fristen für die Antwort auf die
+Zurückhaltung; `widerspruchsfristArbeitstage`), Fassung aus CELLAR, abgerufen am 31. Dezember 2026.
 
 Fassung: RIS, Dokumentnummern je Paragraph in Kraft am 29. Dezember 2026: § 1 `NOR40218969`, § 2 `NOR40218970`,
 § 3 `NOR40218971`, § 4 `NOR40218972`, § 5 `NOR40218973`, § 6 `NOR40218974`, § 7 `NOR40218975`, § 8 `NOR40218976`;
@@ -24,6 +25,9 @@ Zitat (Wortlaut in Kraft):
 * **§ 8 Abs 1:** „Dieses Bundesgesetz tritt am 1. Juli 2020 in Kraft.“
 
 Lesarten (nicht im Wortlaut entschieden):
+* **Frist in Arbeitstagen.** Art 23 Abs 1 Buchst c (zehn Arbeitstage, bei verderblichen Waren drei) und Art 26 Abs 5 und 6 (Kleinsendungen,
+  zehn Arbeitstage) zählen ab der Mitteilung über die Aussetzung oder Zurückhaltung. Wie Arbeitstage gezählt werden (VO (EWG, Euratom)
+  Nr. 1182/71), ist nicht gelesen; das Modell gibt nur die Anzahl, nicht das Ende.
 * **„weder … noch … oder fristgerecht“ in § 3.** Die Fiktion setzt voraus, dass weder der Anmelder noch der Besitzer eine Zustimmung
   übermittelt hat und keiner von beiden fristgerecht widersprochen hat. Ein verspäteter Widerspruch verhindert die Fiktion nicht. Die Frist
   steht in der EU-Verordnung (Art 23 Abs 1 bzw. 26 Abs 3) und ist als Eingabe `widerspruchFristgerecht` angenommen.
@@ -56,8 +60,8 @@ Zurückhaltung vor diesem Tag gibt `kostenersatz` `offen`.
 ## Nicht modelliert
 
 * Die Verwaltungsabgaben selbst (§ 104 ZollR-DG): Höhe nicht gelesen; `lagerabgabe` sagt, wer sie trägt, und ob die Absehensbefugnis greift.
-* Die Verordnung (EU) Nr. 608/2013 selbst: Antrag, Fristen, Vernichtung nach Art 23 und 26, Art 24 Abs 2 Buchst a. Nur die
-  Eingaben der Anwendung werden angenommen.
+* Die Verordnung (EU) Nr. 608/2013 im Übrigen: Antrag, Bestätigung des Rechteinhabers und Klage nach Art 23, die Bedingungen des Art 26
+  Abs 1, Art 24 Abs 2 Buchst a. Nur die Eingaben der Anwendung werden angenommen.
 * Das Zollrecht als Auffang (§ 1 Abs 2 mit § 2 Abs 1 ZollR-DG) und die Zolldienststelle (§ 2): Organisation.
 * Vollziehung (§ 6) und der jährliche Bericht an den Nationalrat (§ 7 Abs 2): ohne Rechtsfolge für Betroffene.
 * Das Außerkrafttreten des Produktpirateriegesetzes 2004 (§ 8 Abs 2): nicht gelesen.
@@ -76,6 +80,21 @@ def inkrafttreten : Grundlagen.Datum := ⟨2020, 7, 1⟩
 
 /-- Ist dieses Gesetz am Tag `d` in Kraft? Nur die Frage nach diesem Gesetz; das frühere Recht ist nicht gelesen. -/
 def inKraft (d : Grundlagen.Datum) : Bool := Grundlagen.Datum.le inkrafttreten d
+
+/-- Nach welchem Artikel die Waren behandelt werden. -/
+inductive Zollverfahren where
+  /-- Art 23 der Verordnung; `verderblich`: verderbliche Waren. -/
+  | allgemein (verderblich : Bool)
+  /-- Art 26: Kleinsendungen (nur nicht verderbliche Waren, auf Antrag des Rechteinhabers). -/
+  | kleinsendung
+  deriving DecidableEq, Repr
+
+/-- Arbeitstage nach der Mitteilung, in denen Anmelder oder Besitzer zustimmen oder widersprechen können (Art 23 Abs 1 Buchst c, Art 26
+    Abs 5 und 6 VO (EU) Nr. 608/2013). -/
+def widerspruchsfristArbeitstage : Zollverfahren → Nat
+  | .allgemein true => 3
+  | .allgemein false => 10
+  | .kleinsendung => 10
 
 /-- Ergebnis der Vernichtungsfiktion nach § 3. Ohne Mitteilung nach Art 23 Abs 1 oder 26 Abs 3 der Verordnung greift § 3 nicht. -/
 inductive Einverstaendnis where
@@ -213,6 +232,8 @@ def musterKosten : Kosten :=
   { inhaber := true, abZurueckhaltung := true, kostenFallenAnBund := true, art18 := false, antragArt5Abs3 := false,
     aufwandUnverhaeltnismaessig := nein, zurueckgehaltenVorInkrafttreten := false }
 
+example : widerspruchsfristArbeitstage (.allgemein false) = 10 ∧ widerspruchsfristArbeitstage (.allgemein true) = 3 ∧
+    widerspruchsfristArbeitstage .kleinsendung = 10 := by decide
 example : inKraft ⟨2020, 6, 30⟩ = false := rfl
 example : inKraft ⟨2020, 7, 1⟩ = true := rfl
 example : vernichtungFiktion true true false false = .einverstanden := rfl

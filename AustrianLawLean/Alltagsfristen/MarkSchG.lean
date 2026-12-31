@@ -2,9 +2,10 @@ import AustrianLawLean.Alltagsfristen.Uebersicht
 import AustrianLawLean.MarkSchG.Schutzdauer
 import AustrianLawLean.MarkSchG.Widerspruch
 import AustrianLawLean.MarkSchG.Verfahren
+import AustrianLawLean.MarkSchG.Durchsetzung
 
 /-!
-# Fristen aus dem Markenschutzgesetz für die Übersicht (§§ 19, 29a, 37, 40 MSchG, § 24 PAG, §§ 139, 141 PatG)
+# Fristen aus dem Markenschutzgesetz für die Übersicht (§§ 19, 29a, 37, 40, 55 MSchG, § 24 PAG, §§ 139, 141, 154 PatG)
 
 Die Zeilen der Fristen-Seite zur Nachfrist bei der Markenerneuerung und zur Widerspruchsfrist. Dauer und Grenzen kommen aus `MarkSchG.Schutzdauer.zahlung`. Ob das
 Ende der Schutzdauer auf einen Werktag rückt, ist dort offen. Die Widerspruchsfrist kommt aus `MarkSchG.Widerspruch.widerspruchsfrist`,
@@ -13,7 +14,7 @@ das Patentamt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: Übersichtsseite Fristen: Nachfrist von sechs Monaten zur Markenerneuerung (§ 24 PAG), drei Monate für den Widerspruch (§ 29a MSchG), zwei Monate für Rekurs und Berufung (§§ 139, 141 PatG) | `markschg_nachfrist_sechs_monate`, `markschg_widerspruch_drei_monate`, `markschg_rekurs_und_berufung_zwei_monate`
+-- Modultabelle: Übersichtsseite Fristen: Nachfrist von sechs Monaten zur Markenerneuerung (§ 24 PAG), drei Monate für den Widerspruch (§ 29a MSchG), zwei Monate für Rekurs und Berufung (§§ 139, 141 PatG), drei Jahre für Geld aus Markenverletzung (§ 154 PatG) | `markschg_nachfrist_sechs_monate`, `markschg_widerspruch_drei_monate`, `markschg_rekurs_und_berufung_zwei_monate`, `markschg_geld_drei_jahre`
 
 namespace AustrianLawLean.Alltagsfristen.MarkSchG
 
@@ -29,23 +30,28 @@ inductive Zeile where
   | markeRekurs
   /-- Berufung gegen eine Endentscheidung der Nichtigkeitsabteilung (§ 40 MSchG, § 141 Abs 2 Z 2 PatG). -/
   | markeBerufung
+  /-- Entgelt, Schadenersatz, Gewinn oder Rechnungslegung wegen Markenverletzung (§ 55 MSchG, § 154 PatG). -/
+  | markeGeld
   deriving DecidableEq, Repr
 
 def dauer : Zeile → Dauer
   | .markeNachfrist => .monate 6
   | .markeWiderspruch => .monate 3
   | .markeRekurs | .markeBerufung => .monate 2
+  | .markeGeld => .jahre 3
 
 def beginn : Zeile → Beginn
   | .markeNachfrist => .eintrittEreignis
   | .markeWiderspruch => .bekanntgabe
   | .markeRekurs | .markeBerufung => .zustellung
+  | .markeGeld => .kenntnisSchaden
 
 def frei : Zeile → Frei
   | .markeNachfrist => .offen
   | .markeWiderspruch => .offen
   | .markeRekurs => .ohneHeiligabend
   | .markeBerufung => .ruht
+  | .markeGeld => .ohneHeiligabend
 
 /-- Sechs Monate nach dem Ende der Schutzdauer: am letzten Tag mit Zuschlag, am Tag danach zu spät. Zwei Fälle: eine vor September 2018
     eingetragene Marke (Ende am Monatsletzten) und eine neue (Ende am Jahrestag der Anmeldung). -/
@@ -74,5 +80,13 @@ theorem markschg_rekurs_und_berufung_zwei_monate :
     AustrianLawLean.MarkSchG.Verfahren.rechtsmittelRechtzeitig .endentscheidungNichtigkeit ⟨2027, 7, 1⟩ ⟨2027, 9, 1⟩ = .ja ∧
     AustrianLawLean.MarkSchG.Verfahren.rechtsmittelRechtzeitig .endentscheidungNichtigkeit ⟨2027, 7, 1⟩ ⟨2027, 9, 2⟩ = .offen := by
   decide +kernel
+
+/-- Drei Jahre ab Kenntnis von Schaden und Verletzer: am letzten Tag rechtzeitig, am Tag danach zu spät. -/
+theorem markschg_geld_drei_jahre :
+    dauer .markeGeld = .jahre 3 ∧
+    AustrianLawLean.MarkSchG.Durchsetzung.geldklageRechtzeitig AustrianLawLean.MarkSchG.Durchsetzung.markenfall .entgelt .dritter none false false
+      ⟨2029, 3, 5⟩ = .ja ∧
+    AustrianLawLean.MarkSchG.Durchsetzung.geldklageRechtzeitig AustrianLawLean.MarkSchG.Durchsetzung.markenfall .entgelt .dritter none false false
+      ⟨2029, 3, 6⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.Alltagsfristen.MarkSchG

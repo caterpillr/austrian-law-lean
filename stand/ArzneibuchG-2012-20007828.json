@@ -1,0 +1,31 @@
+{
+  "gesetzesnummer": "20007828",
+  "normen": [
+    {
+      "kurz": "ArzneibuchG 2012",
+      "gesetzesnummer": "20007828",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40256715",
+      "hash": "sha256:b0fc9d369d65d273a5fe24149164e230bdb23824106693a4141ae6e258708d90",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/ArzneibuchG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ArzneibuchG 2012",
+      "gesetzesnummer": "20007828",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40256717",
+      "hash": "sha256:7b45b429bd57b67039996e4b407862af2c155c70d77b02998ae9204d92b66666",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/ArzneibuchG/Pflichten.lean"
+      ]
+    }
+  ]
+}

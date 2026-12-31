@@ -1,0 +1,1 @@
+{"modul": "AustrianLawLean/Meldepflichten/KrntHeizG.lean", "zeilen": [{"summe": "5f463bd8d3", "id": "erstpruefung", "satz": "krntheizg_erstpruefung_frist", "im_satz": "2027 2 1", "im_text": "vier Wochen"}], "saetze": {"krntheizg_erstpruefung_frist": "fristErstpruefung ⟨2027, 1, 4⟩ = .am (AustrianLawLean.AVG.Fristen.tagNr 2027 2 1)"}}
