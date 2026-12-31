@@ -16,8 +16,8 @@ open AustrianLawLean.Grundlagen (Datum)
 /-! ## Zählung 2021: Zuzug aus dem Ausland -/
 
 open AustrianLawLean.RZG.Stichtag in
-/-- **Frage:** Ich bin aus dem Ausland nach Österreich gezogen und habe meinen Hauptwohnsitz hier am 31. Oktober 2021 (Stichtag der
-    Registerzählung). Ab wann zähle ich bei der Zählung mit, wenn ich den Hauptwohnsitz von diesem Stichtag an ununterbrochen hatte?
+/-- **Frage:** Ich bin aus dem Ausland nach Österreich gezogen. Am Stichtag der Registerzählung (31. Oktober 2021) habe ich hier einen
+    Hauptwohnsitz, der den Stichtag ununterbrochen einschließt. Ab wie vielen Tagen zähle ich bei der Zählung mit?
     **Antwort:** Ja, ab 91 Tagen mit Hauptwohnsitz im Inland, die den Stichtag einschließen. Bis 89 Tage zählt man nicht mit (Nein). Bei genau
     90 Tagen ist es offen, weil der Wortlaut „mindestens über 90“ sowohl 90 als auch 91 Tage meinen kann (§ 7 Abs 3 RZG). -/
 theorem frage_zuzug_ab_91_tagen :
@@ -46,8 +46,8 @@ theorem frage_einspruch_bis_30_maerz :
   decide +kernel
 
 open AustrianLawLean.BStatG.Klassifikation in
-/-- **Frage:** Die Mitteilung kam am 26. November 2026. Kann ich in Österreich den Antrag noch vor Weihnachten einbringen?
-    **Antwort:** Das ist offen. Bis zum 24. Dezember 2026 ist der Antrag jedenfalls rechtzeitig, nach dem 28. Dezember nicht mehr. Dazwischen
+/-- **Frage:** Die Mitteilung wurde in Österreich am 26. November 2026 versandt. Kann ich den Antrag noch bis Weihnachten einbringen?
+    **Antwort:** Ja, bis zum 24. Dezember 2026 ist der Antrag jedenfalls rechtzeitig. Nach dem 28. Dezember 2026 ist er zu spät. Dazwischen
     hängt es davon ab, ob der freie Tag des § 33 Abs 2 AVG (24. Dezember) gilt, und das ist nicht geklärt (§ 21 Abs 4 BStatG). -/
 theorem frage_einspruch_heiligabend :
     antragRechtzeitig ⟨2026, 11, 26⟩ ⟨2026, 12, 24⟩ = .ja ∧
