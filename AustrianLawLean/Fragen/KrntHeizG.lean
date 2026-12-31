@@ -17,33 +17,32 @@ open AustrianLawLean.KrntHeizG.Begriffe AustrianLawLean.KrntHeizG.Ueberpruefung
 
 /-- **Frage:** Sie betreiben in Kärnten zwei Heizkessel mit je 600 kW Brennstoffwärmeleistung, die über einen gemeinsamen
 Schornstein abgeleitet werden. Gelten sie als eine mittelgroße Feuerungsanlage?
-    **Antwort:** Offen. Einzeln bleibt jeder Kessel unter 1 MW (§ 3 Z 38a K-HeizG). Der Wortlaut des § 20a Abs 1 spricht von einer
-    Kombination „aus … mittelgroßen Feuerungsanlagen“; ob Anlagen unter 1 MW kombiniert werden, ist nicht entschieden und deshalb offen.
-    Mit zwei Anlagen ab 1 MW über einen gemeinsamen Schornstein gilt die Kombination dagegen als mittelgroß (Abs 1 lit a; Registrierung
-    nach Abs 2, hier nicht eigens modelliert). Ohne gemeinsamen Schornstein hängt es an der Wertung „technisch möglich und
-    wirtschaftlich zumutbar“ (lit b); nicht gleichzeitig betriebene Anlagen und Altanlagen fallen nicht darunter. -/
+    **Antwort:** Nein. Zusammengerechnet werden nur Anlagen, die selbst mittelgroß sind, also jede ab 1 Megawatt. Zwei Anlagen
+    ab 1 Megawatt an einem gemeinsamen Schornstein gelten dagegen als eine, wenn sie gleichzeitig betrieben werden, nicht zu den
+    Altanlagen gehören, nicht schon Betriebsvorschriften des Bundes unterliegen und zusammen unter 50 Megawatt bleiben
+    (§ 20a Abs 1 und § 3 Z 38a K-HeizG). -/
 theorem frage_zwei_kessel :
-    kombiniertMittelgross true .offen true false [600, 600] = .offen ∧
-      kombiniertMittelgross false .offen true false [600, 600] = .offen ∧
-      kombiniertMittelgross true .offen true false [1000, 1000] = .ja ∧
+    kombiniertMittelgross true .offen true .keineAltanlage false [600, 600] = .nein ∧
+      kombiniertMittelgross true .offen true .keineAltanlage false [1000, 1000] = .ja ∧
       mittelgross 600 = false := by
   decide
 
 /-- **Frage:** In Kärnten hat Ihr Kessel 5 MW Brennstoffwärmeleistung. Wie oft muss er umfassend überprüft werden?
-    **Antwort:** Alle drei Jahre. § 21 Abs 2 lit b Z 2 K-HeizG nennt diesen Zeitraum für Anlagen von 1 MW bis 20 MW und sagt, dass die
-    Verordnung ihn „jedenfalls“ enthalten muss. Die Verordnung nach § 21 Abs 1 lit c kann technisch begründete Ausnahmen vorsehen
-    (Abs 3a); ob die Verordnung einen kürzeren Zeitraum nennt oder Ausnahmen setzt, ist hier nicht geprüft. -/
+    **Antwort:** Alle drei Jahre, wenn er nicht Betriebsvorschriften des Bundes unterliegt (etwa als Teil einer gewerblichen
+    Anlage); dann gilt dieser Teil des Landesgesetzes nicht. Die Verordnung des Landes kann begründete Ausnahmen vorsehen
+    (§ 2 Abs 3 und § 21 K-HeizG). -/
 theorem frage_fuenf_mw :
-    wiederkehrend ⟨2027, 3, 1⟩ 5000 = some .alleDreiJahre := by
+    wiederkehrend ⟨2027, 3, 1⟩ false 5000 = some .alleDreiJahre ∧
+      wiederkehrend ⟨2027, 3, 1⟩ true 5000 = some .abschnittGiltNicht := by
   decide
 
 /-- **Frage:** In Kärnten hat Ihr Holzofen 300 kW. Muss er umfassend überprüft werden?
-    **Antwort:** Offen. Das Gesetz nennt für Anlagen unter 1 MW Brennstoffwärmeleistung kein Intervall (§ 21 Abs 2 lit b Z 2 und
-    3). Die Erstprüfung nach Z 1 gilt nur bei mehr als 400 kW Nennwärme, bei nicht standardisierten biogenen Brennstoffen oder bei
-    einem Blockheizkraftwerk. Was die Verordnung nach § 21 Abs 1 lit c verlangt, ist hier nicht geprüft. -/
+    **Antwort:** Das ist offen. Das Gesetz nennt für so kleine Anlagen keine wiederkehrende Überprüfung und verlangt eine erste
+    nur bei mehr als 400 Kilowatt, bei nicht standardisierten biogenen Brennstoffen oder bei einem Blockheizkraftwerk. Was die
+    Verordnung darüber hinaus verlangt, ist nicht geprüft (§ 21 Abs 2 K-HeizG). -/
 theorem frage_300_kw :
-    ersteUeberpruefung ⟨2027, 3, 1⟩ 300 false false = some false ∧
-      wiederkehrend ⟨2027, 3, 1⟩ 300 = some .nichtGeregelt := by
+    ersteUeberpruefung ⟨2027, 3, 1⟩ false 300 true false false = some .nichtGeregelt ∧
+      wiederkehrend ⟨2027, 3, 1⟩ false 300 = some .nichtGeregelt := by
   decide
 
 end AustrianLawLean.Fragen.KrntHeizG

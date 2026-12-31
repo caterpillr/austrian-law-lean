@@ -11,7 +11,10 @@ Fassung: RIS, Landesrecht Kärnten, Kärntner Heizungsanlagengesetz – K-HeizG 
 
 Alle Funktionen dieses Moduls rechnen mit der Fassung vom 31. Dezember 2026. § 20a ist in der Fassung des LGBl. Nr. 21/2018 seit
 21. Dezember 2018 in Kraft (Anl. 4 Art II Abs 1 Z 1); frühere Fassungen von § 3 Z 38a und § 20a sind nicht modelliert. Die
-Altanlagen-Regel (Anl. 4 Art II Abs 2) geht nicht aus dem Datum, sondern aus einer Tatsache (Eingabe `altanlage`).
+Altanlagen-Regel (Anl. 4 Art II Abs 2) geht nicht aus dem Datum, sondern aus einer Tatsache (Eingabe `bestand`: sind alle Anlagen Altanlagen, greift die Regel nicht; sind nur
+  einige Altanlagen, ist offen, was für die übrigen gilt).
+* **§ 2 Abs 3.** Der 6. Abschnitt (mit § 20a) gilt nicht für Heizungsanlagen, die Betriebsvorschriften des Gewerbe-,
+  Abfallwirtschafts-, Kessel- oder Elektrizitätsrechts des Bundes unterliegen (Eingabe `bundesrecht`, Tatsache).
 
 ## Lesarten
 
@@ -22,9 +25,8 @@ Altanlagen-Regel (Anl. 4 Art II Abs 2) geht nicht aus dem Datum, sondern aus ein
   Tatsache) oder dies technisch möglich und wirtschaftlich zumutbar wäre (lit b, eine Wertung). Der Schlusssatz nimmt die Bestimmung
   aus, wenn die Anlagen nicht gleichzeitig betrieben werden (Eingabe `gleichzeitig`); Anl. 4 Art II Abs 2 nimmt Altanlagen aus
   (Eingabe `altanlage`).
-* **Vorfrage: Einzelanlagen unter 1 MW (offen).** Der Wortlaut verlangt „mittelgroße“ Anlagen. Nach § 3 Z 38a sind aber nur Anlagen ab
-  1 MW mittelgroß; ob eine Kombination aus kleineren Anlagen gebildet werden kann, ist nicht entschieden. Das Modell führt diese
-  Frage als `offen`, nicht als `ja` und nicht als `nein`. Nur wenn alle Einzelanlagen ab 1 MW sind, ist sie `ja`.
+* **Nur mittelgroße Anlagen bilden die Kombination.** Der Wortlaut verlangt „mittelgroßen Feuerungsanlagen“. Anlagen unter 1 MW oder
+  ab 50 MW (§ 3 Z 38a) zählen deshalb weder als Anlage der Kombination noch zur Summe; zwei Kessel von je 600 kW bilden keine.
 * **Obergrenze der Summe (offen).** Der Text sagt nicht, ob die 50-MW-Grenze von § 3 Z 38a auch für die Summe gilt. Ab 50 MW ist das
   Ergebnis deshalb `offen`, nicht `nein`.
 * **Einzelanlage ist keine Kombination.** Eine Kombination braucht mindestens zwei Anlagen; sonst ist das Ergebnis `nein`.
@@ -38,8 +40,9 @@ Altanlagen-Regel (Anl. 4 Art II Abs 2) geht nicht aus dem Datum, sondern aus ein
   weil die Verschiebung bei Fristen nach dem K-HeizG nicht geregelt ist (Frist-Rahmen offen).
 * § 20a Abs 3 (Mitwirkung der Umweltbundesamt GmbH), Abs 4 (Anzeige geplanter Änderungen): nicht modelliert.
 * § 32 Abs 2 (Außerkrafttreten des Vorgängergesetzes LGBl. Nr. 63/1998) und Anl. 4 Art II Abs 2 (Registrierung der Altanlagen bis
-  1. Jänner 2020): die Altanlagen-Regel geht als Eingabe `altanlage` ein, ihr Datum ist nicht gerechnet.
+  1. Jänner 2020): die Altanlagen-Regel geht als Eingabe `bestand` ein, ihr Datum ist nicht gerechnet.
 
+@key 20000257/p2/abs3
 @key 20000257/p3/z33
 @key 20000257/p3/z38a
 @key 20000257/p20a/abs1
@@ -78,23 +81,32 @@ werden (lit a; eine Tatsache) oder dies technisch möglich und wirtschaftlich zu
 def kombinationGilt (gemeinsamerSchornstein : Bool) (moeglichUndZumutbar : Wertung) : Wertung :=
   oder (ofBool gemeinsamerSchornstein) moeglichUndZumutbar
 
-/-- Gilt die Kombination als mittelgroße Anlage (§ 20a Abs 1 mit dem Schlusssatz und Anl. 4 Art II Abs 2)?
+/-- Welche der Anlagen Altanlagen nach Anl. 4 Art II Abs 2 sind. -/
+inductive Bestand where
+  | keineAltanlage
+  | alleAltanlagen
+  | gemischt
+  deriving DecidableEq, Repr
+
+/-- Gilt die Kombination als mittelgroße Anlage (§ 20a Abs 1 mit dem Schlusssatz, § 2 Abs 3 und Anl. 4 Art II Abs 2)?
 Reihenfolge:
-* Altanlage (Anl. 4 Art II Abs 2) oder nicht gleichzeitiger Betrieb (Schlusssatz von § 20a Abs 1): `nein`, die Regel greift nicht;
-* weniger als zwei Anlagen: `nein`, keine Kombination;
-* Vorfrage offen: sind nicht alle Einzelanlagen mindestens 1 MW groß, ist die Vorfrage `offen` (siehe Kopf);
-* Summe unter 1 MW: `nein`; Summe ab 50 MW: `offen` (Obergrenze für die Summe nicht entschieden);
-* sonst entscheidet die Wertung aus lit a/b. -/
+* Betriebsvorschriften des Bundes (§ 2 Abs 3), nur Altanlagen oder nicht gleichzeitiger Betrieb (Schlusssatz): `nein`, die Regel
+  greift nicht;
+* weniger als zwei mittelgroße Anlagen: `nein`;
+* Summe der mittelgroßen Anlagen ab 50 MW: `offen` (Obergrenze für die Summe nicht entschieden);
+* sonst entscheidet die Wertung aus lit a/b; bei teils alten Anlagen höchstens `offen`. -/
 def kombiniertMittelgross (gemeinsamerSchornstein : Bool) (moeglichUndZumutbar : Wertung)
-    (gleichzeitig altanlage : Bool) (leistungen : List Nat) : Wertung :=
-  if altanlage then nein
+    (gleichzeitig : Bool) (bestand : Bestand) (bundesrecht : Bool) (leistungen : List Nat) : Wertung :=
+  if bundesrecht then nein
+  else if bestand = .alleAltanlagen then nein
   else if !gleichzeitig then nein
-  else if leistungen.length < 2 then nein
   else
-    let summe := kombinationsLeistung leistungen
-    let vorfrage := if leistungen.all (fun b => decide (1000 ≤ b)) then ja else offen
-    let grenze := if summe < 1000 then nein else if summe < 50000 then ja else offen
-    und (und (kombinationGilt gemeinsamerSchornstein moeglichUndZumutbar) vorfrage) grenze
+    let mittel := leistungen.filter mittelgross
+    if mittel.length < 2 then nein
+    else
+      let grenze := if kombinationsLeistung mittel < 50000 then ja else offen
+      let alt := if bestand = .gemischt then offen else ja
+      und (und (kombinationGilt gemeinsamerSchornstein moeglichUndZumutbar) alt) grenze
 
 /-- Grenze bei 400 kW: genau 400 kW ist eine Kleinfeuerung, 401 kW nicht. -/
 theorem kleinfeuerung_grenze : kleinfeuerung 400 = true ∧ kleinfeuerung 401 = false := by
@@ -105,25 +117,29 @@ theorem mittelgross_grenzen :
     mittelgross 999 = false ∧ mittelgross 1000 = true ∧ mittelgross 49999 = true ∧ mittelgross 50000 = false := by
   decide
 
-/-- Zwei Anlagen von je 1 MW über einen gemeinsamen Schornstein ergeben `ja` (2 MW). Zwei Kessel von je 600 kW bleiben `offen`,
-weil ihre Einzelanlagen unter 1 MW liegen (Vorfrage, siehe Kopf). Ohne gemeinsamen Schornstein und mit Wertung `nein` gilt nichts. -/
+/-- Zwei Anlagen von je 1 MW über einen gemeinsamen Schornstein ergeben `ja` (2 MW). Zwei Kessel von je 600 kW ergeben `nein`,
+weil keiner für sich mittelgroß ist. -/
 theorem kombiniert_zwei_kleine :
-    kombiniertMittelgross true .offen true false [1000, 1000] = .ja ∧
-      kombiniertMittelgross true .offen true false [600, 600] = .offen ∧
-      kombiniertMittelgross false .nein true false [600, 600] = .nein ∧
+    kombiniertMittelgross true .offen true .keineAltanlage false [1000, 1000] = .ja ∧
+      kombiniertMittelgross true .offen true .keineAltanlage false [600, 600] = .nein ∧
+      kombiniertMittelgross false .offen true .keineAltanlage false [1000, 1000] = .offen ∧
       mittelgross 600 = false := by
   decide
 
-/-- Ausnahmen: nicht gleichzeitig betrieben, Altanlage und eine einzelne Anlage ergeben `nein`, auch bei gemeinsamem Schornstein. -/
+/-- Ausnahmen: nicht gleichzeitig betrieben, nur Altanlagen, Betriebsvorschriften des Bundes und eine einzelne Anlage ergeben
+`nein`, auch bei gemeinsamem Schornstein; teils alte Anlagen bleiben `offen`. -/
 theorem kombiniert_ausnahmen :
-    kombiniertMittelgross true .offen true true [1000, 1000] = .nein ∧
-      kombiniertMittelgross true .offen false false [1000, 1000] = .nein ∧
-      kombiniertMittelgross true .offen true false [1200] = .nein := by
+    kombiniertMittelgross true .offen false .keineAltanlage false [1000, 1000] = .nein ∧
+      kombiniertMittelgross true .offen true .alleAltanlagen false [1000, 1000] = .nein ∧
+      kombiniertMittelgross true .offen true .keineAltanlage true [1000, 1000] = .nein ∧
+      kombiniertMittelgross true .offen true .keineAltanlage false [1200] = .nein ∧
+      kombiniertMittelgross true .offen true .gemischt false [1000, 1000] = .offen := by
   decide
 
-/-- Ab 50 MW Summe bleibt die Obergrenze offen. -/
+/-- Ab 50 MW Summe bleibt die Obergrenze offen; eine Anlage ab 50 MW zählt nicht mit. -/
 theorem kombiniert_obergrenze :
-    kombiniertMittelgross true .offen true false [30000, 30000] = .offen := by
+    kombiniertMittelgross true .offen true .keineAltanlage false [30000, 30000] = .offen ∧
+      kombiniertMittelgross true .offen true .keineAltanlage false [60000, 1000] = .nein := by
   decide
 
 end AustrianLawLean.KrntHeizG.Begriffe
