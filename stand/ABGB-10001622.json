@@ -1987,7 +1987,8 @@
         "AustrianLawLean/Faelle/Geldboerse.lean",
         "AustrianLawLean/Faelle/Wasserschaden.lean",
         "AustrianLawLean/Faelle/WohnungLokalBelaestigung.lean",
-        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean",
+        "AustrianLawLean/MarkSchG/Durchsetzung.lean"
       ]
     },
     {
@@ -3369,6 +3370,7 @@
         "AustrianLawLean/EPG/Pflichten.lean",
         "AustrianLawLean/Faelle/Geldboerse.lean",
         "AustrianLawLean/Faelle/Wasserschaden.lean",
+        "AustrianLawLean/MarkSchG/Durchsetzung.lean",
         "AustrianLawLean/UrlG/Verjaehrung.lean"
       ]
     },

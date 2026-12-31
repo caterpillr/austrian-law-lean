@@ -131,15 +131,9 @@ Verfeinerung (`verbot_bestimmt_bleibt`, `hatVerbotsrecht_mono`, `hatVerbotsrecht
 * § 10 Abs 2a bis 6 (Transit, Kennzeichnungsmittel, Schranken wie Namensgebrauch, beschreibende
   Angaben, Hinweis auf Ersatzteile, Abs 3), § 10 Abs 2 Satz 2 (Zeitpunkt der Bekanntheit; im Modell
   Teil der Wertung `bekannt`), § 12 (Name, Firma), der Bezug zu UWG § 9 (siehe `UWG.Ansprueche`).
-* Die Höhe des angemessenen Entgelts (Parameter in Cent), § 53 Abs 4 und 5 (Entschädigung, Haftung zur
-  ungeteilten Hand), die Ansprüche nach §§ 54 ff, einstweilige Verfügung (§ 56), Verjährung, der
-  Anspruch auf Unterlassung im Einzelnen (§ 51 Abs 2: Anspruchsberechtigte nach § 30a).
+* Die Höhe des angemessenen Entgelts (Parameter in Cent).
+* §§ 51 Abs 2, 52, 53 Abs 4 und 5, 54, 55a: `MarkSchG.Ansprueche`; Verjährung und einstweilige Verfügung: `MarkSchG.Durchsetzung`.
 
-* @nicht-modelliert 10002180/p51/abs2: Ansprüche eines Berechtigten nach § 30a; dieses Paket rechnet § 30a nicht
-* @nicht-modelliert 10002180/p53/abs4: Entschädigung für immaterielle Nachteile, Ermessen nach den Umständen des Falles
-* @nicht-modelliert 10002180/p53/abs5: Solidarhaftung mehrerer Verpflichteter, keine Anspruchsvoraussetzung
-
-Keine Rechtsauskunft. Siehe README.
 -/
 
 -- Modultabelle: §§ 10, 10a, 10b, 51, 53 MSchG 1970, OGH RS0127999, RS0120365 | `doppelidentitaet_ohne_verwechslung`, `bekannte_marke_auch_bei_unaehnlichen_waren`, `erschoepfung_geht_vor`, `entgelt_monoton_im_verschulden`, `verbot_bestimmt_bleibt`, `hatVerbotsrecht_bestimmt_bleibt` (verbleibende `Bool`: Parameter `MarkSchG.Verletzung.Benutzung.geschaeftlichInland` `true` — RS0127999 verlangt bei Werbung im Internet einen »über die bloße Abrufbarkeit einer Website hinausgehenden Inlandsbezug«; dessen Einordnung als Wertung ist Auslegung und noch nicht umgestellt — sowie Tatsachenparameter `MarkSchG.Verletzung.Benutzung.zugestimmt` und `MarkSchG.Verletzung.Benutzung.imEwrInVerkehrGebracht` `false` = streng gegen den Dritten)
