@@ -5595,6 +5595,8 @@
 | [`TirAWG/Sammlung.lean`](AustrianLawLean/TirAWG/Sammlung.lean) | §§ 11 Abs 2 und 3, 14 Abs 3, 15 Abs 2 lit d, 15a Tiroler AWG | `abholpflicht`, `bioabfallRichtig`, `sperrmuellSystem`, `eigentumGeht` |
 | [`TirAWG/Strafen.lean`](AustrianLawLean/TirAWG/Strafen.lean) | § 20 Abs 1, 2 und 3 Tiroler AWG | `hoechstbetrag`, `versuchHoechstbetrag`, `hoechstbetragAm` |
 | [`TirAWG/Tarif.lean`](AustrianLawLean/TirAWG/Tarif.lean) | § 17 Abs 1, 2 und 6 Tiroler AWG | `genehmigung`, `befristungZulaessig`, `berichtFaellig`, `aufforderungEnde` |
+| [`TirBergwachtG/Befugnisse.lean`](AustrianLawLean/TirBergwachtG/Befugnisse.lean) | §§ 5, 24, 28 Tir. Bergwachtgesetz 2003 | `vorlaeufigeSicherheitErmaechtigung`, `sicherheitFrei`, `barauslagenGeltendmachen`, `amtsAufhebungMoeglich` |
+| [`TirBergwachtG/Bestellung.lean`](AustrianLawLean/TirBergwachtG/Bestellung.lean) | §§ 2, 8 Tir. Bergwachtgesetz 2003 | `bergwaechterVoraussetzungen`, `verzichtWirksam`, `dienstpruefungRechtzeitig` |
 | [`TirBSFG/Befugnisse.lean`](AustrianLawLean/TirBSFG/Befugnisse.lean) | §§ 2a, 13, 14, 15, 25a, 25d, 25j Tiroler Bergsportführergesetz | `ab65_grenze`, `drittstaat_ohne_niederlassung` |
 | [`TirBSFG/Fortbildung.lean`](AustrianLawLean/TirBSFG/Fortbildung.lean) | §§ 9, 13, 17, 22, 25, 25c, 25j Tiroler Bergsportführergesetz | `entzug_ab_dem_dritten`, `ab65_je_beruf` |
 | [`TirBSFG/Strafen.lean`](AustrianLawLean/TirBSFG/Strafen.lean) | §§ 35, 37 Tiroler Bergsportführergesetz | `disziplin_grenzen`, `disziplin_verjaehrt_nach_drei_jahren` |
