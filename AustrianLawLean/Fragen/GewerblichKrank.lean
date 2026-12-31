@@ -42,8 +42,8 @@ open GSVG.KvGeld in
 /-- **Frage:** Ich bin in Österreich selbständig und erwarte am 13. August 2027 ein Kind. Bekomme ich Wochengeld?
     **Antwort:** Ja, für acht Wochen vor und nach der Geburt, nach einem Kaiserschnitt zwölf danach, wenn die SVS keine
     Betriebshilfe stellt und eine Hilfe an mindestens vier Tagen oder 20 Stunden in der Woche arbeitet; es gibt auch Ausnahmen
-    davon. 2027 sind es 74,63 Euro am Tag, weil der Versicherungsfall nach dem 30. April 2027 liegt, monatlich
-    ausbezahlt. Wer mindestens 40 Wochen davor und während des Bezugs durchgehend versichert ist, bekommt dazu einmal 550 Euro (§§ 102a und 102c GSVG). -/
+    davon. 2027 sind es 74,63 Euro am Tag. Weil die acht Wochen erst nach dem 30. April 2027 beginnen, wird
+    monatlich ausbezahlt. Wer mindestens 40 Wochen davor und während des Bezugs durchgehend versichert ist, bekommt dazu einmal 550 Euro (§§ 102a und 102c GSVG). -/
 theorem frage_gsvg_wochengeld :
     zeitraum ⟨2027, 8, 13⟩ ⟨2027, 8, 13⟩ true none = (⟨2027, 6, 18⟩, ⟨2027, 11, 5⟩) ∧
     taeglichesWochengeld nein ja 4 0 nein nein nein = ja ∧ wochengeldTag 2027 = some 7463 ∧
@@ -68,7 +68,8 @@ theorem frage_gsvg_nach_abmeldung :
 open GSVG.Leistungsrecht in
 /-- **Frage:** Die SVS hat mir in Österreich zu viel ausbezahlt. Muss ich es zurückzahlen?
     **Antwort:** Nicht in jedem Fall. Ja, wenn Sie bewusst falsche Angaben gemacht, etwas verschwiegen oder Ihre Meldepflicht
-    verletzt haben oder erkennen mussten, dass es Ihnen nicht zusteht. Die SVS hat dafür drei Jahre ab ihrer Kenntnis, und sie
+    verletzt haben oder erkennen mussten, dass es Ihnen nicht zusteht, ebenso Geldleistungen, wenn nachträglich ein Anspruch auf
+    Weiterbezug Ihrer Bezüge festgestellt wird. Die SVS hat dafür drei Jahre ab ihrer Kenntnis, und sie
     kann bei berücksichtigungswürdigen Umständen verzichten oder Raten erlauben (§ 76 GSVG). -/
 theorem frage_gsvg_zurueckzahlen :
     rueckforderungGrund nein nein nein ja nein = nein ∧ rueckforderungGrund nein nein ja ja nein = ja ∧

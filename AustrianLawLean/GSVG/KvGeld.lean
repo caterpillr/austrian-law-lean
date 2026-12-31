@@ -45,7 +45,8 @@ durchsucht). Justiz (die Gerichte für Leistungssachen), VfGH, BVwG nicht abgefr
 Keine aus Rechtsprechung oder Materialien belegt.
 
 **Lesart zum Übergang des § 104a:** Beginnt eine Arbeitsunfähigkeit vor dem 1. Juli 2027 und fällt der 43. Tag erst danach, ist
-offen, ob rückwirkend ab dem vierten Tag gezahlt wird; eine Übergangsregel wurde nicht gefunden.
+offen, ob rückwirkend ab dem vierten Tag gezahlt wird; eine Übergangsregel wurde nicht gefunden. Für die alte Regel spricht, dass
+§ 370 Abs 2 GSVG beim Inkrafttreten auf den Eintritt der Arbeitsunfähigkeit abstellt, für die neue der Wortlaut ab 1. Juli 2027.
 
 **Lesart zur Höchstdauer (§ 104a Abs 2 Z 2, § 106 Abs 3):** Die 20 Wochen der Unterstützungsleistung zählen die bezahlten Tage;
 beim Krankengeld zählen die ersten drei Tage ausdrücklich mit, bezahlt werden daher höchstens 179 von 182 Tagen.
@@ -149,8 +150,8 @@ def unterbrechungZaehltFuerKbgg (erwerbstaetigDavor alvLeistungBezogen : Wertung
 /-! ## § 102a: Betriebshilfe und Wochengeld -/
 
 /-- § 102a Abs 1 Satz 1, 3 und 4: Anspruchstage. Beginn acht Wochen vor der voraussichtlichen Entbindung (bei früherer oder
-    späterer Geburt verkürzt oder verlängert sich die Zeit davor), Ende acht Wochen nach der Geburt, nach Früh-, Mehrlings- und
-    Kaiserschnittgeburten zwölf, jedenfalls bis zum Ende eines fiktiven Beschäftigungsverbots nach dem Mutterschutzrecht.
+    späterer Geburt verkürzt oder verlängert sich die Zeit davor; kommt das Kind noch vor diesem Beginn, ab der Geburt), Ende
+    acht Wochen nach der Geburt, nach Früh-, Mehrlings- und Kaiserschnittgeburten zwölf, jedenfalls bis zum Ende eines fiktiven Beschäftigungsverbots nach dem Mutterschutzrecht.
     @key p102a/abs1/satz1
     @key p102a/abs1/satz3
     @key p102a/abs1/satz4 -/
@@ -159,12 +160,13 @@ def zeitraum (erwartet geburt : Datum) (fruehMehrlingKaiserschnitt : Bool) (verb
   let ende := match verbotEnde with
     | some v => if ende.lt v then v else ende
     | none => ende
-  (tageDavor erwartet 56, ende)
+  let beginn := tageDavor erwartet 56
+  (if geburt.lt beginn then geburt else beginn, ende)
 
 /-- § 102a Abs 1 Satz 5: Länger vor der Frist, solange nach fach- oder amtsärztlichem Zeugnis bei Fortdauer der Tätigkeit Leben
     oder Gesundheit von Mutter oder Kind gefährdet wäre.
     @key p102a/abs1/satz5 -/
-def vorzeitig (gefaehrdungBezeugt : Wertung) : Wertung := und gefaehrdungBezeugt offen
+def vorzeitig (gefaehrdungBezeugt : Wertung) : Wertung := gefaehrdungBezeugt
 
 /-- § 102a Abs 3 Satz 2: Die Hilfe ist ständig, wenn sie an mindestens vier Tagen oder 20 Stunden in einer Woche (lit a), oder
     im Durchschnitt je Teilzeitraum (ab Fällen ab 1. Mai 2027: je Monat) so viel, verrichtet wird (lit b); `tage` und `stunden`
@@ -257,10 +259,12 @@ def betriebszuschuss (mutterschaftsfall : Datum) (bezugsjahr : Nat) (wochengeldB
 theorem mutterschaft_zeitraum :
     zeitraum ⟨2026, 6, 26⟩ ⟨2026, 6, 26⟩ false none = (⟨2026, 5, 1⟩, ⟨2026, 8, 21⟩) ∧
     zeitraum ⟨2026, 6, 26⟩ ⟨2026, 6, 26⟩ true none = (⟨2026, 5, 1⟩, ⟨2026, 9, 18⟩) ∧
+    zeitraum ⟨2026, 6, 26⟩ ⟨2026, 4, 20⟩ true none = (⟨2026, 4, 20⟩, ⟨2026, 7, 13⟩) ∧
+    zeitraum ⟨2026, 6, 26⟩ ⟨2026, 5, 1⟩ true none = (⟨2026, 5, 1⟩, ⟨2026, 7, 24⟩) ∧
     zeitraum ⟨2026, 6, 26⟩ ⟨2026, 7, 6⟩ false none = (⟨2026, 5, 1⟩, ⟨2026, 8, 31⟩) ∧
     zeitraum ⟨2026, 6, 26⟩ ⟨2026, 6, 26⟩ false (some ⟨2026, 9, 1⟩) = (⟨2026, 5, 1⟩, ⟨2026, 9, 1⟩) ∧
     zeitraum ⟨2026, 6, 26⟩ ⟨2026, 6, 26⟩ false (some ⟨2026, 8, 1⟩) = (⟨2026, 5, 1⟩, ⟨2026, 8, 21⟩) ∧
-    vorzeitig ja = offen ∧ vorzeitig nein = nein ∧
+    vorzeitig ja = ja ∧ vorzeitig nein = nein ∧
     hebammeNachFehlgeburt 18 = true ∧ hebammeNachFehlgeburt 17 = false ∧ entbindungstage 14 = 10 ∧ entbindungstage 4 = 4 := by
   decide +kernel
 

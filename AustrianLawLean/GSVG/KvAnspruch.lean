@@ -438,11 +438,11 @@ theorem pensionist_anstalt :
 /-! ## § 85: Sachleistung oder Geldleistung -/
 
 /-- § 85 Abs 2 lit a: Geldleistung, wenn die Leistung nach dem Gesetz oder der Satzung in Geld zu gewähren ist. Daneben nach
-    lit b (Sachleistung nicht in Anspruch genommen) und lit c (kein Sachleistungsanspruch).
+    lit b (Sachleistung nicht in Anspruch genommen, nicht bei Anstaltspflege) und lit c (kein Sachleistungsanspruch).
     @key p85/abs2/satz1
     @key p85/abs2/lita -/
-def geldleistung (inGeldVorgesehen : Wertung) (sachleistungsanspruch sachleistungGenutzt : Wertung) : Wertung :=
-  oder inGeldVorgesehen (oder (nicht sachleistungsanspruch) (nicht sachleistungGenutzt))
+def geldleistung (inGeldVorgesehen sachleistungsanspruch sachleistungGenutzt anstaltspflege : Wertung) : Wertung :=
+  oder inGeldVorgesehen (oder (nicht sachleistungsanspruch) (und (nicht sachleistungGenutzt) (nicht anstaltspflege)))
 
 /-- § 85 Abs 2 lit b mit § 86 Abs 2: Nimmt die Person die Sachleistung nicht, bekommt sie höchstens den Betrag, den die
     Sachleistung den Träger gekostet hätte, abzüglich Kostenanteil (Cent; nicht unter null).
@@ -497,8 +497,8 @@ def sachleistungGesichert (nurAufSelbstaendigkeitMitVorlaeufigerBgl hoechstbeitr
 def optionEndeFruehestens (beginn : Datum) : Datum := ⟨beginn.jahr + 1, 12, 31⟩
 
 theorem leistungsart_beispiele :
-    geldleistung nein ja ja = nein ∧ geldleistung ja ja ja = ja ∧ geldleistung nein nein ja = ja ∧
-    geldleistung nein ja nein = ja ∧ kostenersatzSachleistungNichtGenutzt 10000 2000 = 8000 ∧
+    geldleistung nein ja ja nein = nein ∧ geldleistung ja ja ja nein = ja ∧ geldleistung nein nein ja ja = ja ∧
+    geldleistung nein ja nein nein = ja ∧ geldleistung nein ja nein ja = nein ∧ kostenersatzSachleistungNichtGenutzt 10000 2000 = 8000 ∧
     kostenersatzSachleistungNichtGenutzt 1000 2000 = 0 ∧ heilmittelErsatz 5000 755 = 3245 ∧
     kostenersatzOhneVertrag 9000 10000 = 8000 ∧ kostenersatzOhneVertrag 5000 10000 = 5000 ∧
     ohneVertragRegel true 9000 10000 6000 1000 = 5000 ∧ ohneVertragRegel false 9000 10000 6000 1000 = 8000 ∧
