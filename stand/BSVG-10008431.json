@@ -815,6 +815,396 @@
       "dateien": [
         "AustrianLawLean/BSVG/Eintreibung.lean"
       ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40060108",
+      "hash": "sha256:a27a96ae8bebd3c7e69c4cc245432f91f0d056886593a91c1beb4f84b02d1d4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BSVG/Anpassung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40269760",
+      "hash": "sha256:3e6de00ff79af715f8325387f11bc787ea6e2144372a8152d95eda834721b797",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BSVG/Anpassung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40022058",
+      "hash": "sha256:190b9e1aca2f2c4e4ab2085428f528c90525e11f025a6d97d575f753d98b5bff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BSVG/Anpassung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40006066",
+      "hash": "sha256:367eba59ec7c5161b3c75d56c2848a72668176cb0539f75f3e864f00bdc80d46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BSVG/Anpassung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "49a",
+      "dokumentnummer": "NOR40006068",
+      "hash": "sha256:ea8dbb433dde50ade0dce34103aa188e6ac95cf03e92ae0a86becbe5e029e1e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BSVG/Anpassung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "421",
+      "dokumentnummer": "NOR40280109",
+      "hash": "sha256:c423b137b161113757152644848de55bdc904daec7cd2090dc7910345a06d485",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BSVG/Anpassung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40006069",
+      "hash": "sha256:43a0ff7e7acd0699b594285c8a147d61aff95b91b55a437a7a8c46e50f85f583",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BSVG/Anfall.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40261489",
+      "hash": "sha256:fa6ec06a7ee1cd062e3fce2897f13c611ac698d306337836f01dfc50dc7f1201",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BSVG/Anfall.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40006071",
+      "hash": "sha256:68dfa8fb8a0fb73befe4eecb39c7ae41d26276b51f44af66cae1586455f4be36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BSVG/Anfall.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40006072",
+      "hash": "sha256:4f3f871ef89d5af8bcceaa6dbee74966118775af2023df9823c2cc0e93d51437",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BSVG/Anfall.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40281489",
+      "hash": "sha256:1325a0438f2edea6ad5dfa584f46e508cda259ca2a1e63c7af6fae8a428727b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BSVG/Ruhen.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40125266",
+      "hash": "sha256:6cd32d1ede60788a9f0782cb774a2c9bd901d336ea9257141a104ddb6333d2a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BSVG/Ruhen.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40130042",
+      "hash": "sha256:36320cfc7de0bd7a0f860b66b4464a2d4b3cd56941b26ed352673afa236bf0f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BSVG/Ruhen.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40275088",
+      "hash": "sha256:63df47460cd2a414fc426b8d88f512c8964686487be6925775c64825623c40a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BSVG/Ruhen.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "57a",
+      "dokumentnummer": "NOR40275089",
+      "hash": "sha256:4bec63f5ef6506614d65a616980f7336d35718df650d178481824955f9a9ecab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BSVG/Ruhen.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40006079",
+      "hash": "sha256:b745eba273d5e5aa861c196fed55c1566b72f964b390f35f8dcd73b5a447bd04",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BSVG/Ruhen.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40006080",
+      "hash": "sha256:a279723adfa8d9b78a89248c8f22d89f97a824eca125aba2ba76b6fc09757a23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BSVG/Ruhen.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40178514",
+      "hash": "sha256:6287307a1342f7bd45ecd6ebd078d55a0e2ffa5efb128827c819a8f9312bf6de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BSVG/Ruhen.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40006082",
+      "hash": "sha256:fb61c2faee25fa872b7e06365532d0dff062fe875b4d2926ce84133ff06ffecb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BSVG/Entziehung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR40006083",
+      "hash": "sha256:08289a59bd713518604d0641e7ff14cf6cc220dc59ef2952fb7abf2030bb58ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BSVG/Entziehung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40006084",
+      "hash": "sha256:a0b50efe9ee93105b6a11d4f2b35ef8d6d1f90e623141689d06939f8a4ebe58b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BSVG/Entziehung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR40216141",
+      "hash": "sha256:e986b8a8e27f3356d918b60e86f7fd084c8e995565b084e4c60b1bb5fd6930a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BSVG/Entziehung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR40006086",
+      "hash": "sha256:28b7d790be2406d4bd8f6fbbf2f7d4a16f3aa56dcc14c4555bb500f173372930",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BSVG/Entziehung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR40006087",
+      "hash": "sha256:438c1c1dde8fa181559b3ad10fc72b292ccded10b02a093d199c0ca8e016b9a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BSVG/Entziehung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40050048",
+      "hash": "sha256:8ce2822800f72015e480b17e11ae95ed8ba64a939be401f7c50c978cb7c4eb9f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BSVG/Entziehung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR40114662",
+      "hash": "sha256:ed4f6cc13cbfb8b6a97815037ec1a5a9e8d17cb9ee03ccc05cd20eaf67c061de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BSVG/Auszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "NOR40216142",
+      "hash": "sha256:6a232aa23ed0757d9f5459be8953cbefd794e79e581c8aa4aa72bfb8d8d104c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BSVG/Auszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "NOR40204964",
+      "hash": "sha256:75214c2d0dbf10b1bfcb64461836c908cc9a1eb78cf709b71ce7bdc331610513",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BSVG/Auszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "NOR40120838",
+      "hash": "sha256:db952b16b197e2c0b8465e2ceabd76e95c3816473e761533e1f44c528d901a2d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BSVG/Auszahlung.lean"
+      ]
+    },
+    {
+      "kurz": "BSVG",
+      "gesetzesnummer": "10008431",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "NOR40114618",
+      "hash": "sha256:71466608066eacc1bb72447b3f48373f1eb6e09391a2ceef137e2e68f6ee64f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BSVG/Auszahlung.lean"
+      ]
     }
   ],
   "judikatur": [
