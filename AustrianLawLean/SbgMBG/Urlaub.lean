@@ -1,0 +1,170 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Lebensalter
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Magistrats-Bedienstetengesetz Salzburg: Erholungsurlaub und Verfall (§§ 74 Abs 2, 3, 5 und 79 Abs 1 MBG)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: § 74 (`LSB40030047`), § 79 (`LSB40013847`), Gesetzesnummer `20000806` (Landesrecht Salzburg).
+
+§ 1 Abs 1 erfasst alle Bediensteten; §§ 74 und 79 sind ohne Unterscheidung gefasst und gelten deshalb für beide Gruppen (Lesart). Die Stunden gelten für Vollbeschäftigung; Teilbeschäftigung ist nicht modelliert.
+
+Fassung (RIS, Abruf 31. Dezember 2026):
+* § 74 Abs 2 in der Fassung ab 1. Jänner 2026 (`LSB40030047`): „Das Urlaubsausmaß beträgt bei Vollbeschäftigung in jedem Kalenderjahr
+  200 Stunden. Das Urlaubsausmaß erhöht sich ab dem Kalenderjahr, in dem der 43. Geburtstag vor dem 1. Juli liegt, auf 240 Stunden.
+  Liegt der 43. Geburtstag nach dem 30. Juni, erhöht sich das Urlaubsausmaß in diesem Kalenderjahr auf 220 Stunden und ab dem
+  darauffolgenden Kalenderjahr auf 240 Stunden.“
+* Fassungen 1. Jänner 2016 bis 31. Dezember 2025 (`LSB40017894`, `LSB40030039`): dieselben Stufen, aber nach dem 30. Juni erst ab dem
+  Folgejahr 240 Stunden; im Geburtstagsjahr bleiben es 200. Vom 1. Jänner 2016 bis 31. Dezember 2025 keine 220-Stunden-Zwischenstufe.
+* 2012 bis 2015 (`LSB40013842`): nach Dienstalter und Dienstklasse gestaffelt (200, 216, 240 Stunden): nicht modelliert, `none`.
+* § 74 Abs 3 und 5 (Eintrittsjahr, Rundung auf ganze Stunden): gelesen in den Fassungen 1. Dezember 2025 (`LSB40030039`) und 1. Jänner
+  2026 (`LSB40030047`); wortgleich. Vor 1. Dezember 2025 nicht gelesen.
+* § 79 Abs 1 (Verfall) in der Fassung seit 1. September 2012 (`LSB40013847`), unverändert; keine frühere Fassung.
+
+## Geltungsbeginn
+
+Welche Stunden gelten, entscheidet das Kalenderjahr, für das der Urlaub gilt. Für 2026 und später gilt die Fassung mit 220 Stunden
+im Zwischenjahr; für 2016 bis 2025 die ohne. Vor 2016 antwortet das Modell `none`.
+
+## Lesarten
+
+* **Geburtstagsjahr und Monat:** Der 43. Geburtstag ist der Tag `Datum.geburtstag geb 43`. Ein 29. Februar fällt im Nichtschaltjahr auf
+  den 28. Februar; beide Fälle liegen vor dem 1. Juli und sind gleich zu behandeln.
+* **Rundung (§ 74 Abs 5):** „Ergeben sich bei der Ermittlung … Teile von Stunden, sind diese … aufzurunden.“ Der Text sagt nicht, ob der
+  Gesamtbetrag oder jeder Monatsteil zu runden ist. Das Modell führt beide Lesarten (`Rundung.gesamt` und `Rundung.jeMonat`); die
+  Lesart ist nicht entschieden und wird beim Aufruf gewählt.
+* **Verfall (§ 79 Abs 1):** Der Verfall tritt mit dem Ablauf des 31. Dezember des Folgejahres ein; am 31. Dezember selbst ist der
+  Anspruch noch da.
+
+## Befunde
+
+* **Die 220-Stunden-Stufe gibt es erst für das Geburtstagsjahr 2026 und später** (`zwischenjahr_vor_2026`): Wer 2025 den 43. Geburtstag
+  nach dem 30. Juni hatte, hatte im Jahr 2025 noch 200 Stunden. Die Fassung ab 2026 ändert den Anspruch nur für Geburtstage ab 2026.
+* **Die Rundung ändert das Ergebnis** (`eintritt_rundung_beispiel`): Bei 200 Stunden Jahresausmaß und drei Monaten ergeben sich nach
+  Gesamtrundung 50, nach Monatsrundung 51 Stunden. Der Text entscheidet das nicht.
+* **Bis zum Jahresende des Folgejahres verfällt nichts** (`verfall_vor_frist`): Abs 2 bis 4 können den Verfall nur hinausschieben, nie
+  vorziehen. Ob der Verfall nach dem 31. Dezember eintritt, hängt an der Hemmung; ohne deren Ausschluss antwortet das Modell `offen`.
+
+## Rechtsprechung
+
+Abgefragt am 31. Dezember 2026 im RIS: `Magistrats-Bedienstetengesetz Erholungsurlaub Stunden` und `Magistrats-Bedienstetengesetz Verfall
+Erholungsurlaub` (Landesverwaltungsgericht, Rechtssätze). Keine Entscheidung zu § 74 Abs 2 oder § 79 Abs 1 MBG gefunden.
+
+## Nicht modelliert
+
+* § 74 Abs 1 (Anspruch in jedem Kalenderjahr): Rahmen ohne Zahl; die Rechtsfolge steckt in Abs 2.
+* § 74 Abs 4 (Karenz, Außerdienststellung, ungerechtfertigte Abwesenheit kürzen das Kalenderjahr): eigener Baustein, die Zeiten sind Eingaben.
+* § 74 Abs 6 (verlängerter Dienstplan) und § 75 (Behinderung): eigene Zuschläge, nicht hier.
+* § 74 Abs 7 (Verbrauch tage- oder halbtageweise): keine Rechenregel über Stunden hinaus.
+* § 79 Abs 2 bis 4 (Hemmung durch Dienst, Krankheit, Beschäftigungsverbot, Karenz; ein Jahr nach längerer Verhinderung): als Eingabe
+  `hemmungAusgeschlossen`, nicht gerechnet.
+* Die Fassungen 2012 bis 2015 mit Dienstalter und Dienstklasse.
+
+-/
+-- Modultabelle: §§ 74, 79 MBG (Erholungsurlaub, Verfall) | `stunden_beispiele`, `zwischenjahr_vor_2026`, `verfall_vor_frist`
+
+namespace AustrianLawLean.SbgMBG.Urlaub
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-- Urlaubsausmaß in Stunden bei Vollbeschäftigung im Kalenderjahr `jahr` nach § 74 Abs 2 (Fassung ab 1. Jänner 2026 für
+`jahr ≥ 2026`, Fassung 2016 bis 2025 sonst; `none` vor 2016, nicht gelesen).
+Der 43. Geburtstag ist `Datum.geburtstag geb 43` (Grundlage `Lebensalter`); Jahr und Monat dieses Tages zählen. Vor dem 1. Juli (Monat ≤ 6): 240 ab diesem Jahr. Nach
+dem 30. Juni: 200 im Geburtstagsjahr (Fassung 2016 bis 2025) bzw. 220 (ab 2026), 240 ab dem Folgejahr.
+@key 20000806/p74/abs2 -/
+def stunden (geb : Datum) (jahr : Nat) : Option Nat :=
+  if jahr < 2016 then none
+  else if (Datum.geburtstag geb 43).monat ≤ 6 then
+    some (if (Datum.geburtstag geb 43).jahr ≤ jahr then 240 else 200)
+  else if jahr < (Datum.geburtstag geb 43).jahr then some 200
+  else if jahr = (Datum.geburtstag geb 43).jahr then some (if 2026 ≤ jahr then 220 else 200)
+  else some 240
+
+/-- Die Rundung nach § 74 Abs 5. Der Text entscheidet nicht, ob der Gesamtbetrag oder jeder Monatsteil zu runden ist (siehe Kopf). -/
+inductive Rundung where
+  /-- Ein Zwölftel des Jahresausmaßes für alle Monate zusammen, dann auf ganze Stunden aufgerundet. -/
+  | gesamt
+  /-- Je begonnenem Monat ein auf ganze Stunden aufgerundetes Zwölftel. -/
+  | jeMonat
+  deriving DecidableEq, Repr
+
+/-- Urlaub im Eintrittsjahr nach § 74 Abs 3: je begonnenem Monat ein Zwölftel des Jahresausmaßes, auf ganze Stunden gerundet
+(§ 74 Abs 5). Die Rundungslesart ist eine Eingabe.
+@key 20000806/p74/abs3
+@key 20000806/p74/abs5 -/
+def eintrittsStunden (r : Rundung) (jahresausmass monate : Nat) : Nat :=
+  match r with
+  | .gesamt => (jahresausmass * monate + 11) / 12
+  | .jeMonat => ((jahresausmass + 11) / 12) * monate
+
+/-- Die im Eintrittsjahr begonnenen Monate ab dem Tag des Beginns (ein Monat, der begonnen ist, zählt voll).
+@key 20000806/p74/abs3 -/
+def monateImEintrittsjahr (beginn : Datum) : Nat := 13 - beginn.monat
+
+/-- Der Verfall nach § 79 Abs 1 am Tag `d` für den Urlaub des Jahres `urlaubsjahr`. Ergebnis `nein`: bis zum 31. Dezember des
+Folgejahres ist der Anspruch nicht verfallen (auch am 31. Dezember selbst). Danach `ja`, wenn keine Hemmung nach § 79 Abs 2 bis 4
+in Betracht kommt (Eingabe `hemmungAusgeschlossen`); sonst `offen`.
+@key 20000806/p79/abs1
+@nicht-modelliert 20000806/p79/abs2: Hemmung durch Dienst, Krankheit, Unfall, Beschäftigungsverbot; als Eingabe, nicht gerechnet.
+@nicht-modelliert 20000806/p79/abs3: Karenz nach dem MSchG oder VKG, achtzehn Monate; eigener Baustein.
+@nicht-modelliert 20000806/p79/abs4: Verhinderung über längere Zeit, ein Jahr nach Ende; eigener Baustein. -/
+def verfallen (urlaubsjahr : Nat) (d : Datum) (hemmungAusgeschlossen : Bool) : Wertung :=
+  if Datum.le d ⟨urlaubsjahr + 1, 12, 31⟩ then .nein
+  else if hemmungAusgeschlossen then .ja else .offen
+
+/-! ## Beispiele und Sätze -/
+
+/-- Nicht-Leerheit: Geburt 15. März 1983 (43 am 15. März 2026): 2025 200, 2026 240. Geburt 15. September 1983 (43 im September 2026):
+2025 200, 2026 220, 2027 240. Geburt 15. September 1982 (43 im September 2025): 2025 200, 2026 240, vor 2016 nichts.
+@key 20000806/p74/abs2 -/
+theorem stunden_beispiele :
+    stunden ⟨1983, 3, 15⟩ 2025 = some 200 ∧ stunden ⟨1983, 3, 15⟩ 2026 = some 240 ∧
+    stunden ⟨1983, 9, 15⟩ 2025 = some 200 ∧ stunden ⟨1983, 9, 15⟩ 2026 = some 220 ∧
+    stunden ⟨1983, 9, 15⟩ 2027 = some 240 ∧
+    stunden ⟨1982, 9, 15⟩ 2025 = some 200 ∧ stunden ⟨1982, 9, 15⟩ 2026 = some 240 ∧
+    stunden ⟨1982, 9, 15⟩ 2015 = none := by decide
+
+/-- Das Zwischenjahr von 220 Stunden gibt es vor 2026 nicht: Geburtstag im zweiten Halbjahr 2025 ergibt dort 200 Stunden.
+@key 20000806/p74/abs2 -/
+theorem zwischenjahr_vor_2026 (geb : Datum) (jahr : Nat) (h16 : 2016 ≤ jahr) (hm : 7 ≤ (Datum.geburtstag geb 43).monat)
+    (hj : (Datum.geburtstag geb 43).jahr = jahr) (h26 : jahr < 2026) :
+    stunden geb jahr = some 200 := by
+  unfold stunden
+  repeat' split
+  all_goals first | rfl | omega | simp_all
+
+/-- Ab dem Folgejahr des 43. Geburtstags beträgt das Ausmaß 240 Stunden, in jeder Fassung ab 2016.
+@key 20000806/p74/abs2 -/
+theorem folgejahr_240 (geb : Datum) (jahr : Nat) (h16 : 2016 ≤ jahr) (hj : (Datum.geburtstag geb 43).jahr < jahr) :
+    stunden geb jahr = some 240 := by
+  unfold stunden
+  repeat' split
+  all_goals first | rfl | omega | simp_all
+
+/-- Rundung: bei 200 Stunden und drei Monaten ergibt die Gesamtrundung 50, die Monatsrundung 51 Stunden. Der Text entscheidet das nicht.
+@key 20000806/p74/abs5 -/
+theorem eintritt_rundung_beispiel :
+    eintrittsStunden .gesamt 200 3 = 50 ∧ eintrittsStunden .jeMonat 200 3 = 51 := by decide
+
+/-- Ein Dienstverhältnis am 1. Dezember hat einen begonnenen Monat, am 1. Jänner zwölf. -/
+theorem sbgmbg_monate_beispiele :
+    monateImEintrittsjahr ⟨2026, 12, 1⟩ = 1 ∧ monateImEintrittsjahr ⟨2026, 1, 1⟩ = 12 := by decide
+
+/-- Vor dem Jahresende des Folgejahres verfällt nichts: `nein`, unabhängig von der Hemmung.
+@key 20000806/p79/abs1 -/
+theorem verfall_vor_frist (j : Nat) (d : Datum) (h : Datum.le d ⟨j + 1, 12, 31⟩ = true) (hem : Bool) :
+    verfallen j d hem = .nein := by
+  unfold verfallen
+  simp [h]
+
+/-- Nicht-Leerheit: Urlaub 2026 verfällt am 1. Jänner 2028, wenn keine Hemmung im Raum steht (`ja`); ohne den Ausschluss der Hemmung
+bleibt es `offen`; am 31. Dezember 2027 ist er noch da (`nein`).
+@key 20000806/p79/abs1 -/
+theorem sbgmbg_verfall_beispiele :
+    verfallen 2026 ⟨2027, 12, 31⟩ true = .nein ∧ verfallen 2026 ⟨2028, 1, 1⟩ true = .ja ∧
+    verfallen 2026 ⟨2028, 1, 1⟩ false = .offen := by decide
+
+end AustrianLawLean.SbgMBG.Urlaub

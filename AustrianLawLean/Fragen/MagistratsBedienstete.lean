@@ -1,0 +1,47 @@
+import AustrianLawLean.SbgMBG.Kuendigung
+import AustrianLawLean.SbgMBG.Urlaub
+
+/-!
+# Fragen: Vertragsbedienstete der Stadt Salzburg (Kündigung, Kündigungsfrist, Urlaub, Verfall)
+
+Beispielfragen an die Module `SbgMBG.Kuendigung` und `SbgMBG.Urlaub` (Magistrats-Bedienstetengesetz, Gesetzesnummer 20000806). Die
+Antworten gelten im Modell, Fassung am 31. Dezember 2026. Sie gelten für Vertragsbedienstete, nicht für Beamtinnen und Beamte.
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.MagistratsBedienstete
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fristende (Ende)
+open AustrianLawLean.SbgMBG.Kuendigung AustrianLawLean.SbgMBG.Urlaub
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-- **Frage:** Sie sind seit 1. März 2020 Vertragsbedienstete(r) der Stadt Salzburg. Darf die Stadt Ihr Dienstverhältnis am 1. März 2023
+mündlich kündigen? (§ 26 Abs 1 MBG)
+    **Antwort:** Nein. Nach zwei Jahren darf die Stadt nur schriftlich und mit Angabe des Grundes kündigen. -/
+theorem frage_sbg_kuendigung_schriftlich :
+    formOk ⟨2020, 3, 1⟩ ⟨2023, 3, 1⟩ false true = .nein ∧ formOk ⟨2020, 3, 1⟩ ⟨2023, 3, 1⟩ true true = .ja := by
+  decide
+
+/-- **Frage:** Sie sind seit 1. Mai 2020 Vertragsbedienstete(r) der Stadt Salzburg. Beträgt Ihre Kündigungsfrist zwei Monate, wenn Sie am 15. Oktober 2024
+kündigen, und endet sie mit dem 31. Dezember 2024? (§ 27 MBG)
+    **Antwort:** Ja. Nach zwei Jahren beträgt die Frist zwei Monate, und sie endet mit dem Kalendermonat. -/
+theorem frage_sbg_kuendigungsfrist :
+    kuendigungsfrist ⟨2020, 5, 1⟩ ⟨2024, 10, 15⟩ = .monate 2 ∧
+    kuendigungsende ⟨2020, 5, 1⟩ ⟨2024, 10, 15⟩ none = some (Ende.am (Datum.toTag ⟨2024, 12, 31⟩)) := by
+  decide
+
+/-- **Frage:** Sie sind am 15. September 1983 geboren und Vertragsbedienstete(r) der Stadt Salzburg. Haben Sie im Jahr 2026 schon 240 Stunden Erholungsurlaub?
+    **Antwort:** Nein, im Jahr 2026 sind es 220 Stunden; 240 Stunden haben Sie ab 2027 (§ 74 Abs 2 MBG, Fassung ab 1. Jänner 2026). -/
+theorem frage_sbg_urlaub_220 :
+    stunden ⟨1983, 9, 15⟩ 2026 = some 220 ∧ stunden ⟨1983, 9, 15⟩ 2027 = some 240 := by
+  decide
+
+/-- **Frage:** Sie sind Vertragsbedienstete(r) der Stadt Salzburg. Verfällt Ihr Erholungsurlaub des Jahres 2026 am 31. Dezember 2027, wenn Sie ihn nicht verbraucht haben? (§ 79 Abs 1 MBG)
+    **Antwort:** Nein. Der Urlaub ist bis zum 31. Dezember 2027 zu verbrauchen; erst danach verfällt er, wenn keine Hemmung nach § 79
+    Abs 2 bis 4 vorliegt. -/
+theorem frage_sbg_urlaub_verfall :
+    verfallen 2026 ⟨2027, 12, 31⟩ true = .nein ∧ verfallen 2026 ⟨2028, 1, 1⟩ true = .ja := by
+  decide
+
+end AustrianLawLean.Fragen.MagistratsBedienstete
