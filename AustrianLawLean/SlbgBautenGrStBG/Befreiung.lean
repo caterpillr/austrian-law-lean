@@ -235,7 +235,7 @@ theorem frueh_offen : befreitImJahr beispielOffen 2011 = .offen := by
   decide +kernel
 
 /-- Eine Bauführung, die vor dem Inkrafttreten am 1. Juli 1998 beendet wurde: nicht geregelt, daher `offen`, nicht `nein`. -/
-theorem vor_inkrafttreten_offen :
+theorem sbg_vor_inkrafttreten_offen :
     befreitImJahr { beispielNeubau with bezugsfertig := ⟨1997, 11, 15⟩, anzeige := ⟨1997, 12, 1⟩ } 1998 = .offen := by
   decide +kernel
 
