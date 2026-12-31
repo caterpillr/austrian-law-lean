@@ -2,16 +2,16 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 
 /-!
-# Übergabe an und von Island, Norwegen und dem Vereinigten Königreich (INVÜG 20011091)
+# Übergabe aus Österreich an Island, Norwegen und das Vereinigte Königreich (INVÜG 20011091)
 
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: § 2 (`NOR40270745`), § 7 (`NOR40270750`), Gesetzesnummer 20011091, Stand des RIS vom 30. 12. 2026, geltende Fassung
-am 31. Dezember 2026 (laut RIS seit 1. 11. 2025). § 2 Abs 3 steht in der Fassung BGBl. I Nr. 65/2025. Die frühere Fassung
+am 31. Dezember 2026. § 2 Abs 3 steht in der Fassung BGBl. I Nr. 65/2025. Die frühere Fassung
 (seit 22. 3. 2020) ist nicht verglichen: das Modell gilt für die Fassung ab 1. 11. 2025.
 
 Zitate (Wortlaut, Auszug):
-* **§ 2 Abs 3 (Satzanfang):** „auf Grund eines Haftbefehls ist die Übergabe zur Vollstreckung einer in Abwesenheit
+* **§ 2 Abs 3 (zweiter Halbsatz):** „auf Grund eines Haftbefehls ist die Übergabe zur Vollstreckung einer in Abwesenheit
   verhängten Freiheitsstrafe oder zur Vollziehung einer in Abwesenheit angeordneten vorbeugenden Maßnahme, die mit
   Freiheitsentziehung verbunden ist, nur zulässig, wenn“ (dann die Z 1 bis 3).
 * **§ 2 Abs 3 Z 1:** „die gesuchte Person persönlich und unter Androhung der Folgen ihres ungerechtfertigten
@@ -31,7 +31,7 @@ Zitate (Wortlaut, Auszug):
 Auslieferungs- und Rechtshilfegesetz (ARHG) und die zwischenstaatlichen Vereinbarungen, die am 31. Oktober 2019 in Geltung
 standen. Das Modell hat dafür den Stichtag als Konstante `stichtag`. Das Inkrafttreten der Fassung von 2025 nennt der
 Text nur als ‚dem der Kundmachung folgenden Tag‘ (§ 7 Abs 3); das Modell übernimmt den Tag laut RIS (1. 11. 2025) und prüft ihn
-nicht gegen das BGBl.
+nicht gegen das BGBl.; keine Definition verwendet diesen Tag.
 
 ## Modell
 
@@ -42,17 +42,18 @@ sind. Fehlen alle drei (Kleene: `nein`), ist die Übergabe unzulässig. Liegt ei
 Lesart: Im Verhältnis zum Vereinigten Königreich enthält § 2 Abs 3 keine Sonderregel, und § 11 EU-JZG gilt dort in der
 allgemeinen Fassung. Das Modell sagt dort nichts (`nichtModelliert`), statt die Regel zu übertragen (Analogie).
 
-Lesart: Ein Tatdatum ist der Tag, an dem eine Tat begangen wurde; bei einer Dauertat der erste Tag. „Zumindest teilweise vor dem 7. August 2002“ heißt: ein Tatdatum liegt vor dem Stichtag (Tag ist nicht der Stichtag selbst). Lesart, unsicher: Schon eine Tat vor dem Stichtag reicht, damit das ARHG für den ganzen Haftbefehl gilt (so der Wortlaut ‚Taten, die zumindest teilweise vor dem Stichtag begangen worden sind‘). Die Richtung ist eine weitere Lesart: § 7 Abs 2 nennt Haftbefehle „aus Island und Norwegen“, das Modell führt den Staat als Aussteller; für Haftbefehle, die Österreich ausstellt, sagt der Text nichts.
+Lesart: Ein Tatdatum ist der Tag, an dem eine Tat begangen wurde; bei einer Dauertat der erste Tag. „Zumindest teilweise vor dem 7. August 2002“ heißt: ein Tatdatum liegt vor dem Stichtag (Tag ist nicht der Stichtag selbst). Lesart, unsicher: Schon eine Tat vor dem Stichtag reicht, damit das ARHG für den ganzen Haftbefehl gilt. Gegenlesart: Nur die früheren Taten fallen aus, für die späteren gelten §§ 1 und 2. Die Richtung ist eine weitere Lesart: § 7 Abs 2 nennt Haftbefehle „aus Island und Norwegen“, das Modell führt den Staat als Aussteller; für Haftbefehle, die Österreich ausstellt, sagt der Text nichts.
 
 ## Rechtsprechung
 
-Keine gefunden. Der Index des Gesetzes im RIS (Stand 30. 12. 2026) nennt für Vwgh, Lvwg und Vfgh keinen Rechtssatz zum Titel. Zusätzlich wurden am 31. 12. 2026 über `bin/ris_gate.py` zwei Abfragen in den Rechtssätzen der Justiz gestellt, ‚Übergabeverfahren Island Norwegen‘ und ‚EU-JZG § 11‘, beide mit 0 Treffer. Nicht durchsucht: die Entscheidungstexte der Justiz und die Abfrage nach § 2 Abs 3 oder § 7 Abs 2 in den Entscheidungstexten. Eine Entscheidung zu diesen Bestimmungen ist also nicht bekannt, nicht ausgeschlossen.
+Keine gefunden. Die Titelsuche im RIS (Stand 30. 12. 2026) nennt für Vwgh, Lvwg und Vfgh keinen Rechtssatz. Zusätzlich wurden am 31. 12. 2026 zwei Abfragen in den Rechtssätzen der Justiz gestellt, ‚Übergabeverfahren Island Norwegen‘ und ‚EU-JZG § 11‘, beide mit 0 Treffer. Nicht durchsucht: die Entscheidungstexte der Justiz und die Abfrage nach § 2 Abs 3 oder § 7 Abs 2 in den Entscheidungstexten. Eine Entscheidung zu diesen Bestimmungen ist also nicht bekannt, nicht ausgeschlossen.
 
 ## Befunde
 
-* Für Island und Norwegen ist die Übergabe zur Vollstreckung einer in Abwesenheit verhängten Strafe nur zulässig, wenn eine der
+* Für Island und Norwegen ist die Übergabe zur Vollstreckung einer in Abwesenheit verhängten Freiheitsstrafe oder angeordneten freiheitsentziehenden
+  vorbeugenden Maßnahme nur zulässig, wenn eine der
   drei Alternativen des § 2 Abs 3 vorliegt. Liegt keine vor, ist das ein Hindernis (`unzulaessig`); liegt eine vor, ist nur
-  das Hindernis beseitigt (`stehtNichtEntgegen`).
+  das Hindernis beseitigt (`stehtNichtEntgegen`). Das setzt voraus, dass §§ 1 und 2 anzuwenden sind (`anwendung` ergibt `invuegGilt`, § 7 Abs 2).
 * Die Ausnahme des § 7 Abs 2 gilt für Island und Norwegen. Hat ein Haftbefehl Taten, von denen eine vor dem 7. August 2002 liegt, sind nach dem Text §§ 1 und 2 nicht anzuwenden; es gelten das ARHG und die am 31. Oktober 2019 in Geltung stehenden zwischenstaatlichen Vereinbarungen (`arhgGilt`). Nur diese beiden Paragraphen fallen weg, der Rest des Gesetzes bleibt. Für das Vereinigte Königreich gibt es die Ausnahme nicht.
 
 Annahme für beide Befunde: die Fassung ab 1. 11. 2025 (siehe Dateikopf). Der Befund zum Stichtag setzt voraus, dass die
@@ -60,8 +61,9 @@ Tatdaten vollständig sind; fehlen sie, lautet das Ergebnis `nichtGeklaert`.
 
 ## Nicht modelliert
 
-* § 1 (Gegenstand) und § 2 Abs 1 sowie § 3 bis § 6: Verweise auf das EU-JZG (Übergabe, Durchlieferung, Form des Haftbefehls, Sprache, Begriffe). Die
+* § 1, § 2 Abs 1, §§ 3 bis 5 und § 6 Abs 1: Verweise auf das EU-JZG (Übergabe, Durchlieferung, Form des Haftbefehls, Sprache). Die
   Verfahrensregeln selbst sind nicht modelliert.
+* § 6 Abs 2 und 3: nicht modelliert.
 * § 2 Abs 2: § 5a EU-JZG ist nicht anzuwenden; österreichische Staatsbürger richten sich nach § 12 ARHG. Beides ist nicht modelliert.
 * § 2 Abs 3 als Ganzes gilt nur für die Vollstreckung eines Haftbefehls in Abwesenheit; andere Haftbefehle sind nicht
   Gegenstand dieses Moduls.
@@ -79,7 +81,7 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
-/-- Der Staat, an den übergeben wird oder von dem übergeben wird. -/
+/-- Der Ausstellungsstaat des Haftbefehls, den Österreich vollstreckt. -/
 inductive Staat where
   /-- Island (§ 2 Abs 3 und § 7 Abs 2 gelten). -/
   | island
@@ -124,7 +126,8 @@ def abwesenheitsErgebnis : Wertung → Ergebnis
 
 /-- Übergabe zur Vollstreckung einer in Abwesenheit verhängten freiheitsentziehenden Strafe oder Maßnahme (§ 2 Abs 3 Satz 1).
     Der Schalter `inAbwesenheitFreiheitsentziehend` ist eine Tatsache: `false` bei Geldstrafen und nicht freiheitsentziehenden
-    Maßnahmen, die § 2 Abs 3 nicht erfasst. Für das Vereinigte Königreich keine Sonderregel. -/
+    Maßnahmen, die § 2 Abs 3 nicht erfasst. Für das Vereinigte Königreich keine Sonderregel.
+    Vorausgesetzt ist, dass §§ 1 und 2 anzuwenden sind (`anwendung` ergibt `invuegGilt`, § 7 Abs 2). -/
 def uebergabeAbwesenheit (s : Staat) (inAbwesenheitFreiheitsentziehend : Bool) (f : Abwesenheitsfall) : Ergebnis :=
   if inAbwesenheitFreiheitsentziehend then
     match s with
@@ -198,9 +201,19 @@ theorem island_ohne_tatdaten : anwendung .island [] = .nichtGeklaert := by decid
 /-- **Satz (Vereinigtes Königreich):** Die Ausnahme des § 7 Abs 2 gilt dort nicht, auch vor dem Stichtag. -/
 theorem vk_vor_stichtag_invueg : anwendung .vereinigtesKoenigreich [⟨2002, 7, 1⟩] = .invuegGilt := by decide
 
-/-- **Satz (allgemein):** Für Island ist jede Tat vor dem Stichtag ausreichend für das ARHG. -/
-theorem island_vor_stichtag (d : Datum) (h : Datum.lt d stichtag = true) :
-    anwendung .island [d] = .arhgGilt := by
-  simp [anwendung, h]
+/-- **Satz (allgemein):** Für Island genügt ein Tatdatum vor dem Stichtag unter beliebig vielen für das ARHG. -/
+theorem island_vor_stichtag (l : List Datum) (d : Datum) (hd : d ∈ l) (h : Datum.lt d stichtag = true) :
+    anwendung .island l = .arhgGilt := by
+  have h1 : l.isEmpty = false := by cases l <;> simp_all
+  have h2 : l.any (fun d => Datum.lt d stichtag) = true := List.any_eq_true.mpr ⟨d, hd, h⟩
+  simp [anwendung, h1, h2]
+
+example : anwendung .island [⟨2003, 1, 1⟩, ⟨2002, 7, 1⟩] = .arhgGilt :=
+  island_vor_stichtag _ ⟨2002, 7, 1⟩ (by decide) (by decide)
+
+/-- Beispiele: Z 2 allein und Z 3 allein beseitigen das Hindernis; ohne Freiheitsentzug ist § 2 Abs 3 nicht betroffen. -/
+example : uebergabeAbwesenheit .island true ⟨nein, ja, nein⟩ = .stehtNichtEntgegen ∧
+    uebergabeAbwesenheit .norwegen true ⟨nein, nein, ja⟩ = .stehtNichtEntgegen ∧
+    uebergabeAbwesenheit .island false ⟨nein, nein, nein⟩ = .nichtBetroffen := by decide
 
 end AustrianLawLean.INVUEG.Uebergabe

@@ -25,6 +25,9 @@ Fassung (RIS, Abruf 31. Dezember 2026):
   für Eintritte keine Aussage.
 * § 219 Abs 4 Satz 2 (Übergang): Ein am Tag der Kundmachung bereits erworbener Anspruch von 216 bzw. 240 Stunden „bleibt jedenfalls gewahrt“.
   Das Modell kennt diesen Erwerb nicht; `stunden` mit `altanspruch = true` antwortet `none`.
+* § 221 Abs 7 Satz 2 (Übergang zur Fassung ab 1. Jänner 2016): „Bediensteten, die bis zum 1. Jänner 2016 bereits Urlaubsansprüche
+  nach § 74 in der bis dahin geltenden Fassung erworben haben, bleibt das erhöhte Urlaubsausmaß auch nach dem Inkrafttreten des § 74
+  Abs 2 in der Fassung des Gesetzes LGBl Nr 116/2015 gewahrt.“ Auch dieser Fall ist `altanspruch = true`.
 * § 79 Abs 1 (Verfall) in der Fassung seit 1. September 2012 (`LSB40013847`), unverändert; keine frühere Fassung.
 
 ## Geltungsbeginn
@@ -91,7 +94,8 @@ def stundenNeu (geb : Datum) (jahr : Nat) : Option Nat :=
   else some 240
 
 /-- Urlaubsausmaß nach § 74 Abs 2, mit dem Übergang des § 219 Abs 4 Satz 2: wer einen Anspruch von 216 oder 240 Stunden schon am Tag
-der Kundmachung erworben hat, fällt nicht unter die Rechnung (`altanspruch = true`, `none`: nicht gerechnet).
+der Kundmachung erworben hat (§ 219 Abs 4 Satz 2) oder bis 1. Jänner 2016 ein erhöhtes Ausmaß nach der früheren Fassung des § 74
+erworben hat (§ 221 Abs 7 Satz 2), fällt nicht unter die Rechnung (`altanspruch = true`, `none`: nicht gerechnet).
 @key 20000806/p74/abs2 -/
 def stunden (geb : Datum) (jahr : Nat) (altanspruch : Bool) : Option Nat :=
   if altanspruch then none else stundenNeu geb jahr
