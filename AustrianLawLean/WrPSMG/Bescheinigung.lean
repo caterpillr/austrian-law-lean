@@ -83,6 +83,9 @@ Zuordnung der übrigen Stellen:
 * @nicht-modelliert p9e/abs4: Beilagen zum Antrag.
 * @nicht-modelliert p9e/abs6: Schriftform beim weiteren Verlängern.
 * @nicht-modelliert p9e/abs9: Untersagung im Einzelnen; `Gleichwertig.ersetzt` nimmt sie als Eingabe.
+* @nicht-modelliert p9b/abs2: Anerkennung anderer Ausbildungen mit Bescheid (Verfahren); der anerkannte Nachweis ist Eingabe (`Nachweis.anerkannt`).
+* @nicht-modelliert p9b/abs3: Verordnungsermächtigung zur Gleichwertigkeit.
+* @nicht-modelliert p9c/abs3: Verweis auf § 9b Abs 2 und 3 (dieselbe Anerkennung für Fortbildungen; Verfahren).
 -/
 
 -- Modultabelle: § 4 Abs 3 und 4, §§ 9b, 9c, 9e Wr. PflSchMG (Ausbildung, Ausbildungsbescheinigung: Antrag, sechs Jahre, Verlängerung, Mitführen) | `verlaengerung_alt_ohne_verlaesslichkeit`, `wien_verlaengerung_ohne_kurs_nein`
