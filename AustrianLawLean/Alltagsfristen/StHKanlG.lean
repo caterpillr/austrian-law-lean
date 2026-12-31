@@ -8,7 +8,8 @@ Die Zeile der Fristen-Seite nennt die Obergrenze der Frist, die im Prüfprotokol
 
 ## Geltungsbeginn
 
-§ 23 StHKanlG 2021 (`LST40023406`) seit 8. Oktober 2021. Für frühere Tage sagt die Zeile nichts.
+§ 23 StHKanlG 2021 (`LST40023406`) gilt in dieser Fassung seit 21. März 2019; modelliert ist er ab 8. Oktober 2021. Für frühere
+Tage sagt die Zeile nichts.
 
 Keine Rechtsauskunft. Siehe README.
 -/

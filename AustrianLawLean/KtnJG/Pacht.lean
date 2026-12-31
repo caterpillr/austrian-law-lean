@@ -303,7 +303,7 @@ def unterverpachtungZuBewilligen (imVertrag : Bool) (eignung ordentlich : Wertun
   Wertung.und ordentlich (Wertung.ofBool (decide (zahl ≤ hoechstzahl)))
 
 /-- § 20 Satz 1: Ohne Bewilligung ist die Unterverpachtung nicht zulässig; mit Bewilligung steht dieser Satz nicht entgegen. -/
-def unterverpachtungOhneBewilligungUnzulaessig (bewilligt : Bool) : Wertung := if bewilligt then .offen else .nein
+def unterverpachtungZulaessigNachSatz1 (bewilligt : Bool) : Wertung := if bewilligt then .offen else .nein
 
 /-- § 21: Ändert sich die Fläche, ändert sich der Pachtzins im selben Verhältnis (in Cent). `none`, wenn sich keine ganzen Cent
     ergeben (das Gesetz sagt nichts zum Runden) oder die alte Fläche null ist.
@@ -549,7 +549,7 @@ example : (6 : Nat) ≤ 8 :=
   ktnjg_hoechstzahl_monoton (a := 3000000) (b := 4000000) (by decide) false (by decide) (by decide)
 
 example : unterverpachtungZuBewilligen true .ja .ja 2 3 = .ja ∧ unterverpachtungZuBewilligen false .ja .ja 2 3 = .nein ∧
-    unterverpachtungZuBewilligen true .ja .ja 4 3 = .nein ∧ unterverpachtungOhneBewilligungUnzulaessig false = .nein ∧ unterverpachtungOhneBewilligungUnzulaessig true = .offen ∧
+    unterverpachtungZuBewilligen true .ja .ja 4 3 = .nein ∧ unterverpachtungZulaessigNachSatz1 false = .nein ∧ unterverpachtungZulaessigNachSatz1 true = .offen ∧
     unterverpachtungZuBewilligen true .ja .ja 3 3 = .ja := by decide
 example : neuerPachtzins 500000 100 120 = some 600000 ∧ neuerPachtzins 100 3 1 = none ∧ neuerPachtzins 100 0 1 = none := by decide
 example : neuerPachtzins 500000 100 100 = some 500000 := pachtzins_unveraendert 500000 100 (by decide)

@@ -260,6 +260,7 @@ inductive Kautionsform where
 
 /-- § 32 Abs 1 Satz 3: Entspricht die Kaution der Form? Sparbuch oder Bankgarantie eines in Österreich berechtigten
     Kreditinstituts über mindestens den Jagdpachtzins (Cent), Laufzeit mindestens drei Monate über das Vertragsende hinaus, zugunsten des Verpächters.
+    Lesart: Das Gesetz sagt ‚in Höhe des Jagdpachtzinses‘; ein höherer Betrag genügt hier auch.
     `none` vor dem 18. März 2025.
     @key 20000013/p32/abs1 -/
 def kautionEntspricht (tag : Datum) (form : Kautionsform) (institutBerechtigt : Bool) (betrag zins : Nat)
