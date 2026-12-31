@@ -2,14 +2,6 @@
   "judikatur": [
     {
       "gesichtet": [],
-      "norm": "IKG § 2",
-      "gericht": "Justiz",
-      "dateien": [
-        "AustrianLawLean/InvKG/Genehmigungspflicht.lean"
-      ]
-    },
-    {
-      "gesichtet": [],
       "norm": "RPG 2019 §22e",
       "gericht": "Vfgh",
       "dateien": [

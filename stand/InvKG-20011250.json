@@ -53,5 +53,15 @@
         "AustrianLawLean/InvKG/Genehmigungspflicht.lean"
       ]
     }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "InvKG § 2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/InvKG/Genehmigungspflicht.lean"
+      ]
+    }
   ]
 }
