@@ -32,3 +32,8 @@ Die drei Tage nach § 35 Abs 5 an freien Tagen; der Satz der Weiterversicherten 
 Basiszinssatz vom 31. Oktober 2026 ist nicht nachgesehen.
 
 Keine Rechtsauskunft.
+
+## Gate
+
+Volles Gate am 31. Dezember 2026 auf `eb19ff5fd`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün). Ein erster Lauf war rot: In
+`Fragen/GewerblichBeitraege.lean` fehlte der Namensraum der Datei, den der Seitenbau braucht; das ist behoben.
