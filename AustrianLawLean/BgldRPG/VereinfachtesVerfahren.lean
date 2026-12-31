@@ -5,7 +5,9 @@ import AustrianLawLean.BgldRPG.Widmungsverfahren
 
 Fassung: § 44 (`LBG40029743`, seit 29. Oktober 2026; davor `LBG40027584` seit 7. Jänner 2025) und § 44a (`LBG40027594`, seit
 7. Jänner 2025). Gesetzesnummer 20001224, abgefragt am 31. Dezember 2026. CC BY 4.0. Die Fassung vom 29. Oktober 2026 ändert den
-Wortlaut von § 44 Abs 2 und 7; die Grenzen von 1 500 m² und 500 m² und die Fristen sind gleich.
+Wortlaut von § 44 Abs 2 und 7: Abs 2 Z 1 sagt seither, dass innerhalb der 1 500 m² auch Erschließungs-, Zufahrts- und
+Wendeflächen gewidmet werden können (`m2` ist die gesamte Widmungsfläche). Die Grenzen von 1 500 m² und 500 m² und die Fristen
+sind gleich.
 
 Zitate (wörtlich, Auszüge):
 * **§ 44 Abs 2 Z 1 (LBG40029743):** „wobei die Widmungsfläche ein Größenausmaß von 1 500 m2 nicht überschreiten darf.“
@@ -21,7 +23,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine Entscheidung eines Höchstgerichts zu den §§ 44 und 44a in der Suche beim VwGH (31. Dezember 2026).
+Norm-Suche zu § 44 beim VwGH, VfGH und LVwG ohne Treffer (31. Dezember 2026). Zu § 44a wurde keine eigene Suche gemacht.
 
 ## Geltungsbeginn
 
@@ -44,7 +46,8 @@ Modell für § 44 offen (Lesart). Die Widmungskategorien sind die Ziffern des §
 
 * § 44 Abs 4 (Auflage, Verständigung; Auflage zwei Wochen mit `Entwicklungskonzept.auflageLangGenug`), Abs 6 und 7.
 * § 44a Abs 2 (Anpassungen an Katastralmappe und Gemeindegrenzen), Abs 3 (Auflage zwei Wochen, ebenso), Abs 5 und 7.
-* § 44b (parallel laufende Verfahren).
+* § 44b (parallel laufende Verfahren). § 44a Abs 6 verweist auf ‚Abs. 2 und 4‘, gemeint ist nach dem Aufbau wohl die Auflage des
+  Abs 3; § 44b Abs 4 verweist auf ‚Abs. 4‘ für den Datenabgleich des Abs 3 (mutmaßliche Verweisfehler, nicht modelliert).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -59,6 +62,9 @@ open AustrianLawLean.BgldRPG.Entwicklungskonzept
 
 /-- Vorgeschriebene Auflage in Wochen (§§ 44 Abs 4, 44a Abs 3), auch die Stellungnahmefrist der Nachbargemeinden. -/
 def auflageWochen : Nat := 2
+
+example : auflageLangGenug auflageWochen ⟨2026, 3, 2⟩ ⟨2026, 3, 15⟩ = some true
+    ∧ auflageLangGenug auflageWochen ⟨2026, 3, 2⟩ ⟨2026, 3, 14⟩ = some false := by decide +kernel
 
 /-- § 44 Abs 2: die Fälle eines berücksichtigungswürdigen Einzelfalls. -/
 inductive Einzelfall where
@@ -202,9 +208,9 @@ inductive Widmung where
   /-- Z 7 und 8: Verkehrsfläche. -/
   | verkehr (b : Belastung)
 
-/-- Erfasst § 44a Abs 1 diese Widmung? Z 4 und 5 (ebenso Z 7 und 8) stehen nebeneinander, es genügt eine. -/
+/-- Erfasst § 44a Abs 1 diese Widmung? Kategorie 5 hängt von der Ortsstruktur ab (`baulandZ5`), ohne diese Angabe offen. Z 4 und 5 (ebenso Z 7 und 8) stehen nebeneinander, es genügt eine. -/
 def erfasst : Widmung → Wertung
-  | .bauland k => if [1, 2, 3, 6, 7, 9].contains k then .ja else .nein
+  | .bauland k => if [1, 2, 3, 6, 7, 9].contains k then .ja else if k = 5 then .offen else .nein
   | .baulandZ5 o => o
   | .gruenSonder g => (z4 g).oder (z5 g)
   | .gruenAllgemein => .ja
@@ -216,6 +222,8 @@ def voraussetzungen44a (w : Widmung) (oekRechtskraeftig : Bool) (widersprichtOek
   if Datum.lt stichtag ab2025 then none else
   some <| if oekRechtskraeftig = false then .nein else
     (erfasst w).und (widersprichtOek.nicht.und umweltpruefung.nicht)
+
+example : erfasst (.bauland 5) = .offen ∧ erfasst (.baulandZ5 .ja) = .ja := by decide
 
 example : voraussetzungen44a (.bauland 1) true .nein .nein ⟨2026, 3, 2⟩ = some .ja
     ∧ voraussetzungen44a (.bauland 4) true .nein .nein ⟨2026, 3, 2⟩ = some .nein

@@ -25,8 +25,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Die Suche beim VwGH mit ‚RPG Bgld 2019 § 42a‘ und mit Suchworten zum Burgenländischen Raumplanungsgesetz (31. Dezember 2026)
-ergab keine Entscheidung zu den hier modellierten Verfahrensschritten.
+Keine Entscheidung zu den hier modellierten Schritten gefunden: Norm-Suche beim VwGH, VfGH und LVwG zu § 42a ohne Treffer; die
+Wortsuche ‚Burgenländisches Raumplanungsgesetz‘ beim VwGH (71 Treffer, gelesen die zehn neuesten) und beim LVwG (21, gelesen die
+zehn neuesten) ergab nichts zu §§ 29 und 30 (31. Dezember 2026). Zu §§ 29 und 30 selbst wurde keine Norm-Suche gemacht.
 
 ## Geltungsbeginn
 
@@ -49,7 +50,8 @@ beschlossen werden darf ab dem fünfzehnten. Eine längere Auflage als vorgeschr
 
 ## Nicht modelliert
 
-* § 29 Abs 2 Satz 3 bis 5 (Kundmachung auf der Homepage, Mitteilung an das Amt und die Nachbargemeinden), Abs 4 Satz 2,
+* § 29 Abs 1 (Beschluss und Kundmachung der Absicht für mindestens einen Monat), Abs 4 (wer berechtigt ist: Gemeindebewohner,
+  Grundeigentümer, Personen mit berechtigtem Interesse, Nachbargemeinden; hier nur die Zeit), Abs 2 Satz 3 bis 5 (Kundmachung auf der Homepage, Mitteilung an das Amt und die Nachbargemeinden), Abs 4 Satz 2,
   Abs 7 (Vorlage), Abs 8 (Raumplanungsbeirat), Abs 11 Satz 2, Abs 13.
 * § 30 Abs 1, 3, 4 (Planungszeitraum, Aufforderung durch die Landesregierung, Gründe einer Abänderung), Abs 5 und 6.
 * §§ 26 bis 28 (Inhalt und Aufstellung des Konzepts).
@@ -57,7 +59,7 @@ beschlossen werden darf ab dem fünfzehnten. Eine längere Auflage als vorgeschr
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 29 Abs 1 bis 6, 9, 10 und 12, 30 Abs 2 und 7 Bgld. RPG 2019 (Örtliches Entwicklungskonzept, Auflage) | `sperre_ausnahme_braucht_beides`, `beschluss_nie_in_den_vierzehn_tagen`
+-- Modultabelle: §§ 29 Abs 2 bis 6, 9, 10 und 12, 30 Abs 2 und 7 Bgld. RPG 2019 (Örtliches Entwicklungskonzept, Auflage) | `sperre_ausnahme_braucht_beides`, `beschluss_nie_in_den_vierzehn_tagen`
 
 namespace AustrianLawLean.BgldRPG.Entwicklungskonzept
 
@@ -81,6 +83,9 @@ def auflageLangGenug (wochen : Nat) (erster letzter : Datum) : Option Bool :=
 
 /-- Vorgeschriebene Auflage in Wochen für den Entwurf des Entwicklungskonzepts (§ 29 Abs 2). -/
 def auflageWochen : Nat := 8
+
+example : auflageLangGenug auflageWochen ⟨2026, 3, 2⟩ ⟨2026, 4, 26⟩ = some true
+    ∧ auflageLangGenug auflageWochen ⟨2026, 3, 2⟩ ⟨2026, 4, 25⟩ = some false := by decide +kernel
 
 /-- Ist eine Erinnerung am `tag` innerhalb der Auflagefrist eingelangt (§§ 29 Abs 4, 42 Abs 4, 44 Abs 4, 44a Abs 3, 48 Abs 3)?
     Vor dem ersten Tag offen; endet die Auflage an einem freien Tag, ist der nächste Werktag offen. -/
@@ -197,14 +202,15 @@ example : kundmachungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = some .ja
 /-! ## § 30: Prüfung nach zehn Jahren und Sperre -/
 
 /-- § 30 Abs 2: Wurde am `tag` noch rechtzeitig geprüft, ob das am `inkraft` in Kraft getretene Konzept anzupassen ist? `none`
-    vor dem 6. Mai 2021 (ältere Fassung). -/
+    vor dem 6. Mai 2021 (ältere Fassung) und vor dem Inkrafttreten des Konzepts. -/
 def pruefungRechtzeitig (inkraft tag : Datum) : Option Wertung :=
-  if Datum.le ⟨2021, 5, 6⟩ tag && zaehlbarAb ⟨2000, 1, 1⟩ inkraft then some ((endeMitOderOhne (inkraft.plusJahre 10)).rechtzeitig tag.toTag) else none
+  if Datum.le ⟨2021, 5, 6⟩ tag && zaehlbarAb ⟨2000, 1, 1⟩ inkraft && zaehlbarAb inkraft tag then some ((endeMitOderOhne (inkraft.plusJahre 10)).rechtzeitig tag.toTag) else none
 
 example : pruefungRechtzeitig ⟨2017, 3, 2⟩ ⟨2027, 3, 2⟩ = some .ja
     ∧ pruefungRechtzeitig ⟨2017, 3, 2⟩ ⟨2027, 3, 3⟩ = some .nein
     ∧ pruefungRechtzeitig ⟨2016, 3, 2⟩ ⟨2021, 5, 5⟩ = none
-    ∧ pruefungRechtzeitig ⟨1999, 3, 2⟩ ⟨2026, 3, 2⟩ = none := by decide +kernel
+    ∧ pruefungRechtzeitig ⟨1999, 3, 2⟩ ⟨2026, 3, 2⟩ = none
+    ∧ pruefungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = none := by decide +kernel
 
 /-- § 30 Abs 7: die Säumnisgründe. -/
 structure Saeumnis where
@@ -226,7 +232,7 @@ def fwpGesperrt (tag : Datum) (s : Saeumnis) (a : Ausnahme) : Option Wertung :=
     (a.fuerKonkretenBauplatz.und a.grossteilsSchonBauland).nicht
   else .nein
 
-/-- Ohne Säumnis gibt es keine Sperre; mit Säumnis hebt nur das Zusammentreffen beider Voraussetzungen sie auf. -/
+/-- Ist die Anpassung unterblieben, hebt nur das Zusammentreffen beider Voraussetzungen die Sperre auf. -/
 theorem sperre_ausnahme_braucht_beides (tag : Datum) (s : Saeumnis) (a : Ausnahme) (ht : Datum.lt tag ⟨2021, 5, 6⟩ = false)
     (h : s.anpassungUnterblieben = true) :
     fwpGesperrt tag s a = some .nein ↔ a.fuerKonkretenBauplatz = .ja ∧ a.grossteilsSchonBauland = .ja := by
