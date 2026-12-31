@@ -73,12 +73,12 @@ frühere Tage offen. § 11 (`NOR12041060`) ist älter und hier ohne Stichtag ger
 
 ## Spannungen
 
-* **Lizenzvertrag:** Art 25 Abs 3 der Richtlinie (EU) 2015/2436 (gelesen) lautet: „Unbeschadet der Bestimmungen des Lizenzvertrags kann
-  der Lizenznehmer ein Verfahren wegen Verletzung einer Marke nur mit Zustimmung ihres Inhabers anhängig machen.“ und erlaubt dem
-  ausschließlichen Lizenznehmer die Klage „nach förmlicher Aufforderung“. § 14 Abs 3 MSchG nennt den Vertragsvorbehalt nicht und
+* **Lizenzvertrag:** Art 25 Abs 3 der Richtlinie (EU) 2015/2436 (gelesen) stellt das Klagerecht des Lizenznehmers ‚unbeschadet der
+  Bestimmungen des Lizenzvertrags‘ und verlangt beim ausschließlichen Lizenznehmer eine ‚förmliche Aufforderung‘.
+  § 14 Abs 3 MSchG nennt den Vertragsvorbehalt nicht und
   verlangt eine „ausdrückliche“ Aufforderung. Ob der Vertrag den Weg des ausschließlichen Lizenznehmers ausschließen kann, ist offen;
-  `lizenznehmerDarfKlagen` gibt dann statt `ja` offen. Gesucht (RIS, Justiz, 31. Dezember 2026): „MSchG §14“ (37 Rechtssätze) und
-  Suchworte „Lizenznehmer UND Verletzungsklage UND Markeninhaber“ (0 Treffer): keine Entscheidung dazu gefunden.
+  `lizenznehmerDarfKlagen` gibt dann statt `ja` offen. Gesucht (RIS, Justiz, 31. Dezember 2026): ‚MSchG §14‘ (37 Rechtssätze) und
+  Suchworte ‚Lizenznehmer UND Verletzungsklage UND Markeninhaber‘ (0 Treffer): keine Entscheidung dazu gefunden.
 * OGH 4Ob3/24f (2024-06-25, Volltext gelesen, RS0134866): der nach § 14 Abs 4 beigetretene Lizenznehmer ist einfacher, nicht
   streitgenössischer Nebenintervenient (§ 20 ZPO). Das Modul rechnet nur, ob er beitreten darf.
 

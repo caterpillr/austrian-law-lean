@@ -49,7 +49,7 @@ Inoffiziell, keine Rechtsauskunft.
 ## E4: Verordnungen und Gebühren
 
 * **Patentamtsgebühren-Valorisierungsverordnung 2014** (PBl 4/2014, auf patentamt.at): § 28 Abs 1 PAG ab 1. 7. 2014 erhöht: Namensänderung 41, Umschreibung/Lizenz/Pfand 88, Streitanmerkung 41, Weiterbehandlung 156, Wiedereinsetzung 229 Euro (Verbands-Umschreibung 355). Der RIS-Text zeigt die alten Beträge; die Gebührenseite des Patentamts verlangt die neuen. Gerechnet sind die erhöhten (**Lesart**, weil § 28 nach 2014 neu gefasst wurde). Der erste Bericht behauptete, die Seite nenne die Gesetzesbeträge; das war für § 28 falsch.
-* **Gebührengesetz § 14 TP 10** (`NOR40282517`, in Kraft ab 29. 12. 2026, gleich zum 1. 1. 2027): Markenanmeldung 44, Änderungen 59, Streitanmerkung 22, Widerspruch 74, Nichtigkeitsantrag 341 Euro je Antrag.
+* **Gebührengesetz § 14 TP 10** (in Kraft seit 29. 12. 2026, gleich zum 1. 1. 2027): Markenanmeldung 44, Änderungen 59, Streitanmerkung 22, Widerspruch 74, Nichtigkeitsantrag 341 Euro je Antrag.
 * **Patentamtsverordnung** (PBl, Fassung ab 1. 4. 2026) und Kundmachung zur elektronischen Einbringung (15. 8. 2025), patentamt.at: Zahlung zählt mit der Gutschrift (§ 8 Abs 1), keine Nachholfrist für Erneuerungsgebühren (§ 8 Abs 5); elektronische Eingaben gelten am Tag der Übermittlung.
 * **Verordnung zu § 9 MSchG:** nicht gefunden. RIS, Bundesrecht konsolidiert, Suchworte „Markenschutzgesetz AND "§ 9"“, „"Markenschutzgesetzes 1970" AND Warenkennzeichnung“, „"§ 9 des Markenschutzgesetzes"“, „"§ 9 Markenschutzgesetz"“, „Warenkennzeichnung AND Marke AND verordnet“: je 0 Treffer.
 
@@ -64,7 +64,7 @@ Inoffiziell, keine Rechtsauskunft.
 
 * Lesart der erhöhten § 28-Beträge und des Zuschlags auf die ermäßigte Gebühr.
 * Erste Fälligkeit nach § 77d (Lesart des ersten Berichts).
-* `stand/GebG-1957`: Der bestehende Eintrag zu § 14 (`NOR40278450`, zitiert von anderen Modulen) ist offenbar überholt; im RIS steht zum 31. 12. 2026 `NOR40282517`. Für die Koordination: prüfen, ob sich Tarifpost 9 (Reisedokumente) geändert hat. Hier nur ein zweiter Eintrag für Tarifpost 10 angelegt. Außerdem meldet `ris.py stand` für GebG §§ 13 und 37 abweichende Texte (nicht überschrieben).
+* **Für die Koordination:** Der Eintrag in `stand/` zu § 14 Gebührengesetz (`NOR40278450`, von anderen Modulen zitiert) ist offenbar überholt; im RIS gilt zum 31. 12. 2026 `NOR40282517` (in Kraft seit 29. 12. 2026). `ris.py stand` meldet außerdem für §§ 13 und 37 abweichende Texte. Ein zweiter Eintrag je Paragraph ist nicht zulässig, darum hat dieses Paket § 14 nur im Kopftext genannt, ohne Eintrag und ohne Link auf der Beträge-Seite. Zu prüfen, ob sich Tarifpost 9 (Reisedokumente) geändert hat.
 
 ## Nicht geprüft
 

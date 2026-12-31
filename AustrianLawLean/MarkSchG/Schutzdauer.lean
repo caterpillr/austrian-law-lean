@@ -10,8 +10,6 @@ Fassung: RIS, MSchG (Gesetzesnummer `10002180`): § 19 (`NOR40194825`), § 19a (
 Dazu aus dem Patentamtsgebührengesetz (PAG, Gesetzesnummer 20003819): § 22 (`NOR40252875`), § 24 (`NOR40194913`) und § 28
 (`NOR40209614`).
 
-Fassung: RIS, Gebührengesetz 1957 (Gesetzesnummer 10003882): § 14 (`NOR40282517`), nur Tarifpost 10 zitiert.
-
 `Schutz.lean` rechnet die Schutzdauer in Monaten; hier steht sie nach Kalendertagen, und `schutzende_in_monaten` zeigt, dass beide
 denselben Monat treffen. Beide beschreiben § 19 neuer Fassung; für vorher registrierte Marken gilt bis zur nächsten Fälligkeit § 77d
 (`laufendesSchutzende`).
@@ -60,11 +58,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 **Erhöhte Beträge.** Nach § 31 Abs 3 PAG kann der Präsident des Patentamts die festen Gebühren durch Verordnung im Patentblatt
 anheben. Die Patentamtsgebühren-Valorisierungsverordnung 2014 (PBl. Nr. 4/2014, gelesen auf patentamt.at am 31. Dezember 2026) erhöht
 ab 1. Juli 2014 unter anderem 40 auf 41, 85 auf 88, 150 auf 156 und 220 auf 229 Euro. § 28 Abs 1 PAG steht im RIS noch mit den alten
-Beträgen; das Patentamt verlangt die erhöhten (dort: „PAG mit valorisierten Beträgen“, Stand 1. Juni 2023, und Gebührenseite). Die
+Beträgen; das Patentamt verlangt die erhöhten (dort: ‚PAG mit valorisierten Beträgen‘, Stand 1. Juni 2023, und Gebührenseite). Die
 §§ 22 und 24 sind 2017 neu festgesetzt und im Bestand unverändert. **Lesart:** Die erhöhten Beträge gelten weiter, auch nach der
 Neufassung des § 28 mit den alten Zahlen; das Modul rechnet sie.
 
-**Schriftengebühren** kommen nach § 14 Tarifpost 10 Gebührengesetz 1957 (`NOR40282517`) je Antrag dazu: Markenanmeldung 44 Euro,
+**Schriftengebühren** kommen nach § 14 Tarifpost 10 Gebührengesetz 1957 (Fassung in Kraft seit 29. Dezember 2026, nur Tarifpost 10) je Antrag dazu: Markenanmeldung 44 Euro,
 Änderung von Name, Anmelder oder Inhaber, Lizenz, Pfandrecht oder sonstigem Recht und Wiedereinsetzung je 59 Euro, Streitanmerkung
 22 Euro; für die Erneuerung (Zahlung, kein Antrag) und die Weiterbehandlung nennt die Tarifpost keine. Ein Ministerialentwurf (83/ME
 XXVIII. GP) schlägt höhere Gebühren vor; ob und wann er Gesetz wird, ist hier offen.

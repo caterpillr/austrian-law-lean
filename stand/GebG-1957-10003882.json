@@ -31,20 +31,6 @@
       "kurz": "GebG 1957",
       "gesetzesnummer": "10003882",
       "art": "§",
-      "nummer": "14",
-      "dokumentnummer": "NOR40282517",
-      "hash": "sha256:62e7a3061747d1961ce76bf96767459f7c1362499587ef52c2488478896cdbde",
-      "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-31",
-      "notiz": "nur Tarifpost 10 (Schriftengebühren für Anträge zu Marken) zitiert; in Kraft ab 2026-12-29",
-      "dateien": [
-        "AustrianLawLean/MarkSchG/Schutzdauer.lean"
-      ]
-    },
-    {
-      "kurz": "GebG 1957",
-      "gesetzesnummer": "10003882",
-      "art": "§",
       "nummer": "33",
       "dokumentnummer": "NOR40273691",
       "dateien": [
