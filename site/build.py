@@ -2141,6 +2141,7 @@ FRAGEN_GRUPPE = {
     "StatistikGeodaten1": 7,  # AustrianLawLean/Fragen/StatistikGeodaten1.lean (Umweltinformation in Salzburg: Fristen)
     "AnlagenStrafen": 6,  # AustrianLawLean/Fragen/AnlagenStrafen.lean (IPPC-Anlagengesetze Burgenland, Kärnten, Wien: Strafen)
     "BauprodukteLaender": 6,  # AustrianLawLean/Fragen/BauprodukteLaender.lean (Bauprodukte-Strafen Burgenland, Niederösterreich)
+    "BauprodukteZulassung": 6,  # AustrianLawLean/Fragen/BauprodukteZulassung.lean
     "BgldGemeindebezuege": 6,  # AustrianLawLean/Fragen/BgldGemeindebezuege.lean (Bezüge der Gemeindeorgane im Burgenland)
     "OeffisBahn1Rest": 6,  # AustrianLawLean/Fragen/OeffisBahn1Rest.lean (Unfalluntersuchung Schiene, Eisenbahnbuchanlegung)
     "StrassentunnelPflichten": 6,  # AustrianLawLean/Fragen/StrassentunnelPflichten.lean (Videodaten im Straßentunnel)

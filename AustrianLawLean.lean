@@ -1280,6 +1280,7 @@ import AustrianLawLean.Bauordnung.GartenhausGrenzen
 import AustrianLawLean.Bauordnung.GartenhausMonoton
 import AustrianLawLean.Bauordnung.SchwimmbeckenCarportMonoton
 import AustrianLawLean.BauprodukteLaender.Gemeinsam
+import AustrianLawLean.BauprodukteLaender.Zulassung
 import AustrianLawLean.BauRG.Bestellung
 import AustrianLawLean.BauRG.Erloeschen
 import AustrianLawLean.BauRG.Gesetzeskopf
@@ -1399,6 +1400,7 @@ import AustrianLawLean.BFAVG.Privatleben
 import AustrianLawLean.BFAVG.Schubhaftkontrolle
 import AustrianLawLean.BgldBauG.Querschnitt
 import AustrianLawLean.BgldBauprodG.Strafen
+import AustrianLawLean.BgldBauprodG.Zulassung
 import AustrianLawLean.BgldBodSchG.Bodenschutz
 import AustrianLawLean.BgldBuG.Ausschank
 import AustrianLawLean.BgldBuG.Betrieb
@@ -2682,6 +2684,7 @@ import AustrianLawLean.Fragen.Baulaerm
 import AustrianLawLean.Fragen.Baumschutz
 import AustrianLawLean.Fragen.Bauprodukte
 import AustrianLawLean.Fragen.BauprodukteLaender
+import AustrianLawLean.Fragen.BauprodukteZulassung
 import AustrianLawLean.Fragen.Baurecht
 import AustrianLawLean.Fragen.Bausparen
 import AustrianLawLean.Fragen.BausparkassenAufsicht
@@ -5524,6 +5527,7 @@ import AustrianLawLean.NOeAufzO.Pruefung
 import AustrianLawLean.NOeAufzO.Sicherheitspruefung
 import AustrianLawLean.NOeAufzO.Verfahren
 import AustrianLawLean.NOeBauprodG.Strafen
+import AustrianLawLean.NOeBauprodG.Zulassung
 import AustrianLawLean.NOeBestG.Anlagen
 import AustrianLawLean.NOeBestG.Bestimmung
 import AustrianLawLean.NOeBestG.Fristen
@@ -6715,6 +6719,7 @@ import AustrianLawLean.StmkAWG.Tatbestaende
 import AustrianLawLean.StmkBauG.Querschnitt
 import AustrianLawLean.StmkBaumSchG.Schutz
 import AustrianLawLean.StmkBauprodG.Strafen
+import AustrianLawLean.StmkBauprodG.Zulassung
 import AustrianLawLean.StmkBJPG.Verordnung
 import AustrianLawLean.StmkBJPG.Zulassung
 import AustrianLawLean.StmkBSG.Abberufung
@@ -7900,6 +7905,7 @@ import AustrianLawLean.VbgAbgG.Strafen
 import AustrianLawLean.VbgADG.Entschaedigung
 import AustrianLawLean.VbgBauG.Querschnitt
 import AustrianLawLean.VbgBauprodG.Strafen
+import AustrianLawLean.VbgBauprodG.Zulassung
 import AustrianLawLean.VbgBergfG.Anerkennung
 import AustrianLawLean.VbgBergfG.Ausflugsverkehr
 import AustrianLawLean.VbgBergfG.Befugnis
@@ -8430,6 +8436,7 @@ import AustrianLawLean.WrBaumSchG.Schutz
 import AustrianLawLean.WrBaumSchG.Strafen
 import AustrianLawLean.WrBaumSchG.Verfahren
 import AustrianLawLean.WrBauprodG.Strafen
+import AustrianLawLean.WrBauprodG.Zulassung
 import AustrianLawLean.WrBO.DiagrammKurzzeitvermietung
 import AustrianLawLean.WrBO.KurzfristigeVermietung
 import AustrianLawLean.WrBO.Querschnitt

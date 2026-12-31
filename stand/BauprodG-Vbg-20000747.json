@@ -18,6 +18,132 @@
       "dateien": [
         "AustrianLawLean/VbgBauprodG/Strafen.lean"
       ]
+    },
+    {
+      "kurz": "BauprodG Vbg",
+      "gesetzesnummer": "20000747",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LVB40009551",
+      "hash": "sha256:ba6a3eaa394f3e11a22ad229c56dbc585a855e880975ec6a8a020338edc5167c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "BauprodG Vbg",
+      "gesetzesnummer": "20000747",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LVB40009552",
+      "hash": "sha256:ebc7cecc4da9a194e408359d06402a08e853976d9b025359d4c5fd8d75767546",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "BauprodG Vbg",
+      "gesetzesnummer": "20000747",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LVB40044884",
+      "hash": "sha256:ca4fec316adbf6a274d742cefabfda1fc119f46f2b86860897352e633ded11f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "BauprodG Vbg",
+      "gesetzesnummer": "20000747",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LVB40043578",
+      "hash": "sha256:20ee9b826bf84e49c33071ba8036480c72d4e04995dc94e31739cd9a2ccefc82",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "BauprodG Vbg",
+      "gesetzesnummer": "20000747",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LVB40009560",
+      "hash": "sha256:f1025a066909f76c077f34fd6694d5075d18560291feb4cdc3e38e27d5b50bf7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "BauprodG Vbg",
+      "gesetzesnummer": "20000747",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LVB40041746",
+      "hash": "sha256:a12919bd5f4b93e4cea3c872659b5176d26c72ff39429f8940c2aa5a2037bebb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "BauprodG Vbg",
+      "gesetzesnummer": "20000747",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LVB40009555",
+      "hash": "sha256:fdaf49cd55e16e1fba7c5a0b89e2d6d9f4fdf21da2067232b6bd9847d882a69d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "BauprodG Vbg",
+      "gesetzesnummer": "20000747",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LVB40041747",
+      "hash": "sha256:27ac721a0e009da5084c4a565736d0a6da3691ea8c949f65353e1c67c6cf32f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgBauprodG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "BauprodG Vbg",
+      "gesetzesnummer": "20000747",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LVB40041748",
+      "hash": "sha256:217c191d17ad60397dfa88f133e0638ed2bd898a6b7b3e52bbc802fa8ddc77e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgBauprodG/Zulassung.lean"
+      ]
     }
   ]
 }
