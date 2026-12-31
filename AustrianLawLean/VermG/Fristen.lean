@@ -149,7 +149,12 @@ def fallfristRechtzeitig (r : Regel) (beginn begehren : Datum) : Wertung :=
 /-- § 5 Abs 3 Satz 1 VermG: Ist der Antrag auf Festsetzung der Entschädigung am Tag `einbringung` rechtzeitig, wenn der Bescheid am Tag
     `zustellung` zugestellt wurde? Drei Monate ab der Zustellung (Lesart: der Tag der Zustellung zählt nicht mit). Vor 2000 und bei
     COVID-Berührung `offen`.
-    @key 10011400/p5/abs3 -/
+    @key 10011400/p5/abs3
+    @nicht-modelliert 10011400/p18a/abs1: Ermittlungsverfahren zu fehlenden Zustimmungen bei Grenzverfahren, Verfahren der Behörde
+    @nicht-modelliert 10011400/p18a/abs2: Ladung zur Grenzverhandlung und Einverständnis des Antragstellers, Verfahren
+    @nicht-modelliert 10011400/p18a/abs3: Niederschrift, Plan und Koordinaten für die Überarbeitung, keine Frist
+    @nicht-modelliert 10011400/p18a/abs4: Ordnungsvorschrift „innerhalb von sechs Monaten“ ohne genannte Rechtsfolge, keine Frist (Kopf)
+    @nicht-modelliert 10011400/p18a/abs5: Zurückweisung des Umwandlungsantrags ohne Einverständnis, Verfahren -/
 def festsetzungsantragRechtzeitig (r : Regel) (zustellung einbringung : Datum) : Wertung :=
   if vorJahr2000 zustellung || beruehrtFruehjahr2020 zustellung (zustellung.plusMonate 3) then .offen
   else rechtzeitig r (zustellung.plusMonate 3) einbringung
