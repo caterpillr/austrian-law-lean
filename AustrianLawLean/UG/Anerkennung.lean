@@ -59,7 +59,7 @@ werden deshalb nicht auf die Wertung übertragen:
 ## Befunde
 
 * **Mindestens 60, 60 und zusammen 90 (`schulpruefung_ueber_60_ausgeschlossen`).**
-* **Ohne Antrag keine Anerkennung (`ohne_antrag_keine_anerkennung`).**
+* **Ohne Antrag keine Anerkennung (`ug_ohne_antrag_keine_anerkennung`).**
 * **Wissenschaftliche Arbeiten werden nur ausnahmsweise anerkannt (`arbeit_nur_wenn_studium_nicht_abschliessbar`).**
 
 ## Annahmen
@@ -85,7 +85,7 @@ werden deshalb nicht auf die Wertung übertragen:
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 78, 85 UG | `schulpruefung_ueber_60_ausgeschlossen`, `ohne_antrag_keine_anerkennung`, `arbeit_nur_wenn_studium_nicht_abschliessbar`
+-- Modultabelle: §§ 78, 85 UG | `schulpruefung_ueber_60_ausgeschlossen`, `ug_ohne_antrag_keine_anerkennung`, `arbeit_nur_wenn_studium_nicht_abschliessbar`
 
 namespace AustrianLawLean.UG.Anerkennung
 
@@ -240,7 +240,7 @@ def anerkennungArbeit (antrag positiv nichtMehrAbschliessbar schonAnderswoAnerka
 /-! ## Sätze und Beispiele -/
 
 /-- Befund: Ohne Antrag wird keine Prüfung anerkannt. -/
-theorem ohne_antrag_keine_anerkennung (p e : Bool) (wo : Einrichtung) (w : Wertung) (a b c : Nat) :
+theorem ug_ohne_antrag_keine_anerkennung (p e : Bool) (wo : Einrichtung) (w : Wertung) (a b c : Nat) :
     anerkennungPruefung ⟨2027, 1, 1⟩ false p e wo w a b c = .nein := by
   have h : Datum.lt ⟨2027, 1, 1⟩ studienjahr2022 = false := by decide
   simp [anerkennungPruefung, h]

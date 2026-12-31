@@ -201,7 +201,8 @@ def praktikumWiederholungen (entschuldigt antrag : Wertung) : Wertung × Nat :=
   | .offen => (.offen, 1)
 
 /-- § 77 Abs 4 Satz 3: Antrag samt Nachweisen binnen zwei Wochen ab der Beurteilung. Bis zum 14. Tag `ja`, an einem
-    freien Ende danach `offen`, dann `nein`.
+    freien Ende danach `offen`, dann `nein`. Die Fristenunterbrechung 2020 (COVID-19) ist nicht abgebildet; die Funktion
+    meint die heutige Fassung.
     * @key 20002128/p77/abs4/satz3 -/
 def praktikumAntragFrist (beurteilung antrag : Datum) : Wertung :=
   if Datum.lt antrag beurteilung then .offen

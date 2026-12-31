@@ -71,7 +71,7 @@ hängen nicht an ihr.
   Mangel auch war.
 * **Aufhebung und Abbruch zählen nicht als Antritt, die Nichtigkeit wegen Erschleichens schon
   (`antritt_zaehlt_tabelle`).**
-* **Sechs Monate Einsicht (`einsicht_frist`):** Wer später kommt, hat auf Einsicht keinen Anspruch aus § 79 Abs 5 oder
+* **Sechs Monate Einsicht (`einsicht_sechs_monate_frist`):** Wer später kommt, hat auf Einsicht keinen Anspruch aus § 79 Abs 5 oder
   § 84 Abs 2.
 
 ## Annahmen
@@ -97,7 +97,7 @@ hängen nicht an ihr.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 73, 76a, 79, 84 UG | `positive_nicht_anfechtbar`, `antrag_nach_vier_wochen`, `antritt_zaehlt_tabelle`, `einsicht_frist`
+-- Modultabelle: §§ 73, 76a, 79, 84 UG | `positive_nicht_anfechtbar`, `antrag_nach_vier_wochen`, `antritt_zaehlt_tabelle`, `einsicht_sechs_monate_frist`
 
 namespace AustrianLawLean.UG.Pruefungsverfahren
 
@@ -277,7 +277,7 @@ theorem antritt_zaehlt_tabelle :
   decide
 
 /-- Befund: Nach Ablauf der sechs Monate (und der Verschiebung) gibt es keine Einsicht mehr. -/
-theorem einsicht_frist :
+theorem einsicht_sechs_monate_frist :
     einsicht ⟨2027, 1, 12⟩ ⟨2027, 7, 12⟩ = .ja ∧ einsicht ⟨2027, 1, 12⟩ ⟨2027, 7, 13⟩ = .nein := by
   decide +kernel
 
