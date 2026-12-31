@@ -1392,6 +1392,7 @@ import AustrianLawLean.BFAVG.Privatleben
 import AustrianLawLean.BFAVG.Schubhaftkontrolle
 import AustrianLawLean.BgldBauG.Querschnitt
 import AustrianLawLean.BgldBauprodG.Strafen
+import AustrianLawLean.BgldBelegstellen.Schutzgebiet
 import AustrianLawLean.BgldBodSchG.Bodenschutz
 import AustrianLawLean.BgldBuG.Ausschank
 import AustrianLawLean.BgldBuG.Betrieb
@@ -2728,6 +2729,7 @@ import AustrianLawLean.Fragen.BgldGemeindebezuege
 import AustrianLawLean.Fragen.BgldPlanverfahren
 import AustrianLawLean.Fragen.Bienen
 import AustrianLawLean.Fragen.BienenWanderung
+import AustrianLawLean.Fragen.Bienenzucht
 import AustrianLawLean.Fragen.Biersteuer
 import AustrianLawLean.Fragen.BiozidG
 import AustrianLawLean.Fragen.BlutEinrichtungen
@@ -5504,6 +5506,10 @@ import AustrianLawLean.NOeBestG.Ueberfuehrung
 import AustrianLawLean.NOeBO.Querschnitt
 import AustrianLawLean.NOeBuG.Ausschank
 import AustrianLawLean.NOeBuG.Betrieb
+import AustrianLawLean.NOeBZG.Abstand
+import AustrianLawLean.NOeBZG.Schutzgebiet
+import AustrianLawLean.NOeBZG.Strafen
+import AustrianLawLean.NOeBZG.Wanderung
 import AustrianLawLean.NOeCPG.Ausstattung
 import AustrianLawLean.NOeCPG.Errichtung
 import AustrianLawLean.NOeCPG.Strafen
