@@ -111,6 +111,314 @@
       "historisch": [
         "NOR40258424"
       ]
+    },
+    {
+      "kurz": "RPflG",
+      "gesetzesnummer": "10002703",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40249230",
+      "hash": "sha256:3ca2593d8eeb528abe346751abec920cfc8f02428a1f72aa45840ead58299b49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/RPflG/Zulassung.lean"
+      ],
+      "historisch": [
+        "NOR12033916"
+      ]
+    },
+    {
+      "kurz": "RPflG",
+      "gesetzesnummer": "10002703",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40103898",
+      "hash": "sha256:bca86e0d87869cc5aafd2f8f8e7cbb93000a1c214b0df26eebb92433e6dae15d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/RPflG/Zulassung.lean"
+      ],
+      "historisch": [
+        "NOR40078419"
+      ]
+    },
+    {
+      "kurz": "RPflG",
+      "gesetzesnummer": "10002703",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40103899",
+      "hash": "sha256:fae9b40c09037e6e44457d32fb67d49be0979413207fe8b1cd04d53e417a2a8c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/RPflG/Zulassung.lean"
+      ],
+      "historisch": [
+        "NOR12033918"
+      ]
+    },
+    {
+      "kurz": "RPflG",
+      "gesetzesnummer": "10002703",
+      "art": "§",
+      "nummer": "25a",
+      "dokumentnummer": "NOR40103900",
+      "hash": "sha256:c4f8808438963e64c476e0c4f0299b72beacde270fa9e6480148051afa5869b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/RPflG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "RPflG",
+      "gesetzesnummer": "10002703",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR12033919",
+      "hash": "sha256:c3e087b90e92b221b6cefc9eddf0832ba36ac06573b284de3592a204ff32c91c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/RPflG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "RPflG",
+      "gesetzesnummer": "10002703",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40103901",
+      "hash": "sha256:d0f325be093e4d3e3b1bdd90209b335229de32302c6cb4ee692bd8baef430e22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/RPflG/Zulassung.lean"
+      ],
+      "historisch": [
+        "NOR12033920"
+      ]
+    },
+    {
+      "kurz": "RPflG",
+      "gesetzesnummer": "10002703",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40103903",
+      "hash": "sha256:7374c89b1204e6277cad5966cd54d9e6c9033f49f6ad137961828703d7b42b43",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/RPflG/Zulassung.lean"
+      ],
+      "historisch": [
+        "NOR12033921",
+        "NOR12037304"
+      ]
+    },
+    {
+      "kurz": "RPflG",
+      "gesetzesnummer": "10002703",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40192665",
+      "hash": "sha256:309fa4829e4acf8d51fb765b0b346c3ab968050bce76e0a2f80a5b999cd271d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/RPflG/Pruefung.lean",
+        "AustrianLawLean/RPflG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "RPflG",
+      "gesetzesnummer": "10002703",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR12033924",
+      "hash": "sha256:df93c10d555cf1cae8debde701918754c34b4c028210d1f5ae58deace2f15cb8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/RPflG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "RPflG",
+      "gesetzesnummer": "10002703",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR12033925",
+      "hash": "sha256:a02d53320ca99ba5a85656360ee9e22908d13216f128d25b5661c912c38b1ccb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/RPflG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "RPflG",
+      "gesetzesnummer": "10002703",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR12033927",
+      "hash": "sha256:9cde7dbe9d5e69dc897d9d1c07d0346c7efa778965f271c17725c928560c001e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/RPflG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "RPflG",
+      "gesetzesnummer": "10002703",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR12033928",
+      "hash": "sha256:98238934f9b3eb1ed27e9a52d0b8e2487359be9fd59799a9b21e882e173d6e92",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/RPflG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "RPflG",
+      "gesetzesnummer": "10002703",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR12033929",
+      "hash": "sha256:99b21d9b00dd9bd722e0a3003dc9c8e6bebd5ca2fb44cfd42d7d1560881c2636",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/RPflG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "RPflG",
+      "gesetzesnummer": "10002703",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR12033930",
+      "hash": "sha256:fc5ae4fbe350dac2cf49389d5f2ef55d057e4ea72d016735e0c3e7c5e778b676",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/RPflG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "RPflG",
+      "gesetzesnummer": "10002703",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR12033931",
+      "hash": "sha256:cf8ee4c91a8fc10a7e86e97b3249b6b17afe5af84d55de7af6abb4ff9e7d8398",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/RPflG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "RPflG",
+      "gesetzesnummer": "10002703",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR12033932",
+      "hash": "sha256:987154c51b8ba21d4127e648ac691482b7ea0c0d3229122157a79bb91a8a19f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/RPflG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "RPflG",
+      "gesetzesnummer": "10002703",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR12033933",
+      "hash": "sha256:bf8e50e5153c5f54ffcf711cc02bba06fa7a01b007086749c3474787ae393b3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/RPflG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "RPflG",
+      "gesetzesnummer": "10002703",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR12033934",
+      "hash": "sha256:8dbdff7efd5e1efc353ea770af1363ab330e55db074adf274c7be709ec3b5f22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/RPflG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "RPflG",
+      "gesetzesnummer": "10002703",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR12033935",
+      "hash": "sha256:4d6bde63811e57ded212babc3d27af6712b843393cc815428d61f8db82cb1a53",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/RPflG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "RPflG",
+      "gesetzesnummer": "10002703",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR12035622",
+      "hash": "sha256:9429347f0363c97fb66a346eabafef379ef4886627f9e0de2268831df09bda90",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/RPflG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "RPflG",
+      "gesetzesnummer": "10002703",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40243569",
+      "hash": "sha256:5f7ae34f9eeb51474c0acda948d367f943dc736bac5a51e2cbf401256b6ee057",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/RPflG/Exekution.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "RPflG §17",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/RPflG/Exekution.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "RPflG §23",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/RPflG/Zulassung.lean"
+      ]
     }
   ]
 }

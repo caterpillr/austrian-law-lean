@@ -1,0 +1,221 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000195",
+  "indizes": [
+    "40 Innere Verwaltung, Veranstaltungs- und Schulrecht (I)",
+    "40/20 Veranstaltungswesen, Sport"
+  ],
+  "normen": [
+    {
+      "kurz": "Wr-UnterwG",
+      "gesetzesnummer": "20000195",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40003694",
+      "hash": "sha256:e9e176495a1b086ce900306d1a06a0bed7b30f03babc602acc4a6a6597bb5666",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrUnterweisung/Lehrberechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr-UnterwG",
+      "gesetzesnummer": "20000195",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40003695",
+      "hash": "sha256:963dff53363ec7ac50d927f0aed5953fc7d6bdd2397e7a5f0cf4ac891cdf65c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrUnterweisung/Lehrberechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr-UnterwG",
+      "gesetzesnummer": "20000195",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40003696",
+      "hash": "sha256:b9a5daf85c2cb5fffeb4abbacde79cba500ea070f223aac2b2b8d9caf4bfe76a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrUnterweisung/Helmpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "Wr-UnterwG",
+      "gesetzesnummer": "20000195",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LWI40003697",
+      "hash": "sha256:f68dd3d95a71db58ca3bacb8a38201ea50b4514f8005f58d4723b2b8d661c6c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrUnterweisung/Lehrberechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr-UnterwG",
+      "gesetzesnummer": "20000195",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LWI40003698",
+      "hash": "sha256:81ee223ec248066d63e71e530ec80e35924ca2ba37263f85fbb521307a4a6dbe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrUnterweisung/Lehrberechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr-UnterwG",
+      "gesetzesnummer": "20000195",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LWI40003699",
+      "hash": "sha256:2c3b56a84765957a543a461fb6379a202b5f03ca65f1eed783ce8a6a11c0fd6a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrUnterweisung/Lehrberechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr-UnterwG",
+      "gesetzesnummer": "20000195",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LWI40003700",
+      "hash": "sha256:a6ec9931e3b1f749f5cc41478509c105bfa5350d4254997c0ee91694bbe7362a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrUnterweisung/Lehrberechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr-UnterwG",
+      "gesetzesnummer": "20000195",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LWI40003701",
+      "hash": "sha256:78317cfbaae58c79737b1620c8d489e543fd574fa0203ac026889a2429700430",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrUnterweisung/Lehrberechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr-UnterwG",
+      "gesetzesnummer": "20000195",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LWI40003702",
+      "hash": "sha256:57681c1ffb8923ed404633eb2eaef6c1e1c6f3fef399c2c0ecdfded57ac98d3e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrUnterweisung/Lehrberechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr-UnterwG",
+      "gesetzesnummer": "20000195",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LWI40003703",
+      "hash": "sha256:c5a1cc63d42836676da1a6f7a538b58f95561b3ef2cf0f557333e7f6db507743",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrUnterweisung/Lehrberechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr-UnterwG",
+      "gesetzesnummer": "20000195",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LWI40003704",
+      "hash": "sha256:c9c5fc69694efb298d6f0a6aea9c74b95f9130ceea62337e4b28c555a4013c5f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrUnterweisung/Lehrberechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr-UnterwG",
+      "gesetzesnummer": "20000195",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LWI40003705",
+      "hash": "sha256:7301c9ad9c78d4a5f655314bb4bc327ffcafe0571afb24c07fcbcb578cd064e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrUnterweisung/Lehrberechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr-UnterwG",
+      "gesetzesnummer": "20000195",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LWI40003707",
+      "hash": "sha256:08fda03fcc7fa09a42b695e42fa38100b45a624f96598489be75c5fa5dbc8312",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrUnterweisung/Lehrberechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr-UnterwG",
+      "gesetzesnummer": "20000195",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LWI40003711",
+      "hash": "sha256:1e05f20b587f987c19b2d06d85595af3152428cc7655263c61d92616b79a175a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrUnterweisung/Helmpflicht.lean",
+        "AustrianLawLean/WrUnterweisung/Lehrberechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr-UnterwG",
+      "gesetzesnummer": "20000195",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LWI40003708",
+      "hash": "sha256:ac5c4a91f1d168deba509d11641488bbf0c430bc28f290f18364b6cdb9b71921",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrUnterweisung/Lehrberechtigung.lean"
+      ]
+    }
+  ]
+}

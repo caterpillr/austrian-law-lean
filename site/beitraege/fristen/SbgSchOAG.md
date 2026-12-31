@@ -1,3 +1,5 @@
 ### Schule
 | Salzburg, sprengelfremder Schulbesuch: Bescheid verlangen, wenn der Schulerhalter der gewünschten Schule nicht zustimmt | 2 Wochen | Zustellung | nächster Werktag, auch nach dem 24.12. | Sie können keinen Bescheid mehr verlangen | [§ 35a SchOAG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40021415/LSB40021415.html) · [Modell](AustrianLawLean/SbgSchOAG/Sprengel.lean) |
 | Salzburg, sprengelfremder Schulbesuch: Antrag bei der Bildungsdirektion (soll spätestens so früh einlangen) | 3 Monate | rückwärts vom gewollten Beginn | nicht sicher, früher handeln | Die Frist ist eine Sollfrist; das Gesetz nennt keine Folge | [§ 35a SchOAG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40021415/LSB40021415.html) · [Modell](AustrianLawLean/SbgSchOAG/Sprengel.lean) |
+## Gericht
+| Salzburg, Enteignung für einen Schulbau: die Höhe der Entschädigung vom Landesgericht festsetzen lassen | 1 Jahr | Zustellung | nächster Werktag, der 24.12. zählt | Der Betrag aus dem Bescheid bleibt | [§ 21 SchuOG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40021397/LSB40021397.html) · [Modell](AustrianLawLean/SbgSchOAG/Errichtung.lean) |

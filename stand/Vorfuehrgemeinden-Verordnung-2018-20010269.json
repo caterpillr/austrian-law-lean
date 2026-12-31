@@ -1,0 +1,18 @@
+{
+  "gesetzesnummer": "20010269",
+  "indizes": [
+    "80/03 Weinrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Vorführgemeinden-Verordnung 2018",
+      "gesetzesnummer": "20010269",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40205545",
+      "dateien": [
+        "AustrianLawLean/WeinG/Lese.lean"
+      ]
+    }
+  ]
+}
