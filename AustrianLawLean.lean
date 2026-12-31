@@ -2877,6 +2877,7 @@ import AustrianLawLean.Fragen.GewerblichVersichert
 import AustrianLawLean.Fragen.GlaubeUndBildung
 import AustrianLawLean.Fragen.GlBG
 import AustrianLawLean.Fragen.GleichbehandlungRahmen
+import AustrianLawLean.Fragen.GleichbehandlungSteiermark
 import AustrianLawLean.Fragen.GleichbehandlungVerfahren
 import AustrianLawLean.Fragen.Gleichheit
 import AustrianLawLean.Fragen.GlueckspielLaender
@@ -6648,8 +6649,11 @@ import AustrianLawLean.StmkLBG.Strafen
 import AustrianLawLean.StmkLBG.Totenbeschau
 import AustrianLawLean.StmkLBG.Ueberfuehrung
 import AustrianLawLean.StmkLDHG.Kommissionen
+import AustrianLawLean.StmkLGlBG.Berichte
 import AustrianLawLean.StmkLGlBG.Entschaedigung
+import AustrianLawLean.StmkLGlBG.Foerderung
 import AustrianLawLean.StmkLGlBG.Fristen
+import AustrianLawLean.StmkLGlBG.Organe
 import AustrianLawLean.StmkLKlubFinVG.Zuwendung
 import AustrianLawLean.StmkLSRG.Landessanitaetsrat
 import AustrianLawLean.StmkLTGO.Anfragen
