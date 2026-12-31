@@ -25,6 +25,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 `none`, die übrigen Funktionen zu § 37 prüfen keinen Stichtag. Die
 Fristen des § 42 Abs 3 und 6 standen mit denselben Zahlen schon in der Fassung ab 1. Juli 2019.
 
+Die Novelle LGBl. Nr. 79/2026 (in Kraft seit 24. November 2026) hat § 37 neu kundgemacht; der Text in `LBG40023962`
+und `LBG40029807` lautet gleich.
+
 ## Rechtsprechung
 
 Am 28. Dezember 2026 nach dem Titel des Gesetzes abgefragt (Verwaltungsgerichtshof, Verfassungsgerichtshof,
@@ -55,7 +58,29 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.GrundverkehrFrist (endeMitOderOhne)
 
-/-- Erster Tag der gerechneten Gestalt des § 37. -/
+/-- Erster Tag der gerechneten Gestalt des § 37.
+@key 20001217/p37@LBG40029807/abs1
+@nicht-modelliert 20001217/p37@LBG40029807/abs2: Führung und Veröffentlichung der Liste der Prüfberechtigten durch die Landesregierung.
+@nicht-modelliert 20001217/p37@LBG40029807/abs3/satz1: Antrag auf Eintragung mit Nachweis der Kenntnisse nach § 40 und Form der Zuweisung; die zugewiesene Prüfnummer ist Eingabe.
+@nicht-modelliert 20001217/p37@LBG40029807/abs3/satz3: Antrag auf Eintragung mit Nachweis der Kenntnisse nach § 40 und Form der Zuweisung; die zugewiesene Prüfnummer ist Eingabe.
+@nicht-modelliert 20001217/p37@LBG40029807/abs4: Inspektion der Energieeffizienz nach § 36a (Klimaanlagen und Heizungen); nicht Gegenstand dieses Moduls.
+@nicht-modelliert 20001217/p37@LBG40029807/abs5/satz1: Eintragung Prüfberechtigter anderer Bundesländer auf Antrag; der Tag der Eintragung ist Eingabe der Frist nach Satz 3.
+@nicht-modelliert 20001217/p37@LBG40029807/abs5/satz2: Eintragung Prüfberechtigter anderer Bundesländer auf Antrag; der Tag der Eintragung ist Eingabe der Frist nach Satz 3.
+@nicht-modelliert 20001217/p37@LBG40029807/abs6: Die Verweigerung der Eintragung ergeht mit Bescheid; Verfahrensform.
+@nicht-modelliert 20001217/p37@LBG40029807/abs7/satz1: Ausstattung mit kalibrierten Geräten und Erfassung des Kalibrierdatums in der Datenbank; ohne eigene Frist oder Schwelle.
+@nicht-modelliert 20001217/p37@LBG40029807/abs7/satz4: Ausstattung mit kalibrierten Geräten und Erfassung des Kalibrierdatums in der Datenbank; ohne eigene Frist oder Schwelle.
+@nicht-modelliert 20001217/p37@LBG40029807/abs8: Sorgfalts- und Fortbildungspflichten für die Prüforgane (§ 40 Abs 5).
+@nicht-modelliert 20001217/p37@LBG40029807/abs9: Aufsicht der Unabhängigen Kontrollstelle: Unterlagen, Anordnungen, Verständigung; Ermessen ohne Frist.
+@nicht-modelliert 20001217/p42@LBG40023967/abs1: Kreis der Gleichgestellten; die Gleichstellung ist Eingabe (`gleichgestellt`).
+@nicht-modelliert 20001217/p42@LBG40023967/abs2/satz1: Nachweis durch ausländische Ausbildung oder Bescheinigung und Form der Nachweise; ob die Gleichwertigkeit daraus hervorgeht, ist nicht Gegenstand. Modelliert ist nur die Berufserfahrung (Z 2).
+@nicht-modelliert 20001217/p42@LBG40023967/abs2/z1: Nachweis durch ausländische Ausbildung oder Bescheinigung und Form der Nachweise; ob die Gleichwertigkeit daraus hervorgeht, ist nicht Gegenstand. Modelliert ist nur die Berufserfahrung (Z 2).
+@nicht-modelliert 20001217/p42@LBG40023967/abs2/s1: Nachweis durch ausländische Ausbildung oder Bescheinigung und Form der Nachweise; ob die Gleichwertigkeit daraus hervorgeht, ist nicht Gegenstand. Modelliert ist nur die Berufserfahrung (Z 2).
+@nicht-modelliert 20001217/p42@LBG40023967/abs3/satz1: Einleitung der Fristen der Z 1 und 2 und Verweis auf das AVG.
+@nicht-modelliert 20001217/p42@LBG40023967/abs3/s1: Einleitung der Fristen der Z 1 und 2 und Verweis auf das AVG.
+@nicht-modelliert 20001217/p42@LBG40023967/abs5: Begründung und Inhalt der Entscheidung über Ausgleichsmaßnahmen.
+@nicht-modelliert 20001217/p42@LBG40023967/abs7: Anerkennung ausländischer Berufspraktika nach Art. 55a der Richtlinie 2005/36/EG; nicht modelliert.
+@nicht-modelliert 20001217/p42@LBG40023967/abs8: Sprachkenntnisse und ihre Überprüfung; unbestimmte Anforderungen ohne Frist oder Schwelle.
+@nicht-modelliert 20001217/p42@LBG40023967/abs9: Vorgehen bei Zweifeln an der Verlässlichkeit; nicht Gegenstand. -/
 def inkraft37 : Datum := ⟨2021, 9, 29⟩
 
 /-- Erster Tag der ersten Fassung des § 42. -/

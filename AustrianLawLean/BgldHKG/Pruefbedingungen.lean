@@ -51,7 +51,12 @@ namespace AustrianLawLean.BgldHKG.Pruefbedingungen
 
 open AustrianLawLean.Grundlagen
 
-/-- Beginn der ersten Fassung. -/
+/-- Beginn der ersten Fassung.
+@nicht-modelliert 20001217/p2@LBG40024973/abs1: Aufzählung der Regelungsgegenstände des Gesetzes, ohne eigene Rechtsfolge.
+@nicht-modelliert 20001217/p2@LBG40024973/abs2/satz1: Betriebszweck Raumheizung oder Klimaanlage ab 12 kW ist als Annahme vorausgesetzt.
+@nicht-modelliert 20001217/p2@LBG40024973/abs2/satz3: 8. Abschnitt nur für mittelgroße Anlagen; siehe BgldHKG.Registrierung.
+@nicht-modelliert 20001217/p2@LBG40024973/abs3: Bundesrechtlich genehmigte Anlagen; siehe BgldHKG.Registrierung.
+@nicht-modelliert 20001217/p8@LBG40023939/abs1: Regeln der Technik und vorrangige Normen für das Prüfverfahren; technischer Verweis ohne eigene Schwelle. -/
 def inkraft : Datum := ⟨2019, 7, 1⟩
 
 /-- Erster Tag der geltenden Fassung. -/

@@ -51,7 +51,13 @@ namespace AustrianLawLean.OoeLuftEG.Gasanlagen
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
-/-- Erster Tag der gerechneten Gestalt des § 38. -/
+/-- Erster Tag der gerechneten Gestalt des § 38.
+@nicht-modelliert 20000208/p38@LOO40026800/abs1: Allgemeine Sicherheits- und Umweltschutzanforderungen und Verordnungsermächtigung.
+@nicht-modelliert 20000208/p38@LOO40026800/abs2a/satz2: Sinngemäße Verfahrensbestimmungen und Meldung des Abnahmebefunds durch die überprüfende Person; nicht Gegenstand.
+@nicht-modelliert 20000208/p38@LOO40026800/abs2a/satz3: Sinngemäße Verfahrensbestimmungen und Meldung des Abnahmebefunds durch die überprüfende Person; nicht Gegenstand.
+@nicht-modelliert 20000208/p38@LOO40026800/abs2a/satz4: Sinngemäße Verfahrensbestimmungen und Meldung des Abnahmebefunds durch die überprüfende Person; nicht Gegenstand.
+@nicht-modelliert 20000208/p38@LOO40026800/abs2a/satz5: Sinngemäße Verfahrensbestimmungen und Meldung des Abnahmebefunds durch die überprüfende Person; nicht Gegenstand.
+@nicht-modelliert 20000208/p38@LOO40026800/abs2a/satz6: Sinngemäße Verfahrensbestimmungen und Meldung des Abnahmebefunds durch die überprüfende Person; nicht Gegenstand. -/
 def inkraft : Datum := ⟨2018, 9, 1⟩
 
 /-- Die Mengen, an die § 38 Abs 2 anknüpft, je in der kleinsten Einheit, die das Gesetz unterscheidet: Erzeugung in Litern brennbarer Gase im Normzustand je Stunde, Lager- oder Speicherkapazität oder bloß gelagerte Menge (§ 38 Abs 2 Z 2, maßgeblich ist jede von beiden) in Gramm (verflüssigt, gelöst) bzw. Litern (verdichtet, Deponie- und Biogas). -/

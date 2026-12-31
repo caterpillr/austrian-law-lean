@@ -51,7 +51,39 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.GrundverkehrFrist (endeMitOderOhne)
 
-/-- Erster Tag des § 49a. -/
+/-- Erster Tag des § 49a.
+@key 20000208/p49a@LOO40026788/abs1
+@key 20000208/p49a@LOO40026788/abs8/satz2
+@key 20000208/p49a@LOO40026788/abs9/satz2
+@key 20000208/p49a@LOO40026788/abs10/satz2
+@key 20000208/p49a@LOO40026788/abs10/satz3
+@key 20000208/p49a@LOO40026788/abs11/satz4
+@key 20000208/p49a@LOO40026788/abs11/satz5
+@nicht-modelliert 20000208/p49a@LOO40026788/abs3: Verordnungsermächtigungen und Inhalt der zu erfassenden Daten.
+@nicht-modelliert 20000208/p49a@LOO40026788/abs4: Verordnungsermächtigungen und Inhalt der zu erfassenden Daten.
+@nicht-modelliert 20000208/p49a@LOO40026788/abs5: Verordnungsermächtigungen und Inhalt der zu erfassenden Daten.
+@nicht-modelliert 20000208/p49a@LOO40026788/abs6: Wer das Anlagendatenblatt anlegt und die Anlage kennzeichnet; Zuständigkeit ohne eigene Frist (die Frist steht in Abs 8).
+@nicht-modelliert 20000208/p49a@LOO40026788/abs7: Wer das Anlagendatenblatt anlegt und die Anlage kennzeichnet; Zuständigkeit ohne eigene Frist (die Frist steht in Abs 8).
+@nicht-modelliert 20000208/p49a@LOO40026788/abs8/satz3: Auszug bzw. Bericht für die verfügungsberechtigte Person auf Verlangen.
+@nicht-modelliert 20000208/p49a@LOO40026788/abs8/satz4: Auszug bzw. Bericht für die verfügungsberechtigte Person auf Verlangen.
+@nicht-modelliert 20000208/p49a@LOO40026788/abs9/satz3: Auszug bzw. Bericht für die verfügungsberechtigte Person auf Verlangen.
+@nicht-modelliert 20000208/p49a@LOO40026788/abs9/satz4: Auszug bzw. Bericht für die verfügungsberechtigte Person auf Verlangen.
+@nicht-modelliert 20000208/p49a@LOO40026788/abs10/satz1: Einleitung der Ergänzungspflicht (Fortsetzung in Satz 2).
+@nicht-modelliert 20000208/p49a@LOO40026788/abs11/satz1: Beauftragung bei Auflassung einer Anlage; der Tag der Beauftragung ist der Anlass der Frist.
+@nicht-modelliert 20000208/p49a@LOO40026788/abs11/satz3: Beauftragung bei Auflassung einer Anlage; der Tag der Beauftragung ist der Anlass der Frist.
+@nicht-modelliert 20000208/p49a@LOO40026788/abs12: Abruf, Verarbeitung und Übermittlung der Daten (Datenschutz und Zuständigkeiten).
+@nicht-modelliert 20000208/p49a@LOO40026788/abs13: Abruf, Verarbeitung und Übermittlung der Daten (Datenschutz und Zuständigkeiten).
+@nicht-modelliert 20000208/p49a@LOO40026788/abs14: Abruf, Verarbeitung und Übermittlung der Daten (Datenschutz und Zuständigkeiten).
+@nicht-modelliert 20000208/p49a@LOO40026788/abs15: Abruf, Verarbeitung und Übermittlung der Daten (Datenschutz und Zuständigkeiten).
+@nicht-modelliert 20000208/p49a@LOO40026788/abs16: Abruf, Verarbeitung und Übermittlung der Daten (Datenschutz und Zuständigkeiten).
+@nicht-modelliert 20000208/p49a@LOO40026788/abs17: Abruf, Verarbeitung und Übermittlung der Daten (Datenschutz und Zuständigkeiten).
+@nicht-modelliert 20000208/p35@LOO40004208/abs1: Übrige Pflichten der Rauchfangkehrer (Aufgaben, Termine, Mängelmeldung, Hilfskräfte, Aufzeichnungen, Verordnungsermächtigung); nicht Gegenstand, modelliert ist die Aufbewahrung.
+@nicht-modelliert 20000208/p35@LOO40004208/abs2: Übrige Pflichten der Rauchfangkehrer (Aufgaben, Termine, Mängelmeldung, Hilfskräfte, Aufzeichnungen, Verordnungsermächtigung); nicht Gegenstand, modelliert ist die Aufbewahrung.
+@nicht-modelliert 20000208/p35@LOO40004208/abs3: Übrige Pflichten der Rauchfangkehrer (Aufgaben, Termine, Mängelmeldung, Hilfskräfte, Aufzeichnungen, Verordnungsermächtigung); nicht Gegenstand, modelliert ist die Aufbewahrung.
+@nicht-modelliert 20000208/p35@LOO40004208/abs4: Übrige Pflichten der Rauchfangkehrer (Aufgaben, Termine, Mängelmeldung, Hilfskräfte, Aufzeichnungen, Verordnungsermächtigung); nicht Gegenstand, modelliert ist die Aufbewahrung.
+@nicht-modelliert 20000208/p35@LOO40004208/abs5: Übrige Pflichten der Rauchfangkehrer (Aufgaben, Termine, Mängelmeldung, Hilfskräfte, Aufzeichnungen, Verordnungsermächtigung); nicht Gegenstand, modelliert ist die Aufbewahrung.
+@nicht-modelliert 20000208/p35@LOO40004208/abs7: Übrige Pflichten der Rauchfangkehrer (Aufgaben, Termine, Mängelmeldung, Hilfskräfte, Aufzeichnungen, Verordnungsermächtigung); nicht Gegenstand, modelliert ist die Aufbewahrung.
+@nicht-modelliert 20000208/p35@LOO40004208/abs6/satz2: Durchschrift der Aufzeichnungen auf Verlangen. -/
 def inkraft : Datum := ⟨2026, 5, 1⟩
 
 /-- Arten von Anlagen, an die § 49a Abs 2 die Ausnahmen knüpft. -/
