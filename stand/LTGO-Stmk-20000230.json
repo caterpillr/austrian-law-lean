@@ -43,6 +43,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-30",
       "dateien": [
+        "AustrianLawLean/StmkLTGO/Anfragen.lean",
         "AustrianLawLean/StmkLTGO/Beschluss.lean"
       ],
       "land": "Steiermark"
@@ -60,6 +61,160 @@
         "AustrianLawLean/StmkLTGO/Beschluss.lean"
       ],
       "land": "Steiermark"
+    },
+    {
+      "kurz": "LTGO-Stmk",
+      "gesetzesnummer": "20000230",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LST40020252",
+      "hash": "sha256:8f1f13e4d6207c99de2c62bbf9f1d535b0746d41a661f65118fa8ac1eb3f9ad2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkLTGO/Anfragen.lean"
+      ]
+    },
+    {
+      "kurz": "LTGO-Stmk",
+      "gesetzesnummer": "20000230",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LST40027897",
+      "hash": "sha256:c86541257f15cb4b1249884c9d900e37c06b527788ab14302d7e927ef5610577",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkLTGO/Anfragen.lean"
+      ]
+    },
+    {
+      "kurz": "LTGO-Stmk",
+      "gesetzesnummer": "20000230",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "LST40034695",
+      "hash": "sha256:38c898aff11d77ec62048066f62b64bc8ef5de31746796acd5c78163a3976db5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkLTGO/Anfragen.lean"
+      ]
+    },
+    {
+      "kurz": "LTGO-Stmk",
+      "gesetzesnummer": "20000230",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "LST40003909",
+      "hash": "sha256:384cc3df394abd42457836e903a70f85e422f958668b41622af572d0a8e8fbba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkLTGO/Anfragen.lean"
+      ]
+    },
+    {
+      "kurz": "LTGO-Stmk",
+      "gesetzesnummer": "20000230",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "LST40003911",
+      "hash": "sha256:087ef8a62c154a28985c54657c10d33daad1cce90cf955942eefe4a19ddee652",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkLTGO/Anfragen.lean"
+      ]
+    },
+    {
+      "kurz": "LTGO-Stmk",
+      "gesetzesnummer": "20000230",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "LST40027907",
+      "hash": "sha256:444e73872951bee0def9ec4d920ae5f441246a8280bc753e4b7f638a535ee76d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkLTGO/Anfragen.lean"
+      ]
+    },
+    {
+      "kurz": "LTGO-Stmk",
+      "gesetzesnummer": "20000230",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "LST40020268",
+      "hash": "sha256:8ba72c228a09e91e8435b6f85e1680bc57390e0a6daf919dae42cafffd60a743",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkLTGO/Anfragen.lean"
+      ]
+    },
+    {
+      "kurz": "LTGO-Stmk",
+      "gesetzesnummer": "20000230",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "LST40034696",
+      "hash": "sha256:c1afbc46ebc603b453410384e35d393e40bfb87741c2e319cc8af3046f50c93c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkLTGO/Anfragen.lean"
+      ]
+    },
+    {
+      "kurz": "LTGO-Stmk",
+      "gesetzesnummer": "20000230",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "LST40034697",
+      "hash": "sha256:5133b32999ed142fb08f1c8be83a99ad82c5bb4c79755959c9c6d1bdf3d7ac2a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkLTGO/Anfragen.lean"
+      ]
+    },
+    {
+      "kurz": "LTGO-Stmk",
+      "gesetzesnummer": "20000230",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LST40027900",
+      "hash": "sha256:a6ca32d2988db8648ccc5b5d464dd305d5259a8b783a969160048b26bef6d94f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkLTGO/Anfragen.lean"
+      ]
+    },
+    {
+      "kurz": "LTGO-Stmk",
+      "gesetzesnummer": "20000230",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LST40022301",
+      "hash": "sha256:27801e7e52fe36e30422d1c17319b8ae112736bc65e81987e980960c0dd6d591",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkLTGO/Anfragen.lean"
+      ]
     }
   ]
 }
