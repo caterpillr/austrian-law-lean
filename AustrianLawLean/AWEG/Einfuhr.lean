@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Arzneiwaren-Einfuhr: Zweck, Bedenken und Reisemengen (§§ 3, 5, 11 Arzneiwareneinfuhrgesetz 2010)
 
-Fassung: Arzneiwareneinfuhrgesetz 2010, Gesetzesnummer 20006868, geltende Fassung am 31. Dezember 2026 (RIS): § 5 (`NOR40256750`), § 11 (`NOR40259243`).
+Fassung: Arzneiwareneinfuhrgesetz 2010, Gesetzesnummer 20006868, geltende Fassung am 31. Dezember 2026 (RIS): § 3 (`NOR40120735`), § 5 (`NOR40256750`), § 11 (`NOR40259243`).
 
 Zitate (Wortlaut der Fassung):
 * **§ 3 Abs 1:** Die Einfuhr dosierter Arzneiwaren „ist, soweit dieses Bundesgesetz nichts anderes bestimmt, nur zulässig, wenn im Fall der Einfuhr eine Einfuhrbescheinigung

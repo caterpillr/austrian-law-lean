@@ -11,8 +11,8 @@ Keine Rechtsauskunft. Siehe README.
 Fassung: § 26 (`LSB40026503`), § 27 (`LSB40028275`), § 174 (`LSB40023373`), Gesetzesnummer `20000806` (Landesrecht Salzburg).
 
 § 1 Abs 1 erfasst alle Bediensteten der Stadt; § 1 Abs 3 nimmt Vertragsbedienstete nach dem Theaterarbeitsgesetz, dem Hausbesorgergesetz,
-dem BUAG sowie Lehrlinge und Praktikanten aus (nicht im Modell geprüft). §§ 26 und 27 stehen im Unterabschnitt „Bestimmungen für
-Vertragsbedienstete“ (§ 21 bis § 29); die Lesart ist, dass sie nur für Vertragsbedienstete gelten.
+dem BUAG sowie Lehrlinge und Praktikanten aus (nicht im Modell geprüft). §§ 26 und 27 stehen im Unterabschnitt ‚Bestimmungen für
+Vertragsbedienstete‘ (§ 21 bis § 29); die Lesart ist, dass sie nur für Vertragsbedienstete gelten.
 
 Wortlaut und frühere Fassungen (RIS, Abruf 31. Dezember 2026):
 * § 26 Abs 1 „ein Dienstverhältnis, das ununterbrochen zwei Jahre gedauert hat, nur schriftlich und mit Angabe des Grundes

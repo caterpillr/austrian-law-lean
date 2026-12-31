@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Arzneiwaren-Einfuhr: Meldungen und ihre Fristen (§§ 6, 6a, 7, 8, 9, 14 Arzneiwareneinfuhrgesetz 2010)
 
-Fassung: Arzneiwareneinfuhrgesetz 2010, Gesetzesnummer 20006868, geltende Fassung am 31. Dezember 2026 (RIS): § 6 (`NOR40259241`), § 6a (`NOR40259246`), § 7 (`NOR40259242`), § 8 (`NOR40256753`), § 9 (`NOR40256754`), § 14 (`NOR40256757`).
+Fassung: Arzneiwareneinfuhrgesetz 2010, Gesetzesnummer 20006868, geltende Fassung am 31. Dezember 2026 (RIS): § 6 (`NOR40259241`), § 6a (`NOR40259246`), § 7 (`NOR40259242`), § 8 (`NOR40256753`), § 9 (`NOR40256754`), § 14 (`NOR40256757`), § 26 (`NOR40259245`).
 
 Zitate (Wortlaut der Fassung):
 * **§ 6 Abs 3:** „Eine Meldung gemäß Abs. 1 hat spätestens zwei Monate nach dem Verbringen zu erfolgen.“ **§ 26 Abs 2:** „§ 6 Abs. 3 tritt mit Inkrafttreten einer
