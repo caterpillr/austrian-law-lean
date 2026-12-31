@@ -2087,6 +2087,7 @@ FRAGEN_GRUPPE = {
     "LandesverwaltungsrichterBezuege": 2,  # AustrianLawLean/Fragen/LandesverwaltungsrichterBezuege.lean
     "LandesverwaltungsrichterRuhestand": 2,  # AustrianLawLean/Fragen/LandesverwaltungsrichterRuhestand.lean
     "LehrerDiensthoheit": 2,  # AustrianLawLean/Fragen/LehrerDiensthoheit.lean (Wien, Burgenland)
+    "TirLehrerDienst": 2,  # AustrianLawLean/Fragen/TirLehrerDienst.lean (Tiroler Lehrer: Stellvertretung, Gleichbehandlung, Sicherheit, Dienstwohnung, Daten)
     "WeiterverwendungSteiermark": 7,  # AustrianLawLean/Fragen/WeiterverwendungSteiermark.lean (StDWG)
     "GanztagsschuleOOe": 2,  # AustrianLawLean/Fragen/GanztagsschuleOOe.lean (Oö. POG §§ 3a, 37)
     "Berufsjaeger": 2,  # AustrianLawLean/Fragen/Berufsjaeger.lean (K-BJPG Kärnten, Berufsjägergesetz Salzburg: Zulassung, Termin, Wiederholung)
