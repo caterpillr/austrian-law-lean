@@ -2978,6 +2978,7 @@ import AustrianLawLean.Fragen.GewerblichKrank
 import AustrianLawLean.Fragen.GewerblichPension
 import AustrianLawLean.Fragen.GewerblichPensionLeistung
 import AustrianLawLean.Fragen.GewerblichSchadenUndWechsel
+import AustrianLawLean.Fragen.GewerblichSchluss
 import AustrianLawLean.Fragen.GewerblichUebergang
 import AustrianLawLean.Fragen.GewerblichVerfahren
 import AustrianLawLean.Fragen.GewerblichVersichert
@@ -4340,12 +4341,14 @@ import AustrianLawLean.GSVG.KvAnstalt
 import AustrianLawLean.GSVG.KvBehandlung
 import AustrianLawLean.GSVG.KvBehelfe
 import AustrianLawLean.GSVG.KvGeld
+import AustrianLawLean.GSVG.KvImpfung
 import AustrianLawLean.GSVG.KvVorsorge
 import AustrianLawLean.GSVG.Leistungsrecht
 import AustrianLawLean.GSVG.Mehrfachversicherung
 import AustrianLawLean.GSVG.Meldung
 import AustrianLawLean.GSVG.Mitwirkung
 import AustrianLawLean.GSVG.Nachentrichtung
+import AustrianLawLean.GSVG.Pensionsanpassung
 import AustrianLawLean.GSVG.Pflicht
 import AustrianLawLean.GSVG.PvAlterspension
 import AustrianLawLean.GSVG.PvAusgleichszulage
@@ -4369,6 +4372,7 @@ import AustrianLawLean.GSVG.UebergangBeitrag
 import AustrianLawLean.GSVG.UebergangLeistung
 import AustrianLawLean.GSVG.UebergangPension
 import AustrianLawLean.GSVG.UebergangPflicht
+import AustrianLawLean.GSVG.UebergangSchluss
 import AustrianLawLean.GSVG.UebergangSpaet
 import AustrianLawLean.GSVG.UebergangVersicherung
 import AustrianLawLean.GSVG.Verfahren
