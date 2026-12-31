@@ -12,7 +12,7 @@ gilt ab 1. Jänner 2024 (§ 6); die Beträge der Jahre 2024 und 2025 sind hier n
 
 **Nur 2026, nur Landestarif.** Nach § 2 Abs 3 des Steiermärkischen Fleischuntersuchungsgebührengesetzes 2007 ändern sich die Beträge mit
 Beginn eines Kalenderjahres nach dem Verbraucherpreisindex (`StmkFleischUGG.Gesetz.angepasst`). Für 2027 ist nichts geprüft: ab dem
-1. Jänner 2027 geben die Funktionen `nichtImModell`. Setzt die Bundesministerin oder der Bundesminister die Gebühr eines Betriebs nach
+1. Jänner 2027 geben die Funktionen mit Stichtag `nichtImModell`. Setzt die Bundesministerin oder der Bundesminister die Gebühr eines Betriebs nach
 § 64 Abs 4 LMSVG fest, gilt diese Verordnung dafür nicht (§ 2 Abs 1 des Gesetzes): Ergebnis `bundesverordnung`.
 
 Keine Rechtsauskunft. Siehe README.
@@ -33,7 +33,7 @@ Keine Entscheidung zu dieser Verordnung gefunden: Titelabfrage im RIS-Index vom 
 ## Geltungsbeginn
 
 Die Beträge und Zeitregeln dieser Fassung gelten seit dem 1. Jänner 2026 und sind hier für das Jahr 2026 gerechnet (`betragsFassungGilt`).
-Für davor und danach geben die Funktionen `nichtImModell`: 2025 galten andere Beträge (36,40 Euro erste Einheit, `LST40033521`), für 2027
+Für davor und danach geben die Funktionen mit Stichtag `nichtImModell`: 2025 galten andere Beträge (36,40 Euro erste Einheit, `LST40033521`), für 2027
 steht die Valorisierung aus. § 2 Abs 1 Z 10 und Abs 8 sowie § 4 Abs 4 gelten seit dem 18. September 2025 (§ 6a Abs 2).
 
 ## Befunde
@@ -46,6 +46,8 @@ steht die Valorisierung aus. § 2 Abs 1 Z 10 und Abs 8 sowie § 4 Abs 4 gelten s
   `viertelstunden_ueberschuss`).** Eine angefangene Viertelstunde zählt nur mit mehr als fünf Minuten Rest.
 * **Die Rüstzeit von zehn Minuten geht vor der Rundung in die Zeit ein (`zeitgebuehr`), aber nur bei § 3 Abs 1 Z 1 bis 3.** Bei
   Probenahmen, Wartezeiten und der mobilen Schlachtung (Z 4 bis 6) zählt sie nicht (`zeitgebuehrOhneRuestzeit`).
+* **Hygienekontrollen zählen anders (`hygienekontrolle`).** § 3 Abs 3 verlangt 24,80 Euro „je angefangene Viertelstunde“ und
+  wiederholt die Fünf-Minuten-Regel des Abs 2 nicht; wo beide Lesarten verschieden rechnen, ist das Ergebnis `offen`.
 * **Mehr als sechs Einheiten nur mit Schlachttieruntersuchung sind `offen`:** § 3 Abs 1 Z 1 nennt die Schlachttier- und
   Fleischuntersuchung.
 
@@ -59,7 +61,8 @@ wenn die Untersuchung auf Verlangen erfolgt (`aufVerlangen`).
 ## Nicht modelliert
 
 § 2 Abs 1 (die Zusammensetzung der Einheiten aus Tierarten), § 2 Abs 3 (was die Pauschale abgilt), § 3 Abs 3 Satz 3 (tatsächlicher
-Zeitaufwand bei Verstößen) und die Versand- und Untersuchungskosten nach § 4 Abs 2. § 5 (Aufzeichnungen) ist keine Gebührenregel.
+Zeitaufwand bei Verstößen), § 4 Abs 4 (Endbeurteilung: „die Gebühr gemäß § 2 Abs. 2“ nennt zwei Beträge, welcher gemeint ist, bleibt
+offen) und die Versand- und Untersuchungskosten nach § 4 Abs 2. § 5 (Aufzeichnungen) ist keine Gebührenregel.
 
 -/
 
@@ -116,7 +119,8 @@ def halbeErste (n : Nat) : Nat :=
 /-- Die Pauschalgebühr nach § 2 Abs 2, 4 und 5; ab der siebten Einheit die Zeitgebühr (§ 3 Abs 1 Z 1). -/
 def pauschaleErgebnis (stichtag : Datum) (p : Pruefung) : Ergebnis :=
   nachVerordnung stichtag p.bundesTarif <|
-    if 6 < p.einheiten then (if p.nurSchlachttier then .offen else .zeitgebuehr)
+    if p.einheiten = 0 then .offen
+    else if 6 < p.einheiten then (if p.nurSchlachttier then .offen else .zeitgebuehr)
     else if p.hoechstensHaelfte && p.nurSchlachttier then .offen
     else if p.nurSchlachttier then .betrag (grundbetrag p.einheiten / 2)
     else if p.hoechstensHaelfte then .betrag (halbeErste p.einheiten)
@@ -135,10 +139,18 @@ Lesart, siehe Befunde. -/
 def viertelstunden (minuten : Nat) : Nat :=
   minuten / 15 + (if 5 < minuten % 15 then 1 else 0)
 
-/-- Zeitgebühr nach § 3 Abs 1 Z 1 bis 3, je Organ 24,80 Euro je angefangene Viertelstunde, mit der Rüstzeit von zehn Minuten
+/-- Zeitgebühr nach § 3 Abs 1 Z 1 und 2, je Organ 24,80 Euro je angefangene Viertelstunde, mit der Rüstzeit von zehn Minuten
 (§ 3 Abs 4). -/
 def zeitgebuehr (stichtag : Datum) (bundesTarif : Bool) (organe untersuchungMinuten : Nat) : Ergebnis :=
   nachVerordnung stichtag bundesTarif (.betrag (organe * (2480 * viertelstunden (untersuchungMinuten + 10))))
+
+/-- Hygienekontrolle nach § 3 Abs 1 Z 3, Abs 3 und 4: mit Rüstzeit; `offen`, wenn die Zählung mit und ohne Fünf-Minuten-Regel
+verschieden ausgeht. -/
+def hygienekontrolle (stichtag : Datum) (bundesTarif : Bool) (organe minuten : Nat) : Ergebnis :=
+  nachVerordnung stichtag bundesTarif <|
+    if viertelstunden (minuten + 10) = (minuten + 10 + 14) / 15 then
+      .betrag (organe * (2480 * viertelstunden (minuten + 10)))
+    else .offen
 
 /-- Zeitgebühr nach § 3 Abs 1 Z 4 bis 6 (Probenahmen, Wartezeiten des Betriebes, mobile Schlachtung): ohne Rüstzeit. -/
 def zeitgebuehrOhneRuestzeit (stichtag : Datum) (bundesTarif : Bool) (organe minuten : Nat) : Ergebnis :=
@@ -195,12 +207,12 @@ def rueckstandSatz : Tier → Nat × Nat
   | .pute => (210, 100)
   | .kaninchen => (110, 100)
 
-/-- Zuschlag für Rückstandskontrollen (§ 4 Abs 1). Ergibt sich kein ganzer Centbetrag (angefangene 100 oder 1000 Stück), regelt der
-Text weder Anteil noch Rundung: `offen`. -/
+/-- Zuschlag für Rückstandskontrollen (§ 4 Abs 1). Sätze „je 100“ oder „je 1000 Stück“ gelten für volle Mengen; für angefangene regelt
+der Text weder Anteil noch Rundung: `offen`. -/
 def rueckstandZuschlag (stichtag : Datum) (bundesTarif : Bool) (art : Tier) (stueck : Nat) : Ergebnis :=
   let (cent, je) := rueckstandSatz art
   nachVerordnung stichtag bundesTarif <|
-    if (cent * stueck) % je = 0 then .betrag (cent * stueck / je) else .offen
+    if stueck % je = 0 then .betrag (cent * stueck / je) else .offen
 
 /-- Fälle, in denen der Probenahme-Zuschlag zu tragen ist (§ 4 Abs 2 Z 1 bis 3). -/
 structure Probe where
@@ -215,11 +227,6 @@ structure Probe where
 def probenZuschlag (stichtag : Datum) (bundesTarif : Bool) (p : Probe) (tiere : Nat) : Ergebnis :=
   nachVerordnung stichtag bundesTarif <|
     .betrag (if p.bestaetigtUndUntauglich || p.abklaerung || p.mikrobiologischAusserhalb then 760 * tiere else 0)
-
-/-- Endbeurteilung nach einer Untersuchung gemäß § 55 Abs 1 Z 2 LMSVG (§ 4 Abs 4): zusätzlich die Gebühr gemäß § 2 Abs 2 (Lesart:
-die der ersten Einheit) und die Hälfte des Aufwandersatzes. -/
-def endbeurteilung (stichtag : Datum) (bundesTarif : Bool) : Ergebnis :=
-  nachVerordnung stichtag bundesTarif (.betrag (3760 + 1520 / 2))
 
 /-! ### Beispiele und Sätze -/
 
@@ -309,14 +316,14 @@ example : aufwandersatz ⟨2026, 3, 1⟩ false 2 false = .betrag 3040 ∧ aufwan
   decide
 
 /-- Zehn Rinder 10,00 Euro, 1000 Hühner 2,10 Euro, 100 Puten 2,10 Euro, 100 Kaninchen 1,10 Euro, ein Schaf 0,40 Euro, ein Schwein
-0,30 Euro; 150 Kaninchen 1,65 Euro, ein einzelnes Huhn ist `offen`. -/
+0,30 Euro; 150 Kaninchen und ein einzelnes Huhn sind `offen`. -/
 example : rueckstandZuschlag ⟨2026, 3, 1⟩ false .rindOderEinhufer 10 = .betrag 1000
     ∧ rueckstandZuschlag ⟨2026, 3, 1⟩ false .huhn 1000 = .betrag 210
     ∧ rueckstandZuschlag ⟨2026, 3, 1⟩ false .pute 100 = .betrag 210
     ∧ rueckstandZuschlag ⟨2026, 3, 1⟩ false .kaninchen 100 = .betrag 110
     ∧ rueckstandZuschlag ⟨2026, 3, 1⟩ false .schafZiegeWild 1 = .betrag 40
     ∧ rueckstandZuschlag ⟨2026, 3, 1⟩ false .schwein 1 = .betrag 30
-    ∧ rueckstandZuschlag ⟨2026, 3, 1⟩ false .kaninchen 150 = .betrag 165
+    ∧ rueckstandZuschlag ⟨2026, 3, 1⟩ false .kaninchen 150 = .offen
     ∧ rueckstandZuschlag ⟨2026, 3, 1⟩ false .huhn 1 = .offen := by decide
 
 /-- Der Probenahme-Zuschlag fällt nur in einem der drei Fälle an. -/
@@ -325,7 +332,10 @@ example : probenZuschlag ⟨2026, 3, 1⟩ false ⟨false, false, false⟩ 2 = .b
     ∧ probenZuschlag ⟨2026, 3, 1⟩ false ⟨false, true, false⟩ 1 = .betrag 760
     ∧ probenZuschlag ⟨2026, 3, 1⟩ false ⟨false, false, true⟩ 1 = .betrag 760 := by decide
 
-/-- Endbeurteilung: 37,60 und 7,60 Euro. -/
-example : endbeurteilung ⟨2026, 3, 1⟩ false = .betrag 4520 := by decide
+/-- Hygienekontrolle: 20 Minuten sind mit Rüstzeit 30 (zwei Viertelstunden), 22 Minuten sind 32 und damit je nach Lesart zwei oder drei. -/
+example : hygienekontrolle ⟨2026, 3, 1⟩ false 1 20 = .betrag 4960 ∧ hygienekontrolle ⟨2026, 3, 1⟩ false 1 22 = .offen := by decide
+
+/-- Ohne Einheit gibt es kein Ergebnis. -/
+example : pauschaleErgebnis ⟨2026, 3, 1⟩ ⟨0, false, false, false⟩ = .offen := by decide
 
 end AustrianLawLean.StmkFleischUGV.Gebuehren

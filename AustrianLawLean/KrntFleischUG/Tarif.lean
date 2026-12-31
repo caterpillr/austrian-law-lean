@@ -24,7 +24,7 @@ Fleischuntersuchungsgebühren und Fleischuntersuchungsgebührengesetz (VwGH, nur
 
 Die Beträge des § 1 und der §§ 3 bis 6 gelten in dieser Fassung seit dem 1. Jänner 2026; gerechnet sind sie für das Jahr 2026
 (`betraegeGelten`). Die Verordnung wurde in den Vorjahren jeweils zum 1. Jänner geändert. Für davor und ab dem 1. Jänner 2027 geben
-die Funktionen `nichtImModell`.
+die Funktionen mit Stichtag `nichtImModell`.
 
 ## Befunde
 
@@ -34,18 +34,21 @@ die Funktionen `nichtImModell`.
 * **Samstagnacht ist offen (`zuschlag`).** Nach § 2 Abs 1 passen dort 50 Prozent für den Samstag und 100 Prozent für den Werktag
   zwischen 19:00 und 6:00 Uhr.
 * **Große Schlachtstätten zahlen je Tier weniger (`jeTier`):** ab 10 Rindern, 20 Kälbern, Schafen, Ziegen, Stück Zuchtwild oder
-  Wildhuftieren, 25 Schweinen je Stunde im Durchschnitt.
+  Wildhuftieren, 25 Schweinen je Stunde im Durchschnitt. Ausnahme: Reh-, Gams-, Muffel- und Damwild zahlen dort mehr
+  (6,70 statt 4,74 Euro), weil § 1 Abs 2 alle Wildhuftiere in eine Zeile nimmt.
 
 **Annahmen (Lesarten):** (1) Die Stundenleistung wird je Tierart geprüft; Eingabe ist die Leistung bei der jeweiligen Art. (2) Für
 Einhufer (in der Schwelle nicht genannt) und Ferkel (bei Schweinen oder Schafen zu zählen) ist zwischen den Schwellen `offen`.
 (3) Die Basisgebühr nach § 1 Abs 1 lit a fällt auch in großen Schlachtstätten an; § 1 Abs 2 ersetzt nur die Sätze je Tier. (4) Eine
-halbierte Gebühr, die keinen ganzen Centbetrag ergibt, ist `offen` (keine Rundungsregel).
+halbierte Gebühr, die keinen ganzen Centbetrag ergibt, ist `offen` (keine Rundungsregel). (5) Die Hausschlachtung (§ 4 Abs 5) nennt nur
+§ 1 Abs 1: in großen Schlachtstätten (§ 1 Abs 2) ist die Halbierung `offen`. (6) Für mehr als eine Probe derselben Art nennt § 4
+Abs 6 und 7 keine Bezugseinheit: `offen`.
 
 ## Nicht modelliert
 
 Die Trichinenuntersuchung in der Summe je Schlachtung (§ 1 Abs 1 lit c, Abs 2 lit b: die Bezugseinheit ist nicht genannt; die
 Sätze stehen in `Posten`), Laborkosten und Kilometer nach § 2 Abs 3 und 4, § 4 Abs 3 und 4 (nochmalige Untersuchung, zwei
-Tierärzte) und § 7 (Inkrafttreten).
+Tierärzte), die zusätzliche Gebühr für den Zeitaufwand nach § 2 Abs 3 und § 7 (Inkrafttreten).
 
 -/
 
@@ -172,10 +175,12 @@ example : grundgebuehr .basis + zuschlagKasse .basis = 1397 := gebuehr_ist_summe
 inductive Tier where
   | rind
   | einhufer
+  /-- Kalb bis 220 kg Lebendmasse; ein schwereres zählt als `rind`. -/
   | kalb
   | zuchtwild
   | schwein
   | schafZiege
+  /-- Ferkel bis 30 kg Lebendmasse; ein schwereres zählt als `schwein`. -/
   | ferkel
   /-- Reh-, Gams-, Muffel- und Damwild. -/
   | rehGamsMuffelDam
@@ -240,6 +245,7 @@ def schlachtungGebuehr (stichtag : Datum) (bundesTarif : Bool) (s : Schlachtung)
       else
         let summe := gebuehr .basis + s.anzahl * t
         if !s.hausschlachtungNurFleisch then .betrag summe
+        else if schwelleErreicht s.tier s.jeStunde = some true then .offen
         else if summe % 2 = 0 then .betrag (summe / 2) else .offen
   | e => e
 
@@ -249,11 +255,13 @@ inductive Zeitfenster where
   | samstagTag
   | samstagNacht
   | werktagNacht
+  /-- Ein Samstag, der zugleich Feiertag ist. -/
+  | samstagFeiertag
   | sonnOderFeiertag
   deriving DecidableEq, Repr
 
 /-- Erhöhung in Prozent (§ 2 Abs 1), nur auf ausdrückliches Verlangen. Werktagnacht ist hier 19:00 bis 6:00 Uhr an den Tagen außer
-Samstag. `none`: Samstagnacht, dort passen beide Sätze. -/
+Samstag. `none`: Samstagnacht und ein Feiertag am Samstag, dort passen beide Sätze. -/
 def zuschlag (aufVerlangen : Bool) (fenster : Zeitfenster) : Option Nat :=
   if aufVerlangen = false then some 0
   else match fenster with
@@ -261,6 +269,7 @@ def zuschlag (aufVerlangen : Bool) (fenster : Zeitfenster) : Option Nat :=
     | .samstagTag => some 50
     | .samstagNacht => none
     | .werktagNacht => some 100
+    | .samstagFeiertag => none
     | .sonnOderFeiertag => some 100
 
 /-- Angefangene Viertelstunden. -/
@@ -289,16 +298,17 @@ def ueberpruefungsGebuehr (stichtag : Datum) (bestaetigt : Bool) (pruefMinuten g
     if bestaetigt = false then .betrag 0
     else .betrag ((angefangeneViertel pruefMinuten + angefangeneViertel gutachtenMinuten) * 2303 + laborCent + kilometerCent)
 
-/-- Wegentschädigung des Aufsichtsorgans (§ 6): je Kilometer das amtliche Kilometergeld (Eingabe in Cent) und 23 Cent Zuschlag;
-in Betrieben nach § 64 Abs 4 LMSVG nichts (Abs 4). -/
+/-- Wegentschädigung des Aufsichtsorgans (§ 6): je Kilometer das amtliche Kilometergeld (Eingabe in Cent) und 23 Cent Zuschlag für
+den zeitlichen Mehraufwand; in Betrieben nach § 64 Abs 4 LMSVG entfällt nur das Kilometergeld (Abs 4). -/
 def wegentschaedigung (stichtag : Datum) (betrieb64 : Bool) (kilometer amtlichCent : Nat) : Ergebnis :=
   nachVerordnung stichtag false <|
-    .betrag (if betrieb64 then 0 else kilometer * (amtlichCent + 23))
+    .betrag (kilometer * ((if betrieb64 then 0 else amtlichCent) + 23))
 
 /-- Aufwandersätze für Proben (§ 4 Abs 6 und 7) und Versandkosten (§ 5, höchstens einmal je Tag). -/
 def probenAufwand (stichtag : Datum) (bakteriologisch tse : Nat) (selbstVersendet : Bool) : Ergebnis :=
   nachVerordnung stichtag false <|
-    .betrag (bakteriologisch * 1370 + tse * 684 + if selbstVersendet then 767 else 0)
+    if 1 < bakteriologisch || 1 < tse then .offen
+    else .betrag (bakteriologisch * 1370 + tse * 684 + if selbstVersendet then 767 else 0)
 
 /-! ### Beispiele und Sätze -/
 
@@ -322,11 +332,16 @@ example : jeTier ⟨2025, 12, 31⟩ false .rind 1 = .nichtImModell ∧ jeTier �
 /-- Hausschlachtung: 9,37 und 13,97 Euro sind 23,34 Euro, die Hälfte 11,67 Euro; beim Rind (29,23 Euro) ist die Hälfte offen. -/
 example : schlachtungGebuehr ⟨2026, 3, 1⟩ false ⟨.schwein, 1, 1, true, true⟩ = .betrag 1167
     ∧ schlachtungGebuehr ⟨2026, 3, 1⟩ false ⟨.rind, 1, 1, true, true⟩ = .offen
-    ∧ schlachtungGebuehr ⟨2026, 3, 1⟩ false ⟨.rind, 1, 1, false, false⟩ = .offen := by decide
+    ∧ schlachtungGebuehr ⟨2026, 3, 1⟩ false ⟨.rind, 1, 1, false, false⟩ = .offen
+    ∧ schlachtungGebuehr ⟨2026, 3, 1⟩ false ⟨.schwein, 1, 25, true, true⟩ = .offen := by decide
+
+/-- Reh in der großen Schlachtstätte 6,70 statt 4,74 Euro. -/
+example : jeTier ⟨2026, 3, 1⟩ false .rehGamsMuffelDam 19 = .betrag 474
+    ∧ jeTier ⟨2026, 3, 1⟩ false .rehGamsMuffelDam 20 = .betrag 670 := by decide
 
 /-- Der Zuschlag je Zeitfenster; ohne ausdrückliches Verlangen keiner. -/
 example : zuschlag true .samstagTag = some 50 ∧ zuschlag true .werktagNacht = some 100 ∧ zuschlag true .sonnOderFeiertag = some 100
-    ∧ zuschlag true .samstagNacht = none ∧ zuschlag false .sonnOderFeiertag = some 0 := by decide
+    ∧ zuschlag true .samstagNacht = none ∧ zuschlag true .samstagFeiertag = none ∧ zuschlag false .sonnOderFeiertag = some 0 := by decide
 
 /-- Die Kontrolle kostet an einem Tag nie mehr als 150,78 Euro. -/
 theorem kontrolle_hoechstens (d : Datum) (b : Bool) (m c : Nat) (h : kontrolle d b m = .betrag c) : c ≤ 15078 := by
@@ -348,7 +363,7 @@ example : kontrolle ⟨2026, 3, 1⟩ false 45 = .betrag 11310 ∧ kontrolle ⟨2
 example : verspaetung ⟨2026, 3, 1⟩ false 30 20 = .betrag 0 ∧ verspaetung ⟨2026, 3, 1⟩ false 31 20 = .betrag 7540
     ∧ verspaetung ⟨2026, 3, 1⟩ false 90 60 = .offen := by decide
 
-/-- Wird die Erstbeurteilung nicht bestätigt, zahlt der Verfügungsberechtigte nichts. -/
+/-- Am 1. März 2026: Wird die Erstbeurteilung nicht bestätigt, zahlt der Verfügungsberechtigte nichts, gleich wie lange geprüft wurde. -/
 theorem ueberpruefung_unbestaetigt (p g l k : Nat) :
     ueberpruefungsGebuehr ⟨2026, 3, 1⟩ false p g l k = .betrag 0 := by
   simp [ueberpruefungsGebuehr, nachVerordnung, betraegeGelten, Datum.le, Datum.lt]
@@ -358,11 +373,11 @@ example : ueberpruefungsGebuehr ⟨2026, 3, 1⟩ false 60 60 5000 100 = .betrag 
 /-- Bestätigt: je eine Viertelstunde Prüfung und Gutachten sind 46,06 Euro. -/
 example : ueberpruefungsGebuehr ⟨2026, 3, 1⟩ true 15 15 0 0 = .betrag 4606 := by decide
 
-/-- Zehn Kilometer bei 50 Cent amtlichem Kilometergeld: 7,30 Euro; im Betrieb nach § 64 Abs 4 LMSVG nichts. -/
-example : wegentschaedigung ⟨2026, 3, 1⟩ false 10 50 = .betrag 730 ∧ wegentschaedigung ⟨2026, 3, 1⟩ true 10 50 = .betrag 0 := by
+/-- Zehn Kilometer bei 50 Cent amtlichem Kilometergeld: 7,30 Euro; im Betrieb nach § 64 Abs 4 LMSVG nur die 2,30 Euro Zuschlag. -/
+example : wegentschaedigung ⟨2026, 3, 1⟩ false 10 50 = .betrag 730 ∧ wegentschaedigung ⟨2026, 3, 1⟩ true 10 50 = .betrag 230 := by
   decide
 
 /-- Eine bakteriologische und eine TSE-Probe mit eigenem Versand: 13,70, 6,84 und 7,67 Euro. -/
-example : probenAufwand ⟨2026, 3, 1⟩ 1 1 true = .betrag 2821 := by decide
+example : probenAufwand ⟨2026, 3, 1⟩ 1 1 true = .betrag 2821 ∧ probenAufwand ⟨2026, 3, 1⟩ 2 0 false = .offen := by decide
 
 end AustrianLawLean.KrntFleischUG.Tarif
