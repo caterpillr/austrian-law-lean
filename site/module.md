@@ -484,6 +484,7 @@
 | [`Alltagsfristen/KKBBG.lean`](AustrianLawLean/Alltagsfristen/KKBBG.lean) | Übersichtsseite Fristen: Kärnten, Antrag, Anzeige und Auflassung einer Kinderbetreuung (§§ 6, 8, 9 K-KBBG) | `kkbbg_antrag_vier_monate`, `kkbbg_auflassung_vier_wochen` |
 | [`Alltagsfristen/KrntHSchG.lean`](AustrianLawLean/Alltagsfristen/KrntHSchG.lean) | Übersichtsseite Fristen: Kärnten, Meldestelle und Vergeltung nach einem Hinweis (§§ 10, 17 K-HSchG) | `krnt_fristen_uebersicht` |
 | [`Alltagsfristen/KrntLPMG.lean`](AustrianLawLean/Alltagsfristen/KrntLPMG.lean) | Übersichtsseite Fristen: Kärnten, Kurs vor Ablauf und vor Neuausstellung (§ 6 Abs 9, 9a K-LPG) | `ktn_lpmg_verlaengerungsfrist`, `ktn_lpmg_neuausstellungsfrist` |
+| [`Alltagsfristen/KrntSpAG.lean`](AustrianLawLean/Alltagsfristen/KrntSpAG.lean) | Übersichtsseite Fristen: Haftungsklage je Verlust binnen drei Jahren, Meldung nach Beschlagnahme binnen vier Wochen (§§ 14, 25 K-SGAG) | `krnt_spag_fristen` |
 | [`Alltagsfristen/KrntTBWG.lean`](AustrianLawLean/Alltagsfristen/KrntTBWG.lean) | Übersichtsseite Fristen: Bankbestätigung und Anzeige für Wettunternehmen in Kärnten (§§ 1 Abs 4, 5 Abs 2 K-TBWG) | `ktbwg_bankbestaetigung_frist`, `ktbwg_anzeige_frist` |
 | [`Alltagsfristen/KSchG.lean`](AustrianLawLean/Alltagsfristen/KSchG.lean) | Übersichtsseite Fristen: Ware ohne Vereinbarung binnen 30 Tagen (§ 7a KSchG) | `kschg_lieferung_dreissig_tage` |
 | [`Alltagsfristen/KtnFLG.lean`](AustrianLawLean/Alltagsfristen/KtnFLG.lean) | Übersichtsseite Fristen: Kärnten, Kostenbeitrag bestreiten und Entschädigung beantragen (§§ 116, 17 K-FLG) | `ktnflg_fristen_uebersicht` |
@@ -499,9 +500,10 @@
 | [`Alltagsfristen/NOeSportG.lean`](AustrianLawLean/Alltagsfristen/NOeSportG.lean) | Übersichtsseite Fristen: Niederösterreich, Fortbetrieb einer Schischule (§§ 18 und 20 NÖ Sportgesetz) | `noe_sport_fortbetrieb_zwei_monate`, `noe_sport_betrieb_zwei_wochen`, `noe_sport_geschaeftsfuehrer_ein_monat` |
 | [`Alltagsfristen/NOeWVTriesting.lean`](AustrianLawLean/Alltagsfristen/NOeWVTriesting.lean) | Übersichtsseite Fristen: Veränderungsanzeige an den Triestingtal-Wasserverband (§ 29) | `triestingtal_zwei_wochen` |
 | [`Alltagsfristen/OoeAbgG.lean`](AustrianLawLean/Alltagsfristen/OoeAbgG.lean) | Übersichtsseite Fristen: Selbst zu berechnende Abgaben in Oberösterreich (§ 12 Oö. AbgG) | `ooeabgg_fuenf_tage` |
+| [`Alltagsfristen/OoeBeamteG.lean`](AustrianLawLean/Alltagsfristen/OoeBeamteG.lean) | Übersichtsseite Fristen: Karenz statt nicht voll bewilligter Teilzeit binnen einer Woche (§ 67 Abs 6 Oö. LBG) | `oolbg_karenz_statt_woche` |
 | [`Alltagsfristen/OoeHSchG.lean`](AustrianLawLean/Alltagsfristen/OoeHSchG.lean) | Übersichtsseite Fristen: Oberösterreich, Meldestelle und Vergeltung nach einem Hinweis (§§ 6, 19 Oö. HSchG) | `ooe_fristen_uebersicht` |
 | [`Alltagsfristen/OoeLuftEG.lean`](AustrianLawLean/Alltagsfristen/OoeLuftEG.lean) | Übersichtsseite Fristen: Überprüfung einer Heizung vor der Inbetriebnahme (§ 22 Oö. LuftEG 2002) | `ooelufteg_vor_inbetriebnahme` |
-| [`Alltagsfristen/OoeVaeKG.lean`](AustrianLawLean/Alltagsfristen/OoeVaeKG.lean) | Übersichtsseite Fristen: Karenzmeldungen oberösterreichischer Väter, acht Wochen nach der Geburt und drei Monate vor Ende der Karenz der Mutter (§ 2 Abs 5, § 3 Abs 3 Oö. VKG) | `ooe_vater_karenz_meldungen` |
+| [`Alltagsfristen/OoeVaeKG.lean`](AustrianLawLean/Alltagsfristen/OoeVaeKG.lean) | Übersichtsseite Fristen: Karenzmeldungen oberösterreichischer Väter, acht Wochen nach der Geburt und drei Monate vor Ende der Karenz der Mutter, Teilzeitmeldungen und Erklärung nach Ablehnung (§ 2 Abs 5, § 3 Abs 3, § 9 Abs 6, § 10 Abs 3 Oö. VKG) | `ooe_vater_karenz_meldungen`, `ooe_beamter_teilzeit_meldungen` |
 | [`Alltagsfristen/OoeVergRSG.lean`](AustrianLawLean/Alltagsfristen/OoeVergRSG.lean) | Übersichtsseite Fristen: Anfechtung, Feststellung, Folgen für den Vertrag, Einwendungen und Ausschreibung bei Vergaben in Oberösterreich | `ooe_vergabe_frist_anfechtung` |
 | [`Alltagsfristen/RPflG.lean`](AustrianLawLean/Alltagsfristen/RPflG.lean) | Übersichtsseite Fristen: Vorstellung an den Richter binnen vierzehn Tagen (§ 12 RPflG) | `rpflg_vorstellungsfrist` |
 | [`Alltagsfristen/SaatG.lean`](AustrianLawLean/Alltagsfristen/SaatG.lean) | Übersichtsseite Fristen: Verlängerung der Sortenzulassung spätestens zwei Jahre vor dem Ablauf (§ 60 Abs 3 SaatG) | `saatg_verlaengerung_zwei_jahre` |
@@ -527,6 +529,7 @@
 | [`Alltagsfristen/TirAbgG.lean`](AustrianLawLean/Alltagsfristen/TirAbgG.lean) | Übersichtsseite Fristen: Selbst zu berechnende Abgaben in Tirol (§ 9 Abs 1 Tir. AbgG) | `tirabgg_fuenf_tage` |
 | [`Alltagsfristen/TirEUBAG.lean`](AustrianLawLean/Alltagsfristen/TirEUBAG.lean) | Übersichtsseite Fristen: Anpassungslehrgang oder Ergänzungsprüfung nach der Anerkennung (§ 9 Abs 4 Tir. EU-BAG) | `tireubag_ausgleich_vier_jahre` |
 | [`Alltagsfristen/TirFeldSchG.lean`](AustrianLawLean/Alltagsfristen/TirFeldSchG.lean) | Übersichtsseite Fristen: Tirol, Beseitigungsauftrag nur vor Ablauf von fünf Jahren (§ 7 FSchG) | `tirfschg_auftrag_fuenf_jahre` |
+| [`Alltagsfristen/TirKKMG.lean`](AustrianLawLean/Alltagsfristen/TirKKMG.lean) | Übersichtsseite Fristen: Antrag der Lawinenkommission binnen eines Jahres, interner Notfallplan drei Monate vorher (§§ 13, 26 Tir. KKMG 2025) | `tir_kkmg_fristen` |
 | [`Alltagsfristen/TirVergNG.lean`](AustrianLawLean/Alltagsfristen/TirVergNG.lean) | Übersichtsseite Fristen: Anfechtung, Feststellung, Folgen für den Vertrag, Einwendungen und Ausschreibung bei Vergaben in Tirol | `tir_vergabe_frist_anfechtung` |
 | [`Alltagsfristen/TirWFG.lean`](AustrianLawLean/Alltagsfristen/TirWFG.lean) | Übersichtsseite Fristen: Tirol, Ansuchen um Wohnbauförderung (§ 19 Abs 3 TWFG 1991) | `tirwfg_ansuchen_fristen`, `tirwfg_eigenheim_frist` |
 | [`Alltagsfristen/UbG.lean`](AustrianLawLean/Alltagsfristen/UbG.lean) | Übersichtsseite Fristen: Rekurs und nachträgliche Prüfung der Unterbringung (§§ 28, 38a UbG) | `ubg_fristen_uebersicht` |
@@ -551,7 +554,10 @@
 | [`Altersgrenzen/BgldJagdG.lean`](AustrianLawLean/Altersgrenzen/BgldJagdG.lean) | Übersichtsseite Altersgrenzen: Jagdprüfung im Burgenland ab 16 (§ 63 Bgld. JagdG 2017) | `bgld_jagdpruefung_ab_sechzehn` |
 | [`Altersgrenzen/BgldJFG.lean`](AustrianLawLean/Altersgrenzen/BgldJFG.lean) | Übersichtsseite Altersgrenzen: Jugendförderung im Burgenland (§ 2 Bgld. JFG) | `bgld_jfg_alter` |
 | [`Altersgrenzen/EStG.lean`](AustrianLawLean/Altersgrenzen/EStG.lean) | Übersichtsseite Altersgrenzen: Einkommensteuer (§ 37 Abs 5 Z 3, § 105a) | `estg_betriebsaufgabe_alter_zeile`, `estg_aktivitaetsfreibetrag_alter_zeile` |
+| [`Altersgrenzen/KrntSpAG.lean`](AustrianLawLean/Altersgrenzen/KrntSpAG.lean) | Übersichtsseite Altersgrenzen: Automatensalon in Kärnten ab 18 (§ 14 K-SGAG) | `krnt_automatensalon_ab_18` |
 | [`Altersgrenzen/NOeSportG.lean`](AustrianLawLean/Altersgrenzen/NOeSportG.lean) | Übersichtsseite Altersgrenzen: NÖ Sportgesetz (§§ 15, 26, 26b, 26c) | `noe_sport_helm_alter`, `noe_sport_schilehrer_alter`, `noe_sport_schischule_alter`, `noe_sport_radhelm_alter` |
+| [`Altersgrenzen/OoeBeamteG.lean`](AustrianLawLean/Altersgrenzen/OoeBeamteG.lean) | Übersichtsseite Altersgrenzen: Teilzeit fürs Kind bis zum 8. Geburtstag (§ 67 Abs 2 Oö. LBG) | `oolbg_teilzeit_bis_8` |
+| [`Altersgrenzen/OoeVaeKG.lean`](AustrianLawLean/Altersgrenzen/OoeVaeKG.lean) | Übersichtsseite Altersgrenzen: Karenz bei Annahme oder unentgeltlicher Pflege bis zum 7. Geburtstag (§ 5 Abs 5 Oö. VKG) | `ooevkg_adoptivkarenz_bis_7` |
 | [`Altersgrenzen/SanG.lean`](AustrianLawLean/Altersgrenzen/SanG.lean) | Übersichtsseite Altersgrenzen: Sanitäter (§ 27 Abs 1 Z 1) | `sang_ausbildung_alter_zeile` |
 | [`Altersgrenzen/SbgPSMG.lean`](AustrianLawLean/Altersgrenzen/SbgPSMG.lean) | Übersichtsseite Altersgrenzen: Salzburger Pflanzenschutzmittelgesetz (§ 6 Abs 1) | `sbg_pflanzenschutz_alter_zeile` |
 | [`Altersgrenzen/SlbgWettUG.lean`](AustrianLawLean/Altersgrenzen/SlbgWettUG.lean) | Übersichtsseite Altersgrenzen: Wettkundenkarte in Salzburg und Wetten ab 18 (§§ 15 Z 12, 20 Abs 4 S.WuG) | `slbg_wettkundenkarte_ab`, `slbg_wette_ab_18` |
@@ -1300,6 +1306,8 @@
 | [`BgldFwG/Kosten.lean`](AustrianLawLean/BgldFwG/Kosten.lean) | §§ 64, 65, 82 Bgld. FwG 2019 | `antrag_feiertag_offen`, `antrag_fristen_grenzen` |
 | [`BgldFwG/Mitglieder.lean`](AustrianLawLean/BgldFwG/Mitglieder.lean) | §§ 24, 41, 68, 69, 89 Bgld. FwG 2019 | `aufnahme_verurteilung_schlaegt_offen`, `kein_regelwahljahr_schaltjahr`, `periodenende_lesarten` |
 | [`BgldGBezG/Bezuege.lean`](AustrianLawLean/BgldGBezG/Bezuege.lean) | §§ 4, 6–8, 10, 11, 17, 22 Bgld. GBezG | `buergermeisterProzentBgo_monoton` |
+| [`BgldGBezG/Nebenansprueche.lean`](AustrianLawLean/BgldGBezG/Nebenansprueche.lean) | §§ 3, 5, 9, 12–16, 18–21, 24, 25a–25c Bgld. GBezG | `zuschlag_erhoeht_gdw`, `dreissigTage_voll` |
+| [`BgldGBezG/Pension.lean`](AustrianLawLean/BgldGBezG/Pension.lean) | §§ 26, 27, 29, 35 Bgld. GBezG | `beitragssatz_nicht_steigend`, `vorsorge_summe` |
 | [`BgldGemVerbG/Organe.lean`](AustrianLawLean/BgldGemVerbG/Organe.lean) | §§ 1 Abs 3, 8, 9, 22 Bgld. Gemeindeverbandsgesetz: Mindestbesetzung der Verbandsversammlung, Wahlfristen, Beschwerdefrist | `beschwerdeFrist`, `versammlungMindestbesetzung` |
 | [`BgldGlBG/Entschaedigung.lean`](AustrianLawLean/BgldGlBG/Entschaedigung.lean) | § 22 Abs 2, § 30 Abs 3, § 32 Abs 1 bis 9, § 33 und § 40 Bgld. GADG, § 39 Abs 2 und 4 | `fristFuer`, `mindestEntschaedigung`, `ersatzBewerbung`, `beweisfolgeEntgelt` |
 | [`BgldGlBG/Verfahren.lean`](AustrianLawLean/BgldGlBG/Verfahren.lean) | §§ 14, 15, 26, 27, 32 Abs 2 und 6 bis 9, 50, 67 Abs 9 Bgld. GADG | `aufstiegErsatzBgld`, `antragKommissionBgld`, `beamtenRechtzeitigBgld`, `berichtPflichtBgld` |
@@ -3454,6 +3462,7 @@
 | [`KliBG/Anspruch.lean`](AustrianLawLean/KliBG/Anspruch.lean) | §§ 2, 9a KliBG (Anspruch, Geltendmachung) | `hauptwohnsitz_grenze`, `klibg_haft_grenze`, `geltendmachung_bis_2027` |
 | [`KliBG/Hoehe.lean`](AustrianLawLean/KliBG/Hoehe.lean) | §§ 3, 4 KliBG (Sockelbetrag und Regionalausgleich 2024) | `kategorie_monoton`, `halbcent_nur_minderjaehrig_kategorie2`, `lesarten_behindert_minderjaehrig` |
 | [`KLMG/Museum.lean`](AustrianLawLean/KLMG/Museum.lean) | § 8 Abs 3 und 4 (Entlehnung ein Jahr, Verlängerung, Ausstellung ohne Höchstdauer), § 35 Abs 1 lit b (36.500 Euro), § 29 Abs 3 (Zwölftel), § 16 Abs 1 (fünf Jahre), § 37 Abs 5 (drei Wochen), Fristkalender der Anstalt | `beispielZweiJahre`, `beispielAbs4`, `beispielErwerb` |
+| [`KLTGO/Beschluss.lean`](AustrianLawLean/KLTGO/Beschluss.lean) | K-LTGO § 68a, Beschlussarten mit Anwesenheit und Mehrheit (Auswahl) | `gueltig`, `dringlichkeit_zwei_drittel` |
 | [`KMG/Prospektpflicht.lean`](AustrianLawLean/KMG/Prospektpflicht.lean) | §§ 2, 3, 5, 12 KMG 2019, OGH RS0125643, RS0125644 | `befreit_gdw_befreiung`, `z3_genau_zwei_millionen`, `z3_zaehlt_letzte_zwoelf_monate`, `sieben_jahre_nur_z3`, `wertpapier_unter_zwei_millionen`, `veranlagung_ab_zwoelf_millionen_voller_prospekt`, `mitVO_offen_nie_pflicht`, `anlageD_nur_bei_verneinung`, `vo_nein_schlaegt_offen`, `vo_bestimmt_bleibt`, `tatfrage_grenzfaelle` |
 | [`KMG/Prospektverfahren.lean`](AustrianLawLean/KMG/Prospektverfahren.lean) | §§ 2, 6, 7, 8, 21, 22 KMG 2019 (zwei Fassungen: bis 31.12.2026 und ab 1.1.2027), OGH RS0108625, RS0108626, RS0108627 | `stand2026_keine_frist`, `ab2027_hat_frist`, `erstemission_doppelte_frist`, `nachtrag_frist_kuerzer`, `kontrollor_haftet_nur_bis_2026`, `ersatz_le_schaden`, `ruecktritt_nur_verbraucher_ohne_prospekt` |
 | [`KMG/ProspektVO.lean`](AustrianLawLean/KMG/ProspektVO.lean) | Art 1 Abs 4 lit. da bis k, Abs 6, 6a und 6b der Verordnung (EU) 2017/1129 | `litDa_weniger_bleibt` |
@@ -3490,8 +3499,12 @@
 | [`Krankenanstalten/Vergleich.lean`](AustrianLawLean/Krankenanstalten/Vergleich.lean) | § 74 StKAG, § 52 Oö. KAG 1997, § 62 SKAG, § 41a Tir KAG (Vergleich 2026) | `ooe_le_tirol`, `stmk_teurer_als_ooe` |
 | [`KrntHSchG/Hinweisgeber.lean`](AustrianLawLean/KrntHSchG/Hinweisgeber.lean) | §§ 4, 7, 10, 14, 17 Abs 2 und 3, 19 K-HSchG | `krnt_gemeinde_grenze`, `krnt_rueckmeldung_grenze`, `krnt_bestaetigung_karfreitag` |
 | [`KrntIPPC/Strafen.lean`](AustrianLawLean/KrntIPPC/Strafen.lean) | § 10 Ktn. IPPC-Anlagengesetz (Strafrahmen 10 000, 35 000 und 3 000 Euro, Gerichtsvorbehalt nach § 22 VStG, Geltung ab 1. August 2021) | `KrntIPPC.Strafen.krnt_geldstrafe_nur_wenn` |
+| [`KrntSpAG/Ausspielbewilligung.lean`](AustrianLawLean/KrntSpAG/Ausspielbewilligung.lean) | § 9 Abs 2, 5 und 7 K-SGAG: Kapital, Sicherstellung, Dauer, Maßnahmen | `krnt_sicherstellung_vom_mindestkapital`, `krnt_entzug_nur_wenn_andere_nicht_reichen` |
+| [`KrntSpAG/Massnahmen.lean`](AustrianLawLean/KrntSpAG/Massnahmen.lean) | §§ 25 bis 27 K-SGAG: Beschlagnahme, Einziehung, Herausgabe, Geld im Automaten | `krnt_keine_herausgabe_nach_strafe`, `krnt_geld_aufteilung_vollstaendig` |
+| [`KrntSpAG/Salon.lean`](AustrianLawLean/KrntSpAG/Salon.lean) | § 14 Abs 2, 4, 5, 8, 10, 13 und 14 K-SGAG: Zutritt, Spiel, Schulung, Sperre, Haftung | `krnt_spiel_ohne_ausweis_nie`, `krnt_haftung_falsche_angaben_offen`, `krnt_klagefrist_je_verlust` |
 | [`KrntSpAG/Spielautomaten.lean`](AustrianLawLean/KrntSpAG/Spielautomaten.lean) | §§ 8 Abs 2, 10 Abs 2 und 5, 12 Abs 3, 4 und 9 K-SGAG | `krnt_standort_80_meter_nein`, `krnt_standort_kuerzt_dauer` |
 | [`KrntSpAG/Spielerschutz.lean`](AustrianLawLean/KrntSpAG/Spielerschutz.lean) | § 15 Abs 1 und 3 K-SGAG | `krnt_einsatz_ueber_zehn_euro_nein`, `krnt_abkuehlung_ab_120_minuten` |
+| [`KrntSpAG/Strafen.lean`](AustrianLawLean/KrntSpAG/Strafen.lean) | §§ 34, 34a und 34c K-SGAG: Strafrahmen, Geldwäsche, Verjährung | `krnt_geldwaesche_rahmen_nutzen`, `krnt_strafrahmen_hoechst` |
 | [`KrntTBWG/Bewilligung.lean`](AustrianLawLean/KrntTBWG/Bewilligung.lean) | §§ 1, 3, 5 K-TBWG | `lesart_bank_grenze` |
 | [`KrntTBWG/Strafen.lean`](AustrianLawLean/KrntTBWG/Strafen.lean) | §§ 12, 12e K-TBWG | `lesarten_schwer_verschieden` |
 | [`KrntTBWG/Terminals.lean`](AustrianLawLean/KrntTBWG/Terminals.lean) | §§ 9a Abs 5, 12g K-TBWG (Genehmigungsfiktion, Verjährung) | `fiktion_nur_vollstaendig` |
@@ -3842,6 +3855,7 @@
 | [`Meldepflichten/SOHAG.lean`](AustrianLawLean/Meldepflichten/SOHAG.lean) | Übersichtsseite Meldepflichten: Änderungen bei der Sozialhilfe in Oberösterreich (§ 28 Abs 1 Oö. SOHAG) | `sohag_meldung_aenderung` |
 | [`Meldepflichten/StHebAG.lean`](AustrianLawLean/Meldepflichten/StHebAG.lean) | Übersichtsseite Meldepflichten: Inspektionsstelle für einen Aufzug anzeigen (§ 8 Abs 2 StHebAG) | `stmk_inspektionsstelle_sechs_monate` |
 | [`Meldepflichten/TirBSFG.lean`](AustrianLawLean/Meldepflichten/TirBSFG.lean) | Übersichtsseite Meldepflichten: Tirol, Berg- und Schiführeranwärter melden ihre Tätigkeit (§ 14 Abs 2 TBSFG) | `tirbsfg_anwaerter_melden` |
+| [`Meldepflichten/TirKKMG.lean`](AustrianLawLean/Meldepflichten/TirKKMG.lean) | Übersichtsseite Meldepflichten: Katastrophe oder Gefahr unverzüglich melden (§ 24 Abs 1, § 28 Abs 1 lit m Tir. KKMG 2025) | `tir_katastrophe_melden` |
 | [`Meldepflichten/TirTZG.lean`](AustrianLawLean/Meldepflichten/TirTZG.lean) | Übersichtsseite Meldepflichten: Besamung in Tirol (Tir. TZG 2019) | `tirtzg_anzeige_zeile`, `tirtzg_erbfehler_zeile` |
 | [`Meldepflichten/Uebersicht.lean`](AustrianLawLean/Meldepflichten/Uebersicht.lean) | Meldepflichten quer über Gesetze (Übersichtsseite) | `umzug_anmelden`, `kind_anzeige`, `umzug_ummelden`, `tod_miete` |
 | [`Meldepflichten/VbgSFG.lean`](AustrianLawLean/Meldepflichten/VbgSFG.lean) | Übersichtsseite Meldepflichten: Stiftungen in Vorarlberg (§§ 9, 11) | `vbg_stiftung_organwechsel`, `vbg_stiftung_unterlagen` |
@@ -4238,6 +4252,7 @@
 | [`OoeAWG/Tatbestaende.lean`](AustrianLawLean/OoeAWG/Tatbestaende.lean) | § 25 Abs 1 bis 3a Oö AWG 2009 (Tatbestände) | `absatz`, `strafrahmen`, `abbruchTat`, `konzeptTat` |
 | [`OoeAWG/Veranstaltung.lean`](AustrianLawLean/OoeAWG/Veranstaltung.lean) | § 4a Oö AWG 2009 (Veranstaltungen) | `mehrwegPflicht`, `konzeptPflicht`, `speiseGeschirrZulaessig`, `konzeptInhalt` |
 | [`OoeBauO/Querschnitt.lean`](AustrianLawLean/OoeBauO/Querschnitt.lean) | §§ 24, 25, 26 Oö. BauO 1994 | `gartenhaus_randfaelle`, `pool_volumen_egal`, `carport_randfaelle` |
+| [`OoeBeamteG/Teilzeit.lean`](AustrianLawLean/OoeBeamteG/Teilzeit.lean) | §§ 67 bis 70 Oö. LBG (Teilzeit fürs Kind), VwGH Ra 2014/12/0017 | `oolbg_anspruch_beispiele`, `karenzStatt_grenzen` |
 | [`OoeBQAG/Fristen.lean`](AustrianLawLean/OoeBQAG/Fristen.lean) | §§ 11, 15, 20, 21 Oö. BQAG | `anerkennungEntschieden`, `ausweisNiederlassung`, `ausweisDienstleistung`, `pruefungEntschieden`, `zulaessigNachFristablauf` |
 | [`OoeBZG/Bienenstand.lean`](AustrianLawLean/OoeBZG/Bienenstand.lean) | §§ 3, 8, 9 Oö. Bienenzuchtgesetz | `ooe_heim_grenzen`, `ooe_vereinbarung_hilft_nicht_gegen_beeintraechtigung` |
 | [`OoeBZG/Strafen.lean`](AustrianLawLean/OoeBZG/Strafen.lean) | § 17 Oö. Bienenzuchtgesetz | `ooe_strafrahmen` |
@@ -4359,7 +4374,9 @@
 | [`OoeTZG/Besamung.lean`](AustrianLawLean/OoeTZG/Besamung.lean) | §§ 9, 12, 21 Oö. Tierzuchtgesetz 2019 (Besamerinnen, Verlässlichkeit, Anzeige, Samen, Aufbewahrung) | `eigenbestand_fremd` |
 | [`OoeTZG/Strafen.lean`](AustrianLawLean/OoeTZG/Strafen.lean) | § 20 Oö. TZG 2019 (Strafrahmen, Behörde) | `strafparagraph` |
 | [`OoeTZG/Zucht.lean`](AustrianLawLean/OoeTZG/Zucht.lean) | §§ 2, 3, 7 Oö. Tierzuchtgesetz 2019 (Anerkennung, Fiktion nach vier Wochen, Belegschein) | `ooe_anerkennung_ohne_sitz` |
+| [`OoeVaeKG/Adoption.lean`](AustrianLawLean/OoeVaeKG/Adoption.lean) | §§ 5, 6, 8a, 11, 12 Abs 3 und 4 Oö. VKG (Adoption, Verhinderung, Beschäftigung, Definitivstellung), keine Entscheidung | `karenzStufe_grenzen`, `endeBeiBeginnMitUebernahme_beispiele`, `beschaeftigungNichtUeberAliquot` |
 | [`OoeVaeKG/Karenz.lean`](AustrianLawLean/OoeVaeKG/Karenz.lean) | §§ 2, 3, 4 Abs 1, 12 Abs 1 Oö. VKG (Väter-Karenz), keine Entscheidung | `frueheste_beispiele`, `karenzEnde_beispiele`, `aufschubZeitlichMoeglich` |
+| [`OoeVaeKG/Teilzeit.lean`](AustrianLawLean/OoeVaeKG/Teilzeit.lean) | §§ 9, 10, 16 Oö. VKG (Teilzeit des Beamten), keine Entscheidung | `ooevaekg_teilzeit_monate_beispiele`, `unter_haelfte_grenze`, `nachAblehnung` |
 | [`OoeVergaberechtsschutz/Fristen.lean`](AustrianLawLean/OoeVergaberechtsschutz/Fristen.lean) | §§ 3, 4 Abs 1 und 2, 6 Abs 3, 13, 16 Abs 9 und 10, 20, 21, 21a Abs 2 OÖ Vergaberechtsschutzgesetz 2006: Antrags-, Einwendungs-, Feststellungs- und Entscheidungsfristen, Mutwillensstrafe | `oo_feststellung_sechs_monate`, `oo_abs9_bieter_beispiel` |
 | [`OoeWBFG/Beihilfe.lean`](AustrianLawLean/OoeWBFG/Beihilfe.lean) | §§ 23 bis 25, 27 Abs 1 und 2 Oö. WBFG 1993 | `aenderung_pflicht_seit_2021`, `ohne_einkommen_unzulaessig`, `hoehe_nie_ueber_anrechenbar` |
 | [`OoeWBFG/FoerderbarePerson.lean`](AustrianLawLean/OoeWBFG/FoerderbarePerson.lean) | § 2 Z 12 und 13, § 6 Abs 9 bis 14 Oö. WBFG 1993 | `gleichbehandelt_ohne_nachweise`, `ausnahmen_nicht_fuer_hauptwohnsitz` |
@@ -4835,6 +4852,7 @@
 | [`SlbgWettUG/Wettkunden.lean`](AustrianLawLean/SlbgWettUG/Wettkunden.lean) | §§ 15, 16 Abs 4, 18 Abs 1, 20 Abs 4, 21, 24c, 24l, 40 Abs 2 S.WuG | `slbg_einsatz_grenze`, `slbg_zustimmung_fiktion` |
 | [`SlbgWettUG/Wettunternehmer.lean`](AustrianLawLean/SlbgWettUG/Wettunternehmer.lean) | §§ 8, 19 Abs 1 und 2, 21 Abs 4 S.WuG | `slbg_kredit_elf_monate_nein`, `slbg_sperre_sechs_monate` |
 | [`SlbgWettUG/Zuverlaessigkeit.lean`](AustrianLawLean/SlbgWettUG/Zuverlaessigkeit.lean) | § 7 S.WuG | `slbg_zuverlaessigkeit_grenze_z1`, `slbg_zuverlaessigkeit_eingriff_reicht` |
+| [`SLTGOG/Beschluss.lean`](AustrianLawLean/SLTGOG/Beschluss.lean) | LGO Salzburg § 37, § 29 Abs 6, § 41 Abs 1: Beschlussarten mit Anwesenheit und Mehrheit | `gueltig`, `verfassungGueltig` |
 | [`SMG/Anzeigepflicht.lean`](AustrianLawLean/SMG/Anzeigepflicht.lean) | § 14 SMG (Anzeigepflicht der Gesundheitsbehörde) | `smgOhneVerweigerungKeineAnzeige`, `smgUntersuchungVerweigert`, `smgStellungnahmeStatt`, `smgSubstitutionsmeldungSchuetzt` |
 | [`SMG/Aufschub.lean`](AustrianLawLean/SMG/Aufschub.lean) | § 39 SMG, OGH RS0132035, RS0133637 | `smg39Dauer`, `smg39AntragUebernahme`, `smg39Gefaehrlichkeit`, `smg39WiderrufBrauchtGebotenheit` |
 | [`SMG/Auskunft.lean`](AustrianLawLean/SMG/Auskunft.lean) | § 42 SMG, § 6 TilgG | `smg42Grenze` |
@@ -5197,6 +5215,8 @@
 | [`StmkLBG/Totenbeschau.lean`](AustrianLawLean/StmkLBG/Totenbeschau.lean) | §§ 3, 6, 8, 9, 12, 13, 17, 18, 25 StLBG (Steiermark) | `siedlung_nie_hausaufbahrung` (ausgewiesen), `kind_ohne_ausschluss` (ausgewiesen) |
 | [`StmkLBG/Ueberfuehrung.lean`](AustrianLawLean/StmkLBG/Ueberfuehrung.lean) | §§ 19, 20, 22, 26, 27, 28, 31 StLBG (Steiermark) | `bewilligung_gebunden`, `sarg_erde_gruft_feuer`, `metallsarg_erde_gruft` (ausgewiesen) |
 | [`StmkLDHG/Kommissionen.lean`](AustrianLawLean/StmkLDHG/Kommissionen.lean) | §§ 12, 14, 18, 22 Steiermärkisches Landeslehrer-Diensthoheitsgesetz 1966 | `lfGleichstandVorsitz` |
+| [`StmkLSRG/Landessanitaetsrat.lean`](AustrianLawLean/StmkLSRG/Landessanitaetsrat.lean) | §§ 2, 3, 5, 6, 7 Landessanitätsratsgesetz Steiermark | `beschlussfaehig`, `beschlossen`, `umlaufBeschlossen` |
+| [`StmkLTGO/Beschluss.lean`](AustrianLawLean/StmkLTGO/Beschluss.lean) | GO Landtag Steiermark § 58, § 34 Abs 2, § 31 Abs 1: Beschluss, Ausschuss und Untersuchungsausschuss | `landtagGueltig`, `ausschussBeschlussfaehig`, `untersuchungsEinsetzbar` |
 | [`StmkLTWO/Wahlrecht.lean`](AustrianLawLean/StmkLTWO/Wahlrecht.lean) | §§ 20, 37 LTWO Steiermark, Art 3 L-VG (Wahlrecht) | `stmk_lt_ohne_hauptwohnsitz_nichts` |
 | [`StmkOBG/Bewilligung.lean`](AustrianLawLean/StmkOBG/Bewilligung.lean) | §§ 1, 3, 5, 7, 8 Steiermärkisches Ortsbildgesetz 1977 | `unzulaessiger_eingriff_wird_rueckgaengig`, `erteilung_ja_gdw` |
 | [`StmkOBG/Strafen.lean`](AustrianLawLean/StmkOBG/Strafen.lean) | § 18 Steiermärkisches Ortsbildgesetz 1977 | `StmkOBG.Strafen.hoechststrafe` |
@@ -5243,6 +5263,9 @@
 | [`StmkVolksrechteG/GemeindeAbstimmung.lean`](AustrianLawLean/StmkVolksrechteG/GemeindeAbstimmung.lean) | §§ 130, 137 bis 142, 145, 152 bis 154 Stmk VolksrechteG (Volksabstimmung in der Gemeinde) | `zettel_widerspruch_ungueltig`, `beschluss_gilt_grenze` |
 | [`StmkVolksrechteG/GemeindeBefragung.lean`](AustrianLawLean/StmkVolksrechteG/GemeindeBefragung.lean) | §§ 155 bis 158, 163, 167, 174 und 175 Stmk VolksrechteG (Volksbefragung in der Gemeinde), zwei VwGH- und zwei LVwG-Entscheidungen | `zwei_fragen_unzulaessig`, `fertig_genehmigtes_projekt`, `befragung_schwellen_grenze` |
 | [`StmkVolksrechteG/Initiative.lean`](AustrianLawLean/StmkVolksrechteG/Initiative.lean) | §§ 116 bis 123 Stmk VolksrechteG (Initiative in der Gemeinde) | `kleiner_ortsteil_keine_initiative`, `schwelleGemeinde_hoechstens_10000`, `ergaenzung_beide_beginne` |
+| [`StmkVolksrechteG/LandesBefragung.lean`](AustrianLawLean/StmkVolksrechteG/LandesBefragung.lean) | §§ 82 bis 98, 107, 108 Stmk VolksrechteG (Volksbefragung des Landes) | `befragung_land_grenzen`, `stmkvolksrechteg_drittel_genau`, `frage_zulaessig_land_grenze` |
+| [`StmkVolksrechteG/LandesEingaben.lean`](AustrianLawLean/StmkVolksrechteG/LandesEingaben.lean) | §§ 110, 111, 114, 115 Stmk VolksrechteG (Petitionen und Beschwerden an das Land) | `eingabe_land_grenze`, `weiterleitung_grenze` |
+| [`StmkVolksrechteG/LandesEinspruch.lean`](AustrianLawLean/StmkVolksrechteG/LandesEinspruch.lean) | §§ 14 bis 18, 34, 35, 37, 38, 79, 80 Stmk VolksrechteG (Landesebene) | `stmkvolksrechteg_einleitung_grenzen`, `bezirk_nie_ueber_hoechstzahl`, `einspruch_land_grenzen` |
 | [`StmkVolksrechteG/Versammlung.lean`](AustrianLawLean/StmkVolksrechteG/Versammlung.lean) | §§ 177 bis 179, 181, 182, 185 und 186 Stmk VolksrechteG (Gemeindeversammlung, Eingaben, Beschwerden) | `versammlung_teil_bis_300`, `erlaeuterung_beschwerde_grenze` |
 | [`StmkVolksrechteG/Volksrechte.lean`](AustrianLawLean/StmkVolksrechteG/Volksrechte.lean) | §§ 14, 18, 20, 40, 42, 52, 55, 58, 59, 63, 67, 70, 81, 190 Stmk VolksrechteG, keine eigenen Rechtssätze | `eintragung_ende_grenze`, `abstimmungstag_frist_grenze`, `gleichstand_offen_stmk_volksrechte` |
 | [`StmkWFG/Beguenstigte.lean`](AustrianLawLean/StmkWFG/Beguenstigte.lean) | § 2 Z 9, 12, 13 und § 35 Abs 2 Stmk WFG 1993 samt Einkommensgrenzen der Verordnungen | `lesarten_unterscheiden_stmk_wfg`, `ab_fuenf_stufen_keine_foerderung`, `angefangene_stufe_offen` |
@@ -5710,8 +5733,12 @@
 | [`TirKAG/Gebuehren.lean`](AustrianLawLean/TirKAG/Gebuehren.lean) | §§ 30, 40a, 41, 43 und 44 Tir KAG (Sonderklasse, Begleitgebühr, Honorare, Einbringung) | `pool_bei_mindestanteil`, `verzugszinsen_grenze_tir` |
 | [`TirKAG/Kostenbeitrag.lean`](AustrianLawLean/TirKAG/Kostenbeitrag.lean) | § 41a Tir KAG (Kostenbeitrag je Pflegetag) | `tirol_hoechstens_2026` |
 | [`TirKAG/Patient.lean`](AustrianLawLean/TirKAG/Patient.lean) | §§ 15, 33 bis 38 und 59 Tir KAG (Aufbewahrung, Aufnahme, Entlassung, Obduktion, Ambulanz) | `entlassung_faelle_tir`, `aufnahme_faelle_tir` |
-| [`TirKKMG/Strafen.lean`](AustrianLawLean/TirKKMG/Strafen.lean) | § 28 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `vu_lit_a_ohne_grund_nein`, `tir_hoechstbetrag_cent` |
-| [`TirKKMG/Verguetung.lean`](AustrianLawLean/TirKKMG/Verguetung.lean) | § 26 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `anspruch_verdienstentgang`, `antrag_grenze_tirKKMG` |
+| [`TirKKMG/Kraefte.lean`](AustrianLawLean/TirKKMG/Kraefte.lean) | §§ 4 bis 6, 17, 19 und 24 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `kommission_einrichten`, `polizei_einsatzleitung_nie_sicher` |
+| [`TirKKMG/Lagebild.lean`](AustrianLawLean/TirKKMG/Lagebild.lean) | §§ 25 und 30 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `lagebild_dauer_grenze`, `meldepflicht_vor_august` |
+| [`TirKKMG/Notfallplaene.lean`](AustrianLawLean/TirKKMG/Notfallplaene.lean) | §§ 12 bis 14 und 20 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `notfallplan_vorlauf_grenzen`, `verordnung_endet` |
+| [`TirKKMG/Strafen.lean`](AustrianLawLean/TirKKMG/Strafen.lean) | § 28 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `vu_lit_a_ohne_grund_nein`, `tir_hoechstbetrag_cent`, `haushalt_vorrat_ohne_strafe` |
+| [`TirKKMG/Stufen.lean`](AustrianLawLean/TirKKMG/Stufen.lean) | §§ 2 und 3 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `gross_grenzen`, `stufe_oertlich_braucht_beides` |
+| [`TirKKMG/Verguetung.lean`](AustrianLawLean/TirKKMG/Verguetung.lean) | § 26 Tiroler Krisen- und Katastrophenmanagementgesetz 2025 | `anspruch_verdienstentgang`, `antrag_grenze_tirKKMG`, `antrag_jahr_grenze` |
 | [`TirLDHG/Kommissionen.lean`](AustrianLawLean/TirLDHG/Kommissionen.lean) | §§ 13, 14, 15, 17 Lehrer-Diensthoheitsgesetz 2014 (Tirol) | `beschlussfaehig_nie_ja` |
 | [`TirLFG/Kosten.lean`](AustrianLawLean/TirLFG/Kosten.lean) | §§ 23, 26, 28 LFG 2001 | `pflicht_beispiele`, `verdienstentgang_beispiele` |
 | [`TirLFG/Mitglieder.lean`](AustrianLawLean/TirLFG/Mitglieder.lean) | §§ 2, 4, 5, 6, 17 LFG 2001 | `aktivdienst_jahresende`, `aktivdienst_erster_jaenner`, `amtsende_frueher`, `mindeststaerke_monoton` |
@@ -6418,6 +6445,8 @@
 | [`VKG/Meldungen.lean`](AustrianLawLean/VKG/Meldungen.lean) | §§ 1a Abs 3, 2 Abs 5, 3 Abs 3 VKG | `vkg_mitteilungsfristen`, `fruehgeburt_beispiele`, `karenz_teilung_vater` |
 | [`VKrG/Verbraucherkredit.lean`](AustrianLawLean/VKrG/Verbraucherkredit.lean) | §§ 25, 28, 29 VKrG 2026, OGH RS0129532 (Analogie) | `ruecktritt_nach_frist`, `spaetere_info_verlaengert`, `hoechstfrist_gilt_immer`, `ruecktritt_ohne_belehrung_unbefristet`, `kuendigungsfrist_ueber_ein_monat_unwirksam`, `bis_10000_keine_entschaedigung`, `entschaedigung_hoechstens_ein_prozent` |
 | [`VKrG/Vertragsform.lean`](AustrianLawLean/VKrG/Vertragsform.lean) | § 20 Abs 1 VKrG 2026 (Kreditvertrag auf dauerhaftem Datenträger, ohne Folge für die Wirksamkeit) | `form_beruehrt_wirksamkeit_nicht` |
+| [`VlbgLRH/Berichte.lean`](AustrianLawLean/VlbgLRH/Berichte.lean) | §§ 5, 5a Landes-Rechnungshof Vorarlberg (Berichtspflichten, Veröffentlichung, Zwei-Tage- und Zwei-Monats-Frist, Zwölf-Monats-Frist) | `beispiel_vlrh_veroeffentlichung`, `beispiel_vlrh_landtag_zwei_tage`, `beispiel_vlrh_bericht_zwoelf`, `beispiel_vlrh_gemeinde_zwei_monate` |
+| [`VlbgLVB/Empfehlungen.lean`](AustrianLawLean/VlbgLVB/Empfehlungen.lean) | § 3 Abs 2 Landesvolksanwalt (Zwei-Monats-Frist für das Entsprechen von Empfehlungen) | `beispiel_lvb_frist_samstag`, `beispiel_lvb_frist_klemme` |
 | [`VlbgPKSG/Entschaedigung.lean`](AustrianLawLean/VlbgPKSG/Entschaedigung.lean) | § 5a und § 13 Abs 2 Vorarlberger Patienten- und Klientenschutzgesetz (Entschädigung, Grenzen 5 000 und 45 000 Euro, Sperre, Rückzahlung) | `beispiel_vlbg_hoechstgrenze`, `beispiel_vlbg_schaden_vor_2001` |
 | [`VlbgSAG/Ablosung.lean`](AustrianLawLean/VlbgSAG/Ablosung.lean) | §§ 2, 5, 8 Abs 3, 6 und 7, 14, 15 Abs 1 und 2 Servituten-Ablösungsgesetz (Vorarlberg): Ablösung in Geld, Genehmigung, Fristen und Deckel | `vlbgsag_zulaessig_nie_ja`, `halb_groesste` |
 | [`VlbgTZG/Besamung.lean`](AustrianLawLean/VlbgTZG/Besamung.lean) | §§ 12, 13, 27 Tierzuchtgesetz (Vorarlberg) (Besamende Personen, Verlässlichkeit, Anzeige, Samen, Aufbewahrung, vorübergehende Tätigkeit) | `eigenbestand_fremd` |

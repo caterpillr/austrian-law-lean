@@ -95,17 +95,19 @@ Für die modellierten Bestimmungen liegt damit keine Rechtsprechung vor, die ein
 
 ## Nicht modelliert
 
-* § 15 Abs 3 (Initiativrecht, 85.000 Unterstützer), § 14 Abs 1 und 2 (Ausschlüsse, Form), § 16 Abs 1 (1.700 Unterschriften und Nachreichfrist des § 18 Abs 3), § 16 Abs 2, §§ 46 bis 51 (Initiative, Gemeindeinitiative: gleiche Mechanik, nicht gesondert modelliert).
-* § 16 Abs 1 bis 6 (Form des Einleitungsantrags, Stimmrechtsbestätigung), § 17 (Antragslisten), § 19 (Verordnung), § 21 bis § 39 (Eintragungsverfahren,
-  Zulassung, Einspruch, Ermittlung, Vorlage an den Landtag): Verfahrensregeln ohne eigene Rechtsfolge im Modell, mit Ausnahme der Frist und der Schwelle.
+Die Volksbefragung des Landes (§§ 82 bis 108) steht im Modul `LandesBefragung`, Gegenstand, Unterstützungen, Einleitungsantrag, Einspruch
+und Landtagsfrist (§§ 14 bis 18, 34, 35, 37, 38, 79, 80) im Modul `LandesEinspruch`, Petitions- und Beschwerderecht (§§ 110 bis 115) im
+Modul `LandesEingaben`; die Gemeindeebene (§§ 116 bis 186) in eigenen Modulen.
+
+* §§ 46 bis 51 (Gemeindeinitiative auf Landesebene: gleiche Mechanik, nicht gesondert modelliert).
+* § 19 (Verordnung), §§ 21 bis 33 (Eintragungsverfahren, Ermittlung), § 36 und § 39 (Übermittlung, Behandlung).
 * § 22 (Stimmrecht zur Eintragung, Stichtag am letzten Tag der Eintragungsfrist; Abs 2: Unterstützung des Einleitungsantrags zählt als
   Eintragung): Eingabe, nicht modelliert.
 * § 57 (Unterschriften mehrerer Anträge werden zusammengezählt): nicht modelliert, die Eingabe ist die Summe.
 * §§ 41, 43 bis 45 (Antrag, Verordnung und Verfahren nach dem Volksbegehren; § 40 ist modelliert), §§ 53, 54, 56, 57 (Information, Antrag, Mehrfachanträge), § 61 bis § 62 (Verordnung, Auflage),
   § 64 (Bundesregierung: Einspruch oder Zustimmung; die Anordnung wird zurückgestellt oder unterbleibt), §§ 65 bis 77 ohne § 67 Abs 2 (`auflageRechtzeitig`) und § 70 (`gueltig`): Abstimmungsverfahren, Ermittlung, Feststellung. Ausnahme nach Art 72 Abs 2 und 3 L-VG (§ 52 Abs 2) ist keine Eingabe; nichtamtliche Zettel nicht modelliert.
-* §§ 78 bis 80 (Ergebnis, Einspruch binnen vier Wochen mit mindestens 200 Stimmberechtigten, Entscheidung) und von § 81 alles außer der
-  Frage, welcher Beschluss kundzumachen ist (`kundzumachen`): nicht modelliert.
-* §§ 82 bis 195 (Volksbefragung, Gemeindeebene, Kosten, Strafen): nicht modelliert, ausgenommen die Fristregel des § 190.
+* § 78 (Verlautbarung) und von § 81 alles außer der Frage, welcher Beschluss kundzumachen ist (`kundzumachen`): nicht modelliert.
+* §§ 187 bis 195 (Schlussbestimmungen, Kosten): nicht modelliert, ausgenommen die Fristregel des § 190.
 
 Keine Rechtsauskunft. Siehe README.
 -/

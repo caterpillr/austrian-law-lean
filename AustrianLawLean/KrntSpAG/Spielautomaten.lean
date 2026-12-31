@@ -54,10 +54,8 @@ Für Bewilligungen, Standorte oder Taten vor diesen Tagen macht das Modell keine
 
 ## Rechtsprechung
 
-* Suche im Zwischenspeicher (Stand 29. Dezember 2026, `judikatur "Spiel- und GlücksspielautomatenG Krnt" --gericht Vwgh`, 5 Treffer):
-  ECLI:AT:VWGH:2025:RA2022060032 (und die Teile .L02 bis .L05) und ECLI:AT:VWGH:2022:RO2018060020 betreffen § 25 Abs 4 und die
-  Beschlagnahme. Die Lvwg-Treffer zu § 8 betreffen das Baurecht oder andere Gesetze. Keine Entscheidung zu § 8 Abs 2, § 10 Abs 5,
-  § 12 Abs 3, Abs 4 und Abs 9 im Zwischenspeicher.
+* Gesucht (31. Dezember 2026): VwGH-Rechtssätze zur Norm ‚Spiel- und GlücksspielautomatenG Krnt‘, 5 Treffer, alle zu Ro 2014/02/0026
+  (§ 1 Abs 6 und § 9, nicht zu § 8, § 10 oder § 12). Die Entscheidungstexte und die Landesverwaltungsgerichte sind nicht abgefragt.
 * Daraus folgt: keine Auslegung durch ein Höchstgericht. Die Lesarten oben sind Lesarten des Wortlauts.
 
 ## Nicht modelliert
