@@ -125,3 +125,9 @@ ist eingemischt. Geändert:
   `kein29_nur_ohne_belastung_mit_ruecklage`.
 * **Seite Meldepflicht:** Satz „Länger als geplant“ sprachlich berichtigt.
 * **PLAN.md:** Zahl der Bilder (fünf und neun).
+
+Prüfungen auf diesem Stand (`8ff7dcad2`, danach nur dieser Absatz): `--wfail` für die Diagramm-Module, die geänderten Module und ihre
+Importeure in Ordnung; Bildvergleich mit Lean stimmt. 69 Prüfungen ohne Lean, zwei nicht sauber, beide in Stellen, die dieser Zweig
+nicht ändert: `hinweise` (6 alte Zeilen in `CORRECTIONS.md`) und `stellen --streng` (26 Sätze in den Ausnahmen-Modulen von
+Oberösterreich und Niederösterreich). `stellen`: 0 Fehler, 219 Warnungen, keine in einem geänderten Modul. `vorpruefung`: 5 Hinweise.
+PR #1598 kam danach auf `main` und ist nicht eingemischt.
