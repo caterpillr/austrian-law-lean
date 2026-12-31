@@ -1,0 +1,24 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20001504",
+  "indizes": [
+    "21 Veranstaltungswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Vlbg Spielapparate-AusnahmeV",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20001504",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LVB40038643",
+      "hash": "sha256:ce98cbd32669e2334cd84899df1f534b9ca8329d7641e2a43492117625451f46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgSpielG/Ausnahmen.lean",
+        "AustrianLawLean/Fragen/Spielapparate.lean"
+      ]
+    }
+  ]
+}

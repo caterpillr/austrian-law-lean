@@ -1,0 +1,196 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000256",
+  "indizes": [
+    "21 Veranstaltungswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Vlbg SpielapparateG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000256",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LVB40042240",
+      "hash": "sha256:52a57dd061627897ee99e7588217be32e30ea03eea05e3a52f0bdb118932e4cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgSpielG/Geldspielapparat.lean",
+        "AustrianLawLean/Fragen/Spielapparate.lean"
+      ],
+      "historisch": [
+        "LVB40003515",
+        "LVB40025583",
+        "LVB40025582"
+      ]
+    },
+    {
+      "kurz": "Vlbg SpielapparateG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000256",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LVB40042241",
+      "hash": "sha256:d999aa04cb0089ae17e5291831ffd9bc9445d249184164e5cab0ed0dd9705527",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgSpielG/Bewilligung.lean",
+        "AustrianLawLean/Fragen/Spielapparate.lean"
+      ],
+      "historisch": [
+        "LVB40003517"
+      ]
+    },
+    {
+      "kurz": "Vlbg SpielapparateG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000256",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LVB40003518",
+      "hash": "sha256:d25bd439dfc24ef19415cd6631d5548d024130a05f8013e58e2eaef782cdb32f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Fragen/Spielapparate.lean",
+        "AustrianLawLean/VbgSpielG/Ausnahmen.lean",
+        "AustrianLawLean/VbgSpielG/Geldspielapparat.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg SpielapparateG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000256",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LVB40003519",
+      "hash": "sha256:00012bdd1f5a049faa6ae9c04438f5d6ebbeef0f0449d4c84d5e6cb68bc8f390",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgSpielG/Geldspielapparat.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg SpielapparateG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000256",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LVB40003524",
+      "hash": "sha256:cedf0b6c949dad1d833728f203ba0786f5b297c611e27d6e200220fa55128d7e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgSpielG/Strafen.lean",
+        "AustrianLawLean/Fragen/Spielapparate.lean"
+      ],
+      "historisch": [
+        "LVB40025593",
+        "LVB40025592",
+        "LVB40025591",
+        "LVB40025590"
+      ]
+    },
+    {
+      "kurz": "Vlbg SpielapparateG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000256",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LVB40042242",
+      "hash": "sha256:a5b68104ceebf72bafc54a9410218879cabd94c899b0d6388e472931e903c4c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgSpielG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg SpielapparateG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000256",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LVB40003521",
+      "hash": "sha256:2de71eb08d7420d5687fe215b2f293604cc68204e8f2e1ecaeb44dee1d789602",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgSpielG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg SpielapparateG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000256",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LVB40042243",
+      "hash": "sha256:ca0449836dfed480621f997ac5f1730258d3f20fedf5e79218fa78d0e5bfae60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgSpielG/Betrieb.lean",
+        "AustrianLawLean/Fragen/Spielapparate.lean",
+        "AustrianLawLean/Alltagsfristen/VbgSpielG.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg SpielapparateG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000256",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LVB40003523",
+      "hash": "sha256:afb5be182db275aa23c60e3e062a6b25bf8811dfd0c12e34e1b30046877b50b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgSpielG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg SpielapparateG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000256",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LVB40042244",
+      "hash": "sha256:cc08470c6cb80c79dc7c4cf4508ed3b0a2352c242510be72f7814b588b3b90a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgSpielG/Betrieb.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Vlbg SpielapparateG §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VbgSpielG/Geldspielapparat.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Vlbg SpielapparateG §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VbgSpielG/Bewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Vlbg SpielapparateG §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VbgSpielG/Strafen.lean"
+      ]
+    }
+  ]
+}
