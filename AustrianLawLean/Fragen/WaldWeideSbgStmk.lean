@@ -19,29 +19,29 @@ open AustrianLawLean.StmkEinfG.Ablosung (preisAntragStmk gegenleistungKapitalOhn
 /-! ## Salzburg (ab 1. Jänner 2027) -/
 
 /-- **Frage:** Sie haben in Salzburg ein Holzbezugsrecht und es seit 30 Jahren nicht genutzt. Ist es deshalb verjährt?
-    **Antwort:** Nein. Nach § 2 Abs 3 des Salzburger Einforstungsrechtegesetzes 2027 (ab 1. Jänner 2027) verjähren Einforstungsrechte
-    durch Nichtausübung nicht. Ob eine nicht angemeldete Holzmenge eines Jahres verfallen ist, sagt dieser Satz nicht; darüber kann die
-    Regulierungsurkunde bestimmen. -/
+    **Antwort:** Nein, Ihr Recht verjährt durch Nichtnutzung nicht (§ 2 Abs 3 Salzburger Einforstungsrechtegesetz 2027, ab 1. Jänner 2027;
+    das galt schon bisher). Ob eine nicht angemeldete Holzmenge eines Jahres verfallen ist, ist damit nicht entschieden: Das kann in Ihrer
+    Regulierungsurkunde stehen. Sehen Sie dort nach, bevor Sie Holz nachfordern. -/
 theorem frage_sbg_verjaehrung :
     AustrianLawLean.SbgSERG.Bestand.verjaehrungDurchNichtausuebung ⟨2027, 1, 1⟩ 30 = some .nein := by decide
 
-/-- **Frage:** Ihr eingeforsteter Stall in Salzburg ist abgebrannt. Sie haben ihn wieder aufgebaut, bevor Sie den Schaden gemeldet haben.
-Bekommen Sie noch Holz dafür?
-    **Antwort:** Nein. Ist die Baulichkeit vor der Meldung wiederhergestellt worden, erlischt der Anspruch für diesen Fall (§ 49 Abs 9
-    Salzburger Einforstungsrechtegesetz 2027, ab 1. Jänner 2027). Melden Sie einen Brand binnen eines Monats ab Kenntnis. -/
+/-- **Frage:** Ihr Stall mit Holzbezugsrecht in Salzburg ist 2027 abgebrannt. Sie haben ihn wieder aufgebaut, bevor Sie den Schaden gemeldet
+haben. Bekommen Sie noch Holz dafür?
+    **Antwort:** Nein. War der Stall vor der Meldung wiederhergestellt, erlischt Ihr Anspruch für diesen Brand (§ 49 Abs 9 Salzburger
+    Einforstungsrechtegesetz 2027). Melden Sie künftig einen Schaden binnen eines Monats ab Kenntnis beim Waldeigentümer und bauen Sie erst
+    danach wieder auf. -/
 theorem frage_sbg_elementar :
     AustrianLawLean.SbgSERG.Verfahren.elementarAnspruch ⟨2027, 10, 1⟩ 2027 true ⟨2027, 9, 1⟩ = some .nein := by decide +kernel
 
-/-- **Frage:** Die verpflichtete Seite will Ihr Holzrecht in Salzburg in Geld ablösen. Der Wald deckt die Bezüge, Sie brauchen das Recht
-weiter und haben nichts vereinbart. Geht das?
-    **Antwort:** Nein. Ab 1. Jänner 2027 ist eine Ablösung in Geld nur zulässig, wenn der Grund die Bezüge dauernd nicht decken kann, das
-    Recht dauernd entbehrlich ist oder Sie es vereinbaren (§ 34 Salzburger Einforstungsrechtegesetz 2027). Bis 31. Dezember 2026 gilt
-    das bisherige Gesetz, das statt der Vereinbarung den dauernden Ersatz als Grund nennt. -/
+/-- **Frage:** Der Waldeigentümer will Ihr Holzrecht in Salzburg in Geld ablösen. Der Wald deckt die Bezüge, Sie brauchen das Holz weiter und
+haben nichts vereinbart. Geht das?
+    **Antwort:** Nach § 34 Salzburger Einforstungsrechtegesetz 2027 nein, solange der Wald Ihre Bezüge decken kann, Sie das Recht brauchen und
+    nichts vereinbart ist. Anderes gilt, wenn ein Haus mit Holzbezugsrecht verfallen oder aufgelassen ist und die Frist abgelaufen ist (dann
+    Geld auf Antrag, § 7 Abs 4 und 5), und bei Gewerbeholz entscheidet die Behörde nach Ermessen (§ 38). Geben Sie keine Zustimmung, ohne sich
+    beraten zu lassen. -/
 theorem frage_sbg_geldabloesung :
     AustrianLawLean.SbgSERG.Abloesung.geldAbloesung ⟨2027, 1, 1⟩ .nein
-        (AustrianLawLean.SbgSERG.Abloesung.grundEins .nein .nein .nein .nein)
-        
-        .nein .nein = some .nein := by decide
+        (AustrianLawLean.SbgSERG.Abloesung.grundEins .nein .nein .nein .nein) .nein .nein = some .nein := by decide
 
 /-! ## Steiermark -/
 

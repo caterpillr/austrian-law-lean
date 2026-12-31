@@ -510,7 +510,7 @@
 | [`Alltagsfristen/SbgHebV.lean`](AustrianLawLean/Alltagsfristen/SbgHebV.lean) | Übersichtsseite Fristen: jährliche Überprüfung eines Personenaufzugs in Salzburg (§ 5 Hebeanlagenverordnung) | `sbg_aufzug_jaehrlich`, `sbg_aufzug_abhilfe`, `sbg_aufzug_behoerde` |
 | [`Alltagsfristen/SbgSchOAG.lean`](AustrianLawLean/Alltagsfristen/SbgSchOAG.lean) | Übersichtsseite Fristen: sprengelfremder Schulbesuch in Salzburg, Antrag und Bescheid (§ 35a) | `sbg_bescheidantrag_zwei_wochen`, `sbg_antrag_drei_monate` |
 | [`Alltagsfristen/SchFG.lean`](AustrianLawLean/Alltagsfristen/SchFG.lean) | Übersichtsseite Fristen: Bewilligung einer Schifffahrtsanlage erlischt nach mehr als drei Jahren Unterbrechung (§ 55 SchFG) | `schfg_steg_drei_jahre` |
-| [`Alltagsfristen/SERG2027.lean`](AustrianLawLean/Alltagsfristen/SERG2027.lean) | Übersichtsseite Fristen: Elementarschaden melden und Übertragung auf Trennstücke, verfallene Baulichkeit (S.ERG 2027) | `serg_fristen` |
+| [`Alltagsfristen/SERG2027.lean`](AustrianLawLean/Alltagsfristen/SERG2027.lean) | Übersichtsseite Fristen: Elementarschaden melden, Übertragung auf Trennstücke, verfallene Baulichkeit, Entlastung, Trennung Wald und Weide (S.ERG 2027) | `serg_fristen` |
 | [`Alltagsfristen/SOHAG.lean`](AustrianLawLean/Alltagsfristen/SOHAG.lean) | Übersichtsseite Fristen: Bescheid über die Sozialhilfe binnen 14 Tagen (§ 24 Abs 5, § 27 Abs 4 Oö. SOHAG) | `sohag_frist_bescheidantrag` |
 | [`Alltagsfristen/StEG.lean`](AustrianLawLean/Alltagsfristen/StEG.lean) | Übersichtsseite Fristen: Haftentschädigung binnen drei Jahren (§ 8 StEG) | `steg_drei_jahre` |
 | [`Alltagsfristen/StHebAG.lean`](AustrianLawLean/Alltagsfristen/StHebAG.lean) | Übersichtsseite Fristen: Überprüfungen von Aufzügen in der Steiermark (§ 9 Hebeanlagengesetz 2015) | `stmk_aufzug_ein_tragmittel`, `stmk_aufzug_nachruestung`, `stmk_aufzug_feststellungsbescheid` |
@@ -1251,6 +1251,7 @@
 | [`Betraege/PatientenEntschaedigung.lean`](AustrianLawLean/Betraege/PatientenEntschaedigung.lean) | Übersichtsseite Beträge: Grenzen der Patientenentschädigung in Niederösterreich, Vorarlberg und im Burgenland | `zeileEntschaedigungNoe`, `betraege_entschaedigung_grenzen` |
 | [`Betraege/PHG.lean`](AustrianLawLean/Betraege/PHG.lean) | Übersichtsseite Beträge: Selbstbehalt bei Sachschäden nach § 2 PHG | `zeileSelbstbehalt` |
 | [`Betraege/RPflG.lean`](AustrianLawLean/Betraege/RPflG.lean) | Übersichtsseite Beträge: Wertgrenzen der Richterzuständigkeit (§§ 18, 19 RPflG) | `zeileVerlassenschaft`, `zeileVermoegen` |
+| [`Betraege/SERG2027.lean`](AustrianLawLean/Betraege/SERG2027.lean) | Übersichtsseite Beträge: höchste Geldstrafe bei Wald- und Weiderechten in Salzburg (§ 62 S.ERG 2027) | `zeileWeidestrafe` |
 | [`Betraege/StEG.lean`](AustrianLawLean/Betraege/StEG.lean) | Übersichtsseite Beträge: Haftentschädigung je Tag nach § 5 Abs 2 StEG | `zeileHafttag` |
 | [`Betraege/TirSBBG.lean`](AustrianLawLean/Betraege/TirSBBG.lean) | Übersichtsseite Beträge: Tirol, Berufsbezeichnung ohne Berechtigung (§ 59 Abs 1 Tiroler SBBG) | `zeileSozialbezeichnungTirol` |
 | [`Betraege/Uebersicht.lean`](AustrianLawLean/Betraege/Uebersicht.lean) | Jahreswerte 2026 und 2027 aus den Fachmodulen (ASVG, BPGG, EStG, EO, FLAG, KBGG, GebG, BStMG, ORF) | `zeileHoechstbeitragsgrundlage`, `zeileRichtsatzAlleinstehend`, `zeileExistenzminimumOhneSonderzahlung` |
@@ -3824,6 +3825,7 @@
 | [`Meldepflichten/SanG.lean`](AustrianLawLean/Meldepflichten/SanG.lean) | Übersichtsseite Meldepflichten: Sanitäter (§ 5a SanG) | `sang_anzeige_kind_zeile` |
 | [`Meldepflichten/SbgGSG.lean`](AustrianLawLean/Meldepflichten/SbgGSG.lean) | Übersichtsseite Meldepflichten: Salzburg, fertige Bringungsanlage anzeigen (§ 7 Abs 2 S.GSG) | `slbg_bringungsanlage_anzeigen` |
 | [`Meldepflichten/SchFG.lean`](AustrianLawLean/Meldepflichten/SchFG.lean) | Übersichtsseite Meldepflichten: Änderungen bei einem zugelassenen Schiff oder Boot (§ 105 SchFG) | `schfg_umzug_boot` |
+| [`Meldepflichten/SERG2027.lean`](AustrianLawLean/Meldepflichten/SERG2027.lean) | Übersichtsseite Meldepflichten: bauliche Änderungen für Elementarholz (§ 48) und Mitteilung bei Teilung (§ 3 Abs 2 S.ERG 2027) | `serg_bauaenderung`, `serg_teilungsmitteilung` |
 | [`Meldepflichten/SlbgFiakerG.lean`](AustrianLawLean/Meldepflichten/SlbgFiakerG.lean) | Übersichtsseite Meldepflichten: vorübergehende Fiakertätigkeit aus einem anderen Bundesland anzeigen (§ 3 Abs 2 Fiakergesetz) | `fiaker_anzeige_vorher` |
 | [`Meldepflichten/SlbgWettUG.lean`](AustrianLawLean/Meldepflichten/SlbgWettUG.lean) | Übersichtsseite Meldepflichten: Ausscheiden des Betriebsleiters eines Salzburger Wettunternehmens binnen einer Woche melden (§ 12 Abs 1 S.WuG) | `slbg_betriebsleiter_binnen_einer_woche` |
 | [`Meldepflichten/SOHAG.lean`](AustrianLawLean/Meldepflichten/SOHAG.lean) | Übersichtsseite Meldepflichten: Änderungen bei der Sozialhilfe in Oberösterreich (§ 28 Abs 1 Oö. SOHAG) | `sohag_meldung_aenderung` |

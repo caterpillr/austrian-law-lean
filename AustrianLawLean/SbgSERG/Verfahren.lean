@@ -36,9 +36,14 @@ Zum S.ERG 2027 ist keine Rechtsprechung abgefragt.
   `Fristende.rechtzeitigAvgOderArt5`. Die Monatsfrist läuft ab Kenntnis mit der Klemmregel.
 * § 66 Abs 2: „Bereits eingeleitete Verfahren … auszuleiten“ wird als Regel über die Verfahrensschritte nach der Rechtskraft gelesen;
   auf sie bleiben die bisherigen Verfahrensbestimmungen anzuwenden.
+* § 58 Abs 2: Das Gegenüber ist eine Partei; `fristEnde` ist der letzte Tag der Kundmachung.
 * § 66 Abs 2 Satz 3: „Bis zum Inkrafttreten … eingegangene Anträge“: am 1. Jänner 2027 selbst offen.
 
 ## Spannungen
+
+**Alte Sachverhalte.** § 66 regelt nur Verfahren. Ob Meldefrist, Erlöschen und Meldepflichten (§§ 48, 49) sowie die Rechtsmittelfolge
+(§ 58) für Sachverhalte vor 2027 gelten, sagt der Text nicht; die Funktionen antworten dafür `offen`. § 48 Abs 1 erfasst ausdrücklich
+die seit der Regulierungsurkunde vorgenommenen baulichen Änderungen.
 
 **Wortlaut.** § 56 Abs 8 verweist auf „die Rechte nach Abs 9“; die bisherige Fassung des § 50b Abs 8 verwies auf Abs 10 (Abs 9 war
 entfallen). Die Zählung ist angepasst.
@@ -72,7 +77,6 @@ entfallen). Die Zählung ist angepasst.
 @nicht-modelliert p49@LSB40032244/abs3/satz2: Sachverständigengutachten bei Unklarheiten.
 @nicht-modelliert p49@LSB40032244/abs3/satz3: Entscheidung auf sonstige Beweise.
 @nicht-modelliert p49@LSB40032244/abs4/satz2: Geänderte wirtschaftliche Verhältnisse können berücksichtigt werden.
-@nicht-modelliert p49@LSB40032244/abs6/satz2: Entschädigung in Geld oder Holz für Teile aus anderem Material bis zur Höchstmenge; Wahl offen.
 @nicht-modelliert p49@LSB40032244/abs7: Anhang zur Regulierungsurkunde.
 @nicht-modelliert p49@LSB40032244/abs8: Anweisung des Holzes, Streitentscheidung.
 @nicht-modelliert p50@LSB40032245/abs1: Vollziehung durch die Agrarbehörde.
@@ -121,7 +125,6 @@ entfallen). Die Zählung ist angepasst.
 @nicht-modelliert p57@LSB40032252/abs1: Provisorium; „kann“.
 @nicht-modelliert p57@LSB40032252/abs2: Keine Behinderung der Ausübung; Exekution zulässig.
 @nicht-modelliert p58@LSB40032253/abs1/satz2: Zusätzliche Verlautbarung.
-@nicht-modelliert p58@LSB40032253/abs2/satz2: Hinweis auf die Rechtsfolge in der Kundmachung.
 @nicht-modelliert p59@LSB40032254/abs1: Verweis auf das Flurverfassungs-Landesgesetz für Grundbuch und Kataster.
 @nicht-modelliert p59@LSB40032254/abs2: Eintragungen veranlasst die Agrarbehörde, ohne Urkunde der Parteien.
 @nicht-modelliert p59@LSB40032254/abs3: Zugehör bei Gemeinschaftsbesitz.
@@ -138,7 +141,8 @@ entfallen). Die Zählung ist angepasst.
 @nicht-modelliert p65@LSB40032260/t1: Umsetzungshinweis zur Richtlinie 2011/92/EU.
 @nicht-modelliert p66@LSB40032261/abs1/satz2: Außerkrafttreten des bisherigen Gesetzes; siehe `Aenderungen`.
 
-Mutationstest (31. 12. 2026): 178 Mutanten, 151 gültig, alle getötet.
+Mutationstest (31. 12. 2026): 217 Mutanten, 185 gültig, alle getötet. `abzuege_nach_deckel_nie_mehr` hat keinen brechenden
+Mutanten (Aussage über die beiden Rechenwege selbst).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -164,14 +168,15 @@ example : sicherungsverfuegung ⟨2027, 1, 1⟩ true .nein .nein = some .nein :=
 example : sicherungsverfuegung ⟨2027, 1, 1⟩ true .nein .ja = some .offen := by decide
 
 /-- § 40 Abs 1 Satz 1 und 2: Mit Weiderechten belasteter Weideboden darf nur mit Genehmigung aus Gründen der Landeskultur aufgeforstet
-werden; keine ist nötig, wenn die Aufforstung behördlich angeordnet ist. `ja` bei Anordnung oder Genehmigung, sonst `nein`.
+werden; keine ist nötig, wenn die Aufforstung behördlich angeordnet ist. `ja` bei Anordnung; mit bloßer Genehmigung `offen` („darf nur …
+wenn“ nennt eine notwendige Bedingung, andere Verbote sind nicht geprüft); ohne beides `nein`.
 @key p40@LSB40032235/abs1/satz1 @key p40@LSB40032235/abs1/satz2 -/
 def aufforstungZulaessig (stichtag : Datum) (genehmigt angeordnet : Bool) : Option Wertung :=
-  ab beginn stichtag (if genehmigt || angeordnet then .ja else .nein)
+  ab beginn stichtag (if angeordnet then .ja else if genehmigt then .offen else .nein)
 
 example : aufforstungZulaessig ⟨2027, 1, 1⟩ false false = some .nein := by decide
 example : aufforstungZulaessig ⟨2027, 1, 1⟩ false true = some .ja := by decide
-example : aufforstungZulaessig ⟨2027, 1, 1⟩ true false = some .ja := by decide
+example : aufforstungZulaessig ⟨2027, 1, 1⟩ true false = some .offen := by decide
 
 /-- § 40 Abs 1 Satz 3 und Abs 3: Die Beeinträchtigung durch Aufforstung ist durch anderen Weideboden oder eine Rente auszugleichen; bei
 vorübergehendem Entzug durch andere Verwendung ist eine Entschädigung zu leisten. @key p40@LSB40032235/abs1/satz3 @key p40@LSB40032235/abs3 -/
@@ -219,18 +224,25 @@ example : rentenAbsonderung ⟨2027, 1, 1⟩ true false true = some .offen := by
 example : rentenAbsonderung ⟨2027, 1, 1⟩ true true false = some .offen := by decide
 example : rentenAbsonderung ⟨2026, 12, 31⟩ false true true = none := by decide
 
-/-- § 48 Abs 2 und 3: Ohne Meldung der baulichen Änderungen kein Anspruch auf Elementarholz für sie; mit Meldung prüft die Behörde die
-Verlagerung erst nach dem Antrag (`offen`). @key p48@LSB40032243/abs2 @key p48@LSB40032243/abs3 -/
-def anspruchBauaenderung (stichtag : Datum) (gemeldet : Bool) : Option Wertung :=
-  ab beginn stichtag (if gemeldet then .offen else .nein)
+/-- § 48 Abs 2 und 3: Ohne Meldung der baulichen Änderungen (seit der Regulierungsurkunde) kein Anspruch auf Elementarholz für sie; mit
+Meldung prüft die Behörde die Verlagerung erst nach dem Antrag (`offen`). Der Text erfasst auch ältere Änderungen. Für einen
+Elementarfall vor 2027 (`elementarfallJahr`) ist das Ergebnis `offen`: § 66 regelt nur Verfahren. Anträge nach dem bisherigen § 46, die
+bis zum Inkrafttreten eingegangen sind, gelten als Meldung (`antragAlt46GiltAlsMeldung`).
+@key p48@LSB40032243/abs2 @key p48@LSB40032243/abs3 -/
+def anspruchBauaenderung (stichtag : Datum) (elementarfallJahr : Nat) (gemeldet : Bool) : Option Wertung :=
+  ab beginn stichtag (if elementarfallJahr < 2027 then .offen else if gemeldet then .offen else .nein)
 
-example : anspruchBauaenderung ⟨2027, 1, 1⟩ false = some .nein := by decide
-example : anspruchBauaenderung ⟨2027, 1, 1⟩ true = some .offen := by decide
+example : anspruchBauaenderung ⟨2027, 1, 1⟩ 2027 false = some .nein := by decide
+example : anspruchBauaenderung ⟨2027, 1, 1⟩ 2027 true = some .offen := by decide
+example : anspruchBauaenderung ⟨2027, 1, 1⟩ 2026 false = some .offen := by decide
+example : anspruchBauaenderung ⟨2026, 12, 31⟩ 2027 false = none := by decide
 
-/-- § 49 Abs 1 Satz 2: Ist die Schadensmeldung rechtzeitig (binnen eines Monats nach Kenntnis)? Ob ein Fristende an einem freien Tag
-vorrückt, ist offen. @key p49@LSB40032244/abs1/satz1 @key p49@LSB40032244/abs1/satz2 -/
+/-- § 49 Abs 1 Satz 2: Ist die Schadensmeldung rechtzeitig (binnen eines Monats nach Kenntnis)? Bei Kenntnis vor dem 1. Jänner 2027 ist
+das Ergebnis `offen`: § 66 sagt nichts zu alten Fällen (das bisherige § 45 Abs 1 hatte denselben Monat). Ob ein Fristende an einem freien
+Tag vorrückt, ist offen. @key p49@LSB40032244/abs1/satz1 @key p49@LSB40032244/abs1/satz2 -/
 def meldungRechtzeitig (stichtag kenntnis meldung : Datum) : Option Wertung :=
-  ab beginn stichtag (rechtzeitigAvgOderArt5 (Datum.plusMonate kenntnis 1) meldung)
+  ab beginn stichtag
+    (if Datum.lt kenntnis beginn then .offen else rechtzeitigAvgOderArt5 (Datum.plusMonate kenntnis 1) meldung)
 
 /-- Kenntnis 1. Juli: der 1. August ist ein Sonntag, der Montag ist noch rechtzeitig. Kenntnis 24. November: der Freitag 24. Dezember
 rückt nur nach § 33 Abs 2 AVG, der 27. Dezember ist offen. -/
@@ -239,41 +251,57 @@ example : meldungRechtzeitig ⟨2027, 7, 1⟩ ⟨2027, 7, 1⟩ ⟨2027, 8, 3⟩ 
 example : meldungRechtzeitig ⟨2027, 7, 1⟩ ⟨2027, 11, 24⟩ ⟨2027, 12, 27⟩ = some .offen := by decide +kernel
 example : meldungRechtzeitig ⟨2027, 7, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 7, 1⟩ = some .ja := by decide +kernel
 example : meldungRechtzeitig ⟨2027, 7, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 7, 2⟩ = some .nein := by decide +kernel
+example : meldungRechtzeitig ⟨2027, 1, 1⟩ ⟨2026, 12, 31⟩ ⟨2027, 3, 1⟩ = some .offen := by decide +kernel
+example : meldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ = some .nein := by decide +kernel
 
 /-- § 49 Abs 9: Erlöschen des Anspruchs: wiederhergestellt vor der Meldung (Z 1) oder bis Ende des Jahres nach dem Ereignisjahr nicht
 geltend gemacht (Z 2). `nein` in diesen Fällen; sonst `offen` (Voraussetzungen der Urkunde, Meldung). `geltendGemacht` ist der Tag, an dem der
-Anspruch geltend gemacht wird. Ob das Jahresende an einem freien Tag vorrückt, ist offen.
+Anspruch geltend gemacht wird. Für ein Ereignis vor 2027 ist das Ergebnis `offen` (§ 66 regelt nur Verfahren; das bisherige § 45 Abs 9 hatte
+denselben Wortlaut). Ob das Jahresende an einem freien Tag vorrückt, ist offen.
 @key p49@LSB40032244/abs9/satz1 @key p49@LSB40032244/abs9/z1 @key p49@LSB40032244/abs9/z2 -/
 def elementarAnspruch (stichtag : Datum) (ereignisJahr : Nat) (vorMeldungWiederhergestellt : Bool) (geltendGemacht : Datum) :
     Option Wertung :=
   ab beginn stichtag
-    (if vorMeldungWiederhergestellt then .nein
+    (if ereignisJahr < 2027 then .offen
+     else if vorMeldungWiederhergestellt then .nein
      else match rechtzeitigAvgOderArt5 ⟨ereignisJahr + 1, 12, 31⟩ geltendGemacht with
        | .nein => .nein
        | _ => .offen)
 
 /-- Vor der Meldung wiederhergestellt: kein Anspruch für diesen Fall. -/
-theorem wiederaufbau_beendet_anspruch (s g : Datum) (j : Nat) (hs : Datum.le beginn s = true) :
+theorem wiederaufbau_beendet_anspruch (s g : Datum) (j : Nat) (hs : Datum.le beginn s = true) (hj : 2027 ≤ j) :
     elementarAnspruch s j true g = some .nein := by
+  have hj' : ¬ j < 2027 := by omega
   unfold elementarAnspruch ab
-  simp [hs]
+  simp [hs, hj']
 
 example : elementarAnspruch ⟨2028, 1, 1⟩ 2027 false ⟨2028, 12, 29⟩ = some .offen := by decide +kernel
 example : elementarAnspruch ⟨2028, 1, 1⟩ 2027 false ⟨2029, 1, 3⟩ = some .nein := by decide +kernel
 example : elementarAnspruch ⟨2028, 1, 1⟩ 2027 true ⟨2027, 8, 1⟩ = some .nein := by decide +kernel
-/-- Der 31. Dezember 2027 ist ein Freitag: letzter Tag der Geltendmachung für ein Ereignis des Jahres 2026 (Tag beidseitig). -/
-example : elementarAnspruch ⟨2027, 2, 1⟩ 2026 false ⟨2027, 12, 31⟩ = some .offen := by decide +kernel
-example : elementarAnspruch ⟨2027, 2, 1⟩ 2026 false ⟨2028, 1, 3⟩ = some .nein := by decide +kernel
+/-- Der 31. Dezember 2028 ist ein Sonntag: letzter Tag der Geltendmachung für ein Ereignis des Jahres 2027. -/
+example : elementarAnspruch ⟨2028, 2, 1⟩ 2027 false ⟨2028, 12, 31⟩ = some .offen := by decide +kernel
+/-- Der 31. Dezember 2030 ist ein Dienstag: letzter Tag für ein Ereignis 2029; der 2. Jänner 2031 ist zu spät. -/
+example : elementarAnspruch ⟨2030, 2, 1⟩ 2029 false ⟨2030, 12, 31⟩ = some .offen := by decide +kernel
+example : elementarAnspruch ⟨2030, 2, 1⟩ 2029 false ⟨2031, 1, 2⟩ = some .nein := by decide +kernel
+/-- Ereignisse vor 2027: offen, auch wenn vor der Meldung wiederhergestellt. -/
+example : elementarAnspruch ⟨2027, 2, 1⟩ 2026 true ⟨2027, 12, 31⟩ = some .offen := by decide +kernel
+example : elementarAnspruch ⟨2027, 2, 1⟩ 2026 false ⟨2028, 1, 3⟩ = some .offen := by decide +kernel
 
-/-- § 49 Abs 3 Satz 1 und Abs 4 Satz 1: Holz beim Wiederaufbau in gleicher Bauweise: das zur Verbauung gelangende Holz, höchstens die zur
-Zeit der Urkunde eingebaute Menge (Höchstmenge), vermindert um die Abzüge der Urkunde. Festmeter.
-@key p49@LSB40032244/abs3/satz1 @key p49@LSB40032244/abs4/satz1 -/
-def elementarholzMenge (stichtag : Datum) (verbaut hoechstmenge abzuege : Nat) : Option Nat :=
-  ab beginn stichtag (Nat.min verbaut hoechstmenge - abzuege)
+/-- § 49 Abs 3 Satz 1 und Abs 4 Satz 1: Holz beim Wiederaufbau in gleicher Bauweise: „im Rahmen der Elementarholzhöchstmenge das zur
+Verbauung gelangende Holz, allenfalls vermindert um die … Abzüge“. Ob die Abzüge vor oder nach dem Deckel abgehen, sagt der Satz nicht;
+das Paar ist (erst Deckel, dann Abzüge; erst Abzüge, dann Deckel). Die erste Lesart gibt nie mehr als die zweite
+(`abzuege_nach_deckel_nie_mehr`). Festmeter. @key p49@LSB40032244/abs3/satz1 @key p49@LSB40032244/abs4/satz1 -/
+def elementarholzMenge (stichtag : Datum) (verbaut hoechstmenge abzuege : Nat) : Option (Nat × Nat) :=
+  ab beginn stichtag (Nat.min verbaut hoechstmenge - abzuege, Nat.min (verbaut - abzuege) hoechstmenge)
 
-example : elementarholzMenge ⟨2027, 1, 1⟩ 100 80 10 = some 70 := by decide
-example : elementarholzMenge ⟨2027, 1, 1⟩ 50 80 10 = some 40 := by decide
-example : elementarholzMenge ⟨2027, 1, 1⟩ 5 80 10 = some 0 := by decide
+/-- Die zweite Lesart gibt dem Berechtigten nie weniger als die erste. -/
+theorem abzuege_nach_deckel_nie_mehr (v m a : Nat) : Nat.min v m - a ≤ Nat.min (v - a) m := by
+  simp only [Nat.min_def]
+  split <;> split <;> omega
+
+example : elementarholzMenge ⟨2027, 1, 1⟩ 100 80 10 = some (70, 80) := by decide
+example : elementarholzMenge ⟨2027, 1, 1⟩ 50 80 10 = some (40, 40) := by decide
+example : elementarholzMenge ⟨2027, 1, 1⟩ 5 80 10 = some (0, 0) := by decide
 
 /-- § 49 Abs 5: Bei Wiederaufbau mit anderem Material gebührt im Rahmen der Höchstmenge das Holz am Stock, das für diese Teile in Holz
 nötig gewesen wäre; der Berechtigte kann stattdessen Geld verlangen (`geld`). Ergebnis: Menge und Wahl. @key p49@LSB40032244/abs5 -/
@@ -289,6 +317,16 @@ def neuerlichHoechstens (stichtag : Datum) (letzterZustand hoechstmenge : Nat) :
   ab beginn stichtag (Nat.min letzterZustand hoechstmenge)
 
 example : neuerlichHoechstens ⟨2027, 1, 1⟩ 40 80 = some 40 := by decide
+
+/-- § 49 Abs 6 Satz 2: Bei neuerlichem Elementarschaden ist für beschädigte Teile aus anderem Material als Holz eine Entschädigung in Geld
+oder Holz bis zur Höchstmenge zu gewähren (Ergebnis: die Höchstmenge in Festmetern als Obergrenze; Geld oder Holz ist offen). `none`, wenn
+kein neuerlicher Schaden oder keine solchen Teile betroffen sind. @key p49@LSB40032244/abs6/satz2 -/
+def neuerlichEntschaedigungHoechstens (stichtag : Datum) (neuerlich anderesMaterial : Bool) (hoechstmenge : Nat) : Option Nat :=
+  if neuerlich && anderesMaterial then ab beginn stichtag hoechstmenge else none
+
+example : neuerlichEntschaedigungHoechstens ⟨2027, 1, 1⟩ true true 80 = some 80 := by decide
+example : neuerlichEntschaedigungHoechstens ⟨2027, 1, 1⟩ false true 80 = none := by decide
+example : neuerlichEntschaedigungHoechstens ⟨2027, 1, 1⟩ true false 80 = none := by decide
 
 /-- § 50 Abs 4: Liegt das Recht in mehreren Ländern und die verpflichtete Liegenschaft in Salzburg, ist die Salzburger Agrarbehörde
 zuständig. Sonst sagt der Satz nichts. @key p50@LSB40032245/abs4 -/
@@ -308,7 +346,7 @@ inductive Angelegenheit where
 
 /-- § 51 Abs 3: Von der Zuständigkeit der Agrarbehörde sind Eigentums- und Besitzstreit (Z 1), Bahn, Bundesstraßen, Luftfahrt, Bergbau (Z 2)
 und die landesrechtlichen Angelegenheiten der Z 3 ausgeschlossen. @key p51@LSB40032246/abs3/satz1 @key p51@LSB40032246/abs3/z1
-@key p51@LSB40032246/abs3/z2 @key p51@LSB40032246/abs3/z3 @key p51@LSB40032246/abs3/s1
+@key p51@LSB40032246/abs3/z2 @key p51@LSB40032246/abs3/z3
 @nicht-modelliert p51@LSB40032246/abs3/s1: Die sinngemäße Geltung von § 90 Abs 8 bis 10 Flurverfassungs-Landesgesetz ist Verweis. -/
 def ausgeschlossen (stichtag : Datum) (a : Angelegenheit) : Option Wertung :=
   ab beginn stichtag (match a with | .sonstige => .offen | _ => .ja)
@@ -340,20 +378,23 @@ example : antragZulaessig ⟨2027, 1, 1⟩ false 3 3 true = some .ja := by decid
 example : antragZulaessig ⟨2027, 1, 1⟩ false 3 1 true = some .nein := by decide
 
 /-- § 55 Abs 2 und 6 (und § 56 Abs 10): Umweltverträglichkeitsprüfung vor dem Bescheid zur Trennung von Wald und Weide bei Rodungen mit
-zusammenhängender Fläche über 20 ha zur Schaffung reiner Weide (Ergänzungsregulierung, Regulierung oder Ablösung von Weiderechten).
-Fläche in m². @key p55@LSB40032250/abs2 @key p55@LSB40032250/abs6 -/
-def uvpPflichtig (stichtag : Datum) (rodungZusammenhaengendM2 : Nat) : Option Wertung :=
-  ab beginn stichtag (if 200000 < rodungZusammenhaengendM2 then .ja else .nein)
+zusammenhängender Fläche über 20 ha **zur Schaffung reiner Weide** (`zurReinweide`; Ergänzungsregulierung, Regulierung oder Ablösung von
+Weiderechten). Fläche in m². `nein` heißt nur: keine Prüfung nach diesem Gesetz; das UVP-G 2000 ist nicht geprüft.
+@key p55@LSB40032250/abs2 @key p55@LSB40032250/abs6 -/
+def uvpPflichtig (stichtag : Datum) (zurReinweide : Bool) (rodungZusammenhaengendM2 : Nat) : Option Wertung :=
+  ab beginn stichtag (if zurReinweide = true ∧ 200000 < rodungZusammenhaengendM2 then .ja else .nein)
 
-example : uvpPflichtig ⟨2027, 1, 1⟩ 200000 = some .nein := by decide
-example : uvpPflichtig ⟨2027, 1, 1⟩ 200001 = some .ja := by decide
+example : uvpPflichtig ⟨2027, 1, 1⟩ true 200000 = some .nein := by decide
+example : uvpPflichtig ⟨2027, 1, 1⟩ true 200001 = some .ja := by decide
+example : uvpPflichtig ⟨2027, 1, 1⟩ false 500000 = some .nein := by decide
 
-/-- § 56 Abs 3 Satz 2, Abs 4 Satz 2 und Abs 7 Satz 1: Stellungnahme der Standortgemeinde innerhalb von vier Wochen (28 Tage), öffentliche
-Auflage mindestens sechs Wochen (42 Tage), Veröffentlichung des Bescheides mindestens zwei Wochen (14 Tage). Ergebnis in Tagen.
-@key p56@LSB40032251/abs3/satz2 @key p56@LSB40032251/abs4/satz2 @key p56@LSB40032251/abs7/satz1 -/
-def mindestfristTage (stichtag : Datum) : Option (Nat × Nat × Nat) := ab beginn stichtag (28, 42, 14)
+/-- § 56 Abs 3 Satz 2, Abs 4 Satz 2 und Abs 7 Satz 1, in Tagen: Die Standortgemeinde kann **innerhalb** von vier Wochen (28 Tage, eine
+Höchstfrist für ihre Stellungnahme) Stellung nehmen; die öffentliche Auflage dauert **mindestens** sechs Wochen (42 Tage); die
+Veröffentlichung des Bescheides **mindestens** zwei Wochen (14 Tage). @key p56@LSB40032251/abs3/satz2 @key p56@LSB40032251/abs4/satz2
+@key p56@LSB40032251/abs7/satz1 -/
+def uvpFristenTage (stichtag : Datum) : Option (Nat × Nat × Nat) := ab beginn stichtag (28, 42, 14)
 
-example : mindestfristTage ⟨2027, 1, 1⟩ = some (28, 42, 14) := by decide
+example : uvpFristenTage ⟨2027, 1, 1⟩ = some (28, 42, 14) := by decide
 
 /-- § 56 Abs 5 Satz 1: Vor Abschluss der UVP darf der Trennungsbescheid nicht erlassen werden. @key p56@LSB40032251/abs5/satz1 -/
 def trennungsbescheidErlaubt (stichtag : Datum) (uvpPflicht uvpAbgeschlossen : Bool) : Option Wertung :=
@@ -362,13 +403,21 @@ def trennungsbescheidErlaubt (stichtag : Datum) (uvpPflicht uvpAbgeschlossen : B
 example : trennungsbescheidErlaubt ⟨2027, 1, 1⟩ true false = some .nein := by decide
 example : trennungsbescheidErlaubt ⟨2027, 1, 1⟩ true true = some .offen := by decide
 
-/-- § 56 Abs 9: Eine Umweltorganisation kann Umweltvorschriften geltend machen und Beschwerde oder Revision erheben, soweit sie während der
-Auflagefrist schriftlich Einwendungen erhoben hat. @key p56@LSB40032251/abs9 -/
-def organisationsRecht (stichtag : Datum) (einwendungInDerFrist : Bool) : Option Wertung :=
-  ab beginn stichtag (if einwendungInDerFrist then .offen else .nein)
+/-- § 56 Abs 9: Eine Umweltorganisation im Sinn des Abs 8 (anerkannt nach § 19 Abs 7 UVP-G 2000 und in Salzburg zu den Parteirechten
+befugt, `anerkannt`) kann Umweltvorschriften im Verfahren geltend machen, „soweit“ sie während der Auflagefrist schriftlich Einwendungen
+erhoben hat. Das Paar ist (Geltendmachen im Verfahren, Beschwerde und Revision). Geltendmachen ist `nein` ohne Anerkennung oder
+Einwendung, sonst `offen` (Umfang nach den Einwendungen). Ob „soweit“ auch die Beschwerde beschränkt, ist nach dem Satzbau offen; ohne
+Anerkennung gibt dieser Absatz keine (`nein`). @key p56@LSB40032251/abs9 -/
+def organisationsRecht (stichtag : Datum) (anerkannt : Wertung) (einwendungInDerFrist : Bool) : Option (Wertung × Wertung) :=
+  ab beginn stichtag
+    (if anerkannt = .nein then (.nein, .nein)
+     else if einwendungInDerFrist then (.offen, .offen) else (.nein, .offen))
 
-example : organisationsRecht ⟨2027, 1, 1⟩ false = some .nein := by decide
-example : organisationsRecht ⟨2027, 1, 1⟩ true = some .offen := by decide
+example : organisationsRecht ⟨2027, 1, 1⟩ .ja false = some (.nein, .offen) := by decide
+example : organisationsRecht ⟨2027, 1, 1⟩ .ja true = some (.offen, .offen) := by decide
+example : organisationsRecht ⟨2027, 1, 1⟩ .nein true = some (.nein, .nein) := by decide
+example : organisationsRecht ⟨2027, 1, 1⟩ .offen false = some (.nein, .offen) := by decide
+example : organisationsRecht ⟨2026, 12, 31⟩ .ja true = none := by decide
 
 /-- § 58 Abs 1 Satz 1 und 3: Mindestdauer der Kundmachung der Entlastung an den Amtstafeln vier Wochen (28 Tage); entfällt, wenn die
 Voraussetzungen offenkundig nicht vorliegen. Ergebnis in Tagen. @key p58@LSB40032253/abs1/satz1 @key p58@LSB40032253/abs1/satz3 -/
@@ -378,18 +427,28 @@ def kundmachungMindestTage (stichtag : Datum) (offenkundigNicht : Bool) : Option
 example : kundmachungMindestTage ⟨2027, 1, 1⟩ false = some 28 := by decide
 example : kundmachungMindestTage ⟨2027, 1, 1⟩ true = some 0 := by decide
 
-/-- § 58 Abs 2 Satz 1: Wer nicht spätestens am letzten Tag der Kundmachungsfrist schriftlich einwendet, verliert das Recht, gegen den
-verfügenden Bescheid ein Rechtsmittel zu erheben. `einwendung` ist der Tag der Einwendung, `none` ohne Einwendung.
-@key p58@LSB40032253/abs2/satz1 -/
-def rechtsmittelVerloren (stichtag fristEnde : Datum) (einwendung : Option Datum) : Option Wertung :=
+/-- § 58 Abs 2: Wer als Partei nicht spätestens am letzten Tag der Kundmachungsfrist schriftlich einwendet, verliert das Recht, gegen den
+die Entlastung verfügenden Bescheid ein Rechtsmittel zu erheben. `hingewiesen`: ob die Kundmachung auf diese Folge hinweist (Satz 2);
+`einwendung` ist der Tag der Einwendung, `none` ohne. `nein` bei rechtzeitiger Einwendung; `offen`, solange die Frist läuft (`stichtag`
+bis `fristEnde`), bei fehlendem oder ungeklärtem Hinweis und bei einer Frist, die vor 2027 geendet hat; sonst `ja`.
+@key p58@LSB40032253/abs2/satz1 @key p58@LSB40032253/abs2/satz2 -/
+def rechtsmittelVerloren (stichtag fristEnde : Datum) (hingewiesen : Wertung) (einwendung : Option Datum) : Option Wertung :=
   ab beginn stichtag
-    (match einwendung with
-     | none => .ja
-     | some t => if Datum.le t fristEnde then .nein else .ja)
+    (if (match einwendung with | some t => Datum.le t fristEnde | none => false) then .nein
+     else if Datum.le stichtag fristEnde ∨ Datum.lt fristEnde beginn ∨ hingewiesen ≠ .ja then .offen
+     else .ja)
 
-example : rechtsmittelVerloren ⟨2027, 3, 1⟩ ⟨2027, 2, 26⟩ none = some .ja := by decide
-example : rechtsmittelVerloren ⟨2027, 3, 1⟩ ⟨2027, 2, 26⟩ (some ⟨2027, 2, 26⟩) = some .nein := by decide
-example : rechtsmittelVerloren ⟨2027, 3, 1⟩ ⟨2027, 2, 26⟩ (some ⟨2027, 2, 27⟩) = some .ja := by decide
+example : rechtsmittelVerloren ⟨2027, 3, 1⟩ ⟨2027, 2, 26⟩ .ja none = some .ja := by decide
+example : rechtsmittelVerloren ⟨2027, 3, 1⟩ ⟨2027, 2, 26⟩ .ja (some ⟨2027, 2, 26⟩) = some .nein := by decide
+example : rechtsmittelVerloren ⟨2027, 3, 1⟩ ⟨2027, 2, 26⟩ .ja (some ⟨2027, 2, 27⟩) = some .ja := by decide
+/-- Am letzten Tag läuft die Frist noch, am Tag danach ist sie vorbei. -/
+example : rechtsmittelVerloren ⟨2027, 2, 26⟩ ⟨2027, 2, 26⟩ .ja none = some .offen := by decide
+example : rechtsmittelVerloren ⟨2027, 2, 27⟩ ⟨2027, 2, 26⟩ .ja none = some .ja := by decide
+example : rechtsmittelVerloren ⟨2027, 2, 1⟩ ⟨2027, 2, 26⟩ .ja none = some .offen := by decide
+example : rechtsmittelVerloren ⟨2027, 3, 1⟩ ⟨2027, 2, 26⟩ .nein none = some .offen := by decide
+example : rechtsmittelVerloren ⟨2027, 3, 1⟩ ⟨2027, 2, 26⟩ .offen none = some .offen := by decide
+example : rechtsmittelVerloren ⟨2027, 3, 1⟩ ⟨2026, 12, 20⟩ .ja none = some .offen := by decide
+example : rechtsmittelVerloren ⟨2027, 3, 1⟩ ⟨2027, 1, 1⟩ .ja none = some .ja := by decide
 
 /-- § 60: Parteienübereinkommen brauchen die Genehmigung; sie ist zu versagen bei Gesetzwidrigkeit, Widerspruch zur Landeskultur,
 erheblichen offenbaren Nachteilen, behördlichen Durchführbarkeitsbedenken oder offenbarer Verletzung von Rechten Dritter. `nein`, sobald
@@ -407,6 +466,14 @@ example : uebereinkommenGenehmigbar ⟨2027, 1, 1⟩ .nein .nein .nein .ja .nein
 example : uebereinkommenGenehmigbar ⟨2027, 1, 1⟩ .nein .nein .nein .nein .ja = some .nein := by decide
 example : uebereinkommenGenehmigbar ⟨2027, 1, 1⟩ .nein .nein .nein .nein .nein = some .offen := by decide
 example : uebereinkommenGenehmigbar ⟨2026, 12, 31⟩ .ja .nein .nein .nein .nein = none := by decide
+
+/-- § 60 Abs 1: Parteienübereinkommen nach diesem Gesetz bedürfen der Genehmigung; eine Ausnahme (bisher § 53 Abs 1 für Vorausbezüge) kennt
+der Satz nicht. -/
+def uebereinkommenNoetig (stichtag : Datum) (parteienUebereinkommen : Bool) : Option Wertung :=
+  ab beginn stichtag (if parteienUebereinkommen then .ja else .offen)
+
+example : uebereinkommenNoetig ⟨2027, 1, 1⟩ true = some .ja := by decide
+example : uebereinkommenNoetig ⟨2027, 1, 1⟩ false = some .offen := by decide
 
 /-- Die Tatbilder des § 62 Abs 1. -/
 inductive Tat where

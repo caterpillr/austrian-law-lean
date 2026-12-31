@@ -44,7 +44,11 @@ Einforstungsrechtegesetz 1986 sind nicht übertragen.
 ## Spannungen
 
 **Wortlaut von § 3 Abs 1 und Abs 2.** Abs 1 sagt „weder … noch“, Abs 2 „10.000 m² oder ein Fünftel“; ob Abs 2 dieselbe Grenze meint,
-sagt der Text nicht.
+sagt der Text nicht. Ist genau eine Grenze überschritten und gehen Rechte mit, ist auch offen, an welcher Grenze die früheren
+Abschreibungen zu messen sind.
+
+**Alte Teilungen.** § 66 regelt nur, was für Verfahren gilt. Ob der Anspruch des § 3 Abs 3 und seine Zehnjahresfrist für Teilungen gelten,
+die vor dem 1. Jänner 2027 eingetragen wurden, sagt der Text nicht; das bisherige § 3 Abs 1 kannte weder Flächengrenze noch Frist.
 
 ## Befunde
 
@@ -75,7 +79,7 @@ sagt der Text nicht.
 @nicht-modelliert p4@LSB40032200/abs2: Wiederherstellung bei Auflösung und Entscheidung der Behörde ohne Übereinkommen; Verfahren.
 @nicht-modelliert p6@LSB40032202/s1: Bedingungen, Befristung oder Auflagen zur Sicherung der Deckung; Ermessen über Nebenbestimmungen.
 
-Mutationstest (31. 12. 2026): 108 Mutanten, 100 gültig, alle getötet. Die Sätze `verjaehrung_nie`, `vereinigung_unerheblich`,
+Mutationstest (31. 12. 2026): 121 Mutanten, 113 gültig, alle getötet. Die Sätze `verjaehrung_nie`, `vereinigung_unerheblich`,
 `uebertragung_willen_unerheblich` und `rang_unerheblich` haben keinen brechenden Mutanten: sie halten fest, dass ein Umstand im
 Ergebnis nicht vorkommt, und ein Mutant der Rechnung ändert beide Seiten gleich.
 
@@ -207,7 +211,7 @@ def teilungsweg (stichtag : Datum) (rechte : Bool) (flaeche gesamt vorher : Nat)
          else if rechte then .mitteilung else .keineGenehmigung
        else if gross then .genehmigung
        else if rechte then
-         if erreicht then .genehmigung else .offen
+         if decide (10000 ≤ vorher ∧ gesamt ≤ 5 * vorher) then .genehmigung else .offen
        else .genehmigung)
   else none
 
@@ -237,6 +241,16 @@ example : teilungsweg ⟨2027, 3, 1⟩ false 100 100000 9999 = some .offen := by
 example : teilungsweg ⟨2027, 3, 1⟩ false 100 5500 1000 = some .offen := by decide
 example : teilungsweg ⟨2027, 3, 1⟩ false 100 5000 1000 = some .genehmigung := by decide
 example : teilungsweg ⟨2027, 3, 1⟩ true 6000 25000 10000 = some .genehmigung := by decide
+/-- Genau eine Grenze überschritten, mit Rechten: nur wenn die früheren Abschreibungen beide Schwellen erreichen, steht die Genehmigung
+fest; sonst bleibt offen, welche Schwelle § 3 Abs 2 meint. -/
+example : teilungsweg ⟨2027, 3, 1⟩ true 6000 25000 5000 = some .offen := by decide
+example : teilungsweg ⟨2027, 3, 1⟩ true 20000 100000 10000 = some .offen := by decide
+example : teilungsweg ⟨2027, 3, 1⟩ true 6000 100000 20000 = some .genehmigung := by decide
+/-- Grenzwerte der beiden Schwellen für die früheren Abschreibungen. -/
+example : teilungsweg ⟨2027, 3, 1⟩ true 6000 25000 10000 = some .genehmigung := by decide
+example : teilungsweg ⟨2027, 3, 1⟩ true 6000 25000 9999 = some .offen := by decide
+example : teilungsweg ⟨2027, 3, 1⟩ true 15000 100000 20000 = some .genehmigung := by decide
+example : teilungsweg ⟨2027, 3, 1⟩ true 15000 100000 19999 = some .offen := by decide
 
 /-- Ohne mitübertragene Rechte, klein und ohne frühere Abschreibungen (auch mit dem laufenden Stück unter der Schwelle): keine Genehmigung. -/
 theorem teilung_klein_ohne_genehmigung (s : Datum) (f g : Nat) (hs : Datum.le beginn s = true)
@@ -260,20 +274,34 @@ example : teilungsgenehmigung ⟨2027, 2, 1⟩ ⟨.nein, .nein, .nein⟩ = some 
 example : teilungsgenehmigung ⟨2027, 2, 1⟩ ⟨.nein, .nein, .ja⟩ = some .nein := by decide
 example : teilungsgenehmigung ⟨2027, 2, 1⟩ ⟨.offen, .nein, .nein⟩ = some .offen := by decide
 
-/-- § 3 Abs 3 Satz 1 und 2: Anspruch auf Übertragung eines verhältnismäßigen Teils nicht verbücherter Rechte auf Trennstücke über
-10.000 m² gegen Ersatz des gemeinen Wertes, Antrag binnen zehn Jahren ab Eintragung der Teilung. `eintragung` und `antrag` sind Tage.
-`nein` bei höchstens 10.000 m² oder verspätetem Antrag (dieser Anspruch; andere Wege sind nicht geprüft); sonst `ja` für den Anspruch auf
-die Übertragung (ob Gründe des § 5 die Genehmigung versagen, steht in `teilungsgenehmigung`). Ob ein Fristende an einem freien Tag
-vorrückt, ist offen. @key p3@LSB40032199/abs3/satz1 @key p3@LSB40032199/abs3/satz2 -/
-def trennstueckAnspruch (stichtag eintragung antrag : Datum) (flaeche : Nat) : Option Wertung :=
+/-- § 3 Abs 3 Satz 1 und 2: Anspruch auf Übertragung eines verhältnismäßigen Teils der nicht verbücherten Rechte auf Trennstücke, die
+größer als 10.000 m² sind, gegen Ersatz des gemeinen Wertes, Antrag binnen zehn Jahren ab Eintragung der Teilung. `eintragung` und
+`antrag` sind Tage, `nichtVerbuechert` sagt, ob das Recht nicht verbüchert ist. Für eine vor dem 1. Jänner 2027 eingetragene Teilung
+ist das Ergebnis `offen`: § 66 sagt nicht, ob der neue Anspruch und seine Frist für sie gelten. `nein` (nur dieser Anspruch; andere Wege
+sind nicht geprüft) bei verbüchertem Recht, höchstens 10.000 m² oder verspätetem Antrag; sonst `ja` für den Anspruch auf die Übertragung
+(ob Gründe des § 5 die Genehmigung versagen, steht in `teilungsgenehmigung`). Ob ein Fristende an einem freien Tag vorrückt, ist offen.
+@key p3@LSB40032199/abs3/satz1 @key p3@LSB40032199/abs3/satz2 -/
+def trennstueckAnspruch (stichtag eintragung antrag : Datum) (flaeche : Nat) (nichtVerbuechert : Wertung) : Option Wertung :=
   ab beginn stichtag
-    (if flaeche ≤ 10000 then .nein
-     else AustrianLawLean.Grundlagen.Fristende.rechtzeitigAvgOderArt5 (Datum.plusJahre eintragung 10) antrag)
+    (if Datum.lt eintragung beginn then .offen
+     else if flaeche ≤ 10000 ∨ nichtVerbuechert = .nein then .nein
+     else match AustrianLawLean.Grundlagen.Fristende.rechtzeitigAvgOderArt5 (Datum.plusJahre eintragung 10) antrag with
+       | .nein => .nein
+       | .ja => nichtVerbuechert
+       | .offen => .offen)
 
-example : trennstueckAnspruch ⟨2030, 1, 1⟩ ⟨2027, 5, 3⟩ ⟨2037, 5, 4⟩ 20000 = some .ja := by decide +kernel
-example : trennstueckAnspruch ⟨2030, 1, 1⟩ ⟨2027, 5, 3⟩ ⟨2037, 5, 5⟩ 20000 = some .nein := by decide +kernel
-example : trennstueckAnspruch ⟨2030, 1, 1⟩ ⟨2027, 5, 3⟩ ⟨2028, 1, 1⟩ 10000 = some .nein := by decide +kernel
-example : trennstueckAnspruch ⟨2030, 1, 1⟩ ⟨2027, 5, 3⟩ ⟨2028, 1, 1⟩ 10001 = some .ja := by decide +kernel
+example : trennstueckAnspruch ⟨2030, 1, 1⟩ ⟨2027, 5, 3⟩ ⟨2037, 5, 4⟩ 20000 .ja = some .ja := by decide +kernel
+example : trennstueckAnspruch ⟨2030, 1, 1⟩ ⟨2027, 5, 3⟩ ⟨2037, 5, 5⟩ 20000 .ja = some .nein := by decide +kernel
+example : trennstueckAnspruch ⟨2030, 1, 1⟩ ⟨2027, 5, 3⟩ ⟨2028, 1, 1⟩ 10000 .ja = some .nein := by decide +kernel
+example : trennstueckAnspruch ⟨2030, 1, 1⟩ ⟨2027, 5, 3⟩ ⟨2028, 1, 1⟩ 10001 .ja = some .ja := by decide +kernel
+example : trennstueckAnspruch ⟨2030, 1, 1⟩ ⟨2027, 5, 3⟩ ⟨2028, 1, 1⟩ 20000 .nein = some .nein := by decide +kernel
+example : trennstueckAnspruch ⟨2030, 1, 1⟩ ⟨2027, 5, 3⟩ ⟨2028, 1, 1⟩ 20000 .offen = some .offen := by decide +kernel
+/-- Fristende am 24. Dezember 2038 (Freitag): ob es vorrückt, ist offen. -/
+example : trennstueckAnspruch ⟨2030, 1, 1⟩ ⟨2028, 12, 24⟩ ⟨2038, 12, 27⟩ 20000 .ja = some .offen := by decide +kernel
+/-- Teilung 2010: offen, auch bei kleinen Trennstücken. Teilung am 1. Jänner 2027: neues Recht. -/
+example : trennstueckAnspruch ⟨2027, 6, 1⟩ ⟨2010, 5, 3⟩ ⟨2027, 6, 1⟩ 20000 .ja = some .offen := by decide +kernel
+example : trennstueckAnspruch ⟨2027, 6, 1⟩ ⟨2026, 12, 31⟩ ⟨2027, 6, 1⟩ 500 .ja = some .offen := by decide +kernel
+example : trennstueckAnspruch ⟨2027, 6, 1⟩ ⟨2027, 1, 1⟩ ⟨2027, 6, 1⟩ 500 .ja = some .nein := by decide +kernel
 
 /-- § 6: Entlastung von Grundflächen: nur wenn sie höchstens 10.000 m² sind, die Rechte aus den übrigen Grundstücken nachhaltig
 gedeckt bleiben und die Rechtsausübung nicht erschwert wird. Fehlt eine Voraussetzung, `nein`; sonst `offen` („können … entlastet werden“).

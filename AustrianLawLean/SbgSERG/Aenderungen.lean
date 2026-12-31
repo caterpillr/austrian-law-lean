@@ -22,8 +22,19 @@ Die bisherigen Bestimmungen (Wortlaut aus dem RIS, Fassung vom 30. Dezember 2026
   werden, wenn der Vorausbezug für einen zehn Jahre nicht übersteigenden Zeitraum geleistet oder der Agrarbehörde angezeigt worden ist.“
 * § 53 Abs 2 letzter Satz (`LSB40008777`): „Die Ablösung eines Nutzungsrechtes darf insbesondere nicht genehmigt werden, wenn der
   Ablösebetrag den Wert des abgelösten Nutzungsrechtes (§ 33 Abs. 2) erheblich unterschreitet.“
+* § 3 Abs 1 (`LSB40008759`): Der Eigentümer von Trennstücken „hat im Fall wirtschaftlicher Zweckmäßigkeit Anspruch auf die Übertragung“,
+  ohne Flächengrenze und ohne Frist. Abs 3: Entlastung nur „durch die Berechtigten mit Zustimmung des Verpflichteten“; Z 1 lit b: der
+  Vorschlag der verpflichteten Seite braucht die nachweisliche Zustimmung der Mehrheit der Berechtigten.
+* § 53 Abs 1 (`LSB40008777`): Übereinkommen bedürfen der Genehmigung, „ausgenommen Übereinkommen über Vorausbezüge“.
+* § 5 Abs 4 (`LSB40003532`): Sperrung bei Verfall auf Antrag des Verpflichteten, Verfall der aufgespeicherten Gebühr nach 20 Jahren,
+  Aufschub bis 15 Jahre; Abs 5: bei Auflassung oder Untergang auf Antrag des Verpflichteten „das Ruhen der laufenden Gebühr oder deren
+  Ablösung“, bei zu erwartender Wiedererrichtung Sperrung.
 * § 54 Abs 1 (`LSB40008778`): Verwaltungsübertretung, „wenn die Tat nicht den Tatbestand einer gerichtlich strafbaren Handlung bildet“,
   „mit Geldstrafe bis 2.200 €“.
+
+Verfallene oder aufgelassene Gebäude: 20 Jahre, 15 Jahre Aufschub und Ruhen kannte schon das bisherige § 5 Abs 4 und 5. Neu sind die
+Ablösung in Geld auf Antrag nach Fristablauf (§ 7 Abs 4 Satz 4, Abs 5 Satz 5), das Ruhen höchstens 20 Jahre und dass der Antrag nicht
+mehr nur dem Verpflichteten zugeordnet ist.
 
 Weitere Unterschiede, ohne Rechnung: § 2 Abs 2 bisher (Neubegründung bei Vereinbarkeit mit der Landeskultur) gegen § 2 Abs 5 neu
 (Ziele, § 60 Abs 2, 2. Abschnitt); § 5 Abs 5 bisher (Ruhen oder Ablösung bei aufgelassener Baulichkeit, `LSB40003532`) gegen § 7 Abs 5 neu
@@ -50,12 +61,16 @@ Zustimmung des Verpflichteten zur Ablösung. Ob andere Vorschriften (etwa das AB
 * Ein rechtefreies Trennstück zwischen 2.000 m² und der neuen Schwelle brauchte bisher eine Genehmigung und braucht sie nicht mehr
   (`teilung_alt_neu`).
 * Die Geldstrafe steigt auf höchstens 5.000 €, verlangt aber Vorsatz oder grobe Fahrlässigkeit (`strafe_alt_neu`).
+* Für Berechtigte fällt weg: der Anspruch auf Übertragung auf kleine Trennstücke und ohne Frist (`uebertragung_alt_neu`), die
+  Entlastung nur mit ihnen (`entlastung_alt_neu`), die Zustimmung der Mehrheit zum Vorschlag bei Teilung des Waldes
+  (`vorschlag_alt_neu`).
+* Auch Übereinkommen über Vorausbezüge brauchen jetzt die Genehmigung (`vorausbezug_genehmigung_alt_neu`).
 
 ## Nicht modelliert
 
 Die Bestimmungen des bisherigen Gesetzes, die hier nicht genannt sind, und das Übergangsrecht seiner §§ 58 und 59.
 
-Mutationstest (31. 12. 2026): 50 Mutanten, 37 gültig, alle getötet. `brennholz_gleich` hat keinen brechenden Mutanten (die Werte
+Mutationstest (31. 12. 2026): 66 Mutanten, 49 gültig, alle getötet. `brennholz_gleich` hat keinen brechenden Mutanten (die Werte
 stehen in `Nutzung`, dort sind die Mutanten getötet); `zustimmungVerpflichteterBisher` und `geldBisher` haben keinen gültigen
 Mutanten (Aufruf des gemeinsamen Kerns).
 
@@ -168,6 +183,55 @@ theorem unterpreis_alt_neu :
   decide
 
 example : unterpreisUnzulaessigBisher ⟨2026, 12, 31⟩ .nein = some .offen := by decide
+
+/-- Bisher § 3 Abs 1: Anspruch auf Übertragung auf Trennstücke bei wirtschaftlicher Zweckmäßigkeit, ohne Flächengrenze und Frist. -/
+def uebertragungAnspruchBisher (stichtag : Datum) (zweckmaessig : Wertung) : Option Wertung :=
+  bisher stichtag (if zweckmaessig = .ja then .ja else .offen)
+
+/-- Ein Trennstück von 5.000 m²: bisher Anspruch bei Zweckmäßigkeit, neu (Teilung 2027) keiner nach § 3 Abs 3. -/
+theorem uebertragung_alt_neu :
+    uebertragungAnspruchBisher ⟨2026, 12, 31⟩ .ja = some .ja ∧
+    AustrianLawLean.SbgSERG.Bestand.trennstueckAnspruch ⟨2027, 6, 1⟩ ⟨2027, 5, 3⟩ ⟨2027, 6, 1⟩ 5000 .ja = some .nein := by
+  decide +kernel
+
+example : uebertragungAnspruchBisher ⟨2026, 12, 31⟩ .offen = some .offen := by decide
+
+/-- Bisher § 3 Abs 3: Entlastung bei Teilung der verpflichteten Liegenschaft nur durch die Berechtigten mit Zustimmung des Verpflichteten;
+`berechtigteWirkenMit` sagt, ob sie mitwirken. -/
+def entlastungBisher (stichtag : Datum) (berechtigteWirkenMit : Bool) : Option Wertung :=
+  bisher stichtag (if berechtigteWirkenMit then .offen else .nein)
+
+/-- Ohne die Berechtigten: bisher keine Entlastung; neu kann die Behörde auch von Amts wegen oder auf Antrag einer Seite entlasten
+(§ 6, offen). -/
+theorem entlastung_alt_neu :
+    entlastungBisher ⟨2026, 12, 31⟩ false = some .nein ∧
+    AustrianLawLean.SbgSERG.Bestand.entlastung ⟨2027, 1, 1⟩ 5000 .ja .nein = some .offen := by decide
+
+example : entlastungBisher ⟨2026, 12, 31⟩ true = some .offen := by decide
+
+/-- Bisher § 3 Abs 3 Z 1 lit b: Der Vorschlag der verpflichteten Seite über die Ausübung braucht die Zustimmung der Mehrheit der
+Berechtigten. -/
+def vorschlagGenehmigungBisher (stichtag : Datum) (mehrheitZugestimmt : Wertung) : Option Wertung :=
+  bisher stichtag (if mehrheitZugestimmt = .nein then .nein else .offen)
+
+/-- Ohne Zustimmung der Mehrheit: bisher nicht genehmigungsfähig; neu § 3 Abs 4 Z 1 lit b verlangt keine Zustimmung (nur die alte Seite
+ist gerechnet). -/
+theorem vorschlag_alt_neu :
+    vorschlagGenehmigungBisher ⟨2026, 12, 31⟩ .nein = some .nein ∧
+    vorschlagGenehmigungBisher ⟨2027, 1, 1⟩ .nein = none := by decide
+
+example : vorschlagGenehmigungBisher ⟨2026, 12, 31⟩ .ja = some .offen := by decide
+
+/-- Bisher § 53 Abs 1: Genehmigung nötig, „ausgenommen Übereinkommen über Vorausbezüge“. -/
+def genehmigungNoetigBisher (stichtag : Datum) (vorausbezug : Bool) : Option Wertung :=
+  bisher stichtag (if vorausbezug then .nein else .ja)
+
+/-- Ein Übereinkommen über Vorausbezüge: bisher ohne Genehmigung, neu genehmigungsbedürftig (§ 60 Abs 1). -/
+theorem vorausbezug_genehmigung_alt_neu :
+    genehmigungNoetigBisher ⟨2026, 12, 31⟩ true = some .nein ∧
+    AustrianLawLean.SbgSERG.Verfahren.uebereinkommenNoetig ⟨2027, 1, 1⟩ true = some .ja := by decide
+
+example : genehmigungNoetigBisher ⟨2026, 12, 31⟩ false = some .ja := by decide
 
 /-- Bisher § 54 Abs 1: Geldstrafe bis 2.200 €, subsidiär zu gerichtlich strafbaren Handlungen, für die Taten Z 1 bis 3 (ohne die
 Behinderung der Organe); ein Verschuldensgrad wird nicht genannt (VStG). -/

@@ -38,6 +38,10 @@ Zum S.ERG 2027 ist keine Rechtsprechung abgefragt.
 
 ## Spannungen
 
+**Schreibfehler im Blatt.** § 29 Abs 1 Satz 4 lautet „Nicht auf geteilte Weiderechte sind nach den Grundsätzen des § 21 Abs 3 zu
+ermitteln.“ So gelesen wäre es das Gegenteil des Gemeinten; die Verweisung auf § 21 Abs 3 (Aufteilung nicht aufgeteilter Weiderechte)
+spricht für „aufgeteilte“. Der Wortlaut bleibt stehen, die Lesart ist hier offengelegt.
+
 **Wortlaut.** § 30 Abs 3 kennt nur die Zustimmung der Berechtigten; die im bisherigen Gesetz (§ 28 Abs 3 Satz 2 und Abs 4)
 vorgesehene Zustimmung des Verpflichteten und zur Einlösung fehlt. § 26 Abs 2 nennt die übereinstimmende Ablehnung beider Seiten
 (bisher § 24 Abs 1) nicht mehr.
@@ -49,6 +53,7 @@ vorgesehene Zustimmung des Verpflichteten und zur Einlösung fehlt. § 26 Abs 2 
 
 ## Nicht modelliert
 
+@nicht-modelliert p26@LSB40032222/abs1/satz1: Aufzählung der Formen („kann … erfolgen“): Ob eine Form im Einzelfall zulässig ist, folgt aus § 26 Abs 2 und § 34; eine eigene Funktion gäbe für die Geldablösung ein `ja`, das § 34 widerspricht.
 @nicht-modelliert p26@LSB40032222/abs1/satz2: Ablösungskapital im Übereinkommensweg ganz oder teilweise in Holz.
 @nicht-modelliert p26@LSB40032222/abs3: Teilweise Ablösung möglich, wenn keine Gründe entgegenstehen; „können“.
 @nicht-modelliert p26@LSB40032222/abs4: Ablösung in Grund ist anzustreben; Ziel.
@@ -58,7 +63,7 @@ vorgesehene Zustimmung des Verpflichteten und zur Einlösung fehlt. § 26 Abs 2 
 @nicht-modelliert p29@LSB40032225/abs1/satz1: Vorrang reiner Weidefläche.
 @nicht-modelliert p29@LSB40032225/abs1/satz2: Waldboden zur Umwandlung nach Anhörung der Forstbehörde.
 @nicht-modelliert p29@LSB40032225/abs1/satz3: Kulturzustand zur Zeit der Ablösung ohne Einfluss auf den Rechtsumfang.
-@nicht-modelliert p29@LSB40032225/abs1/satz4: Nicht aufgeteilte Weiderechte nach § 21 Abs 3 (`Nutzung.weiderechtAnteil`).
+@nicht-modelliert p29@LSB40032225/abs1/satz4: „Nicht auf geteilte Weiderechte“ (so der Text, gemeint ist wohl „aufgeteilte“; siehe Spannungen) nach § 21 Abs 3 (`Nutzung.weiderechtAnteil`).
 @nicht-modelliert p29@LSB40032225/abs2: Urkundliches Rind als Grundlage des Futterbedarfs; Sachverständigenfrage.
 @nicht-modelliert p29@LSB40032225/abs3/satz1: Umrechnung auf das Normalrind (Kuheinheit mit 500 kg Lebendgewicht); Sachverständigenfrage.
 @nicht-modelliert p29@LSB40032225/abs4: Nur der bei pfleglicher Bewirtschaftung erreichbare Ertrag; Wertung.
@@ -77,7 +82,7 @@ vorgesehene Zustimmung des Verpflichteten und zur Einlösung fehlt. § 26 Abs 2 
 @nicht-modelliert p38@LSB40032233/abs2: Freies Ermessen über Ablösung, Mittel und Ausmaß.
 @nicht-modelliert p38@LSB40032233/abs3: Verringerung oder Ruhen bei Nichtausübung des Gewerbes; Ermessen auf Verlangen.
 
-Mutationstest (31. 12. 2026): 91 Mutanten, 71 gültig, alle getötet. `differenzAb` hat keinen gültigen Mutanten (reicht nur an
+Mutationstest (31. 12. 2026): 88 Mutanten, 72 gültig, alle getötet. `differenzAb` hat keinen gültigen Mutanten (reicht nur an
 `differenz` mit Stichtag weiter).
 
 Keine Rechtsauskunft. Siehe README.
@@ -91,19 +96,6 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Einforstung (ab Zustimmung)
 open AustrianLawLean.SbgSERG.Bestand (beginn)
-
-/-- Die Form des Ablösungsmittels (§ 26 Abs 1). -/
-inductive Ablösungsmittel where
-  | grund
-  | anteilsrechte
-  | kapital
-  deriving DecidableEq, Repr
-
-/-- § 26 Abs 1 Satz 1: Ablösung durch Grund, Anteilsrechte an agrargemeinschaftlichen Grundstücken oder Zahlung eines Kapitals.
-@key p26@LSB40032222/abs1/satz1 -/
-def mittelZugelassen (stichtag : Datum) (_m : Ablösungsmittel) : Option Wertung := ab beginn stichtag .ja
-
-example : mittelZugelassen ⟨2027, 1, 1⟩ .anteilsrechte = some .ja := by decide
 
 /-- Die vier Ausschlussgründe des § 26 Abs 2. -/
 structure Ausschlussgruende where
@@ -143,12 +135,25 @@ theorem unzulaessig_gdw (s : Datum) (g : Ausschlussgruende) (hs : Datum.le begin
   · intro h
     simp only [h, ↓reduceIte]
 
-/-- § 26 Abs 5: Vorausbezüge und Guthaben bei der Ablösung werden in Geld ausgeglichen, soweit kein Übereinkommen Holz vorsieht;
-Gegenleistungen sind in Geld abzulösen. @key p26@LSB40032222/abs5/satz1 @key p26@LSB40032222/abs5/satz2 -/
-def ausgleichInGeld (stichtag : Datum) (uebereinkommenHolz : Bool) : Option Bool := ab beginn stichtag (!uebereinkommenHolz)
+/-- Was bei der Ablösung zu regeln ist (§ 26 Abs 5). -/
+inductive Nebenposten where
+  | vorausbezugOderGuthaben
+  | gegenleistung
+  deriving DecidableEq, Repr
 
-example : ausgleichInGeld ⟨2027, 1, 1⟩ false = some true := by decide
-example : ausgleichInGeld ⟨2027, 1, 1⟩ true = some false := by decide
+/-- § 26 Abs 5: Vorausbezüge und Guthaben werden bei der Ablösung in Geld ausgeglichen, soweit kein Übereinkommen Holz vorsieht (Satz 1);
+Gegenleistungen der berechtigten Partei sind immer in Geld abzulösen (Satz 2, § 37). Ergebnis: in Geld?
+@key p26@LSB40032222/abs5/satz1 @key p26@LSB40032222/abs5/satz2 -/
+def ausgleichInGeld (stichtag : Datum) (posten : Nebenposten) (uebereinkommenHolz : Bool) : Option Bool :=
+  ab beginn stichtag
+    (match posten with
+     | .vorausbezugOderGuthaben => !uebereinkommenHolz
+     | .gegenleistung => true)
+
+example : ausgleichInGeld ⟨2027, 1, 1⟩ .vorausbezugOderGuthaben false = some true := by decide
+example : ausgleichInGeld ⟨2027, 1, 1⟩ .vorausbezugOderGuthaben true = some false := by decide
+example : ausgleichInGeld ⟨2027, 1, 1⟩ .gegenleistung true = some true := by decide
+example : ausgleichInGeld ⟨2026, 12, 31⟩ .gegenleistung true = none := by decide
 
 /-- § 27 Abs 2: Aus dem nicht belasteten Besitz darf gegen den Willen des Verpflichteten nur ausgewählt werden, wenn kein geeignetes
 belastetes Grundstück vorhanden ist. `nein` bei vorhandenem Grundstück und Widerspruch; sonst `offen`. @key p27@LSB40032223/abs2 -/
@@ -204,14 +209,16 @@ example : zustimmungBerechtigte ⟨2027, 1, 1⟩ 49 100 = some .erforderlich := 
 example : zustimmungBerechtigte ⟨2027, 1, 1⟩ 50 100 = some .nichtGeregelt := by decide
 example : zustimmungBerechtigte ⟨2026, 12, 31⟩ 151 100 = none := by decide
 
-/-- § 30 Abs 4: Ist auf dem verbleibenden Teil keine ordentliche Bewirtschaftung mehr möglich, kann der Verpflichtete die Einlösung zum
-Verkehrswert verlangen. @key p30@LSB40032226/abs4 -/
+/-- § 30 Abs 4: Ist auf dem der verpflichteten Seite verbleibenden Teil der Fläche, aus der das Ablösungsgrundstück genommen wird, keine
+ordentliche Bewirtschaftung mehr möglich, kann sie die Einlösung zum Verkehrswert verlangen. `ja` in diesem Fall; sonst `offen` (der Text
+sagt nicht „nur dann“). @key p30@LSB40032226/abs4 -/
 def einloesungVerlangen (stichtag : Datum) (bewirtschaftbar : Wertung) : Option Wertung :=
-  ab beginn stichtag (match bewirtschaftbar with | .nein => .ja | .ja => .nein | .offen => .offen)
+  ab beginn stichtag (if bewirtschaftbar = .nein then .ja else .offen)
 
 example : einloesungVerlangen ⟨2027, 1, 1⟩ .nein = some .ja := by decide
-example : einloesungVerlangen ⟨2027, 1, 1⟩ .ja = some .nein := by decide
+example : einloesungVerlangen ⟨2027, 1, 1⟩ .ja = some .offen := by decide
 example : einloesungVerlangen ⟨2027, 1, 1⟩ .offen = some .offen := by decide
+example : einloesungVerlangen ⟨2026, 12, 31⟩ .nein = none := by decide
 
 /-- Eine Last auf dem Ablösungsgrundstück (§ 31). -/
 inductive Last where

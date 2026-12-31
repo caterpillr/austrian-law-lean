@@ -35,11 +35,16 @@ Zum S.ERG 2027 ist keine Rechtsprechung abgefragt.
 
 * Vor dem 1. Jänner 2027 antwortet keine Funktion (`none`); das bisherige Recht steht in `SbgSERG.Aenderungen`.
 * Geldbeträge in Cent, Zinsfuß in Zehntelprozent (§ 35 Abs 2 nennt keine Zahl).
+* § 7 Abs 4 und 5: Die Voraussetzungen (Verfall, Auflassung, Antrag) sind Eingaben.
 * § 17: „nach Ablauf von 10 Jahren“ wird in vollendeten Monaten (120) gezählt; der Bezugspunkt (Festsetzung des Preises oder letzter
   Antrag) steht nicht im Gesetz und ist Eingabe.
 * § 43 Abs 1: „oder“ verbindet die zwei Wege; fehlen beide, ist die Zulässigkeit offen, weil der Text kein „nur“ sagt.
 
 ## Spannungen
+
+**Alte Sachverhalte.** § 66 regelt nur Verfahren. Ob neue Fristen und Verlustfolgen (§ 7 Abs 4 und 5) für vor 2027 begonnene
+Sachverhalte gelten, sagt der Text nicht; die Funktionen antworten dann nicht oder `offen`. Beim Nachbezug (§ 43 Abs 4) und bei der
+Zehnjahresfrist des § 17 ist der Wortlaut derselbe wie bisher (§§ 40 Abs 4 und 14); ein Stichtag für alte Kürzungen ist nicht modelliert.
 
 **Wortlaut.** § 19 sagt „der oder des Verpflichtete“; § 43 regelt Vorausbezüge ohne die im bisherigen Gesetz (§ 40 Abs 1 Satz 4)
 enthaltene Regel, wann ein Vorausbezug dem neuen Eigentümer entgegengehalten werden kann. Was dafür gilt, ist offen.
@@ -55,16 +60,11 @@ enthaltene Regel, wann ein Vorausbezug dem neuen Eigentümer entgegengehalten we
 
 @nicht-modelliert p7@LSB40032203/abs1: Vorrang der Bewirtschaftung der berechtigten Liegenschaft; Zweckbestimmung.
 @nicht-modelliert p7@LSB40032203/abs3: Erhaltungspflicht für notwendige eingeforstete Baulichkeiten; Pflicht ohne Zahl.
-@nicht-modelliert p7@LSB40032203/abs4/satz1: Sperre und Aufspeicherung auf Antrag bei Verfall; Entscheidung der Behörde.
-@nicht-modelliert p7@LSB40032203/abs5/satz2: Sperre statt Ruhen bei zu erwartender Wiedererrichtung; Wertung.
 @nicht-modelliert p7@LSB40032203/abs5/satz3: Berücksichtigung der Wiederbesiedelung von Zulehen; Wertung.
 @nicht-modelliert p7@LSB40032203/abs6/satz2: Sinngemäße Anwendung auf nicht landwirtschaftliche Baulichkeiten.
-@nicht-modelliert p7@LSB40032203/abs6/satz3: Kalk- und Ziegelholz kann ohne Ablösung auch nicht nach der Urkunde verlangt werden; folgt aus dem Fall des Satzes 1.
-@nicht-modelliert p9@LSB40032205/t1/satz4: Ruhen des Bedarfsholzes (ohne Elementarholz) für die Haltbarkeit der Baustoffe; Dauer ist Tatsachenfrage.
 @nicht-modelliert p10@LSB40032206/abs3: Anweisung außerhalb des Einforstungswaldes an nicht ungünstigerem Ort, mit Einvernehmen; keine Zahl.
 @nicht-modelliert p12@LSB40032208/abs1: Art des Kulturschutzes (Abzäunung, Verpflockung) und Material der Verpflichteten; Zweckmäßigkeit.
 @nicht-modelliert p12@LSB40032208/abs2/satz1: Arbeitsleistungen der Berechtigten auf eigene Kosten; die Aufteilung folgt in Satz 2 bis 4 (`kostenanteil`).
-@nicht-modelliert p13@LSB40032209/t1/satz2: Ablösung der Gegenleistung auf Antrag beider Seiten; Verfahren.
 @nicht-modelliert p14@LSB40032210/t1: Grundlage ist das Übereinkommen oder der urkundliche oder sonst belegte Umfang; Beweis.
 @nicht-modelliert p15@LSB40032211/abs1/satz1: Gegenstand der Ergänzungsregulierung (Ort, Zeit, Ausmaß, Art); Aufzählung.
 @nicht-modelliert p15@LSB40032211/abs2: Zweck: Ergänzung oder Änderung lückenhafter oder veralteter Urkunden; Wertung.
@@ -95,7 +95,7 @@ enthaltene Regel, wann ein Vorausbezug dem neuen Eigentümer entgegengehalten we
 @nicht-modelliert p43@LSB40032238/abs2/satz1: Verhalten zur Abnahme von Vorausbezügen bei Schadensfällen; Ermessen.
 @nicht-modelliert p43@LSB40032238/abs2/satz2: Vorausbezug auf die nächste Abrechnungsperiode für größere Maßnahmen; ‚können … in Anspruch nehmen‘ im erforderlichen Ausmaß.
 
-Mutationstest (31. 12. 2026): 202 Mutanten, 161 gültig, alle getötet. Der Satz `auftrieb_unerheblich` hat keinen brechenden
+Mutationstest (31. 12. 2026): 249 Mutanten, 201 gültig, alle getötet. Der Satz `auftrieb_unerheblich` hat keinen brechenden
 Mutanten (Unerheblichkeit eines Umstands, beide Seiten ändern sich gleich); `abloesungsziffer` hat keinen gültigen Mutanten.
 
 Keine Rechtsauskunft. Siehe README.
@@ -121,14 +121,14 @@ inductive Bezugsart where
   deriving DecidableEq, Repr
 
 /-- § 7 Abs 2: Sind Urkundenklauseln, die der freien Weiterverwendung entgegenstehen oder Aufarbeitung im Wald vorschreiben, aufgehoben?
-Für Bedarfsholz und Streu gilt die Aufhebung nicht („Dies gilt jedoch nicht“): das Ergebnis ist `offen`, weil dann die Urkunde
-gilt und § 9 unberührt bleibt. @key p7@LSB40032203/abs2/satz1 @key p7@LSB40032203/abs2/satz2 -/
+Für Bedarfsholzbezüge einschließlich Elementarholz und für Boden- und Laubstreu gilt das nicht („Dies gilt jedoch nicht“): die
+Aufhebung nach diesem Absatz tritt nicht ein (`nein`); § 9 bleibt unberührt. @key p7@LSB40032203/abs2/satz1 @key p7@LSB40032203/abs2/satz2 -/
 def urkundenklauselAufgehoben (stichtag : Datum) (art : Bezugsart) : Option Wertung :=
-  ab beginn stichtag (match art with | .sonstige => .ja | _ => .offen)
+  ab beginn stichtag (match art with | .sonstige => .ja | _ => .nein)
 
 example : urkundenklauselAufgehoben ⟨2027, 1, 1⟩ .sonstige = some .ja := by decide
-example : urkundenklauselAufgehoben ⟨2027, 1, 1⟩ .bedarfsholz = some .offen := by decide
-example : urkundenklauselAufgehoben ⟨2027, 1, 1⟩ .streu = some .offen := by decide
+example : urkundenklauselAufgehoben ⟨2027, 1, 1⟩ .bedarfsholz = some .nein := by decide
+example : urkundenklauselAufgehoben ⟨2027, 1, 1⟩ .streu = some .nein := by decide
 example : urkundenklauselAufgehoben ⟨2026, 12, 31⟩ .sonstige = none := by decide
 
 /-- § 7 Abs 2 Satz 3: Für die freie Weiterverwendung ist keine Entschädigung zu leisten (Betrag 0 Cent).
@@ -137,35 +137,61 @@ def entschaedigungWeiterverwendung (stichtag : Datum) : Option Nat := ab beginn 
 
 example : entschaedigungWeiterverwendung ⟨2027, 1, 1⟩ = some 0 := by decide
 
-/-- § 7 Abs 4 Satz 2 und 3: Der Tag, bis zu dem die Baulichkeit wiederhergestellt sein muss: 20 Jahre ab Sperrung, um `aufschubJahre`
-(höchstens 15, auf rechtzeitigen Antrag bei glaubhaften Gründen) verlängert. `none` bei mehr als 15 Jahren oder vor 2027.
-Der Verfall betrifft die höchstens für 20 Jahre aufgespeicherte Gebühr.
-@key p7@LSB40032203/abs4/satz2 @key p7@LSB40032203/abs4/satz3 -/
+/-- § 7 Abs 4 Satz 1: Lassen die Berechtigten eine notwendige eingeforstete Baulichkeit (oder Teile) verfallen, hat die Behörde auf Antrag
+die laufende Gebühr zu sperren und die Aufspeicherung zu verfügen. `ja` bei Verfall und Antrag; sonst `offen` (der Satz sagt nichts).
+@key p7@LSB40032203/abs4/satz1 -/
+def sperrungZuVerfuegen (stichtag : Datum) (verfallenGelassen antrag : Bool) : Option Wertung :=
+  ab beginn stichtag (if verfallenGelassen && antrag then .ja else .offen)
+
+example : sperrungZuVerfuegen ⟨2027, 1, 1⟩ true true = some .ja := by decide
+example : sperrungZuVerfuegen ⟨2027, 1, 1⟩ true false = some .offen := by decide
+example : sperrungZuVerfuegen ⟨2027, 1, 1⟩ false true = some .offen := by decide
+
+/-- § 7 Abs 4 Satz 2 und 3, Abs 5 Satz 4: Der Tag, bis zu dem die Baulichkeit wiederhergestellt sein muss: 20 Jahre ab Sperrung, um
+`aufschubJahre` (höchstens 15, auf rechtzeitigen Antrag bei glaubhaften Gründen) verlängert. `none` vor 2027, bei mehr als 15 Jahren und
+bei einer Sperrung vor dem 1. Jänner 2027: § 66 sagt nicht, ob die Frist für sie weiterläuft (das bisherige § 5 Abs 4 kannte dieselben
+20 Jahre). Der Verfall betrifft die höchstens für 20 Jahre aufgespeicherte Gebühr.
+@key p7@LSB40032203/abs4/satz2 @key p7@LSB40032203/abs4/satz3 @key p7@LSB40032203/abs5/satz4 -/
 def verfallsfrist (stichtag sperrung : Datum) (aufschubJahre : Nat) : Option Datum :=
-  if aufschubJahre ≤ 15 then ab beginn stichtag (Datum.plusJahre sperrung (20 + aufschubJahre)) else none
+  if aufschubJahre ≤ 15 ∧ Datum.le beginn sperrung = true then ab beginn stichtag (Datum.plusJahre sperrung (20 + aufschubJahre))
+  else none
 
 example : verfallsfrist ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ 0 = some ⟨2047, 2, 1⟩ := by decide
 example : verfallsfrist ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ 15 = some ⟨2062, 2, 1⟩ := by decide
 example : verfallsfrist ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ 16 = none := by decide
+example : verfallsfrist ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ 0 = some ⟨2047, 1, 1⟩ := by decide
+example : verfallsfrist ⟨2027, 1, 1⟩ ⟨2026, 12, 31⟩ 0 = none := by decide
 
 /-- § 7 Abs 4 Satz 4 und Abs 5 Satz 5: Nach Fristablauf sind die Rechte auf Antrag in Geld abzulösen, „soweit“ die Baulichkeit vorher
-nicht wiederhergestellt wurde und die Rechte nicht im Rahmen einer Gesamtablösung abgelöst wurden. `ja` nur, wenn Frist abgelaufen,
-nicht wiederhergestellt, nicht abgelöst und Antrag; sonst `nein` (dieser Satz). Hier ist `fristAbgelaufen` eine Eingabe.
+nicht wiederhergestellt wurde und die Rechte nicht im Rahmen einer Gesamtablösung abgelöst wurden. `fristBeginn` ist der Tag, an dem die
+Frist begonnen hat (Sperrung); vor dem 1. Jänner 2027 `offen` (§ 66 regelt den Übergang nicht). `ja` nur, wenn Frist abgelaufen, nicht
+wiederhergestellt, nicht abgelöst und Antrag; sonst `nein` (dieser Satz).
 @key p7@LSB40032203/abs4/satz4 @key p7@LSB40032203/abs5/satz5 -/
-def ablösungNachFrist (stichtag : Datum) (fristAbgelaufen wiederhergestellt gesamtabloesung antrag : Bool) : Option Wertung :=
-  ab beginn stichtag (if fristAbgelaufen && !wiederhergestellt && !gesamtabloesung && antrag then .ja else .nein)
+def abloesungNachFrist (stichtag fristBeginn : Datum) (fristAbgelaufen wiederhergestellt gesamtabloesung antrag : Bool) :
+    Option Wertung :=
+  ab beginn stichtag
+    (if Datum.lt fristBeginn beginn then .offen
+     else if fristAbgelaufen && !wiederhergestellt && !gesamtabloesung && antrag then .ja else .nein)
 
-example : ablösungNachFrist ⟨2048, 1, 1⟩ true false false true = some .ja := by decide
-example : ablösungNachFrist ⟨2048, 1, 1⟩ true true false true = some .nein := by decide
-example : ablösungNachFrist ⟨2048, 1, 1⟩ true false true true = some .nein := by decide
-example : ablösungNachFrist ⟨2048, 1, 1⟩ true false false false = some .nein := by decide
-example : ablösungNachFrist ⟨2048, 1, 1⟩ false false false true = some .nein := by decide
+example : abloesungNachFrist ⟨2048, 1, 1⟩ ⟨2027, 2, 1⟩ true false false true = some .ja := by decide
+example : abloesungNachFrist ⟨2048, 1, 1⟩ ⟨2027, 2, 1⟩ true true false true = some .nein := by decide
+example : abloesungNachFrist ⟨2048, 1, 1⟩ ⟨2027, 2, 1⟩ true false true true = some .nein := by decide
+example : abloesungNachFrist ⟨2048, 1, 1⟩ ⟨2027, 2, 1⟩ true false false false = some .nein := by decide
+example : abloesungNachFrist ⟨2048, 1, 1⟩ ⟨2027, 2, 1⟩ false false false true = some .nein := by decide
+example : abloesungNachFrist ⟨2048, 1, 1⟩ ⟨2027, 1, 1⟩ true false false true = some .ja := by decide
+example : abloesungNachFrist ⟨2048, 1, 1⟩ ⟨2020, 2, 1⟩ true false false true = some .offen := by decide
 
-/-- § 7 Abs 5 Satz 1 und 4: Ruhen der Gebühr bis zu 20 Jahren; den Verfall aufgespeicherter Gebühr kann die Behörde auf Antrag vor
-Fristablauf bis zu 15 Jahre aufschieben. Ergebnis: die höchste Ruhensdauer in Jahren (20). @key p7@LSB40032203/abs5/satz1 @key p7@LSB40032203/abs5/satz4 -/
-def ruhenHoechstens (stichtag : Datum) : Option Nat := ab beginn stichtag 20
+/-- § 7 Abs 5 Satz 1 und 2: Ist eine notwendige eingeforstete Baulichkeit aufgelassen oder zugrunde gegangen, hat die Behörde auf Antrag
+das Ruhen der Gebühr bis zu 20 Jahren zu verfügen (Ergebnis: die höchste Dauer in Jahren). Ist aus glaubhaften Gründen die
+Wiedererrichtung zu erwarten, ist stattdessen zu sperren und aufzuspeichern. `none`, wenn eine Voraussetzung fehlt oder die
+Wiedererrichtung zu erwarten ist. @key p7@LSB40032203/abs5/satz1 @key p7@LSB40032203/abs5/satz2 -/
+def ruhenHoechstens (stichtag : Datum) (aufgelassenOderUntergegangen antrag wiedererrichtungZuErwarten : Bool) : Option Nat :=
+  if aufgelassenOderUntergegangen && antrag && !wiedererrichtungZuErwarten then ab beginn stichtag 20 else none
 
-example : ruhenHoechstens ⟨2027, 1, 1⟩ = some 20 := by decide
+example : ruhenHoechstens ⟨2027, 1, 1⟩ true true false = some 20 := by decide
+example : ruhenHoechstens ⟨2027, 1, 1⟩ false true false = none := by decide
+example : ruhenHoechstens ⟨2027, 1, 1⟩ true false false = none := by decide
+example : ruhenHoechstens ⟨2027, 1, 1⟩ true true true = none := by decide
 
 /-- § 7 Abs 6 Satz 1: Bei betrieblich begründeter Auflassung, Zusammenlegung oder Änderung ohne wesentliche Verminderung des
 Betriebsumfangs kann der Verpflichtete Sperrung, Ruhen oder Ablösung von Teilgebühren gegen den Willen des Berechtigten nicht verlangen.
@@ -180,6 +206,15 @@ example : verlangenDesVerpflichteten ⟨2027, 1, 1⟩ true .ja .ja = some .offen
 example : verlangenDesVerpflichteten ⟨2027, 1, 1⟩ false .nein .ja = some .offen := by decide
 example : verlangenDesVerpflichteten ⟨2026, 12, 31⟩ true .nein .ja = none := by decide
 
+/-- § 7 Abs 6 Satz 3: Kommt es in einem Fall des Satzes 1 oder 2 zu keiner Ablösung, kann Kalk- und Ziegelholz auch nicht unter Berufung
+auf die Regulierungsurkunde verlangt werden (`nein`); sonst sagt der Satz nichts (`offen`). @key p7@LSB40032203/abs6/satz3 -/
+def kalkZiegelholzVerlangbar (stichtag : Datum) (fallDesAbsatzes abgeloest : Bool) : Option Wertung :=
+  ab beginn stichtag (if fallDesAbsatzes && !abgeloest then .nein else .offen)
+
+example : kalkZiegelholzVerlangbar ⟨2027, 1, 1⟩ true false = some .nein := by decide
+example : kalkZiegelholzVerlangbar ⟨2027, 1, 1⟩ true true = some .offen := by decide
+example : kalkZiegelholzVerlangbar ⟨2027, 1, 1⟩ false false = some .offen := by decide
+
 /-- Was der Berechtigte zum Ausüben seiner Rechte benützen will (§ 8). -/
 inductive Anlage where
   | forststrasse
@@ -187,16 +222,31 @@ inductive Anlage where
   | materialseilbahn
   deriving DecidableEq, Repr
 
+/-- Die Art des Rechtes, das ausgeübt wird (§ 8). -/
+inductive Rechtsart where
+  | holz
+  | weide
+  | streu
+  | andereFeldservitut
+  deriving DecidableEq, Repr
+
 /-- § 8 Satz 1: Holz-, Weide- und Streubezugsrecht schließen die unentgeltliche Benützung der Forststraßen und sonstigen
-Bringungsanlagen ein, ausgenommen forstliche Materialseilbahnen. Für die Seilbahn sagt Satz 1 nichts (`nein` für dieses Recht).
+Bringungsanlagen zur Ausübung dieser Rechte ein, ausgenommen forstliche Materialseilbahnen. Für die Seilbahn ist das Ergebnis `nein`;
+für andere Rechte oder einen anderen Zweck sagt der Satz nichts (`offen`).
 @key p8@LSB40032204/t1/satz1
 @nicht-modelliert p8@LSB40032204/t1/satz2: Beitrag der Eigentümer von Ablösegrundstücken zu den Erhaltungskosten nach Vorteil, wenn nichts vereinbart ist; Anteil Wertung. -/
-def benuetzungEingeschlossen (stichtag : Datum) (a : Anlage) : Option Wertung :=
-  ab beginn stichtag (match a with | .materialseilbahn => .nein | _ => .ja)
+def benuetzungEingeschlossen (stichtag : Datum) (recht : Rechtsart) (zurAusuebung : Bool) (a : Anlage) : Option Wertung :=
+  ab beginn stichtag
+    (if a = .materialseilbahn then .nein
+     else if recht ≠ .andereFeldservitut ∧ zurAusuebung = true then .ja else .offen)
 
-example : benuetzungEingeschlossen ⟨2027, 1, 1⟩ .forststrasse = some .ja := by decide
-example : benuetzungEingeschlossen ⟨2027, 1, 1⟩ .sonstigeBringung = some .ja := by decide
-example : benuetzungEingeschlossen ⟨2027, 1, 1⟩ .materialseilbahn = some .nein := by decide
+example : benuetzungEingeschlossen ⟨2027, 1, 1⟩ .holz true .forststrasse = some .ja := by decide
+example : benuetzungEingeschlossen ⟨2027, 1, 1⟩ .weide true .sonstigeBringung = some .ja := by decide
+example : benuetzungEingeschlossen ⟨2027, 1, 1⟩ .streu true .forststrasse = some .ja := by decide
+example : benuetzungEingeschlossen ⟨2027, 1, 1⟩ .holz true .materialseilbahn = some .nein := by decide
+example : benuetzungEingeschlossen ⟨2027, 1, 1⟩ .holz false .forststrasse = some .offen := by decide
+example : benuetzungEingeschlossen ⟨2027, 1, 1⟩ .andereFeldservitut true .forststrasse = some .offen := by decide
+example : benuetzungEingeschlossen ⟨2026, 12, 31⟩ .holz true .forststrasse = none := by decide
 
 /-- § 9 Satz 1 und 2: Bedarfsholzentschädigung bei anderer Bauweise: Wert des zuzuerkennenden Holzes am Stock, begrenzt durch den Wert
 der erforderlichen Baustoffe (Cent). `holzwert` ist der Wert der Menge, die in Holz nötig gewesen wäre. `none`, wenn kein Bedarfsholzrecht,
@@ -211,15 +261,33 @@ example : bedarfsholzEntschaedigung ⟨2027, 1, 1⟩ false true true 2000 3000 =
 example : bedarfsholzEntschaedigung ⟨2027, 1, 1⟩ true false true 2000 3000 = none := by decide
 example : bedarfsholzEntschaedigung ⟨2027, 1, 1⟩ true true false 2000 3000 = none := by decide
 
-/-- § 9 Satz 3: Bei Verbauung eines Gewässers durch eine Wassergenossenschaft Holz am Stock im Wert von 50 % der Interessentenbeiträge
-(im Rahmen des Anspruchs nach Satz 1; dessen Grenze des Satzes 2 ist in `rahmenCent` einzutragen). Das Paar ist (abgerundet, aufgerundet),
-weil der Text keine Rundung nennt. @key p9@LSB40032205/t1/satz3 -/
-def wasserverbauHolzwert (stichtag : Datum) (beitragCent rahmenCent : Nat) : Option (Nat × Nat) :=
-  ab beginn stichtag (Nat.min (beitragCent / 2) rahmenCent, Nat.min ((beitragCent + 1) / 2) rahmenCent)
+/-- § 9 Satz 3: Bei Verbauung eines Gewässers durch eine Wassergenossenschaft (Wasserrechtsgesetz 1959) gebührt den Eigentümern
+werkholzberechtigter Liegenschaften (und von Trennstücken daraus) Holz am Stock im Wert von 50 % der Interessentenbeiträge, im Rahmen des
+Anspruchs nach Satz 1 (dessen Grenze des Satzes 2 ist in `rahmenCent` einzutragen). Das Paar ist (abgerundet, aufgerundet), weil der Text
+keine Rundung nennt. `none`, wenn keine Wassergenossenschaft baut oder die Liegenschaft nicht werkholzberechtigt ist.
+@key p9@LSB40032205/t1/satz3 -/
+def wasserverbauHolzwert (stichtag : Datum) (wassergenossenschaft werkholzberechtigt : Bool) (beitragCent rahmenCent : Nat) :
+    Option (Nat × Nat) :=
+  if wassergenossenschaft && werkholzberechtigt then
+    ab beginn stichtag (Nat.min (beitragCent / 2) rahmenCent, Nat.min ((beitragCent + 1) / 2) rahmenCent)
+  else none
 
-example : wasserverbauHolzwert ⟨2027, 1, 1⟩ 1001 100000 = some (500, 501) := by decide
-example : wasserverbauHolzwert ⟨2027, 1, 1⟩ 1000 100 = some (100, 100) := by decide
-example : wasserverbauHolzwert ⟨2027, 1, 1⟩ 100 1000 = some (50, 50) := by decide
+example : wasserverbauHolzwert ⟨2027, 1, 1⟩ true true 1001 100000 = some (500, 501) := by decide
+example : wasserverbauHolzwert ⟨2027, 1, 1⟩ true true 1000 100 = some (100, 100) := by decide
+example : wasserverbauHolzwert ⟨2027, 1, 1⟩ true true 100 1000 = some (50, 50) := by decide
+example : wasserverbauHolzwert ⟨2027, 1, 1⟩ false true 100 1000 = none := by decide
+example : wasserverbauHolzwert ⟨2027, 1, 1⟩ true false 100 1000 = none := by decide
+
+/-- § 9 Satz 4: Zum Ausgleich für den zuerkannten Holzbezug ruht der Anspruch auf Bedarfsholz für die erfassten Teile der Baulichkeit,
+solange die verwendeten Baustoffe halten; Elementarholz ruht nicht. `ja` bei zuerkanntem Bezug, laufender Haltbarkeit und Bedarfsholz;
+`nein` für Elementarholz; sonst `offen`. @key p9@LSB40032205/t1/satz4 -/
+def bedarfsholzRuht (stichtag : Datum) (zuerkannt haltbarkeitLaeuft elementarholz : Bool) : Option Wertung :=
+  ab beginn stichtag (if elementarholz then .nein else if zuerkannt && haltbarkeitLaeuft then .ja else .offen)
+
+example : bedarfsholzRuht ⟨2027, 1, 1⟩ true true false = some .ja := by decide
+example : bedarfsholzRuht ⟨2027, 1, 1⟩ true true true = some .nein := by decide
+example : bedarfsholzRuht ⟨2027, 1, 1⟩ false true false = some .offen := by decide
+example : bedarfsholzRuht ⟨2027, 1, 1⟩ true false false = some .offen := by decide
 
 /-- Das Ergebnis der Brennholzumrechnung: Raummeter in Hundertsteln, `ausgeschlossen` (nach der Urkunde keine Umrechnung) oder
 `nichtGeschuldet` (die urkundliche Menge ist im bestimmten Sortiment gedeckt). -/
@@ -292,6 +360,15 @@ def gegenleistungCent (stichtag : Datum) (kreuzer : Nat) : Option Nat := ab begi
 example : gegenleistungCent ⟨2027, 1, 1⟩ 10 = some 160 := by decide
 example : gegenleistungCent ⟨2026, 12, 31⟩ 10 = none := by decide
 
+/-- § 13 Satz 2: Die Gegenleistungen sind, mit oder ohne Ergänzungsregulierung, auf Antrag der verpflichteten **oder** der berechtigten
+Seite in Geld abzulösen. `ja` bei einem Antrag; sonst `offen` (kein „nur“). @key p13@LSB40032209/t1/satz2 -/
+def gegenleistungAbzuloesen (stichtag : Datum) (antragVerpflichtete antragBerechtigte : Bool) : Option Wertung :=
+  ab beginn stichtag (if antragVerpflichtete || antragBerechtigte then .ja else .offen)
+
+example : gegenleistungAbzuloesen ⟨2027, 1, 1⟩ true false = some .ja := by decide
+example : gegenleistungAbzuloesen ⟨2027, 1, 1⟩ false true = some .ja := by decide
+example : gegenleistungAbzuloesen ⟨2027, 1, 1⟩ false false = some .offen := by decide
+
 /-- § 13 Satz 3 (und § 37): Kapital des Jahresbetrags bei einem Zinsfuß in Zehntelprozent (§ 35 Abs 2). `none`, wenn die Division nicht
 aufgeht oder der Zinsfuß null ist. @key p13@LSB40032209/t1/satz3 -/
 def gegenleistungKapital (stichtag : Datum) (kreuzer zinsZehntel : Nat) : Option Nat :=
@@ -323,19 +400,18 @@ example : ergaenzungZulaessig ⟨2027, 1, 1⟩ .nein false .ja = some .offen := 
 example : ergaenzungZulaessig ⟨2027, 1, 1⟩ .nein true .nein = some .offen := by decide
 example : ergaenzungZulaessig ⟨2026, 12, 31⟩ .ja false .nein = none := by decide
 
-/-- § 17 Satz 2 und 3: Antrag auf Änderung des Bezugspreises, wenn sich die Verhältnisse geändert haben, sonst nach 10 Jahren nicht vorher,
-außer bei außerordentlichen Verhältnissen. `nein`, wenn sich nichts geändert hat oder weniger als 120 Monate seit dem Bezugspunkt vergangen
-sind und keine außerordentlichen Verhältnisse vorliegen; sonst `offen` („kann … abgeändert werden“).
+/-- § 17 Satz 3: Ein Antrag auf Änderung des Bezugspreises kann ohne außerordentliche Verhältnisse „nur“ nach Ablauf von zehn Jahren
+gestellt werden. `nein` bei weniger als 120 Monaten seit dem Bezugspunkt ohne außerordentliche Verhältnisse; sonst `offen` (der Preis
+„kann“ abgeändert werden; § 17 Satz 2 nennt geänderte Verhältnisse, schließt andere Fälle aber nicht mit „nur“ aus).
 @key p17@LSB40032213/t1/satz2 @key p17@LSB40032213/t1/satz3 -/
-def preisAntrag (stichtag : Datum) (geaendert ausserordentlich : Wertung) (monate : Nat) : Option Wertung :=
-  ab beginn stichtag
-    (if geaendert = .nein ∨ (monate < 120 ∧ ausserordentlich = .nein) then .nein else .offen)
+def preisAntrag (stichtag : Datum) (ausserordentlich : Wertung) (monate : Nat) : Option Wertung :=
+  ab beginn stichtag (if monate < 120 ∧ ausserordentlich = .nein then .nein else .offen)
 
-example : preisAntrag ⟨2027, 1, 1⟩ .ja .nein 119 = some .nein := by decide
-example : preisAntrag ⟨2027, 1, 1⟩ .ja .nein 120 = some .offen := by decide
-example : preisAntrag ⟨2027, 1, 1⟩ .ja .ja 1 = some .offen := by decide
-example : preisAntrag ⟨2027, 1, 1⟩ .nein .ja 500 = some .nein := by decide
-example : preisAntrag ⟨2026, 12, 31⟩ .ja .nein 119 = none := by decide
+example : preisAntrag ⟨2027, 1, 1⟩ .nein 119 = some .nein := by decide
+example : preisAntrag ⟨2027, 1, 1⟩ .nein 120 = some .offen := by decide
+example : preisAntrag ⟨2027, 1, 1⟩ .ja 1 = some .offen := by decide
+example : preisAntrag ⟨2027, 1, 1⟩ .offen 1 = some .offen := by decide
+example : preisAntrag ⟨2026, 12, 31⟩ .nein 119 = none := by decide
 
 /-- § 19 Satz 2: Eine Neuregelung darf die Gesamtbelastung gegenüber der Urkunde ohne Zustimmung des Verpflichteten nicht vergrößern und
 ohne Zustimmung der Berechtigten nicht verkleinern. `nein` bei fehlender Zustimmung; sonst `offen` (auch die übrigen Voraussetzungen).
