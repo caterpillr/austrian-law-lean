@@ -38,8 +38,7 @@ Die Funktionen antworten ab dem 30. Oktober 2004 (`fassungStichtag`).
 
 ## Befunde
 
-* **Vier Posten, zwei Prozentsätze für denselben Gegenstand:** Die Sitzungsentschädigung der Patientenvertretung und der Ethikkommission
-  sind gleich hoch (4 vH), aber nach verschiedenen Tatbeständen (`Posten.sitzung` und `Posten.ethik`).
+* Keine Befunde über den Wortlaut hinaus.
 
 ## Nicht modelliert
 
@@ -95,9 +94,9 @@ theorem ohne_teilnahme_kein_anspruch (stichtag : Datum) (posten : Posten) (bezug
   simp [entschaedigung, h]
 
 /-- Vor dem Stichtag gibt die Funktion nie einen Betrag aus (die Vorfassung ist nicht gelesen). -/
-theorem vor_stichtag_offen_entschaedigung (posten : Posten) (teilgenommen : Bool) (bezug : Option Nat) :
-    entschaedigung ⟨2004, 10, 29⟩ posten teilgenommen bezug = .offen := by
-  simp [entschaedigung, fassungStichtag, Datum.lt]
+theorem vor_stichtag_offen_entschaedigung (stichtag : Datum) (posten : Posten) (teilgenommen : Bool) (bezug : Option Nat)
+    (h : Datum.lt stichtag fassungStichtag = true) : entschaedigung stichtag posten teilgenommen bezug = .offen := by
+  simp [entschaedigung, h]
 
 /-- Beispiel (Beispielbezug 3 000 Euro, kein Wert der Landesbeamtengehälter): Sitzungsentschädigung 4 vH = 120 Euro =
 1 200 000 Hundertstel-Cent. -/
@@ -115,5 +114,10 @@ theorem beispiel_nicht_betraut :
 /-- Beispiel: Der Bezug ist nicht bekannt: `offen`, nicht „null“. -/
 theorem beispiel_bezug_fehlt :
     entschaedigung ⟨2027, 1, 1⟩ .ethik true none = .offen := by decide
+
+/-- Beispiel (derselbe Bezug): rechtskundige Berichterstattung 2 vH, Ethikkommission 4 vH. -/
+theorem beispiel_bericht_jurist_und_ethik :
+    entschaedigung ⟨2027, 1, 1⟩ .berichtJurist true (some 300000) = .betrag 600000 ∧
+    entschaedigung ⟨2027, 1, 1⟩ .ethik true (some 300000) = .betrag 1200000 := by decide
 
 end AustrianLawLean.OoPatEntschaedigung.Entschaedigung
