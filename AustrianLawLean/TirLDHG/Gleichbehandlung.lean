@@ -144,10 +144,11 @@ example : beschlussGleichbehandlung ⟨2026, 1, 1⟩ 3 1 0 true = beschlussGleic
 
 /-- § 20 Abs 6 Satz 1: Tritt die Kommission rechtzeitig zur ersten Sitzung zusammen? Binnen vier Wochen nach der Bestellung aller Mitglieder
     (`bestellt`: Tag der letzten Bestellung). Ob ein Ende an einem freien Tag verschoben wird, sagt das Gesetz nicht; gerechnet wird mit
-    § 33 Abs 2 AVG und Art 5 EuFrÜb, dazwischen `offen`. Vor dem 1. Jänner 2024 nicht abgeglichen (`offen`).
+    § 33 Abs 2 AVG und Art 5 EuFrÜb, dazwischen `offen`. Die Regel steht seit 2015 gleichlautend (früher Abs 6 der Fassung
+    `LTI40036445`); vor dem 1. Jänner 2015 `offen`.
     @key 20000562/p20@LTI40049889/abs6/satz1 -/
 def ersteSitzungRechtzeitig (bestellt sitzung : Datum) : Wertung :=
-  if Datum.lt bestellt geltungsbeginn20neu || Datum.lt sitzung geltungsbeginn20neu then .offen
+  if Datum.lt bestellt geltungsbeginnGesetz || Datum.lt sitzung geltungsbeginnGesetz then .offen
   else (Fristende.endeAvgOderArt5 (Datum.plusTage bestellt 28)).rechtzeitig sitzung.toTag
 
 /-- Ausgewiesen: Alle bestellt am 1. Juni 2026: am Montag, 29. Juni, rechtzeitig, am 30. Juni nicht mehr. -/
