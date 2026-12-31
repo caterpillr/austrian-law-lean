@@ -1,0 +1,118 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20001732",
+  "normen": [
+    {
+      "kurz": "L-SKZG Vbg",
+      "gesetzesnummer": "20001732",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LVB40043312",
+      "hash": "sha256:9691a4ea1385dadc0e3dc420c667c361c156678ea278caf8cbefa7e0ee8533a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgSKZG/Zuschuss.lean"
+      ]
+    },
+    {
+      "kurz": "L-SKZG Vbg",
+      "gesetzesnummer": "20001732",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LVB40043313",
+      "hash": "sha256:f0bf37807ca99bfb3d7a52668bce903b8e3df1e4e08583914531195cc133f163",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgSKZG/Zuschuss.lean"
+      ]
+    },
+    {
+      "kurz": "L-SKZG Vbg",
+      "gesetzesnummer": "20001732",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LVB40043314",
+      "hash": "sha256:2c1fc695c2e2c5f0bf2ac7aa371df7473dcd9d87d400a03efe5634e74903a730",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgSKZG/Zuschuss.lean"
+      ]
+    },
+    {
+      "kurz": "L-SKZG Vbg",
+      "gesetzesnummer": "20001732",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LVB40044192",
+      "hash": "sha256:c60099680d63ed9ff50829eac440b6fc02a63af36ba3649f25079c3bbe1b6df1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgSKZG/Zuschuss.lean"
+      ]
+    },
+    {
+      "kurz": "L-SKZG Vbg",
+      "gesetzesnummer": "20001732",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LVB40043316",
+      "hash": "sha256:1a78736cdf7ec839df4708b0d6d2722e6d154a154c59d3433ba1d25e0e9b1337",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgSKZG/Zuschuss.lean"
+      ]
+    },
+    {
+      "kurz": "L-SKZG Vbg",
+      "gesetzesnummer": "20001732",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LVB40044193",
+      "hash": "sha256:bdd254e66f28acc7111721efcbb41fd66a696d00b3b8f27cb875f72c1ad23cd1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgSKZG/Zuschuss.lean"
+      ]
+    },
+    {
+      "kurz": "L-SKZG Vbg",
+      "gesetzesnummer": "20001732",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LVB40044194",
+      "hash": "sha256:fc91d48c71c08d5996f42ff31a0d4724ea36a697588f0497282e3c8830d33047",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgSKZG/Zuschuss.lean"
+      ]
+    },
+    {
+      "kurz": "L-SKZG Vbg",
+      "gesetzesnummer": "20001732",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LVB40044195",
+      "hash": "sha256:33d78875fd956eb9ca5b48598a146d4aeb9f84a9a6cecd8407cb580ddcf702a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgSKZG/Zuschuss.lean"
+      ]
+    }
+  ]
+}
