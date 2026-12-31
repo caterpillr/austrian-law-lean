@@ -17,7 +17,7 @@ import AustrianLawLean.Grundlagen.Wertung
 @nicht-modelliert p26/abs3: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Wahl unter Maßnahmen
 @nicht-modelliert p26/abs4: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Verlängerung der Wahlperiode
 @nicht-modelliert p28/abs2: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Prüfung innerhalb von drei Tagen
-@nicht-modelliert p28/abs3: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Kundmachung am siebenten Arbeitstag
+@nicht-modelliert p28/abs3: hier nicht; die Kundmachungsfrist steht in `StmkGPVG.Wahlverfahren`
 @nicht-modelliert p28/abs4: Mängel nach der Kundmachung: nicht gerechnet, offen (siehe Bericht der Nacharbeit)
 @nicht-modelliert p31/abs3: Kundmachung der Mandate
 @nicht-modelliert p31/abs4: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Öffnen der Wahlkuverts durch Wahlkommissionen
@@ -95,10 +95,10 @@ Lesarten sind Lesarten des Textes.
 
 * § 1 Abs 2 und 3 (wer Bediensteter im Sinne des Gesetzes ist, Ausnahmen wie Dienstverhältnisse auf weniger als drei Monate): Eingabe
   `erfasst` in `aktivesWahlrecht`, nicht geprüft.
-* § 9 Abs 2 (Stichtag der Bediensteten zählt; Eingabe), § 9 Abs 3; § 10 (Mitwirkung, Einspruchsfristen zwei Wochen); § 8 (Einberufung drei Wochen);
-  § 22 (fünf Jahre Funktionsperiode); § 24 (Wahlausschüsse, Zusammensetzung nach dem Stärkeverhältnis); § 25 (Ruhen der Mitgliedschaft).
-* § 27 (Wählerlisten: sechs Wochen, sieben Arbeitstage Auflage, drei Arbeitstage Entscheidung, zwei Arbeitstage Beschwerde);
-  § 28 Abs 2 und 3 (drei Tage Prüfung, siebter Arbeitstag vor dem Wahltag); § 29 (siebter Arbeitstag); § 32 bis § 36 (Zentralausschuss, Anfechtung).
+* § 9 Abs 2 (Stichtag der Bediensteten zählt; Eingabe), § 9 Abs 3.
+* § 24 (Wahlausschüsse, Zusammensetzung nach dem Stärkeverhältnis), § 25 (Ruhen der Mitgliedschaft zu einem Wahlausschuss).
+* § 28 Abs 2 (drei Tage Prüfung). Wählerlisten, Kundmachungen, Annahme und Anfechtung (§§ 27 bis 29, 32, 34, 36) stehen in
+  `StmkGPVG.Wahlverfahren`, die Wahlperiode (§ 22) in `StmkGPVG.Ausschuss`.
 * § 23 Abs 2 Z 2 und Abs 4 (Disziplinarstrafen, Dienstenthebung, Wählbarkeitsausschluss nach § 40 Abs 4) sind Eingaben (`ausgeschlossen`), nicht
   geprüft. § 23 Abs 4 Z 1 (leitende Bedienstete mit Einfluss) ist ebenfalls Eingabe.
 * § 26 Abs 3 (Wahlen unter Maßnahmen nach dem Epidemiegesetz 1950 oder den COVID-19-Gesetzen): nicht modelliert, siehe Geltungsbeginn.
@@ -262,11 +262,28 @@ def ausschreibungSpaetestens (wahltag ausschreibung : Datum) (massnahmen : Wertu
   | .nein => if Datum.lt wahltag fassungSeit2020 then .offen else spaetestensVor wahltag ausschreibung siebenWochen
   | _ => .offen
 
-/-- § 28 Abs 1: der Wahlvorschlag spätestens drei Wochen vor dem Wahltag. `offen` für Wahltage vor 11. August 2016 (Fassung).
-    @key p28/abs1/satz1 -/
-def wahlvorschlagSpaetestens (wahltag einbringung : Datum) : Wertung :=
+/-- Gemeinde-Personalvertretungs-Wahlordnung 1994 § 9 Abs 1: am letzten Tag „bis 13 Uhr“ (780 Minuten nach Mitternacht). `minute` ist
+    die Uhrzeit der Einbringung; ohne sie ist der letzte Tag `offen`. -/
+def amLetztenTag (letzter einbringung : AustrianLawLean.AVG.Fristen.Tag) (minute : Option Nat) : Wertung :=
+  if einbringung < letzter then .ja
+  else if letzter < einbringung then .nein
+  else match minute with
+    | some m => Wertung.ofBool (decide (m ≤ 780))
+    | none => .offen
+
+/-- § 28 Abs 1 mit § 9 Abs 1 und § 33 Abs 4 der Wahlordnung: der Wahlvorschlag spätestens drei Wochen vor dem Wahltag bis 13 Uhr. Fällt
+    der rechnerische Tag auf einen freien Tag, sind drei Lesarten möglich: der vorangehende Werktag, der Tag selbst, oder (§ 33 Abs 4
+    Wahlordnung: Samstag, Sonntag, Feiertag, Karfreitag) der nächste Werktag; weichen die Ergebnisse ab, `offen`. `offen` für Wahltage vor
+    11. August 2016 (Fassung). @key p28/abs1/satz1 -/
+def wahlvorschlagSpaetestens (wahltag einbringung : Datum) (minute : Option Nat) : Wertung :=
   if Datum.lt wahltag fassungSeit2016 then .offen
-  else spaetestensVor wahltag einbringung dreiWochen
+  else
+    let rechnerisch := Datum.toTag wahltag - dreiWochen
+    let frueh := vorangehenderWerktag argKalender rechnerisch
+    let spaet := verschiebeP (Regel.zpo126.frei argKalender true) 30 rechnerisch
+    let e := Datum.toTag einbringung
+    let a := amLetztenTag frueh e minute
+    if a = amLetztenTag rechnerisch e minute ∧ a = amLetztenTag spaet e minute then a else .offen
 
 /-- § 28 Abs 1: Unterschriften. `unterschriften` zählt auch die Unterschriften von Wahlwerbern (§ 28 Abs 1 zweiter Satz); `k` ist die Zahl der
     zu wählenden Mitglieder. Die Eingabe, ob jede Unterschrift von einer wahlberechtigten Person stammt, liegt beim Aufrufer.
@@ -287,14 +304,21 @@ theorem ausschreibung_sonntag :
   decide
 
 set_option maxRecDepth 100000 in
-/-- § 28 Abs 1: drei Wochen vor dem Wahltag. Mittwoch 9. Juni 2027: der 19. Mai ist rechtzeitig, der 20. Mai nicht. Sonntag
-    6. Juni 2027: der rechnerische Tag 16. Mai ist ein Sonntag (`offen`). Die Fassungsgrenzen: vor dem 11. August 2016 `offen`
+/-- § 28 Abs 1: drei Wochen vor dem Wahltag bis 13 Uhr. Mittwoch 9. Juni 2027: der 19. Mai bis 13 Uhr ist rechtzeitig, um 13:01 und
+    am 20. Mai nicht, ohne Uhrzeit `offen`. Sonntag 6. Juni 2027: der rechnerische Tag 16. Mai ist Pfingstsonntag, der 17.
+    Pfingstmontag; bis zum 18. ist die Lage `offen`, am 19. zu spät. Die Fassungsgrenzen: vor dem 11. August 2016 `offen`
     (Wahlvorschlag), vor dem 8. April 2020 kein Stichtag. -/
 theorem stmkgpvg_wahlvorschlag_grenzen :
-    wahlvorschlagSpaetestens ⟨2027, 6, 9⟩ ⟨2027, 5, 19⟩ = .ja ∧ wahlvorschlagSpaetestens ⟨2027, 6, 9⟩ ⟨2027, 5, 20⟩ = .nein ∧
-    wahlvorschlagSpaetestens ⟨2027, 6, 6⟩ ⟨2027, 5, 15⟩ = .ja ∧ wahlvorschlagSpaetestens ⟨2027, 6, 6⟩ ⟨2027, 5, 16⟩ = .offen ∧
-    wahlvorschlagSpaetestens ⟨2027, 6, 6⟩ ⟨2027, 5, 17⟩ = .nein ∧
-    wahlvorschlagSpaetestens ⟨2016, 8, 10⟩ ⟨2016, 6, 1⟩ = .offen ∧ wahlvorschlagSpaetestens ⟨2016, 8, 11⟩ ⟨2016, 6, 1⟩ = .ja ∧
+    wahlvorschlagSpaetestens ⟨2027, 6, 9⟩ ⟨2027, 5, 19⟩ (some 780) = .ja ∧
+    wahlvorschlagSpaetestens ⟨2027, 6, 9⟩ ⟨2027, 5, 19⟩ (some 781) = .nein ∧
+    wahlvorschlagSpaetestens ⟨2027, 6, 9⟩ ⟨2027, 5, 19⟩ none = .offen ∧
+    wahlvorschlagSpaetestens ⟨2027, 6, 9⟩ ⟨2027, 5, 18⟩ none = .ja ∧
+    wahlvorschlagSpaetestens ⟨2027, 6, 9⟩ ⟨2027, 5, 20⟩ (some 0) = .nein ∧
+    wahlvorschlagSpaetestens ⟨2027, 6, 6⟩ ⟨2027, 5, 14⟩ none = .ja ∧
+    wahlvorschlagSpaetestens ⟨2027, 6, 6⟩ ⟨2027, 5, 17⟩ (some 600) = .offen ∧
+    wahlvorschlagSpaetestens ⟨2027, 6, 6⟩ ⟨2027, 5, 18⟩ (some 600) = .offen ∧
+    wahlvorschlagSpaetestens ⟨2027, 6, 6⟩ ⟨2027, 5, 19⟩ (some 600) = .nein ∧
+    wahlvorschlagSpaetestens ⟨2016, 8, 10⟩ ⟨2016, 6, 1⟩ none = .offen ∧ wahlvorschlagSpaetestens ⟨2016, 8, 11⟩ ⟨2016, 6, 1⟩ none = .ja ∧
     stichtag ⟨2020, 4, 7⟩ = none ∧ stichtag ⟨2020, 4, 8⟩ = some ⟨2020, 2, 19⟩ := by
   decide
 
@@ -367,5 +391,17 @@ theorem gleichstand_beispiel :
 /-- Eine höhere Stimmenzahl bekommt nie weniger Mandate (bei gleicher Wahlzahl). -/
 theorem mandate_mono (v w p q : Nat) (h : v ≤ w) : mandate v p q ≤ mandate w p q :=
   Nat.div_le_div_right (Nat.mul_le_mul_right q h)
+
+set_option maxRecDepth 100000 in
+/-- Fällt der rechnerische Tag auf den Samstag, 22. Mai 2027, ist der Sonntag danach offen (Verschiebung auf Montag möglich). -/
+theorem stmkgpvg_wahlvorschlag_samstag :
+    wahlvorschlagSpaetestens ⟨2027, 6, 12⟩ ⟨2027, 5, 23⟩ (some 600) = .offen := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+/-- Fällt der rechnerische Tag auf den Karfreitag, 26. März 2027, ist auch der Ostermontag offen. -/
+theorem stmkgpvg_wahlvorschlag_karfreitag :
+    wahlvorschlagSpaetestens ⟨2027, 4, 16⟩ ⟨2027, 3, 29⟩ (some 600) = .offen := by
+  decide +kernel
 
 end AustrianLawLean.StmkGPVG.Wahl
