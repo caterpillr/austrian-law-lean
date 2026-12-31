@@ -1437,6 +1437,7 @@ import AustrianLawLean.BglGVG.Erwerber
 import AustrianLawLean.BglGVG.Genehmigung
 import AustrianLawLean.BglGVG.Verfahren
 import AustrianLawLean.BglGVG.Zwangsversteigerung
+import AustrianLawLean.BiDokG.Loeschfristen
 import AustrianLawLean.BierStG.SchaumweinWein
 import AustrianLawLean.BierStG.Steuer
 import AustrianLawLean.BierStG.SteuerAllaussagen
@@ -3249,6 +3250,7 @@ import AustrianLawLean.Fragen.Staatsbuergerschaft
 import AustrianLawLean.Fragen.Starkstromwege
 import AustrianLawLean.Fragen.StartUpBeteiligung
 import AustrianLawLean.Fragen.StatistikGeodaten1
+import AustrianLawLean.Fragen.StatistikRegisterBund
 import AustrianLawLean.Fragen.StBSpGDVO
 import AustrianLawLean.Fragen.Sterbeverfuegung
 import AustrianLawLean.Fragen.SteuerbescheidAufheben
@@ -7493,6 +7495,7 @@ import AustrianLawLean.VerG.Mitgliedschaft
 import AustrianLawLean.VerG.Organe
 import AustrianLawLean.VerG.Rechnungslegung
 import AustrianLawLean.VerG.Statuten
+import AustrianLawLean.VermG.Fristen
 import AustrianLawLean.Vermoegen.Belastung
 import AustrianLawLean.VersG.Anzeige
 import AustrianLawLean.VersG.Begriff
