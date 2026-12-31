@@ -2975,6 +2975,7 @@ import AustrianLawLean.Fragen.Kriegsopfer
 import AustrianLawLean.Fragen.KriegsopferHeilfuersorge
 import AustrianLawLean.Fragen.KriegsopferHinterbliebene
 import AustrianLawLean.Fragen.KriegsopferVerfahren
+import AustrianLawLean.Fragen.KrntHeizG
 import AustrianLawLean.Fragen.Krypto
 import AustrianLawLean.Fragen.KtnGemeindehaushalt
 import AustrianLawLean.Fragen.KtnGemeindeorgane
@@ -4609,6 +4610,8 @@ import AustrianLawLean.Krankenanstalten.Anstaltsart
 import AustrianLawLean.Krankenanstalten.Kostenbeitrag
 import AustrianLawLean.Krankenanstalten.Vergleich
 import AustrianLawLean.KrntBJPG.Zulassung
+import AustrianLawLean.KrntHeizG.Begriffe
+import AustrianLawLean.KrntHeizG.Ueberpruefung
 import AustrianLawLean.KrntHSchG.Hinweisgeber
 import AustrianLawLean.KrntIPPC.Strafen
 import AustrianLawLean.KrntLPMG.Ausbildung
