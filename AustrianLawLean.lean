@@ -2779,6 +2779,7 @@ import AustrianLawLean.Fragen.BUAGUeberbrueckung
 import AustrianLawLean.Fragen.BundesbahnHinterbliebene
 import AustrianLawLean.Fragen.BundesbahnPensionen
 import AustrianLawLean.Fragen.Bundesgebuehren
+import AustrianLawLean.Fragen.Bundesheer
 import AustrianLawLean.Fragen.Bundespraesidentenwahl
 import AustrianLawLean.Fragen.Buschenschank
 import AustrianLawLean.Fragen.BuschenschankBetrieb
@@ -6560,6 +6561,7 @@ import AustrianLawLean.SpaltG.Eintragung
 import AustrianLawLean.SpaltG.Glaeubiger
 import AustrianLawLean.SpaltG.Spaltungsplan
 import AustrianLawLean.SpaltG.Vorbereitung
+import AustrianLawLean.SperrG.Sperrgebiet
 import AustrianLawLean.SPG.AggressivesVerhalten
 import AustrianLawLean.SPG.Amtsgebaeude
 import AustrianLawLean.SPG.Analysedateien
@@ -7604,6 +7606,7 @@ import AustrianLawLean.TourismusAbg.Ferienwohnungen
 import AustrianLawLean.TourismusAbg.Naechtigungsabgabe
 import AustrianLawLean.TourismusAbg.NaechtigungsabgabeAllaussagen
 import AustrianLawLean.TourismusAbg.Tourismusbeitrag
+import AustrianLawLean.TrAufG.Aufenthalt
 import AustrianLawLean.TRDG.Einsatz
 import AustrianLawLean.TRDG.Finanzierung
 import AustrianLawLean.TRDG.Kosten
