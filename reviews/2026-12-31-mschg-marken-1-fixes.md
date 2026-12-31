@@ -75,4 +75,10 @@ Inoffiziell, keine Rechtsauskunft.
 
 ## Prüfungen
 
-PRUEFUNGEN
+Kein voller Bau, kein Gate, kein npm-Bau.
+
+* Gebaut mit `--wfail`: die Module in `MarkSchG/`, `Fragen/Marke`, beide Übersichtsmodule und die Importeure `Faelle/Sonnenbrot`, `UWG/HaftungUndFristen`, `Fragen/Wettbewerb`.
+* Mutation der geänderten Definitionen (`-j 1`): Eintragung 4/4, UebertragungLizenz 26/26, Anmeldung 90/90 getötet. Schutzdauer: `laufendesSchutzende` nach Vereinfachung (ein Zweig war überflüssig) 19/19 getötet; zwei gleichwertige Überlebende in `altesEnde` (`letzterTagMonat` ignoriert den Tag).
+* `alle.sh MSchG`: 69 Prüfungen ohne Fehler. `tools/stellen.py --streng`: kein Befund beim MSchG.
+* `tools/hinweise.py`: 0 Fehler (die Hinweise betreffen andere Module). `tools/vorpruefung.py --gegen origin/main`: drei Hinweise (`monatsFrist`, `markenrechtBesteht`, `loeschbarWegenBoesglaeubigkeit`), im ersten Bericht begründet.
+* `CORRECTIONS.md`: kein Eintrag, weil sich kein Ergebnis geändert hat, das schon auf `main` steht.
