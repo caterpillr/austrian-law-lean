@@ -3376,6 +3376,7 @@ import AustrianLawLean.Fragen.PolizeistrafTatbestaende
 import AustrianLawLean.Fragen.PolizeiWaffen
 import AustrianLawLean.Fragen.PraemienAllaussagen
 import AustrianLawLean.Fragen.Privatstiftung
+import AustrianLawLean.Fragen.PrivatzimmerKleingarten2
 import AustrianLawLean.Fragen.ProbefuehrerscheinMehrphasen
 import AustrianLawLean.Fragen.Produkthaftung
 import AustrianLawLean.Fragen.ProstitutionBetrieb
@@ -5973,6 +5974,7 @@ import AustrianLawLean.OoeProstG.Betrieb
 import AustrianLawLean.OoeProstG.Querschnitt
 import AustrianLawLean.OoeProstG.Verfahren
 import AustrianLawLean.OoeRGV.Reisegebuehr
+import AustrianLawLean.OoeSammlG.Sammlung
 import AustrianLawLean.OoeSFG.Fristen
 import AustrianLawLean.OoeSHG.Anspruch
 import AustrianLawLean.OoeSHG.Einrichtungen
@@ -6300,6 +6302,7 @@ import AustrianLawLean.SbgKBBG.Dienstzeit
 import AustrianLawLean.SbgKBBG.Gruppen
 import AustrianLawLean.SbgKBBG.Personal
 import AustrianLawLean.SbgKBBG.Tageseltern
+import AustrianLawLean.SbgKGV.Bauten
 import AustrianLawLean.SbgKJHWV.Wohnformen
 import AustrianLawLean.SbgKoSEG.Sitzungsgeld
 import AustrianLawLean.SbgLBG.Anlagen
@@ -7389,6 +7392,7 @@ import AustrianLawLean.TirAWG.Strafen
 import AustrianLawLean.TirAWG.Tarif
 import AustrianLawLean.TirBergwachtG.Befugnisse
 import AustrianLawLean.TirBergwachtG.Bestellung
+import AustrianLawLean.TirBLV.Bauzeiten
 import AustrianLawLean.TirBSFG.Aufsicht
 import AustrianLawLean.TirBSFG.Aufsichtsorgane
 import AustrianLawLean.TirBSFG.Ausbildung
@@ -7513,6 +7517,7 @@ import AustrianLawLean.TirOBG.Strafen
 import AustrianLawLean.TirOBG.Verfahren
 import AustrianLawLean.TirolRGV.Reisegebuehr
 import AustrianLawLean.TirPatEG.Entschaedigung
+import AustrianLawLean.TirPVG.Vermietung
 import AustrianLawLean.TirSBBAV.Abschluss
 import AustrianLawLean.TirSBBAV.Aufschulung
 import AustrianLawLean.TirSBBAV.Ausbildung
