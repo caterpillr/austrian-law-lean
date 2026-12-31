@@ -242,7 +242,7 @@ example :
     eintragbarSamtParagraf5 gut .nein = .ja ∧ eintragbarSamtParagraf5 gut .offen = .offen ∧
     eintragbarSamtParagraf5 gut .ja = .nein ∧ eintragbarSamtParagraf5 {} .nein = .offen := by decide
 
-/-- § 10 Abs 1: die Rechte aus der eingetragenen Marke gelten „Vorbehaltlich der Wahrung älterer Rechte“. Macht die Eintragung allein vor
+/-- § 10 Abs 1: die Rechte aus der eingetragenen Marke gelten ‚vorbehaltlich der Wahrung älterer Rechte‘. Macht die Eintragung allein vor
     älteren Rechten sicher? Besteht ein älteres Recht (`aelteresRecht`), nein; sonst offen, weil die Eintragung darüber nichts entscheidet.
     Ob und wie die Marke zu löschen ist (§§ 30 ff), rechnet dieses Modul nicht. -/
 def sicherVorAelterenRechten (aelteresRecht : Wertung) : Wertung :=

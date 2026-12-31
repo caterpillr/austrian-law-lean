@@ -221,7 +221,7 @@ structure Lizenzklage where
   /-- Der Inhaber hat trotz Aufforderung in angemessener Frist nicht selbst geklagt. -/
   fristOhneKlageAbgelaufen : Wertung
   /-- Der Lizenzvertrag schließt das Klagerecht ohne Zustimmung aus (RL 2015/2436 Art 25 Abs 3, Kopf). -/
-  vertragSchliesstAus : Bool := false
+  vertragSchliesstAus : Bool
   deriving DecidableEq, Repr
 
 /-- § 14 Abs 3 und 5: Darf der Lizenznehmer das Verletzungsverfahren anhängig machen? Mit Zustimmung ja; die ausschließliche Lizenz
