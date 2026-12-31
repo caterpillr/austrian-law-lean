@@ -55,6 +55,11 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+## Geltung
+
+§ 10 Abs 2 bis 3 und § 10a gelten in dieser Fassung seit 14. Jänner 2019 (§ 81c Abs 1). `istBenutzung` hat keine Datumsgrenze: Für
+Benutzungen davor sagt das Modul nichts Verlässliches.
+
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "MSchG §10" --gericht Justiz` (109 Treffer, 10 gezeigt). Nur was im Wortlaut

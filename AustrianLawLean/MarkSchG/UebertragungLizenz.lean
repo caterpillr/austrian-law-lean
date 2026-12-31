@@ -71,6 +71,17 @@ frühere Tage offen. § 11 (`NOR12041060`) ist älter und hier ohne Stichtag ger
   Grundgeschäft und eine dingliche Verfügung voraus, die Eintragung im Markenregister ist nur deklarativ.« Das Modul rechnet deshalb die
   Umschreibung nicht als Erwerb.
 
+## Spannungen
+
+* **Lizenzvertrag:** Art 25 Abs 3 der Richtlinie (EU) 2015/2436 (gelesen) lautet: „Unbeschadet der Bestimmungen des Lizenzvertrags kann
+  der Lizenznehmer ein Verfahren wegen Verletzung einer Marke nur mit Zustimmung ihres Inhabers anhängig machen.“ und erlaubt dem
+  ausschließlichen Lizenznehmer die Klage „nach förmlicher Aufforderung“. § 14 Abs 3 MSchG nennt den Vertragsvorbehalt nicht und
+  verlangt eine „ausdrückliche“ Aufforderung. Ob der Vertrag den Weg des ausschließlichen Lizenznehmers ausschließen kann, ist offen;
+  `lizenznehmerDarfKlagen` gibt dann statt `ja` offen. Gesucht (RIS, Justiz, 31. Dezember 2026): „MSchG §14“ (37 Rechtssätze) und
+  Suchworte „Lizenznehmer UND Verletzungsklage UND Markeninhaber“ (0 Treffer): keine Entscheidung dazu gefunden.
+* OGH 4Ob3/24f (2024-06-25, Volltext gelesen, RS0134866): der nach § 14 Abs 4 beigetretene Lizenznehmer ist einfacher, nicht
+  streitgenössischer Nebenintervenient (§ 20 ZPO). Das Modul rechnet nur, ob er beitreten darf.
+
 ## Annahmen
 
 * Waren und Dienstleistungen stehen als Liste von Nummern; die Liste steht für das Verzeichnis der Marke.
@@ -139,7 +150,7 @@ def umschreibung (offensichtlichTaeuschend : Wertung) (erwerberStimmtZu : Bool) 
   match offensichtlichTaeuschend with
   | .nein => .keinHindernis
   | .ja => if erwerberStimmtZu then .mitEinschraenkung else .abweisen
-  | .offen => if erwerberStimmtZu then .mitEinschraenkung else .offen
+  | .offen => .offen
 
 /-- Ist die Täuschungsgefahr offensichtlich, wird nie ohne Einschränkung umgeschrieben. -/
 theorem umschreibung_taeuschend_nur_mit_einschraenkung (z : Bool) : umschreibung .ja z ≠ .keinHindernis := by
@@ -209,17 +220,21 @@ structure Lizenzklage where
   aufgefordert : Bool
   /-- Der Inhaber hat trotz Aufforderung in angemessener Frist nicht selbst geklagt. -/
   fristOhneKlageAbgelaufen : Wertung
+  /-- Der Lizenzvertrag schließt das Klagerecht ohne Zustimmung aus (RL 2015/2436 Art 25 Abs 3, Kopf). -/
+  vertragSchliesstAus : Bool := false
   deriving DecidableEq, Repr
 
 /-- § 14 Abs 3 und 5: Darf der Lizenznehmer das Verletzungsverfahren anhängig machen? Mit Zustimmung ja; die ausschließliche Lizenz
-    auch, wenn der Inhaber nach ausdrücklicher Aufforderung nicht selbst in angemessener Frist geklagt hat; sonst nein. Für Tage vor
+    auch, wenn der Inhaber nach ausdrücklicher Aufforderung nicht selbst in angemessener Frist geklagt hat; sonst nein. Schließt der Lizenzvertrag diesen Weg
+    aus, ist er offen statt ja (Kopf, Spannungen). Für Tage vor
     dem 14. Jänner 2019 offen.
     @key 10002180/p14/abs3/satz1
     @key 10002180/p14/abs3/satz2 -/
 def lizenznehmerDarfKlagen (tag : Datum) (s : Markenstand) (k : Lizenzklage) : Wertung :=
   if Datum.lt tag fassungsbeginn || s == .keines then .offen
   else if k.zustimmung then .ja
-  else if k.ausschliesslich && k.aufgefordert then k.fristOhneKlageAbgelaufen
+  else if k.ausschliesslich && k.aufgefordert then
+    if k.vertragSchliesstAus then und k.fristOhneKlageAbgelaufen .offen else k.fristOhneKlageAbgelaufen
   else .nein
 
 /-- Wer keine ausschließliche Lizenz hat, klagt nur mit Zustimmung des Inhabers. -/
@@ -230,12 +245,14 @@ theorem einfache_lizenz_klagt_nur_mit_zustimmung (tag : Datum) (s : Markenstand)
   cases hz : k.zustimmung <;> cases s <;> simp_all
 
 /-- § 14 Abs 4 und 5: Darf der Lizenznehmer der Verletzungsklage des Inhabers als Nebenintervenient beitreten? Das Interesse an der
-    eigenen späteren Schadenersatzforderung genügt; eine weitere Voraussetzung gibt es nicht.
+    eigenen späteren Schadenersatzforderung genügt; eine weitere Voraussetzung nennt Abs 4 nicht. Ohne Klage des Inhabers nein. Für
+    andere als Lizenznehmer sagt Abs 4 nichts: offen (eine Nebenintervention nach § 17 ZPO ist hier nicht gerechnet).
     @key 10002180/p14/abs4/satz1
     @key 10002180/p14/abs4/satz2 -/
 def beitrittZurKlageDesInhabers (tag : Datum) (s : Markenstand) (lizenznehmer inhaberKlagt : Bool) : Wertung :=
   if Datum.lt tag fassungsbeginn || s == .keines then .offen
-  else ofBool (lizenznehmer && inhaberKlagt)
+  else if !lizenznehmer then .offen
+  else ofBool inhaberKlagt
 
 /-- Was eingetragen oder angemerkt werden soll (§ 28 Abs 1, § 28a). -/
 inductive Registergegenstand where
@@ -321,9 +338,11 @@ def rangordnung (einlangenErste einlangenZweite : Nat) (ersteFuehrtZurEintragung
   else if einlangenZweite < einlangenErste then .zweiteVor
   else .gleich
 
-/-- § 28 Abs 5 (§ 45 Abs 2 Patentgesetz 1970): Wirkt die Entscheidung im angemerkten Streit auch gegen eine Person, deren Eintragung
-    zu diesem Zeitpunkt beantragt wurde? Wer erst nach dem Einlangen des Gesuchs um Streitanmerkung eingetragen wurde: ja; sonst sagt
-    die Norm nichts (offen).
+/-- § 28 Abs 5 (§ 45 Abs 2 Patentgesetz 1970): Wirkt die Entscheidung im angemerkten Streit auch gegen eine Person, die später
+    eingetragen wurde? Der Text stellt darauf ab, ob sie die Eintragung „erst nach dem Zeitpunkt des Einlangens des Gesuches um
+    Streitanmerkung“ erwirkt hat. **Lesart:** `einlangenEintragung` ist der Zeitpunkt, zu dem das Gesuch um die spätere Eintragung
+    einlangte (Rang nach Einlangen wie § 43 Abs 3); wer danach einlangte, hat auch danach erwirkt, also `ja`. War das Gesuch früher da,
+    wird die Eintragung aber erst nachher bewirkt, ist offen.
     @key 10002180/p28/abs5 -/
 def wirktGegenSpaeteren (einlangenStreitanmerkung einlangenEintragung : Nat) : Wertung :=
   if einlangenStreitanmerkung < einlangenEintragung then .ja else .offen
@@ -331,13 +350,13 @@ def wirktGegenSpaeteren (einlangenStreitanmerkung einlangenEintragung : Nat) : W
 /-- Beispiele zu §§ 11 und 14: Auswahl, Mitgehen mit dem Unternehmen, Umschreibung, Klagerechte. -/
 example :
     let t : Datum := ⟨2027, 1, 4⟩
-    let k : Lizenzklage := ⟨true, false, true, .ja⟩
+    let k : Lizenzklage := ⟨true, false, true, .ja, false⟩
     auswahlAusVerzeichnis [9, 35, 42] [35] = true ∧ auswahlAusVerzeichnis [9, 35, 42] [9, 35, 42] = true ∧
     auswahlAusVerzeichnis [9, 35, 42] [] = false ∧ auswahlAusVerzeichnis [9, 35, 42] [35, 25] = false ∧
     gehtMitUnternehmenUeber true true false = .ja ∧ gehtMitUnternehmenUeber true true true = .nein ∧
     gehtMitUnternehmenUeber true false false = .offen ∧ gehtMitUnternehmenUeber false true false = .offen ∧
     umschreibung .nein false = .keinHindernis ∧ umschreibung .ja false = .abweisen ∧ umschreibung .ja true = .mitEinschraenkung ∧
-    umschreibung .offen false = .offen ∧ umschreibung .offen true = .mitEinschraenkung ∧
+    umschreibung .offen false = .offen ∧ umschreibung .offen true = .offen ∧
     vorUmschreibung false = ⟨.nein, .ja⟩ ∧ vorUmschreibung true = ⟨.offen, .offen⟩ ∧
     markenrechtGegenLizenznehmer .eingetragen .dauer = .ja ∧ markenrechtGegenLizenznehmer .eingetragen .form = .ja ∧
     markenrechtGegenLizenznehmer .eingetragen .warenArt = .ja ∧ markenrechtGegenLizenznehmer .eingetragen .gebiet = .ja ∧
@@ -347,10 +366,14 @@ example :
     lizenznehmerDarfKlagen t .eingetragen { k with ausschliesslich := false } = .nein ∧
     lizenznehmerDarfKlagen t .eingetragen { k with fristOhneKlageAbgelaufen := .nein } = .nein ∧
     lizenznehmerDarfKlagen t .eingetragen { k with fristOhneKlageAbgelaufen := .offen } = .offen ∧
+    lizenznehmerDarfKlagen t .eingetragen { k with vertragSchliesstAus := true } = .offen ∧
+    lizenznehmerDarfKlagen t .eingetragen { k with vertragSchliesstAus := true, fristOhneKlageAbgelaufen := .nein } = .nein ∧
+    lizenznehmerDarfKlagen t .eingetragen { k with vertragSchliesstAus := true, zustimmung := true } = .ja ∧
     lizenznehmerDarfKlagen t .eingetragen { k with zustimmung := true, ausschliesslich := false } = .ja ∧
     lizenznehmerDarfKlagen ⟨2019, 1, 13⟩ .eingetragen k = .offen ∧ lizenznehmerDarfKlagen fassungsbeginn .eingetragen k = .ja ∧
     lizenznehmerDarfKlagen t .keines k = .offen ∧
-    beitrittZurKlageDesInhabers t .eingetragen true true = .ja ∧ beitrittZurKlageDesInhabers t .eingetragen false true = .nein ∧
+    beitrittZurKlageDesInhabers t .eingetragen true true = .ja ∧ beitrittZurKlageDesInhabers t .eingetragen false true = .offen ∧
+    beitrittZurKlageDesInhabers t .eingetragen false false = .offen ∧
     beitrittZurKlageDesInhabers t .angemeldet true false = .nein ∧ beitrittZurKlageDesInhabers t .keines true true = .offen ∧
     beitrittZurKlageDesInhabers ⟨2019, 1, 13⟩ .eingetragen true true = .offen ∧
     beitrittZurKlageDesInhabers fassungsbeginn .eingetragen true true = .ja := by decide
@@ -380,7 +403,7 @@ example :
 
 /-- Erster Tag der Fassung (14. Jänner 2019). -/
 example :
-    lizenznehmerDarfKlagen ⟨2019, 1, 14⟩ .eingetragen ⟨false, true, false, .nein⟩ = .ja ∧
+    lizenznehmerDarfKlagen ⟨2019, 1, 14⟩ .eingetragen ⟨false, true, false, .nein, false⟩ = .ja ∧
     beitrittZurKlageDesInhabers ⟨2019, 1, 14⟩ .eingetragen true true = .ja := by decide
 
 end AustrianLawLean.MarkSchG.UebertragungLizenz

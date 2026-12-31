@@ -1,3 +1,3 @@
 {"modul": "AustrianLawLean/Alltagsfristen/MarkSchG.lean",
- "ab_wann": {"eintrittEreignis": "Ende der Schutzdauer der Marke, zehn Jahre nach der Anmeldung"},
- "zeilen": [{"summe": "857d0cf8c5", "id": "markeNachfrist"}]}
+ "ab_wann": {"eintrittEreignis": "Ende der Schutzdauer (im Markenregister nachsehen): vor September 2018 eingetragene Marken zunächst Ende des Monats der Eintragung, sonst zehn Jahre ab Anmeldung"},
+ "zeilen": [{"summe": "e00358dce7", "id": "markeNachfrist"}]}

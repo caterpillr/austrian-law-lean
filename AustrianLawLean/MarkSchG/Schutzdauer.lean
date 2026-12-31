@@ -10,8 +10,11 @@ Fassung: RIS, MSchG (Gesetzesnummer `10002180`): § 19 (`NOR40194825`), § 19a (
 Dazu aus dem Patentamtsgebührengesetz (PAG, Gesetzesnummer 20003819): § 22 (`NOR40252875`), § 24 (`NOR40194913`) und § 28
 (`NOR40209614`).
 
+Fassung: RIS, Gebührengesetz 1957 (Gesetzesnummer 10003882): § 14 (`NOR40282517`), nur Tarifpost 10 zitiert.
+
 `Schutz.lean` rechnet die Schutzdauer in Monaten; hier steht sie nach Kalendertagen, und `schutzende_in_monaten` zeigt, dass beide
-denselben Monat treffen.
+denselben Monat treffen. Beide beschreiben § 19 neuer Fassung; für vorher registrierte Marken gilt bis zur nächsten Fälligkeit § 77d
+(`laufendesSchutzende`).
 
 Zitate:
 * **§ 19 MSchG:** „Das Markenrecht entsteht mit dem Tag der Eintragung in das Markenregister (Registrierung). Die Schutzdauer beträgt
@@ -52,25 +55,41 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltung und Beträge
 
 § 19 gilt seit dem 1. September 2018, § 19a seit dem 1. März 2018, § 24 PAG seit dem 1. September 2018, § 22 PAG seit dem 1. Juni
-2023. Die Beträge sind die des Gesetzes. Nach § 31 Abs 3 PAG kann der Präsident des Patentamts die festen Gebühren jährlich durch
-Verordnung im Patentblatt anheben; eine solche Verordnung steht nicht im RIS. Die Gebührenseite des Patentamts
-(patentamt.at, abgerufen am 31. Dezember 2026) nennt für Anmeldung (mit 44 Euro Schriftengebühren) und Erneuerung dieselben Beträge.
-Das RIS zeigt zum 1. Jänner 2027 unveränderte Fassungen; ein Ministerialentwurf (83/ME XXVIII. GP) schlägt höhere Gebühren und das
-Ende dieser Verordnungsermächtigung vor. Ob und wann er Gesetz wird, ist hier offen.
+2023.
+
+**Erhöhte Beträge.** Nach § 31 Abs 3 PAG kann der Präsident des Patentamts die festen Gebühren durch Verordnung im Patentblatt
+anheben. Die Patentamtsgebühren-Valorisierungsverordnung 2014 (PBl. Nr. 4/2014, gelesen auf patentamt.at am 31. Dezember 2026) erhöht
+ab 1. Juli 2014 unter anderem 40 auf 41, 85 auf 88, 150 auf 156 und 220 auf 229 Euro. § 28 Abs 1 PAG steht im RIS noch mit den alten
+Beträgen; das Patentamt verlangt die erhöhten (dort: „PAG mit valorisierten Beträgen“, Stand 1. Juni 2023, und Gebührenseite). Die
+§§ 22 und 24 sind 2017 neu festgesetzt und im Bestand unverändert. **Lesart:** Die erhöhten Beträge gelten weiter, auch nach der
+Neufassung des § 28 mit den alten Zahlen; das Modul rechnet sie.
+
+**Schriftengebühren** kommen nach § 14 Tarifpost 10 Gebührengesetz 1957 (`NOR40282517`) je Antrag dazu: Markenanmeldung 44 Euro,
+Änderung von Name, Anmelder oder Inhaber, Lizenz, Pfandrecht oder sonstigem Recht und Wiedereinsetzung je 59 Euro, Streitanmerkung
+22 Euro; für die Erneuerung (Zahlung, kein Antrag) und die Weiterbehandlung nennt die Tarifpost keine. Ein Ministerialentwurf (83/ME
+XXVIII. GP) schlägt höhere Gebühren vor; ob und wann er Gesetz wird, ist hier offen.
 
 ## Annahmen
 
+* Zahlungstag ist der Tag der Gutschrift auf dem Konto des Patentamts (§ 8 Abs 1 Patentamtsverordnung, PBl. 2018, Nr. 12, Fassung ab
+  1. April 2026, gelesen auf patentamt.at); nach § 8 Abs 5 gibt es für Erneuerungsgebühren keine Nachholfrist.
 * Die Schutzdauer endet mit Ablauf des Tages, der dem Anmeldetag nach Tag und Monat entspricht, fehlt er, mit dem Monatsletzten
   (§ 902 Abs 2 ABGB). Ob ein Ende an einem Samstag, Sonntag oder Feiertag verschoben wird, ist offen (`Fristfunktion`).
-* Die erste neue Fälligkeit einer vor dem 1. September 2018 registrierten Marke (§ 77d) ist der erste Zehnjahrestag nach dem letzten
-  Tag des Registrierungsmonats, der nicht vor dem 1. September 2018 liegt. So beschreibt es die Seite des Patentamts; den alten Wortlaut
-  des § 19 nennt die Zitatliste.
+* Die erste Fälligkeit seit dem 1. September 2018 einer vorher registrierten Marke (§ 77d Abs 1) ist der erste Zehnjahrestag nach dem
+  letzten Tag des Registrierungsmonats, der nicht vor dem 1. September 2018 liegt (`altesEnde`), auch bei Registrierungen, die schon
+  mehrmals verlängert waren. So beschreibt es die Seite des Patentamts; den alten Wortlaut des § 19 nennt die Zitatliste. Danach läuft
+  jede Schutzdauer bis zum nächsten Zehnjahrestag des Anmeldetags (§ 19 Abs 1).
+* `laufendesSchutzende` setzt voraus, dass alle früheren Gebühren rechtzeitig bezahlt wurden, und antwortet nur für Stichtage ab dem
+  1. September 2018. Das Ende im Markenregister geht vor: Dort nachsehen.
+* **Lesart zum Zuschlag bei ermäßigter Gebühr:** § 24 Abs 2 PAG verlangt „außer der Erneuerungsgebühr ein Zuschlag von 20 vH dieser
+  Gebühr“. Hier ist „diese Gebühr“ die nach § 77d Abs 2 ermäßigte; eine Quelle, die das ausdrücklich sagt, ist nicht gefunden.
 * Fristenden zwischen dem 16. März und dem 31. Oktober 2020 ergeben nach dem Ende offen statt nein.
 
 ## Befunde
 
-* **Zahlung im Schlussmonat kostet nur mit Zuschlag nach dem Ende (`zuschlag_erst_nach_dem_ende`):** Wer bis zum letzten Tag zahlt,
-  zahlt 700 Euro, am Tag danach 840 Euro, und nach sechs Monaten gar nicht mehr.
+* **Alte Marken enden am Monatsende der Registrierung (`zuschlag_erst_nach_dem_ende`):** Eine 2017 angemeldete und registrierte
+  Marke endet nicht zehn Jahre nach dem Anmeldetag, sondern am letzten Tag des Registrierungsmonats. Bis zum Ende kostet die
+  Erneuerung die Gebühr ohne Zuschlag, danach sechs Monate lang mit 20 %, dann gar nicht mehr möglich.
 
 ## Nicht modelliert
 
@@ -87,7 +106,7 @@ Ende dieser Verordnungsermächtigung vor. Ob und wann er Gesetz wird, ist hier o
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 19, 19a, 77d MSchG 1970, §§ 22, 24, 28 PAG | `schutzende_in_monaten`, `zuschlag_erst_nach_dem_ende`, `verlaengerung_schliesst_tagesgenau_an`, `ruecktritt_vor_maengelauftrag_bringt_mehr`
+-- Modultabelle: §§ 19, 19a, 77d MSchG 1970, §§ 22, 24, 28 PAG | `schutzende_in_monaten`, `zuschlag_erst_nach_dem_ende`, `altes_ende_nicht_vor_der_neufassung`, `naechstes_neues_ende_liegt_danach`, `verlaengerung_schliesst_tagesgenau_an`, `ruecktritt_vor_maengelauftrag_bringt_mehr`
 
 namespace AustrianLawLean.MarkSchG.Schutzdauer
 
@@ -99,8 +118,9 @@ open AustrianLawLean.Grundlagen.Fristende (Fristfunktion Ende Fristkalender argK
 /-- Seit diesem Tag gelten § 19 (`NOR40194825`) und § 24 PAG (`NOR40194913`). -/
 def neueSchutzdauerAb : Datum := ⟨2018, 9, 1⟩
 
-/-- § 19 Abs 1 Satz 2 bis 4: das Ende der Schutzdauer nach `n` Verlängerungen: zehn Jahre ab dem Anmeldetag, jede Verlängerung zehn
-    weitere Jahre vom Ende der vorangegangenen Schutzdauer. Der Tag der Zahlung kommt nicht vor.
+/-- § 19 Abs 1 Satz 2 bis 4 in der seit 1. September 2018 geltenden Fassung: das Ende der Schutzdauer nach `n` Verlängerungen: zehn
+    Jahre ab dem Anmeldetag, jede Verlängerung zehn weitere Jahre vom Ende der vorangegangenen Schutzdauer. Der Tag der Zahlung kommt
+    nicht vor. Für vorher registrierte Marken gilt bis zur nächsten Fälligkeit § 77d (`laufendesSchutzende`).
     @key 10002180/p19/abs1/satz2
     @key 10002180/p19/abs1/satz3
     @key 10002180/p19/abs1/satz4 -/
@@ -157,7 +177,7 @@ def fruehesteZahlung (ende : Datum) : Datum :=
 /-- Fällt der Tag in die Zeit der Fristenunterbrechungen 2020 samt Verlängerung bis Ende Oktober? -/
 def fruehjahr2020 (d : Datum) : Bool := Datum.le ⟨2020, 3, 16⟩ d && Datum.le d ⟨2020, 10, 31⟩
 
-/-- § 24 Abs 2 PAG: Zahlung am Tag `am` bei einem Ende der Schutzdauer am `ende`. Für Enden vor dem 1. September 2018 offen.
+/-- § 24 Abs 2 PAG: Zahlung mit Gutschrift am Tag `am` bei einem Ende der Schutzdauer am `ende`. Für Enden vor dem 1. September 2018 offen.
     @key 20003819/p24/abs2/satz1
     @key 20003819/p24/abs2/satz2 -/
 def zahlung (f : Fristfunktion) (k : Fristkalender) (ende am : Datum) : Zahlung :=
@@ -184,43 +204,179 @@ def erneuerungsgebuehrCent : Markenart → Nat
   | .einzelmarke => 70000
   | .verbandsOderGewaehrleistungsmarke => 130000
 
-/-- Die Erneuerungsgebühr samt Zuschlag für diese Zahlung; `none`, wo die Zahlung nicht möglich, verspätet oder offen ist. -/
-def faelligerBetragCent (a : Markenart) : Zahlung → Option Nat
-  | .rechtzeitig => some (erneuerungsgebuehrCent a)
-  | .mitZuschlag => some (erneuerungsgebuehrCent a * 120 / 100)
+/-- Die Erneuerungsgebühr samt Ermäßigung nach § 77d Abs 2 (in Prozent; 0 außer bei alten Marken) und Zuschlag nach § 24 Abs 2 PAG für
+    diese Zahlung; `none`, wo die Zahlung nicht möglich, verspätet oder offen ist. Der Zuschlag rechnet von der ermäßigten Gebühr
+    (Lesart, Kopf). -/
+def faelligerBetragCent (a : Markenart) (ermaessigung : Nat) : Zahlung → Option Nat
+  | .rechtzeitig => some (erneuerungsgebuehrCent a * (100 - ermaessigung) / 100)
+  | .mitZuschlag => some (erneuerungsgebuehrCent a * (100 - ermaessigung) / 100 * 120 / 100)
   | .zuFrueh | .zuSpaet | .zuschlagOffen | .offen => none
-
-/-- Für eine nach dem 1. September 2018 laufende Schutzdauer (Anmeldetag 4. März 2016, erste Erneuerung am 4. März 2026, ein Mittwoch):
-    bis zum Ende ohne Zuschlag, am Tag danach mit Zuschlag, nach sechs Monaten zu spät. -/
-theorem zuschlag_erst_nach_dem_ende :
-    let f : Fristfunktion := .handlung .keine
-    let e := schutzendeDatum ⟨2016, 3, 4⟩ 0
-    e = ⟨2026, 3, 4⟩ ∧
-    zahlung f argKalender e ⟨2025, 3, 3⟩ = .zuFrueh ∧ zahlung f argKalender e ⟨2025, 3, 4⟩ = .rechtzeitig ∧
-    zahlung f argKalender e ⟨2026, 3, 4⟩ = .rechtzeitig ∧ zahlung f argKalender e ⟨2026, 3, 5⟩ = .mitZuschlag ∧
-    zahlung f argKalender e ⟨2026, 9, 4⟩ = .mitZuschlag ∧ zahlung f argKalender e ⟨2026, 9, 5⟩ = .zuSpaet ∧
-    faelligerBetragCent .einzelmarke (zahlung f argKalender e ⟨2026, 3, 4⟩) = some 70000 ∧
-    faelligerBetragCent .einzelmarke (zahlung f argKalender e ⟨2026, 3, 5⟩) = some 84000 ∧
-    faelligerBetragCent .verbandsOderGewaehrleistungsmarke (zahlung f argKalender e ⟨2026, 3, 5⟩) = some 156000 := by decide
 
 /-! ## Vor dem 1. September 2018 registrierte Marken (§ 77d) -/
 
 /-- Der letzte Tag des Monats. -/
 def letzterTagMonat (d : Datum) : Datum := ⟨d.jahr, d.monat, Datum.tageImMonat d.jahr d.monat⟩
 
-/-- Die erste Fälligkeit ab dem 1. September 2018 einer vor diesem Tag registrierten Marke nach dem alten § 19 (Kopf): zehn
-    Jahre (oder ein Vielfaches) nach dem letzten Tag des Registrierungsmonats. -/
+/-- § 77d Abs 1 mit § 19 alt (Kopf): die erste Fälligkeit ab dem 1. September 2018 einer vor diesem Tag registrierten Marke: der
+    letzte Tag des Registrierungsmonats zehn Jahre oder ein Vielfaches davon später, der nicht vor dem 1. September 2018 liegt. Für
+    spätere Registrierungen gilt § 77d nicht (`laufendesSchutzende` fragt dann den Anmeldetag).
+    @key 10002180/p77d/abs1 -/
 def altesEnde (registrierung : Datum) : Datum :=
-  let m := letzterTagMonat registrierung
-  let j := if Datum.lt (m.plusJahre 10) neueSchutzdauerAb then
-      (if Datum.lt (m.plusJahre 20) neueSchutzdauerAb then 30 else 20)
-    else 10
-  letzterTagMonat ⟨m.jahr + j, m.monat, 1⟩
+  let zieljahr := if 9 ≤ registrierung.monat then 2018 else 2019
+  let k := max 1 ((zieljahr + 9 - registrierung.jahr) / 10)
+  letzterTagMonat ⟨registrierung.jahr + 10 * k, registrierung.monat, 1⟩
 
-/-- Die erste Fälligkeit nach dem neuen § 19 (Anmeldetag plus zehn Jahre oder Vielfaches), die nach `alt` liegt. -/
+/-- Die erste alte Fälligkeit liegt nie vor dem 1. September 2018. -/
+theorem altes_ende_nicht_vor_der_neufassung (r : Datum) (h1 : 1 ≤ r.monat) (h2 : r.monat ≤ 12) :
+    Datum.lt (altesEnde r) neueSchutzdauerAb = false := by
+  have key : ∀ j : Nat, 2018 ≤ j → (9 ≤ r.monat ∨ 2019 ≤ j) →
+      Datum.lt ⟨j, r.monat, Datum.tageImMonat j r.monat⟩ neueSchutzdauerAb = false := by
+    intro j hj hm
+    have ht : 1 ≤ Datum.tageImMonat j r.monat := Datum.tageImMonat_pos j r.monat h1 h2
+    unfold Datum.lt neueSchutzdauerAb
+    simp only [Bool.or_eq_false_iff, decide_eq_false_iff_not, Bool.and_eq_false_imp, beq_iff_eq]
+    refine ⟨by omega, fun hy => ?_⟩
+    refine ⟨by omega, fun hmm => by omega⟩
+  unfold altesEnde letzterTagMonat
+  dsimp only
+  apply key
+  · split <;> omega
+  · split <;> omega
+
+/-- Die alte Fälligkeit ist immer der letzte Tag eines Monats. -/
+theorem altes_ende_ist_monatsletzter (r : Datum) :
+    (altesEnde r).tag = Datum.tageImMonat (altesEnde r).jahr (altesEnde r).monat := rfl
+
+/-- Sie fällt in denselben Monat wie die Registrierung und liegt mindestens zehn Jahre nach ihr. -/
+theorem altes_ende_im_registrierungsmonat (r : Datum) :
+    (altesEnde r).monat = r.monat ∧ r.jahr + 10 ≤ (altesEnde r).jahr := by
+  unfold altesEnde letzterTagMonat
+  dsimp only
+  exact ⟨rfl, by omega⟩
+
+/-- Nach dem Anmeldetag gerechnet (§ 19 neu): die erste Fälligkeit, die nach der Fälligkeit `alt` liegt. -/
 def naechstesNeuesEnde (anmeldetag alt : Datum) : Datum :=
-  let n := (List.range 8).find? (fun n => Datum.lt alt (schutzendeDatum anmeldetag n))
-  schutzendeDatum anmeldetag (n.getD 8)
+  let n := (alt.jahr - anmeldetag.jahr) / 10
+  if n ≠ 0 && Datum.lt alt (schutzendeDatum anmeldetag (n - 1)) then schutzendeDatum anmeldetag (n - 1)
+  else schutzendeDatum anmeldetag n
+
+theorem schutzendeDatum_jahr (a : Datum) (n : Nat) (h1 : 1 ≤ a.monat) (h2 : a.monat ≤ 12) :
+    (schutzendeDatum a n).jahr = a.jahr + 10 * (n + 1) := by
+  unfold schutzendeDatum Datum.plusJahre Datum.plusMonate
+  dsimp only
+  omega
+
+/-- Die nächste neue Fälligkeit liegt immer nach der alten. -/
+theorem naechstes_neues_ende_liegt_danach (a alt : Datum) (h1 : 1 ≤ a.monat) (h2 : a.monat ≤ 12) :
+    Datum.lt alt (naechstesNeuesEnde a alt) = true := by
+  unfold naechstesNeuesEnde
+  dsimp only
+  split
+  · rename_i h
+    simp only [Bool.and_eq_true] at h
+    exact h.2
+  · have hj := schutzendeDatum_jahr a ((alt.jahr - a.jahr) / 10) h1 h2
+    unfold Datum.lt
+    simp only [Bool.or_eq_true, decide_eq_true_eq]
+    left
+    omega
+
+/-- Sie liegt höchstens zehn Kalenderjahre nach der alten, wenn der Anmeldetag nicht in einem späteren Jahr liegt. -/
+theorem naechstes_neues_ende_hoechstens_zehn_jahre (a alt : Datum) (h1 : 1 ≤ a.monat) (h2 : a.monat ≤ 12)
+    (h : a.jahr ≤ alt.jahr) : (naechstesNeuesEnde a alt).jahr ≤ alt.jahr + 10 := by
+  unfold naechstesNeuesEnde
+  dsimp only
+  split
+  · rename_i hn
+    simp only [Bool.and_eq_true, ne_eq, decide_eq_true_eq] at hn
+    rw [schutzendeDatum_jahr a _ h1 h2]
+    omega
+  · rw [schutzendeDatum_jahr a _ h1 h2]
+    omega
+
+/-- Nach dem Anmeldetag gerechnet (§ 19 neu): das erste Ende einer Schutzdauer, das nicht vor dem `stichtag` liegt. -/
+def erstesEndeAb (anmeldetag stichtag : Datum) : Datum :=
+  let n := (stichtag.jahr - anmeldetag.jahr) / 10
+  if n ≠ 0 && Datum.le stichtag (schutzendeDatum anmeldetag (n - 1)) then schutzendeDatum anmeldetag (n - 1)
+  else schutzendeDatum anmeldetag n
+
+/-- Dieses Ende liegt nie vor dem Stichtag. -/
+theorem erstes_ende_nicht_vor_dem_stichtag (a s : Datum) (h1 : 1 ≤ a.monat) (h2 : a.monat ≤ 12) :
+    Datum.le s (erstesEndeAb a s) = true := by
+  unfold erstesEndeAb
+  dsimp only
+  split
+  · rename_i h
+    simp only [Bool.and_eq_true] at h
+    exact h.2
+  · have hj := schutzendeDatum_jahr a ((s.jahr - a.jahr) / 10) h1 h2
+    unfold Datum.le
+    simp only [Bool.or_eq_true, decide_eq_true_eq]
+    left
+    omega
+
+/-- § 19 Abs 1 mit § 77d Abs 1: das Ende der Schutzdauer, die am `stichtag` läuft, bei bisher rechtzeitigen Zahlungen. Vor dem
+    1. September 2018 registrierte Marken enden zunächst an der alten Fälligkeit (`altesEnde`), danach am nächsten Zehnjahrestag des
+    Anmeldetags; später registrierte zählen immer ab dem Anmeldetag. `none`: Stichtag vor dem 1. September 2018 (altes Recht nicht
+    gerechnet) oder vor der Registrierung, oder Registrierung vor dem Anmeldetag.
+    @key 10002180/p19/abs1/satz2 -/
+def laufendesSchutzende (anmeldetag registriert stichtag : Datum) : Option Datum :=
+  if Datum.lt stichtag neueSchutzdauerAb || Datum.lt stichtag registriert || Datum.lt registriert anmeldetag then none
+  else if Datum.lt registriert neueSchutzdauerAb then
+    let alt := altesEnde registriert
+    if Datum.le stichtag alt then some alt else some (erstesEndeAb anmeldetag stichtag)
+  else some (erstesEndeAb anmeldetag stichtag)
+
+/-- Beispiele zur alten Fälligkeit und zur ersten neuen: Registrierungen 1930, 1975, 1987, Februar 1978 (29. Februar), Mai 1988,
+    Juli und August 2008, September 2008 und August 2018. -/
+example :
+    altesEnde ⟨1930, 4, 15⟩ = ⟨2020, 4, 30⟩ ∧
+    naechstesNeuesEnde ⟨1930, 1, 10⟩ ⟨2020, 4, 30⟩ = ⟨2030, 1, 10⟩ ∧
+    altesEnde ⟨1975, 6, 3⟩ = ⟨2025, 6, 30⟩ ∧
+    altesEnde ⟨1978, 2, 14⟩ = ⟨2028, 2, 29⟩ := by decide
+
+example :
+    altesEnde ⟨1987, 3, 10⟩ = ⟨2027, 3, 31⟩ ∧
+    altesEnde ⟨1988, 5, 2⟩ = ⟨2028, 5, 31⟩ ∧
+    altesEnde ⟨2008, 7, 31⟩ = ⟨2028, 7, 31⟩ ∧
+    altesEnde ⟨2008, 8, 1⟩ = ⟨2028, 8, 31⟩ := by decide
+
+example :
+    altesEnde ⟨2008, 9, 1⟩ = ⟨2018, 9, 30⟩ ∧
+    altesEnde ⟨2018, 8, 31⟩ = ⟨2028, 8, 31⟩ ∧
+    altesEnde ⟨2009, 9, 1⟩ = ⟨2019, 9, 30⟩ ∧
+    altesEnde ⟨2008, 2, 29⟩ = ⟨2028, 2, 29⟩ := by decide
+
+/-- Beispiele zur laufenden Schutzdauer: eine Altmarke (angemeldet im Februar, registriert im Juli 2017) bis 31. Juli 2027, danach bis
+    10. Februar 2037; eine neue (2019) ab dem Anmeldetag; die Grenzen der Stichtage und der 29. Februar. -/
+example :
+    laufendesSchutzende ⟨2017, 2, 10⟩ ⟨2017, 7, 20⟩ ⟨2027, 1, 4⟩ = some ⟨2027, 7, 31⟩ ∧
+    laufendesSchutzende ⟨2017, 2, 10⟩ ⟨2017, 7, 20⟩ ⟨2027, 7, 31⟩ = some ⟨2027, 7, 31⟩ ∧
+    laufendesSchutzende ⟨2017, 2, 10⟩ ⟨2017, 7, 20⟩ ⟨2027, 8, 1⟩ = some ⟨2037, 2, 10⟩ ∧
+    laufendesSchutzende ⟨2017, 2, 10⟩ ⟨2017, 7, 20⟩ ⟨2037, 2, 10⟩ = some ⟨2037, 2, 10⟩ := by decide +kernel
+
+example :
+    laufendesSchutzende ⟨2017, 2, 10⟩ ⟨2017, 7, 20⟩ ⟨2037, 2, 11⟩ = some ⟨2047, 2, 10⟩ ∧
+    laufendesSchutzende ⟨2019, 3, 5⟩ ⟨2019, 7, 1⟩ ⟨2027, 1, 4⟩ = some ⟨2029, 3, 5⟩ ∧
+    laufendesSchutzende ⟨2019, 3, 5⟩ ⟨2019, 7, 1⟩ ⟨2029, 3, 5⟩ = some ⟨2029, 3, 5⟩ ∧
+    laufendesSchutzende ⟨2019, 3, 5⟩ ⟨2019, 7, 1⟩ ⟨2029, 3, 6⟩ = some ⟨2039, 3, 5⟩ := by decide +kernel
+
+example :
+    laufendesSchutzende ⟨2018, 3, 1⟩ ⟨2018, 9, 1⟩ ⟨2018, 9, 1⟩ = some ⟨2028, 3, 1⟩ ∧
+    laufendesSchutzende ⟨2018, 3, 1⟩ ⟨2018, 8, 31⟩ ⟨2018, 9, 1⟩ = some ⟨2028, 8, 31⟩ ∧
+    laufendesSchutzende ⟨2017, 2, 10⟩ ⟨2017, 7, 20⟩ ⟨2018, 8, 31⟩ = none ∧
+    laufendesSchutzende ⟨2019, 3, 5⟩ ⟨2019, 7, 1⟩ ⟨2019, 6, 30⟩ = none := by decide +kernel
+
+example :
+    laufendesSchutzende ⟨2019, 3, 5⟩ ⟨2019, 3, 4⟩ ⟨2027, 1, 4⟩ = none ∧
+    laufendesSchutzende ⟨2019, 3, 5⟩ ⟨2019, 3, 5⟩ ⟨2027, 1, 4⟩ = some ⟨2029, 3, 5⟩ ∧
+    erstesEndeAb ⟨2020, 2, 29⟩ ⟨2030, 2, 28⟩ = ⟨2030, 2, 28⟩ ∧
+    erstesEndeAb ⟨2020, 2, 29⟩ ⟨2030, 3, 1⟩ = ⟨2040, 2, 29⟩ ∧
+    naechstesNeuesEnde ⟨2017, 2, 10⟩ ⟨2027, 2, 10⟩ = ⟨2037, 2, 10⟩ := by decide
+
+example :
+    naechstesNeuesEnde ⟨2017, 2, 10⟩ ⟨2027, 2, 9⟩ = ⟨2027, 2, 10⟩ ∧
+    naechstesNeuesEnde ⟨2030, 1, 1⟩ ⟨2020, 1, 1⟩ = ⟨2040, 1, 1⟩ := by decide
 
 /-- § 77d Abs 2: die Ermäßigung der Erneuerungsgebühr in Prozent, wenn die Zeit von der alten Fälligkeit bis zur nächsten neuen kürzer
     als 9, 8, … 1 Jahr ist (je 10 Prozentpunkte, höchstens 90).
@@ -252,7 +408,35 @@ example :
     ermaessigungProzent ⟨2023, 1, 31⟩ ⟨2032, 1, 30⟩ = 10 ∧
     uebergangsgebuehrCent .einzelmarke ⟨2023, 1, 31⟩ ⟨2023, 7, 31⟩ = 7000 ∧
     altesEnde ⟨2007, 5, 2⟩ = ⟨2027, 5, 31⟩ ∧ altesEnde ⟨1996, 9, 1⟩ = ⟨2026, 9, 30⟩ ∧
-    altesEnde ⟨2008, 8, 10⟩ = ⟨2028, 8, 31⟩ ∧ altesEnde ⟨2008, 9, 10⟩ = ⟨2018, 9, 30⟩ := by decide
+    altesEnde ⟨2008, 8, 10⟩ = ⟨2028, 8, 31⟩ ∧ altesEnde ⟨2008, 9, 10⟩ = ⟨2018, 9, 30⟩ := by decide +kernel
+
+/-- Die Grenzen der Stufen: Die Zeit läuft von der alten Fälligkeit (Monatsletzter, nicht vom Zahlungstag, den die Funktion gar nicht
+    bekommt) bis zur nächsten neuen. Genau neun Jahre: keine Ermäßigung; ein Tag weniger: 10 %. Genau ein Jahr: 80 %; ein Tag weniger:
+    90 %. Von einem 29. Februar zählt ein Jahr bis zum 28. Februar. -/
+example :
+    ermaessigungProzent ⟨2027, 7, 31⟩ ⟨2036, 7, 31⟩ = 0 ∧ ermaessigungProzent ⟨2027, 7, 31⟩ ⟨2036, 7, 30⟩ = 10 ∧
+    ermaessigungProzent ⟨2027, 7, 31⟩ ⟨2028, 7, 31⟩ = 80 ∧ ermaessigungProzent ⟨2027, 7, 31⟩ ⟨2028, 7, 30⟩ = 90 ∧
+    ermaessigungProzent ⟨2028, 2, 29⟩ ⟨2029, 2, 28⟩ = 80 ∧ ermaessigungProzent ⟨2028, 2, 29⟩ ⟨2029, 2, 27⟩ = 90 ∧
+    ermaessigungProzent ⟨2028, 2, 29⟩ ⟨2037, 2, 28⟩ = 0 ∧ ermaessigungProzent ⟨2028, 2, 29⟩ ⟨2037, 2, 27⟩ = 10 := by decide
+
+/-- Zwei Beispiele. Alte Marke (angemeldet am 10. Februar, registriert am 20. Juli 2017): das Ende ist der 31. Juli 2027, nicht der
+    Zehnjahrestag der Anmeldung. Neue Marke (angemeldet am 5. März 2019): Ende am 5. März 2029. Bis zum Ende ohne Zuschlag, danach
+    mit 20 %, nach sechs Monaten zu spät. -/
+theorem zuschlag_erst_nach_dem_ende :
+    let f : Fristfunktion := .handlung .keine
+    let alt : Datum := ⟨2027, 7, 31⟩
+    let neu : Datum := ⟨2029, 3, 5⟩
+    laufendesSchutzende ⟨2017, 2, 10⟩ ⟨2017, 7, 20⟩ ⟨2027, 1, 4⟩ = some alt ∧
+    laufendesSchutzende ⟨2019, 3, 5⟩ ⟨2019, 7, 1⟩ ⟨2027, 1, 4⟩ = some neu ∧
+    zahlung f argKalender alt ⟨2026, 7, 30⟩ = .zuFrueh ∧ zahlung f argKalender alt ⟨2026, 7, 31⟩ = .rechtzeitig ∧
+    zahlung f argKalender alt ⟨2027, 7, 31⟩ = .rechtzeitig ∧ zahlung f argKalender alt ⟨2027, 8, 1⟩ = .mitZuschlag ∧
+    zahlung f argKalender alt ⟨2028, 1, 31⟩ = .mitZuschlag ∧ zahlung f argKalender alt ⟨2028, 2, 1⟩ = .zuSpaet ∧
+    zahlung f argKalender neu ⟨2029, 3, 5⟩ = .rechtzeitig ∧ zahlung f argKalender neu ⟨2029, 3, 6⟩ = .mitZuschlag ∧
+    faelligerBetragCent .einzelmarke 0 (zahlung f argKalender neu ⟨2029, 3, 5⟩) = some 70000 ∧
+    faelligerBetragCent .einzelmarke 0 (zahlung f argKalender neu ⟨2029, 3, 6⟩) = some 84000 ∧
+    faelligerBetragCent .verbandsOderGewaehrleistungsmarke 0 (zahlung f argKalender neu ⟨2029, 3, 6⟩) = some 156000 ∧
+    faelligerBetragCent .einzelmarke 90 .rechtzeitig = some 7000 ∧ faelligerBetragCent .einzelmarke 90 .mitZuschlag = some 8400 := by
+  decide
 
 /-! ## Gebühren der Anmeldung und Eintragungen (§§ 22 und 28 PAG) -/
 
@@ -320,18 +504,18 @@ inductive Registerantrag where
   | wiedereinsetzung
   deriving DecidableEq, Repr
 
-/-- § 28 Abs 1 PAG: Betrag in Cent je Schutzrecht.
+/-- § 28 Abs 1 PAG mit den durch die PAG-ValV 2014 erhöhten Beträgen (Kopf): Betrag in Cent je Schutzrecht.
     @key 20003819/p28/abs1/satz1
     @key 20003819/p28/abs1/z3
     @key 20003819/p28/abs1/z4
     @key 20003819/p28/abs1/z5 -/
 def registerGebuehrJeRechtCent : Registerantrag → Nat
-  | .namensaenderung => 4000
-  | .inhaberLizenzPfand => 8500
+  | .namensaenderung => 4100
+  | .inhaberLizenzPfand => 8800
   | .verbandsInhaberwechsel => 35500
-  | .streitanmerkung => 4000
-  | .weiterbehandlung => 15000
-  | .wiedereinsetzung => 22000
+  | .streitanmerkung => 4100
+  | .weiterbehandlung => 15600
+  | .wiedereinsetzung => 22900
 
 /-- § 28 Abs 2 PAG: Gesamtbetrag in Cent für `schutzrechte` gleichartige Schutzrechte eines Antrags: je Schutzrecht, die Gebühr für die
     Namensänderung aber nur einmal.
@@ -341,12 +525,27 @@ def registerGebuehrCent (a : Registerantrag) (schutzrechte : Nat) : Nat :=
   if a == .namensaenderung then (if schutzrechte == 0 then 0 else registerGebuehrJeRechtCent a)
   else schutzrechte * registerGebuehrJeRechtCent a
 
+/-- § 14 Tarifpost 10 Abs 1 Z 7 und 8 Gebührengesetz 1957: die Schriftengebühr je Antrag in Cent; für die Weiterbehandlung nennt die
+    Tarifpost keine. -/
+def schriftengebuehrCent : Registerantrag → Nat
+  | .namensaenderung | .inhaberLizenzPfand | .verbandsInhaberwechsel | .wiedereinsetzung => 5900
+  | .streitanmerkung => 2200
+  | .weiterbehandlung => 0
+
+/-- § 14 Tarifpost 10 Abs 1 Z 2 Gebührengesetz 1957: Schriftengebühr je Markenanmeldung in Cent. -/
+def schriftengebuehrAnmeldungCent : Nat := 4400
+
+/-- Was ein Antrag nach § 28 PAG für `schutzrechte` Marken insgesamt kostet (Gebühr und eine Schriftengebühr für den Antrag); ohne Marke
+    nichts. -/
+def registerGesamtCent (a : Registerantrag) (schutzrechte : Nat) : Nat :=
+  if schutzrechte == 0 then 0 else registerGebuehrCent a schutzrechte + schriftengebuehrCent a
+
 /-- Beispiele zu den Gebühren: elektronisch mit drei Klassen 250 Euro, mit fünf 400; schriftlich 270; die Verbandsmarke 450;
-    mit den 44 Euro Schriftengebühren (Angabe des Patentamts) sind es 294 Euro. -/
+    mit den 44 Euro Schriftengebühren sind es 294 Euro. Die Umschreibung einer Marke kostet 88 Euro und 59 Euro Schriftengebühr. -/
 example :
     anmeldegebuehrCent .einzelmarke true 3 = 25000 ∧ anmeldegebuehrCent .einzelmarke true 1 = 25000 ∧
     anmeldegebuehrCent .einzelmarke true 4 = 32500 ∧ anmeldegebuehrCent .einzelmarke true 5 = 40000 ∧
-    anmeldegebuehrCent .einzelmarke false 3 = 27000 ∧ anmeldegebuehrCent .einzelmarke true 3 + 4400 = 29400 ∧
+    anmeldegebuehrCent .einzelmarke false 3 = 27000 ∧ anmeldegebuehrCent .einzelmarke true 3 + schriftengebuehrAnmeldungCent = 29400 ∧
     anmeldegebuehrCent .verbandsOderGewaehrleistungsmarke false 3 = 45000 ∧
     anmeldegebuehrCent .verbandsOderGewaehrleistungsmarke true 4 = 50500 ∧
     rueckzahlungCent .einzelmarke false = 7000 ∧ rueckzahlungCent .einzelmarke true = 10500 ∧
@@ -355,10 +554,18 @@ example :
     klassengebuehrFolge true false false false = .vollstaendig ∧ klassengebuehrFolge false false false false = .aufforderung ∧
     klassengebuehrFolge false true true false = .vollstaendig ∧ klassengebuehrFolge false true false true = .eingeschraenkt ∧
     klassengebuehrFolge false true false false = .zurueckweisen ∧ teilungsgebuehrCent = 20000 ∧
-    registerGebuehrCent .inhaberLizenzPfand 1 = 8500 ∧ registerGebuehrCent .inhaberLizenzPfand 3 = 25500 ∧
-    registerGebuehrCent .namensaenderung 3 = 4000 ∧ registerGebuehrCent .namensaenderung 0 = 0 ∧
-    registerGebuehrCent .verbandsInhaberwechsel 1 = 35500 ∧ registerGebuehrCent .streitanmerkung 2 = 8000 ∧
-    registerGebuehrCent .weiterbehandlung 1 = 15000 ∧ registerGebuehrCent .wiedereinsetzung 1 = 22000 := by decide
+    registerGebuehrCent .inhaberLizenzPfand 1 = 8800 ∧ registerGebuehrCent .inhaberLizenzPfand 3 = 26400 ∧
+    registerGebuehrCent .namensaenderung 3 = 4100 ∧ registerGebuehrCent .namensaenderung 0 = 0 ∧
+    registerGebuehrCent .verbandsInhaberwechsel 1 = 35500 ∧ registerGebuehrCent .streitanmerkung 2 = 8200 ∧
+    registerGebuehrCent .weiterbehandlung 1 = 15600 ∧ registerGebuehrCent .wiedereinsetzung 1 = 22900 := by decide
+
+/-- Gesamtbeträge samt Schriftengebühr, je Antrag einmal. -/
+example :
+    registerGesamtCent .inhaberLizenzPfand 1 = 14700 ∧ registerGesamtCent .inhaberLizenzPfand 2 = 23500 ∧
+    registerGesamtCent .namensaenderung 1 = 10000 ∧ registerGesamtCent .namensaenderung 3 = 10000 ∧
+    registerGesamtCent .streitanmerkung 1 = 6300 ∧ registerGesamtCent .verbandsInhaberwechsel 1 = 41400 ∧
+    registerGesamtCent .weiterbehandlung 1 = 15600 ∧ registerGesamtCent .wiedereinsetzung 1 = 28800 ∧
+    registerGesamtCent .inhaberLizenzPfand 0 = 0 ∧ registerGesamtCent .streitanmerkung 0 = 0 := by decide
 
 /-- Informationsschreiben, Monatsende und Wochenende, Frühjahr 2020. -/
 example :
@@ -369,7 +576,7 @@ example :
     zahlung f argKalender ⟨2018, 8, 31⟩ ⟨2018, 8, 31⟩ = .offen ∧ zahlung f argKalender ⟨2018, 9, 1⟩ ⟨2018, 9, 1⟩ = .rechtzeitig ∧
     zahlung f argKalender ⟨2020, 4, 6⟩ ⟨2020, 4, 7⟩ = .zuschlagOffen ∧
     zahlung f argKalender ⟨2020, 4, 6⟩ ⟨2020, 10, 7⟩ = .offen ∧
-    faelligerBetragCent .einzelmarke .zuschlagOffen = none ∧ faelligerBetragCent .einzelmarke .zuSpaet = none := by decide
+    faelligerBetragCent .einzelmarke 0 .zuschlagOffen = none ∧ faelligerBetragCent .einzelmarke 0 .zuSpaet = none := by decide
 
 /-- Grenzen: Informationsschreiben im Schaltjahr, früheste Zahlung, Fristen 2020, Karfreitag offen und Übergangsrecht. -/
 example :
@@ -389,6 +596,7 @@ example :
     naechstesNeuesEnde ⟨2011, 3, 4⟩ ⟨2031, 3, 4⟩ = ⟨2041, 3, 4⟩ ∧
     naechstesNeuesEnde ⟨2000, 1, 1⟩ ⟨2070, 6, 1⟩ = ⟨2080, 1, 1⟩ ∧
     naechstesNeuesEnde ⟨2000, 1, 1⟩ ⟨2085, 1, 1⟩ = ⟨2090, 1, 1⟩ ∧
+    naechstesNeuesEnde ⟨2000, 1, 1⟩ ⟨2999, 1, 1⟩ = ⟨3000, 1, 1⟩ ∧
     uebergangsgebuehrCent .einzelmarke ⟨2023, 1, 31⟩ ⟨2032, 1, 31⟩ = 70000 := by decide
 
 end AustrianLawLean.MarkSchG.Schutzdauer

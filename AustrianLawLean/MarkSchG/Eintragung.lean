@@ -87,18 +87,21 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht ofBool)
 def fassungsbeginn : Datum := ⟨2019, 1, 14⟩
 
 /-- Die Tatsachen zu § 4 Abs 1 Z 1: Zeichen, die ausschließlich aus Hoheitszeichen bestehen.
-    @key 10002180/p4/abs1/z1/satz1 -/
+    @key 10002180/p4/abs1/z1/satz1
+    @key 10002180/p7/t1/satz1 -/
 structure Hoheit where
   /-- Das Zeichen besteht ausschließlich aus dem betreffenden Zeichen (Z 1 Einleitung). -/
   ausschliesslich : Wertung
-  /-- lit a: Staatswappen, Staatsfahne, anderes staatliches Hoheitszeichen oder Wappen einer inländischen Gebietskörperschaft. -/
+  /-- lit a: Staatswappen, Staatsfahne, anderes staatliches Hoheitszeichen oder Wappen einer inländischen Gebietskörperschaft, **oder
+      eine der amtlichen Ausführungsform ähnliche Darstellung** (§ 7 Satz 1). -/
   wappenOderFahne : Wertung
-  /-- lit b: amtliches Prüfungs- oder Gewährzeichen, eingeführt im Inland oder nach Kundmachung im Ausland. -/
+  /-- lit b: amtliches Prüfungs- oder Gewährzeichen, eingeführt im Inland oder nach Kundmachung im Ausland, oder eine ähnliche
+      Darstellung (§ 7 Satz 1). -/
   pruefzeichen : Wertung
   /-- lit b: eingeführt für dieselben oder ähnliche Waren oder Dienstleistungen wie jene der Marke. -/
   gleicheOderAehnlicheWaren : Wertung
   /-- lit c: Zeichen einer internationalen Organisation nach einer Kundmachung (Ergebnis von `Gruppen.Embleme.ausgeschlossenNachLitC`,
-      ohne die Voraussetzung ‚ausschließlich‘, die oben steht). -/
+      ohne die Voraussetzung ‚ausschließlich‘, die oben steht), auch bei bloß ähnlicher Darstellung (§ 7 Satz 1). -/
   orgZeichen : Wertung
   deriving Repr
 
@@ -220,6 +223,39 @@ example :
     paragraf5Sperrt .ja .nein .ja false = .ja ∧ paragraf5Sperrt .nein .ja .ja false = .ja ∧
     paragraf5Sperrt .ja .nein .nein false = .nein ∧ paragraf5Sperrt .nein .nein .ja false = .nein ∧
     paragraf5Sperrt .ja .nein .offen false = .offen ∧ paragraf5Sperrt .ja .nein .ja true = .nein := by decide
+
+/-- §§ 1, 4 und 5 zusammen: Steht der Eintragung weder § 1 oder § 4 (`Schutz.Zeichen.eintragbarW`) noch § 5 (`paragraf5Sperrt`)
+    entgegen? `ja` sagt nichts über ältere Rechte (Widerspruch, Löschung nach §§ 30 ff) und die Anmeldeunterlagen (§ 16).
+    @key 10002180/p5/t1/satz1 -/
+def eintragbarSamtParagraf5 (z : Schutz.Zeichen) (paragraf5 : Wertung) : Wertung := und z.eintragbarW (nicht paragraf5)
+
+/-- Sperrt § 5, ist das Zeichen nicht eintragbar, so gut es sonst auch ist. -/
+theorem gesperrt_nach_paragraf5_nicht_eintragbar (z : Schutz.Zeichen) : eintragbarSamtParagraf5 z .ja = .nein := by
+  unfold eintragbarSamtParagraf5
+  generalize z.eintragbarW = e
+  cases e <;> rfl
+
+/-- § 5 lässt ein gutes Zeichen offen, solange offen ist, ob er sperrt, und hindert es nicht, wenn er nicht sperrt. -/
+example :
+    let gut : Schutz.Zeichen :=
+      ⟨.ja, .ja, .nein, .nein, .nein, .nein, .nein, .nein, .nein⟩
+    eintragbarSamtParagraf5 gut .nein = .ja ∧ eintragbarSamtParagraf5 gut .offen = .offen ∧
+    eintragbarSamtParagraf5 gut .ja = .nein ∧ eintragbarSamtParagraf5 {} .nein = .offen := by decide
+
+/-- § 10 Abs 1: die Rechte aus der eingetragenen Marke gelten „vorbehaltlich der Wahrung älterer Rechte“. Macht die Eintragung allein vor
+    älteren Rechten sicher? Besteht ein älteres Recht (`aelteresRecht`), nein; sonst offen, weil die Eintragung darüber nichts entscheidet.
+    Ob und wie die Marke zu löschen ist (§§ 30 ff), rechnet dieses Modul nicht. -/
+def sicherVorAelterenRechten (aelteresRecht : Wertung) : Wertung :=
+  match aelteresRecht with
+  | .ja => .nein
+  | _ => .offen
+
+/-- Die Eintragung allein ergibt nie ein Ja. -/
+theorem eintragung_allein_sichert_nie (a : Wertung) : sicherVorAelterenRechten a ≠ .ja := by
+  cases a <;> decide
+
+example : sicherVorAelterenRechten .ja = .nein ∧ sicherVorAelterenRechten .nein = .offen ∧ sicherVorAelterenRechten .offen = .offen := by
+  decide
 
 /-- Die Art des Zeichens nach § 6 Abs 1. -/
 inductive Zeichenart where

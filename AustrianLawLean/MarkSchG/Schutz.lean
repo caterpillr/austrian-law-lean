@@ -231,7 +231,9 @@ structure Zeichen where
   taeuschend : Grundlagen.Wertung.Wertung := .offen
   /-- Sonstige Ausschlussgründe des § 4 Abs 1 (Z 1, 6, 9 bis 12; Sammelwertung, Voreinstellung `offen`). -/
   sonstigerAusschluss : Grundlagen.Wertung.Wertung := .offen
-  /-- § 4 Abs 2: im Inland durch Benutzung Unterscheidungskraft erworben (Wertung, Voreinstellung `offen`). -/
+  /-- § 4 Abs 2: innerhalb der beteiligten Verkehrskreise vor der Anmeldung infolge der Benutzung Unterscheidungskraft im Inland
+      erworben (Wertung, Voreinstellung `offen`). Ist die Leistung nicht örtlich beschränkt, verlangt die Rechtsprechung die
+      Voraussetzungen im ganzen Bundesgebiet (RS0066690). -/
   verkehrsdurchgesetzt : Grundlagen.Wertung.Wertung := .offen
   deriving DecidableEq, Repr
 
@@ -326,7 +328,8 @@ def registrierungAus (nichtheilbar heilbar verkehr : Bool) : Registrierung :=
     § 1 = `ja`, `nichtHeilbarW = .nein`, `heilbarW = .offen` und `verkehrsdurchgesetzt = .ja` liefert
     `registrierung` `ausschlussgruendeOffen`, obwohl die Eintragbarkeit selbst schon feststeht — offen ist dort
     nur der Konstruktor/das Etikett (`eintragbar` gegenüber `eintragbarWegenVerkehrsdurchsetzung`), weil ein
-    festes Etikett gegen die Verfeinerungs-Monotonie verstieße.
+    festes Etikett gegen die Verfeinerungs-Monotonie verstieße. **§ 5** (Marken mit Wappen oder Auszeichnungen als Bestandteil) ist nicht
+    enthalten: siehe `Eintragung.eintragbarSamtParagraf5`.
     @key 10002180/p4/abs2 -/
 def registrierung (z : Zeichen) : Registrierung :=
   if z.ausgeschlossenW == .ja then .ausgeschlossen

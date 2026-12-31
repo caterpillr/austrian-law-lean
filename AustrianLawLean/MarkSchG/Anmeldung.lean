@@ -180,7 +180,8 @@ structure Unterlagen where
   nurZahlenBuchstabenWorte : Bool
   bestimmteSchriftform : Bool
   wiedergabe : Bool
-  /-- Eine Beschreibung ist im Einzelfall erforderlich. -/
+  /-- Eine Beschreibung ist im Einzelfall erforderlich. § 16 Abs 2 Satz 2 verlangt sie nur neben der Wiedergabe; bei reinen Zahlen-,
+      Buchstaben- oder Wortmarken ohne beanspruchte Schriftform zählt das Feld nicht. -/
   beschreibungErforderlich : Bool
   beschreibung : Bool
   /-- Die Beschreibung steht im Einklang mit der Wiedergabe und erweitert den Schutzgegenstand nicht. -/
@@ -198,8 +199,10 @@ def anmeldungEntspricht (tag : Datum) (u : Unterlagen) : Wertung :=
   else
     let form := u.schriftlich &&
       (!(wiedergabeNoetig u.nurZahlenBuchstabenWorte u.bestimmteSchriftform) || u.wiedergabe) &&
-      (!u.beschreibungErforderlich || u.beschreibung)
-    und (ofBool form) (und (if u.beschreibung then u.beschreibungPasst else .ja) u.verzeichnisKlar)
+      (!(wiedergabeNoetig u.nurZahlenBuchstabenWorte u.bestimmteSchriftform && u.beschreibungErforderlich) || u.beschreibung)
+    let passt : Wertung :=
+      if wiedergabeNoetig u.nurZahlenBuchstabenWorte u.bestimmteSchriftform && u.beschreibung then u.beschreibungPasst else .ja
+    und (ofBool form) (und passt u.verzeichnisKlar)
 
 /-! ## Anmeldetag im Register (§ 17) und Priorität (§ 23) -/
 
@@ -316,14 +319,26 @@ def teilungEingebracht (f : Fristfunktion) (k : Fristkalender) (eingereicht : Da
     | some g => inMonatsFrist f k eingereicht g 2
     | none => if inMonatsFrist f k eingereicht heute 2 == .nein then .nein else .offen
 
-/-- § 23a Abs 4 Satz 1 und Abs 5: Bei einer Registrierung: Kann die Teilung ins Register eingetragen und damit wirksam werden? Nicht
-    vor Ablauf der Widerspruchsfrist; sind die abzuteilenden Waren Gegenstand eines Widerspruchs oder eines Antrags nach §§ 30 bis 34,
-    66, 66a, erst nach dessen Erledigung.
+/-- Was § 23a Abs 4 und 5 für die Teilung einer **registrierten** Marke ergibt. -/
+inductive Teilungsstand where
+  /-- Vor Ablauf der Widerspruchsfrist ist die Erklärung nicht zulässig (Abs 5 Satz 1). -/
+  | erklaerungUnzulaessig
+  /-- Die Erklärung ist möglich, die Eintragung wartet auf die Erledigung des Streits (Abs 5 Satz 2). -/
+  | eintragungAufgeschoben
+  /-- Abs 5 steht nicht entgegen. Gebühr (Abs 2) und überschneidungsfreie Teile (Abs 1) sind damit nicht geprüft. -/
+  | keinHindernisAusAbs5
+  deriving DecidableEq, Repr
+
+/-- § 23a Abs 5: `imStreit`: die abzuteilenden Waren sind Gegenstand eines Widerspruchs oder eines Antrags nach §§ 30 bis 34, 66,
+    66a; `streitErledigt`: erledigt nach § 29b Abs 6 oder rechtskräftig entschieden. Wirksam wird die Teilung erst mit der Eintragung
+    (Abs 4 Satz 1).
     @key 10002180/p23a/abs4/satz1
     @key 10002180/p23a/abs5/satz1
     @key 10002180/p23a/abs5/satz2 -/
-def teilungEintragbar (widerspruchsfristAbgelaufen imStreit streitErledigt : Bool) : Bool :=
-  widerspruchsfristAbgelaufen && (!imStreit || streitErledigt)
+def teilungsstand (widerspruchsfristAbgelaufen imStreit streitErledigt : Bool) : Teilungsstand :=
+  if !widerspruchsfristAbgelaufen then .erklaerungUnzulaessig
+  else if imStreit && !streitErledigt then .eintragungAufgeschoben
+  else .keinHindernisAusAbs5
 
 /-! ## Priorität (§ 24) -/
 
@@ -331,8 +346,9 @@ def teilungEintragbar (widerspruchsfristAbgelaufen imStreit streitErledigt : Boo
 inductive Grundlage where
   /-- Zwischenstaatliche Vereinbarung; `nachAbkommenGewahrt`: die Frist des Abkommens ist gewahrt. -/
   | abkommen (nachAbkommenGewahrt : Wertung)
-  /-- Anmeldestelle außerhalb der Vereinbarungen, mit kundgemachter Gegenseitigkeit oder nicht. -/
-  | gegenseitigkeit (kundgemacht : Bool)
+  /-- Anmeldestelle außerhalb der Vereinbarungen, mit kundgemachter Gegenseitigkeit oder nicht; `dieselbeMarke`: die spätere
+      Anmeldung betrifft dieselbe Marke (§ 24 Abs 2 Satz 1). -/
+  | gegenseitigkeit (kundgemacht : Bool) (dieselbeMarke : Wertung)
   deriving DecidableEq, Repr
 
 /-- Die Prioritätsbeanspruchung. -/
@@ -352,7 +368,10 @@ structure Anspruch where
 
 /-- § 24: Welcher Prioritätstag gilt für die Anmeldung vom Tag `anmeldung` mit dem Anspruch `a`? `some` der Tag; `none`: offen. Fehlt
     eine Voraussetzung, gilt der Anmeldetag (Abs 5). Bei Gegenseitigkeit muss die Anmeldung innerhalb von sechs Monaten nach der
-    früheren erfolgen (Abs 2). Die Erklärung ist binnen zwei Monaten nach Einlangen abzugeben (Abs 3).
+    früheren erfolgen (Abs 2) und dieselbe Marke betreffen. Die Erklärung ist binnen zwei Monaten nach Einlangen abzugeben (Abs 3).
+    Offen auch, wenn die ‚frühere‘ Anmeldung nach dem Anmeldetag liegt oder die Erklärung davor (unmögliche Eingaben); ein Tag gleich
+    dem Anmeldetag ist nicht als unmöglich behandelt (Art 4 der Pariser Verbandsübereinkunft nicht gelesen). Bei Abkommen enthält
+    `nachAbkommenGewahrt` dessen Voraussetzungen.
     @key 10002180/p24/abs1/satz1
     @key 10002180/p24/abs1/satz2
     @key 10002180/p24/abs1/satz3
@@ -362,12 +381,12 @@ structure Anspruch where
     @key 10002180/p24/abs4/satz1
     @key 10002180/p24/abs5 -/
 def prioritaetstag (f : Fristfunktion) (k : Fristkalender) (anmeldung : Datum) (a : Anspruch) : Option Datum :=
-  if Datum.lt anmeldung fassung2014 then none
+  if Datum.lt anmeldung fassung2014 || Datum.lt anmeldung a.frueher || Datum.lt a.erklaertAm anmeldung then none
   else
     let grund : Wertung :=
       match a.grundlage with
       | .abkommen w => w
-      | .gegenseitigkeit kundgemacht => und (ofBool kundgemacht) (inMonatsFrist f k a.frueher anmeldung 6)
+      | .gegenseitigkeit kundgemacht dieselbe => und (ofBool kundgemacht) (und dieselbe (inMonatsFrist f k a.frueher anmeldung 6))
     let alles := und grund (und (ofBool a.mitTagUndLand)
       (und (inMonatsFrist f k anmeldung a.erklaertAm 2) (und a.aktenzeichenBekannt a.belegeVorgelegt)))
     match alles with
@@ -378,13 +397,15 @@ def prioritaetstag (f : Fristfunktion) (k : Fristkalender) (anmeldung : Datum) (
 /-- Kommt die Prioritätserklärung mehr als zwei Monate nach der Anmeldung (Regel und Kalender beliebig entschieden), gilt der
     Anmeldetag. -/
 theorem verspaetete_prioritaetserklaerung_zaehlt_der_anmeldetag (f : Fristfunktion) (k : Fristkalender) (anm : Datum) (a : Anspruch)
-    (h : Datum.lt anm fassung2014 = false) (hs : inMonatsFrist f k anm a.erklaertAm 2 = .nein) :
+    (h : Datum.lt anm fassung2014 = false) (h1 : Datum.lt anm a.frueher = false) (h2 : Datum.lt a.erklaertAm anm = false)
+    (hs : inMonatsFrist f k anm a.erklaertAm 2 = .nein) :
     prioritaetstag f k anm a = some anm := by
   unfold prioritaetstag
-  simp only [h, Bool.false_eq_true, ite_false, hs]
+  simp only [h, h1, h2, Bool.or_self, Bool.false_eq_true, ite_false, hs]
   generalize (match a.grundlage with
     | .abkommen w => w
-    | .gegenseitigkeit kundgemacht => und (ofBool kundgemacht) (inMonatsFrist f k a.frueher anm 6)) = g
+    | .gegenseitigkeit kundgemacht dieselbe =>
+      und (ofBool kundgemacht) (und dieselbe (inMonatsFrist f k a.frueher anm 6))) = g
   cases g <;> cases a.mitTagUndLand <;> cases a.aktenzeichenBekannt <;> cases a.belegeVorgelegt <;> rfl
 
 /-- § 24 Abs 3 Satz 2: Die Berichtigung der Prioritätserklärung kann nur innerhalb der Zweimonatsfrist beantragt werden.
@@ -422,7 +443,10 @@ structure Ausstellung where
 
 /-- §§ 25 bis 27: der Prioritätstag bei Ausstellungsschutz. Voraussetzungen: Benutzung an ausgestellten Waren, Zuerkennung,
     Anmeldung innerhalb von drei Monaten nach Schließung und nur für die ausgestellten Waren, ausdrückliche Erklärung (binnen zwei
-    Monaten nach der Anmeldung, § 27 Abs 3 mit § 24 Abs 3) und Belege. Fehlt etwas, gilt der Anmeldetag; `none`: offen.
+    Monaten nach der Anmeldung, § 27 Abs 3 mit § 24 Abs 3) und Belege. Fehlt etwas, gilt der Anmeldetag; `none`: offen. Offen ist auch
+    eine Anmeldung am oder vor dem Tag der Schließung (§ 27 Abs 1: „nach dem Tag der Schließung“; ob sie vorher genügt, ist dem Wortlaut
+    nicht sicher zu entnehmen) sowie unmögliche Eingaben: Einbringung nach der Schließung oder nach der Anmeldung, Erklärung vor der
+    Anmeldung.
     @key 10002180/p25/abs1
     @key 10002180/p25/abs2/satz1
     @key 10002180/p26/abs1
@@ -434,11 +458,13 @@ structure Ausstellung where
     @key 10002180/p27/abs4
     @key 10002180/p27/abs5 -/
 def ausstellungsPrioritaetstag (f : Fristfunktion) (k : Fristkalender) (anmeldung : Datum) (a : Ausstellung) : Option Datum :=
-  if Datum.lt anmeldung fassung2014 then none
+  if Datum.lt anmeldung fassung2014 || Datum.lt a.schliessung a.einbringung || Datum.lt anmeldung a.einbringung ||
+      Datum.lt a.erklaertAm anmeldung then none
   else
+    let fenster : Wertung := if Datum.le anmeldung a.schliessung then .offen else inMonatsFrist f k a.schliessung anmeldung 3
     let alles := und (ofBool (a.markeAufWarenBenutzt && a.beguenstigungZuerkannt && a.nurAusgestellteWaren &&
         a.ausdruecklichBeansprucht))
-      (und (inMonatsFrist f k a.schliessung anmeldung 3) (und (inMonatsFrist f k anmeldung a.erklaertAm 2) a.belegeVorgelegt))
+      (und fenster (und (inMonatsFrist f k anmeldung a.erklaertAm 2) a.belegeVorgelegt))
     match alles with
     | .ja => some a.einbringung
     | .nein => some anmeldung
@@ -446,16 +472,20 @@ def ausstellungsPrioritaetstag (f : Fristfunktion) (k : Fristkalender) (anmeldun
 
 /-- Ohne Zuerkennung gilt nie der Tag der Einbringung, sondern der Anmeldetag. -/
 theorem ausstellungsprioritaet_nur_mit_zuerkennung (f : Fristfunktion) (k : Fristkalender) (anm : Datum) (a : Ausstellung)
-    (h : Datum.lt anm fassung2014 = false) (hz : a.beguenstigungZuerkannt = false) :
+    (h : Datum.lt anm fassung2014 = false) (h1 : Datum.lt a.schliessung a.einbringung = false)
+    (h2 : Datum.lt anm a.einbringung = false) (h3 : Datum.lt a.erklaertAm anm = false) (hz : a.beguenstigungZuerkannt = false) :
     ausstellungsPrioritaetstag f k anm a = some anm := by
   unfold ausstellungsPrioritaetstag
-  simp [h, hz, ofBool, und]
+  simp [h, h1, h2, h3, hz, ofBool, und]
 
-/-- § 27 Abs 2: Werden gleiche oder ähnliche Waren mit gleichen oder ähnlichen Marken gleichzeitig eingebracht, hat die zuerst
-    angemeldete Marke den Vorrang. Ergebnis `true`: die erste Marke geht vor; bei gleichem Anmeldetag offen.
+/-- § 27 Abs 2: Werden gleiche oder ähnliche Waren, die mit gleichen oder ähnlichen Marken gekennzeichnet sind, gleichzeitig in den
+    Ausstellungsraum eingebracht, hat die zuerst angemeldete Marke den Vorrang. `ja`: die erste geht vor; `nein`: die zweite ist früher
+    angemeldet; offen bei gleichem Anmeldetag und wenn die Voraussetzungen nicht feststehen (dann regelt Abs 2 den Vorrang nicht).
     @key 10002180/p27/abs2 -/
-def erstereHatVorrang (ersteAnmeldung zweiteAnmeldung : Datum) : Wertung :=
-  if Datum.lt ersteAnmeldung zweiteAnmeldung then .ja
+def erstereHatVorrang (warenGleichOderAehnlich markenGleichOderAehnlich gleichzeitigEingebracht : Wertung)
+    (ersteAnmeldung zweiteAnmeldung : Datum) : Wertung :=
+  if und warenGleichOderAehnlich (und markenGleichOderAehnlich gleichzeitigEingebracht) != .ja then .offen
+  else if Datum.lt ersteAnmeldung zweiteAnmeldung then .ja
   else if Datum.lt zweiteAnmeldung ersteAnmeldung then .nein
   else .offen
 
@@ -474,8 +504,16 @@ example :
     anmeldungEntspricht t { u with bestimmteSchriftform := true } = .nein ∧
     anmeldungEntspricht t { u with bestimmteSchriftform := true, wiedergabe := true } = .ja ∧
     anmeldungEntspricht t { u with nurZahlenBuchstabenWorte := false } = .nein ∧
-    anmeldungEntspricht t { u with beschreibungErforderlich := true } = .nein ∧
-    anmeldungEntspricht t { u with beschreibungErforderlich := true, beschreibung := true, beschreibungPasst := .nein } = .nein ∧
+    anmeldungEntspricht t { u with beschreibungErforderlich := true } = .ja ∧
+    anmeldungEntspricht t { u with beschreibungErforderlich := true, beschreibung := true, beschreibungPasst := .nein } = .ja ∧
+    anmeldungEntspricht t { u with nurZahlenBuchstabenWorte := false, wiedergabe := true, beschreibungErforderlich := true } = .nein ∧
+    anmeldungEntspricht t
+      { u with nurZahlenBuchstabenWorte := false, wiedergabe := true, beschreibungErforderlich := true, beschreibung := true } = .ja ∧
+    anmeldungEntspricht t { u with
+      nurZahlenBuchstabenWorte := false, wiedergabe := true, beschreibungErforderlich := true, beschreibung := true,
+      beschreibungPasst := .nein } = .nein ∧
+    anmeldungEntspricht t { u with nurZahlenBuchstabenWorte := false, wiedergabe := true, beschreibung := true, beschreibungPasst := .nein }
+      = .nein ∧
     anmeldungEntspricht t { u with beschreibungPasst := .nein } = .ja ∧
     anmeldungEntspricht t { u with verzeichnisKlar := .nein } = .nein ∧
     anmeldungEntspricht t { u with verzeichnisKlar := .offen } = .offen ∧
@@ -500,8 +538,9 @@ example :
     registernummerGenuegt true = .ja ∧ registernummerGenuegt false = .offen ∧
     teilungUeberschneidungsfrei [35] [9, 42] [25] = true ∧ teilungUeberschneidungsfrei [35] [35] [] = false ∧
     teilungUeberschneidungsfrei [35] [] [35] = false ∧ teilungUeberschneidungsfrei [] [9] [] = false ∧
-    teilungEintragbar true false false = true ∧ teilungEintragbar false false false = false ∧
-    teilungEintragbar true true false = false ∧ teilungEintragbar true true true = true := by decide
+    teilungsstand true false false = .keinHindernisAusAbs5 ∧ teilungsstand false false false = .erklaerungUnzulaessig ∧
+    teilungsstand false true true = .erklaerungUnzulaessig ∧ teilungsstand true true false = .eintragungAufgeschoben ∧
+    teilungsstand true true true = .keinHindernisAusAbs5 := by decide
 
 /-- Zweimonatsfrist der Teilungsgebühr: am letzten Tag ja, am Tag danach nein; ohne Zahlung erst nach Ablauf nein. -/
 example :
@@ -520,11 +559,17 @@ example :
 example :
     let f : Fristfunktion := .handlung .keine
     let anm : Datum := ⟨2026, 3, 4⟩
-    let a : Anspruch := ⟨.gegenseitigkeit true, ⟨2025, 9, 4⟩, true, ⟨2026, 5, 4⟩, .ja, .ja⟩
+    let a : Anspruch := ⟨.gegenseitigkeit true .ja, ⟨2025, 9, 4⟩, true, ⟨2026, 5, 4⟩, .ja, .ja⟩
     prioritaetstag f argKalender anm a = some ⟨2025, 9, 4⟩ ∧
     prioritaetstag f argKalender anm { a with frueher := ⟨2025, 9, 3⟩ } = some anm ∧
     prioritaetstag f argKalender anm { a with erklaertAm := ⟨2026, 5, 5⟩ } = some anm ∧
-    prioritaetstag f argKalender anm { a with grundlage := .gegenseitigkeit false } = some anm ∧
+    prioritaetstag f argKalender anm { a with grundlage := .gegenseitigkeit false .ja } = some anm ∧
+    prioritaetstag f argKalender anm { a with grundlage := .gegenseitigkeit true .nein } = some anm ∧
+    prioritaetstag f argKalender anm { a with grundlage := .gegenseitigkeit true .offen } = none ∧
+    prioritaetstag f argKalender anm { a with grundlage := .abkommen .ja, frueher := ⟨2026, 3, 4⟩ } = some anm ∧
+    prioritaetstag f argKalender anm { a with grundlage := .abkommen .ja, frueher := ⟨2026, 3, 5⟩ } = none ∧
+    prioritaetstag f argKalender anm { a with erklaertAm := ⟨2026, 3, 4⟩ } = some ⟨2025, 9, 4⟩ ∧
+    prioritaetstag f argKalender anm { a with erklaertAm := ⟨2026, 3, 3⟩ } = none ∧
     prioritaetstag f argKalender anm { a with grundlage := .abkommen .ja, frueher := ⟨2024, 1, 1⟩ } = some ⟨2024, 1, 1⟩ ∧
     prioritaetstag f argKalender anm { a with grundlage := .abkommen .offen } = none ∧
     prioritaetstag f argKalender anm { a with mitTagUndLand := false } = some anm ∧
@@ -548,8 +593,11 @@ example :
     ausstellungsPrioritaetstag f argKalender ⟨2026, 4, 16⟩ { a with erklaertAm := ⟨2026, 6, 17⟩ } = some ⟨2026, 4, 16⟩ ∧
     ausstellungsPrioritaetstag f argKalender ⟨2026, 4, 16⟩ { a with belegeVorgelegt := .offen } = none ∧
     ausstellungsPrioritaetstag f argKalender ⟨2013, 12, 31⟩ a = none ∧
-    erstereHatVorrang ⟨2026, 2, 2⟩ ⟨2026, 2, 3⟩ = .ja ∧ erstereHatVorrang ⟨2026, 2, 3⟩ ⟨2026, 2, 2⟩ = .nein ∧
-    erstereHatVorrang ⟨2026, 2, 2⟩ ⟨2026, 2, 2⟩ = .offen ∧
+    erstereHatVorrang .ja .ja .ja ⟨2026, 2, 2⟩ ⟨2026, 2, 3⟩ = .ja ∧ erstereHatVorrang .ja .ja .ja ⟨2026, 2, 3⟩ ⟨2026, 2, 2⟩ = .nein ∧
+    erstereHatVorrang .ja .ja .ja ⟨2026, 2, 2⟩ ⟨2026, 2, 2⟩ = .offen ∧
+    erstereHatVorrang .nein .ja .ja ⟨2026, 2, 2⟩ ⟨2026, 2, 3⟩ = .offen ∧
+    erstereHatVorrang .ja .nein .ja ⟨2026, 2, 2⟩ ⟨2026, 2, 3⟩ = .offen ∧
+    erstereHatVorrang .ja .ja .offen ⟨2026, 2, 2⟩ ⟨2026, 2, 3⟩ = .offen ∧
     zuerkennungGeboten .ja .nein = .ja ∧ zuerkennungGeboten .nein .ja = .ja ∧ zuerkennungGeboten .nein .nein = .offen ∧
     zuerkennungGeboten .offen .nein = .offen := by decide
 
@@ -564,7 +612,16 @@ example :
     inMonatsFrist f argKalender ⟨2019, 2, 16⟩ am 2 = .nein ∧ inMonatsFrist f argKalender ⟨2020, 8, 31⟩ am 2 = .offen ∧
     inMonatsFrist f argKalender ⟨2020, 9, 1⟩ am 2 = .nein ∧
     ausstellungsPrioritaetstag f argKalender ⟨2027, 3, 31⟩ a = some ⟨2026, 12, 1⟩ ∧
-    ausstellungsPrioritaetstag f argKalender ⟨2014, 1, 1⟩ { a with beguenstigungZuerkannt := false } = some ⟨2014, 1, 1⟩ ∧
+    ausstellungsPrioritaetstag f argKalender ⟨2014, 1, 1⟩
+      { a with beguenstigungZuerkannt := false, einbringung := ⟨2013, 12, 1⟩, schliessung := ⟨2013, 12, 20⟩ } = some ⟨2014, 1, 1⟩ ∧
+    ausstellungsPrioritaetstag f argKalender ⟨2027, 1, 4⟩ { a with erklaertAm := ⟨2027, 1, 4⟩ } = none ∧
+    ausstellungsPrioritaetstag f argKalender ⟨2027, 1, 5⟩ { a with erklaertAm := ⟨2027, 1, 5⟩ } = some ⟨2026, 12, 1⟩ ∧
+    ausstellungsPrioritaetstag f argKalender ⟨2027, 1, 4⟩ { a with beguenstigungZuerkannt := false } = some ⟨2027, 1, 4⟩ ∧
+    ausstellungsPrioritaetstag f argKalender ⟨2027, 3, 31⟩ { a with einbringung := ⟨2027, 1, 5⟩ } = none ∧
+    ausstellungsPrioritaetstag f argKalender ⟨2027, 3, 31⟩ { a with einbringung := ⟨2027, 1, 4⟩ } = some ⟨2027, 1, 4⟩ ∧
+    ausstellungsPrioritaetstag f argKalender ⟨2027, 3, 31⟩ { a with einbringung := ⟨2027, 4, 1⟩ } = none ∧
+    ausstellungsPrioritaetstag f argKalender ⟨2026, 11, 30⟩ a = none ∧
+    ausstellungsPrioritaetstag f argKalender ⟨2027, 3, 31⟩ { a with erklaertAm := ⟨2027, 3, 30⟩ } = none ∧
     ausstellungsPrioritaetstag f argKalender ⟨2013, 12, 31⟩ a = none := by decide
 
 end AustrianLawLean.MarkSchG.Anmeldung
