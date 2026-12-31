@@ -33,9 +33,11 @@ Tag gibt jede Funktion `none`; die Fassung des § 14 von 2017 ist nicht verglich
 * **Nur Information über die Meldung anderswo (§ 14 Abs 3).** § 15 Abs 2 nennt für die Frist nur die Anzeige nach § 14 Abs 1;
   ob sie auch hier läuft, ist `offen`.
 * **Frist ohne Bescheid.** Ob die Frist des § 15 Abs 2 abgelaufen ist, kommt aus `OoeBQAG.pruefungEntschieden`.
-* **Vorübergehend und gelegentlich; jährliche Erneuerung.** Das Modell setzt voraus, dass die Tätigkeit nur vorübergehend und
-  gelegentlich ausgeübt wird und dass `anzeige` die für diesen Zeitraum gültige Anzeige ist (die erste oder ihre Erneuerung). Ob
-  rechtzeitig erneuert wurde, prüft es nicht.
+* **Vorübergehend und gelegentlich.** Das Modell setzt voraus, dass die Tätigkeit nur vorübergehend und gelegentlich ausgeübt wird.
+* **Jährliche Erneuerung (§ 14 Abs 2).** `anzeige` ist die erste, `letzteAnzeige` die letzte Erneuerung (oder die erste). Ein Jahr
+  nach der Anzeige, die am Tag gelten soll, ist ohne Erneuerung das Ergebnis höchstens `offen`: § 14 verlangt die Erneuerung, nennt
+  aber keine Folge für das Erbringen, und ‚einmal jährlich‘ kann Kalenderjahr oder Zwölfmonatszeitraum meinen. Beim Europäischen
+  Berufsausweis (18 Monate) gilt dieselbe vorsichtige Lesart.
 * **Frühjahr 2020.** Die Frist der Überprüfung rechnet `pruefungEntschieden` samt der Hemmung von 22. März bis 30. April 2020;
   die übrigen Zeiträume hier (Berufsausweis, ein Jahr Berufsausübung, Tageszahlen) sind keine Verfahrensfristen.
 
@@ -54,16 +56,15 @@ hier kein Rechtssatz; die Lesarten sind Annahmen des Modells, keine Rechtsprechu
 
 ## Nicht modelliert
 
-* § 14 Abs 4: Verlängerung und Erweiterung des Europäischen Berufsausweises, Ausweise anderer Bundesländer; § 14 Abs 1 (vorzulegende Unterlagen), Abs 2 (jährliche Erneuerung), § 15 Abs 4 letzter Satz (Monatsfrist des Bescheids nach der
+* § 14 Abs 4: Verlängerung und Erweiterung des Europäischen Berufsausweises, Ausweise anderer Bundesländer; § 14 Abs 1 (vorzulegende Unterlagen), § 15 Abs 4 letzter Satz (Monatsfrist des Bescheids nach der
   Prüfung), § 16 Abs 2 (Informationen), § 23 (Berufspraktika), § 26 Abs 4 und 5 (unverzüglich, Rechtsschutz).
 
 Stellen ohne Modell:
 
 @nicht-modelliert 20000917/p13@LOO40017917/abs1: Vorübergehender und gelegentlicher Charakter, von der Behörde im Einzelfall zu beurteilen: vorausgesetzt (siehe Lesarten).
 @nicht-modelliert 20000917/p13@LOO40017917/abs3, 20000917/p13@LOO40017917/abs4: Anwendbare Vorschriften und keine Pflichtmitgliedschaft in einer Berufsorganisation: Verweisung bzw. noch nicht modelliert.
-@nicht-modelliert 20000917/p14/abs2: Jährliche Erneuerung der Anzeige: nicht gerechnet; `anzeige` ist die gültige Anzeige (siehe Lesarten).
 @nicht-modelliert 20000917/p16@LOO40017920/abs2: Inhalt der Informationen an die Dienstleistungsempfänger: noch nicht modelliert.
-@nicht-modelliert 20000917/p26/abs4, 20000917/p26/abs5: Unverzügliche Unterrichtung und Rechtsschutz gegen die Warnung: noch nicht modelliert.
+@nicht-modelliert 20000917/p26@LOO40017930/abs4, 20000917/p26@LOO40017930/abs5: Unverzügliche Unterrichtung und Rechtsschutz gegen die Warnung: noch nicht modelliert.
 @nicht-modelliert 20000917/p26@LOO40017930/abs1: Kreis der Berufe (Pflege und Erziehung Minderjähriger): eine Eingabe, keine Rechnung.
 
 Keine Rechtsauskunft. Siehe README.
@@ -98,48 +99,60 @@ def dienstleistungsberechtigt (stichtag : Datum) (dortGeregelt dortBerechtigt : 
 inductive Stand where
   /-- Kein Bescheid nach Abs 2. -/
   | keinBescheid
-  /-- Zulässig ohne Überprüfung. -/
-  | ohneUeberpruefung
-  /-- Überprüft, zulässig ohne Eignungsprüfung. -/
-  | ohneEignungspruefung
+  /-- Zulässig ohne Überprüfung (Bescheid mit Tag der Zustellung). -/
+  | ohneUeberpruefung (zugestellt : Datum)
+  /-- Überprüft, zulässig ohne Eignungsprüfung (Bescheid mit Tag der Zustellung). -/
+  | ohneEignungspruefung (zugestellt : Datum)
   /-- Eignungsprüfung aufgetragen; `positiv`: die Behörde hat danach (Abs 4) die Zulässigkeit bejaht. -/
   | eignungspruefung (zugestellt : Datum) (positiv : Wertung)
   deriving DecidableEq
+
+/-- § 14 Abs 2: Ist am Tag `tag` die erste Anzeige oder die letzte Erneuerung weniger als ein Jahr alt? Die Erneuerung wird
+    „einmal jährlich“ verlangt; welche Folge ein Versäumnis hat, sagt § 14 nicht. -/
+def anzeigeAktuell (anzeige letzteAnzeige tag : Datum) : Bool :=
+  Datum.lt tag (anzeige.plusJahre 1) || (Datum.le letzteAnzeige tag && Datum.lt tag (letzteAnzeige.plusJahre 1))
 
 /-- § 14 Abs 1 und § 15: darf die Dienstleistung am Tag `tag` erbracht werden? `angezeigtOderErsetzt`: schriftliche Anzeige erfolgt oder ersetzt (§ 14 Abs 3
     Information über die Meldung in einem anderen Bundesland, Abs 4 Europäischer Berufsausweis). Eine Eignungsprüfung, die erst nach
     Fristablauf aufgetragen wurde, hindert nicht mehr.
     `nurMeldungAnderswo`: die Anzeige ist nur durch die Information nach § 14 Abs 3 ersetzt; § 15 Abs 2 knüpft die Frist an die
-    Anzeige nach § 14 Abs 1, vor einem Bescheid ist dann `offen`. `anzeige`, `vollstaendig` (Tag der vollständigen Vorlage), `schwierigkeiten` bestimmen die Frist des § 15 Abs 2.
+    Anzeige nach § 14 Abs 1, vor einem Bescheid ist dann `offen`. `anzeige` (die erste), `vollstaendig` (Tag der vollständigen Vorlage), `schwierigkeiten` bestimmen die Frist des § 15 Abs 2.
+    `letzteAnzeige` ist die erste Anzeige oder ihre letzte jährliche Erneuerung (§ 14 Abs 2). Ist sie ein Jahr oder länger vor
+    `tag` und die erste auch, wird aus `ja` ein `offen` (`anzeigeAktuell`).
     Vorausgesetzt ist die Berechtigung nach § 13 Abs 2 (`dienstleistungsberechtigt`): `ja` heißt, dass nach diesem Verfahren nichts
     entgegensteht.
 
-    @key 20000917/p14@LOO40021596/abs1, 20000917/p15@LOO40017919/abs1, 20000917/p15@LOO40017919/abs2, 20000917/p15@LOO40017919/abs4, 20000917/p15@LOO40017919/abs5 -/
-def dienstleistungNachAnzeige (anzeige vollstaendig tag : Datum) (angezeigtOderErsetzt nurMeldungAnderswo : Bool)
+    @key 20000917/p14@LOO40021596/abs1, 20000917/p14@LOO40021596/abs2, 20000917/p15@LOO40017919/abs1, 20000917/p15@LOO40017919/abs2, 20000917/p15@LOO40017919/abs4, 20000917/p15@LOO40017919/abs5 -/
+def dienstleistungNachAnzeige (anzeige letzteAnzeige vollstaendig tag : Datum) (angezeigtOderErsetzt nurMeldungAnderswo : Bool)
     (beruehrtGesundheitOderSicherheit schwierigkeiten : Wertung) (stand : Stand) : Option Wertung :=
-  if ¬ Datum.le inkraftMeldung tag then none
+  if ¬ Datum.le inkraftMeldung tag ∨ Datum.lt letzteAnzeige anzeige then none
   else if ¬ angezeigtOderErsetzt ∨ Datum.lt tag anzeige then some .nein
   else
     -- Ein Bescheid, der erst nach dem Tag `tag` zugestellt wird, zählt an diesem Tag noch nicht.
     let stand : Stand :=
       match stand with
       | .eignungspruefung zugestellt p => if Datum.lt tag zugestellt then .keinBescheid else .eignungspruefung zugestellt p
-      | s => s
+      | .ohneUeberpruefung zugestellt => if Datum.lt tag zugestellt then .keinBescheid else .ohneUeberpruefung zugestellt
+      | .ohneEignungspruefung zugestellt => if Datum.lt tag zugestellt then .keinBescheid else .ohneEignungspruefung zugestellt
+      | .keinBescheid => .keinBescheid
     let geprueft : Option Wertung :=
       match stand with
       | .keinBescheid =>
         if nurMeldungAnderswo then some .offen
         else zulaessigNachFristablauf anzeige vollstaendig tag schwierigkeiten none
-      | .ohneUeberpruefung | .ohneEignungspruefung => some .ja
+      | .ohneUeberpruefung _ | .ohneEignungspruefung _ => some .ja
       | .eignungspruefung zugestellt p =>
         (pruefungEntschieden anzeige vollstaendig zugestellt schwierigkeiten).map fun rechtzeitig =>
           match rechtzeitig with
           | .nein => .ja
           | .ja => p
           | .offen => if p = .ja then .ja else .offen
-    match beruehrtGesundheitOderSicherheit with
-    | .ja => geprueft
-    | .nein | .offen => geprueft.map fun g => if g = .ja then .ja else .offen
+    let nachBeruf : Option Wertung :=
+      match beruehrtGesundheitOderSicherheit with
+      | .ja => geprueft
+      | .nein | .offen => geprueft.map fun g => if g = .ja then .ja else .offen
+    if anzeigeAktuell anzeige letzteAnzeige tag then nachBeruf
+    else nachBeruf.map fun g => if g = .ja then .offen else g
 
 /-- Welche Berufsbezeichnung die dienstleistende Person führen muss. -/
 inductive Bezeichnung where
@@ -160,9 +173,9 @@ def berufsbezeichnung (stichtag : Datum) (beruehrtGesundheitOderSicherheit : Boo
   if Datum.le inkraftDienstleistung stichtag then
     some (if teilqualifikation then .herkunft
       else match beruehrtGesundheitOderSicherheit, stand with
-      | true, .ohneEignungspruefung => .landesbezeichnung
-      | true, .eignungspruefung _ .ja => .landesbezeichnung
-      | true, .eignungspruefung _ .offen => .offen
+      | true, .ohneEignungspruefung z => if Datum.lt stichtag z then .herkunft else .landesbezeichnung
+      | true, .eignungspruefung z .ja => if Datum.lt stichtag z then .herkunft else .landesbezeichnung
+      | true, .eignungspruefung z .offen => if Datum.lt stichtag z then .herkunft else .offen
       | _, _ => .herkunft)
   else none
 
@@ -191,20 +204,36 @@ def dreiTageOffen (ereignis tag : Datum) : Option Wertung :=
 
 /-- Ist die Anzeige erfolgt und die Frist des § 15 Abs 2 ohne Bescheid abgelaufen, ist die Dienstleistung zulässig. -/
 theorem ooebqag_schweigen_erlaubt (anzeige vollstaendig tag : Datum) (schw : Wertung) (h : Datum.le inkraftMeldung tag)
-    (ha : Datum.lt tag anzeige = false)
+    (ha : Datum.lt tag anzeige = false) (hj : Datum.lt tag (anzeige.plusJahre 1) = true)
     (hf : pruefungEntschieden anzeige vollstaendig tag schw = some .nein) :
-    dienstleistungNachAnzeige anzeige vollstaendig tag true false .ja schw .keinBescheid = some .ja := by
-  simp [dienstleistungNachAnzeige, ha, zulaessigNachFristablauf, h, hf, Wertung.nicht]
+    dienstleistungNachAnzeige anzeige anzeige vollstaendig tag true false .ja schw .keinBescheid = some .ja := by
+  have hl : Datum.lt anzeige anzeige = false := by simp [Datum.lt]
+  simp [dienstleistungNachAnzeige, anzeigeAktuell, ha, zulaessigNachFristablauf, h, hf, hj, hl, Wertung.nicht]
 
-/-- Anzeige und Unterlagen am 1. März 2026. -/
+/-- Anzeige und Unterlagen am 1. März 2026; ein Bescheid zählt erst ab seiner Zustellung. -/
 theorem ooebqag_schweigen_grenze :
-    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ true false .ja .nein .keinBescheid = some .nein ∧
-    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 2⟩ true false .ja .nein .keinBescheid = some .ja ∧
-    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 2⟩ false false .ja .nein .keinBescheid = some .nein ∧
-    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ true false .ja .nein (.eignungspruefung ⟨2026, 3, 2⟩ .nein) = some .nein ∧
-    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ true false .nein .nein .keinBescheid = some .offen ∧
-    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 6, 2⟩ true false .ja .nein (.eignungspruefung ⟨2026, 6, 1⟩ .nein) = some .ja ∧
-    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ true false .nein .nein .keinBescheid = some .nein := by
+    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ true false .ja .nein .keinBescheid = some .nein ∧
+    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 2⟩ true false .ja .nein .keinBescheid = some .ja ∧
+    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 2⟩ false false .ja .nein .keinBescheid = some .nein ∧
+    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ true false .ja .nein (.eignungspruefung ⟨2026, 3, 2⟩ .nein) = some .nein ∧
+    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ true false .nein .nein .keinBescheid = some .offen ∧
+    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 6, 2⟩ true false .ja .nein (.eignungspruefung ⟨2026, 6, 1⟩ .nein) = some .ja ∧
+    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ true false .ja .nein (.ohneUeberpruefung ⟨2026, 3, 2⟩) = some .ja ∧
+    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ true false .ja .nein (.ohneUeberpruefung ⟨2026, 3, 3⟩) = some .nein ∧
+    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ true false .ja .nein (.ohneEignungspruefung ⟨2026, 3, 3⟩) = some .nein ∧
+    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 3⟩ true false .ja .nein (.ohneEignungspruefung ⟨2026, 3, 3⟩) = some .ja ∧
+    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ true false .nein .nein .keinBescheid = some .nein := by
+  decide +kernel
+
+/-- **Jährliche Erneuerung (§ 14 Abs 2):** Anzeige am 1. März 2026. Am 28. Februar 2027 noch `ja`, am 1. März 2027 `offen`; nach
+    Erneuerung wieder `ja`. -/
+theorem ooebqag_erneuerung_grenze :
+    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2027, 2, 28⟩ true false .ja .nein .keinBescheid = some .ja ∧
+    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ true false .ja .nein .keinBescheid = some .offen ∧
+    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ true false .ja .nein .keinBescheid = some .ja ∧
+    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2028, 3, 1⟩ true false .ja .nein .keinBescheid = some .offen ∧
+    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2027, 4, 1⟩ ⟨2026, 3, 1⟩ ⟨2027, 3, 15⟩ true false .ja .nein .keinBescheid = some .offen ∧
+    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2025, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 2⟩ true false .ja .nein .keinBescheid = none := by
   decide +kernel
 
 /-- Berechtigung: ohne Berechtigung im Niederlassungsstaat nie; bei nicht reglementiertem Beruf zusätzlich ein Jahr. -/
@@ -216,21 +245,51 @@ theorem ooebqag_berechtigung_beispiele :
 
 /-- Bezeichnung, Information und Dreitagefrist an Beispielen. -/
 theorem bezeichnung_und_meldung :
-    berufsbezeichnung ⟨2026, 3, 1⟩ true .ohneEignungspruefung false = some .landesbezeichnung ∧
-    berufsbezeichnung ⟨2026, 3, 1⟩ false .ohneEignungspruefung false = some .herkunft ∧
-    berufsbezeichnung ⟨2026, 3, 1⟩ true .ohneEignungspruefung true = some .herkunft ∧
-    berufsbezeichnung ⟨2026, 3, 1⟩ true .ohneUeberpruefung false = some .herkunft ∧
+    berufsbezeichnung ⟨2026, 3, 1⟩ true (.ohneEignungspruefung ⟨2026, 3, 1⟩) false = some .landesbezeichnung ∧
+    berufsbezeichnung ⟨2026, 3, 1⟩ true (.ohneEignungspruefung ⟨2026, 3, 2⟩) false = some .herkunft ∧
+    berufsbezeichnung ⟨2026, 3, 1⟩ false (.ohneEignungspruefung ⟨2026, 3, 1⟩) false = some .herkunft ∧
+    berufsbezeichnung ⟨2026, 3, 1⟩ true (.ohneEignungspruefung ⟨2026, 3, 1⟩) true = some .herkunft ∧
+    berufsbezeichnung ⟨2026, 3, 1⟩ true (.ohneUeberpruefung ⟨2026, 3, 1⟩) false = some .herkunft ∧
+    berufsbezeichnung ⟨2026, 3, 1⟩ true (.eignungspruefung ⟨2026, 3, 1⟩ .ja) false = some .landesbezeichnung ∧
+    berufsbezeichnung ⟨2026, 3, 1⟩ true (.eignungspruefung ⟨2026, 3, 2⟩ .ja) false = some .herkunft ∧
+    berufsbezeichnung ⟨2026, 3, 1⟩ true (.eignungspruefung ⟨2026, 3, 1⟩ .offen) false = some .offen ∧
     information ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ = some .ja ∧ information ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = some .offen ∧
     information ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ = some .nein ∧
     dreiTageOffen ⟨2026, 3, 2⟩ ⟨2026, 3, 5⟩ = some .ja ∧ dreiTageOffen ⟨2026, 3, 2⟩ ⟨2026, 3, 6⟩ = some .nein ∧
     ausweisGiltAlsAnzeige ⟨2026, 1, 15⟩ ⟨2027, 7, 16⟩ = some .nein := by decide +kernel
 
 /-- Nur die Information über die Meldung in einem anderen Bundesland: vor einem Bescheid offen. -/
-example : dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 2⟩ true true .ja .nein .keinBescheid = some .offen := by
+example : dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 2⟩ true true .ja .nein .keinBescheid = some .offen := by
   decide +kernel
 
 /-- Beispiel zu `ooebqag_schweigen_erlaubt`. -/
-example : dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 2⟩ true false .ja .nein .keinBescheid = some .ja :=
-  ooebqag_schweigen_erlaubt _ _ _ _ (by decide +kernel) (by decide +kernel) (by decide +kernel)
+example : dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 2⟩ true false .ja .nein .keinBescheid = some .ja :=
+  ooebqag_schweigen_erlaubt _ _ _ _ (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+
+/-- Ist offen, ob der Beruf Gesundheit oder Sicherheit berührt, bleibt ein sicheres Ja bestehen. -/
+example : dienstleistungNachAnzeige ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 9⟩ true false .offen .nein
+    (.ohneUeberpruefung ⟨2026, 3, 9⟩) = some .ja := by decide +kernel
+
+/-- § 16 Abs 1: erfasst ab dem ersten Tag; vor der Zustellung die Herkunftsbezeichnung, danach bei offenem Ergebnis offen. -/
+example : berufsbezeichnung inkraftDienstleistung true .keinBescheid false = some .herkunft ∧
+    berufsbezeichnung ⟨2017, 7, 20⟩ true .keinBescheid false = none ∧
+    berufsbezeichnung ⟨2026, 3, 1⟩ true (.eignungspruefung ⟨2026, 4, 1⟩ .offen) false = some .herkunft ∧
+    berufsbezeichnung ⟨2026, 5, 1⟩ true (.eignungspruefung ⟨2026, 4, 1⟩ .offen) false = some .offen := by decide +kernel
+
+/-- Ein Bescheid wirkt erst ab seiner Zustellung; kam er vielleicht zu spät, bleibt nur ein bestandenes Ergebnis sicher. -/
+example :
+    dienstleistungNachAnzeige ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 9⟩ true false .ja .nein
+      (.eignungspruefung ⟨2026, 3, 20⟩ .nein) =
+      dienstleistungNachAnzeige ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 9⟩ true false .ja .nein .keinBescheid ∧
+    dienstleistungNachAnzeige ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 20⟩ true false .ja .nein
+      (.eignungspruefung ⟨2026, 3, 20⟩ .nein) = some .nein ∧
+    dienstleistungNachAnzeige ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 5, 4⟩ true false .ja .offen
+      (.eignungspruefung ⟨2026, 4, 20⟩ .nein) = some .offen ∧
+    dienstleistungNachAnzeige ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 5, 4⟩ true false .ja .offen
+      (.eignungspruefung ⟨2026, 4, 20⟩ .ja) = some .ja := by decide +kernel
+
+/-- Am Tag der Zustellung zählt der Bescheid schon. -/
+example : dienstleistungNachAnzeige ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ ⟨2026, 3, 20⟩ true false .ja .nein
+    (.eignungspruefung ⟨2026, 3, 20⟩ .ja) = some .ja := by decide +kernel
 
 end AustrianLawLean.OoeBQAG

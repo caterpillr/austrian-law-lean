@@ -85,6 +85,12 @@ Obereinigungskommission, mit ‚Schlichtungsstelle Vorsitzende Einigung zwei Woc
 ‚Stimmengleichheit‘. Die 84 Treffer zu ‚Landarbeitsordnung‘ allein (Vwgh) wurden nicht auf Wien durchgesehen. Die Lesarten sind deshalb
 ohne Rechtsprechung getroffen.
 
+## Spannungen
+
+**Wortlautfrage ohne eigenen Rechtssatz:** § 18 Abs 1 Satz 2 nennt für die sonstigen Fachleute „§§ 12 Abs. 2 und 16 Abs. 4“;
+§ 12 Abs 2 handelt von der Anwältin oder dem Anwalt für Gleichbehandlungsfragen. Siehe die Fehlerseite zu § 18 Abs 1. § 18
+(`LWI40017655`) ist dafür nur ergänzend gelesen; die Berechnungen berührt das nicht.
+
 ## Nicht modelliert
 
 * **§§ 1, 2:** Organe und Bestellung der Inspektion.
@@ -100,6 +106,17 @@ ohne Rechtsprechung getroffen.
   Befassung binnen eines Monats (§ 12 Abs 5) nennt keine Folge.
 * **§ 16 Abs 1 Satz 1, Abs 2, 4 bis 6, §§ 17, 18:** Einberufung nach Bedarf, Ladung, Fachleute, Ausschüsse, Ehrenamt, Geheimhaltung.
 
+* @nicht-modelliert 20000667/p3/abs1/satz1: Einrichtung der Kommission.
+* @nicht-modelliert 20000667/p3/abs2/satz1, 20000667/p3/abs2/satz2, 20000667/p3/abs2/satz4, 20000667/p3/abs2/satz5, 20000667/p3/abs4/satz1, 20000667/p3/abs4/satz2, 20000667/p3/abs5/satz1, 20000667/p3/abs5/satz2, 20000667/p3/abs5/satz3, 20000667/p3/abs5/satz4, 20000667/p3/abs6, 20000667/p3/abs7, 20000667/p3/abs8: Bestellung, Amtsdauer, Vertretung und Ende des Amtes; die Eingaben zählen besetzte Sitze.
+* @nicht-modelliert 20000667/p3/abs9: Befangenheit nach § 7 AVG; eine Wertungsfrage des Einzelfalls.
+* @nicht-modelliert 20000667/p4@LWI40015646/abs1/satz1, 20000667/p4@LWI40015646/abs1/satz2, 20000667/p4@LWI40015646/abs2/satz1, 20000667/p4@LWI40015646/abs3: Einberufung, Ladung, Losentscheid bei Überzahl und Geschäftsordnung.
+* @nicht-modelliert 20000667/p7@LWI40017654/abs1/satz1, 20000667/p7@LWI40017654/abs1/satz2, 20000667/p7@LWI40017654/abs2/satz2, 20000667/p7@LWI40017654/abs4/satz1, 20000667/p7@LWI40017654/abs4/satz2, 20000667/p7@LWI40017654/abs4/satz3, 20000667/p7@LWI40017654/abs5/satz1, 20000667/p7@LWI40017654/abs5/satz2, 20000667/p7@LWI40017654/abs6, 20000667/p7@LWI40017654/abs7/satz1, 20000667/p7@LWI40017654/abs7/satz2, 20000667/p7@LWI40017654/abs8: Errichtung, Mitteilungen, Gelöbnis, Unabhängigkeit, Auskünfte und Enthebung; keine Frist mit eigener Folge und keine Mehrheit.
+* @nicht-modelliert 20000667/p9@LWI40015651/abs1/satz3, 20000667/p9@LWI40015651/abs1/satz4, 20000667/p9@LWI40015651/abs1/satz5: Ablauf der Abstimmung in zwei Durchgängen.
+* @nicht-modelliert 20000667/p9@LWI40015651/abs2/satz1, 20000667/p9@LWI40015651/abs2/satz2, 20000667/p9@LWI40015651/abs2/satz3, 20000667/p9@LWI40015651/abs3: Inhalt und Wirkung der Entscheidung und ergänzendes Verfahrensrecht.
+* @nicht-modelliert 20000667/p11/abs1, 20000667/p11/abs2/satz2, 20000667/p11/abs3/satz1, 20000667/p11/abs3/z1, 20000667/p11/abs3/z2, 20000667/p11/abs3/z3, 20000667/p11/abs3/z5, 20000667/p11/abs4, 20000667/p11/abs5/satz1, 20000667/p11/abs5/satz3, 20000667/p11/abs6/satz1, 20000667/p11/abs6/satz2, 20000667/p11/abs7: Errichtung, Zusammensetzung, Funktionsdauer, Frauenanteil und Enthebung.
+* @nicht-modelliert 20000667/p16/abs1/satz1, 20000667/p16/abs2, 20000667/p16/abs4/satz1, 20000667/p16/abs4/satz2, 20000667/p16/abs4/satz3, 20000667/p16/abs5, 20000667/p16/abs6: Einberufung nach Bedarf, Ladung, Fachleute, Kanzlei und Geschäftsordnung.
+* @nicht-modelliert 20000667/p19/abs2, 20000667/p19/abs3, 20000667/p19/abs4, 20000667/p19/abs5, 20000667/p19/abs6: Außerkrafttreten und Übergang (siehe Geltungsbeginn).
+
 -/
 -- Modultabelle: §§ 3, 4, 7, 9, 11, 16 Wr. LAOG (Obereinigungs-, Schlichtungs- und Gleichbehandlungskommission: Beschlussfähigkeit, Mehrheit, Fristen) | `wrlaog_quorum_gdw`, `wrlaog_mehrheit_ungleich_vorsitz_egal`
 
@@ -109,7 +126,8 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Ende endeAvgOderArt5)
 
-/-- Erster Tag der Geltung (§ 19 Abs 1; Inkrafttretensdatum im RIS). -/
+/-- Erster Tag der Geltung (§ 19 Abs 1; Inkrafttretensdatum im RIS).
+    @key 20000667/p19/abs1 -/
 def geltungsbeginn : Datum := ⟨2022, 11, 11⟩
 
 /-- Liegt der Tag vor dem Geltungsbeginn? Dann gibt jede Wertung dieses Moduls `offen` aus. -/
@@ -119,7 +137,8 @@ def vorGeltung (tag : Datum) : Bool := Datum.lt tag geltungsbeginn
 def gleichbehandlungSitze : Nat := 11
 
 /-- § 4 Abs 1 (Obereinigungskommission): Vorsitz oder Stellvertretung und je wenigstens zwei Personen aus der Gruppe der Dienstgeber und der
-Dienstnehmer. Jede Gruppe hat vier Sitze (§ 3, zweiter Absatz mit der Nummer 2); mehr Anwesende sind unmögliche Eingaben (`offen`). -/
+Dienstnehmer. Jede Gruppe hat vier Sitze (§ 3, zweiter Absatz mit der Nummer 2); mehr Anwesende sind unmögliche Eingaben (`offen`).
+    @key 20000667/p4@LWI40015646/abs1/satz3, 20000667/p3/abs2/satz3 -/
 def obereinigungBeschlussfaehig (sitzung : Datum) (vorsitzAnwesend : Bool) (dienstgeber dienstnehmer : Nat) : Wertung :=
   if vorGeltung sitzung then .offen
   else if 4 < dienstgeber || 4 < dienstnehmer then .offen
@@ -127,7 +146,8 @@ def obereinigungBeschlussfaehig (sitzung : Datum) (vorsitzAnwesend : Bool) (dien
 
 /-- § 4 Abs 2 Satz 2 (Obereinigungskommission): einfache Mehrheit der abgegebenen Stimmen; ohne sie kein Beschluss. `ja` und `nein` zählen auch
 die Stimme des Vorsitzes, die zuletzt abgegeben wird. Stimmen können höchstens
-der Vorsitz und acht Mitglieder abgeben (§ 3 Abs 1); mehr sind unmögliche Eingaben (`offen`). -/
+der Vorsitz und acht Mitglieder abgeben (§ 3 Abs 1); mehr sind unmögliche Eingaben (`offen`).
+    @key 20000667/p4@LWI40015646/abs2/satz2, 20000667/p3/abs1/satz2 -/
 def mehrheitObereinigung (sitzung : Datum) (ja nein : Nat) : Wertung :=
   if vorGeltung sitzung then .offen
   else if 9 < ja + nein then .offen
@@ -135,7 +155,8 @@ def mehrheitObereinigung (sitzung : Datum) (ja nein : Nat) : Wertung :=
 
 /-- § 9 Abs 1 Satz 1 und 2 (Schlichtungsstelle): Vorsitz und je zwei Beisitzer jeder Partei. `wiederholtesFernbleiben` heißt: Die Verhandlung war
 schon einmal wegen unentschuldigten Fernbleibens vertagt, und in der fortgesetzten fehlt wieder ein Beisitzer derselben Partei unentschuldigt;
-dann genügen der Vorsitz und mindestens ein Beisitzer. Jede Partei hat zwei Beisitzer (§ 7 Abs 3); mehr sind unmögliche Eingaben (`offen`). -/
+dann genügen der Vorsitz und mindestens ein Beisitzer. Jede Partei hat zwei Beisitzer (§ 7 Abs 3); mehr sind unmögliche Eingaben (`offen`).
+    @key 20000667/p9@LWI40015651/abs1/satz1, 20000667/p9@LWI40015651/abs1/satz2, 20000667/p7@LWI40017654/abs3/satz1, 20000667/p7@LWI40017654/abs2/satz1 -/
 def schlichtungBeschlussfaehig (sitzung : Datum) (vorsitzAnwesend : Bool) (partei1 partei2 : Nat) (wiederholtesFernbleiben : Bool) :
     Wertung :=
   if vorGeltung sitzung then .offen
@@ -144,7 +165,8 @@ def schlichtungBeschlussfaehig (sitzung : Datum) (vorsitzAnwesend : Bool) (parte
   else if wiederholtesFernbleiben && vorsitzAnwesend && decide (1 ≤ partei1 + partei2) then .ja
   else .nein
 
-/-- § 16 Abs 3 Satz 1 (Gleichbehandlungskommission): mehr als die Hälfte der elf Sitze. Mehr als elf Anwesende sind unmögliche Eingaben. -/
+/-- § 16 Abs 3 Satz 1 (Gleichbehandlungskommission): mehr als die Hälfte der elf Sitze. Mehr als elf Anwesende sind unmögliche Eingaben.
+    @key 20000667/p16/abs3/satz1, 20000667/p11/abs2/satz1 -/
 def gleichbehandlungBeschlussfaehig (sitzung : Datum) (anwesend : Nat) : Wertung :=
   if vorGeltung sitzung then .offen
   else if gleichbehandlungSitze < anwesend then .offen
@@ -152,7 +174,8 @@ def gleichbehandlungBeschlussfaehig (sitzung : Datum) (anwesend : Nat) : Wertung
   else .nein
 
 /-- § 16 Abs 3 Satz 2 und 3: Mehrheit der abgegebenen Stimmen; bei Stimmengleichheit gilt die Meinung, für die der Vorsitz gestimmt hat.
-`vorsitzDafuer` sagt, ob das die Stimme für den Antrag war (`offen`: nicht festgestellt). Ohne abgegebene Stimme gibt es keinen Beschluss. -/
+`vorsitzDafuer` sagt, ob das die Stimme für den Antrag war (`offen`: nicht festgestellt). Ohne abgegebene Stimme gibt es keinen Beschluss.
+    @key 20000667/p16/abs3/satz2, 20000667/p16/abs3/satz3 -/
 def mehrheitGleichbehandlung (sitzung : Datum) (ja nein : Nat) (vorsitzDafuer : Wertung) : Wertung :=
   if vorGeltung sitzung then .offen
   else if gleichbehandlungSitze < ja + nein then .offen
@@ -160,7 +183,8 @@ def mehrheitGleichbehandlung (sitzung : Datum) (ja nein : Nat) (vorsitzDafuer : 
   else if nein < ja then .ja else if ja < nein then .nein else vorsitzDafuer
 
 /-- § 16 Abs 1 Satz 2: Muss die Gleichbehandlungskommission auf Verlangen einberufen werden? `ja`, wenn mehr als ein Drittel der elf Mitglieder
-oder die Anwältin oder der Anwalt es verlangt. Sonst `offen`: Die Einberufung nach Bedarf (Satz 1) bleibt möglich. -/
+oder die Anwältin oder der Anwalt es verlangt. Sonst `offen`: Die Einberufung nach Bedarf (Satz 1) bleibt möglich.
+    @key 20000667/p16/abs1/satz2 -/
 def einberufungPflicht (sitzung : Datum) (verlangendeMitglieder : Nat) (anwaltVerlangt : Bool) : Wertung :=
   if vorGeltung sitzung then .offen
   else if anwaltVerlangt then .ja
@@ -173,12 +197,14 @@ def zweiwochenfrist (antrag : Datum) : Ende :=
   endeAvgOderArt5 (antrag.plusTage 14)
 
 /-- § 7 Abs 2 Satz 3: Ist die Einigung über den Vorsitz am Tag `einigung` innerhalb der zwei Wochen zustande gekommen? Bei `nein` bestellt der
-Vorsitz der Obereinigungskommission auf Antrag eines Streitteils eine Berufsrichterin oder einen Berufsrichter. -/
+Vorsitz der Obereinigungskommission auf Antrag eines Streitteils eine Berufsrichterin oder einen Berufsrichter.
+    @key 20000667/p7@LWI40017654/abs2/satz3 -/
 def einigungRechtzeitig (antrag einigung : Datum) : Wertung :=
   if vorGeltung antrag then .offen else (zweiwochenfrist antrag).rechtzeitig einigung.toTag
 
 /-- § 7 Abs 3 Satz 2: Hat der Streitteil seine Beisitzer am Tag `nominierung` rechtzeitig namhaft gemacht? Bei `nein` bestellt sie der Vorsitz der
-Obereinigungskommission aus der Liste. -/
+Obereinigungskommission aus der Liste.
+    @key 20000667/p7@LWI40017654/abs3/satz2 -/
 def nominierungRechtzeitig (antrag nominierung : Datum) : Wertung :=
   if vorGeltung antrag then .offen else (zweiwochenfrist antrag).rechtzeitig nominierung.toTag
 
@@ -187,7 +213,8 @@ def vorschlagsfrist (aufforderung : Datum) : Ende :=
   endeAvgOderArt5 (aufforderung.plusMonate 2)
 
 /-- § 3 Abs 3 und § 11 Abs 5: Ist der Vorschlag am Tag `eingang` innerhalb der Frist erstattet? Bei `nein` entscheidet die Landesregierung
-selbständig (§ 3) beziehungsweise ist an Vorschläge nicht gebunden (§ 11). -/
+selbständig (§ 3) beziehungsweise ist an Vorschläge nicht gebunden (§ 11).
+    @key 20000667/p3/abs3, 20000667/p11/abs5/satz2 -/
 def vorschlagRechtzeitig (aufforderung eingang : Datum) : Wertung :=
   if vorGeltung aufforderung then .offen else (vorschlagsfrist aufforderung).rechtzeitig eingang.toTag
 

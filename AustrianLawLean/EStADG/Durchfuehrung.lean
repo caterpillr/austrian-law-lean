@@ -41,8 +41,11 @@ Lesarten:
 * **§ 16 Satz 2.** ‚Jedenfalls‘ ist eine hinreichende Bedingung: Übersteigen die Kosten 100.000 Euro, ist das Ausmaß außergewöhnlich
   (`ja`). Darunter sagt der Text nichts; das Modell gibt `offen`, nie ‚nein‘. Die Kosten werden in Cent eingegeben, die Grenze ist
   ‚übersteigen‘, also strikt größer. Gemessen werden die Kosten einer Ermittlungsmaßnahme.
-* **§ 15 Abs 2.** Der Grund gilt nur, wenn die Anklageschrift ein Gericht im Inland anruft. Ist das nicht der Fall, ist der Grund
-  nicht gegeben (`keinDieserGrund`); das sagt nichts über andere Einspruchsgründe.
+* **§ 15 Abs 2.** Der Grund setzt zweierlei voraus: die Anklageschrift ruft ein Gericht im Inland an, und das widerspricht Art. 36
+  Abs. 3 EUStA-VO. Art. 36 Abs. 3 (gelesen, Verordnung (EU) 2017/1939) betrifft Fälle, in denen mehr als ein Mitgliedstaat
+  Gerichtsbarkeit hat: Die Ständige Kammer klagt grundsätzlich im Mitgliedstaat des betrauten Delegierten Europäischen
+  Staatsanwalts an und bei hinreichenden Gründen in einem anderen. Ob die Anklage dem widerspricht, ist eine Wertung. Fehlt eine
+  der beiden Voraussetzungen, ist dieser Grund nicht gegeben (`keinDieserGrund`); das sagt nichts über andere Einspruchsgründe.
 * **§ 27.** Die Fassung richtet sich nach dem Datum des Antrags auf gerichtliche Bewilligung: vor dem 1. 11. 2025 alte Fassung von
   § 11 (`altFassung`), sonst die neue (`neueFassung`). Der Text sagt zum Antrag am Tag des Inkrafttretens nichts ausdrücklich; die
   Grenze ist deshalb ‚vor dem Inkrafttreten‘ im strikten Sinn, also der 1. 11. 2025 selbst gilt als neue Fassung.
@@ -88,7 +91,9 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 def kostengrenzeCent : Nat := 10000000
 
 /-- § 16 Satz 2: Übersteigen die Kosten einer Ermittlungsmaßnahme 100.000 Euro, ist ein außergewöhnlich hohes Ausmaß
-    anzunehmen (`ja`); darunter sagt der Text nichts (`offen`). Kosten in Cent. -/
+    anzunehmen (`ja`); darunter sagt der Text nichts (`offen`). Kosten in Cent.
+    @key 20011552/p16/t1/satz1, 20011552/p16/t1/satz2
+    @nicht-modelliert 20011552/p16/t1/satz3: Dokumentation der Entscheidung der EUStA im Akt; Ordnungsvorschrift. -/
 def aussergewoehnlichKosten (kostenCent : Nat) : Wertung :=
   if kostengrenzeCent < kostenCent then ja else offen
 
@@ -102,7 +107,8 @@ inductive Zustimmung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 6: `besserInLage` ist Z 1; `opferUeberwiegt` ist das Gegenteil von Z 2 (schutzwürdige Interessen des Opfers überwiegen). -/
+/-- § 6: `besserInLage` ist Z 1; `opferUeberwiegt` ist das Gegenteil von Z 2 (schutzwürdige Interessen des Opfers überwiegen).
+    @key 20011552/p6/t1/satz1, 20011552/p6/z1, 20011552/p6/z2 -/
 def zustimmung (besserInLage opferUeberwiegt : Wertung) : Zustimmung :=
   match und besserInLage (nicht opferUeberwiegt) with
   | ja => .pflicht
@@ -111,16 +117,24 @@ def zustimmung (besserInLage opferUeberwiegt : Wertung) : Zustimmung :=
 
 /-- Ergebnis für den Einspruch nach § 15 Abs 2 Satz 3. -/
 inductive Anklagegrund where
-  /-- Die Anklage ruft ein Gericht im Inland an: das Oberlandesgericht weist sie zurück. -/
+  /-- Die Anklage ruft entgegen Art. 36 Abs. 3 ein Gericht im Inland an: das Oberlandesgericht weist sie zurück. -/
   | zurueckweisung
   /-- Dieser Grund liegt nicht vor (nicht: die Anklage ist in Ordnung). -/
   | keinDieserGrund
+  /-- Offen, ob die Anrufung dem Art. 36 Abs. 3 widerspricht. -/
+  | offen
   deriving DecidableEq, Repr
 
-/-- § 15 Abs 2 Satz 3: die Anklageschrift ruft entgegen Art. 36 Abs. 3 EUStA-VO ein Gericht im Inland an (Tatsache). Der Grund
-    gilt nur in diesem Fall; die anderen Einspruchsgründe sind nicht modelliert. -/
-def anklageGrund (ruftInlandsgerichtAn : Bool) : Anklagegrund :=
-  if ruftInlandsgerichtAn then .zurueckweisung else .keinDieserGrund
+/-- § 15 Abs 2 Satz 1 und 3: `ruftInlandsgerichtAn` ist Tatsache; `entgegenArt36Abs3` die Wertung, ob die Anrufung dem
+    Art. 36 Abs. 3 EUStA-VO widerspricht. Nur beides zusammen ist der Grund; die anderen Einspruchsgründe sind nicht modelliert.
+    @key 20011552/p15/abs2/satz1, 20011552/p15/abs2/satz3
+    @nicht-modelliert 20011552/p15/abs2/satz2: Erlaubnis des Gerichts, Bedenken dem Oberlandesgericht mitzuteilen; keine Folge für den Grund.
+    @nicht-modelliert 20011552/p15/abs1, 20011552/p15/abs3: Zuständigkeit für das Hauptverfahren und Beteiligtenrechte vor dem OGH: kein Teil des Einspruchs. -/
+def anklageGrund (ruftInlandsgerichtAn : Bool) (entgegenArt36Abs3 : Wertung) : Anklagegrund :=
+  match und (ofBool ruftInlandsgerichtAn) entgegenArt36Abs3 with
+  | ja => .zurueckweisung
+  | nein => .keinDieserGrund
+  | offen => .offen
 
 /-- Die Fassung von § 11 in der Übergangsregel des § 27. -/
 inductive Fassung11 where
@@ -134,7 +148,8 @@ inductive Fassung11 where
 def inkrafttreten2025 : Datum := ⟨2025, 11, 1⟩
 
 /-- § 27: Hat der unterstützende Delegierte Europäische Staatsanwalt die gerichtliche Bewilligung vor dem Inkrafttreten beantragt,
-    gilt die neue Fassung von § 11 nicht. `antragDatum` ist der Tag des Antrags (Eingabe). -/
+    gilt die neue Fassung von § 11 nicht. `antragDatum` ist der Tag des Antrags (Eingabe).
+    @key 20011552/p27/t1 -/
 def fassung11 (antragDatum : Datum) : Fassung11 :=
   if Datum.lt antragDatum inkrafttreten2025 then .altFassung else .neueFassung
 
@@ -170,10 +185,15 @@ theorem beispiele_zustimmung :
     zustimmung ja nein = .pflicht ∧ zustimmung ja ja = .nichtAusgeloest ∧ zustimmung offen nein = .offen := by
   decide
 
-/-- **Beispiele (§ 15 Abs 2):** Die Anklage ruft ein inländisches Gericht an, oder nicht. -/
+/-- **Beispiele (§ 15 Abs 2):** Nur die Anrufung eines inländischen Gerichts entgegen Art. 36 Abs. 3 führt zur Zurückweisung. -/
 theorem beispiele_anklage :
-    anklageGrund true = .zurueckweisung ∧ anklageGrund false = .keinDieserGrund := by
+    anklageGrund true ja = .zurueckweisung ∧ anklageGrund true nein = .keinDieserGrund ∧
+    anklageGrund false ja = .keinDieserGrund ∧ anklageGrund true offen = .offen := by
   decide
+
+/-- **Satz (§ 15 Abs 2):** Ohne Anrufung eines inländischen Gerichts ist dieser Grund nie gegeben. -/
+theorem anklage_ohne_inlandsgericht (w : Wertung) : anklageGrund false w = .keinDieserGrund := by
+  cases w <;> decide
 
 /-- **Grenze § 27 (Inkrafttreten):** Der Antrag am 31. 10. 2025 ist vor dem Inkrafttreten (alte Fassung), der am 1. 11. 2025 nicht. -/
 theorem fassung11_grenze :

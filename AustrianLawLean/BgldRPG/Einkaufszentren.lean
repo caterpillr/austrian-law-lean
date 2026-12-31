@@ -40,7 +40,7 @@ Im RIS (nächtliche Sammlung, 31. Dezember 2026) nur Rechtssätze zum Gesetz von
 
 ## Annahmen (Lesarten)
 
-(1) ‚je fünf Parkplätze‘: ein Baum je volle fünf Plätze ist sicher verlangt, für den Rest offen. (2) ‚zehn Prozent, mindestens zwei‘:
+(0) Abs 14 Schlusssatz ‚Unterbrechung‘: nach der Entscheidung neue Frist oder Rest, beide Lesarten; nur Übereinstimmung entscheidet. (1) ‚je fünf Parkplätze‘: ein Baum je volle fünf Plätze ist sicher verlangt, für den Rest offen. (2) ‚zehn Prozent, mindestens zwei‘:
 aufgerundet. (3) ‚je 30 m² Verkaufsfläche‘: höchstens ein Stellplatz je volle 30 m², ein angefangener Rest zählt nicht. (4) ‚je 50 m²
 mindestens zwei‘ Fahrradplätze: je volle 50 m² zwei sicher verlangt, für den Rest offen. (5) Flächen in dm². (6) Abs 9 zweiter
 Halbsatz (Abs 7 Z 1 bis 4 nicht anzuwenden) gilt für jeden Supermarkt mit 80 bis 300 m², nicht nur im Einzelfall des ersten
@@ -52,9 +52,7 @@ Die Verkaufsfläche und die Zusammenrechnung mehrerer Gebäude zu einem Einkaufs
 Fläche), die Ausnahme von der Ortskernlage bei Nutzung eines Leerstands (Abs 6a: `ortskernlage = .nein` ist deshalb allein noch kein
 Hindernis), die Ziele (Abs 1), die Verordnung über die Standortorte (Abs 4, die „Orte“ sind Eingabe `Zentrum`), Klimaschutz, Oberflächen,
 Dach-Photovoltaik und Ortsbild (Abs 7 Z 2 lit. a, e, f, Z 3 bis 6), Nachnutzung und Bankgarantie (Abs 8), Unterlagen (Abs 10),
-die weiteren Bewilligungsvoraussetzungen des Abs 11 (Verkehr, Ortsbild, Energie, § 28 Abs 3), Parteistellung (Abs 12), die
-Unterbrechung der Fristen durch Beschwerde an VwGH oder VfGH (Abs 14 Schlusssatz; Eingabe `beschwerde`), die Verlängerung (Eingabe),
-Verwaltungsstrafe nach § 22c Z 3 (Seveso).
+die Prüfung der Wertungen in Abs 11 (Verkehr, Ortsbild, Energie, § 28 Abs 3; nur ihre Verknüpfung), Parteistellung (Abs 12), Verwaltungsstrafe nach § 22c Z 3 (Seveso).
 -/
 
 -- Modultabelle: Supermarkt und Einkaufszentrum (§§ 22b, 22c Bgld. RPG 2019): Begriffe 80 bis 500 m², Ortskernlage, Stellplätze, Flächengrenzen, Erlöschen, Strafe | `genau500_beides`, `baubeginn_wochenende`
@@ -84,7 +82,10 @@ structure Art where
     @nicht-modelliert 20001224/p22b/abs6a: Ausnahme von der Ortskernlage bei Leerstand (Wertungen).
     @nicht-modelliert 20001224/p22b/abs8: Nachnutzung und Bankgarantie.
     @nicht-modelliert 20001224/p22b/abs10: Bewilligungspflicht und Unterlagen.
-    @nicht-modelliert 20001224/p22b/abs12: Parteistellung. -/
+    @nicht-modelliert 20001224/p22b/abs12: Parteistellung.
+    @nicht-modelliert 20001224/p22b/abs7/satz1, 20001224/p22b/abs7/z2/satz1, 20001224/p22b/abs7/z2/satz2: Einleitende Sätze; die Kriterien stehen in den einzelnen Stellen.
+    @nicht-modelliert 20001224/p22b/abs7/z2/lita, 20001224/p22b/abs7/z2/lite, 20001224/p22b/abs7/z2/litf: Gestaltung ohne Zahl (Versickerung, Vorrang für Fuß und Rad, Anbindung); Prüfung im Einzelfall.
+    @nicht-modelliert 20001224/p22b/abs7/z4, 20001224/p22b/abs7/z5, 20001224/p22b/abs7/z6: Ortsbild, Mehrfachnutzung der Parkplätze und Niedrigstenergie-Standard ohne eigene Rechnung; Eingabe `ortsbild`. -/
 def pruefeArt (stichtag : Datum) (altverfahren : Bool) (flaecheDm2 : Nat) (taeglicherBedarf verschiedeneWarengruppen : Bool)
     (ueberoertlich : Wertung) : Option Art :=
   if Datum.lt stichtag geltungsbeginn || altverfahren then none
@@ -146,6 +147,14 @@ def ortskernlageKlein (s : Standort) (supermarkt : Bool) (flaecheDm2 : Nat) (aus
 def erweiterungMaxDm2 (zusatzFlaecheDm2 : Option Nat) : Option Nat :=
   zusatzFlaecheDm2.map fun f => min f 30000
 
+/-- Abs 6 Satz 1 und 3: Eine wesentliche Erweiterung oder Änderung eines Supermarkts außerhalb der Ortskernlage ist ausnahmsweise
+    zulässig, wenn gleichzeitig ein Supermarkt in Ortskernlage errichtet oder ein Gebäude als Supermarkt genutzt wird und der Betrieb
+    des zusätzlichen Markts langfristig gesichert ist. `neuerMarkt`: es geschieht gleichzeitig (Tatsache); `inOrtskern`: der neue
+    Standort liegt in Ortskernlage; `gesichert`: langfristig sichergestellt (Wertung).
+    @key 20001224/p22b/abs6/satz1, 20001224/p22b/abs6/satz3 -/
+def erweiterungAusnahme (neuerMarkt : Bool) (inOrtskern gesichert : Wertung) : Wertung :=
+  Wertung.und (if neuerMarkt then .ja else .nein) (Wertung.und inOrtskern gesichert)
+
 /-! ## Gestaltungskriterien (Abs 7) -/
 
 /-- Abs 9: Für Supermärkte mit 80 bis 300 m² sind die Regelungen des Abs 7 Z 1 bis 4 nicht anzuwenden.
@@ -186,6 +195,24 @@ def geschosseReichen (supermarkt : Bool) (flaecheDm2 : Nat) (neubauOderVergroess
   if kleinerSupermarkt supermarkt flaecheDm2 || !neubauOderVergroesserung then none
   else some (decide (2 ≤ geschosse))
 
+/-- Ergebnis für die Dachflächen nach Abs 7 Z 3. -/
+inductive Dach where
+  | photovoltaik | begruenung | ausgenommen | offen
+  deriving DecidableEq, Repr
+
+/-- Abs 7 Z 3: Dachflächen sind mit PV auszustatten; wo das nicht möglich ist, zu begrünen; ausgenommen sind Flächen, bei denen dies
+    technisch bedingt nicht möglich ist. `none`: Z 3 gilt nicht (Abs 9).
+    @key 20001224/p22b/abs7/z3/satz1, 20001224/p22b/abs7/z3/satz2, 20001224/p22b/abs7/z3/satz3 -/
+def dachflaeche (supermarkt : Bool) (flaecheDm2 : Nat) (pvMoeglich begruenungMoeglich : Wertung) : Option Dach :=
+  if kleinerSupermarkt supermarkt flaecheDm2 then none
+  else some (match pvMoeglich with
+    | .ja => .photovoltaik
+    | .offen => .offen
+    | .nein => match begruenungMoeglich with
+      | .ja => .begruenung
+      | .nein => .ausgenommen
+      | .offen => .offen)
+
 /-! ## Flächengrenzen für Lebensmittel-Einkaufszentren (Abs 11 Z 7) -/
 
 /-- Die Einordnung des Ortes (Verordnung nach § 13, Abs 4). -/
@@ -212,31 +239,105 @@ def flaecheErlaubt (z : Zentrum) (flaecheDm2 : Nat) : Bool :=
   | some m => decide (flaecheDm2 ≤ m)
   | none => false
 
+/-! ## Bewilligung (Abs 11) -/
+
+/-- Die beiden Arten des Einkaufszentrums in Abs 2: Z 1 (verschiedene Warengruppen) und Z 2 (täglicher Bedarf). -/
+inductive Typ where
+  | warengruppen | taeglicherBedarf
+  deriving DecidableEq, Repr
+
+/-- Die für Abs 11 Z 1 und 2 maßgebliche Widmung. -/
+inductive Bauland where
+  | geschaeftsgebiet | betriebsgebiet | dorfgebiet | gemischtesBaugebiet | andere
+  deriving DecidableEq, Repr
+
+/-- Abs 11 Z 1 bzw. Z 2: Widmung und Standort. Für Z 1 Geschäfts- oder Betriebsgebiet und ein Standort nach Abs 4; für Z 2 auch
+    Dorf- oder gemischtes Baugebiet und ein Standort in Ortskernlage nach Abs 5 (`standortPasst`: die jeweils passende Lage).
+    @key 20001224/p22b/abs11/z1, 20001224/p22b/abs11/z2 -/
+def widmungUndStandort (typ : Typ) (widmung : Bauland) (standortPasst : Wertung) : Wertung :=
+  let passt : Bool := match typ, widmung with
+    | _, .geschaeftsgebiet | _, .betriebsgebiet => true
+    | .taeglicherBedarf, .dorfgebiet | .taeglicherBedarf, .gemischtesBaugebiet => true
+    | _, _ => false
+  Wertung.und (if passt then .ja else .nein) standortPasst
+
+/-- Abs 11: Die Bewilligung ist zu erteilen, wenn alle Voraussetzungen vorliegen. Z 3 Verkehr, Z 4 Ortsbild samt Abs 7, Z 5
+    Energie, Z 6 sonstige Raumplanung, Z 7 Fläche (nur Z 2-Zentren, `flaeche` sonst unerheblich), Z 8 Nachnutzung, Z 9 kein
+    Widerspruch zur Gemeinde.
+    @key 20001224/p22b/abs11/satz1, 20001224/p22b/abs11/z3, 20001224/p22b/abs11/z4, 20001224/p22b/abs11/z5, 20001224/p22b/abs11/z6, 20001224/p22b/abs11/z8, 20001224/p22b/abs11/z9 -/
+def bewilligungNachAbs11 (typ : Typ) (widmung : Bauland) (standortPasst verkehr ortsbild energie raumplanung flaeche nachnutzung
+    gemeinde : Wertung) : Wertung :=
+  let fl : Wertung := match typ with | .warengruppen => .ja | .taeglicherBedarf => flaeche
+  [verkehr, ortsbild, energie, raumplanung, fl, nachnutzung, gemeinde].foldl Wertung.und
+    (widmungUndStandort typ widmung standortPasst)
+
 /-! ## Fristen (Abs 13, 14) -/
 
-/-- Abs 14: Ist eine Handlung am `tag` noch innerhalb der Frist mit dem rechnerischen Ende `roh`? `ja` bis zu diesem Tag, `nein` nach dem
-    auf den Werktag verschobenen Ende, dazwischen `offen` (keine Anordnung der Verschiebung). Läuft eine Beschwerde an VwGH oder VfGH,
-    ist der Fristenlauf unterbrochen: Die Unterbrechung verlängert nur, also bleibt `ja`, alles Spätere ist `offen`. -/
-def rechtzeitig (roh tag : Datum) (beschwerde : Bool) : Wertung :=
+/-- Eine Beschwerde gegen die Bewilligung an den Verwaltungsgerichtshof oder den Verfassungsgerichtshof: Tag der Erhebung und,
+    falls schon ergangen, Tag der Entscheidung. -/
+structure Beschwerde where
+  erhoben : Datum
+  entschieden : Option Datum
+  deriving DecidableEq
+
+/-- Abs 14 Schlussteil Satz 1: Eine Fristverlängerung in begründeten Fällen verschiebt das Ende auf das bewilligte Datum, verkürzt
+    die Frist aber nie.
+    @key 20001224/p22b/abs14/s1/satz1 -/
+def verlaengertesEnde (roh : Datum) (verlaengertBis : Option Datum) : Datum :=
+  match verlaengertBis with
+  | some v => if Datum.lt roh v then v else roh
+  | none => roh
+
+/-- Ist eine Handlung am `tag` noch innerhalb der Frist mit dem rechnerischen Ende `roh`? `ja` bis zu diesem Tag, `nein` nach dem auf
+    den Werktag verschobenen Ende, dazwischen `offen` (keine Anordnung der Verschiebung). -/
+def bisEnde (roh tag : Datum) : Wertung :=
   if roh.jahr < 2000 || tag.jahr < 2000 then .offen
   else
     let e := roh.toTag
     let s := Regel.abgb903.verschiebe (argKalender .offen) true e
-    if tag.toTag ≤ e then .ja else if beschwerde || decide (tag.toTag ≤ s) then .offen else .nein
+    if tag.toTag ≤ e then .ja else if tag.toTag ≤ s then .offen else .nein
 
-/-- Abs 14 Z 1: Baubeginn binnen zwei Jahren nach Rechtskraft, mit bewilligter Verlängerung (neues rechnerisches Ende). Bewilligungen
-    mit Rechtskraft vor dem 20. Dezember 2024 sind `offen`.
+/-- Abs 14 mit dem Schlussteil: Frist von `jahre` Jahren ab `start`, mit bewilligter Verlängerung und Beschwerde an VwGH oder VfGH.
+    Eine während der Frist erhobene Beschwerde unterbricht den Fristenlauf bis zur Entscheidung: Solange nicht entschieden ist,
+    läuft nichts ab (`ja`). Nach der Entscheidung sagt der Text nicht, ob die Frist neu beginnt oder mit dem Rest weiterläuft;
+    das Modell rechnet beide Lesarten und gibt nur bei Übereinstimmung deren Ergebnis, sonst `offen`.
+    @key 20001224/p22b/abs14/s1/satz2 -/
+def rechtzeitig (start : Datum) (jahre : Nat) (tag : Datum) (verlaengertBis : Option Datum) (beschwerde : Option Beschwerde) :
+    Wertung :=
+  let roh := verlaengertesEnde (start.plusJahre jahre) verlaengertBis
+  match beschwerde with
+  | none => bisEnde roh tag
+  | some b =>
+    if Datum.lt roh b.erhoben then bisEnde roh tag
+    else match b.entschieden with
+      | none => if Datum.lt tag b.erhoben then bisEnde roh tag else .ja
+      | some e =>
+        let abUnterbrechung := if Datum.lt b.erhoben start then start else b.erhoben
+        if Datum.lt e abUnterbrechung then bisEnde roh tag
+        else
+          let neu := bisEnde (verlaengertesEnde (e.plusJahre jahre) verlaengertBis) tag
+          let rest := bisEnde (verlaengertesEnde (Datum.ofTag (roh.toTag + (e.toTag - abUnterbrechung.toTag))) verlaengertBis) tag
+          if neu = rest then neu else .offen
+
+/-- Abs 14 Z 1: Baubeginn binnen zwei Jahren nach Rechtskraft. Bewilligungen mit Rechtskraft vor dem 20. Dezember 2024 sind `offen`.
     @key 20001224/p22b/abs14/z1 -/
-def baubeginnRechtzeitig (rechtskraft beginn : Datum) (verlaengertBis : Option Datum) (beschwerde : Bool) : Wertung :=
+def baubeginnRechtzeitig (rechtskraft beginn : Datum) (verlaengertBis : Option Datum) (beschwerde : Option Beschwerde) : Wertung :=
   if Datum.lt rechtskraft ⟨2024, 12, 20⟩ then .offen
-  else rechtzeitig (verlaengertBis.getD (rechtskraft.plusJahre 2)) beginn beschwerde
+  else rechtzeitig rechtskraft 2 beginn verlaengertBis beschwerde
 
 /-- Abs 14 Z 2: Fertigstellung binnen fünf Jahren nach Beginn der Durchführung. Bewilligungen mit Rechtskraft vor dem 20. Dezember
     2024 sind `offen`.
     @key 20001224/p22b/abs14/z2 -/
-def fertigstellungRechtzeitig (rechtskraft beginn fertig : Datum) (verlaengertBis : Option Datum) (beschwerde : Bool) : Wertung :=
+def fertigstellungRechtzeitig (rechtskraft beginn fertig : Datum) (verlaengertBis : Option Datum)
+    (beschwerde : Option Beschwerde) : Wertung :=
   if Datum.lt rechtskraft ⟨2024, 12, 20⟩ then .offen
-  else rechtzeitig (verlaengertBis.getD (beginn.plusJahre 5)) fertig beschwerde
+  else rechtzeitig beginn 5 fertig verlaengertBis beschwerde
+
+/-- Abs 14 Satz 1: Die Bewilligung erlischt, wenn der Baubeginn oder die Fertigstellung nicht rechtzeitig war. Die Eingaben sind die
+    Ergebnisse von `baubeginnRechtzeitig` und `fertigstellungRechtzeitig`; eine noch nicht fällige Handlung zählt als rechtzeitig.
+    @key 20001224/p22b/abs14/satz1 -/
+def erloschen (beginnRechtzeitig fertigRechtzeitig : Wertung) : Wertung :=
+  Wertung.nicht (Wertung.und beginnRechtzeitig fertigRechtzeitig)
 
 /-- Abs 13: Die Standortgemeinde hat sechs Wochen (42 Tage) Gelegenheit zur Stellungnahme. Letzter Tag nach § 33 Abs 2 AVG. `none` für eine
     Übermittlung vor dem 20. Dezember 2024.
@@ -334,27 +435,89 @@ theorem bgldrpg_flaechengrenzen :
       ∧ flaecheErlaubt .kleinregionalOderEinkaufsort 80000 = true ∧ flaecheErlaubt .kleinregionalOderEinkaufsort 80001 = false
       ∧ flaecheErlaubt .keines 1 = false := by decide +kernel
 
-/-- Rechtskraft am 4. März 2027: zwei Jahre enden rechnerisch am Sonntag, 4. März 2029; der Montag danach ist offen. Eine Beschwerde
-    lässt die rechtzeitige Handlung rechtzeitig und macht nur die spätere offen; alte Bewilligungen sind offen. -/
+/-- Rechtskraft am 4. März 2027: zwei Jahre enden rechnerisch am Sonntag, 4. März 2029; der Montag danach ist offen. Eine
+    Verlängerung verschiebt, verkürzt aber nie; alte Bewilligungen sind offen. -/
 theorem baubeginn_wochenende :
-    baubeginnRechtzeitig ⟨2027, 3, 4⟩ ⟨2029, 3, 4⟩ none false = .ja
-      ∧ baubeginnRechtzeitig ⟨2027, 3, 4⟩ ⟨2029, 3, 5⟩ none false = .offen
-      ∧ baubeginnRechtzeitig ⟨2027, 3, 4⟩ ⟨2029, 3, 6⟩ none false = .nein
-      ∧ baubeginnRechtzeitig ⟨2027, 3, 4⟩ ⟨2029, 3, 6⟩ (some ⟨2029, 6, 1⟩) false = .ja
-      ∧ baubeginnRechtzeitig ⟨2027, 3, 4⟩ ⟨2027, 6, 1⟩ none true = .ja
-      ∧ baubeginnRechtzeitig ⟨2027, 3, 4⟩ ⟨2035, 3, 6⟩ none true = .offen
-      ∧ baubeginnRechtzeitig ⟨2020, 1, 1⟩ ⟨2022, 6, 1⟩ none false = .offen := by decide +kernel
+    baubeginnRechtzeitig ⟨2027, 3, 4⟩ ⟨2029, 3, 4⟩ none none = .ja
+      ∧ baubeginnRechtzeitig ⟨2027, 3, 4⟩ ⟨2029, 3, 5⟩ none none = .offen
+      ∧ baubeginnRechtzeitig ⟨2027, 3, 4⟩ ⟨2029, 3, 6⟩ none none = .nein
+      ∧ baubeginnRechtzeitig ⟨2027, 3, 4⟩ ⟨2029, 3, 6⟩ (some ⟨2029, 6, 1⟩) none = .ja
+      ∧ baubeginnRechtzeitig ⟨2027, 3, 4⟩ ⟨2029, 3, 1⟩ (some ⟨2028, 1, 1⟩) none = .ja
+      ∧ baubeginnRechtzeitig ⟨2020, 1, 1⟩ ⟨2022, 6, 1⟩ none none = .offen := by decide +kernel
+
+/-- **Unterbrechung (Abs 14 Schlusssatz):** Solange über die Beschwerde nicht entschieden ist, läuft nichts ab. Nach der
+    Entscheidung sind die Lesarten ‚neue Frist‘ und ‚Restfrist‘ nur bei Übereinstimmung entschieden. Eine Beschwerde nach Ablauf
+    unterbricht nichts. -/
+theorem beschwerde_unterbricht :
+    baubeginnRechtzeitig ⟨2027, 3, 4⟩ ⟨2035, 3, 6⟩ none (some ⟨⟨2027, 4, 1⟩, none⟩) = .ja
+      ∧ baubeginnRechtzeitig ⟨2027, 3, 4⟩ ⟨2029, 3, 6⟩ none (some ⟨⟨2027, 4, 1⟩, some ⟨2028, 4, 1⟩⟩) = .ja
+      ∧ baubeginnRechtzeitig ⟨2027, 3, 4⟩ ⟨2030, 3, 29⟩ none (some ⟨⟨2027, 4, 1⟩, some ⟨2028, 4, 1⟩⟩) = .offen
+      ∧ baubeginnRechtzeitig ⟨2027, 3, 4⟩ ⟨2030, 4, 2⟩ none (some ⟨⟨2027, 4, 1⟩, some ⟨2028, 4, 1⟩⟩) = .nein
+      ∧ baubeginnRechtzeitig ⟨2027, 3, 4⟩ ⟨2029, 3, 6⟩ none (some ⟨⟨2029, 3, 5⟩, none⟩) = .nein
+      ∧ fertigstellungRechtzeitig ⟨2027, 1, 4⟩ ⟨2030, 1, 1⟩ ⟨2035, 6, 1⟩ none (some ⟨⟨2027, 2, 1⟩, some ⟨2028, 2, 1⟩⟩) = .nein
+      ∧ fertigstellungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 3⟩ ⟨2032, 3, 4⟩ none (some ⟨⟨2027, 2, 1⟩, some ⟨2027, 3, 1⟩⟩) = .nein := by
+  decide +kernel
+
+/-- Die Bewilligung erlischt, wenn eine der beiden Fristen versäumt ist. -/
+theorem erloschen_beispiel :
+    erloschen .ja .ja = .nein ∧ erloschen .nein .ja = .ja ∧ erloschen .ja .nein = .ja ∧ erloschen .ja .offen = .offen := by decide
 
 /-- Fertigstellung binnen fünf Jahren; die Stellungnahmefrist, die rechnerisch am Samstag endet, läuft bis Montag. -/
-example : fertigstellungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 3⟩ ⟨2032, 3, 3⟩ none false = .ja
-    ∧ fertigstellungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 3⟩ ⟨2032, 3, 4⟩ none false = .nein
+example : fertigstellungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 3⟩ ⟨2032, 3, 3⟩ none none = .ja
+    ∧ fertigstellungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 3⟩ ⟨2032, 3, 4⟩ none none = .nein
     ∧ stellungnahmeEnde ⟨2027, 1, 2⟩ = some ⟨2027, 2, 15⟩
     ∧ stellungnahmeEnde ⟨2024, 12, 19⟩ = none := by decide +kernel
+
+/-- Abs 6: Ausnahme nur mit neuem Markt in Ortskernlage und langfristiger Sicherung. -/
+theorem erweiterung_ausnahme_beispiel :
+    erweiterungAusnahme true .ja .ja = .ja ∧ erweiterungAusnahme false .ja .ja = .nein ∧ erweiterungAusnahme true .nein .ja = .nein
+      ∧ erweiterungAusnahme true .ja .nein = .nein ∧ erweiterungAusnahme true .ja .offen = .offen := by decide
+
+/-- Abs 7 Z 3: PV, sonst Begrünung, sonst ausgenommen; kleine Supermärkte sind nicht erfasst. -/
+theorem dachflaeche_beispiel :
+    dachflaeche true 40000 .ja .ja = some .photovoltaik ∧ dachflaeche true 40000 .nein .ja = some .begruenung
+      ∧ dachflaeche true 40000 .nein .nein = some .ausgenommen ∧ dachflaeche true 40000 .offen .ja = some .offen
+      ∧ dachflaeche true 40000 .nein .offen = some .offen ∧ dachflaeche true 30000 .ja .ja = none := by decide +kernel
+
+/-- Abs 11: alle Voraussetzungen; Dorfgebiet nur für Zentren des täglichen Bedarfs; die Fläche nach Z 7 bindet nur diese. -/
+theorem bewilligung_abs11_beispiel :
+    bewilligungNachAbs11 .taeglicherBedarf .dorfgebiet .ja .ja .ja .ja .ja .ja .ja .ja = .ja
+      ∧ bewilligungNachAbs11 .warengruppen .dorfgebiet .ja .ja .ja .ja .ja .ja .ja .ja = .nein
+      ∧ bewilligungNachAbs11 .warengruppen .betriebsgebiet .ja .ja .ja .ja .ja .nein .ja .ja = .ja
+      ∧ bewilligungNachAbs11 .taeglicherBedarf .betriebsgebiet .ja .ja .ja .ja .ja .nein .ja .ja = .nein
+      ∧ bewilligungNachAbs11 .warengruppen .geschaeftsgebiet .ja .ja .ja .ja .ja .ja .nein .ja = .nein
+      ∧ bewilligungNachAbs11 .warengruppen .geschaeftsgebiet .ja .offen .ja .ja .ja .ja .ja .ja = .offen
+      ∧ bewilligungNachAbs11 .warengruppen .andere .ja .ja .ja .ja .ja .ja .ja .ja = .nein := by decide +kernel
 
 /-- Die Strafe setzt das Aufrechterhalten voraus; ohne Bewilligung trifft Z 1 nur das Einkaufszentrum, die Abweichung beide. -/
 theorem strafe_supermarkt :
     strafe ⟨2027, 1, 1⟩ true true false true = some 730000 ∧ strafe ⟨2027, 1, 1⟩ false true false true = none
       ∧ strafe ⟨2027, 1, 1⟩ false false true true = some 730000 ∧ strafe ⟨2027, 1, 1⟩ true true false false = none
       ∧ strafe ⟨2024, 1, 1⟩ true true false true = none := by decide +kernel
+
+/-- Die Fertigstellungsfrist gilt erst für Bewilligungen mit Rechtskraft ab dem 20. Dezember 2024. -/
+example : fertigstellungRechtzeitig ⟨2024, 12, 19⟩ ⟨2025, 1, 2⟩ ⟨2025, 3, 1⟩ none none = .offen ∧
+    fertigstellungRechtzeitig ⟨2024, 12, 20⟩ ⟨2025, 1, 2⟩ ⟨2025, 3, 1⟩ none none = .ja := by decide +kernel
+
+/-- Ohne die Stellungnahme der Gemeinde in der verlangten Form keine Bewilligung. -/
+example : bewilligungNachAbs11 .warengruppen .geschaeftsgebiet .ja .ja .ja .ja .ja .ja .ja .nein = .nein := by decide +kernel
+
+/-- Baubeginnfrist erst für Bewilligungen mit Rechtskraft ab dem 20. Dezember 2024. -/
+example : baubeginnRechtzeitig ⟨2024, 12, 19⟩ ⟨2025, 3, 1⟩ none none = .offen ∧
+    baubeginnRechtzeitig ⟨2024, 12, 20⟩ ⟨2025, 3, 1⟩ none none = .ja := by decide +kernel
+
+/-- Rechnungen vor dem Jahr 2000 oder nach einem Ende vor 2000 sind offen, ab 2000 gerechnet. -/
+example : bisEnde ⟨1999, 12, 30⟩ ⟨2000, 1, 3⟩ = .offen ∧ bisEnde ⟨2000, 3, 1⟩ ⟨1999, 3, 1⟩ = .offen ∧
+    bisEnde ⟨2000, 3, 1⟩ ⟨2000, 3, 1⟩ = .ja := by decide +kernel
+
+/-- Endet die Frist am Sonntag, dem 7. März 2027, ist der Montag danach offen, der Dienstag zu spät. -/
+example : bisEnde ⟨2027, 3, 7⟩ ⟨2027, 3, 8⟩ = .offen ∧ bisEnde ⟨2027, 3, 7⟩ ⟨2027, 3, 9⟩ = .nein := by decide +kernel
+
+/-- Beschwerde am letzten Tag der Frist unterbricht; vor ihrer Erhebung zählt nur die Frist; eine Entscheidung am selben Tag
+    lässt Neubeginn und Restfrist auseinandergehen. -/
+example :
+    rechtzeitig ⟨2027, 3, 1⟩ 2 ⟨2029, 6, 1⟩ none (some ⟨⟨2029, 3, 1⟩, none⟩) = .ja ∧
+    rechtzeitig ⟨2027, 3, 1⟩ 2 ⟨2027, 6, 1⟩ none (some ⟨⟨2028, 1, 1⟩, none⟩) = .ja ∧
+    rechtzeitig ⟨2027, 3, 1⟩ 2 ⟨2029, 6, 1⟩ none (some ⟨⟨2028, 1, 3⟩, some ⟨2028, 1, 3⟩⟩) = .offen := by decide +kernel
 
 end AustrianLawLean.BgldRPG.Einkaufszentren

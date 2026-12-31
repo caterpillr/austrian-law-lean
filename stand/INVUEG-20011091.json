@@ -1,6 +1,22 @@
 {
   "gesetzesnummer": "20011091",
+  "indizes": [
+    "25/04 Sonstiges Strafprozess, Strafvollzug"
+  ],
   "normen": [
+    {
+      "kurz": "INVUEG",
+      "gesetzesnummer": "20011091",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40270744",
+      "hash": "sha256:d41e59b6552fde71b3315e9781dee6e32b7ca83d161191e3ea8822cbe453039f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/ARHG/Auslieferung.lean"
+      ]
+    },
     {
       "kurz": "INVUEG",
       "gesetzesnummer": "20011091",
@@ -11,6 +27,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-31",
       "dateien": [
+        "AustrianLawLean/ARHG/Auslieferung.lean",
         "AustrianLawLean/INVUEG/Uebergabe.lean"
       ]
     },
@@ -24,6 +41,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-31",
       "dateien": [
+        "AustrianLawLean/ARHG/Auslieferung.lean",
         "AustrianLawLean/INVUEG/Uebergabe.lean"
       ]
     }

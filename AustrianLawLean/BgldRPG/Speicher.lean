@@ -16,6 +16,11 @@ Zitate (wörtlich):
 * **§ 22h Abs 2 letzter Satz:** „Die durch die Batterie-Energiespeicheranlage sowie die weiteren Anlagenkomponenten neu versiegelte Fläche darf 0,5 % der jeweiligen gemäß § 22d Abs. 3 festgelegten Eignungszonenfläche oder der jeweiligen Widmungsfläche nicht überschreiten.“
 * **§ 22i Abs 2 Satz 1:** „Eine dauernde Einstellung des Betriebes liegt jedenfalls vor, wenn die Batterie-Energiespeicheranlage über einen Zeitraum von mehr als zwei Jahren nicht betrieben wurde und nicht glaubhaft gemacht wird, dass der Betrieb innerhalb angemessener Frist wieder aufgenommen wird.“
 
+Verhältnis zum Erneuerbaren-Ausbau-Beschleunigungsgesetz (EABG, ab 1. 1. 2027): Das EABG ordnet für Energieanlagen das
+Genehmigungs- und Anzeigeverfahren neu; es ist nicht anzuwenden, wenn ein erforderliches Genehmigungsverfahren vor dem
+1. Jänner 2027 eingeleitet wurde (§ 63 Abs 1 Satz 1, § 62 Abs 2 Satz 2). Ob es Widmungs- und Flächenregeln der §§ 22h,
+22i verdrängt, ist hier nicht geprüft.
+
 ## Geltungsbeginn
 
 § 59 Abs 18 (LGBl. Nr. 72/2026) ordnet für §§ 22h, 22i den der Kundmachung folgenden Tag an; laut RIS ab 29. Oktober 2026. Davor
@@ -46,7 +51,7 @@ Hybridanlage auf Sonderwidmung ohne Zone), ist das Ergebnis `offen`. Die 0,5 % d
 
 ## Nicht modelliert
 
-Die Verordnung über Speicher-Eignungszonen (§ 22h Abs 7, 8) und ihre Kenntlichmachung (Abs 9), das öffentliche Interesse (Abs 10),
+Der Inhalt der Verordnung über Speicher-Eignungszonen (§ 22h Abs 7, 8) und ihre Kenntlichmachung (Abs 9), das öffentliche Interesse (Abs 10),
 der Rückbauumfang (§ 22i Abs 1), Zuständigkeit (§ 22i Abs 3), Form und Höhe der Sicherheit (§ 22i Abs 4, 6 bis 9), die
 Zusammenrechnung (§ 22h Abs 6).
 -/
@@ -71,7 +76,8 @@ inductive Art where
     technischer oder energiewirtschaftlicher Bezug zur Erzeugungsanlage bestehen; sonst Stand-alone.
     @key 20001224/p2a/abs1/z5
     @key 20001224/p2a/abs1/z6
-    @nicht-modelliert 20001224/p2a/abs2: Verweisregel für sonstige Begriffe. -/
+    @nicht-modelliert 20001224/p2a/abs2: Verweisregel für sonstige Begriffe.
+    @nicht-modelliert 20001224/p2a/abs1/satz1, 20001224/p2a/abs1/z1, 20001224/p2a/abs1/z2, 20001224/p2a/abs1/z3, 20001224/p2a/abs1/z4, 20001224/p2a/abs1/z7, 20001224/p2a/abs1/z8: Begriffsbestimmungen; die Einordnung ist Eingabe (die Rechenzentren stehen in `BgldRPG/Rechenzentren.lean`). -/
 def istHybrid (gemeinsamerNetzanschluss gemeinsamesManagement unmittelbarerBezug : Bool) : Bool :=
   gemeinsamerNetzanschluss && gemeinsamesManagement && unmittelbarerBezug
 
@@ -98,6 +104,8 @@ structure Anlage where
   versiegeltNeuM2 : Nat
   /-- Nutzbare Speicherkapazität, nach Abs 6 zusammengerechnet. -/
   kapazitaetKwh : Nat
+  /-- Abs 4 Satz 3: Widerspricht die Bewilligung der Verordnung über die Speicher-Eignungszonen (Abs 7)? -/
+  widersprichtVerordnung : Wertung
   /-- § 56 Abs 12: Fläche beim Inkrafttreten der Eignungszonen schon gewidmet und Anlage der Widmung entsprechend? -/
   altwidmung : Wertung
 
@@ -134,6 +142,17 @@ def mitBetrieb (a : Anlage) : Ergebnis :=
   else if a.inPvZone && a.art == .standAlone && nachArt a == .unzulaessig then .offen
   else nachArt a
 
+/-- § 22h Abs 4 Satz 3: Bewilligungen nach Landesrecht sind nur zulässig, wenn sie der Verordnung nach Abs 7 nicht widersprechen.
+    Der Satz steht im Absatz zu Stand-alone-Anlagen, spricht aber allgemein von Bewilligungen: Bei Stand-alone-Anlagen führt ein
+    Widerspruch zu `unzulaessig`, bei Hybridanlagen (andere Lesart) zu `offen`. Ein offener Widerspruch macht ein `keinHindernis`
+    offen; ohne Widerspruch ändert der Satz nichts.
+    @key 20001224/p22h/abs4/satz3 -/
+def mitVerordnung (a : Anlage) (e : Ergebnis) : Ergebnis :=
+  match a.widersprichtVerordnung with
+  | .nein => e
+  | .ja => if a.art = .standAlone then .unzulaessig else if e = .unzulaessig then e else .offen
+  | .offen => if e = .keinHindernis then .offen else e
+
 /-- § 22h Abs 1 bis 5 (ohne den Inhalt der Eignungszonen-Verordnung), mit § 56 Abs 12. `keinHindernis` heißt nur, dass
     § 22h nicht entgegensteht.
     @key 20001224/p22h/abs1
@@ -156,9 +175,20 @@ def zulaessig (a : Anlage) : Ergebnis :=
       if a.aufWindflaeche && !a.inSpeicherZone then (if a.dientBetrieb && a.inPvZone then .offen else .unzulaessig)
       else mitBetrieb a
     -- § 56 Abs 12 hebt nur das Erfordernis der Zone auf, nicht die 0,5 % oder die Widmung mit Zusatz.
-    if e = .unzulaessig ∧ a.altwidmung ≠ .nein ∧ !a.inSpeicherZone
-        ∧ (a.art ≠ .hybridPhotovoltaik ∨ versiegelungZulaessig a = true) then .offen
-    else e
+    mitVerordnung a
+      (if e = .unzulaessig ∧ a.altwidmung ≠ .nein ∧ !a.inSpeicherZone
+          ∧ (a.art ≠ .hybridPhotovoltaik ∨ versiegelungZulaessig a = true) then .offen
+        else e)
+
+/-- § 22h Abs 5 Satz 2 und 3: Dient eine Batterieanlage einer Betriebsstätte oder kommunalen Einrichtung? Überwiegender selbständiger
+    Energiehandel begründet keinen Zusammenhang; sonst `ja`, wenn sie überwiegend der Eigenversorgung, dem Lastmanagement, der
+    Versorgungssicherheit oder der netzdienlichen Betriebsführung dient; das sind nur Beispiele (‚insbesondere‘), sonst `offen`.
+    @key 20001224/p22h/abs5/satz2, 20001224/p22h/abs5/satz3 -/
+def dientBetriebsstaette (ueberwiegendBetrieblich ueberwiegendHandel : Wertung) : Wertung :=
+  match ueberwiegendHandel, ueberwiegendBetrieblich with
+  | .ja, _ => .nein
+  | .nein, .ja => .ja
+  | _, _ => .offen
 
 /-! ## § 22i: Rückbau und Sicherheitsleistung -/
 
@@ -179,7 +209,9 @@ def speicherEingestellt (stichtag errichtungsbeginn letzterBetrieb : Datum) (wie
     @key 20001224/p22i/abs4/satz1
     @key 20001224/p22i/abs5
     @nicht-modelliert 20001224/p22i/abs1: Umfang von Rückbau und Wiederherstellung.
+    @nicht-modelliert 20001224/p22i/abs2/satz2: Feststellung des Rückbaus mit Bescheid und Fristsetzung: Verfahrensschritt ohne Zahl.
     @nicht-modelliert 20001224/p22i/abs3: Zuständige Behörde.
+    @nicht-modelliert 20001224/p22i/abs4/satz2: Form der Sicherheit (grundsätzlich Bankgarantie): Verfahrensvorgabe ohne eigene Entscheidung.
     @nicht-modelliert 20001224/p22i/abs6: Andere Sicherheit auf Antrag (Wertung der Gleichwertigkeit).
     @nicht-modelliert 20001224/p22i/abs7: Höhe der Sicherheitsleistung.
     @nicht-modelliert 20001224/p22i/abs8: Ersatzvornahme und Freigabe.
@@ -189,6 +221,17 @@ def sicherheitNoetig (stichtag errichtungsbeginn : Datum) (aufFreiflaeche : Bool
   else if !aufFreiflaeche then some .nein
   else if Datum.lt errichtungsbeginn beginnSpeicher then some .offen
   else some andereDecktGanzenZweck.nicht
+
+/-- § 22i Abs 4 Satz 3: Die Bewilligung darf erst konsumiert werden, wenn die Sicherheitsleistung in der festgesetzten Höhe vorliegt.
+    `ja` heißt nur, dass dieser Satz nicht entgegensteht. Wo keine Sicherheit nötig ist (`sicherheitNoetig`), steht er nie entgegen.
+    @key 20001224/p22i/abs4/satz3 -/
+def konsumierenErlaubt (stichtag errichtungsbeginn : Datum) (aufFreiflaeche : Bool) (andereDecktGanzenZweck : Wertung)
+    (liegtVor : Bool) : Option Wertung :=
+  (sicherheitNoetig stichtag errichtungsbeginn aufFreiflaeche andereDecktGanzenZweck).map fun n =>
+    match n with
+    | .nein => .ja
+    | .ja => if liegtVor then .ja else .nein
+    | .offen => if liegtVor then .ja else .offen
 
 /-! ## Befunde und Beispiele -/
 
@@ -206,6 +249,7 @@ def musterSpeicher : Anlage :=
     bezugsflaecheM2 := 100000
     versiegeltNeuM2 := 500
     kapazitaetKwh := 20000
+    widersprichtVerordnung := .nein
     altwidmung := .nein }
 
 /-- 500 m² von 100 000 m² sind 0,5 % und zulässig, ein m² mehr nicht. -/
@@ -266,6 +310,29 @@ theorem altwidmung_macht_offen :
     zulaessig { musterSpeicher with art := .standAlone, altwidmung := .ja } = .offen
       ∧ zulaessig { musterSpeicher with art := .standAlone } = .unzulaessig := by decide +kernel
 
+/-- **§ 22h Abs 4 Satz 3:** Ein Widerspruch zur Verordnung sperrt Stand-alone-Anlagen, macht Hybridanlagen offen; ein offener
+    Widerspruch macht `keinHindernis` offen. -/
+theorem verordnung_widerspruch :
+    zulaessig { musterSpeicher with art := .standAlone, inSpeicherZone := true, gruenMitZusatzSpeicher := true, widersprichtVerordnung := .ja } = .unzulaessig
+      ∧ zulaessig { musterSpeicher with widersprichtVerordnung := .ja } = .offen
+      ∧ zulaessig { musterSpeicher with widersprichtVerordnung := .offen } = .offen
+      ∧ zulaessig { musterSpeicher with versiegeltNeuM2 := 501, widersprichtVerordnung := .ja } = .unzulaessig
+      ∧ zulaessig { musterSpeicher with versiegeltNeuM2 := 501, widersprichtVerordnung := .offen } = .unzulaessig := by decide +kernel
+
+/-- § 22h Abs 5: Handel sperrt; sonst ja bei überwiegend betrieblicher Nutzung, sonst offen. -/
+theorem dient_betriebsstaette_beispiel :
+    dientBetriebsstaette .ja .nein = .ja ∧ dientBetriebsstaette .ja .ja = .nein ∧ dientBetriebsstaette .nein .nein = .offen
+      ∧ dientBetriebsstaette .offen .nein = .offen ∧ dientBetriebsstaette .ja .offen = .offen := by decide
+
+/-- § 22i Abs 4 Satz 3: ohne die Sicherheit kein Konsum; keine nötig, dann nie entgegen. -/
+theorem konsumieren_beispiel :
+    konsumierenErlaubt ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true .nein false = some .nein
+      ∧ konsumierenErlaubt ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true .nein true = some .ja
+      ∧ konsumierenErlaubt ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true .ja false = some .ja
+      ∧ konsumierenErlaubt ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ false .nein false = some .ja
+      ∧ konsumierenErlaubt ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true .offen false = some .offen
+      ∧ konsumierenErlaubt ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ true .nein false = none := by decide +kernel
+
 /-- Hybrid ist nur, wer alle drei Merkmale hat. -/
 theorem hybrid_braucht_alle_drei :
     istHybrid true true true = true ∧ istHybrid false true true = false ∧ istHybrid true false true = false
@@ -276,5 +343,8 @@ example : sicherheitNoetig ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true .nein = some .
     ∧ sicherheitNoetig ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ false .nein = some .nein ∧ sicherheitNoetig ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true .offen = some .offen
     ∧ sicherheitNoetig ⟨2027, 1, 1⟩ ⟨2024, 1, 1⟩ true .nein = some .offen
     ∧ sicherheitNoetig ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ true .nein = none := by decide +kernel
+
+/-- Liegt die Sicherheit vor, hindert der Satz auch bei offener Notwendigkeit nicht. -/
+example : konsumierenErlaubt ⟨2027, 1, 1⟩ ⟨2026, 11, 1⟩ true .offen true = some .ja := by decide +kernel
 
 end AustrianLawLean.BgldRPG.Speicher

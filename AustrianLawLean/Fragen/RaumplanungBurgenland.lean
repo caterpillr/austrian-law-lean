@@ -35,19 +35,13 @@ theorem eigenversorgung_siebzig :
       ∧ eigenversorgung ⟨2027, 1, 1⟩ .betriebsstaette true .betriebsgebiet true 69 100 .ja = some .nein := by decide +kernel
 
 open BgldRPG.Einkaufszentren in
-/-- **Frage:** Sie planen im Burgenland einen Supermarkt mit genau 500 m² Verkaufsfläche für überörtlichen Bedarf. Ist das noch ein Supermarkt?
-    **Antwort:** Ja, und zugleich erfüllt er die Merkmale eines Einkaufszentrums: Das Gesetz nennt bei genau 500 m² den Supermarkt
-    („bis zu“) und das Einkaufszentrum („ab“). Welche Regeln vorgehen, sagt § 22b Abs 2 Bgld. RPG 2019 nicht. -/
-theorem genau_fuenfhundert :
-    pruefeArt ⟨2027, 1, 1⟩ false 50000 true false .ja = some ⟨.ja, .ja⟩ := by decide +kernel
-
-open BgldRPG.Einkaufszentren in
 /-- **Frage:** Ihre Bewilligung für einen Supermarkt im Burgenland ist am 4. März 2027 rechtskräftig geworden. Müssen Sie irgendwann zu bauen beginnen?
-    **Antwort:** Ja. Die Bewilligung erlischt, wenn nicht binnen zwei Jahren nach Rechtskraft begonnen wird; eine begründete Verlängerung
-    ist möglich (§ 22b Abs 14 Bgld. RPG 2019). -/
+    **Antwort:** Ja. Die Bewilligung erlischt, wenn nicht binnen zwei Jahren nach Rechtskraft begonnen wird. Eine Verlängerung ist in
+    begründeten Fällen möglich; eine Beschwerde an den Verwaltungsgerichtshof oder Verfassungsgerichtshof unterbricht die Frist
+    (§ 22b Abs 14 Bgld. RPG 2019). -/
 theorem baubeginn :
-    baubeginnRechtzeitig ⟨2027, 3, 4⟩ ⟨2029, 3, 6⟩ none false = .nein
-      ∧ baubeginnRechtzeitig ⟨2027, 3, 4⟩ ⟨2029, 3, 6⟩ (some ⟨2029, 6, 1⟩) false = .ja := by decide +kernel
+    baubeginnRechtzeitig ⟨2027, 3, 4⟩ ⟨2029, 3, 6⟩ none none = .nein
+      ∧ baubeginnRechtzeitig ⟨2027, 3, 4⟩ ⟨2029, 3, 6⟩ (some ⟨2029, 6, 1⟩) none = .ja := by decide +kernel
 
 open BgldRPG.Speicher in
 /-- **Frage:** Sie wollen im Burgenland einen Batteriespeicher mit 20 MWh für sich allein auf der grünen Wiese aufstellen, die nicht schon
@@ -74,5 +68,13 @@ open BgldRPG.Bausperre in
     verlängert wurde (§ 52 Abs 2 Bgld. RPG 2019). -/
 theorem bausperre_abgelaufen :
     wirksam musterSperre ⟨2029, 3, 1⟩ = some true ∧ wirksam musterSperre ⟨2029, 3, 2⟩ = some false := by decide +kernel
+
+open BgldRPG.Bausperre in
+/-- **Frage:** Der neue Flächenwidmungsplan Ihrer burgenländischen Gemeinde wurde am 1. März 2027 kundgemacht und nimmt Ihnen die
+    Bebaubarkeit Ihres Grundstücks. Bis wann müssen Sie die Entschädigung beantragen?
+    **Antwort:** Binnen einem Jahr nach der Kundmachung, hier bis 1. März 2028. Danach ist der Antrag zu spät. Ob Ihnen eine
+    Entschädigung zusteht, hängt von weiteren Voraussetzungen ab, etwa einer unbilligen Härte (§ 53 Bgld. RPG 2019). -/
+theorem entschaedigung_antrag :
+    antragRechtzeitig ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = .ja ∧ antragRechtzeitig ⟨2027, 3, 1⟩ ⟨2028, 3, 2⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.Fragen.RaumplanungBurgenland

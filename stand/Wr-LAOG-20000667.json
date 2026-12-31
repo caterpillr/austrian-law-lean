@@ -1,6 +1,10 @@
 {
   "land": "Wien",
   "gesetzesnummer": "20000667",
+  "indizes": [
+    "50 Landwirtschaft (L)",
+    "50/40 Landwirtschaftliches Organisations-, Ausbildungs- und Arbeitsrecht"
+  ],
   "normen": [
     {
       "kurz": "Wr. LAOG",
@@ -83,6 +87,20 @@
       "nummer": "16",
       "dokumentnummer": "LWI40015658",
       "hash": "sha256:488dc81c02bee1961cd104553e7bb289982924d17601505e783a82969e882248",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/WrLAOG/Geschaeftsfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. LAOG",
+      "gesetzesnummer": "20000667",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LWI40017655",
+      "hash": "sha256:3d6f2fbdd308111dc0d3e06ee783b372642d43ef25ce9e5f0c6efe24ee43e4a7",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-31",
       "dateien": [

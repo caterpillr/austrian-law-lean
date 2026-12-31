@@ -19,6 +19,14 @@ Zitate (wörtlich):
 * **§ 56 Abs 12** (`LBG40027590`): „Auf zum Zeitpunkt des Inkrafttretens von überörtlichen Entwicklungsprogrammen oder Eignungszonen bereits gewidmeten Flächen dürfen der Widmung entsprechende Anlagen auch dann errichtet, betrieben und abgeändert werden, wenn sie nicht vom räumlichen Geltungsbereich des überörtlichen Entwicklungsprogrammes oder der Eignungszone umfasst sind.“
 * **§ 22d Abs 3 Satz 1:** „Die Errichtung von Photovoltaik- und Solaranlagen, welche die Flächenbegrenzungen des Abs. 2 Z 3 übersteigen, ist nur in Eignungszonen zulässig, die von der Landesregierung durch Verordnung festzulegen sind.“
 
+Verhältnis zum Erneuerbaren-Ausbau-Beschleunigungsgesetz (EABG, ab 1. 1. 2027): Das EABG ordnet für Energieanlagen das
+Genehmigungs- und Anzeigeverfahren neu; es ist nicht anzuwenden, wenn ein erforderliches Genehmigungsverfahren vor dem
+1. Jänner 2027 eingeleitet wurde (§ 63 Abs 1 Satz 1, § 62 Abs 2 Satz 2). Ob es die Flächen- und Zonenregeln der §§ 22d,
+22e verdrängt, ist hier nicht geprüft. 
+Die Burgenländische Eignungszonenverordnung für Photovoltaik- und Solar-Freiflächenanlagen (LGBl. Nr. 60/2021, zuletzt
+geändert durch LGBl. Nr. 94/2026) legt die Zonen fest; ihr § 3a erklärt 19 Zonen zu Beschleunigungsgebieten nach § 22g.
+Die §§ 1 bis 4 sind gelesen, die Pläne (Anlage 1) nicht: Ob eine Fläche in einer Zone liegt, ist eine Eingabe.
+
 ## Geltungsbeginn
 
 § 59 Abs 13: §§ 22b bis 22f in der Fassung LGBl. Nr. 107/2024 gelten ab dem der Kundmachung folgenden Tag (laut RIS 20. Dezember
@@ -197,6 +205,22 @@ def genehmigungErlischt (stichtag : Datum) (eigenversorgungsanlage : Bool) (betr
   if Datum.lt stichtag geltungsbeginn then none
   else some (Wertung.und (if eigenversorgungsanlage then .ja else .nein) betriebDauerndEingestellt)
 
+/-- § 22d Abs 3 Satz 5 mit Z 1 bis 6: Eine qualifizierte Nutzung besteht, wenn eines der Merkmale vorliegt (die Verordnung hat
+    vorliegende Konzepte dafür besonders zu berücksichtigen). Z 1 Energiegemeinschaft, Z 2 Bürgerbeteiligung, Z 3 weiterhin
+    Landwirtschaft, Z 4 gemeinsame Netznutzung mit Wind, Z 5 Einspeisung mit Speicherung, Z 6 Eigenversorgung von Betrieben.
+    @key 20001224/p22d/abs3/satz5, 20001224/p22d/abs3/z1, 20001224/p22d/abs3/z2, 20001224/p22d/abs3/z3, 20001224/p22d/abs3/z4, 20001224/p22d/abs3/z5, 20001224/p22d/abs3/z6 -/
+def qualifizierteNutzung (energiegemeinschaft buergerbeteiligung landwirtschaft windNetz speicherKombination eigenversorgung : Bool) :
+    Bool :=
+  energiegemeinschaft || buergerbeteiligung || landwirtschaft || windNetz || speicherKombination || eigenversorgung
+
+/-- § 22d Abs 3 Schlussteil Satz 2: Ist vor der Verordnung eine Strategische Umweltprüfung durchzuführen, muss der Entwurf vier Wochen
+    zur Stellungnahme aufliegen. `none`: keine Prüfung, dieser Satz verlangt keine Auflage.
+    @key 20001224/p22d/abs3/s1/satz2
+    @nicht-modelliert 20001224/p22d/abs3/satz2, 20001224/p22d/abs3/satz3, 20001224/p22d/abs3/satz4: Abwägungsgebote für die Verordnung der Landesregierung; keine Entscheidung im Einzelfall.
+    @nicht-modelliert 20001224/p22d/abs3/s1/satz1: Form der Verordnung (Wortlaut und Plan). -/
+def auflageDauerGenuegt (supNoetig : Bool) (tage : Nat) : Option Bool :=
+  if supNoetig then some (decide (28 ≤ tage)) else none
+
 /-! ## Befunde und Beispiele -/
 
 /-- Ein Muster: 30 m² Photovoltaik im Hausgarten eines Wohngebäudes, Dach nicht möglich, Eigenbedarf. -/
@@ -288,6 +312,18 @@ theorem bgldrpg_stichtag_grenze :
 /-- Offen, wenn die Dachfrage nicht entschieden ist. -/
 theorem dachfrage_offen : pruefe { musterHausgarten with dachNichtMoeglich := .offen } = .offen
     ∧ pruefe { musterHausgarten with dachNichtMoeglich := .nein } = .unzulaessig := by decide +kernel
+
+/-- Jedes der sechs Merkmale genügt, ohne keines besteht keine qualifizierte Nutzung. -/
+theorem qualifizierte_nutzung_beispiel :
+    qualifizierteNutzung false false false false false false = false
+      ∧ qualifizierteNutzung true false false false false false = true ∧ qualifizierteNutzung false true false false false false = true
+      ∧ qualifizierteNutzung false false true false false false = true ∧ qualifizierteNutzung false false false true false false = true
+      ∧ qualifizierteNutzung false false false false true false = true ∧ qualifizierteNutzung false false false false false true = true := by
+  decide
+
+/-- Vier Wochen Auflage, beidseitig. -/
+theorem auflage_grenze :
+    auflageDauerGenuegt true 28 = some true ∧ auflageDauerGenuegt true 27 = some false ∧ auflageDauerGenuegt false 0 = none := by decide
 
 /-- Die 70 % der Eigenversorgung sind inklusiv: 70 von 100 MWh genügt, ein kWh weniger nicht. -/
 theorem eigenversorgung_grenze :

@@ -41,8 +41,7 @@ Frist vor einer Verwaltungsbehörde behandelt (Verschiebung am Wochenende, Früh
 ## Nicht modelliert
 
 Die Voraussetzungen und das Verfahren der Bausperre (§ 52 Abs 1), die Bausperre zur Hochwasserfreiheit (§ 33 Abs 6, bis fünf Jahre),
-der Ausschluss der Entschädigung bei Aufhebung befristeter Ausweisungen (§ 40 Abs 4), die Voraussetzungen der Ausnahmen nach Abs 3
-Satz 2 (Eingabe `ausnahme`), das vorzeitige Außerkraftsetzen (Abs 2 Satz 3), die Bemessung der Entschädigung (Abs 3, 4; EisbEG).
+der Ausschluss der Entschädigung bei Aufhebung befristeter Ausweisungen (§ 40 Abs 4), die Bemessung der Entschädigung (Abs 3, 4; EisbEG).
 -/
 
 -- Modultabelle: Bausperre und Entschädigung (§§ 52, 53 Bgld. RPG 2019): zwei Jahre, ein Jahr Verlängerung, Antrag binnen einem Jahr | `bausperre_hoechstens_drei_jahre`
@@ -63,24 +62,36 @@ structure Sperre where
   verlaengert : Bool
   /-- Tag des Inkrafttretens des Planes, falls schon geschehen. -/
   planInKraft : Option Datum
+  /-- Tag, ab dem die Gemeinde die Sperre außer Kraft gesetzt hat (Abs 2 Satz 3), falls geschehen. -/
+  aufgehobenAm : Option Datum
 
 /-- § 52 Abs 2: letzter Tag der Wirksamkeit ohne Rücksicht auf den Plan.
     @key 20001224/p52/abs2/satz1-2 -/
 def spaetestesEnde (s : Sperre) : Datum :=
   s.erlassen.plusJahre (if s.verlaengert then 3 else 2)
 
-/-- Ist die Sperre am Tag `tag` wirksam? Ab dem Tag nach der Kundmachung; mit dem Inkrafttreten des Planes verliert sie die Wirksamkeit.
-    `none` für Sperren, die vor dem 7. Jänner 2025 erlassen wurden.
-    @key 20001224/p52/abs1 -/
+/-- Ist die Sperre am Tag `tag` wirksam? Ab dem Tag nach der Kundmachung; mit dem Inkrafttreten des Planes verliert sie die
+    Wirksamkeit, ebenso mit der Außerkraftsetzung, die die Gemeinde bei weggefallenen Voraussetzungen vorzunehmen hat (ob sie die
+    Pflicht erfüllt, sagt `aufgehobenAm`). `none` für Sperren, die vor dem 7. Jänner 2025 erlassen wurden.
+    @key 20001224/p52/abs1, 20001224/p52/abs2/satz3 -/
 def wirksam (s : Sperre) (tag : Datum) : Option Bool :=
   if Datum.lt s.erlassen beginnSperre then none
   else some (Datum.lt s.kundgemacht tag && Datum.le tag (spaetestesEnde s)
-    && (match s.planInKraft with | some p => Datum.lt tag p | none => true))
+    && (match s.planInKraft with | some p => Datum.lt tag p | none => true)
+    && (match s.aufgehobenAm with | some p => Datum.lt tag p | none => true))
 
-/-- § 52 Abs 3: Baubewilligung im Sperrgebiet. `ja` heißt nur, dass § 52 nicht entgegensteht. `nein`, solange die Sperre wirkt und keine Ausnahme festgestellt ist; `offen`, wenn die
+/-- § 52 Abs 3 Satz 2: Eine Ausnahme ist nur zulässig, wenn der Gemeinderat nach Anhörung wenigstens einer oder eines
+    Sachverständigen feststellt, dass das Vorhaben die Gesamtgestaltung nicht beeinträchtigt und dem Flächenwidmungsplan nicht
+    widerspricht (`stelltFest`). Ohne Anhörung keine Ausnahme.
+    @key 20001224/p52/abs3/satz2 -/
+def ausnahmeNachAbs3 (sachverstaendigeGehoert : Bool) (stelltFest : Wertung) : Wertung :=
+  Wertung.und (if sachverstaendigeGehoert then .ja else .nein) stelltFest
+
+/-- § 52 Abs 3: Baubewilligung im Sperrgebiet. `ja` heißt nur, dass § 52 nicht entgegensteht; die Hochwasser-Bausperre nach § 33
+    Abs 6 ist nicht erfasst. `ausnahme` ist `ausnahmeNachAbs3`. `nein`, solange die Sperre wirkt und keine Ausnahme festgestellt ist; `offen`, wenn die
     Ausnahme (Gemeinderat nach Sachverständigenanhörung) nicht entschieden ist; `none` vor dem 7. Jänner 2025.
     @key 20001224/p52/abs3/satz1 -/
-def bewilligungMoeglich (s : Sperre) (tag : Datum) (ausnahme : Wertung) : Option Wertung :=
+def bausperreStehtNichtEntgegen (s : Sperre) (tag : Datum) (ausnahme : Wertung) : Option Wertung :=
   (wirksam s tag).map fun w => if w then ausnahme else .ja
 
 /-- § 53 Abs 1: Antrag binnen einem Jahr nach Kundmachung. Nur die Frist; die Voraussetzungen der Entschädigung (geeignetes Grundstück,
@@ -103,7 +114,7 @@ def unbilligeHaerte (kostenNachweisbarImVertrauen : Bool) (aufgewendetAm absicht
 
 /-- Ein Muster: Bausperre vom 1. März 2027. -/
 def musterSperre : Sperre :=
-  { erlassen := ⟨2027, 3, 1⟩, kundgemacht := ⟨2027, 3, 2⟩, verlaengert := false, planInKraft := none }
+  { erlassen := ⟨2027, 3, 1⟩, kundgemacht := ⟨2027, 3, 2⟩, verlaengert := false, planInKraft := none, aufgehobenAm := none }
 
 /-- Am Kundmachungstag steht noch nichts entgegen, am Tag danach schon. -/
 theorem erst_nach_kundmachungstag :
@@ -124,7 +135,7 @@ theorem bausperre_hoechstens_drei_jahre (s : Sperre) (tag : Datum) (h : wirksam 
   split at h
   · simp at h
   · simp only [Option.some.injEq, Bool.and_eq_true] at h
-    have h1 := h.1.2
+    have h1 := h.1.1.2
     simp only [Datum.le, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h1 ende ⊢
     omega
 
@@ -141,10 +152,17 @@ theorem plan_beendet_sperre :
 
 /-- Während der Sperre keine Bewilligung außer mit Ausnahme; nach Ablauf steht § 52 nicht mehr entgegen. -/
 theorem bewilligung_waehrend_sperre :
-    bewilligungMoeglich musterSperre ⟨2028, 1, 1⟩ .nein = some .nein
-      ∧ bewilligungMoeglich musterSperre ⟨2028, 1, 1⟩ .ja = some .ja
-      ∧ bewilligungMoeglich musterSperre ⟨2029, 3, 2⟩ .nein = some .ja
-      ∧ bewilligungMoeglich { musterSperre with erlassen := ⟨2024, 3, 1⟩, kundgemacht := ⟨2024, 3, 2⟩ } ⟨2025, 3, 1⟩ .nein = none := by decide +kernel
+    bausperreStehtNichtEntgegen musterSperre ⟨2028, 1, 1⟩ .nein = some .nein
+      ∧ bausperreStehtNichtEntgegen musterSperre ⟨2028, 1, 1⟩ .ja = some .ja
+      ∧ bausperreStehtNichtEntgegen musterSperre ⟨2029, 3, 2⟩ .nein = some .ja
+      ∧ bausperreStehtNichtEntgegen { musterSperre with erlassen := ⟨2024, 3, 1⟩, kundgemacht := ⟨2024, 3, 2⟩ } ⟨2025, 3, 1⟩ .nein = none := by decide +kernel
+
+/-- Die Außerkraftsetzung beendet die Sperre; eine Ausnahme braucht Anhörung und Feststellung. -/
+theorem aufhebung_und_ausnahme :
+    wirksam { musterSperre with aufgehobenAm := some ⟨2027, 9, 1⟩ } ⟨2027, 8, 31⟩ = some true
+      ∧ wirksam { musterSperre with aufgehobenAm := some ⟨2027, 9, 1⟩ } ⟨2027, 9, 1⟩ = some false
+      ∧ ausnahmeNachAbs3 true .ja = .ja ∧ ausnahmeNachAbs3 false .ja = .nein ∧ ausnahmeNachAbs3 true .offen = .offen
+      ∧ ausnahmeNachAbs3 true .nein = .nein := by decide +kernel
 
 /-- Die Jahresfrist: Kundmachung am 1. März 2027, der 1. März 2028 ist noch rechtzeitig, der 2. März nicht. -/
 theorem entschaedigung_jahresfrist :
@@ -153,5 +171,8 @@ theorem entschaedigung_jahresfrist :
 
 example : unbilligeHaerte true ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ = .ja ∧ unbilligeHaerte true ⟨2027, 2, 1⟩ ⟨2027, 2, 1⟩ = .offen
     ∧ unbilligeHaerte false ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ = .offen := by decide +kernel
+
+/-- Eine am ersten erfassten Tag erlassene Sperre ist geregelt. -/
+example : wirksam { musterSperre with erlassen := beginnSperre } beginnSperre ≠ none := by decide +kernel
 
 end AustrianLawLean.BgldRPG.Bausperre

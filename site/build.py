@@ -2592,7 +2592,7 @@ FRAGEN_GRUPPE = {
     "WrLandarbeitsOrganisation": 2,  # AustrianLawLean/Fragen/WrLandarbeitsOrganisation.lean (Wr. LAOG)
     "RaumplanungBurgenland": 3,  # AustrianLawLean/Fragen/RaumplanungBurgenland.lean (Bgld. RPG: Solar, Supermärkte, Speicher, Bausperre)
     "BerufsanerkennungVoraussetzungenKrntOoe": 7,  # AustrianLawLean/Fragen/BerufsanerkennungVoraussetzungenKrntOoe.lean (Berufsanerkennung Kärnten und Oberösterreich: Voraussetzungen)
-    "Rechtshilfe": 6,  # AustrianLawLean/Fragen/Rechtshilfe.lean (ARHG, EStA-DG)
+    "Rechtshilfe": 6,  # AustrianLawLean/Fragen/Rechtshilfe.lean (ARHG)
     "StmkHKanl": 9,  # AustrianLawLean/Fragen/StmkHKanl.lean (Heizungs- und Klimaanlagen Steiermark)
 }
 

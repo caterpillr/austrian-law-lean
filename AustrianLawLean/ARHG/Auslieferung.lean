@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.INVUEG.Uebergabe
 
 /-!
 # Auslieferung aus Österreich: Zulässigkeit nach dem ARHG (Auslieferungs- und Rechtshilfegesetz, BGBl. Nr. 529/1979)
@@ -7,12 +8,15 @@ import AustrianLawLean.Grundlagen.Datum
 Keine Rechtsauskunft. Siehe README.
 
 Gesetzesnummer 10002441. Modelliert sind die Voraussetzungen und Hindernisse der Auslieferung aus Österreich an einen anderen Staat: §§ 1 bis 3 als
-Eingaben, §§ 11, 12, 14, 15, 16, 17, 18, 19, 19a, 20 (Abs 1 und 2), 21 und 22 als Hindernisse (II. Hauptstück, Erster Abschnitt).
+Eingaben, §§ 11, 12, 14, 15, 16, 17, 18, 19, 19a, 20, 21 und 22 als Hindernisse (II. Hauptstück, Erster Abschnitt).
 
 Fassung: geltende Fassung am 31. Dezember 2026 (RIS-Gesamttext, Stand 30. 12. 2026). Dokumentnummern je Bestimmung:
 § 1 (`NOR12031545`), § 2 (`NOR12031546`), § 3 (`NOR12031547`), § 11 (`NOR12039065`), § 12 (`NOR12031556`), § 14 (`NOR12031558`), § 15 (`NOR12031559`), § 16 (`NOR12031560`), § 17 (`NOR40270725`), § 17a (`NOR40270729`),
 § 18 (`NOR12031562`), § 19 (`NOR12031563`), § 19a (`NOR40166663`), § 20 (`NOR12031564`), § 21 (`NOR12031565`),
 § 22 (`NOR12039066`).
+
+Ergänzend gelesen, nicht unter „Fassung:“: §§ 1, 2 und 7 INVÜG (`NOR40270744`, `NOR40270745`,
+`NOR40270750`, siehe `AustrianLawLean.INVUEG.Uebergabe`) und § 139 Abs 4 EU-JZG (`NOR40166639`).
 
 Zitate (Wortlaut, Auszug):
 * **§ 1:** „Die Bestimmungen dieses Bundesgesetzes finden nur insoweit Anwendung, als in zwischenstaatlichen Vereinbarungen nichts anderes
@@ -65,10 +69,23 @@ frühere Fassung bis 31. 10. 2025, für § 22 die frühere bis 28. 2. 1997; § 1
 `NOR40166663` seit 1. 1. 2015. Ältere Fassungen sind nicht modelliert. Die Funktion `zulaessigkeit` bezieht das Ergebnis auf einen
 Stichtag (Feld `stichtag` des Falls; Lesart: der Tag, auf den die Auslieferung zu beurteilen ist). Liegt er vor dem 1. 11. 2025, dem
 Inkrafttreten der Fassung von § 17, gibt sie `nichtGeregelt` aus, statt die heutige Regel auf einen früheren Fall anzuwenden.
-Geht für den Fall ein zwischenstaatlicher Vertrag vor (§ 1; Feld `vorrangVertrag`), gibt sie ebenfalls `nichtGeregelt` aus, ebenso
-für das Ersuchen eines Mitgliedstaats der Europäischen Union (Feld `ersuchenEUMitgliedstaat`): Dort gilt der Europäische Haftbefehl
-nach dem EU-JZG, das nicht modelliert ist (dazu VfGH 15. 6. 2016, G 25/2016, ECLI:AT:VFGH:2016:G25.2016: ‚ein System der Übergabe
-auf Grund eines Europäischen Haftbefehls‘ hat die Regeln des Europäischen Auslieferungsübereinkommens ersetzt).
+Geht für den Fall ein zwischenstaatlicher Vertrag vor (§ 1; Feld `vorrangVertrag`), gibt sie ebenfalls `nichtGeregelt` aus.
+
+**Wer ersucht** (Feld `staat`):
+* **Mitgliedstaat der Europäischen Union:** Es gilt der Europäische Haftbefehl nach dem EU-JZG, das nicht modelliert ist (dazu VfGH
+  15. 6. 2016, G 25/2016, ECLI:AT:VFGH:2016:G25.2016: ‚ein System der Übergabe auf Grund eines Europäischen Haftbefehls‘ hat die
+  Regeln des Europäischen Auslieferungsübereinkommens ersetzt): `nichtGeregelt`. Ausnahme (§ 139 Abs 4 EU-JZG): Liegen die Taten
+  zumindest teilweise vor dem 7. August 2002, gelten das ARHG und die Vereinbarungen, die am 1. Jänner 2004 in Geltung standen;
+  dann rechnet das Modul das ARHG.
+* **Island und Norwegen:** Die Übergabe richtet sich nach dem INVÜG mit dem EU-JZG (§ 2 Abs 1 INVÜG): `nichtGeregelt`. Ausnahme
+  (§ 7 Abs 2 INVÜG): Liegen die Taten zumindest teilweise vor dem 7. August 2002, gilt das ARHG (`INVUEG.Uebergabe.anwendung`).
+  Ohne Tatdaten ist offen, welches Recht gilt.
+* **Vereinigtes Königreich:** Die Übergabe richtet sich nach dem INVÜG mit dem EU-JZG: `nichtGeregelt`. Die Ausnahme des § 7
+  Abs 2 nennt es nicht.
+* **Österreichische Staatsbürger** an Island, Norwegen oder das Vereinigte Königreich: „Die Auslieferung (Übergabe) österreichischer
+  Staatsbürger richtet sich nach § 12 ARHG“ (§ 2 Abs 2 INVÜG): `unzulaessig`, auch ohne Ausnahme. Für EU-Mitgliedstaaten gilt das
+  nicht (dort kann eine Übergabe nach dem EU-JZG möglich sein).
+* **Anderer Staat:** das ARHG.
 
 ## Modell
 
@@ -113,7 +130,7 @@ Treffer nicht. RS0087092 ist nur in der gekürzten Fassung der Trefferliste gele
   Auslieferungsübereinkommen ist ein dem § 22 ARHG entsprechendes Hindernis fremd. Geht ein Vertrag vor (§ 1), darf die Härteklausel
   nicht deshalb angewendet werden, weil er dazu schweigt: `vorrangVertrag` ist dann zu bejahen
   (`rechtsprechung_haertefall_uebereinkommen`).
-* **RS0087109** (OGH 1992): Entscheidungen, die dem Urteil nachfolgen, einschließlich des Widerrufs einer bedingten Strafnachsicht,
+* **RS0087109** (OGH 7. 5. 1992, 12 Os 36/92): Entscheidungen, die dem Urteil nachfolgen, einschließlich des Widerrufs einer bedingten Strafnachsicht,
   fallen nicht mehr in den Schutzbereich des § 19.
 * **RS0087092** (OGH 6. 7. 1994, 13 Os 41/94): Bei komplexen politischen Delikten erfasst das Verbot auch den mit dem politischen
   zusammentreffenden gemeinrechtlichen Teil.
@@ -150,17 +167,16 @@ Treffer nicht. RS0087092 ist nur in der gekürzten Fassung der Trefferliste gele
 * § 19 Z 1 bis 3: „zu besorgen ist“ ist eine Prognose; die drei Bedingungen sind eingegeben.
 * § 9 Abs 3 (Absehen von der Verfolgung) wirkt auf § 16 Abs 3: Eine Einstellung aus diesem Grund ist in `inlaendischRechtskraft`
   nicht zu bejahen.
+* Das Übergabeverfahren nach EU-JZG und INVÜG (auch wenn das EU-JZG zur Anwendung kommt) und das Handelsabkommen mit dem
+  Vereinigten Königreich.
 * § 23 (Spezialität), § 24 (mehrere Ersuchen), § 25 (Ausfolgung von Gegenständen), § 26 bis § 80 (Zuständigkeit, Verfahren, Auslieferung
   durch Österreich an einen anderen Staat, Rechtshilfe, Umsetzung): nicht Teil dieses Moduls. Die Verfahrensfristen von § 29 bis § 32
   sind nicht modelliert.
-* § 20 Abs 3 (Strafen, die Art. 3 EMRK nicht entsprechen, „sinngemäß“): nicht modelliert; der Text sagt nicht eindeutig, ob eine
-  Zusicherung wie in Abs 1 wirkt. Ein solcher Fall ist nicht zu verwenden. Zu unerträglich harten Strafen siehe auch RW0000805
-  (OLG Wien, 22 Bs 223/14a).
 * § 8 (unbestimmte Dauer: Höchstmaß): bei den Eingaben zu § 11 zu berücksichtigen.
 
 -/
 
--- Modultabelle: §§ 1 bis 3, 11, 12, 14 bis 22 ARHG (Zulässigkeit der Auslieferung, ohne §§ 10, 13 und § 20 Abs 3) | `zulaessigkeit`, `verfolgungFestgestellt`, `abwesenheitHindernis`
+-- Modultabelle: §§ 1 bis 3, 11, 12, 14 bis 22 ARHG (Zulässigkeit der Auslieferung, ohne §§ 10 und 13) | `zulaessigkeit`, `verfolgungFestgestellt`, `abwesenheitHindernis`
 
 namespace AustrianLawLean.ARHG.Auslieferung
 
@@ -178,7 +194,10 @@ structure Verfolgungsfall where
   /-- Die Handlung ist vorsätzlich begangen (Tatsache). -/
   vorsaetzlich : Bool
 
-/-- § 11 Abs 1: ‚mehr als einjährig‘ in beiden Rechtsordnungen (mehr als 12 volle Monate) und Vorsatz. Eine Tatsache, keine Wertung. -/
+/-- § 11 Abs 1: ‚mehr als einjährig‘ in beiden Rechtsordnungen (mehr als 12 volle Monate) und Vorsatz. Eine Tatsache, keine Wertung.
+    Die Eingabe für das österreichische Höchstmaß ist ohne die Änderung nach § 5 Z 4 JGG (Satz 2); ob ein Antrag oder eine
+    Ermächtigung zur Verfolgung vorliegt, ist keine Eingabe (Satz 3).
+    @key 10002441/p11/abs1/satz1, 10002441/p11/abs1/satz2, 10002441/p11/abs1/satz3 -/
 def verfolgungFestgestellt (f : Verfolgungsfall) : Bool :=
   f.vorsaetzlich && decide (12 < f.ersuchenderStaatMonate) && decide (12 < f.oesterreichMonate)
 
@@ -190,9 +209,22 @@ structure Vollstreckungsfall where
   restSummeVolleMonate : Nat
 
 /-- § 11 Abs 2: Vollstreckung zulässig, wenn die Strafe wegen einer solchen Handlung ausgesprochen ist und die zusammengerechneten
-    Reste mindestens vier volle Monate ausmachen. -/
+    Reste mindestens vier volle Monate ausmachen.
+    @key 10002441/p11/abs2/satz1, 10002441/p11/abs2/satz2 -/
 def vollstreckungFestgestellt (f : Vollstreckungsfall) : Bool :=
   f.wegenVerfolgbarerHandlung && decide (4 ≤ f.restSummeVolleMonate)
+
+/-- Der ersuchende Staat. -/
+inductive ErsuchenderStaat where
+  /-- Ein Mitgliedstaat der Europäischen Union. -/
+  | euMitgliedstaat
+  /-- Island oder Norwegen. -/
+  | islandOderNorwegen
+  /-- Das Vereinigte Königreich. -/
+  | vereinigtesKoenigreich
+  /-- Jeder andere Staat. -/
+  | andererStaat
+  deriving DecidableEq, Repr
 
 /-- Alle Eingaben für die Zulässigkeit der Auslieferung aus Österreich. Tatsachen ohne Voreinstellung, Wertungen ohne Voreinstellung. -/
 structure Fall where
@@ -205,8 +237,10 @@ structure Fall where
   /-- § 1: ein zwischenstaatlicher Vertrag bestimmt etwas anderes (Tatsache). Auch zu bejahen, wenn der Vertrag die Hindernisse
       abschließend regelt und zu einem Hindernis dieses Gesetzes schweigt (RS0111531 zu § 22). -/
   vorrangVertrag : Bool
-  /-- Das Ersuchen kommt aus einem Mitgliedstaat der Europäischen Union (Europäischer Haftbefehl nach dem EU-JZG, Tatsache). -/
-  ersuchenEUMitgliedstaat : Bool
+  /-- Der ersuchende Staat (Tatsache). -/
+  staat : ErsuchenderStaat
+  /-- Tage, an denen die Taten begangen wurden (bei Dauertaten der erste Tag); nur für § 7 Abs 2 INVÜG und § 139 Abs 4 EU-JZG. -/
+  tatdaten : List Datum
   /-- § 2: die öffentliche Ordnung oder andere wesentliche Interessen Österreichs werden verletzt. -/
   oeffentlicheOrdnungVerletzt : Wertung
   /-- § 3 Abs 1: Gegenseitigkeit ist nicht gewährleistet (ja heißt: Hindernis). -/
@@ -268,12 +302,14 @@ structure Fall where
   verzichtOderVersaeumnis : Wertung
   /-- § 19a Abs 2: eine ausreichende Zusicherung des ersuchenden Staates liegt vor. -/
   zusicherungNeudurchfuehrung : Wertung
-  /-- § 20 Abs 1: die Handlung ist nach dem Recht des ersuchenden Staates mit der Todesstrafe bedroht und die Auslieferung ist zur Verfolgung (Tatsache). -/
-  todesstrafeBedroht : Bool
+  /-- § 20 Abs 1 und 2: die Todesstrafe ist für die Tat angedroht (Verfolgung) oder verhängt (Vollstreckung; Tatsache). -/
+  todesstrafe : Bool
   /-- § 20 Abs 1: gewährleistet, dass die Todesstrafe nicht ausgesprochen wird. -/
   todesstrafeZugesichert : Wertung
-  /-- § 20 Abs 2: die Auslieferung dient der Vollstreckung der Todesstrafe (Tatsache). -/
-  todesstrafeVollstreckt : Bool
+  /-- § 20 Abs 3: eine angedrohte oder verhängte Strafe oder Maßnahme entspricht Art. 3 EMRK nicht. -/
+  strafeWidrigArt3 : Wertung
+  /-- § 20 Abs 3 mit Abs 1: gewährleistet, dass eine solche Strafe nicht ausgesprochen wird. -/
+  art3StrafeZugesichert : Wertung
   /-- § 21: nach österreichischem Recht zur Tatzeit strafunmündig (Tatsache). -/
   unmuendigNachOesterreich : Bool
   /-- § 21: nach dem Recht des ersuchenden Staates zur Tatzeit strafunmündig (Tatsache). -/
@@ -289,12 +325,14 @@ structure Fall where
 
 /-- § 19a: „nur zulässig, wenn“ eine der drei Alternativen des Abs 1 vorliegt. `inAbwesenheit` steht für die Auslieferung zur
     Vollstreckung eines Abwesenheitsurteils. Fehlen alle drei, steht das Hindernis nur bei verneinter Zusicherung (Abs 2) fest;
-    sonst `offen` (Lesart). -/
+    sonst `offen` (Lesart).
+    @key 10002441/p19a/abs1/satz1, 10002441/p19a/abs1/z1, 10002441/p19a/abs1/z2, 10002441/p19a/abs1/z3/satz1, 10002441/p19a/abs1/z3/lita, 10002441/p19a/abs1/z3/litb, 10002441/p19a/abs2 -/
 def abwesenheitHindernis (inAbwesenheit : Bool) (z1 z2 z3 zusicherung : Wertung) : Wertung :=
   if inAbwesenheit then und (nicht (oder z1 (oder z2 z3))) (oder (nicht zusicherung) offen) else nein
 
 /-- § 11 Abs 1 bis 3: Ist kein Grundfall festgestellt, hilft nur die Zusatzauslieferung nach Abs 3, die im Ermessen steht
-    (`offen`). Bei der Verfolgung bleibt eine nicht vorsätzliche Tat ein Hindernis. -/
+    (`offen`). Bei der Verfolgung bleibt eine nicht vorsätzliche Tat ein Hindernis.
+    @key 10002441/p11/abs3 -/
 def tatbestandHindernis (f : Fall) : Wertung :=
   if f.zurVerfolgung then
     if verfolgungFestgestellt f.verfolgung then nein
@@ -303,29 +341,52 @@ def tatbestandHindernis (f : Fall) : Wertung :=
     if vollstreckungFestgestellt f.vollstreckung then nein else oder (nicht f.zusatzZuGrundfall) offen
 
 /-- § 16 Abs 1 bis 3: Die österreichische Gerichtsbarkeit ist ein Hindernis, wenn keine Ausnahme des Abs 2 greift, bei
-    Aburteilung oder Außerverfolgungsetzung im Inland, und im Fall der Z 2 bei erheblicher Schlechterstellung. -/
+    Aburteilung oder Außerverfolgungsetzung im Inland, und im Fall der Z 2 bei erheblicher Schlechterstellung. Liegen Z 1 und
+    Z 2 zugleich vor, lässt der Text offen, ob noch ‚der Fall der Z 2‘ vorliegt: Nach dem Wortlaut sperrt die Schlechterstellung
+    auch dann; nach der anderen Lesart trägt Z 1 die Auslieferung. Das Modell gibt dann `offen`.
+    @key 10002441/p16/abs1, 10002441/p16/abs2/satz1, 10002441/p16/abs2/z1, 10002441/p16/abs2/z2, 10002441/p16/abs3/satz1, 10002441/p16/abs3/satz2 -/
 def gerichtsbarkeitHindernis (f : Fall) : Wertung :=
   und f.inlaendischeGerichtsbarkeit
     (oder (nicht (oder f.inlaendischStellvertretend f.inlaendischVorzugErsuchend))
       (oder f.inlaendischRechtskraft
-        (und f.inlaendischVorzugErsuchend (und (nicht f.inlaendischStellvertretend) f.erheblichSchlechterGestellt))))
+        (und f.inlaendischVorzugErsuchend
+          (und f.erheblichSchlechterGestellt (oder (nicht f.inlaendischStellvertretend) offen)))))
 
-/-- § 14 Z 1 und Z 2, mit der Ausnahme „es sei denn … überwiegt“. -/
+/-- § 14 Z 1 und Z 2, mit der Ausnahme „es sei denn … überwiegt“.
+    @key 10002441/p14/t1/satz1, 10002441/p14/z1, 10002441/p14/z2 -/
 def politischHindernis (f : Fall) : Wertung :=
   oder f.politischeHandlung (und f.politischeBeweggruende (nicht f.kriminellerCharakterUeberwiegt))
 
-/-- § 20 Abs 1 und 2: Verfolgung mit Todesstrafe-Drohung ohne Zusicherung, und Vollstreckung der Todesstrafe (ohne Heilung). -/
+/-- § 20 Abs 1 und 2: Bei der Verfolgung ist eine angedrohte Todesstrafe ohne Gewährleistung ein Hindernis, bei der
+    Vollstreckung eine verhängte Todesstrafe immer.
+    @key 10002441/p20/abs1, 10002441/p20/abs2 -/
 def todesstrafeHindernis (f : Fall) : Wertung :=
-  oder (und (ofBool f.todesstrafeBedroht) (nicht f.todesstrafeZugesichert)) (ofBool f.todesstrafeVollstreckt)
+  if f.zurVerfolgung then und (ofBool f.todesstrafe) (nicht f.todesstrafeZugesichert) else ofBool f.todesstrafe
+
+/-- § 20 Abs 3: Abs 1 und 2 gelten sinngemäß für Strafen, die Art. 3 EMRK nicht entsprechen. Bei der Vollstreckung ist eine
+    solche Strafe ein Hindernis. Bei der Verfolgung ist sie ohne Gewährleistung ein Hindernis; mit Gewährleistung `offen`,
+    weil der Text nur ‚sinngemäß‘ sagt und nicht eindeutig ist, ob eine Zusicherung hier so wirkt wie in Abs 1. Liegt die
+    Strafe vor, ist das Ergebnis nie ‚kein Hindernis‘.
+    @key 10002441/p20/abs3 -/
+def art3StrafeHindernis (f : Fall) : Wertung :=
+  if f.zurVerfolgung then und f.strafeWidrigArt3 (oder (nicht f.art3StrafeZugesichert) offen) else f.strafeWidrigArt3
+
+/-- § 12 Abs 1: österreichische Staatsbürger.
+    @key 10002441/p12/t1/satz1
+    @nicht-modelliert 10002441/p12/abs2: Zurückstellung eines nur vorläufig übergebenen Österreichers ist keine Auslieferung im Sinn dieses Moduls. -/
+def staatsbuergerHindernis (f : Fall) : Wertung := ofBool f.oesterreicher
 
 /-- Die einzelnen Hindernisse. Ein `ja` ist ein Hindernis, das mit Sicherheit vorliegt; `offen` ist eine Frage, die die Eingaben
-    nicht entscheiden; `nein` ist: dieses Hindernis liegt nicht vor. -/
+    nicht entscheiden; `nein` ist: dieses Hindernis liegt nicht vor.
+    @key 10002441/p2/t1, 10002441/p3/abs1, 10002441/p15/t1/satz1, 10002441/p15/z1, 10002441/p15/z2, 10002441/p15/s1, 10002441/p17/t1, 10002441/p17a/t1, 10002441/p18/t1, 10002441/p19/t1/satz1, 10002441/p19/z1, 10002441/p19/z2, 10002441/p19/z3, 10002441/p21/t1, 10002441/p22/t1
+    @nicht-modelliert 10002441/p3/abs2/satz1, 10002441/p3/abs2/satz2, 10002441/p3/abs4: Regeln für österreichische Ersuchen und Zusicherungen an andere Staaten; das Modul rechnet nur eingehende Ersuchen.
+    @nicht-modelliert 10002441/p3/abs3: Einholung einer Auskunft bei zweifelhafter Gegenseitigkeit: Verfahrensschritt ohne eigene Folge für das Ergebnis; das Zweifelhafte ist die offene Eingabe. -/
 def hindernisse (f : Fall) : List Wertung :=
   [ tatbestandHindernis f,
     f.oeffentlicheOrdnungVerletzt,
     f.gegenseitigkeitNichtGewaehrleistet,
     gerichtsbarkeitHindernis f,
-    ofBool f.oesterreicher,
+    staatsbuergerHindernis f,
     politischHindernis f,
     oder f.ausschliesslichMilitaerisch f.ausschliesslichFiskalisch,
     und (und f.gleicheTat f.anerkennungPflicht) f.sanktionErledigt,
@@ -335,6 +396,7 @@ def hindernisse (f : Fall) : List Wertung :=
     abwesenheitHindernis (!f.zurVerfolgung && f.inAbwesenheitFreiheitsentziehend) f.kenntnisDerLadung f.verteidigerVertreten
       f.verzichtOderVersaeumnis f.zusicherungNeudurchfuehrung,
     todesstrafeHindernis f,
+    art3StrafeHindernis f,
     ofBool (f.unmuendigNachOesterreich || f.unmuendigNachErsuchen),
     und f.offenbarUnverhaeltnismaessigHart
       (oder f.jugendlichesAlter (oder f.langerInlandswohnsitz f.andereGruende)) ]
@@ -347,22 +409,58 @@ inductive Zulaessigkeit where
   | offen
   /-- Keines der modellierten Hindernisse liegt vor (nicht: die Auslieferung ist insgesamt zulässig). -/
   | keinHindernisHier
-  /-- Der Stichtag liegt vor dem Inkrafttreten der Fassung von § 17 (1. 11. 2025), oder ein zwischenstaatlicher Vertrag geht vor (§ 1),
-      oder das Ersuchen kommt aus einem EU-Mitgliedstaat (EU-JZG);
-      das Modell sagt dazu nichts. -/
+  /-- Der Stichtag liegt vor dem Inkrafttreten der Fassung von § 17 (1. 11. 2025), ein zwischenstaatlicher Vertrag geht vor (§ 1),
+      oder die Übergabe richtet sich nach EU-JZG oder INVÜG; das Modell sagt dazu nichts. -/
   | nichtGeregelt
   deriving DecidableEq, Repr
 
 /-- Inkrafttreten der Fassung von § 17 (RIS: seit 1. 11. 2025); für frühere Stichtage gibt das Modul keine Auskunft. -/
 def inkrafttreten17 : Datum := ⟨2025, 11, 1⟩
 
+/-- Ob für den ersuchenden Staat das ARHG anzuwenden ist. -/
+inductive Anwendbarkeit where
+  /-- Das ARHG gilt. -/
+  | arhg
+  /-- Die Übergabe richtet sich nach EU-JZG oder INVÜG. -/
+  | anderesRecht
+  /-- Die Tatdaten fehlen: offen, welches Recht gilt. -/
+  | tatdatenFehlen
+  deriving DecidableEq, Repr
+
+/-- § 7 Abs 2 INVÜG (Island, Norwegen) und § 139 Abs 4 EU-JZG (Mitgliedstaaten): Taten, die zumindest teilweise vor dem
+    7. August 2002 liegen, führen zum ARHG. Für Island und Norwegen rechnet `INVUEG.Uebergabe.anwendung`. -/
+def anwendbarkeit (f : Fall) : Anwendbarkeit :=
+  match f.staat with
+  | .andererStaat => .arhg
+  | .vereinigtesKoenigreich => .anderesRecht
+  | .islandOderNorwegen =>
+    match INVUEG.Uebergabe.anwendung .island f.tatdaten with
+    | .arhgGilt => .arhg
+    | .invuegGilt => .anderesRecht
+    | .nichtGeklaert => .tatdatenFehlen
+  | .euMitgliedstaat =>
+    if f.tatdaten.isEmpty then .tatdatenFehlen
+    else if f.tatdaten.any (fun d => Datum.lt d INVUEG.Uebergabe.stichtag) then .arhg
+    else .anderesRecht
+
+/-- Ob § 12 ARHG auch dort gilt, wo die Übergabe sonst nach dem INVÜG läuft (§ 2 Abs 2 Satz 2 INVÜG). -/
+def inlaenderNachInvueg (f : Fall) : Bool :=
+  f.oesterreicher && (f.staat == .islandOderNorwegen || f.staat == .vereinigtesKoenigreich)
+
 /-- Feststehend schlägt offen: ein `ja` unter den Hindernissen entscheidet ‚unzulässig‘, auch wenn andere Wertungen offen sind.
-    Vor dem Stichtag, den die Fassung nicht abdeckt, gibt es keine Auskunft (`nichtGeregelt`). -/
+    Vor dem Stichtag, den die Fassung nicht abdeckt, und bei vorrangigem Vertrag gibt es keine Auskunft (`nichtGeregelt`). Danach
+    entscheidet der ersuchende Staat (§ 1, § 2 Abs 2 INVÜG, § 7 Abs 2 INVÜG, § 139 Abs 4 EU-JZG).
+    @key 10002441/p1/t1 -/
 def zulaessigkeit (f : Fall) : Zulaessigkeit :=
-  if Datum.lt f.stichtag inkrafttreten17 || f.vorrangVertrag || f.ersuchenEUMitgliedstaat then .nichtGeregelt
-  else if (hindernisse f).contains ja then .unzulaessig
-  else if (hindernisse f).contains offen then .offen
-  else .keinHindernisHier
+  if Datum.lt f.stichtag inkrafttreten17 || f.vorrangVertrag then .nichtGeregelt
+  else if inlaenderNachInvueg f then .unzulaessig
+  else match anwendbarkeit f with
+    | .anderesRecht => .nichtGeregelt
+    | .tatdatenFehlen => .offen
+    | .arhg =>
+      if (hindernisse f).contains ja then .unzulaessig
+      else if (hindernisse f).contains offen then .offen
+      else .keinHindernisHier
 
 /-! ## Muster und Beispiele
 
@@ -373,7 +471,7 @@ keine Vollstreckung, kein Hindernis. -/
 def musterFall : Fall :=
   { stichtag := ⟨2026, 12, 31⟩,
     vorrangVertrag := false,
-    ersuchenEUMitgliedstaat := false,
+    staat := .andererStaat, tatdaten := [],
     oeffentlicheOrdnungVerletzt := nein,
     gegenseitigkeitNichtGewaehrleistet := nein,
     inlaendischeGerichtsbarkeit := nein, inlaendischStellvertretend := nein, inlaendischVorzugErsuchend := nein,
@@ -390,7 +488,7 @@ def musterFall : Fall :=
     verletzungArt3Art6 := nein, vollstreckungArt3 := nein, verfolgungAusGrund := nein,
     inAbwesenheitFreiheitsentziehend := false, kenntnisDerLadung := nein,
     verteidigerVertreten := nein, verzichtOderVersaeumnis := nein,
-    todesstrafeBedroht := false, todesstrafeZugesichert := nein, todesstrafeVollstreckt := false,
+    todesstrafe := false, todesstrafeZugesichert := nein, strafeWidrigArt3 := nein, art3StrafeZugesichert := nein,
     unmuendigNachOesterreich := false, unmuendigNachErsuchen := false,
     offenbarUnverhaeltnismaessigHart := nein, jugendlichesAlter := nein,
     langerInlandswohnsitz := nein, andereGruende := nein }
@@ -412,7 +510,8 @@ theorem beispiel_vollstreckung_ein_monat :
 /-- **Beispiel (EU-Mitgliedstaat):** Für das Ersuchen eines Mitgliedstaats sagt das Modell auch bei einem österreichischen
     Staatsbürger nichts. -/
 theorem beispiel_eu_haftbefehl :
-    zulaessigkeit { musterFall with oesterreicher := true, ersuchenEUMitgliedstaat := true } = .nichtGeregelt := by decide
+    zulaessigkeit { musterFall with oesterreicher := true, staat := .euMitgliedstaat, tatdaten := [⟨2020, 1, 1⟩] } = .nichtGeregelt := by
+  decide
 
 /-- **Beispiel (§ 16 Abs 1):** eine Tat unter der österreichischen Gerichtsbarkeit ist ein Hindernis; mit einer Ausnahme nach Abs 2 nicht. -/
 theorem beispiel_gerichtsbarkeit :
@@ -468,7 +567,13 @@ theorem beispiel_schlechterstellung :
         inlaendischeGerichtsbarkeit := ja, inlaendischVorzugErsuchend := ja, erheblichSchlechterGestellt := ja } = .unzulaessig ∧
     zulaessigkeit { musterFall with inlaendischeGerichtsbarkeit := ja, inlaendischVorzugErsuchend := ja } = .keinHindernisHier ∧
     zulaessigkeit { musterFall with
-        inlaendischeGerichtsbarkeit := ja, inlaendischStellvertretend := ja, erheblichSchlechterGestellt := ja } = .keinHindernisHier := by
+        inlaendischeGerichtsbarkeit := ja, inlaendischStellvertretend := ja, erheblichSchlechterGestellt := ja } = .keinHindernisHier ∧
+    zulaessigkeit { musterFall with
+        inlaendischeGerichtsbarkeit := ja, inlaendischStellvertretend := ja, inlaendischVorzugErsuchend := ja,
+        erheblichSchlechterGestellt := ja } = .offen ∧
+    zulaessigkeit { musterFall with
+        inlaendischeGerichtsbarkeit := ja, inlaendischStellvertretend := offen, inlaendischVorzugErsuchend := ja,
+        erheblichSchlechterGestellt := ja } = .offen := by
   decide
 
 /-- **Beispiele (§ 11 Abs 3 und § 17a, Ermessen):** Eine leichte Zusatztat und ein Fall des § 17a sind `offen`. -/
@@ -505,5 +610,85 @@ theorem beispiel_politisch_ausnahme :
     politischHindernis { musterFall with politischeBeweggruende := ja, kriminellerCharakterUeberwiegt := ja } = nein ∧
     politischHindernis { musterFall with politischeBeweggruende := ja, kriminellerCharakterUeberwiegt := nein } = ja := by
   decide
+
+/-- **Satz (ARHG und INVÜG zusammen):** Für Island und Norwegen ohne österreichische Staatsbürgerschaft sagt dieses Modul nichts,
+    solange das INVÜG gilt, also die Taten ab dem 7. August 2002 liegen. -/
+theorem island_invueg_gilt_nichts (f : Fall) (hs : f.staat = .islandOderNorwegen) (ho : f.oesterreicher = false)
+    (h : INVUEG.Uebergabe.anwendung .island f.tatdaten = .invuegGilt) : zulaessigkeit f = .nichtGeregelt := by
+  simp [zulaessigkeit, anwendbarkeit, inlaenderNachInvueg, hs, ho, h]
+
+/-- **Satz (ARHG und INVÜG zusammen):** Gilt nach § 7 Abs 2 INVÜG das ARHG, so ist das Ergebnis dasselbe wie für einen anderen
+    Staat, wenn die Person nicht österreichischer Staatsbürger ist. -/
+theorem island_alte_tat_wie_anderer_staat (f : Fall) (hs : f.staat = .islandOderNorwegen) (ho : f.oesterreicher = false)
+    (h : INVUEG.Uebergabe.anwendung .island f.tatdaten = .arhgGilt) :
+    zulaessigkeit f = zulaessigkeit { f with staat := .andererStaat } := by
+  simp [zulaessigkeit, anwendbarkeit, inlaenderNachInvueg, hs, ho, h, hindernisse, tatbestandHindernis,
+    gerichtsbarkeitHindernis, staatsbuergerHindernis, politischHindernis, todesstrafeHindernis, art3StrafeHindernis]
+
+/-- **Beispiele (ersuchender Staat):** Norwegen mit 12 Monaten Höchstmaß und Tat 2025: keine Auskunft statt ‚unzulässig‘; Tat
+    am 6. August 2002: das ARHG, § 11 sperrt; am 7. August: wieder keine Auskunft; ohne Tatdaten offen. Vereinigtes Königreich:
+    keine Auskunft, auch bei alter Tat; EU-Staat mit alter Tat: das ARHG. -/
+theorem beispiele_staat :
+    zulaessigkeit { musterFall with staat := .islandOderNorwegen, tatdaten := [⟨2025, 1, 1⟩], verfolgung := ⟨12, 24, true⟩ } = .nichtGeregelt ∧
+    zulaessigkeit { musterFall with staat := .islandOderNorwegen, tatdaten := [⟨2002, 8, 6⟩], verfolgung := ⟨12, 24, true⟩ } = .unzulaessig ∧
+    zulaessigkeit { musterFall with staat := .islandOderNorwegen, tatdaten := [⟨2002, 8, 7⟩] } = .nichtGeregelt ∧
+    zulaessigkeit { musterFall with staat := .islandOderNorwegen } = .offen ∧
+    zulaessigkeit { musterFall with staat := .vereinigtesKoenigreich, tatdaten := [⟨2000, 1, 1⟩] } = .nichtGeregelt ∧
+    zulaessigkeit { musterFall with staat := .euMitgliedstaat, tatdaten := [⟨2002, 8, 6⟩] } = .keinHindernisHier ∧
+    zulaessigkeit { musterFall with staat := .euMitgliedstaat, tatdaten := [⟨2002, 8, 7⟩] } = .nichtGeregelt ∧
+    zulaessigkeit { musterFall with staat := .euMitgliedstaat, tatdaten := [⟨2003, 1, 1⟩, ⟨2001, 1, 1⟩], oesterreicher := true } = .unzulaessig ∧
+    zulaessigkeit { musterFall with staat := .euMitgliedstaat } = .offen := by
+  decide
+
+/-- **Beispiele (§ 2 Abs 2 INVÜG):** Österreichische Staatsbürger werden an Island, Norwegen und das Vereinigte Königreich auch bei
+    neuen Taten nicht übergeben; ein Vertrag, der vorgeht, lässt das offen für sich. -/
+theorem beispiele_inlaender_invueg :
+    zulaessigkeit { musterFall with staat := .islandOderNorwegen, tatdaten := [⟨2025, 1, 1⟩], oesterreicher := true } = .unzulaessig ∧
+    zulaessigkeit { musterFall with staat := .vereinigtesKoenigreich, oesterreicher := true } = .unzulaessig ∧
+    zulaessigkeit { musterFall with staat := .vereinigtesKoenigreich, oesterreicher := true, vorrangVertrag := true } = .nichtGeregelt := by
+  decide
+
+/-- **Beispiele (§ 20 Abs 1 und 2):** Verfolgung ohne und mit Gewährleistung; Vollstreckung auch mit Gewährleistung. -/
+theorem beispiele_todesstrafe :
+    zulaessigkeit { musterFall with todesstrafe := true } = .unzulaessig ∧
+    zulaessigkeit { musterFall with todesstrafe := true, todesstrafeZugesichert := offen } = .offen ∧
+    zulaessigkeit { musterFall with todesstrafe := true, todesstrafeZugesichert := ja } = .keinHindernisHier ∧
+    zulaessigkeit { musterFall with
+        zurVerfolgung := false, vollstreckung := ⟨true, 12⟩, todesstrafe := true, todesstrafeZugesichert := ja } = .unzulaessig := by
+  decide
+
+/-- **Beispiele (§ 20 Abs 3):** ohne Gewährleistung ein Hindernis, mit Gewährleistung offen; bei der Vollstreckung ein Hindernis. -/
+theorem beispiele_art3_strafe :
+    zulaessigkeit { musterFall with strafeWidrigArt3 := ja } = .unzulaessig ∧
+    zulaessigkeit { musterFall with strafeWidrigArt3 := ja, art3StrafeZugesichert := ja } = .offen ∧
+    zulaessigkeit { musterFall with strafeWidrigArt3 := offen } = .offen ∧
+    zulaessigkeit { musterFall with
+        zurVerfolgung := false, vollstreckung := ⟨true, 12⟩, strafeWidrigArt3 := ja, art3StrafeZugesichert := ja } = .unzulaessig := by
+  decide
+
+/-- **Satz (§ 20 Abs 3):** Droht eine Art.-3-widrige Strafe, gibt das Modul nie ‚kein Hindernis‘ aus. -/
+theorem art3_strafe_nie_kein_hindernis (f : Fall) (h : f.strafeWidrigArt3 = ja) : art3StrafeHindernis f ≠ nein := by
+  unfold art3StrafeHindernis
+  cases f.zurVerfolgung <;> cases hz : f.art3StrafeZugesichert <;> simp [h, und, oder, nicht]
+
+/-- Jedes Hindernis eines mehrgliedrigen Grundes wirkt für sich; der Stichtag des Inkrafttretens ist erfasst. -/
+theorem beispiele_hindernis_glieder :
+    zulaessigkeit { musterFall with verletzungArt3Art6 := .ja } = .unzulaessig ∧
+    zulaessigkeit { musterFall with vollstreckungArt3 := .ja } = .unzulaessig ∧
+    zulaessigkeit { musterFall with verfolgungAusGrund := .ja } = .unzulaessig ∧
+    zulaessigkeit { musterFall with unmuendigNachOesterreich := true } = .unzulaessig ∧
+    zulaessigkeit { musterFall with unmuendigNachErsuchen := true } = .unzulaessig ∧
+    zulaessigkeit { musterFall with jugendlichesAlter := .ja } = .keinHindernisHier ∧
+    zulaessigkeit { musterFall with stichtag := ⟨2025, 11, 1⟩ } = .keinHindernisHier := by decide +kernel
+
+/-- Politische und militärische Taten wirken für sich; die dreiteilige Ne-bis-in-idem-Schranke braucht alle drei Glieder. -/
+theorem beispiele_politisch_und_erledigt :
+    zulaessigkeit { musterFall with politischeHandlung := .ja } = .unzulaessig ∧
+    zulaessigkeit { musterFall with ausschliesslichMilitaerisch := .ja } = .unzulaessig ∧
+    zulaessigkeit { musterFall with gleicheTat := .ja, anerkennungPflicht := .ja } = .keinHindernisHier ∧
+    zulaessigkeit { musterFall with anerkennungPflicht := .ja, sanktionErledigt := .ja } = .keinHindernisHier ∧
+    zulaessigkeit { musterFall with gleicheTat := .ja, sanktionErledigt := .ja } = .keinHindernisHier ∧
+    zulaessigkeit { musterFall with gleicheTat := .ja, anerkennungPflicht := .ja, sanktionErledigt := .ja } = .unzulaessig := by
+  decide +kernel
 
 end AustrianLawLean.ARHG.Auslieferung

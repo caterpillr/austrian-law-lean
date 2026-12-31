@@ -26,7 +26,9 @@ Stichtag ist der Tag des Antrags.
 
 * **§ 6 Abs 4 gegen § 7 Abs 2 lit d.** § 6 Abs 4 verweigert bei verlangtem Diplom nach lit c und bloßem Befähigungsnachweis nach
   lit a; § 7 Abs 2 lit d schreibt für denselben Fall eine Eignungsprüfung vor. Das Modell antwortet `offen`
-  (`lit_a_fuer_lit_c_offen`).
+  (`lit_a_fuer_lit_c_offen`, `lit_a_fuer_lit_c_nie_ja`). Beides steht so schon im authentischen LGBl. Nr. 23/2016; Art. 13
+  Abs. 4 der Richtlinie 2005/36/EG (in der Fassung 2013/55/EU) erlaubt die Verweigerung nur bei lit a gegenüber lit e. Siehe die
+  Fehlerseite zu § 6 Abs 4.
 * **Verlangtes Niveau lit e, Nachweis lit a.** § 6 Abs 4 nennt lit c, nicht lit e; § 7 Abs 2 und 2a nennen diesen Fall nicht.
   Nach dem Wortlaut bleibt die Wahl der antragstellenden Person. Das Oberösterreichische Gesetz (§ 6 Abs 4) verweigert hier.
 * **Frühjahr 2020.** Die Sechsmonatsfrist der Behörde läuft über `Berufsanerkennung.verfahrensfrist`, das die Hemmung von
@@ -54,7 +56,7 @@ ob österreichische Rechtsvorschriften zu den Fächern gehören, die sich wesent
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt): § 6 Abs 4 (lit c) steht gegen § 7 Abs 2 lit d
 (Eignungsprüfung für lit a bei lit c); § 7 Abs 1 gilt „Unbeschadet des § 6“, was für den Vorrang der Verweigerung spricht. Oö. BQAG
-§ 6 Abs 4 knüpft die Verweigerung an lit e.
+§ 6 Abs 4 knüpft die Verweigerung an lit e, wie Art. 13 Abs. 4 der Richtlinie.
 
 ## Befunde
 
@@ -100,20 +102,25 @@ def inkraftBedingungen : Datum := ⟨2016, 1, 18⟩
 /-- Fassung der §§ 9 und 10 seit dem 1. März 2009. -/
 def inkraftErfahrung : Datum := ⟨2009, 3, 1⟩
 
-/-- § 6 Abs 1 (im Herkunftsstaat geregelter Beruf: der dort erforderliche Nachweis, von der zuständigen Behörde ausgestellt) und
-    Abs 2 (nicht geregelter Beruf: vorbereitender Nachweis und ein Jahr in den letzten zehn Jahren, entfällt bei reglementiertem
-    Ausbildungsgang). Die Verweigerung nach Abs 4 und die Ausgleichsmaßnahmen nach § 7 stehen in `ausgleich`.
+/-- § 6 Abs 1, 2 und 4: ob nach § 6 zu genehmigen ist. Abs 1 (im Herkunftsstaat geregelter Beruf: der dort erforderliche
+    Nachweis, von der zuständigen Behörde ausgestellt) und Abs 2 (nicht geregelter Beruf: vorbereitender Nachweis und ein Jahr
+    in den letzten zehn Jahren, entfällt bei reglementiertem Ausbildungsgang). Abs 4 verweigert bei verlangtem Diplom nach lit c
+    und bloßem Befähigungsnachweis nach lit a; § 7 Abs 2 lit d sieht für denselben Fall eine Eignungsprüfung vor: dann nie
+    `ja`, sondern `offen` (bei fehlenden Voraussetzungen nach Abs 1 oder 2 `nein`). Die Ausgleichsmaßnahmen nach § 7 stehen in
+    `ausgleich`.
 
-    @key 20000212/p6/abs1, 20000212/p6/abs2 -/
-def bedingungenNach6 (antrag : Datum) (imHerkunftGeregelt erforderlicherNachweis vorbereitungsnachweis : Wertung)
+    @key 20000212/p6/abs1, 20000212/p6/abs2, 20000212/p6/abs4 -/
+def bedingungenNach6 (antrag : Datum) (nachweis verlangt : Niveau)
+    (imHerkunftGeregelt erforderlicherNachweis vorbereitungsnachweis : Wertung)
     (monateInZehnJahren : Nat) (reglementierterAusbildungsgang : Wertung) : Option Wertung :=
   if Datum.le inkraftBedingungen antrag then
     let geregelt := erforderlicherNachweis
     let sonst := einJahrPraxisGenuegt vorbereitungsnachweis monateInZehnJahren reglementierterAusbildungsgang
-    some (match imHerkunftGeregelt with
+    let w := match imHerkunftGeregelt with
       | .ja => geregelt
       | .nein => sonst
-      | .offen => if geregelt = sonst then geregelt else .offen)
+      | .offen => if geregelt = sonst then geregelt else .offen
+    some (if nachweis = .a ∧ verlangt = .c then w.und .offen else w)
   else none
 
 /-- Die Angaben zu Ausgleichsmaßnahmen. `fall5a`: § 5 lit a liegt vor, die Tätigkeit soll selbständig oder als Betriebsleitung
@@ -135,7 +142,7 @@ structure Antrag where
 
     Ausbildungen nach gemeinsamen Ausbildungsgrundsätzen brauchen nach § 8 keine Anerkennung und stehen ganz vorne.
 
-    @key 20000212/p6/abs4, 20000212/p7/abs1, 20000212/p7/abs2, 20000212/p7/abs2a -/
+    @key 20000212/p7/abs1, 20000212/p7/abs2, 20000212/p7/abs2a -/
 def ausgleich (antrag : Datum) (x : Antrag) : Option Massnahme :=
   if Datum.le inkraftBedingungen antrag then
     some (
@@ -224,12 +231,30 @@ theorem kbqag_ausgleich_beispiele :
     ausgleich ⟨2026, 3, 1⟩ { musterAntrag .b .e with ausgeglichen := .ja } = some .keine ∧
     ausgleich ⟨2016, 1, 17⟩ (musterAntrag .a .d) = none := by decide +kernel
 
-/-- Geregelter Beruf: es zählt der erforderliche Nachweis; nicht geregelter Beruf: Vorbereitung und ein Jahr. -/
+/-- Geregelter Beruf: es zählt der erforderliche Nachweis; nicht geregelter Beruf: Vorbereitung und ein Jahr; bei lit a gegen
+    lit c nie `ja` (§ 6 Abs 4 gegen § 7 Abs 2 lit d). -/
 theorem kbqag_bedingungen_beispiele :
-    bedingungenNach6 ⟨2026, 3, 1⟩ .ja .ja .nein 0 .nein = some .ja ∧
-    bedingungenNach6 ⟨2026, 3, 1⟩ .nein .nein .ja 12 .nein = some .ja ∧
-    bedingungenNach6 ⟨2026, 3, 1⟩ .nein .ja .ja 11 .nein = some .nein ∧
-    bedingungenNach6 ⟨2026, 3, 1⟩ .offen .ja .nein 0 .nein = some .offen := by decide +kernel
+    bedingungenNach6 ⟨2026, 3, 1⟩ .b .c .ja .ja .nein 0 .nein = some .ja ∧
+    bedingungenNach6 ⟨2026, 3, 1⟩ .a .b .nein .nein .ja 12 .nein = some .ja ∧
+    bedingungenNach6 ⟨2026, 3, 1⟩ .a .b .nein .ja .ja 11 .nein = some .nein ∧
+    bedingungenNach6 ⟨2026, 3, 1⟩ .a .b .offen .ja .nein 0 .nein = some .offen ∧
+    bedingungenNach6 ⟨2026, 3, 1⟩ .a .c .ja .ja .nein 0 .nein = some .offen ∧
+    bedingungenNach6 ⟨2026, 3, 1⟩ .a .c .ja .nein .nein 0 .nein = some .nein ∧
+    bedingungenNach6 ⟨2026, 3, 1⟩ .c .c .ja .ja .nein 0 .nein = some .ja ∧
+    bedingungenNach6 ⟨2016, 1, 17⟩ .b .c .ja .ja .nein 0 .nein = none := by decide +kernel
+
+/-- **Satz (§ 6 Abs 4, § 7 Abs 2 lit d):** Bei lit a gegen lit c gibt das Modell nie `ja` aus. -/
+theorem lit_a_fuer_lit_c_nie_ja (antrag : Datum) (h g v : Wertung) (m : Nat) (r : Wertung) :
+    bedingungenNach6 antrag .a .c h g v m r ≠ some .ja := by
+  unfold bedingungenNach6
+  split
+  · simp only [and_self, ↓reduceIte]
+    intro heq
+    injection heq with heq
+    revert heq
+    generalize (match h with | .ja => g | .nein => einJahrPraxisGenuegt v m r | .offen => if g = einJahrPraxisGenuegt v m r then g else .offen) = w
+    cases w <;> decide
+  · simp
 
 /-- Drei Jahre Lehrgang, beide Seiten. -/
 theorem lehrgang_grenze :
@@ -258,5 +283,8 @@ example : ausgleich ⟨2026, 3, 1⟩ (musterAntrag .a .c) = some .offen ∧
   ⟨lit_a_fuer_lit_c_offen _ _ (by decide +kernel) (by decide) rfl rfl,
     ohne_unterschied_keine _ _ (by decide +kernel) rfl (by decide),
     ohne_ausnahme_wahl _ _ _ (by decide +kernel) (by decide) (by decide) (by decide)⟩
+
+/-- Schon am ersten Tag der Fassung gilt § 6. -/
+example : bedingungenNach6 inkraftBedingungen .c .c .ja .ja .nein 0 .nein = some .ja := by decide +kernel
 
 end AustrianLawLean.KBQAG

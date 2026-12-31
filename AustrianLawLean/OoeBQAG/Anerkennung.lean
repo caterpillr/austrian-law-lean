@@ -84,19 +84,22 @@ def inkraftBedingungen : Datum := ⟨2017, 7, 21⟩
 /-- Fassung des § 9 seit dem 30. Oktober 2020. -/
 def inkraftErfahrung : Datum := ⟨2020, 10, 30⟩
 
-/-- § 6 Abs 1 (im Herkunftsstaat erforderlicher Nachweis) und Abs 2 (nicht geregelte Tätigkeit: ein Jahr in den letzten zehn
-    Jahren und ein vorbereitender Nachweis; das Jahr entfällt bei reglementiertem Ausbildungsgang).
+/-- § 6 Abs 1, 2 und 4: ob nach § 6 zu genehmigen ist. Abs 1 (im Herkunftsstaat erforderlicher Nachweis) und Abs 2 (nicht
+    geregelte Tätigkeit: ein Jahr in den letzten zehn Jahren und ein vorbereitender Nachweis; das Jahr entfällt bei
+    reglementiertem Ausbildungsgang). Abs 4 verweigert bei verlangtem Niveau lit e und Nachweis lit a.
 
-    @key 20000917/p6@LOO40017910/abs1, 20000917/p6@LOO40017910/abs2 -/
-def bedingungenNach6 (antrag : Datum) (imHerkunftGeregelt erforderlicherNachweis vorbereitungsnachweis : Wertung)
+    @key 20000917/p6@LOO40017910/abs1, 20000917/p6@LOO40017910/abs2, 20000917/p6@LOO40017910/abs4 -/
+def bedingungenNach6 (antrag : Datum) (nachweis verlangt : Niveau)
+    (imHerkunftGeregelt erforderlicherNachweis vorbereitungsnachweis : Wertung)
     (monateInZehnJahren : Nat) (reglementierterAusbildungsgang : Wertung) : Option Wertung :=
   if Datum.le inkraftBedingungen antrag then
     let geregelt := erforderlicherNachweis
     let sonst := einJahrPraxisGenuegt vorbereitungsnachweis monateInZehnJahren reglementierterAusbildungsgang
-    some (match imHerkunftGeregelt with
+    let w := match imHerkunftGeregelt with
       | .ja => geregelt
       | .nein => sonst
-      | .offen => if geregelt = sonst then geregelt else .offen)
+      | .offen => if geregelt = sonst then geregelt else .offen
+    some (if nachweis = .a ∧ verlangt = .e then .nein else w)
   else none
 
 /-- Die Angaben zu Ausgleichsmaßnahmen. `selbstaendigNachErfahrung`: Fall des § 7 Abs 4 Z 3 (Anerkennung nach § 9, selbständige
@@ -113,7 +116,7 @@ structure Antrag where
 /-- § 6 Abs 4 und § 7 Abs 1 bis 5 und § 8: Verweigerung bei lit a gegen lit e; nichts ohne Bedarf; bei lit a gegen lit d beide
     Maßnahmen möglich (Abs 5); in den Fällen des Abs 4 bestimmt die Behörde die Art; sonst wählt die Person (Abs 3).
 
-    @key 20000917/p6@LOO40017910/abs4, 20000917/p7@LOO40017911/abs1, 20000917/p7@LOO40017911/abs3, 20000917/p7@LOO40017911/abs4, 20000917/p7@LOO40017911/abs5, 20000917/p8@LOO40017912 -/
+    @key 20000917/p7@LOO40017911/abs1, 20000917/p7@LOO40017911/abs3, 20000917/p7@LOO40017911/abs4, 20000917/p7@LOO40017911/abs5, 20000917/p8@LOO40017912 -/
 def ausgleich (antrag : Datum) (x : Antrag) : Option Massnahme :=
   if Datum.le inkraftBedingungen antrag then
     some (
@@ -179,11 +182,30 @@ theorem ooebqag_ausgleich_beispiele :
     ausgleich ⟨2026, 3, 1⟩ { musterAntrag .a .c with ausgeglichen := .ja } = some .keine ∧
     ausgleich ⟨2017, 7, 20⟩ (musterAntrag .a .d) = none := by decide +kernel
 
-/-- Geregelte und nicht geregelte Tätigkeit im Herkunftsstaat. -/
+/-- Geregelte und nicht geregelte Tätigkeit im Herkunftsstaat; bei lit a gegen lit e wird nach § 6 Abs 4 verweigert. -/
 theorem ooebqag_bedingungen_beispiele :
-    bedingungenNach6 ⟨2026, 3, 1⟩ .ja .ja .nein 0 .nein = some .ja ∧
-    bedingungenNach6 ⟨2026, 3, 1⟩ .nein .ja .ja 12 .nein = some .ja ∧
-    bedingungenNach6 ⟨2026, 3, 1⟩ .nein .ja .ja 11 .nein = some .nein := by decide +kernel
+    bedingungenNach6 ⟨2026, 3, 1⟩ .b .c .ja .ja .nein 0 .nein = some .ja ∧
+    bedingungenNach6 ⟨2026, 3, 1⟩ .a .b .nein .ja .ja 12 .nein = some .ja ∧
+    bedingungenNach6 ⟨2026, 3, 1⟩ .a .b .nein .ja .ja 11 .nein = some .nein ∧
+    bedingungenNach6 ⟨2026, 3, 1⟩ .a .b .offen .ja .nein 0 .nein = some .offen ∧
+    bedingungenNach6 ⟨2026, 3, 1⟩ .a .e .ja .ja .nein 0 .nein = some .nein ∧
+    bedingungenNach6 ⟨2026, 3, 1⟩ .b .e .ja .ja .nein 0 .nein = some .ja ∧
+    bedingungenNach6 ⟨2017, 7, 20⟩ .b .c .ja .ja .nein 0 .nein = none := by decide +kernel
+
+/-- **Satz (§ 6 Abs 4):** Wo `ausgleich` die Verweigerung ausgibt, gibt die Prüfung nach § 6 nie `ja`. -/
+theorem verweigerung_nie_zu_genehmigen (antrag : Datum) (x : Antrag) (h g v : Wertung) (m : Nat) (r : Wertung)
+    (hb : Datum.le inkraftBedingungen antrag) (hv : ausgleich antrag x = some .verweigerung) :
+    bedingungenNach6 antrag x.nachweis x.verlangt h g v m r = some .nein := by
+  have hae : x.nachweis = .a ∧ x.verlangt = .e := by
+    refine Decidable.byContradiction (fun hn => ?_)
+    simp only [ausgleich, hb, ↓reduceIte, hn, Option.some.injEq] at hv
+    split at hv
+    · cases hv
+    · cases hv
+    · split at hv
+      · cases hv
+      · split at hv <;> cases hv
+  simp [bedingungenNach6, hb, hae]
 
 /-- Höchstdauer des Lehrgangs und Sechsmonatsfrist, beide Seiten. -/
 theorem lehrgang_und_pruefung_grenze :
