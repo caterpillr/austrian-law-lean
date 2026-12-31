@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Datum
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, geltende Fassung am 1. Jänner 2027 (Gesetzesnummer `20000350`): § 1 (`LOO40005665`), § 2 (`LOO40005666`), beide seit
+Fassung: RIS, geltende Fassung am 1. Jänner 2027 (Gesetzesnummer `20000350`): § 1 (`LOO40005665`), § 2, beide seit
 2004-10-30 laut RIS-Index; keine ältere Fassung im Index. § 2 setzt die Verordnung LGBl. Nr. 14/2000 außer Kraft; sie ist nicht gelesen.
 Vor dem 30. Oktober 2004 antworten die Funktionen `offen`.
 
