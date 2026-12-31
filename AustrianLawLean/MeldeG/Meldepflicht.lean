@@ -4,11 +4,12 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
-# Meldegesetz 1991: Wohnung, Hauptwohnsitz, Ausnahmen, An- und Abmeldung, Beherbergung (§§ 1 bis 5, 11, 22 MeldeG)
+# Meldegesetz 1991: Wohnung, Hauptwohnsitz, Ausnahmen, An- und Abmeldung, Beherbergung (§§ 1 bis 5, 7, 11, 22 MeldeG)
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026. MeldeG § 1 (`NOR40247577`), § 3
 (`NOR40257117`), § 4 (`NOR40257118`), § 11 (`NOR40257120`), § 22 (`NOR40257125`); § 2 (`NOR40231598`)
-und § 5 (`NOR40247580`) in der geltenden Fassung am 10. Dezember 2026.
+und § 5 (`NOR40247580`) in der geltenden Fassung am 10. Dezember 2026;
+§ 7 (`NOR40205592`) in der geltenden Fassung am 31. Dezember 2026.
 
 Zitate:
 * **§ 1 Abs 3 Satz 1 MeldeG** (`NOR40247577`): „Beherbergungsbetriebe sind Unterkunftsstätten, die unter der Leitung
@@ -74,6 +75,8 @@ Zitate:
 * **§ 22 Abs 1 MeldeG** (`NOR40257125`, Auszug): „Wer 1. die ihn treffende Meldepflicht nach den §§ 3, 4, 5 oder 6
   nicht erfüllt oder […] begeht eine Verwaltungsübertretung und ist mit Geldstrafe bis zu 726 Euro,
   im Wiederholungsfall mit Geldstrafe bis zu 2 180 Euro, zu bestrafen.“
+
+* **§ 7 Abs 1 bis 3 MeldeG** (`NOR40205592`): „(1) Die Meldepflicht trifft den Unterkunftnehmer. (2) Die Meldepflicht für einen Minderjährigen trifft, wem dessen Pflege und Erziehung zusteht. Nimmt ein Minderjähriger nicht bei oder mit einem solchen Menschen Unterkunft, trifft die Meldepflicht den Unterkunftgeber. (3) Die Meldepflicht für einen volljährigen entscheidungsunfähigen Menschen trifft seinen gesetzlichen Vertreter (§ 1034 ABGB), wenn sie in dessen Wirkungsbereich fällt. Nimmt der vertretene Mensch nicht bei oder mit dem gesetzlichen Vertreter Unterkunft, trifft die Meldepflicht den Unterkunftgeber.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -180,7 +183,7 @@ nicht: Für Daten vor 2000 oder ein Ende vor dem Beginn ist das Ergebnis ohne Be
 * Meldung vor der Unterkunftnahme (das Gesetz sagt „danach“; das Modell gibt `vorUnterkunftnahme`
   zurück, keine Bewertung), das Gästeverzeichnis (§ 10), Meldung
   Obdachloser (§ 6), Unterkunftgeberbestätigung, Meldezettel und Urkunden (§ 3 Abs 2, 3 Satz 1),
-  E-ID-Meldung, Minderjährige (§ 3 Abs 1b, § 7).
+  E-ID-Meldung, die Meldung Minderjähriger über die E-ID (§ 3 Abs 1b), § 7 Abs 4 bis 6.
 * Was eine Unterkunftnahme ist: `meldepflicht` setzt sie voraus. VwGH 94/08/0188, 5. 9. 1995
   (ECLI:AT:VWGH:1995:1994080188.X01, Normen u. a. MeldeG 1991 § 2 Abs 2 Z 1, ergangen zu § 27 AlVG): „In der bloßen regelmäßigen
   Nächtigung kann keine der Befriedigung des Wohnbedürfnisses dienende Unterkunftnahme iSd Meldevorschriften erblickt werden“.
@@ -200,7 +203,7 @@ nicht: Für Daten vor 2000 oder ein Ende vor dem Beginn ist das Ergebnis ohne Be
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1 bis 5, 11, 22 MeldeG, VwGH Ra 2023/10/0399, VwGH 98/02/0449 | `anmeldung_hoechstens_drei_tage_nach_einzug`, `ummeldung_abmeldung_mit_anmeldung`, `keiner_iff`, `eindeutig_ueberwiegt`, `laenger_bleibt_pflicht`, `pendeln_vor_zwei_monaten`, `wohnung_ohne_nachfrist`
+-- Modultabelle: §§ 1 bis 5, 7, 11, 22 MeldeG, VwGH Ra 2023/10/0399, VwGH 98/02/0449 | `anmeldung_hoechstens_drei_tage_nach_einzug`, `ummeldung_abmeldung_mit_anmeldung`, `keiner_iff`, `eindeutig_ueberwiegt`, `laenger_bleibt_pflicht`, `pendeln_vor_zwei_monaten`, `wohnung_ohne_nachfrist`
 
 namespace AustrianLawLean.MeldeG.Meldepflicht
 
@@ -416,6 +419,47 @@ example :
     ummeldungQualitaetRechtzeitig argKalender ⟨2027, 3, 10⟩ ⟨2027, 4, 12⟩ = .offen ∧
     ummeldungQualitaetRechtzeitig argKalender ⟨2027, 3, 10⟩ ⟨2027, 4, 13⟩ = .nein ∧
     hoechststrafeCent false = 72600 ∧ hoechststrafeCent true = 218000 := by
+  decide
+
+/-! ## § 7: Wer die Meldung machen muss -/
+
+/-- Die Person, die Unterkunft nimmt, wie § 7 sie unterscheidet. -/
+inductive Meldeperson where
+  /-- Volljährig und entscheidungsfähig. -/
+  | volljaehrig
+  /-- Minderjährig; `beiSorge`: Die Person nimmt bei oder mit jemandem Unterkunft, dem Pflege und Erziehung zustehen. -/
+  | minderjaehrig (beiSorge : Bool)
+  /-- Volljährig und entscheidungsunfähig; `imWirkungsbereich`: Die Meldung fällt in den Wirkungsbereich der gesetzlichen
+      Vertretung; `beiVertreter`: Unterkunft bei oder mit dem gesetzlichen Vertreter. -/
+  | entscheidungsunfaehig (imWirkungsbereich beiVertreter : Bool)
+  deriving DecidableEq, Repr
+
+/-- Wen die Meldepflicht trifft. -/
+inductive Meldender where
+  | selbst
+  | pflegeUndErziehung
+  | gesetzlicherVertreter
+  | unterkunftgeber
+  /-- Der Text sagt es für diese Lage nicht: entscheidungsunfähig, die Meldung aber nicht im Wirkungsbereich der Vertretung. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 7 Abs 1 bis 3 MeldeG. -/
+def meldender : Meldeperson → Meldender
+  | .volljaehrig => .selbst
+  | .minderjaehrig true => .pflegeUndErziehung
+  | .minderjaehrig false => .unterkunftgeber
+  | .entscheidungsunfaehig true true => .gesetzlicherVertreter
+  | .entscheidungsunfaehig true false => .unterkunftgeber
+  | .entscheidungsunfaehig false _ => .offen
+
+/-- Jeder Ausgang des § 7: selbst, Pflege und Erziehung, Vertreter, Unterkunftgeber (beim Kind und beim Vertretenen), offen. -/
+theorem meldender_beispiele :
+    meldender .volljaehrig = .selbst ∧ meldender (.minderjaehrig true) = .pflegeUndErziehung ∧
+    meldender (.minderjaehrig false) = .unterkunftgeber ∧
+    meldender (.entscheidungsunfaehig true true) = .gesetzlicherVertreter ∧
+    meldender (.entscheidungsunfaehig true false) = .unterkunftgeber ∧
+    meldender (.entscheidungsunfaehig false true) = .offen ∧ meldender (.entscheidungsunfaehig false false) = .offen := by
   decide
 
 /-! ## § 1 Abs 7: Hauptwohnsitz für jede Liste von Wohnsitzen -/

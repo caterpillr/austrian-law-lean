@@ -1,0 +1,27 @@
+digraph "Bild 3: Ausnahmen: wer nicht zu melden ist" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 3: Ausnahmen: wer nicht zu melden ist"; labelloc=t; fontname="Helvetica";
+  "son" [label="Sind Sie in Haft oder sonst\nangehalten, Staatsgast, oder\nmit Ausweis nach dem\nAmtssitzgesetz?", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.meldepflicht", tooltip="Sind Sie in Haft oder sonst angehalten, Staatsgast, oder mit Ausweis nach dem Amtssitzgesetz?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40231598/NOR40231598.html", fillcolor="#dbe9f7"];
+  "gem" [label="Sind Sie schon anderswo in\nÖsterreich gemeldet?", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.meldepflicht", tooltip="Sind Sie schon anderswo in Österreich gemeldet?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40231598/NOR40231598.html", fillcolor="#f2f2f2"];
+  "spi" [label="Vorübergehend im Spital, oder\nunter 18 im Kinder-, Schüler-,\nStudenten-, Jugend- oder\nSportheim?", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.meldepflicht", tooltip="Vorübergehend im Spital, oder unter 18 im Kinder-, Schüler-, Studenten-, Jugend- oder Sportheim?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40231598/NOR40231598.html", fillcolor="#f2f2f2"];
+  "dst" [label="Heer, Polizei, Justizwache\noder Katastrophenhilfe, in einer\nGemeinschaftsunterkunft?", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.meldepflicht", tooltip="Heer, Polizei, Justizwache oder Katastrophenhilfe, in einer Gemeinschaftsunterkunft?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40231598/NOR40231598.html", fillcolor="#f2f2f2"];
+  "freiamt" [label="Nicht zu melden.\nDer Ausweis nach\ndem Amtssitz-\ngesetz hilft nur\nin Wohnungen.", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.meldepflicht", tooltip="Nicht zu melden. Der Ausweis nach dem Amtssitz- gesetz hilft nur in Wohnungen.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40231598/NOR40231598.html", fillcolor="#d0d0d0", peripheries=2];
+  "freisp" [label="Nicht zu melden, solange\nSie anderswo gemeldet sind.\nSpital: nur vorübergehend.", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.meldepflicht", tooltip="Nicht zu melden, solange Sie anderswo gemeldet sind. Spital: nur vorübergehend.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40231598/NOR40231598.html", fillcolor="#d0d0d0", peripheries=2];
+  "freidst" [label="Nicht zu melden, solange\nSie anderswo gemeldet sind.", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.meldepflicht", tooltip="Nicht zu melden, solange Sie anderswo gemeldet sind.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40231598/NOR40231598.html", fillcolor="#d0d0d0", peripheries=2];
+  "wd" [label="Weiter mit Bild 4\n(Dauer und Entgelt).", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.meldepflicht", tooltip="Weiter mit Bild 4 (Dauer und Entgelt).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40231598/NOR40231598.html", fillcolor="#d0d0d0", peripheries=2];
+  "pflicht" [label="Anmelden: binnen\ndrei Tagen nach dem\nEinzug beim Meldeamt,\nmit Unterschrift des\nUnterkunftgebers.\nEnde an Sa, So oder\nFeiertag: besser vorher.\nStrafe bis 726 Euro,\nwieder bis 2180 Euro.", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.meldepflicht", tooltip="Anmelden: binnen drei Tagen nach dem Einzug beim Meldeamt, mit Unterschrift des Unterkunftgebers. Ende an Sa, So oder Feiertag: besser vorher. Strafe bis 726 Euro, wieder bis 2180 Euro.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40257117/NOR40257117.html", fillcolor="#d0d0d0", peripheries=2];
+  "son" -> "freiamt" [label="ja"];
+  "son" -> "gem" [label="nein"];
+  "gem" -> "spi" [label="ja"];
+  "spi" -> "freisp" [label="ja"];
+  "spi" -> "dst" [label="nein"];
+  "dst" -> "freidst" [label="ja"];
+  "dst" -> "wd" [label="nein"];
+  "dst" -> "wd" [label="unklar"];
+  "spi" -> "dst" [label="unklar"];
+  "gem" -> "pflicht" [label="nein"];
+  "gem" -> "pflicht" [label="unklar"];
+  "son" -> "gem" [label="unklar"];
+}

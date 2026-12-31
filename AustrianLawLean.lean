@@ -469,6 +469,7 @@ import AustrianLawLean.Alltagsfristen.GenSpaltG
 import AustrianLawLean.Alltagsfristen.GenVG
 import AustrianLawLean.Alltagsfristen.GewO
 import AustrianLawLean.Alltagsfristen.GlBGLaender
+import AustrianLawLean.Alltagsfristen.GrundkaufLaender
 import AustrianLawLean.Alltagsfristen.GutsAngG
 import AustrianLawLean.Alltagsfristen.HDG
 import AustrianLawLean.Alltagsfristen.HEG
@@ -543,6 +544,7 @@ import AustrianLawLean.Alltagsfristen.VlbgPflSchG
 import AustrianLawLean.Alltagsfristen.VOEG
 import AustrianLawLean.Alltagsfristen.VwGG
 import AustrianLawLean.Alltagsfristen.WHLKG
+import AustrianLawLean.Alltagsfristen.WildschadenLaender
 import AustrianLawLean.Alltagsfristen.WrKHG
 import AustrianLawLean.Alltagsfristen.WVRG
 import AustrianLawLean.Alltagsfristen.ZPO
@@ -4896,6 +4898,7 @@ import AustrianLawLean.MedienG.Entschaedigung
 import AustrianLawLean.MedienG.Gegendarstellung
 import AustrianLawLean.MedienG.Impressum
 import AustrianLawLean.MeldeG.Amtswege
+import AustrianLawLean.MeldeG.DiagrammMeldepflicht
 import AustrianLawLean.MeldeG.Meldepflicht
 import AustrianLawLean.Meldepflichten.ASVG16
 import AustrianLawLean.Meldepflichten.Bauen
@@ -7679,6 +7682,7 @@ import AustrianLawLean.WEG.Benuetzungsregelung
 import AustrianLawLean.WEG.Beschluss
 import AustrianLawLean.WEG.BewerberAnsprueche
 import AustrianLawLean.WEG.BewerberGrundbuch
+import AustrianLawLean.WEG.DiagrammBeschluss
 import AustrianLawLean.WEG.Eigentuemergemeinschaft
 import AustrianLawLean.WEG.Eigentuemervertreter
 import AustrianLawLean.WEG.Erloeschen

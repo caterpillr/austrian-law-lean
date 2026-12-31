@@ -1,0 +1,20 @@
+digraph "Bild 7: Wer muss melden?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 7: Wer muss melden?"; labelloc=t; fontname="Helvetica";
+  "wer" [label="Wer nimmt Unterkunft\noder zieht aus?", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.meldender", tooltip="Wer nimmt Unterkunft oder zieht aus?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205592/NOR40205592.html", fillcolor="#dbe9f7"];
+  "sorge" [label="Wohnt das Kind bei oder\nmit jemandem, dem Pflege\nund Erziehung zustehen?", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.meldender", tooltip="Wohnt das Kind bei oder mit jemandem, dem Pflege und Erziehung zustehen?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205592/NOR40205592.html", fillcolor="#f2f2f2"];
+  "selbst" [label="Die Person selbst muss\nmelden. Der Unterkunftgeber\nunterschreibt.", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.meldender", tooltip="Die Person selbst muss melden. Der Unterkunftgeber unterschreibt.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205592/NOR40205592.html", fillcolor="#d0d0d0", peripheries=2];
+  "obs" [label="Melden muss, wer Pflege\nund Erziehung hat.", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.meldender", tooltip="Melden muss, wer Pflege und Erziehung hat.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205592/NOR40205592.html", fillcolor="#d0d0d0", peripheries=2];
+  "ukg" [label="Melden muss der\nUnterkunftgeber.", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.meldender", tooltip="Melden muss der Unterkunftgeber.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205592/NOR40205592.html", fillcolor="#d0d0d0", peripheries=2];
+  "weroffen" [label="Offen: Fragen Sie beim\nMeldeamt und melden Sie\nvorsorglich fristgerecht.", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.meldender", tooltip="Offen: Fragen Sie beim Meldeamt und melden Sie vorsorglich fristgerecht.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205592/NOR40205592.html", fillcolor="#d0d0d0", peripheries=2];
+  "wv" [label="Weiter mit Bild 8\n(Vertretung).", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.meldender", tooltip="Weiter mit Bild 8 (Vertretung).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40205592/NOR40205592.html", fillcolor="#d0d0d0", peripheries=2];
+  "wer" -> "selbst" [label="volljährig und\nentscheidungs-\nfähig"];
+  "wer" -> "sorge" [label="unter 18"];
+  "sorge" -> "obs" [label="ja"];
+  "sorge" -> "ukg" [label="nein"];
+  "sorge" -> "weroffen" [label="unklar"];
+  "wer" -> "wv" [label="volljährig,\nnicht\nentscheidungs-\nfähig"];
+  "wer" -> "weroffen" [label="weiß nicht"];
+}
