@@ -3258,6 +3258,7 @@ import AustrianLawLean.Fragen.OGGewinn
 import AustrianLawLean.Fragen.OldtimerUndAutostrafen
 import AustrianLawLean.Fragen.OoeEnergieeffizienz
 import AustrianLawLean.Fragen.OoeGemeindeMandat
+import AustrianLawLean.Fragen.OoeGemeindeNovelle2027
 import AustrianLawLean.Fragen.OoeJugendschutzAllaussagen
 import AustrianLawLean.Fragen.OoeKinderbetreuung
 import AustrianLawLean.Fragen.OoeLandesbedienstete
@@ -5771,6 +5772,8 @@ import AustrianLawLean.OoeGO.Geschaeftsgang
 import AustrianLawLean.OoeGO.Haushalt
 import AustrianLawLean.OoeGO.Mandat
 import AustrianLawLean.OoeGO.Name
+import AustrianLawLean.OoeGO.Novelle2027
+import AustrianLawLean.OoeGO.Novelle2027Verfahren
 import AustrianLawLean.OoeGO.Sitzung
 import AustrianLawLean.OoeGO.Volksrechte
 import AustrianLawLean.OoeGO.Vorstand

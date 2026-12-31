@@ -2113,6 +2113,7 @@ FRAGEN_GRUPPE = {
     "Bauprodukte": 7,  # AustrianLawLean/Fragen/Bauprodukte.lean (Strafen Wien und Vorarlberg)
     "MesswesenTechnikRest": 6,  # AustrianLawLean/Fragen/MesswesenTechnikRest.lean (Akkreditierung, Normung, Beschuß)
     "OoeRGV": 2,  # AustrianLawLean/Fragen/OoeRGV.lean (Oö. Landes-Reisegebührenvorschrift: Tagesgebühr, Zuteilung, Frist)
+    "OoeGemeindeNovelle2027": 7,  # AustrianLawLean/Fragen/OoeGemeindeNovelle2027.lean (Oö. GemO ab 1. Jänner 2027, LGBl. Nr. 121/2026)
     "StiftungenLaender": 3,  # AustrianLawLean/Fragen/StiftungenLaender.lean (Stiftungsfristen Kärnten und Wien, Prüfgrenze)
     "Kultur": 5,  # AustrianLawLean/Fragen/Kultur.lean (Kulturförderung, Archive und Museen: Steiermark, Kärnten)
     "SanitaetsratWien": 6,  # AustrianLawLean/Fragen/SanitaetsratWien.lean (Wiener Landessanitätsrat: Wiederbestellung, Beschluss, Einberufung)

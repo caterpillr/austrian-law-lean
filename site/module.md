@@ -4579,6 +4579,8 @@
 | [`OoeGO/Haushalt.lean`](AustrianLawLean/OoeGO/Haushalt.lean) | §§ 79, 83, 84, 85, 92, 93 und 106 Oö. GemO (Oberösterreich) | `kassenkredit_nie_ueber_drittel`, `darlehen_bis_drittel_frei`, `ooego_schweigen_genehmigt` |
 | [`OoeGO/Mandat.lean`](AustrianLawLean/OoeGO/Mandat.lean) | §§ 18 bis 20, 22, 23, 30 Oö. GemO | `ooe_verzicht_nicht_vor_einlangen` |
 | [`OoeGO/Name.lean`](AustrianLawLean/OoeGO/Name.lean) | §§ 3, 4a, 5, 16 Oö. GemO | `ooe_erhebung_neue_mehrheit`, `ooe_wappen_vor_fristablauf` |
+| [`OoeGO/Novelle2027.lean`](AustrianLawLean/OoeGO/Novelle2027.lean) | §§ 16, 41, 56, 58, 78, 84, 92 Oö. GemO (ab 1. Jänner 2027) | `vergabe_nie_hoeher`, `verleihung_leichter` |
+| [`OoeGO/Novelle2027Verfahren.lean`](AustrianLawLean/OoeGO/Novelle2027Verfahren.lean) | §§ 20 Abs 4a, 32, 34 Abs 6, 36, 45, 51, 53, 54, 57, 63a Oö. GemO (ab 1. Jänner 2027) | `umlauf_ja_braucht_quorum`, `widerspruch_verhindert` |
 | [`OoeGO/Sitzung.lean`](AustrianLawLean/OoeGO/Sitzung.lean) | §§ 31, 45 Abs 2, 46 Abs 2 bis 4, 54 Abs 3, 64 OÖ GemO | `misstrauen_zwei_drittel` |
 | [`OoeGO/Volksrechte.lean`](AustrianLawLean/OoeGO/Volksrechte.lean) | §§ 38, 38a Abs 3, 38b Oö. GemO | `mindestzahl_monoton`, `initiative_ueber_befragung` |
 | [`OoeGO/Vorstand.lean`](AustrianLawLean/OoeGO/Vorstand.lean) | §§ 24, 31, 31a Oö. GemO | `ooe_direkt_gewaehlt_braucht_volksabstimmung`, `ooe_volksabstimmungstag_beispiel` |
