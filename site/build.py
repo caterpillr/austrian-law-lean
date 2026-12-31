@@ -596,7 +596,7 @@ THEMA_GESETZ = {
     4: "RHPG LuftEG FWBG BSpG ABGB FAGG KSchG VGG PRG VKrG TNG AStG ZivMediatG EO PHG ZaDiG VZKG VersVG KHVG VOEG TKG ECG EKHG EisbBFG MarkSchG NOeFischG OoeFischG BWG ESAEG FMGwG "
        "NOeJagdG OoeJagdG StmkFischG WRG ForstG Naturschutz AWG OoeAWG StmkAWG TirAWG UVPG IGL IGL2027 LMSVG "
        "BgldJagdG StmkJagdG TirJagdG VbgJagdG BgldFischG KtnFischG SbgFischG TirFischG VbgFischG WrFischG SbgJagdG KtnJG WrJagdG BgldBZG KtnBiWG OoeBZG StmkBZG TirBWG VbgBZG",
-    5: "DPMG HalblSchG MusterSchG AktG BAO EStG FinStrG FlexKapGG GenG GesAusG GewO GmbHG IO InvFG KStG KommStG KryptowaehrungsVO UGB UStG UmgrStG SpaltG UmwG WAG KMG BoerseG VAG "
+    5: "WrPSMG DPMG HalblSchG MusterSchG AktG BAO EStG FinStrG FlexKapGG GenG GesAusG GewO GmbHG IO InvFG KStG KommStG KryptowaehrungsVO UGB UStG UmgrStG SpaltG UmwG WAG KMG BoerseG VAG "
        "VbVG VerG WiEReG UWG KartG WettbG PSG StiftEG OeZG BVergG LandesVergabe KtnVergRSG SbgVergKG VbgVergNG BgldVergRSG StmkVergRSG GebG NoVAG MinStG NEHG ALSAG LFAbgabe LandesAbg Einfuhr PakStG FlugAbgG VersStG EKEG URG HAG BgldKFBG "
        "ElAbgG ErdgasAbgG KohleAbgG EnAbgVergG EKBSG EKBFG Energieabgaben TabStG AlkStG BierStG TabMG SchaumwStG KfzStG "
        "WrTanzG OoeTanzG StmkTanzG WKG AKG LWKammer WerbeAbgG KatFG DigiStG StabAbgG MinBestG ZuwAbgG VfGG VwGG BVwAbgV KGG PunzG TAeG ZTG FSchStG TourismusAbg GemeindeAbg AbgEO "
@@ -2590,6 +2590,7 @@ FRAGEN_GRUPPE = {
     "Leistungsbezug": 2,  # AustrianLawLean/Fragen/Leistungsbezug.lean (ASVG §§ 89 bis 111)
     "Pflanzenschutz": 5,  # AustrianLawLean/Fragen/Pflanzenschutz.lean (Vlbg. PflSchG §§ 15, 16, 32; K-LPG §§ 6, 13)
     "PflanzenschutzSteiermark": 5,  # AustrianLawLean/Fragen/PflanzenschutzSteiermark.lean (Stmk. PSMG §§ 3, 5, 6, 22b)
+    "PflanzenschutzBescheinigung": 5,  # AustrianLawLean/Fragen/PflanzenschutzBescheinigung.lean (Wr. PSMG §§ 4, 5, 9e, 10d; Sbg. PSMG §§ 3a, 6)
     "JustizOrganisation": 2,  # AustrianLawLean/Fragen/JustizOrganisation.lean (RPflG; StAG-DV)
     "HeerStrafrecht": 2,  # AustrianLawLean/Fragen/HeerStrafrecht.lean (MilStG 1970 §§ 6 bis 9, 12, 14, 17)
     "BauAbstaendeAufzug": 2,  # AustrianLawLean/Fragen/BauAbstaendeAufzug.lean (Landesrecht: Abstände und Aufzug in OÖ und Sbg)

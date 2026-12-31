@@ -3291,6 +3291,7 @@ import AustrianLawLean.Fragen.PersonalvertretungGemeinde
 import AustrianLawLean.Fragen.PersonalvertretungGemeindeBetrieb
 import AustrianLawLean.Fragen.Personenstand
 import AustrianLawLean.Fragen.Pflanzenschutz
+import AustrianLawLean.Fragen.PflanzenschutzBescheinigung
 import AustrianLawLean.Fragen.PflanzenschutzLaender
 import AustrianLawLean.Fragen.PflanzenschutzSteiermark
 import AustrianLawLean.Fragen.Pflege
@@ -6207,6 +6208,8 @@ import AustrianLawLean.SbgPatEG.Entschaedigung
 import AustrianLawLean.SbgPFG.Foerderung
 import AustrianLawLean.SbgPFG.Fraktionen
 import AustrianLawLean.SbgPFG.Verwendung
+import AustrianLawLean.SbgPSMG.Aufzeichnungen
+import AustrianLawLean.SbgPSMG.Bescheinigung
 import AustrianLawLean.SbgPSMG.Strafen
 import AustrianLawLean.SbgPSMG.Verwendung
 import AustrianLawLean.SbgSBG.Zulassung
@@ -8483,6 +8486,9 @@ import AustrianLawLean.WrParkG.Parkometer
 import AustrianLawLean.WrProstG.Betrieb
 import AustrianLawLean.WrProstG.Querschnitt
 import AustrianLawLean.WrProstG.Verfahren
+import AustrianLawLean.WrPSMG.Aufzeichnungen
+import AustrianLawLean.WrPSMG.Bescheinigung
+import AustrianLawLean.WrPSMG.Massnahmen
 import AustrianLawLean.WrPSMG.Strafen
 import AustrianLawLean.WrPSMG.Verwendung
 import AustrianLawLean.WrSFG.Fristen
