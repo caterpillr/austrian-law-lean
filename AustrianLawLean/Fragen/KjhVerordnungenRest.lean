@@ -18,8 +18,9 @@ open AustrianLawLean.SbgKJHWV
 /-- **Frage:** Ich habe in Kärnten eine Ausbildung zur Elementarpädagogin und möchte in einer Einrichtung der Kinder- und
 Jugendhilfe als Fachkraft arbeiten. Reicht das?
 **Antwort:** Nein, nicht mit dieser Ausbildung allein. Elementar- und Hortpädagogik zählt nach der K-KJHKV nicht als
-Ausbildungsrichtung (§ 3 Abs 5); zehn Jahre Berufserfahrung in der Kinder- und Jugendhilfe reichen aber (§ 3 Abs 7). In Einrichtungen, die auch Kinder bis zum Ende der Volksschule betreuen, gilt sie nach § 8 Abs 1, dort aber
-nur für einen Teil der Fachkräfte (§ 8 Abs 2). -/
+Ausbildungsrichtung (§ 3 Abs 5); andere Wege stehen aber offen: eine psychosoziale Ausbildung mit auf andere Weise erworbenen Kenntnissen (§ 3 Abs 6) oder zehn
+Jahre Berufserfahrung in der Kinder- und Jugendhilfe (§ 3 Abs 7). In Einrichtungen, die auch Kinder bis zum Ende der Volksschule
+betreuen, gilt sie nach § 8 Abs 1, dort aber nur für einen Teil der Fachkräfte (§ 8 Abs 2). -/
 theorem frage_elementarpaedagogik_kaernten :
     allgemeineAusbildung .hochschule .elementarHort false none .offen = .nein := by decide
 
@@ -39,7 +40,7 @@ theorem frage_strafregister_kaernten :
   decide
 
 /-- **Frage:** Darf eine Wohngemeinschaft in Salzburg mit sieben Betreuungsplätzen betrieben werden?
-**Antwort:** Das ist offen. Die Regel sind acht Plätze; weniger zulässig ist es in ländlichen Gebieten mit örtlichem und
+**Antwort:** Offen. Die Regel sind acht Plätze; weniger Plätze sind nur zulässig in ländlichen Gebieten mit örtlichem und
 fachlichem Bedarf oder bei geringfügigen, vorübergehenden Abweichungen (§ 4 Abs 3 lit a). Mit acht Plätzen ist es zulässig. -/
 theorem frage_wg_plaetze_salzburg :
     plaetzeWohngemeinschaft ⟨2026, 6, 1⟩ 7 .offen .nein = some .offen ∧

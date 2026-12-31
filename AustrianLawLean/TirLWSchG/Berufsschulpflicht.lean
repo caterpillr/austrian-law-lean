@@ -23,8 +23,8 @@ Zitate:
 
 ## Geltungsbeginn
 
-`ergebnisAm` gibt vor dem 1. September 2025 `none`, weil die Fassung von § 12 erst mit diesem Tag gilt. Für die Zeit davor steht
-die Vorfassungen im RIS sind hier nicht gelesen.
+`ergebnisAm` gibt vor dem 1. September 2025 `none`, weil die Fassung von § 12 erst mit diesem Tag gilt. Die
+Vorfassungen im RIS sind hier nicht gelesen.
 
 ## Rechtsprechung
 

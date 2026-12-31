@@ -33,14 +33,14 @@ theorem frage_sbg_lehrling_ohne_ausnahme :
 theorem frage_sbg_fachschule :
     ergebnis ⟨true, true, false, false, false, .offen⟩ = .erfuelltDurchFachschule := rfl
 
-/-- **Frage:** Ich bin Lehrling, habe einen dem Berufsschul-Lehrplan entsprechenden oder mindestens gleichwertigen Unterricht mit
+/-- **Frage:** Ich bin in Salzburg Lehrling in der Land- und Forstwirtschaft, habe einen dem Berufsschul-Lehrplan entsprechenden oder mindestens gleichwertigen Unterricht mit
     Erfolg besucht und ein Ansuchen bei der Schulbehörde gestellt. Muss mich die Schulbehörde befreien?
     **Antwort:** Ja, insoweit, als der Unterricht gleichwertig ist. Bis zur Befreiung besteht die Pflicht weiter (§ 25 Abs 3
     Salzburger Landwirtschaftliches Schulgesetz 2018). -/
 theorem frage_sbg_gleichwertig :
     ergebnis ⟨true, false, true, true, false, .nein⟩ = .befreiungGeboten := rfl
 
-/-- **Frage:** Ich habe den gleichwertigen Unterricht mit Erfolg besucht, aber noch kein Ansuchen gestellt. Bin ich befreit?
+/-- **Frage:** Ich bin in Salzburg Lehrling in der Land- und Forstwirtschaft und habe einen gleichwertigen Unterricht mit Erfolg besucht, aber noch kein Ansuchen gestellt. Bin ich befreit?
     **Antwort:** Nein, ohne Ansuchen greift die Befreiung nach § 25 Abs 3 nicht (Salzburger Landwirtschaftliches Schulgesetz 2018).
     Die Pflicht besteht. -/
 theorem frage_sbg_ohne_ansuchen :

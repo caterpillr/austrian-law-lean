@@ -41,26 +41,26 @@ theorem frage_innsbruck_aufloesung_tagesordnung :
     Sitzung.aufloesungZurAbstimmungW false = .nein ∧ Sitzung.zusatzZurAbstimmungW false 30 0 30 = .ja := by
   decide +kernel
 
-/-- **Frage:** Kann in Innsbruck (Tirol) der Stadtsenat nach dem Anspruch der Wählergruppe auf die fünfte weitere Stelle nur vier weitere Mitglieder haben?
-    **Antwort:** Nein. Mit Anspruch auf die fünfte Stelle sind fünf oder sechs weitere Mitglieder vorgesehen (§ 11 lit a). -/
+/-- **Frage:** Die Wählergruppe des Bürgermeisters von Innsbruck (Tirol) hat erst auf die fünfte weitere Stelle im Stadtsenat Anspruch. Darf der Gemeinderat die Zahl der weiteren Mitglieder mit vier festsetzen?
+    **Antwort:** Nein. Dann sind fünf oder sechs weitere Mitglieder festzusetzen (§ 11 lit a Innsbrucker Stadtrecht 1975). Dasselbe gilt für die Wählergruppe der Person, die in der engeren Wahl des Bürgermeisters unterlegen ist. -/
 theorem frage_innsbruck_stadtsenat_fuenfter :
     Gemeinderat.weitereStadtraeteW .fuenfterWeiterer 4 = .nein ∧ Gemeinderat.weitereStadtraeteW .fuenfterWeiterer 5 = .ja := by
   decide +kernel
 
-/-- **Frage:** Darf ein Kind mit besonderen Erziehungsansprüchen in Steiermark in einen Heilpädagogischen Kindergarten aufgenommen werden, wenn ein Platz frei und der Besuch zumutbar ist, aber noch kein rechtskräftiger Bescheid nach dem Steiermärkischen Behindertengesetz vorliegt?
+/-- **Frage:** Darf ein Kind mit besonderen Erziehungsansprüchen in der Steiermark in einen Heilpädagogischen Kindergarten aufgenommen werden, wenn ein Platz frei und der Besuch zumutbar ist, aber noch kein rechtskräftiger Bescheid nach dem Steiermärkischen Behindertengesetz vorliegt?
     **Antwort:** Nein. Der Bescheid ist für diese Kinder eine Voraussetzung (§ 2 Abs 2 des Organisationsstatuts). Liegt er vor, steht der Aufnahme nichts entgegen; entscheiden muss der Erhalter (§ 2 Abs 3). -/
 theorem frage_stmk_bescheid_fehlt :
     Organisation.keinAufnahmehindernisW .ja true true false false = .nein ∧
       Organisation.keinAufnahmehindernisW .ja true true true false = .ja := by
   decide +kernel
 
-/-- **Frage:** Darf der Erhalter eines Heilpädagogischen Kindergartens in Steiermark Kindergartenpädagoginnen ohne Sonderausbildung befristet einsetzen, obwohl eine Sonderkindergartenpädagogin zur Verfügung steht?
+/-- **Frage:** Darf der Erhalter eines Heilpädagogischen Kindergartens in der Steiermark Kindergartenpädagoginnen ohne Sonderausbildung befristet einsetzen, obwohl eine Sonderkindergartenpädagogin zur Verfügung steht?
     **Antwort:** Nein. Die befristete Verwendung setzt voraus, dass keine Sonderpädagogin zur Verfügung steht (§ 4 Abs 2 Satz 1), und braucht die Bewilligung der Landesregierung. -/
 theorem frage_stmk_befristet_verfuegbar :
     Organisation.befristetW true false = .nein := by
   decide +kernel
 
-/-- **Frage:** Reichen in Steiermark sieben Stunden ärztliches Fachpersonal im Monat für eine kooperative Gruppe?
+/-- **Frage:** Stehen einer kooperativen Gruppe in einem Heilpädagogischen Kindergarten in der Steiermark sieben Stunden ärztliches Fachpersonal im Monat zu?
     **Antwort:** Nein, nach der hier gewählten Lesart. Das Kontingent sind sechs Stunden im Monat (§ 6 Abs 1 lit a des Organisationsstatuts). Das Modell liest es als Höchstmenge; der Text sagt das nicht ausdrücklich. -/
 theorem frage_stmk_aerztlich_monat :
     Organisation.innerhalbKontingentW .kooperativ .arzt 6 .monat = .ja ∧
