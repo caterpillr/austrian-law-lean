@@ -53,7 +53,8 @@ Treffer. Die Entscheidungstexte sind nicht durchsucht.
 ## Geltungsbeginn
 
 § 6a und § 19 gelten in der gerechneten Fassung seit 18. November 2023, § 21a seit 1. September 2025; davor geben die
-Funktionen `none` (frühere Fassungen nicht gelesen).
+Prüffunktionen `none` (frühere Fassungen nicht gelesen); `wirksamZum` rechnet nur den Monatsletzten, den `aufloesung` nach dieser Prüfung
+verwendet.
 
 ## Befunde
 
