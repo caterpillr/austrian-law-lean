@@ -7,7 +7,7 @@ import AustrianLawLean.ASVG.RehaKur154a
 Fassung: RIS, geltende Fassung am 31. Dezember 2026, CC BY 4.0. Gesetzesnummer `10008422`. GSVG § 95 (`NOR40178464`),
 § 96 (`NOR40034694`), § 96a (`NOR12098575`), § 97 (`NOR40061380`), § 98 (`NOR40174394`), § 98a (`NOR40015883`),
 § 99 (`NOR12116034`), § 99a (`NOR40210903`). BGBl. I Nr. 147/2026 ändert diese Paragraphen nicht. Dazu die SVS-Satzung
-(2024 in der Fassung 2026, AVSV Nr. 67/2025 und 22/2026, und 2027, AVSV Nr. 83/2026), §§ 11, 12, 21, 31.
+(2024 in der Fassung 2026, AVSV Nr. 67/2025 und 22/2026, und 2027, AVSV Nr. 83/2026), §§ 11, 12, 21, 31, 32.
 
 Zitate:
 * **§ 95 Abs 3 GSVG:** „nicht durch die Notwendigkeit ärztlicher Behandlung bedingt, so wird sie nicht gewährt“.
@@ -76,7 +76,7 @@ Keine Rechtsauskunft. Siehe README.
 `registrierung`, `gehoertDazu` und `reha` sind Weiterleitungen ohne gültigen Mutanten.
 -/
 
--- Modultabelle: §§ 95 bis 99a GSVG, SVS-Satzung §§ 12, 21, 31, OGH RS0109901, RS0109902, RS0109903 | `gsvg_pflegefall_nein`, `gsvg_hkp_vier_wochen`, `gsvg_zuschuss_unvertraglich`, `gsvg_reha_zuzahlung_2027`
+-- Modultabelle: §§ 95 bis 99a GSVG, SVS-Satzung §§ 12, 21, 31, 32, OGH RS0109901, RS0109902, RS0109903 | `gsvg_pflegefall_nein`, `gsvg_hkp_vier_wochen`, `gsvg_zuschuss_unvertraglich`, `gsvg_reha_zuzahlung_2027`
 
 set_option autoImplicit false
 
@@ -120,21 +120,25 @@ theorem gsvg_hkp_vor_spital :
 
 /-! ## § 96: Gebührenklasse -/
 
-/-- § 96 Abs 1 und Abs 2 Satz 1 und 3 mit Satzung § 31: Kostenersatz für Sondergebühren in der Sonderklasse (Cent). Nur für
-    Versicherte, die ärztliche Hilfe nur als Geldleistung nach § 85 Abs 2 lit c erhalten; nach dem Vergütungstarif,
-    höchstens 80 Prozent der Rechnung. Sonst ist die allgemeine Gebührenklasse die Sachleistung.
+/-- § 96 Abs 1 und Abs 2 Satz 1 und 3 mit Satzung §§ 31, 32: Kostenersatz für Sondergebühren in der Sonderklasse (Cent).
+    Für Versicherte, die ärztliche Hilfe nur als Geldleistung nach § 85 Abs 2 lit c erhalten, und für jene, die diese
+    Leistung nach § 85a gewählt oder beibehalten haben (`option85a`; die Wartezeit des Satzes 4 rechnet
+    `sonderklasseNachOption`, vor ihrem Ablauf ist die Eingabe `nein`). Nach dem Vergütungstarif, höchstens 80 Prozent der
+    Rechnung. Sonst ist die allgemeine Gebührenklasse die Sachleistung.
     @key p96/abs1
     @key p96/abs2/satz1
     @key p96/abs2/satz3 -/
-def sonderklasseErsatz (nurGeldleistungBeiAerztlicherHilfe : Wertung) (tarifbetrag rechnung : Nat) : Option Nat :=
-  match nurGeldleistungBeiAerztlicherHilfe with
+def sonderklasseErsatz (nurGeldleistungBeiAerztlicherHilfe option85a : Wertung) (tarifbetrag rechnung : Nat) :
+    Option Nat :=
+  match oder nurGeldleistungBeiAerztlicherHilfe option85a with
   | ja => some (Nat.min tarifbetrag (rechnung * 80 / 100))
   | nein => some 0
   | offen => none
 
 theorem gsvg_sonderklasse :
-    sonderklasseErsatz ja 100000 100000 = some 80000 ∧ sonderklasseErsatz ja 50000 100000 = some 50000 ∧
-    sonderklasseErsatz nein 50000 100000 = some 0 ∧ sonderklasseErsatz offen 50000 100000 = none := by decide
+    sonderklasseErsatz ja nein 100000 100000 = some 80000 ∧ sonderklasseErsatz ja nein 50000 100000 = some 50000 ∧
+    sonderklasseErsatz nein ja 100000 100000 = some 80000 ∧ sonderklasseErsatz nein nein 50000 100000 = some 0 ∧
+    sonderklasseErsatz offen nein 50000 100000 = none ∧ sonderklasseErsatz nein offen 50000 100000 = none := by decide
 
 /-- § 96 Abs 2 Satz 4: Bei einer Option auf Geldleistungen (§ 85a Abs 1 Z 1 oder 2) entsteht der Anspruch erst nach sechs
     Monaten; die Frist verkürzt sich um einen unmittelbar davor bestandenen Anspruch auf Geldleistungen. Die Regeln des
