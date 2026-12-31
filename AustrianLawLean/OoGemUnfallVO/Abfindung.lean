@@ -18,7 +18,7 @@ Wortlaut (RIS, Landesrecht):
   der Tag der Zustimmung des Versehrten gemäß § 29 Abs. 1 … beziehungsweise der Tag der Antragstellung gemäß § 29 Abs. 2 …“
 
 Die Tabelle ist aus dem HTML des RIS übernommen; Zeilen und Spalten sind dort eindeutig. Die Zeile „unter 25
-Jahren“ endet nach der Spalte „mehr als 6 Jahre“. Das Landesgesetzblatt Nr. 3/1972 selbst ist nicht gelesen.
+Jahren“ endet nach der Spalte ‚mehr als 6 Jahre‘. Das Landesgesetzblatt Nr. 3/1972 selbst ist nicht gelesen.
 
 ## Geltungsbeginn
 
@@ -26,8 +26,8 @@ Jahren“ endet nach der Spalte „mehr als 6 Jahre“. Das Landesgesetzblatt Nr
 Kraft; das RIS führt sie ab 3. Februar 1972. Angewendet wurde sie als Verordnung zu § 29 des Gemeinde-
 Unfallfürsorgegesetzes (Gesetzesnummer 10000089). Seit 1. Oktober 2009 (LGBl. Nr. 68/2009) verweist § 29 Abs 3
 (`LOO40009783`) nicht mehr auf eine Verordnung der Landesregierung, sondern auf BGBl. II Nr. 245/1999, und die
-Absätze 1 und 2, die die Verordnung nennt, regeln heute die Neufestsetzung. Die Funktionen dieses Moduls rechnen
-daher nur für Stichtage vom 3. Februar 1972 bis 30. September 2009. Die Verordnung steht im RIS weiter als geltend;
+Absätze 1 und 2, die die Verordnung nennt, regeln heute die Neufestsetzung. `abfindungCent` rechnet
+daher nur für Stichtage vom 3. Februar 1972 bis 30. September 2009; `faktorZehntel` liest bloß die Tabelle. Die Verordnung steht im RIS weiter als geltend;
 das Übergangsrecht der Novelle ist nicht gelesen (Näheres in `OoGemUnfallVO.Voraussetzungen`).
 
 ## Modell
@@ -35,7 +35,7 @@ das Übergangsrecht der Novelle ist nicht gelesen (Näheres in `OoGemUnfallVO.Vo
 * Alter: vollendete Lebensjahre am Stichtag, nach `Datum.lebensalter` (ab Beginn des Geburtstags; Lesart des
   Geburtstags nach § 903 ABGB, siehe `Grundlagen/Lebensalter.lean`).
 * Verflossene Zeit: Kalenderjahre seit dem Unfall (`Datum.plusJahre`; ist der Tag im Zieljahr nicht vorhanden,
-  endet das Jahr am letzten Tag des Monats). Grenzen „mehr als 2 Jahre“ usw. sind Lesart.
+  endet das Jahr am letzten Tag des Monats). Grenzen ‚mehr als 2 Jahre‘ usw. sind Lesart.
 * Stichtag ist Eingabe: der Tag der Zustimmung (§ 29 Abs 1) oder der Antragstellung (§ 29 Abs 2), jeweils in der
   Fassung bis 30. September 2009. Die Voraussetzungen prüft `OoGemUnfallVO.abfindbar`.
 * Jahresausmaß: 14 × Monatsbetrag ohne Zuschüsse und Wohnungsbeihilfe (§ 1 Z 2); der Monatsbetrag ist Eingabe
@@ -65,7 +65,7 @@ Gemeinde-Unfallfürsorgegesetz“ hat bei Vwgh, Lvwg und Vfgh keinen Rechtssatz 
 ## Nicht modelliert
 
 * Der Stichtag ist Eingabe (§ 2). Voraussetzungen und Wirkung der Abfindung stehen in
-  `OoGemUnfallVO.Voraussetzungen`; BGBl. II Nr. 245/1999, der Maßstab seit 1. Oktober 2009, ist nicht gelesen.
+  `OoGemUnfallVO.Voraussetzungen`; BGBl. II Nr. 245/1999, der Maßstab seit 1. Oktober 2009 für Renten bis 25 %, ist nicht gelesen.
 * Zuschüsse und Wohnungsbeihilfe sowie die Zusatzrente für Schwerversehrte: nur als Teil des Monatsbetrags
   (Eingabe), nicht selbst berechnet.
 * Die Berechnung der Versehrtenrente selbst (Gemeinde-Unfallfürsorgegesetz, nicht in diesem Paket).
@@ -118,8 +118,8 @@ def zeile : Altersklasse → List (Option Nat)
   | .v60 => [some 59, some 63, some 66, some 69, some 72, some 75]
   | .v65 => [some 57, some 58, some 58, some 59, some 59, some 60]
 
-/-- Zeitklasse seit dem Unfall am Stichtag (§ 2). Vor dem Unfall: `none`. Grenzen: „bis zwei Jahre“ ist
-    `stichtag ≤ unfall + 2 Jahre`, „mehr als 2 bis 4“ ist `unfall + 2 Jahre < stichtag ≤ unfall + 4 Jahre` usw.
+/-- Zeitklasse seit dem Unfall am Stichtag (§ 2). Vor dem Unfall: `none`. Grenzen: ‚bis zwei Jahre‘ ist
+    `stichtag ≤ unfall + 2 Jahre`, ‚mehr als 2 bis 4‘ ist `unfall + 2 Jahre < stichtag ≤ unfall + 4 Jahre` usw.
     (Die Zählung der Jahre ist Lesart, siehe Kopf.) -/
 def zeitklasse (unfall stichtag : Datum) : Option Zeitklasse :=
   if Datum.lt stichtag unfall then none
@@ -135,11 +135,11 @@ def altersklasse (alter : Nat) : Altersklasse :=
   altersklassen.getD (if alter < 25 then 0 else min 9 (1 + (alter - 25) / 5)) .v65
 
 /-- Der Faktor der Tabelle in Zehnteln (§ 1 Z 1), `none` wenn der Text für diese Zeile und Spalte nichts nennt
-    oder der Stichtag vor dem Unfall liegt.
+    der Stichtag vor dem Unfall oder der Unfall vor der Geburt liegt.
 
     @key 10000096/p1/z1 -/
 def faktorZehntel (geb unfall stichtag : Datum) : Option Nat :=
-  if Datum.lt stichtag geb then none else
+  if Datum.lt stichtag geb || Datum.lt unfall geb then none else
   match zeitklasse unfall stichtag with
   | none => none
   | some z => (zeile (altersklasse (Datum.lebensalter geb stichtag))).getD z.idx none
@@ -191,26 +191,26 @@ example : faktorZehntel ⟨2000, 1, 1⟩ ⟨2013, 1, 1⟩ ⟨2023, 6, 1⟩ = non
 /- Beispiel für Rundung: 1 Cent Monatsbetrag, Faktor 6,8 → 14 × 68 / 10 = 95,2 Cent, also `none`. -/
 example : abfindungCent 1 ⟨1975, 1, 1⟩ ⟨2008, 1, 1⟩ ⟨2009, 6, 1⟩ = none := by decide
 
-/-! ## Sätze
+/-! ## Sätze -/
 
-Konsistenzsatz der Tabelle: In jeder Zeile nimmt der Faktor mit der verflossenen Zeit nicht ab (über die
+/-- Konsistenzsatz der Tabelle: In jeder Zeile nimmt der Faktor mit der verflossenen Zeit nicht ab (über die
 Zahlen, die der Text nennt). Das ist eine Eigenschaft der Tabelle, kein Rechtssatz. -/
 theorem zeile_zeit_nicht_fallend :
     ∀ a ∈ altersklassen, List.Pairwise (· ≤ ·) ((zeile a).filterMap id) := by
   decide
 
-/- Konsistenzsatz der Tabelle: In jeder Spalte nimmt der Faktor mit dem Alter nicht zu (über die Zahlen,
+/-- Konsistenzsatz der Tabelle: In jeder Spalte nimmt der Faktor mit dem Alter nicht zu (über die Zahlen,
     die der Text nennt). Das ist eine Eigenschaft der Tabelle, kein Rechtssatz. -/
 theorem spalte_alter_nicht_steigend :
     ∀ j, j < 6 → List.Pairwise (· ≥ ·) ((spalte j).filterMap id) := by
   decide
 
-/- Vor dem Unfall gibt es keine Zeitklasse: der Stichtag liegt vor dem Unfall, also kein Faktor. -/
+/-- Vor dem Unfall gibt es keine Zeitklasse: der Stichtag liegt vor dem Unfall, also kein Faktor. -/
 theorem faktor_vor_unfall (geb unfall stichtag : Datum) (h : Datum.lt stichtag unfall = true) :
     faktorZehntel geb unfall stichtag = none := by
   simp [faktorZehntel, zeitklasse, h]
 
-/-- Ab dem 1. Oktober 2009 rechnet das Modell für keinen Menschen, keinen Unfall und keinen Betrag nach der
+/-- Ausgewiesen (entfaltet die Definition): Ab dem 1. Oktober 2009 rechnet das Modell für keinen Menschen, keinen Unfall und keinen Betrag nach der
     Tabelle. -/
 theorem abfindungCent_seit_2009 (betrag : Nat) (geb unfall stichtag : Datum)
     (h : Datum.lt stichtag ⟨2009, 10, 1⟩ = false) : abfindungCent betrag geb unfall stichtag = none := by
