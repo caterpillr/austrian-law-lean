@@ -100,6 +100,13 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder)
 
 /-- Beginn der modellierten Fassung der §§ 43a bis 43g (LGBl Nr 37/2025).
+@nicht-modelliert p43/abs2: Gesondertes Verfahren; Ermessen.
+@nicht-modelliert p43/abs3: Hauptverhandlung; Verfahrenshandlung.
+@nicht-modelliert p43/abs4: Veröffentlichung des Planes und Entscheidung nach Einwendungen (nicht eigens modelliert).
+@nicht-modelliert p43/abs5: Genehmigung von Übereinkommen; Wertungen.
+@nicht-modelliert p43/abs6: Haupturkunde; Verfahrenshandlung.
+@nicht-modelliert p43/abs7: Mitteilung und grundbücherliche Durchführung.
+@nicht-modelliert p46/abs2: Ausschluss des Reichsforstgesetzes.
 @nicht-modelliert p26/abs2: Zielvorgabe („womöglich“); kein Maßstab in Zahlen.
 @nicht-modelliert p26/abs3: Außerordentliche Bezüge sind nach Menge und Zeit zu bestimmen; keine Zahl im Gesetz.
 @nicht-modelliert p43a/abs1: Aufgabe der Prüfung.
