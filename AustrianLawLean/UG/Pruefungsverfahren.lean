@@ -45,7 +45,23 @@ Ausnahmen beim Vervielfältigen rechnet es nach der heutigen Fassung.
 
 ## Rechtsprechung
 
-Siehe `reviews/`, Abschnitt Rechtsprechung im Paketbericht.
+VwGH, Rechtssätze (31. Dezember 2026):
+* RS 2009/10/0191 (21. 5. 2012): § 79 Abs 1 ermöglicht eine Kontrolle im Hinblick auf »Exzesse«; als Kriterium für
+  Verfahrensmängel gilt, ob der Mangel das Prüfungsergebnis beeinflussen konnte.
+* RS 2013/10/0266 (30. 1. 2014): Ein schwerer Mangel liegt etwa vor, wenn bei einer kommissionellen mündlichen
+  Prüfung der Senat nicht durchgehend anwesend ist, wenn ein prüfungsunfähiger Kandidat beurteilt oder Zuständigkeits-
+  oder Verfahrensvorschriften verletzt werden. Eine durch Anspannung hervorgerufene Beeinträchtigung genügt in der
+  Regel nicht. Prüfungsunfähig ist nur, wer am Prüfungsgeschehen überhaupt nicht mehr teilnehmen kann.
+* RS 2007/10/0187 (31. 3. 2009): Fehlende Begründung im Protokoll und Protokollführung durch ein anderes
+  Kommissionsmitglied sind kein schwerer Mangel.
+* RS Ro 2014/10/0061 (24. 2. 2016): § 79 Abs 1 »stellt seinem Wortlaut nach auf Prüfungen, nicht aber auf
+  wissenschaftliche Arbeiten ab.«
+* RS Ro 2020/10/0025 (20. 8. 2021): Mängel sind rechtlich irrelevant, führen zur Entfernung der Beurteilung oder
+  machen die Prüfung absolut nichtig; letzteres bei Mängeln jenseits der Schwelle des schweren Mangels. Dass § 73
+  Abs 3 nicht der einzige Fall absoluter Nichtigkeit ist, rechnet das Modell nicht.
+
+Die Rechtssätze 2009 bis 2021 betreffen auch die frühere Frist von zwei Wochen; die Aussagen zum schweren Mangel
+hängen nicht an ihr.
 
 ## Befunde
 
@@ -62,7 +78,7 @@ Siehe `reviews/`, Abschnitt Rechtsprechung im Paketbericht.
 
 * Ob der Antrag an einem Samstag, Sonntag oder Feiertag nach dem rechnerischen Fristende noch rechtzeitig ist, sagt das
   UG nicht; das Modell rechnet beide Lesarten (mit und ohne § 33 Abs 2 AVG) und antwortet dazwischen `offen`.
-* Ob ein Mangel schwer ist und ob er glaubhaft gemacht wurde, sind Wertungen.
+* Ob ein Mangel schwer ist und ob er glaubhaft gemacht wurde, sind Wertungen; die Rechtsprechung dazu steht oben.
 * Ob die Stelle der Universität die Frist als verfahrensrechtlich oder materiellrechtlich versteht, ist nicht
   entschieden; das Ergebnis am Wochenende bleibt deshalb `offen`.
 
@@ -106,19 +122,24 @@ inductive Aufhebung where
   | offen
   deriving DecidableEq, Repr
 
+/-- Ab dem Studienjahr 2022/23 gilt die Fassung BGBl. I Nr. 93/2021 des § 79 Abs 1 (§ 143 Abs 76); davor war die
+    Antragsfrist kürzer (zwei Wochen, VwGH Ro 2014/10/0062). -/
+def fassungAbs1 : Datum := ⟨2022, 10, 1⟩
+
 /-- § 79 Abs 1 Satz 3: rechtzeitig innerhalb von vier Wochen ab Bekanntgabe der Beurteilung. Bis zum 28. Tag `ja`,
-    bei Ende an einem freien Tag danach `offen`, dann `nein`.
+    bei Ende an einem freien Tag danach `offen`, dann `nein`. Vor `fassungAbs1` und vor der Bekanntgabe `offen`.
     * @key 20002128/p79/abs1/satz3 -/
 def antragFrist (bekanntgabe antrag : Datum) : Wertung :=
-  if Datum.lt antrag bekanntgabe then .offen
+  if Datum.lt bekanntgabe fassungAbs1 || Datum.lt antrag bekanntgabe then .offen
   else rechtzeitigMitOderOhneVerschiebung (bekanntgabe.plusTage 28) antrag
 
-/-- § 79 Abs 1 Satz 1 und 2: Aufhebung einer Prüfung. `antragsberechtigt`: Studierende oder Studierender, oder die
-    Zulassung ist nach § 68 Abs 1 Z 3 erloschen.
+/-- § 79 Abs 1 Satz 1 und 2: Aufhebung einer Prüfung. `pruefung`: es geht um eine Prüfung, nicht um eine
+    wissenschaftliche oder künstlerische Arbeit (VwGH Ro 2014/10/0061: „stellt seinem Wortlaut nach auf Prüfungen“).
+    `antragsberechtigt`: Studierende oder Studierender, oder die Zulassung ist nach § 68 Abs 1 Z 3 erloschen.
     * @key 20002128/p79/abs1/satz1
     * @key 20002128/p79/abs1/satz2 -/
-def aufhebung (negativ antragsberechtigt : Bool) (fristgerecht schwererMangel glaubhaft : Wertung) : Aufhebung :=
-  if !negativ then .keinWeg
+def aufhebung (pruefung negativ antragsberechtigt : Bool) (fristgerecht schwererMangel glaubhaft : Wertung) : Aufhebung :=
+  if !pruefung || !negativ then .keinWeg
   else if !antragsberechtigt || fristgerecht = .nein then .unzulaessig
   else match Wertung.und fristgerecht (Wertung.und schwererMangel glaubhaft) with
     | .ja => .aufzuheben
@@ -233,16 +254,20 @@ def elektronischeEinsicht : Fragenart → Wertung
 /-! ## Sätze und Beispiele -/
 
 /-- Befund: Eine positiv beurteilte Prüfung wird nach § 79 Abs 1 nie aufgehoben. -/
-theorem positive_nicht_anfechtbar (a : Bool) (f m g : Wertung) : aufhebung false a f m g = .keinWeg := by
+theorem positive_nicht_anfechtbar (p a : Bool) (f m g : Wertung) : aufhebung p false a f m g = .keinWeg := by
+  simp [aufhebung]
+
+/-- Befund: Für wissenschaftliche und künstlerische Arbeiten gibt es die Aufhebung nach § 79 Abs 1 nicht. -/
+theorem arbeit_nicht_anfechtbar (n a : Bool) (f m g : Wertung) : aufhebung false n a f m g = .keinWeg := by
   simp [aufhebung]
 
 /-- Befund: Ist die Frist versäumt, hilft auch ein schwerer Mangel nichts. -/
-theorem antrag_nach_vier_wochen (m g : Wertung) : aufhebung true true .nein m g = .unzulaessig := by
+theorem antrag_nach_vier_wochen (m g : Wertung) : aufhebung true true true .nein m g = .unzulaessig := by
   simp [aufhebung]
 
 /-- Befund: Aufzuheben ist nur, wenn Frist, Mangel und Glaubhaftmachung alle feststehen. -/
 theorem aufzuheben_gdw (f m g : Wertung) :
-    aufhebung true true f m g = .aufzuheben ↔ f = .ja ∧ m = .ja ∧ g = .ja := by
+    aufhebung true true true f m g = .aufzuheben ↔ f = .ja ∧ m = .ja ∧ g = .ja := by
   cases f <;> cases m <;> cases g <;> decide
 
 /-- Befund: Die Antrittsarten und ihre Anrechnung. -/
@@ -261,15 +286,17 @@ theorem einsicht_frist :
 example :
     antragFrist ⟨2027, 3, 1⟩ ⟨2027, 3, 29⟩ = .ja ∧ antragFrist ⟨2027, 3, 1⟩ ⟨2027, 3, 30⟩ = .offen ∧
     antragFrist ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ = .nein ∧ antragFrist ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = .offen ∧
-    antragFrist ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = .ja ∧ antragFrist ⟨2027, 1, 4⟩ ⟨2027, 2, 2⟩ = .nein := by
+    antragFrist ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = .ja ∧ antragFrist ⟨2027, 1, 4⟩ ⟨2027, 2, 2⟩ = .nein ∧
+    antragFrist ⟨2022, 9, 30⟩ ⟨2022, 10, 3⟩ = .offen ∧ antragFrist ⟨2022, 10, 3⟩ ⟨2022, 10, 3⟩ = .ja ∧
+    antragFrist ⟨2022, 10, 1⟩ ⟨2022, 10, 3⟩ = .ja := by
   decide +kernel
 
 /-- Beispiele zur Aufhebung: jeder Ausgang. -/
 example :
-    aufhebung true true .ja .ja .ja = .aufzuheben ∧ aufhebung true true .ja .nein .ja = .abzuweisen ∧
-    aufhebung true true .ja .ja .nein = .abzuweisen ∧ aufhebung true false .ja .ja .ja = .unzulaessig ∧
-    aufhebung true true .offen .ja .ja = .offen ∧ aufhebung true true .ja .offen .ja = .offen ∧
-    aufhebung false true .ja .ja .ja = .keinWeg := by
+    aufhebung true true true .ja .ja .ja = .aufzuheben ∧ aufhebung true true true .ja .nein .ja = .abzuweisen ∧
+    aufhebung true true true .ja .ja .nein = .abzuweisen ∧ aufhebung true true false .ja .ja .ja = .unzulaessig ∧
+    aufhebung true true true .offen .ja .ja = .offen ∧ aufhebung true true true .ja .offen .ja = .offen ∧
+    aufhebung true false true .ja .ja .ja = .keinWeg ∧ aufhebung false true true .ja .ja .ja = .keinWeg := by
   decide
 
 /-- Beispiele für den Abbruch, den Zutritt und die schriftlichen Gründe. -/

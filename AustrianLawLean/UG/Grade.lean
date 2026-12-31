@@ -37,7 +37,15 @@ Plagiat und Ghostwriting) ist nicht Teil dieses Moduls.
 
 ## Rechtsprechung
 
-Siehe den Paketbericht in `reviews/`.
+VwGH, Rechtssatz (31. Dezember 2026), zur Fassung vor BGBl. I Nr. 50/2024:
+* RS 2008/10/0088 (11. 12. 2009): »Ein "Erschleichen" der Beurteilung einer Arbeit ist anzunehmen, wenn in
+  Täuschungsabsicht wesentliche Teile der Arbeit ohne entsprechende Hinweise abgeschrieben wurden«; wesentlich, wenn
+  der Verfasser damit rechnen musste, dass die Arbeit bei entsprechenden Hinweisen nicht positiv oder schlechter
+  beurteilt worden wäre.
+* RS 2007/10/0145 (26. 9. 2011): Nichtigerklärung und Aufhebung sind keine Strafen, sondern stellen den Zustand vor der
+  Erschleichung wieder her.
+
+Das Modell übernimmt diese Schwelle nicht als Regel: Ob ein Grad durch ein Plagiat erschlichen wurde, bleibt Wertung.
 
 ## Befunde
 

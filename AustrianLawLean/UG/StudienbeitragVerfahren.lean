@@ -42,7 +42,9 @@ Stand 31. Dezember 2026. Die Änderung des § 91 Abs 1 Z 3 und 4 durch BGBl. I N
 
 ## Rechtsprechung
 
-Siehe den Paketbericht in `reviews/`.
+VwGH, Rechtssatz (31. Dezember 2026): RS 2011/10/0179 (9. 12. 2013) sieht die Frist für den Antrag auf Rückzahlung
+nach § 2b Abs 3 StubeiV 2004 (Vorgängerverordnung) als materiellrechtlich an. Auf die heutige Verordnung ist das nicht
+ohne Weiteres übertragen; das Modell gibt nur den Tag aus und rechnet keine Verschiebung.
 
 ## Befunde
 
