@@ -10,7 +10,7 @@ keine Rechtsaussage.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Fassung des Gesetzestextes: 2026-12-21
+-- Fassung des Gesetzestextes: 2027-01-01
 
 namespace AustrianLawLean.StPO.DiagrammVerweiseDaten
 
@@ -232,7 +232,7 @@ def verweise : List Verweis :=
     { von := "h17", nach := "h8", anzahl := 1, beispiel := "§ 375 → § 115" },
     { von := "h17", nach := "h14", anzahl := 2, beispiel := "§ 366 → § 260" },
     { von := "h18", nach := "h3", anzahl := 4, beispiel := "§ 381 → § 56" },
-    { von := "h18", nach := "h4", anzahl := 6, beispiel := "§ 381 → § 66b" },
+    { von := "h18", nach := "h4", anzahl := 5, beispiel := "§ 381 → § 66b" },
     { von := "h18", nach := "h8", anzahl := 4, beispiel := "§ 381 → § 111" },
     { von := "h18", nach := "h10", anzahl := 1, beispiel := "§ 393a → § 196a" },
     { von := "h18", nach := "h12", anzahl := 1, beispiel := "§ 393a → § 215" },
