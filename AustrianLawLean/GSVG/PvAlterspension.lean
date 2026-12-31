@@ -263,12 +263,13 @@ theorem gsvg_hoeherversicherung_ende :
     hoeherversicherungsbetragGebuehrt ⟨2026, 6, 1⟩ false true true false = false ∧
     hoeherversicherungsbetragGebuehrt ⟨2026, 6, 1⟩ true true false true = true := by decide
 
-/-- Erster Faktor (Lebensalter in vollendeten Jahren) in Hunderttausendsteln, BGBl. II Nr. 523/2004. -/
+/-- Erster Faktor (Lebensalter in vollendeten Jahren) in Hunderttausendsteln, BGBl. II Nr. 523/2004. Die letzte Stufe gilt für
+    alle, die das 85. Lebensjahr vollendet haben, also auch für Ältere. -/
 def faktorAlter : Nat → Option Nat
   | 60 => some 338 | 61 => some 348 | 62 => some 359 | 63 => some 370 | 64 => some 382 | 65 => some 395 | 66 => some 410
   | 67 => some 426 | 68 => some 442 | 69 => some 460 | 70 => some 480 | 71 => some 501 | 72 => some 525 | 73 => some 551
   | 74 => some 579 | 75 => some 610 | 76 => some 645 | 77 => some 684 | 78 => some 725 | 79 => some 774 | 80 => some 824
-  | 81 => some 870 | 82 => some 937 | 83 => some 1010 | 84 => some 1090 | 85 => some 1198 | _ => none
+  | 81 => some 870 | 82 => some 937 | 83 => some 1010 | 84 => some 1090 | n => if 85 ≤ n then some 1198 else none
 
 /-- Zweiter Faktor (Jahr der Bemessung) in Hunderttausendsteln, BGBl. II Nr. 523/2004. -/
 def faktorJahr : Nat → Option Nat
@@ -300,7 +301,7 @@ def ab143 (jahr : Nat) : Nat := ASVG.Hoeherversicherung248.besondererBetragAb ja
 
 theorem gsvg_hoeherversicherungsbetrag_beispiele :
     faktor143 65 2026 = some 360 ∧ faktor143 60 2005 = some 338 ∧ faktor143 85 2034 = some 1058 ∧
-    faktor143 59 2026 = none ∧ faktor143 65 2035 = none ∧
+    faktor143 59 2026 = none ∧ faktor143 90 2034 = some 1058 ∧ faktor143 65 2035 = none ∧
     hoeherversicherungsbetrag 1000000 0 65 2026 = some 3600000000 ∧ hoeherversicherungsbetrag 1000000 1 65 2026 = none ∧
     ab143 2026 = 2027 := by decide
 

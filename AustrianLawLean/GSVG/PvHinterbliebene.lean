@@ -166,7 +166,7 @@ theorem gsvg_befristung_junge_witwe :
     befristet { musterEhe with heirat := ⟨1949, 6, 11⟩ } .keine = ja ∧
     befristungsende ⟨2026, 1, 15⟩ = ⟨2028, 7, 31⟩ := by decide +kernel
 
-/-- Heirat eines 65-jährigen Erwerbsunfähigkeitspensionisten: Ohne die Pension griffe Z 3 nicht (Ehe über zwei Jahre), mit ihr
+/-- Heirat eines über 65-jährigen Erwerbsunfähigkeitspensionisten: Ohne die Pension griffe Z 3 nicht (Ehe über zwei Jahre), mit ihr
     als Z-2-Pension greift Z 2 (Altersabstand über 25 Jahre, Ehe unter zehn Jahren): offen. -/
 theorem gsvg_befristung_erwerbsunfaehigkeitspension :
     befristet { ASVG.Witwenpension258.musterPensionistenehe with geburtVerstorben := ⟨1950, 6, 1⟩ } .erwerbsunfaehigkeitGsvg = offen ∧

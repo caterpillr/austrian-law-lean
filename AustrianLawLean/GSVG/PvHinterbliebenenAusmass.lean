@@ -48,7 +48,7 @@ BVwG nicht abgefragt.
   Steigerungsbetrag und Sonderzahlungen). Die weiteren Beitragszeiten und die Kürzung der Zurechnungsmonate (§ 145 Abs 1 Z 4
   Satz 1 und 2) sind darin enthalten; der Höchstbetrag nach Satz 3 ist gerechnet.
 * Für ab 1955 Geborene ohne Pensionsanspruch ist die Pension nach §§ 5 und 6 APG zu berechnen (§ 7 Z 1 APG).
-* Die 40-jährigen Grenzen (Alter bei Rechtskraft, Ehedauer) nach Abs 10 sind vollendete Jahre.
+* Die Grenzen nach Abs 10 (40. Lebensjahr bei Rechtskraft, 15 Ehejahre) sind vollendete Jahre.
 
 Keine Rechtsauskunft. Siehe README.
 

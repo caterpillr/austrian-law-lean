@@ -304,7 +304,8 @@ theorem gsvg_taetigkeitsschutz_grenze :
     taetigkeitsschutz ⟨2015, 3, 1⟩ musterTaetigkeit = offen ∧ rahmen3 0 60 = 240 ∧ rahmen3 0 61 = 240 ∧ rahmen3 5 0 = 185 := by
   decide +kernel
 
-/-- § 133 Abs 4: nach gewährter Rehabilitation, mit erreichtem Ziel (§ 157 Abs 3), 36 Kalendermonaten in der neuen Tätigkeit.
+/-- § 133 Abs 4: nach gewährter Rehabilitation, mit erreichtem Ziel (§ 157 Abs 3), 36 Kalendermonaten in der neuen Tätigkeit
+    (`neueTaetigkeitMonate`: Resttage nach Abs 2 letzter Satz mit `monateAusTagen` umgerechnet).
     @key p133/abs4 -/
 def nachRehabilitation (massnahmenGewaehrt : Bool) (zielErreicht betriebsnotwendig ausserStandeNeueTaetigkeit : Wertung)
     (neueTaetigkeitMonate : Nat) : Wertung :=
@@ -452,7 +453,9 @@ theorem gsvg_eu_anspruch :
     anspruch { musterEu with frueher := .alterspension } = nein ∧ anspruch { musterEu with stichtag := ⟨2015, 3, 1⟩ } = offen := by
   decide +kernel
 
-/-- § 132 Abs 3: Anspruch eines Pensionsbeziehers nach gewährter Rehabilitation; `alsErwerbsunfaehig133Abs4`: gilt als
+/-- § 132 Abs 3: Anspruch eines Pensionsbeziehers nach gewährter Rehabilitation; `massnahmenGewaehrt`: die Person bezieht eine
+    Pension und ihr wurden Maßnahmen nach § 157 Abs 1 gewährt; `beitragsmonate`: während des Pensionsanspruchs durch selbständige
+    Erwerbstätigkeit erworben; `alsErwerbsunfaehig133Abs4`: gilt als
     erwerbsunfähig nach § 133 Abs 4. Alle vier Voraussetzungen.
     @key p132/abs3/satz1
     @key p132/abs3/z1
