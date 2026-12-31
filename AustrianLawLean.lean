@@ -1320,6 +1320,7 @@ import AustrianLawLean.Betraege.GebAG
 import AustrianLawLean.Betraege.GSVG1
 import AustrianLawLean.Betraege.GSVG2
 import AustrianLawLean.Betraege.GSVG3
+import AustrianLawLean.Betraege.GSVG4
 import AustrianLawLean.Betraege.HDG
 import AustrianLawLean.Betraege.IGL2027
 import AustrianLawLean.Betraege.IngG
@@ -2879,6 +2880,7 @@ import AustrianLawLean.Fragen.GewaesserUndWasserrecht
 import AustrianLawLean.Fragen.Gewaltschutz
 import AustrianLawLean.Fragen.Gewebebank
 import AustrianLawLean.Fragen.Gewerbe
+import AustrianLawLean.Fragen.GewerblichBehandlung
 import AustrianLawLean.Fragen.GewerblichBeitraege
 import AustrianLawLean.Fragen.GewerblichKrank
 import AustrianLawLean.Fragen.GewerblichVersichert
@@ -4202,7 +4204,11 @@ import AustrianLawLean.GSVG.Eintreibung
 import AustrianLawLean.GSVG.Faelligkeit
 import AustrianLawLean.GSVG.Freiwillig
 import AustrianLawLean.GSVG.KvAnspruch
+import AustrianLawLean.GSVG.KvAnstalt
+import AustrianLawLean.GSVG.KvBehandlung
+import AustrianLawLean.GSVG.KvBehelfe
 import AustrianLawLean.GSVG.KvGeld
+import AustrianLawLean.GSVG.KvVorsorge
 import AustrianLawLean.GSVG.Leistungsrecht
 import AustrianLawLean.GSVG.Mehrfachversicherung
 import AustrianLawLean.GSVG.Meldung
