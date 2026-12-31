@@ -1,0 +1,256 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.DatumOrdnung
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Burgenland: Batteriespeicher (§§ 22h, 22i Bgld. RPG 2019)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, Landesrecht in der am 31. Dezember 2026 geltenden Fassung, CC BY 4.0. Burgenländisches Raumplanungsgesetz 2019,
+Gesetzesnummer `20001224`: § 22h (`LBG40029754`, seit 29. Oktober 2026), § 22i (`LBG40029755`, seit 29. Oktober 2026); zur Begriffsbestimmung § 2a Abs 1
+Z 5, 6 (`LBG40029836`, seit 22. Dezember 2026). Die Rechenzentren (§§ 22j, 22k) stehen in `BgldRPG/Rechenzentren.lean`.
+
+Zitate (wörtlich):
+* **§ 22h Abs 1 Satz 2:** „Batterie-Energiespeicheranlagen in, an oder auf Gebäuden bleiben von den Bestimmungen dieses Paragraphen unberührt.“
+* **§ 22h Abs 2 letzter Satz:** „Die durch die Batterie-Energiespeicheranlage sowie die weiteren Anlagenkomponenten neu versiegelte Fläche darf 0,5 % der jeweiligen gemäß § 22d Abs. 3 festgelegten Eignungszonenfläche oder der jeweiligen Widmungsfläche nicht überschreiten.“
+* **§ 22i Abs 2 Satz 1:** „Eine dauernde Einstellung des Betriebes liegt jedenfalls vor, wenn die Batterie-Energiespeicheranlage über einen Zeitraum von mehr als zwei Jahren nicht betrieben wurde und nicht glaubhaft gemacht wird, dass der Betrieb innerhalb angemessener Frist wieder aufgenommen wird.“
+
+## Geltungsbeginn
+
+§ 59 Abs 18 (LGBl. Nr. 72/2026) ordnet für §§ 22h, 22i den der Kundmachung folgenden Tag an; laut RIS ab 29. Oktober 2026. Davor
+antwortet jede Prüfung `nichtGeregelt` bzw. `none`. Übergangsbestimmungen für bestehende Anlagen nennt § 56 dafür nicht; ob §
+22i bestehende Speicher oder Stillstandszeiten vor diesem Tag trifft, entscheidet das Modell nicht (`offen`). § 56 Abs 12 (bereits
+gewidmete Flächen) macht ein `unzulaessig` höchstens `offen`.
+
+## Rechtsprechung
+
+Die Bestimmungen sind neu; in der nächtlichen Sammlung des RIS zum Gesetz (31. Dezember 2026) kein Rechtssatz dazu.
+
+## Befunde
+
+* **Windhybrid und Alleinstellung brauchen die Speicherzone (`windhybrid_nur_speicherzone`):** Ein Speicher an einer Windkraftanlage
+  darf nach Abs 3 nur in einer Batterie-Energiespeicher-Eignungszone stehen, auch wenn er in einer Windkraft-Eignungszone liegt.
+* **Zwei Jahre sind nicht genug (`genau_zwei_jahre`):** Die Vermutung der dauernden Einstellung setzt mehr als zwei Jahre Stillstand
+  voraus; am Tag genau zwei Jahre nach dem letzten Betrieb greift sie noch nicht.
+
+## Annahmen (Lesarten)
+
+(1) „mehr als zwei Jahre“: ab dem Tag nach dem Ablauf von zwei Jahren seit dem letzten Betrieb. (2) Für Stand-alone-Anlagen bis
+25 MWh treten die Zonenbindung (Satz 1) und die Sonderwidmung (Satz 2) zusammen. (3) „jedenfalls“ (§ 22i) nennt
+einen Fall; fehlt er, folgt daraus nicht, dass der Betrieb nicht dauernd eingestellt ist (`offen`). (4) Ein
+Speicher an einer Photovoltaikanlage, der nur in einer Speicher-Eignungszone liegt, ist `offen`; außerhalb jeder genannten Fläche
+`unzulaessig` („nach Maßgabe der folgenden Bestimmungen zulässig“, Abs 1 Satz 1). (5) Dient ein Speicher zugleich einem Betrieb
+(Abs 5), gelten beide Absätze; wo der eine erlaubt und der andere verbietet (etwa Alleinstellung in der Photovoltaik-Zone oder
+Hybridanlage auf Sonderwidmung ohne Zone), ist das Ergebnis `offen`. Die 0,5 % des Abs 2 bleiben für Photovoltaik-Hybride.
+
+## Nicht modelliert
+
+Die Verordnung über Speicher-Eignungszonen (§ 22h Abs 7, 8) und ihre Kenntlichmachung (Abs 9), das öffentliche Interesse (Abs 10),
+der Rückbauumfang (§ 22i Abs 1), Zuständigkeit (§ 22i Abs 3), Form und Höhe der Sicherheit (§ 22i Abs 4, 6 bis 9), die
+Zusammenrechnung (§ 22h Abs 6).
+-/
+
+-- Modultabelle: Batteriespeicher (§§ 22h, 22i Bgld. RPG 2019): Zulässigkeit, 0,5 % Versiegelung, 25 MWh, Stillstand über zwei Jahre | `windhybrid_nur_speicherzone`, `genau_zwei_jahre`
+
+namespace AustrianLawLean.BgldRPG.Speicher
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
+
+def beginnSpeicher : Datum := ⟨2026, 10, 29⟩
+
+/-! ## § 22h: Zulässigkeit der Batteriespeicher -/
+
+/-- Art der Anlage (§ 2a Abs 1 Z 5, 6; Abs 2 bis 4). Ob sie einem Betrieb dient (Abs 5), ist ein eigenes Merkmal. -/
+inductive Art where
+  | hybridPhotovoltaik | hybridWind | standAlone
+  deriving DecidableEq, Repr
+
+/-- § 2a Abs 1 Z 5 und 6: Hybridanlage, wenn gemeinsamer Netzanschlusspunkt, gemeinsames Betriebsmanagement und ein unmittelbarer
+    technischer oder energiewirtschaftlicher Bezug zur Erzeugungsanlage bestehen; sonst Stand-alone.
+    @key 20001224/p2a/abs1/z5
+    @key 20001224/p2a/abs1/z6
+    @nicht-modelliert 20001224/p2a/abs2: Verweisregel für sonstige Begriffe. -/
+def istHybrid (gemeinsamerNetzanschluss gemeinsamesManagement unmittelbarerBezug : Bool) : Bool :=
+  gemeinsamerNetzanschluss && gemeinsamesManagement && unmittelbarerBezug
+
+/-- Die Angaben zum Speicher. Flächen in m², Kapazität in kWh. -/
+structure Anlage where
+  stichtag : Datum
+  art : Art
+  /-- Abs 5: Dient die Anlage dem Betrieb einer Betriebsstätte oder kommunalen Einrichtung? -/
+  dientBetrieb : Bool
+  imGebaeude : Bool
+  /-- In einer Eignungszone nach § 22d Abs 3 (Photovoltaik). -/
+  inPvZone : Bool
+  /-- In einer Batterie-Energiespeicher-Eignungszone (Abs 7). -/
+  inSpeicherZone : Bool
+  /-- Grünfläche mit Sonderwidmung für Photovoltaik oder Erneuerbare Energie (§ 40 Abs 2). -/
+  gruenPvOderErneuerbar : Bool
+  /-- Grünfläche-Sonderwidmung für Erneuerbare Energie mit Zusatz Batterie-Energiespeicheranlagen (Abs 4 Satz 2). -/
+  gruenMitZusatzSpeicher : Bool
+  /-- Fläche der Zone oder der Widmung, auf die sich die 0,5 % beziehen. -/
+  bezugsflaecheM2 : Nat
+  versiegeltNeuM2 : Nat
+  /-- Nutzbare Speicherkapazität, nach Abs 6 zusammengerechnet. -/
+  kapazitaetKwh : Nat
+  /-- § 56 Abs 12: Fläche beim Inkrafttreten der Eignungszonen schon gewidmet und Anlage der Widmung entsprechend? -/
+  altwidmung : Wertung
+
+inductive Ergebnis where
+  /-- § 22h steht nicht entgegen; die Bewilligung nach den Landesvorschriften bleibt nötig. -/
+  | keinHindernis
+  | unzulaessig
+  /-- Der Text regelt den Fall nicht eindeutig. -/
+  | offen
+  /-- In, an oder auf Gebäuden: § 22h gilt nicht. -/
+  | nichtErfasst
+  | nichtGeregelt
+  deriving DecidableEq, Repr
+
+/-- 0,5 % der Bezugsfläche: versiegelt ≤ 5/1000 der Bezugsfläche. -/
+def versiegelungZulaessig (a : Anlage) : Bool := decide (1000 * a.versiegeltNeuM2 ≤ 5 * a.bezugsflaecheM2)
+
+/-- Abs 2 bis 4 nach der Art der Anlage. -/
+def nachArt (a : Anlage) : Ergebnis :=
+  let ja (b : Bool) : Ergebnis := if b then .keinHindernis else .unzulaessig
+  match a.art with
+    | .hybridPhotovoltaik =>
+      -- Abs 2 sagt „dürfen“ für PV-Zone und Sonderwidmung; eine Speicherzone allein nennt er nicht.
+      if a.inPvZone || a.gruenPvOderErneuerbar then ja (versiegelungZulaessig a)
+      else if a.inSpeicherZone then .offen else .unzulaessig
+    | .hybridWind => ja a.inSpeicherZone
+    | .standAlone => ja (a.inSpeicherZone && (decide (25000 < a.kapazitaetKwh) || a.gruenMitZusatzSpeicher))
+
+/-- Abs 2 bis 5 zusammen: Abs 5 verlangt für betriebliche Speicher außerhalb der Photovoltaik-Zone eine Speicherzone; widerspricht
+    das dem Ergebnis nach der Art, ist der Fall `offen`. -/
+def mitBetrieb (a : Anlage) : Ergebnis :=
+  if !a.dientBetrieb then nachArt a
+  else if !(a.inPvZone || a.inSpeicherZone) then (if nachArt a = .unzulaessig then .unzulaessig else .offen)
+  else if a.inPvZone && a.art == .standAlone && nachArt a == .unzulaessig then .offen
+  else nachArt a
+
+/-- § 22h Abs 1 bis 5 (ohne den Inhalt der Eignungszonen-Verordnung), mit § 56 Abs 12.
+    @key 20001224/p22h/abs1
+    @key 20001224/p22h/abs2
+    @key 20001224/p22h/abs3
+    @key 20001224/p22h/abs4/satz1-2
+    @key 20001224/p22h/abs5/satz1
+    @nicht-modelliert 20001224/p22h/abs6: Zusammenrechnung; `kapazitaetKwh` ist der zusammengerechnete Wert.
+    @nicht-modelliert 20001224/p22h/abs7: Verordnungsermächtigung und Kriterien der Speicher-Eignungszonen.
+    @nicht-modelliert 20001224/p22h/abs8: Mögliche Inhalte der Verordnung.
+    @nicht-modelliert 20001224/p22h/abs9: Kenntlichmachung im Flächenwidmungsplan.
+    @nicht-modelliert 20001224/p22h/abs10: Öffentliches Interesse, ohne eigene Entscheidung. -/
+def zulaessig (a : Anlage) : Ergebnis :=
+  if Datum.lt a.stichtag beginnSpeicher then .nichtGeregelt
+  else if a.imGebaeude then .nichtErfasst
+  else if mitBetrieb a = .unzulaessig ∧ a.altwidmung ≠ .nein then .offen
+  else mitBetrieb a
+
+/-! ## § 22i: Rückbau und Sicherheitsleistung -/
+
+/-- § 22i Abs 2: dauernde Einstellung nach mehr als zwei Jahren Stillstand ohne glaubhafte Wiederaufnahme. `ja`, wenn beide
+    Voraussetzungen vorliegen, sonst `offen` (nur ein Jedenfalls-Fall). `offen` auch für Anlagen, die vor dem 29. Oktober 2026 errichtet
+    wurden, und für Stillstand, der vorher begann.
+    @key 20001224/p22i/abs2/satz1 -/
+def speicherEingestellt (stichtag errichtungsbeginn letzterBetrieb : Datum) (wiederaufnahmeGlaubhaft : Wertung) : Option Wertung :=
+  if Datum.lt stichtag beginnSpeicher then none
+  else if Datum.lt errichtungsbeginn beginnSpeicher || Datum.lt letzterBetrieb beginnSpeicher then some .offen
+  else some (match Wertung.und (if Datum.lt (letzterBetrieb.plusJahre 2) stichtag then .ja else .nein) wiederaufnahmeGlaubhaft.nicht with
+    | .ja => .ja
+    | _ => .offen)
+
+/-- § 22i Abs 4, 5: Muss vor Beginn der Errichtung eine Sicherheitsleistung erbracht werden? Nein, wenn eine gleichwertige Sicherheit nach
+    anderen Landesvorschriften den ganzen Sicherungszweck deckt (Abs 5: „insoweit“; eine teilweise Deckung lässt die Pflicht für den Rest
+    bestehen). `offen`, wenn die Errichtung vor dem 29. Oktober 2026 begann.
+    @key 20001224/p22i/abs4/satz1
+    @key 20001224/p22i/abs5
+    @nicht-modelliert 20001224/p22i/abs1: Umfang von Rückbau und Wiederherstellung.
+    @nicht-modelliert 20001224/p22i/abs3: Zuständige Behörde.
+    @nicht-modelliert 20001224/p22i/abs6: Andere Sicherheit auf Antrag (Wertung der Gleichwertigkeit).
+    @nicht-modelliert 20001224/p22i/abs7: Höhe der Sicherheitsleistung.
+    @nicht-modelliert 20001224/p22i/abs8: Ersatzvornahme und Freigabe.
+    @nicht-modelliert 20001224/p22i/abs9: Rechtsnachfolge. -/
+def sicherheitNoetig (stichtag errichtungsbeginn : Datum) (aufFreiflaeche : Bool) (andereDecktGanzenZweck : Wertung) : Option Wertung :=
+  if Datum.lt stichtag beginnSpeicher then none
+  else if Datum.lt errichtungsbeginn beginnSpeicher then some .offen
+  else some (Wertung.und (if aufFreiflaeche then .ja else .nein) andereDecktGanzenZweck.nicht)
+
+/-! ## Befunde und Beispiele -/
+
+/-- Ein Muster: Speicher an einer Photovoltaikanlage in der Eignungszone, 0,5 % versiegelt. -/
+def musterSpeicher : Anlage :=
+  { stichtag := ⟨2027, 1, 1⟩
+    art := .hybridPhotovoltaik
+    dientBetrieb := false
+    imGebaeude := false
+    inPvZone := true
+    inSpeicherZone := false
+    gruenPvOderErneuerbar := false
+    gruenMitZusatzSpeicher := false
+    bezugsflaecheM2 := 100000
+    versiegeltNeuM2 := 500
+    kapazitaetKwh := 20000
+    altwidmung := .nein }
+
+/-- 500 m² von 100 000 m² sind 0,5 % und zulässig, ein m² mehr nicht. -/
+theorem versiegelung_grenze :
+    zulaessig musterSpeicher = .keinHindernis ∧ zulaessig { musterSpeicher with versiegeltNeuM2 := 501 } = .unzulaessig := by
+  decide +kernel
+
+/-- Windhybrid: nur die Speicherzone hilft, nicht die Photovoltaikzone oder die Sonderwidmung. -/
+theorem windhybrid_nur_speicherzone :
+    zulaessig { musterSpeicher with art := .hybridWind, gruenPvOderErneuerbar := true } = .unzulaessig
+      ∧ zulaessig { musterSpeicher with art := .hybridWind, inSpeicherZone := true } = .keinHindernis := by decide +kernel
+
+/-- Stand-alone: bis 25 MWh braucht es den Zusatz, darüber genügt die Zone; ohne Zone nie. -/
+theorem standalone_grenze :
+    zulaessig { musterSpeicher with art := .standAlone, inSpeicherZone := true, kapazitaetKwh := 25000 } = .unzulaessig
+      ∧ zulaessig { musterSpeicher with art := .standAlone, inSpeicherZone := true, kapazitaetKwh := 25001 } = .keinHindernis
+      ∧ zulaessig { musterSpeicher with art := .standAlone, inSpeicherZone := true, kapazitaetKwh := 25000, gruenMitZusatzSpeicher := true } = .keinHindernis
+      ∧ zulaessig { musterSpeicher with art := .standAlone, kapazitaetKwh := 90000 } = .unzulaessig := by decide +kernel
+
+/-- Ein PV-Speicher nur in der Speicherzone ist offen, ganz ohne genannte Fläche unzulässig. -/
+example : zulaessig { musterSpeicher with inPvZone := false, inSpeicherZone := true } = .offen
+    ∧ zulaessig { musterSpeicher with inPvZone := false } = .unzulaessig
+    ∧ zulaessig { musterSpeicher with inPvZone := false, gruenPvOderErneuerbar := true } = .keinHindernis := by decide +kernel
+
+/-- Betriebliche Speicher: Alleinstellung in der Photovoltaik-Zone und Hybridanlage auf Sonderwidmung ohne Zone sind offen; die 0,5 %
+    bleiben. Speicher im Gebäude erfasst § 22h nicht; vor dem 29. Oktober 2026 ist nichts geregelt. -/
+theorem betrieblich_und_gebaeude :
+    zulaessig { musterSpeicher with dientBetrieb := true, art := .standAlone } = .offen
+      ∧ zulaessig { musterSpeicher with dientBetrieb := true, art := .standAlone, inPvZone := false } = .unzulaessig
+      ∧ zulaessig { musterSpeicher with dientBetrieb := true, inPvZone := false, gruenPvOderErneuerbar := true } = .offen
+      ∧ zulaessig { musterSpeicher with dientBetrieb := true } = .keinHindernis
+      ∧ zulaessig { musterSpeicher with dientBetrieb := true, versiegeltNeuM2 := 501 } = .unzulaessig
+      ∧ zulaessig { musterSpeicher with imGebaeude := true, inPvZone := false } = .nichtErfasst
+      ∧ zulaessig { musterSpeicher with stichtag := ⟨2026, 10, 28⟩ } = .nichtGeregelt
+      ∧ zulaessig { musterSpeicher with stichtag := ⟨2026, 10, 29⟩ } = .keinHindernis := by decide +kernel
+
+/-- Zwei Jahre: am Jahrestag noch nicht „mehr als zwei Jahre“, einen Tag später schon; alte Anlagen und alter Stillstand sind offen. -/
+theorem genau_zwei_jahre :
+    speicherEingestellt ⟨2029, 3, 1⟩ ⟨2026, 11, 1⟩ ⟨2027, 3, 1⟩ .nein = some .offen
+      ∧ speicherEingestellt ⟨2029, 3, 2⟩ ⟨2026, 11, 1⟩ ⟨2027, 3, 1⟩ .nein = some .ja
+      ∧ speicherEingestellt ⟨2029, 3, 2⟩ ⟨2026, 11, 1⟩ ⟨2027, 3, 1⟩ .ja = some .offen
+      ∧ speicherEingestellt ⟨2029, 3, 2⟩ ⟨2024, 1, 1⟩ ⟨2027, 3, 1⟩ .nein = some .offen
+      ∧ speicherEingestellt ⟨2027, 1, 1⟩ ⟨2022, 1, 1⟩ ⟨2023, 1, 1⟩ .nein = some .offen
+      ∧ speicherEingestellt ⟨2026, 1, 1⟩ ⟨2022, 1, 1⟩ ⟨2023, 1, 1⟩ .nein = none := by decide +kernel
+
+/-- Eine schon gewidmete Fläche macht das Verbot außerhalb der Zone offen (§ 56 Abs 12). -/
+theorem altwidmung_macht_offen :
+    zulaessig { musterSpeicher with art := .standAlone, altwidmung := .ja } = .offen
+      ∧ zulaessig { musterSpeicher with art := .standAlone } = .unzulaessig := by decide +kernel
+
+/-- Hybrid ist nur, wer alle drei Merkmale hat. -/
+theorem hybrid_braucht_alle_drei :
+    istHybrid true true true = true ∧ istHybrid false true true = false ∧ istHybrid true false true = false
+      ∧ istHybrid true true false = false := by decide
+
+/-- Sicherheitsleistung: auf Freiflächen ja, außer eine gleichwertige besteht schon. -/
+example : sicherheitNoetig ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true .nein = some .ja ∧ sicherheitNoetig ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true .ja = some .nein
+    ∧ sicherheitNoetig ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ false .nein = some .nein ∧ sicherheitNoetig ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ true .offen = some .offen
+    ∧ sicherheitNoetig ⟨2027, 1, 1⟩ ⟨2024, 1, 1⟩ true .nein = some .offen
+    ∧ sicherheitNoetig ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ true .nein = none := by decide +kernel
+
+end AustrianLawLean.BgldRPG.Speicher
