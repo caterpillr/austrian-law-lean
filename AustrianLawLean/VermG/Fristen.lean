@@ -52,18 +52,23 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Bezugstag bei § 37 Abs 1 Z 2.** „länger als zwei Jahre zurückliegt“ nennt keinen Bezugstag. Das Modul nimmt die Ausfertigung des Plans,
   denn die Erklärung muss in dem Plan stehen, der eingereicht wird (Lesart); das Einlangen oder die Einbringung wären andere Lesarten.
 * **Erkenntnisfrist (§ 51 Abs 3).** Der Wortlaut nennt den Beginn nicht; das Modul nimmt den Tag als Eingabe `beginn` (Lesart: der Tag
-  der Tat). Nach dem zweiten Teil des Satzes ist ein Straferkenntnis nach fünf Jahren sicher nicht mehr zulässig; das Ende ist der gleich
-  bezeichnete Tag fünf Jahre später (Lesart wie oben). Nach dem Wortlaut sind diese fünf Jahre eine Obergrenze. Daneben gilt § 31 VStG
-  (Fassung 31. Dezember 2026: Verfolgung nur mit einer Verfolgungshandlung binnen eines Jahres, Abs 1; Verjährung nach drei Jahren mit
-  Hemmungen, Abs 2). Ob und wie beide zusammenwirken, sagt das VermG nicht; das Modul rechnet die Verjährung nach § 31 VStG nicht,
-  deshalb gibt es vor dem Ende von fünf Jahren nur `offen`.
-* **COVID-19-Hemmung 2020.** Berührt ein Zeitraum einer Frist die Zeit vom 22. März bis 30. April 2020, gibt das Modul `offen`; die
-  Hemmung der COVID-19-Gesetze ist nicht als Rechnung gebaut, weil sie eine Verlängerung um ihre Dauer bewirkt.
+  der Tat; das Verhalten ist an diesem Tag abgeschlossen und ein zum Tatbestand gehörender Erfolg eingetreten, vgl. § 31 Abs 1 Satz 2
+  VStG). Das Ende ist der gleich bezeichnete Tag fünf Jahre später (Lesart wie oben). § 31 Abs 2 VStG rechnet bestimmte Zeiten nicht in
+  die Verjährungsfrist ein (etwa ein Strafverfahren bei Gericht, eine Aussetzung, ein Verfahren vor VwGH, VfGH oder EuGH). Ob das auch für
+  die fünf Jahre des VermG gilt, sagt der Wortlaut nicht: Das Modul antwortet nach den fünf Jahren nur dann `nein`, wenn feststeht, dass es
+  keine solche Zeit gab; sonst `offen`.
+* **§ 51 Abs 3 neben § 31 VStG.** Die drei Jahre des § 51 Abs 3 entsprechen der Verjährungsfrist des § 31 Abs 2 VStG. Ob sie als
+  Sonderregel auch die Jahresfrist für die Verfolgungshandlung (§ 31 Abs 1 VStG) verdrängen oder ob diese daneben gilt, ist offen: Für
+  beide Lesarten fehlt ein Beleg. Vor dem Ende der fünf Jahre gibt das Modul deshalb nur `offen`.
+* **COVID-19-Hemmung 2020.** Berührt ein Zeitraum die Zeit vom 22. März bis 30. April 2020, gibt das Modul statt einer Antwort, die an der
+  Hemmung hängen könnte, `offen`; die Hemmung ist nicht als Rechnung gebaut. Bei den Altersgrenzen des § 39 betrifft das nur das `nein`.
 
 ## Geltungsbeginn
 
 Die Fallfrist des § 5 Abs 1 gilt in dieser Fassung seit 1. Jänner 1969. Die Fassungen von § 29, § 37, § 39 und § 51, die vor den oben
-genannten Tagen galten, sind nicht verglichen: Eine Eingabe davor gibt `offen`. Vor dem Jahr 2000 gibt jede Funktion mit einem Datum
+genannten Tagen galten, sind nicht verglichen: Eine Eingabe davor gibt `offen`. § 37 Abs 1 Z 2 in der Fassung BGBl. I Nr. 51/2016 gilt
+schon seit 1. November 2016 (§ 57 Abs 12); das Modul gibt für Ausfertigungen bis 30. März 2017 trotzdem `offen`, weil die frühere Fassung
+des Paragraphen nicht verglichen ist. Vor dem Jahr 2000 gibt jede Funktion mit einem Datum
 dieses Moduls `offen`, weil die Tageszahl dort nicht verlässlich rechnet. `richtigstellungDauerOk` hat kein Datum: es prüft nur eine Dauer
 in Tagen, die eine Verordnung nennt, und seine Geltung folgt aus der Verordnung.
 
@@ -78,6 +83,8 @@ in Tagen, die eine Verordnung nennt, und seine Geltung folgt aus der Verordnung.
 * § 39 Abs 2, 3 Z 1 und 3, Abs 4 und 5: Form der Einbringung, Voraussetzungen der Bescheinigung nach Plan und Kataster, Inhalt der
   Bescheinigung, Geschäftsregister.
 * § 51 Abs 1, 2 und 4: Tatbestand der Verwaltungsübertretung, Wiederherstellungskosten, Beschwerde.
+* § 37 Abs 2 bei § 37 Abs 1 Z 2: `naturstandErklaerungNoetig` setzt voraus, dass es kein Plan ist, der nur durch eine neue Flureinteilung
+  untergegangene Grundstücke enthält.
 * § 51 Abs 3, erster Teil, und § 31 VStG (Verfolgungshandlung binnen eines Jahres, Verjährung nach drei Jahren, Hemmungen nach Abs 2):
   nicht gerechnet, siehe Lesarten. Die Wirkung dieser Regeln neben dem VermG ist offen.
 * § 51 Abs 3, Vollstreckung: die Frist, nach der die Strafe nicht mehr vollstreckt werden darf, ist im Wortlaut an dieselbe Fünf-Jahres-Frist
@@ -85,8 +92,8 @@ in Tagen, die eine Verordnung nennt, und seine Geltung folgt aus der Verordnung.
 
 ## Rechtsprechung
 
-Abgerufen am 31. Dezember 2026 über den Reader (RIS-Web, Suchworte „Vermessungszeichen“, ‚Vermessungsgesetz Fallfrist‘,
-„Planbescheinigung“, „Naturstand“, ‚Vermessungsgesetz Verjährung‘; Ergebnisse in der Arbeitsakte des Pakets):
+Abgerufen am 31. Dezember 2026 im RIS (Suchworte ‚Vermessungszeichen‘, ‚Vermessungsgesetz Fallfrist‘, ‚Planbescheinigung‘, ‚Naturstand‘,
+‚Vermessungsgesetz Verjährung‘):
 
 * § 5 Abs 1 (Fallfrist): keine Entscheidung zur Fallfrist des VermG gefunden. Die Treffer zu „Vermessungszeichen“ betreffen § 51 Abs 1
   oder andere Materien.
@@ -138,17 +145,19 @@ def fallfristRechnerisch (beginn : Datum) : Datum := beginn.plusJahre 1
 
 /-- § 5 Abs 1 Satz 1 VermG: Ist das Begehren nach Schadloshaltung am Tag `begehren` rechtzeitig? Ein Datum vor dem Jahr 2000 oder eine Frist,
     die die COVID-19-Hemmung berührt, gibt `offen`. Die Regel für freie Tage ist ein Parameter (Kopf, „Lesarten“). Der Tatbestand des
-    Satzes 1 (Errichtung auf Dauer, Pflanzen) ist nicht Teil der Funktion.
+    Satzes 1 (Errichtung auf Dauer, Pflanzen) ist nicht Teil der Funktion. `begehren` ist der Tag, der nach dem anwendbaren Recht zählt
+    (bei Postaufgabe entscheidet das Modul nicht, ob der Aufgabe- oder der Zugangstag zählt). Ein Begehren vor dem Tag `beginn` ist `offen`.
     @key 10011400/p5/abs1
     @nicht-modelliert 10011400/p5/abs2: Entscheidung der Bezirksverwaltungsbehörde über das Begehren, Verfahren
     @nicht-modelliert 10011400/p5/abs4: Außerkrafttreten des Bescheides bei Anrufung des Bezirksgerichts, Verfahren -/
 def fallfristRechtzeitig (r : Regel) (beginn begehren : Datum) : Wertung :=
-  if vorJahr2000 beginn || beruehrtFruehjahr2020 beginn (fallfristRechnerisch beginn) then .offen
+  if vorJahr2000 beginn || beruehrtFruehjahr2020 beginn (fallfristRechnerisch beginn) || Datum.lt begehren beginn then .offen
   else rechtzeitig r (fallfristRechnerisch beginn) begehren
 
 /-- § 5 Abs 3 Satz 1 VermG: Ist der Antrag auf Festsetzung der Entschädigung am Tag `einbringung` rechtzeitig, wenn der Bescheid am Tag
     `zustellung` zugestellt wurde? Drei Monate ab der Zustellung (Lesart: der Tag der Zustellung zählt nicht mit). Vor 2000 und bei
-    COVID-Berührung `offen`.
+    COVID-Berührung `offen`, ebenso ein Antrag vor der Zustellung. `einbringung` ist der Tag, der nach dem anwendbaren Recht zählt
+    (Postlauf, § 89 GOG, nicht modelliert).
     @key 10011400/p5/abs3
     @nicht-modelliert 10011400/p18a/abs1: Ermittlungsverfahren zu fehlenden Zustimmungen bei Grenzverfahren, Verfahren der Behörde
     @nicht-modelliert 10011400/p18a/abs2: Ladung zur Grenzverhandlung und Einverständnis des Antragstellers, Verfahren
@@ -156,7 +165,7 @@ def fallfristRechtzeitig (r : Regel) (beginn begehren : Datum) : Wertung :=
     @nicht-modelliert 10011400/p18a/abs4: Ordnungsvorschrift „innerhalb von sechs Monaten“ ohne genannte Rechtsfolge, keine Frist (Kopf)
     @nicht-modelliert 10011400/p18a/abs5: Zurückweisung des Umwandlungsantrags ohne Einverständnis, Verfahren -/
 def festsetzungsantragRechtzeitig (r : Regel) (zustellung einbringung : Datum) : Wertung :=
-  if vorJahr2000 zustellung || beruehrtFruehjahr2020 zustellung (zustellung.plusMonate 3) then .offen
+  if vorJahr2000 zustellung || beruehrtFruehjahr2020 zustellung (zustellung.plusMonate 3) || Datum.lt einbringung zustellung then .offen
   else rechtzeitig r (zustellung.plusMonate 3) einbringung
 
 /-- § 29 Abs 1 Z 3 VermG: Die Dauer des Richtigstellungsverfahrens „welche mindestens sechs Wochen zu betragen hat“, gemessen in Tagen.
@@ -169,7 +178,8 @@ def richtigstellungDauerOk (tage : Nat) : Bool := decide (42 ≤ tage)
 
 /-- § 37 Abs 1 Z 2 VermG: Muss der Plan eine Erklärung zum Naturstand enthalten? Ja, wenn die Vermessung länger als zwei Jahre zurückliegt, also
     wenn die Planausfertigung nach dem Tag liegt, der zwei Jahre nach der Vermessung gleich bezeichnet ist (der Grenztag zählt nicht;
-    Bezugstag ist die Ausfertigung, Lesart). Vor dem 31. März 2017 (Fassung) `offen`.
+    Bezugstag ist die Ausfertigung, Lesart). Vorausgesetzt ist, dass es kein Plan nach § 37 Abs 2 (nur durch neue Flureinteilung
+    untergegangene Grundstücke) ist. Vor dem 31. März 2017 (Fassung) `offen`.
     @key 10011400/p37/abs1/z2
     @nicht-modelliert 10011400/p37/abs2: Pläne nur mit Grundstücken einer neuen Flureinteilung: keine Frist, nur Angaben entfallen
     @nicht-modelliert 10011400/p37/abs3: Verordnungsermächtigung für Angaben, Formate und Protokoll -/
@@ -185,6 +195,10 @@ def hoechstensMonateAlt (n : Nat) (datum einlangen : Datum) : Wertung :=
   let vorwaerts := Wertung.ofBool (Datum.le einlangen (datum.plusMonate n))
   if zurueck = vorwaerts then zurueck else .offen
 
+/-- Ein `nein` zur Altersgrenze wird `offen`, wenn der Zeitraum `a` bis `b` das Frühjahr 2020 berührt (Kopf, ‚COVID-19-Hemmung‘). -/
+def offenBeiFruehjahr2020 (a b : Datum) (w : Wertung) : Wertung :=
+  if w = .nein && beruehrtFruehjahr2020 a b then .offen else w
+
 /-- § 39 Abs 1 VermG: Ist die Bescheinigung des Vermessungsamtes, die am Tag `erteilt` erteilt wurde, für einen Antrag am Tag `einlangen`
     innerhalb von 18 Monaten vor dem Einlangen erteilt? Erteilt nicht nach dem Einlangen und innerhalb des Alters (Lesart, Kopf).
     Vor dem 1. November 2016 (Fassung) `offen`.
@@ -194,7 +208,8 @@ def hoechstensMonateAlt (n : Nat) (datum einlangen : Datum) : Wertung :=
     @nicht-modelliert 10011400/p39/abs5: Geschäftsregister und Übermittlung an das Grundbuch, keine Frist -/
 def bescheinigungRechtzeitig (erteilt einlangen : Datum) : Wertung :=
   if Datum.lt einlangen ⟨2016, 11, 1⟩ || vorJahr2000 einlangen then .offen
-  else Wertung.und (hoechstensMonateAlt 18 erteilt einlangen) (Wertung.ofBool (Datum.le erteilt einlangen))
+  else offenBeiFruehjahr2020 erteilt einlangen
+    (Wertung.und (hoechstensMonateAlt 18 erteilt einlangen) (Wertung.ofBool (Datum.le erteilt einlangen)))
 
 /-- § 39 Abs 3 Z 2 VermG: Ist die Erklärung nach § 37 Abs 1 Z 2, datiert am Tag `erklaerung`, zum Zeitpunkt des Einlangens am Tag `einlangen`
     nicht älter als drei Monate? Vor dem 1. November 2016 (Fassung) `offen`.
@@ -203,20 +218,24 @@ def bescheinigungRechtzeitig (erteilt einlangen : Datum) : Wertung :=
     @nicht-modelliert 10011400/p39/abs3/z3: Aufbau auf dem Kataster und Durchführbarkeit, Prüfung des Vermessungsamts -/
 def erklaerungAktuell (erklaerung einlangen : Datum) : Wertung :=
   if Datum.lt einlangen ⟨2016, 11, 1⟩ || vorJahr2000 einlangen then .offen
-  else Wertung.und (hoechstensMonateAlt 3 erklaerung einlangen) (Wertung.ofBool (Datum.le erklaerung einlangen))
+  else offenBeiFruehjahr2020 erklaerung einlangen
+    (Wertung.und (hoechstensMonateAlt 3 erklaerung einlangen) (Wertung.ofBool (Datum.le erklaerung einlangen)))
 
 /-- § 51 Abs 3 VermG, zweiter Teil: Ein Straferkenntnis darf nach dem Ende der Frist von fünf Jahren, gezählt ab `beginn` (Lesart: der Tag
-    der Tat; das Ende ist der gleich bezeichnete Tag fünf Jahre später), nicht mehr gefällt werden: `nein`. Sonst `offen`, weil § 31 VStG
-    (Verfolgungshandlung, Verjährung nach drei Jahren, Hemmungen) nicht gerechnet ist (Kopf). Berührt der Zeitraum die COVID-19-Hemmung
+    der Tat; das Ende ist der gleich bezeichnete Tag fünf Jahre später), nicht mehr gefällt werden. Die Antwort ist nur dann `nein`, wenn
+    feststeht, dass keine nach § 31 Abs 2 VStG nicht einzurechnende Zeit angefallen ist (`nichtEingerechneteZeit = .nein`). Sonst `offen`,
+    ebenso bis zum Ende der fünf Jahre, weil § 31 VStG nicht gerechnet ist (Kopf). Berührt der Zeitraum die COVID-19-Hemmung
     oder liegt der Beginn vor dem 1. Jänner 2014 (Fassung), `offen`.
     @key 10011400/p51/abs3
     @nicht-modelliert 10011400/p51/abs1: Tatbestand der Verwaltungsübertretung, keine Frist
     @nicht-modelliert 10011400/p51/abs2: Kosten der Wiederherstellung im Straferkenntnis, keine Frist
     @nicht-modelliert 10011400/p51/abs4: Beschwerde des Bundesamts an das Verwaltungsgericht, keine Frist -/
-def erkenntnisRechtzeitig (beginn erkenntnis : Datum) : Wertung :=
+def erkenntnisRechtzeitig (nichtEingerechneteZeit : Wertung) (beginn erkenntnis : Datum) : Wertung :=
   if Datum.lt beginn ⟨2014, 1, 1⟩ || vorJahr2000 beginn || beruehrtFruehjahr2020 beginn (beginn.plusJahre 5) then .offen
   else if Datum.le erkenntnis (beginn.plusJahre 5) then .offen
-  else .nein
+  else match nichtEingerechneteZeit with
+    | .nein => .nein
+    | _ => .offen
 
 /-! ## Beispiele und Sätze -/
 
@@ -232,7 +251,13 @@ example : fallfristRechtzeitig Regel.keine ⟨2025, 6, 14⟩ ⟨2026, 6, 15⟩ =
 -- Vor dem Jahr 2000 gibt die Fallfrist `offen`, auch wenn das Begehren weit danach läge (Grenze der Tageszahl).
 example : fallfristRechtzeitig Regel.keine ⟨1999, 12, 31⟩ ⟨2010, 1, 1⟩ = .offen := by decide
 
--- COVID-19-Hemmung: eine Frist vom 1. Juni 2019 bis 1. Mai 2020 berührt den Zeitraum 22. März bis 30. April 2020, also `offen`.
+-- Ein Begehren vor der Maßnahme ist kein rechtzeitiges Begehren, sondern `offen`.
+example : fallfristRechtzeitig Regel.keine ⟨2025, 3, 15⟩ ⟨2025, 3, 14⟩ = .offen := by decide
+example : festsetzungsantragRechtzeitig Regel.keine ⟨2025, 3, 1⟩ ⟨2025, 2, 28⟩ = .offen := by decide
+-- § 39 im Frühjahr 2020: ein sonst zu altes Datum bleibt `offen`.
+example : erklaerungAktuell ⟨2020, 1, 2⟩ ⟨2020, 5, 4⟩ = .offen := by decide
+
+-- COVID-19-Hemmung: eine Frist vom 1. Juni 2019 bis 1. Juni 2020 (Begehren am 1. Mai 2020) berührt den Zeitraum 22. März bis 30. April 2020, also `offen`.
 example : fallfristRechtzeitig Regel.keine ⟨2019, 6, 1⟩ ⟨2020, 5, 1⟩ = .offen := by decide
 
 -- Antrag an das Bezirksgericht: drei Monate ab 1. März 2025 enden am 1. Juni 2025.
@@ -262,9 +287,12 @@ example : erklaerungAktuell ⟨2027, 2, 28⟩ ⟨2027, 5, 31⟩ = .offen := by d
 
 -- Straferkenntnis: Tat am 1. Juli 2024. Am 2. Juli 2029 ist es nach den fünf Jahren sicher nicht mehr zulässig (`nein`); bis dahin
 -- bleibt es `offen`, weil § 31 VStG nicht gerechnet ist (Kopf).
-example : erkenntnisRechtzeitig ⟨2024, 7, 1⟩ ⟨2027, 7, 2⟩ = .offen := by decide
-example : erkenntnisRechtzeitig ⟨2024, 7, 1⟩ ⟨2029, 7, 1⟩ = .offen := by decide
-example : erkenntnisRechtzeitig ⟨2024, 7, 1⟩ ⟨2029, 7, 2⟩ = .nein := by decide
+example : erkenntnisRechtzeitig .nein ⟨2024, 7, 1⟩ ⟨2027, 7, 2⟩ = .offen := by decide
+example : erkenntnisRechtzeitig .nein ⟨2024, 7, 1⟩ ⟨2029, 7, 1⟩ = .offen := by decide
+example : erkenntnisRechtzeitig .nein ⟨2024, 7, 1⟩ ⟨2029, 7, 2⟩ = .nein := by decide
+-- Gab es ein Verfahren vor dem VwGH (oder ist das unbekannt), steht auch nach fünf Jahren nichts fest.
+example : erkenntnisRechtzeitig .ja ⟨2024, 7, 1⟩ ⟨2029, 7, 2⟩ = .offen := by decide
+example : erkenntnisRechtzeitig .offen ⟨2024, 7, 1⟩ ⟨2029, 7, 2⟩ = .offen := by decide
 
 -- Nicht-Leerheit der Fallfrist-Wertungen: auch `ja` kommt bei der Fallfrist vor (siehe oben beide Ausgänge).
 example : fallfristRechtzeitig Regel.keine ⟨2025, 3, 15⟩ ⟨2025, 4, 1⟩ = .ja := by decide

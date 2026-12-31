@@ -1,0 +1,2 @@
+## Für alle
+| Schule oder Hochschule: Ihre Sozialversicherungsnummer (oder das Ersatzkennzeichen) in den Schüler- oder Studierendendaten (Abgang ab 1. September 2025) | die Einrichtung muss sie spätestens 2 Jahre nach dem Abgang löschen | Abgang von der Einrichtung | Pflicht | [§ 4 Abs 7 BiDokG 2020](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40269769/NOR40269769.html) · [Modell](AustrianLawLean/BiDokG/Loeschfristen.lean) |

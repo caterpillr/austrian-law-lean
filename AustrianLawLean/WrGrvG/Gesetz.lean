@@ -26,6 +26,9 @@ Rechtsprechung (Rechtssätze, über den Wortlaut hinaus):
 * **VwGH Ra 2024/17/0141, 20. 2. 2025, ECLI:AT:VWGH:2025:RA2024170141.L01:** »Im Falle der Einschränkung bzw. Entziehung von
   Leistungen, die von der Aufnahme-RL garantiert werden, hat eine bescheidmäßige Erledigung zu erfolgen.« Der Rechtssatz betrifft
   Leistungen nach der Aufnahme-RL; dass er für jede Einschränkung nach § 3 Abs 3 gilt, ist eine Analogie (siehe `einschraenkungWirksam`).
+* **VwG Wien VGW-101/092/3061/2025, 25. 3. 2025, ECLI:AT:LVWGWI:2025:VGW.101.092.3061.2025** (Verwaltungsgericht, erste Instanz):
+  Ein 2023 zuerkannter subsidiär Schutzberechtigter ist nach § 1 Abs 3 schutzbedürftig; Leistungen setzen zusätzlich
+  Hilfsbedürftigkeit voraus.
 
 Gliederung der Bestimmungen: § 1 Abs 1 bis 5 (Gegenstand, Hilfsbedürftigkeit, Schutzbedürftigkeit, Ruhen, Einschränkung),
 § 2 (Zuständigkeit und Mitarbeit Dritter), § 3 (Umfang, Einschränkung), § 4 (Datenverarbeitung), § 5 (Geschlechtsneutrale
@@ -54,15 +57,19 @@ open Grundlagen.Wertung Grundlagen.Wertung.Wertung
 /-- Die Gruppen des § 1 Abs 3 Z 1 bis 5. Jede Angabe ist eine Tatsache des Falls (Pflichtfeld) oder eine Wertung; es gibt keine
     stille Voreinstellung. -/
 inductive Gruppe where
-  /-- Z 1: Asylwerber bis zum rechtskräftigen Abschluss des Verfahrens (Tatsache: `rechtskraeftigAbgeschlossen`). -/
+  /-- Z 1: Asylwerber bis zum rechtskräftigen Abschluss des Verfahrens (Tatsache: `rechtskraeftigAbgeschlossen`). Anders als
+      Z 5 nennt Z 1 kein bestimmtes Asylgesetz; deshalb steht hier keine Wertung dazu. -/
   | asylwerber (rechtskraeftigAbgeschlossen : Bool)
   /-- Z 2: Fremde ohne Aufenthaltsrecht nach dem rechtskräftigen negativen Abschluss, wenn sie nicht abschiebbar sind.
       `ohneAufenthaltsrecht` und `abgeschlossen` sind Tatsachen, `nichtAbschiebbar` die Wertung „aus rechtlichen oder
       tatsächlichen Gründen nicht abschiebbar“. -/
   | negativAbgeschlossen (ohneAufenthaltsrecht abgeschlossen : Bool) (nichtAbschiebbar : Wertung)
   /-- Z 3: Aufenthaltsrecht nach § 8 in Verbindung mit § 15 AsylG 1997, § 10 Abs 4 FrG 1997 oder einer Verordnung nach § 29 FrG 1997
-      (Tatsache: `vorliegend`). -/
-  | aufenthaltsrecht (vorliegend : Bool)
+      (`vorliegend`).
+      Ob ein Status nach späterem Asylrecht dem entspricht, ist eine Wertung: Das VwG Wien (25. 3. 2025, VGW-101/092/3061/2025,
+      ECLI:AT:LVWGWI:2025:VGW.101.092.3061.2025) hielt einen 2023 zuerkannten subsidiär Schutzberechtigten nach § 1 Abs 3 für
+      schutzbedürftig; für einen solchen Fall ist `ja` einzusetzen, ungeklärt `offen`. -/
+  | aufenthaltsrecht (vorliegend : Wertung)
   /-- Z 4: Fremde ohne Aufenthaltsrecht, die nicht abschiebbar sind (Wertung). -/
   | ohneAufenthalt (nichtAbschiebbar : Wertung)
   /-- Z 5: Asylberechtigte; `gewaehrt` ist der Tag der Asylgewährung. `nachAsylG1997` ist die Wertung, ob die Gewährung
@@ -96,7 +103,7 @@ def geltungsbeginn : Datum := ⟨2010, 10, 23⟩
 def schutzbeduerftigNachGeltung : Gruppe → Datum → Wertung
   | .asylwerber abgeschlossen, _ => if abgeschlossen then nein else ja
   | .negativAbgeschlossen ohne abgeschlossen nab, _ => if ohne && abgeschlossen then nab else nein
-  | .aufenthaltsrecht vorliegend, _ => ofBool vorliegend
+  | .aufenthaltsrecht vorliegend, _ => vorliegend
   | .ohneAufenthalt nab, _ => nab
   | .asylberechtigt gewaehrt nach, t => asylSchutzZ5 gewaehrt t nach
 

@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Wertung
 Fassung: RIS, Bildungsdokumentationsgesetz 2020 (BiDokG 2020, Gesetzesnummer 20011451, BGBl. I Nr. 25/2020), geltende Fassung am
 31. Dezember 2026. Dokumentnummern: § 4 `NOR40269769` und § 10 `NOR40269775` (seit 1. September 2025). Die Fassungen davor
 (§ 4 seit 23. Juli 2024 und 8. Jänner 2021, § 10 seit 8. Jänner 2021) sind nicht verglichen: Eine Frage zu Daten, deren Abgang oder
-letzte Meldung vor dem 1. September 2025 liegt, gibt `offen`.
+letzte Meldung vor dem 1. September 2025 liegt, bekommt keine Frist.
 
 Die Fristen werden als Kalendertage gerechnet, nicht als ganze Jahre: Das Datum des Abgangs plus eine Zahl von Jahren mit der
 Klemmregel aus `Grundlagen/Datum.lean` (29. Februar wird zum 28. Februar). Ob eine Frist an einem freien Tag verschoben wird, sagt der
@@ -28,6 +28,8 @@ Zitate (wörtlich):
 * **§ 10 Abs 11 BiDokG 2020:** „Der Datenverbund der Universitäten und Hochschulen hat die Daten der letzten acht Semester zu enthalten.
   Ältere Daten sind zu löschen, doch sind die Anschrift am Heimatort und die Zustelladresse zehn Jahre und folgende Merkmale der
   Studierenden … 99 Jahre – gerechnet ab dem Zeitpunkt der Beendigung des Studiums – zu speichern.“
+* **§ 10 Abs 11 letzter Satz BiDokG 2020:** „§ 4 Abs. 7 erster Satz ist anzuwenden.“ Die Löschung der Sozialversicherungsnummern und
+  Ersatzkennzeichen spätestens zwei Jahre nach dem Abgang gilt also auch im Datenverbund der Universitäten und Hochschulen.
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -37,8 +39,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Z 2 mit 60 Jahren (der Schlussteil steht nach Z 2 und gilt für alle Punkte davor). Die Modelle rechnen daher beide ab dem Abgang.
 * **„Spätestens“ (§ 4 Abs 7 und 8).** Der Wortlaut setzt einen spätesten Tag. Das Modul liest ihn so: Der Tag der Frist ist noch zulässig;
   eine Evidenz, die am Tag danach noch Daten enthält, verstößt gegen die Pflicht (`loeschungUeberfaellig`). Vor dem Fristtag ist keine
-  Löschung verlangt, aber auch nicht verboten: die Antwort „nicht überfällig“ sagt nichts darüber, ob die Löschung schon erfolgt ist.
+  Löschung verlangt, aber auch nicht verboten: die Antwort ‚nicht überfällig‘ sagt nichts darüber, ob die Löschung schon erfolgt ist.
   Für § 10 Abs 11 gilt das nicht: dort ist die Frist eine Speicherpflicht (Mindestdauer), keine Löschfrist.
+  Das Wort „spätestens“ steht in Z 1; dass es auch für die 60 Jahre der Z 2 gilt (Löschtermin, nicht nur Aufbewahrung bis dahin), ist
+  eine Lesart. Der gerechnete Tag ist in beiden Lesarten derselbe.
 * **Pflicht zur Verarbeitung.** Ob eine Löschung nach § 4 Abs 7 oder 8 durch eine andere Pflicht zur Verarbeitung ausgeschlossen ist
   (Art 17 Abs 3 lit b DSGVO, DSB 2025, siehe „Rechtsprechung“), sagt das Modul nicht: es rechnet nur den Termin. Ob die Pflicht noch besteht,
   ist offen.
@@ -47,12 +51,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   auch für die zehn Jahre der Anschrift und der Zustelladresse gilt, ist offen. Das Modul rechnet beide Fristen ab einem Beginn, den die
   Eingabe nennt, und legt die Wahl nicht fest.
 * **Personenbezug (§ 4 Abs 8).** Die 60 Jahre gelten je Datensatz ab der letzten Datenmeldung; die Ausnahme von 20 Jahren gilt nur für
-  das Datum nach § 18 Abs 2 Z 1 lit o (Eingabe, welches Datum gemeint ist).
+  das Datum nach § 18 Abs 2 Z 1 lit o, die Information, ob ein sonderpädagogischer Förderbedarf festgestellt wurde (eigene Funktion
+  `personenbezugStatistikLitO`).
 
 ## Geltungsbeginn
 
-Die Fassungen von § 4 und § 10 gelten seit 1. September 2025 (Dokumentnummern oben). Ein Abgang, eine letzte Datenmeldung oder ein
-Studienende vor diesem Tag gibt `offen`, ebenso vor dem Jahr 2000 (Tageszahl nicht verlässlich).
+Die Fassungen von § 4 und § 10 gelten seit 1. September 2025 (Dokumentnummern oben). Für einen Abgang, eine letzte Datenmeldung oder ein
+Studienende vor diesem Tag rechnet das Modul keine Frist (`none`; `loeschungUeberfaellig` ist dann `.offen`).
 
 ## Nicht modelliert
 
@@ -66,14 +71,14 @@ Studienende vor diesem Tag gibt `offen`, ebenso vor dem Jahr 2000 (Tageszahl nic
 
 ## Rechtsprechung
 
-Abgerufen am 31. Dezember 2026 über den Reader (RIS-Web, Suchworte „Bildungsdokumentationsgesetz“ und ‚Bildungsdokumentationsgesetz Löschung‘ bei Datenschutzbehörde, Bundesverwaltungsgericht, VwGH und OGH):
+Abgerufen am 31. Dezember 2026 im RIS (Suchworte ‚Bildungsdokumentationsgesetz‘ und ‚Bildungsdokumentationsgesetz Löschung‘ bei Datenschutzbehörde, Bundesverwaltungsgericht, VwGH und OGH):
 
 * Keine Entscheidung zitiert § 4 Abs 7, § 4 Abs 8 oder § 10 Abs 11. Die Fristen dieses Moduls sind nicht ausgelegt.
 * DSB 2025-0.710.441 (5. 11. 2025): Die Pflicht zur Verarbeitung nach dem BilDokG 2020 (§ 4 Abs 1 Z 3 mit § 5 Abs 3 und 4) nimmt die Daten
-  nach Art 17 Abs 3 lit b DSGVO von der Löschung aus. Das betrifft die Löschfristen des § 4 Abs 7 unmittelbar: Solange die Verarbeitung
-  gesetzlich verlangt ist, ist eine Löschung nach der DSGVO nicht geschuldet. Das Modul rechnet die Fristen des § 4 Abs 7 und 8 als
-  Löschtermine und sagt nicht, ob die Verarbeitung nach anderen Vorschriften noch verlangt ist (offen, siehe Lesart unten).
-* DSK 2005 und 2012 (K120991, K121765, K121917 u. a.): alte Fassung (BildDokG 2002, vor BilDokG 2020), nicht die Fassung dieser Pakete.
+  nach Art 17 Abs 3 lit b DSGVO von der Löschung aus. Die Löschfristen des § 4 Abs 7 nennt die Entscheidung nicht; ob das auch für sie
+  gilt, ist offen. Das Modul rechnet die Fristen des § 4 Abs 7 und 8 als
+  Löschtermine und sagt nicht, ob die Verarbeitung nach anderen Vorschriften noch verlangt ist (offen, siehe Lesart oben).
+* DSK 2005 und 2012 (K120991, K121765, K121917 u. a.): alte Fassung (BildDokG 2002, vor BilDokG 2020), nicht die hier modellierte Fassung.
 * BVwG 2026 (W292, W298, W254, W291): Informationsrecht nach § 21 Abs 5 BilDokG 2020, kein Löschungsfall.
 
 Ergebnis: Kein Rechtsprechungssatz zu den modellierten Fristen. Die Zitate bestätigen den Wortlaut der Pflichten, nicht die Auslegung.
@@ -91,11 +96,13 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 /-- Das Datum, ab dem die Fassung von § 4 und § 10 gilt (1. September 2025). -/
 def fassungsDatum : Datum := ⟨2025, 9, 1⟩
 
-/-- Ungeklärte Eingaben: vor der Fassung (nicht verglichen) oder vor dem Jahr 2000 (Tageszahl). -/
-def ungeklaert (d : Datum) : Bool := Datum.lt d fassungsDatum || Datum.lt d ⟨2000, 1, 1⟩
+/-- Ungeklärte Eingaben: vor der Fassung (nicht verglichen). -/
+def ungeklaert (d : Datum) : Bool := Datum.lt d fassungsDatum
 
 /-- § 4 Abs 7 Satz 1 BiDokG 2020: das Löschdatum der Sozialversicherungsnummer, zwei Jahre nach dem Abgang (`none` vor der Fassung).
+    Nach § 10 Abs 11 letzter Satz gilt das auch für den Datenverbund der Universitäten und Hochschulen.
     @key 20011451/p4/abs7/satz1
+    @key 20011451/p10/abs11
     @nicht-modelliert 20011451/p4/abs1: Verantwortliche nach Art 4 Z 7 DSGVO und Zuständigkeit, kein Fristwert
     @nicht-modelliert 20011451/p4/abs3: Verordnung über technische und organisatorische Maßnahmen, keine Frist
     @nicht-modelliert 20011451/p4/abs4: Abfrageberechtigungen für Verarbeitung und Zweck, keine Frist
@@ -149,7 +156,7 @@ def studiumMerkmaleSpeicherende (studiumEnde : Datum) : Option Datum :=
   if ungeklaert studiumEnde then none else some (studiumEnde.plusJahre 99)
 
 /-- Ist eine Löschfrist des § 4 mit dem Tag `frist` am Tag `heute` überfällig? (Nur für § 4, nicht für die Speicherpflicht des § 10.) `ja`, wenn der Tag `frist` vorbei ist (Lesart: „spätestens“ lässt den
-    Tag der Frist zu); `nein` am Fristtag und davor (nicht überfällig, damit nicht gelöscht sein muss). `none` heißt: keine Frist gerechnet. -/
+    Tag der Frist zu); `nein` am Fristtag und davor (nicht überfällig, damit nicht gelöscht sein muss). `.offen` heißt: keine Frist gerechnet. -/
 def loeschungUeberfaellig (frist : Option Datum) (heute : Datum) : Wertung :=
   match frist with
   | none => .offen

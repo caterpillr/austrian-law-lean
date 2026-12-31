@@ -36,7 +36,7 @@ Die Verordnung gilt seit 10. September 2016 (§ 5). § 1 hat die Fassungen 2017,
 dem 1. November 2022 (`betragStand`, `hoechstsatz`), davor `none`. § 3 und § 4 gelten seit dem 1. Juli 2026 (§ 6 Abs 4); davor
 gibt `befugt` `offen`. Die Fassungen vor diesen Tagen sind nicht gelesen.
 
-Nicht modelliert: die Einheit des Zusatzpakets (§ 1 Z 7 lit c) ist im Text nicht ausdrücklich genannt; das Modell liest sie als
+Nicht modelliert: die Einheit des Zusatzpakets (§ 1 Z 7 lit ca) ist im Text nicht ausdrücklich genannt; das Modell liest sie als
 Betrag pro Person und Tag (Lesart);
 § 1 Z 10 gilt nur für die Gesamtheit der Unterrichtseinheiten (Obergrenze 200, Betrag je Einheit: nur der Betrag ist modelliert);
 § 2 (Eignung nach StGVG § 9 Abs 3 und Anlage 1, Feststellung durch die Behörde); § 4 (Hausordnung, Anlage 2, eine Pflicht zur
@@ -81,7 +81,7 @@ inductive Leistung where
   | minderjaehrigWohngruppe
   /-- Z 7 lit d: unbegleitete Minderjährige, Wohngruppe mit mobiler Betreuung (1:5), pro Person und Tag. -/
   | minderjaehrigMobil
-  /-- Z 7 lit c „Zusatzpaket Sonderbetreuung“ (18,00 €); Lesart: der Betrag gilt pro Person und Tag wie die Z 7. -/
+  /-- Z 7 lit ca „Zusatzpaket Sonderbetreuung“ (18,00 €); Lesart: der Betrag gilt pro Person und Tag wie die Z 7. -/
   | zusatzpaketSonderbetreuung
   /-- Z 8: Schulbedarf pro Kind und Jahr. -/
   | schulbedarf
@@ -148,11 +148,15 @@ def regulaer : Unterbringung → Bool
     Minderjährige (`unbegleitet`, Tatsache); sonst `offen`, weil § 1a dann nicht gilt.
     `unter14`: Tatsache (Alter unter 14 Jahren am maßgeblichen Tag), `besonders`: Wertung (schwere Beeinträchtigung,
     akute Abhängigkeit, selbst- oder fremdgefährdendes Verhalten, schwere StGB-Vergehen). Bei `besonders = ja` ist eine
-    Pflegeperson oder sozialpädagogische Einrichtung nur dann eine „andere“ Einrichtung, wenn sie geeignet ist: `offen`. -/
+    Pflegeperson oder sozialpädagogische Einrichtung nur dann eine „andere“ Einrichtung, wenn sie geeignet ist: `offen`. 
+    Unter 14 Jahren ist für eine andere Einrichtung bei (möglichen) besonderen Bedürfnissen `offen`: § 1a Abs 2 Satz 2 nennt
+    selbst kein Alter. -/
 def unterbringungPasst (unbegleitet unter14 : Bool) (besonders : Wertung) (art : Unterbringung) : Wertung :=
   if !unbegleitet then offen
   else if unter14 then
-    (if art = .pflegeOderSozialpaed then ja else nein)
+    (if art = .pflegeOderSozialpaed then ja
+     else if art = .andereEinrichtung && besonders != nein then offen
+     else nein)
   else
     match besonders with
     | ja => if art = .andereEinrichtung then ja else if art = .pflegeOderSozialpaed then offen else nein
@@ -172,9 +176,9 @@ inductive Zweck where
   | parteienvertreter
   /-- Z 4: als Bevollmächtigter eines betreuten Leistungsberechtigten. -/
   | bevollmaechtigter
-  /-- Z 5: als Familienangehöriger. `glaubhaft`: die Angehörigkeit ist vor dem Betreten glaubhaft gemacht; `wegweisung`: gegen
-      den Angehörigen wurde eine Wegweisung ausgesprochen. Ob der Besuch nur vorgeschoben ist, bleibt offen. -/
-  | familienangehoeriger (glaubhaft wegweisung : Bool)
+  /-- Z 5: als Familienangehöriger. `glaubhaft`: die Angehörigkeit ist vor dem Betreten glaubhaft gemacht. Ob der Besuch nur
+      vorgeschoben ist, bleibt offen. -/
+  | familienangehoeriger (glaubhaft : Bool)
   /-- Z 6: auf Grund einer ausdrücklichen Erlaubnis der Leitung der Unterkunft. -/
   | erlaubnis
   /-- Ein anderer Grund: die Aufzählung des Abs 3 ist mit „insbesondere“ nicht abschließend. -/
@@ -184,35 +188,38 @@ inductive Zweck where
   deriving DecidableEq
 
 /-- § 3 Abs 2 und 3: Ist das Betreten und der Aufenthalt befugt? `eingang`: die Tatsache, dass die Unterkunft durch einen dafür
-    vorgesehenen Eingang betreten wird. Gilt seit 1. Juli 2026 (§ 6 Abs 4); davor `offen`, weil die frühere Fassung nicht gelesen ist. -/
-def befugt (t : Datum) (eingang : Bool) (z : Zweck) : Wertung :=
+    vorgesehenen Eingang betreten wird. `weggewiesen`: gegen die Person als Familienangehörigen wurde eine Wegweisung
+    ausgesprochen (Z 5 letzter Satz: „darf dieser die organisierte Unterkunft nicht mehr betreten“); Lesart: Das gilt dann auch
+    bei einem anderen Zweck. Gilt seit 1. Juli 2026 (§ 6 Abs 4); davor `offen`, weil die frühere Fassung nicht gelesen ist. -/
+def befugt (t : Datum) (eingang weggewiesen : Bool) (z : Zweck) : Wertung :=
   if Datum.lt t ⟨2026, 7, 1⟩ then offen
   else if z = .behoerdeOderUnhcr then ja
-  else if !eingang then nein
+  else if !eingang || weggewiesen then nein
   else match z with
     | .sonstig => offen
-    | .familienangehoeriger glaubhaft wegweisung => if wegweisung || !glaubhaft then nein else offen
+    | .familienangehoeriger glaubhaft => if !glaubhaft then nein else offen
     | _ => ja
 
 /-! Sätze und Beispiele -/
 
-/-- Die Organe des UNHCR und die behördlichen Organe betreten nach § 3 Abs 2 letzter Satz niemals unbefugt; das gilt auch ohne den
-    vorgesehenen Eingang, weil der letzte Satz den Eingangssatz des Abs 2 übertrifft (ab 1. Juli 2026). -/
-theorem organe_niemals_unbefugt (t : Datum) (eingang : Bool) (h : Datum.lt t ⟨2026, 7, 1⟩ = false) :
-    befugt t eingang .behoerdeOderUnhcr = ja := by
+/-- Das Betreten durch Organe des UNHCR und behördliche Organe ist nach § 3 Abs 2 letzter Satz niemals unbefugt; Lesart: auch
+    ohne den vorgesehenen Eingang (ab 1. Juli 2026). Der Satz nennt nur das Betreten; `befugt` fasst Betreten und Aufenthalt
+    zusammen, für den Aufenthalt ist das eine Lesart. -/
+theorem organe_niemals_unbefugt (t : Datum) (eingang weggewiesen : Bool) (h : Datum.lt t ⟨2026, 7, 1⟩ = false) :
+    befugt t eingang weggewiesen .behoerdeOderUnhcr = ja := by
   unfold befugt
   simp [h]
 
 /-- Beispiel: Ein Arbeiter ohne den vorgesehenen Eingang ist unbefugt, ein Organ ohne Eingang nicht. -/
-example : befugt ⟨2026, 12, 31⟩ false .arbeitsstelle = nein := by decide
+example : befugt ⟨2026, 12, 31⟩ false false .arbeitsstelle = nein := by decide
 
-example : befugt ⟨2026, 12, 31⟩ false .behoerdeOderUnhcr = ja := by decide
+example : befugt ⟨2026, 12, 31⟩ false false .behoerdeOderUnhcr = ja := by decide
 
 /-- Beispiel: die Aufzählung ist nicht abschließend; ein sonstiger Grund bleibt offen. -/
-example : befugt ⟨2026, 12, 31⟩ true .sonstig = offen := by decide
+example : befugt ⟨2026, 12, 31⟩ true false .sonstig = offen := by decide
 
 /-- Beispiel: vor dem 1. Juli 2026 ist die Fassung von § 3 nicht gelesen. -/
-example : befugt ⟨2026, 6, 30⟩ true .arbeitsstelle = offen := by decide
+example : befugt ⟨2026, 6, 30⟩ true false .arbeitsstelle = offen := by decide
 
 /-- Beispiel: Die Familie ist nach dem Tarif gesamt, nicht je Person: der Familienbetrag ist das Doppelte einer Einzelperson. -/
 example : betrag .mieteFamilie = 2 * betrag .mieteEinzelperson := by decide
