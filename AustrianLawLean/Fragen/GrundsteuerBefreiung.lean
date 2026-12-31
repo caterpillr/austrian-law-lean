@@ -77,7 +77,7 @@ theorem frage_vlbg_miet_81 :
 open AustrianLawLean.VlbgGrStBG in
 /-- **Frage:** Die Vollendung meines Hauses in Vorarlberg ist am 8. Mai 2025 gemeldet. Ich stelle den Antrag am Sonntag,
     dem 9. Mai 2027. Ist das rechtzeitig?
-    **Antwort:** Das ist offen. Die Zwei-Jahres-Frist endet am Samstag, dem 8. Mai 2027, und verschiebt sich nach der Lesart
+    **Antwort:** Offen. Die Zwei-Jahres-Frist endet am Samstag, dem 8. Mai 2027, und verschiebt sich nach der Lesart
     des § 108 Abs 3 BAO auf Montag, den 10. Mai. Ab 2027 gilt die Befreiung, wenn die übrigen Voraussetzungen erfüllt sind (§ 4 Abs 1 des Vorarlberger
     Grundsteuerbefreiungsgesetzes). -/
 theorem frage_vlbg_frist_wochenende :

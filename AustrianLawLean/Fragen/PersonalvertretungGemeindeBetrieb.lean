@@ -51,7 +51,7 @@ theorem frage_stmk_gemeinde_sofort : Mitwirkung.einvernehmenVorher 4 .ja .ja = s
 
 /-- **Frage:** Sie sind Personalvertreterin in einer steirischen Gemeinde und vom 1. März bis 31. Mai 2027 in Karenzurlaub. Ruht Ihre
 Funktion in dieser Zeit?
-**Antwort:** Das ist offen. Wegen Karenzurlaubs ruht die Funktion bei mehr als drei Monaten, und das sind genau drei Monate. Das Gesetz lässt
+**Antwort:** Offen. Wegen Karenzurlaubs ruht die Funktion bei mehr als drei Monaten, und das sind genau drei Monate. Das Gesetz lässt
 sie aber auch bei einem Urlaub von mehr als sechs Wochen ruhen, ohne zu sagen, ob das für die Karenz gilt (§ 19 Abs 1 und 6 des
 Gemeinde-Personalvertretungsgesetzes 1994). -/
 theorem frage_stmk_gemeinde_karenz : Ausschuss.ruhtBeiKarenzOderDienst ⟨2027, 3, 1⟩ ⟨2027, 5, 31⟩ = .offen := by

@@ -42,8 +42,8 @@ Burgenland auf Aufhebung des § 1 Abs. 2 Bgld GrundsteuerbefreiungsG 1995 idF LG
 Die Anträge wurden zurückgewiesen, weil § 1 Abs 2 mit § 1 Abs 1 untrennbar zusammenhängt. Die Entscheidung betrifft die Fassung von
 2007; der Wortlaut des § 1 Abs 2 ist seit der Änderung LGBl 99/2024 ein anderer. Dieses Modell rechnet die heutige Fassung; die
 Entscheidung ist deshalb nur Quelle für die Entstehungsgeschichte, nicht für eine Aussage zum geltenden Text.
-Der VwGH hat zum Burgenländischen Gesetz von 1995 keine Entscheidung geholt (nur Entscheidungen zu Grundsteuer vor 1995, nicht
-geholt). Keine Entscheidung des Landesverwaltungsgerichts Burgenland konnte abgefragt werden (Suchformular nur per Postback).
+Beim VwGH ergab dasselbe Suchwort 36 Treffer, zum Burgenland nur zwei aus den Jahren 1956 und 1983, also zum Vorgängerrecht (nicht
+gelesen). Keine Entscheidung des Landesverwaltungsgerichts Burgenland konnte abgefragt werden (Suchformular nur per Postback).
 
 ## Spannungen
 
@@ -62,8 +62,6 @@ aus (`geltungsbeginn`). Die Frühjahrs-2020-Hemmung ist in `rechtzeitigBis` vere
 * Der Wortlaut des § 4 Abs 2 nennt das Verhältnis „des Einheitswertes des gesamten Steuergegenstandes (Bodenwert und Gebäudewert) zum Einheitswert der
   begünstigten Bauführung“, also gesamt zu begünstigt. Dieses Verhältnis ist mindestens 1 und, auf ganze Zahlen aufgerundet, ein Hundertsatz von mindestens 100. Als Kürzung ‚um den Hundertsatz‘ ergibt es keinen Sinn. Das Modell rechnet deshalb den Anteil der begünstigten Bauführung am
   gesamten Steuergegenstand (siehe `hundertsatz`). Das ist eine Lesart; der Wortlaut ist für die Kürzung nicht eindeutig.
-* § 5 Abs 1 und 2 sagen „mit Ablauf des Kalenderjahres“: Ob das Jahr der Erlöschenswirkung noch befreit ist, ergibt sich aus dem
-  Wortlaut nicht von selbst (siehe Annahmen).
 
 ## Annahmen
 

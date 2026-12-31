@@ -64,6 +64,8 @@ die Befreiungen nach dem Bautenbegünstigungsgesetz 1953 und dem Wohnbauförderu
 * „dieses Jahres“ in § 4 Abs 3 Z 1 ist das Jahr, das auf die Beendigung folgt (Lesart). Die Anzeige gilt nach § 4 Abs 1 als Antrag.
   Fällt der 30. September auf einen freien Tag, ist ein Eingang bis zum nächsten Werktag `offen` (§ 108 Abs 3 BAO als Lesart).
 * § 4 Abs 3 Z 3 wird auch bei späterer Antragstellung verlangt (Lesart).
+* § 4 Abs 4 regelt nur die spätere Antragstellung. Wird bei rechtzeitiger Anzeige die Nutzung (Z 2) erst nach dem 1. Oktober erfüllt,
+  sind die Jahre nach dem ersten `offen`.
 * Die Anzeige liegt nach der Beendigung der Bauführung (§ 4 Abs 5). Liegt sie davor, gibt das Modell `offen` aus.
 * Die Zweckbestimmung nach § 5 Abs 1 zählt bis zum Ende des Kalenderjahres der Entziehung als befreit (Lesart, wie beim Burgenland).
 * Die Voraussetzungen nach § 4 Abs 3 Z 2 und Z 3 sind Tatsachen beziehungsweise eine Wertung, die die Eingabe liefert; das Modell
@@ -168,13 +170,16 @@ def anzeigeRechtzeitig (y : Nat) (anzeige : Datum) : Wertung :=
 /-- § 1, § 4 Abs 3 und 4: Wirkt die Befreiung im Jahr `j`? Der Gesamtzeitraum beginnt mit dem Jahr nach der Beendigung und
     umfasst zwölf Kalenderjahre (§ 1, § 4 Abs 4). Im ersten dieser Jahre wirkt sie nur, wenn die Anzeige rechtzeitig ist (Z 1), die
     Nutzung bis dahin erfüllt ist (Z 2) und die Baubehörde die Übereinstimmung festgestellt hat (Z 3). In späteren Jahren wirkt sie
-    ab dem Jahr nach der Anzeige, soweit die Feststellung nicht fehlt (§ 4 Abs 4; Lesart: Z 3 gilt auch bei später Antragstellung). -/
+    ab dem Jahr nach der Anzeige, soweit die Feststellung nicht fehlt (§ 4 Abs 4; Lesart: Z 3 gilt auch bei später Antragstellung).
+    War die Anzeige rechtzeitig, die Nutzung aber nicht bis zum 1. Oktober erfüllt, sagt der Text nicht, ab wann die Befreiung wirkt:
+    `offen`. -/
 def wirkt (f : Fall) (j : Nat) : Wertung :=
   let y := f.bezugsfertig.jahr
   if j < y + 1 ∨ y + 12 < j then .nein
   else if j = y + 1 then
     und (anzeigeRechtzeitig y f.anzeige) (und (ofBool f.nutzungBisOkt) f.baubehoerde)
-  else if f.anzeige.jahr + 1 ≤ j then f.baubehoerde
+  else if f.anzeige.jahr + 1 ≤ j then
+    if !f.nutzungBisOkt && decide (anzeigeRechtzeitig y f.anzeige ≠ .nein) then und f.baubehoerde .offen else f.baubehoerde
   else .nein
 
 /-- Das Gesetz gilt seit dem 1. Juli 1998 (§ 7 Abs 1). Für Bauführungen, die davor beendet wurden, ist nichts geregelt: `offen`. -/
@@ -187,7 +192,7 @@ def aufhebungJahr : Nat := 2027
 /-- § 1 bis § 5: Die Befreiung gilt im Jahr `j`, wenn die Bauführung begünstigt ist, die Befreiung wirkt und die Zweckbestimmung
     nicht entzogen ist (das Jahr des Entzugs zählt noch, Lesart; Wiedergewährung nach § 5 Abs 3 ab dem Jahr nach dem Antrag).
     Ab 2027 zählt nur eine bis Ende 2026 gewährte Befreiung. Wurde die Wiedergewährung erst 2026 oder später beantragt, ist ab 2027
-    `offen`. Bauführungen, die vor dem 1. Juli 1998 beendet wurden, sind `offen`. -/
+    `offen` (ohne Gewährung bis Ende 2026: `nein`). Bauführungen, die vor dem 1. Juli 1998 beendet wurden, sind `offen`. -/
 def befreitImJahr (f : Fall) (j : Nat) : Wertung :=
   let entzogen : Bool := match f.entzug with
     | .keiner => false
@@ -197,7 +202,7 @@ def befreitImJahr (f : Fall) (j : Nat) : Wertung :=
     | .wiederBeantragt _ a => decide (2026 ≤ a ∧ a < j)
     | _ => false
   let r := und (und (begunstigt f) (ofBool (!entzogen))) (wirkt f j)
-  let s := if aufhebungJahr ≤ j then und r (if spaetWieder then .offen else f.gewaehrtBis2026) else r
+  let s := if aufhebungJahr ≤ j then und r (if spaetWieder then und f.gewaehrtBis2026 .offen else f.gewaehrtBis2026) else r
   if Datum.lt f.bezugsfertig geltungsbeginn then .offen
   else match s with
     | .nein => .nein
@@ -245,6 +250,13 @@ theorem anzeige_wochenende_offen :
 /-- Auch bei einer Anzeige schon im Jahr der Beendigung verlangt das erste Jahr die Nutzung (§ 4 Abs 3 Z 2). -/
 theorem anzeige_im_beendigungsjahr_ohne_nutzung :
     befreitImJahr { beispielNeubau with anzeige := ⟨2010, 12, 1⟩, nutzungBisOkt := false } 2011 = .nein := by
+  decide +kernel
+
+/-- Rechtzeitige Anzeige, aber die Nutzung erst nach dem 1. Oktober erfüllt: Der Text regelt das nicht, ab dem Folgejahr `offen`. Bei
+    später Anzeige gilt § 4 Abs 4: ab dem Folgejahr befreit. -/
+theorem nutzung_erst_nach_oktober :
+    befreitImJahr { beispielNeubau with nutzungBisOkt := false } 2012 = .offen ∧
+    befreitImJahr { beispielNeubau with anzeige := ⟨2011, 11, 2⟩, nutzungBisOkt := false } 2012 = .ja := by
   decide +kernel
 
 /-- Die Anzeige am 30. September 2011 (vor dem 1. Oktober) bewirkt die Befreiung schon ab 2011. -/
@@ -302,6 +314,12 @@ theorem nach_aufhebung :
     befreitImJahr { beispielJung with gewaehrtBis2026 := .ja } 2027 = .ja ∧
     befreitImJahr { beispielJung with gewaehrtBis2026 := .nein } 2027 = .nein ∧
     befreitImJahr beispielJung 2027 = .offen := by
+  decide +kernel
+
+/-- Wiedergewährung erst 2026 beantragt: ab 2027 `offen`; war die Befreiung bis Ende 2026 gar nicht gewährt, `nein`. -/
+theorem wiedergewaehrung_nach_aufhebung :
+    befreitImJahr { beispielJung with entzug := .wiederBeantragt 2024 2026, gewaehrtBis2026 := .ja } 2027 = .offen ∧
+    befreitImJahr { beispielJung with entzug := .wiederBeantragt 2024 2026, gewaehrtBis2026 := .nein } 2027 = .nein := by
   decide +kernel
 
 end AustrianLawLean.SlbgBautenGrStBG

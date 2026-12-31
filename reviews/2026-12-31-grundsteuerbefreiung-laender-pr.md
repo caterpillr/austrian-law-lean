@@ -190,3 +190,12 @@ Keine unerfüllbaren Hypothesen, keine stillen `Bool`-Defaults (nur `Wertung := 
 | Lean 3.5 | Als Lesart in den Annahmen genannt. |
 | Lean 3.6, 3.7 | Behoben (`neubau_unverbaut` allgemein, `hundertsatz_lesart`). |
 | G10, Klasse 4 | Tippfehler, Docstrings, Datum der Burgenland-Frage, doppelter `@key`, Prüfblatt behoben; Frage zum Entzug ohne den Zusatz. Offen gelassen: weitere Grenzfall-Beispiele, die Eingrenzung der Frühjahrs-2020-Hemmung (bleibt vorsichtig `offen`) und die Kennzeichnung der Sätze, die nur den ersten Zweig entfalten. |
+
+## Schlussprüfung (31. 12. 2026)
+
+Die Korrekturen oben gegen den Wortlaut der drei Gesetze und des Aufhebungsgesetzes gelesen. Geändert:
+
+* Salzburg, `wirkt`: War die Anzeige rechtzeitig, die Nutzung aber nicht bis zum 1. Oktober erfüllt, gab das Modell ab dem Folgejahr `ja`. § 4 Abs 4 regelt nur die spätere Antragstellung; jetzt `offen` (`nutzung_erst_nach_oktober`).
+* Salzburg, `befreitImJahr`: Wiedergewährung erst 2026 beantragt, Befreiung bis Ende 2026 nicht gewährt: jetzt `nein` statt `offen` (`wiedergewaehrung_nach_aufhebung`).
+* Burgenland: Befund zu § 5 gestrichen (der Wortlaut ist eindeutig), Satz zur Suche beim VwGH berichtigt.
+* Befund auf der Webseite neu gefasst: Der alte Text sprach von Förderzusagen für alle drei Länder und sagte, das Salzburger Gesetz sei schon aufgehoben.
