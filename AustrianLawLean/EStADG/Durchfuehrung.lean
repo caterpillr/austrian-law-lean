@@ -36,16 +36,16 @@ und nicht gegen das Bundesgesetzblatt geprüft. Die Funktionen rechnen mit der F
 
 Lesarten:
 * **§ 6 „wenn“.** Die Annahme: die Fälle des Art. 25 Abs. 4 EUStA-VO liegen vor. Der Text ordnet die Zustimmung an, wenn beide Voraussetzungen vorliegen. Ob die Zustimmung auch ohne sie erteilt
-  werden kann, sagt er nicht; das Modell gibt dann `nichtAusgeloest` (die Pflicht entsteht nicht), nicht „nein“. Die EUStA-VO selbst
+  werden kann, sagt er nicht; das Modell gibt dann `nichtAusgeloest` (die Pflicht entsteht nicht), nicht ‚nein‘. Die EUStA-VO selbst
   ist nicht modelliert.
-* **§ 16 Satz 2.** „Jedenfalls“ ist eine hinreichende Bedingung: Übersteigen die Kosten 100.000 Euro, ist das Ausmaß außergewöhnlich
-  (`ja`). Darunter sagt der Text nichts; das Modell gibt `offen`, nie „nein“. Die Kosten werden in Cent eingegeben, die Grenze ist
-  „übersteigen“, also strikt größer. Gemessen werden die Kosten einer Ermittlungsmaßnahme.
+* **§ 16 Satz 2.** ‚Jedenfalls‘ ist eine hinreichende Bedingung: Übersteigen die Kosten 100.000 Euro, ist das Ausmaß außergewöhnlich
+  (`ja`). Darunter sagt der Text nichts; das Modell gibt `offen`, nie ‚nein‘. Die Kosten werden in Cent eingegeben, die Grenze ist
+  ‚übersteigen‘, also strikt größer. Gemessen werden die Kosten einer Ermittlungsmaßnahme.
 * **§ 15 Abs 2.** Der Grund gilt nur, wenn die Anklageschrift ein Gericht im Inland anruft. Ist das nicht der Fall, ist der Grund
   nicht gegeben (`keinDieserGrund`); das sagt nichts über andere Einspruchsgründe.
 * **§ 27.** Die Fassung richtet sich nach dem Datum des Antrags auf gerichtliche Bewilligung: vor dem 1. 11. 2025 alte Fassung von
   § 11 (`altFassung`), sonst die neue (`neueFassung`). Der Text sagt zum Antrag am Tag des Inkrafttretens nichts ausdrücklich; die
-  Grenze ist deshalb „vor dem Inkrafttreten“ im strikten Sinn, also der 1. 11. 2025 selbst gilt als neue Fassung.
+  Grenze ist deshalb ‚vor dem Inkrafttreten‘ im strikten Sinn, also der 1. 11. 2025 selbst gilt als neue Fassung.
 
 ## Rechtsprechung
 
@@ -140,7 +140,7 @@ def fassung11 (antragDatum : Datum) : Fassung11 :=
 
 /-! ## Sätze und Beispiele -/
 
-/-- **Grenze § 16 Satz 2:** genau 100.000 Euro ist „offen“ (nicht übersteigend), 100.000,01 Euro ist „ja“. -/
+/-- **Grenze § 16 Satz 2:** genau 100.000 Euro ist ‚offen‘ (nicht übersteigend), 100.000,01 Euro ist ‚ja‘. -/
 theorem grenze_kosten :
     aussergewoehnlichKosten 10000000 = offen ∧ aussergewoehnlichKosten 10000001 = ja := by
   decide
@@ -153,12 +153,12 @@ theorem aussergewoehnlich_unter_grenze_offen (k : Nat) (h : k ≤ 10000000) : au
   unfold aussergewoehnlichKosten
   simp [hn]
 
-/-- **Satz (§ 16 Satz 2, Lesart):** Der Text sagt unterhalb der Grenze nicht „nein“; das Modell gibt dort nie `nein`. -/
+/-- **Satz (§ 16 Satz 2, Lesart):** Der Text sagt unterhalb der Grenze nicht ‚nein‘; das Modell gibt dort nie `nein`. -/
 theorem aussergewoehnlich_nie_nein (k : Nat) : aussergewoehnlichKosten k ≠ nein := by
   unfold aussergewoehnlichKosten
   split <;> decide
 
-/-- **Satz (§ 6):** Die Pflicht zur Zustimmung entsteht nur, wenn Z 1 bejaht und die Gegenbedingung „überwiegen nicht“ bejaht ist. -/
+/-- **Satz (§ 6):** Die Pflicht zur Zustimmung entsteht nur, wenn Z 1 bejaht und die Gegenbedingung ‚überwiegen nicht‘ bejaht ist. -/
 theorem zustimmung_pflicht_nur_bei_beiden (b o : Wertung) (h : zustimmung b o = .pflicht) :
     b = ja ∧ o = nein := by
   revert h

@@ -22,17 +22,19 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 theorem frage_staatsbuerger_nein :
     zulaessigkeit { musterFall with oesterreicher := true } = .unzulaessig := by decide
 
-/-- **Frage:** In Österreich ist eine Person, die in Abwesenheit zu einer Freiheitsstrafe verurteilt wurde, und ein anderer Staat will sie übernehmen. Sie wurde
-    nicht rechtzeitig von der Verhandlung benachrichtigt, hatte keinen Verteidiger, der sie vertreten hat, und hat auch kein
-    Rechtsmittel ergriffen. Ist das ein Grund, die Auslieferung zu verweigern? (§ 19a ARHG)
-    Annahme: Das Urteil wurde ihr nie zugestellt, daher kann die Frist für einen Rechtsbehelf nicht begonnen haben.
-    **Antwort:** Ja, das ist ein Grund: Die Auslieferung ist dann nur zulässig, wenn eine der drei Voraussetzungen vorliegt. -/
+/-- **Frage:** Eine Person in Österreich wurde im Ausland in Abwesenheit zu einer Freiheitsstrafe verurteilt und soll zur Vollstreckung
+    ausgeliefert werden. Sie wusste nichts von der Verhandlung, hatte dort keinen Verteidiger, hat auch später weder verzichtet noch
+    eine Frist versäumt, und der andere Staat sichert keine neue Verhandlung zu. Ist die Auslieferung dann verboten? (§ 19a ARHG)
+    **Antwort:** Ja, dann ist sie unzulässig. -/
 theorem frage_abwesenheit_ja :
     zulaessigkeit { musterFall with
+        zurVerfolgung := false
+        vollstreckung := ⟨true, 24⟩
         inAbwesenheitFreiheitsentziehend := true
         kenntnisDerLadung := nein
         verteidigerVertreten := nein
-        verzichtOderVersaeumnis := nein } = .unzulaessig := by
+        verzichtOderVersaeumnis := nein
+        zusicherungNeudurchfuehrung := nein } = .unzulaessig := by
   decide
 
 /-- **Frage:** In Österreich kosten die Ermittlungen der Europäischen Staatsanwaltschaft 100.000 Euro. Muss der Delegierte Europäische

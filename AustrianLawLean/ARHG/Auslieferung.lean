@@ -10,7 +10,7 @@ Gesetzesnummer 10002441. Modelliert sind die Voraussetzungen und Hindernisse der
 Eingaben, §§ 11, 12, 14, 15, 16, 17, 18, 19, 19a, 20 (Abs 1 und 2), 21 und 22 als Hindernisse (II. Hauptstück, Erster Abschnitt).
 
 Fassung: geltende Fassung am 31. Dezember 2026 (RIS-Gesamttext, Stand 30. 12. 2026). Dokumentnummern je Bestimmung:
-§ 11 (`NOR12039065`), § 12 (`NOR12031556`), § 14 (`NOR12031558`), § 15 (`NOR12031559`), § 17 (`NOR40270725`),
+§ 1 (`NOR12031545`), § 2 (`NOR12031546`), § 3 (`NOR12031547`), § 11 (`NOR12039065`), § 12 (`NOR12031556`), § 14 (`NOR12031558`), § 15 (`NOR12031559`), § 16 (`NOR12031560`), § 17 (`NOR40270725`), § 17a (`NOR40270729`),
 § 18 (`NOR12031562`), § 19 (`NOR12031563`), § 19a (`NOR40166663`), § 20 (`NOR12031564`), § 21 (`NOR12031565`),
 § 22 (`NOR12039066`).
 
@@ -28,8 +28,10 @@ Zitate (Wortlaut, Auszug):
   oder mehrerer der in Abs. 1 angeführten strafbaren Handlungen ausgesprochen worden ist und noch mindestens vier Monate zu
   vollstrecken sind. Mehrere Freiheitsstrafen oder ihre zu vollstreckenden Reste sind zusammenzurechnen.“
 * **§ 16 Abs 1 und 3:** „Eine Auslieferung wegen strafbarer Handlungen, die der österreichischen Gerichtsbarkeit unterliegen, ist
-  unzulässig.“ Abs 2 nennt die Ausnahmen (stellvertretende Gerichtsbarkeit; Vorzug des Verfahrens im ersuchenden Staat); Abs 3 bleibt
-  auch dann unzulässig, wenn die Person im Inland rechtskräftig verurteilt oder freigesprochen ist.
+  unzulässig.“ Abs 2 nennt die Ausnahmen (Z 1: stellvertretende Gerichtsbarkeit; Z 2: Vorzug des Verfahrens im ersuchenden Staat). Nach
+  Abs 3 bleibt die Auslieferung auch dann unzulässig, wenn die Person im Inland rechtskräftig verurteilt, rechtskräftig freigesprochen
+  oder aus anderen als den im § 9 Abs 3 angeführten Gründen außer Verfolgung gesetzt worden ist, im Fall der Z 2 überdies, wenn zu
+  besorgen ist, dass sie im anderen Staat in der Gesamtauswirkung erheblich schlechter gestellt wäre.
 * **§ 12 Abs 1:** „Eine Auslieferung österreichischer Staatsbürger ist unzulässig.“
 * **§ 14:** „Eine Auslieferung ist unzulässig 1. wegen politischer strafbarer Handlungen, 2. wegen anderer strafbarer Handlungen,
   denen politische Beweggründe oder Ziele zugrunde liegen, es sei denn, daß unter Berücksichtigung aller Umstände des Einzelfalles,
@@ -75,42 +77,50 @@ Geht für den Fall ein zwischenstaatlicher Vertrag vor (§ 1; Feld `vorrangVertr
   andere Wertungen offen sind (`zulaessigkeit`).
 
 Lesarten:
-* **Monate.** „Mehr als einjährig“ heißt mehr als 12 volle Monate; „mindestens vier Monate“ heißt mindestens 4 volle Monate, die
-  Reste werden in vollen Monaten eingegeben und addiert (§ 11 Abs 2 Satz 2). Eine Strafdrohung, die nicht in vollen Monaten
+* **Monate.** ‚Mehr als einjährig‘ heißt mehr als 12 volle Monate; ‚mindestens vier Monate‘ heißt mindestens 4 volle Monate. Die
+  Reste werden zuerst zusammengerechnet (§ 11 Abs 2 Satz 2) und die Summe in vollen Monaten eingegeben. Eine Strafdrohung, die nicht in vollen Monaten
   angegeben ist, ist keine Eingabe dieses Moduls (Annahme: das StGB gibt Drohungen in Monaten und Jahren an).
 * **§ 14 Z 2 und § 15.** Die Aufzählung der Vorschriftenverletzung in § 15 Z 2 ist eine Eingabe (`ausschliesslichFiskalisch`), weil die
   Vorschriften ein Sammelmerkmal sind. Die Ausnahme des § 14 Z 2 („es sei denn …“) ist als Wertung `kriminellerCharakterUeberwiegt`
   geführt: `nicht` dieser Wertung ist das Hindernis dort.
-* **§ 20 Abs 3.** Die Bestimmung verweist sinngemäß auf Abs 1 und 2. Das Modell liest sie so, dass eine Strafe, die Art. 3 EMRK
-  nicht entspricht, wie eine Todesstrafe-Drohung nur mit Zusicherung zulässig ist (Lesart; der Text sagt nur „sinngemäß“).
+* **§ 11 Abs 3 und § 17a** sind Ermessen (‚darf‘, ‚kann … für unzulässig erklärt werden‘): Sind ihre Voraussetzungen bejaht oder
+  offen, ist das Ergebnis `offen`, nie ein sicheres Ja oder Nein. Abs 3 hilft nur über die Höhe der Strafdrohung oder des Ausmaßes
+  hinweg; bei der Verfolgung bleibt eine nicht vorsätzliche Tat ein Hindernis.
+* **§ 16 Abs 2 und 3.** Greift neben der Z 2 auch die Z 1, legt das Modell die Schlechterstellung nicht als Hindernis aus (Lesart:
+  die Auslieferung stützt sich dann schon auf die Z 1).
 * **§ 19a.** Die drei Alternativen sind nach dem Wortlaut „nur zulässig, wenn“ eine notwendige Bedingung: Keine Alternative ist ein
-  Hindernis, wenn eine davon `ja` ist; sind alle `nein`, liegt das Hindernis vor. Ob eine Alternative vorliegt, ist eine Wertung.
+  Hindernis, wenn eine davon `ja` ist. Die Bestimmung betrifft nur die Auslieferung zur Vollstreckung, nicht die zur Verfolgung.
+  Sind alle drei `nein`, steht das Hindernis nur fest, wenn auch die Zusicherung nach Abs 2 verneint ist; ist sie erteilt oder noch
+  offen, ist das Ergebnis `offen` (Lesart: der Text ordnet die Einholung an, sagt aber nicht, was eine erteilte Zusicherung bewirkt).
+  Ob eine Alternative vorliegt, ist eine Wertung.
 * **§ 11 Abs 1 und 2 als Voraussetzung.** Die Auslieferung zur Verfolgung oder zur Vollstreckung ist nur zulässig, wenn einer der
   beiden Tatbestände feststeht (`verfolgungFestgestellt` oder `vollstreckungFestgestellt`). Fehlen beide, ist das ein Hindernis
   (feststehend, da die Eingaben Tatsachen sind).
 
 ## Rechtsprechung
 
-Im RIS (Stand 30. 12. 2026) gibt es zu diesem Gesetz Rechtssätze der Höchstgerichte. Die Suche nach dem Titel und nach den einzelnen
-Bestimmungen ist in den Abfragen des Vorbereitungslaufs festgehalten (`judikatur "ARHG"`: Justiz 111 Treffer, Vwgh 47, Vfgh 13,
-Lvwg 0). Dieses Modul stützt sich auf keinen einzelnen Rechtssatz; die Auslegung der Wertungen (etwa „überwiegt“, „offenbar
-unverhältnismäßig hart“) ist den Eingaben überlassen und wird nicht aus Entscheidungen abgeleitet. Vor einer Antwort zu einem
-konkreten Fall sind die Entscheidungen zu § 14, § 19 und § 22 zu lesen; das ist nicht geschehen.
+Gelesen sind die folgenden Rechtssätze; die übrigen Treffer zu diesem Gesetz sind nicht ausgewertet, und die Wertungen bleiben
+Eingaben.
+
+* **RS0111531** (OGH 15. 12. 1998, 11 Os 139/98, ECLI:AT:OGH0002:1998:0110OS00139.98.1215.000): Dem Europäischen
+  Auslieferungsübereinkommen ist ein dem § 22 ARHG entsprechendes Hindernis fremd. Geht ein Vertrag vor (§ 1), darf die Härteklausel
+  nicht deshalb angewendet werden, weil er dazu schweigt: `vorrangVertrag` ist dann zu bejahen
+  (`rechtsprechung_haertefall_uebereinkommen`).
+* **RS0087109** (OGH 1992): Entscheidungen, die dem Urteil nachfolgen, einschließlich des Widerrufs einer bedingten Strafnachsicht,
+  fallen nicht mehr in den Schutzbereich des § 19.
+* **RS0087092** (OGH 6. 7. 1994, 13 Os 41/94): Bei komplexen politischen Delikten erfasst das Verbot auch den mit dem politischen
+  zusammentreffenden gemeinrechtlichen Teil.
+* **RS0118200** (OGH 13. 11. 2003, 12 Os 111/03, ECLI:AT:OGH0002:2003:0120OS00111.03.1113.000): Die bloße Möglichkeit von
+  Übergriffen, die in jedem Rechtsstaat vorkommen, macht die Auslieferung nicht unzulässig.
 
 ## Befunde
 
-* Eine Auslieferung zur Verfolgung wegen einer Handlung, deren Höchstmaß in einem der beiden Rechtsordnungen 12 Monate oder weniger
-  beträgt, ist nach § 11 Abs 1 nicht zulässig (`verfolgung_leichte_strafe_nein`: 12 Monate, nicht mehr als ein Jahr).
+* Beträgt das Höchstmaß in einer der beiden Rechtsordnungen 12 Monate oder weniger, ist der Grundfall des § 11 Abs 1 nicht erfüllt
+  (`verfolgung_leichte_strafe_nein`, `verfolgung_leichte_strafe_ersuchend_nein`); offen bleibt nur die Zusatzauslieferung nach Abs 3.
 * Ein österreichischer Staatsbürger wird nach § 12 Abs 1 nicht ausgeliefert; das Hindernis steht fest, sofern kein Vertrag vorgeht und der
   Stichtag nach dem 31. 10. 2025 liegt (dann gibt `zulaessigkeit` `unzulaessig`).
-* Beim Abwesenheitsurteil entfällt das Hindernis genau dann, wenn eine der drei Alternativen des § 19a Abs 1 vorliegt
-  (`abwesenheit_hindernis_nur_ohne_alternative`, Äquivalenz).
-* Das Modell lässt die Zusicherung nach § 19a Abs 2 außer Betracht: Ob sie das Hindernis beseitigt, sagt der Text nicht. Ein Fall, in dem
-  die Alternativen nicht feststellbar sind, ergibt daher `unzulaessig` (Lesart); die Zusicherung ist nicht modelliert.
-* Das Modell gilt für eine Tat, die für sich § 11 Abs 1 oder Abs 2 erfüllt. Zusatzauslieferungen nach § 11 Abs 3 sind nicht erfasst; ein
-  Ergebnis für eine solche Zusatztat ist nicht zu verwenden.
-* § 17a (Anerkennung nicht verpflichtend, ‚kann … für unzulässig erklärt werden‘) ist nicht modelliert: Ein Fall, der nur nach § 17a
-  unzulässig wäre, ergibt `keinHindernisHier`, nicht „zulässig“.
+* Beim Abwesenheitsurteil zur Vollstreckung steht das Hindernis genau dann fest, wenn alle drei Alternativen des § 19a Abs 1 und
+  die Zusicherung nach Abs 2 verneint sind (`abwesenheit_hindernis_nur_ohne_alternative`).
 * Ein Ergebnis `keinHindernisHier` heißt nur: keines der hier modellierten Hindernisse liegt vor. Es ist keine Zulässigkeit nach dem
   ganzen Gesetz (Spezialität, Gegenstände, Zuständigkeit, Verfahren sind nicht modelliert).
 
@@ -126,25 +136,24 @@ konkreten Fall sind die Entscheidungen zu § 14, § 19 und § 22 zu lesen; das i
 * § 78 (Übergangsbestimmungen zu den Novellen ab 2018) und Art. 7, Art. 24 (Übergangsregeln der Novellen von 2004 und 2007): sie
   betreffen die §§ 9 bis 76 mit anderen Ziffern und nicht die §§ 11 bis 22; für die Zulässigkeit dieser Paragraphen ohne Wirkung.
 * § 79 (Umsetzung von Richtlinien) und § 80 (Vollziehung): ohne Rechtsfolge im Modell.
-* § 11 Abs 3 (Zusatzauslieferung): eine Befugnis neben einem zulässigen Grundfall; Grenzen siehe Befunde.
-* § 19a Abs 2 (Zusicherung): siehe Befunde.
 * § 12 Abs 2 (vorläufige Übergabe zur Rechtshilfe): Ausnahme zur Verbotsnorm, Verfahrenshandlung.
 * § 15 Schlussteil: die Zusammensetzung der Aufzählung ist als Sammelmerkmal eingegeben (siehe Modell).
 * § 18 (Verjährung): die Verjährungsfristen selbst (StGB, Recht des ersuchenden Staates) sind nicht berechnet. `verjaehrt` ist eine
   Eingabe, und wer sie setzt, hat die Fristen nach dem jeweiligen Recht zu prüfen.
 * § 19 Z 1 bis 3: „zu besorgen ist“ ist eine Prognose; die drei Bedingungen sind eingegeben.
-* § 19a Abs 2 (Zusicherung, wenn die Voraussetzungen nicht feststellbar sind): Verfahrensschritt des Ministers.
+* § 9 Abs 3 (Absehen von der Verfolgung) wirkt auf § 16 Abs 3: Eine Einstellung aus diesem Grund ist in `inlaendischRechtskraft`
+  nicht zu bejahen.
 * § 23 (Spezialität), § 24 (mehrere Ersuchen), § 25 (Ausfolgung von Gegenständen), § 26 bis § 80 (Zuständigkeit, Verfahren, Auslieferung
   durch Österreich an einen anderen Staat, Rechtshilfe, Umsetzung): nicht Teil dieses Moduls. Die Verfahrensfristen von § 29 bis § 32
   sind nicht modelliert.
 * § 20 Abs 3 (Strafen, die Art. 3 EMRK nicht entsprechen, „sinngemäß“): nicht modelliert; der Text sagt nicht eindeutig, ob eine
-  Zusicherung wie in Abs 1 wirkt. Ein solcher Fall ist nicht zu verwenden.
-* § 16 Abs 2 und 3 sind als Wertungen geführt; die Frage, welche Ausnahme vorliegt, ist Eingabe.
-* § 8 (unbestimmte Dauer: Höchstmaß) und § 17a: siehe oben bzw. nicht modelliert.
+  Zusicherung wie in Abs 1 wirkt. Ein solcher Fall ist nicht zu verwenden. Zu unerträglich harten Strafen siehe auch RW0000805
+  (OLG Wien, 22 Bs 223/14a).
+* § 8 (unbestimmte Dauer: Höchstmaß): bei den Eingaben zu § 11 zu berücksichtigen.
 
 -/
 
--- Modultabelle: §§ 1 bis 3, 11, 12, 14 bis 22 ARHG (Zulässigkeit der Auslieferung, ohne §§ 10, 13, 17a und § 20 Abs 3) | `zulaessigkeit`, `verfolgungFestgestellt`, `abwesenheitHindernis`
+-- Modultabelle: §§ 1 bis 3, 11, 12, 14 bis 22 ARHG (Zulässigkeit der Auslieferung, ohne §§ 10, 13 und § 20 Abs 3) | `zulaessigkeit`, `verfolgungFestgestellt`, `abwesenheitHindernis`
 
 namespace AustrianLawLean.ARHG.Auslieferung
 
@@ -162,7 +171,7 @@ structure Verfolgungsfall where
   /-- Die Handlung ist vorsätzlich begangen (Tatsache). -/
   vorsaetzlich : Bool
 
-/-- § 11 Abs 1: „mehr als einjährig“ in beiden Rechtsordnungen (mehr als 12 volle Monate) und Vorsatz. Eine Tatsache, keine Wertung. -/
+/-- § 11 Abs 1: ‚mehr als einjährig‘ in beiden Rechtsordnungen (mehr als 12 volle Monate) und Vorsatz. Eine Tatsache, keine Wertung. -/
 def verfolgungFestgestellt (f : Verfolgungsfall) : Bool :=
   f.vorsaetzlich && decide (12 < f.ersuchenderStaatMonate) && decide (12 < f.oesterreichMonate)
 
@@ -170,13 +179,13 @@ def verfolgungFestgestellt (f : Verfolgungsfall) : Bool :=
 structure Vollstreckungsfall where
   /-- Die Strafe ist wegen einer Handlung nach Abs 1 ausgesprochen (Tatsache). -/
   wegenVerfolgbarerHandlung : Bool
-  /-- Die noch zu vollstreckenden Reste je Strafe in vollen Monaten; sie werden zusammengerechnet. -/
-  restMonate : List Nat
+  /-- Die Summe aller noch zu vollstreckenden Strafen und Reste in vollen Monaten (erst zusammenrechnen, dann volle Monate). -/
+  restSummeVolleMonate : Nat
 
 /-- § 11 Abs 2: Vollstreckung zulässig, wenn die Strafe wegen einer solchen Handlung ausgesprochen ist und die zusammengerechneten
     Reste mindestens vier volle Monate ausmachen. -/
 def vollstreckungFestgestellt (f : Vollstreckungsfall) : Bool :=
-  f.wegenVerfolgbarerHandlung && decide (4 ≤ f.restMonate.foldl (· + ·) 0)
+  f.wegenVerfolgbarerHandlung && decide (4 ≤ f.restSummeVolleMonate)
 
 /-- Alle Eingaben für die Zulässigkeit der Auslieferung aus Österreich. Tatsachen ohne Voreinstellung, Wertungen ohne Voreinstellung. -/
 structure Fall where
@@ -186,7 +195,8 @@ structure Fall where
   verfolgung : Verfolgungsfall
   /-- § 11 Abs 2: Vollstreckung. -/
   vollstreckung : Vollstreckungsfall
-  /-- § 1: ein zwischenstaatlicher Vertrag bestimmt etwas anderes (Tatsache). -/
+  /-- § 1: ein zwischenstaatlicher Vertrag bestimmt etwas anderes (Tatsache). Auch zu bejahen, wenn der Vertrag die Hindernisse
+      abschließend regelt und zu einem Hindernis dieses Gesetzes schweigt (RS0111531 zu § 22). -/
   vorrangVertrag : Bool
   /-- § 2: die öffentliche Ordnung oder andere wesentliche Interessen Österreichs werden verletzt. -/
   oeffentlicheOrdnungVerletzt : Wertung
@@ -196,10 +206,20 @@ structure Fall where
   oesterreicher : Bool
   /-- § 16 Abs 1: die Tat unterliegt der österreichischen Gerichtsbarkeit. -/
   inlaendischeGerichtsbarkeit : Wertung
-  /-- § 16 Abs 2 Z 1 oder Z 2: die Gerichtsbarkeit wird stellvertretend ausgeübt oder der Vorzug des Verfahrens im ersuchenden Staat gilt. -/
-  inlaendischeAusnahme : Wertung
-  /-- § 16 Abs 3: im Inland rechtskräftig verurteilt, rechtskräftig freigesprochen oder außer Verfolgung gesetzt (Abs 3 gilt auch unter Abs 2). -/
+  /-- § 16 Abs 2 Z 1: die Gerichtsbarkeit wird nur stellvertretend für einen anderen Staat ausgeübt. -/
+  inlaendischStellvertretend : Wertung
+  /-- § 16 Abs 2 Z 2: dem Verfahren im ersuchenden Staat ist wegen besonderer Umstände der Vorzug zu geben. -/
+  inlaendischVorzugErsuchend : Wertung
+  /-- § 16 Abs 3 Satz 2: erhebliche Schlechterstellung durch eine Verurteilung im anderen Staat ist zu besorgen. -/
+  erheblichSchlechterGestellt : Wertung
+  /-- § 16 Abs 3 Satz 1: im Inland rechtskräftig verurteilt, rechtskräftig freigesprochen oder aus anderen als den im § 9 Abs 3
+      angeführten Gründen außer Verfolgung gesetzt. -/
   inlaendischRechtskraft : Wertung
+  /-- § 11 Abs 3: es wird zugleich wegen einer anderen Handlung oder Strafe ausgeliefert, für die Abs 1 oder 2 erfüllt ist. -/
+  zusatzZuGrundfall : Wertung
+  /-- § 17a: die Voraussetzungen ohne die fehlende Anerkennungspflicht (dieselbe Tat rechtskräftig abgeurteilt, Vollstreckung
+      erledigt, neuerliche Verfolgung nicht geboten). -/
+  p17aVoraussetzungen : Wertung
   /-- § 11 Abs 1 und 2: die Auslieferung ist zur Verfolgung (true) oder zur Vollstreckung (false) beantragt (Tatsache). -/
   zurVerfolgung : Bool
   /-- § 14 Z 1: politische strafbare Handlung. -/
@@ -237,6 +257,8 @@ structure Fall where
   /-- § 19a Abs 1 Z 3: nach Zustellung des Urteils und Belehrung über das Recht auf Neudurchführung oder Rechtsmittel ausdrücklicher
       Verzicht (lit a) oder innerhalb der Fristen kein Antrag und kein Rechtsmittel (lit b). -/
   verzichtOderVersaeumnis : Wertung
+  /-- § 19a Abs 2: eine ausreichende Zusicherung des ersuchenden Staates liegt vor. -/
+  zusicherungNeudurchfuehrung : Wertung
   /-- § 20 Abs 1: die Handlung ist nach dem Recht des ersuchenden Staates mit der Todesstrafe bedroht und die Auslieferung ist zur Verfolgung (Tatsache). -/
   todesstrafeBedroht : Bool
   /-- § 20 Abs 1: gewährleistet, dass die Todesstrafe nicht ausgesprochen wird. -/
@@ -256,10 +278,28 @@ structure Fall where
   /-- § 22: andere schwerwiegende Gründe in den persönlichen Verhältnissen. -/
   andereGruende : Wertung
 
-/-- § 19a Abs 1: „nur zulässig, wenn“ eine der drei Alternativen vorliegt. Ist der Fall ein Abwesenheitsurteil, ist das Hindernis
-    `nicht` (Z 1 oder Z 2 oder Z 3); sonst gibt es dieses Hindernis nicht (`nein`). -/
-def abwesenheitHindernis (inAbwesenheit : Bool) (z1 z2 z3 : Wertung) : Wertung :=
-  if inAbwesenheit then nicht (oder z1 (oder z2 z3)) else nein
+/-- § 19a: „nur zulässig, wenn“ eine der drei Alternativen des Abs 1 vorliegt. `inAbwesenheit` steht für die Auslieferung zur
+    Vollstreckung eines Abwesenheitsurteils. Fehlen alle drei, steht das Hindernis nur bei verneinter Zusicherung (Abs 2) fest;
+    sonst `offen` (Lesart). -/
+def abwesenheitHindernis (inAbwesenheit : Bool) (z1 z2 z3 zusicherung : Wertung) : Wertung :=
+  if inAbwesenheit then und (nicht (oder z1 (oder z2 z3))) (oder (nicht zusicherung) offen) else nein
+
+/-- § 11 Abs 1 bis 3: Ist kein Grundfall festgestellt, hilft nur die Zusatzauslieferung nach Abs 3, die im Ermessen steht
+    (`offen`). Bei der Verfolgung bleibt eine nicht vorsätzliche Tat ein Hindernis. -/
+def tatbestandHindernis (f : Fall) : Wertung :=
+  if f.zurVerfolgung then
+    if verfolgungFestgestellt f.verfolgung then nein
+    else if f.verfolgung.vorsaetzlich then oder (nicht f.zusatzZuGrundfall) offen else ja
+  else
+    if vollstreckungFestgestellt f.vollstreckung then nein else oder (nicht f.zusatzZuGrundfall) offen
+
+/-- § 16 Abs 1 bis 3: Die österreichische Gerichtsbarkeit ist ein Hindernis, wenn keine Ausnahme des Abs 2 greift, bei
+    Aburteilung oder Außerverfolgungsetzung im Inland, und im Fall der Z 2 bei erheblicher Schlechterstellung. -/
+def gerichtsbarkeitHindernis (f : Fall) : Wertung :=
+  und f.inlaendischeGerichtsbarkeit
+    (oder (nicht (oder f.inlaendischStellvertretend f.inlaendischVorzugErsuchend))
+      (oder f.inlaendischRechtskraft
+        (und f.inlaendischVorzugErsuchend (und (nicht f.inlaendischStellvertretend) f.erheblichSchlechterGestellt))))
 
 /-- § 14 Z 1 und Z 2, mit der Ausnahme „es sei denn … überwiegt“. -/
 def politischHindernis (f : Fall) : Wertung :=
@@ -272,18 +312,19 @@ def todesstrafeHindernis (f : Fall) : Wertung :=
 /-- Die einzelnen Hindernisse. Ein `ja` ist ein Hindernis, das mit Sicherheit vorliegt; `offen` ist eine Frage, die die Eingaben
     nicht entscheiden; `nein` ist: dieses Hindernis liegt nicht vor. -/
 def hindernisse (f : Fall) : List Wertung :=
-  [ (if f.zurVerfolgung then nicht (ofBool (verfolgungFestgestellt f.verfolgung))
-      else nicht (ofBool (vollstreckungFestgestellt f.vollstreckung))),
+  [ tatbestandHindernis f,
     f.oeffentlicheOrdnungVerletzt,
     f.gegenseitigkeitNichtGewaehrleistet,
-    und f.inlaendischeGerichtsbarkeit (oder (nicht f.inlaendischeAusnahme) f.inlaendischRechtskraft),
+    gerichtsbarkeitHindernis f,
     ofBool f.oesterreicher,
     politischHindernis f,
     oder f.ausschliesslichMilitaerisch f.ausschliesslichFiskalisch,
     und (und f.gleicheTat f.anerkennungPflicht) f.sanktionErledigt,
     f.verjaehrt,
+    und (und f.p17aVoraussetzungen (nicht f.anerkennungPflicht)) offen,
     oder f.verletzungArt3Art6 (oder f.vollstreckungArt3 f.verfolgungAusGrund),
-    abwesenheitHindernis f.inAbwesenheitFreiheitsentziehend f.kenntnisDerLadung f.verteidigerVertreten f.verzichtOderVersaeumnis,
+    abwesenheitHindernis (!f.zurVerfolgung && f.inAbwesenheitFreiheitsentziehend) f.kenntnisDerLadung f.verteidigerVertreten
+      f.verzichtOderVersaeumnis f.zusicherungNeudurchfuehrung,
     todesstrafeHindernis f,
     ofBool (f.unmuendigNachOesterreich || f.unmuendigNachErsuchen),
     und f.offenbarUnverhaeltnismaessigHart
@@ -305,7 +346,7 @@ inductive Zulaessigkeit where
 /-- Inkrafttreten der Fassung von § 17 (RIS: seit 1. 11. 2025); für frühere Stichtage gibt das Modul keine Auskunft. -/
 def inkrafttreten17 : Datum := ⟨2025, 11, 1⟩
 
-/-- Feststehend schlägt offen: ein `ja` unter den Hindernissen entscheidet „unzulässig“, auch wenn andere Wertungen offen sind.
+/-- Feststehend schlägt offen: ein `ja` unter den Hindernissen entscheidet ‚unzulässig‘, auch wenn andere Wertungen offen sind.
     Vor dem Stichtag, den die Fassung nicht abdeckt, gibt es keine Auskunft (`nichtGeregelt`). -/
 def zulaessigkeit (f : Fall) : Zulaessigkeit :=
   if Datum.lt f.stichtag inkrafttreten17 || f.vorrangVertrag then .nichtGeregelt
@@ -324,10 +365,12 @@ def musterFall : Fall :=
     vorrangVertrag := false,
     oeffentlicheOrdnungVerletzt := nein,
     gegenseitigkeitNichtGewaehrleistet := nein,
-    inlaendischeGerichtsbarkeit := nein, inlaendischeAusnahme := nein, inlaendischRechtskraft := nein,
+    inlaendischeGerichtsbarkeit := nein, inlaendischStellvertretend := nein, inlaendischVorzugErsuchend := nein,
+    erheblichSchlechterGestellt := nein, inlaendischRechtskraft := nein, zusatzZuGrundfall := nein, p17aVoraussetzungen := nein,
+    zusicherungNeudurchfuehrung := nein,
     zurVerfolgung := true,
     verfolgung := { ersuchenderStaatMonate := 24, oesterreichMonate := 24, vorsaetzlich := true },
-    vollstreckung := { wegenVerfolgbarerHandlung := false, restMonate := [] },
+    vollstreckung := { wegenVerfolgbarerHandlung := false, restSummeVolleMonate := 0 },
     oesterreicher := false,
     politischeHandlung := nein, politischeBeweggruende := nein, kriminellerCharakterUeberwiegt := nein,
     ausschliesslichMilitaerisch := nein, ausschliesslichFiskalisch := nein,
@@ -352,13 +395,13 @@ theorem beispiel_vor_fassung17 : zulaessigkeit { musterFall with stichtag := ⟨
 
 /-- **Beispiel (Vollstreckung mit einem Monat Rest):** ohne Verfolgung zählt nur die Vollstreckung; ein Monat genügt nicht. -/
 theorem beispiel_vollstreckung_ein_monat :
-    zulaessigkeit { musterFall with zurVerfolgung := false, vollstreckung := { wegenVerfolgbarerHandlung := true, restMonate := [1] } } = .unzulaessig := by
+    zulaessigkeit { musterFall with zurVerfolgung := false, vollstreckung := { wegenVerfolgbarerHandlung := true, restSummeVolleMonate := 1 } } = .unzulaessig := by
   decide
 
 /-- **Beispiel (§ 16 Abs 1):** eine Tat unter der österreichischen Gerichtsbarkeit ist ein Hindernis; mit einer Ausnahme nach Abs 2 nicht. -/
 theorem beispiel_gerichtsbarkeit :
     zulaessigkeit { musterFall with inlaendischeGerichtsbarkeit := ja } = .unzulaessig ∧
-    zulaessigkeit { musterFall with inlaendischeGerichtsbarkeit := ja, inlaendischeAusnahme := ja } = .keinHindernisHier := by
+    zulaessigkeit { musterFall with inlaendischeGerichtsbarkeit := ja, inlaendischStellvertretend := ja } = .keinHindernisHier := by
   decide
 
 /-- **Beispiel (`offen`):** die Verjährung ist offen, kein anderes Hindernis steht fest. -/
@@ -381,22 +424,59 @@ theorem verfolgung_leichte_strafe_nein (f : Verfolgungsfall) (h : f.oesterreichM
   have hn : ¬ (12 < f.oesterreichMonate) := by omega
   simp [verfolgungFestgestellt, hn]
 
-/-- **Grenze § 11 Abs 2 (vier Monate, zusammengerechnet):** drei Monate reichen nicht, zwei plus zwei Monate schon. -/
+/-- **Grenze § 11 Abs 2 (vier Monate, zusammengerechnet):** drei Monate reichen nicht, vier Monate schon. -/
 theorem beispiel_grenze_vier_monate :
-    vollstreckungFestgestellt { wegenVerfolgbarerHandlung := true, restMonate := [1, 2] } = false ∧
-    vollstreckungFestgestellt { wegenVerfolgbarerHandlung := true, restMonate := [2, 2] } = true := by
+    vollstreckungFestgestellt { wegenVerfolgbarerHandlung := true, restSummeVolleMonate := 3 } = false ∧
+    vollstreckungFestgestellt { wegenVerfolgbarerHandlung := true, restSummeVolleMonate := 4 } = true := by
   decide
 
-/-- **Satz (Abwesenheitsurteil, § 19a Abs 1):** Liegt das Hindernis des Abwesenheitsurteils vor, sind alle drei Alternativen
-    verneint. Umgekehrt: Ist eine Alternative bejaht, liegt es nicht vor. -/
-theorem abwesenheit_hindernis_nur_ohne_alternative (z1 z2 z3 : Wertung) :
-    abwesenheitHindernis true z1 z2 z3 = ja ↔ (z1 = nein ∧ z2 = nein ∧ z3 = nein) := by
-  cases z1 <;> cases z2 <;> cases z3 <;> decide
+/-- **Satz (Abwesenheitsurteil, § 19a):** Das Hindernis steht genau dann fest, wenn alle drei Alternativen des Abs 1 und die
+    Zusicherung des Abs 2 verneint sind. -/
+theorem abwesenheit_hindernis_nur_ohne_alternative (z1 z2 z3 zus : Wertung) :
+    abwesenheitHindernis true z1 z2 z3 zus = ja ↔ (z1 = nein ∧ z2 = nein ∧ z3 = nein ∧ zus = nein) := by
+  cases z1 <;> cases z2 <;> cases z3 <;> cases zus <;> decide
 
-/-- **Beispiel (`offen` im Abwesenheitsurteil):** eine Alternative ist offen, keine ist bejaht: das Hindernis ist offen. -/
+/-- **Beispiele (§ 19a):** eine offene Alternative oder eine erteilte Zusicherung ergibt `offen`, eine bejahte Alternative `nein`. -/
 theorem beispiel_abwesenheit_offen :
-    abwesenheitHindernis true nein nein offen = offen ∧ abwesenheitHindernis true ja nein nein = nein := by
+    abwesenheitHindernis true nein nein offen nein = offen ∧ abwesenheitHindernis true nein nein nein ja = offen ∧
+    abwesenheitHindernis true ja nein nein nein = nein := by
   decide
+
+/-- **Beispiel (§ 19a nur bei Vollstreckung):** Bei der Auslieferung zur Verfolgung ist das Abwesenheitsurteil kein Hindernis. -/
+theorem beispiel_abwesenheit_verfolgung :
+    zulaessigkeit { musterFall with inAbwesenheitFreiheitsentziehend := true } = .keinHindernisHier := by decide
+
+/-- **Beispiele (§ 16 Abs 3 Satz 2):** Schlechterstellung sperrt im Fall der Z 2, nicht im Fall der Z 1. -/
+theorem beispiel_schlechterstellung :
+    zulaessigkeit { musterFall with
+        inlaendischeGerichtsbarkeit := ja, inlaendischVorzugErsuchend := ja, erheblichSchlechterGestellt := ja } = .unzulaessig ∧
+    zulaessigkeit { musterFall with inlaendischeGerichtsbarkeit := ja, inlaendischVorzugErsuchend := ja } = .keinHindernisHier ∧
+    zulaessigkeit { musterFall with
+        inlaendischeGerichtsbarkeit := ja, inlaendischStellvertretend := ja, erheblichSchlechterGestellt := ja } = .keinHindernisHier := by
+  decide
+
+/-- **Beispiele (§ 11 Abs 3 und § 17a, Ermessen):** Eine leichte Zusatztat und ein Fall des § 17a sind `offen`. -/
+theorem beispiel_ermessen :
+    zulaessigkeit { musterFall with verfolgung := ⟨12, 12, true⟩, zusatzZuGrundfall := ja } = .offen ∧
+    zulaessigkeit { musterFall with verfolgung := ⟨12, 12, true⟩ } = .unzulaessig ∧
+    zulaessigkeit { musterFall with p17aVoraussetzungen := ja } = .offen := by
+  decide
+
+/-- **Rechtsprechungssatz (RS0111531, OGH 11 Os 139/98, ECLI:AT:OGH0002:1998:0110OS00139.98.1215.000):** Die Härtegründe des § 22
+    sperren nach diesem Gesetz; geht das Europäische Auslieferungsübereinkommen vor (`vorrangVertrag`), trifft das Modell daraus
+    kein ‚unzulässig‘. -/
+theorem rechtsprechung_haertefall_uebereinkommen :
+    zulaessigkeit { musterFall with offenbarUnverhaeltnismaessigHart := ja, langerInlandswohnsitz := ja } = .unzulaessig ∧
+    zulaessigkeit { musterFall with
+        offenbarUnverhaeltnismaessigHart := ja, langerInlandswohnsitz := ja, vorrangVertrag := true } = .nichtGeregelt := by
+  decide
+
+/-- **Satz (§ 11 Abs 1):** Ist das Höchstmaß nach dem Recht des ersuchenden Staates höchstens ein Jahr, ist die Verfolgung nicht
+    festgestellt. -/
+theorem verfolgung_leichte_strafe_ersuchend_nein (f : Verfolgungsfall) (h : f.ersuchenderStaatMonate ≤ 12) :
+    verfolgungFestgestellt f = false := by
+  have hn : ¬ (12 < f.ersuchenderStaatMonate) := by omega
+  simp [verfolgungFestgestellt, hn]
 
 /-- **Beispiel (§ 2 und § 3 Abs 1):** eine Verletzung der öffentlichen Ordnung ist ein Hindernis; eine offene Gegenseitigkeit ist `offen`. -/
 theorem beispiel_ordre_public_gegenseitigkeit :
