@@ -81,7 +81,7 @@ def zweckZulaessig (wiederausfuhr wissenschaftlich medizinisch pruefungOderBehan
   oder wiederausfuhr (oder wissenschaftlich (und medizinisch z3))
 
 /-- Die Bescheinigung darf nur ausgestellt werden, wenn der Zweck passt (§ 5 Abs 1 und 2) und keine gesundheitlichen Bedenken bestehen (§ 5 Abs 3). Beides
-    ist notwendig, daher `und`. Es sind nur notwendige Bedingungen (§ 4 und § 5 Abs 4 sind nicht geprüft); `nein` heißt „nicht ohne Auflagen nach § 5 Abs 5“. Die Bedenken sind eine Wertung, keine Voreinstellung. -/
+    ist notwendig, daher `und`. Es sind nur notwendige Bedingungen (§ 4 und § 5 Abs 4 sind nicht geprüft); `nein` heißt ‚nicht ohne Auflagen nach § 5 Abs 5‘. Die Bedenken sind eine Wertung, keine Voreinstellung. -/
 def bescheinigungMoeglich (zweck bedenkenfrei : Wertung) : Wertung :=
   und zweck bedenkenfrei
 

@@ -38,7 +38,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Abänderung (Abs 6).** „kann … abändern“ ist eine Befugnis, keine Pflicht. `ja` heißt: die Bundesanstalt darf noch abändern. `ja` gilt
   bis zum frühesten Ende der Frist nach beiden Rahmen; dass auch diese Höchstfrist der Behörde an einem freien Tag auf den nächsten Werktag
   rückt, ist eine **Lesart** wie bei Abs 4 (Gegenlesart: sie endet am rechnerischen Tag). Danach ist das Ergebnis `offen`, nicht `nein`: die
-  „allfälligen weiteren Ermittlungen“ können die Frist verlängern (Lesart). Die Vorlagepflicht des Satzes 2 rechnet das Modul nicht.
+  ‚allfälligen weiteren Ermittlungen‘ können die Frist verlängern (Lesart). Die Vorlagepflicht des Satzes 2 rechnet das Modul nicht.
 * **Wirksamkeit (Abs 7 Z 1).** Die Zuordnung wird mit Ablauf der Frist wirksam. Lesart: wirksam ab dem Tag nach dem letzten Tag der Frist.
   Die Mitteilung selbst ist kein Bescheid (Abs 3), die Wirkung folgt aus dem Gesetz, nicht aus einem Bescheid.
 
