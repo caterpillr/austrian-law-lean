@@ -59,15 +59,16 @@ def la (n : Lean.Name) : String := docs `AustrianLawLean.OoeGVG.Auslaender (`Aus
 def lv (n : Lean.Name) : String := docs `AustrianLawLean.OoeGVG.Verfahren (`AustrianLawLean.OoeGVG.Verfahren ++ n)
 
 def auslFrage : Baum Lage Blatt :=
-  .fragen2 "ausl" "Sind Sie ausländisch und nicht befreit?\n(Befreit: EU-Bürger, EWR-Freiheit,\nStaatsvertrag. EWR und Freizeit-\nwohnsitz: nur mit Wohnsitz hier als\nArbeitnehmer oder Selbständiger)" Lage.ausl "LOO40014437" (la `ausgenommen) .offen
-    (.blatt .auslGenehmigung) (.blatt .weiter)
+  frageSicher "ausl" "Sind Sie (auch als Firma, Verein oder\nStiftung) ausländisch und nicht befreit?\n(EU-Bürger, EWR-Freiheit, Staatsvertrag;\nEWR mit Freizeitwohnsitz nur mit Wohnsitz\nals Arbeitnehmer oder Selbständiger)" Lage.ausl "LOO40014437" (la `ausgenommen)
+    (.blatt .auslGenehmigung) (.blatt .weiter) (.blatt .offen)
 
 def mieteBaum : Baum Lage Blatt :=
-  .fragen2 "mietausl" "Sind Sie ausländisch und nicht befreit?\n(Befreit: EU-Bürger, EWR-Freiheit,\nStaatsvertrag)" Lage.ausl "LOO40014437" (la `ausgenommen) .offen
-      (.fragen2 "mietpflicht" "Wohnmiete mit Eintragung ins Grundbuch,\nFreizeitwohnsitz im Vorbehaltsgebiet,\nPacht über 1 ha, oder andere Nutzung\nvon Land- oder Forstgrund?" Lage.miete "LOO40018980" (la `artGenehmigungspflichtig) .offen
-        (.blatt .auslGenehmigung) (.blatt .mieteFrei))
-      (.fragen2 "freizeitm" "Mieten Sie ein Baugrundstück als\nFreizeitwohnsitz?" Lage.freizeit "LOO40003919" (lg `betroffenFestgestellt) .offen
-        (.blatt .weiter) (.blatt .mieteFrei))
+  frageSicher "mietausl" "Sind Sie ausländisch und nicht befreit?\n(EU-Bürger, EWR-Freiheit,\nStaatsvertrag)" Lage.ausl "LOO40014437" (la `ausgenommen)
+    (frageSicher "mietpflicht" "Wohnmiete mit Eintragung ins Grundbuch,\nFreizeitwohnsitz im Vorbehaltsgebiet,\nPacht über 1 ha (mit schon Gepachtetem),\noder Feld dauerhaft anders genutzt?" Lage.miete "LOO40018980" (la `artGenehmigungspflichtig)
+      (.blatt .auslGenehmigung) (.blatt .mieteFrei) (.blatt .offen))
+    (frageSicher "freizeitm" "Mieten Sie ein Baugrundstück als\nFreizeitwohnsitz?" Lage.freizeit "LOO40003919" (lg `betroffenFestgestellt)
+      (.blatt .weiter) (.blatt .mieteFrei) (.blatt .offen))
+    (.blatt .offen)
 
 def wasBaum : Baum Lage Blatt :=
   wasFrage "LOO40018975" (lg `Art) (.blatt .person) (.blatt .person)
@@ -75,22 +76,32 @@ def wasBaum : Baum Lage Blatt :=
     (.blatt .erben) (.blatt .offen)
 
 def lfBaum : Baum Lage Blatt :=
-  .fragen2 "lf" "Ist es land- oder forstwirtschaftlicher\nGrund?" Lage.lf "LOO40018977" (lg `genehmigungspflichtFestgestellt) .offen
-    (.fragen2 "eigentum" "Bekommen Sie das Eigentum (Kauf,\nSchenkung, Tausch)?" (fun l => Wertung.ofBool (l.was == .eigentum)) "LOO40018977" (lg `genehmigungspflichtFestgestellt) .offen
-      (.fragen2 "lfausn" "Ausnahme? Freigebiet, an Miteigentümer\nohne Teilung, an Ehegatten oder Partner\n(Gemeinschaft), ganzer Hof an nahe\nAngehörige, oder bis 1000 m² in zehn\nJahren neben eigenem Grund" Lage.sonst "LOO40018977" (lg `ausnahmeFestgestellt) .offen
-        (.blatt .lfFrei) (.blatt .lfGenehmigung))
-      (.blatt .lfRecht))
-    (.blatt .bauweiter)
+  frageSicher "lf" "Zur Land- oder Forstwirtschaft geeignet\nund nicht zweifellos ganz anders genutzt\n(auch bebaut)?" Lage.lf "LOO40018977" (lg `genehmigungspflichtFestgestellt)
+    (frageSicher "eigentum" "Bekommen Sie das Eigentum (Kauf,\nSchenkung, Tausch)?" (fun l => Wertung.ofBool (l.was == .eigentum)) "LOO40018977" (lg `genehmigungspflichtFestgestellt)
+      (frageAusnahme "lffam" "Alle Felder und Wälder eines Betriebs an\neine nahe Person allein oder an ein Paar\naus der nahen Familie (Liste auf der\nSeite)?" Lage.lfFam "LOO40018977" (lg `ausnahmeFestgestellt)
+        (.blatt .lfFrei)
+        (frageAusnahme "lfpartner" "An Ehe-, eingetr. Partner oder Lebens-\ngefährten (3 Jahre), und es entsteht\nGütergemeinschaft oder Miteigentum?" Lage.lfPacht "LOO40018977" (lg `ausnahmeFestgestellt)
+          (.blatt .lfFrei)
+          (frageAusnahme "lfmit" "An jemanden, der schon Miteigentümer ist,\nohne dass der Besitz geteilt wird?" Lage.lfAnteil "LOO40018977" (lg `ausnahmeFestgestellt)
+            (.blatt .lfFrei)
+            (frageAusnahme "lfklein" "Direkt neben eigenem Grund, in 10 Jahren\nzusammen höchstens 1000 m² (bei Mit-\neigentum noch von niemandem genutzt)?" Lage.lfKlein "LOO40018977" (lg `ausnahmeFestgestellt)
+              (.blatt .lfFrei)
+              (frageAusnahme "lffreigeb" "Liegt es in einem Freigebiet (Verordnung,\nGemeinde fragen)?" Lage.lfSonst "LOO40018977" (lg `ausnahmeFestgestellt)
+                (.blatt .lfFrei) (.blatt .lfGenehmigung))))))
+      (.blatt .lfRecht) (.blatt .offen))
+    (.blatt .bauweiter) (.blatt .offen)
 
 def bauBaum : Baum Lage Blatt :=
-  .fragen2 "bau" "Ist es ein Baugrundstück?" Lage.bau "LOO40003919" (lg `betroffenFestgestellt) .offen
-      (.fragen2 "vorbehalt" "Liegt es in einem Vorbehaltsgebiet\n(Verordnung, Gemeinde fragen)?" Lage.ort "LOO40003919" (lg `betroffenFestgestellt) .offen
-        (.fragen2 "freizeit" "Wollen Sie es als Freizeitwohnsitz\nnutzen?" Lage.freizeit "LOO40003919" (lg `betroffenFestgestellt) .offen
-          (.fragen2 "fzausn" "Ausnahme? Widmung Zweitwohnungsgebiet,\nnahe Angehörige (beim Eigentum: Vor-\ngänger seit 10 Jahren Eigentümer), oder\nletzte 5 Jahre nur Freizeitwohnsitz" Lage.erkl "LOO40003919" (lg `ausnahmeFreizeitFestgestellt) .offen
-            (.blatt .fzFrei) (.blatt .fzVerbot))
-          (.blatt .ohne))
-        (.blatt .ohne))
-      (.blatt .ohne)
+  frageSicher "bau" "Ist es Baugrund (Bauland, oder ein Wohn-\nhaus außerhalb des Baulandes)?" Lage.bau "LOO40003919" (lg `betroffenFestgestellt)
+    (frageSicher "vorbehalt" "Liegt es in einem Vorbehaltsgebiet\n(Verordnung, Gemeinde fragen)?" Lage.ort "LOO40003919" (lg `betroffenFestgestellt)
+      (frageSicher "freizeit" "Wollen Sie es als Freizeitwohnsitz\nnutzen?" Lage.freizeit "LOO40003919" (lg `betroffenFestgestellt)
+        (frageAusnahme "fzfam" "Nahe Angehörige (beim Eigentum: wer\nübergibt, ist seit 10 Jahren\nEigentümer)?" Lage.bauFam "LOO40003919" (lg `ausnahmeFreizeitFestgestellt)
+          (.blatt .fzFrei)
+          (frageAusnahme "fzsonst" "Widmung Zweitwohnungsgebiet, oder die\nletzten 5 Jahre nur Freizeitwohnsitz?" Lage.bauSonst "LOO40003919" (lg `ausnahmeFreizeitFestgestellt)
+            (.blatt .fzFrei) (.blatt .fzVerbot)))
+        (.blatt .ohne) (.blatt .offen))
+      (.blatt .ohne) (.blatt .offen))
+    (.blatt .ohne) (.blatt .offen)
 
 /-- Die Bilder zum Grund hintereinander. -/
 def grund (l : Lage) : Blatt :=
@@ -127,14 +138,14 @@ def Blatt.kasten : Blatt → Kasten
   | .weiter => ⟨"weiter", "Weiter mit dem Bild\n‚Welcher Grund?‘", .ende, "LOO40018977", lg `genehmigungspflichtFestgestellt⟩
   | .erben => ⟨"erben", "Keine Genehmigung nach diesem\nGesetz: Es regelt Erwerbe unter\nLebenden.", .ende, "LOO40018977", lg `genehmigungspflichtFestgestellt⟩
   | .mieteFrei => ⟨"miete-frei", "Keine Genehmigung nach diesem\nGesetz für diese Miete oder Pacht.", .ende, "LOO40018980", la `artGenehmigungspflichtig⟩
-  | .auslGenehmigung => ⟨"ausl-gen", "Genehmigung nötig. Antrag binnen\n4 Wochen ab dem Rechtstitel (etwa\nVertrag) bei der Behörde. Vorher\ndarf er nicht ausgeübt werden.", .ende, "LOO40018980", la `genehmigungNoetig⟩
+  | .auslGenehmigung => ⟨"ausl-gen", "Genehmigung nötig. Antrag binnen 4\nWochen ab dem Vertrag. Vorher nicht\nausüben. Regeln für Feld und Freizeit-\nwohnsitz gelten auch.", .ende, "LOO40018980", la `genehmigungNoetig⟩
   | .lfFrei => ⟨"lf-frei", "Keine Genehmigung. Fürs Grundbuch\nbraucht es eine Erklärung oder\nBestätigung, dass der Erwerb frei ist.", .ende, "LOO40018977", lg `ausnahmeFestgestellt⟩
   | .lfRecht => ⟨"lf-recht", "Ein Recht am Land- oder Forstgrund\n(nicht Eigentum) braucht keine\nGenehmigung. Fürs Grundbuch eine\nErklärung oder Bestätigung.", .ende, "LOO40018977", lg `genehmigungspflichtFestgestellt⟩
   | .lfGenehmigung => ⟨"lf-gen", "Genehmigung nötig. Antrag binnen\n4 Wochen ab dem Rechtstitel bei der\nBehörde. Vorher kein Grundbuch.", .ende, "LOO40018977", lg `genehmigungspflichtFestgestellt⟩
-  | .ohne => ⟨"ohne", "Keine Genehmigung. Fürs Grundbuch\nbraucht es eine Erklärung oder\nBestätigung, dass der Erwerb frei ist.", .ende, "LOO40003919", lg `betroffenFestgestellt⟩
+  | .ohne => ⟨"ohne", "Keine Genehmigung. Fürs Grundbuch eine\nErklärung oder Bestätigung, dass der\nErwerb frei ist. Ein Freizeitwohnsitz\nkann nach der Raumordnung verboten sein.", .ende, "LOO40003919", lg `betroffenFestgestellt⟩
   | .fzFrei => ⟨"fz-frei", "Ausnahme vom Verbot. Fürs Grundbuch\neine Erklärung oder Bestätigung, dass\nder Erwerb frei ist.", .ende, "LOO40003919", lg `ausnahmeFreizeitFestgestellt⟩
   | .fzVerbot => ⟨"fz-verbot", "Freizeitwohnsitz dort grundsätzlich\nunzulässig. Genehmigung nur, wenn die\nGründe des Verbots dort fehlen.\nAntrag binnen 4 Wochen.", .ende, "LOO40003919", lg `freizeitErgebnis⟩
-  | .offen => ⟨"offen", "Offen: Stellen Sie den Antrag binnen\n4 Wochen ab dem Vertrag bei der\nBehörde und lassen Sie feststellen,\nwas gilt.", .ende, "LOO40025107", lv `antragRechtzeitig⟩
+  | .offen => ⟨"offen", "Offen: Stellen Sie den Antrag binnen 4\nWochen ab dem Vertrag und lassen Sie\nfeststellen, was gilt. Frist vorbei?\nSofort nachholen.", .ende, "LOO40025107", lv `antragRechtzeitig⟩
 
 def wasDiagramm : Diagramm :=
   zeichnen "Oberösterreich: Was bekommen Sie?\nUnsicher? Antrag binnen 4 Wochen." Blatt.kasten wasBaum
@@ -146,40 +157,39 @@ def personDiagramm : Diagramm :=
   zeichnen "Oberösterreich: Wer sind Sie?\nUnsicher? Antrag binnen 4 Wochen." Blatt.kasten auslFrage
 
 def lfDiagramm : Diagramm :=
-  zeichnen "Oberösterreich: Welcher Grund?\nUnsicher? Antrag binnen 4 Wochen." Blatt.kasten lfBaum
+  zeichnen "Oberösterreich: Welcher Grund?\nUnsicher bei einer Ausnahme? Dann nein.\nAntrag binnen 4 Wochen." Blatt.kasten lfBaum
 
 def bauDiagramm : Diagramm :=
-  zeichnen "Oberösterreich: Bauland\nUnsicher? Antrag binnen 4 Wochen." Blatt.kasten bauBaum
+  zeichnen "Oberösterreich: Bauland\nUnsicher bei einer Ausnahme? Dann nein.\nAntrag binnen 4 Wochen." Blatt.kasten bauBaum
 
 /-! ## Vergleich mit dem Modell -/
 
 open Genehmigung (Art Erwerb Freizeit)
 
 /-- Die Antworten als Erwerb: Die Ausnahmen der lit a bis e stehen gesammelt im Feld `freigebiet` (eines von mehreren gleich wirkenden Feldern). -/
-def erwerb (art : Art) (lf ausn : Bool) : Erwerb :=
-  ⟨art, lf, ausn, false, false, false, false, 100000, false, false⟩
+def erwerb (art : Art) (lf fam partner anteil klein freigeb : Bool) : Erwerb :=
+  ⟨art, lf, freigeb, anteil, anteil, partner, fam, if klein then 1000 else 100000, klein, false⟩
 
-/-- **Satz:** Im Land- und Forstbereich sagt der Baum ‚Genehmigung‘ genau dann, wenn das Modell die Pflicht feststellt: nur beim Eigentum. -/
-theorem ooe_land_wie_modell (lf ausn eigen : Bool) :
-    let l : Lage := { leer with was := if eigen then .eigentum else .recht, lf := .ofBool lf, sonst := .ofBool ausn }
+/-- **Satz:** Die Ausnahmefragen beim Land- und Forstgrund folgen `genehmigungspflichtFestgestellt`; bei anderen Rechten als Eigentum
+    fragt der Baum keine Ausnahme und verlangt nichts. -/
+theorem ooe_land_wie_modell (lf eigen fam partner anteil klein freigeb : Bool) :
+    let l : Lage := { leer with was := if eigen then .eigentum else .recht, lf := .ofBool lf, lfFam := .ofBool fam, lfPacht := .ofBool partner, lfAnteil := .ofBool anteil, lfKlein := .ofBool klein, lfSonst := .ofBool freigeb }
     (grund l = .lfGenehmigung ↔
-      Genehmigung.genehmigungspflichtFestgestellt (erwerb (if eigen then .eigentum else .fruchtgenuss) lf ausn) = true) := by
-  cases lf <;> cases ausn <;> cases eigen <;> decide
+      Genehmigung.genehmigungspflichtFestgestellt (erwerb (if eigen then .eigentum else .fruchtgenuss) lf fam partner anteil klein freigeb) = true) := by
+  cases lf <;> cases eigen <;> cases fam <;> cases partner <;> cases anteil <;> cases klein <;> cases freigeb <;> decide
 
-/-- **Befund:** Bei einem Recht statt Eigentum führt der Baum am Land- und Forstgrund nie zur Genehmigung. -/
-theorem ooe_recht_frei (ausn : Bool) :
-    grund { leer with was := .recht, lf := .ja, sonst := .ofBool ausn } = .lfRecht ∧
-    Genehmigung.genehmigungspflichtFestgestellt (erwerb .baurecht true ausn) = false := by
-  cases ausn <;> decide
+theorem ooe_recht_frei :
+    grund { leer with was := .recht, lf := .ja } = .lfRecht ∧
+    Genehmigung.genehmigungspflichtFestgestellt (erwerb .baurecht true false false false false false) = false := by
+  decide
 
 /-- **Satz:** Das Freizeitverbot folgt `freizeitErgebnis`: Der Baum sagt ‚grundsätzlich unzulässig‘ genau, wenn § 7 greift (Ergebnis nicht `nichtBetroffen`). -/
-theorem ooe_freizeit_wie_modell (vorb frei ausn : Bool) :
-    let l : Lage := { leer with bau := .ja, ort := .ofBool vorb, freizeit := .ofBool frei, erkl := .ofBool ausn }
+theorem ooe_freizeit_wie_modell (vorb frei fam sonst : Bool) :
+    let l : Lage := { leer with bau := .ja, ort := .ofBool vorb, freizeit := .ofBool frei, bauFam := .ofBool fam, bauSonst := .ofBool sonst }
     (grund l = .fzVerbot ↔
-      Genehmigung.freizeitErgebnis ⟨true, vorb, frei, .eigentum, ausn, false, false, false⟩ .offen ≠ .nichtBetroffen) := by
-  cases vorb <;> cases frei <;> cases ausn <;> decide
+      Genehmigung.freizeitErgebnis ⟨true, vorb, frei, .eigentum, fam || sonst, false, false, false⟩ .offen ≠ .nichtBetroffen) := by
+  cases vorb <;> cases frei <;> cases fam <;> cases sonst <;> decide
 
-/-- **Satz:** Die Ausländer-Weiche folgt `genehmigungNoetig` beim Eigentum und bei der Wohnmiete mit Grundbuchseintragung. -/
 theorem ooe_ausl_wie_modell (b : Bool) :
     (gesamt { leer with ausl := .ja } = .auslGenehmigung ∧
       Auslaender.genehmigungNoetig ⟨2026, 12, 30⟩ ⟨.mensch false, false, none, false, .nein⟩ ⟨.eigentum, .baugrund, true, false, false, false, false, false⟩ = some .ja) ∧
@@ -201,8 +211,8 @@ theorem ooe_frist :
 
 /-- **Satz:** Jedes Ergebnis ist erreichbar. -/
 theorem ooe_jedes_blatt :
-    [({ leer with was := .erben } : Lage), { leer with was := .miete }, { leer with ausl := .ja }, { leer with lf := .ja, sonst := .ja }, { leer with was := .recht, lf := .ja }, { leer with lf := .ja }, leer,
-      { leer with bau := .ja, ort := .ja, freizeit := .ja, erkl := .ja }, { leer with bau := .ja, ort := .ja, freizeit := .ja }, { leer with was := .unklar }].map gesamt =
+    [({ leer with was := .erben } : Lage), { leer with was := .miete }, { leer with ausl := .ja }, { leer with lf := .ja, lfFam := .ja }, { leer with was := .recht, lf := .ja }, { leer with lf := .ja }, leer,
+      { leer with bau := .ja, ort := .ja, freizeit := .ja, bauFam := .ja }, { leer with bau := .ja, ort := .ja, freizeit := .ja }, { leer with was := .unklar }].map gesamt =
     [.erben, .mieteFrei, .auslGenehmigung, .lfFrei, .lfRecht, .lfGenehmigung, .ohne, .fzFrei, .fzVerbot, .offen] := by
   decide +kernel
 
