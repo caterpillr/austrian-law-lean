@@ -2979,6 +2979,7 @@ import AustrianLawLean.Fragen.MesswesenTechnikRest
 import AustrianLawLean.Fragen.MietAltvertraege
 import AustrianLawLean.Fragen.Miete
 import AustrianLawLean.Fragen.Mietvertragscheck
+import AustrianLawLean.Fragen.MilStGBesondererTeil
 import AustrianLawLean.Fragen.Minderheitenrechte
 import AustrianLawLean.Fragen.MindestsicherungTirol
 import AustrianLawLean.Fragen.MitbestimmungImKonzern
@@ -4893,7 +4894,13 @@ import AustrianLawLean.Meldepflichten.WeinG
 import AustrianLawLean.Meldepflichten.WHLKG
 import AustrianLawLean.Meldepflichten.WrTBG
 import AustrianLawLean.Meldepflichten.WrTZG
+import AustrianLawLean.MilStG.Dienstpflichten
+import AustrianLawLean.MilStG.Einsatz
+import AustrianLawLean.MilStG.Entziehung
+import AustrianLawLean.MilStG.Ordnung
+import AustrianLawLean.MilStG.Rahmen
 import AustrianLawLean.MilStG.Strafrahmen
+import AustrianLawLean.MilStG.Vorgesetzte
 import AustrianLawLean.MinBestG.Ergaenzungssteuer
 import AustrianLawLean.MinStG.Agrardiesel
 import AustrianLawLean.MinStG.Steuersaetze
