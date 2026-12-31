@@ -143,6 +143,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-30",
       "dateien": [
+        "AustrianLawLean/BgldHKG/Registrierung.lean",
         "AustrianLawLean/BgldHKG/Strafen.lean"
       ],
       "historisch": [
@@ -161,6 +162,134 @@
       "hash_stand": "2026-12-30",
       "dateien": [
         "AustrianLawLean/BgldHKG/Ueberpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. HKG",
+      "gesetzesnummer": "20001217",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40024973",
+      "hash": "sha256:73da905aba49c837bdb93799eb99d03e203c59266b9c4725150c8745e7f1fef9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldHKG/Pruefbedingungen.lean",
+        "AustrianLawLean/BgldHKG/Registrierung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. HKG",
+      "gesetzesnummer": "20001217",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40029803",
+      "hash": "sha256:2bbae59d5c74457f5fac2fd992769f1083acadbe7ea25971d8e69883ca4cacf2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "historisch": [
+        "LBG40024974"
+      ],
+      "dateien": [
+        "AustrianLawLean/BgldHKG/Registrierung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. HKG",
+      "gesetzesnummer": "20001217",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LBG40023939",
+      "hash": "sha256:6dc6c5e56068ec58f57394692630d018e3ff51b441d974543028a49deff39b75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldHKG/Pruefbedingungen.lean"
+      ],
+      "historisch": [
+        "LBG40020897"
+      ]
+    },
+    {
+      "kurz": "Bgld. HKG",
+      "gesetzesnummer": "20001217",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "35a",
+      "dokumentnummer": "LBG40023976",
+      "hash": "sha256:6c7175019ac332fa9a0926a5d3097b561d64052c083cd2dd8ad2278f9e96ccf9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldHKG/Laerm.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. HKG",
+      "gesetzesnummer": "20001217",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LBG40029807",
+      "hash": "sha256:35fa9c7ddbc17eda812e5ca84cf827640aaeea0bfec33bfa5362b04e63dc94be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldHKG/Pruefberechtigte.lean"
+      ],
+      "historisch": [
+        "LBG40023962"
+      ]
+    },
+    {
+      "kurz": "Bgld. HKG",
+      "gesetzesnummer": "20001217",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LBG40023967",
+      "hash": "sha256:7cd9065800735663a2df12396d7abe9eb3df774582d86ae40397dcc6f7cf596a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldHKG/Pruefberechtigte.lean"
+      ],
+      "historisch": [
+        "LBG40020931"
+      ]
+    },
+    {
+      "kurz": "Bgld. HKG",
+      "gesetzesnummer": "20001217",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LBG40020933",
+      "hash": "sha256:0cd43a6196d4ceb71a598c30cc0d3a30b71bc26df965791de290cd8acc10353d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldHKG/Registrierung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. HKG",
+      "gesetzesnummer": "20001217",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LBG40024977",
+      "hash": "sha256:1a61d8adc5a098217635ddb03435c404eefecc56b3228995c40c23eb13bd6ea6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldHKG/Registrierung.lean"
+      ],
+      "historisch": [
+        "LBG40020934"
       ]
     }
   ]

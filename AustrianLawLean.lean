@@ -543,6 +543,7 @@ import AustrianLawLean.Alltagsfristen.StEG
 import AustrianLawLean.Alltagsfristen.StHebAG
 import AustrianLawLean.Alltagsfristen.StHKanlG
 import AustrianLawLean.Alltagsfristen.StHSchG
+import AustrianLawLean.Alltagsfristen.StLGBG
 import AustrianLawLean.Alltagsfristen.StmkBJPV
 import AustrianLawLean.Alltagsfristen.StmkBSG
 import AustrianLawLean.Alltagsfristen.StmkDWG
@@ -1419,7 +1420,11 @@ import AustrianLawLean.BgldGO.Vorstand
 import AustrianLawLean.BgldGtVG.Vorsorge
 import AustrianLawLean.BgldGWO.Wahlrecht
 import AustrianLawLean.BgldGWO.Wahlvorschlag
+import AustrianLawLean.BgldHKG.Laerm
 import AustrianLawLean.BgldHKG.Maengel
+import AustrianLawLean.BgldHKG.Pruefbedingungen
+import AustrianLawLean.BgldHKG.Pruefberechtigte
+import AustrianLawLean.BgldHKG.Registrierung
 import AustrianLawLean.BgldHKG.Strafen
 import AustrianLawLean.BgldHKG.Ueberpruefung
 import AustrianLawLean.BgldHKV.Ueberpruefung
@@ -2559,6 +2564,7 @@ import AustrianLawLean.Fragen.AbfuhrHaftungAllaussagen
 import AustrianLawLean.Fragen.Abgabenarten
 import AustrianLawLean.Fragen.Abgabenexekution
 import AustrianLawLean.Fragen.Abgabenhaftung
+import AustrianLawLean.Fragen.AbgabenKanalJagdVbg
 import AustrianLawLean.Fragen.Abgabenverfahren
 import AustrianLawLean.Fragen.Abschluss1
 import AustrianLawLean.Fragen.Abschluss2
@@ -2897,6 +2903,7 @@ import AustrianLawLean.Fragen.GewerblichVersichert
 import AustrianLawLean.Fragen.GlaubeUndBildung
 import AustrianLawLean.Fragen.GlBG
 import AustrianLawLean.Fragen.GleichbehandlungRahmen
+import AustrianLawLean.Fragen.GleichbehandlungSteiermark
 import AustrianLawLean.Fragen.GleichbehandlungVerfahren
 import AustrianLawLean.Fragen.Gleichheit
 import AustrianLawLean.Fragen.GlueckspielLaender
@@ -2939,6 +2946,7 @@ import AustrianLawLean.Fragen.Heimopfer
 import AustrianLawLean.Fragen.HeimopferVerfahren
 import AustrianLawLean.Fragen.Heizkosten
 import AustrianLawLean.Fragen.HeizungBurgenland
+import AustrianLawLean.Fragen.HeizungRegisterLaerm
 import AustrianLawLean.Fragen.HeizungSalzburg
 import AustrianLawLean.Fragen.Hinterbliebenenrenten
 import AustrianLawLean.Fragen.HinweisgeberLaender
@@ -5725,9 +5733,12 @@ import AustrianLawLean.OoeLSG.Landessymbole
 import AustrianLawLean.OoeLTWO.Wahlrecht
 import AustrianLawLean.OoeLuftEG.Abnahme
 import AustrianLawLean.OoeLuftEG.Bewilligung
+import AustrianLawLean.OoeLuftEG.Datenbank
+import AustrianLawLean.OoeLuftEG.Gasanlagen
 import AustrianLawLean.OoeLuftEG.Inspektion
 import AustrianLawLean.OoeLuftEG.Kehrpflicht
 import AustrianLawLean.OoeLuftEG.Maengel
+import AustrianLawLean.OoeLuftEG.Register
 import AustrianLawLean.OoeLuftEG.Strafen
 import AustrianLawLean.OoeLuftEG.Ueberpruefung
 import AustrianLawLean.OoeLuftEG.Verfahren
@@ -6079,6 +6090,7 @@ import AustrianLawLean.SbgJagdG.Paechter
 import AustrianLawLean.SbgJagdG.Verbote
 import AustrianLawLean.SbgJagdG.Verpachtung
 import AustrianLawLean.SbgJagdG.Wildschaden
+import AustrianLawLean.SbgJagdrAbgG.Abgabe
 import AustrianLawLean.SbgKBBG.Besuchspflicht
 import AustrianLawLean.SbgKBBG.Betrieb
 import AustrianLawLean.SbgKBBG.Bewilligung
@@ -6673,6 +6685,7 @@ import AustrianLawLean.StmkJagdG.Strafen
 import AustrianLawLean.StmkJagdG.Verbote
 import AustrianLawLean.StmkJagdG.Vorkehrungen
 import AustrianLawLean.StmkJagdG.Wildschaden
+import AustrianLawLean.StmkKanalG.Anschluss
 import AustrianLawLean.StmkKBBG.Aufnahme
 import AustrianLawLean.StmkKBBG.Aufsicht
 import AustrianLawLean.StmkKBBG.Besuchspflicht
@@ -6693,8 +6706,11 @@ import AustrianLawLean.StmkLBG.Strafen
 import AustrianLawLean.StmkLBG.Totenbeschau
 import AustrianLawLean.StmkLBG.Ueberfuehrung
 import AustrianLawLean.StmkLDHG.Kommissionen
+import AustrianLawLean.StmkLGlBG.Berichte
 import AustrianLawLean.StmkLGlBG.Entschaedigung
+import AustrianLawLean.StmkLGlBG.Foerderung
 import AustrianLawLean.StmkLGlBG.Fristen
+import AustrianLawLean.StmkLGlBG.Organe
 import AustrianLawLean.StmkLKlubFinVG.Zuwendung
 import AustrianLawLean.StmkLSRG.Landessanitaetsrat
 import AustrianLawLean.StmkLTGO.Anfragen
@@ -7738,6 +7754,7 @@ import AustrianLawLean.VAG.Mindestkapital
 import AustrianLawLean.VBefrG.Volksbefragung
 import AustrianLawLean.VBG.Beendigung
 import AustrianLawLean.VBG.Entlohnung
+import AustrianLawLean.VbgAbgG.Strafen
 import AustrianLawLean.VbgADG.Entschaedigung
 import AustrianLawLean.VbgBauG.Querschnitt
 import AustrianLawLean.VbgBauprodG.Strafen

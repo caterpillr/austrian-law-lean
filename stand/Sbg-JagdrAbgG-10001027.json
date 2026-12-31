@@ -1,0 +1,62 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10001027",
+  "normen": [
+    {
+      "kurz": "Sbg JagdrAbgG",
+      "gesetzesnummer": "10001027",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40011132",
+      "hash": "sha256:4d7ab7170b8933fa60e9491afbc8360cc778e418b71894ab149c13542ac8578d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgJagdrAbgG/Abgabe.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg JagdrAbgG",
+      "gesetzesnummer": "10001027",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40011235",
+      "hash": "sha256:b049e9add1072c9c94f3de2e346e802daaded6c7985c8b6b59106b098232419d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgJagdrAbgG/Abgabe.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg JagdrAbgG",
+      "gesetzesnummer": "10001027",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LSB40006354",
+      "hash": "sha256:c7294793e67927bd53154edd044a79f2176285839ada05eb98e7dcc16994e88c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgJagdrAbgG/Abgabe.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg JagdrAbgG",
+      "gesetzesnummer": "10001027",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB12012137",
+      "hash": "sha256:0199607f91d44067060e47c26136e5221e69b05f325126ba7bab3f14c913d346",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgJagdrAbgG/Abgabe.lean"
+      ]
+    }
+  ]
+}
