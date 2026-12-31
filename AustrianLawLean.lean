@@ -2495,6 +2495,7 @@ import AustrianLawLean.Fragen.AsvgUnfall
 import AustrianLawLean.Fragen.Asyl
 import AustrianLawLean.Fragen.Aufbewahren
 import AustrianLawLean.Fragen.Aufenthalt
+import AustrianLawLean.Fragen.Aufsichtsorgane
 import AustrianLawLean.Fragen.Aufzuege
 import AustrianLawLean.Fragen.AufzuegeKaernten
 import AustrianLawLean.Fragen.AufzuegeSbgStmk
@@ -6747,6 +6748,8 @@ import AustrianLawLean.TirAWG.Feststellung
 import AustrianLawLean.TirAWG.Sammlung
 import AustrianLawLean.TirAWG.Strafen
 import AustrianLawLean.TirAWG.Tarif
+import AustrianLawLean.TirBergwachtG.Befugnisse
+import AustrianLawLean.TirBergwachtG.Bestellung
 import AustrianLawLean.TirBSFG.Befugnis
 import AustrianLawLean.TirBSFG.Befugnisse
 import AustrianLawLean.TirBSFG.Fortbildung
