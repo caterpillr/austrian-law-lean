@@ -78,14 +78,14 @@ erschöpfende Suche. Die Lesarten sind, wo nichts anderes steht, solche des Mode
   zählen nicht); § 19 Abs 3, 5 und 6 (Zulässigkeit).
 * § 21 Abs 1 bis 6 und 9 bis 11 (Voraussetzungen, Folgen, Geldbuße), § 24 (Gebühren).
 
-@nicht-modelliert p4/abs1: Voraussetzungen und Einbringung des Verfahrenshilfeantrags; gerechnet wird nur die Wirkung auf die Feststellungsfrist
-@nicht-modelliert p4/abs3: Voraussetzungen und Einbringung des Verfahrenshilfeantrags; gerechnet wird nur die Wirkung auf die Feststellungsfrist
-@nicht-modelliert p4/abs4: Voraussetzungen und Einbringung des Verfahrenshilfeantrags; gerechnet wird nur die Wirkung auf die Feststellungsfrist
-@nicht-modelliert p9/abs1: Interesse am Vertrag und Schaden werden nicht geprüft; in den Fristfunktionen steckt nur die zeitliche Grenze
-@nicht-modelliert p9/abs2: gemeinsame Anfechtung, aufschiebende Wirkung, Verbindung der Verfahren und Schlichtung
-@nicht-modelliert p9/abs3: gemeinsame Anfechtung, aufschiebende Wirkung, Verbindung der Verfahren und Schlichtung
-@nicht-modelliert p9/abs4: gemeinsame Anfechtung, aufschiebende Wirkung, Verbindung der Verfahren und Schlichtung
-@nicht-modelliert p9/abs5: gemeinsame Anfechtung, aufschiebende Wirkung, Verbindung der Verfahren und Schlichtung
+@nicht-modelliert p4@LTI40041106/abs1: Voraussetzungen und Einbringung des Verfahrenshilfeantrags; gerechnet wird nur die Wirkung auf die Feststellungsfrist
+@nicht-modelliert p4@LTI40041106/abs3: Voraussetzungen und Einbringung des Verfahrenshilfeantrags; gerechnet wird nur die Wirkung auf die Feststellungsfrist
+@nicht-modelliert p4@LTI40041106/abs4: Voraussetzungen und Einbringung des Verfahrenshilfeantrags; gerechnet wird nur die Wirkung auf die Feststellungsfrist
+@nicht-modelliert p9@LTI40041111/abs1: Interesse am Vertrag und Schaden werden nicht geprüft; in den Fristfunktionen steckt nur die zeitliche Grenze
+@nicht-modelliert p9@LTI40041111/abs2: gemeinsame Anfechtung, aufschiebende Wirkung, Verbindung der Verfahren und Schlichtung
+@nicht-modelliert p9@LTI40041111/abs3: gemeinsame Anfechtung, aufschiebende Wirkung, Verbindung der Verfahren und Schlichtung
+@nicht-modelliert p9@LTI40041111/abs4: gemeinsame Anfechtung, aufschiebende Wirkung, Verbindung der Verfahren und Schlichtung
+@nicht-modelliert p9@LTI40041111/abs5: gemeinsame Anfechtung, aufschiebende Wirkung, Verbindung der Verfahren und Schlichtung
 @nicht-modelliert p13/abs1: Parteistellung ohne Frist für Einwendungen; keine Eingabe der Fristfunktionen
 @nicht-modelliert p13/abs2: Parteistellung ohne Frist für Einwendungen; keine Eingabe der Fristfunktionen
 @nicht-modelliert p13/abs4: Parteistellung ohne Frist für Einwendungen; keine Eingabe der Fristfunktionen
@@ -169,7 +169,7 @@ def einwendungsEnde (einleitung : Datum) (zuschlagsbieter : Bool) (verstaendigun
 wusste oder wissen konnte (`kenntnis`).
 
 @key p19/abs2
-@key p4/abs2
+@key p4@LTI40041106/abs2
 -/
 def feststellungsEnde (einleitung kenntnis : Datum) (vh : Verfahrenshilfe) : Option Fristende.Ende :=
   if !inkraft2018 einleitung then none else feststellungsFrist kenntnis vh

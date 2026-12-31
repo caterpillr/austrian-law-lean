@@ -1,8 +1,8 @@
-{"land": "Burgenland", "kurz": "Bgld. RPG 2019", "gesetzesnummer": "20001224", "titel": "Burgenländisches Raumplanungsgesetz 2019", "stand": "2026-12-21", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation LrKons, Fassung.FassungVom", "anzahl": 84,"eintraege":[
+{"land": "Burgenland", "kurz": "Bgld. RPG 2019", "gesetzesnummer": "20001224", "titel": "Burgenländisches Raumplanungsgesetz 2019", "stand": "2026-12-31", "quelle": "RIS, https://www.ris.bka.gv.at, CC BY 4.0; OGD-API v2.6, Applikation LrKons, Fassung.FassungVom", "anzahl": 86,"eintraege":[
 ["§ 0","LBG40029734","Norm","",[]],
 ["§ 1","LBG40027572","Paragraph","Grundsätze und Ziele",[["g1","I. Abschnitt"],["g2","Überörtliche Raumplanung"]]],
 ["§ 2","LBG40021111","Paragraph","Abgrenzung",[]],
-["§ 2a","LBG40029735","Paragraph","Begriffsbestimmungen",[]],
+["§ 2a","LBG40029836","Paragraph","Begriffsbestimmungen",[]],
 ["§ 3","LBG40021112","Paragraph","Landesraumordnungsplan",[]],
 ["§ 4","LBG40021113","Paragraph","Vorbehaltsflächen",[]],
 ["§ 5","LBG40021114","Paragraph","Ballungsräume",[]],
@@ -33,6 +33,8 @@
 ["§ 22g","LBG40028930","Paragraph","Ausweisung von Beschleunigungsgebieten für erneuerbare Energien",[]],
 ["§ 22h","LBG40029754","Paragraph","Batterie-Energiespeicheranlagen",[]],
 ["§ 22i","LBG40029755","Paragraph","Rückbau und Sicherheitsleistung bei Batterie-Energiespeicheranlagen",[]],
+["§ 22j","LBG40029841","Paragraph","Rechenzentren",[]],
+["§ 22k","LBG40029842","Paragraph","Nachnutzung, Rückbau und Sicherstellung bei Rechenzentren",[]],
 ["§ 23","LBG40025544","Paragraph","Zuständigkeit, Beitragsleistung des Landes",[["g1","II. Abschnitt"],["g2","Örtliche Raumplanung"]]],
 ["§ 24","LBG40029737","Paragraph","Sparsamer Umgang mit Bauland und Maßnahmen zur Baulandmobilisierung",[]],
 ["§ 24a","LBG40026196","Paragraph","Baulandmobilisierungsabgabe",[]],
@@ -54,7 +56,7 @@
 ["§ 37","LBG40027581","Paragraph","",[]],
 ["§ 38","LBG40027519","Paragraph","",[]],
 ["§ 39","LBG40029739","Paragraph","Verkehrsflächen",[]],
-["§ 40","LBG40029740","Paragraph","Grünflächen",[]],
+["§ 40","LBG40029837","Paragraph","Grünflächen",[]],
 ["§ 40a","LBG40025552","Paragraph","Gesondert zu kennzeichnendes Aufschließungsgebiet für Grünland",[]],
 ["§ 41","LBG40021150","Paragraph","Vorbehaltsflächen",[]],
 ["§ 42","LBG40029741","Paragraph","Auflageverfahren",[]],
@@ -67,7 +69,7 @@
 ["§ 46","LBG40029745","Paragraph","Bebauungsplan und Teilbebauungsplan",[]],
 ["§ 47","LBG40025556","Paragraph","Inhalt des Bebauungsplanes (Teilbebauungsplanes)",[]],
 ["§ 47a","LBG40025563","Paragraph","Inhalt des Bebauungsplanes (Teilbebauungsplanes) für Grünflächen",[]],
-["§ 48","LBG40029746","Paragraph","Verfahren",[]],
+["§ 48","LBG40029838","Paragraph","Verfahren",[]],
 ["§ 48a","LBG40027596","Paragraph","Aufsichtsbehördliches Genehmigungsverfahren",[]],
 ["§ 49","LBG40027587","Paragraph","Änderung und Aufhebung des Bebauungsplanes (Teilbebauungsplanes)",[]],
 ["§ 50","LBG40029747","Paragraph","Bebauungsrichtlinien",[]],
@@ -80,7 +82,7 @@
 ["§ 54","LBG40021163","Paragraph","Eigener Wirkungsbereich der Gemeinden, Aufsichtsbehörde",[["g1","III. Abschnitt"],["g2","Bestimmungen über die Vollziehung des Gesetzes"]]],
 ["§ 55","LBG40027523","Paragraph","Behörden für Einkaufszentren",[]],
 ["§ 56","LBG40027590","Paragraph","Übergangsbestimmungen",[]],
-["§ 57","LBG40027591","Paragraph","Umsetzungshinweise",[]],
+["§ 57","LBG40029839","Paragraph","Umsetzungshinweise",[]],
 ["§ 58","LBG40021167","Paragraph","Informationsverfahren",[]],
-["§ 59","LBG40029748","Paragraph","Inkrafttreten, Außerkrafttreten",[]]
+["§ 59","LBG40029840","Paragraph","Inkrafttreten, Außerkrafttreten",[]]
 ]}

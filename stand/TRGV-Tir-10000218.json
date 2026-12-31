@@ -1,0 +1,93 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "10000218",
+  "indizes": [
+    "2200 LBedienstete"
+  ],
+  "normen": [
+    {
+      "kurz": "TRGV Tir",
+      "gesetzesnummer": "10000218",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40033092",
+      "hash": "sha256:5b0b7fad94d234b775726e4045eb950282f4cb007e499a7e80ebab3b4bc57c36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirolRGV/Reisegebuehr.lean"
+      ]
+    },
+    {
+      "kurz": "TRGV Tir",
+      "gesetzesnummer": "10000218",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LTI40049444",
+      "hash": "sha256:d602e503c2f4976ff4ff330b2c0d982196b3d09e2492fa2a68936eadedfb3502",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirolRGV/Reisegebuehr.lean"
+      ]
+    },
+    {
+      "kurz": "TRGV Tir",
+      "gesetzesnummer": "10000218",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LTI40033101",
+      "hash": "sha256:a7235c34c59c1d32ba9d217bdfafb978a463899f0011ae3191bd3c5dd1662e5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirolRGV/Reisegebuehr.lean"
+      ]
+    },
+    {
+      "kurz": "TRGV Tir",
+      "gesetzesnummer": "10000218",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LTI40033102",
+      "hash": "sha256:3f864d16d3cabc1e07adbfb5a864187ce614969afb3a56000a0ab046bee7edbd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirolRGV/Reisegebuehr.lean"
+      ]
+    },
+    {
+      "kurz": "TRGV Tir",
+      "gesetzesnummer": "10000218",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LTI40033103",
+      "hash": "sha256:12bded974dbe7e07e9f91637e5c134870fe8a7b694c23ba9fb90ff8949e8f1c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirolRGV/Reisegebuehr.lean"
+      ]
+    },
+    {
+      "kurz": "TRGV Tir",
+      "gesetzesnummer": "10000218",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LTI40033105",
+      "hash": "sha256:66277ad82aeaa7778b0d6f36c7a6bc870a114e858f5d7f991fb7691ed381bc5c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/TirolRGV/Reisegebuehr.lean"
+      ]
+    }
+  ]
+}

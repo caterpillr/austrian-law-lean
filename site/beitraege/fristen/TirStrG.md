@@ -1,0 +1,2 @@
+### Bescheide und Strafen
+| Tirol: Vorstellung gegen die Beitragsvorschreibung der Straßeninteressentschaft bei der Behörde einbringen (nicht beim Obmann) | 2 Wochen | Zustellung | nächster Werktag, der 24.12. zählt | Die Vorstellung ist zu spät | [§ 23 Abs 2 Tiroler Straßengesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40019076/LTI40019076.html) · [Modell](AustrianLawLean/TirStrG/Interessentschaft.lean) |

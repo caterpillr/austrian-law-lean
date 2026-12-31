@@ -1,0 +1,2 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Als Vertragsbedienstete oder Vertragsbediensteter des Landes Oberösterreich: wenn über die Teilzeit fürs Kind keine Einigung zustande kommt, stattdessen Karenz (längstens bis zum zweiten Geburtstag des Kindes) bekannt geben | 1 Woche | Tag, an dem keine Einigung zustande kam | nächster Werktag, der 24.12. zählt | Die Folge nennt das Gesetz nicht; früher handeln | [§ 25a Oö. LVBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40024129/LOO40024129.html) · [Modell](AustrianLawLean/OoeLVBG/Teilzeit.lean) |

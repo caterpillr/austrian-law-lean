@@ -1,0 +1,117 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000207",
+  "indizes": [
+    "05 Landtag, Landesregierung"
+  ],
+  "normen": [
+    {
+      "kurz": "K-LRHG",
+      "gesetzesnummer": "10000207",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40011565",
+      "hash": "sha256:4fd5c85cfb822a1cb16fd69d917be3f9c97129caaa0b4dffb2b3e0011ecd9a14",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KrntLRH/Pruefung.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-LRHG",
+      "gesetzesnummer": "10000207",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40012153",
+      "hash": "sha256:3be2c51582a8dcdfca7b25932f2e52113f631e73e0f5f8fa39bbb1a524e105c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KrntLRH/Pruefung.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-LRHG",
+      "gesetzesnummer": "10000207",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LKT40011567",
+      "hash": "sha256:ca12901da14c5ee3caac596fa4dcae0293f1598ce7b949b764d66757774fdf9d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KrntLRH/Pruefung.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-LRHG",
+      "gesetzesnummer": "10000207",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LKT40011568",
+      "hash": "sha256:533201614b0f1f2939bfacf7b507361dc9ba09258b07e5505a955107b5f12c01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KrntLRH/Pruefung.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-LRHG",
+      "gesetzesnummer": "10000207",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT40016111",
+      "hash": "sha256:479a663489d3affd22e8b5da2935652003f14cd64bd7b40a4dcb1618e8c4a30b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KrntLRH/Pruefung.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-LRHG",
+      "gesetzesnummer": "10000207",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LKT40012154",
+      "hash": "sha256:3cc24253d39d8a76e751c834b91d488bb7ec20c799606613e55db27d9cb42610",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KrntLRH/Pruefung.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-LRHG",
+      "gesetzesnummer": "10000207",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LKT40011572",
+      "hash": "sha256:15a6ea6043e408d6400cfd1994a6e90fa7470463195b1c8d0d0d53bb680a1a06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KrntLRH/Pruefung.lean"
+      ],
+      "land": "Kärnten"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "K-LRHG",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KrntLRH/Pruefung.lean"
+      ]
+    }
+  ]
+}

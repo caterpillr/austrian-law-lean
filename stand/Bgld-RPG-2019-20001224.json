@@ -139,6 +139,34 @@
       ],
       "land": "Burgenland",
       "notiz": "Abs 13a: rückwirkende marktpreisabhängige Erhöhung zulässig, soweit angemessen (Issue #122)"
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "22j",
+      "dokumentnummer": "LBG40029841",
+      "hash": "sha256:f168117be4bce58709a259b66b3f7e0ee300c4d96f6368343f58fdc85190b377",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldRPG/Rechenzentren.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "22k",
+      "dokumentnummer": "LBG40029842",
+      "hash": "sha256:29baeff32a12a1d1f2eb8bafcee10643733002d6ebeb5e98f0d6d2d5e9b53fea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldRPG/Rechenzentren.lean"
+      ]
     }
   ]
 }

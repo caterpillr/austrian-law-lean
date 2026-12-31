@@ -4443,7 +4443,7 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40024543/LOO40024543.html"
    }
   ],
-  "satz": "Prozentsatz des beitragspflichtigen Umsatzes nach Ortsklasse (A, B, C, Statutarstadt) und Beitragsgruppe 1 bis 7, in Ortsklasse A von 0,50 % (Gruppe 1) bis 0,05 % (Gruppe 6); Höchstbemessungsgrundlage 4.280.000 Euro je Unternehmer und Tourismusgemeinde für alle Beitragsgruppen zusammen; Mindestbeitrag 34,50 bis 69 Euro (§ 43 Abs 1 bis 3, Grundbeträge im Gesetz; Indexierung nach Abs 4 nur mit Kundmachung im Landesgesetzblatt, eine Kundmachung wurde nicht gefunden) – Stand RIS 7. 12. 2026",
+  "satz": "Prozentsatz des beitragspflichtigen Umsatzes nach Ortsklasse (A, B, C, Statutarstadt) und Beitragsgruppe 1 bis 7, in Ortsklasse A von 0,50 % (Gruppe 1) bis 0,05 % (Gruppe 6); Höchstbemessungsgrundlage 4.280.000 Euro je Unternehmer und Tourismusgemeinde für alle Beitragsgruppen zusammen; Mindestbeitrag 34,50 bis 69 Euro (§ 43 Abs 1 bis 3, Grundbeträge im Gesetz, 2026); ab 1. 1. 2027 4.680.000 Euro und 37,50 bis 75,50 Euro (§ 43 Abs 4, Kundmachung LGBl. Nr. 100/2026) – Stand RIS 31. 12. 2026",
   "module": [
    "AustrianLawLean/TourismusAbg/Tourismusbeitrag.lean"
   ],

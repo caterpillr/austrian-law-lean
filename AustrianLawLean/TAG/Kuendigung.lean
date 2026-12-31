@@ -60,7 +60,7 @@ Zugang davor `none`.
   widerspricht): Die Verlängerung als Rechtsfolge ist nicht modelliert; `nichtverlaengerungRechtzeitig` sagt nur, ob die Mitteilung
   rechtzeitig ist.
 * § 41 Abs 4 (auf Gastverträge finden §§ 25 bis 27 keine Anwendung): Die Funktionen setzen einen Bühnenarbeitsvertrag voraus; die Gastverträge des
-  § 41 Abs 1 sind nicht geprüft.
+  § 41 Abs 1 prüft `TAG.Gastvertrag.gastvertrag`, diese Funktionen aber nicht.
 * § 33 und § 38 (Rechtsfolgen der vorzeitigen Auflösung, Ausschlussfrist von sechs Monaten für gerichtliche Geltendmachung): nicht gerechnet.
 * § 28 (Insolvenz: Kündigung mit vier oder acht Wochen Frist) und § 29 (Schließung der Bühne nach einem Monat): Insolvenz- und Elementarfälle
   sind nicht modelliert.

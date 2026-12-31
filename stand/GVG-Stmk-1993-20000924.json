@@ -94,6 +94,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/Alltagsfristen/GrundkaufLaender.lean",
         "AustrianLawLean/StmkGVG/DiagrammKauf.lean",
         "AustrianLawLean/StmkGVG/Genehmigung.lean"
       ]
@@ -139,6 +140,21 @@
       "dateien": [
         "AustrianLawLean/StmkGVG/Genehmigung.lean"
       ]
+    },
+    {
+      "kurz": "GVG Stmk 1993",
+      "gesetzesnummer": "20000924",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LST40031133",
+      "hash": "sha256:6632d168204405525c3fe701646d7cd13ea4dfdfe15eace31c25596e7ba4d862",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Alltagsfristen/GrundkaufLaender.lean"
+      ],
+      "notiz": "Abs 4 (Frist)"
     },
     {
       "kurz": "GVG Stmk 1993",
@@ -220,6 +236,36 @@
       "gesetzesnummer": "20000924",
       "land": "Steiermark",
       "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LST40031138",
+      "hash": "sha256:1a38b53bc318087fdb72a57a65bec6377953b71a909fb649ae7b8de55e2b51d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Alltagsfristen/GrundkaufLaender.lean"
+      ],
+      "notiz": "Abs 1 (Frist)"
+    },
+    {
+      "kurz": "GVG Stmk 1993",
+      "gesetzesnummer": "20000924",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LST40031139",
+      "hash": "sha256:393d27eab27c24f101dbeede24947cdbb9ec6ace2d0d5d102e9a1505e9e4f870",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Alltagsfristen/GrundkaufLaender.lean"
+      ],
+      "notiz": "Unwirksamkeit"
+    },
+    {
+      "kurz": "GVG Stmk 1993",
+      "gesetzesnummer": "20000924",
+      "land": "Steiermark",
+      "art": "§",
       "nummer": "38",
       "dokumentnummer": "LST40031142",
       "hash": "sha256:c8fe3eb9985079397f724cf043e0bbece403709b896519867c16174996983303",
@@ -228,6 +274,21 @@
       "dateien": [
         "AustrianLawLean/StmkGVG/DiagrammKauf.lean"
       ]
+    },
+    {
+      "kurz": "GVG Stmk 1993",
+      "gesetzesnummer": "20000924",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "LST40018909",
+      "hash": "sha256:a351babc9ae9764cba0249a862ff4e8e8c781bdc01016f80c0f3d1b104916ded",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Alltagsfristen/GrundkaufLaender.lean"
+      ],
+      "notiz": "Strafen"
     }
   ],
   "judikatur": [
