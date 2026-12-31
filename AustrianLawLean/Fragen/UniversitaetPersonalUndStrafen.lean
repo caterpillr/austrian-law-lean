@@ -44,7 +44,7 @@ theorem frage_zaehlen_alte_zeiten :
 
 open UG.Befristung in
 /-- **Frage:** Ist mein Arbeitsverhältnis unbefristet, wenn mein befristeter Vertrag an einer österreichischen Universität länger dauert oder öfter verlängert wurde als erlaubt?
-    **Antwort:** Ja, wenn Sie das ohne Aufschub geltend machen; eine feste Frist gibt es dafür nicht. Das folgt aus der Rechtsprechung, im Gesetz steht nur, dass die Befristung unwirksam ist. Sind Dauer und Zahl eingehalten, kann die Befristung trotzdem aus anderen Gründen unzulässig sein, das ist hier offen. Lassen Sie sich rasch beraten, etwa bei der Arbeiterkammer. -/
+    **Antwort:** Ja, wenn Sie das ohne Aufschub geltend machen; eine feste Frist gibt es dafür nicht. Das folgt aus der Rechtsprechung: Das Gesetz nennt den Arbeitsvertrag unwirksam, nach den Gerichten ist es aber nur die Befristung. Sind Dauer und Zahl eingehalten, kann die Befristung trotzdem aus anderen Gründen unzulässig sein, das ist hier offen. Lassen Sie sich rasch beraten, etwa bei der Arbeiterkammer. -/
 theorem frage_zu_lange_befristet :
     unbefristetDurchsetzbar .nein .ja = .ja ∧ unbefristetDurchsetzbar .nein .nein = .nein ∧ unbefristetDurchsetzbar .nein .offen = .offen ∧
     unbefristetDurchsetzbar .ja .ja = .offen := by decide
@@ -70,11 +70,12 @@ theorem frage_beschwerde_studium :
 
 open UG.BehoerdenVerfahren VwGVG.Vorverfahren in
 /-- **Frage:** Kann eine österreichische Universität auch nach vier Monaten noch selbst über meine Studienbeschwerde entscheiden?
-    **Antwort:** Nein, die vier Monate für die Beschwerdevorentscheidung sind dann abgelaufen. Kommt die Entscheidung rechtzeitig und sind Sie damit nicht einverstanden, können Sie binnen zwei Wochen ab Zustellung beantragen, dass die Beschwerde dem Bundesverwaltungsgericht vorgelegt wird. -/
+    **Antwort:** Nein, die vier Monate für die Beschwerdevorentscheidung sind dann abgelaufen. Entscheidet die Universität nicht selbst, hat sie die Beschwerde mit den Akten dem Bundesverwaltungsgericht vorzulegen. Kommt die Entscheidung rechtzeitig und sind Sie damit nicht einverstanden, können Sie binnen zwei Wochen ab Zustellung beantragen, dass die Beschwerde dem Bundesverwaltungsgericht vorgelegt wird. -/
 theorem frage_vorentscheidung_vier_monate :
     vorentscheidungRechtzeitig true ⟨2027, 3, 1⟩ ⟨2027, 7, 2⟩ = .nein ∧
+    vorlageBeiAbsehen true = some true ∧
     (∀ k z e, e ≤ z + 14 → vorlageantragRechtzeitig k z e = true) :=
-  ⟨by decide +kernel, binnen_14_tagen_rechtzeitig⟩
+  ⟨by decide +kernel, rfl, binnen_14_tagen_rechtzeitig⟩
 
 open UG.BehoerdenVerfahren in
 /-- **Frage:** Kann ich mit 16 Jahren selbst einen Antrag an einer österreichischen Universität stellen?
