@@ -64,7 +64,16 @@ Inoffiziell, keine Rechtsauskunft.
 
 * Lesart der erhöhten § 28-Beträge und des Zuschlags auf die ermäßigte Gebühr.
 * Erste Fälligkeit nach § 77d (Lesart des ersten Berichts).
-* **Für die Koordination:** Der Eintrag in `stand/` zu § 14 Gebührengesetz (`NOR40278450`, von anderen Modulen zitiert) ist offenbar überholt; im RIS gilt zum 31. 12. 2026 `NOR40282517` (in Kraft seit 29. 12. 2026). `ris.py stand` meldet außerdem für §§ 13 und 37 abweichende Texte. Ein zweiter Eintrag je Paragraph ist nicht zulässig, darum hat dieses Paket § 14 nur im Kopftext genannt, ohne Eintrag und ohne Link auf der Beträge-Seite. Zu prüfen, ob sich Tarifpost 9 (Reisedokumente) geändert hat.
+* **§ 14 Gebührengesetz, geklärt:** In `stand/` steht noch `NOR40278450`; seit 29. 12. 2026 gilt `NOR40282517`. Ein Wortvergleich beider
+  Fassungen zeigt nur zwei Unterschiede, beide in Tarifpost 25: die Überschrift und die Anmerkung dazu. Kein Betrag ist anders, auch
+  nicht in Tarifpost 6, 9 und 10. Dieses Paket ändert den Eintrag nicht, weil andere Module ihn zitieren; darum ist § 14 hier nur im
+  Kopftext genannt. Die Abweichungen, die `ris.py stand` zu §§ 13 und 37 meldet, sind nicht verglichen.
+
+## Durchsicht der Koordination
+
+Tragende Sätze der §§ 10, 11, 23a, 28, 31, 32 MSchG und § 14 TP 10 Gebührengesetz neben den Funktionen und Fragen gelesen: kein
+Widerspruch. Geändert: Die Erneuerungsfrage und die Fristenzeile sagten, ältere Marken liefen „zunächst bis zum Ende des Monats der
+Eintragung“; das klang, als ende der Schutz gleich nach der Eintragung. Jetzt steht dort, ab wann die zehn Jahre zählen.
 
 ## Nicht geprüft
 

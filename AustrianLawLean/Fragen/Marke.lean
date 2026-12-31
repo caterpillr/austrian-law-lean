@@ -53,9 +53,9 @@ theorem frage_firmenname_oder_domain_genuegt : markenrechtBesteht false = false 
 open MarkSchG.Schutzdauer in
 /-- **Frage:** Kann ich meine österreichische Marke noch erneuern, wenn die Schutzdauer schon abgelaufen ist? **Antwort:** Ja, sechs Monate
     lang mit 20 % Zuschlag, bei einer Einzelmarke meist 840 statt 700 Euro, bei älteren Marken kann es bei der nächsten Erneuerung
-    weniger sein (§ 24 Patentamtsgebührengesetz). Das Ende steht im Markenregister: Vor September 2018 eingetragene Marken laufen zunächst
-    bis zum Ende des Monats der Eintragung, sonst zehn Jahre ab der Anmeldung (§§ 19, 77d MSchG). Die Zahlung zählt mit der Gutschrift
-    beim Patentamt und ist frühestens ein Jahr vor dem Ende möglich. -/
+    weniger sein (§ 24 Patentamtsgebührengesetz). Das Ende steht im Markenregister: Die zehn Jahre zählen ab der Anmeldung, bei vor
+    September 2018 eingetragenen Marken für die erste Fälligkeit seither aber noch ab dem Ende des Monats der Eintragung (§§ 19, 77d
+    MSchG). Die Zahlung zählt mit der Gutschrift beim Patentamt und ist frühestens ein Jahr vor dem Ende möglich. -/
 theorem frage_marke_nach_ablauf_erneuern :
     let f : Grundlagen.Fristende.Fristfunktion := .handlung .keine
     let k := Grundlagen.Fristende.argKalender
