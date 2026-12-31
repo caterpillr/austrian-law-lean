@@ -1523,6 +1523,7 @@ import AustrianLawLean.BgldLTWO.Verzeichnis
 import AustrianLawLean.BgldLTWO.Vorschlag
 import AustrianLawLean.BgldLTWO.Wahlrecht
 import AustrianLawLean.BgldLVwG.Bezugsanpassung
+import AustrianLawLean.BgldMindestabstaende.Pflanzabstand
 import AustrianLawLean.BgldNG.Draussen
 import AustrianLawLean.BgldNotifG.Stillhaltefrist
 import AustrianLawLean.BgldParteienfoerderung.Foerderung
@@ -2846,6 +2847,7 @@ import AustrianLawLean.Fragen.FamilienzeitbonusPersonen
 import AustrianLawLean.Fragen.FamilieUndEhe
 import AustrianLawLean.Fragen.Feiertage
 import AustrianLawLean.Fragen.FeldschutzBoden
+import AustrianLawLean.Fragen.FeldschutzBodenKulturflaechen
 import AustrianLawLean.Fragen.Feuerpolizei
 import AustrianLawLean.Fragen.FeuerpolizeiHeizung
 import AustrianLawLean.Fragen.Feuerwehr
@@ -4946,6 +4948,7 @@ import AustrianLawLean.KrntIPPC.Aenderung
 import AustrianLawLean.KrntIPPC.Betreiberpflichten
 import AustrianLawLean.KrntIPPC.Geltung
 import AustrianLawLean.KrntIPPC.Strafen
+import AustrianLawLean.KrntKFSchG.Genehmigung
 import AustrianLawLean.KrntKJHKV.Kraefte
 import AustrianLawLean.KrntLPMG.Ausbildung
 import AustrianLawLean.KrntLPMG.Strafen
