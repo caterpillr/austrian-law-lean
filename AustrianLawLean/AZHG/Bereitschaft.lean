@@ -374,7 +374,7 @@ example : rueckerstattung { musterVerlauf with ende := ⟨2005, 6, 30⟩, grund 
     rueckerstattung { musterVerlauf with ende := ⟨2003, 11, 30⟩ } = .nichtModelliert := by decide +kernel
 example : uebergenussZuErsetzen 500 .ja = some 0 ∧ uebergenussZuErsetzen 500 .nein = some 500 ∧ uebergenussZuErsetzen 500 .offen = none := by
   decide
--- Entstanden am Montag, 2. März 2023; drei Jahre enden am Montag, 2. März 2026.
+-- Entstanden am Donnerstag, 2. März 2023; drei Jahre enden am Montag, 2. März 2026.
 example : anspruchVerjaehrt ⟨2023, 3, 2⟩ ⟨2026, 3, 2⟩ .nein = some .nein ∧
     anspruchVerjaehrt ⟨2023, 3, 2⟩ ⟨2026, 3, 3⟩ .nein = some .ja ∧
     anspruchVerjaehrt ⟨2023, 3, 2⟩ ⟨2026, 3, 3⟩ .offen = some .offen ∧

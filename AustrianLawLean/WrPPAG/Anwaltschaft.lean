@@ -9,7 +9,8 @@ Keine Rechtsauskunft. Siehe README.
 Gesetzesnummer 20000307 (Wien). Wortlaut: RIS, Fassung in Kraft am 1. Jänner 2027 (Abruf 31. Dezember 2026). Die Paragraphen des Gesetzes
 heißen im RIS „Art. 1 §“, hier ebenso.
 
-**Fassungen.** Art. 1 §§ 1 bis 4, 6 und 9 gelten in der Fassung vom 19. August 2011 (Dokumentnummern der Bestimmungen in `stand/`); § 5
+**Fassungen.** Art. 1 §§ 1 bis 4, 6 und 9 gelten in der Fassung vom 19. August 2011; modelliert sind Art. 1 § 1 (`LWI40005585`),
+§ 2 (`LWI40005586`), § 4 (`LWI40005588`), § 6 (`LWI40005590`) und § 9 (`LWI40005593`). Art. 1 § 5
 hat eine Fassung seit 1. September 2025 und ist nicht modelliert. Die Funktionen mit Datum antworten vor dem 19. August 2011
 `offen`.
 

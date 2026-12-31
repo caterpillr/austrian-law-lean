@@ -17,12 +17,6 @@ import AustrianLawLean.GehG.Gehaltsschema
 @nicht-modelliert p6: Klimazuschlag als Eingabe `klima`; die Werteinheiten stecken in `zuschlagWE`
 @nicht-modelliert p7/abs3: mehrere Voraussetzungen: Eingabe ist die höchste Einsatzlage
 @nicht-modelliert p8/abs2: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Höchstdauer der Anlaufphase; Eingabe `ersteinsatz`
-@nicht-modelliert p9/abs2: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Erhöhung für Vorgesetzte
-@nicht-modelliert p9/abs3: nicht gerechnet, offen (siehe Bericht der Nacharbeit): weitere Funktionen
-@nicht-modelliert p9/abs4: nicht gerechnet, offen (siehe Bericht der Nacharbeit): höchste Funktion
-@nicht-modelliert p9/abs5: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Beobachtertätigkeit
-@nicht-modelliert p9/abs6: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Vorgesetzte eines Kontingents
-@nicht-modelliert p9/abs7: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Stellvertretung minus zwei Werteinheiten
 @nicht-modelliert p12/abs1: monatliche Auszahlung im Nachhinein, kein Tag bestimmt
 @nicht-modelliert p12/abs2: nicht gerechnet, offen (siehe Bericht der Nacharbeit): Einkommensteuerfreiheit
 @nicht-modelliert p12/abs3: nicht gerechnet, offen (siehe Bericht der Nacharbeit): unpfändbare Teile

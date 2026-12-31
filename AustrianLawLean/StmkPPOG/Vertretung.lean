@@ -41,7 +41,7 @@ für § 3 Abs 7, 7. Februar 2009 für § 4a. Die Eingabe der Funktion ist der Ta
   `ja` heißt, dass die Abberufung zulässig wäre, nicht dass sie erfolgt. Stehen alle vier Gründe `nein`, bleibt die Antwort `offen`, weil
   die Liste mit „wenn“ beginnt und andere wichtige Gründe nicht ausschließt.
 * **Die Strafe ist eine Obergrenze** (`strafrahmenSteht`): „bis zu 5000 Euro“, also höchstens 500 000 Cent; der Betrag selbst ist nicht
-  festgelegt.
+  festgelegt. Die allgemeine Untergrenze der Geldstrafe nach dem VStG ist nicht gerechnet.
 * **Träger mobiler Dienste sind in § 2 Abs 4 nicht genannt** (möglicher Textfehler, offen): § 4a verweist für sie auf die Informationspflicht,
   § 2 Abs 4 nennt aber nur Krankenanstalten, Pflegeeinrichtungen und Organe. Für sie (`mobil`) gibt `strafbarkeit` höchstens `offen`.
 * **Ohne nachweisliche Aufforderung keine Verwaltungsübertretung** (`strafbarkeit`, `beispiel_stmk_ombud_strafe`): Rechtsträger, Betreiber und Träger
