@@ -1,0 +1,52 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20001219",
+  "indizes": [
+    "60 Organisation der Landwirtschaft"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ LWO 2018",
+      "gesetzesnummer": "20001219",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "LNO40037560",
+      "hash": "sha256:a3dbe78e1c09c0aaaafb3d0b8731485959604a482a275ff6411a7269e75954ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLWO/Ermittlung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LWO 2018",
+      "gesetzesnummer": "20001219",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "LNO40037567",
+      "hash": "sha256:cb4a2679ab3fe15cef363d7aa22a42ffbd128ac32e7f9e6589aaaa79457918b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLWO/Ermittlung.lean",
+        "AustrianLawLean/Fragen/Wahlkammern.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LWO 2018",
+      "gesetzesnummer": "20001219",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "LNO40037577",
+      "hash": "sha256:a2923dd965aaabb1423ecac45ef1c46019e10e5bd1b9d80f7e285e524c188841",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLWO/Ermittlung.lean"
+      ]
+    }
+  ]
+}
