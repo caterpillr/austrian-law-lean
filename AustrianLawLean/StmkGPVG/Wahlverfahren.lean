@@ -3,10 +3,12 @@ import AustrianLawLean.StmkGPVG.Wahl
 /-!
 # Steiermärkisches Gemeinde-Personalvertretungsgesetz 1994: Wählerlisten, Kundmachungen, Annahme und Anfechtung der Wahl
 
+@nicht-modelliert p27/abs4/satz2-3: Entscheidungsfrist des Gerichts ohne Rechtsfolge; Fassungsvermerk
+@nicht-modelliert p34/abs2/satz1: unverzügliche Verständigung
 @nicht-modelliert p27/abs2: Auflage an mindestens sieben Arbeitstagen; nur die Zahl in `auflageLangGenug`, Ort und Verfassen nicht
 @nicht-modelliert p32/abs2-4: Zuweisung der Mandate des Zentralausschusses (§§ 31 und 34 sinngemäß), Anfechtung
 @nicht-modelliert p34/abs1: Zuweisung an die Bewerber in der Reihenfolge des Vorschlags
-@nicht-modelliert p36/satz2: Wiederholung nur, soweit für ungültig erklärt
+@nicht-modelliert p36/t1/satz2-3: Wiederholung nur, soweit für ungültig erklärt; Fassungsvermerk
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -43,6 +45,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   (Samstag zählt) und ohne Samstage, Sonntage, Feiertage, Karfreitag und 24. Dezember; dazwischen `offen`. Der Tag des Ereignisses zählt
   nicht mit.
 * **Sieben und sechs Wochen vor der Wahl:** wie `Wahl.spaetestensVor`.
+* **Tag der Anfechtung und der Beschwerde:** Der Tag, an dem das Schreiben übergeben wird; wird es mit der Post geschickt, der Tag der
+  Aufgabe (§ 33 Abs 3 AVG).
 * **Zustellung, Verständigung, Aufforderung:** Die Fristen der §§ 27 Abs 4 und 34 beginnen mit dem Zugang; sein Tag ist Eingabe.
 
 ## Rechtsprechung
@@ -176,7 +180,7 @@ structure Anfechtung where
   ergebnisBeeinflussbar : Wertung
 
 /-- § 36: Ist die Anfechtung rechtzeitig und hat sie Aussicht? Zwei Wochen ab der Kundmachung; beide Sachvoraussetzungen zusammen.
-    @key p36/satz1 -/
+    @key p36/t1/satz1 -/
 def anfechtungBegruendet (kundmachung anfechtung : Datum) (a : Anfechtung) : Wertung :=
   if Datum.lt kundmachung fassungSeit2016 then .offen
   else if beruehrtFruehjahr2020 kundmachung (kundmachung.plusTage 16) then .offen

@@ -3,13 +3,14 @@ import AustrianLawLean.StmkGPVG.Wahl
 /-!
 # Steiermärkisches Gemeinde-Personalvertretungsgesetz 1994: Mitwirkung und gemeinderätliche Personalkommission
 
+@nicht-modelliert p10/abs4/satz2: gleiche Verhandlungen nach einem abgelehnten Antrag; ohne eigene Frist gerechnet
+@nicht-modelliert p47/abs2/s1/satz1-3: Wahl, Namhaftmachung und Wählbarkeit der Vertreter
 @nicht-modelliert p10/abs1: Überblick über die Mitwirkungsrechte
 @nicht-modelliert p10/abs4/satz3-4: Beiziehung von Berufsvereinigung und Sachkundigen, Verschwiegenheit
 @nicht-modelliert p10/abs9: unverzügliche Mitteilungen; ‚unverzüglich‘ ist ein unbestimmter Begriff
 @nicht-modelliert p10/abs10: Mitteilung genereller Überstundenanordnungen
 @nicht-modelliert p10/abs11: Aufgaben des Dienststellenausschusses
 @nicht-modelliert p10/abs12: Einsicht in Aufzeichnungen
-@nicht-modelliert p47/abs2/satz2-4: Wahl und Namhaftmachung der Mitglieder
 @nicht-modelliert p47/abs3-7: Ersatzmitglieder, Konstituierung, Ausscheiden, Ruhen, Vorsitz
 @nicht-modelliert p48/abs2-6: Nichtöffentlichkeit, Teilnahme, Bericht, Leitung, Protokoll
 @nicht-modelliert p50/abs2/satz2: Stimme des Vorsitzenden bei Stimmengleichheit
@@ -113,23 +114,29 @@ def einvernehmenVorher (ziffer : Nat) (sofort unaufschiebbar : Wertung) : Option
     some (Wertung.nicht (Wertung.oder sofort abs3))
 
 /-- § 10 Abs 4 und 6: verhandeln bzw. zur Kenntnis bringen „spätestens zwei Wochen vor der Entscheidung oder Antragstellung“.
-    @key p10/abs4/satz1 @key p10/abs6 -/
-def befassungRechtzeitig (entscheidung befassung : Datum) : Wertung :=
-  if Datum.lt entscheidung inkraft then .offen else spaetestensVor entscheidung befassung 14
+    Bei Maßnahmen, die sofort getroffen werden müssen (Abs 8), gelten die Absätze 2 bis 6 nicht: `ja` heißt hier, dass keine Frist
+    verletzt ist. @key p10/abs4/satz1 @key p10/abs6 -/
+def befassungRechtzeitig (entscheidung befassung : Datum) (sofort : Wertung) : Wertung :=
+  if Datum.lt entscheidung inkraft then .offen else Wertung.oder sofort (spaetestensVor entscheidung befassung 14)
 
-/-- § 10 Abs 7: die Urlaubseinteilung spätestens vier Wochen vor der Festlegung. @key p10/abs7 -/
-def urlaubsplanRechtzeitig (festlegung mitteilung : Datum) : Wertung :=
-  if Datum.lt festlegung inkraft then .offen else spaetestensVor festlegung mitteilung 28
+/-- § 10 Abs 7: die grundsätzliche Urlaubseinteilung, „von denen eine größere Gruppe von Bediensteten zugleich betroffen ist“, spätestens
+    vier Wochen vor der Festlegung; ohne größere Gruppe entsteht die Pflicht nicht (`ja`: keine Frist verletzt). @key p10/abs7 -/
+def urlaubsplanRechtzeitig (festlegung mitteilung : Datum) (groessereGruppe : Wertung) : Wertung :=
+  if Datum.lt festlegung inkraft then .offen
+  else Wertung.oder (Wertung.nicht groessereGruppe) (spaetestensVor festlegung mitteilung 28)
 
 /-- § 10 Abs 6 Schlussteil: der begründete Einspruch innerhalb von zwei Wochen ab der Mitteilung (Lesart). Ein rechtzeitiger, begründeter
     Einspruch ist dem zuständigen Organ vorzulegen. @key p10/abs6 -/
-def einspruchVorzulegen (mitteilung einspruch : Datum) (begruendet : Wertung) : Wertung :=
+def einspruchVorzulegen (mitteilung einspruch : Datum) (begruendet sofort : Wertung) : Wertung :=
   if Datum.lt mitteilung inkraft then .offen
-  else Wertung.und begruendet (rechtzeitigMitOderOhneVerschiebung (mitteilung.plusTage 14) einspruch)
+  else Wertung.und (Wertung.nicht sofort)
+    (Wertung.und begruendet (rechtzeitigMitOderOhneVerschiebung (mitteilung.plusTage 14) einspruch))
 
 /-- § 10 Abs 5: Kommt im Verfahren des Abs 4 kein Einvernehmen zustande, ist vor der Entscheidung in der gemeinderätlichen
-    Personalkommission zu beraten. @key p10/abs5 -/
-def kommissionZuBefassen (einvernehmenErzielt : Wertung) : Wertung := Wertung.nicht einvernehmenErzielt
+    Personalkommission zu beraten. `none`, wenn es keinen Dienststellenausschuss und damit keine Kommission gibt (§ 47 Abs 1).
+    @key p10/abs5 -/
+def kommissionZuBefassen (ausschussBesteht : Bool) (einvernehmenErzielt : Wertung) : Option Wertung :=
+  if ausschussBesteht then some (Wertung.nicht einvernehmenErzielt) else none
 
 /-- Zusammensetzung nach § 47 Abs 2. -/
 structure Sitze where
@@ -140,7 +147,7 @@ structure Sitze where
   deriving DecidableEq, Repr
 
 /-- § 47 Abs 1 und 2: Die Kommission besteht in Gemeinden mit Dienststellenausschuss; bis 100 Dienstnehmer 3 und 2, bis 2 000 5 und 4,
-    darüber 9 und 8. `none` ohne Dienststellenausschuss. @key p47/abs1 @key p47/abs2/satz1 -/
+    darüber 9 und 8. `none` ohne Dienststellenausschuss. @key p47/abs1 @key p47/abs2/strich1 @key p47/abs2/strich2 @key p47/abs2/strich3 -/
 def kommission (dienstnehmer : Nat) (ausschussBesteht : Bool) : Option Sitze :=
   if !ausschussBesteht then none
   else if dienstnehmer ≤ 100 then some ⟨3, 2⟩
@@ -157,19 +164,28 @@ def kommissionVerlangenGenuegt (dg dgGesamt dn dnGesamt : Nat) (grund : Wertung)
   if dgGesamt < dg ∨ dnGesamt < dn ∨ dgGesamt = 0 ∨ dnGesamt = 0 then none
   else some (Wertung.und (Wertung.ofBool (decide (dgGesamt ≤ 3 * dg ∨ dnGesamt ≤ 3 * dn))) grund)
 
+/-- § 48 Abs 1 Satz 2: auf Verlangen innerhalb von zwei Wochen einzuberufen. @key p48/abs1/satz2 -/
+def kommissionEinberufungNachVerlangen (verlangen einberufung : Datum) : Wertung :=
+  if Datum.lt verlangen inkraft then .offen
+  else rechtzeitigMitOderOhneVerschiebung (verlangen.plusTage 14) einberufung
+
 /-- § 50 Abs 1: beschlussfähig, wenn je mindestens die Hälfte beider Seiten anwesend ist. @key p50/abs1 -/
 def kommissionBeschlussfaehig (dg dn : Nat) (s : Sitze) : Option Bool :=
   if s.dienstgeber < dg ∨ s.dienstnehmer < dn then none
   else some (decide (s.dienstgeber ≤ 2 * dg ∧ s.dienstnehmer ≤ 2 * dn))
 
-/-- § 50 Abs 4: Kommt innerhalb von drei Monaten kein gültiger Beschluss zustande, entscheidet das zuständige Organ des Dienstgebers.
-    `befassung` ist der Beginn der drei Monate (Eingabe, siehe Kopf); `heute` der Tag der Frage. Ist ein Beschluss zustande gekommen: `nein`.
-    Am letzten Tag läuft die Frist noch; danach bis zum verschobenen Tag `offen`. @key p50/abs4 -/
-def dienstgeberEntscheidet (befassung heute : Datum) (beschluss : Wertung) : Wertung :=
+/-- § 50 Abs 2 und 4: Entscheidet das zuständige Organ des Dienstgebers (endgültig)? Ja, wenn in der Kommission keine Einigung erzielt
+    wird (Abs 2, `ohneEinigung`), oder wenn innerhalb von drei Monaten kein gültiger Beschluss zustande kommt (Abs 4). `befassung` ist
+    der Beginn der drei Monate (Eingabe, siehe Kopf), `beschluss` der Tag eines gültigen Beschlusses (`none`: keiner bis `heute`). Am
+    letzten Tag läuft die Frist noch; bis zum verschobenen Tag `offen`. @key p50/abs2 @key p50/abs4 -/
+def dienstgeberEntscheidet (befassung heute : Datum) (beschluss : Option Datum) (ohneEinigung : Wertung) : Wertung :=
   if Datum.lt befassung inkraft then .offen
   else
-    Wertung.und (Wertung.nicht beschluss)
-      (Wertung.nicht (rechtzeitigMitOderOhneVerschiebung (befassung.plusMonate 3) heute))
+    let inFrist := fun t => rechtzeitigMitOderOhneVerschiebung (befassung.plusMonate 3) t
+    let ablauf := match beschluss with
+      | some b => Wertung.und (Wertung.nicht (inFrist b)) (Wertung.nicht (inFrist heute))
+      | none => Wertung.nicht (inFrist heute)
+    Wertung.oder ohneEinigung ablauf
 
 /-- **Die Ausnahme des § 10 Abs 3 gilt nur für die Ziffern 4 und 11:** bei jeder anderen Ziffer entbindet Unaufschiebbarkeit allein nicht. -/
 theorem stmkgpvg_unaufschiebbar_nur_z4_z11 (z : Nat) (u : Wertung) (h1 : 1 ≤ z) (h2 : z ≤ 13) (h4 : z ≠ 4) (h11 : z ≠ 11) :
@@ -186,17 +202,19 @@ theorem stmkgpvg_zustaendig_beispiele :
     einvernehmenVorher 7 .ja .nein = some .nein ∧ einvernehmenVorher 11 .offen .nein = some .offen ∧
     einvernehmenVorher 14 .nein .nein = none ∧
     zustaendig .kenntnis true = .zentralausschuss ∧ zustaendig .kenntnis false = .dienststellenausschuss ∧
-    zustaendig .urlaubseinteilung true = .dienststellenausschuss ∧ kommissionZuBefassen .nein = .ja := by
+    zustaendig .urlaubseinteilung true = .dienststellenausschuss ∧ kommissionZuBefassen true .nein = some .ja ∧ kommissionZuBefassen false .nein = none := by
   decide
 
 set_option maxRecDepth 100000 in
 /-- Fristen: Entscheidung am 28. Mai 2027: Befassung am 14. Mai rechtzeitig, am 15. Mai nicht. Mitteilung am 1. März 2027: Einspruch am
     15. März rechtzeitig, am 16. März zu spät; ohne Begründung nie vorzulegen. -/
 theorem stmkgpvg_einspruch_frist :
-    befassungRechtzeitig ⟨2027, 5, 28⟩ ⟨2027, 5, 14⟩ = .ja ∧ befassungRechtzeitig ⟨2027, 5, 28⟩ ⟨2027, 5, 15⟩ = .nein ∧
-    einspruchVorzulegen ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ .ja = .ja ∧ einspruchVorzulegen ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ .ja = .nein ∧
-    einspruchVorzulegen ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ .nein = .nein ∧
-    urlaubsplanRechtzeitig ⟨2027, 5, 28⟩ ⟨2027, 4, 30⟩ = .ja ∧ urlaubsplanRechtzeitig ⟨2027, 5, 28⟩ ⟨2027, 5, 1⟩ = .nein := by
+    befassungRechtzeitig ⟨2027, 5, 28⟩ ⟨2027, 5, 14⟩ .nein = .ja ∧ befassungRechtzeitig ⟨2027, 5, 28⟩ ⟨2027, 5, 15⟩ .nein = .nein ∧
+    befassungRechtzeitig ⟨2027, 5, 28⟩ ⟨2027, 5, 27⟩ .ja = .ja ∧
+    einspruchVorzulegen ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ .ja .nein = .ja ∧ einspruchVorzulegen ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ .ja .nein = .nein ∧
+    einspruchVorzulegen ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ .nein .nein = .nein ∧
+    urlaubsplanRechtzeitig ⟨2027, 5, 28⟩ ⟨2027, 4, 30⟩ .ja = .ja ∧ urlaubsplanRechtzeitig ⟨2027, 5, 28⟩ ⟨2027, 5, 1⟩ .ja = .nein ∧
+    urlaubsplanRechtzeitig ⟨2027, 5, 28⟩ ⟨2027, 5, 1⟩ .nein = .ja ∧ einspruchVorzulegen ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ .ja .ja = .nein := by
   decide
 
 /-- Kommissionsgröße an den Stufen 100, 101, 2 000, 2 001; Beschlussfähigkeit verlangt beide Seiten. -/
@@ -209,14 +227,17 @@ theorem stmkgpvg_kommission_groesse :
 
 set_option maxRecDepth 100000 in
 /-- Sitzung am 28. Mai 2027: Einberufung am 21. rechtzeitig, am 22. nicht. Ein Drittel einer Seite genügt für das Verlangen. Befassung am
-    1. März 2027: am 1. Juni entscheidet noch nicht der Dienstgeber, am 2. Juni schon, außer es liegt ein Beschluss vor. -/
+    1. März 2027: am 1. Juni entscheidet noch nicht der Dienstgeber, am 2. Juni schon, außer es liegt ein rechtzeitiger Beschluss vor; ohne Einigung entscheidet er
+    sofort. -/
 theorem stmkgpvg_kommission_fristen :
     kommissionEinberufungRechtzeitig ⟨2027, 5, 28⟩ ⟨2027, 5, 21⟩ = .ja ∧
     kommissionEinberufungRechtzeitig ⟨2027, 5, 28⟩ ⟨2027, 5, 22⟩ = .nein ∧
-    kommissionVerlangenGenuegt 0 5 2 4 .ja = some .ja ∧ kommissionVerlangenGenuegt 1 5 1 4 .ja = some .nein ∧
-    dienstgeberEntscheidet ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ .nein = .nein ∧
-    dienstgeberEntscheidet ⟨2027, 3, 1⟩ ⟨2027, 6, 2⟩ .nein = .ja ∧
-    dienstgeberEntscheidet ⟨2027, 3, 1⟩ ⟨2027, 6, 2⟩ .ja = .nein := by
+    kommissionVerlangenGenuegt 0 5 2 4 .ja = some .ja ∧
+    kommissionEinberufungNachVerlangen ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = .ja ∧ kommissionEinberufungNachVerlangen ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = .nein ∧ kommissionVerlangenGenuegt 1 5 1 4 .ja = some .nein ∧
+    dienstgeberEntscheidet ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ none .nein = .nein ∧
+    dienstgeberEntscheidet ⟨2027, 3, 1⟩ ⟨2027, 6, 2⟩ none .nein = .ja ∧
+    dienstgeberEntscheidet ⟨2027, 3, 1⟩ ⟨2027, 6, 2⟩ (some ⟨2027, 5, 3⟩) .nein = .nein ∧
+    dienstgeberEntscheidet ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ (some ⟨2027, 3, 30⟩) .ja = .ja := by
   decide
 
 end AustrianLawLean.StmkGPVG.Mitwirkung

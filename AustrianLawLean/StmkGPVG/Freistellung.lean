@@ -73,6 +73,8 @@ inductive Anspruch where
   | anspruch
   /-- Über drei bis fünf Wochen: Der Dienstgeber kann ausdehnen (Abs 2). -/
   | kannAusdehnen
+  /-- Nur ein Teil des Beantragten ist gedeckt: Anspruch auf die restlichen `tage` bis zu drei Wochen. -/
+  | teilweise (tage : Nat)
   /-- Keine Freistellung nach § 39. -/
   | keine
   /-- Nicht entschieden. -/
@@ -88,26 +90,25 @@ def bildungsfreistellung (tageJeWoche bisher beantragt : Nat) (geeignet ausnahme
     match geeignet with
     | .nein => .keine
     | g =>
+      let rest : Anspruch := if bisher < 3 * tageJeWoche then .teilweise (3 * tageJeWoche - bisher) else .keine
       if bisher + beantragt ≤ 3 * tageJeWoche then (match g with | .ja => .anspruch | _ => .offen)
-      else if bisher + beantragt ≤ 5 * tageJeWoche then
-        (match ausnahmefall with
-          | .nein => .keine
-          | .ja => (match g with | .ja => .kannAusdehnen | _ => .offen)
-          | .offen => .offen)
-      else .keine
+      else if bisher + beantragt ≤ 5 * tageJeWoche ∧ ausnahmefall ≠ .nein then
+        (match g, ausnahmefall with | .ja, .ja => .kannAusdehnen | _, _ => .offen)
+      else (match g with | .ja => rest | _ => .offen)
 
 /-- § 39 Abs 4: die Mitteilung mindestens vier Wochen vor Beginn des Zeitraums. @key p39/abs4/satz1 -/
 def mitteilungRechtzeitig (beginn mitteilung : Datum) : Wertung :=
   if Datum.lt beginn inkraft then .offen else spaetestensVor beginn mitteilung 28
 
-/-- **Über fünf Wochen gibt es nach § 39 nie etwas**, auch nicht im Ausnahmefall. -/
-theorem stmkgpvg_nie_ueber_fuenf_wochen (t b n : Nat) (g a : Wertung) (ht : 0 < t) (ht' : t ≤ 7) (h : 5 * t < b + n) :
-    bildungsfreistellung t b n g a = some .keine := by
-  unfold bildungsfreistellung
-  have h0 : ¬(t = 0 ∨ 7 < t) := by omega
+/-- **Über fünf Wochen wird der Antrag nie als Ganzes gewährt**, auch nicht im Ausnahmefall. -/
+theorem stmkgpvg_nie_ueber_fuenf_wochen (t b n : Nat) (g a : Wertung) (h : 5 * t < b + n) :
+    bildungsfreistellung t b n g a ≠ some .anspruch ∧ bildungsfreistellung t b n g a ≠ some .kannAusdehnen := by
   have h3 : ¬(b + n ≤ 3 * t) := by omega
   have h5 : ¬(b + n ≤ 5 * t) := by omega
-  cases g <;> simp [h0, h3, h5]
+  unfold bildungsfreistellung
+  by_cases h0 : t = 0 ∨ 7 < t
+  · simp [h0]
+  · by_cases hr : b < 3 * t <;> cases g <;> simp [h0, h3, h5, hr]
 
 /-- Die Stufen: 150, 151, 700, 701, 3 000, 3 001, 6 000, 6 001. -/
 theorem stmkgpvg_dienstfrei_stufen :
@@ -117,9 +118,10 @@ theorem stmkgpvg_dienstfrei_stufen :
 
 /-- Bei Fünftagewoche: 15 Tage Anspruch, der 16. nur im Ausnahmefall, der 26. gar nicht; Nachgerückte erben den Verbrauch. -/
 theorem stmkgpvg_bildung_grenzen :
-    bildungsfreistellung 5 10 5 .ja .nein = some .anspruch ∧ bildungsfreistellung 5 10 6 .ja .nein = some .keine ∧
+    bildungsfreistellung 5 10 5 .ja .nein = some .anspruch ∧ bildungsfreistellung 5 10 6 .ja .nein = some (.teilweise 5) ∧
     bildungsfreistellung 5 10 6 .ja .ja = some .kannAusdehnen ∧ bildungsfreistellung 5 15 10 .ja .ja = some .kannAusdehnen ∧
-    bildungsfreistellung 5 15 11 .ja .ja = some .keine ∧ bildungsfreistellung 5 0 5 .nein .ja = some .keine ∧
+    bildungsfreistellung 5 15 11 .ja .ja = some .keine ∧
+    bildungsfreistellung 5 10 16 .ja .ja = some (.teilweise 5) ∧ bildungsfreistellung 5 0 5 .nein .ja = some .keine ∧
     bildungsfreistellung 5 0 5 .offen .nein = some .offen ∧ bildungsfreistellung 0 0 1 .ja .ja = none := by
   decide
 
