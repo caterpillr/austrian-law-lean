@@ -30,7 +30,7 @@ theorem frage_nachzahlung_nach_stichtag :
     PvZeiten.beitragUnwirksam ⟨2027, 5, 15⟩ ⟨2027, 4, 1⟩ ⟨2026, 9, 1⟩ none = ja := by decide +kernel
 
 /-- **Frage:** Sie wollen in Österreich 2027 Studienmonate nachkaufen und sind noch keine 40. Was kostet ein Monat?
-    **Antwort:** 1 689,48 Euro, 2026 waren es 1 580,04 Euro (§ 116 Abs 9 GSVG). Nachkaufen lassen sich nur Zeiten vor 2005. Den Antrag müssen Sie bis zum Pensionsstichtag stellen (§ 116 Abs 10 GSVG). -/
+    **Antwort:** 1 689,48 Euro, 2026 waren es 1 580,04 Euro (§ 116 Abs 9 GSVG). Zahlen Sie erst nach dem 40. Geburtstag, kommt ein Faktor aus einer Verordnung dazu. Nachkaufen lassen sich nur Zeiten vor 2005. Den Antrag müssen Sie bis zum Pensionsstichtag stellen (§ 116 Abs 10 GSVG). -/
 theorem frage_nachkauf_kosten :
     PvZeiten.nachkaufBeitrag 2027 false none = some 168948 ∧ PvZeiten.nachkaufBeitrag 2026 false none = some 158004 := by
   decide +kernel

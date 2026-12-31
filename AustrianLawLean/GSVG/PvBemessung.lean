@@ -248,7 +248,8 @@ def ueberschreitung (beschaeftigtUndSelbstaendig nurAsvgBeitraege apg ganzjaehri
   else some (summeGrundlagen - (if apg && ganzjaehrig then jahresHoechstApg else monatsHoechstSumme))
 
 /-- § 127b Abs 2 Z 1 und 2: Erstattung in Hundertstelcent: 45 % der auf den Überschreitungsbetrag entfallenden ASVG-Beiträge und
-die ganzen Beiträge nach § 27 Abs 2 Z 1 GSVG oder § 8 FSVG.
+die ganzen Beiträge nach § 27 Abs 2 Z 1 GSVG oder § 8 FSVG. Die Beiträge sind schon mit dem Faktor nach § 47 aufgewertet
+einzugeben (Schlussteil Satz 1).
     @key p127b/abs2/satz1
     @key p127b/abs2/z1
     @key p127b/abs2/z2 -/

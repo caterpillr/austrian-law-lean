@@ -52,8 +52,8 @@ Abgefragt am 31. 12. 2026 (Justiz): `GSVG §115` 3 Treffer, `GSVG §116` 5, `GSV
 Behinderung“, längstens bis 1. April 1959. Z 3 sind heute die Zeiten des Präsenz-, Ausbildungs- und Zivildienstes, eine
 Behinderung kennen erst die Z 4 und 5.
 **Rechtsprechung:** Keine gelesen.
-**Modell:** `ersatzzeit116` zählt Dienstzeiten ohne diese Grenze (Lesart: der Satz gehört zu den Behinderungsfällen); für die
-Behinderungsfälle selbst gibt es nach dem 1. April 1959 `.offen`.
+**Modell:** `ersatzzeit116` zählt Dienstzeiten ohne diese Grenze (Lesart: der Satz gehört zu den Behinderungsfällen der Z 4).
+Ist die Behinderung weggefallen, zählt die Zeit nicht; besteht sie nach dem 1. April 1959 noch, ist das Ergebnis `.offen`.
 
 ## Befunde
 
@@ -69,6 +69,7 @@ rechnet das Modul nicht. (3) Bei Fristen, die an einem freien Tag enden, ist off
 ## Nicht modelliert
 
 @nicht-modelliert p116a/abs8: Beitrag aus dem Ausgleichsfonds für Familienbeihilfen für Wahl- und Pflegekinder, eine Zahlung zwischen Fonds und Träger ohne Folge für die versicherte Person
+@nicht-modelliert p116/abs1/z1/satz3: Lagerung der Zeiten der Z 1 im Kalenderjahr so, dass sie sich mit Kindererziehung decken; das Modell verteilt keine Monate über das Jahr
 @nicht-modelliert p117/s1/satz3: Nachentrichtung der Beiträge durch den Bund an den Träger, keine Folge für die versicherte Person
 @nicht-modelliert p117/s1/satz4: Ermittlung der Beitragsgrundlage dieser Zeiten aus den früheren Einkünften (Verweis auf § 127 Abs 8), eine Rechnung mit Beträgen aus der Vergangenheit, für die das Modell keine Eingaben hat
 @nicht-modelliert p117/s1/satz5: Beitragssatz der nachzuentrichtenden Beiträge richtet sich nach der zeitlichen Lagerung, Werte vergangener Jahrzehnte
@@ -188,16 +189,28 @@ def ersatzZwoelftel (geburtsjahr volleJahre restMonate : Nat) : Option Nat :=
     let je := if geburtsjahr ≤ 1905 then 8 else if geburtsjahr ≤ 1916 then 7 else 6
     some (12 * je * volleJahre + je * restMonate)
 
-/-- § 116 Abs 1 Z 1 Satz 1 und 3: Erwerbstätigkeit als Ersatzzeit. `nach18`, `inOesterreich`: Lage der Zeit;
+/-- § 116 Abs 1 Z 1 Satz 1: Erwerbstätigkeit als Ersatzzeit. `nach18`, `inOesterreich`: Lage der Zeit;
 `haettePflichtversichert`: sie hätte bei früherem Beginn des Gesetzes die Pflichtversicherung begründet;
 `lebensunterhaltUeberwiegend`: der Unterhalt kam überwiegend aus dem Ertrag.
-    @key p116/abs1/z1/satz1
-    @key p116/abs1/z1/satz3 -/
+    @key p116/abs1/z1/satz1 -/
 def selbstaendigZeit (nach18 inOesterreich : Bool) (haettePflichtversichert lebensunterhaltUeberwiegend : Wertung) : Wertung :=
   alle [ofBool (nach18 && inOesterreich), haettePflichtversichert, lebensunterhaltUeberwiegend]
 
-/-- § 116 Abs 1 Z 2 bis 8 und Abs 2: die übrigen Ersatzzeiten. -/
+/-- § 116 Abs 4 Satz 1: Zeiten der Z 1 sind keine Ersatzzeiten, wenn während ihrer eine GSPVG-Pflichtversicherung bestand, ohne
+dass die Beiträge wirksam entrichtet wurden.
+    @key p116/abs4/satz1 -/
+def z1Gesperrt (gspvgPflicht beitraegeWirksam : Bool) : Bool := gspvgPflicht && !beitraegeWirksam
+
+/-- § 116 Abs 4 Satz 2: Zeiten der Z 2 sind Ersatzzeiten, sofern eine Beitrags- oder Ersatzzeit nach dem GSVG vorangeht oder
+nachfolgt (notwendig).
+    @key p116/abs4/satz2 -/
+def z2Angeschlossen (davor danach : Bool) (erfuellt : Wertung) : Wertung := und (ofBool (davor || danach)) erfuellt
+
+/-- § 116 Abs 1 Z 1 bis 8 und Abs 2: die Arten der Ersatzzeiten. -/
 inductive Art116 where
+  /-- Z 1: frühere selbständige Erwerbstätigkeit (`selbstaendigZeit`); `gspvgPflicht`, `beitraegeWirksam`: Abs 4 Satz 1. -/
+  | selbstaendig (nach18 inOesterreich : Bool) (haettePflichtversichert lebensunterhaltUeberwiegend : Wertung)
+    (gspvgPflicht beitraegeWirksam : Bool)
   /-- Z 2 lit a: Kriegsdienst, gleichgehaltener Dienst oder Kriegsgefangenschaft (Abs 2: Heimkehr in der nötigen Zeit und
   Zivilinternierung zählen dazu); `staatsbuergerAmStichtag`, `staatsbuergerAm1938`: Abs 2 Satz 3. -/
   | kriegsdienst (staatsbuergerAmStichtag staatsbuergerAm1938 : Bool)
@@ -207,8 +220,9 @@ inductive Art116 where
   | wehrOderArbeitsdienst (staatsbuergerAmStichtag staatsbuergerAm1938 : Bool)
   /-- Z 3: Präsenz-, Ausbildungs- oder Zivildienst. -/
   | praesenzOderZivildienst
-  /-- Z 4: aus politischen oder religiösen Gründen oder wegen Abstammung gehindert. -/
-  | verfolgung (letzteTaetigkeitHoechstensDreiJahre zuvorDreiJahreAusgeuebt : Bool)
+  /-- Z 4: aus politischen oder religiösen Gründen oder wegen Abstammung gehindert. `behinderungWeggefallen`: Abs 4 Satz 4,
+  auch anzunehmen bei neuem Wohnsitz im Inland oder mehr als einem Jahr ununterbrochener selbständiger Tätigkeit. -/
+  | verfolgung (letzteTaetigkeitHoechstensDreiJahre zuvorDreiJahreAusgeuebt behinderungWeggefallen : Bool)
   /-- Z 5: durch gewerberechtliche oder kriegswirtschaftliche Maßnahmen 1939 bis 1945 gehindert. -/
   | gewerbemassnahme
   /-- Z 6: Übergangsgeld aus Unfall- oder Pensionsversicherung. -/
@@ -227,7 +241,7 @@ def kriegsgefangenschaft (gefangen zivilinterniert heimkehrInNoetigerZeit : Bool
 
 private def staatsbuergerErfordernis (amStichtag am1938 : Bool) : Bool := amStichtag || am1938
 
-/-- § 116 Abs 1 Z 2 bis 8 und Abs 2 Satz 3: Erfüllt die Zeit die Art? `zeit`: ein Tag der Zeit.
+/-- § 116 Abs 1 Z 1 bis 8, Abs 2 Satz 3 und Abs 4: Erfüllt die Zeit die Art? `zeit`: ein Tag der Zeit.
     @key p116/abs1/z2/satz1
     @key p116/abs1/z2/lita
     @key p116/abs1/z2/litb
@@ -244,36 +258,37 @@ private def staatsbuergerErfordernis (amStichtag am1938 : Bool) : Bool := amStic
     @key p116/abs4/satz4
     @key p116/abs4/satz5 -/
 def artErfuellt (zeit : Datum) : Art116 → Wertung
+  | .selbstaendig n i h l pflicht wirksam =>
+    if z1Gesperrt pflicht wirksam then nein else selbstaendigZeit n i h l
   | .kriegsdienst a b => ofBool (staatsbuergerErfordernis a b)
   | .anstaltNachKrieg a b u r => und (ofBool (staatsbuergerErfordernis a b && decide (70 ≤ r))) u
   | .wehrOderArbeitsdienst a b => ofBool (staatsbuergerErfordernis a b)
   | .praesenzOderZivildienst => ja
-  | .verfolgung nah drei => if !(nah && drei) then nein else if zeit.le ⟨1959, 4, 1⟩ then ja else offen
+  | .verfolgung nah drei weg => if !(nah && drei) || weg then nein else if zeit.le ⟨1959, 4, 1⟩ then ja else offen
   | .gewerbemassnahme => ofBool ((⟨1939, 1, 1⟩ : Datum).le zeit && zeit.le ⟨1945, 5, 9⟩)
   | .uebergangsgeld => ja
   | .ausbildungKriegsbeschaedigt => ofBool (zeit.lt ⟨1973, 1, 1⟩)
   | .anstaltOpferfuersorge u um r => alle [ofBool (decide (70 ≤ r)), u, um]
 
-/-- § 116 Abs 1 Einleitung, Abs 3, Abs 4 Satz 1 und 2, Abs 5: Zählt die Zeit als Ersatzzeit? `zeit`: ein Tag der Zeit vor 2005;
+private def istZ2 : Art116 → Bool
+  | .kriegsdienst _ _ => true
+  | .anstaltNachKrieg _ _ _ _ => true
+  | .wehrOderArbeitsdienst _ _ => true
+  | _ => false
+
+/-- § 116 Abs 1 Einleitung, Abs 3, Abs 4 und 5: Zählt die Zeit als Ersatzzeit? `zeit`: ein Tag der Zeit vor 2005;
 `beitragszeitSchon`: sie ist schon Beitragszeit; `anderswoGewirkt`: schon in einer anderen Pensionsversicherung berücksichtigt;
-`ganzerMonat`: die Voraussetzung bestand den ganzen Kalendermonat.
+`ganzerMonat`: die Voraussetzung bestand den ganzen Kalendermonat; `davor`, `danach`: eine Beitrags- oder Ersatzzeit nach dem
+GSVG geht voran oder folgt nach (nur für die Z 2 nötig).
     @key p116/abs1/satz1
     @key p116/abs3
     @key p116/abs5/satz1
     @key p116/abs5/satz2 -/
-def ersatzzeit116 (zeit : Datum) (art : Art116) (beitragszeitSchon anderswoGewirkt ganzerMonat : Bool) : Wertung :=
+def ersatzzeit116 (zeit : Datum) (art : Art116) (beitragszeitSchon anderswoGewirkt ganzerMonat davor danach : Bool) :
+    Wertung :=
   if !(zeit.lt ⟨2005, 1, 1⟩) || beitragszeitSchon || anderswoGewirkt || !ganzerMonat then nein
+  else if istZ2 art then z2Angeschlossen davor danach (artErfuellt zeit art)
   else artErfuellt zeit art
-
-/-- § 116 Abs 4 Satz 1: Zeiten der Z 1 sind keine Ersatzzeiten, wenn während ihrer eine GSPVG-Pflichtversicherung bestand, ohne
-dass die Beiträge wirksam entrichtet wurden.
-    @key p116/abs4/satz1 -/
-def z1Gesperrt (gspvgPflicht beitraegeWirksam : Bool) : Bool := gspvgPflicht && !beitraegeWirksam
-
-/-- § 116 Abs 4 Satz 2: Zeiten der Z 2 sind Ersatzzeiten, sofern eine Beitrags- oder Ersatzzeit nach dem GSVG vorangeht oder
-nachfolgt (notwendig).
-    @key p116/abs4/satz2 -/
-def z2Angeschlossen (davor danach : Bool) (erfuellt : Wertung) : Wertung := und (ofBool (davor || danach)) erfuellt
 
 /-- § 116 Abs 6: die Gleichstellung von Zeiten im früheren Österreich-Ungarn. -/
 inductive Abs6 where
@@ -308,11 +323,12 @@ def altoesterreichGleichgestellt (wohnsitzAmStichtag : Bool) (gruppe : Option Ab
 
 /-- § 116 Abs 7: Ersatzmonate aus Schule, Studium oder Ausbildung nach dem 15. Lebensjahr, mit den Höchstmaßen der
 Bildungsart (Einheiten wie in `ASVG.Ersatzzeiten227.ausbildungsMonate`). `beginnjahr` des ersten Schuljahres; `einheiten`:
-nur die vor dem 1. Jänner 2005 liegenden, eine ab 2005 begonnene Ausbildung zählt nicht.
+nur die vor dem 1. Jänner 2005 liegenden, eine ab 2005 begonnene Ausbildung zählt nicht. `anderswoGewirkt`: schon in einer
+anderen Pensionsversicherung berücksichtigt (Abs 3).
     @key p116/abs7/satz1
     @key p116/abs7/satz2 -/
-def schulzeitMonate (geburtsjahr beginnjahr : Nat) (b : Bildung) (einheiten : Nat) : Nat :=
-  if schuljahrZaehlt beginnjahr geburtsjahr && decide (beginnjahr < 2005) then ausbildungsMonate b einheiten else 0
+def schulzeitMonate (geburtsjahr beginnjahr : Nat) (b : Bildung) (einheiten : Nat) (anderswoGewirkt : Bool) : Nat :=
+  if !anderswoGewirkt && schuljahrZaehlt beginnjahr geburtsjahr && decide (beginnjahr < 2005) then ausbildungsMonate b einheiten else 0
 
 /-- § 116 Abs 8: Sind Schul- und Studienzeiten wirksam? Ohne Beitragsentrichtung nur für die Anspruchsvoraussetzungen beim Tod.
 Das GSVG kennt, anders als § 227 Abs 5 ASVG, keine Ausnahme für den besonderen Pensionsbeitrag.
@@ -576,14 +592,16 @@ theorem ersatzzeit_arten :
     artErfuellt ⟨1944, 1, 1⟩ (.kriegsdienst true false) = ja ∧ artErfuellt ⟨1944, 1, 1⟩ (.kriegsdienst false true) = ja ∧
     artErfuellt ⟨1944, 1, 1⟩ (.kriegsdienst false false) = nein ∧
     artErfuellt ⟨1946, 1, 1⟩ (.anstaltNachKrieg true false ja 70) = ja ∧
+    artErfuellt ⟨1946, 1, 1⟩ (.anstaltNachKrieg false true ja 70) = ja ∧
     artErfuellt ⟨1946, 1, 1⟩ (.anstaltNachKrieg true false ja 69) = nein ∧
     artErfuellt ⟨1946, 1, 1⟩ (.anstaltNachKrieg false false ja 70) = nein ∧
     artErfuellt ⟨1946, 1, 1⟩ (.anstaltNachKrieg true false offen 80) = offen ∧
     artErfuellt ⟨1942, 1, 1⟩ (.wehrOderArbeitsdienst false true) = ja ∧
     artErfuellt ⟨1942, 1, 1⟩ (.wehrOderArbeitsdienst false false) = nein ∧
     artErfuellt ⟨1990, 1, 1⟩ .praesenzOderZivildienst = ja ∧ artErfuellt ⟨1990, 1, 1⟩ .uebergangsgeld = ja ∧
-    artErfuellt ⟨1959, 4, 1⟩ (.verfolgung true true) = ja ∧ artErfuellt ⟨1959, 4, 2⟩ (.verfolgung true true) = offen ∧
-    artErfuellt ⟨1950, 1, 1⟩ (.verfolgung false true) = nein ∧ artErfuellt ⟨1950, 1, 1⟩ (.verfolgung true false) = nein ∧
+    artErfuellt ⟨1959, 4, 1⟩ (.verfolgung true true false) = ja ∧ artErfuellt ⟨1959, 4, 2⟩ (.verfolgung true true false) = offen ∧
+    artErfuellt ⟨1950, 1, 1⟩ (.verfolgung false true false) = nein ∧ artErfuellt ⟨1950, 1, 1⟩ (.verfolgung true false false) = nein ∧
+    artErfuellt ⟨1950, 1, 1⟩ (.verfolgung true true true) = nein ∧
     artErfuellt ⟨1939, 1, 1⟩ .gewerbemassnahme = ja ∧ artErfuellt ⟨1938, 12, 31⟩ .gewerbemassnahme = nein ∧
     artErfuellt ⟨1945, 5, 9⟩ .gewerbemassnahme = ja ∧ artErfuellt ⟨1945, 5, 10⟩ .gewerbemassnahme = nein ∧
     artErfuellt ⟨1972, 12, 31⟩ .ausbildungKriegsbeschaedigt = ja ∧
@@ -595,11 +613,20 @@ theorem ersatzzeit_arten :
     kriegsgefangenschaft false false true = true ∧ kriegsgefangenschaft false false false = false := by decide
 
 theorem ersatzzeit_ausschluesse :
-    ersatzzeit116 ⟨2004, 12, 31⟩ .praesenzOderZivildienst false false true = ja ∧
-    ersatzzeit116 ⟨2005, 1, 1⟩ .praesenzOderZivildienst false false true = nein ∧
-    ersatzzeit116 ⟨1990, 1, 1⟩ .praesenzOderZivildienst true false true = nein ∧
-    ersatzzeit116 ⟨1990, 1, 1⟩ .praesenzOderZivildienst false true true = nein ∧
-    ersatzzeit116 ⟨1990, 1, 1⟩ .praesenzOderZivildienst false false false = nein ∧
+    ersatzzeit116 ⟨2004, 12, 31⟩ .praesenzOderZivildienst false false true false false = ja ∧
+    ersatzzeit116 ⟨2005, 1, 1⟩ .praesenzOderZivildienst false false true false false = nein ∧
+    ersatzzeit116 ⟨1990, 1, 1⟩ .praesenzOderZivildienst true false true false false = nein ∧
+    ersatzzeit116 ⟨1990, 1, 1⟩ .praesenzOderZivildienst false true true false false = nein ∧
+    ersatzzeit116 ⟨1990, 1, 1⟩ .praesenzOderZivildienst false false false false false = nein ∧
+    ersatzzeit116 ⟨1944, 1, 1⟩ (.kriegsdienst true false) false false true false false = nein ∧
+    ersatzzeit116 ⟨1944, 1, 1⟩ (.kriegsdienst true false) false false true false true = ja ∧
+    ersatzzeit116 ⟨1946, 1, 1⟩ (.anstaltNachKrieg true false ja 70) false false true false false = nein ∧
+    ersatzzeit116 ⟨1942, 1, 1⟩ (.wehrOderArbeitsdienst true false) false false true false false = nein ∧
+    ersatzzeit116 ⟨1942, 1, 1⟩ (.wehrOderArbeitsdienst true false) false false true true false = ja ∧
+    ersatzzeit116 ⟨1957, 1, 1⟩ (.selbstaendig true true ja ja false false) false false true false false = ja ∧
+    ersatzzeit116 ⟨1959, 1, 1⟩ (.selbstaendig true true ja ja true false) false false true true true = nein ∧
+    ersatzzeit116 ⟨1959, 1, 1⟩ (.selbstaendig true true ja ja true true) false false true false false = ja ∧
+    ersatzzeit116 ⟨1957, 1, 1⟩ (.selbstaendig false true ja ja false false) false false true false false = nein ∧
     z1Gesperrt true false = true ∧ z1Gesperrt true true = false ∧ z1Gesperrt false false = false ∧
     z2Angeschlossen true false ja = ja ∧ z2Angeschlossen false true ja = ja ∧ z2Angeschlossen false false ja = nein := by
   decide
@@ -615,8 +642,9 @@ theorem altoesterreich_beispiele :
     altoesterreichGleichgestellt true (some .entlassenNach1953) true = offen := by decide
 
 theorem schulzeit_beispiele :
-    schulzeitMonate 1980 1995 .hoehereSchuleOderAkademie 3 = 36 ∧ schulzeitMonate 1980 1994 .hoehereSchuleOderAkademie 3 = 0 ∧
-    schulzeitMonate 1980 1999 .hochschule 13 = 72 ∧ schulzeitMonate 1985 2004 .hochschule 1 = 6 ∧ schulzeitMonate 1990 2005 .hochschule 4 = 0 ∧ schulzeitWirksam .alterOderMinderung .anspruch false = false ∧
+    schulzeitMonate 1980 1995 .hoehereSchuleOderAkademie 3 false = 36 ∧ schulzeitMonate 1980 1995 .hoehereSchuleOderAkademie 3 true = 0 ∧
+    schulzeitMonate 1980 1994 .hoehereSchuleOderAkademie 3 false = 0 ∧
+    schulzeitMonate 1980 1999 .hochschule 13 false = 72 ∧ schulzeitMonate 1985 2004 .hochschule 1 false = 6 ∧ schulzeitMonate 1990 2005 .hochschule 4 false = 0 ∧ schulzeitWirksam .alterOderMinderung .anspruch false = false ∧
     schulzeitWirksam .alterOderMinderung .bemessung false = false ∧ schulzeitWirksam .tod .anspruch false = true ∧
     schulzeitWirksam .tod .bemessung false = false ∧ schulzeitWirksam .alterOderMinderung .bemessung true = true ∧
     schulmonatArt true = .freiwilligeBeitragszeit ∧ schulmonatArt false = .ersatzzeit ∧

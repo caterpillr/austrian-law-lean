@@ -54,8 +54,9 @@ Abgefragt am 31. 12. 2026 (Justiz): `GSVG §113` 7 Treffer, `GSVG §120` 4, alle
 **Wortlaut:** Der Schlussteil nennt Zeiten des Präsenz- und Zivildienstes als Beitragsmonate „nach Abs. 6 Z 2“, höchstens 30
 Monate; Abs 6 hat nur lit. a und b.
 **Rechtsprechung:** Keine gelesen.
-**Modell:** Der Schlussteil wird nicht gerechnet. Für lit. b (300 Monate) zählen diese Monate als sonstige Versicherungsmonate
-nach 1955 ohnehin.
+**Modell:** Der Schlussteil wird nicht gerechnet, wie der gleiche Verweis in § 236 Abs 4a ASVG. Für lit. b (300 Monate) zählen
+diese Monate als sonstige Versicherungsmonate nach 1955 ohnehin; ob sie auch bei den 180 Beitragsmonaten der lit. a zählen
+sollen, sagt der Text nicht.
 
 ## Befunde
 
@@ -72,7 +73,7 @@ nach 1955 ohnehin.
 
 @nicht-modelliert p111/t1: Aufgaben der Pensionsversicherung, eine Beschreibung ohne eigene Rechtsfolge
 @nicht-modelliert p112/abs2: Maßnahmen der Rehabilitation und Gesundheitsvorsorge nach §§ 158 und 169, dort geregelt und hier nicht gelesen
-@nicht-modelliert p120/abs7/s1: Präsenz- und Zivildienst als Beitragsmonate für eine Ziffer 2 des Abs 6, die es nicht gibt; die Folge entfällt, weil lit. b diese Monate ohnehin zählt
+@nicht-modelliert p120/abs7/s1: Präsenz- und Zivildienst als Beitragsmonate für eine Ziffer 2 des Abs 6, die es nicht gibt; ob lit. a gemeint sein könnte, ist offen (siehe Spannungen)
 @nicht-modelliert p120/abs7/satz2: Anmerkung des RIS: Abs 7 wurde 2019 zweimal vergeben, aufgehoben wurde der zweite; der hier gerechnete gilt
 @nicht-modelliert p120/abs3/z2/s1: Anmerkung des RIS zu aufgehobenen Teilen, kein Normtext
 @nicht-modelliert p120/abs4/z2/satz2: Anmerkung des RIS zu aufgehobenen Teilen, kein Normtext
