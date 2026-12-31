@@ -25,7 +25,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Annahmen (Lesart)
 
 * **Zwecke sind Alternativen:** Die drei Zwecke des § 5 Abs 1 stehen nebeneinander („oder“). Die Anforderungen des Abs 2 gelten nur für Arzneispezialitäten und Veterinärarzneispezialitäten
-  und Veterinärarzneispezialitäten im Fall der Z 3 (medizinischer Zweck); für andere Arzneiwaren ist die Prüfung nach Abs 2 ohne Wirkung und wird im Modell als erfüllt behandelt.
+  im Fall der Z 3 (medizinischer Zweck); für andere Arzneiwaren ist die Prüfung nach Abs 2 ohne Wirkung und wird im Modell als erfüllt behandelt.
 * **Bedenken (§ 5 Abs 3)** sind eine Wertung des Bundesamts. Das Modell nimmt sie als Eingabe; es entscheidet sie nicht.
 * **Reise:** Die Ausnahme des § 11 Abs 1 Z 6 gilt nur, wenn die Menge dem üblichen persönlichen Bedarf entspricht; wie groß dieser Bedarf ist, sagt das Gesetz nicht.
   Die Grenze des Abs 2 (mehr als drei Handelspackungen) ist die einzige Zahl, die das Modell kennt.
