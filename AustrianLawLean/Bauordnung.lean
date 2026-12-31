@@ -50,7 +50,7 @@ gelten auch bei „frei“ weiter. Kärnten: Der Vergleich rechnet die Rechtslag
   Nachbargrenze ist es in Niederösterreich frei, in Wien nicht.
 * **Photovoltaik auf dem Dach (`pv_8kw_dach`):** Eine dachparallele Anlage mit 8 kW auf einem
   Dach im Hausgarten ist in Wien, Niederösterreich, Oberösterreich, Salzburg und Vorarlberg frei, in der
-  Steiermark und in Kärnten mitteilungspflichtig; Tirol und Burgenland sind nicht modelliert.
+  Steiermark und in Kärnten (dort bis 31. Dezember 2026) mitteilungspflichtig; Tirol und Burgenland sind nicht modelliert.
 * **Schutzzone nie „frei“ bei Photovoltaik (`pv_schutzzone_nie_frei`):** In einer einsehbaren Schutzzone
   ohne elektrizitätsrechtliche Pflicht ist die Antwort in keinem Land „frei“: Wien verlangt die
   Baubewilligung, Niederösterreich das vereinfachte Verfahren, Salzburg bei freistehenden Anlagen die
@@ -186,7 +186,7 @@ theorem pool_sbg_tirol_nicht_modelliert (v w t h : Nat) (l : Lage) :
 def pv8 : Vorhaben := .photovoltaik ⟨kilowatt 8, true, 100, true⟩
 
 /-- Die 8-kW-Dachanlage im Hausgarten: frei in Wien, Niederösterreich, Oberösterreich, Salzburg und
-    Vorarlberg; Mitteilung in der Steiermark und in Kärnten; Tirol und Burgenland `none`. -/
+    Vorarlberg; Mitteilung in der Steiermark und in Kärnten (dort bis 31. Dezember 2026); Tirol und Burgenland `none`. -/
 theorem pv_8kw_dach :
     verfahren .wien pv8 Lage.hausgarten = some .frei ∧
     verfahren .niederoesterreich pv8 Lage.hausgarten = some .frei ∧

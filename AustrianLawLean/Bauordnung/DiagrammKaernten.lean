@@ -81,13 +81,14 @@ def poolDiagramm : Diagramm := zeichnen "Schwimmbecken in Kärnten" id poolBaum
 
 def pv_mit : Kasten := ⟨"pv-mit", "Zuerst schriftlich der\nBaubehörde mitteilen,\ndann beginnen. Niemand\nprüft vorab; Abstände\nund Widmung gelten.\nElektrizitätsrecht und\nNetzbetreiber extra\nprüfen.\nAuf freier Fläche auch\ndie Raumordnung.", .ende, "LKT40020954", linkKBO⟩
 def pv_offen : Kasten := ⟨"pv-offen", "Offen: Noch nicht\nbeginnen, erst\ndas Bauamt fragen.", .ende, "LKT40020954", linkKBO⟩
+def pv_offen27 : Kasten := ⟨"pv-offen27", "Offen ab 2027: erst das\nBauamt fragen. Schon\n2026 gemeldet? Nach\ndem Beschleunigungs-\ngesetz (EABG § 63)\nbraucht es keine neue\nAnzeige.", .ende, "LKT40020954", linkKBO⟩
 /-- Solaranlage (Photovoltaik) in Kärnten. -/
 def pvBaum : Baum Antworten Kasten :=
   (nurJa "pv1" "Mitteilung und Bau\nnoch bis 31. Dezember\n2026?" (fun a => a 1) "LKT40020954" linkKBO
     (nurJa "pv0" "Sicher keine Schutzzone und\nkein geschütztes Ortsbild?" (fun a => a 0) "LKT40020954" linkKBO
       (.blatt pv_mit)
       (.blatt pv_offen))
-    (.blatt pv_offen))
+    (.blatt pv_offen27))
 def pvDiagramm : Diagramm := zeichnen "Solaranlage (Photovoltaik) in Kärnten" id pvBaum
 
 def cp_mit : Kasten := ⟨"cp-mit", "Zuerst schriftlich der\nBaubehörde mitteilen,\ndann beginnen. Niemand\nprüft vorab; Abstände\nund Widmung gelten.", .ende, "LKT40020954", linkKBO⟩
@@ -195,7 +196,7 @@ theorem ktn_pv_weg2 (a : Antworten) (d : Datum) (p : Photovoltaik) (l : Lage) (h
   simp [KBO.verfahrenAm, Ha, Hb, KBO.verfahren, H0]
 
 theorem ktn_pv_weg3 (a : Antworten) (d : Datum) (p : Photovoltaik) (l : Lage) (h1 : a 1 = false) (Hb : d.lt KBO.fassung2027 = false) :
-    auswerten a pvBaum = pv_offen ∧
+    auswerten a pvBaum = pv_offen27 ∧
       KBO.verfahrenAm d (.photovoltaik p) l = none := by
   exact ⟨by simp [pvBaum, nurJa, auswerten, h1], KBO.pv_ab_2027 d Hb p l⟩
 

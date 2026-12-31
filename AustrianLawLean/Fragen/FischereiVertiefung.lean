@@ -39,10 +39,10 @@ open AustrianLawLean.KtnFischG in
 theorem frage_kaernten_abgabe : jahresabgabeCent 2026 = some 4300 := by decide
 
 open AustrianLawLean.KtnFischG in
-/-- **Frage:** Was kostet in Kärnten 2027 die Abgabe für die Jahresfischerkarte?
-**Antwort:** 47 Euro im Jahr, um 4 Euro mehr als 2026. Gastkarten kosten 9 Euro für eine Woche und 19 Euro für vier Wochen (Fischerkartenabgabeverordnung 2027). -/
+/-- **Frage:** Kostet in Kärnten die Abgabe für die Jahresfischerkarte 2027 noch 43 Euro wie 2026?
+**Antwort:** Nein, 2027 sind es 47 Euro. Gastkarten kosten 9 Euro für eine Woche und 19 Euro für vier Wochen (Fischerkartenabgabeverordnung 2027). -/
 theorem frage_kaernten_abgabe_2027 :
-    jahresabgabeCent 2027 = some 4700 ∧ gastabgabeCent .eineWoche 2027 = some 900 ∧
+    jahresabgabeCent 2026 = some 4300 ∧ jahresabgabeCent 2027 = some 4700 ∧ gastabgabeCent .eineWoche 2027 = some 900 ∧
     gastabgabeCent .vierWochen 2027 = some 1900 := by decide
 
 open AustrianLawLean.KtnFischG in

@@ -2,9 +2,9 @@
 
 [← Bauen und Nachbarn](bauen-diagramme.md)
 
-Gartenhaus, Pool, Solaranlage, Carport oder Zaun auf dem eigenen Grund: Die Bilder zeigen, ob Sie ansuchen, anzeigen oder melden müssen und ab wann Sie bauen dürfen (§§ 6, 7 und 31 der Kärntner Bauordnung 1996). Stand 30. Dezember 2026.
+Gartenhaus, Pool, Solaranlage, Carport oder Zaun auf dem eigenen Grund: Die Bilder zeigen, ob Sie ansuchen, anzeigen oder melden müssen und ab wann Sie bauen dürfen (§§ 6, 7 und 31 der Kärntner Bauordnung 1996). Stand 31. Dezember 2026.
 
-Solaranlagen: Ab 1. Jänner 2027 nennt die Bauordnung sie nicht mehr bei den Vorhaben, die nur gemeldet werden. Für diese Zeit sagt das Bild ‚Offen‘.
+Solaranlagen: Ab 1. Jänner 2027 nennt die Bauordnung sie nicht mehr bei den Vorhaben, die nur gemeldet werden. Für diese Zeit sagt das Bild ‚Offen‘. Wer die Anlage schon 2026 gemeldet hat, braucht nach dem Erneuerbaren-Ausbau-Beschleunigungsgesetz keine zusätzliche Anzeige.
 
 ## Gartenhaus
 

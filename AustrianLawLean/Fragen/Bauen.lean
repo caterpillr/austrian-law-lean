@@ -167,7 +167,7 @@ theorem steiermark_carport_ohne_abstand_offen :
   decide
 
 open Grundlagen.Bauen in
-/-- **Frage:** Sie wollen 2027 in Kärnten eine Photovoltaikanlage auf Ihr Hausdach setzen. Genügt wie 2026 eine Mitteilung an die
+/-- **Frage:** Sie wollen 2027 in Kärnten, außerhalb einer Schutzzone, eine Photovoltaikanlage auf Ihr Hausdach setzen. Genügt wie 2026 eine Mitteilung an die
     Baubehörde?
     **Antwort:** Das ist offen. 2026 reichte die Mitteilung, ab 1. Jänner 2027 nennt die Kärntner Bauordnung solche Anlagen dort
     nicht mehr, und ob sie überhaupt gilt, richtet sich nach dem Erneuerbaren-Ausbau-Beschleunigungsgesetz (§§ 2 Abs 4 und 7 Abs 1
