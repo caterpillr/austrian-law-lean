@@ -2219,6 +2219,7 @@ FRAGEN_GRUPPE = {
     "UnfallHinterbliebene": 2,  # AustrianLawLean/Fragen/UnfallHinterbliebene.lean (ASVG §§ 204 bis 220)
     "PensionZeiten": 2,  # AustrianLawLean/Fragen/PensionZeiten.lean (ASVG §§ 221 bis 240)
     "GewerblichPension": 2,  # AustrianLawLean/Fragen/GewerblichPension.lean (GSVG §§ 115 bis 129)
+    "GewerblichPensionLeistung": 2,  # AustrianLawLean/Fragen/GewerblichPensionLeistung.lean (GSVG §§ 130 bis 148a)
     "Langzeitpension": 2,  # AustrianLawLean/Fragen/Langzeitpension.lean (ASVG §§ 607, 617)
     "BeitraegeUndMeldungen": 2,  # AustrianLawLean/Fragen/BeitraegeUndMeldungen.lean (ASVG §§ 33 bis 58)
     "BeitragsschuldenUndHaftung": 2,  # AustrianLawLean/Fragen/BeitragsschuldenUndHaftung.lean (ASVG §§ 60 bis 70a)

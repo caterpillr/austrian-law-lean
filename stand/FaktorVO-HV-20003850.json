@@ -1,0 +1,22 @@
+{
+  "gesetzesnummer": "20003850",
+  "indizes": [
+    "66/01 Allgemeines Sozialversicherungsgesetz",
+    "66/02 Andere Sozialversicherungsgesetze"
+  ],
+  "normen": [
+    {
+      "kurz": "FaktorVO-HV",
+      "gesetzesnummer": "20003850",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40061018",
+      "hash": "sha256:d2b014e292a364ad45f91de834a2bd000ab5fecb5f25a99c05a37fab391eaf6a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvAlterspension.lean"
+      ]
+    }
+  ]
+}
