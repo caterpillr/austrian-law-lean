@@ -62,7 +62,7 @@ def lg (n : Lean.Name) : String := docs `AustrianLawLean.VGVG.Genehmigung (`Aust
 
 def auslFrage : Baum Lage Blatt :=
   frageSicher "ausl" "Sind Sie (auch als Firma, Verein oder\nStiftung) ausländisch und nicht\ngleichgestellt? (Gleichgestellt: EU-Recht\nund Staatsverträge)" Lage.ausl "LVB40037550" (lg `auslaenderPflicht)
-    (frageAusnahme "auslfam" "Gerade Linie, Geschwister (auch deren\nPartner), Ehe- oder eingetr. Partner, oder\nAufteilung nach Scheidung?" Lage.nahe "LVB40037552" (lg `ausnahme9)
+    (frageAusnahme "auslfam" "Gerade Linie (auch Schwieger- und Stief-\nkinder), Geschwister (auch deren Partner),\nEhe- oder eingetr. Partner, oder Aufteilung\nnach Scheidung?" Lage.nahe "LVB40037552" (lg `ausnahme9)
       (.blatt .auslFrei)
       (frageAusnahme "auslonkel" "Von Onkel/Tante an Neffe/Nichte oder\numgekehrt, und Sie (Erwerber) gehören zu\nden gesetzlichen Erben?" Lage.klein "LVB40037552" (lg `ausnahme9)
         (.blatt .auslFrei)
@@ -84,7 +84,7 @@ def erbBaum : Baum Lage Blatt :=
 
 def lfBaum : Baum Lage Blatt :=
   frageSicher "lf" "Ist der Grund land- oder\nforstwirtschaftlich (nicht Bauland)?" Lage.lf "LVB40037547" (lg `genehmigungspflicht4)
-    (frageAusnahme "lffam" "Gerade Linie, Geschwister (auch deren\nPartner), Ehe- oder eingetr. Partner, oder\nAufteilung nach Scheidung?" Lage.lfFam "LVB40037552" (lg `ausnahme9)
+    (frageAusnahme "lffam" "Gerade Linie (auch Schwieger- und Stief-\nkinder), Geschwister (auch deren Partner),\nEhe- oder eingetr. Partner, oder Aufteilung\nnach Scheidung?" Lage.lfFam "LVB40037552" (lg `ausnahme9)
       (.blatt .lfFrei)
       (frageAusnahme "lfonkel" "Von Onkel/Tante an Neffe/Nichte oder\numgekehrt, und Sie (Erwerber) gehören zu\nden gesetzlichen Erben?" Lage.klein "LVB40037552" (lg `ausnahme9)
         (.blatt .lfFrei)
@@ -99,7 +99,7 @@ def lfBaum : Baum Lage Blatt :=
 def bauBaum : Baum Lage Blatt :=
   frageSicher "bau" "Ist es ein unbebautes Grundstück,\ndas als Baufläche gewidmet ist?" Lage.bau "LVB40037574" (lg `erklaerungspflicht6a)
     (frageSicher "eigbau" "Bekommen Sie das Eigentum oder ein\nBaurecht (Recht, auf fremdem Grund zu\nbauen)?" (fun l => Wertung.oder (Wertung.ofBool (l.was == .eigentum)) l.ort) "LVB40037574" (lg `erklaerungspflicht6a)
-      (frageAusnahme "baufam" "Gerade Linie, Geschwister (auch deren\nPartner), Ehe- oder eingetr. Partner, oder\nAufteilung nach Scheidung?" Lage.bauFam "LVB40037552" (lg `ausnahme9)
+      (frageAusnahme "baufam" "Gerade Linie (auch Schwieger- und Stief-\nkinder), Geschwister (auch deren Partner),\nEhe- oder eingetr. Partner, oder Aufteilung\nnach Scheidung?" Lage.bauFam "LVB40037552" (lg `ausnahme9)
         (.blatt .baulandFrei)
         (frageAusnahme "bauonkel" "Von Onkel/Tante an Neffe/Nichte oder\numgekehrt, und Sie (Erwerber) gehören zu\nden gesetzlichen Erben?" Lage.klein "LVB40037552" (lg `ausnahme9)
           (.blatt .baulandFrei)

@@ -30,7 +30,7 @@ In Vorarlberg braucht Land- und Forstgrund eine Genehmigung, unbebautes Bauland 
 
 | Ausnahme (§ 9 Abs 1), keine Genehmigung und keine Erklärung | Bedingung |
 |---|---|
-| Gerade Linie, Geschwister und deren Partner | immer |
+| Verwandte und Verschwägerte in gerader Linie (auch Schwieger- und Stiefkinder), Geschwister und deren Ehe- oder eingetragene Partner | immer |
 | Onkel/Tante und Neffe/Nichte | nur wenn die **erwerbende** Person zum Kreis der gesetzlichen Erben gehört |
 | Ehegatten, eingetragene Partner, Aufteilung nach Scheidung | immer |
 | Erbschaft an nächste Angehörige (§ 28 Abs 3) | Kinder, Enkel, Eltern, Großeltern und Nachkommen, Urgroßeltern, Ehegatte oder Partner |
