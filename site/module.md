@@ -3810,6 +3810,7 @@
 | [`LuftEG/Entschaedigung.lean`](AustrianLawLean/LuftEG/Entschaedigung.lean) | §§ 1, 3 LuftEG, Höchstbetrag der Entschädigung | `obergrenze_genau`, `umsatz_zehn_euro` |
 | [`LWKammer/Landarbeiterkammer.lean`](AustrianLawLean/LWKammer/Landarbeiterkammer.lean) | Landarbeiterkammergesetze (Kärnten, NÖ, OÖ, Salzburg, Steiermark, Tirol) und Vorarlberg § 27 Abs 3 (Höchstsätze der Umlage) | `hoechstsatz_tabelle`, `kaernten_zustimmung`, `ein_prozent_zulaessig`, `umlage_monoton`, `hoechst_2026` |
 | [`LWKammer/Umlage.lean`](AustrianLawLean/LWKammer/Umlage.lean) | Landwirtschaftskammergesetze der neun Länder (Grundbetrag, Hebesatz, Messbetrag, Mindestfläche) | `grundbetrag_tabelle`, `hebesatz_tabelle`, `umlage_monoton_messbetrag`, `umlage_monoton_hebesatz`, `salzburg_keine_grenze`, `kaernten_1200`, `tirol_grenzen`, `ooe_erhoehung_nur_bei_750`, `wien_grundbetrag_max`, `stmk_drei_prozent`, `unter_ein_hektar_frei` |
+| [`LWKammer/Wahlzahl.lean`](AustrianLawLean/LWKammer/Wahlzahl.lean) | §§ 60, 61 NÖ LAK-WO; § 39 Oö LWKWO (Wahlzahl und Mandate) | `beispiel_drei_mandate`, `beispiel_gleichstand`, `beispiel_grenze_wahlzahl` |
 | [`MABG/Ausbildung.lean`](AustrianLawLean/MABG/Ausbildung.lean) | §§ 20, 21 und 35 Abs 6 Medizinische Assistenzberufe-Gesetz | `umfang_drei_bedingungen`, `drittel_grenze_laborassistenz`, `fachassistenz_2500` |
 | [`MABG/Berechtigung.lean`](AustrianLawLean/MABG/Berechtigung.lean) | §§ 14, 25 Abs 4 und 37 Medizinische Assistenzberufe-Gesetz | `verurteilung_allein_genuegt_nicht_mab`, `verurteilung_mit_gefahr_schliesst_aus`, `fehlend_schlaegt_offen_mab` |
 | [`MABG/Ergaenzung.lean`](AustrianLawLean/MABG/Ergaenzung.lean) | §§ 16, 26f, 29h, 36, 38, 40, 41 Medizinische Assistenzberufe-Gesetz | `fachdienst36_auch_bis_2016` |
@@ -4117,6 +4118,7 @@
 | [`NOeKGG/Strafe.lean`](AustrianLawLean/NOeKGG/Strafe.lean) | §§ 37 Abs 2, 21 Abs 1 NÖ KG 2006 | `nur_fuenf_absaetze_erfasst`, `ohne_pflicht_nur_elternpflichten`, `verletzt_ist_erfasst` |
 | [`NOeKHG/Entschaedigung.lean`](AustrianLawLean/NOeKHG/Entschaedigung.lean) | § 20 Abs 3 und 4, § 21 NÖ Katastrophenhilfegesetz 2016 | `anspruch`, `geltendmachungRechtzeitig`, `gerichtsweg`, `kostenersatz` |
 | [`NOeKHG/Strafen.lean`](AustrianLawLean/NOeKHG/Strafen.lean) | § 22 NÖ Katastrophenhilfegesetz 2016 | `strafbar`, `hoechstbetrag` |
+| [`NOeLAKWO/Wahl.lean`](AustrianLawLean/NOeLAKWO/Wahl.lean) | §§ 19, 23, 28, 31, 32, 33, 60, 61, 63, 64, 69 NÖ LAK-WO | `wahlvorschlag_frist_ja`, `berichtigung_grenze_noe_lak`, `anfechtung_ostermontag` |
 | [`NOeLTWO/Wahlrecht.lean`](AustrianLawLean/NOeLTWO/Wahlrecht.lean) | §§ 21, 41 NÖ LWO, § 3 NÖ LEvG (Wahlrecht, Auslandsniederösterreicher) | `ausland_mit_eintragung`, `ausland_ohne_eintragung_nicht` |
 | [`NOeLVBG/Arbeitszeit.lean`](AustrianLawLean/NOeLVBG/Arbeitszeit.lean) | §§ 14, 14a Abs 1, 14b bis 14g NÖ LVBG (Dienstzeitgrenzen, Pausen, Ruhezeiten, Nachtarbeit), ein Rechtssatz des OGH | `tagesgrenze_beispiele`, `ruhezeit_mindestens`, `wochenschnitt_beispiel`, `betrieb_nicht_geregelt` |
 | [`NOeLVBG/Aufnahme.lean`](AustrianLawLean/NOeLVBG/Aufnahme.lean) | §§ 4, 7 Abs 3 bis 5, 10 Abs 5 und 6 NÖ LVBG (Aufnahme, Befristung, Tätigkeit nach dem Ausscheiden) | `befristung_dritte_verlaengerung`, `verbot_nie_bei_befristet` |
@@ -4351,6 +4353,7 @@
 | [`OoeLVBG/Urlaub.lean`](AustrianLawLean/OoeLVBG/Urlaub.lean) | §§ 33, 34, 35, 37, 41, 42, 45, 47 Abs 5, 70 Oö. LVBG (Urlaubsausmaß, Verfall, Ersatzleistung) | `erste_monate_grenzen`, `lebensjahr_grenze`, `verfall_grenzen`, `austritt_kuerzt` |
 | [`OoeLVBG/Urlaubsvorgriff.lean`](AustrianLawLean/OoeLVBG/Urlaubsvorgriff.lean) | §§ 40, 43 Oö. LVBG (Urlaubsvorgriff und Entschädigung, Unterbrechung und Mehrauslagen) | `nur_drei_kuendigungsgruende`, `mehr_reisegebuehren_nie_mehr_ersatz` |
 | [`OoeLVBG/Zuteilung.lean`](AustrianLawLean/OoeLVBG/Zuteilung.lean) | § 10a OÖ LVBG, Dienstzuteilung: 13 Wochen und ein Jahr | `zulaessig_ohne_zustimmung_beispiele` |
+| [`OoeLWKWO/Wahl.lean`](AustrianLawLean/OoeLWKWO/Wahl.lean) | §§ 2, 3, 13, 15, 17, 18, 39, 40, 43 Oö LWKWO 1973 | `wahlberechtigt_grenze`, `wahlvorschlag_frist_grenze`, `anfechtung_frist_grenze`, `berichtigung_grenze_ooe_lwk` |
 | [`OoeMSchG/Foerderung.lean`](AustrianLawLean/OoeMSchG/Foerderung.lean) | §§ 5, 8 bis 12 und 16 O.ö. MSchG (55 % Instrumente und Personal, Ausschluss, Fristen, Einstellung) | `errichtung_neben_landesmusikschule_schliesst_aus`, `einstellung_nur_nach_aufforderung` |
 | [`OoeMSchG/Schulgeld.lean`](AustrianLawLean/OoeMSchG/Schulgeld.lean) | § 2 Abs 5 O.ö. MSchG (Schulgeld, Ermäßigung auf Antrag), VwGH 97/14/0056 | ausgewiesene Sätze zum Antrag |
 | [`OoeNSchG/Baeume.lean`](AustrianLawLean/OoeNSchG/Baeume.lean) | Einzelne Bäume als Naturdenkmal (§ 16 Oö. NSchG) | `ooe_nicht_erklaert`, `ooe_erklaert` |
