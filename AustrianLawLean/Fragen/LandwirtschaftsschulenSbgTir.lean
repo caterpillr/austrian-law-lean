@@ -22,8 +22,8 @@ open AustrianLawLean.TirLWSchG.Berufsschulpflicht hiding strafe Strafe Person
 /-- **Frage:** Ich bin in Salzburg Lehrling in der Land- und Forstwirtschaft. Ich bin volljährig, habe keine Behinderung, keine
     Fachschule besucht, keinen gleichwertigen Unterricht absolviert und keine Befreiung beantragt. Muss ich in die Berufsschule?
     **Antwort:** Ja. Die Berufsschulpflicht besteht während des Lehrverhältnisses (§ 22 Abs 1 Salzburger Landwirtschaftliches
-    Schulgesetz 2018). Außerdem kann die Schulbehörde in besonders berücksichtigungswürdigen Fällen befreien (§ 25 Abs 1 Satz 2); ob das bei
-Ihnen der Fall ist, müssen Sie mit der Schulbehörde klären. -/
+    Schulgesetz 2018). Außerdem kann die Schulbehörde in besonders berücksichtigungswürdigen Fällen befreien (§ 25 Abs 1
+    Satz 2); ob das bei Ihnen der Fall ist, müssen Sie mit der Schulbehörde klären. -/
 theorem frage_sbg_lehrling_ohne_ausnahme :
     ergebnis ⟨true, false, false, false, false, .nein⟩ = .besteht := rfl
 
@@ -68,8 +68,9 @@ theorem frage_tir_gleichwertig :
 
 /-- **Frage:** Ich bin in Tirol als volljähriger Lehrling in der Land- und Forstwirtschaft berufsschulpflichtig und gehe nicht
     hin. Welche Strafe droht mir?
-    **Antwort:** Eine Geldstrafe bis zu 1.000 € (§ 128 Abs 1 Landwirtschaftliches Schulgesetz 2012). Dasselbe gilt für
-    Erziehungsberechtigte, die nicht für den Schulbesuch sorgen, und für Lehrberechtigte, bei denen Sie wohnen (§ 14). -/
+    **Antwort:** Eine Geldstrafe bis zu 1.000 € (§ 128 Abs 1 Landwirtschaftliches Schulgesetz 2012). Bei
+    minderjährigen Lehrlingen droht diese Strafe den Erziehungsberechtigten, die nicht für den Schulbesuch sorgen, oder dem
+    Lehrberechtigten, wenn der Lehrling bei ihm wohnt (§ 14). -/
 theorem frage_tir_strafe :
     AustrianLawLean.TirLWSchG.Berufsschulpflicht.strafe (.berufsschulpflichtige true) false true = .bisZu 100000 := by decide
 

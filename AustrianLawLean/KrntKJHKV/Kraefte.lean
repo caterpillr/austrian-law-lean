@@ -296,7 +296,7 @@ def fristStand (ende stichtag : Datum) : Pflicht :=
   else if stichtag.toTag ≤ Regel.art5.verschiebe argKalender true ende.toTag then .offen
   else .versaeumt
 
-/-- Pflicht mit Frist: `benoetigt` Einheiten von zumindest 50 Minuten bis zum Ende der Frist `ende`
+/-- Pflicht mit Frist: `benoetigt` Einheiten (von zumindest 50, seit der Novelle 45 Minuten) bis zum Ende der Frist `ende`
     (§ 4 Abs 1 und 3, § 5 Abs 3, § 16 Abs 6). `einheiten` sind die innerhalb der Frist besuchten Einheiten nach
     Anrechnung (§ 4 Abs 4). Erfüllt ist die Pflicht, sobald die Einheiten reichen. -/
 def fristPflicht (pflichtig : Bool) (ende stichtag : Datum) (benoetigt einheiten : Nat) : Pflicht :=
@@ -326,7 +326,7 @@ def lehrgangEinheiten (stichtag : Datum) : Nat := if novelle70 stichtag then 96 
 
 /-- § 4 Abs 1: Einführungslehrgang (`lehrgangEinheiten`) innerhalb von drei Jahren, für Fachkräfte ohne Berufserfahrung im
     Bereich der Kinder- und Jugendhilfe (`ohneErfahrung`). `ausgenommen` ist § 17 Abs 6. Wer vor dem 1. Juli 2025
-    eingesetzt wurde, hat den Lehrgang bis zum `lehrgangStichtag` zu besuchen (§ 17 Abs 7). Vor dem 1. Juli 2024
+    (seit der Novelle: vor dem 1. Juli 2027) eingesetzt wurde, hat den Lehrgang bis zum `lehrgangStichtag` zu besuchen (§ 17 Abs 7). Vor dem 1. Juli 2024
     (§ 18 Abs 2) und am 29. Oktober 2026 `offen`.
 
 @key 20000589/p4/abs1
