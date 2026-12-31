@@ -9,7 +9,7 @@ Titel: Straßenfahrzeug-Beschaffungsgesetz (Bund, Gesetzesnummer 20011618), Gesa
 
 Fassung: § 8 (`NOR40275242`), § 9 (`NOR40236641`).
 
-Die Fassung des § 8 bis 27. 2. 2026 ist nicht abgerufen; die Geltungsbeginn-Regel unten gilt dafür.
+Die Fassung des § 8 vor dem 28. 2. 2026 ist nicht abgerufen; die Geltungsbeginn-Regel unten gilt dafür.
 
 Zitate (RIS, CC BY 4.0):
 * **§ 9 Abs 1:** „Die Bezirksverwaltungsbehörde hat über einen Auftraggeber, der zumindest einen der in § 5 genannten
@@ -44,7 +44,7 @@ Fahrzeuge ist eine Eingabe, die die Behörde festlegt; das Modell rechnet nur di
 
 Die Beträge des § 9 Abs 4 (Fassung `NOR40236641`) gelten seit dem 28. 7. 2021 unverändert. Die Fassung des § 8
 (`NOR40275242`) gilt seit 28. 2. 2026; `Uebertretung.obergrenzeFuer` liefert für ältere Tage `none`, bis die frühere
-Fassung (`NOR40236640`) gelesen ist. Das Gesetz gilt nur für Aufträge nach dem 2. 8. 2021 (§ 12 Abs 2 und 3, siehe
+Fassung gelesen ist. Das Gesetz gilt nur für Aufträge nach dem 2. 8. 2021 (§ 12 Abs 2 und 3, siehe
 `Mindestanteile.lean`). Die Verhängungsfrist des § 9 Abs 5 beginnt nach dem Ende des Bezugszeitraums, der nicht vor 2021 liegt;
 die Verlängerung 2020 (COVID-19) betrifft sie nicht.
 
