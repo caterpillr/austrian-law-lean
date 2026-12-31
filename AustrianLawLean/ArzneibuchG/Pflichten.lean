@@ -56,7 +56,7 @@ sind, ist nicht verglichen. `inGeltung` zeigt den Tag; die Ergebnisfunktionen ru
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5, 7 Arzneibuchgesetz 2012 (Prüfpflicht mit Zertifikat, Identitätsprüfung ohne Spezialitäten, Aufbewahrung fünf Jahre, Strafe 3 600 und 7 200 Euro) | `zertifikat_befreit`, `identitaet_spezialitaet`, `aufbewahrung_beispiele`, `hoechstbetrag_beispiele`
+-- Modultabelle: §§ 5, 7 Arzneibuchgesetz 2012 (Prüfpflicht mit Zertifikat, Identitätsprüfung ohne Spezialitäten, Aufbewahrung fünf Jahre, Strafe 3 600 und 7 200 Euro) | `zertifikat_befreit`, `identitaet_spezialitaet`, `Pflichten.aufbewahrung_beispiele`, `Pflichten.hoechstbetrag_beispiele`
 
 namespace AustrianLawLean.ArzneibuchG.Pflichten
 

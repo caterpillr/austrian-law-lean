@@ -58,7 +58,7 @@ Die Regeln gelten in der Fassung des RIS. § 11 Abs 1 Z 6 und Abs 2 nennt die Ü
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 5, 11 Abs 1 Z 6 und Abs 2 AWEG (Zweck als Alternativen, Spezialität nur mit Prüfung oder Behandlung, Bedenken, Reisemenge von drei Packungen) | `zweck_beispiele`, `bescheinigung_beispiele`, `reise_beispiele`, `kein_zweck_kein_grund`
+-- Modultabelle: §§ 3, 5, 11 Abs 1 Z 6 und Abs 2 AWEG (Zweck als Alternativen, Spezialität nur mit Prüfung oder Behandlung, Bedenken, Reisemenge von drei Packungen) | `zweck_beispiele`, `Einfuhr.bescheinigung_beispiele`, `reise_beispiele`, `kein_zweck_kein_grund`
 
 namespace AustrianLawLean.AWEG.Einfuhr
 
