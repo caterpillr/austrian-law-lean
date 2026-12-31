@@ -3595,6 +3595,7 @@ import AustrianLawLean.Fragen.Urlaub
 import AustrianLawLean.Fragen.UrlaubImAlltag
 import AustrianLawLean.Fragen.Urlaubskarenz
 import AustrianLawLean.Fragen.UStGSonderregelungenAllaussagen
+import AustrianLawLean.Fragen.VbgPflegeheimG
 import AustrianLawLean.Fragen.VeranlagungAllaussagen
 import AustrianLawLean.Fragen.Veranstaltungen
 import AustrianLawLean.Fragen.VeranstaltungenTirolVorarlberg
@@ -8038,6 +8039,7 @@ import AustrianLawLean.VbgOeffnV.Offenhaltezeiten
 import AustrianLawLean.VbgPFG.Foerderung
 import AustrianLawLean.VbgPFG.Sanktionen
 import AustrianLawLean.VbgPFG.Wahl
+import AustrianLawLean.VbgPflegeheimG.Anzeige
 import AustrianLawLean.VbgSFG.Fristen
 import AustrianLawLean.VbgSG.Pflichten
 import AustrianLawLean.VbgSG.Sammlung
