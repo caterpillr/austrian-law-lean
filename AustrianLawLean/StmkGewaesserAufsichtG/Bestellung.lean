@@ -44,7 +44,7 @@ Die Bestimmungen §§ 2, 3 und 7 gelten in der gelesenen Fassung seit dem 27. Ma
 * @nicht-modelliert 20000991/p7/abs2: Einziehung von Ausweis und Abzeichen nach dem Verlust.
 * § 8: Kartei der Organe (Verwaltung).
 * § 9 Abs 1: Verordnung des Bundesministeriums für Land- und Forstwirtschaft (organisationsrechtlich, Außerkrafttreten).
-* § 9 Abs 2: Bundesbestellte Organe verloren ihre Funktion mit 30. März 1987; die Wiederbestellung ohne Kenntnisnachweis steht im Gesetz. Durch Zeitablauf erledigt.
+* § 9 Abs 2: Bundesbestellte Organe verloren ihre Funktion mit 30. März 1987; die Wiederbestellung ohne Kenntnisnachweis steht im Gesetz. Der Stichtag liegt vor dem Geltungsbeginn; kein Rechenschritt im Modell.
 * Anlage 1: Muster des Dienstausweises (Vordruck).
 * Anlage 2: Muster des Dienstabzeichens (Vordruck).
 
@@ -136,7 +136,8 @@ def voraussetzungen (stichtag : Datum) (b : Bewerber) : Wertung :=
   else AustrianLawLean.Grundlagen.Wertung.Wertung.und b.eignung
     (AustrianLawLean.Grundlagen.Wertung.Wertung.und b.vertrauenswuerdig (kenntnisNachweis b))
 
-/-- § 7 Abs 1: Geht die Bestellung verloren? `ja`, wenn Tod, Ausscheiden oder eine Rücknahme mit eingetretenem Umstand vorliegt.
+/-- § 7 Abs 1: Geht die Bestellung verloren? `ja`, wenn Tod, Ausscheiden oder eine Rücknahme vorliegt. Die Rücknahme verlangt, dass
+    Umstände eingetreten sind oder bekannt werden, die einer Bestellung entgegengestanden wären (`umstandEingetreten` heißt beides).
     Sonst `offen`, weil die Aufzählung nach dem Text nicht erkennbar abschließend ist (der Verzicht fehlt). Vor dem 27. Mai 1987
     liefert die Funktion `offen`.
     @key 20000991/p7/t1
@@ -212,6 +213,12 @@ theorem stmk_verlust_tod : verlust ⟨2026, 12, 31⟩ true false false false = j
 
 /-- **Beispiel (Verlust):** Eine Rücknahme ohne eingetretenen Umstand ist kein Verlustgrund; das Ergebnis bleibt offen. -/
 theorem stmk_verlust_zuruecknahme_ohne_umstand : verlust ⟨2026, 12, 31⟩ false false true false = offen := by decide
+
+/-- **Beispiel (Verlust durch Ausscheiden):** Das Ausscheiden aus dem Dienstverhältnis beendet die Bestellung. -/
+theorem stmk_verlust_ausscheiden : verlust ⟨2026, 12, 31⟩ false true false false = ja := by decide
+
+/-- **Beispiel (Rücknahme mit Umstand):** Eine Rücknahme, bei der ein Umstand eingetreten ist, beendet die Bestellung. -/
+theorem stmk_verlust_umstand : verlust ⟨2026, 12, 31⟩ false false true true = ja := by decide
 
 /-- **Beispiel (Stichtag):** Vor dem 27. Mai 1987 liefert die Funktion `offen`, auch beim Tod. -/
 theorem stmk_verlust_vor_1987 : verlust ⟨1987, 5, 26⟩ true false false false = offen := by decide

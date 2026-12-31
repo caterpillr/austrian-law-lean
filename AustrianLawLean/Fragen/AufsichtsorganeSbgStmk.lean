@@ -18,7 +18,7 @@ open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertu
     **Antwort:** Nein. Die Vertrauenswürdigkeit ist dann nicht gegeben, solange die Strafe nicht getilgt ist. -/
 theorem fr_aufs_frage_sbg_verurteilung :
     AustrianLawLean.SbgWacheorganeG.voraussetzungen ⟨2026, 12, 31⟩
-      { eigenberechtigt := true, staatsbuerger := true,
+      { eigenberechtigt := true, staatsbuerger := true, ausnahmeAbs4 := false,
         verurteilungen := [{ rechtskraeftig := true, vorsaetzlich := true, hoechstStrafeMonate := 12,
                              nurAufVerlangen := false, getilgt := false }] } = nein := by decide
 
@@ -35,10 +35,9 @@ theorem fr_aufs_frage_sbg_enthebung_wegfall :
 theorem fr_aufs_frage_sbg_schulungen :
     AustrianLawLean.SbgBergNaturwachtV.enthebungPflicht ⟨2026, 12, 31⟩ false 2 offen = ja := by decide
 
-/-- **Frage:** Sie möchten in Salzburg Naturschutzwacheorgan werden, und Ihnen fehlt die österreichische Staatsbürgerschaft.
-    Ist das ein Hindernis, wenn keine Ausnahme nach dem Landes-Wacheorganegesetz gilt
-    (Salzburger Berg- und Naturwachtverordnung § 3 Abs 1 lit a)?
-    **Antwort:** Nein, dann sind die Voraussetzungen nicht erfüllt. -/
+/-- **Frage:** Sie möchten in Salzburg Naturschutzwacheorgan werden, sind aber keine österreichische Staatsbürgerin und haben keine
+    Ausnahme nach dem Landes-Wacheorganegesetz. Ist das ein Hindernis (Salzburger Berg- und Naturwachtverordnung § 3 Abs 1 lit a)?
+    **Antwort:** Ja, dann sind die Voraussetzungen nicht erfüllt. -/
 theorem fr_aufs_frage_sbg_staatsbuergerschaft :
     AustrianLawLean.SbgBergNaturwachtV.voraussetzungen ⟨2026, 12, 31⟩
       { eigenberechtigt := true, staatsbuergerOderAusnahme := false } = nein := by decide

@@ -25,6 +25,7 @@ Suche im RIS nach dem Titel des Gesetzes (Vwgh, Lvwg, Vfgh; Abfrage des Lesers v
 
 * § 2 Abs 2 erster Satz nennt die Fälle, in denen die Vertrauenswürdigkeit „jedenfalls nicht gegeben“ ist. Das Modell liest sie als hinreichenden Grund für `nein`; die übrige Beurteilung nach dem zweiten Satz bleibt eine Wertung.
 * „Mit sechs Monaten oder höherer Freiheitsstrafe bedroht“ heißt: die Höchststrafe beträgt mindestens sechs Monate. Die Höchststrafe ist eine Eingabe in ganzen Monaten.
+* Die Ausnahme nach § 2 Abs 4 (Salinenkonvention, Falleck) ist eine Tatsache-Eingabe `ausnahmeAbs4`. Ohne Staatsbürgerschaft und ohne Ausnahme ist die Bestellung `nein`; mit Ausnahme bleibt es bei den übrigen Voraussetzungen.
 * Die Verurteilung ist eine Tatsache, die die Eingabe trägt; das Modell prüft den Gerichtsbeschluss nicht.
 * Die Aufzählung des § 8 Abs 2 zweiter Halbsatz (schwer oder wiederholt) ist eine Wertung; das Modell nimmt sie als Eingabe.
 * Die Eingabe `verfahrenNach2Abs2` meint eine gerichtlich strafbare Handlung von der Art des ersten Satzes des § 2 Abs 2 (vorsätzlich, mit mindestens sechs Monaten bedroht, nicht nur auf Verlangen verfolgt).
@@ -37,7 +38,7 @@ Die Fassung von § 2 und § 8 gilt seit dem 1. Jänner 2002. Für Stichtage davo
 
 * § 2 Abs 1: die vier Voraussetzungen Z 2 bis Z 4 (Kenntnisse, Rechte und Pflichten, sonstige Vorschriften) sind als Wertungen Eingaben. Das Modell prüft die Befragung nach Abs 3 nicht.
 * @nicht-modelliert 10000277/p2/abs3: Befragung, Verzicht auf die Befragung bei gleichem Verwaltungszweig und die Gleichbehandlung im Verfahren (Verfahren, kein Rechenschritt).
-* @nicht-modelliert 10000277/p2/abs4: die Ausnahme für die Salinenkonvention und den Jagdrevier Falleck, nach der auch Nicht-Staatsbürger bestellt werden können. Das Modell nimmt nur die Staatsbürgerschaft nach Abs 1 auf.
+* @nicht-modelliert 10000277/p2/abs4: die Ausnahme für die Salinenkonvention und den Jagdrevier Falleck, nach der auch Nicht-Staatsbürger bestellt werden können. Die Ausnahme geht als Eingabe `ausnahmeAbs4` ein; ob die übrigen Voraussetzungen des Abs 4 erfüllt sind, prüft das Modell nicht.
 * @nicht-modelliert 10000277/p8/abs1: Verzicht und Enthebung im freien Ermessen (keine Frist, kein Wirksamkeitszeitpunkt im Text).
 * § 8 Abs 3: die Untersagung selbst prüft `untersagungMoeglich` nur als Befugnis: ohne Verfahren nach § 2 Abs 2 ist sie `nein`, sonst die Wertung der Notwendigkeit.
 * § 10: Verwaltungsübertretungen mit Geldstrafe bis 2.200 Euro (Abs 1) und bis 220 Euro (Abs 3) sind hier nicht als Funktion modelliert; die Beträge stehen im Gesetz und sind in der Fassung seit 2002 unverändert (§ 13 Abs 1).
@@ -87,8 +88,11 @@ def ausschlussFestgestellt (v : Verurteilung) : Bool :=
 structure Bewerber where
   /-- § 2 Abs 1: eigenberechtigt. -/
   eigenberechtigt : Bool
-  /-- § 2 Abs 1: österreichische Staatsbürgerschaft (die Ausnahme des Abs 4 ist nicht aufgenommen). -/
+  /-- § 2 Abs 1: österreichische Staatsbürgerschaft. -/
   staatsbuerger : Bool
+  /-- § 2 Abs 4: Ausnahme von der Staatsbürgerschaft für Personen, die zu Forst-, Fischerei- oder Jagdschutzorganen im Gebiet
+      der Salinenkonvention (Falleck) bestellt sind und die übrigen Voraussetzungen erfüllen. Eingabe; die übrigen Voraussetzungen des Abs 4 werden nicht geprüft. -/
+  ausnahmeAbs4 : Bool
   /-- Verurteilungen nach § 2 Abs 2 erster Satz. -/
   verurteilungen : List Verurteilung
   /-- § 2 Abs 1 Z 1 ohne die Vertrauenswürdigkeit: geistige, charakterliche und körperliche Eignung. -/
@@ -111,7 +115,7 @@ def ausgeschlossen (b : Bewerber) : Bool := b.verurteilungen.any ausschlussFestg
     @key 10000277/p2/abs1 -/
 def voraussetzungen (stichtag : Datum) (b : Bewerber) : Wertung :=
   if !inFassung stichtag then offen
-  else if !b.eigenberechtigt || !b.staatsbuerger || ausgeschlossen b then nein
+  else if !b.eigenberechtigt || (!b.staatsbuerger && !b.ausnahmeAbs4) || ausgeschlossen b then nein
   else AustrianLawLean.Grundlagen.Wertung.Wertung.und b.eignung
     (AustrianLawLean.Grundlagen.Wertung.Wertung.und b.weitereBestrafungen
       (AustrianLawLean.Grundlagen.Wertung.Wertung.und b.kenntnisse (AustrianLawLean.Grundlagen.Wertung.Wertung.und b.rechteUndPflichten b.sonstige)))
@@ -140,7 +144,7 @@ def musterVerurteilt : Verurteilung :=
 
 /-- Muster: eine Bewerberin ohne Verurteilung; alle Wertungen bleiben `offen`. -/
 def musterBewerber : Bewerber :=
-  { eigenberechtigt := true, staatsbuerger := true, verurteilungen := [] }
+  { eigenberechtigt := true, staatsbuerger := true, ausnahmeAbs4 := false, verurteilungen := [] }
 
 /-- Muster: alle Wertungen `ja`, ohne Verurteilung. -/
 def musterBewerberJa : Bewerber :=
@@ -176,6 +180,10 @@ theorem wach_beispiel_ausgeschlossen :
 /-- **Beispiel (nicht leer, Ergebnis `ja`):** Ohne Ausschluss und mit allen Wertungen `ja` ist dem Satz nichts entgegen. -/
 theorem wach_beispiel_ja :
     voraussetzungen ⟨2026, 12, 31⟩ musterBewerberJa = ja := by decide
+
+/-- **Beispiel (Ausnahme nach Abs 4):** Ohne Staatsbürgerschaft, aber mit der Ausnahme, schließt der Satz nicht aus. -/
+theorem wach_ausnahme_abs4_kein_nein :
+    voraussetzungen ⟨2026, 12, 31⟩ { musterBewerber with staatsbuerger := false, ausnahmeAbs4 := true } = offen := by decide
 
 /-- **Beispiel (Ergebnis `offen`):** Ohne Eingaben zu den Wertungen bleibt das Ergebnis offen. -/
 theorem wach_beispiel_offen :
