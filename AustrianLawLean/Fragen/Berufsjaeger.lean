@@ -44,7 +44,7 @@ open AustrianLawLean.SlbgBJG.Zulassung
 /-- **Frage:** Sie arbeiten in Salzburg seit 1. Juni 2024 im anerkannten Jagdbetrieb, und Ihr Dienstgeber stimmt einem früheren Antritt zu.
     Dürfen Sie am 1. Dezember 2026 zur Berufsjägerprüfung antreten?
     **Antwort:** Ja, wenn die übrigen Voraussetzungen erfüllt sind. Der frühere Antritt ist frühestens sechs Monate vor dem Ende der
-    dreijährigen Verwendung zulässig (§ 2 Abs 1 lit h Satz 2 Berufsjägergesetz Salzburg). Am 30. November 2026 wäre es noch nicht zulässig.
+    dreijährigen Verwendung zulässig (§ 2 Abs 1 lit h Satz 2 Berufsjägergesetz Salzburg). Am 30. November 2026 wäre es noch nicht zulässig. Die Rechnung kommt ohne Kurs- und Forstzeit aus; angerechnete Zeiten verkürzen die Frist.
     Ohne Zustimmung und ohne Ende des Dienstverhältnisses gilt die volle Dreijahresfrist. -/
 theorem frage_salzburg_frueher_antritt :
     zeitErfuellt { beispielBewerber with verwendungsbeginn := ⟨2024, 6, 1⟩, kursMonate := 0, forstMonate := 0, vorzeitig := true, zulassungstag := ⟨2026, 12, 1⟩ } = true ∧
@@ -57,8 +57,9 @@ theorem frage_salzburg_frueher_antritt :
     des Monats oder bei einer zweiten Wiederholung gibt es nach dem Wortlaut keine Wiederholung. -/
 theorem frage_salzburg_wiederholung :
     wiederholungFruehestens 0 ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ = .nein ∧
-    wiederholungFruehestens 0 ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .ja ∧
-    wiederholungFruehestens 1 ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .nein := by
+    wiederholungFruehestens 0 ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = .ja ∧
+    wiederholungFruehestens 0 ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = .offen ∧
+    wiederholungFruehestens 1 ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = .nein := by
   decide
 
 end Salzburg
