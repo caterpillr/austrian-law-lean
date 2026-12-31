@@ -1,8 +1,13 @@
-/-!
-# Schutzdauer: Werke, anonyme Werke und Lichtbilder (§§ 60, 61, 64, 74 Abs 6 UrhG)
+import AustrianLawLean.Grundlagen.Wertung
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. UrhG § 60 (`NOR40173325`), § 61
-(`NOR40173326`), § 64 (`NOR12024470`), § 74 (`NOR40241416`).
+/-!
+# Schutzdauer: Werke, Musik mit Text, Film, Lieferungswerke, anonyme Werke, nachgelassene Werke (§§ 60 bis 65, 74 Abs 6, 76b UrhG)
+
+Fassung: RIS, Urheberrechtsgesetz (Gesetzesnummer `10001848`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 60 (`NOR40173325`), § 61
+(`NOR40173326`), § 62 (`NOR12038413`), § 63 (`NOR12038414`), § 64 (`NOR12024470`), § 65 (`NOR12024471`), § 74 (`NOR40241416`), § 76b (`NOR12038423`).
+
+Ergänzend gelesen: § 116 Abs 1, 2, 5, 9 und 10. Nach § 116 Abs 2 gilt § 60 Abs 2 (Werkverbindung, Fassung BGBl. I Nr. 150/2013), wenn zumindest eines der verbundenen Werke am
+1. November 2013 in zumindest einem EWR-Mitgliedstaat noch geschützt war.
 
 Zitate:
 * **§ 60 Abs 1 UrhG:** „Das Urheberrecht an Werken der Literatur, der Tonkunst und der bildenden Künste
@@ -26,6 +31,19 @@ Zitate:
   Öffentlichkeit zur Verfügung zu stellen, es sei denn, das Lichtbild gibt ein Werk der bildenden
   Künste wieder, für das die Schutzfrist abgelaufen ist.“
 
+* **§ 60 Abs 2 UrhG:** „Ist ein Werk der Tonkunst mit einem Sprachwerk verbunden (Musikkomposition mit Text) und wurden beide Werke eigens für diese
+  Werkverbindung geschaffen, so endet das Urheberrecht an beiden Werken siebzig Jahre nach dem Tod des letztlebenden Urhebers oder Miturhebers des
+  Werkes der Tonkunst oder des Sprachwerks.“
+* **§ 62 UrhG:** „Das Urheberrecht an Filmwerken endet siebzig Jahre nach dem Tode des Letztlebenden der folgenden Personen, und zwar des
+  Hauptregisseurs sowie des Urhebers des Drehbuchs, der Dialoge und des für das Filmwerk besonders geschaffenen Werkes der Tonkunst.“
+* **§ 63 UrhG:** „Bei Werken, die in mehreren Bänden, Teilen, Lieferungen, Nummern oder Episoden veröffentlicht werden und bei denen die Veröffentlichung
+  die für den Beginn der Schutzfrist maßgebende Tatsache darstellt, wird die Schutzfrist von der Veröffentlichung jedes einzelnen Bestandteils berechnet.“
+* **§ 65 UrhG:** „Der Schöpfer eines Werkes kann die ihm nach den §§ 19 und 21, Absatz 3, zustehenden Rechte zeit seines Lebens geltend machen,
+  wenngleich die Schutzfrist schon abgelaufen ist.“
+* **§ 76b UrhG:** „Wer ein nichtveröffentlichtes Werk, für das die Schutzfrist abgelaufen ist, erlaubterweise veröffentlicht, dem stehen die
+  Verwertungsrechte am Werk wie einem Urheber zu. Dieses Schutzrecht erlischt fünfundzwanzig Jahre nach der Veröffentlichung; die Frist ist nach § 64 zu
+  berechnen.“
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
@@ -39,6 +57,11 @@ ersten zehn gesichtet):
 * Zur Berechnung der Schutzfristen nach § 60 oder § 64 UrhG fand sich kein Rechtssatz (RS0125857 zu
   § 60 betrifft die Verwirkung nach § 58 MSchG, RS0130318 die Verlängerung von Werknutzungsrechten
   nach § 116 Abs 3 UrhG); die Fristen folgen aus dem Wortlaut.
+
+* **RS0117413:** »Die durch die UrhGNovelle 1996 (BGBl Nr 151) eingeführte Verlängerung der Schutzfrist auf 70Jahre (§62 UrhG) gilt nach Art VIII Abs 2
+  UrhGNovelle 1996 auch für Filme, die vor dem 1. 4. 1996 entstanden sind, wenn für sie am 1. 7. 1995 die Schutzfrist nach den bisher geltenden
+  Bestimmungen noch nicht abgelaufen war.« Die frühere Frist ist nicht gelesen; bei Filmen vor dem 1. April 1996 ist daher eigens anzugeben, ob sie am
+  1. Juli 1995 noch geschützt waren.
 
 ## Befunde
 
@@ -68,18 +91,19 @@ errechneten Fristende ist.
 
 ## Nicht modelliert
 
-* Werke der Tonkunst mit Text (§ 60 Abs 2), Filmwerke (§ 62), Lieferungswerke und andere Fristen
-  (§ 63), Werke aus der Zeit vor den Fristverlängerungen und Übergangsrecht (§ 66), Schutz der
-  Herausgeber nachgelassener Werke (§ 76b), verwandte Schutzrechte außer § 74.
+* Werke aus der Zeit vor den Fristverlängerungen (Übergangsrecht 1953, 1972, 1996) außer beim Filmwerk und bei der Werkverbindung; verwandte Schutzrechte außer
+  § 74 Abs 6 und § 76b stehen in eigenen Modulen.
 * Wann ein Pseudonym keinen Zweifel an der Identität lässt (§ 61 Abs 2, Parameter
   `pseudonymLaesstKeinenZweifel`), Berechtigung zur Offenbarung (§ 61 Abs 3).
 * Tagesgenaue Fristen: Schutzfristen enden nach dem Gesetz zum Jahresende; Tag und Monat kennt das
   Modell nicht.
 
+Mutation: die drei überlebenden Mutanten vertauschen die Summanden in `letztesJahr` und sind gleichwertig.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 60, 61, 64, 74 Abs 6 UrhG, OGH RS0105338 | `geschuetzt_gdw`, `miturheber_dazu_nie_kuerzer`, `veroeffentlichung_nie_kuerzer`, `spaete_veroeffentlichung_wirkungslos`, `offenbarung_nie_kuerzer_als_ab_schaffung`, `lichtbild_kuerzer_als_werk`, `werk_urheber_gestorben_1950`
+-- Modultabelle: §§ 60 bis 65, 74 Abs 6, 76b UrhG, OGH RS0105338, RS0117413 | `lied_gemeinsam`, `film_ende`, `nachgelassene_werke`, `geschuetzt_gdw`, `miturheber_dazu_nie_kuerzer`, `veroeffentlichung_nie_kuerzer`, `spaete_veroeffentlichung_wirkungslos`, `offenbarung_nie_kuerzer_als_ab_schaffung`, `lichtbild_kuerzer_als_werk`, `werk_urheber_gestorben_1950`
 
 namespace AustrianLawLean.UrhG.Schutzdauer
 
@@ -91,7 +115,8 @@ def dauerLichtbild : Nat := 50
 
 /-- § 64 UrhG: Das Kalenderjahr der maßgebenden Tatsache wird nicht mitgezählt. Das letzte Jahr, in
     dem das Recht besteht, ist daher Jahr der Tatsache + Dauer; das Recht erlischt mit dessen
-    Ablauf. -/
+    Ablauf.
+    * @key 10001848/p64/t1 -/
 def letztesJahr (tatsachenjahr dauer : Nat) : Nat := tatsachenjahr + dauer
 
 /-- Besteht das Recht im Jahr `jahr`? -/
@@ -103,7 +128,8 @@ theorem geschuetzt_gdw (jahr t d : Nat) :
   unfold geschuetzt letztesJahr
   exact decide_eq_true_iff
 
-/-- § 60 Abs 1 UrhG: siebzig Jahre nach dem Tod des Urhebers. -/
+/-- § 60 Abs 1 UrhG: siebzig Jahre nach dem Tod des Urhebers.
+    * @key 10001848/p60/abs1/satz1 -/
 def endeNachTod (todesjahr : Nat) : Nat := letztesJahr todesjahr dauerWerk
 
 /-- Hilfsfunktion: das späteste Todesjahr einer Liste (0 für die leere Liste). -/
@@ -112,7 +138,8 @@ def spaetestes : List Nat → Nat
   | x :: xs => max x (spaetestes xs)
 
 /-- § 60 Abs 1 Satz 2 UrhG: bei gemeinsam geschaffenen Werken siebzig Jahre nach dem Tod des
-    letztlebenden Miturhebers. -/
+    letztlebenden Miturhebers.
+    * @key 10001848/p60/abs1/satz2 -/
 def endeMiturheber (todesjahre : List Nat) : Nat := endeNachTod (spaetestes todesjahre)
 
 /-- Ein weiterer Miturheber verkürzt das Fristende nie. -/
@@ -165,7 +192,10 @@ inductive Fristende where
 
 /-- § 61 UrhG: Fristende eines anonymen oder pseudonymen Werkes. Wird die Identität innerhalb der
     Frist des Abs 1 offenbart oder lässt das Pseudonym keinen Zweifel, gilt § 60 (siebzig Jahre nach
-    dem Tod). -/
+    dem Tod). Wer offenbaren darf (Abs 3), rechnet `offenbarungsBerechtigt`.
+    * @key 10001848/p61/abs1/satz1
+    * @key 10001848/p61/abs1/satz2
+    * @key 10001848/p61/abs2 -/
 def fristende61 (w : AnonymesWerk) : Fristende :=
   let abs1 := endeAbSchaffung dauerWerk w.schaffung w.veroeffentlicht
   let identitaet := w.pseudonymLaesstKeinenZweifel ||
@@ -209,7 +239,9 @@ example :
 /-- Offenbarung, aber das Todesjahr ist nicht bekannt: das Modell weiß es nicht. -/
 example : fristende61 { schaffung := 1990, offenbart := some 2010 } = .todesjahrFehlt := by decide
 
-/-- § 74 Abs 6 UrhG: Fristende eines Lichtbildes (fünfzig Jahre). -/
+/-- § 74 Abs 6 UrhG: Fristende eines Lichtbildes (fünfzig Jahre).
+    * @key 10001848/p74/abs6/satz1
+    * @key 10001848/p74/abs6/satz2 -/
 def endeLichtbild (aufnahme : Nat) (veroeffentlicht : Option Nat) : Nat :=
   endeAbSchaffung dauerLichtbild aufnahme veroeffentlicht
 
@@ -238,5 +270,88 @@ theorem lichtbild_kuerzer_als_werk (aufnahme tod : Nat) (h : aufnahme ≤ tod) :
 
 /-- Dieselbe Aufnahme (1970), Fotograf gestorben 1990: Lichtbild bis 2020, Lichtbildwerk bis 2060. -/
 example : endeLichtbild 1970 none = 2020 ∧ endeNachTod 1990 = 2060 := by decide
+
+/-! ## Offenbarung, Musik mit Text, Film, Lieferungswerke, Persönlichkeitsrechte, nachgelassene Werke -/
+
+open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
+
+/-- § 61 Abs 3: Darf diese Person die Identität des Urhebers offenbaren? Der Urheber selbst oder wer das Urheberrecht nach seinem Tod erworben hat.
+    Der Text nennt nur diese beiden, also `nein` für andere.
+    * @key 10001848/p61/abs3 -/
+def offenbarungsBerechtigt (istUrheber urheberTot rechtsnachfolgerNachTod : Bool) : Bool :=
+  istUrheber || (urheberTot && rechtsnachfolgerNachTod)
+
+/-- § 60 Abs 2 mit § 116 Abs 2: Fristende von Musik und Text. -/
+inductive Werkverbindung where
+  /-- Gemeinsames Ende beider Werke. -/
+  | gemeinsam (jahr : Nat)
+  /-- Jedes Werk läuft für sich (§ 60 Abs 1). -/
+  | getrennt (musik text : Nat)
+  /-- Offen, ob beide eigens für die Verbindung geschaffen wurden oder § 116 Abs 2 greift. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 60 Abs 2 UrhG: Wurden Musik und Text eigens füreinander geschaffen, endet beides siebzig Jahre nach dem Tod des letztlebenden Urhebers beider Werke.
+    § 116 Abs 2: nur wenn am 1. November 2013 eines der Werke in einem EWR-Staat noch geschützt war.
+    * @key 10001848/p60/abs2 -/
+def werkverbindungEnde (todesjahreMusik todesjahreText : List Nat) (eigensGeschaffen nochGeschuetzt2013 : Wertung) : Werkverbindung :=
+  match und eigensGeschaffen nochGeschuetzt2013 with
+  | .ja => .gemeinsam (endeMiturheber (todesjahreMusik ++ todesjahreText))
+  | .nein => .getrennt (endeMiturheber todesjahreMusik) (endeMiturheber todesjahreText)
+  | .offen => .offen
+
+/-- **Lied mit eigens geschriebenem Text:** Der Komponist starb 1970, die Texterin 1990. Musik und Text enden gemeinsam mit 2060, ohne die Widmung getrennt. -/
+theorem lied_gemeinsam :
+    werkverbindungEnde [1970] [1990] ja ja = .gemeinsam 2060 ∧ werkverbindungEnde [1970] [1990] nein ja = .getrennt 2040 2060 ∧
+    werkverbindungEnde [1970] [1990] ja nein = .getrennt 2040 2060 ∧ werkverbindungEnde [1970] [1990] ja Wertung.offen = .offen ∧
+    werkverbindungEnde [1970] [1990] Wertung.offen ja = .offen := by decide
+
+/-- § 62 UrhG: Das Filmwerk endet siebzig Jahre nach dem Tod des letzten von Hauptregie, Drehbuch, Dialogen und eigens geschaffener Filmmusik. Bei Filmen
+    vor dem 1. April 1996 gilt das nur, wenn sie am 1. Juli 1995 noch geschützt waren (RS0117413); sonst bleibt es offen. `none` heißt: keine dieser Personen genannt.
+    * @key 10001848/p62/t1 -/
+def filmwerkEnde (todesjahre : List Nat) (entstandenVorApril1996 : Bool) (amJuli1995Geschuetzt : Wertung) : Option Nat :=
+  if todesjahre.isEmpty then none
+  else if entstandenVorApril1996 && amJuli1995Geschuetzt != .ja then none
+  else some (endeMiturheber todesjahre)
+
+/-- **Film:** Regie 1980, Drehbuch 2000, Filmmusik 1990: bis Ende 2070. Ein Film vor 1996 mit offener Vorfrage hat kein gerechnetes Ende. -/
+theorem film_ende :
+    filmwerkEnde [1980, 2000, 1990] false Wertung.offen = some 2070 ∧ filmwerkEnde [1980, 2000, 1990] true ja = some 2070 ∧
+    filmwerkEnde [1980, 2000, 1990] true nein = none ∧ filmwerkEnde [1980] true Wertung.offen = none ∧ filmwerkEnde [] false ja = none := by decide
+
+/-- § 63 UrhG: Bei Werken in Bänden, Lieferungen oder Episoden, deren Frist an die Veröffentlichung anknüpft, läuft sie für jeden Bestandteil ab dessen
+    Veröffentlichung. `veroeffentlichungMassgebend`: die Veröffentlichung ist die maßgebende Tatsache (etwa § 61). Sonst `none`: § 63 sagt nichts.
+    * @key 10001848/p63/t1 -/
+def lieferungsEnden (veroeffentlichungsjahre : List Nat) (veroeffentlichungMassgebend : Bool) (dauer : Nat) : Option (List Nat) :=
+  if veroeffentlichungMassgebend then some (veroeffentlichungsjahre.map (letztesJahr · dauer)) else none
+
+/-- **Fortsetzungsroman ohne Autorennamen:** Bände von 1950 und 1960 laufen getrennt aus. -/
+theorem lieferung_beispiel :
+    lieferungsEnden [1950, 1960] true dauerWerk = some [2020, 2030] ∧ lieferungsEnden [1950, 1960] false dauerWerk = none := by decide
+
+/-- § 65 UrhG: Darf der Schöpfer das Recht auf Namensnennung (§ 19) und den Schutz vor Entstellungen (§ 21 Abs 3) geltend machen? Solange er lebt, auch nach
+    Ablauf der Schutzfrist. `nein` heißt nur: § 65 hilft nicht (andere Regeln, etwa während der Frist).
+    * @key 10001848/p65/t1 -/
+def schoepferRechtTrotzAblaufs (istSchoepfer lebt : Bool) : Wertung := ofBool (istSchoepfer && lebt)
+
+/-- **Alte Skizze:** Die lebende Zeichnerin darf Nennung und Unversehrtheit auch nach Fristablauf verlangen, die Erben nicht nach § 65. -/
+theorem schoepfer_lebt :
+    schoepferRechtTrotzAblaufs true true = ja ∧ schoepferRechtTrotzAblaufs true false = nein ∧ schoepferRechtTrotzAblaufs false true = nein := by decide
+
+/-- § 76b Satz 1 UrhG: Entsteht das Recht an einem nachgelassenen Werk? Unveröffentlicht, Schutzfrist abgelaufen, erlaubterweise veröffentlicht.
+    * @key 10001848/p76b/t1/satz1 -/
+def nachgelassenesRecht (warUnveroeffentlicht schutzfristAbgelaufen erlaubtVeroeffentlicht : Wertung) : Wertung :=
+  und (und warUnveroeffentlicht schutzfristAbgelaufen) erlaubtVeroeffentlicht
+
+/-- § 76b Satz 2: letztes Jahr des Schutzes, 25 Jahre nach der Veröffentlichung.
+    * @key 10001848/p76b/t1/satz2 -/
+def nachgelassenesEnde (veroeffentlichung : Nat) : Nat := letztesJahr veroeffentlichung 25
+
+/-- **Brieffund:** Wer ein gemeinfreies, nie veröffentlichtes Manuskript 2027 erlaubterweise veröffentlicht, hat die Rechte bis Ende 2052. -/
+theorem nachgelassene_werke :
+    nachgelassenesRecht ja ja ja = ja ∧ nachgelassenesRecht ja nein ja = nein ∧ nachgelassenesRecht nein ja ja = nein ∧
+    nachgelassenesRecht ja ja nein = nein ∧ nachgelassenesEnde 2027 = 2052 ∧
+    offenbarungsBerechtigt true false false = true ∧ offenbarungsBerechtigt false true true = true ∧
+    offenbarungsBerechtigt false false true = false ∧ offenbarungsBerechtigt false true false = false ∧ endeMiturheber [] = 70 := by decide
 
 end AustrianLawLean.UrhG.Schutzdauer

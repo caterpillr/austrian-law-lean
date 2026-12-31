@@ -1,13 +1,18 @@
+import AustrianLawLean.UrhG.Briefschutz
+
 /-!
 # Bildnisschutz (§ 78 UrhG)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. UrhG § 78 (`NOR12024485`).
+Fassung: RIS, Urheberrechtsgesetz (Gesetzesnummer `10001848`), geltende Fassung am 1. Jänner 2027, CC BY 4.0. § 78 (`NOR12024485`).
+
+Ergänzend gelesen: § 77 Abs 2 (`NOR40108953`) und § 41 (`NOR40041614`).
 
 Zitat:
 * **§ 78 Abs 1 UrhG:** „Bildnisse von Personen dürfen weder öffentlich ausgestellt noch auf eine andere
   Art, wodurch sie der Öffentlichkeit zugänglich gemacht werden, verbreitet werden, wenn dadurch
   berechtigte Interessen des Abgebildeten oder, falls er gestorben ist, ohne die Veröffentlichung
   gestattet oder angeordnet zu haben, eines nahen Angehörigen verletzt würden.“
+* **§ 78 Abs 2 UrhG:** „Die Vorschriften der §§ 41 und 77, Absatz 2 und 4, gelten entsprechend.“
 
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -23,6 +28,7 @@ Abfrage `ris.py judikatur "UrhG §78" --gericht Justiz` (152 Treffer, die ersten
   nicht zugänglich.« (Rechtssatz zu § 78 UrhG, auch zu § 7 MedienG.) Das Modell trifft die
   Interessenabwägung nicht, sondern übernimmt ihr Ergebnis als Parameter; der Rechtssatz wirkt
   also nur auf diesen Parameter.
+* **RS0077903:** »Auch Politiker oder sonst allgemein bekannte Personen haben Anspruch darauf, dass die Allgemeinheit Rücksicht auf ihre Persönlichkeit nimmt.«
 * **RS0128659:** Schon die Herstellung eines Bildnisses ohne Einwilligung kann ein unzulässiger Eingriff
   in das allgemeine Persönlichkeitsrecht sein, auch in öffentlich zugänglichen Bereichen und ohne
   Verbreitungsabsicht. Das ist nicht § 78 UrhG, der nur das Ausstellen und Verbreiten erfasst; das
@@ -41,16 +47,17 @@ Abfrage `ris.py judikatur "UrhG §78" --gericht Justiz` (152 Treffer, die ersten
 
 ## Nicht modelliert
 
-* Wann berechtigte Interessen verletzt werden (Parameter, Interessenabwägung), wer „naher Angehöriger“
-  ist, die Verweisung des § 78 Abs 2 auf §§ 41 und 77 Abs 2 und 4 UrhG (Rechtsfolgen und Fristen),
+* Wann berechtigte Interessen verletzt werden (Parameter, Interessenabwägung),
   Ansprüche (§§ 81 ff, § 87 Abs 2 UrhG), Bildnisse im Rahmen der Berichterstattung und Kunstfreiheit,
   die Herstellung des Bildnisses und die Datenschutzfragen (RS0128659), Einwilligung durch
   Minderjährige.
 
+Mutation: der überlebende Mutant vertauscht zwei Glieder einer symmetrischen Verknüpfung und ist gleichwertig.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 78 UrhG, OGH RS0078128, RS0122148 | `verboten_gdw`, `lebender_angehoerige_egal`, `gestattung_beendet_schutz`, `zustimmung_kein_verbot`, `verbot_setzt_oeffentlichkeit_voraus`
+-- Modultabelle: § 78 UrhG, OGH RS0078128, RS0122148, RS0077903 | `bildnis_abs2`, `verboten_gdw`, `lebender_angehoerige_egal`, `gestattung_beendet_schutz`, `zustimmung_kein_verbot`, `verbot_setzt_oeffentlichkeit_voraus`
 
 namespace AustrianLawLean.UrhG.Bildnis
 
@@ -87,7 +94,8 @@ inductive BildnisSchutz where
   | keineVerletzungBerechtigterInteressen
   deriving DecidableEq, Repr
 
-/-- § 78 Abs 1 UrhG. -/
+/-- § 78 Abs 1 UrhG.
+    * @key 10001848/p78/abs1 -/
 def pruefe (v : Verwendung) : BildnisSchutz :=
   if !v.oeffentlich then .keineOeffentlichkeit
   else if v.abgebildeterLebt then
@@ -156,5 +164,25 @@ example :
     pruefe { werbefoto with abgebildeterLebt := false, interessenAngehoerigerVerletzt := true }
       = .verboten := by
   decide
+
+/-! ## § 78 Abs 2: Angehörige und Verfahren -/
+
+open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.UrhG.Vervielfaeltigung (verfahrensnutzungGreift)
+open AustrianLawLean.UrhG.Briefschutz (Angehoeriger angehoerigerGeschuetzt)
+
+/-- § 78 Abs 2 mit § 77 Abs 2: Genießt dieser Angehörige des verstorbenen Abgebildeten den Bildnisschutz im Jahr `jahr`? Kinder, Eltern, Ehegatte oder Lebensgefährte ein Leben lang, Enkel und Großeltern nur
+    bis zum Ablauf von zehn Jahren nach dem Todesjahr.
+    * @key 10001848/p78/abs2 -/
+def angehoerigerSchutz (a : Angehoeriger) (todesjahr jahr : Nat) : Bool := angehoerigerGeschuetzt a todesjahr jahr
+
+/-- § 78 Abs 2 mit § 41: Steht § 78 einer Verwendung zu Zwecken der öffentlichen Sicherheit oder eines Verfahrens entgegen? `ja` = sie ist frei. `nein` heißt nur: diese Ausnahme hilft nicht.
+    * @key 10001848/p78/abs2 -/
+def verfahrensverwendungFrei (sicherheit verfahren : Wertung) : Wertung := verfahrensnutzungGreift sicherheit verfahren
+
+/-- **Fahndung und Enkel:** Das Fahndungsfoto ist frei; der Enkel kann sich nach zehn Jahren nicht mehr berufen, das Kind schon. -/
+theorem bildnis_abs2 :
+    verfahrensverwendungFrei ja nein = ja ∧ verfahrensverwendungFrei nein nein = nein ∧ angehoerigerSchutz .ersterGrad 2000 2027 = true ∧
+    angehoerigerSchutz .weitereGeradeLinie 2016 2027 = false ∧ angehoerigerSchutz .weitereGeradeLinie 2017 2027 = true := by decide
 
 end AustrianLawLean.UrhG.Bildnis
