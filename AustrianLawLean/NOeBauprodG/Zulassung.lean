@@ -34,6 +34,7 @@ Einbauzeichen, jedenfalls im Fall der Zulassung (`noe_markt_braucht_mehr`).
   steht, welche Regelwerke, Klassen und Geltungsdauern dort gelten, ist Eingabe.
 * Ob eine Zulassung oder Registrierung eines anderen Landes vorliegt: Das Gesetz erkennt sie an; das steckt in den
   Eingaben `zulassung` und `vorgesehen`.
+* Zusätzliche Anforderungen an bestimmte Produkte, die neben den hier modellierten Regeln gelten: Baustoffe mit Gammastrahlung (§ 13f) und Produkte in Berührung mit Trinkwasser (§ 13g).
 * Ökodesign (Konformitätsbewertung, CE-Kennzeichnung), Marktüberwachung, Kosten, Behörden und Verfahrensvorschriften.
 * Inhalt und Unterlagen der Zulassung, Vorschreibungen, Veröffentlichung der Liste.
 -/
