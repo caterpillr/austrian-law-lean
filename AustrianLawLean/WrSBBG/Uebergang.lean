@@ -49,7 +49,8 @@ Abs 2 die Berufsbezeichnung nach dem WHHG.
 ## Nicht modelliert
 
 * § 18 Abs 1 (Ausbildungen, die nicht auf diesem Gesetz beruhen): Umgrenzung des Anwendungsbereichs, nur als Text.
-* § 18 Abs 7 (Verordnung der Landesregierung für weitere Ausbildungen): nicht gelesen, die Verordnung steht aus.
+* § 18 Abs 7 (Verordnung der Landesregierung für weitere Ausbildungen): Die WSBBG-VO (LGBl. für Wien Nr. 17/2008 idF
+  Nr. 48/2025) stützt sich auf §§ 10 bis 12 und enthält dazu nichts; ob es eine weitere Verordnung gibt, ist nicht geklärt.
 * § 17 (Geldstrafe bis 3 600 Euro): nicht modelliert.
 * Die Berufsbezeichnungen der Altausbildungen (Abs 3 bis 6) sind als Liste in `Altausbildung` vorhanden, nicht als Stufe
   nach `WrSBBG.Stufe`; die Zuordnung zu Schwerpunkten ist Text.

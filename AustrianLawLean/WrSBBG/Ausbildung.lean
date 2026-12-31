@@ -55,8 +55,11 @@ festgelegt.
 * § 10 Abs 2 (zwölf Module der Heimhelfer-Ausbildung), § 11 Abs 4 und § 12 Abs 4 (Module der Fach- und Diplom-Ausbildung),
   § 11 Abs 2 und 3, § 12 Abs 2 und 3 (Pflegeassistenz und Basisversorgung als integrative Bestandteile): im Modell nicht
   geprüft; die Zahlen bleiben Summen.
-* § 10 Abs 4, § 11 Abs 5, § 12 Abs 6 (Ausbildung und Prüfung durch die Landesregierung per Verordnung): nicht gelesen, die
-  Verordnung steht aus.
+* § 10 Abs 4, § 11 Abs 5, § 12 Abs 6 (Ausbildung und Prüfung durch die Landesregierung per Verordnung): Die Verordnung
+  dazu (WSBBG-VO, LGBl. für Wien Nr. 17/2008 idF Nr. 48/2025, Gesetzesnummer 20000249, gelesen am 31. 12. 2026) teilt die
+  Stunden auf Module auf (§§ 2 bis 4); die Summen sind dieselben wie im Gesetz. Die Module prüft das Modell nicht. Nach
+  § 5 Abs 2 der Verordnung können vor dem Inkrafttreten der Novelle 48/2025 begonnene Ausbildungen auch nach den früheren
+  Bestimmungen abgeschlossen werden.
 * § 12 Abs 5 (fünfstündige Klausurarbeit und mündliche Prüfung): Voraussetzung des Abschlusses, nicht im Modell;
   `umfangErfuellt` prüft nur Stunden, Einheiten und Mindestjahre, nicht das Bestehen.
 * § 13 Abs 1 und 2: welcher Zeitraum von zwei Jahren zählt, ist nicht modelliert; die Eingabe sind die Stunden darin.

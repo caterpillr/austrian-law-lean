@@ -45,10 +45,20 @@ theorem frage_wien_fortbildung_heimhelferin :
 
 /-- **Frage:** Ihr ärztliches Zeugnis über die gesundheitliche Eignung stammt vom 31. März 2026. Sie legen es im Anerkennungs-
     verfahren in Wien am 30. Juni 2026 vor. Ist es noch zulässig?
-    **Antwort:** Ja. Solche Nachweise dürfen bei der Vorlage nicht älter als drei Monate sein (§ 16 Abs 4 WSBBG). Die Frist
-    wird nach der Klemmregel gezählt: Am 1. Juli 2026 wäre es zu alt. -/
+    **Antwort:** Ja. Solche Nachweise dürfen bei der Vorlage nicht älter als drei Monate sein (§ 16 Abs 4 WSBBG). Die drei Monate
+    enden am 30. Juni, weil es keinen 31. Juni gibt: Am 1. Juli 2026 wäre das Zeugnis zu alt. -/
 theorem frage_wien_nachweis_alter :
     nachweisFrisch { jahr := 2027, monat := 1, tag := 1 } { jahr := 2026, monat := 3, tag := 31 } { jahr := 2026, monat := 6, tag := 30 } = ja := by
+  decide
+
+/-- **Frage:** Sie haben am 15. Jänner 2027 in Wien alle Unterlagen für die Anerkennung Ihrer ausländischen Ausbildung
+    vollständig abgegeben und bis 1. Juni 2027 keinen Bescheid bekommen. War die Frist für die Entscheidung eingehalten?
+    **Antwort:** Nein. Über den Antrag ist spätestens vier Monate nach vollständiger Vorlage der Unterlagen zu entscheiden
+    (§ 16 Abs 10 WSBBG). Sie können beim Magistrat eine Säumnisbeschwerde an das Verwaltungsgericht einbringen (§§ 8 und 12
+    VwGVG). Sie wird abgewiesen, wenn die Behörde an der Verzögerung nicht überwiegend schuld ist. -/
+theorem frage_wien_anerkennung_saeumig :
+    entscheidungFristGewahrt { jahr := 2027, monat := 6, tag := 1 } { jahr := 2027, monat := 1, tag := 15 }
+      { jahr := 2027, monat := 6, tag := 1 } = nein := by
   decide
 
 /-- **Frage:** Sie haben Ihre Ausbildung zur Heimhelferin in Wien im Juni 2025 begonnen, also vor der Novelle 2025. Dürfen Sie

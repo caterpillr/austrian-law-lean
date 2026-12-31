@@ -15,12 +15,14 @@ namespace AustrianLawLean.Fragen.NOeStrassenBewilligung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-- **Frage:** Sie wohnen in Niederösterreich neben einem Grundstück, auf dem eine Straße umgebaut werden soll. Das Verfahren wurde im
-    März 2026 beantragt, es wird nicht verhandelt. Am Montag, 1. Juni 2026, wird Ihnen die Verständigung zugestellt, mit dem Hinweis,
-    dass Sie ohne Einwendungen Ihre Parteistellung verlieren. Sie schreiben nichts bis 16. Juni. Sind Sie noch Partei des Verfahrens? **Antwort:** Nein, ohne Einwendungen binnen zwei Wochen erlischt Ihre Parteistellung.
+    März 2026 beantragt, braucht keine Umweltverträglichkeitsprüfung und wird nicht verhandelt. Am Montag, 1. Juni 2026, wird Ihnen die Verständigung zugestellt, mit dem Hinweis,
+    dass Sie ohne Einwendungen Ihre Parteistellung verlieren. Sie haben bis 16. Juni weder etwas abgegeben noch abgeschickt. Sind Sie noch
+    Partei des Verfahrens? **Antwort:** Nein, ohne Einwendungen binnen zwei Wochen erlischt Ihre Parteistellung. Die Aufgabe zur Post
+    in dieser Zeit hätte genügt.
     (§ 12 Abs 3 NÖ Straßengesetz 1999) -/
 theorem frage_noe_einwendungen :
     AustrianLawLean.NOeStrG.Bewilligung.parteistellungErloschen .avg33 AustrianLawLean.NOeStrG.Bewilligung.beispielKalender
-      ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ none false true = some ja := by
+      ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ none none false true = some ja := by
   decide
 
 /-- **Frage:** Ihr Haus in Niederösterreich grenzt an eine geplante Straße. Sie fürchten nur mehr Lärm, sonst ist nichts betroffen. Sind

@@ -87,7 +87,9 @@ davon beim LVwG 50 abgerufen). Nicht alle Rechtssätze sind einzeln ausgewertet.
   Rechte der Parteien nach § 13 Abs 1 Z 2 bis 5 oder stimmen diese nachweisbar zu, braucht er seit 1. 1. 2026 keine Bewilligung.
   Davor galt das nur für die Umgestaltung. Die Unberührtheit und die Zustimmung sind Eingaben.
 * **Ohne Verhandlung entscheiden zwei Wochen über die Parteistellung (`noe_einwendungen_zwei_wochen`):** Wer nach der Verständigung keine
-  Einwendungen binnen zwei Wochen einbringt, verliert die Parteistellung. Die Frist rückt nach § 33 Abs 2 AVG auf den nächsten Werktag;
+  Einwendungen binnen zwei Wochen einbringt, verliert die Parteistellung. Die Aufgabe zur Post oder das Absenden in der Frist genügt
+  (§ 33 Abs 3 AVG, `noe_einwendungen_postlauf`). Endet die Frist an einem Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember,
+  rückt sie nach § 33 Abs 2 AVG auf den nächsten Werktag;
   die Verschiebungsregel ist Eingabe (§ 33 AVG für die Behörden dieses Gesetzes als Lesart des Aufrufers). Bei einer Verhandlung gilt diese
   Regel nicht; was dort gilt, sagt das Modell nicht.
 * **Eine zumutbare andere Zufahrt genügt (`noe_zumutbare_zufahrt_reicht`):** Besteht sie, berührt der Verlust der bisherigen das Recht
@@ -104,7 +106,9 @@ davon beim LVwG 50 abgerufen). Nicht alle Rechtssätze sind einzeln ausgewertet.
 * @nicht-modelliert 20000791/p12a/abs3: übergeordneter Bedarf, Prognosezeitraum von 20 Jahren und Vernetzung; Eingabe `uebergeordneterBedarf`.
 * @nicht-modelliert 20000791/p12a/abs4: Abwägung der Interessen, Wertung der Behörde.
 * § 9 (Grundsätze des Straßenbaus): Widerspruch dazu ist Eingabe `widerspruch`.
-* Kein Fall der früheren Fassung zum Sachverständigenbeweis (§ 12 Abs 4 alt) und kein Verfahren nach dem UVP-Gesetz.
+* Kein Fall der früheren Fassung zum Sachverständigenbeweis (§ 12 Abs 4 alt) und kein Verfahren nach dem UVP-Gesetz: Ist ein
+  Vorhaben UVP-pflichtig, wendet die UVP-Behörde die Genehmigungsbestimmungen in einem gemeinsamen Verfahren mit an (§ 3 Abs 3
+  UVP-G 2000); die Einwendungsfrist dieses Moduls gilt dort nicht. § 12 selbst nennt diese Ausnahme nicht.
 * Nach welchem Recht Bescheide aus der Zeit vor diesem Gesetz behandelt werden (§ 26 Abs 1), und die Vorhaben nach dem
   UVP-Übergangsrecht (§ 26 Abs 4: gelten als bewilligt; Abs 5: brauchen eine Bewilligung, auch ohne berührte Rechte).
 -/
@@ -223,21 +227,28 @@ def einwendungsEnde (r : Regel) (k : Fristkalender) (zustellung : Datum) : Ende 
   r.ende k (zustellung.toTag + einwendungsTage)
 
 /-- § 12 Abs 3: Ist die Parteistellung am Stichtag erloschen, weil Einwendungen fehlen? `ja`, `nein` oder `offen`. `einwendung` ist
-    der Tag, an dem die Einwendungen eingebracht wurden (schriftlich), `verhandlung`: es wird mündlich verhandelt, `hinweisAufVerlust`:
+    der Tag, an dem die schriftlichen Einwendungen bei der Behörde einlangen. `postAufgabe` ist der Tag der Übergabe an einen
+    Zustelldienst (Post) oder der elektronischen Absendung an die Behörde, `none` bei persönlicher Abgabe: Der Postlauf wird nach
+    § 33 Abs 3 AVG nicht in die Frist eingerechnet, die Aufgabe in der Frist genügt (Lesart: Die Einwendungsfrist ist
+    verfahrensrechtlich). Ist rechtzeitig Aufgegebenes am Stichtag noch nicht eingelangt, ist die Folge `offen`.
+    `verhandlung`: es wird mündlich verhandelt, `hinweisAufVerlust`:
     die Aufforderung enthielt den ausdrücklichen Hinweis auf den Verlust der Parteistellung. Ohne diesen Hinweis sagt der Text die Folge
     nicht (`offen`, Lesart); rechtzeitige Einwendungen erhalten die Parteistellung in jedem Fall. `none`: Verhandlung,
     Antrag nicht nach der Fassung seit 2026, oder Stichtag vor der Zustellung.
 
     @key 20000791/p12/abs3
     @key 20000791/p12/abs4 -/
-def parteistellungErloschen (r : Regel) (k : Fristkalender) (antrag zustellung stichtag : Datum) (einwendung : Option Datum)
+def parteistellungErloschen (r : Regel) (k : Fristkalender) (antrag zustellung stichtag : Datum) (einwendung postAufgabe : Option Datum)
     (verhandlung hinweisAufVerlust : Bool) : Option Wertung :=
   if verhandlung || rechtslage antrag != .seit2026 || Datum.lt stichtag zustellung then none
   else
     let e := einwendungsEnde r k zustellung
     let verlust : Wertung := match einwendung.filter (fun d => d.toTag ≤ stichtag.toTag) with
-      | some d => nicht (e.rechtzeitig d.toTag)
-      | none => if stichtag.toTag ≤ e.frueh then nein else if e.spaet < stichtag.toTag then ja else Wertung.offen
+      | some d => nicht (e.rechtzeitig (match postAufgabe with | some a => min a.toTag d.toTag | none => d.toTag))
+      | none =>
+        let unterwegs := postAufgabe.any (fun a => decide (a.toTag ≤ stichtag.toTag) && e.rechtzeitig a.toTag != nein)
+        if stichtag.toTag ≤ e.frueh then nein else if unterwegs then Wertung.offen
+        else if e.spaet < stichtag.toTag then ja else Wertung.offen
     some (if hinweisAufVerlust || verlust == nein then verlust else Wertung.offen)
 
 /-! ## Die Verhandlung (§ 12 Abs 3 alt, Abs 4 und 5) -/
@@ -431,33 +442,69 @@ theorem noe_anschlag_ab_fuenf_wohnungen :
       ∧ anschlagWirkt 5 true false true = false ∧ anschlagWirkt 5 true true false = false := by
   decide
 
-/-- Kalender ohne Feiertage für die Beispiele. -/
-def beispielKalender : Fristkalender := {}
+/-- Kalender der Beispiele mit den Feiertagen des ARG (§ 33 Abs 2 AVG zählt sie als freie Tage). -/
+def beispielKalender : Fristkalender := AustrianLawLean.Grundlagen.Fristende.argKalender
 
 /-- **Zwei Wochen für Einwendungen.** Zustellung am Montag, 1. 6. 2026: Am 15. 6. 2026 ist die Parteistellung noch nicht erloschen,
     am 16. 6. 2026 schon. -/
 theorem noe_einwendungen_zwei_wochen :
-    parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ none false true = some nein ∧
-      parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ none false true = some ja := by
+    parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ none none false true = some nein ∧
+      parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ none none false true = some ja := by
   decide
 
 -- Rechtzeitige Einwendungen erhalten die Parteistellung, verspätete nicht.
-example : parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ (some ⟨2026, 6, 15⟩) false true = some nein := by
+example : parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ (some ⟨2026, 6, 15⟩) none false true = some nein := by
   decide
-example : parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ (some ⟨2026, 6, 16⟩) false true = some ja := by
+example : parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ (some ⟨2026, 6, 16⟩) none false true = some ja := by
   decide
 -- Zustellung am Samstag, 6. 6. 2026: Das Ende (20. 6., Samstag) rückt auf Montag, 22. 6.
-example : parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 6⟩ ⟨2026, 6, 22⟩ none false true = some nein := by decide
-example : parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 6⟩ ⟨2026, 6, 23⟩ none false true = some ja := by decide
+example : parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 6⟩ ⟨2026, 6, 22⟩ none none false true = some nein := by decide
+example : parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 6⟩ ⟨2026, 6, 23⟩ none none false true = some ja := by decide
 -- Ohne den Hinweis auf den Verlust ist der Verlust offen; rechtzeitige Einwendungen erhalten die Parteistellung trotzdem.
-example : parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ none false false = some Wertung.offen := by
+example : parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ none none false false = some Wertung.offen := by
   decide
-example : parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ (some ⟨2026, 6, 15⟩) false false =
+example : parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ (some ⟨2026, 6, 15⟩) none false false =
     some nein := by
   decide
+-- Feiertag am Ende: Zustellung am 21. Mai 2026, der 4. Juni ist Fronleichnam, die Frist endet am 5. Juni.
+example : parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 5, 21⟩ ⟨2026, 6, 5⟩ none none false true = some nein ∧
+    parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 5, 21⟩ ⟨2026, 6, 6⟩ none none false true = some ja := by
+  decide
+-- 24. Dezember und die Feiertage danach: Zustellung am 10. Dezember 2026, die Frist endet am 28. Dezember.
+example : parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 12, 10⟩ ⟨2026, 12, 28⟩ none none false true = some nein ∧
+    parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 12, 10⟩ ⟨2026, 12, 29⟩ none none false true = some ja := by
+  decide
+
+-- Am Tag der Zustellung noch Partei; Einwendungen, die am Stichtag einlangen, zählen schon.
+example : parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ none none false true = some nein ∧
+    parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 18⟩ (some ⟨2026, 6, 18⟩) (some ⟨2026, 6, 15⟩)
+      false true = some nein := by
+  decide +kernel
+-- Fällt das rechnerische Ende auf den Karfreitag (26. März 2027) und gilt die Regel des Europäischen Fristenübereinkommens,
+-- ist zwischen dem frühesten und dem spätesten Ende (30. März) offen.
+example : parteistellungErloschen .art5 beispielKalender ⟨2026, 3, 1⟩ ⟨2027, 3, 12⟩ ⟨2027, 3, 29⟩ none none false true = some Wertung.offen ∧
+    parteistellungErloschen .art5 beispielKalender ⟨2026, 3, 1⟩ ⟨2027, 3, 12⟩ ⟨2027, 3, 30⟩ none none false true = some Wertung.offen ∧
+    parteistellungErloschen .art5 beispielKalender ⟨2026, 3, 1⟩ ⟨2027, 3, 12⟩ ⟨2027, 3, 31⟩ none none false true = some ja := by
+  decide +kernel
+
+/-- **Die Aufgabe zur Post in der Frist genügt** (§ 33 Abs 3 AVG): Zustellung am 1. Juni 2026, Aufgabe am 15. Juni, Einlangen am
+    18. Juni wahrt die Parteistellung; eine Aufgabe am 16. Juni nicht. Vor dem Einlangen ist das Ergebnis offen. -/
+theorem noe_einwendungen_postlauf :
+    parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ (some ⟨2026, 6, 18⟩) (some ⟨2026, 6, 15⟩)
+        false true = some nein ∧
+      parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ (some ⟨2026, 6, 18⟩) (some ⟨2026, 6, 16⟩)
+        false true = some ja ∧
+      parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 17⟩ (some ⟨2026, 6, 18⟩) (some ⟨2026, 6, 15⟩)
+        false true = some Wertung.offen ∧
+      parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 17⟩ none (some ⟨2026, 6, 16⟩)
+        false true = some ja ∧
+      parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ none (some ⟨2026, 6, 15⟩)
+        false true = some nein := by
+  decide +kernel
+
 -- Mit Verhandlung und nach alter Fassung sagt das Modell nichts.
-example : parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ none true true = none := by decide
-example : parteistellungErloschen .avg33 beispielKalender ⟨2025, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ none false true = none := by decide
+example : parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ none none true true = none := by decide
+example : parteistellungErloschen .avg33 beispielKalender ⟨2025, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ none none false true = none := by decide
 
 /-- Bis 2025 war die Verhandlung Pflicht, seit 2026 nicht mehr. -/
 theorem noe_verhandlung_seit_2026_frei :

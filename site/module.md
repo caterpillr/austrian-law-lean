@@ -451,6 +451,7 @@
 | [`Alltagsfristen/AVG.lean`](AustrianLawLean/Alltagsfristen/AVG.lean) | Übersichtsseite Fristen: § 63 Abs 5 AVG | `avg_berufung_zwei_wochen` |
 | [`Alltagsfristen/AVRAG.lean`](AustrianLawLean/Alltagsfristen/AVRAG.lean) | Übersichtsseite Fristen: Begründung der Kündigung verlangen (§ 15 AVRAG), Bewilligung der Kinderrehabilitation vorlegen (§ 14e AVRAG) | `avrag_begruendung_uebersicht`, `avrag_reha_uebersicht` |
 | [`Alltagsfristen/BAO.lean`](AustrianLawLean/Alltagsfristen/BAO.lean) | Übersichtsseite Fristen: § 212a Abs 7 BAO | `bao_nachfrist_nach_abweisung_ein_monat` |
+| [`Alltagsfristen/BauprodG.lean`](AustrianLawLean/Alltagsfristen/BauprodG.lean) | Übersichtsseite Fristen: Verlängerung der Bautechnischen Zulassung vor Ablauf in fünf Ländern | `bauprodg_verlaengerung_vor_ablauf` |
 | [`Alltagsfristen/BEinstG.lean`](AustrianLawLean/Alltagsfristen/BEinstG.lean) | Übersichtsseite Fristen: Schlichtung (14 Tage) und Beschwerde gegen den Behindertenausschuss (6 Wochen) | `beinstg_fristen_uebersicht` |
 | [`Alltagsfristen/BgldGemVerbG.lean`](AustrianLawLean/Alltagsfristen/BgldGemVerbG.lean) | Übersichtsseite Fristen: Beschwerde gegen Bescheid des Verbandsvorstands (§ 22 Bgld. Gemeindeverbandsgesetz) | `bgld_beschwerde_vier_wochen` |
 | [`Alltagsfristen/BgldGrStBG.lean`](AustrianLawLean/Alltagsfristen/BgldGrStBG.lean) | Übersichtsseite Fristen: Antrag auf Grundsteuerbefreiung im Burgenland | `grundsteuer_antrag_sechs_monate` |
@@ -532,6 +533,7 @@
 | [`Alltagsfristen/NOeWVTriesting.lean`](AustrianLawLean/Alltagsfristen/NOeWVTriesting.lean) | Übersichtsseite Fristen: Veränderungsanzeige an den Triestingtal-Wasserverband (§ 29) | `triestingtal_zwei_wochen` |
 | [`Alltagsfristen/OoeAbgG.lean`](AustrianLawLean/Alltagsfristen/OoeAbgG.lean) | Übersichtsseite Fristen: Selbst zu berechnende Abgaben in Oberösterreich (§ 12 Oö. AbgG) | `ooeabgg_fuenf_tage` |
 | [`Alltagsfristen/OoeBeamteG.lean`](AustrianLawLean/Alltagsfristen/OoeBeamteG.lean) | Übersichtsseite Fristen: Karenz statt nicht voll bewilligter Teilzeit binnen einer Woche (§ 67 Abs 6 Oö. LBG) | `oolbg_karenz_statt_woche` |
+| [`Alltagsfristen/OoeGO.lean`](AustrianLawLean/Alltagsfristen/OoeGO.lean) | Übersichtsseite Fristen: Einwendungen gegen den Gemeindevoranschlag und den Rechnungsabschluss in Oberösterreich | `ooego_einwendungen_einsicht` |
 | [`Alltagsfristen/OoeHSchG.lean`](AustrianLawLean/Alltagsfristen/OoeHSchG.lean) | Übersichtsseite Fristen: Oberösterreich, Meldestelle und Vergeltung nach einem Hinweis (§§ 6, 19 Oö. HSchG) | `ooe_fristen_uebersicht` |
 | [`Alltagsfristen/OoeLuftEG.lean`](AustrianLawLean/Alltagsfristen/OoeLuftEG.lean) | Übersichtsseite Fristen: Überprüfung einer Heizung vor der Inbetriebnahme (§ 22 Oö. LuftEG 2002) | `ooelufteg_vor_inbetriebnahme`, `ooelufteg_altanlage_frist` |
 | [`Alltagsfristen/OoeLVBG.lean`](AustrianLawLean/Alltagsfristen/OoeLVBG.lean) | Übersichtsseite Fristen: Karenz statt Teilzeit binnen einer Woche (§ 25a Abs 7 Oö. LVBG) | `oolvbg_karenz_statt_woche` |

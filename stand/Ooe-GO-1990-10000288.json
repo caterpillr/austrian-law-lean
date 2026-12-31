@@ -12,6 +12,7 @@
       "art": "§",
       "nummer": "45",
       "dokumentnummer": "LOO40025958",
+      "notiz": "Ab 1. 1. 2027 geändert durch LGBl. Nr. 121/2026; im RIS am 31. 12. 2026 noch nicht konsolidiert.",
       "hash": "sha256:09ef98d5791149ed746a6d97c6455e4e934173a61f6071f205d07859646dd3f6",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-21",
@@ -871,6 +872,7 @@
       "art": "§",
       "nummer": "56",
       "dokumentnummer": "LOO40027107",
+      "notiz": "Ab 1. 1. 2027 geändert durch LGBl. Nr. 121/2026; im RIS am 31. 12. 2026 noch nicht konsolidiert.",
       "hash": "sha256:b52bc8c13c0fcf08070177d0a9fe5ded98ba4e35b5712239cc9cfe0870a8a683",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-31",
@@ -1020,6 +1022,21 @@
       "dateien": [
         "AustrianLawLean/OoeGO/Novelle2027Verfahren.lean"
       ]
+    },
+    {
+      "kurz": "Oö. GO 1990",
+      "gesetzesnummer": "10000288",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "LOO40025959",
+      "hash": "sha256:b28bc1e8ce33877d884240f47297d8f8648ae0caf05bc685c440b5397b88cc98",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeGO/Novelle2027.lean"
+      ],
+      "notiz": "Ab 1. 1. 2027 geändert durch LGBl. Nr. 121/2026; im RIS am 31. 12. 2026 noch nicht konsolidiert."
     }
   ],
   "judikatur": [

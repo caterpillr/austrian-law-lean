@@ -25,6 +25,15 @@ Zitate:
   von Abs. 3 lit.a, 65 (Sterbekostenbeitrag), 68 (Wiederaufnahme eines ehemaligen Vertragsbediensteten) und 69 (Sonderbestimmungen für Vertragslehrer) in der
   Fassung LGBl. 2300–29 weiterhin anzuwenden.“
 
+## Für wen
+
+Das NÖ LVBG betrifft ältere Dienstverhältnisse. Am 1. Juli 2006 trat das NÖ Landes-Bedienstetengesetz in Kraft (§ 218 Abs 1
+NÖ LBG, `LNO40084496`), das nach seinem § 1 (`LNO40057911`) auch für privatrechtliche Dienstverhältnisse zum Land gilt; wer am 1. Juli
+2006 nach dem NÖ LVBG beschäftigt war, kann in das NÖ LBG wechseln (§ 70a Abs 1 LVBG, `LNO40006175`). Ab welchem Eintrittstag von
+vornherein das NÖ LBG gilt, sagt keine der gelesenen Bestimmungen; welches Gesetz für ein Dienstverhältnis gilt, ist im Dienstvertrag nachzusehen. Wer mit einer
+übernommenen Krankenanstalt zum Land kommt, wird nach § 219 Abs 1 NÖ LBG (`LNO40008139`) Vertragsbediensteter nach dem NÖ LVBG.
+Sonderverträge (§ 3) können abweichen. Das Modell prüft nicht, ob das Gesetz auf eine Person anwendbar ist.
+
 ## Geltungsbeginn
 
 Die Funktionen zu § 69 geben für ein Dienstverhältnis, das vor dem 1. Jänner 2003 begonnen hat, `none` (§ 71 Abs 10: Für es gilt die Fassung LGBl. 2300–29,

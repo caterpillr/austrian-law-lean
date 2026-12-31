@@ -31,7 +31,17 @@ Die Beschränkung auf Serienprodukte steht in Wien in § 1 Abs 2; sie gilt für 
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* Art. 1 § 16 Abs 2 nennt für die Bereitstellung kein Einbauzeichen, Art. 1 § 24 Abs 1 Z 6 bestraft die Bereitstellung ohne das erforderliche Zeichen. `bereitstellungOeA` sagt für ein sonst entsprechendes Produkt ohne Zeichen `offen`.
+* Art. 1 § 16 Abs 2 nennt für die Bereitstellung kein Einbauzeichen, Art. 1 § 24 Abs 1 Z 6 bestraft die Bereitstellung und die Verwendung ohne das erforderliche Zeichen. `bereitstellungOeA` sagt für ein sonst entsprechendes Produkt ohne Zeichen `offen`.
+
+## Annahmen
+
+* **Verordnung (EU) 2024/3110** (EUR-Lex, gelesen am 31. Dezember 2026: Art 3, 94 bis 96). Die neue Bauprodukteverordnung gilt
+  seit 8. Jänner 2026 (einzelne Teile seit 7. Jänner 2025, Art 92 ab 8. Jänner 2027) und hebt die Verordnung (EU) Nr. 305/2011
+  auf; ein Teil davon (unter anderem die Art 4 bis 9 und 11 bis 18) gilt bis 8. Jänner 2040 für Produkte unter fortgeltenden
+  harmonisierten Normen und Europäischen Bewertungsdokumenten weiter (Art 95 Abs 3, 4 und 8). Verweise auf die alte Verordnung
+  gelten als Verweise auf die neue (Art 94). Die Pflichten der neuen Verordnung gelten für eine Produktfamilie erst ein Jahr nach
+  dem Durchführungsrechtsakt (Art 95 Abs 9). Angenommen wird: Ob ein Produkt harmonisiert ist, nach welcher der beiden
+  Verordnungen und mit welcher CE-Kennzeichnung, ist Tatsache (Eingabe).
 
 ## Nicht modelliert
 

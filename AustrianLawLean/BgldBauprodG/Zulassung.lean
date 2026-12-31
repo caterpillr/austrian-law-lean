@@ -33,7 +33,17 @@ Zeichen dort für beide Fälle (`bgld_ohne_zeichen_offen`).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* § 2a Abs 2 nennt für die Bereitstellung kein Einbauzeichen, § 26 Abs 1 Z 5 bestraft die Bereitstellung ohne das erforderliche Zeichen. `bereitstellungOeA` sagt für ein sonst entsprechendes Produkt ohne Zeichen `offen`.
+* § 2a Abs 2 nennt für die Bereitstellung kein Einbauzeichen, § 26 Abs 1 Z 5 bestraft die Bereitstellung und die Verwendung ohne das erforderliche Zeichen. `bereitstellungOeA` sagt für ein sonst entsprechendes Produkt ohne Zeichen `offen`.
+
+## Annahmen
+
+* **Verordnung (EU) 2024/3110** (EUR-Lex, gelesen am 31. Dezember 2026: Art 3, 94 bis 96). Die neue Bauprodukteverordnung gilt
+  seit 8. Jänner 2026 (einzelne Teile seit 7. Jänner 2025, Art 92 ab 8. Jänner 2027) und hebt die Verordnung (EU) Nr. 305/2011
+  auf; ein Teil davon (unter anderem die Art 4 bis 9 und 11 bis 18) gilt bis 8. Jänner 2040 für Produkte unter fortgeltenden
+  harmonisierten Normen und Europäischen Bewertungsdokumenten weiter (Art 95 Abs 3, 4 und 8). Verweise auf die alte Verordnung
+  gelten als Verweise auf die neue (Art 94). Die Pflichten der neuen Verordnung gelten für eine Produktfamilie erst ein Jahr nach
+  dem Durchführungsrechtsakt (Art 95 Abs 9). Angenommen wird: Ob ein Produkt harmonisiert ist, nach welcher der beiden
+  Verordnungen und mit welcher CE-Kennzeichnung, ist Tatsache (Eingabe).
 
 ## Nicht modelliert
 
@@ -126,7 +136,8 @@ def zeichenAnbringen (stichtag : Datum) (serie registriert : Bool) (entsprichtGe
     eine Registrierung vor. Nur für Serienprodukte. § 8 Abs 5: Eine in einem anderen Mitgliedstaat oder in der Türkei
     rechtmäßig hergestellte und/oder in Verkehr gebrachte oder in einem EFTA-Staat des EWR rechtmäßig hergestellte Ware
     (`rechtmaessigAusEuTuerkeiEfta`), die mehr als unwesentlich abweicht, wird auch ohne Zulassung registriert, wenn
-    gleichwertige Prüfzeugnisse (Z 1) und die Anforderungen an die baulichen Anlagen (Z 2) vorliegen; die Vorsehung in der
+    gleichwertige Prüfzeugnisse (Z 1) und die Anforderungen an die baulichen Anlagen (Z 2) vorliegen und für sie keine
+    harmonisierte technische Spezifikation besteht (`ohneHarmonisierteSpezifikation`); die Vorsehung in der
     Baustoffliste bleibt nötig (§ 8 Abs 2, Lesart).
 
 @key 20001084/p8/abs2
@@ -138,13 +149,14 @@ def zeichenAnbringen (stichtag : Datum) (serie registriert : Bool) (entsprichtGe
 @nicht-modelliert 20001084/p9/abs4: formlose Mitteilung und Bescheid auf Verlangen
 @key 20001084/p8/abs5
 @key 20001084/p9/abs3 -/
-def registrierungVoraussetzungen (stichtag : Datum) (vorgesehen rechtmaessigAusEuTuerkeiEfta : Bool) (p : Produkt)
+def registrierungVoraussetzungen (stichtag : Datum) (vorgesehen rechtmaessigAusEuTuerkeiEfta ohneHarmonisierteSpezifikation : Bool) (p : Produkt)
     (gleichwertigBestaetigt anforderungenErfuellt : Wertung) : Pruefung :=
   seit registrierungAb stichtag
     (if !p.serie then .nichtGeregelt
     else if vorgesehen then
       ausWertung (Wertung.oder (grundlage p)
-        (Wertung.und (Wertung.ofBool rechtmaessigAusEuTuerkeiEfta) (Wertung.und gleichwertigBestaetigt anforderungenErfuellt)))
+        (Wertung.und (Wertung.ofBool (rechtmaessigAusEuTuerkeiEfta && ohneHarmonisierteSpezifikation))
+          (Wertung.und gleichwertigBestaetigt anforderungenErfuellt)))
     else .nichtErfuellt)
 
 /-- § 15 Abs 4: Höchstens fünf Jahre, ab Erteilung (`beginn`) bzw. ab dem bisherigen Ablauf. `none` vor der
@@ -239,11 +251,16 @@ theorem bgld_ohne_zeichen_offen :
 /-- Ohne die Herkunft des § 8 Abs 5 führt kein Prüfzeugnis zur Registrierung eines wesentlich abweichenden Produkts ohne
     Zulassung, mit ihr schon. -/
 theorem bgld_eu_ware :
-    registrierungVoraussetzungen ⟨2026, 3, 1⟩ true true ⟨true, .nein, false, false⟩ .ja .ja = .erfuellt ∧
-    registrierungVoraussetzungen ⟨2026, 3, 1⟩ true false ⟨true, .nein, false, false⟩ .ja .ja = .nichtErfuellt ∧
-    registrierungVoraussetzungen ⟨2026, 3, 1⟩ true true ⟨true, .nein, false, false⟩ .offen .ja = .offen ∧
-    registrierungVoraussetzungen ⟨2026, 3, 1⟩ false true ⟨true, .ja, true, false⟩ .ja .ja = .nichtErfuellt ∧
-    registrierungVoraussetzungen ⟨2026, 3, 1⟩ true true ⟨false, .ja, false, false⟩ .ja .ja = .nichtGeregelt := by
+    registrierungVoraussetzungen ⟨2026, 3, 1⟩ true true true ⟨true, .nein, false, false⟩ .ja .ja = .erfuellt ∧
+    registrierungVoraussetzungen ⟨2026, 3, 1⟩ true false true ⟨true, .nein, false, false⟩ .ja .ja = .nichtErfuellt ∧
+    registrierungVoraussetzungen ⟨2026, 3, 1⟩ true true true ⟨true, .nein, false, false⟩ .offen .ja = .offen ∧
+    registrierungVoraussetzungen ⟨2026, 3, 1⟩ false true true ⟨true, .ja, true, false⟩ .ja .ja = .nichtErfuellt ∧
+    registrierungVoraussetzungen ⟨2026, 3, 1⟩ true true true ⟨false, .ja, false, false⟩ .ja .ja = .nichtGeregelt := by
+  decide
+
+/-- Gibt es eine harmonisierte technische Spezifikation, führt der Weg des § 8 Abs 5 nicht zur Registrierung. -/
+theorem bgld_eu_ware_harmonisiert :
+    registrierungVoraussetzungen ⟨2026, 3, 1⟩ true true false ⟨true, .nein, false, false⟩ .ja .ja = .nichtErfuellt := by
   decide
 
 end AustrianLawLean.BgldBauprodG.Zulassung

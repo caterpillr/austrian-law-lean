@@ -1,6 +1,7 @@
 import AustrianLawLean.OoeGO.Zustaendigkeit
 import AustrianLawLean.OoeGO.Name
 import AustrianLawLean.OoeGO.Haushalt
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Oö. Gemeindeordnung 1990 ab 1. Jänner 2027: Zuständigkeiten, Ehrungen, Strafe, Veranlagung, Haushalt
@@ -14,7 +15,7 @@ die dortigen Funktionen zu geänderten Wertgrenzen geben ab 1. Jänner 2027 `non
 konsolidiert; ihr Wortlaut steht hier *kursiv* nach dem Landesgesetzblatt. Die Gemeindeordnung gilt nicht für Linz, Wels und Steyr.
 
 Fassung bis 31. Dezember 2026 (RIS, Gesetzesnummer 10000288): § 16 (`LOO40019322`), § 41 (`LOO40001931`), § 56 (`LOO40027107`),
-§ 58 (`LOO40019984`), § 84 (`LOO40020339`), § 92 (`LOO40025960`). Ferner § 1 VStG (`NOR40147705`). CC BY 4.0.
+§ 58 (`LOO40019984`), § 76 (`LOO40025959`), § 84 (`LOO40020339`), § 92 (`LOO40025960`). Ferner § 1 VStG (`NOR40147705`). CC BY 4.0.
 
 Neuer Wortlaut (LGBl. Nr. 121/2026, Art I):
 * **§ 56 Abs 2 (Z 38 bis 40):** In Z 2 wird *100.000* durch *200.000* ersetzt, in Z 3 *500* durch *1.000* und *2.000* durch *4.000*, in
@@ -36,8 +37,10 @@ Neuer Wortlaut (LGBl. Nr. 121/2026, Art I):
   lauten*, *EURIBOR-gebundenen Termineinlagen* sowie *Veranlagungen mit hundertprozentiger Kapitalgarantie* *bei einem befugten
   Kreditinstitut im Sinn der Richtlinie 2013/36/EU […] oder einer öffentlichen Körperschaft mit Sitz in einem Mitgliedstaat des
   Europäischen Wirtschaftsraums*.
-* **§ 92 Abs 9 (Z 66):** *Vor der Vorlage an den Gemeinderat ist für zumindest eine Woche die öffentliche Einsicht in den Entwurf des
-  Rechnungsabschlusses während der Amtsstunden zu ermöglichen*.
+* **§ 76 Abs 3 (Z 59, Voranschlag) und § 92 Abs 9 (Z 66, Rechnungsabschluss):** *Vor der Vorlage an den Gemeinderat … ist für
+  zumindest eine Woche die öffentliche Einsicht in den Entwurf … während der Amtsstunden zu ermöglichen*; *es jedermann, der ein
+  berechtigtes Interesse glaubhaft machen kann, freisteht, gegen den Entwurf innerhalb der Einsichtsfrist schriftliche Einwendungen
+  beim Gemeindeamt einzubringen.*
 * **Art VI Abs 3:** *Kundmachungen, Bekanntmachungen, Veröffentlichungen bzw. Auflagen zur öffentlichen Einsicht, die vor Inkrafttreten
   dieses Landesgesetzes begonnen wurden, sind nach den bisher geltenden Rechtsvorschriften zu beenden.*
 
@@ -70,7 +73,8 @@ Beginn der Auflage (Art VI Abs 3) oder der Tag der Verwendung der Mittel. Art I 
 ## Nicht modelliert
 
 * §§ 5 Abs 1, 13 Abs 2, 16 Abs 7 und 8, 18b, 23 Abs 1 Z 4, 34 Abs 9, 44, 56 Abs 2 Z 4, § 58 Abs 2 Z 4a (Hausordnung), § 69 Abs 3 Z 3, § 73 und § 73b (Verzeichnisse, Begriffe), § 75 Abs 6
-  (entfallen), § 76 (Vorlage, Kundmachung, geheime Abstimmung), § 93 Abs 4, § 101 Abs 2 (Aufhebung nun auch teilweise), § 112.
+  (entfallen), § 76 (außer den Einwendungen nach Abs 3: Vorlage, Kundmachung, geheime Abstimmung), § 93 Abs 4, § 101 Abs 2 (Aufhebung nun auch teilweise), § 112.
+* §§ 76 Abs 3 und 92 Abs 9: ob die Einsicht mindestens eine Woche offen war, und die Behandlung der Einwendungen im Gemeinderat.
 * § 41: die Ersatzfreiheitsstrafe (§ 16 VStG) und die Verjährung.
 * § 78 Z 4: ob nicht verbrauchte Zwölftel in einen späteren Monat mitgenommen werden dürfen.
 * Die Änderung der Stadtstatute (Art III bis V).
@@ -257,7 +261,38 @@ def auflageRechnungsabschluss (beginnAuflage : Datum) (tage : Nat) : Option Bool
   if !Datum.le ⟨2025, 7, 1⟩ beginnAuflage then none
   else some (decide ((if neu beginnAuflage then 7 else 14) ≤ tage))
 
+/-- § 76 Abs 3 und § 92 Abs 9 ab 2027: Sind schriftliche Einwendungen gegen den Entwurf des Voranschlags oder des
+Rechnungsabschlusses rechtzeitig und zulässig? `beginnEinsicht` und `endeEinsicht`: die kundgemachte Einsichtsfrist; `eingelangt`: Tag
+des Einlangens beim Gemeindeamt; `postAufgabe`: Tag der Übergabe an die Post. Ob die Aufgabe zur Post genügt und ob ein Ende an einem
+freien Tag auf den nächsten Werktag rückt, ist nicht geregelt (Lesart: dann offen). Auflagen, die vor 2027 begonnen haben, laufen nach
+altem Recht (Art VI Abs 3): `none`. -/
+def einwendungGegenEntwurf (beginnEinsicht endeEinsicht eingelangt : Datum) (postAufgabe : Option Datum)
+    (berechtigtesInteresse : Wertung) (schriftlich : Bool) : Option Wertung :=
+  if !neu beginnEinsicht then none
+  else if !schriftlich then some .nein
+  else
+    let zeit : Wertung :=
+      if Datum.lt eingelangt beginnEinsicht then .offen
+      else match Fristende.rechtzeitigMitOderOhneVerschiebung endeEinsicht eingelangt with
+        | .nein => if postAufgabe.any (fun a => Datum.le a endeEinsicht) then .offen else .nein
+        | w => w
+    some (Wertung.und berechtigtesInteresse zeit)
+
 /-! ## Sätze und Beispiele -/
+
+/-- Einsicht von Montag, 8. bis Montag, 15. Februar 2027: am letzten Tag rechtzeitig, am 16. nicht; war der Brief rechtzeitig bei
+der Post, ist es offen. Mündlich und ohne berechtigtes Interesse nein. -/
+theorem einwendung_innerhalb_der_einsicht :
+    einwendungGegenEntwurf ⟨2027, 2, 8⟩ ⟨2027, 2, 15⟩ ⟨2027, 2, 15⟩ none .ja true = some .ja ∧
+    einwendungGegenEntwurf ⟨2027, 2, 8⟩ ⟨2027, 2, 15⟩ ⟨2027, 2, 16⟩ none .ja true = some .nein ∧
+    einwendungGegenEntwurf ⟨2027, 2, 8⟩ ⟨2027, 2, 15⟩ ⟨2027, 2, 16⟩ (some ⟨2027, 2, 15⟩) .ja true = some .offen ∧
+    einwendungGegenEntwurf ⟨2027, 2, 8⟩ ⟨2027, 2, 15⟩ ⟨2027, 2, 16⟩ (some ⟨2027, 2, 16⟩) .ja true = some .nein ∧
+    einwendungGegenEntwurf ⟨2027, 2, 8⟩ ⟨2027, 2, 15⟩ ⟨2027, 2, 8⟩ none .ja true = some .ja ∧
+    einwendungGegenEntwurf ⟨2027, 2, 8⟩ ⟨2027, 2, 15⟩ ⟨2027, 2, 7⟩ none .ja true = some .offen ∧
+    einwendungGegenEntwurf ⟨2027, 2, 8⟩ ⟨2027, 2, 15⟩ ⟨2027, 2, 10⟩ none .ja false = some .nein ∧
+    einwendungGegenEntwurf ⟨2027, 2, 8⟩ ⟨2027, 2, 15⟩ ⟨2027, 2, 10⟩ none .nein true = some .nein ∧
+    einwendungGegenEntwurf ⟨2027, 2, 8⟩ ⟨2027, 2, 15⟩ ⟨2027, 2, 10⟩ none .offen true = some .offen ∧
+    einwendungGegenEntwurf ⟨2026, 12, 31⟩ ⟨2027, 1, 15⟩ ⟨2027, 1, 10⟩ none .ja true = none := by decide +kernel
 
 /-- Was bis Ende 2026 der Bürgermeister vergeben durfte, deckt auch die neue Grenze. -/
 theorem buergermeister_grenze_waechst (v b : Nat) (h : Zustaendigkeit.buergermeisterVergibt v b = true) :

@@ -42,14 +42,20 @@ def frei : Zeile → Frei
 /-- Zustellung am 1. Juni 2026: am 15. Juni noch Partei, am 16. Juni nicht mehr. -/
 theorem noestrg_einwendungen_zwei_wochen :
     dauer .einwendungen = .wochen 2 ∧
-    parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ none false true = some nein ∧
-    parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ none false true = some ja := by
+    parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ none none false true = some nein ∧
+    parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ none none false true = some ja := by
   decide
+
+/-- Aufgabe zur Post am letzten Tag (15. Juni 2026), Einlangen am 18. Juni: Die Parteistellung bleibt. -/
+theorem noestrg_einwendungen_postlauf :
+    parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ (some ⟨2026, 6, 18⟩) (some ⟨2026, 6, 15⟩)
+      false true = some nein := by
+  decide +kernel
 
 /-- Antrag am 31. Dezember 2025: Das Modell dieser Zeile sagt nichts. -/
 theorem noestrg_einwendungen_alter_antrag :
     giltAb = ⟨2026, 1, 1⟩ ∧
-    parteistellungErloschen .avg33 beispielKalender ⟨2025, 12, 31⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ none false true = none := by
+    parteistellungErloschen .avg33 beispielKalender ⟨2025, 12, 31⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ none none false true = none := by
   decide
 
 end AustrianLawLean.Alltagsfristen.NOeStrG

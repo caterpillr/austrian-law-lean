@@ -41,7 +41,7 @@ Die Stufen selbst (§ 2) sind als Aufzählung `Stufe` modelliert, ohne die Schwe
 
 ## Rechtsprechung
 
-* Suche (Stand 31. 12. 2026) nach dem Titel „Wiener Sozialbetreuungsberufegesetz“ in VwGH, LVwG, VfGH: keine Rechtssätze im RIS
+* Suche (Stand 31. 12. 2026) nach dem Titel des Gesetzes in VwGH, LVwG, VfGH: keine Rechtssätze im RIS
   zu diesem Gesetz gefunden. Kein Rechtssatz wird hier zitiert.
 
 ## Nicht modelliert

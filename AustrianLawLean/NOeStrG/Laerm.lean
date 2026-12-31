@@ -33,9 +33,11 @@ Zitate:
 * **§ 22 Abs 3:** „Während der Auflegungsfrist kann jedermann bei der Landesregierung schriftlich zu den Entwürfen der Aktionspläne
   Stellung nehmen.“
 
-**Lesart zu § 19 Abs 3:** Die Mitteilung der Feststellungen nach Abs 1 und 2 knüpft an die „in Abs. 1 genannten Terminen“, also
-auch für die zweite Stufe an 2010, 2015, 2020, …, obwohl diese Feststellung nach Abs 2 erst bis 2013 + 5n fällig ist. Welcher
-dieser Termine zur n-ten Feststellung der zweiten Stufe gehört, sagt der Text nicht; `n` zählt in `meldungBis` die Termine des Abs 1.
+**§ 19 Abs 3, zweite Stufe:** Die Mitteilung der Feststellungen nach Abs 1 und 2 knüpft an die „in Abs. 1 genannten Terminen“, also
+an 2010, 2015, 2020, …, während die Feststellung der zweiten Stufe nach Abs 2 erst bis 2013 + 5n fällig ist. Welcher dieser Termine
+zu welcher Feststellung der zweiten Stufe gehört, sagt der Text nicht. `meldungBis` gibt für diese Feststellung daher keinen Tag an:
+Ein gewählter Termin könnte vor der Feststellung liegen. Die §§ 20 Abs 5 und 21 Abs 5 nennen dagegen „Abs. 1 und 2“; ob § 19 Abs 3
+im Landesgesetzblatt anders lautet, wurde nicht geprüft.
 Die Überprüfung der Aktionspläne ‚im Fall von bedeutsamen Entwicklungen‘ (§ 21) ist nicht modelliert. Dass die vier Wochen des
 § 22 Abs 2 ab der Übermittlung laufen und eine längere Frist genügt, ist eine Lesart.
 
@@ -155,17 +157,19 @@ def ersterTermin : Aufgabe → Nat
 def termin (a : Aufgabe) (n : Nat) : Datum :=
   ⟨ersterTermin a + 5 * n, 5, 31⟩
 
-/-- §§ 19 Abs 3, 20 Abs 5, 21 Abs 5: An die Europäische Kommission binnen einem Monat nach dem Termin;
-    für die Feststellungen beider Stufen nach den Terminen des Abs 1.
+/-- §§ 19 Abs 3, 20 Abs 5, 21 Abs 5: An die Europäische Kommission binnen einem Monat nach dem Termin. Für die Feststellung der
+    zweiten Stufe nennt § 19 Abs 3 nur die Termine des Abs 1; welcher davon gemeint ist, sagt der Text nicht (`none`).
 
     @key 20000791/p19/abs3
     @key 20000791/p20/abs5
     Das Ende ist der rechnerische Tag oder, nach der Regel `r` verschoben, der nächste Werktag (der Text sagt dazu nichts).
 
     @key 20000791/p21/abs5 -/
-def meldungBis (r : Regel) (k : Fristkalender) (a : Aufgabe) (n : Nat) : Ende :=
-  let roh := (Datum.plusMonate (termin (if a = .feststellungStufe2 then .feststellungStufe1 else a) n) 1).toTag
-  Ende.aus roh (r.ende k roh).spaet
+def meldungBis (r : Regel) (k : Fristkalender) (a : Aufgabe) (n : Nat) : Option Ende :=
+  if a = .feststellungStufe2 then none
+  else
+    let roh := (Datum.plusMonate (termin a n) 1).toTag
+    some (Ende.aus roh (r.ende k roh).spaet)
 
 /-! ## Auflegung und Stellungnahme (§ 22) -/
 
@@ -254,13 +258,17 @@ example : termin .laermkarte 3 = ⟨2027, 5, 31⟩ ∧ termin .aktionsplan 3 = �
 def beispielKalender : Fristkalender := {}
 
 -- 30. 6. 2012 ist ein Samstag: rechtzeitig bis Freitag, 29. 6., sicher; am Montag, 2. 7., offen.
-example : (meldungBis .avg33 beispielKalender .laermkarte 0).rechtzeitig (⟨2012, 6, 29⟩ : Datum).toTag = ja := by decide
-example : (meldungBis .avg33 beispielKalender .laermkarte 0).rechtzeitig (⟨2012, 7, 2⟩ : Datum).toTag = Wertung.offen := by decide
-example : (meldungBis .avg33 beispielKalender .laermkarte 0).rechtzeitig (⟨2012, 7, 3⟩ : Datum).toTag = nein := by decide
+example : (meldungBis .avg33 beispielKalender .laermkarte 0).map (·.rechtzeitig (⟨2012, 6, 29⟩ : Datum).toTag) = some ja := by decide
+example : (meldungBis .avg33 beispielKalender .laermkarte 0).map (·.rechtzeitig (⟨2012, 7, 2⟩ : Datum).toTag) = some Wertung.offen := by decide
+example : (meldungBis .avg33 beispielKalender .laermkarte 0).map (·.rechtzeitig (⟨2012, 7, 3⟩ : Datum).toTag) = some nein := by decide
 
--- Die Mitteilung der zweiten Stufe hängt an den Terminen des Abs 1 (30. 6. 2025, nicht 2028).
-example : meldungBis .avg33 beispielKalender .feststellungStufe2 3 = meldungBis .avg33 beispielKalender .feststellungStufe1 3 := by
-  decide
+/-- **Zweite Stufe ohne Meldetermin:** Für die Feststellung nach Abs 2 nennt das Gesetz keinen bestimmten Abs-1-Termin. -/
+theorem noe_meldung_stufe2_offen (r : Regel) (k : Fristkalender) (n : Nat) :
+    meldungBis r k .feststellungStufe2 n = none := rfl
+
+-- Erste Stufe: Meldung bis 30. 6. 2025 (Termin 31. 5. 2025).
+example : (meldungBis .avg33 beispielKalender .feststellungStufe1 3).map (·.rechtzeitig (⟨2025, 6, 30⟩ : Datum).toTag) = some ja
+    ∧ (meldungBis .avg33 beispielKalender .aktionsplan 0).map (·.rechtzeitig (⟨2013, 6, 28⟩ : Datum).toTag) = some ja := by decide
 
 example : auflegungAusreichend ⟨2027, 3, 1⟩ ⟨2027, 4, 12⟩ = some ja
     ∧ auflegungAusreichend ⟨2027, 3, 1⟩ ⟨2027, 4, 11⟩ = some Wertung.offen

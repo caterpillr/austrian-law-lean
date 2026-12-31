@@ -8,7 +8,7 @@ import AustrianLawLean.WrBauprodG.Zulassung
 # Fragen: Verwendung, Bereitstellung und Zulassung von Bauprodukten in fünf Ländern
 
 Beispielfragen an die Module `BgldBauprodG.Zulassung`, `NOeBauprodG.Zulassung`, `StmkBauprodG.Zulassung`,
-`VbgBauprodG.Zulassung` und `WrBauprodG.Zulassung`. Die Antworten gelten im Modell (siehe Dateiköpfe). Was in den
+`VbgBauprodG.Zulassung` und `WrBauprodG.Zulassung`. Was in den
 Baustofflisten steht und ob ein Produkt ihnen entspricht, gibt der Aufrufer an; hier jeweils so, wie die Frage es
 beschreibt. Stand: Landesrecht laut RIS am 30. Dezember 2026. Keine Rechtsauskunft. Siehe README.
 -/
@@ -24,7 +24,7 @@ theorem frage_noe_ohne_zeichen_markt :
 
 open AustrianLawLean.BgldBauprodG.Zulassung in
 /-- **Frage:** Sie möchten im Burgenland ein Serienprodukt einbauen, das der Baustoffliste ÖA entspricht, aber kein Einbauzeichen ÜA trägt. Darf es verwendet werden?
-**Antwort:** Offen. Der Satzteil über das Einbauzeichen steht in der Ziffer zur Bautechnischen Zulassung, und ob er auch für Produkte gilt, die dem Regelwerk entsprechen, sagt der Text nicht eindeutig. Verwenden Sie zur Sicherheit ein Produkt mit Zeichen oder fragen Sie die Baubehörde (§ 6 Burgenländisches Bauprodukte- und Marktüberwachungsgesetz 2016). -/
+**Antwort:** Das ist offen. Strafbar ist das Verwenden ohne das erforderliche Zeichen. Der Satzteil über das Einbauzeichen steht in der Ziffer zur Bautechnischen Zulassung, und ob er auch für Produkte gilt, die dem Regelwerk entsprechen, sagt der Text nicht eindeutig. Verwenden Sie zur Sicherheit ein Produkt mit Zeichen oder fragen Sie die Baubehörde (§§ 6 und 26 Abs 1 Z 5 Burgenländisches Bauprodukte- und Marktüberwachungsgesetz 2016). -/
 theorem frage_bgld_ohne_zeichen :
     verwendungOeA ⟨2026, 3, 1⟩ ⟨true, .ja, false, false⟩ = .offen := by
   decide
@@ -72,14 +72,14 @@ theorem frage_wr_zulassung_vertreter :
   decide
 
 open AustrianLawLean.BgldBauprodG.Zulassung in
-/-- **Frage:** Sie führen aus einem anderen EU-Staat ein rechtmäßig in Serie hergestelltes Bauprodukt ein, das von der Baustoffliste ÖA wesentlich abweicht und keine Zulassung hat; akkreditierte Stellen bestätigen gleichwertige Normen, und das Bauwerk erfüllt damit die wesentlichen Anforderungen. Kann es im Burgenland registriert werden?
+/-- **Frage:** Sie führen aus einem anderen EU-Staat ein rechtmäßig in Serie hergestelltes Bauprodukt ein, das von der Baustoffliste ÖA wesentlich abweicht und keine Zulassung hat und für das es keine harmonisierte europäische Vorschrift gibt. Akkreditierte Stellen bestätigen gleichwertige Normen, und das Bauwerk erfüllt damit die wesentlichen Anforderungen. Kann es im Burgenland registriert werden?
 **Antwort:** Ja, wenn die Baustoffliste ÖA für dieses Produkt eine Registrierung vorsieht; dann braucht es keine Bautechnische Zulassung (§ 8 Abs 2 und 5 Burgenländisches Bauprodukte- und Marktüberwachungsgesetz 2016). -/
 theorem frage_bgld_eu_ware :
-    registrierungVoraussetzungen ⟨2026, 3, 1⟩ true true ⟨true, .nein, false, false⟩ .ja .ja = .erfuellt := by
+    registrierungVoraussetzungen ⟨2026, 3, 1⟩ true true true ⟨true, .nein, false, false⟩ .ja .ja = .erfuellt := by
   decide
 
 open AustrianLawLean.NOeBauprodG.Zulassung in
-/-- **Frage:** Sie wollen in Niederösterreich ein Produkt verbauen, für das eine harmonisierte Norm aus der Baustoffliste ÖE gilt, das aber keine CE-Kennzeichnung trägt. Darf es verwendet werden?
+/-- **Frage:** Sie wollen in Niederösterreich ein Produkt verbauen, für das eine harmonisierte Norm aus der Baustoffliste ÖE gilt, das aber keine CE-Kennzeichnung trägt. Die Norm ist nach dem EU-Recht weiter anzuwenden. Darf es verwendet werden?
 **Antwort:** Nein. Solche Produkte dürfen nur mit CE-Kennzeichnung und entsprechend den in der Baustoffliste ÖE kundgemachten Anforderungen verwendet werden (§ 10 NÖ Bauprodukte- und Marktüberwachungsgesetz 2013). -/
 theorem frage_noe_ce_fehlt :
     verwendungOeE ⟨2026, 3, 1⟩ ⟨false, .ja, false⟩ = .nichtErfuellt := by

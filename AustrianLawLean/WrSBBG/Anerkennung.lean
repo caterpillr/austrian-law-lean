@@ -34,7 +34,13 @@ Fassungen sind nicht gelesen. Für § 15 (seit 1. Jänner 2014) gibt es hier kei
 * **Entscheidungsfrist:** Abs 10 setzt die vier Monate („spätestens binnen vier Monaten“). Das Modell gibt `ja` bis zum
   rechnerischen Ende, `nein` nach dem Ende, wenn das Ende nicht auf einen freien Tag rückt, und `offen` dazwischen. Die
   Verschiebung auf einen freien Tag nach § 33 Abs 2 AVG ist eine Lesart (`Grundlagen.Fristende`, `rechtzeitigMitOderOhneVerschiebung`).
-  Eine Rechtsfolge des Versäumens nennt der Text nicht; das Modell sagt nur, ob die Frist gewahrt ist.
+  Eine Rechtsfolge des Versäumens nennt das WSBBG nicht; die Funktion sagt nur, ob die Frist gewahrt ist.
+* **Säumnisbeschwerde:** Entscheidet der Magistrat nicht rechtzeitig, ist eine Säumnisbeschwerde an das Verwaltungsgericht
+  möglich (§ 8 Abs 1 VwGVG: nach Ablauf der gesetzlich vorgesehenen Entscheidungsfrist). Sie wird
+  beim Magistrat eingebracht (§ 12 VwGVG) und ist abzuweisen, wenn die Verzögerung nicht überwiegend auf ein Verschulden
+  der Behörde zurückgeht (§ 8 Abs 1 VwGVG). Der Magistrat kann den Bescheid noch binnen drei Monaten nachholen (§ 16
+  Abs 1 VwGVG). Die vier Monate laufen nach § 16 Abs 10 WSBBG erst ab vollständiger Vorlage der Unterlagen, nicht schon ab
+  dem Antrag (Lesart: die kürzere oder längere Frist des § 8 Abs 1 VwGVG samt ihrem Beginn).
 * **Bedingungen nach Abs 6 sind „wenn“-Sätze:** Eine Anerkennung ist unter die Bedingung eines Lehrgangs oder einer
   Prüfung zu stellen, wenn einer der beiden Fälle vorliegt (lit a: Fächer der eigenen Ausbildung weichen wesentlich ab;
   lit b: der Beruf ist reglementiert, mit einer Tätigkeit, die im Herkunftsstaat nicht zum Berufsbild gehört, und die

@@ -30,6 +30,15 @@ Zitate:
 * **§ 59 Abs 5**: „Die Abfindung beträgt 75 v.H. des Ersatzbetrages, der dem Vertragsbediensteten bei Fortbestand des Dienstverhältnisses bis zum Ablauf des
   Ersatzzeitraumes noch zugestanden wäre.“
 
+## Für wen
+
+Das NÖ LVBG betrifft ältere Dienstverhältnisse. Am 1. Juli 2006 trat das NÖ Landes-Bedienstetengesetz in Kraft (§ 218 Abs 1
+NÖ LBG, `LNO40084496`), das nach seinem § 1 (`LNO40057911`) auch für privatrechtliche Dienstverhältnisse zum Land gilt; wer am 1. Juli
+2006 nach dem NÖ LVBG beschäftigt war, kann in das NÖ LBG wechseln (§ 70a Abs 1 LVBG, `LNO40006175`). Ab welchem Eintrittstag von
+vornherein das NÖ LBG gilt, sagt keine der gelesenen Bestimmungen; welches Gesetz für ein Dienstverhältnis gilt, ist im Dienstvertrag nachzusehen. Wer mit einer
+übernommenen Krankenanstalt zum Land kommt, wird nach § 219 Abs 1 NÖ LBG (`LNO40008139`) Vertragsbediensteter nach dem NÖ LVBG.
+Sonderverträge (§ 3) können abweichen. Das Modell prüft nicht, ob das Gesetz auf eine Person anwendbar ist.
+
 ## Geltungsbeginn
 
 Die Funktionen mit Datum geben vor dem 1. Jänner 2015 `none` (`erfuellt`: `.offen`): Ältere Fassungen führt das RIS nicht. Die Frist des § 58 Abs 1 ist eine vertragsrechtliche Frist
@@ -61,6 +70,9 @@ Abgefragt am 31. Dezember 2026 mit ‚NÖ LVBG §58‘ (Justiz zwei, Vwgh kein R
 * § 58 Abs 2 (Überstellung), Abs 5 (Anpassung der Ausgleichszulage, auch bei der erstmaligen Ermittlung), Abs 6 (Beschäftigungsausmaß, Urlaub, Dienstverhinderung).
 * § 59 Abs 4 ‚§ 27 Abs 1 gilt sinngemäß‘ (Teilbeschäftigung): Die Beträge gelten für Vollbeschäftigte. Die Dienstzeit und die Entlohnungsgruppe sind Eingaben.
 * Vertragslehrer des Entlohnungsschemas II L sind nach § 69 Abs 5 NÖ LVBG von § 59 ausgenommen (Eingaben `lehrerZweiIL`, `dienstbeginn`).
+* § 46 Abs 2 und 3 (anderer Aufgabenkreis auf Antrag oder Angebot bei herabgesetzter Leistungsfähigkeit, ab dem 55. bzw. 50.
+  Lebensjahr; nur in der Fassung bis 31. Dezember 2026). Ab 1. Jänner 2027 gilt § 46 in neuer Fassung, die diese Absätze nicht
+  mehr enthält. Nicht modelliert.
 * Ein Sondervertrag (§ 3 NÖ LVBG) kann abweichen.
 -/
 
