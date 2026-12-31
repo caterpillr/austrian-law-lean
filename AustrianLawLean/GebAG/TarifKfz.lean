@@ -30,7 +30,7 @@ Abgefragt am 31. 12. 2026 (`ris.py judikatur "GebAG §48"`: Justiz kein Rechtssa
 
 ## Befunde
 
-* Die Wertstufen der Z 3 sind Sprünge: Ein Cent mehr Wert kann rund 40 bis 80 Euro mehr Gebühr bedeuten (`wert_monoton`).
+* Die Wertstufen der Z 3 sind Sprünge: Ein Cent mehr Wert kann rund 40 bis 80 Euro mehr Gebühr bedeuten (`wert_sprung`).
 
 ## Nicht modelliert
 
@@ -39,14 +39,15 @@ Abgefragt am 31. 12. 2026 (`ris.py judikatur "GebAG §48"`: Justiz kein Rechtssa
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 48 GebAG: Kfz-Sachverständige: Zustand, Schaden, Wert, Unfallhergang | `wert_monoton`, `unfall_doppelt`
+-- Modultabelle: § 48 GebAG: Kfz-Sachverständige: Zustand, Schaden, Wert, Unfallhergang | `wert_sprung`, `unfall_doppelt`
 
 namespace AustrianLawLean.GebAG.TarifKfz
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.GebAG.Sachverstaendige (inkraftBetraege)
-open AustrianLawLean.GebAG.TarifUntersuchung (ab2024 mitZuschlag)
+open AustrianLawLean.GebAG.TarifUntersuchung (ab2024 mitZuschlag Gebuehr flach_monoton)
+open AustrianLawLean.Grundlagen.WertungSchnittstelle (Monoton)
 
 /-! ## Z 1 und 2: Zustand und Schaden -/
 
@@ -76,7 +77,7 @@ def zustand (stichtag : Tag) (f : Fahrzeug) : Option Nat := ab2024 stichtag f.ce
 
 /-- **§ 48 Z 2:** Ausmaß und Höhe eines Schadens: die Gebühr der Z 1 und 13,90 Euro Zuschlag.
 
-@key 10002337/p48/t1 -/
+@key 10002337/p48/z1 -/
 def schaden (stichtag : Tag) (f : Fahrzeug) : Option Nat := ab2024 stichtag (f.cent + 1390)
 
 example : zustand (tagNr 2026 3 1) .pkw = some 6790 ∧ schaden (tagNr 2026 3 1) .pkw = some 8180 ∧ schaden (tagNr 2023 12 31) .pkw = none := by decide
@@ -107,6 +108,9 @@ theorem wert_monoton (a b : Nat) (h : a ≤ b) : wertCent a ≤ wertCent b := by
   repeat' split
   all_goals omega
 
+/-- **Ein Cent mehr Wert:** an der ersten Grenze 40,40 Euro, an der vorletzten 81,20 Euro mehr. -/
+theorem wert_sprung : wertCent 73001 = wertCent 73000 + 4040 ∧ wertCent 3634001 = wertCent 3634000 + 8120 := by decide
+
 example : wertCent 500000 ≤ wertCent 4000000 := wert_monoton _ _ (by decide)
 
 example : wertCent 73000 = 8150 ∧ wertCent 73001 = 12190 ∧ wertCent 363000 = 12190 ∧ wertCent 363001 = 16280 ∧ wertCent 727000 = 16280 ∧
@@ -116,25 +120,35 @@ example : wertCent 73000 = 8150 ∧ wertCent 73001 = 12190 ∧ wertCent 363000 =
 /-! ## Z 5: Unfall -/
 
 /-- **§ 48 Z 5:** Ursachen und Hergang eines Verkehrsunfalls nach der Zahl der Beteiligten (1, 2, drei oder mehr), bei besonderer Schwierigkeit
-das Doppelte. `none` ohne Beteiligten oder bei offener Schwierigkeit.
+das Doppelte. `keinPosten` ohne Beteiligten.
 
 @key 10002337/p48/z5
 @key 10002337/p48/litd -/
-def unfall (stichtag : Tag) (beteiligte : Nat) (besondersSchwierig : Wertung) : Option Nat :=
-  if beteiligte = 0 then none
+def unfall (stichtag : Tag) (beteiligte : Nat) (besondersSchwierig : Wertung) : Gebuehr :=
+  if stichtag < inkraftBetraege then .nichtErfasst
+  else if beteiligte = 0 then .keinPosten
   else
     let g := if beteiligte = 1 then 6790 else if beteiligte = 2 then 13560 else 16280
     match besondersSchwierig with
-    | .ja => ab2024 stichtag (2 * g)
-    | .nein => ab2024 stichtag g
-    | .offen => none
+    | .ja => .betrag (2 * g)
+    | .nein => .betrag g
+    | .offen => .offen
+
+theorem unfall_monoton (t : Tag) (n : Nat) : Monoton (unfall t n) := by
+  apply flach_monoton
+  by_cases h : t < inkraftBetraege
+  · exact Or.inr (by simp [unfall, h])
+  by_cases h2 : n = 0
+  · exact Or.inr (by simp [unfall, h, h2])
+  · exact Or.inl (by simp [unfall, h, h2])
 
 /-- **Besonders schwierig:** genau das Doppelte. -/
 theorem unfall_doppelt (t : Tag) (n : Nat) : unfall t n .ja = (unfall t n .nein).map (2 * ·) := by
-  by_cases h : n = 0 <;> by_cases h2 : t < inkraftBetraege <;> simp [unfall, ab2024, h, h2]
+  by_cases h : n = 0 <;> by_cases h2 : t < inkraftBetraege <;> simp [unfall, Gebuehr.map, h, h2]
 
-example : unfall (tagNr 2026 3 1) 1 .nein = some 6790 ∧ unfall (tagNr 2026 3 1) 2 .nein = some 13560 ∧ unfall (tagNr 2026 3 1) 3 .nein = some 16280 ∧
-    unfall (tagNr 2026 3 1) 7 .nein = some 16280 ∧ unfall (tagNr 2026 3 1) 2 .ja = some 27120 ∧ unfall (tagNr 2026 3 1) 2 .offen = none ∧
-    unfall (tagNr 2026 3 1) 0 .nein = none ∧ unfall (tagNr 2023 12 31) 2 .nein = none := by decide
+example : unfall (tagNr 2026 3 1) 1 .nein = .betrag 6790 ∧ unfall (tagNr 2026 3 1) 2 .nein = .betrag 13560 ∧
+    unfall (tagNr 2026 3 1) 3 .nein = .betrag 16280 ∧ unfall (tagNr 2026 3 1) 7 .nein = .betrag 16280 ∧
+    unfall (tagNr 2026 3 1) 2 .ja = .betrag 27120 ∧ unfall (tagNr 2026 3 1) 2 .offen = .offen ∧
+    unfall (tagNr 2026 3 1) 0 .offen = .keinPosten ∧ unfall (tagNr 2023 12 31) 2 .nein = .nichtErfasst := by decide
 
 end AustrianLawLean.GebAG.TarifKfz

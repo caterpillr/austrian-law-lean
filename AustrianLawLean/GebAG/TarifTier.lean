@@ -49,7 +49,8 @@ namespace AustrianLawLean.GebAG.TarifTier
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.GebAG.Sachverstaendige (inkraftBetraege)
-open AustrianLawLean.GebAG.TarifUntersuchung (ab2024 ab2024_seit mitZuschlag)
+open AustrianLawLean.GebAG.TarifUntersuchung (ab2024 ab2024_seit mitZuschlag Gebuehr flach_monoton)
+open AustrianLawLean.Grundlagen.WertungSchnittstelle (Monoton)
 
 /-! ## Z 1: körperliche Untersuchung -/
 
@@ -126,7 +127,8 @@ def schweinePauschale (stueck : Nat) : Option Nat :=
   else some (119250 + (stueck - 1) / 1000 * 13560)
 
 /-- **§ 46 Abs 1 Z 2 lit c:** Geflügel: 100 bis 200 und 201 bis 1 000 Stück Pauschalen; 1 001 bis 10 000 die zuletzt genannte Gebühr plus 67,90
-je weiteres angefangenes Tausend; darüber zusätzlich 49 Euro je darüberliegendes angefangenes Tausend (**Lesart:** die Zuschläge summieren sich).
+je weiteres angefangenes Tausend; darüber zusätzlich 49 Euro je darüberliegendes angefangenes Tausend (**Lesart:** die Zuschläge summieren sich,
+`gefluegel_zuschlaege_summiert`).
 Unter 100 Stück `none`. -/
 def gefluegelPauschale (stueck : Nat) : Option Nat :=
   if stueck < 100 then none
@@ -134,6 +136,11 @@ def gefluegelPauschale (stueck : Nat) : Option Nat :=
   else if stueck ≤ 1000 then some 18980
   else if stueck ≤ 10000 then some (18980 + (stueck - 1) / 1000 * 6790)
   else some (18980 + 9 * 6790 + (stueck - 9001) / 1000 * 4900)
+
+/-- **Die Lesart zum Geflügel:** Bei 11 001 Stück gibt das Modell 898,90 Euro. Träte oberhalb von 10 000 Stück der Zuschlag von 49 Euro an die
+Stelle der Zuschläge von 67,90 Euro, wären es nur 287,80 Euro. -/
+theorem gefluegel_zuschlaege_summiert :
+    gefluegelPauschale 11001 = some 89890 ∧ 18980 + 2 * 4900 = 28780 := by decide
 
 /-- **§ 46 Abs 1 Z 2 lit b und c mit Z 3:** Die Pauschale mit dem Faktor der Begründung. -/
 def massentier (stichtag : Tag) (gefluegel : Bool) (b : Begruendung) (stueck : Nat) : Option Nat :=
@@ -153,7 +160,7 @@ example : gefluegelPauschale 99 = none ∧ gefluegelPauschale 200 = some 13560 �
 example : massentier (tagNr 2026 3 1) true .eingehend 100 = some 20340 ∧ massentier (tagNr 2026 3 1) false .einfach 10 = none ∧
     massentier (tagNr 2023 12 31) false .einfach 100 = none ∧ massenJeTier (tagNr 2026 3 1) .besonders 5 = some 22000 := by decide
 
-/-- **Mehr Schweine, Schafe oder Ziegen nie billiger:** Die Pauschale steigt mit dem Bestand (ab 50 Stück).
+/-- **Mehr Schweine, Schafe oder Ziegen nie billiger:** Die Pauschale sinkt mit wachsendem Bestand nie (ab 50 Stück).
 
 @key 10002337/p46/abs1/z2/s1 -/
 theorem schweine_monoton (a b x y : Nat) (h : a ≤ b) (ha : schweinePauschale a = some x) (hb : schweinePauschale b = some y) : x ≤ y := by
@@ -189,22 +196,30 @@ def oeffnungCent : Kadaver → Begruendung → Nat
   | .klein, .einfach => 2760 | .klein, .eingehend => 6790 | .klein, .besonders => 10860
   | .gefluegel, .einfach => 2760 | .gefluegel, .eingehend => 4090 | .gefluegel, .besonders => 6790
 
-/-- **Z 4 mit lit dd:** Bei erschwerenden äußeren Umständen das Eineinhalbfache; offen: `none`.
+/-- **Z 4 mit lit dd:** Bei erschwerenden äußeren Umständen das Eineinhalbfache.
 
 @key 10002337/p46/abs1/z4 -/
-def leichenoeffnung (stichtag : Tag) (k : Kadaver) (b : Begruendung) (erschwerend : Wertung) : Option Nat :=
-  match erschwerend with
-  | .ja => ab2024 stichtag (oeffnungCent k b * 3 / 2)
-  | .nein => ab2024 stichtag (oeffnungCent k b)
-  | .offen => none
+def leichenoeffnung (stichtag : Tag) (k : Kadaver) (b : Begruendung) (erschwerend : Wertung) : Gebuehr :=
+  if stichtag < inkraftBetraege then .nichtErfasst
+  else match erschwerend with
+    | .ja => .betrag (oeffnungCent k b * 3 / 2)
+    | .nein => .betrag (oeffnungCent k b)
+    | .offen => .offen
+
+theorem leichenoeffnung_monoton (t : Tag) (k : Kadaver) (b : Begruendung) : Monoton (leichenoeffnung t k b) := by
+  apply flach_monoton
+  by_cases h : t < inkraftBetraege
+  · exact Or.inr (by simp [leichenoeffnung, h])
+  · exact Or.inl (by simp [leichenoeffnung, h])
 
 /-- Eine eingehendere Begründung bringt nie weniger. -/
 theorem oeffnung_steigt (k : Kadaver) : oeffnungCent k .einfach < oeffnungCent k .eingehend ∧ oeffnungCent k .eingehend < oeffnungCent k .besonders := by
   cases k <;> decide
 
-example : leichenoeffnung (tagNr 2026 3 1) .gross .einfach .nein = some 13560 ∧ leichenoeffnung (tagNr 2026 3 1) .gross .einfach .ja = some 20340 ∧
-    leichenoeffnung (tagNr 2026 3 1) .klein .besonders .offen = none ∧ leichenoeffnung (tagNr 2023 12 31) .gefluegel .einfach .nein = none := by
-  decide
+example : leichenoeffnung (tagNr 2026 3 1) .gross .einfach .nein = .betrag 13560 ∧
+    leichenoeffnung (tagNr 2026 3 1) .gross .einfach .ja = .betrag 20340 ∧
+    leichenoeffnung (tagNr 2026 3 1) .klein .besonders .offen = .offen ∧
+    leichenoeffnung (tagNr 2023 12 31) .gefluegel .einfach .nein = .nichtErfasst := by decide
 
 /-! ## Z 5 bis 13: übrige Posten -/
 
