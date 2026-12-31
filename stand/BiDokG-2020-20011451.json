@@ -1,0 +1,61 @@
+{
+  "gesetzesnummer": "20011451",
+  "indizes": [
+    "70/01 Schulverwaltung, Schulaufsicht"
+  ],
+  "normen": [
+    {
+      "kurz": "BiDokG 2020",
+      "gesetzesnummer": "20011451",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40269769",
+      "hash": "sha256:5c575d891bbaa815e604e2c3f679c2086947b946a9b17b66b60c1e00edb8bcbf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BiDokG/Loeschfristen.lean"
+      ],
+      "notiz": "Abs 7 und 8 modelliert; wortgleich seit 8. 1. 2021",
+      "historisch": [
+        "NOR40230940",
+        "NOR40264679"
+      ]
+    },
+    {
+      "kurz": "BiDokG 2020",
+      "gesetzesnummer": "20011451",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40269775",
+      "hash": "sha256:74d848de1c51fc7b0cc94063ffaa37751d2abdd94eb25e49fc5e3c6bca085640",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BiDokG/Loeschfristen.lean"
+      ],
+      "notiz": "Abs 11 modelliert; Fristen seit 8. 1. 2021 gleich (damals Abs 10)",
+      "historisch": [
+        "NOR40230947"
+      ]
+    },
+    {
+      "kurz": "BiDokG 2020",
+      "gesetzesnummer": "20011451",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40269771",
+      "hash": "sha256:77e12f4707c8326c9cad20c0ac17bbacd0acf69621c403688cd3d078f2c4a6ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BiDokG/Loeschfristen.lean"
+      ],
+      "historisch": [
+        "NOR40230943",
+        "NOR40264682"
+      ],
+      "notiz": "Abs 2 modelliert; Löschen auf Antrag seit 23. 7. 2024"
+    }
+  ]
+}
