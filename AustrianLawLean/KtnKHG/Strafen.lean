@@ -53,7 +53,11 @@ inductive Hoechstbetrag where
   | offen
   deriving DecidableEq, Repr
 
-/-- Der Höchstbetrag für eine Tat am Tag `stichtag`. Bis 31. 12. 2000 ist die Fassung nicht gelesen (`offen`). -/
+/-- Der Höchstbetrag für eine Tat am Tag `stichtag`. Bis 31. 12. 2000 ist die Fassung nicht gelesen (`offen`).
+
+@key 10000076/p9/abs2
+@key 10000076/anl1/abs2
+@nicht-modelliert 10000076/p9/abs1: Tatbestände, die die Behörde im Einzelfall prüft -/
 def hoechstbetrag (stichtag : Datum) : Hoechstbetrag :=
   if Datum.le stichtag ⟨2000, 12, 31⟩ then .offen
   else if Datum.le stichtag ⟨2001, 12, 31⟩ then .schilling 30000

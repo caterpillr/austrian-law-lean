@@ -47,6 +47,20 @@ Am 31. Dezember 2026 im RIS nach den Normen ‚K-KHG‘ und ‚Kärntner Katastr
 * § 2b (Abfallentsorgungseinrichtungen): Abs 3 verweist auf § 2a Abs 5 und 6 (sechs Wochen, drei Jahre); der Verweis ist nicht gesondert modelliert.
 -/
 
+/-! ## Stellen ohne Modell
+
+@nicht-modelliert 10000076/p2a/abs2: Zwecke des Plans, keine Frist und keine Rechtsfolge
+@nicht-modelliert 10000076/p2a/abs3: Inhalt des Plans
+@nicht-modelliert 10000076/p2a/abs4/satz1: „angemessene Frist“ vor der Inbetriebnahme, ohne Tag
+@nicht-modelliert 10000076/p2a/abs4/satz3-4: Abstimmung mit anderen Betrieben und Behörden, keine Frist
+@nicht-modelliert 10000076/p2a/abs5/satz2-4: Kundmachung der Auflage, Stellungnahmen und ihre Berücksichtigung; die Dauer rechnet `auflageReicht`
+@nicht-modelliert 10000076/p2a/abs6/satz2-3: Inhalt der Überprüfung und Verfahren bei wesentlichen Änderungen
+@nicht-modelliert 10000076/p2a/abs7: Ermessensentscheidung der Behörde
+@nicht-modelliert 10000076/anl1/abs1: Tag des Inkrafttretens der Novellen
+@nicht-modelliert 10000076/anl1/abs3/satz1: Frist 1. 2. 2001 für Bestandsbetriebe, abgelaufen und vor der gelesenen Fassung des § 2a
+@nicht-modelliert 10000076/anl1/abs4: Umsetzungshinweis
+-/
+
 -- Modultabelle: K-KHG § 2a Abs 4 bis 6, Anl. 1 Art II (externe Notfallpläne: Fristen und Auflage) | `planRechtzeitig`, `informationenFrist`
 
 namespace AustrianLawLean.KtnKHG.Notfallplaene
@@ -64,28 +78,40 @@ def vorFassung (d : Datum) : Bool := Datum.lt d fassungInkraft
 def planFristEnde (uebermittlung : Datum) : Datum := uebermittlung.plusJahre 2
 
 /-- Ist der externe Notfallplan rechtzeitig, wenn er am Tag `erstellt` vorliegt? `ja` bis zum rechnerischen Ende, `offen` bis zum verschobenen
-(auch wegen Frühjahr 2020), danach `nein`. Vor der gelesenen Fassung `offen`. -/
+(auch wegen Frühjahr 2020), danach `nein`. Vor der gelesenen Fassung `offen`.
+
+@key 10000076/p2a/abs1 -/
 def planRechtzeitig (uebermittlung erstellt : Datum) : Wertung :=
   if vorFassung uebermittlung then .offen
   else GrundverkehrFrist.behoerdenfrist uebermittlung (planFristEnde uebermittlung) erstellt
 
 /-- Anl. 1 Art II Abs 2 und 3 (LGBl. Nr. 40/2015): die Informationen für Betriebe, die am 1. Juni 2015 bestanden, bis 1. Juni 2016.
 `none` bei anderen Betrieben: Für neu in Betrieb gehende gilt § 2a Abs 4 erster Satz ohne festen Tag; entsteht die Planpflicht erst nach der
-Inbetriebnahme, gilt der zweite Satz (`informationenFristSpaeter`). -/
+Inbetriebnahme, gilt der zweite Satz (`informationenFristSpaeter`).
+
+@key 10000076/anl1/abs3/satz2 -/
 def informationenFrist (bestehend : Bool) : Option Datum :=
   if bestehend then some ⟨2016, 6, 1⟩ else none
 
-/-- § 2a Abs 4 zweiter Satz: „längstens innerhalb von zwei Jahren nach dem Zeitpunkt, ab dem Abs. 1 auf den Betrieb anzuwenden ist“. -/
+/-- § 2a Abs 4 zweiter Satz: „längstens innerhalb von zwei Jahren nach dem Zeitpunkt, ab dem Abs. 1 auf den Betrieb anzuwenden ist“.
+
+@key 10000076/p2a/abs4/satz2 -/
 def informationenFristSpaeter (anwendungAb : Datum) : Datum := anwendungAb.plusJahre 2
 
-/-- § 2a Abs 5 „mindestens sechs Wochen“ (42 Tage, beide Auflagetage mitgezählt, Lesart). Vor der gelesenen Fassung `offen`. -/
+/-- § 2a Abs 5 „mindestens sechs Wochen“ (42 Tage, beide Auflagetage mitgezählt, Lesart). Vor der gelesenen Fassung `offen`, ebenso bei einem letzten
+Tag vor dem ersten.
+
+@key 10000076/p2a/abs5/satz1 -/
 def auflageReicht (erster letzter : Datum) : Wertung :=
-  if vorFassung erster then .offen
+  if vorFassung erster || Datum.lt letzter erster then .offen
   else if Datum.le (erster.plusTage 41) letzter then .ja else .nein
 
-/-- § 2a Abs 6: „höchstens drei Jahre“ als Obergrenze des Abstands zur letzten Überprüfung. -/
+/-- § 2a Abs 6: „höchstens drei Jahre“ als Obergrenze des Abstands zur letzten Überprüfung. `ja` heißt nur: der Höchstabstand ist eingehalten;
+„angemessen“ und wesentliche Änderungen des Betriebes können früher verpflichten. Ein Tag vor der letzten Überprüfung: `offen`.
+
+@key 10000076/p2a/abs6/satz1 -/
 def ueberpruefungInFrist (letzte heute : Datum) : Wertung :=
-  if vorFassung letzte then .offen
+  if vorFassung letzte || Datum.lt heute letzte then .offen
   else GrundverkehrFrist.behoerdenfrist letzte (letzte.plusJahre 3) heute
 
 /-! ## Beispiele -/
@@ -118,5 +144,9 @@ example : auflageReicht ⟨2026, 1, 1⟩ ⟨2026, 2, 11⟩ = .ja := by decide +k
 example : ueberpruefungInFrist ⟨2024, 3, 1⟩ ⟨2027, 3, 1⟩ = .ja := by decide +kernel
 
 example : ueberpruefungInFrist ⟨2024, 3, 1⟩ ⟨2027, 3, 2⟩ = .nein := by decide +kernel
+
+-- Verkehrte Reihenfolge der Tage: `offen`.
+example : auflageReicht ⟨2026, 2, 11⟩ ⟨2026, 2, 10⟩ = .offen ∧ auflageReicht ⟨2026, 2, 11⟩ ⟨2026, 2, 11⟩ = .nein ∧
+    ueberpruefungInFrist ⟨2024, 3, 1⟩ ⟨2024, 2, 29⟩ = .offen ∧ ueberpruefungInFrist ⟨2024, 3, 1⟩ ⟨2024, 3, 1⟩ = .ja := by decide +kernel
 
 end AustrianLawLean.KtnKHG.Notfallplaene

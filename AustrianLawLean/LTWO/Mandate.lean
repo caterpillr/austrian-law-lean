@@ -55,7 +55,7 @@ Salzburger und Kärntner Wahlzahl nach dem Wortlaut 1.
 
 Die Verteilung der Mandate auf die Wahlkreise (Verhältniszahl, Dezimalreste; Salzburg § 2, Kärnten § 2b, Tirol Wahlkreis-Mandate),
 das zweite Ermittlungsverfahren (Salzburg § 93 Abs 3: Divisorreihe; Tirol § 68 Abs 4, 5; Kärnten § 82a Abs 3, Restmandate in
-Wahlkreisverbänden), die Bewerberzuweisung (Salzburg § 88, Vorzugsstimmen), die Pflicht zu einem Bezirks- und
+Wahlkreisverbänden), die Bewerberzuweisung (Salzburg § 88, Vorzugsstimmen: `SbgLTWO.Stimmzettel.zuweisung`), die Pflicht zu einem Bezirks- und
 Landeswahlvorschlag (Salzburg § 92 Abs 1 Eingang).
 
 -/

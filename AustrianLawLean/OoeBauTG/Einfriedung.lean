@@ -36,8 +36,7 @@ Vorausgesetzt ist, dass für das Vorhaben auch die Oö. Bauordnung 1994 gilt (§
 ## Geltungsbeginn
 
 § 49 gilt in der geltenden Fassung seit 1. September 2021, in der Vorfassung seit 1. Juli 2013. Die Höhe ist in der Vorfassung über dem
-höher gelegenen Gelände zu messen; die Eingabe `hoeheCm` ist jeweils nach der am Stichtag geltenden Messweise anzugeben. Das
-Übergangsrecht der Novelle 56/2021 (anhängige Verfahren) ist nicht gelesen.
+höher gelegenen Gelände zu messen; die Eingabe `hoeheCm` ist jeweils nach der am Stichtag geltenden Messweise anzugeben. Übergangsrecht: Beim Inkrafttreten der Novelle LGBl. Nr. 56/2021 (1. September 2021) anhängige individuelle Verwaltungsverfahren sind nach den bisherigen Vorschriften weiterzuführen (Art II Abs 2); das Modell rechnet nach dem Stichtag und bildet das nicht ab.
 
 ## Rechtsprechung
 

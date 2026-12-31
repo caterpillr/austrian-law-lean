@@ -21,7 +21,7 @@ Zitate (wörtlich, Fassung seit 1. August 2026):
 
 Drei Fassungen mit verschiedenen Ziffern und Strafrahmen. Der Stichtag ist der Tag der Tat; bei einem Dauerdelikt das Ende des
 rechtswidrigen Zustands (Lesart). Nach § 1 Abs 2 VStG gilt das für den Täter günstigere Recht zur Zeit der Entscheidung erster Instanz;
-die Verschärfung 2026 (Mindeststrafe) ist nicht günstiger, die frühere Obergrenze von 36 000 Euro kann günstiger sein. Das Modell
+die Verschärfung 2026 (Mindeststrafe) ist nicht günstiger (beim Inkrafttreten der Novelle LGBl. Nr. 59/2026 anhängige Verwaltungsstrafverfahren sind nach den bisherigen Vorschriften weiterzuführen, Art II Abs 2), die frühere Obergrenze von 36 000 Euro kann günstiger sein. Das Modell
 rechnet mit dem Recht der Tatzeit.
 
 ## Annahmen

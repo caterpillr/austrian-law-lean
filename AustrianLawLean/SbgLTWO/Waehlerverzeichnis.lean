@@ -66,6 +66,29 @@ Die Führung der Verzeichnisse und Muster (§ 23), Abschriften der Auslandsevide
 die Online-Prüfung nach § 25 Abs 3 in der Fassung 2027; die Wiederholungswahl nach Aufhebung (§§ 103 bis 105: altes
 Verzeichnis unverändert); ob die Frist des § 22a Abs 6 die Einsicht überdauert; das Schriftformerfordernis des Antrags
 nach § 22a Abs 3.
+
+@nicht-modelliert p22a/abs1: Führung der Auslandsevidenz durch den Bürgermeister
+@nicht-modelliert p22a/abs2: Inhalt der Evidenz
+@nicht-modelliert p22a/abs3/s1: schriftliche Verständigung bei Ablehnung, ohne Frist
+@nicht-modelliert p22a/abs4/satz3-4: Verständigung von der Streichung, ohne Frist
+@nicht-modelliert p22a/abs5: amtswegige Wahlkarte, Antrag jederzeit widerrufbar; Mitteilungspflicht ohne Frist
+@nicht-modelliert p22a/abs7: Einsicht in die Evidenz
+@nicht-modelliert p22a/abs8: Abschriften für Parteien und ihre Verwendung
+@nicht-modelliert p24/abs2: nur eine Eintragung und Streichung der Doppeleintragung mit Verständigung, ohne Frist
+@nicht-modelliert p25/abs1/satz2: an freien Tagen kann die Einsicht unterbleiben; die Tage zählen trotzdem (Annahme 1)
+@nicht-modelliert p25/abs2: Kundmachung der Auflage
+@nicht-modelliert p25/abs3: Einsicht und Auskünfte
+@nicht-modelliert p25/abs4: Änderungen des Verzeichnisses nur im Berichtigungsverfahren
+@nicht-modelliert p27/abs2/satz2: Druckkosten ohne Betrag
+@nicht-modelliert p27/abs3: Art der Ausfolgung
+@nicht-modelliert p27/abs4: Pflichten der Empfänger
+@nicht-modelliert p27/abs5: Nachträge
+@nicht-modelliert p30/abs1/satz2: Befangenheit nach § 7 AVG, Wertung
+@nicht-modelliert p30/abs2: unverzügliche Zustellung, ohne Tag
+@nicht-modelliert p30/abs3: Richtigstellung nach Rechtskraft
+@nicht-modelliert p31/abs3: Verweis auf §§ 28 Abs 2 bis 4 und 30 Abs 2 und 3
+@nicht-modelliert p110/abs1/satz3: Behörden stellen den Dienst sicher
+@nicht-modelliert p110/abs2: Postlauf zählt; die Funktionen lesen das Einlangen
 -/
 
 -- Modultabelle: §§ 22a, 24, 25, 27, 28, 29, 30, 31 Salzburger Landtagswahlordnung 1998 (Wählerverzeichnis, bis 2026 und ab 2027) | `antrag_nach_einsicht_unzulaessig`, `abschriften_spaeter_ab_2027`, `evidenz_nach_zehn_jahren_nie`
@@ -112,6 +135,8 @@ structure Auslandsantrag where
   imAusland : Bool
   /-- Vom Wahlrecht ausgeschlossen. -/
   ausgeschlossen : Bool
+  /-- Der Antrag ist schriftlich gestellt. -/
+  schriftlich : Bool
 
 /-- Sind seit der Verlegung höchstens zehn Jahre vergangen (Tag `d`)? -/
 def innerhalbZehnJahre (verlegung d : Datum) : Bool := Datum.le d (verlegung.plusJahre 10)
@@ -126,41 +151,58 @@ def vierzehnGegenlesart (geburt : Datum) (jahr : Nat) : Bool := Datum.vollendetA
 
 /-- Die übrigen Voraussetzungen des § 22a Abs 3, ohne das Alter. -/
 def uebrigeVoraussetzungen (a : Auslandsantrag) : Bool :=
-  a.staatsbuerger && innerhalbZehnJahre a.verlegung a.antrag && a.wohnsitzInDieserGemeinde && a.letzterInOesterreich &&
+  a.schriftlich && a.staatsbuerger && innerhalbZehnJahre a.verlegung a.antrag && a.wohnsitzInDieserGemeinde && a.letzterInOesterreich &&
     a.imAusland && !a.ausgeschlossen
 
-/-- § 22a Abs 3: Ist die Person auf ihren Antrag einzutragen? `none`: vor der modellierten Fassung, Eintragungsjahr vor
+/-- Widersprechen sich die Tage des Antrags? Geburt oder Verlegung nach dem Antrag, Verlegung vor der Geburt. -/
+def tageUnmoeglich (a : Auslandsantrag) : Bool :=
+  Datum.lt a.antrag a.geburt || Datum.lt a.antrag a.verlegung || Datum.lt a.verlegung a.geburt
+
+/-- § 22a Abs 3: Ist die Person auf ihren schriftlichen Antrag einzutragen? `none`: vor der modellierten Fassung, unmögliche Tage, Eintragungsjahr vor
 dem Antrag, oder alles andere liegt
-vor und nur die beiden Lesarten zum Alter gehen auseinander. -/
+vor und nur die beiden Lesarten zum Alter gehen auseinander.
+
+@key p22a/abs3 -/
 def einzutragen (a : Auslandsantrag) : Option Bool :=
-  if !abGeltungsbeginn a.antrag || decide (a.eintragungsjahr < a.antrag.jahr) then none
+  if !abGeltungsbeginn a.antrag || decide (a.eintragungsjahr < a.antrag.jahr) || tageUnmoeglich a then none
   else if !uebrigeVoraussetzungen a then some false
   else if vierzehnVorJahresbeginn a.geburt a.eintragungsjahr then some true
   else if vierzehnGegenlesart a.geburt a.eintragungsjahr then none
   else some false
 
 /-- § 22a Abs 4: Ist eine eingetragene Person am Tag `d` zu streichen? Auf Antrag, bei Wegfall der Voraussetzungen oder nach
-Ablauf der zehn Jahre („jedenfalls“). -/
+Ablauf der zehn Jahre („jedenfalls“). `none` auch bei einer Verlegung nach dem Tag `d`.
+
+@key p22a/abs4/satz1-2 -/
 def zuStreichen (verlegung d : Datum) (beantragt voraussetzungenEntfallen : Bool) : Option Bool :=
-  if !abGeltungsbeginn d then none else some <| beantragt || voraussetzungenEntfallen || !innerhalbZehnJahre verlegung d
+  if !abGeltungsbeginn d || Datum.lt d verlegung then none else some <| beantragt || voraussetzungenEntfallen || !innerhalbZehnJahre verlegung d
 
 /-- Nach Ablauf der zehn Jahre ist jedenfalls zu streichen, auch ohne Antrag und ohne sonstigen Wegfall. -/
 theorem evidenz_nach_zehn_jahren_nie (verlegung d : Datum) (h : innerhalbZehnJahre verlegung d = false)
-    (he : abGeltungsbeginn d = true) (x y : Bool) : zuStreichen verlegung d x y = some true := by
-  simp [zuStreichen, h, he]
+    (he : abGeltungsbeginn d = true) (hv : Datum.lt d verlegung = false) (x y : Bool) : zuStreichen verlegung d x y = some true := by
+  simp [zuStreichen, h, he, hv]
 
-/-- § 22a Abs 6: Berichtigungsantrag gegen Streichung oder Nichteintragung bis zwei Wochen nach der Verständigung. -/
+/-- § 22a Abs 6: Berichtigungsantrag gegen Streichung oder Nichteintragung bis zwei Wochen nach der Verständigung.
+
+@key p22a/abs6 -/
 def berichtigungAuslandBis (verstaendigung : Datum) : Datum := tageNach verstaendigung 14
 
 /-- Beispiel: Verlegung am 1. 3. 2017, Antrag am 1. 3. 2027 ist noch innerhalb, am 2. 3. 2027 nicht mehr. -/
 def musterAntrag : Auslandsantrag :=
   { staatsbuerger := true, geburt := ⟨1990, 5, 1⟩, verlegung := ⟨2017, 3, 1⟩, antrag := ⟨2027, 3, 1⟩, eintragungsjahr := 2027,
-    wohnsitzInDieserGemeinde := true, letzterInOesterreich := true, imAusland := true, ausgeschlossen := false }
+    wohnsitzInDieserGemeinde := true, letzterInOesterreich := true, imAusland := true, ausgeschlossen := false, schriftlich := true }
 
 example : einzutragen musterAntrag = some true := by decide +kernel
 /-- Vor dem 1. Dezember 2022 gibt das Modell keine Antwort. -/
 example : einzutragen { musterAntrag with antrag := ⟨2022, 11, 30⟩ } = none := by decide +kernel
 example : einzutragen { musterAntrag with imAusland := false } = some false := by decide +kernel
+example : einzutragen { musterAntrag with schriftlich := false } = some false := by decide +kernel
+/-- Unmögliche Tage: keine Antwort. -/
+example : einzutragen { musterAntrag with geburt := ⟨2027, 3, 2⟩ } = none ∧
+    einzutragen { musterAntrag with verlegung := ⟨2027, 3, 2⟩ } = none ∧
+    einzutragen { musterAntrag with verlegung := ⟨1990, 4, 30⟩ } = none ∧
+    zuStreichen ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ true true = none ∧ zuStreichen ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ false false = some false := by
+  decide +kernel
 example : einzutragen { musterAntrag with antrag := ⟨2027, 3, 2⟩ } = some false := by decide +kernel
 /-- Maßgeblich ist das Jahr der Eintragung: Antrag im Dezember 2026, Eintragung 2027, geboren im Juni 2012. -/
 example : einzutragen { musterAntrag with antrag := ⟨2026, 12, 15⟩, geburt := ⟨2012, 6, 1⟩ } = some true ∧
@@ -186,7 +228,9 @@ inductive Grundlage where
 
 /-- § 24 Abs 1 und 3: die Gemeinde, in deren Verzeichnis einzutragen ist. `amStichtag` ist der Hauptwohnsitz am Stichtag,
 `vorWegzug` der vor der Verlegung ins Ausland, `vorAnhaltung` der zuletzt vor einer Festnahme oder Anhaltung begründete
-(`none`: die Person ist nicht angehalten). -/
+(`none`: die Person ist nicht angehalten).
+
+@key p24/abs1, p24/abs3 -/
 def eintragungsort (g : Grundlage) (amStichtag vorWegzug : Nat) (vorAnhaltung : Option Nat) : Nat :=
   match g with
   | .inland => vorAnhaltung.getD amStichtag
@@ -198,13 +242,17 @@ example : eintragungsort .inland 7 0 (some 3) = 3 ∧ eintragungsort .inland 7 0
 
 /-! ## §§ 25 und 28: Einsicht und Berichtigungsantrag -/
 
-/-- § 25 Abs 1: erster Tag der Auflage. -/
+/-- § 25 Abs 1: erster Tag der Auflage.
+
+@key p25/abs1/satz1 -/
 def auflageBeginn (stichtag : Datum) : Datum := tageNach stichtag 32
 
 /-- Letzter Tag der fünftägigen Auflage. -/
 def auflageEnde (stichtag : Datum) : Datum := tageNach stichtag 36
 
-/-- Liegt der Tag `d` im Einsichtszeitraum? -/
+/-- Liegt der Tag `d` im Einsichtszeitraum?
+
+@key p28/abs2 -/
 def imEinsichtszeitraum (stichtag d : Datum) : Bool :=
   Datum.le (auflageBeginn stichtag) d && Datum.le d (auflageEnde stichtag)
 
@@ -249,7 +297,9 @@ inductive Antragsfolge where
   deriving DecidableEq, Repr
 
 /-- § 28 Abs 1 bis 3. Fehlende Belege schließen nicht aus („Alle Berichtigungsanträge, auch mangelhaft belegte, sind
-[...] entgegenzunehmen“), deshalb liest die Funktion `belege` nicht. -/
+[...] entgegenzunehmen“), deshalb liest die Funktion `belege` nicht.
+
+@key p28/abs1, p28/abs3/satz1, p28/abs3/satz3-4 -/
 def antragsfolge (stichtag : Datum) (a : Berichtigung) : Antragsfolge :=
   if !abGeltungsbeginn stichtag then .nichtErfasst
   else if !a.staatsbuerger || !imEinsichtszeitraum stichtag a.eingelangt then .unzulaessig
@@ -262,7 +312,9 @@ theorem antrag_nach_einsicht_unzulaessig (stichtag : Datum) (a : Berichtigung)
     (h : Datum.le a.eingelangt (auflageEnde stichtag) = false) (he : abGeltungsbeginn stichtag = true) : antragsfolge stichtag a = .unzulaessig := by
   simp [antragsfolge, imEinsichtszeitraum, h, he]
 
-/-- Fehlende Belege ändern die Folge nicht. -/
+/-- Fehlende Belege ändern die Folge nicht.
+
+@key p28/abs3/satz2 -/
 theorem belege_unerheblich (stichtag : Datum) (a : Berichtigung) (b : Bool) :
     antragsfolge stichtag { a with belege := b } = antragsfolge stichtag a := by
   simp [antragsfolge]
@@ -288,7 +340,9 @@ def mutwillenStrafeMaxCent : Nat := 50000
 /-- § 28 Abs 4: Höchstmaß der Ersatzfreiheitsstrafe in Tagen (eine Woche). -/
 def mutwillenErsatzMaxTage : Nat := 7
 
-/-- § 28 Abs 4: Strafbar ist nur der offensichtlich mutwillige Antrag (Wertung). -/
+/-- § 28 Abs 4: Strafbar ist nur der offensichtlich mutwillige Antrag (Wertung).
+
+@key p28/abs4 -/
 def mutwillig (w : Wertung) : Option Nat :=
   match w with
   | .ja => some mutwillenStrafeMaxCent
@@ -299,12 +353,16 @@ example : mutwillig .ja = some 50000 ∧ mutwillig .nein = some 0 ∧ mutwillig 
 
 /-! ## §§ 27, 29 bis 31: Fristen rund um das Verzeichnis -/
 
-/-- § 27 Abs 2: letzter Tag für das Verlangen der Partei nach Abschriften. -/
+/-- § 27 Abs 2: letzter Tag für das Verlangen der Partei nach Abschriften.
+
+@key p27/abs2/satz1 -/
 def abschriftenVerlangenBis (stichtag : Datum) : Datum := tageNach stichtag 29
 
 /-- § 27 Abs 1: spätester Tag der Ausfolgung: bisher der erste Tag der Auflage, ab 2027 der 42. Tag nach dem Stichtag.
 `none` für Stichtage um den Jahreswechsel (30. November bis 2. Dezember 2026), bei denen das Verlangen noch 2026 und der
-alte Endtag schon 2027 liegt: Die Kundmachung sagt nicht, welche Frist gilt. -/
+alte Endtag schon 2027 liegt: Die Kundmachung sagt nicht, welche Frist gilt.
+
+@key p27/abs1 -/
 def abschriftenBis (stichtag : Datum) : Option Datum :=
   if neu (tageNach stichtag 29) then some (tageNach stichtag 42)
   else if neu (auflageBeginn stichtag) then none else some (auflageBeginn stichtag)
@@ -317,25 +375,45 @@ theorem abschriften_spaeter_ab_2027 :
 
 example : abschriftenBis ⟨2026, 12, 1⟩ = none ∧ abschriftenBis ⟨2026, 11, 29⟩ = some ⟨2026, 12, 31⟩ := by decide +kernel
 
-/-- § 29 Satz 2: Einwendungen der zur Streichung beantragten Person binnen vier Tagen nach Zustellung. -/
+/-- § 29 Satz 2: Einwendungen der zur Streichung beantragten Person binnen vier Tagen nach Zustellung.
+
+@key p29/t1/satz2 -/
 def einwendungenBis (zustellung : Datum) : Datum := tageNach zustellung 4
 
-/-- § 30 Abs 1: die Gemeindewahlbehörde entscheidet binnen sechs Tagen nach Ende der Einsicht. -/
+/-- § 30 Abs 1: die Gemeindewahlbehörde entscheidet binnen sechs Tagen nach Ende der Einsicht.
+
+@key p30/abs1/satz1 -/
 def entscheidungBis (stichtag : Datum) : Datum := tageNach (auflageEnde stichtag) 6
 
-/-- § 31 Abs 1: Beschwerde binnen zwei Tagen nach Zustellung der Entscheidung. -/
+/-- § 31 Abs 1: Beschwerde binnen zwei Tagen nach Zustellung der Entscheidung.
+
+@key p31/abs1/satz1, p110/abs1/satz1-2 -/
 def beschwerdeBis (zustellung : Datum) : Datum := tageNach zustellung 2
 
-/-- § 31 Abs 2: das Landesverwaltungsgericht entscheidet binnen vier Tagen nach Einlangen aller Unterlagen. -/
+/-- § 31 Abs 2: das Landesverwaltungsgericht entscheidet binnen vier Tagen nach Einlangen aller Unterlagen.
+
+@key p31/abs2 -/
 def lvwgBis (unterlagen : Datum) : Datum := tageNach unterlagen 4
 
-/-- Ist eine am Tag `d` eingebrachte Beschwerde rechtzeitig? -/
+/-- § 31 Abs 1 Satz 2: der Gegner kann binnen zwei Tagen nach seiner Verständigung Einsicht nehmen und Stellung nehmen.
+
+@key p31/abs1/satz2 -/
+def stellungnahmeBis (verstaendigung : Datum) : Datum := tageNach verstaendigung 2
+
+/-- § 29 Satz 1: die betroffene Person ist innerhalb von 24 Stunden nach dem Einlangen zu verständigen, also spätestens am Folgetag (zur selben Uhrzeit).
+
+@key p29/t1/satz1 -/
+def verstaendigungBis (eingelangt : Datum) : Datum := tageNach eingelangt 1
+
+/-- Ist eine am Tag `d` eingebrachte Beschwerde rechtzeitig? `none` auch, wenn `d` vor der Zustellung liegt: Die Beschwerde setzt die Zustellung voraus. -/
 def beschwerdeRechtzeitig (zustellung d : Datum) : Option Bool :=
-  if abGeltungsbeginn zustellung then some (Datum.le d (beschwerdeBis zustellung)) else none
+  if abGeltungsbeginn zustellung && Datum.le zustellung d then some (Datum.le d (beschwerdeBis zustellung)) else none
 
 /-- Zugestellt am Freitag, 9. 4. 2027: letzter Tag ist Sonntag, 11. 4.; der Montag ist zu spät (§ 110 Abs 1). -/
 example : beschwerdeBis ⟨2027, 4, 9⟩ = ⟨2027, 4, 11⟩ ∧ beschwerdeRechtzeitig ⟨2027, 4, 9⟩ ⟨2027, 4, 12⟩ = some false := by
   decide +kernel
+example : beschwerdeRechtzeitig ⟨2027, 4, 9⟩ ⟨2027, 4, 8⟩ = none ∧ beschwerdeRechtzeitig ⟨2027, 4, 9⟩ ⟨2027, 4, 9⟩ = some true ∧
+    stellungnahmeBis ⟨2027, 4, 12⟩ = ⟨2027, 4, 14⟩ ∧ verstaendigungBis ⟨2027, 4, 6⟩ = ⟨2027, 4, 7⟩ := by decide +kernel
 example : abschriftenVerlangenBis ⟨2027, 3, 1⟩ = ⟨2027, 3, 30⟩ ∧ entscheidungBis ⟨2027, 3, 1⟩ = ⟨2027, 4, 12⟩ ∧
     einwendungenBis ⟨2027, 4, 7⟩ = ⟨2027, 4, 11⟩ ∧ lvwgBis ⟨2027, 4, 14⟩ = ⟨2027, 4, 18⟩ := by decide +kernel
 
@@ -355,5 +433,13 @@ example : bevollmaechtigt ⟨2027, 4, 2⟩ none [4, 9] = some 4 ∧ bevollmaecht
     bevollmaechtigt ⟨2027, 4, 2⟩ (some 9) [4, 9] = some 9 := by decide +kernel
 example : auslandNachtrag ⟨2027, 3, 1⟩ ⟨2027, 4, 6⟩ = .ja ∧ auslandNachtrag ⟨2027, 3, 1⟩ ⟨2027, 4, 7⟩ = .offen ∧
     auslandNachtrag ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ = .offen := by decide +kernel
+
+/-- Gleiche Tage sind kein Widerspruch; der Antrag auf Streichung genügt; die Beschwerdefrist gilt schon vor 2027, mit dem letzten Tag. -/
+example : einzutragen { musterAntrag with geburt := musterAntrag.antrag, verlegung := musterAntrag.antrag } = some false ∧
+    einzutragen { musterAntrag with verlegung := musterAntrag.antrag } = some true ∧
+    einzutragen { musterAntrag with verlegung := musterAntrag.geburt } = some false ∧
+    zuStreichen ⟨2020, 1, 1⟩ ⟨2027, 1, 1⟩ true false = some true ∧
+    beschwerdeRechtzeitig ⟨2023, 3, 1⟩ ⟨2023, 3, 2⟩ = some true ∧
+    beschwerdeRechtzeitig ⟨2027, 4, 9⟩ ⟨2027, 4, 11⟩ = some true := by decide +kernel
 
 end AustrianLawLean.SbgLTWO.Verzeichnis

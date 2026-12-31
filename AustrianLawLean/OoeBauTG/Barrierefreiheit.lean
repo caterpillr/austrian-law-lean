@@ -52,6 +52,9 @@ Oberösterreich) ergaben nichts zur Barrierefreiheit. Keine Entscheidung ist im 
 
 ## Nicht modelliert
 
+* Übergangsrecht: Beim Inkrafttreten der Novelle LGBl. Nr. 56/2021 (1. September 2021) anhängige individuelle Verwaltungsverfahren sind nach
+  den bisherigen Vorschriften weiterzuführen (Art II Abs 2); das Modell rechnet nach dem Stichtag.
+
 * Abs 2 letzter Halbsatz (Aufzug nach § 25 Abs 3, Modul `Aufzug`); Abs 5 (die vier Anforderungen, keine Zahlen: Mindestbreiten
   und Zahl der Sanitärräume stehen in Verordnungen) und Abs 6 (Bauten für Menschen mit Behinderungen: Art der Beeinträchtigung).
 * Bauerleichterungen nach § 53 Abs 1 Z 6 und Abs 3 (Ausnahmen der Baubehörde im Einzelfall): jede Pflicht gilt vorbehaltlich eines solchen Bescheids.

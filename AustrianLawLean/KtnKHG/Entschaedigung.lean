@@ -46,6 +46,15 @@ Am 31. Dezember 2026 im RIS nach den Normen ‚K-KHG‘ und ‚Kärntner Katastr
 * § 8 Abs 5 letzter Satz (Verfahren außer Streitsachen beim Bezirksgericht): Zuständigkeit, keine Frist.
 -/
 
+/-! ## Stellen ohne Modell
+
+@nicht-modelliert 10000076/p8/abs1: angemessene Entschädigung für Zwangsrechte, Ausschluss des entgangenen Gewinns und Minderung; die Höhe ist eine Wertung
+@nicht-modelliert 10000076/p8/abs2: Ersatz an die Freiwilligen Feuerwehren; Angemessenheit und § 47 Kärntner Feuerwehrgesetz
+@nicht-modelliert 10000076/p8/abs3: Ausschluss durch andere Ansprüche; Tatsachen anderer Verfahren
+@nicht-modelliert 10000076/p8/abs4: Heilungskosten, Rente und Bestattung für verletzte Helfer; Höhe nach dem ASVG und Tatsachen
+@nicht-modelliert 10000076/p8/abs5/satz3: Weg zum Bezirksgericht, keine Frist
+-/
+
 -- Modultabelle: K-KHG § 8 Abs 5 (Anmeldung der Entschädigung binnen acht Wochen) | `ausnahme_immer_rechtzeitig`
 
 namespace AustrianLawLean.KtnKHG.Entschaedigung
@@ -60,9 +69,12 @@ def fassungInkraft : Datum := ⟨1980, 9, 27⟩
 def anmeldefristEnde (schaden : Datum) : Datum := schaden.plusTage 56
 
 /-- Ist die Forderung rechtzeitig angemeldet? Die Frist (mit Verschiebung und Frühjahr 2020) und die Ausnahme „nicht in der Lage“ sind mit
-`oder` verbunden. Vor 2000 wird ohne Verschiebung gerechnet und ein spätes Datum nicht verneint. Schäden vor dem 27. 9. 1980 sind `offen`. -/
+`oder` verbunden. Vor 2000 wird ohne Verschiebung gerechnet und ein spätes Datum nicht verneint. Schäden vor dem 27. 9. 1980 sind `offen`, ebenso eine Anmeldung vor dem
+Schaden (unmögliche Eingabe). `ja` heißt nur: die Frist von acht Wochen steht nicht entgegen; ob der Anspruch besteht, ist nicht geprüft.
+
+@key 10000076/p8/abs5/satz1-2 -/
 def anmeldungRechtzeitig (schaden anmeldung : Datum) (nichtInDerLage : Wertung) : Wertung :=
-  if Datum.lt schaden fassungInkraft then .offen
+  if Datum.lt schaden fassungInkraft ∨ Datum.lt anmeldung schaden then .offen
   else
     let frist : Wertung :=
       if Datum.lt schaden ⟨2000, 1, 1⟩ then (if Datum.le anmeldung (anmeldefristEnde schaden) then .ja else .offen)
@@ -70,10 +82,10 @@ def anmeldungRechtzeitig (schaden anmeldung : Datum) (nichtInDerLage : Wertung) 
     Wertung.oder frist nichtInDerLage
 
 /-- Wer nicht in der Lage war, seinen Anspruch anzumelden, ist für jeden Schaden seit dem Inkrafttreten rechtzeitig. -/
-theorem ausnahme_immer_rechtzeitig (schaden anmeldung : Datum) (h : Datum.lt schaden fassungInkraft = false) :
-    anmeldungRechtzeitig schaden anmeldung .ja = .ja := by
+theorem ausnahme_immer_rechtzeitig (schaden anmeldung : Datum) (h : Datum.lt schaden fassungInkraft = false)
+    (h' : Datum.lt anmeldung schaden = false) : anmeldungRechtzeitig schaden anmeldung .ja = .ja := by
   unfold anmeldungRechtzeitig
-  simp only [h, Bool.false_eq_true, ite_false]
+  simp only [h, h', Bool.false_eq_true, or_self, ite_false]
   generalize (if Datum.lt schaden ⟨2000, 1, 1⟩ = true then _ else _) = x
   cases x <;> rfl
 
@@ -84,7 +96,11 @@ example : anmeldungRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 2, 26⟩ .offen = .ja :
 example : anmeldungRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 2, 27⟩ .offen = .offen := by decide +kernel
 
 example : anmeldungRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 2, 27⟩ .ja = .ja :=
-  ausnahme_immer_rechtzeitig _ _ (by decide)
+  ausnahme_immer_rechtzeitig _ _ (by decide) (by decide)
+
+-- Eine Anmeldung vor dem Schaden gibt es nicht; am Tag des Schadens schon.
+example : anmeldungRechtzeitig ⟨2026, 1, 1⟩ ⟨2025, 12, 31⟩ .ja = .offen ∧ anmeldungRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ .nein = .ja := by
+  decide +kernel
 
 example : anmeldungRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 2, 27⟩ .nein = .nein := by decide +kernel
 
@@ -96,5 +112,9 @@ example : anmeldungRechtzeitig ⟨2020, 1, 30⟩ ⟨2020, 4, 15⟩ .nein = .offe
 
 -- Jahre später bleibt es auch nach einem Ende am Sonntag „nein“.
 example : anmeldungRechtzeitig ⟨2026, 2, 1⟩ ⟨2030, 1, 1⟩ .nein = .nein := by decide +kernel
+
+/-- Grenzen für Schäden vor 2000 (ohne Verschiebung). -/
+example : anmeldungRechtzeitig ⟨1999, 1, 1⟩ ⟨1999, 2, 26⟩ .offen = .ja ∧
+    anmeldungRechtzeitig ⟨1999, 1, 1⟩ ⟨1999, 2, 27⟩ .nein = .offen := by decide +kernel
 
 end AustrianLawLean.KtnKHG.Entschaedigung

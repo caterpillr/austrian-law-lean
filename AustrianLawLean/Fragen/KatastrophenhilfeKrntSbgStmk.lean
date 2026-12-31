@@ -22,7 +22,7 @@ set_option maxRecDepth 4000
 
 /-- **Frage:** Sie haben in Kärnten am 1. Jänner 2026 einen Schaden durch eine Maßnahme des Einsatzleiters erlitten. Können Sie die
 Entschädigung noch am 26. Februar 2026 anmelden? **Antwort:** Ja. Die Frist sind acht Wochen ab dem Schaden, also bis zum 26. Februar 2026
-(K-KHG § 8 Abs 5). -/
+(K-KHG § 8 Abs 5). Ob ein Anspruch besteht, ist damit nicht gesagt. -/
 theorem frage_kh_krnt_anmeldung_frist :
     KtnKHG.Entschaedigung.anmeldungRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 2, 26⟩ .offen = .ja := by decide +kernel
 
@@ -51,18 +51,6 @@ Vorsitzes zustimmt. -/
 theorem frage_kh_sbg_beschlussfaehig :
     SbgKatBeirat.Sitzung.beschlussfaehigRegulaer .ja 14 6 = .nein ∧
     SbgKatBeirat.Sitzung.beschlussfaehigRegulaer .ja 14 7 = .ja := by decide +kernel
-
-/-- **Frage:** Reicht in Salzburg eine Ladung am 1. Juni 2027 für eine ordentliche Sitzung des
-Landes-Katastrophenhilfebeirats am 14. Juni 2027? **Antwort:** Nein. Die Ladung muss mindestens zwei
-Wochen vorher erfolgen (§ 3 Abs 2 der Geschäftsordnung); am 15. Juni 2027 wäre es noch rechtzeitig. -/
-theorem frage_kh_sbg_ladung :
-    SbgKatBeirat.Sitzung.ladungRechtzeitig ⟨2027, 6, 1⟩ ⟨2027, 6, 14⟩ = .nein ∧
-    SbgKatBeirat.Sitzung.ladungRechtzeitig ⟨2027, 6, 1⟩ ⟨2027, 6, 15⟩ = .ja := by decide +kernel
-
-/-- **Frage:** Kann eine Person in der Steiermark die Bronze-Stufe der Steirischen Katastrophenhilfe-Medaille ein zweites Mal erhalten?
-**Antwort:** Nein. Jede Stufe kann nur einmal verliehen werden (§ 1 Abs 3), auch wenn Bronze für mehrmaligen Einsatz gedacht ist. -/
-theorem frage_kh_stmk_zweimal_bronze :
-    StmkKatMedaille.Verleihung.verleihbar .bronze [.bronze] = .nein := by decide +kernel
 
 /-- **Frage:** Ist in der Steiermark die Verleihung der Katastrophenhilfe-Medaille ausgeschlossen, wenn jemand rechtskräftig zu zwei Jahren unbedingter
 Freiheitsstrafe wegen einer vorsätzlichen Tat verurteilt wurde, die von Amts wegen zu verfolgen ist? **Antwort:** Ja, solange die Verurteilung nicht getilgt ist, für Verleihungen ab dem

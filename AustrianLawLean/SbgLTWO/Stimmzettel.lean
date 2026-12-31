@@ -57,6 +57,22 @@ ohne Parteizeichen bezeichnete Personen (`Bewerberzeichen` kennt nur eine), das 
 als eigene Pflicht.
 -/
 
+/-! ## Stellen ohne Modell
+
+@nicht-modelliert p58/abs1: Beschaffenheit der Wahlkuverts (ab 2027 mit Aufdruck auf der Lasche)
+@nicht-modelliert p72/abs2/satz1: Ort der Eintragung auf der Landesliste
+@nicht-modelliert p72/abs2/satz2-3: Eindeutigkeit der Eintragung; die bezeichnete Person ist Eingabe
+@nicht-modelliert p72/abs3-4: Weg und Form der Bezeichnung einer Bezirksperson; die Person ist Eingabe
+@nicht-modelliert p74/abs3: Worte, Bemerkungen und Beilagen schaden nicht; `bewertung` hat dafür keine Eingabe
+@nicht-modelliert p88/abs1-2: Zuweisung auf Grund der Summen; die Summen der Vorzugsstimmen sind Eingabe
+@nicht-modelliert p98/abs1/satz1-2: wer Ersatzgewählter ist und vorübergehend Ausscheiden
+@nicht-modelliert p98/abs1/satz4-6: Wirkung der Rückkehr auf die Ersatzperson
+@nicht-modelliert p98/abs2/satz1: Zuständigkeit der Landeswahlbehörde
+@nicht-modelliert p98/abs2/satz4: Verbleiben auf dem bisherigen Mandat ohne Erklärung
+@nicht-modelliert p98/abs2/satz6-7: Verbleiben auf dem Mandat und Verlautbarung
+@nicht-modelliert p98/abs3-4: Ablehnung und Streichung von Ersatzgewählten
+-/
+
 -- Modultabelle: §§ 71 bis 74, 88, 95, 96, 100 Salzburger Landtagswahlordnung 1998 (gültige Stimme, Vorzugsstimmen, Einspruch, Mandatsverlust) | `beschriftet_ab_2027`, `ohne_vorzugsstimmen_listenreihenfolge`
 
 namespace AustrianLawLean.SbgLTWO.Stimmzettel
@@ -127,7 +143,9 @@ def feststehendeGruende (z : Zettel) : List Grund :=
   (if z.parteien.isEmpty && z.bewerber == .fremdeSpalte then [.fremderBewerber] else []) ++
   (if z.parteien.isEmpty && z.bewerber == .nichtVeroeffentlicht then [.nichtVeroeffentlicht] else [])
 
-/-- §§ 71 und 74 Abs 1: gültig, ungültig oder (bei unklarem Zeichen) offen. -/
+/-- §§ 71 und 74 Abs 1: gültig, ungültig oder (bei unklarem Zeichen) offen.
+
+@key p71/t1, p74/abs1 -/
 def bewertung (wahltag : Datum) (z : Zettel) : Ergebnis :=
   if !abGeltungsbeginn wahltag then .offen else
   match feststehendeGruende z, gemeint z with
@@ -181,7 +199,9 @@ structure Bezeichnung where
 /-- § 72 Abs 5: Welche Vorzugsstimme zählt je Liste (Landes- oder Bezirksparteiliste)? Bezeichnungen aus Listen anderer
 Parteien gelten als nicht beigesetzt; von den übrigen zählt nur, wenn genau eine Person bezeichnet ist. Angewandt auf die
 Eintragungen aller Stimmzettel eines Kuverts zugleich, ist das auch § 73 Abs 3 (verschiedene Eintragungen gelten als nicht
-beigesetzt). -/
+beigesetzt).
+
+@key p72/abs1, p72/abs5, p73/abs3 -/
 def vorzug (gewaehlt : Nat) (l : List Bezeichnung) : Option Nat :=
   match l.filter (fun c => c.partei == gewaehlt) with
   | [] => none
@@ -213,7 +233,9 @@ def gueltigeParteien (l : List Ergebnis) : List Nat :=
 
 /-- § 73 Abs 1 und § 74 Abs 2 Satz 2: Was zählt ein Kuvert mit mehreren amtlichen Stimmzetteln? Lautet kein Paar gültiger
 Zettel auf verschiedene Parteien und ist kein Zettel offen, zählt die eine Partei; zwei Parteien ergeben eine ungültige
-Stimme. -/
+Stimme.
+
+@key p73/abs1, p73/abs2, p74/abs2/satz2 -/
 def mehrere (l : List Ergebnis) : Ergebnis :=
   match gueltigeParteien l with
   | p :: ps =>
@@ -241,7 +263,9 @@ inductive Kuvertfolge where
 
 /-- Wie ein Wahlkuvert zählt. Bei der Briefwahl (`briefwahl`) macht die Beschriftung die Stimmabgabe in beiden Fassungen
 nichtig (§ 54a Abs 4). Sonst gilt § 74 Abs 2 Satz 1: leer (bis 2026), leer oder beschriftet (ab 2027). `beschriftet` meint
-abgesehen vom Aufdruck nach § 58 Abs 1. -/
+abgesehen vom Aufdruck nach § 58 Abs 1.
+
+@key p74/abs2/satz1 -/
 def kuvert (tag : Datum) (briefwahl leer beschriftet : Bool) : Kuvertfolge :=
   if !abGeltungsbeginn tag then .nichtErfasst
   else if briefwahl && beschriftet then .briefwahlNichtig
@@ -282,12 +306,16 @@ def nachStimmen : List Kandidatur → List Kandidatur
 def direkt (mandate wahlzahl : Nat) (liste : List Kandidatur) : List Kandidatur :=
   (nachStimmen (liste.filter fun k => decide (wahlzahl ≤ k.stimmen))).take mandate
 
-/-- § 88 Abs 3 und 4: zuerst nach Vorzugsstimmen, der Rest in Listenreihenfolge. -/
+/-- § 88 Abs 3 und 4: zuerst nach Vorzugsstimmen, der Rest in Listenreihenfolge. Vorausgesetzt ist, dass jede Person nur einmal in der Liste steht.
+
+@key p88/abs3, p88/abs4 -/
 def zuweisung (mandate wahlzahl : Nat) (liste : List Kandidatur) : List Kandidatur :=
   let d := direkt mandate wahlzahl liste
   d ++ (liste.filter fun k => !d.contains k).take (mandate - d.length)
 
-/-- § 88 Abs 5: die übrigen sind Ersatzgewählte in der Reihenfolge der Liste. -/
+/-- § 88 Abs 5: die übrigen sind Ersatzgewählte in der Reihenfolge der Liste.
+
+@key p88/abs5, p98/abs2/satz2 -/
 def ersatz (mandate wahlzahl : Nat) (liste : List Kandidatur) : List Kandidatur :=
   liste.filter fun k => !(zuweisung mandate wahlzahl liste).contains k
 
@@ -332,6 +360,21 @@ def doppelwahl (erklaertBinnenEinerWoche : Bool) (mehrereBezirksvorschlaege : Bo
 example : doppelwahl true true = .nachErklaerung ∧ doppelwahl false false = .bezirksmandat ∧
     doppelwahl false true = .parteiErklaert := by decide +kernel
 
+/-- § 95 Satz 1 und 2: letzter Tag, an dem sich eine mehrfach gewählte Person entscheidet, eine Woche nach der letzten Verlautbarung.
+
+@key p95/t1/satz1-2 -/
+def doppelwahlErklaerungBis (verlautbarung : Datum) : Datum := tageNach verlautbarung 7
+
+/-- § 95 Satz 3: letzter Tag für die Erklärung der Partei, drei Tage nach Ablauf der Woche (Lesart des Fristbeginns).
+
+@key p95/t1/satz3 -/
+def doppelwahlParteiBis (verlautbarung : Datum) : Datum := tageNach (doppelwahlErklaerungBis verlautbarung) 3
+
+/-- § 98 Abs 2 Satz 3 und 5: letzter Tag, an dem sich eine schon gewählte Ersatzperson nach der Aufforderung erklärt.
+
+@key p98/abs2/satz3, p98/abs2/satz5 -/
+def ersatzErklaerungBis (aufforderung : Datum) : Datum := tageNach aufforderung 8
+
 /-- § 96 Abs 1: letzter Tag für den Einspruch, eine Woche nach der Verlautbarung. -/
 def einspruchBis (verlautbarung : Datum) : Datum := tageNach verlautbarung 7
 
@@ -353,9 +396,11 @@ inductive Einspruchsfolge where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 96 Abs 1 bis 4. -/
+/-- § 96 Abs 1 bis 4. Ein Einlangen vor der Verlautbarung ist unmöglich: `offen`.
+
+@key p96/abs1-4 -/
 def einspruch (e : Einspruch) : Einspruchsfolge :=
-  if !abGeltungsbeginn e.verlautbart then .offen
+  if !abGeltungsbeginn e.verlautbart || Datum.lt e.eingelangt e.verlautbart then .offen
   else if !(e.vomVertreter && e.schriftlich && Datum.le e.eingelangt (einspruchBis e.verlautbart)) then .unzulaessig
   else match e.begruendet with
     | .nein => .darfOhnePruefungAbgewiesenWerden
@@ -367,8 +412,8 @@ def einspruch (e : Einspruch) : Einspruchsfolge :=
 
 /-- Ein verspäteter Einspruch führt nie zur Richtigstellung. -/
 theorem verspaetet_nie_richtigstellen (e : Einspruch) (h : Datum.le e.eingelangt (einspruchBis e.verlautbart) = false)
-    (he : abGeltungsbeginn e.verlautbart = true) : einspruch e = .unzulaessig := by
-  simp [einspruch, h, he]
+    (he : abGeltungsbeginn e.verlautbart = true) (hv : Datum.lt e.eingelangt e.verlautbart = false) : einspruch e = .unzulaessig := by
+  simp [einspruch, h, he, hv]
 
 /-- Muster: Verlautbarung am 12. April 2027, Einspruch am 19. April. -/
 def musterEinspruch : Einspruch :=
@@ -376,6 +421,10 @@ def musterEinspruch : Einspruch :=
     begruendet := .ja, unrichtig := .ja }
 
 example : einspruch musterEinspruch = .richtigstellen := by decide +kernel
+example : einspruch { musterEinspruch with eingelangt := ⟨2027, 4, 11⟩ } = .offen ∧
+    einspruch { musterEinspruch with eingelangt := ⟨2027, 4, 12⟩ } = .richtigstellen := by decide +kernel
+example : doppelwahlErklaerungBis ⟨2027, 4, 12⟩ = ⟨2027, 4, 19⟩ ∧ doppelwahlParteiBis ⟨2027, 4, 12⟩ = ⟨2027, 4, 22⟩ ∧
+    ersatzErklaerungBis ⟨2027, 5, 3⟩ = ⟨2027, 5, 11⟩ := by decide +kernel
 example : einspruch { musterEinspruch with eingelangt := ⟨2027, 4, 20⟩ } = .unzulaessig := by decide +kernel
 example : einspruch { musterEinspruch with begruendet := .nein } = .darfOhnePruefungAbgewiesenWerden := by
   decide +kernel
@@ -391,7 +440,26 @@ inductive Verlustgrund where
   | ferngeblieben
   deriving DecidableEq, Repr
 
-/-- § 100 Abs 2: Das Mandat geht erst mit dem Ausspruch des Verfassungsgerichtshofs verloren. -/
+/-- § 100 Abs 1 lit d: Ist das ununterbrochene, ungerechtfertigte Fernbleiben vom `seit` an am Tag `bis` drei Monate lang? Lesart: Erreicht sind die drei
+Monate ab dem Tag `seit` plus drei Monate, davor nicht. `none`, wenn `bis` vor `seit` liegt.
+
+@key p100/abs1 -/
+def ferngebliebenDreiMonate (seit bis' : Datum) : Option Bool :=
+  if Datum.lt bis' seit then none else some (Datum.le (seit.plusMonate 3) bis')
+
+example : ferngebliebenDreiMonate ⟨2027, 1, 15⟩ ⟨2027, 4, 14⟩ = some false ∧ ferngebliebenDreiMonate ⟨2027, 1, 15⟩ ⟨2027, 4, 15⟩ = some true ∧
+    ferngebliebenDreiMonate ⟨2027, 1, 15⟩ ⟨2027, 1, 14⟩ = none := by decide +kernel
+
+/-- § 58 Abs 2 Satz 2: Höchststrafe in Cent für das Beschriften eines Wahlkuverts und Höchstmaß der Ersatzfreiheitsstrafe in Tagen.
+
+@key p58/abs2 -/
+def kuvertStrafeMaxCent : Nat := 50000
+
+def kuvertErsatzMaxTage : Nat := 7
+
+/-- § 100 Abs 2: Das Mandat geht erst mit dem Ausspruch des Verfassungsgerichtshofs verloren.
+
+@key p100/abs2 -/
 def mandatVerloren (grund : Option Verlustgrund) (vfghAusgesprochen : Bool) : Bool :=
   grund.isSome && vfghAusgesprochen
 
@@ -402,11 +470,16 @@ theorem ohne_vfgh_kein_verlust (grund : Option Verlustgrund) : mandatVerloren gr
 example : mandatVerloren (some .ferngeblieben) true = true ∧ mandatVerloren none true = false := by decide +kernel
 
 /-- § 98 Abs 1: Wer das Mandat wegen der Wahl in die Landesregierung zurückgelegt hat, erhält es nach dem Ausscheiden wieder,
-wenn nicht binnen acht Tagen verzichtet wird. -/
+wenn nicht binnen acht Tagen verzichtet wird.
+
+@key p98/abs1/satz3 -/
 def mandatKehrtZurueck (ausLandesregierungAusgeschieden verzichtetBinnenAchtTagen : Bool) : Bool :=
   ausLandesregierungAusgeschieden && !verzichtetBinnenAchtTagen
 
 example : mandatKehrtZurueck true false = true ∧ mandatKehrtZurueck true true = false ∧
     mandatKehrtZurueck false false = false := by decide +kernel
+
+example : ferngebliebenDreiMonate ⟨2027, 1, 15⟩ ⟨2027, 1, 15⟩ = some false ∧ kuvertStrafeMaxCent = 50000 ∧ kuvertErsatzMaxTage = 7 := by
+  decide +kernel
 
 end AustrianLawLean.SbgLTWO.Stimmzettel

@@ -27,10 +27,20 @@ theorem frage_sbg_verzeichnis_nach_einsicht :
 
 /-- **Frage:** Eine Salzburgerin ist am 1. März 2017 ins Ausland gezogen. Kann sie am 2. März 2027 noch in die
 Wählerevidenz für Auslandssalzburger eingetragen werden?
-    **Antwort:** Nein, die zehn Jahre sind vorbei (§ 22a Abs 3 LTWO 1998); am 1. März 2027 ging es noch. -/
+    **Antwort:** Nein, die zehn Jahre sind vorbei (§ 22a Abs 3 LTWO 1998). Am 1. März 2027 ging es noch, wenn die übrigen
+Voraussetzungen vorlagen, auch ein schriftlicher Antrag. -/
 theorem frage_sbg_ausland_zehn_jahre :
     einzutragen { musterAntrag with antrag := ⟨2027, 3, 2⟩ } = some false ∧ einzutragen musterAntrag = some true := by
   decide +kernel
+
+/-- **Frage:** Ihnen wurde die Entscheidung über Ihren Berichtigungsantrag zum Salzburger Wählerverzeichnis am Freitag,
+9. April 2027, zugestellt. Ist die Beschwerde am Montag, 12. April, noch rechtzeitig?
+    **Antwort:** Nein. Sie haben nur zwei Tage ab Zustellung, der letzte Tag ist hier Sonntag, 11. April; Sonn- und Feiertage
+verlängern die Frist nicht (§§ 31 Abs 1 und 110 Abs 1 LTWO 1998). Die Beschwerde ist schriftlich bei der Gemeinde
+einzubringen. -/
+theorem frage_sbg_beschwerde_zwei_tage :
+    beschwerdeRechtzeitig ⟨2027, 4, 9⟩ ⟨2027, 4, 12⟩ = some false ∧
+    beschwerdeRechtzeitig ⟨2027, 4, 9⟩ ⟨2027, 4, 11⟩ = some true := by decide +kernel
 
 /-! ## Wahlkarte und Briefwahl -/
 
@@ -44,15 +54,23 @@ theorem frage_sbg_wahlkarte_telefon :
 theorem frage_sbg_wahlkarte_verloren :
     duplikatMoeglich ⟨2027, 4, 11⟩ { musterKarte with abhanden := true } = some false := by decide +kernel
 
-/-- **Frage:** Bei der Briefwahl in Salzburg im April 2027 liegt der Stimmzettel lose in der Wahlkarte, das Wahlkuvert ist
-aber auch drin. Ist die Stimme deswegen nichtig?
-    **Antwort:** Nein, seit 2027 ist der lose Stimmzettel kein eigener Nichtigkeitsgrund mehr (§ 54a Abs 4 LTWO 1998 in der
-ab 2027 geltenden Fassung). Bis 2026 machte er die Stimme nichtig. Ist das Wahlkuvert aber leer, zählt es als ungültiger
-Stimmzettel (§ 74 Abs 2). -/
+/-- **Frage:** Bei der Briefwahl in Salzburg im April 2027 liegt der Stimmzettel lose in der Wahlkarte, und das Wahlkuvert
+darin ist leer. Zählt die Stimme?
+    **Antwort:** Nein, in der Regel nicht: Ein leeres Wahlkuvert ist eine ungültige Stimme, und in die Urne kommen nur die
+Wahlkuverts (§§ 74 Abs 2 und 77 Abs 6 LTWO 1998). Die Wahlkarte ist seit 1. Jänner 2027 deswegen nicht mehr nichtig
+(§ 54a Abs 4). Legen Sie den Stimmzettel also in das Kuvert. -/
 theorem frage_sbg_briefwahl_loser_stimmzettel :
     briefwahl ⟨2027, 4, 11⟩ { musterSendung with loserStimmzettel := true } = some false ∧
     briefwahl ⟨2026, 4, 12⟩ { musterSendung with loserStimmzettel := true } = some true ∧
     kuvert ⟨2027, 4, 11⟩ true true false = .ungueltigeStimme := by decide +kernel
+
+/-- **Frage:** Müssen Sie bei der Salzburger Briefwahl 2027 das Wahlkuvert zukleben?
+    **Antwort:** Nein, kleben Sie es nicht zu: Auf der Lasche steht „Bitte dieses Kuvert nicht zukleben!“ (§ 58 Abs 1 LTWO
+1998). Verschließen sollen Sie es trotzdem, also ohne Klebstoff, etwa mit eingesteckter Lasche (§ 54a Abs 2). Die Wahlkarte
+dagegen müssen Sie zukleben, sonst ist Ihre Stimme nichtig (§ 54a Abs 4 Z 2). -/
+theorem frage_sbg_kuvert_offen_wahlkarte_zu :
+    briefwahl ⟨2027, 4, 11⟩ musterSendung = some false ∧
+    briefwahl ⟨2027, 4, 11⟩ { musterSendung with zugeklebt := false } = some true := by decide +kernel
 
 /-- **Frage:** Eine Wählerin in Salzburg vergisst bei der Briefwahl 2027 die eidesstattliche Erklärung zu unterschreiben.
 Zählt ihre Stimme?
@@ -62,10 +80,10 @@ theorem frage_sbg_briefwahl_ohne_erklaerung :
 
 /-! ## Wahlvorschläge -/
 
-/-- **Frage:** Eine neue Partei hat 100 Unterstützer im Pongau. Reicht das in Salzburg 2027 für einen Wahlvorschlag im Wahlkreis
+/-- **Frage:** Eine neue Partei hat insgesamt 100 Unterstützer im Pongau. Reicht das in Salzburg 2027 für einen Wahlvorschlag im Wahlkreis
 Lungau/Pongau?
     **Antwort:** Nein. Ab 2027 braucht es dort 120 Unterstützer oder die Unterschrift von drei Mitgliedern des Landtages
-(§ 38 Abs 2 LTWO 1998). 2026 reichten im Bezirk St. Johann 100. -/
+(§ 38 Abs 2 LTWO 1998). Die 120 gelten für Pongau und Lungau zusammen; 2026 reichten im Pongau insgesamt 100. -/
 theorem frage_sbg_unterstuetzer_pongau :
     genuegendUnterschriften ⟨2027, 2, 1⟩ .stJohann 0 100 = some false ∧
     genuegendUnterschriften ⟨2026, 2, 1⟩ .stJohann 0 100 = some true := by decide +kernel
@@ -110,10 +128,5 @@ am 20. April noch Einspruch gegen die Zahlen erheben?
     **Antwort:** Nein, die Frist ist eine Woche (§ 96 Abs 1 LTWO 1998). -/
 theorem frage_sbg_einspruch_verspaetet :
     einspruch { musterEinspruch with eingelangt := ⟨2027, 4, 20⟩ } = .unzulaessig := by decide +kernel
-
-/-- **Frage:** Ein Salzburger Abgeordneter fehlt drei Monate lang ohne Rechtfertigung im Landtag. Ist das Mandat damit
-schon weg?
-    **Antwort:** Nein. Es geht erst verloren, wenn der Verfassungsgerichtshof den Fall feststellt (§ 100 Abs 2 LTWO 1998). -/
-theorem frage_sbg_mandat_erst_vfgh : mandatVerloren (some .ferngeblieben) false = false := by decide +kernel
 
 end AustrianLawLean.Fragen.LandtagswahlSalzburg

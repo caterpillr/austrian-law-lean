@@ -39,8 +39,8 @@ Vorausgesetzt ist, dass für das Vorhaben auch die Oö. Bauordnung 1994 gilt (§
 ## Geltungsbeginn
 
 § 47 gilt in der geltenden Fassung seit 1. Jänner 2015, in der Vorfassung seit 1. Juli 2013 (§ 88 Abs 1). Sachverhalte vor dem 1. Juli
-2013 bleiben nach dem Oö. BauTG 1994 (§ 88 Abs 2). Ob anhängige Verfahren beim alten Recht blieben (Übergangsrecht der Novelle 89/2014),
-ist nicht gelesen.
+2013 bleiben nach dem Oö. BauTG 1994 (§ 88 Abs 2). Die Novelle *LGBl. Nr. 89/2014* trat am
+1. Jänner 2015 in Kraft und enthält keine Übergangsregel für anhängige Verfahren.
 
 ## Rechtsprechung
 
@@ -69,6 +69,11 @@ Entscheidung ist im Modell verwertet.
 ## Stellen ohne Modell
 
 @nicht-modelliert 20000726/p47/abs3: Begriff „ausreichender Hochwasserschutz“ und Sicherstellung durch Auflagen oder Bebauungsplan; die Maße stehen in Abs 4 und 5
+@nicht-modelliert 20000726/p47/abs4/satz1: Einleitung der Aufzählung („insbesondere“); das Modell sagt deshalb nie „ausreichend“
+@nicht-modelliert 20000726/p47/abs4/z1-3: Abdichtung, Schutzeinrichtungen und Baustoffe, ohne Zahl und ohne prüfbaren Maßstab
+@nicht-modelliert 20000726/p47/abs4/s1: Fundstellenangabe
+@nicht-modelliert 20000726/p47/abs5/z2: wasserbeständige Baustoffe, ohne Maßstab
+@nicht-modelliert 20000726/p47/abs5/s1: Fundstellenangabe
 -/
 
 -- Modultabelle: Oö. BauTG § 47 (Hochwasserschutz bei Neu-, Zu- und Umbau, Ausnahmen, 50 cm Fußbodenhöhe, Schutzdämme) | `nebengebaeude_grenze`, `schutzdamm_grenze`, `wohnraum_genau`
@@ -135,6 +140,7 @@ def ausgenommen (b : Bauwerk) : Wertung :=
 
 /-- Welche Pflicht trifft das Vorhaben (Abs 1, 2, 5, 6)? Ein Schutz bis zum 300-jährlichen Hochwasser nimmt Abs 5 weg.
     @key 20000726/p47/abs1
+    @key 20000726/p47/abs5/satz1-2
     @key 20000726/p47/abs6 -/
 def pflicht (stichtag : Datum) (lage : Lage) (b : Bauwerk) : Pflicht :=
   if stichtag.lt beginn then .offen

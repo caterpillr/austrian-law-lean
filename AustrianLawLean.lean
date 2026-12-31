@@ -606,6 +606,7 @@ import AustrianLawLean.Altersgrenzen.OoeLVBG
 import AustrianLawLean.Altersgrenzen.OoeLWKWO
 import AustrianLawLean.Altersgrenzen.OoeVaeKG
 import AustrianLawLean.Altersgrenzen.SanG
+import AustrianLawLean.Altersgrenzen.SbgLTWO
 import AustrianLawLean.Altersgrenzen.SbgPSMG
 import AustrianLawLean.Altersgrenzen.SlbgWettUG
 import AustrianLawLean.Altersgrenzen.SprengmG
@@ -1341,6 +1342,7 @@ import AustrianLawLean.Betraege.OoeWBVO
 import AustrianLawLean.Betraege.PatientenEntschaedigung
 import AustrianLawLean.Betraege.PHG
 import AustrianLawLean.Betraege.RPflG
+import AustrianLawLean.Betraege.SbgLTWO
 import AustrianLawLean.Betraege.SbgLWSchG
 import AustrianLawLean.Betraege.SbgSUVW
 import AustrianLawLean.Betraege.SERG2027
@@ -5636,6 +5638,7 @@ import AustrianLawLean.OoeBauTG.Begriffe
 import AustrianLawLean.OoeBauTG.Einfriedung
 import AustrianLawLean.OoeBauTG.Hochwasser
 import AustrianLawLean.OoeBauTG.Stellplaetze
+import AustrianLawLean.OoeBauTG.Stellplatzzahl
 import AustrianLawLean.OoeBauTG.Strafen
 import AustrianLawLean.OoeBeamteG.Teilzeit
 import AustrianLawLean.OoeBQAG.Fristen

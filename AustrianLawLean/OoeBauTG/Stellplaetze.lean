@@ -32,8 +32,8 @@ Zitate (wörtlich):
    Pflicht als erfüllt nur, wenn beide Voraussetzungen (nicht möglich; höchstens 300 m und dauernd privatrechtlich gesichert)
    vorliegen. Die Zahl der nötigen Stellplätze nennt das Gesetz nicht („in ausreichender Anzahl“).
 3a. **§ 46 Abs 1 Z 3.** Die Trockeneinrichtungen sind nur verlangt, wenn sich die Abstellräume nach § 3 Abs 3 letzter Satz Oö.
-   Bautechnikverordnung 2013 nicht innerhalb der Wohnung befinden (Eingabe `abstellraumInDerWohnung`; die Verordnung ist nicht
-   gelesen).
+   Bautechnikverordnung 2013 (`LOO40026404`: ein Abstellraum „innerhalb oder außerhalb des Gebäudes“) nicht innerhalb der Wohnung befinden
+   (Tatsache, Eingabe `abstellraumInDerWohnung`).
 4. **§ 43 Abs 9.** Begonnene Dreißiger: 1 bis 30 Stellplätze verlangen einen, 31 zwei.
 
 ## Geltungsbereich
@@ -43,7 +43,8 @@ Vorausgesetzt ist, dass für das Vorhaben auch die Oö. Bauordnung 1994 gilt (§
 ## Geltungsbeginn
 
 §§ 42 bis 44 seit 1. Juli 2013 (§ 88 Abs 1); § 46 in der gelesenen Fassung seit 1. September 2021. Sachverhalte davor beurteilt
-die Funktionen mit Stichtag nicht (`none`); die übrigen setzen voraus, dass das Gesetz gilt. Ob für ein am 1. September 2021 anhängiges Bauverfahren das alte Recht gilt, ist nicht gelesen.
+die Funktionen mit Stichtag nicht (`none`); die übrigen setzen voraus, dass das Gesetz gilt. Für am 1. September 2021 anhängige individuelle Verfahren gilt nach dem Übergangsrecht der Novelle *LGBl. Nr. 56/2021* das bisherige Recht:
+Dann ist als Stichtag ein Tag davor anzugeben.
 
 ## Rechtsprechung
 
@@ -59,15 +60,16 @@ Modell verwertet.
 
 ## Nicht modelliert
 
-* § 42 Satz 1 (Hauptbebauung darf nicht gehindert werden); § 43 Abs 1, 3 (Zahl „ausreichend“, Zusatzverkehr), Abs 4 (Nebenräume in
-  Garagen), Abs 8 nur als Eingabe; § 44 Abs 1 Zahl („ausreichende Anzahl“); § 45 (Erholungsflächen, Maß ohne Zahl); § 46 Abs 3
+* § 42 Satz 1 (Hauptbebauung darf nicht gehindert werden); § 43 Abs 1, 3 (Zahl „ausreichend“: siehe `OoeBauTG.Stellplatzzahl` zur Bautechnikverordnung; Zusatzverkehr), Abs 4 (Nebenräume in
+  Garagen), Abs 8 nur als Eingabe; § 44 Abs 1 Zahl („ausreichende Anzahl“: ebenfalls `OoeBauTG.Stellplatzzahl`); § 45 (Erholungsflächen, Maß ohne Zahl); § 46 Abs 3
   (Lage der Spielplätze); § 53 (Ausnahmen der Baubehörde im Einzelfall, vor allem Abs 3 für Änderungen an am 1. Juli 2013 bestehenden
-  Anlagen: jedes Ergebnis gilt vorbehaltlich eines solchen Bescheids); Verordnungen nach § 86 (sie können Ausnahmen von den Stellplatzpflichten vorsehen, Abs 1 Z 4 lit c, Z 5) und der Bebauungsplan als
-  Ausschluss.
+  Anlagen: jedes Ergebnis gilt vorbehaltlich eines solchen Bescheids); die Größe der Spielplätze (§ 11 Bautechnikverordnung 2013: 100 m² und 10 m² je Wohnung, höchstens 200 m Weg) und der
+  Bebauungsplan als Ausschluss. Die Ausnahmen von den Stellplatzpflichten (§ 17 Bautechnikverordnung 2013) stehen in `OoeBauTG.Stellplatzzahl`.
 
 ## Stellen ohne Modell
 
-@nicht-modelliert 20000726/p43/abs1: „ausreichende Anzahl“ nach Verwendung und Bedarf; die Zahlen stehen in Verordnungen, die nicht gelesen sind
+@nicht-modelliert 20000726/p43/abs1: „ausreichende Anzahl“ nach Verwendung und Bedarf; die Zahlen rechnet `OoeBauTG.Stellplatzzahl` (Bautechnikverordnung 2013)
+@nicht-modelliert 20000726/p42/t1/satz1: Hauptbebauung darf nicht gehindert werden, Wertung
 @nicht-modelliert 20000726/p43/abs3: sinngemäße Geltung der Abs 1 und 2 für andere Bauvorhaben mit zusätzlichem Verkehr, noch nicht modelliert
 @nicht-modelliert 20000726/p43/abs4: Befugnis zu Nebenräumen in Garagen ohne Zahl oder Frist
 @nicht-modelliert 20000726/p46/abs3: Lage und Sicherheit der Spielplätze (‚kurze und günstige Wegverbindung‘, „möglichst gefahrlos“), Wertung ohne Zahl
@@ -86,12 +88,12 @@ def beginn : Datum := ⟨2013, 7, 1⟩
 /-- Beginn der gelesenen Fassung des § 46. -/
 def beginnGemeinschaft : Datum := ⟨2021, 9, 1⟩
 
-/-- Halten die Nebengebäude (ohne Garagen für Stellplätze nach § 43) das Maß des § 42? `none`: Bebauungsplan regelt anderes oder
-    vor dem Gesetz.
+/-- Halten die Nebengebäude (ohne Garagen für Stellplätze nach § 43) das Maß des § 42? `none`: Bebauungsplan regelt anderes,
+    vor dem Gesetz, oder die Nebengebäude sind größer als das Grundstück (unmöglich).
     @key 20000726/p42/t1/satz2 -/
 def nebengebaeudeImMass (stichtag : Datum) (bebauungsplanAbweichend : Bool) (grundstueckQm nebenQm : Nat)
     (hauptbebauungWohnen : Bool) : Option Bool :=
-  if stichtag.lt beginn || bebauungsplanAbweichend then none
+  if stichtag.lt beginn || bebauungsplanAbweichend || decide (grundstueckQm < nebenQm) then none
   else some (decide (10 * nebenQm ≤ grundstueckQm) && (!hauptbebauungWohnen || decide (nebenQm ≤ 100)))
 
 /-- Genügen Stellplätze außerhalb des Grundstücks (§ 43 Abs 2)? Nur, wenn sie am Grundstück nicht errichtet werden können.
@@ -184,7 +186,9 @@ theorem ooebautg_nebengebaeude_grenzen :
     nebengebaeudeImMass ⟨2026, 1, 1⟩ false 2000 200 false = some true ∧
     nebengebaeudeImMass ⟨2026, 1, 1⟩ false 2000 201 false = some false ∧
     nebengebaeudeImMass ⟨2026, 1, 1⟩ true 800 500 true = none ∧
-    nebengebaeudeImMass ⟨2013, 6, 30⟩ false 800 80 true = none := by decide
+    nebengebaeudeImMass ⟨2013, 6, 30⟩ false 800 80 true = none ∧
+    nebengebaeudeImMass ⟨2026, 1, 1⟩ false 50 51 true = none ∧
+    nebengebaeudeImMass ⟨2026, 1, 1⟩ false 50 50 false = some false := by decide
 
 /-- Befund: Ab dem 31. Stellplatz zwei barrierefreie. -/
 theorem barrierefrei_je_begonnene_dreissig (n : Nat) (h : 0 < n) (h30 : n ≤ 30) :
@@ -232,5 +236,8 @@ example : stauraumGenuegt ⟨true, 500, .nein, .nein, .nein, .nein⟩ = .ja ∧
 example : schwerfahrzeugUnzulaessig 7500 true = false ∧ schwerfahrzeugUnzulaessig 7501 true = true ∧
     schwerfahrzeugUnzulaessig 7501 false = false ∧ aufSpielOderErholungUnzulaessig true false = true ∧
     aufSpielOderErholungUnzulaessig false false = false := by decide
+
+/-- Die Grenze für Nebengebäude gilt schon vor den Gemeinschaftsanlagen der Fassung 2021. -/
+example : nebengebaeudeImMass ⟨2020, 1, 1⟩ false 800 90 true = some false := by decide +kernel
 
 end AustrianLawLean.OoeBauTG.Stellplaetze

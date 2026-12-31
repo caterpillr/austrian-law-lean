@@ -3,10 +3,10 @@ import AustrianLawLean.OoeBauTG.Barrierefreiheit
 import AustrianLawLean.OoeBauTG.Stellplaetze
 import AustrianLawLean.OoeBauTG.Hochwasser
 import AustrianLawLean.OoeBauTG.Einfriedung
-import AustrianLawLean.OoeBauTG.Strafen
+import AustrianLawLean.OoeBauTG.Stellplatzzahl
 
 /-!
-# Fragen: Bauen in Oberösterreich (Zäune, Nebengebäude, Stellplätze, Hochwasser, Barrierefreiheit, Bauprodukte)
+# Fragen: Bauen in Oberösterreich (Zäune, Nebengebäude, Stellplätze, Hochwasser, Barrierefreiheit)
 
 Beispielfragen an die Module zum Oberösterreichischen Bautechnikgesetz 2013. Die Antworten gelten im Modell (siehe Dateikopf der Module)
 für die dort genannten Fassungen und setzen die genannten Tatsachen voraus. Keine Rechtsauskunft. Siehe README.
@@ -67,7 +67,7 @@ theorem frage_ooe_gasthaus_barrierefrei :
 open AustrianLawLean.OoeBauTG.Stellplaetze in
 /-- **Frage:** Sie bauen in Oberösterreich ein Wohnhaus mit drei Wohnungen neu. Müssen Sie einen Kinderspielplatz anlegen?
     **Antwort:** Nein, die Gemeinschaftsanlagen wie der Spielplatz sind erst ab mehr als drei Wohnungen verpflichtend (§ 46 Abs 1 des
-    Oö. Bautechnikgesetzes 2013). Der Bebauungsplan oder andere Vorschriften sind davon nicht erfasst. -/
+    Oö. Bautechnikgesetzes 2013). -/
 theorem frage_ooe_spielplatz_drei_wohnungen :
     gemeinschaftsanlagen ⟨2026, 6, 1⟩ true 3 false false false ⟨false, false, false⟩ = some ⟨false, false, false⟩ := by decide
 
@@ -79,12 +79,13 @@ open AustrianLawLean.OoeBauTG.Begriffe in
 theorem frage_ooe_betriebsstellplaetze :
     schaedlicheImmissionen ⟨2026, 6, 1⟩ (.betrieb true) 10 = .nein := by decide
 
-open AustrianLawLean.OoeBauTG.Strafen in
-/-- **Frage:** Jemand stellt in Oberösterreich seit September 2026 ein Bauprodukt ohne die nötige CE-Kennzeichnung auf dem Markt bereit.
-    Kann die Strafe auch unter 2.500 Euro liegen, wenn keine besonderen Umstände vorliegen?
-    **Antwort:** Nein, die Geldstrafe beträgt mindestens 2.500 und höchstens 50.000 Euro, ersatzweise bis zu sechs Wochen Haft (§ 85 Abs 1
-    Z 6 und Abs 3 des Oö. Bautechnikgesetzes 2013). Die Behörde kann die Mindeststrafe unter besonderen Umständen unterschreiten. -/
-theorem frage_ooe_ce_kennzeichen :
-    rahmen ⟨2026, 9, 15⟩ (.z 6) = some ⟨250000, 5000000, some 6⟩ := by decide
+open AustrianLawLean.OoeBauTG.Stellplatzzahl in
+/-- **Frage:** Sie bauen in Oberösterreich ein neues Wohnhaus mit sechs Wohnungen. Reichen fünf Stellplätze für Autos?
+    **Antwort:** Nein, grundsätzlich braucht es sechs, einen je Wohnung (§ 15 Abs 2 der Oö. Bautechnikverordnung 2013). Der
+Bebauungsplan kann mehr oder weniger verlangen, höchstens aber zwei je Wohnung (§ 86 Abs 1 Z 4 des Oö. Bautechnikgesetzes
+2013). Ist die Errichtung unmöglich oder unverhältnismäßig aufwendig, sieht die Baubehörde ganz oder teilweise davon ab
+(§ 17 Abs 1 der Verordnung). -/
+theorem frage_ooe_stellplaetze_je_wohnung :
+    stellplaetzeWohnungen ⟨2026, 6, 1⟩ .keineAbweichung 6 = some (6, 6) := by decide
 
 end AustrianLawLean.Fragen.BautechnikOoe
