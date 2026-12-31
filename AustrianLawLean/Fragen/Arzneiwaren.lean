@@ -14,10 +14,10 @@ namespace AustrianLawLean.Fragen.Arzneiwaren
 
 open AustrianLawLean.Grundlagen AustrianLawLean.AWEG AustrianLawLean.ArzneibuchG Grundlagen.Wertung
 
-/-- **Frage:** Ich wohne in Österreich und habe in Italien vier Packungen einer Arzneispezialität gekauft. Kann ich sie ohne Einfuhrverfahren als Reisender mitnehmen?
-    **Antwort:** Nein, sofern die Spezialität nicht in Österreich oder zentral in der EU zugelassen ist (dann gelten die §§ 3 bis 10 nicht, § 11 Abs 1 Z 1). Die Reiseausnahme des § 11 Abs 1 Z 6 gilt für im Ausland erworbene Spezialitäten von Reisenden mit Wohnsitz im Inland nicht, wenn mehr als drei
-    Handelspackungen mitgeführt werden (§ 11 Abs 2 Z 1 Arzneiwareneinfuhrgesetz 2010). Ob der Bezug über eine inländische öffentliche Apotheke (§ 11 Abs 4) hilft, ist
-    im Modell nicht geprüft. -/
+/-- **Frage:** Ich wohne in Österreich und habe in Italien vier Packungen einer Arzneispezialität gekauft. Gilt für die Mitnahme nach Österreich die Ausnahme für Reisende?
+    **Antwort:** Nein. Die Reiseausnahme des § 11 Abs 1 Z 6 gilt für im Ausland erworbene Spezialitäten von Reisenden mit Wohnsitz im Inland nicht, wenn mehr als drei
+    Handelspackungen mitgeführt werden (§ 11 Abs 2 Z 1 Arzneiwareneinfuhrgesetz 2010). Ob eine andere Ausnahme des § 11 Abs 1 greift, etwa weil die Spezialität in Österreich
+    oder zentral in der EU zugelassen ist (Z 1), ist hier nicht geprüft. -/
 theorem frage_reise_vier_packungen :
     Einfuhr.reiseAusnahmeAusgeschlossen true true 4 = true ∧ Einfuhr.reiseAusnahmeAusgeschlossen true true 3 = false := by
   decide

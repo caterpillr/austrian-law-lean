@@ -31,7 +31,7 @@ Keine Entscheidung zum Arzneibuchgesetz 2012 gefunden: die Suche nach dem Titel 
 
 ## Befunde
 
-* **Ein Prüfzertifikat befreit von der Prüfpflicht, wer nicht herstellt oder prüft, hat ohnehin keine Pflicht (`zertifikat_befreit`, `kein_herstellen_keine_pflicht`):** Liegt ein Zertifikat vor, ist
+* **Mit Prüfzertifikat keine eigene Prüfung; ohne Herstellen oder Prüfen keine Pflicht (`zertifikat_befreit`, `kein_herstellen_keine_pflicht`):** Liegt ein Zertifikat vor, ist
   die Pflicht ausgeschlossen (`nein`), auch wenn der Betrieb herstellt. Herstellt und prüft der Betrieb nicht (`herstellt` heißt: herstellt oder prüft), besteht keine Pflicht, ob es ein Zertifikat gibt oder nicht.
 * **Identitätsprüfung nur bei Arzneimitteln, die keine Spezialitäten sind (`identitaetspruefungFaellig`, `identitaet_spezialitaet`):** Die Abgabe einer Arzneispezialität
   an Letztverbraucher löst die Pflicht nicht aus. Die Pflicht besteht dagegen auch dann, wenn das Arzneibuch keine Angaben zur Identität enthält (§ 5 Abs 3 Satz 2).
@@ -112,7 +112,7 @@ example : identitaetspruefungFaellig true true = false ∧ identitaetspruefungFa
 theorem identitaet_spezialitaet (abgabe : Bool) : identitaetspruefungFaellig abgabe true = false := by
   cases abgabe <;> decide
 
-/-- Beispiele zur Aufbewahrung: die übergebene letzte Unterschrift (30. Juni 2027) bestimmt das Ende (30. Juni 2032), Ein Schaltjahrtag wird zum 28. Februar. -/
+/-- Beispiele zur Aufbewahrung: die übergebene letzte Unterschrift (30. Juni 2027) bestimmt das Ende (30. Juni 2032). Ein Schaltjahrtag wird zum 28. Februar. -/
 example : aufbewahrungBis ⟨2027, 6, 30⟩ = ⟨2032, 6, 30⟩ ∧ aufbewahrungBis ⟨2028, 2, 29⟩ = ⟨2033, 2, 28⟩ := by
   decide
 

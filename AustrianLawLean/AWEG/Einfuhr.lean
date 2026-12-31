@@ -24,8 +24,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Annahmen (Lesart)
 
-* **Zwecke sind Alternativen:** Die drei Zwecke des § 5 Abs 1 stehen nebeneinander („oder“). Die Anforderungen des Abs 2 gelten nur für Arzneispezialitäten
-  im Fall der Z 3 (medizinischer Zweck); für andere Arzneiwaren ist die Prüfung nach Abs 2 ohne Wirkung und wird im Modell als erfüllt behandelt.
+* **Zwecke sind Alternativen:** Die drei Zwecke des § 5 Abs 1 stehen nebeneinander („oder“). Die Anforderungen des Abs 2 gelten nur für Arzneispezialitäten und Veterinärarzneispezialitäten
+  und Veterinärarzneispezialitäten im Fall der Z 3 (medizinischer Zweck); für andere Arzneiwaren ist die Prüfung nach Abs 2 ohne Wirkung und wird im Modell als erfüllt behandelt.
 * **Bedenken (§ 5 Abs 3)** sind eine Wertung des Bundesamts. Das Modell nimmt sie als Eingabe; es entscheidet sie nicht.
 * **Reise:** Die Ausnahme des § 11 Abs 1 Z 6 gilt nur, wenn die Menge dem üblichen persönlichen Bedarf entspricht; wie groß dieser Bedarf ist, sagt das Gesetz nicht.
   Die Grenze des Abs 2 (mehr als drei Handelspackungen) ist die einzige Zahl, die das Modell kennt.
@@ -73,7 +73,7 @@ def geltungsbeginn : Datum := ⟨2024, 1, 1⟩
 def inGeltung (tag : Datum) : Wertung :=
   if Datum.le geltungsbeginn tag then ja else offen
 
-/-- Zweck nach § 5 Abs 1 und, für Arzneispezialitäten im Fall der Z 3, nach § 5 Abs 2. `wiederausfuhr`, `wissenschaftlich` und `medizinisch` sind die Zweck-Wertungen
+/-- Zweck nach § 5 Abs 1 und, für Arzneispezialitäten und Veterinärarzneispezialitäten im Fall der Z 3, nach § 5 Abs 2. `wiederausfuhr`, `wissenschaftlich` und `medizinisch` sind die Zweck-Wertungen
     der Z 1, Z 2 und Z 3, `pruefungOderBehandlung` die des Abs 2 (Prüfung oder Behandlung ohne verfügbare inländische Spezialität); `spezialitaet` ist
     eine Tatsache. Ist keine Spezialität, gilt Abs 2 nicht und die Prüfung ist ohne Wirkung. -/
 def zweckZulaessig (wiederausfuhr wissenschaftlich medizinisch pruefungOderBehandlung : Wertung) (spezialitaet : Bool) : Wertung :=
@@ -81,7 +81,7 @@ def zweckZulaessig (wiederausfuhr wissenschaftlich medizinisch pruefungOderBehan
   oder wiederausfuhr (oder wissenschaftlich (und medizinisch z3))
 
 /-- Die Bescheinigung darf nur ausgestellt werden, wenn der Zweck passt (§ 5 Abs 1 und 2) und keine gesundheitlichen Bedenken bestehen (§ 5 Abs 3). Beides
-    ist notwendig, daher `und`. Die Bedenken sind eine Wertung, keine Voreinstellung. -/
+    ist notwendig, daher `und`. Es sind nur notwendige Bedingungen (§ 4 und § 5 Abs 4 sind nicht geprüft); `nein` heißt „nicht ohne Auflagen nach § 5 Abs 5“. Die Bedenken sind eine Wertung, keine Voreinstellung. -/
 def bescheinigungMoeglich (zweck bedenkenfrei : Wertung) : Wertung :=
   und zweck bedenkenfrei
 

@@ -29,7 +29,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Verschiebung am freien Tag:** Das Gesetz sagt nichts. Die Modelle rechnen die Enden mit `endeAvgOderArt5` (Art 5 EuFrÜb oder § 33 Abs 2 AVG): fällt das
   rechnerische Ende auf einen Samstag, Sonntag oder Feiertag, steht das Ende fest, wenn beide Regeln gleich ausgehen, sonst ist es zwischen zwei Tagen
   offen. Die Bescheid-Fiktion ist eine Frist der Behörde; ob § 33 AVG hier gilt, bleibt offen.
-* **Vorlauf** (mindestens N Tage vor dem Verbringen) ist rückwärts gerechnet: der späte Rand ist der rechnerische Tag, der frühe der vorangehende Werktag (Lesart, siehe `rueckwaerts_vorlauf`).
+* **Vorlauf** (mindestens N Tage vor dem Verbringen) ist rückwärts gerechnet: der späte Rand ist der rechnerische Tag, der frühe der vorangehende Tag nach § 903 ABGB oder § 33 Abs 2 AVG, je nachdem, welcher früher liegt (Lesart, siehe `rueckwaerts_vorlauf`).
 * **§ 6 Abs 3:** Ob die Verordnung nach § 81a AMG erlassen ist, ist eine Tatsache, die das Modell nicht kennt: Eingabe `verordnung` (der Aufrufer nennt sie). Ohne Verordnung gibt es aus dieser Fassung keine Zwei-Monats-Frist; das Ergebnis ist `none`, nie ‚zu spät‘.
 
 ## Rechtsprechung
@@ -45,6 +45,7 @@ Keine Entscheidung zu diesen Fristen gefunden: Die Volltexte der neuesten Treffe
 
 ## Nicht modelliert
 
+* Gilt für die Meldung das AVG, zählt der Postlauf nicht in die Frist (§ 33 Abs 3 AVG); `rechtzeitig` und `vorlauf` nehmen den Tag der Meldung, wie ihn der Aufrufer nennt.
 * Die früheren Fassungen der Meldefristen (vor 1. Jänner 2024, zum Teil aus den Jahren 2010 bis 2013; der RIS-Index nennt sie je Paragraph).
 * Der Inhalt der Meldung (§ 6 Abs 4, § 7 Abs 5, § 8 Abs 5, § 9 Abs 3) und die Befugnis, sie elektronisch zu erstatten (§ 4 Abs 2).
 * Die Verordnungen nach § 81a AMG und nach § 14 Abs 6 (Unterlagen) sind nicht geprüft.
@@ -78,11 +79,12 @@ def geltungsbeginn : Datum := ⟨2024, 1, 1⟩
 def inGeltung (tag : Datum) : Wertung :=
   if Datum.le geltungsbeginn tag then ja else offen
 
-/-- Rückwärts gerechnetes Ende des Vorlaufs: `tage` Kalendertage vor dem Verbringen. Der späte Rand ist der rechnerische Tag (keine Verschiebung); fällt er
-    auf einen freien Tag, ist der vorangehende Werktag der frühe Rand. Ob das Gesetz rückwärts verschiebt, sagt es nicht (Lesart: beide Ränder; der frühe Rand folgt hier § 903 ABGB, die Spiegelung des § 33 AVG ergäbe einen anderen Tag und ist nicht gerechnet). -/
+/-- Rückwärts gerechnetes Ende des Vorlaufs: `tage` Kalendertage vor dem Verbringen. Der späte Rand ist der rechnerische Tag (keine Verschiebung), der
+    frühe der frühere der beiden vorangehenden Tage nach § 903 ABGB und nach der Spiegelung des § 33 Abs 2 AVG (Lesart: ob das Gesetz rückwärts
+    verschiebt, sagt es nicht). -/
 def rueckwaerts_vorlauf (verbringen : Datum) (tage : Nat) : Ende :=
   let rechnerisch := Datum.toTag verbringen - tage
-  Ende.aus (vorangehenderWerktag (argKalender .offen) rechnerisch) rechnerisch
+  Ende.aus (min (vorangehenderWerktag (argKalender .offen) rechnerisch) (vorangehenderTagAvg (argKalender .offen) rechnerisch)) rechnerisch
 
 /-- Vorlauf: Die Meldung liegt `tage` Tage vor dem Verbringen oder früher. `ja` bis zum frühen Rand, `nein` nach dem späten, dazwischen `offen`. -/
 def vorlauf (meldung verbringen : Datum) (tage : Nat) : Wertung :=
@@ -120,7 +122,7 @@ def bewilligt (einlangen tag : Datum) (tage : Nat) (untersagt : Wertung) : Wertu
     | .nein => .ja
     | _ => .offen
 
-/-- Der Bedarf des § 14 Abs 7 (Blutprodukte als Arzneispezialitäten, zwei Monate): gleiche Rechnung wie § 6 Abs 3, ohne Verordnungsbedingung. -/
+/-- Die Frist des § 14 Abs 7 (Blutprodukte als Arzneispezialitäten, zwei Monate): gleiche Rechnung wie § 6 Abs 3, ohne Verordnungsbedingung. -/
 def meldefrist14Abs7 (verbringen : Datum) : Ende :=
   endeAvgOderArt5 (verbringen.plusMonate 2)
 
@@ -162,10 +164,16 @@ example : meldefrist6 .ja ⟨2026, 12, 31⟩ = some (.am (Datum.toTag ⟨2027, 3
     meldefrist6 .offen ⟨2026, 12, 31⟩ = none := by
   decide
 
-/-- Beispiele zu § 8 Abs 6: eine Woche bei der Folgecharge, zwei Wochen beim ersten Verbringen. -/
+/-- Beispiel zu § 14 Abs 7. -/
 example : meldefrist14Abs7 ⟨2027, 2, 10⟩ = .am (Datum.toTag ⟨2027, 4, 12⟩) := by
   decide
 
+/-- Vorlauf über ein Wochenende: rechnerisch Samstag, 23. Jänner 2027; bis Freitag sicher rechtzeitig, am Samstag offen. -/
+example : vorlauf ⟨2027, 1, 22⟩ ⟨2027, 2, 13⟩ 21 = .ja ∧ vorlauf ⟨2027, 1, 23⟩ ⟨2027, 2, 13⟩ 21 = .offen ∧
+    vorlauf ⟨2027, 1, 24⟩ ⟨2027, 2, 13⟩ 21 = .nein := by
+  decide
+
+/-- Beispiele zu § 8 Abs 6: eine Woche bei der Folgecharge, zwei Wochen beim ersten Verbringen. -/
 example : frist8Tage true = 14 ∧ frist8Tage false = 7 ∧ vorlauf ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ (frist8Tage false) = .ja ∧
     vorlauf ⟨2027, 3, 2⟩ ⟨2027, 3, 8⟩ (frist8Tage false) = .nein := by
   decide

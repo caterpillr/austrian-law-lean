@@ -20,8 +20,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Befunde
 
-* **Der Wiederholungsrahmen ist höher (`wiederholung_hoeher`):** 7 260 Euro gegenüber 3 600 Euro (Fassung des RIS).
-* **Eine gerichtlich strafbare Tat ist keine Verwaltungsübertretung (`gerichtlich_keine_uebertretung`, ausgewiesen):** Das ist die Subsidiarität des Satzes 1.
+* **Der Wiederholungsrahmen ist höher (`aweg_strafe_wiederholung_hoeher`):** 7 260 Euro gegenüber 3 600 Euro (Fassung des RIS).
+* **Eine gerichtlich strafbare Tat ist keine Verwaltungsübertretung (`strafe_gerichtlich_keine_uebertretung`, ausgewiesen):** Das ist die Subsidiarität des Satzes 1.
 * **Zwei Beträge:** § 7 Abs 1 des Arzneibuchgesetzes 2012 nennt für die Wiederholung 7 200 Euro, dieses Gesetz 7 260 Euro. Jedes Gesetz rechnet das Modell nach seinem Wortlaut (siehe `ArzneibuchG/Pflichten`).
 
 ## Nicht modelliert
