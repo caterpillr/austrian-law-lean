@@ -18,7 +18,8 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-- **Frage:** Sie wurden am 31. Oktober 2026 in Österreich als Asylberechtigte anerkannt. Zählen Sie in Wien am 15. Dezember 2026
 als Asylberechtigte zu den Schutzbedürftigen? **Antwort:** Das ist offen. Das Wiener Gesetz nennt Asyl nach dem Asylgesetz 1997;
-es sagt nicht, ob eine Anerkennung nach heutigem Recht gleichsteht. Nach den ersten vier Monaten zählt diese Gruppe nicht mehr, und
+es sagt nicht, ob eine Anerkennung nach heutigem Recht gleichsteht. Das Verwaltungsgericht Wien hat 2025 eine Person mit subsidiärem
+Schutz nach heutigem Recht als schutzbedürftig behandelt; das spricht für Sie. Nach den ersten vier Monaten zählt diese Gruppe nicht mehr, und
 auch davor brauchen Sie Hilfsbedürftigkeit und den Bezug zu Wien. Fragen Sie bei der Grundversorgung in Wien nach
 (§ 1 Abs 2 und 3, § 2 Abs 1 Wiener Grundversorgungsgesetz). -/
 theorem frage_wien_asyl_heute :
@@ -67,8 +68,8 @@ theorem frage_stmk_unter_14_wohnheim :
   decide
 
 /-- **Frage:** Darf eine Person in der Grundversorgung in der Steiermark mehr als 40 Euro Taschengeld im Monat bekommen?
-**Antwort:** Nein. 40 Euro je Person und Monat sind der Höchstsatz für das in Geld ausbezahlte Taschengeld; er gilt seit dem
-1. November 2022 (§ 1 Z 4 Stmk. StGVG-DVO). -/
+**Antwort:** Nein. 40 Euro je Person und Monat sind der Höchstsatz für das in Geld ausbezahlte Taschengeld
+(§ 1 Z 4 Stmk. StGVG-DVO). -/
 theorem frage_stmk_taschengeld :
     AustrianLawLean.StmkGrvGDVO.Verordnung.hoechstsatz ⟨2026, 12, 31⟩
       AustrianLawLean.StmkGrvGDVO.Verordnung.Leistung.taschengeld = some 4000 := by
@@ -110,8 +111,8 @@ theorem frage_sbg_bestandsbau :
 
 /-- **Frage:** Sie stellen in Salzburg am 15. März 2026 im Bauland einen Wohncontainer für eine Flüchtlingsunterkunft des Landes
 auf und bauen ihn spätestens am 15. März 2028 wieder ab. Sind Sie bis dahin von der Baubewilligung befreit? **Antwort:** Ja. Die
-Befreiung gilt, wenn die Aufstellung höchstens zwei Jahre dauert, auch von der Bauplatzerklärung. Planen Sie länger, gilt sie nicht,
-dann richtet sich alles nach dem Baurecht (§ 3 Abs 2 Salzburger Flüchtlingsunterkünftegesetz 2022). -/
+Befreiung gilt, wenn die Aufstellung höchstens zwei Jahre dauert, auch von der Bauplatzerklärung. Bauen Sie besser etwas früher ab,
+falls die Behörde beide Tage mitzählt. Planen Sie länger, gilt die Befreiung nicht, dann richtet sich alles nach dem Baurecht (§ 3 Abs 2 Salzburger Flüchtlingsunterkünftegesetz 2022). -/
 theorem frage_sbg_container_zwei_jahre :
     AustrianLawLean.SbgFluechtUnterkG.Gesetz.containerBefreit ⟨2026, 3, 15⟩ ⟨2026, 3, 15⟩ ⟨2028, 3, 15⟩ true true = ja ∧
     AustrianLawLean.SbgFluechtUnterkG.Gesetz.containerBefreit ⟨2028, 3, 15⟩ ⟨2026, 3, 15⟩ ⟨2028, 3, 15⟩ true true = ja ∧
