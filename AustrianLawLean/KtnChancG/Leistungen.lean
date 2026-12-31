@@ -59,22 +59,17 @@ jüngsten Treffer abgerufen). Die folgenden Entscheidungen wurden im Text gelese
 * § 5 Abs 2 (Obdachlose mit Hauptwohnsitzbestätigung): Tatsache, als Eingabe `hauptwohnsitzUndAufenthalt` zu führen.
 * § 5 Abs 4 und Abs 6 als Rechtsanspruch: das Modell sagt ‚offen‘, wo die Landesregierung nachsehen könnte; ein Rechtsanspruch
   fällt nach Abs 6 weg, der Umfang ist Ermessen.
-* § 6a (Kürzung von Leistungen) ganz: Abs 1 verlangt die Leistung nur in dem „unerlässlichen Ausmaß“, Abs 4 die stufenweise
-  Kürzung je § 8-Betrag, Abs 5 die Vermögenskürzung mit Freibetrag. Die Kürzung wird in diesem Paket nicht geprüft.
+* § 6a (Kürzung) steht in `KtnChancG.Kuerzung`, die Freibeträge des § 6 in `KtnChancG.Einkommen`, der Kostenersatz (§§ 19 bis 20) in
+  `KtnChancG.Ersatz`, Anzeige, Rückerstattung und Strafen in `KtnChancG.Pflichten`.
 * § 8 Abs 4 (die Summe nach Abs 2 lit b wird auf alle volljährigen Personen gleichmäßig verteilt) und § 8 Abs 2 lit b (Haushalt) und
   Abs 7 (Erhöhung um 10 vH bzw. 7 vH je Person) und Abs 9 (Taschengeld in stationären Einrichtungen).
 * § 5 Abs 10 und 12 (Zuzug nach Kärnten) und § 5 Abs 13 als Bedingung der Zuzugsfristen: nicht modelliert.
-* § 25 Abs 4 (Bemessung des Betrags nach § 8 ab dem Tag des Antrags, Monat zu 30 Tagen), § 29 Abs 5 und § 29a Abs 4 (Fristen).
-* § 6 (Einkommen und Vermögen, Freibeträge, Bemessung); § 6 Abs 4 lit d und f (Kostenbeitrag) und die Verordnung nach Abs 10.
-* § 6 Abs 8 lit b (Freibetrag für Ersparnisse).
-* § 6a Abs 5 letzter Satz: Ende der Kürzung, wenn der Wert erreicht ist (braucht den Freibetrag des § 6 Abs 8).
 * § 7 Abs 2: Rechtsanspruch „nach Maßgabe der … angebotenen und tatsächlich verfügbaren Ressourcen“ ist keine Rechenregel.
 * § 8 Abs 2 lit f (Zuschlag für die Nach- und Umschulungsmaßnahme): der Betrag wird jährlich mit dem Anpassungsfaktor nach § 108f ASVG
   vervielfacht, und der Faktor steht nicht im Gesetz.
-* § 5a (Subsidiarität gegenüber anderen Leistungen) und § 6 Abs 1 bis 10 außer den oben genannten Stellen: Einkommen und Vermögen,
-  Freibeträge, Verordnung nach Abs 10.
+* § 5a (Subsidiarität gegenüber anderen Leistungen) und § 6 außer den Freibeträgen in `KtnChancG.Einkommen`.
 * § 7 Abs 5a (Dauerleistung, wenn der Bedarf mehr als drei Monate besteht), § 8 Abs 1 und Abs 3 (Zusatzleistungen).
-* § 22 (Mitwirkung), § 26 (Neubemessung, Rückwirkung), § 27 (Einstellung), § 45 bis § 47 (Vereinbarungen mit Leistungserbringern), § 53
+* § 22 (Mitwirkung), § 45 bis § 47 (Vereinbarungen mit Leistungserbringern), § 53
   (Übergang früherer Fassungen).
 * Leistungen nach §§ 8a bis 16 (Überbrückungshilfe, Krankenversicherung, Therapien, Wohnen, Fahrtkosten).
 * @nicht-modelliert 20000218/p5/abs2: Gleichstellung Obdachloser; in der Eingabe zum Aufenthalt enthalten
