@@ -41,6 +41,8 @@ Die Bestimmungen §§ 2, 3 und 7 gelten in der gelesenen Fassung seit dem 27. Ma
 * § 4: Angelobung nach Anlage A (Verfahren).
 * § 5: Dienstausweis nach Anlage 1 (Ausstattung, keine Rechtsfolge im Modell).
 * § 6: Dienstabzeichen nach Anlage 2 (Ausstattung, keine Rechtsfolge im Modell).
+* @nicht-modelliert 20000991/p3/abs1: die Prüfungsgegenstände lit a bis d sind Inhalt des Kenntnisnachweises (Katalog); ob er erbracht
+  ist, ist die Wertung `kenntnisse`.
 * @nicht-modelliert 20000991/p7/abs2: Einziehung von Ausweis und Abzeichen nach dem Verlust.
 * § 8: Kartei der Organe (Verwaltung).
 * § 9 Abs 1: Verordnung des Bundesministeriums für Land- und Forstwirtschaft (organisationsrechtlich, Außerkrafttreten).

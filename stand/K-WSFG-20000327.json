@@ -88,6 +88,20 @@
       "dateien": [
         "AustrianLawLean/KrntWSFG/Fonds.lean"
       ]
+    },
+    {
+      "kurz": "K-WSFG",
+      "gesetzesnummer": "20000327",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40020224",
+      "hash": "sha256:a2bfaa35e6d78ece473c55f2e8a6c0269ab8031ba607ac2981b12bce86fb801b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntWSFG/Fonds.lean"
+      ]
     }
   ]
 }

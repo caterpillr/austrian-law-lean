@@ -60,6 +60,20 @@
       "dateien": [
         "AustrianLawLean/OoeEEffG/Oeffentliche.lean"
       ]
+    },
+    {
+      "kurz": "OoeEEffG",
+      "gesetzesnummer": "20001385",
+      "land": "Oberösterreich",
+      "art": "Art.",
+      "nummer": "4",
+      "dokumentnummer": "LOO40026777",
+      "hash": "sha256:f3dde1aa43fdba77fbd070f1e6e4208b49e8a5e461a5dddd199670d08ced5894",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeEEffG/Oeffentliche.lean"
+      ]
     }
   ]
 }
