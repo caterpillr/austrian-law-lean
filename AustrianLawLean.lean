@@ -3542,6 +3542,7 @@ import AustrianLawLean.Fragen.WohnPflegeheimeWien
 import AustrianLawLean.Fragen.Wohnungseigentum
 import AustrianLawLean.Fragen.Wohnungskauf
 import AustrianLawLean.Fragen.WohnungUndGeheimnis
+import AustrianLawLean.Fragen.WrLandarbeitsOrganisation
 import AustrianLawLean.Fragen.WWFSGMietzins
 import AustrianLawLean.Fragen.WWFSGSanierung
 import AustrianLawLean.Fragen.Zahlungsdienste
@@ -8169,6 +8170,7 @@ import AustrianLawLean.WrKGG.Raeume
 import AustrianLawLean.WrKGG.Verordnung
 import AustrianLawLean.WrKHG.Entschaedigung
 import AustrianLawLean.WrKHG.Strafen
+import AustrianLawLean.WrLAOG.Geschaeftsfuehrung
 import AustrianLawLean.WrLBG.Bestattung
 import AustrianLawLean.WrLBG.Obduktion
 import AustrianLawLean.WrLBG.Totenbeschau
