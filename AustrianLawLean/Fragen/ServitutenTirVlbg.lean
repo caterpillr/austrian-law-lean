@@ -37,7 +37,7 @@ theorem frage_tir_uvp_20ha :
 
 /-- **Frage:** In einem Verfahren zur Ablösung eines Weiderechts in Vorarlberg ist kein Übereinkommen zustande gekommen, und der Plan
 ist seit dem 2. März 2026 im Internet veröffentlicht. Fällt Ihre Einwendung am 17. März 2026 noch in diese Veröffentlichung?
-    **Antwort:** Nein. Die Veröffentlichung dauert 14 Tage, also bis 16. März 2026. Ob eine spätere Einwendung noch berücksichtigt
+    **Antwort:** Nein. Die Veröffentlichung dauert 14 Tage, also längstens bis 16. März 2026. Ob eine spätere Einwendung noch berücksichtigt
 wird, sagt das Gesetz nicht. Nächster Schritt: Reichen Sie sie trotzdem sofort ein (§ 43 Abs 4 Servituten-Ablösungsgesetz). -/
 theorem frage_vlbg_einwendung :
     AustrianLawLean.VlbgSAG.Verfahren.einwendungInVeroeffentlichung ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = some .nein := by

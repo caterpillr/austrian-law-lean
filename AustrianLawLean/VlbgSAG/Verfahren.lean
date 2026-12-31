@@ -214,7 +214,8 @@ example : aenderungUvpPflichtig ⟨2025, 7, 16⟩ true 200001 = some .ja := by d
 
 /-- § 43 Abs 4: Liegt die Einwendung (`einwendung`) in der 14-tägigen Veröffentlichung des Planes, die am Tag `beginn` beginnt? `offen`
 an einem freien letzten Tag (ob er sich verschiebt, sagt der Text nicht). `nein` heißt nur: nach Ende der Veröffentlichung; eine
-Folge (etwa Ausschluss) nennt Abs 4 nicht. `none`: Beginn vor dem 16. Juli 2025 oder Einwendung vor Beginn.
+Folge (etwa Ausschluss) nennt Abs 4 nicht. Lesart zugunsten der Beteiligten: Der Tag `beginn` zählt nicht mit; zählt er mit, endet die
+Veröffentlichung einen Tag früher. `none`: Beginn vor dem 16. Juli 2025 oder Einwendung vor Beginn.
 @key p43/abs4 -/
 def einwendungInVeroeffentlichung (beginn einwendung : Datum) : Option Wertung :=
   if Datum.lt beginn fassungBeginn || Datum.lt einwendung beginn then none
