@@ -3344,6 +3344,7 @@ import AustrianLawLean.Fragen.WaffenErbenUndFinden
 import AustrianLawLean.Fragen.WaffenStrafenUndReform
 import AustrianLawLean.Fragen.WaffenWeitergeben
 import AustrianLawLean.Fragen.WahlenLandGemeinde
+import AustrianLawLean.Fragen.WahlkammernRest
 import AustrianLawLean.Fragen.WaldBegriff
 import AustrianLawLean.Fragen.WaldFlaechen
 import AustrianLawLean.Fragen.WaldWeide
@@ -4822,6 +4823,7 @@ import AustrianLawLean.LTWO.Mandate
 import AustrianLawLean.LuftEG.Entschaedigung
 import AustrianLawLean.LWKammer.Landarbeiterkammer
 import AustrianLawLean.LWKammer.Umlage
+import AustrianLawLean.LWKammer.Wahlzahl
 import AustrianLawLean.MABG.Ausbildung
 import AustrianLawLean.MABG.Berechtigung
 import AustrianLawLean.MABG.Ergaenzung
@@ -5129,6 +5131,7 @@ import AustrianLawLean.NOeKGG.Pflichtjahr
 import AustrianLawLean.NOeKGG.Strafe
 import AustrianLawLean.NOeKHG.Entschaedigung
 import AustrianLawLean.NOeKHG.Strafen
+import AustrianLawLean.NOeLAKWO.Wahl
 import AustrianLawLean.NOeLTWO.Wahlrecht
 import AustrianLawLean.NOeLVBG.Arbeitszeit
 import AustrianLawLean.NOeLVBG.Aufnahme
@@ -5362,6 +5365,7 @@ import AustrianLawLean.OoeLVBG.Ueberstunden
 import AustrianLawLean.OoeLVBG.Urlaub
 import AustrianLawLean.OoeLVBG.Urlaubsvorgriff
 import AustrianLawLean.OoeLVBG.Zuteilung
+import AustrianLawLean.OoeLWKWO.Wahl
 import AustrianLawLean.OoeMSchG.Foerderung
 import AustrianLawLean.OoeMSchG.Schulgeld
 import AustrianLawLean.OoeNSchG.Baeume
