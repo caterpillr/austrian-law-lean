@@ -1,0 +1,2 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Vorarlberg, Wald- und Weidedienstbarkeiten: Einwendungen gegen den veröffentlichten Plan, wenn kein Übereinkommen zustande kam | 14 Tage | Beginn der Veröffentlichung des Plans | nicht sicher, früher handeln | Die Behörde entscheidet nach der Veröffentlichung; eine Folge für spätere Einwendungen nennt das Gesetz nicht | [§ 43 Abs 4 Servituten-Ablösungsgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LVB40045107/LVB40045107.html) · [Modell](AustrianLawLean/VlbgSAG/Verfahren.lean) |

@@ -1,0 +1,2 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Anerkennung einer ausländischen Ausbildung in Musiktherapie, als Sanitäter oder Masseur, die Sie zum Nachholen aussetzen ließen: Fortsetzung beantragen (auch § 18 Abs 11 SanG, § 10 Abs 11 MMHmG) | 2 Jahre | Einbringung Ihres Antrags auf Aussetzung | nicht sicher, früher handeln | Das Verfahren wird ohne weiteres Verfahren eingestellt | [§ 14a Abs 5 MusThG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40261846/NOR40261846.html) · [Modell](AustrianLawLean/MusThG/Anerkennung.lean) |
