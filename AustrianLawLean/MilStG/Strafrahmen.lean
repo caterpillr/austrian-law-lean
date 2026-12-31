@@ -109,13 +109,10 @@ Rechtssätze RS0087207, RS0087218 und RS0087180 oben.
 * **Geldstrafe in Tagessätzen** (§§ 7, 8, 10, 11, 23, 27, 37): Alternative zur Freiheitsstrafe, nicht gerechnet.
 * **Ausnahmen anderer Gesetze:** Die bedingte Nachsicht der Rechtsfolgen (§ 44 Abs 2 StGB), die teilbedingte Strafe und das
   Jugendgerichtsgesetz sind nicht gerechnet; die Eingaben `rechtsfolgenNachgesehen`, `teilbedingt` und `unter21` führen zu `offen`.
-* **§ 15** (verspätete oder mangelhafte Befolgung eines Befehls): nicht modelliert; `ungehorsamFestgestellt` muss das Nichtbefolgen selbst enthalten.
-* **§ 38 Abs 1 bis 5** (Einsatz): nicht modelliert; die Funktionen gelten außerhalb der Qualifikationen.
-* **§§ 10, 11** (Herbeiführung der Dienstuntauglichkeit, Dienstentziehung durch Täuschung): gleiche Struktur wie § 8 und § 9; eigene Eingaben.
-* **§ 2 Z 2 und § 38** (Einsatz nach § 2 Abs 1 lit a WG, Qualifikationen): die Eigenschaft „im Einsatz“ ist Eingabe, die Qualifikation des § 38 nicht.
+* **§§ 10, 11, 13, 15, 16, 18 bis 38** stehen in `MilStG.Entziehung`, `MilStG.Ordnung`, `MilStG.Dienstpflichten`,
+  `MilStG.Vorgesetzte` und `MilStG.Einsatz`. `ungehorsamFestgestellt` muss das Nichtbefolgen selbst enthalten (§ 15 ist
+  `MilStG.Ordnung.nichtBefolgt`), und die Qualifikationen des § 38 sind hier nicht enthalten.
 * **§ 3** (Befolgung strafgesetzwidriger Befehle, Absehen von der Verfolgung): nicht gerechnet, die Zurechnung nach § 3 Abs 1 ist keine Straflosigkeit.
-* **§ 13, 15, 16, 18 bis 37** (Fahrlässigkeit, Verabredung, Meuterei, Körperverletzung von Vorgesetzten, Wachen, Geheimnis, Diebstahl,
-  Fürsorgepflichten, Eingaben): nicht modelliert. Die Strafdrohungen stehen im Gesetz; keine ist in diesem Modul gerechnet.
 * **Art. 12, Art. 24 und § 39** (Übergangs- und Inkrafttretensbestimmungen): siehe Geltungsbeginn.
 * **§ 5** (Weisungen und Erziehungsmaßnahmen): nicht modelliert.
 * **Fristen des § 9 Abs 2 und des § 7**: nicht gerechnet; Eingaben. Die Verschiebung an Samstag, Sonntag oder Feiertag (§ 903 ABGB, § 33 AVG) ist nicht geprüft.

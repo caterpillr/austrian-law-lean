@@ -23,6 +23,9 @@ Wochenstunden zu betragen.“
 
 Diese Verordnung rechnet mit keinem Stichtag; die jüngste Änderung der modellierten Stellen ist vom 31. Mai 2025. Die Module der §§ 2 und 4 sind älter
 (23. August 2019 und 23. Juli 2010); für frühere Fassungen ist nichts gerechnet.
+Art II Abs 2 der Novelle LGBl. Nr. 43/2025 (in Kraft seit 31. Mai 2025): Auf damals noch nicht abgeschlossene
+Ausbildungen zum Fach-Sozialbetreuer BB ist die Verordnung in der Fassung LGBl. Nr. 107/2019 weiter anzuwenden. Die Stunden der Basisversorgung
+in § 3 Abs 1 sind dort 100 und 40 statt 118 und 48.
 
 ## Befunde
 
@@ -53,10 +56,8 @@ Diese Verordnung rechnet mit keinem Stichtag; die jüngste Änderung der modelli
   Jahre ist nicht gerechnet.
 * § 5 Abs 4 Gesamtpraktika (240 ambulant, 240 Lernfamilien, 320 Behinderteneinrichtungen, 200 sozialpädagogisch): als Mindestmaße erfasst, die
   Summe der Diplom-F-Praktika über alle vier Einrichtungsarten wird nicht mit dem Gesamtumfang verglichen.
-* § 6, § 7 (didaktische Grundsätze, Ausstattung), § 9 bis § 12 (Unterbrechung, Einsatz fachkompetenter Personen, gemeinsamer Unterricht,
-  Praktikum nach zwei Monaten theoretischer Ausbildung in § 12 Abs 4): nicht gerechnet, Verfahrensregeln.
-* §§ 13 bis 26 (Einzelprüfungen, Beurteilung, Wiederholen, Fach- und Diplomprüfung): Zahlen und Fristen darin noch nicht modelliert.
-* §§ 32 bis 34: nicht modelliert.
+* § 6, § 7 (didaktische Grundsätze, Ausstattung): nicht gerechnet. §§ 9 bis 34 stehen in `AustrianLawLean.TirSBBAV.Pruefungen`,
+  `AustrianLawLean.TirSBBAV.Abschluss` und `AustrianLawLean.TirSBBAV.Aufschulung`.
 * Anlagen 1 bis 4 (Ausbildungsbestätigung, Zeugnisse): Vordrucke, nicht modelliert.
 
 Stellen ohne Modell:
