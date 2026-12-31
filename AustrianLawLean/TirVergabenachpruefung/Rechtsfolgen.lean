@@ -36,7 +36,7 @@ Vor dem 22. August 2018 (Einleitung des Vergabeverfahrens) liefert jede Funktion
 ## Rechtsprechung
 
 * VwGH 23. Oktober 2017, Ra 2017/04/0005, ECLI:AT:VWGH:2017:RA2017040005.L00.1, und 11. November 2015, Ra 2015/04/0073,
-  ECLI:AT:VWGH:2015:RA2015040073.L00 (beide § 334 BVergG 2006): Für die Geldbuße ist unerheblich, aus welchem Grund der Vertrag nicht
+  ECLI:AT:VWGH:2015:RA2015040073.L00 (beide § 334 BVergG 2006): (**Analogie** für dieses Gesetz) Für die Geldbuße ist unerheblich, aus welchem Grund der Vertrag nicht
   für nichtig erklärt wurde; das gilt nach dem ersten Erkenntnis auch für entsprechende landesgesetzliche Regelungen.
 * VwGH 29. Jänner 2025, Ra 2021/04/0012, ECLI:AT:VWGH:2025:RA2021040012.L00 (§ 356 Abs 10 BVergG 2018, § 22 Abs 8 StVergRG 2018):
   Die Auftragssumme, von der die Höchstgrenze gerechnet wird, enthält die Umsatzsteuer (**Analogie** für dieses Gesetz; `gesamt` in
@@ -52,6 +52,8 @@ Treffer gelesen, keine VfGH-Suche): in den gelesenen Treffern keine Entscheidung
 
 ## Nicht modelliert
 
+* Eine vom Gericht mit dem Zeitpunkt der Entscheidung ausgesprochene Aufhebung ist keine Eingabe (nur die beantragte,
+  `zeitpunktBeantragt`); die Geldbuße bleibt in diesem Fall oft `offen`.
 * § 21 Abs 10 Satz 3 (Bemessung) und Abs 11 (Verwendung der Geldbußen).
 
 @nicht-modelliert p21/abs10/satz3: Bemessung der Geldbuße
@@ -127,8 +129,12 @@ def geldbusseImHoechstmass (einleitung : Datum) (oberschwelle : Bool) (gesamt ni
 def widerrufUnwirksam (einleitung : Datum) (art : Feststellung) (oberschwelle konzession beantragt : Bool)
     (interesseBieterUeberwiegt : Wertung) : Option Wertung :=
   if !inkraft2018 einleitung then none
-  else if art = .widerrufOhneMitteilung && konzession && beantragt then some .offen
+  else if art = .widerrufOhneMitteilung && konzession && beantragt && interesseBieterUeberwiegt != .nein then some .offen
   else some (widerruf false true art oberschwelle konzession beantragt interesseBieterUeberwiegt)
+
+/-- § 22 Z 2: Überwiegt das Interesse der Bieter nicht, steht „nein“ auch bei Konzessionen fest. -/
+example : widerrufUnwirksam ⟨2026, 1, 5⟩ .widerrufOhneMitteilung false true true .nein ≠ some .offen ∧
+    widerrufUnwirksam ⟨2026, 1, 5⟩ .widerrufOhneMitteilung false true true .ja = some .offen := by decide +kernel
 
 set_option linter.unusedSimpArgs false in
 /-- § 21 Abs 3 Satz 2: Ein Direktzuschlag ohne andere Beteiligte wird im Unterschwellenbereich nach einem Verfahren ohne

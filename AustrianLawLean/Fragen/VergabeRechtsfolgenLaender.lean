@@ -63,8 +63,8 @@ theorem frage_oo_verspaetet :
 /-- **Frage (Tirol):** Ein Tiroler Auftraggeber hat im Unterschwellenbereich einen Auftrag direkt an ein Unternehmen vergeben, ohne
 andere zu beteiligen, obwohl er ausschreiben hätte müssen. Bleibt dieser Vertrag gültig?
     **Antwort:** Ja, für nichtig erklärt wird er nicht, aber es ist eine Geldbuße zu verhängen. Ist ein Teil der Leistung schon
-    nicht mehr rückgabefähig, kann der noch offene Teil aufgehoben werden
-    (§ 21 Abs 3 und 9 Tiroler Vergabenachprüfungsgesetz 2018). -/
+    nicht mehr rückgabefähig, ist der noch offene Teil aufzuheben; auf Antrag des Auftraggebers kann der Vertrag außerdem für die
+    Zukunft aufgehoben werden (§ 21 Abs 3 bis 5 und 9 Tiroler Vergabenachprüfungsgesetz 2018). -/
 theorem frage_ti_direkt :
     TirVergabenachpruefung.Rechtsfolgen.vertragsfolge ⟨2026, 1, 5⟩
       { musterfall with oberschwelle := false, offenkundig := .ja, direktOhneAndere := true } = some .direktErteilt ∧
@@ -72,10 +72,10 @@ theorem frage_ti_direkt :
       { musterfall with oberschwelle := false, offenkundig := .ja, direktOhneAndere := true } = some .zuVerhaengen := by
   decide +kernel
 
-/-- **Frage (Niederösterreich):** Ein Auftrag ging in Niederösterreich ohne vorherige Mitteilung an ein anderes Unternehmen. Ein Teil
+/-- **Frage (Niederösterreich):** Ein großer Auftrag (Oberschwellenbereich) ging in Niederösterreich ohne vorherige Mitteilung an ein anderes Unternehmen. Ein Teil
 der Leistung kann nicht mehr zurückgegeben werden, der Rest ist noch offen. Wird der ganze Vertrag nichtig?
-    **Antwort:** Nein. Der Vertrag ist dann nur so weit aufzuheben, als Leistungen noch ausständig oder zurückgebbar sind, und es ist
-    eine Geldbuße zu verhängen (§ 17 Abs 4 und 9 NÖ Vergabe-Nachprüfungsgesetz). -/
+    **Antwort:** Nein. Wurde die Feststellung rechtzeitig beantragt, ist der Vertrag grundsätzlich nur so weit aufzuheben, als
+    Leistungen noch ausständig oder zurückgebbar sind, und es ist eine Geldbuße zu verhängen (§ 17 Abs 4 und 9 NÖ Vergabe-Nachprüfungsgesetz). -/
 theorem frage_noe_teilweise :
     NoeVergNG.Rechtsfolgen.vertragsfolge ⟨2026, 3, 2⟩
       { musterfall with art := .ohneMitteilung, nichtRueckstellbar := .ja } = some .teilweise ∧

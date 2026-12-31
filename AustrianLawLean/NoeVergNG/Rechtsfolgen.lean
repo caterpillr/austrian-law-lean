@@ -34,7 +34,7 @@ Landesverwaltungsgericht begonnen hat, § 23 Abs 2).
 ## Rechtsprechung
 
 * VwGH 23. Oktober 2017, Ra 2017/04/0005, ECLI:AT:VWGH:2017:RA2017040005.L00.1, und 11. November 2015, Ra 2015/04/0073,
-  ECLI:AT:VWGH:2015:RA2015040073.L00 (beide § 334 BVergG 2006): Für die Geldbuße ist unerheblich, aus welchem Grund der Vertrag nicht
+  ECLI:AT:VWGH:2015:RA2015040073.L00 (beide § 334 BVergG 2006): (**Analogie** für dieses Gesetz) Für die Geldbuße ist unerheblich, aus welchem Grund der Vertrag nicht
   für nichtig erklärt wurde; das gilt nach dem ersten Erkenntnis auch für entsprechende landesgesetzliche Regelungen.
 * VwGH 29. Jänner 2025, Ra 2021/04/0012, ECLI:AT:VWGH:2025:RA2021040012.L00 (§ 356 Abs 10 BVergG 2018, § 22 Abs 8 StVergRG 2018):
   Die Auftragssumme, von der die Höchstgrenze gerechnet wird, enthält die Umsatzsteuer (**Analogie** für dieses Gesetz; `gesamt` in
@@ -53,6 +53,8 @@ Treffer gelesen, keine VfGH-Suche): in den gelesenen Treffern keine Entscheidung
 
 ## Nicht modelliert
 
+* Eine vom Gericht mit dem Zeitpunkt der Entscheidung ausgesprochene Aufhebung ist keine Eingabe (nur die beantragte,
+  `zeitpunktBeantragt`); die Geldbuße bleibt in diesem Fall oft `offen`.
 * § 17 Abs 9 letzte Sätze (Verwendung der Geldbußen) und Abs 10 (Bemessungsumstände).
 * § 16 (Nichtigerklärung von Entscheidungen im Nachprüfungsverfahren).
 
