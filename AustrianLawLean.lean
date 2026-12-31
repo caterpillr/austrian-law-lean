@@ -3355,6 +3355,7 @@ import AustrianLawLean.Fragen.SachverstaendigenGebuehr
 import AustrianLawLean.Fragen.SachverstaendigenTarife
 import AustrianLawLean.Fragen.SalzburgAnlagenUmweltschaden
 import AustrianLawLean.Fragen.SalzburgNovellen2027
+import AustrianLawLean.Fragen.SalzburgPflichtschulen
 import AustrianLawLean.Fragen.Sammlungen
 import AustrianLawLean.Fragen.SammlungenPflichten
 import AustrianLawLean.Fragen.Sanitaeter
@@ -6215,6 +6216,9 @@ import AustrianLawLean.SbgPFG.Verwendung
 import AustrianLawLean.SbgPSMG.Strafen
 import AustrianLawLean.SbgPSMG.Verwendung
 import AustrianLawLean.SbgSBG.Zulassung
+import AustrianLawLean.SbgSchOAG.Errichtung
+import AustrianLawLean.SbgSchOAG.Ganztag
+import AustrianLawLean.SbgSchOAG.Sachaufwand
 import AustrianLawLean.SbgSchOAG.Schulsachaufwand
 import AustrianLawLean.SbgSchOAG.Sprengel
 import AustrianLawLean.SbgSERG.Abloesung
