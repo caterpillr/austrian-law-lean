@@ -1,4 +1,5 @@
 import AustrianLawLean.MarkSchG.Eintragung
+import AustrianLawLean.MarkSchG.Loeschung
 import AustrianLawLean.MarkSchG.Schutz
 import AustrianLawLean.MarkSchG.Schranken
 import AustrianLawLean.MarkSchG.Schutzdauer
@@ -39,16 +40,18 @@ theorem frage_name_als_marke :
     eintragbarSamtParagraf5 { gut with beschreibend := .ja, verkehrsdurchgesetzt := .nein } .nein = .nein ∧
     eintragbarSamtParagraf5 { gut with beschreibend := .ja, verkehrsdurchgesetzt := .ja } .nein = .ja := by decide
 
-open MarkSchG.Schutz in
+open MarkSchG.Schutz MarkSchG.Loeschung in
 /-- **Frage:** Reicht es, dass ich meinen Firmennamen oder meine Domain verwende, um in Österreich ein Markenrecht zu haben? **Antwort:**
-    Nein, das eingetragene Markenrecht entsteht erst mit der Eintragung in das Markenregister (§ 2 Abs 1 MSchG). Ohne Eintragung kann
-    Ihr Zeichen dennoch helfen: Galt es schon bei der Anmeldung einer gleichen oder ähnlichen Marke in den beteiligten Kreisen als
-    Kennzeichen Ihres Unternehmens für gleiche oder ähnliche Waren oder Dienstleistungen, können Sie deren Löschung begehren, mit
-    Ausnahmen (§ 31). Auch wenn Ihr Name oder Ihre Firma ohne Ihre Zustimmung in eine Marke aufgenommen wurde und Verwechslungen drohen,
-    kann ein Unternehmer die Löschung begehren (§ 32).
-
-    Der Satz hält nur die Regel des § 2 Abs 1 fest; §§ 31 und 32 rechnet dieses Modell noch nicht. -/
-theorem frage_firmenname_oder_domain_genuegt : markenrechtBesteht false = false ∧ markenrechtBesteht true = true := by decide
+    Nein, das eingetragene Markenrecht entsteht erst mit der Eintragung in das Markenregister (§ 2 Abs 1 MSchG). Ihr nicht eingetragenes
+    Zeichen kann aber zur Löschung einer jüngeren Marke führen, wenn es bei deren Anmeldung in den beteiligten Kreisen schon als Ihr
+    Kennzeichen für gleiche oder ähnliche Waren galt (§ 31). Das gilt auch für Ihren Namen oder Ihre Firma als Unternehmer, wenn Sie sie
+    vorher in Österreich benutzt haben, eine Marke sie ohne Zustimmung enthält und Verwechslungen drohen (§ 32). Beides hat Ausnahmen,
+    etwa wenn Sie die Marke fünf Jahre geduldet haben. -/
+theorem frage_firmenname_oder_domain_genuegt :
+    markenrechtBesteht false = false ∧ markenrechtBesteht true = true ∧
+    loeschung31 .ja .ja .nein .nein .nein .nein = .ja ∧ loeschung31 .ja .ja .nein .nein .ja .nein = .nein ∧
+    loeschung32 .ja .ja .ja .ja .nein .nein = .ja ∧ loeschung32 .ja .nein .ja .ja .nein .nein = .nein ∧
+    loeschung32 .ja .ja .ja .ja .nein .ja = .nein := by decide
 
 open MarkSchG.Schutzdauer in
 /-- **Frage:** Kann ich meine österreichische Marke noch erneuern, wenn die Schutzdauer schon abgelaufen ist? **Antwort:** Ja, sechs Monate
@@ -113,14 +116,14 @@ theorem frage_marke_verkaufen :
     vorUmschreibung false = ⟨.nein, .ja⟩ ∧ umschreibung .ja false = .abweisen ∧ umschreibung .ja true = .mitEinschraenkung ∧
     registerGebuehrCent .inhaberLizenzPfand 1 = 8800 ∧ registerGesamtCent .inhaberLizenzPfand 1 = 14700 := by decide
 
-open MarkSchG.Eintragung in
+open MarkSchG.Eintragung MarkSchG.Loeschung in
 /-- **Frage:** Bin ich nach der Eintragung meiner Marke in Österreich vor älteren Rechten anderer sicher? **Antwort:** Nein, die Rechte aus der
     Marke gelten nur vorbehaltlich älterer Rechte (§ 10 Abs 1 MSchG). Inhaber früher angemeldeter Marken, nicht eingetragener Zeichen und
-    von Unternehmensnamen können unter Voraussetzungen die Löschung beantragen (§§ 30 ff). Die Auskunft des Patentamts nach § 22 ist kein
-    Eintragungshindernis, suchen Sie daher vor der Anmeldung selbst nach ähnlichen Marken.
-
-    Der Satz hält nur fest, dass die Eintragung allein nie ein Ja ergibt; die Löschungsgründe rechnet dieses Modell noch nicht. -/
+    von Unternehmensnamen können unter Voraussetzungen die Löschung Ihrer Marke beantragen (§§ 30 bis 32). Die Auskunft des Patentamts nach
+    § 22 ist kein Eintragungshindernis, suchen Sie daher vor der Anmeldung selbst nach ähnlichen Marken. -/
 theorem frage_nach_eintragung_sicher :
-    sicherVorAelterenRechten .offen ≠ .ja ∧ sicherVorAelterenRechten .nein ≠ .ja ∧ sicherVorAelterenRechten .ja = .nein := by decide
+    sicherVorAelterenRechten .offen ≠ .ja ∧ sicherVorAelterenRechten .nein ≠ .ja ∧ sicherVorAelterenRechten .ja = .nein ∧
+    loeschung31 .ja .ja .nein .nein .nein .nein = .ja ∧ loeschung32 .ja .ja .ja .ja .nein .nein = .ja ∧
+    loeschung33 .sonstig .ja .nein = .ja := by decide
 
 end AustrianLawLean.Fragen.Marke

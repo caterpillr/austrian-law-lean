@@ -34,6 +34,7 @@
       "dateien": [
         "AustrianLawLean/Faelle/Werklohnklage.lean",
         "AustrianLawLean/FeiertagsruheG/Vergleich.lean",
+        "AustrianLawLean/MarkSchG/Verfahren.lean",
         "AustrianLawLean/ZPO/Fristberechnung125.lean",
         "AustrianLawLean/ZPO/Verfahrensgang.lean"
       ],
@@ -373,6 +374,7 @@
         "AustrianLawLean/Faelle/Werklohnklage.lean",
         "AustrianLawLean/FeiertagsruheG/Vergleich.lean",
         "AustrianLawLean/GlBG/Fristen.lean",
+        "AustrianLawLean/MarkSchG/Verfahren.lean",
         "AustrianLawLean/UbG/Fristen.lean",
         "AustrianLawLean/VfGG/FristberechnungVfGH.lean",
         "AustrianLawLean/ZPO/Fristberechnung125.lean",
@@ -6577,6 +6579,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-19",
       "dateien": [
+        "AustrianLawLean/MarkSchG/Verfahren.lean",
         "AustrianLawLean/ZPO/Rekursverfahren521.lean"
       ]
     },
