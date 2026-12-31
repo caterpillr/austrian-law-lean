@@ -3299,6 +3299,7 @@ import AustrianLawLean.Fragen.RufbereitschaftUndStundenaufzeichnung
 import AustrianLawLean.Fragen.SaatgutDuenger
 import AustrianLawLean.Fragen.SachverstaendigenGebuehr
 import AustrianLawLean.Fragen.SachverstaendigenTarife
+import AustrianLawLean.Fragen.SalzburgAnlagenUmweltschaden
 import AustrianLawLean.Fragen.SalzburgNovellen2027
 import AustrianLawLean.Fragen.Sammlungen
 import AustrianLawLean.Fragen.SammlungenPflichten
@@ -6154,7 +6155,10 @@ import AustrianLawLean.SbgStrG.Enteignung
 import AustrianLawLean.SbgStrG.Genossenschaft
 import AustrianLawLean.SbgSUVSB.Sonderbedarfe
 import AustrianLawLean.SbgSUVW.Wohnen
+import AustrianLawLean.SbgUIG.Anlagen
+import AustrianLawLean.SbgUIG.Strafen
 import AustrianLawLean.SbgUIG.Umweltinformation
+import AustrianLawLean.SbgUIG.Umweltschaden
 import AustrianLawLean.SbgVAG.Anmeldung
 import AustrianLawLean.SbgVAG.Bewilligung
 import AustrianLawLean.SbgVAG.Staetten
