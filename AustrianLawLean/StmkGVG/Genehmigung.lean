@@ -117,8 +117,9 @@ Kein Befund, nur Entfaltung der Definitionen: `verpachtung_pflicht_gdw`, `verpac
   Genehmigung nach § 9 oder § 11 selbst rechnet das Modell nicht, und `none` heißt hier nicht, dass nicht zu genehmigen wäre.
 * § 29 (zivilrechtliche Wirkung: ohne Genehmigung darf das Rechtsgeschäft nicht durchgeführt werden, mit der Versagung wird
   es rückwirkend unwirksam) und § 31: nicht modelliert. Nach § 54 Abs 1 Z 1 ist die nicht fristgerechte Einbringung eines
-  Antrags nach § 7 Abs 1 eine Verwaltungsübertretung, § 29 Abs 2 kennt die Unwirksamkeit, wenn das Ansuchen nicht nachgeholt
-  wird; auch das rechnet das Modell nicht. Ein `nein` von `antragsfrist` heißt nur, dass die Frist versäumt ist.
+  Antrags nach § 7 Abs 1 eine Verwaltungsübertretung, § 29 Abs 2 kennt die Unwirksamkeit, wenn das Ansuchen nicht binnen zwei Jahren nach Ablauf
+  der Monatsfrist des § 31 Abs 2 (nach einem Bescheid über ein schon verbüchertes Geschäft) nachgeholt wird; auch das
+  rechnet das Modell nicht. Ein `nein` von `antragsfrist` heißt nur, dass die Frist versäumt ist.
 * §§ 12 bis 57 im Übrigen (Baugrundstücke, Ausländer, Grundbuch, Versteigerung, Erbschaft, Behörden): nicht modelliert.
 * § 10 Z 1 bis 7: eine gemeinsame Wertung `versagung10`, nicht zerlegt.
 * Übergangsrecht (§§ 58 bis 58f, gelesen): Die genannte Fassung gilt für Verträge ab dem 27. Juli 2023 (Inkrafttreten der
