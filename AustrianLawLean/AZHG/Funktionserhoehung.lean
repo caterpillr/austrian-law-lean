@@ -39,7 +39,7 @@ VwGH-Rechtssätze, Stand der Abfrage 31. Dezember 2026.
 * **Die Stellvertretung zählt bei Verbands- und Kompaniekommando zwei Werteinheiten weniger** (`stellvertretung_z1bis3_zwei_weniger`); für die
   Stellvertretung der übrigen Funktionen des Abs 1 regelt der Text nichts.
 * **Ein Vorgesetzter allein eines Kontingents ab der Stärke eines großen Verbandes** hat einen höheren Zuschlag als jede Funktion nach Abs 1
-  (`kontingent_grossverband_hoechster`).
+  ohne die Erhöhung nach Abs 2 (`kontingent_grossverband_hoechster`).
 
 ## Spannungen
 
@@ -125,7 +125,8 @@ def abs1Z1bis4 : Funktion → Bool
   | f => abs1Z1bis3 f
 
 /-- § 9 Abs 7: Werteinheiten einer Funktion nach Abs 1, als Stellvertretung bei Z 1 bis 3 um zwei weniger. Für die Stellvertretung der
-anderen Funktionen regelt der Text nichts; `werteinheitenRoh` antwortet dann `none`.
+anderen Funktionen regelt der Text nichts; `werteinheitenRoh` antwortet dann `none`, und der Wert dieser Funktion hat dort keine
+Bedeutung.
 @key 10001585/p9/abs7 -/
 def abs1WE (f : Funktion) (stellvertretung : Bool) : Nat :=
   if stellvertretung && abs1Z1bis3 f then funktionWE f - 2 else funktionWE f
@@ -307,7 +308,7 @@ def militaerEinstufung (stichtag : Datum) (g : Dienstgrad) : Option (Verwendungs
 theorem stellvertretung_z1bis3_zwei_weniger (f : Funktion) (h : abs1Z1bis3 f = true) : abs1WE f true + 2 = abs1WE f false := by
   cases f <;> first | rfl | simp [abs1Z1bis3] at h
 
-/-- Keine Funktion nach Abs 1 erreicht den Zuschlag für ein Kontingent ab der Stärke eines großen Verbandes. -/
+/-- Ohne die Erhöhung nach Abs 2: Keine Funktion nach Abs 1 erreicht den Zuschlag für ein Kontingent ab der Stärke eines großen Verbandes. -/
 theorem kontingent_grossverband_hoechster (f : Funktion) (s : Bool) : abs1WE f s < kontingentWE .grossVerband := by
   cases f <;> cases s <;> decide
 

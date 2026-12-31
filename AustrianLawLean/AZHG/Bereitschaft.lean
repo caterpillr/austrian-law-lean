@@ -61,7 +61,8 @@ VwGH-Rechtssätze, Stand der Sammlung vom 30. Dezember 2026.
 
 ## Befunde
 
-* **Ohne Einsatz zahlt man ab Beginn zurück, mit einem kurzen Einsatz nur ab dessen Ende** (`kurzer_einsatz_weniger`).
+* **Ohne Einsatz zahlt man ab Beginn zurück, mit einem kurzen Einsatz nur ab dessen Ende** (`kurzer_einsatz_weniger`; bewiesen nur für die
+  Ablehnung und unter der Annahme, dass seit dem letzten Einsatz nicht mehr bezogen wurde als seit Beginn).
 * **Ab sechs Monaten Einsatz insgesamt entfällt die Rückerstattung** (`sechs_monate_nichts`), ebenso wenn der militärische Bedarf wegfällt oder
   der Zeitraum abläuft (`ohne_bedarf_oder_zeitablauf_nichts`).
 * **Die Rückerstattung der Prämien verjährt nicht** (VwGH Ro 2020/12/0003), die eines Übergenusses nach drei Jahren.
@@ -80,7 +81,8 @@ VwGH-Rechtssätze, Stand der Sammlung vom 30. Dezember 2026.
   Teilnahme an Einsätzen von mindestens sechs Monaten.
 * § 34 Abs 1: Für vor dem 1. Jänner 2012 Entsandte gilt bis zum Ende ihrer Entsendung das bisherige Recht (berührt § 29 Abs 5).
 * § 25 Abs 2 Satz 3 (Eignung und Bedarf bei der Annahme) und Abs 5 (Bescheid über das Ende).
-* § 26 (Pflichten) und § 29 Abs 3 (Hereinbringung nach § 55 HGG 2001).
+* § 26 (Pflichten) und § 29 Abs 3 (Hereinbringung nach § 55 HGG 2001; dort sind Raten, Stundung und bei besonderer Härte ein
+  Absehen vorgesehen, die Sätze nennen aber Übergenüsse; ob das auch für Prämien gilt, ist offen). Die Beträge sind brutto einzugeben (VwGH 2013/12/0072, ECLI:AT:VWGH:2013:2013120072.X03).
 * Die Fassungen vor dem 1. Dezember 2003 und die Zeit vor § 31a (`nichtModelliert` bzw. `none`).
 * Die Bemessung der Prämien selbst (§§ 27, 28: `AZHG.Auslandszulage`); hier sind die bezogenen Beträge Eingaben.
 
@@ -277,7 +279,7 @@ inductive Forderung where
   | praemien
   deriving DecidableEq, Repr
 
-/-- § 31a Abs 2 und 4: Ist das Recht auf Rückforderung verjährt? Für Prämien nach § 29 Abs 1 nie (VwGH Ro 2020/12/0003).
+/-- § 31a Abs 2 und 4: Ist das Recht auf Rückforderung verjährt? Für Prämien nach § 29 Abs 1 nie (VwGH Ro 2020/12/0003; die Antwort hängt nicht vom Tag ab, auf frühere Fassungen ist die Entscheidung nicht geprüft).
 @key 10001585/p31a/abs2 -/
 def rueckforderungVerjaehrt (f : Forderung) (entrichtet geltend : Datum) (hemmungOderUnterbrechung : Wertung) : Option Wertung :=
   match f with
@@ -298,7 +300,8 @@ def rueckforderbarNachZahlung (verjaehrt : Wertung) : Wertung :=
 
 /-! ## Sätze -/
 
-/-- Ohne Einsatz ist mehr (oder gleich viel) zurückzuzahlen als mit einem kurzen Einsatz. -/
+/-- Ohne Einsatz ist mehr (oder gleich viel) zurückzuzahlen als mit einem kurzen Einsatz. Nur für die Ablehnung; dass seit dem letzten
+Einsatz nicht mehr bezogen wurde als seit Beginn, ist die Annahme `hb`. -/
 theorem kurzer_einsatz_weniger (v : Verlauf) (h : giltAb25.le v.ende = true) (hg : v.grund = .ablehnung)
     (hb : v.seitLetztemEinsatz ≤ v.seitBeginn) (hm : v.einsatzMonate < 6) :
     ∃ a b, rueckerstattung { v with einsatzGeleistet := false, einsatzMonate := 0 } = .betrag a ∧

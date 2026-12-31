@@ -17,12 +17,13 @@ open AustrianLawLean.AZHG.Funktionserhoehung
 
 /-- **Frage:** Sie haben sich beim österreichischen Bundesheer zur Auslandseinsatzbereitschaft gemeldet und lehnen einen Einsatz ab, ohne je in
     einem Einsatz gewesen zu sein. Müssen Sie die Bereitstellungsprämien zurückzahlen?
-    **Antwort:** Ja. Zurückzuzahlen sind alle Prämien, die Sie seit Beginn Ihres Verpflichtungszeitraumes bekommen haben (§ 29 Abs 1 AZHG). -/
+    **Antwort:** Ja. Zurückzuzahlen sind alle Prämien, die Sie seit Beginn Ihres Verpflichtungszeitraumes bekommen haben (§ 29 Abs 1 AZHG). Ob wegen besonderer Härte davon abgesehen werden kann, ist offen:
+    Die dafür geltende Regel des Heeresgebührengesetzes nennt nur Übergenüsse (§ 29 Abs 3 AZHG, § 55 Abs 3 HGG 2001). -/
 theorem frage_ablehnung_ohne_einsatz : rueckerstattung musterVerlauf = .betrag 600000 := by decide +kernel
 
 /-- **Frage:** Beim österreichischen Bundesheer wurde 2024 wegen eines Dienstunfalls festgestellt, dass Sie für Auslandseinsätze nicht mehr
     geeignet sind. Müssen Sie die Bereitstellungsprämien zurückzahlen?
-    **Antwort:** Nein. Bei einem Dienstunfall entfällt die Rückerstattung (§ 29 Abs 4 AZHG). -/
+    **Antwort:** Nein. Wurde die mangelnde Eignung auf Grund eines Dienstunfalls festgestellt, entfällt die Rückerstattung (§ 29 Abs 4 AZHG). -/
 theorem frage_dienstunfall :
     rueckerstattung { musterVerlauf with grund := .ungeeignet true false } = .nichts := by decide +kernel
 
