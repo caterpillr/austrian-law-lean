@@ -2047,6 +2047,8 @@ def sortier_schluessel(titel: str) -> tuple:
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "AufnahmeUndLehrgaenge": 2,  # AustrianLawLean/Fragen/AufnahmeUndLehrgaenge.lean (§§ 54a–71e UG)
+    "UniversitaetPersonalUndStrafen": 2,  # AustrianLawLean/Fragen/UniversitaetPersonalUndStrafen.lean (§§ 46, 109, 110 UG)
+    "UniversitaetTitelUndBewerbung": 2,  # AustrianLawLean/Fragen/UniversitaetTitelUndBewerbung.lean (§§ 44, 103, 116, 116a UG)
     "PlaetzeUndBescheinigungen": 2,  # AustrianLawLean/Fragen/PlaetzeUndBescheinigungen.lean (§§ 69–71c UG)
     "PruefungenUndStudienabschluss": 2,  # AustrianLawLean/Fragen/PruefungenUndStudienabschluss.lean (§§ 72–92 UG)
     "ZulassungVoraussetzungen": 2,  # AustrianLawLean/Fragen/ZulassungVoraussetzungen.lean (§§ 61, 63–65 UG)
