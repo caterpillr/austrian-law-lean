@@ -2,7 +2,7 @@
 
 Was 2026 gilt und was 2027 kommt: die Euro-Beträge, die man im Alltag nachschlägt.
 
-Alle Werte für 2027 sind kundgemacht, außer wo „noch nicht kundgemacht“ steht. „unverändert“ heißt: Es gilt der Wert von 2026.
+Alle Werte für 2027 sind kundgemacht, außer wo etwas anderes steht. „unverändert“ heißt: Es gilt der Wert von 2026.
 
 <p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 26. Dezember 2026. Verbindlich ist nur der kundgemachte Text.</p>
 
