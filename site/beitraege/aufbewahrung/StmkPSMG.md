@@ -1,0 +1,3 @@
+## Unternehmen, Vermietung, Vereine
+| Steiermark, beruflicher Pflanzenschutz: Aufzeichnungen über die Verwendung von Pflanzenschutzmitteln | mindestens 3 Jahre | Verwendung | Pflicht | [§ 3 Abs 8 Stmk. PflSchMG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40036114/LST40036114.html) · [Modell](AustrianLawLean/StmkPSMG/Aufzeichnungen.lean) |
+| Steiermark, Pflanzenschutzgerät: Überprüfungsbericht (gilt für Eigentümer, Verfügungsberechtigte und Werkstatt) | mindestens 5 Jahre | Überprüfungsbericht | Pflicht | [§ 6 Abs 1 Überprüfungsverordnung](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40018273/LST40018273.html) · [Modell](AustrianLawLean/StmkPSMG/Geraete.lean) |

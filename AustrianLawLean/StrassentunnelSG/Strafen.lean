@@ -38,7 +38,10 @@ Funktionen `nichtModelliert`, weil die Tatbestandsliste der Fassung 2006 bis 201
 
 ## Rechtsprechung
 
-Wortabfrage „Straßentunnel-Sicherheitsgesetz“ (Justiz, VwGH, VfGH, LVwG; RIS-Abfrage am 29. Dezember 2026): keine Treffer.
+Wortabfrage „Straßentunnel-Sicherheitsgesetz“ (RIS-Abfrage am 30. Dezember 2026): VwGH 6 Treffer (darunter Ra
+2016/06/0150, 29. Juni 2017), LVwG Burgenland 1 (E 245/10/2018.001/009, 27. September 2018), VfGH keine Trefferliste;
+die Treffer erwähnen das Gesetz nur am Rand (Genehmigung des Tunnel-Vorentwurfs nach § 7 Abs 1 in einem größeren
+Vorhaben) und sagen nichts zu den modellierten Paragraphen. Justiz: Abfrage vom 29. Dezember 2026 ohne Treffer.
 Dieses Modul zitiert keinen Rechtssatz.
 
 ## Befunde
@@ -55,7 +58,8 @@ Dieses Modul zitiert keinen Rechtssatz.
 * Allgemeines Verwaltungsstrafrecht: Strafbemessung (§ 19 VStG), Milderung (§ 20), Zusammentreffen (§ 22) und
   Verfolgungsverjährung (§ 31): gelten, sind hier nicht modelliert.
 * Ermittlung, wer Tunnel-Manager ist (§ 2 Z 4) und welche Pflichten im Einzelnen gelten (§§ 4 bis 8): siehe Geltung.
-* § 17 Abs 1 und 2 (Außerkrafttreten 2006 und Übergangsrecht): nicht gelesen.
+* § 17: Die Ausnahmen der früheren Abs 1 und 2 für einzelne Tunnel (`NOR40077268`) sind mit Ablauf des
+  31. Dezember 2006 außer Kraft getreten (Abs 3).
 
 Keine Rechtsauskunft. Siehe README.
 -/

@@ -400,6 +400,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/BgldBauprodG/Strafen.lean",
         "AustrianLawLean/NOeCPG/Strafen.lean",
         "AustrianLawLean/PsychThG/Strafen.lean"
       ]
