@@ -26,16 +26,18 @@ theorem frage_kaernten_anzeige_zu_spaet :
 /-- **Frage:** Ihre vollständige Anzeige in Kärnten ist am 15. Jänner 2026 eingelangt. Die Landesregierung hat bis
     15. April weder untersagt noch festgestellt, dass keine Untersagungsgründe entgegenstehen. Dürfen Sie am 16. April
     ausbringen?
-    **Antwort:** Ja, wenn für die GVO eine gentechnikrechtliche Zulassung vorliegt (§ 5 Abs 3 K-GtVG). Ist die
-    Zulassung nicht geklärt, ist es offen. Hat die Landesregierung bis zum 14. April auf der Amtstafel kundgemacht, dass
-    ein Untersagungsbescheid zugestellt wird, dürfen Sie sich auf diesen Absatz nicht berufen. -/
+    **Antwort:** Ja, wenn für die GVO eine gentechnikrechtliche Zulassung vorliegt, Sie die Vorsichtsmaßnahmen und
+    Schutzgebietsregeln des § 3 Abs 1 und 2 einhalten und kein Verbot nach § 5a besteht (§ 5 Abs 3 K-GtVG). Ist die
+    Zulassung nicht geklärt, ist es offen. Hat die Landesregierung bis einschließlich 15. April auf der Amtstafel kundgemacht,
+    dass die Zustellung eines Untersagungsbescheides eingeleitet ist, dürfen Sie sich auf diesen Absatz nicht berufen. -/
 theorem frage_kaernten_ausbringen_nach_frist :
     beispielVerfahren.ausgang ⟨2026, 4, 16⟩ = .erlaubtNachAbs3 := by decide
 
 /-- **Frage:** Sie wollen im Burgenland im Juni GVO ausbringen und reichen den Antrag bei der Landesregierung am 2. März
     ein. Ist er rechtzeitig?
     **Antwort:** Nein. Der Antrag muss spätestens drei Monate vor der Nutzung eingebracht werden (§ 4 Abs 2
-    Bgld. GtVG); der letzte Tag wäre der 1. März, ein Sonntag; die Frist rückt nicht auf den Montag vor. Ob eine verspätete Antragstellung eine Strafe nach sich zieht, sagt
+    Bgld. GtVG). Der rechnerisch letzte Tag, der 1. März, ist ein Sonntag: Sicher rechtzeitig wäre der Antrag bis Freitag,
+    27. Februar; die Frist rückt nicht auf den Montag vor. Ob eine verspätete Antragstellung eine Strafe nach sich zieht, sagt
     der Text nicht; das Ausbringen ohne Bewilligung ist es jedenfalls (§ 14 Abs 1 Z 1). -/
 theorem frage_burgenland_antrag_zu_spaet :
     anzeigeRechtzeitig BgldGtVG.Vorsorge.antragFassungAb ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ = .nein := by decide

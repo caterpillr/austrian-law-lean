@@ -40,7 +40,7 @@ kein Rechtssatz zu diesem Gesetz gefunden. Kein Rechtssatz ist zitiert.
 
 ## Befunde
 
-* **Die Frist des Antrags gleicht der Anzeigefrist in Kärnten, die Folge nicht (`anzeigeRechtzeitig`, Rückrechnung mit `DatumZurueck` und `Fristfunktion.rueckwaerts` im Baustein):** Das Burgenland
+* **Die Frist des Antrags gleicht der Anzeigefrist in Kärnten, die Folge nicht (`anzeigeRechtzeitig`, Rückrechnung mit `DatumZurueck` und `Fristfunktion.rueckwaertsBehoerde` im Baustein):** Das Burgenland
   verlangt eine Bewilligung, bevor ausgebracht wird (§ 4 Abs 1, § 5); Kärnten verlangt nur eine Anzeige. Eine verspätete
   Antragstellung nennt § 14 nicht als eigenen Tatbestand. Ob sie strafbar ist, sagt der Wortlaut nicht; Z 1 setzt das
   Ausbringen ohne Bewilligung voraus. Das Modell verbindet die Frist mit keiner Strafe (Lesart).
@@ -54,7 +54,8 @@ kein Rechtssatz zu diesem Gesetz gefunden. Kein Rechtssatz ist zitiert.
 * § 3, § 6a, § 6b (Ausbringungsbeschränkungen, Verbote, Zustimmung der Europäischen Kommission nach 75 Tagen): nur als
   Tatbestand in § 14 Abs 1 Z 5.
 * § 9 (Wiederherstellungsaufträge) und § 10 (Überprüfung): nur der Tatbestand in § 14 Abs 1 Z 3 und Z 4.
-* § 12 (Entschädigung für verunreinigte Bodenerzeugnisse): Rechenregel ohne Frist.
+* § 12 (Entschädigung aus Landesmitteln für verunreinigte Bodenerzeugnisse): Voraussetzungen und Höhe. Abs 2 verweist für
+  die Antragstellung auf § 11 Abs 2 und 3; die Zwei-Monats-Frist (`entschaedigung`) gilt danach auch dafür.
 * § 13 (Burgenländisches Gentechnik-Buch), § 14 Abs 3 und 4 (Auskunft, Entsorgung): keine Frist; die Subsidiarität nach § 14 Abs 1 Satz 1 ist nicht modelliert.
 * § 15 Abs 3 bis 7 (Richtlinien, Notifikation, Inkrafttreten): nur der Vermerk der Fassungen.
 
@@ -75,7 +76,7 @@ def entschaedigungFassungAb : Datum := ⟨2014, 1, 1⟩
 /-- Stichtag der Strafbeträge des § 14 Abs 1 (Fassung ab 25. Oktober 2019). -/
 def strafFassungAb : Datum := ⟨2019, 10, 25⟩
 
-/-- § 11 Abs 3: Frist zur Geltendmachung bei der Bezirksverwaltungsbehörde. Vor dem 1. Jänner 2014 `offen`. -/
+/-- § 11 Abs 3 (nach § 12 Abs 2 sinngemäß auch für den Antrag nach § 12): Frist zur Geltendmachung bei der Bezirksverwaltungsbehörde. Vor dem 1. Jänner 2014 `offen`. -/
 def entschaedigung (regel : Regel) (kenntnis geltend : Datum) (hinderung : Wertung.Wertung) : Wertung.Wertung :=
   entschaedigungRechtzeitig entschaedigungFassungAb regel kenntnis geltend hinderung
 
@@ -94,7 +95,7 @@ inductive Tat where
   deriving DecidableEq, Repr
 
 /-- Höchstbetrag der Geldstrafe in Cent für die Tat zum Zeitpunkt `tat`: 20 000 Euro, mit erschwerenden Umständen oder im
-    Wiederholungsfall 40 000 Euro; ist das offen, `none`. Vor dem 25. Oktober 2019 `none` (frühere Fassung nicht gelesen). -/
+    Wiederholungsfall 40 000 Euro (Lesart: jeder der beiden Fälle genügt, obwohl der Text „und“ sagt); ist das offen, `none`. Vor dem 25. Oktober 2019 `none` (frühere Fassung nicht gelesen). -/
 def hoechststrafeCent (stichtag : Datum) (erschwert wiederholt : Wertung.Wertung) : Option Nat :=
   if Datum.le strafFassungAb stichtag then
     match Wertung.Wertung.oder erschwert wiederholt with
@@ -110,7 +111,7 @@ def versuchStrafbar : Tat → Bool
 
 /-! ## Beispiele und Grenzfälle -/
 
-/-- Drei Monate vor dem 1. Juni 2026 ist der 1. März: am 1. März eingebracht rechtzeitig, am 2. März zu spät. -/
+/-- Drei Monate vor dem 1. Juni 2026 ist der 1. März, ein Sonntag: am 1. März eingebracht ist offen, am 2. März zu spät. -/
 example : anzeigeRechtzeitig antragFassungAb ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ = .offen := by decide
 example : anzeigeRechtzeitig antragFassungAb ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ = .nein := by decide
 /-- Klemmfall wie in Kärnten: drei Monate vor dem 31. Mai ist der 28. Februar; danach offen. -/
@@ -132,9 +133,10 @@ example : hoechststrafeCent ⟨2019, 1, 1⟩ .nein .nein = none := by decide
 
 /-- Erst erschwerende Umstände oder eine Wiederholung verdoppeln den Höchstbetrag von 20 000 auf 40 000 Euro. Gilt ab dem
     Stichtag der Strafbeträge. -/
-theorem verdoppelung_nur_mit_erschwerung (tat : Datum) (hs : Datum.le strafFassungAb tat = true) :
+theorem verdoppelung_nur_mit_erschwerung_oder_wiederholung (tat : Datum) (hs : Datum.le strafFassungAb tat = true) :
     hoechststrafeCent tat .nein .nein = some 2000000 ∧
-      hoechststrafeCent tat .ja .nein = some 4000000 := by
-  constructor <;> simp [hoechststrafeCent, AustrianLawLean.Grundlagen.Wertung.Wertung.oder, hs]
+      hoechststrafeCent tat .ja .nein = some 4000000 ∧
+      hoechststrafeCent tat .nein .ja = some 4000000 := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [hoechststrafeCent, AustrianLawLean.Grundlagen.Wertung.Wertung.oder, hs]
 
 end AustrianLawLean.BgldGtVG.Vorsorge

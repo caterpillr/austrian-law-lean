@@ -45,8 +45,9 @@ kein Rechtssatz zu diesem Gesetz gefunden. Kein Rechtssatz ist zitiert.
   Amtstafel kundgemacht, dass die Zustellung eines Untersagungsbescheids eingeleitet ist, gilt der Abs 3 nicht, auch
   wenn die Landesregierung vorher feststellt, dass keine Untersagungsgründe entgegenstehen. Das folgt aus dem Wortlaut
   („Dies gilt nicht, wenn …“).
-* **Schweigen nach drei Monaten ist kein Verbot und kein Recht zugleich:** Wird binnen drei Monaten nichts untersagt,
-  dürfen die GVO ausgebracht werden; davor aber erst nach einer Feststellung. Das Modell sagt vor dem Fristende
+* **Ausbringen ohne Bescheid erst nach drei Monaten:** Wird binnen drei Monaten nichts untersagt, dürfen zugelassene
+  GVO unter Einhaltung des § 3 Abs 1 und 2 ausgebracht werden, außer wenn vor Ablauf die Zustellung eines
+  Untersagungsbescheids kundgemacht wird; vor dem Fristende nur nach einer Feststellung. Das Modell sagt vor dem Fristende
   `nochNicht`, wenn weder eine Feststellung noch ein Bescheid vorliegt.
 * **Die Strafe für eine verspätete Anzeige ist nicht versuchbar (`versuchStrafbar`):** Abs 3 nimmt lit b
   ausdrücklich vom Versuch aus; alle anderen Tatbestände des Abs 1 sind versuchbar.
@@ -112,10 +113,13 @@ inductive Ausgang where
 def Verfahren.ende (v : Verfahren) : Datum := Datum.plusMonate v.vollstaendig 3
 
 /-- Das späteste Ende: die Frist endet, wenn ihr Tag frei ist, am nächsten Werktag (Lesart: Regel des Zivilrechts als
-    Eingabe der Verschiebung, § 33 Abs 2 AVG wäre ebenso möglich), und bei geklemmtem Monatsende am überlaufenden Tag. -/
+    Eingabe der Verschiebung; ebenso möglich ist § 33 Abs 2 AVG, der auch den 24. Dezember freistellt; es zählt das spätere
+    der beiden Enden), und bei geklemmtem Monatsende am überlaufenden Tag. -/
 def Verfahren.spaet (v : Verfahren) : Datum :=
-  spaetesEnde Regel.zivilrecht v.ende
+  let zivil := spaetesEnde Regel.zivilrecht v.ende
     (Datum.ofTag (Datum.toTag v.ende + (v.vollstaendig.tag - v.ende.tag)))
+  let avg := AustrianLawLean.Grundlagen.Fristende.fristendeAvg33 v.ende
+  if Datum.le avg zivil then zivil else avg
 
 /-- Der Ausgang des Verfahrens am Tag `heute`. Reihenfolge: Zulassung, die Ausnahme der Kundmachung, die Untersagung,
     die Feststellung, dann die Zeit nach der Frist. Eine Feststellung oder Kundmachung vor dem Einlangen der
@@ -124,12 +128,12 @@ def Verfahren.ausgang (v : Verfahren) (heute : Datum) : Ausgang :=
   let kundm : Wertung.Wertung := match v.kundmachung with
     | none => .nein
     | some k => if Datum.lt k v.vollstaendig then .offen
-      else if Datum.lt heute k then .nein else vorAblauf k v.ende v.spaet
+      else if Datum.lt heute k then .nein else vorAblaufCovid v.vollstaendig k v.ende v.spaet
   let fest : Wertung.Wertung := match v.feststellung with
     | none => .nein
     | some f => if Datum.lt f v.vollstaendig then .offen
-      else if Datum.lt heute f then .nein else vorAblauf f v.ende v.spaet
-  let nachFrist : Wertung.Wertung := Wertung.Wertung.nicht (vorAblauf heute v.ende v.spaet)
+      else if Datum.lt heute f then .nein else vorAblaufCovid v.vollstaendig f v.ende v.spaet
+  let nachFrist : Wertung.Wertung := Wertung.Wertung.nicht (vorAblaufCovid v.vollstaendig heute v.ende v.spaet)
   if Datum.lt v.vollstaendig fassungAb then .fruehereFassung
   else if v.zulassung = .nein then .nichtNachAbs3
   else if kundm = .ja then .nichtNachAbs3
@@ -139,8 +143,7 @@ def Verfahren.ausgang (v : Verfahren) (heute : Datum) : Ausgang :=
   else if fest = .ja then .erlaubtNachAbs3
   else if fest = .offen then .offen
   else if v.untersagung = .offen then .offen
-  else if nachFrist = .ja then
-    (if beruehrtCovid v.vollstaendig v.spaet then .offen else .erlaubtNachAbs3)
+  else if nachFrist = .ja then .erlaubtNachAbs3
   else if nachFrist = .nein then .nochNicht
   else .offen
 
@@ -149,7 +152,7 @@ def Verfahren.ausgang (v : Verfahren) (heute : Datum) : Ausgang :=
 theorem kundmachung_schlaegt_feststellung (v : Verfahren) (heute k : Datum)
     (hf : Datum.lt v.vollstaendig fassungAb = false) (hz : v.zulassung = .ja)
     (hk : v.kundmachung = some k) (hkl : Datum.lt k v.vollstaendig = false)
-    (hh : Datum.lt heute k = false) (hkv : vorAblauf k v.ende v.spaet = .ja) :
+    (hh : Datum.lt heute k = false) (hkv : vorAblaufCovid v.vollstaendig k v.ende v.spaet = .ja) :
     v.ausgang heute = .nichtNachAbs3 := by
   unfold Verfahren.ausgang
   simp only [hf, hz, hk, hkl, hh, hkv]
@@ -171,7 +174,18 @@ def beispielVerfahren : Verfahren :=
 
 example : beispielVerfahren.ausgang ⟨2026, 3, 1⟩ = .nochNicht := by decide
 example : beispielVerfahren.ausgang ⟨2026, 4, 16⟩ = .erlaubtNachAbs3 := by decide
-example : beispielVerfahren.ausgang ⟨2026, 4, 15⟩ = .offen := by decide
+example : beispielVerfahren.ausgang ⟨2026, 4, 15⟩ = .nochNicht := by decide
+/-- Eine Kundmachung oder Feststellung am letzten Tag liegt vor Ablauf. -/
+example : ({ beispielVerfahren with kundmachung := some ⟨2026, 4, 15⟩ }).ausgang ⟨2026, 4, 15⟩ = .nichtNachAbs3 := by
+  decide
+example : ({ beispielVerfahren with feststellung := some ⟨2026, 4, 15⟩ }).ausgang ⟨2026, 4, 15⟩ = .erlaubtNachAbs3 := by
+  decide
+/-- 24. Dezember: nach § 33 Abs 2 AVG läuft die Frist bis 28. Dezember, nach der zivilrechtlichen Regel nicht. -/
+example : ({ beispielVerfahren with vollstaendig := ⟨2026, 9, 24⟩ }).ausgang ⟨2026, 12, 25⟩ = .offen := by decide
+example : ({ beispielVerfahren with vollstaendig := ⟨2026, 9, 24⟩ }).ausgang ⟨2026, 12, 29⟩ = .erlaubtNachAbs3 := by
+  decide
+/-- Anzeige im April 2020: die Hemmung ist offen, aber längst vorbei. -/
+example : ({ beispielVerfahren with vollstaendig := ⟨2020, 4, 1⟩ }).ausgang ⟨2026, 1, 1⟩ = .erlaubtNachAbs3 := by decide
 
 /-- Feststellung vor Fristende: sofort erlaubt. Kundmachung vor Fristende: nicht nach Abs 3, auch mit Feststellung. -/
 example : ({ beispielVerfahren with feststellung := some ⟨2026, 3, 1⟩ }).ausgang ⟨2026, 3, 2⟩ = .erlaubtNachAbs3 := by
@@ -179,8 +193,10 @@ example : ({ beispielVerfahren with feststellung := some ⟨2026, 3, 1⟩ }).aus
 example : ({ beispielVerfahren with feststellung := some ⟨2026, 3, 1⟩, kundmachung := some ⟨2026, 3, 2⟩ }).ausgang
     ⟨2026, 3, 3⟩ = .nichtNachAbs3 := by decide
 
-/-- Klemmfall: vollständig am 31. Jänner 2026, Frist endet am 30. April 2026; am 30. April offen. -/
-example : ({ beispielVerfahren with vollstaendig := ⟨2026, 1, 31⟩ }).ausgang ⟨2026, 4, 30⟩ = .offen := by decide
+/-- Klemmfall: vollständig am 30. November 2025, die Frist endet frühestens am 28. Februar 2026 (Samstag): an diesem Tag läuft
+    sie noch, am 1. März ist es offen. -/
+example : ({ beispielVerfahren with vollstaendig := ⟨2025, 11, 30⟩ }).ausgang ⟨2026, 2, 28⟩ = .nochNicht := by decide
+example : ({ beispielVerfahren with vollstaendig := ⟨2025, 11, 30⟩ }).ausgang ⟨2026, 3, 1⟩ = .offen := by decide
 
 /-- Endet die Frist am Samstag, 10. April 2027, so endet sie am nächsten Werktag, dem Montag, 12. April. Eine
     Kundmachung am 12. April ist nicht sicher vor Ablauf: `offen`. -/
@@ -217,7 +233,8 @@ def Tat.stufe : Tat → Bool
 
 /-- Höchstbetrag der Geldstrafe in Cent für die Tat zum Zeitpunkt `tat` (Fassung ab 21. Februar 2018). Abs 1: 30 000 Euro
     für jeden Tatbestand. Abs 2: 3 630 Euro, mit erschwerenden Umständen oder im Wiederholungsfall 7 260 Euro; ist das
-    offen, gibt es keinen einzelnen Höchstbetrag (`none`). Vor dem Stichtag `none`: frühere Fassung nicht gelesen. -/
+    offen, gibt es keinen einzelnen Höchstbetrag (`none`). Lesart: „bei Vorliegen erschwerender Umstände und im
+    Wiederholungsfall“ meint jeden der beiden Fälle. Vor dem Stichtag `none`: frühere Fassung nicht gelesen. -/
 def hoechststrafeCent (stichtag : Datum) (t : Tat) (erschwert wiederholt : Wertung.Wertung) : Option Nat :=
   if Datum.le fassungAb stichtag then
     if t.stufe then some 3000000
@@ -243,10 +260,11 @@ example : hoechststrafeCent ⟨2017, 12, 1⟩ .ausbringenEntgegenVorsorge .nein 
 
 /-- § 14 Abs 2 nennt zwei Höchstbeträge. Erst erschwerende Umstände oder eine Wiederholung heben den Abs 2 von 3 630 auf
     7 260 Euro; ohne sie bleibt es bei 3 630 Euro. Gilt ab dem Stichtag. -/
-theorem erhoehung_nur_mit_erschwerung (tat : Datum) (hs : Datum.le fassungAb tat = true) :
+theorem erhoehung_nur_mit_erschwerung_oder_wiederholung (tat : Datum) (hs : Datum.le fassungAb tat = true) :
     hoechststrafeCent tat .nebenpflicht .nein .nein = some 363000 ∧
-      hoechststrafeCent tat .nebenpflicht .ja .nein = some 726000 := by
-  constructor <;> simp [hoechststrafeCent, Tat.stufe, Wertung.Wertung.oder, hs]
+      hoechststrafeCent tat .nebenpflicht .ja .nein = some 726000 ∧
+      hoechststrafeCent tat .nebenpflicht .nein .ja = some 726000 := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [hoechststrafeCent, Tat.stufe, Wertung.Wertung.oder, hs]
 
 /-! ## Frist zur Geltendmachung (§ 12 Abs 3) -/
 

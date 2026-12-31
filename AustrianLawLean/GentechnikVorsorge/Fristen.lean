@@ -30,14 +30,16 @@ Die Gesetze sagen nicht, wie ein Monat zurück oder vor gezählt wird, wenn der 
 minus drei Monate). Das Modell nimmt die Klemmregel von `DatumZurueck.monateZurueck` (letzter Tag des Monats) als
 Lesart. Wo die Klemmung greift, antwortet das Modell `offen` für die Tage, an denen die andere Lesart anders ausginge.
 
-Ein rückwärts gerechnetes Ende, das auf einen Samstag, Sonntag oder Feiertag fällt, rückt nicht vor (`Fristfunktion.rueckwaerts`,
+Ein rückwärts gerechnetes Ende, das auf einen Samstag, Sonntag oder Feiertag fällt, rückt nicht vor (`Fristfunktion.rueckwaertsBehoerde`:
 vorangehender Werktag, `offen` dazwischen). Ein vorwärts gerechnetes Ende folgt der Regel, die das Modul als Eingabe
 nennt (`Regel`; für das Zivilrecht `Regel.zivilrecht`), welche Verschiebung nach § 33 Abs 2 AVG oder § 903 ABGB gilt, entscheidet das Landesmodul als Eingabe.
 
-## Sommer 2020 (COVID-19)
+## Frühjahr 2020 (COVID-19)
 
-Fristen vor Behörden, die zwischen 22. März und 30. April 2020 liefen, sind nach den COVID-19-Vorschriften gehemmt.
-Die Vorschrift ist hier nicht gelesen: Berührt der Zeitraum der Frist diese Zeit, ist ein „nein“ `offen` (Lesart).
+Ob eine Hemmung zwischen 22. März und 30. April 2020 auch diese Fristen erfasst, ist offen; die COVID-19-Vorschriften
+sind hier nicht gelesen. Eine Hemmung (höchstens 40 Tage, samt Lage am Wochenende 47) kann eine vorwärts laufende Frist
+nur verlängern: Ein „nein“ ist dann nur für Tage bis zum verlängerten Ende `offen`. Bei der rückwärts gerechneten Frist kann
+sie den spätesten Eingangstag nur vorverlegen: Dann wird aus „ja“ ein `offen`, „nein“ bleibt (Lesart).
 
 ## Geltungsbeginn
 
@@ -61,16 +63,23 @@ def covidBeginn : Datum := ⟨2020, 3, 22⟩
 /-- Ende der COVID-19-Hemmung (Lesart, siehe Kopf). -/
 def covidEnde : Datum := ⟨2020, 4, 30⟩
 
-/-- Berührt der Zeitraum von `von` bis `bis` die COVID-19-Zeit? Dann ist ein „nein“ nicht sicher (`offen`). -/
+/-- Berührt der Zeitraum von `von` bis `bis` die COVID-19-Zeit? -/
 def beruehrtCovid (von bis : Datum) : Bool :=
   Datum.le von covidEnde && Datum.le covidBeginn bis
 
-/-- Lage eines Tages zu einer Frist, die am Tag `ende` abläuft und spätestens am Tag `spaet` endet, falls das Ende
-    auf einen freien Tag fällt oder geklemmt ist. Vor dem Ende `ja`; bis `spaet` `offen`; danach `nein`. -/
+/-- Lage eines Tages zu einer Frist, die frühestens am Tag `ende` abläuft und spätestens am Tag `spaet` endet, falls das Ende
+    auf einen freien Tag fällt oder geklemmt ist. Bis einschließlich `ende` ist der Tag „vor Ablauf“ (`ja`); bis `spaet`
+    `offen`; danach `nein`. -/
 def vorAblauf (tag ende spaet : Datum) : Wertung.Wertung :=
-  if Datum.lt tag ende then .ja
+  if Datum.le tag ende then .ja
   else if Datum.le tag spaet then .offen
   else .nein
+
+/-- `vorAblauf` mit der offenen Hemmung 2020 für eine Frist, die am Tag `start` beginnt: Ein „nein“ ist `offen`, wenn die
+    Frist in die Zeit reicht und der Tag höchstens 47 Tage nach `spaet` liegt. -/
+def vorAblaufCovid (start tag ende spaet : Datum) : Wertung.Wertung :=
+  let r := vorAblauf tag ende spaet
+  if r = .nein && beruehrtCovid start spaet && Datum.le tag (Datum.plusTage spaet 47) then .offen else r
 
 /-- Das späteste Ende einer vorwärts gerechneten Frist: das Ende, wie es `Regel` nach einem freien Tag verschiebt, und
     der Tag der Klemmregel (`alt`: gleicher Tag im Zielmonat, überlaufend), je der spätere. -/
@@ -81,7 +90,10 @@ def spaetesEnde (regel : Regel) (ende alt : Datum) : Datum :=
 /-- Anzeige (Kärnten § 4 Abs 1) bzw. Antrag (Burgenland § 4 Abs 2) ist „spätestens drei Monate vor der beabsichtigten
     Nutzung“ einzubringen. Die Frist ist an die Landesregierung oder die Behörde gerichtet, daher rückwärts gerechnet mit
     der Behördenregel (`rueckwaertsBehoerde`: Samstag, Sonntag und Feiertag zählen nicht; das Ende rückt nicht vor).
-    Ein Eingang am rechnerischen Ende ist rechtzeitig, ein Eingang am freien Tag davor ist `offen`, danach `nein`.
+    Ist das rechnerische Ende ein Werktag, ist ein Eingang bis zu diesem Tag rechtzeitig und danach `nein`. Ist es frei, ist
+    der Eingang bis zum vorangehenden Werktag rechtzeitig, danach bis zum rechnerischen Ende `offen`.
+    Berührt der Zeitraum von `ende` bis `nutzung` die COVID-19-Zeit, ist ein Eingang in den 47 Tagen bis `ende` statt `ja`
+    `offen`.
     Fällt die Rückrechnung in einen kürzeren Monat (31. Mai, Rückrechnung auf den 28. Februar; Lesart), ist ein Eingang
     bis zum überlaufenden Tag `offen`, sonst `nein`. Vor dem Stichtag `offen`. -/
 def anzeigeRechtzeitig (stichtag eingang nutzung : Datum) : Wertung.Wertung :=
@@ -92,13 +104,14 @@ def anzeigeRechtzeitig (stichtag eingang nutzung : Datum) : Wertung.Wertung :=
     let geklemmt := decide (ende.tag < nutzung.tag)
     let frist := (Fristfunktion.rueckwaertsBehoerde).ende argKalender (Datum.toTag ende)
     let r := frist.rechtzeitig (Datum.toTag eingang)
-    let r' : Wertung.Wertung := if r = .nein && beruehrtCovid ende eingang then .offen else r
+    let r' : Wertung.Wertung :=
+      if r = .ja && beruehrtCovid ende nutzung && Datum.lt (Datum.ofTag (Datum.toTag ende - 47)) eingang then .offen else r
     if geklemmt && Datum.le eingang alt then (if r' = .ja then .ja else .offen) else r'
 
 /-- Frist zur Geltendmachung (Kärnten § 12 Abs 3, Burgenland § 11 Abs 3): Der Anspruch ist rechtzeitig, wenn er binnen
     zwei Monaten nach der ersten Kenntnis (`kenntnis`, auch das Kennenmüssen) bei der Behörde einlangt. Das Ende rechnet
-    `regel` (die Verschiebung ist eine Eingabe); ein Ende in der COVID-19-Zeit oder bis sieben Tage danach ist bei „nein“
-    `offen`. Ein nachgewiesenes unvorhergesehenes oder unabwendbares Ereignis (`hinderung` ja) hält den Anspruch aufrecht.
+    `regel` (die Verschiebung ist eine Eingabe); lief die Frist in der COVID-19-Zeit, ist ein „nein“ bis 47 Tage nach dem
+    Ende `offen`. Ein nachgewiesenes unvorhergesehenes oder unabwendbares Ereignis (`hinderung` ja) hält den Anspruch aufrecht.
     Vor dem Stichtag `offen`. -/
 def entschaedigungRechtzeitig (stichtag : Datum) (regel : Regel) (kenntnis geltend : Datum)
     (hinderung : Wertung.Wertung) : Wertung.Wertung :=
@@ -107,8 +120,11 @@ def entschaedigungRechtzeitig (stichtag : Datum) (regel : Regel) (kenntnis gelte
     let ende := Datum.plusMonate kenntnis 2
     let alt := Datum.ofTag (Datum.toTag ende + (kenntnis.tag - ende.tag))
     let geklemmt := decide (ende.tag < kenntnis.tag)
-    let r := (regel.ende argKalender (Datum.toTag ende)).rechtzeitig (Datum.toTag geltend)
-    let r' : Wertung.Wertung := if r = .nein && beruehrtCovid kenntnis (Datum.plusTage ende 7) then .offen else r
+    let frist := regel.ende argKalender (Datum.toTag ende)
+    let spaet := Datum.ofTag (Ende.spaet frist)
+    let r := frist.rechtzeitig (Datum.toTag geltend)
+    let r' : Wertung.Wertung :=
+      if r = .nein && beruehrtCovid kenntnis spaet && Datum.le geltend (Datum.plusTage spaet 47) then .offen else r
     let zeit : Wertung.Wertung :=
       if geklemmt && Datum.le geltend alt then (if r' = .ja then .ja else .offen) else r'
     match hinderung with
@@ -132,8 +148,14 @@ example : anzeigeRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 2, 28⟩ ⟨2026, 5, 31�
 /-- Klemmung nur bis zum überlaufenden Tag offen: am 30. Mai eingebracht ist es verspätet. -/
 example : anzeigeRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 5, 30⟩ ⟨2026, 5, 31⟩ = .nein := by decide
 example : anzeigeRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 5, 31⟩ = .offen := by decide
-/-- COVID-19-Zeit: Ende am 1. April 2020, Eingang am 2. April 2020 ist nicht sicher „nein“. -/
-example : anzeigeRechtzeitig ⟨2020, 1, 1⟩ ⟨2020, 4, 2⟩ ⟨2020, 7, 1⟩ = .offen := by decide
+/-- COVID-19-Zeit, rückwärts: nach dem rechnerischen Ende 1. April 2020 bleibt es `nein`; knapp davor ist `offen`; weit
+    davor `ja`. Eine Nutzung 2024 berührt die Zeit nicht. -/
+example : anzeigeRechtzeitig ⟨2020, 1, 1⟩ ⟨2020, 4, 2⟩ ⟨2020, 7, 1⟩ = .nein := by decide
+example : anzeigeRechtzeitig ⟨2020, 1, 1⟩ ⟨2020, 3, 31⟩ ⟨2020, 7, 1⟩ = .offen := by decide
+example : anzeigeRechtzeitig ⟨2020, 1, 1⟩ ⟨2020, 1, 15⟩ ⟨2020, 7, 1⟩ = .ja := by decide
+/-- Frist, die vor der Zeit abgelaufen war (16. März 2020), und lange nach der Hemmung: `nein`. -/
+example : entschaedigungRechtzeitig ⟨2018, 1, 1⟩ Regel.zivilrecht ⟨2020, 1, 16⟩ ⟨2020, 3, 17⟩ .nein = .nein := by decide
+example : entschaedigungRechtzeitig ⟨2018, 1, 1⟩ Regel.zivilrecht ⟨2020, 3, 1⟩ ⟨2026, 1, 1⟩ .nein = .nein := by decide
 
 /-- Frist zur Geltendmachung: Kenntnis am 10. Jänner 2026, Ende am 10. März 2026 (ein Dienstag). -/
 example : entschaedigungRechtzeitig ⟨2018, 1, 1⟩ Regel.zivilrecht ⟨2026, 1, 10⟩ ⟨2026, 3, 9⟩ .nein = .ja := by decide
