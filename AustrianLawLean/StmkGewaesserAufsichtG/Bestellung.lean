@@ -12,7 +12,7 @@ Bestimmungen keine frühere Fassung auf.
 
 Wortlaut (Auszug, Fassung vom 31. Dezember 2026):
 * § 2 Abs 2: „Als vertrauenswürdig gilt insbesondere nicht, wer“ a) „wegen Verbrechens rechtskräftig verurteilt wurde,“ b) „wegen strafbarer Handlung gegen Leib und Leben, gegen die Freiheit, gegen fremdes Vermögen, gegen die Sittlichkeit oder gemeingefährlicher strafbarer Handlungen zu einer wenigstens einmonatigen Freiheitsstrafe oder einer entsprechenden Geldstrafe rechtskräftig verurteilt worden ist,“ c) „mindestens zweimal wegen Übertretung verwaltungsrechtlicher Bestimmungen, deren Übertretung mit der Tätigkeit des künftigen Gewässeraufsichtsorganes unvereinbar erscheint, bestraft wurde,“ und der Schlussteil „solange die unter a bis c genannten Strafen nicht getilgt sind.“
-* § 3 Abs 2: „Der Nachweis nach Abs. 1 entfällt bei Personen, die im Bundes- oder Landesdienst eine Prüfung für den höheren Baudienst, den höheren technischen Dienst, den gehobenen Baudienst oder den gehobenen technischen Fachdienst auf dem Gebiet des Wasserbaues abgelegt haben.“
+* § 3 Abs 2 (sinngemäß, nicht wörtlich): ‚der Nachweis der Kenntnisse entfällt bei einer Prüfung für den höheren oder gehobenen Bau- oder technischen Dienst auf dem Gebiet des Wasserbaues im Bundes- oder Landesdienst‘.
 * § 7 Abs 1: „Die Bestellung einer Person als Gewässeraufsichtsorgan geht verloren: a) durch Tod, b) durch Ausscheiden aus einem Dienstverhältnis bzw. der Zugehörigkeit zu einer in § 1 Abs. 1 genannten Körperschaft oder einem Unternehmen, c) durch Rücknahme durch die Landesregierung, wenn Umstände eintreten oder bekannt werden, die einer Bestellung entgegengestanden wären.“
 
 ## Rechtsprechung
