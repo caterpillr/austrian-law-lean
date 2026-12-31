@@ -31,7 +31,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 31. Dezember 2026, Justiz, mit der Norm (erste zehn Treffer je Paragraf): §§ 107, 113, 114 (je 0 Treffer). VwGH und VfGH nicht abgefragt.
+Abgefragt am 31. Dezember 2026. VwGH mit `UniversitätsG 2002 §107` und `§113`, Justiz mit `UG 2002 §107` und `§113` (je 0 Treffer). `§114` nur bei Justiz abgefragt (0 Treffer).
 
 ## Spannungen
 
@@ -69,11 +69,12 @@ def ab : Datum := ⟨2024, 5, 1⟩
 
 /-- § 107 Abs 1 Satz 2: Stellen für wissenschaftliches und künstlerisches Personal sind international, zumindest EU-weit
     auszuschreiben; § 143 Abs 105 lässt bei Personen mit Forschungsmittelpunkt in den USA (1. Juli 2025 bis 30. September
-    2026) davon absehen.
+    2026) davon absehen. `ausnahmeAbs2`: Es liegt ein Fall vor, in dem nach § 107 Abs 2 von der Ausschreibung abgesehen
+    werden kann (siehe `ohneAusschreibung`); dann `offen`.
     * @key 20002128/p107/abs1/satz1
     * @key 20002128/p107/abs1/satz2 -/
-def euWeitAuszuschreiben (abschluss : Datum) (wissenschaftlich usaPersonengruppe : Bool) : Wertung :=
-  if !ab.le abschluss then .offen
+def euWeitAuszuschreiben (abschluss : Datum) (wissenschaftlich usaPersonengruppe ausnahmeAbs2 : Bool) : Wertung :=
+  if !ab.le abschluss || ausnahmeAbs2 then .offen
   else if !wissenschaftlich then .offen
   else if usaPersonengruppe && (⟨2025, 7, 1⟩ : Datum).le abschluss && abschluss.le ⟨2026, 9, 30⟩ then .offen
   else .ja
@@ -121,10 +122,11 @@ def freistellungsanspruch (antrag : Bool) (nebenPflichtenUnmoeglich : Wertung) :
 
 /-- **Ausschreibung:** EU-weit für Wissenschaft, mindestens zehn Tage bzw. drei Wochen. -/
 theorem uni_ausschreibung :
-    euWeitAuszuschreiben ⟨2027, 1, 1⟩ true false = .ja ∧ euWeitAuszuschreiben ⟨2027, 1, 1⟩ false false = .offen ∧
-    euWeitAuszuschreiben ⟨2026, 9, 30⟩ true true = .offen ∧ euWeitAuszuschreiben ⟨2026, 10, 1⟩ true true = .ja ∧
-    euWeitAuszuschreiben ⟨2025, 6, 30⟩ true true = .ja ∧ euWeitAuszuschreiben ⟨2025, 7, 1⟩ true true = .offen ∧
-    euWeitAuszuschreiben ⟨2024, 4, 30⟩ true false = .offen ∧ euWeitAuszuschreiben ⟨2024, 5, 1⟩ true false = .ja ∧
+    euWeitAuszuschreiben ⟨2027, 1, 1⟩ true false false = .ja ∧ euWeitAuszuschreiben ⟨2027, 1, 1⟩ false false false = .offen ∧
+    euWeitAuszuschreiben ⟨2027, 1, 1⟩ true false true = .offen ∧
+    euWeitAuszuschreiben ⟨2026, 9, 30⟩ true true false = .offen ∧ euWeitAuszuschreiben ⟨2026, 10, 1⟩ true true false = .ja ∧
+    euWeitAuszuschreiben ⟨2025, 6, 30⟩ true true false = .ja ∧ euWeitAuszuschreiben ⟨2025, 7, 1⟩ true true false = .offen ∧
+    euWeitAuszuschreiben ⟨2024, 4, 30⟩ true false false = .offen ∧ euWeitAuszuschreiben ⟨2024, 5, 1⟩ true false false = .ja ∧
     ausschreibungsfristGenuegt false ⟨2027, 3, 1⟩ ⟨2027, 3, 11⟩ = .ja ∧ ausschreibungsfristGenuegt false ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ = .nein ∧
     ausschreibungsfristGenuegt true ⟨2027, 3, 1⟩ ⟨2027, 3, 22⟩ = .ja ∧ ausschreibungsfristGenuegt true ⟨2027, 3, 1⟩ ⟨2027, 3, 21⟩ = .nein ∧
     ausschreibungsfristGenuegt true ⟨2024, 4, 1⟩ ⟨2024, 6, 1⟩ = .offen := by decide +kernel

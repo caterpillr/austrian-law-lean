@@ -33,7 +33,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 31. Dezember 2026, Justiz, mit der Norm (erste zehn Treffer je Paragraf): § 46 (0 Treffer), § 48 (0 Treffer). VwGH zu `UG §46`: kein Rechtssatz (Norm-Suche).
+Abgefragt am 31. Dezember 2026. VwGH und VfGH mit `UniversitätsG 2002 §46` und `§48`, Justiz mit `UG 2002 §46`. Von den folgenden Entscheidungen ist nur der Rechtssatz gelesen.
+
+* VfGH 8. 10. 2014, G83/2014 u. a.: § 46 Abs 2 Satz 2 bis 6 wurde nicht aufgehoben.
+* VfGH 5. 6. 2014, B753/2013: Ein Auskunftsbegehren nach dem Auskunftspflichtgesetz ist keine Studienangelegenheit nach § 46 Abs 2.
+* VfGH 11. 9. 2025, E931/2025: Universitätsorgane können keine Beschwerde an den VfGH erheben.
+* VwGH 7. 12. 2023, Ro 2022/10/0016: Die Revision nach § 46 Abs 4 ist eine Amtsrevision.
 
 ## Spannungen
 
@@ -46,7 +51,9 @@ Keine belegte Spannung.
 ## Annahmen
 
 * Die vier Monate laufen ab Einlangen der Beschwerde (Lesart nach § 14 Abs 1 VwGVG); am Wochenende beide Lesarten.
-* Die Beschwerdefrist selbst (§ 7 Abs 4 VwGVG) steht nicht im UG und ist hier nicht gerechnet.
+* Die Beschwerdefrist selbst (§ 7 Abs 4 VwGVG) steht nicht im UG und ist hier nicht gerechnet (`VwGVG/Beschwerde`).
+* § 46 Abs 2 Satz 1 ist in `UG/Pruefungsverfahren` gerechnet (`beschwerdeBeimBescheidorgan`).
+* Nach den vier Monaten ist eine Beschwerdevorentscheidung nicht mehr möglich (Lesart nach § 14 Abs 1 VwGVG, `VwGVG/Vorverfahren.bveMoeglich`).
 * Ausnahmen vom Zugang nach IFG außer der Geheimhaltung sind eine Eingabe.
 
 ## Nicht modelliert
@@ -77,11 +84,6 @@ def informationAb : Datum := ⟨2025, 9, 1⟩
     * @key 20002128/p46/abs1 -/
 def avgAnwenden (behoerdlicheAngelegenheit : Bool) : Wertung := if behoerdlicheAngelegenheit then .ja else .offen
 
-/-- § 46 Abs 2 Satz 1 und 2: Beschwerde in Studienangelegenheiten ist bei dem Organ einzubringen, das den Bescheid
-    erlassen hat.
-    * @key 20002128/p46/abs2/satz1 -/
-def richtigEingebracht (beimErlassendenOrgan : Bool) : Wertung := if beimErlassendenOrgan then .ja else .offen
-
 /-- § 46 Abs 2 Satz 2: Ist die Beschwerde weder unzulässig noch verspätet, ist sie mit dem Akt unverzüglich dem Senat
     vorzulegen.
     * @key 20002128/p46/abs2/satz2 -/
@@ -93,11 +95,12 @@ def senatVorlegen (unzulaessig verspaetet : Wertung) : Wertung := und unzulaessi
     * @key 20002128/p46/abs2/satz5 -/
 def gutachtenBeachten (gutachten : Bool) : Wertung := if gutachten then .ja else .offen
 
-/-- § 46 Abs 2 Satz 6: Die Beschwerdevorentscheidung muss abweichend von § 14 Abs 1 VwGVG innerhalb von vier Monaten
-    ergehen. Fristbeginn mit dem Einlangen der Beschwerde (Lesart nach § 14 VwGVG).
+/-- § 46 Abs 2 Satz 6: In Studienangelegenheiten muss die Beschwerdevorentscheidung abweichend von § 14 Abs 1 VwGVG
+    innerhalb von vier Monaten ergehen. Fristbeginn mit dem Einlangen der Beschwerde (Lesart nach § 14 VwGVG). `nein`: Die
+    Frist ist vorbei; für andere Angelegenheiten gelten die zwei Monate des VwGVG (`offen`).
     * @key 20002128/p46/abs2/satz6 -/
-def vorentscheidungRechtzeitig (einlangen tag : Datum) : Wertung :=
-  if !ab.le einlangen || tag.lt einlangen then .offen
+def vorentscheidungRechtzeitig (studienangelegenheit : Bool) (einlangen tag : Datum) : Wertung :=
+  if !studienangelegenheit || !ab.le einlangen || tag.lt einlangen then .offen
   else rechtzeitigMitOderOhneVerschiebung (einlangen.plusMonate 4) tag
 
 /-- § 46 Abs 3: In Studienangelegenheiten dürfen auch die Organe der gesetzlichen Studierendenvertretung Rechtsmittel
@@ -153,17 +156,18 @@ def zugangAufAntrag (tag : Datum) (antrag : Bool) (geheim sonstigerAusschluss : 
 def geheimhaltungspflicht (tag : Datum) (organ : Bool) (erforderlich andersBestimmt : Wertung) : Wertung :=
   if !informationAb.le tag || !organ then .offen else und erforderlich andersBestimmt.nicht
 
-/-- **Verfahren:** AVG, Einbringen beim erlassenden Organ, Vorlage an den Senat. -/
+/-- **Verfahren:** AVG, Vorlage an den Senat. -/
 theorem uni_beschwerde_studium :
-    avgAnwenden true = .ja ∧ avgAnwenden false = .offen ∧ richtigEingebracht true = .ja ∧ richtigEingebracht false = .offen ∧
+    avgAnwenden true = .ja ∧ avgAnwenden false = .offen ∧
     senatVorlegen .nein .nein = .ja ∧ senatVorlegen .ja .nein = .nein ∧ senatVorlegen .nein .ja = .nein ∧ senatVorlegen .offen .nein = .offen ∧
     gutachtenBeachten true = .ja ∧ gutachtenBeachten false = .offen := by decide
 
 /-- **Vier Monate** für die Beschwerdevorentscheidung. -/
 theorem uni_vorentscheidung_frist :
-    vorentscheidungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 7, 1⟩ = .ja ∧ vorentscheidungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 7, 2⟩ = .nein ∧
-    vorentscheidungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = .offen ∧ vorentscheidungRechtzeitig ⟨2013, 12, 31⟩ ⟨2014, 1, 2⟩ = .offen ∧
-    vorentscheidungRechtzeitig ⟨2014, 1, 1⟩ ⟨2014, 4, 30⟩ = .ja := by decide +kernel
+    vorentscheidungRechtzeitig true ⟨2027, 3, 1⟩ ⟨2027, 7, 1⟩ = .ja ∧ vorentscheidungRechtzeitig true ⟨2027, 3, 1⟩ ⟨2027, 7, 2⟩ = .nein ∧
+    vorentscheidungRechtzeitig true ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = .offen ∧ vorentscheidungRechtzeitig true ⟨2013, 12, 31⟩ ⟨2014, 1, 2⟩ = .offen ∧
+    vorentscheidungRechtzeitig true ⟨2014, 1, 1⟩ ⟨2014, 4, 30⟩ = .ja ∧
+    vorentscheidungRechtzeitig false ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = .offen := by decide +kernel
 
 /-- **Ab 16** verfahrensfähig; Vertretung und Revision. -/
 theorem uni_verfahrensfaehig :

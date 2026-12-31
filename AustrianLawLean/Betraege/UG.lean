@@ -30,13 +30,13 @@ def titelstrafe : Jahr → List Nat
 
 theorem zeileTitelstrafe : titelstrafe .j2026 = [1500000] ∧ titelstrafe .j2027 = [1500000] := by decide
 
-/-- § 116a Abs 4: Höchststrafe für Ghostwriting, in Cent. -/
+/-- § 116a Abs 1 und 3: Höchststrafe für Ghostwriting (Herstellen, Bereitstellen, öffentliches Anbieten), in Cent. -/
 def ghostwriting : Jahr → List Nat
   | _ => [AustrianLawLean.UG.Strafbestimmungen.hoechststrafe116a false]
 
 theorem zeileGhostwriting : ghostwriting .j2026 = [2500000] ∧ ghostwriting .j2027 = [2500000] := by decide
 
-/-- § 116a Abs 4: Höchststrafe für Ghostwriting, um wiederkehrend Einkommen zu erzielen, in Cent. -/
+/-- § 116a Abs 4 Satz 1: Höchststrafe für Ghostwriting, um wiederkehrend Einkommen zu erzielen, in Cent. -/
 def ghostwritingGewerbsmaessig : Jahr → List Nat
   | _ => [AustrianLawLean.UG.Strafbestimmungen.hoechststrafe116a true]
 

@@ -3531,6 +3531,7 @@ import AustrianLawLean.Fragen.UnfallHinterbliebene
 import AustrianLawLean.Fragen.Unfallversicherung
 import AustrianLawLean.Fragen.Unionsrecht
 import AustrianLawLean.Fragen.UniversitaetPersonalUndStrafen
+import AustrianLawLean.Fragen.UniversitaetTitelUndBewerbung
 import AustrianLawLean.Fragen.UnlautererWettbewerb
 import AustrianLawLean.Fragen.Unterbringung
 import AustrianLawLean.Fragen.Unterhaltsvorschuss

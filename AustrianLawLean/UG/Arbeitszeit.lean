@@ -47,7 +47,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 31. Dezember 2026, Justiz, mit der Norm (erste zehn Treffer je Paragraf): § 110 (0 Treffer), § 111 (0 Treffer). VwGH und VfGH nicht abgefragt.
+Abgefragt am 31. Dezember 2026. VwGH mit `UniversitätsG 2002 §110`, Justiz mit `UG 2002 §110` (je 0 Treffer). `§111` nur bei Justiz abgefragt (0 Treffer). VfGH nicht abgefragt.
 
 ## Spannungen
 
@@ -117,7 +117,9 @@ def tagEingehalten (minuten : Nat) : Bool := decide (minuten ≤ 780)
 /-- § 110 Abs 3 Satz 2: einzelne Woche höchstens 60 Stunden, im Durchschnitt des Durchrechnungszeitraums (bis 17 Wochen,
     durch Kollektivvertrag bis zwölf Monate, § 110 Abs 10 Satz 3) höchstens 48 Stunden. `wochen`: Arbeitsstunden in
     Minuten je Woche des Zeitraums; `kvZwoelfMonate`: Der Kollektivvertrag dehnt auf zwölf Monate (52 Wochen) aus und
-    gewährt gleichwertige Ausgleichruhezeiten. Ein längerer Zeitraum als zulässig ergibt `nein`.
+    gewährt gleichwertige Ausgleichruhezeiten. Sind mehr Wochen angegeben, als ein Zeitraum umfasst: `nein`, wenn eine
+    Woche über 60 Stunden liegt oder der Schnitt aller Wochen über 48 (dann liegt bei jeder Aufteilung mindestens ein
+    Zeitraum darüber); `ja`, wenn keine Woche über 48 Stunden liegt; sonst `offen`.
     * @key 20002128/p110/abs2/z3
     * @key 20002128/p110/abs3/satz2
     * @key 20002128/p110/abs10/satz3
@@ -125,8 +127,10 @@ def tagEingehalten (minuten : Nat) : Bool := decide (minuten ≤ 780)
 def wochenEingehalten (wochen : List Nat) (kvZwoelfMonate ausgleich : Bool) : Wertung :=
   let max := if kvZwoelfMonate && ausgleich then 52 else 17
   if wochen.isEmpty then .offen
-  else ofBool (decide (wochen.length ≤ max) && wochen.all (fun m => decide (m ≤ 3600))
-    && decide (wochen.foldl (· + ·) 0 ≤ 2880 * wochen.length))
+  else if wochen.any (fun m => decide (3600 < m)) then .nein
+  else if decide (2880 * wochen.length < wochen.foldl (· + ·) 0) then .nein
+  else if decide (wochen.length ≤ max) || wochen.all (fun m => decide (m ≤ 2880)) then .ja
+  else .offen
 
 /-- § 110 Abs 2 Z 4 und 5: Ist jemand Nachtarbeitnehmerin oder Nachtarbeitnehmer? Regelmäßig, oder, wenn der
     Kollektivvertrag nichts anderes vorsieht, in mindestens 48 Nächten im Kalenderjahr mindestens drei Stunden in der
@@ -201,13 +205,14 @@ def rahmen110 : Rahmen := ⟨3600, 150000⟩
 
 /-- § 110 Abs 11: Wird der Arbeitgeber nach § 110 bestraft? `verstoss`: Überschreitung der Höchstgrenzen (Abs 3 oder 4),
     keine Pause oder keine Ruhezeit (Abs 5 bis 7), fehlende Untersuchung (Abs 9). Nach anderen Vorschriften strenger
-    strafbar: diese Strafe greift nicht (`none`), ebenso ohne Verstoß.
+    strafbar: diese Strafe greift nicht (`none`), ebenso ohne Verstoß und für Personal, für das § 110 nicht gilt
+    (`gilt110`; dort gelten die Strafen des AZG oder KA-AZG).
     * @key 20002128/p110/abs11/satz1
     * @key 20002128/p110/abs11/z1
     * @key 20002128/p110/abs11/z2
     * @key 20002128/p110/abs11/z3 -/
-def strafeArbeitgeber (heute : Datum) (verstoss anderswoStrengerStrafbar : Bool) : Option Rahmen :=
-  if ab.le heute && verstoss && !anderswoStrengerStrafbar then some rahmen110 else none
+def strafeArbeitgeber (heute : Datum) (a : Arbeitsbereich) (verstoss anderswoStrengerStrafbar : Bool) : Option Rahmen :=
+  if gilt110 heute a == .ja && verstoss && !anderswoStrengerStrafbar then some rahmen110 else none
 
 /-- § 111: Das allgemeine Universitätspersonal darf während der Wochenend- und Feiertagsruhe beschäftigt werden, wenn
     seine Mitarbeit für den Lehr-, Forschungs- oder Kunstbetrieb unbedingt erforderlich ist. Ohne diese Erforderlichkeit
@@ -229,9 +234,16 @@ theorem uni_tagesarbeitszeit : tagEingehalten 780 = true ∧ tagEingehalten 781 
 theorem uni_wochenarbeitszeit :
     wochenEingehalten [3600, 2160] false false = .ja ∧ wochenEingehalten [3601] false false = .nein ∧
     wochenEingehalten [2881] false false = .nein ∧ wochenEingehalten [2880] false false = .ja ∧
-    wochenEingehalten (List.replicate 17 2880) false false = .ja ∧ wochenEingehalten (List.replicate 18 2400) false false = .nein ∧
-    wochenEingehalten (List.replicate 52 2400) true true = .ja ∧ wochenEingehalten (List.replicate 52 2400) true false = .nein ∧
-    wochenEingehalten (List.replicate 53 2400) true true = .nein ∧ wochenEingehalten [] false false = .offen := by decide
+    wochenEingehalten (List.replicate 17 2880) false false = .ja ∧ wochenEingehalten (List.replicate 18 2400) false false = .ja ∧
+    wochenEingehalten (3600 :: List.replicate 17 2000) false false = .offen ∧
+    wochenEingehalten (3000 :: List.replicate 17 2880) false false = .nein ∧
+    wochenEingehalten (3601 :: List.replicate 17 2000) false false = .nein ∧
+    wochenEingehalten ([3600, 2160] ++ List.replicate 15 2880) false false = .ja ∧
+    wochenEingehalten (List.replicate 18 2880) false false = .ja ∧
+    wochenEingehalten ([2881, 2879] ++ List.replicate 16 2880) false false = .offen ∧
+    wochenEingehalten (List.replicate 52 2400) true true = .ja ∧ wochenEingehalten (List.replicate 52 2400) true false = .ja ∧
+    wochenEingehalten (3600 :: List.replicate 51 2000) true true = .ja ∧ wochenEingehalten (3600 :: List.replicate 51 2000) true false = .offen ∧
+    wochenEingehalten (3600 :: List.replicate 52 2000) true true = .offen ∧ wochenEingehalten [] false false = .offen := by decide
 
 /-- **Nachtarbeit:** ab 48 Nächten, oder regelmäßig; dann im Schnitt höchstens acht Stunden am Tag. -/
 theorem uni_nachtarbeit :
@@ -267,8 +279,12 @@ theorem uni_nacht_und_sonntag :
 
 /-- **Strafe für den Arbeitgeber** 36 bis 1 500 Euro. -/
 theorem uni_arbeitszeit_strafe :
-    strafeArbeitgeber ⟨2027, 1, 1⟩ true false = some ⟨3600, 150000⟩ ∧ strafeArbeitgeber ⟨2027, 1, 1⟩ false false = none ∧
-    strafeArbeitgeber ⟨2027, 1, 1⟩ true true = none ∧ strafeArbeitgeber ⟨2021, 9, 30⟩ true false = none := by decide
+    strafeArbeitgeber ⟨2027, 1, 1⟩ .wissenschaftlich true false = some ⟨3600, 150000⟩ ∧
+    strafeArbeitgeber ⟨2027, 1, 1⟩ .wissenschaftlich false false = none ∧
+    strafeArbeitgeber ⟨2027, 1, 1⟩ .wissenschaftlich true true = none ∧
+    strafeArbeitgeber ⟨2027, 1, 1⟩ .allgemein true false = none ∧
+    strafeArbeitgeber ⟨2027, 1, 1⟩ .wissenschaftlichKaAzg true false = none ∧
+    strafeArbeitgeber ⟨2021, 9, 30⟩ .wissenschaftlich true false = none := by decide
 
 /-- **Wochenende für allgemeines Personal** nur, wenn unbedingt erforderlich. -/
 theorem uni_wochenendarbeit :

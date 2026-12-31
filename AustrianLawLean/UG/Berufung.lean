@@ -82,9 +82,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 31. Dezember 2026, Justiz, mit der Norm (erste zehn Treffer je Paragraf): § 98 (1 Treffer), § 99 (1 Treffer), § 99a (0 Treffer). VwGH zu `UG §98`: kein Rechtssatz (Norm-Suche). VfGH nicht abgefragt.
+Abgefragt am 31. Dezember 2026, Justiz, mit der Norm (erste zehn Treffer je Paragraf): § 98 (1 Treffer), § 99 (1 Treffer), § 99a (0 Treffer). VwGH und VfGH mit `UniversitätsG 2002 §98`, `§99` und `§99a` abgefragt; von den folgenden VwGH-Entscheidungen ist der Rechtssatz gelesen. VfGH zu § 98 (B803/2013 zur Frauenquote gehört zu §§ 42, 43; KI1/2017, KI3/2018, A22/2021 zu Zuständigkeit und Staatshaftung) trägt keine der Funktionen.
 
 * OGH **RS0128623** (`ECLI:AT:OGH0002:2013:RS0128623`, 9ObA121/12b, im Volltext gelesen): »Die im öffentlichen Interesse gelegene Einsetzung der Berufungskommission durch den Senat iSd § 98 Abs 4 UG 2002 kann nicht als privatrechtliche Entscheidung der Universität angesehen werden.« Die ordentlichen Gerichte prüfen die Befangenheit der Kommission nicht.
+* VwGH 14. 6. 2012, 2008/10/0093: Keine Bindung an die Reihung des Vorschlags, aber die Verpflichtung, die am besten geeignete Person zu wählen; bessere Eignung kann den Vorwurf der Geschlechtsdiskriminierung entkräften.
+* VwGH Ro 2014/10/0038: Das gilt auch für die Aufnahme in den Besetzungsvorschlag.
+* VwGH 12. 12. 2022, Ro 2021/10/0009: Für Auskunft über den Inhalt der Gutachten ist die Rektorin oder der Rektor zuständig.
 * OGH **RS0130541** (`ECLI:AT:OGH0002:2015:RS0130541`, 1Ob194/15h): Keine Pflicht, eine Stelle nach § 99 Abs 3 überhaupt oder bis zu einem Zeitpunkt auszuschreiben (nur der Rechtssatz gelesen).
 
 ## Spannungen
@@ -159,10 +162,12 @@ def imEntwicklungsplanFestzulegen (monate : Option Nat) : Bool :=
   | none => true
   | some m => decide (36 < m)
 
-/-- § 98 Abs 2 Satz 2: Wer sich nicht beworben hat, darf mit Zustimmung bis zur Übermittlung an die Gutachter einbezogen
-    werden. `uebermittelt`: Die Bewerbungen sind schon übermittelt.
+/-- § 98 Abs 2 Satz 2: Wer sich nicht beworben hat, kann mit Zustimmung bis zur Übermittlung der Bewerbungen an die
+    Gutachterinnen und Gutachter einbezogen werden. Ohne Zustimmung oder nach der Übermittlung trägt dieser Satz die
+    Einbeziehung nicht (`nein`). `ja` heißt: zulässig, nicht: geschuldet. `uebermittelt`: Die Bewerbungen sind schon
+    übermittelt.
     * @key 20002128/p98/abs2/satz2 -/
-def einbeziehbar (zustimmung uebermittelt : Bool) : Wertung := if zustimmung && !uebermittelt then .ja else .offen
+def einbeziehbar (zustimmung uebermittelt : Bool) : Wertung := if zustimmung && !uebermittelt then .ja else .nein
 
 /-- § 98 Abs 3 Satz 1: mindestens zwei Gutachterinnen oder Gutachter, davon mindestens ein externer.
     * @key 20002128/p98/abs3/satz1 -/
@@ -182,9 +187,10 @@ def vorpruefungRechtzeitig (bewerbungsende tag : Datum) : Wertung :=
   if !ab.le bewerbungsende || tag.lt bewerbungsende then .offen
   else rechtzeitigMitOderOhneVerschiebung (bewerbungsende.plusMonate 1) tag
 
-/-- § 98 Abs 5 Satz 1: Ausscheiden darf die Kommission nur, was die Kriterien offensichtlich nicht erfüllt.
+/-- § 98 Abs 5 Satz 1: Die Kommission hat Bewerbungen auszuscheiden, die die Ausschreibungskriterien nicht erfüllen und
+    bei denen das offensichtlich ist. `kriterienNichtErfuellt`, `offensichtlich`.
     * @key 20002128/p98/abs5/satz1 -/
-def auszuscheiden (offensichtlichUngeeignet : Wertung) : Wertung := offensichtlichUngeeignet
+def auszuscheiden (kriterienNichtErfuellt offensichtlich : Wertung) : Wertung := und kriterienNichtErfuellt offensichtlich
 
 /-- § 98 Abs 7 Satz 1: begründeter Dreiervorschlag innerhalb von sieben Monaten nach Ende der Bewerbungsfrist.
     * @key 20002128/p98/abs7/satz1 -/
@@ -211,6 +217,7 @@ inductive Auswahl where
   deriving DecidableEq, Repr
 
 /-- § 98 Abs 8: Auswahl aus dem Vorschlag, oder Zurückverweisung, wenn er nicht die am besten Geeigneten enthält.
+    Die Reihung bindet nicht, gewählt wird die am besten geeignete Person (VwGH 2008/10/0093).
     * @key 20002128/p98/abs8 -/
 def auswahlZulaessig (a : Auswahl) (vorschlagEnthaeltBeste : Wertung) : Wertung :=
   match a with
@@ -307,7 +314,7 @@ def antrag99aMoeglich (jahre : Nat) : Wertung := if decide (4 ≤ jahre) then .j
 /-- **Entwicklungsplan und Verfahren.** -/
 theorem uni_berufung_vorbereitung :
     imEntwicklungsplanFestzulegen none = true ∧ imEntwicklungsplanFestzulegen (some 37) = true ∧ imEntwicklungsplanFestzulegen (some 36) = false ∧
-    einbeziehbar true false = .ja ∧ einbeziehbar false false = .offen ∧ einbeziehbar true true = .offen ∧
+    einbeziehbar true false = .ja ∧ einbeziehbar false false = .nein ∧ einbeziehbar true true = .nein ∧
     gutachterGenug 2 1 = true ∧ gutachterGenug 1 1 = false ∧ gutachterGenug 2 0 = false ∧ gutachterGenug 2 3 = false ∧
     kommissionRichtig 7 4 1 = true ∧ kommissionRichtig 8 4 1 = false ∧ kommissionRichtig 7 4 0 = false ∧ kommissionRichtig 4 3 2 = false := by decide
 
@@ -319,7 +326,8 @@ theorem uni_berufung_fristen :
     vorschlagRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 2, 1⟩ = .offen ∧
     arbeitskreisBeschwerdeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 22⟩ = .ja ∧ arbeitskreisBeschwerdeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 23⟩ = .nein ∧
     arbeitskreisBeschwerdeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 2, 1⟩ = .offen ∧
-    auszuscheiden .ja = .ja ∧ auszuscheiden .offen = .offen := by decide +kernel
+    auszuscheiden .ja .ja = .ja ∧ auszuscheiden .ja .nein = .nein ∧ auszuscheiden .nein .ja = .nein ∧
+    auszuscheiden .offen .ja = .offen ∧ auszuscheiden .ja .offen = .offen := by decide +kernel
 
 /-- **Dreiervorschlag und Auswahl.** -/
 theorem uni_dreiervorschlag :

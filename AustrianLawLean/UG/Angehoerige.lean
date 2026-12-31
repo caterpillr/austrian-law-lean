@@ -95,9 +95,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 31. Dezember 2026, Justiz, mit der Norm (erste zehn Treffer je Paragraf): §§ 94 bis 97, 100 bis 102, 104 bis 106, 108, 108a (je 0 Treffer), § 115 (1 Treffer). VwGH und VfGH nicht abgefragt.
+Abgefragt am 31. Dezember 2026. VwGH mit `UniversitätsG 2002 §94`, `§100`, `§105`, `§106`, `§108`, Justiz mit `UG 2002 §§ 94 bis 108a` und `§115`.
 
-* OGH **RS0130468** (`ECLI:AT:OGH0002:2015:RS0130468`): »§ 115 UG bewirkt eine Erweiterung der durch § 3 BPG sehr beschränkten Möglichkeiten, eine betriebliche Pensionskasse durch Kollektivvertrag zu errichten.« Nur der Rechtssatz gelesen; die Funktionen folgen dem Gesetzestext.
+* VwGH 31. 8. 2015, 2013/11/0130 (Text zu Punkt 4.1 gelesen): Das freie Dienstverhältnis nach § 100 Abs 5 ist nicht zwingend; ein echtes ist zulässig.
+* VwGH 23. 2. 2009, 2005/10/0217 (Rechtssatz): Zur Überleitung von Universitätsdozentinnen und -dozenten; nicht gerechnet.
+* VwGH 27. 6. 2012, 2011/12/0172, und 30. 4. 2019, Ra 2018/12/0017 (Rechtssätze): Zum Dienstrecht (Weisung zu einem Plagiatseingeständnis, dienstlicher Charakter einer Veröffentlichung), nicht zu §§ 94 bis 108a selbst.
+* OGH **RS0130468** (`ECLI:AT:OGH0002:2015:RS0130468`, Rechtssatz): »§ 115 UG bewirkt eine Erweiterung der durch § 3 BPG sehr beschränkten Möglichkeiten, eine betriebliche Pensionskasse durch Kollektivvertrag zu errichten.« Die Funktionen folgen dem Gesetzestext.
 
 ## Spannungen
 
@@ -207,11 +210,13 @@ def allgemeinesPersonal : Taetigkeit → Wertung
     * @key 20002128/p95/t1/satz2 -/
 def arbeitsverhaeltnisAusStipendium (ausStipendium : Bool) : Wertung := if ausStipendium then .nein else .offen
 
-/-- § 96 Abs 1 Satz 3: Ärztinnen und Ärzte in Ausbildung dürfen in Forschung und Lehre mitarbeiten, soweit die Ausbildung
-    nicht leidet. Leidet sie, ist die Berechtigung aus diesem Satz nicht gegeben (`offen`).
+/-- § 96 Abs 1 Satz 3: Ärztinnen und Ärzte in Ausbildung sind berechtigt, Aufgaben in Forschung und Lehre wahrzunehmen,
+    „soweit die Ausbildung dadurch nicht beeinträchtigt wird“. `inAusbildung`: Die Person ist Ärztin oder Arzt in
+    Ausbildung (sonst sagt der Satz nichts, `offen`). Ergebnis: ob diese Berechtigung besteht. Ob die
+    Tätigkeit aus anderem Grund erlaubt oder geschuldet ist, sagt ein `nein` nicht.
     * @key 20002128/p96/abs1/satz3 -/
-def aerzteDuerfenForschen (ausbildungBeeintraechtigt : Wertung) : Wertung :=
-  if ausbildungBeeintraechtigt == .nein then .ja else .offen
+def aerzteForschungsberechtigung (inAusbildung : Bool) (ausbildungBeeintraechtigt : Wertung) : Wertung :=
+  if inAusbildung then ausbildungBeeintraechtigt.nicht else .offen
 
 /-- § 100 Abs 4: Ist die Person nebenberuflich tätig? Alle drei Merkmale: nur Lehre, höchstens vier Semesterstunden
     (in Zehnteln), nachweislich andere volle Sozialversicherungspflicht aus Einkünften von mindestens 60 vH der
@@ -224,11 +229,12 @@ def nebenberuflich (nurLehre : Bool) (semesterstundenZehntel : Nat) (vollVersich
   if hbglCent == 0 then .offen
   else ofBool (nurLehre && decide (semesterstundenZehntel ≤ 40) && vollVersichert && decide (6 * hbglCent ≤ 10 * einkommenCent))
 
-/-- § 100 Abs 5: Nebenberufliche Lehrende stehen in einem freien Dienstverhältnis und dürfen sich ohne Zustimmung durch
-    geeignete Personen vertreten lassen. Ergebnis: ob die Vertretung zulässig ist.
+/-- § 100 Abs 5: Nebenberufliches Lehrpersonal darf sich ohne vorherige Zustimmung durch geeignete Personen vertreten
+    lassen. Das Gesetz sagt, es stehe in einem freien Dienstverhältnis; nach VwGH 2013/11/0130 ist auch ein echtes
+    zulässig. Deshalb ist die Vertragsart Eingabe: beim echten Dienstverhältnis `offen`.
     * @key 20002128/p100/abs5 -/
-def vertretungZulaessig (nebenberuflich : Wertung) (vertretungGeeignet : Wertung) : Wertung :=
-  if nebenberuflich == .ja && vertretungGeeignet == .ja then .ja else .offen
+def vertretungZulaessig (nebenberuflich freierDienstvertrag vertretungGeeignet : Wertung) : Wertung :=
+  if nebenberuflich == .ja && freierDienstvertrag == .ja && vertretungGeeignet == .ja then .ja else .offen
 
 /-- § 104 Abs 2: Emeritierte und pensionierte Professorinnen und Professoren dürfen ihre Lehrbefugnis an der Universität
     weiter ausüben, an der sie zuletzt aktiv waren.
@@ -258,23 +264,33 @@ def alsMitautorNennen (angehoerig : Bool) (eigenerBeitrag : Wertung) : Wertung :
 
 /-- Wem das Recht an einer Diensterfindung zusteht. -/
 inductive Erfindungsrecht where
+  /-- Die Universität hat die ganze Diensterfindung in Anspruch genommen. -/
   | universitaet
+  /-- Die Universität hat nur ein Benützungsrecht; das Recht an der Erfindung bleibt bei der erfindenden Person. -/
+  | benuetzungsrechtUniversitaet
   | erfinder
   /-- Die Frist läuft, das Ergebnis steht noch nicht fest. -/
   | offen
   deriving DecidableEq, Repr
 
+/-- Was die Universität in Anspruch nimmt (§ 106 Abs 3 Satz 2). -/
+inductive Umfang where
+  | ganz
+  | benuetzungsrecht
+  deriving DecidableEq, Repr
+
 /-- § 106 Abs 3 Satz 2 und 3: Will die Universität die Erfindung oder ein Benützungsrecht, muss das Rektorat das binnen
     drei Monaten ab der Meldung mitteilen, sonst steht das Recht der erfindenden Person zu. `meldung`: Tag der Mitteilung
-    an das Rektorat (Lesart: Fristbeginn), `inanspruchnahme`: Tag der Mitteilung der Universität, `heute`.
+    an das Rektorat (Lesart: Fristbeginn), `inanspruchnahme`: Tag der Mitteilung der Universität und was sie nimmt, `heute`. Ohne Mitteilung bis zum Fristende
+    steht das Recht der erfindenden Person zu.
     * @key 20002128/p106/abs3/satz2
     * @key 20002128/p106/abs3/satz3 -/
-def rechtAnDiensterfindung (meldung : Datum) (inanspruchnahme : Option Datum) (heute : Datum) : Erfindungsrecht :=
+def rechtAnDiensterfindung (meldung : Datum) (inanspruchnahme : Option (Datum × Umfang)) (heute : Datum) : Erfindungsrecht :=
   let ende := meldung.plusMonate 3
   match inanspruchnahme with
-  | some i =>
+  | some (i, u) =>
     match rechtzeitigMitOderOhneVerschiebung ende i with
-    | .ja => .universitaet
+    | .ja => (match u with | .ganz => .universitaet | .benuetzungsrecht => .benuetzungsrechtUniversitaet)
     | .nein => .erfinder
     | .offen => .offen
   | none =>
@@ -313,11 +329,13 @@ theorem uni_personalgruppen :
 /-- **Stipendium, Ausbildung, Nebenberuf.** -/
 theorem uni_nebenberuflich :
     arbeitsverhaeltnisAusStipendium true = .nein ∧ arbeitsverhaeltnisAusStipendium false = .offen ∧
-    aerzteDuerfenForschen .nein = .ja ∧ aerzteDuerfenForschen .ja = .offen ∧ aerzteDuerfenForschen .offen = .offen ∧
+    aerzteForschungsberechtigung true .nein = .ja ∧ aerzteForschungsberechtigung true .ja = .nein ∧
+    aerzteForschungsberechtigung true .offen = .offen ∧ aerzteForschungsberechtigung false .nein = .offen ∧
     nebenberuflich true 40 true 600 1000 = .ja ∧ nebenberuflich true 41 true 600 1000 = .nein ∧
     nebenberuflich true 40 true 599 1000 = .nein ∧ nebenberuflich true 40 false 600 1000 = .nein ∧
     nebenberuflich false 40 true 600 1000 = .nein ∧ nebenberuflich true 40 true 600 0 = .offen ∧
-    vertretungZulaessig .ja .ja = .ja ∧ vertretungZulaessig .nein .ja = .offen ∧ vertretungZulaessig .ja .nein = .offen := by decide
+    vertretungZulaessig .ja .ja .ja = .ja ∧ vertretungZulaessig .nein .ja .ja = .offen ∧ vertretungZulaessig .ja .nein .ja = .offen ∧
+    vertretungZulaessig .ja .offen .ja = .offen ∧ vertretungZulaessig .ja .ja .nein = .offen := by decide
 
 /-- **Gewissen und Veröffentlichen.** -/
 theorem uni_gewissensfreiheit :
@@ -329,11 +347,13 @@ theorem uni_gewissensfreiheit :
 
 /-- **Diensterfindung:** drei Monate für die Universität. -/
 theorem uni_diensterfindung :
-    rechtAnDiensterfindung ⟨2027, 3, 1⟩ (some ⟨2027, 6, 1⟩) ⟨2027, 7, 1⟩ = .universitaet ∧
-    rechtAnDiensterfindung ⟨2027, 3, 1⟩ (some ⟨2027, 6, 2⟩) ⟨2027, 7, 1⟩ = .erfinder ∧
+    rechtAnDiensterfindung ⟨2027, 3, 1⟩ (some (⟨2027, 6, 1⟩, .ganz)) ⟨2027, 7, 1⟩ = .universitaet ∧
+    rechtAnDiensterfindung ⟨2027, 3, 1⟩ (some (⟨2027, 6, 1⟩, .benuetzungsrecht)) ⟨2027, 7, 1⟩ = .benuetzungsrechtUniversitaet ∧
+    rechtAnDiensterfindung ⟨2027, 3, 1⟩ (some (⟨2027, 6, 2⟩, .ganz)) ⟨2027, 7, 1⟩ = .erfinder ∧
+    rechtAnDiensterfindung ⟨2027, 3, 1⟩ (some (⟨2027, 6, 2⟩, .benuetzungsrecht)) ⟨2027, 7, 1⟩ = .erfinder ∧
     rechtAnDiensterfindung ⟨2027, 3, 1⟩ none ⟨2027, 6, 1⟩ = .offen ∧
     rechtAnDiensterfindung ⟨2027, 3, 1⟩ none ⟨2027, 6, 2⟩ = .erfinder ∧
-    rechtAnDiensterfindung ⟨2027, 2, 6⟩ (some ⟨2027, 5, 7⟩) ⟨2027, 6, 1⟩ = .offen := by decide +kernel
+    rechtAnDiensterfindung ⟨2027, 2, 6⟩ (some (⟨2027, 5, 7⟩, .ganz)) ⟨2027, 6, 1⟩ = .offen := by decide +kernel
 
 /-- **Pensionszusage und Ausbildungsverhältnis.** -/
 theorem uni_pensionszusage :

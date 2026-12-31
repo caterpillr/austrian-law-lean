@@ -90,15 +90,28 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-**Geltung:** § 42 Abs 2, 6 und 8 und § 43 Abs 9 in der heutigen Fassung seit 1. Oktober 2021 (§ 143 Abs 61, 74, 75). Die Funktionen zu § 42 Abs 2, 6 und 8 mit Tag rechnen ab dann; die übrigen beschreiben die Fassung vom 31. Dezember 2026. Ältere Fassungen sind nicht verglichen.
+**Geltung:** § 42 Abs 2, 6 und 8 und § 43 Abs 9 in der heutigen Fassung seit 1. Oktober 2021 (§ 143 Abs 61, 74, 75). Die Funktionen zu § 42 Abs 2, 6 und 8 mit Tag, auch zu den Abs 8b bis 8d, rechnen ab dann; die übrigen beschreiben die Fassung vom 31. Dezember 2026. Ältere Fassungen sind nicht verglichen.
 
 ## Rechtsprechung
 
-Abgefragt am 31. Dezember 2026, Justiz, mit der Norm (erste zehn Treffer je Paragraf): § 42 (0 Treffer), § 43 (0 Treffer), § 44 (0 Treffer). VwGH und VfGH nicht abgefragt.
+Abgefragt am 31. Dezember 2026. Justiz mit `UG 2002 §42` bis `§44`; VwGH und VfGH mit `UniversitätsG 2002 §N`.
+
+* VwGH 28. 10. 2015, 2013/10/0104 (Volltext; Fassung BGBl. I Nr. 18/2013, Frist des § 98 Abs 9 damals zwei Wochen): § 98 Abs 9 verdrängt im Berufungsverfahren § 42 Abs 7 und 8; die Mitteilung der Auswahl an den Arbeitskreis löst die Frist aus.
+* VwGH 16. 6. 2011, 2009/10/0159 (Volltext; Fassung vor BGBl. I Nr. 81/2009, die noch keine Ersatzmitglieder hatte): Die Schiedskommission fasst Beschlüsse nur, wenn alle Mitglieder anwesend sind. Die Entscheidung verweist selbst auf die neue Fassung mit Ersatzmitgliedern; die heutige Fassung nennt weiter keine Zahl der Anwesenden.
+* VwGH Ro 2018/10/0014 (Rechtssatz): Wegen bloßer Benachteiligung von Mitgliedern des Arbeitskreises darf er die Schiedskommission nicht anrufen.
+* VwGH 25. 11. 2015, 2013/10/0149 (Rechtssatz): § 42 Abs 8 erlaubt die Anrufung wegen Diskriminierung; das Benachteiligungsverbot des B-GlBG ist davon zu unterscheiden.
+* VwGH 27. 3. 2019, Ro 2017/10/0004 (Rechtssatz): Die Satzung darf die Aufgaben der Schiedskommission und des Arbeitskreises erweitern.
+* VwGH 30. 9. 2015, 2012/10/0047 (Rechtssatz): Die Beweislastregel des § 20a B-GlBG gilt nicht für den Arbeitskreis.
+* VfGH 12. 3. 2014, B803/2013 (Rechtssatz): zur Frauenquote in Kollegialorganen; zu den Funktionen nichts Weiteres.
 
 ## Spannungen
 
-Keine belegte Spannung.
+### Fristbeginn der Anrufung nach § 42 Abs 8
+**Art:** Wortlaut
+
+**Wortlaut:** „ist er berechtigt, innerhalb von drei Wochen die Schiedskommission anzurufen“ ohne Fristbeginn.
+
+**Modell:** Ein Fristbeginn für die Anrufung und für § 42 Abs 7: die Verständigung des Arbeitskreises. Erfährt er erst später davon und ist die Frist ab der Verständigung vorbei, aber ab der Kenntnis noch offen: `offen`.
 
 ## Befunde
 
@@ -106,7 +119,8 @@ Keine belegte Spannung.
 
 ## Annahmen
 
-* Fristen laufen ab dem im Gesetz genannten Ereignis; wo es nicht gesagt ist, ab Zustellung, Verständigung, Information oder Einlangen (je im Docstring genannt). Am Wochenende beide Lesarten.
+* Fristen laufen ab dem im Gesetz genannten Ereignis; wo es nicht gesagt ist, ab Zustellung, Verständigung, Information, Vorlage oder Einlangen (je im Docstring genannt). Am Wochenende beide Lesarten.
+* Beschlussfähigkeit: Bei weniger als sechs anwesenden Mitgliedern der Schiedskommission bleibt `angenommen` `offen` (Ersatzmitglieder, § 43 Abs 9).
 * `bGlbgAnwendbar` trennt nur, welche Teile des B-GlBG gelten; die Ansprüche und Fristen des B-GlBG für Bewerberinnen, Bewerber und Studierende sind im Bestand nicht gerechnet.
 
 ## Nicht modelliert
@@ -124,10 +138,9 @@ Keine belegte Spannung.
 * @nicht-modelliert 20002128/p42/abs6/z3: Vorlagepflichten des Arbeitskreises (Organisation); die Frist zur Stellungnahme ist gerechnet.
 * @nicht-modelliert 20002128/p42/abs7/satz1: Inhalt der Verständigung; Zeitpunkt ist Eingabe von `vertragUnwirksam42`.
 * @nicht-modelliert 20002128/p42/abs8a/satz1: Informationspflicht des Kollegialorgans (Tag ist Eingabe).
-* @nicht-modelliert 20002128/p42/abs8b: Zusammensetzung des Universitätsrats: gleicher Aufbau wie Abs 8a, mit § 20a Abs 3; nicht gesondert gerechnet.
-* @nicht-modelliert 20002128/p42/abs8c: Vorlage und Beschwerde im Verfahren zur Rektorsbestellung, Frist von einer Woche nicht gerechnet.
+* @nicht-modelliert 20002128/p42/abs8b/satz1: Informationspflicht des Senats; der Tag der Information ist Eingabe.
+* @nicht-modelliert 20002128/p42/abs8c/satz1: Vorlage der Vorschläge (Organisation); der Tag der Vorlage ist Eingabe.
 * @nicht-modelliert 20002128/p42/abs8d/satz1: Vorlage der Wahlvorschläge (Organisation).
-* @nicht-modelliert 20002128/p42/abs8d/satz2: Entscheidungsfrist des Arbeitskreises von einer Woche, Ergebnis ist Eingabe.
 * @nicht-modelliert 20002128/p42/abs8e: Bericht an das Ministerium.
 * @nicht-modelliert 20002128/p42/abs8f: Veröffentlichung durch das Ministerium.
 * @nicht-modelliert 20002128/p42/abs10: Tätigkeitsbericht.
@@ -190,14 +203,24 @@ def stellungnahmeRechtzeitig (zustellung tag : Datum) : Wertung :=
   if !ab.le zustellung || tag.lt zustellung then .offen
   else rechtzeitigMitOderOhneVerschiebung (zustellung.plusTage 14) tag
 
+/-- Für welchen Vertrag § 42 Abs 7 gelesen wird. -/
+inductive Vertragsfall where
+  /-- Mit einer Bewerberin oder einem Bewerber soll ein Arbeitsvertrag abgeschlossen werden (§ 42 Abs 7 Satz 1). -/
+  | bewerbung
+  /-- Ergebnis eines Berufungsverfahrens nach § 98: § 98 Abs 9 verdrängt § 42 Abs 7 und 8 (VwGH 2013/10/0104). -/
+  | berufungsverfahren
+  /-- Ohne Bewerbung, etwa eine Verlängerung; ob Abs 7 gilt, sagt der Wortlaut nicht klar. -/
+  | ohneBewerbung
+  deriving DecidableEq, Repr
+
 /-- § 42 Abs 7 und 8: Ist der Arbeitsvertrag unwirksam? `verstaendigt`: Tag der Verständigung des Arbeitskreises über die
-    Person (§ 42 Abs 7 Satz 1); `vertrag`: Tag des Abschlusses. Unwirksam ohne vorherige Verständigung oder vor Ablauf
-    der dreiwöchigen Frist des Abs 8 (Lesart: Die Frist läuft ab der Verständigung). Danach ist aus Abs 7 allein nichts
-    abzuleiten (`offen`; § 43 Abs 8 kann den Vertrag trotzdem unwirksam machen).
+    Person; `vertrag`: Tag des Abschlusses. Unwirksam ohne vorherige Verständigung oder vor Ablauf der dreiwöchigen Frist
+    des Abs 8 (Lesart: Die Frist läuft ab der Verständigung). Danach ist aus Abs 7 allein nichts abzuleiten (`offen`;
+    § 43 Abs 8 kann den Vertrag trotzdem unwirksam machen). Außerhalb der Bewerbung `offen`.
     * @key 20002128/p42/abs7/satz2
     * @key 20002128/p42/abs8 -/
-def vertragUnwirksam42 (verstaendigt : Option Datum) (vertrag : Datum) : Wertung :=
-  if !ab.le vertrag then .offen
+def vertragUnwirksam42 (art : Vertragsfall) (verstaendigt : Option Datum) (vertrag : Datum) : Wertung :=
+  if !ab.le vertrag || art != .bewerbung then .offen
   else match verstaendigt with
   | none => .ja
   | some v =>
@@ -206,12 +229,43 @@ def vertragUnwirksam42 (verstaendigt : Option Datum) (vertrag : Datum) : Wertung
     else rechtzeitigMitOderOhneVerschiebung (v.plusTage 21) vertrag
 
 /-- § 42 Abs 8: Anrufung der Schiedskommission durch den Arbeitskreis binnen drei Wochen bei Grund zur Annahme einer
-    Diskriminierung oder eines Verstoßes gegen das Frauenförderungsgebot oder den Frauenförderungsplan. Ohne diesen Grund
-    folgt aus Abs 8 nichts (`offen`).
+    Diskriminierung oder eines Verstoßes gegen das Frauenförderungsgebot oder den Frauenförderungsplan. `verstaendigt`:
+    Tag der Verständigung (Lesart: Fristbeginn wie bei Abs 7), `kenntnis`: Tag, an dem der Arbeitskreis davon erfuhr, wenn
+    später. Ohne diesen Grund folgt aus Abs 8 nichts, und im Berufungsverfahren gilt § 98 Abs 9 (beides `offen`). Die
+    Benachteiligung von Mitgliedern allein ist kein Anlass (VwGH Ro 2018/10/0014); die Satzung kann weitere Aufgaben
+    vorsehen (VwGH Ro 2017/10/0004).
     * @key 20002128/p42/abs8 -/
-def arbeitskreisDarfAnrufen (grundZurAnnahme : Wertung) (entscheidung tag : Datum) : Wertung :=
-  if grundZurAnnahme != .ja then .offen
-  else if tag.lt entscheidung then .offen else rechtzeitigMitOderOhneVerschiebung (entscheidung.plusTage 21) tag
+def arbeitskreisDarfAnrufen (grundZurAnnahme : Wertung) (berufungsverfahren : Bool) (verstaendigt kenntnis tag : Datum) :
+    Wertung :=
+  if grundZurAnnahme != .ja || berufungsverfahren || tag.lt verstaendigt then .offen
+  else
+    let r := rechtzeitigMitOderOhneVerschiebung (verstaendigt.plusTage 21) tag
+    if r == .nein && verstaendigt.lt kenntnis && rechtzeitigMitOderOhneVerschiebung (kenntnis.plusTage 21) tag != .nein
+    then .offen else r
+
+/-- § 42 Abs 8b Satz 2 und 3: Kann der Arbeitskreis gegen die Zusammensetzung des Universitätsrats die Einrede noch
+    wirksam erheben? `verletzt`: § 20a Abs 3 ist verletzt; `information`: Tag der Information über die Wahl (Lesart:
+    Fristbeginn).
+    * @key 20002128/p42/abs8b/satz2
+    * @key 20002128/p42/abs8b/satz3 -/
+def einredeUniversitaetsratZulaessig (verletzt sachlicheGruende : Wertung) (information einrede : Datum) : Wertung :=
+  if !ab.le information then .offen
+  else if sachlicheGruende == .ja then .nein
+  else if verletzt != .ja || sachlicheGruende != .nein || einrede.lt information then .offen
+  else rechtzeitigMitOderOhneVerschiebung (information.plusTage 28) einrede
+
+/-- § 42 Abs 8c Satz 2: Bei Verdacht der Diskriminierung einer Bewerberin wegen des Geschlechts ist die Beschwerde an die
+    Schiedskommission binnen einer Woche zu erheben (Lesart: ab der Vorlage des Vorschlags). Ohne Verdacht `offen`.
+    * @key 20002128/p42/abs8c/satz2 -/
+def rektorsbeschwerdeRechtzeitig (verdacht : Wertung) (vorlage tag : Datum) : Wertung :=
+  if !ab.le vorlage || verdacht != .ja || tag.lt vorlage then .offen
+  else rechtzeitigMitOderOhneVerschiebung (vorlage.plusTage 7) tag
+
+/-- § 42 Abs 8d Satz 2: Der Arbeitskreis hat binnen einer Woche über den Wahlvorschlag zu entscheiden (Lesart: ab
+    Vorlage).
+    * @key 20002128/p42/abs8d/satz2 -/
+def wahlvorschlagPruefungRechtzeitig (vorlage tag : Datum) : Wertung :=
+  if !ab.le vorlage || tag.lt vorlage then .offen else rechtzeitigMitOderOhneVerschiebung (vorlage.plusTage 7) tag
 
 /-- § 42 Abs 8a: Kann der Arbeitskreis die Einrede der unrichtigen Zusammensetzung eines Kollegialorgans erheben, und sind
     die Beschlüsse dann nichtig? `frauenanteilGewahrt`, `sachlicheGruende`, `information`: Tag der Information über die
@@ -309,11 +363,14 @@ def genugRechtskundige (rechtskundig : Nat) : Bool := decide (2 ≤ rechtskundig
     * @key 20002128/p43/abs9/satz5 -/
 def angehoerenZulaessig (geschaeftsbeziehung : Bool) : Wertung := if geschaeftsbeziehung then .nein else .offen
 
-/-- § 43 Abs 11: einfache Mehrheit, bei Stimmengleichheit die Stimme der Vorsitzenden.
+/-- § 43 Abs 11: einfache Mehrheit, bei Stimmengleichheit die Stimme der Vorsitzenden. `anwesend`: anwesende Mitglieder
+    von sechs (§ 43 Abs 9). Fehlen Mitglieder, ist offen, ob beschlossen werden kann (VwGH 2009/10/0159 zur Fassung ohne
+    Ersatzmitglieder verlangte alle); unmögliche Zahlen ergeben `offen`.
     * @key 20002128/p43/abs11/satz1
     * @key 20002128/p43/abs11/satz2 -/
-def angenommen (ja nein : Nat) (vorsitzJa : Bool) : Bool :=
-  decide (nein < ja) || (ja == nein && vorsitzJa)
+def angenommen (anwesend ja nein : Nat) (vorsitzJa : Bool) : Wertung :=
+  if anwesend != 6 || anwesend < ja + nein then .offen
+  else ofBool (decide (nein < ja) || (ja == nein && vorsitzJa))
 
 /-- Wer sich auf das Bundes-Gleichbehandlungsgesetz an der Universität stützen will. -/
 inductive Personenkreis where
@@ -372,19 +429,54 @@ theorem uni_arbeitskreis_stellungnahme :
 /-- **Vor dem 1. Oktober 2021** rechnen die Funktionen zu § 42 nicht. -/
 theorem uni_arbeitskreis_vor_2021 :
     stellungnahmeRechtzeitig ⟨2021, 9, 30⟩ ⟨2021, 10, 4⟩ = .offen ∧ stellungnahmeRechtzeitig ⟨2021, 10, 1⟩ ⟨2021, 10, 4⟩ = .ja ∧
-    vertragUnwirksam42 none ⟨2021, 9, 30⟩ = .offen ∧ vertragUnwirksam42 none ⟨2021, 10, 1⟩ = .ja ∧
+    vertragUnwirksam42 .bewerbung none ⟨2021, 9, 30⟩ = .offen ∧ vertragUnwirksam42 .bewerbung none ⟨2021, 10, 1⟩ = .ja ∧
     alterArbeitskreisTaetig 2021 none ⟨2021, 9, 30⟩ = .offen := by decide +kernel
 
-/-- **Vertrag zu früh:** ohne Verständigung oder vor Ablauf von drei Wochen unwirksam. -/
+/-- **Vertrag zu früh:** ohne Verständigung oder vor Ablauf von drei Wochen unwirksam; im Berufungsverfahren und ohne
+    Bewerbung sagt § 42 Abs 7 nichts Sicheres. -/
 theorem uni_vertrag_vor_frist :
-    vertragUnwirksam42 none ⟨2027, 3, 1⟩ = .ja ∧ vertragUnwirksam42 (some ⟨2027, 3, 1⟩) ⟨2027, 3, 22⟩ = .ja ∧
-    vertragUnwirksam42 (some ⟨2027, 3, 1⟩) ⟨2027, 3, 23⟩ = .offen ∧ vertragUnwirksam42 (some ⟨2027, 3, 1⟩) ⟨2027, 3, 1⟩ = .ja ∧
-    vertragUnwirksam42 (some ⟨2027, 3, 1⟩) ⟨2027, 2, 28⟩ = .ja := by decide +kernel
+    vertragUnwirksam42 .bewerbung none ⟨2027, 3, 1⟩ = .ja ∧
+    vertragUnwirksam42 .bewerbung (some ⟨2027, 3, 1⟩) ⟨2027, 3, 22⟩ = .ja ∧
+    vertragUnwirksam42 .bewerbung (some ⟨2027, 3, 1⟩) ⟨2027, 3, 23⟩ = .offen ∧
+    vertragUnwirksam42 .bewerbung (some ⟨2027, 3, 1⟩) ⟨2027, 3, 1⟩ = .ja ∧
+    vertragUnwirksam42 .bewerbung (some ⟨2027, 3, 1⟩) ⟨2027, 2, 28⟩ = .ja ∧
+    vertragUnwirksam42 .berufungsverfahren none ⟨2027, 3, 1⟩ = .offen ∧
+    vertragUnwirksam42 .ohneBewerbung none ⟨2027, 3, 1⟩ = .offen := by decide +kernel
 
-/-- **Anrufung** binnen drei Wochen. -/
+/-- **Anrufung** binnen drei Wochen ab Verständigung; spätere Kenntnis offen. -/
 theorem uni_arbeitskreis_anrufung :
-    arbeitskreisDarfAnrufen .ja ⟨2027, 3, 1⟩ ⟨2027, 3, 22⟩ = .ja ∧ arbeitskreisDarfAnrufen .ja ⟨2027, 3, 1⟩ ⟨2027, 3, 23⟩ = .nein ∧
-    arbeitskreisDarfAnrufen .nein ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = .offen ∧ arbeitskreisDarfAnrufen .offen ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = .offen ∧ arbeitskreisDarfAnrufen .ja ⟨2027, 3, 1⟩ ⟨2027, 2, 1⟩ = .offen := by decide +kernel
+    arbeitskreisDarfAnrufen .ja false ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 22⟩ = .ja ∧
+    arbeitskreisDarfAnrufen .ja false ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 23⟩ = .nein ∧
+    arbeitskreisDarfAnrufen .ja false ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ ⟨2027, 3, 23⟩ = .offen ∧
+    arbeitskreisDarfAnrufen .ja false ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ ⟨2027, 4, 1⟩ = .nein ∧
+    arbeitskreisDarfAnrufen .ja false ⟨2027, 3, 1⟩ ⟨2027, 3, 10⟩ ⟨2027, 3, 31⟩ = .offen ∧
+    arbeitskreisDarfAnrufen .ja true ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = .offen ∧
+    arbeitskreisDarfAnrufen .nein false ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = .offen ∧
+    arbeitskreisDarfAnrufen .offen false ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = .offen ∧
+    arbeitskreisDarfAnrufen .ja false ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 2, 1⟩ = .offen := by decide +kernel
+
+/-- **Universitätsrat, Rektorsvorschlag, Wahlvorschlag:** vier Wochen, eine Woche, eine Woche. -/
+theorem uni_arbeitskreis_weitere_fristen :
+    einredeUniversitaetsratZulaessig .ja .nein ⟨2027, 3, 1⟩ ⟨2027, 3, 29⟩ = .ja ∧
+    einredeUniversitaetsratZulaessig .ja .nein ⟨2027, 3, 1⟩ ⟨2027, 3, 30⟩ = .offen ∧
+    einredeUniversitaetsratZulaessig .ja .nein ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ = .nein ∧
+    einredeUniversitaetsratZulaessig .ja .ja ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = .nein ∧
+    einredeUniversitaetsratZulaessig .nein .nein ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = .offen ∧
+    einredeUniversitaetsratZulaessig .ja .offen ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = .offen ∧
+    einredeUniversitaetsratZulaessig .ja .nein ⟨2027, 3, 1⟩ ⟨2027, 2, 2⟩ = .offen ∧
+    rektorsbeschwerdeRechtzeitig .ja ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ = .ja ∧
+    rektorsbeschwerdeRechtzeitig .ja ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ = .nein ∧
+    rektorsbeschwerdeRechtzeitig .offen ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = .offen ∧
+    rektorsbeschwerdeRechtzeitig .ja ⟨2027, 3, 1⟩ ⟨2027, 2, 2⟩ = .offen ∧
+    wahlvorschlagPruefungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ = .ja ∧
+    wahlvorschlagPruefungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ = .nein ∧
+    wahlvorschlagPruefungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 2, 2⟩ = .offen ∧
+    wahlvorschlagPruefungRechtzeitig ⟨2021, 9, 30⟩ ⟨2021, 10, 1⟩ = .offen ∧
+    wahlvorschlagPruefungRechtzeitig ⟨2021, 10, 1⟩ ⟨2021, 10, 4⟩ = .ja ∧
+    rektorsbeschwerdeRechtzeitig .ja ⟨2021, 9, 30⟩ ⟨2021, 10, 1⟩ = .offen ∧
+    rektorsbeschwerdeRechtzeitig .ja ⟨2021, 10, 1⟩ ⟨2021, 10, 4⟩ = .ja ∧
+    einredeUniversitaetsratZulaessig .ja .ja ⟨2021, 9, 30⟩ ⟨2021, 10, 1⟩ = .offen ∧
+    einredeUniversitaetsratZulaessig .ja .ja ⟨2021, 10, 1⟩ ⟨2021, 10, 4⟩ = .nein := by decide +kernel
 
 /-- **Unrichtige Zusammensetzung:** nichtig nur bei fristgerechter Einrede ohne sachliche Gründe. -/
 theorem uni_kollegialorgan_zusammensetzung :
@@ -415,7 +507,8 @@ theorem uni_schiedskommission_folgen :
     vertragUnwirksam43 true false = .ja ∧ vertragUnwirksam43 false true = .ja ∧ vertragUnwirksam43 false false = .offen ∧
     vollzugVerboten true = .ja ∧ vollzugVerboten false = .offen ∧
     genugRechtskundige 2 = true ∧ genugRechtskundige 1 = false ∧ angehoerenZulaessig true = .nein ∧ angehoerenZulaessig false = .offen ∧
-    angenommen 4 2 false = true ∧ angenommen 3 3 true = true ∧ angenommen 3 3 false = false ∧ angenommen 2 4 true = false := by decide
+    angenommen 6 4 2 false = .ja ∧ angenommen 6 3 3 true = .ja ∧ angenommen 6 3 3 false = .nein ∧ angenommen 6 2 4 true = .nein ∧
+    angenommen 5 4 1 false = .offen ∧ angenommen 2 1 1 true = .offen ∧ angenommen 6 4 3 true = .offen ∧ angenommen 6 1 0 false = .ja := by decide
 
 /-- **B-GlBG** auch für Studienbewerber, ohne die ausgenommenen Teile. -/
 theorem uni_bglbg_anwendbar :
@@ -432,9 +525,9 @@ theorem uni_arbeitskreis_einsicht :
 theorem uni_arbeitskreis_grenztage :
     alterArbeitskreisTaetig 2027 (some ⟨2027, 9, 15⟩) ⟨2027, 9, 30⟩ = .ja ∧
     alterArbeitskreisTaetig 2027 (some ⟨2027, 10, 1⟩) ⟨2027, 10, 1⟩ = .nein ∧
-    vertragUnwirksam42 (some ⟨2027, 3, 1⟩) ⟨2027, 3, 10⟩ = .ja ∧
-    vertragUnwirksam42 (some ⟨2027, 3, 5⟩) ⟨2027, 3, 26⟩ = .ja ∧
-    vertragUnwirksam42 (some ⟨2027, 3, 6⟩) ⟨2027, 3, 28⟩ = .offen := by decide +kernel
+    vertragUnwirksam42 .bewerbung (some ⟨2027, 3, 1⟩) ⟨2027, 3, 10⟩ = .ja ∧
+    vertragUnwirksam42 .bewerbung (some ⟨2027, 3, 5⟩) ⟨2027, 3, 26⟩ = .ja ∧
+    vertragUnwirksam42 .bewerbung (some ⟨2027, 3, 6⟩) ⟨2027, 3, 28⟩ = .offen := by decide +kernel
 
 /-- **Schiedskommission:** der letzte Tag jeder Frist. -/
 theorem uni_schiedskommission_letzter_tag :

@@ -48,9 +48,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 31. Dezember 2026, Justiz, mit der Norm (erste zehn Treffer je Paragraf): § 45, § 47, § 50 (je 0 Treffer), § 49 (1 Treffer). VwGH zu `UG §45`: kein Rechtssatz (Norm-Suche).
+Abgefragt am 31. Dezember 2026. VwGH und VfGH mit `UniversitätsG 2002 §45`, `§47`, `§48`, `§49`, Justiz mit `UG 2002 §45` bis `§50` (nur Justiz zu § 49 ein Treffer). Gelesen sind die Rechtssätze.
 
-* OGH **RS0124590**: Klagen gegen beliehene juristische Personen des Privatrechts wegen hoheitlichen Handelns sind nach § 9 Abs 5 AHG unzulässig. Die Universität ist eine juristische Person öffentlichen Rechts (§ 4 UG); der Satz wird hier nicht angewendet. Gelesen nur als Rechtssatz.
+* VwGH 23. 10. 2012, 2011/10/0193: Auch der Dreiervorschlag des Senats zur Rektorswahl ist eine „Entscheidung“ nach § 45 Abs 3; die Aufsicht ist reine Rechtsaufsicht und greift in ermessensartige Wertentscheidungen nicht ein.
+* VwGH 24. 4. 2025, Ro 2023/10/0018: „Entscheidungen“ sind Rechtsakte mit Normativität, keine bloß tatsächlichen Verrichtungen oder Mitteilungen.
+* VwGH 10. 9. 2026, Ra 2025/10/0036: Eine Verordnung ist mit Verordnung aufzuheben, nicht mit Bescheid.
+* VwGH 27. 1. 2011, 2010/10/0061, und 11. 12. 2024, Ra 2024/10/0149: Auf Aufsichtsmaßnahmen hat niemand einen Anspruch; die Ablehnung kann nicht bekämpft werden.
+* VwGH 25. 1. 2017, Ra 2016/10/0150: Entscheidungen der Verwaltungsgerichte über Beschwerden gegen Bescheide der Universität sind kein Aufsichtsmittel.
+* OGH **RS0124590**: Klagen gegen beliehene juristische Personen des Privatrechts wegen hoheitlichen Handelns sind nach § 9 Abs 5 AHG unzulässig. Die Universität ist eine juristische Person öffentlichen Rechts (§ 4 UG); der Satz wird hier nicht angewendet.
 
 ## Spannungen
 
@@ -63,7 +68,7 @@ Keine belegte Spannung.
 ## Annahmen
 
 * Vier Wochen Nachfrist laufen ab der Fristsetzung; am Wochenende beide Lesarten.
-* `haftung` mit hoheitlich und ohne Verschulden: Bund `offen` (andere Haftungsgründe), Universität und Person haften nicht.
+* `haftung` mit hoheitlich und ohne Verschulden: alles `offen`, denn § 49 Abs 2 handelt nur vom schuldhaft zugefügten Schaden.
 
 ## Nicht modelliert
 
@@ -99,14 +104,38 @@ def ab : Datum := ⟨2021, 10, 1⟩
 def unterAufsicht (selbstOderGegruendet : Bool) (anteilProzent : Nat) : Wertung :=
   if selbstOderGegruendet || decide (50 ≤ anteilProzent) then .ja else .offen
 
+/-- Art des Aktes, den die Aufsicht prüft. -/
+inductive Akt where
+  | verordnung
+  /-- Ein anderer Rechtsakt eines Universitätsorgans (§ 45 Abs 3); nach VwGH 2011/10/0193 auch der Dreiervorschlag des
+      Senats für die Rektorswahl. -/
+  | entscheidung
+  | wahl
+  deriving DecidableEq, Repr
+
+/-- Womit aufgehoben wird. -/
+inductive Aufhebungsform where
+  | verordnung
+  | bescheid
+  deriving DecidableEq, Repr
+
+/-- § 45 Abs 3 Satz 1 und Abs 4: Verordnungen hebt die Bundesministerin oder der Bundesminister mit Verordnung auf,
+    Entscheidungen und Wahlen mit Bescheid.
+    * @key 20002128/p45/abs3/satz1
+    * @key 20002128/p45/abs4 -/
+def aufhebungsform : Akt → Aufhebungsform
+  | .verordnung => .verordnung
+  | .entscheidung | .wahl => .bescheid
+
 /-- § 45 Abs 3 und 4: Muss die Bundesministerin oder der Bundesminister aufheben? Bei Widerspruch zu Gesetz, Verordnung
-    oder Satzung; bei bloßer Verletzung von Verfahrensvorschriften nur, wenn das Organ sonst zu einem anderen Ergebnis
-    hätte kommen können (§ 45 Abs 3 Satz 2).
+    oder Satzung. Bei Verordnungen und Entscheidungen, die nur Verfahrensvorschriften verletzen, nur, wenn das Organ sonst
+    zu einem anderen Ergebnis hätte kommen können (§ 45 Abs 3 Satz 2). Für Wahlen (Abs 4) fehlt diese Einschränkung. Auf
+    Aufsichtsmaßnahmen hat niemand einen Anspruch (VwGH 2010/10/0061).
     * @key 20002128/p45/abs3/satz1
     * @key 20002128/p45/abs3/satz2
     * @key 20002128/p45/abs4 -/
-def aufzuheben (widerspruch : Wertung) (nurVerfahrensfehler : Bool) (anderesErgebnisMoeglich : Wertung) : Wertung :=
-  if nurVerfahrensfehler then und widerspruch anderesErgebnisMoeglich else widerspruch
+def aufzuheben (akt : Akt) (widerspruch : Wertung) (nurVerfahrensfehler : Bool) (anderesErgebnisMoeglich : Wertung) : Wertung :=
+  if nurVerfahrensfehler && akt != .wahl then und widerspruch anderesErgebnisMoeglich else widerspruch
 
 /-- § 45 Abs 5 Satz 1: Von der formellen Einleitung des Aufsichtsverfahrens bis zu seinem Abschluss dürfen die
     betroffenen Beschlüsse nicht durchgeführt werden.
@@ -176,14 +205,15 @@ structure Haftung where
   universitaetOderHandelnder : Wertung
   deriving DecidableEq, Repr
 
-/-- § 49 Abs 1 Satz 2 und Abs 2: Bei hoheitlichem Handeln auf Grund des UG haftet der Bund nach dem AHG, die Universität
-    und die handelnde Person haften der oder dem Geschädigten nicht. Verbindlichkeiten aus Rechten und Pflichten, die die
+/-- § 49 Abs 1 Satz 2 und Abs 2: Für den bei hoheitlichem Handeln auf Grund des UG schuldhaft zugefügten Schaden haftet
+    der Bund nach dem AHG, die Universität und die handelnde Person haften der oder dem Geschädigten dann nicht. Ohne
+    Verschulden sagt Abs 2 nichts (`offen`). Verbindlichkeiten aus Rechten und Pflichten, die die
     Universität selbst begründet (`eigeneVerbindlichkeit`), treffen den Bund nicht. Andere Fälle sind `offen`.
     * @key 20002128/p49/abs1/satz2
     * @key 20002128/p49/abs2/satz1
     * @key 20002128/p49/abs2/satz4 -/
 def haftung (hoheitlich schuldhaft eigeneVerbindlichkeit : Bool) : Haftung :=
-  if hoheitlich then (if schuldhaft then ⟨.ja, .nein⟩ else ⟨.offen, .nein⟩)
+  if hoheitlich then (if schuldhaft then ⟨.ja, .nein⟩ else ⟨.offen, .offen⟩)
   else if eigeneVerbindlichkeit then ⟨.nein, .offen⟩ else ⟨.offen, .offen⟩
 
 /-- § 49 Abs 3 Satz 1: Hat der Bund ersetzt, ist er nach Maßgabe der §§ 3, 5, 6 Abs 2 AHG zum Rückersatz berechtigt
@@ -208,10 +238,13 @@ def finanzprokuraturBerechtigt (universitaet : Bool) (anteilProzent : Nat) : Wer
 theorem uni_aufsicht_reichweite :
     unterAufsicht true 0 = .ja ∧ unterAufsicht false 50 = .ja ∧ unterAufsicht false 49 = .offen := by decide
 
-/-- **Aufhebung** bei Verfahrensfehlern nur, wenn das Ergebnis anders sein könnte. -/
+/-- **Aufhebung** bei Verfahrensfehlern nur, wenn das Ergebnis anders sein könnte; bei Wahlen immer. -/
 theorem uni_aufsicht_aufhebung :
-    aufzuheben .ja false .nein = .ja ∧ aufzuheben .ja true .nein = .nein ∧ aufzuheben .ja true .ja = .ja ∧
-    aufzuheben .nein false .ja = .nein ∧ aufzuheben .offen false .ja = .offen := by decide
+    aufzuheben .entscheidung .ja false .nein = .ja ∧ aufzuheben .entscheidung .ja true .nein = .nein ∧
+    aufzuheben .verordnung .ja true .nein = .nein ∧ aufzuheben .entscheidung .ja true .ja = .ja ∧
+    aufzuheben .wahl .ja true .nein = .ja ∧ aufzuheben .wahl .nein true .ja = .nein ∧
+    aufzuheben .entscheidung .nein false .ja = .nein ∧ aufzuheben .entscheidung .offen false .ja = .offen ∧
+    aufhebungsform .verordnung = .verordnung ∧ aufhebungsform .entscheidung = .bescheid ∧ aufhebungsform .wahl = .bescheid := by decide
 
 /-- **Während des Verfahrens** keine Durchführung; Bescheid dann fehlerhaft; Arbeitsverhältnis endet mit Rechtskraft. -/
 theorem uni_aufsicht_verfahren :
@@ -233,7 +266,7 @@ theorem uni_saeumnis :
 
 /-- **Haftung:** Hoheitlich haftet der Bund, nicht Universität oder Person. -/
 theorem uni_haftung :
-    haftung true true false = ⟨.ja, .nein⟩ ∧ haftung true false false = ⟨.offen, .nein⟩ ∧ haftung false true true = ⟨.nein, .offen⟩ ∧
+    haftung true true false = ⟨.ja, .nein⟩ ∧ haftung true false false = ⟨.offen, .offen⟩ ∧ haftung false true true = ⟨.nein, .offen⟩ ∧
     haftung false true false = ⟨.offen, .offen⟩ ∧ rueckersatzMoeglich true = .ja ∧ rueckersatzMoeglich false = .offen ∧
     verschwiegenheitBefreit true true = .ja ∧ verschwiegenheitBefreit true false = .offen ∧ verschwiegenheitBefreit false true = .offen ∧
     finanzprokuraturBerechtigt true 0 = .ja ∧ finanzprokuraturBerechtigt false 50 = .ja ∧ finanzprokuraturBerechtigt false 49 = .offen := by decide

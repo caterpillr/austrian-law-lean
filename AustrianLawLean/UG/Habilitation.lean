@@ -36,7 +36,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 31. Dezember 2026, Justiz, mit der Norm (erste zehn Treffer je Paragraf): § 103 (0 Treffer). VwGH zu `UG §103`: kein Rechtssatz (Norm-Suche). VfGH nicht abgefragt.
+Abgefragt am 31. Dezember 2026. VwGH und VfGH mit `UniversitätsG 2002 §103`, Justiz mit `UG 2002 §103`. Gelesen sind die Rechtssätze.
+
+* VwGH 22. 10. 2013, 2010/10/0048 (auch Text zur Lehrprobe): Die mehrmalige Lehre allein beweist die didaktische Eignung nicht; die Satzung darf weitere Nachweise verlangen. Über den Antrag entscheidet die Kommission, das Rektorat erlässt den Bescheid.
+* VwGH 28. 10. 2015, 2013/10/0160: Qualifikation und didaktische Fähigkeiten müssen beide nachgewiesen sein.
+* VwGH 16. 6. 2009, 2007/10/0182: Ein Antrag für den Teil eines Fachs ist nicht verbesserungsfähig.
+* VwGH 20. 3. 2018, Ra 2018/10/0039: Die Entscheidungspflicht (Säumnisbeschwerde) trifft das Rektorat, nicht die Kommission.
+* VwGH 30. 1. 2019, Ra 2019/10/0002: Die Zurückweisung mangels Zuständigkeit spricht das Rektorat ohne Beschluss der Kommission aus.
 
 ## Spannungen
 
@@ -44,7 +50,7 @@ Keine belegte Spannung.
 
 ## Befunde
 
-* **Ein fehlendes Erfordernis schließt die Habilitation aus, aber alle Erfordernisse geben noch keinen Anspruch (`uni_habilitation_voraussetzungen`).**
+* **Ein fehlendes Erfordernis schließt die Habilitation aus (`uni_habilitation_voraussetzungen`);** mehrmalige Lehre allein beweist die didaktische Eignung nicht.
 
 ## Annahmen
 
@@ -75,23 +81,26 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.UG.Berufung (gutachterGenug)
 
 /-- § 103 Abs 1 Satz 2 und Abs 2: Voraussetzungen der Lehrbefugnis. Fehlt eine, ist sie ausgeschlossen; sind alle da,
-    entscheidet die Habilitationskommission, das Rektorat „hat das Recht“ zu erteilen (`offen`). `faellt`: Das Fach liegt
-    im Wirkungsbereich der Universität; `qualifikation`: hervorragend wissenschaftlich oder künstlerisch;
-    `lehrtaetigkeit`: mehrmalige Lehre an anerkannten postsekundären Einrichtungen; `ganzesFach`: Sie wird für ein ganzes
-    Fach beantragt.
+    entscheidet die Habilitationskommission und das Rektorat erlässt den Bescheid; ob dann erteilt werden muss, sagt die
+    Funktion nicht (`offen`). `faellt`: Das Fach liegt im Wirkungsbereich der Universität; `qualifikation`: hervorragend
+    wissenschaftlich oder künstlerisch; `lehrtaetigkeit`: mehrmalige Lehre an anerkannten postsekundären Einrichtungen;
+    `didaktik`: die didaktischen Fähigkeiten, die die Lehre allein nicht beweist (VwGH 2010/10/0048, 2013/10/0160);
+    `ganzesFach`: Die Befugnis wird für ein ganzes Fach beantragt, nicht für einen Teil (VwGH 2007/10/0182).
     * @key 20002128/p103/abs1/satz1
     * @key 20002128/p103/abs1/satz2
     * @key 20002128/p103/abs2 -/
-def lehrbefugnisErteilbar (ganzesFach faellt : Bool) (qualifikation lehrtaetigkeit : Wertung) : Wertung :=
-  if !ganzesFach || !faellt || qualifikation == .nein || lehrtaetigkeit == .nein then .nein else .offen
+def lehrbefugnisErteilbar (ganzesFach faellt : Bool) (qualifikation lehrtaetigkeit didaktik : Wertung) : Wertung :=
+  if !ganzesFach || !faellt || qualifikation == .nein || lehrtaetigkeit == .nein || didaktik == .nein then .nein else .offen
 
-/-- § 103 Abs 3: Anforderungen an die schriftlichen Arbeiten (alle drei) oder an die künstlerischen Arbeiten.
+/-- § 103 Abs 3: Erfüllen die Arbeiten die Anforderungen? Schriftlich: methodisch einwandfrei, neue Ergebnisse, und
+    Beherrschung des Fachs samt Fähigkeit zu seiner Förderung (`beherrschung`); künstlerisch: Vertretung des Fachs
+    (`fachVertretung`). Ein `ja` ist noch kein Anspruch auf die Lehrbefugnis.
     * @key 20002128/p103/abs3/satz1
     * @key 20002128/p103/abs3/z1
     * @key 20002128/p103/abs3/z2
     * @key 20002128/p103/abs3/z3
     * @key 20002128/p103/abs3/s1 -/
-def arbeitenGenuegen (kuenstlerisch : Bool) (methodisch neueErgebnisse beherrschung fachVertretung : Wertung) : Wertung :=
+def arbeitenErfuellenAbs3 (kuenstlerisch : Bool) (methodisch neueErgebnisse beherrschung fachVertretung : Wertung) : Wertung :=
   if kuenstlerisch then fachVertretung else und methodisch (und neueErgebnisse beherrschung)
 
 /-- § 103 Abs 4 Satz 2: Das Rektorat leitet den Antrag an den Senat weiter, außer er ist mangels Zuständigkeit
@@ -131,15 +140,16 @@ def rechtAusLehrbefugnis (erteilendeUniversitaet : Bool) : Recht → Wertung
 
 /-- **Voraussetzungen:** ein Mangel schließt aus, sonst entscheidet die Kommission. -/
 theorem uni_habilitation_voraussetzungen :
-    lehrbefugnisErteilbar true true .ja .ja = .offen ∧ lehrbefugnisErteilbar true true .nein .ja = .nein ∧
-    lehrbefugnisErteilbar true true .ja .nein = .nein ∧ lehrbefugnisErteilbar false true .ja .ja = .nein ∧
-    lehrbefugnisErteilbar true false .ja .ja = .nein := by decide
+    lehrbefugnisErteilbar true true .ja .ja .ja = .offen ∧ lehrbefugnisErteilbar true true .nein .ja .ja = .nein ∧
+    lehrbefugnisErteilbar true true .ja .nein .ja = .nein ∧ lehrbefugnisErteilbar true true .ja .ja .nein = .nein ∧
+    lehrbefugnisErteilbar false true .ja .ja .ja = .nein ∧ lehrbefugnisErteilbar true false .ja .ja .ja = .nein ∧
+    lehrbefugnisErteilbar true true .ja .ja .offen = .offen := by decide
 
 /-- **Arbeiten:** schriftlich alle drei Anforderungen, künstlerisch die Vertretung des Fachs. -/
 theorem uni_habilitationsschrift :
-    arbeitenGenuegen false .ja .ja .ja .nein = .ja ∧ arbeitenGenuegen false .nein .ja .ja .ja = .nein ∧
-    arbeitenGenuegen false .ja .nein .ja .ja = .nein ∧ arbeitenGenuegen false .ja .ja .nein .ja = .nein ∧
-    arbeitenGenuegen true .nein .nein .nein .ja = .ja ∧ arbeitenGenuegen true .ja .ja .ja .nein = .nein := by decide
+    arbeitenErfuellenAbs3 false .ja .ja .ja .nein = .ja ∧ arbeitenErfuellenAbs3 false .nein .ja .ja .ja = .nein ∧
+    arbeitenErfuellenAbs3 false .ja .nein .ja .ja = .nein ∧ arbeitenErfuellenAbs3 false .ja .ja .nein .ja = .nein ∧
+    arbeitenErfuellenAbs3 true .nein .nein .nein .ja = .ja ∧ arbeitenErfuellenAbs3 true .ja .ja .ja .nein = .nein := by decide
 
 /-- **Verfahren:** Weiterleitung, Gutachten, Beschwerde, Zurückverweisung, Rechte. -/
 theorem uni_habilitationsverfahren :

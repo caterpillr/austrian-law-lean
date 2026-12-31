@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.VStG.Verjaehrung
 
 /-!
 # Unberechtigte Titel und Ghostwriting (§§ 116, 116a UG)
@@ -32,36 +33,57 @@ Zitate:
   * § 116a Abs 6 Satz 3: „Ist der zum Tatbestand gehörende Erfolg erst später eingetreten, läuft die Frist erst von diesem Zeitpunkt an.“
   * § 116a Abs 7: „Wer eine Tat gemäß Abs. 1, 3 oder 4 ausführt, begeht, wenn die Tat nicht den Tatbestand einer in die Zuständigkeit der Gerichte fallenden strafbaren Handlung bildet oder nach anderen Verwaltungsbestimmungen mit strengerer Strafe bedroht ist, eine Verwaltungsübertretung, die von der örtlich zuständigen Bezirksverwaltungsbehörde zu bestrafen ist.“
 
+* **§ 7 VStG** (`NOR12063089`): „Wer vorsätzlich veranlaßt, daß ein anderer eine Verwaltungsübertretung begeht, oder wer vorsätzlich einem anderen die Begehung einer Verwaltungsübertretung erleichtert, unterliegt der auf diese Übertretung gesetzten Strafe, und zwar auch dann, wenn der unmittelbare Täter selbst nicht strafbar ist.“
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+**Materialien** (RV 662 dB XXVII. GP, Erläuterungen zu Z 158): ‚Auch Auftraggeberinnen und Auftraggeber sind gem. § 7 Verwaltungsstrafgesetz 1991 – VStG, BGBl. Nr. 52/1991, von dieser Verwaltungsstrafbestimmung mitumfasst.‘ Zur Verfolgungsverjährung sagen die Erläuterungen nichts; Abs 6 ‚normiert eine Verjährungsfrist von dreißig Jahren‘.
 
 **Geltung:** § 116 Abs 1 in der heutigen Fassung seit 1. Mai 2024 (§ 143 Abs 95), § 116 Abs 3 und § 116a seit 1. Oktober 2021 (§ 143 Abs 61). Frühere Taten `offen`.
 
 ## Rechtsprechung
 
-Abgefragt am 31. Dezember 2026, Justiz, mit der Norm (erste zehn Treffer je Paragraf): § 116 (0 Treffer), § 116a (0 Treffer). VwGH zu `UG §116`: kein Rechtssatz (Norm-Suche). Entscheidungen zu älteren Fassungen nicht gesucht.
+Abgefragt am 31. Dezember 2026. VwGH, VfGH mit `UniversitätsG 2002 §116` und `§116a`, Justiz mit `UG 2002 §116`.
+
+* VwGH 24. 10. 2018, Ra 2017/10/0114 (Volltext, zu § 116 Abs 1 Z 1, Stammfassung): „Eigentümlich“ heißt universitätstypisch. „Professor“ allein ist keine solche Bezeichnung, „emeritierter Professor“ kann eine sein. Ob Z 3 greift, hat der VwGH dort nicht entschieden.
+* VwGH 25. 5. 2018, Ra 2018/10/0067 (Volltext, Zurückweisung): Das unberechtigte Führen eines Grades ist ein Dauerdelikt; die Verfolgungsverjährung (§ 31 Abs 1 VStG) beginnt erst mit dem Ende des Führens.
+* VwGH 28. 4. 2006, 2005/10/0156 (Volltext; Privatuniversität, Universitäts-Akkreditierungsgesetz): Die Verleihung eines Ehrendoktorats ohne Verleihungsrecht ist unberechtigt, obwohl § 116 Abs 2 den Fall nicht nennt.
 
 ## Spannungen
 
-**Wortlaut ohne Rechtsprechung:** § 116 Abs 2 Z 3 und Z 4 verlangen nach dem Aufbau der Aufzählung je für sich, dass der Grad weder durch Leistung noch ehrenhalber erworben wurde. Das Modell verlangt beides zusammen; trifft nur eines zu, ist es `offen`.
+### § 116 Abs 2 Z 3 und Z 4
+**Art:** Wortlaut
+
+**Wortlaut:** Z 3 und Z 4 nennen nach dem Aufbau der Aufzählung je für sich, dass der Grad weder durch Leistung noch ehrenhalber erworben wurde.
+
+**Modell:** Beides zusammen wird verlangt; trifft nur eines zu, ist es `offen`.
+
+### Verfolgungsverjährung beim Ghostwriting
+**Art:** Wortlaut
+
+**Wortlaut:** „Die Strafbarkeit erlischt durch Verjährung. Die Verjährungsfrist beträgt 30 Jahre“ (§ 116a Abs 6). Das ist der Wortlaut der Strafbarkeitsverjährung (§ 31 Abs 2 VStG). Zur Verfolgungsverjährung (§ 31 Abs 1 VStG, ein Jahr ohne Verfolgungshandlung) schweigt § 116a.
+
+**Modell:** `strafbarkeitVerjaehrt` rechnet nur die 30 Jahre der Strafbarkeit; ein `nein` heißt nicht, dass noch verfolgt werden darf (`VStG/Verjaehrung`).
 
 ## Befunde
 
 * **Auch unentgeltliche Hilfe kann Ghostwriting sein (`uni_ghostwriting`),** wenn sie die Eigenständigkeit der Arbeit beeinträchtigt.
-* **Ghostwriting verjährt erst nach 30 Jahren (`uni_ghostwriting_verjaehrung`).**
+* **Auch wer eine Arbeit bestellt, kann nach § 7 VStG bestraft werden (`uni_ghostwriting_auftraggeber`),** wenn er die Übertretung vorsätzlich veranlasst.
+* **Die Strafbarkeit von Ghostwriting verjährt erst nach 30 Jahren (`uni_ghostwriting_verjaehrung`);** die Verfolgungsfrist des VStG nennt § 116a nicht.
 
 ## Annahmen
 
 * `unberechtigt` rechnet die Beispiele des Gesetzes („insbesondere“); ein Nein gibt es daraus nie.
-* Bei `verjaehrt` hängt `ja` davon ab, dass keine nach § 31 VStG nicht einzurechnenden Zeiten liegen (Eingabe). Fällt der letzte Tag auf ein Wochenende, wird nicht verschoben.
+* Bei `strafbarkeitVerjaehrt` hängt `ja` davon ab, dass keine nach § 31 VStG nicht einzurechnenden Zeiten liegen (Eingabe). Fällt der letzte Tag auf ein Wochenende, wird nicht verschoben.
 * Die Freiheitsstrafe nach § 116a Abs 4 Satz 2 wird an die gewerbsmäßige Begehung gebunden (Aufbau des Absatzes, Lesart).
 
 ## Nicht modelliert
 
-* Alle Stellen sind gerechnet.
+* Alle Stellen sind gerechnet. Die Verjährung zu § 116 folgt § 31 VStG (dort gerechnet).
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 116, 116a UG: unberechtigte Grade, Ghostwriting, Strafen, Verfall, Verjährung | `uni_grad_uebertretung`, `uni_ghostwriting`, `uni_ghostwriting_strafe`, `uni_ghostwriting_verfall`, `uni_ghostwriting_verjaehrung`
+-- Modultabelle: §§ 116, 116a UG: unberechtigte Grade, Ghostwriting, Strafen, Verfall, Verjährung | `uni_grad_uebertretung`, `uni_ghostwriting`, `uni_ghostwriting_auftraggeber`, `uni_ghostwriting_strafe`, `uni_ghostwriting_verfall`, `uni_ghostwriting_verjaehrung`, `uni_grad_verjaehrung`
 
 set_option autoImplicit false
 
@@ -85,7 +107,8 @@ inductive Bezeichnung where
   | inlaendischerGrad
   /-- Eine den akademischen Graden oder Titeln gleiche oder ähnliche Bezeichnung (Z 3). -/
   | aehnlich
-  /-- Etwas anderes, etwa ein ausländischer Grad, der unverändert geführt wird. -/
+  /-- Etwas, das keiner der drei Gegenstände sicher ist, etwa ein Titel, der auch außerhalb der Universität üblich ist
+      (»Professor«, VwGH Ra 2017/10/0114). -/
   | anderes
   deriving DecidableEq, Repr
 
@@ -114,7 +137,8 @@ inductive Handlung where
   deriving DecidableEq, Repr
 
 /-- § 116 Abs 2 und 3: Ist die Handlung unberechtigt? Die Fälle sind Beispiele („insbesondere“): Trifft keiner zu, ist
-    es `offen`. Z 3 und Z 4 werden gemeinsam verlangt (Lesart: sonst wäre jeder erarbeitete Grad nach Z 4 und jeder
+    es `offen`; so ist etwa ein Ehrendoktorat ohne Verleihungsrecht unberechtigt, obwohl nicht genannt (VwGH 2005/10/0156).
+    Z 3 und Z 4 werden gemeinsam verlangt (Lesart: sonst wäre jeder erarbeitete Grad nach Z 4 und jeder
     Ehrengrad nach Z 3 unberechtigt); trifft nur eines zu, ist es `offen`. Das Plagiat macht nur die Führung
     unberechtigt, seit 1. Oktober 2021.
     * @key 20002128/p116/abs2/satz1
@@ -129,8 +153,9 @@ def unberechtigt (tat : Datum) (h : Handlung) (q : Herkunft) : Wertung :=
   else .offen
 
 /-- § 116 Abs 1: Verwaltungsübertretung nach dieser Bestimmung? `vorsatz`, `bez`, Handlung und `unberechtigtFest` (ob
-    die Handlung unberechtigt ist, siehe `unberechtigt`). `nein`, wenn kein Vorsatz, keine der drei Bezeichnungen oder
-    die Tat in die Zuständigkeit der Gerichte fällt oder anderswo strenger bedroht ist.
+    die Handlung unberechtigt ist, siehe `unberechtigt`). `nein`, wenn kein Vorsatz besteht oder die Tat in die
+    Zuständigkeit der Gerichte fällt oder anderswo strenger bedroht ist; bei `.anderes` `offen`. Zur Verjährung siehe
+    § 31 VStG (`VStG/Verjaehrung`), das Führen ist ein Dauerdelikt (VwGH Ra 2018/10/0067).
     * @key 20002128/p116/abs1/satz1
     * @key 20002128/p116/abs1/z1
     * @key 20002128/p116/abs1/z2
@@ -175,6 +200,8 @@ def uebertretung116a (tat : Datum) (art : Ghostwriting) (weissOderAnnehmenKann :
 
 /-- § 116a Abs 1, 3 und 4 Satz 1: Höchstbetrag der Geldstrafe in Cent: 25 000 Euro, bei Vorsatz, sich durch
     wiederkehrende Begehung laufende Einkünfte zu verschaffen, 60 000 Euro.
+    * @key 20002128/p116a/abs1
+    * @key 20002128/p116a/abs3
     * @key 20002128/p116a/abs4/satz1 -/
 def hoechststrafe116a (gewerbsmaessig : Bool) : Nat := if gewerbsmaessig then 6000000 else 2500000
 
@@ -206,12 +233,22 @@ def verfall (wertCent : Nat) (koerperlich nochBesitz : Bool) : Verfall :=
   else if koerperlich && nochBesitz then .entgeltVerfallen
   else .ersatzstrafe wertCent
 
-/-- § 116a Abs 6: Ist die Strafbarkeit verjährt? 30 Jahre ab Abschluss der Handlung, oder ab dem späteren Eintritt des
+/-- § 7 VStG (Anstiftung und Beihilfe) zu § 116a, nach den Erläuterungen auch für Auftraggeberinnen und Auftraggeber.
+    `vorsatzVeranlasstOderErleichtert`: Die Person veranlasst oder erleichtert die Übertretung vorsätzlich;
+    `haupttat`: Das Herstellen, Bereitstellen oder Anbieten ist eine Übertretung (`uebertretung116a`). Ohne Vorsatz `nein`;
+    ist die Haupttat nicht sicher, bleibt es `offen`, weil § 7 auch bei nicht strafbarem unmittelbarem Täter greift.
+    * @key 10005770/p7 -/
+def auftraggeber116a (vorsatzVeranlasstOderErleichtert haupttat : Wertung) : Wertung :=
+  if vorsatzVeranlasstOderErleichtert == .nein then .nein
+  else if vorsatzVeranlasstOderErleichtert == .ja && haupttat == .ja then .ja
+  else .offen
+
+/-- § 116a Abs 6: Ist die Strafbarkeit verjährt (nicht: die Verfolgung, § 31 Abs 1 VStG)? 30 Jahre ab Abschluss der Handlung, oder ab dem späteren Eintritt des
     Erfolgs. `hemmungAusgeschlossen`: keine Zeiten, die nach § 31 VStG nicht einzurechnen sind.
     * @key 20002128/p116a/abs6/satz1
     * @key 20002128/p116a/abs6/satz2
     * @key 20002128/p116a/abs6/satz3 -/
-def verjaehrt (abgeschlossen : Datum) (erfolg : Option Datum) (heute : Datum) (hemmungAusgeschlossen : Bool) : Wertung :=
+def strafbarkeitVerjaehrt (abgeschlossen : Datum) (erfolg : Option Datum) (heute : Datum) (hemmungAusgeschlossen : Bool) : Wertung :=
   let beginn := match erfolg with
     | some e => if abgeschlossen.le e then e else abgeschlossen
     | none => abgeschlossen
@@ -256,6 +293,11 @@ theorem uni_ghostwriting :
     uebertretung116a ⟨2021, 9, 30⟩ .herstellenOderBereitstellen .ja true .nein .nein = .offen ∧
     uebertretung116a ⟨2021, 10, 1⟩ .herstellenOderBereitstellen .ja true .nein .nein = .ja := by decide
 
+/-- **Auftraggeber:** bei Vorsatz mit strafbarer Haupttat `ja`, ohne Vorsatz `nein` (§ 7 VStG). -/
+theorem uni_ghostwriting_auftraggeber :
+    auftraggeber116a .ja .ja = .ja ∧ auftraggeber116a .ja .nein = .offen ∧ auftraggeber116a .ja .offen = .offen ∧
+    auftraggeber116a .nein .ja = .nein ∧ auftraggeber116a .nein .nein = .nein ∧ auftraggeber116a .offen .ja = .offen := by decide
+
 /-- **Strafhöhe und Haft.** -/
 theorem uni_ghostwriting_strafe :
     hoechststrafe116a false = 2500000 ∧ hoechststrafe116a true = 6000000 ∧
@@ -269,14 +311,21 @@ theorem uni_ghostwriting_verfall :
 
 /-- **Verjährung** nach 30 Jahren, ab späterem Erfolg erst von diesem an. -/
 theorem uni_ghostwriting_verjaehrung :
-    verjaehrt ⟨2027, 3, 1⟩ none ⟨2057, 3, 1⟩ true = .nein ∧ verjaehrt ⟨2027, 3, 1⟩ none ⟨2057, 3, 2⟩ true = .ja ∧
-    verjaehrt ⟨2027, 3, 1⟩ none ⟨2057, 3, 2⟩ false = .offen ∧
-    verjaehrt ⟨2027, 3, 1⟩ (some ⟨2028, 3, 1⟩) ⟨2058, 3, 1⟩ true = .nein ∧
-    verjaehrt ⟨2027, 3, 1⟩ (some ⟨2028, 3, 1⟩) ⟨2058, 3, 2⟩ true = .ja ∧
-    verjaehrt ⟨2027, 3, 1⟩ (some ⟨2026, 3, 1⟩) ⟨2057, 3, 2⟩ true = .ja ∧
-    verjaehrt ⟨2021, 9, 30⟩ none ⟨2060, 1, 1⟩ true = .offen := by decide +kernel
+    strafbarkeitVerjaehrt ⟨2027, 3, 1⟩ none ⟨2057, 3, 1⟩ true = .nein ∧ strafbarkeitVerjaehrt ⟨2027, 3, 1⟩ none ⟨2057, 3, 2⟩ true = .ja ∧
+    strafbarkeitVerjaehrt ⟨2027, 3, 1⟩ none ⟨2057, 3, 2⟩ false = .offen ∧
+    strafbarkeitVerjaehrt ⟨2027, 3, 1⟩ (some ⟨2028, 3, 1⟩) ⟨2058, 3, 1⟩ true = .nein ∧
+    strafbarkeitVerjaehrt ⟨2027, 3, 1⟩ (some ⟨2028, 3, 1⟩) ⟨2058, 3, 2⟩ true = .ja ∧
+    strafbarkeitVerjaehrt ⟨2027, 3, 1⟩ (some ⟨2026, 3, 1⟩) ⟨2057, 3, 2⟩ true = .ja ∧
+    strafbarkeitVerjaehrt ⟨2021, 9, 30⟩ none ⟨2060, 1, 1⟩ true = .offen := by decide +kernel
 
 /-- **Verjährung** rechnet schon für Taten vor Mai 2024. -/
-theorem uni_ghostwriting_verjaehrung_2022 : verjaehrt ⟨2022, 1, 1⟩ none ⟨2027, 1, 1⟩ false = .nein := by decide +kernel
+theorem uni_ghostwriting_verjaehrung_2022 : strafbarkeitVerjaehrt ⟨2022, 1, 1⟩ none ⟨2027, 1, 1⟩ false = .nein := by decide +kernel
+
+/-- **Verjährung beim falschen Titel:** Das Führen ist ein Dauerdelikt; ein Jahr (Verfolgung) und drei Jahre
+    (Strafbarkeit) laufen erst ab dem Ende des Führens (§ 31 VStG, `VStG/Verjaehrung`). -/
+theorem uni_grad_verjaehrung :
+    AustrianLawLean.VStG.Verjaehrung.verfolgungsfristEnde none { abgeschlossen := ⟨2027, 3, 1⟩ } = (⟨2028, 3, 1⟩ : Datum).toTag ∧
+    AustrianLawLean.VStG.Verjaehrung.strafbarkeitsfristEnde { abgeschlossen := ⟨2027, 3, 1⟩ } 0 = (⟨2030, 3, 1⟩ : Datum).toTag := by
+  decide +kernel
 
 end AustrianLawLean.UG.Strafbestimmungen
