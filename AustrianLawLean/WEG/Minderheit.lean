@@ -136,7 +136,7 @@ Abgefragt: `ris.py judikatur "WEG §24"` und `"WEG §30"` (Justiz); Kernbestimmu
 
 * **§ 29 Abs 4, Entschädigung unterhalb der Übermäßigkeit:** Der Wortlaut verlangt kein Übermaß. Zur
   Vorgängernorm § 14 Abs 4 WEG 1975 hielt OGH 5 Ob 93/95 (29. August 1995, ECLI:AT:OGH0002:1995:0050OB00093.95.0829.000)
-  am Rande die „finanzielle Abgeltung hinzunehmender Beeinträchtigungen“ für vorgesehen, aber nur für die in
+  am Rande eine finanzielle Abgeltung von Beeinträchtigungen, die hinzunehmen sind, für vorgesehen, aber nur für die in
   § 8 Abs 2 und 3 MRG umschriebenen Eingriffe in das Nutzungsrecht und die daraus folgenden vermögensrechtlichen
   Nachteile; das Rekursgericht hatte Übermaß verlangt. Das Modell folgt dem Wortlaut; welcher Nachteil
   ausgleichbar ist, bleibt Parameter. Eine Entscheidung zu § 29 Abs 4 WEG 2002 wurde nicht gefunden

@@ -20,8 +20,8 @@ Neun Bilder zu §§ 1 bis 5, 7, 11 und 22 MeldeG. Fassung: RIS, geltende Fassung
 * § 3 Abs 3 Satz 2 (gleichzeitige Ab- oder Ummeldung beim neuen Hauptwohnsitz) und § 4 Abs 1 (drei Tage) können
   auseinanderfallen, wenn der Auszug viel früher liegt; der Baum nennt beide Fristen.
 
-* **Vertretung (§ 7 Abs 3):** „Gesetzlicher Vertreter (§ 1034 ABGB)“ umfasst auch Vorsorgebevollmächtigte und Erwachsenenvertreter;
-  Bild 8 nennt sie.
+* **Vertretung (§ 7 Abs 3):** Zu den gesetzlichen Vertretern nach § 1034 ABGB zählen auch Vorsorgebevollmächtigte und
+  Erwachsenenvertreter; Bild 8 nennt sie.
 * **Verlängerter Aufenthalt:** Ab wann die Frist läuft, wenn man länger bleibt als geplant, sagt das Gesetz nicht; die Kästen raten,
   sofort anzumelden.
 
