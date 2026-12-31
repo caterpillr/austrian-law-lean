@@ -64,8 +64,9 @@
 <title>ursache&#45;&gt;jagdschaden</title>
 <path fill="none" stroke="black" d="M235.74,-130.5C238.17,-124.91 240.73,-118.63 242.75,-112.75 247.75,-98.21 252.28,-81.91 255.9,-67.61"/>
 <polygon fill="black" stroke="black" points="259.25,-68.65 258.25,-58.1 252.46,-66.97 259.25,-68.65"/>
-<text xml:space="preserve" text-anchor="middle" x="279.11" y="-96.88" font-family="Helvetica,sans-Serif" font-size="10.00">Jäger oder</text>
-<text xml:space="preserve" text-anchor="middle" x="279.11" y="-84.12" font-family="Helvetica,sans-Serif" font-size="10.00">Jagdhunde</text>
+<text xml:space="preserve" text-anchor="middle" x="288.11" y="-103.25" font-family="Helvetica,sans-Serif" font-size="10.00">Jäger oder</text>
+<text xml:space="preserve" text-anchor="middle" x="288.11" y="-90.5" font-family="Helvetica,sans-Serif" font-size="10.00">Jagdhunde bei</text>
+<text xml:space="preserve" text-anchor="middle" x="288.11" y="-77.75" font-family="Helvetica,sans-Serif" font-size="10.00">der Jagd</text>
 </g>
 <!-- tier -->
 <g id="node4" class="node">
@@ -81,10 +82,10 @@
 <!-- ursache&#45;&gt;tier -->
 <g id="edge3" class="edge">
 <title>ursache&#45;&gt;tier</title>
-<path fill="none" stroke="black" d="M270.39,-130.26C318.85,-110.4 398.4,-77.78 453.95,-55"/>
-<polygon fill="black" stroke="black" points="455.05,-58.33 462.97,-51.3 452.39,-51.86 455.05,-58.33"/>
-<text xml:space="preserve" text-anchor="middle" x="421.39" y="-96.88" font-family="Helvetica,sans-Serif" font-size="10.00">Vieh oder</text>
-<text xml:space="preserve" text-anchor="middle" x="421.39" y="-84.12" font-family="Helvetica,sans-Serif" font-size="10.00">Haustier</text>
+<path fill="none" stroke="black" d="M279.4,-130.3C294.73,-124.91 311.49,-118.79 326.75,-112.75 372.22,-94.75 422.89,-72.36 460.46,-55.3"/>
+<polygon fill="black" stroke="black" points="461.67,-58.6 469.32,-51.27 458.77,-52.23 461.67,-58.6"/>
+<text xml:space="preserve" text-anchor="middle" x="439.06" y="-96.88" font-family="Helvetica,sans-Serif" font-size="10.00">Vieh oder</text>
+<text xml:space="preserve" text-anchor="middle" x="439.06" y="-84.12" font-family="Helvetica,sans-Serif" font-size="10.00">Haustier</text>
 </g>
 </g>
 </svg>

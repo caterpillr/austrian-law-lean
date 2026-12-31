@@ -32,7 +32,10 @@ for f in "$OUT"/*.dot; do
   # Alle Bilder laufen von oben nach unten, nur die Länderkästen und der Länderbaum zum Hund von links nach rechts.
   case "$f" in
     */pflichtexemplare-stellen.dot|*/hund-land.dot) dot -Tsvg "$f" -o "${f%.dot}.svg" ;;
-    */grund-*-was.dot) dot -Grankdir=LR -Gnodesep=0.15 -Granksep=0.35 -Tsvg "$f" -o "${f%.dot}.svg" ;;   # sonst breiter als 800 pt
+    # Grunderwerb: alle Bilder schmaler als 800 pt. Die Endkästen zeichnet tools/dot_schmal.py je Frage.
+    */grund-*-was.dot|*/grund-ooe-miete.dot) dot -Grankdir=LR -Gnodesep=0.1 -Granksep=0.2 -Nfontsize=10 -Tsvg "$f" -o "${f%.dot}.svg" ;;
+    */grund-stmk-lf.dot) dot -Gnodesep=0.1 -Nfontsize=10 -Tsvg "$f" -o "${f%.dot}.svg" ;;
+    */grund-*.dot) python3 tools/dot_schmal.py < "$f" | dot -Gnodesep=0.1 -Tsvg -o "${f%.dot}.svg" ;;
     */immoest-haus.dot) dot -Grankdir=TB -Gnodesep=0.1 -Tsvg "$f" -o "${f%.dot}.svg" ;;   # sonst breiter als 800 pt
     *) dot -Grankdir=TB -Tsvg "$f" -o "${f%.dot}.svg" ;;
   esac

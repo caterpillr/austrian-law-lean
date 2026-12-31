@@ -92,15 +92,25 @@ def werBaum : Baum Lage Blatt :=
     | ⟨2, _⟩ => .blatt .tier
     | ⟨_, _⟩ => .blatt .weiter
 
+/-- Eine Frage mit drei Antworten; ‚weiß nicht‘ wird gezeichnet. -/
+def frage3 (id text : String) (wert : Lage → Wertung) (nor url : String) (weissNicht ja nein : Baum Lage Blatt) : Baum Lage Blatt :=
+  .frage { id, text, nor, url, zahl := 3
+           antwort := fun i => if i = 0 then "ja" else if i = 1 then "nein" else "weiß nicht"
+           wert := fun l => match wert l with | .ja => 0 | .nein => 1 | .offen => 2 } fun i =>
+    match i with
+    | ⟨0, _⟩ => ja
+    | ⟨1, _⟩ => nein
+    | ⟨_, _⟩ => weissNicht
+
 /-- Bild 2: Gilt eine Ausnahme? -/
 def wildBaum : Baum Lage Blatt :=
-  .fragen2 "q-vertrag" "Haben Sie mit der Jagd eine eigene\nVereinbarung über Wildschäden?" Lage.vertrag "LBG40018993" (m `Lage.vertrag) .melden
+  frage3 "q-vertrag" "Haben Sie mit der Jagd eine eigene\nVereinbarung über Wildschäden?" Lage.vertrag "LBG40018993" (m `Lage.vertrag) (.blatt .melden)
     (.blatt .vertrag)
-    (.fragen2 "q-art" "Steht das Tier für Ihr Land in der Tabelle\nals ausgenommen, oder ist es dort kein Wild?" Lage.artAus "LSB40030156" (m `Lage.artAus) .melden
+    (frage3 "q-art" "Steht das Tier für Ihr Land in der Tabelle\nals ausgenommen, oder ist es dort kein Wild?" Lage.artAus "LSB40030156" (m `Lage.artAus) (.blatt .melden)
       (.blatt .meistNicht)
-      (.fragen2 "q-ruht" "Ruht dort die Jagd (Hausgarten, Friedhof,\ndicht eingezäunt), in Burgenland, Kärnten,\nNÖ, Salzburg, Steiermark oder Wien?" Lage.ruht "LBG40018993" (m `Lage.ruht) .melden
+      (frage3 "q-ruht" "Ruht dort die Jagd (Hausgarten, Friedhof,\ndicht eingezäunt), in Burgenland, Kärnten,\nNÖ, Salzburg, Steiermark oder Wien?" Lage.ruht "LBG40018993" (m `Lage.ruht) (.blatt .melden)
         (.blatt .meistNicht)
-        (.fragen2 "schutz" "Garten, Baumschule, Weingarten, Allee,\njunger Einzelbaum oder Sonderkultur, und\nohne die übliche Schutzvorkehrung?" Lage.ohneSchutz "LTI40037589" (m `Lage.ohneSchutz) .melden
+        (frage3 "schutz" "Garten, Baumschule, Weingarten, Allee,\njunger Einzelbaum oder Sonderkultur, und\nohne die übliche Schutzvorkehrung?" Lage.ohneSchutz "LTI40037589" (m `Lage.ohneSchutz) (.blatt .melden)
           (.blatt .meistNicht)
           (.blatt .zahlt))))
 
