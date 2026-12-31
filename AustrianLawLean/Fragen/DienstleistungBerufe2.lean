@@ -42,23 +42,27 @@ theorem frage_tirol_eignung_dritte_wiederholung :
 /-! ## Burgenland -/
 
 open AustrianLawLean.BgldEUBAG.Vorwarnung in
-/-- **Frage:** Die Behörde im Burgenland untersagt einer Berufsangehörigen im Bereich der Kinderbetreuung am Mittwoch, dem
-    3. 3. 2027, die Ausübung ihres Berufes. Bis wann muss das Land die anderen EU-Staaten darüber unterrichten?
-    **Antwort:** Ja, spätestens am Samstag, dem 6. 3. 2027 (§ 9 Abs 2: drei Tage nach der Entscheidung). Ob eine Übermittlung am
-    Montag, dem 8. 3. 2027, noch genügt, ist offen: Das Gesetz sagt nicht, ob das Ende auf den nächsten Werktag rückt. Die Angaben
-    gehen an die Behörden der EU-Mitgliedstaaten, der EWR-Vertragsstaaten und der Schweiz. -/
+/-- **Frage:** Die zuständige Behörde im Burgenland untersagt mir am Mittwoch, dem 3. 3. 2027, die Arbeit in der
+    Kinderbetreuung. Genügt es, wenn sie die anderen EU-Staaten am Samstag, dem 6. 3. 2027, darüber unterrichtet?
+    **Antwort:** Ja, das sind die drei Tage nach der Entscheidung. Am Montag, dem 8. 3., ist offen, ob es noch genügt, am
+    Dienstag, dem 9. 3., nicht mehr. Unterrichtet werden über die Verbindungsstelle auch die EWR-Staaten und die Schweiz, sobald
+    diese am Binnenmarkt-Informationssystem teilnimmt (§ 9 Abs 1 und 2 Bgld. EU-BA-G). -/
 theorem frage_bgld_untersagung_frist :
-    rechtzeitig ⟨2027, 3, 3⟩ ⟨2027, 3, 6⟩ false = some .ja ∧
-    rechtzeitig ⟨2027, 3, 3⟩ ⟨2027, 3, 8⟩ false = some .offen := by
+    rechtzeitig ⟨2027, 3, 3⟩ ⟨2027, 3, 6⟩ = some .ja ∧
+    rechtzeitig ⟨2027, 3, 3⟩ ⟨2027, 3, 8⟩ = some .offen ∧
+    rechtzeitig ⟨2027, 3, 3⟩ ⟨2027, 3, 9⟩ = some .nein := by
   decide +kernel
 
 open AustrianLawLean.BgldEUBAG.Vorwarnung in
-/-- **Frage:** Ich habe die Anerkennung meiner Berufsqualifikation im Burgenland beantragt. Ein Gericht stellt rechtskräftig fest,
-    dass ich gefälschte Berufsnachweise verwendet habe. Muss das Burgenland die anderen EU-Staaten informieren?
-    **Antwort:** Ja. Nach § 9 Abs 4 ist die Benachrichtigung binnen drei Tagen nach dem Vorliegen der rechtskräftigen Entscheidung
-    zu geben; das Modell rechnet ab dem Tag, an dem sie bei der Behörde einlangt (Lesart, siehe `BgldEUBAG.Vorwarnung`). -/
+/-- **Frage:** Ich habe im Burgenland die Anerkennung meiner Berufsqualifikation beantragt. Am Montag, dem 1. 3. 2027, liegt der
+    Behörde eine rechtskräftige Gerichtsentscheidung vor, dass ich gefälschte Nachweise verwendet habe. Genügt es, wenn sie die
+    anderen EU-Staaten am Donnerstag, dem 4. 3. 2027, benachrichtigt?
+    **Antwort:** Ja, die Frist sind drei Tage nach dem Vorliegen der Entscheidung; am Freitag, dem 5. 3., wäre es zu spät. Ob
+    dafür der Tag zählt, an dem die Entscheidung bei der Behörde einlangt, sagt das Gesetz nicht ausdrücklich
+    (§ 9 Abs 4 Bgld. EU-BA-G). -/
 theorem frage_bgld_faelschung_frist :
-    rechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 4⟩ false = some .ja := by
+    rechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 4⟩ = some .ja ∧
+    rechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 5⟩ = some .nein := by
   decide +kernel
 
 end AustrianLawLean.Fragen.DienstleistungBerufe2

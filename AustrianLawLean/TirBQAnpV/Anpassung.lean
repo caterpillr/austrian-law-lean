@@ -23,8 +23,8 @@ gibt vor dem 20. 8. 2016 kein Ergebnis (`none`); die übrigen Funktionen haben k
 * **Höchstdauer der Ausübung (Lesart).** § 6 Abs 1 lit a bis c begrenzt die Ausübung unter Leitung und Aufsicht „im Ausmaß von
   höchstens vier Wochen“ bzw. „höchstens sechs Wochen“. Der Lehrgang insgesamt kann mit Ausbildungslehrgang und Prüfung länger
   sein. Das Modell nimmt Wochen als ganze Eingabe; Tage sind nicht erfasst (Annahme). Ein Mindestausmaß nennt der Text nicht.
-* **Wiederholung (Lesart zum Schlussteil).** § 8 Abs 5 nennt die beiden Fälle a) und b) als „zumindest“-Bedingung, und der Schlussteil
-  „zu allen Punkten davor“ gilt für beide. Scheitern ist also schon, wenn einer der beiden Fälle vorliegt.
+* **Wiederholung (Lesart zum Schlussteil).** § 8 Abs 5 nennt die beiden Fälle a) und b) nach dem Wort „zumindest“; der Satzschluss (Wiederholung des Lehrgangs)
+  gilt für beide. Es genügt also, wenn einer der beiden Fälle vorliegt.
 * **Keine Wiederholung nötig heißt nicht „abgeschlossen“.** `keineWiederholungNoetig` sagt nur, dass der Scheitern-Fall des
   § 8 Abs 5 nicht vorliegt; ob der Lehrgang positiv abgeschlossen ist (§ 10 Abs 1), prüft das Modell nicht.
 * **Keine Folge nach der letzten Wiederholung.** § 8 Abs 5 Satz 2 erlaubt „höchstens einmal“ eine Wiederholung. Was danach mit der
@@ -32,8 +32,9 @@ gibt vor dem 20. 8. 2016 kein Ergebnis (`none`); die übrigen Funktionen haben k
 
 ## Nicht modelliert
 
-* § 2, § 4 und § 7: die Anerkennung unter aufschiebender Bedingung (Ergänzungsprüfung oder Anpassungslehrgang nach Wahl des
-  Antragstellers); die Wahl selbst ist eine Entscheidung des Antragstellers.
+* § 2 und § 4 lit a: Anerkennung unter der Bedingung einer Ergänzungsprüfung (Schilehrer, Berg- und Schiführer), ohne Wahl.
+* § 4 lit b und § 7: Anpassungslehrgang oder Ergänzungs- bzw. Eignungsprüfung „nach Wahl des Antragstellers“; die Wahl ist
+  eine Entscheidung des Antragstellers.
 * § 3 und § 5 (Inhalt und Durchführung der Ergänzungsprüfung; Verweis auf das Tiroler Schischulgesetz 1995 und das Tiroler
   Bergsportführergesetz): Prüfungsrecht des jeweiligen Gesetzes, nicht dieser Verordnung.
 * § 6 Abs 2 (Meldung an den Tiroler Bergsportführerverband im Vorhinein) und Abs 3 (Bestätigung durch die Bezirksverwaltungsbehörde):
@@ -50,7 +51,7 @@ gibt vor dem 20. 8. 2016 kein Ergebnis (`none`); die übrigen Funktionen haben k
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Tiroler Anpassungslehrgang und Eignungsprüfung (§ 6 Dauer, § 8 Abs 5 und § 9 Abs 5 Wiederholung) | `ausuebungInnerhalbHoechstdauer`, `sozialLehrgangNaechsterSchritt`, `eignungWiederholungZulaessig`
+-- Modultabelle: Tiroler Anpassungslehrgang und Eignungsprüfung (§ 6 Dauer, § 8 Abs 5 und § 9 Abs 5 Wiederholung) | `dauer_monoton`, `nach_wiederholung_keine_weitere`
 
 namespace AustrianLawLean.TirBQAnpV
 
@@ -80,7 +81,7 @@ def ausuebungInnerhalbHoechstdauerAb (inkraft datum : Datum) (b : Bergberuf) (wo
 /-- Ausgang eines Anpassungslehrganges der Sozialbetreuung nach § 8 Abs 5. Nicht entschieden ist, ob ein Lehrgang positiv
 abgeschlossen ist (§ 10 Abs 1). -/
 inductive Ausgang where
-  /-- Kein Scheitern: der Lehrgang ist keineWiederholungNoetig (§ 10 Abs 1). -/
+  /-- Kein Scheitern: nach § 8 Abs 5 ist keine Wiederholung nötig (ob der Lehrgang abgeschlossen ist, bleibt offen). -/
   | keineWiederholungNoetig
   /-- Scheitern, und noch keine Wiederholung: der Lehrgang ist zu wiederholen. -/
   | wiederholen
@@ -88,7 +89,7 @@ inductive Ausgang where
   | keineWeitere
   deriving DecidableEq, Repr
 
-/-- Scheitern nach § 8 Abs 5 mit dem Schlussteil „zu allen Punkten davor“: Es genügt, dass zumindest a) (nicht genügend nach
+/-- Scheitern nach § 8 Abs 5: Es genügt, dass zumindest a) (nicht genügend nach
     Ausschöpfen der Wiederholung) oder b) (ein wiederholtes Praktikum nicht bestanden) vorliegt. -/
 def scheitern (nichtGenuegendNachAusschoepfung wiederholtesPraktikumNichtBestanden : Bool) : Bool :=
   nichtGenuegendNachAusschoepfung || wiederholtesPraktikumNichtBestanden
@@ -111,20 +112,27 @@ example : ausuebungInnerhalbHoechstdauerAb ⟨2016, 8, 20⟩ ⟨2016, 8, 19⟩ .
     ausuebungInnerhalbHoechstdauerAb ⟨2016, 8, 20⟩ ⟨2016, 8, 20⟩ .bergwanderfuehrer 4 = some true := by
   decide +kernel
 
-/-- Eine Ausübung über der Höchstdauer ist nicht zulässig, für jeden Beruf und jede Dauer. -/
+/-- Ist eine Dauer zulässig, dann auch jede kürzere (§ 6 Abs 1 nennt nur Obergrenzen). -/
+theorem dauer_monoton (b : Bergberuf) (k w : Nat) (hk : k ≤ w) (h : ausuebungInnerhalbHoechstdauer b w = true) :
+    ausuebungInnerhalbHoechstdauer b k = true := by
+  unfold ausuebungInnerhalbHoechstdauer at *
+  simp only [decide_eq_true_eq] at *
+  omega
+
+/-- Ausgewiesen (folgt aus der Definition): Eine Ausübung über der Höchstdauer ist nicht zulässig. -/
 theorem dauer_ueber_hoechstdauer (b : Bergberuf) (w : Nat) (h : hoechstdauerWochen b < w) :
     ausuebungInnerhalbHoechstdauer b w = false := by
   unfold ausuebungInnerhalbHoechstdauer
   simp only [decide_eq_false_iff_not]
   omega
 
-/-- Scheitern nach einer Wiederholung ergibt `keineWeitere`; die Folge für die Anerkennung ist damit nicht entschieden. -/
-theorem nach_wiederholung_keine_weitere (s : Bool) (hs : s = true) :
-    sozialLehrgangNaechsterSchritt s 1 = some .keineWeitere := by
-  subst hs
+/-- Ausgewiesen (folgt aus der Definition): Scheitern nach einer Wiederholung ergibt `keineWeitere`; die Folge für die
+    Anerkennung ist damit nicht entschieden. -/
+theorem nach_wiederholung_keine_weitere :
+    sozialLehrgangNaechsterSchritt true 1 = some .keineWeitere := by
   decide
 
-/-- Mehr als eine Wiederholung ist unmöglich: kein Ergebnis. -/
+/-- Ausgewiesen (folgt aus der Definition): Mehr als eine Wiederholung ist unmöglich: kein Ergebnis. -/
 theorem zweite_wiederholung_unmoeglich (s : Bool) (n : Nat) (h : 1 < n) :
     sozialLehrgangNaechsterSchritt s n = none := by
   unfold sozialLehrgangNaechsterSchritt
@@ -136,7 +144,13 @@ example : ausuebungInnerhalbHoechstdauer .bergwanderfuehrer 4 = true ∧
     ausuebungInnerhalbHoechstdauer .schluchtenfuehrer 6 = true := by
   decide
 
-/-- Beispiel: Scheitern nach dem ersten Lehrgang führt zur Wiederholung; ein erfolgreicher Lehrgang ist keineWiederholungNoetig. -/
+/-- Beispiel: Schluchtenführer mit sieben Wochen nicht zulässig; Sportkletterlehrer mit sechs zulässig, mit sieben nicht. -/
+example : ausuebungInnerhalbHoechstdauer .schluchtenfuehrer 7 = false ∧
+    ausuebungInnerhalbHoechstdauer .sportkletterlehrer 6 = true ∧
+    ausuebungInnerhalbHoechstdauer .sportkletterlehrer 7 = false := by
+  decide
+
+/-- Beispiel: Scheitern nach dem ersten Lehrgang führt zur Wiederholung; ohne Scheitern ist keine Wiederholung nötig. -/
 example : sozialLehrgangNaechsterSchritt (scheitern true false) 0 = some .wiederholen ∧
     sozialLehrgangNaechsterSchritt (scheitern false false) 0 = some .keineWiederholungNoetig ∧
     sozialLehrgangNaechsterSchritt (scheitern false true) 0 = some .wiederholen := by
