@@ -4,8 +4,8 @@ import AustrianLawLean.GesundheitsAnerkennung.Gemeinsam
 # Anerkennung ausländischer Ausbildungen in der Musiktherapie (§§ 14, 14a, 14b, 14c, 14d, 14e Musiktherapiegesetz)
 
 Fassung: RIS, geltende Fassung am 31. Dezember 2026. Musiktherapiegesetz (MusThG), Gesetzesnummer `20005868`.
-Dokumentnummern: § 14 `NOR40261845`, § 14a `NOR40261846` (beide seit 1. 1. 2025), § 14b `NOR40179914`, § 14c `NOR40179915`,
-§ 14d `NOR40179916` (seit 18. 1. 2016), § 14e `NOR40261847` (seit 1. 1. 2025).
+Dokumentnummern: § 14 (`NOR40261845`), § 14a (`NOR40261846`) (beide seit 1. 1. 2025), § 14b (`NOR40179914`), § 14c (`NOR40179915`),
+§ 14d (`NOR40179916`) (seit 18. 1. 2016), § 14e (`NOR40261847`) (seit 1. 1. 2025).
 
 Zitate (am 31. Dezember 2026 gegen den RIS-Text gelesen):
 * **§ 14 Abs 1a:** „Die Berufsanerkennung ist an die Bedingung der erfolgreichen Absolvierung eines höchstens dreijährigen
@@ -53,6 +53,13 @@ Gesetz; die ordentlichen Gerichte wurden nicht abgefragt. Ein Rechtsprechungssat
 * @nicht-modelliert 20005868/p14c/abs1: Begriff der Eignungsprüfung.
 * @nicht-modelliert 20005868/p14c/abs2: Verzeichnis der Sachgebiete.
 * @nicht-modelliert 20005868/p14d/abs2: Bestätigung mit Unterschrift und Stampiglie.
+* @nicht-modelliert 20005868/p14/abs1b: Begriff des wesentlichen Unterschieds (Wertung, Eingabe).
+* @nicht-modelliert 20005868/p14e/abs2: Verweis; die Funktionen dieses Moduls gelten auch für den partiellen Zugang.
+* @nicht-modelliert 20005868/p14a/abs5/satz1: Recht, die Aussetzung zu beantragen.
+* @nicht-modelliert 20005868/p14a/abs5/satz2: Fortsetzung auf Antrag.
+* @nicht-modelliert 20005868/p14a/abs6/satz1: Nachweis der erfüllten Ausgleichsmaßnahme.
+* @nicht-modelliert 20005868/p14a/abs6/satz2: Antrag auf Eintragung.
+* § 14 Abs 2 (Personen ohne EWR-Staatsangehörigkeit sind gleichgestellt): keine Eingabe der Staatsangehörigkeit.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -87,7 +94,6 @@ inductive Wahl where
   deriving DecidableEq, Repr
 
 /-- § 14 Abs 1 und 1a: Wer wählt bei vorgeschriebener Ausgleichsmaßnahme?
-    @key 20005868/p14/abs1
     @key 20005868/p14/abs1a -/
 def wahlrecht (antrag : Datum) (n : Niveau) : Option Wahl :=
   Berufsanerkennung.abFassung geltungsbeginn2025 antrag
@@ -96,11 +102,19 @@ def wahlrecht (antrag : Datum) (n : Niveau) : Option Wahl :=
       | .b => .nichtGeregelt
       | .c | .d | .e => .antragsteller)
 
+/-- § 14 Abs 1: Anerkennbar ist ein von einer Behörde eines EWR-Staats oder der Schweiz ausgestellter Qualifikationsnachweis,
+    nicht aber einer auf dem Niveau des Art 11 lit a der Richtlinie.
+    @key 20005868/p14/abs1 -/
+def anerkennbar (antrag : Datum) (vonEwrBehoerdeAusgestellt : Bool) (n : Niveau) : Option Bool :=
+  Berufsanerkennung.abFassung geltungsbeginn2025 antrag (vonEwrBehoerdeAusgestellt && decide (n ≠ .a))
+
+example : anerkennbar ⟨2027, 1, 4⟩ true .b = some true ∧ anerkennbar ⟨2027, 1, 4⟩ true .a = some false ∧
+    anerkennbar ⟨2027, 1, 4⟩ false .e = some false := by decide
+
 /-- § 14 Abs 1a Z 1 und 2, Abs 1c: Ist eine Ausgleichsmaßnahme vorzuschreiben? Z 1: wesentlich andere Ausbildungsinhalte.
     Z 2: in Österreich reglementierte Tätigkeiten fehlen im Herkunftsstaat **und** die geforderte Ausbildung dazu ist
     wesentlich anders. Anerkannte Berufspraxis kann den Unterschied ganz ausgleichen (Abs 1c).
-    @key 20005868/p14/abs1c
-    @key 20005868/p14/abs1b -/
+    @key 20005868/p14/abs1c -/
 def ausgleichVorgeschrieben (antrag : Datum) (inhalteWesentlichAnders taetigkeitFehlt ausbildungDazuWesentlichAnders
     ganzAusgeglichen : Wertung) : Option Wertung :=
   Berufsanerkennung.abFassung geltungsbeginn2025 antrag
@@ -139,29 +153,32 @@ def unterlagenVollstaendig (antrag : Datum) (u : Unterlagen) : Option Bool :=
     (u.staatsangehoerigkeit && u.qualifikation && u.gesundheit && u.vertrauenswuerdigkeit && u.keineUntersagung &&
       u.wohnsitzOderZustellungsbevollmaechtigter)
 
-/-- § 14a Abs 3 Satz 1 und 2: Ist die Behörde am Tag `tag` noch in der Frist zur Empfangsbestätigung (ein Monat ab Eingang)?
+/-- § 14a Abs 3 Satz 1: Ist die Behörde am Tag `tag` noch in der Frist zur Empfangsbestätigung (ein Monat ab Eingang)?
     @key 20005868/p14a/abs3/satz1 -/
 def empfangsbestaetigungOffen (eingang tag : Datum) : Option Wertung :=
   Berufsanerkennung.abFassung geltungsbeginn2025 eingang (bestaetigungsfrist eingang tag)
 
 /-- § 14a Abs 3: Ist die Behörde am Tag `tag` noch in der Entscheidungsfrist (vier Monate ab den vollständigen Unterlagen)?
     Die Aufforderung zu beglaubigten Kopien verschiebt den Beginn nicht (Satz 3): `vollstaendig` ist davon unberührt.
-    @key 20005868/p14a/abs3 -/
+    @key 20005868/p14a/abs3/satz2
+    @key 20005868/p14a/abs3/satz3 -/
 def entscheidungOffen (antrag vollstaendig tag : Datum) : Option Wertung :=
   Berufsanerkennung.abFassung geltungsbeginn2025 antrag (entscheidungsfrist vollstaendig tag)
 
 /-- § 14a Abs 5: Aussetzung auf Antrag: neue Nachweise mit dem Fortsetzungsantrag nach mehr als sechs Monaten.
-    @key 20005868/p14a/abs5 -/
+    @key 20005868/p14a/abs5/satz3
+    @key 20005868/p14a/abs5/z1
+    @key 20005868/p14a/abs5/z2 -/
 def neueNachweiseNoetig (antrag aussetzungsantrag fortsetzungsantrag : Datum) : Option Bool :=
   (Berufsanerkennung.abFassung geltungsbeginn2025 antrag (neueNachweise aussetzungsantrag fortsetzungsantrag)).join
 
 /-- § 14a Abs 5 letzter Satz: Ist das Verfahren am Tag `tag` einzustellen (zwei Jahre ab dem Aussetzungsantrag)?
     @key 20005868/p14a/abs5/s1 -/
 def verfahrenEinzustellen (antrag aussetzungsantrag tag : Datum) (fortsetzungsantrag : Option Datum) : Option Wertung :=
-  Berufsanerkennung.abFassung geltungsbeginn2025 antrag (einzustellen aussetzungsantrag tag fortsetzungsantrag)
+  (Berufsanerkennung.abFassung geltungsbeginn2025 antrag (einzustellen aussetzungsantrag tag fortsetzungsantrag)).join
 
 /-- § 14a Abs 6: Berechtigt nach erfüllter Ausgleichsmaßnahme erst mit Eintragung in die Musiktherapeutenliste.
-    @key 20005868/p14a/abs6 -/
+    @key 20005868/p14a/abs6/satz3 -/
 def berechtigtNachAusgleich (antrag : Datum) (eingetragen : Bool) : Option Wertung :=
   Berufsanerkennung.abFassung geltungsbeginn2025 antrag (berechtigtNachAuflage eingetragen)
 
@@ -192,13 +209,15 @@ def lehrgangAusuebungZulaessig (antrag : Datum) (unselbstaendig unterEigenverant
   Berufsanerkennung.abFassung geltungsbeginn2016 antrag
     (Wertung.und (Wertung.ofBool (unselbstaendig && unterEigenverantwortlich && anOderMitEinrichtung)) .offen)
 
-/-- § 14b Abs 4: Nur Tätigkeiten in unmittelbarem Zusammenhang mit den zu erlernenden Kompetenzen (notwendig), mit
-    abgezeichneten und der Einrichtung vorgelegten Aufzeichnungen.
+/-- § 14b Abs 4 Satz 1: Nur Tätigkeiten in unmittelbarem Zusammenhang mit den zu erlernenden Kompetenzen (notwendig).
     @key 20005868/p14b/abs4 -/
-def lehrgangTaetigkeit (antrag : Datum) (unmittelbarerZusammenhang : Wertung) (gefuehrt abgezeichnet vorgelegt : Bool) :
-    Option Wertung :=
-  Berufsanerkennung.abFassung geltungsbeginn2016 antrag
-    (Wertung.und unmittelbarerZusammenhang (Wertung.und (Wertung.ofBool (gefuehrt && abgezeichnet && vorgelegt)) .offen))
+def lehrgangTaetigkeit (antrag : Datum) (unmittelbarerZusammenhang : Wertung) : Option Wertung :=
+  Berufsanerkennung.abFassung geltungsbeginn2016 antrag (Wertung.und unmittelbarerZusammenhang .offen)
+
+/-- § 14b Abs 4 Satz 2: Aufzeichnungen führen, abzeichnen lassen und **nach Abschluss** des Lehrgangs vorlegen. Eine Folge
+    für die Zulässigkeit der Tätigkeit nennt der Text nicht. -/
+def lehrgangAufzeichnungenGenuegen (antrag : Datum) (abgeschlossen gefuehrt abgezeichnet vorgelegt : Bool) : Option Bool :=
+  Berufsanerkennung.abFassung geltungsbeginn2016 antrag (gefuehrt && abgezeichnet && (!abgeschlossen || vorgelegt))
 
 /-- § 14d Abs 1: Darf nach `fehlversuche` mit „nicht bestanden“ beurteilten Antritten nochmals angetreten werden
     (höchstens zwei Wiederholungen)?
@@ -210,8 +229,7 @@ def nochEinAntritt (antrag : Datum) (fehlversuche : Nat) : Option Bool :=
 
 /-- § 14e Abs 1: Partieller Zugang nur zur **mitverantwortlichen** Berufsausübung, bei uneingeschränkter Qualifikation im
     Teilgebiet und allen drei Voraussetzungen.
-    @key 20005868/p14e/abs1
-    @key 20005868/p14e/abs2 -/
+    @key 20005868/p14e/abs1 -/
 def partiellerZugangMitverantwortlich (antrag : Datum) (qualifiziertOhneEinschraenkung ganzeAusbildungNoetig trennbar
     keineZwingendenGruende : Wertung) : Option Wertung :=
   Berufsanerkennung.abFassung geltungsbeginn2025 antrag
@@ -282,9 +300,10 @@ example : lehrgangZustimmungZuErteilen ⟨2027, 1, 4⟩ .ja .ja = some .ja ∧
     lehrgangZustimmungZuErteilen ⟨2016, 1, 17⟩ .ja .ja = none := by decide
 example : lehrgangAusuebungZulaessig ⟨2027, 1, 4⟩ true true true = some .offen ∧
     lehrgangAusuebungZulaessig ⟨2027, 1, 4⟩ true false true = some .nein := by decide
-example : lehrgangTaetigkeit ⟨2027, 1, 4⟩ .nein true true true = some .nein ∧
-    lehrgangTaetigkeit ⟨2027, 1, 4⟩ .ja true true true = some .offen ∧
-    lehrgangTaetigkeit ⟨2027, 1, 4⟩ .ja true false true = some .nein := by decide
+example : lehrgangTaetigkeit ⟨2027, 1, 4⟩ .nein = some .nein ∧ lehrgangTaetigkeit ⟨2027, 1, 4⟩ .ja = some .offen := by
+  decide
+example : lehrgangAufzeichnungenGenuegen ⟨2027, 1, 4⟩ false true true false = some true ∧
+    lehrgangAufzeichnungenGenuegen ⟨2027, 1, 4⟩ true true true false = some false := by decide
 example : nochEinAntritt ⟨2027, 1, 4⟩ 2 = some true ∧ nochEinAntritt ⟨2027, 1, 4⟩ 3 = some false := by decide
 example : partiellerZugangMitverantwortlich ⟨2027, 1, 4⟩ .ja .ja .ja .ja = some .ja ∧
     partiellerZugangMitverantwortlich ⟨2027, 1, 4⟩ .ja .ja .nein .ja = some .nein := by decide

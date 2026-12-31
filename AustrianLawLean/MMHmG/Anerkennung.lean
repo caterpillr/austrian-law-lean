@@ -3,8 +3,8 @@ import AustrianLawLean.GesundheitsAnerkennung.Gemeinsam
 /-!
 # Anerkennung ausländischer Qualifikationen als medizinischer Masseur, Heilmasseur und für Lehraufgaben (§§ 10, 39, 40 MMHmG)
 
-Fassung: RIS, geltende Fassung am 31. Dezember 2026. Medizinischer Masseur- und Heilmasseurgesetz (MMHmG), Gesetzesnummer
-`20002351`. Dokumentnummern: § 10 `NOR40179781`, § 39 `NOR40179784`, § 40 `NOR40179785` (jeweils seit 18. 1. 2016).
+Fassung: RIS, geltende Fassung am 31. Dezember 2026. Medizinischer Masseur- und Heilmasseurgesetz (MMHmG),
+Gesetzesnummer `20002351`. Dokumentnummern: § 10 (`NOR40179781`), § 39 (`NOR40179784`), § 40 (`NOR40179785`) (jeweils seit 18. 1. 2016).
 
 Zitate (am 31. Dezember 2026 gegen den RIS-Text gelesen):
 * **§ 10 Abs 5:** „Die Wahl zwischen dem Anpassungslehrgang und der Eignungsprüfung steht dem Antragsteller zu.“
@@ -20,6 +20,9 @@ Nr. 8/2016). Frühere Fassungen sind nicht modelliert.
 
 ## Lesarten
 
+* **Gleichwertigkeit und Ausgleichsmaßnahme.** § 10 Abs 1 erteilt die Anerkennung, „sofern“ die Qualifikation gleichwertig
+  ist; Abs 5 ist als Weg gelesen, der sie trotz wesentlicher Unterschiede ermöglicht. `wesentlichVerschieden` schließt die
+  durch Berufserfahrung erworbenen Kenntnisse schon ein.
 * **Anwendung des § 10 auf Heilmasseure und Lehraufgaben.** § 39 Abs 3 und § 40 Abs 3 wenden § 10 Abs 2 und 5 bis 13 an.
   Wo § 10 vom „medizinischen Masseur“ spricht, ist im Modell der jeweilige Beruf gemeint.
 * **Keine Gleichwertigkeit in § 39 Abs 1.** Anders als § 10 Abs 1 verlangt § 39 Abs 1 keine Gleichwertigkeit; die Regel über
@@ -36,6 +39,10 @@ Gesetz; die ordentlichen Gerichte wurden nicht abgefragt. Ein Rechtsprechungssat
 * @nicht-modelliert 20002351/p10/abs7: Begriff der Eignungsprüfung.
 * @nicht-modelliert 20002351/p10/abs8: Verordnungsermächtigung.
 * @nicht-modelliert 20002351/p10/abs13: Amtshilfe.
+* @nicht-modelliert 20002351/p10/abs10/satz3: Anwendung des § 6 Dienstleistungsgesetz.
+* @nicht-modelliert 20002351/p10/abs11/satz1: Recht, die Aussetzung zu beantragen.
+* @nicht-modelliert 20002351/p10/abs11/satz2: Fortsetzung auf Antrag.
+* @nicht-modelliert 20002351/p10/abs12/satz2: Unterrichtung und Überprüfung der Meldung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -79,8 +86,8 @@ def wahlBeimAntragsteller (antrag : Datum) : Option Bool := Berufsanerkennung.ab
 
 /-- § 10 Abs 2: Drittlanddiplom: Berechtigung in einem EWR-Staat oder der Schweiz und drei Jahre ausgeübter Beruf dort.
     @key 20002351/p10/abs2 -/
-def drittlanddiplom (antrag : Datum) (berechtigtDort : Wertung) (monateAusgeuebt : Nat) : Option Wertung :=
-  Berufsanerkennung.abFassung geltungsbeginn antrag (drittlandGleichgestellt berechtigtDort monateAusgeuebt)
+def drittlanddiplom (antrag : Datum) (berechtigtDort : Wertung) (monateBescheinigt : Nat) : Option Wertung :=
+  Berufsanerkennung.abFassung geltungsbeginn antrag (drittlandGleichgestellt berechtigtDort monateBescheinigt)
 
 /-- § 10 Abs 5: Ein Anpassungslehrgang darf höchstens drei Jahre dauern. -/
 def lehrgangZulaessigLang (antrag : Datum) (monate : Nat) : Option Bool :=
@@ -98,10 +105,10 @@ inductive Aufsicht where
     physiotherapeutischen Dienstes oder eines entsprechend qualifizierten Arztes; bei fachlicher Erforderlichkeit mit
     Zusatzausbildung; bewertet.
     @key 20002351/p10/abs6 -/
-def lehrgangOrdnungsgemaess (antrag : Datum) (aufsicht : Aufsicht) (zusatzausbildungErforderlich zusatzausbildungDabei
-    bewertet : Bool) : Option Bool :=
+def lehrgangOrdnungsgemaess (antrag : Datum) (aufsicht : Aufsicht) (inOesterreich zusatzausbildungErforderlich
+    zusatzausbildungDabei bewertet : Bool) : Option Bool :=
   Berufsanerkennung.abFassung geltungsbeginn antrag
-    (aufsicht != .sonstige && (!zusatzausbildungErforderlich || zusatzausbildungDabei) && bewertet)
+    (inOesterreich && aufsicht != .sonstige && (!zusatzausbildungErforderlich || zusatzausbildungDabei) && bewertet)
 
 /-- Die Nachweise des § 10 Abs 9. -/
 structure Unterlagen where
@@ -124,7 +131,7 @@ def nachweiseFrisch (antrag gesundheit vertrauen vorlage : Datum) : Option Wertu
   Berufsanerkennung.abFassung geltungsbeginn antrag (PsychThG.Anerkennung.nachweiseFrisch gesundheit vertrauen vorlage)
 
 /-- § 10 Abs 10: Empfangsbestätigung binnen eines Monats ab Eingang.
-    @key 20002351/p10/abs10 -/
+    @key 20002351/p10/abs10/satz1 -/
 def empfangsbestaetigungOffen (eingang tag : Datum) : Option Wertung :=
   Berufsanerkennung.abFassung geltungsbeginn eingang (bestaetigungsfrist eingang tag)
 
@@ -134,17 +141,19 @@ def entscheidungOffen (antrag vollstaendig tag : Datum) : Option Wertung :=
   Berufsanerkennung.abFassung geltungsbeginn antrag (entscheidungsfrist vollstaendig tag)
 
 /-- § 10 Abs 11: Neue Nachweise mit dem Fortsetzungsantrag nach einer Aussetzung von mehr als sechs Monaten.
-    @key 20002351/p10/abs11 -/
+    @key 20002351/p10/abs11/satz3
+    @key 20002351/p10/abs11/z1
+    @key 20002351/p10/abs11/z2 -/
 def neueNachweiseNoetig (antrag aussetzungsantrag fortsetzungsantrag : Datum) : Option Bool :=
   (Berufsanerkennung.abFassung geltungsbeginn antrag (neueNachweise aussetzungsantrag fortsetzungsantrag)).join
 
 /-- § 10 Abs 11 letzter Satz: Ist das Verfahren am Tag `tag` einzustellen?
     @key 20002351/p10/abs11/s1 -/
 def verfahrenEinzustellen (antrag aussetzungsantrag tag : Datum) (fortsetzungsantrag : Option Datum) : Option Wertung :=
-  Berufsanerkennung.abFassung geltungsbeginn antrag (einzustellen aussetzungsantrag tag fortsetzungsantrag)
+  (Berufsanerkennung.abFassung geltungsbeginn antrag (einzustellen aussetzungsantrag tag fortsetzungsantrag)).join
 
 /-- § 10 Abs 12: Meldung gefälschter Nachweise binnen drei Tagen ab der rechtskräftigen gerichtlichen Entscheidung.
-    @key 20002351/p10/abs12 -/
+    @key 20002351/p10/abs12/satz1 -/
 def meldungOffen (antrag rechtskraft tag : Datum) : Option Wertung :=
   Berufsanerkennung.abFassung geltungsbeginn antrag (meldefrist rechtskraft tag)
 
@@ -159,8 +168,8 @@ theorem lehraufgaben_nur_als_heilmasseur (antrag : Datum) (h : Datum.le geltungs
   simp [ausgang, Berufsanerkennung.abFassung, h]
 
 /-- Andere als die in § 10 Abs 6 genannten Personen können den Anpassungslehrgang nicht verantworten. -/
-theorem aufsicht_nur_qualifiziert (antrag : Datum) (h : Datum.le geltungsbeginn antrag = true) (e d b : Bool) :
-    lehrgangOrdnungsgemaess antrag .sonstige e d b = some false := by
+theorem aufsicht_nur_qualifiziert (antrag : Datum) (h : Datum.le geltungsbeginn antrag = true) (o e d b : Bool) :
+    lehrgangOrdnungsgemaess antrag .sonstige o e d b = some false := by
   simp [lehrgangOrdnungsgemaess, Berufsanerkennung.abFassung, h]
 
 example : ausgang .medizinischerMasseur ⟨2027, 1, 4⟩ false .ja = some (some .mitAusgleich) ∧
@@ -172,8 +181,8 @@ example : ausgang .lehraufgaben ⟨2027, 1, 4⟩ false .nein = some none :=
 example : drittlanddiplom ⟨2027, 1, 4⟩ .ja 36 = some .ja ∧ drittlanddiplom ⟨2027, 1, 4⟩ .nein 36 = some .nein := by decide
 example : lehrgangZulaessigLang ⟨2027, 1, 4⟩ 36 = some true ∧ lehrgangZulaessigLang ⟨2027, 1, 4⟩ 37 = some false := by
   decide
-example : lehrgangOrdnungsgemaess ⟨2027, 1, 4⟩ .physiotherapeutischerDienst false false true = some true ∧
-    lehrgangOrdnungsgemaess ⟨2027, 1, 4⟩ .qualifizierterArzt true false true = some false := by decide
+example : lehrgangOrdnungsgemaess ⟨2027, 1, 4⟩ .physiotherapeutischerDienst true false false true = some true ∧
+    lehrgangOrdnungsgemaess ⟨2027, 1, 4⟩ .qualifizierterArzt true true false true = some false := by decide
 example : unterlagenVollstaendig ⟨2027, 1, 4⟩ ⟨true, true, true, true, true, true⟩ = some true ∧
     unterlagenVollstaendig ⟨2027, 1, 4⟩ ⟨true, true, true, true, true, false⟩ = some false := by decide
 example : nachweiseFrisch ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ ⟨2027, 4, 4⟩ = some .ja := by decide +kernel
@@ -188,7 +197,7 @@ example : verfahrenEinzustellen ⟨2027, 1, 4⟩ ⟨2027, 1, 15⟩ ⟨2029, 1, 1
 example : meldungOffen ⟨2027, 1, 4⟩ ⟨2027, 4, 1⟩ ⟨2027, 4, 5⟩ = some .ja ∧
     meldungOffen ⟨2027, 1, 4⟩ ⟨2027, 4, 1⟩ ⟨2027, 4, 6⟩ = some .nein := by decide +kernel
 
-example : lehrgangOrdnungsgemaess ⟨2027, 1, 4⟩ .sonstige false false true = some false :=
-  aufsicht_nur_qualifiziert ⟨2027, 1, 4⟩ (by decide) false false true
+example : lehrgangOrdnungsgemaess ⟨2027, 1, 4⟩ .sonstige true false false true = some false :=
+  aufsicht_nur_qualifiziert ⟨2027, 1, 4⟩ (by decide) true false false true
 
 end AustrianLawLean.MMHmG.Anerkennung

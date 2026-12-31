@@ -70,8 +70,8 @@ def entscheidungsfrist (vollstaendig tag : Datum) : Wertung :=
 def meldefrist (rechtskraft tag : Datum) : Wertung :=
   Berufsanerkennung.verfahrensfrist rechtskraft (rechtskraft.plusTage 3) tag
 
-/-- Aussetzung: Neue Nachweise zur Gesundheit und Vertrauenswürdigkeit (und bei Änderungen zur Staatsangehörigkeit und zum
-    Wohnsitz) sind mit dem Fortsetzungsantrag nur vorzulegen, wenn die Aussetzung länger als sechs Monate gedauert hat.
+/-- Aussetzung: Neue Nachweise zur Gesundheit und Vertrauenswürdigkeit (und bei Änderungen die weiteren vom Gesetz genannten)
+    sind mit dem Fortsetzungsantrag nur vorzulegen, wenn die Aussetzung länger als sechs Monate gedauert hat.
     `none`: der Fortsetzungsantrag liegt vor dem Aussetzungsantrag (unmögliche Eingabe). -/
 def neueNachweise (aussetzungsantrag fortsetzungsantrag : Datum) : Option Bool :=
   if Datum.lt fortsetzungsantrag aussetzungsantrag then none
@@ -83,16 +83,20 @@ def fortsetzungRechtzeitig (aussetzungsantrag antrag : Datum) : Wertung :=
     (Datum.plusJahre ⟨2020, 5, 1⟩ 2) antrag
 
 /-- Ist das ausgesetzte Verfahren am Tag `tag` formlos einzustellen? `antrag` ist der Tag des Fortsetzungsantrags
-    (`none`: keiner). Ein Antrag nach dem Prüftag zählt am Prüftag noch nicht. -/
-def einzustellen (aussetzungsantrag tag : Datum) (antrag : Option Datum) : Wertung :=
+    (`none`: keiner). Ein Antrag nach dem Prüftag zählt am Prüftag noch nicht. `none` als Ergebnis: der Fortsetzungsantrag
+    liegt vor dem Aussetzungsantrag (unmögliche Eingabe). -/
+def einzustellen (aussetzungsantrag tag : Datum) (antrag : Option Datum) : Option Wertung :=
   match antrag with
-  | some a => (fortsetzungRechtzeitig aussetzungsantrag (if Datum.lt tag a then tag else a)).nicht
-  | none => (fortsetzungRechtzeitig aussetzungsantrag tag).nicht
+  | some a =>
+    if Datum.lt a aussetzungsantrag then none
+    else some (fortsetzungRechtzeitig aussetzungsantrag (if Datum.lt tag a then tag else a)).nicht
+  | none => some (fortsetzungRechtzeitig aussetzungsantrag tag).nicht
 
 /-! ## Nostrifikation -/
 
-/-- Der Reisepass ist vorzulegen, außer bei Personen, denen Asyl gewährt wurde. -/
-def reisepassNoetig (asylGewaehrt : Bool) : Bool := !asylGewaehrt
+/-- Der Reisepass ist vorzulegen, außer bei Personen, denen Asyl nach dem Asylgesetz 1997 gewährt wurde. `asylGewaehrt` ist
+    eine Wertung: Ob Asyl nach einem späteren Asylgesetz genügt, sagt der Text nicht (dann `offen`). -/
+def reisepassNoetig (asylGewaehrt : Wertung) : Wertung := asylGewaehrt.nicht
 
 /-- Von den Nachweisen zur Gleichwertigkeit und zu den Lehrveranstaltungen kann abgesehen werden, wenn glaubhaft gemacht
     wird, dass die Urkunden nicht beigebracht werden können, **und** die vorgelegten Urkunden für die Entscheidung
@@ -123,10 +127,11 @@ def gleichwertigkeit (nachAusbildung erfahrungDecktAlles : Wertung) : Gleichwert
 def drittlandUrkundeGilt (festgestellt bedingungenVorgeschrieben bedingungenErfuellt : Bool) : Bool :=
   festgestellt && (!bedingungenVorgeschrieben || bedingungenErfuellt)
 
-/-- Berufsausübung nach Anerkennung mit Ausgleichsmaßnahme oder nach Nostrifikation: „Die Berechtigung entsteht erst mit
-    der Eintragung.“ Ohne Eintragung `nein`; mit Eintragung `offen`, weil die übrigen Voraussetzungen hier nicht geprüft sind. -/
-def berechtigtNachAuflage (eingetragen : Bool) : Wertung :=
-  Wertung.und (Wertung.ofBool eingetragen) .offen
+/-- Berufsausübung nach Anerkennung mit Ausgleichsmaßnahme oder nach Nostrifikation: Die Berechtigung entsteht erst mit
+    Eintragung. Eingetragen sein muss die **Erfüllung** (eine eingetragene Nichterfüllung zählt nicht). Ohne sie `nein`, mit
+    ihr `offen`, weil die übrigen Voraussetzungen hier nicht geprüft sind. -/
+def berechtigtNachAuflage (erfuellungEingetragen : Bool) : Wertung :=
+  Wertung.und (Wertung.ofBool erfuellungEingetragen) .offen
 
 instance : Verfeinerbar Gleichwertigkeit := Verfeinerbar.flach Gleichwertigkeit.offen
 
@@ -171,7 +176,7 @@ example : gleichwertigkeit .offen .offen = .offen ∨ gleichwertigkeit .offen .o
   gleichwertigkeit_monoton (.offen, .offen) (.ja, .nein) ⟨Or.inl rfl, Or.inl rfl⟩
 
 /-- Ohne Asyl ist der Reisepass vorzulegen, mit Asyl nicht. -/
-example : reisepassNoetig false = true ∧ reisepassNoetig true = false := by decide
+example : reisepassNoetig .nein = .ja ∧ reisepassNoetig .ja = .nein ∧ reisepassNoetig .offen = .offen := by decide
 
 example : drittlandGleichgestellt .ja 36 = .ja ∧ drittlandGleichgestellt .ja 35 = .nein ∧
     drittlandGleichgestellt .offen 36 = .offen ∧ drittlandGleichgestellt .offen 35 = .nein := by decide
@@ -198,11 +203,13 @@ example : meldefrist ⟨2027, 4, 1⟩ ⟨2027, 4, 5⟩ = .ja ∧ meldefrist ⟨2
 example : neueNachweise ⟨2027, 1, 15⟩ ⟨2027, 7, 15⟩ = some false ∧ neueNachweise ⟨2027, 1, 15⟩ ⟨2027, 7, 16⟩ = some true ∧
     neueNachweise ⟨2027, 1, 15⟩ ⟨2027, 1, 14⟩ = none := by decide +kernel
 -- Zwei Jahre ab 15. Jänner 2027 enden am Montag, dem 15. Jänner 2029.
-example : einzustellen ⟨2027, 1, 15⟩ ⟨2029, 1, 15⟩ none = .nein ∧ einzustellen ⟨2027, 1, 15⟩ ⟨2029, 1, 16⟩ none = .ja ∧
-    einzustellen ⟨2027, 1, 15⟩ ⟨2030, 1, 1⟩ (some ⟨2029, 1, 15⟩) = .nein ∧
-    einzustellen ⟨2027, 1, 15⟩ ⟨2030, 1, 1⟩ (some ⟨2029, 1, 16⟩) = .ja := by decide +kernel
+example : einzustellen ⟨2027, 1, 15⟩ ⟨2029, 1, 15⟩ none = some .nein ∧
+    einzustellen ⟨2027, 1, 15⟩ ⟨2029, 1, 16⟩ none = some .ja ∧
+    einzustellen ⟨2027, 1, 15⟩ ⟨2030, 1, 1⟩ (some ⟨2029, 1, 15⟩) = some .nein ∧
+    einzustellen ⟨2027, 1, 15⟩ ⟨2030, 1, 1⟩ (some ⟨2029, 1, 16⟩) = some .ja ∧
+    einzustellen ⟨2027, 1, 15⟩ ⟨2029, 1, 16⟩ (some ⟨2027, 1, 14⟩) = none := by decide +kernel
 -- Frühjahr 2020: Der Zweijahreszeitraum ab dem 2. April 2018 berührt die Zeit des COVID-19-VwBG, danach ist offen.
-example : einzustellen ⟨2018, 4, 2⟩ ⟨2020, 4, 15⟩ none = .offen ∧ einzustellen ⟨2018, 4, 2⟩ ⟨2023, 1, 2⟩ none = .ja := by
+example : einzustellen ⟨2018, 4, 2⟩ ⟨2020, 4, 15⟩ none = some .offen ∧ einzustellen ⟨2018, 4, 2⟩ ⟨2023, 1, 2⟩ none = some .ja := by
   decide +kernel
 
 /-- Ergebnis eines Antrags auf Anerkennung (SanG § 18, MMHmG § 10). -/

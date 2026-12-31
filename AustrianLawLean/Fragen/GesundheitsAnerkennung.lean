@@ -24,7 +24,7 @@ open AustrianLawLean.GesundheitsAnerkennung
 theorem frage_sanitaeter_wahl : AustrianLawLean.SanG.Anerkennung.wahlBeimAntragsteller ⟨2027, 1, 4⟩ = some true := by decide
 
 /-- **Frage:** Sie haben außerhalb der EU eine Massageausbildung gemacht und ein Land der EU hat Ihnen erlaubt, dort als medizinischer
-    Masseur zu arbeiten. Sie haben dort erst zwei Jahre gearbeitet. Gilt Ihr Abschluss in Österreich wie einer aus der EU?
+    Masseur zu arbeiten. Dieses Land bescheinigt Ihnen aber erst zwei Jahre Arbeit dort. Gilt Ihr Abschluss in Österreich wie einer aus der EU?
     **Antwort:** Nein. Es braucht drei Jahre Berufsausübung in diesem Staat (§ 10 Abs 2 MMHmG). Annahme: Antrag im Jänner 2027. -/
 theorem frage_masseur_drittland :
     AustrianLawLean.MMHmG.Anerkennung.drittlanddiplom ⟨2027, 1, 4⟩ .ja 24 = some .nein := by decide
@@ -36,25 +36,26 @@ theorem frage_lehraufgaben :
     AustrianLawLean.MMHmG.Anerkennung.ausgang .lehraufgaben ⟨2027, 1, 4⟩ false .nein = some none := by decide
 
 /-- **Frage:** Ihre Massageausbildung aus dem Ausland wurde in Österreich nostrifiziert, aber mit Ergänzungsprüfungen, die Sie bestanden haben.
-    Dürfen Sie schon arbeiten, bevor das im Bescheid eingetragen ist?
+    Dürfen Sie schon als medizinischer Masseur arbeiten, bevor die bestandenen Prüfungen im Bescheid eingetragen sind?
     **Antwort:** Nein. Die Berechtigung entsteht erst mit der Eintragung (§ 13 Abs 3 MMHmG). Annahme: Antrag im Jänner 2027. -/
 theorem frage_masseur_eintragung :
     AustrianLawLean.MMHmG.Nostrifikation.berechtigtNachBedingungen ⟨2027, 1, 4⟩ false = some .nein := by decide
 
 /-- **Frage:** Sie haben Musiktherapie in einem anderen EU-Staat studiert, wollen ihn in Österreich anerkennen lassen, und Ihr Abschluss liegt auf dem höchsten Niveau (Master oder
     gleichwertig). Dürfen Sie wählen, ob Sie fehlende Inhalte durch einen Anpassungslehrgang oder eine Eignungsprüfung nachholen?
-    **Antwort:** Ja, wenn Ihnen überhaupt eine Ausgleichsmaßnahme vorgeschrieben wird: Dann haben Sie die Wahl (§ 14a MusThG).
+    **Antwort:** Ja, wenn Ihnen überhaupt eine Ausgleichsmaßnahme vorgeschrieben wird: Dann haben Sie die Wahl (§ 14 Abs 1a MusThG).
     Annahme: Antrag im Jänner 2027, Niveau e. -/
 theorem frage_musiktherapie_wahl :
     AustrianLawLean.MusThG.Anerkennung.wahlrecht ⟨2027, 1, 4⟩ .e = some .antragsteller := by decide
 
-/-- **Frage:** Sie bitten in Österreich um Anerkennung Ihrer Ausbildung als Sanitäter. Muss das Ministerium innerhalb eines Monats bestätigen, dass Ihre
+/-- **Frage:** Sie bitten in Österreich um Anerkennung Ihrer in einem anderen EU-Staat erworbenen Ausbildung als Sanitäter. Muss das Ministerium innerhalb eines Monats bestätigen, dass Ihre
     Unterlagen angekommen sind?
     **Antwort:** Ja (§ 18 Abs 10 SanG). Am 1. April 2027 läuft die Frist für Unterlagen vom 1. März noch, am 2. April nicht mehr. Für Fristen, die im Frühjahr
-    2020 liefen, gilt eine eigene Unterbrechung. -/
+    2020 liefen, gilt eine eigene Unterbrechung; dort lässt das Modell die Antwort offen. -/
 theorem frage_sanitaeter_bestaetigung :
     AustrianLawLean.SanG.Anerkennung.empfangsbestaetigungOffen ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = some .ja ∧
-      AustrianLawLean.SanG.Anerkennung.empfangsbestaetigungOffen ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = some .nein := by
+      AustrianLawLean.SanG.Anerkennung.empfangsbestaetigungOffen ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = some .nein ∧
+      AustrianLawLean.SanG.Anerkennung.empfangsbestaetigungOffen ⟨2020, 3, 16⟩ ⟨2020, 5, 20⟩ = some .offen := by
   decide +kernel
 
 /-- **Frage:** Sie wohnen nicht in Österreich und haben sich auch nirgends in Österreich beworben, haben aber im Ausland eine
@@ -63,12 +64,12 @@ theorem frage_sanitaeter_bestaetigung :
 theorem frage_sanitaeter_antrag :
     AustrianLawLean.SanG.Nostrifikation.antragsberechtigt ⟨2027, 1, 4⟩ false false true = some false := by decide
 
-/-- **Frage:** Sie sind als Flüchtling anerkannt und haben keinen Reisepass. Fehlt Ihnen damit für die Nostrifikation einer
+/-- **Frage:** Ihnen wurde in Österreich Asyl nach dem Asylgesetz 1997 gewährt, und Sie haben keinen Reisepass. Fehlt Ihnen damit für die Nostrifikation einer
     Massageausbildung in Österreich ein Pflichtnachweis?
-    **Antwort:** Nein, der Reisepass entfällt (§ 12 Abs 5 MMHmG). Die übrigen Nachweise brauchen Sie trotzdem. Annahme: Antrag im
+    **Antwort:** Nein, der Reisepass entfällt (§ 12 Abs 5 MMHmG). Für die übrigen Nachweise gelten eigene Regeln. Annahme: Antrag im
     Jänner 2027, Asyl gewährt, alle übrigen Nachweise vorgelegt. -/
 theorem frage_masseur_reisepass :
-    AustrianLawLean.MMHmG.Nostrifikation.unterlagenVollstaendig ⟨2027, 1, 4⟩ true ⟨false, true, true, true, true⟩ .nein =
+    AustrianLawLean.MMHmG.Nostrifikation.unterlagenVollstaendig ⟨2027, 1, 4⟩ .ja ⟨false, true, true, true, true⟩ .nein false false =
       some .ja := by
   decide
 

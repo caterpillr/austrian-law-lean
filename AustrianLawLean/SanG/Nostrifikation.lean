@@ -4,7 +4,7 @@ import AustrianLawLean.GesundheitsAnerkennung.Gemeinsam
 # Nostrifikation einer ausländischen Ausbildung als Sanitäterin oder Sanitäter (§§ 19, 20, 21 SanG)
 
 Fassung: RIS, geltende Fassung am 31. Dezember 2026. Sanitätergesetz (SanG), Gesetzesnummer `20001744`.
-Dokumentnummern: § 19 `NOR40097369` (seit 20. 10. 2007), § 20 `NOR40161802` (seit 25. 4. 2014), § 21 `NOR40027462` (seit
+Dokumentnummern: § 19 (`NOR40097369`) (seit 20. 10. 2007), § 20 (`NOR40161802`) (seit 25. 4. 2014), § 21 (`NOR40027462`) (seit
 1. 7. 2002).
 
 Zitate (am 31. Dezember 2026 gegen den RIS-Text gelesen):
@@ -24,6 +24,8 @@ für am jeweiligen Beginn anhängige Verfahren wurde nicht gefunden.
 
 ## Lesarten
 
+* **Asyl.** Der Text nennt Asyl nach dem Asylgesetz 1997. `asylGewaehrt` ist eine Wertung; ob Asyl nach einem späteren
+  Asylgesetz genügt, lässt das Modell offen.
 * **Berufserfahrung.** „sofern diese fehlende Inhalte abdeckt“ kann sich auf einzelne Inhalte beziehen; `erfahrungDecktAlles`
   meint, dass alle fehlenden Inhalte gedeckt sind. Deckt die Erfahrung nur einen Teil, bleibt die Bedingung für den Rest:
   `mitBedingungen`.
@@ -76,15 +78,15 @@ structure Unterlagen where
   lehrveranstaltungen : Bool
   abschlussurkunde : Bool
 
-/-- § 20 Abs 2 und 4: Sind die Nachweise vollständig? Der Reisepass entfällt für anerkannte Flüchtlinge. Ein Verzicht auf
-    Z 3 und 4 ist Ermessen (`unterlagenVerzichtbar`) und hier nicht abgezogen: Fehlt einer davon, ist das Ergebnis `offen`,
-    wenn der Verzicht nicht ausgeschlossen ist.
+/-- § 20 Abs 2 und 4: Sind die Nachweise vollständig? Der Reisepass entfällt bei gewährtem Asyl. Fehlt Z 3 oder 4, ist die
+    Verzichtsentscheidung (`verzicht`, § 20 Abs 5) maßgeblich.
     @key 20001744/p20/abs2
     @key 20001744/p20/abs4 -/
-def unterlagenVollstaendig (antrag : Datum) (asylGewaehrt : Bool) (u : Unterlagen)
+def unterlagenVollstaendig (antrag : Datum) (asylGewaehrt : Wertung) (u : Unterlagen)
     (verzicht : Wertung) : Option Wertung :=
   Berufsanerkennung.abFassung geltungsbeginn20 antrag
-    (Wertung.und (Wertung.ofBool ((!reisepassNoetig asylGewaehrt || u.reisepass) && u.wohnsitzOderBewerbung && u.abschlussurkunde))
+    (Wertung.und (Wertung.und (Wertung.oder (Wertung.ofBool u.reisepass) (reisepassNoetig asylGewaehrt).nicht)
+        (Wertung.ofBool (u.wohnsitzOderBewerbung && u.abschlussurkunde)))
       (if u.vergleichbarkeit && u.lehrveranstaltungen then .ja else verzicht))
 
 /-- § 20 Abs 5: Kann von den Nachweisen nach Abs 2 Z 3 und 4 abgesehen werden? Beide Voraussetzungen sind nötig; die
@@ -103,14 +105,18 @@ def ergebnis (antrag : Datum) (nachAusbildung erfahrungDecktAlles : Wertung) : O
 /-- § 20 Abs 8: Die Nostrifikation ist an eine oder beide Bedingungen zu knüpfen (Ergänzungsprüfung, Praktikum); eine
     Entscheidung ohne eine der beiden ist keine Bedingung.
     @key 20001744/p20/abs8/satz1 -/
-def bedingungZulaessig (antrag : Datum) (ergaenzungspruefung praktikum : Bool) : Option Bool :=
-  Berufsanerkennung.abFassung geltungsbeginn20 antrag (ergaenzungspruefung || praktikum)
+def bedingungZulaessig (antrag : Datum) (g : Gleichwertigkeit) (ergaenzungspruefung praktikum : Bool) : Option Bool :=
+  (Berufsanerkennung.abFassung geltungsbeginn20 antrag
+    (if g = .mitBedingungen then some (ergaenzungspruefung || praktikum) else none)).join
 
-/-- § 19: Gilt die ausländische Urkunde als Qualifikationsnachweis?
+/-- § 19: Gilt die ausländische Urkunde als Qualifikationsnachweis? Für Urkunden, die unter die
+    EWR-Regel fallen, sagt die Bestimmung nichts (`none`).
     @key 20001744/p19 -/
-def urkundeGilt (antrag : Datum) (festgestellt bedingungenVorgeschrieben bedingungenErfuellt : Bool) : Option Bool :=
-  Berufsanerkennung.abFassung geltungsbeginn19 antrag
-    (drittlandUrkundeGilt festgestellt bedingungenVorgeschrieben bedingungenErfuellt)
+def urkundeGilt (antrag : Datum) (faelltUnterEwrRegel festgestellt bedingungenVorgeschrieben bedingungenErfuellt : Bool) :
+    Option Bool :=
+  (Berufsanerkennung.abFassung geltungsbeginn19 antrag
+    (if faelltUnterEwrRegel then none
+     else some (drittlandUrkundeGilt festgestellt bedingungenVorgeschrieben bedingungenErfuellt))).join
 
 /-- § 21 Abs 3: Die Berechtigung entsteht erst mit der Eintragung.
     @key 20001744/p21/abs3 -/
@@ -126,9 +132,9 @@ theorem ohne_wohnsitz_und_bewerbung_nicht (antrag : Datum) (h : Datum.le geltung
 
 /-- Ohne Asyl kommt ohne Reisepass keine vollständige Unterlage zustande. -/
 theorem reisepass_ohne_asyl (antrag : Datum) (h : Datum.le geltungsbeginn20 antrag = true) (u : Unterlagen) (w : Wertung)
-    (hr : u.reisepass = false) : unterlagenVollstaendig antrag false u w = some .nein := by
-  cases w <;> simp [unterlagenVollstaendig, Berufsanerkennung.abFassung, h, reisepassNoetig, hr, Wertung.und,
-    Wertung.ofBool]
+    (hr : u.reisepass = false) : unterlagenVollstaendig antrag .nein u w = some .nein := by
+  cases w <;> simp [unterlagenVollstaendig, Berufsanerkennung.abFassung, h, reisepassNoetig, hr, Wertung.und, Wertung.oder,
+    Wertung.nicht, Wertung.ofBool]
 
 example : antragsberechtigt ⟨2027, 1, 4⟩ true false true = some true ∧
     antragsberechtigt ⟨2027, 1, 4⟩ false true true = some true ∧
@@ -136,19 +142,21 @@ example : antragsberechtigt ⟨2027, 1, 4⟩ true false true = some true ∧
     antragsberechtigt ⟨2014, 4, 24⟩ true true true = none := by decide
 example : antragsberechtigt ⟨2027, 1, 4⟩ false false true = some false :=
   ohne_wohnsitz_und_bewerbung_nicht ⟨2027, 1, 4⟩ (by decide) true
-example : unterlagenVollstaendig ⟨2027, 1, 4⟩ true ⟨false, true, true, true, true⟩ .nein = some .ja ∧
-    unterlagenVollstaendig ⟨2027, 1, 4⟩ false ⟨true, true, false, true, true⟩ .offen = some .offen ∧
-    unterlagenVollstaendig ⟨2027, 1, 4⟩ false ⟨true, true, false, true, true⟩ .nein = some .nein := by decide
-example : unterlagenVollstaendig ⟨2027, 1, 4⟩ false ⟨false, true, true, true, true⟩ .ja = some .nein :=
+example : unterlagenVollstaendig ⟨2027, 1, 4⟩ .ja ⟨false, true, true, true, true⟩ .nein = some .ja ∧
+    unterlagenVollstaendig ⟨2027, 1, 4⟩ .nein ⟨true, true, false, true, true⟩ .offen = some .offen ∧
+    unterlagenVollstaendig ⟨2027, 1, 4⟩ .nein ⟨true, true, false, true, true⟩ .nein = some .nein := by decide
+example : unterlagenVollstaendig ⟨2027, 1, 4⟩ .nein ⟨false, true, true, true, true⟩ .ja = some .nein :=
   reisepass_ohne_asyl ⟨2027, 1, 4⟩ (by decide) _ .ja rfl
 example : unterlagenVerzichtbar ⟨2027, 1, 4⟩ .ja .ja = some .offen ∧
     unterlagenVerzichtbar ⟨2027, 1, 4⟩ .nein .ja = some .nein := by decide
 example : ergebnis ⟨2027, 1, 4⟩ .ja .nein = some .gegeben ∧ ergebnis ⟨2027, 1, 4⟩ .nein .ja = some .gegeben ∧
     ergebnis ⟨2027, 1, 4⟩ .nein .nein = some .mitBedingungen ∧ ergebnis ⟨2027, 1, 4⟩ .nein .offen = some .offen := by decide
-example : bedingungZulaessig ⟨2027, 1, 4⟩ false true = some true ∧ bedingungZulaessig ⟨2027, 1, 4⟩ false false = some false := by
-  decide
-example : urkundeGilt ⟨2027, 1, 4⟩ true true false = some false ∧ urkundeGilt ⟨2027, 1, 4⟩ true false false = some true ∧
-    urkundeGilt ⟨2007, 10, 19⟩ true false false = none := by decide
+example : bedingungZulaessig ⟨2027, 1, 4⟩ .mitBedingungen false true = some true ∧
+    bedingungZulaessig ⟨2027, 1, 4⟩ .mitBedingungen false false = some false ∧
+    bedingungZulaessig ⟨2027, 1, 4⟩ .gegeben true true = none := by decide
+example : urkundeGilt ⟨2027, 1, 4⟩ false true true false = some false ∧
+    urkundeGilt ⟨2027, 1, 4⟩ false true false false = some true ∧ urkundeGilt ⟨2027, 1, 4⟩ true true false false = none ∧
+    urkundeGilt ⟨2007, 10, 19⟩ false true false false = none := by decide
 example : berechtigtNachBedingungen ⟨2027, 1, 4⟩ false = some .nein ∧
     berechtigtNachBedingungen ⟨2027, 1, 4⟩ true = some .offen := by decide
 
