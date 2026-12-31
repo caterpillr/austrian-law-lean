@@ -1,0 +1,3 @@
+## Arbeit und Versicherung
+| Selbständige (GSVG): Wochengeld je Tag, wenn die SVS keine Betriebshilfe stellt | 72,18 € je Tag | 74,63 € je Tag | [§ 102a GSVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40241507/NOR40241507.html), [BGBl. II 386/2026](https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_386/BGBLA_2026_II_386.html) · [Modell](AustrianLawLean/GSVG/KvGeld.lean) |
+| Selbständige (GSVG): Unterstützungsleistung bei langer Krankheit je Tag | 40,04 € je Tag | 41,40 € je Tag | [§ 104a GSVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40211377/NOR40211377.html), [BGBl. II 386/2026](https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_386/BGBLA_2026_II_386.html) · [Modell](AustrianLawLean/GSVG/KvGeld.lean) |
