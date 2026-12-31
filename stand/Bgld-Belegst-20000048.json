@@ -1,6 +1,9 @@
 {
   "land": "Burgenland",
   "gesetzesnummer": "20000048",
+  "indizes": [
+    "6320 Bienenzucht"
+  ],
   "normen": [
     {
       "kurz": "Bgld Belegst",

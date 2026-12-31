@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20000612",
+  "indizes": [
+    "63 Tierzucht"
+  ],
   "normen": [
     {
       "kurz": "NOe BZG",
@@ -51,6 +54,9 @@
       "art": "§",
       "nummer": "8",
       "dokumentnummer": "LNO40082340",
+      "historisch": [
+        "LNO40004729"
+      ],
       "hash": "sha256:966b94bbd438feb43a1ceacb1ae2d4abcc0b2ac12c4727e7b5ac26ef53204a54",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-31",
@@ -93,6 +99,9 @@
       "art": "§",
       "nummer": "12",
       "dokumentnummer": "LNO40082344",
+      "historisch": [
+        "LNO40004733"
+      ],
       "hash": "sha256:f020237cf59ad4b2ebb8da936a42201916e9cc71a020103aa1d225a72feeded4",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-31",
