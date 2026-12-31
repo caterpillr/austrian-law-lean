@@ -1,0 +1,127 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000349",
+  "indizes": [
+    "40 Abgabenrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Vlbg GrStBefG",
+      "gesetzesnummer": "20000349",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LVB40043334",
+      "hash": "sha256:44d07c2b8e8fceaefac22bf5b1c34f43ebbccd83851df47e561c389da2cc374e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VlbgGrStBG/Befreiung.lean"
+      ],
+      "historisch": [
+        "LVB40004875"
+      ]
+    },
+    {
+      "kurz": "Vlbg GrStBefG",
+      "gesetzesnummer": "20000349",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LVB40004877",
+      "hash": "sha256:844b81578e8d2faf9e9094c6d979ab752a05fd0eee572d8dabaf60f669eb8250",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VlbgGrStBG/Befreiung.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg GrStBefG",
+      "gesetzesnummer": "20000349",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LVB40004878",
+      "hash": "sha256:c07bb935440d12571a181769c18683995fc06a92c68558401f505a7e81c520a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VlbgGrStBG/Befreiung.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg GrStBefG",
+      "gesetzesnummer": "20000349",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LVB40004879",
+      "hash": "sha256:b087c57a95f21607662d571190f7512773af995acfe3b5f98540198125151003",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VlbgGrStBG/Befreiung.lean"
+      ],
+      "historisch": [
+        "LVB40024305"
+      ]
+    },
+    {
+      "kurz": "Vlbg GrStBefG",
+      "gesetzesnummer": "20000349",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LVB40004880",
+      "hash": "sha256:bea3009d1cb464017d2be80d3e5c554b86712b8550dda30d2a75b3f5793fbe01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VlbgGrStBG/Befreiung.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg GrStBefG",
+      "gesetzesnummer": "20000349",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LVB40035753",
+      "hash": "sha256:069d65f005e6464f2f88be3372a331a364f2b08767df063a8461d6ee2fa4711d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VlbgGrStBG/Befreiung.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg GrStBefG",
+      "gesetzesnummer": "20000349",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LVB40004882",
+      "hash": "sha256:f08dc03a73b842141a7459f910e9ce35f25e3e68ab21bcce6337a37773f30244",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VlbgGrStBG/Befreiung.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg GrStBefG",
+      "gesetzesnummer": "20000349",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LVB40035754",
+      "hash": "sha256:0e35977eac69904c5a593d825a83a69491a8f0cc11a90d7084c3491e2ff1cc01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VlbgGrStBG/Befreiung.lean"
+      ]
+    }
+  ]
+}

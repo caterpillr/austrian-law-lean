@@ -1,0 +1,2 @@
+## Arbeit
+| Sie haben als Bedienstete oder Bediensteter in der Steiermark Auskunft über Ihr Entgelt verlangt: Die schriftliche Antwort der oder des Gleichbehandlungsbeauftragten muss bei Ihnen sein (soweit der Dienstgeber die Angaben nicht schon geliefert hat). | 2 Monate | Aufforderung | nicht sicher, früher handeln | Eine Folge nennt das Gesetz nicht; fragen Sie schriftlich nach | [§ 44 Abs 1 Z 15 StLGBG 2023](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40036354/LST40036354.html) · [Modell](AustrianLawLean/StmkLGlBG/Berichte.lean) |
