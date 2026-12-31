@@ -118,8 +118,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-30",
       "dateien": [
-        "AustrianLawLean/SbgHeizV/Ueberpruefungen.lean",
-        "AustrianLawLean/SbgHeizV/Errichtung.lean"
+        "AustrianLawLean/SbgHeizV/Errichtung.lean",
+        "AustrianLawLean/SbgHeizV/Grenzwerte.lean",
+        "AustrianLawLean/SbgHeizV/Ueberpruefungen.lean"
       ]
     },
     {
@@ -217,7 +218,81 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-30",
       "dateien": [
-        "AustrianLawLean/SbgHeizV/Errichtung.lean"
+        "AustrianLawLean/SbgHeizV/Errichtung.lean",
+        "AustrianLawLean/SbgHeizV/Grenzwerte.lean"
+      ]
+    },
+    {
+      "kurz": "HeizV Sbg 2010",
+      "gesetzesnummer": "20000675",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LSB40011522",
+      "hash": "sha256:b408ef8dae93f9ba301face7eea172577022395841955a71b8404e424fa50b84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgHeizV/Grenzwerte.lean"
+      ]
+    },
+    {
+      "kurz": "HeizV Sbg 2010",
+      "gesetzesnummer": "20000675",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LSB40022771",
+      "hash": "sha256:8fc30fdefd45dd8bb72f490800a6319e2b99fb49c8611d0ec4be33fe40861fd8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgHeizV/Grenzwerte.lean"
+      ]
+    },
+    {
+      "kurz": "HeizV Sbg 2010",
+      "gesetzesnummer": "20000675",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LSB40024000",
+      "hash": "sha256:fba943844351a04fc18c302f5c733ec2472756393db067c014dc1f5031235202",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgHeizV/Grenzwerte.lean"
+      ]
+    },
+    {
+      "kurz": "HeizV Sbg 2010",
+      "gesetzesnummer": "20000675",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LSB40022773",
+      "hash": "sha256:a4576e86f96c1be6d8d404c277c2ea2bd1aabeaf39b47f4673036fd745ea195d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgHeizV/Grenzwerte.lean"
+      ],
+      "historisch": [
+        "LSB40011525"
+      ]
+    },
+    {
+      "kurz": "HeizV Sbg 2010",
+      "gesetzesnummer": "20000675",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "20a",
+      "dokumentnummer": "LSB40024001",
+      "hash": "sha256:d6024caf1770ba55d375c4eba836b82e8bbc0be3030b32355bade2b36f38550f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgHeizV/Grenzwerte.lean"
       ]
     }
   ]

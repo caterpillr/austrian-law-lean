@@ -82,11 +82,11 @@ VwGH-Rechtssätze, RIS-Normsuche vom 29. 12. 2026: § 2 91 Treffer (die 50 neues
 
 ## Nicht modelliert
 
-* @nicht-modelliert 20000068/p2/abs2: Aufzählung der Bestandteile einer Straße (Katalog)
-* @nicht-modelliert 20000068/p2/abs3: Verweis auf das Baugesetz für baurechtliche Begriffe, ohne eigene Rechtsfolge
+* @nicht-modelliert 20000068/p2@LST40000908/abs2: Aufzählung der Bestandteile einer Straße (Katalog)
+* @nicht-modelliert 20000068/p2@LST40000908/abs3: Verweis auf das Baugesetz für baurechtliche Begriffe, ohne eigene Rechtsfolge
 * Nicht gerechnet ist, ob eine Öffentlichkeit nur für einen Längsteil einer Straße möglich ist (nach VwGH 87/17/0185 nicht).
-* @nicht-modelliert 20000068/p54/abs2/satz3: Novellenvermerk des RIS, kein Normtext
-* @nicht-modelliert 20000068/p6/abs1/satz2: entsprechende Anwendung der §§ 50 und 51 (die Regeln selbst stehen in
+* @nicht-modelliert 20000068/p54@LST40000958/abs2/satz3: Novellenvermerk des RIS, kein Normtext
+* @nicht-modelliert 20000068/p6@LST40000912/abs1/satz2: entsprechende Anwendung der §§ 50 und 51 (die Regeln selbst stehen in
   `AustrianLawLean.StmkStrG.Enteignungsverfahren`; was ‚entsprechend‘ für Behörden und Verfahren heißt, ist nicht gerechnet)
 -/
 
@@ -128,13 +128,13 @@ structure Strasse where
 def bedarf (s : Strasse) : Wertung := oder (ofBool (s.einzigeZufahrt && !s.nurPrivatBerechtigte)) s.dringenderBedarf
 
 /-- **§ 2 Abs 1 zweiter Fall**: öffentlich kraft langjähriger Übung.
-    @key 20000068/p2/abs1 -/
+    @key 20000068/p2@LST40000908/abs1 -/
 def kraftUebung (s : Strasse) : Wertung :=
   und (ofBool (decide (120 ≤ s.uebungMonate)))
     (und s.allgemein (und s.ohneEinschraenkung (und s.unabhaengigVomWillen (bedarf s))))
 
 /-- **§ 2 Abs 1**: öffentlich durch Widmung oder kraft Übung.
-    @key 20000068/p2/abs1 -/
+    @key 20000068/p2@LST40000908/abs1 -/
 def oeffentlich (s : Strasse) : Wertung := oder (ofBool s.gewidmet) (kraftUebung s)
 
 /-- `oeffentlich` zum Stichtag `tag`; `none` vor der modellierten Fassung. -/
@@ -192,7 +192,7 @@ example : oeffentlich { musterZufahrt with nurPrivatBerechtigte := true } = offe
 
 /-- **§ 3**: Die Gemeinde entscheidet, wenn Zweifel bestehen, auf Antrag oder von Amts wegen; ohne Zweifel findet das Verfahren nicht statt
     (VwGH 91/06/0244). `true`: Ein Feststellungsverfahren kann geführt werden.
-    @key 20000068/p3 -/
+    @key 20000068/p3@LST40000909 -/
 def feststellungsverfahrenMoeglich (zweifel antrag vonAmtsWegen : Bool) : Bool := zweifel && (antrag || vonAmtsWegen)
 
 /-- **§ 3**: Hat jemand einen Anspruch darauf, dass die Gemeinde die Öffentlichkeit feststellt? Nein, ein Antrag ist nur eine Anregung
@@ -202,13 +202,13 @@ def anspruchAufFeststellung : Bool := false
 
 /-- **§ 4 Abs 1**: Ist das Verfahren vor der Entscheidung vollständig: Verhandlung mit Augenschein, ortsüblich verlautbart, alle bekannten
     Beteiligten persönlich geladen.
-    @key 20000068/p4/abs1 -/
+    @key 20000068/p4@LST40000910/abs1 -/
 def verfahrenVollstaendig (verhandlungMitAugenschein verlautbart bekannteGeladen : Bool) : Bool :=
   verhandlungMitAugenschein && verlautbart && bekannteGeladen
 
 /-- **§ 4 Abs 2**: Sind Parteien mit privatrechtlichen Einwendungen vor das Gericht zu verweisen? Nur wenn sie solche erheben und kein
     gütliches Übereinkommen zustande kommt.
-    @key 20000068/p4/abs2 -/
+    @key 20000068/p4@LST40000910/abs2 -/
 def anDasGerichtZuVerweisen (privatrechtlicheEinwendung einigung : Bool) : Bool := privatrechtlicheEinwendung && !einigung
 
 /-- Arten des öffentlichen Verkehrs nach § 4 Abs 3; `sonstige` steht für ‚usw‘. -/
@@ -217,7 +217,7 @@ inductive Verkehrsart where
   deriving DecidableEq, Repr
 
 /-- **§ 4 Abs 3**: Ein Bescheid, der die Öffentlichkeit ausspricht, muss die Verkehrsarten nennen.
-    @key 20000068/p4/abs3 -/
+    @key 20000068/p4@LST40000910/abs3 -/
 def bescheidNenntVerkehrsarten (spricht_oeffentlich_aus : Bool) (arten : List Verkehrsart) : Bool :=
   !spricht_oeffentlich_aus || !arten.isEmpty
 
@@ -236,35 +236,35 @@ example : bescheidNenntVerkehrsarten true [.fussgeher] = true := by decide
 
 /-- **§§ 5 und 54 Abs 1**: Darf man eine öffentliche Straße so benützen? Bestimmungsgemäß jedermann; zu anderem Zweck nur mit Zustimmung
     der Straßenverwaltung.
-    @key 20000068/p5
-    @key 20000068/p54/abs1/satz1 -/
+    @key 20000068/p5@LST40000911
+    @key 20000068/p54@LST40000958/abs1/satz1 -/
 def benuetzungGestattet (bestimmungsgemaess zustimmungStrassenverwaltung : Bool) : Bool :=
   bestimmungsgemaess || zustimmungStrassenverwaltung
 
 /-- **§ 5**: Ist die Behinderung verboten? Eigenmächtige ja; zu anderen Behinderungen sagt § 5 nichts (`none`).
-    @key 20000068/p5 -/
+    @key 20000068/p5@LST40000911 -/
 def behinderungVerboten (eigenmaechtig : Bool) : Option Bool := if eigenmaechtig then some true else none
 
 /-- **§ 54 Abs 1 Satz 2**: Kann durch die Inanspruchnahme aufgrund der Bewilligung ein dingliches Recht ersessen werden? Nein; ohne
     Bewilligung sagt der Satz nichts (`none`).
-    @key 20000068/p54/abs1/satz2 -/
+    @key 20000068/p54@LST40000958/abs1/satz2 -/
 def ersitzungDurchInanspruchnahme (aufGrundBewilligung : Bool) : Option Bool :=
   if aufGrundBewilligung then some false else none
 
 /-- **§ 54 Abs 2 Satz 1**: Trifft die Verpflichtung die Person? Ja, wenn sie mit der Bewilligung verbunden ist und die Person jetzt die
     begünstigte Liegenschaft oder Anlage benützt.
-    @key 20000068/p54/abs2/satz1 -/
+    @key 20000068/p54@LST40000958/abs2/satz1 -/
 def verpflichtet (mitBewilligungVerbunden benuetztBeguenstigteLiegenschaft : Bool) : Bool :=
   mitBewilligungVerbunden && benuetztBeguenstigteLiegenschaft
 
 /-- **§ 54 Abs 2 Satz 2**: Von jeder von mehreren Verpflichteten kann der ganze offene Betrag (in Cent) verlangt werden. Ausgewiesen:
     gibt den offenen Betrag unverändert zurück; bei null Verpflichteten `none` (unmögliche Eingabe).
-    @key 20000068/p54/abs2/satz2 -/
+    @key 20000068/p54@LST40000958/abs2/satz2 -/
 def vonEinemForderbar (offenCent verpflichtete : Nat) : Option Nat := if verpflichtete = 0 then none else some offenCent
 
 /-- **§ 54 Abs 1** (VwGH 82/06/0159, vor § 25a; die Zufahrt selbst braucht die Zustimmung nach § 25a Abs 1): Ist das Überfahren des Gehsteigs zur Ein- und Ausfahrt des Anliegers mit einem PKW bestimmungsgemäß?
     Ohne ausdrückliches Verbot ja; mit einem solchen sagt der Rechtssatz nichts (`none`).
-    @key 20000068/p54/abs1/satz1 -/
+    @key 20000068/p54@LST40000958/abs1/satz1 -/
 def gehsteigUeberfahrenBestimmungsgemaess (ausdruecklichesVerbot : Bool) : Option Bool :=
   if ausdruecklichesVerbot then none else some true
 
@@ -302,7 +302,7 @@ structure Erklaerung where
 
 /-- **§ 6 Abs 1**: Darf die Behörde die Privatstraße durch Enteignung als öffentlich erklären? Fehlt eine Voraussetzung, nein; sonst offen
     (‚kann‘, Ermessen). Ein gesonderter Bescheid über das Bedürfnis ist nicht nötig (VwGH 81/06/0041).
-    @key 20000068/p6/abs1/satz1 -/
+    @key 20000068/p6@LST40000912/abs1/satz1 -/
 def erklaerbar (e : Erklaerung) : Wertung :=
   und (ofBool (e.privatstrasse && e.antragGemeindeOderLandesregierung && e.berechtigteAngehoert && e.beduerfnisMitAugenschein))
     (und (oder e.anderweitigUnverhaeltnismaessig e.umlegungNotwendig) offen)
@@ -313,7 +313,7 @@ inductive Behoerde where
   deriving DecidableEq, Repr
 
 /-- **§ 6 Abs 1**: zuständig ist die Bezirksverwaltungsbehörde, bei mehreren politischen Bezirken die Landesregierung.
-    @key 20000068/p6/abs1/satz1 -/
+    @key 20000068/p6@LST40000912/abs1/satz1 -/
 def zustaendig (politischeBezirke : Nat) : Option Behoerde :=
   if politischeBezirke = 0 then none
   else if politischeBezirke = 1 then some .bezirksverwaltungsbehoerde else some .landesregierung
@@ -324,7 +324,7 @@ inductive Zweck where
   deriving DecidableEq, Repr
 
 /-- **§ 6 Abs 2**: Mit welcher Behörde ist Einvernehmen herzustellen? `none`: Abs 2 verlangt keines.
-    @key 20000068/p6/abs2 -/
+    @key 20000068/p6@LST40000912/abs2 -/
 def einvernehmenMit : Zweck → Option String
   | .eisenbahn => some "Eisenbahnbehörde"
   | .flughafen => some "Luftfahrtbehörde"

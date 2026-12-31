@@ -1,0 +1,2 @@
+## Bienen
+| Sie wollen in Niederösterreich mit Bienen wandern und einen Wanderbienenstand aufstellen. (Das Verbringen beim Kauf oder Verkauf und zur Bildung von Ablegern bis 5 km um den Heimbienenstand ist keine Wanderung.) | Bürgermeisterin oder Bürgermeister | Pflicht: schriftlich, mindestens fünf Tage vor der Zuwanderung. | Wanderimkerin oder Wanderimker | [§ 8 NÖ Bienenzuchtgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40082340/LNO40082340.html) · [Modell](AustrianLawLean/NOeBZG/Wanderung.lean) |

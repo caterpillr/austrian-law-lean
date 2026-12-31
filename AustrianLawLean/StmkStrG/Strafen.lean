@@ -76,8 +76,8 @@ def rahmen : Rahmen := ⟨218000, 6⟩
 /-- **§ 56**: Übertretung des Paragraphen `p`. Für § 55 (Beschädigung) nur bei Vorsatz oder erheblichem Ausmaß (`erheblich` ist die
     Wertung); feststehender Vorsatz genügt ohne Wertung. § 55 setzt Verschulden voraus: Vorsatz oder
     mangelnde pflichtgemäße Aufmerksamkeit (`mangelAufmerksamkeit`); fehlt beides, liegt keine Übertretung vor. `none` für eine Tat vor dem Geltungsbeginn der Fassung.
-    @key 20000068/p56/abs1
-    @key 20000068/p56/abs2 -/
+    @key 20000068/p56@LST40000960/abs1
+    @key 20000068/p56@LST40000960/abs2 -/
 def strafbarkeit (tatTag : Datum) (p : Nat) (vorsaetzlich mangelAufmerksamkeit : Bool) (erheblich : Wertung) : Option Ergebnis :=
   if tatTag.lt giltAb then none
   else some <|

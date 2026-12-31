@@ -1304,6 +1304,778 @@
       "dateien": [
         "AustrianLawLean/UG/Strafbestimmungen.lean"
       ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40232308",
+      "hash": "sha256:511ac6bd829072375a6b4a9062d4372855867ca33f6a0f60b5d31909c520c30f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Finanzierung.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "12a",
+      "dokumentnummer": "NOR40200469",
+      "hash": "sha256:7bbb893a4ad89f3b9553cc1418eb50f96ca38e83f4fddc4879b8bed365ab48eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Finanzierung.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "12b",
+      "dokumentnummer": "NOR40252836",
+      "hash": "sha256:352aac99bef97ffa9601a28ec35e78ca803821b70e1421202258edce339d9cc8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Finanzierung.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40175799",
+      "hash": "sha256:2ce6ee6b93098efe59c261b79649c3cdf70532b0e941237b0d8aadc8fa99a76b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Forschung.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40168175",
+      "hash": "sha256:03bfcb2e5195806546373ef117255eea4be30bfa800658f9f36108cc614f9024",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Forschung.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40033922",
+      "hash": "sha256:a20d9d7191d5dbc3c65eb5afd6876ea5ecd751110dd4e3bed55a688cd9f0c9c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Forschung.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40261537",
+      "hash": "sha256:45f1344b9204093dd3db75879c02a579c65e2e2edf5c3cb9f400682433c7e6f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Gebarung.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40168166",
+      "hash": "sha256:1aa16563c952fff58396b396302bcaa88f23c7deeb2f96f4ea2cd0c0b3dc098a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Gebarung.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40232311",
+      "hash": "sha256:a686bf9424bb8ced2c0f39514411ef5698d9649251318a2e2193434a1c4bcc4e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Gebarung.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40261541",
+      "hash": "sha256:6f42593a3b3a2ac31d9f0da9c9af4a0c3ef295f85c0a5b82d1064f676ddcef66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Gebarung.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40232313",
+      "hash": "sha256:42a67abd7c6909a1af48ff8a34ce22909cc477853f7082ab85434365f44b2f59",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Gebarung.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40202275",
+      "hash": "sha256:036098f32607480a4b493c9d79e6b0670b54cf0b4f6a245b2d335435cfd37d5c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Gebarung.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40033912",
+      "hash": "sha256:c1ad88086839a5797e0c1b297dd1741f7efc6c0f1315f22f0f20ba50600573f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Gebarung.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40237372",
+      "hash": "sha256:fb3b06cf9dd9dd3cb1b4aaf588c691bb5c697f79d5311428552146b08002d8f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Klinik.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40168177",
+      "hash": "sha256:ac108e2058ef81ce2e593fc9f16ac1d640ae8c342f9403f299f28dee2479b57d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Klinik.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40154631",
+      "hash": "sha256:d4a91a018299ca2e433ba3e9f9c9e737b655b837989657ca6c8991f1f4db06d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Klinik.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40232324",
+      "hash": "sha256:6ea48a9be67a52821c7caae46c6cadfb65dce76a22844a19d3fdaabf8dc2191b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Klinik.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40154633",
+      "hash": "sha256:1d9ba6c5005a9109e9d5112e9e4e9c482f9e3157b75c04857824de75e696a3b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Klinik.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40154634",
+      "hash": "sha256:bd358f533ed7b35ff83f0c05a7b2b385e5d8b5c7b5cbea359bc449aa13cd6915",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Klinik.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40204837",
+      "hash": "sha256:5485c1297ef13e758ea35e2ffa19c9000e1111d3c5a6960a0f1357eda8d184b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Klinik.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "35a",
+      "dokumentnummer": "NOR40204838",
+      "hash": "sha256:1f0d0b032893302328dc9313740bca11aff2e5810f9a4b1533078d17151afa6c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Klinik.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "35b",
+      "dokumentnummer": "NOR40204842",
+      "hash": "sha256:7b5d1a40e4eb61936b84ede52893b2b0d55b53b060e30c86fd99277c601181fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Klinik.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40269707",
+      "hash": "sha256:e81c2c0015b28be87630ef4fa4b5db490a92a89facc7f810ed3dd3b9649217c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Kollegialorgane.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40282506",
+      "hash": "sha256:bd435b642c78ee64114357ece9f6fe46c724f20ad694a8f0ac7f53cb514d0005",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Kollegialorgane.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "20a",
+      "dokumentnummer": "NOR40168199",
+      "hash": "sha256:438bdd498e301d9b4a20571e87dd1352818ea24ce7fcd540bfdb6ef93d16b70d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Kollegialorgane.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "20b",
+      "dokumentnummer": "NOR40232315",
+      "hash": "sha256:9274adcac31926568ac5b857a34d2fc71223f3b435078519ed21c7086547b0c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Kollegialorgane.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "20c",
+      "dokumentnummer": "NOR40232316",
+      "hash": "sha256:e65958df5aa47d1973ab4734d1d54ec15382d486d754cd3c9aa2033e5026b3ae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Kollegialorgane.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "20d",
+      "dokumentnummer": "NOR40261546",
+      "hash": "sha256:795c65b0fa66ff264e86130f5b2b06d7eb3ff7f602711892c1a51795935f83a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Kollegialorgane.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40269920",
+      "hash": "sha256:dbac21c993c0a16a9bee9198d868b6b96dc64c56352fba6e2e97f850ef508b12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Leistungsvereinbarung.lean"
+      ],
+      "historisch": [
+        "NOR40153052",
+        "NOR40175792"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "13a",
+      "dokumentnummer": "NOR40269695",
+      "hash": "sha256:cc15c2cef3887f628133c3a49f4f003223041d3d93feeffcbbf8cbf86151e672",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Leistungsvereinbarung.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "13b",
+      "dokumentnummer": "NOR40261540",
+      "hash": "sha256:e838546c6be0fd7d530e7ffc033ab453f2bef6fa817f2a90485bcb13531f88c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Leistungsvereinbarung.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40232304",
+      "hash": "sha256:0c8f72145b293b52d34e008264e61322b8db29ca56256234e2394fec7fa6b74c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Organisationsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40261534",
+      "hash": "sha256:d76c12b1a306a57ad93896be0e0131fd4ec82f1c29e0f945bf9a6eacf5e2ced2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Organisationsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40261535",
+      "hash": "sha256:cd972515d10f2d795e032669ebd6bdb28391b411c4612c3060d894cfe61b15b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Organisationsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40033898",
+      "hash": "sha256:e4753e77f724c4072e16941d60a635f95b64df026e09f872ad1c3f1ecf4183a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Organisationsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40109699",
+      "hash": "sha256:8b8c21c2bb331fea9478f6e5157c875f780d7546197a607eaf75396a67c5bd9d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Organisationsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40261536",
+      "hash": "sha256:ef3dc9fa1f19b74a73118de3b8dde5be3e366a590cf3002ef02b345a373ef51f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Organisationsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40175791",
+      "hash": "sha256:a030c9c1a921d6fd8629d40adaf7b7263bea7561f34ddf381871e804b7d27911",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Organisationsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40033902",
+      "hash": "sha256:4df4458d71244ef49f822286d1711f0f643afe21e0aa4b746c551c5ab696cba3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Organisationsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40109702",
+      "hash": "sha256:a5445c4b75b899b31b61e037c904d876741fea8654f399d6a12925388190cb5e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Organisationsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40033930",
+      "hash": "sha256:38267571467ce05ced1d3451d4794076e68c6a1b5b3bcb078dce33b4ba601aaf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Organisationsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40138661",
+      "hash": "sha256:7c4b694977abbff5261db7957da89b622ad8a56c45a948d88c5786e14d9cb5f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Organisationsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40033932",
+      "hash": "sha256:31164bcf06d1ab1b00a4da59dd16a823221abb904ab0e11ca5b6189c5374e0b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Organisationsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40232325",
+      "hash": "sha256:2e7812bdc7bd7cb957074e440e21ed6ff87736fdd555144fb8509f78c501c801",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Organisationsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40232326",
+      "hash": "sha256:832fc0992146ada85bffab3b02b4882c161ced61eabf434474cb3be74fe5750c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Organisationsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "40a",
+      "dokumentnummer": "NOR40175841",
+      "hash": "sha256:9e611236ce76a05f3f72c218f382a67aa5939cc3898b4baa099854f72c450419",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Organisationsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "40b",
+      "dokumentnummer": "NOR40232327",
+      "hash": "sha256:ef2e9de429b4886e84508f193f0ea38e1176be291af1dec0d7d3c88a68fff150",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Organisationsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "40c",
+      "dokumentnummer": "NOR40261548",
+      "hash": "sha256:0eda43167354d510cc1e54d59eee068b038216c69b0acc9550d7bce9a37acd6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Organisationsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "40d",
+      "dokumentnummer": "NOR40272215",
+      "hash": "sha256:5e93baf4a245a04a22fc136a1a3a065d448a57e297c8dc2a41c84b69fb5017ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Organisationsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "40e",
+      "dokumentnummer": "NOR40282508",
+      "hash": "sha256:4ad62baddcd9a81d73dfe1cedcd85642fc297d508c978938e86a79eebfb2d61d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Organisationsrecht.lean"
+      ],
+      "historisch": [
+        "NOR40232330"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40232331",
+      "hash": "sha256:c312303e72e5280993c6d59d048c8fa0c2a8bea84cffe557ff561cf30d3ac9db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Organisationsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40237370",
+      "hash": "sha256:f1598950c7d95238e4517f3f122a893ae895c7c98fbb2c097c533df84cae490c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Rektorat.lean",
+        "AustrianLawLean/UG/Zustaendigkeiten.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40269709",
+      "hash": "sha256:dad4d717a30b74a361ea207b38fe5abafe7c977c734eb8824dad279049e06572",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Rektorat.lean",
+        "AustrianLawLean/UG/Zustaendigkeiten.lean"
+      ],
+      "historisch": [
+        "NOR40232319",
+        "NOR40261544"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "23a",
+      "dokumentnummer": "NOR40232320",
+      "hash": "sha256:052b74a60c583654bd6412881cd9c56137bbf97e91d9bcca35d96446dac277ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Rektorat.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "23b",
+      "dokumentnummer": "NOR40232321",
+      "hash": "sha256:2dae22c7902d428e52b291fc27cd22f5187a4548a438972f403495eedda47c73",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Rektorat.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40109711",
+      "hash": "sha256:14166e3e9e5037b531712c8e95e0412b1e0fac515144f785fe0d24a8100df556",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Rektorat.lean"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40282507",
+      "hash": "sha256:0776fb41fffe240767683b1d75c745b02ebc4acfec34a94fb0728e391ff2c75b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Senat.lean",
+        "AustrianLawLean/UG/Zustaendigkeiten.lean"
+      ],
+      "historisch": [
+        "NOR40261545"
+      ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40269708",
+      "hash": "sha256:364939c336694dfb0c70403439341f2ddc3c753ed89279fdd84819fa8a82e772",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Universitaetsrat.lean",
+        "AustrianLawLean/UG/Zustaendigkeiten.lean"
+      ]
     }
   ]
 }

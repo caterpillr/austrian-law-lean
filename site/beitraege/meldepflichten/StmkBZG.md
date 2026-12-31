@@ -1,0 +1,2 @@
+## Bienen
+| Sie wollen in der Steiermark mit Bienen wandern und Völker aufstellen. | Gemeinde des Wanderplatzes | Pflicht: schriftlich, vor der Zuwanderung, mit Nachweis der Seuchenfreiheit und der Zustimmung der Grundeigentümerin oder des Grundeigentümers. | Wanderimkerin oder Wanderimker | [§ 14 Stmk. Bienenzuchtgesetz](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40012021/LST40012021.html) · [Modell](AustrianLawLean/StmkBZG/Wanderung.lean) |
