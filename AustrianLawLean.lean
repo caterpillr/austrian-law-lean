@@ -453,6 +453,7 @@ import AustrianLawLean.Alltagsfristen.BEinstG
 import AustrianLawLean.Alltagsfristen.BgldGemVerbG
 import AustrianLawLean.Alltagsfristen.BgldHKG
 import AustrianLawLean.Alltagsfristen.BgldJagdG
+import AustrianLawLean.Alltagsfristen.BgldKJHEV
 import AustrianLawLean.Alltagsfristen.BStFG
 import AustrianLawLean.Alltagsfristen.DHG
 import AustrianLawLean.Alltagsfristen.DPMG
@@ -492,6 +493,7 @@ import AustrianLawLean.Alltagsfristen.MBFG
 import AustrianLawLean.Alltagsfristen.MMHmG
 import AustrianLawLean.Alltagsfristen.MRG
 import AustrianLawLean.Alltagsfristen.NOeKHG
+import AustrianLawLean.Alltagsfristen.NOeLAKWO
 import AustrianLawLean.Alltagsfristen.NoeMSchLG
 import AustrianLawLean.Alltagsfristen.NOePartFinG
 import AustrianLawLean.Alltagsfristen.NOePPAG
@@ -562,10 +564,12 @@ import AustrianLawLean.Altersgrenzen.EStG
 import AustrianLawLean.Altersgrenzen.KrntSpAG
 import AustrianLawLean.Altersgrenzen.NOeSportG
 import AustrianLawLean.Altersgrenzen.OoeBeamteG
+import AustrianLawLean.Altersgrenzen.OoeLWKWO
 import AustrianLawLean.Altersgrenzen.OoeVaeKG
 import AustrianLawLean.Altersgrenzen.SanG
 import AustrianLawLean.Altersgrenzen.SbgPSMG
 import AustrianLawLean.Altersgrenzen.SlbgWettUG
+import AustrianLawLean.Altersgrenzen.StmkBJPG
 import AustrianLawLean.Altersgrenzen.StmkGPVG
 import AustrianLawLean.Altersgrenzen.TirBSFG
 import AustrianLawLean.Altersgrenzen.TirSBBG
@@ -4916,6 +4920,7 @@ import AustrianLawLean.Meldepflichten.ASVG16
 import AustrianLawLean.Meldepflichten.Bauen
 import AustrianLawLean.Meldepflichten.BgldHKG
 import AustrianLawLean.Meldepflichten.BgldJagdG
+import AustrianLawLean.Meldepflichten.BgldKJHEV
 import AustrianLawLean.Meldepflichten.DMG
 import AustrianLawLean.Meldepflichten.ForstG
 import AustrianLawLean.Meldepflichten.GewO
