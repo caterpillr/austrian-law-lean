@@ -481,6 +481,7 @@ import AustrianLawLean.Alltagsfristen.GSVG2
 import AustrianLawLean.Alltagsfristen.GSVG3
 import AustrianLawLean.Alltagsfristen.GSVG5
 import AustrianLawLean.Alltagsfristen.GSVG6
+import AustrianLawLean.Alltagsfristen.GSVG7
 import AustrianLawLean.Alltagsfristen.GutsAG
 import AustrianLawLean.Alltagsfristen.GutsAngG
 import AustrianLawLean.Alltagsfristen.GVBGTirol
@@ -1332,6 +1333,7 @@ import AustrianLawLean.Betraege.GSVG3
 import AustrianLawLean.Betraege.GSVG4
 import AustrianLawLean.Betraege.GSVG5
 import AustrianLawLean.Betraege.GSVG6
+import AustrianLawLean.Betraege.GSVG7
 import AustrianLawLean.Betraege.HDG
 import AustrianLawLean.Betraege.IGL2027
 import AustrianLawLean.Betraege.IngG
@@ -2901,6 +2903,7 @@ import AustrianLawLean.Fragen.GewaesserUndWasserrecht
 import AustrianLawLean.Fragen.Gewaltschutz
 import AustrianLawLean.Fragen.Gewebebank
 import AustrianLawLean.Fragen.Gewerbe
+import AustrianLawLean.Fragen.GewerblichAusgleichszulageReha
 import AustrianLawLean.Fragen.GewerblichBehandlung
 import AustrianLawLean.Fragen.GewerblichBeitraege
 import AustrianLawLean.Fragen.GewerblichKrank
@@ -4245,10 +4248,14 @@ import AustrianLawLean.GSVG.Meldung
 import AustrianLawLean.GSVG.Nachentrichtung
 import AustrianLawLean.GSVG.Pflicht
 import AustrianLawLean.GSVG.PvAlterspension
+import AustrianLawLean.GSVG.PvAusgleichszulage
+import AustrianLawLean.GSVG.PvAusgleichszulageVerfahren
 import AustrianLawLean.GSVG.PvBemessung
 import AustrianLawLean.GSVG.PvErwerbsunfaehigkeit
+import AustrianLawLean.GSVG.PvGesundheitsvorsorge
 import AustrianLawLean.GSVG.PvHinterbliebene
 import AustrianLawLean.GSVG.PvHinterbliebenenAusmass
+import AustrianLawLean.GSVG.PvRehabilitation
 import AustrianLawLean.GSVG.PvWanderversicherung
 import AustrianLawLean.GSVG.PvWartezeit
 import AustrianLawLean.GSVG.PvZeiten
@@ -5221,6 +5228,7 @@ import AustrianLawLean.Meldepflichten.DMG
 import AustrianLawLean.Meldepflichten.ForstG
 import AustrianLawLean.Meldepflichten.GewO
 import AustrianLawLean.Meldepflichten.GSVG1
+import AustrianLawLean.Meldepflichten.GSVG7
 import AustrianLawLean.Meldepflichten.HeizVSbg
 import AustrianLawLean.Meldepflichten.IPPC
 import AustrianLawLean.Meldepflichten.KBQAG
