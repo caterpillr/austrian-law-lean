@@ -203,15 +203,11 @@ import AustrianLawLean.FLAG.Schulfahrtbeihilfe
 import AustrianLawLean.BBPG.Waisen
 import AustrianLawLean.FLAG.Familienbeihilfe
 import AustrianLawLean.FLAG.Rueckforderung
-import AustrianLawLean.BglGVG.Verfahren
 import AustrianLawLean.NRWO.Waehlerverzeichnis
 import AustrianLawLean.NRWO.Wahlkarte
 import AustrianLawLean.KAKuG.Gebuehren
 import AustrianLawLean.NRWO.Vorbereitung
 import AustrianLawLean.NRWO.Beschluesse
-import AustrianLawLean.KGVG.Verfahren
-import AustrianLawLean.NoeGVG.Verfahren
-import AustrianLawLean.OoeGVG.Verfahren
 import AustrianLawLean.TirKAG.Gebuehren
 import AustrianLawLean.NOeLVBG.Beendigung
 import AustrianLawLean.OoeLVBG.Beendigung
@@ -244,7 +240,7 @@ Fachfunktion macht, wenn die Frist rechnerisch am 24. Dezember 2026 (Donnerstag)
 (`beispiel`, `beispiel_…`). Die Test-Datei vergleicht die Seite mit diesem Modul.
 
 Nur gelesen, ohne Lean-Rechnung zum freien Tag: die Zellen ‚hier nicht geprüft‘ (Arbeitnehmerveranlagung, Verbraucherkredit,
-Kündigungsentschädigung; offen gerechnet: Lenkerauskunft, Abschleppen, hinterlegte Kennzeichen, ausländisches Kennzeichen, schwerer Mangel beim Pickerl, Karenz, Papamonat, Grundverkehr) und die Spalten ‚Anlass‘, ‚Ab wann‘ und ‚Versäumt?‘.
+Kündigungsentschädigung; offen gerechnet: Lenkerauskunft, Abschleppen, hinterlegte Kennzeichen, ausländisches Kennzeichen, schwerer Mangel beim Pickerl, Karenz, Papamonat) und die Spalten ‚Anlass‘, ‚Ab wann‘ und ‚Versäumt?‘.
 
 ## Rechtsprechung
 
@@ -287,7 +283,7 @@ Gelesen am 25. Dezember 2026 (RIS Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_ktn_pflege_lager`, `dauer_passt_patientenfonds`, `dauer_passt_landeskuendigung`, `dauer_passt_ooe_karenzurlaub_pflege`, `dauer_passt_ooe_freijahr`, `dauer_passt_katastrophenhilfe`, `dauer_passt_landesbewerbung`, `dauer_passt_ooeWasserAusnahme`, `dauer_passt_sbg_tageseltern`, `dauer_passt_jagd_widerspruch`, `dauer_passt_jagd_kaution`, `dauer_passt_karenz_kinderzulage`, `dauer_passt_karenz_spaeter_klima_zuschuss`, `dauer_passt_stmk_wohnbelege`, `sbg_kinderschutzkonzept_bestand`, `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_notweg`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `wirkt_grundverkehr`, `frei_passt_grundverkehr`, `dauer_passt_schulwiderspruch`, `dauer_passt_schugbkvWiderspruch`, `dauer_passt_schugbkvFernbleiben`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_spital_zinsen`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_zivildienst_nachweise`, `dauer_passt_ehrenamt_ersatz`, `dauer_passt_stmk_bgld`, `dauer_passt_jagdschutz_gemeindegut`, `dauer_passt_strassenrecht`, `dauer_passt_sozialversicherung`, `dauer_passt_pensionsversicherung8`, `hinweise_pensionsstichtag`, `dauer_passt_stmk_gemeindedienst`, `dauer_passt_rhpg`, `dauer_passt_muster`, `dauer_passt_halbl`, `dauer_passt_orgh_aufrechnung`, `dauer_passt_starkstrom`, `beispiel_arbeitslosKind`, `beispiel_wohnsitz`
+-- Modultabelle: Zeilen der Übersichtsseite Fristen im Alltag | `dauer_passt_ktn_pflege_lager`, `dauer_passt_patientenfonds`, `dauer_passt_landeskuendigung`, `dauer_passt_ooe_karenzurlaub_pflege`, `dauer_passt_ooe_freijahr`, `dauer_passt_katastrophenhilfe`, `dauer_passt_landesbewerbung`, `dauer_passt_ooeWasserAusnahme`, `dauer_passt_sbg_tageseltern`, `dauer_passt_jagd_widerspruch`, `dauer_passt_jagd_kaution`, `dauer_passt_karenz_kinderzulage`, `dauer_passt_karenz_spaeter_klima_zuschuss`, `dauer_passt_stmk_wohnbelege`, `sbg_kinderschutzkonzept_bestand`, `dauer_passt_vertragsbedienstete_laender`, `frei_passt_vertragsbedienstete_laender`, `dauer_passt_vbgBauschaden`, `dauer_passt_verwaltung`, `dauer_passt_gericht`, `dauer_passt_notweg`, `dauer_passt_neue`, `frei_passt_verwaltung`, `frei_passt_gericht`, `frei_passt_privatrecht`, `grenze_neue_zeilen`, `grenze_privatrecht`, `dauer_passt_firma`, `dauer_passt_elternschaft`, `dauer_passt_familienbeihilfe`, `wirkt_karenz_ablehnung`, `frei_passt_elternschaft`, `frei_passt_firma`, `jahresabschluss_covid_tabelle`, `jahresabschluss_covid_dauer`, `dauer_passt_behoerde_gericht`, `dauer_passt_versicherung`, `dauer_passt_wohnen`, `dauer_passt_arbeit_familie`, `dauer_passt_hinterbliebene`, `frei_passt_nachhol_behoerde`, `frei_passt_nachhol_privat`, `beispiel_voranmeldung`, `arbeitszeit_hinweise`, `dauer_passt_schulwiderspruch`, `dauer_passt_schugbkvWiderspruch`, `dauer_passt_schugbkvFernbleiben`, `wirkt_theoriepruefung`, `wirkt_code111Anrechnung`, `wirkt_pruefungsabsage`, `dauer_passt_spital_tirol`, `dauer_passt_spital_zinsen`, `dauer_passt_wahl`, `wirkt_verlustbestaetigung`, `wirkt_auslandsfuehrerschein`, `wirkt_einreise`, `wirkt_internationaler_fuehrerschein`, `sozialversicherung_klage`, `dauer_passt_zivildienst_wetten_zufahrt`, `dauer_passt_zivildienst_nachweise`, `dauer_passt_ehrenamt_ersatz`, `dauer_passt_stmk_bgld`, `dauer_passt_jagdschutz_gemeindegut`, `dauer_passt_strassenrecht`, `dauer_passt_sozialversicherung`, `dauer_passt_pensionsversicherung8`, `hinweise_pensionsstichtag`, `dauer_passt_stmk_gemeindedienst`, `dauer_passt_rhpg`, `dauer_passt_muster`, `dauer_passt_halbl`, `dauer_passt_orgh_aufrechnung`, `dauer_passt_starkstrom`, `beispiel_arbeitslosKind`, `beispiel_wohnsitz`
 
 namespace AustrianLawLean.Alltagsfristen.Uebersicht
 
@@ -418,7 +414,6 @@ inductive Zeile
   | gewaehrleistungWare
   | gewaehrleistungImmobilie
   | gewaehrleistungSonstige
-  | grundverkehrAntrag
   | tkgRufnummer
   | abgbRueckgriff
   | landpachtVerlaengerung
@@ -640,8 +635,6 @@ def dauer : Zeile → Dauer
   | .gewaehrleistungWare => .jahre 2
   | .gewaehrleistungImmobilie => .jahre 3
   | .gewaehrleistungSonstige => .jahre 2
-  /- Kärnten und Oberösterreich; Burgenland und Niederösterreich: drei Monate (`wirkt_grundverkehr`). -/
-  | .grundverkehrAntrag => .wochen 4
   | .mieterKuendigung => .monate 1
   | .aufkuendigungEinwendungen => .wochen 4
   | .mietzinsUeberpruefung => .jahre 3
@@ -1227,7 +1220,7 @@ def beginn : Zeile → Beginn
   | .buagUeberbrueckung => .rueckwaertsBezug
   | .pflichtteil => .kenntnisTatsachen
   | .scheidungVerschulden => .kenntnisScheidungsgrund
-  | .anfechtungIrrtum | .grundverkehrAntrag => .vertragsabschluss
+  | .anfechtungIrrtum => .vertragsabschluss
   | .schadenersatz => .kenntnisSchaden
   | .rhpgVerjaehrung => .kenntnisOderTod
   | .musterErneuern => .endeAnmeldemonat
@@ -1494,7 +1487,7 @@ def frei : Zeile → Frei
   | .bgldRettungEntschaedigung => .offen
   | .schulwiderspruch | .schugbkvWiderspruch | .schugbkvFernbleiben | .jagdKautionSbg => .ohneHeiligabend
   | .beihilfeMelden => .auchHeiligabend
-  | .stmkWohnbelege | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsunfallMelden | .sozialversicherungEinzahlen | .sozialversicherungMahnung | .sozialversicherungZurueckfordern | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .grundverkehrAntrag | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .spitalZinsen | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand | .stmkJagdschutzKurs | .tirJagdschutzFortbildung | .gemeindegutBeitrag | .sozialhilfeBescheidBgld | .jagdWiderspruchSbg | .witwenpensionWeitergewaehrung => .offen
+  | .stmkWohnbelege | .lenkerauskunft | .abschleppen | .kennzeichenHinterlegt | .auslandskennzeichen | .pickerlMangel | .karenzMelden | .karenzNachAblehnung | .papamonat | .sicherheitsvertrauensperson | .arbeitsunfallMelden | .sozialversicherungEinzahlen | .sozialversicherungMahnung | .sozialversicherungZurueckfordern | .ersthelferAuffrischung | .nachschulung | .zweitePhaseB | .zweitePhaseMotorrad | .stufenAnordnung | .theoriepruefung | .feststellungsbescheid | .kontrollbefund | .spitalRueckstandTirol | .spitalZinsen | .vbgBauschaden | .schulbeschwerde | .heeresFuehrerschein | .heeresFahrlehrer | .fahrtschreiberPruefen | .kraftstoffprobe | .buagUeberbrueckung | .pruefungsabsage | .code111Anrechnung | .wunschkennzeichenZahlen | .wunschkennzeichenVerlaengern | .jagdpachtBgld | .stmkBezug | .stmkHausstand | .stmkJagdschutzKurs | .tirJagdschutzFortbildung | .gemeindegutBeitrag | .sozialhilfeBescheidBgld | .jagdWiderspruchSbg | .witwenpensionWeitergewaehrung => .offen
   | .baoAnzeige | .schenkungsmeldung | .abrechnungsbescheid | .alvgBescheidEinstellung | .alvgBescheidAnspruch | .alvgMeldung | .nagVerspaetet => .auchHeiligabend
   | .grestEhewohnung | .dsgBeschwerde | .gewoRuhen | .gewoGeschaeftsfuehrer | .ioEroeffnung | .ioZahlungsplan | .ioRekurs | .tkgRufnummer | .abgbRueckgriff | .versPolizze | .versGruppe | .versHaftpflicht | .mrgGemeinde | .mrgUntermiete | .mrgEintritt | .mrgVeraenderung | .heizNachzahlung | .heizEinwendungen | .wggKaufangebot | .wggErsatz | .avragWiderspruch | .sbgGemVordienstMitteilen | .sbgGemVordienstNachweis | .sbgGemAnspruch | .sbgGemKlage | .glbgBewerbung | .glbgSexBelaestigung | .glbgBelaestigung | .glbgKuendigung | .alvgSteuerbescheid | .alvgUmschulungsgeld | .alvgPensionsvorschuss | .kbggWahl | .kbggDauer | .kbggMeldung | .bpggMeldung | .bpggRuhen | .bpggNachlass | .bpggKarenzgeld | .bpggBescheid | .studMeldung | .studAusland | .abgbNichtabstammung | .abgbObsorgeWiderruf | .eheAufhebung | .epgAufteilung | .meldeAnmeldung | .meldeAbmeldung | .meldeUmmeldung | .nagAnmeldung | .nagAufenthaltskarte | .nagBehebung | .stbgAnzeige | .vogAntrag | .ugbEinspruch | .gmbhAnfechtung => .offen
   | .karenzVerlaengern => .offen
@@ -1841,18 +1834,6 @@ theorem wirkt_karenz_ablehnung (r : Grundlagen.Fristende.Regel) (rk meldung ende
           meldung.toTag))) := by
   simp [MSchG.OeffentlicherDienst23.meldungNachRechtskraft, MSchG.OeffentlicherDienst23.pruefe,
     MSchG.OeffentlicherDienst18.erfasst18, MSchG.OeffentlicherDienst23.beamtinNachAbs8, h1, h2, dauer, Dauer.zahl]
-
-/-- Grundverkehr, Vertrag am Mittwoch, 13. Jänner 2027: In Kärnten und Oberösterreich endet die Antragsfrist nach den vier
-    Wochen der Tabelle, im Burgenland und in Niederösterreich erst nach drei Monaten. -/
-theorem wirkt_grundverkehr :
-    KGVG.Verfahren.antragRechtzeitig ⟨2027, 1, 13⟩ ((dauer .grundverkehrAntrag).ab ⟨2027, 1, 13⟩) = some .ja ∧
-    KGVG.Verfahren.antragRechtzeitig ⟨2027, 1, 13⟩ (Datum.ofTag (((dauer .grundverkehrAntrag).ab ⟨2027, 1, 13⟩).toTag + 1)) = some .nein ∧
-    OoeGVG.Verfahren.antragRechtzeitig ⟨2027, 1, 13⟩ ((dauer .grundverkehrAntrag).ab ⟨2027, 1, 13⟩) = some .ja ∧
-    OoeGVG.Verfahren.antragRechtzeitig ⟨2027, 1, 13⟩ (Datum.ofTag (((dauer .grundverkehrAntrag).ab ⟨2027, 1, 13⟩).toTag + 1)) = some .nein ∧
-    BglGVG.Verfahren.binnenDreiMonaten ⟨2027, 1, 13⟩ ⟨2027, 4, 13⟩ = some .ja ∧
-    BglGVG.Verfahren.binnenDreiMonaten ⟨2027, 1, 13⟩ ⟨2027, 4, 14⟩ = some .nein ∧
-    NoeGVG.Verfahren.antragRechtzeitig ⟨2027, 1, 13⟩ ⟨2027, 4, 13⟩ = some .ja ∧
-    NoeGVG.Verfahren.antragRechtzeitig ⟨2027, 1, 13⟩ ⟨2027, 4, 14⟩ = some .nein := by decide +kernel
 
 /-! ## Zahl und Einheit der Tabelle an den Fachfunktionen, an festen Tagen -/
 
@@ -2661,14 +2642,6 @@ theorem dauer_passt_schugbkvFernbleiben :
       e ⟨2027, 1, 13⟩ ⟨2027, 1, 27⟩ = .nein ∧ e ⟨2027, 1, 13⟩ ⟨2027, 1, 28⟩ = .ja ∧
       e ⟨2027, 1, 9⟩ ⟨2027, 1, 25⟩ = .nein ∧ e ⟨2027, 1, 9⟩ ⟨2027, 1, 26⟩ = .ja ∧
       e ⟨2026, 12, 10⟩ ⟨2026, 12, 24⟩ = .nein ∧ e ⟨2026, 12, 10⟩ ⟨2026, 12, 25⟩ = .ja := by decide +kernel
-
-/-- Endet die Antragsfrist rechnerisch am 24. Dezember 2026, ist der 28. in allen vier Ländern offen. -/
-theorem frei_passt_grundverkehr :
-    (frei .grundverkehrAntrag).nachHeiligabend = none ∧
-    KGVG.Verfahren.antragRechtzeitig ⟨2026, 11, 26⟩ ⟨2026, 12, 28⟩ = some .offen ∧
-    OoeGVG.Verfahren.antragRechtzeitig ⟨2026, 11, 26⟩ ⟨2026, 12, 28⟩ = some .offen ∧
-    BglGVG.Verfahren.binnenDreiMonaten ⟨2026, 9, 24⟩ ⟨2026, 12, 28⟩ = some .offen ∧
-    NoeGVG.Verfahren.antragRechtzeitig ⟨2026, 9, 24⟩ ⟨2026, 12, 28⟩ = some .offen := by decide +kernel
 
 /-- Der 24. Dezember bei den Behördenfristen des Nachholpakets: Er rückt das Ende auf den 28. Dezember. -/
 theorem frei_passt_nachhol_behoerde :
