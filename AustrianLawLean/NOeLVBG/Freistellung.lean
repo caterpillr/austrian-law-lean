@@ -1,0 +1,177 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# NÖ LVBG: Dienstfreistellung für politische Ämter und Mandate (§ 50)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, Landesrecht Niederösterreich, Landes-Vertragsbedienstetengesetz, Gesetzesnummer 20000667, abgerufen am 31. Dezember 2026. Quelle aller Zitate:
+Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. § 50 (`LNO40006153`, seit 1. Jänner 2015).
+
+Zitate:
+* **§ 50 Abs 1**: „Dem Vertragsbediensteten, der sich um das Amt des Bundespräsidenten oder um ein Mandat im Nationalrat, in einem Landtag oder in einem Gemeinderat
+  bewirbt, ist die erforderliche freie Zeit zu gewähren.“
+* **§ 50 Abs 2**: „ist für die Dauer dieser Funktion vom Dienst freizustellen.“
+* **§ 50 Abs 3**: „ist die zur Ausübung seines jeweiligen Mandates erforderliche freie Zeit zu gewähren.“
+* **§ 50 Abs 5**: „so ist er für die Dauer der Mandatsausübung vom Dienst freizustellen.“
+* **§ 50 Abs 7**: „gebühren in einem um 25 v.H. verminderten Ausmaß.“
+* **§ 50 Abs 8**: „Würde der Monatsbezug den Dienstbezug übersteigen, der dem Vertragsbediensteten gemäß Abs. 7 zukäme, so ist er auf dieses Ausmaß zu kürzen.“
+* **§ 50 Abs 11**: „sind auf Vertragsbedienstete, die Abgeordnete eines anderen als des NÖ Landtages sind, nur dann anzuwenden, wenn in diesem Bundesland gemäß
+  Art. 95 Abs. 4 B-VG eine dem Art. 59 a B-VG entsprechende Regelung getroffen wurde.“
+
+## Geltungsbeginn
+
+Die Funktionen mit Stichtag geben vor dem 1. Jänner 2015 `none`: Ältere Fassungen führt das RIS nicht.
+
+## Rechtsprechung
+
+Abgefragt am 31. Dezember 2026 mit ‚NÖ LVBG §50‘ (Justiz und Vwgh): keine Rechtssätze.
+
+## Lesarten
+
+* Abs 7 kürzt die Dienstbezüge nur, soweit dem Mandatar ein Bezug nach den Bezügegesetzen gebührt; ob er gebührt, ist eine Eingabe. Die Ansprüche nach § 36
+  Abs 2 bis 13 und nach dem VIII. und IX. Teil der DPL 1972 sind von der Kürzung ausgenommen: Sie stehen als eigene Eingabe (`ausgenommen`).
+
+## Nicht modelliert
+
+* § 50 Abs 6 (Entscheidung der Landesregierung ohne Einvernehmen, Anhörung der Präsidenten), Abs 8 Sätze 1 und 3 (die Höhe des Ruhebezuges ist Eingabe, die
+  Sonderzahlungen sind nicht gerechnet), Abs 9 und 10.
+-/
+
+-- Modultabelle: § 50 NÖ LVBG (Freistellung für Ämter und Mandate, gekürzte Bezüge) | `amt_immer_freigestellt`, `freigestellt_nie_ueber_dem_gekuerzten_bezug`
+
+namespace AustrianLawLean.NOeLVBG.Freistellung
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-- Erster Tag, für den die Fassung im RIS vorliegt. -/
+def beginn : Datum := ⟨2015, 1, 1⟩
+
+/-- Die Lagen der Abs 1 bis 3. -/
+inductive Lage where
+  /-- Abs 1: Bewerbung um das Amt des Bundespräsidenten oder ein Mandat im Nationalrat, Landtag oder Gemeinderat. -/
+  | bewerbung
+  /-- Abs 2: Bundespräsident, Bundesregierung, Staatssekretär, (Vize-)Präsident des Rechnungshofes, Volksanwaltschaft, Landesrechnungshofdirektor,
+  Landesregierung. -/
+  | amt
+  /-- Abs 3: Mitglied des Nationalrates oder Bundesrates. -/
+  | nationalratOderBundesrat
+  /-- Abs 3: Abgeordneter zum NÖ Landtag. -/
+  | landtagNoe
+  /-- Abs 3: Abgeordneter zu einem anderen Landtag. -/
+  | andererLandtag
+  /-- Abs 3: Gemeinderat, Bezirksvertretung (Wien) oder Ortsvorsteher. -/
+  | gemeindemandat
+  deriving DecidableEq, Repr
+
+/-- Was die Person nach Abs 1 bis 3 bekommt. -/
+inductive Anspruch where
+  /-- Die erforderliche freie Zeit. -/
+  | freieZeit
+  /-- Freistellung für die Dauer der Funktion. -/
+  | freistellung
+  deriving DecidableEq, Repr
+
+/-- § 50 Abs 1 bis 3: der Anspruch nach der Lage. -/
+def anspruch : Lage → Anspruch
+  | .amt => .freistellung
+  | _ => .freieZeit
+
+/-- Nur die Ämter des Abs 2 geben von selbst die Freistellung (ausgewiesen: folgt aus der Definition). -/
+theorem amt_immer_freigestellt (l : Lage) : anspruch l = .freistellung ↔ l = .amt := by
+  cases l <;> simp [anspruch]
+
+example : anspruch .amt = .freistellung := (amt_immer_freigestellt .amt).mpr rfl
+
+/-- § 50 Abs 4 bis 11: Gelten die Regeln zum Dienstpostenwechsel und zur Kürzung? `landesregelung` ist für Abgeordnete eines anderen Landtages die
+Bedingung des Abs 11. -/
+def abs4Anwendbar (l : Lage) (landesregelung : Wertung) : Wertung :=
+  match l with
+  | .nationalratOderBundesrat => .ja
+  | .landtagNoe => .ja
+  | .andererLandtag => landesregelung
+  | _ => .nein
+
+/-- Die Gründe des Abs 4 Z 1 bis 3. -/
+structure Hindernis where
+  /-- Z 1: erhebliche Beeinträchtigung des Dienstbetriebes. -/
+  beeintraechtigt : Wertung
+  /-- Z 2: wiederholte und schwerwiegende Interessenskonflikte zu erwarten. -/
+  konflikte : Wertung
+  /-- Z 3: Mandat und Funktionen mit dem Arbeitsplatz unvereinbar. -/
+  unvereinbar : Wertung
+
+/-- Ein Grund genügt. -/
+def Hindernis.liegtVor (h : Hindernis) : Wertung := Wertung.oder h.beeintraechtigt (Wertung.oder h.konflikte h.unvereinbar)
+
+/-- Die Folge für die Weiterbeschäftigung. -/
+inductive Folge where
+  /-- Auf dem bisherigen Arbeitsplatz weiterbeschäftigt. -/
+  | bisherigerPlatz
+  /-- Abs 4: ein mindestens gleichwertiger, zumutbarer Dienstposten ist zuzuweisen. -/
+  | andererPosten
+  /-- Abs 5: Freistellung für die Dauer der Mandatsausübung. -/
+  | freistellung
+  /-- Abs 4 bis 10 gelten für diese Lage nicht. -/
+  | nichtNachAbs4
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 50 Abs 4 und 5: `gleichwertigerPosten`: Gibt es einen Dienstposten, der den Erfordernissen des Abs 4 entspricht? -/
+def weiterbeschaeftigung (l : Lage) (landesregelung : Wertung) (h : Hindernis) (gleichwertigerPosten : Wertung) : Folge :=
+  match abs4Anwendbar l landesregelung with
+  | .nein => .nichtNachAbs4
+  | .offen => .offen
+  | .ja =>
+    match h.liegtVor, gleichwertigerPosten with
+    | .nein, _ => .bisherigerPlatz
+    | .offen, _ => .offen
+    | .ja, .ja => .andererPosten
+    | .ja, .nein => .freistellung
+    | .ja, .offen => .offen
+
+/-- Ohne Hindernis. -/
+def keinHindernis : Hindernis := ⟨.nein, .nein, .nein⟩
+
+/-- Ein Grund führt je nach Posten zum Wechsel oder zur Freistellung; ein Gemeinderat fällt nicht unter Abs 4. -/
+theorem weiterbeschaeftigung_beispiele :
+    weiterbeschaeftigung .landtagNoe .offen keinHindernis .nein = .bisherigerPlatz ∧
+    weiterbeschaeftigung .landtagNoe .offen { keinHindernis with konflikte := .ja } .ja = .andererPosten ∧
+    weiterbeschaeftigung .nationalratOderBundesrat .offen { keinHindernis with unvereinbar := .ja } .nein = .freistellung ∧
+    weiterbeschaeftigung .gemeindemandat .offen { keinHindernis with unvereinbar := .ja } .nein = .nichtNachAbs4 ∧
+    weiterbeschaeftigung .andererLandtag .offen keinHindernis .nein = .offen ∧
+    weiterbeschaeftigung .andererLandtag .nein keinHindernis .nein = .nichtNachAbs4 := by decide
+
+/-- Die gekürzten Dienstbezüge (in Hundertstel Cent) nach Abs 7: `bezug` sind die kürzbaren Dienstbezüge in Cent, `ausgenommen` die Ansprüche nach § 36
+Abs 2 bis 13 und dem VIII. und IX. Teil der DPL 1972. `mandatsbezug`: Gebührt für den Zeitraum ein Bezug nach dem Bezügegesetz (oder dem NÖ Bezügegesetz)? -/
+def bezuege (l : Lage) (landesregelung : Wertung) (mandatsbezug : Bool) (bezug ausgenommen : Nat) (stichtag : Datum) : Option Nat :=
+  if Datum.lt stichtag beginn = true then none
+  else match abs4Anwendbar l landesregelung with
+    | .ja => some (bezug * (if mandatsbezug then 75 else 100) + ausgenommen * 100)
+    | .nein => some (bezug * 100 + ausgenommen * 100)
+    | .offen => if mandatsbezug then none else some (bezug * 100 + ausgenommen * 100)
+
+/-- 4 000 € Dienstbezug und 200 € ausgenommene Ansprüche: als Abgeordneter mit Mandatsbezug 3 200 €, als Gemeinderat 4 200 €. -/
+theorem bezuege_beispiele :
+    bezuege .nationalratOderBundesrat .offen true 400000 20000 ⟨2027, 1, 1⟩ = some 32000000 ∧
+    bezuege .gemeindemandat .offen true 400000 20000 ⟨2027, 1, 1⟩ = some 42000000 ∧
+    bezuege .andererLandtag .offen true 400000 20000 ⟨2027, 1, 1⟩ = none ∧
+    bezuege .landtagNoe .offen true 400000 20000 ⟨2014, 12, 31⟩ = none := by decide
+
+/-- § 50 Abs 8: Monatsbezug (in Hundertstel Cent) des vom Dienst freigestellten Mandatars: der Ruhebezug, höchstens der nach Abs 7 gekürzte Dienstbezug.
+`ruhebezug` und `dienstbezug` in Cent. -/
+def freigestelltBezug (ruhebezug dienstbezug : Nat) : Nat := min (ruhebezug * 100) (dienstbezug * 75)
+
+/-- Der Bezug des Freigestellten übersteigt nie drei Viertel des Dienstbezugs und nie den Ruhebezug. -/
+theorem freigestellt_nie_ueber_dem_gekuerzten_bezug (r d : Nat) : freigestelltBezug r d ≤ d * 75 ∧ freigestelltBezug r d ≤ r * 100 := by
+  unfold freigestelltBezug; omega
+
+example : freigestelltBezug 500000 400000 ≤ 400000 * 75 := (freigestellt_nie_ueber_dem_gekuerzten_bezug 500000 400000).1
+
+/-- Ruhebezug 2 000 € bleibt, Ruhebezug 3 500 € wird bei 4 000 € Dienstbezug auf 3 000 € gekürzt. -/
+theorem freigestellt_beispiele :
+    freigestelltBezug 200000 400000 = 20000000 ∧ freigestelltBezug 350000 400000 = 30000000 := by decide
+
+end AustrianLawLean.NOeLVBG.Freistellung
