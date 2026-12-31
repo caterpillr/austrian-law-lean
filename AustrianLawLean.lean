@@ -487,6 +487,7 @@ import AustrianLawLean.Alltagsfristen.KBGG
 import AustrianLawLean.Alltagsfristen.KHVG
 import AustrianLawLean.Alltagsfristen.KKBBG
 import AustrianLawLean.Alltagsfristen.KrntHSchG
+import AustrianLawLean.Alltagsfristen.KrntKJHKV
 import AustrianLawLean.Alltagsfristen.KrntLPMG
 import AustrianLawLean.Alltagsfristen.KrntSpAG
 import AustrianLawLean.Alltagsfristen.KrntTBWG
@@ -982,6 +983,7 @@ import AustrianLawLean.Aufbewahrung.BgldHKG
 import AustrianLawLean.Aufbewahrung.BgldWettGebG
 import AustrianLawLean.Aufbewahrung.DiagrammDarfDasWeg
 import AustrianLawLean.Aufbewahrung.FMG1999
+import AustrianLawLean.Aufbewahrung.HDG
 import AustrianLawLean.Aufbewahrung.HeizVSbg
 import AustrianLawLean.Aufbewahrung.KTZG
 import AustrianLawLean.Aufbewahrung.MMHmG
@@ -1285,6 +1287,7 @@ import AustrianLawLean.Betraege.EKHG
 import AustrianLawLean.Betraege.EStG
 import AustrianLawLean.Betraege.EUVollstrAHG
 import AustrianLawLean.Betraege.GebAG
+import AustrianLawLean.Betraege.HDG
 import AustrianLawLean.Betraege.IGL2027
 import AustrianLawLean.Betraege.IngG
 import AustrianLawLean.Betraege.KKAO
@@ -1300,11 +1303,13 @@ import AustrianLawLean.Betraege.OoeWBVO
 import AustrianLawLean.Betraege.PatientenEntschaedigung
 import AustrianLawLean.Betraege.PHG
 import AustrianLawLean.Betraege.RPflG
+import AustrianLawLean.Betraege.SbgLWSchG
 import AustrianLawLean.Betraege.SERG2027
 import AustrianLawLean.Betraege.SKAG
 import AustrianLawLean.Betraege.StEG
 import AustrianLawLean.Betraege.StKAG
 import AustrianLawLean.Betraege.TirKAG
+import AustrianLawLean.Betraege.TirLWSchG
 import AustrianLawLean.Betraege.TirolRGV
 import AustrianLawLean.Betraege.TirSBBG
 import AustrianLawLean.Betraege.Uebersicht

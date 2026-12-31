@@ -90,20 +90,20 @@ example : nichtBefolgt true false .nein = .ja := by decide
 
 /-- § 13, fahrlässige Nichtbefolgung: `befolgt` ist `nichtBefolgt` (§ 15), `fahrlaessig`, `gefahr` (für Leben, Gesundheit,
     körperliche Sicherheit oder die Gefahr eines erheblichen Nachteils), `strengerAnderswo`, die Gründe des § 17 (`m`).
-    Bis zu einem Jahr; bei einem Grund des § 17 straflos.
+    Bis zu einem Jahr; bei einem Grund des § 17 straflos. Fehlt ein Merkmal des Tatbestands fest, `keinTatbestand`.
 
 @key 10005361/p13/t1 -/
 def fahrlaessigeNichtbefolgung (tat : Datum) (befolgt : Wertung) (fahrlaessig : Bool) (gefahr strengerAnderswo : Wertung)
     (unter21 : Bool) (m : BefehlMangel) : Rahmen :=
   if Datum.lt tat geltungsbeginn1975 then .offen
+  else if (und (und befolgt (ofBool fahrlaessig)) gefahr) = .nein then .keinTatbestand
   else if befehlStraflosFestgestellt m then .straflos
   else entscheide false (und (und befolgt (ofBool fahrlaessig)) gefahr) strengerAnderswo unter21 (.bisZu 12)
 
 /-- Ohne Gefahr ist die fahrlässige Nichtbefolgung nicht nach § 13 strafbar. -/
 theorem fahrlaessig_ohne_gefahr (tat : Datum) (h : Datum.lt tat geltungsbeginn1975 = false) (b s : Wertung) (f u : Bool)
-    (m : BefehlMangel) (hm : befehlStraflosFestgestellt m = false) :
-    fahrlaessigeNichtbefolgung tat b f .nein s u m = .keinTatbestand := by
-  cases b <;> cases f <;> simp [fahrlaessigeNichtbefolgung, entscheide, und, ofBool, h, hm]
+    (m : BefehlMangel) : fahrlaessigeNichtbefolgung tat b f .nein s u m = .keinTatbestand := by
+  cases b <;> cases f <;> simp [fahrlaessigeNichtbefolgung, und, ofBool, h]
 
 /-- Musterbefehl ohne Grund des § 17. -/
 def beispielBefehlOhneMangel : BefehlMangel := ⟨false, false, false, false, false, false⟩
@@ -112,6 +112,11 @@ example : fahrlaessigeNichtbefolgung ⟨2026, 3, 1⟩ .ja true .ja .nein false b
 example : fahrlaessigeNichtbefolgung ⟨2026, 3, 1⟩ .ja true .ja .ja false beispielBefehlOhneMangel = .verdraengt := by decide
 example : fahrlaessigeNichtbefolgung ⟨2026, 3, 1⟩ .ja true .nein .nein false beispielBefehlOhneMangel = .keinTatbestand := by decide
 example : fahrlaessigeNichtbefolgung ⟨2026, 3, 1⟩ .ja false .ja .nein false beispielBefehlOhneMangel = .keinTatbestand := by decide
+example : fahrlaessigeNichtbefolgung ⟨2026, 3, 1⟩ .nein true .ja .nein false { beispielBefehlOhneMangel with unzustaendig := true }
+    = .keinTatbestand := by decide
+example : fahrlaessigeNichtbefolgung ⟨2026, 3, 1⟩ .offen true .ja .nein false { beispielBefehlOhneMangel with unzustaendig := true }
+    = .straflos := by decide
+example : fahrlaessigeNichtbefolgung ⟨2026, 3, 1⟩ .offen true .ja .nein false beispielBefehlOhneMangel = .offen := by decide
 example : fahrlaessigeNichtbefolgung ⟨1974, 3, 1⟩ .ja true .ja .nein false beispielBefehlOhneMangel = .offen := by decide
 example : fahrlaessigeNichtbefolgung ⟨2026, 3, 1⟩ .ja true .ja .nein false { beispielBefehlOhneMangel with unzustaendig := true }
     = .straflos := by decide

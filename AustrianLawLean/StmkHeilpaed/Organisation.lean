@@ -65,9 +65,9 @@ Keine.
   (`innerhalbKontingentW`).
 * Die Besetzung nach § 4 Abs 1 ist eine Pflicht der Gruppe. Sie gibt nach dem Rechtssatz des Landesverwaltungsgerichts keinen Anspruch
   eines einzelnen Kindes auf eine individuelle Betreuungsperson; das Modell rechnet dazu nichts (`besetztKooperativIntegrationW`).
-* Offen für den Rechtsbestand: § 1 und § 2 Abs 4 verweisen auf das Steiermärkische Kinderbetreuungsgesetz LGBl. Nr. 22/2000, der Rechtssatz
-  zitiert das Gesetz 2019 mit § 57 für die Organisationsformen. Ob der Verweis noch auf die Norm passt, ist nicht geprüft; das Modell
-  stützt sich nicht darauf.
+* Das Steiermärkische Kinderbildungs- und -betreuungsgesetz 2019 (StKBBG 2019) nennt die Organisationsformen in § 57 Abs 1
+  bis 3 (kooperative Gruppen, Integrationsgruppen, Integrative Zusatzbetreuung), § 57 Abs 6 ermächtigt zur Verordnung. §§ 1
+  und 2 Abs 4 des Statuts verweisen noch auf das Gesetz LGBl. Nr. 22/2000; das Modell stützt sich nicht darauf.
 
 ## Annahmen
 
@@ -81,6 +81,10 @@ Keine.
 
 ## Nicht modelliert
 
+* **Gruppengrößen (§ 14 StKBBG 2019, `LST40036576`), nicht in diesem Statut:** je Gruppe höchstens sechs Kinder mit
+  besonderen Erziehungsansprüchen (kooperative Gruppe) oder fünf und dreizehn ohne (Integrationsgruppe), Mindestzahlen vier
+  bzw. vier und sechs (Abs 5), in der Integrativen Zusatzbetreuung fünf. Die Funktion zur Aufnahme nimmt den freien
+  Platz als Eingabe. Das Personal regelt nach § 17 Abs 3 lit f die Verordnung nach § 57 Abs 6 lit b.
 * § 1: Anwendungsbereich (Verweis auf § 47 Abs 1 des Steiermärkischen Kinderbetreuungsgesetzes): Geltung, keine Rechtsfolge.
 * @nicht-modelliert 20000283/p2/abs1: Aufnahme- und Beratungsgespräche und Rücksprache mit dem Fachpersonal (Verfahren).
 * @nicht-modelliert 20000283/p2/abs3: Entscheidung des Erhalters nach Anhörung der Leiterin (Zuständigkeit; die Entscheidung selbst ist nicht gerechnet).

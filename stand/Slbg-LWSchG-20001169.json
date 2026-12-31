@@ -46,6 +46,34 @@
       "dateien": [
         "AustrianLawLean/SbgLWSchG/Berufsschulpflicht.lean"
       ]
+    },
+    {
+      "kurz": "Slbg LWSchG",
+      "gesetzesnummer": "20001169",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LSB40021149",
+      "hash": "sha256:aad9ed4f261637706cbb52dd9c39433dbcb88d44051d8c377d8840dd20cc121a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgLWSchG/Berufsschulpflicht.lean"
+      ]
+    },
+    {
+      "kurz": "Slbg LWSchG",
+      "gesetzesnummer": "20001169",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "128",
+      "dokumentnummer": "LSB40021251",
+      "hash": "sha256:817ecc629687b44cad65d2352629a47206f27cff5c1f8490ea9312da43780821",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgLWSchG/Berufsschulpflicht.lean"
+      ]
     }
   ]
 }

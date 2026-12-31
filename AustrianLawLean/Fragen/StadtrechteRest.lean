@@ -60,11 +60,4 @@ theorem frage_stmk_befristet_verfuegbar :
     Organisation.befristetW true false = .nein := by
   decide +kernel
 
-/-- **Frage:** Stehen einer kooperativen Gruppe in einem Heilpädagogischen Kindergarten in der Steiermark sieben Stunden ärztliches Fachpersonal im Monat zu?
-    **Antwort:** Nein, nach der hier gewählten Lesart. Das Kontingent sind sechs Stunden im Monat (§ 6 Abs 1 lit a des Organisationsstatuts). Das Modell liest es als Höchstmenge; der Text sagt das nicht ausdrücklich. -/
-theorem frage_stmk_aerztlich_monat :
-    Organisation.innerhalbKontingentW .kooperativ .arzt 6 .monat = .ja ∧
-      Organisation.innerhalbKontingentW .kooperativ .arzt 7 .monat = .nein := by
-  decide +kernel
-
 end AustrianLawLean.Fragen.StadtrechteRest

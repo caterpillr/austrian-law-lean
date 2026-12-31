@@ -378,9 +378,11 @@ inductive Dienstart where
   | beamter
   | vertragsbediensteter
   | zeitsoldat
-  /-- Ausbildungsdienst ab dem zehnten Monat. Vor 2027 reichte die erste Zeit nur sechs Monate (§ 83 Abs 1 alt); ob ein
-      Ausbildungsdienst im siebenten bis neunten Monat bei den Folgen des § 80 wie ein Zeitsoldat zählt, ist hier nicht
-      gerechnet (§ 83 Abs 3 alt). -/
+  /-- Ausbildungsdienst im siebenten bis neunten Monat. Vor 2027 galten ab dem siebenten Monat die Bestimmungen für
+      Zeitsoldaten (§ 83 Abs 1 Z 2 alt), ausgenommen die Entlassung im Einsatz (§ 83 Abs 3 alt); seit 1. Jänner 2027 endet die
+      erste Zeit erst mit dem neunten Monat (§ 83 Abs 1 neu). -/
+  | ausbildungsdienstSiebenterBisNeunterMonat
+  /-- Ausbildungsdienst ab dem zehnten Monat. -/
   | ausbildungsdienstAbZehntemMonat
   | sonstige
   deriving DecidableEq, Repr
@@ -407,6 +409,8 @@ def zusatzfolge (einsatz : Bool) (tatAm : Datum) : Dienstart → Zusatzfolge
   | .ausbildungsdienstAbZehntemMonat =>
     if Datum.lt tatAm wdrgAb then (if einsatz then .keine else .vorzeitigeEntlassung)
     else (if einsatz then .offen else .vorzeitigeEntlassung)
+  | .ausbildungsdienstSiebenterBisNeunterMonat =>
+    if Datum.lt tatAm wdrgAb && !einsatz then .vorzeitigeEntlassung else .keine
   | .sonstige => .keine
 
 /-- Im Einsatz beginnt für noch wehrpflichtige Beamte und Vertragsbedienstete mit dem Ende des Dienstverhältnisses der
@@ -415,6 +419,15 @@ def zusatzfolge (einsatz : Bool) (tatAm : Datum) : Dienstart → Zusatzfolge
 def einsatzpraesenzdienstBeginnt (einsatz nochWehrpflichtig : Bool) (tatAm : Datum) (d : Dienstart) : Bool :=
   einsatz && nochWehrpflichtig &&
     (d == .beamter || d == .vertragsbediensteter || (d == .zeitsoldat && Datum.lt tatAm wdrgAb))
+
+example : zusatzfolge false ⟨2026, 12, 31⟩ .ausbildungsdienstSiebenterBisNeunterMonat = .vorzeitigeEntlassung := by decide
+example : zusatzfolge true ⟨2026, 12, 31⟩ .ausbildungsdienstSiebenterBisNeunterMonat = .keine := by decide
+example : zusatzfolge false ⟨2026, 12, 31⟩ .ausbildungsdienstAbZehntemMonat = .vorzeitigeEntlassung := by decide
+example : zusatzfolge false ⟨2027, 1, 1⟩ .ausbildungsdienstSiebenterBisNeunterMonat = .keine := by decide
+example : zusatzfolge false ⟨2027, 1, 1⟩ .ausbildungsdienstAbZehntemMonat = .vorzeitigeEntlassung := by decide
+example : zusatzfolge true ⟨2027, 1, 1⟩ .ausbildungsdienstAbZehntemMonat = .offen := by decide
+example : einsatzpraesenzdienstBeginnt true true ⟨2026, 12, 31⟩ .zeitsoldat = true := by decide
+example : einsatzpraesenzdienstBeginnt true true ⟨2027, 1, 1⟩ .zeitsoldat = false := by decide
 
 /-! ## Sätze -/
 
@@ -536,6 +549,10 @@ theorem beispiel_sonstiges :
     zusatzfolge true ⟨2027, 1, 4⟩ .ausbildungsdienstAbZehntemMonat = .offen ∧
     zusatzfolge true ⟨2026, 1, 4⟩ .ausbildungsdienstAbZehntemMonat = .keine ∧
     zusatzfolge false ⟨2027, 1, 4⟩ .sonstige = .keine ∧
+    zusatzfolge false ⟨2026, 12, 31⟩ .ausbildungsdienstSiebenterBisNeunterMonat = .vorzeitigeEntlassung ∧
+    zusatzfolge true ⟨2026, 12, 31⟩ .ausbildungsdienstSiebenterBisNeunterMonat = .keine ∧
+    zusatzfolge false ⟨2027, 1, 1⟩ .ausbildungsdienstSiebenterBisNeunterMonat = .keine ∧
+    einsatzpraesenzdienstBeginnt true true ⟨2026, 1, 4⟩ .ausbildungsdienstSiebenterBisNeunterMonat = false ∧
     einsatzpraesenzdienstBeginnt true true ⟨2027, 1, 4⟩ .beamter = true ∧
     einsatzpraesenzdienstBeginnt false true ⟨2027, 1, 4⟩ .beamter = false ∧
     einsatzpraesenzdienstBeginnt true false ⟨2027, 1, 4⟩ .vertragsbediensteter = false ∧

@@ -51,8 +51,8 @@ theorem frage_kosten_kommandant :
 
 /-- **Frage:** Die Bundesdisziplinarbehörde in Österreich verhängt für eine Tat vom Jänner 2027 eine Geldstrafe von 8.000 Euro gegen
     Sie. Kostet Sie das Verfahren höchstens 500 Euro?
-    **Antwort:** Nein, nicht unbedingt. Der Kostenbeitrag an den Bund ist höchstens 500 Euro (10 Prozent der Strafe, § 38 Abs 1 HDG
-    2014), aber einen selbst gewählten Verteidiger zahlen Sie zusätzlich (§ 38 Abs 3). -/
+    **Antwort:** Nein, nicht unbedingt. Der Kostenbeitrag an den Bund beträgt 10 Prozent der Strafe, höchstens 500 Euro (§ 38 Abs 1
+    HDG 2014), aber einen selbst gewählten Verteidiger zahlen Sie zusätzlich (§ 38 Abs 3). -/
 theorem frage_kosten_senat :
     kostenbeitrag ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ .senat .geldstrafe 800000 = some 50000 ∧
       verteidigerkosten false = .beschuldigter := by decide

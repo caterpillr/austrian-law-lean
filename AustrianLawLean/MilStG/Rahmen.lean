@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.JGG.Strafdrohung
 
 /-!
 # Militärstrafgesetz 1970: gemeinsame Bausteine der Strafrahmen (§ 2 Z 4 MilStG und die Tätige Reue)
@@ -23,6 +24,15 @@ sie ist nicht gelesen. Die Übergangsbestimmungen (Art. 3 Abs 2, Art. 12) sind n
 
 * **§ 2 Z 4 MilStG:** „erheblicher Nachteil: eine Minderung der Einsatzbereitschaft des Bundesheeres, ein den Zweck eines Einsatzes
   gefährdender Mangel an Menschen oder Material oder ein 40 000 Euro übersteigender Vermögensschaden;“
+
+## Täter unter 21
+
+Nach § 1 MilStG gelten die allgemeinen Strafgesetze, soweit das MilStG nichts Besonderes bestimmt; es sagt zum Alter nichts.
+Darum gilt das Jugendgerichtsgesetz (Lesart: das JGG ist ein allgemeines Strafgesetz in diesem Sinn). `jugendRahmen` übersetzt den
+Rahmen für Erwachsene mit den vorhandenen Regeln (`JGG.Strafdrohung.drohung`): unter 18 halbes Höchstmaß, kein Mindestmaß (§ 5
+Z 4 JGG); von 18 bis 20 entfällt das Mindestmaß, das Höchstmaß bleibt (§ 19 Abs 1), außer bei den Taten des § 19 Abs 4 (Eingabe
+`abs4Tat`) mit einem Höchstmaß von mindestens fünf Jahren. Die Funktionen der Fachmodule geben mit `unter21` weiter `offen`;
+den Rahmen dazu rechnet `jugendRahmen` aus dem Rahmen für Erwachsene (`unter21 := false`).
 
 ## Befunde
 
@@ -77,6 +87,48 @@ inductive Rahmen where
   /-- Offen: Tat vor dem Beginn der Fassung, Täter unter 21 oder eine offene Wertung, von der das Ergebnis abhängt. -/
   | offen
   deriving DecidableEq, Repr
+
+/-- Der Rahmen für Täter unter 21 aus dem Rahmen für Erwachsene (§ 1 MilStG, §§ 5 und 19 JGG). `alter` zur Tat, `urteil`
+    der Tag des Urteils erster Instanz, `abs4Tat`: die Tat fällt unter § 19 Abs 4 JGG. Ab 21 unverändert; Ergebnisse ohne Frist
+    (kein Tatbestand, verdrängt, straflos, offen) bleiben. `offen`, wenn das Alte nicht gerechnet ist (Tat vor 2016) oder die
+    Halbierung keine ganzen Monate ergibt. -/
+def jugendRahmen (alter : Nat) (tat urteil : Datum) (abs4Tat : Wertung) (r : Rahmen) : Rahmen :=
+  let allgemein : Option AustrianLawLean.StGB.Bausteine.Strafrahmen := match r with
+    | .bisZu b => some (.bis b)
+    | .vonBis v b => some (.vonBis v b)
+    | _ => none
+  if 21 ≤ alter then r
+  else match allgemein with
+    | none => r
+    | some s => match AustrianLawLean.JGG.Strafdrohung.drohung alter tat urteil abs4Tat s with
+      | some (.drohung ⟨u, o⟩) =>
+        if u = o then
+          match u.freiheitsstrafeBis with
+          | some (.monate b) => if u.vonMonaten = 0 then .bisZu b else .vonBis u.vonMonaten b
+          | _ => .offen
+        else .offen
+      | some .nichtStrafbar => .straflos
+      | none => .offen
+
+example : jugendRahmen 25 ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ .nein (.vonBis 12 60) = .vonBis 12 60 := by decide
+-- 19 Jahre: Mindestmaß entfällt, Höchstmaß bleibt.
+example : jugendRahmen 19 ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ .nein (.vonBis 12 60) = .bisZu 60 := by decide
+example : jugendRahmen 20 ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ .nein (.bisZu 12) = .bisZu 12 := by decide
+-- § 19 Abs 4: bei Leib und Leben ab fünf Jahren bleibt der Erwachsenenrahmen.
+example : jugendRahmen 19 ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ .ja (.vonBis 12 120) = .vonBis 12 120 := by decide
+example : jugendRahmen 19 ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ .offen (.vonBis 12 120) = .offen := by decide
+-- 17 Jahre: halbes Höchstmaß, kein Mindestmaß.
+example : jugendRahmen 17 ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ .nein (.vonBis 12 60) = .bisZu 30 := by decide
+example : jugendRahmen 17 ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ .nein (.bisZu 3) = .offen := by decide
+example : jugendRahmen 17 ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ .nein .keinTatbestand = .keinTatbestand := by decide
+example : jugendRahmen 13 ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ .nein (.bisZu 12) = .straflos := by decide
+example : jugendRahmen 19 ⟨2015, 12, 31⟩ ⟨2016, 3, 1⟩ .nein (.bisZu 12) = .offen := by decide
+
+example : jugendRahmen 20 ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ .nein (.vonBis 12 60) = .bisZu 60 := by decide
+example : jugendRahmen 21 ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ .nein (.vonBis 12 60) = .vonBis 12 60 := by decide
+
+-- Ab 21 bleibt der Rahmen auch für eine Tat vor 2016, für die das Jugendrecht nicht gerechnet ist.
+example : jugendRahmen 21 ⟨2015, 12, 31⟩ ⟨2016, 3, 1⟩ .nein (.vonBis 12 60) = .vonBis 12 60 := by decide
 
 /-- Wahl zwischen zwei Strafsätzen nach einer Wertung (etwa: Gefahr herbeigeführt). Ist die Wertung offen und unterscheiden sich die
     Sätze, ist das Ergebnis `offen`. -/

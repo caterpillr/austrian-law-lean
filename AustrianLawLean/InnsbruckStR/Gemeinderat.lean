@@ -74,7 +74,7 @@ Keine.
   geschieht, ist nicht gerechnet.
 * @nicht-modelliert 20000196/p22/abs3: Art der Abstimmung (mündlich, namentlich, Stimmzettel, elektronisch) und Wahlen mit Stimmzetteln.
 * Volksbefragung (§ 43 Abs 2) und andere abweichende Erfordernisse („soweit gesetzlich nichts anderes bestimmt ist“).
-* Befangenheit (§ 23) und die Frage, ob Befangene zur Beschlussfähigkeit zählen: nicht gelesen, nicht gerechnet.
+* Befangenheit (§ 23, gelesen) und die Frage, ob Befangene zur Beschlussfähigkeit zählen: nicht gerechnet.
 * Zwei-Drittel-Erfordernisse anderer Vorschriften des Stadtrechts (etwa §§ 17 Abs 2, 27 Abs 2, 35a Abs 4, 89): nicht gelesen, nicht gerechnet.
 -/
 

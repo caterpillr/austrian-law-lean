@@ -172,6 +172,20 @@
       "dateien": [
         "AustrianLawLean/KrntKJHKV/Kraefte.lean"
       ]
+    },
+    {
+      "kurz": "K-KJHKV",
+      "gesetzesnummer": "20000589",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LKT40019800",
+      "hash": "sha256:affe2ba86ac9e819080e4b9c71276a8a03174fbe5c48458e6f55125bcf34ab34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntKJHKV/Kraefte.lean"
+      ]
     }
   ]
 }

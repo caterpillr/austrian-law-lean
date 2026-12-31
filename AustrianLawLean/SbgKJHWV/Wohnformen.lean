@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -38,8 +39,10 @@ Die Funktionen rechnen für den Stichtag, nur für Fassungen, die das Modell ken
 * **Auslastung (§ 7 Abs 2):** die Prozentzahl ist die Auslastung, mit der kalkuliert wird („in folgendem Ausmaß“).
   Genau diese Zahl ist `ja`; eine höhere Annahme ist nicht geregelt (`offen`); eine niedrigere ist `nein`, bei der
   Kriseneinrichtung nach dem Schlussteil nur mit der Wertung `krisenNoetig`.
-* **Abgabe am 30. Juni (§ 17 Abs 2):** ein Eingang bis zum 30. Juni ist rechtzeitig. Bis zum 2. Juli ist das Ergebnis
-  `offen`, weil das Gesetz über Wochenenden und Feiertage nichts sagt (Verschiebung nicht modelliert); danach `nein`.
+* **Abgabe am 30. Juni (§ 17 Abs 2):** ein Eingang bis zum 30. Juni ist rechtzeitig. Fällt der 30. Juni auf ein
+  Wochenende, ist ein Eingang bis zum nächsten Werktag `offen` (Art 5 EuFrÜb gilt für Fristen, vor deren Ablauf eine
+  Handlung vorzunehmen ist; ob er diese Frist erfasst, ist nicht entschieden); danach `nein`. Gerechnet mit
+  `Grundlagen.Fristende`.
 * **Jahrestag bei § 20 Abs 2:** „zumindest alle fünf Jahre“ ist am Jahrestag der letzten Evaluierung fällig (Lesart).
 * **Vollzeitanteil (§ 10 Abs 1):** die Jahresarbeitszeit von 1 560 Stunden ist der Nenner; ein Ergebnis, das nicht
   ganz ist, bleibt `none`, weil der Text nichts zur Rundung sagt.
@@ -50,6 +53,33 @@ Modelliert: § 1 Abs 1 (vier Wohnformen), § 4 Abs 3 (Platzzahlen, Obergrenze f�
 Beidienst, Nachtstunden), § 17 Abs 2 (Abgabe bis 30. Juni), § 20 Abs 2 (Evaluierung), § 21 Abs 1 (Inkrafttreten).
 
 ## Nicht modelliert
+
+* @nicht-modelliert 20000048/p6@LSB40020426/abs1: Lage der Einrichtung (Wertung)
+* @nicht-modelliert 20000048/p6@LSB40020426/abs3: Ausstattung der Räume (Wertung)
+* @nicht-modelliert 20000048/p6@LSB40020426/abs4: Größe von Küche, Gemeinschafts- und Sanitärräumen (Wertung)
+* @nicht-modelliert 20000048/p6@LSB40020426/abs5: Räume für das Personal (Wertung)
+* @nicht-modelliert 20000048/p10@LSB40027072/abs3: Stunden für Teamarbeit, Bedarfsrechnung nicht gerechnet
+* @nicht-modelliert 20000048/p10@LSB40027072/abs4: Obergrenze des Arbeitszeitbedarfs, hängt an nicht gerechneten Teilen
+* @nicht-modelliert 20000048/p10@LSB40027072/abs5: Verschiebungen innerhalb des Bedarfs, nicht gerechnet
+* @nicht-modelliert 20000048/p10@LSB40027072/abs6: Bemessung für ambulant betreutes Wohnen, nicht gerechnet
+* @nicht-modelliert 20000048/p10@LSB40027072/abs7: zusätzliche Betreuungsstunden, nicht gerechnet
+
+* @nicht-modelliert 20000048/p4/abs1: Inhalt der pädagogischen Konzeption (Wertung)
+* @nicht-modelliert 20000048/p4/abs2: Gestaltung und Erziehungsziele (Wertung)
+* @nicht-modelliert 20000048/p4/abs4: zusätzliche Betreuungsstunden im Einzelfall (Wertung)
+* @nicht-modelliert 20000048/p4/abs5: Zählregel für Elternteil mit Kind ohne Rechnung
+* @nicht-modelliert 20000048/p4/abs6: eine Wohneinrichtung je Gebäude mit Ausnahme (Wertung)
+* @nicht-modelliert 20000048/p7/abs1: wirtschaftliche Lage (Wertung)
+* @nicht-modelliert 20000048/p7/abs3: Bindung von Mehreinnahmen
+* @nicht-modelliert 20000048/p7/abs4: Vereinbarung je Kalenderjahr
+* @nicht-modelliert 20000048/p20/abs1: Qualitätssicherung nach Vorgaben der Landesregierung
+* @nicht-modelliert 20000048/p21/abs2: Übergang für Bestandspersonal, abgelaufen
+* @nicht-modelliert 20000048/p21/abs3: Übergang für Bestandseinrichtungen und Tagsätze von 2000
+
+* @nicht-modelliert 20000048/p17/abs1: Rechnungslegung wie Kapitalgesellschaften (Buchführungspflicht)
+* @nicht-modelliert 20000048/p17/abs3: Kennzahlen, Berichtsinhalt ohne Rechnung
+* @nicht-modelliert 20000048/p17/abs4: Kosten der Bilanzierung
+* @nicht-modelliert 20000048/p17/abs5: Guthaben aus Überschüssen, keine Frist in Tagen
 
 * § 1 Abs 2: Kinderdörfer, Sonderwohnformen für minderjährige Fremde, Mutter-Kind- und Säuglingseinrichtungen und weitere sind
   ausgenommen; die Funktionen setzen eine erfasste Einrichtung voraus.
@@ -75,6 +105,7 @@ antworten sie `none` oder `offen`, nie `nein`.
 namespace AustrianLawLean.SbgKJHWV
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fristende (Regel argKalender)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Fassung seit 1. Jänner 2018 (§ 6 Abs 2, § 22 Abs 4). -/
@@ -107,7 +138,9 @@ inductive Einrichtungsart where
 /-- § 4 Abs 3 lit a: je betreuter Wohngemeinschaft für Kinder und Jugendliche „sind acht Betreuungsplätze zu bewilligen“.
     Genau acht `ja`, mehr `offen` (nicht geregelt). Weniger nur bei `laendlich` (ländliches Gebiet mit örtlichem und
     fachlichem Bedarf) oder `geringfuegig` (geringfügige, vorübergehende Abweichung): eines `ja` ergibt `ja`, beide
-    `nein` ergeben `nein`, sonst `offen`. Vor dem 1. August 2020 `none`. -/
+    `nein` ergeben `nein`, sonst `offen`. Vor dem 1. August 2020 `none`.
+
+@key 20000048/p4/abs3 -/
 def plaetzeWohngemeinschaft (stichtag : Datum) (plaetze : Nat) (laendlich geringfuegig : Wertung) : Option Wertung :=
   if fassung2020Ab stichtag = false then none
   else if plaetze = 8 then some .ja
@@ -143,7 +176,9 @@ def intensivAnteilOk (intensiv gesamt : Nat) : Bool := decide (100 * intensiv �
 /-- § 6 Abs 2: je Bewohnerin oder Bewohner nicht über 30 und nicht unter 20 Quadratmeter Wohnnutzfläche, ausgenommen
     ambulant betreutes Wohnen (`none`). Eingabe in Hundertstel Quadratmeter. Unter 20 m² `nein`; von 20 bis 30 m² `ja`;
     darüber `offen`, weil die größere Fläche nur mit der Grenze des § 13 bewilligt werden darf (nicht gerechnet).
-    Vor dem 1. Jänner 2018 `none`. -/
+    Vor dem 1. Jänner 2018 `none`.
+
+@key 20000048/p6@LSB40020426/abs2 -/
 def flaecheProBewohner (stichtag : Datum) (f : Form) (hundertstelQm : Nat) : Option Wertung :=
   if fassung2018Ab stichtag = false then none
   else match f with
@@ -162,7 +197,9 @@ def auslastungMindest : Form → Nat
 /-- § 7 Abs 2, Schlussteil: bei Kriseneinrichtungen ist eine geringere Auslastung zulässig, wenn sie zur Sicherstellung
     der Krisenplätze erforderlich ist (Wertung `krisenNoetig`). Eingabe: die angesetzte Auslastung in Prozent, höchstens 100.
     Genau die Zahl ist `ja`, mehr `offen`, weniger `nein` (Krise: `krisenNoetig`).
-    Vor dem 26. November 2015 `none`, bei mehr als 100 % `none`. -/
+    Vor dem 26. November 2015 `none`, bei mehr als 100 % `none`.
+
+@key 20000048/p7/abs2 -/
 def auslastungOk (stichtag : Datum) (f : Form) (prozent : Nat) (krisenNoetig : Wertung) : Option Wertung :=
   if fassung2015Ab stichtag = false then none
   else if 100 < prozent then none
@@ -174,7 +211,9 @@ def auslastungOk (stichtag : Datum) (f : Form) (prozent : Nat) (krisenNoetig : W
 
 /-- § 10 Abs 2, erster Satz: Beidienst (eine weitere Betreuungsperson) täglich fünf Stunden in Wohneinrichtungen für Kinder
     und täglich vier Stunden in Wohneinrichtungen für Jugendliche. Für Krisen- und Intensiv-Einrichtungen nennt der Absatz
-    keine Stundenzahl (`none`). Vor dem 1. April 2023 `none`. -/
+    keine Stundenzahl (`none`). Vor dem 1. April 2023 `none`.
+
+@key 20000048/p10@LSB40027072/abs2 -/
 def beidienstStunden (stichtag : Datum) (e : Einrichtungsart) : Option Nat :=
   if fassung2023Ab stichtag = false then none
   else match e with
@@ -196,27 +235,35 @@ def nachtStundenZulaessig (stichtag : Datum) (e : Einrichtungsart) (stunden : Na
     | none => none
 
 /-- § 10 Abs 1: von 1 560 Stunden Netto-Jahresarbeitszeit ausgehen. Ergibt der Bedarf in Stunden einen Anteil in ganzen
-    Hundertsteln einer Stelle, ist er eine Zahl; sonst `none` (der Text regelt keine Rundung). -/
+    Hundertsteln einer Stelle, ist er eine Zahl; sonst `none` (der Text regelt keine Rundung).
+
+@key 20000048/p10@LSB40027072/abs1 -/
 def vollzeitAnteilHundertstel (jahresStunden : Nat) : Option Nat :=
   if (jahresStunden * 100) % 1560 = 0 then some ((jahresStunden * 100) / 1560) else none
 
 /-- § 17 Abs 2: Bilanz, Gewinn- und Verlustrechnung und Bericht „bis jeweils spätestens 30. Juni jeden Jahres“ bei der
-    Landesregierung. Eingang bis zum 30. Juni des Jahres `j`: `ja`. Bis zum 2. Juli: `offen` (Wochenende und Feiertag
-    nicht geregelt). Danach `nein`. Vor dem 1. August 2020 `none`. -/
+    Landesregierung. Eingang bis zum 30. Juni des Jahres `j`: `ja`. Fällt der 30. Juni auf ein Wochenende, ist bis zum
+    nächsten Werktag `offen` (Lesart im Kopf). Danach `nein`. Vor dem 1. August 2020 `none`.
+
+@key 20000048/p17/abs2 -/
 def abgabeRechtzeitig (stichtag : Datum) (eingang : Datum) (j : Nat) : Option Wertung :=
   if fassung2020Ab stichtag = false then none
   else if Datum.le eingang ⟨j, 6, 30⟩ then some .ja
-  else if Datum.le eingang ⟨j, 7, 2⟩ then some .offen
+  else if eingang.toTag ≤ Regel.art5.verschiebe argKalender true (Datum.toTag ⟨j, 6, 30⟩) then some .offen
   else some .nein
 
 /-- § 20 Abs 2: die pädagogische Konzeption ist „zumindest alle fünf Jahre“ zu evaluieren. Lesart: fällig am Jahrestag
-    der letzten Evaluierung. Vor dem 1. August 2020 `none`. -/
+    der letzten Evaluierung. Vor dem 1. August 2020 `none`.
+
+@key 20000048/p20/abs2 -/
 def evaluierungFaellig (stichtag letzte : Datum) : Option Bool :=
   if fassung2020Ab stichtag = false then none
   else some (Datum.le (Datum.plusJahre letzte 5) stichtag)
 
 /-- § 21 Abs 1: die Verordnung tritt „mit Beginn des auf ihre Kundmachung folgenden Monats“ in Kraft; das ist der erste Tag
-    des Monats nach der Kundmachung. Eingabe: das Datum der Kundmachung. -/
+    des Monats nach der Kundmachung. Eingabe: das Datum der Kundmachung.
+
+@key 20000048/p21/abs1 -/
 def inKraftAb (kundmachung : Datum) : Datum :=
   Datum.plusMonate ⟨kundmachung.jahr, kundmachung.monat, 1⟩ 1
 
@@ -273,12 +320,17 @@ example : vollzeitAnteilHundertstel 1560 = some 100 := by decide
 example : vollzeitAnteilHundertstel 780 = some 50 := by decide
 example : vollzeitAnteilHundertstel 1000 = none := by decide
 
--- Abgabe: am 30. Juni rechtzeitig, am 1. und 2. Juli offen, am 3. Juli nicht mehr.
-example : abgabeRechtzeitig ⟨2027, 1, 1⟩ ⟨2027, 6, 30⟩ 2027 = some .ja := by decide
-example : abgabeRechtzeitig ⟨2027, 1, 1⟩ ⟨2027, 7, 1⟩ 2027 = some .offen := by decide
-example : abgabeRechtzeitig ⟨2027, 1, 1⟩ ⟨2027, 7, 2⟩ 2027 = some .offen := by decide
-example : abgabeRechtzeitig ⟨2027, 1, 1⟩ ⟨2027, 7, 3⟩ 2027 = some .nein := by decide
+-- Abgabe 2027: der 30. Juni ist ein Mittwoch, ein Tag später ist zu spät. 2024 war er ein Sonntag: am Montag, 1. Juli,
+-- offen, am 2. Juli zu spät.
+example : abgabeRechtzeitig ⟨2027, 1, 1⟩ ⟨2027, 6, 30⟩ 2027 = some .ja := by decide +kernel
+example : abgabeRechtzeitig ⟨2027, 1, 1⟩ ⟨2027, 7, 1⟩ 2027 = some .nein := by decide +kernel
+example : abgabeRechtzeitig ⟨2024, 1, 1⟩ ⟨2024, 7, 1⟩ 2024 = some .offen := by decide +kernel
+example : abgabeRechtzeitig ⟨2024, 1, 1⟩ ⟨2024, 7, 2⟩ 2024 = some .nein := by decide +kernel
+example : abgabeRechtzeitig ⟨2020, 7, 31⟩ ⟨2020, 6, 30⟩ 2020 = none := by decide
 
+example : abgabeRechtzeitig ⟨2021, 1, 1⟩ ⟨2021, 6, 30⟩ 2021 = some .ja := by decide +kernel
+-- 2029 ist der 30. Juni ein Samstag: am Montag, 2. Juli, offen.
+example : abgabeRechtzeitig ⟨2029, 1, 1⟩ ⟨2029, 7, 2⟩ 2029 = some .offen := by decide +kernel
 example : evaluierungFaellig ⟨2026, 12, 31⟩ ⟨2022, 1, 1⟩ = some false := by decide
 example : evaluierungFaellig ⟨2026, 12, 31⟩ ⟨2021, 12, 31⟩ = some true := by decide
 
