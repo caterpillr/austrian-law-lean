@@ -6,31 +6,42 @@ import AustrianLawLean.Grundlagen.Fassungsstichtag
 
 Quelle: Sanktionengesetz 2024 (SanktG 2024), Gesetzesnummer 20012831, Gesamtfassung im RIS, Stand 2026-12-31.
 Dokumentnummern: § 17 NOR40268368, § 18 NOR40268369.
-Fassung: §§ 17 und 18 in der Fassung des FATF-Prüfungsanpassungsgesetzes 2024, BGBl. I Nr. 5/2025 (§ 23 Abs 3: ab 2026-01-01 für
-§ 17 und § 18 Abs 5 bis 8). Für die Verjährung in § 17 Abs 5 und § 18 Abs 4 gilt nach dem Wortlaut der Stand der Gesamtfassung;
-das Modul nimmt den Fassungsstichtag 2026-01-01 (`fassungsstichtag`). Davor gibt `inFassung` `none` zurück (nicht modelliert).
+Fassung: §§ 17 und 18 in der Fassung des FATF-Prüfungsanpassungsgesetzes 2024, BGBl. I Nr. 5/2025 (§ 23 Abs 3: ab 2026-01-01 für § 17).
 
 Die Strafhöhen sind in Euro-Cent angegeben, die Verjährung in Jahren und Tagen.
 
 Annahmen:
 * Die Verfolgungsfrist beginnt mit der Tat (Beendigung der Tat). Der Jahrestag zählt mit (wie in `Grundlagen.Strafenfenster`).
-* Die Hemmungen (Verfahren vor dem Bundesverwaltungsgericht, § 31 Abs 2 Z 1 bis 4 VStG) sind eine Eingabe in Tagen (`hemmungTage`);
-  das Modul kennt ihre Länge nicht. Die Frist ist daher nur eine Untergrenze.
-* ‚gegen eine juristische Person verfolgbar‘ (§ 17 Abs 4 und 7, § 18 Abs 5) ist eine Tatsachen-Eingabe; die Führungs- oder Kontrollstellung
+* Die Hemmungen gelten nach dem Wortlaut nur für die Strafbarkeitsfrist (§ 17 Abs 5 und § 18 Abs 4 Satz 2: „In die Frist für die
+  Strafbarkeitsverjährung … nicht eingerechnet“), also für `strafbarkeitEnde` (Eingabe `hemmungTage`). Das Modul kennt ihre Länge nicht.
+  Die Verfolgungsfrist ist ohne Hemmung gerechnet, eine Untergrenze.
+* ‚gegen eine juristische Person verfolgbar‘ (§ 17 Abs 4 und 7) ist eine Tatsachen-Eingabe; die Führungs- oder Kontrollstellung
   prüft das Modul nicht.
 
 Lesarten:
 * § 18 Abs 2 („bis zu 5 000 000 Euro oder bis zu dem Zweifachen des aus der Pflichtverletzung gezogenen Nutzens“, NOR40268369) und § 17 Abs 8
   („5 000 000 Euro oder 10 vH des jährlichen Gesamtumsatzes“, NOR40268368): der Wortlaut sagt nicht, welche der beiden Obergrenzen gilt. Das Modul
   nennt sie als eigene Ausgänge und entscheidet nicht; die Rechnung des Umsatzes und des Nutzens ist nicht modelliert.
-* § 17 Abs 8 nennt die schwere Pflichtverletzung nur für Abs 1 und 2 des § 18. Ob sie auch für § 18 Abs 1 (Erschleichen) bei einer
-  juristischen Person gilt, ist eine Lesart. Das Modul nimmt sie an, im Wortlaut steht „bei Pflichtverletzungen gemäß § 18 Abs. 1 oder § 18 Abs. 2“.
+* Die Umsatzgrenze gilt nach dem Wortlaut von § 17 Abs 8 auch für § 18 Abs 1 (Erschleichen) bei juristischen Personen („bei Pflichtverletzungen
+  gemäß § 18 Abs. 1 oder § 18 Abs. 2“); das Modul folgt dem Wortlaut.
+* § 16g (humanitäre Hilfe, ‚nach diesem Bundesgesetz ist nicht zu bestrafen‘) gilt nach dem Wortlaut auch für §§ 17 und 18. Das Modul wendet
+  ihn hier nicht an: die Wertung der Ausnahme fehlt in diesen Funktionen (offener Punkt, siehe PR.md).
 
 ## Geltungsbeginn
 
-SanktG 2024 § 23 Abs 3: §§ 17 und 18 (und § 18 Abs 5 bis 8) in der Fassung BGBl. I Nr. 5/2025 gelten ab 2026-01-01. Taten davor sind nicht modelliert (`inFassung`: `none`). § 19 Abs 2 behält für Taten vor dem Inkrafttreten des Gesetzes das Sanktionengesetz 2010 vor.
+§ 23 Abs 3: § 17 in der Fassung BGBl. I Nr. 5/2025 gilt ab 2026-01-01; § 23 Abs 3 nennt auch § 18 Abs 5 bis 8, die die Gesamtfassung nicht enthält (Lücke, in PR.md genannt). § 18 Abs 1 bis 4 gelten nach § 23 Abs 2 seit dem Inkrafttreten 2025-02-11. Das Modul nimmt für beide Paragraphen den Stichtag 2026-01-01 (`fassungsstichtag`, strenger als nötig). Davor gibt `inFassung` `none` zurück. `verfolgungEnde`, `strafbarkeitEnde` und `Verstoss.obergrenze` prüfen den Stichtag nicht selbst. § 19 Abs 2 behält für Taten vor dem Inkrafttreten das Sanktionengesetz 2010 vor (nicht modelliert).
 
-Nicht modelliert: § 17 Abs 3 und § 18 Abs 3 (Versuch strafbar), § 18a (Veröffentlichung), § 17 Abs 6 (Zufluss an den Bund).
+## Rechtsprechung
+
+Keine Rechtsprechungssätze in diesem Modul; die Abfrage liegt beim Leser (RIS-WANT Punkte 3 und 4). Ergebnis fehlt.
+
+## Befunde
+
+Die Verjährung der Verfolgung ist eine Untergrenze, solange Hemmungen unbekannt sind. Die Obergrenzen sind keine festen Beträge, sobald Nutzen oder Umsatz eine Rolle spielen.
+
+## Nicht modelliert
+
+§ 17 Abs 3 und § 18 Abs 3 (Versuch strafbar), § 18a (Veröffentlichung), § 17 Abs 6 (Zufluss an den Bund), § 16g (siehe oben), § 29 StGB (Zusammenrechnung).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -97,10 +108,9 @@ def verfolgungsJahre : Nat := 3
 /-- Die Strafbarkeitsfrist beträgt fünf Jahre (statt drei Jahren, § 31 Abs 2 VStG). -/
 def strafbarkeitsJahre : Nat := 5
 
-/-- Frühestes Ende der Verfolgung, mit `hemmungTage` Tagen Hemmung (Verfahren vor dem Bundesverwaltungsgericht und § 31 Abs 2
-Z 1 bis 4 VStG). Mit null Hemmungstagen ist es das Ende ohne jede Hemmung, also eine Untergrenze. -/
-def verfolgungEnde (tat : Datum) (hemmungTage : Nat) : Datum :=
-  (tat.plusJahre verfolgungsJahre).plusTage hemmungTage
+/-- Frühestes Ende der Verfolgung: drei Jahre ab der Tat, ohne Hemmung (§ 17 Abs 5 nennt für die Verfolgung keine Hemmung). -/
+def verfolgungEnde (tat : Datum) : Datum :=
+  tat.plusJahre verfolgungsJahre
 
 /-- Ende der Strafbarkeit, mit `hemmungTage` Tagen Hemmung. -/
 def strafbarkeitEnde (tat : Datum) (hemmungTage : Nat) : Datum :=
@@ -120,12 +130,13 @@ def beispielErschleichen : Verstoss :=
 def beispielVerfolgung : Datum := ⟨2026, 6, 2⟩
 
 example : beispielErschleichen.obergrenze = some .bis150000 := by decide
+example : (Verstoss.mk .transaktion true false false).obergrenze = some .bis150000 := by decide
 example : (Verstoss.mk .pflichten true true false).obergrenze = some .bis5000000OderZweifachesNutzen := by decide
 example : (Verstoss.mk .pflichten true true true).obergrenze = some .bis5000000OderZehnProzentUmsatz := by decide
 example : (Verstoss.mk .erschleichen true true false).obergrenze = some .bis150000 := by decide
 example : (Verstoss.mk .erschleichen true true true).obergrenze = some .bis5000000OderZehnProzentUmsatz := by decide
 example : (Verstoss.mk .transaktion false true true).obergrenze = none := by decide
-example : verfolgungEnde beispielVerfolgung 0 = ⟨2029, 6, 2⟩ := by decide +kernel
+example : verfolgungEnde beispielVerfolgung = ⟨2029, 6, 2⟩ := by decide +kernel
 example : strafbarkeitEnde beispielVerfolgung 0 = ⟨2031, 6, 2⟩ := by decide +kernel
 example : inFassung ⟨2025, 12, 31⟩ beispielErschleichen = none := by decide
 
@@ -138,7 +149,7 @@ theorem erschleichen_natuerlich_bis150000 (v : Verstoss) (h1 : v.art = .erschlei
   unfold Verstoss.obergrenze
   simp [h1, h2, h3]
 
-/-- Die Obergrenze für juristische Personen bei einer schweren Pflichtverletzung ist die Umsatzgrenze, nicht die feste Summe. -/
+/-- Bei einer schweren Pflichtverletzung einer juristischen Person ist die Obergrenze die Summe von 5 000 000 Euro oder 10 vH des Umsatzes (§ 17 Abs 8); der Ausgang nennt beide, ohne eine der beiden zu wählen. -/
 theorem juristisch_schwer_umsatz (v : Verstoss) (h1 : v.art = .pflichten) (h2 : v.vorliegend = true)
     (h3 : v.schwerwiegend = true) (h4 : v.juristisch = true) :
     v.obergrenze = some .bis5000000OderZehnProzentUmsatz := by

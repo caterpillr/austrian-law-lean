@@ -5,9 +5,10 @@ import AustrianLawLean.Grundlagen.Fassungsstichtag
 
 Quelle: Kriegsmaterialgesetz (KMG), BGBl. Nr. 540/1977, Gesetzesnummer 10000609, Gesamtfassung im RIS, Stand 2026-12-31.
 Dokumentnummern: § 7 NOR40217686, § 8 NOR40138774.
-Fassungen: § 7 Abs 1 und 2a in der Fassung BGBl. I Nr. 72/2011 (ab 2012-06-30), § 8 Abs 1 in der Fassung BGBl. I Nr. 50/2012 (ab 2012-09-01,
-NOR40138774). Das Modul nimmt den Fassungsstichtag 2012-09-01 (`fassungsstichtag`) für beide Paragraphen: davor gibt `inFassung` `none`
-zurück (nicht modelliert, kein ‚straflos‘).
+Fassungen: § 7 Abs 1 und 2a in der Fassung BGBl. I Nr. 161/2013 (ab 2014-01-01, § 10 Abs 2e), § 7 Abs 3 in der Fassung BGBl. I Nr. 104/2019
+(ab 2020-07-01, § 10 Abs 2g), § 8 Abs 1 in der Fassung BGBl. I Nr. 50/2012 (ab 2012-09-01, NOR40138774). Das Modul nimmt für § 7 den Stichtag
+2020-07-01 (`fassungsstichtag`, strenger als nötig, weil die Zollregel des Abs 3 erst dann gilt) und für § 8 den Stichtag 2012-09-01
+(`vwFassungsstichtag`). Davor gibt `inFassung` bzw. `inVwFassung` `none` zurück (nicht modelliert, kein ‚straflos‘).
 
 Annahmen:
 * Die Tat ist vorsätzlich oder fahrlässig; das ist eine Tatsachen-Eingabe. Fahrlässigkeit reicht nach § 7 Abs 2a nur für Z 1, 3, 4 und
@@ -18,8 +19,21 @@ Annahmen:
 
 Lesarten:
 * § 7 Abs 2 („Ebenso ist zu bestrafen“): das Modul übernimmt nur die Strafdrohung des Abs 1 Satz 1 (bis drei Jahre), nicht die
-  Qualifikation des Satzes 2, die nach dem Wortlaut bei Abs 1 steht. Ob die Qualifikation auch für Abs 2 gilt, ist offen und steht in den Fragen.
+  Qualifikation des Satzes 2, die nach dem Wortlaut bei Abs 1 steht. Ob die Qualifikation auch für Abs 2 gilt, ist offen; es gibt dazu keine Frage, der Punkt steht im PR.md.
 * § 8 Abs 1 Satz 2: die fahrlässige Verwaltungsübertretung ist nur mit Geld bedroht, die vorsätzliche mit Geld oder Freiheitsstrafe.
+* § 8 Abs 2 (Versuch strafbar) ist nicht modelliert; das Modul kennt nur vollendete Handlungen.
+
+## Rechtsprechung
+
+Keine Rechtsprechungssätze in diesem Modul. Die Abfrage zu § 7 und § 8 liegt beim Leser (RIS-WANT Punkt 1); Ergebnis fehlt.
+
+## Befunde
+
+Die Strafrahmen sind Lesarten der Wortlaute, keine Aussage über Urteile. Der Zoll-Vorbehalt (§ 7 Abs 3) macht eine Tat vor der Abfertigung nicht strafbar.
+
+## Nicht modelliert
+
+§ 7 Abs 1 Z 4 nur als Tatbild (die Informationspflicht selbst nicht); § 8 Abs 1 Z 1 bis 6 nur als eine Eingabe `handlung`; § 8 Abs 2 (Versuch).
 
 ## Geltungsbeginn
 
@@ -35,7 +49,10 @@ namespace AustrianLawLean.KrMatG.Strafen
 open AustrianLawLean.Grundlagen
 
 /-- Fassungsstichtag dieses Moduls (siehe Dateikopf). -/
-def fassungsstichtag : Datum := ⟨2012, 9, 1⟩
+def fassungsstichtag : Datum := ⟨2020, 7, 1⟩
+
+/-- Fassungsstichtag für § 8 KMG (siehe Dateikopf). -/
+def vwFassungsstichtag : Datum := ⟨2012, 9, 1⟩
 
 /-- Die Tatbestandsgruppe des § 7 KMG. Abs 1 Z 1 bis 4 und Abs 2 (Verstoß gegen unmittelbar anwendbares EU-Recht). -/
 inductive Tatbild where
@@ -59,8 +76,8 @@ inductive Rahmen where
   | freiheitSechsMonateBisFuenfJahre
   /-- Freiheitsstrafe bis zu zwei Jahren oder Geldstrafe bis zu 360 Tagessätzen (§ 7 Abs 2a, fahrlässig). -/
   | freiheitBisZweiJahreOderGeld360
-  /-- Diese fahrlässige Tat ist in § 7 nicht erfasst (Z 2 fehlt in Abs 2a). Das heißt nicht straflos; ob eine andere Norm greift, sagt
-  dieses Modul nicht. -/
+  /-- Diese Tat ist in § 7 nicht erfasst (fahrlässig Z 2, Z 2 fehlt in Abs 2a) oder noch nicht strafbar (Zoll, Abs 3). Das heißt nicht
+  straflos; ob eine andere Norm greift, sagt dieses Modul nicht. -/
   | nichtInDiesemParagraphen
   /-- Eine strengere Strafe nach einer anderen Bestimmung geht vor. -/
   | verdraengt
@@ -74,18 +91,21 @@ structure Tat where
   gewerbsmaessigOderUrkunde : Bool
   /-- Nach anderen Bestimmungen droht eine strengere Strafe. -/
   anderesStrenger : Bool
+  /-- § 7 Abs 3: Das Kriegsmaterial ist zur Grenzzollstelle verbracht, gestellt und erklärt, aber noch nicht in einem Zollverfahren abgefertigt. -/
+  zollNichtAbgefertigt : Bool
   deriving DecidableEq, Repr
 
 /-- Der Strafrahmen einer Tat nach § 7 KMG (siehe Dateikopf zur Lesart von Abs 2). -/
 def Tat.rahmen (t : Tat) : Rahmen :=
   if t.anderesStrenger then .verdraengt
+  else if t.zollNichtAbgefertigt then .nichtInDiesemParagraphen
   else if t.vorsaetzlich then
     if t.gewerbsmaessigOderUrkunde && decide (t.tatbild ≠ Tatbild.euRecht) then .freiheitSechsMonateBisFuenfJahre
     else .freiheitBisDreiJahre
   else if decide (t.tatbild = Tatbild.z2) then .nichtInDiesemParagraphen
   else .freiheitBisZweiJahreOderGeld360
 
-/-- Der Strafrahmen ab dem Fassungsstichtag; davor `none`. -/
+/-- Der Strafrahmen ab dem Fassungsstichtag von § 7 (2020-07-01); davor `none`. -/
 def inFassung (tatzeit : Datum) (t : Tat) : Option Rahmen :=
   Fassungsstichtag.abStichtag fassungsstichtag tatzeit t.rahmen
 
@@ -124,15 +144,19 @@ def VwRahmen.hoechstbetragCent : VwRahmen → Option Nat
   | .gerichtlichStrafbar => none
   | .tatbestandNicht => none
 
+/-- Der Verwaltungsstrafrahmen ab dem Fassungsstichtag von § 8 (2012-09-01); davor `none`. -/
+def inVwFassung (tatzeit : Datum) (t : VwTat) : Option VwRahmen :=
+  Fassungsstichtag.abStichtag vwFassungsstichtag tatzeit t.rahmen
+
 /-! ### Beispiele (Nicht-Leerheit) -/
 
 /-- Vorsätzliche Ausfuhr ohne Bewilligung, gewerbsmäßig. -/
 def beispielGewerbsmaessig : Tat :=
-  ⟨.z1, true, true, false⟩
+  ⟨.z1, true, true, false, false⟩
 
 /-- Fahrlässige Verletzung der Informationspflicht. -/
 def beispielFahrlaessig : Tat :=
-  ⟨.z4, false, false, false⟩
+  ⟨.z4, false, false, false, false⟩
 
 /-- Verwaltungsübertretung: Auflage verletzt, kein gerichtlicher Tatbestand, vorsätzlich. -/
 def beispielVerwaltungsgeld : VwTat :=
@@ -140,29 +164,31 @@ def beispielVerwaltungsgeld : VwTat :=
 
 example : beispielGewerbsmaessig.rahmen = .freiheitSechsMonateBisFuenfJahre := by decide
 example : beispielFahrlaessig.rahmen = .freiheitBisZweiJahreOderGeld360 := by decide
-example : (Tat.mk .z2 false false false).rahmen = .nichtInDiesemParagraphen := by decide
-example : (Tat.mk .euRecht true true false).rahmen = .freiheitBisDreiJahre := by decide
-example : (Tat.mk .z1 true true true).rahmen = .verdraengt := by decide
+example : (Tat.mk .z2 false false false false).rahmen = .nichtInDiesemParagraphen := by decide
+example : (Tat.mk .euRecht true true false false).rahmen = .freiheitBisDreiJahre := by decide
+example : (Tat.mk .z1 true true true false).rahmen = .verdraengt := by decide
+example : (Tat.mk .z1 true false false true).rahmen = .nichtInDiesemParagraphen := by decide
 example : beispielVerwaltungsgeld.rahmen.hoechstbetragCent = some 4000000 := by decide
 example : (VwTat.mk true false false).rahmen = .geld25000Fahrlaessig := by decide
 example : (VwTat.mk false true true).rahmen = .tatbestandNicht := by decide
-example : inFassung ⟨2012, 8, 31⟩ beispielGewerbsmaessig = none := by decide
+example : inFassung ⟨2020, 6, 30⟩ beispielGewerbsmaessig = none := by decide
+example : inVwFassung ⟨2012, 8, 31⟩ (VwTat.mk true false true) = none := by decide
 
 /-! ### Sätze -/
 
 /-- Fahrlässig begangene Taten nach § 7 KMG erreichen nie den Rahmen der Qualifikation (sechs Monate bis fünf Jahre). -/
 theorem fahrlaessig_nie_qualifiziert (t : Tat) (h : t.vorsaetzlich = false) :
     t.rahmen ≠ .freiheitSechsMonateBisFuenfJahre := by
-  obtain ⟨tb, v, g, a⟩ := t
+  obtain ⟨tb, v, g, a, z⟩ := t
   simp only at h
   subst h
-  cases tb <;> cases g <;> cases a <;> decide
+  cases tb <;> cases g <;> cases a <;> cases z <;> decide
 
 /-- Das Erschleichen (Z 2) fahrlässig begangen ist nicht in § 7 erfasst. -/
 theorem z2_fahrlaessig_nicht_erfasst (t : Tat) (h : t.vorsaetzlich = false) (h2 : t.tatbild = .z2)
-    (h3 : t.anderesStrenger = false) : t.rahmen = .nichtInDiesemParagraphen := by
+    (h3 : t.anderesStrenger = false) (h4 : t.zollNichtAbgefertigt = false) : t.rahmen = .nichtInDiesemParagraphen := by
   unfold Tat.rahmen
-  simp [h, h2, h3]
+  simp [h, h2, h3, h4]
 
 /-- Eine Verwaltungsübertretung nach § 8 ist nur mit Geld bedroht, wenn sie fahrlässig begangen wird. -/
 theorem vw_fahrlaessig_nur_geld (t : VwTat) (h1 : t.handlung = true) (h2 : t.gerichtlichStrafbar = false)

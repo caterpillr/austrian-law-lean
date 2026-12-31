@@ -50,9 +50,8 @@ theorem frage_sanktg_vor_fassung :
     inFassung ⟨2026, 12, 20⟩ .freiheitBisDreiJahre = none := by
   decide
 
-/-- **Frage:** Kann in Österreich eine Geldstrafe über 150 000 Euro verhängt werden, wenn ein Unternehmen wiederholt Auskunftspflichten verletzt?
-    **Antwort:** Ja, bei schwerwiegenden, wiederholten oder systematischen Verstößen gegen Anzeige- und Auskunftspflichten (§ 17 Abs 8 SanktG)
-gilt als Obergrenze 5 000 000 Euro oder 10 vH des jährlichen Gesamtumsatzes. Welche der beiden Obergrenzen gilt, ist offen; die Umsatzgrenze ist hier nicht gerechnet. -/
+/-- **Frage:** Kann in Österreich eine Geldstrafe über 150 000 Euro verhängt werden, wenn ein Finanzmarktteilnehmer, der eine juristische Person ist, wiederholt Auskunftspflichten verletzt?
+    **Antwort:** Ja, wenn die Person eine Führungsstellung hat oder mangelnde Kontrolle die Verletzung ermöglicht hat (§ 17 Abs 7 SanktG), die Finanzmarktaufsicht zuständig ist (sie betrifft nur Finanzmarktteilnehmer) und die Verletzung schwerwiegend, wiederholt oder systematisch ist. Dann gilt nach § 17 Abs 8 SanktG als Obergrenze 5 000 000 Euro oder 10 vH des jährlichen Gesamtumsatzes. Welche der beiden Obergrenzen gilt, ist offen; die Umsatzgrenze ist hier nicht gerechnet. -/
 theorem frage_sanktg_geldstrafe_schwer :
     (Verstoss.mk .pflichten true true true).obergrenze = some .bis5000000OderZehnProzentUmsatz := by
   decide

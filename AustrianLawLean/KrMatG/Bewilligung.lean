@@ -9,7 +9,7 @@ Quelle: Kriegsmaterialgesetz (KMG), BGBl. Nr. 540/1977, Gesetzesnummer 10000609,
 Dokumentnummern der zitierten Wortlaute: § 3 NOR40154680, § 4 NOR40129948.
 Fassungen, auf die sich die Funktionen stützen: § 3 Abs 1 in der Fassung BGBl. I Nr. 161/2013 (ab 2014-01-01, NOR40154680),
 § 5 Abs 2a und 3 sowie § 3 Abs 5 in den Fassungen ab 2012-06-30 (BGBl. I Nr. 72/2011). Das Modul nimmt einheitlich den
-Fassungsstichtag 2014-01-01 (`fassungsstichtag`): Für Verbringungen davor geben die `…Ab`-Funktionen `none` zurück. Das
+Fassungsstichtag 2014-01-01 (`fassungsstichtag`): Für Verbringungen davor gibt `befreitNach2aAb` `none` zurück. Die übrigen Funktionen (`befreitNach5Abs3`, `globalbewilligung`, `globalEnde`, `aufbewahrungBis`) prüfen den Stichtag nicht selbst. Das
 heißt ‚nicht modelliert‘, nicht ‚nein‘.
 
 Annahmen:
@@ -27,8 +27,19 @@ Lesarten (der Wortlaut entscheidet sie nicht):
 
 KMG § 10 Abs 2c: § 3 Abs 1, 1a, 5, § 4, § 5 Abs 1 bis 3 in der Fassung BGBl. I Nr. 72/2011 ab 2012-06-30; § 3 Abs 1 in der Fassung BGBl. I Nr. 161/2013 ab 2014-01-01 (§ 10 Abs 2e). Verbringungen vor 2014-01-01 sind nicht geprüft (`befreitNach2aAb`: `none`); für 2012-06-30 bis 2013-12-31 gibt es keinen eigenen Wert.
 
-Die Voraussetzungen der Bewilligung nach § 3 Abs 1 (Z 1 bis 6, Abs 1a) sind Wertungen und stehen als `Wertung`-Eingaben im
-Modul `KrMatG.Bewilligung` nur bei der Globalbewilligung, sonst nicht modelliert.
+Die Voraussetzungen der Bewilligung nach § 3 Abs 1 (Z 1 bis 6, Abs 1a) sind Ermessensleitlinien; sie stehen nur als `Wertung`-Eingabe `abs1` bei der Globalbewilligung, sonst nicht modelliert.
+
+## Rechtsprechung
+
+VwGH 97/01/1156 (Ermessensentscheidung nach § 3 Abs 1) und VwGH 2007/05/0160 (Tatbestände des § 3 Abs 1 Z 1 bis 6 sind Ermessensleitlinien, keine absoluten Versagungsgründe) stützen die offene Wertung `abs1`. Die Abfrage zu § 4 und § 5 liegt beim Leser (RIS-WANT Punkt 2); Ergebnis fehlt.
+
+## Befunde
+
+Die Ausschlüsse der Globalbewilligung sind Tatsachen und fest; die Erteilung selbst ist Ermessen.
+
+## Nicht modelliert
+
+§ 3 Abs 1 Z 1 bis 6 und Abs 1a (Wertungen), § 3 Abs 2, 2a, 3, 4, 6 (absolutes Verbot für unzulässiges Kriegsmaterial, Tatsache, offen), 7, 8, 9; § 4 Abs 3 (Meldung); § 5 Abs 1 und 2 (Bundesminister); § 1 Abs 4 (Vermittlung); § 8 Abs 2 (Versuch).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -115,7 +126,8 @@ def Globalantrag.ausgeschlossen (a : Globalantrag) : Bool :=
   !(a.waffengewerbe && a.regelmaessigInnerhalbEU) || a.besondereGueter
 
 /-- Ergebnis einer Globalbewilligung. Schließen die Tatsachen sie aus, ist es `nein` (feststehend schlägt offen). Sonst
-gilt die Wertung `abs1` der Voraussetzungen des § 3 Abs 1 KMG, die das Modul nicht entscheidet. -/
+gilt die Wertung `abs1` der Voraussetzungen des § 3 Abs 1 KMG. `ja` heißt nur: die Voraussetzungen sind bejaht und die Erteilung ist möglich;
+nach § 3 Abs 1 (Ermessen, VwGH 97/01/1156) bleibt die Entscheidung der Behörde eine Ermessensentscheidung, die das Modul nicht trifft. -/
 def globalbewilligung (a : Globalantrag) (abs1 : Wertung) : Wertung :=
   if a.ausgeschlossen then .nein else abs1
 
