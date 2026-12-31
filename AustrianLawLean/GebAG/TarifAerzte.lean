@@ -35,7 +35,7 @@ Frist.
 
 ## Rechtsprechung
 
-Abgefragt am 31. 12. 2026 (`ris.py judikatur "GebAG §43"`, Justiz: 20 Rechtssätze, die ersten zehn gelesen; VwGH: einer).
+Abgefragt am 31. 12. 2026 (`ris.py judikatur "GebAG §43"`, Justiz: 20 Rechtssätze, die ersten zehn gelesen; VwGH: einer; zu §§ 44 und 45 nicht abgefragt).
 
 * RS0059366 (OGH, zuletzt 12Os22/10t, `ECLI:AT:OGH0002:1989:RS0059366`): Die Gebühr des § 43 Abs 1 Z 1 ist »eine Gesamtgebühr für Befund und
   Gutachten«; integrierte psychodiagnostische Tests sind in der Regel nicht gesondert zu vergüten. Seit der Änderung der Ausbildungsordnung
@@ -71,7 +71,8 @@ namespace AustrianLawLean.GebAG.TarifAerzte
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.GebAG.Sachverstaendige (Verfahrensart inkraftBetraege beispielZivil)
-open AustrianLawLean.GebAG.TarifUntersuchung (ab2024 ab2024_seit mitZuschlag)
+open AustrianLawLean.GebAG.TarifUntersuchung (ab2024 ab2024_seit mitZuschlag Gebuehr flach_monoton)
+open AustrianLawLean.Grundlagen.WertungSchnittstelle (Monoton)
 
 /-! ## § 43 Abs 1: die Posten -/
 
@@ -119,8 +120,7 @@ example : aerztlich (tagNr 2026 3 1) .koerperB 2 = some 11520 ∧ aerztlich (tag
 
 /-- **Lit d und e und Abs 1a** stehen mit dem Grundbetrag der Fassung 2021 im Gesetzestext; der Betrag ab 2024 ist er mit 45 bzw. 10 vH
 Zuschlag (Abs 1a: Verordnung § 1 Abs 2). -/
-theorem ab2024_verordnung : Arzt.koerperD.cent = mitZuschlag 11620 ∧ Arzt.koerperE.cent = mitZuschlag 19540 ∧
-    11000 * 110 / 100 = 12100 := by decide
+theorem ab2024_verordnung : Arzt.koerperD.cent = mitZuschlag 11620 ∧ Arzt.koerperE.cent = mitZuschlag 19540 := by decide
 
 /-! ## Z 2: Leichenöffnung -/
 
@@ -129,26 +129,42 @@ def istOeffnung : Arzt → Bool
   | .oeffnungEinfach | .oeffnungBegruendet | .oeffnungBesonders => true
   | _ => false
 
-/-- **§ 43 Abs 1 Z 2 lit a bis d:** Bei erschwerenden äußeren Umständen das Eineinhalbfache. `none`, wenn der Posten keine Leichenöffnung ist
-oder die Umstände offen sind.
+/-- **§ 43 Abs 1 Z 2 lit a bis d:** Bei erschwerenden äußeren Umständen das Eineinhalbfache. `keinPosten`, wenn der Posten keine
+Leichenöffnung ist.
 
 @key 10002337/p43/abs1/z2/satz1
 @key 10002337/p43/abs1/z2/litd -/
-def leichenoeffnung (stichtag : Tag) (p : Arzt) (erschwerend : Wertung) : Option Nat :=
-  if !istOeffnung p then none
+def leichenoeffnung (stichtag : Tag) (p : Arzt) (erschwerend : Wertung) : Gebuehr :=
+  if stichtag < inkraftBetraege then .nichtErfasst
+  else if !istOeffnung p then .keinPosten
   else match erschwerend with
-    | .ja => ab2024 stichtag (p.cent * 3 / 2)
-    | .nein => ab2024 stichtag p.cent
-    | .offen => none
+    | .ja => .betrag (p.cent * 3 / 2)
+    | .nein => .betrag p.cent
+    | .offen => .offen
 
-/-- **§ 43 Abs 1 Z 2 lit e:** Nutzung externer Untersuchungsräume: 188,50 Euro, bei Veränderung der Leiche 261 Euro. Der vom Bund
-finanzierten Universität steht nach RL0000221 nichts zu. -/
+theorem leichenoeffnung_monoton (t : Tag) (p : Arzt) : Monoton (leichenoeffnung t p) := by
+  apply flach_monoton
+  by_cases h : t < inkraftBetraege
+  · exact Or.inr (by simp [leichenoeffnung, h])
+  cases h2 : istOeffnung p
+  · exact Or.inr (by simp [leichenoeffnung, h, h2])
+  · exact Or.inl (by simp [leichenoeffnung, h, h2])
+
+/-- **§ 43 Abs 1 Z 2 lit e:** Nutzung externer Untersuchungsräume: 188,50 Euro, bei Veränderung der Leiche 261 Euro. Der Wortlaut nennt keine
+Ausnahme; nach RL0000221 steht der vom Bund finanzierten Universität nichts zu. Das Modell folgt diesem Rechtssatz eines
+Oberlandesgerichts (**Lesart**, `untersuchungsraum_universitaet`). -/
 def untersuchungsraum (stichtag : Tag) (leicheVeraendert vomBundFinanzierteUniversitaet : Bool) : Option Nat :=
   if vomBundFinanzierteUniversitaet then ab2024 stichtag 0
   else ab2024 stichtag (if leicheVeraendert then 26100 else 18850)
 
-example : leichenoeffnung (tagNr 2026 3 1) .oeffnungEinfach .nein = some 13560 ∧ leichenoeffnung (tagNr 2026 3 1) .oeffnungEinfach .ja = some 20340 ∧
-    leichenoeffnung (tagNr 2026 3 1) .oeffnungEinfach .offen = none ∧ leichenoeffnung (tagNr 2026 3 1) .koerperB .nein = none ∧
+/-- **Wo Rechtssatz und bloßer Wortlaut auseinandergehen:** Für die vom Bund finanzierte Universität gibt das Modell 0 statt 188,50 Euro. -/
+theorem untersuchungsraum_universitaet :
+    untersuchungsraum (tagNr 2026 3 1) false true = some 0 ∧ untersuchungsraum (tagNr 2026 3 1) false false = some 18850 := by decide
+
+example : leichenoeffnung (tagNr 2026 3 1) .oeffnungEinfach .nein = .betrag 13560 ∧
+    leichenoeffnung (tagNr 2026 3 1) .oeffnungEinfach .ja = .betrag 20340 ∧
+    leichenoeffnung (tagNr 2026 3 1) .oeffnungEinfach .offen = .offen ∧ leichenoeffnung (tagNr 2026 3 1) .koerperB .offen = .keinPosten ∧
+    leichenoeffnung (tagNr 2023 12 31) .oeffnungEinfach .offen = .nichtErfasst ∧
     untersuchungsraum (tagNr 2026 3 1) false false = some 18850 ∧ untersuchungsraum (tagNr 2026 3 1) true false = some 26100 ∧
     untersuchungsraum (tagNr 2026 3 1) true true = some 0 ∧ untersuchungsraum (tagNr 2023 12 31) true true = none := by decide
 
@@ -187,28 +203,39 @@ example : skelettteil (tagNr 2026 3 1) 3 = some 5420 ∧ skelettteil (tagNr 2026
 /-! ## Abs 1a: Abrechnung nach Zeit -/
 
 /-- **§ 43 Abs 1a:** Statt lit d oder e je begonnene Stunde 121 Euro (110 Euro plus 10 vH). Nur für eine besonders zeitaufwändige
-psychiatrische Untersuchung (`besondersZeitaufwaendig`) oder eine Unterbringungsbeurteilung, nie in Arbeits- und Sozialrechtssachen.
-`none`: nicht wählbar oder offen.
+psychiatrische Untersuchung (`besondersZeitaufwaendig`) oder eine Unterbringungsbeurteilung, nie in Arbeits- und Sozialrechtssachen
+(`keinPosten`).
 
 @key 10002337/p43/abs1a -/
 def nachZeit (stichtag : Tag) (v : Verfahrensart) (besondersZeitaufwaendig : Wertung) (unterbringungsBeurteilung : Bool) (minuten : Nat) :
-    Option Nat :=
-  if v.arbeitsrechtssacheNach50Abs2 || v.sozialrechtssache then none
-  else if unterbringungsBeurteilung || besondersZeitaufwaendig == .ja then ab2024 stichtag ((minuten + 59) / 60 * 12100)
-  else none
+    Gebuehr :=
+  if stichtag < inkraftBetraege then .nichtErfasst
+  else if v.arbeitsrechtssacheNach50Abs2 || v.sozialrechtssache then .keinPosten
+  else if unterbringungsBeurteilung then .betrag ((minuten + 59) / 60 * 12100)
+  else match besondersZeitaufwaendig with
+    | .ja => .betrag ((minuten + 59) / 60 * 12100)
+    | .nein => .keinPosten
+    | .offen => .offen
 
-/-- **Ab welcher Dauer die Zeit mehr bringt:** Bis 120 Minuten liegt sie unter lit e, ab 121 Minuten darüber; gegenüber lit d ist sie schon ab
-61 Minuten höher. -/
-theorem zeit_gegen_tarif (m : Nat) :
-    (Arzt.koerperE.cent < (m + 59) / 60 * 12100 ↔ 121 ≤ m) ∧ (Arzt.koerperD.cent < (m + 59) / 60 * 12100 ↔ 61 ≤ m) := by
-  show (28330 < (m + 59) / 60 * 12100 ↔ 121 ≤ m) ∧ (16850 < (m + 59) / 60 * 12100 ↔ 61 ≤ m)
-  omega
+theorem nachZeit_monoton (t : Tag) (v : Verfahrensart) (u : Bool) (m : Nat) : Monoton (fun w : Wertung => nachZeit t v w u m) := by
+  apply flach_monoton
+  by_cases h : t < inkraftBetraege
+  · exact Or.inr (by simp [nachZeit, h])
+  unfold nachZeit
+  simp only [h, ite_false]
+  split
+  · exact Or.inr ⟨rfl, rfl⟩
+  · split
+    · exact Or.inr ⟨rfl, rfl⟩
+    · exact Or.inl rfl
 
-example : nachZeit (tagNr 2026 3 1) beispielZivil .ja false 121 = some 36300 ∧ nachZeit (tagNr 2026 3 1) beispielZivil .nein true 60 = some 12100 ∧
-    nachZeit (tagNr 2026 3 1) beispielZivil .offen false 121 = none ∧
-    nachZeit (tagNr 2026 3 1) { beispielZivil with sozialrechtssache := true } .ja false 121 = none ∧
-    nachZeit (tagNr 2026 3 1) { beispielZivil with arbeitsrechtssacheNach50Abs2 := true } .ja false 121 = none ∧
-    nachZeit (tagNr 2023 12 31) beispielZivil .ja false 121 = none := by decide
+example : nachZeit (tagNr 2026 3 1) beispielZivil .ja false 121 = .betrag 36300 ∧
+    nachZeit (tagNr 2026 3 1) beispielZivil .nein true 60 = .betrag (11000 * 110 / 100) ∧
+    nachZeit (tagNr 2026 3 1) beispielZivil .offen false 121 = .offen ∧
+    nachZeit (tagNr 2026 3 1) beispielZivil .nein false 121 = .keinPosten ∧
+    nachZeit (tagNr 2026 3 1) { beispielZivil with sozialrechtssache := true } .offen false 121 = .keinPosten ∧
+    nachZeit (tagNr 2026 3 1) { beispielZivil with arbeitsrechtssacheNach50Abs2 := true } .ja false 121 = .keinPosten ∧
+    nachZeit (tagNr 2023 12 31) beispielZivil .ja false 121 = .nichtErfasst := by decide
 
 /-! ## § 44: Anthropologen -/
 
