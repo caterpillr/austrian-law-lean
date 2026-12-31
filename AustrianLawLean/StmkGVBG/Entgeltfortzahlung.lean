@@ -40,14 +40,14 @@ Dienstgeberin hat „spätestens drei Monate vor Ablauf der Frist nachweislich z
 drei Monate nach dieser Verständigung, sofern die/der Vertragsbedienstete bis dahin den Dienst nicht wieder angetreten hat und
 vor Ablauf dieser Frist auch keine Verlängerung des Dienstverhältnisses vereinbart worden ist.“
 
-**§ 24 Abs 9 ab 31. Dezember 2026 (LGBl. Nr. 126/2026 vom 30. Dezember 2026, Art 3 Z 1, § 43 Abs 25):** „Haben
+**§ 24 Abs 9 ab 31. Dezember 2026 (LGBl. Nr. 126/2026 vom 30. Dezember 2026, Art 3 Z 1, § 43 Abs 25):** *Haben
 Dienstverhinderungen wegen Unfall oder Krankheit oder aus den Gründen des Abs. 6 ein Jahr gedauert, so endet das
 Dienstverhältnis mit Ablauf dieser Frist, es sei denn, dass vorher seine Fortsetzung vereinbart wurde. Bei der Berechnung der
 einjährigen Frist gilt eine Dienstverhinderung, die innerhalb von sechs Monaten nach Wiederantritt des Dienstes eintritt, als
 Fortsetzung der früheren Dienstverhinderung. Der Dienstgeber hat den Vertragsbediensteten spätestens drei Monate vor Ablauf
 der Frist nachweislich vom bevorstehenden Ende des Dienstverhältnisses gemäß Satz 1 zu verständigen. Erfolgt die Verständigung
 später, so endet das Dienstverhältnis drei Monate nach dieser Verständigung, sofern der Vertragsbedienstete bis dahin weder den
-Dienst wieder angetreten hat noch eine Fortsetzung des Dienstverhältnisses vereinbart wurde.“ Der Rest des Absatzes regelt, wann
+Dienst wieder angetreten hat noch eine Fortsetzung des Dienstverhältnisses vereinbart wurde.* Der Rest des Absatzes regelt, wann
 die Verständigung nachweislich ist. Die oben zitierte Fassung des Abs 9 gilt für Jahresfristen, die vor dem 31. Dezember 2026
 ablaufen.
 

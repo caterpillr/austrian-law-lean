@@ -528,6 +528,7 @@ import AustrianLawLean.Alltagsfristen.TirAbgG
 import AustrianLawLean.Alltagsfristen.TirEUBAG
 import AustrianLawLean.Alltagsfristen.TirFeldSchG
 import AustrianLawLean.Alltagsfristen.TirKKMG
+import AustrianLawLean.Alltagsfristen.TirolRGV
 import AustrianLawLean.Alltagsfristen.TirVergNG
 import AustrianLawLean.Alltagsfristen.TirWFG
 import AustrianLawLean.Alltagsfristen.UbG
@@ -1257,6 +1258,7 @@ import AustrianLawLean.Betraege.ASVG51d
 import AustrianLawLean.Betraege.ASVGLuecken
 import AustrianLawLean.Betraege.BeschG
 import AustrianLawLean.Betraege.BgldJagdG
+import AustrianLawLean.Betraege.BgldLBetrG
 import AustrianLawLean.Betraege.EKHG
 import AustrianLawLean.Betraege.EStG
 import AustrianLawLean.Betraege.EUVollstrAHG
@@ -1267,12 +1269,14 @@ import AustrianLawLean.Betraege.KoGeV
 import AustrianLawLean.Betraege.KtnWBHG
 import AustrianLawLean.Betraege.KTZG
 import AustrianLawLean.Betraege.MusThG
+import AustrianLawLean.Betraege.OoeTourismus
 import AustrianLawLean.Betraege.OoeWBVO
 import AustrianLawLean.Betraege.PatientenEntschaedigung
 import AustrianLawLean.Betraege.PHG
 import AustrianLawLean.Betraege.RPflG
 import AustrianLawLean.Betraege.SERG2027
 import AustrianLawLean.Betraege.StEG
+import AustrianLawLean.Betraege.TirolRGV
 import AustrianLawLean.Betraege.TirSBBG
 import AustrianLawLean.Betraege.Uebersicht
 import AustrianLawLean.Betraege.UGB
@@ -1362,6 +1366,7 @@ import AustrianLawLean.BgldKHG.Entschaedigung
 import AustrianLawLean.BgldKHG.Strafen
 import AustrianLawLean.BgldLBetrG.Gesetz
 import AustrianLawLean.BgldLBetrG.Grundversorgung2027
+import AustrianLawLean.BgldLBetrG.Grundversorgungsverordnung
 import AustrianLawLean.BgldLBG.Anlagen
 import AustrianLawLean.BgldLBG.Aussen
 import AustrianLawLean.BgldLBG.Fristen

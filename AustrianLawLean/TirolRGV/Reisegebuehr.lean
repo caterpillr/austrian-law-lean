@@ -1,11 +1,18 @@
+import AustrianLawLean.Grundlagen.Datum
+
 /-!
 # Tiroler Reisegebührenvorschrift: Dienstreise, Tages- und Nächtigungsgebühr, Zuteilung, Trennung, Pauschale, Fristen
 
 **Landesrecht (Tirol).** Reisegebührenvorschrift, Tiroler (TRGV), LGBl. Nr. 45/1996 (in Kraft seit 1. August 1996, § 18),
 Gesetzesnummer 10000218. Fassung: RIS, Landesrecht Tirol, Abruf am 30. Dezember 2026 für den Stichtag 31. Dezember 2026.
 Dokumentnummern: § 3 `LTI40033092`, § 8 `LTI40049444`, § 12 `LTI40033101`, § 13 `LTI40033102`, § 14 `LTI40033103`,
-§ 16 `LTI40033105`. Die Höhe von Tages- und Nächtigungsgebühr setzt die Landesregierung durch Verordnung fest; sie ist hier
-keine Zahl, sondern Eingabe in Cent.
+§ 16 `LTI40033105`. Die Höhe von Tages- und Nächtigungsgebühr und das Kilometergeld setzt die Landesregierung durch Verordnung
+fest (§§ 7 Abs 5, 8 Abs 1 und 2); die Rechnungen nach § 8 nehmen den Satz weiter als Eingabe in Cent.
+
+
+Fassung: RIS, Landesrecht Tirol, Reisegebührenverordnung (LGBl. Nr. 3/2012, Gesetzesnummer 20000503, zuletzt geändert durch VBl.
+Tirol Nr. 113/2025), abgefragt am 31. Dezember 2026, am 31. Dezember 2026 und am 1. Jänner 2027 gleich: § 1 (`LTI40053175`),
+§ 2 (`LTI40050716`). Seit 17. September 2025 (§ 1) und 1. Juli 2024 (§ 2); frühere Fassungen rechnet das Modell nicht.
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -20,6 +27,9 @@ Zitate (wörtlich):
 * **§ 13 Abs 2 Satz 1:** „Die Zuteilungsgebühr beträgt für die ersten 30 Tage 100 v. H. der Tagesgebühr und der Nächtigungsgebühr.“
 * **§ 16 Abs 1 Satz 1:** „bis zum Ende des dritten Kalendermonats geltend zu machen, der der Beendigung der Dienstreise oder der Übersiedlung folgt.“
 * **§ 16 Abs 2 Satz 1:** „bis zum Ende des drittfolgenden Kalendermonats geltend zu machen.“
+* **§ 16 Abs 1 Satz 3:** „Wird die Reiserechnung nicht fristgerecht vorgelegt, so erlischt der Anspruch auf Gebühren.“
+* **§ 2 Abs 1 Reisegebührenverordnung:** „Die Tagesgebühr beträgt 36,50 Euro.“
+* **§ 2 Abs 2 Reisegebührenverordnung:** „bei Reisen innerhalb Tirols 37,70 Euro und bei Reisen in andere Länder 50,30 Euro.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -74,6 +84,9 @@ wäre eine Auslegung im Sinn des Modells und ist nicht geprüft.
   Das Modell sagt `none`.
 * **Eine Zuteilung ab dem 31. Tag hat die Hälfte (`zuteilungsProzent`); die Trennungsgebühr hängt zusätzlich an den
   Voraussetzungen des § 14 Abs 6 (`trennungsProzent`).**
+* **Die Höhe steht in der Verordnung (`tirol_verordnung_saetze`):** Seit 1. Juli 2024 beträgt die Tagesgebühr 36,50 Euro, die
+  Nächtigungsgebühr in Tirol 37,70 Euro und in andere Länder 50,30 Euro. Bei Dienstreisen ins Ausland gelten nach § 8 Abs 6
+  die Bundessätze, mindestens diese Beträge (nicht gerechnet).
 * **Die Frist von § 16 Abs 1 und Abs 2 ist ein Monatsende (`fristEndeMonat_jahreswechsel`):** Eine Reise, die im November 2027
   endet, hat die Frist bis Ende Februar 2028, nicht bis Ende November 2027.
 
@@ -82,8 +95,8 @@ wäre eine Auslegung im Sinn des Modells und ist nicht geprüft.
 § 2 Abs 1 bis 3 (Anspruch, Kürzung wegen ungerechtfertigten Mehraufwandes: Wertung, nicht eingegeben), § 3 Abs 1 Satz 2
 lit a bis c (Gleichstellungen: sie setzen nach dem Wortlaut die Wegstrecke von mehr als zwei Kilometern voraus, hier nicht
 eigens formalisiert), § 3 Abs 2 bis 5 (Dienstverrichtung, Dienstzuteilung, Versetzung und Dienstort: Begriffe, die als Eingabe
-kommen), § 4 bis § 7 (Reisekostenvergütung, Kilometergeld, Fahrkarten, Jahresticket, Flugkosten: Verordnung oder
-Kostennachweis), § 8 Abs 2 Satz 1 (je Nacht eine Nächtigungsgebühr) und Satz 2 (Höhe: Verordnung), § 8 Abs 5 Satz 1 (der
+kommen), § 4 bis § 7 (Reisekostenvergütung, Fahrkarten, Jahresticket, Flugkosten: Kostennachweis; die Höhe des
+Kilometergeldes steht in `kilometergeldCent`, die Genehmigung nicht), § 8 Abs 2 Satz 1 (je Nacht eine Nächtigungsgebühr: die Zahl der Nächte ist Sache der Rechnung), § 8 Abs 5 Satz 1 (der
 Nachweis der Kosten: Eingabe, nicht geprüft), § 8 Abs 6 (Auslandssätze nach dem Bundesrecht und das „mindestens“ der
 Tirol-Sätze), § 9 (Dauer: als Eingabe in Minuten), § 10, § 11 Abs 1 und 3 (Wegkosten, Sicherheitswache), § 12 Abs 1 und 2
 (Pauschalvergütung: Deckel nach Abs 1 und Änderung nach Abs 2: Wertung bzw. Verordnung), § 13 Abs 1, 4, 5 und 6 (Anspruch
@@ -97,9 +110,62 @@ Ermessen), § 16 Abs 3 und 4 (Vorschuss, Verantwortung des Rechnungslegers) sowi
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 8, 12, 13, 14 (Abs 6), 16 TRGV: Dienstreise, Tagesgebühr, Nächtigung, Pauschale, Zuteilung, Fristen | `tagesgebuehrDrittel_monoton`, `fristEndeMonat_jahreswechsel`, `pauschaleDreissigstel_monat`
+-- Modultabelle: §§ 1, 2 Reisegebührenverordnung; §§ 3, 8, 12, 13, 14 (Abs 6), 16 TRGV: Dienstreise, Tagesgebühr, Nächtigung, Pauschale, Zuteilung, Fristen | `tirol_verordnung_saetze`, `tagesgebuehrDrittel_monoton`, `fristEndeMonat_jahreswechsel`, `pauschaleDreissigstel_monat`
 
 namespace AustrianLawLean.TirolRGV.Reisegebuehr
+
+open AustrianLawLean.Grundlagen
+
+/-! ## Höhe der Gebühren (Reisegebührenverordnung) -/
+
+/-- **§ 2 Abs 1 Reisegebührenverordnung:** Tagesgebühr in Cent am `tag`. Vor dem 1. Juli 2024 (frühere Fassungen nicht
+gerechnet) `none`. @key 20000503/p2/abs1/satz1 -/
+def tagesgebuehrCent (tag : Datum) : Option Nat :=
+  if Datum.lt tag ⟨2024, 7, 1⟩ then none else some 3650
+
+/-- **§ 2 Abs 2 Reisegebührenverordnung:** Nächtigungsgebühr in Cent am `tag`; `inTirol`: Reise innerhalb Tirols, sonst in ein
+anderes Land. Bei Reisen ins Ausland gilt nach § 8 Abs 6 TRGV der höhere Bundessatz (nicht gerechnet). Vor dem 1. Juli 2024
+`none`. @key 20000503/p2/abs2/satz1 -/
+def naechtigungsgebuehrCent (tag : Datum) (inTirol : Bool) : Option Nat :=
+  if Datum.lt tag ⟨2024, 7, 1⟩ then none else some (if inTirol then 3770 else 5030)
+
+/-- Die Fahrzeugarten des § 1 Reisegebührenverordnung. -/
+inductive Fahrzeug where
+  /-- Motorfahrrad oder Motorrad (lit a). -/
+  | zweirad
+  /-- Personen- oder Kombinationskraftwagen (lit b). -/
+  | pkw
+  /-- Jede dienstlich notwendig mitbeförderte Person (lit c). -/
+  | mitbefoerdert
+  deriving DecidableEq, Repr
+
+/-- **§ 1 Reisegebührenverordnung:** Kilometergeld in Cent je Fahrkilometer. Nur für genehmigte Fahrten mit dem eigenen
+Kraftfahrzeug (§ 7 Abs 5 TRGV; Genehmigung nicht geprüft). Vor dem 17. September 2025 `none`.
+@key 20000503/p1/t1/satz1
+@key 20000503/p1/lita
+@key 20000503/p1/litb
+@key 20000503/p1/litc -/
+def kilometergeldCent (tag : Datum) (f : Fahrzeug) : Option Nat :=
+  if Datum.lt tag ⟨2025, 9, 17⟩ then none else
+  some (match f with
+    | .zweirad => 25
+    | .pkw => 50
+    | .mitbefoerdert => 15)
+
+/-- **Satz (Höhe seit 2024):** Am 1. Jänner 2027 beträgt die Tagesgebühr 36,50 Euro und die Nächtigungsgebühr 37,70 Euro in
+Tirol, 50,30 Euro in andere Länder. -/
+theorem tirol_verordnung_saetze :
+    tagesgebuehrCent ⟨2027, 1, 1⟩ = some 3650 ∧ naechtigungsgebuehrCent ⟨2027, 1, 1⟩ true = some 3770 ∧
+    naechtigungsgebuehrCent ⟨2027, 1, 1⟩ false = some 5030 := by decide
+
+/-- Kilometergeld: 25, 50 und 15 Cent. -/
+example : kilometergeldCent ⟨2027, 1, 1⟩ .zweirad = some 25 ∧ kilometergeldCent ⟨2027, 1, 1⟩ .pkw = some 50 ∧
+    kilometergeldCent ⟨2027, 1, 1⟩ .mitbefoerdert = some 15 := by decide
+
+/-- Die Grenztage: Vor der gerechneten Fassung keine Zahl. -/
+example : tagesgebuehrCent ⟨2024, 7, 1⟩ = some 3650 ∧ tagesgebuehrCent ⟨2024, 6, 30⟩ = none ∧
+    naechtigungsgebuehrCent ⟨2024, 7, 1⟩ true = some 3770 ∧ naechtigungsgebuehrCent ⟨2024, 6, 30⟩ true = none ∧
+    kilometergeldCent ⟨2025, 9, 17⟩ .pkw = some 50 ∧ kilometergeldCent ⟨2025, 9, 16⟩ .pkw = none := by decide
 
 /-! ## § 3 Abs 1: Dienstreise -/
 

@@ -373,22 +373,27 @@ oder einen anderen Bewirtschafter zu bestellen, er kann die Frist „auf höchst
 von sechs Wochen ab Einlangen der Anzeige kann ein solcher Auftrag nicht mehr erfolgen“. -/
 
 /-- § 8 Abs 2 Satz 1: Ist der Bewirtschafter rechtzeitig bestellt? Vier Wochen ab dem Tag, an dem die Bestellung erforderlich
-wurde. `none`, wenn das vor 2027 war. -/
+wurde. Die Bestellung ist eine Handlung des Berechtigten oder Pächters, keine Eingabe an eine Behörde: Ob ein Ende am freien
+Tag auf den nächsten Werktag rückt, ist offen (`rechtzeitigMitOderOhneVerschiebung`). `none`, wenn das Erforderliche vor 2027
+eintrat. -/
 def bestellungRechtzeitig (erforderlich bestellt : Datum) : Option Wertung :=
   if Datum.lt erforderlich novelle2027 then none
-  else some (rechtzeitigAvgOderArt5 (erforderlich.plusTage 28) bestellt)
+  else some (rechtzeitigMitOderOhneVerschiebung (erforderlich.plusTage 28) bestellt)
 
 /-- Vier Wochen ab dem 2. März 2027 enden am Dienstag, 30. März. Ab dem 1. März enden sie am Ostermontag, 29. März: Dann ist
-auch der 30. März noch rechtzeitig. -/
+der 30. März `offen`. -/
 theorem sbgfischg_bestellung_grenze :
     bestellungRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 30⟩ = some ja ∧
     bestellungRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 31⟩ = some nein ∧
-    bestellungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 30⟩ = some ja ∧
+    bestellungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 29⟩ = some ja ∧
+    bestellungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 30⟩ = some offen ∧
     bestellungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ = some nein ∧
-    bestellungRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 1, 4⟩ = none := by decide +kernel
+    bestellungRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 1, 4⟩ = none ∧
+    bestellungRechtzeitig ⟨2027, 1, 1⟩ ⟨2027, 1, 4⟩ = some ja := by decide +kernel
 
 /-- § 8 Abs 3 Satz 1: Ist die Bestellung rechtzeitig angezeigt? Vier Wochen; den Beginn nennt der Satz nicht, das Modell
-zählt ab der Bestellung (Lesart). `none` für Bestellungen vor 2027. -/
+zählt ab der Bestellung (Lesart). Die Anzeige geht an den Landesfischereiverband, der sie prüft und Aufträge mit Bescheid
+durchsetzt: Fristenende wie bei Eingaben an eine Behörde (`rechtzeitigAvgOderArt5`, Lesart). `none` für Bestellungen vor 2027. -/
 def anzeigeRechtzeitig (bestellt eingang : Datum) : Option Wertung :=
   if Datum.lt bestellt novelle2027 then none
   else some (rechtzeitigAvgOderArt5 (bestellt.plusTage 28) eingang)

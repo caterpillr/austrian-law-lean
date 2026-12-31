@@ -55,7 +55,8 @@ Entscheidungen zum Bgld. LBetreuG stehen im Kopf von `BgldLBetrG.Gesetz`; sie be
 Die Funktionen mit Stichtag (Tag der Entscheidung, der Handlung oder der Kenntnis) antworten vor dem 1. Jänner 2027
 `offen` bzw. `none`; bei der Strafbarkeit `nein`, weil das Bgld. LBetreuG keine Strafbestimmungen hatte (§ 1 Abs 1 VStG). Welches Recht
 für Verfahren gilt, die am 1. Jänner 2027 anhängig sind, sagt `anwendbaresRecht` (§ 22). Ohne Stichtag rechnen `rueckerstattungPflicht`,
-`einbehaltHoechstens` (nur für Leistungen ab 2027), `inSechsMonaten`, `auskunftsfristGenuegt` und `alterBescheidAufrecht`.
+`einbehaltHoechstens` (nur für Leistungen ab 2027), `inSechsMonaten` und `auskunftsfristGenuegt`. Die Beträge und den Freibetrag
+(Grundversorgungs-Verordnung) rechnet `BgldLBetrG.Grundversorgungsverordnung`.
 
 Das RIS führt für die umnummerierten Paragraphen als Inkrafttretensdatum den 1. Dezember 2026. Kundgemacht ist das Gesetz erst am 29.
 Dezember 2026, nach § 23 Abs 8 gilt es ab dem folgenden Monatsersten; das Modell folgt dem Gesetzestext.
@@ -90,7 +91,8 @@ Geldbeträge in Cent, der 20-Prozent-Anteil wird auf ganze Cent abgerundet (Lesa
 
 * §§ 1, 2 (Ziel, Sprache), § 3 Abs 1 Z 1, 5, 6, 8 bis 12 (Begriffe) außer wo eine Regel sie braucht.
 * § 4 Abs 2 (Krankenhilfe) und Abs 6 (Erlöschen), § 6 (Umfang der Leistungen) außer dem Taschengeld, § 7 Abs 1 bis 3 (Anrechnung, Ausnahme
-  Familienbeihilfe, Kostenersatz), § 8 Abs 2 bis 5 außer den Regelvermutungen, § 12 Abs 3 (Freibetrag), § 9 (Beschäftigung), § 10a (besondere Bedürfnisse),
+  Familienbeihilfe, Kostenersatz), § 4 Abs 7 (Haftungserklärung), § 8 Abs 2 bis 5 außer den Regelvermutungen, § 12 Abs 3 (Freibetrag: die Höhe steht in der
+  Grundversorgungs-Verordnung, gerechnet in `BgldLBetrG.Grundversorgungsverordnung`), § 9 (Beschäftigung), § 10a (besondere Bedürfnisse),
   § 10b Abs 1, 2, 4 und 5, § 11 (Massenflucht), § 12 (Kosten), § 13 Abs 1 bis 6 (Datenverarbeitung), § 14 Abs 1 bis 5 (Amtshilfe),
   § 15 Abs 1 bis 3 und 5, § 17 Abs 2, §§ 19 bis 21 (Befreiung, Verweise, Umsetzung).
 * Bei § 18 die Verfolgungsverjährung (§ 31 VStG) und die Strafbemessung.
@@ -147,7 +149,9 @@ def ersteVierMonate (von tag : Datum) : Bool := Datum.le von tag && Datum.le tag
 
 /-- § 3 Abs 1 Z 4: Gehört die Person am `tag` zu einer der Gruppen? Ein Status nur nach dem AsylG 2005 ist in lit g und h nicht genannt:
     `offen`. -/
-def schutzbeduerftig (tag : Datum) : Gruppe → Wertung
+def schutzbeduerftig (tag : Datum) (gruppe : Gruppe) : Wertung :=
+  if vorher tag then offen else
+  match gruppe with
   | .familiennachzug erteilt anker => ofBool (anker && ersteVierMonate erteilt tag)
   | .fluechtling zuerkannt => ofBool (ersteVierMonate zuerkannt tag)
   | .statusNachAsylG => offen
@@ -160,7 +164,9 @@ example : schutzbeduerftig ⟨2027, 7, 1⟩ (.fluechtling ⟨2027, 3, 1⟩) = ja
     schutzbeduerftig ⟨2027, 2, 28⟩ (.fluechtling ⟨2027, 3, 1⟩) = nein ∧
     schutzbeduerftig ⟨2027, 4, 1⟩ (.familiennachzug ⟨2027, 3, 1⟩ false) = nein ∧
     schutzbeduerftig ⟨2027, 4, 1⟩ (.familiennachzug ⟨2027, 3, 1⟩ true) = ja ∧
-    schutzbeduerftig ⟨2027, 4, 1⟩ .statusNachAsylG = offen := by decide
+    schutzbeduerftig ⟨2027, 4, 1⟩ .statusNachAsylG = offen ∧
+    schutzbeduerftig ⟨2027, 1, 1⟩ .antragOffen = ja ∧ schutzbeduerftig ⟨2026, 12, 31⟩ .antragOffen = offen ∧
+    schutzbeduerftig ⟨2026, 6, 1⟩ .keine = offen ∧ schutzbeduerftig ⟨2027, 1, 1⟩ .keine = nein := by decide
 
 /-! ## Anspruch (§§ 3 und 4) -/
 
@@ -552,11 +558,13 @@ example : anwendbaresRecht .rueckerstattung true = .bgldLBetreuG ∧ anwendbares
 /-- § 22 Abs 1: Bleibt ein beim Inkrafttreten erlassener Bescheid am `tag` aufrecht? Bis zum Ablauf seiner Frist; nennt er keine,
     sagt das Gesetz nichts (`offen`). -/
 def alterBescheidAufrecht (tag : Datum) (befristetBis : Option Datum) : Wertung :=
+  if vorher tag then offen else
   match befristetBis with
   | none => offen
   | some bis => ofBool (Datum.le tag bis)
 
 example : alterBescheidAufrecht ⟨2027, 6, 30⟩ (some ⟨2027, 6, 30⟩) = ja ∧ alterBescheidAufrecht ⟨2027, 7, 1⟩ (some ⟨2027, 6, 30⟩) = nein ∧
-    alterBescheidAufrecht ⟨2027, 7, 1⟩ none = offen := by decide
+    alterBescheidAufrecht ⟨2027, 7, 1⟩ none = offen ∧ alterBescheidAufrecht ⟨2027, 1, 1⟩ (some ⟨2027, 1, 1⟩) = ja ∧
+    alterBescheidAufrecht ⟨2026, 12, 31⟩ (some ⟨2027, 6, 30⟩) = offen := by decide
 
 end AustrianLawLean.BgldLBetrG.Grundversorgung2027

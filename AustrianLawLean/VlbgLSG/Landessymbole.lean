@@ -52,7 +52,7 @@ und `geldstrafeZulaessig` `offen` bzw. `none`. Die §§ 4 und 9 stehen im RIS se
 
 ## Rechtsprechung
 
-Keine Entscheidung im RIS gefunden: Die Suche nach dem Titel „Gesetz über die Landessymbole“ ergab keinen Rechtssatz (Vwgh, Lvwg, Vfgh;
+Keine Entscheidung im RIS gefunden: Die Suche nach dem Titel ‚Gesetz über die Landessymbole‘ ergab keinen Rechtssatz (Vwgh, Lvwg, Vfgh;
 Abruf 2026-12-30). Die Lesarten oben sind daher nicht gerichtlich bestätigt.
 
 ## Befunde

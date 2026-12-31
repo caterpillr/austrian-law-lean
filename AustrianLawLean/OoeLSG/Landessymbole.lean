@@ -58,7 +58,7 @@ der Fassung von 1997 geprüft, die im RIS unverändert steht.
 
 ## Rechtsprechung
 
-Keine Entscheidung im RIS gefunden: Die Suche nach dem Titel „Landesgesetz über die oberösterreichischen Landessymbole“ ergab keinen
+Keine Entscheidung im RIS gefunden: Die Suche nach dem Titel ‚Landesgesetz über die oberösterreichischen Landessymbole‘ ergab keinen
 Rechtssatz (Vwgh, Lvwg, Vfgh; Abruf 2026-12-30). Die Lesarten oben sind daher nicht gerichtlich bestätigt.
 
 ## Befunde

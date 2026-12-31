@@ -18,7 +18,7 @@ open AustrianLawLean.StmkEhrenzG.Ehrenzeichen
 
 /-- **Frage:** Sie sind seit zwölf Jahren Funktionärin in einem Sportverein in der Steiermark. Bekommen Sie ein
     Sportverdienstzeichen?
-    **Antwort:** In Bronze ja: Dafür genügen zehn Jahre im Verein (§ 4 Abs 1). Das ist eine Voraussetzung; verliehen wird die
+    **Antwort:** Ja, in Bronze: Dafür genügen zehn Jahre im Verein (§ 4 Abs 1). Das ist eine Voraussetzung; verliehen wird die
     Auszeichnung nur auf Vorschlag und durch die Landesregierung (§ 1 Abs 2, § 7). In Silber nein, wenn Sie
     nur im Verein tätig waren: Dafür braucht es 15 Jahre (§ 4 Abs 2 Z 1). -/
 theorem frage_stmk_sport_verdienst :
@@ -34,13 +34,13 @@ theorem frage_stmk_sport_olympia :
     leistungsStufe? .olympiaUndParalympics 7 = none := by
   decide
 
-/-- **Frage:** Sie wollen in der Steiermark einen Verein für eine Sportehrung vorschlagen. Wann muss die Einladung dazu spätestens
-    bei den Dach- und Fachverbänden bzw. dem Landessportbüro sein, wenn der Ehrungstermin am 26. Februar 2026 ist?
-    **Antwort:** Das ist offen. Acht Wochen vorher sind 56 Tage, also der 1. Jänner 2026 (§ 7 Abs 2); das ist ein Feiertag. Ob die
-    Frist auf einen Werktag verschoben wird, sagt die Verordnung nicht. Nach Kalendertagen gerechnet ist eine Einladung am 2. Jänner 2026 zu spät. -/
+/-- **Frage:** Sie wollen in der Steiermark einen Verein für eine Sportehrung vorschlagen, der Ehrungstermin ist am 26. März 2027.
+    Bis wann muss die Einladung bei den Dach- und Fachverbänden bzw. beim Landessportbüro sein?
+    **Antwort:** Spätestens am Freitag, 29. Jänner 2027: Das sind acht Wochen vor dem Termin (§ 7 Abs 2 der Verordnung). Einen Tag
+    später ist es zu spät. -/
 theorem frage_stmk_sport_einladung :
-    einladungRechtzeitig ⟨2026, 1, 1⟩ ⟨2026, 2, 26⟩ = true ∧
-    einladungRechtzeitig ⟨2026, 1, 2⟩ ⟨2026, 2, 26⟩ = false := by
+    einladungRechtzeitig ⟨2027, 1, 29⟩ ⟨2027, 3, 26⟩ = true ∧
+    einladungRechtzeitig ⟨2027, 1, 30⟩ ⟨2027, 3, 26⟩ = false := by
   decide +kernel
 
 /-- **Frage:** Ein inländisches Gericht hat Sie in der Steiermark rechtskräftig zu einer unbedingten Freiheitsstrafe von sieben
@@ -53,7 +53,7 @@ theorem frage_stmk_ehrenzeichen_widerruf :
 /-- **Frage:** Dieselbe Strafe von sieben Monaten, aber bedingt nachgesehen. Gilt das steirische Ehrenzeichen dann auch als widerrufen?
     **Antwort:** Nein, nicht allein wegen der Strafe. Die Grenze von sechs Monaten gilt nur für eine unbedingte Strafe
     (§ 4a Abs 1 Z 1). Ein Widerruf wäre nur möglich, wenn die Tat zu einer der Gruppen Z 2 bis 4 gehört (etwa Gewalt gegen Leib
-    und Leben mit Vorsatz); das ist in diesem Fall nicht vorausgesetzt. -/
+    und Leben mit Vorsatz); dazu sagt die Frage nichts. -/
 theorem frage_stmk_ehrenzeichen_bedingt :
     widerruf beispielSiebenMonateBedingt = .nein := rfl
 

@@ -14,9 +14,9 @@ nicht modelliert: Sie kannte nur die nicht eindeutig gegebene Haftung, nicht den
 Für Tage davor antwortet `voraussetzung` `offen`. Quelle: Rechtsinformationssystem des Bundes (RIS) bzw. Landesrecht Tirol,
 CC BY 4.0.
 
-**Neufassung ab 1. Jänner 2027 (LGBl. Nr. 107/2026 vom 28. Dezember 2026, Art 7 und 10).** § 14 Abs 5: „Der Fonds hat der
+**Neufassung ab 1. Jänner 2027 (LGBl. Nr. 107/2026 vom 28. Dezember 2026, Art 7 und 10).** § 14 Abs 5: *Der Fonds hat der
 Landesregierung den Rechnungsabschluss und den Tätigkeitsbericht für jedes Kalenderjahr bis zum 30. September des Folgejahres
-zu übermitteln.“ § 7 Abs 2 verlangt die Beschlussfassung entsprechend rechtzeitig. Bis 31. Dezember 2026 gilt die Frist von sechs
+zu übermitteln.* § 7 Abs 2 verlangt die Beschlussfassung entsprechend rechtzeitig. Bis 31. Dezember 2026 gilt die Frist von sechs
 Monaten (§ 14 Abs 3). Eine Übergangsbestimmung fehlt; dass der Bericht über 2026 schon der neuen Frist folgt, ist eine
 Lesart (die alte Pflicht wäre erst nach dem Außerkrafttreten fällig geworden). Die Novelle ändert außerdem § 3 Abs 1 (Verweis;
 Darlehen sind außer zur kurzfristigen Liquiditätsvorsorge unzulässig), § 4 und § 7 (Richtlinien, Aufgaben der Kommission), § 9

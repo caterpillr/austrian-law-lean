@@ -53,7 +53,7 @@ Fassung von § 5 und § 8 ab 1. Mai 2025. Vor diesem Tag geben `fuehrungVerboten
 
 ## Rechtsprechung
 
-Keine Entscheidung im RIS gefunden: Die Suche nach dem Titel „Kärntner Landessymbolegesetz (K-LSG 2002)“ ergab keinen Rechtssatz
+Keine Entscheidung im RIS gefunden: Die Suche nach dem Titel ‚Kärntner Landessymbolegesetz (K-LSG 2002)‘ ergab keinen Rechtssatz
 (Vwgh, Lvwg, Vfgh; Abruf 2026-12-30). Die Lesarten oben sind daher nicht gerichtlich bestätigt.
 
 ## Befunde
@@ -116,7 +116,7 @@ inductive Befugnis where
 def fuehrungVerboten (stichtag : Datum) (fuehrung : Wertung) (b : Befugnis) : Wertung :=
   if inFassung stichtag then und fuehrung (if b = .keine then ja else nein) else offen
 
-/-- § 8 Abs 2: Das Recht erlischt bei natürlichen Personen mit dem Tod, bei juristischen Personen oder eingetragenen
+/-- § 8 Abs 2: Das nach § 6 verliehene Recht erlischt bei natürlichen Personen mit dem Tod, bei juristischen Personen oder eingetragenen
     Personengesellschaften mit dem Untergang. `eingetreten` ist die Tatsache dieses Endes (Tod oder Untergang).
     Die Personenart bestimmt nur, welches Ende gemeint ist; die Rechtsfolge ist dieselbe.
     @key p8/abs2 -/
@@ -148,7 +148,7 @@ def wahlrechtOderSitz (l : Widerrufslage) : Bool :=
   | .natuerlich => l.wahlrechtAusschluss
   | .juristisch => l.sitzverlegung
 
-/-- § 8 Abs 3: Die Berechtigungen sind von der Landesregierung zu widerrufen, wenn einer der Gründe lit a bis f vorliegt. Ein festgestellter Grund aus den
+/-- § 8 Abs 3: Erteilte Berechtigungen nach § 6 sind von der Landesregierung zu widerrufen, wenn einer der Gründe lit a bis f vorliegt. Ein festgestellter Grund aus den
     Tatsachen (lit c bis f) ergibt `ja`, unabhängig von den Wertungen. Sonst gilt die Kleene-Verknüpfung der Wertungen lit a und b.
     Ein Widerruf ist Pflicht („sind … zu widerrufen“), kein Ermessen.
     @key p8/abs3 -/

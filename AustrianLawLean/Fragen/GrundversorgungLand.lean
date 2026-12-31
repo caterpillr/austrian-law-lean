@@ -21,14 +21,14 @@ open Grundlagen.Wertung Grundlagen.Wertung.Wertung
 /-! ## Grundversorgung im Burgenland -/
 
 open AustrianLawLean.BgldLBetrG.Gesetz in
-/-- **Frage:** Ich bin im Jahr 2026 Asylwerber im Burgenland, nicht in Haft und brauche Hilfe zum Lebensunterhalt. Habe ich Anspruch
+/-- **Frage:** Sie sind im Jahr 2026 Asylwerber im Burgenland, nicht in Haft und brauchen Hilfe zum Lebensunterhalt. Haben Sie Anspruch
     auf Grundversorgung?
     **Antwort:** Ja, wenn Sie hilfsbedürftig sind. Sie müssen die Zuweisung an das Burgenland abgewartet haben und an Ihrer
     Adresse erreichbar sein. Versorgt Sie der Bund, gibt es nichts vom Land. Ab 1. Jänner 2027 gilt eine neue Fassung. -/
 theorem frage_bgld_asylwerber : anspruch heute beispielAsylwerber = ja := by decide
 
 open AustrianLawLean.BgldLBetrG.Gesetz in
-/-- **Frage:** Ich bin Staatsbürger eines EU-Landes und lebe 2026 im Burgenland. Bekomme ich Grundversorgung?
+/-- **Frage:** Sie sind Staatsbürger eines EU-Landes und leben 2026 im Burgenland. Bekommen Sie Grundversorgung?
     **Antwort:** Nein. EU-Staatsangehörige sind ausgeschlossen. -/
 theorem frage_bgld_eu : anspruch heute { beispielAsylwerber with euStaat := true } = nein := by decide
 

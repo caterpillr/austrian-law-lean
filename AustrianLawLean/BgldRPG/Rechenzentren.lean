@@ -33,6 +33,16 @@ Die Bestimmungen sind neu. Die Suche beim VwGH mit ‚Burgenland Rechenzentrum R
 Seit 22. Dezember 2026. Vor diesem Tag kennt das Gesetz keine eigene Regel für Rechenzentren; das Modell antwortet `offen`
 (Zulässigkeit nach dem Flächenwidmungsplan). Eine Übergangsregel für anhängige Bewilligungsverfahren enthält LGBl. Nr. 87/2026 nicht.
 
+## Erste Standortverordnung
+
+LGBl. Nr. 99/2026, ausgegeben am 23. Dezember 2026, ist die erste Verordnung nach § 22j (Rechenzentrum-Standortverordnung
+Nickelsdorf, in Kraft seit 24. Dezember 2026, § 8; im RIS nur als Kundmachung, nicht als konsolidierter Text). Sie legt in der
+Katastralgemeinde Nickelsdorf drei Teilflächen von zusammen rund 38,75 ha fest, *für eine maßgebliche elektrische Bezugsleistung
+von insgesamt höchstens 500 MW* (§ 2 Abs 3). Sie gilt nur für die dort abgegrenzte Fläche, ersetzt keine sonstige Bewilligung
+(§ 2 Abs 4) und stellt Auflagen, etwa: Bebauungsdichte höchstens 60 %, Höhe höchstens 25 m, geschlossene Kühlkreisläufe und für
+Kühlzwecke höchstens 14 040 m³ Frischwasser je Kalenderjahr (im Jahr der ersten Befüllung gilt eine eigene Regel). Ob ein
+Vorhaben auf der Fläche die Auflagen erfüllt, rechnet das Modell nicht.
+
 ## Befunde
 
 * **Auch kleine Rechenzentren brauchen einen Standort (`klein_braucht_standort`):** Die Pflicht zur Standortverordnung gilt unabhängig
@@ -47,6 +57,9 @@ mit einem anderen Betrieb besteht und ob etwas „wesentlich“ ist, sind Eingab
 
 ## Nicht modelliert
 
+* Die Rechenzentrum-Standortverordnung Nickelsdorf (LGBl. Nr. 99/2026): Abgrenzung der Fläche (Anlage 1), Höchstleistung,
+  Bebauung, Begrünung, ökologische Ausgleichsflächen, Kühlung und Wasser, weitere Auflagen (§§ 1 bis 7). `standortFestlegbar`
+  und `widmungHindertNicht` nehmen die Festlegung als Eingabe.
 * § 22j Abs 5 (Abwägungskriterien), Abs 6 (Grundlagenforschung), Abs 7 (Umsetzungskriterien), Abs 8 und 9 (Umweltprüfung,
   Stellungnahmen), Abs 12 (Änderung der Verordnung).
 * § 22k Abs 1 (Inhalt der Nachnutzungs- und Rückbaupflicht), Abs 3 Satz 2 und 3 (Inhalt des Konzepts), Abs 4 Satz 2, Abs 6 (neue

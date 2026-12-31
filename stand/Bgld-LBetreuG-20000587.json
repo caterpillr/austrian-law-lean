@@ -282,6 +282,19 @@
       ],
       "gilt_ab": "2027-01-01",
       "notiz": "Fassung ab 1. Jänner 2027 (LGBl. Nr. 104/2026)"
+    },
+    {
+      "kurz": "Bgld. LBetreuG",
+      "gesetzesnummer": "20000587",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LBG40029979",
+      "dateien": [
+        "AustrianLawLean/BgldLBetrG/Grundversorgungsverordnung.lean"
+      ],
+      "gilt_ab": "2027-01-01",
+      "notiz": "Fassung ab 1. Jänner 2027 (LGBl. Nr. 104/2026)"
     }
   ],
   "judikatur": [

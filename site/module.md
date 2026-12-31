@@ -530,6 +530,7 @@
 | [`Alltagsfristen/TirEUBAG.lean`](AustrianLawLean/Alltagsfristen/TirEUBAG.lean) | Übersichtsseite Fristen: Anpassungslehrgang oder Ergänzungsprüfung nach der Anerkennung (§ 9 Abs 4 Tir. EU-BAG) | `tireubag_ausgleich_vier_jahre` |
 | [`Alltagsfristen/TirFeldSchG.lean`](AustrianLawLean/Alltagsfristen/TirFeldSchG.lean) | Übersichtsseite Fristen: Tirol, Beseitigungsauftrag nur vor Ablauf von fünf Jahren (§ 7 FSchG) | `tirfschg_auftrag_fuenf_jahre` |
 | [`Alltagsfristen/TirKKMG.lean`](AustrianLawLean/Alltagsfristen/TirKKMG.lean) | Übersichtsseite Fristen: Antrag der Lawinenkommission binnen eines Jahres, interner Notfallplan drei Monate vorher (§§ 13, 26 Tir. KKMG 2025) | `tir_kkmg_fristen` |
+| [`Alltagsfristen/TirolRGV.lean`](AustrianLawLean/Alltagsfristen/TirolRGV.lean) | Übersichtsseite Fristen: Reiserechnung im Tiroler Landesdienst (§ 16 Abs 1 TRGV) | `tirol_reiserechnung_drei_monate` |
 | [`Alltagsfristen/TirVergNG.lean`](AustrianLawLean/Alltagsfristen/TirVergNG.lean) | Übersichtsseite Fristen: Anfechtung, Feststellung, Folgen für den Vertrag, Einwendungen und Ausschreibung bei Vergaben in Tirol | `tir_vergabe_frist_anfechtung` |
 | [`Alltagsfristen/TirWFG.lean`](AustrianLawLean/Alltagsfristen/TirWFG.lean) | Übersichtsseite Fristen: Tirol, Ansuchen um Wohnbauförderung (§ 19 Abs 3 TWFG 1991) | `tirwfg_ansuchen_fristen`, `tirwfg_eigenheim_frist` |
 | [`Alltagsfristen/UbG.lean`](AustrianLawLean/Alltagsfristen/UbG.lean) | Übersichtsseite Fristen: Rekurs und nachträgliche Prüfung der Unterbringung (§§ 28, 38a UbG) | `ubg_fristen_uebersicht` |
@@ -1250,6 +1251,7 @@
 | [`Betraege/ASVGLuecken.lean`](AustrianLawLean/Betraege/ASVGLuecken.lean) | Übersichtsseite Beträge: freie Station bei der Ausgleichszulage 2026 und 2027 (§ 292 ASVG) | `zeileFreieStation` |
 | [`Betraege/BeschG.lean`](AustrianLawLean/Betraege/BeschG.lean) | Übersichtsseite Beträge: Geldstrafe nach § 18 Abs 1 Beschußgesetz | `zeileBeschussStrafe` |
 | [`Betraege/BgldJagdG.lean`](AustrianLawLean/Betraege/BgldJagdG.lean) | Übersichtsseite Beträge: Burgenland, Wild beunruhigen oder ankirren als Nichtjäger (§ 162 Bgld. JagdG) | `zeileJagdfremdBgld` |
+| [`Betraege/BgldLBetrG.lean`](AustrianLawLean/Betraege/BgldLBetrG.lean) | Übersichtsseite Beträge: Burgenland, Freibetrag in der Grundversorgung (§ 2 Grundversorgungs-Verordnung) | `zeileGrundversorgungFreibetrag` |
 | [`Betraege/EKHG.lean`](AustrianLawLean/Betraege/EKHG.lean) | Übersichtsseite Beträge: Höchstbeträge nach §§ 15, 16 EKHG | `zeileHoechstbetraege` |
 | [`Betraege/EStG.lean`](AustrianLawLean/Betraege/EStG.lean) | Übersichtsseite Beträge: Aktivitätsfreibetrag (§ 105a Abs 4 EStG) | `zeileAktivitaetsfreibetrag` |
 | [`Betraege/EUVollstrAHG.lean`](AustrianLawLean/Betraege/EUVollstrAHG.lean) | Übersichtsseite Beträge: Schwelle der Vollstreckungsamtshilfe in der EU (§ 15 Abs 3 EU-VollstrAHG) | `zeileAmtshilfeSchwelle` |
@@ -1259,12 +1261,14 @@
 | [`Betraege/KoGeV.lean`](AustrianLawLean/Betraege/KoGeV.lean) | Übersichtsseite Beträge: ausgefallene Schlachtung im Großbetrieb (§§ 2 und 5 LMSVG-KoGeV) | `zeileAbsageSchlachtung` |
 | [`Betraege/KtnWBHG.lean`](AustrianLawLean/Betraege/KtnWBHG.lean) | Übersichtsseite Beträge: Wohnbeihilfe Kärnten, Höchstbetrag und Mietzinsgrenze (§ 6 K-WBHG) | `zeileWohnbeihilfeKtnHoechst`, `zeileWohnbeihilfeKtnMietzins` |
 | [`Betraege/MusThG.lean`](AustrianLawLean/Betraege/MusThG.lean) | Übersichtsseite Beträge: Mindestversicherungssumme der Haftpflicht in der Musiktherapie (§ 34 Abs 2 MusThG) | `zeileMusiktherapieHaftpflicht` |
+| [`Betraege/OoeTourismus.lean`](AustrianLawLean/Betraege/OoeTourismus.lean) | Übersichtsseite Beträge: Oberösterreich, Mindestbeitrag zum Tourismus (§ 43 Oö. Tourismusgesetz) | `zeileOoeMindestbeitrag` |
 | [`Betraege/OoeWBVO.lean`](AustrianLawLean/Betraege/OoeWBVO.lean) | Übersichtsseite Beträge: Wohnbeihilfe Oberösterreich, Mindestbetrag der Auszahlung (§ 2 Abs 2) | `zeileWohnbeihilfeOoeMindest` |
 | [`Betraege/PatientenEntschaedigung.lean`](AustrianLawLean/Betraege/PatientenEntschaedigung.lean) | Übersichtsseite Beträge: Grenzen der Patientenentschädigung in Niederösterreich, Vorarlberg und im Burgenland | `zeileEntschaedigungNoe`, `betraege_entschaedigung_grenzen` |
 | [`Betraege/PHG.lean`](AustrianLawLean/Betraege/PHG.lean) | Übersichtsseite Beträge: Selbstbehalt bei Sachschäden nach § 2 PHG | `zeileSelbstbehalt` |
 | [`Betraege/RPflG.lean`](AustrianLawLean/Betraege/RPflG.lean) | Übersichtsseite Beträge: Wertgrenzen der Richterzuständigkeit (§§ 18, 19 RPflG) | `zeileVerlassenschaft`, `zeileVermoegen` |
 | [`Betraege/SERG2027.lean`](AustrianLawLean/Betraege/SERG2027.lean) | Übersichtsseite Beträge: höchste Geldstrafe bei Wald- und Weiderechten in Salzburg (§ 62 S.ERG 2027) | `zeileWeidestrafe` |
 | [`Betraege/StEG.lean`](AustrianLawLean/Betraege/StEG.lean) | Übersichtsseite Beträge: Haftentschädigung je Tag nach § 5 Abs 2 StEG | `zeileHafttag` |
+| [`Betraege/TirolRGV.lean`](AustrianLawLean/Betraege/TirolRGV.lean) | Übersichtsseite Beträge: Tirol, Tages- und Nächtigungsgebühr (§ 2 Reisegebührenverordnung) | `zeileTirolReisegebuehren` |
 | [`Betraege/TirSBBG.lean`](AustrianLawLean/Betraege/TirSBBG.lean) | Übersichtsseite Beträge: Tirol, Berufsbezeichnung ohne Berechtigung (§ 59 Abs 1 Tiroler SBBG) | `zeileSozialbezeichnungTirol` |
 | [`Betraege/Uebersicht.lean`](AustrianLawLean/Betraege/Uebersicht.lean) | Jahreswerte 2026 und 2027 aus den Fachmodulen (ASVG, BPGG, EStG, EO, FLAG, KBGG, GebG, BStMG, ORF) | `zeileHoechstbeitragsgrundlage`, `zeileRichtsatzAlleinstehend`, `zeileExistenzminimumOhneSonderzahlung` |
 | [`Betraege/UGB.lean`](AustrianLawLean/Betraege/UGB.lean) | Übersichtsseite Beträge: Buchführungsgrenzen nach § 189 UGB und § 125 BAO, 2026 und 2027 | `zeileBilanzZweiJahre` |
@@ -1354,6 +1358,7 @@
 | [`BgldKHG/Strafen.lean`](AustrianLawLean/BgldKHG/Strafen.lean) | § 35 Bgld. Katastrophenhilfegesetz | `vu_gerichtlich_strafbar_nein`, `bgld_hoechstbetrag_cent` |
 | [`BgldLBetrG/Gesetz.lean`](AustrianLawLean/BgldLBetrG/Gesetz.lean) | § 2 Abs 1 bis 5, § 3 Abs 1 und 2, § 4 Abs 1 Z 3, § 5 Abs 1, § 5a Abs 1 und 6, § 11a Bgld. LBetreuG | `ausschluss_geht_vor`, `vier_monate_grenze`, `mehr_als_drei_tage`, `zweimal_ist_einstellung`, `einbehalt_hoechstens_20_prozent` |
 | [`BgldLBetrG/Grundversorgung2027.lean`](AustrianLawLean/BgldLBetrG/Grundversorgung2027.lean) | §§ 3, 4, 5 Abs 1 Z 2, 7 Abs 4 und 5, 8 Abs 1 und 7, 10b Abs 3, 13 Abs 7, 14 Abs 6 und 7, 15 Abs 4, 16 Abs 3 und 4, 17, 18, 22 Bgld. GvG ab 2027 | `nur_drittstaat`, `bgldlbetrg_wohnsitz_und_aufenthalt`, `mitteilung_band`, `lit_e_offen` |
+| [`BgldLBetrG/Grundversorgungsverordnung.lean`](AustrianLawLean/BgldLBetrG/Grundversorgungsverordnung.lean) | §§ 1, 2 Bgld. Grundversorgungs-Verordnung (Höchstsätze, Freibetrag) | `bgld_vertriebene_65`, `weitergeltung_2027_offen` |
 | [`BgldLBG/Anlagen.lean`](AustrianLawLean/BgldLBG/Anlagen.lean) | §§ 30, 31, 33, 34 Bgld. LBwG 2019, LVwG Burgenland | `ruhefrist_nie_unter_zehn`, `familiengrab_offen_fuer_alle`, `auftraggeber_ohne_vorsatz_nicht` |
 | [`BgldLBG/Aussen.lean`](AustrianLawLean/BgldLBG/Aussen.lean) | § 23 Burgenländisches Leichen- und Bestattungswesengesetz (Urne außerhalb des Friedhofs) | `nicht_in_gewaesser` |
 | [`BgldLBG/Fristen.lean`](AustrianLawLean/BgldLBG/Fristen.lean) | § 19 Abs 1 BgldLBG (Burgenland) | `untergrenze`, `obergrenze`, `anker_totenbeschau`, `achter_tag_offen` |
@@ -5762,7 +5767,7 @@
 | [`TirOBG/Bewilligung.lean`](AustrianLawLean/TirOBG/Bewilligung.lean) | §§ 4, 5, 6, 17, 19, 23, 45 Tiroler Stadt- und Ortsbildschutzgesetz 2021 | `nie_neben_baubewilligung`, `zone_nimmt_nichts_weg` |
 | [`TirOBG/Strafen.lean`](AustrianLawLean/TirOBG/Strafen.lean) | § 43 Tiroler Stadt- und Ortsbildschutzgesetz 2021 | `bewilligung_heisst_strafbar`, `bauverfahren_nicht_strafbar` |
 | [`TirOBG/Verfahren.lean`](AustrianLawLean/TirOBG/Verfahren.lean) | §§ 5, 7, 19, 21, 22, 23a, 24, 25 Tiroler Stadt- und Ortsbildschutzgesetz 2021, §§ 52a, 52b Tiroler Bauordnung 2022 | `keine_fiktion_ueber_11kw`, `denkmal_ohne_bewilligung` |
-| [`TirolRGV/Reisegebuehr.lean`](AustrianLawLean/TirolRGV/Reisegebuehr.lean) | §§ 3, 8, 12, 13, 14 (Abs 6), 16 TRGV: Dienstreise, Tagesgebühr, Nächtigung, Pauschale, Zuteilung, Fristen | `tagesgebuehrDrittel_monoton`, `fristEndeMonat_jahreswechsel`, `pauschaleDreissigstel_monat` |
+| [`TirolRGV/Reisegebuehr.lean`](AustrianLawLean/TirolRGV/Reisegebuehr.lean) | §§ 1, 2 Reisegebührenverordnung; §§ 3, 8, 12, 13, 14 (Abs 6), 16 TRGV: Dienstreise, Tagesgebühr, Nächtigung, Pauschale, Zuteilung, Fristen | `tirol_verordnung_saetze`, `tagesgebuehrDrittel_monoton`, `fristEndeMonat_jahreswechsel`, `pauschaleDreissigstel_monat` |
 | [`TirPatEG/Entschaedigung.lean`](AustrianLawLean/TirPatEG/Entschaedigung.lean) | §§ 2, 3 Abs 2, 9 Abs 4, 14 Abs 3 (ab 2027 Abs 5), 17 Abs 2 Tiroler Patientenentschädigungsfonds-Gesetz (Aufgabe, Schadenstag, Umlaufbeschluss, Fristen des Fonds) | `schweigen_ist_ablehnung` |
 | [`TirSBBAV/Ausbildung.lean`](AustrianLawLean/TirSBBAV/Ausbildung.lean) | §§ 2 bis 5 (Ausbildungsmodule und Praktika der Sozialbetreuungsberufe in Tirol), § 8 (Unterrichtseinheit, Wochenstunden) | `modul_fach_a_deckt_gesetz`, `ue_beispiel` |
 | [`TirSBBG/Zulassung.lean`](AustrianLawLean/TirSBBG/Zulassung.lean) | §§ 5, 8, 11 (Mindestalter, Berufsbezeichnung), §§ 12 bis 16 (Eignung, Nachweise, Untersagung), §§ 19 bis 22 (Ausbildungsumfang), § 45 (Fortbildung), § 59 (Strafen) | `tir_darfFuehren_nie_ja`, `nachweis_30_nov_ende_28_feb` |

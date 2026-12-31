@@ -2,12 +2,11 @@ import AustrianLawLean.SbgFischG.Pacht
 import AustrianLawLean.SbgFischG.Bewirtschaftung
 import AustrianLawLean.SbgFischG.Verbote
 import AustrianLawLean.SbgFischG.Eignung
-import AustrianLawLean.SbgLTWO.Wahlrecht
 
 /-!
 # Fragen: Was in Salzburg ab 1. Jänner 2027 neu gilt
 
-Beispielfragen zu den Landesgesetzblättern Nr. 133 und 142/2026. Die Antworten gelten im Modell (siehe Dateikopf der
+Beispielfragen zum Landesgesetzblatt Nr. 133/2026 (Fischereigesetz). Die Antworten gelten im Modell (siehe Dateikopf der
 Module). Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -16,6 +15,18 @@ namespace AustrianLawLean.Fragen.SalzburgNovellen2027
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-! ## Salzburg ab 2027 -/
+
+/-- **Frage:** Sie haben seit 2026 eine Salzburger Jahresfischerkarte und die Fischereiumlage für 2026 bezahlt. Dürfen Sie
+damit am 1. Jänner 2027 noch fischen?
+**Antwort:** Das ist offen, solange Sie die Umlage für 2027 nicht bezahlt haben, denn eine Übergangsregel fehlt. Mit
+bezahlter Umlage für 2027 gilt die Karte am 1. Jänner, außer sie ist entzogen oder ungültig. Zahlen Sie also vor dem
+Fischen und nehmen Sie bei einer Karte auf Papier die Zahlungsbestätigung mit. Außerdem brauchen Sie die Erlaubnis des
+Bewirtschafters (§§ 15, 16 und 19 Salzburger Fischereigesetz). -/
+theorem frage_jahreswechsel :
+    AustrianLawLean.SbgFischG.jahreskarteGueltig AustrianLawLean.SbgFischG.musterKarte ⟨2027, 1, 1⟩ = some offen ∧
+    AustrianLawLean.SbgFischG.jahreskarteGueltig
+      { AustrianLawLean.SbgFischG.musterKarte with umlagen := [(2026, ⟨2025, 12, 10⟩), (2027, ⟨2026, 12, 20⟩)] }
+      ⟨2027, 1, 1⟩ = some ja := by decide
 
 /-- **Frage:** Sie haben in Salzburg die Fischereiumlage für 2027 bezahlt. Dürfen Sie mit Ihrer Jahresfischerkarte auch noch
 am 31. Jänner 2028 fischen, ohne schon für 2028 bezahlt zu haben?
@@ -47,13 +58,5 @@ Dürfen Sie den Landesfischereiverband noch am selben Tag informieren?
 Fischereigesetz). -/
 theorem frage_notabfischung :
     AustrianLawLean.SbgFischG.Verbote.spaetestensAmTagSelbst ⟨2027, 6, 7⟩ ⟨2027, 6, 7⟩ = some ja := by decide
-
-/-- **Frage:** Jemand hat in Salzburg eine bedingte Freiheitsstrafe von acht Monaten, und die bedingte Nachsicht wird im März
-2027 rechtskräftig widerrufen. Tritt damit der Ausschluss von der Wählbarkeit in den Landtag ein?
-**Antwort:** Ja, mit dem Tag, an dem der Widerruf rechtskräftig wird, außer die Rechtsfolgen sind nach einem anderen Gesetz
-ausgeschlossen oder nachgesehen (§ 37 Abs 2 Salzburger Landtagswahlordnung). -/
-theorem frage_salzburgnovellen2027_widerruf :
-    AustrianLawLean.SbgLTWO.ausschlussNachWiderrufEingetreten ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩
-      (AustrianLawLean.LTWO.strafe .bedingt 8) false = some .ja := by decide
 
 end AustrianLawLean.Fragen.SalzburgNovellen2027

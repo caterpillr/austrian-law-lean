@@ -12,7 +12,7 @@ Fassung von § 6 Abs 5 und § 9 (LGBl. Nr. 67/2024) berührt dieses Modul nicht.
 5. Mai 2016 `none`; die frühere Verordnung über die Ehrung für sportliche Leistungen (LGBl. Nr. 76/2010) ist nicht geprüft.
 
 Modelliert: Die Stufen der Leistungsauszeichnungen nach den Bewerben der Tabellen in § 3 Abs 1 bis 3 (jeder Bewerb mit seinem
-höchsten Platz), die Zeitgrenzen der Verdienstauszeichnungen (§ 4 Abs 1 bis 3), die Landessportehrenring (höchste Auszeichnung)
+höchsten Platz), die Zeitgrenzen der Verdienstauszeichnungen (§ 4 Abs 1 bis 3), der Landessportehrenring (höchste Auszeichnung)
 (§ 4 Abs 5), der Kreis für Sportleistungsmedaillen (§ 5 Abs 2), die einmalige Verleihung je Verdienststufe (§ 5 Abs 3) und die
 Frist der Einladung zu Vorschlägen (§ 7 Abs 2).
 
@@ -47,7 +47,7 @@ Fassung ab 5. Mai 2016 (§ 11). Die `…Am`-Funktionen geben vor diesem Tag `non
 
 ## Rechtsprechung
 
-Keine Entscheidung im RIS gefunden: Die Suche nach dem Titel „Verordnung über die Sportehrenzeichen“ ergab keinen Rechtssatz
+Keine Entscheidung im RIS gefunden: Die Suche nach dem Titel ‚Verordnung über die Sportehrenzeichen‘ ergab keinen Rechtssatz
 (Vwgh, Lvwg, Vfgh; Abruf 2026-12-30). Die Auslegung ist daher nicht gerichtlich bestätigt.
 
 ## Befunde

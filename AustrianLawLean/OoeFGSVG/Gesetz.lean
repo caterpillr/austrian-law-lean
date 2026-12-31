@@ -293,10 +293,12 @@ structure SpaeterEndtermin where
 Text offen, dann Eingabe `offen`). Bis 31. Dezember 2017 genügt das mit der Anpassung, danach nur ein späterer Endtermin.
 `anschlussZuAltgeschaeft`: Es ist eine Anschlussfinanzierung oder risikoreduzierende Absicherung im direkten Zusammenhang mit einem vor
 Inkrafttreten abgeschlossenen Geschäft. `anpassung`: Die widersprechenden Geschäfte werden nach der Strategie bis zum Endtermin angepasst.
+Vor Inkrafttreten `offen`.
 @key 20000783/p13/abs1
 @key 20000783/p13/abs2 -/
 def uebergangRollierung (anschlussZuAltgeschaeft strategie anpassung : Wertung) (heute : Datum) (spaeter : Option SpaeterEndtermin) :
     Wertung :=
+  if Datum.lt heute inkraft then offen else
   und anschlussZuAltgeschaeft (und strategie (und anpassung
     (if Datum.le heute anpassungsEnde then ja
      else match spaeter with
@@ -311,6 +313,8 @@ theorem ooefgsvg_rollierung_grenzen :
     uebergangRollierung ja ja ja ⟨2018, 1, 1⟩ (some ⟨⟨2019, 12, 31⟩, ja, offen⟩) = offen ∧
     uebergangRollierung ja ja ja ⟨2018, 1, 1⟩ (some ⟨⟨2019, 12, 31⟩, nein, ja⟩) = nein ∧
     uebergangRollierung nein ja ja ⟨2017, 1, 1⟩ none = nein ∧
-    uebergangRollierung ja ja nein ⟨2017, 1, 1⟩ none = nein := by decide
+    uebergangRollierung ja ja nein ⟨2017, 1, 1⟩ none = nein ∧
+    uebergangRollierung ja ja ja ⟨2014, 8, 1⟩ none = ja ∧
+    uebergangRollierung ja ja ja ⟨2014, 7, 31⟩ none = offen := by decide
 
 end AustrianLawLean.OoeFGSVG.Gesetz
