@@ -230,7 +230,9 @@
         "AustrianLawLean/BgldLTWO/Verzeichnis.lean",
         "AustrianLawLean/BgldLTWO/Vorschlag.lean",
         "AustrianLawLean/BgldVolksabstG/Abstimmung.lean",
-        "AustrianLawLean/Wahlen/Stichzeit.lean"
+        "AustrianLawLean/Wahlen/Stichzeit.lean",
+        "AustrianLawLean/BgldVolksbegehrensG/Verfahren.lean",
+        "AustrianLawLean/BgldVolksbefragungsG/Verfahren.lean"
       ]
     },
     {
