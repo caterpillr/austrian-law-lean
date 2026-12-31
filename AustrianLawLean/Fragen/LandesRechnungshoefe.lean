@@ -38,8 +38,9 @@ theorem frage_krnt_grossvorhaben :
   decide +kernel
 
 /-- **Frage (Oberösterreich):** Ihre Gemeinde mit weniger als 10 000 Einwohnern erhält den vorläufigen Prüfbericht am 2. Februar 2026. Bis wann kann sie
-in Oberösterreich eine Stellungnahme abgeben? **Antwort:** Ja, Sie haben drei Monate: Bis Samstag, 2. Mai 2026, ist sie jedenfalls
-rechtzeitig (§ 6 Abs 5 Oö. Landesrechnungshofgesetz). Ob der Montag, 4. Mai 2026, noch zählt, ist offen; ab 5. Mai ist es zu spät. -/
+in Oberösterreich eine Stellungnahme abgeben? **Antwort:** Drei Monate lang: Bis Samstag, 2. Mai 2026, ist sie jedenfalls
+rechtzeitig (§ 6 Abs 5 Oö. Landesrechnungshofgesetz 2013). Ob der Montag, 4. Mai 2026, noch zählt, ist offen; ab 5. Mai ist es zu spät,
+wenn kein anderes Gesetz eine längere Frist bestimmt. -/
 theorem frage_ooe_stellungnahme :
     AustrianLawLean.OoeLRH.Pruefung.stellungnahmeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 5, 2⟩ true .ja = .ja ∧
       AustrianLawLean.OoeLRH.Pruefung.stellungnahmeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 5, 4⟩ true .ja = .offen ∧

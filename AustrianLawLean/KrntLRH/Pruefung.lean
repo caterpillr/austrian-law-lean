@@ -22,7 +22,7 @@ Zitate (wörtlich, Normtext der Fassung):
 * **§ 11 Abs 2 Satz 1 und 2:** „Treten während der Durchführung von Großvorhaben bei einzelnen Durchführungsphasen Kostenüberschreitungen von mehr als 20 v. H. gegenüber den Soll-Kosten-Berechnungen auf oder ist mit Kostenüberschreitungen zumindest in dieser Höhe zu rechnen, sind … verpflichtet, diese Umstände umgehend dem Landesrechnungshof … zur Kenntnis zu bringen. Kostenüberschreitungen, die allein auf die Erhöhung des Baukostenindexes zurückzuführen sind, haben dabei unberücksichtigt zu bleiben.“
 * **§ 13 Abs 2 und 3:** „Der Landesrechnungshof hat Überprüfungen gemäß § 8 Abs. 1 lit. g bis j und gemäß § 10 von Amts wegen durchzuführen“; „Der Landesrechnungshof hat Überprüfungen gemäß § 8 Abs. 1 lit. k bis n auf Beschluss des Landtages oder auf begründetes Ersuchen der Landesregierung durchzuführen.“
 * **§ 15 Abs 2 Satz 1:** „… mit der Aufforderung bekannt zu geben, dazu innerhalb einer Frist von acht Wochen eine schriftliche Stellungnahme abzugeben.“ Abs 3 gleich für Gemeinden.
-* **§ 18 Satz 2:** „Zu diesem Zweck hat die Landesregierung dem Landesrechnungshof jeweils spätestens bis 1. April einen vorläufigen Rechnungsabschluss zur Verfügung zu stellen.“
+* **§ 18 Satz 3:** „Zu diesem Zweck hat die Landesregierung dem Landesrechnungshof jeweils spätestens bis 1. April einen vorläufigen Rechnungsabschluss zur Verfügung zu stellen.“
 * **§ 19:** „… hat die Landesregierung dem Landtag innerhalb eines Jahres nach der Übermittlung des Berichtes an den Kontrollausschuss und die Landesregierung über die aufgrund des Berichtes getroffenen Maßnahmen schriftlich zu berichten.“
 
 **Zählweise (Lesart).** Monate und Jahre werden als Kalendermonate und -jahre gezählt (`Datum.plusJahre`, `Datum.plusMonate`); eine
@@ -180,9 +180,9 @@ def stellungnahmeRechtzeitig (bekanntgabe eingang : Datum) : Wertung :=
       || fruehjahr2020Beruehrt bekanntgabe rechnerisch then .offen
   else Fristende.rechtzeitigMitOderOhneVerschiebung rechnerisch eingang
 
-/-- § 18 Satz 2: Die Landesregierung stellt den vorläufigen Rechnungsabschluss „spätestens bis 1. April“ zur Verfügung. Ein fester Tag
+/-- § 18 Satz 3: Die Landesregierung stellt den vorläufigen Rechnungsabschluss „spätestens bis 1. April“ zur Verfügung. Ein fester Tag
 (`jahr`); ob er auf den nächsten Werktag rückt, sagt der Text nicht, darum beide Enden: `ja` bis 1. April, `nein` nach dem verschobenen
-Tag, dazwischen `offen`. Für 2020 `offen` (Frühjahr 2020). Stelle: § 18 Satz 2. -/
+Tag, dazwischen `offen`. Für 2020 `offen` (Frühjahr 2020). Stelle: § 18 Satz 3. -/
 def rechnungsabschlussRechtzeitig (jahr : Nat) (tag : Datum) : Wertung :=
   if Datum.lt tag fassungStichtagRechnungsabschluss || fruehjahr2020Beruehrt ⟨jahr, 1, 1⟩ ⟨jahr, 4, 1⟩ then .offen
   else Fristende.rechtzeitigMitOderOhneVerschiebung ⟨jahr, 4, 1⟩ tag

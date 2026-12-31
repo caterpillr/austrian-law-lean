@@ -198,8 +198,8 @@ theorem beispiel_ooe_initiativ :
   decide +kernel
 
 /-- **Beispiel (Klubauftrag):** Das offene Verlangen ist am 15. Jänner 2026 eingegangen. Ein neuer Auftrag desselben Klubs am 14. Juli 2026:
-die Sperre gilt, `nein`. Am 15. Juli 2026 ist der Tag, an dem die sechs Monate enden, `offen`; ab 16. Juli `ja`. x die Sperre nicht:
-`ja`. -/
+die Sperre gilt, `nein`. Am 15. Juli 2026 ist der Tag, an dem die sechs Monate enden, `offen`; ab 16. Juli `ja`. Ist der
+Bericht schon vorgelegt, gilt die Sperre nicht: `ja`. -/
 theorem beispiel_ooe_klub :
     klubAuftragNichtEntgegen ⟨2026, 1, 15⟩ ⟨2026, 7, 14⟩ false = .nein ∧
       klubAuftragNichtEntgegen ⟨2026, 1, 15⟩ ⟨2026, 7, 15⟩ false = .offen ∧
