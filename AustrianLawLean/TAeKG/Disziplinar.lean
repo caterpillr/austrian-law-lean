@@ -44,9 +44,11 @@ zu § 62 oder § 65 TÄKG gefunden. Die Modelle folgen dem Wortlaut.
 
 ## Befunde
 
-* **Zwei Fristen, keine Tilgungsfrist für die Verfolgung:** Die Verfolgung ist nach § 62 Abs 1 mit zwei getrennten Fristen
-  begrenzt (ein Jahr ab Kenntnis, fünf Jahre ab Beendigung); die Tilgung nach § 65 Abs 2 gilt erst für die verhängte Strafe.
-  `verfolgbar` verknüpft die beiden Fristen mit „und“, die Tilgung ist eine eigene Funktion (`getilgtAm`).
+* **Zwei Fristen für die Verfolgung, eine eigene Tilgung für die Strafe:** Die Verfolgung ist nach § 62 Abs 1 mit zwei getrennten
+  Fristen begrenzt (ein Jahr ab Kenntnis, fünf Jahre ab Beendigung); verfolgbar ist nur, wer in beiden steht
+  (`takg_verfolgbar_gdw`). Die Tilgung nach § 65 betrifft erst die verhängte Strafe (`getilgtAm`).
+* **Hemmung je Frist:** Die Fristen beginnen an verschiedenen Tagen, ein Verfahren hemmt nur die Frist, in deren Lauf es fällt
+  (`takg_hemmung_je_frist`).
 * **Tilgungsende bei mehreren Strafen (`tilgungsEndeTAeKG`):** Mit zwei Verurteilungen verlängert sich die Frist um zwei Jahre
   über die späteste Einzelfrist hinaus (Beispiel: Verweis und Streichung, Tilgung 2036 statt 2034).
 * **§ 62 nennt keinen Erfolg:** Die Frist der Z 2 läuft ab der Beendigung des Verhaltens; anders als § 40 ApoKG enthält § 62 keinen
@@ -56,10 +58,13 @@ zu § 62 oder § 65 TÄKG gefunden. Die Modelle folgen dem Wortlaut.
 
 (1) Die Fristen rechnen nach den gemeinsamen Bausteinen (`Kammern/Disziplinarfristen`, Annahme 1). (2) Ob die Verschiebung nach
 § 33 Abs 2 AVG die Verfolgungs- und Tilgungsfristen erfasst, ist eine Lesart: Das Modell gibt zwischen dem rechnerischen und
-dem verschobenen Tag `offen`. (3) Die Hemmung nach § 62 Abs 2 ist eine Zahl von Tagen, die der Aufrufer aus den Verfahren
-ermittelt; das Modell prüft nicht, ob Hemmungen sich überschneiden. (4) Jede Strafe ist eine Verurteilung; ein Erkenntnis mit
-zwei Strafen wird als zwei Einträge eingegeben. Das ist eine Lesart, denn „Verurteilungen“ ist im Wortlaut nicht eindeutig
-gegenüber „Strafen“. Fehlt der Beginn einer Geldstrafe, ist das Ende `none`. (5) Der Einleitungsbeschluss und die Wiederaufnahme
+dem verschobenen Tag `offen`. (3) Die Hemmung nach § 62 Abs 2 ist je Frist eine Zahl von Tagen (`hemmung1` für Z 1, `hemmung2`
+für Z 2), die der Aufrufer ermittelt: nur Tage im Lauf dieser Frist, Verfahren (Z 1 des Abs 2) und Erlöschen ohne
+Doppelzählung. Die Zeit ab dem Erlöschen der Berufsberechtigung bis zur Wiedereintragung zählt nur, wenn die Berechtigung
+„während des Laufes der Verjährungsfrist erlischt“ (Abs 2 Z 2). (4) Gezählt werden für den Zuschlag die Verurteilungen, nicht
+die Strafen (§ 65 Abs 5); die Eingabe ist eine Liste der noch nicht getilgten Verurteilungen mit ihren Strafen. Nach § 64 Abs 3
+ist bei mehreren Vergehen „nur eine Disziplinarstrafe zu verhängen“; eine Verurteilung mit zwei Strafen weist das Modell dennoch
+nicht ab. Ist eine Geldstrafe weder bezahlt noch uneinbringlich, ist nichts getilgt (`getilgtAm`: `nein`). (5) Der Einleitungsbeschluss und die Wiederaufnahme
 sind zusammen das Ereignis der Z 2; der Aufrufer nimmt den früheren von beiden. (6) Die Verfolgungsfristen gelten für alle
 Vergehen gleich; § 62 Abs 4 (neues gleichartiges Vergehen) ist nicht eingegeben. (7) COVID-19 (22. März bis 30. April 2020): Ob
 die COVID-19-Gesetze eine Frist dieses Moduls gehemmt haben, ist nicht geprüft und offen; die Funktionen rechnen ohne Hemmung
@@ -69,9 +74,9 @@ durch sie.
 
 * § 62 Abs 3: Ist die strafrechtliche Verjährungsfrist länger, tritt sie an die Stelle der Fristen nach Abs 1 Z 2. `verfolgbar`
   gilt deshalb nur, wenn diese Frist nicht eingreift; eine Eingabe dafür gibt es noch nicht.
-* § 62 Abs 4: Wiederholt sich das Vergehen innerhalb der Frist, bleibt die Verfolgung bis zum Ende der späteren Frist zulässig.
+* § 62 Abs 4: Wird innerhalb der Frist erneut ein gleichartiges Disziplinarvergehen begangen, bleibt die Verfolgung bis zum Ende der späteren Frist zulässig.
   Das Ergebnis von `verfolgbar` ist deshalb nur ohne eine solche Wiederholung richtig.
-* § 62 Abs 2 Z 2 (Erlöschen der Berufsberechtigung): als Teil der Hemmungstage, nicht gesondert.
+* § 62 Abs 2 Z 2 (Erlöschen der Berufsberechtigung): als Teil der Hemmungstage je Frist (Annahme 3), nicht gesondert.
 * § 63 einstweilige Maßnahmen; § 64 Strafarten, Höchstbeträge (30-fache Kammerumlage), bedingte Nachsicht und Dauer der
   befristeten Untersagung (höchstens drei Jahre, Abs 7).
 * § 65 Abs 3 und 4: Eintragung ins Register und Verbot, getilgte Strafen zu berücksichtigen.
@@ -82,7 +87,7 @@ durch sie.
 Die Frist ist im Modul `AustrianLawLean.Kammern.Disziplinarfristen` gebaut; hier stehen nur die Fristen des TÄKG.
 -/
 
--- Modultabelle: §§ 62 und 65 TÄKG (Verfolgungsverjährung, Tilgung der Disziplinarstrafen) | `verfolgbar`, `getilgtAm`
+-- Modultabelle: §§ 62 und 65 TÄKG (Verfolgungsverjährung, Tilgung der Disziplinarstrafen) | `takg_verfolgbar_gdw`, `takg_hemmung_je_frist`
 
 namespace AustrianLawLean.TAeKG.Disziplinar
 
@@ -98,28 +103,50 @@ def regel : Fristende.Regel := .avg33
 
 /-! ## Verfolgungsverjährung (§ 62 Abs 1 und 2) -/
 
-/-- § 62 Abs 1 Z 1: Frist ein Jahr ab Kenntnis des Disziplinaranwalts; die Hemmung nach Abs 2 steht in `hemmung` (Tage). -/
+/-- § 62 Abs 1 Z 1: Frist ein Jahr ab Kenntnis des Disziplinaranwalts; `hemmung` sind die Tage der Hemmung nach Abs 2, die in
+    den Lauf dieser Frist fallen. -/
 def z1 (kenntnis : Datum) (hemmung : Nat) (verfolgung : Option Datum) (heute : Datum) : Wertung :=
   rechtzeitig regel (fristEnde kenntnis 1 hemmung) verfolgung heute
 
 /-- § 62 Abs 1 Z 2: Frist fünf Jahre ab der Beendigung des disziplinären Verhaltens; das Ereignis ist der
-    Einleitungsbeschluss oder die Wiederaufnahme, je der frühere. -/
+    Einleitungsbeschluss oder die Wiederaufnahme, je der frühere. `hemmung`: nur die Tage im Lauf dieser Frist. -/
 def z2 (beendigung : Datum) (hemmung : Nat) (einleitung : Option Datum) (heute : Datum) : Wertung :=
   rechtzeitig regel (fristEnde beendigung 5 hemmung) einleitung heute
 
 /-- § 62 Abs 1: Die Verfolgung ist ausgeschlossen, wenn Z 1 oder Z 2 eintritt. Verfolgbar ist ein Kammermitglied nur,
     wenn beide Fristen eingehalten sind (`und`). Nicht berücksichtigt sind die Fälle des § 62 Abs 3 und 4 (siehe
-    Nicht modelliert): Ein `ja` gilt nur, wenn keiner dieser Umstände vorliegt. -/
-def verfolgbar (kenntnis beendigung : Datum) (hemmung : Nat) (verfolgung einleitung : Option Datum) (heute : Datum) :
-    Wertung :=
-  Wertung.und (z1 kenntnis hemmung verfolgung heute) (z2 beendigung hemmung einleitung heute)
+    Nicht modelliert): Ein `ja` gilt nur, wenn keiner dieser Umstände vorliegt. `hemmung1` und `hemmung2` sind die Hemmungstage
+    im Lauf der Z 1 bzw. der Z 2 (Annahme 3). -/
+def verfolgbar (kenntnis beendigung : Datum) (hemmung1 hemmung2 : Nat) (verfolgung einleitung : Option Datum)
+    (heute : Datum) : Wertung :=
+  Wertung.und (z1 kenntnis hemmung1 verfolgung heute) (z2 beendigung hemmung2 einleitung heute)
+
+/-- § 62 Abs 1: verfolgbar genau dann, wenn Z 1 und Z 2 beide eingehalten sind. -/
+theorem takg_verfolgbar_gdw (kenntnis beendigung : Datum) (hemmung1 hemmung2 : Nat) (verfolgung einleitung : Option Datum)
+    (heute : Datum) :
+    verfolgbar kenntnis beendigung hemmung1 hemmung2 verfolgung einleitung heute = .ja ↔
+      z1 kenntnis hemmung1 verfolgung heute = .ja ∧ z2 beendigung hemmung2 einleitung heute = .ja := by
+  unfold verfolgbar
+  cases z1 kenntnis hemmung1 verfolgung heute <;> cases z2 beendigung hemmung2 einleitung heute <;> simp [Wertung.und]
+
+/-- Beispiel zum Satz: beide Fristen eingehalten. -/
+example : z1 ⟨2026, 3, 3⟩ 0 (some ⟨2026, 3, 3⟩) ⟨2026, 3, 3⟩ = .ja ∧ z2 ⟨2021, 3, 3⟩ 0 (some ⟨2026, 3, 3⟩) ⟨2026, 3, 3⟩ = .ja ∧
+    verfolgbar ⟨2026, 3, 3⟩ ⟨2021, 3, 3⟩ 0 0 (some ⟨2026, 3, 3⟩) (some ⟨2026, 3, 3⟩) ⟨2026, 3, 3⟩ = .ja := by decide +kernel
+
+/-- § 62 Abs 2: Beendigung 1. 1. 2021, Verfahren nach der StPO vom 1. 2. 2021 bis 1. 2. 2022 (365 Tage), Kenntnis erst am
+    1. 1. 2023, erste Verfolgungshandlung am 3. 6. 2024. Das Verfahren liegt nicht im Lauf der Z 1: Sie ist abgelaufen, die
+    Verfolgung ausgeschlossen. Mit denselben 365 Tagen auch bei der Z 1 wäre diese fälschlich eingehalten. -/
+theorem takg_hemmung_je_frist :
+    verfolgbar ⟨2023, 1, 1⟩ ⟨2021, 1, 1⟩ 0 365 (some ⟨2024, 6, 3⟩) (some ⟨2024, 6, 3⟩) ⟨2024, 6, 3⟩ = .nein ∧
+    z2 ⟨2021, 1, 1⟩ 365 (some ⟨2024, 6, 3⟩) ⟨2024, 6, 3⟩ = .ja ∧
+    z1 ⟨2023, 1, 1⟩ 365 (some ⟨2024, 6, 3⟩) ⟨2024, 6, 3⟩ = .ja := by decide +kernel
 
 /-- Die Antwort zur Verfolgung für den Tag `stichtag`; `none`, wenn Kenntnis oder Beendigung vor dem Geltungsbeginn liegen
     (Übergang, siehe Kopf) oder der Stichtag davor liegt. -/
-def verfolgbarAm (stichtag kenntnis beendigung : Datum) (hemmung : Nat) (verfolgung einleitung : Option Datum)
+def verfolgbarAm (stichtag kenntnis beendigung : Datum) (hemmung1 hemmung2 : Nat) (verfolgung einleitung : Option Datum)
     (heute : Datum) : Option Wertung :=
   if Datum.le fassungAb kenntnis && Datum.le fassungAb beendigung then
-    inFassung fassungAb stichtag (verfolgbar kenntnis beendigung hemmung verfolgung einleitung heute)
+    inFassung fassungAb stichtag (verfolgbar kenntnis beendigung hemmung1 hemmung2 verfolgung einleitung heute)
   else none
 
 /-- Beispiel (Grenzfall Z 1): Kenntnis am 3. März 2026, Verfolgungshandlung am 3. März 2027 ist noch rechtzeitig. -/
@@ -135,14 +162,17 @@ example : z1 ⟨2026, 3, 3⟩ 30 (some ⟨2027, 4, 2⟩) ⟨2027, 4, 2⟩ = .ja 
 example : z1 ⟨2026, 1, 10⟩ 0 (some ⟨2027, 1, 11⟩) ⟨2027, 1, 11⟩ = .offen := by decide +kernel
 
 /-- Beispiel (Z 2): Beendigung am 3. März 2021, Einleitungsbeschluss am 3. März 2026 (Grenzfall) ist rechtzeitig. -/
-example : verfolgbar ⟨2026, 3, 3⟩ ⟨2021, 3, 3⟩ 0 (some ⟨2027, 3, 3⟩) (some ⟨2026, 3, 3⟩) ⟨2027, 3, 3⟩ = .ja := by
+example : verfolgbar ⟨2026, 3, 3⟩ ⟨2021, 3, 3⟩ 0 0 (some ⟨2027, 3, 3⟩) (some ⟨2026, 3, 3⟩) ⟨2027, 3, 3⟩ = .ja := by
   decide +kernel
 
 /-- Beispiel: Ohne Einleitungsbeschluss ist die Verfolgung nach fünf Jahren ausgeschlossen (am 4. März 2027 heute). -/
-example : verfolgbar ⟨2026, 3, 3⟩ ⟨2021, 3, 3⟩ 0 (some ⟨2027, 3, 3⟩) none ⟨2027, 3, 4⟩ = .nein := by decide +kernel
+example : verfolgbar ⟨2026, 3, 3⟩ ⟨2021, 3, 3⟩ 0 0 (some ⟨2027, 3, 3⟩) none ⟨2027, 3, 4⟩ = .nein := by decide +kernel
+
+/-- Beispiel: Der erste Tag nach der Z 2 (Mittwoch, 4. März 2026) ist zu spät. -/
+example : z2 ⟨2021, 3, 3⟩ 0 (some ⟨2026, 3, 4⟩) ⟨2026, 3, 4⟩ = .nein := by decide +kernel
 
 /-- Beispiel: Vor dem Geltungsbeginn gibt es keine Antwort. -/
-example : verfolgbarAm ⟨2012, 8, 14⟩ ⟨2011, 1, 1⟩ ⟨2011, 1, 1⟩ 0 none none ⟨2012, 8, 14⟩ = none := by decide +kernel
+example : verfolgbarAm ⟨2012, 8, 14⟩ ⟨2011, 1, 1⟩ ⟨2011, 1, 1⟩ 0 0 none none ⟨2012, 8, 14⟩ = none := by decide +kernel
 
 /-! ## Tilgung der Disziplinarstrafen (§ 65) -/
 
@@ -165,40 +195,39 @@ def Strafe.jahre : Strafe → Nat
   | .untersagung => 10
   | .streichung => 15
 
-/-- Rechnerisches Tilgungsende der unge tilgten Strafen (§ 65 Abs 2 und 5); der Beginn ist die Rechtskraft, bei einer
-    Geldstrafe die vollständige Zahlung oder die Feststellung der Uneinbringlichkeit. `none`, wenn ein Beginn fehlt. -/
-def tilgungsEndeTAeKG (strafen : List (Strafe × Option Datum)) : Option Datum :=
-  tilgungsEnde Strafe.jahre strafen
+/-- Rechnerisches Tilgungsende der noch nicht getilgten Verurteilungen (§ 65 Abs 2 und 5); der Beginn ist die Rechtskraft, bei
+    einer Geldstrafe die vollständige Zahlung oder die Feststellung der Uneinbringlichkeit. `none`, wenn ein Beginn fehlt. -/
+def tilgungsEndeTAeKG (verurteilungen : List (Verurteilung Strafe)) : Option Datum :=
+  tilgungsEnde Strafe.jahre verurteilungen
 
-/-- Die Tilgung am Tag `tag` für die unge tilgten Strafen; `none`, wenn der Stichtag vor dem Geltungsbeginn liegt oder eine
-    Strafe davor rechtskräftig wurde (Übergang, siehe Kopf). -/
-def getilgtAm (stichtag tag : Datum) (strafen : List (Strafe × Option Datum)) : Option Wertung :=
-  if strafen.all (fun sb => match sb.2 with | some d => Datum.le fassungAb d | none => false)
-      && Datum.le fassungAb stichtag then
-    (tilgungsEndeTAeKG strafen).map (fun e => getilgt regel e tag)
-  else none
+/-- Die Tilgung am Tag `tag` (`Kammern.Disziplinarfristen.tilgungsStand`): `nein`, solange eine Geldstrafe weder bezahlt noch
+    uneinbringlich ist; `none` vor dem Geltungsbeginn (Übergang, siehe Kopf) oder bei unvollständiger Eingabe. -/
+def getilgtAm (stichtag tag : Datum) (verurteilungen : List (Verurteilung Strafe)) : Option Wertung :=
+  tilgungsStand Strafe.jahre (· == .geldstrafe) regel fassungAb stichtag tag verurteilungen
 
 /-- Beispiel: Ein Verweis, rechtskräftig am 4. Mai 2020, ist am 5. Mai 2021 getilgt. -/
-example : getilgtAm ⟨2026, 1, 1⟩ ⟨2021, 5, 5⟩ [(.verweis, some ⟨2020, 5, 4⟩)] = some .ja := by decide +kernel
+example : getilgtAm ⟨2026, 1, 1⟩ ⟨2021, 5, 5⟩ [[(.verweis, some ⟨2020, 5, 4⟩)]] = some .ja := by decide +kernel
 
 /-- Beispiel: Am Tag des Fristendes selbst ist der Verweis noch nicht getilgt. -/
-example : getilgtAm ⟨2026, 1, 1⟩ ⟨2021, 5, 4⟩ [(.verweis, some ⟨2020, 5, 4⟩)] = some .nein := by decide +kernel
+example : getilgtAm ⟨2026, 1, 1⟩ ⟨2021, 5, 4⟩ [[(.verweis, some ⟨2020, 5, 4⟩)]] = some .nein := by decide +kernel
 
 /-- Beispiel: Fällt das Ende auf einen Samstag (1. Mai 2021), wird es nach § 33 AVG auf Montag, 3. Mai, verschoben. Am 3. Mai
     ist die Tilgung `offen`, am 4. Mai `ja`. -/
-example : getilgtAm ⟨2026, 1, 1⟩ ⟨2021, 5, 3⟩ [(.verweis, some ⟨2020, 5, 1⟩)] = some .offen := by decide +kernel
-example : getilgtAm ⟨2026, 1, 1⟩ ⟨2021, 5, 4⟩ [(.verweis, some ⟨2020, 5, 1⟩)] = some .ja := by decide +kernel
+example : getilgtAm ⟨2026, 1, 1⟩ ⟨2021, 5, 3⟩ [[(.verweis, some ⟨2020, 5, 1⟩)]] = some .offen := by decide +kernel
+example : getilgtAm ⟨2026, 1, 1⟩ ⟨2021, 5, 4⟩ [[(.verweis, some ⟨2020, 5, 1⟩)]] = some .ja := by decide +kernel
 
-/-- Beispiel (Abs 5): Ein Verweis und eine Streichung zusammen enden nicht vor 2036; die Streichung endet 2034, der
-    Zuschlag für zwei Verurteilungen ergibt 2036. -/
-example : tilgungsEndeTAeKG [(.verweis, some ⟨2020, 5, 4⟩), (.streichung, some ⟨2019, 1, 1⟩)] = some ⟨2036, 1, 1⟩ := by
+/-- Beispiel (Abs 5): Ein Verweis und eine Streichung aus zwei Verurteilungen enden nicht vor 2036; die Streichung endet 2034,
+    der Zuschlag für zwei Verurteilungen ergibt 2036. -/
+example : tilgungsEndeTAeKG [[(.verweis, some ⟨2020, 5, 4⟩)], [(.streichung, some ⟨2019, 1, 1⟩)]] = some ⟨2036, 1, 1⟩ := by
   decide +kernel
 
-/-- Beispiel: Fehlt der Zahlungstag einer Geldstrafe, ist das Tilgungsende insgesamt `none`. -/
-example : tilgungsEndeTAeKG [(.geldstrafe, none), (.verweis, some ⟨2020, 5, 4⟩)] = none := by decide +kernel
+/-- Beispiel: Fehlt der Zahlungstag einer Geldstrafe, gibt es kein Tilgungsende, und getilgt ist nichts. -/
+example : tilgungsEndeTAeKG [[(.geldstrafe, none)], [(.verweis, some ⟨2020, 5, 4⟩)]] = none ∧
+    getilgtAm ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ [[(.geldstrafe, none)], [(.verweis, some ⟨2020, 5, 4⟩)]] = some .nein := by
+  decide +kernel
 
 /-- Beispiel: Vor dem Geltungsbeginn der Fassung gibt es keine Antwort. -/
-example : getilgtAm ⟨2012, 8, 14⟩ ⟨2021, 5, 5⟩ [(.verweis, some ⟨2020, 5, 4⟩)] = none := by decide +kernel
+example : getilgtAm ⟨2012, 8, 14⟩ ⟨2021, 5, 5⟩ [[(.verweis, some ⟨2020, 5, 4⟩)]] = none := by decide +kernel
 
 /-- Verweis und Untersagung haben verschiedene Tilgungsfristen (§ 65 Abs 2 Z 1 und Z 3). Konstantenvergleich, ausgewiesen. -/
 theorem takg_tilgung_verweis_untersagung_verschieden :

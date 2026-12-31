@@ -45,6 +45,11 @@ dem verschobenen Tag gibt das Modell `offen`. § 70 Abs 3 nennt außerdem das AV
 * **Ein Schlussteil, der nur für den Beginn zählt (`beginnMitErfolg`):** Tritt der Erfolg nach der Beendigung ein, beginnt die Frist
   der Z 2 und Z 3 erst dann (Beispiel: Beendigung 1. März 2016, Erfolg 1. Juni 2016; der Einleitungsbeschluss am 1. April 2021 ist
   rechtzeitig, ohne den Schlussteil wäre er es nicht, `z2`).
+* **Hemmung je Frist:** Die Z 1 beginnt mit der Kenntnis, die Z 2 und Z 3 mit der Beendigung oder dem Erfolg; ein Verfahren hemmt
+  nur die Frist, in deren Lauf es fällt (`apo_hemmung_je_frist`). Verfolgbar ist nur, wer in allen drei Fristen steht
+  (`apo_verfolgbar_gdw`).
+* **Ein Erkenntnis, zwei Strafen, ein Jahr Zuschlag:** § 67 Abs 5 verlängert nach der Zahl der Verurteilungen, nicht der Strafen
+  (`apo_ein_erkenntnis_zwei_strafen`).
 * **Verweis: zwei Jahre Tilgung, anders als in der Tierärztekammer:** § 67 Abs 4 Z 1 nennt zwei Jahre, § 65 Abs 2 Z 1 TÄKG ein
   Jahr (`AustrianLawLean.TAeKG.Disziplinar.Strafe.jahre`).
 * **Wahlrecht- und Ausbildungsentzug mit fünf Jahren, Verbot mit fünfzehn Jahren:** Die Fristen sind nicht die Fristen des TÄKG
@@ -57,23 +62,25 @@ dem verschobenen Tag gibt das Modell `offen`. § 70 Abs 3 nennt außerdem das AV
 (1) Die Fristen rechnen nach den gemeinsamen Bausteinen (`Kammern/Disziplinarfristen`, Annahme 1). (2) Die Verschiebung nach
 § 84 StPO über § 70 Abs 1 ApoKG ist eine Lesart, wie oben. (3) Der Schlussteil gilt, wie sein Wortlaut sagt, für alle Punkte davor.
 Für Z 1 ist der Beginn die Kenntnis des Disziplinaranwalts, die hier als Eingabe steht; ob der Schlussteil auch den Beginn der Z 1
-verschiebt, ist eine Lesart, die das Modell nicht trifft (Z 1 läuft ab der Kenntnis). (4) Die Hemmung ist eine Zahl von Tagen, die der
-Aufrufer aus den Verfahren und den Zeiten der Mitgliedschaft ermittelt. (5) Abs 5 (Ausscheiden) gilt nach seinem Wortlaut für „die
+verschiebt, ist eine Lesart, die das Modell nicht trifft (Z 1 läuft ab der Kenntnis). (4) Die Hemmung steht je Frist (`Hemmung`):
+Tage eines Verfahrens und Tage ohne Mitgliedschaft, jeweils nur im Lauf dieser Frist, ohne Doppelzählung; der Aufrufer ermittelt
+sie. (5) Abs 5 (Ausscheiden) gilt nach seinem Wortlaut für „die
 Verjährung“; das Modell wendet das auch auf Z 3 an. Gegenlesart: Abs 2 Satz 2 nennt nur Z 1 und Z 2 für die Unterbrechung der
 Mitgliedschaft, und Abs 5 könnte auf Z 1 und Z 2 beschränkt sein. Wo beide Lesarten verschieden ausgehen, ist die Antwort in
-`verfolgbarApo` die mit dem Ausscheiden. (6) Jede Strafe ist eine Verurteilung (siehe TÄKG-Modul, Annahme 4). Fehlt der Beginn einer
-Geldstrafe, ist das Ende `none`. (7) COVID-19 (22. März bis 30. April 2020): nicht geprüft, offen (Annahme 5 der Bausteine).
+`verfolgbarApo` die mit dem Ausscheiden. (6) Gezählt werden für den Zuschlag die Verurteilungen, nicht die Strafen (§ 67 Abs 5);
+die Eingabe ist eine Liste der noch nicht getilgten Verurteilungen mit ihren Strafen. Ist eine Geldstrafe weder bezahlt noch
+uneinbringlich, ist nichts getilgt (`getilgtAm`: `nein`). (7) COVID-19 (22. März bis 30. April 2020): nicht geprüft, offen (Annahme 5 der Bausteine).
 
 ## Nicht modelliert
 
 * § 40 Abs 3: Ist die strafrechtliche Verjährungsfrist länger als die Fristen der Z 2 und Z 3, tritt sie an deren Stelle (eigene
   Eingabe, folgt mit dem StGB). `verfolgbarApo` gilt deshalb nur, wenn diese Frist nicht eingreift.
-* § 40 Abs 4: Wiederholt sich das Vergehen innerhalb der Frist, bleibt die Verfolgung bis zum Ende der späteren Frist zulässig.
-* § 41 Abs 2: Strafen können nebeneinander verhängt werden. Das Modell kennt keine Verknüpfung zu einem einzigen Erkenntnis (Annahme 6).
+* § 40 Abs 4: Wird innerhalb der Verjährungsfrist neuerlich ein Disziplinarvergehen (nicht notwendig ein gleichartiges) begangen, bleibt die Verfolgung bis zum Ende der späteren Frist zulässig.
+* § 41 Abs 2 bis 5: bedingte Strafnachsicht und ihr Widerruf.
 * § 41 Strafarten und Höchstbeträge; § 67 Abs 3: der Feststellungsantrag beim Disziplinarrat; § 67 Abs 2: Verwertungsverbot getilgter
   Strafen (als Hinweis, nicht als Frist).
-* § 41 Z 3 (dauernde Entziehung, Wahlrecht, Ausbildung, Leitung): § 67 Abs 4 nennt dafür keine Tilgungsfrist; die Strafart fehlt
-  im Modell, und die gemeinsame Tilgung nach Abs 5 ist für sie nicht berechnet.
+* § 41 Abs 1 Z 3 bis 5, soweit die Entziehung (Ausbildung, Wahlrecht, Leitung) dauernd ist: § 67 Abs 4 nennt dafür keine
+  Tilgungsfrist; die Strafart fehlt im Modell, und die gemeinsame Tilgung nach Abs 5 ist für sie nicht berechnet.
 * Frühere Fassung von § 40 (bis 17. Jänner 2016).
 
 ## Lean
@@ -81,7 +88,7 @@ Geldstrafe, ist das Ende `none`. (7) COVID-19 (22. März bis 30. April 2020): ni
 Die gemeinsamen Bausteine stehen in `AustrianLawLean.Kammern.Disziplinarfristen`; hier stehen nur die Fristen des ApoKG.
 -/
 
--- Modultabelle: §§ 40 und 67 ApoKG (Verjährung, Tilgung der Disziplinarstrafen) | `verfolgbarApo`, `getilgtAm`
+-- Modultabelle: §§ 40 und 67 ApoKG (Verjährung, Tilgung der Disziplinarstrafen) | `apo_verfolgbar_gdw`, `apo_hemmung_je_frist`, `apo_ein_erkenntnis_zwei_strafen`
 
 namespace AustrianLawLean.ApoKG.Disziplinar
 
@@ -100,7 +107,7 @@ def regel : Fristende.Regel := .zpo126
 
 /-! ## Verfolgungsverjährung (§ 40 Abs 1 bis 5) -/
 
-/-- § 40 Abs 1 Z 1: Frist ein Jahr ab Kenntnis des Disziplinaranwalts; die Hemmung steht in `hemmung`. -/
+/-- § 40 Abs 1 Z 1: Frist ein Jahr ab Kenntnis des Disziplinaranwalts; `hemmung` sind die Hemmungstage im Lauf dieser Frist. -/
 def z1 (kenntnis : Datum) (hemmung : Nat) (verfolgung : Option Datum) (heute : Datum) : Wertung :=
   rechtzeitig regel (fristEnde kenntnis 1 hemmung) verfolgung heute
 
@@ -112,27 +119,57 @@ def z2 (beginn : Datum) (hemmung : Nat) (einleitung : Option Datum) (heute : Dat
 def z3 (beginn : Datum) (hemmung : Nat) (erkenntnis : Option Datum) (heute : Datum) : Wertung :=
   rechtzeitig regel (fristEnde beginn 10 hemmung) erkenntnis heute
 
+/-- Die Hemmung einer Frist (§ 40 Abs 2 und 5), nur Tage in ihrem Lauf: `verfahren` (Abs 2 Satz 1) und `mitgliedschaft`
+    (Tage ohne Mitgliedschaft, die nicht schon als Verfahrenstage gezählt sind). -/
+structure Hemmung where
+  verfahren : Nat
+  mitgliedschaft : Nat
+  deriving DecidableEq, Repr
+
 /-- § 40 Abs 1 bis 5: Die Verfolgung ist ausgeschlossen, wenn Z 1, Z 2 oder Z 3 eintritt; verfolgbar nur, wenn alle drei Fristen
-    halten. Die Hemmung `verfahren` gilt für alle drei; `mitgliedschaft` (Unterbrechung) hemmt Z 1 und Z 2 (Abs 2). Z 3 hemmt
-    die Mitgliedschaftszeit nur, wenn das Mitglied ausgeschieden ist (Abs 5; Lesart, Annahme 5). Nicht berücksichtigt sind die
-    Fälle des Abs 3 und 4 (siehe Nicht modelliert). -/
-def verfolgbarApo (kenntnis beendigung : Datum) (erfolg : Option Datum) (verfahren mitgliedschaft : Nat)
+    halten. `h1`, `h2`, `h3` sind die Hemmungen im Lauf der Z 1, Z 2 und Z 3. Die Mitgliedschaftstage hemmen Z 1 und Z 2
+    (Abs 2), die Z 3 nur, wenn das Mitglied ausgeschieden ist (Abs 5; Lesart, Annahme 5). Nicht berücksichtigt sind die Fälle
+    des Abs 3 und 4 (siehe Nicht modelliert). -/
+def verfolgbarApo (kenntnis beendigung : Datum) (erfolg : Option Datum) (h1 h2 h3 : Hemmung)
     (ausgeschieden : Bool) (verfolgung einleitung erkenntnis : Option Datum) (heute : Datum) : Wertung :=
   let beginn := beginnMitErfolg beendigung erfolg
-  let h12 := verfahren + mitgliedschaft
-  let h3 := verfahren + (if ausgeschieden then mitgliedschaft else 0)
-  Wertung.und (Wertung.und (z1 kenntnis h12 verfolgung heute) (z2 beginn h12 einleitung heute))
-    (z3 beginn h3 erkenntnis heute)
+  Wertung.und (Wertung.und (z1 kenntnis (h1.verfahren + h1.mitgliedschaft) verfolgung heute)
+      (z2 beginn (h2.verfahren + h2.mitgliedschaft) einleitung heute))
+    (z3 beginn (h3.verfahren + (if ausgeschieden then h3.mitgliedschaft else 0)) erkenntnis heute)
+
+/-- § 40 Abs 1: verfolgbar genau dann, wenn Z 1, Z 2 und Z 3 eingehalten sind. -/
+theorem apo_verfolgbar_gdw (kenntnis beendigung : Datum) (erfolg : Option Datum) (h1 h2 h3 : Hemmung)
+    (ausgeschieden : Bool) (verfolgung einleitung erkenntnis : Option Datum) (heute : Datum) :
+    verfolgbarApo kenntnis beendigung erfolg h1 h2 h3 ausgeschieden verfolgung einleitung erkenntnis heute = .ja ↔
+      z1 kenntnis (h1.verfahren + h1.mitgliedschaft) verfolgung heute = .ja ∧
+      z2 (beginnMitErfolg beendigung erfolg) (h2.verfahren + h2.mitgliedschaft) einleitung heute = .ja ∧
+      z3 (beginnMitErfolg beendigung erfolg) (h3.verfahren + (if ausgeschieden then h3.mitgliedschaft else 0))
+        erkenntnis heute = .ja := by
+  simp only [verfolgbarApo]
+  generalize z1 kenntnis _ verfolgung heute = a
+  generalize z2 _ _ einleitung heute = b
+  generalize z3 _ _ erkenntnis heute = c
+  cases a <;> cases b <;> cases c <;> simp [Wertung.und]
+
+/-- Beispiel zum Satz: alle drei Fristen eingehalten. -/
+example : verfolgbarApo ⟨2026, 3, 3⟩ ⟨2026, 3, 3⟩ none ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ false (some ⟨2026, 3, 3⟩) (some ⟨2026, 3, 3⟩)
+    (some ⟨2026, 3, 3⟩) ⟨2026, 3, 3⟩ = .ja := by decide +kernel
+
+/-- § 40 Abs 2: Beendigung 1. 1. 2021, Verfahren nach der StPO vom 1. 2. 2021 bis 1. 2. 2022 (365 Tage, im Lauf der Z 2 und
+    Z 3), Kenntnis erst am 1. 1. 2023, erste Verfolgungshandlung am 3. 6. 2024: Die Z 1 ist abgelaufen. -/
+theorem apo_hemmung_je_frist :
+    verfolgbarApo ⟨2023, 1, 1⟩ ⟨2021, 1, 1⟩ none ⟨0, 0⟩ ⟨365, 0⟩ ⟨365, 0⟩ false (some ⟨2024, 6, 3⟩) (some ⟨2024, 6, 3⟩)
+      (some ⟨2024, 6, 3⟩) ⟨2024, 6, 3⟩ = .nein ∧
+    z1 ⟨2023, 1, 1⟩ 365 (some ⟨2024, 6, 3⟩) ⟨2024, 6, 3⟩ = .ja := by decide +kernel
 
 /-- Die Antwort zur Verfolgung für den Tag `stichtag`; `none`, wenn Kenntnis oder Beendigung vor dem 18. Jänner 2016 liegen
     oder der Stichtag davor liegt (Übergang, siehe Kopf). -/
-def verfolgbarAm (stichtag kenntnis beendigung : Datum) (erfolg : Option Datum) (verfahren mitgliedschaft : Nat)
+def verfolgbarAm (stichtag kenntnis beendigung : Datum) (erfolg : Option Datum) (h1 h2 h3 : Hemmung)
     (ausgeschieden : Bool) (verfolgung einleitung erkenntnis : Option Datum) (heute : Datum) : Option Wertung :=
   if Datum.le fassungVerjaehrungAb kenntnis && Datum.le fassungVerjaehrungAb beendigung then
     inFassung fassungVerjaehrungAb stichtag
-      (verfolgbarApo kenntnis beendigung erfolg verfahren mitgliedschaft ausgeschieden verfolgung einleitung erkenntnis heute)
+      (verfolgbarApo kenntnis beendigung erfolg h1 h2 h3 ausgeschieden verfolgung einleitung erkenntnis heute)
   else none
-
 /-- Beispiel (Schlussteil): Beendigung am 1. März 2016, Einleitungsbeschluss am 1. April 2021. Ohne Erfolg nach der Beendigung
     endet die Z 2 am 1. März 2021, der Beschluss ist zu spät. -/
 example : z2 ⟨2016, 3, 1⟩ 0 (some ⟨2021, 4, 1⟩) ⟨2021, 4, 1⟩ = .nein := by decide +kernel
@@ -147,19 +184,19 @@ example : z3 ⟨2016, 3, 1⟩ 0 none ⟨2026, 3, 2⟩ = .offen := by decide +ker
 /-- Beispiel (Hemmung): Ohne Hemmung wäre die Z 1 am 3. März 2027 verstrichen; mit 30 Hemmungstagen endet sie am 2. April 2027. -/
 example : z1 ⟨2026, 3, 3⟩ 30 (some ⟨2027, 4, 2⟩) ⟨2027, 4, 2⟩ = .ja := by decide +kernel
 
-/-- Beispiel (Hemmung Z 3): Beendigung am 1. März 2016, Erkenntnis am 1. Juni 2026, 200 Tage Unterbrechung der Mitgliedschaft.
-    Scheidet das Mitglied aus (Abs 5), hemmt das auch die Z 3, und das Erkenntnis ist rechtzeitig. Ohne Ausscheiden endet
+/-- Beispiel (Hemmung Z 3): Beendigung am 1. März 2016, Erkenntnis am 1. Juni 2026, 200 Tage ohne Mitgliedschaft im Lauf der Z 3
+    (nicht im Lauf der Z 1 und Z 2). Scheidet das Mitglied aus (Abs 5), hemmt das auch die Z 3, und das Erkenntnis ist rechtzeitig. Ohne Ausscheiden endet
     die Z 3 am Sonntag, 1. März 2026 (verschoben: Montag, 2. März); das Erkenntnis am 1. Juni 2026 ist zu spät: `nein`. -/
-example : verfolgbarApo ⟨2016, 3, 1⟩ ⟨2016, 3, 1⟩ none 0 200 true (some ⟨2016, 6, 1⟩) (some ⟨2016, 6, 1⟩)
+example : verfolgbarApo ⟨2016, 3, 1⟩ ⟨2016, 3, 1⟩ none ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 200⟩ true (some ⟨2016, 6, 1⟩) (some ⟨2016, 6, 1⟩)
     (some ⟨2026, 6, 1⟩) ⟨2026, 6, 1⟩ = .ja := by
   decide +kernel
 
-example : verfolgbarApo ⟨2016, 3, 1⟩ ⟨2016, 3, 1⟩ none 0 200 false (some ⟨2016, 6, 1⟩) (some ⟨2016, 6, 1⟩)
+example : verfolgbarApo ⟨2016, 3, 1⟩ ⟨2016, 3, 1⟩ none ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 200⟩ false (some ⟨2016, 6, 1⟩) (some ⟨2016, 6, 1⟩)
     (some ⟨2026, 6, 1⟩) ⟨2026, 6, 1⟩ = .nein := by
   decide +kernel
 
 /-- Beispiel: Vor dem 18. Jänner 2016 gibt es keine Antwort. -/
-example : verfolgbarAm ⟨2016, 1, 17⟩ ⟨2016, 1, 1⟩ ⟨2016, 1, 1⟩ none 0 0 false none none none ⟨2016, 1, 17⟩ = none := by
+example : verfolgbarAm ⟨2016, 1, 17⟩ ⟨2016, 1, 1⟩ ⟨2016, 1, 1⟩ none ⟨0, 0⟩ ⟨0, 0⟩ ⟨0, 0⟩ false none none none ⟨2016, 1, 17⟩ = none := by
   decide +kernel
 
 /-! ## Tilgung der Disziplinarstrafen (§ 67 Abs 4 und 5) -/
@@ -183,41 +220,48 @@ def Strafe.jahre : Strafe → Nat
   | .entziehung => 5
   | .verbot => 15
 
-/-- Rechnerisches Tilgungsende der unge tilgten Strafen (§ 67 Abs 4 und 5); der Beginn ist die Rechtskraft, bei einer Geldstrafe
-    die vollständige Zahlung oder die Feststellung der Uneinbringlichkeit. `none`, wenn ein Beginn fehlt. -/
-def tilgungsEndeApo (strafen : List (Strafe × Option Datum)) : Option Datum :=
-  tilgungsEnde Strafe.jahre strafen
+/-- Rechnerisches Tilgungsende der noch nicht getilgten Verurteilungen (§ 67 Abs 4 und 5); der Beginn ist die Rechtskraft, bei
+    einer Geldstrafe die vollständige Zahlung oder die Feststellung der Uneinbringlichkeit. `none`, wenn ein Beginn fehlt. -/
+def tilgungsEndeApo (verurteilungen : List (Verurteilung Strafe)) : Option Datum :=
+  tilgungsEnde Strafe.jahre verurteilungen
 
-/-- Die Tilgung am Tag `tag`; `none`, wenn der Stichtag vor dem 1. September 2001 liegt oder eine Strafe davor rechtskräftig
-    wurde (Übergang, siehe Kopf). -/
-def getilgtAm (stichtag tag : Datum) (strafen : List (Strafe × Option Datum)) : Option Wertung :=
-  if strafen.all (fun sb => match sb.2 with | some d => Datum.le fassungTilgungAb d | none => false)
-      && Datum.le fassungTilgungAb stichtag then
-    (tilgungsEndeApo strafen).map (fun e => getilgt regel e tag)
-  else none
+/-- Die Tilgung am Tag `tag` (`Kammern.Disziplinarfristen.tilgungsStand`): `nein`, solange eine Geldstrafe weder bezahlt noch
+    uneinbringlich ist; `none` vor dem 1. September 2001 (Übergang, siehe Kopf) oder bei unvollständiger Eingabe. -/
+def getilgtAm (stichtag tag : Datum) (verurteilungen : List (Verurteilung Strafe)) : Option Wertung :=
+  tilgungsStand Strafe.jahre (· == .geldstrafe) regel fassungTilgungAb stichtag tag verurteilungen
 
 /-- Beispiel: Ein Verweis, rechtskräftig am 6. September 2021 (Montag), ist am 6. September 2023 noch nicht getilgt. -/
-example : getilgtAm ⟨2026, 1, 1⟩ ⟨2023, 9, 6⟩ [(.verweis, some ⟨2021, 9, 6⟩)] = some .nein := by decide +kernel
+example : getilgtAm ⟨2026, 1, 1⟩ ⟨2023, 9, 6⟩ [[(.verweis, some ⟨2021, 9, 6⟩)]] = some .nein := by decide +kernel
 
 /-- Beispiel: Am 8. September 2023 (Freitag) ist der Verweis getilgt. -/
-example : getilgtAm ⟨2026, 1, 1⟩ ⟨2023, 9, 8⟩ [(.verweis, some ⟨2021, 9, 6⟩)] = some .ja := by decide +kernel
+example : getilgtAm ⟨2026, 1, 1⟩ ⟨2023, 9, 8⟩ [[(.verweis, some ⟨2021, 9, 6⟩)]] = some .ja := by decide +kernel
 
 /-- Beispiel: Die Verbotsfrist ist fünfzehn Jahre. -/
-example : tilgungsEndeApo [(.verbot, some ⟨2020, 5, 4⟩)] = some ⟨2035, 5, 4⟩ := by decide +kernel
+example : tilgungsEndeApo [[(.verbot, some ⟨2020, 5, 4⟩)]] = some ⟨2035, 5, 4⟩ := by decide +kernel
 
-/-- Beispiel (Abs 5): Ein Verweis und ein Verbot zusammen: das späteste Einzelende 2035 plus zwei Jahre. -/
-example : tilgungsEndeApo [(.verweis, some ⟨2020, 5, 4⟩), (.verbot, some ⟨2020, 5, 4⟩)] = some ⟨2037, 5, 4⟩ := by decide +kernel
+/-- Beispiel (Abs 5): Ein Verweis und ein Verbot aus zwei Verurteilungen: das späteste Einzelende 2035 plus zwei Jahre. -/
+example : tilgungsEndeApo [[(.verweis, some ⟨2020, 5, 4⟩)], [(.verbot, some ⟨2020, 5, 4⟩)]] = some ⟨2037, 5, 4⟩ := by
+  decide +kernel
+
+/-- § 67 Abs 5 mit § 41 Abs 2: Ein Erkenntnis mit Verweis (rechtskräftig 4. 5. 2020) und Geldstrafe (bezahlt 1. 6. 2020) wird
+    gemeinsam am 1. 6. 2026 fertig (späteste Einzelfrist 2025, ein Jahr für eine Verurteilung); zwei Erkenntnisse ergäben 2027. -/
+theorem apo_ein_erkenntnis_zwei_strafen :
+    tilgungsEndeApo [[(.verweis, some ⟨2020, 5, 4⟩), (.geldstrafe, some ⟨2020, 6, 1⟩)]] = some ⟨2026, 6, 1⟩ ∧
+    tilgungsEndeApo [[(.verweis, some ⟨2020, 5, 4⟩)], [(.geldstrafe, some ⟨2020, 6, 1⟩)]] = some ⟨2027, 6, 1⟩ := by
+  decide +kernel
 
 /-- Beispiel: Fällt das Ende des Verbots auf Samstag, 5. Mai 2035, wird es auf Montag, 7. Mai, verschoben: am 6. Mai ist die
     Tilgung `offen`, am 8. Mai `ja`. -/
-example : getilgtAm ⟨2036, 1, 1⟩ ⟨2035, 5, 6⟩ [(.verbot, some ⟨2020, 5, 5⟩)] = some .offen := by decide +kernel
-example : getilgtAm ⟨2036, 1, 1⟩ ⟨2035, 5, 8⟩ [(.verbot, some ⟨2020, 5, 5⟩)] = some .ja := by decide +kernel
+example : getilgtAm ⟨2036, 1, 1⟩ ⟨2035, 5, 6⟩ [[(.verbot, some ⟨2020, 5, 5⟩)]] = some .offen := by decide +kernel
+example : getilgtAm ⟨2036, 1, 1⟩ ⟨2035, 5, 8⟩ [[(.verbot, some ⟨2020, 5, 5⟩)]] = some .ja := by decide +kernel
 
 /-- Beispiel: Vor dem 1. September 2001 gibt es keine Antwort. -/
-example : getilgtAm ⟨2001, 8, 31⟩ ⟨2023, 9, 8⟩ [(.verweis, some ⟨2021, 9, 6⟩)] = none := by decide +kernel
+example : getilgtAm ⟨2001, 8, 31⟩ ⟨2023, 9, 8⟩ [[(.verweis, some ⟨2021, 9, 6⟩)]] = none := by decide +kernel
 
-/-- Beispiel: Fehlt der Zahlungstag einer Geldstrafe, ist das Tilgungsende insgesamt `none`. -/
-example : tilgungsEndeApo [(.geldstrafe, none), (.verweis, some ⟨2020, 5, 4⟩)] = none := by decide +kernel
+/-- Beispiel: Fehlt der Zahlungstag einer Geldstrafe, gibt es kein Tilgungsende, und getilgt ist nichts. -/
+example : tilgungsEndeApo [[(.geldstrafe, none)], [(.verweis, some ⟨2020, 5, 4⟩)]] = none ∧
+    getilgtAm ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ [[(.geldstrafe, none)], [(.verweis, some ⟨2020, 5, 4⟩)]] = some .nein := by
+  decide +kernel
 
 /-- Verweis: die Apothekerkammer tilgt nach zwei Jahren, die Tierärztekammer nach einem (§ 65 Abs 2 Z 1 TÄKG). Konstantenvergleich, ausgewiesen. -/
 theorem apo_verweis_tilgung_laenger_als_takg :

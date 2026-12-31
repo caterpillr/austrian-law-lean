@@ -15,13 +15,15 @@ Verurteilungen und der Eintritt der Tilgung. Die Fristen selbst (Jahre, Ausnahme
 
 Annahmen (Lesarten; der Text sagt dazu nichts, wo nicht anders genannt):
 1. **Zählweise:** Eine Frist „ab“ einem Tag von `n` Jahren endet am Jahrestag (gleicher Tag, `n` Jahre später); die
-   Hemmungstage werden danach angehängt. Die Hemmungstage sind Eingaben; ob Hemmungen sich überschneiden, prüft das Modell nicht.
+   Hemmungstage werden danach angehängt. Die Hemmungstage sind Eingaben **je Frist**: nur die Tage, die in den (durch die Hemmung
+   verlängerten) Lauf genau dieser Frist fallen, ohne Doppelzählung. Ob die Eingabe das einhält, prüft das Modell nicht.
 2. **Verschiebung:** Fällt das rechnerische Ende auf einen Samstag, Sonntag oder Feiertag, rückt es nach der gewählten Regel auf den
    nächsten Werktag: für die TÄKG-Module § 33 Abs 2 AVG (über § 72 Abs 1 Z 1 TÄKG), für die ApoKG-Module § 84 Abs 1 Z 5 StPO
    (über § 70 Abs 1 ApoKG). Ob diese Regel die Verjährung und die Tilgung erfasst, ist eine Lesart. Wo Ende und verschobenes Ende
    verschieden sind, gibt das Modell `offen` (zwischen dem rechnerischen und dem verschobenen Tag), danach `nein` bzw. `ja`.
-   Ein Feiertag wird nach dem Fristenrecht des Kalenders `Grundlagen.Fristende.argKalender .offen` behandelt; der Karfreitag ist
-   offen (Issue #832).
+   Die Feiertage kommen aus `Grundlagen.Fristende.argKalender`. Der Karfreitag zählt bei `avg33` und `zpo126` nach dem Wortlaut
+   der Regel als freier Tag und ist dort nicht offen. Gegenlesart: Art 5 EuFrÜb (`Regel.art5`; dort kein 24. Dezember, der
+   Karfreitag hängt an der Notifikation) ist nicht gerechnet.
 3. **Tilgung:** Die Tilgung tritt am Tag nach dem Ende ein (`getilgt`).
 4. **Keine Verschiebung nach vorn:** Eine Handlung am Fristende oder davor ist rechtzeitig.
 5. **COVID-19 (22. März bis 30. April 2020):** Ob die COVID-19-Gesetze (COVID-19-VwBG, 1. COVID-19-JuBG) eine dieser Fristen
@@ -80,19 +82,37 @@ def beginnMitErfolg (beendigung : Datum) (erfolg : Option Datum) : Datum :=
   | some e => spaeter beendigung e
   | none => beendigung
 
-/-- Das rechnerische Tilgungsende der unge tilgten Strafen eines Kammermitglieds. `jahre` gibt die Tilgungsfrist je Strafart;
-    jedes Paar hat den Beginn der Frist (Rechtskraft, bei Geldstrafe die vollständige Zahlung oder die Feststellung der
-    Uneinbringlichkeit; `none`, solange der Beginn fehlt). Gibt es nur eine Strafe, gilt ihre Einzelfrist. Bei mehreren endet die
-    Tilgung nach der spätesten Einzelfrist, verlängert um so viele Jahre, als Strafen noch nicht getilgt sind; die letzte zählt mit
-    (Wortlaut: „verlängert sich aber um so viele Jahre, als rechtskräftige und noch nicht getilgte Verurteilungen vorliegen“).
-    Lesart: Jede Strafe ist eine Verurteilung. Fehlt der Beginn einer Strafe, ist das Ende insgesamt `none`. -/
-def tilgungsEnde {α : Type} (jahre : α → Nat) : List (α × Option Datum) → Option Datum
+/-- Eine noch nicht getilgte rechtskräftige Verurteilung: ihre Strafen, je mit dem Beginn der Tilgungsfrist (Rechtskraft, bei
+    Geldstrafe die vollständige Zahlung oder die Feststellung der Uneinbringlichkeit; `none`, solange der Beginn fehlt). -/
+abbrev Verurteilung (α : Type) := List (α × Option Datum)
+
+/-- Das rechnerische Tilgungsende der noch nicht getilgten Verurteilungen eines Kammermitglieds. `jahre` gibt die Tilgungsfrist
+    je Strafart. Gibt es insgesamt nur eine Strafe, gilt ihre Einzelfrist. Bei mehr als einer Strafe (in einem oder mehreren
+    Erkenntnissen) endet die Tilgung gemeinsam nach der spätesten Einzelfrist, verlängert um so viele Jahre, als
+    **Verurteilungen** vorliegen; die letzte zählt mit (Wortlaut: „verlängert sich aber um so viele Jahre, als rechtskräftige und
+    noch nicht getilgte Verurteilungen vorliegen“). `none`, wenn die Liste leer ist, eine Verurteilung keine Strafe nennt oder ein
+    Beginn fehlt. -/
+def tilgungsEnde {α : Type} (jahre : α → Nat) (verurteilungen : List (Verurteilung α)) : Option Datum :=
+  if verurteilungen.any List.isEmpty then none else
+  match verurteilungen.flatten with
   | [] => none
   | [(s, b)] => b.map (fun d => d.plusJahre (jahre s))
   | (s, b) :: rest => do
       let e0 ← b.map (fun d => d.plusJahre (jahre s))
       let es ← rest.mapM (fun sb => sb.2.map (fun d => d.plusJahre (jahre sb.1)))
-      pure ((es.foldl spaeter e0).plusJahre (rest.length + 1))
+      pure ((es.foldl spaeter e0).plusJahre verurteilungen.length)
+
+/-- Die Tilgung am Tag `tag`. `none`: Der Stichtag liegt vor `ab`, ein genannter Beginn liegt vor `ab`, eine Liste ist leer oder
+    einer Strafe, die keine Geldstrafe ist, fehlt die Rechtskraft. Ist eine Geldstrafe weder bezahlt noch uneinbringlich
+    (Beginn `none`), hat ihre Frist nicht begonnen: Die Antwort ist `nein`, für alle Strafen (gemeinsame Tilgung). Ob das
+    Erkenntnis einer solchen Geldstrafe schon unter diese Fassung fällt, prüft das Modell dann nicht. -/
+def tilgungsStand {α : Type} (jahre : α → Nat) (istGeldstrafe : α → Bool) (regel : Regel) (ab stichtag tag : Datum)
+    (verurteilungen : List (Verurteilung α)) : Option Wertung :=
+  let strafen := verurteilungen.flatten
+  if verurteilungen.any List.isEmpty || !Datum.le ab stichtag
+      || strafen.any (fun sb => match sb.2 with | some d => !Datum.le ab d | none => !istGeldstrafe sb.1) then none
+  else if strafen.any (fun sb => sb.2.isNone) then some .nein
+  else (tilgungsEnde jahre verurteilungen).map (fun e => getilgt regel e tag)
 
 /-- Die Fassung gilt für Tage ab dem Geltungsbeginn; davor ist die Antwort `none` (die Fassung wurde nicht modelliert). -/
 def inFassung (geltungsbeginn tag : Datum) (w : Wertung) : Option Wertung :=
@@ -116,8 +136,11 @@ example : getilgt Regel.zpo126 ⟨2035, 5, 5⟩ ⟨2035, 5, 7⟩ = .offen := by 
 example : getilgt Regel.zpo126 ⟨2035, 5, 5⟩ ⟨2035, 5, 8⟩ = .ja := by decide
 example : getilgt Regel.zpo126 ⟨2035, 5, 5⟩ ⟨2035, 5, 5⟩ = .nein := by decide
 example : beginnMitErfolg ⟨2016, 3, 1⟩ (some ⟨2016, 6, 1⟩) = ⟨2016, 6, 1⟩ := by decide
-example : tilgungsEnde (fun n : Nat => n) [(1, some ⟨2020, 5, 4⟩), (5, some ⟨2019, 1, 1⟩)] = some ⟨2026, 1, 1⟩ := by decide
-example : tilgungsEnde (fun n : Nat => n) [(3, some ⟨2020, 1, 1⟩)] = some ⟨2023, 1, 1⟩ := by decide
-example : tilgungsEnde (fun n : Nat => n) [(3, some ⟨2020, 1, 1⟩), (1, none)] = none := by decide
+example : tilgungsEnde (fun n : Nat => n) [[(1, some ⟨2020, 5, 4⟩)], [(5, some ⟨2019, 1, 1⟩)]] = some ⟨2026, 1, 1⟩ := by decide
+/-- Dieselben Strafen in einer Verurteilung: nur ein Jahr Zuschlag. -/
+example : tilgungsEnde (fun n : Nat => n) [[(1, some ⟨2020, 5, 4⟩), (5, some ⟨2019, 1, 1⟩)]] = some ⟨2025, 1, 1⟩ := by decide
+example : tilgungsEnde (fun n : Nat => n) [[(3, some ⟨2020, 1, 1⟩)]] = some ⟨2023, 1, 1⟩ := by decide
+example : tilgungsEnde (fun n : Nat => n) [[(3, some ⟨2020, 1, 1⟩)], [(1, none)]] = none := by decide
+example : tilgungsEnde (fun n : Nat => n) [[]] = none := by decide
 
 end AustrianLawLean.Kammern.Disziplinarfristen
