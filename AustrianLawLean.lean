@@ -2927,6 +2927,7 @@ import AustrianLawLean.Fragen.Heimopfer
 import AustrianLawLean.Fragen.HeimopferVerfahren
 import AustrianLawLean.Fragen.Heizkosten
 import AustrianLawLean.Fragen.HeizungBurgenland
+import AustrianLawLean.Fragen.HeizungPruefungWien
 import AustrianLawLean.Fragen.HeizungSalzburg
 import AustrianLawLean.Fragen.Hinterbliebenenrenten
 import AustrianLawLean.Fragen.HinweisgeberLaender
@@ -8178,8 +8179,10 @@ import AustrianLawLean.WHLKG.Effizienz
 import AustrianLawLean.WHLKG.Grenzwerte
 import AustrianLawLean.WHLKG.Heizanlagen
 import AustrianLawLean.WHLKG.Inspektion
+import AustrianLawLean.WHLKG.Inverkehrbringen
 import AustrianLawLean.WHLKG.Maengel
 import AustrianLawLean.WHLKG.Mittelgross
+import AustrianLawLean.WHLKG.Pruefberechtigte
 import AustrianLawLean.WHLKG.Strafen
 import AustrianLawLean.WHLKG.Ueberpruefung
 import AustrianLawLean.WienVergaberechtsschutz.Fristen

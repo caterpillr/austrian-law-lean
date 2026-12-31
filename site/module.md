@@ -6993,8 +6993,10 @@
 | [`WHLKG/Grenzwerte.lean`](AustrianLawLean/WHLKG/Grenzwerte.lean) | §§ 16 bis 18, § 22 Abs 3 WHLKG 2015 | `gas_co_warmwasser_doppelt`, `einzelofen_15kw_offen`, `bhkw_oel_nox_sinkt` |
 | [`WHLKG/Heizanlagen.lean`](AustrianLawLean/WHLKG/Heizanlagen.lean) | §§ 21 bis 24 WHLKG 2015 | `pruefplan_gas_klein`, `ausnahme_schlaegt_plan`, `zeitraum_ende_monatsende` |
 | [`WHLKG/Inspektion.lean`](AustrianLawLean/WHLKG/Inspektion.lean) | § 23a Abs 1, 7 und 8 WHLKG 2015 (samt Fassung 2021) | `whlkg_siebzig_kw_grenze`, `befreiung_entfaellt` |
+| [`WHLKG/Inverkehrbringen.lean`](AustrianLawLean/WHLKG/Inverkehrbringen.lean) | §§ 4 bis 7, 10, 11, 11d Abs 4 und 11f Abs 2 WHLKG 2015 | `sprung_bei_200kw`, `durchlauf_sprung_bei_12kw`, `wirkung_mehr_genuegt` |
 | [`WHLKG/Maengel.lean`](AustrianLawLean/WHLKG/Maengel.lean) | § 25 Abs 3 und 5, § 26 Abs 2 und 3 WHLKG 2015 | `wartbar_nur_acht_wochen`, `grosse_ueberschreitung_zwei_jahre` |
 | [`WHLKG/Mittelgross.lean`](AustrianLawLean/WHLKG/Mittelgross.lean) | § 18a WHLKG 2015 | `bestehend_beginn`, `abs4_neu_offen`, `misch_zwischen` |
+| [`WHLKG/Pruefberechtigte.lean`](AustrianLawLean/WHLKG/Pruefberechtigte.lean) | §§ 27, 28 und 31 WHLKG 2015 | `ziviltechnik_keine_inspektion`, `entzug_pflicht`, `uebergang_ende` |
 | [`WHLKG/Strafen.lean`](AustrianLawLean/WHLKG/Strafen.lean) | § 34 Abs 1 bis 3 WHLKG 2015 | `whlkg_strafe_hoechstens`, `verwaltung_an_stelle`, `ungenannte_pflichten` |
 | [`WHLKG/Ueberpruefung.lean`](AustrianLawLean/WHLKG/Ueberpruefung.lean) | § 30 Abs 1 und 3 WHLKG 2015 | `grenze_12kw`, `zwoelf_ueber_drei`, `abs7_entfaellt` |
 | [`WienVergaberechtsschutz/Fristen.lean`](AustrianLawLean/WienVergaberechtsschutz/Fristen.lean) | §§ 9 Abs 2, 17 Abs 1, 18 Abs 1, 19 Abs 1 und 2, 22 Abs 3, 24, 27 Abs 2, 29 Abs 2, 30 Abs 2, 31 Abs 6 und 7 WVRG 2020: Antrags-, Einwendungs-, Feststellungs- und Entscheidungsfristen, Mutwillensstrafe | `wien_abs6_bieter_beispiel` |
