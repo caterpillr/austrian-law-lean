@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.UG.Pruefungsverfahren
+import AustrianLawLean.UG.Pruefungen
 
 /-!
 # Noten, Gesamtnote, Nichtigkeit und Zeugnisse (§§ 72 bis 75 UG)
@@ -47,9 +48,10 @@ Leistungen; der Tatbestand ‚die Beurteilung erschlichen‘ steht in beiden Fas
 ## Befunde
 
 * **Ein nicht bestandener Teil lässt die ganze Prüfung durchfallen (`ein_negativer_teil_genuegt`).**
-* **Gesamtnote für Italien beim Bachelor (`italien_bachelor_arbeit_zaehlt_im_zaehler`):** Nach dem Wortlaut werden
-  die Bachelorarbeiten in der Summe mitgezählt, im Nenner aber nicht. Sind Noten von Bachelorarbeiten neben den
-  Prüfungsfächern vorhanden, gibt das Modell deshalb keine Zahl aus.
+* **Gesamtnote für Italien beim Bachelor (`italien_bachelor_arbeit_unklar`):** Nach dem Wortlaut werden die
+  Bachelorarbeiten in der Summe mitgezählt, im Nenner aber nicht (Z 2 nennt nur die Prüfungsfächer und beim Diplom- oder
+  Masterstudium „vermehrt um die Zahl 1“). Die Lesart „mit Arbeit“ und die Lesart „ohne Arbeit“ ergeben verschiedene
+  Zahlen; das Modell gibt dann keine aus.
 * **Zeugnis längstens nach vier Wochen (`zeugnis_nach_vier_wochen`).**
 
 ## Annahmen
@@ -73,7 +75,7 @@ Leistungen; der Tatbestand ‚die Beurteilung erschlichen‘ steht in beiden Fas
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 72 bis 75 UG | `ein_negativer_teil_genuegt`, `italien_bachelor_arbeit_zaehlt_im_zaehler`, `zeugnis_nach_vier_wochen`, `zulassungspruefung_unbeschraenkt`
+-- Modultabelle: §§ 72 bis 75 UG | `ein_negativer_teil_genuegt`, `italien_bachelor_arbeit_unklar`, `zeugnis_nach_vier_wochen`, `zulassungspruefung_ohne_hoechstzahl`
 
 namespace AustrianLawLean.UG.Beurteilung
 
@@ -81,6 +83,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 open AustrianLawLean.UG.Pruefungsverfahren (Antrittsart antrittZaehlt)
+open AustrianLawLean.UG.Pruefungen (Satzung zulaessigeAntritte)
 
 /-! ## Noten (§ 72) -/
 
@@ -97,17 +100,17 @@ def positiv (note : Nat) : Option Bool :=
 def teilnahmeformel (skalaUnmoeglich skalaUnzweckmaessig : Wertung) : Wertung :=
   Wertung.oder skalaUnmoeglich skalaUnzweckmaessig
 
-/-- § 72 Abs 3: Eine Prüfung aus mehreren Fächern oder Teilen ist nur positiv, wenn jeder positiv ist. Ohne Teile ist
-    das Ergebnis nicht bestimmbar.
+/-- § 72 Abs 3: Eine Prüfung aus mehreren Fächern oder Teilen ist „nur dann“ positiv, wenn jeder positiv ist. Ein
+    negativer Teil ergibt daher `nein`; sind alle positiv, folgt daraus allein noch nichts (`offen`).
     * @key 20002128/p72/abs3 -/
-def gesamtPositiv (teile : List Bool) : Wertung :=
-  if teile.isEmpty then .offen else Wertung.ofBool (teile.all id)
+def gesamtPositiv (teile : List Bool) : Wertung := if teile.contains false then .nein else .offen
 
 /-- § 72 Abs 4 Satz 2: Recht auf eine schriftliche Stellungnahme, wenn die schriftliche Leistungsbeschreibung eines
-    Praktikums der pädagogisch-praktischen Studien voraussichtlich zu einer negativen Beurteilung führt.
+    Praktikums der pädagogisch-praktischen Studien voraussichtlich zu einer negativen Beurteilung führt. Sonst sagt Satz
+    2 nichts (`offen`).
     * @key 20002128/p72/abs4/satz2 -/
 def stellungnahme (paedPraktikum : Bool) (voraussichtlichNegativ : Wertung) : Wertung :=
-  if !paedPraktikum then .offen else voraussichtlichNegativ
+  if paedPraktikum && voraussichtlichNegativ = .ja then .ja else .offen
 
 /-! ## Gesamtnote (§ 72a) -/
 
@@ -123,11 +126,12 @@ def hundertstel (zaehler nenner : Nat) : Nat := (zaehler * 1000 / nenner + 5) / 
 /-- Nur positive Noten (1 bis 4) mit Gewicht gehen ein. -/
 def gueltigeFachnote (f : Fachnote) : Bool := 1 ≤ f.note && f.note ≤ 4 && 0 < f.ects
 
-/-- § 72a Abs 1: nach ECTS gewichtete Gesamtnote in Hundertsteln, auf Antrag, wenn ein Notendurchschnitt vorzuweisen
-    ist. Ohne Antrag, ohne Erfordernis, ohne Noten oder mit einer Note außerhalb von 1 bis 4 gibt es keine Zahl.
+/-- § 72a Abs 1: nach ECTS gewichtete Gesamtnote in Hundertsteln, auf Antrag von Absolventinnen und Absolventen eines
+    ordentlichen Studiums (`ordentlich`), wenn ein Notendurchschnitt vorzuweisen ist. Ohne Antrag, ohne Erfordernis,
+    ohne ordentliches Studium, ohne Noten oder mit einer Note außerhalb von 1 bis 4 gibt es keine Zahl.
     * @key 20002128/p72a/abs1 -/
-def gewichteteGesamtnote (antrag durchschnittVerlangt : Bool) (l : List Fachnote) : Option Nat :=
-  if !antrag || !durchschnittVerlangt || l.isEmpty || !l.all gueltigeFachnote then none
+def gewichteteGesamtnote (antrag ordentlich durchschnittVerlangt : Bool) (l : List Fachnote) : Option Nat :=
+  if !antrag || !ordentlich || !durchschnittVerlangt || l.isEmpty || !l.all gueltigeFachnote then none
   else some (hundertstel (l.foldr (fun f s => f.note * f.ects + s) 0) (l.foldr (fun f s => f.ects + s) 0))
 
 /-- Studienart für die Italien-Formel (§ 72a Abs 2 Z 2). -/
@@ -275,35 +279,42 @@ def erfolgsnachweisGeschuldet (auslaendisch antrag : Bool) (studienjahr vorjahrE
 def ergaenzungBestanden (pruefungBestanden lehrgangEingerichtet lehrgangAbgeschlossen : Bool) : Bool :=
   pruefungBestanden || (lehrgangEingerichtet && lehrgangAbgeschlossen)
 
-/-- Zahl der Antritte, die das Gesetz beschränkt. -/
+/-- Art der Prüfung für die Zahl der Antritte. -/
 inductive Pruefungsart where
   | zulassungspruefung
   | studienpruefung
   deriving DecidableEq, Repr
 
-/-- § 75 Abs 3: Zulassungsprüfungen sind unbeschränkt wiederholbar (`none`); für Studienprüfungen gelten § 77 und die
-    Satzung (mindestens drei Wiederholungen).
+/-- § 75 Abs 3: Zulassungsprüfungen sind unbeschränkt wiederholbar (`none`). Für Studienprüfungen gilt § 77 mit der
+    Satzung: die Zahl der zulässigen Antritte rechnet `UG.Pruefungen.zulaessigeAntritte` (§ 77 Abs 2: Mindestrecht auf
+    drei Wiederholungen, weitere nach der Satzung, eine für die letzte Prüfung).
     * @key 20002128/p75/abs3 -/
-def gesetzlicheHoechstzahlWiederholungen : Pruefungsart → Option Nat
+def antritteHoechstens (art : Pruefungsart) (s : Satzung) (letztePruefung : Bool) : Option Nat :=
+  match art with
   | .zulassungspruefung => none
-  | .studienpruefung => some 3
+  | .studienpruefung => some (zulaessigeAntritte s letztePruefung)
 
 /-! ## Sätze und Beispiele -/
 
 /-- Befund: Ein negativer Teil genügt für die negative Gesamtbeurteilung. -/
 theorem ein_negativer_teil_genuegt (a b : List Bool) : gesamtPositiv (a ++ false :: b) = .nein := by
-  simp [gesamtPositiv, Wertung.ofBool]
+  simp [gesamtPositiv]
 
-/-- Befund: Die Zulassungsprüfung hat keine Höchstzahl, die Studienprüfung eine. -/
-theorem zulassungspruefung_unbeschraenkt :
-    gesetzlicheHoechstzahlWiederholungen .zulassungspruefung = none ∧
-    gesetzlicheHoechstzahlWiederholungen .studienpruefung = some 3 := by
-  decide
+/-- Befund: Die Zulassungsprüfung hat keine Höchstzahl; bei Studienprüfungen hängt sie von der Satzung ab (ohne
+    weitere Wiederholungen vier Antritte, mit zwei weiteren sechs). -/
+theorem zulassungspruefung_ohne_hoechstzahl (s : Satzung) (l : Bool) :
+    antritteHoechstens .zulassungspruefung s l = none ∧
+    antritteHoechstens .studienpruefung {} false = some 4 ∧
+    antritteHoechstens .studienpruefung { weitere := 2 } false = some 6 := by
+  refine ⟨rfl, ?_, ?_⟩ <;> decide
 
-/-- Befund: Beim Bachelor mit eigener Note der Bachelorarbeit gibt es keine Zahl, beim Master schon. -/
-theorem italien_bachelor_arbeit_zaehlt_im_zaehler :
-    italienGesamtnote .bachelor [2, 2, 3] [1] = none ∧ italienGesamtnote .bachelor [2, 2, 3] [] = some 233 ∧
-    italienGesamtnote .diplomOderMaster [2, 2, 3] [1] = some 200 := by
+/-- Befund: Beim Bachelor mit eigener Note der Bachelorarbeit gibt es keine Zahl, weil die beiden Lesarten
+    (Bachelorarbeit mit in die Summe, Nenner nur die Fächer: 2,67; oder ohne die Arbeit: 2,33) verschieden sind; beim
+    Master rechnet das Gesetz. -/
+theorem italien_bachelor_arbeit_unklar :
+    italienGesamtnote .bachelor [2, 2, 3] [1] = none ∧
+    hundertstel ([2, 2, 3].sum + [1].sum) [2, 2, 3].length = 267 ∧ hundertstel [2, 2, 3].sum [2, 2, 3].length = 233 ∧
+    italienGesamtnote .bachelor [2, 2, 3] [] = some 233 ∧ italienGesamtnote .diplomOderMaster [2, 2, 3] [1] = some 200 := by
   decide
 
 /-- Befund: Nach vier Wochen (und dem freien Ende) ist die Höchstfrist für das Zeugnis versäumt. -/
@@ -315,17 +326,20 @@ theorem zeugnis_nach_vier_wochen :
 example :
     positiv 0 = none ∧ positiv 1 = some true ∧ positiv 4 = some true ∧ positiv 5 = some false ∧ positiv 6 = none ∧
     teilnahmeformel .ja .nein = .ja ∧ teilnahmeformel .nein .ja = .ja ∧ teilnahmeformel .nein .nein = .nein ∧
-    teilnahmeformel .offen .nein = .offen ∧ gesamtPositiv [] = .offen ∧ gesamtPositiv [true, true] = .ja ∧
-    stellungnahme true .ja = .ja ∧ stellungnahme true .nein = .nein ∧ stellungnahme false .ja = .offen := by
+    teilnahmeformel .offen .nein = .offen ∧ gesamtPositiv [] = .offen ∧ gesamtPositiv [true, true] = .offen ∧
+    gesamtPositiv [true, false] = .nein ∧
+    stellungnahme true .ja = .ja ∧ stellungnahme true .nein = .offen ∧ stellungnahme false .ja = .offen ∧
+    stellungnahme true .offen = .offen := by
   decide
 
 /-- Beispiele zur gewichteten Gesamtnote: (1·6 + 3·3) / 9 = 1,666…, gerundet 1,67; (1·1 + 2·7) / 8 = 1,875,
     gerundet 1,88. -/
 example :
-    gewichteteGesamtnote true true [⟨1, 6⟩, ⟨3, 3⟩] = some 167 ∧ gewichteteGesamtnote true true [⟨1, 1⟩, ⟨2, 7⟩] = some 188 ∧
-    gewichteteGesamtnote false true [⟨1, 6⟩] = none ∧ gewichteteGesamtnote true false [⟨1, 6⟩] = none ∧
-    gewichteteGesamtnote true true [] = none ∧ gewichteteGesamtnote true true [⟨5, 6⟩] = none ∧
-    gewichteteGesamtnote true true [⟨1, 0⟩] = none ∧ gewichteteGesamtnote true true [⟨4, 6⟩] = some 400 ∧
+    gewichteteGesamtnote true true true [⟨1, 6⟩, ⟨3, 3⟩] = some 167 ∧ gewichteteGesamtnote true true true [⟨1, 1⟩, ⟨2, 7⟩] = some 188 ∧
+    gewichteteGesamtnote false true true [⟨1, 6⟩] = none ∧ gewichteteGesamtnote true true false [⟨1, 6⟩] = none ∧
+    gewichteteGesamtnote true true true [] = none ∧ gewichteteGesamtnote true false true [⟨1, 6⟩] = none ∧
+    gewichteteGesamtnote true true true [⟨5, 6⟩] = none ∧
+    gewichteteGesamtnote true true true [⟨1, 0⟩] = none ∧ gewichteteGesamtnote true true true [⟨4, 6⟩] = some 400 ∧
     italienGesamtnote .diplomOderMaster [2] [] = none ∧ italienGesamtnote .diplomOderMaster [] [1] = none ∧
     italienGesamtnote .bachelor [5] [] = none ∧ italienGesamtnote .diplomOderMaster [1] [5] = none ∧
     italienGesamtnote .diplomOderMaster [0, 1] [1] = none ∧ italienGesamtnote .diplomOderMaster [1] [1, 1] = none ∧

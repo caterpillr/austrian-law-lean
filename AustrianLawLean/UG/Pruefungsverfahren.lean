@@ -2,9 +2,10 @@ import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Anfechtung, Einsicht und Antrittszahl bei Prüfungen (§§ 73, 76a, 79, 84 UG)
+# Anfechtung, Einsicht und Antrittszahl bei Prüfungen (§§ 46, 73, 76a, 79, 84 UG)
 
-Fassung: RIS, Universitätsgesetz 2002 (Gesetzesnummer `20002128`), geltende Fassung am 31. Dezember 2026. § 73
+Fassung: RIS, Universitätsgesetz 2002 (Gesetzesnummer `20002128`), geltende Fassung am 31. Dezember 2026. § 46
+(`NOR40282509`), § 73
 (`NOR40261573`), § 76a (`NOR40232372`), § 79 (`NOR40261575`), § 84 (`NOR40196485`).
 
 Zitate:
@@ -31,17 +32,27 @@ Zitate:
   er dies innerhalb von sechs Monaten ab Bekanntgabe der Beurteilung beantragt. Die oder der Studierende ist
   berechtigt, diese Unterlagen zu vervielfältigen.“
 
+* **§ 46 Abs 2 Satz 1 UG:** „Beschwerden in Studienangelegenheiten sind bei dem Organ einzubringen, das den Bescheid
+  erlassen hat.“
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltung
 
 Nach § 143 Abs 80 UG gelten §§ 76, 76a und 79 Abs 2, 4 und 5 in der Fassung BGBl. I Nr. 93/2021 für
 Lehrveranstaltungen und Prüfungen ab dem Wintersemester 2021/22. Die übrigen studienrechtlichen Bestimmungen dieses
-Gesetzes gelten ab dem Studienjahr 2022/23 (§ 143 Abs 76). § 79 Abs 5 in der heutigen Fassung trat mit Ablauf des
-Tages der Kundmachung von BGBl. I Nr. 50/2024 in Kraft (§ 143 Abs 95 Z 1); das RIS führt die Fassung ab 1. Mai 2024.
-Vorher (`NOR40232370`, am 1. Jänner 2024 gelesen) waren vom Vervielfältigen nur Multiple-Choice-Fragen ausgenommen,
-strukturierte mündliche Prüfungen nicht. Für die Einsicht antwortet das Modell vor dem 1. Mai 2024 `offen`; die
-Ausnahmen beim Vervielfältigen rechnet es nach der heutigen Fassung.
+Gesetzes, auch § 79 Abs 1, gelten ab dem Studienjahr 2022/23 (§ 143 Abs 76: „ab dem Studienjahr 2022/23 … anzuwenden“).
+§ 79 Abs 5 in der heutigen Fassung trat mit Ablauf des Tages der Kundmachung von BGBl. I Nr. 50/2024 in Kraft (§ 143
+Abs 95 Z 1); das RIS führt die Fassung ab 1. Mai 2024. Vorher (`NOR40232370`) waren vom Vervielfältigen nur
+Multiple-Choice-Fragen ausgenommen, strukturierte mündliche Prüfungen nicht; die Einsicht (sechs Monate) war dieselbe.
+`einsicht`, `darfVervielfaeltigen` und `elektronischeEinsicht` rechnen für Prüfungen ab dem Wintersemester 2021/22,
+davor `offen`. § 84 Abs 2 (`NOR40196485`) ist seit 1. Oktober 2017 unverändert (BGBl. I Nr. 129/2017, § 143 Abs 47).
+
+Für die Frist des § 79 Abs 1 zählt der **Prüfungstag**: Prüfungen vor dem 1. Oktober 2022 bleiben bei der Fassung
+BGBl. I Nr. 129/2017 (`NOR40196480`, seit 1. Oktober 2017, § 143 Abs 47) mit zwei Wochen ab Bekanntgabe. Davor und für
+Fristen, die in die Fristenunterbrechung im Frühjahr 2020 reichen, `offen`. In dem vom BVwG entschiedenen Fall lagen
+Prüfung und Bekanntgabe im selben Studienjahr; dass auch eine Prüfung im September mit Bekanntgabe im Oktober die alte
+Frist hat, folgt aus der Formulierung „abgelegt wurde“ und ist nicht entschieden.
 
 ## Rechtsprechung
 
@@ -63,6 +74,13 @@ VwGH, Rechtssätze (31. Dezember 2026):
 Die Rechtssätze 2009 bis 2021 betreffen auch die frühere Frist von zwei Wochen; die Aussagen zum schweren Mangel
 hängen nicht an ihr.
 
+BVwG (Volltext), Entscheidung W227 2297002-1 vom 11. Februar 2025 (ECLI:AT:BVWG:2025:W227.2297002.1.00, mit
+W227 2297002-2 eine Entscheidung): § 79 in der Fassung BGBl. I Nr. 129/2017 für eine Prüfung aus dem Studienjahr
+2021/22 (mit Hinweis auf VwGH Ro 2022/10/0021), und die Frist des § 79 Abs 1 ist materiell-rechtlich, eine
+Wiedereinsetzung in den vorigen Stand daher unzulässig. Eine Entscheidung des VwGH zur Rechtsnatur der Frist des § 79
+wurde nicht gefunden. Weiter gelesen: W129 2333109-1 (Mangel nicht glaubhaft gemacht) und W203 2245667-1 (Aufhebung
+wegen fehlender Identitätskontrolle bei einer elektronischen Prüfung, Revision zugelassen).
+
 ## Befunde
 
 * **Nur gegen eine negative Note (`positive_nicht_anfechtbar`):** Gegen die Note selbst gibt es kein Rechtsmittel.
@@ -77,10 +95,10 @@ hängen nicht an ihr.
 ## Annahmen
 
 * Ob der Antrag an einem Samstag, Sonntag oder Feiertag nach dem rechnerischen Fristende noch rechtzeitig ist, sagt das
-  UG nicht; das Modell rechnet beide Lesarten (mit und ohne § 33 Abs 2 AVG) und antwortet dazwischen `offen`.
+  UG nicht. § 33 Abs 2 AVG betrifft Verfahrensfristen; ob bei einer materiell-rechtlichen Frist § 903 ABGB (Sonntag,
+  Feiertag) hilft, ist nicht entschieden, und zum Wochenende sagt die Entscheidung des BVwG nichts. Das Modell rechnet
+  beide Lesarten und antwortet dazwischen `offen`.
 * Ob ein Mangel schwer ist und ob er glaubhaft gemacht wurde, sind Wertungen; die Rechtsprechung dazu steht oben.
-* Ob die Stelle der Universität die Frist als verfahrensrechtlich oder materiellrechtlich versteht, ist nicht
-  entschieden; das Ergebnis am Wochenende bleibt deshalb `offen`.
 
 ## Nicht modelliert
 
@@ -97,7 +115,7 @@ hängen nicht an ihr.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 73, 76a, 79, 84 UG | `positive_nicht_anfechtbar`, `antrag_nach_vier_wochen`, `antritt_zaehlt_tabelle`, `einsicht_sechs_monate_frist`
+-- Modultabelle: §§ 46, 73, 76a, 79, 84 UG | `positive_nicht_anfechtbar`, `antrag_nach_vier_wochen`, `antritt_zaehlt_tabelle`, `einsicht_sechs_monate_frist`
 
 namespace AustrianLawLean.UG.Pruefungsverfahren
 
@@ -122,20 +140,32 @@ inductive Aufhebung where
   | offen
   deriving DecidableEq, Repr
 
-/-- Ab dem Studienjahr 2022/23 gilt die Fassung BGBl. I Nr. 93/2021 des § 79 Abs 1 (§ 143 Abs 76); davor war die
-    Antragsfrist kürzer (zwei Wochen, VwGH Ro 2014/10/0062). -/
+/-- Ab dem Studienjahr 2022/23 gilt die Fassung BGBl. I Nr. 93/2021 des § 79 Abs 1 (§ 143 Abs 76): vier Wochen. -/
 def fassungAbs1 : Datum := ⟨2022, 10, 1⟩
 
-/-- § 79 Abs 1 Satz 3: rechtzeitig innerhalb von vier Wochen ab Bekanntgabe der Beurteilung. Bis zum 28. Tag `ja`,
-    bei Ende an einem freien Tag danach `offen`, dann `nein`. Vor `fassungAbs1` und vor der Bekanntgabe `offen`.
+/-- Beginn der Fassung BGBl. I Nr. 129/2017 (§ 143 Abs 47): zwei Wochen. -/
+def fassungAbs1Alt : Datum := ⟨2017, 10, 1⟩
+
+/-- Reicht eine zweiwöchige Frist ab `bekanntgabe` in die Fristenunterbrechung im Frühjahr 2020? Grob: Bekanntgaben vom
+    2. März bis 30. April 2020. -/
+def fruehjahr2020 (bekanntgabe : Datum) : Bool := Datum.le ⟨2020, 3, 2⟩ bekanntgabe && Datum.le bekanntgabe ⟨2020, 4, 30⟩
+
+/-- § 79 Abs 1 Satz 3: rechtzeitig innerhalb der Frist ab Bekanntgabe der Beurteilung. `ablegung` ist der Prüfungstag;
+    danach richtet sich die Fassung: ab dem Studienjahr 2022/23 vier Wochen (28. Tag), davor zwei Wochen (BVwG
+    W227 2297002-1). `antrag` ist der Tag, an dem der Antrag bei der Universität einlangt. Bis zum letzten Tag `ja`, bei Ende an einem freien Tag danach `offen`, dann `nein`. Vor dem
+    1. Oktober 2017, für die Frist in die Unterbrechung 2020 hinein und bei unmöglicher Reihenfolge `offen`.
     * @key 20002128/p79/abs1/satz3 -/
-def antragFrist (bekanntgabe antrag : Datum) : Wertung :=
-  if Datum.lt bekanntgabe fassungAbs1 || Datum.lt antrag bekanntgabe then .offen
+def antragFrist (ablegung bekanntgabe antrag : Datum) : Wertung :=
+  if Datum.lt bekanntgabe ablegung || Datum.lt antrag bekanntgabe || Datum.lt ablegung fassungAbs1Alt then .offen
+  else if Datum.lt ablegung fassungAbs1 then
+    if fruehjahr2020 bekanntgabe then .offen
+    else rechtzeitigMitOderOhneVerschiebung (bekanntgabe.plusTage 14) antrag
   else rechtzeitigMitOderOhneVerschiebung (bekanntgabe.plusTage 28) antrag
 
 /-- § 79 Abs 1 Satz 1 und 2: Aufhebung einer Prüfung. `pruefung`: es geht um eine Prüfung, nicht um eine
     wissenschaftliche oder künstlerische Arbeit (VwGH Ro 2014/10/0061: ‚stellt seinem Wortlaut nach auf Prüfungen‘).
-    `antragsberechtigt`: Studierende oder Studierender, oder die Zulassung ist nach § 68 Abs 1 Z 3 erloschen.
+    `antragsberechtigt`: Studierende oder Studierender, oder die Zulassung ist nach § 68 Abs 1 Z 3 erloschen (bei
+    Prüfungen vor dem Studienjahr 2022/23 nennt die alte Fassung nur Studierende).
     * @key 20002128/p79/abs1/satz1
     * @key 20002128/p79/abs1/satz2 -/
 def aufhebung (pruefung negativ antragsberechtigt : Bool) (fristgerecht schwererMangel glaubhaft : Wertung) : Aufhebung :=
@@ -145,6 +175,13 @@ def aufhebung (pruefung negativ antragsberechtigt : Bool) (fristgerecht schwerer
     | .ja => .aufzuheben
     | .nein => .abzuweisen
     | .offen => .offen
+
+/-- § 46 Abs 2 Satz 1: Eine Beschwerde in Studienangelegenheiten, auch gegen den Bescheid über den Antrag nach § 79
+    Abs 1, ist bei dem Organ einzubringen, das den Bescheid erlassen hat. Außerhalb der Studienangelegenheiten sagt
+    Abs 2 nichts (`offen`).
+    * @key 20002128/p46/abs2/satz1 -/
+def beschwerdeBeimBescheidorgan (studienangelegenheit : Bool) : Wertung :=
+  if studienangelegenheit then .ja else .offen
 
 /-! ## Zählt der Antritt? -/
 
@@ -213,43 +250,58 @@ def protokollAufzubewahren (bekanntgabe tag : Datum) : Wertung :=
 def gruendeSchriftlich (negativ antrag : Bool) : Wertung :=
   if negativ && antrag then .ja else .offen
 
-/-- Erster Tag, für den § 79 Abs 5 in der heutigen Fassung sicher gilt: ab Wintersemester 2021/22 (§ 143 Abs 80),
-    die heutige Fassung nach der Kundmachung von BGBl. I Nr. 50/2024. -/
-def fassungAbs5 : Datum := ⟨2024, 5, 1⟩
+/-- Beginn des Wintersemesters 2021/22: ab dort gelten § 79 Abs 2, 4 und 5 in der Fassung BGBl. I Nr. 93/2021 (§ 143
+    Abs 80). -/
+def fassungAbs5 : Datum := ⟨2021, 10, 1⟩
+
+/-- Ab der Kundmachung von BGBl. I Nr. 50/2024 sind auch Fragen strukturierter mündlicher Prüfungen ausgenommen. -/
+def fassungSmp : Datum := ⟨2024, 5, 1⟩
 
 /-- § 79 Abs 5 Satz 1 (Prüfungen) und § 84 Abs 2 Satz 1 (Beurteilung wissenschaftlicher und künstlerischer Arbeiten):
     Einsicht, wenn sie innerhalb von sechs Monaten ab Bekanntgabe verlangt oder beantragt wird. Bis zum letzten Tag `ja`,
-    am Wochenende danach `offen`, dann `nein`. Vor `fassungAbs5` und vor der Bekanntgabe `offen`.
+    am Wochenende danach `offen`, dann `nein`. Bei Bekanntgabe vor dem Wintersemester 2021/22 und vor der Bekanntgabe
+    `offen`.
     * @key 20002128/p79/abs5/satz1
     * @key 20002128/p84/abs2/satz1 -/
 def einsicht (bekanntgabe verlangt : Datum) : Wertung :=
   if Datum.lt bekanntgabe fassungAbs5 || Datum.lt verlangt bekanntgabe then .offen
   else rechtzeitigMitOderOhneVerschiebung (bekanntgabe.plusMonate 6) verlangt
 
-/-- Art der Fragen einer Prüfung. -/
-inductive Fragenart where
+/-- Art der Unterlagen, auf die sich das Vervielfältigen und die Einsicht beziehen. -/
+inductive Unterlagen where
+  /-- Gewöhnliche Fragen einer Prüfung. -/
   | gewoehnlich
   | multipleChoice
   | strukturiertMuendlich
+  /-- Unterlagen zur Beurteilung einer wissenschaftlichen oder künstlerischen Arbeit (§ 84 Abs 2). -/
+  | arbeit
   deriving DecidableEq, Repr
 
-/-- § 79 Abs 5 Satz 3 und 4: Darf man die Unterlagen einer Prüfung vervielfältigen? Bei Multiple-Choice-Fragen und bei
-    Fragen strukturierter mündlicher Prüfungen samt Antwortmöglichkeiten nicht.
+/-- § 79 Abs 5 Satz 3 und 4, § 84 Abs 2 Satz 2: Darf man die Unterlagen vervielfältigen? `tag` ist der Tag, an dem man
+    es will; vor dem Wintersemester 2021/22 `offen`. Ausgenommen sind Multiple-Choice-Fragen und, seit Mai 2024, Fragen
+    strukturierter mündlicher Prüfungen samt Antwortmöglichkeiten.
     * @key 20002128/p79/abs5/satz3
     * @key 20002128/p79/abs5/satz4
     * @key 20002128/p84/abs2/satz2 -/
-def darfVervielfaeltigen : Fragenart → Bool
-  | .gewoehnlich => true
-  | .multipleChoice => false
-  | .strukturiertMuendlich => false
+def darfVervielfaeltigen (tag : Datum) (u : Unterlagen) : Wertung :=
+  if Datum.lt tag fassungAbs5 then .offen
+  else match u with
+    | .gewoehnlich => .ja
+    | .arbeit => .ja
+    | .multipleChoice => .nein
+    | .strukturiertMuendlich => if Datum.lt tag fassungSmp then .ja else .nein
 
-/-- § 79 Abs 5 Satz 4: Einsicht mit Mitteln der elektronischen Kommunikation ist bei denselben Fragen ausgenommen;
-    bei anderen regelt Abs 5 die Form der Einsicht nicht.
+/-- § 79 Abs 5 Satz 4: Einsicht mit Mitteln der elektronischen Kommunikation ist bei Multiple-Choice-Fragen und (seit Mai
+    2024) bei Fragen strukturierter mündlicher Prüfungen ausgenommen; im Übrigen regelt Abs 5 die Form der Einsicht
+    nicht (`offen`).
     * @key 20002128/p79/abs5/satz4 -/
-def elektronischeEinsicht : Fragenart → Wertung
-  | .gewoehnlich => .offen
-  | .multipleChoice => .nein
-  | .strukturiertMuendlich => .nein
+def elektronischeEinsicht (tag : Datum) (u : Unterlagen) : Wertung :=
+  if Datum.lt tag fassungAbs5 then .offen
+  else match u with
+    | .gewoehnlich => .offen
+    | .arbeit => .offen
+    | .multipleChoice => .nein
+    | .strukturiertMuendlich => if Datum.lt tag fassungSmp then .offen else .nein
 
 /-! ## Sätze und Beispiele -/
 
@@ -284,11 +336,29 @@ theorem einsicht_sechs_monate_frist :
 /-- Beispiele zur Vier-Wochen-Frist: Bekanntgabe Montag 1. März 2027, der 28. Tag ist Montag 29. März (Ostermontag,
     deshalb bis 30. März offen). -/
 example :
-    antragFrist ⟨2027, 3, 1⟩ ⟨2027, 3, 29⟩ = .ja ∧ antragFrist ⟨2027, 3, 1⟩ ⟨2027, 3, 30⟩ = .offen ∧
-    antragFrist ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ = .nein ∧ antragFrist ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = .offen ∧
-    antragFrist ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = .ja ∧ antragFrist ⟨2027, 1, 4⟩ ⟨2027, 2, 2⟩ = .nein ∧
-    antragFrist ⟨2022, 9, 30⟩ ⟨2022, 10, 3⟩ = .offen ∧ antragFrist ⟨2022, 10, 3⟩ ⟨2022, 10, 3⟩ = .ja ∧
-    antragFrist ⟨2022, 10, 1⟩ ⟨2022, 10, 3⟩ = .ja := by
+    antragFrist ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 29⟩ = .ja ∧
+    antragFrist ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 30⟩ = .offen ∧
+    antragFrist ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ = .nein ∧
+    antragFrist ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = .offen ∧
+    antragFrist ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ ⟨2027, 3, 2⟩ = .offen ∧
+    antragFrist ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = .ja ∧
+    antragFrist ⟨2027, 1, 4⟩ ⟨2027, 1, 4⟩ ⟨2027, 2, 2⟩ = .nein := by
+  decide +kernel
+
+/-- Beispiele zum Übergang: Prüfung am 20. September 2022, Bekanntgabe am 5. Oktober 2022, Antrag am 2. November 2022
+    ist verspätet; ab der Prüfung am 1. Oktober 2022 gelten vier Wochen. Unter der alten Fassung zwei Wochen. -/
+example :
+    antragFrist ⟨2022, 9, 20⟩ ⟨2022, 10, 5⟩ ⟨2022, 11, 2⟩ = .nein ∧
+    antragFrist ⟨2022, 9, 30⟩ ⟨2022, 10, 5⟩ ⟨2022, 11, 2⟩ = .nein ∧
+    antragFrist ⟨2022, 10, 1⟩ ⟨2022, 10, 5⟩ ⟨2022, 11, 2⟩ = .ja ∧
+    antragFrist ⟨2021, 10, 4⟩ ⟨2021, 11, 3⟩ ⟨2021, 11, 17⟩ = .ja ∧
+    antragFrist ⟨2021, 10, 4⟩ ⟨2021, 11, 3⟩ ⟨2021, 11, 18⟩ = .nein ∧
+    antragFrist ⟨2017, 9, 30⟩ ⟨2017, 10, 2⟩ ⟨2017, 10, 3⟩ = .offen ∧
+    antragFrist ⟨2017, 10, 1⟩ ⟨2017, 10, 2⟩ ⟨2017, 10, 3⟩ = .ja ∧
+    antragFrist ⟨2020, 3, 1⟩ ⟨2020, 3, 1⟩ ⟨2020, 3, 3⟩ = .ja ∧
+    antragFrist ⟨2020, 3, 2⟩ ⟨2020, 3, 2⟩ ⟨2020, 3, 3⟩ = .offen ∧
+    antragFrist ⟨2020, 4, 30⟩ ⟨2020, 4, 30⟩ ⟨2020, 5, 4⟩ = .offen ∧
+    antragFrist ⟨2020, 5, 1⟩ ⟨2020, 5, 1⟩ ⟨2020, 5, 4⟩ = .ja := by
   decide +kernel
 
 /-- Beispiele zur Aufhebung: jeder Ausgang. -/
@@ -303,6 +373,7 @@ example :
 example :
     abzubrechen true .nein = .ja ∧ abzubrechen true .ja = .offen ∧ abzubrechen true .offen = .offen ∧
     abzubrechen false .nein = .offen ∧ zutrittMindestens 30 12 = 12 ∧ zutrittMindestens 5 12 = 5 ∧
+    beschwerdeBeimBescheidorgan true = .ja ∧ beschwerdeBeimBescheidorgan false = .offen ∧
     gruendeSchriftlich true true = .ja ∧ gruendeSchriftlich true false = .offen ∧ gruendeSchriftlich false true = .offen := by
   decide
 
@@ -316,16 +387,24 @@ example :
 /-- Beispiele zur Einsicht: vor der Fassung `offen`, am ersten Tag der Fassung gerechnet; vor der Bekanntgabe `offen`;
     Ende am Sonntag (11. Juli 2027) bis Montag offen. -/
 example :
-    einsicht ⟨2024, 4, 30⟩ ⟨2024, 8, 1⟩ = .offen ∧ einsicht ⟨2024, 5, 1⟩ ⟨2024, 8, 1⟩ = .ja ∧
+    einsicht ⟨2021, 9, 30⟩ ⟨2021, 11, 1⟩ = .offen ∧ einsicht ⟨2021, 10, 1⟩ ⟨2021, 11, 1⟩ = .ja ∧
+    einsicht ⟨2024, 4, 30⟩ ⟨2024, 8, 1⟩ = .ja ∧
     einsicht ⟨2027, 1, 11⟩ ⟨2027, 1, 10⟩ = .offen ∧ einsicht ⟨2027, 1, 11⟩ ⟨2027, 7, 11⟩ = .ja := by
   decide +kernel
 
-/-- Beispiele zum Vervielfältigen und zur elektronischen Einsicht. -/
+/-- Beispiele zum Vervielfältigen und zur elektronischen Einsicht, vor und nach Mai 2024. -/
 example :
-    darfVervielfaeltigen .gewoehnlich = true ∧ darfVervielfaeltigen .multipleChoice = false ∧
-    darfVervielfaeltigen .strukturiertMuendlich = false ∧ elektronischeEinsicht .gewoehnlich = .offen ∧
-    elektronischeEinsicht .multipleChoice = .nein ∧ elektronischeEinsicht .strukturiertMuendlich = .nein := by
-  decide
+    darfVervielfaeltigen ⟨2027, 1, 1⟩ .gewoehnlich = .ja ∧ darfVervielfaeltigen ⟨2027, 1, 1⟩ .arbeit = .ja ∧
+    darfVervielfaeltigen ⟨2027, 1, 1⟩ .multipleChoice = .nein ∧
+    darfVervielfaeltigen ⟨2024, 4, 30⟩ .strukturiertMuendlich = .ja ∧
+    darfVervielfaeltigen ⟨2024, 5, 1⟩ .strukturiertMuendlich = .nein ∧
+    darfVervielfaeltigen ⟨2021, 9, 30⟩ .gewoehnlich = .offen ∧ darfVervielfaeltigen ⟨2021, 10, 1⟩ .gewoehnlich = .ja ∧
+    elektronischeEinsicht ⟨2027, 1, 1⟩ .gewoehnlich = .offen ∧ elektronischeEinsicht ⟨2027, 1, 1⟩ .arbeit = .offen ∧
+    elektronischeEinsicht ⟨2027, 1, 1⟩ .multipleChoice = .nein ∧
+    elektronischeEinsicht ⟨2024, 4, 30⟩ .strukturiertMuendlich = .offen ∧
+    elektronischeEinsicht ⟨2024, 5, 1⟩ .strukturiertMuendlich = .nein ∧
+    elektronischeEinsicht ⟨2021, 9, 30⟩ .multipleChoice = .offen ∧ elektronischeEinsicht ⟨2021, 10, 1⟩ .multipleChoice = .nein := by
+  decide +kernel
 
 /-- Randbeispiel: Einsicht schon am Tag der Bekanntgabe. -/
 example : einsicht ⟨2027, 1, 12⟩ ⟨2027, 1, 12⟩ = .ja := by

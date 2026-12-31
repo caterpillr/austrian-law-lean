@@ -60,8 +60,8 @@ theorem ug_einsicht_drei_monate :
     2027, am 12. Juli rechtzeitig, am 13. nicht. -/
 theorem ug_pruefung_vier_wochen :
     dauer .pruefungAufhebung = .wochen 4 ∧ dauer .einsichtBeurteilung = .monate 6 ∧
-    AustrianLawLean.UG.Pruefungsverfahren.antragFrist ⟨2027, 1, 11⟩ ⟨2027, 2, 8⟩ = .ja ∧
-    AustrianLawLean.UG.Pruefungsverfahren.antragFrist ⟨2027, 1, 11⟩ ⟨2027, 2, 9⟩ = .nein ∧
+    AustrianLawLean.UG.Pruefungsverfahren.antragFrist ⟨2027, 1, 11⟩ ⟨2027, 1, 11⟩ ⟨2027, 2, 8⟩ = .ja ∧
+    AustrianLawLean.UG.Pruefungsverfahren.antragFrist ⟨2027, 1, 11⟩ ⟨2027, 1, 11⟩ ⟨2027, 2, 9⟩ = .nein ∧
     AustrianLawLean.UG.Pruefungsverfahren.einsicht ⟨2027, 1, 12⟩ ⟨2027, 7, 12⟩ = .ja ∧
     AustrianLawLean.UG.Pruefungsverfahren.einsicht ⟨2027, 1, 12⟩ ⟨2027, 7, 13⟩ = .nein := by
   decide +kernel

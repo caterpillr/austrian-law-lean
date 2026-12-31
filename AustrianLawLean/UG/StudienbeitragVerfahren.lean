@@ -1,4 +1,4 @@
-import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.UG.Studienbeitrag
 
 /-!
@@ -44,7 +44,14 @@ Stand 31. Dezember 2026. Die Änderung des § 91 Abs 1 Z 3 und 4 durch BGBl. I N
 
 VwGH, Rechtssatz (31. Dezember 2026): RS 2011/10/0179 (9. 12. 2013) sieht die Frist für den Antrag auf Rückzahlung
 nach § 2b Abs 3 StubeiV 2004 (Vorgängerverordnung) als materiellrechtlich an. Auf die heutige Verordnung ist das nicht
-ohne Weiteres übertragen; das Modell gibt nur den Tag aus und rechnet keine Verschiebung.
+ohne Weiteres übertragen (siehe Annahmen).
+
+## Spannungen
+
+* **Stichtag der Beurlaubung:** § 92 Abs 5 Satz 2 UG verlangt für die Rückerstattung nur, dass die Beurlaubung mehr
+  als die Hälfte des Semesters umfasst. § 4 Abs 8 Satz 2 Studienbeitragsverordnung sagt, sie habe „daher“ bis zum
+  30. November oder 30. April zu erfolgen. Ob der Stichtag eine eigene Voraussetzung ist oder nur die Hälfte
+  erläutert, ist mit dem Text nicht entschieden; bei späterer Beurlaubung sagt das Modell `offen`.
 
 ## Befunde
 
@@ -55,6 +62,12 @@ ohne Weiteres übertragen; das Modell gibt nur den Tag aus und rechnet keine Ver
 
 ## Annahmen
 
+* § 92 Abs 1 UG erlässt den Beitrag „insbesondere“ in den aufgezählten Fällen. Gerechnet sind nur die aufgezählten
+  Gründe (und die der Verordnung); `zuZahlen` in `AustrianLawLean.UG.Studienbeitrag` setzt voraus, dass kein anderer
+  Grund besteht.
+* Die Antragsfrist des § 4 Abs 8 Satz 3 wird als materiellrechtlich behandelt (verspätet: `nein`), wie der VwGH zur
+  Vorgängerverordnung entschieden hat. Fällt ihr Ende auf ein Wochenende oder einen Feiertag, ist der Antrag bis zum
+  nächsten Werktag `offen`.
 * Die Dauer des Zeitraums der Beurlaubung im Verhältnis zum Semester ohne lehrveranstaltungsfreie Zeit ist eine
   Eingabe (mehr als die Hälfte oder nicht).
 
@@ -81,6 +94,8 @@ namespace AustrianLawLean.UG.StudienbeitragVerfahren
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.UG.Studium (Semesterart Tag)
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 
 /-! ## Vorgesehene Studienzeit (§ 91 Abs 1) -/
 
@@ -125,16 +140,27 @@ def anzahlBeitraege (zulassungen : Nat) : Nat := min zulassungen 1
 def nachzahlung (erlassWegenAusland imAuslandGewesen : Bool) : Wertung :=
   if erlassWegenAusland && !imAuslandGewesen then .ja else .offen
 
+/-- Folge falscher oder unvollständiger Angaben für die Höhe des Beitrags. -/
+inductive Zuschlag where
+  /-- Der doppelte Beitrag in Cent ist zu entrichten. -/
+  | doppelt (cent : Nat)
+  /-- Keine falschen oder unvollständigen Angaben, oder kein Verschulden: § 92 Abs 4 verdoppelt nicht. -/
+  | keineVerdopplung
+  | offen
+  deriving DecidableEq, Repr
+
 /-- § 92 Abs 4: Bei schuldhaft durch falsche oder unvollständige Angaben erreichtem Erlass ist der doppelte Beitrag
     zu entrichten. `beitrag`: der Studienbeitrag des Semesters in Cent. Ist das Verschulden offen, ist es der Betrag
-    auch.
+    auch. `falscheAngaben` heißt: Der Erlass wurde durch unwahre oder unvollständige Angaben maßgebender
+    Tatsachen veranlasst oder erschlichen.
     * @key 20002128/p92/abs4/satz1
     * @key 20002128/p92/abs4/satz2 -/
-def beitragNachFalschangabe (falscheAngaben : Bool) (schuldhaft : Wertung) (beitrag : Nat) : Option Nat :=
-  if !falscheAngaben then none
+def beitragNachFalschangabe (falscheAngaben : Bool) (schuldhaft : Wertung) (beitrag : Nat) : Zuschlag :=
+  if !falscheAngaben then .keineVerdopplung
   else match schuldhaft with
-    | .ja => some (2 * beitrag)
-    | _ => none
+    | .ja => .doppelt (2 * beitrag)
+    | .nein => .keineVerdopplung
+    | .offen => .offen
 
 /-- § 4 Abs 8 Satz 2 Studienbeitragsverordnung: letzter Tag der Beurlaubung, ab der die Rückerstattung möglich ist.
     * @key 20010724/p4/abs8/satz2 -/
@@ -142,21 +168,30 @@ def beurlaubungBisFuerRueckerstattung : Semesterart → Tag
   | .winter => ⟨11, 30⟩
   | .sommer => ⟨4, 30⟩
 
+/-- § 4 Abs 8 Satz 3 Studienbeitragsverordnung: rechnerisch letzter Tag für den Antrag. `jahr` ist das Jahr, in dem
+    das Semester beginnt: Wintersemester 2027/28 ist `.winter 2027` und endet mit 29. Februar 2028.
+    * @key 20010724/p4/abs8/satz3 -/
+def antragsEndeBeurlaubung (s : Semesterart) (jahr : Nat) : Datum :=
+  match s with
+  | .winter => ⟨jahr + 1, 2, Datum.tageImMonat (jahr + 1) 2⟩
+  | .sommer => ⟨jahr, 9, 30⟩
+
+/-- § 4 Abs 8 Satz 3: Ist der Antrag am Tag `tag` rechtzeitig? Ende am Wochenende oder Feiertag: bis zum nächsten
+    Werktag `offen`. -/
+def antragBeurlaubungRechtzeitig (s : Semesterart) (jahr : Nat) (tag : Datum) : Wertung :=
+  rechtzeitigMitOderOhneVerschiebung (antragsEndeBeurlaubung s jahr) tag
+
 /-- § 92 Abs 5 Satz 2 UG mit § 4 Abs 8 Studienbeitragsverordnung: Rückerstattung eines bezahlten Beitrags nach
     Beurlaubung während des Semesters. `unvorhergesehen`: der Beurlaubungsgrund trat unvorhergesehen und unabwendbar
     ein. `mehrAlsDieHaelfte`: die Beurlaubung umfasst mehr als die Hälfte des Semesters ohne lehrveranstaltungsfreie
-    Zeit. `bisStichtag`: die Beurlaubung erfolgte bis zum Stichtag der Verordnung.
+    Zeit. `bisStichtag`: die Beurlaubung erfolgte bis zum Stichtag der Verordnung. `fristgerecht`: der Antrag kam
+    rechtzeitig (`antragBeurlaubungRechtzeitig`).
     * @key 20002128/p92/abs5/satz2
     * @key 20010724/p4/abs8/satz1 -/
-def rueckerstattungNachBeurlaubung (antrag bezahlt : Bool) (unvorhergesehen : Wertung) (mehrAlsDieHaelfte bisStichtag : Bool) :
-    Wertung :=
+def rueckerstattungNachBeurlaubung (antrag bezahlt : Bool) (unvorhergesehen : Wertung) (mehrAlsDieHaelfte bisStichtag : Bool)
+    (fristgerecht : Wertung) : Wertung :=
   if !antrag || !bezahlt || !mehrAlsDieHaelfte then .nein
-  else Wertung.und unvorhergesehen (if bisStichtag then .ja else .offen)
-
-/-- § 4 Abs 8 Satz 3 Studienbeitragsverordnung: Antrag auf diese Rückerstattung bis 28. oder 29. Februar (Winter) und
-    bis 30. September (Sommer), wie in § 4 Abs 7.
-    * @key 20010724/p4/abs8/satz3 -/
-def antragRueckerstattungBeurlaubungBis (s : Semesterart) : Tag := AustrianLawLean.UG.Studienbeitrag.rueckerstattungAntragBis s
+  else Wertung.und fristgerecht (Wertung.und unvorhergesehen (if bisStichtag then .ja else .offen))
 
 /-- § 92 Abs 5a: Rückerstattung bei erfüllter Vereinbarung über die Studienleistung, wenn diese sie vorsieht.
     * @key 20002128/p92/abs5a -/
@@ -168,9 +203,11 @@ def rueckerstattungNachVereinbarung (antrag bezahlt verpflichtungenErfuellt vere
     * @key 20002128/p92/abs6/satz4 -/
 def befreiungAbs6 (staatInVerordnung : Bool) : Wertung := if staatInVerordnung then .offen else .nein
 
-/-- § 92 Abs 6 Satz 3: Das Rektorat hat binnen vier Wochen ab Antragstellung zu entscheiden. `tage` seit dem Antrag.
+/-- § 92 Abs 6 Satz 3: Das Rektorat hat binnen vier Wochen ab Antragstellung zu entscheiden. Ist diese Frist am Tag
+    `tag` abgelaufen? Vor dem Antrag sowie zwischen einem Ende am Wochenende und dem nächsten Werktag `offen`.
     * @key 20002128/p92/abs6/satz3 -/
-def befreiungsfristAbgelaufen (tage : Nat) : Bool := decide (28 < tage)
+def befreiungsfristAbgelaufen (antrag tag : Datum) : Wertung :=
+  if tag.lt antrag then .offen else Wertung.nicht (rechtzeitigMitOderOhneVerschiebung (antrag.plusTage 28) tag)
 
 /-! ## Dauer eines Erlasses (§ 4 Abs 4 Studienbeitragsverordnung) -/
 
@@ -196,12 +233,12 @@ def erlassLaengstensSemester : Erlassdauergrund → Option Nat
 
 /-- Befund: Wird nach dem Stichtag beurlaubt, ist die Rückerstattung im Modell nicht sicher, auch wenn die Hälfte
     erreicht wäre. -/
-theorem beurlaubung_spaet_nicht_sicher (u : Wertung) : rueckerstattungNachBeurlaubung true true u true false ≠ .ja := by
+theorem beurlaubung_spaet_nicht_sicher (u : Wertung) : rueckerstattungNachBeurlaubung true true u true false .ja ≠ .ja := by
   cases u <;> decide
 
 /-- Befund: Schuldhaft falsche Angaben verdoppeln den Beitrag. -/
 theorem falschangabe_doppelt :
-    beitragNachFalschangabe true .ja AustrianLawLean.UG.Studienbeitrag.beitragStandardCent = some 72672 := by
+    beitragNachFalschangabe true .ja AustrianLawLean.UG.Studienbeitrag.beitragStandardCent = .doppelt 72672 := by
   decide
 
 /-- Befund: Ein Bachelorstudium mit 180 ECTS hat sechs Semester. -/
@@ -220,26 +257,45 @@ example :
 /-- Beispiele zur Nachzahlung, Falschangabe, Rückerstattung. -/
 example :
     nachzahlung true false = .ja ∧ nachzahlung true true = .offen ∧ nachzahlung false false = .offen ∧
-    beitragNachFalschangabe false .ja 36336 = none ∧ beitragNachFalschangabe true .offen 36336 = none ∧
-    beitragNachFalschangabe true .nein 36336 = none ∧
-    rueckerstattungNachBeurlaubung true true .ja true true = .ja ∧
-    rueckerstattungNachBeurlaubung true true .nein true true = .nein ∧
-    rueckerstattungNachBeurlaubung true true .offen true true = .offen ∧
-    rueckerstattungNachBeurlaubung true true .ja false true = .nein ∧
-    rueckerstattungNachBeurlaubung true false .ja true true = .nein ∧
-    rueckerstattungNachBeurlaubung false true .ja true true = .nein ∧
-    rueckerstattungNachBeurlaubung true true .ja true false = .offen ∧
+    beitragNachFalschangabe false .ja 36336 = .keineVerdopplung ∧ beitragNachFalschangabe true .offen 36336 = .offen ∧
+    beitragNachFalschangabe true .nein 36336 = .keineVerdopplung ∧
+    rueckerstattungNachBeurlaubung true true .ja true true .ja = .ja ∧
+    rueckerstattungNachBeurlaubung true true .nein true true .ja = .nein ∧
+    rueckerstattungNachBeurlaubung true true .offen true true .ja = .offen ∧
+    rueckerstattungNachBeurlaubung true true .ja false true .ja = .nein ∧
+    rueckerstattungNachBeurlaubung true false .ja true true .ja = .nein ∧
+    rueckerstattungNachBeurlaubung false true .ja true true .ja = .nein ∧
+    rueckerstattungNachBeurlaubung true true .ja true false .ja = .offen ∧
+    rueckerstattungNachBeurlaubung true true .ja true true .nein = .nein ∧
+    rueckerstattungNachBeurlaubung true true .ja true true .offen = .offen ∧
     rueckerstattungNachVereinbarung true true true true = true ∧ rueckerstattungNachVereinbarung true true true false = false ∧
     rueckerstattungNachVereinbarung true true false true = false ∧ rueckerstattungNachVereinbarung true false true true = false ∧
     rueckerstattungNachVereinbarung false true true true = false ∧
-    befreiungAbs6 true = .offen ∧ befreiungAbs6 false = .nein ∧ befreiungsfristAbgelaufen 28 = false ∧
-    befreiungsfristAbgelaufen 29 = true := by
+    befreiungAbs6 true = .offen ∧ befreiungAbs6 false = .nein := by
   decide
+
+/-- Beispiele zu den Fristen: Antrag auf Befreiung am Montag, 1. März 2027 (vier Wochen bis 29. März, Ostermontag);
+    Antrag auf Rückerstattung für das Wintersemester 2027/28 bis 29. Februar 2028, für 2028/29 bis 28. Februar 2029,
+    für das Sommersemester 2028 bis 30. September 2028 (Samstag). -/
+example :
+    befreiungsfristAbgelaufen ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = .offen ∧
+    befreiungsfristAbgelaufen ⟨2027, 3, 1⟩ ⟨2027, 3, 29⟩ = .nein ∧
+    befreiungsfristAbgelaufen ⟨2027, 3, 1⟩ ⟨2027, 3, 30⟩ = .offen ∧
+    befreiungsfristAbgelaufen ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ = .ja ∧
+    befreiungsfristAbgelaufen ⟨2027, 4, 1⟩ ⟨2027, 4, 29⟩ = .nein ∧
+    befreiungsfristAbgelaufen ⟨2027, 4, 1⟩ ⟨2027, 4, 30⟩ = .ja ∧
+    antragsEndeBeurlaubung .winter 2027 = ⟨2028, 2, 29⟩ ∧ antragsEndeBeurlaubung .winter 2028 = ⟨2029, 2, 28⟩ ∧
+    antragsEndeBeurlaubung .sommer 2028 = ⟨2028, 9, 30⟩ ∧
+    antragBeurlaubungRechtzeitig .winter 2027 ⟨2028, 2, 29⟩ = .ja ∧
+    antragBeurlaubungRechtzeitig .winter 2027 ⟨2028, 3, 1⟩ = .nein ∧
+    antragBeurlaubungRechtzeitig .sommer 2028 ⟨2028, 9, 30⟩ = .ja ∧
+    antragBeurlaubungRechtzeitig .sommer 2028 ⟨2028, 10, 2⟩ = .offen ∧
+    antragBeurlaubungRechtzeitig .sommer 2028 ⟨2028, 10, 3⟩ = .nein := by
+  decide +kernel
 
 /-- Beispiele zu den Stichtagen und zur Dauer des Erlasses. -/
 example :
     beurlaubungBisFuerRueckerstattung .winter = ⟨11, 30⟩ ∧ beurlaubungBisFuerRueckerstattung .sommer = ⟨4, 30⟩ ∧
-    antragRueckerstattungBeurlaubungBis .winter = ⟨2, 28⟩ ∧ antragRueckerstattungBeurlaubungBis .sommer = ⟨9, 30⟩ ∧
     erlassLaengstensSemester .gehindertOderBeihilfe = some 2 ∧ erlassLaengstensSemester .behinderung = none ∧
     erlassLaengstensSemester .anderer = some 1 := by
   decide

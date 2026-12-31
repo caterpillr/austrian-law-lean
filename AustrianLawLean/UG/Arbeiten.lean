@@ -88,22 +88,24 @@ inductive Arbeitsform where
   | dissertation
   deriving DecidableEq, Repr
 
-/-- § 81 Abs 1 Satz 1 und 2, § 82 Abs 1, § 83 Abs 1 Satz 1: Die zulässigen Formen der Arbeit. Ein anderer
-    gleichwertiger Nachweis ist nur in besonders berufsorientierten Studien zulässig, die kein Lehramt sind, und nur,
-    wenn das Curriculum ihn vorsieht (`ersatzImCurriculum`).
+/-- § 81 Abs 1 Satz 1 und 2, § 82 Abs 1, § 83 Abs 1 Satz 1: Ist diese Form der Arbeit zulässig? Ein anderer
+    gleichwertiger Nachweis braucht eine Vorschrift im Curriculum (`ersatzImCurriculum`), kein Lehramtsstudium und ein
+    besonders berufsorientiertes Studium (Wertung).
     * @key 20002128/p81/abs1/satz1
     * @key 20002128/p81/abs1/satz2
     * @key 20002128/p82/abs1/satz1
     * @key 20002128/p82/abs1/satz2
     * @key 20002128/p83/abs1/satz1 -/
-def formen (s : Studium) (lehramt ersatzImCurriculum : Bool) (besondersBerufsorientiert : Wertung) : List Arbeitsform :=
-  match s with
-  | .diplomOderMaster =>
-      if ersatzImCurriculum && !lehramt && besondersBerufsorientiert = .ja then
-        [.diplomOderMasterarbeit, .gleichwertigerNachweis]
-      else [.diplomOderMasterarbeit]
-  | .kuenstlerisch => [.kuenstlerischeArbeit, .wissenschaftlicheStattKuenstlerische]
-  | .doktorat => [.dissertation]
+def formZulaessig (s : Studium) (f : Arbeitsform) (lehramt ersatzImCurriculum : Bool)
+    (besondersBerufsorientiert : Wertung) : Wertung :=
+  match s, f with
+  | .diplomOderMaster, .diplomOderMasterarbeit => .ja
+  | .diplomOderMaster, .gleichwertigerNachweis =>
+      if !ersatzImCurriculum || lehramt then .nein else besondersBerufsorientiert
+  | .kuenstlerisch, .kuenstlerischeArbeit => .ja
+  | .kuenstlerisch, .wissenschaftlicheStattKuenstlerische => .ja
+  | .doktorat, .dissertation => .ja
+  | _, _ => .nein
 
 /-- § 82 Abs 2 Satz 1 und 2: Die künstlerische Arbeit braucht neben dem künstlerischen Teil einen schriftlichen Teil,
     der ihn erläutert.
@@ -126,13 +128,15 @@ def gemeinsameBearbeitung (mehrere : Bool) (gesondertBeurteilbar : Wertung) : We
   if mehrere then gesondertBeurteilbar else .ja
 
 /-- § 81 Abs 3 Satz 2: Braucht das Thema Geld- oder Sachmittel der Universität, ist die Vergabe nur zulässig, wenn die
-    Leiterin oder der Leiter der Einrichtung informiert wurde und die Vergabe nicht binnen eines Monats wegen
-    wesentlicher Beeinträchtigung untersagt. `monatVerstrichen`: seit der Information ist der Monat abgelaufen. Ohne
-    Bedarf an Mitteln sagt Satz 2 nichts (`offen`).
+    Leiterin oder der Leiter der Einrichtung informiert wurde und sie nicht binnen eines Monats wegen einer wesentlichen
+    Beeinträchtigung des Lehr- und Forschungsbetriebes untersagt hat. `binnenEinesMonats`: die Untersagung kam
+    rechtzeitig; `monatVerstrichen`: seit der Information ist der Monat abgelaufen. Ohne Bedarf an Mitteln sagt Satz 2
+    nichts (`offen`).
     * @key 20002128/p81/abs3/satz2 -/
-def mittelVergabe (brauchtMittel informiert untersagt monatVerstrichen : Bool) : Wertung :=
+def mittelVergabe (brauchtMittel informiert untersagt wegenWesentlicherBeeintraechtigung binnenEinesMonats
+    monatVerstrichen : Bool) : Wertung :=
   if !brauchtMittel then .offen
-  else if !informiert || untersagt then .nein
+  else if !informiert || (untersagt && wegenWesentlicherBeeintraechtigung && binnenEinesMonats) then .nein
   else if monatVerstrichen then .ja else .offen
 
 /-! ## Veröffentlichung (§ 86) -/
@@ -206,12 +210,18 @@ theorem thema_in_sechs_monaten : themaZulaessig false .nein = .nein ∧ themaZul
 
 /-- Beispiele zu den Formen der Arbeit. -/
 example :
-    formen .diplomOderMaster false true .ja = [.diplomOderMasterarbeit, .gleichwertigerNachweis] ∧
-    formen .diplomOderMaster true true .ja = [.diplomOderMasterarbeit] ∧
-    formen .diplomOderMaster false false .ja = [.diplomOderMasterarbeit] ∧
-    formen .diplomOderMaster false true .offen = [.diplomOderMasterarbeit] ∧
-    formen .kuenstlerisch false false .nein = [.kuenstlerischeArbeit, .wissenschaftlicheStattKuenstlerische] ∧
-    formen .doktorat false false .nein = [.dissertation] := by
+    formZulaessig .diplomOderMaster .diplomOderMasterarbeit false false .nein = .ja ∧
+    formZulaessig .diplomOderMaster .gleichwertigerNachweis false true .ja = .ja ∧
+    formZulaessig .diplomOderMaster .gleichwertigerNachweis false true .offen = .offen ∧
+    formZulaessig .diplomOderMaster .gleichwertigerNachweis false true .nein = .nein ∧
+    formZulaessig .diplomOderMaster .gleichwertigerNachweis true true .ja = .nein ∧
+    formZulaessig .diplomOderMaster .gleichwertigerNachweis false false .ja = .nein ∧
+    formZulaessig .diplomOderMaster .dissertation false true .ja = .nein ∧
+    formZulaessig .kuenstlerisch .kuenstlerischeArbeit false false .nein = .ja ∧
+    formZulaessig .kuenstlerisch .wissenschaftlicheStattKuenstlerische false false .nein = .ja ∧
+    formZulaessig .kuenstlerisch .diplomOderMasterarbeit false false .nein = .nein ∧
+    formZulaessig .doktorat .dissertation false false .nein = .ja ∧
+    formZulaessig .doktorat .diplomOderMasterarbeit false false .nein = .nein := by
   decide
 
 /-- Beispiele zu Vollständigkeit, Thema, gemeinsamer Arbeit und Mitteln. -/
@@ -220,9 +230,10 @@ example :
     kuenstlerischeArbeitVollstaendig true false true = false ∧ kuenstlerischeArbeitVollstaendig true true false = false ∧
     themaZulaessig true .ja = .nein ∧ themaZulaessig false .offen = .offen ∧
     gemeinsameBearbeitung false .nein = .ja ∧ gemeinsameBearbeitung true .nein = .nein ∧ gemeinsameBearbeitung true .ja = .ja ∧
-    mittelVergabe false false false false = .offen ∧ mittelVergabe true false false true = .nein ∧
-    mittelVergabe true true true true = .nein ∧ mittelVergabe true true false true = .ja ∧
-    mittelVergabe true true false false = .offen := by
+    mittelVergabe false false false false false false = .offen ∧ mittelVergabe true false false false false true = .nein ∧
+    mittelVergabe true true true true true true = .nein ∧ mittelVergabe true true true true true false = .nein ∧
+    mittelVergabe true true true false true true = .ja ∧ mittelVergabe true true true true false true = .ja ∧
+    mittelVergabe true true false false false true = .ja ∧ mittelVergabe true true false false false false = .offen := by
   decide
 
 /-- Beispiele zur Sperre und zu ihrem Ende. -/

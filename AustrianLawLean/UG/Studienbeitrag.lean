@@ -103,7 +103,8 @@ Semester eines früheren Studiums bei einem Wechsel angerechnet werden (die Stud
 regelt das), ist hier nicht modelliert; der Aufrufer gibt die zählende Semesterzahl vor. (2) Die
 Staatsangehörigkeit ist als `Gruppe` übergeben. (3) Der Erlass nach § 92 Abs 1 ist ein Anspruch auf
 Antrag; das Modell sagt nur, dass er zusteht (`erlassAufAntrag`), nicht, dass er schon ausgesprochen
-ist.
+ist. (4) § 92 Abs 1 erlässt den Beitrag „insbesondere“ in den aufgezählten Fällen: `zuZahlen` rechnet nur die
+aufgezählten Gründe und die der Studienbeitragsverordnung und setzt voraus, dass kein anderer Grund besteht.
 
 ## Nicht modelliert
 

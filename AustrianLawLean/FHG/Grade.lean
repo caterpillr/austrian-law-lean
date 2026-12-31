@@ -46,6 +46,10 @@ Einzelentscheidungen, nicht verwertet).
 * **VwGH 2013/10/0140** (22. 10. 2013, ECLI:AT:VWGH:2013:2013100140.X01, `FHStG` früherer Fassung): zur Zulassung zum Doktoratsstudium nach
   § 64 Abs 4 UG: Die fachlich in Frage kommenden Fachhochschul-Master- und Diplomstudiengänge gehören zur ersten Gruppe der Studien, für die
   keine Gleichwertigkeit festzustellen ist. Das hängt am Zulassungsrecht der Universität und ist nicht modelliert.
+* **VwGH Ro 2025/10/0032** (16. 6. 2026) entscheidet zum UG (§ 90 Abs 2), dass auch nach rechtskräftiger Abweisung kein
+  weiteres Nostrifizierungsverfahren an einer anderen Universität stattfindet. § 6 Abs 7 FHG hat denselben Wortlaut
+  („gleichzeitig oder nach der Zurückziehung“), für das FHG ist das aber nicht entschieden. Eine Abweisung ist in
+  `antragZulaessig` hier keine Eingabe.
 
 ## Befunde
 

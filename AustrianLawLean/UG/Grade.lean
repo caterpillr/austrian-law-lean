@@ -52,6 +52,15 @@ BVwG zur heutigen Fassung:
 
 Das Modell übernimmt diese Schwelle nicht als Regel: Ob ein Grad durch ein Plagiat erschlichen wurde, bleibt Wertung.
 
+## Spannungen
+
+* **§ 73 neben § 89.** **Art:** Ergänzung. **Wortlaut:** § 73 Abs 1 Z 2 verpflichtet, eine erschlichene Beurteilung für
+  nichtig zu erklären, und nennt keine Zeitgrenze; § 89 Abs 2 begrenzt nur die Aufhebung des Verleihungsbescheids wegen
+  eines Plagiats. **Rechtsprechung:** BVwG W227 2280011-1 und W128 2280076-1 (25. 3. 2025) sprechen beides getrennt aus,
+  beide zu Dissertationen, für die die Grenze nicht gilt. Eine Satzung (zitiert in BVwG W224 2319494-1) sieht nach der
+  Nichtigerklärung den Widerruf vor; das Gesetz sagt das nicht. **Modell:** `widerruf` rechnet nur § 89; was die
+  nichtige Beurteilung für einen Titel bedeutet, dessen Aufhebung nach zehn Jahren unzulässig ist, bleibt offen.
+
 ## Befunde
 
 * **Zehnjahresgrenze nur beim Plagiat (`zehnjahresgrenze_nur_plagiat`, `dissertation_ohne_grenze`):** Die Grenze gilt
@@ -61,14 +70,22 @@ Das Modell übernimmt diese Schwelle nicht als Regel: Ob ein Grad durch ein Plag
 
 ## Annahmen
 
-* Ob gefälschte Zeugnisse oder Urkunden vorliegen, ob ein Fehlverhalten schwerwiegend ist und ob der Grad dadurch
-  erschlichen wurde, sind Wertungen.
+* Ob gefälschte Zeugnisse oder Urkunden vorliegen, ob ein Fehlverhalten nach § 2a Abs 3 Z 2 bis 5 HS-QSG vorliegt und
+  schwerwiegend ist und ob der Grad dadurch erschlichen wurde, sind Wertungen; die Eingaben fassen das zusammen.
+* Ein Fachzusatz (etwa „Dr. med. univ.“) und der geschlechtsspezifische Zusatz nach § 88 Abs 1 ändern die Stellung
+  nicht. Wie ein Grad mit der Beisetzung „(FH)“ steht, sagt § 6 Abs 2 FHG nicht (dort nur: ohne den Zusatz darf er nicht
+  geführt werden); das Modell macht dazu keine eigene Aussage.
 
 ## Nicht modelliert
 
 * @nicht-modelliert 20007384/p2a/abs1: Umschreibung der Integrität, keine Rechtsfolge für einen Fall.
 * @nicht-modelliert 20007384/p2a/abs2: Gute wissenschaftliche Praxis; § 89 verweist nur auf Abs 3 Z 2 bis 5.
+* @nicht-modelliert 20007384/p2a/abs3/satz1: Einleitung der Aufzählung.
 * @nicht-modelliert 20007384/p2a/abs3/z1: Behinderung anderer, von § 89 Abs 1 nicht erfasst.
+* @nicht-modelliert 20007384/p2a/abs3/z2: Unerlaubte Hilfsmittel; ob ein Verhalten darunter fällt, ist Wertung der Eingabe.
+* @nicht-modelliert 20007384/p2a/abs3/z3: Ghostwriting; ob ein Verhalten darunter fällt, ist Wertung der Eingabe.
+* @nicht-modelliert 20007384/p2a/abs3/z4: Plagiat; ob ein Verhalten darunter fällt, ist Wertung der Eingabe.
+* @nicht-modelliert 20007384/p2a/abs3/z5: Erfundene oder gefälschte Daten; ob ein Verhalten darunter fällt, ist Wertung der Eingabe.
 * @nicht-modelliert 20007384/p2a/abs4: Regelungsauftrag an die Satzung und eigener Bescheid.
 * @nicht-modelliert 20002128/p87/abs1a/satz2: Vorgabe für das Curriculum.
 * @nicht-modelliert 20002128/p87/abs1a/satz3: Ermächtigung für das Curriculum.
@@ -230,9 +247,23 @@ def eintragungVerlangbar (sitz : Sitz) (anerkannt : Bool) : Bool :=
   | .euOderEwr => anerkannt
   | .drittstaat => false
 
-/-- § 88 Abs 2: Steht der Grad vor dem Namen? Für „Mag.“, „Dr.“ und „Dipl.-Ing.“ (auch „DI“) ja, sonst nach dem Namen.
+/-- Grundform eines Grades für die Stellung beim Namen; Fachzusatz und geschlechtsspezifischer Zusatz („a“, „in“, „x“)
+    ändern sie nicht. -/
+inductive Grundform where
+  | mag
+  | dr
+  /-- „Dipl.-Ing.“ oder „DI“. -/
+  | dipIng
+  /-- Alle übrigen akademischen Grade, etwa BSc, MSc oder PhD. -/
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 88 Abs 2: Steht der Grad vor dem Namen? „Mag.“, „Dr.“ und „Dipl.-Ing.“ („DI“) ja, die übrigen nach dem Namen.
+    Zur Beisetzung „(FH)“ siehe Annahmen.
     * @key 20002128/p88/abs2 -/
-def vorDemNamen (grad : String) : Bool := grad == "Mag." || grad == "Dr." || grad == "Dipl.-Ing." || grad == "DI"
+def vorDemNamen : Grundform → Bool
+  | .mag | .dr | .dipIng => true
+  | .andere => false
 
 /-! ## Widerruf (§ 89) -/
 
@@ -275,18 +306,14 @@ def innerhalbZehnJahren (beurteilung aufhebung : Datum) : Wertung :=
 
 /-- § 89 Abs 1 und 2: Widerruf eines inländischen Grades oder einer akademischen Bezeichnung (auch eines
     Abschlusszeugnisses eines Erweiterungsstudiums). `beurteilung` ist der Tag der Beurteilung der Arbeit, `tag` der Tag
-    der Aufhebung; `erweiterung`: Erweiterungsstudium, für das Abs 2 (Verleihungsbescheid) nichts sagt.
+    der Aufhebung; `erweiterung`: Erweiterungsstudium, für das Abs 2 (Verleihungsbescheid) nichts sagt. Innerhalb von zehn
+    Jahren ist auch dessen Zeugnis für nichtig zu erklären; danach bleibt es offen.
     * @key 20002128/p89/abs1/satz1
     * @key 20002128/p89/abs1/lita
     * @key 20002128/p89/abs1/litb
     * @key 20002128/p89/abs1/litc
     * @key 20002128/p89/abs1/s1/satz1
-    * @key 20002128/p89/abs1/s1/satz2
-    * @key 20007384/p2a/abs3/satz1
-    * @key 20007384/p2a/abs3/z2
-    * @key 20007384/p2a/abs3/z3
-    * @key 20007384/p2a/abs3/z4
-    * @key 20007384/p2a/abs3/z5 -/
+    * @key 20002128/p89/abs1/s1/satz2 -/
 def widerruf (e : Erschleichung) (ort : Plagiatsort) (erweiterung : Bool) (beurteilung tag : Datum) : Widerruf :=
   if Datum.lt tag fassung89 then .offen
   else if Wertung.oder (Wertung.oder e.zeugnisseGefaelscht e.urkundenGefaelscht) e.anderesFehlverhalten = .ja then
@@ -295,11 +322,12 @@ def widerruf (e : Erschleichung) (ort : Plagiatsort) (erweiterung : Bool) (beurt
     match ort with
     | .dissertationOderAnderes => .aufzuheben
     | .bachelorDiplomOderMasterarbeit =>
-        if erweiterung then .offen
-        else match innerhalbZehnJahren beurteilung tag with
+        match innerhalbZehnJahren beurteilung tag with
           | .ja => .aufzuheben
-          | .nein => if Wertung.oder (Wertung.oder e.zeugnisseGefaelscht e.urkundenGefaelscht) e.anderesFehlverhalten = .nein
-                     then .unzulaessig else .offen
+          | .nein =>
+              if erweiterung then .offen
+              else if Wertung.oder (Wertung.oder e.zeugnisseGefaelscht e.urkundenGefaelscht) e.anderesFehlverhalten = .nein
+                then .unzulaessig else .offen
           | .offen => .offen
   else .offen
 
@@ -325,10 +353,9 @@ theorem andere_erschleichung_offen :
     widerruf ⟨.nein, .nein, .nein, .nein⟩ .dissertationOderAnderes false ⟨2025, 6, 2⟩ ⟨2027, 6, 1⟩ = .offen := by
   decide
 
-/-- Befund: „Mag.“, „Dr.“ und „DI“ stehen voran, ein Bachelorgrad nach dem Namen. -/
+/-- Befund: „Mag.“, „Dr.“ und „DI“ stehen voran, die übrigen Grade nach dem Namen. -/
 theorem mag_dr_di_voran :
-    vorDemNamen "Mag." = true ∧ vorDemNamen "Dr." = true ∧ vorDemNamen "DI" = true ∧ vorDemNamen "Dipl.-Ing." = true ∧
-    vorDemNamen "BSc" = false ∧ vorDemNamen "MSc" = false ∧ vorDemNamen "PhD" = false := by
+    vorDemNamen .mag = true ∧ vorDemNamen .dr = true ∧ vorDemNamen .dipIng = true ∧ vorDemNamen .andere = false := by
   decide
 
 /-- Beispiele zum Widerruf: Grenztag (2. 6. 2035 ist ein Samstag), Übergang, offene Merkmale, Erweiterungsstudium. -/
@@ -340,7 +367,10 @@ example :
     widerruf ⟨.nein, .ja, .nein, .nein⟩ .dissertationOderAnderes false ⟨2025, 6, 2⟩ ⟨2027, 1, 1⟩ = .aufzuheben ∧
     widerruf ⟨.ja, .nein, .nein, .nein⟩ .dissertationOderAnderes false ⟨2015, 6, 2⟩ ⟨2024, 4, 30⟩ = .offen ∧
     widerruf ⟨.ja, .nein, .nein, .nein⟩ .dissertationOderAnderes false ⟨2015, 6, 2⟩ ⟨2024, 5, 1⟩ = .aufzuheben ∧
-    widerruf nurPlagiat .bachelorDiplomOderMasterarbeit true ⟨2025, 6, 2⟩ ⟨2027, 1, 1⟩ = .offen ∧
+    widerruf nurPlagiat .bachelorDiplomOderMasterarbeit true ⟨2025, 6, 2⟩ ⟨2027, 1, 1⟩ = .aufzuheben ∧
+    widerruf nurPlagiat .bachelorDiplomOderMasterarbeit true ⟨2025, 6, 2⟩ ⟨2035, 6, 1⟩ = .aufzuheben ∧
+    widerruf nurPlagiat .bachelorDiplomOderMasterarbeit true ⟨2025, 6, 2⟩ ⟨2035, 6, 3⟩ = .offen ∧
+    widerruf nurPlagiat .bachelorDiplomOderMasterarbeit true ⟨2025, 6, 2⟩ ⟨2040, 1, 1⟩ = .offen ∧
     widerruf { nurPlagiat with zeugnisseGefaelscht := .offen } .bachelorDiplomOderMasterarbeit false ⟨2025, 6, 2⟩
       ⟨2045, 1, 1⟩ = .offen ∧
     widerruf { nurPlagiat with plagiat := .offen } .dissertationOderAnderes false ⟨2025, 6, 2⟩ ⟨2027, 1, 1⟩ = .offen := by
