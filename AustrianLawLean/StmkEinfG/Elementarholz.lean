@@ -29,7 +29,8 @@ sind nicht verglichen.
 ## Rechtsprechung
 
 Gesucht am 31. Dezember 2026 (RIS, nach Norm): zu § 45 und § 46 kein Treffer beim VwGH und beim LVwG. Zu § 11 drei Rechtssätze des VwGH;
-gelesen: VwGH 2012/07/0127 (26. April 2013, ECLI:AT:VWGH:2013:2012070127.X02): »Die Anwendung des § 11 Abs 1a Stmk EinforstungsLG 1983 setzt
+alle gelesen, darunter VwGH 2006/07/0070 (27. September 2007, ECLI:AT:VWGH:2007:2006070070.X02: Vorausbezüge nach Abs 1 setzen einen
+besonderen Bedarf, die Leistungsfähigkeit des Waldes und eine zumutbare Belastung voraus; nicht eigens gerechnet) und VwGH 2012/07/0127 (26. April 2013, ECLI:AT:VWGH:2013:2012070127.X02): »Die Anwendung des § 11 Abs 1a Stmk EinforstungsLG 1983 setzt
 einen Antrag einer Partei auf ein Vorgehen nach dieser Bestimmung voraus, der die Grundlage für eine entsprechende bescheidmäßige Verfügung der
 Behörde bildet.« Der Rechtssatz X03 (dieselbe Entscheidung) betrifft die Aufteilung des Erlöses aus Schadholz. Zu § 17 wurde nicht gesucht.
 
@@ -39,16 +40,20 @@ Behörde bildet.« Der Rechtssatz X03 (dieselbe Entscheidung) betrifft die Aufte
   (`GrundverkehrFrist.antragsfrist`, samt dem Frühjahr 2020). Die Meldung geht an die Agrarbehörde und an den Verpflichteten; das Modell führt
   einen Meldetag, an dem beide die Meldung haben.
 * **Erhoben (§ 46 Abs 1 lit b)** ist der Anspruch mit der Meldung des § 45 Abs 1, die auch die beanspruchte Holzmenge nennt (Lesart).
+* **Meldung** (`meldung`) ist der Tag, an dem Behörde und Verpflichteter die Meldung samt der beanspruchten Holzmenge (§ 45 Abs 1 Satz 2) haben.
 * **Ordnungsgemäße Anzeige (§ 46 Abs 1 lit a):** Ob eine verspätete Meldung noch eine ordnungsgemäße Anzeige ist, sagt der Text nicht.
   Wurde nach dem Melden wiederhergestellt, das Melden aber verspätet, ist die Folge `offen` (`erloschen46`).
-* **Versäumte vier Wochen:** § 46 Abs 1 nennt das Versäumen der vier Wochen nicht als Erlöschensgrund. Das Ergebnis ist dann `offen`
-  (nicht geregelt), nicht „erloschen“.
+* **Versäumte vier Wochen:** § 46 Abs 1 nennt das Versäumen der vier Wochen nicht als Erlöschensgrund. `erloschen46` gibt dann ohne
+  Wiederherstellung `nein` (nach § 46 nicht erloschen); was das Versäumen sonst bewirkt, ist nicht geregelt und nicht gerechnet.
+* **Ende an freien Tagen bei Verlustfristen** (§ 46 Abs 1 lit b, § 6 Abs 4): Der Text ordnet keine Verschiebung an; zwischen dem
+  rechnerischen Ende und dem nächsten Werktag ist das Ergebnis `offen` (`stmkeinfgVerlustfrist`).
 * Holzmengen sind in Hundertstel Festmeter (Rundholz).
+* Ob für das Objekt nach der Regulierungsurkunde überhaupt ein Elementarholzbezug gebührt (§ 19 Abs 1), ist vorausgesetzt und nicht geprüft.
 
 ## Befunde
 
 * **Zwei verschiedene Fristen.** Vier Wochen für die Meldung (§ 45 Abs 1), daneben das Erlöschen am Ende des Folgejahres (§ 46 Abs 1 lit b).
-  Nur die zweite ordnet das Erlöschen an; die erste allein nicht (`versaeumte_vier_wochen_offen`).
+  Nur die zweite ordnet das Erlöschen an; die erste allein nicht (`versaeumte_vier_wochen_kein_erloeschen`).
 * **Wer zuerst baut, verliert.** Ist vor der Meldung wiederhergestellt, erlischt der Anspruch für diesen Fall (`vor_meldung_gebaut`).
 * **Bei Holzbau Deckel der tatsächlichen Gebühr, bei anderem Material Deckel des Höchstausmaßes.** § 45 Abs 9 nennt das Höchstausmaß, nicht
   die Abzüge; liegt die nötige Menge zwischen beiden, ist offen, ob die Abzüge gelten (`holzBeiErsatzmaterial`).
@@ -62,7 +67,7 @@ Behörde bildet.« Der Rechtssatz X03 (dieselbe Entscheidung) betrifft die Aufte
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 11, 17, 45, 46 Steiermärkisches Einforstungs-Landesgesetz 1983: Elementarholz, Meldefrist, Erlöschen, Holzmengen, Vorausbezüge | `vor_meldung_gebaut`, `versaeumte_vier_wochen_offen`, `spaete_erhebung_erloschen`, `schadholz_ohne_antrag_nein`
+-- Modultabelle: §§ 11, 17, 45, 46 Steiermärkisches Einforstungs-Landesgesetz 1983: Elementarholz, Meldefrist, Erlöschen, Holzmengen, Vorausbezüge | `vor_meldung_gebaut`, `versaeumte_vier_wochen_kein_erloeschen`, `spaete_erhebung_erloschen`, `schadholz_ohne_antrag_nein`
 
 namespace AustrianLawLean.StmkEinfG.Elementarholz
 
@@ -98,16 +103,23 @@ def fristBeginn (ort : Bauort) (ereignis kenntnis : Datum) : Datum :=
     @nicht-modelliert p45@LST40013631/abs7: Anweisung des Holzes
     @nicht-modelliert p45@LST40013631/abs10: Anhang zur Regulierungsurkunde
     @nicht-modelliert p45@LST40013631/abs11: Anrechnung des Brennholzes (Ermessen, „kann“)
-    @nicht-modelliert p45@LST40013631/abs1/satz2: Angabe der Holzmenge; Inhalt der Meldung, keine eigene Rechtsfolge -/
+    @key p45@LST40013631/abs1/satz2 -/
 def meldungRechtzeitig (ort : Bauort) (ereignis kenntnis meldung : Datum) : Option Wertung :=
   if Datum.le modellBeginnElementarholz ereignis then
     let beginn := fristBeginn ort ereignis kenntnis
     some (antragsfrist beginn (Datum.plusTage beginn 28) meldung)
   else none
 
+/-- Verlustfrist ohne angeordnete Verschiebung: bis zum rechnerischen Ende wie `antragsfrist`; danach ist ein nur durch Verschiebung
+rechtzeitiger Tag `offen`. -/
+def stmkeinfgVerlustfrist (beginn ende tag : Datum) : Wertung :=
+  match antragsfrist beginn ende tag with
+  | .ja => if Datum.le tag ende then .ja else .offen
+  | w => w
+
 /-- § 46 Abs 1 lit b: Ist bis zum Ende des Kalenderjahres nach dem Ereignisjahr erhoben worden? -/
 def erhebungRechtzeitig (ereignis meldung : Datum) : Wertung :=
-  antragsfrist ereignis ⟨ereignis.jahr + 1, 12, 31⟩ meldung
+  stmkeinfgVerlustfrist ereignis ⟨ereignis.jahr + 1, 12, 31⟩ meldung
 
 /-- § 46 Abs 1: Ist der Anspruch für diesen Fall erloschen? `ja`: erloschen; `nein`: nach § 46 Abs 1 nicht; `offen`.
     `meldung` ist der Tag der Meldung (`none`: nicht gemeldet, dann bis zum `stichtag` betrachtet), `wiederhergestellt` der Tag der
@@ -145,7 +157,7 @@ def erloschen46 (ort : Bauort) (ereignis kenntnis : Datum) (meldung wiederherges
 /-- Muster: Brand im Heimgut am 3. Juni 2026 (ein Mittwoch). -/
 def musterEreignis : Datum := ⟨2026, 6, 3⟩
 
-/-- Ist vor der Meldung wiederhergestellt und wird im Folgejahr erhoben, ist der Anspruch erloschen. -/
+/-- Ist vor der Meldung wiederhergestellt, ist der Anspruch erloschen. -/
 theorem vor_meldung_gebaut (ort : Bauort) (ereignis kenntnis m w : Datum) (s : Datum)
     (hs : Datum.le modellBeginnElementarholz ereignis = true) (h : Datum.lt w m = true) :
     erloschen46 ort ereignis kenntnis (some m) (some w) s = some .ja := by
@@ -170,7 +182,7 @@ example : erloschen46 .heimgut musterEreignis musterEreignis (some ⟨2028, 1, 4
 /-- Versäumte vier Wochen allein: Heimgutbrand am 3. Juni 2026, Meldung am 2. Juli (einen Tag zu spät). Die Frist ist versäumt, aber
 § 46 Abs 1 ordnet das Erlöschen nicht an; ohne Wiederherstellung gibt das Modell „nach § 46 nicht erloschen“, die Folge des Versäumens ist
 nicht geregelt. -/
-theorem versaeumte_vier_wochen_offen :
+theorem versaeumte_vier_wochen_kein_erloeschen :
     meldungRechtzeitig .heimgut musterEreignis musterEreignis ⟨2026, 7, 1⟩ = some .ja ∧
     meldungRechtzeitig .heimgut musterEreignis musterEreignis ⟨2026, 7, 2⟩ = some .nein ∧
     erloschen46 .heimgut musterEreignis musterEreignis (some ⟨2026, 7, 2⟩) none ⟨2026, 7, 2⟩ = some .nein ∧
@@ -187,6 +199,10 @@ example : meldungRechtzeitig .heimgut ⟨2026, 6, 6⟩ ⟨2026, 6, 6⟩ ⟨2026,
 
 /-- Folgejahr: Ereignis 2026, bis 31. Dezember 2027 (Freitag) erhoben ist rechtzeitig, am 3. Jänner 2028 nicht mehr. -/
 example : erhebungRechtzeitig musterEreignis ⟨2027, 12, 31⟩ = .ja ∧ erhebungRechtzeitig musterEreignis ⟨2028, 1, 3⟩ = .nein := by
+  decide +kernel
+
+/-- Ereignis 2021: Der 31. Dezember 2022 ist ein Samstag; am 2. Jänner 2023 ist offen, ob noch rechtzeitig erhoben ist. -/
+example : erhebungRechtzeitig ⟨2021, 6, 3⟩ ⟨2022, 12, 31⟩ = .ja ∧ erhebungRechtzeitig ⟨2021, 6, 3⟩ ⟨2023, 1, 2⟩ = .offen := by
   decide +kernel
 
 /-- Vor dem 22. Jänner 1983 keine Antwort. -/
@@ -244,23 +260,24 @@ example : tatsaechlicheGebuehr 5000 1000 = 4000 ∧ holzBeiNeuerlichemSchaden 30
 
 /-! ## Vorausbezüge (§§ 11 Abs 1 Satz 4, Abs 1a, Abs 3, § 17) -/
 
-/-- § 11 Abs 1 Satz 4: In besonders berücksichtigungswürdigen Fällen Brennholz-Vorausbezug bis zu drei Jahren. Über drei Jahre
-gibt der Satz nichts; ohne besonderen Fall ist offen, ob eine andere Grundlage besteht.
+/-- § 11 Abs 1 Satz 4: In besonders berücksichtigungswürdigen Fällen Brennholz-Vorausbezug bis zu drei Jahren. `nein`: nach diesem Satz
+nicht (über drei Jahre oder ohne besonderen Fall); andere Grundlagen (Regulierungsurkunde, Abs 1a) sind nicht geprüft. Sonst `offen`
+(„kann“).
     @key p11@LST40013597/abs1/satz4 -/
 def brennholzVorausbezug (stichtag : Datum) (besonders : Wertung) (monate : Nat) : Option Wertung :=
   if Datum.le modellBeginnVorausbezug stichtag then
-    if 36 < monate ∧ besonders = .ja then some .nein else some .offen
+    if 36 < monate ∨ besonders = .nein then some .nein else some .offen
   else none
 
 /-- § 11 Abs 1a (Schadholz): Die Behörde „kann“ auf Antrag angemessene Vorausbezüge verfügen, wenn die Vorräte erheblich vermindert sind
 und die künftige Deckung nicht gesichert ist. Ohne Antrag gibt es keine Verfügung (VwGH 2012/07/0127).
-    @key p11@LST40013597/abs1 -/
+    @key p11@LST40013597/abs1/satz5 -/
 def schadholzVorausbezug (stichtag : Datum) (antrag : Bool) (erheblichVermindert deckungUngesichert : Wertung) : Option Wertung :=
   if Datum.le modellBeginnVorausbezug stichtag then
     if antrag = false ∨ erheblichVermindert = .nein ∨ deckungUngesichert = .nein then some .nein else some .offen
   else none
 
-/-- **Rechtsprechungssatz** (VwGH 26. April 2013, 2012/07/0127, ECLI:AT:VWGH:2013:2012070127.X02): Ohne Antrag keine Verfügung. -/
+/-- § 11 Abs 1a („auf Antrag einer Partei“): ohne Antrag keine Verfügung; so auch VwGH 26. April 2013, 2012/07/0127. -/
 theorem schadholz_ohne_antrag_nein (s : Datum) (e d : Wertung) (hs : Datum.le modellBeginnVorausbezug s = true) :
     schadholzVorausbezug s false e d = some .nein := by
   unfold schadholzVorausbezug
@@ -269,20 +286,23 @@ theorem schadholz_ohne_antrag_nein (s : Datum) (e d : Wertung) (hs : Datum.le mo
 example : schadholzVorausbezug ⟨2026, 1, 1⟩ false .ja .ja = some .nein := schadholz_ohne_antrag_nein _ _ _ (by decide)
 example : schadholzVorausbezug ⟨2026, 1, 1⟩ true .ja .ja = some .offen := by decide
 example : brennholzVorausbezug ⟨2026, 1, 1⟩ .ja 37 = some .nein ∧ brennholzVorausbezug ⟨2026, 1, 1⟩ .ja 36 = some .offen
+    ∧ brennholzVorausbezug ⟨2026, 1, 1⟩ .offen 37 = some .nein ∧ brennholzVorausbezug ⟨2026, 1, 1⟩ .nein 12 = some .nein
     ∧ brennholzVorausbezug ⟨2008, 8, 27⟩ .ja 36 = none := by decide
 
 /-- § 11 Abs 3: Reicht der Ertrag ohne Verschulden des Verpflichteten nicht, so müssen sich die Berechtigten einen verhältnismäßigen
 Abzug gefallen lassen. Ergebnis: der Anteil einer Gebühr `g` an dem gedeckten Ertrag `ertrag`, wenn alle Gebühren zusammen `summe` sind.
-`none`: die Teilung geht nicht auf (keine Rundung genannt). Der Ausschluss (Übereinkommen, Ablösung bei dauernder Unzulänglichkeit) ist nicht
-gerechnet.
+`none`: die Teilung geht nicht auf (keine Rundung genannt), oder Abs 3 ordnet keinen Abzug an: der Mangel ist nicht festgestellt ohne
+Verschulden des Verpflichteten, es ist anderes vereinbart oder bei dauernder Unzulänglichkeit wird der unbedeckte Teil abgelöst.
     @key p11@LST40013597/abs3 -/
-def anteilBeiUnzulaenglichkeit (g summe ertrag : Nat) : Option Nat :=
+def anteilBeiUnzulaenglichkeit (ohneVerschulden : Wertung) (andereVereinbarung abgeloest : Bool) (g summe ertrag : Nat) : Option Nat :=
   if summe = 0 then none
-  else if ertrag < summe then (if g * ertrag % summe = 0 then some (g * ertrag / summe) else none)
+  else if ertrag < summe then
+    (if ohneVerschulden = .ja ∧ andereVereinbarung = false ∧ abgeloest = false ∧ g * ertrag % summe = 0 then some (g * ertrag / summe) else none)
   else some g
 
-example : anteilBeiUnzulaenglichkeit 30 100 80 = some 24 ∧ anteilBeiUnzulaenglichkeit 30 100 100 = some 30
-    ∧ anteilBeiUnzulaenglichkeit 30 100 99 = none := by decide
+example : anteilBeiUnzulaenglichkeit .ja false false 30 100 80 = some 24 ∧ anteilBeiUnzulaenglichkeit .nein false false 30 100 100 = some 30
+    ∧ anteilBeiUnzulaenglichkeit .ja false false 30 100 99 = none ∧ anteilBeiUnzulaenglichkeit .nein false false 30 100 80 = none
+    ∧ anteilBeiUnzulaenglichkeit .ja true false 30 100 80 = none ∧ anteilBeiUnzulaenglichkeit .ja false true 30 100 80 = none := by decide
 
 /-- § 17 Satz 2: Außerordentlicher Vorausbezug von Nutzholz bis zu 20 Jahren nach erwiesener Notwendigkeit, für den normalen Wiederaufbau
 oder, sofern kein Elementarholzanspruch besteht, für den nach einem Elementarereignis, „sofern nicht in den bestehenden
