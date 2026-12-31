@@ -1282,6 +1282,7 @@ import AustrianLawLean.BEinstG.Diskriminierung
 import AustrianLawLean.BEinstG.Kuendigung
 import AustrianLawLean.BEinstG.TaxeAllaussagen
 import AustrianLawLean.BekenntnisgemeinschaftenG.Rechtspersoenlichkeit
+import AustrianLawLean.Berufsanerkennung.Anerkennung
 import AustrianLawLean.Berufsanerkennung.Fristen
 import AustrianLawLean.Berufsanerkennung.Voraussetzungen
 import AustrianLawLean.BeschG.Beschussgesetz
@@ -2627,6 +2628,7 @@ import AustrianLawLean.Fragen.BergsportVorarlbergRest
 import AustrianLawLean.Fragen.BergwanderSchulen
 import AustrianLawLean.Fragen.BerufsanerkennungKrntOoe
 import AustrianLawLean.Fragen.BerufsanerkennungVoraussetzungen
+import AustrianLawLean.Fragen.BerufsanerkennungVoraussetzungenKrntOoe
 import AustrianLawLean.Fragen.Berufsjaeger
 import AustrianLawLean.Fragen.BerufsjaegerWildschaden
 import AustrianLawLean.Fragen.Berufspruefungen
@@ -4521,6 +4523,8 @@ import AustrianLawLean.KBGG.Verstaendigung
 import AustrianLawLean.KBGG.WahlLeistungsart
 import AustrianLawLean.KBGG.ZustaendigkeitVerfahren
 import AustrianLawLean.KBO.Querschnitt
+import AustrianLawLean.KBQAG.Anerkennung
+import AustrianLawLean.KBQAG.Dienstleistung
 import AustrianLawLean.KBQAG.Fristen
 import AustrianLawLean.KDDG.Strafen
 import AustrianLawLean.KDDG.StrafenAllaussagen
@@ -5538,6 +5542,8 @@ import AustrianLawLean.OoeBauO.Querschnitt
 import AustrianLawLean.OoeBauTG.Abstaende
 import AustrianLawLean.OoeBauTG.Aufzug
 import AustrianLawLean.OoeBeamteG.Teilzeit
+import AustrianLawLean.OoeBQAG.Anerkennung
+import AustrianLawLean.OoeBQAG.Dienstleistung
 import AustrianLawLean.OoeBQAG.Fristen
 import AustrianLawLean.OoeBZG.Bienenstand
 import AustrianLawLean.OoeBZG.Strafen
