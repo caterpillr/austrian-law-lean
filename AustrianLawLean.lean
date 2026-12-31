@@ -3574,6 +3574,7 @@ import AustrianLawLean.Fragen.Tourismusabgaben
 import AustrianLawLean.Fragen.UebergangArbeitslosigkeitPension
 import AustrianLawLean.Fragen.Umgruendung
 import AustrianLawLean.Fragen.UmlaufvermoegenAllaussagen
+import AustrianLawLean.Fragen.UmwelthaftungAnlagen
 import AustrianLawLean.Fragen.UmwelthaftungLaender
 import AustrianLawLean.Fragen.Umweltinformation
 import AustrianLawLean.Fragen.Unfall
@@ -4927,6 +4928,7 @@ import AustrianLawLean.KrntLPMG.Strafen
 import AustrianLawLean.KrntLRH.Pruefung
 import AustrianLawLean.KrntLSG.Landessymbole
 import AustrianLawLean.KrntLWG.Alm
+import AustrianLawLean.KrntSeveso.Pflichten
 import AustrianLawLean.KrntSpAG.Ausspielbewilligung
 import AustrianLawLean.KrntSpAG.Massnahmen
 import AustrianLawLean.KrntSpAG.Salon
@@ -5701,6 +5703,7 @@ import AustrianLawLean.NOeTZG.Besamung
 import AustrianLawLean.NOeTZG.Gemeinden
 import AustrianLawLean.NOeTZG.Strafen
 import AustrianLawLean.NOeTZG.Zucht
+import AustrianLawLean.NOeUmgebungslaerm.Verordnung
 import AustrianLawLean.NOeVAG.Anzeige
 import AustrianLawLean.NOeVAG.Betrieb
 import AustrianLawLean.NOeVAG.Geltung

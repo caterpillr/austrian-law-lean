@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000414",
+  "indizes": [
+    "0540 Ehrenzeichen, Verdienstkreuz"
+  ],
   "normen": [
     {
       "kurz": "StmkKatMedaille",

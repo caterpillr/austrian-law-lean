@@ -1,0 +1,70 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20001280",
+  "indizes": [
+    "85 Straßenrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ UmgebungslärmschutzVO",
+      "gesetzesnummer": "20001280",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LNO40046869",
+      "hash": "sha256:4c2b1b3950e9c97b640876636ca9158e70c524b34778be203ee88c36d2fde725",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeUmgebungslaerm/Verordnung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ UmgebungslärmschutzVO",
+      "gesetzesnummer": "20001280",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LNO40046870",
+      "hash": "sha256:10ae0327dfcc1bff0118e658c17ce687a0aa4a9c67375f247f9c28a2c793988e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeUmgebungslaerm/Verordnung.lean",
+        "AustrianLawLean/Fragen/UmwelthaftungAnlagen.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ UmgebungslärmschutzVO",
+      "gesetzesnummer": "20001280",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LNO40061494",
+      "hash": "sha256:cd041ab00e979eee5e1ec41077348dd5e20932032911d00733bee55fe8b671f8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeUmgebungslaerm/Verordnung.lean",
+        "AustrianLawLean/Fragen/UmwelthaftungAnlagen.lean"
+      ],
+      "historisch": [
+        "LNO40046873"
+      ]
+    },
+    {
+      "kurz": "NÖ UmgebungslärmschutzVO",
+      "gesetzesnummer": "20001280",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LNO40046875",
+      "hash": "sha256:3b599443d8449639ceee5571fbab44c3eaa50e9850916336bbf86591b08f1679",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeUmgebungslaerm/Verordnung.lean"
+      ]
+    }
+  ]
+}
