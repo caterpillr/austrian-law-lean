@@ -185,3 +185,18 @@ Person 4 in Kärnten ist richtig: § 8 Abs 2 lit f nennt Schwiegerkinder nur, we
 * `vorpruefung.py`: ein Hinweis zu `SbgGVG.anzeigepflicht14` ohne Übersichtsseite. Die Anzeigefrist steht auf der
   Salzburg-Seite dieses Baums; eine Fristenübersicht für Grunderwerb gibt es nicht.
 * Schnappschüsse stimmen; die DOT-Dateien stimmen mit Lean überein; alle Bilder sind schmäler als 800 pt.
+
+## Nachtrag: Kontrolle des Koordinators am Normtext
+
+Alle Bilder und die Seiten zum Grunderwerb gegen die tragenden Paragraphen gelesen, beim Wildschaden Haftung, Ausnahmen und Fristen
+stichprobenweise. Geändert:
+
+* **Burgenland, Kärnten, Tirol, ‚Ist der Grund land- oder forstwirtschaftlich?‘:** Als Bauland gewidmetes Feld führte in die Genehmigung statt
+  zum Bauland-Bild. Baugrundstücke sind dort kein Land- und Forstgrund (§ 2 Abs 2 Bgld. GVG, § 3 Abs 2 K-GVG, § 2 Abs 1 TGVG).
+* **Salzburg, Land und Forst:** „Unter Ehegatten“ erfasst jetzt auch eingetragene Partner (§ 7 Abs 2 Z 1 lit a).
+* **Kärnten, Miete:** Auch die Pacht durch Ausländer über drei Jahre ist gefragt (§ 13 Abs 1 lit c).
+* **Vorarlberg, Miete:** „mehr als Ihr ganzjähriges Zuhause“ war missverständlich; Ferienräume bis drei Jahre sind ausgenommen (§ 7 Abs 1 lit c, § 9
+  Abs 1 lit e).
+* **NÖ-Seite:** Satz zur Adoption sprachlich richtiggestellt.
+
+Die Weichen und Sätze sind unverändert, nur Fragetexte. `origin/main` eingemischt, ein Konflikt in `site/build.py` (Themenliste) gelöst.
