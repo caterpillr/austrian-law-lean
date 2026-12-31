@@ -1,0 +1,2 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Kärnten: Schaden durch eine Maßnahme der Katastrophenhilfe, die Entschädigung beim Land anmelden | 8 Wochen | Eintritt des Schadens | nicht sicher, früher handeln | Die Forderung ist verspätet, außer Sie waren nicht in der Lage, sie anzumelden | [§ 8 K-KHG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT12000682/LKT12000682.html) · [Modell](AustrianLawLean/KtnKHG/Entschaedigung.lean) |

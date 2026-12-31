@@ -2048,6 +2048,9 @@ FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "ZulassungVoraussetzungen": 2,  # AustrianLawLean/Fragen/ZulassungVoraussetzungen.lean (§§ 61, 63–65 UG)
     "ZulassungUndBeurlaubung": 2,  # AustrianLawLean/Fragen/ZulassungUndBeurlaubung.lean (§§ 51–68 UG)
+    "BautechnikOoe": 2,  # AustrianLawLean/Fragen/BautechnikOoe.lean (Landesrecht: Oö. Bautechnikgesetz)
+    "LandtagswahlSalzburg": 7,  # AustrianLawLean/Fragen/LandtagswahlSalzburg.lean
+    "KatastrophenhilfeKrntSbgStmk": 5,  # AustrianLawLean/Fragen/KatastrophenhilfeKrntSbgStmk.lean
     "Sozialunterstuetzung2Rest": 5,  # AustrianLawLean/Fragen/Sozialunterstuetzung2Rest.lean (Sonderbedarfe Sbg, Wohnbeihilfe NÖ 1990)
     "LandwirtschaftskammerwahlNOe": 7,  # AustrianLawLean/Fragen/LandwirtschaftskammerwahlNOe.lean
     "SanktionenKriegsmaterial": 6,  # AustrianLawLean/Fragen/SanktionenKriegsmaterial.lean (KMG, SanktG 2024)

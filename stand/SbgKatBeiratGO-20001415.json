@@ -1,0 +1,20 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001415",
+  "normen": [
+    {
+      "kurz": "SbgKatBeiratGO",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001415",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40026880",
+      "hash": "sha256:45fecb79124bd2bfe1ad878aa9be87a9fc2ecc9edb5304d6f812fa068f08e80c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgKatBeirat/Sitzung.lean"
+      ]
+    }
+  ]
+}
