@@ -463,6 +463,7 @@ def gastabgabeCent (d : Dauer) (jahr : Nat) : Option Nat :=
 /-- Ab 1. Jänner 2027 (K-FV 2027): 47, 9 und 19 Euro; am Jahr davor noch 43, 8 und 17 Euro. -/
 theorem abgaben_2027 :
     jahresabgabeCent 2026 = some 4300 ∧ jahresabgabeCent 2027 = some 4700 ∧
+    gastabgabeCent .eineWoche 2026 = some 800 ∧ gastabgabeCent .vierWochen 2026 = some 1700 ∧
     gastabgabeCent .eineWoche 2027 = some 900 ∧ gastabgabeCent .vierWochen 2027 = some 1900 := by
   decide
 

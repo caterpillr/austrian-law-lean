@@ -38,7 +38,7 @@ Modell nimmt als Tag den Tag, an dem mitgeteilt und gebaut wird.
 Das Erneuerbaren-Ausbau-Beschleunigungsgesetz selbst hat eine: § 63 Abs 1 (`NOR40278922`, ab 1. Jänner 2027): „Bereits
 genehmigte, angezeigte oder gemeldete Energieanlagen bedürfen keiner zusätzlichen Genehmigung oder Anzeige nach Maßgabe
 dieses Bundesgesetzes.“ Ob die Mitteilung aus 2026 bei einem Bau ab 2027 auch nach der Bauordnung trägt, bleibt offen.
-Mit Z 20 alt entfällt auch die Mitteilung für Stromspeicher.
+Z 20 nennt auch Stromspeicher nicht mehr.
 
 ## Rechtsprechung
 

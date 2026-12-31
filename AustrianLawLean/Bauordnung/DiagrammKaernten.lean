@@ -6,7 +6,7 @@ import AustrianLawLean.MRG.DiagrammKuendigung
 # Entscheidungsbäume ‚Brauche ich in Kärnten eine Baubewilligung?‘
 
 Je Vorhaben ein Bild: Gartenhaus, Schwimmbecken, Solaranlage (Photovoltaik), Carport, Zaun oder Mauer. Jede Frage rechnet das Modell `KBO.Querschnitt` (`Bauordnung.verfahren`); wann man beginnen darf, sagt `Bauordnung.Baubeginn`.
-Stand 30. Dezember 2026. Das Bild Photovoltaik berücksichtigt seit 31. Dezember 2026 LGBl. Nr. 96/2026 (ab 2027 offen, `KBO.verfahrenAm`). Fundstellen: §§ 6, 7 K-BO 1996 (`LKT40015646`, `LKT40020954`), § 31; § 20 K-BO 1996 (`LKT40015783`); Fassungen wie in den beiden Modulen.
+Stand 31. Dezember 2026. Das Bild Photovoltaik berücksichtigt seit 31. Dezember 2026 LGBl. Nr. 96/2026 (ab 2027 offen, `KBO.verfahrenAm`). Fundstellen: §§ 6, 7 K-BO 1996 (`LKT40015646`, `LKT40020954`), § 31; § 20 K-BO 1996 (`LKT40015783`); Fassungen wie in den beiden Modulen.
 
 ## Aufbau der Bilder
 
@@ -47,6 +47,7 @@ open AustrianLawLean.MRG.DiagrammKuendigung (nurJa)
 abbrev Antworten := Nat → Bool
 
 def linkKBO : String := docs `AustrianLawLean.KBO.Querschnitt `AustrianLawLean.KBO.verfahren
+def linkKBOAm : String := docs `AustrianLawLean.KBO.Querschnitt `AustrianLawLean.KBO.verfahrenAm
 
 def gh_mit : Kasten := ⟨"gh-mit", "Zuerst schriftlich der\nBaubehörde mitteilen,\ndann beginnen. Niemand\nprüft vorab; Abstände\nund Widmung gelten.", .ende, "LKT40020954", linkKBO⟩
 def gh_bew : Kasten := ⟨"gh-bew", "Baubewilligung nötig.\nErst beginnen, wenn\nsie rechtskräftig ist.\nBeginn binnen einer\nWoche melden.", .ende, "LKT40015646", linkKBO⟩
@@ -79,13 +80,13 @@ def poolBaum : Baum Antworten Kasten :=
     (.blatt pool_offen2))
 def poolDiagramm : Diagramm := zeichnen "Schwimmbecken in Kärnten" id poolBaum
 
-def pv_mit : Kasten := ⟨"pv-mit", "Zuerst schriftlich der\nBaubehörde mitteilen,\ndann beginnen. Niemand\nprüft vorab; Abstände\nund Widmung gelten.\nElektrizitätsrecht und\nNetzbetreiber extra\nprüfen.\nAuf freier Fläche auch\ndie Raumordnung.", .ende, "LKT40020954", linkKBO⟩
-def pv_offen : Kasten := ⟨"pv-offen", "Offen: Noch nicht\nbeginnen, erst\ndas Bauamt fragen.", .ende, "LKT40020954", linkKBO⟩
-def pv_offen27 : Kasten := ⟨"pv-offen27", "Offen ab 2027: erst das\nBauamt fragen. Schon\n2026 gemeldet? Nach\ndem Beschleunigungs-\ngesetz (EABG § 63)\nbraucht es keine neue\nAnzeige.", .ende, "LKT40020954", linkKBO⟩
+def pv_mit : Kasten := ⟨"pv-mit", "Zuerst schriftlich der\nBaubehörde mitteilen,\ndann beginnen. Niemand\nprüft vorab; Abstände\nund Widmung gelten.\nElektrizitätsrecht und\nNetzbetreiber extra\nprüfen.\nAuf freier Fläche auch\ndie Raumordnung.", .ende, "LKT40020954", linkKBOAm⟩
+def pv_offen : Kasten := ⟨"pv-offen", "Offen: Noch nicht\nbeginnen, erst\ndas Bauamt fragen.", .ende, "LKT40020954", linkKBOAm⟩
+def pv_offen27 : Kasten := ⟨"pv-offen27", "Offen ab 2027: erst das\nBauamt fragen. Schon\n2026 gemeldet? Das EABG\n(§ 63) verlangt keine\nneue Anzeige. Ob die\nMeldung auch nach der\nBauordnung reicht,\nist offen.", .ende, "LKT40020954", linkKBOAm⟩
 /-- Solaranlage (Photovoltaik) in Kärnten. -/
 def pvBaum : Baum Antworten Kasten :=
-  (nurJa "pv1" "Mitteilung und Bau\nnoch bis 31. Dezember\n2026?" (fun a => a 1) "LKT40020954" linkKBO
-    (nurJa "pv0" "Sicher keine Schutzzone und\nkein geschütztes Ortsbild?" (fun a => a 0) "LKT40020954" linkKBO
+  (nurJa "pv1" "Mitteilung und Bau\nnoch bis 31. Dezember\n2026?" (fun a => a 1) "LKT40020954" linkKBOAm
+    (nurJa "pv0" "Sicher keine Schutzzone und\nkein geschütztes Ortsbild?" (fun a => a 0) "LKT40020954" linkKBOAm
       (.blatt pv_mit)
       (.blatt pv_offen))
     (.blatt pv_offen27))
