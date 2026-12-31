@@ -1,0 +1,43 @@
+{
+ "modul": "AustrianLawLean/Alltagsfristen/GrundkaufLaender.lean",
+ "zeilen": [
+  {
+   "summe": "4cba4c7b80",
+   "id": "bgld"
+  },
+  {
+   "summe": "eb881b98f9",
+   "id": "ktn"
+  },
+  {
+   "summe": "f07534368d",
+   "id": "noe"
+  },
+  {
+   "summe": "3748029650",
+   "id": "ooe"
+  },
+  {
+   "summe": "06fe180e8f",
+   "id": "sbg"
+  },
+  {
+   "summe": "be23bfb267",
+   "id": "stmk"
+  },
+  {
+   "summe": "0027aeb13f",
+   "id": "tirol"
+  },
+  {
+   "summe": "f95a5bcd8f",
+   "id": "vbg"
+  }
+ ],
+ "text": [
+  {
+   "summe": "23cb2a6016",
+   "satz": "grundkauf_vier_wochen"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "modul": "AustrianLawLean/Alltagsfristen/WildschadenLaender.lean",
+ "ab_wann": {
+  "kenntnisTatsachen": "Kenntnis vom Schaden, oder schon der Tag, an dem Sie ihn bei gehöriger Sorgfalt hätten bemerken können"
+ },
+ "zeilen": [
+  {
+   "summe": "7af62578d1",
+   "id": "bgld"
+  },
+  {
+   "summe": "f0662a67aa",
+   "id": "ktn"
+  },
+  {
+   "summe": "b315e8e083",
+   "id": "noe"
+  },
+  {
+   "summe": "9c0b4e7a6f",
+   "id": "ooe"
+  },
+  {
+   "summe": "b940f881de",
+   "id": "sbg"
+  },
+  {
+   "summe": "21e19b1717",
+   "id": "stmk"
+  },
+  {
+   "summe": "2265629f2e",
+   "id": "vbg"
+  }
+ ],
+ "text": [
+  {
+   "summe": "9c5488b63a",
+   "satz": "wildschaden_hoechstfrist"
+  }
+ ]
+}

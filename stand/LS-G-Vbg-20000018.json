@@ -1,0 +1,65 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000018",
+  "indizes": [
+    "01 Landessymbole, Landesehrenzeichen"
+  ],
+  "normen": [
+    {
+      "kurz": "LS-G Vbg",
+      "gesetzesnummer": "20000018",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LVB40000245",
+      "hash": "sha256:4ba72c167f49febeaf6ba6a9653e36d1cc3889b1b6cc791e9b9992c808466ce4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VlbgLSG/Landessymbole.lean"
+      ]
+    },
+    {
+      "kurz": "LS-G Vbg",
+      "gesetzesnummer": "20000018",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LVB40000254",
+      "hash": "sha256:a440f9b7c672ea54bebb303b39adf6aba6ac9ab1df95a847b798b83f074d74d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VlbgLSG/Landessymbole.lean"
+      ]
+    },
+    {
+      "kurz": "LS-G Vbg",
+      "gesetzesnummer": "20000018",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LVB40000249",
+      "hash": "sha256:613d63a41b3704e340eed93a6e68143690a67959d02227003e792d5a262646ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VlbgLSG/Landessymbole.lean"
+      ]
+    },
+    {
+      "kurz": "LS-G Vbg",
+      "gesetzesnummer": "20000018",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LVB40000255",
+      "hash": "sha256:b503c2557f6f9944fe2357bbb629ba76b64f87cf057d59299c4f63d6e6422fa6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VlbgLSG/Landessymbole.lean"
+      ]
+    }
+  ]
+}

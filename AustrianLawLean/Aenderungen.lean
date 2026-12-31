@@ -81,6 +81,10 @@ import AustrianLawLean.IGL.Fahrverbot
 import AustrianLawLean.IGL2027.Massnahmen
 import AustrianLawLean.IGL2027.Grenzwerte
 import AustrianLawLean.IGL2027.Strafen
+import AustrianLawLean.StmkGVBG.Entgeltfortzahlung
+import AustrianLawLean.StmkGVBG.Freistellung
+import AustrianLawLean.TirPatEG.Entschaedigung
+import AustrianLawLean.TourismusAbg.Tourismusbeitrag
 
 /-!
 # Änderungs- und Regressionstests für Gesetzesnovellen
@@ -1105,5 +1109,29 @@ theorem test_adbg_rueckkehr :
 /-- ADBG 2027 § 28 Abs 2: Vorschriftswidrigkeit ab 2027 unerheblich. -/
 theorem test_adbg_uebergang :
     ADBG.Uebergang.neuesRecht ⟨2026, 12, 31⟩ = false ∧ ADBG.Uebergang.neuesRecht ⟨2027, 1, 1⟩ = true := by decide
+
+/-- Stmk LGBl. Nr. 126/2026: § 24 Abs 9 GVBG, ohne Kündigung kein Ende bei Ablauf am 30. Dezember 2026, ab einem Beginn am
+31. Dezember 2026 Ende mit dem Jahresablauf. -/
+theorem test_stmk_gvbg_abs9 :
+    StmkGVBG.Entgeltfortzahlung.endeAbs9 ⟨2025, 12, 31⟩ ⟨2026, 6, 1⟩ true false false false = some .keines ∧
+    StmkGVBG.Entgeltfortzahlung.endeAbs9 ⟨2026, 12, 31⟩ ⟨2027, 6, 1⟩ true false false false
+      = some (.mitAblauf ⟨2027, 12, 30⟩) := by decide +kernel
+
+/-- Stmk LGBl. Nr. 126/2026: § 30b Abs 2 GVBG, Altersgrenze für die Betreuung nach Abs 1 Z 3. -/
+theorem test_stmk_gvbg_30b :
+    StmkGVBG.Freistellung.grundTraegt ⟨2026, 12, 30⟩
+      { StmkGVBG.Freistellung.beispielFall with grund := .betreuungsausfall, alter := 18 } ≠
+    StmkGVBG.Freistellung.grundTraegt ⟨2026, 12, 31⟩
+      { StmkGVBG.Freistellung.beispielFall with grund := .betreuungsausfall, alter := 18 } := by decide +kernel
+
+/-- Oö. LGBl. Nr. 100/2026: Mindestbeitrag zum Tourismus 2027. -/
+theorem test_ooe_tourismus_2027 :
+    TourismusAbg.Tourismusbeitrag.ooeBeitragJahr 2026 .a [(1, 100000)] = some 6900 ∧
+    TourismusAbg.Tourismusbeitrag.ooeBeitragJahr 2027 .a [(1, 100000)] = some 7550 := by decide
+
+/-- Tir. LGBl. Nr. 107/2026: Berichtsfrist des Patientenentschädigungsfonds, 30. September statt 30. Juni. -/
+theorem test_tir_bericht :
+    TirPatEG.Entschaedigung.berichtRechtzeitig ⟨2027, 1, 1⟩ 2025 ⟨2026, 7, 1⟩ = .nein ∧
+    TirPatEG.Entschaedigung.berichtRechtzeitig ⟨2027, 1, 1⟩ 2026 ⟨2027, 7, 1⟩ = .ja := by decide +kernel
 
 end AustrianLawLean.Aenderungen

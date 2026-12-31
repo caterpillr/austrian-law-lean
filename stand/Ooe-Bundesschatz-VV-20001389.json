@@ -1,0 +1,23 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20001389",
+  "indizes": [
+    "49 Sonstiges (Finanzrecht, Vergabewesen, Wohnbauförderung)"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. Bundesschatz-VV",
+      "gesetzesnummer": "20001389",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO40026854",
+      "hash": "sha256:4bcbeb8799d47a2e22e6f2364a2cb15b7a2a3f06e63c8b4c5f2a32185a9c8cf8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeFGSVG/Gesetz.lean"
+      ]
+    }
+  ]
+}

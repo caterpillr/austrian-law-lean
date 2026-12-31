@@ -443,6 +443,8 @@ DIAGRAMM_SEITEN = [
     ("site/wahl-diagramme.md", "diagramme/wahlen.html"),
     ("site/wahlkarte-diagramm.md", "diagramme/wahlkarte.html"),
     ("site/demonstration-diagramm.md", "diagramme/demonstration.html"),
+    ("site/weg-beschluss-diagramm.md", "diagramme/weg-beschluss.html"),
+    ("site/meldepflicht-diagramm.md", "diagramme/meldepflicht.html"),
 ]
 # Unterseiten unter „Verwandte Projekte“ (je Projekt oder Gruppe eine Seite): (Quelle, Ausgabe). Navigation „Verwandte Projekte“.
 VERWANDTE_SEITEN = [
@@ -586,7 +588,7 @@ THEMA_GESETZ = {
        "WrKGG WrJSchG OoeLVBG NOeLVBG BaeckAG KAAZG BZG BgldJSchG KOVG KGEG OFG HOG WFBG BDG GehG VBG PG1965 FeiertagsruheG DHG BUAG BKUVG NVG LAG LDG PKG BezugeG RUG BRPG HbG HeimarbG BSchEG FSVG JournG KSVFG NSchG TRDG KtnHG TirHPG WrWWPG Heimrecht "
        "UFGAE Jugendschutz KJSG NOeJG OoeJSchG SJG StJG TJG VbgKJG KKBBG TKBG VbgKBBG GemVBG SbgGVBG StmkGVBG TirGVBG BgldSHG KtnSHG NOeSHAG OoeSHG SbgSHG TMSG",
     3: "BgldHKG EnergiearmutsG KWKG LPachtG StartWG TGVG MRG RichtWG WEG BTVG WGG WrBaumSchG WWFSG BgldFLG KtnFLG OoeFLG SbgSERG HeizKG BgldBauG KBO NOeBO OoeBauO SbgBauPolG StmkBauG TBO VbgBauG WrBO GBG BauRG "
-       "GrStG BWAG DMSG ElWG MaklerG GrEStG GGG WWBG Raumordnung EAVG EWG EAG LiegTeilG WKlG KlGG NOeCPG KtnCPG SbgCampG TirCampG VbgCampG BgldCampG SbgGVG StmkGVG VGVG WrAGEG SbgGSG "
+       "GrStG BWAG DMSG ElWG MaklerG GrEStG GGG WWBG Raumordnung BgldRPG EAVG EWG EAG LiegTeilG WKlG KlGG NOeCPG KtnCPG SbgCampG TirCampG VbgCampG BgldCampG SbgGVG StmkGVG VGVG WrAGEG SbgGSG "
        "Bauordnung WrAufzG KtnAG TirAufzHG OoeAufzG NOeAufzO BglGVG KGVG NoeGVG OoeGVG BgldWFG KtnWBFG OoeWBFG SbgWFG StmkWFG TirWFG VbgWBFG KtnStrG OoeStrG StmkStrG TirStrG NOeStrG VbgStrG SbgStrG BgldStrG StudHG",
     4: "RHPG LuftEG FWBG BSpG ABGB FAGG KSchG VGG PRG VKrG TNG AStG ZivMediatG EO PHG ZaDiG VZKG VersVG KHVG VOEG TKG ECG EKHG EisbBFG MarkSchG NOeFischG OoeFischG BWG ESAEG FMGwG "
        "NOeJagdG OoeJagdG StmkFischG WRG ForstG Naturschutz AWG OoeAWG StmkAWG TirAWG UVPG IGL IGL2027 LMSVG "
@@ -2050,6 +2052,7 @@ FRAGEN_GRUPPE = {
     "WeiterverwendungSteiermark": 7,  # AustrianLawLean/Fragen/WeiterverwendungSteiermark.lean (StDWG)
     "GanztagsschuleOOe": 2,  # AustrianLawLean/Fragen/GanztagsschuleOOe.lean (Oö. POG §§ 3a, 37)
     "Luftreinhaltung": 6,  # AustrianLawLean/Fragen/Luftreinhaltung.lean (IG-L 2027: Tempolimit, Plan, Schadenersatz)
+    "TirolRGV": 2,  # AustrianLawLean/Fragen/TirolRGV.lean (Reisegebühren Tirol: Dienstreise, Gebühren, Fristen)
     "KatastrophenplaeneTirol": 5,  # AustrianLawLean/Fragen/KatastrophenplaeneTirol.lean
     "OoeVaeterKarenz": 2,  # AustrianLawLean/Fragen/OoeVaeterKarenz.lean
     "GluecksspielKaernten": 6,  # AustrianLawLean/Fragen/GluecksspielKaernten.lean
@@ -2396,6 +2399,7 @@ FRAGEN_GRUPPE = {
     "SozialhilfeNiederoesterreich": 2,  # AustrianLawLean/Fragen/SozialhilfeNiederoesterreich.lean
     "JugendschutzUebersicht": 2,  # AustrianLawLean/Fragen/JugendschutzUebersicht.lean
     "EuropawahlWahltag": 7,  # AustrianLawLean/Fragen/EuropawahlWahltag.lean
+    "Wahlkammern": 7,  # AustrianLawLean/Fragen/Wahlkammern.lean (Landwirtschaftskammer-Wahlen, NÖ)
     "HeimarbeitTarife": 2,  # AustrianLawLean/Fragen/HeimarbeitTarife.lean
     "KleingartenAnlagen": 3,  # AustrianLawLean/Fragen/KleingartenAnlagen.lean
     "Gesellschafterdarlehen": 5,  # AustrianLawLean/Fragen/Gesellschafterdarlehen.lean
@@ -2418,7 +2422,7 @@ FRAGEN_GRUPPE = {
     "Behindertengremien": 2,  # AustrianLawLean/Fragen/Behindertengremien.lean
     "Genossenschaften": 5,  # AustrianLawLean/Fragen/Genossenschaften.lean
     "GenVerschG": 5,  # AustrianLawLean/Fragen/GenVerschG.lean (GenVG §§ 1, 2, 4 Abs 3, 9 bis 12)
-    "OoeUferschutz": 4, "WasserAnschluss": 4, "Nachbarn": 3, "Fahrgastrechte": 4, "WasserWald": 4, "Abfall": 4, "Raumordnung": 3, "Schadenersatz": 4, "Schulden": 4, "Schule": 2, "Sozialbeitraege": 2, "Bauernbeitraege": 2, "Arbeitslosenversicherung": 2, "AltersteilzeitUebergang": 2, "KontrollmeldungAllaussagen": 2, "KrankenversicherungLeistungsbezugAllaussagen": 2, "LeistungshoeheAllaussagen": 2, "NotstandshilfeAllaussagen": 2, "PensionsleistungenAllaussagen": 2, "PflegekarenzVersicherung": 2, "RueckforderungAllaussagen": 2, "Kammerumlagen": 5, "Sozialversicherung": 2, "Studium": 2, "PaedagogischeHochschule": 2, "PaedagogischeHochschuleStudium": 2, "Integration": 7, "FischereiSteiermark": 4, "FreieBerufeZugang": 5, "Fachhochschule": 2, "FHGOrganisation": 2, "Schischulen": 2, "OehBeitrag": 2, "Schuelerbeihilfe": 2, "SchuelerbeihilfeBezuege": 2, "SchuelerbeihilfeVerfahren": 2, "Berufsreifepruefung": 2, "BerufsreifepruefungAnerkennung": 2, "Zeitkarte": 4, "BauenGrenzen": 3, "Gesundheitsberufe": 1, "GesundheitsberufePflichten": 1, "ErstattungGesamt": 2, "MietAltvertraege": 3,
+    "OoeUferschutz": 4, "WasserAnschluss": 4, "Nachbarn": 3, "Fahrgastrechte": 4, "WasserWald": 4, "Abfall": 4, "Raumordnung": 3, "RechenzentrenBgld": 3, "GrundversorgungBgld2027": 7, "Schadenersatz": 4, "Schulden": 4, "Schule": 2, "Sozialbeitraege": 2, "Bauernbeitraege": 2, "Arbeitslosenversicherung": 2, "AltersteilzeitUebergang": 2, "KontrollmeldungAllaussagen": 2, "KrankenversicherungLeistungsbezugAllaussagen": 2, "LeistungshoeheAllaussagen": 2, "NotstandshilfeAllaussagen": 2, "PensionsleistungenAllaussagen": 2, "PflegekarenzVersicherung": 2, "RueckforderungAllaussagen": 2, "Kammerumlagen": 5, "Sozialversicherung": 2, "Studium": 2, "PaedagogischeHochschule": 2, "PaedagogischeHochschuleStudium": 2, "Integration": 7, "FischereiSteiermark": 4, "FreieBerufeZugang": 5, "Fachhochschule": 2, "FHGOrganisation": 2, "Schischulen": 2, "OehBeitrag": 2, "Schuelerbeihilfe": 2, "SchuelerbeihilfeBezuege": 2, "SchuelerbeihilfeVerfahren": 2, "Berufsreifepruefung": 2, "BerufsreifepruefungAnerkennung": 2, "Zeitkarte": 4, "BauenGrenzen": 3, "Gesundheitsberufe": 1, "GesundheitsberufePflichten": 1, "ErstattungGesamt": 2, "MietAltvertraege": 3,
     "GesundheitsberuferegisterZeugnis": 1,  # AustrianLawLean/Fragen/GesundheitsberuferegisterZeugnis.lean (Register, Fristen, Zeugnisse der Masseure)
     "GesundheitsberufeSanKardio": 1,  # AustrianLawLean/Fragen/GesundheitsberufeSanKardio.lean (Sanitäter, Kardiotechniker: Befristung, Ausbildung, Strafen)
     "Sanitaeter": 1,  # AustrianLawLean/Fragen/Sanitaeter.lean (SanG: Zulassung, Tätigkeit, Ruhen, Anzeige)
@@ -2438,7 +2442,7 @@ FRAGEN_GRUPPE = {
     "BerufsreifepruefungLehrgang": 2,  # AustrianLawLean/Fragen/BerufsreifepruefungLehrgang.lean
     "FSVGPensionsfonds": 2,  # AustrianLawLean/Fragen/FSVGPensionsfonds.lean
     "TirMindestsicherungVerfahren": 2,  # AustrianLawLean/Fragen/TirMindestsicherungVerfahren.lean
-    "Unternehmenssteuern": 5, "Erdgasabgabe": 5, "KommunalsteuerAllaussagen": 5, "Unternehmensabgaben": 5, "Bundesgebuehren": 5, "Tourismusabgaben": 5, "Landesabgabenuebersicht": 5, "Vergnuegungssteuer": 5, "Abfallgebuehren": 5, "Kohleabgabe": 5, "Gemeindeabgaben1": 5, "Gemeindeabgaben2": 5, "Gebuehrengruende": 5, "Gemeindegrundabgabe": 5, "Landesabgaben1": 5, "Landesabgaben2": 5, "Sonderabgaben": 5, "Windkraftabgabe": 5, "Naturabgaben": 5, "Verwaltungsabgaben": 5, "Jagdabgaben": 5, "Landesumlagen": 5, "Abschluss1": 5, "Abschluss2": 5, "Verwaltungsverfahren": 6, "Wohnungseigentum": 3, "Wohnungskauf": 3, "LandarbeitsG": 2, "Urlaubskarenz": 2, "Personenstand": 1, "Schulorganisation": 2, "Schulversuche": 2, "Lebensmittel": 4, "Kontrollgebuehren": 4, "Lehrerdienstrecht": 2, "Pensionskasse": 2, "Nationalrat": 7, "Freiberufler": 2, "FsvgBeitragAllaussagen": 2, "Abgabenexekution": 5, "Eisenbahn": 6, "PensionskasseErtrag": 2, "EisenbahnkreuzungAllgemein": 6, "Paketsteuer": 5, "Umweltinformation": 7,
+    "Unternehmenssteuern": 5, "Erdgasabgabe": 5, "KommunalsteuerAllaussagen": 5, "Unternehmensabgaben": 5, "Bundesgebuehren": 5, "Tourismusabgaben": 5, "Landesabgabenuebersicht": 5, "Vergnuegungssteuer": 5, "Abfallgebuehren": 5, "Kohleabgabe": 5, "Gemeindeabgaben1": 5, "Gemeindeabgaben2": 5, "Gebuehrengruende": 5, "Gemeindegrundabgabe": 5, "Landesabgaben1": 5, "Landesabgaben2": 5, "Sonderabgaben": 5, "Windkraftabgabe": 5, "Naturabgaben": 5, "Verwaltungsabgaben": 5, "Jagdabgaben": 5, "Landesumlagen": 5, "Abschluss1": 5, "Abschluss2": 5, "Verwaltungsverfahren": 6, "Wohnungseigentum": 3, "Wohnungskauf": 3, "LandarbeitsG": 2, "Urlaubskarenz": 2, "Personenstand": 1, "Schulorganisation": 2, "Schulversuche": 2, "Lebensmittel": 4, "Kontrollgebuehren": 4, "Lehrerdienstrecht": 2, "Pensionskasse": 2, "Nationalrat": 7, "Freiberufler": 2, "FsvgBeitragAllaussagen": 2, "Abgabenexekution": 5, "Eisenbahn": 6, "PensionskasseErtrag": 2, "EisenbahnkreuzungAllgemein": 6, "Paketsteuer": 5, "Umweltinformation": 7, "Finanzgebarung": 7,
     "Verwaltungsstrafe": 6,  # AustrianLawLean/Fragen/Verwaltungsstrafe.lean
     "Kurabgabe": 5,  # AustrianLawLean/Fragen/Kurabgabe.lean
     "Alkoholkontrolle": 6,  # AustrianLawLean/Fragen/Alkoholkontrolle.lean
@@ -2450,6 +2454,7 @@ FRAGEN_GRUPPE = {
     "Pflichten": 4, "FischereiLaender": 4, "FischereiVertiefung": 4, "FischereiReviere": 4, "Baumschutz": 3, "Wohnbaufoerderung": 3, "WohnbaufoerderungLaender": 3, "Grundverkehr4": 3, "GrundverkehrAuslaender": 3, "GrundverkehrVerfahren": 3, "GrundverkehrAusbau": 3, "Wetten": 6, "Bausparen": 4, "JagdLaender": 4, "Bestattung": 1, "BestattungLaender": 1, "BestattungRest": 1, "VerwaltungspraxisWohnung": 5, "VerwaltungspraxisWertpapiere": 5, "VerwaltungspraxisWegzug": 5,
     "WohnbaufoerderungFoerderbar": 3,  # AustrianLawLean/Fragen/WohnbaufoerderungFoerderbar.lean
     "FischereiPachtKtnSbg": 4,  # AustrianLawLean/Fragen/FischereiPachtKtnSbg.lean
+    "SalzburgNovellen2027": 4,  # AustrianLawLean/Fragen/SalzburgNovellen2027.lean
     "FischereiTirol": 4,  # AustrianLawLean/Fragen/FischereiTirol.lean
     "WettenBewilligung": 6,  # AustrianLawLean/Fragen/WettenBewilligung.lean
     "WettenSorgfalt": 6,  # AustrianLawLean/Fragen/WettenSorgfalt.lean
@@ -2530,6 +2535,11 @@ FRAGEN_GRUPPE = {
     "BauAbstaendeAufzug": 2,  # AustrianLawLean/Fragen/BauAbstaendeAufzug.lean (Landesrecht: Abstände und Aufzug in OÖ und Sbg)
     "SachverstaendigenGebuehr": 7,  # AustrianLawLean/Fragen/SachverstaendigenGebuehr.lean (GebAG §§ 25 bis 58)
     "ZulagenBund": 3,  # AustrianLawLean/Fragen/ZulagenBund.lean (Einsatzzulage im Bundesheer, Prüfungstaxen des Bundes)
+    "StrassenInteressentschaft": 3,  # AustrianLawLean/Fragen/StrassenInteressentschaft.lean (Straßeninteressentschaft und Bewilligung in Tirol)
+    "TheaterUndGutsdienst": 2,  # AustrianLawLean/Fragen/TheaterUndGutsdienst.lean (TAG §§ 8, 18, 21, 41; GutsAngG §§ 21 bis 34)
+    "VertragsbediensteteOoeZeit": 2,  # AustrianLawLean/Fragen/VertragsbediensteteOoeZeit.lean (Landesrecht: Vertragsbedienstete Oberösterreich)
+    "LandesRechnungshoefe": 7,  # AustrianLawLean/Fragen/LandesRechnungshoefe.lean (Kärnten und Oberösterreich: Amtszeit, Stellungnahmen, Berichtsfristen)
+    "ChemieGefahrgut": 2,  # AustrianLawLean/Fragen/ChemieGefahrgut.lean (Sprengmittelgesetz 2010, F-Gase-Gesetz 2009: Schein, Strafen, Verkaufsverbot)
 }
 
 

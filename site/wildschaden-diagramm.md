@@ -52,7 +52,7 @@ Bevor Sie die zweite Frage beantworten: Ist das Tier in Ihrem Land ausgenommen o
 
 * **Wer zahlt.** Wer die Jagd ausüben darf, also der Pächter oder der Eigentümer der Eigenjagd. In Kärnten und Wien zählt bei Grund in einer Eigenjagd der Vertrag.
 * **Schäden bei der Jagd** durch Jäger, Treiber oder Hunde zahlt die Jagd auch, meist mit denselben Fristen. In Kärnten gelten dafür auch im Wald 14 Tage.
-* **Verspätet gemeldet** heißt meist verloren. Ausnahme in manchen Ländern, wenn Sie unverschuldet verhindert waren.
+* **Verspätet gemeldet** heißt meist verloren. Ausnahme in manchen Ländern, wenn Sie nachweisen, dass Sie ein unvorhergesehenes oder unabwendbares Ereignis ohne Ihr Verschulden gehindert hat.
 * **Ernte.** Manchmal wird die Höhe erst zur Ernte festgestellt. Sagen Sie dem Schlichter rechtzeitig vorher Bescheid.
 * **Schutz hindern.** Wer Maßnahmen der Jagd unwirksam macht, verliert in Kärnten (auch bei Hindern oder Verbieten), Niederösterreich, Oberösterreich, Tirol und Vorarlberg den Anspruch. Im Burgenland gilt das nur für vereinbarte Maßnahmen, ab dann. In Salzburg und der Steiermark müssen die Jagdausübenden mehr beweisen, fragen Sie nach.
 * **Gesetzeslinks in den Kästen** führen zum Paragraphen eines Landes als Beispiel.

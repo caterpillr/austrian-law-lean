@@ -38,6 +38,8 @@ Die Verordnung sagt nicht, ob ein Ende an einem freien Tag rückt: bis zum rechn
 
 ## Nicht modelliert
 
+* Die Höchstentgelte der Anlage 10. LGBl. Nr. 102/2026 (ausgegeben am 28. Dezember 2026) ersetzt sie ab 1. Jänner 2027 (§ 74 Abs 11); an
+  den modellierten Fristen ändert die Verordnung nichts.
 * § 39 Abs 1: welcher der späteste Zeitpunkt einer wiederkehrenden Überprüfung ist (Eingabe).
 * § 39 Abs 2 bis 5 (Anlagendatenblatt, Prüfbericht, Datenbank, Meldung an die Kontrollstelle) und § 42a Abs 2 bis 4 (Inspektionsbericht, Anlage 2.6, vier Wochen für die Datenbank).
 * § 32 Abs 1 (Prüfbericht binnen 14 Tagen) betrifft Feuerungsanlagen, nicht dieses Modul.

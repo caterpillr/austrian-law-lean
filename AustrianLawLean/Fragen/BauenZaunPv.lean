@@ -24,8 +24,10 @@ theorem zaun_ooe_mauer :
 /-- **Frage:** Eine dachparallele Photovoltaikanlage mit 16 kW (Höhe 1 m) in Wien (gewöhnlicher Hausgarten: keine
     Schutzzone, keine elektrizitätsrechtliche Pflicht und keine Pflicht nach den übrigen Fachrechten des § 60 Abs 1
     lit j Z 3 sublit bb BO für Wien): Brauche ich eine Baubewilligung, wenn 15 kW noch frei wären?
-    **Antwort:** Ja, im Modell sind 15 kW baurechtlich frei, 16 kW baubewilligungspflichtig
-    (§ 60 Abs 1 lit j BO für Wien nach dem Querschnitt `WrBO`). -/
+    **Antwort:** Bis 31. Dezember 2026 ja: 15 kW sind baurechtlich frei, 16 kW brauchen eine Baubewilligung (§ 60 Abs 1 lit j
+    BO für Wien). Ab 1. Jänner 2027 in der Regel nein: Anlagen auf Gebäuden sind dann nach Bundesrecht ohne Genehmigung und
+    Anzeige frei, auch wenn das Landesrecht eine verlangt (§ 13 Abs 4 und Anhang 1 Z 7 lit c EABG). Ausnahmen gelten etwa
+    bei Denkmalschutz oder wenn vor 2027 schon ein nötiges Genehmigungsverfahren eingeleitet wurde. -/
 theorem pv_wien_16kw :
     WrBO.verfahren (.photovoltaik ⟨kilowatt 15, true, 100, true⟩) Lage.hausgarten = some .frei ∧
     WrBO.verfahren (.photovoltaik ⟨kilowatt 16, true, 100, true⟩) Lage.hausgarten = some .bewilligung := by

@@ -55,12 +55,12 @@ ob das alte Recht überhaupt gilt: `altesRechtAnwendbar`.
 * § 22 Abs 6 (Tod des Dienstnehmers: halbe Abfertigung, nur für die gesetzlichen Erben): Die Rundung der Hälfte in Cent ist im Gesetz
   nicht geregelt; deshalb nicht gerechnet.
 * § 22 Abs 7 (Vorbehalt des § 22a): `ausgeschlossenNach22Abs7` gibt bei einem Tatbestand des § 22a `offen`, sonst den Ausschluss.
-* § 22a (Abfertigung auch bei Pension, Berufsunfähigkeit und anderen Fällen; Abs 3 und 4 für Dienstnehmerinnen und Karenz): nicht
-  gerechnet; die Fälle sind als Eingabe nur angedeutet.
+* § 22a (Abfertigung auch bei Pension, Berufsunfähigkeit und anderen Fällen; Karenz): gerechnet in `GutsAG.Selbstkuendigung`;
+  `ausgeschlossenNach22Abs7` prüft die Fälle nicht und gibt bei einem Vorbehalt `offen`.
 * § 22 Abs 8 (Teilzeit wegen Geburt): nicht modelliert.
-* § 34 (Ausschlussfrist von sechs Monaten für die gerichtliche Geltendmachung; RS0029697 nennt sie eine Ausschlussfrist): nicht gerechnet.
+* § 34 (Ausschlussfrist von sechs Monaten): gerechnet in `GutsAG.Ersatz`; für Abfertigungen gilt sie nach RS0028477 nicht.
 * Vertragliche Verzichts- oder Verwirkungsklauseln (RS0105213): nicht eingegeben.
-* § 29 (Entgelt bei vorzeitiger Entlassung) und § 31 (Schadenersatz bei Rücktritt): in dieser Datei nicht gerechnet.
+* § 29 (Entgelt bei vorzeitiger Entlassung) und § 31 (Schadenersatz bei Rücktritt): teilweise in `GutsAG.Ersatz`.
 
 ## Befunde
 

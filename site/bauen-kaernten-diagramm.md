@@ -14,6 +14,8 @@ Gartenhaus, Pool, Solaranlage, Carport oder Zaun auf dem eigenen Grund: Die Bild
 
 ## Solaranlage (Photovoltaik)
 
+**Neu ab 1. Jänner 2027:** Eine Solaranlage auf oder an einem Gebäude braucht in der Regel weder Genehmigung noch Anzeige, auch wenn das Landesrecht eine verlangt ([§ 13 Abs 4](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278871/NOR40278871.html) und [Anhang 1 Z 7 lit c](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278923/NOR40278923.html) Erneuerbaren-Ausbau-Beschleunigungsgesetz des Bundes, EABG). Ausgenommen sind denkmalgeschützte Gebäude, Gebäude, die vor allem der Strom- oder Wärmeerzeugung aus der Anlage dienen, Anlagen über 100 m² in der Sicherheitszone eines Flugplatzes und Anlagen mit erheblichen nachteiligen Auswirkungen auf Mensch oder Umwelt. Wurde ein nötiges Genehmigungsverfahren vor 2027 eingeleitet, gilt noch das alte Recht (§ 63 Abs 1 EABG). Das Bild zeigt das Landesrecht bis 31. Dezember 2026.
+
 <!-- SVG:bau-ktn-pv|Entscheidungsbaum: Solaranlage (Photovoltaik) in Kärnten -->
 
 ## Carport

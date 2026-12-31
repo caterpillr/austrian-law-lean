@@ -1,0 +1,79 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000783",
+  "indizes": [
+    "49 Sonstiges (Finanzrecht, Vergabewesen, Wohnbauförderung)"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. FGSVG",
+      "gesetzesnummer": "20000783",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LOO40015273",
+      "hash": "sha256:69443d8f34def4ad816f4b45c09899bc428421e3073b32d9c7616c1b167ac66b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeFGSVG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. FGSVG",
+      "gesetzesnummer": "20000783",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LOO40015274",
+      "hash": "sha256:29b7c1d786715f1325630333154b55c0782d50383eea364605686bd5769b8084",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeFGSVG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. FGSVG",
+      "gesetzesnummer": "20000783",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LOO40026857",
+      "hash": "sha256:dc607ab251d69cc13c9d4104d271eb9fb02c43ed71f9cacf60838671cabe94e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeFGSVG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. FGSVG",
+      "gesetzesnummer": "20000783",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LOO40015277",
+      "hash": "sha256:d2de9a5d4ff43f8ebce5addda8f59eeb6d2e8610341838484a9d93cf98e11f76",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeFGSVG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. FGSVG",
+      "gesetzesnummer": "20000783",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LOO40015282",
+      "hash": "sha256:4f2a25a9ab7c4112dc9676bca57d4912b60f5c63e42177c7bdf68f3203e0fb31",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/OoeFGSVG/Gesetz.lean"
+      ]
+    }
+  ]
+}

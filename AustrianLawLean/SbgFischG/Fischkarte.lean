@@ -65,6 +65,13 @@ die Gestattung des Bewirtschafters; für frühere Tage ist `begleitAusnahmeW` `o
 
 * § 15 Abs 2 (Erlaubnis des Bewirtschafters), Abs 4 (Mitführen), Abs 5 (Elektrobefischung); § 16 Abs 4; § 21 (Schonzeiten und
   Mindestlängen, Verordnung). § 15 Abs 3 Z 2 und 3, § 16 Abs 1 und 5 und §§ 17 bis 20 stehen in `SbgFischG/Eignung.lean`.
+
+## Fassung ab 1. Jänner 2027 (LGBl. Nr. 133/2026)
+
+§ 15 (`LSB40032284`): Abs 1 und 3 unverändert. § 16 (`LSB40032285`): Abs 3 unverändert; die Gültigkeit bis Ende Jänner steht
+in `SbgFischG/Eignung.lean`. § 21 (`LSB40032290`) verbietet in der Schonzeit die Entnahme statt des Fangs und verbietet neu
+den Besitz geschonter Wassertiere (nicht gerechnet); das Zitat zu § 21 Abs 3 oben ist die Fassung bis 31. Dezember 2026.
+
 -/
 
 -- Modultabelle: Fischereigesetz 2002 §§ 15, 16 (Fischen, Jahresfischerkarte) | `fischenSbg`, `jahresKarteVoraussetzungen`

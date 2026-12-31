@@ -48,6 +48,9 @@ Befunde (Lesarten sind unten benannt):
 Rechtsprechung: im RIS nach ‚§ 23a Salzburger Bezügegesetz 1992‘ (Justiz, Vwgh) und nach dem Titel der Verordnung (Vwgh, Lvwg, Vfgh)
 gesucht (30. 12. 2026): keine Treffer in den Rechtssätzen.
 
+LGBl. Nr. 139/2026 ändert das Salzburger Bezügegesetz 1998, nicht das hier gerechnete Bezügegesetz 1992: ohne Wirkung auf
+dieses Modul.
+
 ## Geltungsbeginn
 
 Die Verordnungen gelten ab 1. Jänner des Jahres; die 2026er ist mit Ende 31. 12. 2026 aufgehoben, für 2027 ist im RIS kein Ende vermerkt. Gelesen sind
