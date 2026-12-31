@@ -136,11 +136,11 @@ def bild2 : Baum Lage Blatt :=
   .fragen3 "son" "Sind Sie in Haft oder sonst\nangehalten, Staatsgast, oder\nmit Ausweis nach dem\nAmtssitzgesetz?" Lage.sonder m2 (linkM `meldepflicht)
     (.blatt .freiAmt)
     (.fragen3 "gem" "Sind Sie schon anderswo in\nÖsterreich gemeldet?" Lage.gemeldet m2 (linkM `meldepflicht)
-      (.fragen3 "grp" "Vorübergehend im Spital;\nunter 18 im Schüler-,\nStudenten-, Jugend- oder\nSportheim; oder Heer,\nPolizei, Justizwache,\nKatastrophenhilfe im\nGemeinschaftsquartier?" Lage.gruppe m2 (linkM `meldepflicht)
+      (.fragen3 "grp" "Vorübergehend im Spital;\nunter 18 im Kinder-,\nSchüler-, Studenten-,\nJugend- oder Sportheim; oder Heer,\nPolizei, Justizwache,\nKatastrophenhilfe im\nGemeinschaftsquartier?" Lage.gruppe m2 (linkM `meldepflicht)
         (.blatt .freiGruppe) zweiAst zweiAst)
       (.blatt .pflicht) (.blatt .pflicht))
     (.fragen3 "gem" "Sind Sie schon anderswo in\nÖsterreich gemeldet?" Lage.gemeldet m2 (linkM `meldepflicht)
-      (.fragen3 "grp" "Vorübergehend im Spital;\nunter 18 im Schüler-,\nStudenten-, Jugend- oder\nSportheim; oder Heer,\nPolizei, Justizwache,\nKatastrophenhilfe im\nGemeinschaftsquartier?" Lage.gruppe m2 (linkM `meldepflicht)
+      (.fragen3 "grp" "Vorübergehend im Spital;\nunter 18 im Kinder-,\nSchüler-, Studenten-,\nJugend- oder Sportheim; oder Heer,\nPolizei, Justizwache,\nKatastrophenhilfe im\nGemeinschaftsquartier?" Lage.gruppe m2 (linkM `meldepflicht)
         (.blatt .freiGruppe) zweiAst zweiAst)
       (.blatt .pflicht) (.blatt .pflicht))
 

@@ -70,24 +70,24 @@
 <!-- grp -->
 <g id="node3" class="node">
 <title>grp</title>
-<g id="a_node3"><a xlink:href="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.meldepflicht" xlink:title="Vorübergehend im Spital; unter 18 im Schüler&#45;, Studenten&#45;, Jugend&#45; oder Sportheim; oder Heer, Polizei, Justizwache, Katastrophenhilfe im Gemeinschaftsquartier?">
-<path fill="#f2f2f2" stroke="black" d="M445.38,-451.75C445.38,-451.75 314.62,-451.75 314.62,-451.75 308.62,-451.75 302.62,-445.75 302.62,-439.75 302.62,-439.75 302.62,-361.25 302.62,-361.25 302.62,-355.25 308.62,-349.25 314.62,-349.25 314.62,-349.25 445.38,-349.25 445.38,-349.25 451.38,-349.25 457.38,-355.25 457.38,-361.25 457.38,-361.25 457.38,-439.75 457.38,-439.75 457.38,-445.75 451.38,-451.75 445.38,-451.75"/>
-<text xml:space="preserve" text-anchor="middle" x="380" y="-437.3" font-family="Helvetica,sans-Serif" font-size="11.00">Vorübergehend im Spital;</text>
-<text xml:space="preserve" text-anchor="middle" x="380" y="-423.8" font-family="Helvetica,sans-Serif" font-size="11.00">unter 18 im Schüler&#45;,</text>
-<text xml:space="preserve" text-anchor="middle" x="380" y="-410.3" font-family="Helvetica,sans-Serif" font-size="11.00">Studenten&#45;, Jugend&#45; oder</text>
-<text xml:space="preserve" text-anchor="middle" x="380" y="-396.8" font-family="Helvetica,sans-Serif" font-size="11.00">Sportheim; oder Heer,</text>
-<text xml:space="preserve" text-anchor="middle" x="380" y="-383.3" font-family="Helvetica,sans-Serif" font-size="11.00">Polizei, Justizwache,</text>
-<text xml:space="preserve" text-anchor="middle" x="380" y="-369.8" font-family="Helvetica,sans-Serif" font-size="11.00">Katastrophenhilfe im</text>
-<text xml:space="preserve" text-anchor="middle" x="380" y="-356.3" font-family="Helvetica,sans-Serif" font-size="11.00">Gemeinschaftsquartier?</text>
+<g id="a_node3"><a xlink:href="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.meldepflicht" xlink:title="Vorübergehend im Spital; unter 18 im Kinder&#45;, Schüler&#45;, Studenten&#45;, Jugend&#45; oder Sportheim; oder Heer, Polizei, Justizwache, Katastrophenhilfe im Gemeinschaftsquartier?">
+<path fill="#f2f2f2" stroke="black" d="M470.5,-451.75C470.5,-451.75 283.5,-451.75 283.5,-451.75 277.5,-451.75 271.5,-445.75 271.5,-439.75 271.5,-439.75 271.5,-361.25 271.5,-361.25 271.5,-355.25 277.5,-349.25 283.5,-349.25 283.5,-349.25 470.5,-349.25 470.5,-349.25 476.5,-349.25 482.5,-355.25 482.5,-361.25 482.5,-361.25 482.5,-439.75 482.5,-439.75 482.5,-445.75 476.5,-451.75 470.5,-451.75"/>
+<text xml:space="preserve" text-anchor="middle" x="377" y="-437.3" font-family="Helvetica,sans-Serif" font-size="11.00">Vorübergehend im Spital;</text>
+<text xml:space="preserve" text-anchor="middle" x="377" y="-423.8" font-family="Helvetica,sans-Serif" font-size="11.00">unter 18 im Kinder&#45;,</text>
+<text xml:space="preserve" text-anchor="middle" x="377" y="-410.3" font-family="Helvetica,sans-Serif" font-size="11.00">Schüler&#45;, Studenten&#45;,</text>
+<text xml:space="preserve" text-anchor="middle" x="377" y="-396.8" font-family="Helvetica,sans-Serif" font-size="11.00">Jugend&#45; oder Sportheim; oder Heer,</text>
+<text xml:space="preserve" text-anchor="middle" x="377" y="-383.3" font-family="Helvetica,sans-Serif" font-size="11.00">Polizei, Justizwache,</text>
+<text xml:space="preserve" text-anchor="middle" x="377" y="-369.8" font-family="Helvetica,sans-Serif" font-size="11.00">Katastrophenhilfe im</text>
+<text xml:space="preserve" text-anchor="middle" x="377" y="-356.3" font-family="Helvetica,sans-Serif" font-size="11.00">Gemeinschaftsquartier?</text>
 </a>
 </g>
 </g>
 <!-- gem&#45;&gt;grp -->
 <g id="edge3" class="edge">
 <title>gem&#45;&gt;grp</title>
-<path fill="none" stroke="black" d="M525.31,-523.83C506.01,-507.59 476.13,-482.43 448.46,-459.14"/>
-<polygon fill="black" stroke="black" points="451.03,-456.72 441.12,-452.96 446.52,-462.07 451.03,-456.72"/>
-<text xml:space="preserve" text-anchor="middle" x="477.44" y="-473" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
+<path fill="none" stroke="black" d="M524.94,-523.83C505.29,-507.59 474.86,-482.43 446.7,-459.14"/>
+<polygon fill="black" stroke="black" points="449.15,-456.62 439.21,-452.95 444.69,-462.02 449.15,-456.62"/>
+<text xml:space="preserve" text-anchor="middle" x="476.12" y="-473" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
 </g>
 <!-- pflicht -->
 <g id="node8" class="node">
@@ -132,16 +132,16 @@
 <!-- grp&#45;&gt;zwei -->
 <g id="edge5" class="edge">
 <title>grp&#45;&gt;zwei</title>
-<path fill="none" stroke="black" d="M318.65,-348.88C297.27,-331.23 274.25,-312.24 256.62,-297.69"/>
-<polygon fill="black" stroke="black" points="259.04,-295.15 249.1,-291.49 254.59,-300.55 259.04,-295.15"/>
-<text xml:space="preserve" text-anchor="middle" x="304.84" y="-321.75" font-family="Helvetica,sans-Serif" font-size="10.00">nein</text>
+<path fill="none" stroke="black" d="M316.85,-348.88C295.89,-331.23 273.32,-312.24 256.04,-297.69"/>
+<polygon fill="black" stroke="black" points="258.59,-295.26 248.68,-291.5 254.08,-300.62 258.59,-295.26"/>
+<text xml:space="preserve" text-anchor="middle" x="303.52" y="-321.75" font-family="Helvetica,sans-Serif" font-size="10.00">nein</text>
 </g>
 <!-- grp&#45;&gt;zwei -->
 <g id="edge12" class="edge">
 <title>grp&#45;&gt;zwei</title>
-<path fill="none" stroke="black" d="M347.88,-349.17C339.38,-338.19 329.58,-327.25 319,-318.5 308.18,-309.55 295.29,-301.81 282.63,-295.4"/>
-<polygon fill="black" stroke="black" points="284.46,-292.4 273.94,-291.2 281.42,-298.7 284.46,-292.4"/>
-<text xml:space="preserve" text-anchor="middle" x="346.48" y="-321.75" font-family="Helvetica,sans-Serif" font-size="10.00">unklar</text>
+<path fill="none" stroke="black" d="M345.81,-348.75C337.65,-337.92 328.23,-327.14 318,-318.5 307.57,-309.69 295.14,-302.08 282.87,-295.74"/>
+<polygon fill="black" stroke="black" points="284.52,-292.65 274,-291.38 281.43,-298.93 284.52,-292.65"/>
+<text xml:space="preserve" text-anchor="middle" x="345.21" y="-321.75" font-family="Helvetica,sans-Serif" font-size="10.00">unklar</text>
 </g>
 <!-- freigr -->
 <g id="node7" class="node">
@@ -158,9 +158,9 @@
 <!-- grp&#45;&gt;freigr -->
 <g id="edge4" class="edge">
 <title>grp&#45;&gt;freigr</title>
-<path fill="none" stroke="black" d="M395.24,-348.88C398.99,-336.4 402.95,-323.24 406.5,-311.47"/>
-<polygon fill="black" stroke="black" points="409.78,-312.7 409.31,-302.11 403.08,-310.68 409.78,-312.7"/>
-<text xml:space="preserve" text-anchor="middle" x="408.02" y="-321.75" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
+<path fill="none" stroke="black" d="M393.44,-348.88C397.49,-336.4 401.76,-323.24 405.59,-311.47"/>
+<polygon fill="black" stroke="black" points="408.87,-312.7 408.63,-302.1 402.21,-310.53 408.87,-312.7"/>
+<text xml:space="preserve" text-anchor="middle" x="406.88" y="-321.75" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
 </g>
 <!-- ent -->
 <g id="node5" class="node">

@@ -597,9 +597,9 @@ Gesetz, das schon einen Kern hat, Paragraph für Paragraph bis zur Vollständigk
     eine Tabelle zu Frist und Ausnahmen der neun Länder.
 
   **S. Ergänzungen zu den Themen C und H**
-  - [ ] Beschluss der Eigentümergemeinschaft: Kann ich ihn anfechten, bis wann? (zu C) §§ 24, 29 WEG (`WEG.Frist.anfechtungInFrist`,
-    `aufhebungsantragRechtzeitig`). Module vorhanden.
-  - [ ] Muss ich mich anmelden, Haupt- oder Nebenwohnsitz? (zu H) §§ 1 bis 5 MeldeG (`MeldeG.Meldepflicht`). Module vorhanden.
+  - [x] Beschluss der Eigentümergemeinschaft: Kann ich ihn anfechten, bis wann? (zu C) §§ 24, 29 WEG (`WEG.Frist.anfechtungInFrist`,
+    `aufhebungsantragRechtzeitig`). Vier Bilder (`WEG.DiagrammBeschluss`).
+  - [x] Muss ich mich anmelden, Haupt- oder Nebenwohnsitz? (zu H) §§ 1 bis 5, 7, 11 MeldeG (`MeldeG.Meldepflicht`). Acht Bilder (`MeldeG.DiagrammMeldepflicht`).
 
   **Vorhandene Bäume unter neue Themenübersichten:** Abläufe (§ 918 ABGB, § 3 KSchG) zu B; Kurzzeitvermietung zu C; Fristlos,
   Abfertigung, Krank im Urlaub zu D bzw. einer Übersicht „Arbeit“; Testamentsform zu E; Zivilprozess-Bilder (Mahnverfahren,

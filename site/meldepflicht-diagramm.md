@@ -42,6 +42,7 @@ Umzug, Auszug oder längerer Aufenthalt: Die Bilder folgen §§ 1 bis 5, 7 und 1
 
 * **Hauptwohnsitz:** Aufgezählt sind im Gesetz etwa Aufenthaltsdauer, Arbeits- oder Ausbildungsort, Weg dorthin, Wohnort der Familie, besonders der minderjährigen Kinder, und Ämter in Vereinen oder Körperschaften. Die Aufzählung ist nicht vollständig.
 * **Die Gemeinde kann nachfragen:** Bürgermeisterinnen und Bürgermeister können ein Verfahren beantragen, in dem über den Hauptwohnsitz entschieden wird (§ 17).
+* **Im Hotel:** Auch dort sind ausländische Staatsgäste mit Begleitung und Menschen, die von Gericht oder Behörde angehalten werden, nicht zu melden (§ 2 Abs 2). Bild 2 fragt danach nicht.
 * **Ohne Unterkunft:** Obdachlos ist, wer nirgends Unterkunft genommen hat. Für Menschen ohne Unterkunft gibt es eine eigene Bestätigung des Hauptwohnsitzes (§ 19a); sie ist nicht im Baum.
 * **Schutzadresse:** Wer wegen Gefahr in einer Betreuungseinrichtung wohnt, kann unter deren Adresse gemeldet werden (§ 2 Abs 4).
 * **Aufenthaltsrecht ist etwas anderes:** Die Meldung ersetzt weder eine Anmeldebescheinigung für Menschen aus dem EWR noch einen Aufenthaltstitel.

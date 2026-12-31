@@ -191,6 +191,11 @@ theorem aufhebung_wie_modell (v : Bool) :
 /-- **Satz:** Weiß man nicht, ob verständigt wurde, nennt der Baum sofortiges Handeln mit beiden Fristen. -/
 theorem unklar_vorsichtig : auswerten { verstaendigt := .offen } verstAst = .antragUnklar := by decide
 
+/-- **Satz:** Ist unklar, ob der Monat vorbei ist oder der Antrag rechtzeitig ankam, sagt der Baum nicht ‚zu spät‘. -/
+theorem unklar_nie_zu_spaet (g m e : Wertung) (h : m = .offen ∨ e = .offen) :
+    auswerten { formgrund := g, monatVorbei := m, eingebracht := e } bild3 ≠ .spaet24 := by
+  revert h; cases g <;> cases m <;> cases e <;> decide
+
 /-- **Satz:** Nur wer nach dem Modell nicht antragsberechtigt ist, landet bei ‚wer dafür war, kann es nicht‘. -/
 theorem stimme_wie_modell (s : Stimme) :
     auswerten { aenderung := .ja, nachteil := .ja, stimme := s } bild4 = .jaStimme ↔ antragsberechtigtP29 s = .nein := by
