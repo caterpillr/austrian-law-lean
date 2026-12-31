@@ -70,7 +70,8 @@ Masseur‘ in den Entscheidungstexten bei Vwgh (3 Treffer) und Lvwg (1 Treffer):
 * @nicht-modelliert 20002351/p85/abs4: Zusatzbezeichnung Basismobilisation.
 * @nicht-modelliert 20007997/p39/abs2: Spezialqualifikation Hydro- und Balneotherapie.
 * @nicht-modelliert 20007997/p39/abs3: Spezialqualifikation Elektrotherapie.
-* @nicht-modelliert 20002351/p9: Qualifikationsnachweis nach Inland, EWR und Nostrifikation (§§ 9 bis 13): Eingabe.
+* @nicht-modelliert 20002351/p9: Qualifikationsnachweis (§§ 9 bis 13): hier Eingabe; Anerkennung und Nostrifikation siehe
+  `MMHmG.Anerkennung` und `MMHmG.Nostrifikation`.
 * @nicht-modelliert 20002351/p15: Verfahren, Behörde und Wiedererteilung der Entziehung; ob eine Entziehung vorliegt, ist Eingabe.
 * @nicht-modelliert 20002351/p16: Einschränkung der Berufsberechtigung bei Erblindung.
 * Berufsbild und Berufspflichten (§§ 2 bis 7 außer den Zahlen), Berufsbild des Heilmasseurs (§§ 29 bis 35). Heilmasseur,

@@ -354,6 +354,123 @@
       "dateien": [
         "AustrianLawLean/MMHmG/Ergaenzung.lean"
       ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40179781",
+      "hash": "sha256:5fce3aa31008e76384928873cf555a682462525b1be51cf0bb5a3b953fe98669",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40179784",
+      "hash": "sha256:3938b664bb4aa3a15ee4b2a77b1b39186ac5381691c3d3a5f6f78cee56305b6f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40179785",
+      "hash": "sha256:818b0be1e8ac79857bb9e33ef91305eb44b5a17cd454afb1eceb1ebd25e147a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40097324",
+      "hash": "sha256:8b219c37ddc533ed269a88a261fe4fb751a9cc37b21bf327fc9e802de5dddd97",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Nostrifikation.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40097328",
+      "hash": "sha256:ce9849c34df3a46a74199ddacac06568bf5d0b4eebf3aff6d33a128120170575",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Nostrifikation.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40161811",
+      "hash": "sha256:ac86f8737b0ecbb1298a6327f8d01713edb190f7e746b534dfa6bd76c1bf2eaa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Nostrifikation.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40161815",
+      "hash": "sha256:8c1a1ed473e4e1121298e75041879d80dce2e37ba5717e0c939dd0a098e6f951",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Nostrifikation.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40037423",
+      "hash": "sha256:6ee32d649107fe1b1262734fd94113f65fa6585996c46ffa12b01c6bdf29c028",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Nostrifikation.lean"
+      ]
+    },
+    {
+      "kurz": "MMHmG",
+      "gesetzesnummer": "20002351",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40037453",
+      "hash": "sha256:2a58b6c096d19cf59d7ec3a7e2e0684f631751eb27e0bb965b6a8a91af3df306",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MMHmG/Nostrifikation.lean"
+      ]
     }
   ],
   "judikatur": [
