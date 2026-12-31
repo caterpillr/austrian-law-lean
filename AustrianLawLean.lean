@@ -3243,6 +3243,7 @@ import AustrianLawLean.Fragen.Naturabgaben
 import AustrianLawLean.Fragen.NoeElternkarenz
 import AustrianLawLean.Fragen.NoeGemeindeabgaben
 import AustrianLawLean.Fragen.NOeLandesbedienstete
+import AustrianLawLean.Fragen.NOeLvbgRegeln
 import AustrianLawLean.Fragen.NOeSportG
 import AustrianLawLean.Fragen.NoeVaterKarenzurlaub
 import AustrianLawLean.Fragen.NotarAmt
@@ -5601,9 +5602,13 @@ import AustrianLawLean.NOeLVBG.Aufnahme
 import AustrianLawLean.NOeLVBG.Ausbildungskosten
 import AustrianLawLean.NOeLVBG.Beendigung
 import AustrianLawLean.NOeLVBG.Dienstverhinderung
+import AustrianLawLean.NOeLVBG.Freistellung
 import AustrianLawLean.NOeLVBG.Geldleistungen
+import AustrianLawLean.NOeLVBG.Gesundheit
 import AustrianLawLean.NOeLVBG.Kuendigung
 import AustrianLawLean.NOeLVBG.Laufbahn
+import AustrianLawLean.NOeLVBG.Nebengebuehren
+import AustrianLawLean.NOeLVBG.Sondergruppen
 import AustrianLawLean.NOeLVBG.Sonderurlaub
 import AustrianLawLean.NOeLVBG.Urlaub
 import AustrianLawLean.NOeLVBG.Vorrueckung

@@ -66,7 +66,11 @@
       "dateien": [
         "AustrianLawLean/NOeLVBG/Beendigung.lean",
         "AustrianLawLean/NOeLVBG/Dienstverhinderung.lean",
+        "AustrianLawLean/NOeLVBG/Gesundheit.lean",
         "AustrianLawLean/NOeLVBG/Kuendigung.lean"
+      ],
+      "historisch": [
+        "LNO40006163"
       ]
     },
     {
@@ -111,10 +115,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
+        "AustrianLawLean/NOeLVBG/Ausbildungskosten.lean",
         "AustrianLawLean/NOeLVBG/Dienstverhinderung.lean",
-        "AustrianLawLean/NOeLVBG/Urlaub.lean",
         "AustrianLawLean/NOeLVBG/Laufbahn.lean",
-        "AustrianLawLean/NOeLVBG/Ausbildungskosten.lean"
+        "AustrianLawLean/NOeLVBG/Sondergruppen.lean",
+        "AustrianLawLean/NOeLVBG/Urlaub.lean"
       ]
     },
     {
@@ -502,6 +507,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-28",
       "dateien": [
+        "AustrianLawLean/NOeLVBG/Gesundheit.lean",
         "AustrianLawLean/NOeLVBG/Vorrueckung.lean"
       ]
     },
@@ -532,6 +538,98 @@
       "dateien": [
         "AustrianLawLean/NOeLVBG/Sonderurlaub.lean"
       ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000667",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40029032",
+      "hash": "sha256:3a5fe9851b733ce36e20130f88d74a4e48b54a9a371666699c3040cd8f2d3c86",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Sondergruppen.lean"
+      ],
+      "historisch": [
+        "LNO40006096"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000667",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LNO40071277",
+      "hash": "sha256:27746abec90df15413cf1e7b87bae617cc72a399f5d8f3a1ac30672502d84633",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Nebengebuehren.lean"
+      ],
+      "historisch": [
+        "LNO40065505",
+        "LNO40006134"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000667",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LNO40006153",
+      "hash": "sha256:33a2fc2582bda64da6c37b5e44879c9f162d5a65ef06e5d408f8b0233f13ba56",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Freistellung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000667",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "LNO40006161",
+      "hash": "sha256:8ca587603df8ab5934cf0d2088e49b950f2c27a6d5e9dca4261a7d828209865c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Gesundheit.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000667",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "LNO40006162",
+      "hash": "sha256:397de55776961bd39e33f53993c6d3ccf2aacc1ce446ef1d2e1900bf044a2ee5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Gesundheit.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LVBG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000667",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "LNO40006173",
+      "hash": "sha256:2104080b0ad535685adb88d1c4fde780168869239eac8f1a3fd11603cd4ad542",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Sondergruppen.lean",
+        "AustrianLawLean/NOeLVBG/Gesundheit.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -540,8 +638,17 @@
       "norm": "NÖ LVBG",
       "gericht": "Justiz",
       "dateien": [
+        "AustrianLawLean/NOeLVBG/Arbeitszeit.lean",
         "AustrianLawLean/NOeLVBG/Dienstverhinderung.lean",
-        "AustrianLawLean/NOeLVBG/Arbeitszeit.lean"
+        "AustrianLawLean/NOeLVBG/Gesundheit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NÖ LVBG",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NOeLVBG/Nebengebuehren.lean"
       ]
     }
   ]
