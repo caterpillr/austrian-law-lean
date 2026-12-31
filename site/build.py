@@ -175,7 +175,8 @@ UEBERSICHT_GRUPPEN = [
     ("Zusammenleben", [
         ("site/hunde.md", "hunde.html", "Hunde", "Leine, Listenhunde, Sachkunde, Versicherung und Meldung in allen neun Ländern."),
         ("site/waffen.md", "waffen.html", "Waffen", "Welche Waffen erlaubt sind, welches Papier Sie brauchen, mitnehmen, verwahren, erben."),
-        ("site/laerm-betteln.md", "laerm-betteln.html", "Lärm und Betteln", "Rasenmähen, Lärm am Abend, um Geld bitten: die neun Länder nebeneinander."),
+        ("site/laerm.md", "laerm.html", "Lärm", "Rasenmähen, Musik, Lärm am Abend: die neun Länder nebeneinander."),
+        ("site/betteln.md", "betteln.html", "Betteln", "Auf der Straße um Geld bitten: was in den neun Ländern erlaubt und verboten ist."),
         ("site/feiertage.md", "feiertage.html", "Feiertage", "Welches Gesetz welchen Tag als Feiertag zählt, Bund und Länder."),
         ("site/nationalratswahl.md", "nationalratswahl.html", "Nationalratswahl", "Wer wählen darf, Wahlkarte, Fristen, ungültige Stimmen und Vorzugsstimmen."),
         ("site/mandatsrechner.md", "mandatsrechner.html", "Mandatsrechner", "Stimmen schieben und sehen, wie die 183 Sitze im Nationalrat verteilt werden."),
@@ -184,7 +185,8 @@ UEBERSICHT_GRUPPEN = [
         ("site/wahlen-land-gemeinde.md", "wahlen-land-gemeinde.html", "Wählen in Land und Gemeinde", "Wer darf Landtag und Gemeinderat wählen, ab wann, und reicht ein Zweitwohnsitz? Die neun Länder nebeneinander."),
     ]),
     ("Natur", [
-        ("site/zelten-baeume.md", "zelten-baeume.html", "Zelten und Bäume fällen", "Zelten, Wohnmobil, Baumschutz: die neun Länder nebeneinander."),
+        ("site/zelten.md", "zelten.html", "Zelten und Wohnmobil", "Zelten, im Wohnmobil oder im Auto schlafen: die neun Länder nebeneinander."),
+        ("site/baeume-faellen.md", "baeume-faellen.html", "Bäume fällen", "Darf der Baum im Garten weg? Baumschutz: die neun Länder nebeneinander."),
         ("site/schutzgebiete.md", "schutzgebiete.html", "Nationalparks und Schutzgebiete", "Was darf man in Nationalparks und Naturschutzgebieten? Die Länder nebeneinander."),
         ("site/fischen.md", "fischen.html", "Fischen", "Karte, Alter, Behinderung, fremde Grundstücke und Strafen: die Länder nebeneinander."),
         ("site/jagen.md", "jagen.html", "Jagen", "Jagdkarte, Jagd auf eigenem Grund, Wildschaden: die neun Länder nebeneinander."),
@@ -2044,12 +2046,19 @@ def sortier_schluessel(titel: str) -> tuple:
 # deren Seite. Die Gruppen sind dieselben wie bei den Fällen.
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
+    "Sozialunterstuetzung2Rest": 5,  # AustrianLawLean/Fragen/Sozialunterstuetzung2Rest.lean (Sonderbedarfe Sbg, Wohnbeihilfe NÖ 1990)
+    "LandwirtschaftskammerwahlNOe": 7,  # AustrianLawLean/Fragen/LandwirtschaftskammerwahlNOe.lean
+    "SanktionenKriegsmaterial": 6,  # AustrianLawLean/Fragen/SanktionenKriegsmaterial.lean (KMG, SanktG 2024)
+    "SFBG": 3,  # AustrianLawLean/Fragen/SFBG.lean (Straßenfahrzeug-Beschaffungsgesetz)
+    "AntidiskriminierungOeSbgStmk": 2,  # AustrianLawLean/Fragen/AntidiskriminierungOeSbgStmk.lean
+    "VolksrechteLaender2": 7,  # AustrianLawLean/Fragen/VolksrechteLaender2.lean (Burgenland, Salzburg)
     "MagistratsBedienstete": 2,  # AustrianLawLean/Fragen/MagistratsBedienstete.lean (Salzburg MBG)
     "Kammerdisziplin": 2,  # AustrianLawLean/Fragen/Kammerdisziplin.lean (TÄKG, ApoKG)
     "SachverstaendigenTarife": 7,  # AustrianLawLean/Fragen/SachverstaendigenTarife.lean (§§ 43–51 GebAG)
     "Auslieferung": 6,  # AustrianLawLean/Fragen/Auslieferung.lean (INVÜG)
     "Arzneiwaren": 1,  # AustrianLawLean/Fragen/Arzneiwaren.lean (Arzneiwareneinfuhr, Arzneibuch)
     "GemeindebedienstetenBgld": 2,  # AustrianLawLean/Fragen/GemeindebedienstetenBgld.lean
+    "Aussenwirtschaft": 3,  # AustrianLawLean/Fragen/Aussenwirtschaft.lean (InvKG, DevG)
     "KjhVerordnungenRest": 1,  # AustrianLawLean/Fragen/KjhVerordnungenRest.lean (Kinder- und Jugendhilfe, Kärnten und Salzburg)
     "LandwirtschaftsschulenSbgTir": 2,  # AustrianLawLean/Fragen/LandwirtschaftsschulenSbgTir.lean (Berufsschulpflicht)
     "MilStGBesondererTeil": 2,  # AustrianLawLean/Fragen/MilStGBesondererTeil.lean (MilStG 1970 §§ 10 bis 38)
@@ -2079,6 +2088,7 @@ FRAGEN_GRUPPE = {
     "VlbgKontrolle": 7,  # AustrianLawLean/Fragen/VlbgKontrolle.lean
     "LandessanitaetsratSteiermark": 7,  # AustrianLawLean/Fragen/LandessanitaetsratSteiermark.lean
     "Landtag": 7,  # AustrianLawLean/Fragen/Landtag.lean
+    "LandtagAnfragen": 7,  # AustrianLawLean/Fragen/LandtagAnfragen.lean (Anfragen in drei Landtagen)
     "StmkBedienstetenschutz": 2,  # AustrianLawLean/Fragen/StmkBedienstetenschutz.lean (Bedienstetenschutz Steiermark)
     "NoeGemeindeabgaben": 5,  # AustrianLawLean/Fragen/NoeGemeindeabgaben.lean (NÖ Gemeinde-Verwaltungsabgaben 2027)
     "NoeElternkarenz": 2,  # AustrianLawLean/Fragen/NoeElternkarenz.lean (NÖ MSchLG, NÖ VKUG 2000)
@@ -2264,6 +2274,7 @@ FRAGEN_GRUPPE = {
     "Schutzgebiete": 3,  # AustrianLawLean/Fragen/Schutzgebiete.lean (Nationalparks, Naturschutzgebiete)
     "JagdGrundstueck": 4,  # AustrianLawLean/Fragen/JagdGrundstueck.lean (Jagd auf eigenem Grund, Gastkarte)
     "JagdpachtSalzburg": 4,  # AustrianLawLean/Fragen/JagdpachtSalzburg.lean
+    "JagdpachtKaernten": 4,  # AustrianLawLean/Fragen/JagdpachtKaernten.lean
     "Feiertage": 2,  # AustrianLawLean/Fragen/Feiertage.lean
     "Verwaltungsstrafverfahren": 6,  # AustrianLawLean/Fragen/Verwaltungsstrafverfahren.lean (wie Verwaltungsverfahren)
     "Aufbewahren": 5,  # AustrianLawLean/Fragen/Aufbewahren.lean (Aufheben und Löschen)
@@ -2582,6 +2593,7 @@ FRAGEN_GRUPPE = {
     "RaumplanungBurgenland": 3,  # AustrianLawLean/Fragen/RaumplanungBurgenland.lean (Bgld. RPG: Solar, Supermärkte, Speicher, Bausperre)
     "BerufsanerkennungVoraussetzungenKrntOoe": 7,  # AustrianLawLean/Fragen/BerufsanerkennungVoraussetzungenKrntOoe.lean (Berufsanerkennung Kärnten und Oberösterreich: Voraussetzungen)
     "Rechtshilfe": 6,  # AustrianLawLean/Fragen/Rechtshilfe.lean (ARHG, EStA-DG)
+    "StmkHKanl": 9,  # AustrianLawLean/Fragen/StmkHKanl.lean (Heizungs- und Klimaanlagen Steiermark)
 }
 
 

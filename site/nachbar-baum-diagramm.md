@@ -15,7 +15,7 @@ Es kommt darauf an, wo der Stamm aus dem Boden wächst, nicht wohin Wurzeln und 
 * **Zaun, Hecke, Mauer auf der Grenze.** Was zwischen zwei Grundstücken steht, gilt als gemeinsam, außer Kennzeichen oder andere Belege zeigen etwas anderes (§ 854 ABGB).
 * **Gefahr.** Droht ein Baum oder Ast zu fallen, verständigen Sie sofort den anderen, notfalls die Feuerwehr.
 * **Wurde Ihr Baum ohne Recht geschnitten oder gefällt,** kommt Schadenersatz in Betracht. Stört jemand Ihren Besitz eigenmächtig, ist außerdem eine Besitzstörungsklage möglich (§ 339 ABGB), binnen 30 Tagen ab Kenntnis bei Gericht (§ 454 ZPO). Ob sie durchgeht, ist offen.
-* **Eigener Baum.** Auch Ihren Baum dürfen Sie nicht immer fällen: Baumschutz und Forstrecht gehen vor, siehe [Zelten und Bäume fällen](zelten-baeume.md).
+* **Eigener Baum.** Auch Ihren Baum dürfen Sie nicht immer fällen: Baumschutz und Forstrecht gehen vor, siehe [Bäume fällen](baeume-faellen.md).
 * **Haftung.** Wer den Baum hält, muss ihn mit Sorgfalt erhalten (§ 1319b ABGB).
 * **Wurzeln und Äste** beim Nachbarn darf dieser schonend zurückschneiden, siehe [Äste und Wurzeln](nachbar-aeste-diagramm.md).
 
