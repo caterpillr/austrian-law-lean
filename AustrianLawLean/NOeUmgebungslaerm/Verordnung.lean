@@ -40,7 +40,7 @@ Suche nach `Umgebungslärmschutzverordnung` ergab 0 Treffer (Vwgh, Lvwg, Vfgh). 
 ## Befunde
 
 * Der Schwellenwert für Lden (60 dB) und für Lnight (50 dB) fällt genau auf die untere Grenze einer Pegelklasse von § 6
-  (`lden_lueckenlos`, `standardSchwelle`). Über dem Schwellenwert liegt also eine Klasse, nicht eine Lücke.
+  (`standardSchwelle`, Beispiele unten). Über dem Schwellenwert liegt also eine Klasse, nicht eine Lücke.
 * Die Lden-Klassen von § 6 Abs 1 decken alle Pegel ab 55 dB lückenlos ab; unter 55 dB ist der Pegel nicht erfasst (`none`).
 * Eine ruhige Fassade liegt nach § 2 Z 7 mindestens 5 dB unter dem Schwellenwert und mindestens 20 dB unter der exponiertesten
   Fassade (`ruhigeFassade`). Der Satz `ruhig_unter_exponierter` beweist davon nur, dass sie unter der exponiertesten Fassade liegt.
@@ -50,8 +50,10 @@ Suche nach `Umgebungslärmschutzverordnung` ergab 0 Treffer (Vwgh, Lvwg, Vfgh). 
 * § 3 Abs 1: die Gleichung für Lden aus den Teilpegeln Lday, Levening und Lnight (Formel steht in der Anlage der Richtlinie 2002/49/EG,
   nicht im RIS-Text hier). Die Teilpegel sind Eingaben.
 * § 3 Abs 3: die Datenbasis „nicht älter als drei Jahre“: der Bezugszeitpunkt ist im Text nicht genannt, daher keine Rechnung.
-* § 4, § 5, § 7, § 8a, § 9 bis § 14 und Anlagen 1 bis 4: Berechnungsverfahren, Darstellung, Aktionspläne, Ballungsraum,
-  ruhige Gebiete, Datenformate und Farben. Keine Rechtsfolge, die hier zu prüfen wäre.
+* § 4, § 5, § 7, § 8a, § 10 bis § 14 und Anlagen 1 bis 4: Berechnungsverfahren, Darstellung, Ballungsraum, ruhige Gebiete,
+  Datenformate und Farben. Keine Rechtsfolge, die hier zu prüfen wäre.
+* § 9: Inhalt der Aktionspläne, darunter nach Abs 3 die Maßnahmen bei Überschreitung der Schwellenwerte; das ist eine Folge von
+  `ueberschreitetVerkehr`, die das Modell nicht weiter rechnet.
 * § 6 Abs 5 (Fassung 2020: Abs 6): die Personen in Gebäuden mit besonderer Schalldämmung oder ruhiger Fassade sind nur auf Auswertungen gestützt.
 * § 6 Abs 2: die optionale Klasse 45 bis 50 dB für Lnight.
 * § 6 Abs 3 Satz 2 verweist auf „§ 4 Abs. 2 Z 2“; § 4 Abs 2 hat keine Ziffern. Vermutlich ist § 4 Abs 1 Z 2 gemeint (Quelle für Straßenverkehr).
@@ -137,16 +139,17 @@ def ueberschreitetVerkehr (i : Index) (p : Nat) (besondere : Wertung) : Wertung 
 def ruhigeFassade (schwelle fassade exponiert : Nat) : Bool :=
   decide (fassade + 50 ≤ schwelle) && decide (fassade + 200 ≤ exponiert)
 
-/-- Tageszeit nach § 3 Abs 2. `minute` sind die Minuten seit Mitternacht (0 bis 1439). Tag von 06:00 bis 19:00, Abend von 19:00 bis
-22:00, Nacht von 22:00 bis 06:00.
-
-@key p3/abs2 -/
+/-- Die Tageszeiten des § 3 Abs 2. -/
 inductive Zeitraum where
   | tag
   | abend
   | nacht
   deriving DecidableEq, Repr
 
+/-- Tageszeit nach § 3 Abs 2. `minute` sind die Minuten seit Mitternacht (0 bis 1439). Tag von 06:00 bis 19:00, Abend von 19:00 bis
+22:00, Nacht von 22:00 bis 06:00.
+
+@key p3/abs2 -/
 def zeitraum (minute : Nat) : Zeitraum :=
   if 360 ≤ minute ∧ minute < 1140 then .tag
   else if 1140 ≤ minute ∧ minute < 1320 then .abend
@@ -211,7 +214,7 @@ example : standardSchwelle .lnight = 500 ∧ lnightKlasse (standardSchwelle .lni
 example : ueberschreitetVerkehr .lden 601 .nein = .ja := by decide
 example : ueberschreitetVerkehr .lden 600 .nein = .nein := by decide
 
-/-- Ist nach anderen Vorschriften ein besonderer Grenzwert möglich, bleibt die Überschreitung offen, nie `ja` oder `nein`. -/
+/-- Ausgewiesen (entfaltet nur die Definition): Ist nach anderen Vorschriften ein besonderer Grenzwert möglich, bleibt die Überschreitung offen, nie `ja` oder `nein`. -/
 theorem besondere_grenzwerte_offen (i : Index) (p : Nat) : ueberschreitetVerkehr i p .offen = .offen := rfl
 
 /-- Ruhige Fassade: genau an der Grenze von 5 dB (Schwelle 600, Fassade 550) und 20 dB (exponiert 750) ist sie ruhig; ein Zehntel

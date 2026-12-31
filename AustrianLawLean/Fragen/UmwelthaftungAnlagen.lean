@@ -19,29 +19,31 @@ open AustrianLawLean.Grundlagen (Datum)
 ist am 1. März 2027 unter das Seveso-Gesetz gekommen; er ist weder neu noch bestehend. Müssen Sie die Mitteilung an die Behörde bis zum
 1. März 2028 übermitteln?
     **Antwort:** Ja, bis zu diesem Tag ist die Frist gewahrt (§ 4 Abs 2 Z 2 K-SBG 2015: ein Jahr; § 1 Abs 4 nimmt die genannten Betriebe aus).
-    Bis 14 Tage später ist das Ergebnis offen, weil ein Fristende am Wochenende oder an einem Feiertag verschoben werden könnte; danach ist es nein. -/
+    Der 1. März 2028 ist ein Mittwoch; am 2. März 2028 ist die Frist versäumt. -/
 theorem frage_kaernten_mitteilung :
     fristGewahrt (fristAm ⟨2027, 6, 1⟩ .mitteilung .sonstig ⟨2027, 3, 1⟩) ⟨2028, 3, 1⟩ = .ja ∧
-    fristGewahrt (fristAm ⟨2027, 6, 1⟩ .mitteilung .sonstig ⟨2027, 3, 1⟩) ⟨2028, 3, 2⟩ = .offen := by
-  decide
+    fristGewahrt (fristAm ⟨2027, 6, 1⟩ .mitteilung .sonstig ⟨2027, 3, 1⟩) ⟨2028, 3, 2⟩ = .nein := by
+  decide +kernel
 
-/-- **Frage:** Ihr Betrieb in Kärnten ist ein Betrieb der oberen Klasse. Die letzte Vor-Ort-Inspektion war am 1. März 2027. Muss die nächste
+/-- **Frage:** Ihr Betrieb in Kärnten, der nicht unter die Gewerbeordnung, das Abfallwirtschaftsgesetz oder das
+Mineralrohstoffgesetz fällt, ist ein Betrieb der oberen Klasse. Die letzte Vor-Ort-Inspektion war am 1. März 2027. Muss die nächste
 bis zum 1. März 2028 stattfinden? Und was gilt, wenn sie erst am 2. März 2028 stattfindet?
     **Antwort:** Ja, bis zum 1. März 2028 (§ 12 Abs 4 Satz 2 K-SBG 2015: höchstens ein Jahr), wenn das Inspektionsprogramm nichts anderes
-    festlegt und kein bedeutender Verstoß eine zusätzliche Inspektion binnen sechs Monaten verlangt (§ 12 Abs 5). Am 2. März 2028 ist das offen. -/
+    festlegt und kein bedeutender Verstoß eine zusätzliche Inspektion binnen sechs Monaten verlangt (§ 12 Abs 5). Am 2. März 2028 ist der Abstand überschritten. -/
 theorem frage_kaernten_inspektion_obere :
-    inspektionsabstand .obere ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = .ja ∧
-    inspektionsabstand .obere ⟨2027, 3, 1⟩ ⟨2028, 3, 2⟩ = .offen := by
-  decide
+    inspektionsabstand .nein .obere ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = .ja ∧
+    inspektionsabstand .nein .obere ⟨2027, 3, 1⟩ ⟨2028, 3, 2⟩ = .nein := by
+  decide +kernel
 
-/-- **Frage:** Ihr Betrieb in Kärnten ist ein Betrieb der unteren Klasse. Die letzte Inspektion war am 1. März 2025, die nächste am 1. März 2027.
+/-- **Frage:** Ihr Betrieb in Kärnten, der nicht unter die Gewerbeordnung, das Abfallwirtschaftsgesetz oder das
+Mineralrohstoffgesetz fällt, ist ein Betrieb der unteren Klasse. Die letzte Inspektion war am 1. März 2025, die nächste am 1. März 2027.
 Ist das für die Inspektion nach dem Seveso-Gesetz zulässig, wenn das Inspektionsprogramm nichts anderes festlegt?
     **Antwort:** Ja. Für die untere Klasse gilt ein Abstand von höchstens drei Jahren (§ 12 Abs 4 Satz 2 K-SBG 2015). Derselbe Abstand bei einem
-    Betrieb der oberen Klasse ist nein: dort gilt ein Jahr, und 14 Tage Spielraum ändern daran nichts. -/
+    Betrieb der oberen Klasse ist nein: dort gilt ein Jahr. -/
 theorem frage_kaernten_inspektion_untere :
-    inspektionsabstand .untere ⟨2025, 3, 1⟩ ⟨2027, 3, 1⟩ = .ja ∧
-    inspektionsabstand .obere ⟨2025, 3, 1⟩ ⟨2027, 3, 1⟩ = .nein := by
-  decide
+    inspektionsabstand .nein .untere ⟨2025, 3, 1⟩ ⟨2027, 3, 1⟩ = .ja ∧
+    inspektionsabstand .nein .obere ⟨2025, 3, 1⟩ ⟨2027, 3, 1⟩ = .nein := by
+  decide +kernel
 
 /-- **Frage:** Sie wohnen in Niederösterreich an einer Hauptverkehrsstraße. Eine Berechnung ergibt an Ihrer Fassade 61 dB (Lden); die Lärmkarte
 gibt nur die Klasse an, nicht den genauen Wert (§ 5 Abs 3). Überschreitet das den Schwellenwert der Umgebungslärmschutzverordnung, wenn für die

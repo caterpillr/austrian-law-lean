@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Kärntner Seveso-Betriebegesetz 2015: Fristen und Höchstabstände der Betreiberpflichten (§§ 4 bis 8, 10, 12, 16, 17)
@@ -10,7 +11,7 @@ Keine Rechtsauskunft. Siehe README.
 ## Geltungsbeginn
 
 Die Fassung gilt seit 2. Dezember 2015 (§ 19 Abs 1: Inkrafttreten am Tag nach der Kundmachung; RIS: `LKT40010426`, § 0). Vor diesem Tag
-antworten die Fristfunktionen mit `none` (`fristAm`); die Vorgängerregelung (K-SBG, LGBl. Nr. 62/2003) ist nicht modelliert.
+antwortet `fristAm` mit `none` (die Abstandsfunktionen haben keinen Stichtag); die Vorgängerregelung (K-SBG, LGBl. Nr. 62/2003) ist nicht modelliert.
 
 Die Fassung seit 1. September 2022 (RIS) ändert §§ 1, 2, 4, 7, 11, 13, 18 und 19. Für die hier modellierten Fristen gilt die
 Fassung 2015 und 2027 gleich: § 4 Abs 2 Z 2 (ein Jahr, `LKT40010410`) und § 7 Abs 1 (mindestens alle fünf Jahre, `LKT40010413`) wurden
@@ -20,24 +21,27 @@ im Wortlaut der Fassung 2015 gelesen. §§ 5, 6, 8, 10, 12, 16 und 17 sind seit 
 
 § 1 Abs 4 Satz 2 nimmt Betriebe aus, die der Gewerbeordnung 1994, dem Abfallwirtschaftsgesetz 2002 oder dem Mineralrohstoffgesetz
 unterliegen. Das Modell prüft das nicht; die Anwendung muss vorher feststellen, dass der Betrieb unter das Gesetz fällt. Die Klasse
-(untere oder obere) ist Eingabe. Sicherheitsbericht (§ 6 Abs 1) und Notfallplan (§ 8 Abs 1) gelten nur für Betriebe der oberen Klasse;
+(untere oder obere) ist Eingabe. Sicherheitsbericht (§ 6 Abs 1), Notfallplan (§ 8 Abs 1) und die Information der Öffentlichkeit nach § 10 Abs 3 und 4 gelten nur für Betriebe der oberen Klasse;
 `frist` und die Abstandsfunktionen prüfen die Klasse nicht.
 
 ## Lesarten
 
-* **Fristende ohne Verschiebung.** Das Gesetz ordnet keine Verschiebung eines Fristendes an einem Samstag, Sonntag oder Feiertag an.
-  Ob ein Rahmen wie § 33 AVG oder § 903 ABGB gilt, ist eine offene Lesart. Das Modell antwortet bis `spielraumTage` (14) Tage nach dem
-  Fristende mit `offen` und danach mit `nein` (`fristGewahrt`, `hoechstabstand`). Die 14 Tage sind eine Lesart, keine nachgerechnete
-  Folge arbeitsfreier Tage: der Feiertagskalender ist nicht modelliert.
+* **Fristende an einem freien Tag.** Das Gesetz ordnet keine Verschiebung an. Ob § 33 Abs 2 AVG eingreift, ist eine offene Lesart:
+  `ja` bis zum rechnerischen Ende, `offen` nur bis zum nächsten Werktag, wenn das Ende auf einen freien Tag fällt, danach `nein`
+  (`Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung`). Die Hemmungen im Frühjahr 2020 sind nicht gerechnet: die hier
+  nachgerechneten festen Termine liegen 2015 und 2016.
 * **Bestehende Betriebe (§ 17).** § 17 Satz 1 verlangt die Angaben nach § 4 Abs 1 Z 1, 3 und 4 bis 31. Dezember 2015; nur diese Angaben
-  setzt das Modell für die Mitteilung an (`bestehend`, `mitteilung`). Für Ergänzungen zu Z 2 und 5 verweist Satz 4 auf § 4 Abs 2 Z 2, dessen
-  Zeitpunkt hier nicht gerechnet wird. Für das Sicherheitskonzept verweist § 17 „sinngemäß“ auf § 5 Abs 2 Z 2; wann dort der Zeitpunkt liegt,
-  sagt der Text nicht, deshalb `none`.
+  setzt das Modell für die Mitteilung an (`bestehend`, `mitteilung`). Nach § 17 Satz 3 sind die übrigen Unterlagen nur nachzureichen, soweit
+  sie der Behörde noch nicht übermittelt oder nicht mehr aktuell sind: die Fristen für bestehende Betriebe setzen voraus, dass das der Fall
+  ist (Annahme, keine Eingabe). Für Ergänzungen zu § 4 Abs 1 Z 2 und 5 verweist Satz 4 auf § 4 Abs 2 Z 2, dessen Zeitpunkt hier nicht
+  gerechnet wird. Für das Sicherheitskonzept verweist Satz 4 „sinngemäß“ auf § 5 Abs 2 (ein Jahr); ob das Jahr am 1. Juni 2015 (§ 2 Z 6)
+  oder am 2. Dezember 2015 (§ 19 Abs 1) beginnt, sagt der Text nicht: `frist` gibt dafür `none`, `konzeptBestehendGewahrt` antwortet
+  bis 1. Juni 2016 `ja`, bis 2. Dezember 2016 `offen`, danach `nein`.
 * **Zählweise.** „Frist von einem Jahr ab dem Zeitpunkt“ rechnet das Modell als Jahrestag (`plusJahre`), ohne den Anfangstag mitzuzählen.
   Das ist eine Lesart; der Text setzt keine Zählweise fest.
-* **Inspektionsabstand (§ 12 Abs 4 Satz 2).** Der Abstand gilt, soweit das Inspektionsprogramm nichts anderes festlegt. Das Modell prüft nur
-  den Grundfall; ein anderes Programm ist nicht als Eingabe modelliert, deshalb bleibt eine Überschreitung im Spielraum `offen`. Ein
-  bedeutender Verstoß verlangt nach § 12 Abs 5 Satz 2 eine zusätzliche Inspektion binnen sechs Monaten.
+* **Inspektionsabstand (§ 12 Abs 4 Satz 2).** Der Abstand gilt nur, soweit die Behörde im Inspektionsprogramm nichts anderes festgelegt
+  hat (Eingabe `anderesFestgelegt`); ist das `ja` oder `offen`, ist das Ergebnis `offen`. Ein bedeutender Verstoß verlangt nach § 12 Abs 5
+  Satz 2 eine zusätzliche Inspektion binnen sechs Monaten.
 
 ## Rechtsprechung
 
@@ -50,7 +54,8 @@ Suche zählt nicht als Beleg dafür, dass es keine Entscheidung gibt.
 * Die Mitteilung eines sonstigen Betriebs hat ein Jahr, der Sicherheitsbericht zwei Jahre Zeit (`fristAm`, Beispiel unten).
 * Ein Betrieb der oberen Klasse muss nach dem Grundfall jährlich, einer der unteren Klasse alle drei Jahre vor Ort überprüft werden
   (`inspektionsabstand`). Ein Abstand von zwei Jahren ist für die untere Klasse eingehalten, für die obere nicht (Beispiel unten).
-* Mehr als 14 Tage nach dem Fristende antwortet das Modell mit `nein`; innerhalb dieser Frist bleibt es `offen`.
+* Nach dem rechnerischen Ende antwortet das Modell `nein`; `offen` bleibt nur die Zeit bis zum nächsten Werktag, wenn das Ende auf
+  einen freien Tag fällt (`fristGewahrt`).
 
 ## Nicht modelliert
 
@@ -95,6 +100,7 @@ Suche zählt nicht als Beleg dafür, dass es keine Entscheidung gibt.
 namespace AustrianLawLean.KrntSeveso.Pflichten
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Beginn der Fassung (§ 19 Abs 1, RIS: seit 2. Dezember 2015). -/
@@ -157,55 +163,58 @@ def frist (p : Pflicht) (a : Betriebsart) (beginn : Datum) : Option Datum :=
 def fristAm (stichtag : Datum) (p : Pflicht) (a : Betriebsart) (beginn : Datum) : Option Datum :=
   if gilt stichtag then frist p a beginn else none
 
-/-- Der Spielraum nach dem Fristende in Tagen (Lesart, Kopf): bis dahin antwortet das Modell `offen`, danach `nein`. -/
-def spielraumTage : Nat := 14
-
-/-- Ist eine Frist gewahrt, wenn die Handlung am Tag `eingang` erfolgt? `ja` bis zum Fristende einschließlich; bis `spielraumTage` Tage
-danach `offen` (eine Verschiebung ist denkbar, Kopf); danach `nein`. Ohne Datum `offen`. -/
+/-- Ist eine Frist gewahrt, wenn die Handlung am Tag `eingang` erfolgt? `ja` bis zum rechnerischen Ende, `offen` bis zum nach § 33
+Abs 2 AVG verschobenen Ende, danach `nein` (Lesart, Kopf). Ohne Datum `offen`. -/
 def fristGewahrt (f : Option Datum) (eingang : Datum) : Wertung :=
   match f with
   | none => .offen
-  | some d =>
-    if Datum.le eingang d then .ja
-    else if Datum.le eingang (d.plusTage spielraumTage) then .offen
-    else .nein
+  | some d => rechtzeitigMitOderOhneVerschiebung d eingang
 
-/-- Höchstabstand: die nächste Handlung liegt höchstens `monate` Monate nach der letzten. `ja` innerhalb des Abstands, bis
-`spielraumTage` Tage danach `offen`, danach `nein` (Lesart Spielraum, Kopf). Verwendet für § 7 Abs 1 (fünf Jahre), § 8 Abs 1
-(drei Jahre), § 10 Abs 3 Z 1 und Abs 4 (fünf Jahre), § 12 Abs 4 (ein bzw. drei Jahre), § 12 Abs 5 (sechs Monate) und § 12 Abs 6
-(vier Monate). -/
+/-- § 17 Satz 4 mit § 5 Abs 2: die Frist für das fehlende oder nicht aktuelle Sicherheitskonzept eines bestehenden Betriebs. Das Jahr
+beginnt am 1. Juni 2015 oder am 2. Dezember 2015 (Kopf): `ja` bis 1. Juni 2016, `nein` nach dem 2. Dezember 2016, dazwischen `offen`.
+
+@key p17 -/
+def konzeptBestehendGewahrt (eingang : Datum) : Wertung :=
+  if Datum.le eingang ⟨2016, 6, 1⟩ then .ja
+  else if fristGewahrt (some ⟨2016, 12, 2⟩) eingang = .nein then .nein
+  else .offen
+
+/-- Höchstabstand: die nächste Handlung liegt höchstens `monate` Monate nach der letzten. Am Ende des Abstands gilt dasselbe wie bei
+`fristGewahrt`. Verwendet für § 7 Abs 1 (fünf Jahre), § 8 Abs 1 (drei Jahre), § 10 Abs 3 Z 1 und Abs 4 (fünf Jahre), § 12 Abs 4
+(ein bzw. drei Jahre), § 12 Abs 5 (sechs Monate) und § 12 Abs 6 (vier Monate). -/
 def hoechstabstand (monate : Nat) (letzte naechste : Datum) : Wertung :=
-  let ende := letzte.plusMonate monate
-  if Datum.le naechste ende then .ja
-  else if Datum.le naechste (ende.plusTage spielraumTage) then .offen
-  else .nein
+  fristGewahrt (some (letzte.plusMonate monate)) naechste
 
-/-- Vor-Ort-Abstand der Inspektionen (§ 12 Abs 4 Satz 2): höchstens ein Jahr bei der oberen, drei Jahre bei der unteren Klasse.
+/-- Vor-Ort-Abstand der Inspektionen (§ 12 Abs 4 Satz 2): höchstens ein Jahr bei der oberen, drei Jahre bei der unteren Klasse, außer
+die Behörde hat im Inspektionsprogramm anderes festgelegt (`anderesFestgelegt`; dann oder wenn das offen ist, `offen`).
 
 @key p12/abs4/satz2 -/
-def inspektionsabstand (k : Klasse) (letzte naechste : Datum) : Wertung :=
-  match k with
-  | .obere => hoechstabstand 12 letzte naechste
-  | .untere => hoechstabstand 36 letzte naechste
+def inspektionsabstand (anderesFestgelegt : Wertung) (k : Klasse) (letzte naechste : Datum) : Wertung :=
+  match anderesFestgelegt, k with
+  | .nein, .obere => hoechstabstand 12 letzte naechste
+  | .nein, .untere => hoechstabstand 36 letzte naechste
+  | _, _ => .offen
 
 /-- § 7 Abs 1 Satz 1: das Sicherheitskonzept oder der Sicherheitsbericht ist mindestens alle fünf Jahre zu überprüfen.
 
 @key p7/abs1/satz1 -/
 def ueberpruefungAlleFuenfJahre (letzte naechste : Datum) : Wertung := hoechstabstand 60 letzte naechste
 
-/-- § 8 Abs 1: der interne Notfallplan ist spätestens alle drei Jahre zu überprüfen, erforderlichenfalls zu erproben und zu aktualisieren.
+/-- § 8 Abs 1: der interne Notfallplan ist spätestens alle drei Jahre zu überprüfen, erforderlichenfalls zu erproben und zu aktualisieren. Gilt nur für Betriebe der oberen Klasse
+(Annahme, nicht geprüft).
 
 @key p8/abs1 -/
 def notfallplanAlleDreiJahre (letzte naechste : Datum) : Wertung := hoechstabstand 36 letzte naechste
 
-/-- § 10 Abs 3 Z 1 und Abs 4 Satz 3: die Information der Öffentlichkeit ist längstens alle fünf Jahre zu wiederholen.
+/-- § 10 Abs 3 Z 1 und Abs 4 Satz 3: die Information der Öffentlichkeit ist längstens alle fünf Jahre zu wiederholen. Gilt nur für
+Betriebe der oberen Klasse (Annahme, nicht geprüft).
 
 @key p10/abs3/z1
 @key p10/abs4/satz3 -/
 def informationAlleFuenfJahre (letzte naechste : Datum) : Wertung := hoechstabstand 60 letzte naechste
 
 /-- § 12 Abs 5 Satz 2: nach einem bedeutenden Verstoß findet die zusätzliche Inspektion längstens sechs Monate nach der
-vorhergehenden statt (Eingabe: der Verstoß ist festgestellt).
+vorhergehenden statt (Annahme: der Verstoß ist festgestellt).
 
 @key p12/abs5/satz2 -/
 def zusatzinspektionSechsMonate (vorige naechste : Datum) : Wertung := hoechstabstand 6 vorige naechste
@@ -231,13 +240,20 @@ def strafeZulaessig (cent : Nat) : Bool := decide (cent ≤ strafObergrenzeCent)
 
 /-! ## Sätze -/
 
-/-- Beispiel: ein sonstiger Betrieb, der am 1. März 2027 unter das Gesetz fällt, muss die Mitteilung bis zum 1. März 2028 übermitteln.
-Am Tag des Fristendes ist die Frist gewahrt, am folgenden Tag `offen` (Spielraum), 16. März 2028 `nein`. -/
-example : fristGewahrt (fristAm ⟨2027, 6, 1⟩ .mitteilung .sonstig ⟨2027, 3, 1⟩) ⟨2028, 3, 1⟩ = .ja := by decide
+/-- Beispiel: ein sonstiger Betrieb, der am 1. März 2027 unter das Gesetz fällt, muss die Mitteilung bis zum 1. März 2028 (Mittwoch)
+übermitteln; am 2. März 2028 ist die Frist versäumt. -/
+example : fristGewahrt (fristAm ⟨2027, 6, 1⟩ .mitteilung .sonstig ⟨2027, 3, 1⟩) ⟨2028, 3, 1⟩ = .ja := by decide +kernel
 
-example : fristGewahrt (fristAm ⟨2027, 6, 1⟩ .mitteilung .sonstig ⟨2027, 3, 1⟩) ⟨2028, 3, 2⟩ = .offen := by decide
+example : fristGewahrt (fristAm ⟨2027, 6, 1⟩ .mitteilung .sonstig ⟨2027, 3, 1⟩) ⟨2028, 3, 2⟩ = .nein := by decide +kernel
 
-example : fristGewahrt (fristAm ⟨2027, 6, 1⟩ .mitteilung .sonstig ⟨2027, 3, 1⟩) ⟨2028, 3, 16⟩ = .nein := by decide
+/-- Ende am Samstag, 4. März 2028: am Montag, 6. März, `offen`, am 7. März `nein`. -/
+example : fristGewahrt (fristAm ⟨2027, 6, 1⟩ .mitteilung .sonstig ⟨2027, 3, 4⟩) ⟨2028, 3, 6⟩ = .offen := by decide +kernel
+
+example : fristGewahrt (fristAm ⟨2027, 6, 1⟩ .mitteilung .sonstig ⟨2027, 3, 4⟩) ⟨2028, 3, 7⟩ = .nein := by decide +kernel
+
+/-- Sicherheitskonzept eines bestehenden Betriebs: die beiden möglichen Fristenden. -/
+example : konzeptBestehendGewahrt ⟨2016, 6, 1⟩ = .ja ∧ konzeptBestehendGewahrt ⟨2016, 6, 2⟩ = .offen ∧
+    konzeptBestehendGewahrt ⟨2016, 12, 2⟩ = .offen ∧ konzeptBestehendGewahrt ⟨2016, 12, 3⟩ = .nein := by decide +kernel
 
 /-- Der Sicherheitsbericht eines sonstigen Betriebs hat zwei Jahre Zeit, die Mitteilung nur eines. -/
 example : frist .sicherheitsbericht .sonstig ⟨2027, 3, 1⟩ = some ⟨2029, 3, 1⟩ := by decide
@@ -255,44 +271,36 @@ example : fristAm ⟨2015, 12, 1⟩ .mitteilung .sonstig ⟨2015, 12, 1⟩ = non
 
 example : gilt ⟨2015, 12, 2⟩ = true := by decide
 
-/-- Beispiel: die Überprüfung des Sicherheitsberichts alle fünf Jahre. Am Ende der Frist ist sie eingehalten, einen Tag später `offen`,
-am 20. Januar 2030 `nein` (nach dem Spielraum). -/
-example : ueberpruefungAlleFuenfJahre ⟨2025, 1, 1⟩ ⟨2030, 1, 1⟩ = .ja := by decide
+/-- Beispiel: die Überprüfung alle fünf Jahre. Das Ende ist der 1. Jänner 2030 (Feiertag): am 2. Jänner `offen`, am 3. Jänner `nein`. -/
+example : ueberpruefungAlleFuenfJahre ⟨2025, 1, 1⟩ ⟨2030, 1, 1⟩ = .ja := by decide +kernel
 
-example : ueberpruefungAlleFuenfJahre ⟨2025, 1, 1⟩ ⟨2030, 1, 2⟩ = .offen := by decide
+example : ueberpruefungAlleFuenfJahre ⟨2025, 1, 1⟩ ⟨2030, 1, 2⟩ = .offen := by decide +kernel
 
-example : ueberpruefungAlleFuenfJahre ⟨2025, 1, 1⟩ ⟨2030, 1, 20⟩ = .nein := by decide
+example : ueberpruefungAlleFuenfJahre ⟨2025, 1, 1⟩ ⟨2030, 1, 3⟩ = .nein := by decide +kernel
 
-/-- Zwei Jahre seit der letzten Inspektion: für die untere Klasse eingehalten (drei Jahre), für die obere nicht (ein Jahr, danach nach
-dem Spielraum `nein`). -/
-example : inspektionsabstand .untere ⟨2025, 1, 1⟩ ⟨2027, 1, 1⟩ = .ja := by decide
+/-- Zwei Jahre seit der letzten Inspektion: für die untere Klasse eingehalten (drei Jahre), für die obere nicht (ein Jahr). Hat das
+Inspektionsprogramm anderes festgelegt, ist das Ergebnis `offen`. -/
+example : inspektionsabstand .nein .untere ⟨2025, 1, 1⟩ ⟨2027, 1, 1⟩ = .ja := by decide +kernel
 
-example : inspektionsabstand .obere ⟨2025, 1, 1⟩ ⟨2027, 1, 1⟩ = .nein := by decide
+example : inspektionsabstand .nein .obere ⟨2025, 1, 1⟩ ⟨2027, 1, 1⟩ = .nein := by decide +kernel
+
+example : inspektionsabstand .ja .obere ⟨2025, 1, 1⟩ ⟨2027, 1, 1⟩ = .offen := by decide +kernel
 
 /-- Ein Betrieb der oberen Klasse, dessen Inspektion am 1. März 2027 war, muss die nächste bis 1. März 2028 haben. -/
-example : inspektionsabstand .obere ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = .ja := by decide
+example : inspektionsabstand .nein .obere ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = .ja := by decide +kernel
 
 /-- Die Höchststrafe nach § 16 Abs 2 ist 10 000 Euro; der Betrag selbst steht in Cent. -/
 example : strafeZulaessig 1000000 = true := by decide
 
 example : strafeZulaessig 1000001 = false := by decide
 
-/-- Nach dem Spielraum antwortet das Modell mit `nein`; innerhalb des Spielraums nie mit `ja`, sondern mit `offen`. Die Verschiebung
-ist eine offene Lesart (Kopf). -/
-theorem fristGewahrt_nach_spielraum_nein (d e : Datum) (h1 : Datum.le e d = false)
-    (h2 : Datum.le e (d.plusTage spielraumTage) = false) : fristGewahrt (some d) e = .nein := by
-  unfold fristGewahrt
-  simp [h1, h2]
+/-- Ein Inspektionsprogramm, das anderes festlegt oder bei dem das offen ist, lässt den Grundfall nicht anwenden. -/
+theorem inspektion_programm_offen (w : Wertung) (h : w ≠ .nein) (k : Klasse) (a b : Datum) :
+    inspektionsabstand w k a b = .offen := by
+  cases w <;> cases k <;> first | rfl | exact absurd rfl h
 
-/-- Ein Höchstabstand, der nach dem Spielraum überschritten wird, ist `nein`. -/
-theorem hoechstabstand_nach_spielraum_nein (monate : Nat) (letzte naechste : Datum)
-    (h1 : Datum.le naechste (letzte.plusMonate monate) = false)
-    (h2 : Datum.le naechste ((letzte.plusMonate monate).plusTage spielraumTage) = false) :
-    hoechstabstand monate letzte naechste = .nein := by
-  unfold hoechstabstand
-  simp [h1, h2]
-
-/-- Bestehende Betriebe: die Frist des Sicherheitsberichts ist der 1. Juni 2016, unabhängig vom Beginn der Frist. -/
+/-- Ausgewiesen (entfaltet nur die Definition): Bestehende Betriebe: die Frist des Sicherheitsberichts ist der 1. Juni 2016, unabhängig
+vom Beginn der Frist. -/
 theorem sicherheitsbericht_bestehend_fest (b : Datum) :
     frist .sicherheitsbericht .bestehend b = some ⟨2016, 6, 1⟩ := rfl
 
