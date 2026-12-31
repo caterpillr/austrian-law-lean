@@ -2906,6 +2906,7 @@ import AustrianLawLean.Fragen.Geschwindigkeit
 import AustrianLawLean.Fragen.Gesellschaften
 import AustrianLawLean.Fragen.Gesellschafterausschluss
 import AustrianLawLean.Fragen.Gesellschafterdarlehen
+import AustrianLawLean.Fragen.GesundheitsAnerkennung
 import AustrianLawLean.Fragen.Gesundheitsberufe
 import AustrianLawLean.Fragen.GesundheitsberufeMmhmgMabg
 import AustrianLawLean.Fragen.GesundheitsberufePflichten
@@ -3877,6 +3878,7 @@ import AustrianLawLean.GesAusG.Abfindung
 import AustrianLawLean.GesAusG.Voraussetzungen
 import AustrianLawLean.GesAusG.Vorbereitung
 import AustrianLawLean.GeschlKG.Geschlechtskrankheiten
+import AustrianLawLean.GesundheitsAnerkennung.Gemeinsam
 import AustrianLawLean.GewO.Adressverlag151
 import AustrianLawLean.GewO.Altanlagen376
 import AustrianLawLean.GewO.Altberechtigungen376
@@ -5288,9 +5290,11 @@ import AustrianLawLean.MinBestG.Ergaenzungssteuer
 import AustrianLawLean.MinStG.Agrardiesel
 import AustrianLawLean.MinStG.Steuersaetze
 import AustrianLawLean.MinStG.Steuerschuld
+import AustrianLawLean.MMHmG.Anerkennung
 import AustrianLawLean.MMHmG.Ausbildung
 import AustrianLawLean.MMHmG.Berechtigung
 import AustrianLawLean.MMHmG.Ergaenzung
+import AustrianLawLean.MMHmG.Nostrifikation
 import AustrianLawLean.MMHmZV.Zeugnis
 import AustrianLawLean.MRG.AbgabenrechtlicheVorschriften
 import AustrianLawLean.MRG.Abloese
@@ -5368,6 +5372,7 @@ import AustrianLawLean.MTDG.Notfall
 import AustrianLawLean.MTDG.Pflichten
 import AustrianLawLean.MTDG.Vorbehalt
 import AustrianLawLean.MusterSchG.Schutzdauer
+import AustrianLawLean.MusThG.Anerkennung
 import AustrianLawLean.MusThG.Ausbildung
 import AustrianLawLean.MusThG.Berechtigung
 import AustrianLawLean.MusThG.Eintragung
@@ -6050,9 +6055,11 @@ import AustrianLawLean.RZG.Stichtag
 import AustrianLawLean.SaatG.Inverkehrbringen
 import AustrianLawLean.SaatG.Sortenzulassung
 import AustrianLawLean.SaatG.Strafen
+import AustrianLawLean.SanG.Anerkennung
 import AustrianLawLean.SanG.Ausbildung
 import AustrianLawLean.SanG.Berufsberechtigung
 import AustrianLawLean.SanG.Kompetenzen
+import AustrianLawLean.SanG.Nostrifikation
 import AustrianLawLean.SanG.Pflichten
 import AustrianLawLean.SanG.Ruhen
 import AustrianLawLean.SanG.Strafen
