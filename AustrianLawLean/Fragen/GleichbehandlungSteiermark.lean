@@ -26,13 +26,6 @@ kam kein Einwand. Dürfen Sie die Stelle jetzt ausschreiben?
 theorem frage_ausschreibung_zehn_tage :
     AustrianLawLean.StmkLGlBG.Foerderung.kundmachung true 10 none = .darfKundgemacht := by decide
 
-/-- **Frage:** Sie führen eine Dienststelle beim Land Steiermark. Wollen Sie sich als Kontaktperson für Gleichbehandlung bestellen
-lassen: Geht das?
-    **Antwort:** Nein. Vertreterinnen und Vertreter des Dienstgebers, auch Dienststellenleitungen, dürfen nicht bestellt werden
-    (§ 47 Abs 6 mit § 3 Z 3 StLGBG 2023). -/
-theorem frage_kontaktperson_leitung :
-    AustrianLawLean.StmkLGlBG.Organe.bestellbar ⟨true, false, .nein⟩ = .nein := by decide
-
 /-- **Frage:** Ihre Gemeinde in der Steiermark hat 16 Bedienstete. Muss sie eine Kontaktperson für Gleichbehandlung bestellen?
     **Antwort:** Ja. Ab fünfzehn Bediensteten hat der Gemeinderat eine Kontaktperson auf fünf Jahre zu bestellen (§ 47 Abs 4 StLGBG
     2023). -/

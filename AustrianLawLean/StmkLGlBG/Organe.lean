@@ -517,6 +517,7 @@ theorem verurteilung_genuegt (g : Abberufungsgruende) (h : g.verurteilt = true) 
 example : abberufungsrecht ⟨.nein, .offen, .nein, true⟩ = .ja := verurteilung_genuegt _ rfl
 
 /-!
+@nicht-modelliert 20001756/p39/abs7/satz4: Fundstellenvermerk.
 @nicht-modelliert 20001756/p39@LST40036350/abs3: beratende Stimme ohne Rechtsfolge für den Beschluss (in `beschluss` erwähnt).
 @nicht-modelliert 20001756/p39@LST40036350/abs4: Geschäftsordnung.
 @nicht-modelliert 20001756/p39@LST40036350/abs5: Geschäftsstelle, Organisation.

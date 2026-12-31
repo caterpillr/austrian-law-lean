@@ -65,7 +65,7 @@ geben die Rahmenfunktionen `none` aus. Die Verstoßfunktionen sind nach der Fass
 * § 2 (Abgaben ohne Landes- und Gemeindeverwaltungsabgaben): Annahme der Eingabe, nicht gerechnet.
 * § 8 und § 9 (Anzeigepflicht der Abgabenbehörde, Nachzahlung der verkürzten Abgabe unberührt): Verfahrenspflichten ohne Strafrahmen.
 * Das Verwaltungsstrafrecht des Bundes (Bundes-VStG: Strafbemessung, Verschulden, Verfolgungsverjährung, Ersatzfreiheitsstrafe): nicht hier;
-  die Subsidiarität nach § 3 (das Gesetz gilt nicht, soweit sich aus den Abgabenvorschriften etwas anderes ergibt) ist Tatsache, keine Rechenregel.
+  die Subsidiarität nach § 3 (Vorrang haben die einzelnen Abgabenvorschriften: Das Gesetz gilt nicht, wenn sich aus ihnen etwas anderes ergibt) ist Tatsache, keine Rechenregel; die Funktionen setzen voraus, dass keine abweichende Vorschrift besteht.
 * § 4 bis § 7 (Abgabenbehörden, Haftung, örtliche Zuständigkeit), § 13 (eigener Wirkungsbereich), § 14 Abs 2 bis 8 (Außerkrafttreten, Übergangsrecht
   für Abgabenkommissionen und Berufungen 2018): nicht gerechnet.
 

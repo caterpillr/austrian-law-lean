@@ -5,6 +5,7 @@ festgehaltene Prüfsumme je Zeile und des Textes außerhalb der Tabellen.
 
 `--summen` druckt die neuen Prüfsummen (nach neuem Lesen am RIS eintragen)."""
 import re
+import pathlib
 import sys
 
 from uebersicht_jagdfischerei import (KENNUNG, LAENDER, MODUL, WORTE_TAGE, arme, block, fehler, nennt, pruefe_seite,
@@ -18,7 +19,7 @@ BEDINGUNG = {1: "Haftpflicht", 2: "Wohnsitz", 3: "Begleitung", 4: "18"}
 # SHA-256 (10 Stellen) je Tabellenzeile, in Seitenreihenfolge.
 SOLL_ZEILEN: list[str] = ["97cc60a9ce", "6275384d00", "7ea754f5ee", "993ef2625e", "414b595b56", "11dcc3cf5c", "5279321442", "fa173721a1", "b980b956c5", "d54a3ac4b6", "ecee3279a1", "b1ac96d4cf", "7eab5ac64f", "f2a1255218", "67a2a44ae2", "651c1a32c2", "260a065592", "a34a0e0701", "1fa92144a7", "0a62875b74", "fd9f45251e", "924da34e04", "85dc07d547", "4ac16ff7fa", "1ccf6a06d4", "fe11a92db6", "115f4d2259"]
 # SHA-256 des Textes außerhalb der Tabellen.
-SOLL_REST = "f5c31e8eac"
+SOLL_REST = "38c1d7d34a"
 
 def jagen(tab: list[str]) -> None:
     alter, tage, monate = arme(block("jagd_werte"))
@@ -67,7 +68,21 @@ def schaden(tab: list[str]) -> None:
                 fehler.append(f"{land}: zweite Frist {c[3]!r} nennt {n} {art} nicht")
 
 
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+
+def abgabe_salzburg() -> None:
+    """Die Beträge des Abschnitts zur Salzburger Jagdrechtsabgabe gegen `gesetzText` (Cent) im Modul."""
+    modul = (ROOT / "AustrianLawLean/SbgJagdrAbgG/Abgabe.lean").read_text(encoding="utf-8")
+    m = re.search(r"def gesetzText : Saetze := \{ eigenjagd := (\d+), gemeinschaft := (\d+), stadtGemeinschaft := (\d+), mindest := (\d+) \}", modul)
+    e, g, s_, mind = (int(x) for x in m.groups())
+    soll = f"je Hektar Jagdgebiet 0,{e} € (Gemeinschaftsjagdgebiet 0,{g} €, in der Stadt\nSalzburg 0,{s_} €), jedenfalls aber {mind // 100} €"
+    if soll not in (ROOT / "site/jagen.md").read_text(encoding="utf-8"):
+        fehler.append("Jagdrechtsabgabe Salzburg: Beträge passen nicht zum Modul")
+
+
 def main() -> int:
+    abgabe_salzburg()
     return pruefe_seite("site/jagen.md", ["| Land | Prüfung | Mindestalter |", "| Land | Eigenjagd ab", "| Land | melden bis"],
                         [LAENDER] * 3, (jagen, grund, schaden), SOLL_ZEILEN, SOLL_REST)
 

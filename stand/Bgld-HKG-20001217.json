@@ -224,7 +224,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-31",
       "dateien": [
-        "AustrianLawLean/BgldHKG/Laerm.lean"
+        "AustrianLawLean/BgldHKG/Laerm.lean",
+        "AustrianLawLean/BgldHKV/Laerm.lean"
       ]
     },
     {

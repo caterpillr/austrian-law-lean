@@ -54,8 +54,8 @@ Die Fristen des § 2a Abs 1 gelten seit 1. November 1998 (§ 11 Abs 2); davor `n
 * ‚Bebaut‘ und ‚Bauland im Sinn der raumordnungsrechtlichen Bestimmungen‘ sind Tatsachen der Eingabe.
 * Der Abstand wird in Zentimetern gemessen (kleinste Einheit; 100 m sind 10 000 cm). ‚Nicht mehr als 100 m‘ heißt: 10 000 cm ist noch innerhalb.
 * Die Ausnahme nach § 4 Abs 5 gilt nach dem Wortlaut („Ausnahmen von der Verpflichtung nach Abs. 1“) nur für die Pflicht nach Abs 1; das Modell nimmt sie für die Pflicht nach Abs 3 aus (Lesart). Die unverhältnismäßigen Kosten (§ 4 Abs 5a) gelten für beide.
-* Die Ausnahme nach § 4 Abs 5 und die unverhältnismäßigen Kosten (§ 4 Abs 5a) sind Wertungen des Aufrufers: Die Baubehörde entscheidet die Ausnahme,
-  das Modell rechnet nicht, ob die Voraussetzungen vorliegen.
+* Bei § 4 Abs 5 zählt die erteilte Ausnahme (Bescheid), nicht das bloße Vorliegen der Voraussetzungen; ob sie erteilt ist und ob die
+  Kosten unverhältnismäßig sind (§ 4 Abs 5a), gibt der Aufrufer an.
 * **Kostendeckel (Lesart).** Satz 4 sagt ‚In diesem Fall‘; `kostenLaengeCm` deckelt im erschlossenen Bauland unabhängig vom Abstand.
 * Die Regenwasser-Pflicht setzt eine Regenwasser- oder Mischwasserkanalisation voraus (§ 4 Abs 2): Tatsache `regenKanal`.
 
@@ -130,7 +130,8 @@ def pflichtRoh (l : Lage) : Wertung :=
   else if l.mehraufwandGemeinde && l.bestandteilKanal then .ja
   else .offen
 
-/-- Die Anschlusspflicht (§ 4 Abs 1, 3, 5, 5a) zum Stichtag. Die Ausnahme nach Abs 5 gilt nur für die Pflicht nach Abs 1 (innerhalb
+/-- Die Anschlusspflicht (§ 4 Abs 1, 3, 5, 5a) zum Stichtag. `ausnahme` steht für eine erteilte Ausnahme (Bescheid der
+    Baubehörde), nicht für bloß vorliegende Voraussetzungen. Die Ausnahme nach Abs 5 gilt nur für die Pflicht nach Abs 1 (innerhalb
     von 100 m oder im erschlossenen Bauland), Abs 5a für beide Fälle. `none` vor 1. Juli 2010. -/
 def anschlussPflicht (stichtag : Datum) (l : Lage) (ausnahme unverhaeltnismaessig : Wertung) : Option Wertung :=
   if inFassungAb fassungAnschluss stichtag then

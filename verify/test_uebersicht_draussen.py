@@ -25,7 +25,7 @@ SOLL_ZEILEN: list[str] = [
     "2c90127ab9", "6dede3fba2", "142c499f0c", "96c7fbfa74", "1a21aeb760", "4fd8c11bbf", "2eea4ba04b", "8b13562152", "8754bdd1ca",
     "514c1f6448",
 ]
-SOLL_REST = {"zelten": "7faba6312d", "baeume-faellen": "82e43c9056", "laerm": "589494ab39", "betteln": "05942b9cf9"}
+SOLL_REST = {"zelten": "7faba6312d", "baeume-faellen": "82e43c9056", "laerm": "078494d3a5", "betteln": "05942b9cf9"}
 
 fehler: list[str] = []
 
@@ -165,6 +165,14 @@ if not fehler:
             fehler.append(f"{c[0]}: stilles Betteln ohne Einschränkung gewerbsmäßig {c[1]!r}")
         if "gruppe" in verboten[n] and "Gruppe" not in c[1]:
             fehler.append(f"{c[0]}: stilles Betteln ohne Einschränkung Gruppe {c[1]!r}")
+
+# Die Lärmwerte der Seite (§ 24c Bgld. HK-VO) gegen die Tabelle des Moduls `BgldHKV/Laerm.lean` (Zehntel-dB).
+werte_modul = (ROOT / "AustrianLawLean/BgldHKV/Laerm.lean").read_text(encoding="utf-8")
+for seitenname, art in (("Bauland-Wohngebiet", "wohngebiet"), ("Gemischtes Baugebiet, Erholung und Tourismus", "gemischtOderTourismus"),
+                        ("Dorfgebiet, Grünland-Kellerzone", "dorfOderKellerzone")):
+    soll = [int(re.search(rf"\| \.{art}, \.{z} => (\d+)", werte_modul).group(1)) // 10 for z in ("tag", "abend", "nacht")]
+    if f"| {seitenname} | " + " | ".join(f"{w} dB" for w in soll) + " |" not in SEITEN["laerm"]:
+        fehler.append(f"laerm: Werte für {seitenname} passen nicht zum Modul ({soll})")
 
 stand = set()
 for f in (ROOT / "stand").glob("*.json"):

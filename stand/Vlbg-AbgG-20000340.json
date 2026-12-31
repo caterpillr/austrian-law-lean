@@ -1,6 +1,9 @@
 {
   "land": "Vorarlberg",
   "gesetzesnummer": "20000340",
+  "indizes": [
+    "40 Abgabenrecht"
+  ],
   "normen": [
     {
       "kurz": "Vlbg AbgG",

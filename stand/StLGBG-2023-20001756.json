@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20001756",
+  "indizes": [
+    "2060 Gleichbehandlung"
+  ],
   "normen": [
     {
       "kurz": "StLGBG 2023",

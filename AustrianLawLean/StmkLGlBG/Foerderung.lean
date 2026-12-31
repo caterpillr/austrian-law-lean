@@ -287,6 +287,7 @@ example : gemeindeProgrammFehlt ⟨2027, 1, 1⟩ .ja false = some .ja ∧ gemein
     gemeindeProgrammFehlt ⟨2026, 7, 21⟩ .ja false = none := by decide +kernel
 
 /-!
+@nicht-modelliert 20001756/p13/abs4/satz4: Fundstellenvermerk.
 @nicht-modelliert 20001756/p13@LST40036342/abs1: Hinwirkungspflicht von Land und Gemeinden, ohne Rechtsfolge im Einzelfall.
 @nicht-modelliert 20001756/p16@LST40036343/abs1: Pflicht der Landesregierung, das Programm zu erlassen; ohne Frist.
 @nicht-modelliert 20001756/p16@LST40036343/abs2: Inhalt des Programms.

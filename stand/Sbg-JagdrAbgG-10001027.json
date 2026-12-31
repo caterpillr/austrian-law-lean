@@ -1,6 +1,9 @@
 {
   "land": "Salzburg",
   "gesetzesnummer": "10001027",
+  "indizes": [
+    "21 Abgabenwesen"
+  ],
   "normen": [
     {
       "kurz": "Sbg JagdrAbgG",
@@ -52,6 +55,34 @@
       "nummer": "8",
       "dokumentnummer": "LSB12012137",
       "hash": "sha256:0199607f91d44067060e47c26136e5221e69b05f325126ba7bab3f14c913d346",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgJagdrAbgG/Abgabe.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg JagdrAbgG",
+      "gesetzesnummer": "10001027",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB12012132",
+      "hash": "sha256:594dddc18cf4254528fdb2f9073767303a502620dc78fb5f62a76dc304f5c0d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgJagdrAbgG/Abgabe.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg JagdrAbgG",
+      "gesetzesnummer": "10001027",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40002301",
+      "hash": "sha256:5d3916c7023227ba0397be6f0c19d52cb12f665d11a13a625bb7dcb4574c2479",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-31",
       "dateien": [

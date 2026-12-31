@@ -330,6 +330,7 @@ example : anzeigePflicht .offen true true = .offen := by decide
 example : anzeigePflicht .nein true true = .nein := by decide
 
 /-!
+@nicht-modelliert 20001756/p51/abs5/satz3: Fundstellenvermerk.
 @nicht-modelliert 20001756/p40@LST40036351/abs11: Aufnahme in den Bericht; Beginn der acht Wochen und Vorliegen eines Vorschlags nicht abgebildet.
 @nicht-modelliert 20001756/p51@LST40036356/abs5/satz1: laufende Erhebung der Daten, ohne Frist.
 @nicht-modelliert 20001756/p44@LST40036354/abs1: die übrigen Ziffern sind Aufgaben und Befugnisse, nicht gerechnet; darunter die Pflicht der Z 11, mindestens einmal im Jahr Besprechungen mit den Kontaktpersonen abzuhalten.

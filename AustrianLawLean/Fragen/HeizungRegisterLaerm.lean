@@ -1,7 +1,6 @@
 import AustrianLawLean.BgldHKG.Laerm
+import AustrianLawLean.BgldHKV.Laerm
 import AustrianLawLean.BgldHKG.Registrierung
-import AustrianLawLean.BgldHKG.Pruefberechtigte
-import AustrianLawLean.BgldHKG.Pruefbedingungen
 import AustrianLawLean.OoeLuftEG.Register
 import AustrianLawLean.OoeLuftEG.Gasanlagen
 import AustrianLawLean.OoeLuftEG.Datenbank
@@ -11,7 +10,7 @@ import AustrianLawLean.OoeLuftEG.Datenbank
 
 Keine Rechtsauskunft. Siehe README.
 
-Die Fassungen sind die vom 29. Dezember 2026. Die Antworten zu Oberösterreich setzen voraus, dass die
+Die Fassungen sind die vom 31. Dezember 2026. Die Antworten zu Oberösterreich setzen voraus, dass die
 Anlage keine Industrieanlage nach der Richtlinie 2010/75/EU ist (§ 2 Abs 5). Wo ein Gesetz schweigt oder zwei Lesarten hat, steht „Offen“.
 -/
 
@@ -19,15 +18,29 @@ namespace AustrianLawLean.Fragen.HeizungRegisterLaerm
 
 open AustrianLawLean
 
-/-! ## Burgenland -/
+/-! ## Burgenland: Lärm -/
 
 /-- **Frage:** Ihre Wärmepumpe im Burgenland heizt auch Ihr Warmwasser und ist zu laut. Setzt Ihnen die Behörde eine Frist, sie zu reparieren oder stillzulegen?
-    **Antwort:** Nein. Die Frist von längstens acht Wochen gibt es bei einer Wärmepumpe nicht, die auch das Warmwasser bereitet (§ 35a Abs 4 des Burgenländischen Heizungs- und Klimaanlagengesetzes). Die lärmtechnischen Anforderungen müssen Sie trotzdem einhalten. -/
-example : BgldHKG.Laerm.sanierungsfrist ⟨2027, 1, 15⟩ ⟨.nein, .nein, true, some 3000, .nein⟩ = some .nein := by decide
+    **Antwort:** Nein. Die Frist von längstens acht Wochen gibt es nicht bei einer Wärmepumpe, die auch das Warmwasser bereitet (§ 35a Abs 4 des Burgenländischen Heizungs- und Klimaanlagengesetzes). Die Lärmwerte müssen Sie trotzdem beachten. Läuft Ihre Pumpe schon seit vor dem 13. Oktober 2021, müssen Sie dafür nur zumutbare und angemessene Maßnahmen setzen (§ 39a Abs 2 der Heizungs- und Klimaanlagenverordnung). -/
+example : (BgldHKG.Laerm.sanierungsfrist ⟨2027, 1, 15⟩ ⟨.nein, .nein, .waermepumpeMitWarmwasser, some ⟨2023, 1, 1⟩, .nein, .nein, some 3000, .nein⟩).map (·.frist) = some .nein := by decide
+
+/-- **Frage:** Ihre Wärmepumpe im Burgenland läuft schon seit 2018 und ist zu laut. Darf die Behörde verlangen, dass Sie sie stilllegen?
+    **Antwort:** Nein. Bei Wärmepumpen, die schon vor dem 13. Oktober 2021 betrieben wurden, darf die Behörde die dauerhafte Stilllegung nicht vorschreiben. Sie müssen nur solche Umbauten setzen, deren Kosten zum Alter und Zustand der Pumpe passen und die Ihnen zumutbar sind (§ 39a Abs 2 der Burgenländischen Heizungs- und Klimaanlagenverordnung). Ab dem 13. Oktober 2021 neu in Betrieb genommene Pumpen haben diesen Schutz nicht. -/
+example : (BgldHKG.Laerm.sanierungsfrist ⟨2027, 1, 15⟩ ⟨.nein, .nein, .waermepumpeNurHeizen, some ⟨2018, 1, 1⟩, .ja, .ja, some 3000, .nein⟩).map (·.stilllegung) = some .nein := by decide
+
+/-- **Frage:** Wie laut darf die Wärmepumpe Ihres Nachbarn im Burgenland nachts sein, wenn Sie im Bauland-Wohngebiet wohnen?
+    **Antwort:** Zwischen 22 und 6 Uhr liegt der Wert für Dauergeräusche an der Grundstücksgrenze bei 30 dB; tiefe Töne (C-bewertet) dürfen höchstens 20 dB mehr sein. Hält die Pumpe das ein, ist sie nicht unzumutbar laut. Mehr ist allein noch kein Verstoß und ist erlaubt, wenn der Grundpegel um höchstens 3 dB steigt. Lief die Pumpe schon vor dem 13. Oktober 2021, muss nur umgebaut werden, was zumutbar und angemessen ist (§§ 24c, 39a Abs 2 der Burgenländischen Heizungs- und Klimaanlagenverordnung). -/
+example : BgldHKV.Laerm.grenzwertZehntel (.bauland .wohngebiet) 1380 = some 300 := by decide
+
+/-- **Frage:** Die Behörde im Burgenland hat Ihnen wegen einer lauten Anlage eine Frist zur Reparatur gesetzt. Wie lang darf sie höchstens sein?
+    **Antwort:** Höchstens acht Wochen. Die Behörde setzt sie mit Bescheid (§ 35a Abs 4 des Burgenländischen Heizungs- und Klimaanlagengesetzes). -/
+example : BgldHKG.Laerm.fristZulaessig 56 = true ∧ BgldHKG.Laerm.fristZulaessig 57 = false := by decide
 
 /-- **Frage:** Ihre Klimaanlage im Burgenland überschreitet die Lärmwerte um 8 Prozent, und Unterlagen belegen, dass Abhilfe nur mit unverhältnismäßig großem Aufwand möglich wäre. Muss die Behörde Ihnen trotzdem eine Sanierungsfrist setzen?
     **Antwort:** Nein. Bei höchstens 10 Prozent Überschreitung und diesem Nachweis hat die Behörde davon abzusehen (§ 35a Abs 6 des Burgenländischen Heizungs- und Klimaanlagengesetzes). -/
-example : BgldHKG.Laerm.sanierungsfrist ⟨2027, 1, 15⟩ ⟨.nein, .nein, false, some 800, .ja⟩ = some .nein := by decide
+example : (BgldHKG.Laerm.sanierungsfrist ⟨2027, 1, 15⟩ ⟨.nein, .nein, .klimaanlage, none, .nein, .nein, some 800, .ja⟩).map (·.frist) = some .nein := by decide
+
+/-! ## Burgenland: Feuerungsanlagen -/
 
 /-- **Frage:** Sie nehmen 2027 im Burgenland eine neue Feuerungsanlage mit 2 MW Brennstoffwärmeleistung in Betrieb, die keine Genehmigung nach Gewerbe-, Abfall- oder Elektrizitätsrecht braucht. Genügt es, sie ein paar Tage danach zu registrieren?
     **Antwort:** Nein. Eine neue mittelgroße Anlage ist vor der Inbetriebnahme im Onlineregister zu registrieren, außer sie ist schon nach Bundesrecht registriert (§ 45 Abs 1 und 5 des Burgenländischen Heizungs- und Klimaanlagengesetzes). -/
@@ -36,15 +49,6 @@ example : BgldHKG.Registrierung.neueRechtzeitig false 2000 ⟨2027, 3, 1⟩ ⟨2
 /-- **Frage:** Ihre Feuerungsanlage im Burgenland hat 2 MW, läuft seit 2015 und braucht keine Genehmigung nach Gewerbe-, Abfall- oder Elektrizitätsrecht. Ist es im Jänner 2027 noch rechtzeitig, sie zu registrieren?
     **Antwort:** Ja. Bestehende Anlagen mit höchstens 5 MW sind bis 31. Dezember 2028 zu registrieren (§ 45 Abs 4 des Burgenländischen Heizungs- und Klimaanlagengesetzes). -/
 example : BgldHKG.Registrierung.bestehendeRechtzeitig false 2000 ⟨2027, 1, 15⟩ = some .ja := by decide +kernel
-
-/-- **Frage:** Eine händisch beschickte Holzfeuerung mit 7 kW wird vor dem Inverkehrbringen im Burgenland geprüft (nicht bei der wiederkehrenden Überprüfung zu Hause). Muss dabei auch die Teillast nachgewiesen werden?
-    **Antwort:** Nein. Bei handbeschickten Anlagen unter 8 kW genügt der Nachweis bei Nennlast (§ 8 Abs 2 des Burgenländischen Heizungs- und Klimaanlagengesetzes). -/
-example : BgldHKG.Pruefbedingungen.teillastNoetig ⟨2027, 1, 15⟩ ⟨true, true, true, .sonstige, false, false, false, 7000⟩
-    = some false := by decide +kernel
-
-/-- **Frage:** Ein Prüfer im Burgenland hat sein Messgerät im März 2027 kalibrieren lassen. Darf er Ihre Heizung damit im Mai 2028 noch prüfen?
-    **Antwort:** Das ist offen. Das Gesetz verlangt die Kalibrierung mindestens jährlich; ob damit zwölf Monate oder jedes Kalenderjahr gemeint ist, sagt es nicht (§ 37 Abs 7 des Burgenländischen Heizungs- und Klimaanlagengesetzes). Fragen Sie nach dem Datum der letzten Kalibrierung. -/
-example : BgldHKG.Pruefberechtigte.kalibrierungAktuell ⟨2027, 3, 1⟩ ⟨2028, 5, 1⟩ = .offen := by decide +kernel
 
 /-! ## Oberösterreich -/
 

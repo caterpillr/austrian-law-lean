@@ -535,6 +535,7 @@ import AustrianLawLean.Alltagsfristen.SanG
 import AustrianLawLean.Alltagsfristen.SbgFLG
 import AustrianLawLean.Alltagsfristen.SbgGSG
 import AustrianLawLean.Alltagsfristen.SbgHebV
+import AustrianLawLean.Alltagsfristen.SbgJagdrAbgG
 import AustrianLawLean.Alltagsfristen.SbgLTWO
 import AustrianLawLean.Alltagsfristen.SbgMBG
 import AustrianLawLean.Alltagsfristen.SbgSchOAG
@@ -1433,6 +1434,7 @@ import AustrianLawLean.BgldHKG.Pruefberechtigte
 import AustrianLawLean.BgldHKG.Registrierung
 import AustrianLawLean.BgldHKG.Strafen
 import AustrianLawLean.BgldHKG.Ueberpruefung
+import AustrianLawLean.BgldHKV.Laerm
 import AustrianLawLean.BgldHKV.Ueberpruefung
 import AustrianLawLean.BgldIPPC.Aenderung
 import AustrianLawLean.BgldIPPC.Betreiberpflichten

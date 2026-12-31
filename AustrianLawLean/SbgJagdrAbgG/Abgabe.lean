@@ -24,6 +24,9 @@ Zitate (wörtlich, RIS, Landesnorm):
 
 Rechtsprechung (RIS, Abfrage des Lesers): VwGH, VfGH, LVwG Salzburg und Justiz mit den Suchworten ‚Jagdrechtsabgabe‘ und ‚Jagdrechtsabgabegesetz‘ sowie die Normsuche ‚Sbg JagdrAbgG‘ beim VwGH: jeweils 0 Treffer. Kein Rechtssatz in diesem Modul. Verordnungen nach § 2 Abs 2 Satz 2 im Landesrecht: ohne Treffer (eine andere Suchform wurde nicht versucht).
 
+Nur ergänzend gelesen, nicht modelliert (für die Übersichtsseite Fristen): § 3 (`LSB12012132`, Abgabepflichtiger) und § 7 (`LSB40002301`,
+Strafbestimmungen).
+
 ## Geltungsbeginn
 
 Abgabenzeiträume ab 1. Jänner 1998 (§ 8 Abs 3). Die Höhe des § 2 Abs 2 gilt nach dem Index seit 1. Jänner 2011 (`LSB40011235`);
@@ -48,7 +51,7 @@ Die Fälligkeit (§ 4) gilt nach dem Index seit 1. Jänner 2005; davor `none`.
 
 * Die Fläche in Quadratmetern ist die Eingabe; ein Hektar hat 10 000 m². Der Abgabenbetrag wird je Jagdgebiet gerechnet, nicht je
   Jagdinhaber.
-* `Gemeinschaftsjagdgebiet` und `in der Stadt Salzburg` sind Tatsachen der Eingabe.
+* Ob es ein Gemeinschaftsjagdgebiet ist und ob es in der Stadt Salzburg liegt, sind Tatsachen der Eingabe.
 * Fristen: Für Abgaben der Länder gilt seit 2010 die BAO (§ 1 Abs 1). Fällt der 15. Juli auf einen Samstag, Sonntag oder
   Feiertag, ist der nächste Werktag der letzte Tag (§ 108 Abs 3 BAO, `fristendeBao108`). Für die Jahre 2005 bis 2009 ist die damals
   geltende Verfahrensvorschrift nicht gelesen: zwischen dem 15. Juli und dem nächsten Werktag `offen`.

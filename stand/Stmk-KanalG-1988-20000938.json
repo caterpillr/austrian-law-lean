@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000938",
+  "indizes": [
+    "8230 Kanalisation"
+  ],
   "normen": [
     {
       "kurz": "Stmk KanalG 1988",
