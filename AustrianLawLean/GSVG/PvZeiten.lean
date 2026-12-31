@@ -477,9 +477,7 @@ def monate116a (mehrling : Bool) (dauer : Nat) (naechstes : Option (Nat × Optio
     nicht Karenzgeld) bezogen und keiner pensionsversichert war; dann ist nichts vermutet.
     @key p116a/abs6 -/
 def erziehungsVermutung (geburt : Datum) (nurKbg : Bool) (mutter vater : ASVG.Ersatzzeiten227.Elterndaten) : Option Vermutung :=
-  if geburt.lt ⟨2017, 3, 1⟩ && nurKbg && mutter.bezogGeld && vater.bezogGeld && !mutter.pflichtversichert &&
-      !vater.pflichtversichert then none
-  else vermutung mutter vater
+  ASVG.Ersatzzeiten227.vermutungNachGeburt geburt nurKbg mutter vater
 
 /-- § 116b Abs 1: Erziehungszeit vor 1956. Wohnsitz im Inland bei der Geburt, nur eigene Kinder (die Verweisung nennt
 § 116a Abs 2 Z 1 bis 3, Z 2 und 3 sind aufgehoben), tatsächlich und überwiegend erzogen.

@@ -216,7 +216,7 @@ Keine belegte Abweichung der Rechtsprechung vom Wortlaut.
 * @nicht-modelliert 10008147/p697/z1: Inkrafttreten mit 1. Juni 2016.
 * @nicht-modelliert 10008147/p697/z2: Inkrafttreten einer Überschrift mit 1. Juli 2016.
 * @nicht-modelliert 10008147/p697/z3: Rückwirkendes Inkrafttreten an die Feststellung zur EU-Beihilfe gebunden.
-* @nicht-modelliert 10008147/p698/abs1: Inkrafttreten mit 1. März 2017 für Geburten nach dem 28. Februar 2017; bei heutigen Geburten ist die Bedingung immer erfüllt.
+* @nicht-modelliert 10008147/p698/abs1: Inkrafttreten mit 1. März 2017 für Geburten nach dem 28. Februar 2017; bei heutigen Geburten ist die Bedingung immer erfüllt; für ältere rechnet § 227a Abs 6 `ASVG.Ersatzzeiten227.vermutungNachGeburt`.
 * @nicht-modelliert 10008147/p698/abs2: Inkrafttreten für Versicherungsfälle nach dem 28. Februar 2017; bei heutigen Fällen erfüllt.
 * @nicht-modelliert 10008147/p698/abs3: Außerkrafttreten mit Ablauf des 28. Februar 2017.
 * @nicht-modelliert 10008147/p699/t1: Inkrafttreten mit 1. September 2016.
