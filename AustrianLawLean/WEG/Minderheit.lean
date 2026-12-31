@@ -89,6 +89,10 @@ Abgefragt: `ris.py judikatur "WEG §24"` und `"WEG §30"` (Justiz); Kernbestimmu
   Miteigentümer beeinträchtigen konnte und damit den Mehrheitsbeschluss unwirksam macht, hängt von den
   Umständen des Einzelfalls ab.« Ein Formfehler führt also nicht stets zur Unwirksamkeit; das Modell sagt
   deshalb nur, dass formelle Mängel ein Grund sind, die Rechtsunwirksamkeit feststellen zu lassen.
+* **RS0118450** (ECLI:AT:OGH0002:2003:RS0118450, zu WEG 1975 § 13b Abs 4 und WEG 2002 § 24 Abs 6): »Besteht der Anschein (Rechtsschein) eines Mehrheitsbeschlusses, ist eine fristgerechte Anfechtung erforderlich, bei deren Unterbleiben der Mangel heilt. Besteht ein solcher Anschein nicht - wie etwa dann, wenn die Minderheit unter Ausschluss der Mehrheit einen Beschluss fasst - ist unheilbare Nichtigkeit anzunehmen.« Gerechnet in `befristetAnfechtbar`.
+* **RS0118451** (ECLI:AT:OGH0002:2003:RS0118451): »Ob der Anschein eines Mehrheitsbeschlusses gegeben ist, hängt von den Umständen des Einzelfalles ab. In Zweifelsfällen ist bei der Zulässigkeit des Außerstreitverfahrens zur Erleichterung einer Klarstellung Großzügigkeit angebracht; bei der Abgrenzung zwischen nichtigen und anfechtbaren Beschlüssen wird sodann im Zweifel im Interesse der Rechtssicherheit für (befristete) Anfechtbarkeit zu entscheiden sein.«
+* **RS0122302** (ECLI:AT:OGH0002:2007:RS0122302): »Ein solcher Beschluss kann nach Ablauf der einmonatigen Anfechtungsfrist nicht mehr aus den in § 24 Abs 6 WEG 2002 genannten Gründen (wozu auch die angebliche Verfehlung des vertraglich vorgesehenen Erfordernisses der Einstimmigkeit gehört) angefochten werden. Die gleichzeitige Geltendmachung eines Anfechtungsgrundes nach § 29 WEG führt nicht zur Verlängerung der Anfechtungsfrist aufgrund formeller Mängel.«
+* **RS0109262** (ECLI:AT:OGH0002:1997:RS0109262, zu WEG 1975 § 14, § 15 und WEG 2002 §§ 17, 24): »Ein die Benützung gemeinsamer Teile und Anlagen der Liegenschaft regelnder Beschluss der Mehrheit der Miteigentümer konnte vor Inkrafttreten des 3. WÄG keine Bindung der Überstimmten bewirken und kann es auch nach der neuen Rechtslage nicht.« (nicht modelliert; nur auf der Seite zum Entscheidungsbaum).
 * **RS0130029** (ECLI:AT:OGH0002:2015:RS0130029): Maßgeblich für den Gegenstand des Beschlusses ist »nur der
   schriftlich zur Kenntnis gebrachte Text des Beschlusses«; ein vom Wortlaut abweichender subjektiver
   Parteiwille ist irrelevant.
@@ -150,7 +154,7 @@ Abgefragt: `ris.py judikatur "WEG §24"` und `"WEG §30"` (Justiz); Kernbestimmu
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 24, 25, 29, 30 WEG 2002, OGH RS0108769, RS0112201, RS0130029, RS0121904 | `monatsfrist_ab_anschlag`, `frist_verlaengert_sich`, `aufhebung_beispiele`, `einberufung_verlangen`, `ladung_zwei_wochen`, `hoechstens_haelfte_nie_mehrheit`, `ruecklage_geht_vor_entschaedigung`, `zwei_fristen_zwei_wege`
+-- Modultabelle: §§ 24, 25, 29, 30 WEG 2002, OGH RS0108769, RS0112201, RS0130029, RS0121904, RS0118450, RS0118451 | `monatsfrist_ab_anschlag`, `frist_verlaengert_sich`, `aufhebung_beispiele`, `einberufung_verlangen`, `ladung_zwei_wochen`, `hoechstens_haelfte_nie_mehrheit`, `ruecklage_geht_vor_entschaedigung`, `zwei_fristen_zwei_wege`
 
 namespace AustrianLawLean.WEG.Minderheit
 
@@ -189,9 +193,33 @@ example : antragInFrist ⟨2002, 6, 30⟩ ⟨2002, 7, 15⟩ 1 argKalender = .off
     antragInFrist ⟨2002, 7, 1⟩ ⟨2002, 8, 1⟩ 1 argKalender = .ja ∧
     antragInFrist ⟨2002, 7, 1⟩ ⟨2002, 8, 2⟩ 1 argKalender = .nein := by decide +kernel
 
+/-- § 24 Abs 6 Satz 1: „innerhalb eines Monats ab Anschlag“. -/
+def fristMonateP24 : Nat := 1
+
 /-- § 24 Abs 6: Ein Monat ab dem Anschlag des Beschlusses im Haus. `heute` ist der Tag des Antrags. -/
 def anfechtungInFrist (anschlag heute : Tag) (k : Fristkalender := argKalender) : Wertung :=
-  antragInFrist anschlag heute 1 k
+  antragInFrist anschlag heute fristMonateP24 k
+
+/-- Ob die Anfechtung an die Monatsfrist gebunden ist. Nach OGH RS0118450 verlangt ein Beschluss, der den Anschein eines
+    Mehrheitsbeschlusses hat, eine fristgerechte Anfechtung; ohne diesen Anschein (etwa: Die Minderheit beschließt unter Ausschluss
+    der Mehrheit) ist er unheilbar nichtig. Im Zweifel gilt nach RS0118451 die befristete Anfechtbarkeit, daher zählt `offen` wie
+    `ja`. `anschein` sagt, ob der Anschein besteht. -/
+def befristetAnfechtbar (anschein : Wertung) : Bool := anschein != .nein
+
+/-- Wie ein Wohnungseigentümer beim Beschluss gestimmt hat. -/
+inductive Stimme where
+  | dafuer
+  | dagegen
+  /-- Nicht abgestimmt oder Stimme unbekannt. -/
+  | keine
+  deriving DecidableEq, Repr
+
+/-- § 29 Abs 1 Satz 1: Den Antrag auf Aufhebung kann „jeder der Überstimmten“ stellen. Wer zugestimmt hat, ist nicht
+    überstimmt, wer dagegen gestimmt hat, ist es. Ob auch zählt, wer nicht abgestimmt hat, sagt der Text nicht (`offen`). -/
+def antragsberechtigtP29 : Stimme → Wertung
+  | .dafuer => .nein
+  | .dagegen => .ja
+  | .keine => .offen
 
 /-- § 29 Abs 1 Satz 2: Die Frist für den Antrag gegen einen Beschluss der außerordentlichen Verwaltung
     beträgt drei Monate, bei unterbliebener Verständigung von der beabsichtigten Beschlussfassung und
@@ -301,6 +329,13 @@ theorem verstaendigt_hat_nie_mehr_zeit (a h : Tag) (k : Fristkalender) (hg : a.g
 /-- Anwendung: Anschlag am 15. März 2027, Antrag am 14. Juni. -/
 example : aufhebungsantragRechtzeitig false ⟨2027, 3, 15⟩ ⟨2027, 6, 14⟩ = .ja :=
   verstaendigt_hat_nie_mehr_zeit _ _ _ (by decide) (by decide) (by decide +kernel)
+
+/-- Beispiele: Anschein `nein` löst die Frist nicht aus, `ja` und `offen` schon; wer dafür war, darf den Antrag nach § 29 nicht
+    stellen. -/
+theorem antragsberechtigt_und_anschein :
+    befristetAnfechtbar .ja = true ∧ befristetAnfechtbar .offen = true ∧ befristetAnfechtbar .nein = false ∧
+    antragsberechtigtP29 .dafuer = .nein ∧ antragsberechtigtP29 .dagegen = .ja ∧ antragsberechtigtP29 .keine = .offen ∧
+    fristMonateP24 = 1 := by decide
 
 /-! ## Aufhebung eines Beschlusses der außerordentlichen Verwaltung (§ 29 Abs 2 bis 4) -/
 

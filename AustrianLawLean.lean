@@ -7606,6 +7606,7 @@ import AustrianLawLean.WEG.Benuetzungsregelung
 import AustrianLawLean.WEG.Beschluss
 import AustrianLawLean.WEG.BewerberAnsprueche
 import AustrianLawLean.WEG.BewerberGrundbuch
+import AustrianLawLean.WEG.DiagrammBeschluss
 import AustrianLawLean.WEG.Eigentuemergemeinschaft
 import AustrianLawLean.WEG.Eigentuemervertreter
 import AustrianLawLean.WEG.Erloeschen

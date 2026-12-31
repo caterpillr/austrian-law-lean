@@ -139,6 +139,7 @@ import AustrianLawLean.UG.DiagrammStudienbeitrag
 import AustrianLawLean.StbG.DiagrammVerleihung
 import AustrianLawLean.StbG.DiagrammVerlust
 import AustrianLawLean.ZDG.DiagrammZivildienst
+import AustrianLawLean.WEG.DiagrammBeschluss
 
 /-!
 # Schreibt die DOT-Dateien der Beispiele (AP 200)
@@ -562,6 +563,10 @@ def beispiele : List (String × Diagramm) :=
     ("zivi-wehraufschub2", ZDG.DiagrammZivildienst.diagramm7),
     ("zivi-aufschub", ZDG.DiagrammZivildienst.diagramm8),
     ("zivi-aufschub2", ZDG.DiagrammZivildienst.diagramm9),
+    ("weg-beschluss", WEG.DiagrammBeschluss.diagramm1),
+    ("weg-beschluss-anschlag", WEG.DiagrammBeschluss.diagramm2),
+    ("weg-beschluss-fehler", WEG.DiagrammBeschluss.diagramm3),
+    ("weg-beschluss-aufheben", WEG.DiagrammBeschluss.diagramm4),
     ("betrieb-neu", GewO.DiagrammBetriebsanlage.diagramm1),
     ("betrieb-uebernehmen", GewO.DiagrammBetriebsanlage.diagramm2),
     ("betrieb-aendern", GewO.DiagrammBetriebsanlage.diagramm2b),

@@ -15,4 +15,5 @@ Kündigung, Befristung, Miethöhe, Ablöse, Mängel, Nachfolge, Umbau: Mit wenig
   <a class="entry-card" href="diagramme/nachfolge.html"><b>Mieter gestorben oder Wohnung weitergeben</b><span>Wer darf bleiben, und was kostet es dann?</span></a>
   <a class="entry-card" href="diagramme/umbau.html"><b>Umbauen oder untervermieten</b><span>Brauche ich die Zustimmung?</span></a>
   <a class="entry-card" href="diagramme/kurzzeitvermietung.html"><b>Kurzzeitvermietung der Eigentumswohnung</b><span>Darf ich meine Wohnung in Wien über Airbnb vermieten?</span></a>
+  <a class="entry-card" href="diagramme/weg-beschluss.html"><b>Beschluss der Eigentümergemeinschaft</b><span>Kann ich ihn anfechten, und bis wann?</span></a>
 </div>
