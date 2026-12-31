@@ -240,8 +240,9 @@ example : ersatzbestellungGebotenBgld ⟨2027, 1, 7⟩ ⟨2027, 3, 1⟩ (some �
 example : ersatzbestellungGebotenBgld ⟨2027, 1, 2⟩ ⟨2027, 1, 31⟩ none = some .offen := by decide +kernel
 example : ersatzbestellungGebotenBgld ⟨2026, 9, 30⟩ ⟨2027, 1, 7⟩ none = none := by decide +kernel
 
-/-- § 67 Abs 3, 7 und 8: Kommissionsmitglieder, Beauftragte und Gleichbehandlungsstelle sind binnen drei Monaten nach dem
-Inkrafttreten zu bestellen bzw. einzurichten. Das Ende rechnerisch: 1. 1. 2027.
+/-- § 67 Abs 1 Satz 2, Abs 3, 7 und 8: Kontaktpersonen (wenn die alte Periode bei Inkrafttreten schon endet), Kommissionsmitglieder,
+Beauftragte und Gleichbehandlungsstelle sind binnen drei Monaten nach dem Inkrafttreten zu bestellen bzw. einzurichten. Das Ende rechnerisch: 1. 1. 2027.
+@key 20001598/p67/abs1/satz2
 @key 20001598/p67/abs3/satz1
 @key 20001598/p67/abs7/satz1
 @key 20001598/p67/abs8 -/

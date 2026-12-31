@@ -93,7 +93,7 @@ def vorrangAusBgld : Wertung → VorrangBgld
 
 /-- § 18 Abs 5 bis 7: Ist eine Bewerberin vorrangig aufzunehmen oder zu bestellen? Gründe mit diskriminierender Wirkung zählen
 nicht (Abs 7).
-@key 20001598/p18/abs5
+@key 20001598/p18/abs5/satz1
 @key 20001598/p18/abs6
 @key 20001598/p18/abs7 -/
 def vorrangBgld (entscheidung : Datum) (a : AuswahlBgld) : VorrangBgld :=
@@ -205,6 +205,7 @@ example : massnahmenNoetigBgld .offen .ja = .ja := ausgleich_laesst_massnahmenBg
 @nicht-modelliert 20001598/p18/abs1: Hinwirkungspflicht ohne Rechtsfolge im Einzelfall.
 @nicht-modelliert 20001598/p18/abs2: Ausgewogenheit ohne Zahl, als Eingabe `ausgewogen` geführt.
 @nicht-modelliert 20001598/p18/abs3: welche Verwendungen ausgenommen sind, hängt an der Tätigkeit.
+@nicht-modelliert 20001598/p18/abs5/satz2-3: im Modulkopf als nicht modelliert genannt.
 @nicht-modelliert 20001598/p18/abs4: Liste der Funktionen.
 @nicht-modelliert 20001598/p19/abs2: Inhalt des Programms.
 @nicht-modelliert 20001598/p21/abs1: Gebot ohne Rechenregel.

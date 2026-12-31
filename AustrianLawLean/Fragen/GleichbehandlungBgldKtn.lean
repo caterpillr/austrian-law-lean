@@ -18,8 +18,7 @@ open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung
 
 /-- **Frage:** Sie bewerben sich 2027 im Burgenland als Frau um eine Stelle beim Land, sind gleich gut geeignet wie der beste
     Mitbewerber, und Frauen sind in Ihrer Verwendungsgruppe noch nicht ausgewogen vertreten. Haben Sie Vorrang?
-    **Antwort:** Ja, sofern keine Gründe in der Person eines Mitbewerbers überwiegen. Einen Anspruch auf die Stelle gibt das
-    nicht (§ 18 Abs 5 Bgld. GADG). -/
+    **Antwort:** Ja, sofern keine Gründe in der Person eines Mitbewerbers überwiegen (§ 18 Abs 5 Bgld. GADG). -/
 theorem frage_vorrang_burgenland :
     AustrianLawLean.BgldGlBG.vorrangBgld ⟨2027, 3, 1⟩ AustrianLawLean.BgldGlBG.musterAuswahlBgld = .vorrangig := by decide +kernel
 

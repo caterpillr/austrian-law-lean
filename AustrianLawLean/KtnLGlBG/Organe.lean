@@ -17,7 +17,7 @@ Funktionen mit Datum sagen davor nichts.
 ## Funktionsdauer
 
 Fünf Jahre nennen § 55 Abs 1 und 2 (Senate), § 58 Abs 2 (Frauen- und Gleichstellungsbeauftragte), § 61 Abs 1 (Leiterin der
-Gleichbehandlungsstelle) und § 65 (Landeskrankenanstalten).
+Gleichbehandlungsstelle), § 63 Abs 1 (Beauftragte der Statutarstädte) und § 65 (Landeskrankenanstalten).
 
 ## Lesarten
 

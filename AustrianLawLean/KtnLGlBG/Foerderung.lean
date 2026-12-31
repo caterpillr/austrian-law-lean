@@ -15,12 +15,13 @@ Das Gesetz gilt seit 1. 1. 2022. Nach § 79 Abs 15 ist § 41 nicht auf Aufnahmen
 anzuwenden, für die bei Inkrafttreten bereits eine Ausschreibung erfolgt ist (dann gilt § 26 K-LGBG, nicht modelliert). Am
 1. 5. 2024 wurde § 41 neu gefasst: Verglichen mit der Fassung davor (LKT40015914) sind die Namen der Modellfunktionen in
 Abs 3 geändert, die Gehaltsklassen der Bereiche und die Vorrangregeln gleich; die Namen sind nicht modelliert. Die Funktion zu
-§ 42 gibt für Entscheidungen vor dem 1. 5. 2024 `none`, die Fassung davor ist nicht verglichen.
+§ 42 gibt für Entscheidungen vor dem 1. 5. 2024 `none`; die Fassung davor weicht in Abs 2 ab und ist nicht modelliert.
 
 ## Anwendungsbereich (Annahme)
 
-Für Landeslehrpersonen an öffentlichen Pflichtschulen und an land- und forstwirtschaftlichen Berufs- und Fachschulen gilt das
-Gesetz nach § 2 Abs 2 nicht (mit den dort genannten Ausnahmen), für Landarbeiterinnen nach § 2 Abs 3 ebenso wenig: Die Funktionen dieses Moduls sind auf sie nicht anzuwenden.
+Nach § 6 Abs 1 und 3 zählen Landarbeiterinnen und Landeslehrpersonen weder zu den Dienstverhältnissen noch zu den
+Dienstnehmerinnen dieses Gesetzes (§ 2 Abs 2 und 3 schließen für sie außerdem das Diskriminierungsverbot mit Ausnahmen aus). Das
+Modell wendet die §§ 40 bis 42 deshalb nicht auf sie an (**Lesart**).
 
 ## Befunde
 
