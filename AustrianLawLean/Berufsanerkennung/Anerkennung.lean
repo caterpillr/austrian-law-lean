@@ -86,9 +86,12 @@ def beendigungInnerhalb (antrag : Datum) : Option Datum → Wertung
     Tätigkeit vorher, ist sie verletzt; liegt sie ganz in den zehn Jahren, ist sie gewahrt; begann sie früher und endete sie
     innerhalb, ist es zwischen zwei Lesarten (Beendigung oder ganze Ausübung) `offen`. -/
 def ausuebungInnerhalb (antrag beginn : Datum) (ende : Option Datum) : Wertung :=
-  match beendigungInnerhalb antrag ende with
-  | .ja => if Datum.le antrag (beginn.plusJahre 10) then .ja else .offen
-  | w => w
+  match ende with
+  | none => .ja
+  | some _ =>
+    match beendigungInnerhalb antrag ende with
+    | .ja => if Datum.le antrag (beginn.plusJahre 10) then .ja else .offen
+    | w => w
 
 /-- Die vier Wege der Anerkennung der Berufserfahrung (Richtlinie Art. 19, so in K-BQAG § 10 Abs 1 und 3 und Oö. BQAG § 9):
     drei Jahre selbständig (Zehn-Jahre-Grenze); zwei Jahre selbständig mit Ausbildung; zwei Jahre selbständig und drei Jahre
@@ -170,7 +173,8 @@ theorem ausuebung_offen_beispiel :
     ausuebungInnerhalb ⟨2026, 3, 1⟩ ⟨2014, 1, 1⟩ (some ⟨2017, 1, 1⟩) = .offen ∧
     beendigungInnerhalb ⟨2026, 3, 1⟩ (some ⟨2017, 1, 1⟩) = .ja ∧
     ausuebungInnerhalb ⟨2026, 3, 1⟩ ⟨2017, 1, 1⟩ (some ⟨2020, 1, 1⟩) = .ja ∧
-    ausuebungInnerhalb ⟨2026, 3, 1⟩ ⟨2010, 1, 1⟩ (some ⟨2015, 1, 1⟩) = .nein := by decide +kernel
+    ausuebungInnerhalb ⟨2026, 3, 1⟩ ⟨2010, 1, 1⟩ (some ⟨2015, 1, 1⟩) = .nein ∧
+    ausuebungInnerhalb ⟨2026, 3, 1⟩ ⟨2010, 1, 1⟩ none = .ja := by decide +kernel
 
 /-- Drei Monate, beide Seiten: ausgestellt am 15. Jänner 2026, vorgelegt am 15. April ja, am 16. April nein. -/
 theorem berufsanerkennung_bescheinigung_grenze :

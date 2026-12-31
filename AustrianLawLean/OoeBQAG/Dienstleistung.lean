@@ -23,16 +23,23 @@ Tag gibt jede Funktion `none`; die Fassung des § 14 von 2017 ist nicht verglich
 
 ## Lesarten
 
-* **Berufe ohne Gesundheits- oder Sicherheitsbezug.** Die Überprüfung nach § 15 Abs 1 betrifft nur solche, die die öffentliche
-  Gesundheit oder die Sicherheit berühren; für die anderen darf nach der Anzeige ohne Weiteres erbracht werden.
+* **Berufe ohne Gesundheits- oder Sicherheitsbezug.** Die Überprüfung nach § 15 Abs 1 betrifft nur Tätigkeiten, die die
+  öffentliche Gesundheit oder die Sicherheit berühren, § 15 Abs 2 und 5 unterscheiden nicht. Vor Bescheid oder Fristablauf ist
+  die Antwort für die übrigen Berufe deshalb `offen`.
+* **Europäischer Berufsausweis.** Am Tag mit derselben Zahl im achtzehnten Folgemonat ist `offen`, ob er noch gilt.
 * **Eignungsprüfung.** Nach § 15 Abs 4 entscheidet die Behörde auf Grund der Ergebnisse: Es zählt der positive Bescheid, nicht schon
   die bestandene Prüfung.
 * **„vor der Ausübung“ (§ 14 Abs 3).** Am selben Tag ist die Reihenfolge nicht bestimmbar: `offen`.
 * **Frist ohne Bescheid.** Ob die Frist des § 15 Abs 2 abgelaufen ist, kommt aus `OoeBQAG.pruefungEntschieden`.
+* **Vorübergehend und gelegentlich; jährliche Erneuerung.** Das Modell setzt voraus, dass die Tätigkeit nur vorübergehend und
+  gelegentlich ausgeübt wird und dass `anzeige` die für diesen Zeitraum gültige Anzeige ist (die erste oder ihre Erneuerung). Ob
+  rechtzeitig erneuert wurde, prüft es nicht.
+* **Frühjahr 2020.** Die Frist der Überprüfung rechnet `pruefungEntschieden` samt der Hemmung von 22. März bis 30. April 2020;
+  die übrigen Zeiträume hier (Berufsausweis, ein Jahr Berufsausübung, Tageszahlen) sind keine Verfahrensfristen.
 
 ## Rechtsprechung
 
-Siehe die Abfrage im Prüfbericht; es ist kein Rechtssatz zu diesen Paragraphen verwendet.
+RECHTSPRECHUNG_O
 
 ## Befunde
 
@@ -44,10 +51,15 @@ Siehe die Abfrage im Prüfbericht; es ist kein Rechtssatz zu diesen Paragraphen 
 ## Nicht modelliert
 
 * § 14 Abs 1 (vorzulegende Unterlagen), Abs 2 (jährliche Erneuerung), § 15 Abs 4 letzter Satz (Monatsfrist des Bescheids nach der
-  Prüfung), § 16 Abs 2 (Informationen), § 26 Abs 4 und 5 (unverzüglich, Rechtsschutz).
+  Prüfung), § 16 Abs 2 (Informationen), § 23 (Berufspraktika), § 26 Abs 4 und 5 (unverzüglich, Rechtsschutz).
 
 Stellen ohne Modell:
 
+@nicht-modelliert 20000917/p13@LOO40017917/abs1: Vorübergehender und gelegentlicher Charakter, von der Behörde im Einzelfall zu beurteilen: vorausgesetzt (siehe Lesarten).
+@nicht-modelliert 20000917/p13@LOO40017917/abs3, 20000917/p13@LOO40017917/abs4: Anwendbare Vorschriften und keine Pflichtmitgliedschaft in einer Berufsorganisation: Verweisung bzw. noch nicht modelliert.
+@nicht-modelliert 20000917/p14/abs2: Jährliche Erneuerung der Anzeige: nicht gerechnet; `anzeige` ist die gültige Anzeige (siehe Lesarten).
+@nicht-modelliert 20000917/p16@LOO40017920/abs2: Inhalt der Informationen an die Dienstleistungsempfänger: noch nicht modelliert.
+@nicht-modelliert 20000917/p26/abs4, 20000917/p26/abs5: Unverzügliche Unterrichtung und Rechtsschutz gegen die Warnung: noch nicht modelliert.
 @nicht-modelliert 20000917/p26@LOO40017930/abs1: Kreis der Berufe (Pflege und Erziehung Minderjähriger): eine Eingabe, keine Rechnung.
 
 Keine Rechtsauskunft. Siehe README.
@@ -68,14 +80,14 @@ def inkraftDienstleistung : Datum := ⟨2017, 7, 21⟩
 def inkraftMeldung : Datum := ⟨2020, 10, 30⟩
 
 /-- § 13 Abs 2: zulässig, wenn die Person im Niederlassungsstaat berechtigt ist (Z 1) und, bei dort nicht reglementiertem Beruf,
-    ihn in den zehn Jahren davor mindestens ein Jahr rechtmäßig ausgeübt hat (Z 2). Kärnten lässt dagegen bei nicht geregeltem Beruf
-    das Jahr genügen.
+    ihn in den zehn Jahren davor mindestens ein Jahr im Niederlassungsmitgliedstaat rechtmäßig ausgeübt hat (Z 2). Kärnten lässt
+    dagegen bei nicht geregeltem Beruf das Jahr in einem oder mehreren Mitgliedstaaten genügen.
 
     @key 20000917/p13@LOO40017917/abs2 -/
-def dienstleistungsberechtigt (stichtag : Datum) (dortGeregelt dortBerechtigt : Wertung) (monateInZehnJahren : Nat) :
+def dienstleistungsberechtigt (stichtag : Datum) (dortGeregelt dortBerechtigt : Wertung) (monateImNiederlassungsstaat : Nat) :
     Option Wertung :=
   if Datum.le inkraftDienstleistung stichtag then
-    some (dortBerechtigt.und (dortGeregelt.oder (Wertung.ofBool (decide (12 ≤ monateInZehnJahren)))))
+    some (dortBerechtigt.und (dortGeregelt.oder (Wertung.ofBool (decide (12 ≤ monateImNiederlassungsstaat)))))
   else none
 
 /-- Wie die Behörde über die Dienstleistung entschieden hat (§ 15 Abs 2 bis 4). -/
@@ -87,47 +99,59 @@ inductive Stand where
   /-- Überprüft, zulässig ohne Eignungsprüfung. -/
   | ohneEignungspruefung
   /-- Eignungsprüfung aufgetragen; `positiv`: die Behörde hat danach (Abs 4) die Zulässigkeit bejaht. -/
-  | eignungspruefung (positiv : Wertung)
+  | eignungspruefung (zugestellt : Datum) (positiv : Wertung)
   deriving DecidableEq
 
-/-- § 14 Abs 1 und § 15: darf die Dienstleistung am Tag `tag` erbracht werden? `angezeigt`: schriftliche Anzeige erfolgt.
+/-- § 14 Abs 1 und § 15: darf die Dienstleistung am Tag `tag` erbracht werden? `angezeigtOderErsetzt`: schriftliche Anzeige erfolgt oder ersetzt (§ 14 Abs 3
+    Information über die Meldung in einem anderen Bundesland, Abs 4 Europäischer Berufsausweis). Eine Eignungsprüfung, die erst nach
+    Fristablauf aufgetragen wurde, hindert nicht mehr.
     `anzeige`, `vollstaendig` (Tag der vollständigen Vorlage), `schwierigkeiten` bestimmen die Frist des § 15 Abs 2.
     Vorausgesetzt ist die Berechtigung nach § 13 Abs 2 (`dienstleistungsberechtigt`): `ja` heißt, dass nach diesem Verfahren nichts
     entgegensteht.
 
     @key 20000917/p14@LOO40021596/abs1, 20000917/p15@LOO40017919/abs1, 20000917/p15@LOO40017919/abs2, 20000917/p15@LOO40017919/abs4, 20000917/p15@LOO40017919/abs5 -/
-def dienstleistungNachAnzeige (anzeige vollstaendig tag : Datum) (angezeigt : Bool)
+def dienstleistungNachAnzeige (anzeige vollstaendig tag : Datum) (angezeigtOderErsetzt : Bool)
     (beruehrtGesundheitOderSicherheit schwierigkeiten : Wertung) (stand : Stand) : Option Wertung :=
   if ¬ Datum.le inkraftMeldung tag then none
-  else if ¬ angezeigt then some .nein
+  else if ¬ angezeigtOderErsetzt ∨ Datum.lt tag anzeige then some .nein
   else
     let geprueft : Option Wertung :=
       match stand with
       | .keinBescheid =>
         zulaessigNachFristablauf anzeige vollstaendig tag schwierigkeiten none
       | .ohneUeberpruefung | .ohneEignungspruefung => some .ja
-      | .eignungspruefung p => some p
+      | .eignungspruefung zugestellt p =>
+        (pruefungEntschieden anzeige vollstaendig zugestellt schwierigkeiten).map fun rechtzeitig =>
+          match rechtzeitig with
+          | .nein => .ja
+          | .ja => p
+          | .offen => if p = .ja then .ja else .offen
     match beruehrtGesundheitOderSicherheit with
-    | .nein => some .ja
     | .ja => geprueft
-    | .offen => geprueft.map fun g => if g = .ja then .ja else .offen
+    | .nein | .offen => geprueft.map fun g => if g = .ja then .ja else .offen
 
 /-- Welche Berufsbezeichnung die dienstleistende Person führen muss. -/
 inductive Bezeichnung where
   | herkunft
+  /-- Ob die Überprüfung erfolgreich war, steht noch nicht fest. -/
+  | offen
   /-- Die landesrechtlich vorgesehene Berufsbezeichnung ist zu führen. -/
   | landesbezeichnung
   deriving DecidableEq
 
 /-- § 16 Abs 1: die Bezeichnung des Niederlassungsstaats; bei Tätigkeiten, die Gesundheit oder Sicherheit berühren, nach
-    erfolgreicher Überprüfung die landesrechtliche. Eine Entscheidung ohne Überprüfung ist keine erfolgreiche Überprüfung (Lesart).
+    erfolgreicher Überprüfung die landesrechtliche. Eine Entscheidung ohne Überprüfung ist keine erfolgreiche Überprüfung (Lesart). Bei partiellem Berufszugang gilt nach § 22
+    Abs 5 die Bezeichnung des Herkunftsstaats.
 
     @key 20000917/p16@LOO40017920/abs1 -/
-def berufsbezeichnung (stichtag : Datum) (beruehrtGesundheitOderSicherheit : Bool) (stand : Stand) : Option Bezeichnung :=
+def berufsbezeichnung (stichtag : Datum) (beruehrtGesundheitOderSicherheit : Bool) (stand : Stand)
+    (teilqualifikation : Bool) : Option Bezeichnung :=
   if Datum.le inkraftDienstleistung stichtag then
-    some (match beruehrtGesundheitOderSicherheit, stand with
+    some (if teilqualifikation then .herkunft
+      else match beruehrtGesundheitOderSicherheit, stand with
       | true, .ohneEignungspruefung => .landesbezeichnung
-      | true, .eignungspruefung .ja => .landesbezeichnung
+      | true, .eignungspruefung _ .ja => .landesbezeichnung
+      | true, .eignungspruefung _ .offen => .offen
       | _, _ => .herkunft)
   else none
 
@@ -156,17 +180,20 @@ def dreiTageOffen (ereignis tag : Datum) : Option Wertung :=
 
 /-- Ist die Anzeige erfolgt und die Frist des § 15 Abs 2 ohne Bescheid abgelaufen, ist die Dienstleistung zulässig. -/
 theorem ooebqag_schweigen_erlaubt (anzeige vollstaendig tag : Datum) (schw : Wertung) (h : Datum.le inkraftMeldung tag)
+    (ha : Datum.lt tag anzeige = false)
     (hf : pruefungEntschieden anzeige vollstaendig tag schw = some .nein) :
     dienstleistungNachAnzeige anzeige vollstaendig tag true .ja schw .keinBescheid = some .ja := by
-  simp [dienstleistungNachAnzeige, zulaessigNachFristablauf, h, hf, Wertung.nicht]
+  simp [dienstleistungNachAnzeige, ha, zulaessigNachFristablauf, h, hf, Wertung.nicht]
 
 /-- Anzeige und Unterlagen am 1. März 2026. -/
 theorem ooebqag_schweigen_grenze :
     dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ true .ja .nein .keinBescheid = some .nein ∧
     dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 2⟩ true .ja .nein .keinBescheid = some .ja ∧
     dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 2⟩ false .ja .nein .keinBescheid = some .nein ∧
-    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ true .ja .nein (.eignungspruefung .nein) = some .nein ∧
-    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ true .nein .nein .keinBescheid = some .ja := by
+    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ true .ja .nein (.eignungspruefung ⟨2026, 3, 2⟩ .nein) = some .nein ∧
+    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ true .nein .nein .keinBescheid = some .offen ∧
+    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 6, 2⟩ true .ja .nein (.eignungspruefung ⟨2026, 6, 1⟩ .nein) = some .ja ∧
+    dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ true .nein .nein .keinBescheid = some .nein := by
   decide +kernel
 
 /-- Berechtigung: ohne Berechtigung im Niederlassungsstaat nie; bei nicht reglementiertem Beruf zusätzlich ein Jahr. -/
@@ -178,9 +205,10 @@ theorem ooebqag_berechtigung_beispiele :
 
 /-- Bezeichnung, Information und Dreitagefrist an Beispielen. -/
 theorem bezeichnung_und_meldung :
-    berufsbezeichnung ⟨2026, 3, 1⟩ true .ohneEignungspruefung = some .landesbezeichnung ∧
-    berufsbezeichnung ⟨2026, 3, 1⟩ false .ohneEignungspruefung = some .herkunft ∧
-    berufsbezeichnung ⟨2026, 3, 1⟩ true .ohneUeberpruefung = some .herkunft ∧
+    berufsbezeichnung ⟨2026, 3, 1⟩ true .ohneEignungspruefung false = some .landesbezeichnung ∧
+    berufsbezeichnung ⟨2026, 3, 1⟩ false .ohneEignungspruefung false = some .herkunft ∧
+    berufsbezeichnung ⟨2026, 3, 1⟩ true .ohneEignungspruefung true = some .herkunft ∧
+    berufsbezeichnung ⟨2026, 3, 1⟩ true .ohneUeberpruefung false = some .herkunft ∧
     information ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ = some .ja ∧ information ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = some .offen ∧
     information ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ = some .nein ∧
     dreiTageOffen ⟨2026, 3, 2⟩ ⟨2026, 3, 5⟩ = some .ja ∧ dreiTageOffen ⟨2026, 3, 2⟩ ⟨2026, 3, 6⟩ = some .nein ∧
@@ -188,6 +216,6 @@ theorem bezeichnung_und_meldung :
 
 /-- Beispiel zu `ooebqag_schweigen_erlaubt`. -/
 example : dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 2⟩ true .ja .nein .keinBescheid = some .ja :=
-  ooebqag_schweigen_erlaubt _ _ _ _ (by decide +kernel) (by decide +kernel)
+  ooebqag_schweigen_erlaubt _ _ _ _ (by decide +kernel) (by decide +kernel) (by decide +kernel)
 
 end AustrianLawLean.OoeBQAG

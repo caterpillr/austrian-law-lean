@@ -46,7 +46,8 @@ theorem frage_krnt_erfahrung :
     schweigt. Darf ich am 2. April 2026 anfangen?
     **Antwort:** Ja, wenn keine besonderen Schwierigkeiten mitgeteilt wurden: Entscheidet die Behörde nicht innerhalb eines Monats,
     dürfen Sie die Dienstleistung erbringen (§ 17 Abs 1 lit a des Kärntner Berufsqualifikationen-Anerkennungsgesetzes).
-    Vorausgesetzt ist, dass Sie im anderen Staat dazu berechtigt sind. -/
+    Vorausgesetzt ist, dass Sie im anderen Staat dazu berechtigt sind oder den dort nicht geregelten Beruf in den letzten zehn
+    Jahren mindestens ein Jahr ausgeübt haben (§ 14 Abs 1). -/
 theorem frage_krnt_schweigen :
     KBQAG.dienstleistungNachAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 2⟩ true .ja .nein .keineEntscheidung = some .ja := by
   decide +kernel
@@ -61,19 +62,19 @@ theorem frage_ooe_verweigerung :
 /-- **Frage:** Ich habe in Oberösterreich die Anerkennung beantragt, es gibt wesentliche Unterschiede in den Fächern und keine
     Sonderregel. Darf ich selbst zwischen Lehrgang und Prüfung wählen?
     **Antwort:** Ja, wenn die Behörde eine Ausgleichsmaßnahme vorschreibt, wählen Sie die Art (§ 7 Abs 3 des Oö.
-    Berufsqualifikationen-Anerkennungsgesetzes). Bei manchen Kombinationen der Ausbildungsniveaus bestimmt stattdessen die Behörde
-    (§ 7 Abs 4 und 5). -/
+    Berufsqualifikationen-Anerkennungsgesetzes). Bei manchen Kombinationen der Ausbildungsniveaus bestimmt stattdessen die Behörde die
+    Art oder kann beides verlangen (§ 7 Abs 4 und 5). -/
 theorem frage_ooe_wahl :
     OoeBQAG.ausgleich ⟨2026, 3, 1⟩ (OoeBQAG.musterAntrag .c .d) = some .antragstellerWaehlt := by
   decide +kernel
 
-/-- **Frage:** Ich habe in Oberösterreich eine Bescheinigung aus meinem Herkunftsstaat vom 1. März 2026. Kann ich sie noch am 2. Juni
+/-- **Frage:** Ich habe in Oberösterreich eine Bescheinigung meines Herkunftsstaats über meine Zuverlässigkeit vom 1. März 2026. Kann ich sie noch am 2. Juni
     2026 vorlegen?
     **Antwort:** Nein, sie darf bei der Vorlage nicht älter als drei Monate sein (§ 10 Abs 6 des Oö.
     Berufsqualifikationen-Anerkennungsgesetzes); das gilt für die Nachweise über Zuverlässigkeit, Gesundheit, Finanzen und
     Versicherung. -/
 theorem frage_ooe_bescheinigung :
-    OoeBQAG.bescheinigungGueltig ⟨2026, 3, 1⟩ ⟨2026, 6, 2⟩ = some false := by
+    OoeBQAG.bescheinigungAlterGewahrt ⟨2026, 3, 1⟩ ⟨2026, 6, 2⟩ = some false := by
   decide +kernel
 
 end AustrianLawLean.Fragen.BerufsanerkennungVoraussetzungenKrntOoe
