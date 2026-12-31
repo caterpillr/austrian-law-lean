@@ -1279,13 +1279,17 @@
 | [`Betraege/KtnWBHG.lean`](AustrianLawLean/Betraege/KtnWBHG.lean) | Übersichtsseite Beträge: Wohnbeihilfe Kärnten, Höchstbetrag und Mietzinsgrenze (§ 6 K-WBHG) | `zeileWohnbeihilfeKtnHoechst`, `zeileWohnbeihilfeKtnMietzins` |
 | [`Betraege/MusThG.lean`](AustrianLawLean/Betraege/MusThG.lean) | Übersichtsseite Beträge: Mindestversicherungssumme der Haftpflicht in der Musiktherapie (§ 34 Abs 2 MusThG) | `zeileMusiktherapieHaftpflicht` |
 | [`Betraege/NoeVergNG.lean`](AustrianLawLean/Betraege/NoeVergNG.lean) | Übersichtsseite Beträge: Niederösterreich, Mutwillensstrafe (§ 20) und Pauschalgebühr (§ 21) bei Vergaben | `zeileMutwillenNoe`, `zeilePauschalgebuehrNoe` |
+| [`Betraege/OoeKAG.lean`](AustrianLawLean/Betraege/OoeKAG.lean) | Übersichtsseite Beträge: Kostenbeitrag im Spital in Oberösterreich (§ 52 Oö. KAG 1997) | `zeileSpitalOoe` |
 | [`Betraege/OoeTourismus.lean`](AustrianLawLean/Betraege/OoeTourismus.lean) | Übersichtsseite Beträge: Oberösterreich, Mindestbeitrag zum Tourismus (§ 43 Oö. Tourismusgesetz) | `zeileOoeMindestbeitrag` |
 | [`Betraege/OoeWBVO.lean`](AustrianLawLean/Betraege/OoeWBVO.lean) | Übersichtsseite Beträge: Wohnbeihilfe Oberösterreich, Mindestbetrag der Auszahlung (§ 2 Abs 2) | `zeileWohnbeihilfeOoeMindest` |
 | [`Betraege/PatientenEntschaedigung.lean`](AustrianLawLean/Betraege/PatientenEntschaedigung.lean) | Übersichtsseite Beträge: Grenzen der Patientenentschädigung in Niederösterreich, Vorarlberg und im Burgenland | `zeileEntschaedigungNoe`, `betraege_entschaedigung_grenzen` |
 | [`Betraege/PHG.lean`](AustrianLawLean/Betraege/PHG.lean) | Übersichtsseite Beträge: Selbstbehalt bei Sachschäden nach § 2 PHG | `zeileSelbstbehalt` |
 | [`Betraege/RPflG.lean`](AustrianLawLean/Betraege/RPflG.lean) | Übersichtsseite Beträge: Wertgrenzen der Richterzuständigkeit (§§ 18, 19 RPflG) | `zeileVerlassenschaft`, `zeileVermoegen` |
 | [`Betraege/SERG2027.lean`](AustrianLawLean/Betraege/SERG2027.lean) | Übersichtsseite Beträge: höchste Geldstrafe bei Wald- und Weiderechten in Salzburg (§ 62 S.ERG 2027) | `zeileWeidestrafe` |
+| [`Betraege/SKAG.lean`](AustrianLawLean/Betraege/SKAG.lean) | Übersichtsseite Beträge: Kostenbeitrag im Spital in Salzburg (§ 62 SKAG) | `zeileSpitalSbg`, `zeileSpitalSbgVerringert` |
 | [`Betraege/StEG.lean`](AustrianLawLean/Betraege/StEG.lean) | Übersichtsseite Beträge: Haftentschädigung je Tag nach § 5 Abs 2 StEG | `zeileHafttag` |
+| [`Betraege/StKAG.lean`](AustrianLawLean/Betraege/StKAG.lean) | Übersichtsseite Beträge: Kostenbeitrag im Spital in der Steiermark (§ 74 StKAG) | `zeileSpitalStmk` |
+| [`Betraege/TirKAG.lean`](AustrianLawLean/Betraege/TirKAG.lean) | Übersichtsseite Beträge: Kostenbeitrag im Spital in Tirol (§ 41a Tir KAG) | `zeileSpitalTirol` |
 | [`Betraege/TirolRGV.lean`](AustrianLawLean/Betraege/TirolRGV.lean) | Übersichtsseite Beträge: Tirol, Tages- und Nächtigungsgebühr (§ 2 Reisegebührenverordnung) | `zeileTirolReisegebuehren` |
 | [`Betraege/TirSBBG.lean`](AustrianLawLean/Betraege/TirSBBG.lean) | Übersichtsseite Beträge: Tirol, Berufsbezeichnung ohne Berechtigung (§ 59 Abs 1 Tiroler SBBG) | `zeileSozialbezeichnungTirol` |
 | [`Betraege/Uebersicht.lean`](AustrianLawLean/Betraege/Uebersicht.lean) | Jahreswerte 2026 und 2027 aus den Fachmodulen (ASVG, BPGG, EStG, EO, FLAG, KBGG, GebG, BStMG, ORF) | `zeileHoechstbeitragsgrundlage`, `zeileRichtsatzAlleinstehend`, `zeileExistenzminimumOhneSonderzahlung` |
