@@ -17,7 +17,8 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/KtnFischG/Eignung.lean"
-      ]
+      ],
+      "notiz": "außer Kraft ab 1. 1. 2027 (K-FV 2027, LGBl. Nr. 87/2026, § 3 Abs 2)"
     },
     {
       "kurz": "K-FV 2024",
@@ -31,7 +32,8 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/KtnFischG/Eignung.lean"
-      ]
+      ],
+      "notiz": "außer Kraft ab 1. 1. 2027 (K-FV 2027, LGBl. Nr. 87/2026, § 3 Abs 2)"
     },
     {
       "kurz": "K-FV 2024",
@@ -45,7 +47,8 @@
       "hash_stand": "2026-12-25",
       "dateien": [
         "AustrianLawLean/KtnFischG/Eignung.lean"
-      ]
+      ],
+      "notiz": "außer Kraft ab 1. 1. 2027 (K-FV 2027, LGBl. Nr. 87/2026, § 3 Abs 2)"
     }
   ]
 }

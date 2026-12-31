@@ -14,6 +14,17 @@
         "AustrianLawLean/GewO/DiagrammBetriebsanlage.lean"
       ],
       "notiz": "Z 16 lit c, Z 17 lit c: Batteriespeicher, auf die § 80a GewO verweist; in Kraft ab 2027-01-01"
+    },
+    {
+      "kurz": "EABG",
+      "gesetzesnummer": "20013209",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40278922",
+      "gilt_ab": "2027-01-01",
+      "dateien": [
+        "AustrianLawLean/KBO/Querschnitt.lean"
+      ]
     }
   ]
 }
