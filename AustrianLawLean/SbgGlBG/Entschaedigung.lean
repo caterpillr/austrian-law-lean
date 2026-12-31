@@ -7,12 +7,11 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, in Kraft am 31. 12. 2026 (Gesetzesnummer 20000441). Quellen (RIS, Landesnormen, CC BY 4.0): § 12 (LSB40017771, seit
-1. 1. 2016; vorher LSB40007566), § 13 (LSB40007567), § 16 (LSB40020439, seit 1. 2. 2018; vorher LSB40007570), § 19 (LSB40020440, seit
-1. 2. 2018; vorher LSB40007573).
+1. 1. 2016), § 13 (LSB40007567, seit 1. 5. 2006), § 16 (LSB40020439, seit 1. 2. 2018), § 19 (LSB40020440, seit 1. 2. 2018).
 
 ## Geltungsbeginn
 
-Für jede Norm gilt die Fassung, die der RIS-Index nennt. Ein Vorgang vor dem Beginn der jeweils geprüften Fassung ergibt `none`:
+Für jede Norm gilt die Fassung, die der RIS-Index nennt. Nur `belaestigungMindestAb` prüft ein Datum; die übrigen Funktionen rechnen ohne Datum, der Aufrufer prüft die Fassung. Vor dem Beginn der Fassung ergibt:
 die Beträge der älteren Fassungen (2006 bis 2015 für § 12, bis 2017 für § 16 und § 19) sind nicht modelliert. Ob § 13 seit 2006 gleich
 lautet, ist nicht geprüft; die Funktion `entgeltEntschaedigung` ist daher ohne Datum und gilt nur für die Fassung von 2026.
 

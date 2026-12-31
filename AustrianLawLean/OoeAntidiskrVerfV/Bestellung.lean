@@ -8,8 +8,8 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, in Kraft am 31. 12. 2026 (Gesetzesnummer 20000367). Quellen (RIS, Landesnormen, CC BY 4.0): § 1 (LOO40009233, seit
-28. 11. 2008; vorher LOO40005937), § 2 (LOO40009234; vorher LOO40005938), § 3 (LOO40005939), § 4 (LOO40009235, seit 28. 11. 2008;
-vorher LOO40006329 und LOO40005940), § 5 (LOO40009236; vorher LOO40005941), § 6 (LOO40005942).
+28. 11. 2008; davor die Fassung von 2005), § 4 (LOO40009235, seit 28. 11. 2008; davor zwei Fassungen von 2005), §§ 2, 3, 5 und 6 ohne
+Fassungsgrenze im Modell.
 
 ## Geltungsbeginn
 

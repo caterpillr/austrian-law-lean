@@ -7,8 +7,7 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, in Kraft am 31. 12. 2026 (Gesetzesnummer 20001159). Quellen (RIS, Landesnormen, CC BY 4.0): § 8c (LOO40027062, seit
-7. 6. 2026),
-§ 2 Abs 8 bis 13 (LOO40027071, seit 19. 6. 2026; Begriffe, die § 8c verwendet). Umsetzung der Richtlinie (EU) 2023/970.
+7. 6. 2026), § 2 Abs 8 bis 13 (LOO40027071, seit 19. 6. 2026; Begriffe, die § 8c verwendet). Umsetzung der Richtlinie (EU) 2023/970.
 
 ## Geltungsbeginn
 
@@ -17,7 +16,8 @@ Fassung: RIS, in Kraft am 31. 12. 2026 (Gesetzesnummer 20001159). Quellen (RIS, 
 
 ## Lesarten und Annahmen
 
-* **Größe der Dienstgeberin oder des Dienstgebers.** Die Schwellen des § 8c Abs 1 (weniger als 50 Bedienstete), Abs 4 (100, 150 und 250)
+* **Größe der Dienstgeberin oder des Dienstgebers.** Die Schwelle von 50 Bediensteten des § 8c Abs 1 (Informationen zur Entgeltentwicklung)
+  ist nicht gerechnet; die Schwellen des Abs 4 (100, 150 und 250)
   zählen die Bediensteten. Ob die Zahl am Stichtag oder im Jahresdurchschnitt zählt, sagt der Wortlaut nicht; die Funktionen
   nehmen die Zahl als Eingabe (Lesart).
 * **Entgeltgefälle.** § 2 Abs 9 misst es als Prozentsatz des durchschnittlichen Entgelts männlicher Bediensteter. Das Modell
