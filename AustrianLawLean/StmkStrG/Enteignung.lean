@@ -40,10 +40,10 @@ ab 16. 7. 1964, 27. 11. 1969 und 1. 4. 2002, nicht ausgewertet).
 
 ## Nicht modelliert
 
-* @nicht-modelliert 20000068/p52/abs1: Verordnungserlassung (Voraussetzungen, Anhörung), in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
+* @nicht-modelliert 20000068/p52@LST40000957/abs1: Verordnungserlassung (Voraussetzungen, Anhörung), in diesem Paket nicht modelliert (mit Eingaben darstellbar, Folgearbeit)
 * Die Voraussetzungen der Verordnung (Abs 1), Anhörung und Verständigung; Bedingungen und Auflagen einer Ausnahme (Abs 2).
 * @nicht-modelliert 10001929/p37: Rückübereignung nach dem EisbEG, als Anspruch in der Steiermark nicht modelliert (Lesart der Verweisung, siehe unten)
-* @nicht-modelliert 20000068/p58b: Verweisungsbestimmung ohne eigene Rechtsfolge (Abs 2: Fassungsklausel für das EisbEG, oben ausgewertet)
+* @nicht-modelliert 20000068/p58b@LST40015420: Verweisungsbestimmung ohne eigene Rechtsfolge (Abs 2: Fassungsklausel für das EisbEG, oben ausgewertet)
 * **Rückübereignung:** Das Gesetz hat keine eigene Regel; der Anspruch besteht nach dem VfGH dennoch (oben) und ist **nicht
   modelliert**: Eine Funktion gibt es nicht, und kein Ergebnis hier heißt ‚keine Rückübereignung‘. **Lesart:** § 50 Abs 1 wendet
   sinngemäß Abschnitt IV des EisbEG an, der mit § 37 die Rückübereignung regelt, und § 58b Abs 2 verweist statisch auf das EisbEG in der
@@ -51,8 +51,8 @@ ab 16. 7. 1964, 27. 11. 1969 und 1. 4. 2002, nicht ausgewertet).
   gefunden oder ausgewertet; das Erkenntnis von 1992 ist älter als diese Fassung des § 37.
 * §§ 47 bis 51 (Bewilligung, Enteignung, Entschädigung, Betretung) stehen in `AustrianLawLean.StmkStrG.Enteignungsverfahren` und
   `AustrianLawLean.StmkStrG.Pflichten`.
-* @nicht-modelliert 20000068/p52/abs2/satz3: Ermessen (‚kann‘) zu Bedingungen und Auflagen ohne Maßstab
-* @nicht-modelliert 20000068/p52/abs3/satz3: Novellenvermerk des RIS (‚Anm‘), kein Normtext
+* @nicht-modelliert 20000068/p52@LST40000957/abs2/satz3: Ermessen (‚kann‘) zu Bedingungen und Auflagen ohne Maßstab
+* @nicht-modelliert 20000068/p52@LST40000957/abs3/satz3: Novellenvermerk des RIS (‚Anm‘), kein Normtext
 -/
 
 -- Modultabelle: § 52 Stmk. Landes-Straßenverwaltungsgesetz 1964 (Straßenplanungsgebiet: Bauverbot, Ausnahmen, Befristung) | `hoechstens_vier_jahre`, `begonnene_bauten_unberuehrt`
@@ -68,22 +68,22 @@ def giltAb : Datum := ⟨2008, 7, 5⟩
 
 /-- **§ 52 Abs 3 Satz 1**: Höchste Dauer der Rechtsfolgen in Jahren: zwei, mit der einmaligen Verlängerung (höchstens zwei
     weitere) vier. `verlaengerungJahre` ist die verfügte Verlängerung; `none`, wenn sie über zwei Jahre ginge.
-    @key 20000068/p52/abs3/satz1 -/
+    @key 20000068/p52@LST40000957/abs3/satz1 -/
 def dauerHoechstJahre (verlaengerungJahre : Nat) : Option Nat :=
   if verlaengerungJahre ≤ 2 then some (2 + verlaengerungJahre) else none
 
 /-- **§ 52 Abs 2 und 3**: Neu-, Zu- und Umbauten sind im Planungsgebiet verboten, solange die Rechtsfolgen dauern, außer eine
     Ausnahme ist mit Bescheid zugelassen. Vor der Erklärung rechtmäßig Begonnenes bleibt unberührt; mit der Einreihung der Straße tritt
     die Verordnung außer Kraft. `true`: das Verbot steht entgegen.
-    @key 20000068/p52/abs2/satz1
-    @key 20000068/p52/abs2/satz4
-    @key 20000068/p52/abs3/satz2 -/
+    @key 20000068/p52@LST40000957/abs2/satz1
+    @key 20000068/p52@LST40000957/abs2/satz4
+    @key 20000068/p52@LST40000957/abs3/satz2 -/
 def bauverbot (vorErklaerungBegonnen eingereiht befristungAbgelaufen ausnahmeBescheid : Bool) : Bool :=
   !(vorErklaerungBegonnen || eingereiht || befristungAbgelaufen || ausnahmeBescheid)
 
 /-- **§ 52 Abs 2 Satz 2**: Anspruch auf eine Ausnahme, wenn der geplante Straßenbau nicht erheblich erschwert oder wesentlich
     verteuert wird (je eine Wertung; beides darf nicht vorliegen).
-    @key 20000068/p52/abs2/satz2 -/
+    @key 20000068/p52@LST40000957/abs2/satz2 -/
 def ausnahmeAnspruch (erschwertErheblich verteuertWesentlich : Wertung) : Wertung :=
   Wertung.und erschwertErheblich.nicht verteuertWesentlich.nicht
 

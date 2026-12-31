@@ -3,9 +3,14 @@ import AustrianLawLean.BSVG.Beitragsgrundlage
 /-!
 # Beiträge der Bäuerinnen und Bauern: Kranken-, Pensions- und Unfallversicherung (§§ 24, 30 BSVG)
 
-Fassung: RIS, geltende Fassung am 7. Dezember 2026, CC BY 4.0. BSVG § 24 bis 31. Dezember 2026 (`NOR40219099`), § 24
+Fassung: RIS, geltende Fassung am 31. Dezember 2026, CC BY 4.0. Gesetzesnummer `10008431`. BSVG § 24 bis 31. Dezember 2026 (`NOR40219099`), § 24
 ab 1. Jänner 2027 (`NOR40280824`), § 30 (`NOR40217519`, in beiden Zeiträumen gleich). Beide Fassungen von § 24 sind
 modelliert (Muster `Aenderungen`). Die Beitragsgrundlage steht in `BSVG.Beitragsgrundlage`.
+
+*BGBl. I Nr. 146/2026* (kundgemacht am 29. Dezember 2026, im RIS noch nicht eingearbeitet) ersetzt in § 24 Abs 6 die
+Prozentsätze „9,36%“ durch „9,58%“ und „7,64%“ durch „7,82%“; nach dem neuen § 424 tritt das mit 1. Jänner 2027 in Kraft.
+Das Modell rechnet ab 2027 mit 9,58 und 7,82 Prozent; der Wortlaut mit 9,36 und 7,64 Prozent (`NOR40280824`) tritt so nie
+in Kraft.
 
 Zitate:
 * **§ 24 Abs 1 BSVG (beide Fassungen):** „Die in der Krankenversicherung Pflichtversicherten haben, sofern sich nicht
@@ -40,6 +45,8 @@ Zitate:
   diesem Bundesgesetz begründende Erwerbstätigkeit ausüben, der auf die pflichtversicherte Person entfallende
   Beitragsteil in der Höhe von 9,36% der Beitragsgrundlage durch Leistungen der pflichtversicherten Person und in der
   Höhe von 7,64% der Beitragsgrundlage aus Mitteln der Pensionsversicherung zu zahlen.“
+* **§ 24 Abs 6 BSVG ab 1. Jänner 2027 in der Fassung *BGBl. I Nr. 146/2026*:** an die Stelle von „9,36%“ tritt „9,58%“, an
+  die Stelle von „7,64%“ „7,82%“; der übrige Wortlaut ist der oben zitierte.
 * **§ 30 Abs 1 BSVG:** „Die Beitragsgrundlage für den Betriebsbeitrag gemäß § 22 Abs. 2 lit. a ist in entsprechender
   Anwendung der für die Pensionsversicherung geltenden Bestimmungen des § 23 mit der Maßgabe festzustellen, dass im
   Falle der Option nach § 23 Abs. 1a die Mindestbeitragsgrundlage in der Krankenversicherung nach § 23 Abs. 10 lit. a
@@ -110,45 +117,6 @@ Mindestgrundlage der Unfallversicherung sagt es nichts.
   Weitere Beitragsgrundlagen sind dabei nicht berücksichtigt: Nach § 23 Abs 10 ist dann „die höhere der in Betracht kommenden
   Mindestbeitragsgrundlagen maßgeblich“.
 
-### BSVG ab 2027: Beim Aufschub oder bei Erwerbstätigkeit neben der Pension ergeben die zwei Teile 17,00 Prozent statt 17,4 Prozent
-**Art:** Materialien
-
-**Wortlaut:** § 24 Abs 2 Z 1 BSVG ab 1. Jänner 2027 (`NOR40280824`): „durch Leistungen der Pflichtversicherten in der Höhe
-von 17,4 % der Beitragsgrundlage“; Abs 6 ab 1. Jänner 2027: „der auf die pflichtversicherte Person entfallende
-Beitragsteil in der Höhe von 9,36% der Beitragsgrundlage durch Leistungen der pflichtversicherten Person und in der Höhe
-von 7,64% der Beitragsgrundlage aus Mitteln der Pensionsversicherung zu zahlen“. Die beiden Teile zählen 17,00 Prozent, der
-Abs 2 Z 1 nennt 17,4 Prozent. Im GSVG ergeben die Teile des § 27 Abs 6 (10,18 und 8,32 Prozent) genau den Satz von 18,5 Prozent
-des Abs 2 Z 1.
-
-**Materialien:** Erläuterungen zur Regierungsvorlage 592 d.B. XXVIII. GP („Arbeiten im Alter“, Besonderer Teil, zu Art. 1 Z 1 und 3,
-https://www.parlament.gv.at/dokument/XXVIII/I/592/fname_1771075.pdf, S. 2 f.): „Es ist daher der Beitragsteil der Versicherten
-nach § 51 Abs. 3 Z 2 ASVG in Höhe von 10,25% ins Verhältnis zum gesamten Beitragssatz in der Pensionsversicherung nach § 51
-Abs. 1 Z 3 ASVG in Höhe von 22,8% zu setzen. Genau im selben Verhältnis soll der Beitragssatz der selbständig
-Erwerbstätigen reduziert werden“; die Tabelle dort: „§ 24 Abs. 2 Z 1 BSVG: 17% 7,64% 9,36%“ (Spalten: Beitragssatz der
-versicherten Person, „davon 44,956% (gerundet auf 2 Nachkommastellen)“, „Differenz zum vollen Beitragssatz“). Die Teile
-sind also aus 17 Prozent gerechnet. Initiativantrag 1166/A XXVIII. GP (eingebracht am 18. 11. 2026,
-https://www.parlament.gv.at/dokument/XXVIII/A/1166/fname_1790516.pdf), Begründung: „In Summe ergibt dies den aktuell von
-dem:der Versicherten zu tragenden Beitragsanteil zur Pensionsversicherung von 17% der Beitragsgrundlage. Allerdings wurde
-der auf die versicherte Person entfallende Beitragsanteil zur Pensionsversicherung mit dem BBG 2027-2028 (BGBl. I
-Nr. 62/2026) ab 1. Jänner 2027 auf 17,4% der Beitragsgrundlage erhöht.“ Der Gesetzestext laut Ausschussbericht 815 d.B.
-XXVIII. GP (https://www.parlament.gv.at/dokument/XXVIII/I/815/fname_1794029.pdf): „Im § 24 Abs. 6 wird der Ausdruck
-‚9,36%‘ durch den Ausdruck ‚9,58%‘ und der Ausdruck ‚7,64%‘ durch den Ausdruck ‚7,82%‘ ersetzt.“ (innere
-Anführungszeichen hier einfach gesetzt) und „§ 424. § 24 Abs. 6
-in der Fassung des Bundesgesetzes BGBI. I Nr. xxx/2026 tritt mit 1. Jänner 2027 in Kraft.“ Der Nationalrat hat ihn laut
-Parlamentsseite zu 1166/A am 10. 12. 2026 beschlossen (110. Sitzung); kundgemacht ist er am 11. 12. 2026 nicht (RIS,
-§ 24 mit Stichtag 2. 1. 2027: noch 9,36 und 7,64 Prozent). Der Text des Beschlusses ist der des Ausschussberichts. Der
-Abänderungsantrag 68/AAA wurde im Ausschuss am 2. 12. 2026 angenommen und ändert nur die Nummer der Schlussbestimmung
-(§ 424 statt § 423, „redaktionelles Versehen“, Bericht 815 d.B.), nicht die Sätze; im Plenum verzeichnet die Parlamentsseite
-zu 1166/A keinen Abänderungsantrag (das Plenarprotokoll ist nicht gelesen). Maßgeblich wird erst die Kundmachung.
-
-**Modell:** Das Modell folgt dem Wortlaut im RIS: 9,36 Prozent selbst, 7,64 Prozent aus Mitteln der
-Pensionsversicherung, zusammen 17,00 Prozent (`aufschub2027_luecke`, für jede Beitragsgrundlage
-`aufschub2027_luecke_allgemein`: 0,4 Prozentpunkte weniger als der Eigenanteil nach Abs 2 Z 1). Die beschlossene
-Fassung steht daneben (`pvPerson2027Beschluss`): Die Rechenregel der Erläuterungen gibt aus 17 Prozent genau 7,64 und 9,36
-Prozent und aus 17,4 Prozent genau 7,82 und 9,58 Prozent (`entfall_materialien`); nach dem Beschluss ist die Lücke
-geschlossen (`beschluss_schliesst_luecke`). Wird der Beschluss kundgemacht, ist `pvPerson2027` durch die beschlossene
-Fassung zu ersetzen und die Spannung aufzulösen.
-
 ## Befunde
 
 * **Bäuerinnen und Bauern tragen 6,8 plus 17 Prozent selbst (2026), 6,8 plus 17,4 Prozent (2027) (`saetze2026_summe`,
@@ -161,8 +129,8 @@ Fassung zu ersetzen und die Spannung aufzulösen.
 * **Die Beiträge sind auf Cent zu runden (`teile_summe_gerundet`):** Mit kaufmännischer Rundung der Einzelbeträge
   (Annahme) weicht die Summe der Teile vom Ganzen höchstens um einen Cent ab.
 * **Aufschub der Pension (`aufschub2026_haelfte`, `aufschub2027_hoeher`):** Bis 31. Dezember 2026 zahlt die
-  Pensionsversicherung die Hälfte des Eigenanteils (8,5 Prozent, Lesart), ab 1. Jänner 2027 zahlt die Person 9,36 Prozent
-  selbst und die Pensionsversicherung 7,64 Prozent. Die Eigenleistung steigt damit um 0,86 Prozentpunkte.
+  Pensionsversicherung die Hälfte des Eigenanteils (8,5 Prozent, Lesart), ab 1. Jänner 2027 zahlt die Person 9,58 Prozent
+  selbst und die Pensionsversicherung 7,82 Prozent. Die Eigenleistung steigt damit um 1,08 Prozentpunkte.
 * **Für jeden Einheitswert zwischen 131,16 und 1 924,23 Euro im Monat (`eigenleistung2026_grenzen`):** Ohne Option zahlt
   ein Betriebsführer 2026 in der Kranken- und Pensionsversicherung zusammen (6,8 und 17 Prozent nach § 24 Abs 1 und 2;
   ohne den Zusatzbeitrag für Angehörige nach § 24b, der bis zu 274,89 Euro dazukommen kann) mindestens 131,16 Euro
@@ -174,10 +142,9 @@ Fassung zu ersetzen und die Spannung aufzulösen.
   (`GSVG.Beitragsgrundlage.hbgMonat2027_mindestens`), und dort kostet die Anhebung 33,04 Euro. Der
   Mehrbetrag weicht für jede Beitragsgrundlage höchstens um einen Cent von 0,4 Prozent ab.
 * **Aufschub bis 2026 und 2027, für jede Beitragsgrundlage (`aufschub2026_haelfte_allgemein`,
-  `aufschub2027_luecke_allgemein`, `beschluss_schliesst_luecke`):** Bis 2026 ergeben die zwei Hälften den Eigenanteil
-  bis auf einen Cent. Ab 2027 fehlen nach dem Wortlaut im RIS immer 0,4 Prozentpunkte (bis auf zwei Cent Rundung); nach
-  dem Gesetzesbeschluss vom 10. Dezember 2026 (9,58 und 7,82 Prozent, nicht kundgemacht) nicht mehr, dafür zahlt die
-  Person selbst 0,22 Prozentpunkte mehr (bei 4 000 Euro 8,80 Euro im Monat). Siehe `## Spannungen`.
+  `aufschub2027_deckt_allgemein`):** Bis 2026 ergeben die zwei Hälften den Eigenanteil bis auf einen Cent. Ab 2027 ergeben
+  9,58 und 7,82 Prozent nach *BGBl. I Nr. 146/2026* den Eigenanteil von 17,4 Prozent bis auf einen Cent. Die Rechenregel
+  der Erläuterungen zu 592 d.B. XXVIII. GP ergibt aus 17,4 Prozent genau diese zwei Sätze (`entfall_materialien`).
 * **Unfallversicherung: Betriebsbeitrag 1,9 Prozent der Beitragsgrundlage (`uv_beitrag`):** Zwischen 1 091,21 Euro
   (Mindest in der Unfallversicherung) und 8 085 Euro (Höchstbeitragsgrundlage) Beitragsgrundlage sind das 20,73 Euro bis
   153,62 Euro im Monat (2026). Der Zuschlag auf den Grundsteuermessbetrag beträgt das Dreifache (`zuschlag_dreifach`).
@@ -204,44 +171,50 @@ aus derselben Sublit., Wegweiser). (5) Der Messbetrag nach dem Grundsteuergesetz
 
 ## Nicht modelliert
 
-* Beiträge der Weiterversicherten (§§ 27, 28), Beiträge in der Krankenversicherung für Pensionisten (§ 26), Zusatzbeitrag
-  für Angehörige (§ 24b: 3,4 Prozent der Beitragsgrundlage, trägt die versicherte Person allein), Fälligkeit und Vorschreibung (§§ 31 ff.), Beitragsrückerstattung nach § 24d (läuft aus,
-  Hauptfeststellung 2014/2015) und weitere Rückerstattungen.
+* Zusatz-, Weiter-, Selbst- und Höherversicherungsbeiträge, Pensionisten, Gutschrift, Rückerstattung, Schuldner und
+  Einhebung des Betriebsbeitrags stehen in `BSVG.BeitraegeWeitere`; Fälligkeit, Verzug und Eintreibung in
+  `BSVG.Faelligkeit` und `BSVG.Eintreibung`.
 * Weitere Beitragsgrundlagen neben dem Betrieb bei Option (§ 23 Abs 10: „die höhere der in Betracht kommenden
-  Mindestbeitragsgrundlagen“).
-* § 24 Abs 4 (Beitrag bei Fortführung nach dem Tod), § 30 Abs 2 (Schuldner), Abs 4 und 5 (Einhebung des Zuschlags,
-  Vergütung 1,33 Prozent), Abs 6 (Beiträge ohne Betriebsbeitrag, Satzung) und Abs 7 (Selbstversicherung, mindestens 24,49
-  Euro täglich 2026).
-* Die Beitragssätze des Beitragsjahres für Beginn und Ende der Beitragspflicht (§ 32).
+  Mindestbeitragsgrundlagen“) stehen in `BSVG.Grundlage`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 24, 30 BSVG (Sätze 2026 und ab 2027, Aufschub nach Abs 6 samt Gesetzesbeschluss vom 10. 12. 2026 und Materialien 592 d.B., 815 d.B. XXVIII. GP, Unfallversicherung, Zuschlag), VwGH Ra 2023/08/0141 | `saetze2026_summe`, `saetze2027_summe`, `eigenanteil_steigt`, `kind_haelfte`, `teile_summe_gerundet`, `aufschub2026_haelfte`, `aufschub2027_hoeher`, `aufschub2027_luecke`, `uv_beitrag`, `uv_option_mindest`, `zuschlag_dreifach`, `eigenleistung2026_grenzen`, `anhebung2027_allgemein`, `aufschub2026_haelfte_allgemein`, `aufschub2027_luecke_allgemein`, `entfall_materialien`, `beschluss_schliesst_luecke`
+-- Modultabelle: §§ 24, 30 BSVG (Sätze 2026 und ab 2027, Aufschub nach Abs 6 in der Fassung BGBl. I Nr. 146/2026 samt Rechenregel 592 d.B. XXVIII. GP, Unfallversicherung, Zuschlag), VwGH Ra 2023/08/0141 | `saetze2026_summe`, `saetze2027_summe`, `eigenanteil_steigt`, `kind_haelfte`, `teile_summe_gerundet`, `aufschub2026_haelfte`, `aufschub2027_hoeher`, `aufschub2027_deckt`, `uv_beitrag`, `uv_option_mindest`, `zuschlag_dreifach`, `eigenleistung2026_grenzen`, `anhebung2027_allgemein`, `aufschub2026_haelfte_allgemein`, `aufschub2027_deckt_allgemein`, `entfall_materialien`
 
 namespace AustrianLawLean.BSVG.Beitrag
 
 open AustrianLawLean.ASVG
 
 /-- Kaufmännisch gerundeter Beitrag in Cent aus einer Beitragsgrundlage und einem Satz in Basispunkten
-    (§ 24 Abs 5: „auf Cent zu runden“; Art der Rundung Annahme). -/
+    (§ 24 Abs 5: „auf Cent zu runden“; Art der Rundung Annahme).
+    @key p24/abs5 -/
 def beitrag (bgl bp : Nat) : Nat := (bgl * bp + 5000) / 10000
 
-/-- § 24 Abs 1: Krankenversicherung gesamt 7,65 %. -/
+/-- § 24 Abs 1: Krankenversicherung gesamt 7,65 %.
+    @key p24/abs1/satz1 -/
 def kvGesamt : Nat := 765
-/-- § 24 Abs 1 Z 1: Eigenleistung der Pflichtversicherten in der Krankenversicherung 6,8 %. -/
+/-- § 24 Abs 1 Z 1: Eigenleistung der Pflichtversicherten in der Krankenversicherung 6,8 %.
+    @key p24/abs1/satz2
+    @key p24/abs1/z1 -/
 def kvSelbst : Nat := 680
-/-- § 24 Abs 1 Z 2: Leistung des Bundes in der Krankenversicherung 0,85 %. -/
+/-- § 24 Abs 1 Z 2: Leistung des Bundes in der Krankenversicherung 0,85 %.
+    @key p24/abs1/z2
+    @key p24/abs3/satz2 -/
 def kvBund : Nat := 85
-/-- § 24 Abs 2: Pensionsversicherung gesamt 22,8 %. -/
+/-- § 24 Abs 2: Pensionsversicherung gesamt 22,8 %.
+    @key p24/abs2/satz1
+    @key p24/abs2/satz2 -/
 def pvGesamt : Nat := 2280
 /-- § 24 Abs 2 Z 1 bis 31. Dezember 2026: Eigenleistung in der Pensionsversicherung 17 % (ab 1. Jänner 2015). -/
 def pvSelbst2026 : Nat := 1700
 /-- § 24 Abs 2 Z 2 bis 31. Dezember 2026: Leistung des Bundes in der Pensionsversicherung 5,8 %. -/
 def pvBund2026 : Nat := 580
-/-- § 24 Abs 2 Z 1 ab 1. Jänner 2027: Eigenleistung in der Pensionsversicherung 17,4 %. -/
+/-- § 24 Abs 2 Z 1 ab 1. Jänner 2027: Eigenleistung in der Pensionsversicherung 17,4 %.
+    @key p24/abs2/z1 -/
 def pvSelbst2027 : Nat := 1740
-/-- § 24 Abs 2 Z 2 ab 1. Jänner 2027: Leistung des Bundes in der Pensionsversicherung 5,4 %. -/
+/-- § 24 Abs 2 Z 2 ab 1. Jänner 2027: Leistung des Bundes in der Pensionsversicherung 5,4 %.
+    @key p24/abs2/z2 -/
 def pvBund2027 : Nat := 540
 
 /-- Beiträge der Versicherten (Eigenleistung) in Cent: Krankenversicherung und Pensionsversicherung aus der
@@ -249,11 +222,13 @@ def pvBund2027 : Nat := 540
 def selbst (pvSelbst bgl : Nat) : Nat := beitrag bgl kvSelbst + beitrag bgl pvSelbst
 
 /-- Beiträge der Pflichtversicherten nach § 2 Abs 1 Z 2 unter 18 Jahren (§ 24 Abs 3): halbe Eigenleistung in der
-    Krankenversicherung (3,4 %) und in der Pensionsversicherung (die Hälfte des Satzes `pvSelbst`). -/
+    Krankenversicherung (3,4 %) und in der Pensionsversicherung (die Hälfte des Satzes `pvSelbst`).
+    @key p24/abs3/satz1 -/
 def selbstKind (pvSelbst bgl : Nat) : Nat := beitrag bgl (kvSelbst / 2) + beitrag bgl (pvSelbst / 2)
 
 /-- Der Satz des Bundes in der Pensionsversicherung für ein Kind unter 18 (§ 24 Abs 3 letzter Satz): so viel, dass
-    insgesamt 22,8 % erreicht werden. -/
+    insgesamt 22,8 % erreicht werden.
+    @key p24/abs3/satz3 -/
 def pvBundKind (pvSelbst : Nat) : Nat := pvGesamt - pvSelbst / 2
 
 /-- Eigenleistung und Teil aus Mitteln der Pensionsversicherung in Cent (§ 24 Abs 6). -/
@@ -269,18 +244,22 @@ structure PvTeil where
 def pvPerson2026 (aufschub : Bool) (bgl : Nat) : PvTeil :=
   if aufschub then ⟨beitrag bgl 850, beitrag bgl 850⟩ else ⟨beitrag bgl pvSelbst2026, 0⟩
 
-/-- § 24 Abs 6 BSVG ab 1. Jänner 2027: Bei Aufschub oder Erwerbstätigkeit neben der eigenen Pension ab dem
-    Monatsersten nach dem Regelpensionsalter (`abs6`) zahlt die Person 9,36 % und die Pensionsversicherung 7,64 %;
-    sonst die Person 17,4 %. -/
+/-- § 24 Abs 6 BSVG ab 1. Jänner 2027 in der Fassung *BGBl. I Nr. 146/2026*: Bei Aufschub oder Erwerbstätigkeit neben der
+    eigenen Pension ab dem Monatsersten nach dem Regelpensionsalter (`abs6`) zahlt die Person 9,58 % und die
+    Pensionsversicherung 7,82 %; sonst die Person 17,4 %.
+    @key p24/abs6 -/
 def pvPerson2027 (abs6 : Bool) (bgl : Nat) : PvTeil :=
-  if abs6 then ⟨beitrag bgl 936, beitrag bgl 764⟩ else ⟨beitrag bgl pvSelbst2027, 0⟩
+  if abs6 then ⟨beitrag bgl 958, beitrag bgl 782⟩ else ⟨beitrag bgl pvSelbst2027, 0⟩
 
-/-- Betriebsbeitrag zur Unfallversicherung (§ 30 Abs 1): 1,9 % der Beitragsgrundlage, auf Cent gerundet. -/
+/-- Betriebsbeitrag zur Unfallversicherung (§ 30 Abs 1): 1,9 % der Beitragsgrundlage, auf Cent gerundet.
+    @key p30/abs1/satz2
+    @key p30/abs1/satz3 -/
 def uvBeitrag (bgl : Nat) : Nat := beitrag bgl 190
 
 /-- Die Beitragsgrundlage der Unfallversicherung (§ 30 Abs 1 Satz 1) aus dem Einheitswert `ew` (Euro) ohne Option:
     wie in der Pensionsversicherung, aber mit der Mindestgrundlage der Unfallversicherung (`mindestUv`, § 23 Abs 10
-    lit a sublit ab) und höchstens `hoechst`. -/
+    lit a sublit ab) und höchstens `hoechst`.
+    @key p30/abs1/satz1 -/
 def uvBgl (hs : Beitragsgrundlage.Hundertsaetze) (ew mindestUv hoechst : Nat) : Nat :=
   Beitragsgrundlage.bgl hs ew mindestUv hoechst
 
@@ -292,7 +271,8 @@ def uvMindestOption : Nat := Beitragsgrundlage.mindestKvPv2026
     lit a sublit bb selbst für die Unfallversicherung nennt (2026: 2 050,52 Euro). Siehe `## Spannungen`. -/
 def uvMindestOptionUvBetrag : Nat := Beitragsgrundlage.mindestOptionUv2026
 
-/-- Der Zuschlag nach § 30 Abs 3 in Cent: 300 % des Grundsteuermessbetrags (Cent). -/
+/-- Der Zuschlag nach § 30 Abs 3 in Cent: 300 % des Grundsteuermessbetrags (Cent).
+    @key p30/abs3/s1/satz4 -/
 def zuschlag (messbetrag : Nat) : Nat := messbetrag * 3
 
 /-- Befund: Die Teile ergeben die Gesamtsätze 2026 (Eigenanteil 6,8 plus 17 Prozent, Bund 0,85 plus 5,8 Prozent). -/
@@ -336,17 +316,15 @@ theorem aufschub2026_haelfte :
     pvPerson2026 true 400000 = ⟨34000, 34000⟩ ∧ pvPerson2026 false 400000 = ⟨68000, 0⟩ := by
   decide
 
-/-- Befund: Ab 1. Jänner 2027 zahlt die Person im Aufschubfall 9,36 % selbst (374,40 Euro bei 4 000 Euro), mehr als
-    bis 2026 (340,00 Euro); die Pensionsversicherung 7,64 % (305,60 Euro). -/
+/-- Befund: Ab 1. Jänner 2027 zahlt die Person im Aufschubfall 9,58 % selbst (383,20 Euro bei 4 000 Euro), mehr als
+    bis 2026 (340,00 Euro); die Pensionsversicherung 7,82 % (312,80 Euro). -/
 theorem aufschub2027_hoeher :
-    pvPerson2027 true 400000 = ⟨37440, 30560⟩ ∧ (pvPerson2026 true 400000).selbst < (pvPerson2027 true 400000).selbst := by
+    pvPerson2027 true 400000 = ⟨38320, 31280⟩ ∧ (pvPerson2026 true 400000).selbst < (pvPerson2027 true 400000).selbst := by
   decide
 
-/-- Befund (Spannung): Die zwei Teile des § 24 Abs 6 ab 2027 zählen 17,00 Prozent, der Eigenanteil nach Abs 2 Z 1 ist
-    17,4 Prozent: eine Lücke von 0,4 Prozentpunkten (anders als im GSVG, wo 10,18 plus 8,32 Prozent genau 18,5 Prozent
-    ergeben). -/
-theorem aufschub2027_luecke :
-    936 + 764 = 1700 ∧ pvSelbst2027 - (936 + 764) = 40 ∧ 1018 + 832 = 1850 := by
+/-- Befund: Die zwei Teile des § 24 Abs 6 ab 2027 (*BGBl. I Nr. 146/2026*) zählen 17,4 Prozent, genau den Eigenanteil nach
+    Abs 2 Z 1. -/
+theorem aufschub2027_deckt : 958 + 782 = pvSelbst2027 := by
   decide
 
 /-- Befund: Der Betriebsbeitrag zur Unfallversicherung ist 1,9 % der Beitragsgrundlage: aus der Mindestgrundlage der
@@ -520,35 +498,29 @@ theorem aufschub2026_haelfte_allgemein (b : Nat) :
   simp only [pvPerson2026, ↓reduceIte, Bool.false_eq_true, beitrag, pvSelbst2026, true_and]
   omega
 
-/-- Befund (Spannung, für jede Beitragsgrundlage): Nach dem Wortlaut ab 1. Jänner 2027 decken die zwei Teile des
-    Abs 6 (9,36 und 7,64 Prozent) zusammen mit 0,4 Prozent der Beitragsgrundlage gerade den Eigenanteil von 17,4 Prozent
-    (bis auf zwei Cent Rundung): Es fehlen immer 0,4 Prozentpunkte. An der Höchstbeitragsgrundlage 2026 (8 085 Euro)
-    bleiben 32,34 Euro im Monat ungedeckt. -/
-theorem aufschub2027_luecke_allgemein (b : Nat) :
-    (pvPerson2027 true b).selbst + (pvPerson2027 true b).ausMitteln + beitrag b 40 ≤ (pvPerson2027 false b).selbst + 2 ∧
-    (pvPerson2027 false b).selbst ≤ (pvPerson2027 true b).selbst + (pvPerson2027 true b).ausMitteln + beitrag b 40 + 2 ∧
-    (pvPerson2027 false GSVG.Beitragsgrundlage.hbgMonat2026).selbst -
-      ((pvPerson2027 true GSVG.Beitragsgrundlage.hbgMonat2026).selbst +
-        (pvPerson2027 true GSVG.Beitragsgrundlage.hbgMonat2026).ausMitteln) = 3234 := by
-  refine ⟨?_, ?_, by decide⟩ <;>
-  · simp only [pvPerson2027, ↓reduceIte, Bool.false_eq_true, beitrag, pvSelbst2027]
-    omega
+/-- Befund (für jede Beitragsgrundlage): Ab 2027 decken die zwei Teile nach *BGBl. I Nr. 146/2026* den Eigenanteil von 17,4
+    Prozent bis auf einen Cent Rundung. -/
+theorem aufschub2027_deckt_allgemein (b : Nat) :
+    (pvPerson2027 true b).selbst + (pvPerson2027 true b).ausMitteln ≤ (pvPerson2027 false b).selbst + 1 ∧
+    (pvPerson2027 false b).selbst ≤ (pvPerson2027 true b).selbst + (pvPerson2027 true b).ausMitteln + 1 := by
+  simp only [pvPerson2027, ↓reduceIte, Bool.false_eq_true, beitrag, pvSelbst2027]
+  omega
 
-/-! ## Gesetzesbeschluss vom 10. Dezember 2026 zu § 24 Abs 6 (noch nicht kundgemacht)
+/-! ## Rechenregel der Erläuterungen
 
 Die Erläuterungen zur Regierungsvorlage 592 d.B. XXVIII. GP rechnen die Sätze des Abs 6 so: Der Beitragsteil der
 Versicherten im ASVG (10,25 Prozent) ist 44,956 Prozent des Gesamtsatzes (22,8 Prozent); um genau diesen Anteil wird der
-Eigenanteil der Selbständigen vermindert, „gerundet auf 2 Nachkommastellen“. Die Tabelle dort setzt für das BSVG 17 Prozent
-an. Der Gesetzesbeschluss des Nationalrates vom 10. Dezember 2026 (815 d.B. XXVIII. GP) rechnet dasselbe mit 17,4
-Prozent: 9,58 und 7,82 Prozent. -/
+Eigenanteil der Selbständigen vermindert, ‚gerundet auf 2 Nachkommastellen‘
+(https://www.parlament.gv.at/dokument/XXVIII/I/592/fname_1771075.pdf, S. 2 f.). Die Tabelle dort setzt für das BSVG 17 Prozent
+an; *BGBl. I Nr. 146/2026* rechnet dasselbe mit 17,4 Prozent. -/
 
-/-- Der Entfall nach den Erläuterungen zu 592 d.B. XXVIII. GP: 44,956 Prozent eines Satzes `r` (Basispunkte), „gerundet
-    auf 2 Nachkommastellen“ (kaufmännisch, Annahme; die Erläuterungen nennen die Rundungsart nicht). -/
+/-- Der Entfall nach den Erläuterungen zu 592 d.B. XXVIII. GP: 44,956 Prozent eines Satzes `r` (Basispunkte), ‚gerundet
+    auf 2 Nachkommastellen‘ (kaufmännisch, Annahme; die Erläuterungen nennen die Rundungsart nicht). -/
 def entfall (r : Nat) : Nat := (r * 44956 + 50000) / 100000
 
 /-- Befund (Materialien): Die Rechenregel der Erläuterungen gibt genau die Sätze ihrer Tabelle: GSVG 18,5 Prozent zu
     8,32 und 10,18, BSVG 17 Prozent zu 7,64 und 9,36, FSVG 20 Prozent zu 8,99 und 11,01 Prozent. Mit dem Eigenanteil von
-    17,4 Prozent ab 2027 gibt sie 7,82 und 9,58 Prozent, die Sätze des Gesetzesbeschlusses vom 10. Dezember 2026. -/
+    17,4 Prozent ab 2027 gibt sie 7,82 und 9,58 Prozent, die Sätze des *BGBl. I Nr. 146/2026*. -/
 theorem entfall_materialien :
     entfall 1850 = 832 ∧ 1850 - entfall 1850 = 1018 ∧
     entfall 1700 = 764 ∧ 1700 - entfall 1700 = 936 ∧
@@ -562,52 +534,23 @@ theorem entfall_materialien :
 example : entfall 1120 = 504 ∧ 1120 - entfall 1120 = 616 ∧ entfall 1140 = 512 ∧ 1140 - entfall 1140 = 628 := by
   decide
 
-/-- § 24 Abs 6 BSVG in der Fassung des Gesetzesbeschlusses des Nationalrates vom 10. Dezember 2026 (815 d.B.
-    XXVIII. GP, In-Kraft-Treten 1. Jänner 2027 nach dem beschlossenen § 424; am 11. Dezember 2026 nicht kundgemacht, im
-    RIS steht noch 9,36 und 7,64 Prozent): Bei Aufschub oder Erwerbstätigkeit neben der Pension zahlt die Person 9,58
-    Prozent und die Pensionsversicherung 7,82 Prozent; sonst die Person 17,4 Prozent. -/
-def pvPerson2027Beschluss (abs6 : Bool) (bgl : Nat) : PvTeil :=
-  if abs6 then ⟨beitrag bgl 958, beitrag bgl 782⟩ else ⟨beitrag bgl pvSelbst2027, 0⟩
-
-/-- Befund (für jede Beitragsgrundlage): Nach dem Gesetzesbeschluss decken die zwei Teile den Eigenanteil von 17,4
-    Prozent (bis auf einen Cent Rundung); die Lücke von 0,4 Prozentpunkten (`aufschub2027_luecke_allgemein`) ist
-    geschlossen. Die Person zahlt dafür selbst mehr als nach dem Wortlaut im RIS (9,58 statt 9,36 Prozent), nie
-    weniger. -/
-theorem beschluss_schliesst_luecke (b : Nat) :
-    (pvPerson2027Beschluss true b).selbst + (pvPerson2027Beschluss true b).ausMitteln ≤
-      (pvPerson2027Beschluss false b).selbst + 1 ∧
-    (pvPerson2027Beschluss false b).selbst ≤
-      (pvPerson2027Beschluss true b).selbst + (pvPerson2027Beschluss true b).ausMitteln + 1 ∧
-    (pvPerson2027 true b).selbst ≤ (pvPerson2027Beschluss true b).selbst := by
-  simp only [pvPerson2027Beschluss, pvPerson2027, ↓reduceIte, Bool.false_eq_true, beitrag, pvSelbst2027]
-  omega
-
-/-- Beispiel (Nicht-Leerheit, beide Ausgänge): Bei 4 000 Euro Beitragsgrundlage zahlt die Person nach dem
-    Gesetzesbeschluss 383,20 Euro selbst und die Pensionsversicherung 312,80 Euro, zusammen 696,00 Euro wie der volle
-    Eigenanteil; nach dem Wortlaut im RIS 374,40 Euro selbst (8,80 Euro weniger). An der Höchstbeitragsgrundlage 2026
-    (8 085 Euro) decken die Teile nach dem Beschluss den vollen Eigenanteil von 1 406,79 Euro genau. -/
-example :
-    pvPerson2027Beschluss true 400000 = ⟨38320, 31280⟩ ∧ pvPerson2027Beschluss false 400000 = ⟨69600, 0⟩ ∧
-    (pvPerson2027Beschluss true 400000).selbst - (pvPerson2027 true 400000).selbst = 880 ∧
-    pvPerson2027Beschluss true 808500 = ⟨77454, 63225⟩ ∧ 77454 + 63225 = beitrag 808500 pvSelbst2027 := by
+/-- Beispiel: An der Höchstbeitragsgrundlage 2026 (8 085 Euro) decken die Teile den vollen Eigenanteil von 1 406,79 Euro
+    genau. -/
+example : pvPerson2027 true 808500 = ⟨77454, 63225⟩ ∧ 77454 + 63225 = beitrag 808500 pvSelbst2027 := by
   decide
 
 /-- Beispiele (die allgemeinen Sätze bei 4 000 Euro Beitragsgrundlage): Die Anhebung 2027 kostet 16 Euro im Monat
     (`anhebung2027_allgemein`); bei Aufschub zahlt die Person 2026 340 Euro und die Pensionsversicherung 340 Euro
-    (`aufschub2026_haelfte_allgemein`); 2027 nach dem Wortlaut im RIS 374,40 und 305,60 Euro, 16 Euro weniger als der volle
-    Eigenanteil von 696 Euro (`aufschub2027_luecke_allgemein`); nach dem Gesetzesbeschluss decken die Teile den Eigenanteil
-    (`beschluss_schliesst_luecke`). -/
+    (`aufschub2026_haelfte_allgemein`); 2027 383,20 und 312,80 Euro, zusammen die 696 Euro des vollen Eigenanteils
+    (`aufschub2027_deckt_allgemein`). -/
 example :
     beitrag 400000 pvSelbst2027 - beitrag 400000 pvSelbst2026 ≤ 3234 ∧
     beitrag 400000 pvSelbst2027 - beitrag 400000 pvSelbst2026 = 1600 ∧
     (pvPerson2026 true 400000).selbst + (pvPerson2026 true 400000).ausMitteln ≤ (pvPerson2026 false 400000).selbst + 1 ∧
     (pvPerson2026 true 400000) = ⟨34000, 34000⟩ ∧
-    (pvPerson2027 true 400000).selbst + (pvPerson2027 true 400000).ausMitteln + beitrag 400000 40 ≤
-      (pvPerson2027 false 400000).selbst + 2 ∧
-    (pvPerson2027 true 400000) = ⟨37440, 30560⟩ ∧ (pvPerson2027 false 400000).selbst = 69600 ∧
-    (pvPerson2027Beschluss true 400000).selbst + (pvPerson2027Beschluss true 400000).ausMitteln ≤
-      (pvPerson2027Beschluss false 400000).selbst + 1 :=
+    (pvPerson2027 true 400000).selbst + (pvPerson2027 true 400000).ausMitteln ≤ (pvPerson2027 false 400000).selbst + 1 ∧
+    (pvPerson2027 true 400000) = ⟨38320, 31280⟩ ∧ (pvPerson2027 false 400000).selbst = 69600 :=
   ⟨(anhebung2027_allgemein 400000).1 (by decide), by decide, (aufschub2026_haelfte_allgemein 400000).2.1, by decide,
-    (aufschub2027_luecke_allgemein 400000).1, by decide, by decide, (beschluss_schliesst_luecke 400000).1⟩
+    (aufschub2027_deckt_allgemein 400000).1, by decide, by decide⟩
 
 end AustrianLawLean.BSVG.Beitrag

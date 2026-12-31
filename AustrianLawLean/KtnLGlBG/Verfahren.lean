@@ -53,7 +53,8 @@ Keine bekannt.
 
 ## Nicht modelliert
 
-* Die Zustimmung nach § 56 Abs 3, das Verfahren der Kommission und die Senate (§§ 50 bis 55), Senat II.
+* Die Zustimmung nach § 56 Abs 3, das Verfahren der Kommission und die Senate (§§ 50 bis 55), Senat II
+  (die Funktionsperiode und das Ruhen der Ämter stehen in `KtnLGlBG.Organe`).
 * Die Verjährung nach § 1486 oder § 1489 ABGB (§ 33 Abs 3 Z 4): nur die Dauer, ohne Beginn.
 * Die Länge der Hemmung; § 35 Abs 2 rechnet nur die Frist nach einer Zustellung.
 -/

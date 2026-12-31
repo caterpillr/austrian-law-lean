@@ -1,0 +1,3 @@
+## Arbeit und Versicherung
+| Landwirtschaft: Kranken- und Pensionsversicherung der Bauern, mindestens von diesem Monatsbetrag werden die Beiträge berechnet (nicht bei Antrag auf Berechnung aus dem Einkommensteuerbescheid) | 551,10 € | unverändert | [§ 23 BSVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40225019/NOR40225019.html) · [Modell](AustrianLawLean/BSVG/Beitragsgrundlage.lean) |
+| Landwirtschaft: Gutschrift von Krankenversicherungsbeiträgen je versicherter Person bei einer Beitragsgrundlage bis 2 900 € im Monat (Stichtag 15. Jänner) | 60 € bis 315 € | unverändert | [§ 24f BSVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40244698/NOR40244698.html) · [Modell](AustrianLawLean/BSVG/BeitraegeWeitere.lean) |

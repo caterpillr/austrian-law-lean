@@ -76,7 +76,7 @@ erschöpfende Suche. Die Lesarten sind, wo nichts anderes steht, solche des Mode
 * § 9 Abs 2 (gemeinsame Anfechtung von Ausscheiden und Zuschlagsentscheidung) und § 9 Abs 5 (Schlichtung).
 * § 18 Abs 4 (Fortführung als Feststellungsverfahren nach Zuschlag, sechs Wochen, längstens sechs Monate; Zeiten vor VfGH und VwGH
   zählen nicht); § 19 Abs 3, 5 und 6 (Zulässigkeit).
-* § 21 Abs 1 bis 6 und 9 bis 11 (Voraussetzungen, Folgen, Geldbuße), § 24 (Gebühren).
+* § 24 (Gebühren).
 
 @nicht-modelliert p4@LTI40041106/abs1: Voraussetzungen und Einbringung des Verfahrenshilfeantrags; gerechnet wird nur die Wirkung auf die Feststellungsfrist
 @nicht-modelliert p4@LTI40041106/abs3: Voraussetzungen und Einbringung des Verfahrenshilfeantrags; gerechnet wird nur die Wirkung auf die Feststellungsfrist
@@ -94,15 +94,6 @@ erschöpfende Suche. Die Lesarten sind, wo nichts anderes steht, solche des Mode
 @nicht-modelliert p19/abs3: Zulässigkeit und Inhalt des Antrags, nicht Gegenstand der Fristfunktionen
 @nicht-modelliert p19/abs5: Zulässigkeit und Inhalt des Antrags, nicht Gegenstand der Fristfunktionen
 @nicht-modelliert p19/abs6: Zulässigkeit und Inhalt des Antrags, nicht Gegenstand der Fristfunktionen
-@nicht-modelliert p21/abs1: Voraussetzungen und Folgen für den Vertrag; modelliert ist nur die Frist, von der sie abhängen
-@nicht-modelliert p21/abs2: Voraussetzungen und Folgen für den Vertrag; modelliert ist nur die Frist, von der sie abhängen
-@nicht-modelliert p21/abs3: Voraussetzungen und Folgen für den Vertrag; modelliert ist nur die Frist, von der sie abhängen
-@nicht-modelliert p21/abs4: Voraussetzungen und Folgen für den Vertrag; modelliert ist nur die Frist, von der sie abhängen
-@nicht-modelliert p21/abs5: Voraussetzungen und Folgen für den Vertrag; modelliert ist nur die Frist, von der sie abhängen
-@nicht-modelliert p21/abs6: Voraussetzungen und Folgen für den Vertrag; modelliert ist nur die Frist, von der sie abhängen
-@nicht-modelliert p21/abs9: Geldbuße mit Bemessung; nicht nachgebaut
-@nicht-modelliert p21/abs10: Geldbuße mit Bemessung; nicht nachgebaut
-@nicht-modelliert p21/abs11: Geldbuße mit Bemessung; nicht nachgebaut
 @nicht-modelliert p23/abs4/satz2: Bemessung nach § 19 VStG ist Ermessen
 @nicht-modelliert p28/abs2: Übergang vom Gesetz von 2006; das Modell gibt für ältere Vergabeverfahren kein Ergebnis
 @nicht-modelliert p28/abs4: Wortlaut für die Zeit bis 28. Februar 2019 nicht nachgebaut; altZ2Unklar gibt dafür kein Ergebnis

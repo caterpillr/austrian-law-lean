@@ -51,9 +51,10 @@ Ausschreibung erfolgt ist. Für Fälle vor dem 1. 1. 2022 gibt die Funktion `fri
   steht in `KtnLGlBG.Verfahren`.
 * Beamtinnen: die Beweislast vor der Dienstbehörde (§ 37); die Antragsfristen (§§ 33, 34) stehen in `KtnLGlBG.Verfahren`.
 * Die Ansprüche nach § 28 wegen Verletzung nach § 14 (§ 32 Abs 3, Verjährung drei Jahre): nicht modelliert.
-* Die Gemeinde-Förderung nach § 41 und § 42 (Förder- und Gleichstellungsgebot).
+* Die Förderungsgebote der §§ 40 bis 42 stehen in `KtnLGlBG.Foerderung`.
 * Die Übergangsbestimmung § 79 über anhängige Beschwerden der Gleichbehandlungskommission und die Ausnahmen des § 79 Abs 14
-  (Ausschreibung vor dem Inkrafttreten) und Abs 15 (§ 41 bei Gemeinden).
+  (Ausschreibung vor dem Inkrafttreten); Abs 15
+  (§ 41 bei Gemeinden) steht in `KtnLGlBG.Foerderung`.
 * Die Rechtsprechung zu § 36 ist nicht gesucht.
 
 ## Keine Judikatur

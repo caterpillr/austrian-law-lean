@@ -1,10 +1,10 @@
 ---
-titel: BSVG § 24 ab 1. 1. 2027: Die Teile in Abs 6 ergeben 17,00 Prozent, Abs 2 Z 1 nennt 17,4 Prozent
+titel: BSVG § 24 ab 1. 1. 2027: Die Teile in Abs 6 ergaben 17,00 statt 17,4 Prozent (mit BGBl. I Nr. 146/2026 behoben)
 bestimmung: § 24 Abs 2 Z 1 und Abs 6 Bauern-Sozialversicherungsgesetz (BSVG), Fassung ab 1. Jänner 2027
 art: Zahlen, die sich widersprechen (der Gesetzgeber hat es nach dem Modul schon bemerkt)
 issue: 867
 modul: AustrianLawLean/BSVG/Beitrag.lean
-kurz: 9,36 plus 7,64 Prozent sind 17,00 Prozent, der Beitragsteil der versicherten Person beträgt ab 2027 aber 17,4 Prozent.
+kurz: Behoben vor dem Inkrafttreten: BGBl. I Nr. 146/2026 setzt ab 1. Jänner 2027 9,58 und 7,82 Prozent statt 9,36 und 7,64 Prozent.
 ---
 
 ## Wortlaut vorher
@@ -27,7 +27,7 @@ Ab 1. Jänner 2027 (`NOR40280824`; die Fassung ist kundgemacht und noch nicht in
 
 Die zwei Teile in Abs 6 zählen 9,36 + 7,64 = **17,00** Prozent. Der Beitragsteil der pflichtversicherten Person ist nach Abs 2 Z 1 aber ab 1. Jänner 2027 **17,4** Prozent. Die Teile in Abs 6 sind aus dem früheren Satz von 17 Prozent gerechnet und wurden bei der Erhöhung auf 17,4 Prozent nicht mitgezogen; bei einer Beitragsgrundlage von 4 000 Euro macht das 0,4 Prozentpunkte, also 16 Euro im Monat.
 
-Stand: Der Nationalrat hat am 10. Dezember 2026 laut Parlamentsseite einen Gesetzesbeschluss gefasst (Initiativantrag 1166/A XXVIII. GP, Ausschussbericht 815 d.B.), der in Abs 6 „9,36%“ durch „9,58%“ und „7,64%“ durch „7,82%“ ersetzt; kundgemacht ist er am 12. Dezember 2026 nicht (RIS mit Stichtag 2. Jänner 2027: weiter 9,36 und 7,64 Prozent). Der Fund ist also vom Gesetzgeber selbst bemerkt, aber im geltenden Text noch nicht behoben.
+Stand 31. Dezember 2026: Behoben. *BGBl. I Nr. 146/2026* (kundgemacht am 29. Dezember 2026, im RIS noch nicht eingearbeitet) ersetzt in Abs 6 „9,36%“ durch „9,58%“ und „7,64%“ durch „7,82%“, zusammen 17,4 Prozent, mit Inkrafttreten am 1. Jänner 2027 (§ 424). Der oben zitierte Wortlaut tritt so nie in Kraft.
 
 ## Aussage der Materialien
 
@@ -35,4 +35,4 @@ ErläutRV 592 d.B. XXVIII. GP („Arbeiten im Alter“), zu Art. 1 Z 1 und 3: �
 
 ## Was das Modell tut
 
-`BSVG.Beitrag` folgt dem Wortlaut im RIS (9,36 und 7,64 Prozent, zusammen 17,00) und stellt den Beschluss daneben: `BSVG.Beitrag.pvPerson2027` gegen `BSVG.Beitrag.pvPerson2027Beschluss`. Der Satz `BSVG.Beitrag.aufschub2027_luecke_allgemein` zeigt für jede Beitragsgrundlage den Unterschied von 0,4 Prozentpunkten, `BSVG.Beitrag.beschluss_schliesst_luecke`, dass der Beschluss die Lücke schließt. Wird der Beschluss kundgemacht, ist `BSVG.Beitrag.pvPerson2027` zu ersetzen und die Spannung aufzulösen (Issue #867). Siehe die Spannung „BSVG ab 2027 …“ auf [Spannungen](../spannungen.html).
+`BSVG.Beitrag` rechnet ab 2027 mit 9,58 und 7,82 Prozent (`BSVG.Beitrag.pvPerson2027`, `BSVG.Beitrag.aufschub2027_deckt_allgemein`). `BSVG.Beitrag.entfall_materialien` zeigt, dass die Rechenregel der Erläuterungen aus 17,4 Prozent genau diese Sätze ergibt (Issue #867).

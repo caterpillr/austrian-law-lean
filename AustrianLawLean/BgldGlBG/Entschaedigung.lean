@@ -60,8 +60,9 @@ und Beträge des bisherigen Gesetzes. Für frühere Fälle ist das Ergebnis nich
 * Die Übergangsbestimmung § 67 Abs 11: War eine Ausschreibung beim Inkrafttreten schon erfolgt, gelten für diese Aufnahme statt
   der §§ 7 bis 9 (Einreihung, Ausschreibung, Auswahl) die §§ 7 und 8 Bgld. ADG und §§ 4 bis 6 Bgld. L-GBG (Fassung LGBl. Nr. 40/2026).
   Diese sind nicht modelliert.
-* Die Entgeltinformation (§ 13), die Entgeltbewertung (§ 16) und die Statistik (§ 17), die Frauenförderung (§§ 18 bis 21) und die
-  Organisation der Organe; das Schlichtungsverfahren (§ 56) als Verfahren; die Websites (§ 59) stehen in
+* Die Entgeltinformation (§ 13), die Entgeltbewertung (§ 16) und die Statistik (§ 17) und die
+  Organisation der Organe, soweit sie nicht in `BgldGlBG.Organe` steht (die Frauenförderung der §§ 18 bis 21 steht in
+  `BgldGlBG.Foerderung`); das Schlichtungsverfahren (§ 56) als Verfahren; die Websites (§ 59) stehen in
   `Grundlagen.LandesWebzugang`; Auskunft und Bericht (§§ 14, 15) und Anträge an die Kommission (§ 50) stehen in `BgldGlBG.Verfahren`.
 * Die Abgrenzung zur Hoheitsverwaltung im Einzelfall (§ 39 Abs 4 Satz 1): ein Eingabeparameter, hier nicht modelliert.
 * Die Zuständigkeit der Dienstbehörden (§ 32 Abs 10, DVG); die Fristen der Anträge (§ 32 Abs 6 bis 9) stehen in

@@ -1,0 +1,2 @@
+## Bienen
+| Sie wollen in Kärnten außerhalb der Gemeinde Ihres Heimbienenstandes einen Wanderbienenstand aufstellen. | Bürgermeisterin oder Bürgermeister des Aufstellungsorts | Pflicht: längstens zwei Wochen vor der Aufstellung, mit Wanderbescheinigung, Ort und Zahl der Stöcke. | Wanderimkerin oder Wanderimker | [§ 8 K-BiWG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LKT40005221/LKT40005221.html) · [Modell](AustrianLawLean/KtnBiWG/Wanderung.lean) |
