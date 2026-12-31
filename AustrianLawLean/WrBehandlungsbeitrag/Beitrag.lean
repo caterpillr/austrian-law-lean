@@ -21,7 +21,7 @@ kommt jede Rechnung mit dem Faktor 11/10 auf ganze Zehntel-Cent, weil die Beträ
 **Lesarten (nicht im Text entschieden).**
 * Die Schwelle des § 4 gilt je Pflegetag: Der Text sagt „Pflegegebührenersätze“ ohne Zeitraum; das Modell nimmt den Tagesbetrag
   (Lesart).
-* Der Abzug nach § 4 und der Kostenbeitrag nach § 1 Abs 2 werden vor der Umsatzsteuer abgezogen (Lesart: § 3 nennt „Beträge
+* Der Abzug nach § 4 und der Kostenbeitrag nach § 1 Abs 2 werden vor der Umsatzsteuer abgezogen (Lesart: § 3 nennt „Beträgen
   gemäß §§ 1 und 2“, § 4 nennt „Beträge gemäß § 1 Abs 1“; der Text sagt nicht, in welcher Reihenfolge).
 * Übersteigt der Mehrbetrag den Beitrag, bleibt null (Lesart: der Text sagt nicht, was bei einem größeren Mehrbetrag geschieht;
   ein negativer Betrag wäre nicht sinnvoll). Der Abzug wird nur auf den Beitrag angewandt, nicht auf einen Kostenbeitrag.

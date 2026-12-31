@@ -43,7 +43,7 @@ Die Funktionen antworten ab dem 30. Oktober 2004 (`fassungStichtag`).
 
 ## Nicht modelliert
 
-* § 1 Z 1 bis 4: die Tatbestände „stimmberechtigt teilgenommen“ und „mit der Berichterstattung betraut“ sind Eingaben.
+* § 1 Z 1 bis 4: die Tatbestände „stimmberechtigt teilgenommen“ und ‚mit der Berichterstattung betraut‘ sind Eingaben.
 * § 2: Inkrafttreten mit Ablauf des Tages der Kundmachung und Außerkrafttreten der Verordnung LGBl. Nr. 14/2000.
 -/
 
