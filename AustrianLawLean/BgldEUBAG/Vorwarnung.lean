@@ -56,7 +56,7 @@ selbst rechnet für jedes Datum.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Meldefristen § 9 Abs 2 und 4 Burgenländisches EU-Berufsangelegenheiten-Gesetz (drei Tage) | `rechtzeitig_bis_ende`, `wochenende_offen`
+-- Modultabelle: Meldefristen § 9 Abs 2 und 4 Burgenländisches EU-Berufsangelegenheiten-Gesetz (drei Tage) | `bgldeubag_rechtzeitig_bis_ende`, `bgldeubag_wochenende_offen`
 
 namespace AustrianLawLean.BgldEUBAG.Vorwarnung
 
@@ -95,14 +95,14 @@ def rechtzeitigAb (inkraft ereignis meldung : Datum) : Option Wertung :=
   if Datum.lt ereignis inkraft then none else rechtzeitig ereignis meldung
 
 /-- Jede Meldung vom Tag des Ereignisses bis zum dritten Tag danach ist rechtzeitig. -/
-theorem rechtzeitig_bis_ende (e m : Datum) (hvor : Datum.lt m e = false) (h : Datum.le m (fristEnde e) = true) :
+theorem bgldeubag_rechtzeitig_bis_ende (e m : Datum) (hvor : Datum.lt m e = false) (h : Datum.le m (fristEnde e) = true) :
     rechtzeitig e m = some .ja := by
   unfold rechtzeitig
   simp [hvor, h]
 
 /-- Entscheidung am Mittwoch, 3. 3. 2027, Ende am Samstag, 6. 3.: am Montag, 8. 3., ist die Meldung `offen`, am Dienstag,
     9. 3., `nein`. -/
-theorem wochenende_offen :
+theorem bgldeubag_wochenende_offen :
     rechtzeitig ⟨2027, 3, 3⟩ ⟨2027, 3, 6⟩ = some .ja ∧
     rechtzeitig ⟨2027, 3, 3⟩ ⟨2027, 3, 8⟩ = some .offen ∧
     rechtzeitig ⟨2027, 3, 3⟩ ⟨2027, 3, 9⟩ = some .nein := by

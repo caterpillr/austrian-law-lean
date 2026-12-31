@@ -81,7 +81,7 @@ Die Suche nach „Pflegeheimgesetz“ beim LVwG, VwGH und VfGH (31. Dezember 202
 * **Die Änderung der Betriebsrichtlinien ist bei einem bestehenden Heim nur anzeigepflichtig, wenn sie wesentlich ist**
   (ausgewiesen, `richtlinien_wesentlich_offen`). Solange die Wesentlichkeit offen ist, ist die Pflicht offen.
 * **Frist des § 19 Abs 2** (ausgewiesen, `uebergang_2002`): Nimmt man als Inkrafttreten den 17. April 2002 (Geltungsdatum des
-  § 0 im RIS, `LVB40005801`; die Kundmachung ist nicht gelesen), endet die Rechnung am 17. Oktober 2002.
+  § 0 des Gesetzes im RIS; die Kundmachung ist nicht gelesen), endet die Rechnung am 17. Oktober 2002.
   § 19 Abs 3 (Weiterbetrieb im Umfang, der nach Abs 2 nachgewiesen wurde) hängt an dieser Nachweispflicht und ist nicht modelliert.
 
 ## Nicht modelliert
@@ -261,7 +261,7 @@ theorem richtlinien_wesentlich_offen :
 def uebergangsfristEnde (inkraft : Datum) : Datum := inkraft.plusMonate 6
 
 /-- **Übergang 2002** (ausgewiesen, reine Rechnung): Nimmt man das Inkrafttreten am 17. April 2002 an (Geltungsdatum des § 0 im RIS,
-    `LVB40005801`; Kundmachung nicht gelesen), ist das rechnerische Ende der 17. Oktober 2002. Die Rechnung zeigt nur die Additionen; ob die Frist für einen Fall verstrichen ist, hängt am Inkrafttreten. -/
+    § 0 des Gesetzes im RIS; Kundmachung nicht gelesen), ist das rechnerische Ende der 17. Oktober 2002. Die Rechnung zeigt nur die Additionen; ob die Frist für einen Fall verstrichen ist, hängt am Inkrafttreten. -/
 theorem uebergang_2002 :
     uebergangsfristEnde ⟨2002, 4, 17⟩ = ⟨2002, 10, 17⟩ ∧ uebergangsfristEnde ⟨2002, 8, 31⟩ = ⟨2003, 2, 28⟩ := by
   decide

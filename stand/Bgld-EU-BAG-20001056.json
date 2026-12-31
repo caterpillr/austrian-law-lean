@@ -18,7 +18,10 @@
       "dateien": [
         "AustrianLawLean/BgldEUBAG/Vorwarnung.lean"
       ],
-      "notiz": "modelliert; Fassung seit RIS-Angabe (Fassung seit 18. 1. 2016 bzw. 25. 5. 2018 bzw. 20. 8. 2016), siehe Modulkopf"
+      "notiz": "modelliert; Fassung seit RIS-Angabe (Fassung seit 18. 1. 2016 bzw. 25. 5. 2018 bzw. 20. 8. 2016), siehe Modulkopf",
+      "historisch": [
+        "LBG40017671"
+      ]
     }
   ]
 }
