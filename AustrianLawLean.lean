@@ -3323,6 +3323,7 @@ import AustrianLawLean.Fragen.ParteienMeldung
 import AustrianLawLean.Fragen.ParteienSpendenGrenzen
 import AustrianLawLean.Fragen.PatientenEntschaedigungAnwaltschaften
 import AustrianLawLean.Fragen.PatientenEntschaedigungLaender
+import AustrianLawLean.Fragen.PatientenPflegeLaender
 import AustrianLawLean.Fragen.Patientenrechte
 import AustrianLawLean.Fragen.PensionImHeimUndRegress
 import AustrianLawLean.Fragen.Pensionskasse
@@ -4937,6 +4938,7 @@ import AustrianLawLean.KrntLPMG.Strafen
 import AustrianLawLean.KrntLRH.Pruefung
 import AustrianLawLean.KrntLSG.Landessymbole
 import AustrianLawLean.KrntLWG.Alm
+import AustrianLawLean.KrntPPAG.Anwaltschaft
 import AustrianLawLean.KrntSpAG.Ausspielbewilligung
 import AustrianLawLean.KrntSpAG.Massnahmen
 import AustrianLawLean.KrntSpAG.Salon
@@ -6916,6 +6918,7 @@ import AustrianLawLean.StmkParteienfoerderung.Foerderung
 import AustrianLawLean.StmkPatEG.Entschaedigung
 import AustrianLawLean.StmkPflSchErhG.Beitraege
 import AustrianLawLean.StmkPflSchErhG.Gastschulbeitraege
+import AustrianLawLean.StmkPPOG.Vertretung
 import AustrianLawLean.StmkProstG.Betrieb
 import AustrianLawLean.StmkProstG.Querschnitt
 import AustrianLawLean.StmkProstG.Verfahren
@@ -8634,6 +8637,7 @@ import AustrianLawLean.WrLDHG.Kommissionen
 import AustrianLawLean.WrLSRG.Landessanitaetsrat
 import AustrianLawLean.WrNSchG.Campieren
 import AustrianLawLean.WrParkG.Parkometer
+import AustrianLawLean.WrPPAG.Anwaltschaft
 import AustrianLawLean.WrProstG.Betrieb
 import AustrianLawLean.WrProstG.Querschnitt
 import AustrianLawLean.WrProstG.Verfahren

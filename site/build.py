@@ -2351,7 +2351,7 @@ FRAGEN_GRUPPE = {
     "VolksrechteLaender": 7,  # AustrianLawLean/Fragen/VolksrechteLaender.lean (Kärnten, Salzburg, Wien)
     "LandesOeffnungszeiten": 2,  # AustrianLawLean/Fragen/LandesOeffnungszeiten.lean (Landesrecht: Öffnungszeiten)
     "BergsportSalzburg": 2,  # AustrianLawLean/Fragen/BergsportSalzburg.lean
-    "RettungsdienstBurgenland": 2, "Bergfuehrer": 2, "BergsportVorarlbergRest": 2, "BergwanderSchulen": 2, "Ortsbild": 2, "OrtsbildVerfahren": 2, "Rettungsdienst3": 2, "RettungsdienstVertiefung": 2, "Rettungsdienst4": 2, "KrankenanstaltenBewilligung": 1, "Krankenanstalten": 1, "KrankenanstaltenPatienten": 1, "KrankenanstaltenOoe": 1, "KrankenanstaltenTirol": 1, "SchischulenPflichten": 2, "SchischulenBegleiter": 2,  # Landesrecht: Bergführer, Ortsbildschutz, Rettungsdienst; Spital wie KAKuG
+    "RettungsdienstBurgenland": 2, "Bergfuehrer": 2, "BergsportVorarlbergRest": 2, "BergwanderSchulen": 2, "Ortsbild": 2, "OrtsbildVerfahren": 2, "Rettungsdienst3": 2, "RettungsdienstVertiefung": 2, "Rettungsdienst4": 2, "KrankenanstaltenBewilligung": 1, "Krankenanstalten": 1, "KrankenanstaltenPatienten": 1, "PatientenPflegeLaender": 1, "KrankenanstaltenOoe": 1, "KrankenanstaltenTirol": 1, "SchischulenPflichten": 2, "SchischulenBegleiter": 2,  # Landesrecht: Bergführer, Ortsbildschutz, Rettungsdienst; Spital wie KAKuG
     "LandesOeffnungszeitenWoche": 2,  # AustrianLawLean/Fragen/LandesOeffnungszeitenWoche.lean (Landesrecht: Wochenzeit)
     "OoeKinderbetreuung": 2,  # AustrianLawLean/Fragen/OoeKinderbetreuung.lean
     "KinderbetreuungSteiermark": 2,  # AustrianLawLean/Fragen/KinderbetreuungSteiermark.lean (Steiermark: Aufsicht, Aufnahme, Tageseltern, Räume)

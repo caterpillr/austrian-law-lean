@@ -1,0 +1,79 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000303",
+  "indizes": [
+    "9445 Patientenrechte, Patientenvertretung"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk-PPOG",
+      "gesetzesnummer": "20000303",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40023377",
+      "hash": "sha256:cac121a0ddb9b89b5ba66dd558424b8254e18e85531de4c848a3e7d05c6a03de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkPPOG/Vertretung.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk-PPOG",
+      "gesetzesnummer": "20000303",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40031552",
+      "hash": "sha256:27c594df2839967fdb32ad10ae5a34100d8c39f5c08e413a862eb393683189c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkPPOG/Vertretung.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk-PPOG",
+      "gesetzesnummer": "20000303",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40034833",
+      "hash": "sha256:ba271addea89de034d1fbbdf78898182b735ce2e255004cfb3bc98a541ae3cd8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkPPOG/Vertretung.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk-PPOG",
+      "gesetzesnummer": "20000303",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "LST40004799",
+      "hash": "sha256:c12776e9a7663199e8fee8a1732bf84619458cf1194f6a6c39f0892654a66dfb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkPPOG/Vertretung.lean"
+      ],
+      "land": "Steiermark"
+    },
+    {
+      "kurz": "Stmk-PPOG",
+      "gesetzesnummer": "20000303",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40034834",
+      "hash": "sha256:e2633e118226452c687997fd71553de7ed578f71392bc006bfaba313b4a8fec4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkPPOG/Vertretung.lean"
+      ],
+      "land": "Steiermark"
+    }
+  ]
+}
