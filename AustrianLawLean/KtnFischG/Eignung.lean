@@ -54,7 +54,8 @@ die übrigen Funktionen rechnen den Text der gelesenen Fassung ohne Stichtag und
 verwenden.
 Die Abgabensätze: `jahresabgabeCent` und `gastabgabeCent` rechnen 2024 bis 2026 nach der K-FV 2024 und 2027 nach der
 K-FV 2027; davor und danach `none` (bis Ende 2023 galt nach § 3 Abs 2 K-FV 2024 die nicht gelesene Verordnung LGBl Nr 79/2019;
-ab 2028 kann nach § 28 Abs 5 und § 31 Abs 4 neu verordnet werden). Das Jahr ist das Kalenderjahr, für das die Abgabe gilt;
+die K-FV 2027 ist nicht befristet, doch kann nach § 28 Abs 5 und § 31 Abs 4
+neu verordnet werden, daher ab 2028 vorsichtshalber `none`). Das Jahr ist das Kalenderjahr, für das die Abgabe gilt;
 bei einer Gastkarte, die 2026 weitergegeben wird und 2027 noch gilt, ist die Zuordnung nicht modelliert.
 
 ## Rechtsprechung

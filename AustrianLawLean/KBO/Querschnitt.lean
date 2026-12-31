@@ -35,6 +35,10 @@ lit u und § 7 Abs 3 zweiter Satz, und § 13 Abs 2 erhält einen Satz zu Anlagen
 `verfahren` rechnet die Rechtslage bis 31. Dezember 2026; `verfahrenAm` nimmt den Tag und sagt ab 2027 für Photovoltaik
 `none`. Eine Übergangsbestimmung für schon mitgeteilte oder begonnene Vorhaben enthält LGBl. Nr. 96/2026 nicht; das
 Modell nimmt als Tag den Tag, an dem mitgeteilt und gebaut wird.
+Das Erneuerbaren-Ausbau-Beschleunigungsgesetz selbst hat eine: § 63 Abs 1 (`NOR40278922`, ab 1. Jänner 2027): „Bereits
+genehmigte, angezeigte oder gemeldete Energieanlagen bedürfen keiner zusätzlichen Genehmigung oder Anzeige nach Maßgabe
+dieses Bundesgesetzes.“ Ob die Mitteilung aus 2026 bei einem Bau ab 2027 auch nach der Bauordnung trägt, bleibt offen.
+Mit Z 20 alt entfällt auch die Mitteilung für Stromspeicher.
 
 ## Rechtsprechung
 
@@ -67,7 +71,7 @@ Treffer unter diesen Kurzbezeichnungen. Es wird keine Rechtsprechung übernommen
   Stützmauer bis 2,50 m Gesamthöhe, Z 3: `none`), Terrassenüberdachungen, Pergolen (Z 15, 16).
 * Wasserbecken innerhalb von Gebäuden (das Modell nimmt ein Becken im Freien an), Abdeckungen.
 * Die Anforderungen des Abs 3 (etwa § 26 und § 27) und das Mitteilungsverfahren im Einzelnen (Abs 4).
-* Ab 2027: das EABG (BGBl. I Nr. 47/2026), § 2 Abs 4 K-BO, und die Mitteilungspflicht für Luftwärmepumpen (keines der
+* Ab 2027: das EABG (BGBl. I Nr. 47/2026, auch seine Übergangsbestimmung § 63), § 2 Abs 4 K-BO, und die Mitteilungspflicht für Luftwärmepumpen (keines der
   fünf Vorhaben).
 * Photovoltaik-Freiflächenanlagen nach dem Raumordnungsrecht (K-ROG 2021).
 
