@@ -1,0 +1,37 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000030",
+  "indizes": [
+    "02 Landtag"
+  ],
+  "normen": [
+    {
+      "kurz": "Vlbg LRH",
+      "gesetzesnummer": "20000030",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LVB40043825",
+      "hash": "sha256:4849da602447c62448847298a8a09119d3294140654643511737cd9a682ca472",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VlbgLRH/Berichte.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg LRH",
+      "gesetzesnummer": "20000030",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "LVB40043826",
+      "hash": "sha256:652c154a980d816be9ec8d248a5fb2301e8bff264449df0eb5687c9642c9c95a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/VlbgLRH/Berichte.lean"
+      ]
+    }
+  ]
+}
