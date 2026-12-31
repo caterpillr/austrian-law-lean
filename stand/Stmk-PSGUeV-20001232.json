@@ -1,0 +1,128 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20001232",
+  "indizes": [
+    "6130 Pflanzenschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk-PSGUeV",
+      "gesetzesnummer": "20001232",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40028599",
+      "hash": "sha256:a731274125dea1fc95916d90d3aa3b23b8e7929c770954d8d6f39b3af2b0c598",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkPSMG/Geraete.lean"
+      ],
+      "historisch": [
+        "LST40018269"
+      ]
+    },
+    {
+      "kurz": "Stmk-PSGUeV",
+      "gesetzesnummer": "20001232",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40028600",
+      "hash": "sha256:71fd5b39e4877b2c1cfca73160cd2f38339c171dd1804765cdc5c1e88de9d055",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkPSMG/Geraete.lean"
+      ],
+      "historisch": [
+        "LST40018270"
+      ]
+    },
+    {
+      "kurz": "Stmk-PSGUeV",
+      "gesetzesnummer": "20001232",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40018272",
+      "hash": "sha256:63389b162f62207b06094e3468967656e0cd22714d7caa777fda1e16e546c9ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkPSMG/Geraete.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk-PSGUeV",
+      "gesetzesnummer": "20001232",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40018273",
+      "hash": "sha256:844178bb54db97ecf24937b1fed3204017a373141a902f8e99c7b65bd88e7911",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkPSMG/Geraete.lean",
+        "AustrianLawLean/Aufbewahrung/StmkPSMG.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk-PSGUeV",
+      "gesetzesnummer": "20001232",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40018274",
+      "hash": "sha256:6d3a32079bc34295895284d5b3feec514115b9d7cee89589abe567781f332408",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkPSMG/Geraete.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk-PSGUeV",
+      "gesetzesnummer": "20001232",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40018275",
+      "hash": "sha256:8e5e71404577f8b37331691ff0eae08a024df2809f2e3378a76bd2c1a4eb859b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkPSMG/Geraete.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk-PSGUeV",
+      "gesetzesnummer": "20001232",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LST40018277",
+      "hash": "sha256:54bdeeeb6db4ebc141d3d8bd741f7ef43d8d859bcaec0a86568657895bf0ab63",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkPSMG/Geraete.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk-PSGUeV",
+      "gesetzesnummer": "20001232",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LST40028604",
+      "hash": "sha256:01cfddd2f9992e0c586f86d9c680b15c3c633d2e86550599970b4d1ce4b6154e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkPSMG/Geraete.lean"
+      ]
+    }
+  ]
+}

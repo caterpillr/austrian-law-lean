@@ -1,0 +1,3 @@
+## Neu, noch nicht eingeordnet
+- **Steiermark: Aufzeichnungen über Pflanzenschutzmittel.** Wer beruflich spritzt, muss das innerhalb von zwei Tagen aufzeichnen und drei Jahre aufbewahren. Für Verwendungen im Jahr 2026 müssen die Aufzeichnungen nicht in das elektronische Format gebracht werden, 2027 bis 2029 bleibt dafür Zeit bis 30. Jänner des Folgejahres (§ 3 Abs 8 und § 22b Stmk. PSMG 2012).
+- **Steiermark: Wer ein Pflanzenschutzgerät kurz vor dem Termin prüfen lässt, behält den Termin.** Bei Prüfung höchstens vier Monate vor dem Termin oder verspätet läuft die Dreijahresfrist vom alten Termin; Sprühflaschen, Druckspeicher- und Rückenspritzen sind von der Prüfung ausgenommen (§ 3 Abs 2 und § 2 Abs 3 der Pflanzenschutzgeräte-Überprüfungsverordnung).
