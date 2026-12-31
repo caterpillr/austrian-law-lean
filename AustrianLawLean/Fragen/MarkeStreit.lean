@@ -55,8 +55,7 @@ theorem frage_aehnliche_marke_widerspruch :
     auf Name oder Firma allein lässt sich kein Widerspruch stützen (§ 29a Abs 1 MSchG). Sie können stattdessen die Löschung beantragen,
     wenn Sie die Bezeichnung schon vor der Anmeldung der Marke in Österreich benutzt haben, die Marke ohne Ihre Zustimmung registriert
     wurde und Verwechslungsgefahr besteht (§ 32). Das gilt nicht, wenn der Inhaber das Zeichen früher als Sie als Unternehmenskennzeichen
-    führte oder Sie die Benutzung fünf Jahre
-    in Kenntnis geduldet haben. -/
+    führte oder Sie die Benutzung der Marke fünf Jahre lang gekannt und geduldet haben. -/
 theorem frage_widerspruch_mit_firmenname :
     rechtTaugt .unternehmenskennzeichen .ja = .nein ∧ rechtTaugt .unregistriertesZeichen .ja = .nein ∧
     loeschung32 .ja .ja .ja .ja .nein .nein = .ja ∧ loeschung32 .ja .nein .ja .ja .nein .nein = .nein ∧
