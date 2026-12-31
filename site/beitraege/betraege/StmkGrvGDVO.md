@@ -1,0 +1,2 @@
+## Familie
+| Grundversorgung in der Steiermark, höchstens je Monat, wenn in Geld ausbezahlt und in individueller Unterkunft: Miete (allein, Familie), Verpflegung (Erwachsene, auch unbegleitete Minderjährige; Minderjährige), dazu Taschengeld | 165 € und 330 € Miete; 260 € und 145 € Verpflegung; 40 € Taschengeld | unverändert | [§ 1 StGVG-DVO](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40029916/LST40029916.html) · [Modell](AustrianLawLean/StmkGrvGDVO/Verordnung.lean) |
