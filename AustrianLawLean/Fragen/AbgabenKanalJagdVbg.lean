@@ -1,0 +1,80 @@
+import AustrianLawLean.SbgJagdrAbgG.Abgabe
+import AustrianLawLean.StmkKanalG.Anschluss
+import AustrianLawLean.VbgAbgG.Strafen
+
+/-!
+# Fragen: Jagdrechtsabgabe Salzburg, Kanalanschluss Steiermark, Strafen nach dem Vorarlberger Abgabengesetz
+
+Beispielfragen an die Module `SbgJagdrAbgG.Abgabe`, `StmkKanalG.Anschluss` und `VbgAbgG.Strafen`.
+Die Antworten gelten im Modell, in der Fassung vom 31. Dezember 2026 (Beträge in Cent, die Eingaben sind Tatsachen des Einzelfalls).
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.AbgabenKanalJagdVbg
+
+open AustrianLawLean.SbgJagdrAbgG
+open AustrianLawLean.StmkKanalG
+open AustrianLawLean.VbgAbgG
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-- **Frage:** Ich habe in Salzburg eine Eigenjagd mit 50 Hektar. Zahle ich mehr als 162 Euro Jagdrechtsabgabe?
+    **Antwort:** Nein. Die Abgabe beträgt 0,64 Euro je Hektar, das sind 32 Euro. Sie zahlen den Mindestbetrag von 162 Euro (§ 2 Abs 2 Sbg. Jagdrechtsabgabegesetz). Das gilt nach dem Gesetzestext; eine Verordnung nach § 2 Abs 2 Satz 2 ist nicht geprüft. -/
+theorem frage_sbg_jagd_mindestbetrag :
+    abgabeFuerJahr gesetzText ⟨2026, 1, 1⟩ false false 500000 = some 16200 := by decide
+
+/-- **Frage:** Ich pachte in der Stadt Salzburg ein Gemeinschaftsjagdgebiet mit 1 000 Hektar. Was zahle ich pro Jahr?
+    **Antwort:** Sie zahlen 320 Euro: 0,32 Euro je Hektar (§ 2 Abs 2 Sbg. Jagdrechtsabgabegesetz). Das gilt nach dem Gesetzestext; eine Verordnung nach § 2 Abs 2 Satz 2 ist nicht geprüft. -/
+theorem frage_sbg_jagd_stadt_gemeinschaft :
+    abgabeFuerJahr gesetzText ⟨2026, 1, 1⟩ true true 10000000 = some 32000 := by decide
+
+/-- **Frage:** Besitze ich in der Stadt Salzburg eine Eigenjagd mit 1 000 Hektar, zahle ich dann 0,32 Euro je Hektar?
+    **Antwort:** Das ist offen. § 2 Abs 2 nennt den Satz von 0,32 Euro nur „in der Stadt Salzburg“ neben den Gemeinschaftsjagdgebieten, und der Wortlaut sagt nicht, ob er auch für Eigenjagden gilt. -/
+theorem frage_sbg_jagd_stadt_eigenjagd :
+    abgabeFuerJahr gesetzText ⟨2026, 1, 1⟩ false true 10000000 = none := by decide
+
+/-- **Frage:** Ich habe in Salzburg eine Jagd und muss die Jagdrechtsabgabe für 2028 zahlen. Kann ich am 17. Juli 2028 noch zahlen?
+    **Antwort:** Das ist offen. Der 15. Juli 2028 ist ein Samstag. Ob die Frist auf den Montag verschoben wird, sagt das Gesetz (§ 4 Abs 4) nicht. -/
+theorem frage_sbg_jagd_frist_wochenende :
+    zahlungRechtzeitig ⟨2028, 1, 1⟩ ⟨2028, 7, 17⟩ = some .offen := by decide
+
+/-- **Frage:** Mein bebautes Haus in der Steiermark liegt 80 Meter vom Kanalstrang. Muss ich anschließen?
+    **Antwort:** Ja, wenn die Gemeinde eine öffentliche Kanalanlage betreibt oder errichtet. Das Schmutzwasser leiten Sie dann über den Kanal ab (§ 4 Abs 1 Steiermärkisches Kanalgesetz 1988). Regenwasser leiten Sie nur ab, wenn eine Regenwasser- oder Mischwasserkanalisation vorhanden ist (§ 4 Abs 2). Ausnahmen nach § 4 Abs 5 sind nicht berücksichtigt. -/
+theorem frage_stmk_kanal_80_meter :
+    anschlussPflicht ⟨2026, 12, 31⟩
+      { bebaut := true, abstandCm := 8000, bauland := false, baulandErschlossen := false,
+        kanalVorhanden := true, mehraufwandGemeinde := false, regenKanal := false, bestandteilKanal := true } .nein .nein = some .ja := by decide
+
+/-- **Frage:** Mein Haus in der Steiermark liegt 300 Meter vom Kanalstrang außerhalb des Baulands. Die Gemeinde zahlt den Mehraufwand nicht. Muss ich anschließen?
+    **Antwort:** Das ist offen. Außerhalb von 100 Metern besteht die Pflicht nur, wenn die Gemeinde den Mehraufwand trägt (§ 4 Abs 3). Ob das Gesetz sonst eine Pflicht kennt, ist im Modell nicht entschieden. -/
+theorem frage_stmk_kanal_300_meter :
+    anschlussPflicht ⟨2026, 12, 31⟩
+      { bebaut := true, abstandCm := 30000, bauland := false, baulandErschlossen := false,
+        kanalVorhanden := true, mehraufwandGemeinde := false, regenKanal := false, bestandteilKanal := true } .nein .nein = some .offen := by decide
+
+/-- **Frage:** Mein bebautes Grundstück in der Steiermark liegt im Bauland, in einem durch einen Kanalstrang erschlossenen zusammenhängenden Baulandbereich, 150 Meter vom Strang entfernt. Muss ich anschließen, und wer zahlt die Hausleitung?
+    **Antwort:** Ja, der Abstand spielt dann keine Rolle (§ 4 Abs 1 Satz 3). Die Kosten der Hauskanalanlage tragen Sie nur bis 100 Meter (§ 4 Abs 1 Satz 4). Ausnahmen nach § 4 Abs 5 sind nicht berücksichtigt. -/
+theorem frage_stmk_kanal_bauland_kosten :
+    anschlussPflicht ⟨2026, 12, 31⟩
+      { bebaut := true, abstandCm := 15000, bauland := true, baulandErschlossen := true,
+        kanalVorhanden := true, mehraufwandGemeinde := false, regenKanal := false, bestandteilKanal := true } .nein .nein = some .ja ∧
+    kostenLaengeCm ⟨2026, 12, 31⟩
+      { bebaut := true, abstandCm := 15000, bauland := true, baulandErschlossen := true,
+        kanalVorhanden := true, mehraufwandGemeinde := false, regenKanal := false, bestandteilKanal := true } 15000 = some 10000 := by
+  decide
+
+/-- **Frage:** Ich habe in Vorarlberg vorsätzlich 40 000 Euro Landesabgabe verkürzt. Wie hoch kann die Geldstrafe sein, und droht Haft?
+    **Antwort:** Die Geldstrafe kann bis zu 60 000 Euro betragen, weil das Zweifache (80 000 Euro) über dem Höchstbetrag liegt (§ 10 Abs 2 Vlbg. Abgabengesetz). Eine Freiheitsstrafe von bis zu vier Wochen ist möglich, weil die Verkürzung über 30 000 Euro liegt (§ 10 Abs 3). -/
+theorem frage_vlbg_hinterziehung_haft :
+    hinterziehungRahmen ⟨2026, 12, 31⟩ 4000000 false = some { geldMaxCent := 6000000, freiheit := true } := by decide
+
+/-- **Frage:** Ich habe in Vorarlberg fahrlässig 20 000 Euro Abgaben zu wenig angegeben. Droht mir Haft?
+    **Antwort:** Nein. Die Geldstrafe kann bis zu 20 000 Euro betragen, eine Freiheitsstrafe ist bei der fahrlässigen Verkürzung nicht vorgesehen (§ 11 Abs 3 Vlbg. Abgabengesetz). -/
+theorem frage_vlbg_fahrlaessig :
+    fahrlaessigRahmen ⟨2026, 12, 31⟩ 2000000 = some { geldMaxCent := 2000000, freiheit := false } := by decide
+
+/-- **Frage:** Ich bin Steuerberater in Vorarlberg und habe einem Klienten fahrlässig eine Abgabe verkürzt. Bin ich strafbar?
+    **Antwort:** Das ist offen. Als berufsmäßiger Parteienvertreter sind Sie nur strafbar, wenn Sie ein schweres Verschulden trifft (§ 11 Abs 2 Vlbg. Abgabengesetz); ob das vorliegt, sagt das Modell nicht. -/
+theorem frage_vlbg_berufsvertreter :
+    fahrlaessigVerstoss .ja true .offen true true = .offen := by decide
+
+end AustrianLawLean.Fragen.AbgabenKanalJagdVbg
