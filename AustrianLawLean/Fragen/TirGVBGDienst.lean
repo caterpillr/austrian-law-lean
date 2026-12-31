@@ -28,10 +28,11 @@ theorem frage_sabbatical_frueher :
       Sabbatical.antrittZulaessig ⟨2027, 1, 1⟩ ⟨2031, 1, 1⟩ = some true := by decide +kernel
 
 /-- **Frage:** Sie machen bei einer Tiroler Gemeinde ein Sabbatical mit einem freien Jahr in fünf Jahren. Bekommen Sie in den
-    fünf Jahren 80 Prozent Ihres Monatsentgelts samt Sonderzahlungen? **Antwort:** Ja, das gilt für die ganze Rahmenzeit,
+    fünf Jahren, wenn es bis zum Ende läuft, 80 Prozent Ihres Monatsentgelts samt Sonderzahlungen? **Antwort:** Ja, das gilt für die ganze Rahmenzeit,
     auch in den Arbeitsjahren. Nebengebühren, Vergütungen und eine Kinderzulage werden in den Arbeitsjahren nicht gekürzt
     (§§ 49b Abs 1 und 2, 92a Abs 1 G-VBG). -/
-theorem frage_sabbatical_bezuege : Sabbatical.bezugsanteil 12 60 = some (80 / 100) := Sabbatical.anteil_basis
+theorem frage_sabbatical_bezuege : Sabbatical.bezugsanteil 12 60 = some (80 / 100) ∧
+    Anfall.nebengebuehrenImSabbatical .dienstleistung = true := ⟨Sabbatical.anteil_basis, rfl⟩
 
 /-- **Frage:** Sie sind Ärztin oder Arzt an einer Tiroler Gemeinde-Krankenanstalt als Vertragsbedienstete, Ihr Dienstverhältnis hat 2022 begonnen, und Sie sind bereit und
     geeignet, zwei Bereitschaften von je 16 Stunden im Monat zu leisten. Bekommen Sie auf Ihr Ansuchen die
@@ -41,7 +42,7 @@ theorem frage_tirgvbgdienst_pauschale :
 
 /-- **Frage:** Sie bekommen als Ärztin oder Arzt bei einer Tiroler Gemeinde die Überstundenzuschlagspauschale und fehlen ab
     dem 1. März 2027 wegen einer Krankheit, die kein Dienstunfall ist, bis Ende Mai. Läuft die Pauschale im Mai weiter?
-    **Antwort:** Nein. Bei einer Abwesenheit von mehr als einem Monat, die weder Urlaub noch Dienstunfall ist, ruht sie ab dem
+    **Antwort:** Nein. Bei einer Abwesenheit von mehr als einem Monat, die weder ein Urlaub mit fortlaufendem Monatsentgelt noch ein Dienstunfall ist, ruht sie ab dem
     Tag nach Ablauf des Monats bis zum letzten Tag der Abwesenheit (§ 135 Abs 5 G-VBG). -/
 theorem frage_pauschale_ruht :
     Ueberstundenpauschale.ruht false ⟨2027, 3, 1⟩ ⟨2027, 5, 31⟩ ⟨2027, 5, 3⟩ = some .ja := by decide +kernel
@@ -68,10 +69,11 @@ theorem frage_tirgvbgdienst_vierter_antritt : Grundausbildung.antrittImRahmen �
     öffentliche Interessen dürfen nicht entgegenstehen (§ 21a Abs 7 G-VBG). -/
 theorem frage_homeoffice_tageweise :
     Wohnungsdienst.wohnungVoraussetzungen ⟨2027, 1, 1⟩ true true false false true .nein = some .ja ∧
-      Wohnungsdienst.wohnungVoraussetzungen ⟨2027, 1, 1⟩ true true false false false .nein = some .nein := by decide +kernel
+      Wohnungsdienst.wohnungVoraussetzungen ⟨2027, 1, 1⟩ true true false false false .nein = some .nein ∧
+      Wohnungsdienst.wohnungVoraussetzungen ⟨2027, 1, 1⟩ true true false false true .ja = some .nein := by decide +kernel
 
 /-- **Frage:** Sie leiten in Tirol eine Gemeinde-Kinderbetreuungseinrichtung mit vier Gruppen und sind vollbeschäftigte
-    pädagogische Fachkraft. Bleiben von Ihren 40 Wochenstunden 30 für die Kinderbetreuung? **Antwort:** Ja. Fünf Stunden
+    pädagogische Fachkraft mit Dienstbeginn nach 2006. Bleiben von Ihren 40 Wochenstunden 30 für die Kinderbetreuung? **Antwort:** Ja. Fünf Stunden
     sind für die Vor- und Nachbereitung und fünf für die Leitung zu verwenden (§ 103 G-VBG). -/
 theorem frage_leitung_vier_gruppen :
     (Paedagogik.aufteilung ⟨2027, 1, 1⟩ 2400 4).map (·.betreuung) = some 1800 := by decide +kernel

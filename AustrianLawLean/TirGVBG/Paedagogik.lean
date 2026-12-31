@@ -44,7 +44,7 @@ frühere Fassungen sind nicht gelesen.
 
 **Übergang (§ 152):** Wer vor dem 1. Jänner 2017 als pädagogische Fachkraft begonnen hat, gilt als Fachkraft mit Ferien
 (§ 102 Abs 2, Eingabe `ferien`). Für Dienstverhältnisse von vor dem 20. September 2006 gelten die §§ 21, 23 und 29 in einer
-älteren Fassung weiter; für sie gibt `ausgleich` `none`.
+älteren Fassung weiter; für sie gibt `ausgleich` `none`, und `aufteilung` ist für sie nicht anzuwenden.
 
 ## Befunde
 

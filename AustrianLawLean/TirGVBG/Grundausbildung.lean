@@ -53,7 +53,7 @@ Dienstprüfung erfolgen, musste aber nicht (`LTI40043223`); frühere Tage geben 
 
 ## Befunde
 
-* **Wer höchstens ein Viertel der vorgesehenen Stunden versäumt, hat den Lehrgang absolviert (`ein_viertel_genuegt`).**
+* **Wer höchstens ein Viertel der vorgesehenen Stunden versäumt, hat den Lehrgang absolviert (`hoechstens_viertel_absolviert`; die Grenze: `ein_viertel_genuegt`).**
 * **Eine vierte Antrittsmöglichkeit gibt es nicht (`vierter_antritt_unzulaessig`).**
 
 ## Nicht modelliert
@@ -111,8 +111,8 @@ def zuweisung (tag : Datum) (antragDienstgeber : Bool) (beginn : Datum) (letzter
 
 /-- § 36 Abs 6 Sätze 2 und 3: Gilt der Lehrgang als absolviert, wenn von `stunden` vorgesehenen `versaeumt` versäumt
     wurden? Kein vorgesehenes Stundenausmaß oder mehr versäumt als vorgesehen: `none`. `.ja` nur für den Fall „nicht mehr als
-    ein Viertel“; bei mehr Versäumtem gibt das Gesetz keine Fiktion (`.nein`, die tatsächliche Absolvierung ist eine
-    Frage der Verordnung).
+    ein Viertel“; bei mehr Versäumtem gibt das Gesetz keine Fiktion. `.nein` bezieht sich nur auf diese Fiktion des § 36 Abs 6
+    (die tatsächliche Absolvierung ist eine Frage der Verordnung).
     @key 20000488/p36/abs6/satz2
     @key 20000488/p36/abs6/satz3 -/
 def alsAbsolviert (tag : Datum) (stunden versaeumt : Nat) : Option Wertung :=
@@ -178,6 +178,15 @@ theorem ein_viertel_genuegt (t : Datum) (h : giltAb t = true) (v : Nat) (hv : 0 
 example : alsAbsolviert ⟨2027, 1, 1⟩ 200 50 = some .ja ∧ alsAbsolviert ⟨2027, 1, 1⟩ 200 51 = some .nein ∧
     alsAbsolviert ⟨2027, 1, 1⟩ 0 0 = none ∧ alsAbsolviert ⟨2027, 1, 1⟩ 100 101 = none ∧
     alsAbsolviert ⟨2022, 7, 31⟩ 100 0 = none := by decide +kernel
+
+/-- Wer höchstens ein Viertel versäumt, hat den Lehrgang absolviert. -/
+theorem hoechstens_viertel_absolviert (t : Datum) (h : giltAb t = true) (s v : Nat) (hs : 0 < s) (hv : 4 * v ≤ s) :
+    alsAbsolviert t s v = some .ja := by
+  have h0 : (s == 0) = false := by simp; omega
+  have h1 : decide (s < v) = false := by simp; omega
+  simp [alsAbsolviert, h, h0, h1, hv, ofBool]
+
+example : alsAbsolviert ⟨2027, 1, 1⟩ 200 10 = some .ja := hoechstens_viertel_absolviert _ (by decide) _ _ (by omega) (by omega)
 
 /-- Nach drei Antritten ist kein weiterer mehr zulässig. -/
 theorem vierter_antritt_unzulaessig (t : Datum) (h : giltAb t = true) (n : Nat) (hn : 3 ≤ n) :

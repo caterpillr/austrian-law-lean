@@ -58,7 +58,8 @@ rückwirkend; das RIS führt keine frühere Fassung des Paragraphen.
   (`basis_antritt_genau`, `anteil_basis`).** Voraussetzung ist außerdem, dass das Dienstverhältnis schon fünf Jahre
   ununterbrochen gedauert hat und keine wichtigen dienstlichen Gründe entgegenstehen; einen Anspruch gibt das Gesetz nicht
   („kann“).
-* **Ein Karenzurlaub von einem Monat beendet das Sabbatical noch nicht (`ein_monat_beendet_nicht`).**
+* **Zum Beispiel beendet ein Anlass vom 1. bis 31. März 2028, also genau ein Monat, das Sabbatical noch nicht
+  (`ein_monat_beendet_nicht`).**
 
 ## Nicht modelliert
 

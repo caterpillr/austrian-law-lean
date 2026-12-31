@@ -59,7 +59,8 @@ Funktionen `none` (frühere Fassungen nicht gelesen).
 
 * **Auch tageweiser Dienst zu Hause setzt voraus, dass keine dienstlichen oder öffentlichen Interessen entgegenstehen und
   die Datensicherheit zugesagt ist; von den gerechneten Voraussetzungen fallen nur Schriftform und Regelmäßigkeit weg
-  (außerdem kann von der Regel über die Arbeitsmittel, Abs 4, abgewichen werden; `tageweise_nur_form_frei`).**
+  (außerdem kann von der Regel über die Arbeitsmittel, Abs 4, abgewichen werden; `tageweise_nur_form_frei`, `ohne_datensicherheit_nein`,
+  `interessen_entgegen_nein`).**
 * **Nach einer Erklärung bleiben mindestens 14 Tage bis zum Ende der Vereinbarung (`aufloesung_frist_eingehalten`).**
 
 ## Nicht modelliert
@@ -199,8 +200,7 @@ def aufloesung (zugang : Datum) (besondererGrund : Wertung) (schriftlich : Bool)
 
 /-! ## Sätze -/
 
-/-- Beim tageweisen Dienst zu Hause entscheiden nur noch Datensicherheit und entgegenstehende Interessen; Schriftform und
-    Regelmäßigkeit ändern nichts. -/
+/-- Beim tageweisen Dienst zu Hause ändern Schriftform und Regelmäßigkeit nichts am Ergebnis. -/
 theorem tageweise_nur_form_frei (tag : Datum) (t s r d : Bool) (i : Wertung) :
     wohnungVoraussetzungen tag true t s r d i = wohnungVoraussetzungen tag true t true true d i := by
   simp [wohnungVoraussetzungen]
@@ -212,6 +212,21 @@ example : wohnungVoraussetzungen ⟨2026, 1, 1⟩ true true false false true .ne
     wohnungVoraussetzungen ⟨2026, 1, 1⟩ false true true true false .nein = some .nein ∧
     wohnungVoraussetzungen ⟨2026, 1, 1⟩ false true true true true .offen = some .offen ∧
     wohnungVoraussetzungen ⟨2025, 8, 31⟩ false true true true true .nein = none := by decide +kernel
+
+/-- Ohne zugesagte Datensicherheit gibt es keine Vereinbarung, auch nicht tageweise. -/
+theorem ohne_datensicherheit_nein (tag : Datum) (h : wohnungGiltAb tag = true) (t n s r : Bool) (i : Wertung) :
+    wohnungVoraussetzungen tag t n s r false i = some .nein := by
+  cases n <;> cases t <;> cases s <;> cases r <;> cases i <;> simp [wohnungVoraussetzungen, h] <;> rfl
+
+/-- Stehen dienstliche oder öffentliche Interessen entgegen, gibt es keine Vereinbarung, auch nicht tageweise. -/
+theorem interessen_entgegen_nein (tag : Datum) (h : wohnungGiltAb tag = true) (t n s r d : Bool) :
+    wohnungVoraussetzungen tag t n s r d .ja = some .nein := by
+  cases n <;> cases t <;> cases s <;> cases r <;> cases d <;> simp [wohnungVoraussetzungen, h] <;> rfl
+
+example : wohnungVoraussetzungen ⟨2027, 1, 1⟩ true true false false false .nein = some .nein :=
+  ohne_datensicherheit_nein _ (by decide) _ _ _ _ _
+example : wohnungVoraussetzungen ⟨2027, 1, 1⟩ true true false false true .ja = some .nein :=
+  interessen_entgegen_nein _ (by decide) _ _ _ _ _
 
 /-- Zwischen Zugang und Ende der Vereinbarung liegen mindestens 14 Tage. -/
 theorem aufloesung_frist_eingehalten (z : Datum) :

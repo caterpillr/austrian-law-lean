@@ -7,7 +7,9 @@ Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Tiroler Gemeinde-Vertragsbedienstetengesetz 2012 (Gesetzesnummer 20000488), Gesamtfassung zum
 31. Dezember 2026, gelesen am 30. Dezember 2026. Fassung: § 135 (`LTI40045392`, seit 1. Jänner 2021), § 115 (`LTI40053716`, seit 1. Jänner
-2026; die Fassung 2021 bis 2025, `LTI40045385`, verlangt in lit b dasselbe).
+2026; die Fassung 2021 bis 2025, `LTI40045385`, verlangt in lit b dieselben Fälle, nennt aber die Überführung nach § 160).
+Nach § 158 ist in der geltenden Fassung das Optionsrecht geregelt, die Überführung in § 159; das Modell liest den Verweis als
+Teil der Eingabe `fall115`.
 
 **§ 115 G-VBG** (`LTI40053716`): § 135 steht im 8. Abschnitt. Dieser gilt für Angehörige eines Gesundheits- oder Sozialbetreuungsberufes an
 einer Krankenanstalt oder in einem Altenwohn- oder Pflegeheim, „dessen Dienstverhältnis nach dem 31. Dezember 2019
@@ -144,7 +146,8 @@ def ruht (urlaubMitEntgeltOderDienstunfall : Bool) (beginn letzter tag : Datum) 
   else if urlaubMitEntgeltOderDienstunfall then some .nein
   else
     let spaet := beginn.plusMonate 1
-    let frueh := Datum.vortag spaet
+    -- Fehlt der gleichbezeichnete Tag, endet die Frist am Monatsletzten (§ 902 Abs 2 ABGB).
+    let frueh := if spaet.tag < beginn.tag then spaet else Datum.vortag spaet
     let lesart (ablauf : Datum) : Bool := Datum.lt ablauf letzter && Datum.lt ablauf tag && Datum.le tag letzter
     let a := lesart frueh
     let b := lesart spaet
@@ -214,7 +217,9 @@ example : ruht false ⟨2027, 3, 1⟩ ⟨2027, 5, 31⟩ ⟨2027, 3, 31⟩ = some
     ruht false ⟨2027, 3, 1⟩ ⟨2027, 5, 31⟩ ⟨2027, 5, 31⟩ = some .ja ∧
     ruht false ⟨2027, 3, 1⟩ ⟨2027, 5, 31⟩ ⟨2027, 6, 1⟩ = some .nein ∧
     ruht true ⟨2027, 3, 1⟩ ⟨2027, 5, 31⟩ ⟨2027, 5, 1⟩ = some .nein ∧
-    ruht false ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 3, 31⟩ = some .nein := by decide +kernel
+    ruht false ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ ⟨2027, 3, 31⟩ = some .nein ∧
+    ruht false ⟨2027, 1, 31⟩ ⟨2027, 5, 31⟩ ⟨2027, 2, 28⟩ = some .nein ∧
+    ruht false ⟨2027, 1, 31⟩ ⟨2027, 5, 31⟩ ⟨2027, 3, 1⟩ = some .ja := by decide +kernel
 
 /-- Q4: bis zum letzten Februartag (29. Februar im Schaltjahr 2028; der 28. Februar 2027 ist ein Sonntag, bis 1. März). -/
 example : ansuchenBis 2027 4 = some ⟨2028, 2, 29⟩ ∧ ansuchenRechtzeitig 2027 4 ⟨2028, 2, 29⟩ = some .ja ∧
