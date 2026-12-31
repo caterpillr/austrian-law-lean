@@ -3431,6 +3431,7 @@
 | [`KHVG/VersicherungssummeAllaussagen.lean`](AustrianLawLean/KHVG/VersicherungssummeAllaussagen.lean) | § 9 Abs 3 bis 6, § 10 KHVG (Allaussagen) | `stufen_angefangen`, `pauschal_monoton_plaetze`, `gedeckt_ohne_teilgrenzen`, `rente_verhaeltnis` |
 | [`KJBG/Altersgrenzen.lean`](AustrianLawLean/KJBG/Altersgrenzen.lean) | §§ 2, 3, 4, 5, 5a, 17 KJBG 1987 | `nachtruhe_gdw`, `fuenfzehn_mit_schulpflicht_ist_kind`, `unter_15_mit_lehre_wie_jugendlicher`, `unter_13_keine_ausnahme_5a`, `nachtarbeit_5a_verboten` |
 | [`KJSG/Allaussagen.lean`](AustrianLawLean/KJSG/Allaussagen.lean) | §§ 4, 8, 12 K-JSG (Allaussagen) | `stoffVerboten_alter_antiton`, `aufenthaltErlaubt_alter_monoton`, `promille_luecke_stoffVerboten` |
+| [`KKAO/Aufenthaltskostenbeitrag.lean`](AustrianLawLean/KKAO/Aufenthaltskostenbeitrag.lean) | § 57 K-KAO (Aufenthaltskostenbeitrag 3,63 Euro je Verpflegstag, 1,45 und 0,73 Euro daneben) | `kaernten_ausgenommen_ohne_beitrag`, `kaernten_selbstbehalt_nur_fuenf` |
 | [`KKBBG/Anstellung.lean`](AustrianLawLean/KKBBG/Anstellung.lean) | §§ 26a bis 35 K-KBBG (Kärnten): Anstellung in Kindergarten, Kindertagesstätte und Hort, Leitung, Ersatzerfordernisse, Zeugnisse | `bachelor_erst_ab_september_2026`, `bachelor_dispens_befristet`, `leitung_ausnahme_stufen`, `hort_ohne_paed_ausbildung` |
 | [`KKBBG/Aufsicht.lean`](AustrianLawLean/KKBBG/Aufsicht.lean) | § 16 K-KBBG (Kärnten): Beginn und Ende der Aufsichtspflicht des pädagogischen Personals | `schulkind_ohne_anmeldung`, `aufsicht_endet_mit_uebergabe` |
 | [`KKBBG/Ausschluss.lean`](AustrianLawLean/KKBBG/Ausschluss.lean) | § 14a K-KBBG (Kärnten): Ausschluss vom Besuch, befristet oder dauerhaft, Pflichtjahr, Meldung | `ausschluss`, `gesamtdauerGedeckt`, `meldungRechtzeitig` |
@@ -4268,6 +4269,7 @@
 | [`OoeBZG/Strafen.lean`](AustrianLawLean/OoeBZG/Strafen.lean) | § 17 Oö. Bienenzuchtgesetz | `ooe_strafrahmen` |
 | [`OoeBZG/Wanderung.lean`](AustrianLawLean/OoeBZG/Wanderung.lean) | §§ 7, 10, 11 Oö. Bienenzuchtgesetz | `ooe_anzeige_acht_tage`, `ooe_untersagung_gruende` |
 | [`OoeBZG/Zucht.lean`](AustrianLawLean/OoeBZG/Zucht.lean) | §§ 13, 14 Oö. Bienenzuchtgesetz (Schutzgebiete) | `ooe_schutzgebiet_vier_km`, `ooe_neuaufstellung_braucht_zustimmung` |
+| [`OoeEEffG/Oeffentliche.lean`](AustrianLawLean/OoeEEffG/Oeffentliche.lean) | §§ 5, 6, 17, 19 Oö. EEffG (Einsparpflicht, Renovierungsquote, Geltung, Strafrahmen), keine Entscheidung | `sparpflichtGilt`, `quoteErfuellt`, `strafobergrenzeCent` |
 | [`OoeFischG/Legitimation.lean`](AustrianLawLean/OoeFischG/Legitimation.lean) | §§ 13, 14, 15, 16, 20 Oö. Fischereigesetz 2020 | `jahreskarte_ab_zwoelf`, `dritte_gastkarte_nie`, `sperre_endet_spaetestens`, `fischfang_ohne_legitimation_nie_zulaessig` |
 | [`OoeFischG/Schonzeit.lean`](AustrianLawLean/OoeFischG/Schonzeit.lean) | §§ 30, 48 Oö. Fischereigesetz 2020 | `entnahme_erlaubt_genau_dann`, `ohne_legitimation_strenger_als_vergessen`, `verfall_nur_bei_schwerem` |
 | [`OoeFLG/Abfindung.lean`](AustrianLawLean/OoeFLG/Abfindung.lean) | §§ 14, 15, 19, 20, 20a, 22 und 25 Oö. FLG 1979 (Abfindung, vorläufige Übernahme, Anträge, Schadenersatz, Pacht) | `geldabfindung_oe_pflicht`, `aufteilung_braucht_alle_ooe`, `schlichtungstermin_noetig` |
@@ -4279,8 +4281,10 @@
 | [`OoeFwG/Pflichten.lean`](AustrianLawLean/OoeFwG/Pflichten.lean) | §§ 6, 21, 22, 51 Oö. FWG 2015 (Kostenersatz, Verdienstentgang, Sachschaden, Dienststrafen, Strafrahmen) | `schaummittel_beim_brand`, `wahlrecht_neu_alt`, `sachschaden_frist` |
 | [`OoeGemVerbG/Organe.lean`](AustrianLawLean/OoeGemVerbG/Organe.lean) | §§ 5a, 7, 8, 10 Oö. Gemeindeverbändegesetz: Wahl- und Sitzungsfristen, Vorstandsgröße, Vertretung, Einwohnerstichtag | `nachwahlRechtzeitig`, `vorstandGroesseZulaessig`, `einwohnerStichtag` |
 | [`OoeGO/Aufsicht.lean`](AustrianLawLean/OoeGO/Aufsicht.lean) | §§ 98, 101 bis 108 Oö. GemO (Oberösterreich, Aufsicht) | `anonym_nie_ooe`, `rechtswidrigkeit_bleibt`, `ein_aufloesungsgrund_genuegt_ooe` |
+| [`OoeGO/Bezuege.lean`](AustrianLawLean/OoeGO/Bezuege.lean) | § 34 Oö. GemO | `vizeProzent_monoton`, `verspaeteter_bescheid_hindert_nicht` |
 | [`OoeGO/Gemeindegebiet.lean`](AustrianLawLean/OoeGO/Gemeindegebiet.lean) | §§ 7 bis 10, 12, 13, 13a Oö. GemO | `ooe_nur_zum_ersten_jaenner`, `ooe_verwaltungsgemeinschaft_beginnt` |
 | [`OoeGO/Gemeinderat.lean`](AustrianLawLean/OoeGO/Gemeinderat.lean) | §§ 45 Abs 2 und 3, 50 Abs 1, 51 Abs 1 und 2 OÖ GO (Oberösterreich) | `vorlauf_sieben_tage`, `ooe_beschluss_gleichstand_abgelehnt` |
+| [`OoeGO/Geschaeftsgang.lean`](AustrianLawLean/OoeGO/Geschaeftsgang.lean) | §§ 55, 56 Abs 3, 57, 59 Abs 2, 63a Abs 3, 91 Oö. GemO | `halbe_anwesenheit`, `ein_mitglied_genuegt` |
 | [`OoeGO/Haushalt.lean`](AustrianLawLean/OoeGO/Haushalt.lean) | §§ 79, 83, 84, 85, 92, 93 und 106 Oö. GemO (Oberösterreich) | `kassenkredit_nie_ueber_drittel`, `darlehen_bis_drittel_frei`, `ooego_schweigen_genehmigt` |
 | [`OoeGO/Mandat.lean`](AustrianLawLean/OoeGO/Mandat.lean) | §§ 18 bis 20, 22, 23, 30 Oö. GemO | `ooe_verzicht_nicht_vor_einlangen` |
 | [`OoeGO/Name.lean`](AustrianLawLean/OoeGO/Name.lean) | §§ 3, 4a, 5, 16 Oö. GemO | `ooe_erhebung_neue_mehrheit`, `ooe_wappen_vor_fristablauf` |
@@ -4288,6 +4292,7 @@
 | [`OoeGO/Volksrechte.lean`](AustrianLawLean/OoeGO/Volksrechte.lean) | §§ 38, 38a Abs 3, 38b Oö. GemO | `mindestzahl_monoton`, `initiative_ueber_befragung` |
 | [`OoeGO/Vorstand.lean`](AustrianLawLean/OoeGO/Vorstand.lean) | §§ 24, 31, 31a Oö. GemO | `ooe_direkt_gewaehlt_braucht_volksabstimmung`, `ooe_volksabstimmungstag_beispiel` |
 | [`OoeGO/Vorstandswahl.lean`](AustrianLawLean/OoeGO/Vorstandswahl.lean) | §§ 25 bis 29 Oö. GemO | `ooe_parteisummen_lesarten`, `ooe_unterschriften_mehrheit` |
+| [`OoeGO/Zustaendigkeit.lean`](AustrianLawLean/OoeGO/Zustaendigkeit.lean) | §§ 56 Abs 2, 58 Abs 1 und 2 Oö. GemO | `vergabe_vorstand_gdw`, `vorstand_ohne_vergabe_ab_zweihundert_millionen` |
 | [`OOeGrvG/Gesetz.lean`](AustrianLawLean/OOeGrvG/Gesetz.lean) | § 1 Abs 1 und 2, § 2 Abs 1 und 4, § 3 Abs 2a, 6 und 7, § 4 Abs 4, § 5 Abs 2, § 7 Abs 1 Oö. GVG 2006 | `sozialhilfe_ausschluss`, `integration_nur_nach_ermahnung`, `massnahme_medizin_zuerst`, `wohnsitz_und_aufenthalt` |
 | [`OoeGVG/Auslaender.lean`](AustrianLawLean/OoeGVG/Auslaender.lean) | §§ 2 Abs 4, 8, 9 Oö. GVG (Ausländer, EU/EWR, Genehmigungspflicht) | `eu_immer_ausgenommen`, `halbe_organe_genuegen` |
 | [`OoeGVG/Ausnahmen.lean`](AustrianLawLean/OoeGVG/Ausnahmen.lean) | §§ 1 Abs 3, 2 Abs 6 bis 8, 4 Abs 1 lit d Oö. GVG 1994 | `zwei_geschwister_nicht`, `ausserhalb_frei` |
@@ -4611,6 +4616,7 @@
 | [`SbgFischG/Fischkarte.lean`](AustrianLawLean/SbgFischG/Fischkarte.lean) | Fischereigesetz 2002 §§ 15, 16 (Fischen, Jahresfischerkarte) | `fischenSbg`, `jahresKarteVoraussetzungen` |
 | [`SbgFischG/Pacht.lean`](AustrianLawLean/SbgFischG/Pacht.lean) | Slbg FischereiG 2002 §§ 4, 5, 8 (Verpachtung, Auflösung, Bewirtschafter) | `dauerGenuegt`, `aufloesungMoeglich` |
 | [`SbgFischG/Verbote.lean`](AustrianLawLean/SbgFischG/Verbote.lean) | Slbg FischereiG 2002 §§ 23, 24 (verbotene Fangarten, Elektrobefischung) | `koeder_decapoden`, `elektroBewilligung` |
+| [`SbgFLG/Agrargemeinschaft.lean`](AustrianLawLean/SbgFLG/Agrargemeinschaft.lean) | §§ 37 bis 40 SFLG 1973 (Agrargemeinschaften: Anerkennung, Absonderung, Teilung, Veräußerung, Beschwerde) | `sbg_teilung_grenze`, `beschwerde_zwei_wochen` |
 | [`SbgFwG/Kosten.lean`](AustrianLawLean/SbgFwG/Kosten.lean) | §§ 34, 37, 39, 43 Salzburger Feuerwehrgesetz 2018 | `kostentraeger_beispiele`, `tarifErsatz_beispiele` |
 | [`SbgFwG/Mitglieder.lean`](AustrianLawLean/SbgFwG/Mitglieder.lean) | §§ 3, 5, 7, 9, 10 Salzburger Feuerwehrgesetz 2018 | `hoechste_einstufung_median`, `gruppen_monoton`, `fristen_feiertag` |
 | [`SbgGO/Aufsicht.lean`](AustrianLawLean/SbgGO/Aufsicht.lean) | §§ 22, 67, 68, 69, 70 und 72 Sbg. GdO 2019 (Salzburg) | `kassenkredit_bis_fuenf_prozent`, `ohne_genehmigung_keine_wirkung` |
@@ -6471,6 +6477,7 @@
 | [`VlbgLVB/Empfehlungen.lean`](AustrianLawLean/VlbgLVB/Empfehlungen.lean) | § 3 Abs 2 Landesvolksanwalt (Zwei-Monats-Frist für das Entsprechen von Empfehlungen) | `beispiel_lvb_frist_samstag`, `beispiel_lvb_frist_klemme` |
 | [`VlbgPKSG/Entschaedigung.lean`](AustrianLawLean/VlbgPKSG/Entschaedigung.lean) | § 5a und § 13 Abs 2 Vorarlberger Patienten- und Klientenschutzgesetz (Entschädigung, Grenzen 5 000 und 45 000 Euro, Sperre, Rückzahlung) | `beispiel_vlbg_hoechstgrenze`, `beispiel_vlbg_schaden_vor_2001` |
 | [`VlbgSAG/Ablosung.lean`](AustrianLawLean/VlbgSAG/Ablosung.lean) | §§ 2, 5, 8 Abs 3, 6 und 7, 14, 15 Abs 1 und 2 Servituten-Ablösungsgesetz (Vorarlberg): Ablösung in Geld, Genehmigung, Fristen und Deckel | `vlbgsag_zulaessig_nie_ja`, `halb_groesste` |
+| [`VlbgSpitalG/Kostenbeitrag.lean`](AustrianLawLean/VlbgSpitalG/Kostenbeitrag.lean) | § 85 Spitalgesetz Vorarlberg (Kostenbeitrag 7,82 Euro je Pflegetag, Finanzierungsbeitrag 1,45 Euro, Beitrag 0,73 Euro, Härte) | `vlbg_haerte_offen_gleicher_betrag`, `vlbg_sonderklasse_nur_drei` |
 | [`VlbgTZG/Besamung.lean`](AustrianLawLean/VlbgTZG/Besamung.lean) | §§ 12, 13, 27 Tierzuchtgesetz (Vorarlberg) (Besamende Personen, Verlässlichkeit, Anzeige, Samen, Aufbewahrung, vorübergehende Tätigkeit) | `eigenbestand_fremd` |
 | [`VlbgTZG/Strafen.lean`](AustrianLawLean/VlbgTZG/Strafen.lean) | § 26 Vlbg. TZG (Strafrahmen, Bezirkshauptmannschaft, Versuch) | `strafparagraph` |
 | [`VlbgTZG/Zucht.lean`](AustrianLawLean/VlbgTZG/Zucht.lean) | §§ 3, 7, 10 Tierzuchtgesetz (Vorarlberg) (Anerkennung, Zustimmung durch Schweigen, Umlage, Belegschein) | `umlageCent_le` |
