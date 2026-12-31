@@ -8,7 +8,7 @@ import AustrianLawLean.StmkHKanlG.Ueberpruefung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Steiermark, Steiermärkische Heizungs- und Klimaanlagenverordnung 2021 – StHKanlVO 2021
-(Gesetzesnummer 20001306), in Kraft am 31. Dezember 2026. Abgerufen am 30. und 31. Dezember 2026. Fassung: § 11 (`LST40028449`),
+(Gesetzesnummer 20001306), in Kraft am 31. Dezember 2026. Abgerufen am 30. und 31. Dezember 2026. Fassung: § 10 (`LST40028448`), § 11 (`LST40028449`),
 § 12 (`LST40028450`), § 13 (`LST40028451`), § 13a (`LST40028456`). Die Fassung seit 16. Oktober 2021 (LGBl. Nr. 95/2021, § 20a Abs 2) hat § 11 Abs 1 und 5, § 12 Abs 6, § 13 und § 13a geändert; die frühere Fassung vom 4. April 2019 bis 15. Oktober 2021 ist nicht gelesen.
 
 ## Geltungsbeginn
@@ -35,6 +35,9 @@ Die Funktionen `einfach`, `umfassend` und `inspektionsIntervall` geben für Tage
   einfache nicht nötig ist. Daraus lässt sich im Umkehrschluss folgern, dass in den Zwischenjahren einfach zu prüfen ist. § 11 Abs 1
   gilt aber nur, soweit „keine umfassende Überprüfung (§ 12) durchzuführen ist“, was man auch auf die ganze Anlage beziehen kann.
   Das Modell entscheidet das nicht. Über 20 MW ist jedes Jahr umfassend, dort gibt es keine einfache Überprüfung (`nichtHier`).
+* **Ab 50 MW Brennstoffwärme: `widerspruch`.** Das Gesetz verlangt dort die in der Verordnung vorgesehene einfache Überprüfung (§ 21
+  Abs 1 Z 2 StHKanlG), die Verordnung sieht über 20 MW die jährliche umfassende vor. `einfach` und `umfassend` geben dort
+  `widerspruch`, wie `StmkHKanlG.Ueberpruefung.wiederkehrend`.
 * **Grenzen.** „unter 50 kW“ und „ab 50 kW“ teilen die Feuerungen bei 50 kW; die Nennwärmeleistung (nicht die Brennstoffwärme)
   zählt. Die Umschaltung zwischen einfach und umfassend nach § 12 Abs 1 Z 1 lit b liegt bei „über 400 kW“ Nennleistung, die
   Kleinfeuerungsgrenze des Gesetzes (§ 2 Z 22) ist eingeschlossen.
@@ -43,41 +46,43 @@ Die Funktionen `einfach`, `umfassend` und `inspektionsIntervall` geben für Tage
 
 * Die Prüfverfahren, Emissionsgrenzwerte und Abgasverluste (§§ 1 bis 3, 6 bis 9, § 11 Abs 2 und 3, § 12 Abs 3 und 4).
 * Die Prüfprotokolle und Inspektionsberichte nach Anlage 2 und 3 (§ 11 Abs 4, § 12 Abs 5, § 13 Abs 6).
-* Die erste Inspektion binnen eines Jahres (§ 13 Abs 3 und § 13a Abs 3): ihr Ende ist nicht berechnet.
+* Die erste Inspektion binnen eines Jahres ab Inkrafttreten (§ 13 Abs 3 und § 13a Abs 3): einmalige, abgelaufene Übergangsfrist.
 * Die Verlängerung bei Einstufungen des § 17 und § 17a (Stichjahre) und die Übergangsfristen für Emissionsgrenzwerte (§ 17 Abs 2 bis 4).
 * Die Ausnahmen des § 10 Abs 3 (Ausfallreserve, bis 250 Stunden, isolierte Lagen, Raumheizgeräte, Messöffnung) sind im Gesetz
   `StmkHKanlG.Ueberpruefung.verordnungsAusnahme` als Eingaben geführt, nicht hier. Die Ausnahmen nach § 3 Abs 2 sind nicht gelesen.
 * Die Bestimmung, dass die Inspektion für Heizungs- und Klimaanlagen nur die zugänglichen Teile prüft (§ 13 Abs 2, § 13a Abs 2):
   Der Prüfumfang ist kein Ergebnis im Modell.
 
-@key 20001306/p11/abs1/satz1
-@key 20001306/p12/abs1/satz1
-@nicht-modelliert 20001306/p12/abs1/z1: erste umfassende Überprüfung binnen vier Wochen; in Gesetz § 20 Abs 1 modelliert, die Frist nicht berechnet.
-@nicht-modelliert 20001306/p11/abs2: Art der Messung und Grenzwerte bei der einfachen Überprüfung; Prüfmethode, keine Rechtsfolge im Modell.
-@nicht-modelliert 20001306/p11/abs3: Grenzwertprüfung (Abgasverlust, CO, NOx) bei der einfachen Überprüfung; nicht modelliert.
-@nicht-modelliert 20001306/p11/abs4: Prüfprotokoll nach Anlage 2; keine Frist im Modell.
-@nicht-modelliert 20001306/p11/abs5: Hinweis auf eine bevorstehende Inspektion; keine Rechtsfolge im Modell.
-@nicht-modelliert 20001306/p12/abs2: Entfall der einfachen Überprüfung in den Jahren der umfassenden; als Lesart unter „offen“ oben.
-@nicht-modelliert 20001306/p12/abs3: Messung der umfassenden Überprüfung (Laststufen, Halbstundenmittelwerte); nicht modelliert.
-@nicht-modelliert 20001306/p12/abs4: Einhaltung der Emissionsgrenzwerte bei der umfassenden Überprüfung; nicht modelliert.
-@nicht-modelliert 20001306/p12/abs5: Prüfprotokoll; keine Frist im Modell.
-@nicht-modelliert 20001306/p12/abs6: Hinweis auf die Inspektion; keine Rechtsfolge im Modell.
-@key 20001306/p13/abs1/satz1
-@key 20001306/p13a/abs1/satz1
-@nicht-modelliert 20001306/p13/abs2: Prüfumfang bei der Inspektion (Überdimensionierung, Wirkungsgrad, Regelung); kein Ergebnis im Modell.
-@nicht-modelliert 20001306/p13/abs3: erste Inspektion binnen eines Jahres ab Inkrafttreten; Frist nicht berechnet.
-@nicht-modelliert 20001306/p13/abs4: Ausnahme für die Dimensionierungsprüfung ohne Änderungen; nicht modelliert.
-@nicht-modelliert 20001306/p13/abs5: Lüftungsanlagen, die schon bei der Inspektion nach § 13a geprüft sind; nicht modelliert.
-@nicht-modelliert 20001306/p13/abs6: Inspektionsbericht nach Anlage 3; keine Frist im Modell.
-@nicht-modelliert 20001306/p13a/abs2: Prüfumfang bei der Klimaanlagen-Inspektion; kein Ergebnis im Modell.
-@nicht-modelliert 20001306/p13a/abs3: erste Inspektion binnen eines Jahres ab Inkrafttreten; Frist nicht berechnet.
-@nicht-modelliert 20001306/p13a/abs4: Ausnahme für die Dimensionierungsprüfung ohne Änderungen; nicht modelliert.
-@nicht-modelliert 20001306/p13a/abs5: Lüftungsanlagen bei kombinierter Anlage; nicht modelliert.
-@nicht-modelliert 20001306/p13a/abs6: Inspektionsbericht nach Anlage 3a; keine Frist im Modell.
-
+@key 20001306/p10/abs1
+@key 20001306/p10/abs1a
+@nicht-modelliert 20001306/p10/abs2: Verweis auf die Überprüfung nach den Abschnitten 2 bis 3a; Art und Intervall stehen in den §§ 11 und 12.
+@key 20001306/p10/abs3
+@key 20001306/p11/abs1
+@nicht-modelliert 20001306/p11/abs2: Messung durch die prüfberechtigte Person (Betriebszustand, Norm, Messwerte), ohne eigene Rechtsfolge.
+@nicht-modelliert 20001306/p11/abs3: Maßstäbe für das Einhalten von Grenzwerten, die in der Anlage stehen und hier nicht modelliert sind.
+@nicht-modelliert 20001306/p11/abs4: Formvorschrift für das Prüfprotokoll nach Anlage 2.
+@nicht-modelliert 20001306/p11/abs5: Hinweispflicht der prüfberechtigten Person auf eine bevorstehende Inspektion.
+@key 20001306/p12/abs1
+@key 20001306/p12/abs2
+@nicht-modelliert 20001306/p12/abs3: Messung der umfassenden Überprüfung (Laststufen, Halbstundenmittelwerte), Vorgaben an die prüfberechtigte Person.
+@nicht-modelliert 20001306/p12/abs4: Maßstäbe für das Einhalten von Grenzwerten, die hier nicht modelliert sind.
+@nicht-modelliert 20001306/p12/abs5: Formvorschrift für das Prüfprotokoll.
+@nicht-modelliert 20001306/p12/abs6: Hinweispflicht der prüfberechtigten Person auf die Inspektion.
+@key 20001306/p13/abs1
+@nicht-modelliert 20001306/p13/abs2: Prüfumfang der Inspektion, den die prüfberechtigte Person abarbeitet; kein Ergebnis.
+@nicht-modelliert 20001306/p13/abs3: Erstinspektion binnen eines Jahres ab Inkrafttreten der Verordnung: einmalige, abgelaufene Übergangsfrist.
+@key 20001306/p13/abs4
+@key 20001306/p13/abs5
+@nicht-modelliert 20001306/p13/abs6: Formvorschrift für den Inspektionsbericht nach Anlage 3.
+@key 20001306/p13a/abs1
+@nicht-modelliert 20001306/p13a/abs2: Prüfumfang der Klimaanlagen-Inspektion; kein Ergebnis.
+@nicht-modelliert 20001306/p13a/abs3: Erstinspektion binnen eines Jahres ab Inkrafttreten der Verordnung: einmalige, abgelaufene Übergangsfrist.
+@key 20001306/p13a/abs4
+@key 20001306/p13a/abs5
+@nicht-modelliert 20001306/p13a/abs6: Formvorschrift für den Inspektionsbericht nach Anlage 3a.
 ## Rechtsprechung
 
-Abfrage „Steiermärkische Heizungs- und Klimaanlagenverordnung“ im RIS (Vwgh, Lvwg, Vfgh) am 30. Dezember 2026: kein Rechtssatz
+Abfrage nach dem Titel der Steiermärkischen Heizungs- und Klimaanlagenverordnung im RIS (Vwgh, Lvwg, Vfgh) am 30. Dezember 2026: kein Rechtssatz
 zu dieser Verordnung gefunden. Abfrage nach Norm am 31. Dezember 2026 (Vwgh, Lvwg Steiermark): § 11 ohne Treffer. Nicht abgefragt
 sind § 12, § 13 und § 13a (offen). Kein Ergebnis dieses Moduls stützt sich auf eine Entscheidung.
 -/
@@ -109,6 +114,8 @@ inductive Intervall where
   | fuenfJahre
   | nichtHier
   | offen
+  /-- § 21 Abs 1 Z 2 des Gesetzes und die Verordnung sagen für diese Größe (ab 50 MW) Verschiedenes: kein Intervall. -/
+  | widerspruch
   deriving DecidableEq, Repr
 
 /-- § 11 Abs 1 Z 1 bis 3 (wiederkehrende einfache Überprüfung, Intervall). Z 1: Gasfeuerungen unter 26 kW alle drei Jahre
@@ -117,11 +124,12 @@ Warmwasserbereiter ab 26 kW mit standardisierten oder fossilen Brennstoffen alle
 standardisierten biogenen Brennstoffen (Feuerungen unter 50 kW, Warmwasserbereiter ab 26 kW), bei Feuerungen ab 50 kW,
 Blockheizkraftwerken und Gasturbinen. Warmwasserbereiter unter 26 kW und ab 50 kW (dort nur mit fossilem oder
 standardisiertem Brennstoff) `offen`. Zwischen 1 MW und 20 MW Brennstoffwärme `offen`; über 20 MW `nichtHier` (jedes Jahr
-umfassend, § 12 Abs 2); Gründe im Kopf. Vor dem 16. Oktober 2021 `none`. Die Ausnahmen des § 10 Abs 3 sind hier nicht
+umfassend, § 12 Abs 2), ab 50 MW `widerspruch`; Gründe im Kopf. Vor dem 16. Oktober 2021 `none`. Die Ausnahmen des § 10 Abs 3 sind hier nicht
 geprüft. Nennwärme und Brennstoffwärme in kW, `gas` ist eine Tatsache.
 @key 20001306/p11/abs1 -/
 def einfach (tag : Datum) (anlage : Anlage) (gas : Bool) (nennKW bwlKW : Nat) (brennstoff : Brennstoff) : Option Intervall :=
   if Datum.lt tag giltAbVO then none
+  else if 50000 ≤ bwlKW then some .widerspruch
   else if 20000 < bwlKW then some .nichtHier
   else if 1000 ≤ bwlKW then some .offen
   else match anlage with
@@ -140,14 +148,16 @@ def einfach (tag : Datum) (anlage : Anlage) (gas : Bool) (nennKW bwlKW : Nat) (b
         else some .jaehrlich
 
 /-- § 12 Abs 1 Z 2 und 3 (wiederkehrende umfassende Überprüfung, Intervall): Feuerungsanlagen, Blockheizkraftwerke und Gasturbinen
-mit 1 MW bis höchstens 20 MW Brennstoffwärme alle drei Jahre (Grenze 20 MW eingeschlossen), über 20 MW jährlich. Unter 1 MW gilt
+mit 1 MW bis höchstens 20 MW Brennstoffwärme alle drei Jahre (Grenze 20 MW eingeschlossen), über 20 MW bis unter 50 MW jährlich;
+ab 50 MW `widerspruch` zum Gesetz (Kopf). Unter 1 MW gilt
 diese Vorschrift nicht (`nichtHier`, dann § 11). Vor dem 16. Oktober 2021 `none`.
 @key 20001306/p12/abs1 -/
 def umfassend (tag : Datum) (bwlKW : Nat) : Option Intervall :=
   if Datum.lt tag giltAbVO then none
   else if bwlKW < 1000 then some .nichtHier
   else if bwlKW ≤ 20000 then some .dreiJahre
-  else some .jaehrlich
+  else if bwlKW < 50000 then some .jaehrlich
+  else some .widerspruch
 
 /-- § 13 Abs 1 und § 13a Abs 1: regelmäßige Inspektion nach den Regeln der Technik alle fünf Jahre, bei Heizungsanlagen (und
 kombinierten Heizungs- und Lüftungsanlagen) mit mehr als 70 kW Nennwärmeleistung und bei Klimaanlagen mit mehr als 70 kW
@@ -158,6 +168,69 @@ def inspektionsIntervall (tag : Datum) (kw : Nat) : Option Intervall :=
   if Datum.lt tag giltAbVO then none
   else if 70 < kw then some .fuenfJahre
   else some .nichtHier
+
+/-- § 10 Abs 1: Ein Anlagendatenblatt (Anlage 1) ist bei jeder erstmaligen Errichtung oder Überprüfung und bei jedem Austausch der
+Anlage oder wesentlicher Teile zu erstellen.
+@key 20001306/p10/abs1 -/
+def anlagendatenblattNoetig (errichtungOderErstpruefung austausch : Bool) : Bool := errichtungOderErstpruefung || austausch
+
+/-- § 10 Abs 1a: Mittelgroße Anlagen und neue Anlagen mit aggregiert mindestens 50 MW sind vor der ersten Inbetriebnahme (auch nach
+Austausch oder wesentlicher Änderung) mit dem Stammdatenblatt bei der Landesregierung zu registrieren.
+@key 20001306/p10/abs1a -/
+def registrierungNoetig (mittelgross neuAggregiertAb50MW : Bool) : Bool := mittelgross || neuAggregiertAb50MW
+
+/-- § 10 Abs 3 Z 1: Jahre zwischen den Kontrollen der Voraussetzung (Ausfallreserve oder höchstens 250 Stunden) durch die
+verfügungsberechtigte Person. `none`: die Pflicht besteht nicht (Anlage ab 1 MW oder Voraussetzung nicht geltend gemacht).
+@key 20001306/p10/abs3 -/
+def ausnahmeKontrolleJahre (bwlKW : Nat) (ausfallOder250h : Bool) : Option Nat :=
+  if decide (bwlKW < 1000) && ausfallOder250h then some 2 else none
+
+/-- § 12 Abs 2: In den Jahren mit umfassender Überprüfung ist die einfache nach § 11 nicht erforderlich.
+@key 20001306/p12/abs2 -/
+def einfacheEntfaellt (umfassendImSelbenJahr : Bool) : Bool := umfassendImSelbenJahr
+
+/-- § 13 Abs 4 und § 13a Abs 4: Die Dimensionierungsprüfung ist nur zu wiederholen, wenn sich seit der Inspektion die Anlage oder
+der Heiz- bzw. Kühlbedarf geändert hat.
+@key 20001306/p13/abs4
+@key 20001306/p13a/abs4 -/
+def dimensionierungWiederholen (anlageGeaendert bedarfGeaendert : Bool) : Bool := anlageGeaendert || bedarfGeaendert
+
+/-- § 13 Abs 5 und § 13a Abs 5: Ist die Lüftungsanlage mit Heizungs- und Klimaanlage kombiniert und schon bei der anderen Inspektion
+geprüft, ist keine nochmalige Inspektion der Lüftungsanlage nötig.
+@key 20001306/p13/abs5
+@key 20001306/p13a/abs5 -/
+def lueftungNochmals (mitHeizungUndKlimaKombiniert schonGeprueft : Bool) : Bool :=
+  !(mitHeizungUndKlimaKombiniert && schonGeprueft)
+
+/-- **Satz (Nebenpflichten der Verordnung):** Datenblatt, Registrierung, Ausnahmekontrolle alle zwei Jahre, Entfall der einfachen
+Überprüfung und Wiederholung der Dimensionierungsprüfung. -/
+theorem hkanl_nebenpflichten :
+    anlagendatenblattNoetig false false = false ∧ anlagendatenblattNoetig true false = true ∧
+      anlagendatenblattNoetig false true = true ∧ registrierungNoetig false false = false ∧
+      registrierungNoetig true false = true ∧ registrierungNoetig false true = true ∧
+      ausnahmeKontrolleJahre 999 true = some 2 ∧ ausnahmeKontrolleJahre 1000 true = none ∧
+      ausnahmeKontrolleJahre 500 false = none ∧ einfacheEntfaellt true = true ∧ einfacheEntfaellt false = false ∧
+      dimensionierungWiederholen false false = false ∧ dimensionierungWiederholen true false = true ∧
+      dimensionierungWiederholen false true = true ∧ lueftungNochmals true true = false ∧ lueftungNochmals false true = true ∧
+      lueftungNochmals true false = true := by
+  decide
+
+/-- **Satz (ab 50 MW):** Gesetz und beide Funktionen der Verordnung geben für Anlagen ab 50 MW Brennstoffwärme im Anwendungsbereich
+dieselbe Antwort: Widerspruch. -/
+theorem hkanl_ab_50mw_widerspruch (b : Nat) (h : 50000 ≤ b) (anlage : Anlage) (gas : Bool) (nennKW : Nat) (br : Brennstoff) :
+    AustrianLawLean.StmkHKanlG.Ueberpruefung.wiederkehrend ⟨2026, 1, 1⟩ true false b false = .widerspruch ∧
+      umfassend ⟨2026, 1, 1⟩ b = some .widerspruch ∧
+      einfach ⟨2026, 1, 1⟩ anlage gas nennKW b br = some .widerspruch := by
+  have hg : Datum.lt ⟨2026, 1, 1⟩ AustrianLawLean.StmkHKanlG.Ueberpruefung.giltAb = false := by decide
+  have hg2 : Datum.lt ⟨2026, 1, 1⟩ giltAbVO = false := by decide
+  have h1 : ¬ b < 1000 := by omega
+  have h2 : ¬ b < 50000 := by omega
+  have h3 : ¬ b ≤ 20000 := by omega
+  refine ⟨?_, ?_, ?_⟩
+  · simp [AustrianLawLean.StmkHKanlG.Ueberpruefung.wiederkehrend, hg,
+      AustrianLawLean.StmkHKanlG.Ueberpruefung.imAnwendungsbereich, h1, h2]
+  · simp [umfassend, hg2, h1, h2, h3]
+  · simp [einfach, hg2, h]
 
 /-- **Satz (Gasfeuerung unter 26 kW):** Eine Gasfeuerung mit 20 kW braucht die einfache Überprüfung alle drei Jahre (Lesart,
 siehe Kopf); ohne Gas (fossil, gleiche Leistung) sind es zwei Jahre. -/
@@ -200,6 +273,8 @@ theorem bhkw_jaehrlich :
 /-- **Satz (ab 1 MW):** Die einfache Überprüfung zwischen den Jahren der umfassenden ist ab 1 MW offen (Lesart). -/
 theorem ab_1mw_offen :
     einfach ⟨2026, 1, 1⟩ .feuerung false 500 1000 .fossilOderStandardisiert = some .offen ∧
+      einfach ⟨2026, 1, 1⟩ .feuerung false 500 49999 .fossilOderStandardisiert = some .nichtHier ∧
+      einfach ⟨2026, 1, 1⟩ .feuerung false 500 50000 .fossilOderStandardisiert = some .widerspruch ∧
       einfach ⟨2026, 1, 1⟩ .feuerung false 500 20001 .fossilOderStandardisiert = some .nichtHier := by
   decide
 
@@ -216,12 +291,14 @@ theorem vor_geltungsbeginn_einfach (tag : Datum) (h : Datum.lt tag giltAbVO = tr
 
 example : Datum.lt ⟨2021, 10, 15⟩ giltAbVO = true := by decide
 
-/-- **Satz (umfassend, Grenzen):** 999 kW: nicht hier (§ 11); 1 000 kW und 20 000 kW: alle drei Jahre; 20 001 kW: jährlich. -/
+/-- **Satz (umfassend, Grenzen):** 999 kW: nicht hier (§ 11); 1 000 kW und 20 000 kW: alle drei Jahre; 20 001 und 49 999 kW: jährlich; 50 000 kW: Widerspruch zum Gesetz. -/
 theorem hkanl_umfassend_grenzen :
     umfassend ⟨2026, 1, 1⟩ 999 = some .nichtHier ∧
       umfassend ⟨2026, 1, 1⟩ 1000 = some .dreiJahre ∧
       umfassend ⟨2026, 1, 1⟩ 20000 = some .dreiJahre ∧
-      umfassend ⟨2026, 1, 1⟩ 20001 = some .jaehrlich := by
+      umfassend ⟨2026, 1, 1⟩ 20001 = some .jaehrlich ∧
+      umfassend ⟨2026, 1, 1⟩ 49999 = some .jaehrlich ∧
+      umfassend ⟨2026, 1, 1⟩ 50000 = some .widerspruch := by
   decide
 
 /-- **Satz (Inspektion, Grenze):** 70 kW sind nicht über 70 kW (keine Inspektion nach dieser Vorschrift); 71 kW sind es:
@@ -256,6 +333,12 @@ theorem alle_turnusse_bewohnt :
       einfach ⟨2026, 1, 1⟩ .feuerung true 20 300 .fossilOderStandardisiert = some .dreiJahre ∧
       einfach ⟨2026, 1, 1⟩ .feuerung false 500 20001 .fossilOderStandardisiert = some .nichtHier ∧
       einfach ⟨2026, 1, 1⟩ .warmwasserbereiter false 20 300 .fossilOderStandardisiert = some .offen := by
+  decide
+
+/-- **Satz (Ränder der einfachen Überprüfung):** 999 kW Brennstoffwärme fallen noch unter die Anlagenart, 20 MW sind offen. -/
+theorem hkanl_einfach_raender :
+    einfach ⟨2026, 1, 1⟩ .bhkw false 500 999 .fossilOderStandardisiert = some .jaehrlich ∧
+      einfach ⟨2026, 1, 1⟩ .bhkw false 500 20000 .fossilOderStandardisiert = some .offen := by
   decide
 
 end AustrianLawLean.StmkHKanlVO.Ueberpruefung

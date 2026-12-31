@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20001306",
+  "indizes": [
+    "8210 Heizungs- und Feuerungsanlagen"
+  ],
   "normen": [
     {
       "kurz": "StHKanlVO",
@@ -52,6 +55,20 @@
       "nummer": "13a",
       "dokumentnummer": "LST40028456",
       "hash": "sha256:98396d6064ab045adc803fd3c1471bb163c7707961a6ed5acc7b869d6f562f17",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkHKanlVO/Ueberpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "StHKanlVO",
+      "land": "Steiermark",
+      "gesetzesnummer": "20001306",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LST40028448",
+      "hash": "sha256:d4761356b2bf121f4d9ac035691a272dba5ab2b26825b9a9e2c3f65106570b8e",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-31",
       "dateien": [

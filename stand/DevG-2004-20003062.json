@@ -1,5 +1,8 @@
 {
   "gesetzesnummer": "20003062",
+  "indizes": [
+    "37/01 Geld- und Währungsrecht"
+  ],
   "normen": [
     {
       "kurz": "DevG 2004",
@@ -12,6 +15,19 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/DevG/Inlaender.lean"
+      ]
+    },
+    {
+      "kurz": "DevG 2004",
+      "gesetzesnummer": "20003062",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40138899",
+      "hash": "sha256:7bdb6178ccf635b40e2638b695db792ca15421aa27b448b214cf425b28f2d453",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/DevG/Meldepflicht.lean"
       ]
     }
   ]

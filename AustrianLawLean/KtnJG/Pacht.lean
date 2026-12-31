@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.GrundverkehrFrist
 import AustrianLawLean.Grundlagen.Lebensalter
+import AustrianLawLean.KtnJG.Jagdkarte
 
 /-!
 # Kärntner Jagdgesetz 2000: Jagdpachtvertrag, Pächter, Jägerzahl, Kündigung und Auflösung (§§ 16 bis 23)
@@ -196,10 +197,17 @@ structure Bewerber where
   eignungsnachweis : Wertung := .offen
   deriving DecidableEq, Repr
 
+/-- § 18 Abs 1 lit a mit §§ 37 und 38: die Angabe „Jagdkarte zu verweigern“ aus den Tatsachen der Jagdkartenprüfung
+(`Jagdkarte.jagdkarte`).
+    @key 20000013/p18/abs1 -/
+def bewerberMitKarte (b : Bewerber) (k : Jagdkarte.Bewerber) : Bewerber :=
+  { b with karteZuVerweigern := Wertung.nicht (Jagdkarte.jagdkarte k) }
+
 /-- § 18 Abs 1 lit b: Waren es mindestens drei volle Jahre ununterbrochen? -/
 def dreiVolleJahre (von bis : Datum) : Bool := Datum.le (Datum.plusJahre von 3) (Datum.folgetag bis)
 
-/-- § 18 Abs 1, 1a und 2: Darf an die Person am Tag `tag` verpachtet werden? Ein feststehender Mangel ergibt `nein`.
+/-- § 18 Abs 1, 1a und 2: Hat die Person am Tag `tag` die Eignung nach § 18? Ein feststehender Mangel ergibt `nein`; die
+    Eignung allein gibt keinen Anspruch auf die Pacht.
     @key 20000013/p18/abs1
     @key 20000013/p18/abs1a
     @key 20000013/p18/abs2 -/
@@ -214,11 +222,11 @@ def geeignet (tag : Datum) (gemeindejagd : Bool) (b : Bewerber) : Option Wertung
     if b.ewrOderOesterreich then .ja
     else Wertung.und (Wertung.ofBool b.genehmigungLandesregierung) b.eignungsnachweis
 
-/-- § 18 Abs 5: Mitpacht: Jede Person muss geeignet sein, die Zahl darf die zulässige Jägerzahl nicht übersteigen. Ohne
+/-- § 18 Abs 5: Voraussetzungen der Mitpacht: Jede Person muss geeignet sein, die Zahl darf die zulässige Jägerzahl nicht übersteigen. Ohne
     Bewerber ist die Eingabe unmöglich.
     @key 20000013/p18/abs5/satz1
     @key 20000013/p18/abs5/satz2 -/
-def mitpachtZulaessig (tag : Datum) (gemeindejagd : Bool) (bs : List Bewerber) (hoechstzahl : Nat) : Option Wertung :=
+def mitpachtVoraussetzungen (tag : Datum) (gemeindejagd : Bool) (bs : List Bewerber) (hoechstzahl : Nat) : Option Wertung :=
   match bs with
   | [] => none
   | _ =>
@@ -226,24 +234,24 @@ def mitpachtZulaessig (tag : Datum) (gemeindejagd : Bool) (bs : List Bewerber) (
     else some (bs.foldl (fun w b => Wertung.und w ((geeignet tag gemeindejagd b).getD .offen))
       (Wertung.ofBool (decide (bs.length ≤ hoechstzahl))))
 
-/-- § 18 Abs 3: An eine juristische Person darf nur verpachtet werden, wenn ihr Bevollmächtigter die Voraussetzungen des
+/-- § 18 Abs 3: Sind die Voraussetzungen erfüllt, ohne die an eine juristische Person nicht verpachtet werden darf, also wenn ihr Bevollmächtigter die Voraussetzungen des
     Abs 1 erfüllt und die Verpflichtungen für den Fall der Kündigung oder ihres Untergangs gesichert sind. Bei
     Hauptniederlassung außerhalb von EWR und EU gilt Abs 2 sinngemäß (`auslandErfuellt`). Bei einer Gemeindejagd muss außerdem
     der Hauptwohnsitz des Bevollmächtigten die persönliche Ausübung ermöglichen (§ 18 Abs 1a, `wohnsitzErmoeglicht`).
     @key 20000013/p18/abs3 -/
-def juristischePersonZulaessig (bevollmaechtigter : Wertung) (sichergestellt imEwr : Bool) (auslandErfuellt : Wertung)
+def juristischePersonVoraussetzungen (bevollmaechtigter : Wertung) (sichergestellt imEwr : Bool) (auslandErfuellt : Wertung)
     (gemeindejagd : Bool) (wohnsitzErmoeglicht : Wertung) : Wertung :=
   Wertung.und bevollmaechtigter <|
   Wertung.und (Wertung.ofBool sichergestellt) <|
   Wertung.und (if gemeindejagd then wohnsitzErmoeglicht else .ja) (if imEwr then .ja else auslandErfuellt)
 
-/-- § 18 Abs 4: An einen Verein nur, wenn die Pachtung sein satzungsgemäßer Zweck ist und die Verpflichtungen gesichert sind
+/-- § 18 Abs 4: Sind die Voraussetzungen erfüllt, ohne die an einen Verein nicht verpachtet werden darf, also wenn die Pachtung sein satzungsgemäßer Zweck ist und die Verpflichtungen gesichert sind
     (lit a), Bevollmächtigter (lit b) und Jagdleiter (lit c) die Voraussetzungen des Abs 1 erfüllen, die Ausübung unter
     einheitlicher Leitung gewährleistet ist und die Zahl der Mitglieder mit Jagdkarte § 19 entspricht (lit d). Bei einer
     Gemeindejagd muss außerdem der Hauptwohnsitz der überwiegenden Zahl der Mitglieder die persönliche Ausübung ermöglichen
     (§ 18 Abs 1a, `wohnsitzMitglieder`).
     @key 20000013/p18/abs4 -/
-def jagdgesellschaftZulaessig (zweckPacht sichergestellt einheitlicheLeitung : Bool) (bevollmaechtigter jagdleiter : Wertung)
+def jagdgesellschaftVoraussetzungen (zweckPacht sichergestellt einheitlicheLeitung : Bool) (bevollmaechtigter jagdleiter : Wertung)
     (mitgliederMitKarte hoechstzahl : Nat) (gemeindejagd : Bool) (wohnsitzMitglieder : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool (zweckPacht && sichergestellt && einheitlicheLeitung &&
     decide (mitgliederMitKarte ≤ hoechstzahl))) <|
@@ -512,33 +520,33 @@ example : geeignet ⟨2027, 1, 10⟩ false { musterBewerber with ewrOderOesterre
       { musterBewerber with ewrOderOesterreich := false, genehmigungLandesregierung := true, eignungsnachweis := .ja } = some .ja := by
   decide +kernel
 example : geeignet ⟨2025, 3, 17⟩ false musterBewerber = none := by decide
-example : mitpachtZulaessig ⟨2027, 1, 10⟩ false [musterBewerber, musterBewerber] 2 = some .ja ∧
-    mitpachtZulaessig ⟨2027, 1, 10⟩ false [musterBewerber, musterBewerber] 1 = some .nein ∧
-    mitpachtZulaessig ⟨2027, 1, 10⟩ false [] 5 = none := by decide +kernel
+example : mitpachtVoraussetzungen ⟨2027, 1, 10⟩ false [musterBewerber, musterBewerber] 2 = some .ja ∧
+    mitpachtVoraussetzungen ⟨2027, 1, 10⟩ false [musterBewerber, musterBewerber] 1 = some .nein ∧
+    mitpachtVoraussetzungen ⟨2027, 1, 10⟩ false [] 5 = none := by decide +kernel
 example : geeignet ⟨2025, 3, 18⟩ false { musterBewerber with karteVon := ⟨2020, 1, 1⟩ } = some .ja ∧
-    mitpachtZulaessig ⟨2025, 3, 18⟩ false [{ musterBewerber with karteVon := ⟨2020, 1, 1⟩ }] 1 = some .ja ∧
-    mitpachtZulaessig ⟨2025, 3, 17⟩ false [musterBewerber] 1 = none := by decide +kernel
+    mitpachtVoraussetzungen ⟨2025, 3, 18⟩ false [{ musterBewerber with karteVon := ⟨2020, 1, 1⟩ }] 1 = some .ja ∧
+    mitpachtVoraussetzungen ⟨2025, 3, 17⟩ false [musterBewerber] 1 = none := by decide +kernel
 example : geeignet ⟨2027, 1, 10⟩ false
       { musterBewerber with ewrOderOesterreich := false, genehmigungLandesregierung := true, eignungsnachweis := .nein } = some .nein ∧
     geeignet ⟨2027, 1, 10⟩ false
       { musterBewerber with ewrOderOesterreich := false, genehmigungLandesregierung := false, eignungsnachweis := .ja } = some .nein := by
   decide +kernel
-example : mitpachtZulaessig ⟨2027, 1, 10⟩ true [{ musterBewerber with wohnsitzErmoeglicht := .nein }] 1 = some .nein := by
+example : mitpachtVoraussetzungen ⟨2027, 1, 10⟩ true [{ musterBewerber with wohnsitzErmoeglicht := .nein }] 1 = some .nein := by
   decide +kernel
-example : juristischePersonZulaessig .ja true true .offen false .nein = .ja ∧
-    juristischePersonZulaessig .ja false true .ja false .ja = .nein ∧ juristischePersonZulaessig .nein true true .ja false .ja = .nein ∧
-    juristischePersonZulaessig .ja true false .offen false .ja = .offen ∧ juristischePersonZulaessig .ja true true .ja true .nein = .nein ∧
-    juristischePersonZulaessig .ja true true .ja true .offen = .offen ∧ juristischePersonZulaessig .ja true true .ja true .ja = .ja := by
+example : juristischePersonVoraussetzungen .ja true true .offen false .nein = .ja ∧
+    juristischePersonVoraussetzungen .ja false true .ja false .ja = .nein ∧ juristischePersonVoraussetzungen .nein true true .ja false .ja = .nein ∧
+    juristischePersonVoraussetzungen .ja true false .offen false .ja = .offen ∧ juristischePersonVoraussetzungen .ja true true .ja true .nein = .nein ∧
+    juristischePersonVoraussetzungen .ja true true .ja true .offen = .offen ∧ juristischePersonVoraussetzungen .ja true true .ja true .ja = .ja := by
   decide
-example : jagdgesellschaftZulaessig true true true .ja .ja 3 3 false .nein = .ja ∧
-    jagdgesellschaftZulaessig true true true .ja .ja 4 3 false .ja = .nein ∧
-    jagdgesellschaftZulaessig false true true .ja .ja 3 3 false .ja = .nein ∧
-    jagdgesellschaftZulaessig true false true .ja .ja 3 3 false .ja = .nein ∧
-    jagdgesellschaftZulaessig true true false .ja .ja 3 3 false .ja = .nein ∧
-    jagdgesellschaftZulaessig true true true .nein .ja 3 3 false .ja = .nein ∧
-    jagdgesellschaftZulaessig true true true .ja .offen 3 3 false .ja = .offen ∧
-    jagdgesellschaftZulaessig true true true .ja .ja 3 3 true .nein = .nein ∧
-    jagdgesellschaftZulaessig true true true .ja .ja 3 3 true .ja = .ja := by decide
+example : jagdgesellschaftVoraussetzungen true true true .ja .ja 3 3 false .nein = .ja ∧
+    jagdgesellschaftVoraussetzungen true true true .ja .ja 4 3 false .ja = .nein ∧
+    jagdgesellschaftVoraussetzungen false true true .ja .ja 3 3 false .ja = .nein ∧
+    jagdgesellschaftVoraussetzungen true false true .ja .ja 3 3 false .ja = .nein ∧
+    jagdgesellschaftVoraussetzungen true true false .ja .ja 3 3 false .ja = .nein ∧
+    jagdgesellschaftVoraussetzungen true true true .nein .ja 3 3 false .ja = .nein ∧
+    jagdgesellschaftVoraussetzungen true true true .ja .offen 3 3 false .ja = .offen ∧
+    jagdgesellschaftVoraussetzungen true true true .ja .ja 3 3 true .nein = .nein ∧
+    jagdgesellschaftVoraussetzungen true true true .ja .ja 3 3 true .ja = .ja := by decide
 example : gemeindeDarfPachten true = .offen ∧ gemeindeDarfPachten false = .nein ∧ haftungZurUngeteiltenHand 2 = true ∧ haftungZurUngeteiltenHand 1 = false := by decide
 
 example : hoechstzahl 3000000 .nein = some 6 ∧ hoechstzahl 3000000 .offen = none ∧ hoechstzahl 400000 .offen = some 0 := by decide
@@ -614,5 +622,11 @@ example : kuendigungRechtzeitig 2000 ⟨2000, 6, 1⟩ = .ja ∧ karteNichtGeloes
   decide +kernel
 /- Die Entscheidungsfrist lief in die Unterbrechung des Frühjahrs 2020. -/
 example : genehmigtDurchFristablauf false ⟨2020, 2, 15⟩ none ⟨2020, 4, 16⟩ = some .offen := by decide +kernel
+
+/- Wird die Jagdkarte verweigert, fehlt die Eignung zur Pacht. -/
+example : (bewerberMitKarte musterBewerber (Jagdkarte.beispielBewerber 30 false .nein)).karteZuVerweigern = .ja ∧
+    (bewerberMitKarte musterBewerber (Jagdkarte.beispielBewerber 30 false .ja)).karteZuVerweigern = .nein ∧
+    geeignet ⟨2027, 1, 10⟩ false (bewerberMitKarte musterBewerber (Jagdkarte.beispielBewerber 30 false .nein)) = some .nein := by
+  decide +kernel
 
 end AustrianLawLean.KtnJG.Pacht

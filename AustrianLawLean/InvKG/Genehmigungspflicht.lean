@@ -62,6 +62,10 @@ Anlage 1 Teil 1 Z 6 trat nach § 29 Abs 3 am 31. Dezember 2023 außer Kraft; die
 andere Fassung (RIS). Die Eingaben `teil1` und `anlageTaetig` müssen also für den Stichtag gelten; das Modell prüft das
 nicht.
 
+Das Unionsrecht, auf das § 2 Abs 1 Z 2 und die §§ 10 ff verweisen, ändert sich: Die Verordnung (EU) 2019/452 wird durch die
+Verordnung (EU) 2026/1386 mit Wirkung vom 17. Jänner 2028 aufgehoben, die neue gilt ab diesem Tag. Ihre Folgen für das InvKG
+sind nicht gelesen und nicht modelliert; `keinEntgegenstehen` ist vom Aufrufer für den Stichtag zu beurteilen.
+
 Übergangsbestimmungen gelesen: § 28 (Verweise), § 29 (Inkrafttreten, Abs 3 bis 5). Keine davon ändert die Schwellen.
 
 ## Nicht modelliert
@@ -71,15 +75,28 @@ nicht.
   `vereinbarungNeuOderBeendet`; ergibt der Anteilsvergleich sonst `nein`, ist die Antwort dann `offen`. Der Bestand aus
   § 5 Abs 2 Z 4 ist dagegen erfasst (`z4`).
 * § 1 Z 2 lit a und b (Staatsbürgerschaft, Sitz): Eingabe `auslaendisch` ersetzt sie.
-* § 6 Abs 3 (Zeitpunkt des Antrags), §§ 7 bis 9 (Verfahren, Bescheide, Unbedenklichkeitsbescheinigung): Fristen mit
-  Monats- und Arbeitstagen, nicht Teil dieses Moduls.
-* § 7 Abs 7 (Durchführungsverbot vor Bescheid oder Fristablauf) und § 8 (amtswegiges Verfahren; Rückabwicklung).
+* §§ 6, 7 und 25 bis 27 (Antrag, Durchführungsverbot, Fristablauf, Strafen, aufschiebende Bedingung) rechnet `InvKG.Folgen`.
+* §§ 8 und 9 (amtswegiges Verfahren mit Rückabwicklung, Unbedenklichkeitsbescheinigung): nicht modelliert.
 * § 2 Abs 3 (Grundverkehrsgesetze der Länder bleiben unberührt): nur als Hinweis.
 * §§ 10 bis 16 (Kooperation in der Europäischen Union; §§ 12 und 13 betreffen auch Direktinvestitionen in Österreich
   und wirken auf den Zeitpunkt der Entscheidung nach §§ 7 und 8): Verfahren, nicht modelliert.
 * §§ 17 bis 24 (Daten, Überwachung, Komitee, vertrauliche Informationen): nicht modelliert.
-* §§ 25 und 26 (Strafen) und § 27 (Rechtsgeschäfte über genehmigungspflichtige Vorgänge gelten unter der
-  aufschiebenden Bedingung der Genehmigung): Rechtsfolgen der Pflicht, nicht modelliert.
+
+@nicht-modelliert 20011250/p1/t1: Einleitungssatz der Begriffsbestimmungen.
+@nicht-modelliert 20011250/p1/z1: Begriff des österreichischen Unternehmens; Annahme, dass das Zielunternehmen eines ist.
+@nicht-modelliert 20011250/p1/z2: Staatsbürgerschaft oder Sitz der ausländischen Person; Eingabe `auslaendisch`.
+@key 20011250/p1/z3
+@nicht-modelliert 20011250/p1/z4: Begriff der erwerbenden Person, ohne eigenes Ergebnis.
+@nicht-modelliert 20011250/p1/z5: Begriff des Zielunternehmens, ohne eigenes Ergebnis.
+@key 20011250/p1/z6
+@nicht-modelliert 20011250/p1/z7: beherrschender Einfluss als Wertung des Aufrufers (`beherrschendAufUnternehmen`, `beherrschendAufTeile`).
+@key 20011250/p2/abs1
+@key 20011250/p2/abs2
+@nicht-modelliert 20011250/p2/abs3: die Grundverkehrsgesetze der Länder bleiben unberührt, ohne eigenes Ergebnis.
+@key 20011250/p4
+@key 20011250/p5/abs1
+@key 20011250/p5/abs2
+@nicht-modelliert 20011250/p5/abs3: nur als Eingabe `vereinbarungNeuOderBeendet`; sie macht ein `nein` zu `offen`.
 
 ## Rechtsprechung
 

@@ -43,7 +43,7 @@ keinen Stichtag; sie gelten nur für die Fassung in Kraft.
 
 ## Rechtsprechung
 
-Abfrage „Steiermärkisches Heizungs- und Klimaanlagengesetz“ im RIS (Vwgh, Lvwg, Vfgh) am 30. Dezember 2026: kein Rechtssatz
+Abfrage nach dem Titel des Steiermärkischen Heizungs- und Klimaanlagengesetzes im RIS (Vwgh, Lvwg, Vfgh) am 30. Dezember 2026: kein Rechtssatz
 zu diesem Gesetz gefunden. Kein Ergebnis dieses Moduls stützt sich auf eine Entscheidung.
 -/
 

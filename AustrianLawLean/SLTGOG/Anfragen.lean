@@ -68,6 +68,21 @@ Landesverwaltungsgerichten (Stand 31. Dezember 2026) ergab keinen Rechtssatz zu 
 * § 24a Abs 3 bis 5 und die Unterstützung nach Abs 2; §§ 63, 64 nur die Fristen und die Redezeit.
 * § 60 (Form der Anträge); § 79 Abs 1 und 3, § 80 Abs 1, 2 und 5 (wer begehren darf, Ausnahmen).
 
+## Nicht modellierte Stellen
+
+@nicht-modelliert 10001124/p24a/abs3: Ankündigung und Öffentlichkeit der Befragung.
+@nicht-modelliert 10001124/p24a/abs4: Kreis der Frageberechtigten.
+@nicht-modelliert 10001124/p24a/abs5: Übermittlung und Veröffentlichung der Lebensläufe, „unverzüglich“.
+@nicht-modelliert 10001124/p64/abs1: sinngemäße Anwendung der §§ 56 und 57.
+@nicht-modelliert 10001124/p77/abs2: Vertretung bei Verhinderung und Beantwortung in der nächsten Sitzung.
+@nicht-modelliert 10001124/p78/abs3: Reihenfolge mehrerer dringlicher Anfragen.
+@nicht-modelliert 10001124/p78a/abs4: Zurückstellung und Zuweisung zur schriftlichen Beantwortung.
+@nicht-modelliert 10001124/p78a/abs5: Reihung der mündlichen Anfragen.
+@nicht-modelliert 10001124/p78a/abs6: Aufruf in der Reihenfolge.
+@nicht-modelliert 10001124/p79/abs1: Begehren um Auskunft: Berechtigung und Unterschrift.
+@nicht-modelliert 10001124/p79/abs3: sinngemäße Anwendung der §§ 74 bis 76.
+@nicht-modelliert 10001124/p80/abs1: Begehren um Akteneinsicht: Berechtigung und Unterschrift.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -85,17 +100,21 @@ def giltAb2025 : Datum := ⟨2025, 7, 1⟩
 
 /-! ## Schriftliche Anfragen (§§ 74, 76, 77) -/
 
-/-- § 74 Abs 2: begründet, eigenhändig unterschrieben vom Anfragesteller und einem weiteren Mitglied. -/
+/-- § 74 Abs 2: begründet, eigenhändig unterschrieben vom Anfragesteller und einem weiteren Mitglied.
+    @key 10001124/p74 -/
 def anfrageFoermlich (begruendet : Bool) (unterschriften : Nat) : Bool := begruendet && decide (2 ≤ unterschriften)
 
-/-- § 77 Abs 1: die Frist in Tagen: sechs Wochen, bei Übertragung durch den Landeshauptmann sieben. -/
+/-- § 77 Abs 1: die Frist in Tagen: sechs Wochen, bei Übertragung durch den Landeshauptmann sieben.
+    @key 10001124/p77/abs1 -/
 def antwortFristTage (uebertragen : Bool) : Nat := if uebertragen then 49 else 42
 
-/-- § 77 Abs 1: Kam die Antwort oder die begründete Ablehnung am `eingang` rechtzeitig nach Zustellung am `zugestellt`? -/
+/-- § 77 Abs 1: Kam die Antwort oder die begründete Ablehnung am `eingang` rechtzeitig nach Zustellung am `zugestellt`?
+    @key 10001124/p77/abs1 -/
 def antwortRechtzeitig (uebertragen : Bool) (zugestellt eingang : Datum) : Option Wertung :=
   if giltAb2025.le zugestellt then some (rechtzeitig (zugestellt.toTag + antwortFristTage uebertragen) eingang.toTag) else none
 
-/-- § 76 Abs 3: Unterrichtung über die Unzuständigkeit binnen zwei Wochen ab Zustellung. -/
+/-- § 76 Abs 3: Unterrichtung über die Unzuständigkeit binnen zwei Wochen ab Zustellung.
+    @key 10001124/p76 -/
 def mitteilungRechtzeitig (zugestellt mitgeteilt : Datum) : Option Wertung :=
   if (⟨2008, 5, 1⟩ : Datum).le zugestellt then some (rechtzeitig (zugestellt.toTag + 14) mitgeteilt.toTag) else none
 
@@ -114,7 +133,8 @@ def vorSitzung (sitzung tag : Datum) (minute uhr : Nat) : Wertung :=
     gilt § 60 Abs 5 zweiter Satz: in der vorbereitenden Präsidialkonferenz (`konferenz`, `inKonferenz`), sonst bis 16 Uhr des
     zweiten Tages vor der Sitzung (`eingebracht`, `minute`). Ist die Antwortfrist bei der Einbringung noch nicht abgelaufen,
     bei der Sitzung aber abgelaufen oder wegen eines Endes am arbeitsfreien Tag nicht sicher noch offen, ist das Ergebnis
-    `offen`. -/
+    `offen`.
+    @key 10001124/p77/abs1a -/
 def verweisVerlangbar (uebertragen mitteilung konferenz inKonferenz : Bool) (zugestellt sitzung eingebracht : Datum)
     (minute : Nat) (eingang : Option Datum) : Option Wertung :=
   if giltAb2025.le zugestellt then
@@ -134,7 +154,8 @@ def verweisVerlangbar (uebertragen mitteilung konferenz inKonferenz : Bool) (zug
   else none
 
 /-- § 77 Abs 1 letzter Satz: Das Verlangen nach mündlicher Antwort kam am `tag` zur Minute `minute`; die Sitzung ist am
-    `sitzung`. Bis 12:00 Uhr des Vortages. -/
+    `sitzung`. Bis 12:00 Uhr des Vortages.
+    @key 10001124/p77/abs1 -/
 def muendlichVerlangtRechtzeitig (sitzung tag : Datum) (minute : Nat) : Option Wertung :=
   if giltAb2025.le sitzung then
     let letzter := sitzung.toTag - 1
@@ -144,7 +165,8 @@ def muendlichVerlangtRechtzeitig (sitzung tag : Datum) (minute : Nat) : Option W
     some (if spaet then .nein else if sicher then .ja else .offen)
   else none
 
-/-- § 77 Abs 3 (der Satz danach entfaltet nur diese Definition): Debatte nur, wenn mündlich geantwortet wurde oder eine Landtagspartei sie rechtzeitig begehrt. -/
+/-- § 77 Abs 3 (der Satz danach entfaltet nur diese Definition): Debatte nur, wenn mündlich geantwortet wurde oder eine Landtagspartei sie rechtzeitig begehrt.
+    @key 10001124/p77/abs3 -/
 def debatte (muendlichBeantwortet parteiBegehrtRechtzeitig : Bool) : Bool := muendlichBeantwortet || parteiBegehrtRechtzeitig
 
 theorem debatte_nur_muendlich_oder_begehrt (m p : Bool) : debatte m p = true ↔ m = true ∨ p = true := by
@@ -153,35 +175,42 @@ theorem debatte_nur_muendlich_oder_begehrt (m p : Bool) : debatte m p = true ↔
 /-! ## Dringliche Anfragen (§ 78) -/
 
 /-- § 78 Abs 1: Berechtigt ist eine Landtagspartei mit mindestens zwei Mitgliedern, eine Anfrage je Sitzung, mit höchstens fünf
-    Unterfragen, kurz begründeter Dringlichkeit und der Unterschrift nach Satz 4. `schonInSitzung` zählt die früheren Begehren der Partei. -/
+    Unterfragen, kurz begründeter Dringlichkeit und der Unterschrift nach Satz 4. `schonInSitzung` zählt die früheren Begehren der Partei.
+    @key 10001124/p78/abs1 -/
 def dringlicheZulaessig (mitglieder schonInSitzung unterfragen : Nat) (vorsitzUnterschrift dringlichkeitBegruendet : Bool) :
     Bool :=
   decide (2 ≤ mitglieder) && schonInSitzung == 0 && decide (unterfragen ≤ 5) && vorsitzUnterschrift && dringlichkeitBegruendet
 
 /-- § 78 Abs 1 letzter Satz: Ist die Anfrage rechtzeitig eingebracht? Findet eine vorbereitende Präsidialkonferenz statt, ist
-    sie dort einzubringen (`inKonferenz`), sonst bis 16:00 Uhr des zweiten Tages davor. -/
+    sie dort einzubringen (`inKonferenz`), sonst bis 16:00 Uhr des zweiten Tages davor.
+    @key 10001124/p78/abs1 -/
 def dringlicheEingebracht (konferenz inKonferenz : Bool) (sitzung tag : Datum) (minute : Nat) : Option Wertung :=
   if (⟨2018, 6, 13⟩ : Datum).le sitzung then
     some (if konferenz then .ofBool inKonferenz else vorSitzung sitzung tag minute 960)
   else none
 
-/-- § 78 Abs 2: Antwort in derselben Sitzung oder spätestens am fünften Tag nach dem Sitzungstag. -/
+/-- § 78 Abs 2: Antwort in derselben Sitzung oder spätestens am fünften Tag nach dem Sitzungstag.
+    @key 10001124/p78/abs2 -/
 def dringlicheBeantwortungRechtzeitig (sitzung antwort : Datum) : Option Wertung :=
   if (⟨2018, 6, 13⟩ : Datum).le sitzung then some (rechtzeitig (sitzung.toTag + 5) antwort.toTag) else none
 
 /-- § 78 Abs 4: Redezeit in Minuten in der Debatte über eine dringliche Anfrage: Anfragesteller und befragtes Mitglied zehn
-    beim ersten Mal, alle anderen und weitere Wortmeldungen fünf. -/
+    beim ersten Mal, alle anderen und weitere Wortmeldungen fünf.
+    @key 10001124/p78/abs4 -/
 def redezeitDringlich (anfragestellerOderBefragter erstmals : Bool) : Nat :=
   if anfragestellerOderBefragter && erstmals then 10 else 5
 
-/-- § 78 Abs 4 Satz 1: Höchstdauer der Behandlung in Minuten. Die Replik des Befragten darf darüber hinausgehen. -/
+/-- § 78 Abs 4 Satz 1: Höchstdauer der Behandlung in Minuten. Die Replik des Befragten darf darüber hinausgehen.
+    @key 10001124/p78/abs4 -/
 def behandlungHoechstens : Nat := 45
 
-/-- § 78 Abs 5: zwei dringliche Anfragen je Landtagspartei zwischen zwei Sitzungen. -/
+/-- § 78 Abs 5: zwei dringliche Anfragen je Landtagspartei zwischen zwei Sitzungen.
+    @key 10001124/p78/abs5 -/
 def zwischenDringlicheZulaessig (schon : Nat) : Bool := decide (schon < 2)
 
 /-- § 78 Abs 5: Antwort zwischen den Sitzungen binnen zwei Wochen. § 77 Abs 1 gilt sinngemäß; ob dazu auch die Verlängerung
-    um eine Woche bei Übertragung gehört, sagt der Text nicht, darum ist die dritte Woche dann `offen`. -/
+    um eine Woche bei Übertragung gehört, sagt der Text nicht, darum ist die dritte Woche dann `offen`.
+    @key 10001124/p78/abs5 -/
 def zwischenzeitlicheAntwortRechtzeitig (uebertragen : Bool) (zugestellt eingang : Datum) : Option Wertung :=
   if (⟨2018, 6, 13⟩ : Datum).le zugestellt then
     let zwei := rechtzeitig (zugestellt.toTag + 14) eingang.toTag
@@ -189,50 +218,60 @@ def zwischenzeitlicheAntwortRechtzeitig (uebertragen : Bool) (zugestellt eingang
     some (if uebertragen && zwei != drei then .offen else zwei)
   else none
 
-/-- § 78 Abs 5: Mitteilung nach § 76 Abs 3 zwischen den Sitzungen binnen einer Woche. -/
+/-- § 78 Abs 5: Mitteilung nach § 76 Abs 3 zwischen den Sitzungen binnen einer Woche.
+    @key 10001124/p78/abs5 -/
 def zwischenzeitlicheMitteilungRechtzeitig (zugestellt mitgeteilt : Datum) : Option Wertung :=
   if (⟨2018, 6, 13⟩ : Datum).le zugestellt then some (rechtzeitig (zugestellt.toTag + 7) mitgeteilt.toTag) else none
 
 /-! ## Fragestunde (§ 78a) -/
 
 /-- § 78a Abs 1 letzter Satz und Abs 2: höchstens zwei Unterfragen, und dieselbe Partei darf in einer Sitzung nicht mehrere
-    Anfragen an dasselbe Regierungsmitglied stellen (`parteiSchonAnDasMitglied` zählt die früheren). -/
+    Anfragen an dasselbe Regierungsmitglied stellen (`parteiSchonAnDasMitglied` zählt die früheren).
+    @key 10001124/p78a/abs1
+    @key 10001124/p78a/abs2 -/
 def muendlicheAnfrageZulaessig (unterfragen parteiSchonAnDasMitglied : Nat) : Bool :=
   decide (unterfragen ≤ 2) && parteiSchonAnDasMitglied == 0
 
-/-- § 78a Abs 3: wie bei der dringlichen Anfrage. -/
+/-- § 78a Abs 3: wie bei der dringlichen Anfrage.
+    @key 10001124/p78a/abs3 -/
 def muendlicheEingebracht (konferenz inKonferenz : Bool) (sitzung tag : Datum) (minute : Nat) : Option Wertung :=
   if giltAb2025.le sitzung then
     some (if konferenz then .ofBool inKonferenz else vorSitzung sitzung tag minute 960)
   else none
 
-/-- § 78a Abs 7: Zahl der Zusatzfragen. -/
+/-- § 78a Abs 7: Zahl der Zusatzfragen.
+    @key 10001124/p78a/abs7 -/
 def zusatzfragen : Nat := 2
-/-- § 78a Abs 7: Redezeit der Antwort und der abschließenden Ausführungen in Minuten. -/
+/-- § 78a Abs 7: Redezeit der Antwort und der abschließenden Ausführungen in Minuten.
+    @key 10001124/p78a/abs7 -/
 def redezeitAntwort : Nat := 5
 def redezeitSchlusswort : Nat := 2
 
 /-! ## Auskunftsbegehren und Akteneinsicht (§§ 79, 80) -/
 
 /-- § 79 Abs 2: Dem Auskunftsbegehren ist längstens binnen sechs Wochen ab Zustellung zu entsprechen oder es ist mit Gründen
-    abzulehnen. -/
+    abzulehnen.
+    @key 10001124/p79/abs2 -/
 def auskunftRechtzeitig (zugestellt erledigt : Datum) : Option Wertung :=
   if giltAb2025.le zugestellt then some (rechtzeitig (zugestellt.toTag + 42) erledigt.toTag) else none
 
-/-- § 80 Abs 3: Die Akteneinsicht ist längstens binnen sechs Wochen ab Einbringung des Begehrens zu gewähren. -/
+/-- § 80 Abs 3: Die Akteneinsicht ist längstens binnen sechs Wochen ab Einbringung des Begehrens zu gewähren.
+    @key 10001124/p80/abs3 -/
 def akteneinsichtRechtzeitig (eingebracht gewaehrt : Datum) : Option Wertung :=
   if giltAb2025.le eingebracht then some (rechtzeitig (eingebracht.toTag + 42) gewaehrt.toTag) else none
 
 /-- § 80 Abs 4: Die Verweigerung ist „innerhalb von längstens drei Wochen“ zu begründen; ab wann, sagt der Satz nicht.
     Binnen drei Wochen ab der Einbringung ist es in jeder Lesart rechtzeitig, danach `offen`; `nein` gibt die Funktion nie, weil
-    ohne Beginn kein letzter Tag feststeht. -/
+    ohne Beginn kein letzter Tag feststeht.
+    @key 10001124/p80/abs4 -/
 def verweigerungBegruendetRechtzeitig (eingebracht begruendet : Datum) : Option Wertung :=
   if giltAb2025.le eingebracht then
     some (if begruendet.toTag ≤ eingebracht.toTag + 21 then .ja else .offen)
   else none
 
 /-- § 80 Abs 4: Die Debatte über die Verweigerung ist spätestens eine Woche vor der Sitzung zu verlangen. Fällt der Tag auf
-    einen arbeitsfreien, ist die Zeit nach dem vorangehenden Werktag `offen`. -/
+    einen arbeitsfreien, ist die Zeit nach dem vorangehenden Werktag `offen`.
+    @key 10001124/p80/abs4 -/
 def debatteVerlangtRechtzeitig (sitzung verlangt : Datum) : Option Wertung :=
   if giltAb2025.le sitzung then
     let letzter := sitzung.toTag - 7
@@ -253,11 +292,13 @@ example : debatteVerlangtRechtzeitig ⟨2026, 3, 11⟩ ⟨2026, 3, 4⟩ = some .
 
 /-! ## Dringliche Anträge und Kostenschätzung (§§ 63, 64) -/
 
-/-- § 63 Abs 1: höchstens fünf Minuten je Redner über die Dringlichkeit. -/
+/-- § 63 Abs 1: höchstens fünf Minuten je Redner über die Dringlichkeit.
+    @key 10001124/p63 -/
 def redezeitDringlichkeit : Nat := 5
 
 /-- § 63 Abs 2: Beschluss über den dringlichen Antrag spätestens am fünften Tag nach der Sitzung; nicht für Vorschläge zu
-    Gesetzesbeschlüssen oder Gesetzesentschließungen (`gesetzesvorschlag`), für die Abs 3 gilt (`none`). -/
+    Gesetzesbeschlüssen oder Gesetzesentschließungen (`gesetzesvorschlag`), für die Abs 3 gilt (`none`).
+    @key 10001124/p63 -/
 def dringlicherBeschlussRechtzeitig (gesetzesvorschlag : Bool) (sitzung beschluss : Datum) : Option Wertung :=
   if (⟨2008, 5, 1⟩ : Datum).le sitzung && !gesetzesvorschlag then
     some (rechtzeitig (sitzung.toTag + 5) beschluss.toTag)
@@ -265,31 +306,37 @@ def dringlicherBeschlussRechtzeitig (gesetzesvorschlag : Bool) (sitzung beschlus
 
 /-- § 63 Abs 3: Vorberatung im Ausschuss „in der auf die Sitzung des Landtages nächstfolgenden Sitzung des Ausschusses,
     längstens aber binnen drei Wochen“. `naechsteAusschussSitzung` sagt, ob `ausschuss` der Tag dieser nächstfolgenden
-    Sitzung ist. -/
+    Sitzung ist.
+    @key 10001124/p63 -/
 def ausschussRechtzeitig (naechsteAusschussSitzung : Bool) (sitzung ausschuss : Datum) : Option Wertung :=
   if (⟨2008, 5, 1⟩ : Datum).le sitzung then
     some (Wertung.und (Wertung.ofBool naechsteAusschussSitzung) (rechtzeitig (sitzung.toTag + 21) ausschuss.toTag))
   else none
 
-/-- § 64 Abs 2: Begehren der Kostenschätzung binnen vier Wochen nach Zuweisung. -/
+/-- § 64 Abs 2: Begehren der Kostenschätzung binnen vier Wochen nach Zuweisung.
+    @key 10001124/p64/abs2 -/
 def kostenschaetzungBegehrenRechtzeitig (zugewiesen begehrt : Datum) : Option Wertung :=
   if (⟨1999, 4, 27⟩ : Datum).le zugewiesen then some (rechtzeitig (zugewiesen.toTag + 28) begehrt.toTag) else none
 
-/-- § 64 Abs 2: Die Beurteilung „soll“ innerhalb von sechs Wochen ab Einlangen beim Amt erfolgen. -/
+/-- § 64 Abs 2: Die Beurteilung „soll“ innerhalb von sechs Wochen ab Einlangen beim Amt erfolgen.
+    @key 10001124/p64/abs2 -/
 def beurteilungImSollRahmen (eingelangt beurteilt : Datum) : Option Wertung :=
   if (⟨1999, 4, 27⟩ : Datum).le eingelangt then some (rechtzeitig (eingelangt.toTag + 42) beurteilt.toTag) else none
 
 /-! ## Befragung der Kandidaten für die Landesregierung (§ 24a) -/
 
-/-- § 24a Abs 2: Vorschlag bis 12:00 Uhr des zweiten Tages vor der Wahl. -/
+/-- § 24a Abs 2: Vorschlag bis 12:00 Uhr des zweiten Tages vor der Wahl.
+    @key 10001124/p24a/abs2 -/
 def befragungVorschlagRechtzeitig (wahl tag : Datum) (minute : Nat) : Option Wertung :=
   if (⟨2022, 12, 1⟩ : Datum).le wahl then some (vorSitzung wahl tag minute 720) else none
 
-/-- § 24a Abs 1: Befragung mindestens einen Tag vor der Sitzung. -/
+/-- § 24a Abs 1: Befragung mindestens einen Tag vor der Sitzung.
+    @key 10001124/p24a/abs1 -/
 def befragungVorSitzung (befragung sitzung : Datum) : Option Bool :=
   if (⟨2022, 12, 1⟩ : Datum).le sitzung then some (decide (befragung.toTag < sitzung.toTag)) else none
 
-/-- § 24a Abs 6: Vorstellung fünf Minuten, zwei Fragen je Wahlpartei und Kandidat, zwei Minuten Antwort je Frage. -/
+/-- § 24a Abs 6: Vorstellung fünf Minuten, zwei Fragen je Wahlpartei und Kandidat, zwei Minuten Antwort je Frage.
+    @key 10001124/p24a/abs6 -/
 def befragungVorstellungMinuten : Nat := 5
 def befragungFragenJePartei : Nat := 2
 def befragungAntwortMinuten : Nat := 2
@@ -368,5 +415,19 @@ example : befragungVorschlagRechtzeitig ⟨2026, 3, 11⟩ ⟨2026, 3, 9⟩ 720 =
     befragungVorSitzung ⟨2026, 3, 10⟩ ⟨2026, 3, 11⟩ = some true ∧
     befragungVorSitzung ⟨2026, 3, 11⟩ ⟨2026, 3, 11⟩ = some false := by decide +kernel
 example : befragungVorstellungMinuten = 5 ∧ befragungFragenJePartei = 2 ∧ befragungAntwortMinuten = 2 := by decide
+
+/-! ## Weitere Zahlen und Ja-Nein-Regeln -/
+
+/-- § 78a Abs 8: Die Fragestunde (Aufruf und Beantwortung der mündlichen Anfragen) soll je Sitzung nicht länger als eine Stunde
+    dauern.
+    @key 10001124/p78a/abs8 -/
+def fragestundeImRahmen (minuten : Nat) : Bool := decide (minuten ≤ 60)
+
+/-- § 80 Abs 2: Akten in den Büros der Mitglieder der Landesregierung sind von der Akteneinsicht ausgenommen.
+    @key 10001124/p80/abs2 -/
+def akteneinsichtInBueroakten (inBueroDesRegierungsmitglieds : Bool) : Bool := !inBueroDesRegierungsmitglieds
+
+example : fragestundeImRahmen 60 = true ∧ fragestundeImRahmen 61 = false ∧ akteneinsichtInBueroakten false = true ∧
+    akteneinsichtInBueroakten true = false := by decide
 
 end AustrianLawLean.SLTGOG.Anfragen

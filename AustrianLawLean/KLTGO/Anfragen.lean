@@ -74,6 +74,40 @@ beim VfGH und bei den ordentlichen Gerichten keinen.
   Wertung `keinAusschluss`, Abs 5 bis 7 nicht.
 * § 50 Abs 1 bis 4 (Form und Reihung der mündlichen Anfrage), § 51 Abs 1 bis 4, 6 und 7; § 52 Abs 1 außer der Zahl der Antragsteller, Abs 2, 3, 5 bis 7; § 52a.
 
+## Nicht modellierte Stellen
+
+@nicht-modelliert 10000212/p19/abs5: Reihenfolge der Wortmeldungen zur Begründung der Dringlichkeit.
+@nicht-modelliert 10000212/p19/abs7: Ablauf nach der Abstimmung über die Dringlichkeit.
+@nicht-modelliert 10000212/p22/abs1: Grundsatz des Anfragerechts.
+@nicht-modelliert 10000212/p22/abs4: Verlesen beim Einlauf.
+@nicht-modelliert 10000212/p22/abs5: Mitteilung der Anfrage durch den Präsidenten.
+@nicht-modelliert 10000212/p22/abs9: Veröffentlichung der Antworten im Internet.
+@nicht-modelliert 10000212/p22a/abs1: Recht auf Anfragen an den Präsidenten; Form in Abs 2 modelliert.
+@nicht-modelliert 10000212/p22a/abs3: Verweis auf § 22 Abs 6 und 7 (`schriftlichRechtzeitig`).
+@nicht-modelliert 10000212/p24/abs2: Einreichung, Mitteilung und Zurückstellung der Dringlichkeitsanfrage.
+@nicht-modelliert 10000212/p24/abs4: Beantwortung oder Begründung und Vertretung in der Sitzung.
+@nicht-modelliert 10000212/p24a/abs2: Inhalt des Einsichtsverlangens und Information des Präsidenten.
+@nicht-modelliert 10000212/p24a/abs6: sinngemäße Anwendung des § 23 auf die Begründung.
+@nicht-modelliert 10000212/p24a/abs7: Mitteilung, wenn der Verweigerungsgrund wegfällt, ohne Frist.
+@nicht-modelliert 10000212/p49/abs1: Grundsatz des Fragerechts und Teilnahmepflicht.
+@nicht-modelliert 10000212/p50/abs1: Gegenstand und Adressat der mündlichen Anfrage.
+@nicht-modelliert 10000212/p50/abs3: Überreichung des Wortlauts.
+@nicht-modelliert 10000212/p50/abs4: Reihung und Verzeichnis.
+@nicht-modelliert 10000212/p51/abs1: Aufruf in der Reihenfolge.
+@nicht-modelliert 10000212/p51/abs3: Reihenfolge der Zusatzfragen nach Klubstärke.
+@nicht-modelliert 10000212/p51/abs4: späterer Aufruf, wenn die Zeit nicht reicht.
+@nicht-modelliert 10000212/p51/abs6: Wahl zwischen schriftlicher Antwort und späterem Aufruf.
+@nicht-modelliert 10000212/p51/abs7: Übermittlung und Veröffentlichung.
+@nicht-modelliert 10000212/p52/abs2: ein Thema ohne Wertungen: Beurteilung des Präsidenten.
+@nicht-modelliert 10000212/p52/abs3: keine Anträge und Beschlüsse in der Aktuellen Stunde.
+@nicht-modelliert 10000212/p52/abs6: Rotation des Antragsrechts nach der Klubstärke.
+@nicht-modelliert 10000212/p52/abs6a: Vorrang für Antragsteller einer Sondersitzung.
+@nicht-modelliert 10000212/p52/abs7: Reihenfolge der Redner.
+@nicht-modelliert 10000212/p6a/abs2: Kreis der nahen Angehörigen (Eingabe `nah`).
+@nicht-modelliert 10000212/p6a/abs4: kein gleichzeitiger Karenzurlaub, Eingabe `anderesMitglied` in `karenzGrund`.
+@nicht-modelliert 10000212/p6a/abs6: Berufung des Vertreters durch die Landeswahlbehörde.
+@nicht-modelliert 10000212/p6a/abs7: Meldung des Wegfalls „unverzüglich“.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -88,7 +122,8 @@ open AustrianLawLean.Landtag.Fristen
 
 /-! ## Schriftliche Anfragen (§ 22) -/
 
-/-- Wer eine Anfrage stellt (§ 22 Abs 2). -/
+/-- Wer eine Anfrage stellt (§ 22 Abs 2).
+    @key 10000212/p22/abs2 -/
 inductive Steller where
   | landtag
   | ausschuss
@@ -97,27 +132,33 @@ inductive Steller where
 
 /-- § 22 Abs 3: Bezeichnung des Anfragestellers, Überschrift und die Unterschriften, die je nach Steller nötig sind.
     `unterschriftLeitung` ist die des Präsidenten beim Landtag, die des Obmannes beim Ausschuss; `mitglieder` zählt die
-    unterschreibenden Mitglieder einer Anfrage eines Mitgliedes, den Anfragesteller eingerechnet. -/
+    unterschreibenden Mitglieder einer Anfrage eines Mitgliedes, den Anfragesteller eingerechnet.
+    @key 10000212/p22/abs3 -/
 def anfrageFoermlich (s : Steller) (bezeichnung ueberschrift unterschriftLeitung : Bool) (mitglieder : Nat) : Bool :=
   bezeichnung && ueberschrift &&
     match s with
     | .landtag | .ausschuss => unterschriftLeitung
     | .mitglied => decide (2 ≤ mitglieder)
 
-/-- Das rechnerische Ende des Monats ab der schriftlichen Mitteilung (§ 22 Abs 6 und 7). -/
+/-- Das rechnerische Ende des Monats ab der schriftlichen Mitteilung (§ 22 Abs 6 und 7).
+    @key 10000212/p22/abs6
+    @key 10000212/p22/abs7 -/
 def monatsEnde (mitgeteilt : Datum) : Tag := (mitgeteilt.plusMonate 1).toTag
 
 /-- Beginn der modellierten Fassung des § 22. -/
 def giltAb22 : Datum := ⟨2026, 1, 1⟩
 
 /-- § 22 Abs 6 Satz 1 und Abs 7: Kam die schriftliche Antwort oder die Begründung der Nichtbeantwortung am Tag `eingang`
-    innerhalb des Monats ab der Mitteilung? `none` bei einer Mitteilung vor der modellierten Fassung. -/
+    innerhalb des Monats ab der Mitteilung? `none` bei einer Mitteilung vor der modellierten Fassung.
+    @key 10000212/p22/abs6
+    @key 10000212/p22/abs7 -/
 def schriftlichRechtzeitig (mitgeteilt eingang : Datum) : Option Wertung :=
   if giltAb22.le mitgeteilt then some (rechtzeitig (monatsEnde mitgeteilt) eingang.toTag) else none
 
 /-- § 22 Abs 6 Z 1 bis 3: Muss in der auf die Mitteilung unmittelbar folgenden Sitzung mündlich geantwortet werden?
     `sitzung` ist der Tag dieser Sitzung. Fehlt das Verlangen oder ist der Befragte verhindert, steht „nein“ fest. `none`,
-    wenn die Sitzung vor der Mitteilung liegt. -/
+    wenn die Sitzung vor der Mitteilung liegt.
+    @key 10000212/p22/abs6 -/
 def muendlichGeschuldet (verlangt verhindert : Bool) (mitgeteilt sitzung : Datum) : Option Wertung :=
   if giltAb22.le mitgeteilt && mitgeteilt.le sitzung then
     some (Wertung.und (Wertung.ofBool (verlangt && !verhindert)) (rechtzeitig (monatsEnde mitgeteilt) sitzung.toTag))
@@ -125,7 +166,8 @@ def muendlichGeschuldet (verlangt verhindert : Bool) (mitgeteilt sitzung : Datum
 
 /-- § 22 Abs 8: Muss der Präsident die Anfrage auf die Tagesordnung der Sitzung am Tag `sitzung` setzen? `eingang` ist der
     Tag der Antwort oder Begründung, `none`, wenn bis zur Sitzung nichts kam. Die Pflicht setzt voraus, dass die Frist vor
-    der Sitzung abgelaufen ist; welche Sitzung die erste nach Fristablauf ist, prüft der Aufrufer. -/
+    der Sitzung abgelaufen ist; welche Sitzung die erste nach Fristablauf ist, prüft der Aufrufer.
+    @key 10000212/p22/abs8 -/
 def aufTagesordnung (mitgeteilt sitzung : Datum) (eingang : Option Datum) : Option Wertung :=
   if giltAb22.le mitgeteilt then
     let abgelaufen := Wertung.nicht (rechtzeitig (monatsEnde mitgeteilt) sitzung.toTag)
@@ -169,7 +211,8 @@ example : anfrageFoermlich .mitglied true true false 2 = true ∧ anfrageFoermli
     anfrageFoermlich .landtag true true false 5 = false := by decide
 
 /-- § 22a Abs 2: Anfrage an den Präsidenten: Bezeichnung, Überschrift und zwei Unterschriften (Anfragesteller und ein weiteres
-    Mitglied). -/
+    Mitglied).
+    @key 10000212/p22a/abs2 -/
 def anfrageAnDenPraesidentenFoermlich (bezeichnung ueberschrift : Bool) (mitglieder : Nat) : Bool :=
   anfrageFoermlich .mitglied bezeichnung ueberschrift false mitglieder
 
@@ -188,7 +231,8 @@ structure Lager where
   deriving DecidableEq, Repr
 
 /-- § 19 Abs 1 Z 1 und 2: Höchstzahl der Dringlichkeitsanträge je Sitzung; `none` für die Interessengemeinschaft einer
-    Regierungspartei, die die Aufzählung nicht nennt. -/
+    Regierungspartei, die die Aufzählung nicht nennt.
+    @key 10000212/p19/abs1 -/
 def antraegeHoechstens (l : Lager) : Option Nat :=
   match l.klub, l.inRegierung with
   | true, false => some 2
@@ -197,20 +241,23 @@ def antraegeHoechstens (l : Lager) : Option Nat :=
   | false, true => none
 
 /-- § 19 Abs 2: ausreichend unterstützt mit vier Mitgliedern, von denen mindestens eines einem Klub oder einer
-    Interessengemeinschaft angehört (`organisiert`), oder mit zwei Mitgliedern derselben Interessengemeinschaft. -/
+    Interessengemeinschaft angehört (`organisiert`), oder mit zwei Mitgliedern derselben Interessengemeinschaft.
+    @key 10000212/p19/abs2 -/
 def antragUnterstuetzt (unterschriften organisiert gleicheIg : Nat) : Option Bool :=
   if organisiert ≤ unterschriften ∧ gleicheIg ≤ organisiert then
     some ((decide (4 ≤ unterschriften) && decide (1 ≤ organisiert)) || decide (2 ≤ gleicheIg))
   else none
 
-/-- § 19 Abs 1 Satz 2: Gesetzesvorschläge dürfen nicht Gegenstand eines Dringlichkeitsantrages sein. -/
+/-- § 19 Abs 1 Satz 2: Gesetzesvorschläge dürfen nicht Gegenstand eines Dringlichkeitsantrages sein.
+    @key 10000212/p19/abs1 -/
 def gegenstandZulaessig (gesetzesvorschlag : Bool) : Bool := !gesetzesvorschlag
 
 /-- § 19 Abs 3: längstens innerhalb einer Stunde ab dem Eingehen in die Tagesordnung; später nur, wenn der Landtag es
     beschließt; den Beschluss darf er nur fassen, wenn den Obleuten der Klubs und Interessengemeinschaften der Wortlaut vorher
     schriftlich übergeben wurde (`wortlautVorherUebergeben`: vor dem Geschäftsbehandlungsantrag). Ein Beschluss ohne diese
     Übergabe wird hier nicht als Zulassung gezählt (Lesart). `minuten` sind seit dem Eingehen vergangen. `none` vor der
-    modellierten Fassung. -/
+    modellierten Fassung.
+    @key 10000212/p19/abs3 -/
 def dringlichkeitsantragRechtzeitig (sitzung : Datum) (minuten : Nat)
     (spaetereEinbringungBeschlossen wortlautVorherUebergeben : Bool) : Option Bool :=
   if giltAb2022.le sitzung then
@@ -237,7 +284,8 @@ example : antragUnterstuetzt 4 1 0 = some true ∧ antragUnterstuetzt 3 3 0 = so
 /-- § 24 Abs 1: Die Anfrage wurde am Tag `tag` zur Minute `minute` des Tages eingebracht; die Sitzung beginnt am `sitzung` zur
     Minute `beginn`. `frei` sind die Tage ohne Dienstbetrieb des Landtagsamtes. Spätestens 24 Stunden vorher heißt: zum
     Sitzungsbeginn des vorherigen Diensttages, und frühestens nach Ende der letzten Sitzung (`nachLetzterSitzung`). `none` bei
-    einer Sitzung vor der Fassung oder an einem Tag ohne Dienstbetrieb. -/
+    einer Sitzung vor der Fassung oder an einem Tag ohne Dienstbetrieb.
+    @key 10000212/p24/abs1 -/
 def dringlichkeitsanfrageRechtzeitig (frei : Tag → Bool) (nachLetzterSitzung : Bool) (sitzung : Datum) (beginn : Nat)
     (tag : Datum) (minute : Nat) : Option Bool :=
   if giltAb2022.le sitzung && !frei sitzung.toTag then
@@ -247,11 +295,13 @@ def dringlichkeitsanfrageRechtzeitig (frei : Tag → Bool) (nachLetzterSitzung :
 
 /-- § 24 Abs 1 Satz 2: Ein Mitglied darf nur eine Dringlichkeitsanfrage je Sitzung unterstützen; ausgeschlossen ist die
     Unterstützung auch, wenn schon eine eingebracht ist, die ein Mitglied desselben Klubs oder derselben
-    Interessengemeinschaft unterstützt. -/
+    Interessengemeinschaft unterstützt.
+    @key 10000212/p24/abs1 -/
 def anfrageUnterstuetzbar (schonSelbstUnterstuetzt : Nat) (klubHatSchonUnterstuetzt : Bool) : Bool :=
   schonSelbstUnterstuetzt == 0 && !klubHatSchonUnterstuetzt
 
-/-- § 24 Abs 1: vier Mitglieder. -/
+/-- § 24 Abs 1: vier Mitglieder.
+    @key 10000212/p24/abs1 -/
 def anfrageGenugMitglieder (mitglieder : Nat) : Bool := decide (4 ≤ mitglieder)
 
 -- Sitzung am Montag, dem 9. März 2026, um 9 Uhr; Wochenende ohne Dienstbetrieb: Freitag, 6. März, 9 Uhr ist der letzte Zeitpunkt.
@@ -267,18 +317,21 @@ example : anfrageGenugMitglieder 4 = true ∧ anfrageGenugMitglieder 3 = false :
 /-! ## Akteneinsicht (§ 24a) -/
 
 /-- § 24a Abs 3: Wurde die Einsicht am `gewaehrt` rechtzeitig gewährt, wenn das Verlangen am `verlangt` eingebracht wurde?
-    Acht Tage ohne Samstage, Sonn- und Feiertage. -/
+    Acht Tage ohne Samstage, Sonn- und Feiertage.
+    @key 10000212/p24a/abs3 -/
 def einsichtRechtzeitig (verlangt gewaehrt : Datum) : Option Bool :=
   if giltAb2022.le verlangt then some (decide (gewaehrt.toTag ≤ werktagNach 8 verlangt.toTag)) else none
 
 /-- § 24a Abs 4: Wurde die Verweigerung am `begruendet` rechtzeitig schriftlich begründet? Drei Wochen nach Ablauf der
-    Frist des Abs 3; ein Ende am Wochenende oder Feiertag lässt die Antwort bis zum nächsten Werktag `offen`. -/
+    Frist des Abs 3; ein Ende am Wochenende oder Feiertag lässt die Antwort bis zum nächsten Werktag `offen`.
+    @key 10000212/p24a/abs4 -/
 def begruendungRechtzeitig (verlangt begruendet : Datum) : Option Wertung :=
   if giltAb2022.le verlangt then some (rechtzeitig (werktagNach 8 verlangt.toTag + 21) begruendet.toTag) else none
 
 /-- § 24a Abs 1 Z 2: Einsicht in Sitzungsvorträge „innerhalb eines Jahres nach Beschlussfassung, sofern sich die Durchführung des
     Beschlusses auf die laufende oder künftige Gebarung des Landes auswirkt“; die Ausschlussgründe (Geheimhaltung, wirtschaftliche
-    Interessen) sind die Wertung `keinAusschluss`. -/
+    Interessen) sind die Wertung `keinAusschluss`.
+    @key 10000212/p24a/abs1 -/
 def sitzungsvortragEinsehbar (beschluss verlangt : Datum) (gebarungswirksam : Bool) (keinAusschluss : Wertung := .offen) :
     Option Wertung :=
   if giltAb2022.le verlangt && beschluss.le verlangt then
@@ -298,17 +351,20 @@ example : sitzungsvortragEinsehbar ⟨2025, 3, 4⟩ ⟨2026, 3, 4⟩ true .ja = 
 
 /-! ## Fragestunde (§§ 49, 51) -/
 
-/-- § 49 Abs 3: In jedem Monat darf ein Mitglied nur eine Anfrage einbringen; `schonImMonat` zählt die früheren. -/
+/-- § 49 Abs 3: In jedem Monat darf ein Mitglied nur eine Anfrage einbringen; `schonImMonat` zählt die früheren.
+    @key 10000212/p49/abs3 -/
 def muendlicheAnfrageZulaessigNachZahl (schonImMonat : Nat) : Bool := schonImMonat == 0
 
 /-- § 51 Abs 5 Satz 1: Nach vier Wochen ohne Antwort in einer Fragestunde kann das Mitglied die schriftliche Antwort
-    verlangen. Kein Sitzungstag oder kein Aufruf in diesen Wochen ist die Eingabe `ohneAntwort`. -/
+    verlangen. Kein Sitzungstag oder kein Aufruf in diesen Wochen ist die Eingabe `ohneAntwort`.
+    @key 10000212/p51/abs5 -/
 def schriftlicheAntwortVerlangbar (eingelangt heute : Datum) (ohneAntwort : Bool) : Option Wertung :=
   if (⟨2026, 1, 1⟩ : Datum).le eingelangt then
     some (Wertung.und (Wertung.ofBool ohneAntwort) (Wertung.nicht (rechtzeitig (eingelangt.toTag + 28) heute.toTag)))
   else none
 
-/-- § 51 Abs 5: vier Wochen ab dem Verlangen für die schriftliche Antwort. -/
+/-- § 51 Abs 5: vier Wochen ab dem Verlangen für die schriftliche Antwort.
+    @key 10000212/p51/abs5 -/
 def antwortNachVerlangenRechtzeitig (verlangt eingang : Datum) : Option Wertung :=
   if (⟨2026, 1, 1⟩ : Datum).le verlangt then some (rechtzeitig (verlangt.toTag + 28) eingang.toTag) else none
 
@@ -322,7 +378,8 @@ example : antwortNachVerlangenRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 30⟩ = s
 /-- § 50 Abs 5: Die Anfrage darf in der Fragestunde nur aufgerufen werden, wenn das befragte Mitglied sie „spätestens am
     achten Tag vor dem Sitzungstag“ zugestellt erhalten hat. Fällt dieser Tag auf einen arbeitsfreien, ist die Zustellung
     nach dem vorangehenden Werktag `offen`. Angenommen ist, dass `zugestellt` der Tag der persönlichen Zustellung ist
-    („persönlich zugestellt“). -/
+    („persönlich zugestellt“).
+    @key 10000212/p50/abs5 -/
 def zustellungRechtzeitigFuerAufruf (sitzung zugestellt : Datum) : Option Wertung :=
   if (⟨2026, 1, 1⟩ : Datum).le sitzung then
     let letzter := sitzung.toTag - 8
@@ -339,14 +396,16 @@ example : zustellungRechtzeitigFuerAufruf ⟨2026, 3, 12⟩ ⟨2026, 3, 4⟩ = s
 
 /-! ## Aktuelle Stunde (§ 52) -/
 
-/-- § 52 Abs 1: vier Mitglieder desselben Klubs oder zwei derselben Interessengemeinschaft. -/
+/-- § 52 Abs 1: vier Mitglieder desselben Klubs oder zwei derselben Interessengemeinschaft.
+    @key 10000212/p52/abs1 -/
 def aktuelleStundeGenugAntragsteller (klub : Bool) (n : Nat) : Bool :=
   if klub then decide (4 ≤ n) else decide (2 ≤ n)
 
 /-- § 52 Abs 4: Antrag spätestens 48 Stunden vor Beginn der Sitzung, Tage ohne Dienstbetrieb zählen nicht: zum
     Sitzungsbeginn des zweiten Diensttages davor. Frühestens nach der letzten Sitzung (Eingabe `nachLetzterSitzung`). Für
     Anträge nach Abs 6a (`antragNachAbs6a`) gilt die 48-Stunden-Frist nicht; dann ist nur verlangt, dass der Antrag vor dem
-    Sitzungsbeginn kommt. -/
+    Sitzungsbeginn kommt.
+    @key 10000212/p52/abs4 -/
 def aktuelleStundeRechtzeitig (frei : Tag → Bool) (nachLetzterSitzung antragNachAbs6a : Bool) (sitzung : Datum)
     (beginn : Nat) (tag : Datum) (minute : Nat) : Option Bool :=
   if (⟨2026, 1, 1⟩ : Datum).le sitzung && !frei sitzung.toTag then
@@ -354,13 +413,16 @@ def aktuelleStundeRechtzeitig (frei : Tag → Bool) (nachLetzterSitzung antragNa
     some (nachLetzterSitzung && (decide (tag.toTag < letzter) || (tag.toTag == letzter && decide (minute ≤ beginn))))
   else none
 
-/-- § 52 Abs 9: Dauer in Minuten: 60, verlängert um die Minuten, um die die Regierung mehr als zehn Minuten redet. -/
+/-- § 52 Abs 9: Dauer in Minuten: 60, verlängert um die Minuten, um die die Regierung mehr als zehn Minuten redet.
+    @key 10000212/p52/abs9 -/
 def aktuelleStundeDauer (regierung : Nat) : Nat := 60 + (regierung - 10)
 
-/-- § 52 Abs 9 Satz 3: Nach 90 Minuten erhält niemand mehr das Wort, außer dem letzten Redner und für Anträge nach § 69. -/
+/-- § 52 Abs 9 Satz 3: Nach 90 Minuten erhält niemand mehr das Wort, außer dem letzten Redner und für Anträge nach § 69.
+    @key 10000212/p52/abs9 -/
 def nochEinRedner (gedauert : Nat) (letzterOderParagraph69 : Bool) : Bool := letzterOderParagraph69 || decide (gedauert < 90)
 
-/-- § 52 Abs 8: fünf Minuten je Redner. -/
+/-- § 52 Abs 8: fünf Minuten je Redner.
+    @key 10000212/p52/abs8 -/
 def redezeitAktuelleStunde : Nat := 5
 
 /-- 25 Minuten Regierung verlängern die Stunde um 15 Minuten; bis zehn Minuten bleibt es bei 60 (Auswertung der Definition
@@ -389,17 +451,22 @@ def giltAb6a : Datum := ⟨2025, 12, 23⟩
 
 /-- § 6a Abs 1 und 4a: Dauer von mindestens einem Monat und höchstens einem Jahr; `beginn` und `ende` sind der erste und der
     letzte Tag. Lesart der Zählung: Der Tag nach dem letzten Tag liegt nicht vor dem Monatstag, und der letzte Tag liegt vor
-    dem Jahrestag. -/
+    dem Jahrestag.
+    @key 10000212/p6a/abs1
+    @key 10000212/p6a/abs4a -/
 def karenzDauerImRahmen (beginn ende : Datum) : Option Bool :=
   if giltAb6a.le beginn then
     some (decide ((beginn.plusMonate 1).toTag ≤ ende.toTag + 1) && decide (ende.toTag < (beginn.plusMonate 12).toTag))
   else none
 
-/-- § 6a Abs 5: Beim Karenzurlaub für ein Kind (Abs 1 Z 1) ist spätestens zwei Monate vor dem gewollten Beginn zu melden. -/
+/-- § 6a Abs 5: Beim Karenzurlaub für ein Kind (Abs 1 Z 1) ist spätestens zwei Monate vor dem gewollten Beginn zu melden.
+    @key 10000212/p6a/abs5 -/
 def karenzMeldungRechtzeitig (beginn gemeldet : Datum) : Option Wertung :=
   if giltAb6a.le beginn then some (monateVorher beginn 2 gemeldet) else none
 
-/-- Der Grund des Karenzurlaubes nach § 6a Abs 1 bis 3. -/
+/-- Der Grund des Karenzurlaubes nach § 6a Abs 1 bis 3.
+    @key 10000212/p6a/abs1
+    @key 10000212/p6a/abs3 -/
 inductive Karenzgrund where
   /-- Abs 1 Z 1: Elternteil eines Kindes im gemeinsamen Haushalt, oder Partner des Elternteils (Abs 3). -/
   | geburt (imGemeinsamenHaushalt : Bool)
@@ -410,7 +477,9 @@ inductive Karenzgrund where
   /-- Abs 4a: aus medizinischen Gründen an den Sitzungen verhindert. -/
   | medizinisch (verhindert : Bool)
 
-/-- § 6a Abs 1 bis 4a: Liegt ein Grund vor? Abs 4: kein gleichzeitiger Karenzurlaub für dasselbe Kind (`anderesMitglied`). -/
+/-- § 6a Abs 1 bis 4a: Liegt ein Grund vor? Abs 4: kein gleichzeitiger Karenzurlaub für dasselbe Kind (`anderesMitglied`).
+    @key 10000212/p6a/abs1
+    @key 10000212/p6a/abs4a -/
 def karenzGrund : Karenzgrund → (anderesMitglied : Bool) → Bool
   | .geburt h, a => h && !a
   | .annahme h alter, a => h && decide (alter < 2) && !a
@@ -427,5 +496,80 @@ example : karenzMeldungRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 4, 1⟩ = some .ja 
 example : karenzGrund (.annahme true 1) false = true ∧ karenzGrund (.annahme true 2) false = false ∧
     karenzGrund (.geburt true) true = false ∧ karenzGrund (.pflege true true 3 true true) false = true ∧
     karenzGrund (.pflege true true 2 true true) false = false ∧ karenzGrund (.medizinisch true) false = true := by decide
+
+/-! ## Weitere Zahlen und Ja-Nein-Regeln -/
+
+/-- § 19 Abs 4: Wurden bis eine Stunde nach dem Eingehen in die Tagesordnung mehr Dringlichkeitsanträge eingebracht, so sind
+    höchstens so viele davon bis Sitzungsende zu behandeln, wie es Klubs und Interessengemeinschaften gibt.
+    @key 10000212/p19/abs4 -/
+def fruehBehandelt (eingebracht klubsUndGemeinschaften : Nat) : Nat := min eingebracht klubsUndGemeinschaften
+
+/-- § 19 Abs 4 Satz 2: Die so vorgezogenen Anträge sind spätestens vier Stunden (240 Minuten) nach dem Eingehen in die
+    Tagesordnung zu behandeln.
+    @key 10000212/p19/abs4 -/
+def frueheBehandlungRechtzeitig (minutenNachEingehen : Nat) : Bool := decide (minutenNachEingehen ≤ 240)
+
+/-- § 19 Abs 6: Zuerkennung der Dringlichkeit mit zwei Dritteln der abgegebenen Stimmen.
+    @key 10000212/p19/abs6 -/
+def dringlichkeitZuerkannt (ja abgegeben : Nat) : Bool := decide (0 < abgegeben ∧ 2 * abgegeben ≤ 3 * ja ∧ ja ≤ abgegeben)
+
+/-- § 19 Abs 8: Redezeit in Minuten je Redner, über die Dringlichkeit (`sachdebatte := false`) oder über den Antrag selbst.
+    @key 10000212/p19/abs8 -/
+def redezeitDringlichkeitsantrag (sachdebatte : Bool) : Nat := if sachdebatte then 5 else 3
+
+/-- § 24 Abs 3: Die Dringlichkeitsanfrage ist spätestens vier Stunden nach dem Eingehen in die Tagesordnung zu behandeln.
+    @key 10000212/p24/abs3 -/
+def dringlicheAnfrageBeginnRechtzeitig (minutenNachEingehen : Nat) : Bool := decide (minutenNachEingehen ≤ 240)
+
+/-- § 24 Abs 5: fünf Minuten je Redner und 60 Minuten Gesamtredezeit in der Debatte.
+    @key 10000212/p24/abs5 -/
+def debatteDringlicheAnfrage : Nat × Nat := (5, 60)
+
+/-- § 24a Abs 5: Das Verlangen nach Begründung der Verweigerung ist spätestens zwei Wochen vor der Sitzung einzubringen.
+    @key 10000212/p24a/abs5 -/
+def verweigerungsbegruendungVerlangtRechtzeitig (sitzung verlangt : Datum) : Bool := decide (verlangt.toTag + 14 ≤ sitzung.toTag)
+
+/-- § 49 Abs 2: Redezeit des befragten Mitglieds je Antwort in Minuten.
+    @key 10000212/p49/abs2 -/
+def redezeitAntwortFragestunde : Nat := 5
+
+/-- § 50 Abs 2: genau eine konkrete Frage, nicht in Unterfragen geteilt.
+    @key 10000212/p50/abs2 -/
+def muendlicheFrageZulaessig (fragen : Nat) (geteilt : Bool) : Bool := fragen == 1 && !geteilt
+
+/-- § 51 Abs 2: Aufgerufen wird nur, wenn mindestens die Hälfte der Fragesteller anwesend ist; scheitert das in zwei
+    Fragestunden, gilt die Anfrage als zurückgezogen.
+    @key 10000212/p51/abs2 -/
+def fragestellerGenug (anwesend alle : Nat) : Bool := decide (0 < anwesend ∧ alle ≤ 2 * anwesend)
+
+/-- § 51 Abs 2 Satz 2: Zurückgezogen nach zwei Fragestunden ohne die nötige Anwesenheit.
+    @key 10000212/p51/abs2 -/
+def anfrageGiltAlsZurueckgezogen (fragestundenOhneAnwesenheit : Nat) : Bool := decide (2 ≤ fragestundenOhneAnwesenheit)
+
+/-- § 52 Abs 5: Die berichtigte Themenformulierung ist an dem der Aufforderung folgenden Tag, jedoch spätestens 24 Stunden vor
+    Beginn der Sitzung, zu überreichen.
+    @key 10000212/p52/abs5 -/
+def themaBerichtigungRechtzeitig (amFolgetag : Bool) (stundenVorSitzung : Nat) : Bool :=
+  amFolgetag && decide (24 ≤ stundenVorSitzung)
+
+example : fruehBehandelt 7 4 = 4 ∧ fruehBehandelt 2 4 = 2 ∧ dringlichkeitZuerkannt 24 36 = true ∧
+    dringlichkeitZuerkannt 23 36 = false ∧ dringlichkeitZuerkannt 0 0 = false ∧ redezeitDringlichkeitsantrag false = 3 ∧
+    redezeitDringlichkeitsantrag true = 5 ∧ dringlicheAnfrageBeginnRechtzeitig 240 = true ∧
+    dringlicheAnfrageBeginnRechtzeitig 241 = false ∧ debatteDringlicheAnfrage = (5, 60) := by decide
+example : verweigerungsbegruendungVerlangtRechtzeitig ⟨2026, 3, 20⟩ ⟨2026, 3, 6⟩ = true ∧
+    verweigerungsbegruendungVerlangtRechtzeitig ⟨2026, 3, 20⟩ ⟨2026, 3, 7⟩ = false := by decide +kernel
+example : redezeitAntwortFragestunde = 5 ∧ muendlicheFrageZulaessig 1 false = true ∧ muendlicheFrageZulaessig 2 false = false ∧
+    muendlicheFrageZulaessig 1 true = false ∧ fragestellerGenug 2 4 = true ∧ fragestellerGenug 1 3 = false ∧
+    fragestellerGenug 0 0 = false ∧ anfrageGiltAlsZurueckgezogen 2 = true ∧ anfrageGiltAlsZurueckgezogen 1 = false ∧
+    themaBerichtigungRechtzeitig true 24 = true ∧ themaBerichtigungRechtzeitig true 23 = false ∧
+    themaBerichtigungRechtzeitig false 24 = false ∧ frueheBehandlungRechtzeitig 240 = true ∧
+    frueheBehandlungRechtzeitig 241 = false := by decide
+
+/-- **Satz (Ränder):** Auch bei einer einzigen abgegebenen Stimme oder einem einzigen Fragesteller wird gerechnet; alle Stimmen
+    dafür genügen, mehr Ja-Stimmen als abgegebene sind keine Zuerkennung. -/
+theorem kltgo_raender :
+    dringlichkeitZuerkannt 1 1 = true ∧ dringlichkeitZuerkannt 36 36 = true ∧ dringlichkeitZuerkannt 37 36 = false ∧
+      fragestellerGenug 1 1 = true := by
+  decide
 
 end AustrianLawLean.KLTGO.Anfragen

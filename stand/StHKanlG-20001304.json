@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20001304",
+  "indizes": [
+    "8210 Heizungs- und Feuerungsanlagen"
+  ],
   "normen": [
     {
       "kurz": "StHKanlG",
@@ -80,6 +83,49 @@
       "nummer": "24",
       "dokumentnummer": "LST40028420",
       "hash": "sha256:120cc75713b54571d3c71188efe81a4f0414e2e481ad982088ded78e2a47ddd6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkHKanlG/Ueberpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "StHKanlG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20001304",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LST40028419",
+      "hash": "sha256:3af33e53642b1447bac7a7034d0e019e8278766a245d4dd131c9ca7f248bd005",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkHKanlG/Ueberpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "StHKanlG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20001304",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LST40028423",
+      "hash": "sha256:f5ef7da84550a15d22ce6cbb18b21171fbdeabb4ceb19c77d5f7699f3680e867",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkHKanlG/Ueberpruefung.lean",
+        "AustrianLawLean/Alltagsfristen/StHKanlG.lean"
+      ]
+    },
+    {
+      "kurz": "StHKanlG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20001304",
+      "art": "§",
+      "nummer": "24a",
+      "dokumentnummer": "LST40028431",
+      "hash": "sha256:1943853348c626f732811ffce71f89d4739e690a4da15a831b41e97f059c17cf",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-31",
       "dateien": [

@@ -32,10 +32,28 @@ Zitat (Wortlaut, RIS):
 
 ## Nicht modelliert
 
-* Juristische Personen und Personengesellschaften (Schlussteil der Z 11): nicht Teil dieses Moduls.
 * Die übrigen Begriffe des § 1 (zum Beispiel Drittstaat in Z 14): nicht hier. Ausländer (Z 12) ist hier nicht
   eigens definiert; es ist die Verneinung von Inländer.
 * Wohnsitz (Begriff des § 1 Abs 1 Z 11, Eingabe als Tatsache) wird nicht geprüft.
+
+## Nicht modellierte Stellen
+
+@nicht-modelliert 20003062/p1/abs1/satz1: Einleitungssatz der Begriffsbestimmungen.
+@nicht-modelliert 20003062/p1/abs1/z1: Begriff ausländische Währungen.
+@nicht-modelliert 20003062/p1/abs1/z2: Begriff Zahlungsmittel.
+@nicht-modelliert 20003062/p1/abs1/z3: Begriff ausländische Zahlungsmittel.
+@nicht-modelliert 20003062/p1/abs1/z4: Begriff Forderungen in inländischer Währung.
+@nicht-modelliert 20003062/p1/abs1/z5: Begriff Gold.
+@nicht-modelliert 20003062/p1/abs1/z6: Begriff inländische Wertpapiere.
+@nicht-modelliert 20003062/p1/abs1/z7: Begriff ausländische Wertpapiere.
+@nicht-modelliert 20003062/p1/abs1/z8: Begriff inländischer Vermögensstatus.
+@nicht-modelliert 20003062/p1/abs1/z9: Begriff Inland.
+@nicht-modelliert 20003062/p1/abs1/z10: Begriff Ausland.
+@key 20003062/p1/abs1/z11
+@key 20003062/p1/abs1/z12
+@nicht-modelliert 20003062/p1/abs1/z13: Begriff Verfügung.
+@nicht-modelliert 20003062/p1/abs1/z14: Begriff Drittstaat.
+@nicht-modelliert 20003062/p1/abs2: Grundverkehrskompetenz der Länder bleibt unberührt.
 
 ## Rechtsprechung
 
@@ -81,6 +99,29 @@ def inlaender (wohnsitzInland : Bool) (aufenthaltBeginn : Option Datum) (laenger
       else match laengerErwartet with
         | .nein => .nein
         | _ => .offen
+
+/-- § 1 Abs 1 Z 11 Satz 2 und 3: Juristische Personen, Personengesellschaften des Handelsrechts und Erwerbsgesellschaften sind
+Inländer, wenn Sitz oder Ort der Leitung im Inland liegt; Niederlassungen und Betriebe eines ausländischen Unternehmens im Inland
+gelten immer als Inländer. Ausländische Niederlassungen inländischer Unternehmen mit Leitung im Ausland sind nach Z 12 Ausländer
+(`auslaendischeNiederlassungMitLeitungImAusland`). Vor 2004 offen.
+@key 20003062/p1/abs1/z11
+@key 20003062/p1/abs1/z12 -/
+def inlaenderUnternehmen (sitzOderLeitungInland inlaendischeNiederlassungEinesAuslaenders
+    auslaendischeNiederlassungMitLeitungImAusland : Bool) (stichtag : Datum) : Wertung :=
+  if Datum.lt stichtag geltungsbeginn then .offen
+  else if inlaendischeNiederlassungEinesAuslaenders then .ja
+  else if auslaendischeNiederlassungMitLeitungImAusland then .nein
+  else AustrianLawLean.Grundlagen.Wertung.Wertung.ofBool sitzOderLeitungInland
+
+example : inlaenderUnternehmen true false false ⟨2027, 1, 1⟩ = .ja ∧ inlaenderUnternehmen false false false ⟨2027, 1, 1⟩ = .nein ∧
+    inlaenderUnternehmen false true false ⟨2027, 1, 1⟩ = .ja ∧ inlaenderUnternehmen true false true ⟨2027, 1, 1⟩ = .nein ∧
+    inlaenderUnternehmen true false false ⟨2003, 1, 1⟩ = .offen := by decide
+
+/-- Vor 2004 ist die Antwort für Unternehmen offen, am 1. Jänner 2004 nicht mehr. -/
+theorem inlaenderUnternehmen_geltungsbeginn :
+    inlaenderUnternehmen true false false ⟨2003, 12, 31⟩ = .offen ∧
+      inlaenderUnternehmen true false false ⟨2004, 1, 1⟩ = .ja := by
+  decide
 
 /-- Ausgewiesen: mit Wohnsitz im Inland ist man ab 2004 Inländer, unabhängig vom Aufenthalt. -/
 theorem inlaender_wohnsitz (aufenthalt : Option Datum) (erwartet : Wertung) {stichtag : Datum}

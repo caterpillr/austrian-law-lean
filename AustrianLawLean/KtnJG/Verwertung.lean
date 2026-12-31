@@ -35,6 +35,11 @@ mit einem Tag vor 2000 sind `offen`. Ältere Fassungen sind nicht modelliert (§
 
 ## Befunde
 
+* **Vertragsmuster und Versteigerungsbedingungen (LGBl Nr 32/2006, zuletzt LGBl Nr 51/2020).** Die Bedingungen der Anlage 3 nennen
+  in Z 8 die Kaution „bei der Bezirksverwaltungsbehörde“, in barem Geld, Sparbuch oder Garantiebrief; § 32 Abs 1 in der Fassung
+  seit 18. März 2025 verlangt den Erlag bei der Gemeinde als Sparbuch oder Bankgarantie. Die Funktionen folgen dem Gesetz.
+  Die Muster lassen den Vertrag beim Kündigungsgrund der Flächenänderung einen anderen Bruchteil festsetzen und schließen
+  weitere Kündigungs- und Auflösungsgründe aus (Punkt XI).
 * **§ 33 Abs 6 ist nach dem Wortlaut mehrdeutig.** Zwei verneinte Ausnahmen sind mit ‚oder‘ verbunden: ‚nicht in einer
   unterschiedlichen Beurteilung … § 18 Abs. 1a haben, oder die nicht ausschließlich in Verfahrensmängeln liegen‘. Wörtlich genügt
   eine der beiden, um zu versteigern; liest man ‚weder … noch‘, braucht es beide. Beruht die Versagung nur auf der
@@ -97,6 +102,15 @@ def leistungRechtzeitig (ende tag : Datum) : Wertung :=
 
 /-! ## Art der Verwertung und Versteigerung (§§ 24 bis 30) -/
 
+/-- Zugang und Postaufgabe zusammen: Ist der Zugang rechtzeitig, `ja`. Sonst ist bei einer nicht sicher verspäteten
+    Postaufgabe `offen`, ob der Postlauf mitzählt; ohne Post oder bei verspäteter Aufgabe gilt der Zugang. -/
+def postlauf (zugang : Wertung) (aufgabe : Option Wertung) : Wertung :=
+  match zugang, aufgabe with
+  | .ja, _ => .ja
+  | w, none => w
+  | w, some .nein => w
+  | _, some _ => .offen
+
 /-- § 24 Abs 1: Versteigert werden darf, wenn die Verpachtung aus freier Hand nicht zustande kommt, unzulässig ist oder nicht
     genehmigt wird.
     @key 20000013/p24/abs1 -/
@@ -145,11 +159,11 @@ def kundmachungVollstaendig (gebiet groesse dauer ortUndZeit abschuss ausrufungs
     @key 20000013/p27 -/
 def vadiumZulaessig (ausrufungspreis vadium : Nat) : Bool := decide (ausrufungspreis ≤ vadium ∧ vadium ≤ 2 * ausrufungspreis)
 
-/-- § 28 Abs 2: Zulassung als Bieter: Vadium erlegt und entweder die Voraussetzungen des § 18 Abs 1 lit b und Abs 1a oder, nur
+/-- § 28 Abs 2: Sind die Voraussetzungen für die Zulassung als Bieter erfüllt? Vadium erlegt und entweder die Voraussetzungen des § 18 Abs 1 lit b und Abs 1a oder, nur
     für Drittstaatsangehörige, die des § 18 Abs 2 letzter Satz (lit b und zusätzlich der Eignungsnachweis). Jagdgesellschaften
     und andere juristische Personen weisen zusätzlich § 18 Abs 4 bzw. Abs 3 nach (`weitere`).
     @key 20000013/p28/abs2 -/
-def alsBieterZuzulassen (vadiumErlegt jagdkarteDreiJahre ewrOderOesterreich : Bool) (wohnsitz eignungsnachweis weitere : Wertung) :
+def bieterVoraussetzungenErfuellt (vadiumErlegt jagdkarteDreiJahre ewrOderOesterreich : Bool) (wohnsitz eignungsnachweis weitere : Wertung) :
     Wertung :=
   Wertung.und (Wertung.ofBool (vadiumErlegt && jagdkarteDreiJahre)) <|
   Wertung.und (Wertung.oder wohnsitz (Wertung.und (Wertung.ofBool (!ewrOderOesterreich)) eignungsnachweis)) weitere
@@ -178,13 +192,13 @@ def gleichzeitigesAnbot (ersterEwr zweiterEwr : Bool) : Vorzug :=
     @key 20000013/p28/abs6 -/
 def ergebnislos (ausrufe : Nat) (bieterGemeldet : Bool) : Bool := decide (3 ≤ ausrufe) && !bieterGemeldet
 
-/-- § 28 Abs 8 und 9: Darf der Ersteher das Vadium zurückbekommen, ohne dass es auf die Kosten angerechnet wird? Nach
-    fristgerechtem Ersatz der Kosten und fristgerechtem Erlag des ersten Pachtzinses; `false` heißt, dass Abs 9 keinen Anspruch
-    gibt. Wer nicht zum Zug kam, bekommt es gegen Bestätigung sofort zurück.
+/-- § 28 Abs 8 und 9: Bekommt der Bieter das Vadium zurück? Wer nicht zum Zug kam, gegen Bestätigung sofort (`ja`). Der Ersteher
+    nach fristgerechtem Ersatz der Kosten und fristgerechtem Erlag des ersten Pachtzinses, ohne Anrechnung (`ja`). Sonst nennt
+    das Gesetz keine Rückgabe und keinen Verfall (`offen`).
     @key 20000013/p28/abs8/satz1
     @key 20000013/p28/abs9 -/
-def vadiumZurueck (ersteher kostenFristgerechtErsetzt ersterZinsFristgerechtErlegt angerechnetMitZustimmung : Bool) : Bool :=
-  !ersteher || (kostenFristgerechtErsetzt && ersterZinsFristgerechtErlegt && !angerechnetMitZustimmung)
+def vadiumZurueck (ersteher kostenFristgerechtErsetzt ersterZinsFristgerechtErlegt angerechnetMitZustimmung : Bool) : Wertung :=
+  if !ersteher || (kostenFristgerechtErsetzt && ersterZinsFristgerechtErlegt && !angerechnetMitZustimmung) then .ja else .offen
 
 /-- Ein Bieter, der sein Anbot auf das Meistbot ergänzt. -/
 structure Nachruecker where
@@ -236,6 +250,21 @@ def waehrendBeschwerde (genehmigt beschwerde : Bool) : Uebergangsausuebung :=
     @key 20000013/p30 -/
 def beschlussNachErgebnisloserVersteigerung (versteigerung beschluss : Datum) : Wertung :=
   behoerdenfrist versteigerung (Datum.plusTage versteigerung 14) beschluss
+
+/-! ## Pachtzins nach dem Vertragsmuster -/
+
+/-- Muster der Jagdpachtverträge (Anlage 1 und 2 zur Verordnung der Landesregierung, III Abs 2), *LGBl Nr 32/2006 in der Fassung
+LGBl Nr 51/2020*: Der erste Pachtzins ist längstens zwei Wochen nach Genehmigung des Vertrages, in der Folge innerhalb der
+ersten zwei Wochen des Jagdjahres (ab 1. Jänner), abzugsfrei zu zahlen. `genehmigt` ist der Tag der Genehmigung. -/
+def ersterPachtzinsRechtzeitig (genehmigt zahlung : Datum) : Wertung :=
+  leistungRechtzeitig (Datum.plusTage genehmigt 14) zahlung
+
+/-- Muster wie oben: Der Pachtzins der weiteren Jagdjahre ist innerhalb der ersten zwei Wochen des Jagdjahres zu zahlen. -/
+def pachtzinsRechtzeitig (jahr : Nat) (zahlung : Datum) : Wertung :=
+  leistungRechtzeitig ⟨jahr, 1, 14⟩ zahlung
+
+example : ersterPachtzinsRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 16⟩ = .ja ∧ ersterPachtzinsRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 17⟩ = .nein ∧
+    pachtzinsRechtzeitig 2027 ⟨2027, 1, 14⟩ = .ja ∧ pachtzinsRechtzeitig 2027 ⟨2027, 1, 15⟩ = .nein := by decide +kernel
 
 /-! ## Kosten und Kaution (§§ 31 und 32) -/
 
@@ -355,7 +384,7 @@ def widerspruch (f : FreieHand) : Wertung := Wertung.oder f.zinsUnverhaeltnismae
 def staatsangehoerigkeitPasst (f : FreieHand) : Bool := f.bisherigerPaechter || f.ewr
 
 /-- § 33 Abs 1 und 4 und § 18: Liegen die Voraussetzungen der freihändigen Verpachtung an diesen Bewerber vor? Die Zustimmung
-    des Beirats oder der Eigentümer und der Beschluss kommen dazu (`beschlussWirksam`). `none` vor dem 18. März 2025.
+    des Beirats oder der Eigentümer und der Beschluss kommen dazu (`zustimmungLiegtVor`). `none` vor dem 18. März 2025.
     @key 20000013/p33/abs1 -/
 def freieHandVoraussetzungen (tag : Datum) (f : FreieHand) : Option Wertung :=
   if Datum.lt tag inkrafttreten2025 then none
@@ -366,10 +395,11 @@ def freieHandVoraussetzungen (tag : Datum) (f : FreieHand) : Option Wertung :=
     Wertung.und (Wertung.oder (Wertung.ofBool (f.bisherigerPaechter || f.eigentuemerZugestimmt)) f.wohnsitzErfuellt) <|
     Wertung.ofBool (staatsangehoerigkeitPasst f)
 
-/-- § 33 Abs 2 und VwGH Ro 2022/03/0054: Ist der Beschluss des Gemeinderats auf freihändige Verpachtung wirksam, was die
-    Zustimmung betrifft? Ohne lit c braucht es den Jagdverwaltungsbeirat.
+/-- § 33 Abs 2 und VwGH Ro 2022/03/0054: Liegt die Zustimmung vor, die der Beschluss des Gemeinderats auf freihändige
+    Verpachtung braucht? Ohne lit c die des Jagdverwaltungsbeirats, bei lit c die der Eigentümer. Weitere Voraussetzungen des
+    Beschlusses prüft die Funktion nicht.
     @key 20000013/p33/abs2 -/
-def beschlussWirksam (nachLitC beiratZugestimmt eigentuemerZugestimmt : Bool) : Bool :=
+def zustimmungLiegtVor (nachLitC beiratZugestimmt eigentuemerZugestimmt : Bool) : Bool :=
   if nachLitC then eigentuemerZugestimmt else beiratZugestimmt
 
 /-- Ausgewiesene Entfaltung von § 33 Abs 1: Für den bisherigen Pächter ändert die Zustimmung der Eigentümer an den
@@ -395,16 +425,20 @@ def bvbGenehmigungNoetig (nachLitC : Bool) : Bool := !nachLitC
     Beschluss braucht die Genehmigung der Bezirksverwaltungsbehörde; bei lit c braucht es weder den Beirat noch die Genehmigung.
     @key 20000013/p33/abs5 -/
 theorem ktnjg_zwei_wege (beirat eigentuemer : Bool) :
-    beschlussWirksam false beirat eigentuemer = beirat ∧ bvbGenehmigungNoetig false = true ∧
-    beschlussWirksam true beirat eigentuemer = eigentuemer ∧ bvbGenehmigungNoetig true = false := by
-  simp [beschlussWirksam, bvbGenehmigungNoetig]
+    zustimmungLiegtVor false beirat eigentuemer = beirat ∧ bvbGenehmigungNoetig false = true ∧
+    zustimmungLiegtVor true beirat eigentuemer = eigentuemer ∧ bvbGenehmigungNoetig true = false := by
+  simp [zustimmungLiegtVor, bvbGenehmigungNoetig]
 
-/-- § 33 Abs 5: Sind Einwendungen der Eigentümer binnen zwei Wochen nach Anschlag rechtzeitig (`eingang` beim Gemeindeamt)?
-    Vor dem 18. März 2025 `offen`; das Frühjahr 2020 (COVID-19-VwBG) fällt damit nicht in diese Fassung.
+/-- § 33 Abs 5: Sind Einwendungen der Eigentümer binnen zwei Wochen nach Anschlag rechtzeitig? `eingang` ist der Tag des
+    Einlangens beim Gemeindeamt, `aufgabePost` der Tag der Postaufgabe, falls mit der Post gesendet wurde. Ging das Schreiben
+    rechtzeitig ein, `ja`. Wurde es rechtzeitig aufgegeben und kam zu spät an, ist `offen`: Ob der Postlauf nicht mitzählt (§ 33
+    Abs 3 AVG), sagt das Gesetz nicht. Vor dem 18. März 2025 `offen`; das Frühjahr 2020 (COVID-19-VwBG) fällt damit nicht in
+    diese Fassung.
     @key 20000013/p33/abs5 -/
-def einwendungRechtzeitig (anschlag eingang : Datum) : Wertung :=
+def einwendungRechtzeitig (anschlag eingang : Datum) (aufgabePost : Option Datum := none) : Wertung :=
   if Datum.lt anschlag inkrafttreten2025 then .offen else
-  antragsfrist anschlag (Datum.plusTage anschlag 14) eingang
+  let ende := Datum.plusTage anschlag 14
+  postlauf (antragsfrist anschlag ende eingang) (aufgabePost.map (antragsfrist anschlag ende))
 
 /-- § 33 Abs 5 letzter Satz: Beschwerde gegen die Genehmigung steht nur Eigentümern zu, die fristgerecht Einwendungen erhoben
     haben.
@@ -543,8 +577,9 @@ def abrechnungRechtzeitig (jahr : Nat) (auflage : Datum) : Wertung :=
 
 /-- § 35 Abs 3: Die Abrechnung liegt zwei Wochen auf; Beschwerden sind binnen zwei Wochen ab der Kundmachung einzubringen.
     @key 20000013/p35/abs3 -/
-def beschwerdeRechtzeitig (kundmachung eingang : Datum) : Wertung :=
-  antragsfrist kundmachung (Datum.plusTage kundmachung 14) eingang
+def beschwerdeRechtzeitig (kundmachung eingang : Datum) (aufgabePost : Option Datum := none) : Wertung :=
+  let ende := Datum.plusTage kundmachung 14
+  postlauf (antragsfrist kundmachung ende eingang) (aufgabePost.map (antragsfrist kundmachung ende))
 
 /-- § 35 Abs 5: Beträge zur Deckung eines Abgangs sind binnen zwei Wochen ab der Mitteilung einzuzahlen.
     @key 20000013/p35/abs5 -/
@@ -593,18 +628,19 @@ example : kundmachungVollstaendig true true true true true true true = true ∧
     kundmachungVollstaendig true true true true false true true = false := by decide
 example : vadiumZulaessig 100000 100000 = true ∧ vadiumZulaessig 100000 200000 = true ∧ vadiumZulaessig 100000 200001 = false ∧
     vadiumZulaessig 100000 99999 = false := by decide
-example : alsBieterZuzulassen true true true .ja .nein .ja = .ja ∧ alsBieterZuzulassen true false true .ja .ja .ja = .nein ∧
-    alsBieterZuzulassen false true true .ja .ja .ja = .nein ∧ alsBieterZuzulassen true true true .nein .ja .ja = .nein ∧
-    alsBieterZuzulassen true true false .nein .ja .ja = .ja ∧ alsBieterZuzulassen true true false .nein .nein .ja = .nein ∧
-    alsBieterZuzulassen true true true .offen .nein .ja = .offen ∧ alsBieterZuzulassen true true true .ja .nein .nein = .nein := by
+example : bieterVoraussetzungenErfuellt true true true .ja .nein .ja = .ja ∧ bieterVoraussetzungenErfuellt true false true .ja .ja .ja = .nein ∧
+    bieterVoraussetzungenErfuellt false true true .ja .ja .ja = .nein ∧ bieterVoraussetzungenErfuellt true true true .nein .ja .ja = .nein ∧
+    bieterVoraussetzungenErfuellt true true false .nein .ja .ja = .ja ∧ bieterVoraussetzungenErfuellt true true false .nein .nein .ja = .nein ∧
+    bieterVoraussetzungenErfuellt true true true .offen .nein .ja = .offen ∧ bieterVoraussetzungenErfuellt true true true .ja .nein .nein = .nein := by
   decide
 example : zuSchliessen 5 false = true ∧ zuSchliessen 4 false = false ∧ zuSchliessen 9 true = false ∧
     ergebnislos 3 false = true ∧ ergebnislos 2 false = false := by decide
 example : gleichzeitigesAnbot true false = .erster ∧ gleichzeitigesAnbot false true = .zweiter ∧
     gleichzeitigesAnbot true true = .los ∧ vorrang ⟨200, false⟩ ⟨100, true⟩ = .erster ∧
     vorrang ⟨100, true⟩ ⟨200, false⟩ = .zweiter ∧ vorrang ⟨100, false⟩ ⟨100, true⟩ = .zweiter := by decide
-example : vadiumZurueck false false false false = true ∧ vadiumZurueck true true true false = true ∧
-    vadiumZurueck true true true true = false ∧ vadiumZurueck true true false false = false := by decide
+example : vadiumZurueck false false false false = .ja ∧ vadiumZurueck true true true false = .ja ∧
+    vadiumZurueck true true true true = .offen ∧ vadiumZurueck true true false false = .offen ∧
+    vadiumZurueck true false true false = .offen := by decide
 example : neuerlichZuVersteigern [.nein, .nein] = some .ja ∧ neuerlichZuVersteigern [.nein, .ja] = some .nein ∧
     neuerlichZuVersteigern [.nein, .offen] = some .offen ∧ neuerlichZuVersteigern [] = none := by decide
 example : zuschlagZuGenehmigen .ja .ja = .ja ∧ zuschlagZuGenehmigen .ja .nein = .nein ∧
@@ -650,7 +686,7 @@ example : zustimmendeAusWiderspruechen true 3 1 = some 2 ∧ zustimmendeAusWider
     zustimmendeAusWiderspruechen true 3 4 = none ∧ zustimmendeAusWiderspruechen true 3 3 = some 0 ∧ eigentuemerZustimmung ⟨0, 0, 1, 0⟩ = none ∧
     eigentuemerZustimmung ⟨1, 2, 1, 1⟩ = none := by decide
 example : 2 * 3 ≤ 3 * 2 ∧ 2 * 300 ≤ 3 * 200 := koepfe_und_flaeche ⟨3, 2, 300, 200⟩ (by decide)
-example : beschlussWirksam false false true = false ∧ beschlussWirksam true false true = true ∧
+example : zustimmungLiegtVor false false true = false ∧ zustimmungLiegtVor true false true = true ∧
     bvbGenehmigungNoetig true = false ∧ bvbGenehmigungNoetig false = true ∧ gegenFreieHandBeschlossen false 3 3 = none ∧
     gegenFreieHandBeschlossen true 0 0 = none := by decide
 example : einwendungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ = .ja ∧ einwendungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ = .nein ∧
@@ -709,6 +745,15 @@ example : freieHandVoraussetzungen ⟨2027, 1, 1⟩ { musterFreieHand with bishe
 example : verwalterZuBestaetigen ⟨2027, 1, 10⟩ { Pacht.musterBewerber with wohnsitzErmoeglicht := .nein } .ja = some .nein := by
   decide +kernel
 example : verfallsgrenze ⟨2021, 1, 23⟩ = some 500 := by decide
+
+/- Postaufgabe am letzten Tag, Zugang danach: offen. Aufgabe danach: zu spät. -/
+example : einwendungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 18⟩ (some ⟨2027, 3, 15⟩) = .offen ∧
+    einwendungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 18⟩ (some ⟨2027, 3, 16⟩) = .nein ∧
+    einwendungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ (some ⟨2027, 3, 12⟩) = .ja ∧
+    beschwerdeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 18⟩ (some ⟨2027, 3, 15⟩) = .offen ∧
+    beschwerdeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 18⟩ (some ⟨2027, 3, 16⟩) = .nein := by decide +kernel
+example : postlauf .offen none = .offen ∧ postlauf .offen (some .nein) = .offen ∧ postlauf .nein (some .offen) = .offen ∧
+    postlauf .ja (some .nein) = .ja := by decide
 
 /- Vor der modellierten Fassung wird nicht gerechnet. -/
 example : leistungRechtzeitig ⟨1999, 3, 1⟩ ⟨1999, 3, 1⟩ = .offen ∧ rechtzeitigKundgemacht ⟨1999, 6, 15⟩ ⟨1999, 4, 1⟩ = .offen ∧

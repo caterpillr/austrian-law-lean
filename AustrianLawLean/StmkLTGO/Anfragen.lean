@@ -67,6 +67,41 @@ Landesverwaltungsgerichten (Stand 31. Dezember 2026) ergab keinen Rechtssatz zu 
   § 71 Abs 2, 3 und 5 und die Auswahl zwischen mehreren Verlangen.
 * § 30 Abs 3 bis 5; § 31 Abs 1a bis 9; § 64 Abs 1.
 
+## Nicht modellierte Stellen
+
+@nicht-modelliert 20000230/p31/abs1a: Bestellung und Stellung des Rechtsbeistandes.
+@nicht-modelliert 20000230/p31/abs1b: Konstituierung „unverzüglich“ und Vorsitz.
+@nicht-modelliert 20000230/p31/abs2: Mitwirkungspflicht von Behörden und Rechtsträgern.
+@nicht-modelliert 20000230/p31/abs3: Rechtshilfe von Gerichten und Behörden.
+@nicht-modelliert 20000230/p31/abs4: Beweisverfahren.
+@nicht-modelliert 20000230/p31/abs6: Öffentlichkeit bei Vernehmungen.
+@nicht-modelliert 20000230/p31/abs7: Vertraulichkeit von Sitzungen.
+@nicht-modelliert 20000230/p31/abs8: Verfahrensordnung.
+@nicht-modelliert 20000230/p31/abs9: Behandlung des Berichts.
+@nicht-modelliert 20000230/p40/abs1: Vorschläge für die Tagesordnung.
+@nicht-modelliert 20000230/p40/abs2: Verkündung der nächsten Sitzung und Einwendungen.
+@nicht-modelliert 20000230/p40/abs3: Wahlen auf die Tagesordnung.
+@nicht-modelliert 20000230/p40/abs4: Festlegung nach Vertagung.
+@nicht-modelliert 20000230/p40/abs5: Zeitpunkt der Einwendungen („sogleich“).
+@nicht-modelliert 20000230/p57/abs5: Ermessen des Präsidenten über die Gesamtredezeit.
+@nicht-modelliert 20000230/p57/abs6: Tagesordnungspunkte ohne Redezeitbeschränkung.
+@nicht-modelliert 20000230/p57/abs7: Wortmeldung zur Verlesung des Antragstextes.
+@nicht-modelliert 20000230/p64/abs1: Fragerecht an Präsidenten und Obleute; Frist in Abs 2.
+@nicht-modelliert 20000230/p67/abs6: Antrag auf Kenntnisnahme.
+@nicht-modelliert 20000230/p68/abs3: Entschließungsanträge in der Wechselrede.
+@nicht-modelliert 20000230/p69/abs3: eine Frage, nicht geteilt; rechnet `befragungZulaessig`.
+@nicht-modelliert 20000230/p69/abs5: Rückzug bis zum Aufruf.
+@nicht-modelliert 20000230/p69/abs7: Reihung nach Einlangen.
+@nicht-modelliert 20000230/p69/abs8: mündliche Wiederholung der Frage.
+@nicht-modelliert 20000230/p71/abs2: Übermittlung an die Regierungsmitglieder.
+@nicht-modelliert 20000230/p71/abs3: Zweck der Aktuellen Stunde.
+
+@nicht-modelliert 20000230/p30@LST40027897/abs3: Einladung von Auskunftspersonen nach Ermessen.
+@nicht-modelliert 20000230/p30@LST40027897/abs3a: Videozuschaltung nach Beschluss des Ausschusses; Aufzeichnungsverbot und Vertraulichkeit.
+@nicht-modelliert 20000230/p30@LST40027897/abs4: wer einlädt.
+@nicht-modelliert 20000230/p30@LST40027897/abs5: Kostenersatz der Sachverständigen ohne Betrag.
+@nicht-modelliert 20000230/p33@LST40027900/abs3: Schluss der Aussprache nach Ermessen.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -84,17 +119,21 @@ open AustrianLawLean.Landtag.Fristen
 /-- Beginn der Fassungen der §§ 64 und 66. -/
 def giltAb2005 : Datum := ⟨2005, 10, 25⟩
 
-/-- § 66 Abs 1: mit dem Fragesteller wenigstens zwei Unterschriften. -/
+/-- § 66 Abs 1: mit dem Fragesteller wenigstens zwei Unterschriften.
+    @key 20000230/p66/abs1 -/
 def anfrageFoermlich (unterschriften : Nat) : Bool := decide (2 ≤ unterschriften)
 
-/-- §§ 64 Abs 2 und 66 Abs 3: Kam die schriftliche Antwort am `eingang` innerhalb von zwei Monaten nach der Einbringung? -/
+/-- §§ 64 Abs 2 und 66 Abs 3: Kam die schriftliche Antwort am `eingang` innerhalb von zwei Monaten nach der Einbringung?
+    @key 20000230/p64/abs2
+    @key 20000230/p66/abs3 -/
 def antwortRechtzeitig (eingebracht eingang : Datum) : Option Wertung :=
   if giltAb2005.le eingebracht then some (rechtzeitig (eingebracht.plusMonate 2).toTag eingang.toTag) else none
 
-/-- § 66 Abs 2 (der Satz danach entfaltet nur diese Definition): Rückzug nur bis zum Einlangen der Beantwortung. -/
+/-- § 66 Abs 2 (der Satz danach entfaltet nur diese Definition): Rückzug nur bis zum Einlangen der Beantwortung.
+    @key 20000230/p66/abs2 -/
 def ruecknahmeMoeglich (antwortEingelangt : Bool) : Bool := !antwortEingelangt
 
-theorem ruecknahme_nach_antwort_nicht : ruecknahmeMoeglich true = false ∧ ruecknahmeMoeglich false = true := by decide
+theorem ruecknahme_nur_bis_zur_antwort : ruecknahmeMoeglich true = false ∧ ruecknahmeMoeglich false = true := by decide
 
 /-! ## Besprechung der Antwort (§ 67) -/
 
@@ -104,7 +143,8 @@ def giltAb67 : Datum := ⟨2021, 5, 26⟩
 /-- Zwischen einer früheren und einer späteren Lesart des letzten Tages: davor `ja`, danach `nein`, dazwischen `offen`. -/
 def zwischen (streng weit tag : Tag) : Wertung := if tag ≤ streng then .ja else if tag ≤ weit then .offen else .nein
 
-/-- § 67 Abs 2: binnen fünf Werktagen ab der Veröffentlichung der Antwort; streng zählt der Samstag, weit nicht. -/
+/-- § 67 Abs 2: binnen fünf Werktagen ab der Veröffentlichung der Antwort; streng zählt der Samstag, weit nicht.
+    @key 20000230/p67/abs2 -/
 def besprechungRechtzeitig (veroeffentlicht verlangt : Datum) : Option Wertung :=
   if giltAb67.le veroeffentlicht then
     some (zwischen (werktagNachMitSamstag 5 veroeffentlicht.toTag) (werktagNach 5 veroeffentlicht.toTag) verlangt.toTag)
@@ -119,41 +159,52 @@ def dritterWerktagVorher (sitzung tag : Datum) (minute : Nat) : Wertung :=
   else .nein
 
 /-- § 67 Abs 3: Wird das Verlangen schon zu Beginn der nächstfolgenden Sitzung behandelt (`ja`) oder erst zu Beginn der
-    darauffolgenden (`nein`)? -/
+    darauffolgenden (`nein`)?
+    @key 20000230/p67/abs3 -/
 def inNaechsterSitzung (sitzung tag : Datum) (minute : Nat) : Option Wertung :=
   if giltAb67.le sitzung then some (dritterWerktagVorher sitzung tag minute) else none
 
-/-- § 67 Abs 4: höchstens zwei Verlangen je Abgeordneter und Sitzung. -/
+/-- § 67 Abs 4: höchstens zwei Verlangen je Abgeordneter und Sitzung.
+    @key 20000230/p67/abs4 -/
 def besprechungUnterstuetzbar (schon : Nat) : Bool := decide (schon < 2)
 
-/-- § 67 Abs 5: Redezeiten in Minuten: Eröffnung zehn, je Klub fünf, Regierung zehn. -/
+/-- § 67 Abs 5: Redezeiten in Minuten: Eröffnung zehn, je Klub fünf, Regierung zehn.
+    @key 20000230/p67/abs5 -/
 def besprechungEroeffnung : Nat := 10
 def besprechungJeKlub : Nat := 5
 def besprechungRegierung : Nat := 10
 
 /-! ## Dringliche Anfrage (§ 68) und Befragung (§ 69) -/
 
-/-- § 68 Abs 1: von mindestens zwei Abgeordneten vor Beginn der Sitzung eingebracht. -/
+/-- § 68 Abs 1: von mindestens zwei Abgeordneten vor Beginn der Sitzung eingebracht.
+    @key 20000230/p68/abs1 -/
 def dringlicheZulaessig (abgeordnete : Nat) (vorSitzungsbeginn : Bool) : Bool :=
   decide (2 ≤ abgeordnete) && vorSitzungsbeginn
 
-/-- § 68 Abs 2: Die Behandlung muss spätestens um 16 Uhr (Minute 960) beginnen. -/
+/-- § 68 Abs 2: Die Behandlung muss spätestens um 16 Uhr (Minute 960) beginnen.
+    @key 20000230/p68/abs2 -/
 def behandlungsbeginnRechtzeitig (minute : Nat) : Bool := decide (minute ≤ 960)
 
-/-- § 68 Abs 4 und 5: höchstens zwei dringliche Anfragen je Abgeordneter und Sitzung; 20 Minuten Begründung, 30 Antwort. -/
+/-- § 68 Abs 4 und 5: höchstens zwei dringliche Anfragen je Abgeordneter und Sitzung; 20 Minuten Begründung, 30 Antwort.
+    @key 20000230/p68/abs4
+    @key 20000230/p68/abs5 -/
 def weitereDringliche (schon : Nat) : Bool := decide (schon < 2)
 def dringlicheBegruendung : Nat := 20
 def dringlicheBeantwortung : Nat := 30
 
-/-- § 69 Abs 1: nicht in Sondersitzungen, je Klub eine Anfrage je Sitzung; Abs 3: nur eine Frage, nicht geteilt. -/
+/-- § 69 Abs 1: nicht in Sondersitzungen, je Klub eine Anfrage je Sitzung; Abs 3: nur eine Frage, nicht geteilt.
+    @key 20000230/p69/abs1 -/
 def befragungZulaessig (sondersitzung : Bool) (schonVomKlub fragen : Nat) : Bool :=
   !sondersitzung && schonVomKlub == 0 && decide (fragen ≤ 1)
 
-/-- § 69 Abs 6: Einbringung bis 12 Uhr des dritten Werktages vor der Sitzung. -/
+/-- § 69 Abs 6: Einbringung bis 12 Uhr des dritten Werktages vor der Sitzung.
+    @key 20000230/p69/abs6 -/
 def befragungEingebracht (sitzung tag : Datum) (minute : Nat) : Option Wertung :=
   if (⟨2025, 8, 29⟩ : Datum).le sitzung then some (dritterWerktagVorher sitzung tag minute) else none
 
-/-- § 69 Abs 1 und 2: Minuten für Begründung und Antwort. -/
+/-- § 69 Abs 1 und 2: Minuten für Begründung und Antwort.
+    @key 20000230/p69/abs1
+    @key 20000230/p69/abs2 -/
 def befragungBegruendung : Nat := 2
 def befragungAntwort : Nat := 5
 
@@ -166,7 +217,8 @@ def giltAb2021 : Datum := ⟨2021, 5, 26⟩
     Werktag vor der Ausschusssitzung“ schriftlich verlangt und seit mehr als sechs Monaten keine stattgefunden hat
     (`seitMehrAlsSechsMonaten`). Ob der Samstag zählt, ist offen. Angenommen ist, dass ein Mitglied des Ausschusses schriftlich
     verlangt; beides prüft die Funktion nicht. `nein` heißt nur: keine Pflicht nach Z 2. Die Pflicht nach Z 1 (Beschluss des
-    Ausschusses) bleibt davon unberührt. -/
+    Ausschusses) bleibt davon unberührt.
+    @key 20000230/p33@LST40027900/abs1 -/
 def ausspracheAufVerlangen (seitMehrAlsSechsMonaten : Bool) (sitzung verlangt : Datum) : Option Wertung :=
   if giltAb2021.le sitzung then
     some (Wertung.und (Wertung.ofBool seitMehrAlsSechsMonaten)
@@ -176,7 +228,8 @@ def ausspracheAufVerlangen (seitMehrAlsSechsMonaten : Bool) (sitzung verlangt : 
 /-- § 40 Abs 6: Auf Verlangen eines Fünftels der Mitglieder oder der Landesregierung ist der Landtag „binnen fünf Werktagen
     einzuberufen“; `einberufen` ist der Tag der Einberufung. Angenommen ist, dass das Verlangen vom Fünftel oder von der
     Landesregierung stammt. Dieselbe Frist gilt „ferner im Falle des Ausscheidens eines oder mehrerer Mitglieder der
-    Landesregierung“; dann ist `verlangt` der Tag des Ausscheidens (Lesart: die Frist läuft ab diesem Tag). -/
+    Landesregierung“; dann ist `verlangt` der Tag des Ausscheidens (Lesart: die Frist läuft ab diesem Tag).
+    @key 20000230/p40/abs6 -/
 def einberufungRechtzeitig (verlangt einberufen : Datum) : Option Wertung :=
   if (⟨2018, 2, 1⟩ : Datum).le verlangt then
     some (zwischen (werktagNachMitSamstag 5 verlangt.toTag) (werktagNach 5 verlangt.toTag) einberufen.toTag)
@@ -192,18 +245,21 @@ example : einberufungRechtzeitig ⟨2026, 3, 25⟩ ⟨2026, 3, 31⟩ = some .ja 
 
 /-! ## Aktuelle Stunde (§ 71) -/
 
-/-- § 71 Abs 1: nicht in Sondersitzungen, unterfertigt von zwei Abgeordneten des Klubs, je Klub einmal je ordentlicher Tagung. -/
+/-- § 71 Abs 1: nicht in Sondersitzungen, unterfertigt von zwei Abgeordneten des Klubs, je Klub einmal je ordentlicher Tagung.
+    @key 20000230/p71/abs1 -/
 def aktuelleStundeZulaessig (sondersitzung : Bool) (unterschriftenDesKlubs schonInTagung : Nat) : Bool :=
   !sondersitzung && decide (2 ≤ unterschriftenDesKlubs) && schonInTagung == 0
 
-/-- § 71 Abs 1: spätestens 24 Stunden vor der Sitzung, Samstage, Sonntage und Feiertage nicht eingerechnet. -/
+/-- § 71 Abs 1: spätestens 24 Stunden vor der Sitzung, Samstage, Sonntage und Feiertage nicht eingerechnet.
+    @key 20000230/p71/abs1 -/
 def aktuelleStundeRechtzeitig (sitzung : Datum) (beginn : Nat) (tag : Datum) (minute : Nat) : Option Bool :=
   if (⟨2025, 8, 29⟩ : Datum).le sitzung && !arbeitsfrei sitzung.toTag then
     let letzter := werktagVor 1 sitzung.toTag
     some (decide (tag.toTag < letzter) || (tag.toTag == letzter && decide (minute ≤ beginn)))
   else none
 
-/-- § 71 Abs 4: 60 Minuten, dazu 30, wenn der Präsident verlängert, dazu die Regierungsredezeit über 15 Minuten. -/
+/-- § 71 Abs 4: 60 Minuten, dazu 30, wenn der Präsident verlängert, dazu die Regierungsredezeit über 15 Minuten.
+    @key 20000230/p71/abs4 -/
 def aktuelleStundeDauer (verlaengert : Bool) (regierung : Nat) : Nat :=
   60 + (if verlaengert then 30 else 0) + (regierung - 15)
 
@@ -216,14 +272,16 @@ theorem aktuelle_stunde_verlaengert_nie_kuerzer (v : Bool) (r : Nat) : 60 ≤ ak
 
 /-! ## Urlaub, Ausschüsse, Untersuchungsausschuss, Redezeit (§§ 9, 30, 31, 57) -/
 
-/-- Wer über den Urlaub eines Abgeordneten entscheidet (§ 9 Abs 1). -/
+/-- Wer über den Urlaub eines Abgeordneten entscheidet (§ 9 Abs 1).
+    @key 20000230/p9@LST40020252/abs1 -/
 inductive Urlaubsorgan where
   | praesident
   | landtag
   deriving DecidableEq, Repr
 
 /-- § 9 Abs 1: bis zu einem Monat der Präsident, darüber bis drei Monate der Landtag, mehr ist nicht vorgesehen (`none`).
-    `beginn` und `ende` sind der erste und der letzte Tag. -/
+    `beginn` und `ende` sind der erste und der letzte Tag.
+    @key 20000230/p9@LST40020252/abs1 -/
 def urlaubsorgan (beginn ende : Datum) : Option Urlaubsorgan :=
   if (⟨2016, 8, 19⟩ : Datum).le beginn && beginn.le ende then
     if ende.toTag < (beginn.plusMonate 1).toTag then some .praesident
@@ -232,35 +290,43 @@ def urlaubsorgan (beginn ende : Datum) : Option Urlaubsorgan :=
   else none
 
 /-- § 30 Abs 1: Die Landesregierung kommt binnen drei Monaten nach dem Ausschussbeschluss nach (Stellungnahme oder
-    Zwischenbericht). -/
+    Zwischenbericht).
+    @key 20000230/p30@LST40027897/abs1 -/
 def regierungsantwortRechtzeitig (beschluss eingang : Datum) : Option Wertung :=
   if giltAb2021.le beschluss then some (rechtzeitig (beschluss.plusMonate 3).toTag eingang.toTag) else none
 
-/-- § 30 Abs 2: Die dem Landesrechnungshof gesetzte Frist beträgt mindestens einen Monat. -/
+/-- § 30 Abs 2: Die dem Landesrechnungshof gesetzte Frist beträgt mindestens einen Monat.
+    @key 20000230/p30@LST40027897/abs2 -/
 def rechnungshofFristAusreichend (ersuchen fristende : Datum) : Option Bool :=
   if giltAb2021.le ersuchen then some (decide ((ersuchen.plusMonate 1).toTag ≤ fristende.toTag)) else none
 
 /-- § 31 Abs 10: Ende des Untersuchungsausschusses: zwölf Monate nach der Konstituierung, mit der Verlängerung 15. Vorzeitig
     beendet wird er durch Antrag; dafür gibt es hier keinen Tag. Die Verlängerung um drei Monate setzt am Ende nach zwölf
-    Monaten an. -/
+    Monaten an.
+    @key 20000230/p31/abs10 -/
 def untersuchungsausschussEnde (konstituiert : Datum) (verlaengert : Bool) : Option Datum :=
   if giltAb2021.le konstituiert then
     some (if verlaengert then (konstituiert.plusMonate 12).plusMonate 3 else konstituiert.plusMonate 12)
   else none
 
-/-- § 31 Abs 11 Satz 1: Bericht spätestens vier Monate vor Ablauf der Gesetzgebungsperiode. -/
+/-- § 31 Abs 11 Satz 1: Bericht spätestens vier Monate vor Ablauf der Gesetzgebungsperiode.
+    @key 20000230/p31/abs11 -/
 def berichtRechtzeitig (vorzeitigAufgeloest : Bool) (periodenende bericht : Datum) : Option Wertung :=
   if giltAb2021.le bericht && !vorzeitigAufgeloest then some (monateVorher periodenende 4 bericht) else none
 
 /-- § 31 Abs 11 Satz 2: Bei vorzeitiger Auflösung muss der Landtag den Bericht spätestens eine Woche nach der Sitzung mit dem
-    Auflösungsbeschluss behandeln können; `behandlungsTag` ist der Tag, an dem er das nach dem Einlangen des Berichtes kann. -/
+    Auflösungsbeschluss behandeln können; `behandlungsTag` ist der Tag, an dem er das nach dem Einlangen des Berichtes kann.
+    @key 20000230/p31/abs11 -/
 def berichtBeiAufloesungRechtzeitig (aufloesungsSitzung behandlungsTag : Datum) : Option Wertung :=
   if giltAb2021.le aufloesungsSitzung then some (rechtzeitig (aufloesungsSitzung.toTag + 7) behandlungsTag.toTag) else none
 
-/-- § 57 Abs 1 und 2: höchstens zehn Minuten je Wortmeldung, für die Generalrede zum Landesbudget je Klub 30. -/
+/-- § 57 Abs 1 und 2: höchstens zehn Minuten je Wortmeldung, für die Generalrede zum Landesbudget je Klub 30.
+    @key 20000230/p57/abs1
+    @key 20000230/p57/abs2 -/
 def redezeitHoechstens (generalredeBudget : Bool) : Nat := if generalredeBudget then 30 else 10
 
-/-- § 57 Abs 3: Die Gesamtredezeit eines Klubs darf je Sitzung 15 Minuten nicht unterschreiten. -/
+/-- § 57 Abs 3: Die Gesamtredezeit eines Klubs darf je Sitzung 15 Minuten nicht unterschreiten.
+    @key 20000230/p57/abs3 -/
 def tabelleZulaessigFuerKlub (minuten : Nat) : Bool := decide (15 ≤ minuten)
 
 /-! ## Beispiele -/
@@ -318,5 +384,57 @@ example : berichtBeiAufloesungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 3, 10⟩ = s
     berichtBeiAufloesungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 3, 11⟩ = some .nein := by decide +kernel
 example : redezeitHoechstens true = 30 ∧ redezeitHoechstens false = 10 ∧ tabelleZulaessigFuerKlub 15 = true ∧
     tabelleZulaessigFuerKlub 14 = false := by decide
+
+/-! ## Weitere Zahlen und Ja-Nein-Regeln -/
+
+/-- § 31 Abs 1: Ein Untersuchungsausschuss ist auf schriftlichen Antrag eines Drittels der Mitglieder einzusetzen.
+    @key 20000230/p31/abs1 -/
+def untersuchungsausschussEinzusetzen (antragsteller mitglieder : Nat) : Bool := decide (0 < mitglieder ∧ mitglieder ≤ 3 * antragsteller)
+
+/-- § 31 Abs 5: Falsche Beweisaussagen und Beweismittelfälschung vor dem Untersuchungsausschuss sind wie vor Gericht strafbar.
+    @key 20000230/p31/abs5 -/
+def aussageWieVorGericht (vorUntersuchungsausschuss : Bool) : Wertung := if vorUntersuchungsausschuss then .ja else .offen
+
+/-- § 57 Abs 4: Der Vorschlag der Präsidialkonferenz hat sich an einer Mehrheit zu orientieren, deren Klubobleute zumindest zwei
+    Drittel der Mehrheitsverhältnisse abbilden.
+    @key 20000230/p57/abs4 -/
+def redezeitVorschlagAnzustreben (vertreteneStimmen allerStimmen : Nat) : Bool :=
+  decide (0 < allerStimmen ∧ 2 * allerStimmen ≤ 3 * vertreteneStimmen)
+
+/-- § 67 Abs 1: Jede und jeder Abgeordnete kann die Besprechung der Anfragebeantwortung verlangen.
+    @key 20000230/p67/abs1 -/
+def besprechungVerlangbar (abgeordnet : Bool) : Bool := abgeordnet
+
+/-- § 69 Abs 4: höchstens eine Zusatzfrage, im unmittelbaren Zusammenhang mit der Hauptfrage.
+    @key 20000230/p69/abs4 -/
+def zusatzfrageZulaessig (schonGestellt : Nat) (zusammenhang : Bool) : Bool := schonGestellt == 0 && zusammenhang
+
+/-- § 71 Abs 5: Sind mehrere Regierungsmitglieder bezeichnet, hat jedes höchstens fünf Minuten für die Stellungnahme.
+    @key 20000230/p71/abs5 -/
+def stellungnahmeMinutenJeMitglied (mehrereBezeichnet : Bool) : Option Nat := if mehrereBezeichnet then some 5 else none
+
+example : untersuchungsausschussEinzusetzen 16 48 = true ∧ untersuchungsausschussEinzusetzen 15 48 = false ∧
+    untersuchungsausschussEinzusetzen 0 0 = false ∧ aussageWieVorGericht true = .ja ∧ aussageWieVorGericht false = .offen ∧
+    redezeitVorschlagAnzustreben 32 48 = true ∧ redezeitVorschlagAnzustreben 31 48 = false ∧ redezeitVorschlagAnzustreben 0 0 = false ∧
+    besprechungVerlangbar true = true ∧ besprechungVerlangbar false = false ∧ zusatzfrageZulaessig 0 true = true ∧
+    zusatzfrageZulaessig 1 true = false ∧ zusatzfrageZulaessig 0 false = false ∧ stellungnahmeMinutenJeMitglied true = some 5 ∧
+    stellungnahmeMinutenJeMitglied false = none := by decide
+
+/-- § 9 Abs 2: Ohne Urlaub entschuldigt nur eine Krankheit die Abwesenheit.
+    @key 20000230/p9@LST40020252/abs2 -/
+def abwesenheitEntschuldigt (urlaubErteilt krank : Bool) : Bool := urlaubErteilt || krank
+
+/-- § 33 Abs 2: In der Aussprache sind nur Anträge zur Geschäftsbehandlung zulässig.
+    @key 20000230/p33@LST40027900/abs2 -/
+def antragInAusspracheZulaessig (zurGeschaeftsbehandlung : Bool) : Bool := zurGeschaeftsbehandlung
+
+example : abwesenheitEntschuldigt false true = true ∧ abwesenheitEntschuldigt true false = true ∧
+    abwesenheitEntschuldigt false false = false ∧ antragInAusspracheZulaessig true = true ∧
+    antragInAusspracheZulaessig false = false := by decide
+
+/-- **Satz (Ränder):** Bei einem einzigen Mitglied oder einer einzigen Stimme wird gerechnet. -/
+theorem stmk_ltgo_raender :
+    untersuchungsausschussEinzusetzen 1 1 = true ∧ redezeitVorschlagAnzustreben 1 1 = true := by
+  decide
 
 end AustrianLawLean.StmkLTGO.Anfragen

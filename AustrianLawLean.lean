@@ -587,6 +587,7 @@ import AustrianLawLean.Altersgrenzen.BgldJagdG
 import AustrianLawLean.Altersgrenzen.BgldJFG
 import AustrianLawLean.Altersgrenzen.EStG
 import AustrianLawLean.Altersgrenzen.KrntSpAG
+import AustrianLawLean.Altersgrenzen.KtnJG
 import AustrianLawLean.Altersgrenzen.NOeSportG
 import AustrianLawLean.Altersgrenzen.OoeBeamteG
 import AustrianLawLean.Altersgrenzen.OoeLVBG
@@ -1689,6 +1690,7 @@ import AustrianLawLean.BWG.Sparbuch
 import AustrianLawLean.BZG.Betriebszeiten
 import AustrianLawLean.CHlG.Hilfeleistungen
 import AustrianLawLean.DevG.Inlaender
+import AustrianLawLean.DevG.Meldepflicht
 import AustrianLawLean.DHG.Arbeitsgericht
 import AustrianLawLean.DHG.Fristen
 import AustrianLawLean.DHG.Haftung
@@ -4279,6 +4281,7 @@ import AustrianLawLean.IntG.Strafen
 import AustrianLawLean.IntG.Vereinbarung
 import AustrianLawLean.IntG.Zielgruppen
 import AustrianLawLean.InvFG.Ausschuettungsgleich
+import AustrianLawLean.InvKG.Folgen
 import AustrianLawLean.InvKG.Genehmigungspflicht
 import AustrianLawLean.INVUEG.Uebergabe
 import AustrianLawLean.IO.Abschoepfung
@@ -5111,6 +5114,7 @@ import AustrianLawLean.Meldepflichten.BgldHKG
 import AustrianLawLean.Meldepflichten.BgldJagdG
 import AustrianLawLean.Meldepflichten.BgldKJHEV
 import AustrianLawLean.Meldepflichten.BgldLBetrG
+import AustrianLawLean.Meldepflichten.DevG
 import AustrianLawLean.Meldepflichten.DMG
 import AustrianLawLean.Meldepflichten.ForstG
 import AustrianLawLean.Meldepflichten.GewO
