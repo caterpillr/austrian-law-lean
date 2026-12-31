@@ -8,7 +8,7 @@ Keine Rechtsauskunft. Siehe README.
 Gesetzesnummer `20000036` (RIS, Landesrecht Steiermark), Stand der Abfrage 30. Dezember 2026. Die gemeinsame Logik und die
 Lesarten stehen in `BauprodukteLaender.Zulassung`. Die Strafbestimmungen sind in `StmkBauprodG.Strafen`.
 
-Fassung: § 4 (`LST40031075`, ab 15. 7. 2023), § 5 (`LST40000378`, ab 24. 8. 2013), § 3 (`LST40000376`, ab 24. 8. 2013), § 10 (`LST40000383`, ab 24. 8. 2013), § 13 (`LST40024867`, ab 30. 10. 2019), § 7 (`LST40031076`, ab 15. 7. 2023), § 8 (`LST40000381`, ab 24. 8. 2013), § 9 (`LST40000382`, ab 24. 8. 2013), § 12 (`LST40000385`, ab 24. 8. 2013).
+Fassung: § 4 (`LST40031075`, ab 15. 7. 2023), § 5 (`LST40000378`, ab 24. 8. 2013), § 3 (`LST40000376`, ab 24. 8. 2013), § 10 (`LST40000383`, ab 24. 8. 2013), § 13 (`LST40024867`, ab 30. 10. 2019), § 7 (`LST40031076`, ab 15. 7. 2023), § 8 (`LST40000381`, ab 24. 8. 2013), § 9 (`LST40000382`, ab 24. 8. 2013), § 12 (`LST40000385`, ab 24. 8. 2013), § 24 (`LST40000403`, ab 1. 1. 2014).
 
 Wortlaut zur Verwendung von Produkten der Baustoffliste ÖA: „und sie das Einbauzeichen gemäß § 9 tragen.“ (§ 5, Schlusssatz).
 
@@ -166,7 +166,9 @@ def verlaengerungRechtzeitig (erteilt ablauf tag : Datum) (postAufgabe : Option 
     (24. 8. 2013) erteilt waren, gelten bis zum Ablauf ihrer Geltungsdauer weiter.
 
 @key 20000036/p24/abs2
-@nicht-modelliert 20000036/p24/abs1: anhängige Verfahren -/
+@nicht-modelliert 20000036/p24/abs1: anhängige Verfahren
+@nicht-modelliert 20000036/p24/abs3: entfallen
+@nicht-modelliert 20000036/p24/abs4: entfallen -/
 def altzulassungGilt (erteilt ablauf tag : Datum) : Pruefung :=
   if Datum.lt ⟨2013, 8, 24⟩ erteilt || Datum.lt tag ⟨2013, 8, 24⟩ then .nichtGeregelt
   else if Datum.le tag ablauf then .erfuellt else .nichtErfuellt

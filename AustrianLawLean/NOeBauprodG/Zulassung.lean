@@ -9,7 +9,7 @@ Keine Rechtsauskunft. Siehe README.
 Gesetzesnummer `20000942` (RIS, Landesrecht Niederösterreich), Stand der Abfrage 30. Dezember 2026. Die gemeinsame Logik und die
 Lesarten stehen in `BauprodukteLaender.Zulassung`. Die Strafbestimmungen sind in `NOeBauprodG.Strafen`.
 
-Fassung: § 5 (`LNO40009392`, ab 12. 4. 2014), § 6 (`LNO40009393`, ab 12. 4. 2014), § 4 (`LNO40055892`, ab 4. 5. 2021), § 10 (`LNO40055898`, ab 4. 5. 2021), § 13 (`LNO40055901`, ab 4. 5. 2021), § 8 (`LNO40009395`, ab 12. 4. 2014), § 9 (`LNO40055897`, ab 4. 5. 2021), § 12 (`LNO40009399`, ab 12. 4. 2014).
+Fassung: § 5 (`LNO40009392`, ab 12. 4. 2014), § 6 (`LNO40009393`, ab 12. 4. 2014), § 4 (`LNO40055892`, ab 4. 5. 2021), § 10 (`LNO40055898`, ab 4. 5. 2021), § 13 (`LNO40055901`, ab 4. 5. 2021), § 8 (`LNO40009395`, ab 12. 4. 2014), § 9 (`LNO40055897`, ab 4. 5. 2021), § 12 (`LNO40009399`, ab 12. 4. 2014), § 26 (`LNO40055914`, ab 4. 5. 2021).
 
 Wortlaut zur Verwendung von Produkten der Baustoffliste ÖA: „und sie das Einbauzeichen (§ 9) tragen.“ (§ 6, Schlusssatz).
 
