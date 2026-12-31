@@ -1,0 +1,233 @@
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
+
+/-!
+# Burgenland: Krähenvögelgesetz 2024 (Aaskrähen und Elstern): Eingriffszeitraum, Höchstzahlen, Methoden, Berechtigte, Strafen
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, Landesrecht Burgenland, Gesetzesnummer 20001469, Gesamttext in Kraft am 1. Jänner 2027 (Abruf 31. Dezember 2026,
+Zwischenspeicher `.ris-cache/GF_LrBgld_20001469_2027-01-01.html`). Dokumentnummern je Paragraph: § 1 `LBG40026730`, § 2 `LBG40026731`,
+§ 3 `LBG40026732`, § 4 `LBG40026733`, § 5 `LBG40026734`, § 6 `LBG40026735`, § 7 `LBG40026736`, § 8 `LBG40026737`, § 9 `LBG40026738`,
+§ 10 `LBG40026739`. Alle Bestimmungen gelten seit 4. Juli 2024 (RIS-Index); ältere Fassungen gibt es nicht.
+
+## Annahmen (Lesarten)
+
+* § 2 Abs 3 („dem Jahr zuzuordnen, in dem die Erlegungen erfolgt sind“): die Höchstzahl gilt je Kalenderjahr der Erlegung,
+  also getrennt für 1. August bis 31. Dezember und für 1. Jänner bis 15. März (Lesart). Die Gegenlesart (eine Höchstzahl je
+  Jagdjahr vom 1. August bis 15. März des Folgejahres) wird hier nicht gerechnet; die Zählung ist deshalb als Eingabe zu führen.
+* § 3 Abs 3: Eine Ausnahme für Lebendfallen (kleiner Elsterfang, nordische Krähenfalle) setzt einen Bescheid voraus. Andere
+  Fallen sind ausnahmslos verboten (Lesart: „grundsätzlich verboten“ hat keine weitere Ausnahme im Wortlaut).
+* § 8 Abs 1 und Abs 2 treffen dieselbe Handlung, wenn eine Erlegung bei erfüllter Höchstzahl ohne Eintrag geschieht. Der Text
+  sagt nicht, welche Strafnorm vorgeht; das Modell gibt beide Rahmen an, ohne einen zu wählen (`strafenBeiErfuellterHoechstzahl`).
+
+## Rechtsprechung
+
+Suche nach dem Titel des Gesetzes (Vwgh, Lvwg, Vfgh, Justiz): kein Rechtssatz gefunden. Ein Verfahren nach § 3 Abs 3 (Bescheid
+über Lebendfallen) ist nicht bekannt, das Modell stützt sich nur auf den Wortlaut.
+
+## Befunde
+
+* Eine Aaskrähe, die am 31. Juli erlegt wird, liegt außerhalb des Eingriffszeitraums; am 1. August liegt sie innerhalb
+  (`eingriff_31_juli`, `eingriff_1_august`). Am 15. März ja, am 16. März nein (`eingriff_15_maerz`, `eingriff_16_maerz`).
+* Sind 3 500 Aaskrähen erlegt, ist die nächste Erlegung unzulässig; bei 3 499 ist die 3 500. noch zulässig
+  (`erlegung_3499`, `erlegung_3500`). Für Elstern gilt 500 (`elster_500`).
+* Ist das Kontingent einmal erfüllt, bleibt jede weitere Erlegung desselben Kalenderjahres unzulässig (`kontingent_erfuellt_bleibt`).
+* Eine Lebendfalle ohne Bescheid ist nicht zulässig; mit Bescheid ist sie es nur für die beiden genannten Fallenarten
+  (`falle_ohne_bescheid`, `falle_andere`).
+* Strafrahmen: Verstoß gegen § 5 Abs 1 oder 2 bis 1 100 Euro (`strafe_abs1`), bei erfüllter Höchstzahl 360 bis 3 600 Euro
+  (`strafe_abs2`); der Text setzt keine Untergrenze für den Verstoß nach Abs 1.
+* Die Höchstzahl kann die Landesregierung nur herabsetzen (§ 7), nie erhöhen (`hoechstzahlAktuell_le`).
+
+## Nicht modelliert
+
+* § 1 (Ziel, Ausnahme von Art. 5 der VS-Richtlinie): Zweckbestimmung; die Ausnahmebedingungen der Richtlinie sind nicht gelesen.
+* § 3 Abs 3 Satz 2 bis 4 und Abs 4, 5 (Bescheidinhalt, Kundmachung auf dem Informationssystem, sechs Wochen Bereitstellung,
+  zwei Wochen Zustellfiktion, Rechtsmittel der Umweltorganisationen): Verfahrens- und Fristenrecht, nicht gerechnet.
+* § 4 Abs 2 (Bestimmungen des § 60 und § 95 Abs 1, 2 Bgld. JagdG 2017): nicht gelesen; die Jagdausübungsberechtigung ist Eingabe.
+* § 5 Abs 1 (unverzügliche Eintragung in die Abschussliste): Verwaltungspflicht ohne Frist; Eingabe `eingetragen`.
+* § 6 (Monitoring, Schadenserkundung, Evaluierung alle sechs Jahre): Aufgaben der Landesregierung ohne Rechtsfolge für Jäger.
+* § 7 (Verordnung zur Herabsetzung oder Einstellung): als Eingabe der Höchstzahl (`hoechstzahlAktuell`); den Inhalt der Verordnung
+  gibt es nicht im Modell.
+* § 9 Abs 1 (Verweis auf die jeweils geltenden Landesgesetze): kein eigener Tatbestand.
+
+## Geltungsbeginn
+
+Das Gesetz gilt seit dem 4. Juli 2024. Für Tage davor gibt `geltend` den Wert `false`.
+
+## Stellen
+
+Die Zuordnung der Absätze steht hier als Text. Keine Stellen-Tags, weil die Gesetzesnummer im Modulkopf nicht eindeutig
+mit Stellen im Gesamtstand verbunden ist (`stand/` führt das Gesetz unter einem anderen Land-Schlüssel).
+Modelliert: § 2 Abs 1 bis 3, § 3 Abs 1 bis 3, § 4 Abs 1, § 5 Abs 2, § 7, § 8 Abs 1 und 2.
+Nicht modelliert: § 1, § 3 Abs 4 und 5, § 4 Abs 2, § 5 Abs 1 (Eintrag), § 6, § 9, § 10.
+
+-/
+
+namespace AustrianLawLean.BgldKraehenG-- Modultabelle: §§ 2 bis 8 Burgenländisches Krähenvögelgesetz 2024 (Gesetzesnummer 20001469) | `imEingriffszeitraum`, `kontingent_erfuellt_bleibt`, `strafe_abs2`
+
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Wertung.Wertung
+
+/-- Beginn der geltenden Fassung (Tag nach der Kundmachung, RIS-Index): 4. Juli 2024. -/
+def gesetzBeginn : Datum := ⟨2024, 7, 4⟩
+
+/-- Gilt das Gesetz am Stichtag? Vor dem 4. Juli 2024 gab es diese Fassung nicht. -/
+def geltend (stichtag : Datum) : Bool := Datum.le gesetzBeginn stichtag
+
+/-- Die geschützten Arten nach § 1 und § 2. -/
+inductive Art where
+  /-- Aaskrähen (Nebelkrähe, Rabenkrähe und Hybriden), § 2 Abs 1. -/
+  | aaskraehe
+  /-- Elstern, § 2 Abs 2. -/
+  | elster
+  deriving DecidableEq, Repr
+
+/-- § 2 Abs 1 (Aaskrähen: 3 500 Stück) und Abs 2 (Elstern: 500 Stück), ohne Verordnung nach § 7. -/
+def hoechstzahl : Art → Nat
+  | .aaskraehe => 3500
+  | .elster => 500
+
+/-- § 2 Abs 1 und 2: Eingriffszeitraum vom 1. August bis 15. März, beide Tage eingeschlossen. Lesart: Monate 8 bis 12 sowie
+    1 und 2 ganz, März bis zum 15. Tag. -/
+def imEingriffszeitraum (d : Datum) : Bool :=
+  decide (8 ≤ d.monat) || decide (d.monat ≤ 2) || (decide (d.monat = 3) && decide (d.tag ≤ 15))
+
+/-- § 7: Die Landesregierung kann die Höchstzahl mit Verordnung herabsetzen, nie erhöhen. Ohne Verordnung gilt § 2. -/
+def hoechstzahlAktuell (art : Art) (verordnung : Option Nat) : Nat :=
+  match verordnung with
+  | none => hoechstzahl art
+  | some z => min z (hoechstzahl art)
+
+/-- § 5 Abs 2: Vor jeder beabsichtigten Erlegung muss das Kontingent noch nicht erfüllt sein. Die Zahl ist die im
+    Kalenderjahr der Erlegung bisher eingetragene Anzahl (Lesart zu § 2 Abs 3). -/
+def erlegungZulaessig (art : Art) (erlegtBisher : Nat) : Bool :=
+  decide (erlegtBisher < hoechstzahl art)
+
+/-- Eine Erlegung, die bei erfüllter Höchstzahl geschieht (§ 8 Abs 2 Tatbestand), ist nicht mehr zulässig. -/
+def erfuelltBeiErlegung (art : Art) (erlegtBisher : Nat) : Bool :=
+  !erlegungZulaessig art erlegtBisher
+
+/-- Die Fallenart nach § 3 Abs 3: Lebendfallen mit Ausnahmebescheid oder andere. -/
+inductive Fallenart where
+  /-- Kleiner Elsterfang (Lebendfalle). -/
+  | kleinerElsterfang
+  /-- Nordische Krähenfalle (Lebendfalle). -/
+  | nordischeKraehenfalle
+  /-- Jede andere Falle: grundsätzlich verboten. -/
+  | andere
+  deriving DecidableEq, Repr
+
+/-- Methoden der Erlegung nach § 3. Die Eingaben sind Tatsachen oder Wertungen, die der Fall festlegt. -/
+inductive Methode where
+  /-- § 3 Abs 1: mit zugelassener Jagdwaffe und geeigneter Munition (Wertung). -/
+  | schusswaffe (zugelassen : Wertung)
+  /-- § 3 Abs 2: Beschuss von Nestern, verboten. -/
+  | nestBeschuss
+  /-- § 3 Abs 2: Einsatz von Netzen, verboten. -/
+  | netz
+  /-- § 3 Abs 2: lebende Lockvögel, verboten. -/
+  | lebenderLockvogel
+  /-- § 3 Abs 3: Falle; Lebendfallen nur mit Bescheid (Wertung: der Bescheid mit den Auflagen liegt vor). -/
+  | falle (art : Fallenart) (bescheid : Wertung)
+  deriving Repr
+
+/-- § 3 Abs 1 bis 3: Ist die Methode zulässig? -/
+def methodeZulaessig : Methode → Wertung
+  | .schusswaffe z => z
+  | .nestBeschuss => nein
+  | .netz => nein
+  | .lebenderLockvogel => nein
+  | .falle .andere _ => nein
+  | .falle _ b => b
+
+/-- Berechtigte nach § 4 Abs 1: Jagdausübungsberechtigte nach § 2 Bgld. JagdG 2017 und Inhaber von Jagderlaubnisscheinen,
+    die sie ermächtigt haben. -/
+inductive Stellung where
+  /-- Jagdausübungsberechtigte (§ 2 Bgld. JagdG 2017, nicht gelesen: Eingabe in der Form des Falls). -/
+  | jagdausuebungsberechtigt
+  /-- Inhaber eines Jagderlaubnisscheins; die Ermächtigung ist Wertung. -/
+  | jagderlaubnisschein (ermaechtigt : Wertung)
+  /-- Alle anderen Personen. -/
+  | sonstige
+  deriving Repr
+
+/-- § 4 Abs 1: Berechtigung zur Erlegung. -/
+def berechtigt : Stellung → Wertung
+  | .jagdausuebungsberechtigt => ja
+  | .jagderlaubnisschein e => e
+  | .sonstige => nein
+
+/-- § 8 Abs 1: Verstoß gegen § 5 Abs 1 oder 2, Geldstrafe bis zu 1 100 Euro (in Cent). Eine Untergrenze nennt der Text nicht. -/
+def strafe_abs1_maximum : Nat := 110000
+
+/-- § 8 Abs 2: Erlegung bei erfüllter Höchstzahl, Geldstrafe von 360 Euro bis 3 600 Euro (in Cent). -/
+def strafe_abs2 : Nat × Nat := (36000, 360000)
+
+/-- Die beiden Strafrahmen, wenn eine Erlegung bei erfüllter Höchstzahl ohne Eintrag geschieht (Lesart: der Text sagt nicht,
+    welche Norm vorgeht). Die Rahmen werden nebeneinander genannt, nicht gewählt. -/
+def strafenBeiErfuellterHoechstzahl (art : Art) (erlegtBisher : Nat) : Option (Nat × Nat × Nat) :=
+  if erfuelltBeiErlegung art erlegtBisher then some (strafe_abs2.1, strafe_abs2.2, strafe_abs1_maximum) else none
+
+/-! ## Sätze -/
+
+/-- 1. August ist der erste Tag des Eingriffszeitraums. -/
+theorem eingriff_1_august : imEingriffszeitraum ⟨2026, 8, 1⟩ = true := by decide
+
+/-- 31. Juli liegt vor dem Eingriffszeitraum. -/
+theorem eingriff_31_juli : imEingriffszeitraum ⟨2026, 7, 31⟩ = false := by decide
+
+/-- 15. März ist noch im Eingriffszeitraum (eingeschlossen). -/
+theorem eingriff_15_maerz : imEingriffszeitraum ⟨2027, 3, 15⟩ = true := by decide
+
+/-- 16. März liegt nach dem Eingriffszeitraum. -/
+theorem eingriff_16_maerz : imEingriffszeitraum ⟨2027, 3, 16⟩ = false := by decide
+
+/-- Der Jahreswechsel gehört zum Eingriffszeitraum (Erlegung am 1. Jänner 2027). -/
+theorem eingriff_jahreswechsel : imEingriffszeitraum ⟨2027, 1, 1⟩ = true := by decide
+
+/-- Bei 3 499 bisher erlegten Aaskrähen darf noch eine erlegt werden (die 3 500.). -/
+theorem erlegung_3499 : erlegungZulaessig .aaskraehe 3499 = true := by decide
+
+/-- Bei 3 500 bisher erlegten Aaskrähen ist die nächste Erlegung unzulässig: das Kontingent ist erfüllt. -/
+theorem erlegung_3500 : erlegungZulaessig .aaskraehe 3500 = false := by decide
+
+/-- Elstern: bei 500 bisher erlegten ist das Kontingent erfüllt. -/
+theorem elster_500 : erlegungZulaessig .elster 500 = false := by decide
+
+/-- Ist das Kontingent erfüllt, bleibt jede weitere Erlegung unzulässig. -/
+theorem kontingent_erfuellt_bleibt (art : Art) (n m : Nat) (h : hoechstzahl art ≤ n) (hm : n ≤ m) :
+    erlegungZulaessig art m = false := by
+  unfold erlegungZulaessig
+  have hn : ¬ (m < hoechstzahl art) := by omega
+  simp [hn]
+
+/-- Eine Verordnung nach § 7 kann die Höchstzahl nicht über die gesetzliche setzen. -/
+theorem hoechstzahlAktuell_le (art : Art) (v : Option Nat) : hoechstzahlAktuell art v ≤ hoechstzahl art := by
+  unfold hoechstzahlAktuell
+  cases v with
+  | none => exact Nat.le_refl _
+  | some z => exact Nat.min_le_right _ _
+
+/-- **Ausgewiesen (nur Definition).** Eine Falle, die nicht Lebendfalle nach § 3 Abs 3 ist, bleibt verboten, auch mit einem Bescheid. -/
+theorem falle_andere (b : Wertung) : methodeZulaessig (.falle .andere b) = nein := rfl
+
+/-- **Ausgewiesen (nur Definition).** Eine Lebendfalle ohne Bescheid ist nicht zulässig. -/
+theorem falle_ohne_bescheid : methodeZulaessig (.falle .kleinerElsterfang nein) = nein := rfl
+
+/-- **Ausgewiesen (nur Definition).** Netze sind nach § 3 Abs 2 verboten, unabhängig von allen anderen Angaben. -/
+theorem netz_verboten : methodeZulaessig .netz = nein := rfl
+
+/-- **Ausgewiesen (nur Definition).** § 8 Abs 2: der Rahmen von 360 bis 3 600 Euro in Cent. -/
+theorem strafe_abs2_rahmen : strafe_abs2 = (36000, 360000) := rfl
+
+/-- Für eine Erlegung bei erfüllter Höchstzahl nennt das Modell beide Rahmen, und zwar beide. -/
+theorem strafen_beide_genannt (art : Art) (n : Nat) (h : hoechstzahl art ≤ n) :
+    strafenBeiErfuellterHoechstzahl art n = some (strafe_abs2.1, strafe_abs2.2, strafe_abs1_maximum) := by
+  unfold strafenBeiErfuellterHoechstzahl erfuelltBeiErlegung erlegungZulaessig
+  have hn : ¬ (n < hoechstzahl art) := by omega
+  simp [hn]
+
+end AustrianLawLean.BgldKraehenG
