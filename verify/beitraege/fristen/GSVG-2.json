@@ -1,0 +1,4 @@
+{"modul": "AustrianLawLean/Alltagsfristen/GSVG2.lean",
+ "ab_wann": {"faelligkeit": "Fälligkeit der Beiträge",
+             "eintrittEreignis": "Ausstellung des Einkommensteuerbescheids"},
+ "zeilen": [{"summe": "799a1fe0ca", "id": "gsvgOhneZinsen"}, {"summe": "fa443cbb04", "id": "gsvgZuschlag"}]}

@@ -1,5 +1,7 @@
 import AustrianLawLean.ASVG.Beitragsgrundlage
 import AustrianLawLean.ASVG.Pflichtversicherung
+import AustrianLawLean.ASVG.Grundlage44
+import AustrianLawLean.Grundlagen.MaterielleFrist
 
 /-!
 # Pflichtversicherung und Beitragsgrundlage der gewerblich Selbständigen (§§ 2, 4, 25, 25a, 48 GSVG)
@@ -129,10 +131,11 @@ Höhe der Einkünfte, nicht für die Frage der Versicherungspflicht).
 * **Betriebsgründungsinvestition (`gruendung_erhoeht`):** Auf Antrag steigt die Pensionsversicherungsgrundlage im
   Gründungsjahr und in den zwei folgenden Jahren auf die Höchstbeitragsgrundlage, nie darunter; vom vierten
   Jahr an nicht.
+* **Höchstbeitragsgrundlage 2027 8 645 Euro (`hbgMonat2027_wert`):** Kundmachung BGBl. II Nr. 386/2026 (Aufwertungszahl 1,046).
 * **Ab 2027 ändert sich die Höchstbeitragsgrundlage über die des ASVG (`hbgMonat2027_mindestens`):** 35mal die
   tägliche (231 Euro mal Aufwertungszahl 2027 plus 5 Euro); bei einer Aufwertungszahl von mindestens 1,000
-  sind das mindestens 8 260 Euro. Die Aufwertungszahl 2027 steht am 7. Dezember 2026 in keiner Kundmachung,
-  sie ist Parameter.
+  sind das mindestens 8 260 Euro. Die Funktion nimmt die Aufwertungszahl als
+  Parameter.
 
 **Annahmen:** (1) Beträge in Cent, Aufwertungszahlen in Tausendsteln, Einkünfte als ganze Zahl (Verluste
 negativ). (2) Der Durchschnitt je Monat der Erwerbstätigkeit (§ 25 Abs 1) wird als Division der Summe
@@ -150,16 +153,27 @@ die Gruppe nicht entgegen.
 
 * Die Ausnahmen der §§ 4 und 5 außer § 4 Abs 1 Z 5 stehen in `GSVG.Ausnahmen`, die Tatbestände der §§ 2 und 3 in
   `GSVG.Pflicht`; hier rechnet nur die Versicherungsgrenze.
-* § 25 Abs 2 Z 3 Voraussetzungen (Zuführung zum Sachanlagevermögen, Antragsfrist), Abs 6a Aufwertung der
-  Beiträge nach § 108c ASVG und Antragsfrist, Abs 7 (nicht nachbemessene vorläufige Grundlagen am Stichtag),
-  Abs 9 (Grundlage der nach § 3 Abs 2 und 5 Pflichtversicherten), Mindestbeitragsgrundlage bei Pflichtversicherung
-  nach mehreren Gesetzen (§ 359 Abs 3a), Einkünfte als Geschäftsführer (Abs 1 Satz 2).
-* § 25a Abs 1 Z 2 Satz 3 (wenn der Einkommensteuerbescheid des drittvorangegangenen Jahres noch fehlt, wird das Jahr
-  der Beitragsbemessung herangezogen), die Wirkung der Herabsetzung auf Antrag nach den wirtschaftlichen
-  Verhältnissen.
-* Beiträge und Nachbemessung: `GSVG.Beitrag`.
+* Die Aufwertung der Beiträge nach § 108c ASVG zu § 25 Abs 6a, die Mindestbeitragsgrundlage bei Pflichtversicherung nach
+  mehreren Gesetzen (§ 359 Abs 3a, mit Ende 2021 ausgelaufen).
+* Die wirtschaftlichen Verhältnisse und die wesentliche Abweichung nach § 25a Abs 5 sind Wertungen.
+* Beiträge und Nachbemessung: `GSVG.Beitrag`, Fälligkeit: `GSVG.Faelligkeit`.
+
+@nicht-modelliert 10008422/p47/t1: Die Aufwertungszahlen nach § 108a ASVG gehen als Parameter ein und werden hier nicht berechnet
+@nicht-modelliert 10008422/p25a/abs4/satz2: Schließt die Aufwertung nach § 25 Abs 6 für diese Grundlage aus; die Funktion wertet sie nicht auf
+@nicht-modelliert 10008422/p25/abs4/satz2: RIS-Anmerkung, Abs 4a aufgehoben
+@nicht-modelliert 10008422/p25/abs7/satz2: RIS-Anmerkung, Abs 8 aufgehoben
+@nicht-modelliert 10008422/p25/abs10: Begriffsbestimmung des Beitragsmonats; die Monate gehen als Zahl ein
+@nicht-modelliert 10008422/p25a/abs1/z1/satz2: Verweis auf § 359 Abs 3a, dessen Beträge mit 31. Dezember 2021 ausgelaufen sind
+@nicht-modelliert 10008422/p25a/abs1/satz1: RIS-Anmerkung, Abs 2 aufgehoben
 
 Keine Rechtsauskunft. Siehe README.
+
+## Mutationstest
+
+Paket 2 (31. 12. 2026): `tools/mutiere.py` mit `--def` auf die neuen Definitionen. Verblieben sind gleichwertige Mutanten: die
+Reihenfolge in `Wertung.und` (`aenderungZulaessig`) und die Wertung zur Meldung des Karfreitags `.ja` statt `.offen` (beide ergeben dieselben Ergebnisse, nur `.nein` weicht ab) in `gewinnAntragRechtzeitig` und `aenderungsAntragRechtzeitig`.
+`alsGrundlage` hat keinen gültigen Mutanten.
+
 -/
 
 -- Modultabelle: §§ 2, 4, 25, 25a, 47, 48 GSVG, § 108a ASVG, Verordnung BGBl. II Nr. 263/2025 (Mindest- und Höchstbeitragsgrundlage, endgültige und vorläufige Beitragsgrundlage mit Aufwertung, Neuzugangs- und Gründungsgrundlage, Neue Selbständige), VwGH Ra 2025/08/0025, Ra 2025/08/0015 | `hbgMonat2026_wert`, `klemme_zwischen`, `vorlaeufig_beispiel`, `vorlaeufig_zwischen`, `aenderung_zwischen`, `neuer_selbstaendiger_erklaerung`, `gruendung_erhoeht`, `kammer_immer`, `verlust_mindest`
@@ -169,17 +183,21 @@ namespace AustrianLawLean.GSVG.Beitragsgrundlage
 open AustrianLawLean.ASVG
 
 /-- Die Mindestbeitragsgrundlage je Beitragsmonat 2026 in Cent (§ 25 Abs 4 GSVG: der Betrag nach § 5 Abs 2
-    ASVG), 551,10 Euro (nicht aufgewertet, siehe `ASVG.Pflichtversicherung.grenze2026`). -/
+    ASVG), 551,10 Euro (nicht aufgewertet, siehe `ASVG.Pflichtversicherung.grenze2026`).
+    @key 10008422/p25/abs4/satz1 -/
 def mindest2026 : Nat := Pflichtversicherung.grenze2026
 
 /-- Die Mindestbeitragsgrundlage je Beitragsmonat 2027 in Cent (`ASVG.Pflichtversicherung.grenze2027`). -/
 def mindest2027 : Nat := Pflichtversicherung.grenze2027
 
 /-- Die Höchstbeitragsgrundlage je Beitragsmonat in Cent (§ 48 GSVG): das 35fache der kundgemachten täglichen
-    Höchstbeitragsgrundlage nach § 108 Abs 3 ASVG (`hbgTag` in Cent). -/
+    Höchstbeitragsgrundlage nach § 108 Abs 3 ASVG (`hbgTag` in Cent).
+    @key 10008422/p25/abs5/satz2
+    @key 10008422/p48/t1 -/
 def hbgMonat (hbgTag : Nat) : Nat := 35 * hbgTag
 
-/-- Die Höchstbeitragsgrundlage 2026 je Beitragsmonat in Cent: das 35fache von 231,00 Euro. -/
+/-- Die Höchstbeitragsgrundlage 2026 je Beitragsmonat in Cent: das 35fache von 231,00 Euro.
+    @key 20013024/art1p3/t1 -/
 def hbgMonat2026 : Nat := hbgMonat ASVG.Beitragsgrundlage.hbgTag2026
 
 /-- Die Höchstbeitragsgrundlage 2027 je Beitragsmonat in Cent: das 35fache der täglichen nach § 108 Abs 3
@@ -188,7 +206,8 @@ def hbgMonat2026 : Nat := hbgMonat ASVG.Beitragsgrundlage.hbgTag2026
 def hbgMonat2027 (az : Nat) : Nat := hbgMonat (100 * ASVG.Beitragsgrundlage.hbg2027Euro az)
 
 /-- Klemmt einen Monatsbetrag in Cent zwischen Mindest- und Höchstbeitragsgrundlage (§ 25 Abs 4 und 5
-    GSVG): nicht unter `mind`, nicht über `hoechst`. -/
+    GSVG): nicht unter `mind`, nicht über `hoechst`.
+    @key 10008422/p25/abs5/satz1 -/
 def klemme (mind hoechst : Nat) (x : Int) : Nat := (max (mind : Int) (min x (hoechst : Int))).toNat
 
 /-- Die Daten eines Beitragsjahres für die endgültige Beitragsgrundlage (§ 25 Abs 1 bis 3 GSVG). -/
@@ -207,7 +226,9 @@ structure Jahr where
 
 /-- Die endgültige monatliche Beitragsgrundlage (§ 25 Abs 2, 4 und 5 GSVG): Einkünfte zuzüglich der
     vorgeschriebenen Beiträge, abzüglich des beantragten Gewinnabzugs, je Monat der Erwerbstätigkeit
-    (abgerundet auf Cent, Annahme), mindestens `mind`, höchstens `hoechst`. -/
+    (abgerundet auf Cent, Annahme), mindestens `mind`, höchstens `hoechst`.
+    @key 10008422/p25/abs2/satz1
+    @key 10008422/p25/abs2/z2 -/
 def endgueltig (mind hoechst : Nat) (j : Jahr) : Nat :=
   klemme mind hoechst ((j.einkuenfte + j.beitraege - j.gewinnAbzug) / (j.monate : Int))
 
@@ -233,7 +254,11 @@ def rund (z n : Nat) : Nat := (2 * z + n) / (2 * n)
 /-- Die vorläufige monatliche Beitragsgrundlage (§ 25a Abs 1 GSVG): ohne Pflichtversicherung im
     drittvorangegangenen Kalenderjahr (`none`) die Mindestbeitragsgrundlage (Z 1); sonst die Summe der
     Beitragsgrundlagen geteilt durch die Beitragsmonate mal Produkt der Aufwertungszahlen (`p`, in
-    Milliardsteln), auf Cent gerundet und zwischen Mindest- und Höchstbeitragsgrundlage (Z 2, letzter Satz). -/
+    Milliardsteln), auf Cent gerundet und zwischen Mindest- und Höchstbeitragsgrundlage (Z 2, letzter Satz).
+    @key 10008422/p25a/abs1/z1/satz1
+    @key 10008422/p25a/abs1/z2/satz1
+    @key 10008422/p25a/abs1/z2/satz2
+    @key 10008422/p25a/abs1/s1 -/
 def vorlaeufig (mind hoechst : Nat) (v : Option Drittvorjahr) (p : Nat) : Nat :=
   match v with
   | none => mind
@@ -243,18 +268,21 @@ def vorlaeufig (mind hoechst : Nat) (v : Option Drittvorjahr) (p : Nat) : Nat :=
 
 /-- Antrag auf Änderung der vorläufigen Beitragsgrundlage (§ 25a Abs 5): die beantragte Grundlage in Cent,
     nicht unter der Mindest-, nicht über der Höchstbeitragsgrundlage. Ob die Herabsetzung nach den
-    wirtschaftlichen Verhältnissen gerechtfertigt ist, ist nicht modelliert. -/
+    wirtschaftlichen Verhältnissen gerechtfertigt ist, ist nicht modelliert.
+    @key 10008422/p25a/abs5/satz3 -/
 def aenderung (mind hoechst antrag : Nat) : Nat := min hoechst (max mind antrag)
 
 /-- Neuzugangsgrundlage in der Krankenversicherung (§ 25a Abs 4): `jahrNr` ist die Nummer des Kalenderjahres
     der Pflichtversicherung (1 für das Jahr des Beginns), `vorversichert`: in den letzten 120 Kalendermonaten
     vor Beginn bestand Kranken- oder Pensionsversicherung nach dem GSVG. Das Gesetz gilt nur für die
     Pflichtversicherung nach § 2 Abs 1 Z 1 bis 3; die Gruppe ist nicht Parameter, der Aufrufer darf `neuzugang` nur
-    dafür verwenden (Annahme). -/
+    dafür verwenden (Annahme).
+    @key 10008422/p25a/abs4/satz1 -/
 def neuzugang (jahrNr : Nat) (vorversichert : Bool) : Bool := decide (jahrNr ≤ 2) && !vorversichert
 
 /-- Pensionsversicherungsgrundlage bei Betriebsgründungsinvestition (§ 25 Abs 6a): Auf Antrag im Kalenderjahr
-    des Eintritts (`jahrNr = 1`) und den zwei folgenden die Höchstbeitragsgrundlage, sonst `bgl`. -/
+    des Eintritts (`jahrNr = 1`) und den zwei folgenden die Höchstbeitragsgrundlage, sonst `bgl`.
+    @key 10008422/p25/abs6a/satz1 -/
 def gruendung (antrag : Bool) (jahrNr hoechst bgl : Nat) : Nat :=
   if antrag && decide (1 ≤ jahrNr) && decide (jahrNr ≤ 3) then hoechst else bgl
 
@@ -422,5 +450,116 @@ example :
     endgueltig mindest2026 hbgMonat2026 { einkuenfte := 6000000, monate := 12, beitraege := 1000000 } = 583333 ∧
     endgueltig mindest2026 hbgMonat2026 { einkuenfte := 12000000, monate := 12, beitraege := 0 } = 808500 := by
   decide
+
+/-! ## Ergänzungen: Einkünfte, Gewinnabzug, endgültige statt vorläufiger Grundlage, Antragsfristen -/
+
+/-- § 25 Abs 1 und 3: Einkünfte für die Beitragsgrundlage: die Summe aus allen die Pflichtversicherung begründenden
+    Erwerbstätigkeiten, auch als Geschäftsführer und als zum Geschäftsführer bestellter GmbH-Gesellschafter (Cent).
+    @key 10008422/p25/abs1
+    @key 10008422/p25/abs3 -/
+def summeEinkuenfte (betrieb geschaeftsfuehrer gesellschafterGeschaeftsfuehrer : Int) : Int :=
+  betrieb + geschaeftsfuehrer + gesellschafterGeschaeftsfuehrer
+
+/-- § 25 Abs 2 Z 3: Abzug von Sanierungs- und Veräußerungsgewinnen nur auf rechtzeitigen Antrag (binnen einem Jahr ab Fälligkeit
+    des ersten Teilbetrags), Veräußerungsgewinne nur, soweit dem Sachanlagevermögen zugeführt (Cent). `none`, wenn die
+    Rechtzeitigkeit offen ist.
+    @key 10008422/p25/abs2/z3 -/
+def gewinnAbzugBetrag (antrag : Bool) (rechtzeitig : Grundlagen.Wertung.Wertung) (sanierung veraeusserung zugefuehrt : Nat) :
+    Option Nat :=
+  if !antrag then some 0
+  else match rechtzeitig with
+    | .ja => some (sanierung + min veraeusserung zugefuehrt)
+    | .nein => some 0
+    | .offen => none
+
+/-- § 25 Abs 2 Z 3: Antrag binnen einem Jahr ab Fälligkeit des ersten Teilbetrags; ein Fristende an einem freien Tag ist offen.
+    Die COVID-Fristenunterbrechung 2020 ist nicht gerechnet. -/
+def gewinnAntragRechtzeitig (ersteFaelligkeit antragstag : Grundlagen.Datum) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.MaterielleFrist.inFristVerschiebungOffen (Grundlagen.Fristende.argKalender .offen) (ersteFaelligkeit.plusJahre 1)
+    antragstag
+
+/-- § 25 Abs 6 und 7, § 25a Abs 4 Satz 2: Welche Grundlage gilt: die endgültige, sobald die Nachweise vorliegen (`endg`), sonst die
+    vorläufige. Bei der Neuzugangsgrundlage gibt es keine Nachbemessung; vorläufige Grundlagen, die am Stichtag (§ 113 Abs 2) noch
+    nicht nachbemessen sind, bleiben es.
+    @key 10008422/p25/abs6
+    @key 10008422/p25/abs7/satz1
+    @key 10008422/p25a/abs4/satz2 -/
+def massgeblich (vorl : Nat) (endg : Option Nat) (neuzugangsgrundlage stichtagOhneNachbemessung : Bool) : Nat :=
+  if neuzugangsgrundlage || stichtagOhneNachbemessung then vorl else endg.getD vorl
+
+/-- § 25 Abs 6a Satz 2: Der Antrag auf Höchstbeitragsgrundlagen ist spätestens mit dem Pensionsantrag oder in einer vom Träger
+    eingeräumten längeren Frist zu stellen.
+    @key 10008422/p25/abs6a/satz2 -/
+def gruendungsAntragRechtzeitig (antragstag pensionsantrag : Grundlagen.Datum) (laengereFrist : Option Grundlagen.Datum) : Bool :=
+  Grundlagen.Datum.le antragstag pensionsantrag || (laengereFrist.map (Grundlagen.Datum.le antragstag)).getD false
+
+/-- § 25 Abs 9: Grundlage der nach § 3 Abs 2 und 5 Pflichtversicherten: das Dreißigfache des Betrags nach § 44 Abs 6 lit a ASVG
+    (`ASVG.Grundlage44`); `none` für Jahre ohne Wert.
+    @key 10008422/p25/abs9 -/
+def bglRehab (jahr : Nat) : Option Nat := (ASVG.Grundlage44.tagesArbeitsverdienst .umschulung jahr).map (30 * ·)
+
+/-- § 25a Abs 1 Z 2 Satz 3: Liegt die Grundlage des drittvorangegangenen Jahres noch nicht fest, zählt das Jahr, in dem zuletzt
+    nach § 25 Abs 6 bemessen wurde.
+    @key 10008422/p25a/abs1/z2/satz3 -/
+def heranzuziehendesJahr (beitragsjahr zuletztNachbemessenesJahr : Nat) (drittesFestgestellt : Bool) : Nat :=
+  if drittesFestgestellt then beitragsjahr - 3 else zuletztNachbemessenesJahr
+
+/-- § 25a Abs 1 Z 2 Satz 4: Das Produkt der Aufwertungszahlen wird um die zusätzlichen Jahre ergänzt (Tausendstel; Ergebnis mit
+    dreimal der Zahl der Faktoren an Nachkommastellen).
+    @key 10008422/p25a/abs1/z2/satz4 -/
+def produktErgaenzt (zahlen : List Nat) : Nat := zahlen.foldl (· * ·) 1
+
+/-- § 25a Abs 3: Die vorläufige Grundlage gilt wie die nach § 25, soweit nichts anderes bestimmt ist.
+    @key 10008422/p25a/abs3 -/
+def alsGrundlage (vorl : Nat) (abweichend : Option Nat) : Nat := abweichend.getD vorl
+
+/-- § 25a Abs 5 Satz 1 und 2: Die Änderung setzt Antrag und glaubhaft gemachte wesentliche Abweichung voraus; eine Herabsetzung
+    zusätzlich, dass sie nach den wirtschaftlichen Verhältnissen gerechtfertigt erscheint.
+    @key 10008422/p25a/abs5/satz1
+    @key 10008422/p25a/abs5/satz2 -/
+def aenderungZulaessig (antrag herabsetzung : Bool) (glaubhaftWesentlich gerechtfertigt : Grundlagen.Wertung.Wertung) :
+    Grundlagen.Wertung.Wertung :=
+  if !antrag then .nein
+  else if herabsetzung then Grundlagen.Wertung.Wertung.und glaubhaftWesentlich gerechtfertigt else glaubhaftWesentlich
+
+/-- § 25a Abs 5 Satz 4: Antrag bis zum Ablauf des Beitragsjahres; ein Fristende an einem freien Tag ist offen.
+    @key 10008422/p25a/abs5/satz4 -/
+def aenderungsAntragRechtzeitig (beitragsjahr : Nat) (antragstag : Grundlagen.Datum) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.MaterielleFrist.inFristVerschiebungOffen (Grundlagen.Fristende.argKalender .offen) ⟨beitragsjahr, 12, 31⟩ antragstag
+
+/-- § 25a Abs 5 Satz 5: Neu beantragt werden darf, wenn sich die Einschätzung der Einkünfte ändert; sonst sagt der Satz nichts.
+    @key 10008422/p25a/abs5/satz5 -/
+def neuerlicherAntrag (einschaetzungGeaendert : Bool) : Grundlagen.Wertung.Wertung := if einschaetzungGeaendert then .ja else .offen
+
+/-- Befund: Höchstbeitragsgrundlage 2027 je Beitragsmonat 8 645,00 Euro (BGBl. II Nr. 386/2026). -/
+theorem hbgMonat2027_wert : hbgMonat2027 ASVG.Beitragsgrundlage.aufwertungszahl2027 = 864500 := by
+  decide
+
+/-- Befund: Vorläufig gilt, bis die Nachweise da sind; bei Neuzugang und nach dem Stichtag bleibt es dabei. -/
+theorem massgeblich_beispiele :
+    massgeblich 100 none false false = 100 ∧ massgeblich 100 (some 150) false false = 150 ∧
+    massgeblich 100 (some 150) true false = 100 ∧ massgeblich 100 (some 150) false true = 100 := by
+  decide
+
+example : summeEinkuenfte 100 20 3 = 123 ∧ gewinnAbzugBetrag false .ja 100 100 100 = some 0 ∧
+    gewinnAbzugBetrag true .ja 100 100 40 = some 140 ∧ gewinnAbzugBetrag true .ja 100 30 40 = some 130 ∧
+    gewinnAbzugBetrag true .nein 100 100 100 = some 0 ∧ gewinnAbzugBetrag true .offen 100 100 100 = none ∧
+    bglRehab 2026 = some 299910 ∧ bglRehab 2027 = none ∧ heranzuziehendesJahr 2027 2025 true = 2024 ∧
+    heranzuziehendesJahr 2027 2025 false = 2025 ∧ produktErgaenzt [1035, 1063, 1073] = produkt2026 ∧
+    alsGrundlage 100 none = 100 ∧ alsGrundlage 100 (some 90) = 90 ∧ neuerlicherAntrag true = .ja ∧
+    neuerlicherAntrag false = .offen := by decide
+
+example : aenderungZulaessig true false .ja .nein = .ja ∧ aenderungZulaessig true true .ja .nein = .nein ∧
+    aenderungZulaessig true true .ja .ja = .ja ∧ aenderungZulaessig true true .offen .ja = .offen ∧
+    aenderungZulaessig false false .ja .ja = .nein ∧ aenderungsAntragRechtzeitig 2026 ⟨2026, 12, 31⟩ = .ja ∧
+    aenderungsAntragRechtzeitig 2026 ⟨2027, 1, 30⟩ = .nein ∧ gewinnAntragRechtzeitig ⟨2027, 2, 26⟩ ⟨2028, 2, 26⟩ = .ja ∧
+    gewinnAntragRechtzeitig ⟨2027, 2, 26⟩ ⟨2028, 3, 31⟩ = .nein ∧
+    gruendungsAntragRechtzeitig ⟨2027, 5, 1⟩ ⟨2027, 5, 1⟩ none = true ∧
+    gruendungsAntragRechtzeitig ⟨2027, 5, 2⟩ ⟨2027, 5, 1⟩ none = false ∧
+    gruendungsAntragRechtzeitig ⟨2027, 5, 2⟩ ⟨2027, 5, 1⟩ (some ⟨2027, 6, 1⟩) = true := by decide +kernel
+
+/-- Randfälle: am letzten Tag einer längeren Frist rechtzeitig; der 4. Jänner ist für das Vorjahr zu spät. -/
+example : gruendungsAntragRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 2, 1⟩ (some ⟨2027, 3, 1⟩) = true ∧
+    aenderungsAntragRechtzeitig 2026 ⟨2027, 1, 4⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.GSVG.Beitragsgrundlage

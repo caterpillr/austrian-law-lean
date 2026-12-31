@@ -4,9 +4,11 @@ import AustrianLawLean.GSVG.Beitragsgrundlage
 # Beiträge der gewerblich Selbständigen: Sätze, Nachbemessung, Gutschrift (§§ 27, 27f GSVG)
 
 Fassung: RIS, geltende Fassung am 7. Dezember 2026, CC BY 4.0. GSVG § 27 bis 31. Dezember 2026
-(`NOR40218736`), § 27 ab 1. Jänner 2027 (`NOR40281004`), § 27f bis 31. Dezember 2026 (`NOR40244697`), § 27f ab
-1. Jänner 2027 (`NOR40280102`). Beide Fassungen sind modelliert (Muster `Aenderungen`). Die Beitragsgrundlage
-steht in `GSVG.Beitragsgrundlage`.
+(`NOR40218736`), § 27f bis 31. Dezember 2026 (`NOR40244697`).
+
+Ab 1. Jänner 2027 gelten § 27 in `NOR40281004` und § 27f in `NOR40280102`. Beide Fassungen sind modelliert (Muster
+`Aenderungen`); die Zuordnung der Stellen folgt der bis 31. Dezember 2026 geltenden. Die Beitragsgrundlage steht in
+`GSVG.Beitragsgrundlage`.
 
 Zitate:
 * **§ 27 Abs 1 GSVG (beide Fassungen):** „Die Pflichtversicherten nach § 2 Abs. 1 haben für die Dauer der
@@ -112,17 +114,25 @@ Pensionsversicherung“ ist als Hälfte des Eigenanteils von 18,5 Prozent gelese
 
 ## Nicht modelliert
 
-* Beitragspflicht im Monat des Beginns und Ende (§ 27 Abs 3 und 4), die Fortführung durch Witwe oder Witwer, die
-  Anrechnung von Zahlungen der Selbsthilfeeinrichtung und des Künstler-Sozialversicherungsfonds (Abs 1).
-* Zusatzbeitrag für Angehörige (§ 27c: 3,4 Prozent), Teilversicherte (§ 27e), Beiträge in der Krankenversicherung für
-  Pensionisten (§ 29), Weiterversicherung (§§ 30 ff.), Zuschläge, die Fälligkeit und die Vorschreibung (§ 35, § 35a
-  Vorschreibung, § 35b Beitragsberechnung bei Änderung der vorläufigen Grundlage), Verzugszinsen.
+* Zusatzbeitrag und Teilversicherte: `GSVG.BeitraegeBesondere`; Pensionisten, freiwillig Versicherte, Bundesbeitrag:
+  `GSVG.BeitraegeWeitere`; Fälligkeit, Zuschläge, Verzugszinsen: `GSVG.Faelligkeit`; Mehrfachversicherung:
+  `GSVG.Mehrfachversicherung`.
 * Die Beiträge zur Selbständigenvorsorge (BMSVG): 1,53 Prozent der Beitragsgrundlage stehen nicht im GSVG, sondern im
   BMSVG; dieses Gesetz ist in diesem Paket nicht gelesen.
 * Unfallversicherungsbeitrag der Selbständigen: `ASVG.Unfallversicherungsbeitrag`; Arbeitslosenversicherung:
   `AMPFG.Arbeitslosenversicherung`.
 
+@nicht-modelliert 10008422/p27/abs1a/s1: Bevorschussung der Bundesleistung nach Kassenlage, keine Rechtsfolge für Versicherte
+@nicht-modelliert 10008422/p27/abs2/s1: Wer die Partnerleistung trägt (der Bund) und ihre Bevorschussung; Höhe in pvBund
+@nicht-modelliert 10008422/p27f/abs3: Ersatz der Aufwendungen durch den Bund an den Träger, keine Folge für Versicherte
+
 Keine Rechtsauskunft. Siehe README.
+
+## Mutationstest
+
+Paket 2 (31. 12. 2026): `tools/mutiere.py` mit `--def` auf die neuen Definitionen, keine Überlebenden. `bgl27f` hat keinen
+gültigen Mutanten.
+
 -/
 
 -- Modultabelle: § 27 GSVG (Sätze 2026 und ab 2027, Aufschub nach Abs 6), § 27f (Beitragsgutschrift 2026 und 2027), Nachbemessung, VwGH Ra 2022/08/0133 | `hoechstbeitrag2026`, `mindestbeitrag2026`, `selbst_monoton`, `nachbemessung_nullsumme`, `nachbemessung_beispiel`, `auskunft_hoechst`, `aufschub_2026_haelfte`, `aufschub_2027_hoeher`, `tabelle_halbiert`, `gutschrift_2026_beispiel`, `gutschrift_2028`
@@ -134,17 +144,27 @@ open AustrianLawLean.ASVG
 /-- Beitrag in Cent aus Beitragsgrundlage und Satz in Basispunkten, abgerundet (`ASVG.Beitragsgrundlage.beitrag`). -/
 def beitrag (bgl bp : Nat) : Nat := ASVG.Beitragsgrundlage.beitrag bgl bp
 
-/-- § 27 Abs 1 Z 1: Krankenversicherung gesamt 7,65 %. -/
+/-- § 27 Abs 1 Z 1: Krankenversicherung gesamt 7,65 %.
+    @key 10008422/p27/abs1/z1
+    @key 10008422/p27/abs1/satz1
+    @key 10008422/p27/abs1/s1/satz1 -/
 def kvGesamt : Nat := 765
-/-- § 27 Abs 1a Z 1: Eigenleistung der Pflichtversicherten in der Krankenversicherung 6,8 %. -/
+/-- § 27 Abs 1a Z 1: Eigenleistung der Pflichtversicherten in der Krankenversicherung 6,8 %.
+    @key 10008422/p27/abs1a/satz1
+    @key 10008422/p27/abs1a/z1 -/
 def kvSelbst : Nat := 680
-/-- § 27 Abs 1a Z 2: Leistung des Bundes in der Krankenversicherung 0,85 %. -/
+/-- § 27 Abs 1a Z 2: Leistung des Bundes in der Krankenversicherung 0,85 %.
+    @key 10008422/p27/abs1a/z2 -/
 def kvBund : Nat := 85
-/-- § 27 Abs 1 Z 2: Pensionsversicherung gesamt 22,8 %. -/
+/-- § 27 Abs 1 Z 2: Pensionsversicherung gesamt 22,8 %.
+    @key 10008422/p27/abs1/z2 -/
 def pvGesamt : Nat := 2280
-/-- § 27 Abs 2 Z 1: Eigenleistung der Pflichtversicherten in der Pensionsversicherung 18,5 %. -/
+/-- § 27 Abs 2 Z 1: Eigenleistung der Pflichtversicherten in der Pensionsversicherung 18,5 %.
+    @key 10008422/p27/abs2/satz1
+    @key 10008422/p27/abs2/z1 -/
 def pvSelbst : Nat := 1850
-/-- § 27 Abs 2 Z 2: Leistung des Bundes (Steueraufkommen der Pflichtversicherten) 4,3 %. -/
+/-- § 27 Abs 2 Z 2: Leistung des Bundes (Steueraufkommen der Pflichtversicherten) 4,3 %.
+    @key 10008422/p27/abs2/z2 -/
 def pvBund : Nat := 430
 
 /-- Eigenleistung der Pflichtversicherten (KV und PV) in Cent aus einer Beitragsgrundlage: jeder Teil für sich
@@ -165,7 +185,8 @@ structure PvTeil where
 
 /-- § 27 Abs 6 GSVG bis 31. Dezember 2026: Bei aufgeschobener Alterspension (`aufschub`) für jeden Monat der
     Erhöhung die Hälfte des Eigenanteils (18,5 %, also 9,25 %) aus Mitteln der Pensionsversicherung (Lesart); sonst
-    zahlt die Person 18,5 %. -/
+    zahlt die Person 18,5 %.
+    @key 10008422/p27/abs6 -/
 def pvPerson2026 (aufschub : Bool) (bgl : Nat) : PvTeil :=
   if aufschub then ⟨beitrag bgl 925, beitrag bgl 925⟩ else ⟨beitrag bgl pvSelbst, 0⟩
 
@@ -180,12 +201,15 @@ def pvPerson2027 (abs6 : Bool) (bgl : Nat) : PvTeil :=
     positiv ist nachzuzahlen, negativ gutzuschreiben. -/
 def nachbemessung (vorl endg monate : Nat) : Int := (monate * selbst endg : Nat) - (monate * selbst vorl : Nat)
 
-/-- § 27 Abs 5 GSVG: Ohne Auskunft wird der Beitrag aus der Höchstbeitragsgrundlage (`hoechst`) bemessen. -/
+/-- § 27 Abs 5 GSVG: Ohne Auskunft wird der Beitrag aus der Höchstbeitragsgrundlage (`hoechst`) bemessen.
+    @key 10008422/p27/abs5/satz1
+    @key 10008422/p27/abs5/satz2 -/
 def bglOhneAuskunft (hoechst : Nat) (auskunftErteilt : Bool) (bgl : Nat) : Nat :=
   if auskunftErteilt then bgl else hoechst
 
 /-- § 27f Abs 2 GSVG bis 31. Dezember 2026: 21 Stufen (obere Grenze der Beitragsgrundlage, Pauschalbetrag) in
-    Cent. -/
+    Cent.
+    @key 10008422/p27f/abs2 -/
 def tabelle2026 : List (Nat × Nat) :=
   [(50000, 9000), (60000, 11000), (70000, 13000), (80000, 15000), (90000, 17000), (100000, 19000),
    (110000, 21000), (120000, 21000), (130000, 22500), (140000, 24000), (150000, 26000), (160000, 28000),
@@ -201,7 +225,8 @@ def tabelle2027 : List (Nat × Nat) :=
 
 /-- Der Pauschalbetrag der Tabelle für eine monatliche Beitragsgrundlage in der Krankenversicherung (Cent): die
     erste Stufe, deren obere Grenze die Grundlage nicht unterschreitet; über 2 900,00 Euro kein Anspruch (0).
-    `versichertAm31Mai`: Pflicht- oder Selbstversicherung am Stichtag 31. Mai (§ 27f Abs 1). -/
+    `versichertAm31Mai`: Pflicht- oder Selbstversicherung am Stichtag 31. Mai (§ 27f Abs 1).
+    @key 10008422/p27f/abs1/satz1 -/
 def gutschrift (tab : List (Nat × Nat)) (versichertAm31Mai : Bool) (bgl : Nat) : Nat :=
   if versichertAm31Mai && decide (bgl ≤ 290000) then ((tab.find? (fun p => decide (bgl ≤ p.1))).map (·.2)).getD 0
   else 0
@@ -349,5 +374,57 @@ example :
     beitrag 300000 kvSelbst = 20400 ∧ beitrag 300000 pvSelbst = 55500 ∧ selbst 300000 = 75900 ∧
     beitrag 300000 kvBund = 2550 ∧ beitrag 300000 pvBund = 12900 ∧ bund 300000 = 15450 := by
   decide
+
+/-! ## Ergänzungen: Beitragspflicht, Anrechnung, maßgebliche Grundlage der Gutschrift -/
+
+/-- § 27 Abs 1 Schlussteil Satz 2: Zahlungen einer Selbsthilfeeinrichtung oder des Künstler-Sozialversicherungsfonds werden auf den
+    Beitrag angerechnet (Cent).
+    @key 10008422/p27/abs1/s1/satz2 -/
+def nachAnrechnung (beitragBetrag zahlung : Nat) : Nat := beitragBetrag - zahlung
+
+/-- § 27 Abs 3 Satz 1 und 2: Voller Beitrag im Monat des Beginns; ist in diesem Monat schon aus früherer Beitragspflicht zu zahlen,
+    beginnt die Beitragspflicht mit dem nächsten Monatsersten. Ergebnis: Monatsindex (Jahr mal 12 plus Monat minus 1).
+    @key 10008422/p27/abs3/satz1
+    @key 10008422/p27/abs3/satz2 -/
+def beitragsBeginnMonat (beginnMonatIndex : Nat) (schonBeitragImMonat : Bool) : Nat :=
+  if schonBeitragImMonat then beginnMonatIndex + 1 else beginnMonatIndex
+
+/-- § 27 Abs 4 Satz 1, 2 und Abs 4a: Führt die Witwe, der Witwer oder der eingetragene Partner den Betrieb fort und beginnt die
+    Berechtigung schon im Sterbemonat, beginnt die Beitragspflicht in der Pensionsversicherung erst im Folgemonat, wenn für den
+    Verstorbenen im Sterbemonat Beitragspflicht bestand (auch bei § 115 Abs 4). `none`: Satz 1 trifft nicht zu.
+    @key 10008422/p27/abs4/satz1
+    @key 10008422/p27/abs4/satz2
+    @key 10008422/p27/abs4a -/
+def witwenPvBeginn (fortfuehrungImSterbemonat verstorbenerBeitragspflichtig : Bool) (sterbeMonatIndex : Nat) : Option Nat :=
+  if fortfuehrungImSterbemonat && verstorbenerBeitragspflichtig then some (sterbeMonatIndex + 1) else none
+
+/-- § 27 Abs 4 Satz 3: Die Beitragspflicht endet mit dem Ende der Pflichtversicherung (§ 7, `GSVG.BeginnEnde`).
+    @key 10008422/p27/abs4/satz3 -/
+def beitragspflichtEnde (endeVersicherungMonatIndex monatIndex : Nat) : Bool := decide (monatIndex ≤ endeVersicherungMonatIndex)
+
+/-- § 27f Abs 1 Satz 2 bis 4: Maßgeblich ist die letzte endgültige Grundlage, ohne eine die vorläufige nach § 25a; eine
+    Änderung auf Antrag (§ 25a Abs 5) und § 35b sind nicht anzuwenden.
+    @key 10008422/p27f/abs1/satz2
+    @key 10008422/p27f/abs1/satz3
+    @key 10008422/p27f/abs1/satz4 -/
+def bgl27f (letzteEndgueltige : Option Nat) (vorlaeufigOhneAenderung : Nat) : Nat := letzteEndgueltige.getD vorlaeufigOhneAenderung
+
+/-- § 27f Abs 4: Geprüft wird zum 1. Juni; spätere Änderungen wirken nicht: Die Gutschrift hängt nur am Stand dieses Tages.
+    @key 10008422/p27f/abs4/satz1
+    @key 10008422/p27f/abs4/satz2 -/
+def gutschriftNachStichtag (amStichtag _spaeter : Nat) : Nat := gutschriftFuer 2026 true amStichtag
+
+/-- § 27f Abs 5: Flüssig im dritten Quartal mit der Beitragsvorschreibung.
+    @key 10008422/p27f/abs5 -/
+def gutschriftQuartal : Nat := 3
+
+/-- Befund: Spätere Änderungen der Grundlage ändern die Gutschrift nicht. -/
+theorem stichtag_bindet (a b c : Nat) : gutschriftNachStichtag a b = gutschriftNachStichtag a c := rfl
+
+example : nachAnrechnung 1000 300 = 700 ∧ nachAnrechnung 200 300 = 0 ∧ beitragsBeginnMonat 24312 false = 24312 ∧
+    beitragsBeginnMonat 24312 true = 24313 ∧ witwenPvBeginn true true 24312 = some 24313 ∧
+    witwenPvBeginn true false 24312 = none ∧ witwenPvBeginn false true 24312 = none ∧ beitragspflichtEnde 10 10 = true ∧
+    beitragspflichtEnde 10 11 = false ∧ bgl27f (some 100) 200 = 100 ∧ bgl27f none 200 = 200 ∧ gutschriftQuartal = 3 ∧
+    gutschriftNachStichtag 55110 0 = 11000 := by decide
 
 end AustrianLawLean.GSVG.Beitrag
