@@ -475,6 +475,7 @@ import AustrianLawLean.Alltagsfristen.GewO
 import AustrianLawLean.Alltagsfristen.GlBGLaender
 import AustrianLawLean.Alltagsfristen.GrundkaufLaender
 import AustrianLawLean.Alltagsfristen.GSVG1
+import AustrianLawLean.Alltagsfristen.GSVG2
 import AustrianLawLean.Alltagsfristen.GutsAG
 import AustrianLawLean.Alltagsfristen.GutsAngG
 import AustrianLawLean.Alltagsfristen.GVBGTirol
@@ -1308,6 +1309,7 @@ import AustrianLawLean.Betraege.EUVollstrAHG
 import AustrianLawLean.Betraege.Fleischuntersuchung
 import AustrianLawLean.Betraege.GebAG
 import AustrianLawLean.Betraege.GSVG1
+import AustrianLawLean.Betraege.GSVG2
 import AustrianLawLean.Betraege.HDG
 import AustrianLawLean.Betraege.IGL2027
 import AustrianLawLean.Betraege.IngG
@@ -2861,6 +2863,7 @@ import AustrianLawLean.Fragen.GewaesserUndWasserrecht
 import AustrianLawLean.Fragen.Gewaltschutz
 import AustrianLawLean.Fragen.Gewebebank
 import AustrianLawLean.Fragen.Gewerbe
+import AustrianLawLean.Fragen.GewerblichBeitraege
 import AustrianLawLean.Fragen.GewerblichVersichert
 import AustrianLawLean.Fragen.GlaubeUndBildung
 import AustrianLawLean.Fragen.GlBG
@@ -4164,9 +4167,14 @@ import AustrianLawLean.GSpG.Spielbankabgabe
 import AustrianLawLean.GSpG.Strafen
 import AustrianLawLean.GSVG.Ausnahmen
 import AustrianLawLean.GSVG.BeginnEnde
+import AustrianLawLean.GSVG.BeitraegeBesondere
+import AustrianLawLean.GSVG.BeitraegeWeitere
 import AustrianLawLean.GSVG.Beitrag
 import AustrianLawLean.GSVG.Beitragsgrundlage
+import AustrianLawLean.GSVG.Eintreibung
+import AustrianLawLean.GSVG.Faelligkeit
 import AustrianLawLean.GSVG.Freiwillig
+import AustrianLawLean.GSVG.Mehrfachversicherung
 import AustrianLawLean.GSVG.Meldung
 import AustrianLawLean.GSVG.Pflicht
 import AustrianLawLean.GSVG.Selbstversicherung
