@@ -1,12 +1,14 @@
 import AustrianLawLean.Grundlagen.Entscheidungsbaum
 import AustrianLawLean.Bauordnung.Baubeginn
 import AustrianLawLean.MRG.DiagrammKuendigung
+import AustrianLawLean.Bauordnung.DiagrammSolar2027
 
 /-!
 # Entscheidungsbäume ‚Brauche ich im Burgenland eine Baubewilligung?‘
 
 Je Vorhaben ein Bild: Gartenhaus, Schwimmbecken, Solaranlage (Photovoltaik), Carport, Zaun oder Mauer. Jede Frage rechnet das Modell `BgldBauG.Querschnitt` (`Bauordnung.verfahren`); wann man beginnen darf, sagt `Bauordnung.Baubeginn`.
 Stand 30. Dezember 2026. Fundstellen: §§ 16, 17 Bgld. BauG (`LBG40020734`, `LBG40029791`), § 18; § 1 Abs 2 Z 7, 8 Bgld. BauG (`LBG40027879`); Fassungen wie in den beiden Modulen.
+Photovoltaik: Bis 31. Dezember 2026 gilt der Baum des Landes (`pvAlt`), ab 2027 der gemeinsame Zweig nach dem EABG (`DiagrammSolar2027`, `NOR40278871`, `NOR40278922`, `NOR40278923`).
 
 ## Aufbau der Bilder
 
@@ -42,6 +44,7 @@ open Grundlagen Grundlagen.Bauen Grundlagen.Diagramm
 open Grundlagen.DiagrammLinks (docs alleKnotenVerlinkt)
 open Grundlagen.Entscheidungsbaum
 open AustrianLawLean.MRG.DiagrammKuendigung (nurJa)
+open AustrianLawLean.Bauordnung.DiagrammSolar2027 (mitStichtag)
 
 /-- Die Antworten auf die Fragen eines Bildes, nach der Nummer der Frage. -/
 abbrev Antworten := Nat → Bool
@@ -80,7 +83,7 @@ def pv_frei : Kasten := ⟨"pv-frei", "Kein Bauverfahren.\nElektrizitätsrecht u
 def pv_offen : Kasten := ⟨"pv-offen", "Kein Bauverfahren.\nAber die Genehmigung\nnach dem Elektrizitäts-\nwesengesetz, erst\ngenehmigen lassen,\ndann bauen.", .ende, "LBG40027879", linkBgldBauG⟩
 def pv_offen2 : Kasten := ⟨"pv-offen2", "Offen: Noch nicht\nbeginnen.\nErst das Bauamt fragen.", .ende, "LBG40027879", linkBgldBauG⟩
 /-- Solaranlage (Photovoltaik) im Burgenland. -/
-def pvBaum : Baum Antworten Kasten :=
+def pvAlt : Baum Antworten Kasten :=
   (nurJa "pv0" "Höchstens 20 kW\nSpitzenleistung?" (fun a => a 0) "LBG40027879" linkBgldBauG
     (nurJa "pv1" "Auf einem Gebäude der\nGebäudeklasse 1, 2 oder 3\n(Planer fragen)?" (fun a => a 1) "LBG40027879" linkBgldBauG
       (nurJa "pv2" "Flach aufliegend oder\neingefügt oder höchstens 15\nGrad schräg gestellt,\nhöchstens 30 cm über der\nDachdeckung?" (fun a => a 2) "LBG40027879" linkBgldBauG
@@ -94,6 +97,8 @@ def pvBaum : Baum Antworten Kasten :=
     (nurJa "pv5" "Braucht die Anlage eine\nGenehmigung nach dem\nElektrizitätsgesetz\n(Installateur fragen)?" (fun a => a 5) "LBG40027879" linkBgldBauG
       (.blatt pv_offen)
       (.blatt pv_offen2)))
+/-- Mit der Stichtagsfrage; ab 2027 der gemeinsame Zweig nach dem EABG. -/
+def pvBaum : Baum Antworten Kasten := mitStichtag pvAlt
 def pvDiagramm : Diagramm := zeichnen "Solaranlage (Photovoltaik) im Burgenland" id pvBaum
 
 def cp_mit : Kasten := ⟨"cp-mit", "Schriftliche\nMitteilung samt\nUnterlagen an die\nBaubehörde, mindestens\n14 Tage vor Baubeginn.\nNur wenn baupolizeiliche\nInteressen nicht\nwesentlich betroffen\nsind.", .ende, "LBG40020734", linkBgldBauG⟩
@@ -186,32 +191,32 @@ theorem bgld_pool_weg4 (a : Antworten) (vol w t u : Nat) (l : Lage) (h0 : a 0 = 
   modell [H0]
 
 theorem bgld_pv_weg1 (a : Antworten) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) :
-    auswerten a pvBaum = pv_frei := by
-  simp [pvBaum, nurJa, auswerten, h0, h1, h2]
+    auswerten a pvAlt = pv_frei := by
+  simp [pvAlt, nurJa, auswerten, h0, h1, h2]
 
 theorem bgld_pv_weg2 (a : Antworten) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = false) (h3 : a 3 = true) :
-    auswerten a pvBaum = pv_offen := by
-  simp [pvBaum, nurJa, auswerten, h0, h1, h2, h3]
+    auswerten a pvAlt = pv_offen := by
+  simp [pvAlt, nurJa, auswerten, h0, h1, h2, h3]
 
 theorem bgld_pv_weg3 (a : Antworten) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = false) (h3 : a 3 = false) :
-    auswerten a pvBaum = pv_offen2 := by
-  simp [pvBaum, nurJa, auswerten, h0, h1, h2, h3]
+    auswerten a pvAlt = pv_offen2 := by
+  simp [pvAlt, nurJa, auswerten, h0, h1, h2, h3]
 
 theorem bgld_pv_weg4 (a : Antworten) (h0 : a 0 = true) (h1 : a 1 = false) (h2 : a 4 = true) :
-    auswerten a pvBaum = pv_offen := by
-  simp [pvBaum, nurJa, auswerten, h0, h1, h2]
+    auswerten a pvAlt = pv_offen := by
+  simp [pvAlt, nurJa, auswerten, h0, h1, h2]
 
 theorem bgld_pv_weg5 (a : Antworten) (h0 : a 0 = true) (h1 : a 1 = false) (h2 : a 4 = false) :
-    auswerten a pvBaum = pv_offen2 := by
-  simp [pvBaum, nurJa, auswerten, h0, h1, h2]
+    auswerten a pvAlt = pv_offen2 := by
+  simp [pvAlt, nurJa, auswerten, h0, h1, h2]
 
 theorem bgld_pv_weg6 (a : Antworten) (h0 : a 0 = false) (h1 : a 5 = true) :
-    auswerten a pvBaum = pv_offen := by
-  simp [pvBaum, nurJa, auswerten, h0, h1]
+    auswerten a pvAlt = pv_offen := by
+  simp [pvAlt, nurJa, auswerten, h0, h1]
 
 theorem bgld_pv_weg7 (a : Antworten) (h0 : a 0 = false) (h1 : a 5 = false) :
-    auswerten a pvBaum = pv_offen2 := by
-  simp [pvBaum, nurJa, auswerten, h0, h1]
+    auswerten a pvAlt = pv_offen2 := by
+  simp [pvAlt, nurJa, auswerten, h0, h1]
 
 theorem bgld_cp_weg1 (a : Antworten) (f h : Nat) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (H0 : l.schutzzone = false) (H1 : BgldBauG.widmungOk l.widmung = true) (H2 : f ≤ qm 20) (H3 : l.angebaut = false) :
     auswerten a cpBaum = cp_mit ∧

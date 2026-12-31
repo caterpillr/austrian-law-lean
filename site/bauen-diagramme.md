@@ -14,11 +14,13 @@ Baubewilligung für Gartenhaus, Pool oder Zaun, Nachbars Äste, Lärm und Rauch,
   <a class="entry-card" href="diagramme/bauen-oberoesterreich.html"><b>Baubewilligung in Oberösterreich</b><span>Gartenhaus, Schwimmbecken, Solaranlage, Carport, Zaun oder Mauer: ansuchen, melden oder frei?</span></a>
   <a class="entry-card" href="diagramme/bauen-salzburg.html"><b>Baubewilligung in Salzburg</b><span>Gartenhaus, Solaranlage, Zaun oder Mauer: ansuchen, melden oder frei?</span></a>
   <a class="entry-card" href="diagramme/bauen-steiermark.html"><b>Baubewilligung in der Steiermark</b><span>Gartenhaus, Schwimmbecken, Solaranlage, Carport, Zaun oder Mauer: ansuchen, melden oder frei?</span></a>
-  <a class="entry-card" href="diagramme/bauen-tirol.html"><b>Baubewilligung in Tirol</b><span>Gartenhaus, Carport, Zaun oder Mauer: ansuchen, melden oder frei?</span></a>
+  <a class="entry-card" href="diagramme/bauen-tirol.html"><b>Baubewilligung in Tirol</b><span>Gartenhaus, Solaranlage, Carport, Zaun oder Mauer: ansuchen, melden oder frei?</span></a>
   <a class="entry-card" href="diagramme/bauen-vorarlberg.html"><b>Baubewilligung in Vorarlberg</b><span>Gartenhaus, Schwimmbecken, Solaranlage, Carport, Zaun oder Mauer: ansuchen, melden oder frei?</span></a>
   <a class="entry-card" href="diagramme/bauen-kaernten.html"><b>Baubewilligung in Kärnten</b><span>Gartenhaus, Schwimmbecken, Solaranlage, Carport, Zaun oder Mauer: ansuchen, melden oder frei?</span></a>
   <a class="entry-card" href="diagramme/bauen-burgenland.html"><b>Baubewilligung im Burgenland</b><span>Gartenhaus, Schwimmbecken, Solaranlage, Carport, Zaun oder Mauer: ansuchen, melden oder frei?</span></a>
 </div>
+
+**Solaranlagen auf freier Fläche ab 1. Jänner 2027:** Die Bilder zeigen sie nicht. Im Grünland ist nach dem Erneuerbaren-Ausbau-Beschleunigungsgesetz (Anhang 1) nur eine widmungskonforme Agri-Solaranlage bis 5.000 m² frei. Eine andere Anlage braucht bis 5.000 m² eine Anzeige, bis 10.000 m² ein vereinfachtes Verfahren und darüber eine Genehmigung. In besonders geschützten Gebieten, bei erheblichen Folgen für Mensch oder Umwelt oder für Agri-Anlagen, Altlasten und Straßenerhalter gelten andere Stufen. Verlangt keine andere Vorschrift ein Verfahren, ist die Anlage auch dann frei (§ 13 Abs 6). Fragen Sie vor dem Bau bei der Behörde.
 
 ## Nachbarn und Grundstück
 

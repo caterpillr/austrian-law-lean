@@ -11,6 +11,10 @@ Querschnitte tatsächlich verwenden: Für **jede** Einfriedung (Höhe, Sockelhö
 neun Ländern, dass eine in allen Maßen kleinere oder gleich große Ausführung bei sonst gleicher `Lage` (Abstandsflächen
 eingehalten) nicht strenger behandelt wird.
 
+**Stichtag:** Die Sätze über `verfahren` betreffen für Photovoltaik die Rechtslage bis 31. Dezember 2026. Ab 2027
+entscheidet das EABG (`EABG.Verfahren.verfahren`), und `Bauordnung.verfahrenAm` gibt für jede Anlage keine Antwort der
+Länder; die Ordnung nach Größe gilt dort deshalb ohne Aussage (`photovoltaik_kleiner_nie_strenger_am`).
+
 Dieses Modul zitiert keinen neuen Gesetzestext. Wortlaute, Fassungen und Dokumentnummern stehen in den Köpfen der
 neun Querschnitte (`WrBO.Querschnitt`, `NOeBO.Querschnitt`, `OoeBauO.Querschnitt`, `SbgBauPolG.Querschnitt`,
 `StmkBauG.Querschnitt`, `TBO.Querschnitt`, `VbgBauG.Querschnitt`, `KBO.Querschnitt`, `BgldBauG.Querschnitt`);
@@ -152,6 +156,29 @@ example (land : Bundesland) :
     rang (verfahren land (.einfriedung 100 20 false) Lage.hausgarten) ≤
       rang (verfahren land zaun120 Lage.hausgarten) :=
   einfriedung_niedriger_nie_strenger land 120 30 100 20 false Lage.hausgarten (by omega) (by omega) rfl
+
+/-- Mit Stichtag: An jedem Tag wird die kleinere Anlage in keinem Land strenger behandelt (ab 2027 gibt kein Land
+    mehr eine Antwort). -/
+theorem photovoltaik_kleiner_nie_strenger_am (d : Datum) (land : Bundesland) (a b : Nat) (aufB dach : Bool)
+    (a' b' : Nat) (l : Lage) (ha : a' ≤ a) (hb : b' ≤ b) (habst : l.abstandsflaechenEingehalten = true) :
+    rang (verfahrenAm d land (.photovoltaik ⟨a', aufB, b', dach⟩) l) ≤
+      rang (verfahrenAm d land (.photovoltaik ⟨a, aufB, b, dach⟩) l) := by
+  by_cases h : d.lt EABG.Verfahren.inkrafttreten = true
+  · have key : ∀ q, verfahrenAm d land (.photovoltaik q) l = verfahren land (.photovoltaik q) l ∨
+        land = .kaernten := by
+      intro q; cases land <;> simp [verfahrenAm, h]
+    by_cases hk : land = .kaernten
+    · subst hk
+      have hf : d.lt KBO.fassung2027 = true := h
+      simp only [verfahrenAm, KBO.verfahrenAm, hf, ite_true]
+      split
+      · exact Nat.le_refl _
+      · exact photovoltaik_kleiner_nie_strenger .kaernten a b aufB dach a' b' l ha hb habst
+    · rw [(key _).resolve_right hk, (key _).resolve_right hk]
+      exact photovoltaik_kleiner_nie_strenger land a b aufB dach a' b' l ha hb habst
+  · have h' : d.lt EABG.Verfahren.inkrafttreten = false := by simpa using h
+    rw [pv_ab_2027_keine_landesantwort d h', pv_ab_2027_keine_landesantwort d h']
+    exact Nat.le_refl _
 
 /-- Beispiel zu `photovoltaik_kleiner_nie_strenger`: Gegenüber der dachparallelen 8-kW-Anlage von `Bauordnung.pv8`
     (Höhe 1 m) ist eine mit 5 kW und 80 cm in allen neun Ländern nicht strenger behandelt. -/

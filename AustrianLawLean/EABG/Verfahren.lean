@@ -57,6 +57,10 @@ Sinn von Abs 6 und 7 ist, sagt er auch nicht (§ 13 Abs 4 nennt die ‚Meldepfli
   Anzeige oder Meldung verlangt.
 * **Luftwärmepumpe (`luftwaermepumpe_leise_frei`):** Hält sie 40 dB am Tag und 33 dB in der Nacht an der
   Grundstücksgrenze und am geschützten Fenster der Nachbarn ein, ist sie ebenso frei.
+* **Erdwärme (`waermepumpen_erdreich`):** Flachkollektor und Erdsonde (bis 300 m, nicht in gespanntem Grundwasser) sind
+  außerhalb der wasserrechtlich besonders geschützten Gebiete, der Siedlungen ohne zentrale Trinkwasserversorgung und der
+  Schutzgebiete A bis C frei; sonst gilt das vereinfachte Verfahren oder, wo das Wasserrecht nur eine Anzeige verlangt,
+  die Anzeige (§ 13 Abs 7).
 * **Ohne Vorgaben des § 14 (`frei_ohne_vorgaben_anzeige`):** Fehlen Sicherheit, Stand der Technik oder der
   Gewerbeberechtigte, ist auch eine freigestellte Anlage anzuzeigen, außer sie ist schon nach Abs 6 frei.
 * **Altfälle (`altes_recht_vor_2027`, `bereits_erfasst_frei`):** Was vor 2027 eingeleitet wurde, läuft nach altem Recht;
@@ -72,8 +76,7 @@ Sinn von Abs 6 und 7 ist, sagt er auch nicht (§ 13 Abs 4 nennt die ‚Meldepfli
 
 ## Nicht modelliert
 
-* Änderungen, Repowering (Anhang 1 Z 10, Z 18), Wind, Wasser, Biomasse, Leitungen, andere Wärmepumpen (Z 13 lit a,
-  Z 14, Z 15) und Tiefen-Geothermie.
+* Änderungen, Repowering (Anhang 1 Z 10, Z 18), Wind, Wasser, Biomasse, Leitungen und Tiefen-Geothermie.
 * §§ 2 Abs 2, 3 (Planung, Donaukraftwerke), 13 Abs 3 Z 1 bis 8 und 10, Abs 5 und 8; § 14 Abs 3; § 63 Abs 2.
 * Die materiellen Vorschriften des Landesrechts (Abstände, Bautechnik, Widmung): § 13 Abs 4 nennt nur die Pflichten
   zur Genehmigung, Anzeige und Meldung.
@@ -108,7 +111,7 @@ Sinn von Abs 6 und 7 ist, sagt er auch nicht (§ 13 Abs 4 nennt die ‚Meldepfli
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 13, 14, 63, Anhang 1 EABG | `dachanlage_frei`, `luftwaermepumpe_leise_frei`, `frei_ohne_vorgaben_anzeige`, `altes_recht_vor_2027`
+-- Modultabelle: §§ 13, 14, 63, Anhang 1 EABG | `dachanlage_frei`, `waermepumpen_erdreich`, `luftwaermepumpe_leise_frei`, `frei_ohne_vorgaben_anzeige`, `altes_recht_vor_2027`
 
 set_option autoImplicit false
 
@@ -117,7 +120,7 @@ namespace AustrianLawLean.EABG.Verfahren
 open Grundlagen (Datum)
 open Grundlagen.Wertung (Wertung)
 
-/-- Die vier kleinen Anlagenarten dieses Moduls. -/
+/-- Die kleinen Anlagenarten dieses Moduls. -/
 inductive Art
   /-- Solarenergieanlage auf oder an einem Gebäude oder einer baulichen Anlage. -/
   | solarGebaeude
@@ -125,6 +128,12 @@ inductive Art
   | solarFreiflaeche
   /-- Luftwärmepumpe. -/
   | luftwaermepumpe
+  /-- Wasser/Wasser-Wärmepumpe (Z 13 lit a). -/
+  | wasserWaermepumpe
+  /-- Flachkollektor-Wärmepumpe (Z 14). -/
+  | flachkollektor
+  /-- Wärmepumpe mit Erdsonden (Z 15). -/
+  | erdsonde
   /-- Elektrischer Batteriespeicher in einem Gebäude oder einer baulichen Anlage. -/
   | batterieImGebaeude
   deriving DecidableEq, Repr
@@ -189,6 +198,14 @@ structure Anlage where
   sonderstandort : Bool
   /-- Schall höchstens 40 dB tags und 33 dB nachts an der Grundstücksgrenze und am geschützten Fenster (Z 13 lit b). -/
   schallEingehalten : Bool
+  /-- Wasserrechtlich besonders geschütztes Gebiet (§ 31c Abs 5 lit a WRG; Flachkollektor und Erdsonde). -/
+  wasserGeschuetzt : Bool
+  /-- Geschlossenes Siedlungsgebiet ohne zentrale Trinkwasserversorgung (§ 31c Abs 5 lit a WRG). -/
+  siedlungOhneTrinkwasser : Bool
+  /-- Gebiet mit gespanntem oder artesisch gespanntem Grundwasser (nur Erdsonde). -/
+  gespanntesGrundwasser : Bool
+  /-- Tiefe der Erdsonden in Metern. -/
+  sondenTiefeM : Nat
   /-- Batterie in einem gesonderten Brandabschnitt. -/
   brandabschnitt : Bool
   /-- Gebäude mindestens 4 m vom nächsten Gebäude entfernt und ausschließlich Stromspeicher (Z 17). -/
@@ -218,6 +235,11 @@ def spalte3 (a : Anlage) : Bool :=
       (decide (a.flaecheQm ≤ 5000) && !a.schutzgebietAC &&
           !(a.sicherheitszone && decide (100 < a.flaecheQm)) && !a.gruenland)
   | .luftwaermepumpe => a.schallEingehalten
+  | .wasserWaermepumpe => false
+  | .flachkollektor => !a.wasserGeschuetzt && !a.siedlungOhneTrinkwasser && !a.schutzgebietAC
+  | .erdsonde =>
+      !a.wasserGeschuetzt && !a.siedlungOhneTrinkwasser && !a.gespanntesGrundwasser &&
+        decide (a.sondenTiefeM ≤ 300) && !a.schutzgebietAC
   | .batterieImGebaeude =>
       (decide (a.kwh ≤ 20) && !a.hauptzweck) ||
       (decide (a.kwh ≤ 1000) && a.speicherbauMitAbstand && !a.gruenland && !a.schutzgebietAC)
@@ -233,6 +255,9 @@ def spalte2 (a : Anlage) : Bool :=
       (a.strassenerhalter && !a.schutzgebietAC) ||
       a.sonderstandort
   | .luftwaermepumpe => false
+  | .wasserWaermepumpe => false
+  | .flachkollektor => false
+  | .erdsonde => false
   | .batterieImGebaeude =>
       (decide (a.kwh ≤ 100) && a.brandabschnitt && !a.hauptzweck) ||
       (decide (a.kwh ≤ 4000) && a.speicherbauMitAbstand && !a.gruenland && !a.schutzgebietAC)
@@ -246,6 +271,9 @@ def spalte1 (a : Anlage) : Bool :=
       (a.gruenland && decide (a.flaecheQm ≤ 10000) && !a.schutzgebietAC && !a.schutzgebietE) ||
       (a.agri && decide (a.flaecheQm ≤ 20000) && !a.schutzgebietAC)
   | .luftwaermepumpe => false
+  | .wasserWaermepumpe => !a.schutzgebietAC
+  | .flachkollektor => !a.schutzgebietAC
+  | .erdsonde => !a.schutzgebietAC
   | .batterieImGebaeude =>
       (decide (a.kwh ≤ 250) && a.brandabschnitt && !a.hauptzweck) ||
       (decide (a.kwh ≤ 5000) && a.speicherbauMitAbstand && !a.gruenland && !a.schutzgebietAC)
@@ -314,6 +342,7 @@ def hausdach : Anlage :=
   { art := .solarGebaeude, flaecheQm := 60, kwh := 10, hauptzweck := false, denkmalschutz := false,
     sicherheitszone := false, schutzgebietAC := false, schutzgebietE := false, gruenland := false, agri := false,
     widmungskonform := false, strassenerhalter := false, sonderstandort := false, schallEingehalten := true,
+    wasserGeschuetzt := false, siedlungOhneTrinkwasser := false, gespanntesGrundwasser := false, sondenTiefeM := 100,
     brandabschnitt := false, speicherbauMitAbstand := false, wesentlich := .nein, vorgaben14 := .ja,
     sonstiges := .bewilligung, bereitsErfasst := false, beginn := ⟨2027, 3, 1⟩ }
 
@@ -401,6 +430,28 @@ theorem waermepumpe_laut :
     verfahren { hausdach with art := .luftwaermepumpe, schallEingehalten := false, sonstiges := .keinVerfahren }
       = .frei ∧
     verfahren { hausdach with art := .luftwaermepumpe, sonstiges := .ungeklaert } = .frei := by decide +kernel
+
+/-- Wärmepumpen aus dem Erdreich und dem Wasser: Flachkollektor und Erdsonde bis 300 m außerhalb der wasserrechtlich
+    besonderen Gebiete frei; sonst vereinfachtes Verfahren, bei einem Anzeigeverfahren nach anderem Recht Anzeige (§ 13
+    Abs 7); in schutzwürdigen Gebieten der Kategorien A bis C ordentlich. Die Wasser/Wasser-Wärmepumpe ist nie frei nach
+    dem Anhang. -/
+theorem waermepumpen_erdreich :
+    verfahren { hausdach with art := .erdsonde, sondenTiefeM := 300, sonstiges := .ungeklaert } = .frei ∧
+    verfahren { hausdach with art := .erdsonde, sondenTiefeM := 301, sonstiges := .anzeigeverfahren } = .anzeige ∧
+    verfahren { hausdach with art := .erdsonde, sondenTiefeM := 301 } = .vereinfacht ∧
+    verfahren { hausdach with art := .erdsonde, wasserGeschuetzt := true, sonstiges := .anzeigeverfahren } = .anzeige ∧
+    verfahren { hausdach with art := .erdsonde, siedlungOhneTrinkwasser := true } = .vereinfacht ∧
+    verfahren { hausdach with art := .erdsonde, gespanntesGrundwasser := true, sonstiges := .anzeigeverfahren } = .anzeige ∧
+    verfahren { hausdach with art := .erdsonde, schutzgebietAC := true } = .ordentlich ∧
+    verfahren { hausdach with art := .erdsonde, schutzgebietAC := true, sonstiges := .keinVerfahren } = .frei ∧
+    verfahren { hausdach with art := .flachkollektor, gespanntesGrundwasser := true, sondenTiefeM := 400 } = .frei ∧
+    verfahren { hausdach with art := .flachkollektor, wasserGeschuetzt := true } = .vereinfacht ∧
+    verfahren { hausdach with art := .flachkollektor, siedlungOhneTrinkwasser := true, sonstiges := .anzeigeverfahren } = .anzeige ∧
+    verfahren { hausdach with art := .flachkollektor, schutzgebietAC := true } = .ordentlich ∧
+    verfahren { hausdach with art := .wasserWaermepumpe } = .vereinfacht ∧
+    verfahren { hausdach with art := .wasserWaermepumpe, sonstiges := .anzeigeverfahren } = .anzeige ∧
+    verfahren { hausdach with art := .wasserWaermepumpe, schutzgebietAC := true } = .ordentlich := by
+  decide +kernel
 
 /-- Batterie im Haus: bis 20 kWh frei, darüber Anzeige bis 100 kWh, vereinfacht bis 250 kWh (jeweils im Brandabschnitt),
     ohne Brandabschnitt ordentlich; Speicherbauten mit Abstand bis 1, 4 und 5 MWh. -/

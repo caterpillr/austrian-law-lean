@@ -11,6 +11,7 @@
       "nummer": "1",
       "dokumentnummer": "NOR40278923",
       "dateien": [
+        "AustrianLawLean/Bauordnung/DiagrammSolar2027.lean",
         "AustrianLawLean/EABG/Verfahren.lean",
         "AustrianLawLean/GewO/DiagrammBetriebsanlage.lean"
       ],
@@ -24,6 +25,7 @@
       "dokumentnummer": "NOR40278922",
       "gilt_ab": "2027-01-01",
       "dateien": [
+        "AustrianLawLean/Bauordnung/DiagrammSolar2027.lean",
         "AustrianLawLean/EABG/Verfahren.lean",
         "AustrianLawLean/KBO/Querschnitt.lean"
       ]
@@ -62,6 +64,7 @@
       "dokumentnummer": "NOR40278871",
       "gilt_ab": "2027-01-01",
       "dateien": [
+        "AustrianLawLean/Bauordnung/DiagrammSolar2027.lean",
         "AustrianLawLean/EABG/Verfahren.lean"
       ]
     },
@@ -73,6 +76,7 @@
       "dokumentnummer": "NOR40278872",
       "gilt_ab": "2027-01-01",
       "dateien": [
+        "AustrianLawLean/Bauordnung/DiagrammSolar2027.lean",
         "AustrianLawLean/EABG/Verfahren.lean"
       ]
     },

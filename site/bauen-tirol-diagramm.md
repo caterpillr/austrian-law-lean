@@ -2,11 +2,19 @@
 
 [← Bauen und Nachbarn](bauen-diagramme.md)
 
-Gartenhaus, Carport oder Zaun auf dem eigenen Grund: Die Bilder zeigen, ob Sie ansuchen, anzeigen oder melden müssen und ab wann Sie bauen dürfen (§§ 28, 30 und 34 der Tiroler Bauordnung 2022). Stand 30. Dezember 2026.
+Gartenhaus, Solaranlage, Carport oder Zaun auf dem eigenen Grund: Die Bilder zeigen, ob Sie ansuchen, anzeigen oder melden müssen und ab wann Sie bauen dürfen (§§ 28, 30 und 34 der Tiroler Bauordnung 2022). Stand 31. Dezember 2026.
+
+Solaranlagen ab 1. Jänner 2027: Die Anlage auf dem Dach Ihres Wohnhauses ist frei, Sie brauchen keine Mitteilung, Anzeige oder Bewilligung mehr, auch nicht in Schutzzone oder Ortsbildgebiet (Erneuerbaren-Ausbau-Beschleunigungsgesetz, § 13 Abs 4). Ausnahmen: Denkmalschutz, mehr als 100 m² in einer Flugplatz-Sicherheitszone, ein Gebäude vor allem zur Stromerzeugung oder erhebliche Folgen für Mensch und Umwelt. Die Anlage muss sicher sein, dem Stand der Technik entsprechen und, wo nötig, von einem Gewerbebetrieb errichtet werden, sonst ist sie anzuzeigen. Wer schon 2026 gemeldet oder eine Bewilligung bekommen hat, braucht nichts Zusätzliches. Stromspeicher bis 20 kWh im Gebäude und leise Luftwärmepumpen (40 dB am Tag, 33 dB in der Nacht) sind ebenfalls frei.
 
 ## Gartenhaus
 
 <!-- SVG:bau-tirol-gh|Entscheidungsbaum: Gartenhaus in Tirol -->
+
+## Solaranlage (Photovoltaik)
+
+Das Bild zeigt beide Zeiträume: bis 31. Dezember 2026 das Landesrecht, ab 1. Jänner 2027 das Bundesrecht ([§ 13 Abs 4](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278871/NOR40278871.html) und [Anhang 1 Z 7 lit c](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278923/NOR40278923.html) Erneuerbaren-Ausbau-Beschleunigungsgesetz, EABG). Wurde ein nötiges Genehmigungsverfahren vor 2027 eingeleitet, gilt noch das alte Recht (§ 63 Abs 1 EABG). Für Anlagen auf freier Fläche siehe [Bauen und Nachbarn](bauen-diagramme.md).
+
+<!-- SVG:bau-tirol-pv|Entscheidungsbaum: Solaranlage (Photovoltaik) in Tirol -->
 
 ## Carport
 
@@ -21,8 +29,8 @@ Gartenhaus, Carport oder Zaun auf dem eigenen Grund: Die Bilder zeigen, ob Sie a
 ## Was Sie wissen sollten
 
 * **Anzeige heißt warten:** zwei Monate ab vollständiger Anzeige, früher nur mit ausdrücklicher Zustimmung der Behörde (§ 30 Abs 3 und 4).
-* **Neu ab 1. Jänner 2027:** Eine Solaranlage auf oder an einem Gebäude braucht in der Regel weder Genehmigung noch Anzeige, auch wenn das Landesrecht eine verlangt ([§ 13 Abs 4](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278871/NOR40278871.html) und [Anhang 1 Z 7 lit c](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278923/NOR40278923.html) Erneuerbaren-Ausbau-Beschleunigungsgesetz des Bundes, EABG). Ausgenommen sind denkmalgeschützte Gebäude, Gebäude, die vor allem der Strom- oder Wärmeerzeugung aus der Anlage dienen, Anlagen über 100 m² in der Sicherheitszone eines Flugplatzes und Anlagen mit erheblichen nachteiligen Auswirkungen auf Mensch oder Umwelt. Wurde ein nötiges Genehmigungsverfahren vor 2027 eingeleitet, gilt noch das alte Recht (§ 63 Abs 1 EABG). Der nächste Punkt gibt für Solaranlagen das Landesrecht bis 31. Dezember 2026 wieder.
-* **Schwimmbecken und Solaranlage** haben kein Bild, weil offen bleibt, ob Anzeige oder Bewilligung nötig ist. Frei sind sie aber in der Regel nicht: Beginnen Sie nicht ohne Meldung beim Bauamt (§ 28 Abs 1 und 2). Mobile offene Becken über 10.000 Liter sind jedenfalls anzeigepflichtig (§ 28 Abs 2 lit c), bis 10.000 Liter gilt das Gesetz nicht (§ 1 Abs 3 lit n). Anlagen, die nach dem Tiroler Elektrizitätsgesetz bewilligt werden müssen, fallen nicht unter die Bauordnung (§ 1 Abs 3 lit c).
+* **Schwimmbecken** haben kein Bild, weil offen bleibt, ob Anzeige oder Bewilligung nötig ist. Frei sind sie aber in der Regel nicht: Beginnen Sie nicht ohne Meldung beim Bauamt (§ 28 Abs 1 und 2). Mobile offene Becken über 10.000 Liter sind jedenfalls anzeigepflichtig (§ 28 Abs 2 lit c), bis 10.000 Liter gilt das Gesetz nicht (§ 1 Abs 3 lit n).
+* **Solaranlagen bis 31. Dezember 2026:** Auch hier bleibt offen, ob Anzeige oder Bewilligung nötig war. Anlagen, die nach dem Tiroler Elektrizitätsgesetz bewilligt werden mussten, fielen nicht unter die Bauordnung (§ 1 Abs 3 lit c).
 * **Offen** bleiben unter anderem Schutzzonen, Carports über 15 m² oder mit Wänden und Einfriedungen über 2 m.
 * **Stützmauer mit Zaun:** Das Bild rechnet Mauer und Zaun zusammen. Das Gesetz sagt „insgesamt“ und lässt offen, ob es so gemeint ist (§ 28 Abs 2 lit b und Abs 3 lit c).
 * **„Weiß nicht“ zählt wie nein.** Klären Sie die Frage dann beim Bauamt, bevor Sie irgendetwas tun.

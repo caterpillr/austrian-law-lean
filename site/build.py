@@ -586,7 +586,7 @@ THEMA_GESETZ = {
        "HebG MTDG PsychG PsychThG BgldLBG KtnBStG NOeBestG OoeLBG SbgLBG StmkLBG VbgBestG AIDSG CHlG GeschlKG TBG",
     2: "StmkBSG KtnOG SbgLehrerPVWO NOeSBG SbgSBG TirBSFG BgldLBetrG KGrvG NOeGrvG OOeGrvG SbgGrvG StmkGrvG TirGrvG HSchG SBBG AMPFG AMSG SUG UeberbrG KliBG WHKZG GebBremseG APG APSG APflG ARG ARGV ASVG ASchG AUeG AVRAG AZG AlVG AngG ArbVG AuslBG BAG BBG BEinstG BMSVG BPGG BSVG "
        "EFZG GSVG GlBG HBeG IESG KJBG MSchG SchPflG SchUG SchVG SchUGBKV SchZG SchOG StudFG SchBG UG FHG HG HSG UrlG SHGG WMG SOHAG NOeKGG OoeKBBG FreiwG DLSG "
-       "WrKGG WrJSchG OoeLVBG NOeLVBG BaeckAG KAAZG BZG BgldJSchG KOVG KGEG OFG HOG WFBG BDG GehG VBG PG1965 FeiertagsruheG DHG BUAG BKUVG NVG LAG LDG PKG BezugeG RUG BRPG HbG HeimarbG BSchEG FSVG JournG KSVFG NSchG TRDG KtnHG TirHPG WrWWPG Heimrecht "
+       "WrKGG WrJSchG OoeLVBG NOeLVBG SbgMBG BaeckAG KAAZG BZG BgldJSchG KOVG KGEG OFG HOG WFBG BDG GehG VBG PG1965 FeiertagsruheG DHG BUAG BKUVG NVG LAG LDG PKG BezugeG RUG BRPG HbG HeimarbG BSchEG FSVG JournG KSVFG NSchG TRDG KtnHG TirHPG WrWWPG Heimrecht "
        "UFGAE Jugendschutz KJSG NOeJG OoeJSchG SJG StJG TJG VbgKJG KKBBG TKBG VbgKBBG GemVBG SbgGVBG StmkGVBG TirGVBG BgldSHG KtnSHG NOeSHAG OoeSHG SbgSHG TMSG",
     3: "BgldHKG EnergiearmutsG KWKG LPachtG StartWG TGVG MRG RichtWG WEG BTVG WGG WrBaumSchG WWFSG BgldFLG KtnFLG OoeFLG SbgSERG HeizKG BgldBauG KBO NOeBO OoeBauO SbgBauPolG StmkBauG TBO VbgBauG WrBO GBG BauRG "
        "GrStG BWAG DMSG ElWG MaklerG GrEStG GGG WWBG Raumordnung BgldRPG EAVG EWG EAG LiegTeilG WKlG KlGG NOeCPG KtnCPG SbgCampG TirCampG VbgCampG BgldCampG SbgGVG StmkGVG VGVG WrAGEG SbgGSG "
@@ -2044,14 +2044,23 @@ def sortier_schluessel(titel: str) -> tuple:
 # deren Seite. Die Gruppen sind dieselben wie bei den Fällen.
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
+    "MagistratsBedienstete": 2,  # AustrianLawLean/Fragen/MagistratsBedienstete.lean (Salzburg MBG)
+    "Kammerdisziplin": 2,  # AustrianLawLean/Fragen/Kammerdisziplin.lean (TÄKG, ApoKG)
+    "SachverstaendigenTarife": 7,  # AustrianLawLean/Fragen/SachverstaendigenTarife.lean (§§ 43–51 GebAG)
+    "Auslieferung": 6,  # AustrianLawLean/Fragen/Auslieferung.lean (INVÜG)
+    "Arzneiwaren": 1,  # AustrianLawLean/Fragen/Arzneiwaren.lean (Arzneiwareneinfuhr, Arzneibuch)
+    "GemeindebedienstetenBgld": 2,  # AustrianLawLean/Fragen/GemeindebedienstetenBgld.lean
     "KjhVerordnungenRest": 1,  # AustrianLawLean/Fragen/KjhVerordnungenRest.lean (Kinder- und Jugendhilfe, Kärnten und Salzburg)
     "LandwirtschaftsschulenSbgTir": 2,  # AustrianLawLean/Fragen/LandwirtschaftsschulenSbgTir.lean (Berufsschulpflicht)
     "MilStGBesondererTeil": 2,  # AustrianLawLean/Fragen/MilStGBesondererTeil.lean (MilStG 1970 §§ 10 bis 38)
     "HeerDisziplin2": 2,  # AustrianLawLean/Fragen/HeerDisziplin2.lean (HDG 2014 §§ 5 bis 8, 38, 50 bis 52, 65, 66)
     "StadtrechteRest": 7,  # AustrianLawLean/Fragen/StadtrechteRest.lean (Innsbruck, Steiermark Heilpädagogik)
     "Marke": 5,  # AustrianLawLean/Fragen/Marke.lean (Markenschutz)
+    "MarkeVerletzung": 5,  # AustrianLawLean/Fragen/MarkeVerletzung.lean (Markenverletzung, Strafe)
+    "MarkeVerletzungPraxis": 5,  # AustrianLawLean/Fragen/MarkeVerletzungPraxis.lean (Privatverkauf, Zoll, Vertreter, Gericht)
     "Notifikation": 7,  # AustrianLawLean/Fragen/Notifikation.lean (Stillhaltefristen Burgenland, Steiermark)
     "VergabeNachpruefung": 5,  # AustrianLawLean/Fragen/VergabeNachpruefung.lean (NÖ Fristen, Gebühren)
+    "StatistikRegister": 7,  # AustrianLawLean/Fragen/StatistikRegister.lean (Registerzählung, Klassifizierung)
     "FoerderungKaernten": 5,  # AustrianLawLean/Fragen/FoerderungKaernten.lean (K-WFG, K-LWG)
     "LandesverwaltungsrichterBezuege": 2,  # AustrianLawLean/Fragen/LandesverwaltungsrichterBezuege.lean
     "LandesverwaltungsrichterRuhestand": 2,  # AustrianLawLean/Fragen/LandesverwaltungsrichterRuhestand.lean
@@ -2074,6 +2083,7 @@ FRAGEN_GRUPPE = {
     "NoeElternkarenz": 2,  # AustrianLawLean/Fragen/NoeElternkarenz.lean (NÖ MSchLG, NÖ VKUG 2000)
     "Aufsichtsorgane": 3,  # AustrianLawLean/Fragen/Aufsichtsorgane.lean (Tiroler Bergwacht)
     "Krankenanstaltengesetze": 2,  # AustrianLawLean/Fragen/Krankenanstaltengesetze.lean (K-KAO § 57, Spitalgesetz Vlbg § 85)
+    "SpitalBeitragOst": 1,  # Kostenbeitrag im Spital: Burgenland, Niederösterreich, Wien
     "FamilieJugendRest": 2,  # AustrianLawLean/Fragen/FamilieJugendRest.lean (Wien, Burgenland, Vorarlberg)
     "SaatgutDuenger": 5,  # AustrianLawLean/Fragen/SaatgutDuenger.lean (Sortenzulassung, Strafen, Düngemittelzulassung, Meldung)
     "OoeEnergieeffizienz": 5,  # AustrianLawLean/Fragen/OoeEnergieeffizienz.lean (Oö. EEffG: öffentliche Einrichtungen)

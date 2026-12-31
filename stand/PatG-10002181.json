@@ -27,6 +27,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-24",
       "dateien": [
+        "AustrianLawLean/MarkSchG/Ansprueche.lean",
         "AustrianLawLean/UWG/HaftungUndFristen.lean"
       ]
     },
@@ -149,6 +150,45 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/MarkSchG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "PatG",
+      "gesetzesnummer": "10002181",
+      "art": "§",
+      "nummer": "119",
+      "dokumentnummer": "NOR40152626",
+      "hash": "sha256:aeace83b6a22195d6f0073310514169eac225abe9e4abfbad624ab70347d5093",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Ansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "PatG",
+      "gesetzesnummer": "10002181",
+      "art": "§",
+      "nummer": "149",
+      "dokumentnummer": "NOR12028803",
+      "hash": "sha256:43134f550043d5a28d62870472113935d1e273949ec567a7c9962b8e9b6bed29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Ansprueche.lean"
+      ]
+    },
+    {
+      "kurz": "PatG",
+      "gesetzesnummer": "10002181",
+      "art": "§",
+      "nummer": "154",
+      "dokumentnummer": "NOR40059535",
+      "hash": "sha256:40ff398679b6a08945ac500ed014983372c5c3b81140e350abee5fe77f608bd3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Durchsetzung.lean"
       ]
     }
   ]

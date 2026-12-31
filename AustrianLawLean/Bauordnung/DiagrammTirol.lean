@@ -1,12 +1,14 @@
 import AustrianLawLean.Grundlagen.Entscheidungsbaum
 import AustrianLawLean.Bauordnung.Baubeginn
 import AustrianLawLean.MRG.DiagrammKuendigung
+import AustrianLawLean.Bauordnung.DiagrammSolar2027
 
 /-!
 # Entscheidungsbäume ‚Brauche ich in Tirol eine Baubewilligung?‘
 
-Je Vorhaben ein Bild: Gartenhaus, Carport, Zaun oder Mauer. Jede Frage rechnet das Modell `TBO.Querschnitt` (`Bauordnung.verfahren`); wann man beginnen darf, sagt `Bauordnung.Baubeginn`.
+Je Vorhaben ein Bild: Gartenhaus, Solaranlage (ab 2027 nach dem EABG), Carport, Zaun oder Mauer. Jede Frage rechnet das Modell `TBO.Querschnitt` (`Bauordnung.verfahren`); wann man beginnen darf, sagt `Bauordnung.Baubeginn`.
 Stand 30. Dezember 2026. Fundstellen: § 28 TBO 2022 (`LTI40055071`), §§ 30, 34; §§ 1, 37, 65 TBO 2022 (`LTI40053243`, `LTI40047514`, `LTI40047543`); Fassungen wie in den beiden Modulen.
+Photovoltaik: Bis 31. Dezember 2026 gilt der Baum des Landes (`pvAlt`), ab 2027 der gemeinsame Zweig nach dem EABG (`DiagrammSolar2027`, `NOR40278871`, `NOR40278922`, `NOR40278923`).
 
 ## Aufbau der Bilder
 
@@ -34,7 +36,7 @@ Bauten, andere Vorhaben als die genannten.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Entscheidungsbäume Baubewilligung Tirol (3 Vorhaben, mit Baubeginn) | `tirol_wohlgeformt`, `tirol_offen_sichtbar`
+-- Modultabelle: Entscheidungsbäume Baubewilligung Tirol (4 Vorhaben, mit Baubeginn) | `tirol_wohlgeformt`, `tirol_offen_sichtbar`
 
 set_option autoImplicit false
 
@@ -44,6 +46,7 @@ open Grundlagen Grundlagen.Bauen Grundlagen.Diagramm
 open Grundlagen.DiagrammLinks (docs alleKnotenVerlinkt)
 open Grundlagen.Entscheidungsbaum
 open AustrianLawLean.MRG.DiagrammKuendigung (nurJa)
+open AustrianLawLean.Bauordnung.DiagrammSolar2027 (mitStichtag)
 
 /-- Die Antworten auf die Fragen eines Bildes, nach der Nummer der Frage. -/
 abbrev Antworten := Nat → Bool
@@ -68,6 +71,13 @@ def ghBaum : Baum Antworten Kasten :=
       (.blatt gh_offen))
     (.blatt gh_offen2))
 def ghDiagramm : Diagramm := zeichnen "Gartenhaus in Tirol" id ghBaum
+
+def pv_offen : Kasten := ⟨"pv-offen", "Offen für 2026: Anzeige\noder Bewilligung ist unklar.\nNicht ohne Meldung beim\nBauamt beginnen.", .ende, "LTI40055071", linkTBO⟩
+/-- Solaranlage (Photovoltaik) in Tirol bis 31. Dezember 2026: Das Modell kennt das Verfahren nicht. -/
+def pvAlt : Baum Antworten Kasten := .blatt pv_offen
+/-- Mit der Stichtagsfrage; ab 2027 der gemeinsame Zweig nach dem EABG. -/
+def pvBaum : Baum Antworten Kasten := mitStichtag pvAlt
+def pvDiagramm : Diagramm := zeichnen "Solaranlage (Photovoltaik) in Tirol" id pvBaum
 
 def cp_anz : Kasten := ⟨"cp-anz", "Bauanzeige. 2 Monate\nab vollständiger\nAnzeige warten. Früher\nnur mit ausdrücklicher\nZustimmung.", .ende, "LTI40055071", linkTBO⟩
 def cp_offen : Kasten := ⟨"cp-offen", "Offen: Noch nicht\nbeginnen, erst\ndas Bauamt fragen.", .ende, "LTI40055071", linkTBO⟩
@@ -216,14 +226,19 @@ theorem tirol_zn_weg9 (a : Antworten) (h sk : Nat) (m : Bool) (l : Lage) (h0 : a
 
 /-! ## Das Bild -/
 
-theorem tirol_anfang : [ghDiagramm, cpDiagramm, znDiagramm].map (fun d => (d.knoten.filter (fun k => decide (k.art = .anfang))).length) = [1, 1, 1] := by decide +kernel
+theorem tirol_pv_weg1 (a : Antworten) (p : Photovoltaik) (l : Lage) :
+    auswerten a pvAlt = pv_offen ∧ verfahren .tirol (.photovoltaik p) l = none := by
+  refine ⟨by simp [pvAlt, auswerten], ?_⟩
+  simp [Bauordnung.verfahren, TBO.verfahren]
 
-theorem tirol_offen_sichtbar : offeneGezeichnet id [ghBaum, cpBaum, znBaum] = true := by decide +kernel
+theorem tirol_anfang : [ghDiagramm, pvDiagramm, cpDiagramm, znDiagramm].map (fun d => (d.knoten.filter (fun k => decide (k.art = .anfang))).length) = [1, 1, 1, 1] := by decide +kernel
 
-theorem tirol_verlinkt : [ghDiagramm, cpDiagramm, znDiagramm].all alleKnotenVerlinkt = true := by decide +kernel
+theorem tirol_offen_sichtbar : offeneGezeichnet id [ghBaum, pvBaum, cpBaum, znBaum] = true := by decide +kernel
 
-theorem tirol_wohlgeformt : ∀ d ∈ [ghDiagramm, cpDiagramm, znDiagramm], d.Wohlgeformt := by decide +kernel
+theorem tirol_verlinkt : [ghDiagramm, pvDiagramm, cpDiagramm, znDiagramm].all alleKnotenVerlinkt = true := by decide +kernel
 
-theorem tirol_pfeile_eindeutig : ∀ d ∈ [ghDiagramm, cpDiagramm, znDiagramm], (d.kanten.map fun k => k.von ++ "|" ++ k.beschriftung).Nodup := by decide +kernel
+theorem tirol_wohlgeformt : ∀ d ∈ [ghDiagramm, pvDiagramm, cpDiagramm, znDiagramm], d.Wohlgeformt := by decide +kernel
+
+theorem tirol_pfeile_eindeutig : ∀ d ∈ [ghDiagramm, pvDiagramm, cpDiagramm, znDiagramm], (d.kanten.map fun k => k.von ++ "|" ++ k.beschriftung).Nodup := by decide +kernel
 
 end AustrianLawLean.Bauordnung.DiagrammTirol

@@ -1,12 +1,14 @@
 import AustrianLawLean.Grundlagen.Entscheidungsbaum
 import AustrianLawLean.Bauordnung.Baubeginn
 import AustrianLawLean.MRG.DiagrammKuendigung
+import AustrianLawLean.Bauordnung.DiagrammSolar2027
 
 /-!
 # Entscheidungsbäume ‚Brauche ich in Oberösterreich eine Baubewilligung?‘
 
 Je Vorhaben ein Bild: Gartenhaus, Schwimmbecken, Solaranlage (Photovoltaik), Carport, Zaun oder Mauer. Jede Frage rechnet das Modell `OoeBauO.Querschnitt` (`Bauordnung.verfahren`); wann man beginnen darf, sagt `Bauordnung.Baubeginn`.
 Stand 30. Dezember 2026. Fundstellen: §§ 24, 25, 26 Oö. BauO 1994 (`LOO40027091`, `LOO40025038`, `LOO40025040`), §§ 25a, 39; Fassungen wie in den beiden Modulen.
+Photovoltaik: Bis 31. Dezember 2026 gilt der Baum des Landes (`pvAlt`), ab 2027 der gemeinsame Zweig nach dem EABG (`DiagrammSolar2027`, `NOR40278871`, `NOR40278922`, `NOR40278923`).
 
 ## Aufbau der Bilder
 
@@ -42,6 +44,7 @@ open Grundlagen Grundlagen.Bauen Grundlagen.Diagramm
 open Grundlagen.DiagrammLinks (docs alleKnotenVerlinkt)
 open Grundlagen.Entscheidungsbaum
 open AustrianLawLean.MRG.DiagrammKuendigung (nurJa)
+open AustrianLawLean.Bauordnung.DiagrammSolar2027 (mitStichtag)
 
 /-- Die Antworten auf die Fragen eines Bildes, nach der Nummer der Frage. -/
 abbrev Antworten := Nat → Bool
@@ -94,12 +97,14 @@ def poolDiagramm : Diagramm := zeichnen "Schwimmbecken in Oberösterreich" id po
 def pv_frei : Kasten := ⟨"pv-frei", "Frei: ohne Antrag\nsofort beginnen.\nWidmung, Abstände,\nBebauungsplan und\nandere Gesetze gelten\ntrotzdem.\nElektrizitätsrecht und\nNetzbetreiber extra\nprüfen.", .ende, "LOO40025040", linkOoeBauO⟩
 def pv_offen : Kasten := ⟨"pv-offen", "Offen: Noch nicht\nbeginnen, erst\ndas Bauamt fragen.", .ende, "LOO40025040", linkOoeBauO⟩
 /-- Solaranlage (Photovoltaik) in Oberösterreich. -/
-def pvBaum : Baum Antworten Kasten :=
+def pvAlt : Baum Antworten Kasten :=
   (nurJa "pv0" "Sicher keine Schutzzone und\nkein geschütztes Ortsbild?" (fun a => a 0) "LOO40025040" linkOoeBauO
     (nurJa "pv1" "Sicher keine Anzeige oder\nBewilligung nach dem\nElektrizitätsrecht nötig\n(Installateur fragen)?" (fun a => a 1) "LOO40025040" linkOoeBauO
       (.blatt pv_frei)
       (.blatt pv_offen))
     (.blatt pv_offen))
+/-- Mit der Stichtagsfrage; ab 2027 der gemeinsame Zweig nach dem EABG. -/
+def pvBaum : Baum Antworten Kasten := mitStichtag pvAlt
 def pvDiagramm : Diagramm := zeichnen "Solaranlage (Photovoltaik) in Oberösterreich" id pvBaum
 
 def cp_frei : Kasten := ⟨"cp-frei", "Frei: ohne Antrag\nsofort beginnen.\nWidmung, Abstände,\nBebauungsplan und\nandere Gesetze gelten\ntrotzdem.", .ende, "LOO40025040", linkOoeBauO⟩
@@ -230,21 +235,21 @@ theorem ooe_pool_weg4 (a : Antworten) (vol w t u : Nat) (l : Lage) (h0 : a 0 = f
   modell [H0]
 
 theorem ooe_pv_weg1 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (H0 : l.schutzzone = false) (H1 : l.elektrizitaetsrecht = false) :
-    auswerten a pvBaum = pv_frei ∧
+    auswerten a pvAlt = pv_frei ∧
       verfahren .oberoesterreich (.photovoltaik p) l = some .frei ∧ start .oberoesterreich .frei = some .sofort := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1], ?_, by decide⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1], ?_, by decide⟩
   modell [H0, H1]
 
 theorem ooe_pv_weg2 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = false) (H0 : l.schutzzone = false) (H1 : l.elektrizitaetsrecht = true) :
-    auswerten a pvBaum = pv_offen ∧
+    auswerten a pvAlt = pv_offen ∧
       verfahren .oberoesterreich (.photovoltaik p) l = none := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1], ?_⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1], ?_⟩
   modell [H0, H1]
 
 theorem ooe_pv_weg3 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = false) (H0 : l.schutzzone = true) :
-    auswerten a pvBaum = pv_offen ∧
+    auswerten a pvAlt = pv_offen ∧
       verfahren .oberoesterreich (.photovoltaik p) l = none := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0], ?_⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0], ?_⟩
   modell [H0]
 
 theorem ooe_cp_weg1 (a : Antworten) (f h : Nat) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (h4 : a 4 = true) (h5 : a 5 = true) (H0 : l.schutzzone = false) (H2 : f ≤ qm 15) (H3 : l.widmung.istBauland = true) (H4 : l.abstandsflaechenEingehalten = true) (H5 : l.angebaut = false) (H6 : l.eingeschossig = true) (H7 : l.ebenerdig = true) :

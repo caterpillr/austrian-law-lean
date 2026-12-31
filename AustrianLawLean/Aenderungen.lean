@@ -1,3 +1,6 @@
+import AustrianLawLean.EABG.Verfahren
+import AustrianLawLean.TirOBG.Verfahren
+import AustrianLawLean.Bauordnung
 import AustrianLawLean.ADBG.Ausnahmegenehmigung
 import AustrianLawLean.ADBG.Grenzmengen
 import AustrianLawLean.ADBG.Pflichten
@@ -1152,5 +1155,18 @@ theorem test_ooe_tourismus_2027 :
 theorem test_tir_bericht :
     TirPatEG.Entschaedigung.berichtRechtzeitig ⟨2027, 1, 1⟩ 2025 ⟨2026, 7, 1⟩ = .nein ∧
     TirPatEG.Entschaedigung.berichtRechtzeitig ⟨2027, 1, 1⟩ 2026 ⟨2027, 7, 1⟩ = .ja := by decide +kernel
+
+/-- EABG ab 2027: Keine der neun Bauordnungen antwortet mehr zur Photovoltaik; die Dachanlage ist frei. -/
+theorem test_eabg_photovoltaik_laender_2027 :
+    Bauordnung.verfahrenAm ⟨2026, 12, 31⟩ .steiermark Bauordnung.pv8 Grundlagen.Bauen.Lage.hausgarten ≠
+    Bauordnung.verfahrenAm ⟨2027, 1, 1⟩ .steiermark Bauordnung.pv8 Grundlagen.Bauen.Lage.hausgarten ∧
+    EABG.Verfahren.verfahren EABG.Verfahren.hausdach = .frei := by
+  decide +kernel
+
+/-- EABG ab 2027: Die Tiroler Solarfiktion (SOG) wird für Ansuchen ab 1. Jänner 2027 nicht mehr gerechnet. -/
+theorem test_eabg_tirol_solarfiktion_2027 :
+    TirOBG.Verfahren.solarfiktion ⟨⟨2026, 12, 31⟩, false, none, none⟩ 12000 12000 12000 false none ⟨2027, 6, 1⟩ ≠
+    TirOBG.Verfahren.solarfiktion ⟨⟨2027, 1, 1⟩, false, none, none⟩ 12000 12000 12000 false none ⟨2027, 6, 1⟩ := by
+  decide +kernel
 
 end AustrianLawLean.Aenderungen

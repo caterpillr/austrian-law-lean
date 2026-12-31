@@ -7,6 +7,10 @@ Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. § 60: LWI4001644
 § 62a: LWI40018196. Wien ist für diese fünf Vorhaben vollständig erfasst (§§ 60, 62, 62a); der Rest
 der Bauordnung ist in `stand.json` als `offen` vermerkt.
 
+**Photovoltaik:** Dieses Modell rechnet die Rechtslage bis 31. Dezember 2026. Ab 1. Jänner 2027 entscheidet das
+Erneuerbaren-Ausbau-Beschleunigungsgesetz (`EABG.Verfahren.verfahren`; Anlagen auf Gebäuden sind in der Regel frei,
+§ 13 Abs 4 EABG); `Bauordnung.verfahrenAm` gibt dann keine Antwort des Landes.
+
 § 62a Abs 1 BO für Wien: „Bei folgenden Bauführungen ist weder eine Baubewilligung noch eine
 Bauanzeige erforderlich: 1. die nicht unter §§ 60, 61 und 62 fallenden Bauvorhaben, […] 5. Gartenhäuschen,
 Lauben, Saletteln, Geräte- und Werkzeughütten und dergleichen mit einer Grundfläche von höchstens

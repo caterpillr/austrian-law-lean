@@ -34,6 +34,11 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Ab 1. Jänner 2027 (EABG):** Eine Solaranlage auf oder an einem Gebäude unterliegt in der Regel keiner Genehmigungs-,
+Anzeige- oder Meldepflicht mehr, auch wenn dieses Gesetz eine vorsieht (§ 13 Abs 4 EABG, `EABG.Verfahren.verfahren`; Ausnahmen
+etwa Denkmalschutz). Anträge, die vor 2027 eingeleitet wurden, laufen nach altem Recht (§ 63 Abs 1 EABG). Das Modul rechnet
+das nicht nach.
+
 ## Rechtsprechung
 
 Abgefragt am 23. 12. 2026: `OrtsbildG Stmk` bei `Vwgh` 5 Treffer, bei `Lvwg` 3 Dokumente; Volltextsuche „Ortsbildgesetz“ bei

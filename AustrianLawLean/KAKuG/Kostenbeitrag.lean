@@ -100,13 +100,13 @@ nicht die Einkommensgrenzen, und Abs 4 nennt nur „den Kostenbeitrag nach Abs. 
 Einkommensgrenzen mitvalorisiert werden, steht weder im Gesetz noch in der Verordnung (nicht entschieden). (4a) Der ermäßigte Kostenbeitrag
 (Abs 2a) wird wie ein Kostenbeitrag nach Abs 1 behandelt: Die 1,45 Euro (Abs 5: „für jeden Verpflegungstag, für den ein Kostenbeitrag
 gemäß Abs. 1 eingehoben wird“) und die 0,73 Euro (Abs 6) kommen dazu (Lesart, keine Rechtsprechung). (5) Die Wiener Zahlen gelten
-für das Jahr 2026 (Fassung vom 9. Dezember 2026); die Valorisierung zum 1. Jänner 2027 steht (noch) nicht im RIS (Verordnungen werden zum
-Jahreswechsel kundgemacht, § 46a Abs 4 Wr. KAG). Beispiele und Fall rechnen daher mit Verpflegstagen im Jahr 2026.
+für das Jahr 2026. Die Verordnung für 2027 (LGBl. Nr. 52/2026: 13,89 und 10,25 Euro) ist in `WrKAG.Kostenbeitrag` erfasst.
+Beispiele und Fall dieses Moduls rechnen mit Verpflegstagen im Jahr 2026.
 
 ## Nicht modelliert
 
-* Die anderen Länder: Steiermark, Oberösterreich, Salzburg und Tirol stehen in `StKAG/Kostenbeitrag.lean`, `OoeKAG/Kostenbeitrag.lean`,
-  `SKAG/Kostenbeitrag.lean` und `TirKAG/Kostenbeitrag.lean`; Niederösterreich, Kärnten, Burgenland und Vorarlberg sind nicht gelesen.
+* Die anderen Länder stehen in eigenen Modulen (etwa `BgldKAG.Kostenbeitrag`, `NOeKAG.Kostenbeitrag`, `StKAG.Kostenbeitrag`,
+  `OoeKAG.Kostenbeitrag`, `SKAG.Kostenbeitrag`, `TirKAG.Kostenbeitrag`); Wien mit Nachweispflicht und Jahr 2027 in `WrKAG.Kostenbeitrag`.
   Nicht modelliert sind ferner die Valorisierung nach § 46a Abs 4 Wr. KAG, die Berechnung des monatlichen Nettoeinkommens
   (§ 46a Abs 2b), das Eintreiben, Begleitpersonen, Sonderklassegebühren, weitere Entgelte und die
   Pflegegebühr (dazu `KAKuG/Gebuehren.lean`).

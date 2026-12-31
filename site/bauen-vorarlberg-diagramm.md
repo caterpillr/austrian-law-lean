@@ -2,7 +2,9 @@
 
 [← Bauen und Nachbarn](bauen-diagramme.md)
 
-Gartenhaus, Pool, Solaranlage, Carport oder Zaun auf dem eigenen Grund: Die Bilder zeigen, ob Sie ansuchen, anzeigen oder melden müssen und ab wann Sie bauen dürfen (§§ 18 bis 20, 28 und 34 des Vorarlberger Baugesetzes). Stand 30. Dezember 2026.
+Gartenhaus, Pool, Solaranlage, Carport oder Zaun auf dem eigenen Grund: Die Bilder zeigen, ob Sie ansuchen, anzeigen oder melden müssen und ab wann Sie bauen dürfen (§§ 18 bis 20, 28 und 34 des Vorarlberger Baugesetzes). Stand 31. Dezember 2026.
+
+Solaranlagen ab 1. Jänner 2027: Die Anlage auf dem Dach Ihres Wohnhauses ist frei, Sie brauchen keine Mitteilung, Anzeige oder Bewilligung mehr, auch nicht in Schutzzone oder Ortsbildgebiet (Erneuerbaren-Ausbau-Beschleunigungsgesetz, § 13 Abs 4). Ausnahmen: Denkmalschutz, mehr als 100 m² in einer Flugplatz-Sicherheitszone, ein Gebäude vor allem zur Stromerzeugung oder erhebliche Folgen für Mensch und Umwelt. Die Anlage muss sicher sein, dem Stand der Technik entsprechen und, wo nötig, von einem Gewerbebetrieb errichtet werden, sonst ist sie anzuzeigen. Wer schon 2026 gemeldet oder eine Bewilligung bekommen hat, braucht nichts Zusätzliches. Stromspeicher bis 20 kWh im Gebäude und leise Luftwärmepumpen (40 dB am Tag, 33 dB in der Nacht) sind ebenfalls frei.
 
 ## Gartenhaus
 
@@ -14,7 +16,7 @@ Gartenhaus, Pool, Solaranlage, Carport oder Zaun auf dem eigenen Grund: Die Bild
 
 ## Solaranlage (Photovoltaik)
 
-**Neu ab 1. Jänner 2027:** Eine Solaranlage auf oder an einem Gebäude braucht in der Regel weder Genehmigung noch Anzeige, auch wenn das Landesrecht eine verlangt ([§ 13 Abs 4](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278871/NOR40278871.html) und [Anhang 1 Z 7 lit c](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278923/NOR40278923.html) Erneuerbaren-Ausbau-Beschleunigungsgesetz des Bundes, EABG). Ausgenommen sind denkmalgeschützte Gebäude, Gebäude, die vor allem der Strom- oder Wärmeerzeugung aus der Anlage dienen, Anlagen über 100 m² in der Sicherheitszone eines Flugplatzes und Anlagen mit erheblichen nachteiligen Auswirkungen auf Mensch oder Umwelt. Wurde ein nötiges Genehmigungsverfahren vor 2027 eingeleitet, gilt noch das alte Recht (§ 63 Abs 1 EABG). Das Bild zeigt das Landesrecht bis 31. Dezember 2026.
+Das Bild zeigt beide Zeiträume: bis 31. Dezember 2026 das Landesrecht, ab 1. Jänner 2027 das Bundesrecht ([§ 13 Abs 4](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278871/NOR40278871.html) und [Anhang 1 Z 7 lit c](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278923/NOR40278923.html) Erneuerbaren-Ausbau-Beschleunigungsgesetz, EABG). Wurde ein nötiges Genehmigungsverfahren vor 2027 eingeleitet, gilt noch das alte Recht (§ 63 Abs 1 EABG). Für Anlagen auf freier Fläche siehe [Bauen und Nachbarn](bauen-diagramme.md).
 
 <!-- SVG:bau-vbg-pv|Entscheidungsbaum: Solaranlage (Photovoltaik) in Vorarlberg -->
 
@@ -34,8 +36,8 @@ Gartenhaus, Pool, Solaranlage, Carport oder Zaun auf dem eigenen Grund: Die Bild
 * **Bewilligung:** Warten Sie die Rechtskraft ab. Eine Beschwerde hat in der Regel aufschiebende Wirkung (§ 13 VwGVG); das ist eine Folgerung aus dem Gesetz, keine Entscheidung dazu.
 * **Abstände zuerst.** Werden Abstandsflächen nicht eingehalten, braucht es immer die Baubewilligung.
 * **Gartenhaus** nur bei einem Wohnhaus auf demselben Grundstück und nicht zum Wohnen (§ 2 Abs 1 lit l, § 19 lit a). Mit Sauna oder Ofen fragen Sie vorher.
-* **Offen** bleiben unter anderem Schutzzonen, Carports mit Wänden sowie Solaranlagen, die frei stehen oder schräg aufgeständert sind.
-* **Solaranlage auf dem Flachdach:** Frei ist sie auch, wenn sie das Dach höchstens 1,20 m überragt und vom Dachrand mindestens so weit entfernt ist, wie sie es überragt (§ 20 Abs 2 lit b). Das Bild fragt diesen Fall nicht. Eine Verordnung der Gemeinde kann für Solaranlagen anderes bestimmen.
+* **Offen** bleiben unter anderem Schutzzonen, Carports mit Wänden sowie Solaranlagen, die frei stehen oder (bis Ende 2026) schräg aufgeständert sind.
+* **Solaranlage auf dem Flachdach (bis 31. Dezember 2026):** Frei ist sie auch, wenn sie das Dach höchstens 1,20 m überragt und vom Dachrand mindestens so weit entfernt ist, wie sie es überragt (§ 20 Abs 2 lit b). Das Bild fragt diesen Fall nicht. Eine Verordnung der Gemeinde kann für Solaranlagen anderes bestimmen.
 * **Zaun an der Straße:** Ortsübliche Einfriedungen land- oder forstwirtschaftlicher Grundstücke sind von der Anzeige ausgenommen (§ 19 lit f).
 * **„Weiß nicht“ zählt wie nein.** Klären Sie die Frage dann beim Bauamt, bevor Sie irgendetwas tun.
 * **„Frei“ heißt nur: kein Verfahren nach der Bauordnung.** Bebauungsplan, Abstände, Widmung, Orts-, Natur- und Denkmalschutz, Wasser- und Elektrizitätsrecht und die Zustimmung von Miteigentümern, Vermieter oder Kleingartenverein gelten weiter.

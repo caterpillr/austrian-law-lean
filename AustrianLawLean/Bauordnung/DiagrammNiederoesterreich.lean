@@ -1,12 +1,14 @@
 import AustrianLawLean.Grundlagen.Entscheidungsbaum
 import AustrianLawLean.Bauordnung.Baubeginn
 import AustrianLawLean.MRG.DiagrammKuendigung
+import AustrianLawLean.Bauordnung.DiagrammSolar2027
 
 /-!
 # Entscheidungsbäume ‚Brauche ich in Niederösterreich eine Baubewilligung?‘
 
 Je Vorhaben ein Bild: Gartenhaus, Schwimmbecken, Solaranlage (Photovoltaik), Carport, Zaun oder Mauer. Jede Frage rechnet das Modell `NOeBO.Querschnitt` (`Bauordnung.verfahren`); wann man beginnen darf, sagt `Bauordnung.Baubeginn`.
 Stand 30. Dezember 2026. Fundstellen: §§ 14, 15, 17 NÖ BO 2014 (`LNO40085452`, `LNO40085453`, `LNO40085455`), §§ 23, 26; §§ 4, 5 Abs 3, 14 NÖ BO 2014 (`LNO40085445`, `LNO40085488`, `LNO40085452`); Fassungen wie in den beiden Modulen.
+Photovoltaik: Bis 31. Dezember 2026 gilt der Baum des Landes (`pvAlt`), ab 2027 der gemeinsame Zweig nach dem EABG (`DiagrammSolar2027`, `NOR40278871`, `NOR40278922`, `NOR40278923`).
 
 ## Aufbau der Bilder
 
@@ -42,6 +44,7 @@ open Grundlagen Grundlagen.Bauen Grundlagen.Diagramm
 open Grundlagen.DiagrammLinks (docs alleKnotenVerlinkt)
 open Grundlagen.Entscheidungsbaum
 open AustrianLawLean.MRG.DiagrammKuendigung (nurJa)
+open AustrianLawLean.Bauordnung.DiagrammSolar2027 (mitStichtag)
 
 /-- Die Antworten auf die Fragen eines Bildes, nach der Nummer der Frage. -/
 abbrev Antworten := Nat → Bool
@@ -85,7 +88,7 @@ def poolDiagramm : Diagramm := zeichnen "Schwimmbecken in Niederösterreich" id 
 def pv_frei : Kasten := ⟨"pv-frei", "Frei: ohne Antrag\nsofort beginnen.\nWidmung, Abstände,\nBebauungsplan und\nandere Gesetze gelten\ntrotzdem.\nElektrizitätsrecht und\nNetzbetreiber extra\nprüfen.", .ende, "LNO40085455", linkNOeBO⟩
 def pv_vereinf : Kasten := ⟨"pv-vereinf", "Bewilligung im\nvereinfachten\nVerfahren.\nErst beginnen, wenn\nsie da ist.\nBaubeginn vorher\nmelden.\nElektrizitätsrecht und\nNetzbetreiber extra\nprüfen.", .ende, "LNO40085453", linkNOeBO⟩
 /-- Solaranlage (Photovoltaik) in Niederösterreich. -/
-def pvBaum : Baum Antworten Kasten :=
+def pvAlt : Baum Antworten Kasten :=
   (nurJa "pv0" "Sicher keine Schutzzone, kein\ngeschützter Altort und keine\nBausperre?" (fun a => a 0) "LNO40085455" linkNOeBO
     (nurJa "pv1" "Wird die Anlage auf einem\nGebäude oder Bauwerk montiert?" (fun a => a 1) "LNO40085455" linkNOeBO
       (.blatt pv_frei)
@@ -103,6 +106,8 @@ def pvBaum : Baum Antworten Kasten :=
             (.blatt pv_frei)
             (.blatt pv_vereinf))))
       (.blatt pv_vereinf)))
+/-- Mit der Stichtagsfrage; ab 2027 der gemeinsame Zweig nach dem EABG. -/
+def pvBaum : Baum Antworten Kasten := mitStichtag pvAlt
 def pvDiagramm : Diagramm := zeichnen "Solaranlage (Photovoltaik) in Niederösterreich" id pvBaum
 
 def cp_bew : Kasten := ⟨"cp-bew", "Baubewilligung nötig,\nvielleicht im\nvereinfachten\nVerfahren. Erst\nbeginnen, wenn sie\nda ist.\nBaubeginn vorher\nmelden.", .ende, "LNO40085453", linkNOeBO⟩
@@ -193,57 +198,57 @@ theorem noe_pool_weg2 (a : Antworten) (vol w t u : Nat) (l : Lage) (h0 : a 0 = f
   modell [H0]
 
 theorem noe_pv_weg1 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (H0 : l.schutzzone = false ∧ l.bausperre = false) (H1 : p.aufBauwerk = true) :
-    auswerten a pvBaum = pv_frei ∧
+    auswerten a pvAlt = pv_frei ∧
       verfahren .niederoesterreich (.photovoltaik p) l = some .frei ∧ start .niederoesterreich .frei = some .sofort := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1], ?_, by decide⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1], ?_, by decide⟩
   modell [H0, H1]
 
 theorem noe_pv_weg2 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = false) (h2 : a 2 = true) (H0 : l.schutzzone = false ∧ l.bausperre = false) (H1 : p.aufBauwerk = false) (H2 : p.leistung ≤ kilowatt 100) :
-    auswerten a pvBaum = pv_frei ∧
+    auswerten a pvAlt = pv_frei ∧
       verfahren .niederoesterreich (.photovoltaik p) l = some .frei ∧ start .niederoesterreich .frei = some .sofort := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2], ?_, by decide⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1, h2], ?_, by decide⟩
   modell [H0, H1, H2]
 
 theorem noe_pv_weg3 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = false) (h2 : a 2 = false) (h3 : a 3 = true) (H0 : l.schutzzone = false ∧ l.bausperre = false) (H1 : p.aufBauwerk = false) (H2 : kilowatt 100 < p.leistung) (H3 : (l.widmung == .gruenland) = false) :
-    auswerten a pvBaum = pv_frei ∧
+    auswerten a pvAlt = pv_frei ∧
       verfahren .niederoesterreich (.photovoltaik p) l = some .frei ∧ start .niederoesterreich .frei = some .sofort := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2, h3], ?_, by decide⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1, h2, h3], ?_, by decide⟩
   modell [H0, H1, H2, H3]
 
 theorem noe_pv_weg4 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = false) (h2 : a 2 = false) (h3 : a 3 = false) (H0 : l.schutzzone = false ∧ l.bausperre = false) (H1 : p.aufBauwerk = false) (H2 : kilowatt 100 < p.leistung) (H3 : l.widmung = .gruenland) :
-    auswerten a pvBaum = pv_vereinf ∧
+    auswerten a pvAlt = pv_vereinf ∧
       verfahren .niederoesterreich (.photovoltaik p) l = some .bewilligungVereinfacht ∧ start .niederoesterreich .bewilligungVereinfacht = some .mitBewilligung := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2, h3], ?_, by decide⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1, h2, h3], ?_, by decide⟩
   modell [H0, H1, H2, H3]
 
 theorem noe_pv_weg5 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = false) (h1 : a 4 = true) (h2 : a 1 = true) (H0 : (l.schutzzone || l.bausperre) = true) (H1 : l.einsehbar = false) (H2 : p.aufBauwerk = true) :
-    auswerten a pvBaum = pv_frei ∧
+    auswerten a pvAlt = pv_frei ∧
       verfahren .niederoesterreich (.photovoltaik p) l = some .frei ∧ start .niederoesterreich .frei = some .sofort := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2], ?_, by decide⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1, h2], ?_, by decide⟩
   modell [H0, H1, H2]
 
 theorem noe_pv_weg6 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = false) (h1 : a 4 = true) (h2 : a 1 = false) (h3 : a 2 = true) (H0 : (l.schutzzone || l.bausperre) = true) (H1 : l.einsehbar = false) (H2 : p.aufBauwerk = false) (H3 : p.leistung ≤ kilowatt 100) :
-    auswerten a pvBaum = pv_frei ∧
+    auswerten a pvAlt = pv_frei ∧
       verfahren .niederoesterreich (.photovoltaik p) l = some .frei ∧ start .niederoesterreich .frei = some .sofort := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2, h3], ?_, by decide⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1, h2, h3], ?_, by decide⟩
   modell [H0, H1, H2, H3]
 
 theorem noe_pv_weg7 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = false) (h1 : a 4 = true) (h2 : a 1 = false) (h3 : a 2 = false) (h4 : a 3 = true) (H0 : (l.schutzzone || l.bausperre) = true) (H1 : l.einsehbar = false) (H2 : p.aufBauwerk = false) (H3 : kilowatt 100 < p.leistung) (H4 : (l.widmung == .gruenland) = false) :
-    auswerten a pvBaum = pv_frei ∧
+    auswerten a pvAlt = pv_frei ∧
       verfahren .niederoesterreich (.photovoltaik p) l = some .frei ∧ start .niederoesterreich .frei = some .sofort := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2, h3, h4], ?_, by decide⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1, h2, h3, h4], ?_, by decide⟩
   modell [H0, H1, H2, H3, H4]
 
 theorem noe_pv_weg8 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = false) (h1 : a 4 = true) (h2 : a 1 = false) (h3 : a 2 = false) (h4 : a 3 = false) (H0 : (l.schutzzone || l.bausperre) = true) (H1 : l.einsehbar = false) (H2 : p.aufBauwerk = false) (H3 : kilowatt 100 < p.leistung) (H4 : l.widmung = .gruenland) :
-    auswerten a pvBaum = pv_vereinf ∧
+    auswerten a pvAlt = pv_vereinf ∧
       verfahren .niederoesterreich (.photovoltaik p) l = some .bewilligungVereinfacht ∧ start .niederoesterreich .bewilligungVereinfacht = some .mitBewilligung := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2, h3, h4], ?_, by decide⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1, h2, h3, h4], ?_, by decide⟩
   modell [H0, H1, H2, H3, H4]
 
 theorem noe_pv_weg9 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = false) (h1 : a 4 = false) (H0 : (l.schutzzone || l.bausperre) = true) (H1 : l.einsehbar = true) :
-    auswerten a pvBaum = pv_vereinf ∧
+    auswerten a pvAlt = pv_vereinf ∧
       verfahren .niederoesterreich (.photovoltaik p) l = some .bewilligungVereinfacht ∧ start .niederoesterreich .bewilligungVereinfacht = some .mitBewilligung := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1], ?_, by decide⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1], ?_, by decide⟩
   modell [H0, H1]
 
 theorem noe_cp_weg1 (a : Antworten) (h0 : a 0 = true) :

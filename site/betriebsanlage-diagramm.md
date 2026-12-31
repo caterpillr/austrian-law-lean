@@ -62,7 +62,7 @@ Es zählt auch, was Kundschaft und Gäste verursachen können.
 * bis 20 kWh in einem Gebäude oder einer baulichen Anlage, deren Hauptzweck nicht das Speichern von Strom ist, oder
 * bis 1 MWh in einem Gebäude oder einer baulichen Anlage, die ausschließlich der Speicherung dient, mindestens 4 Meter Abstand zum nächsten Gebäude hält und weder im Grünland noch in einem Schutzgebiet der Kategorien A bis C steht.
 
-Dieser Anhang selbst gilt erst ab 1. Jänner 2027; § 80a verweist schon jetzt auf ihn. Planen und bauen dürfen nur uneingeschränkt befugte Elektrotechniker oder Baumeister, und die Geräte sind regelmäßig zu prüfen. § 80a verlangt dem Wortlaut nach keine genehmigte Anlage.
+Dieser Anhang selbst gilt erst ab 1. Jänner 2027; § 80a verweist schon jetzt auf ihn. **Ab 1. Jänner 2027** kommt das Erneuerbaren-Ausbau-Beschleunigungsgesetz dazu: Eine PV-Anlage auf oder an einem Gebäude, das nicht vor allem der Stromerzeugung dient, ist in der Regel frei, auch wenn sie nur Strom verkauft (§ 13 Abs 4 EABG; Ausnahmen etwa Denkmalschutz). Für größere Speicher und Anlagen, die dort nicht frei sind, gilt das Verfahren nach diesem Gesetz (§ 13 EABG). Die Bilder zeigen das nicht. Planen und bauen dürfen nur uneingeschränkt befugte Elektrotechniker oder Baumeister, und die Geräte sind regelmäßig zu prüfen. § 80a verlangt dem Wortlaut nach keine genehmigte Anlage.
 
 **Andere Änderungen (§ 81):** Keine Änderungsgenehmigung braucht unter anderem:
 

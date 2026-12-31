@@ -470,6 +470,7 @@ def beispiele : List (String × Diagramm) :=
     ("bau-stmk-cp", Bauordnung.DiagrammSteiermark.cpDiagramm),
     ("bau-stmk-zn", Bauordnung.DiagrammSteiermark.znDiagramm),
     ("bau-tirol-gh", Bauordnung.DiagrammTirol.ghDiagramm),
+    ("bau-tirol-pv", Bauordnung.DiagrammTirol.pvDiagramm),
     ("bau-tirol-cp", Bauordnung.DiagrammTirol.cpDiagramm),
     ("bau-tirol-zn", Bauordnung.DiagrammTirol.znDiagramm),
     ("bau-vbg-gh", Bauordnung.DiagrammVorarlberg.ghDiagramm),

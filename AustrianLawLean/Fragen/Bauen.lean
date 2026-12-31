@@ -39,17 +39,20 @@ theorem gartenhaus_noe_11qm :
 /-! ## Photovoltaik -/
 
 open Grundlagen.Bauen in
-/-- **Frage:** Ich will in Wien (keine Schutzzone, kein Grünland-Schutzgebiet) eine Photovoltaikanlage mit
-    8 kW parallel auf mein Hausdach setzen. Muss ich sie der Baubehörde melden?
-    **Antwort:** Nein, bis einschließlich 15 kW Engpassleistung ist eine Photovoltaikanlage in Wien
-    weder bewilligungs- noch anzeigepflichtig (§ 62a Abs 1 Z 24a und § 60 Abs 1 lit j BO für Wien).
-    Pflichten nach dem Elektrizitätsrecht, etwa gegenüber dem Netzbetreiber, bleiben davon unberührt.
-    Ab 1. Jänner 2027 kommt es bei Anlagen auf Gebäuden auf die Leistung meist nicht mehr an: Sie sind nach Bundesrecht in der
-    Regel ohne Genehmigung und Anzeige frei (§ 13 Abs 4 und Anhang 1 Z 7 lit c EABG; Ausnahme etwa Denkmalschutz). -/
+/-- **Frage:** Sie wollen in Wien (keine Schutzzone, kein Grünland-Schutzgebiet) eine Photovoltaikanlage mit 8 kW parallel auf
+    Ihr Hausdach setzen. Müssen Sie sie bei der Baubehörde melden?
+    **Antwort:** Nein, bis Ende 2026 ist sie bis 15 kW weder bewilligungs- noch anzeigepflichtig (§ 62a Abs 1 Z 24a BO für
+    Wien), und ab 2027 ist sie nach Bundesrecht auch bei mehr Leistung frei (§ 13 Abs 4 EABG). Ab 2027 gilt das nicht bei
+    Denkmalschutz, mehr als 100 m² in einer Flugplatz-Sicherheitszone, einem Gebäude vor allem zur Stromerzeugung oder
+    erheblichen Folgen für Mensch und Umwelt. Die Anlage muss sicher sein, dem Stand der Technik entsprechen und, wo nötig,
+    vom Fachbetrieb kommen, sonst ist sie anzuzeigen. Den Netzanschluss regeln Sie weiterhin mit dem Netzbetreiber. -/
 theorem pv_wien_8kw :
-    Bauordnung.verfahren .wien (.photovoltaik ⟨kilowatt 8, true, 100, true⟩) Lage.hausgarten
-      = some .frei := by
-  decide
+    Bauordnung.verfahren .wien (.photovoltaik ⟨kilowatt 8, true, 100, true⟩) Lage.hausgarten = some .frei ∧
+    Bauordnung.verfahrenAm ⟨2027, 3, 1⟩ .wien (.photovoltaik ⟨kilowatt 8, true, 100, true⟩) Lage.hausgarten = none ∧
+    EABG.Verfahren.verfahren EABG.Verfahren.hausdach = .frei ∧
+    EABG.Verfahren.verfahren { EABG.Verfahren.hausdach with denkmalschutz := true } = .anzeige ∧
+    EABG.Verfahren.verfahren { EABG.Verfahren.hausdach with vorgaben14 := .nein } = .anzeige := by
+  decide +kernel
 
 /-! ## Schwimmbecken -/
 

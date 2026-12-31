@@ -29,6 +29,10 @@ verweist, treten selbst erst am 1. Jänner 2027 in Kraft und wurden in dieser Fa
 * **Übernahme:** § 80 Abs 5 sagt nur, dass der Wechsel die Genehmigung nicht berührt. Ob die Anlage noch so ist wie genehmigt, muss man selbst prüfen; das Bild fragt nur nach Stillstand, Auflassung und danach, ob alles noch wie im Bescheid ist.
 * **Sonntag und Freistellungsverordnung:** siehe `Freistellungsverordnung`.
 
+**Ab 1. Jänner 2027 (EABG):** Die Freistellung des § 80a ist von § 13 EABG zu unterscheiden: Eine Solaranlage auf oder an
+einem Gebäude, die nicht vor allem der Erzeugung dient, ist in der Regel frei (§ 13 Abs 4 EABG, `EABG.Verfahren.verfahren`); für
+andere Energieanlagen gilt das Verfahren nach dem EABG. Dieses Modul rechnet nur die Gewerbeordnung.
+
 ## Nicht modelliert
 
 * Baurecht, Raumordnung, Wasserrecht, Luftreinhaltung, Gewerbeberechtigung (eigener Baum); Genehmigungen nach §§ 77a ff (IPPC), Abschnitt 8a, Versuchsbetrieb (§ 354), Generalgenehmigung (§ 356e),

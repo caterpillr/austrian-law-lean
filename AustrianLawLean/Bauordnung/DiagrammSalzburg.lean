@@ -1,12 +1,14 @@
 import AustrianLawLean.Grundlagen.Entscheidungsbaum
 import AustrianLawLean.Bauordnung.Baubeginn
 import AustrianLawLean.MRG.DiagrammKuendigung
+import AustrianLawLean.Bauordnung.DiagrammSolar2027
 
 /-!
 # Entscheidungsbäume ‚Brauche ich in Salzburg eine Baubewilligung?‘
 
 Je Vorhaben ein Bild: Gartenhaus, Solaranlage (Photovoltaik), Zaun oder Mauer. Jede Frage rechnet das Modell `SbgBauPolG.Querschnitt` (`Bauordnung.verfahren`); wann man beginnen darf, sagt `Bauordnung.Baubeginn`.
 Stand 30. Dezember 2026. Fundstellen: § 2 BauPolG 1997 (`LSB40029650`), § 12; § 2 Abs 1 Z 7a, Abs 4 BauPolG (`LSB40029650`); Fassungen wie in den beiden Modulen.
+Photovoltaik: Bis 31. Dezember 2026 gilt der Baum des Landes (`pvAlt`), ab 2027 der gemeinsame Zweig nach dem EABG (`DiagrammSolar2027`, `NOR40278871`, `NOR40278922`, `NOR40278923`).
 
 ## Aufbau der Bilder
 
@@ -42,6 +44,7 @@ open Grundlagen Grundlagen.Bauen Grundlagen.Diagramm
 open Grundlagen.DiagrammLinks (docs alleKnotenVerlinkt)
 open Grundlagen.Entscheidungsbaum
 open AustrianLawLean.MRG.DiagrammKuendigung (nurJa)
+open AustrianLawLean.Bauordnung.DiagrammSolar2027 (mitStichtag)
 
 /-- Die Antworten auf die Fragen eines Bildes, nach der Nummer der Frage. -/
 abbrev Antworten := Nat → Bool
@@ -78,7 +81,7 @@ def pv_frei : Kasten := ⟨"pv-frei", "Frei: ohne Antrag\nsofort beginnen.\nWidm
 def pv_offen : Kasten := ⟨"pv-offen", "Offen: Noch nicht\nbeginnen, erst\ndas Bauamt fragen.", .ende, "LSB40029650", linkSbgBauPolG⟩
 def pv_bew : Kasten := ⟨"pv-bew", "Baubewilligung nötig.\nErst beginnen, wenn\nsie rechtskräftig ist.\nBaubeginn vorher\nschriftlich anzeigen.\nElektrizitätsrecht und\nNetzbetreiber extra\nprüfen.", .ende, "LSB40029650", linkSbgBauPolG⟩
 /-- Solaranlage (Photovoltaik) in Salzburg. -/
-def pvBaum : Baum Antworten Kasten :=
+def pvAlt : Baum Antworten Kasten :=
   (nurJa "pv0" "Wird die Anlage auf Dach oder\nWand montiert?" (fun a => a 0) "LSB40029650" linkSbgBauPolG
     (nurJa "pv1" "Sicher keine Schutzzone, kein\ngeschütztes Ortsbild und kein\nErhaltungsgebot für das Haus?" (fun a => a 1) "LSB40029650" linkSbgBauPolG
       (nurJa "pv2" "Flach in die Dach- oder\nWandfläche eingefügt?" (fun a => a 2) "LSB40029650" linkSbgBauPolG
@@ -98,6 +101,8 @@ def pvBaum : Baum Antworten Kasten :=
           (.blatt pv_frei)
           (.blatt pv_offen))
         (.blatt pv_offen))))
+/-- Mit der Stichtagsfrage; ab 2027 der gemeinsame Zweig nach dem EABG. -/
+def pvBaum : Baum Antworten Kasten := mitStichtag pvAlt
 def pvDiagramm : Diagramm := zeichnen "Solaranlage (Photovoltaik) in Salzburg" id pvBaum
 
 def zn_frei : Kasten := ⟨"zn-frei", "Frei: ohne Antrag\nsofort beginnen.\nWidmung, Abstände,\nBebauungsplan und\nandere Gesetze gelten\ntrotzdem.", .ende, "LSB40029650", linkSbgBauPolG⟩
@@ -186,55 +191,55 @@ theorem sbg_gh_weg9 (a : Antworten) (f h s : Nat) (d : Bool) (l : Lage) (h0 : a 
   modell [H0, H7]
 
 theorem sbg_pv_weg1 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (H0 : p.aufBauwerk = true) (H1 : l.schutzzone = false) (H2 : l.eingefuegt = true) :
-    auswerten a pvBaum = pv_frei ∧
+    auswerten a pvAlt = pv_frei ∧
       verfahren .salzburg (.photovoltaik p) l = some .frei ∧ start .salzburg .frei = some .sofort := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2], ?_, by decide⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1, h2], ?_, by decide⟩
   modell [H0, H1, H2]
 
 theorem sbg_pv_weg2 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = false) (h3 : a 6 = false) (h4 : a 8 = false) (H0 : p.aufBauwerk = true) (H1 : l.schutzzone = false) (H2 : l.eingefuegt = false) (H3 : l.aufFlachdach = false) (H4 : p.dachparallel = false) :
-    auswerten a pvBaum = pv_offen ∧
+    auswerten a pvAlt = pv_offen ∧
       verfahren .salzburg (.photovoltaik p) l = none := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2, h3, h4], ?_⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1, h2, h3, h4], ?_⟩
   modell [H0, H1, H2, H3, H4]
 
 theorem sbg_pv_weg3 (a : Antworten) (h0 : a 0 = true) (h1 : a 1 = false) :
-    auswerten a pvBaum = pv_offen := by
-  simp [pvBaum, nurJa, auswerten, h0, h1]
+    auswerten a pvAlt = pv_offen := by
+  simp [pvAlt, nurJa, auswerten, h0, h1]
 
 theorem sbg_pv_weg4 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = false) (h1 : a 3 = true) (H0 : p.aufBauwerk = false) (H1 : l.schutzzone = true) :
-    auswerten a pvBaum = pv_bew ∧
+    auswerten a pvAlt = pv_bew ∧
       verfahren .salzburg (.photovoltaik p) l = some .bewilligung ∧ start .salzburg .bewilligung = some .nachRechtskraft := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1], ?_, by decide⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1], ?_, by decide⟩
   modell [H0, H1]
 
 theorem sbg_pv_weg5 (a : Antworten) (h0 : a 0 = false) (h1 : a 3 = false) (h2 : a 4 = true) (h3 : a 5 = true) :
-    auswerten a pvBaum = pv_frei := by
-  simp [pvBaum, nurJa, auswerten, h0, h1, h2, h3]
+    auswerten a pvAlt = pv_frei := by
+  simp [pvAlt, nurJa, auswerten, h0, h1, h2, h3]
 
 theorem sbg_pv_weg6 (a : Antworten) (h0 : a 0 = false) (h1 : a 3 = false) (h2 : a 4 = true) (h3 : a 5 = false) :
-    auswerten a pvBaum = pv_offen := by
-  simp [pvBaum, nurJa, auswerten, h0, h1, h2, h3]
+    auswerten a pvAlt = pv_offen := by
+  simp [pvAlt, nurJa, auswerten, h0, h1, h2, h3]
 
 theorem sbg_pv_weg7 (a : Antworten) (h0 : a 0 = false) (h1 : a 3 = false) (h2 : a 4 = false) :
-    auswerten a pvBaum = pv_offen := by
-  simp [pvBaum, nurJa, auswerten, h0, h1, h2]
+    auswerten a pvAlt = pv_offen := by
+  simp [pvAlt, nurJa, auswerten, h0, h1, h2]
 
 theorem sbg_pv_weg8 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = false) (h3 : a 6 = false) (h4 : a 8 = true) (H0 : p.aufBauwerk = true) (H1 : l.schutzzone = false) (H2 : l.eingefuegt = false) (H3 : l.aufFlachdach = false) (H4 : p.dachparallel = true) :
-    auswerten a pvBaum = pv_frei ∧
+    auswerten a pvAlt = pv_frei ∧
       verfahren .salzburg (.photovoltaik p) l = some .frei ∧ start .salzburg .frei = some .sofort := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2, h3, h4], ?_, by decide⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1, h2, h3, h4], ?_, by decide⟩
   modell [H0, H1, H2, H3, H4]
 
 theorem sbg_pv_weg9 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = false) (h3 : a 6 = true) (h4 : a 7 = true) (H0 : p.aufBauwerk = true) (H1 : l.schutzzone = false) (H3 : l.aufFlachdach = true) (H4 : 100 ≤ l.mauerabstand) (H5 : p.hoehe ≤ 100) :
-    auswerten a pvBaum = pv_frei ∧
+    auswerten a pvAlt = pv_frei ∧
       verfahren .salzburg (.photovoltaik p) l = some .frei ∧ start .salzburg .frei = some .sofort := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2, h3, h4], ?_, by decide⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1, h2, h3, h4], ?_, by decide⟩
   modell [H0, H1, H3, H4, H5]
 
 theorem sbg_pv_weg10 (a : Antworten) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = false) (h3 : a 6 = true) (h4 : a 7 = false) (H0 : p.aufBauwerk = true) (H1 : l.schutzzone = false) (H2 : l.eingefuegt = false) (H3 : l.aufFlachdach = true) (H4 : ¬ (100 ≤ l.mauerabstand ∧ p.hoehe ≤ 100)) :
-    auswerten a pvBaum = pv_offen ∧
+    auswerten a pvAlt = pv_offen ∧
       verfahren .salzburg (.photovoltaik p) l = none := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1, h2, h3, h4], ?_⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0, h1, h2, h3, h4], ?_⟩
   modell [H0, H1, H2, H3, H4]
 
 theorem sbg_zn_weg1 (a : Antworten) (h sk : Nat) (m : Bool) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (H1 : l.gegenOeffentlicheFlaeche = false) (H2 : h ≤ 150) :

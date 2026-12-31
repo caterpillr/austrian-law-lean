@@ -10,14 +10,14 @@
 <title>Solaranlage (Photovoltaik) in Kärnten</title>
 <polygon fill="white" stroke="none" points="-4,4 -4,-779.5 590.88,-779.5 590.88,4 -4,4"/>
 <text xml:space="preserve" text-anchor="middle" x="293.44" y="-758.2" font-family="Helvetica,sans-Serif" font-size="14.00">Solaranlage (Photovoltaik) in Kärnten</text>
-<!-- pv1 -->
+<!-- stichtag -->
 <g id="node1" class="node">
-<title>pv1</title>
-<g id="a_node1"><a xlink:href="docs/AustrianLawLean/KBO/Querschnitt.html#AustrianLawLean.KBO.verfahrenAm" xlink:title="Mitteilung und Bau noch bis 31. Dezember 2026?">
-<path fill="#dbe9f7" stroke="black" d="M390,-750.25C390,-750.25 271.25,-750.25 271.25,-750.25 265.25,-750.25 259.25,-744.25 259.25,-738.25 259.25,-738.25 259.25,-713.75 259.25,-713.75 259.25,-707.75 265.25,-701.75 271.25,-701.75 271.25,-701.75 390,-701.75 390,-701.75 396,-701.75 402,-707.75 402,-713.75 402,-713.75 402,-738.25 402,-738.25 402,-744.25 396,-750.25 390,-750.25"/>
-<text xml:space="preserve" text-anchor="middle" x="330.62" y="-735.8" font-family="Helvetica,sans-Serif" font-size="11.00">Mitteilung und Bau</text>
-<text xml:space="preserve" text-anchor="middle" x="330.62" y="-722.3" font-family="Helvetica,sans-Serif" font-size="11.00">noch bis 31. Dezember</text>
-<text xml:space="preserve" text-anchor="middle" x="330.62" y="-708.8" font-family="Helvetica,sans-Serif" font-size="11.00">2026?</text>
+<title>stichtag</title>
+<g id="a_node1"><a xlink:href="docs/AustrianLawLean/EABG/Verfahren.html#AustrianLawLean.EABG.Verfahren.verfahren" xlink:title="Noch bis 31. Dezember 2026: Ansuchen, Anzeige oder Meldung, sonst die Anlage errichtet?">
+<path fill="#dbe9f7" stroke="black" d="M420,-750.25C420,-750.25 241.25,-750.25 241.25,-750.25 235.25,-750.25 229.25,-744.25 229.25,-738.25 229.25,-738.25 229.25,-713.75 229.25,-713.75 229.25,-707.75 235.25,-701.75 241.25,-701.75 241.25,-701.75 420,-701.75 420,-701.75 426,-701.75 432,-707.75 432,-713.75 432,-713.75 432,-738.25 432,-738.25 432,-744.25 426,-750.25 420,-750.25"/>
+<text xml:space="preserve" text-anchor="middle" x="330.62" y="-735.8" font-family="Helvetica,sans-Serif" font-size="11.00">Noch bis 31. Dezember 2026:</text>
+<text xml:space="preserve" text-anchor="middle" x="330.62" y="-722.3" font-family="Helvetica,sans-Serif" font-size="11.00">Ansuchen, Anzeige oder Meldung,</text>
+<text xml:space="preserve" text-anchor="middle" x="330.62" y="-708.8" font-family="Helvetica,sans-Serif" font-size="11.00">sonst die Anlage errichtet?</text>
 </a>
 </g>
 </g>
@@ -31,16 +31,16 @@
 </a>
 </g>
 </g>
-<!-- pv1&#45;&gt;pv0 -->
+<!-- stichtag&#45;&gt;pv0 -->
 <g id="edge1" class="edge">
-<title>pv1&#45;&gt;pv0</title>
+<title>stichtag&#45;&gt;pv0</title>
 <path fill="none" stroke="black" d="M308.24,-701.3C291.81,-683.9 269.52,-660.31 252.71,-642.5"/>
 <polygon fill="black" stroke="black" points="255.39,-640.25 245.98,-635.38 250.3,-645.05 255.39,-640.25"/>
 <text xml:space="preserve" text-anchor="middle" x="293.26" y="-667.88" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
 </g>
-<!-- pv2 -->
+<!-- eabg1 -->
 <g id="node3" class="node">
-<title>pv2</title>
+<title>eabg1</title>
 <g id="a_node3"><a xlink:href="docs/AustrianLawLean/EABG/Verfahren.html#AustrianLawLean.EABG.Verfahren.verfahren" xlink:title="Auf oder an einem Gebäude oder Bauwerk, das nicht vor allem der Stromerzeugung dient?">
 <path fill="#f2f2f2" stroke="black" d="M519.75,-640.25C519.75,-640.25 345.5,-640.25 345.5,-640.25 339.5,-640.25 333.5,-634.25 333.5,-628.25 333.5,-628.25 333.5,-603.75 333.5,-603.75 333.5,-597.75 339.5,-591.75 345.5,-591.75 345.5,-591.75 519.75,-591.75 519.75,-591.75 525.75,-591.75 531.75,-597.75 531.75,-603.75 531.75,-603.75 531.75,-628.25 531.75,-628.25 531.75,-634.25 525.75,-640.25 519.75,-640.25"/>
 <text xml:space="preserve" text-anchor="middle" x="432.62" y="-625.8" font-family="Helvetica,sans-Serif" font-size="11.00">Auf oder an einem Gebäude oder</text>
@@ -49,9 +49,9 @@
 </a>
 </g>
 </g>
-<!-- pv1&#45;&gt;pv2 -->
+<!-- stichtag&#45;&gt;eabg1 -->
 <g id="edge4" class="edge">
-<title>pv1&#45;&gt;pv2</title>
+<title>stichtag&#45;&gt;eabg1</title>
 <path fill="none" stroke="black" d="M353.01,-701.3C367.62,-685.82 386.87,-665.44 402.79,-648.59"/>
 <polygon fill="black" stroke="black" points="404.93,-651.42 409.25,-641.75 399.84,-646.61 404.93,-651.42"/>
 <text xml:space="preserve" text-anchor="middle" x="415.89" y="-674.25" font-family="Helvetica,sans-Serif" font-size="10.00">nein oder</text>
@@ -103,18 +103,18 @@
 <text xml:space="preserve" text-anchor="middle" x="260.73" y="-564.25" font-family="Helvetica,sans-Serif" font-size="10.00">nein oder</text>
 <text xml:space="preserve" text-anchor="middle" x="260.73" y="-551.5" font-family="Helvetica,sans-Serif" font-size="10.00">weiß nicht</text>
 </g>
-<!-- pv3 -->
+<!-- eabg2 -->
 <g id="node4" class="node">
-<title>pv3</title>
+<title>eabg2</title>
 <g id="a_node4"><a xlink:href="docs/AustrianLawLean/EABG/Verfahren.html#AustrianLawLean.EABG.Verfahren.verfahren" xlink:title="Sicher kein Denkmalschutz?">
 <path fill="#f2f2f2" stroke="black" d="M496.5,-472.75C496.5,-472.75 350.75,-472.75 350.75,-472.75 344.75,-472.75 338.75,-466.75 338.75,-460.75 338.75,-460.75 338.75,-448.75 338.75,-448.75 338.75,-442.75 344.75,-436.75 350.75,-436.75 350.75,-436.75 496.5,-436.75 496.5,-436.75 502.5,-436.75 508.5,-442.75 508.5,-448.75 508.5,-448.75 508.5,-460.75 508.5,-460.75 508.5,-466.75 502.5,-472.75 496.5,-472.75"/>
 <text xml:space="preserve" text-anchor="middle" x="423.62" y="-451.05" font-family="Helvetica,sans-Serif" font-size="11.00">Sicher kein Denkmalschutz?</text>
 </a>
 </g>
 </g>
-<!-- pv2&#45;&gt;pv3 -->
+<!-- eabg1&#45;&gt;eabg2 -->
 <g id="edge5" class="edge">
-<title>pv2&#45;&gt;pv3</title>
+<title>eabg1&#45;&gt;eabg2</title>
 <path fill="none" stroke="black" d="M431.3,-591.5C429.68,-562.94 426.96,-514.76 425.23,-484.14"/>
 <polygon fill="black" stroke="black" points="428.74,-484.27 424.68,-474.48 421.75,-484.66 428.74,-484.27"/>
 <text xml:space="preserve" text-anchor="middle" x="434.71" y="-557.88" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
@@ -132,17 +132,17 @@
 </a>
 </g>
 </g>
-<!-- pv2&#45;&gt;pv27&#45;pruefen -->
+<!-- eabg1&#45;&gt;pv27&#45;pruefen -->
 <g id="edge12" class="edge">
-<title>pv2&#45;&gt;pv27&#45;pruefen</title>
+<title>eabg1&#45;&gt;pv27&#45;pruefen</title>
 <path fill="none" stroke="black" d="M463.54,-591.43C481.82,-575.93 504,-554.14 517.62,-530.25 534.55,-500.57 536.62,-489.92 536.62,-455.75 536.62,-455.75 536.62,-455.75 536.62,-195.25 536.62,-159.98 517.29,-125.37 497.87,-99.51"/>
 <polygon fill="black" stroke="black" points="500.87,-97.66 491.96,-91.93 495.35,-101.97 500.87,-97.66"/>
 <text xml:space="preserve" text-anchor="middle" x="561.75" y="-309.5" font-family="Helvetica,sans-Serif" font-size="10.00">nein oder</text>
 <text xml:space="preserve" text-anchor="middle" x="561.75" y="-296.75" font-family="Helvetica,sans-Serif" font-size="10.00">weiß nicht</text>
 </g>
-<!-- pv4 -->
+<!-- eabg3 -->
 <g id="node5" class="node">
-<title>pv4</title>
+<title>eabg3</title>
 <g id="a_node5"><a xlink:href="docs/AustrianLawLean/EABG/Verfahren.html#AustrianLawLean.EABG.Verfahren.verfahren" xlink:title="Höchstens 100 m² Projektfläche oder sicher keine Flugplatz&#45; Sicherheitszone?">
 <path fill="#f2f2f2" stroke="black" d="M431.62,-330.5C431.62,-330.5 235.62,-330.5 235.62,-330.5 229.62,-330.5 223.62,-324.5 223.62,-318.5 223.62,-318.5 223.62,-294 223.62,-294 223.62,-288 229.62,-282 235.62,-282 235.62,-282 431.62,-282 431.62,-282 437.62,-282 443.62,-288 443.62,-294 443.62,-294 443.62,-318.5 443.62,-318.5 443.62,-324.5 437.62,-330.5 431.62,-330.5"/>
 <text xml:space="preserve" text-anchor="middle" x="333.62" y="-316.05" font-family="Helvetica,sans-Serif" font-size="11.00">Höchstens 100 m² Projektfläche oder</text>
@@ -151,24 +151,24 @@
 </a>
 </g>
 </g>
-<!-- pv3&#45;&gt;pv4 -->
+<!-- eabg2&#45;&gt;eabg3 -->
 <g id="edge6" class="edge">
-<title>pv3&#45;&gt;pv4</title>
+<title>eabg2&#45;&gt;eabg3</title>
 <path fill="none" stroke="black" d="M412.95,-436.37C398.47,-412.81 372.33,-370.26 354.03,-340.47"/>
 <polygon fill="black" stroke="black" points="357.16,-338.88 348.94,-332.19 351.2,-342.54 357.16,-338.88"/>
 <text xml:space="preserve" text-anchor="middle" x="369.81" y="-351.75" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
 </g>
-<!-- pv3&#45;&gt;pv27&#45;pruefen -->
+<!-- eabg2&#45;&gt;pv27&#45;pruefen -->
 <g id="edge11" class="edge">
-<title>pv3&#45;&gt;pv27&#45;pruefen</title>
+<title>eabg2&#45;&gt;pv27&#45;pruefen</title>
 <path fill="none" stroke="black" d="M428.92,-436.41C435.87,-412.74 447.74,-368.88 452.62,-330.5 462.78,-250.61 462.14,-156.61 460.53,-101.99"/>
 <polygon fill="black" stroke="black" points="464.04,-102.02 460.22,-92.14 457.04,-102.24 464.04,-102.02"/>
 <text xml:space="preserve" text-anchor="middle" x="484.99" y="-254.5" font-family="Helvetica,sans-Serif" font-size="10.00">nein oder</text>
 <text xml:space="preserve" text-anchor="middle" x="484.99" y="-241.75" font-family="Helvetica,sans-Serif" font-size="10.00">weiß nicht</text>
 </g>
-<!-- pv5 -->
+<!-- eabg4 -->
 <g id="node6" class="node">
-<title>pv5</title>
+<title>eabg4</title>
 <g id="a_node6"><a xlink:href="docs/AustrianLawLean/EABG/Verfahren.html#AustrianLawLean.EABG.Verfahren.verfahren" xlink:title="Sicher keine erheblichen Folgen für Mensch oder Umwelt, Anlage sicher, Stand der Technik, Fachbetrieb?">
 <path fill="#f2f2f2" stroke="black" d="M345.5,-220.5C345.5,-220.5 151.75,-220.5 151.75,-220.5 145.75,-220.5 139.75,-214.5 139.75,-208.5 139.75,-208.5 139.75,-184 139.75,-184 139.75,-178 145.75,-172 151.75,-172 151.75,-172 345.5,-172 345.5,-172 351.5,-172 357.5,-178 357.5,-184 357.5,-184 357.5,-208.5 357.5,-208.5 357.5,-214.5 351.5,-220.5 345.5,-220.5"/>
 <text xml:space="preserve" text-anchor="middle" x="248.62" y="-206.05" font-family="Helvetica,sans-Serif" font-size="11.00">Sicher keine erheblichen Folgen für</text>
@@ -177,16 +177,16 @@
 </a>
 </g>
 </g>
-<!-- pv4&#45;&gt;pv5 -->
+<!-- eabg3&#45;&gt;eabg4 -->
 <g id="edge7" class="edge">
-<title>pv4&#45;&gt;pv5</title>
+<title>eabg3&#45;&gt;eabg4</title>
 <path fill="none" stroke="black" d="M314.97,-281.55C303.01,-266.36 287.33,-246.43 274.22,-229.77"/>
 <polygon fill="black" stroke="black" points="277.11,-227.78 268.17,-222.09 271.61,-232.11 277.11,-227.78"/>
 <text xml:space="preserve" text-anchor="middle" x="303.24" y="-248.12" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
 </g>
-<!-- pv4&#45;&gt;pv27&#45;pruefen -->
+<!-- eabg3&#45;&gt;pv27&#45;pruefen -->
 <g id="edge10" class="edge">
-<title>pv4&#45;&gt;pv27&#45;pruefen</title>
+<title>eabg3&#45;&gt;pv27&#45;pruefen</title>
 <path fill="none" stroke="black" d="M345.38,-281.82C366.18,-240.4 409.76,-153.59 436.38,-100.56"/>
 <polygon fill="black" stroke="black" points="439.43,-102.29 440.79,-91.78 433.17,-99.15 439.43,-102.29"/>
 <text xml:space="preserve" text-anchor="middle" x="425.41" y="-199.5" font-family="Helvetica,sans-Serif" font-size="10.00">nein oder</text>
@@ -208,16 +208,16 @@
 </a>
 </g>
 </g>
-<!-- pv5&#45;&gt;pv27&#45;frei -->
+<!-- eabg4&#45;&gt;pv27&#45;frei -->
 <g id="edge8" class="edge">
-<title>pv5&#45;&gt;pv27&#45;frei</title>
+<title>eabg4&#45;&gt;pv27&#45;frei</title>
 <path fill="none" stroke="black" d="M248.62,-171.67C248.62,-158.01 248.62,-140.07 248.62,-122.41"/>
 <polygon fill="black" stroke="black" points="252.13,-122.41 248.63,-112.41 245.13,-122.41 252.13,-122.41"/>
 <text xml:space="preserve" text-anchor="middle" x="253.12" y="-138.12" font-family="Helvetica,sans-Serif" font-size="10.00">ja</text>
 </g>
-<!-- pv5&#45;&gt;pv27&#45;pruefen -->
+<!-- eabg4&#45;&gt;pv27&#45;pruefen -->
 <g id="edge9" class="edge">
-<title>pv5&#45;&gt;pv27&#45;pruefen</title>
+<title>eabg4&#45;&gt;pv27&#45;pruefen</title>
 <path fill="none" stroke="black" d="M274.59,-171.74C289.98,-158.34 310.16,-141.65 329.38,-128.5 345.93,-117.17 364.41,-106.03 382.09,-96.02"/>
 <polygon fill="black" stroke="black" points="383.48,-99.26 390.5,-91.32 380.06,-93.15 383.48,-99.26"/>
 <text xml:space="preserve" text-anchor="middle" x="354.5" y="-144.5" font-family="Helvetica,sans-Serif" font-size="10.00">nein oder</text>

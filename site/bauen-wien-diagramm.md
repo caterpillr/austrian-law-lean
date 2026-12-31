@@ -2,7 +2,9 @@
 
 [← Bauen und Nachbarn](bauen-diagramme.md)
 
-Gartenhaus, Pool, Solaranlage, Carport oder Zaun auf dem eigenen Grund: Die Bilder zeigen, ob Sie ansuchen, anzeigen oder melden müssen und ab wann Sie bauen dürfen (§§ 60, 62a und 72 der Bauordnung für Wien). Stand 30. Dezember 2026.
+Gartenhaus, Pool, Solaranlage, Carport oder Zaun auf dem eigenen Grund: Die Bilder zeigen, ob Sie ansuchen, anzeigen oder melden müssen und ab wann Sie bauen dürfen (§§ 60, 62a und 72 der Bauordnung für Wien). Stand 31. Dezember 2026.
+
+Solaranlagen ab 1. Jänner 2027: Die Anlage auf dem Dach Ihres Wohnhauses ist frei, Sie brauchen keine Mitteilung, Anzeige oder Bewilligung mehr, auch nicht in Schutzzone oder Ortsbildgebiet (Erneuerbaren-Ausbau-Beschleunigungsgesetz, § 13 Abs 4). Ausnahmen: Denkmalschutz, mehr als 100 m² in einer Flugplatz-Sicherheitszone, ein Gebäude vor allem zur Stromerzeugung oder erhebliche Folgen für Mensch und Umwelt. Die Anlage muss sicher sein, dem Stand der Technik entsprechen und, wo nötig, von einem Gewerbebetrieb errichtet werden, sonst ist sie anzuzeigen. Wer schon 2026 gemeldet oder eine Bewilligung bekommen hat, braucht nichts Zusätzliches. Stromspeicher bis 20 kWh im Gebäude und leise Luftwärmepumpen (40 dB am Tag, 33 dB in der Nacht) sind ebenfalls frei.
 
 ## Gartenhaus
 
@@ -14,7 +16,7 @@ Gartenhaus, Pool, Solaranlage, Carport oder Zaun auf dem eigenen Grund: Die Bild
 
 ## Solaranlage (Photovoltaik)
 
-**Neu ab 1. Jänner 2027:** Eine Solaranlage auf oder an einem Gebäude braucht in der Regel weder Genehmigung noch Anzeige, auch wenn das Landesrecht eine verlangt ([§ 13 Abs 4](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278871/NOR40278871.html) und [Anhang 1 Z 7 lit c](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278923/NOR40278923.html) Erneuerbaren-Ausbau-Beschleunigungsgesetz des Bundes, EABG). Ausgenommen sind denkmalgeschützte Gebäude, Gebäude, die vor allem der Strom- oder Wärmeerzeugung aus der Anlage dienen, Anlagen über 100 m² in der Sicherheitszone eines Flugplatzes und Anlagen mit erheblichen nachteiligen Auswirkungen auf Mensch oder Umwelt. Wurde ein nötiges Genehmigungsverfahren vor 2027 eingeleitet, gilt noch das alte Recht (§ 63 Abs 1 EABG). Das Bild zeigt das Landesrecht bis 31. Dezember 2026.
+Das Bild zeigt beide Zeiträume: bis 31. Dezember 2026 das Landesrecht, ab 1. Jänner 2027 das Bundesrecht ([§ 13 Abs 4](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278871/NOR40278871.html) und [Anhang 1 Z 7 lit c](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278923/NOR40278923.html) Erneuerbaren-Ausbau-Beschleunigungsgesetz, EABG). Wurde ein nötiges Genehmigungsverfahren vor 2027 eingeleitet, gilt noch das alte Recht (§ 63 Abs 1 EABG). Für Anlagen auf freier Fläche siehe [Bauen und Nachbarn](bauen-diagramme.md).
 
 <!-- SVG:bau-wien-pv|Entscheidungsbaum: Solaranlage (Photovoltaik) in Wien -->
 
@@ -32,8 +34,8 @@ Gartenhaus, Pool, Solaranlage, Carport oder Zaun auf dem eigenen Grund: Die Bild
 
 * **Bewilligung heißt warten.** Begonnen werden darf erst, wenn die Baubewilligung rechtskräftig ist (§ 72 Abs 1). Für bewilligungspflichtige Arbeiten brauchen Sie einen Bauführer, der den Beginn drei Tage vorher meldet (§ 124). Im vereinfachten Verfahren darf unter Voraussetzungen früher begonnen werden (§§ 70a, 70b); das Bild zeigt diesen Weg nicht.
 * **Auch ein freies Bauwerk muss passen.** Es hat die Bauvorschriften samt Bebauungsplan einzuhalten, sonst ist es zu beseitigen (§ 62a Abs 3). Braucht die Arbeit viel Fachwissen, ist auch dann ein Bauführer nötig (§ 62a Abs 2).
-* **Solaranlagen und Elektrizitätsrecht.** Über 15 bis 50 kW: Anzeige beim Elektrizitätsrecht (§ 6a WElWG). Darüber: Genehmigung (§ 5). Unterliegt die Anlage dem Gewerbe-, Abfall- oder einem ähnlichen Recht, gilt jenes (§ 6 Abs 1 Z 2). Auch bis 15 kW gilt: Nach Fertigstellung prüft eine befugte Fachkraft die Anlage, und Sie melden die Inbetriebnahme dem Netzbetreiber (§ 6a Abs 8, 9 und 11).
-* **Keine Baubewilligung über 15 kW?** Das Bild folgt der Richtlinie der MA 37 (Juli 2026): Unterliegt die Anlage dem Elektrizitätsrecht oder einem anderen Anlagenrecht, braucht sie keine Baubewilligung. Gerichtlich geklärt ist diese Lesart nicht.
+* **Solaranlagen und Elektrizitätsrecht (bis 31. Dezember 2026).** Über 15 bis 50 kW: Anzeige beim Elektrizitätsrecht (§ 6a WElWG). Darüber: Genehmigung (§ 5). Unterliegt die Anlage dem Gewerbe-, Abfall- oder einem ähnlichen Recht, gilt jenes (§ 6 Abs 1 Z 2). Auch bis 15 kW gilt: Nach Fertigstellung prüft eine befugte Fachkraft die Anlage, und Sie melden die Inbetriebnahme dem Netzbetreiber (§ 6a Abs 8, 9 und 11). Ab 1. Jänner 2027 braucht eine Anlage auf dem Dach Ihres Wohnhauses keine Anzeige und keine Genehmigung nach dem Elektrizitätsrecht mehr, mit den oben genannten Ausnahmen (§ 13 Abs 4 EABG). Ihr Netzbetreiber muss weiterhin eingebunden werden.
+* **Keine Baubewilligung über 15 kW (bis 31. Dezember 2026)?** Das Bild folgt der Richtlinie der MA 37 (Juli 2026): Unterliegt die Anlage dem Elektrizitätsrecht oder einem anderen Anlagenrecht, braucht sie keine Baubewilligung. Gerichtlich geklärt ist diese Lesart nicht.
 * **Wohnen, Sauna, Ofen.** Die Ausnahme für kleine Hütten nennt Gartenhäuschen, Lauben und Geräte- und Werkzeughütten. Ob eine Hütte zum Schlafen, mit Sauna oder Ofen noch dazugehört, ist offen: Fragen Sie die MA 37.
 * **Gelände verändern** (Aufschüttung) kann eigens bewilligungspflichtig sein (§ 60 Abs 1 lit g).
 * **Offen** bleiben unter anderem ein Gartenhaus oder Becken außerhalb des Baulands und Stützmauern, die keine Trockensteinmauern sind.

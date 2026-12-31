@@ -82,6 +82,10 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Ab 1. Jänner 2027 (EABG):** Die Freistellung des § 80a ist von § 13 EABG zu unterscheiden: Eine Solaranlage auf oder an
+einem Gebäude, die nicht vor allem der Erzeugung dient, ist in der Regel frei (§ 13 Abs 4 EABG, `EABG.Verfahren.verfahren`); für
+andere Energieanlagen gilt das Verfahren nach dem EABG. Dieses Modul rechnet nur die Gewerbeordnung.
+
 ## Rechtsprechung
 
 Abfrage im RIS am 25. Dezember 2026 nach Rechtssätzen; nicht alle Treffer gelesen, die Liste ist eine Auswahl.
