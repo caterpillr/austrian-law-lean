@@ -24,17 +24,20 @@ Wortlaut (Auszug): § 4 Abs 3 lit a „acht Betreuungsplätze zu bewilligen“; 
 Die Funktionen rechnen für den Stichtag, nur für Fassungen, die das Modell kennt. Davor antworten sie `none` oder `offen`:
 § 4 Abs 3 (seit 1. August 2020, § 22 Abs 5), § 6 Abs 2 (seit 1. Jänner 2018), § 7 Abs 2 (seit 26. November 2015),
 § 10 Abs 2 (seit 1. April 2023, § 22 Abs 6, für Abgeltungen ab dem Kalenderjahr 2023), § 17 Abs 2 und § 20 Abs 2
-(seit 1. August 2020). § 21 Abs 1 gilt von dem Monat an, der auf die Kundmachung folgt (Eingabe).
+(vor dem 1. August 2020 `none`, weil die früheren Fassungen nicht gelesen sind). § 21 Abs 1 gilt von dem Monat an, der auf die Kundmachung folgt (Eingabe).
 
 ## Lesarten (ausdrücklich)
 
-* **Ausnahmen bei den Plätzen (§ 4 Abs 3):** „kann … unterschritten werden“ und „kann … zugelassen werden“ sind
-  Befugnisse. Das Modell nimmt die Ausnahme als Wertung `laendlich`, `angegliedert` oder `einzelfall` auf; ist sie
-  `ja`, gilt die Unterschreitung als zulässig, ist sie `offen`, bleibt das Ergebnis `offen`.
+* **Ausnahmen bei den Plätzen (§ 4 Abs 3):** acht (lit a) und sechs (lit d) Plätze sind feste Zahlen „zu bewilligen“;
+  genau diese Zahl ist `ja`, eine größere Zahl ist nicht geregelt (`offen`). Unterschritten werden darf nach lit a
+  in ländlichen Gebieten mit Bedarf (Wertung `laendlich`) oder bei geringfügigen, vorübergehenden Abweichungen unter
+  Bedachtnahme auf die Auslastung (Wertung `geringfuegig`); nach lit d nur im Einzelfall mit dem Kostenvergleich
+  (`einzelfall`). Die Wertung `ja` ist die Befugnis, `offen` bleibt `offen`.
 * **Wohnnutzfläche über 30 m² (§ 6 Abs 2):** die größere Fläche „darf nur bewilligt werden, wenn“ der Wohnungsaufwand
   nach § 13 nicht überschritten wird. § 13 ist nicht gerechnet; darüber antwortet das Modell `offen`.
-* **Auslastung (§ 7 Abs 2):** die Auslastung ist eine ganze Zahl in Prozent; die Grenze gilt als erreicht, wenn sie
-  gleich groß ist.
+* **Auslastung (§ 7 Abs 2):** die Prozentzahl ist die Auslastung, mit der kalkuliert wird („in folgendem Ausmaß“).
+  Genau diese Zahl ist `ja`; eine höhere Annahme ist nicht geregelt (`offen`); eine niedrigere ist `nein`, bei der
+  Kriseneinrichtung nach dem Schlussteil nur mit der Wertung `krisenNoetig`.
 * **Abgabe am 30. Juni (§ 17 Abs 2):** ein Eingang bis zum 30. Juni ist rechtzeitig. Bis zum 2. Juli ist das Ergebnis
   `offen`, weil das Gesetz über Wochenenden und Feiertage nichts sagt (Verschiebung nicht modelliert); danach `nein`.
 * **Jahrestag bei § 20 Abs 2:** „zumindest alle fünf Jahre“ ist am Jahrestag der letzten Evaluierung fällig (Lesart).
@@ -99,13 +102,15 @@ inductive Einrichtungsart where
   | krisenOderIntensiv
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 3 lit a: je betreuter Wohngemeinschaft für Kinder und Jugendliche acht Betreuungsplätze. Unterschritten
-    werden darf nur, wenn die Ausnahme `laendlich` (ländliches Gebiet mit örtlichem und fachlichem Bedarf) `ja` ist.
-    Vor dem 1. August 2020 `none`. -/
-def plaetzeWohngemeinschaft (stichtag : Datum) (plaetze : Nat) (laendlich : Wertung) : Option Wertung :=
+/-- § 4 Abs 3 lit a: je betreuter Wohngemeinschaft für Kinder und Jugendliche „sind acht Betreuungsplätze zu bewilligen“.
+    Genau acht `ja`, mehr `offen` (nicht geregelt). Weniger nur bei `laendlich` (ländliches Gebiet mit örtlichem und
+    fachlichem Bedarf) oder `geringfuegig` (geringfügige, vorübergehende Abweichung): eines `ja` ergibt `ja`, beide
+    `nein` ergeben `nein`, sonst `offen`. Vor dem 1. August 2020 `none`. -/
+def plaetzeWohngemeinschaft (stichtag : Datum) (plaetze : Nat) (laendlich geringfuegig : Wertung) : Option Wertung :=
   if fassung2020Ab stichtag = false then none
-  else if 8 ≤ plaetze then some .ja
-  else some laendlich
+  else if plaetze = 8 then some .ja
+  else if 8 < plaetze then some .offen
+  else some (Wertung.oder laendlich geringfuegig)
 
 /-- § 4 Abs 3 lit b: ambulant betreutes Wohnen für Jugendliche, „höchstens zwei Betreuungsplätze je Wohneinheit zulässig“.
     Eine Grenze: zwei ja, drei nein. -/
@@ -120,11 +125,13 @@ def plaetzeKrise (stichtag : Datum) (plaetze : Nat) (angegliedert : Wertung) : O
   else if 4 ≤ plaetze then some .ja
   else some angegliedert
 
-/-- § 4 Abs 3 lit d: intensiv betreutes Wohnen mit sechs Plätzen; kleiner nur im Einzelfall (Wertung `einzelfall`,
-    Kostenvergleich mit anderen Betreuungsformen). Vor dem 1. August 2020 `none`. -/
+/-- § 4 Abs 3 lit d: intensiv betreutes Wohnen, „sind sechs Betreuungsplätze zu bewilligen“: genau sechs `ja`, mehr
+    `offen`; kleiner nur im Einzelfall (Wertung `einzelfall`, Kostenvergleich mit anderen Betreuungsformen).
+    Vor dem 1. August 2020 `none`. -/
 def plaetzeIntensiv (stichtag : Datum) (plaetze : Nat) (einzelfall : Wertung) : Option Wertung :=
   if fassung2020Ab stichtag = false then none
-  else if 6 ≤ plaetze then some .ja
+  else if plaetze = 6 then some .ja
+  else if 6 < plaetze then some .offen
   else some einzelfall
 
 /-- § 4 Abs 3 lit d, zweiter Satz: die Plätze in intensiv betreutem Wohnen dürfen „5 % aller Plätze in sozialpädagogischen
@@ -144,18 +151,21 @@ def flaecheProBewohner (stichtag : Datum) (f : Form) (hundertstelQm : Nat) : Opt
     else if hundertstelQm ≤ 3000 then some .ja
     else some .offen
 
-/-- § 7 Abs 2 Z 1 und 2: die gesamten Kosten sind bei 97 % Auslastung (Wohngemeinschaft) bzw. 94 % (übrige Formen) abzudecken. -/
+/-- § 7 Abs 2 Z 1 und 2: die gesamten Kosten sind unter Zugrundelegung einer jährlichen Auslastung von 97 %
+    (Wohngemeinschaft) bzw. 94 % (übrige Formen) abzudecken. -/
 def auslastungMindest : Form → Nat
   | .wohngemeinschaft => 97
   | _ => 94
 
 /-- § 7 Abs 2, Schlussteil: bei Kriseneinrichtungen ist eine geringere Auslastung zulässig, wenn sie zur Sicherstellung
     der Krisenplätze erforderlich ist (Wertung `krisenNoetig`). Eingabe: die angesetzte Auslastung in Prozent, höchstens 100.
+    Genau die Zahl ist `ja`, mehr `offen`, weniger `nein` (Krise: `krisenNoetig`).
     Vor dem 26. November 2015 `none`, bei mehr als 100 % `none`. -/
 def auslastungOk (stichtag : Datum) (f : Form) (prozent : Nat) (krisenNoetig : Wertung) : Option Wertung :=
   if fassung2015Ab stichtag = false then none
   else if 100 < prozent then none
-  else if auslastungMindest f ≤ prozent then some .ja
+  else if prozent = auslastungMindest f then some .ja
+  else if auslastungMindest f < prozent then some .offen
   else match f with
     | .kriseneinrichtung => some krisenNoetig
     | _ => some .nein
@@ -210,10 +220,12 @@ def inKraftAb (kundmachung : Datum) : Datum :=
 
 /-! ## Beispiele und Sätze -/
 
-example : plaetzeWohngemeinschaft ⟨2021, 1, 1⟩ 8 .nein = some .ja := by decide
-example : plaetzeWohngemeinschaft ⟨2021, 1, 1⟩ 7 .nein = some .nein := by decide
-example : plaetzeWohngemeinschaft ⟨2021, 1, 1⟩ 7 .offen = some .offen := by decide
-example : plaetzeWohngemeinschaft ⟨2020, 7, 31⟩ 8 .ja = none := by decide
+example : plaetzeWohngemeinschaft ⟨2021, 1, 1⟩ 8 .nein .nein = some .ja := by decide
+example : plaetzeWohngemeinschaft ⟨2021, 1, 1⟩ 9 .nein .nein = some .offen := by decide
+example : plaetzeWohngemeinschaft ⟨2021, 1, 1⟩ 7 .nein .nein = some .nein := by decide
+example : plaetzeWohngemeinschaft ⟨2021, 1, 1⟩ 7 .nein .ja = some .ja := by decide
+example : plaetzeWohngemeinschaft ⟨2021, 1, 1⟩ 7 .offen .nein = some .offen := by decide
+example : plaetzeWohngemeinschaft ⟨2020, 7, 31⟩ 8 .ja .nein = none := by decide
 
 theorem intensivAnteil_weniger_genuegt (i g j : Nat) (hj : j ≤ i) (h : intensivAnteilOk i g = true) :
     intensivAnteilOk j g = true := by
@@ -241,6 +253,7 @@ example : flaecheProBewohner ⟨2021, 1, 1⟩ .ambulantBetreut 1000 = none := by
 
 example : auslastungOk ⟨2021, 1, 1⟩ .wohngemeinschaft 97 .nein = some .ja := by decide
 example : auslastungOk ⟨2021, 1, 1⟩ .wohngemeinschaft 96 .ja = some .nein := by decide
+example : auslastungOk ⟨2021, 1, 1⟩ .wohngemeinschaft 98 .nein = some .offen := by decide
 example : auslastungOk ⟨2021, 1, 1⟩ .kriseneinrichtung 90 .ja = some .ja := by decide
 example : auslastungOk ⟨2021, 1, 1⟩ .kriseneinrichtung 90 .nein = some .nein := by decide
 example : auslastungOk ⟨2021, 1, 1⟩ .intensivBetreut 94 .offen = some .ja := by decide
