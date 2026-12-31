@@ -33,6 +33,7 @@ Die Beschränkung auf Serienprodukte steht in Wien in § 1 Abs 2; sie gilt für 
   steht, welche Regelwerke, Klassen und Geltungsdauern dort gelten, ist Eingabe.
 * Ob eine Zulassung oder Registrierung eines anderen Landes vorliegt: Das Gesetz erkennt sie an; das steckt in den
   Eingaben `zulassung` und `vorgesehen`.
+* Zusätzliche Anforderungen an bestimmte Produkte, die neben den hier modellierten Regeln gelten: Baustoffe mit Gammastrahlung (Art. 1 § 16a) und Produkte in Berührung mit Trinkwasser (Art. 1 § 16f).
 * Ökodesign (Konformitätsbewertung, CE-Kennzeichnung), Marktüberwachung, Kosten, Behörden und Verfahrensvorschriften.
 * Inhalt und Unterlagen der Zulassung, Vorschreibungen, Veröffentlichung der Liste.
 -/
