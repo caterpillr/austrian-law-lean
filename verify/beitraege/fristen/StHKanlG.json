@@ -1,0 +1,3 @@
+{"modul": "AustrianLawLean/Alltagsfristen/StHKanlG.lean",
+ "ab_wann": {"behebungsfristBeginn": "Beginn der festgesetzten Behebungsfrist", "inbetriebnahmeAnlage": "Inbetriebnahme"},
+ "zeilen": [{"summe": "e372b75cb8", "id": "heizungErstpruefung"}, {"summe": "6adcabeedd", "id": "heizungMaengel"}]}

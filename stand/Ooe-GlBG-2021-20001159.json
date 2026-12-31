@@ -1,0 +1,91 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20001159",
+  "normen": [
+    {
+      "kurz": "Oö. GlBG 2021",
+      "gesetzesnummer": "20001159",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LOO40027071",
+      "hash": "sha256:0a2e0a9c1794d97e89eb524b1428a9eb293401ac85cfce48adce96802c81ce81",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeGlBG/Entgelttransparenz.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GlBG 2021",
+      "gesetzesnummer": "20001159",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "8a",
+      "dokumentnummer": "LOO40025344",
+      "hash": "sha256:d5ccff1ed0d0b7acaabcb5030c82b409527b8ba323b32ca3d02d397f031369bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeGlBG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GlBG 2021",
+      "gesetzesnummer": "20001159",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "8c",
+      "dokumentnummer": "LOO40027062",
+      "hash": "sha256:2a44dbb6d34abef635b4ca8da8999b0cc3be9f8f43de16e8c4246949d881c4ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeGlBG/Entgelttransparenz.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GlBG 2021",
+      "gesetzesnummer": "20001159",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LOO40027080",
+      "hash": "sha256:5807e350418d7d367fa518209474c6e9d475f6294fcf7339483e7cf94a78cdf7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeGlBG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GlBG 2021",
+      "gesetzesnummer": "20001159",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LOO40027081",
+      "hash": "sha256:5cbdece62cfab053b575bdc6774d1df73b901bb6dcb1378b9e03cbd49b79ff64",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeGlBG/Fristen.lean",
+        "AustrianLawLean/Fragen/AntidiskriminierungOeSbgStmk.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. GlBG 2021",
+      "gesetzesnummer": "20001159",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LOO40025345",
+      "hash": "sha256:f8c630e458e9d0fba8ad2e1fdb699da48368d8d7573f34c9fb5e1692f7b6d88c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeGlBG/Fristen.lean"
+      ]
+    }
+  ]
+}

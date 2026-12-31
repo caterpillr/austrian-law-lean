@@ -45,7 +45,446 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-31",
       "dateien": [
-        "AustrianLawLean/NOeLWO/Ermittlung.lean"
+        "AustrianLawLean/NOeLWO/Ermittlung.lean",
+        "AustrianLawLean/NOeLWO/Termine.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LWO 2018",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001219",
+      "art": "§",
+      "nummer": "89",
+      "dokumentnummer": "LNO40080561",
+      "hash": "sha256:df7fc782102482b1151cfd8ca36b8426c3c663b18f84a3b3dbc62c44d935fca8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLWO/Termine.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LWO 2018",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001219",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LNO40037509",
+      "hash": "sha256:84b7be39ceb9381a07291a5bfa9bdf4722462f8309585a601fecbb105acf5336",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LWO 2018",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001219",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LNO40037510",
+      "hash": "sha256:822b069c7d579418c2653ed5a37a29ae374b09213db5aae9538881f4b916aa82",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LWO 2018",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001219",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LNO40063077",
+      "hash": "sha256:c0f45e8645a3c7ffb302a9d3b43a8efba36f12ec33bacb1899f7a1965de493c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LWO 2018",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001219",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LNO40037512",
+      "hash": "sha256:bf4d2bbdcd6a7063650e238a4ccdd24240d760bc755ca76101906f05a814b9f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LWO 2018",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001219",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LNO40037513",
+      "hash": "sha256:d69653df575d64ba8560ec6b475bcccb2cc926a761d7df5ade979fce6c184621",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LWO 2018",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001219",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LNO40080493",
+      "hash": "sha256:9b88c23467157a90ba97f2d68762ee494efcde7439623cf5c9834897f7841166",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LWO 2018",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001219",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LNO40037515",
+      "hash": "sha256:c27ba251c6c363139a890862aab3f4be587173774bcda4a87a7c0b9a601dc845",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LWO 2018",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001219",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LNO40037517",
+      "hash": "sha256:7dc08401df39bf1012f614d426db2efb3088f2781b9517a63f92a86ac989776b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LWO 2018",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001219",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LNO40037518",
+      "hash": "sha256:be3fcc9b29b1f18c5ceacda9cced02a9f511ba52cf0389dd2c053a051e6ce5e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LWO 2018",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001219",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LNO40037520",
+      "hash": "sha256:bd68ba79159b35849b49ffd5f34e732554903ca90d3e077750e4683033bfbe03",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLWO/Waehlerverzeichnis.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LWO 2018",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001219",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LNO40063087",
+      "hash": "sha256:ddf7de87722d418925762934664363adfdb076e84b5d933d63570a9b2a779151",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLWO/Wahlvorschlag.lean"
+      ],
+      "historisch": [
+        "LNO40037521"
+      ]
+    },
+    {
+      "kurz": "NÖ LWO 2018",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001219",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LNO40063090",
+      "hash": "sha256:605d3689bb5636ae81d47b8bf7d1bf903c593d2f015c80ccef0b44c305876b7e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLWO/Wahlvorschlag.lean"
+      ],
+      "historisch": [
+        "LNO40037524"
+      ]
+    },
+    {
+      "kurz": "NÖ LWO 2018",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001219",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LNO40063091",
+      "hash": "sha256:2c435c5235c2ec95b8007d30c939083d70638476042c341a1c35c8a938a536e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLWO/Wahlvorschlag.lean"
+      ],
+      "historisch": [
+        "LNO40037525"
+      ]
+    },
+    {
+      "kurz": "NÖ LWO 2018",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001219",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LNO40063092",
+      "hash": "sha256:0ab9d708e04511fe44cf4af99c6166dd529208309edbdf76cc08cc6beaafdfc8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLWO/Wahlvorschlag.lean"
+      ],
+      "historisch": [
+        "LNO40037526"
+      ]
+    },
+    {
+      "kurz": "NÖ LWO 2018",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001219",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LNO40063093",
+      "hash": "sha256:678d146847a540052611a508d55d1a82273d981968a3fc2cbbf97966414ed045",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLWO/Wahlvorschlag.lean"
+      ],
+      "historisch": [
+        "LNO40037527"
+      ]
+    },
+    {
+      "kurz": "NÖ LWO 2018",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001219",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LNO40063094",
+      "hash": "sha256:8b27375814daf19e36f78ec68e1c499cec6e2adac9991264b86f0beaaf7ffed7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLWO/Wahlvorschlag.lean"
+      ],
+      "historisch": [
+        "LNO40037528"
+      ]
+    },
+    {
+      "kurz": "NÖ LWO 2018",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001219",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LNO40037529",
+      "hash": "sha256:7adbdebe398f521c56400e4b749cbfdaee2db96c8336a84da34ecf300f46816d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLWO/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LWO 2018",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001219",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LNO40041203",
+      "hash": "sha256:77e18ec0ed89653510cd5f7721fa4f31aa15b1bff2b62e3d4d1f026e8199dd6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLWO/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LWO 2018",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001219",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LNO40037530",
+      "hash": "sha256:afe15d8d022499dee83fa209f30983dc2879988289568cd9957e0477f6dc43d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLWO/Stimmabgabe.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LWO 2018",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001219",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LNO40037534",
+      "hash": "sha256:78cfaa2b55d19a53dce777b7fa991b12e11ee210b81d9cb1bd2555a23c9abb02",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLWO/Stimmabgabe.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LWO 2018",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001219",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LNO40063101",
+      "hash": "sha256:f483d382ee52dc778901ee98ceb7cc49ca823c33edd7753efd1de9cc1b45fd89",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLWO/Stimmabgabe.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LWO 2018",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001219",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LNO40037536",
+      "hash": "sha256:dfb9faefd677398a53f5f5fb16b9c2c055aeac9c7d1b79caef2f370598d7600a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLWO/Stimmabgabe.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LWO 2018",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001219",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LNO40063103",
+      "hash": "sha256:ec0fbd68ff5f5cc6aa5ceb267c1dc156ba2e063b894158a9717ab68f0eaa4993",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLWO/Stimmabgabe.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LWO 2018",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001219",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LNO40037543",
+      "hash": "sha256:ce79540b41165948960b86bd2e6fe8255025377d7a78a02878a81113f98326f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLWO/Stimmabgabe.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LWO 2018",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001219",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LNO40063115",
+      "hash": "sha256:de07a021a9573b029fd0bf67b0c293c58bf2545d613d4a01b3e50d2f73fb4d27",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLWO/Stimmabgabe.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LWO 2018",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001219",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "LNO40037551",
+      "hash": "sha256:e60d7a9651e5d3315690084d1ecb35bbad1fac8cc408b8390b3a94d206cc0f62",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLWO/Stimmzettel.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LWO 2018",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001219",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "LNO40037552",
+      "hash": "sha256:1fc0b1333d3b0387e27cd9ce6fd62ff45efe41353a21effaf637d96a289ab525",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLWO/Stimmzettel.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LWO 2018",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001219",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "LNO40037553",
+      "hash": "sha256:0d00932af5540354caea726ca75805645e5bffe6437482de8ff01221d0ef956d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLWO/Stimmzettel.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LWO 2018",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001219",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LNO40037522",
+      "hash": "sha256:702d75dcaf03c71fa78b3578f79b0616ee757d7a340a9c0d5bf3e6b1cb5c43a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLWO/Wahlvorschlag.lean"
       ]
     }
   ]

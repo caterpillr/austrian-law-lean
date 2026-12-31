@@ -1,0 +1,151 @@
+{
+  "gesetzesnummer": "20011407",
+  "indizes": [
+    "37/01 Geld- und Währungsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "ZABIL-MV",
+      "gesetzesnummer": "20011407",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40228901",
+      "hash": "sha256:b794d7d9084d7196fde7dc4003b58c90a9087c0df867f7380e86b6f50335c00a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/DevG/Meldepflicht.lean"
+      ]
+    },
+    {
+      "kurz": "ZABIL-MV",
+      "gesetzesnummer": "20011407",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40228902",
+      "hash": "sha256:4ab5c56145c3c7ce0a0283548766f94b6f834392d88ff2c342d46421b15ba0e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/DevG/Meldepflicht.lean"
+      ]
+    },
+    {
+      "kurz": "ZABIL-MV",
+      "gesetzesnummer": "20011407",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40228907",
+      "hash": "sha256:b8107ed2a96c8b48694c94fb8e4f67a10d89f12b4851953bc3f636fad6634269",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/DevG/Meldepflicht.lean"
+      ]
+    },
+    {
+      "kurz": "ZABIL-MV",
+      "gesetzesnummer": "20011407",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40228908",
+      "hash": "sha256:afe6b749df6e5c48cbfcd72816122fda4f3d9e965d93e18940fedac1351020c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/DevG/Meldepflicht.lean"
+      ]
+    },
+    {
+      "kurz": "ZABIL-MV",
+      "gesetzesnummer": "20011407",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40228913",
+      "hash": "sha256:a9b128377618717dda922a9acabce295a2f93cd547235fe1fc274e57b3a54f1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/DevG/Meldepflicht.lean"
+      ]
+    },
+    {
+      "kurz": "ZABIL-MV",
+      "gesetzesnummer": "20011407",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40228914",
+      "hash": "sha256:88d3d4c019c1f404e47f3e934acc2e7a43ec059511de239d371324737c18cc50",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/DevG/Meldepflicht.lean"
+      ]
+    },
+    {
+      "kurz": "ZABIL-MV",
+      "gesetzesnummer": "20011407",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40228917",
+      "hash": "sha256:0aa5f99639bfa23ac391905fbb181bbe47635124c4e240891452e179600828e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/DevG/Meldepflicht.lean"
+      ]
+    },
+    {
+      "kurz": "ZABIL-MV",
+      "gesetzesnummer": "20011407",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40228918",
+      "hash": "sha256:6a682bcbf63536e758992718d02df351e57b0dd07d1ff171a32ad863529d764e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/DevG/Meldepflicht.lean"
+      ]
+    },
+    {
+      "kurz": "ZABIL-MV",
+      "gesetzesnummer": "20011407",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40228919",
+      "hash": "sha256:d84cbbfd8dab76646936a7646a650f1f8514217f5f0d50a202d335d62dd64abb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/DevG/Meldepflicht.lean"
+      ]
+    },
+    {
+      "kurz": "ZABIL-MV",
+      "gesetzesnummer": "20011407",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40228930",
+      "hash": "sha256:c9f2a1748a9eac481bde21ae2b7854f36914938fa15a6d645eefed0fde15d801",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/DevG/Meldepflicht.lean"
+      ]
+    },
+    {
+      "kurz": "ZABIL-MV",
+      "gesetzesnummer": "20011407",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40228931",
+      "hash": "sha256:4c19701549dcef9589043ab670a0780685f4aa6a7451d2e47529104f5a288d17",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/DevG/Meldepflicht.lean"
+      ]
+    }
+  ]
+}
