@@ -21,7 +21,8 @@ Diese Fassung von § 25 gilt seit 1. August 2021 (RIS-Verzeichnis, Fassung am 29
 
 ## Nicht modelliert
 
-* Die Tatbestände des Abs 1 (Ziffern 1 bis 25). Hier nicht gelesen.
+* Die Tatbestände des Abs 1 (Ziffern 1 bis 25) als Straftatbestände. Die zugrunde liegenden Pflichten stehen teilweise in
+  `SlbgTZG.Besamung` und `SlbgTZG.Verfahren`.
 * Strafbemessung im Einzelfall und Verjährung.
 * Die Untersagungen nach Abs 2 („unbeschadet sonstiger Folgen“).
 

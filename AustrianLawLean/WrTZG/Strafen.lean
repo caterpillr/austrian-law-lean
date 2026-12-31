@@ -19,8 +19,8 @@ Diese Fassung von § 19 gilt seit 5. November 2022 (RIS-Verzeichnis, Fassung am 
 
 ## Nicht modelliert
 
-* Die Tatbestände des Abs 1 (Ziffern 1 bis 26: Anerkennung, Zuchtprogramme, Meldungen, Besamung, Verpflichtungen nach der
-  Verordnung (EU) 2016/1012). Hier nicht gelesen.
+* Die Tatbestände des Abs 1 (Ziffern 1 bis 26) als Straftatbestände. Die zugrunde liegenden Pflichten stehen teilweise in
+  `WrTZG.Besamung` und `WrTZG.Verfahren`.
 * Strafbemessung im Einzelfall und Verjährung.
 
 Keine Rechtsauskunft. Siehe README.
