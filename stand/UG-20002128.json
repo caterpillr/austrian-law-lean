@@ -638,6 +638,19 @@
       "dateien": [
         "AustrianLawLean/UG/Nostrifizierung.lean"
       ]
+    },
+    {
+      "kurz": "UG",
+      "gesetzesnummer": "20002128",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40282509",
+      "hash": "sha256:12c6098e87b0b365798f24c01e09b12aee0620c16b3560df5ad524012ac75bb2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Pruefungsverfahren.lean"
+      ]
     }
   ]
 }

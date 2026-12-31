@@ -102,6 +102,16 @@ wegen fehlender Identitätskontrolle bei einer elektronischen Prüfung, Revision
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20002128/p46/abs1: Anwendung des AVG in behördlichen Angelegenheiten, Verfahrensregel ohne eigene Rechtsfolge im Modell.
+* @nicht-modelliert 20002128/p46/abs2/satz2: Vorlage der Beschwerde an den Senat, Pflicht des Organs.
+* @nicht-modelliert 20002128/p46/abs2/satz3: Gutachten des Senats, Ermessen.
+* @nicht-modelliert 20002128/p46/abs2/satz4: Bindung der Beschwerdevorentscheidung an ein Gutachten, Verfahrensregel.
+* @nicht-modelliert 20002128/p46/abs2/satz5: Anschluss des Gutachtens bei Vorlage an das Gericht, Verfahrensregel.
+* @nicht-modelliert 20002128/p46/abs2/satz6: Entscheidungsfrist von vier Monaten über die Beschwerde, nicht gerechnet.
+* @nicht-modelliert 20002128/p46/abs3: Rechtsmittelbefugnis der Studierendenvertretung nach dem HSG, nicht Teil dieses Moduls.
+* @nicht-modelliert 20002128/p46/abs4: Revisionsrecht der Universitätsorgane.
+* @nicht-modelliert 20002128/p46/abs5: Verfahrensfähigkeit ab 16 Jahren, nicht gerechnet.
+* @nicht-modelliert 20002128/p46/abs6: Amtshilfe der Universitäten.
 * @nicht-modelliert 20002128/p76a/t1/satz1: Gewährleistung der ordnungsgemäßen Durchführung als Zielvorgabe; die Mindesterfordernisse stehen in Z 1 bis 3.
 * @nicht-modelliert 20002128/p76a/z1: Bekanntgabe technischer Standards vor Semesterbeginn, Pflicht der Universität.
 * @nicht-modelliert 20002128/p76a/z2: Maßnahmen zur eigenständigen Erbringung, Pflicht der Universität.
