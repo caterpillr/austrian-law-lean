@@ -326,19 +326,30 @@ def mittlererRang (x y z : Note) : Nat :=
 theorem ergebnis_ist_mitte (x y z : Note) : ergebnis x y z = Note.vonRang (mittlererRang x y z) := by
   cases x <;> cases y <;> cases z <;> rfl
 
+example : ergebnis .gut .nichtGenuegend .ausgezeichnet = Note.vonRang (mittlererRang .gut .nichtGenuegend .ausgezeichnet) :=
+  ergebnis_ist_mitte _ _ _
+
 /-- Nicht bestanden ist genau dann, wenn mindestens zwei Stimmen auf ‚nicht genügend‘ lauten. -/
 theorem nicht_bestanden_gdw (x y z : Note) :
     bestanden x y z = false ↔ 2 ≤ stimmenFuer [x, y, z] .nichtGenuegend := by
   cases x <;> cases y <;> cases z <;> decide
 
+example : bestanden .nichtGenuegend .gut .nichtGenuegend = false :=
+  (nicht_bestanden_gdw _ _ _).mpr (by decide)
+
 /-- Haben zwei dieselbe Note, ist sie das Ergebnis, gleich was die dritte Stimme sagt. -/
 theorem mehrheit_entscheidet (x y : Note) : ergebnis x x y = x ∧ ergebnis x y x = x ∧ ergebnis y x x = x := by
   cases x <;> cases y <;> exact ⟨rfl, rfl, rfl⟩
+
+example : ergebnis .gut .sehrGut .gut = .gut := (mehrheit_entscheidet .gut .sehrGut).2.1
 
 /-- Die Reihenfolge der Abstimmung (§ 41 Abs 2 Satz 1) ändert das Ergebnis nicht. -/
 theorem reihenfolge_unerheblich (x y z : Note) :
     ergebnis x y z = ergebnis y x z ∧ ergebnis x y z = ergebnis z y x := by
   cases x <;> cases y <;> cases z <;> exact ⟨rfl, rfl⟩
+
+example : ergebnis .gut .sehrGut .nichtGenuegend = ergebnis .sehrGut .gut .nichtGenuegend :=
+  (reihenfolge_unerheblich _ _ _).1
 
 /-- Drei verschiedene Noten: ausgezeichnet, gut und nicht genügend ergeben gut; die Stimme ‚ausgezeichnet‘ wandert über ‚sehr gut‘. -/
 theorem beispiel_abstimmung :
@@ -366,6 +377,8 @@ def antrittZulaessig (nichtBestanden : Nat) (teilnahmeWiederholt : Bool) : Bool 
 theorem hoechstens_zwei_antritte (n : Nat) (t : Bool) (h : 2 ≤ n) : antrittZulaessig n t = false := by
   match n, h with
   | n + 2, _ => rfl
+
+example : antrittZulaessig 2 true = false := hoechstens_zwei_antritte 2 true (by decide)
 
 /-- Beispiele zu § 42 und § 34 Abs 3. -/
 theorem beispiel_wiederholung :

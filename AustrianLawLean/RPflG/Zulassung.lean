@@ -135,6 +135,9 @@ theorem zulassung_gdw (s : Datum) (hs : Datum.lt s beginn2023 = false) (a : Wert
   cases a <;> cases b <;> cases d <;> cases e <;>
     simp [antragsausgang, Ablehnungsgruende.grund, hs, Wertung.und, Wertung.oder, Wertung.nicht]
 
+example : antragsausgang ⟨2027, 1, 4⟩ .ja ⟨.nein, .nein, .nein⟩ = .zuzulassen :=
+  (zulassung_gdw _ (by decide) _ _).mpr ⟨rfl, rfl, rfl, rfl⟩
+
 /-- Ein feststehender Ablehnungsgrund genügt, gleich was über die anderen bekannt ist. -/
 theorem rpflg_ein_grund_genuegt (s : Datum) (hs : Datum.lt s beginn2023 = false) (a : Wertung) (g : Ablehnungsgruende)
     (h : g.keinBedarf = .ja ∨ g.dienstlichUnmoeglich = .ja ∨ g.eignungFehltOffenbar = .ja) :
@@ -142,6 +145,9 @@ theorem rpflg_ein_grund_genuegt (s : Datum) (hs : Datum.lt s beginn2023 = false)
   obtain ⟨b, d, e⟩ := g
   cases a <;> cases b <;> cases d <;> cases e <;>
     simp_all [antragsausgang, Ablehnungsgruende.grund, Wertung.und, Wertung.oder, Wertung.nicht]
+
+example : antragsausgang ⟨2027, 1, 4⟩ .offen ⟨.offen, .ja, .offen⟩ = .abzulehnen :=
+  rpflg_ein_grund_genuegt _ (by decide) _ _ (Or.inr (Or.inl rfl))
 
 /-- Beispiele zu beiden Sätzen und zur Grenze 31. Dezember 2022 / 1. Jänner 2023. -/
 theorem beispiel_zulassung :

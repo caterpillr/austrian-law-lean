@@ -32,8 +32,9 @@ getroffen wird (**Lesart** nach dem Muster des § 46 Abs 4).
 
 ## Rechtsprechung
 
-Keine Entscheidung zu § 17 gefunden: Die Wortsuche ‚RpflG‘ im VwGH (31. 12. 2026) ergab nur Treffer zu §§ 22 und 23 und zum Gesetz von
-1962; in den ordentlichen Gerichten führen die Treffer der Normsuche ‚RpflG 1985‘ (30. 12. 2026) andere Paragraphen.
+OGH 17. 9. 1986, 3Ob82/86, RS0072259, ECLI:AT:OGH0002:1986:RS0072259 (zu § 17 Abs 2 in der Stammfassung BGBl. Nr. 560/1985): »Der Wirkungskreis des Rechtspflegers in Zivilprozeßsachen und Exekutionssachen umfaßt einstweilige Verfügungen und deren Vollziehung nicht«.
+Auch die heutige Aufzählung nennt sie nicht; die Übertragung auf die heutige Fassung ist eine **Analogie** (`einstweilige_verfuegung_richter`). Der Entscheidungstext ist
+nicht gelesen. Darüber hinaus nichts gefunden (VwGH, Wortsuche ‚RpflG‘, 31. 12. 2026).
 
 ## Spannungen
 
@@ -49,7 +50,7 @@ Keine bekannt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 17 RPflG (Richter oder Rechtspfleger in Zivilprozess- und Exekutionssachen: Pfändung, Sicherstellung, Vermögensverzeichnis, Aufschiebung, Vollzugsbeschwerde, ausländischer Titel) | `auslandstitel_richter`, `aufschiebung_beim_vermoegensverzeichnis`, `beispiel_exekution`
+-- Modultabelle: § 17 RPflG (Richter oder Rechtspfleger in Zivilprozess- und Exekutionssachen: Pfändung, Sicherstellung, Vermögensverzeichnis, Aufschiebung, Vollzugsbeschwerde, ausländischer Titel) | `auslandstitel_richter`, `aufschiebung_beim_vermoegensverzeichnis`, `einstweilige_verfuegung_richter`
 
 namespace AustrianLawLean.RPflG.Exekution
 
@@ -115,6 +116,8 @@ inductive Geschaeft where
   | mutwillensstrafe
   /-- Versagung der Vollstreckung eines ausländischen Titels (Abs 3 Z 2). -/
   | versagungAuslandstitel
+  /-- Eine einstweilige Verfügung oder deren Vollziehung (3Ob82/86). -/
+  | einstweiligeVerfuegung
   /-- Ein Geschäft, das jeder Wirkungskreis umfasst (§ 16 Abs 1). -/
   | gemeinsam (g : GemeinsamesGeschaeft)
   /-- Eine andere Exekution, etwa die Zwangsversteigerung oder Zwangsverwaltung einer Liegenschaft. -/
@@ -134,7 +137,7 @@ def Geschaeft.imWirkungskreis : Geschaeft → Bool
   | .aufschiebung g zu => g.genannt && (zu == .hereinbringung || zu == .sicherstellung)
   | .vollzugsbeschwerde zu => zu != .anderes
   | .gemeinsam g => g.erfasst
-  | .mutwillensstrafe | .versagungAuslandstitel | .anderesGeschaeft => false
+  | .einstweiligeVerfuegung | .mutwillensstrafe | .versagungAuslandstitel | .anderesGeschaeft => false
 
 /-- Ein Exekutionsfall. -/
 structure Fall where
@@ -176,16 +179,34 @@ theorem auslandstitel_richter (t : Tag) (ht : beginnFassung ≤ t) (g : Geschaef
     zustaendig t ⟨g, true, v⟩ = .richter := by
   simp [zustaendig, Nat.not_lt.mpr ht]
 
+example : zustaendig (tagNr 2027 1 4) ⟨.beweglichesVermoegen, true, musterOhneVorbehalt⟩ = .richter :=
+  auslandstitel_richter _ (by decide) _ _
+
 /-- Greift ein Vorbehalt des § 16 Abs 2 gegen das Geschäft, entscheidet der Richter, auch bei einem Geschäft des Wirkungskreises. -/
 theorem vorbehalt_richter (t : Tag) (ht : beginnFassung ≤ t) (g : Geschaeft) (b : Bool) (v : AllgemeineVorbehalte)
     (hv : vorbehaltGreift g v = true) : zustaendig t ⟨g, b, v⟩ = .richter := by
   simp [zustaendig, Nat.not_lt.mpr ht, hv]
+
+example : zustaendig (tagNr 2027 1 4) ⟨.beweglichesVermoegen, false, ⟨false, false, true, false, false⟩⟩ = .richter :=
+  vorbehalt_richter _ (by decide) _ _ _ (by decide)
+
+/-- Rechtsprechung (3Ob82/86, RS0072259, ECLI:AT:OGH0002:1986:RS0072259, zur Stammfassung; auf die heutige Fassung als **Analogie**):
+Einstweilige Verfügungen und ihre Vollziehung entscheidet der Richter, gleich welche Vorbehalte vorliegen. -/
+theorem einstweilige_verfuegung_richter (t : Tag) (ht : beginnFassung ≤ t) (b : Bool) (v : AllgemeineVorbehalte) :
+    zustaendig t ⟨.einstweiligeVerfuegung, b, v⟩ = .richter := by
+  simp [zustaendig, Geschaeft.imWirkungskreis, Nat.not_lt.mpr ht]
+
+example : zustaendig (tagNr 2027 1 4) ⟨.einstweiligeVerfuegung, false, musterOhneVorbehalt⟩ = .richter :=
+  einstweilige_verfuegung_richter _ (by decide) _ _
 
 /-- Ein Aufschiebungsantrag zum Vermögensverzeichnis bleibt beim Richter, gleich aus welchem Grund; die Vollzugsbeschwerde dazu nicht. -/
 theorem aufschiebung_beim_vermoegensverzeichnis (g : Aufschiebungsgrund) :
     (Geschaeft.aufschiebung g .vermoegensverzeichnis).imWirkungskreis = false ∧
     (Geschaeft.vollzugsbeschwerde .vermoegensverzeichnis).imWirkungskreis = true := by
   simp [Geschaeft.imWirkungskreis]
+
+example : (Geschaeft.aufschiebung .eo45a .vermoegensverzeichnis).imWirkungskreis = false :=
+  (aufschiebung_beim_vermoegensverzeichnis _).1
 
 /-- Die einzelnen Zuteilungen und die Grenze 30. April / 1. Mai 2022. -/
 theorem beispiel_exekution :
