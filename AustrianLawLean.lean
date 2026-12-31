@@ -1704,6 +1704,7 @@ import AustrianLawLean.EKPG.Geltung
 import AustrianLawLean.EKPG.Untersuchungsprogramm
 import AustrianLawLean.ElAbgG.Abgabe
 import AustrianLawLean.ElAbgG.Jahresabrechnung
+import AustrianLawLean.Elektrizitaet.Strafrahmen
 import AustrianLawLean.ElWG.Eigenerzeugung
 import AustrianLawLean.ElWG.Lieferung
 import AustrianLawLean.ElWG.Versorgung
@@ -2597,6 +2598,7 @@ import AustrianLawLean.Fragen.Einfuhrabgaben
 import AustrianLawLean.Fragen.EingetragenePartnerschaft
 import AustrianLawLean.Fragen.Eisenbahn
 import AustrianLawLean.Fragen.EisenbahnkreuzungAllgemein
+import AustrianLawLean.Fragen.ElektrizitaetLaender
 import AustrianLawLean.Fragen.ElternKindPass
 import AustrianLawLean.Fragen.Energieabgaben
 import AustrianLawLean.Fragen.EnergiearmutKwk
@@ -5700,6 +5702,7 @@ import AustrianLawLean.SbgLBG.Grab
 import AustrianLawLean.SbgLBG.Strafen
 import AustrianLawLean.SbgLBG.Totenbeschau
 import AustrianLawLean.SbgLBG.Ueberfuehrung
+import AustrianLawLean.SbgLEG.Strafen
 import AustrianLawLean.SbgLehrerPVWO.Wahl
 import AustrianLawLean.SbgLSG.Draussen
 import AustrianLawLean.SbgLSG.Hundehaltung
@@ -7280,6 +7283,7 @@ import AustrianLawLean.VbgCampG.Bewilligung
 import AustrianLawLean.VbgCampG.Errichtung
 import AustrianLawLean.VbgCampG.Strafen
 import AustrianLawLean.VbgCampG.Verfahren
+import AustrianLawLean.VbgEWG.Strafen
 import AustrianLawLean.VbgFFG.Gesetz
 import AustrianLawLean.VbgFischG.Aufseher
 import AustrianLawLean.VbgFischG.Aufsicht
