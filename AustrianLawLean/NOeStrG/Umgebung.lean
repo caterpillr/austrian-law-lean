@@ -28,7 +28,7 @@ Zitate:
 
 § 13a gilt in dieser Fassung seit 1. 1. 2015 (Erfassungsstichtag des RIS); für Bewilligungen, die davor rechtskräftig wurden, sagt
 `einloesungsAnspruch` nichts (`none`). § 10 gilt in der Fassung seit 9. 6. 2015; die Absätze 1 und 2 sagen in der früheren Fassung
-(`LNO40007536`, ab 1. 1. 2015) dasselbe. Die Funktionen nehmen einen Stichtag und sagen vor dem 1. 1. 2015 nichts.
+(`LNO40007536`, ab 1. 1. 2015) dasselbe. Die Funktionen mit Stichtag sagen vor dem 1. 1. 2015 nichts; `verboten` und `zustimmungspflicht` haben keinen Stichtag.
 
 ## Rechtsprechung
 
@@ -37,7 +37,8 @@ nicht durchsucht. Die Befunde stützen sich auf den Wortlaut.
 
 ## Befunde
 
-* **Wer ein Lärmschutzfenster ablehnt, steht so, als wäre es eingebaut (`noe_verweigerung_wie_gesetzt`):** § 10 Abs 1 letzter Satz.
+* **Wer ein Lärmschutzfenster ablehnt, steht so, als wäre es eingebaut (`noe_verweigerung_wie_gesetzt`):** § 10 Abs 1 letzter Satz, für
+  Landesstraßen und eine Maßnahme, die sonst hätte gesetzt werden dürfen (Lesart).
 * **Schweigen ist hier keine Zustimmung (`noe_13a_schweigen_keine_zustimmung`):** Anders als bei Bauten an bestehenden Landesstraßen
   (§ 13b Abs 2: Zustimmung gilt nach sechs Wochen als erteilt) öffnet im Baugebiet das Schweigen des Landes nur den Weg zur Behörde.
   § 13a Abs 1 verweist auf § 6 Abs 4 Satz 2 bis 4. Dessen fünfter Satz (Ausnahmen für früher anhängige Verfahren und
@@ -56,7 +57,6 @@ nicht durchsucht. Die Befunde stützen sich auf den Wortlaut.
 * @nicht-modelliert 20000791/p13a/abs2/satz2: Sinngemäße Anwendung des § 11 Abs 3 bis 6 (Bescheid der Landesregierung,
   Entschädigung, Gericht binnen drei Monaten, Grundbuch) auf die Einlösung. Die Fristen dieser Absätze sind für die Enteignung in
   `NOeStrG.Enteignung` gerechnet; die Übertragung auf die Einlösung ist hier nicht verknüpft.
-* Die sinngemäße Anwendung des § 11 Abs 3 bis 6 auf die Einlösung (Verfahren, Entschädigung, Gericht); siehe `NOeStrG.Enteignung`.
 * Die Ausnahmebewilligung der Behörde selbst (§ 6 Abs 4 Satz 3) und die Beseitigung (§ 6 Abs 5, § 13a nennt sie nicht).
 * § 26 Abs 4 und 5 (als bewilligt geltende Vorhaben aus dem UVP-Übergangsrecht).
 -/
@@ -95,27 +95,25 @@ def darfGesetztWerden (stichtag : Datum) (m : Massnahme) : Option Wertung :=
   if Datum.lt stichtag geltungAb || !m.landesstrasse then none
   else some (und m.unzumutbar (und m.geeignet (und (ofBool m.zustimmung) m.erhaltungGesichert)))
 
-/-- Folge für den Eigentümer. -/
-inductive Folge where
-  | alsGesetztZuBehandeln
-  | keineFiktion
-  deriving DecidableEq, Repr
-
-/-- § 10 Abs 1 letzter Satz: Wer die Zustimmung verweigert, ist zu behandeln, als wäre die Maßnahme gesetzt worden.
+/-- § 10 Abs 1 letzter Satz: Ist der Eigentümer zu behandeln, als wäre die Maßnahme gesetzt worden? Nur, wenn er die Zustimmung
+    verweigert hat. Lesart: Die übrigen Voraussetzungen der Maßnahme (unzumutbare Beeinträchtigung, Eignung, gesicherte Erhaltung)
+    müssen vorliegen. Das Feld `zustimmung` wird hier nicht gelesen. `none`: keine Landesstraße oder vor 2015.
 
     @key 20000791/p10/abs1 -/
-def verweigerung (verweigert : Bool) : Folge :=
-  if verweigert then .alsGesetztZuBehandeln else .keineFiktion
+def wieGesetztZuBehandeln (stichtag : Datum) (m : Massnahme) (verweigert : Bool) : Option Wertung :=
+  if Datum.lt stichtag geltungAb || !m.landesstrasse then none
+  else some (und (ofBool verweigert) (und m.unzumutbar (und m.geeignet m.erhaltungGesichert)))
 
 /-! ## Einlösung statt Maßnahme (§ 10 Abs 2) -/
 
 /-- § 10 Abs 2: Dürfen Grundflächen eingelöst werden? Es braucht die Unvertretbarkeit, die unzumutbare Beeinträchtigung der
-    Gebäudenutzung und die Zustimmung des Grundeigentümers.
+    Gebäudenutzung und die Zustimmung des Grundeigentümers. Abs 2 knüpft an die Vorsorge nach Abs 1 an; `none`: keine Landesstraße
+    (nicht geregelt) oder vor 2015.
 
     @key 20000791/p10/abs2 -/
-def einloesungErlaubt (stichtag : Datum) (wirtschaftlichNichtVertretbar gebaeudenutzungUnzumutbar : Wertung) (zustimmung : Bool) :
-    Option Wertung :=
-  if Datum.lt stichtag geltungAb then none
+def einloesungErlaubt (stichtag : Datum) (landesstrasse : Bool) (wirtschaftlichNichtVertretbar gebaeudenutzungUnzumutbar : Wertung)
+    (zustimmung : Bool) : Option Wertung :=
+  if Datum.lt stichtag geltungAb || !landesstrasse then none
   else some (und wirtschaftlichNichtVertretbar (und gebaeudenutzungUnzumutbar (ofBool zustimmung)))
 
 /-! ## Das Landesstraßenbaugebiet (§ 13a) -/
@@ -146,11 +144,12 @@ def zustimmungspflicht (erheblichErschwert wesentlichVerteuert schutzNotwendig :
   Anrainer.pflichtZustimmung ⟨true, false, false, erheblichErschwert, wesentlichVerteuert, schutzNotwendig⟩
 
 /-- § 13a Abs 1 Satz 2 mit § 6 Abs 4 Satz 3: Kann am Stichtag die Behörde um die Ausnahmebewilligung angerufen werden? Erst, wenn die
-    Zustimmung nicht binnen sechs Wochen nach Einlangen erteilt wurde. `none`: Ersuchen oder Stichtag vor 2015.
+    Zustimmung nicht binnen sechs Wochen nach Einlangen erteilt wurde. `none`: Ersuchen oder Stichtag vor dem 9. 6. 2015 (Beginn der
+    modellierten Fassung des § 6).
 
     @key 20000791/p13a/abs1/satz2 -/
 def behoerdeAnrufbar (r : Regel) (k : Fristkalender) (einlangen stichtag : Datum) (zustimmungErteilt : Bool) : Option Wertung :=
-  if Datum.lt einlangen ⟨2015, 1, 1⟩ || Datum.lt stichtag ⟨2015, 1, 1⟩ then none
+  if Datum.lt einlangen Anrainer.geltung6 || Datum.lt stichtag Anrainer.geltung6 then none
   else some (if zustimmungErteilt then nein
     else if stichtag.toTag ≤ (Anrainer.fristEnde r k einlangen).frueh then nein
     else if (Anrainer.fristEnde r k einlangen).spaet < stichtag.toTag then ja
@@ -160,6 +159,8 @@ def behoerdeAnrufbar (r : Regel) (k : Fristkalender) (einlangen stichtag : Datum
 
 /-- Was der Grundeigentümer vom Land und der Behörde bekommen hat. -/
 structure Erteilt where
+  /-- Ist er Eigentümer eines Grundstücks(teils) im Landesstraßenbaugebiet? -/
+  betroffen : Bool
   /-- Hat er je um Zustimmung ersucht? -/
   ersucht : Bool
   zustimmungDesLandes : Bool
@@ -170,7 +171,7 @@ structure Erteilt where
     @key 20000791/p13a/abs2/satz1 -/
 def einloesungsAnspruch (rechtskraft stichtag : Datum) (e : Erteilt) : Option Wertung :=
   if Datum.lt rechtskraft geltungAb || Datum.lt stichtag geltungAb then none
-  else if stichtag.toTag ≤ (Datum.plusJahre rechtskraft 3).toTag then some nein
+  else if !e.betroffen || stichtag.toTag ≤ (Datum.plusJahre rechtskraft 3).toTag then some nein
   else some (match e.zustimmungDesLandes, e.ausnahmebewilligung with
     | true, true => nein
     | false, false => if e.ersucht then ja else Wertung.offen
@@ -178,10 +179,13 @@ def einloesungsAnspruch (rechtskraft stichtag : Datum) (e : Erteilt) : Option We
 
 /-! ## Sätze -/
 
-/-- **Die Verweigerung wirkt wie der Einbau** (§ 10 Abs 1 letzter Satz), die Zustimmung nicht. -/
-theorem noe_verweigerung_wie_gesetzt :
-    verweigerung true = .alsGesetztZuBehandeln ∧ verweigerung false = .keineFiktion := by
-  decide
+/-- **Die Verweigerung wirkt wie der Einbau** (§ 10 Abs 1 letzter Satz), wenn die Maßnahme sonst hätte gesetzt werden dürfen. -/
+theorem noe_verweigerung_wie_gesetzt (z : Bool) :
+    wieGesetztZuBehandeln ⟨2026, 1, 1⟩ ⟨true, ja, ja, z, ja⟩ true = some ja ∧
+      wieGesetztZuBehandeln ⟨2026, 1, 1⟩ ⟨true, ja, ja, z, ja⟩ false = some nein ∧
+      wieGesetztZuBehandeln ⟨2026, 1, 1⟩ ⟨true, nein, ja, z, ja⟩ true = some nein ∧
+      wieGesetztZuBehandeln ⟨2026, 1, 1⟩ ⟨false, ja, ja, z, ja⟩ true = none := by
+  cases z <;> decide
 
 /-- Ohne Zustimmung des Eigentümers darf auf seinem Grund nicht gebaut werden, was immer die Wertungen sagen. -/
 theorem noe_ohne_zustimmung_keine_massnahme (m : Massnahme) (hl : m.landesstrasse = true) (hz : m.zustimmung = false) :
@@ -202,13 +206,14 @@ example : darfGesetztWerden ⟨2015, 1, 1⟩ ⟨true, nein, ja, true, ja⟩ = so
 example : darfGesetztWerden ⟨2014, 12, 31⟩ ⟨true, ja, ja, true, ja⟩ = none := by decide
 
 /-- Eingelöst wird nie ohne Zustimmung. -/
-theorem noe_einloesung_braucht_zustimmung (w g : Wertung) : einloesungErlaubt ⟨2026, 1, 1⟩ w g false = some nein := by
+theorem noe_einloesung_braucht_zustimmung (w g : Wertung) : einloesungErlaubt ⟨2026, 1, 1⟩ true w g false = some nein := by
   cases w <;> cases g <;> decide
 
-example : einloesungErlaubt ⟨2026, 1, 1⟩ ja ja true = some ja := by decide
-example : einloesungErlaubt ⟨2026, 1, 1⟩ nein ja true = some nein := by decide
-example : einloesungErlaubt ⟨2026, 1, 1⟩ ja nein true = some nein := by decide
-example : einloesungErlaubt ⟨2014, 1, 1⟩ ja ja true = none := by decide
+example : einloesungErlaubt ⟨2026, 1, 1⟩ true ja ja true = some ja := by decide
+example : einloesungErlaubt ⟨2026, 1, 1⟩ true nein ja true = some nein := by decide
+example : einloesungErlaubt ⟨2026, 1, 1⟩ true ja nein true = some nein := by decide
+example : einloesungErlaubt ⟨2014, 1, 1⟩ true ja ja true = none := by decide
+example : einloesungErlaubt ⟨2026, 1, 1⟩ false ja ja true = none := by decide
 
 /-- Neubau, Zubau und Anlagen sind im Baugebiet verboten, außerhalb davon nicht. -/
 theorem noe_baugebiet_verbot (b : Bauwerk) (h : b ≠ .umbauGebaeude) : verboten true b = ja ∧ verboten false b = nein := by
@@ -233,27 +238,29 @@ theorem noe_13a_schweigen_keine_zustimmung :
   decide
 
 example : behoerdeAnrufbar .avg33 beispielKalender ⟨2026, 6, 1⟩ ⟨2026, 7, 14⟩ true = some nein := by decide
+example : behoerdeAnrufbar .avg33 beispielKalender ⟨2015, 6, 8⟩ ⟨2015, 8, 1⟩ false = none := by decide
 example : behoerdeAnrufbar .avg33 beispielKalender ⟨2014, 6, 1⟩ ⟨2014, 8, 1⟩ false = none := by decide
 
 /-- **Drei Jahre ab Rechtskraft:** Rechtskraft am 1. 3. 2023. Am 1. 3. 2026 besteht der Anspruch noch nicht, am 2. 3. 2026 schon. -/
 theorem noe_einloesung_drei_jahre :
-    einloesungsAnspruch ⟨2023, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨true, false, false⟩ = some nein ∧
-      einloesungsAnspruch ⟨2023, 3, 1⟩ ⟨2026, 3, 2⟩ ⟨true, false, false⟩ = some ja := by
+    einloesungsAnspruch ⟨2023, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨true, true, false, false⟩ = some nein ∧
+      einloesungsAnspruch ⟨2023, 3, 1⟩ ⟨2026, 3, 2⟩ ⟨true, true, false, false⟩ = some ja := by
   decide
 
 -- 29. 2. 2024 plus drei Jahre ist der 28. 2. 2027.
-example : einloesungsAnspruch ⟨2024, 2, 29⟩ ⟨2027, 2, 28⟩ ⟨true, false, false⟩ = some nein := by decide
-example : einloesungsAnspruch ⟨2024, 2, 29⟩ ⟨2027, 3, 1⟩ ⟨true, false, false⟩ = some ja := by decide
+example : einloesungsAnspruch ⟨2024, 2, 29⟩ ⟨2027, 2, 28⟩ ⟨true, true, false, false⟩ = some nein := by decide
+example : einloesungsAnspruch ⟨2024, 2, 29⟩ ⟨2027, 3, 1⟩ ⟨true, true, false, false⟩ = some ja := by decide
 
 /-- Haben Land und Behörde beide zugestimmt, gibt es nie einen Anspruch. -/
-theorem noe_beide_erteilt_kein_anspruch (r s : Datum) (e : Bool) (h : Datum.lt r geltungAb = false)
-    (hs : Datum.lt s geltungAb = false) : einloesungsAnspruch r s ⟨e, true, true⟩ = some nein := by
+theorem noe_beide_erteilt_kein_anspruch (r s : Datum) (b e : Bool) (h : Datum.lt r geltungAb = false)
+    (hs : Datum.lt s geltungAb = false) : einloesungsAnspruch r s ⟨b, e, true, true⟩ = some nein := by
   unfold einloesungsAnspruch
   rw [h, hs]
-  simp
+  cases b <;> simp
 
-example : einloesungsAnspruch ⟨2023, 3, 1⟩ ⟨2027, 1, 1⟩ ⟨true, true, false⟩ = some Wertung.offen := by decide
-example : einloesungsAnspruch ⟨2023, 3, 1⟩ ⟨2027, 1, 1⟩ ⟨false, false, false⟩ = some Wertung.offen := by decide
-example : einloesungsAnspruch ⟨2014, 3, 1⟩ ⟨2027, 1, 1⟩ ⟨true, false, false⟩ = none := by decide
+example : einloesungsAnspruch ⟨2023, 3, 1⟩ ⟨2027, 1, 1⟩ ⟨true, true, true, false⟩ = some Wertung.offen := by decide
+example : einloesungsAnspruch ⟨2023, 3, 1⟩ ⟨2027, 1, 1⟩ ⟨true, false, false, false⟩ = some Wertung.offen := by decide
+example : einloesungsAnspruch ⟨2023, 3, 1⟩ ⟨2027, 1, 1⟩ ⟨false, true, false, false⟩ = some nein := by decide
+example : einloesungsAnspruch ⟨2014, 3, 1⟩ ⟨2027, 1, 1⟩ ⟨true, true, false, false⟩ = none := by decide
 
 end AustrianLawLean.NOeStrG.Umgebung

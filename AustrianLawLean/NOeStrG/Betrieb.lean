@@ -27,8 +27,8 @@ Zitate:
 
 § 8a gilt in der Fassung seit 25. 5. 2018; die frühere Fassung sagt in den hier gerechneten Regeln dasselbe (sie spricht von
 ‚Daten‘ und vom ‚Ermitteln‘ und ‚Verwenden‘ statt von ‚personenbezogenen Daten‘, ‚Erheben‘ und ‚Verarbeiten‘). § 8 sagt seit 1. 1. 2015
-(frühere Fassung `LNO40007533` bis 8. 6. 2015, dort § 4 Z 9 statt Z 10) dasselbe. Die Funktionen nehmen einen Stichtag und sagen vor
-dem 1. 1. 2015 nichts (`none`).
+(frühere Fassung `LNO40007533` bis 8. 6. 2015, dort § 4 Z 9 statt Z 10) dasselbe. Die Funktionen mit Stichtag sagen vor
+dem 1. 1. 2015 nichts (`none`); Zuständigkeit, Kennzeichnung, Verarbeitung, Übermittlung und Protokoll haben keinen Stichtag.
 
 ## Rechtsprechung
 
@@ -103,7 +103,9 @@ def gekennzeichnet (tafelAmBeginn tafelAmEnde : Bool) : Bool :=
 
 /-! ## Videoüberwachung (§ 8a) -/
 
-/-- § 8a Abs 1: Darf überwacht werden? Nur der Straßenerhalter einer Landesstraße, in Tunnel oder Galerie, soweit erforderlich.
+/-- § 8a Abs 1: Darf überwacht werden? Der Straßenerhalter einer Landesstraße, in Tunnel oder Galerie, soweit erforderlich.
+    `strassenerhalterLandesstrasse` ist auch wahr, wenn er die Durchführung nach Abs 9 Dritten übertragen hat (deren Gewähr prüft das
+    Modell nicht).
 
     @key 20000791/p8a/abs1 -/
 def ueberwachungZulaessig (stichtag : Datum) (strassenerhalterLandesstrasse tunnelOderGalerie : Bool) (erforderlich : Wertung) :
@@ -143,7 +145,7 @@ inductive Aufzeichnung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 8a Abs 3 und 6: Stunden seit der erstmaligen Aufzeichnung (am Tag `stichtag`; `none` vor 2015). Nach Abs 6 verarbeitete Daten bleiben, solange es der Zweck
+/-- § 8a Abs 3 und 6: angefangene Stunden (aufgerundet) seit der erstmaligen Aufzeichnung (am Tag `stichtag`; `none` vor 2015). Nach Abs 6 verarbeitete Daten bleiben, solange es der Zweck
     verlangt, und sind dann zu löschen. Nicht verarbeitete sind nach 72 Stunden zu löschen oder unkenntlich zu machen.
 
     @key 20000791/p8a/abs3

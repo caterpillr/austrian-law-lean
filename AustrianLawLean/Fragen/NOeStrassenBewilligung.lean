@@ -14,20 +14,20 @@ namespace AustrianLawLean.Fragen.NOeStrassenBewilligung
 
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
-/-- **Frage:** Sie wohnen in Niederösterreich neben einem Grundstück, auf dem eine Straße umgebaut werden soll, und werden ohne
-    Verhandlung nachweislich verständigt. Die Verständigung wird Ihnen am Montag, 1. Juni 2026, zugestellt. Sie schreiben nichts bis
-    16. Juni. Sind Sie noch Partei des Verfahrens? **Antwort:** Nein, ohne Einwendungen binnen zwei Wochen erlischt Ihre Parteistellung.
+/-- **Frage:** Sie wohnen in Niederösterreich neben einem Grundstück, auf dem eine Straße umgebaut werden soll. Das Verfahren wurde im
+    März 2026 beantragt, es wird nicht verhandelt. Am Montag, 1. Juni 2026, wird Ihnen die Verständigung zugestellt, mit dem Hinweis,
+    dass Sie ohne Einwendungen Ihre Parteistellung verlieren. Sie schreiben nichts bis 16. Juni. Sind Sie noch Partei des Verfahrens? **Antwort:** Nein, ohne Einwendungen binnen zwei Wochen erlischt Ihre Parteistellung.
     (§ 12 Abs 3 NÖ Straßengesetz 1999) -/
 theorem frage_noe_einwendungen :
     AustrianLawLean.NOeStrG.Bewilligung.parteistellungErloschen .avg33 AustrianLawLean.NOeStrG.Bewilligung.beispielKalender
-      ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ none false = some ja := by
+      ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ none false true = some ja := by
   decide
 
 /-- **Frage:** Ihr Haus in Niederösterreich grenzt an eine geplante Straße. Sie fürchten nur mehr Lärm, sonst ist nichts betroffen. Sind
     Sie als Nachbar Partei des Bewilligungsverfahrens? **Antwort:** Nein, Partei sind Nachbarn nur, wenn Standsicherheit und Trockenheit,
     die Belichtung der Hauptfenster oder die Zufahrt berührt sind. (§ 13 Abs 1 und 2 NÖ Straßengesetz 1999) -/
 theorem frage_noe_nachbar_laerm :
-    AustrianLawLean.NOeStrG.Bewilligung.parteistellung (.nachbar ⟨true, true, false, ⟨nein, nein, nein, true⟩⟩) = nein := by
+    AustrianLawLean.NOeStrG.Bewilligung.parteistellung (.nachbar ⟨true, true, false, ⟨nein, nein, nein, ja⟩⟩) = nein := by
   decide
 
 /-- **Frage:** Eine Gemeinde in Niederösterreich will 2026 eine öffentliche Straße neu bauen. Rechte anderer Parteien werden nicht
@@ -49,13 +49,13 @@ theorem frage_noe_baugebiet_schweigen :
     in diesem Bereich. Ihr Ersuchen um eine Ausnahme wurde weder vom Land noch von der Behörde bewilligt. Können Sie verlangen, dass das
     Land den Grund übernimmt? **Antwort:** Ja, Sie haben Anspruch auf Einlösung. (§ 13a Abs 2 NÖ Straßengesetz 1999) -/
 theorem frage_noe_einloesung :
-    AustrianLawLean.NOeStrG.Umgebung.einloesungsAnspruch ⟨2023, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨true, false, false⟩ = some ja := by
+    AustrianLawLean.NOeStrG.Umgebung.einloesungsAnspruch ⟨2023, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨true, true, false, false⟩ = some ja := by
   decide
 
-/-- **Frage:** Gegen den Straßenlärm will das Land Niederösterreich an Ihrem Haus Lärmschutzfenster einbauen, und Sie lehnen ab. Werden Sie
-    so behandelt, als wären die Fenster eingebaut? **Antwort:** Ja. (§ 10 Abs 1 NÖ Straßengesetz 1999) -/
+/-- **Frage:** Gegen den Straßenlärm an einer Landesstraße will das Land Niederösterreich an Ihrem Haus Lärmschutzfenster einbauen,
+    weil der Lärm unzumutbar wäre; die Fenster sind geeignet und ihre Erhaltung ist gesichert. Sie lehnen ab. Werden Sie so behandelt, als wären die Fenster eingebaut? **Antwort:** Ja. (§ 10 Abs 1 NÖ Straßengesetz 1999) -/
 theorem frage_noe_fenster_abgelehnt :
-    AustrianLawLean.NOeStrG.Umgebung.verweigerung true = .alsGesetztZuBehandeln := by
+    AustrianLawLean.NOeStrG.Umgebung.wieGesetztZuBehandeln ⟨2026, 6, 1⟩ ⟨true, ja, ja, false, ja⟩ true = some ja := by
   decide
 
 /-- **Frage:** Eine Gemeinde in Niederösterreich will den Winterdienst auf einer Gemeindestraße einstellen, weil er sehr teuer ist. Die Straße
