@@ -31,13 +31,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Anfangsdatum.** „nach Zusendung“ und „nach Einbringung“: Der Tag der Zusendung bzw. Einbringung zählt nicht mit, die Frist läuft
   28 Tage (Lesart nach dem Vorbild des § 32 Abs 2 AVG). Die Eingabe ist das Datum der Zusendung; ob die Absendung oder der Zugang gemeint
   ist, sagt der Wortlaut nicht. Mit einem späteren Zugang verschiebt sich das Ende; das Modul rechnet mit dem eingegebenen Datum.
-* **Freier Tag.** Fällt der rechnerische letzte Tag auf einen Samstag, Sonntag, Feiertag oder 24. Dezember, gilt der Rahmen des § 33 Abs 2 AVG
+* **Freier Tag.** Fällt der rechnerische letzte Tag auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember, gilt der Rahmen des § 33 Abs 2 AVG
   oder des Art 5 EuFrÜb: beide Rahmen werden gerechnet, liefern sie denselben Tag, steht das Ende fest, sonst ist es `offen`.
 * **Eingabedatum.** Ob für die Frist die Absendung, das Einlangen oder ein Postlauf zählt, sagt der Wortlaut nicht. Das Modul nimmt das
   eingegebene Datum; die Regel des AVG über den Postlauf ist hier nicht gelesen und nicht angewendet (offene Lesart).
-* **Abänderung (Abs 6).** „kann … abändern“ ist eine Befugnis, keine Pflicht. `ja` heißt: die Bundesanstalt darf noch abändern. Nach dem
-  rechnerischen Ende ist es `offen`, nicht `nein`: der Satz „und allfälliger weiterer Ermittlungen“ kann die Frist verlängern (Lesart). Die
-  Vorlagepflicht des Satzes 2 rechnet das Modul nicht. Die Frist für die Bundesanstalt folgt wie bei Abs 4 beiden Rahmen (Lesart).
+* **Abänderung (Abs 6).** „kann … abändern“ ist eine Befugnis, keine Pflicht. `ja` heißt: die Bundesanstalt darf noch abändern. `ja` gilt
+  bis zum frühesten Ende der Frist nach beiden Rahmen; dass auch diese Höchstfrist der Behörde an einem freien Tag auf den nächsten Werktag
+  rückt, ist eine **Lesart** wie bei Abs 4 (Gegenlesart: sie endet am rechnerischen Tag). Danach ist das Ergebnis `offen`, nicht `nein`: die
+  „allfälligen weiteren Ermittlungen“ können die Frist verlängern (Lesart). Die Vorlagepflicht des Satzes 2 rechnet das Modul nicht.
 * **Wirksamkeit (Abs 7 Z 1).** Die Zuordnung wird mit Ablauf der Frist wirksam. Lesart: wirksam ab dem Tag nach dem letzten Tag der Frist.
   Die Mitteilung selbst ist kein Bescheid (Abs 3), die Wirkung folgt aus dem Gesetz, nicht aus einem Bescheid.
 
@@ -53,13 +54,11 @@ Die Zeiträume dieser Gesetze sind nicht als Rechnung modelliert.
 * **Ein Frist-Ende, bei dem die Regeln auseinandergehen.** Liefern beide Rahmen denselben Tag, steht das Ende fest (Beispiel Sonntag 1. 3. 2026,
   Ende Montag 30. 3. 2026). Weichen sie ab, ist das Ende `offen`. Das geschieht etwa, wenn der 24. Dezember in der Nähe liegt: Der § 33 Abs 2
   AVG kennt den 24. Dezember als freien Tag seit 2013, Art 5 EuFrÜb nicht (Beispiel 26. 11. 2026). Andere Fälle prüft das Fristende-Modul.
-* **Abänderung und Wirksamkeit gehen am selben Tag auseinander.** Am letzten Tag der Frist darf die Bundesanstalt noch abändern, die Zuordnung
-  wird aber erst am Tag danach wirksam (wenn kein Antrag kommt).
 
 ## Rechtsprechung
 
-Im abgerufenen Stand (Vwgh, Lvwg, Vfgh zu „BundesstatistikG 2000“) ist keine Entscheidung zu § 21 erfasst; die Treffer betreffen § 9 und § 66
-(Straferkenntnisse). Die Modelle folgen dem Wortlaut.
+Im abgerufenen Stand (Vwgh, Lvwg, Vfgh zu „BundesstatistikG 2000“) wurde keine Entscheidung zu § 21 gefunden. Angesehen wurden nur die 14 neuesten der Treffer
+(5 beim Vwgh, 71 beim Lvwg); sie betreffen § 9 und § 66. Die Modelle folgen dem Wortlaut.
 
 ## Nicht modelliert
 
@@ -124,7 +123,7 @@ def wirksamOhneAntrag (zusendung tag : Datum) : Wertung :=
 
 /-! ## Sätze -/
 
-/-- Die Wirkung ohne Antrag tritt nie vor dem spätesten Ende der Frist ein: Ein `ja` setzt voraus, dass der Tag nach dem spätesten Ende liegt.
+/-- Ausgewiesen (folgt aus der Definition): Die Wirkung ohne Antrag nach Z 1 tritt nie vor dem spätesten Ende der Frist ein: Ein `ja` setzt voraus, dass der Tag nach dem spätesten Ende liegt.
     Der Satz gilt für jede Zusendung, nicht nur für die Beispiele. -/
 theorem wirksam_erst_nach_spaetestem_ende (z t : Datum) (h : wirksamOhneAntrag z t = .ja) :
     (endeAvgOderArt5 (vierWochenRechnerisch z)).spaet < t.toTag := by

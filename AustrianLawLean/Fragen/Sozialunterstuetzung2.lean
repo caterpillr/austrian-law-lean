@@ -26,10 +26,11 @@ theorem frage_salzburg_hallein_ohne_wc :
     hoechstWohnungsaufwand .hallein 1 ⟨2025, 1, 1⟩ false false 0 = some 31900 := by
   decide
 
-/-- **Frage:** Ich habe meine Miete ohne Zustimmung der Bezirksverwaltungsbehörde erhöht. Zahlt das Land den Mehrbetrag?
+/-- **Frage:** Meine Miete in Salzburg wurde durch eine Vertragsänderung erhöht, der die Bezirksverwaltungsbehörde nicht zugestimmt hat. Zahlt das Land den Mehrbetrag?
     **Antwort:** Nein, wenn die Änderung vom bisherigen Vertrag oder von einer Wertsicherungsvereinbarung abweicht. Dann gibt es für den Mehraufwand keine höhere Leistung (§ 5 Sozialunterstützungsverordnung-Wohnen Salzburg). Eine vertragsgemäße Wertsicherung fällt nicht darunter. -/
 theorem frage_salzburg_mietzins_ohne_zustimmung :
-    mehraufwandAusgeschlossenFestgestellt true true true = true := by
+    mehraufwandAusgeschlossenFestgestellt true true true = true ∧
+      mehraufwandAusgeschlossenFestgestellt true false true = false := by
   decide
 
 /-- **Frage:** Ich habe in Vorarlberg im Juni 2024 250 Kilowattstunden Strom verbraucht und gebe nichts davon weiter. Bekomme ich den Stromkostenzuschuss?

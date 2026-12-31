@@ -47,7 +47,8 @@ Die Abs 2 bis 4 des § 7 gelten in der Fassung der Registerzählung 2021 (BGBl. 
 ## Befunde
 
 * **Schwelle 90 Tage (Abs 3).** Für 89 Tage und weniger ist ein Zuzug aus dem Ausland nicht zu berücksichtigen (`nein`), für 91 Tage und mehr
-  ist er zu berücksichtigen (`ja`), bei genau 90 Tagen ist es `offen`. Gleiches gilt für den Gemeindewechsel mit 180 Tagen (Abs 2).
+  ist er zu berücksichtigen (`ja`), bei genau 90 Tagen ist es `offen`. Beim Gemeindewechsel (Abs 2) ist die Richtung umgekehrt:
+  bis 179 Tage in der Stichtagsgemeinde wird der früheren Gemeinde zugerechnet (`ja`), ab 181 Tagen nicht (`nein`), bei 180 `offen`.
 * **Ohne Hauptwohnsitz am Stichtag (Abs 4).** Die drei Bedingungen sind unabhängig: Jede einzelne verfehlt, und die Person zählt nicht nach Abs 4.
 * **Zuordnung (Abs 4 Satz 2).** Bei gleichem Abstand gewinnt die Gemeinde mit der Begründung nach dem Stichtag.
 * Das Modell bildet nur Abs 2 bis 4 mit ihren Zahlen. Die Frage, wer nach Abs 1 zu zählen ist, hängt von § 3 und § 4 ab, nicht modelliert.
@@ -64,7 +65,8 @@ Die Modelle folgen dem Wortlaut.
 * § 6: Mitwirkungspflichten, bPK und Datenübermittlung. Die Fristen des § 6 Abs 4 (sechs Monate nach dem Stichtag, sieben Monate beim Melderegister)
   und des § 6 Abs 5 (ein Monat nach Verlangen) richten sich an die Bundesanstalt und die Dateninhaber, nicht an die Person; sie sind hier nicht gerechnet.
 * § 5 Abs 4 (Wohnsitzanalyse bei Zweifeln am Hauptwohnsitz) und § 5 Abs 6 (Bekanntgabe an die Gemeinden): die Abklärung, die einen Zuzug
-  noch aus der Zählung nehmen kann, ist nicht modelliert; die Zahlen dieses Moduls sind nur die Zählbedingungen, nicht das Ergebnis.
+  noch aus der Zählung nehmen kann, ist nicht modelliert (auch nicht der Einwand der Gemeinden gegen Ergebnisse nach § 7 Abs 2 und 3
+  binnen drei Monaten); die Zahlen dieses Moduls sind nur die Zählbedingungen, nicht das Ergebnis.
 * § 7 Abs 1: Feststellung innerhalb eines Jahres nach der letzten Datenlieferung; Abs 5: Kundmachung der Bürgerzahl.
 * § 8, § 9 (Abgrenzung), §§ 10 bis 13 (Verweise, Vollziehung), Anlage 1 (Merkmale).
 
@@ -135,8 +137,7 @@ theorem stichtag_2021_und_nicht_2026 :
     stichtagFuer 2021 = some ⟨2021, 10, 31⟩ ∧ stichtagFuer 2026 = none := by
   decide
 
-/-- Ein Zuzug aus dem Ausland zählt nur ab 91 Tagen mit Hauptwohnsitz im Inland (`ja`). Der Satz ist die Schwelle des Abs 3 an der Stelle 90
-    (`offen`) und 89 (`nein`), also beide Seiten der Grenze. -/
+/-- Ausgewiesen: Ein `ja` nach Abs 3 setzt mindestens 91 Tage mit Hauptwohnsitz im Inland voraus. -/
 theorem zuzug_ja_erst_ab_91 (t : Nat) (h : zuzugAusAuslandZaehlt t = .ja) : 91 ≤ t := by
   unfold zuzugAusAuslandZaehlt at h
   split at h
@@ -145,7 +146,7 @@ theorem zuzug_ja_erst_ab_91 (t : Nat) (h : zuzugAusAuslandZaehlt t = .ja) : 91 �
     · cases h
     · omega
 
-/-- Die Gegenseite: Bei höchstens 89 Tagen gilt Abs 3 nicht (`nein`). Beispiel: 89 Tage nein, 91 Tage ja. -/
+/-- Ausgewiesen: Bei höchstens 89 Tagen ergibt Abs 3 `nein`. -/
 theorem zuzug_nein_bis_89 (t : Nat) (h : t ≤ 89) : zuzugAusAuslandZaehlt t = .nein := by
   unfold zuzugAusAuslandZaehlt
   split
@@ -153,7 +154,7 @@ theorem zuzug_nein_bis_89 (t : Nat) (h : t ≤ 89) : zuzugAusAuslandZaehlt t = .
   · exfalso
     omega
 
-/-- Die Schwelle des Gemeindewechsels (Abs 2, 180 Tage) hat dieselbe Form: `ja` nur bis 179 Tage, `nein` ab 181 Tage. -/
+/-- Ausgewiesen: Bis 179 Tage wird nach Abs 2 der früheren Gemeinde zugerechnet. -/
 theorem fruehere_gemeinde_ja_bis_179 (t : Nat) (h : t ≤ 179) : frühereGemeindeZurechnen t = .ja := by
   unfold frühereGemeindeZurechnen
   split
@@ -198,6 +199,7 @@ example : frühereGemeindeZurechnen 180 = .offen := by decide
 example : frühereGemeindeZurechnen 181 = .nein := by decide
 example : ohneStichtagHauptwohnsitzZaehlt 90 90 0 = .ja := by decide
 example : ohneStichtagHauptwohnsitzZaehlt 89 90 0 = .nein := by decide
+example : ohneStichtagHauptwohnsitzZaehlt 90 89 0 = .nein := by decide
 example : ohneStichtagHauptwohnsitzZaehlt 90 90 89 = .ja := by decide
 example : ohneStichtagHauptwohnsitzZaehlt 90 90 90 = .nein := by decide
 example : zuordnungAbs4 3 5 = .aufgabegemeinde := by decide

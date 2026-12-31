@@ -7,7 +7,7 @@ Fassung: RIS, Landesrecht Salzburg, Sozialunterstützungsverordnung-Wohnen (Gese
 Die Tabelle des § 1 Abs 2 gilt in der aktuellen Fassung ab dem Bedarfsmonat Jänner 2023 (LGBl Nr 4/2023, § 7 Abs 2); die frühere
 (LGBl Nr 46/2022, ab Juli 2022) ist nicht modelliert.
 
-Fassung: § 1 (`LSB40026980`), § 2 (`LSB40024575`), § 3 (`LSB40024576`), § 4 (`LSB40024577`), § 5 (`LSB40024578`).
+Fassung: § 1 (`LSB40026980`), § 2 (`LSB40024575`), § 3 (`LSB40024576`), § 4 (`LSB40024577`), § 5 (`LSB40024578`), § 7 (`LSB40026981`).
 
 Zitate (wörtlich, Auszüge in „…“):
 * **§ 1 Abs 2:** „aller im gemeinsamen Haushalt lebenden Personen“; die Tabelle nennt je Bezirk und Zeile „Personen im Haushalt“ den
@@ -48,6 +48,7 @@ Keine.
 
 ## Annahmen
 
+* `hoechstWohnungsaufwand` setzt voraus, dass kein Fall des § 4 Abs 2 vorliegt; in diesem Fall kann mehr anzuerkennen sein.
 * Eingaben sind Tatsachen: Anzahl der Personen im gemeinsamen Haushalt (mindestens eine), Bedarfsmonat (Jahr und Monat),
   vollständige Ausstattung der Wohnung, Unterkunft durch unterhaltspflichtige Personen, der Wohngrundbetrag nach § 11 Abs 1 SUG
   (Eingabe in Cent, der Betrag steht nicht in dieser Verordnung), die tatsächlichen Wohnkosten und die Wohnbeihilfe (Cent).
@@ -64,7 +65,7 @@ Keine.
 * `@nicht-modelliert p4/abs1: Härtefall, „kann“ mit ausdrücklich ohne Rechtsanspruch (Ermessen des Trägers).`
 * `@nicht-modelliert p4/abs2: Ausschluss der Änderung nach Tod oder Heimunterbringung; der Begriff „nicht zumutbar“ ist eine Wertung.`
 * `@nicht-modelliert p6: Außerkrafttreten der MSV-W und Anträge nach § 47 Abs 2 SUG; keine Berechnung.`
-* `@nicht-modelliert p7/abs1: Fassung LGBl Nr 46/2022 (Bedarfsmonate Juli bis Dezember 2022) und die frühere Tabelle; der Text dazu liegt hier nicht vor.`
+* `@nicht-modelliert p7/abs1: Fassung LGBl Nr 46/2022 (Bedarfsmonate Juli bis Dezember 2022) und die frühere Tabelle; er ist hier nicht gelesen.`
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -109,6 +110,7 @@ def inFassung2023 (bedarfsmonat : Datum) : Bool :=
     Abs 2: die Tabelle je Bezirk und Personenzahl. Abs 3: ohne vollständige Ausstattung (Zimmer, Küche, Baderaum, Toilette)
     um 50 % (eine Person) bzw. 40 % (ab zwei Personen) gemindert. Abs 4: bei Unterkunft durch unterhaltspflichtige Personen
     der Wohngrundbetrag (Eingabe), abweichend von Abs 2 und 3. `none` ohne Person oder vor dem Bedarfsmonat Jänner 2023.
+    Gilt nicht für den Fall des § 4 Abs 2 (Tod oder Heimunterbringung des Partners, Wohnungswechsel unzumutbar).
     @key p1/abs2
     @key p1/abs3
     @key p1/abs4 -/
@@ -137,11 +139,12 @@ def anrechenbareWohnkosten (tatsaechlich hoechst beihilfe : Nat) : Option Nat :=
 def kopfquote (kosten personen : Nat) : Option Nat :=
   if 1 ≤ personen ∧ kosten % personen = 0 then some (kosten / personen) else none
 
-/-- Ein Kind im Haushalt einer hilfesuchenden Person zählt als unterstützte Person, wenn es in einer Maßnahme der vollen Erziehung
+/-- Nur für die Sonderregel des § 3 Abs 3 Satz 2: Ein Kind, das nicht ständig im Haushalt lebt, zählt als unterstützte Person, wenn es in einer Maßnahme der vollen Erziehung
     oder in einer Einrichtung der Hilfe zur Teilhabe ist und in seiner Freizeit regelmäßig im Haushalt der hilfesuchenden Person aufhält (§ 3 Abs 3 Z 1 und 2;
-    der Schlussteil gilt für beide Punkte). Lesart: Ist nur einer erfüllt, zählt es nicht.
+    der Schlussteil gilt für beide Punkte). Lesart: Ist nur einer erfüllt, greift die Sonderregel nicht.
+    `false` heißt nicht, dass ein ständig im Haushalt lebendes, unterstütztes Kind nicht zählt (§ 3 Abs 3 Satz 1).
     @key p3/abs3/satz2 -/
-def kindZaehltFestgestellt (massnahmeOderEinrichtung regelmaessigImHaushalt : Bool) : Bool :=
+def kindInErziehungZaehltFestgestellt (massnahmeOderEinrichtung regelmaessigImHaushalt : Bool) : Bool :=
   massnahmeOderEinrichtung && regelmaessigImHaushalt
 
 /-- Anrechenbare Wohnkosten bei Haushalten mit Personen, die keine Sozialunterstützung erhalten (§ 3 Abs 3 Satz 1):
@@ -190,7 +193,7 @@ theorem beispiel_stadt_unvollstaendig :
     hoechstWohnungsaufwand .stadtSalzburg 1 ⟨2025, 1, 1⟩ false false 0 = some 33000 := by
   decide
 
-/-- Nicht-Leerheit: Zwei Personen in Tamsweg ohne vollständige Ausstattung: 40 % Abzug von 710 Euro, also 429 Euro. -/
+/-- Nicht-Leerheit: Zwei Personen in Tamsweg ohne vollständige Ausstattung: 40 % Abzug von 715 Euro, also 429 Euro. -/
 theorem beispiel_tamsweg_zwei_unvollstaendig :
     hoechstWohnungsaufwand .tamsweg 2 ⟨2025, 6, 1⟩ false false 0 = some 42900 := by
   decide
@@ -255,7 +258,7 @@ theorem beispiel_anteil_unterstuetzt : anteilUnterstuetzt 120000 3 2 = some 8000
 
 /-- Beispiel: Ein Kind mit nur einer der beiden Voraussetzungen zählt nicht (der Schlussteil gilt für beide Punkte). -/
 theorem beispiel_kind_nur_eine_bedingung :
-    kindZaehltFestgestellt true false = false ∧ kindZaehltFestgestellt true true = true := by
+    kindInErziehungZaehltFestgestellt true false = false ∧ kindInErziehungZaehltFestgestellt true true = true := by
   decide
 
 /-- Beispiel: Vertragsänderung ohne Zustimmung, abweichend und mit Mietzinserhöhung: Der Ausschluss greift.

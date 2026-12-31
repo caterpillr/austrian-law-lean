@@ -19,7 +19,8 @@ open AustrianLawLean.RZG.Stichtag in
 /-- **Frage:** Ich bin aus dem Ausland nach Österreich gezogen. Am Stichtag der Registerzählung (31. Oktober 2021) habe ich hier einen
     Hauptwohnsitz, der den Stichtag ununterbrochen einschließt. Ab wie vielen Tagen zähle ich bei der Zählung mit?
     **Antwort:** Ja, ab 91 Tagen mit Hauptwohnsitz im Inland, die den Stichtag einschließen. Bis 89 Tage zählt man nicht mit (Nein). Bei genau
-    90 Tagen ist es offen, weil der Wortlaut „mindestens über 90“ sowohl 90 als auch 91 Tage meinen kann (§ 7 Abs 3 RZG). -/
+    90 Tagen ist es offen, weil der Wortlaut „mindestens über 90“ sowohl 90 als auch 91 Tage meinen kann. Ergibt die Prüfung des
+    Hauptwohnsitzes, dass Sie ihn in Wahrheit nicht hatten, ändert das die Antwort (§ 7 Abs 3 und § 5 Abs 4 RZG). -/
 theorem frage_zuzug_ab_91_tagen :
     zuzugAusAuslandZaehlt 91 = .ja ∧ zuzugAusAuslandZaehlt 90 = .offen ∧ zuzugAusAuslandZaehlt 89 = .nein := by
   decide
@@ -39,7 +40,8 @@ open AustrianLawLean.BStatG.Klassifikation in
 /-- **Frage:** Die Statistik Austria hat meiner Firma in Österreich eine andere Wirtschaftsklasse zugeordnet, die Mitteilung wurde am Sonntag,
     1. März 2026, versandt. Bis wann kann ich einen Antrag auf einen Bescheid stellen?
     **Antwort:** Ja, bis Montag, 30. März 2026. Am Dienstag, 31. März 2026, ist der Antrag zu spät (Nein). Der Sonntag als letzter Tag der vier
-    Wochen verschiebt die Frist auf den nächsten Werktag, nach beiden Regeln, die hier in Frage kommen (§ 21 Abs 4 BStatG). -/
+    Wochen verschiebt die Frist auf den nächsten Werktag. Das gilt, wenn der Tag der Versendung zählt und der Antrag am genannten Tag
+    bei der Statistik Austria einlangt; ob der Postweg eingerechnet wird, ist offen (§ 21 Abs 4 BStatG). -/
 theorem frage_einspruch_bis_30_maerz :
     antragRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 3, 30⟩ = .ja ∧
     antragRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 3, 31⟩ = .nein := by
@@ -47,7 +49,8 @@ theorem frage_einspruch_bis_30_maerz :
 
 open AustrianLawLean.BStatG.Klassifikation in
 /-- **Frage:** Die Mitteilung wurde in Österreich am 26. November 2026 versandt. Kann ich den Antrag noch bis Weihnachten einbringen?
-    **Antwort:** Ja, bis zum 24. Dezember 2026 ist der Antrag jedenfalls rechtzeitig. Nach dem 28. Dezember 2026 ist er zu spät. Dazwischen
+    **Antwort:** Ja, bis zum 24. Dezember 2026 ist der Antrag jedenfalls rechtzeitig. Langt er erst nach dem 28. Dezember 2026 ein, ist er zu spät, außer Zugang oder Postweg verschieben den Beginn oder das Ende, was
+    offen ist. Dazwischen
     hängt es davon ab, ob der freie Tag des § 33 Abs 2 AVG (24. Dezember) gilt, und das ist nicht geklärt (§ 21 Abs 4 BStatG). -/
 theorem frage_einspruch_heiligabend :
     antragRechtzeitig ⟨2026, 11, 26⟩ ⟨2026, 12, 24⟩ = .ja ∧

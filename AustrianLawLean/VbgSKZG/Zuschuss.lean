@@ -37,6 +37,8 @@ Keine.
 
 ## Befunde
 
+* Die frühere Fassung des § 4 (1. April 2023 bis 17. Juni 2024) ist nicht geprüft; die Antworten zum Zuschuss gelten nach dem Text der geltenden Fassung.
+* Ob jemand Haushaltskunde im Sinn des § 1 Abs 1 ist, wird nicht eigens geprüft: Das Modell setzt es voraus und stellt nur auf das Lastprofil ab.
 * Der Zuschuss beträgt 3 Cent je Kilowattstunde; ein Verbrauch in ganzen Kilowattstunden ergibt ganze Cent (250 kWh: 7,50 Euro).
 * Der Verbrauchszeitraum des § 4 Abs 1 endete am 31. März 2025. Für Verbrauch danach ist der Zuschuss nach dem Text ausgeschlossen (`nein`).
 * Das Gesetz tritt mit Ablauf des 31. Dezember 2026 außer Kraft; ab 1. Januar 2027 gilt es nicht mehr (`geltungAm`: `nein`). Was danach an Auszahlung oder Rückerstattung (§ 5) geschieht, regelt der Text nicht: offen, also nicht in `geltungAm`.
@@ -51,7 +53,7 @@ Keine.
   außerhalb regelt der Text die Aufteilung nicht: `offen`.
 * Der Zuschuss hängt nach dem Wortlaut nicht vom vereinbarten Energiepreis ab; „zum … Energiepreis“ in § 4 Abs 2 wird als Hinweis
   auf den Bezugspreis gelesen (**Lesart**). Eine Kilowattstunde ist 1.000 Wattstunden; eine Rundung regelt der Text nicht: ein Verbrauch
-  ohne volle Kilowattstunde ergibt `none`.
+  nicht in ganzen Kilowattstunden ergibt `none`.
 * Der Kostenersatz an die Lieferanten (§ 6) betrifft nicht die Ansprüche der Personen und wird nicht gerechnet.
 
 ## Nicht modelliert
@@ -111,7 +113,7 @@ def zeitraumWertung (von bis : Datum) : W :=
   else if Datum.lt verbrauchsEnde von || Datum.lt bis verbrauchsBeginn then .nein
   else .offen
 
-/-- Zuschuss in Cent nach § 4 Abs 2: 3 Cent je Kilowattstunde, Verbrauch in Wattstunden. Ohne volle Kilowattstunde `none`
+/-- Zuschuss in Cent nach § 4 Abs 2: 3 Cent je Kilowattstunde, Verbrauch in Wattstunden. Nicht in ganzen Kilowattstunden: `none`
     (keine Rundungsregel im Text).
     @key p4/abs2 -/
 def zuschussCent (wattstunden : Nat) : Option Nat :=
