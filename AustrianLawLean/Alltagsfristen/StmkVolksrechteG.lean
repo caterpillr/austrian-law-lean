@@ -1,8 +1,10 @@
 import AustrianLawLean.Alltagsfristen.Uebersicht
 import AustrianLawLean.StmkVolksrechteG.GemeindeBefragung
+import AustrianLawLean.StmkVolksrechteG.LandesEinspruch
+import AustrianLawLean.StmkVolksrechteG.LandesBefragung
 
 /-!
-# Einsprüche in steirischen Gemeinden: Volksabstimmung (§ 152), Volksbefragung (§ 174), Initiative (§ 120)
+# Einsprüche in steirischen Gemeinden (§§ 120, 152, 174) und auf Landesebene (§§ 34, 79, 107)
 
 Die Zeilen dieses Gesetzes auf der Seite Fristen.
 
@@ -22,22 +24,32 @@ inductive Zeile where
   | einspruchBefragung
   /-- Vier Wochen nach der Verlautbarung der Entscheidung (§ 120 Abs 1). -/
   | einspruchInitiative
+  /-- Land: Einspruch nach § 34 und § 79. -/
+  | einspruchLandBegehrenAbstimmung
+  /-- Land: Einspruch nach § 107. -/
+  | einspruchLandBefragung
   deriving DecidableEq, Repr
 
 def dauer : Zeile → Dauer
   | .einspruchAbstimmung => .wochen 4
   | .einspruchBefragung => .wochen 4
   | .einspruchInitiative => .wochen 4
+  | .einspruchLandBegehrenAbstimmung => .wochen 4
+  | .einspruchLandBefragung => .wochen 4
 
 def beginn : Zeile → Beginn
   | .einspruchAbstimmung => .kundmachungGemeindeamt
   | .einspruchBefragung => .kundmachungGemeindeamt
   | .einspruchInitiative => .bekanntgabe
+  | .einspruchLandBegehrenAbstimmung => .eintrittEreignis
+  | .einspruchLandBefragung => .eintrittEreignis
 
 def frei : Zeile → Frei
   | .einspruchAbstimmung => .ohneHeiligabend
   | .einspruchBefragung => .ohneHeiligabend
   | .einspruchInitiative => .ohneHeiligabend
+  | .einspruchLandBegehrenAbstimmung => .ohneHeiligabend
+  | .einspruchLandBefragung => .ohneHeiligabend
 
 /-- Verlautbarung am 4. Jänner 2027: am 1. Februar rechtzeitig, am 2. Februar verspätet. -/
 theorem stmk_einspruch_vier_wochen :
@@ -60,5 +72,14 @@ theorem stmk_einspruch_freier_tag :
     AustrianLawLean.StmkVolksrechteG.initiativeEinspruchZulaessig false 20 ⟨2027, 1, 2⟩ ⟨2027, 2, 1⟩ = .ja ∧
     AustrianLawLean.StmkVolksrechteG.initiativeEinspruchZulaessig false 20 ⟨2027, 1, 2⟩ ⟨2027, 2, 2⟩ = .nein ∧
     AustrianLawLean.StmkVolksrechteG.abstimmungEinspruchZulaessig 20 ⟨2026, 11, 26⟩ ⟨2026, 12, 28⟩ = .nein := by decide +kernel
+
+/-- Land (§§ 34, 79, 107): Verlautbarung am 4. Jänner 2027, der 1. Februar ist der letzte Tag. -/
+theorem stmk_einspruch_land_fristen :
+    dauer .einspruchLandBegehrenAbstimmung = .wochen 4 ∧ dauer .einspruchLandBefragung = .wochen 4 ∧
+    AustrianLawLean.StmkVolksrechteG.einspruchBegehren (.stimmberechtigte 200) ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = .ja ∧
+    AustrianLawLean.StmkVolksrechteG.einspruchBegehren (.stimmberechtigte 200) ⟨2027, 1, 4⟩ ⟨2027, 2, 2⟩ = .nein ∧
+    AustrianLawLean.StmkVolksrechteG.einspruchAbstimmung (.stimmberechtigte 200) .landtag ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = .ja ∧
+    AustrianLawLean.StmkVolksrechteG.einspruchBefragung (.stimmberechtigte 200) .landesregierung ⟨2027, 1, 4⟩ ⟨2027, 2, 1⟩ = .ja := by
+  decide +kernel
 
 end AustrianLawLean.Alltagsfristen.StmkVolksrechteG

@@ -1,0 +1,34 @@
+digraph "Oberösterreich: Welcher Grund?\nUnsicher bei einer Ausnahme? Dann nein.\nAntrag binnen 4 Wochen." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Oberösterreich: Welcher Grund?\nUnsicher bei einer Ausnahme? Dann nein.\nAntrag binnen 4 Wochen."; labelloc=t; fontname="Helvetica";
+  "lf" [label="Zur Land- oder Forstwirtschaft geeignet\nund nicht zweifellos ganz anders genutzt\n(auch bebaut)?", URL="docs/AustrianLawLean/OoeGVG/Genehmigung.html#AustrianLawLean.OoeGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Zur Land- oder Forstwirtschaft geeignet und nicht zweifellos ganz anders genutzt (auch bebaut)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40018977/LOO40018977.html", fillcolor="#dbe9f7"];
+  "eigentum" [label="Bekommen Sie das Eigentum (Kauf,\nSchenkung, Tausch)?", URL="docs/AustrianLawLean/OoeGVG/Genehmigung.html#AustrianLawLean.OoeGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Bekommen Sie das Eigentum (Kauf, Schenkung, Tausch)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40018977/LOO40018977.html", fillcolor="#f2f2f2"];
+  "lffam" [label="Alle Felder und Wälder eines Betriebs an\neine nahe Person allein oder an ein Paar\naus der nahen Familie (Liste auf der\nSeite)?", URL="docs/AustrianLawLean/OoeGVG/Genehmigung.html#AustrianLawLean.OoeGVG.Genehmigung.ausnahmeFestgestellt", tooltip="Alle Felder und Wälder eines Betriebs an eine nahe Person allein oder an ein Paar aus der nahen Familie (Liste auf der Seite)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40018977/LOO40018977.html", fillcolor="#f2f2f2"];
+  "lfpartner" [label="An Ehe-, eingetr. Partner oder Lebens-\ngefährten (3 Jahre), und es entsteht\nGütergemeinschaft oder Miteigentum?", URL="docs/AustrianLawLean/OoeGVG/Genehmigung.html#AustrianLawLean.OoeGVG.Genehmigung.ausnahmeFestgestellt", tooltip="An Ehe-, eingetr. Partner oder Lebens- gefährten (3 Jahre), und es entsteht Gütergemeinschaft oder Miteigentum?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40018977/LOO40018977.html", fillcolor="#f2f2f2"];
+  "lfmit" [label="An jemanden, der schon Miteigentümer ist,\nohne dass der Besitz geteilt wird?", URL="docs/AustrianLawLean/OoeGVG/Genehmigung.html#AustrianLawLean.OoeGVG.Genehmigung.ausnahmeFestgestellt", tooltip="An jemanden, der schon Miteigentümer ist, ohne dass der Besitz geteilt wird?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40018977/LOO40018977.html", fillcolor="#f2f2f2"];
+  "lfklein" [label="Direkt neben eigenem Grund, in 10 Jahren\nzusammen höchstens 1000 m² (bei Mit-\neigentum noch von niemandem genutzt)?", URL="docs/AustrianLawLean/OoeGVG/Genehmigung.html#AustrianLawLean.OoeGVG.Genehmigung.ausnahmeFestgestellt", tooltip="Direkt neben eigenem Grund, in 10 Jahren zusammen höchstens 1000 m² (bei Mit- eigentum noch von niemandem genutzt)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40018977/LOO40018977.html", fillcolor="#f2f2f2"];
+  "lffreigeb" [label="Liegt es in einem Freigebiet (Verordnung,\nGemeinde fragen)?", URL="docs/AustrianLawLean/OoeGVG/Genehmigung.html#AustrianLawLean.OoeGVG.Genehmigung.ausnahmeFestgestellt", tooltip="Liegt es in einem Freigebiet (Verordnung, Gemeinde fragen)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40018977/LOO40018977.html", fillcolor="#f2f2f2"];
+  "lf-frei" [label="Keine Genehmigung. Fürs Grundbuch\nbraucht es eine Erklärung oder\nBestätigung, dass der Erwerb frei ist.", URL="docs/AustrianLawLean/OoeGVG/Genehmigung.html#AustrianLawLean.OoeGVG.Genehmigung.ausnahmeFestgestellt", tooltip="Keine Genehmigung. Fürs Grundbuch braucht es eine Erklärung oder Bestätigung, dass der Erwerb frei ist.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40018977/LOO40018977.html", fillcolor="#d0d0d0", peripheries=2];
+  "lf-gen" [label="Genehmigung nötig. Antrag binnen\n4 Wochen ab dem Rechtstitel bei der\nBehörde. Vorher kein Grundbuch.", URL="docs/AustrianLawLean/OoeGVG/Genehmigung.html#AustrianLawLean.OoeGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Genehmigung nötig. Antrag binnen 4 Wochen ab dem Rechtstitel bei der Behörde. Vorher kein Grundbuch.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40018977/LOO40018977.html", fillcolor="#d0d0d0", peripheries=2];
+  "lf-recht" [label="Ein Recht am Land- oder Forstgrund\n(nicht Eigentum) braucht keine\nGenehmigung. Fürs Grundbuch eine\nErklärung oder Bestätigung.", URL="docs/AustrianLawLean/OoeGVG/Genehmigung.html#AustrianLawLean.OoeGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Ein Recht am Land- oder Forstgrund (nicht Eigentum) braucht keine Genehmigung. Fürs Grundbuch eine Erklärung oder Bestätigung.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40018977/LOO40018977.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Stellen Sie den Antrag binnen 4\nWochen ab dem Vertrag und lassen Sie\nfeststellen, was gilt. Frist vorbei?\nSofort nachholen.", URL="docs/AustrianLawLean/OoeGVG/Verfahren.html#AustrianLawLean.OoeGVG.Verfahren.antragRechtzeitig", tooltip="Offen: Stellen Sie den Antrag binnen 4 Wochen ab dem Vertrag und lassen Sie feststellen, was gilt. Frist vorbei? Sofort nachholen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40025107/LOO40025107.html", fillcolor="#d0d0d0", peripheries=2];
+  "bauweiter" [label="Weiter mit dem Bild\n‚Bauland‘", URL="docs/AustrianLawLean/OoeGVG/Genehmigung.html#AustrianLawLean.OoeGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Weiter mit dem Bild ‚Bauland‘", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40018977/LOO40018977.html", fillcolor="#d0d0d0", peripheries=2];
+  "lf" -> "eigentum" [label="ja"];
+  "eigentum" -> "lffam" [label="ja"];
+  "lffam" -> "lf-frei" [label="ja"];
+  "lffam" -> "lfpartner" [label="nein"];
+  "lfpartner" -> "lf-frei" [label="ja"];
+  "lfpartner" -> "lfmit" [label="nein"];
+  "lfmit" -> "lf-frei" [label="ja"];
+  "lfmit" -> "lfklein" [label="nein"];
+  "lfklein" -> "lf-frei" [label="ja"];
+  "lfklein" -> "lffreigeb" [label="nein"];
+  "lffreigeb" -> "lf-frei" [label="ja"];
+  "lffreigeb" -> "lf-gen" [label="nein"];
+  "eigentum" -> "lf-recht" [label="nein"];
+  "eigentum" -> "offen" [label="weiß nicht"];
+  "lf" -> "bauweiter" [label="nein"];
+  "lf" -> "offen" [label="weiß nicht"];
+}

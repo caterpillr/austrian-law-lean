@@ -32,6 +32,7 @@
       "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/KGVG/Auslaender.lean",
+        "AustrianLawLean/KGVG/DiagrammKauf.lean",
         "AustrianLawLean/KGVG/Genehmigung.lean"
       ],
       "notiz": "Abs 1 (Auszug, nicht ausgewertet)"
@@ -48,6 +49,7 @@
       "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/KGVG/Ausnahmen.lean",
+        "AustrianLawLean/KGVG/DiagrammKauf.lean",
         "AustrianLawLean/KGVG/Genehmigung.lean"
       ],
       "notiz": "Abs 1 lit a bis d, Abs 2 lit a, b, c, j (Auszug), Abs 3"
@@ -96,6 +98,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/KGVG/DiagrammKauf.lean",
         "AustrianLawLean/KGVG/Verfahren.lean"
       ],
       "historisch": [
@@ -290,7 +293,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-26",
       "dateien": [
-        "AustrianLawLean/KGVG/Auslaender.lean"
+        "AustrianLawLean/KGVG/Auslaender.lean",
+        "AustrianLawLean/KGVG/DiagrammKauf.lean"
       ]
     },
     {

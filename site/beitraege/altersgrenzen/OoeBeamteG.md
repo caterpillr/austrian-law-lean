@@ -1,0 +1,2 @@
+## Bis 13 Jahre
+| 8 | Arbeit | Als Beamtin oder Beamter des Landes Oberösterreich haben Sie Anspruch auf Teilzeit für Ihr Kind (auch Wahl-, Pflege- oder Kind im Haushalt) bis zum 8. Geburtstag oder einem späteren Schuleintritt, außer wichtige dienstliche Gründe stehen entgegen. | um den Geburtstag | [§ 67 Oö. LBG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40024124/LOO40024124.html) · [Modell](AustrianLawLean/OoeBeamteG/Teilzeit.lean) |

@@ -53,7 +53,7 @@ In Kärnten und Salzburg ruht die Jagd auch ohne Zaun in unmittelbarer Nähe bew
 
 ## Wildschaden melden
 
-Die Fristen laufen ab dem Tag, an dem Sie den Schaden bemerkt haben. Wer zu spät meldet, verliert in den meisten Ländern den Anspruch.
+Die meisten Fristen laufen ab dem Tag, an dem Sie vom Schaden erfahren haben. In Kärnten zählt schon der Tag, an dem Sie ihn bei gehöriger Sorgfalt hätten bemerken können. Wien hat keine Tagesfrist. Wer zu spät meldet, verliert in den meisten Ländern den Anspruch.
 
 | Land | melden bis (ab Kenntnis) | bei wem und wie | danach | Gesetz |
 |---|---|---|---|---|

@@ -1,0 +1,20 @@
+digraph "Salzburg: Was bekommen Sie?\nUnsicher? Antrag binnen 3 Monaten." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Salzburg: Was bekommen Sie?\nUnsicher? Antrag binnen 3 Monaten."; labelloc=t; fontname="Helvetica";
+  "was" [label="Was bekommen Sie?", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.Recht", tooltip="Was bekommen Sie?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029598/LSB40029598.html", fillcolor="#dbe9f7"];
+  "miete" [label="Land/Forst über 0,5 ha oder mit Gebäude,\nBauland über 10 Jahre, Wohnrecht mit Ver-\neinsbeitritt oder Anteilen, oder sind\nSie Ausländer (jede Miete oder Pacht)?", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.rechtAnzeige", tooltip="Land/Forst über 0,5 ha oder mit Gebäude, Bauland über 10 Jahre, Wohnrecht mit Ver- einsbeitritt oder Anteilen, oder sind Sie Ausländer (jede Miete oder Pacht)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029598/LSB40029598.html", fillcolor="#f2f2f2"];
+  "person" [label="Weiter mit dem Bild\n‚Wer sind Sie?‘", URL="docs/AustrianLawLean/SbgGVG/Genehmigung.html#AustrianLawLean.SbgGVG.Genehmigung.zustimmungspflicht", tooltip="Weiter mit dem Bild ‚Wer sind Sie?‘", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029593/LSB40029593.html", fillcolor="#d0d0d0", peripheries=2];
+  "miete-frei" [label="Keine Zustimmung und keine Anzeige\nfür diese Miete oder Pacht.", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.rechtAnzeige", tooltip="Keine Zustimmung und keine Anzeige für diese Miete oder Pacht.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029598/LSB40029598.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Bringen Sie binnen 3 Monaten\nab Vertrag den Antrag oder die Anzeige\nbei der Grundverkehrsbehörde ein.\nFrist vorbei? Sofort nachholen.", URL="docs/AustrianLawLean/SbgGVG/Bauland.html#AustrianLawLean.SbgGVG.Bauland.anzeigepflicht14", tooltip="Offen: Bringen Sie binnen 3 Monaten ab Vertrag den Antrag oder die Anzeige bei der Grundverkehrsbehörde ein. Frist vorbei? Sofort nachholen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029618/LSB40029618.html", fillcolor="#d0d0d0", peripheries=2];
+  "erbfall" [label="Weiter mit dem Bild\n‚Erbschaft‘", URL="docs/AustrianLawLean/SbgGVG/Genehmigung.html#AustrianLawLean.SbgGVG.Genehmigung.zustimmungspflicht", tooltip="Weiter mit dem Bild ‚Erbschaft‘", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40029593/LSB40029593.html", fillcolor="#d0d0d0", peripheries=2];
+  "was" -> "person" [label="Eigentum\n(Kauf, Schenkung,\nTausch)"];
+  "was" -> "person" [label="Baurecht,\nFruchtgenuss,\nWohnrecht"];
+  "was" -> "miete" [label="nur Miete\noder Pacht"];
+  "miete" -> "person" [label="ja"];
+  "miete" -> "miete-frei" [label="nein"];
+  "miete" -> "offen" [label="weiß nicht"];
+  "was" -> "erbfall" [label="Erbschaft oder\nVermächtnis"];
+  "was" -> "offen" [label="weiß nicht"];
+}

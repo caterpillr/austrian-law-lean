@@ -1,0 +1,51 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20001084",
+  "indizes": [
+    "8205 Bauprodukte"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. BPMG",
+      "gesetzesnummer": "20001084",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LBG40026951",
+      "hash": "sha256:7143ac81948420c17b3abdfe9d8e119990859926784d1d9bc4b25d7510069ef4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/BgldBauprodG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld-BPMG",
+      "gesetzesnummer": "20001084",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LBG40018279",
+      "hash": "sha256:021c17aacf5f51a2ebacf8e0b57a2d89a1b1b05201492bce3bd6cc7215e2ebd6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldBauprodG/Strafen.lean"
+      ],
+      "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld-BPMG",
+      "gesetzesnummer": "20001084",
+      "art": "§",
+      "nummer": "16d",
+      "dokumentnummer": "LBG40026958",
+      "hash": "sha256:95e48a9cd4676e9acf5ffee5690510bc861d78bff997ffc657e25ae5264d7f93",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldBauprodG/Strafen.lean"
+      ],
+      "land": "Burgenland"
+    }
+  ]
+}

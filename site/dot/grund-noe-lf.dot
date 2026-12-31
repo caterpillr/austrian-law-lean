@@ -1,0 +1,36 @@
+digraph "Niederösterreich: Land- und Forstgrund\nUnsicher bei einer Ausnahme? Dann nein.\nAntrag binnen 3 Monaten ab Vertrag." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Niederösterreich: Land- und Forstgrund\nUnsicher bei einer Ausnahme? Dann nein.\nAntrag binnen 3 Monaten ab Vertrag."; labelloc=t; fontname="Helvetica";
+  "lf" [label="Als Grünland Land- und Forstwirtschaft,\nHofstelle oder Freihaltefläche gewidmet\nund genutzt oder Teil eines Betriebs?", URL="docs/AustrianLawLean/NoeGVG/Genehmigung.html#AustrianLawLean.NoeGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Als Grünland Land- und Forstwirtschaft, Hofstelle oder Freihaltefläche gewidmet und genutzt oder Teil eines Betriebs?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40041028/LNO40041028.html", fillcolor="#dbe9f7"];
+  "lffam" [label="Zwischen Ehegatten, eingetr. Partnern, in\ngerader Linie (auch Schwiegerkinder),\nGeschwistern, Onkel oder Tante und Neffe\noder Nichte (auch deren Partner)?", URL="docs/AustrianLawLean/NoeGVG/Genehmigung.html#AustrianLawLean.NoeGVG.Genehmigung.ausnahmeFestgestellt", tooltip="Zwischen Ehegatten, eingetr. Partnern, in gerader Linie (auch Schwiegerkinder), Geschwistern, Onkel oder Tante und Neffe oder Nichte (auch deren Partner)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40041029/LNO40041029.html", fillcolor="#f2f2f2"];
+  "lfmit" [label="Wird Miteigentum aufgehoben oder ändern\nsich Anteile, ohne neue Miteigentümer?", URL="docs/AustrianLawLean/NoeGVG/Genehmigung.html#AustrianLawLean.NoeGVG.Genehmigung.ausnahmeFestgestellt", tooltip="Wird Miteigentum aufgehoben oder ändern sich Anteile, ohne neue Miteigentümer?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40041029/LNO40041029.html", fillcolor="#f2f2f2"];
+  "lfsch" [label="Binnen 2 Jahren nach Scheidung, zwischen\nden früheren Partnern, zur Aufteilung?", URL="docs/AustrianLawLean/NoeGVG/Genehmigung.html#AustrianLawLean.NoeGVG.Genehmigung.ausnahmeFestgestellt", tooltip="Binnen 2 Jahren nach Scheidung, zwischen den früheren Partnern, zur Aufteilung?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40041029/LNO40041029.html", fillcolor="#f2f2f2"];
+  "lfklein" [label="Nur Eigentum: alle aneinandergrenzenden\nFeld- und Waldgründe zusammen höchstens\n3000 m² (Weinbauflur 1000 m²)?", URL="docs/AustrianLawLean/NoeGVG/Genehmigung.html#AustrianLawLean.NoeGVG.Genehmigung.ausnahmeFestgestellt", tooltip="Nur Eigentum: alle aneinandergrenzenden Feld- und Waldgründe zusammen höchstens 3000 m² (Weinbauflur 1000 m²)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40041029/LNO40041029.html", fillcolor="#f2f2f2"];
+  "lfpacht" [label="Nur Nutzung (z. B. Pacht), höchstens\n2 ha Land- und Forstfläche?", URL="docs/AustrianLawLean/NoeGVG/Genehmigung.html#AustrianLawLean.NoeGVG.Genehmigung.ausnahmeFestgestellt", tooltip="Nur Nutzung (z. B. Pacht), höchstens 2 ha Land- und Forstfläche?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40041029/LNO40041029.html", fillcolor="#f2f2f2"];
+  "lfsonst" [label="Nur Weg- oder Leitungsrechte, Trennstück,\nAgrarbehörde, oder öffentlicher Zweck mit\nBestätigung?", URL="docs/AustrianLawLean/NoeGVG/Genehmigung.html#AustrianLawLean.NoeGVG.Genehmigung.ausnahmeFestgestellt", tooltip="Nur Weg- oder Leitungsrechte, Trennstück, Agrarbehörde, oder öffentlicher Zweck mit Bestätigung?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40041029/LNO40041029.html", fillcolor="#f2f2f2"];
+  "nurwohnen" [label="Bekommen Sie nur ein Wohn- oder\nGebrauchsrecht (ohne Fruchtgenuss und\nohne Eigentum)?", URL="docs/AustrianLawLean/NoeGVG/Genehmigung.html#AustrianLawLean.NoeGVG.Genehmigung.Art", tooltip="Bekommen Sie nur ein Wohn- oder Gebrauchsrecht (ohne Fruchtgenuss und ohne Eigentum)?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40041028/LNO40041028.html", fillcolor="#f2f2f2"];
+  "lf-frei" [label="Keine Genehmigung nach § 4.\nFürs Grundbuch die Ausnahme\nnachweisen, etwa durch Urkunde.", URL="docs/AustrianLawLean/NoeGVG/Genehmigung.html#AustrianLawLean.NoeGVG.Genehmigung.ausnahmeFestgestellt", tooltip="Keine Genehmigung nach § 4. Fürs Grundbuch die Ausnahme nachweisen, etwa durch Urkunde.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40041029/LNO40041029.html", fillcolor="#d0d0d0", peripheries=2];
+  "wohnrecht" [label="Offen: Ob das eine Überlassung zur\nNutzung nach § 4 ist, sagt das Gesetz\nnicht. Fragen Sie die Behörde oder\nsuchen Sie binnen 3 Monaten an.", URL="docs/AustrianLawLean/NoeGVG/Genehmigung.html#AustrianLawLean.NoeGVG.Genehmigung.Art", tooltip="Offen: Ob das eine Überlassung zur Nutzung nach § 4 ist, sagt das Gesetz nicht. Fragen Sie die Behörde oder suchen Sie binnen 3 Monaten an.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40041028/LNO40041028.html", fillcolor="#d0d0d0", peripheries=2];
+  "lf-gen" [label="Genehmigung nötig. Antrag binnen\n3 Monaten ab Vertrag bei der\nGrundverkehrsbehörde. Vorher darf\nnicht durchgeführt werden.", URL="docs/AustrianLawLean/NoeGVG/Genehmigung.html#AustrianLawLean.NoeGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Genehmigung nötig. Antrag binnen 3 Monaten ab Vertrag bei der Grundverkehrsbehörde. Vorher darf nicht durchgeführt werden.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40041028/LNO40041028.html", fillcolor="#d0d0d0", peripheries=2];
+  "ohne" [label="Kein Land- und Forstgrund: keine\nGenehmigung nach dem Teil für Feld und\nWald.", URL="docs/AustrianLawLean/NoeGVG/Genehmigung.html#AustrianLawLean.NoeGVG.Genehmigung.genehmigungspflichtFestgestellt", tooltip="Kein Land- und Forstgrund: keine Genehmigung nach dem Teil für Feld und Wald.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40041028/LNO40041028.html", fillcolor="#d0d0d0", peripheries=2];
+  "offen" [label="Offen: Antrag binnen 3 Monaten ab\nVertrag, für Feld bei der Grundverkehrs-\nbehörde, als Ausländer bei der Landes-\nregierung. Frist vorbei? Sofort nachholen.", URL="docs/AustrianLawLean/NoeGVG/Verfahren.html#AustrianLawLean.NoeGVG.Verfahren.antragRechtzeitig", tooltip="Offen: Antrag binnen 3 Monaten ab Vertrag, für Feld bei der Grundverkehrs- behörde, als Ausländer bei der Landes- regierung. Frist vorbei? Sofort nachholen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40088270/LNO40088270.html", fillcolor="#d0d0d0", peripheries=2];
+  "lf" -> "lffam" [label="ja"];
+  "lffam" -> "lf-frei" [label="ja"];
+  "lffam" -> "lfmit" [label="nein"];
+  "lfmit" -> "lf-frei" [label="ja"];
+  "lfmit" -> "lfsch" [label="nein"];
+  "lfsch" -> "lf-frei" [label="ja"];
+  "lfsch" -> "lfklein" [label="nein"];
+  "lfklein" -> "lf-frei" [label="ja"];
+  "lfklein" -> "lfpacht" [label="nein"];
+  "lfpacht" -> "lf-frei" [label="ja"];
+  "lfpacht" -> "lfsonst" [label="nein"];
+  "lfsonst" -> "lf-frei" [label="ja"];
+  "lfsonst" -> "nurwohnen" [label="nein"];
+  "nurwohnen" -> "wohnrecht" [label="ja"];
+  "nurwohnen" -> "lf-gen" [label="nein"];
+  "lf" -> "ohne" [label="nein"];
+  "lf" -> "offen" [label="weiß nicht"];
+}

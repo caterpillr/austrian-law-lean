@@ -1,0 +1,26 @@
+digraph "Wildschaden: Gilt eine Ausnahme?\nUnsicher? Sofort schriftlich bei der Jagd melden." {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Wildschaden: Gilt eine Ausnahme?\nUnsicher? Sofort schriftlich bei der Jagd melden."; labelloc=t; fontname="Helvetica";
+  "q-vertrag" [label="Haben Sie mit der Jagd eine eigene\nVereinbarung über Wildschäden?", URL="docs/AustrianLawLean/Fragen/DiagrammWildschaden.html#AustrianLawLean.Fragen.DiagrammWildschaden.Lage.vertrag", tooltip="Haben Sie mit der Jagd eine eigene Vereinbarung über Wildschäden?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40018993/LBG40018993.html", fillcolor="#dbe9f7"];
+  "q-art" [label="Steht das Tier für Ihr Land in der Tabelle\nals ausgenommen, oder ist es dort kein Wild?", URL="docs/AustrianLawLean/Fragen/DiagrammWildschaden.html#AustrianLawLean.Fragen.DiagrammWildschaden.Lage.artAus", tooltip="Steht das Tier für Ihr Land in der Tabelle als ausgenommen, oder ist es dort kein Wild?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40030156/LSB40030156.html", fillcolor="#f2f2f2"];
+  "q-ruht" [label="Ruht dort die Jagd (Hausgarten, Friedhof,\ndicht eingezäunt), in Burgenland, Kärnten,\nNÖ, Salzburg, Steiermark oder Wien?", URL="docs/AustrianLawLean/Fragen/DiagrammWildschaden.html#AustrianLawLean.Fragen.DiagrammWildschaden.Lage.ruht", tooltip="Ruht dort die Jagd (Hausgarten, Friedhof, dicht eingezäunt), in Burgenland, Kärnten, NÖ, Salzburg, Steiermark oder Wien?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40018993/LBG40018993.html", fillcolor="#f2f2f2"];
+  "schutz" [label="Garten, Baumschule, Weingarten, Allee,\njunger Einzelbaum oder Sonderkultur, und\nohne die übliche Schutzvorkehrung?", URL="docs/AustrianLawLean/Fragen/DiagrammWildschaden.html#AustrianLawLean.Fragen.DiagrammWildschaden.Lage.ohneSchutz", tooltip="Garten, Baumschule, Weingarten, Allee, junger Einzelbaum oder Sonderkultur, und ohne die übliche Schutzvorkehrung?", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40037589/LTI40037589.html", fillcolor="#f2f2f2"];
+  "vertrag" [label="Dann gilt Ihre Vereinbarung, meist\nentscheidet das Gericht. Trotzdem sofort\nmelden.", URL="docs/AustrianLawLean/Fragen/DiagrammWildschaden.html#AustrianLawLean.Fragen.DiagrammWildschaden.Blatt", tooltip="Dann gilt Ihre Vereinbarung, meist entscheidet das Gericht. Trotzdem sofort melden.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40018993/LBG40018993.html", fillcolor="#d0d0d0", peripheries=2];
+  "meist-nicht" [label="Meist kein oder nur ein Teil Ersatz.\nSofort melden. In Salzburg kann bei\ngeschonten Tieren das Land zahlen.", URL="docs/AustrianLawLean/Fragen/DiagrammWildschaden.html#AustrianLawLean.Fragen.DiagrammWildschaden.Blatt", tooltip="Meist kein oder nur ein Teil Ersatz. Sofort melden. In Salzburg kann bei geschonten Tieren das Land zahlen.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40018993/LBG40018993.html", fillcolor="#d0d0d0", peripheries=2];
+  "zahlt" [label="Meist zahlt die Jagd. Sofort schriftlich\nmelden. Kürzeste Frist: 1 Woche\n(Salzburg, Feld). Sonst: Tabelle.", URL="docs/AustrianLawLean/Fragen/DiagrammWildschaden.html#AustrianLawLean.Fragen.DiagrammWildschaden.Blatt", tooltip="Meist zahlt die Jagd. Sofort schriftlich melden. Kürzeste Frist: 1 Woche (Salzburg, Feld). Sonst: Tabelle.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB12008419/LSB12008419.html", fillcolor="#d0d0d0", peripheries=2];
+  "melden" [label="Offen: Sofort schriftlich bei der Jagd\nmelden. Frist je Land: Tabelle.", URL="docs/AustrianLawLean/Fragen/DiagrammWildschaden.html#AustrianLawLean.Fragen.DiagrammWildschaden.Blatt", tooltip="Offen: Sofort schriftlich bei der Jagd melden. Frist je Land: Tabelle.", ris="https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB12008419/LSB12008419.html", fillcolor="#d0d0d0", peripheries=2];
+  "q-vertrag" -> "vertrag" [label="ja"];
+  "q-vertrag" -> "q-art" [label="nein"];
+  "q-art" -> "meist-nicht" [label="ja"];
+  "q-art" -> "q-ruht" [label="nein"];
+  "q-ruht" -> "meist-nicht" [label="ja"];
+  "q-ruht" -> "schutz" [label="nein"];
+  "schutz" -> "meist-nicht" [label="ja"];
+  "schutz" -> "zahlt" [label="nein"];
+  "schutz" -> "melden" [label="weiß nicht"];
+  "q-ruht" -> "melden" [label="weiß nicht"];
+  "q-art" -> "melden" [label="weiß nicht"];
+  "q-vertrag" -> "melden" [label="weiß nicht"];
+}
