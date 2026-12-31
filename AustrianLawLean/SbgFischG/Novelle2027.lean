@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Datum
 Keine Rechtsauskunft. Siehe README.
 
 LGBl. Nr. 133/2026 (kundgemacht am 22. Dezember 2026) ändert das Fischereigesetz 2002 (Gesetzesnummer 20000203). Nach
-§ 57 Abs 17 (`LSB40032309`) treten die geänderten Bestimmungen mit 1. Jänner 2027 in Kraft; eine Übergangsbestimmung für
+§ 57 Abs 17 (LGBl. Nr. 133/2026, Z 30) treten die geänderten Bestimmungen mit 1. Jänner 2027 in Kraft; eine Übergangsbestimmung für
 laufende Fristen, Anzeigen oder Karten enthält die Novelle nicht.
 
 ## Geltungsbeginn
