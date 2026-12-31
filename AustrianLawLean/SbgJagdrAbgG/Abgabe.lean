@@ -108,7 +108,7 @@ def satzCent (s : Saetze) (gemeinschaft inStadt : Bool) : Option Nat :=
 /-- Grenze: Gemeinschaftsjagdgebiet in der Stadt Salzburg ist nach beiden Lesarten 0,32 €. -/
 example : satzCent gesetzText true true = some 32 := by decide
 
-/-- Beispiel: Eigenjagd in der Stadt Salzburg bleibt offen. -/
+/-- Beispiel: Eigenjagd in der Stadt Salzburg bleibt offen. Ausgewiesen: entfaltet die Definition. -/
 theorem eigenjagd_stadt_offen : satzCent gesetzText false true = none := by decide
 
 /-- Hektar in Quadratmetern. -/
@@ -206,8 +206,8 @@ def bis15Juli (jahr : Nat) (tag : Datum) : Wertung :=
   if jahr < 2010 then rechtzeitigMitOderOhneVerschiebungBao (zahlungsfrist jahr) tag
   else if Datum.le tag (fristendeBao108 (zahlungsfrist jahr)) then .ja else .nein
 
-/-- Ist die Zahlung am Tag `tag` rechtzeitig? `ja` bis zum 15. Juli, `nein` nach dem verschobenen Ende, dazwischen `offen`
-    (ob der 15. Juli auf einen Samstag, Sonntag oder Feiertag rückt, sagt das Gesetz nicht). Davor (vor 2005) `none`. -/
+/-- Ist die Zahlung am Tag `tag` rechtzeitig? Seit 2010 `ja` bis zum 15. Juli bzw. zum nächsten Werktag (§ 108 Abs 3 BAO), sonst
+    `nein`; 2005 bis 2009 dazwischen `offen`. Vor 2005 `none`. -/
 def zahlungRechtzeitig (stichtag : Datum) (tag : Datum) : Option Wertung :=
   if stichtag.jahr < 2005 then none else some (bis15Juli stichtag.jahr tag)
 

@@ -116,3 +116,10 @@ Ohne Fund: Beträge und Grenzen des § 2 Abs 2 Sbg. JagdrAbgG, 100-m-Grenze, § 
 | 9, 10 | Kopf ergänzt (Abs 1 Satz 2 nicht gerechnet; Kostendeckel als Lesart). |
 | 11, 13, 14 | Behoben im Text. |
 | 12 | Belassen: `tatbestandAbs12Lita` nimmt feststehende Tatsachen. |
+
+## Zweite Lesung der Sätze
+
+Ein weiterer frischer Agent prüfte nur die Sätze und die Texte dazu (alle drei Pakete): keine leeren Annahmen. Behoben: Befundzeile
+zur Jagdabgabe (Bemessung je Hektar), Docstring von `zahlungRechtzeitig`, Antwort zum Kanalanschluss außerhalb von 100 Metern,
+Befundzeile und Docstring zur Registrierung im Burgenland, Kopf von `BgldHKG/Laerm.lean`; Sätze, die nur eine Definition entfalten,
+sind als ausgewiesen gekennzeichnet.

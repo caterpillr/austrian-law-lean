@@ -119,7 +119,7 @@ theorem sanierungsfrist_warmwasser (tag : Datum) (b : Befund) (h : Datum.lt tag 
     (hw : b.waermepumpeMitWarmwasser = true) : sanierungsfrist tag b = some .nein := by
   simp [sanierungsfrist, h, hw, Wertung.ofBool, Wertung.und]
 
-/-- Ohne den Nachweis nach § 35a Abs 6 gibt es kein Absehen, gleich wie gering die Überschreitung ist. -/
+/-- Ohne den Nachweis nach § 35a Abs 6 gibt es kein Absehen, gleich wie gering die Überschreitung ist. Ausgewiesen: entfaltet die Definition. -/
 theorem ohne_nachweis_keine_toleranz (b : Befund) (h : b.massnahmenNachweis = .nein) : abzusehen b = .nein := by
   simp [abzusehen, h, Wertung.und]
 

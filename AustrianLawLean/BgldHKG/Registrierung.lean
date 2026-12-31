@@ -237,7 +237,8 @@ theorem neue_fristwechsel :
     neueRechtzeitig false 2000 ⟨2022, 9, 28⟩ ⟨2022, 10, 5⟩ false = some .ja ∧
     neueRechtzeitig false 2000 ⟨2022, 9, 29⟩ ⟨2022, 10, 5⟩ false = some .nein := by decide +kernel
 
-/-- Ab dem 29. September 2022 ist jede Registrierung an einem späteren Tag als die Inbetriebnahme verspätet. -/
+/-- Ab dem 29. September 2022 ist die Registrierung einer Anlage mit 2 MW, die weder bundesrechtlich genehmigt noch registriert
+ist, an einem späteren Tag als die Inbetriebnahme verspätet. -/
 theorem neue_vorher (i r : Datum) (h1 : Datum.lt i inkraft = false) (h2 : Datum.lt i neuFassungAb = false)
     (h3 : Datum.lt r i = false) (h4 : r ≠ i) : neueRechtzeitig false 2000 i r false = some .nein := by
   simp [neueRechtzeitig, mittelgross, h1, h2, h3, h4]
@@ -254,7 +255,7 @@ theorem bestehende_fristen :
     bestehendeRechtzeitig false 5000 ⟨2028, 12, 31⟩ = some .ja ∧
     bestehendeRechtzeitig false 5001 ⟨2028, 12, 31⟩ = some .nein := by decide +kernel
 
-/-- § 2 Abs 3: Für eine bundesrechtlich genehmigte Anlage beantwortet das Modell keine der drei Registrierungsfragen. -/
+/-- § 2 Abs 3: Für eine bundesrechtlich genehmigte Anlage beantwortet das Modell keine der drei Registrierungsfragen. Ausgewiesen: entfaltet die Definition. -/
 theorem bundesgenehmigt_nicht_erfasst (i a r : Datum) (kw : Nat) (b : Bool) :
     neueRechtzeitig true kw i r b = none ∧ aenderungRechtzeitig true kw i a r b = none ∧
     bestehendeRechtzeitig true kw r = none := by

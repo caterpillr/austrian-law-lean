@@ -161,7 +161,7 @@ def pruefungsterminRechtzeitig (entscheidung termin : Datum) : Option Wertung :=
   if Datum.lt entscheidung inkraft42 then none
   else some ((endeMitOderOhne (Datum.plusMonate entscheidung 6)).rechtzeitig termin.toTag)
 
-/-- Ohne Prüfnummer ist jede Gruppe außer den Amtssachverständigen gesperrt. -/
+/-- Ohne Prüfnummer ist jede Gruppe außer den Amtssachverständigen gesperrt. Ausgewiesen: entfaltet die Definition. -/
 theorem ohne_pruefnummer (g : Gruppe) : ohneNummerGesperrt g false = true ↔ g ≠ .amtssachverstaendige := by
   cases g <;> decide
 
@@ -174,7 +174,7 @@ theorem kalibrierung_grenzen :
     kalibrierungAktuell ⟨2027, 3, 15⟩ ⟨2029, 1, 1⟩ = .nein ∧
     kalibrierungAktuell ⟨2027, 3, 15⟩ ⟨2027, 3, 14⟩ = .nein := by decide +kernel
 
-/-- Ist der Unterschied durch Lernen ausgeglichen, entfällt die Ausgleichsmaßnahme, wie groß er auch ist. -/
+/-- Ist der Unterschied durch Lernen ausgeglichen, entfällt die Ausgleichsmaßnahme, wie groß er auch ist. Ausgewiesen: entfaltet die Definition. -/
 theorem ausgleich_entfaellt (u : Wertung) : ausgleichNoetig u .ja = .nein := by cases u <;> decide
 
 /- Nicht-Leerheit. -/

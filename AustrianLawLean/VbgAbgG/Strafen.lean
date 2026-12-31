@@ -186,7 +186,7 @@ theorem hinterziehung_hoechstens_60000 (stichtag : Datum) (v : Nat) (w : Bool) (
     exact Nat.min_le_right _ _
   · simp at h
 
-/-- Der vollendete Verstoß nach § 10 setzt eine Verkürzung voraus (der Versuch, Abs 4, ist nicht gerechnet): ohne Verkürzung ist er `nein`, auch bei Vorsatz. -/
+/-- Der vollendete Verstoß nach § 10 setzt eine Verkürzung voraus (der Versuch, Abs 4, ist nicht gerechnet): ohne Verkürzung ist er `nein`, auch bei Vorsatz. Ausgewiesen: entfaltet die Definition. -/
 theorem hinterziehung_ohne_verkuerzung (vorsatz : Wertung) (pflicht : Bool) :
     hinterziehungVerstoss vorsatz pflicht false = .nein := by
   unfold hinterziehungVerstoss verkuerzungsVerstoss
