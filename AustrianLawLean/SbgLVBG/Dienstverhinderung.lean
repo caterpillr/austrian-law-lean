@@ -53,6 +53,9 @@ Zitate:
 fortgezahlt nur Monatseinkommen und Kinderzulage, die Zeiträume waren dieselben. `stufe` und `endeNachEinemJahr` nehmen den Tag des Beginns bzw. des Ablaufs und
 geben vor dem 1. 1. 2000 und nach dem 30. 6. 2027 `none`.
 
+LGBl. Nr. 134/2026 (Dienstrechtsnovelle 2027) ändert vom LB-GG die §§ 7, 15 und 48 und das Salzburger
+Landesbedienstetengesetz; § 2, § 21 und § 44 LB-GG sowie das L-VBG sind nicht geändert.
+
 ## Rechtsprechung
 
 * OGH 17. 12. 2018, 9 ObA 86/18i (`ECLI:AT:OGH0002:2018:009OBA00086.18I.1217.000`), zu § 60 Abs 9 L-VBG und § 8a BEinstG: Die

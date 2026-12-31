@@ -14,8 +14,22 @@ nicht modelliert: Sie kannte nur die nicht eindeutig gegebene Haftung, nicht den
 Für Tage davor antwortet `voraussetzung` `offen`. Quelle: Rechtsinformationssystem des Bundes (RIS) bzw. Landesrecht Tirol,
 CC BY 4.0.
 
+**Neufassung ab 1. Jänner 2027 (LGBl. Nr. 107/2026 vom 28. Dezember 2026, Art 7 und 10).** § 14 Abs 5: *Der Fonds hat der
+Landesregierung den Rechnungsabschluss und den Tätigkeitsbericht für jedes Kalenderjahr bis zum 30. September des Folgejahres
+zu übermitteln.* § 7 Abs 2 verlangt die Beschlussfassung entsprechend rechtzeitig. Bis 31. Dezember 2026 gilt die Frist von sechs
+Monaten (§ 14 Abs 3). Eine Übergangsbestimmung fehlt; dass der Bericht über 2026 schon der neuen Frist folgt, ist eine
+Lesart (die alte Pflicht wäre erst nach dem Außerkrafttreten fällig geworden). Die Novelle ändert außerdem § 3 Abs 1 (Verweis;
+Darlehen sind außer zur kurzfristigen Liquiditätsvorsorge unzulässig), § 4 und § 7 (Richtlinien, Aufgaben der Kommission), § 9
+Abs 1 und 5 (mindestens zweimal jährlich eine Sitzung, Geschäftsordnung), § 13 und § 14 (Aufsicht, Genehmigungsvorbehalt); diese
+Änderungen sind nicht gerechnet.
+
 **Kein Höchstbetrag und keine Antragsfrist im Gesetz.** Die Höchstleistung und die Voraussetzungen im Einzelnen stehen in den
-Richtlinien der Landesregierung (§ 4). Das Modell kennt deshalb keine Grenze und keine Frist; die Höhe ist nicht modelliert.
+Richtlinien nach § 4 (bis 31. Dezember 2026 von der Landesregierung, ab 1. Jänner 2027 vom Fonds erlassen und von der
+Landesregierung genehmigt). Das Modell kennt deshalb keine Grenze und keine Frist; die Höhe ist nicht modelliert.
+
+**Fondskrankenanstalt ab 1. Jänner 2027.** LGBl. Nr. 107/2026 (Art 3 Z 5) fasst den ersten Satz des § 2 Abs 4 des Tiroler
+Gesundheitsfondsgesetzes neu; die bisherige Ausnahme der Pflegeabteilungen in Krankenanstalten für Psychiatrie steht darin
+nicht mehr. Wer die Tatsache `fondskrankenanstalt` setzt, nimmt die Fassung des Behandlungstages (Übergang nicht geregelt).
 
 **Fondskrankenanstalt (Verweis).** Der Begriff „Tiroler Fondskrankenanstalten“ ist in § 2 Abs 4 des Tiroler Gesundheitsfondsgesetzes
 (LGBl. Nr. 2/2006) bestimmt, nicht in diesem Gesetz. Das Modell nimmt die Zugehörigkeit als Tatsache (`fondskrankenanstalt`).
@@ -55,7 +69,7 @@ eingetretene Schäden gelten, ist eine Lesart: Eine Übergangsregel dazu wurde n
 * § 1: Errichtung des Fonds, Rechtspersönlichkeit.
 * § 2 Abs 2: kein Rechtsanspruch auf Entschädigungsleistungen (Aussage über die Gewährung, kein Tatbestand).
 * § 3 Abs 1: Mittel des Fonds.
-* § 4: Entschädigungsrichtlinien der Landesregierung (Voraussetzungen, Höchstausmaß, Verfahren).
+* § 4: Entschädigungsrichtlinien (Voraussetzungen, Höchstausmaß, Verfahren; ab 2027 vom Fonds erlassen).
 * § 5: Organe, Geschäftsstelle.
 * § 6: Zusammensetzung der Entschädigungskommission (Amtsdauer vier Jahre).
 * § 7: Aufgaben der Kommission (Entscheidung über Gewährung und Rückforderung, Budget).
@@ -82,7 +96,7 @@ eingetretene Schäden gelten, ist eine Lesart: Eine Übergangsregel dazu wurde n
 @nicht-modelliert 20000122/p9/abs5: Organisation und Zuständigkeit, keine Rechenregel
 -/
 
--- Modultabelle: §§ 2, 3 Abs 2, 9 Abs 4, 14 Abs 3, 17 Abs 2 Tiroler Patientenentschädigungsfonds-Gesetz (Aufgabe, Schadenstag, Umlaufbeschluss, Fristen des Fonds) | `schweigen_ist_ablehnung`
+-- Modultabelle: §§ 2, 3 Abs 2, 9 Abs 4, 14 Abs 3 (ab 2027 Abs 5), 17 Abs 2 Tiroler Patientenentschädigungsfonds-Gesetz (Aufgabe, Schadenstag, Umlaufbeschluss, Fristen des Fonds) | `schweigen_ist_ablehnung`
 
 namespace AustrianLawLean.TirPatEG.Entschaedigung
 
@@ -163,11 +177,15 @@ def ueberweisungRechtzeitig (stichtag : Datum) (jahr monat : Nat) (ueberwiesen :
     Fristende.rechtzeitigMitOderOhneVerschiebung ende ueberwiesen
 
 /-- § 14 Abs 3: Rechnungsabschluss und Tätigkeitsbericht über das Jahr `jahr` sind „spätestens sechs Monate nach dem Ablauf eines
-Kalenderjahres“ zu übermitteln, also bis 30. Juni des Folgejahres (Lesart). Vor dem 1. Jänner 2024 `offen`.
+Kalenderjahres“ zu übermitteln, also bis 30. Juni des Folgejahres (Lesart). Ab der Fassung LGBl. Nr. 107/2026 (§ 14 Abs 5) bis
+30. September des Folgejahres; sie gilt nach der Lesart im Kopf für die Berichte ab dem Jahr 2026, ein Beurteilungstag vor dem
+1. Jänner 2027 gibt für diese Jahre `offen`. Vor dem 1. Jänner 2024 `offen`.
 @key p14/abs3 -/
 def berichtRechtzeitig (stichtag : Datum) (jahr : Nat) (uebermittelt : Datum) : Wertung :=
   if Datum.lt stichtag ⟨2024, 1, 1⟩ || jahr < 2001 then .offen
-  else Fristende.rechtzeitigMitOderOhneVerschiebung ⟨jahr + 1, 6, 30⟩ uebermittelt
+  else if jahr < 2026 then Fristende.rechtzeitigMitOderOhneVerschiebung ⟨jahr + 1, 6, 30⟩ uebermittelt
+  else if Datum.lt stichtag ⟨2027, 1, 1⟩ then .offen
+  else Fristende.rechtzeitigMitOderOhneVerschiebung ⟨jahr + 1, 9, 30⟩ uebermittelt
 
 /-! ## Beispiele und Sätze -/
 
@@ -232,5 +250,13 @@ example : ueberweisungRechtzeitig ⟨2026, 12, 29⟩ 2026 1 ⟨2026, 2, 28⟩ = 
 /-- § 14 Abs 3: Bericht über 2025 bis 30. Juni 2026. -/
 example : berichtRechtzeitig ⟨2026, 12, 29⟩ 2025 ⟨2026, 6, 30⟩ = .ja
     ∧ berichtRechtzeitig ⟨2026, 12, 29⟩ 2025 ⟨2026, 7, 1⟩ = .nein := by decide +kernel
+
+/-- Neue Frist (§ 14 Abs 5): Bericht über 2026 bis 30. September 2027; am 1. Juli, nach der alten Frist, ist er noch rechtzeitig,
+am 1. Oktober nicht mehr; vor dem 1. Jänner 2027 beurteilt das Modell die Berichte ab 2026 nicht. -/
+theorem bericht_2026_neue_frist :
+    berichtRechtzeitig ⟨2027, 1, 1⟩ 2026 ⟨2027, 7, 1⟩ = .ja ∧
+    berichtRechtzeitig ⟨2027, 1, 1⟩ 2026 ⟨2027, 9, 30⟩ = .ja ∧
+    berichtRechtzeitig ⟨2027, 1, 1⟩ 2026 ⟨2027, 10, 1⟩ = .nein ∧
+    berichtRechtzeitig ⟨2026, 12, 31⟩ 2026 ⟨2027, 7, 1⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.TirPatEG.Entschaedigung

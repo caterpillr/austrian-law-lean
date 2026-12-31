@@ -14,4 +14,5 @@ Ein Kind kommt, ein Paar trennt sich, der Unterhalt bleibt aus: Mit wenigen Frag
   <a class="entry-card" href="diagramme/familienbeihilfe.html"><b>Bekomme ich Familienbeihilfe?</b><span>Haushalt, Alter, Ausbildung, Aufenthaltsrecht.</span></a>
   <a class="entry-card" href="diagramme/sv-mitversicherung.html"><b>Mitversicherung von Angehörigen</b><span>Kinder und Ehegatten in der Krankenversicherung.</span></a>
   <a class="entry-card" href="diagramme/sv-witwenpension.html"><b>Witwen- und Witwerpension</b><span>Wer bekommt sie nach Tod des Partners, auch nach Scheidung?</span></a>
+  <a class="entry-card" href="diagramme/meldepflicht.html"><b>Muss ich mich anmelden?</b><span>Fristen beim Umzug, wer meldet, Haupt- oder Nebenwohnsitz.</span></a>
 </div>

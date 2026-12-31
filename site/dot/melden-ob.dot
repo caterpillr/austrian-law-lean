@@ -1,0 +1,18 @@
+digraph "Bild 1: Wo und wie lange?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 1: Wo und wie lange?"; labelloc=t; fontname="Helvetica";
+  "art" [label="Wo nehmen Sie Unterkunft?", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.istWohnung", tooltip="Wo nehmen Sie Unterkunft?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40247577/NOR40247577.html", fillcolor="#dbe9f7"];
+  "drei" [label="Länger als drei Tage?\n(Wohnwagen, Zelt: in\nderselben Gemeinde)", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.istWohnung", tooltip="Länger als drei Tage? (Wohnwagen, Zelt: in derselben Gemeinde)", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40247577/NOR40247577.html", fillcolor="#f2f2f2"];
+  "wa" [label="Weiter mit Bild 3\n(Ausnahmen).", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.meldepflicht", tooltip="Weiter mit Bild 3 (Ausnahmen).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40231598/NOR40231598.html", fillcolor="#d0d0d0", peripheries=2];
+  "frei3" [label="Nicht zu melden: höchstens\ndrei Tage. Sobald klar ist,\ndass Sie länger bleiben:\nbinnen drei Tagen anmelden.", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.hoechstensDreiTage", tooltip="Nicht zu melden: höchstens drei Tage. Sobald klar ist, dass Sie länger bleiben: binnen drei Tagen anmelden.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40231598/NOR40231598.html", fillcolor="#d0d0d0", peripheries=2];
+  "wh" [label="Weiter mit Bild 2\n(Beherbergung).", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.langzeitgast", tooltip="Weiter mit Bild 2 (Beherbergung).", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40247580/NOR40247580.html", fillcolor="#d0d0d0", peripheries=2];
+  "artoffen" [label="Offen: Fragen Sie beim\nMeldeamt. Bis dahin binnen\ndrei Tagen nach dem\nEinzug anmelden.", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.istWohnung", tooltip="Offen: Fragen Sie beim Meldeamt. Bis dahin binnen drei Tagen nach dem Einzug anmelden.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40247577/NOR40247577.html", fillcolor="#d0d0d0", peripheries=2];
+  "art" -> "drei" [label="Wohnung, Heim,\nSpital, Kaserne,\nHaft; Wohnwagen,\nZelt"];
+  "drei" -> "wa" [label="ja"];
+  "drei" -> "frei3" [label="nein"];
+  "drei" -> "wa" [label="unklar"];
+  "art" -> "wh" [label="Hotel, Hütte,\nCampingplatz\nmit Aufsicht"];
+  "art" -> "artoffen" [label="weiß nicht"];
+}

@@ -1,0 +1,51 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000121",
+  "indizes": [
+    "02 Symbole, Orden, Ehrenzeichen"
+  ],
+  "normen": [
+    {
+      "kurz": "K-LSG",
+      "gesetzesnummer": "20000121",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40020256",
+      "hash": "sha256:2a8b5176697171895be303a27cefe42e6de2f67057bc73de11a5547cbbbe821c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KrntLSG/Landessymbole.lean"
+      ]
+    },
+    {
+      "kurz": "K-LSG",
+      "gesetzesnummer": "20000121",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40020259",
+      "hash": "sha256:3e271062b29d0fdc7a72b094b50231267194710fc977ba4496185e0ebfecf865",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KrntLSG/Landessymbole.lean"
+      ]
+    },
+    {
+      "kurz": "K-LSG",
+      "gesetzesnummer": "20000121",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LKT40003717",
+      "hash": "sha256:9b7071b6765274f0f2f1f04926dde1e32a49062a0109778eadba9e24857d4538",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KrntLSG/Landessymbole.lean"
+      ]
+    }
+  ]
+}

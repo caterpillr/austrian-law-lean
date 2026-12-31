@@ -1,0 +1,183 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000315",
+  "indizes": [
+    "31 Landeshaushalt und Finanzausgleich"
+  ],
+  "normen": [
+    {
+      "kurz": "K-SpvG",
+      "gesetzesnummer": "20000315",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40020297",
+      "hash": "sha256:ec4c73dbebf0d456f518b98ba1432cd111d698e3f6099b494fc54beddfa2689a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KtnSpvG/Gesetz.lean"
+      ],
+      "historisch": [
+        "LKT40012211"
+      ]
+    },
+    {
+      "kurz": "K-SpvG",
+      "gesetzesnummer": "20000315",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40012212",
+      "hash": "sha256:1ac3e96e4f934f0a1ac8c5845cffeb759dd5aef4bab2a23eb42cd0ebfd5fd8d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KtnSpvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "K-SpvG",
+      "gesetzesnummer": "20000315",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40012213",
+      "hash": "sha256:cdd6d3dd9a822f81300c7a4f29dc7eec44b9d3b1c7e00e1d7b2989fb64db7b6d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KtnSpvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "K-SpvG",
+      "gesetzesnummer": "20000315",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40020299",
+      "hash": "sha256:bd6c782f7ca8365e42db957a574c41a643b086ece1f17140540f92d2e51463a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KtnSpvG/Gesetz.lean"
+      ],
+      "historisch": [
+        "LKT40012214"
+      ]
+    },
+    {
+      "kurz": "K-SpvG",
+      "gesetzesnummer": "20000315",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40012215",
+      "hash": "sha256:47d9f8f7a63869c7ebb4f62f95dab6318c61a5a33af07e49e047f74a2faee2b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KtnSpvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "K-SpvG",
+      "gesetzesnummer": "20000315",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40012217",
+      "hash": "sha256:bf3ad57d11f83256536c943fb5154c559272eb35442451287e322557eacfde05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KtnSpvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "K-SpvG",
+      "gesetzesnummer": "20000315",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40012218",
+      "hash": "sha256:374e5a751de9535fb28cd5efa09ab3d1923a080a3bc4ded0140ff34528bc4c53",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KtnSpvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "K-SpvG",
+      "gesetzesnummer": "20000315",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LKT40020300",
+      "hash": "sha256:8d0f7adc4e7cdd41142be8317f559c364e85413daa353637900a04ee50caf17c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KtnSpvG/Gesetz.lean"
+      ],
+      "historisch": [
+        "LKT40012220"
+      ]
+    },
+    {
+      "kurz": "K-SpvG",
+      "gesetzesnummer": "20000315",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT40012223",
+      "hash": "sha256:e0020b1be6450ea9c0e777ffbe91fb09857e3016af82800c7ef94709e66e3686",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KtnSpvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "K-SpvG",
+      "gesetzesnummer": "20000315",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LKT40012224",
+      "hash": "sha256:904a270075f2926c3e0085d0b1b9f8f649c8da310bf1347b7cc1e4d1dd6807d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KtnSpvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "K-SpvG",
+      "gesetzesnummer": "20000315",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LKT40012225",
+      "hash": "sha256:58fbf2860fbcfde93ad02506006553c39344c0d22693c036e03793f0ad4c1685",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/KtnSpvG/Gesetz.lean"
+      ]
+    },
+    {
+      "kurz": "K-SpvG",
+      "gesetzesnummer": "20000315",
+      "land": "Kärnten",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "LKT40020298",
+      "dateien": [
+        "AustrianLawLean/KtnSpvG/Gesetz.lean"
+      ]
+    }
+  ]
+}

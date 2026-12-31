@@ -83,6 +83,11 @@ Abgefragt: `ris.py judikatur "VBG §24"`, `"VBG §32"` und `"VBG §33"` mit `--g
 4. Eine neue Verhinderung gilt als Fortsetzung, wenn sie bis zum Tag eintritt, der sechs Monate nach dem Wiederantritt der Zahl nach entspricht (einschließlich).
 5. Abs 2 Z 4 lit a (Frist der Grundausbildung): Die Verlängerungen des Abs 3 und die Bemessung in vollen Jahren ab Dienstbeginn sind nicht modelliert (nur die Grundfrist).
 
+## Novellen in Wien
+
+LGBl. für Wien Nr. 59/2026 (15. Dezember 2026) ändert die Vertragsbedienstetenordnung 1995 und das Wiener Bedienstetengesetz; die
+hier zitierten § 43 Abs 2 VBO 1995 und § 130 Abs 2 W-BedG sind nicht unter den geänderten Bestimmungen.
+
 ## Nicht modelliert
 
 * Die Höhe des Entgelts je Kalendertag in der Krankheit (das Gesetz sagt „das Monatsentgelt“ beziehungsweise „die Hälfte“; die Tagesrechnung des Monats fehlt im Wortlaut) und der Anspruch auf Krankengeld nach dem ASVG für die Zeit ohne Entgelt.

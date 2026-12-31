@@ -104,6 +104,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/Alltagsfristen/GrundkaufLaender.lean",
         "AustrianLawLean/OoeGVG/DiagrammKauf.lean",
         "AustrianLawLean/OoeGVG/Verfahren.lean"
       ]
@@ -133,6 +134,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/Alltagsfristen/GrundkaufLaender.lean",
         "AustrianLawLean/OoeGVG/Verfahren.lean"
       ],
       "historisch": [
@@ -226,6 +228,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-25",
       "dateien": [
+        "AustrianLawLean/Alltagsfristen/GrundkaufLaender.lean",
         "AustrianLawLean/OoeGVG/Verfahren.lean"
       ],
       "historisch": [

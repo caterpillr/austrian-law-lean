@@ -168,6 +168,11 @@ Halbsatz) ist nicht modelliert (`offen`); die Fälle des § 4 Abs 2 erreicht kei
 Spruch VfGH G 11/11-6 an, der lit b in der Fassung LGBl. Nr. 85/2005 mit Ablauf des 30. Juni 2012 aufgehoben hat (die Fassungsgeschichte
 danach ist nicht geprüft).
 
+## Novellen
+
+Die Verordnung über Inhalt und Form der Bestätigungen und Nachweise nach dem TGVG 1996, LGBl. Nr. 90/2026 (in Kraft ab
+12. November 2026, ersetzt LGBl. Nr. 72/2022), regelt Vordrucke; an den hier modellierten Pflichten ändert sie nichts.
+
 ## Nicht modelliert
 
 * Gesellschaftsanteile (§ 4 Abs 1 lit h, § 9 Abs 1 lit f, § 12 Abs 1 lit a Z 7; Konstruktor `nichtModelliert`: Ergebnis `offen`), wegen der Frage des
