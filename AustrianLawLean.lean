@@ -562,6 +562,7 @@ import AustrianLawLean.Alltagsfristen.UrhG
 import AustrianLawLean.Alltagsfristen.UVG
 import AustrianLawLean.Alltagsfristen.VbgLDBG
 import AustrianLawLean.Alltagsfristen.VeranstaltungLaender
+import AustrianLawLean.Alltagsfristen.VermG
 import AustrianLawLean.Alltagsfristen.VfGG
 import AustrianLawLean.Alltagsfristen.VlbgPflSchG
 import AustrianLawLean.Alltagsfristen.VOEG
@@ -991,6 +992,7 @@ import AustrianLawLean.AUeG.Vereinbarung
 import AustrianLawLean.Aufbewahrung.ArzneibuchG
 import AustrianLawLean.Aufbewahrung.BgldHKG
 import AustrianLawLean.Aufbewahrung.BgldWettGebG
+import AustrianLawLean.Aufbewahrung.BiDokG
 import AustrianLawLean.Aufbewahrung.DiagrammDarfDasWeg
 import AustrianLawLean.Aufbewahrung.FMG1999
 import AustrianLawLean.Aufbewahrung.HDG
@@ -1328,6 +1330,7 @@ import AustrianLawLean.Betraege.SERG2027
 import AustrianLawLean.Betraege.SKAG
 import AustrianLawLean.Betraege.StEG
 import AustrianLawLean.Betraege.StKAG
+import AustrianLawLean.Betraege.StmkGrvGDVO
 import AustrianLawLean.Betraege.TirKAG
 import AustrianLawLean.Betraege.TirLWSchG
 import AustrianLawLean.Betraege.TirolRGV
@@ -1496,6 +1499,7 @@ import AustrianLawLean.BglGVG.Erwerber
 import AustrianLawLean.BglGVG.Genehmigung
 import AustrianLawLean.BglGVG.Verfahren
 import AustrianLawLean.BglGVG.Zwangsversteigerung
+import AustrianLawLean.BiDokG.Loeschfristen
 import AustrianLawLean.BierStG.SchaumweinWein
 import AustrianLawLean.BierStG.Steuer
 import AustrianLawLean.BierStG.SteuerAllaussagen
@@ -2875,6 +2879,7 @@ import AustrianLawLean.Fragen.GrundverkehrAuslaender
 import AustrianLawLean.Fragen.GrundverkehrAusnahmen
 import AustrianLawLean.Fragen.GrundverkehrDrei
 import AustrianLawLean.Fragen.GrundverkehrVerfahren
+import AustrianLawLean.Fragen.Grundversorgung2
 import AustrianLawLean.Fragen.GrundversorgungBgld2027
 import AustrianLawLean.Fragen.GrundversorgungLand
 import AustrianLawLean.Fragen.Haftentschaedigung
@@ -3084,6 +3089,7 @@ import AustrianLawLean.Fragen.Lebensmittel
 import AustrianLawLean.Fragen.LehrerDiensthoheit
 import AustrianLawLean.Fragen.LehrerDiensthoheitRest
 import AustrianLawLean.Fragen.Lehrerdienstrecht
+import AustrianLawLean.Fragen.Lehrplaene
 import AustrianLawLean.Fragen.Leiharbeit
 import AustrianLawLean.Fragen.Leistungsbezug
 import AustrianLawLean.Fragen.LeistungshoeheAllaussagen
@@ -3350,6 +3356,7 @@ import AustrianLawLean.Fragen.Starkstromwege
 import AustrianLawLean.Fragen.StartUpBeteiligung
 import AustrianLawLean.Fragen.StatistikGeodaten1
 import AustrianLawLean.Fragen.StatistikRegister
+import AustrianLawLean.Fragen.StatistikRegisterBund
 import AustrianLawLean.Fragen.StBSpGDVO
 import AustrianLawLean.Fragen.Sterbeverfuegung
 import AustrianLawLean.Fragen.SteuerbescheidAufheben
@@ -5011,6 +5018,13 @@ import AustrianLawLean.LDG.Lehrverpflichtung
 import AustrianLawLean.LDG.Mehrdienst
 import AustrianLawLean.LDG.Ruhestand
 import AustrianLawLean.LehrerDiensthoheit.Sperren
+import AustrianLawLean.Lehrplaene.AHS
+import AustrianLawLean.Lehrplaene.Berufsschule
+import AustrianLawLean.Lehrplaene.Mittelschule
+import AustrianLawLean.Lehrplaene.PolytechnischeSchule
+import AustrianLawLean.Lehrplaene.Schema
+import AustrianLawLean.Lehrplaene.Sonderschule
+import AustrianLawLean.Lehrplaene.Volksschule
 import AustrianLawLean.LFAbgabe.Betriebe
 import AustrianLawLean.LFG.Betrieb
 import AustrianLawLean.LFG.Gebiete
@@ -5917,6 +5931,7 @@ import AustrianLawLean.SbgFischG.Novelle2027
 import AustrianLawLean.SbgFischG.Pacht
 import AustrianLawLean.SbgFischG.Verbote
 import AustrianLawLean.SbgFLG.Agrargemeinschaft
+import AustrianLawLean.SbgFluechtUnterkG.Gesetz
 import AustrianLawLean.SbgFwG.Kosten
 import AustrianLawLean.SbgFwG.Mitglieder
 import AustrianLawLean.SbgGO.Aufsicht
@@ -6096,6 +6111,7 @@ import AustrianLawLean.SchOG.Erwachsene
 import AustrianLawLean.SchOG.Fassung2027
 import AustrianLawLean.SchOG.Festlegung
 import AustrianLawLean.SchOG.Grundsatz
+import AustrianLawLean.SchOG.Lehrplanautonomie
 import AustrianLawLean.SchOG.Mindestzahlen
 import AustrianLawLean.SchOG.MindestzahlenAllaussagen
 import AustrianLawLean.SchOG.Schulgeld
@@ -6517,6 +6533,7 @@ import AustrianLawLean.StmkGO.Sitzung
 import AustrianLawLean.StmkGO.Vorstand
 import AustrianLawLean.StmkGPVG.Wahl
 import AustrianLawLean.StmkGrvG.Gesetz
+import AustrianLawLean.StmkGrvGDVO.Verordnung
 import AustrianLawLean.StmkGVBG.Aufloesung
 import AustrianLawLean.StmkGVBG.Aufnahme
 import AustrianLawLean.StmkGVBG.Befreiung
@@ -7730,6 +7747,7 @@ import AustrianLawLean.VerG.Mitgliedschaft
 import AustrianLawLean.VerG.Organe
 import AustrianLawLean.VerG.Rechnungslegung
 import AustrianLawLean.VerG.Statuten
+import AustrianLawLean.VermG.Fristen
 import AustrianLawLean.Vermoegen.Belastung
 import AustrianLawLean.VersG.Anzeige
 import AustrianLawLean.VersG.Begriff
@@ -8199,6 +8217,7 @@ import AustrianLawLean.WrGarG.Lagerung
 import AustrianLawLean.WrGarG.Parkeinrichtungen
 import AustrianLawLean.WrGarG.Stellplatzverpflichtung
 import AustrianLawLean.WrGarG.Tankstellen
+import AustrianLawLean.WrGrvG.Gesetz
 import AustrianLawLean.WrGWO.Wahlrecht
 import AustrianLawLean.WrIPPC.Strafen
 import AustrianLawLean.WrJagdG.Abschuss

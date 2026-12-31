@@ -1,0 +1,74 @@
+{
+  "gesetzesnummer": "10009275",
+  "indizes": [
+    "70/02 Schulorganisation",
+    "70/07 Schule und Kirche"
+  ],
+  "normen": [
+    {
+      "kurz": "LP-VS",
+      "gesetzesnummer": "10009275",
+      "art": "Art. 1 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR40250490",
+      "hash": "sha256:e169b151c021be36210f296a14c1a44b0873d45fb6405819f667e10f332bae36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Lehrplaene/Volksschule.lean"
+      ]
+    },
+    {
+      "kurz": "LP-VS",
+      "gesetzesnummer": "10009275",
+      "art": "Art. 1 §",
+      "nummer": "3",
+      "dokumentnummer": "NOR40265823",
+      "hash": "sha256:f0054248b56b552774bcb6788673cf512433602e838ac56a228d0ceac3c3fa11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Lehrplaene/Volksschule.lean"
+      ]
+    },
+    {
+      "kurz": "LP-VS",
+      "gesetzesnummer": "10009275",
+      "art": "Art. 1 §",
+      "nummer": "4",
+      "dokumentnummer": "NOR40265825",
+      "hash": "sha256:a09791ef9bf438070b50c204bc64e8a67445941708dd0f7397ef6e76eb10757b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Lehrplaene/Volksschule.lean"
+      ]
+    },
+    {
+      "kurz": "LP-VS",
+      "gesetzesnummer": "10009275",
+      "art": "Art. 1 §",
+      "nummer": "5",
+      "dokumentnummer": "NOR40271468",
+      "hash": "sha256:014069fc808726d69eafbd715db9da4bdce27246e4ad3f980cc7c857031b352d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Lehrplaene/Volksschule.lean"
+      ]
+    },
+    {
+      "kurz": "LP-VS",
+      "gesetzesnummer": "10009275",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR40226167",
+      "hash": "sha256:6de99e929b3d260056007f7b13451da6adfa4e8ca2c81e68bd62a3adab1259ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Lehrplaene/Volksschule.lean"
+      ]
+    }
+  ]
+}

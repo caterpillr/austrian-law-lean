@@ -1,0 +1,60 @@
+{
+  "gesetzesnummer": "20012709",
+  "indizes": [
+    "70/02 Schulorganisation"
+  ],
+  "normen": [
+    {
+      "kurz": "LP-SS",
+      "gesetzesnummer": "20012709",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40265811",
+      "hash": "sha256:446d5b54bc4692187a477fdf5c8edcfb3271ddcc477462c4a73bc8f96183730d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Lehrplaene/Sonderschule.lean"
+      ]
+    },
+    {
+      "kurz": "LP-SS",
+      "gesetzesnummer": "20012709",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40265812",
+      "hash": "sha256:94668e6cc21f25c8c244214d3b9a870ddb093973aaa242b3a03529e97b2f43e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Lehrplaene/Sonderschule.lean"
+      ]
+    },
+    {
+      "kurz": "LP-SS",
+      "gesetzesnummer": "20012709",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40265813",
+      "hash": "sha256:1c01607e7f98b8e88731f21b8a00350d6c07a31bde352f2d40bbcbf00e41c2a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Lehrplaene/Sonderschule.lean"
+      ]
+    },
+    {
+      "kurz": "LP-SS",
+      "gesetzesnummer": "20012709",
+      "art": "Art.",
+      "nummer": "4",
+      "dokumentnummer": "NOR40265917",
+      "hash": "sha256:44fe6d2491867a8723912f6e619fc2d4eff5f81d92f2502136e59c9de953c21e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Lehrplaene/Sonderschule.lean"
+      ]
+    }
+  ]
+}

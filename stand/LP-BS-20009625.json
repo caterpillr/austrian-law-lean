@@ -1,0 +1,113 @@
+{
+  "gesetzesnummer": "20009625",
+  "indizes": [
+    "70/02 Schulorganisation",
+    "70/07 Schule und Kirche"
+  ],
+  "normen": [
+    {
+      "kurz": "LP-BS",
+      "gesetzesnummer": "20009625",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40256030",
+      "hash": "sha256:cbe4450fcee18625c18aa5069c22853549dd61ce372ff2e788a63883ca2b407d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Lehrplaene/Berufsschule.lean"
+      ]
+    },
+    {
+      "kurz": "LP-BS",
+      "gesetzesnummer": "20009625",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40207717",
+      "hash": "sha256:fa0efef94ce8de36b4b04e3d73ccf958a0fa98db24606bef98fc1074b40649ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Lehrplaene/Berufsschule.lean"
+      ]
+    },
+    {
+      "kurz": "LP-BS",
+      "gesetzesnummer": "20009625",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40225775",
+      "hash": "sha256:64c4a2b8abddb31568afc3cf4ee81c5fed022707872e291ff2a9997b243e30ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Lehrplaene/Berufsschule.lean"
+      ]
+    },
+    {
+      "kurz": "LP-BS",
+      "gesetzesnummer": "20009625",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40207719",
+      "hash": "sha256:0008621c8551456feb06344540ab32b853f679319118bed386f595a70366cbee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Lehrplaene/Berufsschule.lean"
+      ]
+    },
+    {
+      "kurz": "LP-BS",
+      "gesetzesnummer": "20009625",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40186264",
+      "hash": "sha256:db835eeb22dbe430704810081686b5284bd36534f10fa10aa3748c6cf481e154",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Lehrplaene/Berufsschule.lean"
+      ]
+    },
+    {
+      "kurz": "LP-BS",
+      "gesetzesnummer": "20009625",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "NOR40207720",
+      "hash": "sha256:ab2f73e3ac08a4c1f76b63a10a905e2de9d94191a3e4207098706a9b7d695cca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Lehrplaene/Berufsschule.lean"
+      ]
+    },
+    {
+      "kurz": "LP-BS",
+      "gesetzesnummer": "20009625",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40256031",
+      "hash": "sha256:12c1686696af1b5178d8a86089edd2c67956f1f19dc4d72fb5aebd9684817a60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Lehrplaene/Berufsschule.lean"
+      ]
+    },
+    {
+      "kurz": "LP-BS",
+      "gesetzesnummer": "20009625",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR40186266",
+      "hash": "sha256:c8e4514181f064cadb40af73e7601ca00ab295b4d5c2436c74bdd9f823acf3e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/Lehrplaene/Berufsschule.lean"
+      ]
+    }
+  ]
+}

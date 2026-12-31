@@ -1,0 +1,77 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20001338",
+  "indizes": [
+    "9200 Altenheime, Pflegeheime, Sozialhilfe"
+  ],
+  "normen": [
+    {
+      "kurz": "StGVG-DVO Stmk",
+      "gesetzesnummer": "20001338",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LST40020462",
+      "ohne_normtext": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkGrvGDVO/Verordnung.lean"
+      ]
+    },
+    {
+      "kurz": "StGVG-DVO Stmk",
+      "gesetzesnummer": "20001338",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40029916",
+      "hash": "sha256:f1159f4460806939383db53d3569befd96096eec54e388e53e499106fb8b8f08",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkGrvGDVO/Verordnung.lean"
+      ]
+    },
+    {
+      "kurz": "StGVG-DVO Stmk",
+      "gesetzesnummer": "20001338",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "1a",
+      "dokumentnummer": "LST40021007",
+      "hash": "sha256:3ca023fbba78b5a031cfa67eadcd657011e58cf9eee70e46016d9d5aaa3d7808",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkGrvGDVO/Verordnung.lean"
+      ]
+    },
+    {
+      "kurz": "StGVG-DVO Stmk",
+      "gesetzesnummer": "20001338",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40036306",
+      "hash": "sha256:6519420dfefd62f2f939df73711a85ebc21ee267f2600160f90ce27a9afa92f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkGrvGDVO/Verordnung.lean"
+      ]
+    },
+    {
+      "kurz": "StGVG-DVO Stmk",
+      "gesetzesnummer": "20001338",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40036308",
+      "hash": "sha256:5a220bbec5d3219cba9f6a39b129f153fdaede8dc8b3ae3810f30bd302f00594",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkGrvGDVO/Verordnung.lean"
+      ]
+    }
+  ]
+}
