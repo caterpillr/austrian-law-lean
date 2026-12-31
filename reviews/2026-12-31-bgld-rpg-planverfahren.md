@@ -51,3 +51,23 @@ Gegen den geltenden Normtext geprüft, ohne Bau und ohne RIS-Abruf. Dateien unte
 ## Ohne Befund
 
 Wörtliche Zitate der vier Köpfe stehen im geltenden Text; die Dokumentnummern der genannten Fassungen passen. § 44a Abs 1 Z 4 geht nach dem Wortlaut in Z 5 auf und Z 7 in Z 8 (gleiche Flächen und Bedingungen, „keine“ schließt „keine unzumutbaren“ ein). Die Datumsgrenzen gegen die früheren Fassungen der §§ 29, 42, 42a und 48 stimmen.
+
+## Erledigung
+
+| Fund | Erledigung |
+|---|---|
+| 1 | `Bebauungsplan.neueAuflage`: Entfall nur im Fall des Satzes 1; Geringfügigkeit als `Wertung`; Beispiele je Zweig. |
+| 2 | `Widmungsverfahren.aenderung` hat die Sperre des § 30 Abs 7 als Eingabe. |
+| 3 | Lesart ausgewiesen: Schlussteil wirkt nur sicher, wenn Z 2 allein auf den Artenschutz gestützt ist, sonst offen. |
+| 4 | Annahme im Kopf: am 7. Jänner 2025 anhängig, kein Genehmigungsbescheid. |
+| 5 | Modultabelle ohne Abs 1; Berechtigtenkreis unter ‚Nicht modelliert‘. |
+| 6 | Befund umformuliert. |
+| 7, 9 | Antwort beginnt mit ‚Nein‘ und nennt das Ende 2027 und § 44a. |
+| 8 | Kategorie 5 ergibt ohne Angabe zur Ortsstruktur offen. |
+| 10 | Bescheid ohne vollständige Vorlage ergibt `.versagt`; offener Anlass bleibt offen. |
+| 11 | `pruefungRechtzeitig`: vor dem Inkrafttreten keine Antwort. |
+| 12 | Die Wochenkonstanten werden an Beispielen geprüft. |
+| 13, 14, 16, 17, 18 | Köpfe und Docstrings ergänzt bzw. berichtigt. |
+| 15 | So belassen: Der Satz zeigt die Rechtzeitigkeit; der Kreis der Berechtigten steht als Zitat im Kopf von `Widmungsverfahren`. |
+
+Nachträglich: `nichtigerklaerungInFrist` rechnet das Frühjahr 2020 als offen (`GrundverkehrFrist.behoerdenfrist`).

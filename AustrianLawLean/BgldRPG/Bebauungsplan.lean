@@ -42,6 +42,9 @@ Abs 15); § 47 ist nicht modelliert.
 * **Zwei Jahre für die Nichtigerklärung:** Eine plan-widrige Baubewilligung kann nur innerhalb dieser Frist für nichtig erklärt werden;
   ein Antragsrecht ist damit nicht gesagt.
 
+**Frühjahr 2020:** Berührt die Zweijahresfrist die Zeit vom 22. März bis 30. April 2020, ist bis zum verlängerten Ende offen, ob
+die Hemmung des COVID-19-VwBG sie erfasst (`GrundverkehrFrist.behoerdenfrist`).
+
 **Annahmen:** Die Monatsfrist des Abs 1 läuft ab dem Tag der Kundmachung (Lesart). Enden Fristen an einem freien Tag, ist der
 nächste Werktag offen.
 
@@ -168,13 +171,14 @@ example : aufhebungZulaessig ab2025 .ja true = some .ja ∧ aufhebungZulaessig a
     Rechtskraft der Baubewilligung)? Vor der Rechtskraft offen; `none` für Rechtskraft vor dem 1. August 2019 (§ 59 Abs 1). -/
 def nichtigerklaerungInFrist (rechtskraft tag : Datum) : Option Wertung :=
   if !zaehlbarAb ⟨2019, 8, 1⟩ rechtskraft then none else some <|
-  if Datum.lt tag rechtskraft then .offen else (endeMitOderOhne (rechtskraft.plusJahre 2)).rechtzeitig tag.toTag
+  if Datum.lt tag rechtskraft then .offen else behoerdenfrist rechtskraft (rechtskraft.plusJahre 2) tag
 
 example : nichtigerklaerungInFrist ⟨2024, 3, 4⟩ ⟨2026, 3, 4⟩ = some .ja
     ∧ nichtigerklaerungInFrist ⟨2024, 3, 4⟩ ⟨2026, 3, 5⟩ = some .nein
     ∧ nichtigerklaerungInFrist ⟨2024, 3, 7⟩ ⟨2026, 3, 9⟩ = some .offen
     ∧ nichtigerklaerungInFrist ⟨2024, 2, 29⟩ ⟨2026, 3, 2⟩ = some .offen
     ∧ nichtigerklaerungInFrist ⟨2024, 3, 4⟩ ⟨2024, 3, 1⟩ = some .offen
-    ∧ nichtigerklaerungInFrist ⟨2019, 7, 31⟩ ⟨2020, 1, 1⟩ = none := by decide +kernel
+    ∧ nichtigerklaerungInFrist ⟨2019, 7, 31⟩ ⟨2020, 1, 1⟩ = none
+    ∧ nichtigerklaerungInFrist ⟨2019, 9, 2⟩ ⟨2021, 9, 3⟩ = some .offen := by decide +kernel
 
 end AustrianLawLean.BgldRPG.Bebauungsplan
