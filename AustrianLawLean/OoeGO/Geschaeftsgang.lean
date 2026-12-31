@@ -40,7 +40,9 @@ Zitate (wörtlich, Auszüge):
 §§ 55, 57 und 63a gelten in dieser Fassung seit 1. September 2025 (LGBl. Nr. 64/2025; die hier gerechneten Fristen und Quoren
 standen schon in den früheren Fassungen `LOO40008242`, `LOO40019342`, `LOO40008246`). § 56 Abs 3 wird wie §§ 55, 57 ab 1. September 2025 gerechnet. § 91 gilt seit 13. Juli 2019 (davor
 `LOO40019349`, dieselben Fristen), § 59 seit 15. Dezember 1990. Jede Funktion nimmt den Stichtag bzw. das auslösende Datum und
-antwortet für einen früheren Tag mit `none`. Die Fristen binden Organe der Gemeinde im inneren Geschäftsgang; die Sonderregeln
+antwortet für einen früheren Tag mit `none`.
+§ 63a Abs 3 ist durch LGBl. Nr. 121/2026 neu gefasst: Für ab 1. Jänner 2027 eingebrachte Anfragen geben `schriftlichZuBeantworten`
+und `schriftlichRechtzeitig` `none`. Die übrigen hier gerechneten Regeln ändert die Novelle nicht. Die Fristen binden Organe der Gemeinde im inneren Geschäftsgang; die Sonderregeln
 des Frühjahrs 2020 zu Verfahrensfristen betreffen sie nicht und sind nicht geprüft.
 
 ## Rechtsprechung
@@ -149,7 +151,7 @@ def durchfuehrbar (neuerlicherBeschluss heute : Datum) (mitteilung : Option Datu
 /-- § 63a Abs 3 Satz 3: Ist die Anfrage schriftlich zu beantworten, weil in den zwei Monaten nach der Einbringung keine
 Gemeinderatssitzung stattfindet? `sitzung`: Tag der nächsten Sitzung, `none`, wenn keine angesetzt ist. -/
 def schriftlichZuBeantworten (eigenerWirkungsbereich : Bool) (einbringung : Datum) (sitzung : Option Datum) : Option Wertung :=
-  if !eigenerWirkungsbereich then none else
+  if !eigenerWirkungsbereich || Datum.le ⟨2027, 1, 1⟩ einbringung then none else
   seit beginn2025 einbringung <|
     match sitzung with
     | none => .ja
@@ -157,7 +159,8 @@ def schriftlichZuBeantworten (eigenerWirkungsbereich : Bool) (einbringung : Datu
 
 /-- § 63a Abs 3 Satz 3 und 4: schriftliche Antwort oder Begründung der Nichtbeantwortung bis zum Ablauf der zwei Monate. -/
 def schriftlichRechtzeitig (einbringung antwort : Datum) : Option Wertung :=
-  seit beginn2025 einbringung (binnenMonaten einbringung antwort 2)
+  if Datum.le ⟨2027, 1, 1⟩ einbringung then none
+  else seit beginn2025 einbringung (binnenMonaten einbringung antwort 2)
 
 /-- § 91 Abs 3: wenigstens vier Gebarungsprüfungen im Haushaltsjahr (eine je Vierteljahr), dazu die des Rechnungsabschlusses.
 `quartale` ist die Zahl der Vierteljahre mit Prüfung. -/
@@ -224,13 +227,18 @@ example : durchfuehrbar ⟨2027, 1, 4⟩ ⟨2027, 1, 31⟩ none = some false ∧
     neuerlicheBeratungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 18⟩ = some .ja ∧
     neuerlicheBeratungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 19⟩ = some .nein := by decide +kernel
 
-/-- Anfrage am 4. Jänner 2027: Findet bis 4. März keine Sitzung statt, ist schriftlich zu antworten. -/
-example : schriftlichZuBeantworten true ⟨2027, 1, 4⟩ (some ⟨2027, 3, 4⟩) = some .nein ∧
-    schriftlichZuBeantworten true ⟨2027, 1, 4⟩ (some ⟨2027, 3, 5⟩) = some .ja ∧
-    schriftlichZuBeantworten true ⟨2027, 1, 4⟩ none = some .ja ∧
-    schriftlichRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 4⟩ = some .ja ∧
-    schriftlichRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 3, 5⟩ = some .nein ∧
-    schriftlichZuBeantworten false ⟨2027, 1, 4⟩ none = none := by decide +kernel
+/-- Eine ab 1. Jänner 2027 eingebrachte Anfrage fällt unter die neue Fassung (`OoeGO.Novelle2027Verfahren.anfrageRechtzeitig`). -/
+example : schriftlichZuBeantworten true ⟨2027, 1, 1⟩ none = none ∧
+    schriftlichRechtzeitig ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ = none ∧
+    schriftlichZuBeantworten true ⟨2026, 12, 31⟩ none = some .ja := by decide +kernel
+
+/-- Anfrage am 3. September 2026: Findet bis 3. November keine Sitzung statt, ist schriftlich zu antworten. -/
+example : schriftlichZuBeantworten true ⟨2026, 9, 3⟩ (some ⟨2026, 11, 3⟩) = some .nein ∧
+    schriftlichZuBeantworten true ⟨2026, 9, 3⟩ (some ⟨2026, 11, 4⟩) = some .ja ∧
+    schriftlichZuBeantworten true ⟨2026, 9, 3⟩ none = some .ja ∧
+    schriftlichRechtzeitig ⟨2026, 9, 3⟩ ⟨2026, 11, 3⟩ = some .ja ∧
+    schriftlichRechtzeitig ⟨2026, 9, 3⟩ ⟨2026, 11, 4⟩ = some .nein ∧
+    schriftlichZuBeantworten false ⟨2026, 9, 3⟩ none = none := by decide +kernel
 
 example : pruefungenErfuellt 4 true ⟨2027, 1, 1⟩ = some true ∧ pruefungenErfuellt 3 true ⟨2027, 1, 1⟩ = some false ∧
     pruefungenErfuellt 4 false ⟨2027, 1, 1⟩ = some false := by decide

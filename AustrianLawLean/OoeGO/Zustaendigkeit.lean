@@ -42,6 +42,9 @@ haushaltsrechtlichen Bestimmungen in dieser Fassung sind nach den Übergangsbest
 erstmals für Maßnahmen des Haushaltsjahres 2020 anzuwenden. Die Funktionen antworten daher für frühere Tage als den 1. Jänner 2020 mit
 `none` (Lesart: die Wertgrenzen zählen zu den haushaltsrechtlichen Bestimmungen).
 
+Ab 1. Jänner 2027 (LGBl. Nr. 121/2026) gelten in § 56 Abs 2 Z 2, 3, 7, 8 und 13 und in § 58 Abs 2 Z 7 und 10 andere Wertgrenzen:
+`vergabe`, `foerderung`, `abschreibung` und `mahnklage` geben dann `none`, die neue Fassung steht in `OoeGO.Novelle2027`.
+
 ## Rechtsprechung
 
 Abgefragt am 30. Dezember 2026 (VwGH, Norm „GdO OÖ 1990“): § 56 sieben Rechtssätze, § 58 acht, § 59 zwei; gelesen die zu den
@@ -115,12 +118,16 @@ inductive Organ where
 /-- Erster Tag, für den die Wertgrenzen gerechnet werden (Haushaltsjahr 2020). -/
 def beginn : Datum := ⟨2020, 1, 1⟩
 
-/-- § 58 Abs 2 Z 7: Der Betrag liegt höchstens bei 0,05 % der Einzahlungen oder höchstens bei 2 000 Euro. -/
+/-- Ab diesem Tag gelten die Wertgrenzen der Oö. Gemeinderechts-Novelle 2026 (LGBl. Nr. 121/2026, Art VI Abs 1); dann gilt
+`OoeGO.Novelle2027`. -/
+def ende : Datum := ⟨2027, 1, 1⟩
+
+/-- § 58 Abs 2 Z 7: Der Betrag liegt höchstens bei 0,05 % der Einzahlungen oder höchstens bei 2 000 Euro. Ohne Stichtag: Fassung bis 31. Dezember 2026. -/
 def buergermeisterVergibt (einzahlungen betrag : Nat) : Bool :=
   decide (betrag * 2000 ≤ einzahlungen ∨ betrag ≤ 200000)
 
 /-- § 56 Abs 2 Z 2: höchstens 1 % der Einzahlungen und höchstens 100 000 Euro (die Untergrenze ergibt sich aus der Zuständigkeit
-des Bürgermeisters). -/
+des Bürgermeisters). Ohne Stichtag: Fassung bis 31. Dezember 2026. -/
 def imVorstandsRahmen (einzahlungen betrag : Nat) : Bool :=
   decide (betrag * 100 ≤ einzahlungen ∧ betrag ≤ 10000000)
 
@@ -131,30 +138,33 @@ sagt der Text nicht, wie sich Z 4 und Z 7 verhalten (`none`).
 Dienstleistungsauftrag? `betrag` ist der Gesamtbetrag, bei regelmäßig wiederkehrenden Vergaben der Jahresbetrag.
 `uebertragen`: eine Übertragungsverordnung nach § 43 Abs 3 betrifft das Vorhaben (dann entscheidet ihr Inhalt: `none`). -/
 def vergabe (einzahlungen betrag : Nat) (uebertragen : Bool) (laufend : Wertung) (stichtag : Datum) : Option Organ :=
-  if uebertragen || !Datum.le beginn stichtag || (laufend != .nein && !buergermeisterVergibt einzahlungen betrag) then none
+  if uebertragen || !Datum.le beginn stichtag || Datum.le ende stichtag || (laufend != .nein && !buergermeisterVergibt einzahlungen betrag) then none
   else some (if buergermeisterVergibt einzahlungen betrag then .buergermeister
     else if imVorstandsRahmen einzahlungen betrag then .vorstand else .gemeinderat)
 
 /-- § 56 Abs 2 Z 3: Obergrenze der Förderungen und Zuwendungen ohne Gegenleistung beim Vorstand: 0,05 % der Einzahlungen, jedenfalls
-bis 500 Euro, höchstens bis 2 000 Euro. -/
+bis 500 Euro, höchstens bis 2 000 Euro. Ohne Stichtag: Fassung bis 31. Dezember 2026. -/
 def imFoerderRahmen (einzahlungen betrag : Nat) : Bool :=
   decide ((betrag * 2000 ≤ einzahlungen ∨ betrag ≤ 50000) ∧ betrag ≤ 200000)
 
 /-- § 56 Abs 2 Z 3, § 43 Abs 1: Förderung im Einzelfall („jeweils“). -/
 def foerderung (einzahlungen betrag : Nat) (stichtag : Datum) : Option Organ :=
-  seit beginn stichtag (if imFoerderRahmen einzahlungen betrag then .vorstand else .gemeinderat)
+  if Datum.le ende stichtag then none
+  else seit beginn stichtag (if imFoerderRahmen einzahlungen betrag then .vorstand else .gemeinderat)
 
-/-- § 56 Abs 2 Z 7 und 8: höchstens 0,5 % der Einzahlungen, jedenfalls bis 5 000 Euro, höchstens bis 50 000 Euro. -/
+/-- § 56 Abs 2 Z 7 und 8: höchstens 0,5 % der Einzahlungen, jedenfalls bis 5 000 Euro, höchstens bis 50 000 Euro. Ohne Stichtag: Fassung bis 31. Dezember 2026. -/
 def imAbschreibungsRahmen (einzahlungen betrag : Nat) : Bool :=
   decide ((betrag * 200 ≤ einzahlungen ∨ betrag ≤ 500000) ∧ betrag ≤ 5000000)
 
 /-- § 56 Abs 2 Z 7 (privatrechtliche Forderungen) und Z 8 (Abgaben nach §§ 235, 236 BAO), § 43 Abs 1: Abschreibung im Einzelfall. -/
 def abschreibung (einzahlungen betrag : Nat) (stichtag : Datum) : Option Organ :=
-  seit beginn stichtag (if imAbschreibungsRahmen einzahlungen betrag then .vorstand else .gemeinderat)
+  if Datum.le ende stichtag then none
+  else seit beginn stichtag (if imAbschreibungsRahmen einzahlungen betrag then .vorstand else .gemeinderat)
 
 /-- § 56 Abs 2 Z 13, § 58 Abs 2 Z 10: Mahnklage. -/
 def mahnklage (betrag : Nat) (stichtag : Datum) : Option Organ :=
-  seit beginn stichtag (if betrag ≤ 200000 then .buergermeister else .vorstand)
+  if Datum.le ende stichtag then none
+  else seit beginn stichtag (if betrag ≤ 200000 then .buergermeister else .vorstand)
 
 /-- Die Stelle, um die es bei einem privatrechtlichen Dienstverhältnis geht (§ 56 Abs 2 Z 5 lit a bis c). -/
 inductive Stelle where
@@ -206,11 +216,12 @@ def vertretungsmacht (erklaerend : Organ) (art : Erklaerung) (intern : Organ) : 
 
 /-- Der Vorstand vergibt genau dann, wenn der Betrag über der Grenze des Bürgermeisters liegt und im Rahmen des § 56 Abs 2 Z 2
 bleibt. -/
-theorem vergabe_vorstand_gdw (v b : Nat) (s : Datum) (h : Datum.le beginn s = true) :
+theorem vergabe_vorstand_gdw (v b : Nat) (s : Datum) (h : Datum.le beginn s = true)
+    (h27 : Datum.le ende s = false) :
     vergabe v b false .nein s = some .vorstand ↔
       ¬(b * 2000 ≤ v ∨ b ≤ 200000) ∧ b * 100 ≤ v ∧ b ≤ 10000000 := by
   unfold vergabe buergermeisterVergibt imVorstandsRahmen
-  rw [h]
+  rw [h, h27]
   by_cases h1 : b * 2000 ≤ v ∨ b ≤ 200000
   · simp [h1]
   · by_cases h2 : b * 100 ≤ v ∧ b ≤ 10000000
@@ -218,14 +229,14 @@ theorem vergabe_vorstand_gdw (v b : Nat) (s : Datum) (h : Datum.le beginn s = tr
     · simp [h1, h2]
 
 /-- Einzahlungen von 3 Millionen Euro: Bürgermeister bis 2 000 €, Vorstand bis 30 000 €, darüber der Gemeinderat. -/
-example : vergabe 300000000 200000 false .nein ⟨2027, 1, 1⟩ = some .buergermeister ∧
-    vergabe 300000000 200001 false .nein ⟨2027, 1, 1⟩ = some .vorstand ∧
-    vergabe 300000000 3000000 false .nein ⟨2027, 1, 1⟩ = some .vorstand ∧
-    vergabe 300000000 3000001 false .nein ⟨2027, 1, 1⟩ = some .gemeinderat ∧
-    vergabe 300000000 3000001 true .nein ⟨2027, 1, 1⟩ = none ∧
+example : vergabe 300000000 200000 false .nein ⟨2026, 12, 31⟩ = some .buergermeister ∧
+    vergabe 300000000 200001 false .nein ⟨2026, 12, 31⟩ = some .vorstand ∧
+    vergabe 300000000 3000000 false .nein ⟨2026, 12, 31⟩ = some .vorstand ∧
+    vergabe 300000000 3000001 false .nein ⟨2026, 12, 31⟩ = some .gemeinderat ∧
+    vergabe 300000000 3000001 true .nein ⟨2026, 12, 31⟩ = none ∧
     vergabe 300000000 1 false .nein ⟨2019, 12, 31⟩ = none ∧
-    vergabe 300000000 200001 false .ja ⟨2027, 1, 1⟩ = none ∧
-    vergabe 300000000 200000 false .ja ⟨2027, 1, 1⟩ = some .buergermeister := by decide
+    vergabe 300000000 200001 false .ja ⟨2026, 12, 31⟩ = none ∧
+    vergabe 300000000 200000 false .ja ⟨2026, 12, 31⟩ = some .buergermeister := by decide
 
 /-- Bei Einzahlungen ab 200 Millionen Euro fällt kein Vergabebetrag mehr an den Vorstand: Was der Bürgermeister nicht vergeben darf,
 liegt über 100 000 €. -/
@@ -233,13 +244,15 @@ theorem vorstand_ohne_vergabe_ab_zweihundert_millionen (v b : Nat) (s : Datum) (
     vergabe v b false .nein s ≠ some .vorstand := by
   intro h
   by_cases hs : Datum.le beginn s = true
-  · have := (vergabe_vorstand_gdw v b s hs).1 h
-    omega
+  · by_cases he : Datum.le ende s = false
+    · have := (vergabe_vorstand_gdw v b s hs he).1 h
+      omega
+    · simp [vergabe, he] at h
   · simp [vergabe, hs] at h
 
 /-- Einzahlungen von 200 Millionen Euro: 100 000 € vergibt noch der Bürgermeister, ein Cent mehr geht an den Gemeinderat. -/
-example : vergabe 20000000000 10000000 false .nein ⟨2027, 1, 1⟩ = some .buergermeister ∧
-    vergabe 20000000000 10000001 false .nein ⟨2027, 1, 1⟩ = some .gemeinderat := by decide
+example : vergabe 20000000000 10000000 false .nein ⟨2026, 12, 31⟩ = some .buergermeister ∧
+    vergabe 20000000000 10000001 false .nein ⟨2026, 12, 31⟩ = some .gemeinderat := by decide
 
 /-- Die Fördergrenze des Vorstands: bis 500 € immer im Rahmen, über 2 000 € nie, gleich wie groß die Gemeinde ist. -/
 theorem foerderung_grenzen (v b : Nat) :
@@ -252,8 +265,8 @@ theorem foerderung_grenzen (v b : Nat) :
     exact decide_eq_false (by omega)
 
 /-- Einzahlungen von 2 Millionen Euro: 0,05 % sind 1 000 €. -/
-example : foerderung 200000000 100000 ⟨2027, 1, 1⟩ = some .vorstand ∧
-    foerderung 200000000 100001 ⟨2027, 1, 1⟩ = some .gemeinderat ∧
+example : foerderung 200000000 100000 ⟨2026, 12, 31⟩ = some .vorstand ∧
+    foerderung 200000000 100001 ⟨2026, 12, 31⟩ = some .gemeinderat ∧
     imFoerderRahmen 0 50000 = true ∧ imFoerderRahmen 100000000000 200001 = false := by decide
 
 /-- Die Abschreibungsgrenze: 5 000 € mindestens, 50 000 € höchstens, dazwischen 0,5 %. -/
@@ -267,15 +280,19 @@ theorem abschreibung_grenzen (v b : Nat) :
     exact decide_eq_false (by omega)
 
 /-- Einzahlungen von 3 Millionen Euro: 0,5 % sind 15 000 €. -/
-example : abschreibung 300000000 1500000 ⟨2027, 1, 1⟩ = some .vorstand ∧
-    abschreibung 300000000 1500001 ⟨2027, 1, 1⟩ = some .gemeinderat := by decide
+example : abschreibung 300000000 1500000 ⟨2026, 12, 31⟩ = some .vorstand ∧
+    abschreibung 300000000 1500001 ⟨2026, 12, 31⟩ = some .gemeinderat := by decide
 
 /-- Die Mahnklage hat genau eine Schwelle: bis einschließlich 2 000 € der Bürgermeister, darüber der Vorstand. -/
-theorem mahnklage_schwelle (b : Nat) (s : Datum) (h : Datum.le beginn s = true) :
+theorem mahnklage_schwelle (b : Nat) (s : Datum) (h : Datum.le beginn s = true) (h27 : Datum.le ende s = false) :
     mahnklage b s = some (if b ≤ 200000 then .buergermeister else .vorstand) := by
-  simp [mahnklage, seit, h]
+  simp [mahnklage, seit, h, h27]
 
-example : mahnklage 200000 ⟨2027, 1, 1⟩ = some .buergermeister ∧ mahnklage 200001 ⟨2027, 1, 1⟩ = some .vorstand := by decide
+example : mahnklage 200000 ⟨2026, 12, 31⟩ = some .buergermeister ∧ mahnklage 200001 ⟨2026, 12, 31⟩ = some .vorstand := by decide
+
+/-- Ab 1. Jänner 2027 antworten die Funktionen mit geänderten Wertgrenzen nicht mehr (LGBl. Nr. 121/2026). -/
+example : vergabe 300000000 200001 false .nein ⟨2027, 1, 1⟩ = none ∧ foerderung 200000000 100000 ⟨2027, 1, 1⟩ = none ∧
+    abschreibung 300000000 1500000 ⟨2027, 1, 1⟩ = none ∧ mahnklage 200000 ⟨2027, 1, 1⟩ = none := by decide
 
 /-- Aufnahme ab 1. März 2027: bis 31. Mai höchstens drei Monate, bis 1. Juni offen (Zählweise), bis 2. Juni länger; die Amtsleitung
 auf Dauer bestellt der Gemeinderat. -/

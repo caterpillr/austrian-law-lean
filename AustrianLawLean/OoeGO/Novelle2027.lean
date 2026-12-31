@@ -10,7 +10,7 @@ Keine Rechtsauskunft. Siehe README.
 Oö. Gemeinderechts-Novelle 2026, LGBl. Nr. 121/2026, kundgemacht am 31. Dezember 2026, Art I. Nach Art VI Abs 1 tritt das
 Landesgesetz mit Ablauf des Tages seiner Kundmachung in Kraft, also am 1. Jänner 2027. Jede Funktion bekommt den maßgeblichen Tag und
 rechnet davor die alte, danach die neue Fassung. Die alte Fassung steht in `OoeGO.Zustaendigkeit`, `OoeGO.Name` und `OoeGO.Haushalt`;
-die dortigen Funktionen kennen die Novelle nicht und gelten nur für Tage bis 31. Dezember 2026. Die neue Fassung ist im RIS noch nicht
+die dortigen Funktionen zu geänderten Wertgrenzen geben ab 1. Jänner 2027 `none`, ihre Hilfsfunktionen ohne Stichtag gelten für die Fassung bis 31. Dezember 2026. Die neue Fassung ist im RIS noch nicht
 konsolidiert; ihr Wortlaut steht hier *kursiv* nach dem Landesgesetzblatt. Die Gemeindeordnung gilt nicht für Linz, Wels und Steyr.
 
 Fassung bis 31. Dezember 2026 (RIS, Gesetzesnummer 10000288): § 16 (`LOO40019322`), § 41 (`LOO40001931`), § 56 (`LOO40027107`),
