@@ -1,0 +1,118 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000392",
+  "normen": [
+    {
+      "kurz": "Bgld GrStBefG 1995",
+      "gesetzesnummer": "10000392",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40027468",
+      "hash": "sha256:06fed83c0c63f7c33785a92907f33b2c9df593df010f587542b1e2fa4235d7a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldGrStBG/Befreiung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GrStBefG 1995",
+      "gesetzesnummer": "10000392",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LBG40027469",
+      "hash": "sha256:0064c41c3f5c11aaeeec97d7d4e84625972e8560ecb82ff985a26da90a6faa3d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldGrStBG/Befreiung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GrStBefG 1995",
+      "gesetzesnummer": "10000392",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40027470",
+      "hash": "sha256:1d296af1a6791c0adeddc015ab04e19bc528aeb41b21769a8b2250c1facabc95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldGrStBG/Befreiung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GrStBefG 1995",
+      "gesetzesnummer": "10000392",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG12005311",
+      "hash": "sha256:deb50343e3afad5eb37a2d6cc034747fd6cf3c2510ea41f76d6737736fdd9f94",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldGrStBG/Befreiung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GrStBefG 1995",
+      "gesetzesnummer": "10000392",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LBG40007684",
+      "hash": "sha256:1ef2bdd0415b84d2270c52a41bb6a8d251efa70ad8f749391ec6a5a5af7f92ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldGrStBG/Befreiung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GrStBefG 1995",
+      "gesetzesnummer": "10000392",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LBG12005313",
+      "hash": "sha256:cdb42d0c2fc59d709cbe72b6b1cf6a164210e73431bc829e8d1e3ecb6a94903e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldGrStBG/Befreiung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GrStBefG 1995",
+      "gesetzesnummer": "10000392",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LBG40027471",
+      "hash": "sha256:9ab49abb60e5777171c507d07aa350b88d68c8213a86a0fa3b98659d7ea28587",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldGrStBG/Befreiung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld GrStBefG 1995",
+      "gesetzesnummer": "10000392",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LBG40027472",
+      "hash": "sha256:b04b4e2a38d243b11a0d9e324ef80c38c19ae5bc43777853835129492b76fa56",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldGrStBG/Befreiung.lean"
+      ]
+    }
+  ]
+}

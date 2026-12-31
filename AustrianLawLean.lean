@@ -1405,6 +1405,7 @@ import AustrianLawLean.BgldGO.Mandate
 import AustrianLawLean.BgldGO.Sitzung
 import AustrianLawLean.BgldGO.Volksrechte
 import AustrianLawLean.BgldGO.Vorstand
+import AustrianLawLean.BgldGrStBG.Befreiung
 import AustrianLawLean.BgldGtVG.Vorsorge
 import AustrianLawLean.BgldGWO.Wahlrecht
 import AustrianLawLean.BgldGWO.Wahlvorschlag
@@ -2887,6 +2888,7 @@ import AustrianLawLean.Fragen.GmbH
 import AustrianLawLean.Fragen.GmbHGruendung
 import AustrianLawLean.Fragen.Grundrechte
 import AustrianLawLean.Fragen.Grundsteuer
+import AustrianLawLean.Fragen.GrundsteuerBefreiung
 import AustrianLawLean.Fragen.Grundstuecksteilung
 import AustrianLawLean.Fragen.Grundverkehr
 import AustrianLawLean.Fragen.Grundverkehr4
@@ -6243,6 +6245,7 @@ import AustrianLawLean.SKAG.Dienste
 import AustrianLawLean.SKAG.Gebuehren
 import AustrianLawLean.SKAG.Kostenbeitrag
 import AustrianLawLean.SKAG.Patient
+import AustrianLawLean.SlbgBautenGrStBG.Befreiung
 import AustrianLawLean.SlbgBJG.Zulassung
 import AustrianLawLean.SlbgFiakerG.Unternehmen
 import AustrianLawLean.SlbgTZG.Besamung
@@ -7923,6 +7926,7 @@ import AustrianLawLean.VKG.Karenz
 import AustrianLawLean.VKG.Meldungen
 import AustrianLawLean.VKrG.Verbraucherkredit
 import AustrianLawLean.VKrG.Vertragsform
+import AustrianLawLean.VlbgGrStBG.Befreiung
 import AustrianLawLean.VlbgLRH.Berichte
 import AustrianLawLean.VlbgLSG.Landessymbole
 import AustrianLawLean.VlbgLVB.Empfehlungen
