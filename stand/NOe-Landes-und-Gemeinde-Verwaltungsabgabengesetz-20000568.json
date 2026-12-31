@@ -15,9 +15,68 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean",
+        "AustrianLawLean/NoeGemeindeAbgabentarif/Berechnung.lean",
+        "AustrianLawLean/NoeGemeindeAbgabentarif/Tarif.lean",
+        "AustrianLawLean/NoeGemeindeAbgabentarif/Valorisierung.lean"
       ],
       "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ Landes- und Gemeinde-Verwaltungsabgabengesetz",
+      "gesetzesnummer": "20000568",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LNO40004112",
+      "hash": "sha256:fb44bef6e3f969fe48d4439de06c457cedfec1505102702fbb1cf0554d187ae3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NoeGemeindeAbgabentarif/Berechnung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ Landes- und Gemeinde-Verwaltungsabgabengesetz",
+      "gesetzesnummer": "20000568",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40004115",
+      "hash": "sha256:1dacd2852c7d694a6d08d48a11abd1624e273b05856cccb9a2a0409b504afb6f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NoeGemeindeAbgabentarif/Berechnung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ Landes- und Gemeinde-Verwaltungsabgabengesetz",
+      "gesetzesnummer": "20000568",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40004116",
+      "hash": "sha256:730291300657a6c4642326ed5511c0aaa254b2e88eed8a279e2e8abc0d10dad1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NoeGemeindeAbgabentarif/Berechnung.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ Landes- und Gemeinde-Verwaltungsabgabengesetz",
+      "gesetzesnummer": "20000568",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LNO40004119",
+      "hash": "sha256:7b460b20c8f807851190cfb5c948996c60f36433d92c61fe287ec5e70bd4e978",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Niederösterreich",
+      "dateien": [
+        "AustrianLawLean/NoeGemeindeAbgabentarif/Berechnung.lean"
+      ]
     }
   ]
 }

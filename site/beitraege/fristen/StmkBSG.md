@@ -1,0 +1,2 @@
+### Wahlen, Zivildienst, Gewerbe und Weiteres
+| Steiermark, Landes- oder Gemeindedienst: gegen die geplante Bestellung einer Sicherheitsvertrauensperson Einwände erheben (es muss eine andere Person bestellt werden, wenn mindestens die Hälfte der Bediensteten das rechtzeitig tut) | 4 Wochen | Information der Bediensteten | nicht sicher, früher handeln | Ihr Einwand zählt nicht mehr | [§ 9 Stmk. BSG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40003594/LST40003594.html) · [Modell](AustrianLawLean/StmkBSG/Einwand.lean) |

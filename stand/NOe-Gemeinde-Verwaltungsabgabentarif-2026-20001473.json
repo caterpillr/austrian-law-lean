@@ -15,7 +15,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
+        "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean",
+        "AustrianLawLean/NoeGemeindeAbgabentarif/Tarif.lean",
+        "AustrianLawLean/NoeGemeindeAbgabentarif/Totenbeschau.lean"
       ],
       "land": "Niederösterreich"
     }
