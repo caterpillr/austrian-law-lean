@@ -3151,7 +3151,10 @@
 | [`GSVG/Selbstversicherung.lean`](AustrianLawLean/GSVG/Selbstversicherung.lean) | §§ 14a bis 14h GSVG, VwGH Ra 2025/08/0025, Ra 2024/08/0008 | `vorsorge_verhindert`, `beitragssatz_wie_27`, `selbstversicherung_ende`, `bgl_deckel` |
 | [`GSVG/Sozialhilfeersatz.lean`](AustrianLawLean/GSVG/Sozialhilfeersatz.lean) | §§ 184 bis 189 GSVG | `gsvg_heim_mindestens_ein_fuenftel` |
 | [`GSVG/TraegerBeziehungen.lean`](AustrianLawLean/GSVG/TraegerBeziehungen.lean) | §§ 171a, 178 bis 183, 189a bis 189d GSVG | `gsvg_wochen_aufteilung` |
+| [`GSVG/UebergangAlter.lean`](AustrianLawLean/GSVG/UebergangAlter.lean) | §§ 259, 281, 286, 298, 306 GSVG, OGH RS0089482 | `schwerarbeit_braucht_betrieb`, `regelalterFrau306_apg`, `altes_recht_1993_beispiele` |
+| [`GSVG/UebergangLeistung.lean`](AustrianLawLean/GSVG/UebergangLeistung.lean) | §§ 251 bis 306 GSVG | `anrechnung_266`, `kinderzuschuss_259_beispiele`, `witwen_304_grenze` |
 | [`GSVG/UebergangPension.lean`](AustrianLawLean/GSVG/UebergangPension.lean) | §§ 238 bis 245, 247 GSVG | `gsvg_altleistung_bleibt`, `gsvg_antrag_ab_monatserstem` |
+| [`GSVG/UebergangPflicht.lean`](AustrianLawLean/GSVG/UebergangPflicht.lean) | §§ 273, 274, 276, 291, 306 GSVG, VwGH Ro 2014/08/0059, Ra 2021/08/0085 | `kommanditist_stichtag`, `pension_aendert_nichts_273`, `kvVertrag_beispiele` |
 | [`GSVG/UebergangVersicherung.lean`](AustrianLawLean/GSVG/UebergangVersicherung.lean) | §§ 232 bis 237, 246, 248, 249 GSVG | `gsvg_ausscheiden_quartal`, `gsvg_vereinbarung_unwirksam` |
 | [`GSVG/Verfahren.lean`](AustrianLawLean/GSVG/Verfahren.lean) | §§ 194 bis 194b GSVG, §§ 361, 362, 367 ASVG (Fassung 2013), § 414 ASVG | `gsvg_kein_senat`, `gsvg_sperre_ohne_ausnahmen` |
 | [`GuetbefG/Gueltigkeitsdauer.lean`](AustrianLawLean/GuetbefG/Gueltigkeitsdauer.lean) | §§ 5 Abs 1a, 7a Abs 2 und 5, 7b Abs 2, 26 Abs 12 GütbefG | `nachweis_alte_konzession_lesarten`, `befristung_jahrestag` |
