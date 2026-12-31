@@ -13,7 +13,7 @@ Was die Antworten bedeuten, legt jeder Baum für sein Land fest.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Gemeinsame Fragen der Bäume zum Grunderwerb | `wasFrage_wert`
+-- Modultabelle: Gemeinsame Fragen der Bäume zum Grunderwerb | `wasFrage_wert`, `frageAusnahme_offen`, `frageSicher_offen`
 
 set_option autoImplicit false
 
@@ -57,10 +57,16 @@ structure Lage where
   unbebaut : Wertung := .offen
   /-- Ausnahme von der Erklärung oder Anzeige. -/
   erkl : Wertung := .offen
+  /-- Ausnahme als Miteigentümer. -/
+  miteigentum : Wertung := .offen
+  /-- Ausnahme nach Scheidung oder Trennung. -/
+  trennung : Wertung := .offen
+  /-- Ausnahme für kleine Flächen. -/
+  klein : Wertung := .offen
 
 /-- Die ruhige Lage: jede Frage mit ‚nein‘ beantwortet. Die Beispiele ändern davon einzelne Antworten. -/
 def leer : Lage :=
-  { miete := .nein, ausl := .nein, gemeinsam := .nein, lf := .nein, bau := .nein, ort := .nein, nahe := .nein, sonst := .nein, freizeit := .nein, unbebaut := .nein, erkl := .nein }
+  { miete := .nein, ausl := .nein, gemeinsam := .nein, lf := .nein, bau := .nein, ort := .nein, nahe := .nein, sonst := .nein, freizeit := .nein, unbebaut := .nein, erkl := .nein, miteigentum := .nein, trennung := .nein, klein := .nein }
 
 /-- Was das Ergebnis verlangt. -/
 inductive Folge where
@@ -94,5 +100,27 @@ theorem wasFrage_wert {B : Type} (nor url : String) (e r m x u : Baum Lage B) (l
       | .erben => auswerten l x
       | .unklar => auswerten l u := by
   cases h : l.was <;> simp [wasFrage, auswerten, h] <;> rfl
+
+/-- Eine Frage mit den gezeichneten Antworten ‚ja‘, ‚nein‘ und ‚weiß nicht‘. -/
+def frageSicher {B : Type} (id text : String) (wert : Lage → Wertung) (nor url : String) (ja nein weissNicht : Baum Lage B) : Baum Lage B :=
+  .frage { id, text, nor, url, zahl := 3
+           antwort := fun i => if i = 0 then "ja" else if i = 1 then "nein" else "weiß nicht"
+           wert := fun l => stelle (wert l) } (drei ja nein weissNicht)
+
+/-- Eine Frage nach einer Ausnahme: Nur ‚ja‘ führt zu ihr, ‚weiß nicht‘ zählt wie ‚nein‘. Die Überschrift des Bildes sagt das. -/
+def frageAusnahme {B : Type} (id text : String) (wert : Lage → Wertung) (nor url : String) (ja nein : Baum Lage B) : Baum Lage B :=
+  .frage { id, text, nor, url, zahl := 2
+           antwort := fun i => if i = 0 then "ja" else "nein"
+           wert := fun l => if wert l = .ja then 0 else 1 } fun i => if i = 0 then ja else nein
+
+/-- **Satz:** Eine unbeantwortete Ausnahmefrage führt in den Nein-Ast. -/
+theorem frageAusnahme_offen {B : Type} (id text : String) (wert : Lage → Wertung) (nor url : String) (j n : Baum Lage B) (l : Lage) (h : wert l ≠ .ja) :
+    auswerten l (frageAusnahme id text wert nor url j n) = auswerten l n := by
+  simp [frageAusnahme, auswerten, h]
+
+/-- **Satz:** ‚Weiß nicht‘ führt in den dritten Ast. -/
+theorem frageSicher_offen {B : Type} (id text : String) (wert : Lage → Wertung) (nor url : String) (j n u : Baum Lage B) (l : Lage) (h : wert l = .offen) :
+    auswerten l (frageSicher id text wert nor url j n u) = auswerten l u := by
+  simp [frageSicher, auswerten, h, stelle, drei]
 
 end AustrianLawLean.Grundlagen.Grunderwerb
