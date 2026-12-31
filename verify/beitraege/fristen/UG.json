@@ -9,11 +9,11 @@
    "id": "einsichtAufnahmeverfahren"
   },
   {
-   "summe": "a1908e2b76",
+   "summe": "e9c0b1a5f4",
    "id": "pruefungAufhebung"
   },
   {
-   "summe": "de151da011",
+   "summe": "454630ed7a",
    "id": "einsichtBeurteilung"
   }
  ],
@@ -23,8 +23,12 @@
    "satz": "ug_universitaet_stichtage"
   },
   {
-   "summe": "a090a2e95c",
+   "summe": "7d01e87279",
    "satz": "ug_studienbeitrag_stichtage"
+  },
+  {
+   "summe": "a340d376b0",
+   "satz": "ug_praktikum_zwei_wochen"
   }
  ]
 }

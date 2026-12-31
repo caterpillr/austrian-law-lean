@@ -336,6 +336,7 @@ theorem einsicht_sechs_monate_frist :
 /-- Beispiele zur Vier-Wochen-Frist: Bekanntgabe Montag 1. März 2027, der 28. Tag ist Montag 29. März (Ostermontag,
     deshalb bis 30. März offen). -/
 example :
+    antragFrist ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = .ja ∧
     antragFrist ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 29⟩ = .ja ∧
     antragFrist ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 30⟩ = .offen ∧
     antragFrist ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ = .nein ∧

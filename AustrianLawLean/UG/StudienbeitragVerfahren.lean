@@ -46,6 +46,10 @@ VwGH, Rechtssatz (31. Dezember 2026): RS 2011/10/0179 (9. 12. 2013) sieht die Fr
 nach § 2b Abs 3 StubeiV 2004 (Vorgängerverordnung) als materiellrechtlich an. Auf die heutige Verordnung ist das nicht
 ohne Weiteres übertragen (siehe Annahmen).
 
+BVwG (Volltext): Die Fristen für Erlass und Rückerstattung des Studienbeitrages sind materiell-rechtliche
+Ausschlussfristen (W203 2182146-1 vom 17. 1. 2018, ebenfalls zur Verordnung 2004). Dass die Erlassgründe des § 92 Abs 1
+wegen „insbesondere“ nur beispielhaft aufgezählt sind, sagt W203 2257092-1 vom 10. 8. 2023.
+
 ## Spannungen
 
 * **Stichtag der Beurlaubung:** § 92 Abs 5 Satz 2 UG verlangt für die Rückerstattung nur, dass die Beurlaubung mehr
