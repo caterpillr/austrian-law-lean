@@ -31,7 +31,8 @@ Suche nach dem Titel des Gesetzes (Vwgh, Lvwg, Vfgh, Justiz): kein Rechtssatz ge
 * Eine Aaskrähe, die am 31. Juli erlegt wird, liegt außerhalb des Eingriffszeitraums; am 1. August liegt sie innerhalb
   (`eingriff_31_juli`, `eingriff_1_august`). Am 15. März ja, am 16. März nein (`eingriff_15_maerz`, `eingriff_16_maerz`).
 * Sind 3 500 Aaskrähen erlegt, ist die nächste Erlegung unzulässig; bei 3 499 ist die 3 500. noch zulässig
-  (`erlegung_3499`, `erlegung_3500`). Für Elstern gilt 500 (`elster_500`).
+  (`erlegung_3499`, `erlegung_3500`). Für Elstern gilt 500 (`elster_500`). Eine Verordnung nach § 7 setzt die Grenze herab, und
+  die Erlegungsprüfung liest die herabgesetzte Grenze (`verordnung_senkt`).
 * Ist das Kontingent einmal erfüllt, bleibt jede weitere Erlegung desselben Kalenderjahres unzulässig (`kontingent_erfuellt_bleibt`).
 * Eine Lebendfalle ohne Bescheid ist nicht zulässig; mit Bescheid ist sie es nur für die beiden genannten Fallenarten
   (`falle_ohne_bescheid`, `falle_andere`).
@@ -64,7 +65,9 @@ Nicht modelliert: § 1, § 3 Abs 4 und 5, § 4 Abs 2, § 5 Abs 1 (Eintrag), § 6
 
 -/
 
-namespace AustrianLawLean.BgldKraehenG-- Modultabelle: §§ 2 bis 8 Burgenländisches Krähenvögelgesetz 2024 (Gesetzesnummer 20001469) | `imEingriffszeitraum`, `kontingent_erfuellt_bleibt`, `strafe_abs2`
+namespace AustrianLawLean.BgldKraehenG
+
+-- Modultabelle: §§ 2 bis 8 Burgenländisches Krähenvögelgesetz 2024 (Gesetzesnummer 20001469) | `imEingriffszeitraum`, `kontingent_erfuellt_bleibt`, `strafe_abs2`
 
 
 open AustrianLawLean.Grundlagen
@@ -103,12 +106,12 @@ def hoechstzahlAktuell (art : Art) (verordnung : Option Nat) : Nat :=
 
 /-- § 5 Abs 2: Vor jeder beabsichtigten Erlegung muss das Kontingent noch nicht erfüllt sein. Die Zahl ist die im
     Kalenderjahr der Erlegung bisher eingetragene Anzahl (Lesart zu § 2 Abs 3). -/
-def erlegungZulaessig (art : Art) (erlegtBisher : Nat) : Bool :=
-  decide (erlegtBisher < hoechstzahl art)
+def erlegungZulaessig (art : Art) (verordnung : Option Nat) (erlegtBisher : Nat) : Bool :=
+  decide (erlegtBisher < hoechstzahlAktuell art verordnung)
 
 /-- Eine Erlegung, die bei erfüllter Höchstzahl geschieht (§ 8 Abs 2 Tatbestand), ist nicht mehr zulässig. -/
-def erfuelltBeiErlegung (art : Art) (erlegtBisher : Nat) : Bool :=
-  !erlegungZulaessig art erlegtBisher
+def erfuelltBeiErlegung (art : Art) (verordnung : Option Nat) (erlegtBisher : Nat) : Bool :=
+  !erlegungZulaessig art verordnung erlegtBisher
 
 /-- Die Fallenart nach § 3 Abs 3: Lebendfallen mit Ausnahmebescheid oder andere. -/
 inductive Fallenart where
@@ -168,8 +171,8 @@ def strafe_abs2 : Nat × Nat := (36000, 360000)
 
 /-- Die beiden Strafrahmen, wenn eine Erlegung bei erfüllter Höchstzahl ohne Eintrag geschieht (Lesart: der Text sagt nicht,
     welche Norm vorgeht). Die Rahmen werden nebeneinander genannt, nicht gewählt. -/
-def strafenBeiErfuellterHoechstzahl (art : Art) (erlegtBisher : Nat) : Option (Nat × Nat × Nat) :=
-  if erfuelltBeiErlegung art erlegtBisher then some (strafe_abs2.1, strafe_abs2.2, strafe_abs1_maximum) else none
+def strafenBeiErfuellterHoechstzahl (art : Art) (verordnung : Option Nat) (erlegtBisher : Nat) : Option (Nat × Nat × Nat) :=
+  if erfuelltBeiErlegung art verordnung erlegtBisher then some (strafe_abs2.1, strafe_abs2.2, strafe_abs1_maximum) else none
 
 /-! ## Sätze -/
 
@@ -189,19 +192,22 @@ theorem eingriff_16_maerz : imEingriffszeitraum ⟨2027, 3, 16⟩ = false := by 
 theorem eingriff_jahreswechsel : imEingriffszeitraum ⟨2027, 1, 1⟩ = true := by decide
 
 /-- Bei 3 499 bisher erlegten Aaskrähen darf noch eine erlegt werden (die 3 500.). -/
-theorem erlegung_3499 : erlegungZulaessig .aaskraehe 3499 = true := by decide
+theorem erlegung_3499 : erlegungZulaessig .aaskraehe none 3499 = true := by decide
 
 /-- Bei 3 500 bisher erlegten Aaskrähen ist die nächste Erlegung unzulässig: das Kontingent ist erfüllt. -/
-theorem erlegung_3500 : erlegungZulaessig .aaskraehe 3500 = false := by decide
+theorem erlegung_3500 : erlegungZulaessig .aaskraehe none 3500 = false := by decide
+
+/-- § 7: Eine Verordnung auf 3 000 setzt die Grenze herab; ab 3 000 bisher erlegten ist die nächste Erlegung unzulässig. -/
+theorem verordnung_senkt : erlegungZulaessig .aaskraehe (some 3000) 3000 = false := by decide
 
 /-- Elstern: bei 500 bisher erlegten ist das Kontingent erfüllt. -/
-theorem elster_500 : erlegungZulaessig .elster 500 = false := by decide
+theorem elster_500 : erlegungZulaessig .elster none 500 = false := by decide
 
 /-- Ist das Kontingent erfüllt, bleibt jede weitere Erlegung unzulässig. -/
-theorem kontingent_erfuellt_bleibt (art : Art) (n m : Nat) (h : hoechstzahl art ≤ n) (hm : n ≤ m) :
-    erlegungZulaessig art m = false := by
+theorem kontingent_erfuellt_bleibt (art : Art) (v : Option Nat) (n m : Nat) (h : hoechstzahlAktuell art v ≤ n) (hm : n ≤ m) :
+    erlegungZulaessig art v m = false := by
   unfold erlegungZulaessig
-  have hn : ¬ (m < hoechstzahl art) := by omega
+  have hn : ¬ (m < hoechstzahlAktuell art v) := by omega
   simp [hn]
 
 /-- Eine Verordnung nach § 7 kann die Höchstzahl nicht über die gesetzliche setzen. -/
@@ -224,10 +230,10 @@ theorem netz_verboten : methodeZulaessig .netz = nein := rfl
 theorem strafe_abs2_rahmen : strafe_abs2 = (36000, 360000) := rfl
 
 /-- Für eine Erlegung bei erfüllter Höchstzahl nennt das Modell beide Rahmen, und zwar beide. -/
-theorem strafen_beide_genannt (art : Art) (n : Nat) (h : hoechstzahl art ≤ n) :
-    strafenBeiErfuellterHoechstzahl art n = some (strafe_abs2.1, strafe_abs2.2, strafe_abs1_maximum) := by
+theorem strafen_beide_genannt (art : Art) (v : Option Nat) (n : Nat) (h : hoechstzahlAktuell art v ≤ n) :
+    strafenBeiErfuellterHoechstzahl art v n = some (strafe_abs2.1, strafe_abs2.2, strafe_abs1_maximum) := by
   unfold strafenBeiErfuellterHoechstzahl erfuelltBeiErlegung erlegungZulaessig
-  have hn : ¬ (n < hoechstzahl art) := by omega
+  have hn : ¬ (n < hoechstzahlAktuell art v) := by omega
   simp [hn]
 
 end AustrianLawLean.BgldKraehenG

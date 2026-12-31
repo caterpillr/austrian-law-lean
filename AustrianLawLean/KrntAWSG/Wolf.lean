@@ -77,7 +77,9 @@ Nicht modelliert: § 1, § 2, § 3, § 4 Abs 3, § 5 Abs 3 bis 5, § 6 Abs 1 (nu
 
 -/
 
-namespace AustrianLawLean.KrntAWSG-- Modultabelle: §§ 4 bis 8 und § 10 K-AWSG (Gesetzesnummer 20000931) | `frist_29_offen`, `vorhaltung_25`, `vergraemung_schuss_ohne_jagdkarte`
+namespace AustrianLawLean.KrntAWSG
+
+-- Modultabelle: §§ 4 bis 8 und § 10 K-AWSG (Gesetzesnummer 20000931) | `frist_29_offen`, `vorhaltung_25`, `vergraemung_schuss_ohne_jagdkarte`
 
 
 open AustrianLawLean.Grundlagen
@@ -96,11 +98,12 @@ def fristEnde (ereignis : Datum) : Datum := Datum.plusTage ereignis 28
 /-- § 5 Abs 1 Z 2 lit a, offene Lesart: innerhalb der Frist `ja`; am Tag nach dem rechnerischen Ende `offen` (Verschiebung
     nicht festgelegt); danach ebenfalls `offen`, weil auch eine längere Verschiebung denkbar ist. -/
 def innerhalbVierWochen (ereignis entnahme : Datum) : Wertung :=
-  if Datum.le entnahme (fristEnde ereignis) then ja else offen
+  if Datum.lt entnahme ereignis then nein
+  else if Datum.le entnahme (fristEnde ereignis) then ja else offen
 
-/-- Harte Lesart (keine Verschiebung): innerhalb der Frist wahr, danach falsch. -/
+/-- Harte Lesart (keine Verschiebung): nach dem Ereignis und innerhalb der Frist wahr, sonst falsch. -/
 def innerhalbVierWochenHart (ereignis entnahme : Datum) : Bool :=
-  Datum.le entnahme (fristEnde ereignis)
+  Datum.le ereignis entnahme && Datum.le entnahme (fristEnde ereignis)
 
 /-- Vermutung des § 6 Abs 2 Z 2 für Almschutzgebiete: fehlt eine andere Lösung? Ist sie nachweislich vorhanden (`ja`), gilt die
     Vermutung nicht; sonst (`nein` oder `offen`) bleibt sie bestehen. In Almschutzgebieten ergibt das `ja`, außer bei `ja`. -/
@@ -134,10 +137,10 @@ def verstaendigungZulaessig (wolfVerursacht almschutzgebiet : Bool) (andereLoesu
     (populationGuenstig geeignet : Wertung) : Wertung :=
   und (ofBool wolfVerursacht) (und (keineAndereLoesung almschutzgebiet andereLoesung) (und populationGuenstig geeignet))
 
-/-- § 6 Abs 3 Z 1 und 2: Bekanntmachung auf der Homepage (Wegfall der Erlaubnis), wenn feststeht, dass kein weiterer Schadwolf
-    beteiligt war, oder neue Umstände die Verständigung unzulässig machen. -/
-def bekanntmachungLiegtVor (keinWeitererSchadwolf neueUmstaende : Wertung) : Wertung :=
-  oder keinWeitererSchadwolf neueUmstaende
+/-- § 6 Abs 3 Z 1 und 2: Bekanntmachung auf der Homepage (Wegfall der Erlaubnis). Die Bekanntmachung muss veröffentlicht sein
+    (`veroeffentlicht`) und sich auf einen der Gründe stützen: feststehend kein weiterer Schadwolf, oder neue Umstände. -/
+def bekanntmachungLiegtVor (veroeffentlicht keinWeitererSchadwolf neueUmstaende : Wertung) : Wertung :=
+  und veroeffentlicht (oder keinWeitererSchadwolf neueUmstaende)
 
 /-- § 6 Abs 7 Satz 3: Eine Verständigung gilt mit dem Aktenvermerk als bewirkt; der Empfang ist unerheblich, daher kein Parameter. -/
 def verstaendigt (aktenvermerk : Wertung) : Wertung := aktenvermerk
@@ -169,18 +172,22 @@ def gesetzGilt (stichtag : Datum) : Bool := gilt stichtag
 /-- Am 28. Tag nach einem Schadensereignis ist die Entnahme innerhalb der Frist. -/
 theorem frist_28_ja : innerhalbVierWochen ⟨2026, 6, 1⟩ ⟨2026, 6, 29⟩ = ja := by decide
 
+/-- Vor dem Schadensereignis ist die Entnahme nie innerhalb der Frist (§ 5 Abs 1 Z 2: „nach Eintritt eines Schadensereignisses“). -/
+theorem frist_vor_ereignis : innerhalbVierWochen ⟨2026, 6, 1⟩ ⟨2026, 5, 31⟩ = nein := by decide
+
 /-- Am 29. Tag ist die Entnahme nach der offenen Lesart `offen`. -/
 theorem frist_29_offen : innerhalbVierWochen ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ = offen := by decide
 
 /-- Nach der harten Lesart ist die Entnahme am 29. Tag nicht mehr innerhalb der Frist. -/
 theorem frist_hart_29 : innerhalbVierWochenHart ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ = false := by decide
 
-/-- Die offene Lesart verneint nie: wo die harte Lesart `false` gibt, ist das Ergebnis `offen`, nie `nein`. -/
-theorem frist_offen_nie_nein (e n : Datum) (h : Datum.le n (fristEnde e) = false) :
+/-- Die offene Lesart verneint nach dem Ereignis nie: wo die harte Lesart `false` gibt, ist das Ergebnis `offen`, nie `nein`. -/
+theorem frist_offen_nie_nein (e n : Datum) (hvor : Datum.lt n e = false) (h : Datum.le n (fristEnde e) = false) :
     innerhalbVierWochen e n = offen := by
   unfold innerhalbVierWochen
+  have hv : ¬ (Datum.lt n e = true) := by simp [hvor]
   have hle : ¬ (Datum.le n (fristEnde e) = true) := by simp [h]
-  simp [hle]
+  simp [hv, hle]
 
 /-- Ein Jagdgebiet in 10 000 m Entfernung liegt noch im Umkreis (Grenze eingeschlossen; Lesart). -/
 theorem umgebung_10000 : inUmgebung false 10000 = true := by decide
@@ -209,6 +216,9 @@ theorem ausserhalb_offen : keineAndereLoesung false offen = offen := rfl
 
 /-- Ein Aktenvermerk genügt für die Verständigung. -/
 theorem verstaendigung_aktenvermerk : verstaendigt ja = ja := rfl
+
+/-- Eine Bekanntmachung, die nicht veröffentlicht ist, hebt die Erlaubnis nicht auf, auch wenn ihr Grund feststeht. -/
+theorem unveroeffentlicht_keine_aufhebung : bekanntmachungLiegtVor nein ja nein = nein := rfl
 
 /-- Die Vergrämung mit einer Schusswaffe ist ohne Jagdkarte nicht erlaubt. -/
 theorem vergraemung_schuss_ohne_jagdkarte : vergraemungErlaubt ja nein (.schuss nein) = nein := rfl
