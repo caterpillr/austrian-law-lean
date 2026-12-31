@@ -140,6 +140,7 @@ import AustrianLawLean.StbG.DiagrammVerleihung
 import AustrianLawLean.StbG.DiagrammVerlust
 import AustrianLawLean.ZDG.DiagrammZivildienst
 import AustrianLawLean.WEG.DiagrammBeschluss
+import AustrianLawLean.MeldeG.DiagrammMeldepflicht
 
 /-!
 # Schreibt die DOT-Dateien der Beispiele (AP 200)
@@ -567,6 +568,14 @@ def beispiele : List (String × Diagramm) :=
     ("weg-beschluss-anschlag", WEG.DiagrammBeschluss.diagramm2),
     ("weg-beschluss-fehler", WEG.DiagrammBeschluss.diagramm3),
     ("weg-beschluss-aufheben", WEG.DiagrammBeschluss.diagramm4),
+    ("melden-ob", MeldeG.DiagrammMeldepflicht.diagramm1),
+    ("melden-hotel", MeldeG.DiagrammMeldepflicht.diagramm2),
+    ("melden-ausnahmen", MeldeG.DiagrammMeldepflicht.diagramm3),
+    ("melden-frist", MeldeG.DiagrammMeldepflicht.diagramm4),
+    ("melden-abmelden", MeldeG.DiagrammMeldepflicht.diagramm5),
+    ("melden-wer", MeldeG.DiagrammMeldepflicht.diagramm6),
+    ("melden-vertretung", MeldeG.DiagrammMeldepflicht.diagramm7),
+    ("melden-wohnsitz", MeldeG.DiagrammMeldepflicht.diagramm8),
     ("betrieb-neu", GewO.DiagrammBetriebsanlage.diagramm1),
     ("betrieb-uebernehmen", GewO.DiagrammBetriebsanlage.diagramm2),
     ("betrieb-aendern", GewO.DiagrammBetriebsanlage.diagramm2b),

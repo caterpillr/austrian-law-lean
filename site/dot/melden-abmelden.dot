@@ -1,0 +1,18 @@
+digraph "Bild 5: Abmelden und Ummelden" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Bild 5: Abmelden und Ummelden"; labelloc=t; fontname="Helvetica";
+  "was" [label="Was ist passiert?", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.abmeldungRechtzeitig", tooltip="Was ist passiert?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40257118/NOR40257118.html", fillcolor="#dbe9f7"];
+  "hwa" [label="Melden Sie gleichzeitig\neinen neuen Hauptwohnsitz\nan?", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.umzugErfuellt", tooltip="Melden Sie gleichzeitig einen neuen Hauptwohnsitz an?", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40257117/NOR40257117.html", fillcolor="#f2f2f2"];
+  "abmu" [label="Mit der neuen Anmeldung\ngleich abmelden, spätestens\ndrei Tage nach dem Auszug.", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.umzugErfuellt", tooltip="Mit der neuen Anmeldung gleich abmelden, spätestens drei Tage nach dem Auszug.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40257117/NOR40257117.html", fillcolor="#d0d0d0", peripheries=2];
+  "abm" [label="Abmelden: drei Tage vor bis\ndrei Tage nach dem Auszug,\nbei jedem Meldeamt.", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.abmeldungRechtzeitig", tooltip="Abmelden: drei Tage vor bis drei Tage nach dem Auszug, bei jedem Meldeamt.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40257118/NOR40257118.html", fillcolor="#d0d0d0", peripheries=2];
+  "umm" [label="Ummelden binnen eines\nMonats ab der Änderung.\nEndet er an Sa, So oder\nFeiertag: besser vorher.", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.ummeldungQualitaetRechtzeitig", tooltip="Ummelden binnen eines Monats ab der Änderung. Endet er an Sa, So oder Feiertag: besser vorher.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40257120/NOR40257120.html", fillcolor="#d0d0d0", peripheries=2];
+  "wasoffen" [label="Offen: Fragen Sie beim\nMeldeamt. An- und Abmeldung\nhaben drei Tage, die\nUmmeldung einen Monat.", URL="docs/AustrianLawLean/MeldeG/Meldepflicht.html#AustrianLawLean.MeldeG.Meldepflicht.umzugErfuellt", tooltip="Offen: Fragen Sie beim Meldeamt. An- und Abmeldung haben drei Tage, die Ummeldung einen Monat.", ris="https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40257117/NOR40257117.html", fillcolor="#d0d0d0", peripheries=2];
+  "was" -> "hwa" [label="ich bin ausgezogen\noder ziehe aus"];
+  "hwa" -> "abmu" [label="ja"];
+  "hwa" -> "abm" [label="nein"];
+  "hwa" -> "abmu" [label="unklar"];
+  "was" -> "umm" [label="Haupt- und Neben-\nwohnsitz getauscht"];
+  "was" -> "wasoffen" [label="weiß nicht"];
+}

@@ -433,6 +433,7 @@ DIAGRAMM_SEITEN = [
     ("site/wahlkarte-diagramm.md", "diagramme/wahlkarte.html"),
     ("site/demonstration-diagramm.md", "diagramme/demonstration.html"),
     ("site/weg-beschluss-diagramm.md", "diagramme/weg-beschluss.html"),
+    ("site/meldepflicht-diagramm.md", "diagramme/meldepflicht.html"),
 ]
 # Unterseiten unter „Verwandte Projekte“ (je Projekt oder Gruppe eine Seite): (Quelle, Ausgabe). Navigation „Verwandte Projekte“.
 VERWANDTE_SEITEN = [

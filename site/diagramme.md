@@ -15,7 +15,7 @@ Mit ein paar Fragen kommen Sie zum Ergebnis, etwa zu Arbeit, Führerschein oder 
   <a class="entry-card" href="diagramme/kaufen.html"><b>Kaufen und reklamieren</b><span>Mangelhafte Ware, Rücktritt bei Online- und Haustürkauf, Lieferung, die nicht kommt oder kaputt ist.</span></a>
   <a class="entry-card" href="diagramme/miete.html"><b>Mietwohnung</b><span>Kündigung, Befristung, Miethöhe, Ablöse, Schimmel, Nachfolge, Umbau, Kurzzeitvermietung, Eigentümerbeschluss.</span></a>
   <a class="entry-card" href="diagramme/sozialversicherung.html"><b>Sozialversicherung</b><span>Arbeitsunfall, Krankengeld, Invalidität, Witwenpension, nicht angemeldet.</span></a>
-  <a class="entry-card" href="diagramme/trennung.html"><b>Kind, Trennung, Unterhalt</b><span>Kinderbetreuungsgeld, Unterhaltsvorschuss, Scheidung, Obsorge und Kontakt.</span></a>
+  <a class="entry-card" href="diagramme/trennung.html"><b>Kind, Trennung, Unterhalt</b><span>Kinderbetreuungsgeld, Unterhaltsvorschuss, Scheidung, Obsorge und Kontakt, Meldezettel.</span></a>
   <a class="entry-card" href="diagramme/pflege.html"><b>Pflege und Vorsorge</b><span>Pflegegeld, Vertretung, Heim und Spital, Pflege durch Angehörige.</span></a>
   <a class="entry-card" href="diagramme/aufenthalt.html"><b>Aufenthalt, Staatsbürgerschaft, Wehrdienst</b><span>Staatsbürgerschaft bekommen oder verlieren, Zivildienst und Aufschub.</span></a>
   <a class="entry-card" href="diagramme/schule.html"><b>Schule und Studium</b><span>Nicht genügend, Studienbeihilfe, Studienbeitrag.</span></a>
