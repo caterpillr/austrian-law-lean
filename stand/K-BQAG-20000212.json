@@ -44,6 +44,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/KBQAG/Dienstleistung.lean",
         "AustrianLawLean/KBQAG/Fristen.lean"
       ]
     },
@@ -59,6 +60,160 @@
       "hash_stand": "2026-12-29",
       "dateien": [
         "AustrianLawLean/KBQAG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "K-BQAG",
+      "gesetzesnummer": "20000212",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT40015065",
+      "hash": "sha256:133f855b7802fa6d5d218a1d16765709ba7c613f711761f76c3d4580f4ea8760",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KBQAG/Dienstleistung.lean"
+      ]
+    },
+    {
+      "kurz": "K-BQAG",
+      "gesetzesnummer": "20000212",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40010604",
+      "hash": "sha256:482419609c817110ef2ba502c9b3c0c51da9e8c75fd6848dfa6b13cbc5984788",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KBQAG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "K-BQAG",
+      "gesetzesnummer": "20000212",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40010605",
+      "hash": "sha256:42e5fb1fe7853fe8ddf430e5338bd0fd5f2ecd9a24372e08a34b557208255899",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KBQAG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "K-BQAG",
+      "gesetzesnummer": "20000212",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40005313",
+      "hash": "sha256:77d88d2cad2ea2866758f9005c07ac2aeee163315bf2fb8fc7419683111ca140",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KBQAG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "K-BQAG",
+      "gesetzesnummer": "20000212",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40005314",
+      "hash": "sha256:e4ce69d3b6baa47836c110401230bedd5235e72eb0608bc5d372b7f8fc758aa5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KBQAG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "K-BQAG",
+      "gesetzesnummer": "20000212",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LKT40010607",
+      "hash": "sha256:c983498b3d4de20200fa8830d5f6b3649a36887636139db163c239f8dc22926d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KBQAG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "K-BQAG",
+      "gesetzesnummer": "20000212",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LKT40015069",
+      "hash": "sha256:dc0ba691f55f266a86ac0fd71b33c086f57b23fcecdd3ff0a0629f34010c244c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KBQAG/Dienstleistung.lean"
+      ]
+    },
+    {
+      "kurz": "K-BQAG",
+      "gesetzesnummer": "20000212",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT40015070",
+      "hash": "sha256:821754affcf32914f9f4dd562b38504c21b617261ada1e3e40a839b08ba140c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KBQAG/Dienstleistung.lean"
+      ]
+    },
+    {
+      "kurz": "K-BQAG",
+      "gesetzesnummer": "20000212",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LKT40012575",
+      "hash": "sha256:c2e3aa3d266d2dce3cc0ec034c2ac655a4aa65de33a19fb99b2972ad9171c2c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KBQAG/Dienstleistung.lean"
+      ]
+    },
+    {
+      "kurz": "K-BQAG",
+      "gesetzesnummer": "20000212",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "19b",
+      "dokumentnummer": "LKT40012578",
+      "hash": "sha256:5ad674655a992e581e8e8d324d63e5a507907ed5422c69076614f6633901545c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KBQAG/Dienstleistung.lean"
+      ]
+    },
+    {
+      "kurz": "K-BQAG",
+      "gesetzesnummer": "20000212",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LKT40010619",
+      "hash": "sha256:8313ecdfec503f4415cbd2a77ea28c776bb9294c5f0dd6857f2d23496dcf10e4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KBQAG/Dienstleistung.lean"
       ]
     }
   ]
