@@ -49,8 +49,8 @@ Modell verwertet.
 
 ## Befunde
 
-* Höher als 2 m nur für Sichtschutz ist nie zulässig, auch nicht mit Lärmschutzargument bei einer gewöhnlichen Einfriedung
-  (`sichtschutz_nie_hoeher`).
+* Seit September 2021 sagt das Modell bei einer Einfriedung über 2 m, die dem Sichtschutz dient, nie, die Höhenregel stehe nicht
+  entgegen: ohne andere Erforderlichkeit ist sie zu hoch, sonst offen (`sichtschutz_nie_hoeher`).
 * Vor dem 1. September 2021 kannte § 49 das Sichtschutzverbot nicht: ein höherer Sichtschutz konnte, wenn der Verwendungszweck ihn
   erforderte, zulässig sein (`sichtschutz_erst_seit_2021`).
 * Stützmauern sind keine Einfriedungen: Die 2 m gelten für sie nicht aus diesem Paragraphen (`stuetzmauer_nicht_erfasst`).
@@ -140,8 +140,8 @@ theorem bis_zwei_meter (s : Datum) (hs : s.lt beginn = false) (a : Anlage) (h1 :
   unfold hoehe
   cases ha : a.art <;> simp_all
 
-/-- Befund: Ein Zaun, der höher ist und nur dem Sichtschutz dient, ist nie zulässig: es kommt auf `erforderlich := .nein` an; ist der
-    Zweck auch anders begründet, ist es offen, aber nie ‚steht‘. -/
+/-- Befund: Für eine Einfriedung über 2 m, die dem Sichtschutz dient, ist das Ergebnis seit September 2021 nie `hoehenmassSteht`
+    (zu hoch oder offen). -/
 theorem sichtschutz_nie_hoeher (s : Datum) (hn : s.lt beginnSichtschutzverbot = false) (a : Anlage) (ha : a.art = .einfriedung)
     (hs : a.sichtschutz = true) (h : 200 < a.hoeheCm) : hoehe s a ≠ .hoehenmassSteht := by
   unfold hoehe
