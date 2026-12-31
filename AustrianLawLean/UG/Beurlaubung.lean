@@ -57,8 +57,8 @@ auf Samstag, Sonntag oder Feiertag fällt, bis zum nächsten Werktag, ist offen,
 **Rechtsprechung:** Keine.
 **Modell:** Ob das auch die seither geänderte Fassung trifft, ist nicht ausdrücklich geregelt. Für Tage ab dem
 1. Jänner 2028 antworten `steopVorgesehen`, `steopTermineGenuegen`, `weiterfuehrend` und `erstesSemesterGenuegt`
-offen. Die bloßen Schwellen in `UG/Studium.lean` (§ 66 Abs 1 Satz 2 und Abs 3) haben keinen Tag. Die Folge in
-`UG/Pruefungen.lean` (Erlöschen nach der letzten Wiederholung) hat keinen, weil sie auch aus § 68 Abs 1 Z 3 folgt
+offen, ebenso die Schwellen in `UG/Studium.lean` (§ 66 Abs 1 Satz 2 und Abs 3). Die Folge in
+`UG/Pruefungen.lean` (Erlöschen nach der letzten Wiederholung) hat keinen Tag, weil sie auch aus § 68 Abs 1 Z 3 folgt
 („bei einer für ihr oder sein Studium vorgeschriebenen Prüfung“).
 
 ### Weiterstudieren ohne positiven Abschluss der Studieneingangsphase (§ 66 Abs 2 und 3)
@@ -187,7 +187,7 @@ def weiterfuehrend (tag : Datum) (allesPositiv curriculumErlaubt : Bool) (absolv
   if Datum.le ⟨2028, 1, 1⟩ tag then .offen
   else if allesPositiv then .ja
   else if absolviert < anerkannt then .offen
-  else Wertung.ofBool (UG.Studium.weiterfuehrendVorSteopZulaessig curriculumErlaubt (absolviert - anerkannt))
+  else UG.Studium.weiterfuehrendVorSteopZulaessig tag curriculumErlaubt (absolviert - anerkannt)
 
 /-- § 66 Abs 3a: Ist im ersten Semester das Erreichen von 30 ECTS möglich? Ab 2028 offen.
     * @key 20002128/p66/abs3a -/
@@ -380,7 +380,7 @@ example :
 
 /-- Vor 2028 sagen die Schwelle aus `UG/Studium.lean` und `weiterfuehrend` dasselbe. -/
 theorem weiterfuehrend_wie_schwelle (c : Bool) (ects : Nat) :
-    weiterfuehrend ⟨2027, 10, 1⟩ false c ects 0 = Wertung.ofBool (UG.Studium.weiterfuehrendVorSteopZulaessig c ects) := by
+    weiterfuehrend ⟨2027, 10, 1⟩ false c ects 0 = UG.Studium.weiterfuehrendVorSteopZulaessig ⟨2027, 10, 1⟩ c ects := by
   have h : ¬ Datum.le ⟨2028, 1, 1⟩ ⟨2027, 10, 1⟩ = true := by decide
   simp [weiterfuehrend, h]
 

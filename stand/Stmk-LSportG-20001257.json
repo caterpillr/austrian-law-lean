@@ -1,0 +1,37 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20001257",
+  "indizes": [
+    "5710 Sport"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk-LSportG",
+      "gesetzesnummer": "20001257",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40018960",
+      "hash": "sha256:d27c7a8cbde79c304d229f2a020709eb069aa6d753e8b3d4c1b7e135349984f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkLSportG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk-LSportG",
+      "gesetzesnummer": "20001257",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LST40018969",
+      "hash": "sha256:627abcabebd11bcf92f885c51ce97e692b270f70337c02c16add3fb7226f0062",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkLSportG/Helmpflicht.lean"
+      ]
+    }
+  ]
+}

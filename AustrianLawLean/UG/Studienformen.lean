@@ -200,8 +200,8 @@ def masterarbeitZuVerfassen (tag : Datum) (lehramtErweiterungZumMaster : Bool) :
     `erfasst`: Lehramtsstudium Sekundarstufe (Allgemeinbildung) nach der alten Rechtslage (Abs 97) oder vor dem
     Studienjahr 2024/25 begonnenes Erweiterungsstudium nach § 54c (Abs 101). Zu kurz ist weniger als
     Studiendauer plus zwei Semester; wer die Studiendauer schon erreicht hat, braucht jedenfalls zwei weitere
-    Semester. Dass eine längere Frist angemessen ist, folgt daraus nicht. (Übergangsrecht des § 143, der nicht
-    Teil dieses Pakets ist; daher ohne Stellenschlüssel.) -/
+    Semester. Dass eine längere Frist angemessen ist, folgt daraus nicht. (Die Stellenschlüssel zu § 143 stehen in
+    `UG.Uebergangsfristen`.) -/
 def auslauffristUebergang (erfasst studiendauerErreicht : Bool) (gewaehrteSemester studiendauerSemester : Nat) :
     Wertung :=
   if !erfasst then .offen

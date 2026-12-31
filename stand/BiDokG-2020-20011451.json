@@ -56,6 +56,19 @@
         "NOR40264682"
       ],
       "notiz": "Abs 2 modelliert; Löschen auf Antrag seit 23. 7. 2024"
+    },
+    {
+      "kurz": "BiDokG 2020",
+      "gesetzesnummer": "20011451",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40269781",
+      "hash": "sha256:8a40aed5b160ab99c2084e178e8f3b2e6a58c6f41a81dc88ef44249530b2f6bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Budgetuebergang.lean"
+      ]
     }
   ]
 }

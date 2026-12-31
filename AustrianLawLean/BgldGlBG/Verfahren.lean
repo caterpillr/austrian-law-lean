@@ -54,10 +54,11 @@ Keine bekannt.
 
 ## Nicht modelliert
 
-* Das Verfahren der Kommission (§§ 48, 51, 52) und die Kontaktpersonen. Für die Gutachtensfrist der Kommission (§ 50 Abs 7,
+* Das Verfahren der Kommission (§§ 48, 51, 52) (Bestellung, Ruhen und Enden
+  der Ämter und der Jahresbericht stehen in `BgldGlBG.Organe`). Für die Gutachtensfrist der Kommission (§ 50 Abs 7,
   `gutachtenEndeBgld`) nennt das Gesetz keine Rechtsfolge eines Versäumnisses.
 * Die Länge der Hemmung nach § 32 Abs 11 und § 50 Abs 4.
-* Die Frauenförderung (§§ 18, 19), die Entgeltbewertung (§ 16) und die statistischen Erhebungen (§ 17).
+* Die Entgeltbewertung (§ 16) und die statistischen Erhebungen (§ 17).
 * Ob eine Auskunft in angemessener Frist kommt und ob Entgeltunterschiede gerechtfertigt sind: Wertungen.
 -/
 
@@ -90,14 +91,11 @@ open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLe
 @nicht-modelliert 20001598/p50/abs5: Vertretung im Verfahren.
 @nicht-modelliert 20001598/p50/abs6: Benachrichtigung binnen zwei Wochen durch die Vorsitzende, Behördenfrist ohne Folge für Antragstellende.
 @nicht-modelliert 20001598/p50/abs8: Vorschlag und Aufforderung der Kommission, Verfahren.
-@nicht-modelliert 20001598/p67/abs1: Kontaktpersonen (drei Monate für die Bestellung), Organisationsrecht.
+@nicht-modelliert 20001598/p67/abs1/satz1-2: Verbleib der bisherigen Kontaktfrauen, Organisationsrecht.
 @nicht-modelliert 20001598/p67/abs2: Fortführung der Kommission und anhängiger Verfahren.
-@nicht-modelliert 20001598/p67/abs3: Bestellung der Kommissionsmitglieder.
 @nicht-modelliert 20001598/p67/abs4: Ende der Antidiskriminierungskommission, Überleitung.
 @nicht-modelliert 20001598/p67/abs5: Überleitung der Beauftragten.
 @nicht-modelliert 20001598/p67/abs6: Überleitung der Beauftragten KRAGES.
-@nicht-modelliert 20001598/p67/abs7: Bestellung der oder des Beauftragten.
-@nicht-modelliert 20001598/p67/abs8: Einrichtung der Gleichbehandlungsstelle.
 @nicht-modelliert 20001598/p67/abs10: statistische Erhebungen (§ 17), nicht modelliert.
 @nicht-modelliert 20001598/p67/abs11: altes Recht für Aufnahmen mit früherer Ausschreibung; nicht modelliert.
 -/

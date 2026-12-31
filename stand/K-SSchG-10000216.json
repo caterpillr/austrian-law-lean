@@ -98,7 +98,8 @@
       "dateien": [
         "AustrianLawLean/KtnSSchG/Ausbildung.lean",
         "AustrianLawLean/KtnSSchG/Betrieb.lean",
-        "AustrianLawLean/KtnSSchG/Schischulbewilligung.lean"
+        "AustrianLawLean/KtnSSchG/Schischulbewilligung.lean",
+        "AustrianLawLean/KtnSSchV/Ausbildung.lean"
       ]
     },
     {

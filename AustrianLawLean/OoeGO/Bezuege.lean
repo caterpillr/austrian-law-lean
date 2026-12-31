@@ -40,6 +40,9 @@ Sätzen, etwa 13 % und 9 % in Gemeinden bis 1 000 Einwohner und höchstens 50 % 
 `auszahlung`, die Monatsersten, `verzicht` und `verzichtOhneWiderruf` sind reine Rechenschritte ohne Stichtag; die Alt-Regel für Abs 5, 6 und 8 ist nicht anders, weil
 Art III Abs 3 nur Abs 2, 3, 4 und 6a alt weitergelten lässt.
 
+§ 34 Abs 6 ist durch LGBl. Nr. 121/2026 neu gefasst (Vertretung nach § 36 Abs 1 oder 2): `vertretungsEntschaedigung` gibt ab
+1. Jänner 2027 `none`, die neue Fassung steht in `OoeGO.Novelle2027Verfahren.vertretungsEntschaedigung`.
+
 ## Rechtsprechung
 
 Abgefragt am 30. Dezember 2026 (VwGH, Norm „GdO OÖ 1990 §34“): ein Rechtssatz, VwGH 5. Juni 2002, 2002/08/0012
@@ -152,7 +155,8 @@ def sitzungsgeldHoeheZulaessig (bezug betrag : Nat) (stichtag : Datum) : Option 
 `tage` Tagen, in denen der Bürgermeister die Funktion nicht ausübt, gebührt ab 14 Tagen die Entschädigung für die Vertretung,
 und die nach Abs 2 ruht. -/
 def vertretungsEntschaedigung (tage : Nat) (vertritt : Bool) (stichtag : Datum) : Option Bool :=
-  seit beginn stichtag (vertritt && decide (14 ≤ tage))
+  if Datum.le ⟨2027, 1, 1⟩ stichtag then none
+  else seit beginn stichtag (vertritt && decide (14 ≤ tage))
 
 /-- § 34 Abs 8 Sätze 1, 3 und 4: die Voraussetzungen des Verzichts. `verlust` ist der Nachweis, dass durch die Geldleistungen
 pensions-, sozial- oder arbeitslosenversicherungsrechtliche Ansprüche verloren gehen, `nachteilUebersteigt`, dass der Nachteil den
@@ -260,9 +264,12 @@ example : sitzungsgeldHoeheZulaessig 300000 3000 ⟨2027, 1, 1⟩ = some true �
     sitzungsgeldAnspruch true true true false ⟨2027, 1, 1⟩ = some false ∧
     sitzungsgeldAnspruch true true false true ⟨2027, 1, 1⟩ = some false := by decide
 
-example : vertretungsEntschaedigung 14 true ⟨2027, 1, 1⟩ = some true ∧
-    vertretungsEntschaedigung 13 true ⟨2027, 1, 1⟩ = some false ∧
-    vertretungsEntschaedigung 30 false ⟨2027, 1, 1⟩ = some false := by decide
+example : vertretungsEntschaedigung 14 true ⟨2026, 12, 31⟩ = some true ∧
+    vertretungsEntschaedigung 13 true ⟨2026, 12, 31⟩ = some false ∧
+    vertretungsEntschaedigung 30 false ⟨2026, 12, 31⟩ = some false := by decide
+
+/-- § 34 Abs 6 ist ab 1. Jänner 2027 neu gefasst. -/
+example : vertretungsEntschaedigung 14 true ⟨2027, 1, 1⟩ = none := by decide
 
 example : verzichtZulaessig .ja .ja true true true true ⟨2027, 1, 1⟩ = some .ja ∧
     verzichtZulaessig .ja .offen true true true true ⟨2027, 1, 1⟩ = some .offen ∧

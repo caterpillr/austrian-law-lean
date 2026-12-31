@@ -36,7 +36,12 @@ Zitate (wörtlich, Auszüge):
 Modelliert ist je Paragraph die heute geltende Fassung: §§ 31 und 45 ab 1. Juli 2025 (frühere Fassungen `LOO40019328` und
 `LOO40019337`: Kundmachung an der Amtstafel anders gefasst, die Zahlen und Fristen gleich), § 46 ab 1. Jänner 2008, § 54 ab
 1. September 2025 (`LOO40019340` davor), § 64 ab 1. Jänner 2019 (davor `LOO40012373` mit eigener Aufzählung der Verwandten).
-Jede Funktion nimmt den Stichtag und antwortet für einen früheren Tag mit `none`.
+Jede Funktion nimmt den Stichtag und antwortet für einen früheren Tag mit `none`. LGBl. Nr. 121/2026 ändert ab
+1. Jänner 2027 die §§ 45 und 54 (siehe `OoeGO.Novelle2027Verfahren`). Bei § 45 Abs 2 ist neu die Monatsfrist ab dem Einlangen
+des Verlangens beim Gemeindeamt, in der die Sitzung stattfinden muss; `sitzungNachVerlangenRechtzeitig` gibt daher für ein
+Verlangen ab 2027 `none`. Einen Beginn der Wochenfrist für die Einberufung nennt der Text auch in der neuen Fassung nicht. Die
+übrigen Beispiele dieses Moduls für 2027 betreffen unverändert gebliebene Regeln; die Frist für die Reinschrift steht seit 2027 in
+§ 54 Abs 4.
 
 ## Rechtsprechung
 
@@ -133,9 +138,11 @@ def verlangenGueltig (schriftlich gegenstandUmschrieben aufsichtsbehoerde : Bool
 def einberufungRechtzeitig (verlangen einberufen : Datum) : Option Wertung :=
   seit beginn31 verlangen (binnenTagen verlangen einberufen 7)
 
-/-- § 45 Abs 2 Satz 3: die Sitzung innerhalb eines Monats. -/
+/-- § 45 Abs 2 Satz 3 (Fassung bis 31. Dezember 2026): die Sitzung innerhalb eines Monats. Ab 2027 läuft der Monat ab dem
+Einlangen beim Gemeindeamt (`OoeGO.Novelle2027Verfahren`), daher hier `none`. -/
 def sitzungNachVerlangenRechtzeitig (verlangen sitzung : Datum) : Option Wertung :=
-  seit beginn31 verlangen (binnenMonaten verlangen sitzung 1)
+  if Datum.le ⟨2027, 1, 1⟩ verlangen then none
+  else seit beginn31 verlangen (binnenMonaten verlangen sitzung 1)
 
 /-- § 46 Abs 2: Ein einzelnes Mitglied verlangt schriftlich, spätestens zwei Wochen vor der Sitzung, einen Gegenstand in der
 Zuständigkeit des Gemeinderates. -/
@@ -208,8 +215,10 @@ example : verlangenGueltig true true false 7 25 ⟨2027, 3, 1⟩ = some .ja ∧
     verlangenGueltig true true false 6 25 ⟨2027, 3, 1⟩ = some .nein ∧
     verlangenGueltig true true true 0 25 ⟨2027, 3, 1⟩ = some .ja ∧
     einberufungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ = some .nein ∧
-    sitzungNachVerlangenRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = some .ja ∧
-    sitzungNachVerlangenRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = some .nein := by decide +kernel
+    sitzungNachVerlangenRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = some .ja ∧
+    sitzungNachVerlangenRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 3⟩ = some .nein ∧
+    sitzungNachVerlangenRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 1, 29⟩ = some .ja ∧
+    sitzungNachVerlangenRechtzeitig ⟨2027, 1, 1⟩ ⟨2027, 1, 29⟩ = none := by decide +kernel
 
 /-- Ein Mitglied genügt für die Tagesordnung, aber zwei Wochen vorher; Gesetzespunkte sind nicht absetzbar. -/
 example : aufzunehmen true true ⟨2027, 3, 2⟩ ⟨2027, 3, 16⟩ = some .ja ∧
@@ -231,5 +240,8 @@ example : abstimmungstagZulaessig true ⟨2027, 3, 1⟩ ⟨2027, 5, 24⟩ = some
     abstimmungstagZulaessig true ⟨2027, 3, 1⟩ ⟨2027, 5, 25⟩ = some .nein ∧
     abstimmungstagZulaessig true ⟨2025, 6, 30⟩ ⟨2025, 8, 15⟩ = none ∧
     reinschriftRechtzeitig ⟨2025, 8, 31⟩ ⟨2025, 9, 1⟩ = none := by decide +kernel
+
+/-- Vor dem 1. Juli 2025 (ältere Fassung nicht gelesen) keine Antwort. -/
+example : sitzungNachVerlangenRechtzeitig ⟨2025, 6, 30⟩ ⟨2025, 7, 15⟩ = none := by decide +kernel
 
 end AustrianLawLean.OoeGO.Sitzung

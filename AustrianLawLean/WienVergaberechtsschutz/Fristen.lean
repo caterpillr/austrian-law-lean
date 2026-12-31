@@ -89,7 +89,7 @@ erschöpfende Suche. Die Lesarten sind, wo nichts anderes steht, solche des Mode
 * § 16 (Wiedereinsetzung, zwei Wochen nach Wegfall des Hindernisses).
 * § 28 Abs 4 (Fortführung als Feststellungsverfahren nach Zuschlag, sechs Wochen, längstens sechs Monate; Zeiten vor VfGH und VwGH
   zählen nicht); § 29 Abs 3 und 5 (Zulässigkeit).
-* § 31 Abs 1 bis 5, 8 und 9 (Voraussetzungen, Folgen, Geldbuße), § 14 und § 15 (Gebühren), § 17 Abs 2 (Verwaltungsübertretung).
+* § 14 und § 15 (Gebühren), § 17 Abs 2 (Verwaltungsübertretung).
 
 @nicht-modelliert p9@LWI40014251/abs1: Voraussetzungen und Einbringung des Verfahrenshilfeantrags; gerechnet wird nur die Wirkung auf die Feststellungsfrist
 @nicht-modelliert p9@LWI40014251/abs3: Voraussetzungen und Einbringung des Verfahrenshilfeantrags; gerechnet wird nur die Wirkung auf die Feststellungsfrist
@@ -107,13 +107,6 @@ erschöpfende Suche. Die Lesarten sind, wo nichts anderes steht, solche des Mode
 @nicht-modelliert p29/abs1: Zulässigkeit und Inhalt des Antrags, nicht Gegenstand der Fristfunktionen
 @nicht-modelliert p29/abs3: Zulässigkeit und Inhalt des Antrags, nicht Gegenstand der Fristfunktionen
 @nicht-modelliert p29/abs5: Zulässigkeit und Inhalt des Antrags, nicht Gegenstand der Fristfunktionen
-@nicht-modelliert p31/abs1: Voraussetzungen und Folgen für den Vertrag; modelliert ist nur die Frist, von der sie abhängen
-@nicht-modelliert p31/abs2: Voraussetzungen und Folgen für den Vertrag; modelliert ist nur die Frist, von der sie abhängen
-@nicht-modelliert p31/abs3: Voraussetzungen und Folgen für den Vertrag; modelliert ist nur die Frist, von der sie abhängen
-@nicht-modelliert p31/abs4: Voraussetzungen und Folgen für den Vertrag; modelliert ist nur die Frist, von der sie abhängen
-@nicht-modelliert p31/abs5: Voraussetzungen und Folgen für den Vertrag; modelliert ist nur die Frist, von der sie abhängen
-@nicht-modelliert p31/abs8: Geldbuße mit Bemessung; nicht nachgebaut
-@nicht-modelliert p31/abs9: Geldbuße mit Bemessung; nicht nachgebaut
 
 -/
 

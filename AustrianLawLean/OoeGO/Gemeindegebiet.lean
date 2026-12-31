@@ -39,6 +39,9 @@ Absätze 2 und 3 des § 13 lauten seither gleich (geändert wurde 2025 die Kundm
 gelesen. §§ 7 und 9 stehen seit 1990 unverändert, § 13a seit 2014. Zur Novelle LGBl 91/2018 ordnet Art V Abs 1 das Inkrafttreten
 mit 1. Jänner 2019 an; Abs 5 führt anhängige individuelle Verfahren nach altem Recht weiter.
 
+Ab 1. Jänner 2027 gilt § 13 Abs 2 auch für die Änderung einer Verwaltungsgemeinschaft, die dann beginnen „bzw. fortsetzen“ kann
+(*LGBl. Nr. 121/2026*, Art I Z 4); Frist und Untersagung bleiben gleich.
+
 ## Lesarten
 
 * **Nachbarschaft und Übereinstimmung.** Dass die Gemeinden aneinander grenzen (§§ 8 und 10) und ihre Beschlüsse

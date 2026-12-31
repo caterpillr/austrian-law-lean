@@ -132,17 +132,22 @@ def GemeinsamesGeschaeft.erfasst : GemeinsamesGeschaeft → Bool
   | .ordnungsstrafe => true
   | .europaeischerVollstreckungstitel i => i
 
-/-- Wer führt ein gemeinsames Geschäft? Außerhalb der genannten Bedingung sagt § 16 Abs 1 nichts (`offen`). Fassung seit 1. Jänner 2018.
+/-- Wer führt ein gemeinsames Geschäft? Beim Mahnverfahren entscheidet außerhalb der Bedingung der Richter: Es ist eine
+Zivilprozesssache, dort umfasst der Wirkungskreis ‚ausschließlich‘ § 16 Abs 1 (§ 17 Abs 1, § 1). Bei den anderen Geschäften sagt
+§ 16 Abs 1 außerhalb der Bedingung nichts; `offen` heißt nur, dass § 16 Abs 1 das Geschäft nicht zuweist. Fassung seit 1. Jänner 2018.
 
 @key 10002703/p16/abs1 -/
 def zustaendigGemeinsam (stichtag : Tag) (g : GemeinsamesGeschaeft) (v : AllgemeineVorbehalte) : Zustaendigkeit :=
   if stichtag < tagNr 2018 1 1 then .fassungNichtModelliert
   else if v.greift then .richter
   else if g.erfasst then .rechtspfleger
-  else .offen
+  else match g with
+    | .mahnverfahren _ => .richter
+    | _ => .offen
 
 example : zustaendigGemeinsam (tagNr 2026 6 1) (.mahnverfahren false) musterOhneVorbehalt = .rechtspfleger ∧
-    zustaendigGemeinsam (tagNr 2026 6 1) (.mahnverfahren true) musterOhneVorbehalt = .offen ∧
+    zustaendigGemeinsam (tagNr 2026 6 1) (.mahnverfahren true) musterOhneVorbehalt = .richter ∧
+    zustaendigGemeinsam (tagNr 2026 6 1) (.kraftloserklaerung true) musterOhneVorbehalt = .offen ∧
     zustaendigGemeinsam (tagNr 2026 6 1) .ordnungsstrafe ⟨false, false, false, true, false⟩ = .richter ∧
     zustaendigGemeinsam (tagNr 2017 12 31) .ordnungsstrafe musterOhneVorbehalt = .fassungNichtModelliert := by decide
 

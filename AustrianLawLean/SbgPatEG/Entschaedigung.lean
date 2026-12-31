@@ -85,18 +85,18 @@ Gesetz. Die Ergebnisse des Modells sind nicht an einer Entscheidung geprüft.
 
 ## Stellen ohne Rechenregel
 
-@nicht-modelliert 20000195/p13/abs1: Übergangs- und Schlussregel, nicht gerechnet
-@nicht-modelliert 20000195/p13/abs2: Übergangs- und Schlussregel, nicht gerechnet
-@nicht-modelliert 20000195/p13/abs4: Übergangs- und Schlussregel, nicht gerechnet
-@nicht-modelliert 20000195/p13/abs5: Übergangs- und Schlussregel, nicht gerechnet
-@nicht-modelliert 20000195/p13/abs6: Übergangs- und Schlussregel, nicht gerechnet
-@nicht-modelliert 20000195/p13/abs7: Übergangs- und Schlussregel, nicht gerechnet
-@nicht-modelliert 20000195/p2/abs1: Beiträge und Mittel: gerechnet wird die Frist des Abs 2
-@nicht-modelliert 20000195/p2/abs3: Beiträge und Mittel: gerechnet wird die Frist des Abs 2
-@nicht-modelliert 20000195/p3/abs1: Zuständigkeit: gerechnet wird Abs 2
-@nicht-modelliert 20000195/p5/abs1: Verfahren der Kommission
-@nicht-modelliert 20000195/p5/abs2: Verfahren der Kommission
-@nicht-modelliert 20000195/p5/abs3: Verfahren der Kommission
+@nicht-modelliert 20000195/p13@LSB40021763/abs1: Übergangs- und Schlussregel, nicht gerechnet
+@nicht-modelliert 20000195/p13@LSB40021763/abs2: Übergangs- und Schlussregel, nicht gerechnet
+@nicht-modelliert 20000195/p13@LSB40021763/abs4: Übergangs- und Schlussregel, nicht gerechnet
+@nicht-modelliert 20000195/p13@LSB40021763/abs5: Übergangs- und Schlussregel, nicht gerechnet
+@nicht-modelliert 20000195/p13@LSB40021763/abs6: Übergangs- und Schlussregel, nicht gerechnet
+@nicht-modelliert 20000195/p13@LSB40021763/abs7: Übergangs- und Schlussregel, nicht gerechnet
+@nicht-modelliert 20000195/p2@LSB40018538/abs1: Beiträge und Mittel: gerechnet wird die Frist des Abs 2
+@nicht-modelliert 20000195/p2@LSB40018538/abs3: Beiträge und Mittel: gerechnet wird die Frist des Abs 2
+@nicht-modelliert 20000195/p3@LSB40018539/abs1: Zuständigkeit: gerechnet wird Abs 2
+@nicht-modelliert 20000195/p5@LSB40015870/abs1: Verfahren der Kommission
+@nicht-modelliert 20000195/p5@LSB40015870/abs2: Verfahren der Kommission
+@nicht-modelliert 20000195/p5@LSB40015870/abs3: Verfahren der Kommission
 -/
 
 -- Modultabelle: §§ 2, 3, 11, 13 Abs 3 Salzburger PatientInnenentschädigungsgesetz (Entschädigung, Sperre, Frist mit Hemmung, Schadenstag, Fristen des Fonds) | `verfahren_schadet_nie`
@@ -129,7 +129,7 @@ def traegerTatbestand (t : Traeger) : Wertung :=
 entstanden‘), und entweder ist die Haftung des Rechtsträgers nicht eindeutig gegeben (Z 1) oder sie ist nicht gegeben bei einer
 seltenen, schwerwiegenden Komplikation mit erheblicher Schädigung (Z 2). Wertungen als Eingaben. Vor dem 1. Juni 2016 `offen`.
 Stelle: § 3 Abs 1.
-@key p3/abs1 -/
+@key 20000195/p3@LSB40018539/abs1 -/
 def voraussetzung (stichtag : Datum) (t : Traeger)
     (inAnstaltEntstanden haftungUnklar haftungNichtGegeben seltenSchwerErheblich : Wertung) : Wertung :=
   if Datum.lt stichtag fassungStichtag then .offen
@@ -158,7 +158,7 @@ def Verfahren.anhaengigAm (v : Verfahren) (tag : Datum) : Wertung :=
 zum selben Schadensfall. `ja`: der Eingang fällt in keine Anhängigkeit. `nein`: er fällt in das Verfahren. Am ersten und letzten
 Tag des Verfahrens `offen`. Ohne Verfahren (`none`) `ja`. Vor dem 1. Juni 2016 `offen`.
 Stelle: § 3 Abs 2.
-@key p3/abs2/z1 -/
+@key 20000195/p3@LSB40018539/abs2/satz1 @key 20000195/p3@LSB40018539/abs2/z1 -/
 def zivilverfahrenFrei (stichtag : Datum) (verfahren : Option Verfahren) (eingang : Datum) : Wertung :=
   if Datum.lt stichtag fassungStichtag then .offen
   else match verfahren with
@@ -216,7 +216,7 @@ eingerechnet. Die Hemmung verlängert nur: Ist der Eingang schon ohne Verfahren 
 Ende mit der unteren Tageszahl für `ja` und das mit der oberen für `nein`; dazwischen `offen`. Läuft das Verfahren noch, ist die
 Zahl der Tage unbekannt (`offen`), außer es begann nach dem spätesten möglichen Fristende. Vor dem 1. Juni 2016 `offen`, ebenso bei einem Eingang vor der Kenntnis des Schadens.
 Stelle: § 3 Abs 2.
-@key p3/abs2/z2 -/
+@key 20000195/p3@LSB40018539/abs2/z2 -/
 def fristZ2 (stichtag kenntnis eingang : Datum) (verfahren : Option Verfahren) : Wertung :=
   if Datum.lt stichtag fassungStichtag || Datum.lt eingang kenntnis then .offen
   else
@@ -239,27 +239,27 @@ def begehrenRechtzeitig (stichtag kenntnis eingang : Datum) (verfahren : Option 
 
 /-- § 2 Abs 2: Die Beträge des Jahres `jahr` sind „bis spätestens zum 30. Mai des jeweiligen Folgejahres“ zu überweisen.
 `ja` bis zum 30. Mai, `nein` nach dem auf einen Werktag verschobenen Tag, dazwischen `offen`. Vor dem 1. Juni 2016 `offen`.
-@key p2/abs2 -/
+@key 20000195/p2@LSB40018538/abs2 -/
 def ueberweisungRechtzeitig (stichtag : Datum) (jahr : Nat) (ueberwiesen : Datum) : Wertung :=
   if Datum.lt stichtag fassungStichtag || jahr < 2002 then .offen
   else Fristende.rechtzeitigMitOderOhneVerschiebung ⟨jahr + 1, 5, 30⟩ ueberwiesen
 
 /-- § 11 Abs 2: Der Bericht über das Jahr `jahr` ist „bis spätestens sechs Monate nach dem Ablauf eines Kalenderjahres“ zu
 erstatten, also bis 30. Juni des Folgejahres (Lesart). Vor dem 1. Juni 2002 und für Jahre davor `offen`.
-@key p11/t1 -/
+@key 20000195/p11@LSB40003964/t1 -/
 def berichtRechtzeitig (stichtag : Datum) (jahr : Nat) (berichtet : Datum) : Wertung :=
   if Datum.lt stichtag ⟨2002, 6, 1⟩ || jahr < 2002 then .offen
   else Fristende.rechtzeitigMitOderOhneVerschiebung ⟨jahr + 1, 6, 30⟩ berichtet
 
 /-- § 5 Abs 1: Die Rückerstattung ist höchstens der erhaltene Betrag und höchstens der zuerkannte oder geleistete Schadenersatz (Lesart: Minimum, Cent).
 Stelle: § 5 Abs 1.
-@key p5/abs4 -/
+@key 20000195/p5@LSB40015870/abs4 -/
 def rueckzahlungCent (erhaltenCent schadenersatzCent : Nat) : Nat := min erhaltenCent schadenersatzCent
 
 /-- § 13 Abs 3: „Entschädigungsleistungen … dürfen nur für Schäden gewährt werden, die nach dem 31. Dezember 2000 eingetreten
 sind.“ `ja` heißt: der Schadenstag steht der Gewährung nicht entgegen; `nein` heißt: am oder vor dem 31. Dezember 2000 eingetreten.
 Vor dem 23. November 2018 (Fassung des § 13) `offen`.
-@key p13/abs3 -/
+@key 20000195/p13@LSB40021763/abs3 -/
 def schadenNachStichtag (stichtag schaden : Datum) : Wertung :=
   if Datum.lt stichtag fassungStichtag13 then .offen
   else if Datum.lt ⟨2000, 12, 31⟩ schaden then .ja else .nein

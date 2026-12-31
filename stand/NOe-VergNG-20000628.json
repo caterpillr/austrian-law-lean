@@ -16,7 +16,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-30",
       "dateien": [
-        "AustrianLawLean/NoeVergNG/Fristen.lean"
+        "AustrianLawLean/NoeVergNG/Fristen.lean",
+        "AustrianLawLean/NoeVergNG/Rechtsfolgen.lean"
       ]
     },
     {
@@ -30,7 +31,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-30",
       "dateien": [
-        "AustrianLawLean/NoeVergNG/Fristen.lean"
+        "AustrianLawLean/NoeVergNG/Fristen.lean",
+        "AustrianLawLean/NoeVergNG/Rechtsfolgen.lean"
       ]
     },
     {
@@ -58,7 +60,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-30",
       "dateien": [
-        "AustrianLawLean/NoeVergNG/Fristen.lean"
+        "AustrianLawLean/NoeVergNG/Fristen.lean",
+        "AustrianLawLean/NoeVergNG/Rechtsfolgen.lean"
       ]
     },
     {
@@ -130,6 +133,20 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/NoeVergNG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ VergNG",
+      "gesetzesnummer": "20000628",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LNO40042485",
+      "hash": "sha256:dfee2ff2409f67ca70ed14d6019e46f9c0fe7075acbb27bf5270035cbe2ac558",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NoeVergNG/Rechtsfolgen.lean"
       ]
     }
   ]
