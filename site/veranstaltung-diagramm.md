@@ -99,7 +99,7 @@ Frist: Gerechnet bis zum Beginn. Fehlt die Anmeldung oder ist sie unvollständig
 15. Kleinveranstaltungen in einem solchen Betrieb auf Rechnung und Gefahr der Verfügungsberechtigten
 16. Kleinveranstaltungen aus dem Volksbrauchtum
 
-**Kleinveranstaltung:** höchstens 300 Personen, keine Gefahr, höchstens 3 Tage und zwischen 8 und 23 Uhr, in Gastgewerbebetrieben auch innerhalb der erlaubten Betriebszeiten. Das Gesetz sagt „erwartet oder gleichzeitig möglich“; ob eine der beiden Zahlen genügt, ist strittig, das Bild rechnet streng mit beiden.
+**Kleinveranstaltung:** höchstens 300 Personen, keine Gefahr, höchstens 3 Tage und zwischen 8 und 23 Uhr, in Gastgewerbebetrieben auch innerhalb der erlaubten Betriebszeiten. Das Gesetz sagt „erwartet oder gleichzeitig möglich“; ob eine der beiden Zahlen genügt, ist offen, das Bild rechnet sicherheitshalber streng mit beiden. Der Leitfaden des Landes für Vereine (2014) lässt die erwartete Gesamtzahl genügen, bei eintägigen Veranstaltungen auch die gleichzeitige.
 
 **Behörde:** bei höchstens 1.000 gleichzeitigen Besuchern meist die Gemeinde, sonst (auch bei mehreren Gemeinden oder im Gastgewerbe) die Bezirksbehörde.
 

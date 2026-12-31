@@ -136,7 +136,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   (§ 3 Abs 4, `NOR12121086`) kannte keine Jahresfrist; die Erläuterungen ‚(§ 3 Abs. 4 bis 6)‘ erklären sie nicht. Eine
   gleich gebaute Bestimmung stand in § 12 Abs 3 StudFG 1992 (Fassung vom 1. Oktober 1994, `NOR12125510`: „aus
   Studiengründen für mindestens ein Jahr aufgegeben wurde“). Abfragen beim VwGH (24. 12. 2026): `"SchBeihG §3"`
-  (19 Treffer, außer 98/10/0380 zu Fassungen vor 1994), `"StudFG §12"` (10 Treffer in den Rechtssätzen, keiner zur
+  (19 Treffer, außer 98/10/0380 zu Fassungen vor 1994; am 31. 12. 2026 alle 19 Rechtssätze auf § 3 Abs 6 durchgesehen:
+  nur die zwei zu 98/10/0380 nennen Abs 6 oder einen Ehegatten), `"StudFG §12"` (10 Treffer in den Rechtssätzen, keiner zur
   Jahresfrist des Abs 3), Entscheidungstexte ‚Studiengründen UND aufgegeben UND Berufstätigkeit‘ (1 Treffer) und
   ‚Studienbeihilfe UND Berufstätigkeit UND aufgegeben‘ (3 Treffer, keiner zu § 12 Abs 3). Die Frage bleibt offen, die
   Dauer bleibt eine `Wertung`.

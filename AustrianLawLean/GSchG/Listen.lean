@@ -85,17 +85,20 @@ Abfragen wie in `GSchG/Berufung.lean` (Justiz, VwGH und VfGH nach der Norm „GS
 * **Fünf Tage begrenzen die Heranziehung, nicht die Verhandlung (`hoechstens_fuenf_verhandlungen`, `fuenf_tage_grenzen`,
   `fortsetzung_ohne_obergrenze` und `jahreswechsel`, diese ausgewiesen):** Ist die Jahresliste nicht erschöpft und jede
   Verhandlung auf mindestens einen Tag geladen, sind es höchstens fünf Verhandlungen im Jahr; aber eine begonnene Verhandlung ist
-  bis zum Urteil fortzusetzen, auch über den Jahreswechsel (§ 14 Abs 3 Satz 2); die Dienstliste ist die des Beginns der
+  bis zum Urteil fortzusetzen, auch über den Jahreswechsel (§ 14 Abs 3 Satz 2). Ob die Fortsetzungstage eine weitere Ladung
+  ausschließen, ist offen (`neueLadungLesarten`); die Dienstliste ist die des Beginns der
   Hauptverhandlung (RS0122934). Dass die fünf Tage überschritten werden können, sagt auch LVwG Steiermark 9. 9. 2024,
   LVwG 41.40-3291/2024 (ECLI:AT:LVWGST:2024:LVwG.41.40.3291.2024): „von höchstens fünf Tagen im Jahr, die nur bei der äußerst
   seltenen Heranziehung bei besonderen Prozessen überschritten wird“; wie gezählt wird, entscheidet es nicht.
 * **Wien lost doppelt so viele aus, bis auf eine Person (`wien_doppelt`, `auszulosen_grenzen`):** Fünf bzw. zehn von tausend;
   erst ab 200 (in Wien 100) Personen in der Wählerevidenz wird überhaupt jemand ausgelost (Lesart: abgerundet).
 * **Beim Geschworenengericht genügt das Vierfache (`geschworene_viermal`, ausgewiesen: folgt aus 8 gegen 2, `viermal_nicht_minimal`, `hauptdienstliste_grenzen`,
-  `lesarten_hauptdienstliste`):** acht Geschworene gegen zwei Schöffen je Verhandlungstag (§ 32 Abs 1 StPO); was beim
+  `lesarten_hauptdienstliste`, `hauptdienstliste_quartale`):** acht Geschworene gegen zwei Schöffen je Verhandlungstag (§ 32 Abs 1 StPO); was beim
   Schöffengericht genügt, genügt vervierfacht beim Geschworenengericht, die kleinste Zahl ist aber nicht immer das Vierfache.
   30 Verhandlungstage verlangen mindestens 72 bzw. 18 Personen in der Hauptdienstliste; ob man die erforderliche Zahl aufrundet,
-  ändert das nur, wenn die Laienrichtertage nicht durch fünf teilbar sind.
+  ändert das nur, wenn die Laienrichtertage nicht durch fünf teilbar sind. Je Vierteljahresliste gerechnet ist die Vorgabe
+  strenger als an der Jahressumme (`jeVierteljahr_imJahr`): 72 Personen genügen im Jahr, auch wenn im ersten Viertel mit 20
+  Tagen nur 47 statt 48 stehen.
 * **Fristen beidseitig (`auflage_grenzen`, `vorlage_grenze`, `sitzung_grenzen`, `ladung_grenze`, `ordnungsstrafe_grenze`,
   `einspruchsfrist_beispiele`):** acht Tage Auflage, Vorlage bis Ende September, Sitzungen vier Wochen vor dem Jahresviertel,
   Ladung 14 Tage vorher, Ordnungsstrafe bis 1 000 Euro; der Einspruch binnen 14 Tagen endet nie früher als am 14. Tag
@@ -105,7 +108,11 @@ Abfragen wie in `GSchG/Berufung.lean` (Justiz, VwGH und VfGH nach der Norm „GS
 „mindestens acht Tage“ Auflage heißt erster bis achter Tag; „spätestens vier Wochen vor“ heißt 28 Tage; „nicht später als vierzehn
 Tage vor“ heißt Zustellung spätestens am 14. Tag vor der Verhandlung. „ersten Dezemberwoche“ heißt 1. bis 7. Dezember. (3) Die
 fünf Verhandlungstage des § 14 Abs 3 Satz 1 sind die Tage, zu denen geladen wird; Fortsetzungstage einer begonnenen Verhandlung
-zählen nicht dazu (gestützt auf VwGH 2000/19/0154, „grundsätzlich“ fünf Tage, und die Fortsetzungspflicht des Satzes 2). Die
+zählen nicht dazu (gestützt auf VwGH 2000/19/0154, „grundsätzlich“ fünf Tage, und die Fortsetzungspflicht des Satzes 2). Für eine
+weitere Ladung im selben Jahr ist offen, ob die geplanten oder die geleisteten Tage zählen (`neueLadungLesarten`). (6) Der
+Zuschlag des § 13 Abs 5 kann je Vierteljahresliste (so die ErläutRV 1193 BlgNR XVII. GP S. 11 f) oder an der Jahressumme
+gemessen werden (Wortlaut „im Jahr“, „Hauptdienstlisten“); wo die Ergebnisse verschieden sind, `offen`
+(`hauptdienstlisteSollLesarten`). Die
 erforderliche Personenzahl des § 13 Abs 5 wird als Bruch gerechnet (`lesarten_hauptdienstliste` vergleicht mit dem Aufrunden). (4) Die Einspruchsfrist des § 16 Abs 2 läuft ab der Zustellung des Beschlusses; ihre Berechnung folgt über
 § 19 GSchG mit der StPO (Tag der Zustellung zählt nicht, § 84 Abs 1 Z 5 StPO für das Ende), mit den freien Tagen aus
 `Grundlagen.Fristende.werktagStPO` (Feiertage jedes Jahres). (5) Sollvorschriften (§ 13 Abs 5, § 14 Abs 2 „tunlichst“) ergeben `false` als
@@ -134,6 +141,7 @@ namespace AustrianLawLean.GSchG.Listen
 
 open Grundlagen
 open AustrianLawLean.AVG.Fristen (Tag tagNr wtNr verschiebe maxVerschiebung kalender2026)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## § 5: Auslosung, Auflage und Einspruch in der Gemeinde -/
 
@@ -324,8 +332,8 @@ def hauptdienstlisteSollErfuellt (g : Gericht) (tage personen : Nat) : Bool :=
 /-- **Bezugszeitraum (Klarstellung aus dem Review zu PR 845):** § 13 Abs 5 spricht von den „Hauptdienstlisten“ im Plural (je
     Jahresviertel eine Liste, jede Person nur in einer Liste). `tage` und `personen` müssen sich daher auf dieselben Listen
     beziehen: die Verhandlungstage im Jahr und alle Personen der Hauptdienstlisten des Jahres, oder die Verhandlungstage eines
-    Jahresviertels und die Personen seiner Liste. Die Formel gilt für beide Zuschnitte gleich, rechnet aber nicht aus der
-    Verteilung der Tage auf die Viertel.
+    Jahresviertels und die Personen seiner Liste. Die Formel gilt für beide Zuschnitte gleich; welcher gilt, wenn sie
+    bei ungleicher Verteilung der Tage auseinandergehen, ist offen (`hauptdienstlisteSollLesarten`).
 
     **Grenzen beidseitig (§ 13 Abs 5 mit § 32 Abs 1 StPO):** 30 Verhandlungstage eines Geschworenengerichts brauchen 240
     Laienrichtertage, also 48 Personen bei fünf Tagen je Person, und die Hauptdienstliste soll mindestens 72 Personen haben (71
@@ -387,6 +395,52 @@ theorem lesarten_aufrunden_beispiel :
     hauptdienstlisteSollErfuellt .geschworenengericht 2 4 = false ∧ hauptdienstlisteSollErfuelltGerundet .geschworenengericht 2 4 = false := by
   decide
 
+/-- Voraussichtliche Verhandlungstage eines Jahresviertels und Zahl der Personen in dessen Hauptdienstliste. -/
+structure Quartal where
+  /-- Voraussichtliche Verhandlungstage im Jahresviertel. -/
+  tage : Nat
+  /-- Personen in der Hauptdienstliste des Jahresviertels. -/
+  personen : Nat
+  deriving DecidableEq, Repr
+
+/-- § 13 Abs 5 Satz 1, Lesart **je Vierteljahresliste**: Jede der vier Listen eines Jahres erreicht den Zuschlag für die
+    Verhandlungstage ihres Viertels. Dafür sprechen die ErläutRV 1193 BlgNR XVII. GP S. 11 (‚Zu § 13‘: der Zuschlag rechnet damit,
+    dass jede Person ‚in einem Vierteljahr an fünf Verhandlungstagen tätig wird‘) und S. 12 (‚Zu § 14‘: Einsatz ‚in einem
+    Vierteljahr des ersten und sodann neuerlich im gleichen Vierteljahr des zweiten Jahres‘). Bruch-Lesart wie
+    `hauptdienstlisteSollErfuellt`; Prognose eines der beiden Jahre. -/
+def hauptdienstlisteSollJeVierteljahr (g : Gericht) (q1 q2 q3 q4 : Quartal) : Bool :=
+  hauptdienstlisteSollErfuellt g q1.tage q1.personen && hauptdienstlisteSollErfuellt g q2.tage q2.personen &&
+  hauptdienstlisteSollErfuellt g q3.tage q3.personen && hauptdienstlisteSollErfuellt g q4.tage q4.personen
+
+/-- § 13 Abs 5 Satz 1, Lesart **Jahressumme**: Der Zuschlag wird an allen Verhandlungstagen und allen Personen der
+    Hauptdienstlisten eines Jahres gemessen („an fünf Verhandlungstagen im Jahr“; „Hauptdienstlisten“ in der Mehrzahl). -/
+def hauptdienstlisteSollImJahr (g : Gericht) (q1 q2 q3 q4 : Quartal) : Bool :=
+  hauptdienstlisteSollErfuellt g (q1.tage + q2.tage + q3.tage + q4.tage) (q1.personen + q2.personen + q3.personen + q4.personen)
+
+/-- Beide Lesarten zusammen: `ja`, wenn beide erfüllt sind, `nein`, wenn schon die Jahressumme fehlt, sonst `offen`
+    (Jahressumme genügt, mindestens eine Vierteljahresliste nicht). -/
+def hauptdienstlisteSollLesarten (g : Gericht) (q1 q2 q3 q4 : Quartal) : Wertung :=
+  if hauptdienstlisteSollJeVierteljahr g q1 q2 q3 q4 then .ja
+  else if hauptdienstlisteSollImJahr g q1 q2 q3 q4 then .offen
+  else .nein
+
+/-- **Satz (die Lesart je Vierteljahr ist die strengere):** Erreicht jede Vierteljahresliste den Zuschlag, erreicht ihn auch
+    die Jahressumme. Umgekehrt nicht (`hauptdienstliste_quartale`). -/
+theorem jeVierteljahr_imJahr (g : Gericht) (q1 q2 q3 q4 : Quartal)
+    (h : hauptdienstlisteSollJeVierteljahr g q1 q2 q3 q4 = true) : hauptdienstlisteSollImJahr g q1 q2 q3 q4 = true := by
+  simp only [hauptdienstlisteSollJeVierteljahr, hauptdienstlisteSollImJahr, hauptdienstlisteSollErfuellt,
+    Bool.and_eq_true, decide_eq_true_eq, Nat.mul_add] at h ⊢
+  omega
+
+/-- **Beispiel (47/48 und 71/72), Geschworenengericht mit 30 Verhandlungstagen im Jahr, 20 davon im ersten Vierteljahr:** Mit
+    72 Personen im Jahr, davon 47 im ersten Viertel, genügt die Jahressumme, die erste Liste (Soll 48) aber nicht: `offen`.
+    Mit 48 im ersten Viertel genügen beide: `ja`. Mit 71 im Jahr fehlt schon die Jahressumme: `nein`. -/
+theorem hauptdienstliste_quartale :
+    hauptdienstlisteSollLesarten .geschworenengericht ⟨20, 47⟩ ⟨10, 25⟩ ⟨0, 0⟩ ⟨0, 0⟩ = .offen ∧
+    hauptdienstlisteSollLesarten .geschworenengericht ⟨20, 48⟩ ⟨10, 24⟩ ⟨0, 0⟩ ⟨0, 0⟩ = .ja ∧
+    hauptdienstlisteSollLesarten .geschworenengericht ⟨20, 47⟩ ⟨10, 24⟩ ⟨0, 0⟩ ⟨0, 0⟩ = .nein := by
+  decide
+
 /-! ## § 14: Ladung und höchstens fünf Verhandlungstage -/
 
 /-- § 14 Abs 2 Satz 1: Ladungen sind „tunlichst nicht später als vierzehn Tage vor der ersten Verhandlung zuzustellen“. Lesart:
@@ -410,7 +464,8 @@ structure Heranziehung where
   deriving DecidableEq, Repr
 
 /-- § 14 Abs 3 Satz 1: „in jedem der beiden Jahre zum Dienst an höchstens fünf Verhandlungstagen heranzuziehen“. Lesart: Die
-    geplanten Tage eines Jahres zusammen höchstens fünf. Ausnahme § 14 Abs 3 Satz 3 mit § 13 Abs 6 Satz 2: Ist die Jahresliste
+    geplanten Tage eines Jahres zusammen höchstens fünf (zur zweiten Lesart für eine weitere Ladung siehe
+    `neueLadungLesarten`). Ausnahme § 14 Abs 3 Satz 3 mit § 13 Abs 6 Satz 2: Ist die Jahresliste
     erschöpft, werden die Personen „neuerlich zum Dienst“ herangezogen (`erschoepft`). -/
 def heranziehungZulaessig (erschoepft : Bool) (hs : List Heranziehung) : Bool :=
   erschoepft || decide ((hs.map Heranziehung.geplant).sum ≤ 5)
@@ -418,6 +473,27 @@ def heranziehungZulaessig (erschoepft : Bool) (hs : List Heranziehung) : Bool :=
 /-- § 14 Abs 3 Satz 2: tatsächliche Diensttage im Jahr. Die Pflicht, eine begonnene Verhandlung „ungeachtet der Geltungsdauer
     der Dienstliste bis zur Urteilsfällung fortzusetzen“, kennt keine Obergrenze. -/
 def diensttage (hs : List Heranziehung) : Nat := (hs.map Heranziehung.tatsaechlich).sum
+
+/-- § 14 Abs 3 Satz 1: eine **weitere Ladung** im selben Jahr zu `neu` geplanten Tagen nach abgeschlossenen Verhandlungen
+    `frueher`. Ob dafür deren geplante Tage zählen (`heranziehungZulaessig`) oder die tatsächlich geleisteten (`diensttage`,
+    also samt Fortsetzungstagen), sagt der Text nicht; VwGH und OGH haben es, soweit gesucht, nicht entschieden. `ja` oder
+    `nein` nur, wenn beide Lesarten übereinstimmen. Ist die Jahresliste erschöpft (§ 13 Abs 6 Satz 2), gilt die Grenze nicht. -/
+def neueLadungLesarten (erschoepft : Bool) (frueher : List Heranziehung) (neu : Nat) : Wertung :=
+  let geplant := heranziehungZulaessig erschoepft (⟨neu, neu⟩ :: frueher)
+  let geleistet := erschoepft || decide (diensttage frueher + neu ≤ 5)
+  if geplant && geleistet then .ja
+  else if geplant || geleistet then .offen
+  else .nein
+
+/-- **Beispiele:** Nach einer auf zwei Tage geplanten, neun Tage dauernden Verhandlung ist eine Ladung zu einem weiteren Tag
+    nach den geplanten Tagen zulässig (2 + 1), nach den geleisteten nicht (9 + 1): `offen`. Dauerte sie zwei Tage: `ja`. Drei
+    geplante und geleistete Tage und drei weitere: `nein`. War sie auf fünf Tage geplant und endete nach zwei, ist es umgekehrt:
+    `offen`. Bei erschöpfter Jahresliste: `ja`. Genau fünf geleistete Tage halten die Grenze noch. -/
+theorem neue_ladung_beispiele :
+    neueLadungLesarten false [⟨2, 9⟩] 1 = .offen ∧ neueLadungLesarten false [⟨2, 2⟩] 1 = .ja ∧
+    neueLadungLesarten false [⟨3, 3⟩] 3 = .nein ∧ neueLadungLesarten false [⟨5, 2⟩] 1 = .offen ∧
+    neueLadungLesarten true [⟨3, 3⟩] 3 = .ja ∧ neueLadungLesarten false [⟨5, 3⟩] 2 = .offen := by
+  decide
 
 /-- **Satz (höchstens fünf Verhandlungen im Jahr):** Ist die Heranziehung zulässig, die Jahresliste nicht erschöpft und jede
     Verhandlung auf mindestens einen Tag geladen, wird eine Person in einem Jahr zu höchstens fünf Verhandlungen herangezogen. -/

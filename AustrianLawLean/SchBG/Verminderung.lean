@@ -42,6 +42,15 @@ Für die heutige Rundung auf volle Euro wird daraus kein Schluss gezogen.
 Nicht gelesen: der Ausschussbericht und die Kundmachung; dass die Sätze Gesetz wurden, ist aus der Übereinstimmung
 mit dem geltenden Wortlaut geschlossen. Die Suche nach Rechtsprechung steht in `SchBG/Hoehe.lean`, Annahme 1.
 
+## Verwaltungspraxis
+
+Durchführungsrichtlinien (2014) zum Verfahren nach dem Schülerbeihilfengesetz 1983 (Beilage zum Rundschreiben 26/2014,
+rundschreiben.bmbwf.gv.at, abgerufen am 31. Dezember 2026), Pkt. 7.1 und 7.4.1, S. 22 und 24: Die zumutbare
+Unterhaltsleistung wird bei beiden Beihilfen einmal abgezogen (die ‚zustehende Beihilfe‘ enthält Schul- und
+Heimbeihilfe), bei nur einer Beihilfe halb. Das deckt sich mit `jeZurHaelfte`. Die Richtlinien sind keine Norm, beziehen
+sich auf die Fassung BGBl. I Nr. 154/2013 mit damaligen Beträgen; ob die Verwaltung 2026/27 ebenso rechnet, ist nicht
+geprüft. Ob die Rundung auf volle Euro je Beihilfe oder auf die Summe angewandt wird, sagen die Richtlinien nicht.
+
 ## Befunde
 
 * **Die Materialien ziehen die Unterhaltsleistung nur einmal ab (`beispiel_a_materialien`):** Das Rechenbeispiel der
