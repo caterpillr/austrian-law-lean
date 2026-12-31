@@ -574,7 +574,7 @@ THEMA_GESETZ = {
        "EFZG GSVG GlBG HBeG IESG KJBG MSchG SchPflG SchUG SchVG SchUGBKV SchZG SchOG StudFG SchBG UG FHG HG HSG UrlG SHGG WMG SOHAG NOeKGG OoeKBBG FreiwG DLSG "
        "WrKGG WrJSchG OoeLVBG NOeLVBG BaeckAG KAAZG BZG BgldJSchG KOVG KGEG OFG HOG WFBG BDG GehG VBG PG1965 FeiertagsruheG DHG BUAG BKUVG NVG LAG LDG PKG BezugeG RUG BRPG HbG HeimarbG BSchEG FSVG JournG KSVFG NSchG TRDG KtnHG TirHPG WrWWPG Heimrecht "
        "UFGAE Jugendschutz KJSG NOeJG OoeJSchG SJG StJG TJG VbgKJG KKBBG TKBG VbgKBBG GemVBG SbgGVBG StmkGVBG TirGVBG BgldSHG KtnSHG NOeSHAG OoeSHG SbgSHG TMSG",
-    3: "BgldHKG EnergiearmutsG KWKG LPachtG StartWG TGVG MRG RichtWG WEG BTVG WGG WrBaumSchG WWFSG BgldFLG KtnFLG OoeFLG HeizKG BgldBauG KBO NOeBO OoeBauO SbgBauPolG StmkBauG TBO VbgBauG WrBO GBG BauRG "
+    3: "BgldHKG EnergiearmutsG KWKG LPachtG StartWG TGVG MRG RichtWG WEG BTVG WGG WrBaumSchG WWFSG BgldFLG KtnFLG OoeFLG SbgSERG HeizKG BgldBauG KBO NOeBO OoeBauO SbgBauPolG StmkBauG TBO VbgBauG WrBO GBG BauRG "
        "GrStG BWAG DMSG ElWG MaklerG GrEStG GGG WWBG Raumordnung EAVG EWG EAG LiegTeilG WKlG KlGG NOeCPG KtnCPG SbgCampG TirCampG VbgCampG BgldCampG SbgGVG StmkGVG VGVG SbgGSG "
        "Bauordnung WrAufzG KtnAG TirAufzHG OoeAufzG NOeAufzO BglGVG KGVG NoeGVG OoeGVG BgldWFG KtnWBFG OoeWBFG SbgWFG StmkWFG TirWFG VbgWBFG KtnStrG OoeStrG StmkStrG TirStrG NOeStrG VbgStrG SbgStrG BgldStrG StudHG",
     4: "RHPG LuftEG FWBG BSpG ABGB FAGG KSchG VGG PRG VKrG TNG AStG ZivMediatG EO PHG ZaDiG VZKG VersVG KHVG VOEG TKG ECG EKHG EisbBFG MarkSchG NOeFischG OoeFischG BWG ESAEG FMGwG "
@@ -2068,8 +2068,10 @@ FRAGEN_GRUPPE = {
     "SozialbetreuungsberufeTirol": 2,  # AustrianLawLean/Fragen/SozialbetreuungsberufeTirol.lean (Tiroler Sozialbetreuungsberufe)
     "StatistikGeodaten1": 7,  # AustrianLawLean/Fragen/StatistikGeodaten1.lean (Umweltinformation in Salzburg: Fristen)
     "AnlagenStrafen": 6,  # AustrianLawLean/Fragen/AnlagenStrafen.lean (IPPC-Anlagengesetze Burgenland, Kärnten, Wien: Strafen)
+    "BauprodukteLaender": 6,  # AustrianLawLean/Fragen/BauprodukteLaender.lean (Bauprodukte-Strafen Burgenland, Niederösterreich)
     "BgldGemeindebezuege": 6,  # AustrianLawLean/Fragen/BgldGemeindebezuege.lean (Bezüge der Gemeindeorgane im Burgenland)
     "OeffisBahn1Rest": 6,  # AustrianLawLean/Fragen/OeffisBahn1Rest.lean (Unfalluntersuchung Schiene, Eisenbahnbuchanlegung)
+    "StrassentunnelPflichten": 6,  # AustrianLawLean/Fragen/StrassentunnelPflichten.lean (Videodaten im Straßentunnel)
     "WohnbeihilfeKaernten": 3,  # AustrianLawLean/Fragen/WohnbeihilfeKaernten.lean (K-WBHG, Oö. Wohnbeihilfen-VO)
     "WohnenBoden2": 3,  # AustrianLawLean/Fragen/WohnenBoden2.lean (WohnInsG, LBewG)
     "ZulagenBundRest": 3,  # AustrianLawLean/Fragen/ZulagenBundRest.lean (Auslandszulage und Bereitstellungsprämie des Bundes)
@@ -2503,6 +2505,7 @@ FRAGEN_GRUPPE = {
     "KtnGemeindehaushalt": 7,  # AustrianLawLean/Fragen/KtnGemeindehaushalt.lean
     "Leistungsbezug": 2,  # AustrianLawLean/Fragen/Leistungsbezug.lean (ASVG §§ 89 bis 111)
     "Pflanzenschutz": 5,  # AustrianLawLean/Fragen/Pflanzenschutz.lean (Vlbg. PflSchG §§ 15, 16, 32; K-LPG §§ 6, 13)
+    "PflanzenschutzSteiermark": 5,  # AustrianLawLean/Fragen/PflanzenschutzSteiermark.lean (Stmk. PSMG §§ 3, 5, 6, 22b)
     "JustizOrganisation": 2,  # AustrianLawLean/Fragen/JustizOrganisation.lean (RPflG; StAG-DV)
     "HeerStrafrecht": 2,  # AustrianLawLean/Fragen/HeerStrafrecht.lean (MilStG 1970 §§ 6 bis 9, 12, 14, 17)
     "BauAbstaendeAufzug": 2,  # AustrianLawLean/Fragen/BauAbstaendeAufzug.lean (Landesrecht: Abstände und Aufzug in OÖ und Sbg)

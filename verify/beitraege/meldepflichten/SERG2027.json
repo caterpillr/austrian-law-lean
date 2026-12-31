@@ -1,0 +1,23 @@
+{
+ "modul": "AustrianLawLean/Meldepflichten/SERG2027.lean",
+ "zeilen": [
+  {
+   "summe": "7ad711fab7",
+   "id": "bauaenderung",
+   "satz": "serg_bauaenderung",
+   "im_satz": "anspruchBauaenderung ⟨2027, 1, 1⟩ 2027 false = some nein",
+   "im_text": "kein Holz"
+  },
+  {
+   "summe": "a71d8f20dd",
+   "id": "teilungsmitteilung",
+   "satz": "serg_teilungsmitteilung",
+   "im_satz": "= some .mitteilung",
+   "im_text": "Vor der Eintragung der Teilung"
+  }
+ ],
+ "saetze": {
+  "serg_bauaenderung": "AustrianLawLean.SbgSERG.Verfahren.anspruchBauaenderung ⟨2027, 1, 1⟩ 2027 false = some nein ∧ AustrianLawLean.SbgSERG.Verfahren.anspruchBauaenderung ⟨2027, 1, 1⟩ 2027 true = some offen",
+  "serg_teilungsmitteilung": "AustrianLawLean.SbgSERG.Bestand.teilungsweg ⟨2027, 3, 1⟩ true 5000 100000 0 = some .mitteilung"
+ }
+}

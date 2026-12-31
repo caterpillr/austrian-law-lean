@@ -1,0 +1,23 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000036",
+  "indizes": [
+    "8205 Baustoffe, Bauprodukte"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk. BPMG",
+      "gesetzesnummer": "20000036",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LST40031078",
+      "hash": "sha256:33c0db51c6fb70028ffa84c96f470b57ba49db6cf48bf600d43f3007ea0608ba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-30",
+      "dateien": [
+        "AustrianLawLean/StmkBauprodG/Strafen.lean"
+      ]
+    }
+  ]
+}
