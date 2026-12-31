@@ -3021,6 +3021,7 @@ import AustrianLawLean.Fragen.OGGeschaeftsfuehrungAllaussagen
 import AustrianLawLean.Fragen.OGGesellschafterpflichtenAllaussagen
 import AustrianLawLean.Fragen.OGGewinn
 import AustrianLawLean.Fragen.OldtimerUndAutostrafen
+import AustrianLawLean.Fragen.OoeEnergieeffizienz
 import AustrianLawLean.Fragen.OoeGemeindeMandat
 import AustrianLawLean.Fragen.OoeJugendschutzAllaussagen
 import AustrianLawLean.Fragen.OoeKinderbetreuung
@@ -5293,6 +5294,7 @@ import AustrianLawLean.OoeBZG.Bienenstand
 import AustrianLawLean.OoeBZG.Strafen
 import AustrianLawLean.OoeBZG.Wanderung
 import AustrianLawLean.OoeBZG.Zucht
+import AustrianLawLean.OoeEEffG.Oeffentliche
 import AustrianLawLean.OoeFischG.Legitimation
 import AustrianLawLean.OoeFischG.Schonzeit
 import AustrianLawLean.OoeFLG.Abfindung

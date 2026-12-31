@@ -4243,6 +4243,7 @@
 | [`OoeBZG/Strafen.lean`](AustrianLawLean/OoeBZG/Strafen.lean) | § 17 Oö. Bienenzuchtgesetz | `ooe_strafrahmen` |
 | [`OoeBZG/Wanderung.lean`](AustrianLawLean/OoeBZG/Wanderung.lean) | §§ 7, 10, 11 Oö. Bienenzuchtgesetz | `ooe_anzeige_acht_tage`, `ooe_untersagung_gruende` |
 | [`OoeBZG/Zucht.lean`](AustrianLawLean/OoeBZG/Zucht.lean) | §§ 13, 14 Oö. Bienenzuchtgesetz (Schutzgebiete) | `ooe_schutzgebiet_vier_km`, `ooe_neuaufstellung_braucht_zustimmung` |
+| [`OoeEEffG/Oeffentliche.lean`](AustrianLawLean/OoeEEffG/Oeffentliche.lean) | §§ 5, 6, 17, 19 Oö. EEffG (Einsparpflicht, Renovierungsquote, Geltung, Strafrahmen), keine Entscheidung | `sparpflichtGilt`, `quoteErfuellt`, `strafobergrenzeCent` |
 | [`OoeFischG/Legitimation.lean`](AustrianLawLean/OoeFischG/Legitimation.lean) | §§ 13, 14, 15, 16, 20 Oö. Fischereigesetz 2020 | `jahreskarte_ab_zwoelf`, `dritte_gastkarte_nie`, `sperre_endet_spaetestens`, `fischfang_ohne_legitimation_nie_zulaessig` |
 | [`OoeFischG/Schonzeit.lean`](AustrianLawLean/OoeFischG/Schonzeit.lean) | §§ 30, 48 Oö. Fischereigesetz 2020 | `entnahme_erlaubt_genau_dann`, `ohne_legitimation_strenger_als_vergessen`, `verfall_nur_bei_schwerem` |
 | [`OoeFLG/Abfindung.lean`](AustrianLawLean/OoeFLG/Abfindung.lean) | §§ 14, 15, 19, 20, 20a, 22 und 25 Oö. FLG 1979 (Abfindung, vorläufige Übernahme, Anträge, Schadenersatz, Pacht) | `geldabfindung_oe_pflicht`, `aufteilung_braucht_alle_ooe`, `schlichtungstermin_noetig` |
