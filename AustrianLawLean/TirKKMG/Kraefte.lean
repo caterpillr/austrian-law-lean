@@ -227,6 +227,7 @@ example : (Heranziehung.mk .ja .ja true false true .nein false).zulaessig = .ja 
 inductive Widmung where
   /-- Vom Bund der Erfüllung von Hoheitsaufgaben gewidmet (Bundespolizei, Bundesheer). -/
   | bundeshoheit
+  /-- Post- oder Telekommunikationsunternehmen, das den Universaldienst besorgt. -/
   | postUniversaldienst
   | oebb
   | sonstige

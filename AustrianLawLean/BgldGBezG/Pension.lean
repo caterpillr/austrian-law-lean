@@ -48,7 +48,7 @@ Keine.
 
 ## Befunde
 
-* Der Beitragssatz sinkt mit dem Geburtsjahr nie an (`beitragssatz_nicht_steigend`): Wer jünger ist, zahlt höchstens so viel Prozent.
+* Der Beitragssatz steigt mit dem Geburtsjahr nie an (`beitragssatz_nicht_steigend`): Wer jünger ist, zahlt höchstens so viel Prozent.
 * Bei freiwilliger Vorsorge ergeben der verringerte Bezug und der Beitrag der Gemeinde zusammen genau den bisherigen Bezug
   (`vorsorge_summe`).
 
