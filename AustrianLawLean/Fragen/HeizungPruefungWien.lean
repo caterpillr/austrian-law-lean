@@ -4,7 +4,7 @@ import AustrianLawLean.WHLKG.Pruefberechtigte
 /-!
 # Fragen: Neue Heizgeräte und Prüfberechtigte in Wien
 
-Alltagsfragen zum Wiener Heizungs-, Lüftungs- und Klimaanlagengesetz 2015 (§§ 4 bis 6, 10, 11d, 27, 28). Antworten unter den
+Alltagsfragen zum Wiener Heizungs-, Lüftungs- und Klimaanlagengesetz 2015 (§§ 4 bis 6, 11d, 27, 28). Antworten unter den
 Annahmen der Module. Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -30,16 +30,18 @@ theorem frage_pellets_teillast :
 
 /-- **Frage:** Ein Durchlauferhitzer mit 12 kW für die Wohnung in Wien erreicht 83 Prozent Wirkungsgrad. Reicht das, wenn
 keine unionsrechtliche Durchführungsmaßnahme für ihn gilt?
-**Antwort:** Ja. Bis 12 kW genügen 83 Prozent, erst bei größeren Geräten verlangt das Gesetz etwas mehr (§ 5 Z 3 WHLKG). -/
+**Antwort:** Ja, wenn er den Wert bei voller Leistung und bei Teillast erreicht. Bis 12 kW genügen 83 Prozent, erst bei
+größeren Geräten verlangt das Gesetz etwas mehr (§ 5 Z 3 WHLKG). -/
 theorem frage_durchlauf :
-    wirkungsgrad musterTag .nein .durchlauf .nenn 120 830 = .ja := by
+    wirkungsgrad musterTag .nein .durchlauf .nenn 120 830 = .ja ∧
+    wirkungsgrad musterTag .nein .durchlauf .teil 120 830 = .ja := by
   decide +kernel
 
-/-- **Frage:** Ein Pelletskessel mit 6 kW wird in Wien in Verkehr gebracht. Muss der Hersteller die Abgaswerte bei
+/-- **Frage:** Ein Pelletskessel mit 6 kW ohne Pufferspeicher wird in Wien in Verkehr gebracht. Muss der Hersteller die Abgaswerte bei
 Teillast bei 30 Prozent der Leistung nachweisen?
 **Antwort:** Nein. Unter 8 kW wird bei Holzpellets bei 2,5 kW gemessen (§ 6 Abs 3 Z 1 WHLKG). -/
 theorem frage_pellets_klein :
-    teillastpunkt (.pellets .zentralheizgeraet) 60 = .genau 2500 := by
+    teillastpunkt (.pellets .zentralheizgeraet) 60 false = .genau 2500 := by
   decide
 
 /-- **Frage:** Ein Hersteller hat in Wien das letzte Exemplar eines Heizgeräts am 10. Mai 2020 gebaut. Muss er die
@@ -48,12 +50,13 @@ Konformitätsunterlagen am 11. Mai 2030 noch bereithalten?
 theorem frage_unterlagen : bereithalten ⟨2020, 5, 10⟩ ⟨2030, 5, 11⟩ = .endetNachDiesemAbsatz := by decide
 
 /-- **Frage:** Darf in Wien ein Ziviltechniker oder eine Ziviltechnikerin Ihre Heizung mit mehr als 70 kW inspizieren?
-**Antwort:** Nein. Die Inspektion dürfen nur fachkundige Personen mit Befähigung zur Heizungs- und Lüftungstechnik, zur
-Kälte- und Klimatechnik oder als Ingenieurbüro durchführen (§ 27 Abs 2a WHLKG). -/
+**Antwort:** Nein, nicht allein als Ziviltechniker oder Ziviltechnikerin. Die Inspektion dürfen nur fachkundige Personen mit
+Befähigung zur Heizungs- und Lüftungstechnik, zur Kälte- und Klimatechnik oder als Ingenieurbüro durchführen (§ 27 Abs 2a
+WHLKG). -/
 theorem frage_ziviltechniker_inspektion : inspektion ⟨2026, 12, 29⟩ .ziviltechnik .ja = .nein := by decide
 
-/-- **Frage:** Darf ein Installateurbetrieb in Wien die einfache Überprüfung Ihrer Heizung machen, obwohl er keine
-Prüfnummer hat?
+/-- **Frage:** Darf ein Installateurbetrieb in Wien die einfache Überprüfung Ihrer Heizung machen, obwohl er weder eine
+Prüfnummer noch eine Prüfberechtigung eines anderen Bundeslandes hat?
 **Antwort:** Nein. Fachunternehmen brauchen dafür eine Prüfnummer des Magistrats (§ 28 Abs 1 WHLKG). -/
 theorem frage_pruefnummer : einfachePruefung ⟨2026, 12, 29⟩ .gewerbe false = .nein := by decide
 
