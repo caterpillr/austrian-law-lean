@@ -21,7 +21,7 @@ Zitate (wörtlich, Auszüge):
   Leben und Gesundheit zu entnehmen ist.“
 * **§ 43 Abs 2 (LBG40027583):** „Der Flächenwidmungsplan darf im Übrigen nur abgeändert werden, wenn sich die Planungsgrundlagen
   infolge Auftretens neuer Tatsachen oder Planungsabsichten in der Gemeinde wesentlich geändert haben.“
-* **§ 56 Abs 16:** „Die Fristen der § 42a Abs. 2, § 44 Abs. 8, § 44a Abs. 8 und § 48a Abs. 2 beginnen mit dem Zeitpunkt des
+* **§ 56 Abs 16 (LBG40027590):** „Die Fristen der § 42a Abs. 2, § 44 Abs. 8, § 44a Abs. 8 und § 48a Abs. 2 beginnen mit dem Zeitpunkt des
   Inkrafttretens der Novelle“ (des Bgld. RPG 2019, LGBl. Nr. 108/2024).
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
