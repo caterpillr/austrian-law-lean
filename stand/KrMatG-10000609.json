@@ -7,6 +7,9 @@
       "art": "§",
       "nummer": "1",
       "dokumentnummer": "NOR40129937",
+      "hash": "sha256:12624a1f2239d592da2e921302ec692f2fda48ec4fa81cb30bb66b2ca0133a51",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/KrMatG/Bewilligung.lean"
       ]
@@ -17,6 +20,9 @@
       "art": "§",
       "nummer": "3",
       "dokumentnummer": "NOR40154680",
+      "hash": "sha256:27fb3015c94273cd9a9a62a20536e87eb5d7ae746acd5dd54ffb91bb98f6af36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/KrMatG/Bewilligung.lean"
       ]
@@ -27,6 +33,9 @@
       "art": "§",
       "nummer": "4",
       "dokumentnummer": "NOR40129948",
+      "hash": "sha256:89b099e63a5c7a455196605fe4d44721a86ec900779b59a90a6d7210f85d7dd1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/KrMatG/Bewilligung.lean"
       ]
@@ -37,6 +46,9 @@
       "art": "§",
       "nummer": "5",
       "dokumentnummer": "NOR40129941",
+      "hash": "sha256:fbe0f21dc344f45c4e1388dd96d0e2b12345bca3004e719fba7e847aee041062",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/KrMatG/Bewilligung.lean"
       ]
@@ -47,6 +59,9 @@
       "art": "§",
       "nummer": "7",
       "dokumentnummer": "NOR40217686",
+      "hash": "sha256:bba7973493a5e17812f6d2a501fe1c6bd7803cb57285debd73fea35abd3c3656",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/KrMatG/Strafen.lean"
       ]
@@ -57,6 +72,9 @@
       "art": "§",
       "nummer": "8",
       "dokumentnummer": "NOR40138774",
+      "hash": "sha256:dc27c32c5359e49bbf2e75ef33f807dc35381a9bbbf71ae13cc5e2b18b0fecb6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/KrMatG/Strafen.lean"
       ]
