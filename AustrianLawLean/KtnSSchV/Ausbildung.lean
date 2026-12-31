@@ -31,16 +31,17 @@ Keine Entscheidung zu dieser Verordnung im Modell (Stand der Abfrage: siehe PR-T
 * Die Zulassung zu einem Lehrgang ist an Voraussetzungen gebunden, die der Text an derselben Stelle nennt (§ 1 Abs 3 lit a bis g).
   Fehlt eine davon, ist die Zulassung ausgeschlossen. Ein Alter nennt der Text nur für den Schilehrer-Anwärter (15 Jahre), nicht für
   den Snowboardlehrer-Anwärter.
-* Ein Lebensjahr, das am Tag selbst vollendet wird, ist nach dem Modell `offen`: das Zivilrecht rechnet ab dem Geburtstag, der VwGH
-  (84/03/0354) erst mit dessen Ablauf. Ab dem Tag danach ist es ein `ja`.
+* Das Mindestalter „vollendet haben“ gilt nach dem Modell ab Beginn des Geburtstags (Zivilrecht, § 903 ABGB, Regel des
+  Grundlagenmoduls). Die VwGH-Lesart (84/03/0354: erst mit Ablauf des Tages) betrifft dort Strafmündigkeit und Rechtsverlust und
+  wird hier nicht übernommen (Annahme unten).
 * Eine Gesamtbeurteilung ist nur „mit Erfolg“, wenn kein Prüfungsgegenstand mit „nicht genügend“ bewertet wurde (§ 19 Abs 3). Die
   Wiederholung ohne neuen Lehrgang ist höchstens zweimal möglich und nur bei höchstens drei solchen Gegenständen (§ 20 Abs 1).
   Das Modell sagt `nein` für den Weg ohne Lehrgang, nicht „keine Wiederholung“.
 
 ## Annahmen
 
-* „Mindestens zweiwöchige Tätigkeit als Lehrkraft“ (§ 10 Abs 1 und 2) zählt das Modell als 14 Tage im Dienst. Ob Kalendertage
-  oder Arbeitstage gemeint sind, sagt der Text nicht; die Eingabe `taetigkeitTage` ist die Zahl, die der Verband anerkennt.
+* „Mindestens zweiwöchige Tätigkeit als Lehrkraft“ (§ 10 Abs 1 und 2): 14 Tage im Dienst genügen sicher; bis 9 Tage reichen sicher
+  nicht; dazwischen (10 bis 13 Tage) ist die Zählweise (Kalender- oder Arbeitstage) nicht festgelegt, also `offen`.
 * Die allgemeinen Voraussetzungen des § 1 Abs 3 (lit c bis g) sind Eingaben mit der Wertung `offen`, wenn der Sachverhalt sie nicht festgestellt hat.
 * Die Zählung der Lehrgangstage folgt § 3 (Tabelle): Landesschilehrer 11 Tage. § 9 Abs 1 verlangt dafür
   „mit einer zusätzlichen Dauer von mindestens 10 Tagen“ nach dem ersten Teil; beides ist mit 11 verträglich.
@@ -50,6 +51,10 @@ Keine Entscheidung zu dieser Verordnung im Modell (Stand der Abfrage: siehe PR-T
 * § 1 Abs 1 bis 2 (Interessenverband, Bundessportakademie): Zuständigkeit, kein Rechtsfolgeelement für den Einzelnen.
 * § 2 (Pflichten der Teilnehmer, Ausschluss vom Lehrgang nach Abs 2 lit a bis e): Ausschlussgründe sind Wertungen des
   Ausbildungsleiters; nicht gerechnet.
+* Die Zulassung zur Prüfung nur nach dem erfolgreichen Lehrgang (§ 7 Abs 1, § 7d Abs 1, § 12 Abs 1, § 15 Abs 1, § 16 Abs 1,
+  § 16e Abs 1) und die Alpinausbildung als Zulassungsvoraussetzung (§ 15 Abs 1) sind nicht als Kette gerechnet; der Abschluss der
+  Vorstufe steht als Eingabe in den Zulassungen (LS1, LS2, Landessnowboard) oder ist nicht geprüft.
+* Befugnis (§ 22): die Stufe des Snowboardlehrer-Anwärters ist nicht geführt.
 * § 2a, § 4, § 6 bis § 8, § 11 Abs 1, § 13 bis § 16 Abs 2 und § 16d: Lehrstoff und Bildungsziele (Katalog), kein Regelungsgehalt
   im Sinne des Projekts; die Stundenzahl steht in § 5, § 7b, § 9 Abs 2, § 14 Abs 1, § 16b Abs 2 (nicht gerechnet).
 * § 17 Abs 1 und 2 (Ausschreibung, Mündlichkeit): Verfahrensregel ohne Frist.
@@ -89,13 +94,18 @@ def dauerTage : Lehrgang → Nat
   | .snowboardAnwaerter => 10
   | .landessnowboardlehrer => 10
 
-/-- Ein Lebensjahr ist am Stichtag als Wertung vollendet: `ja`, wenn der Geburtstag vor dem Stichtag liegt; `offen`, wenn
-    der Stichtag der Geburtstag selbst ist (Zivilrecht ab dem Beginn des Tages, VwGH 84/03/0354 erst mit Ablauf);
-    `nein` davor. Gleiche Regel in den anderen Modulen der Verordnung und des Gesetzes. -/
+/-- Ein Lebensjahr ist am Stichtag als Wertung vollendet, für das Ende einer Pflicht („bis zum vollendeten …“): `ja`, wenn der
+    Geburtstag vor dem Stichtag liegt; `offen`, wenn der Stichtag der Geburtstag selbst ist (Zivilrecht ab Beginn des Tages,
+    VwGH 84/03/0354 erst mit Ablauf); `nein` davor. -/
 def lebensjahrVollendet (geb stichtag : AustrianLawLean.Grundlagen.Datum) (n : Nat) : Wertung :=
   if AustrianLawLean.Grundlagen.Datum.vollendetNachAblauf geb stichtag n then ja
   else if AustrianLawLean.Grundlagen.Datum.vollendetAmAnfang geb stichtag n then offen
   else nein
+
+/-- Ein Mindestalter „vollendet haben“ (Zulassung): nach dem Grundlagenmodul ab Beginn des Geburtstags (§ 903 Satz 1 ABGB):
+    `ja` ab dem Geburtstag, `nein` davor. -/
+def lebensjahrErreicht (geb stichtag : AustrianLawLean.Grundlagen.Datum) (n : Nat) : Wertung :=
+  if AustrianLawLean.Grundlagen.Datum.vollendetAmAnfang geb stichtag n then ja else nein
 
 /-- Mindestalter für die Zulassung nach § 1 Abs 3 lit a. Für den Snowboardlehrer-Anwärter nennt der Text kein Alter (`none`). -/
 def mindestalter : Lehrgang → Option Nat
@@ -128,20 +138,21 @@ structure Bewerber where
   gelaendefahren : Wertung
   /-- § 16c Abs 1: erfolgreicher Abschluss der Prüfung zum Snowboardlehrer-Anwärter. -/
   snowboardAnwaerterPruefung : Wertung
-  /-- § 16c Abs 1: Absolvierung des Alpinkurses. Der Verweis nennt § 16 Abs 2 lit b; dort steht das Geländefahren, die Alpinausbildung steht in lit c (offen, siehe Kopf). -/
+  /-- § 16c Abs 1: Absolvierung des Alpinkurses (Eingabe; der Verweis auf § 16 Abs 2 lit b wird hier nicht entschieden). -/
   alpinkurs : Wertung
 
 /-- § 1 Abs 3 lit c bis g: die allgemeinen Voraussetzungen jedes Lehrgangs. Ein `nein` in einer Voraussetzung entscheidet. -/
 def allgemein (b : Bewerber) : Wertung :=
   und (und (und (und b.ewrStaatsbuerger b.deutschKenntnisse) b.koennen) b.gebuehrBezahlt) b.verlaesslich
 
-/-- § 10 Abs 1 und 2: mindestens zwei Wochen, hier 14 Tage im Dienst (Annahme, siehe Kopf). -/
+/-- § 10 Abs 1 und 2: mindestens zwei Wochen. Ab 14 Tagen `ja`; bis 9 Tage `nein`; dazwischen `offen`, weil die Zählweise
+    nicht festgelegt ist (Annahme, siehe Kopf). -/
 def taetigkeitZweiWochen (b : Bewerber) : Wertung :=
-  if 14 ≤ b.taetigkeitTage then ja else nein
+  if 14 ≤ b.taetigkeitTage then ja else if b.taetigkeitTage ≤ 9 then nein else offen
 
 /-- Zulassung zum Schilehrer-Anwärter-Lehrgang: § 1 Abs 3 lit a bis g, Alter 15 Jahre als Wertung. -/
 def zulassungAnwaerter (b : Bewerber) : Wertung :=
-  und (lebensjahrVollendet b.geburt b.stichtag 15) (allgemein b)
+  und (lebensjahrErreicht b.geburt b.stichtag 15) (allgemein b)
 
 /-- Zulassung zum Landesschilehrer erster Teil: Anwärterprüfung, zwei Wochen Tätigkeit, § 1 Abs 3. -/
 def zulassungLS1 (b : Bewerber) : Wertung :=
@@ -219,16 +230,13 @@ example : wiederholungOhneLehrgang 0 4 = nein := by decide
 /-- § 17 Abs 3: Beim praktischen Teil müssen immer mindestens drei Prüfer anwesend sein. Tatsache, daher `Bool`. -/
 def praktischBesetzt (anwesend : Nat) : Bool := decide (3 ≤ anwesend)
 
-/-- Ist die Schilehrer-Anwärterprüfung ohne fehlenden Teil zugelassen? Zulassungsvoraussetzungen sind Eingaben; ein
-    `nein` aus einer Eingabe bleibt `nein`, auch wenn andere Eingaben offen sind (feststehend schlägt offen). -/
-theorem taetigkeit_zu_kurz_nein (b : Bewerber) (h : b.taetigkeitTage < 14) :
+/-- Bis 9 Tage im Dienst ist die Zulassung zum Landesschilehrer erster Teil `nein`, auch wenn alle anderen Eingaben offen sind
+    (feststehend schlägt offen). -/
+theorem taetigkeit_zu_kurz_nein (b : Bewerber) (h : b.taetigkeitTage ≤ 9) :
     zulassungLS1 b = nein := by
+  have h14 : ¬ (14 ≤ b.taetigkeitTage) := by omega
   have hn : taetigkeitZweiWochen b = nein := by
-    unfold taetigkeitZweiWochen
-    split
-    · exfalso
-      omega
-    · rfl
+    simp [taetigkeitZweiWochen, h14, h]
   unfold zulassungLS1
   rw [hn]
   cases b.anwaerterPruefung <;> cases allgemein b <;> rfl
@@ -243,11 +251,17 @@ def musterBewerber : Bewerber :=
 /-- Beispiel (Ja): Der Muster-Bewerber ist 15 Jahre alt, am Tag nach dem Geburtstag. -/
 example : zulassungAnwaerter musterBewerber = ja := by decide
 
-/-- Beispiel (Offen): am Geburtstag selbst ist das 15. Lebensjahr nach Modell `offen`. -/
-example : zulassungAnwaerter { musterBewerber with stichtag := ⟨2025, 6, 1⟩ } = offen := by decide
+/-- Beispiel (Ja am Geburtstag): das Mindestalter „vollendet haben“ gilt ab Beginn des Geburtstags (Zivilrecht). -/
+example : zulassungAnwaerter { musterBewerber with stichtag := ⟨2025, 6, 1⟩ } = ja := by decide
+
+/-- Beispiel (Offen): 12 Tage im Dienst, Zählweise nicht festgelegt. -/
+example : zulassungLS1 { musterBewerber with taetigkeitTage := 12 } = offen := by decide
 
 /-- Beispiel (Nein): vor dem Geburtstag ist das Mindestalter nicht erreicht. -/
 example : zulassungAnwaerter { musterBewerber with stichtag := ⟨2025, 5, 31⟩ } = nein := by decide
+
+/-- Grenztag (Schwelle 14 Tage, § 10 Abs 1): mit 14 Tagen im Dienst und allen anderen Voraussetzungen ist die Zulassung `ja`. -/
+example : zulassungLS1 { musterBewerber with taetigkeitTage := 14 } = ja := by decide
 
 /-- Beispiel: ohne Anwärterprüfung ist die Zulassung zum Landesschilehrer erster Teil `nein`, auch bei offenem Rest. -/
 example : zulassungLS1 { musterBewerber with anwaerterPruefung := offen } = offen := by decide

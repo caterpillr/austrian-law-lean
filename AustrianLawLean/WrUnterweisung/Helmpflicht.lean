@@ -71,6 +71,9 @@ theorem helm_nach_fuenfzehn_nein (geb tag : AustrianLawLean.Grundlagen.Datum) (b
 /-- Beispiel (Ja): ein Kind, das am 10. März 2026 15 wird, ist am 1. Juli 2025 noch 14 und fährt auf einer Schipiste. -/
 example : helmPflichtErziehungsberechtigte ⟨2011, 3, 10⟩ ⟨2025, 7, 1⟩ ja = ja := by decide
 
+/-- Grenztag: am Tag vor dem 15. Geburtstag gilt die Pflicht noch (`ja`). -/
+example : helmPflichtErziehungsberechtigte ⟨2011, 3, 10⟩ ⟨2026, 3, 9⟩ ja = ja := by decide
+
 /-- Beispiel (Nein): am Tag nach dem 15. Geburtstag ist die Pflicht vorbei. -/
 example : helmPflichtErziehungsberechtigte ⟨2011, 3, 10⟩ ⟨2026, 3, 11⟩ ja = nein := by decide
 

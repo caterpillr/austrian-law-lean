@@ -29,14 +29,15 @@ Keine Entscheidung zu § 22 im Modell (Stand der Abfrage: siehe PR-Text).
 
 ## Annahmen
 
-* Die Stufen des § 22 sind die Schilauf-Stufen. Der Snowboard-Landeslehrer (§ 16a bis § 16e) hat nach dem Text keine eigene
-  Befugnisregel; das Modell behandelt ihn wie den Landesschilehrer, und das ist eine Annahme (`Lesart`).
+* Die Stufen des § 22 sind die Schilauf-Stufen. § 22 Abs 3 nennt Landesschilehrer und Landessnowboardlehrer gemeinsam; die Stufe
+  `landesschilehrer` gilt für beide (Annahme). Die Stufe des Snowboardlehrer-Anwärters (Abs 2) ist nicht geführt.
 * „Varianten im Nahbereich von Aufstiegshilfen“ und „Schirouten“ sind je eine Gelände-Art. Der Text nennt sie in Abs 3 mit
   „auf Pisten“ in einer Reihe; die Einteilung ist die des Modells.
 
 ## Nicht modelliert
 
 * § 22 Abs 1 als Ganzes (Verbot selbständigen Unterrichts): nur als Eingabe `unselbstaendig`.
+* Gelände: „Pisten“ (Abs 3) und „geöffnete Pisten“ (Abs 2) sind getrennte Arten; ob eine Piste geöffnet ist, ist Tatsache.
 * § 23 (Persönliche Voraussetzungen des Schischulbetreibers) und § 24 (Sachliche Voraussetzungen): Eignung der Räume,
   Abstand zum Schigebiet. Keine Rechnung, Wertung des Schischulbüros.
 
@@ -84,14 +85,16 @@ def unterrichtErlaubt (s : Stufe) (g : Gelaende) (unselbstaendig : Wertung) : We
 def fassungGiltAm (stichtag : AustrianLawLean.Grundlagen.Datum) : Wertung :=
   if AustrianLawLean.Grundlagen.Datum.le ⟨2023, 12, 7⟩ stichtag then ja else offen
 
-/-- Befugnis am Stichtag: die Fassung muss gelten, dann entscheidet die Regel (ein `offen` der Fassung bleibt `offen`,
-    ein `nein` der Regel bleibt `nein`). -/
+/-- Befugnis am Stichtag: vor dem Geltungsbeginn der Fassung `offen` (nicht gerechnet), sonst entscheidet die Regel. -/
 def unterrichtErlaubtAm (stichtag : AustrianLawLean.Grundlagen.Datum) (s : Stufe) (g : Gelaende)
     (unselbstaendig : Wertung) : Wertung :=
-  und (fassungGiltAm stichtag) (unterrichtErlaubt s g unselbstaendig)
+  if fassungGiltAm stichtag = ja then unterrichtErlaubt s g unselbstaendig else offen
 
 /-- Vor dem 7. Dezember 2023 ist die Befugnis nicht gerechnet: `offen`, auch wenn die Regel `ja` ergäbe. -/
 example : unterrichtErlaubtAm ⟨2023, 12, 6⟩ Stufe.anwaerter Gelaende.geoeffnetePiste ja = offen := by decide
+
+/-- Grenztag Fassung: am 7. Dezember 2023 gilt die Fassung des § 22 (`ja`). -/
+example : unterrichtErlaubtAm ⟨2023, 12, 7⟩ Stufe.anwaerter Gelaende.geoeffnetePiste ja = ja := by decide
 
 /-- Der Anwärter unterrichtet nur auf geöffneten Pisten (§ 22 Abs 2). -/
 theorem anwaerter_nur_geoeffnete_piste (g : Gelaende) (h : darf Stufe.anwaerter g = true) :

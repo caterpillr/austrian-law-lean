@@ -13,8 +13,8 @@ Fassung: § 12 (`LST40018969`).
 
 ## Geltungsbeginn
 
-Modelliert ist die Fassung vom 31. Dezember 2026. Das Gesetz ist am 9. Juli 2015 in Kraft getreten (§ 14). Die Helmpflicht
-gilt davor nach dem Landessportgesetz 1988 (§ 15), das nicht modelliert ist.
+Modelliert ist die Fassung vom 31. Dezember 2026. Das Gesetz ist am 9. Juli 2015 in Kraft getreten (§ 14). Ob das
+Landessportgesetz 1988 (§ 15) schon eine Helmpflicht enthielt, ist nicht geprüft.
 
 ## Rechtsprechung
 

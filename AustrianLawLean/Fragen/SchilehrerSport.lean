@@ -21,7 +21,7 @@ open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
 /-- **Frage:** Sie möchten in Kärnten die Ausbildung zum Schilehrer-Anwärter beginnen. Sie werden am 1. Juni 2025 15 Jahre alt und melden sich am 2. Juni 2025 an; die übrigen Voraussetzungen sind erfüllt. Ist das möglich?
-    **Antwort:** Ja. Das 15. Lebensjahr ist am Tag nach dem Geburtstag vollendet (§ 1 Abs 3 lit a der Kärntner Schischulenverordnung). Am Geburtstag selbst wäre das offen. -/
+    **Antwort:** Ja. Das Mindestalter von 15 Jahren ist mit dem Geburtstag erreicht (§ 1 Abs 3 lit a der Kärntner Schischulenverordnung). Die übrigen Voraussetzungen des § 1 Abs 3 müssen ebenfalls vorliegen. -/
 theorem frage_kaernten_anwaerter_ja :
     AustrianLawLean.KtnSSchV.Ausbildung.zulassungAnwaerter
       AustrianLawLean.KtnSSchV.Ausbildung.musterBewerber = ja := by
@@ -57,8 +57,8 @@ theorem frage_wien_diplom_alter :
         geburt := ⟨2006, 3, 10⟩, antrag := ⟨2025, 3, 11⟩ } = nein := by
   decide
 
-/-- **Frage:** Haben Sie in Wien nur die Schiführerausbildung gemacht. Dürfen Sie damit gegen Bezahlung Schiunterricht geben?
-    **Antwort:** Nein. Die Schiführerausbildung berechtigt nur zur alpinen Tourenführung (§ 10 Abs 2 Z 3 des Wiener Gesetzes über die Unterweisung in Wintersportarten). -/
+/-- **Frage:** Sie haben in Wien die Schiführerausbildung abgeschlossen. Berechtigt Sie die allein, gegen Bezahlung Schiunterricht zu geben?
+    **Antwort:** Nein. Die Schiführerausbildung selbst berechtigt nur zur alpinen Tourenführung (§ 10 Abs 2 Z 3 des Wiener Gesetzes über die Unterweisung in Wintersportarten). Für Unterricht braucht es die Berechtigung der Diplomschilehrerausbildung. -/
 theorem frage_wien_fuehrer_kein_unterricht :
     AustrianLawLean.WrUnterweisung.Lehrberechtigung.berechtigung
       AustrianLawLean.WrUnterweisung.Lehrberechtigung.Ausbildung.schiFuehrer ≠
@@ -73,7 +73,7 @@ theorem frage_wien_helm_erziehungsberechtigte :
       ⟨2011, 3, 10⟩ ⟨2025, 7, 1⟩ AustrianLawLean.Grundlagen.Wertung.Wertung.ja = ja := by
   decide
 
-/-- **Frage:** Ihre Tochter ist in der Steiermark am 1. Juni 2025 genau 15 Jahre alt geworden und fährt auf einer Schiroute Ski. Muss sie einen Helm tragen?
+/-- **Frage:** Ihre Tochter ist in der Steiermark am 1. Juni 2025 genau 15 Jahre alt geworden. Am 2. Juni 2025 fährt sie auf einer Schiroute Ski. Muss sie einen Helm tragen?
     **Antwort:** Nein. Die Helmpflicht des Steiermärkischen Landessportgesetzes endet mit dem vollendeten 15. Lebensjahr (§ 12); am Geburtstag selbst ist das offen. -/
 theorem frage_stmk_helm_fuenfzehn :
     AustrianLawLean.StmkLSportG.Helmpflicht.helmPflichtKind
@@ -81,18 +81,18 @@ theorem frage_stmk_helm_fuenfzehn :
       AustrianLawLean.Grundlagen.Wertung.Wertung.ja = nein := by
   decide
 
-/-- **Frage:** Ein Sportverein in der Steiermark betreibt seinen Sport erwerbsmäßig. Kann das Land ihn dennoch fördern?
+/-- **Frage:** Ein Sportverein in der Steiermark richtet eine Veranstaltung aus, bei der er erwerbsmäßig Sport betreibt. Kann das Land sie dennoch fördern?
     **Antwort:** Das ist offen. Die Förderung darf nach § 3 Abs 3 nur „grundsätzlich“ nicht erwerbsmäßig betriebenen Sport erfassen, und das Gesetz nennt keine Ausnahme. Einen Anspruch gibt es ohnehin nicht (§ 3 Abs 1). -/
 theorem frage_stmk_erwerb_offen :
     AustrianLawLean.StmkLSportG.Foerderung.zulaessig
-      ⟨nein, ja, ja, nein, nein⟩ = offen := by
+      ⟨nein, ja, ja, ja, nein, nein⟩ = offen := by
   decide
 
 /-- **Frage:** In der Steiermark soll das Land eine Skihütte mitfinanzieren, die vor allem Touristen dient. Ist das zulässig?
     **Antwort:** Nein. Mittel der Sportförderung dürfen nicht für Anlagen verwendet werden, die primär dem Tourismus dienen (§ 3 Abs 2 des Steiermärkischen Landessportgesetzes 2015). -/
 theorem frage_stmk_tourismus_nein :
     AustrianLawLean.StmkLSportG.Foerderung.zulaessig
-      ⟨ja, nein, ja, nein, nein⟩ = nein := by
+      ⟨ja, nein, ja, ja, nein, nein⟩ = nein := by
   decide
 
 end AustrianLawLean.Fragen.SchilehrerSport

@@ -33,8 +33,8 @@ Keine Entscheidung zu diesem Gesetz im Modell (Stand der Abfrage: siehe PR-Text)
 
 ## Annahmen
 
-* Ein Lebensjahr am Stichtag rechnet das Modell mit dem Grundlagenmodul: `ja` nach dem Ablauf des Geburtstags, `offen` am
-  Geburtstag selbst (Zivilrecht und VwGH 84/03/0354 weichen dort ab), `nein` davor.
+* Das Mindestalter „vollendet haben“ rechnet das Modell ab Beginn des Geburtstags (Zivilrecht, § 903 ABGB, `lebensjahrErreicht`).
+  Die VwGH-Lesart (84/03/0354, Ablauf des Tages) bleibt außen vor; sie betrifft Strafmündigkeit und Rechtsverlust.
 * „Nicht älter als 3 Monate“ (§ 11 Abs 2, § 12 Abs 2): Der Antrag ist zulässig, wenn er nicht nach dem Tag liegt, an dem drei
   Monate nach der Ausstellung (`plusMonate`, bei Monatsenden der letzte Tag des Zielmonats) vollendet sind. Das ist die
   Lesart, der Text sagt zum Tag des Ablaufs nichts; das Modell nimmt den Ablauftag als noch gültig.
@@ -47,8 +47,13 @@ Keine Entscheidung zu diesem Gesetz im Modell (Stand der Abfrage: siehe PR-Text)
   als Eingabe `ausnahme` gedacht, nicht als eigene Liste.
 * § 10 Abs 1 (Lehrgang oder Kurs als Voraussetzung): Die Lehrgänge selbst sind nicht gerechnet.
 * § 11 Abs 1 Z 4, § 12 Abs 1 Z 4, § 13 Z 2 bis 4, § 14 Z 2 bis 4 (Prüfungszeugnisse, Alpinkenntnisse, Tourenberichte): Tatsachen,
-  als Eingaben vorgesehen; hier nicht ausgeführt.
-* § 19 (Prüfungskommission, Fachprüfer, Verordnung): Verfahren ohne Rechtsfolge für den Einzelnen.
+  als Eingaben vorgesehen; hier nicht ausgeführt. § 13 Z 2 verlangt das Prüfungszeugnis der Diplomschilehrerausbildung: wer die
+  Schiführerausbildung absolviert, hat diese Berechtigung in aller Regel bereits, das Modell trennt aber die Ausbildungen.
+* § 2 Z 5 (Verein): Die Ausnahme verlangt zusätzlich einen nicht auf Gewinn gerichteten Vereinszweck, die Ertüchtigung der
+  Mitglieder und die Beschränkung auf den Mitgliederkreis; das Modell führt das als Eingabe `ausnahme` und prüft es nicht.
+* § 10 Abs 3 (Snowboard und eingeschränkte Sparten) und die Anwerbung (§ 1 Abs 2 zweiter Halbsatz) sind nicht gesondert gerechnet.
+* § 19 Abs 1 bis 6 (Prüfungskommission, Fachprüfer, Verordnung): Verfahren ohne Rechtsfolge für den Einzelnen. Abs 7
+  (Zulassungsprüfung) ist als Eingabe `zulassungsPruefung` in den Zulassungen berücksichtigt.
 * § 20 und § 21 (Anerkennung von Diplomen aus anderen Ländern und EWR-Staaten): Gleichstellung als Eingabe, keine Rechnung.
 * § 22 (Fortbildung alle drei Jahre): Die Frist ist an eine Ausnahme gebunden (gesundheitliche, berufliche oder persönliche
   Gründe) und an die Ausschreibung des nächsten Lehrgangs; die Zählweise am Ablauftag ist nicht festgelegt. Nicht gerechnet.
@@ -140,9 +145,14 @@ def lebensjahrVollendet (geb stichtag : AustrianLawLean.Grundlagen.Datum) (n : N
   else if AustrianLawLean.Grundlagen.Datum.vollendetAmAnfang geb stichtag n then offen
   else nein
 
+/-- Ein Mindestalter „vollendet haben“ (Zulassung): nach dem Grundlagenmodul ab Beginn des Geburtstags (§ 903 Satz 1 ABGB):
+    `ja` ab dem Geburtstag, `nein` davor. -/
+def lebensjahrErreicht (geb stichtag : AustrianLawLean.Grundlagen.Datum) (n : Nat) : Wertung :=
+  if AustrianLawLean.Grundlagen.Datum.vollendetAmAnfang geb stichtag n then ja else nein
+
 /-- Das Alter für die Zulassung als Wertung; `none`, wenn der Text für diese Ausbildung kein Alter nennt. -/
 def altersZulassung (a : Ausbildung) (geb stichtag : AustrianLawLean.Grundlagen.Datum) : Option Wertung :=
-  (mindestalterZulassung a).map (fun n => lebensjahrVollendet geb stichtag n)
+  (mindestalterZulassung a).map (fun n => lebensjahrErreicht geb stichtag n)
 
 /-- Ärztliches Zeugnis „nicht älter als 3 Monate“ (§ 11 Abs 2, § 12 Abs 2). Lesart: gültig, solange der Antragstag nicht nach
     dem Tag liegt, an dem drei Monate nach der Ausstellung vollendet sind (`plusMonate`). -/
@@ -167,48 +177,63 @@ structure Antrag where
   gesundheit : Wertung
   /-- § 11 Abs 1 Z 4, § 12 Abs 1 Z 4: Prüfungszeugnis der Vorausbildung oder gleichwertiges (§§ 20, 21). -/
   vorausbildung : Wertung
+  /-- § 19 Abs 7: Fertigkeiten in der Zulassungsprüfung des Wiener Schi- und Snowboardlehrerverbandes nachgewiesen (Eingabe). -/
+  zulassungsPruefung : Wertung
   /-- § 13 Z 3 und § 14 Z 3: Kenntnisse der Alpinistik für die Tourenführung. -/
   alpinistik : Wertung
   /-- § 13 Z 4 und § 14 Z 4: ausreichende Alpinpraxis mit bestätigten Tourenberichten. -/
   alpinpraxis : Wertung
 
-/-- Zulassung zur Diplomschilehrer- oder Diplomsnowboardlehrer-Ausbildung (§ 11 Abs 1 und 2, § 12 Abs 1 und 2): 20 Jahre,
-    Staatsbürgerschaft, Verlässlichkeit, Zeugnis nicht älter als 3 Monate, gesundheitliche Eignung, Vorausbildung. -/
+/-- Zulassung zur Diplomschilehrer- oder Diplomsnowboardlehrer-Ausbildung (§ 11 Abs 1 und 2, § 12 Abs 1 und 2): 20 Jahre
+    (Mindestalter ab Beginn des Geburtstags), Staatsbürgerschaft, Verlässlichkeit, Zeugnis nicht älter als 3 Monate,
+    gesundheitliche Eignung, Vorausbildung und die Zulassungsprüfung nach § 19 Abs 7. -/
 def zulassungDiplom (a : Antrag) : Wertung :=
-  und (und (und (und (und a.staatsbuergerschaft a.verlaesslich)
-    (lebensjahrVollendet a.geburt a.antrag 20))
+  und (und (und (und (und (und a.staatsbuergerschaft a.verlaesslich)
+    (lebensjahrErreicht a.geburt a.antrag 20))
     (und a.zeugnisVorhanden (zeugnisJung a.zeugnisAusgestellt a.antrag)))
-    a.gesundheit) a.vorausbildung
+    a.gesundheit) a.vorausbildung) a.zulassungsPruefung
 
 /-- Zulassung zur Landesschilehrer-, Landessnowboard-, Langlauf- oder Alternativausbildung (§ 15 bis § 18): Staatsbürgerschaft,
-    Verlässlichkeit und 16 Jahre. Die Vorausbildung nennt der Text dort nicht. -/
+    Verlässlichkeit, 16 Jahre und die Zulassungsprüfung nach § 19 Abs 7. Die Vorausbildung nennt der Text dort nicht. -/
 def zulassungLandes (a : Antrag) : Wertung :=
-  und (und a.staatsbuergerschaft a.verlaesslich) (lebensjahrVollendet a.geburt a.antrag 16)
+  und (und (und a.staatsbuergerschaft a.verlaesslich) (lebensjahrErreicht a.geburt a.antrag 16)) a.zulassungsPruefung
 
-/-- Zulassung zur Schiführerausbildung (§ 13): Staatsbürgerschaft, Verlässlichkeit, Diplom, Alpinistik, Alpinpraxis. Kein Alter. -/
+/-- Zulassung zur Schiführerausbildung (§ 13): Staatsbürgerschaft, Verlässlichkeit, Diplom, Alpinistik, Alpinpraxis, Zulassungsprüfung.
+    Kein Alter. -/
 def zulassungFuehrer (a : Antrag) : Wertung :=
-  und (und (und (und a.staatsbuergerschaft a.verlaesslich) a.vorausbildung) a.alpinistik) a.alpinpraxis
+  und (und (und (und (und a.staatsbuergerschaft a.verlaesslich) a.vorausbildung) a.alpinistik) a.alpinpraxis) a.zulassungsPruefung
 
 /-- Beispiel (Ja): ein Antrag am Tag nach dem 20. Geburtstag, Zeugnis einen Monat alt, alle Eingaben festgestellt. -/
 def musterAntrag : Antrag :=
   { geburt := ⟨2000, 3, 10⟩, antrag := ⟨2020, 3, 11⟩,
     staatsbuergerschaft := ja, verlaesslich := ja, zeugnisVorhanden := ja,
     zeugnisAusgestellt := ⟨2020, 2, 10⟩, gesundheit := ja, vorausbildung := ja,
-    alpinistik := ja, alpinpraxis := ja }
+    alpinistik := ja, alpinpraxis := ja, zulassungsPruefung := ja }
 
 example : zulassungDiplom musterAntrag = ja := by decide
 
 /-- Beispiel (Nein): ein Zeugnis, das am Antragstag vier Monate alt ist, gilt nicht mehr (`nein`), auch wenn alles andere offen ist. -/
 example : zeugnisJung ⟨2020, 2, 10⟩ ⟨2020, 6, 11⟩ = nein := by decide
 
-/-- Beispiel (Offen): am Geburtstag selbst ist das 20. Lebensjahr `offen`, also ist die Zulassung `offen`. -/
-example : zulassungDiplom { musterAntrag with antrag := ⟨2020, 3, 10⟩ } = offen := by decide
+/-- Beispiel (Ja am Geburtstag): das Mindestalter „vollendet haben“ gilt ab Beginn des Geburtstags (Zivilrecht). -/
+example : zulassungDiplom { musterAntrag with antrag := ⟨2020, 3, 10⟩ } = ja := by decide
+
+/-- Beispiel (Offen): ohne Zulassungsprüfung bleibt die Zulassung offen, auch am Tag nach dem Geburtstag. -/
+example : zulassungDiplom { musterAntrag with zulassungsPruefung := offen } = offen := by decide
+
+/-- Grenztag Zeugnis: ausgestellt am 1. März 2020, gilt am 1. Juni 2020 noch (`ja`), am 2. Juni nicht mehr (`nein`). -/
+example : zeugnisJung ⟨2020, 3, 1⟩ ⟨2020, 6, 1⟩ = ja := by decide
+example : zeugnisJung ⟨2020, 3, 1⟩ ⟨2020, 6, 2⟩ = nein := by decide
+
+/-- Monatsende: ausgestellt am 31. August 2026 gilt am 30. November 2026 noch, am 1. Dezember nicht mehr (`plusMonate` klemmt). -/
+example : zeugnisJung ⟨2026, 8, 31⟩ ⟨2026, 11, 30⟩ = ja := by decide
+example : zeugnisJung ⟨2026, 8, 31⟩ ⟨2026, 12, 1⟩ = nein := by decide
 
 /-- Beispiel: Der Schiführer braucht kein Alter; der Text nennt keines (`none`). -/
 example : altersZulassung Ausbildung.schiFuehrer ⟨2000, 3, 10⟩ ⟨2020, 3, 11⟩ = none := by decide
 
-/-- Beispiel: Das Landesschilehrer-Mindestalter 16 bleibt `offen` am Geburtstag. -/
-example : altersZulassung Ausbildung.landesschilehrer ⟨2004, 3, 10⟩ ⟨2020, 3, 10⟩ = some offen := by decide
+/-- Beispiel: Das Landesschilehrer-Mindestalter 16 ist am Geburtstag erreicht (Zivilrecht). -/
+example : altersZulassung Ausbildung.landesschilehrer ⟨2004, 3, 10⟩ ⟨2020, 3, 10⟩ = some ja := by decide
 
 /-- Beispiel: Die Unterweisung ohne Ausbildung ist ein Verstoß (`ja`), wenn sie erwerbsmäßig ist und nicht ausgenommen. -/
 example : verstossErwerb ja nein nein = ja := by decide
