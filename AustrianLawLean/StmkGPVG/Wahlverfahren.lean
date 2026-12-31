@@ -94,13 +94,13 @@ def arbeitstagVor (samstagFrei : Bool) (t : AustrianLawLean.AVG.Fristen.Tag) : N
   | 0 => t
   | n + 1 => rueckVerschiebeP (keinArbeitstag samstagFrei) 30 (arbeitstagVor samstagFrei t n - 1)
 
-/-- „binnen `n` Arbeitstagen“ nach `ereignis`: `ja` bis zum `n`-ten Arbeitstag mit Samstag, `nein` nach dem ohne Samstag, dazwischen
+/-- ‚binnen `n` Arbeitstagen‘ nach `ereignis`: `ja` bis zum `n`-ten Arbeitstag mit Samstag, `nein` nach dem ohne Samstag, dazwischen
     `offen`. -/
 def binnenArbeitstagen (ereignis handlung : Datum) (n : Nat) : Wertung :=
   if Datum.lt ereignis inkraft then .offen else
   (Ende.aus (arbeitstagNach false ereignis.toTag n) (arbeitstagNach true ereignis.toTag n)).rechtzeitig handlung.toTag
 
-/-- „spätestens am `n`-ten Arbeitstag vor dem Wahltag“: `ja` bis zum früheren der beiden Tage, `nein` nach dem späteren. -/
+/-- ‚spätestens am `n`-ten Arbeitstag vor dem Wahltag‘: `ja` bis zum früheren der beiden Tage, `nein` nach dem späteren. -/
 def spaetestensArbeitstagVor (wahltag handlung : Datum) (n : Nat) : Wertung :=
   if Datum.lt wahltag inkraft then .offen
   else if handlung.toTag ≤ min (arbeitstagVor true wahltag.toTag n) (arbeitstagVor false wahltag.toTag n) then .ja
