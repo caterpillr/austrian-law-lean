@@ -1,0 +1,3 @@
+## Selbständige und kleine Betriebe
+| Marke anmelden: Gebühr bis drei Warenklassen elektronisch oder schriftlich, und je weitere Klasse (ohne Schriftengebühren; der Patentamtspräsident kann Gebühren anheben) | 250 € oder 270 €; 75 € je weitere Klasse | unverändert | [§ 22 PAG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40252875/NOR40252875.html) · [Modell](AustrianLawLean/MarkSchG/Schutzdauer.lean) |
+| Marke für weitere zehn Jahre erneuern: Einzelmarke, Verbandsmarke, und Einzelmarke nach dem Ende mit Zuschlag | 700 €; 1 300 €; 840 € | unverändert | [§ 24 PAG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40194913/NOR40194913.html) · [Modell](AustrianLawLean/MarkSchG/Schutzdauer.lean) |

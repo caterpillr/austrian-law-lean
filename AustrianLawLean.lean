@@ -488,6 +488,7 @@ import AustrianLawLean.Alltagsfristen.KSchG
 import AustrianLawLean.Alltagsfristen.KtnFLG
 import AustrianLawLean.Alltagsfristen.KtnOG
 import AustrianLawLean.Alltagsfristen.KtnStrG
+import AustrianLawLean.Alltagsfristen.MarkSchG
 import AustrianLawLean.Alltagsfristen.MBFG
 import AustrianLawLean.Alltagsfristen.MMHmG
 import AustrianLawLean.Alltagsfristen.MRG
@@ -1267,6 +1268,7 @@ import AustrianLawLean.Betraege.IngG
 import AustrianLawLean.Betraege.KoGeV
 import AustrianLawLean.Betraege.KtnWBHG
 import AustrianLawLean.Betraege.KTZG
+import AustrianLawLean.Betraege.MarkSchG
 import AustrianLawLean.Betraege.MusThG
 import AustrianLawLean.Betraege.NoeVergNG
 import AustrianLawLean.Betraege.OoeWBVO
@@ -2988,6 +2990,7 @@ import AustrianLawLean.Fragen.LohnkontoEinbehaltungAllaussagen
 import AustrianLawLean.Fragen.Lohnsteuer
 import AustrianLawLean.Fragen.LohnsteuerBesondereAllaussagen
 import AustrianLawLean.Fragen.Luftreinhaltung
+import AustrianLawLean.Fragen.Marke
 import AustrianLawLean.Fragen.Maut
 import AustrianLawLean.Fragen.Mediation
 import AustrianLawLean.Fragen.MedienFoerderung
@@ -4885,7 +4888,12 @@ import AustrianLawLean.MaklerG.Personalkredit
 import AustrianLawLean.MaklerG.Provision
 import AustrianLawLean.MaklerG.Uebergang
 import AustrianLawLean.MaklerG.Versicherungsmakler
+import AustrianLawLean.MarkSchG.Anmeldung
+import AustrianLawLean.MarkSchG.Eintragung
+import AustrianLawLean.MarkSchG.Schranken
 import AustrianLawLean.MarkSchG.Schutz
+import AustrianLawLean.MarkSchG.Schutzdauer
+import AustrianLawLean.MarkSchG.UebertragungLizenz
 import AustrianLawLean.MarkSchG.Verletzung
 import AustrianLawLean.MBFG.Geldleistungen
 import AustrianLawLean.MBFG.Verjaehrung
