@@ -15,7 +15,7 @@ Quelle aller Zitate: RIS, CC BY 4.0.
 
 ## Geltung
 
-Die heutige Fassung von § 61 Abs 1 Satz 1 und Abs 4 (Sitz im EWR oder in der Schweiz) gilt seit 14. Jänner 2019 (§ 81c Abs 1); die Fassung zum 1. Juni 2018 (`NOR40152733`) verlangte Wohnsitz oder Niederlassung „im Inland“. Die Funktionen rechnen die heutige Fassung und haben keinen Tag.
+Die heutige Fassung von § 61 Abs 1 Satz 1 und Abs 4 (Sitz im EWR oder in der Schweiz) gilt seit 14. Jänner 2019 (§ 81c Abs 1); die Fassung zum 1. Juni 2018 verlangte Wohnsitz oder Niederlassung „im Inland“. Die Funktionen rechnen die heutige Fassung und haben keinen Tag.
 
 ## Rechtsprechung
 
