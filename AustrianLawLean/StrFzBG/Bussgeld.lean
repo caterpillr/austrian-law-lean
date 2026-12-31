@@ -21,8 +21,8 @@ Zitate (RIS, CC BY 4.0):
   Straßenfahrzeug, an dessen Stelle ein sauberes Straßenfahrzeug beschafft bzw. eingesetzt werden hätte müssen, um den
   jeweiligen in § 5 genannten Mindestanteil zu erreichen, ist folgender Wert für die Berechnung der Höchstgrenze der
   Geldbuße heranzuziehen: 1. 25.000 Euro für ein leichtes Straßenfahrzeug; 2. 125.000 Euro für ein schweres Straßenfahrzeug
-  der Klasse N2 oder N3; 3. 125.000 Euro für ein schweres Straßenfahrzeug der Klasse M3; 4. 225.000 Euro für ein
-  emissionsfreies schweres Straßenfahrzeug der Klasse M3.“
+  der Klasse N 2 oder N 3 ; 3. 125.000 Euro für ein schweres Straßenfahrzeug der Klasse M 3; 4. 225.000 Euro für ein
+  emissionsfreies schweres Straßenfahrzeug der Klasse M 3.“
 * **§ 9 Abs 4 Satz 2 (technischer Ausschluss):** „Hat der Auftraggeber den betreffenden Mindestanteil deshalb nicht
   erreicht, weil die Beschaffung bzw. der Einsatz von sauberen bzw. emissionsfreien Straßenfahrzeugen aufgrund der technischen
   Eigenschaften der am Markt verfügbaren sauberen bzw. emissionsfreien Straßenfahrzeuge die Erfüllung seiner Aufgaben
