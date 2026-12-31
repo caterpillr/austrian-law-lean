@@ -1,0 +1,4 @@
+## Arbeit und Krankheit
+| Sie werden als Bäuerin oder Bauer versicherungspflichtig (BSVG). | Versicherungsträger | Pflicht: sich und die mitarbeitenden Angehörigen binnen einem Monat anmelden, nach dem Ende ebenso abmelden. | wer den Betrieb führt | [§ 16 BSVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233132/NOR40233132.html) · [Modell](AustrianLawLean/BSVG/Meldung.lean) |
+## Änderungen bei Leistungen
+| Sie bekommen eine Pension aus der Bauernversicherung (BSVG), ausgenommen Waisenpension, und fangen zu arbeiten an oder Ihr Erwerbseinkommen ändert sich. | Versicherungsträger | Pflicht: binnen sieben Tagen, soweit es für Anspruch oder Höhe der Pension zählt. | wer die Pension bekommt | [§ 18 BSVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40043366/NOR40043366.html) · [Modell](AustrianLawLean/BSVG/Meldung.lean) |

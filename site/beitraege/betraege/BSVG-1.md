@@ -1,0 +1,3 @@
+## Arbeit und Versicherung
+| Landwirtschaft: Kranken- und Pensionsversicherung der Bauern ab diesem Einheitswert des Betriebs, darunter nur, wenn Sie überwiegend davon leben (für ältere Fälle gelten Übergangsregeln) | 1 500 € | unverändert | [§ 2 BSVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40264412/NOR40264412.html) · [Modell](AustrianLawLean/BSVG/Pflicht.lean) |
+| Landwirtschaft: Unfallversicherung der Bauern ab diesem Einheitswert des Betriebs, darunter nur, wenn Sie überwiegend davon leben (für ältere Fälle gelten Übergangsregeln) | 150 € | unverändert | [§ 3 BSVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40217516/NOR40217516.html) · [Modell](AustrianLawLean/BSVG/Ausnahmen.lean) |
