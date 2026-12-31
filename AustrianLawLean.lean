@@ -2517,6 +2517,7 @@ import AustrianLawLean.Fragen.AuslBGPunkte
 import AustrianLawLean.Fragen.Auslegung
 import AustrianLawLean.Fragen.Auslegungsquellen
 import AustrianLawLean.Fragen.AuslegungWortlaut
+import AustrianLawLean.Fragen.Auslieferung
 import AustrianLawLean.Fragen.Ausserstreit
 import AustrianLawLean.Fragen.AutoAbgaben
 import AustrianLawLean.Fragen.AutofahrenAlltag
@@ -4140,6 +4141,7 @@ import AustrianLawLean.IntG.Strafen
 import AustrianLawLean.IntG.Vereinbarung
 import AustrianLawLean.IntG.Zielgruppen
 import AustrianLawLean.InvFG.Ausschuettungsgleich
+import AustrianLawLean.INVUEG.Uebergabe
 import AustrianLawLean.IO.Abschoepfung
 import AustrianLawLean.IO.AbschoepfungGlaeubiger
 import AustrianLawLean.IO.AbschoepfungObliegenheiten
