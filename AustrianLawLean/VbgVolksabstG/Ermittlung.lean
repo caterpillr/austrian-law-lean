@@ -38,11 +38,15 @@ oder Abstimmungstage `none`. Nach § 99 Abs 2 verwiesen §§ 43 und 44 bis 1. J�
   geprüft: Für Abstimmungstage vom 22. März bis 21. Mai 2020 wird aus `nein` ein `offen`.
 
 * **Einsicht (§ 43 Abs 1).** Der 21. Tag nach dem Stichtag ist der erste der zehn Tage, der letzte ist der 30. Tag. Fällt der 30. Tag auf einen
-  Samstag, Sonntag oder Feiertag, ist der folgende Werktag `offen`.
+  Samstag, Sonntag oder Feiertag, ist der folgende Werktag `offen`. An einem solchen Tag innerhalb der Frist ist das Ergebnis `offen`, weil keine
+  Gelegenheit zur Einsicht geboten sein muss.
 * **Rückwärtsfristen (§§ 42, 43 Abs 2).** Wie bei den übrigen Rückwärtsfristen der Gemeindeebene: liegt das Fristende auf einem freien Tag, ist
   zwischen ihm und dem vorangehenden Werktag `offen`.
 * **Einlangen der Stimmkarte (§ 50 Abs 4).** Bis zur Schließungszeit des letzten Abstimmungslokals, einschließlich dieser Minute. Der Tag zählt,
   an dem die Stimmkarte beim Gemeindeamt einlangt, nicht die Aufgabe bei der Post.
+* **Verlängerte oder verschobene Abstimmung (§ 53 Abs 1).** Jede Wahlbehörde kann die Abstimmungshandlung verlängern oder auf den nächsten Tag
+  verschieben. `abstimmung` und `schluss` bei `stimmkarteEingelangtRechtzeitig` sind deshalb der Tag und die Zeit, an denen das letzte
+  Abstimmungslokal der Gemeinde tatsächlich schließt. § 53 selbst ist nicht modelliert.
 * **Verspätete Karte.** Nach § 50 Abs 6 Satz 3 gilt sie als nicht übermittelt; `stimmkarteEinbezogen` scheidet sie aus.
 
 ## Befunde
@@ -52,7 +56,10 @@ oder Abstimmungstage `none`. Nach § 99 Abs 2 verwiesen §§ 43 und 44 bis 1. J�
 ## Nicht modelliert
 
 * @nicht-modelliert 20000076/p42/abs1: Inhalt der Abstimmungsbroschüre.
-* @nicht-modelliert 20000076/p42/abs2: Gelegenheit der Antragsteller zur Begründung und Gestaltung der Broschüre; der Text nennt keine Frist.
+* @nicht-modelliert 20000076/p42/abs2: Gelegenheit der Antragsteller zur Begründung und Gestaltung der Broschüre; der Text nennt nur eine angemessene Frist ohne Zahl.
+* @nicht-modelliert 20000076/p43/abs1/satz3: Telefonische Auskunft während der Einsichtsfrist.
+* @nicht-modelliert 20000076/p43/abs1/satz4: Festsetzung der Einsichtsstunden, an einem Tag auch außerhalb der Arbeitszeit.
+* @nicht-modelliert 20000076/p43/abs1/satz5: Überprüfung der Eintragung im Internet, soweit technisch möglich.
 * @nicht-modelliert 20000076/p50/abs1: Stimmabgabe mit Stimmkarte im Abstimmungsgebiet oder brieflich (Wahlmöglichkeit).
 * @nicht-modelliert 20000076/p50/abs2: Ablauf der persönlichen Stimmabgabe mit Stimmkarte im Abstimmungslokal.
 * @nicht-modelliert 20000076/p50/abs3: Ausfüllen, Verschließen und eidesstattliche Erklärung; ob die Erklärung vorliegt, ist in `pruefungAussen` eine Eingabe.
@@ -84,7 +91,7 @@ namespace AustrianLawLean.VbgVolksabstG
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (Fristfunktion argKalender rechtzeitigMitOderOhneVerschiebung)
+open AustrianLawLean.Grundlagen.Fristende (Fristfunktion Regel argKalender rechtzeitigMitOderOhneVerschiebung)
 
 /-- Abstimmungstag, dessen Rückwärtsfristen ins Frühjahr 2020 reichen: aus `nein` wird `offen` (Lesart im Kopf). -/
 def vorbehaltCovid (abstimmung : Datum) (w : Wertung) : Wertung :=
@@ -103,12 +110,15 @@ def broschuereAnGemeindenRechtzeitig (abstimmung zusendung : Datum) : Option Wer
   else mitFassung ⟨2014, 5, 14⟩ abstimmung
     (vorbehaltCovid abstimmung ((Fristfunktion.rueckwaerts.ende argKalender (abstimmung.toTag - 21)).rechtzeitig zusendung.toTag))
 
-/-- § 43 Abs 1: Einsicht in das Wählerverzeichnis vom 21. Tag nach dem Stichtag an für zehn Tage.
-    @key 20000076/p43/abs1 -/
+/-- § 43 Abs 1 Satz 1 und 2: Einsicht in das Wählerverzeichnis vom 21. Tag nach dem Stichtag an für zehn Tage. An Samstagen, Sonntagen und
+    Feiertagen `offen`, weil keine Gelegenheit geboten sein muss.
+    @key 20000076/p43/abs1/satz1-2 -/
 def einsichtMoeglich (stichtag tag : Datum) : Option Wertung :=
-  mitFassung ⟨2025, 1, 1⟩ stichtag
+  if tag.jahr < 2000 then none
+  else mitFassung ⟨2025, 1, 1⟩ stichtag
     (Wertung.und (Wertung.ofBool (Datum.le (Datum.plusTage stichtag 21) tag))
-      (rechtzeitigMitOderOhneVerschiebung (Datum.plusTage stichtag 30) tag))
+      (Wertung.und (rechtzeitigMitOderOhneVerschiebung (Datum.plusTage stichtag 30) tag)
+        (if Regel.art5.frei argKalender false tag.toTag then .offen else .ja)))
 
 /-- § 43 Abs 2: Ausfolgung der Daten an den Bevollmächtigten frühestens am 31. und spätestens am 26. Tag vor dem Abstimmungstag.
     @key 20000076/p43/abs2 -/
@@ -118,8 +128,8 @@ def datenAusfolgungRechtzeitig (abstimmung tag : Datum) : Option Wertung :=
     (Wertung.und (Wertung.ofBool (decide (abstimmung.toTag - 31 ≤ tag.toTag)))
       ((Fristfunktion.rueckwaerts.ende argKalender (abstimmung.toTag - 26)).rechtzeitig tag.toTag))
 
-/-- § 50 Abs 4: Einlangen beim Gemeindeamt bis zum Schließen des letzten Abstimmungslokals der Gemeinde (`schluss` und `zeit` in Minuten seit
-    Mitternacht).
+/-- § 50 Abs 4: Einlangen beim Gemeindeamt bis zum Schließen des letzten Abstimmungslokals der Gemeinde (`abstimmung`: der Tag, an dem es
+    schließt, nach § 53 allenfalls ein späterer; `schluss` und `zeit` in Minuten seit Mitternacht).
     @key 20000076/p50/abs4
     @key 20000076/p50/abs6/satz3 -/
 def stimmkarteEingelangtRechtzeitig (abstimmung einlangen : Datum) (zeit schluss : Nat) : Option Wertung :=
@@ -202,17 +212,22 @@ theorem broschuere_covid_und_altdaten :
     broschuereLandRechtzeitig ⟨2020, 4, 26⟩ ⟨2020, 4, 24⟩ = some .offen ∧ broschuereLandRechtzeitig ⟨2020, 4, 26⟩ ⟨2020, 4, 1⟩ = some .ja ∧
       broschuereLandRechtzeitig ⟨2027, 5, 9⟩ ⟨1999, 4, 23⟩ = none := by decide +kernel
 
-/-- § 43 Abs 1: Stichtag 1. März 2027: Einsicht ab 22. März (21. Tag) bis 31. März (30. Tag); am 21. März noch nicht, am 1. April nicht mehr. -/
+/-- § 43 Abs 1: Stichtag 1. März 2027: Einsicht ab 22. März (21. Tag) bis 31. März (30. Tag); am 21. März noch nicht, am 1. April nicht mehr. Am
+    Samstag 27., Ostersonntag 28. und Ostermontag 29. März `offen`. -/
 theorem vbgvolksabstg_einsicht_grenze :
     einsichtMoeglich ⟨2027, 3, 1⟩ ⟨2027, 3, 21⟩ = some .nein ∧ einsichtMoeglich ⟨2027, 3, 1⟩ ⟨2027, 3, 22⟩ = some .ja ∧
+      einsichtMoeglich ⟨2027, 3, 1⟩ ⟨2027, 3, 27⟩ = some .offen ∧ einsichtMoeglich ⟨2027, 3, 1⟩ ⟨2027, 3, 28⟩ = some .offen ∧
+      einsichtMoeglich ⟨2027, 3, 1⟩ ⟨2027, 3, 29⟩ = some .offen ∧
       einsichtMoeglich ⟨2027, 3, 1⟩ ⟨2027, 3, 31⟩ = some .ja ∧ einsichtMoeglich ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ = some .nein ∧
       einsichtMoeglich ⟨2024, 3, 1⟩ ⟨2024, 3, 22⟩ = none := by decide +kernel
 
-/-- § 42 Abs 3 und § 43 Abs 2: Abstimmungstag Sonntag 9. Mai 2027: Broschüre an Stimmberechtigte bis 23. April, an Gemeinden bis 16. April;
-    Ausfolgung der Daten vom 8. bis 13. April (26. Tag davor: Dienstag, 13. April). -/
+/-- § 42 Abs 3 und § 43 Abs 2: Abstimmungstag Sonntag 9. Mai 2027: Broschüre an Stimmberechtigte bis 24. April `ja`, am 25. April `offen` (ein
+    Sonntag), ab 26. April `nein`; an Gemeinden bis 17. April `ja`, am 18. April `offen`, ab 19. April `nein`; Ausfolgung der Daten vom 8. bis 13. April (26. Tag davor: Dienstag, 13. April). -/
 theorem broschuere_und_ausfolgung_grenze :
-    broschuereLandRechtzeitig ⟨2027, 5, 9⟩ ⟨2027, 4, 23⟩ = some .ja ∧ broschuereLandRechtzeitig ⟨2027, 5, 9⟩ ⟨2027, 4, 26⟩ = some .nein ∧
-      broschuereAnGemeindenRechtzeitig ⟨2027, 5, 9⟩ ⟨2027, 4, 16⟩ = some .ja ∧
+    broschuereLandRechtzeitig ⟨2027, 5, 9⟩ ⟨2027, 4, 24⟩ = some .ja ∧ broschuereLandRechtzeitig ⟨2027, 5, 9⟩ ⟨2027, 4, 25⟩ = some .offen ∧
+      broschuereLandRechtzeitig ⟨2027, 5, 9⟩ ⟨2027, 4, 26⟩ = some .nein ∧
+      broschuereAnGemeindenRechtzeitig ⟨2027, 5, 9⟩ ⟨2027, 4, 17⟩ = some .ja ∧
+      broschuereAnGemeindenRechtzeitig ⟨2027, 5, 9⟩ ⟨2027, 4, 18⟩ = some .offen ∧
       broschuereAnGemeindenRechtzeitig ⟨2027, 5, 9⟩ ⟨2027, 4, 19⟩ = some .nein ∧
       datenAusfolgungRechtzeitig ⟨2027, 5, 9⟩ ⟨2027, 4, 7⟩ = some .nein ∧
       datenAusfolgungRechtzeitig ⟨2027, 5, 9⟩ ⟨2027, 4, 8⟩ = some .ja ∧

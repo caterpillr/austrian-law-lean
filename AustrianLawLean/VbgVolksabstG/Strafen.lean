@@ -27,7 +27,7 @@ Wortlaut (Auszug):
 
 ## Geltungsbeginn
 
-Modelliert ist § 95 in der seit 14. Mai 2014 geltenden Fassung; für frühere Tattage geben die Funktionen `none` (§ 1 Abs 2 VStG: früheres Recht ist
+Modelliert ist § 95 in der seit 14. Mai 2014 geltenden Fassung; für frühere Tattage gibt `strafbar` `none` (§ 1 Abs 2 VStG: früheres Recht ist
 nicht modelliert).
 
 ## Lesarten (nicht im Wortlaut entschieden)

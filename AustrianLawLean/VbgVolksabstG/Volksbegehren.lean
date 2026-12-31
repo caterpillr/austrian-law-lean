@@ -17,7 +17,9 @@ Wortlaut (Auszug):
   Unterschrift des Stimmberechtigten enthalten.“
 * § 14 Abs 5: „… eine Ausfertigung derselben ohne unnötigen Aufschub, spätestens innerhalb von drei Wochen nach Ablauf der Eintragungsfrist an die
   Landeswahlbehörde weiterzuleiten.“
-* § 19 Abs 1 Satz 2: „Dieser Auszug muss nach den Bestimmungen des Gemeindegesetzes über die Unterfertigung von Verhandlungsschriften unterfertigt
+* § 19 Abs 1 Satz 1: „Wenn eine Gemeindevertretung beschließt, ein Volksbegehren in Angelegenheiten der Gesetzgebung oder der Verwaltung zu stellen,
+  hat der Bürgermeister den Antrag samt einem Auszug aus der Verhandlungsschrift über die Gemeindevertretungssitzung der Landeswahlbehörde
+  vorzulegen.“ Satz 2: „Dieser Auszug muss nach den Bestimmungen des Gemeindegesetzes über die Unterfertigung von Verhandlungsschriften unterfertigt
   sein.“ Abs 2 Satz 1 und 2: „Ein Antrag nach Abs. 1 darf jeweils nur ein einziges, genau zu bezeichnendes Begehren enthalten. Im Antrag ist
   anzugeben, ob es sich um ein Volksbegehren in Angelegenheiten der Gesetzgebung oder in Angelegenheiten der Verwaltung handelt.“ Abs 3: „Bis zur
   Entscheidung über Volksbegehren gemäß § 21 kann jede antragstellende Gemeinde ihren Antrag zurückziehen.“
@@ -37,7 +39,7 @@ Wortlaut (Auszug):
 ## Geltungsbeginn
 
 § 14 gilt in dieser Fassung seit 14. Mai 2014, § 19 seit 16. Juli 1999, § 20 seit 1. Jänner 2019, §§ 21 und 22 seit 14. Mai 2014, § 23 seit
-16. Juli 1999. Die Funktionen nehmen den Tag der Handlung oder des Ereignisses als `stichtag` und geben davor `none`.
+16. Juli 1999. Die datierten Funktionen nehmen den Tag der Handlung oder des Ereignisses als `stichtag` und geben davor `none`.
 
 ## Lesarten (nicht im Wortlaut entschieden)
 
@@ -48,6 +50,9 @@ Wortlaut (Auszug):
   (§ 6 Abs 1 verweist auf das AVG, § 7 verlangt an solchen Tagen Amtsstunden): dazwischen `offen`, ebenso die Unsicherheit aus dem Frühjahr 2020
   (`behoerdenfrist`, `entscheidungInnerhalb`, `behandlungInDreiMonaten`). Weil die Tage des Postenlaufes einzurechnen sind (§ 6 Abs 1 Satz 2), ist
   `weiterleitung` bzw. `vorlage` der Tag des Einlangens. Eine versäumte Frist der Behörde nennt im Gesetz keine Folge.
+* **‚Ohne unnötigen Aufschub‘ und ‚unverzüglich‘ (§§ 14, 20, 22).** Das Modell prüft nur die Höchstfrist. Ein `ja` sagt nicht, dass ohne Aufschub
+  gehandelt wurde.
+* **Reihenfolge.** Eine Handlung vor dem Ereignis, das die Frist auslöst, ist eine unmögliche Eingabe (`none`).
 * **Antrag an die Landeswahlbehörde (§ 20).** Jede fehlende Voraussetzung führt zur Abweisung; eine offene Wertung bleibt `offen`.
 
 ## Befunde
@@ -61,12 +66,11 @@ Wortlaut (Auszug):
 * @nicht-modelliert 20000076/p14/abs1: Zählvorgang (Summe der Stimmberechtigten aus der Wählerkartei und der gültigen Eintragungen).
 * @nicht-modelliert 20000076/p14/abs3: Versiegelung und zweijährige Aufbewahrung; der Text nennt keinen Beginn der zwei Jahre.
 * @nicht-modelliert 20000076/p14/abs4: Einsicht des Bevollmächtigten und neuerliche Versiegelung (Vorgang ohne Frist und ohne Entscheidung).
-* @nicht-modelliert 20000076/p19/abs1/satz1: Verlangt den Auszug aus der Verhandlungsschrift als Beilage; die Unterfertigung nach Satz 2 ist modelliert.
 * @nicht-modelliert 20000076/p19/abs2/satz3: Befugnis, den Antrag zu begründen und als Anregung oder Entwurf zu stellen.
 * @nicht-modelliert 20000076/p21/abs2: Kundmachung der Entscheidung im Amtsblatt und Verständigung.
 * @nicht-modelliert 20000076/p23/abs1/satz2: Befugnis der Landesregierung zu einer Stellungnahme.
-
-In § 20 ist außerdem die Zustellung der Entscheidung nicht modelliert.
+* @nicht-modelliert 20000076/p20/t1/satz4: Zustellung des Bescheides an die Gemeinde.
+* @nicht-modelliert 20000076/p20/t1/satz5: Fassungsvermerk am Ende der Bestimmung, kein Normtext.
 
 -/
 
@@ -88,13 +92,17 @@ def eintragungGueltig (stichtag : Datum) (verspaetet stimmberechtigt bereitsEing
 /-- § 14 Abs 5: Weiterleitung an die Landeswahlbehörde spätestens drei Wochen nach Ablauf der Eintragungsfrist.
     @key 20000076/p14/abs5 -/
 def weiterleitungRechtzeitig (fristablauf weiterleitung : Datum) : Option Wertung :=
-  mitFassung ⟨2014, 5, 14⟩ fristablauf (entscheidungInnerhalb fristablauf weiterleitung 21)
+  if Datum.lt weiterleitung fristablauf then none
+  else mitFassung ⟨2014, 5, 14⟩ fristablauf (entscheidungInnerhalb fristablauf weiterleitung 21)
 
-/-- § 19 Abs 1 Satz 2 und Abs 2 Satz 1 und 2: Voraussetzungen des Antrags von Gemeinden.
-    @key 20000076/p19/abs1/satz2
+/-- § 19 Abs 1 und Abs 2 Satz 1 und 2: Beschluss der Gemeindevertretung, Vorlage durch den Bürgermeister samt Auszug, Unterfertigung des Auszugs und
+    Inhalt des Antrags.
+    @key 20000076/p19/abs1/satz1-2
     @key 20000076/p19/abs2/satz1-2 -/
-def antragParagraph19 (auszugUnterfertigt einBegehrenGenauBezeichnet artAngegeben : Wertung) : Wertung :=
-  Wertung.und auszugUnterfertigt (Wertung.und einBegehrenGenauBezeichnet artAngegeben)
+def antragParagraph19 (beschlossen vomBuergermeisterMitAuszugVorgelegt auszugUnterfertigt einBegehrenGenauBezeichnet artAngegeben : Wertung) :
+    Wertung :=
+  Wertung.und (Wertung.und beschlossen vomBuergermeisterMitAuszugVorgelegt)
+    (Wertung.und auszugUnterfertigt (Wertung.und einBegehrenGenauBezeichnet artAngegeben))
 
 /-- § 19 Abs 3: Zurückziehung bis zur Entscheidung nach § 21.
     @key 20000076/p19/abs3 -/
@@ -103,17 +111,19 @@ def ruecknahmeZulaessig (stichtag : Datum) (entschiedenNach21 : Wertung) : Optio
 
 /-- § 20 Satz 2 und 3: Dem Antrag ist stattzugeben, wenn er zulässig ist, nicht offensichtlich übergeordnetem Recht widerspricht und § 19
     erfüllt ist; sonst ist er abzuweisen.
-    @key 20000076/p20 -/
+    @key 20000076/p20/t1/satz2-3 -/
 def antragStattzugeben (stichtag : Datum) (zulaessig offensichtlichWidersprechend paragraph19 : Wertung) : Option Wertung :=
   mitFassung ⟨2019, 1, 1⟩ stichtag (Wertung.und zulaessig (Wertung.und offensichtlichWidersprechend.nicht paragraph19))
 
 /-- § 20 Satz 1: Entscheidung spätestens vier Wochen nach Einlangen.
-    @key 20000076/p20 -/
+    @key 20000076/p20/t1/satz1 -/
 def entscheidungGemeindeantrag (einlangen entscheidung : Datum) : Option Wertung :=
-  mitFassung ⟨2019, 1, 1⟩ einlangen (entscheidungInnerhalb einlangen entscheidung 28)
+  if Datum.lt entscheidung einlangen then none
+  else mitFassung ⟨2019, 1, 1⟩ einlangen (entscheidungInnerhalb einlangen entscheidung 28)
 
 /-- § 21 Abs 1: `anzahl` stattgebende Entscheidungen mit inhaltlich gleichem Begehren; `erste` und `zehnte` sind die Tage der ersten und der zehnten.
-    `zehnte` vor `erste` ist eine unmögliche Eingabe (`none`).
+    Zurückgezogene Anträge (§ 19 Abs 3) zählt der Aufrufer in `anzahl` nicht
+    mit. `zehnte` vor `erste` ist eine unmögliche Eingabe (`none`).
     @key 20000076/p21/abs1 -/
 def zehnAntraegeBegehren (anzahl : Nat) (erste zehnte : Datum) : Option Wertung :=
   if Datum.lt zehnte erste then none
@@ -127,13 +137,15 @@ def zehnAntraegeBegehren (anzahl : Nat) (erste zehnte : Datum) : Option Wertung 
 /-- § 22 Abs 1: Vorlage an die Landesregierung spätestens eine Woche nach der Entscheidung.
     @key 20000076/p22/abs1 -/
 def vorlageAnLandesregierung (entscheidung vorlage : Datum) : Option Wertung :=
-  mitFassung ⟨2014, 5, 14⟩ entscheidung (entscheidungInnerhalb entscheidung vorlage 7)
+  if Datum.lt vorlage entscheidung then none
+  else mitFassung ⟨2014, 5, 14⟩ entscheidung (entscheidungInnerhalb entscheidung vorlage 7)
 
 /-- § 22 Abs 2: Ein Volksbegehren in Verwaltungsangelegenheiten ist innerhalb von drei Monaten nach Einlangen zu behandeln, nach Einladung zur
     mündlichen Anhörung.
     @key 20000076/p22/abs2 -/
 def behandlungVerwaltungsbegehren (einlangen behandlung : Datum) (einladungZuvor : Wertung) : Option Wertung :=
-  mitFassung ⟨2014, 5, 14⟩ einlangen (Wertung.und (behandlungInDreiMonaten einlangen behandlung) einladungZuvor)
+  if Datum.lt behandlung einlangen then none
+  else mitFassung ⟨2014, 5, 14⟩ einlangen (Wertung.und (behandlungInDreiMonaten einlangen behandlung) einladungZuvor)
 
 /-- Wer im Anhörungsverfahren nach § 22 Abs 3 ein Recht hat. -/
 inductive Anzuhoerende where
@@ -163,7 +175,8 @@ inductive Gegenstand where
     @key 20000076/p23/abs1/satz1
     @key 20000076/p23/abs2 -/
 def vorlageAnLandtag (g : Gegenstand) (einlangen vorlage : Datum) : Option Wertung :=
-  match g with
+  if Datum.lt vorlage einlangen then none
+  else match g with
   | .gesetzgebung =>
       mitFassung ⟨1999, 7, 16⟩ einlangen
         (AustrianLawLean.Grundlagen.GrundverkehrFrist.behoerdenfrist einlangen (Datum.plusMonate einlangen 2) vorlage)
@@ -190,18 +203,19 @@ theorem antragStattzugeben_nein_ohne_paragraph_19 (s : Datum) (hs : Datum.le ⟨
   rw [hs]
   cases z <;> cases w <;> rfl
 
-/-- Beispiel: Ohne Angabe der Art (§ 19 Abs 2) wird nicht stattgegeben; mit allen Voraussetzungen schon; offensichtlicher Widerspruch führt zur
-    Abweisung. -/
-example : antragStattzugeben ⟨2027, 3, 1⟩ .ja .nein (antragParagraph19 .ja .ja .nein) = some .nein ∧
-    antragStattzugeben ⟨2027, 3, 1⟩ .ja .nein (antragParagraph19 .ja .ja .ja) = some .ja ∧
-    antragStattzugeben ⟨2027, 3, 1⟩ .ja .ja (antragParagraph19 .ja .ja .ja) = some .nein ∧
-    antragParagraph19 .nein .ja .ja = .nein ∧ antragParagraph19 .ja .nein .ja = .nein := by decide
+/-- Beispiel zu jeder Voraussetzung: Fehlt eine, ist § 19 nicht erfüllt. -/
+example : antragParagraph19 .ja .ja .ja .ja .ja = .ja ∧ antragParagraph19 .nein .ja .ja .ja .ja = .nein ∧
+    antragParagraph19 .ja .nein .ja .ja .ja = .nein ∧ antragParagraph19 .ja .ja .nein .ja .ja = .nein ∧
+    antragParagraph19 .ja .ja .ja .nein .ja = .nein ∧ antragParagraph19 .ja .ja .ja .ja .nein = .nein ∧
+    antragStattzugeben ⟨2027, 3, 1⟩ .ja .nein (antragParagraph19 .ja .ja .ja .ja .ja) = some .ja ∧
+    antragStattzugeben ⟨2027, 3, 1⟩ .ja .ja (antragParagraph19 .ja .ja .ja .ja .ja) = some .nein := by decide
 
-/-- § 19 Abs 3 und § 20 Satz 1: Zurückziehung bis zur Entscheidung; Einlangen 1. März 2027: Entscheidung bis 29. März `ja`, am 30. März `offen`
-    (Verschiebung: der 29. ist Ostermontag). -/
+/-- § 19 Abs 3 und § 20 Satz 1: Zurückziehung bis zur Entscheidung; Einlangen 1. März 2027: Entscheidung am 29. März `ja`, am 30. März `offen`
+    (Verschiebung: der 29. ist Ostermontag), am 2. April `nein`. -/
 theorem antrag_ruecknahme_und_entscheidung :
     ruecknahmeZulaessig ⟨2027, 3, 1⟩ .nein = some .ja ∧ ruecknahmeZulaessig ⟨2027, 3, 1⟩ .ja = some .nein ∧
       entscheidungGemeindeantrag ⟨2027, 3, 1⟩ ⟨2027, 3, 29⟩ = some .ja ∧
+      entscheidungGemeindeantrag ⟨2027, 3, 1⟩ ⟨2027, 3, 30⟩ = some .offen ∧
       entscheidungGemeindeantrag ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ = some .nein := by
   decide +kernel
 
@@ -220,8 +234,8 @@ theorem zehnAntraegeBegehren_grenze :
       zehnAntraegeBegehren 9 ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = some .nein ∧
       zehnAntraegeBegehren 10 ⟨2027, 3, 1⟩ ⟨2027, 2, 28⟩ = none := by decide +kernel
 
-/-- § 22 Abs 1 und 2: Entscheidung 1. März 2027: Vorlage bis 8. März `ja`, am 9. März `nein`; Verwaltungsbegehren ohne vorherige Einladung nie
-    ordnungsgemäß behandelt. -/
+/-- § 22 Abs 1 und 2: Entscheidung 1. März 2027: Vorlage bis 8. März `ja`, am 9. März `nein`; Verwaltungsbegehren ohne vorherige Einladung im
+    Beispiel `nein`. -/
 theorem vorlage_und_behandlung_grenze :
     vorlageAnLandesregierung ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ = some .ja ∧ vorlageAnLandesregierung ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ = some .nein ∧
       behandlungVerwaltungsbegehren ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ .ja = some .ja ∧
@@ -236,12 +250,22 @@ theorem anhoerungsrecht_grenze :
       anhoerungsrecht false .buergermeister = .nein ∧ anhoerungsrecht true .buergermeister = .ja ∧
       anhoerungsrecht true .bevollmaechtigter = .nein := by decide
 
-/-- § 23: Einlangen 1. März 2027: Gesetzgebung bis 3. Mai `ja` (der 1. Mai ist ein Samstag), am 4. Mai `nein`; Gebarungskontrolle bis 8. März `ja`. -/
+/-- § 23: Einlangen 1. März 2027: Gesetzgebung bis 1. Mai `ja` (ein Samstag und Feiertag), am 3. Mai `offen` (Verschiebung), am 4. Mai `nein`;
+    Gebarungskontrolle bis 8. März `ja`. -/
 theorem vorlageAnLandtag_grenze :
     vorlageAnLandtag .gesetzgebung ⟨2027, 3, 1⟩ ⟨2027, 4, 30⟩ = some .ja ∧
+      vorlageAnLandtag .gesetzgebung ⟨2027, 3, 1⟩ ⟨2027, 5, 1⟩ = some .ja ∧
+      vorlageAnLandtag .gesetzgebung ⟨2027, 3, 1⟩ ⟨2027, 5, 3⟩ = some .offen ∧
       vorlageAnLandtag .gesetzgebung ⟨2027, 3, 1⟩ ⟨2027, 5, 4⟩ = some .nein ∧
       vorlageAnLandtag .gebarungskontrolle ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ = some .ja ∧
       vorlageAnLandtag .gebarungskontrolle ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ = some .nein ∧
       vorlageAnLandtag .verwaltung ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = none := by decide +kernel
+
+/-- Eine Handlung vor dem auslösenden Ereignis ist eine unmögliche Eingabe: keine Antwort. -/
+theorem vbgvolksabstg_reihenfolge_unmoeglich :
+    weiterleitungRechtzeitig ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ = none ∧ entscheidungGemeindeantrag ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ = none ∧
+      vorlageAnLandesregierung ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ = none ∧ behandlungVerwaltungsbegehren ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ .ja = none ∧
+      vorlageAnLandtag .gesetzgebung ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ = none ∧
+      vorlageAnLandtag .gebarungskontrolle ⟨2027, 3, 2⟩ ⟨2027, 3, 1⟩ = none := by decide +kernel
 
 end AustrianLawLean.VbgVolksabstG

@@ -16,9 +16,9 @@ namespace AustrianLawLean.Fragen.VolksabstimmungVorarlbergStimmrecht
 open AustrianLawLean.VbgVolksabstG
 open AustrianLawLean.Grundlagen (Datum)
 
-/-- **Frage:** Sie sind Deutsche oder Deutscher mit Hauptwohnsitz in einer Vorarlberger Gemeinde. Dürfen Sie 2027 bei einer Volksabstimmung in der
+/-- **Frage:** Sie sind Deutsche oder Deutscher ohne österreichische Staatsbürgerschaft mit Hauptwohnsitz in einer Vorarlberger Gemeinde. Dürfen Sie 2027 bei einer Volksabstimmung in der
 Gemeinde mitstimmen, und auch bei einer Volksabstimmung des Landes?
-**Antwort:** Ja bei der Gemeinde, nein beim Land. Bei Abstimmungen nach dem Gemeindegesetz zählen auch ausländische Unionsbürger, bei Abstimmungen
+**Antwort:** Ja bei der Gemeinde, nein beim Land, wenn Sie nicht auch die österreichische Staatsbürgerschaft haben. Bei Abstimmungen nach dem Gemeindegesetz zählen auch ausländische Unionsbürger, bei Abstimmungen
 nach der Landesverfassung nur Landesbürger und bestimmte ehemalige Landesbürger. Vorausgesetzt ist, dass Sie 16 Jahre alt und nicht vom Wahlrecht
 ausgeschlossen sind (§ 2 Abs 1 und 3 des Landes-Volksabstimmungsgesetzes). -/
 theorem frage_unionsbuerger :
@@ -35,15 +35,18 @@ theorem frage_ausland_zehn_jahre :
       stimmrechtLand musterAusland ⟨2027, 6, 15⟩ ⟨2027, 8, 1⟩ = some .ja := by decide +kernel
 
 /-- **Frage:** Sie werden am 7. März 2027 sechzehn. Eine Volksabstimmung in Vorarlberg findet am 6. März 2027 statt. Dürfen Sie mitstimmen?
-**Antwort:** Ja. Das Lebensjahr ist mit Ablauf des Tages vor dem Geburtstag vollendet, also am Abstimmungstag, wenn Sie auch die übrigen
-Voraussetzungen erfüllen. Bei einer Abstimmung am 5. März 2027 wären Sie noch zu jung (§ 2 Abs 1 des Landes-Volksabstimmungsgesetzes). -/
+**Antwort:** Das ist offen. Nach einer Entscheidung des Verwaltungsgerichtshofs (95/08/0240) ist das Lebensjahr schon mit Ablauf des Tages vor dem
+Geburtstag vollendet, nach einer älteren (84/03/0354) erst am Geburtstag. Ab dem 7. März 2027 wäre es ein Ja, am 5. März 2027 ein Nein, jeweils wenn
+Sie auch die übrigen Voraussetzungen erfüllen (§ 2 Abs 1 des Landes-Volksabstimmungsgesetzes). -/
 theorem frage_volksabstimmungvorarlbergstimmrecht_alter :
-    stimmrechtLand musterLandesbuerger ⟨2027, 1, 1⟩ ⟨2027, 3, 6⟩ = some .ja ∧
+    stimmrechtLand musterLandesbuerger ⟨2027, 1, 1⟩ ⟨2027, 3, 6⟩ = some .offen ∧
+      stimmrechtLand musterLandesbuerger ⟨2027, 1, 1⟩ ⟨2027, 3, 7⟩ = some .ja ∧
       stimmrechtLand musterLandesbuerger ⟨2027, 1, 1⟩ ⟨2027, 3, 5⟩ = some .nein := by decide +kernel
 
 /-- **Frage:** Sie schicken Ihre Stimmkarte für eine Volksabstimmung in Vorarlberg am 7. Februar 2027 per Post. Das Gemeindeamt erhält sie erst am
 Montag, 8. Februar. Wird Ihre Stimme gezählt?
-**Antwort:** Nein. Die Stimmkarte muss spätestens bis zum Schließen des letzten Abstimmungslokals der Gemeinde beim Gemeindeamt sein. Der Tag der
+**Antwort:** Nein, wenn die Abstimmung nicht wegen eines Hindernisses verlängert oder auf den nächsten Tag verschoben wurde (§ 53). Die Stimmkarte muss
+spätestens bis zum Schließen des letzten Abstimmungslokals der Gemeinde beim Gemeindeamt sein. Der Tag der
 Aufgabe bei der Post zählt nicht (§ 50 Abs 4 des Landes-Volksabstimmungsgesetzes). -/
 theorem frage_stimmkarte_post :
     stimmkarteEingelangtRechtzeitig ⟨2027, 2, 7⟩ ⟨2027, 2, 8⟩ 480 780 = some .nein ∧
@@ -58,14 +61,14 @@ theorem frage_stimmkarte_ohne_erklaerung :
 
 /-- **Frage:** Neun Vorarlberger Gemeinden haben ein Volksbegehren mit demselben Inhalt beantragt, und allen wurde stattgegeben. Liegt damit ein
 Volksbegehren vor?
-**Antwort:** Nein, es braucht den stattgegebenen Anträgen von mindestens zehn Gemeinden innerhalb von sechs Monaten (§ 21 Abs 1 des
+**Antwort:** Nein, es muss den Anträgen von mindestens zehn Gemeinden innerhalb von sechs Monaten stattgegeben werden (§ 21 Abs 1 des
 Landes-Volksabstimmungsgesetzes). -/
 theorem frage_zehn_gemeinden :
     zehnAntraegeBegehren 9 ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = some .nein ∧
       zehnAntraegeBegehren 10 ⟨2027, 3, 1⟩ ⟨2027, 3, 2⟩ = some .ja := by decide +kernel
 
 /-- **Frage:** Sie haben sich in Vorarlberg 2027 absichtlich zweimal für dasselbe Volksbegehren eingetragen, und die Tat ist kein Delikt, für das die
-Gerichte zuständig sind. Welche Strafe droht?
+Gerichte zuständig sind. Ist das strafbar?
 **Antwort:** Ja, das ist eine Verwaltungsübertretung: Die Bezirkshauptmannschaft kann eine Geldstrafe bis zu 700 Euro verhängen. Auch der Versuch ist
 strafbar (§ 95 Abs 1, 2 und 4 des Landes-Volksabstimmungsgesetzes). -/
 theorem frage_doppelt_eingetragen :
