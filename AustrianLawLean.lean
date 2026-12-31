@@ -1226,6 +1226,7 @@ import AustrianLawLean.Bauordnung.DiagrammKaernten
 import AustrianLawLean.Bauordnung.DiagrammNiederoesterreich
 import AustrianLawLean.Bauordnung.DiagrammOberoesterreich
 import AustrianLawLean.Bauordnung.DiagrammSalzburg
+import AustrianLawLean.Bauordnung.DiagrammSolar2027
 import AustrianLawLean.Bauordnung.DiagrammSteiermark
 import AustrianLawLean.Bauordnung.DiagrammTirol
 import AustrianLawLean.Bauordnung.DiagrammVorarlberg

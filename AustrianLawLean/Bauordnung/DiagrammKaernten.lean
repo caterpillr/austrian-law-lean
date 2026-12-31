@@ -1,13 +1,13 @@
 import AustrianLawLean.Grundlagen.Entscheidungsbaum
 import AustrianLawLean.Bauordnung.Baubeginn
 import AustrianLawLean.MRG.DiagrammKuendigung
-import AustrianLawLean.EABG.Verfahren
+import AustrianLawLean.Bauordnung.DiagrammSolar2027
 
 /-!
 # Entscheidungsbäume ‚Brauche ich in Kärnten eine Baubewilligung?‘
 
 Je Vorhaben ein Bild: Gartenhaus, Schwimmbecken, Solaranlage (Photovoltaik), Carport, Zaun oder Mauer. Jede Frage rechnet das Modell `KBO.Querschnitt` (`Bauordnung.verfahren`); wann man beginnen darf, sagt `Bauordnung.Baubeginn`.
-Stand 31. Dezember 2026. Das Bild Photovoltaik berücksichtigt seit 31. Dezember 2026 LGBl. Nr. 96/2026: ab 2027 entscheidet nach § 2 Abs 4 K-BO das EABG (`EABG.Verfahren.verfahren`); Fragen 2 bis 5 betreffen Anlagen auf Gebäuden, die Freifläche führt zum Prüfkasten. Fundstellen: §§ 6, 7 K-BO 1996 (`LKT40015646`, `LKT40020954`), § 31; § 20 K-BO 1996 (`LKT40015783`); Fassungen wie in den beiden Modulen.
+Stand 31. Dezember 2026. Das Bild Photovoltaik berücksichtigt seit 31. Dezember 2026 LGBl. Nr. 96/2026: ab 2027 entscheidet nach § 2 Abs 4 K-BO das EABG; den Zweig ab 2027 teilt Kärnten mit den anderen Ländern (`DiagrammSolar2027`), die Freifläche führt dort zum Prüfkasten. Fundstellen: §§ 6, 7 K-BO 1996 (`LKT40015646`, `LKT40020954`), § 31; § 20 K-BO 1996 (`LKT40015783`); Fassungen wie in den beiden Modulen.
 
 ## Aufbau der Bilder
 
@@ -43,13 +43,13 @@ open Grundlagen Grundlagen.Bauen Grundlagen.Diagramm
 open Grundlagen.DiagrammLinks (docs alleKnotenVerlinkt)
 open Grundlagen.Entscheidungsbaum
 open AustrianLawLean.MRG.DiagrammKuendigung (nurJa)
+open AustrianLawLean.Bauordnung.DiagrammSolar2027 (mitStichtag)
 
 /-- Die Antworten auf die Fragen eines Bildes, nach der Nummer der Frage. -/
 abbrev Antworten := Nat → Bool
 
 def linkKBO : String := docs `AustrianLawLean.KBO.Querschnitt `AustrianLawLean.KBO.verfahren
 def linkKBOAm : String := docs `AustrianLawLean.KBO.Querschnitt `AustrianLawLean.KBO.verfahrenAm
-def linkEABG : String := docs `AustrianLawLean.EABG.Verfahren `AustrianLawLean.EABG.Verfahren.verfahren
 
 def gh_mit : Kasten := ⟨"gh-mit", "Zuerst schriftlich der\nBaubehörde mitteilen,\ndann beginnen. Niemand\nprüft vorab; Abstände\nund Widmung gelten.", .ende, "LKT40020954", linkKBO⟩
 def gh_bew : Kasten := ⟨"gh-bew", "Baubewilligung nötig.\nErst beginnen, wenn\nsie rechtskräftig ist.\nBeginn binnen einer\nWoche melden.", .ende, "LKT40015646", linkKBO⟩
@@ -84,23 +84,13 @@ def poolDiagramm : Diagramm := zeichnen "Schwimmbecken in Kärnten" id poolBaum
 
 def pv_mit : Kasten := ⟨"pv-mit", "Zuerst schriftlich der\nBaubehörde mitteilen,\ndann beginnen. Niemand\nprüft vorab; Abstände\nund Widmung gelten.\nElektrizitätsrecht und\nNetzbetreiber extra\nprüfen.\nAuf freier Fläche auch\ndie Raumordnung.", .ende, "LKT40020954", linkKBOAm⟩
 def pv_offen : Kasten := ⟨"pv-offen", "Offen: Noch nicht\nbeginnen, erst\ndas Bauamt fragen.", .ende, "LKT40020954", linkKBOAm⟩
-def pv27_frei : Kasten := ⟨"pv27-frei", "Ab 2027 frei: keine\nGenehmigung, Anzeige oder\nMitteilung (EABG), auch\nnicht wegen der Schutzzone.\nNetzbetreiber und\nZustimmung der Eigentümer\nbleiben.", .ende, "NOR40278871", linkEABG⟩
-def pv27_pruefen : Kasten := ⟨"pv27-pruefen", "Ab 2027: nicht sicher frei.\nVorher klären, ob das EABG\neine Anzeige oder\nGenehmigung verlangt.", .ende, "NOR40278923", linkEABG⟩
-/-- Solaranlage (Photovoltaik) in Kärnten. -/
-def pvBaum : Baum Antworten Kasten :=
-  (nurJa "pv1" "Mitteilung und Bau\nnoch bis 31. Dezember\n2026?" (fun a => a 1) "LKT40020954" linkKBOAm
-    (nurJa "pv0" "Sicher keine Schutzzone und\nkein geschütztes Ortsbild?" (fun a => a 0) "LKT40020954" linkKBOAm
-      (.blatt pv_mit)
-      (.blatt pv_offen))
-    (nurJa "pv2" "Auf oder an einem Gebäude oder\nBauwerk, das nicht vor allem der\nStromerzeugung dient?" (fun a => a 2) "NOR40278923" linkEABG
-      (nurJa "pv3" "Sicher kein Denkmalschutz?" (fun a => a 3) "NOR40278923" linkEABG
-        (nurJa "pv4" "Höchstens 100 m² Projektfläche oder\nsicher keine Flugplatz-\nSicherheitszone?" (fun a => a 4) "NOR40278923" linkEABG
-          (nurJa "pv5" "Sicher keine erheblichen Folgen für\nMensch oder Umwelt, Anlage sicher,\nStand der Technik, Fachbetrieb?" (fun a => a 5) "NOR40278872" linkEABG
-            (.blatt pv27_frei)
-            (.blatt pv27_pruefen))
-          (.blatt pv27_pruefen))
-        (.blatt pv27_pruefen))
-      (.blatt pv27_pruefen)))
+/-- Solaranlage (Photovoltaik) in Kärnten bis 31. Dezember 2026. -/
+def pvAlt : Baum Antworten Kasten :=
+  (nurJa "pv0" "Sicher keine Schutzzone und\nkein geschütztes Ortsbild?" (fun a => a 0) "LKT40020954" linkKBOAm
+    (.blatt pv_mit)
+    (.blatt pv_offen))
+/-- Mit der Stichtagsfrage; ab 2027 der gemeinsame Zweig nach dem EABG. -/
+def pvBaum : Baum Antworten Kasten := mitStichtag pvAlt
 def pvDiagramm : Diagramm := zeichnen "Solaranlage (Photovoltaik) in Kärnten" id pvBaum
 
 def cp_mit : Kasten := ⟨"cp-mit", "Zuerst schriftlich der\nBaubehörde mitteilen,\ndann beginnen. Niemand\nprüft vorab; Abstände\nund Widmung gelten.", .ende, "LKT40020954", linkKBO⟩
@@ -193,35 +183,19 @@ theorem ktn_pool_weg4 (a : Antworten) (h0 : a 0 = false) :
     auswerten a poolBaum = pool_offen2 := by
   simp [poolBaum, nurJa, auswerten, h0]
 
-theorem ktn_pv_weg1 (a : Antworten) (d : Datum) (p : Photovoltaik) (l : Lage) (h1 : a 1 = true) (h0 : a 0 = true) (H0 : l.schutzzone = false)
+theorem ktn_pv_weg1 (a : Antworten) (d : Datum) (p : Photovoltaik) (l : Lage) (h0 : a 0 = true) (H0 : l.schutzzone = false)
     (Ha : d.lt KBO.fassung2026 = false) (Hb : d.lt KBO.fassung2027 = true) :
-    auswerten a pvBaum = pv_mit ∧
+    auswerten a pvAlt = pv_mit ∧
       KBO.verfahrenAm d (.photovoltaik p) l = some .mitteilung ∧ start .kaernten .mitteilung = some .nachMitteilung := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1], ?_, by decide⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0], ?_, by decide⟩
   simp [KBO.verfahrenAm, Ha, Hb, KBO.verfahren, H0]
 
-theorem ktn_pv_weg2 (a : Antworten) (d : Datum) (p : Photovoltaik) (l : Lage) (h1 : a 1 = true) (h0 : a 0 = false) (H0 : l.schutzzone = true)
+theorem ktn_pv_weg2 (a : Antworten) (d : Datum) (p : Photovoltaik) (l : Lage) (h0 : a 0 = false) (H0 : l.schutzzone = true)
     (Ha : d.lt KBO.fassung2026 = false) (Hb : d.lt KBO.fassung2027 = true) :
-    auswerten a pvBaum = pv_offen ∧
+    auswerten a pvAlt = pv_offen ∧
       KBO.verfahrenAm d (.photovoltaik p) l = none := by
-  refine ⟨by simp [pvBaum, nurJa, auswerten, h0, h1], ?_⟩
+  refine ⟨by simp [pvAlt, nurJa, auswerten, h0], ?_⟩
   simp [KBO.verfahrenAm, Ha, Hb, KBO.verfahren, H0]
-
-theorem ktn_pv_weg3 (a : Antworten) (d : Datum) (p : Photovoltaik) (l : Lage) (x : EABG.Verfahren.Anlage)
-    (h1 : a 1 = false) (h2 : a 2 = true) (h3 : a 3 = true) (h4 : a 4 = true) (h5 : a 5 = true)
-    (Hb : d.lt KBO.fassung2027 = false) (Hd : x.beginn.lt EABG.Verfahren.inkrafttreten = false) (He : x.bereitsErfasst = false)
-    (Ha : x.art = .solarGebaeude) (H2 : x.hauptzweck = false) (H3 : x.denkmalschutz = false)
-    (H4 : x.sicherheitszone = false ∨ x.flaecheQm ≤ 100) (Hw : x.wesentlich = .nein) (Hv : x.vorgaben14 = .ja) :
-    auswerten a pvBaum = pv27_frei ∧
-      KBO.verfahrenAm d (.photovoltaik p) l = none ∧ EABG.Verfahren.verfahren x = .frei := by
-  exact ⟨by simp [pvBaum, nurJa, auswerten, h1, h2, h3, h4, h5], KBO.pv_ab_2027 d Hb p l,
-    EABG.Verfahren.dachanlage_frei x Hd He Hw Hv Ha H2 H3 H4⟩
-
-/-- Wird eine der Fragen 2 bis 5 nicht bejaht, führt das Bild ab 2027 zum Prüfkasten. -/
-theorem ktn_pv_weg4 (a : Antworten) (h1 : a 1 = false) (h : (a 2 && a 3 && a 4 && a 5) = false) :
-    auswerten a pvBaum = pv27_pruefen := by
-  cases h2 : a 2 <;> cases h3 : a 3 <;> cases h4 : a 4 <;> cases h5 : a 5 <;>
-    simp_all [pvBaum, nurJa, auswerten]
 
 theorem ktn_cp_weg1 (a : Antworten) (f h : Nat) (l : Lage) (h0 : a 0 = true) (h1 : a 1 = true) (h2 : a 2 = true) (h3 : a 3 = true) (H0 : l.schutzzone = false) (H1 : f ≤ qm 40) (H2 : h ≤ 350) (H3 : l.erleichterungSchonGenutzt = false) :
     auswerten a cpBaum = cp_mit ∧
