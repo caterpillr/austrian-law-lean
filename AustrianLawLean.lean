@@ -1462,7 +1462,11 @@ import AustrianLawLean.BgldRDG.Kosten
 import AustrianLawLean.BgldRDG.Pflichten
 import AustrianLawLean.BgldRDG.Strafen
 import AustrianLawLean.BgldRDG.Vertraege
+import AustrianLawLean.BgldRPG.Bausperre
+import AustrianLawLean.BgldRPG.Einkaufszentren
 import AustrianLawLean.BgldRPG.Rechenzentren
+import AustrianLawLean.BgldRPG.Solaranlagen
+import AustrianLawLean.BgldRPG.Speicher
 import AustrianLawLean.BgldSHG.Anspruch
 import AustrianLawLean.BgldSHG.Ansprueche
 import AustrianLawLean.BgldSHG.Ersatz
@@ -3232,6 +3236,7 @@ import AustrianLawLean.Fragen.PsychotherapieAusbildung
 import AustrianLawLean.Fragen.PsychotherapiePatienten
 import AustrianLawLean.Fragen.RadUndFuss
 import AustrianLawLean.Fragen.Raumordnung
+import AustrianLawLean.Fragen.RaumplanungBurgenland
 import AustrianLawLean.Fragen.RechenzentrenBgld
 import AustrianLawLean.Fragen.RechnungshofPruefung
 import AustrianLawLean.Fragen.Rechtsanwaltspruefung
