@@ -43,7 +43,8 @@ Sicherheitsvertrauensperson abzuberufen. Muss das geschehen?
 theorem frage_stmk_abberufung : Abberufung.pflichtZurAbberufung ⟨2027, 2, 1⟩ false 10 5 = some .ja := by
   decide
 
-/-- **Frage:** In Ihrer Landesdienststelle in der Steiermark ist nach einem Dienstunfall jemand vier Kalendertage arbeitsunfähig.
+/-- **Frage:** In Ihrer Landesdienststelle in der Steiermark ist nach einem Dienstunfall jemand vier Kalendertage arbeitsunfähig; der Unfall
+wird am 1. März 2027 aufgezeichnet.
 Muss der Dienstgeber den Unfall aufzeichnen?
     **Antwort:** Ja. Mehr als drei Kalendertage Arbeitsausfall genügen, und die Aufzeichnung ist mindestens fünf Jahre
     aufzubewahren (§ 14 Stmk BSG). -/

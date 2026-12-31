@@ -31,7 +31,7 @@ Lesarten (das Gesetz sagt dazu nichts):
   Mitglieder (§ 57 Abs 3 Satz 1 und 2).
 * § 58 Abs 4 ordnet die §§ 32 und 33 AVG sinngemäß an (neben Regeln zu Zustellungen). Ob das die sechs Monate der §§ 53 und 55
   über das Wochenende verlängert, lässt das Modell offen.
-* „Unentschuldigt mehr als drei Sitzungen“: alle Sitzungen seit der Bestellung zählen (Annahme; der Text setzt keinen Zeitraum).
+* ‚Unentschuldigt mehr als drei Sitzungen‘: alle Sitzungen seit der Bestellung zählen (Annahme; der Text setzt keinen Zeitraum).
 
 Umkehrschluss und notwendige Bedingungen: Das Wort „erforderlich“ nennt notwendige Bedingungen. Fehlt eine, ist der Beschluss
 nicht gültig (`nein`). Erfüllt sind sie, ist die Sache nicht schon entschieden: die Geschäftsordnung (§ 57 Abs 5) und andere

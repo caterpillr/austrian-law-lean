@@ -53,7 +53,8 @@ inductive Bestimmung where
 inductive Anwendung where
   /-- Die Anforderung ist einzuhalten. -/
   | voll
-  /-- Sie ist ausgenommen, aber nicht so weit, wie die Beseitigung offenbar gefährdender Missstände sie braucht (Abs 2). -/
+  /-- Mindestens so weit einzuhalten, wie die Beseitigung offenbar gefährdender Missstände es braucht (Abs 2). Ob darüber hinaus die Ausnahme
+  greift, richtet sich nach Abs 1; greift sie, bleiben bei §§ 17 und 18 Verbesserungen mit vertretbarem Aufwand (Abs 1 Satz 2). -/
   | zurBeseitigung
   /-- Ausgenommen; bei §§ 17 und 18 bleiben Verbesserungen mit vertretbarem Aufwand. -/
   | ausgenommen (verbesserungspflicht : Bool)

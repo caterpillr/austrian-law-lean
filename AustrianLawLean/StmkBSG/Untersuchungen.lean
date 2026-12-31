@@ -39,6 +39,7 @@ Lesarten:
 
 ## Nicht modelliert
 
+* Das Beschäftigungsverbot des § 6 Abs 3 (bekannte körperliche Schwächen oder Gebrechen).
 * Die Zeitabstände der Folgeuntersuchungen (Verordnung), § 43 Abs 2, § 44 (Untersuchungen auf eigenen Wunsch), § 45 Abs 1 bis 3
   (ermächtigte Ärzte, Befund), § 46 (Pflichten des Dienstgebers; Abs 2: Untersuchungszeit ist Dienstzeit; Abs 6 im Modul `Aufzeichnungen`).
 * Wer die Kosten der wiederkehrenden Hörprüfung nach § 43 Abs 2 trägt: § 45 Abs 5 nennt sie nicht.

@@ -31,7 +31,7 @@ Sonderzeichen zwischen Zahl und Einheit wieder; er steht darum hier nicht als Zi
 Lesarten:
 * Ob die Einschränkung „sofern Raucher und Nichtraucher gemeinsam und gleichzeitig diese Räume benützen“ auch für Arbeitsräume mit
   mehreren Arbeitsplätzen gilt, lässt der Satzbau offen. Dort antwortet das Modell ohne gemeinsame Benützung `offen`.
-* Das Modell sagt beim Rauchen nie „erlaubt“: § 24 Abs 1 und andere Gesetze (etwa das Tabak- und Nichtraucherinnen- bzw.
+* Das Modell sagt beim Rauchen nie ‚erlaubt‘: § 24 Abs 1 und andere Gesetze (etwa das Tabak- und Nichtraucherinnen- bzw.
   Nichtraucherschutzgesetz des Bundes) können mehr verbieten.
 * Die 50 Minuten sind vollendete Minuten ununterbrochener Bildschirmtätigkeit seit der letzten Pause.
 * Die Bediensteten fallen unter das Gesetz (`Geltungsbereich.erfasst`).
@@ -87,7 +87,7 @@ example : rauchverbot ⟨2027, 2, 1⟩ .umkleideraum false = some .ja ∧ rauchv
     ∧ rauchverbot ⟨2027, 2, 1⟩ .anderer true = some .offen ∧ rauchverbot ⟨1999, 2, 1⟩ .umkleideraum true = none := by
   decide
 
-/-- Kein Raum führt nach diesem Absatz zu einem sicheren „nicht verboten“. -/
+/-- Kein Raum führt nach diesem Absatz zu einem sicheren ‚nicht verboten‘. -/
 theorem rauchverbot_nie_nein (t : Datum) (r : Raum) (g : Bool) : rauchverbot t r g ≠ some .nein := by
   unfold rauchverbot
   split
@@ -100,7 +100,7 @@ example : rauchverbot ⟨2027, 2, 1⟩ .anderer false ≠ some .nein := rauchver
 inductive Pause where
   /-- Zehn Minuten Pause sind fällig. -/
   | zehnMinuten
-  /-- § 40 Abs 3 Z 1: Die erste Pause wurde zulässig in die zweite Stunde verlegt; sie steht dort zu, nicht jetzt. -/
+  /-- § 40 Abs 3 Z 1: Die erste Pause wurde zulässig in die zweite Stunde verlegt; sie ist spätestens in der zweiten Stunde zu gewähren (ab 120 Minuten `zehnMinuten`). -/
   | verlegt
   /-- § 40 Abs 4: Bildschirmgerät nur gelegentlich zur Unterstützung; Abs 3 gilt nicht. -/
   | gelegentlich
@@ -123,13 +123,14 @@ def bildschirmpause (stichtag : Datum) (nurGelegentlich : Bool) (ueberwiegend : 
   if Datum.lt stichtag ⟨2000, 5, 1⟩ then none
   else if nurGelegentlich then some .gelegentlich
   else match ueberwiegend with
-    | .ja => if 50 ≤ minuten then (if zulaessigVerlegt then some .verlegt else some .zehnMinuten) else some .offen
+    | .ja => if 50 ≤ minuten then (if zulaessigVerlegt && minuten < 120 then some .verlegt else some .zehnMinuten) else some .offen
     | _ => some .offen
 
 example : bildschirmpause ⟨2027, 2, 1⟩ false .ja 50 false = some .zehnMinuten ∧ bildschirmpause ⟨2027, 2, 1⟩ false .ja 49 false = some .offen
     ∧ bildschirmpause ⟨2027, 2, 1⟩ false .offen 90 false = some .offen ∧ bildschirmpause ⟨2027, 2, 1⟩ false .nein 90 false = some .offen
     ∧ bildschirmpause ⟨2027, 2, 1⟩ true .ja 90 false = some .gelegentlich ∧ bildschirmpause ⟨1999, 2, 1⟩ false .ja 90 false = none
-    ∧ bildschirmpause ⟨2027, 2, 1⟩ false .ja 50 true = some .verlegt := by
+    ∧ bildschirmpause ⟨2027, 2, 1⟩ false .ja 50 true = some .verlegt
+    ∧ bildschirmpause ⟨2027, 2, 1⟩ false .ja 119 true = some .verlegt ∧ bildschirmpause ⟨2027, 2, 1⟩ false .ja 120 true = some .zehnMinuten := by
   decide
 
 /-- § 40 Abs 3 Z 1 Satz 3 und 4: Darf die fällige Pause in die anschließende zweite Stunde verlegt werden? `pauseNummer` zählt die

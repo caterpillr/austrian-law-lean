@@ -59,7 +59,7 @@ def geltungsbeginn : Datum := ⟨2000, 5, 1⟩
 
 /-- § 14 Z 1 bis 3: Muss der Dienstgeber über ein Ereignis Aufzeichnungen führen? `ja` bei einem Dienstunfall, der tödlich war oder
 mehr als drei Kalendertage Arbeitsausfall zur Folge hatte. Ein Ereignis, das beinahe zu einem Unfall geführt hätte, zählt, wenn es
-gemeldet wurde und der drohende Unfall „tödlich oder schwer“ gewesen wäre (`beinaheSchwer = ja`). Sonst `offen`: die Liste ist nicht
+gemeldet wurde und der drohende Unfall ‚tödlich oder schwer‘ gewesen wäre (`beinaheSchwer = ja`). Sonst `offen`: die Liste ist nicht
 ausdrücklich abschließend. `none` für ein Ereignis vor dem 1. Mai 2000.
 
 @key 20000224/p14 -/
