@@ -37,7 +37,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Lücke (Abs 4).** Die Lücke zwischen Aufgabe und Begründung zählt die Tage dazwischen (Lesart).
 * **Abstände (Abs 4 Satz 2).** Die Abstände sind Kalendertage vom Stichtag bis zum Datum der Aufgabe bzw. der Begründung (Lesart).
 * **Stichtage (Abs 1).** „an der Wende eines jeden Jahrzehnts“ mit „erstmals … 2011“: gezählt werden die Jahre 2011, 2021, 2031 usw.
-  (Lesart: die Jahre, die auf 1 enden). Die Zählung 2021 ist in der geltenden Fassung genannt; die Wende 2031 ist Lesart.
+  (Lesart: die Jahre, die auf 1 enden). Im Gesetzestext steht die Zählung 2021 nicht als Jahr; sie folgt aus der Wende des Jahrzehnts (Lesart).
 
 ## Geltungsbeginn
 
@@ -62,7 +62,9 @@ Die Modelle folgen dem Wortlaut.
 * § 1 Abs 2 und 3: Zwischenzählung durch Verordnung und Erhebung der Umgangssprache (Bundesregierung, Bundesminister; Ermessen).
 * §§ 2 bis 5: Begriffe, Erhebungsgegenstände, Erhebungsart, Qualitätssicherung (Wohnsitzanalyse, Gemeindebekanntgabe).
 * § 6: Mitwirkungspflichten, bPK und Datenübermittlung. Die Fristen des § 6 Abs 4 (sechs Monate nach dem Stichtag, sieben Monate beim Melderegister)
-  und des § 6 Abs 5 (ein Monat nach Verlangen) gelten für die Bundesanstalt, nicht für die Person, und sind hier nicht gerechnet.
+  und des § 6 Abs 5 (ein Monat nach Verlangen) richten sich an die Bundesanstalt und die Dateninhaber, nicht an die Person; sie sind hier nicht gerechnet.
+* § 5 Abs 4 (Wohnsitzanalyse bei Zweifeln am Hauptwohnsitz) und § 5 Abs 6 (Bekanntgabe an die Gemeinden): die Abklärung, die einen Zuzug
+  noch aus der Zählung nehmen kann, ist nicht modelliert; die Zahlen dieses Moduls sind nur die Zählbedingungen, nicht das Ergebnis.
 * § 7 Abs 1: Feststellung innerhalb eines Jahres nach der letzten Datenlieferung; Abs 5: Kundmachung der Bürgerzahl.
 * § 8, § 9 (Abgrenzung), §§ 10 bis 13 (Verweise, Vollziehung), Anlage 1 (Merkmale).
 
@@ -83,7 +85,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 def stichtagFuer (jahr : Nat) : Option Datum :=
   if 2011 ≤ jahr ∧ jahr % 10 = 1 then some ⟨jahr, 10, 31⟩ else none
 
-/-- § 7 Abs 3 RZG: Ein Zuzug aus dem Ausland wird bei der Feststellung berücksichtigt, wenn „mindestens über 90 aufeinander folgende Tage,
+/-- § 7 Abs 3 RZG: Ein Zuzug aus dem Ausland wird bei der Feststellung nur dann berücksichtigt (notwendige Bedingung), wenn „mindestens über 90 aufeinander folgende Tage,
     welche den Stichtag einschließen, ihren Hauptwohnsitz im Inland hatten“. `tage` ist die Länge dieses Zeitraums (0, wenn am Stichtag kein
     Hauptwohnsitz im Inland besteht). `ja` ab 91 Tagen, `nein` bis 89 Tagen, bei genau 90 Tagen `offen` (Lesart, siehe Kopf). Gilt nur für
     Zuzug aus dem Ausland; ob der Fall vorliegt, prüft der Aufrufer.
@@ -128,7 +130,7 @@ def zuordnungAbs4 (abstandAufgabe abstandBegruendung : Nat) : Zuordnung :=
 
 /-! ## Sätze -/
 
-/-- Am Stichtag 2021 (31. Oktober) beginnt die Zählung; 2026 ist kein Stichtag. -/
+/-- Am Stichtag 2021 (31. Oktober) beginnt eine Zählung; für 2026 gibt es ohne Verordnung nach § 1 Abs 2 keinen Stichtag (`none`). -/
 theorem stichtag_2021_und_nicht_2026 :
     stichtagFuer 2021 = some ⟨2021, 10, 31⟩ ∧ stichtagFuer 2026 = none := by
   decide

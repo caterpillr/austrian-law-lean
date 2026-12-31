@@ -32,9 +32,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   28 Tage (Lesart nach dem Vorbild des § 32 Abs 2 AVG). Die Eingabe ist das Datum der Zusendung; ob die Absendung oder der Zugang gemeint
   ist, sagt der Wortlaut nicht. Mit einem späteren Zugang verschiebt sich das Ende; das Modul rechnet mit dem eingegebenen Datum.
 * **Freier Tag.** Fällt der rechnerische letzte Tag auf einen Samstag, Sonntag, Feiertag oder 24. Dezember, gilt der Rahmen des § 33 Abs 2 AVG
-  oder des Art 5 EuFrÜb: beide Rahmen werden gerechnet, bei Abweichung ist das Ende `offen`.
-* **Abänderung (Abs 6).** „kann … abändern“ ist eine Befugnis, keine Pflicht. `ja` heißt: die Bundesanstalt darf noch abändern. Nach Ablauf
-  der Frist hat sie den Antrag vorzulegen (Abs 6 Satz 2); das Modul sagt nicht, wann die Vorlage tatsächlich erfolgt.
+  oder des Art 5 EuFrÜb: beide Rahmen werden gerechnet, liefern sie denselben Tag, steht das Ende fest, sonst ist es `offen`.
+* **Eingabedatum.** Ob für die Frist die Absendung, das Einlangen oder ein Postlauf zählt, sagt der Wortlaut nicht. Das Modul nimmt das
+  eingegebene Datum; die Regel des AVG über den Postlauf ist hier nicht gelesen und nicht angewendet (offene Lesart).
+* **Abänderung (Abs 6).** „kann … abändern“ ist eine Befugnis, keine Pflicht. `ja` heißt: die Bundesanstalt darf noch abändern. Nach dem
+  rechnerischen Ende ist es `offen`, nicht `nein`: der Satz „und allfälliger weiterer Ermittlungen“ kann die Frist verlängern (Lesart). Die
+  Vorlagepflicht des Satzes 2 rechnet das Modul nicht. Die Frist für die Bundesanstalt folgt wie bei Abs 4 beiden Rahmen (Lesart).
 * **Wirksamkeit (Abs 7 Z 1).** Die Zuordnung wird mit Ablauf der Frist wirksam. Lesart: wirksam ab dem Tag nach dem letzten Tag der Frist.
   Die Mitteilung selbst ist kein Bescheid (Abs 3), die Wirkung folgt aus dem Gesetz, nicht aus einem Bescheid.
 
@@ -47,9 +50,9 @@ Die Zeiträume dieser Gesetze sind nicht als Rechnung modelliert.
 
 ## Befunde
 
-* **Ein Frist-Ende, das zwei Regeln verschieben.** Liegt der rechnerische letzte Tag auf einem Samstag, Sonntag oder Feiertag, rücken beide
-  Rahmen auf denselben Werktag, das Ende steht fest. Am 24. Dezember unterscheiden sie sich: Der § 33 Abs 2 AVG kennt den 24. Dezember als
-  freien Tag seit 2013, Art 5 EuFrÜb nicht. Dann ist das Ende `offen` (Beispiel unten).
+* **Ein Frist-Ende, bei dem die Regeln auseinandergehen.** Liefern beide Rahmen denselben Tag, steht das Ende fest (Beispiel Sonntag 1. 3. 2026,
+  Ende Montag 30. 3. 2026). Weichen sie ab, ist das Ende `offen`. Das geschieht etwa, wenn der 24. Dezember in der Nähe liegt: Der § 33 Abs 2
+  AVG kennt den 24. Dezember als freien Tag seit 2013, Art 5 EuFrÜb nicht (Beispiel 26. 11. 2026). Andere Fälle prüft das Fristende-Modul.
 * **Abänderung und Wirksamkeit gehen am selben Tag auseinander.** Am letzten Tag der Frist darf die Bundesanstalt noch abändern, die Zuordnung
   wird aber erst am Tag danach wirksam (wenn kein Antrag kommt).
 
@@ -105,10 +108,11 @@ def antragRechtzeitig (zusendung antrag : Datum) : Wertung :=
   if ungeklaert zusendung then .offen else rechtzeitigAvgOderArt5 (vierWochenRechnerisch zusendung) antrag
 
 /-- § 21 Abs 6 Satz 1 BStatG: Die Bundesanstalt „kann binnen vier Wochen nach Einbringung des Antrages … abändern“. `ja`: die Befugnis besteht
-    noch am Tag `tag`; `nein`: danach besteht sie nicht mehr, und der Antrag ist nach Satz 2 vorzulegen. Dazwischen `offen`.
+    noch am Tag `tag`; danach `offen` (der Satz „und allfälliger weiterer Ermittlungen“ kann die Frist verlängern, Lesart).
     @key 10006095/p21/abs6 -/
 def abaenderungMoeglich (einbringung tag : Datum) : Wertung :=
-  if ungeklaert einbringung then .offen else rechtzeitigAvgOderArt5 (vierWochenRechnerisch einbringung) tag
+  if ungeklaert einbringung then .offen else
+  if rechtzeitigAvgOderArt5 (vierWochenRechnerisch einbringung) tag = .ja then .ja else .offen
 
 /-- § 21 Abs 7 Z 1 BStatG: Die Zuordnung wird „mit Ablauf der Frist gemäß Abs. 4, wenn kein Antrag … gestellt wird“ wirksam. `ja` ab dem
     Tag nach dem spätesten Ende, `nein` bis zum frühesten Ende (Tag des Ablaufs eingeschlossen), `offen` dazwischen.
@@ -153,11 +157,11 @@ theorem einspruch_heiligabend_offen :
       some (.offen (Datum.toTag ⟨2026, 12, 24⟩) (Datum.toTag ⟨2026, 12, 28⟩)) := by
   decide +kernel
 
-/-- Die Befugnis zur Abänderung nach Abs 6 folgt derselben Frist: Am Sonntag 29. März 2026 (einen Tag vor dem Ende am Montag) ist sie noch
-    da, am Dienstag nicht mehr. -/
+/-- Die Befugnis zur Abänderung nach Abs 6 folgt derselben Frist: Am Sonntag 29. März 2026 ist sie noch da (`ja`), am Dienstag 31. März
+    nicht sicher mehr (`offen`, Lesart der Ermittlungen). -/
 theorem abaenderung_beispiel :
     abaenderungMoeglich ⟨2026, 3, 1⟩ ⟨2026, 3, 29⟩ = .ja ∧
-    abaenderungMoeglich ⟨2026, 3, 1⟩ ⟨2026, 3, 31⟩ = .nein := by
+    abaenderungMoeglich ⟨2026, 3, 1⟩ ⟨2026, 3, 31⟩ = .offen := by
   decide +kernel
 
 /-- Wirksam ohne Antrag: am Ende noch nicht, am Tag danach ja. -/
