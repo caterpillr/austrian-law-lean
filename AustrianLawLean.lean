@@ -2656,6 +2656,7 @@ import AustrianLawLean.Fragen.FischereiSteiermark
 import AustrianLawLean.Fragen.FischereiTirol
 import AustrianLawLean.Fragen.FischereiVertiefung
 import AustrianLawLean.Fragen.FischereiVorarlberg
+import AustrianLawLean.Fragen.Fleischuntersuchung
 import AustrianLawLean.Fragen.Flugabgabe
 import AustrianLawLean.Fragen.FlurbereinigungPlan
 import AustrianLawLean.Fragen.FlurFristenKtn
@@ -4512,6 +4513,8 @@ import AustrianLawLean.KraftlG.Aufgebot
 import AustrianLawLean.Krankenanstalten.Anstaltsart
 import AustrianLawLean.Krankenanstalten.Kostenbeitrag
 import AustrianLawLean.Krankenanstalten.Vergleich
+import AustrianLawLean.KrntFleischUG.Gesetz
+import AustrianLawLean.KrntFleischUG.Tarif
 import AustrianLawLean.KrntHSchG.Hinweisgeber
 import AustrianLawLean.KrntIPPC.Strafen
 import AustrianLawLean.KrntLPMG.Ausbildung
@@ -6169,6 +6172,8 @@ import AustrianLawLean.StmkBZG.Zucht
 import AustrianLawLean.StmkEinfG.Ablosung
 import AustrianLawLean.StmkFischG.Fangregeln
 import AustrianLawLean.StmkFischG.Fischerkarte
+import AustrianLawLean.StmkFleischUGG.Gesetz
+import AustrianLawLean.StmkFleischUGV.Gebuehren
 import AustrianLawLean.StmkFwG.Dienstpflicht
 import AustrianLawLean.StmkFwG.Funktionen
 import AustrianLawLean.StmkFwG.Mitglieder
