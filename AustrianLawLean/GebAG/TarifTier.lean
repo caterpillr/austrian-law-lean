@@ -3,7 +3,7 @@ import AustrianLawLean.GebAG.TarifUntersuchung
 /-!
 # Tarife der Tierärzte (§ 46 GebAG)
 
-Fassung: RIS, Gebührenanspruchsgesetz (Gesetzesnummer 10002337), geltende Fassung am 31. Dezember 2026, § 46 (`NOR40021685`, seit 1. 1.
+Fassung: RIS, Gebührenanspruchsgesetz (Gesetzesnummer `10002337`), geltende Fassung am 31. Dezember 2026, § 46 (`NOR40021685`), seit 1. 1.
 2002). Beträge ab 1. 1. 2024: Verordnung BGBl. II Nr. 430/2023 (`NOR40259332`, `NOR40259333`), als Anmerkungen des RIS beim Gesetzestext.
 
 Zitate:
@@ -206,7 +206,7 @@ def leichenoeffnung (stichtag : Tag) (k : Kadaver) (b : Begruendung) (erschweren
     | .nein => .betrag (oeffnungCent k b)
     | .offen => .offen
 
-theorem leichenoeffnung_monoton (t : Tag) (k : Kadaver) (b : Begruendung) : Monoton (leichenoeffnung t k b) := by
+theorem gebag_tariftier_leichenoeffnung_monoton (t : Tag) (k : Kadaver) (b : Begruendung) : Monoton (leichenoeffnung t k b) := by
   apply flach_monoton
   by_cases h : t < inkraftBetraege
   · exact Or.inr (by simp [leichenoeffnung, h])
