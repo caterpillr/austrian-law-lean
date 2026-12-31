@@ -122,8 +122,10 @@ def meldeFristFreiwillig (freiwilligOderMitversichert bedeutsam : Bool) : Option
 
 /-- Änderungen nach § 20 Abs 1. -/
 inductive Aenderung where
-  /-- Änderung der für den Bezug maßgebenden Verhältnisse oder des Wohnsitzes. -/
-  | verhaeltnisseOderWohnsitz
+  /-- Änderung der für den Fortbestand der Bezugsberechtigung maßgebenden Verhältnisse. -/
+  | verhaeltnisse
+  /-- Änderung des Wohnsitzes (auch des Anspruchsberechtigten): stets anzuzeigen, `massgebend` spielt keine Rolle. -/
+  | wohnsitz
   /-- Aufnahme einer Erwerbstätigkeit oder Änderung des Erwerbseinkommens während eines Pensionsbezuges (außer Waisen). -/
   | erwerb
   /-- Einkommensänderung aus der jährlichen Rentenanpassung der Kriegsopfer- und Heeresversorgung. -/
@@ -137,7 +139,8 @@ def anzeigeFrist (empfaengerOderBelehrterAntragsteller pensionOhneWaisen massgeb
     Option Meldefrist :=
   if !empfaengerOderBelehrterAntragsteller then none
   else match a with
-    | .verhaeltnisseOderWohnsitz => if massgebend then some (.wochen 2) else none
+    | .verhaeltnisse => if massgebend then some (.wochen 2) else none
+    | .wohnsitz => some (.wochen 2)
     | .erwerb => if pensionOhneWaisen && massgebend then some (.tage 7) else if massgebend then some (.wochen 2) else none
     | .rentenanpassungVersorgung => none
 
@@ -152,7 +155,7 @@ def ordnungsgemaess (vordruck schriftlichOderElektronisch alleWesentlichenAngabe
 def bestaetigungGeschuldet (verlangt vordruckAusgefuelltFrankiert : Bool) : Bool := verlangt && vordruckAusgefuelltFrankiert
 
 /-- § 22 Abs 1, 3 und 4: Auskunft und Belege auf Anfrage binnen zwei Wochen (Abs 1); Abs 3 und 4 verlangen Auskunft zu §§ 27c
-    und 29a ohne eigene Frist (`unverzueglich` steht dort nicht, daher `none`).
+    und 29a und nennen selbst keine Frist; auf Anfrage gilt Abs 1 (Lesart). `none`: keine Anfrage.
     @key p22/abs1/satz1, p22/abs1/satz2, p22/abs1/satz3, p22/abs3, p22/abs4 -/
 def auskunftFrist (angefragt : Bool) : Option Meldefrist := if angefragt then some (.wochen 2) else none
 
@@ -166,8 +169,8 @@ def hoechststrafe (verstoss strengereAndereStrafe : Bool) : Option (Nat × Nat) 
     die jährliche Rentenanpassung der Versorgung ist nicht anzuzeigen. -/
 theorem erwerb_sieben_tage :
     anzeigeFrist true true true .erwerb = some (.tage 7) ∧ anzeigeFrist true false true .erwerb = some (.wochen 2) ∧
-    anzeigeFrist true true true .verhaeltnisseOderWohnsitz = some (.wochen 2) ∧
-    anzeigeFrist true true false .verhaeltnisseOderWohnsitz = none ∧
+    anzeigeFrist true true true .verhaeltnisse = some (.wochen 2) ∧ anzeigeFrist true true false .verhaeltnisse = none ∧
+    anzeigeFrist true true false .wohnsitz = some (.wochen 2) ∧ anzeigeFrist false true true .wohnsitz = none ∧
     anzeigeFrist true true true .rentenanpassungVersorgung = none ∧ anzeigeFrist false true true .erwerb = none := by decide
 
 /-- Befund: Ohne strengere Strafe höchstens 440 Euro, sonst nichts nach § 23. -/

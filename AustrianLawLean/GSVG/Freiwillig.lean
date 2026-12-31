@@ -89,13 +89,14 @@ def kvBerechtigt (ausgeschieden inlandWohnsitz anderweitigKvPflicht : Bool) (woc
     (decide (26 ≤ wochenIn12) || decide (6 ≤ wochenUnmittelbarDavor))
 
 /-- § 8 Abs 2 Satz 2 und 3: Ist die Geltendmachung am Tag `antrag` rechtzeitig? Die sechs Monate laufen ab Zustellung der
-    Verständigung; fiel das Ausscheiden in eine Zeit nach lit a bis c (`sperrzeitEnde`), erst ab deren Ende.
+    Verständigung; fiel das Ausscheiden in eine Zeit nach lit a bis c (`sperrzeitEnde`), erst ab deren Ende. Kommt die
+    Verständigung erst nach diesem Ende, sagt Satz 3 nicht klar, welcher Tag zählt: offen, wenn es darauf ankommt.
     @key p8/abs2/satz2, p8/abs2/satz3 -/
 def weiterFrist (zustellung antrag : Datum) (sperrzeitEnde : Option Datum) : Wertung :=
-  let beginn := match sperrzeitEnde with
-    | some e => e
-    | none => zustellung
-  rechtzeitigAvgOderArt5 (beginn.plusMonate 6) antrag
+  let ab (beginn : Datum) := rechtzeitigAvgOderArt5 (beginn.plusMonate 6) antrag
+  match sperrzeitEnde with
+  | none => ab zustellung
+  | some e => if Datum.lt e zustellung && ab e != ab zustellung then .offen else ab e
 
 /-- Wer nach § 8 Abs 3 die Versicherung fortsetzen kann. -/
 inductive Fortsetzung where
@@ -341,7 +342,9 @@ theorem formalversicherung_schwellen :
     formalversicherung .kranken true false false 9 = false := by decide
 
 example : weiterFrist ⟨2026, 1, 15⟩ ⟨2026, 7, 15⟩ none = .ja ∧ weiterFrist ⟨2026, 1, 15⟩ ⟨2026, 8, 3⟩ none = .nein ∧
-    weiterFrist ⟨2026, 1, 15⟩ ⟨2026, 8, 3⟩ (some ⟨2026, 3, 1⟩) = .ja ∧ nachAblehnungFrist ⟨2026, 1, 15⟩ ⟨2026, 9, 1⟩ = .nein ∧
+    weiterFrist ⟨2026, 1, 15⟩ ⟨2026, 8, 3⟩ (some ⟨2026, 3, 1⟩) = .ja ∧
+    weiterFrist ⟨2026, 3, 10⟩ ⟨2026, 9, 9⟩ (some ⟨2026, 2, 10⟩) = .offen ∧
+    weiterFrist ⟨2026, 3, 10⟩ ⟨2026, 9, 11⟩ (some ⟨2026, 2, 10⟩) = .nein ∧ nachAblehnungFrist ⟨2026, 1, 15⟩ ⟨2026, 9, 1⟩ = .nein ∧
     nachAblehnungFrist ⟨2026, 1, 15⟩ ⟨2026, 7, 14⟩ = .ja := by decide +kernel
 
 example : fortsetzungsFristbeginn (.ueberlebend false) ⟨2026, 3, 3⟩ = ⟨2026, 3, 4⟩ ∧
