@@ -2,29 +2,28 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Einforstungsrechte: Zustimmung, Zulässigkeit und Kapital (Steiermark; Muster Salzburg bis 2026)
+# Einforstungsrechte: Zustimmung, Zulässigkeit und Kapital (Steiermark und Salzburg)
 
-Baustein für `StmkEinfG/Ablosung.lean`; die Regeln entsprechen dem bisherigen Salzburger Einforstungsrechtegesetz
-(Gesetzesnummer 10000517). Dieses ersetzt ab 1. Jänner 2027 das Salzburger Einforstungsrechtegesetz 2027 (LGBl Nr 144/2026,
-§ 66 Abs 1), auch für noch nicht abgeschlossene Verfahren (§ 66 Abs 2); dort gilt ein Kreuzer als 16 Cent (§ 13). Es ist nicht
-formalisiert. Gemeinsam sind die Regeln für `StmkEinfG` (Steiermärkisches Einforstungs-Landesgesetz 1983, Gesetzesnummer 20000917). Drei Regeln stehen in
-beiden Gesetzen fast gleich:
+Baustein für `StmkEinfG/Ablosung.lean` (Steiermärkisches Einforstungs-Landesgesetz 1983, Gesetzesnummer 20000917) und die Module unter
+`SbgSERG` (Salzburger Einforstungsrechtegesetz 2027, LGBl Nr 144/2026, ab 1. Jänner 2027; es ersetzt das Salzburger
+Einforstungsrechtegesetz, Gesetzesnummer 10000517, auch für noch nicht abgeschlossene Verfahren, § 66). Drei Regeln stehen in diesen
+Gesetzen fast gleich:
 
-* **Zustimmung zur Ablösung** (Sbg § 28 Abs 3; Stmk § 30 Abs 4): Der Berechtigte muss zustimmen, wenn die in Geld zu
-  entschädigende Differenz den halben Wert des Nutzungsrechtes übersteigt; der Verpflichtete, wenn der Wert der abzutretenden
-  Grundflächen das Zweifache des Wertes der abzulösenden Nutzungsrechte übersteigt. Die Beträge sind in Cent, der Vergleich ist
+* **Zustimmung zur Ablösung** (S.ERG 2027 § 30 Abs 3; Stmk § 30 Abs 4; bisher Sbg § 28 Abs 3): Der Berechtigte muss zustimmen, wenn die in Geld zu
+  entschädigende Differenz den halben Wert des Nutzungsrechtes übersteigt; der Verpflichtete (Steiermark und bisher Salzburg, nicht mehr
+  nach S.ERG 2027), wenn der Wert der abzutretenden Grundflächen das Zweifache des Wertes der abzulösenden Nutzungsrechte übersteigt. Die Beträge sind in Cent, der Vergleich ist
   ohne Rundung (`2 * differenz > wert`).
-* **Zulässigkeit der Ablösung in Geld** (Sbg § 32 Abs 1; Stmk § 34): „nur dann zulässig, wenn und insoweit“ drei Gründe
+* **Zulässigkeit der Ablösung in Geld** (S.ERG 2027 § 34 Abs 1; Stmk § 34; bisher Sbg § 32 Abs 1): „nur dann zulässig, wenn und insoweit“ drei Gründe
   vorliegen. Das sind notwendige Bedingungen: Ihr Vorliegen macht die Ablösung nicht zulässig (Genehmigung, Zustimmung und
   Verfahren bleiben), also gibt es hier nie ein „ja“.
-  **Lesart:** Die drei Punkte sind Alternativen (einer genügt). Der Salzburger Text setzt vor Punkt 3 ein „oder“; der
-  Steiermark-Text hat kein „oder“. Die Lesart wird für beide übernommen und ist damit nicht aus dem Wortlaut der Steiermark allein
+  **Lesart:** Die drei Punkte sind Alternativen (einer genügt). Der bisherige Salzburger Text setzt vor Punkt 3 ein „oder“; der
+  Steiermark-Text und § 34 S.ERG 2027 haben kein „oder“. Die Lesart wird übernommen und ist damit nicht aus dem Wortlaut allein
   belegt.
-* **Kapitalisierung eines Jahresbetrags** (Sbg § 10 Satz 3, Stmk § 37): Der Jahresbetrag wird mit einem Zinsfuß
+* **Kapitalisierung eines Jahresbetrags** (S.ERG 2027 § 13 Satz 3 und § 35 Abs 2, Stmk § 37): Der Jahresbetrag wird mit einem Zinsfuß
   kapitalisiert. Der Zinsfuß steht nicht im Gesetz und ist deshalb eine Eingabe. Geht die Division nicht auf, nennt der Text keine
   Rundung: das Ergebnis ist `none`.
 
-Nicht gemeinsam sind der Umrechnungsfaktor Kreuzer/Cent (Salzburg bis Ende 2026 9 Cent, Steiermark 2 Cent) und die Brennholzschlüssel; sie stehen
+Nicht gemeinsam sind der Umrechnungsfaktor Kreuzer/Cent (Salzburg ab 2027 16 Cent, bisher 9 Cent, Steiermark 2 Cent) und die Brennholzschlüssel; sie stehen
 in den Gesetzesmodulen.
 
 ## Geltungsbeginn
@@ -52,14 +51,14 @@ inductive Zustimmung where
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- Zustimmung des Berechtigten zur Ablösung (Sbg § 28 Abs 3 erster Satz; Stmk § 30 Abs 4 erster Satz): erforderlich, wenn die in
+/-- Zustimmung des Berechtigten zur Ablösung (S.ERG 2027 § 30 Abs 3; Stmk § 30 Abs 4 erster Satz): erforderlich, wenn die in
 Geld zu entschädigende Differenz den halben Wert des Nutzungsrechtes übersteigt. Beträge in Cent; `wert < 2 * differenz` ist
 ‚mehr als der halbe Wert‘ ohne Rundung. -/
 def zustimmungBerechtigter (differenz wert : Nat) : Zustimmung :=
   if wert < 2 * differenz then .erforderlich else .nichtGeregelt
 
 /-- Zustimmung des Verpflichteten: erforderlich, wenn der Wert der abzutretenden Grundflächen das Zweifache des Wertes der
-abzulösenden Nutzungsrechte übersteigt (Sbg § 28 Abs 3 zweiter Satz; Stmk § 30 Abs 4 zweiter Satz, dort als „nur mit Zustimmung“).
+abzulösenden Nutzungsrechte übersteigt (bisher Sbg § 28 Abs 3 zweiter Satz; Stmk § 30 Abs 4 zweiter Satz, dort als „nur mit Zustimmung“).
 Beträge in Cent. -/
 def zustimmungVerpflichteter (abgetreten wert : Nat) : Zustimmung :=
   if 2 * wert < abgetreten then .erforderlich else .nichtGeregelt
@@ -83,7 +82,7 @@ theorem zustimmungBerechtigter_monoton {d₁ d₂ w : Nat} (h : d₁ ≤ d₂)
     · omega
   · cases hz
 
-/-- Ablösung in Geld „nur dann zulässig, wenn und insoweit“ (Sbg § 32 Abs 1; Stmk § 34). Die Eingaben sind die Gründe
+/-- Ablösung in Geld „nur dann zulässig, wenn und insoweit“ (S.ERG 2027 § 34 Abs 1; Stmk § 34). Die Eingaben sind die Gründe
 der Punkte 1, 2 und 3 (`a`, `b`, `c`). Die Ausnahme des Punkts 1 (die Unfähigkeit des Grundes beruht ausschließlich auf vom
 Verpflichteten nicht verschuldeten Ursachen, zum Beispiel Elementarereignissen, dann „kann die Ablösung nicht begehrt werden“)
 ist in `a` einzutragen: wer sie erfüllt, gibt `a` als `nein` ein.
@@ -105,7 +104,7 @@ example : zulaessigkeitInGeld .nein .nein .nein = .nein := rfl
 
 /-- Kapital eines Jahresbetrags (in Cent) bei einem Zinsfuß in Zehntelprozent: `jahresbetrag * 1000 / zinsZehntel`.
 Der Zinsfuß ist eine Eingabe („den jeweils herrschenden allgemeinen wirtschaftlichen Verhältnissen entspricht“, Sbg § 33 Abs 2,
-Stmk § 35 Abs 2). Geht die Division nicht auf, nennt der Text keine Rundung: `none`. Ein Zinsfuß von null ist `none`. -/
+S.ERG 2027 § 35 Abs 2, Stmk § 35 Abs 2). Geht die Division nicht auf, nennt der Text keine Rundung: `none`. Ein Zinsfuß von null ist `none`. -/
 def kapital (jahresbetragCent zinsZehntel : Nat) : Option Nat :=
   if zinsZehntel = 0 then none
   else if (jahresbetragCent * 1000) % zinsZehntel = 0 then some (jahresbetragCent * 1000 / zinsZehntel)
