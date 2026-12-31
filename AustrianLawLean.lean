@@ -1294,13 +1294,17 @@ import AustrianLawLean.Betraege.KTZG
 import AustrianLawLean.Betraege.MusThG
 import AustrianLawLean.Betraege.NoeGemeindeAbgabentarif
 import AustrianLawLean.Betraege.NoeVergNG
+import AustrianLawLean.Betraege.OoeKAG
 import AustrianLawLean.Betraege.OoeTourismus
 import AustrianLawLean.Betraege.OoeWBVO
 import AustrianLawLean.Betraege.PatientenEntschaedigung
 import AustrianLawLean.Betraege.PHG
 import AustrianLawLean.Betraege.RPflG
 import AustrianLawLean.Betraege.SERG2027
+import AustrianLawLean.Betraege.SKAG
 import AustrianLawLean.Betraege.StEG
+import AustrianLawLean.Betraege.StKAG
+import AustrianLawLean.Betraege.TirKAG
 import AustrianLawLean.Betraege.TirolRGV
 import AustrianLawLean.Betraege.TirSBBG
 import AustrianLawLean.Betraege.Uebersicht
