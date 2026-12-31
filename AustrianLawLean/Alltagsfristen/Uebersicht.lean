@@ -945,6 +945,7 @@ inductive Beginn
   | ablehnungOderZwoelfMonate
   | eintrittOderKenntnis
   | rueckwaertsKarenzEndeMutter
+  | rueckwaertsKarenzOderTeilzeitEndeMutter
   | inbetriebnahmeAnlage
   | zuerkennungZuschuss
   | uebergabeMandat
