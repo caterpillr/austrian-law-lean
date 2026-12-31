@@ -64,25 +64,18 @@ nicht.
 
 ## Nicht modelliert
 
-* **§ 1 Abs 1 bis 6 und Abs 8 bis 9 (Anspruchsberechtigte, Dienstbeschädigung, Wegunfälle, Heilbehandlung, Regress).** Die Anerkennung
-  als Dienstbeschädigung folgt aus den ASVG-Kriterien; die Verweise ins ASVG sind nicht gerechnet. Die übrigen Sätze des § 1 Abs 7
-  (Ausschluss von Integritätsabgeltung, Abfindung und Familiengeld) sind Tatbestände ohne Rechenregel im Modell. Der Rentenbeginn nach
-  Satz 4 ist gerechnet (`rentenbeginnMonat`). Satz 1 (weitergehende Ansprüche aus anderen Vorschriften bleiben unberührt) ist
-  nicht modelliert.
+* **§ 1 Abs 1 bis 6, Abs 7 Satz 1 bis 3 und Abs 8 (Anspruchsberechtigte, Dienstbeschädigung, Wege, Ausschlüsse,
+  Heilbehandlung):** siehe `AustrianLawLean.HEG.Dienstbeschaedigung`. Hier gerechnet ist der Rentenbeginn nach § 1 Abs 7
+  Satz 4 (`rentenbeginnMonat`). § 1 Abs 7 Satz 5 und 6 (Gesamtrenten, Stützungen) und Abs 9 (Verweise ins ASVG) fehlen.
 * **§ 3 für Rentenanfälle außerhalb des Jahres 2016.** Die Anpassungsfaktoren des § 108f ASVG stehen nicht im Gesetz; siehe `none`.
-* **§ 18 Abs 3 und 4 (Herabsetzung der Minderung bei Beschädigten über 50 Jahre; berufskundliche Einschätzung).** Die Voraussetzungen
-  (Rentenbezugsdauer, Lebensalter) und die Minderung sind Eingaben, die hier nicht geprüft werden.
-* **§ 19 (Zusatzrente bei mindestens 70 vH), § 20 bis § 22, § 23 bis § 25 (Valorisierung, Einkommensprüfung, Richtsätze).** Die
-  Richtsätze nach § 293 ASVG und die Valorisierung stehen nicht im Gesetz; sie sind nicht gerechnet.
-* **§ 25 Abs 2 (Einstellung der einkommensabhängigen Leistung bei Überschreiten des Richtsatzes für sechs Monate).** Die Beträge der
-  Richtsätze stehen im ASVG und ändern sich jährlich: nicht gerechnet.
-* **§ 26 Abs 1 (Einstellung bei Wegfall der Grundrentenleistung) und § 37 Satz 3 und 4 (Ersatzpflicht für den
-  Schaden aus der Unterlassung).** Der Entfall der Anzeigepflicht nach Satz 2 ist die Eingabe `nachErsterPensionsmeldung`. Wegfall- und Ersatztatbestände sind Tatsachen; das Modell
-  rechnet sie nicht und sagt daher nichts über den Ersatz.
-* **§ 2, § 4 bis § 6, § 8 bis § 9 (Verfahren, Kostenersatz, Datenschutz, Steuerfreiheit, Zusammentreffen).** Zuständigkeiten und
-  Verfahrensregeln ohne Rechenregel.
-* **§ 10 bis § 17, § 27 bis § 36, § 38 bis § 43a (Übergangsrecht ab 1. Juli 2016).** Übergangsregeln für Altfälle des HVG; sie betreffen
-  bestehende Rechte und sind hier nicht als eigene Rechtsfolge modelliert.
+* **§§ 11, 13, 14, 16, 18 Abs 3, 19, 22 bis 25, 26 Abs 1, 28 bis 30, 38, 39 und 43a:** siehe
+  `AustrianLawLean.HEG.Ueberleitung`; die Richtsätze und die Valorisierung bleiben Eingaben.
+* **§ 37 Satz 3 und 4 (Ersatzpflicht für den Schaden aus der Unterlassung).** Der Entfall der Anzeigepflicht nach Satz 2 ist
+  die Eingabe `nachErsterPensionsmeldung`. Ersatztatbestände sind Tatsachen; das Modell rechnet sie nicht.
+* **§ 4 bis § 6, § 8 bis § 9 (Kostenersatz, Datenschutz, Steuerfreiheit, Zusammentreffen).** Verfahrensregeln ohne Rechenregel
+  im Modell; § 2 steht in `AustrianLawLean.HEG.Dienstbeschaedigung`.
+* **§ 10, § 12, § 15, § 17, § 20, § 21, § 27, § 31 bis § 36, § 40 bis § 43 (Übergangsrecht).** Wahrung bestehender Rechte,
+  Zuständigkeit für Altfälle, Regress und Verfahren.
 * **§ 44 bis § 46 (Außerkrafttreten des HVG, Vollziehung, Inkrafttreten).** Keine Rechtsfolge für die Entscheidung im Einzelfall.
 
 ## Spannungen
