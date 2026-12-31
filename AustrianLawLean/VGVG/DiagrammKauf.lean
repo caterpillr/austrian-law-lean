@@ -27,7 +27,7 @@ Die Weichen kommen aus `VGVG.Genehmigung`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Grunderwerb in Vorarlberg als Entscheidungsbaum | `vbg_land_wie_modell`, `vbg_ausl_wie_modell`, `vbg_bauland`, `vbg_erben_fremd`
+-- Modultabelle: Grunderwerb in Vorarlberg als Entscheidungsbaum | `vbg_land_wie_modell`, `vbg_ausl_wie_modell`, `vbg_bauland`, `vbg_bauland_grenzen`, `vbg_erben_fremd`
 
 set_option autoImplicit false
 
@@ -60,32 +60,58 @@ inductive Blatt where
 def lg (n : Lean.Name) : String := docs `AustrianLawLean.VGVG.Genehmigung (`AustrianLawLean.VGVG.Genehmigung ++ n)
 
 def auslFrage : Baum Lage Blatt :=
-  .fragen2 "ausl" "Sind Sie Ausländer und nicht\ngleichgestellt? (Gleichgestellt: EU-\nRecht und Staatsverträge)" Lage.ausl "LVB40037550" (lg `auslaenderPflicht) .offen
-    (.fragen2 "auslausn" "Ausnahme des § 9? Gerade Linie oder\nGeschwister (auch deren Partner),\nOnkel/Tante-Nichte/Neffe als gesetz-\nliche Erben, Ehegatten, Scheidung,\nöffentliche Zwecke, unbebaute Land-\nfläche bis 300 m² (Teilung bewilligt)" Lage.nahe "LVB40037552" (lg `ausnahme9) .offen
-      (.blatt .auslFrei) (.blatt .auslGenehmigung))
-    (.blatt .weiter)
+  frageSicher "ausl" "Sind Sie (auch als Firma, Verein oder\nStiftung) ausländisch und nicht\ngleichgestellt? (Gleichgestellt: EU-Recht\nund Staatsverträge)" Lage.ausl "LVB40037550" (lg `auslaenderPflicht)
+    (frageAusnahme "auslfam" "Gerade Linie, Geschwister (auch deren\nPartner), Ehe- oder eingetr. Partner, oder\nAufteilung nach Scheidung?" Lage.nahe "LVB40037552" (lg `ausnahme9)
+      (.blatt .auslFrei)
+      (frageAusnahme "auslonkel" "Von Onkel/Tante an Neffe/Nichte oder\numgekehrt, und Sie (Erwerber) gehören zu\nden gesetzlichen Erben?" Lage.klein "LVB40037552" (lg `ausnahme9)
+        (.blatt .auslFrei)
+        (frageAusnahme "auslzweck" "Energie, Entsorgung, Straße, Bahn, Hoch-\nwasserschutz, Bodenreform, Bergbau oder\nLiegenschaftsteilung (§§ 13, 15)?" Lage.sonst "LVB40037552" (lg `ausnahme9)
+          (.blatt .auslFrei)
+          (frageAusnahme "auslklein" "Eigentum an unbebautem Feld oder Wald bis\n300 m², Teilung bewilligt?" Lage.lfKlein "LVB40037552" (lg `ausnahme9)
+            (.blatt .auslFrei) (.blatt .auslGenehmigung)))))
+    (.blatt .weiter) (.blatt .offen)
 
 def wasBaum : Baum Lage Blatt :=
   wasFrage "LVB40037547" (lg `Recht4) (.blatt .person) (.blatt .person)
-    (.fragen2 "miete" "Pachten Sie einen Landwirtschaftsbetrieb\n(oder Acker in einem Verordnungsgebiet),\nmieten Sie Ferienräume oder (als Aus-\nländer) etwas anderes als Ihr ganz-\njähriges Zuhause?" Lage.miete "LVB40037547" (lg `genehmigungspflicht4) .offen (.blatt .person) (.blatt .mieteFrei))
+    (frageSicher "miete" "Pacht eines Landwirtschaftsbetriebs (oder\nvon Feld in Verordnungsgebiet), Ferien-\nräume über 3 Jahre, oder (Ausländer) mehr\nals Ihr ganzjähriges Zuhause?" Lage.miete "LVB40037547" (lg `genehmigungspflicht4) (.blatt .person) (.blatt .mieteFrei) (.blatt .offen))
     (.blatt .erbfall)
     (.blatt .offen)
 
 def erbBaum : Baum Lage Blatt :=
-  .fragen2 "naechste" "Sind Sie Kind, Enkel, Eltern, Groß-\neltern oder deren Nachkommen, Urgroß-\nelter, Ehegatte oder Partner der\nverstorbenen Person?" Lage.nahe "LVB40037552" (lg `ausnahme9) .offen
-      (.blatt .erbenFrei) (.blatt .erbenFremd)
+  frageSicher "naechste" "Sind Sie Kind, Enkel, Eltern, Groß-\neltern oder deren Nachkommen, Urgroß-\nelter, Ehegatte oder Partner der\nverstorbenen Person?" Lage.nahe "LVB40037552" (lg `ausnahme9)
+      (.blatt .erbenFrei) (.blatt .erbenFremd) (.blatt .offen)
 
 def lfBaum : Baum Lage Blatt :=
-  .fragen2 "lf" "Ist der Grund land- oder\nforstwirtschaftlich (nicht Bauland)?" Lage.lf "LVB40037547" (lg `genehmigungspflicht4) .offen
-    (.fragen2 "lfausn" "Ausnahme des § 9? Gerade Linie,\nGeschwister (auch Partner), Onkel/Tante\nals gesetzliche Erben, Ehegatten,\nScheidung, öffentliche Zwecke, Teilung\nbis 300 m² unbebaut (bewilligt)" Lage.sonst "LVB40037552" (lg `ausnahme9) .offen
-      (.blatt .lfFrei) (.blatt .lfGenehmigung))
-    (.blatt .bauweiter)
+  frageSicher "lf" "Ist der Grund land- oder\nforstwirtschaftlich (nicht Bauland)?" Lage.lf "LVB40037547" (lg `genehmigungspflicht4)
+    (frageAusnahme "lffam" "Gerade Linie, Geschwister (auch deren\nPartner), Ehe- oder eingetr. Partner, oder\nAufteilung nach Scheidung?" Lage.lfFam "LVB40037552" (lg `ausnahme9)
+      (.blatt .lfFrei)
+      (frageAusnahme "lfonkel" "Von Onkel/Tante an Neffe/Nichte oder\numgekehrt, und Sie (Erwerber) gehören zu\nden gesetzlichen Erben?" Lage.klein "LVB40037552" (lg `ausnahme9)
+        (.blatt .lfFrei)
+        (frageAusnahme "lfzweck" "Energie, Entsorgung, Straße, Bahn, Hoch-\nwasserschutz, Bodenreform, Bergbau oder\nLiegenschaftsteilung (§§ 13, 15)?" Lage.lfSonst "LVB40037552" (lg `ausnahme9)
+          (.blatt .lfFrei)
+          (frageAusnahme "lfklein" "Eigentum an unbebautem Feld oder Wald bis\n300 m², Teilung bewilligt?" Lage.lfKlein "LVB40037552" (lg `ausnahme9)
+            (.blatt .lfFrei) (.blatt .lfGenehmigung)))))
+    (.blatt .bauweiter) (.blatt .offen)
 
 def bauBaum : Baum Lage Blatt :=
-  .fragen2 "bau" "Ist es ein unbebautes Grundstück,\ndas als Baufläche gewidmet ist?" Lage.bau "LVB40037574" (lg `erklaerungspflicht6a) .offen
-      (.fragen2 "bauausn" "Ausnahme? Familie und andere § 9, bis\n800 m² (einmal je Mensch), bis 3000 m²\nneben eigenem Betrieb (einmal je Ort),\nTausch oder Teilung erklärungsfreier\nGründe, nicht bebaubar" Lage.erkl "LVB40037574" (lg `erklaerungspflicht6a) .offen
-        (.blatt .baulandFrei) (.blatt .erklaerung))
-      (.blatt .ohne)
+  frageSicher "bau" "Ist es ein unbebautes Grundstück,\ndas als Baufläche gewidmet ist?" Lage.bau "LVB40037574" (lg `erklaerungspflicht6a)
+    (frageSicher "eigbau" "Bekommen Sie das Eigentum oder ein\nBaurecht (Recht, auf fremdem Grund zu\nbauen)?" (fun l => Wertung.oder (Wertung.ofBool (l.was == .eigentum)) l.ort) "LVB40037574" (lg `erklaerungspflicht6a)
+      (frageAusnahme "baufam" "Gerade Linie, Geschwister (auch deren\nPartner), Ehe- oder eingetr. Partner, oder\nAufteilung nach Scheidung?" Lage.bauFam "LVB40037552" (lg `ausnahme9)
+        (.blatt .baulandFrei)
+        (frageAusnahme "bauonkel" "Von Onkel/Tante an Neffe/Nichte oder\numgekehrt, und Sie (Erwerber) gehören zu\nden gesetzlichen Erben?" Lage.klein "LVB40037552" (lg `ausnahme9)
+          (.blatt .baulandFrei)
+          (frageAusnahme "bauzweck" "Energie, Entsorgung, Straße, Bahn, Hoch-\nwasserschutz, Bodenreform, Bergbau oder\nLiegenschaftsteilung (§§ 13, 15)?" Lage.bauSonst "LVB40037552" (lg `ausnahme9)
+            (.blatt .baulandFrei)
+            (frageAusnahme "bau800" "Bis 800 m², Sie sind ein Mensch (keine\nFirma) und haben diese Ausnahme noch nie\ngenutzt?" Lage.bauKlein "LVB40037574" (lg `erklaerungspflicht6a)
+              (.blatt .baulandFrei)
+              (frageAusnahme "bau3000" "Bis 3000 m², direkt neben Ihrer Betriebs-\nanlage, für deren Erweiterung geeignet\n(je Standort einmal)?" Lage.bauGarage "LVB40037574" (lg `erklaerungspflicht6a)
+                (.blatt .baulandFrei)
+                (frageAusnahme "bautausch" "Erklärungsfrei erworbener Grund: Tausch,\nMiteigentumsanteil ohne Bebauungsrecht,\noder Teilung genau im Umfang Ihres Anteils?" Lage.bauAnteil "LVB40037574" (lg `erklaerungspflicht6a)
+                  (.blatt .baulandFrei)
+                  (frageAusnahme "bauform" "Wegen Größe, Form oder Lage nicht\nbebaubar?" Lage.beruf "LVB40037574" (lg `erklaerungspflicht6a)
+                    (.blatt .baulandFrei) (.blatt .erklaerung))))))))
+      (.blatt .ohne) (.blatt .offen))
+    (.blatt .ohne) (.blatt .offen)
 
 /-- Die Bilder zum Grund hintereinander. -/
 def grund (l : Lage) : Blatt :=
@@ -116,7 +142,7 @@ def Blatt.kasten : Blatt → Kasten
   | .bauweiter => ⟨"bauweiter", "Weiter mit dem Bild\n‚Bauland‘", .ende, "LVB40037547", lg `genehmigungspflicht4⟩
   | .weiter => ⟨"weiter", "Weiter mit dem Bild\n‚Welcher Grund?‘", .ende, "LVB40037547", lg `genehmigungspflicht4⟩
   | .erbenFrei => ⟨"erben-frei", "Keine Genehmigung. Fürs Grundbuch\nweisen Sie das Verwandtschafts-\nverhältnis nach. Binnen einem Jahr\nverbüchern.", .ende, "LVB40037552", lg `ausnahme9⟩
-  | .erbenFremd => ⟨"erben-fremd", "Offen: Die Erbschaft kann genehmigt\nwerden müssen (dann wird genehmigt,\naußer bei Umgehung). Grundverkehrs-\nbehörde fragen, binnen einem Jahr.", .ende, "LVB40037552", lg `ausnahme9⟩
+  | .erbenFremd => ⟨"erben-fremd", "Offen: Genehmigung möglich (außer bei\nUmgehung ist zu genehmigen). Unbebautes\nBauland über 800 m²: auch Bebauungs-\nerklärung. Behörde fragen.", .ende, "LVB40037552", lg `ausnahme9⟩
   | .mieteFrei => ⟨"miete-frei", "Keine Genehmigung nach diesem\nGesetz für diese Miete oder Pacht.", .ende, "LVB40037547", lg `genehmigungspflicht4⟩
   | .auslFrei => ⟨"ausl-frei", "Keine Genehmigung. Fürs Grundbuch\nbraucht es meist eine Bestätigung,\ndass keine nötig ist.", .ende, "LVB40037552", lg `ausnahme9⟩
   | .auslGenehmigung => ⟨"ausl-gen", "Genehmigung nötig. Antrag binnen\n3 Monaten ab Vertrag beim Gemeinde-\namt. Unbebautes Bauland: die\nBebauungserklärung beilegen.", .ende, "LVB40037550", lg `auslaenderPflicht⟩
@@ -124,58 +150,64 @@ def Blatt.kasten : Blatt → Kasten
   | .lfGenehmigung => ⟨"lf-gen", "Genehmigung nötig. Antrag binnen\n3 Monaten ab Vertrag beim Gemeinde-\namt. Vorher kein Grundbuch.", .ende, "LVB40037547", lg `genehmigungspflicht4⟩
   | .ohne => ⟨"ohne", "Keine Genehmigung und keine Erklärung\nnach diesem Gesetz. Fürs Grundbuch\nbei Bauland den Nachweis „bebaut“.", .ende, "LVB40037574", lg `erklaerungspflicht6a⟩
   | .baulandFrei => ⟨"bauland-frei", "Keine Erklärung nötig. Fürs Grundbuch\neine Bestätigung der Behörde, dass\nkeine nötig ist.", .ende, "LVB40037574", lg `erklaerungspflicht6a⟩
-  | .erklaerung => ⟨"erklaerung", "Schriftliche Erklärung binnen 3 Monaten\nan die Grundverkehrs-Landeskommission:\nBebauung binnen 10 Jahren.", .ende, "LVB40037574", lg `erklaerungspflicht6a⟩
-  | .offen => ⟨"offen", "Offen: Bringen Sie binnen 3 Monaten ab\nVertrag den Antrag beim Gemeindeamt ein\nund fragen Sie, ob eine Erklärung\nfehlt.", .ende, "LVB40037547", lg `genehmigungspflicht4⟩
+  | .erklaerung => ⟨"erklaerung", "Erklärung binnen 3 Monaten an die Grund-\nverkehrs-Landeskommission: Bebauung in\n10 Jahren. Mit mehr als 5 ha unbebautem\nBauland wird sie nicht bestätigt.", .ende, "LVB40037574", lg `erklaerungspflicht6a⟩
+  | .offen => ⟨"offen", "Offen: Antrag binnen 3 Monaten ab Vertrag\nbeim Gemeindeamt, und fragen, ob eine\nErklärung fehlt. Frist vorbei? Sofort\nnachholen.", .ende, "LVB40037547", lg `genehmigungspflicht4⟩
 
 def wasDiagramm : Diagramm :=
   zeichnen "Vorarlberg: Was bekommen Sie?\nUnsicher? Antrag binnen 3 Monaten." Blatt.kasten wasBaum
 
 def personDiagramm : Diagramm :=
-  zeichnen "Vorarlberg: Wer sind Sie?\nUnsicher? Antrag binnen 3 Monaten." Blatt.kasten auslFrage
+  zeichnen "Vorarlberg: Wer sind Sie?\nUnsicher bei einer Ausnahme? Dann nein.\nAntrag binnen 3 Monaten." Blatt.kasten auslFrage
 
 def erbDiagramm : Diagramm :=
   zeichnen "Vorarlberg: Erbschaft\nUnsicher? Antrag binnen 3 Monaten." Blatt.kasten erbBaum
 
 def lfDiagramm : Diagramm :=
-  zeichnen "Vorarlberg: Welcher Grund?\nUnsicher? Antrag oder Erklärung binnen 3 Monaten." Blatt.kasten lfBaum
+  zeichnen "Vorarlberg: Welcher Grund?\nUnsicher bei einer Ausnahme? Dann nein.\nAntrag binnen 3 Monaten." Blatt.kasten lfBaum
 
 def bauDiagramm : Diagramm :=
-  zeichnen "Vorarlberg: Bauland\nUnsicher? Antrag oder Erklärung binnen 3 Monaten." Blatt.kasten bauBaum
+  zeichnen "Vorarlberg: Bauland\nUnsicher bei einer Ausnahme? Dann nein.\nErklärung binnen 3 Monaten." Blatt.kasten bauBaum
 
 /-! ## Vergleich mit dem Modell -/
 
-open Genehmigung (Ausnahme Recht4 Recht7 Auslaender Bauausnahme)
+open Genehmigung (Ausnahme Recht4 Recht7 Auslaender Bauausnahme Recht6a)
 
-/-- **Satz:** Im Land- und Forstbereich folgt die Weiche `genehmigungspflicht4`. -/
-theorem vbg_land_wie_modell (lf ausn : Bool) :
-    (grund { leer with lf := .ofBool lf, sonst := .ofBool ausn } = .lfGenehmigung ↔
-      Genehmigung.genehmigungspflicht4 .eigentum true false ⟨false, lf, false, 100000, false, .ofBool ausn⟩ = .ja) := by
-  cases lf <;> cases ausn <;> decide
+/-- **Satz:** Im Land- und Forstbereich folgt die Weiche `genehmigungspflicht4`; die vier Ausnahmefragen wirken wie § 9 Abs 1. -/
+theorem vbg_land_wie_modell (lf fam onkel zweck klein : Bool) :
+    (grund { leer with lf := .ofBool lf, lfFam := .ofBool fam, klein := .ofBool onkel, lfSonst := .ofBool zweck, lfKlein := .ofBool klein } = .lfGenehmigung ↔
+      Genehmigung.genehmigungspflicht4 .eigentum true false ⟨false, lf, false, 100000, false, .ofBool (fam || onkel || zweck || klein)⟩ = .ja) := by
+  cases lf <;> cases fam <;> cases onkel <;> cases zweck <;> cases klein <;> decide
 
 /-- **Satz:** Bei Ausländern folgt die Weiche `auslaenderPflicht` (Eigentum, ohne Gleichstellung). -/
-theorem vbg_ausl_wie_modell (ausn : Bool) :
-    (gesamt { leer with ausl := .ja, nahe := .ofBool ausn } = .auslGenehmigung ↔
-      Genehmigung.auslaenderPflicht ⟨.eigentum, false, false, false, 0, false, false, .nein, ⟨ausn, false, false, 100000, false, .nein⟩⟩ = .ja) := by
-  cases ausn <;> decide +kernel
+theorem vbg_ausl_wie_modell (fam onkel zweck klein : Bool) :
+    (gesamt { leer with ausl := .ja, nahe := .ofBool fam, klein := .ofBool onkel, sonst := .ofBool zweck, lfKlein := .ofBool klein } = .auslGenehmigung ↔
+      Genehmigung.auslaenderPflicht ⟨.eigentum, false, false, false, 0, false, false, .nein, ⟨fam || onkel || zweck || klein, false, false, 100000, false, .nein⟩⟩ = .ja) := by
+  cases fam <;> cases onkel <;> cases zweck <;> cases klein <;> decide +kernel
 
-/-- **Satz:** Die Bauland-Weiche folgt `erklaerungspflicht6a`, auch bei der 800-m²-Grenze. -/
-theorem vbg_bauland (ausn : Bool) :
-    (grund { leer with bau := .ja, erkl := .ofBool ausn } = .erklaerung ↔
-      Genehmigung.erklaerungspflicht6a true ⟨false, 5000, false, false, .nein, .ofBool ausn⟩ = .ja) ∧
-    Genehmigung.erklaerungspflicht6a true ⟨true, 800, false, false, .nein, .nein⟩ = .nein ∧
-    Genehmigung.erklaerungspflicht6a true ⟨true, 801, false, false, .nein, .nein⟩ = .ja := by
-  cases ausn <;> decide
+/-- **Satz:** Die Bauland-Fragen folgen `erklaerungspflicht6a` (Eigentum); die Flächen stehen nur im Modell. -/
+theorem vbg_bauland (fam k800 k3000 tausch form : Bool) :
+    (grund { leer with bau := .ja, bauFam := .ofBool fam, bauKlein := .ofBool k800, bauGarage := .ofBool k3000, bauAnteil := .ofBool tausch, beruf := .ofBool form } = .erklaerung ↔
+      Genehmigung.erklaerungspflicht6a .eigentum true ⟨k800, if k800 then 800 else if k3000 then 3000 else 5000, k3000, tausch, false, false, .ofBool form, .ofBool fam⟩ = .ja) := by
+  cases fam <;> cases k800 <;> cases k3000 <;> cases tausch <;> cases form <;> decide
+
+/-- **Satz:** Die 800-m²-Grenze im Modell: 800 m² sind frei, 801 m² nicht; ein Wohnrecht braucht nie eine Erklärung. -/
+theorem vbg_bauland_grenzen :
+    Genehmigung.erklaerungspflicht6a .eigentum true ⟨true, 800, false, false, false, false, .nein, .nein⟩ = .nein ∧
+    Genehmigung.erklaerungspflicht6a .eigentum true ⟨true, 801, false, false, false, false, .nein, .nein⟩ = .ja ∧
+    Genehmigung.erklaerungspflicht6a .anderes true ⟨false, 5000, false, false, false, false, .nein, .nein⟩ = .nein ∧
+    grund { leer with was := .recht, bau := .ja, ort := .nein } = .ohne := by
+  decide
 
 /-- **Befund:** Erben außerhalb der nächsten Angehörigen: Das Bild sagt ‚offen‘, nie ‚frei‘. -/
 theorem vbg_erben_fremd (l : Lage) (h : l.was = .erben) (n : l.nahe = .nein) : gesamt l = .erbenFremd ∧ (gesamt l).folge = .offen := by
   have e : auswerten l wasBaum = .erbfall := by rw [wasBaum, wasFrage_wert, h]; rfl
   have g : gesamt l = .erbenFremd := by
-    simp [gesamt, e, erbBaum, Baum.fragen2, auswerten, Frage.janein, drei, n, stelle]
+    simp [gesamt, e, erbBaum, frageSicher, auswerten, drei, n, stelle]
   exact ⟨g, by rw [g]; rfl⟩
 
 theorem vbg_jedes_blatt :
     [({ leer with was := .erben, nahe := .ja } : Lage), { leer with was := .erben }, { leer with was := .miete }, { leer with ausl := .ja, nahe := .ja }, { leer with ausl := .ja },
-      { leer with lf := .ja, sonst := .ja }, { leer with lf := .ja }, leer, { leer with bau := .ja, erkl := .ja }, { leer with bau := .ja }, { leer with was := .unklar }].map gesamt =
+      { leer with lf := .ja, lfFam := .ja }, { leer with lf := .ja }, leer, { leer with bau := .ja, bauFam := .ja }, { leer with bau := .ja }, { leer with was := .unklar }].map gesamt =
     [.erbenFrei, .erbenFremd, .mieteFrei, .auslFrei, .auslGenehmigung, .lfFrei, .lfGenehmigung, .ohne, .baulandFrei, .erklaerung, .offen] := by
   decide +kernel
 

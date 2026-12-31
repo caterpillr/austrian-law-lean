@@ -555,6 +555,16 @@ example : auslaenderPflicht { pfandBank with recht := .baurecht } = ja ∧
 
 /-! ## Erklärungspflicht bei unbebauten Bauflächen (§ 6a) -/
 
+/-- Art des Rechts am unbebauten Baugrundstück (§ 6a Abs 1 lit a und b; lit c, Unternehmensanteile, ist nicht modelliert). -/
+inductive Recht6a where
+  /-- lit a: das Eigentum. -/
+  | eigentum
+  /-- lit b: Baurecht oder anderes Recht, bauliche Anlagen auf fremdem Grund zu errichten. -/
+  | baurecht
+  /-- Jedes andere Recht (Gebrauch, Fruchtnießung, Wohnung, Miete): § 6a Abs 1 nennt es nicht. -/
+  | anderes
+  deriving DecidableEq, Repr
+
 /-- Tatsachen der Ausnahmen des § 6a Abs 2; `ausnahme9` fasst die des § 9 Abs 1 zusammen. -/
 structure Bauausnahme where
   /-- lit a: Erwerb durch eine natürliche Person, die die Ausnahme noch nicht genutzt hat. -/
@@ -562,30 +572,37 @@ structure Bauausnahme where
   flaecheM2 : Nat
   /-- lit b: unmittelbar an die eigene Betriebsanlage angrenzend und für ihre Erweiterung geeignet, Standort noch nicht genutzt. -/
   betriebsanlageErstmals : Bool
-  /-- lit c bis e: Tausch oder Miteigentumsanteil oder Realteilung eines erklärungsfrei erworbenen Grundstücks. -/
-  erklaerungsfreiErworben : Bool
+  /-- lit c: Tausch, und das betroffene Grundstück wurde erklärungsfrei erworben. -/
+  tauschErklaerungsfrei : Bool
+  /-- lit d: Miteigentumsanteil an einem erklärungsfrei erworbenen Grundstück, mit dem kein Recht auf Bebauung verbunden ist. -/
+  miteigentumOhneBebauung : Bool
+  /-- lit e: Realteilung eines erklärungsfrei erworbenen Grundstücks im Umfang des bisherigen Anteils. -/
+  realteilungImAnteil : Bool
   /-- lit f: nach Größe, Form oder Lage nicht zur geordneten Bebauung geeignet. -/
   ungeeignet : Wertung
   ausnahme9 : Wertung
 
 /-- § 6a Abs 1 und 2: Braucht der Erwerb eines unbebauten Baugrundstücks die Bebauungserklärung?
     @key 20000597/p6a/abs1-2 -/
-def erklaerungspflicht6a (unbebauteBauflaeche : Bool) (a : Bauausnahme) : Wertung :=
-  und (ofBool unbebauteBauflaeche) <| und (ofBool (!((a.natuerlicheErstmals && decide (a.flaecheM2 ≤ 800))
-      || (a.betriebsanlageErstmals && decide (a.flaecheM2 ≤ 3000)) || a.erklaerungsfreiErworben)))
+def erklaerungspflicht6a (recht : Recht6a) (unbebauteBauflaeche : Bool) (a : Bauausnahme) : Wertung :=
+  und (ofBool (decide (recht ≠ .anderes) && unbebauteBauflaeche)) <| und (ofBool (!((a.natuerlicheErstmals && decide (a.flaecheM2 ≤ 800))
+      || (a.betriebsanlageErstmals && decide (a.flaecheM2 ≤ 3000)) || a.tauschErklaerungsfrei || a.miteigentumOhneBebauung || a.realteilungImAnteil)))
     (und (nicht a.ungeeignet) (nicht a.ausnahme9))
 
-/-- **Beispiel:** Die Flächengrenzen und jede Ausnahme. -/
-example : erklaerungspflicht6a true ⟨true, 800, false, false, .nein, .nein⟩ = .nein
-    ∧ erklaerungspflicht6a true ⟨true, 801, false, false, .nein, .nein⟩ = .ja
-    ∧ erklaerungspflicht6a true ⟨false, 800, false, false, .nein, .nein⟩ = .ja
-    ∧ erklaerungspflicht6a true ⟨false, 3000, true, false, .nein, .nein⟩ = .nein
-    ∧ erklaerungspflicht6a true ⟨false, 3001, true, false, .nein, .nein⟩ = .ja
-    ∧ erklaerungspflicht6a true ⟨false, 5000, false, true, .nein, .nein⟩ = .nein
-    ∧ erklaerungspflicht6a true ⟨false, 5000, false, false, .ja, .nein⟩ = .nein
-    ∧ erklaerungspflicht6a true ⟨false, 5000, false, false, .nein, .ja⟩ = .nein
-    ∧ erklaerungspflicht6a true ⟨false, 5000, false, false, .offen, .nein⟩ = .offen
-    ∧ erklaerungspflicht6a false ⟨false, 5000, false, false, .nein, .nein⟩ = .nein := by
+/-- **Beispiel:** Die Flächengrenzen, jede Ausnahme und die Rechte, die § 6a Abs 1 nicht nennt. -/
+example : erklaerungspflicht6a .eigentum true ⟨true, 800, false, false, false, false, .nein, .nein⟩ = .nein
+    ∧ erklaerungspflicht6a .eigentum true ⟨true, 801, false, false, false, false, .nein, .nein⟩ = .ja
+    ∧ erklaerungspflicht6a .baurecht true ⟨false, 800, false, false, false, false, .nein, .nein⟩ = .ja
+    ∧ erklaerungspflicht6a .eigentum true ⟨false, 3000, true, false, false, false, .nein, .nein⟩ = .nein
+    ∧ erklaerungspflicht6a .eigentum true ⟨false, 3001, true, false, false, false, .nein, .nein⟩ = .ja
+    ∧ erklaerungspflicht6a .eigentum true ⟨false, 5000, false, true, false, false, .nein, .nein⟩ = .nein
+    ∧ erklaerungspflicht6a .eigentum true ⟨false, 5000, false, false, true, false, .nein, .nein⟩ = .nein
+    ∧ erklaerungspflicht6a .eigentum true ⟨false, 5000, false, false, false, true, .nein, .nein⟩ = .nein
+    ∧ erklaerungspflicht6a .eigentum true ⟨false, 5000, false, false, false, false, .ja, .nein⟩ = .nein
+    ∧ erklaerungspflicht6a .eigentum true ⟨false, 5000, false, false, false, false, .nein, .ja⟩ = .nein
+    ∧ erklaerungspflicht6a .eigentum true ⟨false, 5000, false, false, false, false, .offen, .nein⟩ = .offen
+    ∧ erklaerungspflicht6a .eigentum false ⟨false, 5000, false, false, false, false, .nein, .nein⟩ = .nein
+    ∧ erklaerungspflicht6a .anderes true ⟨false, 5000, false, false, false, false, .nein, .nein⟩ = .nein := by
   decide
 
 end AustrianLawLean.VGVG.Genehmigung

@@ -31,8 +31,8 @@ In Vorarlberg braucht Land- und Forstgrund eine Genehmigung, unbebautes Bauland 
 | Ausnahme (§ 9 Abs 1), keine Genehmigung und keine Erklärung | Bedingung |
 |---|---|
 | Gerade Linie, Geschwister und deren Partner | immer |
-| Onkel/Tante und Neffe/Nichte | nur wenn die erwerbende Person gesetzlicher Erbe ist |
-| Ehegatten, Partner, Aufteilung nach Scheidung | immer |
+| Onkel/Tante und Neffe/Nichte | nur wenn die **erwerbende** Person zum Kreis der gesetzlichen Erben gehört |
+| Ehegatten, eingetragene Partner, Aufteilung nach Scheidung | immer |
 | Erbschaft an nächste Angehörige (§ 28 Abs 3) | Kinder, Enkel, Eltern, Großeltern und Nachkommen, Urgroßeltern, Ehegatte oder Partner |
 | Gastgewerbe, Privatzimmer, Ferienmiete bis drei Jahre | wo die Ferienwohnung erlaubt ist |
 | Energie, Entsorgung, Straßen, Bahnen, Hochwasserschutz, Bodenreform, Bergbau, Liegenschaftsteilung | immer |
@@ -42,16 +42,20 @@ In Vorarlberg braucht Land- und Forstgrund eine Genehmigung, unbebautes Bauland 
 | Keine Bebauungserklärung nach § 6a Abs 2 | Bedingung |
 |---|---|
 | bis 800 m² | natürliche Person, jeder nur einmal |
-| bis 3000 m² | neben eigener Betriebsanlage, je Standort einmal |
-| Tausch, Miteigentum, Realteilung | aus erklärungsfreiem Erwerb |
+| bis 3000 m² | direkt neben eigener Betriebsanlage und zu deren Erweiterung geeignet, je Standort einmal |
+| Tausch | Grundstück wurde erklärungsfrei erworben |
+| Miteigentumsanteil | an erklärungsfrei erworbenem Grundstück, **ohne** Recht auf Bebauung |
+| Realteilung | erklärungsfrei erworbenes Grundstück, nur im Umfang des bisherigen Anteils |
 | nicht bebaubar | nach Größe, Form oder Lage |
 
 ## Was Sie wissen sollten
 
-* **Frist.** Antrag beim Gemeindeamt oder Erklärung bei der Grundverkehrs-Landeskommission binnen drei Monaten ab Vertrag (§§ 15, 15a). Die Erklärung heißt: Bebauung binnen zehn Jahren.
+* **Frist.** Antrag beim Gemeindeamt oder Erklärung bei der Grundverkehrs-Landeskommission binnen drei Monaten ab Vertrag (§§ 15, 15a). Die Erklärung heißt: Bebauung binnen zehn Jahren. Sie ist nur beim Eigentum und bei Baurechten nötig, nicht bei Wohn- oder Fruchtgenussrecht (§ 6a Abs 1). Wer schon mehr als 5 ha unbebautes Bauland hat oder dadurch bekommt, erhält die Bestätigung nicht (§ 15a Abs 4; Ausnahmen für Land, Gemeinden, gemeinnützige Bauvereinigungen, Bauträger und Betriebsgebiete).
 * **Grundbuch.** Meist braucht es eine Genehmigung, eine bestätigte Erklärung oder eine Bestätigung, dass nichts nötig ist (§ 28). Beim bebauten Baugrundstück genügen oft Nachweise der Gemeinde.
 * **Zu spät** kann bis 35.000 Euro kosten. Ohne Genehmigung nicht durchführen (§ 27); wird eine Nachfrist versäumt, ist das Geschäft unwirksam.
-* **Erbschaft außerhalb der nächsten Angehörigen** kann genehmigungspflichtig sein. Dann wird genehmigt, außer es wird umgangen (§ 9 Abs 2).
+* **Frist vorbei?** Holen Sie Antrag oder Erklärung sofort nach.
+* **Keine Pflicht hier heißt nicht frei nutzbar.** Raumplanung und Baurecht gelten trotzdem, auch für Ferienwohnungen (§ 6 Abs 3).
+* **Erbschaft außerhalb der nächsten Angehörigen** kann genehmigungspflichtig sein. Dann wird genehmigt, außer es wird umgangen (§ 9 Abs 2). Bei unbebautem Bauland über 800 m² braucht es auch die Bebauungserklärung (§ 15a Abs 1).
 
 ## Nicht im Baum
 
@@ -59,4 +63,4 @@ Ob genehmigt wird, die Kundmachung für Nichtlandwirte (§ 5), Anteile an Firmen
 
 ## Was bewiesen ist
 
-Die [Sätze zum Baum](AustrianLawLean/VGVG/DiagrammKauf.lean) vergleichen die Weichen der Bilder mit dem Modell: Land- und Forstpflicht, Ausländerregel und Bebauungserklärung samt 800-m²-Grenze. Nicht bewiesen ist, dass die Texte in den Kästen das Gesetz richtig wiedergeben.
+Die [Sätze zum Baum](AustrianLawLean/VGVG/DiagrammKauf.lean) vergleichen die Weichen der Bilder mit dem Modell: Land- und Forstpflicht, Ausländerregel und Bebauungserklärung. Nicht bewiesen ist, dass die Texte in den Kästen das Gesetz richtig wiedergeben.
