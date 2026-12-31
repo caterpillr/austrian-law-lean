@@ -62,6 +62,153 @@
         "AustrianLawLean/TirWWSG/Ablosung.lean"
       ],
       "land": "Tirol"
+    },
+    {
+      "kurz": "WWSG Tir",
+      "gesetzesnummer": "20000116",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LTI40020929",
+      "hash": "sha256:d1383e89d0e69d2f16184dcec1a26bc6270cf5513cd1bda235de42ce73246e58",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/Fragen/ServitutenTirVlbg.lean",
+        "AustrianLawLean/TirWWSG/Holzbezug.lean"
+      ]
+    },
+    {
+      "kurz": "WWSG Tir",
+      "gesetzesnummer": "20000116",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LTI40020931",
+      "hash": "sha256:cb5bc03eb90cc31e590f6558947d4f3db824ab1a7e0deb41562c3de42ddef6f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/Fragen/ServitutenTirVlbg.lean",
+        "AustrianLawLean/TirWWSG/Holzbezug.lean"
+      ]
+    },
+    {
+      "kurz": "WWSG Tir",
+      "gesetzesnummer": "20000116",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LTI40020932",
+      "hash": "sha256:6912ae399c166282e6bd727ffac45a5ce9e57014ef1eab22a4959436f24e4beb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/Fragen/ServitutenTirVlbg.lean",
+        "AustrianLawLean/TirWWSG/Holzbezug.lean"
+      ]
+    },
+    {
+      "kurz": "WWSG Tir",
+      "gesetzesnummer": "20000116",
+      "art": "§",
+      "nummer": "38a",
+      "dokumentnummer": "LTI40054431",
+      "hash": "sha256:abaad870fbf62ad3eec186cbc83b7992b2f92f6bb6c71edbf7da8e7c36f7cfee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/Fragen/ServitutenTirVlbg.lean",
+        "AustrianLawLean/TirWWSG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "WWSG Tir",
+      "gesetzesnummer": "20000116",
+      "art": "§",
+      "nummer": "38b",
+      "dokumentnummer": "LTI40054432",
+      "hash": "sha256:706126b27e32c733930e8ea814f2472963981ea791acb5274d621602a4edf1b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TirWWSG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "WWSG Tir",
+      "gesetzesnummer": "20000116",
+      "art": "§",
+      "nummer": "38d",
+      "dokumentnummer": "LTI40054443",
+      "hash": "sha256:4193da9093b1986a05d54304bb5ade45365a850791326955ca05bbc8e5ec1629",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TirWWSG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "WWSG Tir",
+      "gesetzesnummer": "20000116",
+      "art": "§",
+      "nummer": "38f",
+      "dokumentnummer": "LTI40054445",
+      "hash": "sha256:25043391eae58256afbdab0b4fadcf0ec6ca92b0ef4ddc8f53a3cd93b03b8671",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TirWWSG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "WWSG Tir",
+      "gesetzesnummer": "20000116",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LTI40054434",
+      "hash": "sha256:fbb1d780bcd5ee0b46e7aa23c27763bad9b8973827c8ca135d693d5326d093a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TirWWSG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "WWSG Tir",
+      "gesetzesnummer": "20000116",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "LTI40054437",
+      "hash": "sha256:ef834baac39f42e6f04f8319c7f424e15e69f1ac1e7f1df505d0453ea22911bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TirWWSG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "WWSG Tir",
+      "gesetzesnummer": "20000116",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LTI40054440",
+      "hash": "sha256:c5a4fe67804c2cf6696696e682620c60ca568eb4744dc3291a55ba1517dca720",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TirWWSG/Verfahren.lean"
+      ],
+      "historisch": [
+        "LTI40039727"
+      ]
     }
   ],
   "judikatur": [

@@ -43,6 +43,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-29",
       "dateien": [
+        "AustrianLawLean/MusThG/Anerkennung.lean",
         "AustrianLawLean/MusThG/Berechtigung.lean"
       ]
     },
@@ -338,6 +339,71 @@
       ],
       "historisch": [
         "NOR40261760"
+      ]
+    },
+    {
+      "kurz": "MusThG",
+      "gesetzesnummer": "20005868",
+      "art": "§",
+      "nummer": "14a",
+      "dokumentnummer": "NOR40261846",
+      "hash": "sha256:b26a332cc336eb9711a6af28f444f0a2b5fa4ce440fcce35b683f9973f85d07d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MusThG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "MusThG",
+      "gesetzesnummer": "20005868",
+      "art": "§",
+      "nummer": "14b",
+      "dokumentnummer": "NOR40179914",
+      "hash": "sha256:32df23c487b0c69dc6fb8b07f283b619ce3a4ba94b97faf75c42865acbe27ab8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MusThG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "MusThG",
+      "gesetzesnummer": "20005868",
+      "art": "§",
+      "nummer": "14c",
+      "dokumentnummer": "NOR40179915",
+      "hash": "sha256:b6f13ee936bd5a329a4234cf94beaabbe320be9a9f9311f44c6c3276926d18bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MusThG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "MusThG",
+      "gesetzesnummer": "20005868",
+      "art": "§",
+      "nummer": "14d",
+      "dokumentnummer": "NOR40179916",
+      "hash": "sha256:0dfb3f186da2536f73bdf1f0b9bcfa45203b6d638e08f31c9624c1590568a929",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MusThG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "MusThG",
+      "gesetzesnummer": "20005868",
+      "art": "§",
+      "nummer": "14e",
+      "dokumentnummer": "NOR40261847",
+      "hash": "sha256:bcbadf0cf7de036e3a331332edc26b6ed868f6f9707c493895fb1f4cba41d99e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MusThG/Anerkennung.lean"
       ]
     }
   ]

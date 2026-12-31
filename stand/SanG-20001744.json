@@ -497,6 +497,71 @@
       "dateien": [
         "AustrianLawLean/SanG/Pflichten.lean"
       ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40179793",
+      "hash": "sha256:b354291030b3cbe52e2419696d374b163668e74b5c8531cbd88fb9818aaae318",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SanG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "18a",
+      "dokumentnummer": "NOR40231551",
+      "hash": "sha256:c56d46ad3f09724b26112440482f906bd85cec332c18ee9c8d8d4e8642494e2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SanG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40097369",
+      "hash": "sha256:802ed7f2fc4b8ecde03671ca72a85e1c53484f46115436e5987e0ab0aa89229e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SanG/Nostrifikation.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40161802",
+      "hash": "sha256:49f44fe3b23aa5187a2e8ef43d78af022a9356a6151299d01f1281ea1f8d857c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SanG/Nostrifikation.lean"
+      ]
+    },
+    {
+      "kurz": "SanG",
+      "gesetzesnummer": "20001744",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40027462",
+      "hash": "sha256:5fb89f33bfe275d7aee622365789f0c71065c514c38ed5c1e54d1ce96235a34d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SanG/Nostrifikation.lean"
+      ]
     }
   ]
 }
