@@ -107,7 +107,8 @@ OLG Graz RG0000084: Die Kürzung setzt voraus, dass nach einer (allenfalls auch 
   begonnene Stunde.
 * RWZ0000200 (LG für ZRS Wien 46R118/16t): keine Warnpflicht bei der Schätzung im Zwangsversteigerungsverfahren, wenn die betreibende Partei
   Verfahrenshilfe genießt; `warnpflicht` kennt diese Ausnahme nicht.
-* Die Tarife der §§ 43 bis 51 (ärztliche, anthropologische und andere Leistungen) und die Vorschüsse (§ 26).
+* Die Vorschüsse (§ 26). Die Tarife der §§ 43 bis 49 und 51 stehen in den Modulen `GebAG.TarifUntersuchung`, `GebAG.TarifAerzte`,
+  `GebAG.TarifTier`, `GebAG.TarifKfz` und `GebAG.TarifSchaetzung`.
 * Die Reise- und Aufenthaltskosten (§§ 27 bis 29, sinngemäß nach den Zeugenbestimmungen, `AustrianLawLean.GebAG.Zeuge`), die Hilfskräfte (§ 30)
   und die Kosten nach § 31 Abs 1 Z 1, 2, 4, 5 (Ersatz der tatsächlichen Kosten) und Z 6 (Umsatzsteuer).
 * Volle Seiten nach § 31 Abs 1 Z 3 bei nicht nur aus Text bestehenden Schriftstücken (Eingabe der Seitenzahl ist nicht vorgesehen), Teilmengen
