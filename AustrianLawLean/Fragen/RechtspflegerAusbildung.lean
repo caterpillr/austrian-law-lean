@@ -55,7 +55,7 @@ theorem frage_eine_stimme :
     bestanden .nichtGenuegend .nichtGenuegend .gut = false := by
   decide
 
-/-- **Frage:** Sie sind in Österreich zweimal durch die Rechtspflegerprüfung gefallen. Dürfen Sie noch ein drittes Mal antreten?
+/-- **Frage:** Sie sind in Österreich zweimal durch dieselbe Rechtspflegerprüfung gefallen. Dürfen Sie noch ein drittes Mal antreten?
     **Antwort:** Nein, eine zweite Wiederholung ist nicht zulässig. Nach dem ersten Fehlschlag geht die Wiederholung nur nach neuerlicher Teilnahme am Lehrgang (§ 42 RPflG).
 -/
 theorem frage_rechtspflegerausbildung_dritter_antritt :

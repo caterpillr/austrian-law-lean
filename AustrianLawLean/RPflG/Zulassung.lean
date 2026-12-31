@@ -20,8 +20,14 @@ Zitate:
 Das Gesetz tritt am 1. Jänner 1986 in Kraft (§ 45 Abs 1). § 24 Abs 2 und 3, § 25 Abs 1 Z 1, § 25a, § 27 Abs 3 und § 28 gelten in der hier
 modellierten Fassung seit 1. Jänner 2009 (§ 45 Abs 5); § 23 seit 1. Jänner 2023 (§ 45 Abs 18). Jede Funktion mit `stichtag` gibt vor
 dem jeweiligen Beginn kein Ergebnis aus. Die Übergangsbestimmungen nennen keine Regel für vor dem 1. Jänner 2009 begonnene Ausbildungen;
-der Stichtag ist bei § 24 der Tag der Entscheidung, sonst der Beginn der Ausbildung (**Lesart**). Die Dauer nach § 25 Abs 2 und § 26
-wurde in den RIS-Fassungen seit 2009 gelesen; die Funktionen dazu setzen denselben Beginn.
+der Stichtag ist bei § 24 der Tag der Entscheidung, sonst der Beginn der Ausbildung (**Lesart**). Die Funktionen ohne `stichtag`
+(Dauer, Grundlehrgang, Nachfrist, Freibetrag) gelten für die heutige Fassung; frühere Fälle prüfen sie nicht.
+
+Frühere Fassungen (gelesen am 31. 12. 2026): § 23 bis 2022 verlangte die Verwendungsgruppe B sowie Gerichtskanzleiprüfung und
+Fachdienstprüfung (`NOR12033916`); § 24 Abs 2 bis 2008 nannte die sozialen Fähigkeiten nicht (`NOR40078419`); § 25 Abs 1 Z 1 bis 2008
+ließ die Verwendung bei einem Gericht genügen (`NOR12033918`); § 27 Abs 3 bis 2008 verlangte nur eine mindestens halbtägige Vorbereitung
+(`NOR12033920`, Abs 2 und 4 wie heute); § 28 nannte bis 1994 eineinhalb statt zweieinhalb Jahre (`NOR12033921`, seit 1995 zweieinhalb,
+`NOR12037304`). Die Teilzeitregel des heutigen § 28 Abs 2 steht in diesen Fassungen nicht.
 
 Die Unterbrechungen des Frühjahrs 2020 (COVID-19) betreffen Verfahrensfristen; das Jahr nach Ablauf der Ausbildungsdauer (§ 25 Abs 2) ist eine
 dienstrechtliche Frist und wird davon nicht erfasst (**Lesart**).
@@ -34,14 +40,16 @@ dienstrechtliche Frist und wird davon nicht erfasst (**Lesart**).
   (`rpflg_ein_grund_genuegt`).
 * **Weiteres Arbeitsgebiet: ein Jahr kürzer und ohne Grundlehrgang** (§ 26; ausgewiesen in `weiteresGebiet_kuerzer`). Für Mahnsachen bei Rechtspflegern,
   die nach den früheren Vorschriften für die Arbeitsgebiete § 2 Z 2 bis 4 bestellt sind, dauert die Ausbildung drei Monate (§ 46 Abs 2).
-* **Mindestens 30 Arbeitstage Abwesenheit je Ausbildungsjahr zählen mit.** Nur was darüber liegt, wird nicht berücksichtigt
+* **Bis zu 30 Arbeitstage Abwesenheit je Ausbildungsjahr zählen mit.** Nur was darüber liegt, wird nicht berücksichtigt
   (`nichtBeruecksichtigt_hoechstens`).
 
 ## Rechtsprechung
 
-VwGH (Norm ‚RpflG 1985‘) und Justiz: nur Rechtssätze zu §§ 1, 5, 19 und 22; keine zu §§ 23 bis 28 außer einer Entscheidung zu § 23 in der
-Fassung BGBl. Nr. 560/1985 (VwGH 23. 2. 2026, Ro 2023/12/0058, ECLI:AT:VWGH:2026:RO2023120058.J03), die zur früheren Fassung erging und hier
-nicht übernommen ist (Stand 30. 12. 2026).
+Norm-Suche im VwGH zu § 24 ohne Treffer; die Wortsuche ‚RpflG‘ ergab zehn Treffer: Entscheidungen zu § 22, ältere zum Gesetz von 1962
+und eine zu § 23 in der bis 2022 geltenden Fassung (Stand 31. 12. 2026). Zu dieser: VwGH 23. 2. 2026, Ro 2023/12/0058, Rechtssatz 2,
+ECLI:AT:VWGH:2026:RO2023120058.J03: »Die Gerichtskanzleiprüfung ist gemäß § 23 Rechtspflegergesetz in der bis 31. Dezember 2022 geltenden
+Stammfassung BGBl. Nr. 560/1985 Voraussetzung für die Zulassung zur Ausbildung als Rechtspflegerin gewesen.« Für die heutige Fassung
+(ohne diese Prüfung) sagt er nichts; er wird nur als Beleg zur früheren Fassung geführt.
 
 ## Spannungen
 
@@ -70,7 +78,8 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 @nicht-modelliert 10002703/p27/abs1: Zuweisung an Gerichte durch die Präsidentin oder den Präsidenten des Oberlandesgerichtes; keine Frist oder Zahl.
 -/
 
-/-- Beginn der heutigen Fassung von § 24 Abs 2 und den §§ 25 bis 28 (§ 45 Abs 5). -/
+/-- Beginn der Fassung nach § 45 Abs 5 (§ 24 Abs 2 und 3, § 25 Abs 1 Z 1, § 25a, § 27 Abs 3, § 28); für die übrigen Stellen der §§ 25 und 27
+als **Lesart** verwendet. -/
 def beginn2009 : Datum := ⟨2009, 1, 1⟩
 
 /-- Beginn der heutigen Fassung des § 23 (§ 45 Abs 18). -/
@@ -107,7 +116,7 @@ inductive Antragsausgang where
   deriving Repr, DecidableEq
 
 /-- Die Entscheidung über den Antrag (§§ 23, 24 Abs 1 und 2). `a2Erfordernisse` sagt, ob die Erfordernisse für die Ernennung auf eine
-Planstelle der Verwendungsgruppe A 2 erfüllt sind. `stichtag` ist der Tag der Entscheidung.
+Planstelle der Verwendungsgruppe A 2 erfüllt sind. **Annahme:** Die Person ist Gerichtsbedienstete (§ 23). `stichtag` ist der Tag der Entscheidung.
 
 @key 10002703/p23
 @key 10002703/p24/abs1 -/
@@ -167,8 +176,8 @@ def dauerMonate : Ausbildungsart → Nat
 /-- Braucht die Ausbildung den Grundlehrgang und die Prüfung über dessen Stoffgebiete (§ 26 Satz 1, § 46 Abs 2 Z 1)?
 
 @key 10002703/p26/t1/satz1
-@key 10002703/p25/abs1/z2
-@key 10002703/p25/abs1/z3 -/
+@nicht-modelliert 10002703/p25/abs1/z2: Teilnahme an den Lehrgängen selbst; nur ob der Grundlehrgang nötig ist.
+@nicht-modelliert 10002703/p25/abs1/z3: Die Prüfungen selbst (§§ 38 bis 42); nur ob die Grundlehrgangsprüfung nötig ist. -/
 def grundlehrgangNoetig : Ausbildungsart → Bool
   | .erstausbildung => true
   | .weiteresArbeitsgebiet => false
@@ -216,12 +225,13 @@ def genugGerichte (beginn : Datum) (anzahlGerichte : Nat) : Option Bool :=
 def genugAusbildner (beginn : Datum) (anzahlRechtspfleger : Nat) : Option Bool :=
   if Datum.lt beginn beginn2009 then none else some (decide (3 ≤ anzahlRechtspfleger))
 
-/-- § 25a Abs 2: Nach dem Grundlehrgang ist eine dreimonatige Ausbildung bei einem Richter vorzusehen; bei einer Vorsteherin oder einem
-Vorsteher der Geschäftsstelle ‚kann‘ höchstens zwei Monate vorgesehen werden. Das Ergebnis sagt, ob beide Grenzen eingehalten sind.
+/-- § 25a Abs 2: Nach dem Grundlehrgang ist eine dreimonatige (hier als mindestens drei Monate gelesen, **Lesart**) Ausbildung bei einem Richter vorzusehen; bei einer Vorsteherin oder einem
+Vorsteher der Geschäftsstelle ‚kann‘ höchstens zwei Monate vorgesehen werden. Das Ergebnis sagt, ob beide Grenzen eingehalten sind. Braucht die Ausbildung keinen Grundlehrgang (§ 26, § 46 Abs 2), ist
+offen, ob die Richterstation gilt: `none`.
 
 @key 10002703/p25a/abs2 -/
-def richterUndVorsteherInOrdnung (beginn : Datum) (monateRichter monateVorsteher : Nat) : Option Bool :=
-  if Datum.lt beginn beginn2009 then none else some (decide (3 ≤ monateRichter) && decide (monateVorsteher ≤ 2))
+def richterUndVorsteherInOrdnung (beginn : Datum) (art : Ausbildungsart) (monateRichter monateVorsteher : Nat) : Option Bool :=
+  if Datum.lt beginn beginn2009 || !grundlehrgangNoetig art then none else some (decide (3 ≤ monateRichter) && decide (monateVorsteher ≤ 2))
 
 /-- § 27 Abs 2 Satz 2 und Abs 4 Satz 2: Die Zeit in der Geschäftsstelle bzw. im Gerichtsvollzieherdienst entfällt, wenn in den letzten
 drei Jahren vor der Zulassung sechs Monate hindurch ausschließlich dort gearbeitet wurde. `vorpraxisMonate` ist die Zahl der vollen
@@ -243,7 +253,8 @@ def monateGerichtsvollzieher (beginn : Datum) (zivilExekution : Bool) (vorpraxis
   else some (if zivilExekution && !vorpraxisBefreit vorpraxisMonate then 3 else 0)
 
 /-- Die Verteilung in der übrigen Ausbildungszeit (§ 27 Abs 3): mindestens 70 Prozent Vorbereitung von Erledigungen, höchstens 30
-Prozent Geschäftsstelle. Anteile in Prozent; zusammen mehr als 100 ist keine mögliche Eingabe (`none`).
+Prozent Geschäftsstelle. Anteile in Prozent **der übrigen Ausbildungszeit**, also ohne die ersten drei Monate (Abs 2) und die Monate im
+Gerichtsvollzieherdienst (Abs 4); zusammen mehr als 100 ist keine mögliche Eingabe (`none`).
 
 @key 10002703/p27/abs3 -/
 def verteilungInOrdnung (beginn : Datum) (vorbereitung geschaeftsstelle : Nat) : Option Bool :=
@@ -260,7 +271,8 @@ theorem rpflg_beispiel_verteilung :
     verteilungInOrdnung ⟨2008, 12, 31⟩ 90 0 = none := by
   decide
 
-/-- Wer sechs Monate Vorpraxis hat, muss weder in die Geschäftsstelle noch in den Gerichtsvollzieherdienst; wer fünf hat, schon. -/
+/-- Zwei getrennte Befreiungen: Sechs Monate Vorpraxis in der Geschäftsstelle erlassen die ersten drei Monate dort (Abs 2), sechs Monate
+im Gerichtsvollzieherdienst die drei Monate dort (Abs 4). Bei fünf Monaten entfällt nichts. -/
 theorem beispiel_vorpraxis :
     monateGeschaeftsstelle ⟨2027, 1, 4⟩ 6 = some 0 ∧ monateGeschaeftsstelle ⟨2027, 1, 4⟩ 5 = some 3 ∧
     monateGerichtsvollzieher ⟨2027, 1, 4⟩ true 5 = some 3 ∧ monateGerichtsvollzieher ⟨2027, 1, 4⟩ true 6 = some 0 ∧
@@ -271,8 +283,9 @@ theorem beispiel_vorpraxis :
 theorem beispiel_stationen :
     genugGerichte ⟨2027, 1, 4⟩ 2 = some true ∧ genugGerichte ⟨2027, 1, 4⟩ 1 = some false ∧
     genugAusbildner ⟨2027, 1, 4⟩ 3 = some true ∧ genugAusbildner ⟨2027, 1, 4⟩ 2 = some false ∧
-    richterUndVorsteherInOrdnung ⟨2027, 1, 4⟩ 3 2 = some true ∧ richterUndVorsteherInOrdnung ⟨2027, 1, 4⟩ 2 0 = some false ∧
-    richterUndVorsteherInOrdnung ⟨2027, 1, 4⟩ 3 3 = some false := by
+    richterUndVorsteherInOrdnung ⟨2027, 1, 4⟩ .erstausbildung 3 2 = some true ∧ richterUndVorsteherInOrdnung ⟨2027, 1, 4⟩ .erstausbildung 2 0 = some false ∧
+    richterUndVorsteherInOrdnung ⟨2027, 1, 4⟩ .erstausbildung 3 3 = some false ∧
+    richterUndVorsteherInOrdnung ⟨2027, 1, 4⟩ .weiteresArbeitsgebiet 3 0 = none := by
   decide
 
 /-! ## § 28: Dienstabwesenheit und Teilzeit -/
@@ -286,7 +299,7 @@ def nichtBeruecksichtigteTage (abwesendArbeitstage : Nat) : Nat := abwesendArbei
 /-- Die Summe über die Ausbildungsjahre; jedes Jahr hat seinen eigenen Freibetrag von 30 Arbeitstagen. -/
 def nichtBeruecksichtigtSumme (jahre : List Nat) : Nat := (jahre.map nichtBeruecksichtigteTage).sum
 
-/-- In jedem Jahr ist nur der Teil über 30 Tagen weg, also nie mehr als die Abwesenheit selbst. -/
+/-- Ausgewiesen (Umformung der Definition): In jedem Jahr ist nur der Teil über 30 Tagen weg, also nie mehr als die Abwesenheit selbst. -/
 theorem nichtBeruecksichtigt_hoechstens (n : Nat) : nichtBeruecksichtigteTage n ≤ n - min n 30 := by
   unfold nichtBeruecksichtigteTage; omega
 

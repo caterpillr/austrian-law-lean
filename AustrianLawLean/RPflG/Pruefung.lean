@@ -27,15 +27,16 @@ dienstrechtliche Vorgabe an die Ministerin oder den Minister und wird davon nich
 
 * **Drei Stimmen, immer eine Note: die mittlere.** Die Regel des § 41 Abs 2 (bei drei verschiedenen Noten wird die beste Stimme der
   schlechteren Note zugezählt, so lange bis eine Note die Mehrheit hat) ergibt für jede Kombination der drei Stimmen denselben Ausgang wie
-  die mittlere Note (`ergebnis_ist_mitte`). Ob man die Stimme dabei der nächstschlechteren Note der Skala oder gleich der nächsten
-  abgegebenen Note zuzählt, ändert nichts, weil die Zuzählung wiederholt wird.
+  die mittlere Note (`ergebnis_ist_mitte`).
+  Das Modell zählt zur nächstschlechteren Note der Skala und wiederholt das (**Lesart**).
 * **Nicht bestanden heißt mindestens zwei Stimmen ‚nicht genügend‘** (`nicht_bestanden_gdw`): Eine einzelne Stimme genügt nie.
 * **Höchstens zwei Antritte** (§ 42; `hoechstens_zwei_antritte`).
 * **Entschuldbar versäumt ist nicht durchgefallen**, unentschuldbar versäumt schon (§ 34 Abs 3).
 
 ## Rechtsprechung
 
-Keine Rechtssätze zu §§ 31 bis 43 gefunden: VwGH und Justiz, Normen ‚RpflG 1985‘ und ‚RpflG 1962‘ (30. 12. 2026).
+Keine Entscheidung zu §§ 31 bis 43 gefunden: Die Wortsuche ‚RpflG‘ im VwGH (31. 12. 2026) ergab nur Treffer zu §§ 22 und 23 und zum Gesetz von
+1962; in den ordentlichen Gerichten führen die Treffer der Normsuche ‚RpflG 1985‘ (30. 12. 2026) andere Paragraphen.
 
 ## Spannungen
 
@@ -125,19 +126,24 @@ theorem beispiel_versaeumnis :
 
 /-! ## §§ 34 bis 37, 40: Termine, Urlaub, Senat -/
 
-/-- Liegt der Prüfungstag höchstens einen Monat nach dem Lehrgangsende (§ 34 Abs 1)? Ein Tag vor oder am Lehrgangsende ist keine mögliche
+/-- Liegt der Prüfungstag höchstens einen Monat nach dem Lehrgangsende (§ 34 Abs 1)? **Lesarten:** Der Zeitraum liegt „zwischen“ Ende und
+Prüfung; ob der Tag nach dem Monatstag noch passt, ist `offen`. Ein Tag vor oder am Lehrgangsende ist keine mögliche
 Eingabe (`none`, **Lesart**: zwischen Ende und Prüfung liegt ein Zeitraum). Fällt der Monatstag auf einen freien Tag, sagt der Text nichts
 zur Verschiebung: dazwischen `offen`. Die Frist bindet die Ministerin oder den Minister.
 
 @key 10002703/p34/abs1 -/
 def terminImMonat (lehrgangsende pruefungstag : Datum) : Option Wertung :=
   if Datum.le pruefungstag lehrgangsende then none
-  else some (Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate lehrgangsende 1) pruefungstag)
+  else
+    let e := Datum.plusMonate lehrgangsende 1
+    some ((Grundlagen.Fristende.Ende.aus e.toTag
+      (max (Grundlagen.Fristende.fristendeAvg33 e).toTag (e.toTag + 1))).rechtzeitig pruefungstag.toTag)
 
-/-- Ein Monat vom 8. März: 8. April ist der letzte Tag, 9. April zu spät; endet der Monat am Samstag (10. April 2027), ist der Montag offen. -/
+/-- Ein Monat vom 8. März: 8. April ist sicher rechtzeitig, 9. April offen, 10. April zu spät; endet der Monat am Samstag (10. April 2027), ist der Montag offen. -/
 theorem beispiel_pruefungstermin :
     terminImMonat ⟨2027, 3, 8⟩ ⟨2027, 4, 8⟩ = some .ja ∧
-    terminImMonat ⟨2027, 3, 8⟩ ⟨2027, 4, 9⟩ = some .nein ∧
+    terminImMonat ⟨2027, 3, 8⟩ ⟨2027, 4, 9⟩ = some .offen ∧
+    terminImMonat ⟨2027, 3, 8⟩ ⟨2027, 4, 10⟩ = some .nein ∧
     terminImMonat ⟨2027, 3, 10⟩ ⟨2027, 4, 12⟩ = some .offen ∧
     terminImMonat ⟨2027, 1, 31⟩ ⟨2027, 2, 28⟩ = some .ja ∧
     terminImMonat ⟨2027, 3, 8⟩ ⟨2027, 3, 8⟩ = none := by
@@ -168,14 +174,15 @@ def pruefungsurlaubTage (art : Ausbildungsart) (l : Lehrgang) : Option Nat :=
   match art, l with
   | .mahnsachenAltbestellung, .arbeitsgebiet => some 1
   | .mahnsachenAltbestellung, .grund => none
-  | _, .grund => some 5
+  | .weiteresArbeitsgebiet, .grund => none
+  | .erstausbildung, .grund => some 5
   | _, .arbeitsgebiet => some 10
 
 /-- Die Zahlen: fünf Tage nach dem Grundlehrgang, zehn nach dem Arbeitsgebietslehrgang. -/
 theorem beispiel_urlaub :
     pruefungsurlaubTage .erstausbildung .grund = some 5 ∧ pruefungsurlaubTage .erstausbildung .arbeitsgebiet = some 10 ∧
     pruefungsurlaubTage .mahnsachenAltbestellung .arbeitsgebiet = some 1 ∧
-    pruefungsurlaubTage .mahnsachenAltbestellung .grund = none := by
+    pruefungsurlaubTage .mahnsachenAltbestellung .grund = none ∧ pruefungsurlaubTage .weiteresArbeitsgebiet .grund = none := by
   decide
 
 /-- Die Bestellung als Prüfungskommissär gilt fünf Jahre (§ 36).
@@ -193,7 +200,7 @@ structure Kommissaer where
   angehoerig : Bool
   deriving Repr, DecidableEq
 
-/-- Ist der Senat richtig besetzt (§ 37)? Drei Mitglieder; zwei richteramtsbefähigt, darunter die oder der Vorsitzende; ein Rechtspfleger,
+/-- Ist der Senat nach § 37 richtig besetzt (die Bestellung nach § 36 wird vorausgesetzt)? Drei Mitglieder; zwei richteramtsbefähigt, darunter die oder der Vorsitzende; ein Rechtspfleger,
 der nicht zu den beiden gehört (**Lesart**: jede Person füllt nur einen der drei Plätze); niemand angehörig.
 
 @key 10002703/p37/abs1
@@ -203,7 +210,7 @@ def senatRichtig (vorsitz zweiter dritter : Kommissaer) : Bool :=
     vorsitz.richteramtsbefaehigt &&
     ((zweiter.richteramtsbefaehigt && dritter.rechtspfleger) || (dritter.richteramtsbefaehigt && zweiter.rechtspfleger))
 
-/-- Eine richterlich befähigte Person, ein Rechtspfleger, eine angehörige Person. -/
+/-- Muster: richterlich befähigte Person. -/
 def musterRichter : Kommissaer := ⟨true, false, false⟩
 /-- Muster: Rechtspfleger. -/
 def musterRechtspfleger : Kommissaer := ⟨false, true, false⟩
@@ -345,7 +352,8 @@ theorem beispiel_abstimmung :
 /-! ## § 42: Wiederholung -/
 
 /-- Darf die Prüfung (nochmals) abgelegt werden (§ 42)? `nichtBestanden` zählt die bisher nicht bestandenen Antritte dieser Prüfung;
-`teilnahmeWiederholt` sagt, ob seit dem letzten Fehlschlag neuerlich am Lehrgang teilgenommen wurde.
+`teilnahmeWiederholt` sagt, ob seit dem letzten Fehlschlag neuerlich am Lehrgang teilgenommen wurde. **Lesart:** Gezählt wird je Prüfung (Grundlehrgang und
+Arbeitsgebiet getrennt).
 
 @key 10002703/p42 -/
 def antrittZulaessig (nichtBestanden : Nat) (teilnahmeWiederholt : Bool) : Bool :=

@@ -26,12 +26,14 @@ getroffen wird (**Lesart** nach dem Muster des § 46 Abs 4).
   beim Richter (`aufschiebung_beim_vermoegensverzeichnis`, **Lesart** aus dem Wortlaut der Z 4 gegenüber Z 5 und aus § 1).
 * **Was § 17 nicht nennt**, ordnet das Modell dem Richter zu (**Lesart** aus § 1: nur übertragene Geschäfte); die Zwangsverwaltung ist bei der
   Sicherstellung ausdrücklich ausgenommen, die Zwangsversteigerung einer Liegenschaft kommt in Abs 2 nicht vor.
-* **Vorbehalte gehen vor:** Ausländisches Recht, Eid, Haft, Berichte und Beschwerden (§ 16 Abs 2) und ein ausländischer Titel bis zur
+* **Vorbehalte gehen vor** (außer dem Vorbehalt der Beschwerden bei Vollzugsbeschwerden, `vorbehaltGreift`, **Lesart**): Ausländisches
+  Recht, Eid, Haft, Berichte und Beschwerden (§ 16 Abs 2) und ein ausländischer Titel bis zur
   Rechtskraft seiner Vollstreckbarerklärung gehen vor jeder Zuteilung (`auslandstitel_richter`).
 
 ## Rechtsprechung
 
-Keine Rechtssätze zu § 17 gefunden: VwGH und Justiz, Normen ‚RpflG 1985‘ und ‚RpflG 1962‘ (30. 12. 2026).
+Keine Entscheidung zu § 17 gefunden: Die Wortsuche ‚RpflG‘ im VwGH (31. 12. 2026) ergab nur Treffer zu §§ 22 und 23 und zum Gesetz von
+1962; in den ordentlichen Gerichten führen die Treffer der Normsuche ‚RpflG 1985‘ (30. 12. 2026) andere Paragraphen.
 
 ## Spannungen
 
@@ -71,7 +73,9 @@ inductive Zusammenhang where
 
 /-- Die Gründe eines Aufschiebungsantrags, die § 17 Abs 2 Z 4 nennt. -/
 inductive Aufschiebungsgrund where
-  /-- § 42 Abs 1 Z 2a, 3, 4 oder 6 EO. -/
+  /-- § 42 Abs 1 Z 2a EO (außerordentliche Revision gegen das Berufungsurteil). -/
+  | eo42z2a
+  /-- Eine Ziffer des § 42 Abs 1 EO ohne Buchstabenzusatz. -/
   | eo42 (ziffer : Nat)
   /-- § 45a EO. -/
   | eo45a
@@ -85,11 +89,11 @@ inductive Aufschiebungsgrund where
   | anderer
   deriving Repr, DecidableEq
 
-/-- Steht der Grund in § 17 Abs 2 Z 4? Von § 42 Abs 1 EO nur die Ziffern 2a (hier 2), 3, 4 und 6. Die Ziffer 2a ist als `2` eingegeben;
-eine Ziffer 2 ohne a kommt nicht vor. -/
+/-- Steht der Grund in § 17 Abs 2 Z 4? Von § 42 Abs 1 EO nur die Ziffern 2a, 3, 4 und 6; die Ziffer 2 (Wiederaufnahme,
+Wiedereinsetzung, Aufhebung eines Schiedsspruchs) gehört nicht dazu. -/
 def Aufschiebungsgrund.genannt : Aufschiebungsgrund → Bool
-  | .eo42 z => z == 2 || z == 3 || z == 4 || z == 6
-  | .eo45a | .eo264 | .geg11Abs3 | .bestaetigungAufheben => true
+  | .eo42 z => z == 3 || z == 4 || z == 6
+  | .eo42z2a | .eo45a | .eo264 | .geg11Abs3 | .bestaetigungAufheben => true
   | .anderer => false
 
 /-- Das Geschäft in einer Exekutionssache. -/
@@ -111,6 +115,8 @@ inductive Geschaeft where
   | mutwillensstrafe
   /-- Versagung der Vollstreckung eines ausländischen Titels (Abs 3 Z 2). -/
   | versagungAuslandstitel
+  /-- Ein Geschäft, das jeder Wirkungskreis umfasst (§ 16 Abs 1). -/
+  | gemeinsam (g : GemeinsamesGeschaeft)
   /-- Eine andere Exekution, etwa die Zwangsversteigerung oder Zwangsverwaltung einer Liegenschaft. -/
   | anderesGeschaeft
   deriving Repr, DecidableEq
@@ -127,6 +133,7 @@ def Geschaeft.imWirkungskreis : Geschaeft → Bool
   | .sicherstellung m z => m && !z
   | .aufschiebung g zu => g.genannt && (zu == .hereinbringung || zu == .sicherstellung)
   | .vollzugsbeschwerde zu => zu != .anderes
+  | .gemeinsam g => g.erfasst
   | .mutwillensstrafe | .versagungAuslandstitel | .anderesGeschaeft => false
 
 /-- Ein Exekutionsfall. -/
@@ -137,12 +144,22 @@ structure Fall where
   vorbehalte : AllgemeineVorbehalte
   deriving Repr
 
+/-- Die Vorbehalte des § 16 Abs 2, soweit sie dem Geschäft entgegenstehen. **Lesart:** § 17 Abs 2 Z 5 teilt Vollzugsbeschwerden und
+Beschwerden nach § 84 Abs 3 EO dem Rechtspfleger zu; der Vorbehalt ‚die Erledigung von Beschwerden‘ (§ 16 Abs 2 Z 3) greift für sie nicht,
+weil Z 5 sonst leer liefe. -/
+def vorbehaltGreift (g : Geschaeft) (v : AllgemeineVorbehalte) : Bool :=
+  match g with
+  | .vollzugsbeschwerde _ => AllgemeineVorbehalte.greift { v with beschwerde := false }
+  | _ => v.greift
+
 /-- Wer in einer Exekutionssache zuständig ist. `stichtag` ist der Tag, an dem der Antrag einlangt oder von Amts wegen entschieden wird.
 
 @key 10002703/p17/abs3 -/
 def zustaendig (stichtag : Tag) (f : Fall) : Zustaendigkeit :=
   if stichtag < beginnFassung then .fassungNichtModelliert
-  else if f.auslandstitelVorRechtskraft || f.vorbehalte.greift || !f.geschaeft.imWirkungskreis then .richter
+  else if (match f.geschaeft with | .gemeinsam g => !g.erfasst | _ => false) && !f.auslandstitelVorRechtskraft && !vorbehaltGreift f.geschaeft f.vorbehalte then
+    .offen
+  else if f.auslandstitelVorRechtskraft || vorbehaltGreift f.geschaeft f.vorbehalte || !f.geschaeft.imWirkungskreis then .richter
   else .rechtspfleger
 
 /-- In Zivilprozesssachen (§ 17 Abs 1) gehören nur die gemeinsamen Geschäfte des § 16 Abs 1 dazu; sonst entscheidet der Richter.
@@ -159,9 +176,9 @@ theorem auslandstitel_richter (t : Tag) (ht : beginnFassung ≤ t) (g : Geschaef
     zustaendig t ⟨g, true, v⟩ = .richter := by
   simp [zustaendig, Nat.not_lt.mpr ht]
 
-/-- Greift ein Vorbehalt des § 16 Abs 2, entscheidet der Richter, auch bei einem Geschäft des Wirkungskreises. -/
+/-- Greift ein Vorbehalt des § 16 Abs 2 gegen das Geschäft, entscheidet der Richter, auch bei einem Geschäft des Wirkungskreises. -/
 theorem vorbehalt_richter (t : Tag) (ht : beginnFassung ≤ t) (g : Geschaeft) (b : Bool) (v : AllgemeineVorbehalte)
-    (hv : v.greift = true) : zustaendig t ⟨g, b, v⟩ = .richter := by
+    (hv : vorbehaltGreift g v = true) : zustaendig t ⟨g, b, v⟩ = .richter := by
   simp [zustaendig, Nat.not_lt.mpr ht, hv]
 
 /-- Ein Aufschiebungsantrag zum Vermögensverzeichnis bleibt beim Richter, gleich aus welchem Grund; die Vollzugsbeschwerde dazu nicht. -/
@@ -182,6 +199,12 @@ theorem beispiel_exekution :
     zustaendig (tagNr 2027 1 4) ⟨.vollzugsbeschwerde .anderes, false, musterOhneVorbehalt⟩ = .richter ∧
     zustaendig (tagNr 2027 1 4) ⟨.mutwillensstrafe, false, musterOhneVorbehalt⟩ = .richter ∧
     zustaendig (tagNr 2027 1 4) ⟨.anderesGeschaeft, false, musterOhneVorbehalt⟩ = .richter ∧
+    zustaendig (tagNr 2027 1 4) ⟨.gemeinsam (.mahnverfahren false), false, musterOhneVorbehalt⟩ = .rechtspfleger ∧
+    zustaendig (tagNr 2027 1 4) ⟨.gemeinsam (.mahnverfahren true), false, musterOhneVorbehalt⟩ = .offen ∧
+    zustaendig (tagNr 2027 1 4) ⟨.aufschiebung .eo42z2a .hereinbringung, false, musterOhneVorbehalt⟩ = .rechtspfleger ∧
+    zustaendig (tagNr 2027 1 4) ⟨.aufschiebung (.eo42 2) .hereinbringung, false, musterOhneVorbehalt⟩ = .richter ∧
+    zustaendig (tagNr 2027 1 4) ⟨.vollzugsbeschwerde .hereinbringung, false, ⟨false, true, false, false, false⟩⟩ = .rechtspfleger ∧
+    zustaendig (tagNr 2027 1 4) ⟨.beweglichesVermoegen, false, ⟨false, true, false, false, false⟩⟩ = .richter ∧
     zustaendig (tagNr 2022 4 30) ⟨.beweglichesVermoegen, false, musterOhneVorbehalt⟩ = .fassungNichtModelliert ∧
     zustaendig (tagNr 2022 5 1) ⟨.beweglichesVermoegen, false, musterOhneVorbehalt⟩ = .rechtspfleger ∧
     zustaendig (tagNr 2027 1 4) ⟨.beweglichesVermoegen, false, ⟨false, false, false, false, true⟩⟩ = .richter := by
