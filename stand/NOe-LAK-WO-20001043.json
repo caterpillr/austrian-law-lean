@@ -1,0 +1,220 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20001043",
+  "indizes": [
+    "90 Landarbeitsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ LAK-WO",
+      "gesetzesnummer": "20001043",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LNO40061753",
+      "hash": "sha256:8248bad723ce146304a754eeedb26043f2d713e27370b7444299ad1a1afec044",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLAKWO/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LAK-WO",
+      "gesetzesnummer": "20001043",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LNO40043497",
+      "hash": "sha256:c02615043c1e75c146725be95a3ef7eaf806d308d515bf1ec01bd0dbe6da1721",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLAKWO/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LAK-WO",
+      "gesetzesnummer": "20001043",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LNO40081767",
+      "hash": "sha256:aa26ce3896b2a8acedc9a1c77afb724c12aa2739a9f4677a6e598536dbf1cc4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLAKWO/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LAK-WO",
+      "gesetzesnummer": "20001043",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LNO40043502",
+      "hash": "sha256:8cff46b69aa2a3bd04b9f53a44408151988b62171241fe8fac1e48cfc85b5294",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLAKWO/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LAK-WO",
+      "gesetzesnummer": "20001043",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LNO40043507",
+      "hash": "sha256:e399f2b15646a96e8b2653b43f47a56e5ff9e7914b903762f93b38049b6d4883",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLAKWO/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LAK-WO",
+      "gesetzesnummer": "20001043",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LNO40011799",
+      "hash": "sha256:8e8369a62395870a78fe9572da527c4da42d1db00dd31cffc45697a137d04a2b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLAKWO/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LAK-WO",
+      "gesetzesnummer": "20001043",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LNO40011800",
+      "hash": "sha256:6125b64593072019d118c64f45a86edc89068c323c54a89bec690d5f6aa4d84d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLAKWO/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LAK-WO",
+      "gesetzesnummer": "20001043",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LNO40011802",
+      "hash": "sha256:d442e724e7b366d55e92e6b732698f72ed08934f2cc4e68d8c1de205db46ba8d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLAKWO/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LAK-WO",
+      "gesetzesnummer": "20001043",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "LNO40011829",
+      "hash": "sha256:7e9ed84799cd5e57c652a762577e4fa30293a0c7508e59860ba842ed54a2d61c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLAKWO/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LAK-WO",
+      "gesetzesnummer": "20001043",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "LNO40011830",
+      "hash": "sha256:ff4adbe0955a07d7bf19d660d95b06f1b81d249ad5c5f29f3d05f4995984264e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLAKWO/Wahl.lean",
+        "AustrianLawLean/LWKammer/Wahlzahl.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LAK-WO",
+      "gesetzesnummer": "20001043",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "LNO40011831",
+      "hash": "sha256:934565b1b58cd7fedfbd0b4a25e95a1617cdf9947007cff62b5e6b76bda79a6d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLAKWO/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LAK-WO",
+      "gesetzesnummer": "20001043",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "LNO40011833",
+      "hash": "sha256:1049adcea44a35ccfb43db9d924c624da4bdec9b98057706487ff0d9f18b0481",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLAKWO/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LAK-WO",
+      "gesetzesnummer": "20001043",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "LNO40011834",
+      "hash": "sha256:74e86a434ce702dbe26786a19b58cca3a2fa3db07bfc1f2b21e5461ea781e22d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLAKWO/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LAK-WO",
+      "gesetzesnummer": "20001043",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "LNO40043547",
+      "hash": "sha256:fead21d7549e72d4d5dd12e6884c15622635af30b8030a270de0cba896513668",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLAKWO/Wahl.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ LAK-WO",
+      "gesetzesnummer": "20001043",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "LNO40011839",
+      "hash": "sha256:679bd3328234f95a69733c2bf1fd8f65c8407ed4283b0573bfef7d15cbddd18d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/NOeLAKWO/Wahl.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"modul": "AustrianLawLean/Meldepflichten/BgldKJHEV.lean", "zeilen": [{"summe": "334535ab08", "id": "einrichtung", "satz": "bgld_kjh_meldung_drei_tage", "im_satz": "meldefristEnde ⟨2027, 2, 27⟩ = some ⟨2027, 3, 2⟩", "im_text": "drei Tagen"}], "saetze": {"bgld_kjh_meldung_drei_tage": "AustrianLawLean.BgldKJHEV.meldefristEnde ⟨2027, 2, 27⟩ = some ⟨2027, 3, 2⟩"}}

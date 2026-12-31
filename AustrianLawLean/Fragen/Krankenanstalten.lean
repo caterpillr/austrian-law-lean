@@ -19,12 +19,12 @@ besonders Schutzbedürftige). Wer betroffen ist, kann sich darauf berufen; ob da
 
 namespace AustrianLawLean.Fragen.Krankenanstalten
 
-/-- Frage: Zahlt man 2026 in der Steiermark bei 40 Tagen im Spital den Kostenbeitrag für alle 40 Tage?
+/-- Frage: Zahlt man 2027 in der Steiermark bei 40 Tagen im Spital den Kostenbeitrag für alle 40 Tage?
 
-Nein. Höchstens 28 Tage im Kalenderjahr, zu je 10,30 Euro, zusammen 288,40 Euro. -/
+Nein. Höchstens 28 Tage im Kalenderjahr, zu je 10,70 Euro, zusammen 299,60 Euro. -/
 theorem stmk_40_tage :
-    StKAG.Kostenbeitrag.betrag 2026 StKAG.Kostenbeitrag.musterPflicht StKAG.Kostenbeitrag.musterAusnahmen false 40 0
-      = .cent 28840 := by decide
+    StKAG.Kostenbeitrag.betrag 2027 StKAG.Kostenbeitrag.musterPflicht StKAG.Kostenbeitrag.musterAusnahmen false 40 0
+      = .cent 29960 := by decide
 
 /-- Frage: Wird in Oberösterreich eine Nacht (Aufnahme am Abend, Entlassung am nächsten Morgen, weniger als
 24 Stunden) wie in der Steiermark nur als ein Tag berechnet?
@@ -54,23 +54,22 @@ theorem salzburg_entbindung :
       { SKAG.Kostenbeitrag.musterAusnahmen with schwangerschaftEntbindung := true } false false 4 0 = .cent 0 := by
   decide
 
-/-- Frage: Zahlt in Salzburg 2026 jemand mit geringem Haushaltseinkommen den vollen Kostenbeitrag?
+/-- Frage: Zahlt in Salzburg 2027 jemand mit geringem Haushaltseinkommen den vollen Kostenbeitrag?
 
-Nein. Unter dem 1,5-Fachen des Richtsatzes sind es 10,00 statt 13,50 Euro je Tag (Verordnung LGBl. Nr. 48/2005). Wer das Geld auch
+Nein. Unter dem 1,5-Fachen des Richtsatzes sind es 10,40 statt 14,00 Euro je Tag (Verordnung LGBl. Nr. 48/2005, Beträge LGBl. Nr. 127/2026). Wer das Geld auch
 dafür nicht hat, kann sich auf die Ausnahme für besonders Schutzbedürftige im Bundesgesetz berufen; ob das durchdringt, ist nicht
 entschieden. -/
 theorem salzburg_geringes_einkommen :
-    SKAG.Kostenbeitrag.betrag 2026 SKAG.Kostenbeitrag.musterPflicht SKAG.Kostenbeitrag.musterAusnahmen
-      (SKAG.Kostenbeitrag.geringesEinkommen 140000 100000) false 10 0 = .cent 10000 := by decide
+    SKAG.Kostenbeitrag.betrag 2027 SKAG.Kostenbeitrag.musterPflicht SKAG.Kostenbeitrag.musterAusnahmen
+      (SKAG.Kostenbeitrag.geringesEinkommen 140000 100000) false 10 0 = .cent 10400 := by decide
 
-/-- Frage: Steht fest, wie hoch der Kostenbeitrag 2027 in Tirol ist?
+/-- Frage: Wie hoch ist der Kostenbeitrag 2027 in Tirol bei zehn Tagen im Spital?
 
-Offen. Die Verordnung für 2026 (LGBl. Nr. 92/2025) nennt kein Ende, bleibt also in Kraft, bis eine neue Verordnung sie ablöst. Eine
-für 2027 wurde am 23. Dezember 2026 im RIS nicht gefunden; das Modell nennt für 2027 keinen Betrag. Nachsehen, was 2027 kundgemacht
-ist, bevor man eine Rechnung prüft. -/
+139 Euro, das sind 13,90 Euro je Tag, höchstens 28 Tage im Jahr (LGBl. Nr. 111/2026, § 6). Für Tage im Jahr 2026 waren es
+13,42 Euro. -/
 theorem tirol_2027 :
     TirKAG.Kostenbeitrag.betrag 2027 TirKAG.Kostenbeitrag.musterPflicht TirKAG.Kostenbeitrag.musterAusnahmen false 10 0
-      = .keinBetragErfasst := by decide
+      = .cent 13900 := by decide
 
 /-- Frage: Ist in der Steiermark sicher zu zahlen, wenn sich jemand auf besondere soziale Schutzbedürftigkeit beruft und die
 Beurteilung noch aussteht (2026, nicht von der Rezeptgebühr befreit, Einkommen über dem Richtsatz)?

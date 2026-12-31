@@ -1,0 +1,2 @@
+## Arbeit
+| Burgenland, Betreuung in einer Kinder- und Jugendhilfeeinrichtung: Strafregister- und Gesundheitsnachweis vorlegen (die Strafregisterbescheinigungen danach alle zwei Jahre neu) | 1 Monat | Beginn des Arbeitsverhältnisses | hier nicht geprüft, früher handeln | Die Verordnung nennt keine eigene Folge | [§ 10 Abs 3 Z 3, Abs 4 und 6 Bgld. KJHEV](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LBG40026771/LBG40026771.html) · [Modell](AustrianLawLean/BgldKJHEV/Einrichtungen.lean) |

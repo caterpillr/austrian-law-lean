@@ -1,0 +1,65 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000049",
+  "indizes": [
+    "76 Jagd und Fischerei"
+  ],
+  "normen": [
+    {
+      "kurz": "K-BJPG",
+      "gesetzesnummer": "10000049",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT12000338",
+      "hash": "sha256:bb766b18116ad48aa61b4c31c379c9102a97d97e19b2a02ccf213fdb63841bdf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntBJPG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "K-BJPG",
+      "gesetzesnummer": "10000049",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40005335",
+      "hash": "sha256:f3d55cf0881cdb3157bf1921e523575448ff02e70b11c9e0fd32ef973bb9110e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntBJPG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "K-BJPG",
+      "gesetzesnummer": "10000049",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT12000343",
+      "hash": "sha256:6ee6f086ba57912f223e0620021f6c6665cde6eb8b5795d6702e1084e1358913",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntBJPG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "K-BJPG",
+      "gesetzesnummer": "10000049",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LKT12000345",
+      "hash": "sha256:2347f82f3903d1e9f64c430785b4cd534e121ae3b34b225dda46c5f51a7173a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/KrntBJPG/Zulassung.lean"
+      ]
+    }
+  ]
+}

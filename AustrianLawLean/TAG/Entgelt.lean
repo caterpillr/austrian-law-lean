@@ -46,7 +46,8 @@ erstmals nach dem 31. 12. 2010 eintreten).
 * § 8 (Spielgeld, Mindestzahl von fünfzehn Spielgeldern im Monat, § 8 Abs 2 und 3): eine Zahl für das Spielgeld, das hier
   nicht gerechnet wird.
 * § 41 (Gastverträge): Auf Gastverträge gelten § 9 Abs 1 bis 4 und 6 bis 8 nur in den Fällen des § 41 Abs 5 und nach § 41 Abs 4 gar nicht.
-  Die Funktion `stufe` setzt einen Bühnenarbeitsvertrag eines Mitglieds voraus; ob ein Gastvertrag vorliegt, ist nicht geprüft.
+  Die Funktion `stufe` setzt einen Bühnenarbeitsvertrag eines Mitglieds voraus; ob ein Gastvertrag vorliegt, prüft
+  `TAG.Gastvertrag.gastvertrag`, ob § 9 dann gilt, `TAG.Gastvertrag.gilt`.
 
 ## Befunde
 
