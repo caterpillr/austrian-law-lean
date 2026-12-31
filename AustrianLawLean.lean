@@ -508,6 +508,7 @@ import AustrianLawLean.Alltagsfristen.SbgGSG
 import AustrianLawLean.Alltagsfristen.SbgHebV
 import AustrianLawLean.Alltagsfristen.SbgSchOAG
 import AustrianLawLean.Alltagsfristen.SchFG
+import AustrianLawLean.Alltagsfristen.SERG2027
 import AustrianLawLean.Alltagsfristen.SOHAG
 import AustrianLawLean.Alltagsfristen.StEG
 import AustrianLawLean.Alltagsfristen.StHebAG
@@ -1260,6 +1261,7 @@ import AustrianLawLean.Betraege.OoeWBVO
 import AustrianLawLean.Betraege.PatientenEntschaedigung
 import AustrianLawLean.Betraege.PHG
 import AustrianLawLean.Betraege.RPflG
+import AustrianLawLean.Betraege.SERG2027
 import AustrianLawLean.Betraege.StEG
 import AustrianLawLean.Betraege.TirSBBG
 import AustrianLawLean.Betraege.Uebersicht
@@ -4864,6 +4866,7 @@ import AustrianLawLean.Meldepflichten.OoeSFG
 import AustrianLawLean.Meldepflichten.SanG
 import AustrianLawLean.Meldepflichten.SbgGSG
 import AustrianLawLean.Meldepflichten.SchFG
+import AustrianLawLean.Meldepflichten.SERG2027
 import AustrianLawLean.Meldepflichten.SlbgFiakerG
 import AustrianLawLean.Meldepflichten.SlbgTZG
 import AustrianLawLean.Meldepflichten.SlbgWettUG
@@ -5710,6 +5713,11 @@ import AustrianLawLean.SbgPSMG.Verwendung
 import AustrianLawLean.SbgSBG.Zulassung
 import AustrianLawLean.SbgSchOAG.Schulsachaufwand
 import AustrianLawLean.SbgSchOAG.Sprengel
+import AustrianLawLean.SbgSERG.Abloesung
+import AustrianLawLean.SbgSERG.Aenderungen
+import AustrianLawLean.SbgSERG.Bestand
+import AustrianLawLean.SbgSERG.Nutzung
+import AustrianLawLean.SbgSERG.Verfahren
 import AustrianLawLean.SbgSG.Pflichten
 import AustrianLawLean.SbgSG.Sammlung
 import AustrianLawLean.SbgSHG.Ansprueche
