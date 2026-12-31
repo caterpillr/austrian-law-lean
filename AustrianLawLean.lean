@@ -2726,6 +2726,7 @@ import AustrianLawLean.Fragen.Energieabgaben
 import AustrianLawLean.Fragen.EnergiearmutKwk
 import AustrianLawLean.Fragen.Energieausweis
 import AustrianLawLean.Fragen.Energiegemeinschaften
+import AustrianLawLean.Fragen.EntgelttransparenzTirol
 import AustrianLawLean.Fragen.Entschaedigungen
 import AustrianLawLean.Fragen.ErbeUndStiften
 import AustrianLawLean.Fragen.Erdgasabgabe
@@ -7146,7 +7147,9 @@ import AustrianLawLean.TirFischG.Versagung
 import AustrianLawLean.TirGemKUFG.Fristen
 import AustrianLawLean.TirGemKUFG.Hinterbliebene
 import AustrianLawLean.TirGemKUFG.Versehrtenrente
+import AustrianLawLean.TirGlBG.Entgelttransparenz
 import AustrianLawLean.TirGlBG.Entschaedigung
+import AustrianLawLean.TirGlBG.Organe
 import AustrianLawLean.TirGlBG.Verfahren
 import AustrianLawLean.TirGO.Aufsicht
 import AustrianLawLean.TirGO.Gemeindegut
