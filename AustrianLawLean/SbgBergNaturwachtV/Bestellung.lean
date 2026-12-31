@@ -1,0 +1,181 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Salzburger Berg- und Naturwachtverordnung: Bestellung, Organe, Ende der Funktion (§§ 3, 22, 23)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: Salzburger Berg- und Naturwachtverordnung, Gesetzesnummer `10000319`, RIS, geltende Fassung am 31. Dezember 2026:
+§ 3 (`LSB40007999`, seit 16. September 2006), § 22 (`LSB12004233`, seit 1. September 1979), § 23 (`LSB40019898`, seit 1. September 2017;
+Abs 2 neu gefasst durch LGBl. Nr. 75/2017; § 26 nennt für Abs 3 keine Änderung, Vorfassungen nicht gelesen).
+
+Wortlaut (Auszug, Fassung vom 31. Dezember 2026):
+* § 3 Abs 1 lit a: „die österreichische Staatsbürgerschaft besitzen oder auf die die Bestimmungen des § 2 Abs. 4 des Salzburger Landes-Wacheorganegesetzes anzuwenden sind,“
+* § 3 Abs 1 lit c: „die für den Dienst in der Salzburger Berg- und Naturwacht erforderliche geistige, charakterliche und körperliche Eignung sowie Vertrauenswürdigkeit besitzen,“
+* § 23 Abs 2: „Ein Naturschutzwacheorgan ist seines Amtes zu entheben, wenn eine zur Bestellung dieses Wacheorganes erforderliche Voraussetzung weggefallen ist oder das Naturschutzwacheorgan schwer oder wiederholt gegen seine Dienstobliegenheiten verstoßen hat. Ein solcher Verstoß liegt jedenfalls dann vor, wenn Schulungen wiederholt unentschuldigt nicht wahrgenommen werden.“
+* § 22 Abs 1: „Nach Ablauf einer halben Stunde ist das jeweilige Organ jedenfalls beschlußfähig.“
+
+## Rechtsprechung
+
+Suche im RIS nach dem Titel der Verordnung (Vwgh, Lvwg, Vfgh; Abfrage des Lesers vom 30. Dezember 2026): kein Rechtssatz zu dieser Verordnung.
+
+## Annahmen (Lesarten)
+
+* Die Verordnung verweist für die Staatsbürgerschaft auf § 2 Abs 4 des Landes-Wacheorganegesetzes. Das Modell übernimmt diese Ausnahme als Eingabe `staatsbuergerOderAusnahme` und prüft sie nicht selbst. Die Vertrauenswürdigkeit des Landes-Wacheorganegesetzes (§ 2 Abs 2) übernimmt die Verordnung nicht ausdrücklich: § 3 Abs 1 lit c nennt nur die Vertrauenswürdigkeit als Eignungsmerkmal. Das Modell nimmt sie deshalb als Wertung `eignung` auf. Ob die Verordnung über § 5 Abs 3 (sonstiges öffentliches Landeswacheorgan) die Regel des Landes-Wacheorganegesetzes einbezieht, sagt der Text nicht; das bleibt offen.
+* „Wiederholt“ in § 23 Abs 2 zweiter Satz heißt zweimal oder öfter. Der Text legt die Zahl nicht fest.
+* Die Ausfälle zählt das Modell als Eingabe, und der Satz „jedenfalls dann“ macht sie zu einem hinreichenden Grund für den schweren oder wiederholten Verstoß.
+* Die Hälfte in § 22 Abs 1 ist „mindestens der Hälfte“ der stimmberechtigten Mitglieder (`2 · anwesend ≥ stimmberechtigt`), ungerade Zahlen aufgerundet nach dem Wortlaut.
+
+## Geltungsbeginn
+
+§ 3 gilt seit dem 16. September 2006, § 23 Abs 2 seit dem 1. September 2017. Vor diesen Tagen liefern die Funktionen `offen`, weil die Vorfassungen nicht gelesen sind. Ein Verzicht und eine Enthebung vor dem 1. September 2017 sind damit nicht geprüft.
+
+## Nicht modelliert
+
+* § 1: Errichtung der Berg- und Naturwacht als Organisation (Zweck, keine Rechtsfolge für Einzelne).
+* § 2: die Aufgaben der Angehörigen (Aufklärung, Erziehung, Mitwirkung); Pflichten ohne Rechenschritt.
+* @nicht-modelliert 10000319/p3/abs2: Ausbildung und Anmeldung (Verfahren).
+* @nicht-modelliert 10000319/p3/abs3: amtsärztliche Untersuchung (Verfahren).
+* @nicht-modelliert 10000319/p3/abs4: Strafregisterauskunft als Nachweis (Verfahren).
+* § 4: Befragung und Sachverständige (Verfahren; die Kenntnisse sind als Wertung `kenntnisse` Eingabe).
+* § 5: Bestellung und Vereidigung, Dienstausweis (Verfahren, Ausstattung).
+* § 6: Kennzeichnung (Abzeichen, Einsatzleiter).
+* § 7: Befugnisse des § 7 Abs 2 sind Ermessensfragen des Einzelfalls.
+* § 9: Weisungen und Verschwiegenheit.
+* § 8: Ermächtigung besonders geschulter Organe durch die Bezirksverwaltungsbehörden, mit Prüfung nach § 8 Abs 2 (Befugnis der Behörde, kein Rechenschritt).
+* § 10: Weiterbildung und Mindestdiensterfordernisse (Organisation).
+* § 11: Dienstkleidung und Ausrüstung (Organisation).
+* § 12: Versicherung und Entschädigung (Organisation; § 12 Abs 2 verweist auf das Reisegebührenrecht).
+* § 13: Organe der Berg- und Naturwacht (Organisation).
+* § 14: Landeskonferenz (Organisation).
+* § 15: Landesausschuss (Organisation).
+* § 16: Landesleiter (Organisation).
+* § 17: Bezirkskonferenz (Organisation).
+* § 18: Bezirksausschuss (Organisation).
+* § 19: Bezirksleiter (Organisation).
+* § 20: Einsatzgruppe (Organisation).
+* § 21: Einsatzgruppenleiter (Organisation).
+* @nicht-modelliert 10000319/p3/t1: Überschrift des § 3 (kein Rechtssatz).
+* @nicht-modelliert 10000319/p22/t1: Überschrift des § 22 (kein Rechtssatz).
+* @nicht-modelliert 10000319/p22/abs2: Beschlüsse mit einfacher Mehrheit und Stichentscheid des Vorsitzenden (Organisation, keine Frist).
+* @nicht-modelliert 10000319/p23/abs1: Verzicht jederzeit möglich; der Zeitpunkt der Wirksamkeit steht nicht im Text.
+* § 23 Abs 3: die Untersagung während des Enthebungsverfahrens prüft `untersagungMoeglich` nur als Befugnis.
+* @nicht-modelliert 10000319/p23/abs4: Abgabe von Dienstausweis und Dienstabzeichen.
+* @nicht-modelliert 10000319/p23/abs5: Enthebung von Funktionären nach Anhörung des Landesausschusses.
+* § 24: Verwaltungsübertretung mit Geldstrafe bis 220 Euro (Dienstabzeichen, Dienstausweis, Meldepflicht, Verschwiegenheit). Die Strafnorm steht nicht als Funktion im Modell; sie gilt seit 1. Jänner 2002 (§ 26 Abs 3).
+* § 25: Übergangsbestimmung für die Wahl der Organe innerhalb eines Jahres nach Inkrafttreten; durch Zeitablauf erledigt.
+* § 26: Inkrafttreten und Fassungsdaten; das Modell rechnet mit den Stichtagen oben.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+-- Modultabelle: §§ 3, 22, 23 Sbg. Berg- und Naturwachtverordnung | `voraussetzungen`, `enthebungPflicht`, `beschlussfaehig`
+
+namespace AustrianLawLean.SbgBergNaturwachtV
+
+open Grundlagen Grundlagen.Wertung Grundlagen.Wertung.Wertung
+
+/-- Fassung von § 3 (seit 16. September 2006). -/
+def geltungsbeginnP3 : Datum := ⟨2006, 9, 16⟩
+
+/-- Fassung von § 23 Abs 2 (seit 1. September 2017, LGBl. Nr. 75/2017). -/
+def geltungsbeginnP23Abs2 : Datum := ⟨2017, 9, 1⟩
+
+/-- Eine Bewerberin oder ein Bewerber nach § 3 Abs 1. Tatsachen sind Pflichtfelder; Wertungen haben die Voreinstellung `offen`. -/
+structure Bewerber where
+  /-- § 3 Abs 1 lit b: eigenberechtigt. -/
+  eigenberechtigt : Bool
+  /-- § 3 Abs 1 lit a: österreichische Staatsbürgerschaft oder Ausnahme nach § 2 Abs 4 des Landes-Wacheorganegesetzes. -/
+  staatsbuergerOderAusnahme : Bool
+  /-- § 3 Abs 1 lit c: geistige, charakterliche und körperliche Eignung sowie Vertrauenswürdigkeit. -/
+  eignung : Wertung := offen
+  /-- § 3 Abs 1 lit d: Kenntnisse nach der Befragung des § 4. -/
+  kenntnisse : Wertung := offen
+  /-- § 3 Abs 1 lit e: Kenntnis der Rechte und Pflichten. -/
+  rechteUndPflichten : Wertung := offen
+
+/-- § 3 Abs 1: Ist die Person als Naturschutzwacheorgan bestellbar? `nein`, wenn eine Tatsache fehlt; sonst die Verknüpfung der
+    Wertungen. `ja` heißt nur, dass diesem Satz nichts entgegensteht. Vor dem 16. September 2006 liefert die Funktion `offen`.
+    @key 10000319/p3/abs1 -/
+def voraussetzungen (stichtag : Datum) (b : Bewerber) : Wertung :=
+  if !Datum.le geltungsbeginnP3 stichtag then offen
+  else if !b.eigenberechtigt || !b.staatsbuergerOderAusnahme then nein
+  else AustrianLawLean.Grundlagen.Wertung.Wertung.und b.eignung
+    (AustrianLawLean.Grundlagen.Wertung.Wertung.und b.kenntnisse b.rechteUndPflichten)
+
+/-- § 22 Abs 1: Ist ein Organ beschlussfähig? Nach Ablauf einer halben Stunde ist es „jedenfalls“ beschlussfähig, sonst müssen
+    mindestens die Hälfte der stimmberechtigten Mitglieder anwesend sein (`2 · anwesend ≥ stimmberechtigt`).
+    @key 10000319/p22/abs1 -/
+def beschlussfaehig (stimmberechtigt anwesend : Nat) (halbeStundeVorbei : Bool) : Bool :=
+  halbeStundeVorbei || decide (stimmberechtigt ≤ 2 * anwesend)
+
+/-- § 23 Abs 2 zweiter Satz: Schulungen „wiederholt unentschuldigt“ nicht wahrgenommen. Lesart: wiederholt heißt zweimal oder öfter. -/
+def schulungsVerstoss (unentschuldigteAusfaelle : Nat) : Bool := decide (2 ≤ unentschuldigteAusfaelle)
+
+/-- § 23 Abs 2: Ist ein Naturschutzwacheorgan seines Amtes zu entheben? Ist eine Voraussetzung weggefallen, muss es (`ja`); sonst
+    entscheidet der schwere oder wiederholte Verstoß. Ein Verstoß liegt „jedenfalls“ vor, wenn Schulungen zweimal unentschuldigt
+    ausfallen; sonst bleibt die Wertung `sonstVerstoss`. Vor dem 1. September 2017 liefert die Funktion `offen`.
+    @key 10000319/p23/abs2 -/
+def enthebungPflicht (stichtag : Datum) (weggefallen : Bool) (unentschuldigteAusfaelle : Nat) (sonstVerstoss : Wertung) : Wertung :=
+  if !Datum.le geltungsbeginnP23Abs2 stichtag then offen
+  else if weggefallen then ja
+  else if schulungsVerstoss unentschuldigteAusfaelle then ja
+  else sonstVerstoss
+
+/-- § 23 Abs 3: Kann die Ausübung während eines Enthebungsverfahrens vorläufig untersagt werden? Ohne ein Verfahren ist es `nein`,
+    sonst entscheidet die Landesregierung (Wertung).
+    @key 10000319/p23/abs3 -/
+def untersagungMoeglich (enthebungsverfahren : Bool) (notwendig : Wertung) : Wertung :=
+  if enthebungsverfahren then notwendig else nein
+
+/-! ## Beispiele und Sätze -/
+
+/-- Muster: eine eigenberechtigte Staatsbürgerin, alle Wertungen offen. -/
+def musterBewerber : Bewerber :=
+  { eigenberechtigt := true, staatsbuergerOderAusnahme := true }
+
+/-- Muster: alle Wertungen `ja`. -/
+def musterBewerberJa : Bewerber :=
+  { musterBewerber with eignung := ja, kenntnisse := ja, rechteUndPflichten := ja }
+
+/-- **Beispiel (nicht leer, `nein`):** Ohne Staatsbürgerschaft und ohne Ausnahme nach dem Landes-Wacheorganegesetz ist die Person nicht bestellbar. -/
+theorem bnw_beispiel_ohne_staatsbuergerschaft :
+    voraussetzungen ⟨2026, 12, 31⟩ { musterBewerberJa with staatsbuergerOderAusnahme := false } = nein := by decide
+
+/-- **Beispiel (nicht leer, `ja`):** Alle Wertungen `ja` und alle Tatsachen erfüllt. -/
+theorem bnw_beispiel_ja :
+    voraussetzungen ⟨2026, 12, 31⟩ musterBewerberJa = ja := by decide
+
+/-- **Beispiel (`offen`):** Ohne Wertungen bleibt das Ergebnis offen. -/
+theorem bnw_beispiel_offen :
+    voraussetzungen ⟨2026, 12, 31⟩ musterBewerber = offen := by decide
+
+/-- **Beispiel (Grenze der Hälfte):** Von vier stimmberechtigten Mitgliedern sind zwei anwesend, das genügt (Gleichheit). -/
+theorem bnw_halb_genuegt : beschlussfaehig 4 2 false = true := by decide
+
+/-- **Beispiel (Grenze der Hälfte):** Von vier stimmberechtigten Mitgliedern ist eines anwesend, das genügt nicht. -/
+theorem bnw_eins_von_vier_nicht : beschlussfaehig 4 1 false = false := by decide
+
+/-- **Beispiel (halbe Stunde):** Nach Ablauf der halben Stunde ist das Organ auch ohne Anwesende beschlussfähig. Der Wortlaut sagt das
+    ausdrücklich; ob das gewollt ist, sagt er nicht (Befund, kein Rechtssatz). -/
+theorem bnw_halbe_stunde_ohne_anwesende : beschlussfaehig 4 0 true = true := by decide
+
+/-- **Satz (zwei Ausfälle genügen):** Sind zwei Schulungen unentschuldigt nicht wahrgenommen, liegt nach dem Wortlaut „jedenfalls“ ein
+    solcher Verstoß vor; dann ist die Enthebung zu verfügen, sobald vor dem 1. September 2017 nicht gerechnet wird. -/
+theorem bnw_zwei_ausfaelle_enthebung (d : Datum) (hd : Datum.le geltungsbeginnP23Abs2 d = true) :
+    enthebungPflicht d false 2 nein = ja := by
+  unfold enthebungPflicht
+  simp [hd, schulungsVerstoss]
+
+/-- **Beispiel (Grenze):** Ein unentschuldigter Ausfall allein genügt nicht; die Wertung bleibt. -/
+theorem bnw_ein_ausfall_offen :
+    enthebungPflicht ⟨2026, 12, 31⟩ false 1 offen = offen := by decide
+
+/-- **Beispiel (Stichtag):** Vor dem 1. September 2017 liefert die Funktion `offen`, auch bei Wegfall einer Voraussetzung. -/
+theorem bnw_vor_2017_offen :
+    enthebungPflicht ⟨2017, 8, 31⟩ true 0 nein = offen := by decide
+
+/-- **Beispiel (Untersagung):** Ohne Enthebungsverfahren ist die vorläufige Untersagung `nein`. -/
+theorem bnw_untersagung_ohne_verfahren : untersagungMoeglich false ja = nein := by decide
+
+end AustrianLawLean.SbgBergNaturwachtV
