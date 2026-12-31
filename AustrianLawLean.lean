@@ -3603,6 +3603,7 @@ import AustrianLawLean.Fragen.Unionsrecht
 import AustrianLawLean.Fragen.UniversitaetOrganeUndForschung
 import AustrianLawLean.Fragen.UniversitaetPersonalUndStrafen
 import AustrianLawLean.Fragen.UniversitaetTitelUndBewerbung
+import AustrianLawLean.Fragen.UniversitaetUebergang
 import AustrianLawLean.Fragen.UnlautererWettbewerb
 import AustrianLawLean.Fragen.Unterbringung
 import AustrianLawLean.Fragen.Unterhaltsvorschuss
@@ -7677,8 +7678,10 @@ import AustrianLawLean.UG.Ausserordentliche
 import AustrianLawLean.UG.Befristung
 import AustrianLawLean.UG.BehoerdenVerfahren
 import AustrianLawLean.UG.Berufung
+import AustrianLawLean.UG.Betriebsrat
 import AustrianLawLean.UG.Beurlaubung
 import AustrianLawLean.UG.Beurteilung
+import AustrianLawLean.UG.Budgetuebergang
 import AustrianLawLean.UG.Curricula
 import AustrianLawLean.UG.DiagrammStudienbeitrag
 import AustrianLawLean.UG.Dienstverhaeltnis
@@ -7688,12 +7691,14 @@ import AustrianLawLean.UG.Gebarung
 import AustrianLawLean.UG.Gleichbehandlungsorgane
 import AustrianLawLean.UG.Grade
 import AustrianLawLean.UG.Habilitation
+import AustrianLawLean.UG.Immobilien
 import AustrianLawLean.UG.Klinik
 import AustrianLawLean.UG.Kollegialorgane
 import AustrianLawLean.UG.Leistungsvereinbarung
 import AustrianLawLean.UG.Nostrifizierung
 import AustrianLawLean.UG.Numerusclausus
 import AustrianLawLean.UG.Organisationsrecht
+import AustrianLawLean.UG.Personalueberleitung
 import AustrianLawLean.UG.Pruefungen
 import AustrianLawLean.UG.Pruefungsverfahren
 import AustrianLawLean.UG.Rektorat
@@ -7704,8 +7709,13 @@ import AustrianLawLean.UG.StudienbeitragVerfahren
 import AustrianLawLean.UG.Studienformen
 import AustrianLawLean.UG.Studierende
 import AustrianLawLean.UG.Studium
+import AustrianLawLean.UG.Uebergangsfristen
+import AustrianLawLean.UG.UebergangStudien
+import AustrianLawLean.UG.UeberleitungOrganisation
 import AustrianLawLean.UG.Universitaetsrat
 import AustrianLawLean.UG.Universitaetsreife
+import AustrianLawLean.UG.Vereinigung
+import AustrianLawLean.UG.Vermoegensuebergang
 import AustrianLawLean.UG.Zulassung
 import AustrianLawLean.UG.Zulassungsvoraussetzungen
 import AustrianLawLean.UG.Zustaendigkeiten
