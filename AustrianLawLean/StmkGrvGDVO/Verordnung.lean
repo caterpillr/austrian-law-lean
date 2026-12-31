@@ -36,7 +36,8 @@ Die Verordnung gilt seit 10. September 2016 (§ 5). § 1 hat die Fassungen 2017,
 dem 1. November 2022 (`betragStand`, `hoechstsatz`), davor `none`. § 3 und § 4 gelten seit dem 1. Juli 2026 (§ 6 Abs 4); davor
 gibt `befugt` `offen`. Die Fassungen vor diesen Tagen sind nicht gelesen.
 
-Nicht modelliert: § 1 Z 7 lit c „Zusatzpaket Sonderbetreuung“ (18,00 €; die Einheit steht im Text nicht eindeutig);
+Nicht modelliert: die Einheit des Zusatzpakets (§ 1 Z 7 lit c) ist im Text nicht ausdrücklich genannt; das Modell liest sie als
+Betrag pro Person und Tag (Lesart);
 § 1 Z 10 gilt nur für die Gesamtheit der Unterrichtseinheiten (Obergrenze 200, Betrag je Einheit: nur der Betrag ist modelliert);
 § 2 (Eignung nach StGVG § 9 Abs 3 und Anlage 1, Feststellung durch die Behörde); § 4 (Hausordnung, Anlage 2, eine Pflicht zur
 Meldung von Verstößen); § 1a Abs 2 Satz 2 wird nur als Wertung ‚besondere Bedürfnisse‘ geführt, nicht nach Diagnosen.
@@ -80,6 +81,8 @@ inductive Leistung where
   | minderjaehrigWohngruppe
   /-- Z 7 lit d: unbegleitete Minderjährige, Wohngruppe mit mobiler Betreuung (1:5), pro Person und Tag. -/
   | minderjaehrigMobil
+  /-- Z 7 lit c „Zusatzpaket Sonderbetreuung“ (18,00 €); Lesart: der Betrag gilt pro Person und Tag wie die Z 7. -/
+  | zusatzpaketSonderbetreuung
   /-- Z 8: Schulbedarf pro Kind und Jahr. -/
   | schulbedarf
   /-- Z 9: Freizeitaktivitäten in organisierten Quartieren pro Person und Monat. -/
@@ -106,6 +109,7 @@ def betrag : Leistung → Nat
   | .minderjaehrigWohnheim => 6200
   | .minderjaehrigWohngruppe => 9500
   | .minderjaehrigMobil => 7700
+  | .zusatzpaketSonderbetreuung => 1800
   | .schulbedarf => 20000
   | .freizeit => 1000
   | .deutschkurs => 363
@@ -140,17 +144,20 @@ def regulaer : Unterbringung → Bool
   | .wohngruppe => true
   | _ => false
 
-/-- § 1a: Ist die Unterbringung nach dem Alter und den besonderen Bedürfnissen zulässig?
+/-- § 1a: Ist die Unterbringung nach dem Alter und den besonderen Bedürfnissen zulässig? Nur für unbegleitete
+    Minderjährige (`unbegleitet`, Tatsache); sonst `offen`, weil § 1a dann nicht gilt.
     `unter14`: Tatsache (Alter unter 14 Jahren am maßgeblichen Tag), `besonders`: Wertung (schwere Beeinträchtigung,
-    akute Abhängigkeit, selbst- oder fremdgefährdendes Verhalten, schwere StGB-Vergehen). -/
-def unterbringungPasst (unter14 : Bool) (besonders : Wertung) (art : Unterbringung) : Wertung :=
-  if unter14 then
+    akute Abhängigkeit, selbst- oder fremdgefährdendes Verhalten, schwere StGB-Vergehen). Bei `besonders = ja` ist eine
+    Pflegeperson oder sozialpädagogische Einrichtung nur dann eine „andere“ Einrichtung, wenn sie geeignet ist: `offen`. -/
+def unterbringungPasst (unbegleitet unter14 : Bool) (besonders : Wertung) (art : Unterbringung) : Wertung :=
+  if !unbegleitet then offen
+  else if unter14 then
     (if art = .pflegeOderSozialpaed then ja else nein)
   else
     match besonders with
-    | ja => if art = .andereEinrichtung then ja else nein
+    | ja => if art = .andereEinrichtung then ja else if art = .pflegeOderSozialpaed then offen else nein
     | nein => if regulaer art then ja else nein
-    | offen => if art = .pflegeOderSozialpaed then nein else offen
+    | offen => offen
 
 /-- Das Alter unter 14 Jahren am Tag `stichtag` (§ 1a Abs 1, Alter in Vollendung, Lebensalter nach `Datum.lebensalter`). -/
 def unter14 (geburt stichtag : Datum) : Bool := Datum.lebensalter geburt stichtag < 14
@@ -165,8 +172,9 @@ inductive Zweck where
   | parteienvertreter
   /-- Z 4: als Bevollmächtigter eines betreuten Leistungsberechtigten. -/
   | bevollmaechtigter
-  /-- Z 5: als Familienangehöriger (Glaubhaftmachung vor dem Betreten, nicht modelliert). -/
-  | familienangehoeriger
+  /-- Z 5: als Familienangehöriger. `glaubhaft`: die Angehörigkeit ist vor dem Betreten glaubhaft gemacht; `wegweisung`: gegen
+      den Angehörigen wurde eine Wegweisung ausgesprochen. Ob der Besuch nur vorgeschoben ist, bleibt offen. -/
+  | familienangehoeriger (glaubhaft wegweisung : Bool)
   /-- Z 6: auf Grund einer ausdrücklichen Erlaubnis der Leitung der Unterkunft. -/
   | erlaubnis
   /-- Ein anderer Grund: die Aufzählung des Abs 3 ist mit „insbesondere“ nicht abschließend. -/
@@ -181,8 +189,10 @@ def befugt (t : Datum) (eingang : Bool) (z : Zweck) : Wertung :=
   if Datum.lt t ⟨2026, 7, 1⟩ then offen
   else if z = .behoerdeOderUnhcr then ja
   else if !eingang then nein
-  else if z = .sonstig then offen
-  else ja
+  else match z with
+    | .sonstig => offen
+    | .familienangehoeriger glaubhaft wegweisung => if wegweisung || !glaubhaft then nein else offen
+    | _ => ja
 
 /-! Sätze und Beispiele -/
 
@@ -220,10 +230,16 @@ example : unter14 ⟨2010, 6, 15⟩ ⟨2024, 6, 14⟩ = true := by decide
 example : unter14 ⟨2010, 6, 15⟩ ⟨2024, 6, 15⟩ = false := by decide
 
 /-- Beispiel: Ein Kind unter 14 Jahren in einem Wohnheim ist nicht zulässig; bei einer Pflegeperson schon. -/
-example : unterbringungPasst true nein .wohnheim = nein ∧ unterbringungPasst true nein .pflegeOderSozialpaed = ja :=
+example : unterbringungPasst true true nein .wohnheim = nein ∧ unterbringungPasst true true nein .pflegeOderSozialpaed = ja :=
   ⟨by decide, by decide⟩
 
 /-- Beispiel: Ab 14 Jahren ist eine Pflegeperson nach dem Text nicht genannt. -/
-example : unterbringungPasst false nein .pflegeOderSozialpaed = nein := by decide
+example : unterbringungPasst true false nein .pflegeOderSozialpaed = nein := by decide
+
+/-- Beispiel: Ein Erwachsener ist kein unbegleiteter Minderjähriger; § 1a gibt dafür keinen Befund (`offen`). -/
+example : unterbringungPasst false false nein .wohnheim = offen := by decide
+
+/-- Beispiel: 16 Jahre, akute Sucht: eine sozialpädagogische Einrichtung ist nur bei Eignung zulässig (`offen`). -/
+example : unterbringungPasst true false ja .pflegeOderSozialpaed = offen := by decide
 
 end AustrianLawLean.StmkGrvGDVO.Verordnung
