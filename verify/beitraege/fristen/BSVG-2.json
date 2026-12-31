@@ -1,0 +1,3 @@
+{"modul": "AustrianLawLean/Alltagsfristen/BSVG2.lean",
+ "ab_wann": {"jahresende": "Ende des Beitragsjahres", "zustellung": "Zustellung der Mahnung"},
+ "zeilen": [{"summe": "8fbf746874", "id": "bsvgOptionAntrag"}, {"summe": "52b0ca5f78", "id": "bsvgMahnungZahlen"}, {"summe": "9af1df2276", "id": "bsvgBeitraegeZurueck"}]}

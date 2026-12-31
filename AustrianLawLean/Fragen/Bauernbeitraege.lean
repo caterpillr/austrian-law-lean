@@ -47,7 +47,7 @@ open BSVG.Beitrag in
     groß genug ist?
     **Antwort:** Nein: Die Beitragsgrundlage ist mit 8 085 Euro gedeckelt (§ 23 Abs 9 lit a BSVG), daraus sind es
     höchstens 1 924,23 Euro (6,8 und 17 Prozent); am anderen Ende mindestens 131,16 Euro. Mit einem Angehörigen kommt
-    der Zusatzbeitrag nach § 24b BSVG dazu (3,4 Prozent, an der Höchstgrenze 274,89 Euro, nicht modelliert), dann
+    der Zusatzbeitrag nach § 24b BSVG dazu (3,4 Prozent, an der Höchstgrenze 274,89 Euro), dann
     kann es mehr sein. -/
 theorem frage_hoechstens :
     ∀ ew, selbst pvSelbst2026 (BSVG.Beitragsgrundlage.bgl BSVG.Beitragsgrundlage.hundertsaetze2026 ew
@@ -55,15 +55,12 @@ theorem frage_hoechstens :
   fun ew => Nat.lt_of_le_of_lt (eigenleistung2026_grenzen ew).2.1 (by decide)
 
 open BSVG.Beitrag in
-/-- **Frage:** Ich bin Bäuerin, habe das Regelpensionsalter erreicht, beziehe meine Alterspension und führe den Betrieb
-    2027 weiter (Beitragsgrundlage 4 000 Euro). Zahle ich nach dem Gesetzesbeschluss des Nationalrates vom 10. Dezember
-    2026 mehr Pensionsbeitrag selbst als nach dem Wortlaut, der heute im RIS steht?
-    **Antwort:** Ja: nach dem Wortlaut im RIS 9,36 Prozent, 374,40 Euro im Monat (§ 24 Abs 6 Z 2 BSVG ab 1. Jänner
-    2027), nach dem Beschluss (815 d.B. XXVIII. GP) 9,58 Prozent, 383,20 Euro; dafür decken die beiden Teile dann den
-    vollen Eigenanteil von 17,4 Prozent. Ob und wann der Beschluss kundgemacht wird, ist am 11. 12. 2026 offen. -/
-theorem frage_aufschub_beschluss :
-    (pvPerson2027 true 400000).selbst = 37440 ∧ (pvPerson2027Beschluss true 400000).selbst = 38320 ∧
-    (pvPerson2027 true 400000).selbst < (pvPerson2027Beschluss true 400000).selbst := by
+/-- **Frage:** Ich bin in Österreich Bäuerin, habe das Regelpensionsalter erreicht, beziehe meine Alterspension und führe
+    den Betrieb 2027 weiter (Beitragsgrundlage 4 000 Euro). Wie viel Pensionsbeitrag zahle ich selbst?
+    **Antwort:** 9,58 Prozent, das sind 383,20 Euro im Monat (§ 24 Abs 6 BSVG ab 1. Jänner 2027 in der Fassung BGBl. I
+    Nr. 146/2026). Weitere 7,82 Prozent kommen aus Mitteln der Pensionsversicherung. -/
+theorem frage_bauern_aufschub_2027 :
+    pvPerson2027 true 400000 = ⟨38320, 31280⟩ := by
   decide
 
 end AustrianLawLean.Fragen.Bauernbeitraege
