@@ -108,7 +108,7 @@ def gemeinsameTeileBarrierefrei (stichtag : Datum) (wohnungen : Nat) (verdichtet
   else if stichtag.lt beginnGemeinschaftsteile then none
   else some true
 
-/-- Anpassbare Arbeitsstätte (Abs 3): Gebäudeteile, in denen die Beschäftigung von Menschen mit Behinderungen in Betracht kommt, bei
+/-- Anpassbare Arbeitsstätte (Abs 3): Gebäudeteile, in denen die Beschäftigung von Menschen mit Beeinträchtigungen (ab 1. März 2027: Behinderungen) in Betracht kommt, bei
     Bauwerken mit Arbeitsplätzen.
     @key 20000726/p31/abs3 -/
 def anpassbareArbeitsstaette (arbeitsplaetze beschaeftigungKommtInBetracht : Bool) : Bool :=

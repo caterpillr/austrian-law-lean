@@ -58,6 +58,10 @@ die Begriffsbestimmung ‚Gebäude‘ (§ 2 Z 12) an, die hier nicht modelliert 
 
 * Z 1 bis 6, 9 bis 13, 16, 17, 19 bis 21 und 23 bis 32 (beschreibende Begriffe ohne Zahl oder Fristen; Z 27 Traufe: Messregel).
 * Der Bebauungsplan und das Mansarddach sind nur als Ausschluss der Z 8 modelliert.
+* Z 22 lit c und d (Kinderlärm, Alarmierung). Z 18: ob ein angebautes Gebäude Nebengebäude oder Zubau ist; dass es überhaupt ein
+  Gebäude ist, ist Voraussetzung.
+* § 88 Abs 5: In Flächenwidmungs- und Bebauungsplänen, die am 1. Juli 2013 schon galten, gelten für geänderte oder beseitigte
+  Begriffe die früheren Begriffsbestimmungen.
 -/
 
 -- Modultabelle: Oö. BauTG § 2 (Dachraum, Geschoßversatz, größere Renovierung, Nebengebäude, Stellplatz-Immissionen) | `betrieb_ausnahme_neu`, `renovierung_kostenausnahme`, `geschossversatz_genau`
@@ -74,13 +78,14 @@ def fassungBeginn : Datum := ⟨2021, 9, 1⟩
 def beginnBetriebsausnahme : Datum := ⟨2025, 11, 28⟩
 
 /-- Ist ein Raum über dem obersten oberirdischen Geschoß ein Dachraum (§ 2 Z 8)? `uebermauerungCm` über der Rohdeckenoberkante,
-    `oeffnungen`: Fenster oder Türen in Giebelwänden, Gaupen oder Dachflächenfenstern. Bei Mansarddach oder abweichendem
+    `ueberOberstemGeschossUmschlossen`: ein von Dachschrägen und Giebelwänden umschlossener Raum über dem obersten
+    oberirdischen Geschoß; `oeffnungen`: Fenster oder Türen in Giebelwänden, Gaupen oder Dachflächenfenstern. Bei Mansarddach oder abweichendem
     Bebauungsplan sagt die Ziffer nichts (`none`).
     @key 20000726/p2/z8 -/
-def istDachraum (stichtag : Datum) (mansarddach bebauungsplanAbweichend : Bool) (uebermauerungCm : Nat)
-    (oeffnungen : Bool) : Option Bool :=
+def istDachraum (stichtag : Datum) (mansarddach bebauungsplanAbweichend ueberOberstemGeschossUmschlossen : Bool)
+    (uebermauerungCm : Nat) (oeffnungen : Bool) : Option Bool :=
   if stichtag.lt fassungBeginn || mansarddach || bebauungsplanAbweichend then none
-  else some (decide (uebermauerungCm ≤ 120) && oeffnungen)
+  else some (ueberOberstemGeschossUmschlossen && decide (uebermauerungCm ≤ 120) && oeffnungen)
 
 /-- Zwei versetzte Gebäudeabschnitte gelten als ein Geschoß, wenn der Versatz höchstens die halbe Geschoßhöhe ist (§ 2 Z 14 Satz 2).
     @key 20000726/p2/z14 -/
@@ -176,11 +181,12 @@ example : groessereRenovierung ⟨2026, 1, 1⟩ 100 100 24_999_99 100_000_00 = s
 example : groessereRenovierung ⟨2026, 1, 1⟩ 80 100 1 100 = some false :=
   renovierung_kostenausnahme _ _ _ _ _ (by decide) (by decide) (by decide) (by decide)
 
-example : istDachraum ⟨2026, 1, 1⟩ false false 120 true = some true ∧
-    istDachraum ⟨2026, 1, 1⟩ false false 121 true = some false ∧
-    istDachraum ⟨2026, 1, 1⟩ false false 100 false = some false ∧
-    istDachraum ⟨2026, 1, 1⟩ true false 100 true = none ∧
-    istDachraum ⟨2026, 1, 1⟩ false true 100 true = none := by decide
+example : istDachraum ⟨2026, 1, 1⟩ false false true 120 true = some true ∧
+    istDachraum ⟨2026, 1, 1⟩ false false true 121 true = some false ∧
+    istDachraum ⟨2026, 1, 1⟩ false false true 100 false = some false ∧
+    istDachraum ⟨2026, 1, 1⟩ false false false 100 true = some false ∧
+    istDachraum ⟨2026, 1, 1⟩ true false true 100 true = none ∧
+    istDachraum ⟨2026, 1, 1⟩ false true true 100 true = none := by decide
 
 example : nebengebaeude 1 300 .ja false = .ja ∧ nebengebaeude 1 301 .ja false = .nein ∧
     nebengebaeude 2 250 .ja false = .nein ∧ nebengebaeude 1 250 .ja true = .nein ∧

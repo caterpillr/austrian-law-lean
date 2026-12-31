@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Oberösterreichisches Bautechnikgesetz 2013: Strafbestimmungen für Bauprodukte (§ 85)
@@ -50,6 +51,7 @@ Am 31. Dezember 2026 wurde zu § 85 **keine** eigene Abfrage durchgeführt. Kein
 namespace AustrianLawLean.OoeBauTG.Strafen
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Beginn der ältesten gelesenen Fassung. -/
 def beginn : Datum := ⟨2015, 1, 1⟩
@@ -99,7 +101,8 @@ structure Rahmen where
   ersatzWochen : Option Nat
   deriving DecidableEq, Repr
 
-/-- Der Rahmen für eine Ziffer zur Tatzeit (§ 85 Abs 3). `none`: vor 2015 oder die Ziffer gibt es dann nicht.
+/-- Der Rahmen für eine Ziffer zur Tatzeit (§ 85 Abs 3). `none`: vor 2015 oder die Ziffer gibt es dann nicht. In den älteren
+    Fassungen liegt die Z 12a innerhalb der ‚Z 6 bis 13‘.
     @key 20000726/p85/abs3 -/
 def rahmen (stichtag : Datum) (x : Ziffer) : Option Rahmen :=
   match fassung stichtag with
@@ -110,23 +113,25 @@ def rahmen (stichtag : Datum) (x : Ziffer) : Option Rahmen :=
       | .august => some ⟨250000, 5000000, some 6⟩
       | _ => match x with
         | .z n => if 6 ≤ n then some ⟨0, 5000000, some 6⟩ else some ⟨0, 3600000, none⟩
-        | .z12a => some ⟨0, 3600000, none⟩
+        | .z12a => some ⟨0, 5000000, some 6⟩
 
-/-- Liegt ein Dauerdelikt vor (§ 85 Abs 4), solange der rechtswidrige Zustand anhält?
+/-- Liegt ein Dauerdelikt vor (§ 85 Abs 4)? Seit August 2026 für alle Tatbestände, „soweit der dadurch geschaffene rechtswidrige
+    Zustand anhält“ (Eingabe `zustandHaeltAn`). Davor nennt Abs 4 die Z 6 bis 12; zu den anderen Ziffern und zur Z 12a sagt er
+    nichts (`offen`).
     @key 20000726/p85/abs4 -/
-def dauerdelikt (stichtag : Datum) (x : Ziffer) : Option Bool :=
+def dauerdelikt (stichtag : Datum) (x : Ziffer) (zustandHaeltAn : Wertung) : Wertung :=
   match fassung stichtag with
-  | none => none
+  | none => .offen
   | some f =>
-    if !enthaelt f x then none
+    if !enthaelt f x then .offen
     else match f with
-      | .august => some true
+      | .august => zustandHaeltAn
       | _ => match x with
-        | .z n => some (decide (6 ≤ n) && decide (n ≤ 12))
-        | .z12a => some false
+        | .z n => if 6 ≤ n ∧ n ≤ 12 then .ja else .offen
+        | .z12a => .offen
 
-/-- Kann Verfall ausgesprochen werden, soweit die Ziffer betroffen ist (§ 85 Abs 6)? Die weitere Bedingung (Bauprodukte sollen nicht
-    auf dem Markt bereitgestellt werden) ist Sache der Wirtschaftsakteure.
+/-- Kann Verfall ausgesprochen werden, soweit die Ziffer betroffen ist (§ 85 Abs 6)? Die weitere Bedingung (die Wirtschaftsakteurin
+    oder der Wirtschaftsakteur stellt nicht sicher, dass die Bauprodukte nicht bereitgestellt werden) ist die zweite Eingabe.
     @key 20000726/p85/abs6 -/
 def verfallMoeglich (stichtag : Datum) (x : Ziffer) (wirtschaftsakteurSicherstellt : Bool) : Option Bool :=
   match fassung stichtag with
@@ -138,7 +143,7 @@ def verfallMoeglich (stichtag : Datum) (x : Ziffer) (wirtschaftsakteurSicherstel
         | .august, .z n => decide (n = 1) || decide (n = 2) || (decide (5 ≤ n) && decide (n ≤ 14))
         | .august, .z12a => true
         | _, .z n => decide (6 ≤ n)
-        | _, .z12a => false
+        | _, .z12a => true
       some (trifft && !wirtschaftsakteurSicherstellt)
 
 /-! ## Sätze und Beispiele -/
@@ -146,24 +151,27 @@ def verfallMoeglich (stichtag : Datum) (x : Ziffer) (wirtschaftsakteurSicherstel
 /-- Befund: Der Rahmen je Fassung, an beiden Seiten der Stichtage. -/
 theorem rahmen_je_fassung :
     rahmen ⟨2026, 4, 22⟩ (.z 1) = some ⟨0, 3600000, none⟩ ∧ rahmen ⟨2026, 4, 22⟩ (.z 6) = some ⟨0, 5000000, some 6⟩ ∧
-    rahmen ⟨2026, 4, 23⟩ .z12a = some ⟨0, 3600000, none⟩ ∧ rahmen ⟨2026, 4, 22⟩ .z12a = none ∧
+    rahmen ⟨2026, 4, 23⟩ .z12a = some ⟨0, 5000000, some 6⟩ ∧ rahmen ⟨2026, 4, 22⟩ .z12a = none ∧
     rahmen ⟨2026, 7, 31⟩ (.z 1) = some ⟨0, 3600000, none⟩ ∧ rahmen ⟨2026, 8, 1⟩ (.z 1) = some ⟨250000, 5000000, some 6⟩ ∧
     rahmen ⟨2026, 7, 31⟩ (.z 14) = none ∧ rahmen ⟨2026, 8, 1⟩ (.z 16) = some ⟨250000, 5000000, some 6⟩ ∧
     rahmen ⟨2026, 8, 1⟩ (.z 17) = none ∧ rahmen ⟨2014, 12, 31⟩ (.z 1) = none ∧ rahmen ⟨2026, 8, 1⟩ (.z 0) = none := by decide
 
-/-- Seit August 2026 ist jede Übertretung nach Abs 1 Dauerdelikt (solange der Zustand anhält). -/
-theorem dauerdelikt_alle_seit_august (stichtag : Datum) (h : fassung stichtag = some .august) (x : Ziffer) (hx : enthaelt .august x = true) :
-    dauerdelikt t x = some true := by
+/-- Seit August 2026 ist jede Übertretung nach Abs 1 Dauerdelikt, soweit der Zustand anhält. -/
+theorem dauerdelikt_alle_seit_august (stichtag : Datum) (h : fassung stichtag = some .august) (x : Ziffer)
+    (hx : enthaelt .august x = true) (w : Wertung) : dauerdelikt stichtag x w = w := by
   unfold dauerdelikt
   rw [h]
   simp [hx]
 
-example : dauerdelikt ⟨2026, 8, 1⟩ (.z 3) = some true :=
-  dauerdelikt_alle_seit_august _ (by decide) _ (by decide)
+example : dauerdelikt ⟨2026, 8, 1⟩ (.z 3) .ja = .ja :=
+  dauerdelikt_alle_seit_august _ (by decide) _ (by decide) _
 
-example : dauerdelikt ⟨2026, 7, 31⟩ (.z 6) = some true ∧ dauerdelikt ⟨2026, 7, 31⟩ (.z 5) = some false ∧
-    dauerdelikt ⟨2026, 7, 31⟩ (.z 13) = some false ∧ dauerdelikt ⟨2026, 7, 31⟩ .z12a = some false ∧
-    dauerdelikt ⟨2014, 1, 1⟩ (.z 6) = none := by decide
+example : dauerdelikt ⟨2026, 8, 1⟩ (.z 3) .nein = .nein ∧ dauerdelikt ⟨2026, 7, 31⟩ (.z 6) .offen = .ja ∧
+    dauerdelikt ⟨2026, 7, 31⟩ (.z 5) .ja = .offen ∧ dauerdelikt ⟨2026, 7, 31⟩ (.z 13) .ja = .offen ∧
+    dauerdelikt ⟨2026, 7, 31⟩ .z12a .ja = .offen ∧ dauerdelikt ⟨2014, 1, 1⟩ (.z 6) .ja = .offen := by decide
+
+example : rahmen ⟨2026, 4, 23⟩ .z12a = some ⟨0, 5000000, some 6⟩ ∧ verfallMoeglich ⟨2026, 4, 23⟩ .z12a false = some true := by
+  decide
 
 /-- Befund: Für Z 3 und 4 gibt es auch heute keinen Verfall; Z 1 und 2 sind erst seit August 2026 erfasst. -/
 theorem verfall_heute :
