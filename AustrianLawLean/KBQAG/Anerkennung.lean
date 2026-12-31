@@ -41,7 +41,10 @@ Stichtag ist der Tag des Antrags.
 
 ## Rechtsprechung
 
-RECHTSPRECHUNG_K
+Abgefragt am 29. Dezember 2026 auf der Website des RIS mit dem Gesetzesnamen als Suchwort (VwGH, OGH, LVwG, VfGH, BVwG):
+zwei Treffer des LVwG Steiermark und des LVwG Tirol, nach der Kurzbeschreibung zu Schi- und Bergführern in anderen Ländern und nicht gelesen;
+sonst nichts. Nach einzelnen Paragraphen und Begriffen der hier gerechneten Regeln ist nicht gesucht. Deshalb steht hier kein
+Rechtssatz; die Lesarten sind Annahmen des Modells, keine Rechtsprechung.
 
 ## Spannungen
 
