@@ -36,7 +36,7 @@ Zitate (Wortlaut aus dem RIS-Text):
 
 ## Fassung ab 1. Jänner 2027 (LGBl. Nr. 133/2026)
 
-§ 4 (`LSB40032279`), § 8 (`LSB40032281`), Beginn nach § 57 Abs 17 (`LSB40032309`); Überblick in `SbgFischG/Novelle2027.lean`.
+§ 4 (`LSB40032279`), § 8 (`LSB40032281`), Beginn nach § 57 Abs 17 (LGBl. Nr. 133/2026, Z 30); Überblick in `SbgFischG/Novelle2027.lean`.
 § 8 verlangt neu die Bestellung binnen vier Wochen und lässt die Unwirksamerklärung nur nach einem erfolglosen Auftrag zu:
 `bestellungRechtzeitig`, `anzeigeRechtzeitig`, `auftragBewirtschafterZulaessig`, `nachweisRechtzeitig`,
 `verlaengerungZulaessig`. `unwirksamErklaerbar` ist die alte Regel und gibt ab 2027 `none`. Von § 4 ändert die Novelle keine
