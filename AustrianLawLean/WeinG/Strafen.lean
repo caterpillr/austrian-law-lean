@@ -27,8 +27,8 @@ ist unzulässig, wenn gegen sie binnen Jahresfrist keine Verfolgungshandlung vor
 
 * **Subsidiarität** ist eine Wertung (`strengereAndereStrafe`): Ob die Tat auch unter eine strengere Strafbestimmung
   fällt, prüft das Modell nicht.
-* **Verwaltungsstrafe neben Gericht (Abs 1 bis 4):** Für § 61 gilt dieselbe Subsidiarität; § 61 Abs 4 nennt nur die
-  gerichtliche Zuständigkeit.
+* **Vorrang (§ 61 Abs 1 bis 4):** Abs 1 bis 3 weichen jeder anderen Bestimmung mit strengerer Strafe, Abs 4 nur einer
+  „in die Zuständigkeit der Gerichte fallenden strafbaren Handlung“. Die Eingabe `vorrang` meint je Absatz seine Regel.
 * **Jahresfrist (Abs 5):** Beginn mit dem Abschluss der Tat wie nach § 31 Abs 1 VStG (der Text nennt keinen Beginn); die
   Rechnung ist `VStG.Verjaehrung.verfolgungsfristEnde` mit dem Kalender des Aufrufers, samt Frühjahr 2020. Die dreijährige
   Strafbarkeitsverjährung des § 31 Abs 2 VStG gilt daneben und wird hier nicht wiederholt.
@@ -39,7 +39,9 @@ ist unzulässig, wenn gegen sie binnen Jahresfrist keine Verfolgungshandlung vor
   Verbraucher abgibt“. § 11 Abs 3 regelt seit 14. Juni 2016 nur noch, ab wann die Weine zur Prüfnummer eingereicht
   werden dürfen; die frühere Fassung (`NOR40125923`) verbot die Abgabe an den Verbraucher vor dem 1. Jänner bzw. 1. Mai.
   Die Strafbestimmung wurde nicht angepasst. Ob eine frühe Abgabe noch „entgegen § 11 Abs. 3“ geschieht, ist offen:
-  Das Modell antwortet vor dem genannten Tag `offen`, ab ihm `nein`.
+  Das Modell antwortet vor dem genannten Tag `offen`, ab ihm `nein`. Gegenlesart zum `nein`: Die Ziffer verweist
+  weiter auf die frühere Regel (nur in Flaschen abgefüllter Wein; Spätlese ab 1. Jänner, sonstige Prädikatsweine samt
+  Auslese erst ab 1. Mai); dann wäre etwa eine Auslese im Februar noch zu früh abgegeben.
 * **§ 61 Abs 2 Z 7** nennt „§ 11 Abs. 1 oder 2 Z 1, 2 oder 3“, nicht § 11 Abs 2 Z 4 (keine Anreicherung), und
   § 61 Abs 2 Z 1 nimmt den Zuckerzusatz zu Prädikatswein aus. Das ist keine Lücke: Durch Anreicherung behandelte
   Prädikatsweine sind nach § 16 Abs 2 verfälschte Erzeugnisse, die nach § 18 Abs 1 Z 3 nicht in Verkehr dürfen; das ist
@@ -76,6 +78,8 @@ Zur Bestandsmeldung (§ 61 Abs 1 Z 4) siehe `WeinG.Meldungen`. Die OGH-Rechtssä
   Voraussetzungen der Urteilsveröffentlichung, § 57 Abs 5 Gewerbeentzug („kann“): nicht gerechnet.
 * §§ 58 bis 60, 62 bis 64 (Einziehung, Verwertung, Verfall, Kosten).
 * § 61 Abs 1 Z 4: siehe `WeinG.Meldungen`.
+* Die einzelnen Tatbestände des § 61 Abs 1 bis 4 (gerechnet sind nur Höchstbeträge, Abs 2 Z 7, Abs 3 Z 2 und Abs 5) und
+  § 57 Abs 1 Sätze 2 und 3 (zusätzliche Geldstrafe, Abschöpfen des Nutzens).
 
 @nicht-modelliert 20006524/p57/abs2: Geldstrafe neben strengerer Bestimmung; nur Ausgang `strengereBestimmung`
 @nicht-modelliert 20006524/p57/abs5: Entzug der Gewerbeberechtigung durch die Gewerbebehörde („kann“) und Mitteilungspflicht der Gerichte
@@ -125,28 +129,38 @@ inductive Gericht where
   | nichtGeprueft
   deriving DecidableEq, Repr
 
-/-- § 57 Abs 1 und 3: Strafrahmen für die Tat der Ziffer `ziffer` (1 bis 9).
+/-- § 57 Abs 1 und 3: Strafrahmen für die Tat der Ziffer `ziffer` (1 bis 9). `tatbestandErfuellt`: alle Merkmale der
+    Ziffer liegen vor, etwa der Täuschungszweck bei Z 3 und 4 oder die Stellung als Betriebsinhaber bei Z 5.
 
 @key 20006524/p57/abs1
 @key 20006524/p57/abs3 -/
-def gericht (tattag : Datum) (ziffer : Nat) (s : Schuld) (strengereAndereStrafe : Wertung) : Gericht :=
+def gericht (tattag : Datum) (ziffer : Nat) (s : Schuld) (tatbestandErfuellt strengereAndereStrafe : Wertung) : Gericht :=
   if Datum.lt tattag fassungBeginn || decide (ziffer < 1 ∨ 9 < ziffer) then .nichtGeprueft
   else
     let tatbestand : Option Rahmen :=
       match s with
       | .vorsatz => some ⟨some 6, 360⟩
       | .fahrlaessig => if [1, 2, 6, 7, 8, 9].contains ziffer then some ⟨none, 360⟩ else none
-    match tatbestand, strengereAndereStrafe with
-    | none, _ => .nichtNachP57
-    | some _, .ja => .strengereBestimmung
-    | some _, .offen => .offen
-    | some r, .nein => .rahmen r
+    match tatbestand, tatbestandErfuellt, strengereAndereStrafe with
+    | none, _, _ => .nichtNachP57
+    | some _, .nein, _ => .nichtNachP57
+    | some _, .offen, _ => .offen
+    | some _, .ja, .ja => .strengereBestimmung
+    | some _, .ja, .offen => .offen
+    | some r, .ja, .nein => .rahmen r
+
+/-- Fehlt ein Merkmal der Ziffer (etwa der Täuschungszweck), greift § 57 nicht; ist es offen, bleibt es offen. -/
+theorem gericht_tatbestand :
+    gericht ⟨2026, 9, 1⟩ 3 .vorsatz .nein .nein = .nichtNachP57 ∧
+    gericht ⟨2026, 9, 1⟩ 3 .vorsatz .offen .nein = .offen := by decide +kernel
 
 /-- § 57 Abs 4: Ist im Strafurteil auf die Veröffentlichung zu erkennen? `zweimalVorverurteilt`: schon zwei Mal wegen
     Taten aus derselben schädlichen Neigung; `befuerchtung`: die Befürchtung weiterer Straftaten mit nicht bloß leichten
-    Folgen.
+    Folgen. Die Funktion betrifft nur das Urteil wegen § 57; wird nach einem strengeren Gesetz verurteilt und § 57
+    deshalb nicht angewandt (Satz 2), beantwortet sie die Frage nicht.
 
-@key 20006524/p57/abs4/satz1 -/
+@key 20006524/p57/abs4/satz1
+@nicht-modelliert 20006524/p57/abs4/satz2: Veröffentlichung bei Verurteilung nach einem strengeren Strafgesetz -/
 def veroeffentlichung (zweimalVorverurteilt : Bool) (befuerchtung : Wertung) : Wertung :=
   if zweimalVorverurteilt then befuerchtung else .nein
 
@@ -172,14 +186,15 @@ def hoechstCent : Absatz → Nat
   | .abs3 => 182000
   | .abs4 => 727000
 
-/-- § 61 Abs 1 bis 4: Ist eine Geldstrafe von `cent` zulässig? `none`: nicht geprüft (vor der Fassung) oder offene bzw.
+/-- § 61 Abs 1 bis 4: Ist eine Geldstrafe von `cent` zulässig? `vorrang`: die Subsidiarität des Absatzes greift, bei Abs 1
+    bis 3 eine strengere andere Bestimmung, bei Abs 4 nur eine gerichtlich strafbare Handlung. `none`: nicht geprüft (vor der Fassung) oder offene bzw.
     zutreffende strengere Bestimmung; dann ist nicht nach § 61 zu bestrafen bzw. nicht entscheidbar.
 
 @key 20006524/p61/abs1
 @key 20006524/p61/abs3 -/
-def geldstrafeZulaessig (tattag : Datum) (a : Absatz) (strengereAndereStrafe : Wertung) (cent : Nat) : Option Bool :=
+def geldstrafeZulaessig (tattag : Datum) (a : Absatz) (vorrang : Wertung) (cent : Nat) : Option Bool :=
   if Datum.lt tattag fassungBeginn then none
-  else match strengereAndereStrafe with
+  else match vorrang with
     | .nein => some (decide (cent ≤ hoechstCent a))
     | _ => none
 
@@ -211,32 +226,33 @@ def zuFruehAbgegeben (s : Qualitaetsstufen.Stufe) (erntejahr : Nat) (tag : Datum
   (Qualitaetsstufen.einreichbar s erntejahr tag).map (fun ab => if ab then .nein else .offen)
 
 /-- § 61 Abs 5: Ist die Verfolgung am Tag `heute` unzulässig? Binnen Jahresfrist ab dem Abschluss der Tat keine
-    Verfolgungshandlung. `kal`: Kalender für das Fristende. `none`: Tat vor dem 14. Juni 2016.
+    Verfolgungshandlung. `kal`: Kalender für das Fristende; `erfolgSpaeter`: Tag eines erst später eingetretenen Erfolgs
+    (§ 31 Abs 1 VStG; `none`: keiner). `none`: Tat vor dem 14. Juni 2016.
 
 @key 20006524/p61/abs5 -/
-def verfolgungUnzulaessig (kal : Kalender) (tatende : Datum) (handlungen : List Tag) (heute : Tag) : Option Bool :=
+def verfolgungUnzulaessig (kal : Kalender) (tatende : Datum) (erfolgSpaeter : Option Datum) (handlungen : List Tag) (heute : Tag) : Option Bool :=
   if Datum.lt tatende fassungBeginn then none
   else
-    let t : VStG.Verjaehrung.Tat := ⟨tatende, none⟩
+    let t : VStG.Verjaehrung.Tat := ⟨tatende, erfolgSpaeter⟩
     some (!VStG.Verjaehrung.verfolgungszeitig (some kal) t handlungen &&
       decide (VStG.Verjaehrung.verfolgungsfristEnde (some kal) t < heute))
 
 /-- Vorsätzlich: alle neun Ziffern bis sechs Monate oder 360 Tagessätze, fahrlässig nur Z 1, 2, 6 bis 9 und nur
     Geldstrafe. -/
 theorem fahrlaessig_grenze :
-    (∀ z ∈ [1, 2, 3, 4, 5, 6, 7, 8, 9], gericht ⟨2026, 9, 1⟩ z .vorsatz .nein = .rahmen ⟨some 6, 360⟩) ∧
-    (∀ z ∈ [1, 2, 6, 7, 8, 9], gericht ⟨2026, 9, 1⟩ z .fahrlaessig .nein = .rahmen ⟨none, 360⟩) ∧
-    (∀ z ∈ [3, 4, 5], gericht ⟨2026, 9, 1⟩ z .fahrlaessig .nein = .nichtNachP57) := by decide +kernel
+    (∀ z ∈ [1, 2, 3, 4, 5, 6, 7, 8, 9], gericht ⟨2026, 9, 1⟩ z .vorsatz .ja .nein = .rahmen ⟨some 6, 360⟩) ∧
+    (∀ z ∈ [1, 2, 6, 7, 8, 9], gericht ⟨2026, 9, 1⟩ z .fahrlaessig .ja .nein = .rahmen ⟨none, 360⟩) ∧
+    (∀ z ∈ [3, 4, 5], gericht ⟨2026, 9, 1⟩ z .fahrlaessig .ja .nein = .nichtNachP57) := by decide +kernel
 
 /-- Die übrigen Ausgänge: strengere Bestimmung, offene Subsidiarität, alte Tat, Ziffer außerhalb. -/
 theorem gericht_uebrige :
-    gericht ⟨2026, 9, 1⟩ 1 .vorsatz .ja = .strengereBestimmung ∧
-    gericht ⟨2026, 9, 1⟩ 1 .vorsatz .offen = .offen ∧
-    gericht ⟨2026, 9, 1⟩ 3 .fahrlaessig .ja = .nichtNachP57 ∧
-    gericht ⟨2016, 6, 13⟩ 1 .vorsatz .nein = .nichtGeprueft ∧
-    gericht ⟨2016, 6, 14⟩ 1 .vorsatz .nein = .rahmen ⟨some 6, 360⟩ ∧
-    gericht ⟨2026, 9, 1⟩ 0 .vorsatz .nein = .nichtGeprueft ∧
-    gericht ⟨2026, 9, 1⟩ 10 .vorsatz .nein = .nichtGeprueft := by decide +kernel
+    gericht ⟨2026, 9, 1⟩ 1 .vorsatz .ja .ja = .strengereBestimmung ∧
+    gericht ⟨2026, 9, 1⟩ 1 .vorsatz .ja .offen = .offen ∧
+    gericht ⟨2026, 9, 1⟩ 3 .fahrlaessig .ja .ja = .nichtNachP57 ∧
+    gericht ⟨2016, 6, 13⟩ 1 .vorsatz .ja .nein = .nichtGeprueft ∧
+    gericht ⟨2016, 6, 14⟩ 1 .vorsatz .ja .nein = .rahmen ⟨some 6, 360⟩ ∧
+    gericht ⟨2026, 9, 1⟩ 0 .vorsatz .ja .nein = .nichtGeprueft ∧
+    gericht ⟨2026, 9, 1⟩ 10 .vorsatz .ja .nein = .nichtGeprueft := by decide +kernel
 
 /-- Veröffentlichung: nur nach zwei Vorverurteilungen und mit der Befürchtung. -/
 theorem veroeffentlichung_bedingungen :
@@ -270,10 +286,10 @@ theorem abgabe_zu_frueh :
 /-- Jahresfrist: Tat abgeschlossen am Dienstag, 1. September 2026: Verfolgungshandlung am 1. September 2027
     (Mittwoch) rechtzeitig; ohne Handlung am 1. September 2027 noch zulässig, am 2. September unzulässig. -/
 theorem weing_jahresfrist_grenze :
-    verfolgungUnzulaessig kalender2026 ⟨2026, 9, 1⟩ [] (tagNr 2027 9 1) = some false ∧
-    verfolgungUnzulaessig kalender2026 ⟨2026, 9, 1⟩ [] (tagNr 2027 9 2) = some true ∧
-    verfolgungUnzulaessig kalender2026 ⟨2026, 9, 1⟩ [tagNr 2027 9 1] (tagNr 2027 9 2) = some false ∧
-    verfolgungUnzulaessig kalender2026 ⟨2026, 9, 1⟩ [tagNr 2027 9 2] (tagNr 2027 9 3) = some true ∧
-    verfolgungUnzulaessig kalender2026 ⟨2016, 6, 13⟩ [] (tagNr 2027 9 2) = none := by decide +kernel
+    verfolgungUnzulaessig kalender2026 ⟨2026, 9, 1⟩ none [] (tagNr 2027 9 1) = some false ∧
+    verfolgungUnzulaessig kalender2026 ⟨2026, 9, 1⟩ none [] (tagNr 2027 9 2) = some true ∧
+    verfolgungUnzulaessig kalender2026 ⟨2026, 9, 1⟩ none [tagNr 2027 9 1] (tagNr 2027 9 2) = some false ∧
+    verfolgungUnzulaessig kalender2026 ⟨2026, 9, 1⟩ none [tagNr 2027 9 2] (tagNr 2027 9 3) = some true ∧
+    verfolgungUnzulaessig kalender2026 ⟨2016, 6, 13⟩ none [] (tagNr 2027 9 2) = none := by decide +kernel
 
 end AustrianLawLean.WeinG.Strafen

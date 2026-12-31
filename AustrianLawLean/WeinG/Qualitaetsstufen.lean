@@ -53,21 +53,27 @@ Strohwein oder Schilfwein ab 25° nach mindestens drei Monaten Lagerung.
   ausgelesen“ sind eine gemeinsame Eingabe `lesemerkmale` je Stufe.
 * **Flüchtige Säure:** Die Grenze von 2,4 g/l steht in Z 5 und nennt Beerenauslese, Eiswein, Ausbruch,
   Trockenbeerenauslese und Strohwein; sie ist hier für diese Stufen geprüft.
-* **Keine zusätzliche Bezeichnung** (Eiswein: Z 1 bis 5 oder 7, Strohwein: Z 1 bis 6) ist die Eingabe `zweiteStufe`.
+* **Keine zusätzliche Bezeichnung** (Eiswein: Z 1 bis 5 oder 7, Strohwein: Z 1 bis 6) wirkt in beide Richtungen; Eingabe
+  `zweiteStufe`.
+* **Erntejahr (§ 11 Abs 3):** `erntejahr` ist das Kalenderjahr der Ernte; bei einer Eisweinlese im Jänner liegt der
+  Termin damit im Jahr darauf. Gegenlesart: Jahrgang der Trauben.
 * **Prädikatswein-Alkohol:** Für Prädikatswein genügen 5,0 % vol (§ 10 Abs 1 Z 5).
 
 ## Wortlautfragen ohne eigenen Rechtssatz (nicht als Spannung geführt)
 
-* **Strohwein nach genau zwei Monaten:** Satz 2 erlaubt die Kelterung „nach mindestens zwei Monaten“ ab 30° KMW; Satz 4
-  nennt für den Verzicht auf die Bezeichnung die Lagerung „von mehr als zwei, jedoch weniger als 3 Monaten“. Für genau
-  zwei Monate und weniger als 30° (aber ab 25°) sagt Satz 4 nichts; das Modell gibt `offen`.
-* **Kellerei-Folge für ungenügende Lagerzeit:** Wein, der nicht lange genug gelagert wurde, ist kein Strohwein; ob er als
-  Qualitätswein in Verkehr darf, regelt Satz 4 nur für das Mostgewicht und die dort genannte Dauer.
+* **Strohwein und Satz 4:** Ob ein Wein, der die Lagerung oder das Mostgewicht verfehlt, als Qualitätswein in Verkehr
+  darf, regelt § 11 Abs 1 Z 7 Satz 4 nur für unter 25° KMW und für „mehr als zwei, jedoch weniger als 3 Monaten“ unter
+  30°. Für genau zwei Monate mit 25° bis unter 30° ist es kein Strohwein (Sätze 1 und 2), zum Qualitätswein sagt Satz 4
+  nichts. Dieser Rückfall ist nicht modelliert.
 
 ## Rechtsprechung
 
 Abgefragt am 31. Dezember 2026 über den Reader (Justiz, Vwgh, Vfgh, Lvwg ab 2014; Norm „WeinG 2009 § 9“, „§ 10“ und
-„§ 11“; dazu das Wort „Kabinettwein“ bei Vwgh und Lvwg): keine Entscheidung legt § 9, § 10 Abs 1 oder 5 oder § 11 aus.
+„§ 11“; dazu das Wort „Kabinettwein“ bei Vwgh und Lvwg): diese Abfragen ergaben keine
+Entscheidung dazu. Die Wortsuche „Prüfnummer Wein“ ergab aber VwGH 21. 1. 2015, 2013/10/0090: Die Abweisung von Anträgen
+auf Prüfnummer, weil die Proben nach der sensorischen Prüfung § 10 Abs 1 Z 4 nicht entsprachen, blieb bestehen; die
+Fehlerbeschreibungen der Koster sind sachverständige Beschreibungen, keine rechtliche Beurteilung (Fassung BGBl. I
+Nr. 111/2010). Das Modell führt die Eigenart als Eingabe.
 Die Treffer beim VfGH (V 56/2024, G 161/2026) betreffen eine Verordnung zur Bezeichnung bzw. § 34 Abs 1. Ältere
 Rechtssätze zum Weingesetz 1961 und 1985 werden nicht auf die heutige Fassung übertragen.
 
@@ -83,9 +89,14 @@ Rechtssätze zum Weingesetz 1961 und 1985 werden nicht auf die heutige Fassung �
 * § 9 Abs 2 bis 6 (Begriff, Herkunftsregionen, Schriftgröße, Kontrolle, Verordnungen), § 10 Abs 2 bis 4 und 6 bis 10
   (Begriff, Prüfnummer siehe `WeinG.Pruefnummer`, Verordnungen, DAC, kleinere Einheiten, Behörden).
 * § 8 (Wein ohne geschützte Angabe): nicht modelliert.
+* § 11 Abs 1: „Ruster Ausbruch“ und das Verbot der Bezeichnung „Ausbruch“ bei anderen Weinen (Z 5), die
+  Verschnittverbote (Z 6 und 7) und der Rückfall auf Qualitätswein beim Strohwein (Z 7 Satz 4).
 * Die Grenzen der Behandlung, die neben den Bezeichnungsbedingungen gelten (§ 2 Abs 2): nach Anreicherung höchstens
   18 g/l Restzucker bei Qualitätswein und Landwein (§ 4 Abs 1), Süßung bis höchstens 15 g/l (§ 5 Abs 1), keine
-  Anreicherung bei Kabinett und Prädikatswein (§ 4 Abs 3). `erfuellt` heißt nur: die Bedingungen der §§ 9 bis 11.
+  Anreicherung bei Kabinett und Prädikatswein (§ 4 Abs 3). Ebenso nicht geprüft: die Gesamtalkoholgrenzen nach
+  Anreicherung (§ 4 Abs 2), höchstens 15 % vol Gesamtalkohol bei nicht angereichertem Wein und Landwein (§ 7 Abs 3
+  letzter Satz) und das Verbot von Dimethyldicarbonat und von mehr als 15 mg/l Sorbinsäure bei Qualitätswein und
+  Landwein (§ 3 Abs 1). `erfuellt` heißt nur: die hier gerechneten Bedingungen der §§ 9 bis 11.
 * § 11 Abs 4 (Nachschau in Weingärten) und § 12 siehe `WeinG.Lese`.
 * EU-Recht, auf das die Bestimmungen verweisen.
 
@@ -273,8 +284,8 @@ structure Praedikat where
   lesemerkmale : Wertung
   /-- Flüchtige Säure in Zehntel g/l. -/
   fluechtigeSaeure : Nat
-  /-- Es ist eine weitere Prädikatsbezeichnung angegeben (bei Eiswein und Strohwein verboten). -/
-  zweiteStufe : Bool
+  /-- Eine weitere angegebene Prädikatsbezeichnung (`none`: keine); neben oder als Eiswein und Strohwein verboten. -/
+  zweiteStufe : Option Stufe
   /-- Lagerung beim Strohwein; bei anderen Stufen nicht gelesen. -/
   lagerung : Lagerung
 
@@ -288,7 +299,9 @@ def stufeErfuellt (stichtag : Datum) (kmw : Nat) (p : Praedikat) : Pruefung :=
       | .strohwein => strohweinReif p.lagerung kmw
       | s => decide (mindestKmw s ≤ kmw)
     let sauerOk := !fluechtigBegrenzt p.stufe || decide (p.fluechtigeSaeure ≤ 24)
-    let zweitOk := !p.zweiteStufe || (p.stufe != .eiswein && p.stufe != .strohwein)
+    let zweitOk := match p.zweiteStufe with
+      | none => true
+      | some z => z == p.stufe || (p.stufe != .eiswein && p.stufe != .strohwein && z != .eiswein && z != .strohwein)
     bewerte (kmwOk && sauerOk && zweitOk) [p.lesemerkmale]
 
 /-- Weitere Voraussetzungen des § 11 Abs 2 Z 2 bis 4. -/
@@ -302,18 +315,18 @@ structure Verkehr where
   /-- Eine Anreicherung hat stattgefunden. -/
   angereichert : Bool
 
-/-- § 11 Abs 2: Darf Qualitätswein als Prädikatswein oder unter der Bezeichnung der Stufe in Verkehr? Voraussetzung sind
-    die Merkmale der Stufe (Abs 1) und Z 2 bis 4.
+/-- § 11 Abs 2: Darf Qualitätswein als Prädikatswein oder unter der Bezeichnung der Stufe in Verkehr? Vorausgesetzt sind
+    Qualitätswein (§ 10 Abs 1, ab 5,0 % vol), die Merkmale der Stufe (Abs 1) und Abs 2 Z 2 bis 4.
 
 @key 20006524/p11/abs2 -/
-def praedikatImVerkehr (stichtag : Datum) (kmw : Nat) (p : Praedikat) (v : Verkehr) : Pruefung :=
-  match stufeErfuellt stichtag kmw p with
-  | .nichtGeprueft => .nichtGeprueft
-  | .nichtErfuellt => .nichtErfuellt
-  | r =>
+def praedikatImVerkehr (stichtag : Datum) (w : Wein) (p : Praedikat) (v : Verkehr) : Pruefung :=
+  match qualitaetswein stichtag true w, stufeErfuellt stichtag w.kmw p with
+  | .nichtGeprueft, _ | _, .nichtGeprueft => .nichtGeprueft
+  | .nichtErfuellt, _ | _, .nichtErfuellt => .nichtErfuellt
+  | q, r =>
     if !v.mostwaeger || v.gesuesst || v.angereichert || v.restsuesseNurDurchUnterbrechung == .nein then .nichtErfuellt
-    else if v.restsuesseNurDurchUnterbrechung == .offen then .offen
-    else r
+    else if q == .offen || r == .offen || v.restsuesseNurDurchUnterbrechung == .offen then .offen
+    else .erfuellt
 
 /-- § 11 Abs 3: frühester Tag, an dem zur Erlangung der staatlichen Prüfnummer eingereicht werden darf.
 
@@ -335,7 +348,7 @@ def musterWein : Wein :=
 
 /-- Muster: die Angaben eines Prädikatsweins der Stufe `s`. -/
 def musterPraedikat (s : Stufe) : Praedikat :=
-  { stufe := s, lesemerkmale := .ja, fluechtigeSaeure := 10, zweiteStufe := false, lagerung := .abDrei }
+  { stufe := s, lesemerkmale := .ja, fluechtigeSaeure := 10, zweiteStufe := none, lagerung := .abDrei }
 
 /-- Landwein: 14,0° KMW, 8,5 % vol und 4,0 g/l Säure reichen; ein Zehntel weniger bei jeder der drei Größen nicht. -/
 theorem landwein_grenzen :
@@ -391,9 +404,10 @@ theorem fluechtige_saeure_grenze :
 
 /-- Eiswein und Strohwein dürfen keine weitere Prädikatsbezeichnung tragen (§ 11 Abs 1 Z 6 und 7). -/
 theorem keine_zweite_bezeichnung :
-    stufeErfuellt ⟨2026, 9, 1⟩ 260 { musterPraedikat .eiswein with zweiteStufe := true } = .nichtErfuellt ∧
-    stufeErfuellt ⟨2026, 9, 1⟩ 260 { musterPraedikat .strohwein with zweiteStufe := true } = .nichtErfuellt ∧
-    stufeErfuellt ⟨2026, 9, 1⟩ 260 { musterPraedikat .beerenauslese with zweiteStufe := true } = .erfuellt := by
+    stufeErfuellt ⟨2026, 9, 1⟩ 260 { musterPraedikat .eiswein with zweiteStufe := some .auslese } = .nichtErfuellt ∧
+    stufeErfuellt ⟨2026, 9, 1⟩ 260 { musterPraedikat .strohwein with zweiteStufe := some .spaetlese } = .nichtErfuellt ∧
+    stufeErfuellt ⟨2026, 9, 1⟩ 260 { musterPraedikat .beerenauslese with zweiteStufe := some .spaetlese } = .erfuellt ∧
+    stufeErfuellt ⟨2026, 9, 1⟩ 260 { musterPraedikat .beerenauslese with zweiteStufe := some .eiswein } = .nichtErfuellt := by
   decide +kernel
 
 /-- Strohwein: Lagerung ab 1. November 2025: die Kelterung am 1. Februar 2026 sind drei Monate, am 31. Jänner 2026 noch
@@ -409,13 +423,15 @@ theorem strohwein_lagerung :
 
 /-- § 11 Abs 2: Ohne Mostwäger-Bestätigung, mit Süßung oder Anreicherung kein Prädikatswein. -/
 theorem praedikat_verkehr_bedingungen :
-    praedikatImVerkehr ⟨2026, 9, 1⟩ 200 (musterPraedikat .spaetlese) ⟨true, false, .ja, false⟩ = .erfuellt ∧
-    praedikatImVerkehr ⟨2026, 9, 1⟩ 200 (musterPraedikat .spaetlese) ⟨false, false, .ja, false⟩ = .nichtErfuellt ∧
-    praedikatImVerkehr ⟨2026, 9, 1⟩ 200 (musterPraedikat .spaetlese) ⟨true, true, .ja, false⟩ = .nichtErfuellt ∧
-    praedikatImVerkehr ⟨2026, 9, 1⟩ 200 (musterPraedikat .spaetlese) ⟨true, false, .ja, true⟩ = .nichtErfuellt ∧
-    praedikatImVerkehr ⟨2026, 9, 1⟩ 200 (musterPraedikat .spaetlese) ⟨true, false, .offen, false⟩ = .offen ∧
-    praedikatImVerkehr ⟨2026, 9, 1⟩ 200 (musterPraedikat .spaetlese) ⟨true, false, .nein, false⟩ = .nichtErfuellt ∧
-    praedikatImVerkehr ⟨2026, 9, 1⟩ 189 (musterPraedikat .spaetlese) ⟨true, false, .offen, false⟩ = .nichtErfuellt := by
+    praedikatImVerkehr ⟨2026, 9, 1⟩ musterWein (musterPraedikat .spaetlese) ⟨true, false, .ja, false⟩ = .erfuellt ∧
+    praedikatImVerkehr ⟨2026, 9, 1⟩ musterWein (musterPraedikat .spaetlese) ⟨false, false, .ja, false⟩ = .nichtErfuellt ∧
+    praedikatImVerkehr ⟨2026, 9, 1⟩ musterWein (musterPraedikat .spaetlese) ⟨true, true, .ja, false⟩ = .nichtErfuellt ∧
+    praedikatImVerkehr ⟨2026, 9, 1⟩ musterWein (musterPraedikat .spaetlese) ⟨true, false, .ja, true⟩ = .nichtErfuellt ∧
+    praedikatImVerkehr ⟨2026, 9, 1⟩ musterWein (musterPraedikat .spaetlese) ⟨true, false, .offen, false⟩ = .offen ∧
+    praedikatImVerkehr ⟨2026, 9, 1⟩ musterWein (musterPraedikat .spaetlese) ⟨true, false, .nein, false⟩ = .nichtErfuellt ∧
+    praedikatImVerkehr ⟨2026, 9, 1⟩ { musterWein with kmw := 189 } (musterPraedikat .spaetlese) ⟨true, false, .offen, false⟩ = .nichtErfuellt ∧
+    praedikatImVerkehr ⟨2026, 9, 1⟩ { musterWein with saeure := 39 } (musterPraedikat .spaetlese) ⟨true, false, .ja, false⟩ = .nichtErfuellt ∧
+    praedikatImVerkehr ⟨2026, 9, 1⟩ { musterWein with fehlerfrei := .offen } (musterPraedikat .spaetlese) ⟨true, false, .ja, false⟩ = .offen := by
   decide +kernel
 
 /-- § 11 Abs 3: Spätlese und Auslese ab 1. Jänner, die übrigen Stufen ab 1. April des Folgejahres. -/
@@ -434,7 +450,7 @@ theorem weing_einreichung_grenzen :
 theorem weing_vor_fassungsbeginn (w : Wein) (k : KabinettAngaben) (kmw : Nat) (p : Praedikat) (v : Verkehr) (b : Bool) :
     landwein ⟨2016, 6, 13⟩ w = .nichtGeprueft ∧ qualitaetswein ⟨2016, 6, 13⟩ b w = .nichtGeprueft ∧
     kabinett ⟨2016, 6, 13⟩ w k = .nichtGeprueft ∧ stufeErfuellt ⟨2016, 6, 13⟩ kmw p = .nichtGeprueft ∧
-    praedikatImVerkehr ⟨2016, 6, 13⟩ kmw p v = .nichtGeprueft := by
+    praedikatImVerkehr ⟨2016, 6, 13⟩ w p v = .nichtGeprueft := by
   have h : Datum.lt ⟨2016, 6, 13⟩ fassungBeginn = true := by decide
   simp [landwein, qualitaetswein, kabinett, stufeErfuellt, praedikatImVerkehr, h]
 

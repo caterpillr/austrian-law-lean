@@ -37,6 +37,8 @@ vorhergehenden Jahr „trotz zweimaliger Mahnung nicht entrichtet worden ist“.
 * **Uhrzeiten** sind Minuten seit Mitternacht (9 Uhr = 540, 19 Uhr = 1140, 21 Uhr = 1260). „Bis 9 Uhr“ schließt 9:00 ein.
 * **Lesetermin:** Bestimmt ein Landesgesetz einen Termin, darf die Meldung nicht vor diesem Tag liegen; das Modell
   vergleicht den Tag, die Uhrzeit ist `bis 9 Uhr` des Lesetags. Der Text nennt für die Meldung nur den Lesetag.
+* **Verständigung am Vortag (Abs 4):** Nur eine Meldung am Vortag bis 19 Uhr gilt als fristgerecht; eine frühere ist
+  `nichtFristgerecht` (Wortlaut „am Tage vor der Lese“). Gegenlesart: „spätestens“ am Vortag.
 * **Vorführung:** Ob der Betrieb in einer Vorführgemeinde liegt, ist eine Eingabe (Verordnung nach Abs 8).
 
 ## Rechtsprechung
@@ -105,15 +107,24 @@ def vollernterMeldung (lesetag meldetag : Datum) (vollernter : Bool) (beginnMinu
   else if meldetag = Datum.vortag lesetag ∧ minute ≤ 1140 then .rechtzeitig
   else .nichtFristgerecht
 
-/-- § 12 Abs 5: Kann das Lesegut am Lesetag um `minute` in loser Schüttung vorgeführt werden? `keinePflicht`: Betrieb
-    außerhalb einer Vorführgemeinde (dort genügt es, die Kontrolle zu ermöglichen).
+/-- § 12 Abs 5: Ist die Vorführung in loser Schüttung um `minute` fristgerecht? `keinePflicht`: keine Pflicht, in loser
+    Schüttung vorzuführen, nämlich außerhalb einer Vorführgemeinde (dort ist die Kontrolle zu ermöglichen) oder bei
+    Spätlesetrauben aus Traubenvollerntern (Satz 3; ob sie anders vorzuführen sind, sagt die Funktion nicht).
 
-@key 20006524/p12/abs5/satz1 -/
-def vorfuehrung (lesetag vorfuehrtag : Datum) (inVorfuehrgemeinde : Bool) (minute : Nat) : Meldung :=
+@key 20006524/p12/abs5/satz1
+@key 20006524/p12/abs5/satz3
+@nicht-modelliert 20006524/p12/abs5/satz2: außerhalb der Vorführgemeinde Kontrolle ermöglichen, ohne Zeitfenster
+@nicht-modelliert 20006524/p12/abs5/satz4: Kontrolle der Vollernterlese im Weingarten
+@nicht-modelliert 20006524/p12/abs5/satz5: Kostenersatz an den Bund -/
+def vorfuehrung (lesetag vorfuehrtag : Datum) (inVorfuehrgemeinde spaetleseAusVollernter : Bool) (minute : Nat) : Meldung :=
   if Datum.lt lesetag fassungBeginn then .nichtGeprueft
-  else if !inVorfuehrgemeinde then .keinePflicht
+  else if !inVorfuehrgemeinde || spaetleseAusVollernter then .keinePflicht
   else if vorfuehrtag = lesetag ∧ 540 ≤ minute ∧ minute ≤ 1260 then .rechtzeitig
   else .nichtFristgerecht
+
+/-- Spätlesetrauben aus dem Vollernter müssen nicht lose vorgeführt werden (§ 12 Abs 5 Satz 3). -/
+theorem vorfuehrung_spaetlese_vollernter :
+    vorfuehrung ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ true true 1300 = .keinePflicht := by decide +kernel
 
 /-- § 12 Abs 6 Satz 2: Ist die Mostwäger-Bestätigung unzulässig? `vorjahrBezahlt`: Abgabe des Vorjahres entrichtet;
     `mahnungen`: Zahl der Mahnungen.
@@ -147,13 +158,13 @@ theorem vollernter_grenze :
 
 /-- Vorführung nur von 9:00 bis 21:00 am Lesetag, und nur in einer Vorführgemeinde. -/
 theorem vorfuehrung_grenzen :
-    vorfuehrung ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ true 540 = .rechtzeitig ∧
-    vorfuehrung ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ true 1260 = .rechtzeitig ∧
-    vorfuehrung ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ true 539 = .nichtFristgerecht ∧
-    vorfuehrung ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ true 1261 = .nichtFristgerecht ∧
-    vorfuehrung ⟨2026, 9, 1⟩ ⟨2026, 9, 2⟩ true 600 = .nichtFristgerecht ∧
-    vorfuehrung ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ false 600 = .keinePflicht ∧
-    vorfuehrung ⟨2009, 11, 17⟩ ⟨2009, 11, 17⟩ true 600 = .nichtGeprueft := by decide +kernel
+    vorfuehrung ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ true false 540 = .rechtzeitig ∧
+    vorfuehrung ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ true false 1260 = .rechtzeitig ∧
+    vorfuehrung ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ true false 539 = .nichtFristgerecht ∧
+    vorfuehrung ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ true false 1261 = .nichtFristgerecht ∧
+    vorfuehrung ⟨2026, 9, 1⟩ ⟨2026, 9, 2⟩ true false 600 = .nichtFristgerecht ∧
+    vorfuehrung ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ false false 600 = .keinePflicht ∧
+    vorfuehrung ⟨2009, 11, 17⟩ ⟨2009, 11, 17⟩ true false 600 = .nichtGeprueft := by decide +kernel
 
 /-- Mostwäger-Bestätigung: erst nach zwei Mahnungen unzulässig; Mindestabgabe fünf Euro. -/
 theorem abgabe_grenzen :

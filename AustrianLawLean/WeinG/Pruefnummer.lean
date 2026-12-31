@@ -40,6 +40,7 @@ Prüfnummer erteilt wird.“
   Frist steht die Einreichung nicht entgegen. Ein Fristende an einem Samstag, Sonntag oder Feiertag rückt auf den
   nächsten Werktag (Lesart: § 33 Abs 2 AVG bzw. Art 5 EuFrÜb); wo beide Regeln auseinandergehen, bleibt es offen.
   Berührt die Frist den Zeitraum 22. März bis 30. April 2020, ist der Zusatzzeitraum offen (COVID-19-VwBG).
+  Gegenlesart zur Sperre: „solange … noch nicht entrichtet“ sperrt schon während der vier Wochen.
 * **Fünf Wochen (Abs 7):** Sie beginnen mit dem Einlangen des Antrags (der Text nennt keinen Beginn). Die Verschiebung an
   freien Tagen ist offen; das Frühjahr 2020 (§ 2 COVID-19-VwBG) wird wie bei anderen Behördenfristen berücksichtigt.
 * **Zwei Jahre (Abs 10):** Die Sperre besteht bis einschließlich desselben Tages zwei Jahre nach der Zustellung
@@ -51,21 +52,26 @@ Prüfnummer erteilt wird.“
 ## Rechtsprechung
 
 Abgefragt am 31. Dezember 2026 über den Reader (Norm „WeinG 2009 § 25“ bei Justiz, Vwgh, Vfgh und Lvwg): keine Treffer.
-Die VwGH-Treffer zum Wort „Prüfnummer“ betreffen die Weingesetze 1985 und 1999 oder andere Fragen und werden nicht
-übertragen.
+Unter den Treffern zum Wort „Prüfnummer“ betrifft VwGH 21. 1. 2015, 2013/10/0090, das heutige Gesetz (§ 25 Abs 1
+mit § 10 Abs 1 Z 4, Fassung BGBl. I Nr. 111/2010): Die Abweisung von Anträgen auf Prüfnummer nach negativer sensorischer
+Prüfung blieb bestehen; zu den hier gerechneten Absätzen sagt das Erkenntnis nichts. Die übrigen gesichteten Treffer
+ergingen zu den Weingesetzen 1985 und 1999 oder zu anderen Fragen; nicht alle Treffer sind gelesen.
 
 ## Befunde
 
 * Die Sperre für die Einreichung beginnt erst nach den vier Wochen (Satz `entgelt_sperre_grenze`).
 * Zwei Jahre nach der Zustellung des Entziehungsbescheids ist am Jahrestag noch gesperrt, am Tag danach nicht
   (Satz `versagung_zwei_jahre`).
-* Mehr als fünf oder mehr als 20 000 Liter: der Tarif muss nichts Kostenloses vorsehen (Satz `kostenlos_grenzen`).
+* Für eine sechste Untersuchung oder eine mit mehr als 20 000 Litern muss der Tarif nichts Kostenloses vorsehen; die
+  ersten fünf bleiben davon unberührt (Satz `kostenlos_grenzen`).
 
 ## Nicht modelliert
 
 * Abs 1 bis 3, 5, 6, 8, 11, 13 bis 16 (Untersuchung, Verzeichnis, Veränderungsverbot, Verwendung, Proben, Befreiung von
   Bundesverwaltungsabgaben, Nachbehandlung), die Angaben im Antrag (Abs 4 Satz 1) und der Sitz in der EU (Abs 4).
 * Die Höhe des Tarifs (Verordnung).
+* Die Sperre nach wiederholt verletzter Meldepflicht (§ 29 Abs 1: kein Antrag für die Ernte des betroffenen Jahrgangs)
+  steht in `WeinG.Meldungen`; `einreichungGesperrt` prüft nur das Entgelt nach § 25 Abs 4.
 
 @nicht-modelliert 20006524/p25/abs1: Untersuchungsverfahren und Erteilungsvoraussetzung (keine Verdachtslage)
 @nicht-modelliert 20006524/p25/abs2: Bekanntgabe der Nummer bei Einreichung
@@ -140,6 +146,7 @@ def zuEntziehen (g : Entziehungsgruende) : Wertung :=
 def weitereVersagen (entzogen : Bool) (gerichtlichStrafbar : Wertung) (zustellung tag : Datum) : Wertung :=
   if Datum.lt zustellung fassungBeginn then .offen
   else if !entzogen then .nein
+  else if Datum.lt tag zustellung then .offen
   else if Datum.lt (Datum.plusJahre zustellung 2) tag then .nein
   else gerichtlichStrafbar
 
@@ -188,7 +195,8 @@ theorem versagung_zwei_jahre :
     weitereVersagen true .ja ⟨2025, 3, 15⟩ ⟨2027, 3, 16⟩ = .nein ∧
     weitereVersagen true .nein ⟨2025, 3, 15⟩ ⟨2026, 3, 15⟩ = .nein ∧
     weitereVersagen false .ja ⟨2025, 3, 15⟩ ⟨2026, 3, 15⟩ = .nein ∧
-    weitereVersagen true .offen ⟨2025, 3, 15⟩ ⟨2026, 3, 15⟩ = .offen := by decide +kernel
+    weitereVersagen true .offen ⟨2025, 3, 15⟩ ⟨2026, 3, 15⟩ = .offen ∧
+    weitereVersagen true .ja ⟨2025, 3, 15⟩ ⟨2025, 3, 14⟩ = .offen := by decide +kernel
 
 /-- Die Grenzen der kostenlosen Untersuchungen: fünf und 20 000 Liter, nur mit Erteilung und Sitz in Österreich. -/
 theorem kostenlos_grenzen :

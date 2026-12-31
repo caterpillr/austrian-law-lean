@@ -46,7 +46,7 @@ theorem frage_neue_pruefnummer :
 
 /-- **Frage:** Sie haben in Österreich als Betrieb mit Sitz im Inland heuer schon fünf Weine zur Prüfnummer
     untersuchen lassen. Muss die sechste Untersuchung kostenlos sein?
-    **Antwort:** Nein. Der Tarif muss höchstens fünf Untersuchungen je Betrieb und Jahr kostenlos stellen, mit zusammen
+    **Antwort:** Nein. Der Tarif muss nur bis zu fünf Untersuchungen je Betrieb und Jahr kostenlos stellen, mit zusammen
     höchstens 20 000 Litern (§ 25 Abs 12 Weingesetz 2009). -/
 theorem frage_sechste_untersuchung :
     Pruefnummer.tarifMussKostenlosSein true true 5 5000 100 = .nein := by decide
@@ -57,18 +57,18 @@ theorem frage_sechste_untersuchung :
 theorem frage_absicht_zu_spaet :
     Lese.absichtsmeldung ⟨2026, 9, 1⟩ ⟨2026, 9, 1⟩ 570 none = .nichtFristgerecht := by decide +kernel
 
-/-- **Frage:** Ihnen wird in Österreich eine Verwaltungsübertretung nach dem Weingesetz vorgeworfen, die Sie vor mehr als
-    einem Jahr beendet haben, und bisher ist nichts gegen Sie geschehen. Kann man Sie noch verfolgen?
+/-- **Frage:** Sie haben in Österreich eine Verwaltungsübertretung nach dem Weingesetz am 2. März 2026 beendet, und bis
+    30. März 2027 ist nichts gegen Sie geschehen. Kann man Sie noch verfolgen?
     **Antwort:** Nein. Ohne Verfolgungshandlung binnen Jahresfrist ist die Verfolgung unzulässig (§ 61 Abs 5
-    Weingesetz 2009). -/
+    Weingesetz 2009). Das gilt, wenn kein Erfolg der Tat erst später eingetreten ist. -/
 theorem frage_verfolgung_verjaehrt :
-    Strafen.verfolgungUnzulaessig kalender2026 ⟨2026, 3, 2⟩ [] (tagNr 2027 3 30) = some true := by decide +kernel
+    Strafen.verfolgungUnzulaessig kalender2026 ⟨2026, 3, 2⟩ none [] (tagNr 2027 3 30) = some true := by decide +kernel
 
 /-- **Frage:** Sie verwenden in Österreich fahrlässig eine staatliche Prüfnummer unbefugt. Droht Ihnen dafür eine
     gerichtliche Strafe nach § 57 Weingesetz 2009?
     **Antwort:** Nein. Nach § 57 ist diese Tat nur bei Vorsatz und Täuschungszweck gerichtlich strafbar; eine
     Verwaltungsstrafe nach § 61 Abs 3 kommt in Betracht (§ 57 Abs 1 Z 3 und Abs 3 Weingesetz 2009). -/
 theorem frage_pruefnummer_fahrlaessig :
-    Strafen.gericht ⟨2026, 9, 1⟩ 3 .fahrlaessig .nein = .nichtNachP57 := by decide +kernel
+    Strafen.gericht ⟨2026, 9, 1⟩ 3 .fahrlaessig .ja .nein = .nichtNachP57 := by decide +kernel
 
 end AustrianLawLean.Fragen.WeinStufen
