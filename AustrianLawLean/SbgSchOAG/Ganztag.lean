@@ -147,12 +147,13 @@ def tagesbetreuung (stichtag : Datum) (sonderschule sonstKeine uebergreifend : B
 /-- § 27 Abs 2 Satz 3: eine Schule kann als schulübergreifende ganztägige Schule geführt werden, wenn in mehreren benachbarten
 Schulen zusammen die Zahl 15, im Ausnahmefall des Abs 4 Satz 1 die Zahl 12 erreicht wird und kein anderes Angebot besteht.
 `anmeldungenJeSchule` sind die Anmeldungen der benachbarten Schulen. Das Ergebnis `true` sagt nur, dass diese Voraussetzungen erfüllt
-sind (notwendig für das ‚kann‘). Ob dafür die Zahl auch an drei Tagen erreicht sein muss (Abs 4 Satz 3), ist nicht abgebildet: Die
+sind (notwendig für das ‚kann‘). `none`: Stichtag vor der Fassung. Ob dafür die Zahl auch an drei Tagen erreicht sein muss (Abs 4 Satz 3), ist nicht abgebildet: Die
 Eingaben sind die maßgeblichen Zahlen je Schule.
     @key p27/abs2/satz3 -/
-def uebergreifendErfordernisse (ausnahmefall : Bool) (anmeldungenJeSchule : List Nat) (anderesAngebot : Bool) : Bool :=
-  decide (2 ≤ anmeldungenJeSchule.length) && decide ((if ausnahmefall then 12 else 15) ≤ anmeldungenJeSchule.sum)
-    && !anderesAngebot
+def uebergreifendErfordernisse (stichtag : Datum) (ausnahmefall : Bool) (anmeldungenJeSchule : List Nat)
+    (anderesAngebot : Bool) : Option Bool :=
+  if !Datum.le fassung27 stichtag then none else some (decide (2 ≤ anmeldungenJeSchule.length) && decide ((if ausnahmefall then 12 else 15) ≤ anmeldungenJeSchule.sum)
+    && !anderesAngebot)
 
 /-- Die Angaben zur verschränkten Abfolge nach § 27 Abs 3 für eine Klasse und ein Schuljahr. -/
 structure Verschraenkt where
@@ -233,15 +234,18 @@ def foerderung (stichtag : Datum) (schueler : Nat) : Option Foerderung :=
   else some (if 8 ≤ schueler then .einzurichten else .integrativ)
 
 /-- § 24 Abs 2 Satz 2: eine Deutschförderklasse dauert ein Semester und ist höchstens vier Mal zu besuchen. `bisher` zählt die
-bereits besuchten Semester; `false` heißt: kein weiterer Besuch.
+bereits besuchten Semester; `false` heißt: kein weiterer Besuch. `none`: Stichtag vor der Fassung.
     @key p24/abs2/satz2 -/
-def weiteresKlassenSemester (bisher : Nat) : Bool := decide (bisher < 4)
+def weiteresKlassenSemester (stichtag : Datum) (bisher : Nat) : Option Bool :=
+  if !Datum.le fassung24 stichtag then none else some (decide (bisher < 4))
 
 /-- § 24 Abs 3 Satz 2: ein Deutschförderkurs dauert ein oder höchstens zwei Unterrichtsjahre (zwei bis vier Semester); nach Erreichen der
-Sprachkompetenz (`kompetenzErreicht`) kann er auch nach kürzerer Dauer beendet werden. Gemeint ist die Dauer eines beendeten Kurses.
+Sprachkompetenz (`kompetenzErreicht`) kann er auch nach kürzerer Dauer beendet werden. Gemeint ist die Dauer eines beendeten Kurses. `none`: Stichtag vor der
+Fassung.
     @key p24/abs3/satz2 -/
-def kursDauerZulaessig (semester : Nat) (kompetenzErreicht : Bool) : Bool :=
-  decide (semester ≤ 4) && (kompetenzErreicht || decide (2 ≤ semester))
+def kursDauerZulaessig (stichtag : Datum) (semester : Nat) (kompetenzErreicht : Bool) : Option Bool :=
+  if !Datum.le fassung24 stichtag then none
+  else some (decide (semester ≤ 4) && (kompetenzErreicht || decide (2 ≤ semester)))
 
 /-- § 25 Satz 2: die Bildungsdirektion darf die Zustimmung zur Sommerschule nur erteilen, wenn zumindest sechs Schüler bis zum Ende
 des Unterrichtsjahres angemeldet sind. `nein` darunter, sonst `offen` (der Text sagt ‚darf nur‘; die Zustimmung selbst und die des
@@ -310,9 +314,13 @@ example : tagesbetreuung ⟨2026, 9, 1⟩ false false false [] false = none := b
 
 /-- Die Zahlen der benachbarten Schulen werden zusammengezählt; 14 genügen nur im Ausnahmefall. -/
 theorem uebergreifend_grenzen :
-    uebergreifendErfordernisse false [8, 7] false = true ∧ uebergreifendErfordernisse false [7, 7] false = false
-      ∧ uebergreifendErfordernisse true [6, 6] false = true ∧ uebergreifendErfordernisse true [6, 5] false = false
-      ∧ uebergreifendErfordernisse false [15] false = false ∧ uebergreifendErfordernisse false [8, 7] true = false := by decide
+    uebergreifendErfordernisse ⟨2026, 9, 1⟩ false [8, 7] false = some true
+      ∧ uebergreifendErfordernisse ⟨2026, 9, 1⟩ false [7, 7] false = some false
+      ∧ uebergreifendErfordernisse ⟨2026, 9, 1⟩ true [6, 6] false = some true
+      ∧ uebergreifendErfordernisse ⟨2026, 9, 1⟩ true [6, 5] false = some false
+      ∧ uebergreifendErfordernisse ⟨2026, 9, 1⟩ false [15] false = some false
+      ∧ uebergreifendErfordernisse ⟨2026, 9, 1⟩ false [8, 7] true = some false
+      ∧ uebergreifendErfordernisse ⟨2018, 12, 31⟩ false [8, 7] false = none := by decide +kernel
 
 /-- Muster: Klasse mit `n` Kindern, alle ganzwöchig angemeldet, `z` Zustimmungen, drei Lehrer, zwei davon zustimmend. -/
 def musterKlasse (n z : Nat) : Verschraenkt :=
@@ -371,9 +379,12 @@ theorem sbgschoag_foerderung_grenze :
     foerderung ⟨2026, 9, 1⟩ 8 = some .einzurichten ∧ foerderung ⟨2026, 9, 1⟩ 7 = some .integrativ
       ∧ foerderung ⟨2018, 8, 31⟩ 8 = none ∧ foerderung ⟨2018, 9, 1⟩ 8 = some .einzurichten := by decide +kernel
 
-example : weiteresKlassenSemester 3 = true ∧ weiteresKlassenSemester 4 = false := by decide
-example : kursDauerZulaessig 2 false = true ∧ kursDauerZulaessig 4 false = true ∧ kursDauerZulaessig 5 true = false
-    ∧ kursDauerZulaessig 1 false = false ∧ kursDauerZulaessig 1 true = true := by decide
+example : weiteresKlassenSemester ⟨2026, 9, 1⟩ 3 = some true ∧ weiteresKlassenSemester ⟨2026, 9, 1⟩ 4 = some false
+    ∧ weiteresKlassenSemester ⟨2018, 8, 31⟩ 3 = none := by decide +kernel
+example : kursDauerZulaessig ⟨2026, 9, 1⟩ 2 false = some true ∧ kursDauerZulaessig ⟨2026, 9, 1⟩ 4 false = some true
+    ∧ kursDauerZulaessig ⟨2026, 9, 1⟩ 5 true = some false ∧ kursDauerZulaessig ⟨2026, 9, 1⟩ 1 false = some false
+    ∧ kursDauerZulaessig ⟨2026, 9, 1⟩ 1 true = some true ∧ kursDauerZulaessig ⟨2018, 8, 31⟩ 2 false = none := by
+  decide +kernel
 
 /-- § 25: ab sechs Anmeldungen ist die Zustimmung nicht schon ausgeschlossen, darunter doch. -/
 theorem sommerschule_grenze :
