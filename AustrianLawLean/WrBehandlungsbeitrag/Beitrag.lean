@@ -26,6 +26,9 @@ kommt jede Rechnung mit dem Faktor 11/10 auf ganze Zehntel-Cent, weil die Beträ
 * Übersteigt der Mehrbetrag den Beitrag, bleibt null (Lesart: der Text sagt nicht, was bei einem größeren Mehrbetrag geschieht;
   ein negativer Betrag wäre nicht sinnvoll). Der Abzug wird nur auf den Beitrag angewandt, nicht auf einen Kostenbeitrag.
 * § 5 (Neuausfertigung der Zahlungsaufforderung) ist keine Rechnung und wird nicht gerechnet.
+* Die Ausnahme der Gruppe 3 (§ 1 Abs 1 Z 3: Behandlung freiheitsbeschränkter Patienten der 8. Medizinischen Abteilung im
+  Pavillon 23 des Baumgartner Höhe) ist eine Tatsache, die das Modell nicht abfragt. Ein solcher Fall wäre nach dem Text nicht
+  Gruppe 3; das Modell rechnet ihn als Gruppe 3, sofern die Eingabe nicht anders gesetzt wird.
 
 **Was nicht modelliert ist.** Die Höhe des Kostenbeitrags nach § 46a Wr. KAG (eine Eingabe, nicht berechnet); die Zahl der Pflegetage
 (eine Eingabe, nicht multipliziert); die Anstaltsgruppe ist eine Eingabe (Zuordnung der einzelnen Krankenanstalten zu den
@@ -140,7 +143,7 @@ theorem schwelle_kein_abzug (g : Gruppe) (p : Nat) (h : p ≤ schwelleCent g) : 
   unfold abzugCent
   omega
 
-/-- Mehr Pflegegebührenersatz senkt den Nettobetrag nie (§ 4). -/
+/-- Mehr Pflegegebührenersatz hebt den Nettobetrag nie an (§ 4): der Betrag sinkt oder bleibt gleich. -/
 theorem netto_antiton (g : Gruppe) (k : Nat) {p q : Nat} (h : p ≤ q) : nettoSV g q k ≤ nettoSV g p k := by
   unfold nettoSV
   have := abzug_mono g h

@@ -8,10 +8,11 @@ Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung am 1. Jänner 2027 (Gesetzesnummer `20000312`): § 1 (`LOO40005254`, seit 2004-10-30), § 2 (`LOO40007836`,
 seit 2007-07-26; davor `LOO40005255`), § 3 (`LOO40005256`, seit 2004-10-30), § 4 (`LOO40009648`, seit 2009-07-01; davor `LOO40007837`
-2007-07-26 bis 2009-06-30 und `LOO40005257` 2004-10-30 bis 2007-07-25), § 5 (`LOO40007838`, seit 2007-07-26), § 6 (`LOO40007839`, seit
-2007-07-26; durch LGBl. Nr. 65/2007 entfallen), § 7 (`LOO40005260`, seit 2004-10-30). Die Vorfassung LGBl. Nr. 68/1990 ist nicht gelesen.
-Vor dem 30. Oktober 2004 antworten die Funktionen `offen`; die Voraussetzungen des § 2 vor dem 26. Juli 2007 ebenso (eigene Fassung,
-nicht gelesen).
+2007-07-26 bis 2009-06-30 und `LOO40005257` 2004-10-30 bis 2007-07-25), § 5 und § 6 (seit 2007-07-26; § 6 durch LGBl. Nr. 65/2007
+entfallen), § 7 (seit 2004-10-30). Die Vorfassung LGBl. Nr. 68/1990 ist nicht gelesen.
+Die Funktionen mit Stichtag antworten vor dem 30. Oktober 2004 `offen`, die Voraussetzungen des § 2 vor dem 26. Juli 2007 ebenso (eigene
+Fassung, nicht gelesen). `fristgerecht` und `verlautbarungVollstaendig` haben keinen Stichtag: sie gelten für die Fassung von 2027, und
+ihre Anwendung auf ältere Verfahren ist nicht gelesen.
 
 **Was modelliert ist.** Die Fristen des Verfahrens: Ausschreibung nach der Konstituierung der Landesregierung (§ 1 Abs 1), die Ausschreibung
 nach Enthebung oder Ausscheiden innerhalb von vier Wochen (§ 1 Abs 1 Satz 2), die Verlautbarung (§ 1 Abs 2), die Bewerbungsfrist von
@@ -21,6 +22,9 @@ der Begutachtungskommission (§ 4 Abs 1 Satz 2) und die Voraussetzungen des § 2
 **Zählweise (Annahmen).** „Vier Wochen“ sind 28 Tage, gerechnet ab dem Tag des Ereignisses; der Tag des Ereignisses zählt nicht mit.
 „Mindestens drei Wochen ab dem Tag der Verlautbarung“ bedeutet: das Ende der Bewerbungsfrist liegt höchstens 21 Tage nach der
 Verlautbarung nicht vor dem 21. Tag (der Tag der Verlautbarung zählt nicht mit).
+
+**Frühjahr 2020 (Lesart).** Das Modell wendet § 2 Abs 1 COVID-19-VwBG auf die Fristen dieser Verordnung an; ob die Verordnung dort gilt,
+ist nicht gelesen. Ein Zeitraum im Frühjahr 2020 ist deshalb `offen`, nie `nein`.
 
 **Verschiebung eines Endes (Lesart).** Fällt das rechnerische Ende auf einen Samstag, Sonntag oder Feiertag, verschiebt sich das Ende
 nach dem Text nicht ausdrücklich. Ob § 33 AVG oder ein anderer Rahmen gilt, ist offen. Das Modell lässt deshalb bis sieben Tage nach dem
@@ -150,7 +154,7 @@ theorem stellungnahme_obergrenze_vier_wochen :
 theorem beispiel_enthebung_fristgerecht :
     ausschreibungNachEnthebung ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 20⟩ = .ja := by decide
 
-/-- Beispiel: dieselbe Enthebung, Ausschreibung am 6. April 2027 (sechs Wochen): `nein`. -/
+/-- Beispiel: dieselbe Enthebung, Ausschreibung am 6. April 2027 (36 Tage nach dem Ereignis): `nein`. -/
 theorem beispiel_enthebung_zu_spaet :
     ausschreibungNachEnthebung ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 4, 6⟩ = .nein := by decide
 

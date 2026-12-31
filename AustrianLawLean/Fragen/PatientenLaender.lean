@@ -30,8 +30,8 @@ theorem frage_wien_wohnsitz_nein :
     beitragProTag ⟨2027, 1, 1⟩ true true true .g1 (some 10000) (some 0) = .nichtGeregelt := by decide
 
 /-- **Frage:** Ich bin sozialversichert und liege in einem Wiener Krankenhaus; mein Pflegegebührenersatz beträgt genau 87,35 Euro pro Tag. Wird mir etwas abgezogen?
-**Antwort:** Nein. Abgezogen wird nur, was über 87,35 Euro liegt (§ 4). Der volle Beitrag von 231,10 Euro ist 254,21 Euro mit
-Umsatzsteuer. -/
+**Antwort:** Nein, nicht nach § 4: abgezogen wird nur, was über 87,35 Euro liegt, und das ist hier nichts. Ein Kostenbeitrag nach
+§ 46a Wr. KAG wäre gesondert abzuziehen (§ 1 Abs 2). Der volle Beitrag von 231,10 Euro ist 254,21 Euro mit Umsatzsteuer. -/
 theorem frage_wien_schwelle_nein :
     beitragProTag ⟨2027, 1, 1⟩ true false true .g1 (some 8735) (some 0) = .betrag 254210 := by decide
 
@@ -49,7 +49,7 @@ theorem frage_ooe_zuhoerer_nein :
 
 /-- **Frage:** Die Patientenvertretung in Oberösterreich ist frei geworden, weil ihr Mitglied vorzeitig ausgeschieden ist. Muss das Land
 die Stelle innerhalb von vier Wochen ausschreiben?
-**Antwort:** Ja. In diesem Fall ist binnen vier Wochen nach dem Ausscheiden auszuschreiben (§ 1 Abs 1 Satz 2). Eine Ausschreibung am 20. Tag
+**Antwort:** Ja. In diesem Fall ist binnen vier Wochen nach dem Ausscheiden auszuschreiben (§ 1 Abs 1 Satz 2). Eine Ausschreibung am 19. Tag
 nach dem Ereignis ist rechtzeitig. -/
 theorem frage_ooe_ausschreibung_vier_wochen :
     ausschreibungNachEnthebung ⟨2027, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 20⟩ = .ja := by decide
@@ -62,7 +62,8 @@ theorem frage_ooe_bewerbungsfrist_drei_wochen :
 
 /-- **Frage:** Ich reiche mein Bewerbungsgesuch für die Patientenvertretung in Oberösterreich drei Tage nach dem Ende der Frist ein.
 Ist das noch rechtzeitig?
-**Antwort:** Das ist offen. Der Text sagt nicht, ob sich ein Fristende an einem Wochenende oder Feiertag verschiebt (§ 4 Abs 1). -/
+**Antwort:** Das ist offen. Der Text sagt nicht, ob sich ein Fristende an einem Wochenende oder Feiertag verschiebt (§ 4 Abs 1); das
+Modell prüft keine Feiertage und lässt die Woche nach dem Ende offen. -/
 theorem frage_ooe_bewerbung_nach_frist_offen :
     fristgerecht ⟨2027, 2, 1⟩ ⟨2027, 2, 22⟩ ⟨2027, 2, 25⟩ = .offen := by decide
 
