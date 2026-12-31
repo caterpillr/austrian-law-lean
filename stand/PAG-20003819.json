@@ -32,6 +32,45 @@
       "dateien": [
         "AustrianLawLean/MusterSchG/Schutzdauer.lean"
       ]
+    },
+    {
+      "kurz": "PAG",
+      "gesetzesnummer": "20003819",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40252875",
+      "hash": "sha256:882bf7d9ce4849181ed4f3e80e8822cce0ff4c8f5f91af432dcc674741d8e9df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Schutzdauer.lean"
+      ]
+    },
+    {
+      "kurz": "PAG",
+      "gesetzesnummer": "20003819",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40194913",
+      "hash": "sha256:861d4e4b5cee1b2c897c0b67f40df38c4c832efb9be64bca1f3155d9971e4135",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Schutzdauer.lean"
+      ]
+    },
+    {
+      "kurz": "PAG",
+      "gesetzesnummer": "20003819",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40209614",
+      "hash": "sha256:688c29c16f37579219801ae53329f6107601e90774ddf169e06215292a5b053c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/MarkSchG/Schutzdauer.lean"
+      ]
     }
   ]
 }

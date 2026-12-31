@@ -1,0 +1,2 @@
+## Unterwegs, Ausweise und Rundfunk
+| Niederösterreich, Angelegenheiten im eigenen Wirkungsbereich der Gemeinde: Verwaltungsabgabe für eine auf Antrag erteilte Bewilligung, wenn der Tarif dafür keinen eigenen Posten nennt (Tarifpost 1) | 11,20 € | 11,60 € | [NÖ Gemeindetarif 2026](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LNO40083566/LNO40083566.html), 2027: LGBl. Nr. 71/2026 · [Modell](AustrianLawLean/NoeGemeindeAbgabentarif/Berechnung.lean) |
