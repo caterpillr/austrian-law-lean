@@ -50,6 +50,11 @@ vom 30. Dezember 2026, Zwischenspeicher `GF_LrStmk_20000883_2026-12-31`). Dokume
   AgrVG 1950, `NOR40151826`), und § 51 Abs 2 ZLG weist ihr die Anträge nach § 37 zu; für die Beschwerde nach § 27 Abs 9 gilt
   über § 17 VwGVG § 33 AVG. Das Ende rückt daher auf den nächsten Werktag (§ 33 Abs 2 AVG), gerechnet mit dem Baustein
   `Flurverfassung.Fristen`, den auch die anderen Flurverfassungsgesetze nutzen. Für Fristen vor 2000 rechnet er nicht (`offen`).
+* **§ 27 Abs 9, wessen Rechtskraft:** `rechtskraft` ist der Tag, an dem der Zusammenlegungsplan gegenüber der Partei rechtskräftig
+  wird, die den Schaden begehrt, nicht der Tag, an dem ihn niemand mehr anfechten kann (VwGH 98/07/0030). Der Rechtssatz erging zur
+  früheren Fassung, die nach seinem Wortlaut auf die formelle Rechtskraft abstellte; heute steht dort „ab Eintritt der Rechtskraft
+  des Zusammenlegungsplanes“. Dass er weiter gilt, ist eine Lesart; die Gegenlesart (Rechtskraft gegenüber allen Parteien)
+  ließe die Frist später beginnen.
 * **Antrag vor dem Ereignis:** Der Text nennt nur ein Ende („spätestens“, „binnen“); ein früherer Antrag ist nicht verspätet.
 * **Anwesende und Obmann:** `anwesend` zählt den Obmann mit; wie Miteigentümer zählen (§ 14 Abs 4), rechnet das Modell nicht,
   `mitglieder` und `anwesend` sind schon so gezählt einzugeben (Annahme).
@@ -66,8 +71,12 @@ vom 30. Dezember 2026, Zwischenspeicher `GF_LrStmk_20000883_2026-12-31`). Dokume
   kommt es »nicht auf Einzelvergleiche, sondern nur auf das Ergebnis der Gegenüberstellung der Gesamtabfindung mit dem
   gesamten Altbestand« an. Die Grenze des § 27 Abs 7 wird im Modell für eine Partei gerechnet; die Gesamtbetrachtung des
   Rechtssatzes ist dafür der Hintergrund, nicht eine Modellregel.
-* Suche (Stand 31. Dezember 2026): `judikatur "ZLG Stmk 1982"` ergibt 57 VwGH-, 25 LVwG-, einen Justiz- und keinen VfGH-Treffer.
-  Gelesen ist nur ein Teil der Treffer; die Suche zu den modellierten Bestimmungen ist nicht abgeschlossen.
+* VwGH 19. 3. 1998, 98/07/0030 (ECLI:AT:VWGH:1998:1998070030.X05), Rechtssatz zu § 27 Abs 9 (frühere Fassung): Der Absatz meint
+  »den Eintritt der formellen Rechtskraft gegenüber der einzelnen Verfahrenspartei«; ebenso X02. Nach X01 ist die Frist nicht
+  gehemmt, solange die Abfindung nicht übergeben ist.
+* Suche (Stand 31. Dezember 2026, Rechtssätze nach Norm): § 14 und § 37 je 0 Treffer (VwGH, LVwG); § 20 zwei Treffer (VwGH) und
+  0 (LVwG); § 27 23 Treffer (VwGH) und drei (LVwG), alle gelesen. Zur Rechnung der Grenze von fünf v. H. fand sich darin nichts.
+  Die Entscheidungstexte des VwGH sind nicht durchsucht.
 
 ## Befunde
 
@@ -171,8 +180,8 @@ def fuenfVonHundert (stichtag : Datum) (anspruchNachAbs6 anspruchAbs6a grundabfi
     (if anspruchAbs6a < anspruchNachAbs6 then .offen else if decide (100 * diff ≤ 5 * anspruchAbs6a) then .ja else .nein)
 
 /-- § 27 Abs 9: War die Abfindung gesetzwidrig, kann die Partei den Schaden innerhalb von vier Wochen ab Eintritt der
-Rechtskraft des Zusammenlegungsplanes mit Beschwerde an das Landesverwaltungsgericht begehren. Lesart: der Tag der
-Rechtskraft zählt nicht mit (28 Tage, Ende nach § 33 Abs 2 AVG); die Fassung richtet sich nach dem Tag der Rechtskraft. Ist die Gesetzwidrigkeit `nein`, ist das `nein`; `offen` bleibt `offen`, `und`. -/
+Rechtskraft des Zusammenlegungsplanes mit Beschwerde an das Landesverwaltungsgericht begehren. `rechtskraft` ist der Tag der
+Rechtskraft gegenüber dieser Partei (VwGH 98/07/0030, Lesart im Kopf). Lesart: der Tag der Rechtskraft zählt nicht mit (28 Tage, Ende nach § 33 Abs 2 AVG); die Fassung richtet sich nach dem Tag der Rechtskraft. Ist die Gesetzwidrigkeit `nein`, ist das `nein`; `offen` bleibt `offen`, `und`. -/
 def schadenBeschwerdeRechtzeitig (rechtskraft tag : Datum) (gesetzwidrig : Wertung) : Wertung :=
   ausFassung fassung2014 (zahl rechtskraft) (Wertung.und gesetzwidrig (vierWochenRechtzeitig rechtskraft tag))
 
