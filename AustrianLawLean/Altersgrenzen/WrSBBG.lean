@@ -6,6 +6,10 @@ import AustrianLawLean.WrSBBG.Berufsberechtigung
 
 Zeilen der Seite `site/beitraege/altersgrenzen/WrSBBG.md`, gebunden an `WrSBBG.Berufsberechtigung`.
 
+## Geltungsbeginn
+
+Die Zeile gilt in der Fassung ab dem 19. November 2025 (`WrSBBG.geltungsbeginn`); für frühere Tage gibt die Fachfunktion `offen`.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: Übersichtsseite Altersgrenzen: Wiener Sozialbetreuungsberufe (§ 3 Abs 2) | `wr_sozialbetreuung_alter_zeile`
@@ -35,5 +39,10 @@ theorem wr_sozialbetreuung_alter_zeile :
     alter .sozialbetreuungWien = 18 ∧
     AustrianLawLean.WrSBBG.berechtigt .heimhelfer ⟨⟨2008, 12, 31⟩, ja, ja, ja⟩ ⟨2026, 12, 31⟩ = ja ∧
     AustrianLawLean.WrSBBG.berechtigt .heimhelfer ⟨⟨2008, 12, 31⟩, ja, ja, ja⟩ ⟨2026, 12, 30⟩ = nein := by decide
+
+/-- Vor dem Geltungsbeginn sagt das Modell weder ja noch nein. -/
+theorem wr_sozialbetreuung_vorher :
+    AustrianLawLean.WrSBBG.geltungsbeginn = ⟨2025, 11, 19⟩ ∧
+    AustrianLawLean.WrSBBG.berechtigt .heimhelfer ⟨⟨2000, 1, 1⟩, ja, ja, ja⟩ ⟨2025, 11, 18⟩ = offen := by decide
 
 end AustrianLawLean.Altersgrenzen.WrSBBG

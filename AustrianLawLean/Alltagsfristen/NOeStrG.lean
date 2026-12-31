@@ -6,6 +6,10 @@ import AustrianLawLean.Alltagsfristen.Uebersicht
 
 Die Zeilen der Seite site/fristen.md stehen in site/beitraege/fristen/NOeStrG.md.
 
+## Geltungsbeginn
+
+Die Zeile gilt für Anträge ab dem 1. Jänner 2026 (`giltAb`, § 27 Abs 3); für frühere Anträge gibt die Fachfunktion `none`.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -16,6 +20,9 @@ namespace AustrianLawLean.Alltagsfristen.NOeStrG
 open AustrianLawLean.Alltagsfristen.Uebersicht (Dauer Beginn Frei)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.NOeStrG.Bewilligung (parteistellungErloschen beispielKalender)
+
+/-- Erster Tag der Anträge, für die die Zeile gilt (§ 27 Abs 3). -/
+def giltAb : AustrianLawLean.Grundlagen.Datum := ⟨2026, 1, 1⟩
 
 /-- Die Zeilen. -/
 inductive Zeile where
@@ -37,6 +44,12 @@ theorem noestrg_einwendungen_zwei_wochen :
     dauer .einwendungen = .wochen 2 ∧
     parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ none false true = some nein ∧
     parteistellungErloschen .avg33 beispielKalender ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ none false true = some ja := by
+  decide
+
+/-- Antrag am 31. Dezember 2025: Das Modell dieser Zeile sagt nichts. -/
+theorem noestrg_einwendungen_alter_antrag :
+    giltAb = ⟨2026, 1, 1⟩ ∧
+    parteistellungErloschen .avg33 beispielKalender ⟨2025, 12, 31⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ none false true = none := by
   decide
 
 end AustrianLawLean.Alltagsfristen.NOeStrG
