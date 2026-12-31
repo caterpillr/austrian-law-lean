@@ -6,6 +6,11 @@ import AustrianLawLean.SbgSUVW.Wohnen
 
 Eine und zwei Personen, vollständig ausgestattete Wohnung, ohne Fall des § 4 Abs 2.
 
+## Geltungsbeginn
+
+Die Tabelle gilt in dieser Fassung ab dem Bedarfsmonat Jänner 2023 (§ 7 Abs 2); für frühere Monate gibt `SbgSUVW.Wohnen.hoechstWohnungsaufwand`
+keinen Betrag (`none`). Die Übersicht zeigt nur 2026 und 2027.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: Übersichtsseite Beträge: Salzburg, höchstzulässiger Wohnungsaufwand (§ 1 Abs 2 SUV-Wohnen) | `zeileWohnungsaufwandStadtSalzburg`
