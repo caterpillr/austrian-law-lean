@@ -1428,6 +1428,7 @@ import AustrianLawLean.BgldGBezG.Nebenansprueche
 import AustrianLawLean.BgldGBezG.Pension
 import AustrianLawLean.BgldGemVerbG.Organe
 import AustrianLawLean.BgldGlBG.Entschaedigung
+import AustrianLawLean.BgldGlBG.Organe
 import AustrianLawLean.BgldGlBG.Verfahren
 import AustrianLawLean.BgldGO.Aufsicht
 import AustrianLawLean.BgldGO.Gemeinderat
@@ -2944,6 +2945,7 @@ import AustrianLawLean.Fragen.GewerblichVersichert
 import AustrianLawLean.Fragen.GlaubeUndBildung
 import AustrianLawLean.Fragen.GlBG
 import AustrianLawLean.Fragen.GleichbehandlungRahmen
+import AustrianLawLean.Fragen.GleichbehandlungsorganeLaender
 import AustrianLawLean.Fragen.GleichbehandlungSteiermark
 import AustrianLawLean.Fragen.GleichbehandlungVerfahren
 import AustrianLawLean.Fragen.Gleichheit
@@ -5020,6 +5022,7 @@ import AustrianLawLean.KtnKHG.Entschaedigung
 import AustrianLawLean.KtnKHG.Notfallplaene
 import AustrianLawLean.KtnKHG.Strafen
 import AustrianLawLean.KtnLGlBG.Entschaedigung
+import AustrianLawLean.KtnLGlBG.Organe
 import AustrianLawLean.KtnLGlBG.Verfahren
 import AustrianLawLean.KtnLSiG.Draussen
 import AustrianLawLean.KtnLSiG.Hundehaltung
@@ -7299,6 +7302,7 @@ import AustrianLawLean.TirGemKUFG.Hinterbliebene
 import AustrianLawLean.TirGemKUFG.Versehrtenrente
 import AustrianLawLean.TirGlBG.Entgelttransparenz
 import AustrianLawLean.TirGlBG.Entschaedigung
+import AustrianLawLean.TirGlBG.Kommissionen
 import AustrianLawLean.TirGlBG.Organe
 import AustrianLawLean.TirGlBG.Verfahren
 import AustrianLawLean.TirGO.Aufsicht

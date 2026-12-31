@@ -1412,6 +1412,7 @@
 | [`BgldGBezG/Pension.lean`](AustrianLawLean/BgldGBezG/Pension.lean) | §§ 26, 27, 29, 35 Bgld. GBezG | `beitragssatz_nicht_steigend`, `vorsorge_summe` |
 | [`BgldGemVerbG/Organe.lean`](AustrianLawLean/BgldGemVerbG/Organe.lean) | §§ 1 Abs 3, 8, 9, 22 Bgld. Gemeindeverbandsgesetz: Mindestbesetzung der Verbandsversammlung, Wahlfristen, Beschwerdefrist | `beschwerdeFrist`, `versammlungMindestbesetzung` |
 | [`BgldGlBG/Entschaedigung.lean`](AustrianLawLean/BgldGlBG/Entschaedigung.lean) | § 22 Abs 2, § 30 Abs 3, § 32 Abs 1 bis 9, § 33 und § 40 Bgld. GADG, § 39 Abs 2 und 4 | `fristFuer`, `mindestEntschaedigung`, `ersatzBewerbung`, `beweisfolgeEntgelt` |
+| [`BgldGlBG/Organe.lean`](AustrianLawLean/BgldGlBG/Organe.lean) | §§ 18, 19, 46, 47, 48 Abs 2 bis 8, 53, 57, 67 Abs 1, 3, 7, 8 Bgld. GADG | `mitgliederBgld`, `selbstBestellungBgld`, `kontaktpersonHindernisseBgld`, `vorrangFrauenBgld` |
 | [`BgldGlBG/Verfahren.lean`](AustrianLawLean/BgldGlBG/Verfahren.lean) | §§ 14, 15, 26, 27, 32 Abs 2 und 6 bis 9, 50, 67 Abs 9 Bgld. GADG | `aufstiegErsatzBgld`, `antragKommissionBgld`, `beamtenRechtzeitigBgld`, `berichtPflichtBgld` |
 | [`BgldGO/Aufsicht.lean`](AustrianLawLean/BgldGO/Aufsicht.lean) | §§ 86, 86b, 87 und 89 bis 93 Bgld. GemO (Burgenland, Aufsicht) | `innehalten_braucht_beides`, `nichtigkeit_ohne_frist_der_gemo`, `unter_haelfte_muss` |
 | [`BgldGO/Gemeinderat.lean`](AustrianLawLean/BgldGO/Gemeinderat.lean) | §§ 36 Abs 2 und 3, 41 Abs 1 und 2, 42 Abs 1 BgldGO (Burgenland) | `vorlauf_acht_tage`, `vorlauf_erschienen_heilt`, `beschluss_gleichstand_bescheid`, `beschluss_gleichstand_ohne_bescheid` |
@@ -3848,6 +3849,7 @@
 | [`KtnKHG/Notfallplaene.lean`](AustrianLawLean/KtnKHG/Notfallplaene.lean) | K-KHG § 2a Abs 4 bis 6, Anl. 1 Art II (externe Notfallpläne: Fristen und Auflage) | `planRechtzeitig`, `informationenFrist` |
 | [`KtnKHG/Strafen.lean`](AustrianLawLean/KtnKHG/Strafen.lean) | K-KHG § 9 Abs 2 (Höchstbetrag der Geldstrafe nach Tattag) | `hoechstbetrag` |
 | [`KtnLGlBG/Entschaedigung.lean`](AustrianLawLean/KtnLGlBG/Entschaedigung.lean) | § 18 Abs 2, § 27 Abs 3, § 30, § 32 Abs 2 und § 36 K-LGlBG 2022 | `mindestSchadenersatz`, `ersatzBewerbungMindestCent`, `beweisfolge` |
+| [`KtnLGlBG/Organe.lean`](AustrianLawLean/KtnLGlBG/Organe.lean) | §§ 41 Abs 1, 2 und 5, 54 Abs 1 bis 5, 55 Abs 1 und 4, 70 Abs 1, 2 und 4, 72 Abs 1, 2 und 4 K-LGlBG 2022 | `unterrepraesentiertKtn`, `vorrangKtn`, `senatEinsBesetzungKtn`, `berichtUeberfaelligKtn` |
 | [`KtnLGlBG/Verfahren.lean`](AustrianLawLean/KtnLGlBG/Verfahren.lean) | §§ 22, 23, 32 Abs 2 Z 1, 33 Abs 3, 34, 35 Abs 2, 56 K-LGlBG 2022 | `aufstiegErsatzKtn`, `antragKommissionKtn`, `beamtenRechtzeitigKtn`, `fristNachZustellung` |
 | [`KtnLSiG/Draussen.lean`](AustrianLawLean/KtnLSiG/Draussen.lean) | Lärm (§ 2) und Betteln (§ 27) im K-LSiG | `ktn_stilles_gewerbsmaessig`, `ktn_kind` |
 | [`KtnLSiG/Hundehaltung.lean`](AustrianLawLean/KtnLSiG/Hundehaltung.lean) | § 8 Kärntner Landessicherheitsgesetz | `ktn_leine_maulkorb_pflicht` |
@@ -6090,6 +6092,7 @@
 | [`TirGemKUFG/Versehrtenrente.lean`](AustrianLawLean/TirGemKUFG/Versehrtenrente.lean) | §§ 39, 40, 41, 42 GKUFG 2026 (Versehrtenrente, Zusatzrente, Kinderzuschuss), § 82 Abs 1 | `kein_anspruch_unter_schwelle`, `tir_vollrente_zwei_drittel`, `tir_teilrente_hoechstens_vollrente`, `zusatz_nur_schwerversehrt` |
 | [`TirGlBG/Entgelttransparenz.lean`](AustrianLawLean/TirGlBG/Entgelttransparenz.lean) | §§ 3 Abs 6 und 8, 5 Abs 2, 7 Abs 2, 11a, 11b Abs 1, 11d Abs 1, 11e, 56 lit b, 88 Abs 5 Tir. GlBG (LGBl. Nr. 89/2026) | `entgeltbewertungTir`, `abhilfe_ohne_schwelle_tir`, `fehltInAusschreibungTir`, `informationspflichtTir` |
 | [`TirGlBG/Entschaedigung.lean`](AustrianLawLean/TirGlBG/Entschaedigung.lean) | § 12 Abs 2, § 20 Abs 1, § 23, § 24, § 67 bis § 70 Tir. GlBG | `mindestEntschaedigung`, `ersatzBewerbung`, `beweisfolgePflicht` |
+| [`TirGlBG/Kommissionen.lean`](AustrianLawLean/TirGlBG/Kommissionen.lean) | §§ 39 Abs 2 bis 6, 57, 58, 75, 77, 78 Abs 1 lit d, 4 und 5 Tir. GlBG | `kommissionMaengelTir`, `ohneVorschlagKommissionTir`, `evaluierungUeberfaelligTir`, `antwortRechtzeitigTir` |
 | [`TirGlBG/Organe.lean`](AustrianLawLean/TirGlBG/Organe.lean) | §§ 28 Abs 1, 47, 53, 54, 56 lit e und q, 88 Abs 6 Tir. GlBG | `vertrauenspersonenMaengelTir`, `ohneVorschlagTir`, `funktionRuhtTir`, `anpassungTermineTir` |
 | [`TirGlBG/Verfahren.lean`](AustrianLawLean/TirGlBG/Verfahren.lean) | §§ 11b, 11c, 16, 17, 23 Abs 3 und 6 bis 9, 42, 46, 56 lit c und d, 88 Abs 4 Tir. GlBG | `aufstiegErsatzTir`, `antragKommissionTir`, `beamtenRechtzeitigTir`, `berichtPflichtTir` |
 | [`TirGO/Aufsicht.lean`](AustrianLawLean/TirGO/Aufsicht.lean) | §§ 86, 109, 118, 119, 121, 123 und 126 TGO 2001 (Tirol) | `gefaehrdung_versagt`, `ohne_grund_zu_erteilen` |
