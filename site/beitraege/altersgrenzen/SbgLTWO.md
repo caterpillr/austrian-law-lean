@@ -1,0 +1,2 @@
+## 14 Jahre
+| 14 | Wählen und Staat | Salzburg, Landtagswahl: Sie können als Auslandsösterreicherin oder Auslandsösterreicher die Eintragung in die Wählerevidenz beantragen, wenn Sie vor dem 1. Jänner des Jahres der Eintragung 14 geworden sind (Geburtstag genau am 1. Jänner: offen); wählen dürfen Sie erst ab 16. | zu Jahresbeginn | [§ 22a LTWO 1998](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40026591/LSB40026591.html) · [Modell](AustrianLawLean/SbgLTWO/Waehlerverzeichnis.lean) |

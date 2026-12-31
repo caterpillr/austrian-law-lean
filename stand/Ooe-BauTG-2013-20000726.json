@@ -49,6 +49,154 @@
       "dateien": [
         "AustrianLawLean/OoeBauTG/Abstaende.lean"
       ]
+    },
+    {
+      "kurz": "Oö. BauTG 2013",
+      "gesetzesnummer": "20000726",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LOO40026489",
+      "hash": "sha256:16b26946e3242e8ee6ee96717a5a47be900b78287eb89993d4d6240bbb2f5f22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeBauTG/Begriffe.lean"
+      ],
+      "historisch": [
+        "LOO40022287"
+      ]
+    },
+    {
+      "kurz": "Oö. BauTG 2013",
+      "gesetzesnummer": "20000726",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LOO40022292",
+      "hash": "sha256:4eca3a569b7fb6f4a48f1d35c032f8c221b6b30d29c5058b403016ac8d03ebc5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeBauTG/Barrierefreiheit.lean"
+      ],
+      "historisch": [
+        "LOO40013721"
+      ],
+      "bekannt": [
+        "LOO40027202"
+      ]
+    },
+    {
+      "kurz": "Oö. BauTG 2013",
+      "gesetzesnummer": "20000726",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LOO40013732",
+      "hash": "sha256:f43d33d534ea71503e8598db99147fd7b7944e9e7cefeef05d4dea68cd525a34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeBauTG/Stellplaetze.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. BauTG 2013",
+      "gesetzesnummer": "20000726",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LOO40013733",
+      "hash": "sha256:85002566d850795e85cd39a6f2dd9752c5a566dc4d708374367eec1ffb7be91e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeBauTG/Stellplaetze.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. BauTG 2013",
+      "gesetzesnummer": "20000726",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LOO40013734",
+      "hash": "sha256:70a36cda9ddceee5fd853e8da75f292e586e448fa20d35b0a9535e2101dd2c88",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeBauTG/Stellplaetze.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. BauTG 2013",
+      "gesetzesnummer": "20000726",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LOO40022297",
+      "hash": "sha256:127fb01b1fe699df45f2d05b1655f096787f021f0b0b489d5f14b7e013bdc469",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeBauTG/Stellplaetze.lean"
+      ],
+      "historisch": [
+        "LOO40013736"
+      ]
+    },
+    {
+      "kurz": "Oö. BauTG 2013",
+      "gesetzesnummer": "20000726",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "LOO40015662",
+      "hash": "sha256:c264da43a4d6d93eedd51c3b89700d2fd1cd1d880354cf5bc303f6a8cb3d1a60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeBauTG/Hochwasser.lean"
+      ],
+      "historisch": [
+        "LOO40013737"
+      ]
+    },
+    {
+      "kurz": "Oö. BauTG 2013",
+      "gesetzesnummer": "20000726",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "LOO40022299",
+      "hash": "sha256:b46e4d4f98a3824957eb314b726496c44aceee9001ddd739cf5a4cb293821af7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeBauTG/Einfriedung.lean"
+      ],
+      "historisch": [
+        "LOO40013739"
+      ]
+    },
+    {
+      "kurz": "Oö. BauTG 2013",
+      "gesetzesnummer": "20000726",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "LOO40026991",
+      "hash": "sha256:91273fbe0d592a68174083445ffad29da4bd030dc193648c3c2283e6d19fbd78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/OoeBauTG/Strafen.lean"
+      ],
+      "historisch": [
+        "LOO40015686",
+        "LOO40026816"
+      ]
     }
   ]
 }

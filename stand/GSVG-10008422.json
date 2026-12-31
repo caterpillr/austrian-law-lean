@@ -2411,6 +2411,19 @@
       "dateien": [
         "AustrianLawLean/GSVG/PvAlterspension.lean"
       ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "298",
+      "dokumentnummer": "NOR40196050",
+      "hash": "sha256:1e6d6dcbe90586bd435abab8dc24561eb8bb093ecb6929ee32f33594cd45f59a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/GSVG/PvBemessung.lean"
+      ]
     }
   ],
   "judikatur": [
