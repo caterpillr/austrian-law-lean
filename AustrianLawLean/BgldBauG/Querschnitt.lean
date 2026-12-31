@@ -7,6 +7,10 @@ import AustrianLawLean.Grundlagen.Wertung
 Fassung: RIS, geltende Fassung am 23. Dezember 2026. § 16: LBG40020734, § 17: LBG40029791. (Querschnitt:
 die übrigen Bestimmungen sind in `stand.json` als `offen` vermerkt.)
 
+**Photovoltaik:** Dieses Modell rechnet die Rechtslage bis 31. Dezember 2026. Ab 1. Jänner 2027 entscheidet das
+Erneuerbaren-Ausbau-Beschleunigungsgesetz (`EABG.Verfahren.verfahren`; Anlagen auf Gebäuden sind in der Regel frei,
+§ 13 Abs 4 EABG); `Bauordnung.verfahrenAm` gibt dann keine Antwort des Landes.
+
 § 16 Abs 1 Bgld. BauG: „Maßnahmen zur Erhaltung, Instandsetzung oder Verbesserung von Bauten und
 Bauteilen sowie sonstige Bauvorhaben, bei welchen baupolizeiliche Interessen (§ 3) nicht wesentlich
 beeinträchtigt werden, bedürfen keines Bauverfahrens, sind aber der Baubehörde vom Bauwerber spätestens

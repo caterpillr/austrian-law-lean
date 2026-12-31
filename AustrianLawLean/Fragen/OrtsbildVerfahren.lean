@@ -66,27 +66,40 @@ theorem frage_sbg_charakteristisch_trotz_bezeichnung :
 
 /-! ## Tirol -/
 
-/-- **Frage:** Sie haben in Tirol eine 9-kW-Solaranlage an einem geschützten Haus beantragt. Der Antrag ging am 1. Februar 2027
-ein, die Behörde hat nichts mitgeteilt und nicht entschieden. Gilt die Anlage am 1. April als genehmigt?
+/-- **Frage:** Sie haben in Tirol am 31. August 2026 eine 9-kW-Solaranlage an einem geschützten Haus beantragt. Die
+Behörde hat nichts mitgeteilt und nicht entschieden. Gilt die Anlage am 29. Oktober 2026 als genehmigt?
 **Antwort:** Nein, der Monat für die Entscheidung läuft erst 45 Tage nach dem Eingang. -/
 theorem frage_tir_solar_schweigen :
-    TirOBG.Verfahren.solarfiktion TirOBG.Verfahren.musterAnsuchen 9000 9000 9000 false none ⟨2027, 4, 1⟩
+    TirOBG.Verfahren.solarfiktion TirOBG.Verfahren.musterAnsuchen 9000 9000 9000 false none ⟨2026, 10, 29⟩
       = some .laeuft := by decide +kernel
 
-/-- **Frage:** Sie haben in Tirol eine 9-kW-Solaranlage an einem geschützten Haus beantragt. Der Antrag ging am 1. Februar 2027
-ein, die Behörde hat bis 20. April nichts mitgeteilt und nicht entschieden. Ihr Netzanschluss reicht aus. Gilt die Anlage als
+/-- **Frage:** Sie haben in Tirol am 31. August 2026 eine 9-kW-Solaranlage an einem geschützten Haus beantragt. Die
+Behörde hat bis 17. November 2026 nichts mitgeteilt und nicht entschieden. Ihr Netzanschluss reicht aus. Gilt die Anlage als
 genehmigt?
 **Antwort:** Ja, sofern keine Zeiten hinzukommen, die nicht mitzählen, etwa ein Gerichtsverfahren. -/
 theorem frage_tir_solar_genehmigt :
-    TirOBG.Verfahren.solarfiktion TirOBG.Verfahren.musterAnsuchen 9000 9000 9000 false none ⟨2027, 4, 20⟩
+    TirOBG.Verfahren.solarfiktion TirOBG.Verfahren.musterAnsuchen 9000 9000 9000 false none ⟨2026, 11, 17⟩
       = some .giltAlsErteilt := by decide +kernel
 
-/-- **Frage:** Sie haben in Tirol eine 12-kW-Solaranlage an einem geschützten Haus beantragt, und die Behörde schweigt seit
-Monaten. Gilt sie nach dem Ortsbildschutzgesetz als genehmigt?
+/-- **Frage:** Sie haben in Tirol 2026 eine 12-kW-Solaranlage an einem geschützten Haus beantragt, und die Behörde schweigt
+seit Monaten. Gilt sie nach dem Ortsbildschutzgesetz als genehmigt?
 **Antwort:** Nein, dort gibt es das nur bis 11 kW; die Tiroler Bauordnung kennt eine eigene Regel bis 100 kW. -/
 theorem frage_tir_solar_zu_gross :
     TirOBG.Verfahren.solarfiktion TirOBG.Verfahren.musterAnsuchen 12000 12000 12000 false none ⟨2027, 6, 1⟩
       = some .keineFiktion := by decide +kernel
+
+/-- **Frage:** Sie wollen 2027 in Tirol eine Solaranlage auf das Dach eines ortsbildgeschützten Hauses setzen, das nicht
+unter Denkmalschutz steht. Müssen Sie bei der Gemeinde ansuchen?
+**Antwort:** Nein, sie ist nach dem Erneuerbaren-Ausbau-Beschleunigungsgesetz des Bundes frei (§ 13 Abs 4). Ausnahmen sind
+mehr als 100 m² in einer Flugplatz-Sicherheitszone, ein Gebäude vor allem zur Stromerzeugung und erhebliche Folgen für
+Mensch oder Umwelt. Die Anlage muss sicher sein, dem Stand der Technik entsprechen und, wo nötig, vom Fachbetrieb kommen,
+sonst ist sie anzuzeigen. -/
+theorem frage_tir_solar_2027 :
+    EABG.Verfahren.verfahren EABG.Verfahren.hausdach = .frei ∧
+    EABG.Verfahren.verfahren { EABG.Verfahren.hausdach with denkmalschutz := true } = .anzeige ∧
+    EABG.Verfahren.verfahren { EABG.Verfahren.hausdach with vorgaben14 := .nein } = .anzeige ∧
+    TirOBG.Verfahren.solarfiktion ⟨⟨2027, 2, 1⟩, false, none, none⟩ 9000 9000 9000 false none ⟨2027, 6, 1⟩
+      = some .offen := by decide +kernel
 
 /-- **Frage:** Sie haben in Tirol in einer Schutzzone ohne Bewilligung zu arbeiten begonnen, und eine Baubewilligung ist dafür
 nicht nötig. Die Behörde hat noch nicht untersagt. Muss sie gleich die Beseitigung auftragen?

@@ -51,6 +51,9 @@ Abgefragt am 26. 12. 2026: Justiz `WRG §31c` (0 Treffer, nach Rechtssätzen), V
 ## Befunde
 
 * **Wärmepumpe mit Sonde (`wrg_erdwaerme_faelle`):** Außerhalb geschützter Gebiete und geschlossener Siedlungen braucht eine Tiefsonde erst über 300 m oder in Gebieten mit gespanntem Grundwasser das Anzeigeverfahren; exakt 300 m nicht.
+* **Ab 2027:** Sieht § 31c ein Anzeigeverfahren vor, ist nach § 13 Abs 7 des Erneuerbaren-Ausbau-Beschleunigungsgesetzes
+  das Anzeigeverfahren nach jenem Gesetz anzuwenden, sofern es die Zahl der Parteien nicht erweitert
+  (`EABG.Verfahren.waermepumpen_erdreich`). Ob die 25 Jahre dann gelten, ist offen; ältere Anzeigen bleiben (§ 63 Abs 1 EABG).
 * **Befristung 25 Jahre (`wrg_befristung_grenzen`):** ab Einbringung der Anzeige, nicht ab Bewilligung.
 * **Keine Entwarnung:** Auch ohne § 31c können §§ 10 oder 34 und Landesrecht eine Bewilligung verlangen.
 

@@ -48,6 +48,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Bezeichnung, die das äußere Erscheinungsbild berührt, als andere Maßnahme bewilligungspflichtig ist.
 * Dasselbe gilt für § 5 Abs 1 lit c Z 2.
 
+**Ab 1. Jänner 2027 (EABG):** Eine Solaranlage auf oder an einem Gebäude unterliegt in der Regel keiner Genehmigungs-,
+Anzeige- oder Meldepflicht mehr, auch wenn dieses Gesetz eine vorsieht (§ 13 Abs 4 EABG, `EABG.Verfahren.verfahren`; Ausnahmen
+etwa Denkmalschutz). Anträge, die vor 2027 eingeleitet wurden, laufen nach altem Recht (§ 63 Abs 1 EABG). Das Modul rechnet
+das nicht nach.
+
 ## Rechtsprechung
 
 Abgefragt am 23. 12. 2026. Unter der RIS-Normbezeichnung `SOG 2021`: `Lvwg` 1 Treffer; Volltextsuche

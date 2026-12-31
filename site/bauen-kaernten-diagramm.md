@@ -4,7 +4,7 @@
 
 Gartenhaus, Pool, Solaranlage, Carport oder Zaun auf dem eigenen Grund: Die Bilder zeigen, ob Sie ansuchen, anzeigen oder melden müssen und ab wann Sie bauen dürfen (§§ 6, 7 und 31 der Kärntner Bauordnung 1996). Stand 31. Dezember 2026.
 
-Solaranlagen ab 1. Jänner 2027: Die Anlage auf dem Dach Ihres Wohnhauses ist frei, Sie brauchen keine Mitteilung, Anzeige oder Bewilligung mehr, auch nicht in Schutzzone oder Ortsbildgebiet (Erneuerbaren-Ausbau-Beschleunigungsgesetz, § 13 Abs 4). Ausnahmen: Denkmalschutz, mehr als 100 m² in einer Flugplatz-Sicherheitszone, ein Gebäude vor allem zur Stromerzeugung oder erhebliche Folgen für Mensch und Umwelt. Die Anlage muss sicher sein, dem Stand der Technik entsprechen und, wo nötig, von einem Gewerbebetrieb errichtet werden, sonst ist sie anzuzeigen. Wer schon 2026 gemeldet hat, braucht nichts Zusätzliches. Stromspeicher bis 20 kWh im Gebäude und leise Luftwärmepumpen (40 dB am Tag, 33 dB in der Nacht) sind ebenfalls frei.
+Solaranlagen ab 1. Jänner 2027: Die Anlage auf dem Dach Ihres Wohnhauses ist frei, Sie brauchen keine Mitteilung, Anzeige oder Bewilligung mehr, auch nicht in Schutzzone oder Ortsbildgebiet (Erneuerbaren-Ausbau-Beschleunigungsgesetz, § 13 Abs 4). Ausnahmen: Denkmalschutz, mehr als 100 m² in einer Flugplatz-Sicherheitszone, ein Gebäude vor allem zur Stromerzeugung oder erhebliche Folgen für Mensch und Umwelt. Die Anlage muss sicher sein, dem Stand der Technik entsprechen und, wo nötig, von einem Gewerbebetrieb errichtet werden, sonst ist sie anzuzeigen. Wer schon 2026 gemeldet oder eine Bewilligung bekommen hat, braucht nichts Zusätzliches. Stromspeicher bis 20 kWh im Gebäude und leise Luftwärmepumpen (40 dB am Tag, 33 dB in der Nacht) sind ebenfalls frei.
 
 ## Gartenhaus
 
@@ -16,7 +16,7 @@ Solaranlagen ab 1. Jänner 2027: Die Anlage auf dem Dach Ihres Wohnhauses ist fr
 
 ## Solaranlage (Photovoltaik)
 
-Das Bild zeigt beide Zeiträume: bis 31. Dezember 2026 die Kärntner Bauordnung, ab 1. Jänner 2027 das Bundesrecht ([§ 13 Abs 4](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278871/NOR40278871.html) und [Anhang 1 Z 7 lit c](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278923/NOR40278923.html) Erneuerbaren-Ausbau-Beschleunigungsgesetz, EABG). Wurde ein nötiges Genehmigungsverfahren vor 2027 eingeleitet, gilt noch das alte Recht (§ 63 Abs 1 EABG).
+Das Bild zeigt beide Zeiträume: bis 31. Dezember 2026 die Kärntner Bauordnung, ab 1. Jänner 2027 das Bundesrecht ([§ 13 Abs 4](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278871/NOR40278871.html) und [Anhang 1 Z 7 lit c](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278923/NOR40278923.html) Erneuerbaren-Ausbau-Beschleunigungsgesetz, EABG). Wurde ein nötiges Genehmigungsverfahren vor 2027 eingeleitet, gilt noch das alte Recht (§ 63 Abs 1 EABG). Für Anlagen auf freier Fläche siehe [Bauen und Nachbarn](bauen-diagramme.md).
 
 <!-- SVG:bau-ktn-pv|Entscheidungsbaum: Solaranlage (Photovoltaik) in Kärnten -->
 
