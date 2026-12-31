@@ -31,7 +31,7 @@ Die Voraussetzungen der Bewilligung nach § 3 Abs 1 (Z 1 bis 6, Abs 1a) sind Erm
 
 ## Rechtsprechung
 
-VwGH 97/01/1156 (Ermessensentscheidung nach § 3 Abs 1) und VwGH 2007/05/0160 (Tatbestände des § 3 Abs 1 Z 1 bis 6 sind Ermessensleitlinien, keine absoluten Versagungsgründe) stützen die offene Wertung `abs1`. Die Abfrage zu § 4 und § 5 liegt beim Leser (RIS-WANT Punkt 2); Ergebnis fehlt.
+VwGH 97/01/1156 (Ermessensentscheidung nach § 3 Abs 1) und VwGH 2007/05/0160 (Tatbestände des § 3 Abs 1 Z 1 bis 6 sind Ermessensleitlinien, keine absoluten Versagungsgründe) stützen die offene Wertung `abs1`. Im RIS gesucht (31. 12. 2026): VwGH zur Norm § 4 und § 5 ohne Treffer; Volltexttreffer nur teilweise gesichtet.
 
 ## Befunde
 
@@ -102,6 +102,7 @@ inductive Zweck where
   | ausstellung
   | wartung
   | reparatur
+  /-- Rücksendung im Anschluss an einen derartigen Vorgang. -/
   | ruecksendung
   | anderer
   deriving DecidableEq, BEq, Repr

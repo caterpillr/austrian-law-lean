@@ -11,7 +11,7 @@ also am 2026-12-24 (Fassungsstichtag `fassungsstichtag`). Für Taten davor gilt 
 `inFassung` gibt dafür `none` zurück, das heißt ‚offen‘, nie ‚nein‘ (§ 19 Abs 2 und § 23 Abs 4).
 
 Annahmen:
-* Die Straftaten sind vorsätzlich, außer § 16h. § 5 StGB verlangt Vorsatz, wenn der Tatbestand nichts anderes sagt; die Fahrlässigkeit
+* Die Straftaten sind vorsätzlich, außer § 16h. Nach § 7 Abs 1 StGB ist nur vorsätzliches Handeln strafbar, wenn das Gesetz nichts anderes bestimmt; die Fahrlässigkeit
   nennt nur § 16h. Die Tatsache ‚vorsätzlich‘ ist eine Eingabe.
 * Wertgrenze: „zumindest 100 000 Euro“ (§ 16 Abs 1, NOR40283186) ist eine Untergrenze, die 100 000 Euro selbst erreicht (`schwelleCent` = 10 000 000 Cent).
 * Der Wert einer Transaktion oder Dienstleistung ist eine Tatsachen-Eingabe in Cent.
@@ -31,15 +31,13 @@ Nicht modelliert: § 16c (Einreise), § 16d (Medien), § 16f (Verfall), § 16b A
 
 ## Rechtsprechung
 
-Keine Rechtsprechungssätze in diesem Modul; die Abfrage liegt beim Leser (RIS-WANT Punkt 3). Ergebnis fehlt.
+Keine Rechtsprechungssätze. Im RIS gesucht (31. 12. 2026): OGH zur Norm § 16 und VwGH zur Norm § 16 SanktG 2024 ohne Treffer; nichts zu § 16g
+und § 16a Abs 2 gefunden. Normsuche beim VfGH nicht durchgeführt, Volltexttreffer zu „Sanktionengesetz“ betreffen andere Bestimmungen.
+Materialien nicht gelesen.
 
 ## Befunde
 
 Die Wertgrenze ist inklusiv. Eine Tat unterhalb der Wertgrenze ist nach diesem Modul nicht von dieser Norm erfasst; sie kann nach § 17 als Verwaltungsübertretung strafbar sein.
-
-## Nicht modelliert
-
-siehe oben.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -225,7 +223,9 @@ example : mitHumanitaer .freiheitBisDreiJahre .offen = .offen := by decide
 example : mitHumanitaer .nichtVonDieserNorm .nein = .nein := by decide
 example : inFassung ⟨2026, 12, 23⟩ .freiheitBisDreiJahre = none := by decide
 
-/-! ### Sätze -/
+/-! ### Sätze
+
+Die Sätze entfalten die Definitionen (ausgewiesen): sie halten Grenzen und Ausnahmen fest und behaupten nicht mehr. -/
 
 /-- Ohne Erreichen der Wertgrenze gibt § 16 SanktG keinen Strafrahmen von sechs Monaten bis fünf Jahren. -/
 theorem verstoss16_unter_schwelle (v : Verstoss16) (h : v.wertCent < schwelleCent) (hv : v.vorliegend = true)
@@ -242,7 +242,7 @@ theorem schwelle_inklusiv : erreicht schwelleCent = true := by
   unfold erreicht
   exact decide_eq_true (Nat.le_refl _)
 
-/-- Ohne Vorsatz erfasst § 16 die Tat nicht (kein Fahrlässigkeitsdelikt, § 5 StGB). -/
+/-- Ohne Vorsatz erfasst § 16 die Tat nicht (kein Fahrlässigkeitsdelikt, § 7 Abs 1 StGB). -/
 theorem verstoss16_fahrlaessig_nicht (v : Verstoss16) (h : v.vorsaetzlich = false) :
     v.rahmen = .nichtVonDieserNorm := by
   unfold Verstoss16.rahmen

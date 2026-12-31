@@ -19,17 +19,24 @@ Annahmen:
 
 Lesarten:
 * § 7 Abs 2 („Ebenso ist zu bestrafen“): das Modul übernimmt nur die Strafdrohung des Abs 1 Satz 1 (bis drei Jahre), nicht die
-  Qualifikation des Satzes 2, die nach dem Wortlaut bei Abs 1 steht. Ob die Qualifikation auch für Abs 2 gilt, ist offen; es gibt dazu keine Frage, der Punkt steht im PR.md.
+  Qualifikation des Satzes 2, die nach dem Wortlaut bei Abs 1 steht. Ob die Qualifikation auch für Abs 2 gilt, ist offen: liegt ein
+  Qualifikationsmerkmal vor, ist das Ergebnis `offen`.
+* Die Verdrängung durch eine strengere Strafe (Satz 1 und Abs 2a) wendet das Modul auch auf die Qualifikation des Satzes 2 an, die die Klausel
+  nicht wiederholt (Lesart; Beispiel: `z1`, gewerbsmäßig, strengere Strafe ergibt `verdraengt`). Anders liest `SanktG.Strafbarkeit` den § 16a Abs 2.
+* § 7 Abs 3 (Zoll) hängt daran, dass das Material ‚trotz Fehlens der erforderlichen Bewilligung‘ abgefertigt wird. Das Modul wendet ihn vorsätzlich auf Z 1 und Abs 2 an.
+  Für Z 2 bis 4 (auch „Abs. 1“) und für die Fahrlässigkeit (Abs 2a ist in Abs 3 nicht genannt) ist das Ergebnis `offen`.
 * § 8 Abs 1 Satz 2: die fahrlässige Verwaltungsübertretung ist nur mit Geld bedroht, die vorsätzliche mit Geld oder Freiheitsstrafe.
 * § 8 Abs 2 (Versuch strafbar) ist nicht modelliert; das Modul kennt nur vollendete Handlungen.
 
 ## Rechtsprechung
 
-Keine Rechtsprechungssätze in diesem Modul. Die Abfrage zu § 7 und § 8 liegt beim Leser (RIS-WANT Punkt 1); Ergebnis fehlt.
+Keine Rechtsprechungssätze. Im RIS gesucht (31. 12. 2026): OGH zur Norm § 7 und § 8 ohne Treffer; VwGH zur Norm § 8 ohne Treffer, zu § 7 nur
+96/11/0356 und 97/01/1039, deren Rechtssätze zu § 7 KMG nichts sagen. Volltexttreffer („Kriegsmaterial“) nur teilweise gesichtet, VfGH-Suche
+nicht durchgeführt. Materialien nicht gelesen.
 
 ## Befunde
 
-Die Strafrahmen sind Lesarten der Wortlaute, keine Aussage über Urteile. Der Zoll-Vorbehalt (§ 7 Abs 3) macht eine Tat vor der Abfertigung nicht strafbar.
+Die Strafrahmen sind Lesarten der Wortlaute, keine Aussage über Urteile. Beim Verbringen ohne Bewilligung (Z 1, Abs 2) tritt die Strafbarkeit nach § 7 Abs 3 bei ordnungsgemäßer Gestellung erst mit der Abfertigung ein.
 
 ## Nicht modelliert
 
@@ -37,7 +44,8 @@ Die Strafrahmen sind Lesarten der Wortlaute, keine Aussage über Urteile. Der Zo
 
 ## Geltungsbeginn
 
-KMG § 10 Abs 2c: § 7 Abs 1 und 2a in der Fassung BGBl. I Nr. 72/2011 ab 2012-06-30; § 8 Abs 1 in der Fassung BGBl. I Nr. 50/2012 ab 2012-09-01 (§ 10 Abs 2d). Die Strafen vor dem Fassungsstichtag 2012-09-01 sind nicht modelliert (`inFassung`: `none`).
+KMG § 10 Abs 2e: § 7 Abs 1 und 2a in der Fassung BGBl. I Nr. 161/2013 gelten ab 2014-01-01; § 10 Abs 2g: § 7 Abs 3 in der Fassung BGBl. I
+Nr. 104/2019 ab 2020-07-01; § 10 Abs 2d: § 8 Abs 1 ab 2012-09-01. Vor dem jeweiligen Stichtag geben `inFassung` und `inVwFassung` `none`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -81,6 +89,8 @@ inductive Rahmen where
   | nichtInDiesemParagraphen
   /-- Eine strengere Strafe nach einer anderen Bestimmung geht vor. -/
   | verdraengt
+  /-- Der Wortlaut entscheidet nicht (Abs 2 mit Qualifikationsmerkmal; Abs 3 außerhalb von vorsätzlicher Z 1 und Abs 2). -/
+  | offen
   deriving DecidableEq, Repr
 
 /-- Eine Tat nach § 7 KMG mit den Tatsachen, von denen der Strafrahmen abhängt. Alle Felder sind Pflichtfelder. -/
@@ -98,11 +108,14 @@ structure Tat where
 /-- Der Strafrahmen einer Tat nach § 7 KMG (siehe Dateikopf zur Lesart von Abs 2). -/
 def Tat.rahmen (t : Tat) : Rahmen :=
   if t.anderesStrenger then .verdraengt
-  else if t.zollNichtAbgefertigt then .nichtInDiesemParagraphen
+  else if !t.vorsaetzlich && decide (t.tatbild = Tatbild.z2) then .nichtInDiesemParagraphen
+  else if t.zollNichtAbgefertigt then
+    if t.vorsaetzlich && (decide (t.tatbild = Tatbild.z1) || decide (t.tatbild = Tatbild.euRecht)) then .nichtInDiesemParagraphen
+    else .offen
   else if t.vorsaetzlich then
-    if t.gewerbsmaessigOderUrkunde && decide (t.tatbild ≠ Tatbild.euRecht) then .freiheitSechsMonateBisFuenfJahre
+    if t.gewerbsmaessigOderUrkunde then
+      if decide (t.tatbild = Tatbild.euRecht) then .offen else .freiheitSechsMonateBisFuenfJahre
     else .freiheitBisDreiJahre
-  else if decide (t.tatbild = Tatbild.z2) then .nichtInDiesemParagraphen
   else .freiheitBisZweiJahreOderGeld360
 
 /-- Der Strafrahmen ab dem Fassungsstichtag von § 7 (2020-07-01); davor `none`. -/
@@ -165,7 +178,10 @@ def beispielVerwaltungsgeld : VwTat :=
 example : beispielGewerbsmaessig.rahmen = .freiheitSechsMonateBisFuenfJahre := by decide
 example : beispielFahrlaessig.rahmen = .freiheitBisZweiJahreOderGeld360 := by decide
 example : (Tat.mk .z2 false false false false).rahmen = .nichtInDiesemParagraphen := by decide
-example : (Tat.mk .euRecht true true false false).rahmen = .freiheitBisDreiJahre := by decide
+example : (Tat.mk .euRecht true true false false).rahmen = .offen := by decide
+example : (Tat.mk .euRecht true false false false).rahmen = .freiheitBisDreiJahre := by decide
+example : (Tat.mk .z3 true false false true).rahmen = .offen := by decide
+example : (Tat.mk .z1 false false false true).rahmen = .offen := by decide
 example : (Tat.mk .z1 true true true false).rahmen = .verdraengt := by decide
 example : (Tat.mk .z1 true false false true).rahmen = .nichtInDiesemParagraphen := by decide
 example : beispielVerwaltungsgeld.rahmen.hoechstbetragCent = some 4000000 := by decide
@@ -174,7 +190,9 @@ example : (VwTat.mk false true true).rahmen = .tatbestandNicht := by decide
 example : inFassung ⟨2020, 6, 30⟩ beispielGewerbsmaessig = none := by decide
 example : inVwFassung ⟨2012, 8, 31⟩ (VwTat.mk true false true) = none := by decide
 
-/-! ### Sätze -/
+/-! ### Sätze
+
+Die Sätze entfalten die Definitionen (ausgewiesen). -/
 
 /-- Fahrlässig begangene Taten nach § 7 KMG erreichen nie den Rahmen der Qualifikation (sechs Monate bis fünf Jahre). -/
 theorem fahrlaessig_nie_qualifiziert (t : Tat) (h : t.vorsaetzlich = false) :
@@ -186,9 +204,9 @@ theorem fahrlaessig_nie_qualifiziert (t : Tat) (h : t.vorsaetzlich = false) :
 
 /-- Das Erschleichen (Z 2) fahrlässig begangen ist nicht in § 7 erfasst. -/
 theorem z2_fahrlaessig_nicht_erfasst (t : Tat) (h : t.vorsaetzlich = false) (h2 : t.tatbild = .z2)
-    (h3 : t.anderesStrenger = false) (h4 : t.zollNichtAbgefertigt = false) : t.rahmen = .nichtInDiesemParagraphen := by
+    (h3 : t.anderesStrenger = false) : t.rahmen = .nichtInDiesemParagraphen := by
   unfold Tat.rahmen
-  simp [h, h2, h3, h4]
+  simp [h, h2, h3]
 
 /-- Eine Verwaltungsübertretung nach § 8 ist nur mit Geld bedroht, wenn sie fahrlässig begangen wird. -/
 theorem vw_fahrlaessig_nur_geld (t : VwTat) (h1 : t.handlung = true) (h2 : t.gerichtlichStrafbar = false)

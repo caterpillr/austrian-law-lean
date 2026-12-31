@@ -40,7 +40,7 @@ Kein Build; Dokumentnummern (`NOR…`), Daten außerhalb der Texte (11. 2. 2025)
 
 | Nr | Klasse | Erledigung |
 | --- | --- | --- |
-| 1 | 1 | abgelehnt: § 17 hat Abs 1 bis 8 (Abs 7 und 8 mit Umsatzgrenze stehen dort, im Wortlaut gelesen); § 18 hat nur Abs 1 bis 4. Keine Änderung. |
+| 1 | 1 | zuerst zu Unrecht abgelehnt, nach der zweiten Prüfung behoben: § 17 hat nur Abs 1 bis 5; Umsatzgrenze und juristische Person bei Pflichtverletzungen stehen in § 18 Abs 7 und 8 (`reviews/2026-12-31-sanktg-kmg-pr.md`, Fund 3). |
 | 2 | 1 | behoben: `verfolgungEnde` ohne Hemmung; Hemmung nur bei `strafbarkeitEnde` (§ 17 Abs 5 Satz 2). |
 | 3 | 1 | nicht behoben, offen: § 16g gilt nach dem Wortlaut auch für §§ 17, 18. Im Modul als offen benannt (Kopf `Verwaltungsstrafen`, Nicht modelliert), Wertung fehlt dort. Siehe PR.md. |
 | 4 | 1 | behoben: `anderesStrenger` aus `Kriegsmaterial16e` und `GrobFahrlaessig` entfernt (keine Klausel im Wortlaut). |
@@ -55,7 +55,7 @@ Kein Build; Dokumentnummern (`NOR…`), Daten außerhalb der Texte (11. 2. 2025)
 | 13 | 2 | behoben: Docstring nennt § 2 Abs 1 Z 1, 2 und 7. |
 | 14 | 2 | behoben: Frage und Antwort nennen Finanzmarktteilnehmer, Führung oder Kontrollmangel (§ 17 Abs 7). |
 | 15 | 2 | behoben: Docstring nennt die Summe von 5 Mio oder 10 vH, ohne Wahl. |
-| 16 | 2 | behoben: Geltungsbeginn berichtigt (§ 17 ab 2026; § 18 Abs 1 bis 4 ab 2025-02-11; § 18 Abs 5 bis 8 fehlen in der Gesamtfassung); welche Funktionen den Stichtag nicht prüfen, steht im Kopf. |
+| 16 | 2 | behoben: Geltungsbeginn berichtigt (§ 17 ab 2026; § 18 Abs 1 bis 4 ab 2025-02-11; § 18 Abs 5 bis 8 ab 2026-01-01); welche Funktionen den Stichtag nicht prüfen, steht im Kopf. |
 | 17 | 3 | behoben: Docstrings ergänzt (Durchfuhr, andere Vermögenswerte). |
 | 18 | 3 | behoben: Abschnitte `## Rechtsprechung`, `## Befunde`, `## Nicht modelliert` in allen Modulen. |
 | 19 | 3 | behoben: Lesart gestrichen, der Wortlaut nennt § 18 Abs 1 ausdrücklich. |
