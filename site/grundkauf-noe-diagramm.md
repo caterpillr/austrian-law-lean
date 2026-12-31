@@ -22,26 +22,29 @@ In Niederösterreich braucht Land- und Forstgrund eine Genehmigung. Ausländer b
 
 | Ausnahme (Land und Forst, § 5) | Bedingung |
 |---|---|
-| Ehegatten, Partner, gerade Linie, Geschwister und deren Partner, Onkel/Tante und Neffe/Nichte samt Partnern | immer |
-| Aufteilung nach Scheidung oder Auflösung | binnen zwei Jahren |
+| Ehegatten, eingetragene Partner, Verwandte und Verschwägerte in gerader Linie (auch Schwiegerkinder), Geschwister und deren Partner, Onkel oder Tante und Neffe oder Nichte samt deren Partnern | immer |
+| Aufteilung nach Scheidung oder Auflösung | binnen zwei Jahren, zwischen den früheren Partnern, zur Aufteilung des Vermögens |
 | Eigentum an kleiner Fläche | höchstens 3000 m², in Weinbaufluren 1000 m², alle angrenzenden Flächen zusammen |
 | Pacht oder andere Nutzung | höchstens 2 ha |
 | Miteigentum aufheben oder Quoten ändern | ohne neuen Miteigentümer |
 | Öffentlicher Zweck | von der Behörde bestätigt |
-| Weg- und Leitungsrechte, Liegenschaftsteilung, Agrarbehörde | nach dem Gesetz |
+| Geh-, Fahr-, Bringungs- und Leitungsrechte, Gebäudedienstbarkeiten, regulierte Nutzungsrechte | nur diese |
+| Liegenschaftsteilung (Trennstücke), Agrarbehörde | nach dem Gesetz |
 
 
 | Ausländer: frei nach § 18 | Bedingung |
 |---|---|
-| Gemeinsam mit Ehegatten oder Partner | eine Person ist Österreicher oder gleichgestellt |
-| Ehegatten oder Partner | mindestens zehn Jahre verheiratet oder verpartnert |
+| Gemeinsam mit Ehegatten oder eingetragenem Partner | eine Person ist Österreicher oder gleichgestellt |
+| Ehegatten oder eingetragene Partner | mindestens zehn Jahre verheiratet oder verpartnert |
 | Gerade Linie, Geschwister | Adoption mindestens seit mehr als zehn Jahren |
 | Aufteilung nach Scheidung | binnen zwei Jahren |
-| Liegenschaftsteilung | nur Eigentum |
+| Liegenschaftsteilung | nur Eigentum, geringwertige Trennstücke |
 
 ## Was Sie wissen sollten
 
-* **Frist.** Antrag binnen drei Monaten ab Vertrag (§ 10). Zu spät ist eine Verwaltungsübertretung, bis 21.800 Euro (§ 38).
+* **Frist.** Antrag binnen drei Monaten ab Vertrag (§ 10), für Ausländer bei der Landesregierung (§ 22). Zu spät ist eine Verwaltungsübertretung, bis 21.800 Euro (§ 38).
+* **Frist vorbei?** Holen Sie den Antrag sofort nach. Fordert die Behörde Sie auf und Sie tun vier Wochen nichts, wird das Geschäft unwirksam (§ 25).
+* **Ausländische Firmen, Vereine und Stiftungen** zählen mit, etwa wenn die Firma überwiegend in ausländischem Besitz ist (§ 3 Z 6).
 * **Ohne Genehmigung** darf der Vertrag nicht durchgeführt werden, Sie bleiben gebunden (§ 25). Wird sie versagt, ist er unwirksam; ebenso, wenn Sie nach Aufforderung der Behörde vier Wochen nichts tun.
 * **Vorzeitig nutzen** ist verboten und kann ein Nutzungsverbot bringen.
 * **Bauland** hat für Österreicher und Gleichgestellte keine eigene Regel.

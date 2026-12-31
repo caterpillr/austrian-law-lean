@@ -56,24 +56,38 @@ def la (n : Lean.Name) : String := docs `AustrianLawLean.NoeGVG.Auslaender (`Aus
 def lv (n : Lean.Name) : String := docs `AustrianLawLean.NoeGVG.Verfahren (`AustrianLawLean.NoeGVG.Verfahren ++ n)
 
 def auslFrage : Baum Lage Blatt :=
-  .fragen2 "ausl" "Sind Sie ausländisch und nicht\ngleichgestellt? (Gleichgestellt: EU, EWR\nund Staatsvertrag)" Lage.ausl "LNO40012347" (la `genehmigungNoetig) .offen
-    (.fragen2 "ausl18" "Erwerben Sie von Ehegatten oder\neingetragenem Partner (mindestens\n10 Jahre), Verwandten in gerader Linie,\nGeschwistern oder binnen 2 Jahren nach\nScheidung? (Adoption über 10 Jahre)" Lage.nahe "LNO40041042" (lv `genehmigungsfrei18) .offen (.blatt .weiter)
-      (.fragen2 "gemeinsam" "Kaufen Sie gemeinsam mit Ehegatten\noder Partner, der Österreicher oder\ngleichgestellt ist?" Lage.gemeinsam "LNO40041042" (lv `genehmigungsfrei18) .offen
-        (.blatt .weiter) (.blatt .auslGenehmigung)))
-    (.blatt .weiter)
+  frageSicher "ausl" "Sind Sie (auch als Firma, Verein oder\nStiftung) ausländisch und nicht gleich-\ngestellt? (EU, EWR, Staatsvertrag)" Lage.ausl "LNO40012347" (la `genehmigungNoetig)
+    (frageAusnahme "agem" "Kaufen Sie gemeinsam mit Ehegatten oder\neingetragenem Partner, der Österreicher\noder gleichgestellt ist?" Lage.gemeinsam "LNO40041042" (lv `genehmigungsfrei18)
+      (.blatt .weiter)
+      (frageAusnahme "afam" "Von Ehegatten oder eingetr. Partner nach\n10 Jahren, oder in gerader Linie oder von\nGeschwistern (Adoption seit über 10\nJahren)?" Lage.nahe "LNO40041042" (lv `genehmigungsfrei18)
+        (.blatt .weiter)
+        (frageAusnahme "asch" "Binnen 2 Jahren nach Scheidung, zwischen\nden früheren Partnern, zur Aufteilung?" Lage.trennung "LNO40041042" (lv `genehmigungsfrei18)
+          (.blatt .weiter)
+          (frageAusnahme "atrenn" "Geringwertiges Trennstück nach dem\nLiegenschaftsteilungsgesetz?" Lage.sonst "LNO40041042" (lv `genehmigungsfrei18)
+            (.blatt .weiter) (.blatt .auslGenehmigung)))))
+    (.blatt .weiter) (.blatt .offen)
 
 def wasBaum : Baum Lage Blatt :=
   wasFrage "LNO40041028" (lg `Art) (.blatt .person) (.blatt .person)
-    (.fragen2 "miete" "Pachten Sie mehr als 2 ha Land- oder\nForstfläche, oder bekommen Sie (als\nausländische Person) eine Stellung wie\nein Eigentümer?" Lage.miete "LNO40041029" (lg `ausnahmeFestgestellt) .offen (.blatt .person) (.blatt .mieteFrei))
+    (frageSicher "miete" "Pachten Sie mehr als 2 ha Land- oder\nForstfläche, oder bekommen Sie als aus-\nländische Person eine Stellung wie ein\nEigentümer?" Lage.miete "LNO40041029" (lg `ausnahmeFestgestellt)
+      (.blatt .person) (.blatt .mieteFrei) (.blatt .offen))
     (.blatt .erben) (.blatt .offen)
 
 def lfBaum : Baum Lage Blatt :=
-  .fragen2 "lf" "Ist der Grund land- oder\nforstwirtschaftlich (auch Hofgebäude)?" Lage.lf "LNO40041028" (lg `genehmigungspflichtFestgestellt) .offen
-    (.fragen2 "familie" "Von Ehegatten, Partner, gerader Linie,\nGeschwistern (auch deren Partner),\nOnkel oder Tante und Neffe oder Nichte,\noder binnen 2 Jahren nach Scheidung?" Lage.nahe "LNO40041029" (lg `ausnahmeFestgestellt) .offen
+  frageSicher "lf" "Als Grünland Land- und Forstwirtschaft,\nHofstelle oder Freihaltefläche gewidmet\nund genutzt oder Teil eines Betriebs?" Lage.lf "LNO40041028" (lg `genehmigungspflichtFestgestellt)
+    (frageAusnahme "lffam" "Zwischen Ehegatten, eingetr. Partnern, in\ngerader Linie (auch Schwiegerkinder),\nGeschwistern, Onkel oder Tante und Neffe\noder Nichte (auch deren Partner)?" Lage.lfFam "LNO40041029" (lg `ausnahmeFestgestellt)
       (.blatt .lfFrei)
-      (.fragen2 "sonst" "Andere Ausnahme? Miteigentum aufheben,\nbestätigter öffentlicher Zweck, Agrar-\nbehörde, Liegenschaftsteilung, nur Weg-\nund Leitungsrechte, Eigentum bis\n3000 m² (Weinbau 1000 m²), Pacht bis 2 ha" Lage.sonst "LNO40041029" (lg `ausnahmeFestgestellt) .offen
-        (.blatt .lfFrei) (.blatt .lfGenehmigung)))
-    (.blatt .ohne)
+      (frageAusnahme "lfmit" "Wird Miteigentum aufgehoben oder ändern\nsich Anteile, ohne neue Miteigentümer?" Lage.lfAnteil "LNO40041029" (lg `ausnahmeFestgestellt)
+        (.blatt .lfFrei)
+        (frageAusnahme "lfsch" "Binnen 2 Jahren nach Scheidung, zwischen\nden früheren Partnern, zur Aufteilung?" Lage.trennung "LNO40041029" (lg `ausnahmeFestgestellt)
+          (.blatt .lfFrei)
+          (frageAusnahme "lfklein" "Nur Eigentum: alle aneinandergrenzenden\nFeld- und Waldgründe zusammen höchstens\n3000 m² (Weinbauflur 1000 m²)?" Lage.lfKlein "LNO40041029" (lg `ausnahmeFestgestellt)
+            (.blatt .lfFrei)
+            (frageAusnahme "lfpacht" "Nur Nutzung (z. B. Pacht), höchstens\n2 ha Land- und Forstfläche?" Lage.lfPacht "LNO40041029" (lg `ausnahmeFestgestellt)
+              (.blatt .lfFrei)
+              (frageAusnahme "lfsonst" "Nur Weg- oder Leitungsrechte, Trennstück,\nAgrarbehörde, oder öffentlicher Zweck mit\nBestätigung?" Lage.lfSonst "LNO40041029" (lg `ausnahmeFestgestellt)
+                (.blatt .lfFrei) (.blatt .lfGenehmigung)))))))
+    (.blatt .ohne) (.blatt .offen)
 
 /-- Das Bild zum Grund. -/
 def grund (l : Lage) : Blatt := auswerten l lfBaum
@@ -99,37 +113,38 @@ def Blatt.kasten : Blatt → Kasten
   | .weiter => ⟨"weiter", "Weiter im zweiten Bild:\nIst es Land- oder Forstgrund?", .ende, "LNO40041028", lg `genehmigungspflichtFestgestellt⟩
   | .erben => ⟨"erben", "Keine Genehmigung nach diesem\nGesetz: Es regelt Geschäfte unter\nLebenden.", .ende, "LNO40041028", lg `genehmigungspflichtFestgestellt⟩
   | .mieteFrei => ⟨"miete-frei", "Keine Genehmigung nach diesem\nGesetz für diese Miete oder Pacht.", .ende, "LNO40041029", lg `ausnahmeFestgestellt⟩
-  | .auslGenehmigung => ⟨"ausl-gen", "Genehmigung nötig. Antrag binnen\n3 Monaten ab Vertrag bei der\nGrundverkehrsbehörde. Bei Land- und\nForstgrund zusätzlich zweites Bild.", .ende, "LNO40012347", la `genehmigungNoetig⟩
+  | .auslGenehmigung => ⟨"ausl-gen", "Genehmigung nötig. Antrag binnen 3\nMonaten ab Vertrag bei der Landes-\nregierung. Bei Land- und Forstgrund\nbraucht es zusätzlich die Grundver-\nkehrsbehörde (zweites Bild).", .ende, "LNO40012347", la `genehmigungNoetig⟩
   | .lfFrei => ⟨"lf-frei", "Keine Genehmigung nach § 4.\nFürs Grundbuch die Ausnahme\nnachweisen, etwa durch Urkunde.", .ende, "LNO40041029", lg `ausnahmeFestgestellt⟩
   | .lfGenehmigung => ⟨"lf-gen", "Genehmigung nötig. Antrag binnen\n3 Monaten ab Vertrag bei der\nGrundverkehrsbehörde. Vorher darf\nnicht durchgeführt werden.", .ende, "LNO40041028", lg `genehmigungspflichtFestgestellt⟩
-  | .ohne => ⟨"ohne", "Kein Land- und Forstgrund: keine\nweitere Genehmigung nach diesem\nGesetz.", .ende, "LNO40041028", lg `genehmigungspflichtFestgestellt⟩
-  | .offen => ⟨"offen", "Offen: Bringen Sie den Antrag binnen\n3 Monaten ab Vertrag bei der\nGrundverkehrsbehörde ein.", .ende, "LNO40088270", lv `antragRechtzeitig⟩
+  | .ohne => ⟨"ohne", "Kein Land- und Forstgrund: keine\nGenehmigung nach dem Teil für Feld und\nWald.", .ende, "LNO40041028", lg `genehmigungspflichtFestgestellt⟩
+  | .offen => ⟨"offen", "Offen: Antrag binnen 3 Monaten ab\nVertrag, für Feld bei der Grundverkehrs-\nbehörde, als Ausländer bei der Landes-\nregierung. Frist vorbei? Sofort nachholen.", .ende, "LNO40088270", lv `antragRechtzeitig⟩
 
 def wasDiagramm : Diagramm :=
   zeichnen "Niederösterreich: Was bekommen Sie?\nUnsicher? Antrag binnen 3 Monaten." Blatt.kasten wasBaum
 
 def personDiagramm : Diagramm :=
-  zeichnen "Niederösterreich: Wer sind Sie?\nUnsicher? Antrag binnen 3 Monaten." Blatt.kasten auslFrage
+  zeichnen "Niederösterreich: Wer sind Sie?\nUnsicher bei einer Ausnahme? Dann nein." Blatt.kasten auslFrage
 
 def lfDiagramm : Diagramm :=
-  zeichnen "Niederösterreich: Land- und Forstgrund\nUnsicher? Antrag binnen 3 Monaten ab Vertrag." Blatt.kasten lfBaum
+  zeichnen "Niederösterreich: Land- und Forstgrund\nUnsicher bei einer Ausnahme? Dann nein.\nAntrag binnen 3 Monaten ab Vertrag." Blatt.kasten lfBaum
 
 /-! ## Vergleich mit dem Modell -/
 
 open Genehmigung (Art Rechtsgeschaeft)
 
 /-- Die Antworten als Geschäft: Familie in `angehoerige`, die übrigen Ausnahmen gesammelt in `agrarbehoerde` (eines von mehreren gleich wirkenden Feldern). -/
-def geschaeft (art : Art) (lf familie sonst : Bool) : Rechtsgeschaeft :=
-  ⟨art, lf, false, false, familie, false, 100000, false, 100000, sonst⟩
+def geschaeft (art : Art) (lf fam anteil sch klein pacht sonst : Bool) : Rechtsgeschaeft :=
+  ⟨art, lf, anteil, sonst, fam, sch, if klein then 3000 else 100000, false, if pacht then 20000 else 100000, false⟩
 
-/-- **Satz:** Das zweite Bild sagt ‚Genehmigung‘ genau dann, wenn das Modell die Genehmigungspflicht feststellt. -/
-theorem noe_land_wie_modell (lf familie sonst : Bool) :
-    let l : Lage := { leer with lf := .ofBool lf, nahe := .ofBool familie, sonst := .ofBool sonst }
-    (grund l = .lfGenehmigung ↔ Genehmigung.genehmigungspflichtFestgestellt (geschaeft .eigentum lf familie sonst) = true) ∧
-    (grund l = .lfGenehmigung ↔ Genehmigung.genehmigungspflichtFestgestellt (geschaeft .nutzung lf familie sonst) = true) := by
-  cases lf <;> cases familie <;> cases sonst <;> decide
+/-- **Satz:** Die Land- und Forst-Ausnahmefragen folgen `genehmigungspflichtFestgestellt`, beim Eigentum ohne die Frage nach der Pacht,
+    bei der Nutzung ohne die Flächenfrage fürs Eigentum. -/
+theorem noe_land_wie_modell (lf fam anteil sch klein sonst : Bool) :
+    (grund { leer with lf := .ofBool lf, lfFam := .ofBool fam, lfAnteil := .ofBool anteil, trennung := .ofBool sch, lfKlein := .ofBool klein, lfSonst := .ofBool sonst } = .lfGenehmigung ↔
+      Genehmigung.genehmigungspflichtFestgestellt (geschaeft .eigentum lf fam anteil sch klein false sonst) = true) ∧
+    (grund { leer with lf := .ofBool lf, lfFam := .ofBool fam, lfAnteil := .ofBool anteil, trennung := .ofBool sch, lfPacht := .ofBool klein, lfSonst := .ofBool sonst } = .lfGenehmigung ↔
+      Genehmigung.genehmigungspflichtFestgestellt (geschaeft .nutzung lf fam anteil sch false klein sonst) = true) := by
+  cases lf <;> cases fam <;> cases anteil <;> cases sch <;> cases klein <;> cases sonst <;> decide
 
-/-- **Satz:** Die Flächengrenzen: Eigentum ab 3001 m², Pacht ab über 2 ha. -/
 theorem noe_grenzen :
     Genehmigung.genehmigungspflichtFestgestellt ⟨.eigentum, true, false, false, false, false, 3000, false, 0, false⟩ = false ∧
     Genehmigung.genehmigungspflichtFestgestellt ⟨.eigentum, true, false, false, false, false, 3001, false, 0, false⟩ = true ∧
@@ -139,14 +154,13 @@ theorem noe_grenzen :
   decide
 
 /-- **Satz:** Die Ausländer-Weichen folgen `genehmigungNoetig` (Eigentum, keine Gleichstellung). -/
-theorem noe_ausl_wie_modell (nahe gem : Bool) :
-    let l : Lage := { leer with ausl := .ja, nahe := .ofBool nahe, gemeinsam := .ofBool gem }
+theorem noe_ausl_wie_modell (gem nahe sch trenn : Bool) :
+    let l : Lage := { leer with ausl := .ja, gemeinsam := .ofBool gem, nahe := .ofBool nahe, trennung := .ofBool sch, sonst := .ofBool trenn }
     (gesamt l = .auslGenehmigung ↔
       Auslaender.genehmigungNoetig ⟨2026, 12, 30⟩ (.mensch false) ⟨.nein, .nein, false, false⟩ .eigentum .nein
-        ⟨gem, none, nahe, none, ⟨2026, 12, 30⟩, false, false, false⟩ = some .ja) := by
-  cases nahe <;> cases gem <;> decide +kernel
+        ⟨gem, none, nahe, none, ⟨2026, 12, 30⟩, sch, sch, trenn⟩ = some .ja) := by
+  cases gem <;> cases nahe <;> cases sch <;> cases trenn <;> decide +kernel
 
-/-- **Satz:** Bei Erbschaft und Vermächtnis endet das erste Bild ohne Pflicht. -/
 theorem noe_erben (l : Lage) (h : l.was = .erben) : gesamt l = .erben ∧ (gesamt l).folge = .keine := by
   have e : auswerten l wasBaum = .erben := by rw [wasBaum, wasFrage_wert, h]; rfl
   have g : gesamt l = .erben := by unfold gesamt; rw [e]
@@ -164,7 +178,7 @@ theorem noe_frist :
 
 /-- **Satz:** Jedes Ergebnis ist erreichbar. -/
 theorem noe_jedes_blatt :
-    [({ leer with was := .erben } : Lage), { leer with was := .miete }, { leer with ausl := .ja }, { leer with lf := .ja, nahe := .ja }, { leer with lf := .ja }, leer, { leer with was := .unklar }].map gesamt =
+    [({ leer with was := .erben } : Lage), { leer with was := .miete }, { leer with ausl := .ja }, { leer with lf := .ja, lfFam := .ja }, { leer with lf := .ja }, leer, { leer with was := .unklar }].map gesamt =
     [.erben, .mieteFrei, .auslGenehmigung, .lfFrei, .lfGenehmigung, .ohne, .offen] := by
   decide +kernel
 
