@@ -76,7 +76,7 @@ example : gutachtenFrist ⟨2026, 10, 29⟩ = some (.wochen 4) ∧ gutachtenFris
 /-- § 48 Abs 1: Sind geplante Grundteilungen und Bauvorhaben am `tag` rechtzeitig bekannt gegeben? Danach ist es keine
     Säumnis mit Rechtsfolge, sie sind nur ‚nach Möglichkeit‘ zu berücksichtigen. -/
 def meldungRechtzeitig (kundmachung tag : Datum) : Option Wertung :=
-  if Datum.le ab2025 kundmachung then some ((endeMitOderOhne (kundmachung.plusMonate 1)).rechtzeitig tag.toTag) else none
+  if zaehlbarAb ab2025 kundmachung then some ((endeMitOderOhne (kundmachung.plusMonate 1)).rechtzeitig tag.toTag) else none
 
 example : meldungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = some .ja
     ∧ meldungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 3⟩ = some .nein
@@ -151,7 +151,7 @@ example : aufhebungZulaessig ab2025 .ja true = some .ja ∧ aufhebungZulaessig a
 /-- Ist die Nichtigerklärung eines gegen den Plan verstoßenden Bescheids am `tag` noch möglich (Frist: zwei Jahre nach
     Rechtskraft der Baubewilligung)? Vor der Rechtskraft offen; `none` für Rechtskraft vor dem 1. August 2019 (§ 59 Abs 1). -/
 def nichtigerklaerungInFrist (rechtskraft tag : Datum) : Option Wertung :=
-  if Datum.lt rechtskraft ⟨2019, 8, 1⟩ then none else some <|
+  if !zaehlbarAb ⟨2019, 8, 1⟩ rechtskraft then none else some <|
   if Datum.lt tag rechtskraft then .offen else (endeMitOderOhne (rechtskraft.plusJahre 2)).rechtzeitig tag.toTag
 
 example : nichtigerklaerungInFrist ⟨2024, 3, 4⟩ ⟨2026, 3, 4⟩ = some .ja

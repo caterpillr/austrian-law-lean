@@ -34,7 +34,7 @@ theorem konzept_braucht_bescheid :
     Ja, innerhalb der Auflagefrist ist dazu jedermann berechtigt; die Einwände müssen begründet und schriftlich sein
     (§ 42 Abs 4 Bgld. RPG 2019). -/
 theorem einwand_am_letzten_tag :
-    Entwicklungskonzept.erinnerungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 13⟩ ⟨2026, 4, 13⟩ = .ja := by decide +kernel
+    Entwicklungskonzept.erinnerungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 13⟩ ⟨2026, 4, 13⟩ = some .ja := by decide +kernel
 
 /-- Sie bauen in Österreich, im Burgenland, und haben seit 4. März 2024 eine rechtskräftige Baubewilligung, die dem
     Flächenwidmungsplan widerspricht. Kann sie am 5. März 2026 noch für nichtig erklärt werden?
