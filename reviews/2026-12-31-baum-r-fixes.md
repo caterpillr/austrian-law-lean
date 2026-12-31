@@ -200,3 +200,8 @@ stichprobenweise. Geändert:
 * **NÖ-Seite:** Satz zur Adoption sprachlich richtiggestellt.
 
 Die Weichen und Sätze sind unverändert, nur Fragetexte. `origin/main` eingemischt, ein Konflikt in `site/build.py` (Themenliste) gelöst.
+
+Prüfungen auf dem Endstand, nach dem Einmischen von `origin/main`: alle DotExport-Module mit `--wfail` gebaut, `dot_export.sh --pruefen`
+stimmt, 69 Textprüfungen. Nicht sauber sind nur `hinweise` (sechs Meldungen zu alten Zeilen in `CORRECTIONS.md`) und `streng` (26 Sätze in
+`OoeGVG/Ausnahmen.lean` und `NoeGVG/Ausnahmen.lean`, beide hier nicht geändert). `stellen`: 0 Fehler, 217 Warnungen.
+Nicht gelaufen: Gate, Vollbau, npm-Bau, Ansicht der Seiten im Browser.
