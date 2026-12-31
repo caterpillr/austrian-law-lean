@@ -1,6 +1,7 @@
 import AustrianLawLean.KrntVStR.Gemeinderat
 import AustrianLawLean.GemeindeOrdnung.Beschluss
 import AustrianLawLean.GemeindeOrdnung.Sitzungsfristen
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Villacher Stadtrecht 1998 (K-VStR): Einberufung, Beschlussfähigkeit und Beschlussfassung des Gemeinderates
@@ -32,6 +33,12 @@ Zitate (wörtlich, Auszüge):
 Modelliert ist die heute geltende Fassung der Paragraphen 36, 38 und 39 ab 1. Jänner 2023. Die früheren Fassungen von § 36, § 38 und § 39 (bis
 31. Dezember 2022) sind nicht gelesen: Für einen Stichtag vor dem 1. Jänner 2023
 antworten alle Funktionen mit `none`.
+
+## Novelle LGBl. Nr. 72/2026
+
+Die Novelle vom 19. November 2026 fügt nach § 36 Abs 2 den Abs 2a ein (Abberaumung einer Sitzung) und ändert weitere
+Bestimmungen, nicht aber § 36 Abs 1 und 2 und die §§ 38 und 39. Die konsolidierte Fassung im RIS enthält sie beim Abruf
+noch nicht. *Abs 2a ist nicht modelliert.*
 
 ## Rechtsprechung
 
@@ -68,14 +75,14 @@ Keine.
   Abs 5 hat eigene Zweidrittelregel, nicht gerechnet.
 * § 36 Abs 2 Zustellungsart (Ersatzzustellung, elektronische Übermittlung mit Zustimmung) und die Ersatzmitglieder-Einberufung.
 * § 37 (Öffentlichkeit, Ausschluss mit zwei Dritteln), § 40 (Befangenheit), § 41 bis 50 (Anträge, Fragestunde, Niederschrift).
-* § 38 Abs 2 Satz 1 (zweite Sitzung innerhalb von zwei Wochen anzuberaumen, unerledigte Tagesordnungspunkte) und Satz 3 (Hinweis in der Einberufung): nicht gerechnet, die Frist ist nicht geprüft.
 * § 36 Abs 1: Vorschlag der Tagesordnung und Angabe des Grundes beim Verlangen sind Eingaben, die das Modell nicht prüft (`einberufungVerlangt` prüft nur die Zahl der Verlangenden).
 * § 38 Abs 4: Abs 1 und 2 gelten auch für Wahlen und Gelöbnis; das Modell rechnet Wahlen nicht gesondert.
 * § 39 Abs 3 (Beschluss unter Verletzung von § 39 Abs 1) und die Folgen nach § 36 Abs 4 sind nicht gerechnet; `unwirksam` steht nur für die fehlende Beschlussfähigkeit (§ 38 Abs 3).
 * @nicht-modelliert 10000278/p36/abs2/satz2: Ersatzzustellung nach § 16 ZustG (Zustellart, nicht gerechnet).
 * @nicht-modelliert 10000278/p36/abs2/satz3: Übermittlung in anderer technischer Weise mit schriftlicher Zustimmung (Zustellart).
-* @nicht-modelliert 10000278/p36/abs2/satz4: mündliche oder telefonische Einberufung der Ersatzmitglieder in dringenden Fällen (Verfahren).
-* @nicht-modelliert 10000278/p36/abs2/satz5: Kundmachung von Zeit, Ort und Tagesordnung an der Amtstafel und im Internet (Verfahren).
+* @nicht-modelliert 10000278/p36/abs2/satz4: die Sendebestätigung gilt dann als Zustellnachweis (Nachweisfrage).
+* @nicht-modelliert 10000278/p36/abs2/satz5: mündliche oder telefonische Einberufung der Ersatzmitglieder in dringenden Fällen (Verfahren).
+* @nicht-modelliert 10000278/p36/abs2/satz6: Kundmachung von Zeit, Ort und Tagesordnung an der Amtstafel und im Internet; keine Rechtsfolge für den Beschluss in den gerechneten Absätzen.
 * @nicht-modelliert 10000278/p36/abs3: Vorsitz durch den Bürgermeister oder seinen Stellvertreter (Personenfrage).
 * @nicht-modelliert 10000278/p36/abs4: Folgen eines Beschlusses unter Verletzung des Vorsitzes (Rechtsfolge, nicht gerechnet).
 * @nicht-modelliert 10000278/p36/abs5: Tagesordnungsbeschluss mit zwei Dritteln (eigene Mehrheit, nicht gerechnet).
@@ -129,6 +136,19 @@ def beschlussfaehigErste (stichtag : Datum) (vorsitzDa : Bool) (anwesend : Nat) 
 /-- Beschlussfähigkeit der zweiten Sitzung mit Geltungsbeginn; davor `none`. -/
 def beschlussfaehigZweite (stichtag : Datum) (vorsitzDa : Bool) (anwesend : Nat) : Option Wertung :=
   seit beginn stichtag (beschlussfaehigZweiteW vorsitzDa anwesend)
+
+/-- § 38 Abs 2 Satz 1 und 3, Abs 3: Ist die zweite Sitzung so einberufen, dass Beschlüsse wirken können? Die Einberufung
+nennt nur die noch unerledigten Punkte (`nurUnerledigte`), die Sitzung findet innerhalb von zwei Wochen statt und die
+Einberufung weist darauf hin (`hinweis`). Lesart: Die zwei Wochen zählen ab der ersten, nicht beschlussfähigen Sitzung,
+14 Tage; fällt das Ende auf einen freien Tag, ist bis zum nächsten Werktag `offen`. Fehlt etwas, gilt § 36 Abs 4 sinngemäß
+(`nein`: keine rechtliche Wirkung). `none` vor dem 1. Jänner 2023.
+    @key 10000278/p38/abs2/satz1
+    @key 10000278/p38/abs2/satz3 -/
+def zweiteSitzungOrdnungsgemaess (stichtag ersteSitzung zweiteSitzung : Datum) (nurUnerledigte hinweis : Bool) :
+    Option Wertung :=
+  seit beginn stichtag
+    ((Wertung.ofBool (nurUnerledigte && hinweis && Datum.lt ersteSitzung zweiteSitzung)).und
+      (Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage ersteSitzung 14) zweiteSitzung))
 
 /-- Verlangen auf Einberufung nach § 36 Abs 1: „wenigstens elf Mitglieder“. Der Vorschlag der Tagesordnung ist hier nicht geprüft
 (Eingabe, siehe Dateikopf). Mehr Verlangende als Mitglieder sind unmöglich: `offen`.
@@ -195,5 +215,25 @@ example : einberufungVerlangt ⟨2026, 12, 31⟩ 11 = some .ja ∧ einberufungVe
 /-- Beispiel: 168 Stunden (eine Woche) genügen; 167 Stunden genügen nur bei dringender Sitzung, 23 Stunden nie. -/
 example : vorlauf .offen 168 = .ja ∧ vorlauf .ja 167 = .ja ∧ vorlauf .nein 167 = .nein ∧ vorlauf .ja 23 = .nein := by
   decide +kernel
+
+/-- Ohne Hinweis in der Einberufung ist die zweite Sitzung nie ordnungsgemäß. -/
+theorem ohne_hinweis_nicht_ordnungsgemaess (s a b : Datum) (n : Bool) (h : Datum.lt s beginn = false) :
+    zweiteSitzungOrdnungsgemaess s a b n false = some .nein := by
+  have hb : Datum.le beginn s = true := by
+    unfold Datum.le
+    unfold Datum.lt at h
+    simp at h ⊢
+    omega
+  simp [zweiteSitzungOrdnungsgemaess, seit, hb, Wertung.ofBool, Wertung.und]
+
+/-- Erste Sitzung am 1. März 2027: am 15. März (Montag, 14 Tage) ordnungsgemäß, am 16. März nicht. -/
+example : zweiteSitzungOrdnungsgemaess ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 15⟩ true true = some .ja ∧
+    zweiteSitzungOrdnungsgemaess ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ true true = some .nein := by decide +kernel
+/-- Endet die Frist an einem Samstag (6. März), ist der Montag offen. -/
+example : zweiteSitzungOrdnungsgemaess ⟨2027, 2, 20⟩ ⟨2027, 2, 20⟩ ⟨2027, 3, 8⟩ true true = some .offen := by decide +kernel
+/-- Ohne die übrigen Bedingungen oder mit einer Sitzung am selben Tag: nicht. -/
+example : zweiteSitzungOrdnungsgemaess ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ false true = some .nein ∧
+    zweiteSitzungOrdnungsgemaess ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ true true = some .nein ∧
+    zweiteSitzungOrdnungsgemaess ⟨2022, 12, 31⟩ ⟨2022, 12, 1⟩ ⟨2022, 12, 8⟩ true true = none := by decide +kernel
 
 end AustrianLawLean.KrntVStR.Sitzung

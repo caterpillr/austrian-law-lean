@@ -57,6 +57,7 @@ Keine Entscheidung zu diesen Bestimmungen gefunden.
 * Die Emissionsgrenzwerte (§ 6 Abs 1 bis 5), Unterlagen zur Stilllegung (§ 6b Abs 2 bis 5), Unfälle und Nichteinhaltung (§ 6c, „unverzüglich“).
 
 @nicht-modelliert 20000115/p6/abs1, 20000115/p6/abs1a, 20000115/p6/abs2, 20000115/p6/abs3, 20000115/p6/abs4, 20000115/p6/abs5: Emissionsgrenzwerte, technische Wertungen und Bescheidinhalt.
+@nicht-modelliert 20000115/p5/abs3/satz1, 20000115/p5/abs3/lita/satz1, 20000115/p5/abs3/lita/satz2, 20000115/p5/abs3/litc, 20000115/p5/abs3/litd, 20000115/p5/abs3/lite, 20000115/p5/abs3/litf, 20000115/p5/abs3/litg: Inhalt des Bewilligungsbescheids (Grenzwerte, Überwachung, Auflagen), ohne eigene Zahl oder Frist in diesen Gliedern; die Behörde legt ihn fest.
 @nicht-modelliert 20000115/p5/abs4: Kenntnisnahme der Anzeige mit Auflagen: ohne Frist und ohne Fiktion.
 @nicht-modelliert 20000115/p5/abs1, 20000115/p5/abs2, 20000115/p5/abs2a, 20000115/p5/abs2b, 20000115/p5/abs2c, 20000115/p5/abs5: Bewilligungsvoraussetzungen und Stand der Technik: Wertungen; Abs 5 Tierschutz.
 @nicht-modelliert 20000115/p2/abs1, 20000115/p2/abs2, 20000115/p2/abs3, 20000115/p2/abs4, 20000115/p2/abs5, 20000115/p2/abs7, 20000115/p2/abs8, 20000115/p2/abs9, 20000115/p2/abs10, 20000115/p2/abs11, 20000115/p2/abs12, 20000115/p2/abs13, 20000115/p2/abs14, 20000115/p2/abs15, 20000115/p2/abs16, 20000115/p2/abs17, 20000115/p2/abs18, 20000115/p2/abs19, 20000115/p2/abs20, 20000115/p2/abs21: Begriffsbestimmungen ohne berechenbare Voraussetzung.

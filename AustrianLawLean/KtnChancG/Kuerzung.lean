@@ -101,7 +101,8 @@ inductive Ausmass where
 
 /-- **§ 6a Abs 4:** Eine Kürzung um `prozent` vH des Betrags nach § 8. Bis 50 vH zulässig, darüber nur im Ausnahmefall; mehr als
     100 vH ist keine Kürzung (`unzulaessig`). Die gänzliche Streichung (100 vH) bleibt auch im Ausnahmefall `offen`, weil Abs 1
-    nur bis zum unerlässlichen Ausmaß kürzen lässt. Gilt für Abs 1, nicht für die Fälle des Abs 5.
+    nur bis zum unerlässlichen Ausmaß kürzen lässt. Gilt für Abs 1, nicht für die Fälle des Abs 5. Die Funktion sagt nur
+    etwas zur Höhe: Ob ein Grund des Abs 1 vorliegt und dass stufenweise gekürzt wird (Abs 4 Satz 1), prüft sie nicht.
     @key 20000218/p6a/abs4 -/
 def ausmass (stichtag : Datum) (prozent : Nat) (ausnahmefall : Wertung) : Option Ausmass :=
   if Datum.lt stichtag fassung6a then none
@@ -160,7 +161,8 @@ def nochKuerzbar (kuerzungsbeginn tag : Datum) (wert freibetrag bisher : Nat) : 
   else if Datum.lt (Datum.plusJahre kuerzungsbeginn 10) tag then .nein
   else .offen
 
-/-- **§ 6a Abs 6:** Hat man durch eigenes Verhalten einen Anspruch nach anderen Gesetzen verwirkt, gibt es nur die Leistung, die
+/-- **§ 6a Abs 6:** Hat man durch eigenes Verhalten einen Anspruch nach anderen Gesetzen verwirkt, die für die Situation
+    ausreichend Vorsorge treffen (Voraussetzung, die die Funktion nicht prüft), gibt es nur die Leistung, die
     ohne den Anspruchsverlust gebührte (`ohneVerlust`); bei sozialer Härte darf höchstens die Hälfte des Unterschieds zu
     `mitVerlust` ausgeglichen werden. Ergebnis: Untergrenze und Obergrenze in Cent; `none`, wenn die Eingaben nicht passen oder die
     Hälfte keine ganzen Cent ergibt.

@@ -14,8 +14,8 @@ Fassung: RIS, Abruf vom 29. Dezember 2026 (Gesetzesnummer 20000218). § 19 (`LKT
 `ersatzBezieher` gibt für Leistungen vor dem 1. 5. 2023 `none` (Beginn der gelesenen Fassung des § 19), `fristEnde` für
 Leistungsjahre vor 2023. Für Leistungen bis zum Inkrafttreten des LGBl 23/2021 (3. 3. 2021) gelten nach Anlage 1 die alten
 Bestimmungen: `uebergangErfasst` und `geschenknehmerErsatz` sind bei einem Leistungsbeginn vor dem 1. 4. 2021 `offen`.
-`ersatzErben`, `unterhaltsErsatz`, `uebergangHoehe`, `nothilfeErfasst` und `nothilfeHoehe` prüfen kein Datum der Leistung und
-geben den geltenden Wortlaut. Die Hemmung von Fristen im Frühjahr 2020 (COVID-19-Gesetze) braucht das Modell nicht: Es rechnet
+`ersatzErben` gibt wie `ersatzBezieher` für Leistungen vor dem 1. 5. 2023 `none`. `unterhaltsErsatz`, `uebergangHoehe`,
+`nothilfeErfasst` und `nothilfeHoehe` prüfen kein Datum der Leistung und geben den geltenden Wortlaut. Die Hemmung von Fristen im Frühjahr 2020 (COVID-19-Gesetze) braucht das Modell nicht: Es rechnet
 keine Frist, die in diese Zeit fällt.
 
 ## Lesarten
@@ -25,7 +25,12 @@ keine Frist, die in diese Zeit fällt.
 * § 19a Abs 1: „seit Ablauf des Jahres“: letzter Tag ist der 31. Dezember des dritten Folgejahres; fällt er auf einen freien
   Tag, ist bis zum nächsten Werktag `offen` (Verjährungsfrist, nicht still verschoben).
 * § 19a Abs 1 zweiter Halbsatz: Bei Schenkung endet die Frist drei Jahre nach der Schenkung, dem Wortlaut nach auch dann, wenn
-  die Leistung erst später erbracht wird. Das Modell folgt dem Wortlaut; die Frage bleibt offen.
+  die Leistung erst später erbracht wird. Endet diese Frist schon vor dem Ende des Leistungsjahres, ist nach ihr bis zum
+  allgemeinen Ende (31. 12. drei Jahre danach) `offen`: Der Anspruch entsteht erst mit der Leistung, was der Satz dafür
+  anordnet, sagt er nicht.
+* § 19 Abs 3: Ersatz aus Unterhalt besteht nur „im Rahmen der sie treffenden Verpflichtungen“. Ob der Unterhaltsanspruch
+  besteht und nach den wirtschaftlichen Verhältnissen und Sorgepflichten (§ 19a Abs 2) reicht, ist die Wertung
+  `unterhaltspflicht`; ohne sie ist das Ergebnis nie `ja`.
 * § 19 Abs 2: Satz 1 lässt die Pflicht auch bei erst nachträglich bekanntem Einkommen oder Vermögen (lit c, d) auf den Nachlass
   übergehen, Satz 2 nennt als Grenze nur das „innerhalb der Frist“ erworbene Vermögen. In diesem Fall ist `ersatzErben` `none`,
   soweit das Erworbene die Grenze senken würde.
@@ -41,6 +46,21 @@ keine Frist, die in diese Zeit fällt.
   Jahre nach Ende der Leistung kommt.
 * **Kinder, Enkel und Großeltern zahlen aus gesetzlichem Unterhalt nichts** (Abs 3a lit d Z 1), Eltern nichts für die Zeit nach der
   Volljährigkeit (Z 2).
+
+## Fristen und Postlauf
+
+§ 19a Abs 1 ist eine materielle Verjährungsfrist („nicht mehr gestellt werden“, mit Unterbrechung nach § 1497 ABGB): Der
+Tag `gestellt` ist der Tag, an dem die Geltendmachung beim Verpflichteten oder bei der Behörde einlangt; § 33 Abs 3 AVG
+(Postlauf) wird nicht angewendet (Lesart). § 19 Abs 6 rechnet ebenso vom Tag der Anzeige, die erst mit ihrem Einlangen beim
+Dritten wirkt.
+
+## Pflegeregress
+
+§ 330a ASVG (Verfassungsbestimmung) verbietet im Rahmen der Sozialhilfe den Zugriff auf das Vermögen von in stationären
+Pflegeeinrichtungen aufgenommenen Personen, deren Angehörigen, Erben und Geschenknehmern zur Abdeckung der Pflegekosten.
+Stationäre Leistungen sind nach § 19 Abs 2a ohnehin vom Ersatz nach Abs 1 und 2 ausgenommen, und der Ersatz der
+Geschenknehmer betrifft nur Leistungen nach § 8 (Lebensunterhalt). Ob § 330a die Ansprüche nach § 19 Abs 3 berührt, ist
+nicht geprüft.
 
 ## Rechtsprechung
 
@@ -116,12 +136,15 @@ def ersatzBezieher (leistungSeit : Datum) (b : Bezug) (a : Anlass) (kosten36 hin
   if Datum.lt leistungSeit fassung19 then none
   else some (if erfasst b && anlassTraegt a then min kosten36 hinreichend else 0)
 
-/-- **§ 19 Abs 2 Satz 2:** Die Erben haften nur bis zum Wert des innerhalb der Frist erworbenen Vermögens und nur bis zur Höhe des
-    Nachlasses. Stationäre und teilstationäre Leistungen nach §§ 13, 13a sind vom Ersatz nach Abs 1 und 2 ausgenommen
-    (Abs 2a, `stationaer`): dann 0. `none`, wenn der Anspruch auf erst nachträglich Bekanntem beruht (lit c, d) und das Erworbene weniger wäre.
+/-- **§ 19 Abs 2:** Die Pflicht zum Ersatz „für alle Leistungen nach Abs. 1“ geht auf den Nachlass über. Die Erben haften nur bis
+    zum Wert des innerhalb der Frist erworbenen Vermögens und nur bis zur Höhe des Nachlasses. Ein Bezug, der nicht nach Abs 1
+    ersatzpflichtig ist (§§ 12, 16, nicht stationär § 13a, weniger als drei Leistungen nach § 8), und stationäre Leistungen
+    (Abs 2a) geben 0. `none` für Leistungen vor dem 1. 5. 2023 und wenn der Anspruch auf erst nachträglich Bekanntem beruht
+    (lit c, d) und das Erworbene weniger wäre.
     @key 20000218/p19/abs2 -/
-def ersatzErben (stationaer nachtraeglichBekannt : Bool) (kosten erworben nachlass : Nat) : Option Nat :=
-  if stationaer then some 0
+def ersatzErben (leistungSeit : Datum) (b : Bezug) (nachtraeglichBekannt : Bool) (kosten erworben nachlass : Nat) : Option Nat :=
+  if Datum.lt leistungSeit fassung19 then none
+  else if !erfasst b then some 0
   else if nachtraeglichBekannt && decide (erworben < min kosten nachlass) then none
   else some (min kosten (min erworben nachlass))
 
@@ -144,9 +167,12 @@ structure Unterhalt where
   einmaligeLeistung : Bool
   /-- lit d Z 3: Leistung nach §§ 9 bis 16. -/
   paragraph9bis16 : Bool
+  /-- Abs 3, § 19a Abs 2: Es besteht ein Unterhaltsanspruch, und er reicht nach den wirtschaftlichen Verhältnissen und den
+      sonstigen Sorgepflichten. -/
+  unterhaltspflicht : Wertung
 
 /-- **§ 19 Abs 3 und 3a:** Besteht die Verpflichtung aus gesetzlichem Unterhalt (im Rahmen der Unterhaltspflicht)? `nein` durch
-    jede Ausnahme, `offen`, solange lit a oder b offen ist.
+    jede Ausnahme und ohne Unterhaltspflicht, `offen`, solange lit a, b oder die Unterhaltspflicht offen ist.
     @key 20000218/p19/abs3
     @key 20000218/p19/abs3a -/
 def unterhaltsErsatz (u : Unterhalt) : Wertung :=
@@ -155,7 +181,7 @@ def unterhaltsErsatz (u : Unterhalt) : Wertung :=
      | .kindEnkelOderGrosselternteil => true
      | .elternteil n => n
      | .andere => false)
-  if fest then .nein else (u.sittlichNichtGerechtfertigt.oder u.sozialeHaerte).nicht
+  if fest then .nein else u.unterhaltspflicht.und (u.sittlichNichtGerechtfertigt.oder u.sozialeHaerte).nicht
 
 /-- Der Tag `n` Monate vor `d`, mit Untergrenze und Obergrenze. Die Obergrenze weicht ab, wenn `d` der letzte Tag seines Monats
     ist und der Zielmonat länger. -/
@@ -225,10 +251,19 @@ def fristEnde (a : Anspruch) (leistungsjahr : Nat) (schenkung : Option Datum) : 
     | .geschenknehmer, some s => if Datum.lt s ⟨2020, 5, 1⟩ then none else some (Datum.plusJahre s 3)
     | _, _ => some ⟨leistungsjahr + 3, 12, 31⟩
 
-/-- Kann der Anspruch am Tag `gestellt` noch gestellt werden? `none` für lit d. Fällt das rechnerische Ende auf einen freien Tag,
-    ist bis zum nächsten Werktag `offen`. -/
+/-- Kann der Anspruch am Tag `gestellt` (Einlangen) noch gestellt werden? `none` für lit d. Fällt das rechnerische Ende auf einen
+    freien Tag, ist bis zum nächsten Werktag `offen`. Endet die Frist nach der Schenkung schon vor dem 31. 12. des
+    Leistungsjahres, ist nach ihr bis zum allgemeinen Ende `offen` (Lesart im Kopf). -/
 def rechtzeitigGestellt (a : Anspruch) (leistungsjahr : Nat) (schenkung : Option Datum) (gestellt : Datum) : Option Wertung :=
-  (fristEnde a leistungsjahr schenkung).map fun e => Fristende.rechtzeitigMitOderOhneVerschiebung e gestellt
+  (fristEnde a leistungsjahr schenkung).map fun e =>
+    match Fristende.rechtzeitigMitOderOhneVerschiebung e gestellt with
+    | .ja => .ja
+    | w =>
+        if Datum.lt e ⟨leistungsjahr, 12, 31⟩ then
+          (match Fristende.rechtzeitigMitOderOhneVerschiebung ⟨leistungsjahr + 3, 12, 31⟩ gestellt with
+           | .nein => .nein
+           | _ => .offen)
+        else w
 
 /-- **§ 20 Abs 2 und 3:** Kosten einer dringend ohne Benachrichtigung geleisteten Hilfe: ersetzbar die innerhalb von drei Monaten
     (Krankenanstalt: fünf) vor der Geltendmachung entstandenen Kosten; später entstandene nur, soweit sie vor der Entscheidung
@@ -248,14 +283,21 @@ def nothilfeHoehe (kosten traegerKosten : Nat) : Nat := min kosten traegerKosten
 /-! ## Sätze -/
 
 /-- Die Erben haften nie über den Nachlass hinaus. -/
-theorem erben_hoechstens_nachlass (s b : Bool) (k e n x : Nat) (h : ersatzErben s b k e n = some x) : x ≤ n ∧ x ≤ e := by
+theorem erben_hoechstens_nachlass (l : Datum) (bz : Bezug) (b : Bool) (k e n x : Nat)
+    (h : ersatzErben l bz b k e n = some x) : x ≤ n ∧ x ≤ e := by
   unfold ersatzErben at h
-  cases s
-  case true => simp at h; omega
-  simp only [Bool.false_eq_true, ↓reduceIte] at h
   split at h
   · cases h
-  · injection h; omega
+  · split at h
+    · injection h; omega
+    · split at h
+      · cases h
+      · injection h; omega
+
+/-- Ein Bezug, der nicht nach Abs 1 ersatzpflichtig ist, belastet auch die Erben nicht. -/
+theorem erben_nicht_erfasst (l : Datum) (bz : Bezug) (b : Bool) (k e n : Nat) (hl : Datum.lt l fassung19 = false)
+    (h : erfasst bz = false) : ersatzErben l bz b k e n = some 0 := by
+  simp [ersatzErben, hl, h]
 
 /-- Vermögen aus eigener Erwerbstätigkeit löst nach lit b keine Ersatzpflicht aus. -/
 theorem erwerb_eigen_kein_ersatz (l ende erw : Datum) (b : Bezug) (k h : Nat) (hl : Datum.lt l fassung19 = false) :
@@ -280,19 +322,26 @@ example : ersatzBezieher ⟨2023, 4, 30⟩ .dauerleistung .vermoegenBekannt 1 1 
 /-- Ende der Leistung 31. 8. 2027: Erwerb am 31. 8. 2030 zählt, am 1. 9. 2030 nicht. -/
 example : anlassTraegt (.vermoegenErlangt false ⟨2027, 8, 31⟩ ⟨2030, 8, 31⟩) = true := by decide
 example : anlassTraegt (.vermoegenErlangt false ⟨2027, 8, 31⟩ ⟨2030, 9, 1⟩) = false := by decide
-example : ersatzErben false false 900000 500000 300000 = some 300000 := by decide
-example : ersatzErben false false 100000 500000 300000 = some 100000 := by decide
-example : ersatzErben false true 900000 0 300000 = none := by decide
-example : ersatzErben true false 900000 500000 300000 = some 0 := by decide
+example : ersatzErben ⟨2027, 1, 1⟩ .dauerleistung false 900000 500000 300000 = some 300000 := by decide
+example : ersatzErben ⟨2023, 5, 1⟩ (.paragraph8 3) false 100000 500000 300000 = some 100000 := by decide
+example : ersatzErben ⟨2027, 1, 1⟩ .dauerleistung true 900000 0 300000 = none := by decide
+example : ersatzErben ⟨2027, 1, 1⟩ .dauerleistung true 100000 100000 300000 = some 100000 := by decide
+example : ersatzErben ⟨2027, 1, 1⟩ .stationaer false 900000 500000 300000 = some 0 := by decide
+example : ersatzErben ⟨2027, 1, 1⟩ .ausgenommen false 900000 500000 300000 = some 0 := by decide
+example : ersatzErben ⟨2027, 1, 1⟩ (.paragraph8 2) false 900000 500000 300000 = some 0 := by decide
+example : ersatzErben ⟨2023, 4, 30⟩ .dauerleistung false 900000 500000 300000 = none := by decide
 
-example : unterhaltsErsatz ⟨.andere, .nein, .nein, false, false⟩ = .ja := by decide
-example : unterhaltsErsatz ⟨.kindEnkelOderGrosselternteil, .nein, .nein, false, false⟩ = .nein := by decide
-example : unterhaltsErsatz ⟨.elternteil true, .nein, .nein, false, false⟩ = .nein := by decide
-example : unterhaltsErsatz ⟨.elternteil false, .nein, .nein, false, false⟩ = .ja := by decide
-example : unterhaltsErsatz ⟨.andere, .offen, .nein, false, false⟩ = .offen := by decide
-example : unterhaltsErsatz ⟨.andere, .offen, .ja, false, false⟩ = .nein := by decide
-example : unterhaltsErsatz ⟨.andere, .nein, .nein, true, false⟩ = .nein := by decide
-example : unterhaltsErsatz ⟨.andere, .nein, .nein, false, true⟩ = .nein := by decide
+example : unterhaltsErsatz ⟨.andere, .nein, .nein, false, false, .ja⟩ = .ja := by decide
+example : unterhaltsErsatz ⟨.kindEnkelOderGrosselternteil, .nein, .nein, false, false, .ja⟩ = .nein := by decide
+example : unterhaltsErsatz ⟨.elternteil true, .nein, .nein, false, false, .ja⟩ = .nein := by decide
+example : unterhaltsErsatz ⟨.elternteil false, .nein, .nein, false, false, .ja⟩ = .ja := by decide
+example : unterhaltsErsatz ⟨.andere, .offen, .nein, false, false, .ja⟩ = .offen := by decide
+example : unterhaltsErsatz ⟨.andere, .offen, .ja, false, false, .ja⟩ = .nein := by decide
+example : unterhaltsErsatz ⟨.andere, .nein, .nein, true, false, .ja⟩ = .nein := by decide
+example : unterhaltsErsatz ⟨.andere, .nein, .nein, false, true, .ja⟩ = .nein := by decide
+example : unterhaltsErsatz ⟨.andere, .nein, .nein, false, false, .offen⟩ = .offen := by decide
+example : unterhaltsErsatz ⟨.andere, .nein, .nein, false, false, .nein⟩ = .nein := by decide
+example : unterhaltsErsatz ⟨.kindEnkelOderGrosselternteil, .nein, .nein, false, false, .offen⟩ = .nein := by decide
 
 /-- Anzeige am 15. 9. 2027: Aufwand ab 15. 3. 2027 erfasst. -/
 example : uebergangErfasst ⟨2026, 1, 1⟩ ⟨2027, 9, 15⟩ none ⟨2027, 3, 15⟩ = .ja := by decide
@@ -323,6 +372,15 @@ example : fristEnde .geschenknehmer 2023 (some ⟨2020, 4, 30⟩) = none := by d
 /-- Schenkung am 4. 5. 2027: die Frist endet drei Jahre danach (Samstag, 4. 5. 2030): bis Montag offen. -/
 example : rechtzeitigGestellt .geschenknehmer 2027 (some ⟨2027, 5, 4⟩) ⟨2030, 5, 6⟩ = some .offen := by decide +kernel
 example : rechtzeitigGestellt .geschenknehmer 2027 (some ⟨2027, 5, 4⟩) ⟨2030, 5, 7⟩ = some .nein := by decide +kernel
+/-- Schenkung 1. 6. 2024, Leistung 2028: die Frist nach der Schenkung (1. 6. 2027) läge vor der Leistung. Danach ist `offen`,
+    bis zum allgemeinen Ende am 31. 12. 2031. -/
+example : rechtzeitigGestellt .geschenknehmer 2028 (some ⟨2024, 6, 1⟩) ⟨2027, 6, 1⟩ = some .ja := by decide +kernel
+example : rechtzeitigGestellt .geschenknehmer 2028 (some ⟨2024, 6, 1⟩) ⟨2029, 1, 2⟩ = some .offen := by decide +kernel
+example : rechtzeitigGestellt .geschenknehmer 2028 (some ⟨2024, 6, 1⟩) ⟨2031, 12, 31⟩ = some .offen := by decide +kernel
+example : rechtzeitigGestellt .geschenknehmer 2028 (some ⟨2024, 6, 1⟩) ⟨2032, 1, 2⟩ = some .nein := by decide +kernel
+/-- Endet die Frist nach der Schenkung erst im Leistungsjahr am 31. 12. oder später, gilt sie. -/
+example : rechtzeitigGestellt .geschenknehmer 2027 (some ⟨2024, 12, 31⟩) ⟨2028, 1, 4⟩ = some .nein := by decide +kernel
+example : rechtzeitigGestellt .geschenknehmer 2027 (some ⟨2024, 12, 30⟩) ⟨2028, 1, 4⟩ = some .offen := by decide +kernel
 
 example : nothilfeErfasst .ja ⟨2027, 6, 15⟩ ⟨2027, 3, 15⟩ false false = .ja := by decide
 example : nothilfeErfasst .ja ⟨2027, 6, 15⟩ ⟨2027, 3, 14⟩ false false = .nein := by decide

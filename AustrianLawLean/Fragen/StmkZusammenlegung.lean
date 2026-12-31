@@ -20,7 +20,7 @@ open AustrianLawLean.StmkZLG.Zusammenlegung in
 /-- **Frage:** In der Steiermark stimmen in der Vollversammlung Ihrer Zusammenlegungsgemeinschaft drei Mitglieder dafür, zwei dagegen und eines enthält sich, der Obmann
 stimmt mit. Ist der Antrag angenommen?
     **Antwort:** Nein. Eine Stimmenthaltung gilt als Ablehnung (§ 14 Abs 3); die Ja-Stimmen müssen die Nein-Stimmen und die
-    Enthaltungen übersteigen. Ob das die einzige Lesart ist, steht im Modul. -/
+    Enthaltungen übersteigen. -/
 theorem frage_stmk_enthaltung_abgelehnt : beschlussAngenommen ⟨2027, 1, 5⟩ 3 2 1 = .nein := by
   decide
 
@@ -35,7 +35,7 @@ theorem frage_stmk_abfindung_fuenf_prozent :
 
 open AustrianLawLean.StmkZLG.Zusammenlegung in
 /-- **Frage:** In der Steiermark wurde Ihr Grundstück am 15. März 2027 übernommen. Am 16. Mai 2027 wollen Sie vom früheren Eigentümer einen
-Wertausgleich verlangen. Ihr Grundstück hat dadurch dauernd an Wert verloren. Ist das noch rechtzeitig?
+Wertausgleich verlangen, weil das Grundstück schon vor der Übergabe durch ein Ereignis dauernd an Wert verloren hat. Ist das noch rechtzeitig?
     **Antwort:** Ja. Die Frist von zwei Monaten endet am 15. Mai 2027, einem Samstag, und verschiebt sich auf Dienstag, den
     18. Mai, weil der Montag ein Feiertag ist (§ 37 Abs 1). Gibt es eine Neubewertung, entfällt der Ausgleich. -/
 theorem frage_stmk_wertausgleich_samstag :

@@ -8,8 +8,8 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, Landesrecht Steiermark, Gesetzesnummer `20000848`, abgefragt am 30. und 31. Dezember 2026 (Stichtag 31. Dezember 2026).
 Fassung: § 2 (`LST40029835`), § 4 (`LST40029836`), je ab 1. Oktober 2022, § 5a (`LST40013443`), ab 1. Jänner 2014,
-§ 10 (`LST40012059`), § 12 (`LST40012061`), je ab 1. Jänner 2008, Gesetzesnummer 20000848.
-Historisch: § 4 (`LST40013441`) bis 30. September 2022, § 5a (`LST40012054`) bis 31. Dezember 2013.
+§ 10 (`LST40012059`), § 12 (`LST40012061`), je ab 1. Jänner 2008, § 5 (`LST40029837`), ab 1. Oktober 2022, Gesetzesnummer 20000848.
+Historisch: § 4 (`LST40013441`) bis 30. September 2022, § 5 (`LST40013442`) bis 30. September 2022, § 5a (`LST40012054`) bis 31. Dezember 2013.
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -154,10 +154,12 @@ inductive Strafe where
   | frueheresRecht
   deriving DecidableEq, Repr
 
-/-- Strafrahmen für ein Aufsichtsorgan, das seine Protokollpflicht nach § 5 Abs 1 verletzt (§ 10). -/
-def strafrahmen (tat : Datum) (protokollpflichtVerletzt : Bool) : Strafe :=
+/-- Strafrahmen für ein Aufsichtsorgan, das seine Verpflichtungen nach § 5 Abs 1 (Protokoll) oder Abs 2 verletzt (§ 10). § 5
+Abs 2 (Unterfertigung und Übergabe des Protokolls bis zum 10. des Folgemonats) ist seit 1. Oktober 2022 entfallen; für spätere
+Taten zählt nur Abs 1. Lesart: „§ 5 Abs. 1 und 2“ erfasst die Verletzung jedes der beiden Absätze. -/
+def strafrahmen (tat : Datum) (abs1Verletzt abs2Verletzt : Bool) : Strafe :=
   if gesetzGilt tat = false then .frueheresRecht
-  else if protokollpflichtVerletzt then .hoechstens 730000
+  else if abs1Verletzt || (abs2Verletzt && Datum.lt tat ⟨2022, 10, 1⟩) then .hoechstens 730000
   else .nichtDieserTatbestand
 
 /-- Abgabeverfahren über eine vor 2008 entstandene Gebührenpflicht laufen nach der früheren Rechtslage (§ 12 Abs 2). -/
@@ -185,9 +187,13 @@ example : nachweisRechtzeitig ⟨2026, 3, 9⟩ ⟨2026, 3, 6⟩ = .ja ∧ nachwe
     ∧ nachweisRechtzeitig ⟨2026, 3, 9⟩ ⟨2026, 3, 8⟩ = .nein ∧ nachweisRechtzeitig ⟨2026, 3, 9⟩ ⟨2026, 3, 9⟩ = .nein := by
   decide +kernel
 
-/-- Protokollpflicht verletzt: bis 7.300 Euro. -/
-example : strafrahmen ⟨2026, 1, 1⟩ true = .hoechstens 730000 ∧ strafrahmen ⟨2026, 1, 1⟩ false = .nichtDieserTatbestand
-    ∧ strafrahmen ⟨2007, 12, 31⟩ true = .frueheresRecht := by decide
+/-- Protokollpflicht verletzt: bis 7.300 Euro. Abs 2 allein nur für Taten vor dem 1. Oktober 2022. -/
+example : strafrahmen ⟨2026, 1, 1⟩ true false = .hoechstens 730000
+    ∧ strafrahmen ⟨2026, 1, 1⟩ false false = .nichtDieserTatbestand
+    ∧ strafrahmen ⟨2026, 1, 1⟩ false true = .nichtDieserTatbestand
+    ∧ strafrahmen ⟨2022, 9, 30⟩ false true = .hoechstens 730000
+    ∧ strafrahmen ⟨2022, 10, 1⟩ false true = .nichtDieserTatbestand
+    ∧ strafrahmen ⟨2007, 12, 31⟩ true true = .frueheresRecht := by decide
 
 example : altesRecht ⟨2007, 12, 31⟩ = true ∧ altesRecht ⟨2008, 1, 1⟩ = false := by decide
 

@@ -44,6 +44,12 @@ LVwG Kärnten 26. Februar 2018, KLVwG-2022-2023/5/2017 (ECLI:AT:LVWGKA:2018:KLVw
 * Beim neuen Fernwärme- oder Fernkältenetz verlangt § 9c keine Mindestleistung, bei Industrie- und Energieerzeugungsanlagen mehr als 20 MW
   (`netz_ohne_mindestleistung`).
 
+## Richtlinienänderung
+
+*Die Richtlinie (EU) 2024/1785 ändert die Industrieemissionsrichtlinie 2010/75/EU; ihre Umsetzungsfrist ist der 1. Juli 2026.*
+Die hier gerechneten Landesfassungen enthalten sie nicht oder sind darauf nicht geprüft; Tätigkeiten und Schwellenwerte der
+Anhänge können sich ändern.
+
 ## Nicht modelliert
 
 * Anhang I der Industrieemissionen-Richtlinie (lit e): Eingabe `anhangI`.

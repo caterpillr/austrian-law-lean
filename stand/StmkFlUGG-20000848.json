@@ -41,6 +41,23 @@
       "land": "Steiermark",
       "gesetzesnummer": "20000848",
       "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40029837",
+      "hash": "sha256:4681ed81d6b4304597f17e83a596abd060572081ef3013328f6765357ab612d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkFleischUGG/Gesetz.lean"
+      ],
+      "historisch": [
+        "LST40013442"
+      ]
+    },
+    {
+      "kurz": "StmkFlUGG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000848",
+      "art": "§",
       "nummer": "5a",
       "dokumentnummer": "LST40013443",
       "hash": "sha256:3ddc63f351e2d6724e73bcbc4847fa16e538469faa56e90950bf22d2aa555418",

@@ -50,6 +50,10 @@ vom 30. Dezember 2026, Zwischenspeicher `GF_LrStmk_20000883_2026-12-31`). Dokume
   AgrVG 1950, `NOR40151826`), und § 51 Abs 2 ZLG weist ihr die Anträge nach § 37 zu; für die Beschwerde nach § 27 Abs 9 gilt
   über § 17 VwGVG § 33 AVG. Das Ende rückt daher auf den nächsten Werktag (§ 33 Abs 2 AVG), gerechnet mit dem Baustein
   `Flurverfassung.Fristen`, den auch die anderen Flurverfassungsgesetze nutzen. Für Fristen vor 2000 rechnet er nicht (`offen`).
+* **Aufgabe oder Einlangen:** Bei den Fristen des § 20 Abs 3, § 37 Abs 1 und § 27 Abs 9 ist `tag` der Tag, an dem der
+  Antrag oder die Beschwerde zur Post gegeben oder sonst eingebracht wird: Die Tage des Postlaufs zählen nicht in die Frist
+  (§ 33 Abs 3 AVG, für die Beschwerde über § 17 VwGVG). Lesart: Sie sind verfahrensrechtliche Fristen; als materiellrechtliche
+  Fristen käme es auf das Einlangen an.
 * **§ 27 Abs 9, wessen Rechtskraft:** `rechtskraft` ist der Tag, an dem der Zusammenlegungsplan gegenüber der Partei rechtskräftig
   wird, die den Schaden begehrt, nicht der Tag, an dem ihn niemand mehr anfechten kann (VwGH 98/07/0030). Der Rechtssatz erging zur
   früheren Fassung, die nach seinem Wortlaut auf die formelle Rechtskraft abstellte; heute steht dort „ab Eintritt der Rechtskraft
@@ -153,13 +157,13 @@ def beschlussAngenommen (stichtag : Datum) (ja nein enthaltung : Nat) : Wertung 
 /-! ## § 20 Abs 3 und § 37: Fristen von zwei Monaten nach der Übernahme -/
 
 /-- § 20 Abs 3 Satz 2: Anträge der Parteien auf Neubewertung sind spätestens zwei Monate nach der Übernahme der
-Grundabfindungen zu stellen (Ende nach § 33 Abs 2 AVG). `uebernahme` ist die Übernahme, einschließlich der vorläufigen
+Grundabfindungen zu stellen (Ende nach § 33 Abs 2 AVG; `tag`: Postaufgabe oder Einbringung, § 33 Abs 3 AVG). `uebernahme` ist die Übernahme, einschließlich der vorläufigen
 (VwGH 2002/07/0101). -/
 def neubewertungsantragRechtzeitig (uebernahme tag : Datum) : Wertung :=
   ausFassung fassung1982 (zahl tag) ((antragRechtzeitig uebernahme tag).getD .offen)
 
 /-- § 37 Abs 1 und 2: Der neue Eigentümer kann binnen zwei Monaten nach der Übernahme einen nachträglichen Wertausgleich
-begehren. Dieser entfällt, wenn eine Neubewertung (§ 20 Abs 3) vorgenommen wird (Abs 2). Lesart: Der Satz nennt keinen
+begehren (`tag`: Postaufgabe oder Einbringung, § 33 Abs 3 AVG). Dieser entfällt, wenn eine Neubewertung (§ 20 Abs 3) vorgenommen wird (Abs 2). Lesart: Der Satz nennt keinen
 Zeitpunkt, `neubewertung` erfasst jede Neubewertung, auch eine spätere. -/
 def wertausgleichBegehrbar (uebernahme tag : Datum) (wertminderung neubewertung : Bool) : Wertung :=
   ausFassung fassung1982 (zahl tag)
@@ -181,7 +185,8 @@ def fuenfVonHundert (stichtag : Datum) (anspruchNachAbs6 anspruchAbs6a grundabfi
 
 /-- § 27 Abs 9: War die Abfindung gesetzwidrig, kann die Partei den Schaden innerhalb von vier Wochen ab Eintritt der
 Rechtskraft des Zusammenlegungsplanes mit Beschwerde an das Landesverwaltungsgericht begehren. `rechtskraft` ist der Tag der
-Rechtskraft gegenüber dieser Partei (VwGH 98/07/0030, Lesart im Kopf). Lesart: der Tag der Rechtskraft zählt nicht mit (28 Tage, Ende nach § 33 Abs 2 AVG); die Fassung richtet sich nach dem Tag der Rechtskraft. Ist die Gesetzwidrigkeit `nein`, ist das `nein`; `offen` bleibt `offen`, `und`. -/
+Rechtskraft gegenüber dieser Partei (VwGH 98/07/0030, Lesart im Kopf). `tag`: Postaufgabe oder Einbringung der Beschwerde
+(§ 33 Abs 3 AVG). Lesart: der Tag der Rechtskraft zählt nicht mit (28 Tage, Ende nach § 33 Abs 2 AVG); die Fassung richtet sich nach dem Tag der Rechtskraft. Ist die Gesetzwidrigkeit `nein`, ist das `nein`; `offen` bleibt `offen`, `und`. -/
 def schadenBeschwerdeRechtzeitig (rechtskraft tag : Datum) (gesetzwidrig : Wertung) : Wertung :=
   ausFassung fassung2014 (zahl rechtskraft) (Wertung.und gesetzwidrig (vierWochenRechtzeitig rechtskraft tag))
 

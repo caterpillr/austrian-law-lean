@@ -42,7 +42,7 @@ theorem frage_vorarlberg_sitze_5001 :
   decide +kernel
 
 /-- **Frage:** Ist eine Einladung zur Sitzung des Vorarlberger Sportbeirats, die am Sonntag, dem 10. Jänner 2027, zugestellt wird, für eine Sitzung am Montag, dem 18. Jänner 2027, rechtzeitig?
-    **Antwort:** Das ist offen. Der Freitag davor, der 8. Jänner, genügt sicher; ob eine Zustellung am Sonntag selbst rechtzeitig ist, sagt § 5 des Statuts nicht (Rückwärtsfrist, siehe Dateikopf). -/
+    **Antwort:** Das ist offen. Der Freitag davor, der 8. Jänner, genügt sicher; ob eine Zustellung am Sonntag selbst rechtzeitig ist, sagt § 5 des Statuts nicht. -/
 theorem frage_vorarlberg_einladung_sonntag :
     VlbgSportbeirat.Statut.einladungRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 1, 18⟩ ⟨2027, 1, 10⟩ = some .offen := by
   decide +kernel

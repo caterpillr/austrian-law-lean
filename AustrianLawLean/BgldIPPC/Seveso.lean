@@ -44,7 +44,7 @@ Keine Entscheidung zu diesen Bestimmungen gefunden.
 ## Befunde
 
 * Nur Betriebe der oberen Klasse (§ 2 Abs 2 Z 2) müssen einen Sicherheitsbericht erstellen und die Öffentlichkeit informieren (§ 14 Abs 4 und 10);
-  das Sicherheitskonzept brauchen beide, die obere Klasse als Teil des Berichts (§ 14 Abs 1 und 4 Z 1) (`untere_klasse_kein_bericht`).
+  das Sicherheitskonzept brauchen beide, die obere Klasse als Teil des Berichts (§ 14 Abs 1 und 4 Z 1) (`untere_klasse_ohne_bericht_obere_mit`).
 * Die obere Klasse wird jährlich, die untere alle drei Jahre besichtigt (§ 14a Abs 3): ein Abstand von zwei Jahren ist nur bei der unteren Klasse
   zulässig (`zwei_jahre_nur_untere`).
 
@@ -100,7 +100,7 @@ def verlangt (stichtag : Datum) (k : Klasse) (u : Unterlage) : Option Bool :=
     | .obere, _ => true
 
 /-- Die untere Klasse schuldet weder Sicherheitsbericht noch Information der Öffentlichkeit, die obere beides. -/
-theorem untere_klasse_kein_bericht :
+theorem untere_klasse_ohne_bericht_obere_mit :
     verlangt ⟨2027, 1, 1⟩ .untere .sicherheitsbericht = some false ∧ verlangt ⟨2027, 1, 1⟩ .untere .information = some false ∧
       verlangt ⟨2027, 1, 1⟩ .obere .sicherheitsbericht = some true ∧ verlangt ⟨2027, 1, 1⟩ .obere .information = some true := by decide
 

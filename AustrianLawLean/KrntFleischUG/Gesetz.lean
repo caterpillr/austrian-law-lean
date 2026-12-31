@@ -50,7 +50,10 @@ weil die frühere Fassung fehlt.
 * **Die Strafe ist eine Obergrenze: bis zu 2.500 Euro, keine Ersatzfreiheitsstrafe (§ 14 Abs 3).** Der Versuch ist strafbar (§ 14 Abs 2).
 
 **Annahmen (Lesarten):** (1) Die Abgabenbehörde ist die Landesregierung (§ 10). (2) Auf die Fristen des § 12 ist die BAO anzuwenden
-(Landesabgabe), auch § 108 Abs 3 und 4 BAO; der Tag des Antrags ist der Tag, der danach zählt (Aufgabe zur Post oder Einlangen).
+(Landesabgabe), auch § 108 Abs 3 und 4 BAO; der Tag des Antrags auf Bescheid (§ 12 Abs 1) ist der Tag der Aufgabe zur Post,
+denn die Tage des Postlaufs zählen nicht in die Frist (§ 108 Abs 4 BAO). Die Frist ist verfahrensrechtlich (Antrag an die
+Behörde). § 8 Abs 2 (Übermittlung) rechnet den Tag, an dem die Aufzeichnungen bei der Behörde einlangen („zu übermitteln“,
+Lesart).
 (3) Der Tag der Zahlung ist der Tag, an dem sie nach § 211 BAO als entrichtet gilt. (4) Fristen, die in die Zeit vom 16. März bis
 30. April 2020 reichen, sind wegen der Sonderregeln dieser Zeit `offen`, soweit die normale Frist nicht eingehalten ist; ein
 verlängertes Ende ist nicht gerechnet.
@@ -89,7 +92,7 @@ def uebermittlungsTag (untersuchung : Datum) : Datum :=
 def imFruehjahr2020 (von bis_ : Datum) : Bool :=
   Datum.le von ⟨2020, 4, 30⟩ && Datum.le ⟨2020, 3, 16⟩ bis_
 
-/-- Ist die Übermittlung der Aufzeichnungen rechtzeitig (§ 8 Abs 2)? `ja` bis zum 15. des Folgemonats. Danach `nein`, außer der 15.
+/-- Ist die Übermittlung der Aufzeichnungen rechtzeitig (§ 8 Abs 2)? `uebermittelt` ist der Tag des Einlangens bei der Behörde. `ja` bis zum 15. des Folgemonats. Danach `nein`, außer der 15.
 ist ein freier Tag und die Übermittlung kommt noch bis zum nächsten Werktag, oder die Frist liegt im Frühjahr 2020: dann `offen`.
 `offen` auch für Untersuchungen vor dem 1. Dezember 2018 und für eine Übermittlung vor der Untersuchung. -/
 def uebermittlungRechtzeitig (untersuchung uebermittelt : Datum) : Wertung :=
@@ -141,7 +144,7 @@ def antragsFristEnde (zustellung : Datum) : Datum :=
   fristendeBao108 (Datum.plusTage zustellung 14)
 
 /-- Die Mitteilung gilt als Abgabenerklärung (§ 12 Abs 1 Satz 3), wenn bis zum Ende der zwei Wochen kein Bescheid beantragt ist.
-`antrag` ist der Tag des Antrags, `none` heißt: bis `heute` keiner. Solange die Frist läuft und kein Antrag da ist: `offen`. -/
+`antrag` ist der Tag, an dem der Antrag zur Post gegeben wird (§ 108 Abs 4 BAO), `none` heißt: bis `heute` keiner. Solange die Frist läuft und kein Antrag da ist: `offen`. -/
 def istErklaerung (zustellung heute : Datum) (antrag : Option Datum) : Wertung :=
   if gesetzGilt zustellung = false then .offen
   else

@@ -485,6 +485,7 @@
 | [`Alltagsfristen/KBGG.lean`](AustrianLawLean/Alltagsfristen/KBGG.lean) | Übersichtsseite Fristen: Antrag auf Kinderbetreuungsgeld und Partnerschaftsbonus (§§ 4, 5b KBGG) | `kbgg_fristen_uebersicht` |
 | [`Alltagsfristen/KHVG.lean`](AustrianLawLean/Alltagsfristen/KHVG.lean) | Übersichtsseite Fristen: Unfall der gegnerischen Versicherung binnen vier Wochen schriftlich melden (§ 29 KHVG) | `khvg_meldung_vier_wochen` |
 | [`Alltagsfristen/KKBBG.lean`](AustrianLawLean/Alltagsfristen/KKBBG.lean) | Übersichtsseite Fristen: Kärnten, Antrag, Anzeige und Auflassung einer Kinderbetreuung (§§ 6, 8, 9 K-KBBG) | `kkbbg_antrag_vier_monate`, `kkbbg_auflassung_vier_wochen` |
+| [`Alltagsfristen/KrntFleischUG.lean`](AustrianLawLean/Alltagsfristen/KrntFleischUG.lean) | Übersichtsseite Fristen: Bescheidantrag nach § 12 Abs 1 K-FlUGG | `krnt_fleisch_bescheid_frist` |
 | [`Alltagsfristen/KrntHSchG.lean`](AustrianLawLean/Alltagsfristen/KrntHSchG.lean) | Übersichtsseite Fristen: Kärnten, Meldestelle und Vergeltung nach einem Hinweis (§§ 10, 17 K-HSchG) | `krnt_fristen_uebersicht` |
 | [`Alltagsfristen/KrntLPMG.lean`](AustrianLawLean/Alltagsfristen/KrntLPMG.lean) | Übersichtsseite Fristen: Kärnten, Kurs vor Ablauf und vor Neuausstellung (§ 6 Abs 9, 9a K-LPG) | `ktn_lpmg_verlaengerungsfrist`, `ktn_lpmg_neuausstellungsfrist` |
 | [`Alltagsfristen/KrntSpAG.lean`](AustrianLawLean/Alltagsfristen/KrntSpAG.lean) | Übersichtsseite Fristen: Haftungsklage je Verlust binnen drei Jahren, Meldung nach Beschlagnahme binnen vier Wochen (§§ 14, 25 K-SGAG) | `krnt_spag_fristen` |
@@ -534,7 +535,7 @@
 | [`Alltagsfristen/StmkPSMG.lean`](AustrianLawLean/Alltagsfristen/StmkPSMG.lean) | Übersichtsseite Fristen: Aufzeichnung, Geräteprüfung, Verlängerung der Bescheinigung, Aufbrauchsfrist, Umwandlung (§§ 3, 5, 6, 22b) | `psm_aufzeichnung_frist`, `psm_geraet_frist`, `psm_verlaengerung_frist` |
 | [`Alltagsfristen/StmkStrG.lean`](AustrianLawLean/Alltagsfristen/StmkStrG.lean) | Übersichtsseite Fristen: Entschädigung nach Enteignung für eine steirische Straße vom Gericht feststellen lassen (§ 50 LStVG) | `stmk_strasse_anrufung` |
 | [`Alltagsfristen/StmkVolksrechteG.lean`](AustrianLawLean/Alltagsfristen/StmkVolksrechteG.lean) | Übersichtsseite Fristen: Einspruch gegen das Ergebnis einer Volksabstimmung in steirischen Gemeinden (§ 152), Volksbefragung (§ 174) und Initiative (§ 120) | `stmk_einspruch_vier_wochen`, `stmk_einspruch_freier_tag` |
-| [`Alltagsfristen/StmkZLG.lean`](AustrianLawLean/Alltagsfristen/StmkZLG.lean) | Übersichtsseite Fristen: Frist zur Schadenbeschwerde nach § 27 Abs 9 ZLG Stmk 1982 | `stmk_zlg_schaden_frist` |
+| [`Alltagsfristen/StmkZLG.lean`](AustrianLawLean/Alltagsfristen/StmkZLG.lean) | Übersichtsseite Fristen: ZLG Stmk 1982, § 20 Abs 3, § 27 Abs 9, § 37 Abs 1 | `stmk_zlg_schaden_frist`, `stmk_zlg_uebernahme_fristen` |
 | [`Alltagsfristen/StPO.lean`](AustrianLawLean/Alltagsfristen/StPO.lean) | Übersichtsseite Fristen: Antrag auf Beitrag zu den Verteidigungskosten (§§ 196a, 393a StPO) | `stpo_verteidigerbeitrag_drei_jahre` |
 | [`Alltagsfristen/StWG.lean`](AustrianLawLean/Alltagsfristen/StWG.lean) | Übersichtsseite Fristen: Rückübereignung nach Abtragung einer Starkstromleitung (§ 20 lit h StWG 1968) | `stwg_rueckuebereignung_ein_jahr` |
 | [`Alltagsfristen/TAG.lean`](AustrianLawLean/Alltagsfristen/TAG.lean) | Übersichtsseite Fristen: Nichtverlängerung eines Bühnenvertrags bis 31. Jänner (§ 27 Abs 1 TAG) | `tag_nichtverlaengerung_31_jaenner` |
@@ -1273,11 +1274,13 @@
 | [`Betraege/EKHG.lean`](AustrianLawLean/Betraege/EKHG.lean) | Übersichtsseite Beträge: Höchstbeträge nach §§ 15, 16 EKHG | `zeileHoechstbetraege` |
 | [`Betraege/EStG.lean`](AustrianLawLean/Betraege/EStG.lean) | Übersichtsseite Beträge: Aktivitätsfreibetrag (§ 105a Abs 4 EStG) | `zeileAktivitaetsfreibetrag` |
 | [`Betraege/EUVollstrAHG.lean`](AustrianLawLean/Betraege/EUVollstrAHG.lean) | Übersichtsseite Beträge: Schwelle der Vollstreckungsamtshilfe in der EU (§ 15 Abs 3 EU-VollstrAHG) | `zeileAmtshilfeSchwelle` |
+| [`Betraege/Fleischuntersuchung.lean`](AustrianLawLean/Betraege/Fleischuntersuchung.lean) | Übersichtsseite Beträge: Fleischuntersuchungsgebühren Steiermark und Kärnten | `zeileStmkPauschale`, `zeileKtnBasis` |
 | [`Betraege/GebAG.lean`](AustrianLawLean/Betraege/GebAG.lean) | Übersichtsseite Beträge: Dolmetschgebühr je halbe Stunde (§ 54 Abs 1 Z 2 GebAG), Gebühr für die elektronische Übermittlung (§ 31 Abs 1a) | `zeileDolmetschen`, `zeileUebermittlung` |
 | [`Betraege/IGL2027.lean`](AustrianLawLean/Betraege/IGL2027.lean) | Übersichtsseite Beträge: Geldstrafe, Organmandat und vorläufige Sicherheit nach IG-L | `zeileIglStrafen` |
 | [`Betraege/IngG.lean`](AustrianLawLean/Betraege/IngG.lean) | Übersichtsseite Beträge: Strafrahmen für das Führen der Bezeichnung Ingenieur ohne Berechtigung (§ 12 IngG 2017) | `zeileIngTitel` |
 | [`Betraege/KKAO.lean`](AustrianLawLean/Betraege/KKAO.lean) | Übersichtsseite Beträge: Aufenthaltskostenbeitrag im Spital in Kärnten (§ 57 K-KAO) | `zeileSpitalKaernten` |
 | [`Betraege/KoGeV.lean`](AustrianLawLean/Betraege/KoGeV.lean) | Übersichtsseite Beträge: ausgefallene Schlachtung im Großbetrieb (§§ 2 und 5 LMSVG-KoGeV) | `zeileAbsageSchlachtung` |
+| [`Betraege/KtnChG.lean`](AustrianLawLean/Betraege/KtnChG.lean) | Übersichtsseite Beträge: Ersparnis-Freibetrag nach § 6 Abs 8 lit b K-ChG | `ktn_chg_ersparnis_freibetrag` |
 | [`Betraege/KtnWBHG.lean`](AustrianLawLean/Betraege/KtnWBHG.lean) | Übersichtsseite Beträge: Wohnbeihilfe Kärnten, Höchstbetrag und Mietzinsgrenze (§ 6 K-WBHG) | `zeileWohnbeihilfeKtnHoechst`, `zeileWohnbeihilfeKtnMietzins` |
 | [`Betraege/MusThG.lean`](AustrianLawLean/Betraege/MusThG.lean) | Übersichtsseite Beträge: Mindestversicherungssumme der Haftpflicht in der Musiktherapie (§ 34 Abs 2 MusThG) | `zeileMusiktherapieHaftpflicht` |
 | [`Betraege/NoeVergNG.lean`](AustrianLawLean/Betraege/NoeVergNG.lean) | Übersichtsseite Beträge: Niederösterreich, Mutwillensstrafe (§ 20) und Pauschalgebühr (§ 21) bei Vergaben | `zeileMutwillenNoe`, `zeilePauschalgebuehrNoe` |
@@ -3902,6 +3905,7 @@
 | [`Meldepflichten/ForstG.lean`](AustrianLawLean/Meldepflichten/ForstG.lean) | Übersichtsseite Meldepflichten: Fällungen im Wald (§§ 14, 86 ForstG) | `forstg_raeumung_eine_woche`, `forstg_nachbarwald_sechs_monate` |
 | [`Meldepflichten/GewO.lean`](AustrianLawLean/Meldepflichten/GewO.lean) | Übersichtsseite Meldepflichten: Betriebsanlage (§§ 76a, 81, 83 GewO) | `gewo_aenderung_vorher`, `gewo_auflassung_vorher`, `gewo_gastgarten_vorher` |
 | [`Meldepflichten/HeizVSbg.lean`](AustrianLawLean/Meldepflichten/HeizVSbg.lean) | Übersichtsseite Meldepflichten: neue, ausgetauschte oder stillgelegte Heizung in Salzburg (§ 12 Abs 2 HeizV 2010) | `heizvsbg_meldung_anlage` |
+| [`Meldepflichten/IPPC.lean`](AustrianLawLean/Meldepflichten/IPPC.lean) | Übersichtsseite Meldepflichten: Änderungsanzeige für Industrieanlagen (Burgenland, Kärnten) | `ippc_bgld_aenderung`, `ippc_ktn_aenderung` |
 | [`Meldepflichten/KHVG.lean`](AustrianLawLean/Meldepflichten/KHVG.lean) | Übersichtsseite Meldepflichten: Unfall binnen vier Wochen der fremden Versicherung melden (§ 29 KHVG) | `khvg_fremde_versicherung_melden` |
 | [`Meldepflichten/KrntWegfreiheitG.lean`](AustrianLawLean/Meldepflichten/KrntWegfreiheitG.lean) | Übersichtsseite Meldepflichten: Kärnten, Sperre für die Treibjagd drei Wochen vorher anzeigen (§ 2 Abs 2) | `krnt_treibjagdsperre_drei_wochen` |
 | [`Meldepflichten/KtnChG.lean`](AustrianLawLean/Meldepflichten/KtnChG.lean) | Übersichtsseite Meldepflichten: Änderungsanzeige in der Kärntner Chancengleichheit (§ 29 Abs 1) | `ktn_chg_aenderung_melden` |

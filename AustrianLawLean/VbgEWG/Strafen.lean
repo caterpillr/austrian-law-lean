@@ -35,7 +35,7 @@ vom 3. April 2019 sind gleich; geändert hat sich nur Abs 1 lit p (die Verweisun
 
 ## Rechtsprechung
 
-Die RIS-Suche nach „Elektrizitätswirtschaftsgesetz“ bei Lvwg ergibt eine Entscheidung (in zwei Zeilen der Liste; LVwG-348-001/13, 31. März 2014,
+Die RIS-Suche nach *Elektrizitätswirtschaftsgesetz* bei Lvwg ergibt eine Entscheidung (in zwei Zeilen der Liste; LVwG-348-001/13, 31. März 2014,
 ECLI:AT:LVWGVO:2014:LVwG.348.001.13) zu § 19 lit a und § 8 Abs 1 in einer früheren Fassung. Sie betreffen die Strafbestimmung
 nicht. Kein Rechtssatz eingetragen.
 
@@ -44,6 +44,14 @@ nicht. Kein Rechtssatz eingetragen.
 * Ohne Großnetz übersteigt keine Höchststrafe 50 000 € (`vbg_klein_hoechstens_50000`).
 * Ein Großnetz wird nie milder bestraft als ein kleines Netz, weder beim Mindest- noch beim Höchstbetrag
   (`vbg_grossNetz_nie_milder`).
+
+## Bundesrecht seit 2025
+
+Das Elektrizitätswirtschaftsgesetz (ElWG, BGBl. I Nr. 91/2025) ist seit 25. Dezember 2025 in Kraft; nach seinem § 1
+(Verfassungsbestimmung) sind die meisten seiner Vorschriften Bundessache, den Netzzugang regelt es in §§ 100 bis 104 als
+unmittelbar anwendbares Bundesrecht. Ob die Netzzugangs-Straftatbestände der Länder daneben noch gelten, sagt der Text nicht:
+**offen**. Ab 1. Jänner 2027 gilt für Energieanlagen das Erneuerbaren-Ausbau-Beschleunigungsgesetz (§§ 13, 56, 63); für solche
+Anlagen sind die Tatbestände zu Erzeugungsanlagen daran zu prüfen. Näheres im Kopf von `SbgLEG.Strafen`.
 
 ## Nicht modelliert
 

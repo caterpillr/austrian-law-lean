@@ -33,6 +33,12 @@ Keine Entscheidung zu §§ 2 und 2a Bgld. IAG gefunden.
 * Unterliegt eine Anlage einem der in § 2a Abs 3 genannten Bundesgesetze, ist sie nicht erfasst, gleich wie groß sie ist
   (`bundesrecht_schlaegt_schwelle`).
 
+## Richtlinienänderung
+
+*Die Richtlinie (EU) 2024/1785 ändert die Industrieemissionsrichtlinie 2010/75/EU; ihre Umsetzungsfrist ist der 1. Juli 2026.*
+Die hier gerechneten Landesfassungen enthalten sie nicht oder sind darauf nicht geprüft; Tätigkeiten und Schwellenwerte der
+Anhänge können sich ändern.
+
 ## Nicht modelliert
 
 * Die Anlage 1 (sonstige IPPC-Anlagen nach § 2 Abs 1 Z 6) und die Anlage 5 (Mengenschwellen der Seveso III-Betriebe nach § 2 Abs 2): Eingaben.

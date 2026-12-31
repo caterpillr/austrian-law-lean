@@ -16,6 +16,14 @@ Fassung: Gesetze nach dem RIS, Stand 31. Dezember 2026 (Salzburg: `LSB40025590` 
 
 Die Bausteine haben keinen eigenen Zeitbezug; die Zeitbezüge der Länder stehen in den Modulen `SbgLEG.Strafen` und `VbgEWG.Strafen`.
 
+## Bundesrecht seit 2025
+
+Das Elektrizitätswirtschaftsgesetz (ElWG, BGBl. I Nr. 91/2025) ist seit 25. Dezember 2025 in Kraft; nach seinem § 1
+(Verfassungsbestimmung) sind die meisten seiner Vorschriften Bundessache, den Netzzugang regelt es in §§ 100 bis 104 als
+unmittelbar anwendbares Bundesrecht. Ob die Netzzugangs-Straftatbestände der Länder daneben noch gelten, sagt der Text nicht:
+**offen**. Ab 1. Jänner 2027 gilt für Energieanlagen das Erneuerbaren-Ausbau-Beschleunigungsgesetz (§§ 13, 56, 63); für solche
+Anlagen sind die Tatbestände zu Erzeugungsanlagen daran zu prüfen. Näheres im Kopf von `SbgLEG.Strafen`.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 

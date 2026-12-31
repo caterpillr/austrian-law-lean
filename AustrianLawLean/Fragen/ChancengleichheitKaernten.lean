@@ -47,7 +47,7 @@ der Unterhaltspflicht ersetzen?
     **Antwort:** Nein, soweit es Leistungen betrifft, die das Kind nach seiner Volljährigkeit bezogen hat (§ 19 Abs 3a lit d Z 2
     K-ChG). Andere Ansprüche, etwa aus einer Schenkung, bleiben möglich. -/
 theorem frage_kchg_eltern_volljaehrig :
-    Ersatz.unterhaltsErsatz ⟨.elternteil true, .nein, .nein, false, false⟩ = .nein := by decide
+    Ersatz.unterhaltsErsatz ⟨.elternteil true, .nein, .nein, false, false, .ja⟩ = .nein := by decide
 
 /-- **Frage:** Sie haben in Kärnten eine Änderung Ihres Einkommens aus Nachlässigkeit nicht gemeldet. Ist das auch dann strafbar,
 wenn Sie nichts verheimlichen wollten?

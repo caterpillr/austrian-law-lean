@@ -120,7 +120,8 @@ structure Bezugsumstaende where
   behoerdeKenntAb : Option Datum
 
 /-- **§ 29 Abs 2** (mit LVwG Kärnten KLVwG-1761/7/2019): Ist für die im Monat `monat` (Jahr und Monat zählen) bezogene Leistung
-    Rückerstattung oder Ersatz geschuldet? Wegen der Anzeigeverletzung nur bis einschließlich des Monats, in dem die Behörde auf
+    Rückerstattung oder angemessener Ersatz nach § 29 geschuldet? `nein` sagt nur etwas über diesen Anspruch; ein Kostenersatz
+    nach § 19 Abs 1 (lit c, d: nachträglich bekanntes Vermögen oder Einkommen) hängt davon nicht ab, siehe `KtnChancG.Ersatz`. Wegen der Anzeigeverletzung nur bis einschließlich des Monats, in dem die Behörde auf
     anderem Weg Kenntnis erlangt hat (so das Erkenntnis: Kenntnis am 13. 4., Rückerstattung bis April); bewusst falsche Angaben und
     Verschweigen sind davon nicht berührt (Lesart: das Erkenntnis betraf nur die Anzeigepflicht).
     @key 20000218/p29@LKT40019865/abs2 -/

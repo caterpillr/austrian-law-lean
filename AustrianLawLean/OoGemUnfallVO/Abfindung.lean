@@ -48,8 +48,8 @@ Zehntel-Faktoren: `7.0` ist `70`. Eine Zahl `none` bedeutet: die Tabelle nennt f
 
 ## Rechtsprechung
 
-Keine. Die Suche nach dem Titel „Verordnung über die Abfindung von Versehrtenrenten nach dem O.ö.
-Gemeinde-Unfallfürsorgegesetz“ hat bei Vwgh, Lvwg und Vfgh keinen Rechtssatz gefunden (Stand 30. 12. 2026).
+Keine. Die Suche nach dem Titel *Verordnung über die Abfindung von Versehrtenrenten nach dem O.ö.
+Gemeinde-Unfallfürsorgegesetz* hat bei Vwgh, Lvwg und Vfgh keinen Rechtssatz gefunden (Stand 30. 12. 2026).
 
 ## Befunde
 
@@ -65,7 +65,8 @@ Gemeinde-Unfallfürsorgegesetz“ hat bei Vwgh, Lvwg und Vfgh keinen Rechtssatz 
 ## Nicht modelliert
 
 * Der Stichtag ist Eingabe (§ 2). Voraussetzungen und Wirkung der Abfindung stehen in
-  `OoGemUnfallVO.Voraussetzungen`; BGBl. II Nr. 245/1999, der Maßstab seit 1. Oktober 2009 für Renten bis 25 %, ist nicht gelesen.
+  `OoGemUnfallVO.Voraussetzungen`; BGBl. II Nr. 245/1999, der Maßstab seit 1. Oktober 2009 für Renten bis 25 %, ist gelesen (Kundmachung
+  vom 23. Juli 1999), aber nicht gerechnet; spätere Änderungen sind nicht geprüft.
 * Zuschüsse und Wohnungsbeihilfe sowie die Zusatzrente für Schwerversehrte: nur als Teil des Monatsbetrags
   (Eingabe), nicht selbst berechnet.
 * Die Berechnung der Versehrtenrente selbst (Gemeinde-Unfallfürsorgegesetz, nicht in diesem Paket).

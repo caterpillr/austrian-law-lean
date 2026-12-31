@@ -29,9 +29,10 @@ Ausbildungen zum Fach-Sozialbetreuer BB ist die Verordnung in der Fassung LGBl. 
 ## Befunde
 
 * **Lücke zwischen § 24 und § 21:** Zusammen mit denen nach § 19 Abs 3 sind höchstens drei Teilprüfungen möglich
-  (§ 24 Abs 1 bis 4). Wer zwei Gegenstände nach § 19 Abs 3 und zwei nach § 20 Abs 2 offen hat, überschreitet das,
-  erfüllt aber weder § 21 Abs 1 lit a (drei Gegenstände nach Wiederholung) noch lit b (mehr als drei nach
-  Nachtragsprüfung). Was mit dem vierten Gegenstand geschieht, sagt der Text nicht (`luecke_vier_teilpruefungen`).
+  (§ 24 Abs 1 bis 4). Schon wer einen Gegenstand nach § 19 Abs 3 und drei nach § 20 Abs 2 offen hat (ebenso zwei und
+  zwei), überschreitet das, erfüllt aber weder § 21 Abs 1 lit a (drei Gegenstände nach Wiederholung) noch lit b (mehr als
+  drei nach Nachtragsprüfung). Was mit dem vierten Gegenstand geschieht, sagt der Text nicht (`luecke_vier_teilpruefungen`,
+  `luecke_eine_und_drei`).
   Das gilt für die Gründe dieser Paragraphen; ein anderer Grund nach § 21 kann daneben vorliegen.
 * **Beste Noten nach Wiederholung ausgeschlossen (§ 26 Abs 2):** Nach einer Wiederholung nach § 25 Abs 2 oder einer
   Teilprüfung nach § 19 Abs 3 ist höchstens „mit Erfolg bestanden“ möglich (`beste_note_nach_wiederholung`).
@@ -181,6 +182,11 @@ theorem teilpruefungen_hoechstens_drei (n19 n20 : Nat) (h : teilpruefungenZulaes
 theorem luecke_vier_teilpruefungen :
     teilpruefungenZulaessig 2 2 = false ∧
     ausbildungWiederholen { musterStand with nachWiederholungNg := 2, nachNachtragNg := 2 } = .keinGrund := by decide
+
+/-- Schon eine Teilprüfung nach § 19 Abs 3 und drei nach § 20 Abs 2 übersteigen die Grenze, ohne dass § 21 greift. -/
+theorem luecke_eine_und_drei :
+    teilpruefungenZulaessig 1 3 = false ∧
+    ausbildungWiederholen { musterStand with nachWiederholungNg := 1, nachNachtragNg := 3 } = .keinGrund := by decide
 
 /-- Die Prüfung ist abzubrechen, wenn eine Teilprüfung nach § 19 Abs 3 „nicht genügend“ ist (§ 25 Abs 1).
 

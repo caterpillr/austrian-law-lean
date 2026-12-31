@@ -24,7 +24,8 @@ Fleischuntersuchungsgebühren und Fleischuntersuchungsgebührengesetz (VwGH, nur
 
 Die Beträge des § 1 und der §§ 3 bis 6 gelten in dieser Fassung seit dem 1. Jänner 2026; gerechnet sind sie für das Jahr 2026
 (`betraegeGelten`). Die Verordnung wurde in den Vorjahren jeweils zum 1. Jänner geändert. Für davor und ab dem 1. Jänner 2027 geben
-die Funktionen mit Stichtag `nichtImModell`.
+die Funktionen mit Stichtag `nichtImModell`. Eine Verordnung mit Beträgen ab 1. Jänner 2027 wurde im RIS (Landesgesetzblatt authentisch,
+Abfrage vom 31. Dezember 2026) nicht gefunden.
 
 ## Befunde
 

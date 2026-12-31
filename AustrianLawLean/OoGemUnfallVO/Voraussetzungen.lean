@@ -71,7 +71,10 @@ Keine. Abfrage der Rechtssätze des VwGH zur Norm ‚Oö. Gemeinde-Unfallfürsor
 
 ## Nicht modelliert
 
-* BGBl. II Nr. 245/1999 (der heutige Maßstab bis 25 %): nicht gelesen, kein Abfindungskapital gerechnet.
+* BGBl. II Nr. 245/1999 (der heutige Maßstab bis 25 %): gelesen (Kundmachung vom 23. Juli 1999, in Kraft seit 1. Juli 1999,
+  § 4), aber nicht gerechnet; spätere Änderungen sind nicht geprüft. § 1: Abfindungsbarwert (Tabelle 1 Frauen, Tabelle 2 Männer,
+  nach Lebensalter und Zeit seit Rentenbeginn) mal Faktor nach Geburtsjahr (Tabelle 3) mal 14 Monatsrenten, auf volle Schilling
+  gerundet; § 2: Stichtag ist der Tag der Zustimmung oder der Antragstellung.
 * Kürzung der neu zu bemessenden Rente (Abs 5 Satz 2) und die Berücksichtigung abgefundener Renten bei einem neuen
   Dienstunfall (§ 28 Abs 1).
 * Verfahren (§ 49), Verweisfassungen (§ 49a).
