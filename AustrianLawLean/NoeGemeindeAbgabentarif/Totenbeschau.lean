@@ -30,7 +30,8 @@ zugleich der Tag der Amtshandlung ist (§ 4 Abs 1). Außerhalb der Jahre 2026 un
 ## Befunde
 
 * **Feiertag vor Sonntag:** Am Sonntag nach einem Feiertag am Samstag gibt der Wortlaut für die Tagesstunden zwei Sätze
-  (lit b 223 Euro, lit c 285 Euro im Tarif 2027), weil die Feiertagsnacht bis zum Montag reicht (`sonntag_nach_feiertag_offen`).
+  (lit b 223 Euro, lit c 285 Euro im Tarif 2027), weil die Feiertagsnacht bis zum Montag reicht (`sonntag_nach_feiertag_offen`). Ebenso bleibt nach den Lesarten ein Feiertag nach einem Feiertag tagsüber offen (etwa
+  der 26. Dezember).
 
 ## Rechtsprechung
 

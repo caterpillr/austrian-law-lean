@@ -64,7 +64,8 @@ Zitate (Wortlaut RIS):
 ## Annahmen
 
 * Straßenarbeiten: Der erste Tag der Befristung zählt mit (1. 3. bis 7. 3. ist eine Woche, bis 8. 3. länger; ein Monat ab 1. 3.
-  reicht bis 31. 3.). Zählt man wie bei Fristen ab dem Tag nach dem ersten, verschieben sich die Grenzen um einen Tag.
+  reicht bis 31. 3.). Zählt man wie bei Fristen ab dem Tag nach dem ersten, verschieben sich die Grenzen um einen Tag. Fehlt
+  der entsprechende Tag im Zielmonat (ab 29. 1. bis 28. 2.), bleibt der Betrag offen, wenn die beiden Zählungen verschieden ausgehen.
 
 ## Nicht modelliert
 
@@ -239,6 +240,11 @@ def hoechstens17b : Jahr → Nat
 def angefangeneMonate (von bis : Datum) : Option Nat :=
   if bis.lt von then none else (List.range' 1 600).find? fun n => bis.lt (von.plusMonate n)
 
+/-- Der entsprechende Tag fehlt im Zielmonat und die Befristung endet am Monatsletzten (29. 1. bis 28. 2.): Ob damit noch der
+    vorige Monat endet oder schon der nächste angefangen ist, sagt der Tarif nicht. -/
+def monatsendeOffen (von bis : Datum) (m : Nat) : Bool :=
+  decide ((von.plusMonate (m - 1)).tag < von.tag ∧ bis = von.plusMonate (m - 1))
+
 /-- Tarifpost 17: Bewilligung für Arbeiten auf oder neben der Straße, befristet vom Tag `von` bis einschließlich `bis`. Bis zu einer
     Woche (7 Tage) gilt lit a, sonst lit b je angefangenen Monat bis zum Höchstbetrag. -/
 def strassenarbeiten (j : Jahr) (von bis : Datum) : Gebuehr :=
@@ -248,7 +254,10 @@ def strassenarbeiten (j : Jahr) (von bis : Datum) : Gebuehr :=
     match ansatz j .tp17b, angefangeneMonate von bis with
     | none, _ => .keinePost
     | _, none => .offen
-    | some n, some m => .cent (gedeckelt j (min (n * m) (hoechstens17b j)))
+    | some n, some m =>
+      if monatsendeOffen von bis m = true ∧
+          gedeckelt j (min (n * (m - 1)) (hoechstens17b j)) ≠ gedeckelt j (min (n * m) (hoechstens17b j)) then .offen
+      else .cent (gedeckelt j (min (n * m) (hoechstens17b j)))
 
 /-- Dieselbe Abgabe mit dem Tarif des Tages, an dem die Pflicht entsteht (`stichtag`); außerhalb von 2026 und 2027 nichts. -/
 def strassenarbeitenAm (stichtag von bis : Datum) : Option Gebuehr := (jahrZu stichtag).map fun j => strassenarbeiten j von bis
@@ -268,14 +277,18 @@ theorem strassenarbeiten_grenzen :
     der lit b, in beiden Jahren. -/
 theorem strassenarbeiten_deckel (j : Jahr) (von bis : Datum) (m : Nat) (hv : von.gueltig = true) (hb : bis.gueltig = true)
     (hj : ¬ von.jahr < 2000) (hl : bis.lt von = false) (ht : ¬ bis.toTag - von.toTag + 1 ≤ 7) (hm : angefangeneMonate von bis = some m)
-    (h6 : 6 ≤ m) : strassenarbeiten j von bis = .cent (hoechstens17b j) := by
-  cases j <;> simp [strassenarbeiten, hv, hb, hj, hl, ht, hm, ansatz, hoechstens17b, gedeckelt, hoechstbetrag] <;> omega
+    (h6 : 6 ≤ m) (he : monatsendeOffen von bis m = false) : strassenarbeiten j von bis = .cent (hoechstens17b j) := by
+  cases j <;> simp [strassenarbeiten, hv, hb, hj, hl, ht, hm, he, ansatz, hoechstens17b, gedeckelt, hoechstbetrag] <;> omega
 
 example : strassenarbeiten .j2027 ⟨2027, 1, 1⟩ ⟨2027, 12, 31⟩ = .cent 36500 :=
-  strassenarbeiten_deckel .j2027 _ _ 12 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) (by omega)
+  strassenarbeiten_deckel .j2027 _ _ 12 (by decide) (by decide) (by decide) (by decide) (by decide +kernel) (by decide +kernel) (by omega) (by decide +kernel)
 
 /-- 2026 sind sechs Monate genau 354 Euro; bei sieben greift der Höchstbetrag sichtbar. -/
 example : strassenarbeiten .j2026 ⟨2026, 3, 1⟩ ⟨2026, 9, 1⟩ = .cent 35400 := by decide +kernel
+
+/-- Monatsende: Vom 29. 1. bis 28. 2. 2027 kann man einen oder zwei angefangene Monate zählen, das Ergebnis ist offen. -/
+example : strassenarbeiten .j2027 ⟨2027, 1, 29⟩ ⟨2027, 2, 28⟩ = .offen ∧
+    strassenarbeiten .j2027 ⟨2027, 1, 29⟩ ⟨2027, 2, 27⟩ = .cent 6100 := by decide +kernel
 
 /-- Mindestbetrag der Tarifpost 37. -/
 def mindest37 : Jahr → Nat
