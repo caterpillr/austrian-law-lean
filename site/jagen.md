@@ -3,7 +3,7 @@
 Die Jagd regelt jedes Bundesland selbst: was Sie brauchen, was Grundbesitzer über die Jagd auf ihrem Grund wissen sollten
 und wie Sie Wildschäden melden. Zum Fischen gibt es die Seite [Fischen](fischen.html).
 
-<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 25. Dezember 2026. Verbindlich ist nur der kundgemachte Text.</p>
+<p class="hinweiszeile">Inoffiziell, keine Rechtsauskunft. Stand 31. Dezember 2026. Verbindlich ist nur der kundgemachte Text.</p>
 
 Für alle gilt:
 
@@ -86,8 +86,18 @@ Wann welche Tiere nicht gefangen oder erlegt werden dürfen, legen Verordnungen 
 
 Geltende Verordnungen, soweit mit einer Suche zu finden: [Salzburg, Wild](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB30000223/LSB30000223.html), [Wien, Wild](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LWI40007061/LWI40007061.html).
 
+## Jagdrechtsabgabe in Salzburg
+
+Wer in Salzburg eine Jagd besitzt oder gepachtet hat, zahlt jedes Jahr je Hektar Jagdgebiet 0,64 € (Gemeinschaftsjagdgebiet 0,48 €, in der Stadt
+Salzburg 0,32 €), jedenfalls aber 162 € je Jagdgebiet. Ob der Satz der Stadt auch für eine Eigenjagd dort gilt, lässt das
+Gesetz offen. Die Landesregierung kann die Beträge durch Verordnung anpassen. Zahlen Sie bis 15. Juli
+([§ 2](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40011235/LSB40011235.html),
+[§ 4](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LSB40006354/LSB40006354.html) ·
+[Modell](AustrianLawLean/SbgJagdrAbgG/Abgabe.lean)). Mehr zur Frist: [Fristen](fristen.html).
+
 ## Fragen dazu
 
+* [Jagdrechtsabgabe Salzburg und andere Abgaben](AustrianLawLean/Fragen/AbgabenKanalJagdVbg.lean)
 * [Jagd auf dem eigenen Grund und Gastkarten](AustrianLawLean/Fragen/JagdGrundstueck.lean)
 * [Jagd in den Bundesländern](AustrianLawLean/Fragen/JagdLaender.lean)
 * [Wildschaden in Salzburg, Kärnten und Wien](AustrianLawLean/Fragen/WildschadenSbgKtnWien.lean)
