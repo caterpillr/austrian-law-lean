@@ -2914,6 +2914,7 @@ import AustrianLawLean.Fragen.Jagdgesetze
 import AustrianLawLean.Fragen.JagdGrundstueck
 import AustrianLawLean.Fragen.JagdLaender
 import AustrianLawLean.Fragen.Jagdpacht
+import AustrianLawLean.Fragen.JagdpachtKaernten
 import AustrianLawLean.Fragen.JagdpachtSalzburg
 import AustrianLawLean.Fragen.JagdPachtWildschaden
 import AustrianLawLean.Fragen.Jagdschutz
@@ -4812,7 +4813,9 @@ import AustrianLawLean.KtnHG.Uebergang
 import AustrianLawLean.KtnJG.Abschuss
 import AustrianLawLean.KtnJG.Grund
 import AustrianLawLean.KtnJG.Jagdkarte
+import AustrianLawLean.KtnJG.Pacht
 import AustrianLawLean.KtnJG.Verbote
+import AustrianLawLean.KtnJG.Verwertung
 import AustrianLawLean.KtnJG.Wildschaden
 import AustrianLawLean.KtnLGlBG.Entschaedigung
 import AustrianLawLean.KtnLGlBG.Verfahren

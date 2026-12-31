@@ -3707,7 +3707,9 @@
 | [`KtnJG/Abschuss.lean`](AustrianLawLean/KtnJG/Abschuss.lean) | §§ 36, 51, 52, 55, 57, 57a, 58, 59 und 98 Kärntner Jagdgesetz 2000: ganzjährig geschontes Wild, krankes Wild, Abschussplanfristen, Zustellung bis 28. April, Abschussmeldung, Strafrahmen | `zustellung_grenze`, `ganzjaehrig_beispiele` |
 | [`KtnJG/Grund.lean`](AustrianLawLean/KtnJG/Grund.lean) | §§ 5 und 15 Kärntner Jagdgesetz 2000: Eigenjagd ab 115 Hektar, Ruhen der Jagd auf Hausgärten und auf Antrag bei fester Umfriedung | `fest_genuegt` |
 | [`KtnJG/Jagdkarte.lean`](AustrianLawLean/KtnJG/Jagdkarte.lean) | §§ 37 bis 40 K-JG 2000 | `unter_sechzehn_nein`, `verurteilung_allein_offen`, `weidgerechtigkeit_lesarten`, `haftpflicht_lesarten`, `ausschluss_schlaegt_gastkarte` |
+| [`KtnJG/Pacht.lean`](AustrianLawLean/KtnJG/Pacht.lean) | §§ 16 bis 23 Kärntner Jagdgesetz 2000 (Jagdpacht) | `gemeindeklausel_nur_gemeinde`, `rest_unter_zwoelf_monaten` |
 | [`KtnJG/Verbote.lean`](AustrianLawLean/KtnJG/Verbote.lean) | § 68 Kärntner Jagdgesetz 2000: verbotene Waffen, Munition und Methoden, Fütterungsradius, Nachtjagd, Brackenjagd, Treiber, Aussetzen, Hochsitze | `schrot_grenze`, `hochsitz_ohne_bescheid_offen` |
+| [`KtnJG/Verwertung.lean`](AustrianLawLean/KtnJG/Verwertung.lean) | §§ 24 bis 35 Kärntner Jagdgesetz 2000 (Verwertung der Gemeindejagd) | `ktnjg_lesarten_verschieden`, `zwei_drittel_genuegen` |
 | [`KtnJG/Wildschaden.lean`](AustrianLawLean/KtnJG/Wildschaden.lean) | §§ 74 bis 76, 79 Kärntner Jagdgesetz 2000 | `geschuetzte_arten_nie` |
 | [`KtnLGlBG/Entschaedigung.lean`](AustrianLawLean/KtnLGlBG/Entschaedigung.lean) | § 18 Abs 2, § 27 Abs 3, § 30, § 32 Abs 2 und § 36 K-LGlBG 2022 | `mindestSchadenersatz`, `ersatzBewerbungMindestCent`, `beweisfolge` |
 | [`KtnLGlBG/Verfahren.lean`](AustrianLawLean/KtnLGlBG/Verfahren.lean) | §§ 22, 23, 32 Abs 2 Z 1, 33 Abs 3, 34, 35 Abs 2, 56 K-LGlBG 2022 | `aufstiegErsatzKtn`, `antragKommissionKtn`, `beamtenRechtzeitigKtn`, `fristNachZustellung` |
