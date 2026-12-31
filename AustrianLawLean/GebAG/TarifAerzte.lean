@@ -44,10 +44,11 @@ Abgefragt am 31. 12. 2026 (`ris.py judikatur "GebAG §43"`, Justiz: 20 Rechtssä
   besonderer Ansteckungsgefahr »rechtfertigen eine Erhöhung der Gebühr«.
 * RL0000221 (OLG Linz 9Bs143/22a, 15. 7. 2022): Ein Kostenersatz für die Nutzung ihrer Obduktionsräume »steht der vom Bund finanzierten
   Universität nicht zu«.
-* RG0000096 (OLG Graz 10Bs207/13m) und RL0000254 (OLG Linz 9Bs109/23b): Ob eine oder mehrere Mühewaltungsgebühren zustehen, richtet sich nach
-  den selbstständigen Themenkreisen des Auftrags; die Zahl ist hier Eingabe (`personen`).
+* RL0000254 (OLG Linz 9Bs109/23b): Für die Zahl der Mühewaltungsgebühren ist maßgeblich, zu wie vielen selbstständigen Themenkreisen
+  Aussagen zu machen sind. RG0000096 (OLG Graz 10Bs207/13m): Allein zur Zurechnungsfähigkeit zum Tatzeitpunkt steht die Gebühr nur einmal zu.
+  Die Zahl ist hier Eingabe (`personen`).
 * RL0000100 (OLG Linz 12Rs13/11k): Der Tarif je Röntgenaufnahme (Z 12) passt nicht für Serienbilder der Computertomographie.
-* VwGH 97/03/0147 (11. 7. 2001, `ECLI:AT:VWGH:2001:1997030147.X02`, zur Fassung BGBl. Nr. 623/1994): Z 1 lit e setze »eine körperliche
+* VwGH 97/03/0147 (11. 7. 2001, `ECLI:AT:VWGH:2001:1997030147.X02`, zu einer früheren Fassung): Z 1 lit e setze »eine körperliche
   Untersuchung zur Voraussetzung«; der heutige Text nennt auch neurologische und psychiatrische Untersuchungen. Die Untersuchung ist mit der
   gewählten Position vorausgesetzt.
 

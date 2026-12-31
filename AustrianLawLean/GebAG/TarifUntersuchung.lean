@@ -47,7 +47,7 @@ Abgefragt am 31. 12. 2026 (`ris.py judikatur "GebAG §47"` und `"GebAG §49"`, J
 * RL0000089 (OLG Linz 7Bs200/10a): Ein Aktengutachten ohne körperliche Untersuchung ist nicht schon eine Teilleistung nach § 49 Abs 3.
 * RSA0000048 (LG Salzburg 54R61/07w): Mehrere Gutachten nach nur einer Untersuchung werden »analog zu § 49 Abs. 3 Z 2 GebAG« entlohnt. Das
   Modell überträgt das nicht (**Analogie**).
-* Nicht ausgewertet: RS0059385 (besonders ausführliche Begründung) und RW0000335 (OLG Wien: nur Befund, drei Viertel, wie § 49 Abs 3 Z 1).
+* Nicht ausgewertet: RS0059385 und RW0000335.
 
 ## Befunde
 

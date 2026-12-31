@@ -28,11 +28,11 @@ Wertstufen (36 340 Euro usw.) sind nicht Gegenstand des Zuschlags: Die Anmerkung
 
 Abgefragt am 31. 12. 2026 (`ris.py judikatur "GebAG §51"`: Justiz sechs Rechtssätze, VwGH zwei zur Wiener Stadterneuerung).
 
-* RS0059203 (OGH 1Ob20/92, 20. 5. 1992, `ECLI:AT:OGH0002:1992:RS0059203`): Nur die Schätzung des Werts fällt unter den Tarif; bei
-  Restwertminderungen oder Folgeschäden ist die Mühewaltung »nach § 34 Abs 2 GebAG« zu entlohnen.
-* RKR0000207 (LG Krems 1R49/04t): Der Tarif deckt Befundaufnahme und Gutachten ganz ab; die Kurzfassung nach § 141 Abs 4 EO bringt nichts.
+* RS0059203 (OGH 1Ob20/92, 20. 5. 1992, `ECLI:AT:OGH0002:1992:RS0059203`): Im Enteignungsentschädigungsverfahren fällt nur die Schätzung des Werts unter
+  den Tarif (dass das auch sonst gilt, ist eine **Analogie**); bei Restwertminderungen oder Folgeschäden ist die Mühewaltung »nach § 34 Abs 2 GebAG« zu entlohnen.
 * RI0000013 (OLG Innsbruck 1R316/94): Wert mit und ohne Bestandrecht bringt keine zweite Gebühr.
-* RS0059458 (OGH 1Ob20/92): Als Mischgebiet gewidmete Bauflächen sind in der Regel Baugründe.
+* RS0059458 (OGH 1Ob20/92): Als Mischgebiet gewidmete Bauflächen sind Baugründe, wenn es sich nicht um Zonen mit Gebäuden und Anlagen
+  für land- oder forstwirtschaftliche Flächen handelt (zum Vorarlberger Raumplanungsgesetz).
 
 ## Befunde
 
