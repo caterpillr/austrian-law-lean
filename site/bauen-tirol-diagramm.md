@@ -29,7 +29,8 @@ Das Bild zeigt beide Zeiträume: bis 31. Dezember 2026 das Landesrecht, ab 1. J�
 ## Was Sie wissen sollten
 
 * **Anzeige heißt warten:** zwei Monate ab vollständiger Anzeige, früher nur mit ausdrücklicher Zustimmung der Behörde (§ 30 Abs 3 und 4).
-* **Schwimmbecken** hat kein Bild, weil offen bleibt, ob Anzeige oder Bewilligung nötig ist. Frei ist es aber in der Regel nicht: Beginnen Sie nicht ohne Meldung beim Bauamt (§ 28 Abs 1 und 2). Mobile offene Becken über 10.000 Liter sind jedenfalls anzeigepflichtig (§ 28 Abs 2 lit c), bis 10.000 Liter gilt das Gesetz nicht (§ 1 Abs 3 lit n). Das gilt auch für Solaranlagen bis 31. Dezember 2026. Anlagen, die nach dem Tiroler Elektrizitätsgesetz bewilligt werden mussten, fielen nicht unter die Bauordnung (§ 1 Abs 3 lit c).
+* **Schwimmbecken** haben kein Bild, weil offen bleibt, ob Anzeige oder Bewilligung nötig ist. Frei sind sie aber in der Regel nicht: Beginnen Sie nicht ohne Meldung beim Bauamt (§ 28 Abs 1 und 2). Mobile offene Becken über 10.000 Liter sind jedenfalls anzeigepflichtig (§ 28 Abs 2 lit c), bis 10.000 Liter gilt das Gesetz nicht (§ 1 Abs 3 lit n).
+* **Solaranlagen bis 31. Dezember 2026:** Auch hier bleibt offen, ob Anzeige oder Bewilligung nötig war. Anlagen, die nach dem Tiroler Elektrizitätsgesetz bewilligt werden mussten, fielen nicht unter die Bauordnung (§ 1 Abs 3 lit c).
 * **Offen** bleiben unter anderem Schutzzonen, Carports über 15 m² oder mit Wänden und Einfriedungen über 2 m.
 * **Stützmauer mit Zaun:** Das Bild rechnet Mauer und Zaun zusammen. Das Gesetz sagt „insgesamt“ und lässt offen, ob es so gemeint ist (§ 28 Abs 2 lit b und Abs 3 lit c).
 * **„Weiß nicht“ zählt wie nein.** Klären Sie die Frage dann beim Bauamt, bevor Sie irgendetwas tun.
