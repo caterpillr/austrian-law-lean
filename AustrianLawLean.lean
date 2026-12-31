@@ -3173,6 +3173,7 @@ import AustrianLawLean.Fragen.Kriegsopfer
 import AustrianLawLean.Fragen.KriegsopferHeilfuersorge
 import AustrianLawLean.Fragen.KriegsopferHinterbliebene
 import AustrianLawLean.Fragen.KriegsopferVerfahren
+import AustrianLawLean.Fragen.KrntGTG
 import AustrianLawLean.Fragen.KrntHeizG
 import AustrianLawLean.Fragen.Krypto
 import AustrianLawLean.Fragen.KtnGemeindehaushalt
@@ -4938,6 +4939,7 @@ import AustrianLawLean.KrMatG.Strafen
 import AustrianLawLean.KrntBJPG.Zulassung
 import AustrianLawLean.KrntFleischUG.Gesetz
 import AustrianLawLean.KrntFleischUG.Tarif
+import AustrianLawLean.KrntGTG.Teilung
 import AustrianLawLean.KrntHeizG.Begriffe
 import AustrianLawLean.KrntHeizG.Ueberpruefung
 import AustrianLawLean.KrntHeizG.Verordnung
