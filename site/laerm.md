@@ -31,8 +31,8 @@ Kunst kann in jedem Land ausgenommen sein, wenn ihr Interesse überwiegt (Art 17
 ## Wärmepumpe und Klimaanlage des Nachbarn (Burgenland)
 
 Gemessen wird an der Grundstücksgrenze im Freien zu Ihrem Nachbargrundstück, bei Dauergeräuschen. Liegen die Werte nicht
-darüber, ist die Anlage nicht unzumutbar laut. Liegen sie darüber, ist das allein noch kein Verstoß: Sie dürfen überschritten
-werden, wenn der Grundpegel dort um höchstens 3 dB angehoben wird.
+darüber, ist die Anlage nicht unzumutbar laut. Überschritten werden dürfen sie nur, wenn der Grundpegel dort um höchstens 3 dB
+angehoben wird. Sonst muss die Betreiberin oder der Betreiber die Werte durch Umbau, Dämmung oder Versetzen der Anlage einhalten.
 
 | Widmung Ihres Grundstücks | Tag 6 bis 19 Uhr | Abend 19 bis 22 Uhr | Nacht 22 bis 6 Uhr |
 |---|---|---|---|
