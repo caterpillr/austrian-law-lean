@@ -75,3 +75,12 @@ Nach der letzten Änderung: Module und Importeure mit `--wfail` gebaut; alle 69 
 
 * Madrider Protokoll; eine Verordnung nach § 68 Abs 2 außer der PAV.
 * Kein Gate, kein Vollbau, kein npm-Bau.
+
+## Kontrolle danach
+
+Änderungen am Normtext, an der PAV und an der Verordnung (EU) 2024/1143 gegengelesen. Kein Ergebnis der Funktionen geändert, vier Aussagen berichtigt:
+
+* Zusammenfassung von höchstens fünf Seiten und Beilagenverzeichnis (§ 34a Abs 2 PAV) gehören zum Einspruch gegen ausländische Namen, also zu § 68b, nicht zu § 68a.
+* Papier und elektronische Form verlangt § 34a Abs 1 PAV nur für Anträge; für Einsprüche ist beides jetzt ein Rat, keine Pflicht.
+* Rekurs nach § 68a Abs 7 in der Fristenübersicht: Beginn ist nur die Veröffentlichung der Entscheidung, nicht die des Antrags.
+* Abweisung: § 68a sieht keine elektronische Veröffentlichung vor; vorher stand, dass es sie nicht gibt.

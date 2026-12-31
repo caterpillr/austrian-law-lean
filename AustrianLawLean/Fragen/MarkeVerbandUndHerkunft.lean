@@ -87,8 +87,8 @@ theorem frage_nach_art_von :
 /-- **Frage:** Kann ich gegen den neuen Antrag, einen Namen aus meiner Gegend in Österreich schützen zu lassen, noch nach zwei Monaten Einspruch
     erheben? **Antwort:** Ja, wenn Sie ein berechtigtes Interesse haben und in Österreich niedergelassen oder ansässig sind: drei Monate
     lang ab der elektronischen Veröffentlichung des Antrags beim Patentamt. Der begründete Einspruch mit allen Beilagen muss bis zum
-    letzten Tag dort eingelangt sein; eine Wiedereinsetzung gibt es nicht. Die Gebühr beträgt 156 Euro. Er ist auf Papier und zusätzlich
-    elektronisch einzureichen; bei einer ausländischen Bezeichnung mit Zusammenfassung und Beilagenverzeichnis. -/
+    letzten Tag dort eingelangt sein; eine Wiedereinsetzung gibt es nicht. Die Gebühr beträgt 156 Euro. Reichen Sie ihn
+    vorsichtshalber auf Papier und elektronisch ein: Für Anträge ist beides vorgeschrieben, zu Einsprüchen sagt die Verordnung nichts. -/
 theorem frage_herkunft_einspruch :
     nationalerEinspruch ⟨2027, 1, 11⟩ ⟨2027, 3, 12⟩ .ja = .ja ∧ nationalerEinspruch ⟨2027, 1, 11⟩ ⟨2027, 4, 12⟩ .ja = .ja ∧
     nationalerEinspruch ⟨2027, 1, 11⟩ ⟨2027, 4, 13⟩ .ja = .nein ∧ einspruchsgebuehrCent = 15600 := by decide +kernel
@@ -96,7 +96,7 @@ theorem frage_herkunft_einspruch :
 /-- **Frage:** Kann ich in Österreich gegen die Entscheidung des Patentamts über einen Herkunftsnamen Rekurs erheben, etwa als Betrieb
     nebenan? **Antwort:** Ja, mit berechtigtem Interesse und Sitz oder Niederlassung in Österreich, binnen zwei Monaten ab der
     elektronischen Veröffentlichung der Entscheidung. Es genügt, den Rekurs rechtzeitig einzubringen; eine Wiedereinsetzung gibt es
-    nicht. Eine Abweisung des Antrags wird nicht elektronisch veröffentlicht; dafür ist der Fristbeginn offen. -/
+    nicht. Für eine Abweisung des Antrags sieht das Gesetz keine elektronische Veröffentlichung vor; dort ist der Fristbeginn offen. -/
 theorem frage_herkunft_rekurs :
     rekurs .ja .ja ⟨2027, 1, 11⟩ ⟨2027, 3, 11⟩ = .ja ∧ rekurs .ja .ja ⟨2027, 1, 11⟩ ⟨2027, 3, 12⟩ = .nein ∧
     rekurs .nein .ja ⟨2027, 1, 11⟩ ⟨2027, 3, 11⟩ = .nein ∧ rekurs .ja .nein ⟨2027, 1, 11⟩ ⟨2027, 3, 11⟩ = .nein ∧

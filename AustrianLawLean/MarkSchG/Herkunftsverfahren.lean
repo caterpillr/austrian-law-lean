@@ -24,7 +24,7 @@ Quelle aller Zitate: RIS, CC BY 4.0.
 
 ## Verordnungen und Einreichung
 
-§§ 34a und 34b PAV regeln Anträge nach dem VII. Abschnitt: Anträge samt Beilagen sind auf Papier **und** zusätzlich elektronisch (Datenträger, USB-Stick nach §§ 8a, 8b der Kundmachung, oder Allgemeines Online-Formular) einzureichen (§ 34a Abs 1). Einsprüche gegen die Eintragung einer **ausländischen** Bezeichnung brauchen eine Zusammenfassung von höchstens fünf Seiten und ein Verzeichnis aller Beilagen (§ 34a Abs 2). Die elektronischen Veröffentlichungen erfolgen auf der Website des Patentamts und zeigen ihr Datum, wenn sie eine Frist auslösen (§ 34b). Die Promulgationsklausel der PAV nennt § 68 Abs 2 MSchG nicht. Die Module rechnen keinen dieser Inhalte; welche Folge ein Verstoß hat, sagt die PAV an diesen Stellen nicht.
+§§ 34a und 34b PAV regeln Anträge nach dem VII. Abschnitt: Anträge samt Beilagen sind auf Papier **und** zusätzlich elektronisch (Datenträger, USB-Stick nach §§ 8a, 8b der Kundmachung, oder Allgemeines Online-Formular) einzureichen (§ 34a Abs 1). Einsprüche nennt § 34a Abs 1 dabei nicht. Einsprüche gegen die Eintragung einer **ausländischen** Bezeichnung (§ 68b MSchG; ein Antrag geht nach Art 10 Abs 1 der Verordnung (EU) 2024/1143 an den Staat, aus dem das Erzeugnis stammt) brauchen eine Zusammenfassung von höchstens fünf Seiten und ein Verzeichnis aller Beilagen (§ 34a Abs 2). Die elektronischen Veröffentlichungen erfolgen auf der Website des Patentamts und zeigen ihr Datum, wenn sie eine Frist auslösen (§ 34b). Die Promulgationsklausel der PAV nennt § 68 Abs 2 MSchG nicht. Die Module rechnen keinen dieser Inhalte; welche Folge ein Verstoß hat, sagt die PAV an diesen Stellen nicht.
 
 ## Gebühren
 
@@ -118,8 +118,8 @@ def antragZurueckgewiesen (entsprichtAnforderungen fristgerechtBehoben : Wertung
 
 /-- § 68a Abs 1 und 7 mit § 68a Abs 1 Satz 3: Ist der Einspruch gegen den nationalen Antrag erhoben? Drei Monate ab der
     elektronischen Veröffentlichung, begründet, mit allen Beilagen im Patentamt eingelangt (`eingelangt` ist der Tag des vollständigen
-    Einlangens). Keine Wiedereinsetzung (Satz 4). Nicht gerechnet: die Berechtigung zum Einspruch (Kopf), die Gebühr von 156 Euro
-    (`einspruchsgebuehrCent`) und bei einer ausländischen Bezeichnung die Zusammenfassung samt Beilagenverzeichnis (§ 34a Abs 2 PAV).
+    Einlangens). Keine Wiedereinsetzung (Satz 4). Nicht gerechnet: die Berechtigung zum Einspruch (Kopf) und die Gebühr von 156 Euro
+    (`einspruchsgebuehrCent`).
     @key 10002180/p68a/abs1/satz2
     @key 10002180/p68a/abs1/satz3
     @key 10002180/p68a/abs1/satz4 -/
@@ -169,7 +169,7 @@ def entscheidung (entsprichtAnforderungen aenderungNoetig : Wertung) : Entscheid
     Die Rechtzeitigkeit rechnet wie beim Rekurs gegen Beschlüsse der Rechtsabteilung (§ 37 MSchG, § 139 PatG,
     `MarkSchG.Verfahren.rechtsmittelRechtzeitig`): auf das **Einbringen** (der Postlauf zählt nicht; § 68a Abs 1 Satz 3 verlangt das
     Einlangen nur für den Einspruch), Ende am freien Tag auf den nächsten Werktag, Samstag, Sonntag, Feiertag und Karfreitag. Vor der
-    Veröffentlichung und bei einer Abweisung des Antrags (Abs 5 Satz 2), die nicht elektronisch veröffentlicht wird: der
+    Veröffentlichung und bei einer Abweisung des Antrags (Abs 5 Satz 2; § 68a sieht dafür keine elektronische Veröffentlichung vor): der
     Fristbeginn ist offen. Entscheidungen vor dem 20. Mai 2023: offen.
     @key 10002180/p68a/abs7 -/
 def rekurs (berechtigtesInteresse sitzImInland : Wertung) (veroeffentlicht eingebracht : Datum) : Wertung :=
@@ -183,7 +183,8 @@ def rekurs (berechtigtesInteresse sitzImInland : Wertung) (veroeffentlicht einge
     Patentamt fristgerecht und in der Form erhoben? Nur gegen Anträge aus **anderen** Mitgliedstaaten als dem, in dem die Person
     niedergelassen ist (Art 17 Abs 2). Zwei Monate ab der Veröffentlichung im Amtsblatt der Europäischen Union, begründet,
     nach dem Muster des Formblatts. Verspätet oder nicht nach dem Muster: gilt als nicht erhoben; keine Wiedereinsetzung. Ob die Person
-    einspruchsberechtigt ist, regelt Art 17 und ist nicht gerechnet.
+    einspruchsberechtigt ist, regelt Art 17 und ist nicht gerechnet, ebenso die Zusammenfassung von höchstens fünf Seiten und das
+    Beilagenverzeichnis nach § 34a Abs 2 PAV.
     @key 10002180/p68b/abs1/satz1
     @key 10002180/p68b/abs1/satz2
     @key 10002180/p68b/abs2 -/

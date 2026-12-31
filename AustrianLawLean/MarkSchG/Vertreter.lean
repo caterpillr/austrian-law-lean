@@ -22,7 +22,7 @@ Die heutige Fassung von § 61 Abs 1 Satz 1 und Abs 4 (Sitz im EWR oder in der Sc
 
 ## Rechtsprechung
 
-Abfragen `ris.py judikatur "MSchG §61"`, `"MSchG §61a"` und `"MSchG §71"` mit `--gericht Justiz`: je 0 Treffer unter der Norm. Volltextsuche ‚Winkelschreiberei UND Markenschutzgesetz‘ (Justiz): 0 Treffer; VwGH ‚Winkelschreiberei‘: 14 Rechtssätze, zu Art III EGVG und § 10 AVG, nicht zu § 71 MSchG und nicht angewendet.
+Abfragen `ris.py judikatur "MSchG §61"`, `"MSchG §61a"` und `"MSchG §71"` mit `--gericht Justiz`: je 0 Treffer unter der Norm. Volltextsuche ‚Winkelschreiberei UND Markenschutzgesetz‘ (Justiz): 0 Treffer; VwGH ‚Winkelschreiberei‘: 14 Rechtssätze, zu Art III EGVG und § 10 AVG, nicht zu § 71 MSchG und in keiner Funktion verwendet. Den Begriff ‚gewerbsmäßig‘ bestimmt VwGH 2010/06/0207 (31. Mai 2012) dort nach § 1 Abs 2 GewO 1994.
 
 ## Geltung zu § 71
 
@@ -215,7 +215,7 @@ def Taetigkeit.genannt : Taetigkeit → Bool
   | .andere => false
   | _ => true
 
-/-- § 71 Abs 1 und 2: Ist der Tatbestand der Winkelschreiberei erfüllt? Ohne Befugnis im Inland, gewerbsmäßig, eine der Tätigkeiten,
+/-- § 71 Abs 1 und 2: Ist der Tatbestand der Winkelschreiberei erfüllt? Ohne Befugnis im Inland, gewerbsmäßig und eine der Tätigkeiten.
     Die Vertretung einer juristischen Person durch Angestellte einer anderen, wirtschaftlich verbundenen juristischen Person gilt nicht
     als Winkelschreiberei (Abs 2): Die Ausnahme nennt nur die **Vertretung**. Bei `vertretenImInland` schließt sie den Tatbestand aus;
     bei Schriftstücken, Auskünften und Anbieten ist das Ergebnis dann offen (der Text nimmt sie nicht aus, wer vertreten darf, muss

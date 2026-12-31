@@ -56,7 +56,8 @@ def beginn : Zeile → Beginn
   | .markeWiderspruch => .bekanntgabe
   | .markeRekurs | .markeBerufung => .zustellung
   | .markeGeld => .kenntnisSchaden
-  | .herkunftEinspruch | .herkunftRekurs => .anschlag
+  | .herkunftEinspruch => .anschlag
+  | .herkunftRekurs => .behoerdlicheEntscheidung
   | .herkunftUnionsEinspruch => .bekanntwerden
 
 def frei : Zeile → Frei
