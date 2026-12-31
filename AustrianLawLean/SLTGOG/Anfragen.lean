@@ -48,7 +48,8 @@ modellierten Fassung liegt. Frühere Fassungen der §§ 24a, 63, 77, 78, 78a, 79
 ## Rechtsprechung
 
 Keine gefunden: Die RIS-Suche nach dem Titel ‚Landtags-Geschäftsordnungsgesetz‘ beim VwGH, beim VfGH und bei den
-Landesverwaltungsgerichten (Stand 31. Dezember 2026) ergab keinen Rechtssatz zu diesem Gesetz.
+Landesverwaltungsgerichten (Stand 31. Dezember 2026) ergab keinen Rechtssatz zu diesem Gesetz; auch die Suche nach der Norm
+‚GO-LT‘ beim VwGH und beim VfGH blieb ohne Treffer.
 
 ## Befunde
 

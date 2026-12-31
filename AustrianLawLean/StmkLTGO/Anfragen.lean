@@ -44,7 +44,9 @@ modellierten Fassung liegt. Frühere Fassungen sind nicht gelesen.
 ## Rechtsprechung
 
 Keine gefunden: Die RIS-Suche nach dem Titel ‚Geschäftsordnung des Landtages Steiermark‘ beim VwGH, beim VfGH und bei den
-Landesverwaltungsgerichten (Stand 31. Dezember 2026) ergab keinen Rechtssatz zu diesem Gesetz.
+Landesverwaltungsgerichten (Stand 31. Dezember 2026) ergab keinen Rechtssatz zu diesem Gesetz. Die Suche nach der Norm
+‚GeoLT 2005‘ ergab beim VfGH einen Treffer (V103/05, 10. März 2006), dessen Rechtssatz einen Beschluss der Landesregierung
+über Zulagen betrifft und die Geschäftsordnung nicht nennt, und beim VwGH keinen.
 
 ## Befunde
 
