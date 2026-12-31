@@ -55,8 +55,8 @@ Abgefragt am 31. Dezember 2026.
 * Ein feststehender Mangel ist „nein“, auch wenn eine Wertung offen ist, zum Beispiel ohne Hauptwohnsitz (`vbg_bew_feststehend_schlaegt_offen`).
 * Wer weder österreichischer Staatsbürger noch gleichgestellt ist, bekommt die Bewilligung nur für die Gastgewerbe-Betriebsstätte
   (`nur_gastgewerbe_betriebsstaette`).
-* Die Höchstdauer ist drei Jahre, bei neuerlicher Bewilligung für denselben Apparat fünf; die Grenze ist scharf (`vbg_bew_befristung_drei_jahre`,
-  `vbg_bew_befristung_erneut_fuenf_jahre`). Vor dem 4. April 2007 gab es die Verlängerungsregel nicht: `vbg_bew_befristung_vor_2007` sagt `offen`.
+* Die Höchstdauer ist drei Jahre, bei neuerlicher Bewilligung für denselben Apparat fünf; ein Ende genau am Jahrestag
+  bleibt `offen` (`vbg_bew_befristung_drei_jahre`, `vbg_bew_befristung_erneut_fuenf_jahre`). Vor dem 4. April 2007 gab es die Verlängerungsregel nicht: `vbg_bew_befristung_vor_2007` sagt `offen`.
 * Die Obergrenzen gelten je Betriebsstätte (drei Apparate) und je Person (zwei Betriebsstätten), also bis zu sechs Apparate für eine Person
   an zwei Lokalen (`drei_je_betriebsstaette`, `zwei_betriebsstaetten_je_person`).
 

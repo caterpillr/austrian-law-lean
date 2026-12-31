@@ -42,7 +42,8 @@ Zitate (wörtlich):
 
 1. **Notwendige Bedingungen**: „Zu einem Ausbildungslehrgang dürfen nur Personen zugelassen werden“ nennt Voraussetzungen. Sind
    sie erfüllt, ist das Ergebnis `keinHindernis` (nach diesen Bestimmungen steht nichts entgegen), nicht ein Anspruch auf
-   Zulassung (etwa bei begrenzten Plätzen).
+   Zulassung (etwa bei begrenzten Plätzen). Das 18. Lebensjahr ist wie in `TirBSFG.Befugnis` mit dem Beginn des 18. Geburtstags
+   vollendet (Lesart, siehe `Grundlagen.Lebensalter`).
 2. **Alter des Attests**: ‚höchstens drei Monate‘ wird wie § 4 Abs 6 gerechnet (`Befugnis.frischBis`): am Tag, der drei Monate
    nach der Ausstellung liegt, noch gültig. Der Stichtag ist der Tag, an dem der Nachweis geprüft wird (`nachweisTag`); ob es der
    Tag des Antrags ist, sagt der Text nicht. Ein freier Tag verschiebt das Alter nicht (Lesart: Alter eines Dokuments, keine Frist

@@ -66,16 +66,21 @@ theorem frage_spielapparate_vbg_strafe :
 
 /-! ## Oberösterreich: aggressionsfördernde Spielprogramme -/
 
-/-- **Frage:** Gilt in Oberösterreich jedes Spiel, in dem Sie Gegner gezielt verletzen, als jugendgefährdend?
-**Antwort:** Nein, nicht jedes. Die Verordnung erfasst es jedenfalls dann, wenn Sie durch aktiven Spieleingriff mit symbolischen
+/-- **Frage:** Fällt in Oberösterreich jedes Spiel, in dem Sie Gegner gezielt verletzen, unter die Verordnung über aggressionsfördernde
+Spielapparate?
+**Antwort:** Nein, nicht jedes. Die Verordnung erfasst es, wenn Sie durch aktiven Spieleingriff mit symbolischen
 Angriffen oder Verteidigungshandlungen einen Spielerfolg erzielen und am Bildschirm menschenverachtende Brutalität oder
-Gewaltdarstellungen verherrlicht werden. Ob das verherrlicht wird, ist im Einzelfall zu beurteilen (§ 1 der Oberösterreichischen
+Gewaltdarstellungen verherrlicht werden. Ob das verherrlicht wird, ist im Einzelfall zu beurteilen. Ein nicht erfasstes Spiel kann aus anderen Gründen als
+jugendgefährdend gelten (§ 1 der Oberösterreichischen
 Verordnung über aggressionsfördernde Spielapparate). -/
 theorem frage_oberoesterreich_verletzung :
-    aggressionsfoerdernd beispielKampf = ja ∧ aggressionsfoerdernd { beispielKampf with verherrlichung := offen } = offen := by
+    aggressionsfoerdernd beispielKampf = ja ∧ aggressionsfoerdernd { beispielKampf with verherrlichung := offen } = offen ∧
+      aggressionsfoerdernd { beispielKampf with verherrlichung := nein } = nein ∧
+      gegenstandAm ⟨2026, 12, 31⟩ { beispielKampf with verherrlichung := nein } = offen := by
   decide
 
-/-- **Frage:** Reicht es in Oberösterreich, dass Sie in einem Spiel Gebäude zerstören, damit es als jugendgefährdend gilt?
+/-- **Frage:** Reicht es in Oberösterreich, dass Sie in einem Spiel Gebäude zerstören, damit es unter die Verordnung über aggressionsfördernde
+Spielapparate fällt?
 **Antwort:** Nein, allein reicht das nicht. Die Zerstörung muss durch symbolische Gewalt und aktiven Spieleingriff zum Spielerfolg
 führen, und am Bildschirm muss Brutalität oder Gewalt verherrlicht werden; eine Verletzung von Menschen oder Tieren ist dann nicht
 nötig (§ 1 der Oberösterreichischen Verordnung über aggressionsfördernde Spielapparate). -/

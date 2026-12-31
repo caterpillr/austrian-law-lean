@@ -94,3 +94,9 @@ Modell überein, außer beim Alter am Tag vor dem 18. Geburtstag (Nachrechnung `
 | Beispiele, Köpfe, Kommentar zum Alter, Betrag 0 | Ergänzt bzw. berichtigt. |
 
 Die Änderungen wurden gebaut, aber nicht noch einmal unabhängig geprüft.
+
+## Endkontrolle
+
+Beim Lesen aller neuen Definitionen und Sätze gegen die Gesetzestexte kein Fund in der Rechnung, zwei in den Texten: Der Befund zur Höchstdauer
+nannte die Grenze ‚scharf‘, obwohl der Jahrestag `offen` ist; die beiden Fragen zu Oberösterreich verneinten die Jugendgefährdung überhaupt statt
+nur die Erfassung durch die Verordnung („jedenfalls“). Beide sind berichtigt, die erste Frage hat dazu zwei weitere Aussagen im Satz.
