@@ -115,11 +115,10 @@ sonst nach Worten (Lvwg, Vwgh, Vfgh, Justiz); die längeren Trefferlisten sind n
 * § 6 Abs 2 (Verkürzung der Stillhaltezeit) und § 6 Abs 3 (keine aufschiebende Wirkung).
 * § 20 gilt nur im Nachprüfungs- und im Verfahren über einstweilige Verfügungen (nicht im Feststellungsverfahren); die
   Funktion `mutwillenstrafeImRahmen` prüft nur die Höhe.
-* § 7 Abs 2 bis 4, § 17 Abs 8 (freiwillige Bekanntmachung, zehn Tage bis zum Zuschlag als Ausnahme von Abs 2 bis 7),
-  § 17 Abs 2 bis 6 selbst (Voraussetzungen der Nichtigerklärung, Ausnahmen) und Abs 9 (Geldbuße, Bemessung nach § 17 Abs 10).
+* § 7 Abs 2 bis 4. Was aus dem Vertrag wird (§ 17 Abs 1 bis 6, 8 und 9) und § 18 stehen in `NoeVergNG.Rechtsfolgen`.
 * § 14 (einstweilige Verfügungen) und § 21 Abs 8 und 9 (Gebührenersatz im Einzelnen). Die Höhe der Pauschalgebühren
   nach § 21 Abs 1 bis 7 steht in `NoeVergNG.Gebuehren`.
-* § 16 und § 18 (Nichtigerklärung und Unwirksamerklärung des Widerrufs) und § 19 Abs 1 (Verfahrenshilfe, sofort).
+* § 16 (Nichtigerklärung von Entscheidungen) und § 19 Abs 1 (Verfahrenshilfe, sofort).
 * Covid-Fristen (COVID-19 Begleitgesetz Vergabe, März und April 2020): Das Ende einer gehemmten Frist wird nicht
   gerechnet. `antragsEnde` liefert `none`, wenn die Frist bis 5. April 2020 begonnen hat und in die Zeit ab 22. März fällt
   (`covidBetroffenAntrag`); `feststellungsEnde` und `abs7Ende` liefern `none` bei einem Beginn bis 30. April 2020
@@ -143,16 +142,7 @@ sonst nach Worten (Lvwg, Vwgh, Vfgh, Justiz); die längeren Trefferlisten sind n
 @nicht-modelliert 20000628/p12/abs4: Ausschreibungsunterlagen: gemeinsamer Baustein LandesVergabe.Nachpruefung.ausschreibungsEnde.
 @key 20000628/p12/abs5
 @nicht-modelliert 20000628/p12/abs6: Einbringung bei der in der Ausschreibung angegebenen Kontrollbehörde wahrt die Frist; Zuständigkeit, nicht die Frist.
-@nicht-modelliert 20000628/p17/abs1: Voraussetzung einer Feststellung nach § 4 Abs 3 und 4; rechtliche Wertung ohne Zahl.
-@nicht-modelliert 20000628/p17/abs2: Voraussetzungen der Nichtigerklärung im Oberschwellenbereich; Interessenabwägung, nicht gerechnet.
-@nicht-modelliert 20000628/p17/abs3: Nichtigerklärung im Unterschwellenbereich; Interessenabwägung, nicht gerechnet.
-@nicht-modelliert 20000628/p17/abs4: Folgen der Nichtrückstellbarkeit einer Leistung; Wertung ohne Zahl.
-@nicht-modelliert 20000628/p17/abs5: Ausspruch über die Aufrechterhaltung; Interessenabwägung.
-@nicht-modelliert 20000628/p17/abs6: Ausnahme von der Aufhebung im Unterschwellenbereich; Wertung.
 @key 20000628/p17/abs7
-@nicht-modelliert 20000628/p17/abs8: Ausnahme bei freiwilliger Bekanntmachung (zehn Tage bis zum Zuschlag); nicht modelliert, siehe „Nicht modelliert“.
-@nicht-modelliert 20000628/p17/abs9: Geldbuße und Höchstsätze; nicht gerechnet, sie knüpft an die Fristen der Abs 7 und 2 bis 6.
-@nicht-modelliert 20000628/p17/abs10: Bemessung der Geldbuße; Ermessen.
 @nicht-modelliert 20000628/p19/abs1: Verfahrenshilfe „unverzüglich“; keine feste Frist.
 @key 20000628/p19/abs2
 @key 20000628/p19/abs3
