@@ -189,7 +189,8 @@ theorem auftrag_wochenende :
     auftragNochZulaessig ⟨2026, 3, 7⟩ ⟨2026, 4, 21⟩ = some nein := by decide +kernel
 
 /-- § 4 Abs 4 Satz 2 und 4: Frist von drei Monaten, den geänderten Vertrag vorzulegen oder den Bewirtschafter bekannt zu
-geben; sonst wird der Vertrag für unwirksam erklärt. -/
+geben; sonst wird der Vertrag für unwirksam erklärt. Ab 2027 (LGBl. Nr. 133/2026) entfällt die Bekanntgabe des
+Bewirtschafters an dieser Stelle. -/
 def nachreichungRechtzeitig (auftrag eingang : Datum) : Option Wertung :=
   abGeltung auftrag (rechtzeitigAvgOderArt5 (auftrag.plusMonate 3) eingang)
 
@@ -211,7 +212,8 @@ theorem unterpacht_grenze :
 Bedarf mit Bewirtschafter, `verpachtbar`), Schriftform (Abs 3), ordnungsgemäße Bewirtschaftung (Abs 1, `bedingungen`); statt
 der neun Jahre gilt die restliche Dauer (`unterpachtDauerPasst`). Ein Verstoß gibt `nein`, sonst `offen`: Die Überprüfung des
 Vertrags durch den Verband (Abs 4) und die Vorlage (Abs 3, `uebermittlungRechtzeitig`) sind nicht gerechnet. Vor dem
-Geltungsbeginn (nach dem Beginn) `none`. -/
+Geltungsbeginn (nach dem Beginn) `none`. `bewirtschafter = false` heißt: Es wird keiner bestellt (§ 4 Abs 2 lit c), nicht
+bloß: beim Vertragsschluss noch nicht bestellt (§ 4 Abs 4 ab 2027). -/
 def unterpachtPruefung (beginn : Datum) (p : Paechter) (bewirtschafter schriftlich : Bool)
     (pachtEnde unterpachtEnde : Datum) (bedingungen : Wertung) : Option Wertung :=
   abGeltung beginn

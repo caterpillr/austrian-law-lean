@@ -24,7 +24,7 @@ laufende Fristen, Anzeigen oder Karten enthält die Novelle nicht.
 ## Ohne Änderung der Rechnung
 
 § 4 Abs 2 bis 4 (der Bewirtschafter wird nicht mehr mit dem Pachtvertrag bekannt gegeben und bei dessen Prüfung nicht
-beachtet; Fristen für den Vertrag gleich), § 5 Abs 3, § 17 Abs 1 und 2 (Zeugnisse und Anerkennung nach dem LFBAG 2024),
+beachtet; Fristen für den Vertrag gleich), § 5 Abs 3,
 § 23 Abs 3 Z 1 lit d (‚Krustentiere (decapoden Krebse)‘ statt ‚Decapoden‘), § 51 Abs 1 (neu gefasste Tatbestände; die
 Strafrahmen bleiben).
 

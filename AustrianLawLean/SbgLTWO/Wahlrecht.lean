@@ -40,7 +40,7 @@ dieser Ordnung auslegt. Die Modelle dieser Datei sind der Gesetzeswortlaut.
 
 § 37 Abs 1 nennt ab 2027 die drei Fälle des Ausschlusses in einem Satz (bisher Abs 1 Satz 2 und Abs 2): `AustrianLawLean.LTWO.schliesstAus`
 rechnet unverändert. Abs 2 Satz 2 ordnet neu den Ausschluss mit dem Widerruf der bedingten Nachsicht an
-(`ausschlussNachWiderrufEingetreten`). § 20 ist nicht geändert. Die Wahlbezirke heißen nun Stimmbezirke und Wahlkreise. Der konsolidierte RIS-Text von § 37 (`LSB40027533`) enthielt am 31. Dezember 2026 die neue Fassung noch nicht; zitiert ist die
+(`ausschlussNachWiderrufEingetreten`); `waehlbar` berücksichtigt diesen Ausschluss nicht, er ist daneben zu prüfen. § 20 ist nicht geändert. Die Wahlbezirke heißen nun Stimmbezirke und Wahlkreise. Der konsolidierte RIS-Text von § 37 (`LSB40027533`) enthielt am 31. Dezember 2026 die neue Fassung noch nicht; zitiert ist die
 Kundmachung. Nicht
 gerechnet: die übrigen Änderungen (Wahlkarte, Briefwahl, Wählerverzeichnis, §§ 91a und 91b).
 

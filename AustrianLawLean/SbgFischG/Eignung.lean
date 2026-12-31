@@ -75,12 +75,13 @@ des Jahres wirkt für dessen restliche Dauer ab dem Zahlungstag. Für die Zahlun
   § 50 Abs 3 (Höhe, 10 % der Umlage); § 43 Abs 3 Z 1 und 2, Abs 4, 5 und 7.
 * Die Tatbestände des § 51 Abs 1 im Einzelnen (nur der gemeinsame Rahmen), § 52 (Verfall), das Verwaltungsstrafrecht (VStG,
   etwa Verfolgungsverjährung und Strafmündigkeit).
+
 ## Fassung ab 1. Jänner 2027 (LGBl. Nr. 133/2026)
 
 § 16 (`LSB40032285`), § 19 (`LSB40032287`), § 20 (`LSB40032288`): Die Jahresfischerkarte gilt auch im Jänner des Folgejahres
 (`januarNachlauf`, `jahreskarteGueltig`; Jänner 2027 mit der Zahlung für 2026: `offen`). § 51 (`LSB40032306`) fasst
-Tatbestände neu, die Strafrahmen bleiben. § 17 (`LSB40032286`) nennt die Zeugnisse nach dem LFBAG 2024: keine Änderung der
-Rechnung.
+Tatbestände neu, die Strafrahmen bleiben. § 17 (`LSB40032286`) nennt die Zeugnisse nach dem LFBAG 2024 und nicht mehr
+die Ausbildung in einem anderen Bundesland nach einem Ausführungsgesetz (`eignungSbg`, `nurBisher`: ab 2027 `offen`).
 
 -/
 
@@ -246,20 +247,25 @@ def erstmalig (schonAusgestellt : Bool) (kartenjahre : List Nat) : Wertung :=
 
 /-- § 17 Abs 1, 2 und § 55 Abs 4: Gilt die Eignung als nachgewiesen (oder ist kein Nachweis verlangt)? `erst` ist die
 erstmalige Bewerbung, `altesZeugnis` ein Prüfungszeugnis des Landesfischereiverbandes aus der Zeit vor dem Gesetz,
-`anerkannt` eine nach § 17 Abs 2 anerkannte oder abgeschlossene Qualifikation. Vor dem 24. März 2020 `offen`. -/
-def eignungSbg (tag : Datum) (erst : Wertung) (zeugnis : Option Zeugnis) (altesZeugnis anerkannt : Bool) : Wertung :=
+`anerkannt` eine nach § 17 Abs 2 anerkannte Qualifikation. `nurBisher`: ein Nachweis, den nur die Fassung vor LGBl.
+Nr. 133/2026 nennt (Zeugnis nach der LFBAO 1991, § 17 Abs 1 Z 2 und 3; Ausbildung in einem anderen Bundesland nach einem
+Ausführungsgesetz, § 17 Abs 2 Z 2); ab 2027 `offen`, Übergangsrecht im LFBAG 2024 ist nicht geprüft. Bei `zeugnis` meinen
+`facharbeiter` und `meister` das Zeugnis nach der für den Tag geltenden Fassung. Vor dem 24. März 2020 `offen`. -/
+def eignungSbg (tag : Datum) (erst : Wertung) (zeugnis : Option Zeugnis) (altesZeugnis anerkannt nurBisher : Bool) :
+    Wertung :=
   if sbgVorStand tag then offen
-  else oder (nicht erst) (ofBool (zeugnis.isSome || altesZeugnis || anerkannt))
+  else oder (nicht erst) (if zeugnis.isSome || altesZeugnis || anerkannt then ja
+    else if nurBisher then (if Datum.lt tag novelle2027 then ja else offen) else nein)
 
 /-- § 17 Abs 1: Wer erstmals bewirbt, ohne Zeugnis, alten Nachweis oder Anerkennung, hat die Eignung nicht nachgewiesen. -/
 theorem eignungSbg_ohne_nachweis (tag : Datum) (h : sbgVorStand tag = false) :
-    eignungSbg tag ja none false false = nein := by
-  simp [eignungSbg, h, ofBool, nicht, oder]
+    eignungSbg tag ja none false false false = nein := by
+  simp [eignungSbg, h, nicht, oder]
 
 /-- § 55 Abs 4: Ein altes Prüfungszeugnis des Landesfischereiverbandes genügt. -/
-theorem eignungSbg_altes_zeugnis (tag : Datum) (h : sbgVorStand tag = false) (e : Wertung) (z : Option Zeugnis) (a : Bool) :
-    eignungSbg tag e z true a = ja := by
-  cases e <;> cases a <;> simp [eignungSbg, h, ofBool, nicht, oder]
+theorem eignungSbg_altes_zeugnis (tag : Datum) (h : sbgVorStand tag = false) (e : Wertung) (z : Option Zeugnis) (a b : Bool) :
+    eignungSbg tag e z true a b = ja := by
+  cases e <;> simp [eignungSbg, h, nicht, oder]
 
 example : erstmalig false [] = ja := by decide
 example : erstmalig false [1997] = ja := by decide
@@ -267,12 +273,14 @@ example : erstmalig false [1998] = nein := by decide
 example : erstmalig false [2002] = nein := by decide
 example : erstmalig false [2003] = offen := by decide
 example : erstmalig true [] = offen := by decide
-example : eignungSbg ⟨2026, 5, 1⟩ (erstmalig false []) (some .hochschulstudium) false false = ja := by decide
-example : eignungSbg ⟨2026, 5, 1⟩ (erstmalig true []) none false false = offen := by decide
-example : eignungSbg ⟨2026, 5, 1⟩ (erstmalig false [2000]) none false false = ja := by decide
-example : eignungSbg ⟨2020, 3, 23⟩ ja (some .fischerpruefung) false false = offen := by decide
-example : eignungSbg ⟨2026, 5, 1⟩ ja none false false = nein := eignungSbg_ohne_nachweis _ (by decide)
-example : eignungSbg ⟨2026, 5, 1⟩ ja none true false = ja := eignungSbg_altes_zeugnis _ (by decide) _ _ _
+example : eignungSbg ⟨2026, 5, 1⟩ (erstmalig false []) (some .hochschulstudium) false false false = ja := by decide
+example : eignungSbg ⟨2026, 5, 1⟩ (erstmalig true []) none false false false = offen := by decide
+example : eignungSbg ⟨2026, 5, 1⟩ (erstmalig false [2000]) none false false false = ja := by decide
+example : eignungSbg ⟨2020, 3, 23⟩ ja (some .fischerpruefung) false false false = offen := by decide
+example : eignungSbg ⟨2026, 5, 1⟩ ja none false false false = nein := eignungSbg_ohne_nachweis _ (by decide)
+example : eignungSbg ⟨2026, 5, 1⟩ ja none true false false = ja := eignungSbg_altes_zeugnis _ (by decide) _ _ _ _
+example : eignungSbg ⟨2026, 12, 31⟩ ja none false false true = ja := by decide
+example : eignungSbg ⟨2027, 1, 1⟩ ja none false false true = offen := by decide
 
 /-! ## §§ 19, 20: Verlängerung, Ungültigwerden, Entziehung -/
 
@@ -317,7 +325,7 @@ def jahreskarteGueltig (k : Jahreskarte) (tag : Datum) : Option Wertung :=
       && !k.aberkannt && !k.entzogen) then some nein
   else if umlageGezahlt k.umlagen tag then (if jahrAusgelassen k tag.jahr then some offen else some ja)
   else if januarNachlauf k tag then
-    (if tag.jahr == 2027 || jahrAusgelassen k (tag.jahr - 1) then some offen else some ja)
+    (if tag.jahr == 2027 || jahrAusgelassen k tag.jahr then some offen else some ja)
   else some nein
 
 /-- § 19 Abs 1: Ohne gezahlte Umlage für das Jahr und ohne Nachlauf aus dem Vorjahr ist die Karte nie gültig. -/
@@ -342,6 +350,9 @@ def musterKarte : Jahreskarte :=
     aberkannt := false, entzogen := false }
 
 example : jahreskarteGueltig musterKarte ⟨2026, 6, 1⟩ = some ja := by decide
+-- Die Umlage für 2027 erst 2028 gezahlt: Der Jänner 2028 ist `offen`, nicht `ja`.
+example : jahreskarteGueltig ⟨⟨2026, 5, 2⟩, 2026, [(2026, ⟨2026, 1, 5⟩), (2027, ⟨2028, 1, 10⟩)], false, false, false⟩
+    ⟨2028, 1, 15⟩ = some offen := by decide
 example : jahreskarteGueltig musterKarte ⟨2026, 2, 1⟩ = some nein := by decide
 example : jahreskarteGueltig musterKarte ⟨2026, 5, 1⟩ = some nein := by decide
 example : jahreskarteGueltig musterKarte ⟨2026, 5, 2⟩ = some ja := by decide
