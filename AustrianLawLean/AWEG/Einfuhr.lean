@@ -32,28 +32,28 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine Entscheidung zum Arzneiwareneinfuhrgesetz 2010 gefunden: die Suche nach dem Gesetz (auch unter dem Titel „ArzneiwareneinfuhrG 1970“) brachte im Volltext der neuesten
+Keine Entscheidung zum Arzneiwareneinfuhrgesetz 2010 gefunden: die Suche nach dem Gesetz (auch unter dem Titel ‚ArzneiwareneinfuhrG 1970‘) brachte im Volltext der neuesten
 Treffer keine Entscheidung, die dieses Gesetz nennt.
 
 ## Befunde
 
 * **Eine Einfuhrbescheinigung braucht den Zweck und die fehlenden Bedenken (`bescheinigungMoeglich`):** Keines von beiden kann die Bescheinigung allein tragen; fehlt einer
-  der beiden, ist sie nicht möglich (`nein`). Ist einer offen, bleibt es offen.
+  der beiden, ist sie ohne Auflagen nach § 5 Abs 5 nicht möglich (`nein`). Ist einer offen, bleibt es offen.
 * **Ohne Zweck entsteht nichts (`kein_zweck_kein_grund`):** Sind alle drei Zwecke ausgeschlossen, ist es ausgeschlossen, egal ob es eine Spezialität ist.
-* **Die Reiseausnahme endet bei vier Packungen (`reiseAusnahmeAusgeschlossen`):** Sie gilt nur für Reisende mit Wohnsitz im Inland und für im Ausland erworbene
-  Ware; dort ist sie bei mehr als drei Handelspackungen ausgeschlossen. Ob die Ausnahme dann greift, sagt das Gesetz nicht: Die Ausnahme ist nur ausgeschlossen, nicht erlaubt.
+* **Die Reiseausnahme endet bei vier Packungen (`reiseAusnahmeAusgeschlossen`):** Die Gegenausnahme des Abs 2 Z 1 gilt nur für Reisende mit Wohnsitz im Inland und im Ausland erworbene Ware; dort schließt mehr als drei Handelspackungen die Reiseausnahme des Abs 1 Z 6 aus. Ob die Ausnahme dann greift, sagt das Gesetz nicht: Die Ausnahme ist nur ausgeschlossen, nicht erlaubt.
 
 ## Nicht modelliert
 
 * § 3 Abs 2, § 4 (Antragsberechtigung) und § 5 Abs 4 bis 5 (Gutachten, Abweisung, Auflagen). § 5 Abs 5 gibt dem Bundesamt Auflagen auf, das Modell rechnet keine Auflagen.
-* § 11 Abs 1 mit seinen Ziffern außer Z 6 (Zulassung in der EU, Katastrophenhilfe, Forschungseinrichtungen, Muster, Übersiedlungsgut u. a.) und Abs 3 bis 7.
+* § 11 Abs 1 Z 1 (zugelassene Spezialitäten: §§ 3 bis 10 gelten dann nicht) und § 11 Abs 2 Z 2 (Tierarznei über dem Bedarf des Tieres).
+* § 11 Abs 1 mit seinen Ziffern außer Z 1 und Z 6 (Zulassung in der EU, Katastrophenhilfe, Forschungseinrichtungen, Muster, Übersiedlungsgut u. a.) und Abs 3 bis 7.
 * § 23 (Verordnungsermächtigung in Krisen, höchstens sechs Monate) und die Strafen (Modul `AWEG/Strafen`).
 * Die Fassung vor 1. Jänner 2024 ist nicht verglichen.
 
 ## Geltungsbeginn
 
 Die Regeln gelten in der Fassung des RIS. § 11 Abs 1 Z 6 und Abs 2 nennt die Übergangsbestimmung § 26 Abs 8 (Fassung von BGBl. I Nr. 186/2023, ab 1. Jänner 2024).
-§ 5 Abs 1 und 3 sind dort nicht genannt: ob sie seit 2010 unverändert sind, ist nicht verglichen. Vor dem Geltungsbeginn gibt das Modell `offen` (`inGeltung`).
+§ 5 Abs 1 und 3 sind dort nicht genannt: ob sie seit 2010 unverändert sind, ist nicht verglichen. `inGeltung` zeigt den Tag; die Ergebnisfunktionen rufen es nicht auf, Sachverhalte vor 2024 sind nicht geprüft.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -95,7 +95,7 @@ def reiseAusnahmeAusgeschlossen (wohnsitzImInland gekauftImAusland : Bool) (pack
 theorem kein_zweck_kein_grund (sp : Bool) : zweckZulaessig .nein .nein .nein .nein sp = .nein := by
   cases sp <;> decide
 
-/-- Ausgewiesen: Die Bedenken des § 5 Abs 3 sind notwendig. -/
+/-- Ausgewiesen: Ohne Bedenkenfreiheit gibt es die Bescheinigung nach § 5 Abs 3 nicht. Nach § 5 Abs 5 kann das Bundesamt sie trotzdem mit Auflagen erteilen; das ist nicht modelliert, daher heißt `nein` nur: ohne Auflagen. -/
 theorem bedenken_schliesst_aus (z : Wertung) : bescheinigungMoeglich z .nein = .nein := by
   cases z <;> decide
 
