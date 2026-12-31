@@ -14,7 +14,8 @@ Zitate (wörtlich):
 * **§ 35 Abs 1 Satz 2 und 3:** „Eine telefonische Beantragung ist nicht zulässig. Der Antrag muss spätestens am 3. Tag vor dem Wahltag während der Amtsstunden bei der zuständigen Behörde einlangen.“
 * **§ 35 Abs 6 Satz 1:** „Duplikate für abhanden gekommene Wahlkarten dürfen von der Gemeinde nicht ausgefolgt werden.“
 * **§ 35 Abs 7 Satz 2:** „Gegen die Verweigerung einer Wahlkarte steht ein Rechtsmittel nicht zu.“
-* **§ 54a Abs 4 Z 6:** „sich ein Stimmzettel zwar in der Wahlkarte, nicht aber im Wahlkuvert befindet.“
+* **§ 54a Abs 4 Z 6 (Fassung bis 2026):** „sich ein Stimmzettel zwar in der Wahlkarte, nicht aber im Wahlkuvert befindet.“
+* **§ 54a Abs 2 letzter Satz (Fassung bis 2026):** „Die Kosten für eine Übersendung der Wahlkarte an die Gemeindewahlbehörde im Postweg hat das Land zu tragen.“
 * **§ 64 Abs 1 Satz 1:** „Wählen mit Wahlkarte ist vor Wahlbehörden jener Gemeinde möglich, in der die Wahlkarte ausgestellt wurde.“
 
 ## Befunde
@@ -25,6 +26,8 @@ Zitate (wörtlich):
   regelt § 54a nicht; das Modell sagt nur, dass er nach Abs 4 nicht mehr nichtig macht.
 * **Portokosten:** Bisher trägt das Land die Kosten der Übersendung der Wahlkarte im Postweg; ab 2027 leistet es den
   Gemeinden 3,90 Euro je ausgestellter Wahlkarte, mit Anpassung bei mehr als 5 Prozent Indexänderung.
+* **Rückporto** (`rueckportoLand`): Der Satz, nach dem das Land das Porto für die Rücksendung an die Gemeinde trägt, entfällt
+  2027. Wer es dann trägt, sagt § 54a nicht.
 * **Wahllokal:** Mit Wahlkarte kann man nur vor Wahlbehörden der ausstellenden Gemeinde wählen; anderswo bleibt die
   Briefwahl (`wahlkarte_im_lokal`).
 
@@ -34,7 +37,8 @@ Dokumentnummern dazu: § 113 `LSB40027532`.
 
 Modelliert ist die ab 1. Dezember 2022 geltende Fassung (LGBl. Nr. 98/2022, § 113 Abs 5: „treten mit dem auf die Kundmachung
 dieses Gesetzes folgenden Monatsersten in Kraft“) und die ab 1. Jänner 2027 geltende (§ 113 Abs 7, LGBl. Nr. 142/2026, ohne
-Übergangsbestimmung). Die Entscheidungen über Anspruch, Antrag, Duplikat und Briefwahl liefern für frühere Tage keine Antwort (`abGeltungsbeginn`); Fristtage und Beträge sind nur für diesen Zeitraum gerechnet. Fristen aus dem Frühjahr 2020 liegen vor diesem Zeitraum.
+Übergangsbestimmung). `anspruch`, `antragZulaessig`, `duplikatMoeglich`, `rueckportoLand` und `briefwahl` liefern für frühere Tage keine
+Antwort (`abGeltungsbeginn`); die übrigen Definitionen gelten nur für diesen Zeitraum. Fristen aus dem Frühjahr 2020 liegen vor diesem Zeitraum.
 
 ## Annahmen (Lesarten)
 
@@ -51,7 +55,8 @@ diesen Bestimmungen.
 
 Die Form der Wahlkarte (§ 35 Abs 3, Anlage 2), Zustellarten und Übernahmebestätigungen (§ 35 Abs 5), Wahlsprengel und
 besondere Wahlbehörden (§§ 66, 67), Zählung und Aufbewahrung der Wahlkarten (§§ 36 Abs 2 und 3, 54a Abs 3 und 5 bis 7,
-82a), Stimmzettel-Schablonen.
+82a), Stimmzettel-Schablonen, § 36 Abs 4 und 5 (ab 2027), Zahl und Entsendung der Wahlzeugen (§ 55 Abs 1), § 64 Abs 3,
+die Ausweise und Angaben beim Antrag (§ 35 Abs 1 und 2).
 -/
 
 -- Modultabelle: §§ 34, 35, 36, 54, 54a, 55, 60, 64 Salzburger Landtagswahlordnung 1998 (Wahlkarte und Briefwahl, bis 2026 und ab 2027) | `loser_stimmzettel_nur_bis_2026`, `antrag_zu_spaet_nie`, `wahlkarte_im_lokal`
@@ -81,7 +86,8 @@ structure Lage where
   besondereWahlbehoerde : Bool
   /-- Ausübung nach § 66 (Pflegeeinrichtung, Kuranstalt, Krankenanstalt) kommt in Betracht. -/
   paragraph66 : Bool
-  /-- Körper- oder Sinnesbehinderung, ohne fremde Hilfe weder Ausfüllen, Unterschreiben noch Einlegen möglich. -/
+  /-- Körper- oder Sinnesbehinderung: Ausfüllen des Stimmzettels, Unterschreiben auf der Wahlkarte oder Einlegen in das
+  Kuvert ist ohne fremde Hilfe nicht möglich (Lesart: Eine der drei Handlungen genügt). -/
   brauchtHilfe : Bool
 
 /-- § 34 Abs 2: Besuch des Wahllokals unmöglich, Besuch einer besonderen Wahlbehörde möglich und § 66 nicht einschlägig.
@@ -122,6 +128,8 @@ inductive Form where
 
 /-- Ein Antrag auf eine Wahlkarte. -/
 structure Kartenantrag where
+  /-- Tag der Wahlausschreibung. -/
+  ausschreibung : Datum
   /-- Form. -/
   form : Form
   /-- Tag des Einlangens. -/
@@ -137,18 +145,21 @@ structure Kartenantrag where
 /-- § 35 Abs 1: letzter Tag für den Antrag. -/
 def antragBis (wahltag : Datum) : Datum := tageVor wahltag 3
 
-/-- § 35 Abs 1: Ist der Antrag zulässig und rechtzeitig? Die Vertretungsregel steht erst in der Fassung 2027; davor ist sie
+/-- § 35 Abs 1: Ist der Antrag zulässig und rechtzeitig? Angenommen ist, dass er bei der zuständigen Gemeinde gestellt,
+der Grund angegeben und die Identität nachgewiesen ist. Vor dem Tag der Wahlausschreibung ist er nicht möglich. Die Vertretungsregel steht erst in der Fassung 2027; davor ist sie
 `offen`. Ein Antrag am letzten Tag außerhalb der Amtsstunden ist verspätet. Hat die Landeswahlbehörde eine Überschreitung für
 zulässig erklärt (§ 11 Abs 6), ist ein verspäteter Antrag `offen`: Wie weit die Erklärung reicht, ist nicht modelliert. -/
 def antragZulaessig (wahltag : Datum) (a : Kartenantrag) : Wertung :=
   if !abGeltungsbeginn wahltag then .offen
   else if a.form = .telefonisch then .nein
+  else if Datum.lt a.eingelangt a.ausschreibung then .nein
   else if Datum.lt (antragBis wahltag) a.eingelangt ∨ (a.eingelangt = antragBis wahltag ∧ a.amtsstunden = false) then
     (if a.ueberschreitungZugelassen then .offen else .nein)
   else if a.durchVertreter then (if neu a.eingelangt then .nein else .offen)
   else .ja
 
-/-- Nach dem dritten Tag vor dem Wahltag ist kein Antrag mehr zulässig, gleich in welcher Form. -/
+/-- Nach dem dritten Tag vor dem Wahltag ist kein Antrag mehr zulässig, gleich in welcher Form, außer die
+Landeswahlbehörde hat eine Überschreitung zugelassen (§ 11 Abs 6, Voraussetzung `hz`). -/
 theorem antrag_zu_spaet_nie (wahltag : Datum) (a : Kartenantrag)
     (h : Datum.lt (antragBis wahltag) a.eingelangt = true) (hz : a.ueberschreitungZugelassen = false) :
     antragZulaessig wahltag a ≠ .ja := by
@@ -159,7 +170,7 @@ theorem antrag_zu_spaet_nie (wahltag : Datum) (a : Kartenantrag)
 
 /-- Muster: Wahltag Sonntag, 11. April 2027; schriftlich am Donnerstag, 8. April, in den Amtsstunden. -/
 def musterKartenantrag : Kartenantrag :=
-  { form := .schriftlich, eingelangt := ⟨2027, 4, 8⟩, amtsstunden := true, durchVertreter := false, ueberschreitungZugelassen := false }
+  { ausschreibung := ⟨2027, 1, 15⟩, form := .schriftlich, eingelangt := ⟨2027, 4, 8⟩, amtsstunden := true, durchVertreter := false, ueberschreitungZugelassen := false }
 
 example : antragBis ⟨2027, 4, 11⟩ = ⟨2027, 4, 8⟩ := by decide +kernel
 example : antragZulaessig ⟨2027, 4, 11⟩ musterKartenantrag = .ja := by decide +kernel
@@ -171,10 +182,12 @@ example : antragZulaessig ⟨2027, 4, 11⟩
     { musterKartenantrag with eingelangt := ⟨2027, 4, 9⟩, ueberschreitungZugelassen := true } = .offen := by
   decide +kernel
 example : antragZulaessig ⟨2027, 4, 11⟩ { musterKartenantrag with form := .telefonisch } = .nein := by decide +kernel
+example : antragZulaessig ⟨2027, 4, 11⟩ { musterKartenantrag with eingelangt := ⟨2027, 1, 14⟩ } = .nein ∧
+    antragZulaessig ⟨2027, 4, 11⟩ { musterKartenantrag with eingelangt := ⟨2027, 1, 15⟩ } = .ja := by decide +kernel
 example : antragZulaessig ⟨2027, 4, 11⟩ { musterKartenantrag with durchVertreter := true } = .nein := by
   decide +kernel
 example : antragZulaessig ⟨2026, 4, 12⟩
-    { musterKartenantrag with eingelangt := ⟨2026, 4, 1⟩, durchVertreter := true } = .offen := by decide +kernel
+    { musterKartenantrag with ausschreibung := ⟨2026, 1, 15⟩, eingelangt := ⟨2026, 4, 1⟩, durchVertreter := true } = .offen := by decide +kernel
 
 /-! ## § 35 Abs 6, 7 und 9; § 36 -/
 
@@ -210,9 +223,6 @@ example : duplikatMoeglich ⟨2027, 4, 11⟩ { musterKarte with zugeklebt := tru
 example : duplikatMoeglich ⟨2027, 4, 11⟩ { musterKarte with unterschrieben := true } = some false := by decide +kernel
 example : duplikatMoeglich ⟨2022, 11, 30⟩ musterKarte = none := by decide +kernel
 
-/-- § 35 Abs 7: Gegen die Verweigerung steht kein Rechtsmittel zu. -/
-def rechtsmittelGegenVerweigerung : Bool := false
-
 /-- § 35 Abs 9 (ab 2027): Portokostenersatz des Landes an die Gemeinde in Cent je ausgestellter Wahlkarte. -/
 def portoErsatzCent : Nat := 390
 
@@ -228,6 +238,12 @@ def portoAnzupassen (bezug aktuell : Nat) : Bool :=
 example : portoErsatz ⟨2027, 4, 1⟩ 1000 = some 390000 ∧ portoErsatz ⟨2026, 4, 1⟩ 1000 = none := by decide +kernel
 example : portoAnzupassen 1000 1050 = false ∧ portoAnzupassen 1000 1051 = true ∧ portoAnzupassen 1000 950 = false ∧
     portoAnzupassen 1000 949 = true := by decide
+
+/-- § 54a Abs 2 letzter Satz: Trägt das Land das Porto für die Rücksendung an die Gemeinde? Der Satz entfällt 2027; dann
+ist nichts angeordnet (`none`). -/
+def rueckportoLand (tag : Datum) : Option Bool := if !abGeltungsbeginn tag || neu tag then none else some true
+
+example : rueckportoLand ⟨2026, 4, 1⟩ = some true ∧ rueckportoLand ⟨2027, 4, 1⟩ = none := by decide +kernel
 
 /-- § 36 Abs 1: Auskunft, ob eine Wahlkarte ausgestellt wurde, bis zum 29. Tag nach dem Wahltag. -/
 def auskunftBis (wahltag : Datum) : Datum := tageNach wahltag 29
@@ -318,9 +334,6 @@ theorem loser_stimmzettel_nur_bis_2026 :
     briefwahl ⟨2027, 4, 11⟩ { musterSendung with loserStimmzettel := true } = false := by decide +kernel
 
 /-! ## § 55 Abs 4, § 60: Wahlzeugen und Begleitpersonen -/
-
-/-- § 55 Abs 1: Zahl der Wahlzeugen je Partei und Wahllokal. -/
-def wahlzeugenJeParteiUndLokal : Nat := 2
 
 /-- § 55 Abs 1: letzter Tag der Namhaftmachung der Wahlzeugen. Überschreitung nach § 11 Abs 6 möglich (nicht berücksichtigt). -/
 def wahlzeugenBis (stichtag : Datum) : Datum := tageNach stichtag 42

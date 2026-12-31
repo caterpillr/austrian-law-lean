@@ -64,7 +64,8 @@ diesen Bestimmungen.
 Die Führung der Verzeichnisse und Muster (§ 23), Abschriften der Auslandsevidenz (§ 22a Abs 7 und 8), Kundmachungsinhalt
 (§ 25 Abs 2), Richtigstellung nach Rechtskraft (§ 30 Abs 2 und 3), Abschluss und Zahlenmeldungen (§§ 32, 32a),
 die Online-Prüfung nach § 25 Abs 3 in der Fassung 2027; die Wiederholungswahl nach Aufhebung (§§ 103 bis 105: altes
-Verzeichnis unverändert).
+Verzeichnis unverändert); ob die Frist des § 22a Abs 6 die Einsicht überdauert; das Schriftformerfordernis des Antrags
+nach § 22a Abs 3.
 -/
 
 -- Modultabelle: §§ 22a, 24, 25, 27, 28, 29, 30, 31 Salzburger Landtagswahlordnung 1998 (Wählerverzeichnis, bis 2026 und ab 2027) | `antrag_nach_einsicht_unzulaessig`, `abschriften_spaeter_ab_2027`, `evidenz_nach_zehn_jahren_nie`
@@ -99,8 +100,10 @@ structure Auslandsantrag where
   geburt : Datum
   /-- Tag der Verlegung des Hauptwohnsitzes ins Ausland. -/
   verlegung : Datum
-  /-- Tag der Antragstellung (er ist auch der Tag der Eintragung, Lesart). -/
+  /-- Tag der Antragstellung. -/
   antrag : Datum
+  /-- Jahr der Eintragung (nicht vor dem Jahr des Antrags). -/
+  eintragungsjahr : Nat
   /-- Der Hauptwohnsitz vor der Verlegung war in dieser Gemeinde. -/
   wohnsitzInDieserGemeinde : Bool
   /-- Er war der letzte Hauptwohnsitz in Österreich. -/
@@ -114,25 +117,26 @@ structure Auslandsantrag where
 def innerhalbZehnJahre (verlegung d : Datum) : Bool := Datum.le d (verlegung.plusJahre 10)
 
 /-- § 22a Abs 3 Z 3, enge Lesart: Der 14. Geburtstag liegt spätestens am 31. Dezember vor dem Eintragungsjahr. -/
-def vierzehnVorJahresbeginn (geburt antrag : Datum) : Bool :=
-  Datum.vollendetAmAnfang geburt (Datum.vortag ⟨antrag.jahr, 1, 1⟩) 14
+def vierzehnVorJahresbeginn (geburt : Datum) (jahr : Nat) : Bool :=
+  Datum.vollendetAmAnfang geburt (Datum.vortag ⟨jahr, 1, 1⟩) 14
 
 /-- Weite Lesart: Das Lebensjahr ist schon mit Ablauf des Tages vor dem Geburtstag vollendet, also zählt auch der Geburtstag
 am 1. Jänner des Eintragungsjahres. -/
-def vierzehnGegenlesart (geburt antrag : Datum) : Bool := Datum.vollendetAmAnfang geburt ⟨antrag.jahr, 1, 1⟩ 14
+def vierzehnGegenlesart (geburt : Datum) (jahr : Nat) : Bool := Datum.vollendetAmAnfang geburt ⟨jahr, 1, 1⟩ 14
 
 /-- Die übrigen Voraussetzungen des § 22a Abs 3, ohne das Alter. -/
 def uebrigeVoraussetzungen (a : Auslandsantrag) : Bool :=
   a.staatsbuerger && innerhalbZehnJahre a.verlegung a.antrag && a.wohnsitzInDieserGemeinde && a.letzterInOesterreich &&
     a.imAusland && !a.ausgeschlossen
 
-/-- § 22a Abs 3: Ist die Person auf ihren Antrag einzutragen? `none`: vor der modellierten Fassung, oder alles andere liegt
+/-- § 22a Abs 3: Ist die Person auf ihren Antrag einzutragen? `none`: vor der modellierten Fassung, Eintragungsjahr vor
+dem Antrag, oder alles andere liegt
 vor und nur die beiden Lesarten zum Alter gehen auseinander. -/
 def einzutragen (a : Auslandsantrag) : Option Bool :=
-  if !abGeltungsbeginn a.antrag then none
+  if !abGeltungsbeginn a.antrag || decide (a.eintragungsjahr < a.antrag.jahr) then none
   else if !uebrigeVoraussetzungen a then some false
-  else if vierzehnVorJahresbeginn a.geburt a.antrag then some true
-  else if vierzehnGegenlesart a.geburt a.antrag then none
+  else if vierzehnVorJahresbeginn a.geburt a.eintragungsjahr then some true
+  else if vierzehnGegenlesart a.geburt a.eintragungsjahr then none
   else some false
 
 /-- § 22a Abs 4: Ist eine eingetragene Person am Tag `d` zu streichen? Auf Antrag, bei Wegfall der Voraussetzungen oder nach
@@ -150,7 +154,7 @@ def berichtigungAuslandBis (verstaendigung : Datum) : Datum := tageNach verstaen
 
 /-- Beispiel: Verlegung am 1. 3. 2017, Antrag am 1. 3. 2027 ist noch innerhalb, am 2. 3. 2027 nicht mehr. -/
 def musterAntrag : Auslandsantrag :=
-  { staatsbuerger := true, geburt := ⟨1990, 5, 1⟩, verlegung := ⟨2017, 3, 1⟩, antrag := ⟨2027, 3, 1⟩,
+  { staatsbuerger := true, geburt := ⟨1990, 5, 1⟩, verlegung := ⟨2017, 3, 1⟩, antrag := ⟨2027, 3, 1⟩, eintragungsjahr := 2027,
     wohnsitzInDieserGemeinde := true, letzterInOesterreich := true, imAusland := true, ausgeschlossen := false }
 
 example : einzutragen musterAntrag = some true := by decide +kernel
@@ -158,6 +162,10 @@ example : einzutragen musterAntrag = some true := by decide +kernel
 example : einzutragen { musterAntrag with antrag := ⟨2022, 11, 30⟩ } = none := by decide +kernel
 example : einzutragen { musterAntrag with imAusland := false } = some false := by decide +kernel
 example : einzutragen { musterAntrag with antrag := ⟨2027, 3, 2⟩ } = some false := by decide +kernel
+/-- Maßgeblich ist das Jahr der Eintragung: Antrag im Dezember 2026, Eintragung 2027, geboren im Juni 2012. -/
+example : einzutragen { musterAntrag with antrag := ⟨2026, 12, 15⟩, geburt := ⟨2012, 6, 1⟩ } = some true ∧
+    einzutragen { musterAntrag with antrag := ⟨2026, 12, 15⟩, eintragungsjahr := 2026, geburt := ⟨2012, 6, 1⟩ } = some false ∧
+    einzutragen { musterAntrag with eintragungsjahr := 2026 } = none := by decide +kernel
 /-- Die Lesarten unterscheiden sich nur beim Geburtstag am 1. Jänner. Wer am 1. 1. 2013 geboren ist, bekommt beim Antrag 2027
 keine feste Antwort; einen Tag früher geboren ja, einen Tag später nein. -/
 theorem vierzehn_lesarten :
@@ -248,7 +256,8 @@ def antragsfolge (stichtag : Datum) (a : Berichtigung) : Antragsfolge :=
   else if !a.nameUndAdresse || (a.schriftlich && a.faelle != 1) || (a.begehren == .streichung && !a.grund) then .mangelhaft
   else .zuEntscheiden
 
-/-- Nach dem letzten Tag der Einsicht ist jeder Antrag unzulässig. -/
+/-- Nach dem letzten Tag der Einsicht ist ein Berichtigungsantrag nach § 28 Abs 1 unzulässig. Die eigene Frist der
+Auslandswahlberechtigten ab der Verständigung (§ 22a Abs 6, `berichtigungAuslandBis`) ist davon nicht erfasst. -/
 theorem antrag_nach_einsicht_unzulaessig (stichtag : Datum) (a : Berichtigung)
     (h : Datum.le a.eingelangt (auflageEnde stichtag) = false) (he : abGeltungsbeginn stichtag = true) : antragsfolge stichtag a = .unzulaessig := by
   simp [antragsfolge, imEinsichtszeitraum, h, he]
@@ -293,14 +302,20 @@ example : mutwillig .ja = some 50000 ∧ mutwillig .nein = some 0 ∧ mutwillig 
 /-- § 27 Abs 2: letzter Tag für das Verlangen der Partei nach Abschriften. -/
 def abschriftenVerlangenBis (stichtag : Datum) : Datum := tageNach stichtag 29
 
-/-- § 27 Abs 1: spätester Tag der Ausfolgung: bisher der erste Tag der Auflage, ab 2027 der 42. Tag nach dem Stichtag. -/
-def abschriftenBis (stichtag : Datum) : Datum :=
-  if neu (tageNach stichtag 29) then tageNach stichtag 42 else auflageBeginn stichtag
+/-- § 27 Abs 1: spätester Tag der Ausfolgung: bisher der erste Tag der Auflage, ab 2027 der 42. Tag nach dem Stichtag.
+`none` für Stichtage um den Jahreswechsel (30. November bis 2. Dezember 2026), bei denen das Verlangen noch 2026 und der
+alte Endtag schon 2027 liegt: Die Kundmachung sagt nicht, welche Frist gilt. -/
+def abschriftenBis (stichtag : Datum) : Option Datum :=
+  if neu (tageNach stichtag 29) then some (tageNach stichtag 42)
+  else if neu (auflageBeginn stichtag) then none else some (auflageBeginn stichtag)
 
 /-- Ab 2027 haben die Gemeinden zehn Tage länger. -/
 theorem abschriften_spaeter_ab_2027 :
-    abschriftenBis ⟨2027, 3, 1⟩ = tageNach ⟨2027, 3, 1⟩ 42 ∧ abschriftenBis ⟨2026, 3, 1⟩ = tageNach ⟨2026, 3, 1⟩ 32 := by
+    abschriftenBis ⟨2027, 3, 1⟩ = some (tageNach ⟨2027, 3, 1⟩ 42) ∧
+    abschriftenBis ⟨2026, 3, 1⟩ = some (tageNach ⟨2026, 3, 1⟩ 32) := by
   decide +kernel
+
+example : abschriftenBis ⟨2026, 12, 1⟩ = none ∧ abschriftenBis ⟨2026, 11, 29⟩ = some ⟨2026, 12, 31⟩ := by decide +kernel
 
 /-- § 29 Satz 2: Einwendungen der zur Streichung beantragten Person binnen vier Tagen nach Zustellung. -/
 def einwendungenBis (zustellung : Datum) : Datum := tageNach zustellung 4
@@ -332,15 +347,13 @@ def bevollmaechtigt (tag : Datum) (genannt : Option Nat) (unterzeichner : List N
   if !abGeltungsbeginn tag then none else if neu tag then genannt.or unterzeichner.head? else genannt
 
 /-- § 30 Abs 4 (ab 2027): Eine Eintragung in die Auslandsevidenz vor Ende der Einsicht führt ins Wählerverzeichnis.
-Vor 2027 nennt der Text das nicht (`offen`). -/
+Vor 2027 nennt der Text das nicht, und für eine spätere Eintragung sagt Abs 4 nichts (`offen`). -/
 def auslandNachtrag (stichtag evidenzEintragung : Datum) : Wertung :=
-  if neu evidenzEintragung then
-    (if Datum.le evidenzEintragung (auflageEnde stichtag) then .ja else .nein)
-  else .offen
+  if neu evidenzEintragung && Datum.le evidenzEintragung (auflageEnde stichtag) then .ja else .offen
 
 example : bevollmaechtigt ⟨2027, 4, 2⟩ none [4, 9] = some 4 ∧ bevollmaechtigt ⟨2026, 4, 2⟩ none [4, 9] = none ∧
     bevollmaechtigt ⟨2027, 4, 2⟩ (some 9) [4, 9] = some 9 := by decide +kernel
-example : auslandNachtrag ⟨2027, 3, 1⟩ ⟨2027, 4, 6⟩ = .ja ∧ auslandNachtrag ⟨2027, 3, 1⟩ ⟨2027, 4, 7⟩ = .nein ∧
+example : auslandNachtrag ⟨2027, 3, 1⟩ ⟨2027, 4, 6⟩ = .ja ∧ auslandNachtrag ⟨2027, 3, 1⟩ ⟨2027, 4, 7⟩ = .offen ∧
     auslandNachtrag ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.SbgLTWO.Verzeichnis
