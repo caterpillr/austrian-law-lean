@@ -3136,6 +3136,7 @@ import AustrianLawLean.Fragen.RuecktrittFreieTage
 import AustrianLawLean.Fragen.RufbereitschaftUndStundenaufzeichnung
 import AustrianLawLean.Fragen.SaatgutDuenger
 import AustrianLawLean.Fragen.SachverstaendigenGebuehr
+import AustrianLawLean.Fragen.SachverstaendigenTarife
 import AustrianLawLean.Fragen.Sammlungen
 import AustrianLawLean.Fragen.SammlungenPflichten
 import AustrianLawLean.Fragen.Sanitaeter
@@ -3582,6 +3583,11 @@ import AustrianLawLean.GebAG.Frist
 import AustrianLawLean.GebAG.Laienrichter
 import AustrianLawLean.GebAG.Sachverstaendige
 import AustrianLawLean.GebAG.SachverstaendigeAntrag
+import AustrianLawLean.GebAG.TarifAerzte
+import AustrianLawLean.GebAG.TarifKfz
+import AustrianLawLean.GebAG.TarifSchaetzung
+import AustrianLawLean.GebAG.TarifTier
+import AustrianLawLean.GebAG.TarifUntersuchung
 import AustrianLawLean.GebAG.Zeuge
 import AustrianLawLean.GebBremseG.Zuschuss
 import AustrianLawLean.GebG.Eingaben
