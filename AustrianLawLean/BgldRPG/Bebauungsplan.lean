@@ -1,0 +1,164 @@
+import AustrianLawLean.BgldRPG.Widmungsverfahren
+
+/-!
+# Bgld. RPG 2019: Bebauungsplan (§§ 48 bis 49) und Nichtigerklärung von Bescheiden (§§ 45 Abs 6, 51 Abs 2)
+
+Fassung: § 48 (`LBG40029838`, seit 22. Dezember 2026; davor `LBG40029746` seit 29. Oktober 2026 und `LBG40027586` seit 7. Jänner
+2025), § 48a (`LBG40027596`, seit 7. Jänner 2025), § 49 (`LBG40027587`, seit 7. Jänner 2025). Gesetzesnummer 20001224,
+abgefragt am 31. Dezember 2026. CC BY 4.0. Vor dem 29. Oktober 2026 gab es keine Frist für Sachverständige (Abs 2a) und keine
+neue Auflage nach Änderungen (Abs 5 erlaubte Änderungen auf Grund von Stellungnahmen ohne wesentliche Beeinträchtigungen).
+
+Zitate (wörtlich, Auszüge):
+* **§ 48 Abs 1 (LBG40029838):** „gleichzeitig die Aufforderung ergehen zu lassen, geplante Grundteilungen und Bauvorhaben binnen
+  Monatsfrist bekannt zu geben, damit diese nach Möglichkeit bei der Planerstellung berücksichtigt werden können.“
+* **§ 48 Abs 2:** „Der Entwurf des Bebauungsplanes (Teilbebauungsplanes) ist vor Beschlussfassung durch vier Wochen im
+  Gemeindeamt (Magistrat) zur allgemeinen Einsicht aufzulegen.“
+* **§ 48 Abs 2a:** „Die im Rahmen des Verfahrens befassten Sachverständigen haben ihre Stellungnahmen oder Gutachten binnen vier
+  Wochen abzugeben.“
+* **§ 48 Abs 5:** „Die neuerliche Auflage kann bei Tippfehlern und geringfügigen, punktuellen Planänderungen entfallen.“
+* **§ 49 Abs 5 (LBG40027587):** „Eine ersatzlose Aufhebung ist im Hinblick auf die Bestimmung des § 46 in Verbindung mit § 50
+  Abs. 1 nicht zulässig.“
+* **§ 45 Abs 6:** „Eine Nichtigerklärung ist nur innerhalb von zwei Jahren nach Rechtskraft der Baubewilligung möglich.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Keine Entscheidung eines Höchstgerichts zu diesen Bestimmungen in der Suche beim VwGH (31. Dezember 2026).
+
+## Geltungsbeginn
+
+§§ 48 bis 49 wie hier seit 7. Jänner 2025; die Regeln des Abs 2a und des neuen Abs 5 seit 29. Oktober 2026. Für Verfahren über
+Bebauungspläne, die vor dem Inkrafttreten der Novelle LGBl. Nr. 34/2023 anhängig wurden, gilt für § 47 die alte Fassung (§ 56
+Abs 15); § 47 ist nicht modelliert.
+
+## Befunde
+
+* **Ein Bebauungsplan kann nicht einfach aufgehoben werden:** Ohne Ersatz (Richtlinien oder neuer Plan) ist die Aufhebung
+  unzulässig (`ersatzlos_nie`).
+* **Zwei Jahre zum Anfechten eines Baubescheids:** Nur innerhalb dieser Frist ist die Nichtigerklärung möglich.
+
+**Annahmen:** Die Monatsfrist des Abs 1 läuft ab dem Tag der Kundmachung (Lesart). Enden Fristen an einem freien Tag, ist der
+nächste Werktag offen.
+
+## Nicht modelliert
+
+* § 46 und § 47 (Inhalt des Bebauungsplans), § 47a, § 50 (Bebauungsrichtlinien; Auflage ist dort nicht erforderlich),
+  § 51 Abs 1 (Wirkung), § 48 Abs 4 (Beschluss: siehe `Entwicklungskonzept.beschlussFruehestensAb`), Abs 6, § 48a Abs 6 und 8,
+  § 49 Abs 3 und 4.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 48 Abs 1, 2, 2a und 5, 48a Abs 2 und 3, 49 Abs 1, 2 und 5, 45 Abs 6, 51 Abs 2 Bgld. RPG 2019 (Bebauungsplan, Nichtigerklärung) | `ersatzlos_nie`, `ohne_neue_tatsachen_keine_aenderung`
+
+namespace AustrianLawLean.BgldRPG.Bebauungsplan
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.GrundverkehrFrist
+open AustrianLawLean.BgldRPG.Entwicklungskonzept
+open AustrianLawLean.BgldRPG.Widmungsverfahren
+
+/-- Seit diesem Tag gelten § 48 Abs 2a und der neue Abs 5 (§ 59 Abs 18). -/
+def ab2026 : Datum := ⟨2026, 10, 29⟩
+
+/-- Vorgeschriebene Auflage in Wochen (§ 48 Abs 2). -/
+def auflageWochen : Nat := 4
+
+/-- § 48 Abs 2a: Frist der Sachverständigen in Wochen; vor dem 29. Oktober 2026 sagt das Gesetz nichts. -/
+def gutachtenFrist (tag : Datum) : Option GutachtenFrist :=
+  if Datum.lt tag ab2025 then none
+  else if Datum.lt tag ab2026 then none else some (.wochen 4)
+
+example : gutachtenFrist ⟨2026, 10, 29⟩ = some (.wochen 4) ∧ gutachtenFrist ⟨2026, 10, 28⟩ = none := by decide +kernel
+
+/-- § 48 Abs 1: Sind geplante Grundteilungen und Bauvorhaben am `tag` rechtzeitig bekannt gegeben? Danach ist es keine
+    Säumnis mit Rechtsfolge, sie sind nur ‚nach Möglichkeit‘ zu berücksichtigen. -/
+def meldungRechtzeitig (kundmachung tag : Datum) : Option Wertung :=
+  if Datum.le ab2025 kundmachung then some ((endeMitOderOhne (kundmachung.plusMonate 1)).rechtzeitig tag.toTag) else none
+
+example : meldungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 2⟩ = some .ja
+    ∧ meldungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 4, 3⟩ = some .nein
+    ∧ meldungRechtzeitig ⟨2024, 3, 2⟩ ⟨2024, 4, 2⟩ = none := by decide +kernel
+
+/-- § 48 Abs 5 (Fassung seit 29. Oktober 2026): neuerliche Auflage. Vor diesem Tag kennt § 48 keine neue Auflage. -/
+def neueAuflage (tag : Datum) (geaendert aufGrundEingaben geringfuegig : Bool) (wesentlich : Wertung) : Option NeueAuflage :=
+  if Datum.lt tag ab2025 then none
+  else if Datum.lt tag ab2026 then some (if geaendert then .nichtGeregelt else .keine)
+  else some <|
+    if geaendert = false then .keine
+    else if geringfuegig then .kannEntfallen
+    else match Entwicklungskonzept.neueAuflage tag geaendert aufGrundEingaben wesentlich with
+    | some n => n
+    | none => .nichtGeregelt
+
+example : neueAuflage ⟨2026, 11, 2⟩ true true false .nein = some .zweiWochen
+    ∧ neueAuflage ⟨2026, 11, 2⟩ true true true .nein = some .kannEntfallen
+    ∧ neueAuflage ⟨2026, 10, 28⟩ true true false .nein = some .nichtGeregelt
+    ∧ neueAuflage ⟨2026, 11, 2⟩ false true false .nein = some .keine
+    ∧ neueAuflage ⟨2025, 1, 6⟩ true true false .nein = none := by decide +kernel
+
+/-- § 48a Abs 3: die drei Versagungsgründe. Anders als beim Flächenwidmungsplan gibt es keinen Haushaltsgrund. -/
+structure Gruende where
+  rechtswidrig : Wertung := .offen
+  ueberoertlich : Wertung := .offen
+  entwicklung : Wertung := .offen
+
+/-- § 48a Abs 3: Ist die Genehmigung zu versagen? -/
+def versagen (tag : Datum) (g : Gruende) : Option Wertung :=
+  seit2025 tag <| g.rechtswidrig.oder (g.ueberoertlich.oder g.entwicklung)
+
+example : versagen ab2025 ⟨.nein, .nein, .nein⟩ = some .nein ∧ versagen ab2025 ⟨.nein, .nein, .ja⟩ = some .ja
+    ∧ versagen ⟨2025, 1, 6⟩ ⟨.ja, .nein, .nein⟩ = none := by decide +kernel
+
+/-! ## § 49: Änderung und Aufhebung -/
+
+/-- § 49 Abs 1 und 2: Muss, darf oder darf nicht geändert werden? -/
+def aenderung (tag : Datum) (folgtAusWidmung wesentlichNeu : Wertung) : Option Aenderung :=
+  seit2025 tag <|
+  match folgtAusWidmung with
+  | .ja => .muss
+  | n =>
+    match wesentlichNeu with
+    | .ja => .darf
+    | .nein => if n = .nein then .darfNicht else .offen
+    | .offen => .offen
+
+/-- Ohne Anlass aus der Widmung und ohne wesentlich neue Grundlagen darf nicht geändert werden. -/
+theorem ohne_neue_tatsachen_keine_aenderung (tag : Datum) (ht : Datum.lt tag ab2025 = false) :
+    aenderung tag .nein .nein = some .darfNicht := by
+  unfold aenderung seit2025; rw [ht]; rfl
+
+example : aenderung ab2025 .nein .nein = some .darfNicht ∧ aenderung ab2025 .ja .nein = some .muss
+    ∧ aenderung ab2025 .nein .ja = some .darf ∧ aenderung ab2025 .offen .nein = some .offen
+    ∧ aenderung ⟨2025, 1, 6⟩ .nein .nein = none := by decide +kernel
+
+/-- § 49 Abs 5: Ist die Aufhebung mit Verordnung zulässig? Begründete Fälle, nie ohne Ersatz. -/
+def aufhebungZulaessig (tag : Datum) (begruendet : Wertung) (mitErsatz : Bool) : Option Wertung :=
+  seit2025 tag (if mitErsatz then begruendet else .nein)
+
+/-- Eine ersatzlose Aufhebung ist nie zulässig, so gut sie auch begründet ist. -/
+theorem ersatzlos_nie (tag : Datum) (b : Wertung) : aufhebungZulaessig tag b false ≠ some .ja := by
+  unfold aufhebungZulaessig seit2025; split <;> simp
+
+example : aufhebungZulaessig ab2025 .ja true = some .ja ∧ aufhebungZulaessig ab2025 .nein true = some .nein
+    ∧ aufhebungZulaessig ab2025 .ja false = some .nein ∧ aufhebungZulaessig ⟨2025, 1, 6⟩ .ja false = none := by
+  decide +kernel
+
+/-! ## §§ 45 Abs 6 und 51 Abs 2: Nichtigerklärung -/
+
+/-- Ist die Nichtigerklärung eines gegen den Plan verstoßenden Bescheids am `tag` noch möglich (Frist: zwei Jahre nach
+    Rechtskraft der Baubewilligung)? Vor der Rechtskraft offen; `none` für Rechtskraft vor dem 1. August 2019 (§ 59 Abs 1). -/
+def nichtigerklaerungInFrist (rechtskraft tag : Datum) : Option Wertung :=
+  if Datum.lt rechtskraft ⟨2019, 8, 1⟩ then none else some <|
+  if Datum.lt tag rechtskraft then .offen else (endeMitOderOhne (rechtskraft.plusJahre 2)).rechtzeitig tag.toTag
+
+example : nichtigerklaerungInFrist ⟨2024, 3, 4⟩ ⟨2026, 3, 4⟩ = some .ja
+    ∧ nichtigerklaerungInFrist ⟨2024, 3, 4⟩ ⟨2026, 3, 5⟩ = some .nein
+    ∧ nichtigerklaerungInFrist ⟨2024, 3, 7⟩ ⟨2026, 3, 9⟩ = some .offen
+    ∧ nichtigerklaerungInFrist ⟨2024, 2, 29⟩ ⟨2026, 3, 2⟩ = some .offen
+    ∧ nichtigerklaerungInFrist ⟨2024, 3, 4⟩ ⟨2024, 3, 1⟩ = some .offen
+    ∧ nichtigerklaerungInFrist ⟨2019, 7, 31⟩ ⟨2020, 1, 1⟩ = none := by decide +kernel
+
+end AustrianLawLean.BgldRPG.Bebauungsplan
