@@ -64,3 +64,13 @@ Geprüft und richtig: übrige Wortlautzitate, Dokumentnummern gegen INDEX, Stmk 
 | 9 (Überprüfung, Verleihbar) | Befunde ergänzt: „angemessen“ und wesentliche Änderung nicht eingerechnet; `verleihbar` prüft nur Abs 3; Theorem `verleihbar_ja_nicht_bisher`. |
 | 10 (Nicht modelliert unvollständig) | Ergänzt: Anl. 1 Art II Abs 3 LGBl. 60/2000 (1. 2. 2001), § 2b Abs 3, § 2 Abs 5 (Sbg), § 3 Abs 1 S 2 (Sbg), § 5 (Stmk). Anl. 1 Art II Abs 2 LGBl. 54/2005 (für Betriebe ist das Inkrafttreten von Art I der maßgebliche Tag für die Informationsfrist) ist nicht modelliert; die Eingabe für diesen Stichtag fehlt. |
 | 11 (K3, Kosmetik) | Erledigt: „31 + 25 Tage“ präzisiert; „Spannung“ umbenannt („Wortlautfrage ohne Rechtssatz“); Fassungsnummern für nicht gelesene Fassungen aus den Dateiköpfen gestrichen; „RIS-WANT.md“ aus den Dateiköpfen; „Gesamtfassung“ korrigiert. Offen: `-- Modultabelle:`-Zeilen (kommt mit der Integration). |
+
+## Nachtrag nach der Abfrage des Lesers (31. 12. 2026)
+
+| Punkt | Was der Leser fand und was geändert wurde |
+| --- | --- |
+| K-KHG § 9 Abs 2, 2002 bis 2013 | Die Fassungen ab 1980 und vom 26. 1. 2013 bis 31. 12. 2013 nennen 2.180 Euro; mit Anl. 1 Art II Abs 2 ab 2002 gilt dieser Betrag. `hoechstbetrag` sagt 2002 bis 2013 `2.180 Euro`; nur vor 2000 bleibt es `offen`. |
+| Steiermark § 1 vor 4. 5. 2019 | Die Fassung vom 3. 5. 2019 hat keinen Abs 4 (kein Ausschluss durch Verurteilung), der Abs 1 nennt Naturkatastrophen. `ausschlussDurchStrafe` sagt vor dem 4. 5. 2019 `nein`. |
+| Salzburg LGBl. 149/2026 | Verordnung vom 21. 12. 2026, in Kraft 1. 1. 2027 für § 3 Abs 9 und 10, § 4, § 6, § 8, § 9. Die modellierten Absätze 1, 2, 4 und 6 bleiben gleich; Abs 4 verweist auf Abs 9 (virtuelle Teilnahme), das ist als Eingabe offen. Im Modulkopf zitiert. |
+| K-KHG § 2a früher | Die Fassungen vor 15. 7. 2015 nennen keine Zwei-Jahres-Frist (dort ein Jahr für Abs 4, drei Jahre für Abs 6); die Funktionen sagen davor `offen`. |
+| Rechtsprechung | Keine Treffer bei OGH, VwGH, VfGH, BVwG und LVwG für Beirat und Medaille; OGH für K-KHG 0 Treffer. VwGH und LVwG für K-KHG offen. |

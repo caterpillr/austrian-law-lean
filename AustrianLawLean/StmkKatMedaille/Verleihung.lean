@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Datum
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Steiermark, geltende Fassung am 31. Dezember 2026 (Gesetzesnummer 20000414). § 1 Abs 1 bis 4 gilt in dieser Fassung ab dem
-4. Mai 2019 (`LST40024182`; Fassung LGBl. Nr. 39/2019, § 7a Abs 1). Die frühere Fassung (18. 7. 2009 bis 3. 5. 2019) ist nicht gelesen.
+4. Mai 2019 (`LST40024182`; Fassung LGBl. Nr. 39/2019, § 7a Abs 1). Die frühere Fassung (18. 7. 2009 bis 3. 5. 2019, RIS „Fassung vom 03.05.2019“) hat keinen Abs 4 und einen anderen Abs 1 (Naturkatastrophen).
 Das Gesetz gilt seit dem 18. Juli 2009 (§ 7).
 
 Zitate (wörtlich):
@@ -23,7 +23,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-Maßgeblich ist der Tag der Verleihung (`stichtag`). Vor dem 4. 5. 2019 sagt die Ausschlussfunktion `offen`, weil die frühere Fassung nicht gelesen ist.
+Maßgeblich ist der Tag der Verleihung (`stichtag`). Vor dem 4. 5. 2019 gab es in der gelesenen früheren Fassung keinen Ausschluss durch Verurteilung; die Ausschlussfunktion sagt dort `nein` („kein Ausschluss nach dieser Vorschrift“). Der frühere Abs 1 (Tatbestand: Naturkatastrophen) ist für Verleihungen davor nicht gerechnet.
 § 3 ist seit 28. 6. 2023 geändert; das Modell übernimmt daraus nichts.
 
 ## Rechtsprechung
@@ -70,10 +70,10 @@ inductive Stufe where
 def verleihbar (stufe : Stufe) (bisher : List Stufe) : Wertung :=
   if stufe ∈ bisher then .nein else .ja
 
-/-- § 1 Abs 4: der Ausschluss gilt nur mit allen fünf Merkmalen. `stichtag` ist der Tag der Verleihung; vor dem 4. 5. 2019 `offen`. `nein` heißt hier
-nur „kein Ausschluss nach dieser Vorschrift“. -/
+/-- § 1 Abs 4: der Ausschluss gilt nur mit allen fünf Merkmalen. `stichtag` ist der Tag der Verleihung. Vor dem 4. 5. 2019 gab es die Vorschrift in der
+gelesenen früheren Fassung nicht: `nein`. `nein` heißt hier nur „kein Ausschluss nach dieser Vorschrift“. -/
 def ausschlussDurchStrafe (stichtag : Datum) (rechtskraeftig unbedingt ueberEinJahr vorsatz offizial : Bool) : Wertung :=
-  if Datum.le stichtag ⟨2019, 5, 3⟩ then .offen
+  if Datum.le stichtag ⟨2019, 5, 3⟩ then .nein
   else if rechtskraeftig && unbedingt && ueberEinJahr && vorsatz && offizial then .ja
   else .nein
 
@@ -97,7 +97,7 @@ example : ausschlussDurchStrafe ⟨2020, 1, 1⟩ true false true true true = .ne
 
 example : ausschlussDurchStrafe ⟨2020, 1, 1⟩ true true true true false = .nein := by decide
 
-example : ausschlussDurchStrafe ⟨2019, 5, 3⟩ true true true true true = .offen := by decide
+example : ausschlussDurchStrafe ⟨2019, 5, 3⟩ true true true true true = .nein := by decide
 
 example : ausschlussDurchStrafe ⟨2019, 5, 4⟩ true true true true true = .ja := by decide
 
