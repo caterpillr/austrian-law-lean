@@ -45,11 +45,13 @@ gilt eine zuvor vereinbarte Telearbeit als Telearbeit im Sinn des § 16a.
 * **Nur Verwaltungsbereich.** Die berufsbegleitende Ausbildung samt Dreijahresfrist gibt es nach § 12 Abs 3 Z 1 nur für
   Vertragsbedienstete des Verwaltungsbereichs; `ausbildungMoeglich` und `abschlussEnde` setzen das voraus. Wer die frühere
   Ausbildung nach § 87 Abs 19 fertig machte, ist nicht erfasst.
-* **Prüfer** (§ 12c): Bestellungen vor dem 1. 8. 2022 sind nicht gerechnet.
+* **Prüfer** (§ 12c): Bestellungen vor dem 1. 8. 2022 sind nicht gerechnet. Die fünf Jahre können innerhalb der gelesenen
+  Fassung (bis 30. 6. 2027) nicht ablaufen. Bei Bestellung am 29. 2. 2024 läge das Ende nach § 902 ABGB eher am 28. 2. 2029 als am 27. 2.;
+  auch das liegt nach der Fassung.
 * **Frühjahr 2020.** § 21 ist in der gelesenen Fassung erst seit 25. 3. 2023 modelliert; die Verlängerung von Fristen im Frühjahr
   2020 (COVID-19) spielt für die Funktionen dieses Moduls keine Rolle.
-* **Drei Monate für die Anordnung der Untersuchung** (§ 21 Abs 2) sind eine Befristung für den Dienstgeber; am rechnerischen Ende
-  und nach einem freien Tag ist offen, ob sie sich verschiebt (beide Enden gerechnet).
+* **Drei Monate für die Anordnung der Untersuchung** (§ 21 Abs 2) sind eine Befristung für den Dienstgeber; nach dem rechnerischen Ende
+  bis zum verschobenen Tag ist offen, ob sie sich verschiebt (beide Enden gerechnet).
 * **Die Höchstbeträge des § 12b** vergleichen ohne Rundung.
 
 ## Rechtsprechung
@@ -66,7 +68,7 @@ Gesucht am 31. Dezember 2026 im RIS (Norm ‚Slbg LVBG 2000‘ bei VwGH und OGH;
 
 ## Nicht modelliert
 
-* § 12 Abs 1 bis 3, 5 und 7, § 12a, § 12b Abs 2, § 12c Abs 1, 7 und 8 (Organisation, Ermessen, Verordnungen).
+* § 12 Abs 1 bis 3, 5 und 7, § 12a, § 12b Abs 2, § 12c Abs 1, 4, 5 (Abberufung und Ende der Bestellung), 7 und 8 (Organisation, Ermessen, Verordnungen).
 * § 16a Abs 2 (Inhalt der Vereinbarung), die Mehrkosten und Dienstmittel nach dem Schlussteil des Abs 1.
 * § 21 Abs 1 und 3 bis 4 (Anzeige, Zweifel an der Eignung, Heranziehung von Fachärzten).
 * Die Höhe der Entschädigung selbst (Verordnung der Landesregierung).
@@ -96,8 +98,9 @@ def abschlussEnde (stichtag vertragAb dienstantritt : Datum) : Option Ende :=
   if !inFassung ⟨2022, 8, 1⟩ stichtag || Datum.lt vertragAb ⟨2021, 7, 1⟩ then none
   else some (monatsfrist dienstantritt 36)
 
-/-- § 12 Abs 4 Satz 2: Ist am `stichtag` die Frist versäumt? `offen`, wenn zwingende Gründe offen sind. -/
-def fristVersaeumt (stichtag : Datum) (ende : Ende) (zwingendeGruende : Wertung) : Wertung :=
+/-- § 12 Abs 4 Satz 2: Ist die Frist am `stichtag` abgelaufen, ohne dass zwingende Gründe entgegenstehen? Ob die Ausbildung
+abgeschlossen ist, fragt die Funktion nicht; `offen`, wenn zwingende Gründe offen sind. -/
+def fristAbgelaufen (stichtag : Datum) (ende : Ende) (zwingendeGruende : Wertung) : Wertung :=
   if stichtag.jahr < 2000 then .offen
   else if Datum.toTag stichtag ≤ ende.spaet then
     if Datum.toTag stichtag ≤ ende.frueh then .nein else .offen
@@ -106,12 +109,13 @@ def fristVersaeumt (stichtag : Datum) (ende : Ende) (zwingendeGruende : Wertung)
     | .nein => .ja
     | .offen => .offen
 
-/-- § 12 Abs 6: Anrechnung anderer Ausbildungen. `gleichwertigePruefungAndererKoerperschaft` ersetzt die Ausbildung; eine
+/-- § 12 Abs 6: Anrechnung anderer Ausbildungen. `dienstpruefungAndererKoerperschaft` ersetzt die Ausbildung; eine
 Prüfung, die Voraussetzung der Verwendung ist, kann nicht angerechnet werden. -/
 inductive Anrechnung where
   | ersetzt
   | nachErmessen
   | nichtAnrechenbar
+  | offen
   deriving DecidableEq, Repr
 
 /-- § 12 Abs 6 Satz 1 bis 3. -/
@@ -119,14 +123,16 @@ def anrechnung (voraussetzungDerVerwendung dienstpruefungAndererKoerperschaft : 
     Anrechnung :=
   if voraussetzungDerVerwendung then .nichtAnrechenbar
   else if dienstpruefungAndererKoerperschaft ∧ gleichwertig = .ja then .ersetzt
+  else if dienstpruefungAndererKoerperschaft ∧ gleichwertig = .offen then .offen
   else if gleichwertig = .nein then .nichtAnrechenbar
   else .nachErmessen
 
 /-! ## § 12b und § 12c: Entschädigungen und Prüfer -/
 
 /-- § 12b Abs 1: Entschädigung je Vortragsstunde höchstens 4 % des Gehaltsansatzes (Cent). -/
-def vortragsEntschaedigungZulaessig (stichtag : Datum) (basisCent betragCent : Nat) : Option Bool :=
-  if !inFassung ⟨2022, 8, 1⟩ stichtag then none else some (decide (betragCent * 100 ≤ 4 * basisCent))
+def vortragsEntschaedigungZulaessig (stichtag : Datum) (oeffentlichBedienstet : Bool) (basisCent betragCent : Nat) :
+    Option Bool :=
+  if !inFassung ⟨2022, 8, 1⟩ stichtag || !oeffentlichBedienstet then none else some (decide (betragCent * 100 ≤ 4 * basisCent))
 
 /-- § 12b Abs 3: Entschädigung der Prüfer höchstens 3,6 % des Gehaltsansatzes (Cent). -/
 def prueferEntschaedigungZulaessig (stichtag : Datum) (basisCent betragCent : Nat) : Option Bool :=
@@ -159,7 +165,6 @@ structure Telearbeit where
   ergebnisKontrolle : Wertung
   verpflichtungDatensicherheit : Bool
   gewaehrTechnik : Bool
-  regelmaessig : Bool
 
 /-- § 16a Abs 1, 5: Steht einer Vereinbarung nichts entgegen? Regelmäßige Telearbeit verlangt alle Bedingungen; die anlassbezogene
 (nicht regelmäßige, einzelne Tage) nach Abs 5 weicht nur von der Regelmäßigkeit und von Abs 3 ab. Ein `ja` ist nie ein Anspruch. -/
@@ -226,15 +231,16 @@ theorem sbgDp_saeumnis (s : Datum) (h : inFassung ⟨2023, 3, 25⟩ s = true) :
 
 /-- Die Höchstbeträge mit 2.550,90 € aus der Bezügeverordnung 2026 (Einkommensband 1, Stufe 1). -/
 theorem sbgDp_hoechstbetraege :
-    vortragsEntschaedigungZulaessig ⟨2027, 1, 1⟩ 255090 10203 = some true ∧
-    vortragsEntschaedigungZulaessig ⟨2027, 1, 1⟩ 255090 10204 = some false ∧
+    vortragsEntschaedigungZulaessig ⟨2027, 1, 1⟩ true 255090 10203 = some true ∧
+    vortragsEntschaedigungZulaessig ⟨2027, 1, 1⟩ true 255090 10204 = some false ∧
     prueferEntschaedigungZulaessig ⟨2027, 1, 1⟩ 255090 9183 = some true ∧
     prueferEntschaedigungZulaessig ⟨2027, 1, 1⟩ 255090 9184 = some false ∧
-    vortragsEntschaedigungZulaessig ⟨2022, 7, 31⟩ 255090 1 = none := by decide +kernel
+    vortragsEntschaedigungZulaessig ⟨2022, 7, 31⟩ true 255090 1 = none ∧
+    vortragsEntschaedigungZulaessig ⟨2027, 1, 1⟩ false 255090 20000 = none := by decide +kernel
 
 /-- Je höher der Ansatz, desto mehr ist zulässig. -/
-theorem sbgDp_hoechstbetraege_monoton (s : Datum) (a b v : Nat) (h : a ≤ b)
-    (hz : vortragsEntschaedigungZulaessig s a v = some true) : vortragsEntschaedigungZulaessig s b v = some true := by
+theorem sbgDp_hoechstbetraege_monoton (s : Datum) (o : Bool) (a b v : Nat) (h : a ≤ b)
+    (hz : vortragsEntschaedigungZulaessig s o a v = some true) : vortragsEntschaedigungZulaessig s o b v = some true := by
   unfold vortragsEntschaedigungZulaessig at hz ⊢
   split at hz
   · cases hz
@@ -245,7 +251,7 @@ theorem sbgDp_hoechstbetraege_monoton (s : Datum) (a b v : Nat) (h : a ≤ b)
 
 def musterTele : Telearbeit :=
   { entgegenstehendeInteressen := .nein, bewaehrt := .ja, ergebnisKontrolle := .ja, verpflichtungDatensicherheit := true,
-    gewaehrTechnik := true, regelmaessig := true }
+    gewaehrTechnik := true }
 
 theorem sbgDp_telearbeit_beispiele :
     telearbeitVereinbar ⟨2027, 1, 1⟩ musterTele = some .ja ∧
@@ -268,13 +274,13 @@ theorem sbgDp_ausbildung_beispiele :
     ausbildungMoeglich 9 true = true ∧ ausbildungMoeglich 8 true = false ∧ ausbildungMoeglich 9 false = false ∧
     abschlussEnde ⟨2027, 1, 1⟩ ⟨2021, 6, 30⟩ ⟨2024, 1, 2⟩ = none ∧
     abschlussEnde ⟨2027, 1, 1⟩ ⟨2021, 7, 1⟩ ⟨2024, 1, 4⟩ = some (.am (Datum.toTag ⟨2027, 1, 4⟩)) ∧
-    fristVersaeumt ⟨2027, 1, 4⟩ (.am (Datum.toTag ⟨2027, 1, 4⟩)) .nein = .nein ∧
-    fristVersaeumt ⟨2027, 1, 5⟩ (.am (Datum.toTag ⟨2027, 1, 4⟩)) .nein = .ja ∧
-    fristVersaeumt ⟨2027, 1, 5⟩ (.am (Datum.toTag ⟨2027, 1, 4⟩)) .ja = .nein ∧
-    fristVersaeumt ⟨2027, 1, 5⟩ (.am (Datum.toTag ⟨2027, 1, 4⟩)) .offen = .offen ∧
+    fristAbgelaufen ⟨2027, 1, 4⟩ (.am (Datum.toTag ⟨2027, 1, 4⟩)) .nein = .nein ∧
+    fristAbgelaufen ⟨2027, 1, 5⟩ (.am (Datum.toTag ⟨2027, 1, 4⟩)) .nein = .ja ∧
+    fristAbgelaufen ⟨2027, 1, 5⟩ (.am (Datum.toTag ⟨2027, 1, 4⟩)) .ja = .nein ∧
+    fristAbgelaufen ⟨2027, 1, 5⟩ (.am (Datum.toTag ⟨2027, 1, 4⟩)) .offen = .offen ∧
     anrechnung true true .ja = .nichtAnrechenbar ∧ anrechnung false true .ja = .ersetzt ∧
     anrechnung false false .ja = .nachErmessen ∧ anrechnung false true .nein = .nichtAnrechenbar ∧
-    anrechnung false true .offen = .nachErmessen := by decide +kernel
+    anrechnung false true .offen = .offen ∧ anrechnung false false .offen = .nachErmessen := by decide +kernel
 
 theorem sbgDp_pruefer_beispiele :
     prueferBestellt ⟨2022, 9, 1⟩ ⟨2027, 6, 30⟩ = some true ∧ prueferBestellt ⟨2022, 8, 1⟩ ⟨2027, 6, 30⟩ = some true ∧
@@ -302,7 +308,7 @@ example : telearbeitVereinbar ⟨2027, 2, 1⟩ { musterTele with verpflichtungDa
 
 example : bezuegeBeiSaeumnis ⟨2027, 2, 1⟩ true .nein = some .nein := (sbgDp_saeumnis _ (by decide)).1
 
-example : vortragsEntschaedigungZulaessig ⟨2027, 1, 1⟩ 300000 10000 = some true :=
-  sbgDp_hoechstbetraege_monoton _ 255090 300000 10000 (by decide) (by decide +kernel)
+example : vortragsEntschaedigungZulaessig ⟨2027, 1, 1⟩ true 300000 10000 = some true :=
+  sbgDp_hoechstbetraege_monoton _ true 255090 300000 10000 (by decide) (by decide +kernel)
 
 end AustrianLawLean.SbgLVBG.Dienstpflichten

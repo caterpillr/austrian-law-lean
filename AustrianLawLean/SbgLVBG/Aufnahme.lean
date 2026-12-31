@@ -126,10 +126,13 @@ def aufnahme (stichtag : Datum) (b : Bewerbung) : Option Aufnahme :=
 
 /-! ## § 9: Informationen zum Dienstverhältnis -/
 
+/-- § 87 Abs 26: Für vor dem 1. 8. 2022 begonnene Dienstverhältnisse und Entsendungen nur auf Verlangen. -/
+def nurAufVerlangen (beginn : Datum) : Bool := Datum.lt beginn ⟨2022, 8, 1⟩
+
 /-- § 9 Abs 3 Satz 1: Sind die Informationen nach Abs 1 lit a bis e, g, k und l am Tag `tag` noch rechtzeitig? Siebter
 Kalendertag, gezählt vom ersten Arbeitstag. -/
 def kerninfoRechtzeitig (stichtag ersterArbeitstag tag : Datum) : Option Wertung :=
-  if !inFassung ⟨2023, 7, 8⟩ stichtag || ersterArbeitstag.jahr < 2000 then none
+  if !inFassung ⟨2023, 7, 8⟩ stichtag || ersterArbeitstag.jahr < 2000 || nurAufVerlangen ersterArbeitstag then none
   else
     let ende := Datum.toTag ersterArbeitstag + 6
     let spaet := Regel.zivilrecht.verschiebe argKalender false (ende + 1)
@@ -140,10 +143,7 @@ def kerninfoRechtzeitig (stichtag ersterArbeitstag tag : Datum) : Option Wertung
 
 /-- § 9 Abs 3 Satz 2: Ende der Monatsfrist ab dem ersten Tag des Dienstverhältnisses. -/
 def uebrigeInfoEnde (stichtag dienstBeginn : Datum) : Option Ende :=
-  if inFassung ⟨2023, 7, 8⟩ stichtag then some (monatsfrist dienstBeginn 1) else none
-
-/-- § 87 Abs 26: Für vor dem 1. 8. 2022 begonnene Dienstverhältnisse und Entsendungen nur auf Verlangen. -/
-def nurAufVerlangen (beginn : Datum) : Bool := Datum.lt beginn ⟨2022, 8, 1⟩
+  if inFassung ⟨2023, 7, 8⟩ stichtag && !nurAufVerlangen dienstBeginn then some (monatsfrist dienstBeginn 1) else none
 
 /-- § 9 Abs 4 und 5: Zusätzliche Angaben vor der Abreise, wenn die Dienstleistung in einem anderen Staat länger als vier
 aufeinanderfolgende Wochen (28 Tage) dauert. -/
@@ -159,8 +159,8 @@ structure Abberufung where
   verschlechterungZuErwarten : Bool
   nichtGleichwertig : Bool
   ohneNeueFunktion : Bool
-  /-- § 14a Abs 4 Z 1: vorübergehende Verwendung, Dauer in Monaten; `none`: nicht vorübergehend. -/
-  voruebergehendMonate : Option Nat
+  /-- § 14a Abs 4 Z 1: vorübergehende Verwendung vom ersten bis zum letzten Tag; `none`: nicht vorübergehend. -/
+  voruebergehend : Option (Datum × Datum)
   /-- § 14a Abs 4 Z 2: Ende einer vorläufigen höheren Verwendung (Vertretung oder provisorische Führung). -/
   endeVorlaeufigerHoeherer : Bool
   /-- § 14a Abs 2: wichtiges dienstliches Interesse (§ 7b Abs 3 L-BG). -/
@@ -169,10 +169,11 @@ structure Abberufung where
   wichtiges Interesse. -/
   zuordnungsaenderung : Bool
 
-/-- § 14a Abs 4: In diesen Fällen ist Abs 2 nicht anzuwenden. Die Ausnahme misst die Dauer in ganzen Monaten; ‚nicht übersteigt‘. -/
+/-- § 14a Abs 4: In diesen Fällen ist Abs 2 nicht anzuwenden. ‚nicht übersteigt‘: Der letzte Tag liegt vor dem Tag,
+der drei Monate nach dem ersten dieselbe Zahl trägt. -/
 def abs4Ausgenommen (a : Abberufung) : Bool :=
-  (match a.voruebergehendMonate with
-    | some m => decide (m ≤ 3)
+  (match a.voruebergehend with
+    | some (erster, letzter) => Datum.lt letzter (erster.plusMonate 3)
     | none => false) || a.endeVorlaeufigerHoeherer
 
 /-- § 14a Abs 2: Fällt die Abberufung unter eine der Z 1 bis 3? -/
@@ -253,6 +254,7 @@ theorem sbgAuf_info_fristen :
     kerninfoRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ = some .offen ∧
     kerninfoRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ = some .nein ∧
     kerninfoRechtzeitig ⟨2023, 7, 7⟩ ⟨2023, 7, 1⟩ ⟨2023, 7, 2⟩ = none ∧
+    kerninfoRechtzeitig ⟨2027, 1, 1⟩ ⟨2021, 3, 1⟩ ⟨2027, 1, 1⟩ = none ∧ uebrigeInfoEnde ⟨2027, 1, 1⟩ ⟨2022, 7, 31⟩ = none ∧
     uebrigeInfoEnde ⟨2027, 3, 1⟩ ⟨2027, 3, 1⟩ = some (.am (Datum.toTag ⟨2027, 4, 1⟩)) ∧
     nurAufVerlangen ⟨2022, 7, 31⟩ = true ∧ nurAufVerlangen ⟨2022, 8, 1⟩ = false ∧
     auslandsangaben 28 = false ∧ auslandsangaben 29 = true := by decide +kernel
@@ -266,15 +268,15 @@ theorem sbgAuf_vorlaeufig (stichtag : Datum) (a : Abberufung) (h : inFassung ⟨
 
 def musterAbberufung : Abberufung :=
   { hoheitlich := true, zustimmung := false, verschlechterungZuErwarten := true, nichtGleichwertig := false,
-    ohneNeueFunktion := false, voruebergehendMonate := none, endeVorlaeufigerHoeherer := false,
+    ohneNeueFunktion := false, voruebergehend := none, endeVorlaeufigerHoeherer := false,
     wichtigesInteresse := .offen, zuordnungsaenderung := false }
 
 theorem sbgAuf_abberufung_beispiele :
     abberufungNachAbs2 ⟨2027, 1, 1⟩ musterAbberufung = some .offen ∧
     abberufungNachAbs2 ⟨2027, 1, 1⟩ { musterAbberufung with wichtigesInteresse := .nein } = some .nein ∧
     abberufungNachAbs2 ⟨2027, 1, 1⟩ { musterAbberufung with wichtigesInteresse := .nein, zustimmung := true } = some .ja ∧
-    abberufungNachAbs2 ⟨2027, 1, 1⟩ { musterAbberufung with voruebergehendMonate := some 3 } = some .ja ∧
-    abberufungNachAbs2 ⟨2027, 1, 1⟩ { musterAbberufung with voruebergehendMonate := some 4 } = some .offen ∧
+    abberufungNachAbs2 ⟨2027, 1, 1⟩ { musterAbberufung with voruebergehend := some (⟨2027, 1, 1⟩, ⟨2027, 3, 31⟩) } = some .ja ∧
+    abberufungNachAbs2 ⟨2027, 1, 1⟩ { musterAbberufung with voruebergehend := some (⟨2027, 1, 1⟩, ⟨2027, 4, 1⟩) } = some .offen ∧
     abberufungNachAbs2 ⟨2027, 1, 1⟩ { musterAbberufung with verschlechterungZuErwarten := false, nichtGleichwertig := true } =
       some .offen ∧
     abberufungNachAbs2 ⟨2027, 1, 1⟩ { musterAbberufung with verschlechterungZuErwarten := false, ohneNeueFunktion := true } =

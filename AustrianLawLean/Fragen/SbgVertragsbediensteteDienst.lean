@@ -33,8 +33,8 @@ theorem frage_sbg_bestaetigung : bescheinigungNoetig ⟨2027, 1, 1⟩ 4 false = 
 open AustrianLawLean.SbgLVBG.Dienstpflichten in
 /-- **Frage:** Ich arbeite beim Land Salzburg, meine Arbeit eignet sich für Homeoffice, ich erfülle alle Bedingungen. Habe ich damit
 einen Anspruch auf Telearbeit?
-**Antwort:** Nein. Telearbeit kann in Salzburg mit Ihnen vereinbart werden, auch wenn alle Bedingungen erfüllt sind; regelmäßige
-Telearbeit wird höchstens für 24 Monate vereinbart (§ 16a L-VBG). -/
+**Antwort:** Nein. Telearbeit kann in Salzburg mit Ihnen vereinbart werden, auch wenn alle Bedingungen erfüllt sind;
+regelmäßige Telearbeit wird jeweils für höchstens zwei Jahre vereinbart und kann verlängert werden (§ 16a L-VBG). -/
 theorem frage_sbg_telearbeit :
     telearbeitVereinbar ⟨2027, 1, 1⟩ musterTele = some .ja ∧ dauerZulaessig true ⟨2027, 1, 1⟩ ⟨2029, 1, 1⟩ = some false := by decide +kernel
 
@@ -53,12 +53,15 @@ theorem frage_sbg_ohne_befoerderung :
     anstossZulaessig ⟨2027, 3, 1⟩ { muster with nurVorrueckung := true } = some .nein := by decide +kernel
 
 open AustrianLawLean.SbgLVBG.Zulagen in
-/-- **Frage:** Ich bin Erzieherin oder Erzieher im Entlohnungsschema I beim Land Salzburg. Steht mir die Verwaltungsdienstzulage zu?
-**Antwort:** Nein. Die Verwaltungsdienstzulage bekommen in Salzburg Bedienstete im Entlohnungsschema I ohne Erzieher und im Schema II;
-bei voller Beschäftigung sind es seit 1. Juli 2026 monatlich 295,20 Euro (§ 56 Abs 3 L-VBG). -/
+/-- **Frage:** Ich arbeite seit 2010 als Erzieherin oder Erzieher im Entlohnungsschema I beim Land Salzburg und habe nicht in das neue
+Gehaltssystem gewechselt. Steht mir die Verwaltungsdienstzulage zu?
+**Antwort:** Nein. In Salzburg bekommen sie Bedienstete mit Beginn vor 2016 ohne Wechsel in das neue System, und zwar im
+Entlohnungsschema I ohne Erzieher und im Schema II; bei voller Beschäftigung sind es seit 1. Juli 2026 monatlich 295,20 Euro
+(§§ 41c und 56 Abs 3 L-VBG). -/
 theorem frage_sbg_verwaltungsdienstzulage :
-    verwaltungsdienstzulage ⟨2027, 1, 1⟩ (.eins true) true = some 0 ∧
-    verwaltungsdienstzulage ⟨2027, 1, 1⟩ (.eins false) true = some 29520 := by decide +kernel
+    verwaltungsdienstzulage ⟨⟨2010, 1, 1⟩, false⟩ ⟨2027, 1, 1⟩ (.eins true) true = some 0 ∧
+    verwaltungsdienstzulage ⟨⟨2010, 1, 1⟩, false⟩ ⟨2027, 1, 1⟩ (.eins false) true = some 29520 ∧
+    verwaltungsdienstzulage ⟨⟨2020, 1, 1⟩, false⟩ ⟨2027, 1, 1⟩ (.eins false) true = none := by decide +kernel
 
 open AustrianLawLean.SbgLVBG.Zulagen in
 /-- **Frage:** Ich bin 1962 geboren und seit Jahren beim Land Salzburg. Bekomme ich die Pensionskassenzusage für Vertragsbedienstete?
