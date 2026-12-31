@@ -16,11 +16,10 @@ Vertragsbedienstete“ (§ 21 bis § 29); die Lesart ist, dass sie nur für Vert
 
 Wortlaut und frühere Fassungen (RIS, Abruf 31. Dezember 2026):
 * § 26 Abs 1 „ein Dienstverhältnis, das ununterbrochen zwei Jahre gedauert hat, nur schriftlich und mit Angabe des Grundes
-  kündigen“, Fassung ab 1. Jänner 2023 (`LSB40026503`). Vom 1. September 2012 bis 31. Dezember 2022 (`LSB40013794`) stand dort „ein Jahr“.
+  kündigen“, Fassung ab 1. Jänner 2023 (`LSB40026503`). Vom 1. September 2012 bis 31. Dezember 2022 stand dort „ein Jahr“.
 * § 27 „Die Kündigungsfrist beträgt für beide Teile nach einer Dauer des Dienstverhältnisses von weniger als 6 Monaten 1 Woche, 6 Monaten
   2 Wochen, 1 Jahr 1 Monat, 2 Jahren 2 Monate, 5 Jahren 3 Monate, 10 Jahren 4 Monate, 15 Jahren 5 Monate“, Fassung ab 1. August 2024
-  (`LSB40028275`). Das Ende: „mit dem Ablauf einer Kalenderwoche“ (Wochen) bzw. „eines Kalendermonats“ (Monate). Bis 31. Juli 2024
-  (`LSB40013795`) dieselben Stufen; das Ende der Wochenfrist hieß dort „mit dem Ablauf einer Woche“.
+  (`LSB40028275`). Das Ende: „mit dem Ablauf einer Kalenderwoche“ (Wochen) bzw. „eines Kalendermonats“ (Monate). Bis 31. Juli 2024 dieselben Stufen; das Ende der Wochenfrist hieß dort „mit dem Ablauf einer Woche“.
   „Bei der Berechnung der Kündigungsfrist ist § 174 Abs 10 sinngemäß anzuwenden.“
 * § 174 Abs 10: „Dienstzeiten in Dienstverhältnissen zu einer Gebietskörperschaft sind, wenn zwischen Beendigung eines solchen
   Dienstverhältnisses und der Aufnahme jeweils nicht mehr als sechs Wochen verstrichen sind und das jeweilige Dienstverhältnis durch
@@ -34,7 +33,7 @@ Vor dem 1. September 2012 ist nichts gelesen; dort antwortet das Modell `offen`.
 für Zugänge davor ist nichts gelesen, das Modell rechnet die Stufen dort trotzdem und ist nicht verlässlich.
 Das Ende der Frist gibt das Modell für Wochen erst ab dem 1. August 2024 an (Fassung „Kalenderwoche“), für Monate ab dem 1. September 2012.
 Die Vorzeit-Regel des § 174 Abs 10 ist in der Fassung ab 1. März 2020 (`LSB40023373`) gelesen. Das Modell prüft dafür kein Datum: für
-Dienstverhältnisse vor dem 1. März 2020 (`LSB40013942`) ist das Ergebnis mit einer Vorzeit nicht gelesen und nicht verlässlich.
+Dienstverhältnisse vor dem 1. März 2020 ist das Ergebnis mit einer Vorzeit nicht gelesen und nicht verlässlich.
 
 ## Lesarten
 
@@ -92,7 +91,7 @@ open AustrianLawLean.Grundlagen.Fristende (Ende)
 @key 20000806/p26/abs1 -/
 def fassungZweiJahre : Datum := ⟨2023, 1, 1⟩
 
-/-- Fassung von § 26 Abs 1 „ein Jahr“ (`LSB40013794`), vom 1. September 2012 an.
+/-- Fassung von § 26 Abs 1 „ein Jahr“, vom 1. September 2012 an.
 @key 20000806/p26/abs1 -/
 def fassungEinJahr : Datum := ⟨2012, 9, 1⟩
 

@@ -2044,6 +2044,7 @@ FRAGEN_GRUPPE = {
     "Luftreinhaltung": 6,  # AustrianLawLean/Fragen/Luftreinhaltung.lean (IG-L 2027: Tempolimit, Plan, Schadenersatz)
     "KatastrophenplaeneTirol": 5,  # AustrianLawLean/Fragen/KatastrophenplaeneTirol.lean
     "OoeVaeterKarenz": 2,  # AustrianLawLean/Fragen/OoeVaeterKarenz.lean
+    "MagistratsBedienstete": 2,  # AustrianLawLean/Fragen/MagistratsBedienstete.lean (Salzburg MBG: Kündigung, Urlaub)
     "GluecksspielKaernten": 6,  # AustrianLawLean/Fragen/GluecksspielKaernten.lean
     "VolksrechteSteiermarkLand": 7,  # AustrianLawLean/Fragen/VolksrechteSteiermarkLand.lean
     "VlbgKontrolle": 7,  # AustrianLawLean/Fragen/VlbgKontrolle.lean

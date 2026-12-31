@@ -2978,6 +2978,7 @@ import AustrianLawLean.Fragen.LohnkontoEinbehaltungAllaussagen
 import AustrianLawLean.Fragen.Lohnsteuer
 import AustrianLawLean.Fragen.LohnsteuerBesondereAllaussagen
 import AustrianLawLean.Fragen.Luftreinhaltung
+import AustrianLawLean.Fragen.MagistratsBedienstete
 import AustrianLawLean.Fragen.Maut
 import AustrianLawLean.Fragen.Mediation
 import AustrianLawLean.Fragen.MedienFoerderung
@@ -5739,6 +5740,8 @@ import AustrianLawLean.SbgLVBG.Karenz
 import AustrianLawLean.SbgLVBG.Kuendigung
 import AustrianLawLean.SbgLVBG.Teilzeit
 import AustrianLawLean.SbgLVBG.Urlaub
+import AustrianLawLean.SbgMBG.Kuendigung
+import AustrianLawLean.SbgMBG.Urlaub
 import AustrianLawLean.SbgNSchG.Baeume
 import AustrianLawLean.SbgOBG.Bewilligung
 import AustrianLawLean.SbgOBG.Ensembleschutz

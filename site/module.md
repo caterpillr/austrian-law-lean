@@ -4675,6 +4675,8 @@
 | [`SbgLVBG/Kuendigung.lean`](AustrianLawLean/SbgLVBG/Kuendigung.lean) | §§ 11 Abs 1a, 60 Abs 10, 64, 66, 67, 69 Abs 5 L-VBG 2000 (Probe, Kündigung, Frist, Austritt; Geltung bis 30. 6. 2027) | `nichtGeregelt_vor_schutzfrist`, `formfehler_unwirksam`, `arzt_erstes_jahr_ein_monat` |
 | [`SbgLVBG/Teilzeit.lean`](AustrianLawLean/SbgLVBG/Teilzeit.lean) | §§ 22a, 22b L-VBG 2000 (Bildungsteilzeit, Wiedereingliederungsteilzeit) | `bildungsteilzeit_grenzen`, `wiedereingliederung_grenzen`, `antritt_grenze` |
 | [`SbgLVBG/Urlaub.lean`](AustrianLawLean/SbgLVBG/Urlaub.lean) | §§ 23, 24, 27 Abs 3, 28, 30, 32 L-VBG 2000 (Urlaubsausmaß, Behinderung, Verfall, Krankheit im Urlaub, Entschädigung) | `grundausmass_alter_43`, `verfall_verhindert_spaeter`, `entschaedigung_bleibt_bei_entlassung` |
+| [`SbgMBG/Kuendigung.lean`](AustrianLawLean/SbgMBG/Kuendigung.lean) | §§ 26, 27, 174 Abs 10 MBG (Kündigung, Frist, Vorzeit) | `formOk_nein_nach_zwei_jahren`, `sbgmbg_frist_grenzen`, `vorzeit_sechs_wochen` |
+| [`SbgMBG/Urlaub.lean`](AustrianLawLean/SbgMBG/Urlaub.lean) | §§ 74, 79 MBG (Erholungsurlaub, Verfall) | `stunden_beispiele`, `zwischenjahr_vor_2026`, `verfall_vor_frist` |
 | [`SbgNSchG/Baeume.lean`](AustrianLawLean/SbgNSchG/Baeume.lean) | Baumschutz nur durch Verordnung der Stadt Salzburg (§ 11 Sbg. NSchG) | `sbg_nur_stadt` |
 | [`SbgOBG/Bewilligung.lean`](AustrianLawLean/SbgOBG/Bewilligung.lean) | §§ 4 bis 7, 9, 10, 11, 12, 15 Salzburger Ortsbildschutzgesetz 1999 | `berechtigung_hoechstens_fuenf_jahre`, `mehr_abstand_schadet_nie` |
 | [`SbgOBG/Ensembleschutz.lean`](AustrianLawLean/SbgOBG/Ensembleschutz.lean) | §§ 30, 31, 32, 33, 34 Salzburger Ortsbildschutzgesetz 1999 | `erhaltungsgebot_schlaegt_bezeichnung`, `bauteil_keine_einsturzausnahme` |

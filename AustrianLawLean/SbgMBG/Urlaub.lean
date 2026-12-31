@@ -16,11 +16,11 @@ Fassung (RIS, Abruf 31. Dezember 2026):
   200 Stunden. Das Urlaubsausmaß erhöht sich ab dem Kalenderjahr, in dem der 43. Geburtstag vor dem 1. Juli liegt, auf 240 Stunden.
   Liegt der 43. Geburtstag nach dem 30. Juni, erhöht sich das Urlaubsausmaß in diesem Kalenderjahr auf 220 Stunden und ab dem
   darauffolgenden Kalenderjahr auf 240 Stunden.“
-* Fassungen 1. Jänner 2016 bis 31. Dezember 2025 (`LSB40017894`, `LSB40030039`): dieselben Stufen, aber nach dem 30. Juni erst ab dem
+* Fassungen 1. Jänner 2016 bis 31. Dezember 2025: dieselben Stufen, aber nach dem 30. Juni erst ab dem
   Folgejahr 240 Stunden; im Geburtstagsjahr bleiben es 200. Vom 1. Jänner 2016 bis 31. Dezember 2025 keine 220-Stunden-Zwischenstufe.
-* 2012 bis 2015 (`LSB40013842`): nach Dienstalter und Dienstklasse gestaffelt (200, 216, 240 Stunden): nicht modelliert, `none`.
-* § 74 Abs 3 und 5 (Eintrittsjahr, Rundung auf ganze Stunden): gelesen in den Fassungen 1. Dezember 2025 (`LSB40030039`) und 1. Jänner
-  2026 (`LSB40030047`); wortgleich. Bis 30. November 2025 (`LSB40017894`) enthielt Abs 3 einen zweiten Satz: „Hat das Dienstverhältnis
+* 2012 bis 2015: nach Dienstalter und Dienstklasse gestaffelt (200, 216, 240 Stunden): nicht modelliert, `none`.
+* § 74 Abs 3 und 5 (Eintrittsjahr, Rundung auf ganze Stunden): gelesen in den Fassungen 1. Dezember 2025 und 1. Jänner
+  2026 (`LSB40030047`); wortgleich. Bis 30. November 2025 enthielt Abs 3 einen zweiten Satz: „Hat das Dienstverhältnis
   in diesem Kalenderjahr ununterbrochen sechs Monate gedauert, gebührt der volle Erholungsurlaub.“ Vor 1. Dezember 2025 gibt das Modell
   für Eintritte keine Aussage.
 * § 219 Abs 4 Satz 2 (Übergang): Ein am Tag der Kundmachung bereits erworbener Anspruch von 216 bzw. 240 Stunden „bleibt jedenfalls gewahrt“.
@@ -92,7 +92,11 @@ def stundenNeu (geb : Datum) (jahr : Nat) : Option Nat :=
 
 /-- Urlaubsausmaß nach § 74 Abs 2, mit dem Übergang des § 219 Abs 4 Satz 2: wer einen Anspruch von 216 oder 240 Stunden schon am Tag
 der Kundmachung erworben hat, fällt nicht unter die Rechnung (`altanspruch = true`, `none`: nicht gerechnet).
-@key 20000806/p74/abs2 -/
+@key 20000806/p74/abs2
+@nicht-modelliert 20000806/p74/abs1: Anspruch in jedem Kalenderjahr; Rahmen ohne Zahl, die Rechnung steckt in Abs 2.
+@nicht-modelliert 20000806/p74/abs4: Karenz, Außerdienststellung, ungerechtfertigte Abwesenheit kürzen das Jahr; Zeiten sind Eingaben.
+@nicht-modelliert 20000806/p74/abs6: Verlängerter Dienstplan erhöht das Ausmaß; eigener Zuschlag.
+@nicht-modelliert 20000806/p74/abs7: Verbrauch tage- oder halbtageweise; keine Rechenregel über die Stunden hinaus. -/
 def stunden (geb : Datum) (jahr : Nat) (altanspruch : Bool) : Option Nat :=
   if altanspruch then none else stundenNeu geb jahr
 
