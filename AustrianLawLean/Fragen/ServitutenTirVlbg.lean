@@ -43,8 +43,9 @@ theorem frage_vlbg_antrag :
 
 /-- **Frage:** Ihre Standortgemeinde in Vorarlberg ist mit der Feststellung nicht einverstanden, dass keine Umweltverträglichkeitsprüfung
 nötig ist. Kann die Gemeinde dagegen nach diesem Gesetz Beschwerde erheben?
-    **Antwort:** Nein, das Beschwerderecht dagegen haben nur der Naturschutzanwalt und anerkannte Umweltorganisationen (§ 43g Abs 1
-Servituten-Ablösungsgesetz). -/
+    **Antwort:** Nein, dieses Gesetz gibt der Gemeinde dagegen kein Beschwerderecht; es nennt dafür den Naturschutzanwalt und anerkannte
+Umweltorganisationen. Die Rechte der Parteien dieses Verfahrens, also der Eigentümer und Nutzungsberechtigten der Liegenschaften,
+bleiben davon unberührt (§ 43b Abs 3 und § 43g Abs 1 Servituten-Ablösungsgesetz). -/
 theorem frage_vlbg_gemeinde :
     AustrianLawLean.VlbgSAG.Verfahren.beschwerde ⟨2026, 6, 1⟩ .uvpFeststellung .standortgemeinde ⟨.ja, .ja, .ja, .ja⟩ = some .nein := by
   decide

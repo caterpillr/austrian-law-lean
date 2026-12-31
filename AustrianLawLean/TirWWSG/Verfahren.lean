@@ -111,6 +111,13 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder)
 @nicht-modelliert p38b/abs4: Begriff der mitwirkenden Behörden.
 @nicht-modelliert p38b/abs2/satz3-6: Feststellung von Amts wegen, Kriterien, Begründung.
 @nicht-modelliert p38d/abs1: Übermittlung der Ausfertigungen.
+@nicht-modelliert p38d/abs2/lita: Inhalt des Hinweises.
+@nicht-modelliert p38d/abs2/litb: Inhalt des Hinweises.
+@nicht-modelliert p38d/abs2/litc: Inhalt des Hinweises.
+@nicht-modelliert p38d/abs2/litd: Inhalt des Hinweises.
+@nicht-modelliert p38d/abs2/lite: Inhalt des Hinweises.
+@nicht-modelliert p38d/abs2/litf: Inhalt des Hinweises.
+@nicht-modelliert p38d/abs2/litg: Inhalt des Hinweises.
 @nicht-modelliert p38d/abs2/satz2-5: Einsicht bei technischer Unmöglichkeit, Stellungnahmen, Inhalt des Hinweises.
 @nicht-modelliert p38f/abs1: Abwägung; kein Maßstab in Zahlen.
 @nicht-modelliert p38f/abs2: Berücksichtigung; kein Maßstab in Zahlen.
@@ -158,7 +165,8 @@ späterer Zustellung ist die Funktion nicht anzuwenden, siehe `neuesRecht`). @ke
 def antragEnde (eingeleitet zustellung : Datum) : Option Datum :=
   if !neuesRecht eingeleitet || Datum.lt zustellung fassungBeginn then none else some (Fristende.fristendeAvg33 (zustellung.plusTage 42))
 
-/-- § 38b Abs 2 Satz 1: Ist der Antrag am `antrag` noch in der Frist? Ein Antrag vor der Zustellung wird nicht beurteilt. -/
+/-- § 38b Abs 2 Satz 1: Ist der Antrag noch in der Frist? `antrag`: Tag der Einbringung oder, bei Zusendung mit der Post, der
+Postaufgabe (§ 33 Abs 3 AVG, Postlauf zählt nicht). Ein Antrag vor der Zustellung wird nicht beurteilt. -/
 def antragRechtzeitig (eingeleitet zustellung antrag : Datum) : Option Bool :=
   if Datum.lt antrag zustellung then none else (antragEnde eingeleitet zustellung).map fun e => Datum.le antrag e
 
@@ -308,25 +316,37 @@ example : beschwerdeberechtigt ⟨2026, 6, 1⟩ false .landesumweltanwalt ⟨.ja
     darfGeltendMachen ⟨2026, 6, 1⟩ .auslaendischeOrganisation .ja ⟨.ja, .ja, .ja, .ja⟩ = some .ja := by
   decide
 
-/-- Die Handlungen des § 56 Abs 1 lit a bis c. -/
-inductive Uebertretung where
-  /-- lit a: Zuwiderhandeln gegen Bestimmungen in Plänen oder Regulierungsurkunden. -/
-  | planZuwider
-  /-- lit b: Sicht-, Mark- oder Grenzzeichen beschädigen oder versetzen. -/
-  | zeichenBeschaedigen
-  /-- lit c: die Organe der Agrarbehörde an der Ausübung ihrer Befugnisse hindern. -/
-  | organeHindern
-  deriving DecidableEq, Repr
-
-/-- § 56 Abs 1: Höchstbetrag der Geldstrafe in Cent für eine Tat ab dem 1. Mai 2017 (`none` davor). Eine Mindeststrafe nennt der
-Text nicht. @key p56/abs1 -/
-def hoechststrafeCent (_u : Uebertretung) (tat : Datum) : Option Nat :=
+/-- § 56 Abs 1: Höchstbetrag der Geldstrafe in Cent für eine der Übertretungen der lit a bis c (Zuwiderhandeln gegen Pläne oder
+Regulierungsurkunden, Beschädigen oder Versetzen von Zeichen, Hindern der Organe) bei einer Tat ab dem 1. Mai 2017 (`none` davor).
+Eine Mindeststrafe nennt der Text nicht. @key p56/abs1 -/
+def hoechststrafeCent (tat : Datum) : Option Nat :=
   if Datum.lt tat ⟨2017, 5, 1⟩ then none else some 300000
 
-/-- § 56 Abs 1: Jede der drei Handlungen: bis 3.000 Euro; vor dem 1. Mai 2017 keine Antwort. @key p56/abs1 -/
+/-- § 56 Abs 1: bis 3.000 Euro; vor dem 1. Mai 2017 keine Antwort. @key p56/abs1 -/
 theorem tir_strafe_3000 :
-    hoechststrafeCent .planZuwider ⟨2017, 5, 1⟩ = some 300000 ∧ hoechststrafeCent .zeichenBeschaedigen ⟨2026, 5, 22⟩ = some 300000 ∧
-    hoechststrafeCent .organeHindern ⟨2027, 1, 1⟩ = some 300000 ∧ hoechststrafeCent .planZuwider ⟨2017, 4, 30⟩ = none := by
+    hoechststrafeCent ⟨2017, 5, 1⟩ = some 300000 ∧ hoechststrafeCent ⟨2026, 5, 22⟩ = some 300000 ∧
+    hoechststrafeCent ⟨2027, 1, 1⟩ = some 300000 ∧ hoechststrafeCent ⟨2017, 4, 30⟩ = none := by
   decide
+
+/-- § 48 Abs 4 Satz 1 und 2: Beschwerde gegen den Feststellungsbescheid nach § 38b Abs 2: der Landesumweltanwalt (er ist Partei) und
+anerkannte Umweltorganisationen. Für andere sagt Abs 4 nichts (`none`); `none` auch für ein älteres Verfahren. @key p48/abs4/satz1
+@key p48/abs4/satz2 -/
+def beschwerdeFeststellung (eingeleitet : Datum) (wer : Beteiligter) : Option Wertung :=
+  if !neuesRecht eingeleitet then none else
+  match wer with
+  | .landesumweltanwalt => some .ja
+  | .anerkannteOrganisation => some .ja
+  | _ => none
+
+/-- § 48 Abs 4: Gemeinde und ausländische Organisation sind dort nicht genannt. -/
+example : beschwerdeFeststellung ⟨2026, 6, 1⟩ .landesumweltanwalt = some .ja ∧
+    beschwerdeFeststellung ⟨2026, 6, 1⟩ .anerkannteOrganisation = some .ja ∧
+    beschwerdeFeststellung ⟨2026, 6, 1⟩ .standortgemeinde = none ∧
+    beschwerdeFeststellung ⟨2026, 6, 1⟩ .auslaendischeOrganisation = none ∧
+    beschwerdeFeststellung ⟨2026, 5, 22⟩ .landesumweltanwalt = none := by decide
+
+/-- § 48 Abs 7: Wer die Beteiligung verlangt, aber nichts eingewendet hat, wird als ausländische Organisation trotzdem nicht beteiligt
+(lit d) und kann nichts geltend machen. -/
+example : darfGeltendMachen ⟨2026, 6, 1⟩ .auslaendischeOrganisation .ja ⟨.ja, .ja, .ja, .nein⟩ = some .nein := by decide
 
 end AustrianLawLean.TirWWSG.Verfahren
