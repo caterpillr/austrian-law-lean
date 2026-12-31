@@ -1,0 +1,62 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20001306",
+  "normen": [
+    {
+      "kurz": "StHKanlVO",
+      "land": "Steiermark",
+      "gesetzesnummer": "20001306",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LST40028449",
+      "hash": "sha256:e013d71bc28e1d7e17249ee6f6cdbb9aad3b12f664173158b991ddcdd5999eb8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkHKanlVO/Ueberpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "StHKanlVO",
+      "land": "Steiermark",
+      "gesetzesnummer": "20001306",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LST40028450",
+      "hash": "sha256:9a1afbdf8b361874dce24c107007718da2538ebe972ce0800df6849e933c6221",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkHKanlVO/Ueberpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "StHKanlVO",
+      "land": "Steiermark",
+      "gesetzesnummer": "20001306",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LST40028451",
+      "hash": "sha256:f3e18964bf38dd7a596ddd582fe2838f87bde345b4669307bf993da9957c1e11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkHKanlVO/Ueberpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "StHKanlVO",
+      "land": "Steiermark",
+      "gesetzesnummer": "20001306",
+      "art": "§",
+      "nummer": "13a",
+      "dokumentnummer": "LST40028456",
+      "hash": "sha256:98396d6064ab045adc803fd3c1471bb163c7707961a6ed5acc7b869d6f562f17",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/StmkHKanlVO/Ueberpruefung.lean"
+      ]
+    }
+  ]
+}

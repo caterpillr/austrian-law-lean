@@ -1,0 +1,67 @@
+{
+  "gesetzesnummer": "20011250",
+  "normen": [
+    {
+      "kurz": "InvKG",
+      "gesetzesnummer": "20011250",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40225559",
+      "hash": "sha256:751eb743c92195d5b9b5dccdb3748b4674ba749c045423ee57e8e3d19792bc4f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/InvKG/Genehmigungspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "InvKG",
+      "gesetzesnummer": "20011250",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40225560",
+      "hash": "sha256:db91d60c14fcf6687c0bbaf0c8cd2dec176aba081efa148733dc69b0e96576ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/InvKG/Genehmigungspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "InvKG",
+      "gesetzesnummer": "20011250",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40225562",
+      "hash": "sha256:c8079df3ceda5ad2b87f399894d69d84b1f38b9cbe8d7c03d5bfddfa60a83406",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/InvKG/Genehmigungspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "InvKG",
+      "gesetzesnummer": "20011250",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40225563",
+      "hash": "sha256:d2b92657b06a47891c536ef0531ffa09204a5ceda7f16640830d93683214d06e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/InvKG/Genehmigungspflicht.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "InvKG § 2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/InvKG/Genehmigungspflicht.lean"
+      ]
+    }
+  ]
+}

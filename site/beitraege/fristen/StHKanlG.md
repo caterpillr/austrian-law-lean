@@ -1,0 +1,2 @@
+## Wohnen
+| Steiermark, Heizung: Mängel aus dem Prüfprotokoll beheben (höchstens; die Frist setzt die prüfberechtigte Person, anders bei Gefahr im Verzug und bei mittelgroßen Anlagen über den Grenzwerten) | 8 Wochen | Beginn der festgesetzten Behebungsfrist | hier nicht geprüft, früher handeln | Die Behörde kann weitere Schritte anordnen | [§ 23 Abs 1 StHKanlG](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LST40023406/LST40023406.html) · [Modell](AustrianLawLean/StmkHKanlG/Ueberpruefung.lean) |
