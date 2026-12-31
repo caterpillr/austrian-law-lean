@@ -1,0 +1,253 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.Kuendigungstermin
+
+/-!
+# Salzburger Landes-Vertragsbedienstetengesetz 2000 (L-VBG): Nebengebühren, Zulagen und Pensionskasse
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, Landesrecht Salzburg, Landes-Vertragsbedienstetengesetz 2000, Gesetzesnummer 20000034, § 56 (`LSB40024177`, ab
+1. 8. 2020), § 56a (`LSB40017877`, ab 1. 1. 2016) und § 70b (`LSB40027963`, ab 1. 7. 2024); Verordnung der Salzburger
+Landesregierung ‚Erhöhung der Bezüge der Landesbediensteten – 2026‘, Gesetzesnummer 20001601, § 3 Abs 3 (`LSB40030636`) und § 6
+Abs 2 und 3 (`LSB40030639`), in Kraft mit 1. 7. 2026. Abruf vom 31. Dezember 2026. Quelle aller Zitate: Rechtsinformationssystem
+des Bundes (RIS), CC BY 4.0.
+
+Zitate:
+* **§ 56 Abs 2**: „wenn der Vertragsbedienstete diese nicht innerhalb von drei Jahren nach der Bekanntgabe schriftlich
+  bestreitet.“
+* **§ 56 Abs 3**: „eine Verwaltungsdienstzulage in der Höhe von 209,60 €.“ Verordnung § 3 Abs 3: „beträgt ab dem 1. Juli 2026
+  295,20 €.“
+* **§ 56 Abs 4**: „bis zur Entlohnungsstufe 10 die niedrigere und ab der Entlohnungsstufe 11 die höhere Pflegedienstzulage“.
+* **§ 56a**: „120,00 Euro für die erste Gruppe und von jeweils 40,00 Euro für jede weitere Gruppe“; „230,00 Euro“. Verordnung
+  § 6: „173,40 € für die erste Gruppe und jeweils 57,80 € für jede weitere Gruppe“ und „332,40 €“.
+* **§ 70b Abs 1**: „die ab dem 1. Jänner 1963 geboren worden sind“; „eine Mindestdauer von einem Jahr“. **Abs 3**: „in der Höhe
+  von 1 % der Bemessungsgrundlage“; „gemeinsam mit dem Dienstgeberbeitrag für den 13. Monat“.
+
+## Geltungsbeginn
+
+§§ 56, 56a und 70b gelten in den gelesenen Fassungen seit den genannten Tagen und entfallen nach § 87 Abs 34 L-VBG mit 1. 7.
+2027. Die Beträge der Verordnung gelten seit 1. 7. 2026 (§ 11 der Verordnung); für frühere Tage geben die Betragsfunktionen
+`none`, weil die früheren Verordnungen nicht gelesen sind. Eine spätere Erhöhung nach § 63 Abs 1 im Zeitraum bis 30. 6. 2027 ist
+beim Abruf nicht kundgemacht; die Beträge gelten unter diesem Vorbehalt.
+
+## Lesarten
+
+* **Die Tabellen der Spitalsärztezulage** (Abs 3b) stehen im Text als Tabellen; die Personenkreise und Prozentsätze sind daraus
+  übernommen. Die Prozentsätze gelten für die Bemessungsgrundlage, die der Aufrufer angibt (Gehalt Dienstklasse V Stufe 2 bzw.
+  Monatsentgelt); das Gesetz sagt nichts zur Rundung, deshalb Ergebnisse als Bruch in Cent.
+* **‚Bei Facharzt … bis a 18‘** (Abs 3c): Die Entlohnungsstufe ist eine Zahl; bis 18 einschließlich 6 %, ab 19 3 %.
+* **Drei Jahre nach der Bekanntgabe** (Abs 2): Ende der Frist nach § 903 ABGB wie in den übrigen Modulen.
+* **Teilbeschäftigte.** Die Beträge der Verordnung § 3 und § 6 stehen für Vollbeschäftigte; bei Teilzeit `none`.
+
+## Rechtsprechung
+
+Gesucht am 31. Dezember 2026 im RIS (Norm ‚Slbg LVBG 2000‘ bei VwGH und OGH; Suchwörter ‚Verwaltungsdienstzulage‘ in den
+Entscheidungstexten des OGH): keine Entscheidung zu den §§ 56, 56a oder 70b.
+
+## Befunde
+
+* **Die Beträge im Gesetz sind veraltet:** 209,60 € stehen im Gesetz, seit 1. 7. 2026 sind es 295,20 € (`sbgZu_verwaltungsdienstzulage_hoeher`);
+  die Leitungszulage im Schema kp ist 173,40 € statt 120 € (`sbgZu_kp_leitung`).
+* **Pensionskasse ab Jahrgang 1963** und nach einem Jahr Dienst (`sbgZu_pensionskasse_grenzen`).
+
+## Nicht modelliert
+
+* § 56 Abs 1 (Verweis auf §§ 41 Abs 5 und 97 bis 112 L-BG), Abs 3d (Pflegezulage: Verordnung), die Verweisungen des Abs 4 auf
+  §§ 75 bis 78 L-BG; § 56b.
+* § 70b Abs 1 Z 1 bis 3 (Verträge des Landes), Abs 3a (2010 und 2011, vor der gelesenen Fassung), Abs 4 (freiwillige Beiträge).
+-/
+
+-- Modultabelle: §§ 56, 56a, 70b L-VBG 2000 mit Bezügeverordnung 2026 (Zulagen, Spitalsärztezulage, Pensionskasse) | `sbgZu_verwaltungsdienstzulage_hoeher`, `sbgZu_kp_leitung`, `sbgZu_pensionskasse_grenzen`
+
+namespace AustrianLawLean.SbgLVBG.Zulagen
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Ende)
+open AustrianLawLean.Grundlagen.Kuendigungstermin (monatsfrist)
+
+/-- Gilt am `stichtag` die gelesene Fassung? `ab` ist ihr Inkrafttreten; das Ende ist der 30. 6. 2027 (§ 87 Abs 34). -/
+def inFassung (ab stichtag : Datum) : Bool := Datum.le ab stichtag && Datum.le stichtag ⟨2027, 6, 30⟩
+
+/-! ## § 56 Abs 2: Anerkennung der Nebengebührenwerte -/
+
+/-- § 56 Abs 2 Satz 3: Ende der Frist, binnen derer die Summe schriftlich bestritten werden kann. -/
+def bestreitungsEnde (bekanntgabe : Datum) : Option Ende :=
+  if inFassung ⟨2020, 8, 1⟩ bekanntgabe then some (monatsfrist bekanntgabe 36) else none
+
+/-! ## § 56 Abs 3: Verwaltungsdienstzulage -/
+
+/-- Personenkreis: Entlohnungsschema I (ohne Erzieher) oder II. -/
+inductive Schema where
+  | eins (erzieher : Bool)
+  | zwei
+  | anderes
+  deriving DecidableEq, Repr
+
+/-- § 56 Abs 3: Wer bekommt die Zulage? -/
+def zulageBerechtigt : Schema → Bool
+  | .eins erzieher => !erzieher
+  | .zwei => true
+  | .anderes => false
+
+/-- § 56 Abs 3 mit § 3 Abs 3 der Verordnung: Höhe in Cent je Monat, Vollbeschäftigte; `some 0`: kein Anspruch. `none`: früher als
+1. 7. 2026, nach dem 30. 6. 2027 oder Teilbeschäftigung. -/
+def verwaltungsdienstzulage (stichtag : Datum) (s : Schema) (vollbeschaeftigt : Bool) : Option Nat :=
+  if !inFassung ⟨2026, 7, 1⟩ stichtag || !vollbeschaeftigt then none
+  else some (if zulageBerechtigt s then 29520 else 0)
+
+/-! ## § 56 Abs 3a bis 3c: Spitalsärztezulage -/
+
+/-- Personenkreise der Tabellen (Abs 3b). -/
+inductive Arzt where
+  | ersterOberarzt
+  | oberarzt
+  | facharzt
+  | sekundararzt
+  | inAusbildungFacharzt
+  | inAusbildungAllgemeinmedizin
+  | basisausbildung
+  deriving DecidableEq, Repr
+
+/-- § 56 Abs 3a: Anspruch auf die Spitalsärztezulage (Beschäftigte der SALK, ohne Führungskräfte und Stellvertreter des ärztlichen
+Direktors). -/
+def spitalsaerztezulage (stichtag : Datum) (salk fuehrungskraft stellvertreterAerztlicherDirektor : Bool) : Option Bool :=
+  if !inFassung ⟨2020, 8, 1⟩ stichtag then none
+  else some (salk && !fuehrungskraft && !stellvertreterAerztlicherDirektor)
+
+/-- § 56 Abs 3b Z 1: erster Teilbetrag, Prozentsatz in Hundertsteln des Gehaltes Dienstklasse V Stufe 2. ‚Sonstige Ärzte‘ sind die
+in der Tabelle nicht genannten. -/
+def satzZ1 : Arzt → Nat
+  | .ersterOberarzt => 5635
+  | .oberarzt => 4731
+  | .facharzt => 3375
+  | _ => 1149
+
+/-- § 56 Abs 3b Z 1 Schlussteil: 9,59 Prozentpunkte für die genannten Kliniken, 20,93 bei Habilitation, außer wenn aus diesem Grund
+schon eine Maßnahme nach § 59 erfolgte. -/
+def satzZ1Mit (a : Arzt) (klinik habilitation massnahme59 : Bool) : Nat :=
+  satzZ1 a + (if klinik then 959 else 0) + (if habilitation && !massnahme59 then 2093 else 0)
+
+/-- § 56 Abs 3b Z 2: zweiter Teilbetrag ab 1. 1. 2018, Hundertstel des Monatsentgelts ohne Zulagen. -/
+def satzZ2 : Arzt → Nat
+  | .ersterOberarzt => 4779
+  | .oberarzt => 4779
+  | .facharzt => 4779
+  | .sekundararzt => 5100
+  | .inAusbildungFacharzt => 5315
+  | .inAusbildungAllgemeinmedizin => 4565
+  | .basisausbildung => 4565
+
+/-- § 56 Abs 3c: Fachärzteanteil in Prozent des Gehaltes Dienstklasse V Stufe 2; nur Fachärzte (der Aufrufer gibt `facharzt`
+nach dem ÄrzteG an). -/
+def satzFachaerzteanteil (facharzt : Bool) (entlohnungsstufe : Nat) : Nat :=
+  if !facharzt then 0 else if entlohnungsstufe ≤ 18 then 6 else 3
+
+/-- Feststehender Anteil samt Fachärzteanteil in Cent, ohne Rundung. `v2`: Gehalt Dienstklasse V Stufe 2, `entgelt`: Monatsentgelt
+ohne Zulagen, beides in Cent. -/
+def zulageBetrag (stichtag : Datum) (a : Arzt) (v2 entgelt : Nat) (klinik habilitation massnahme59 facharzt : Bool)
+    (stufe : Nat) : Option Rat :=
+  if !inFassung ⟨2020, 8, 1⟩ stichtag then none
+  else some (((v2 * satzZ1Mit a klinik habilitation massnahme59 + entgelt * satzZ2 a +
+    v2 * satzFachaerzteanteil facharzt stufe * 100 : Nat) : Rat) / 10000)
+
+/-! ## § 56 Abs 4: Pflegedienstzulage -/
+
+/-- § 56 Abs 4: Gehobener Gesundheits- und Krankenpflegedienst: bis Stufe 10 die niedrigere, ab 11 die höhere. -/
+def hoeherePflegedienstzulage (stichtag : Datum) (entlohnungsstufe : Nat) : Option Bool :=
+  if !inFassung ⟨2020, 8, 1⟩ stichtag then none else some (decide (11 ≤ entlohnungsstufe))
+
+/-! ## § 56a: Schema kp -/
+
+/-- § 56a Abs 1 mit § 6 Abs 2 der Verordnung: Leitung einer Kinderbetreuungseinrichtung, Cent je Monat; `none` bei null Gruppen,
+vor dem 1. 7. 2026 und nach dem 30. 6. 2027. -/
+def leitungsZulage (stichtag : Datum) (gruppen : Nat) : Option Nat :=
+  if !inFassung ⟨2026, 7, 1⟩ stichtag || gruppen = 0 then none
+  else some (17340 + (gruppen - 1) * 5780)
+
+/-- § 56a Abs 2 mit § 6 Abs 3 der Verordnung: Sonderkindergartenpädagogik, Cent je Monat. -/
+def sonderkindergartenZulage (stichtag : Datum) : Option Nat :=
+  if inFassung ⟨2026, 7, 1⟩ stichtag then some 33240 else none
+
+/-! ## § 70b: Pensionskasse -/
+
+/-- § 70b Abs 1 und 2: Ist eine Pensionskassenzusage zu machen? `dienstMonate`: Mindestdauer ein Jahr. -/
+def pensionskassenzusage (stichtag geburt : Datum) (dienstMonate : Nat) (ausgenommenNachAbs2 : Bool) : Option Bool :=
+  if !inFassung ⟨2024, 7, 1⟩ stichtag then none
+  else some (Datum.le ⟨1963, 1, 1⟩ geburt && decide (12 ≤ dienstMonate) && !ausgenommenNachAbs2)
+
+/-- § 70b Abs 3 Satz 2 und 3: Bemessungsgrundlage eines Monats in Cent, die Sonderzahlungen eines Jahres gleich verteilt. -/
+def bemessungsgrundlage (monatsentgelt zulagen sonderzahlungenJahr : Nat) : Rat :=
+  ((monatsentgelt + zulagen : Nat) : Rat) + (sonderzahlungenJahr : Rat) / 12
+
+/-- § 70b Abs 3 Satz 1: Dienstgeberbeitrag 1 %, ohne Rundung. -/
+def dienstgeberbeitrag (stichtag : Datum) (grundlage : Rat) : Option Rat :=
+  if !inFassung ⟨2024, 7, 1⟩ stichtag then none else some (grundlage / 100)
+
+/-- § 70b Abs 3 Satz 4: Die Beiträge der ersten zwölf Monate werden mit dem Beitrag des 13. Monats entrichtet. -/
+def faelligImMonat (stichtag : Datum) (dienstmonat : Nat) : Option Nat :=
+  if !inFassung ⟨2024, 7, 1⟩ stichtag then none else some (if dienstmonat ≤ 13 then 13 else dienstmonat)
+
+/-! ## Sätze -/
+
+/-- Die Zulage der Verordnung liegt über dem Betrag des Gesetzes, und bei Erziehern im Schema I besteht kein Anspruch. -/
+theorem sbgZu_verwaltungsdienstzulage_hoeher :
+    verwaltungsdienstzulage ⟨2027, 1, 1⟩ (.eins false) true = some 29520 ∧
+    verwaltungsdienstzulage ⟨2027, 1, 1⟩ .zwei true = some 29520 ∧
+    verwaltungsdienstzulage ⟨2027, 1, 1⟩ (.eins true) true = some 0 ∧
+    verwaltungsdienstzulage ⟨2027, 1, 1⟩ .anderes true = some 0 ∧
+    verwaltungsdienstzulage ⟨2026, 6, 30⟩ .zwei true = none ∧ verwaltungsdienstzulage ⟨2027, 7, 1⟩ .zwei true = none ∧
+    verwaltungsdienstzulage ⟨2027, 1, 1⟩ .zwei false = none := by decide
+
+/-- Jede weitere Gruppe erhöht die Leitungszulage um 57,80 €. -/
+theorem sbgZu_kp_leitung (s : Datum) (g : Nat) (h : inFassung ⟨2026, 7, 1⟩ s = true) :
+    leitungsZulage s (g + 1) = some (17340 + g * 5780) := by
+  simp [leitungsZulage, h]
+
+theorem sbgZu_kp_beispiele :
+    leitungsZulage ⟨2027, 1, 1⟩ 1 = some 17340 ∧ leitungsZulage ⟨2027, 1, 1⟩ 4 = some 34680 ∧
+    leitungsZulage ⟨2027, 1, 1⟩ 0 = none ∧ leitungsZulage ⟨2026, 6, 30⟩ 2 = none ∧
+    sonderkindergartenZulage ⟨2026, 7, 1⟩ = some 33240 ∧ sonderkindergartenZulage ⟨2027, 7, 1⟩ = none := by decide
+
+/-- Jahrgang und Dienstzeit an den Grenzen. -/
+theorem sbgZu_pensionskasse_grenzen :
+    pensionskassenzusage ⟨2027, 1, 1⟩ ⟨1962, 12, 31⟩ 12 false = some false ∧
+    pensionskassenzusage ⟨2027, 1, 1⟩ ⟨1963, 1, 1⟩ 12 false = some true ∧
+    pensionskassenzusage ⟨2027, 1, 1⟩ ⟨1990, 1, 1⟩ 11 false = some false ∧
+    pensionskassenzusage ⟨2027, 1, 1⟩ ⟨1990, 1, 1⟩ 12 true = some false ∧
+    pensionskassenzusage ⟨2024, 6, 30⟩ ⟨1990, 1, 1⟩ 24 false = none := by decide
+
+theorem sbgZu_beitrag_beispiele :
+    bemessungsgrundlage 300000 0 600000 = 350000 ∧
+    dienstgeberbeitrag ⟨2027, 1, 1⟩ (bemessungsgrundlage 300000 0 600000) = some 3500 ∧
+    dienstgeberbeitrag ⟨2024, 6, 30⟩ (bemessungsgrundlage 300000 0 600000) = none ∧
+    faelligImMonat ⟨2027, 1, 1⟩ 1 = some 13 ∧ faelligImMonat ⟨2027, 1, 1⟩ 12 = some 13 ∧
+    faelligImMonat ⟨2027, 1, 1⟩ 13 = some 13 ∧ faelligImMonat ⟨2027, 1, 1⟩ 14 = some 14 := by decide +kernel
+
+/-- Die Prozentsätze an den Grenzen: Erhöhungen, Sonstige Ärzte, Fachärzteanteil bei Stufe 18 und 19. -/
+theorem sbgZu_saetze_beispiele :
+    satzZ1Mit .oberarzt false false false = 4731 ∧ satzZ1Mit .oberarzt true false false = 5690 ∧
+    satzZ1Mit .oberarzt false true false = 6824 ∧ satzZ1Mit .oberarzt false true true = 4731 ∧
+    satzZ1 .sekundararzt = 1149 ∧ satzZ1 .basisausbildung = 1149 ∧ satzZ2 .inAusbildungFacharzt = 5315 ∧
+    satzFachaerzteanteil true 18 = 6 ∧ satzFachaerzteanteil true 19 = 3 ∧ satzFachaerzteanteil false 1 = 0 ∧
+    spitalsaerztezulage ⟨2027, 1, 1⟩ true false false = some true ∧
+    spitalsaerztezulage ⟨2027, 1, 1⟩ true true false = some false ∧
+    spitalsaerztezulage ⟨2027, 1, 1⟩ true false true = some false ∧
+    spitalsaerztezulage ⟨2027, 1, 1⟩ false false false = some false ∧
+    hoeherePflegedienstzulage ⟨2027, 1, 1⟩ 10 = some false ∧ hoeherePflegedienstzulage ⟨2027, 1, 1⟩ 11 = some true ∧
+    hoeherePflegedienstzulage ⟨2020, 7, 31⟩ 11 = none := by decide +kernel
+
+/-- Ein Facharzt in Stufe 10 mit je 3.000 € Basis: 33,75 % und 47,79 % und 6 %. -/
+theorem sbgZu_betrag_beispiel :
+    zulageBetrag ⟨2027, 1, 1⟩ .facharzt 300000 300000 false false false true 10 = some 262620 ∧
+    zulageBetrag ⟨2027, 7, 1⟩ .facharzt 300000 300000 false false false true 10 = none := by decide +kernel
+
+theorem sbgZu_bestreitung :
+    bestreitungsEnde ⟨2024, 1, 2⟩ = some (.am (Datum.toTag ⟨2027, 1, 4⟩)) ∧ bestreitungsEnde ⟨2020, 7, 31⟩ = none := by
+  decide +kernel
+
+example : leitungsZulage ⟨2027, 2, 1⟩ (2 + 1) = some (17340 + 2 * 5780) := sbgZu_kp_leitung _ _ (by decide)
+
+end AustrianLawLean.SbgLVBG.Zulagen
