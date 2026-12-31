@@ -18,6 +18,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
+`stichtag` ist in diesem Modul der Tag, an dem die Tätigkeit begonnen wurde.
+
 Gelesen: §§ 69 und 69a GebAG, § 2 der Verordnung BGBl. II Nr. 430/2023. Beträge nur für Tätigkeiten ab dem 1. 1. 2024 (`none` davor).
 Die Wertstufen (bis 730 Euro usw.) sind nicht Gegenstand des Zuschlags: Die Anmerkungen des RIS nennen nur die Gebührenbeträge (**Lesart**).
 
@@ -63,19 +65,19 @@ def grund : Fahrzeug → Nat
 def cent : Fahrzeug → Nat
   | kraftrad => 4090 | pkw => 6790 | lkw => 10860 | omnibus => 14950 | anhaenger => 6790 | besondererArt => 16280 | bestandteil => 2760
 
-theorem cent_eq (p : Fahrzeug) : p.cent = mitZuschlag p.grund := by cases p <;> decide
+theorem gebag_tarifkfz_cent_eq (p : Fahrzeug) : p.cent = mitZuschlag p.grund := by cases p <;> decide
 
 end Fahrzeug
 
 /-- **§ 48 Z 1:** Allgemeinzustand, Betriebs- oder Verkehrssicherheit.
 
 @key 10002337/p48/z1 -/
-def zustand (beginn : Tag) (f : Fahrzeug) : Option Nat := ab2024 beginn f.cent
+def zustand (stichtag : Tag) (f : Fahrzeug) : Option Nat := ab2024 stichtag f.cent
 
 /-- **§ 48 Z 2:** Ausmaß und Höhe eines Schadens: die Gebühr der Z 1 und 13,90 Euro Zuschlag.
 
 @key 10002337/p48/t1 -/
-def schaden (beginn : Tag) (f : Fahrzeug) : Option Nat := ab2024 beginn (f.cent + 1390)
+def schaden (stichtag : Tag) (f : Fahrzeug) : Option Nat := ab2024 stichtag (f.cent + 1390)
 
 example : zustand (tagNr 2026 3 1) .pkw = some 6790 ∧ schaden (tagNr 2026 3 1) .pkw = some 8180 ∧ schaden (tagNr 2023 12 31) .pkw = none := by decide
 
@@ -94,10 +96,10 @@ def wertCent (wert : Nat) : Nat :=
   else 40660
 
 /-- **§ 48 Z 3:** Wert eines Fahrzeugs, Bestandteils oder Zubehörs, Kosten oder Beschaffenheit einer Instandsetzung. -/
-def wertGutachten (beginn : Tag) (wert : Nat) : Option Nat := ab2024 beginn (wertCent wert)
+def wertGutachten (stichtag : Tag) (wert : Nat) : Option Nat := ab2024 stichtag (wertCent wert)
 
 /-- **§ 48 Z 4:** Wertminderung: 67,90 Euro. -/
-def wertminderung (beginn : Tag) : Option Nat := ab2024 beginn 6790
+def wertminderung (stichtag : Tag) : Option Nat := ab2024 stichtag 6790
 
 /-- **Mehr Wert, nie weniger Gebühr.** -/
 theorem wert_monoton (a b : Nat) (h : a ≤ b) : wertCent a ≤ wertCent b := by
@@ -118,13 +120,13 @@ das Doppelte. `none` ohne Beteiligten oder bei offener Schwierigkeit.
 
 @key 10002337/p48/z5
 @key 10002337/p48/litd -/
-def unfall (beginn : Tag) (beteiligte : Nat) (besondersSchwierig : Wertung) : Option Nat :=
+def unfall (stichtag : Tag) (beteiligte : Nat) (besondersSchwierig : Wertung) : Option Nat :=
   if beteiligte = 0 then none
   else
     let g := if beteiligte = 1 then 6790 else if beteiligte = 2 then 13560 else 16280
     match besondersSchwierig with
-    | .ja => ab2024 beginn (2 * g)
-    | .nein => ab2024 beginn g
+    | .ja => ab2024 stichtag (2 * g)
+    | .nein => ab2024 stichtag g
     | .offen => none
 
 /-- **Besonders schwierig:** genau das Doppelte. -/

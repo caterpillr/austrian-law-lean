@@ -28,6 +28,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
+`stichtag` ist in diesem Modul der Tag, an dem die Tätigkeit begonnen wurde.
+
 Gelesen: §§ 69 und 69a GebAG, § 2 der Verordnung BGBl. II Nr. 430/2023 (`NOR40259333`). Die Beträge der Verordnung gelten für Tätigkeiten, die
 nach ihrem Inkrafttreten begonnen wurden; für frühere Tätigkeiten liefern die Funktionen `none` bzw. `nichtErfasst`. § 49 gilt in dieser
 Fassung seit 1. 1. 1995, § 47 seit 1. 1. 2002. Frühjahr 2020: Keine Funktion hier rechnet eine Frist.
@@ -48,7 +50,7 @@ Abgefragt am 31. 12. 2026 (`ris.py judikatur "GebAG §47"` und `"GebAG §49"`, J
 ## Befunde
 
 * Stammen Befund und Gutachten von zwei Sachverständigen, kostet das zusammen die Hälfte oder ein Viertel mehr als bei einem
-  (`teilung_teurer`).
+  (`gebag_teilung_teurer`).
 
 ## Nicht modelliert
 
@@ -60,7 +62,7 @@ Abgefragt am 31. 12. 2026 (`ris.py judikatur "GebAG §47"` und `"GebAG §49"`, J
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 47 und 49 GebAG: chemische Untersuchungen, nächstähnliche Leistung, wissenschaftliche Leistung, getrennter Befund | `teilung_teurer`, `tarif_nur_ohne_wissenschaft`
+-- Modultabelle: §§ 47 und 49 GebAG: chemische Untersuchungen, nächstähnliche Leistung, wissenschaftliche Leistung, getrennter Befund | `gebag_teilung_teurer`, `tarif_nur_ohne_wissenschaft`
 
 namespace AustrianLawLean.GebAG.TarifUntersuchung
 
@@ -75,9 +77,9 @@ open AustrianLawLean.GebAG.Sachverstaendige (Verfahrensart inkraftBetraege nachT
 def mitZuschlag (grundCent : Nat) : Nat := (grundCent * 145 + 500) / 1000 * 10
 
 /-- Die Beträge ab 2024 gelten nur für Tätigkeiten, die ab dem 1. 1. 2024 begonnen wurden. -/
-def ab2024 (beginn : Tag) (cent : Nat) : Option Nat := if beginn < inkraftBetraege then none else some cent
+def ab2024 (stichtag : Tag) (cent : Nat) : Option Nat := if stichtag < inkraftBetraege then none else some cent
 
-theorem ab2024_seit (beginn : Tag) (h : inkraftBetraege ≤ beginn) (c : Nat) : ab2024 beginn c = some c := by
+theorem ab2024_seit (stichtag : Tag) (h : inkraftBetraege ≤ stichtag) (c : Nat) : ab2024 stichtag c = some c := by
   simp [ab2024, Nat.not_lt.mpr h]
 
 /-! ## § 34 Abs 2 und § 49 Abs 2: Tarif oder freie Bemessung -/
@@ -101,10 +103,10 @@ Verfahren nicht dazugehört, kommt es auf die Wissenschaftlichkeit nicht an.
 
 @key 10002337/p49/abs2
 @key 10002337/p66 -/
-def bemessung (beginn : Tag) (v : Verfahrensart) (behoerdeAnStrafgericht : Bool) (wissenschaftlich : Wertung) : Bemessung :=
-  if beginn < inkraftBetraege then .nichtErfasst
+def bemessung (stichtag : Tag) (v : Verfahrensart) (behoerdeAnStrafgericht : Bool) (wissenschaftlich : Wertung) : Bemessung :=
+  if stichtag < inkraftBetraege then .nichtErfasst
   else if behoerdeAnStrafgericht && v.strafsache then .nichtAnwendbar
-  else match nachTarif beginn v with
+  else match nachTarif stichtag v with
     | none => .nichtErfasst
     | some false => .freieBemessung
     | some true => match wissenschaftlich with
@@ -173,11 +175,11 @@ def gutachtenViertelcent (gesamtCent : Nat) : Wertung → Option Nat
 /-- **Zwei statt einer:** Zusammen sind es mehr als die Gesamtgebühr, nämlich sechs oder fünf statt vier Viertel.
 
 @key 10002337/p49/abs3/satz1 -/
-theorem teilung_teurer (g : Nat) (hg : 0 < g) (w : Wertung) (a : Nat) (h : gutachtenViertelcent g w = some a) :
+theorem gebag_teilung_teurer (g : Nat) (hg : 0 < g) (w : Wertung) (a : Nat) (h : gutachtenViertelcent g w = some a) :
     4 * g < befundViertelcent g + a := by
   cases w <;> simp [gutachtenViertelcent] at h <;> simp [befundViertelcent] <;> omega
 
-example : 4 * 5760 < befundViertelcent 5760 + 11520 := teilung_teurer 5760 (by decide) .nein 11520 (by decide)
+example : 4 * 5760 < befundViertelcent 5760 + 11520 := gebag_teilung_teurer 5760 (by decide) .nein 11520 (by decide)
 
 example : gutachtenViertelcent 4390 .ja = some 13170 ∧ gutachtenViertelcent 4390 .offen = none ∧ befundViertelcent 4390 = 13170 := by decide
 
@@ -213,7 +215,7 @@ def mitZuschlagFaehig : Chemie → Bool
   | _ => true
 
 /-- Jeder Betrag ab 2024 ist der Betrag von 2007 mit 45 vH Zuschlag. -/
-theorem cent_eq (p : Chemie) : p.cent = AustrianLawLean.GebAG.TarifUntersuchung.mitZuschlag p.grund := by cases p <;> decide
+theorem gebag_tarifuntersuchung_cent_eq (p : Chemie) : p.cent = AustrianLawLean.GebAG.TarifUntersuchung.mitZuschlag p.grund := by cases p <;> decide
 
 end Chemie
 
@@ -238,7 +240,7 @@ sich nach der einfachen Gebühr, nicht nach der Summe mehrerer Untersuchungen).
 @key 10002337/p47/abs1
 @key 10002337/p47/abs2
 @key 10002337/p47/abs3/satz1 -/
-def chemie (beginn : Tag) (l : ChemieLage) : Option Nat :=
+def chemie (stichtag : Tag) (l : ChemieLage) : Option Nat :=
   if l.pharmakologisch then none
   else if l.untersuchungen = 0 then none
   else
@@ -252,7 +254,7 @@ def chemie (beginn : Tag) (l : ChemieLage) : Option Nat :=
     match zahl with
     | none => none
     | some n =>
-      ab2024 beginn (n * l.position.cent + if l.position.mitZuschlagFaehig then l.quantitativeGifte * (l.position.cent / 2) else 0)
+      ab2024 stichtag (n * l.position.cent + if l.position.mitZuschlagFaehig then l.quantitativeGifte * (l.position.cent / 2) else 0)
 
 /-- Eine Blutuntersuchung auf Metallgifte. -/
 def beispielChemie : ChemieLage := ⟨.blutMetall, false, 0, 1, .offen, false⟩
