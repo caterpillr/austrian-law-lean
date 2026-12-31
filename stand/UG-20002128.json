@@ -1680,6 +1680,10 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/UG/Leistungsvereinbarung.lean"
+      ],
+      "historisch": [
+        "NOR40153052",
+        "NOR40175792"
       ]
     },
     {
@@ -1953,6 +1957,9 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/UG/Organisationsrecht.lean"
+      ],
+      "historisch": [
+        "NOR40232330"
       ]
     },
     {
@@ -1994,6 +2001,10 @@
       "dateien": [
         "AustrianLawLean/UG/Rektorat.lean",
         "AustrianLawLean/UG/Zustaendigkeiten.lean"
+      ],
+      "historisch": [
+        "NOR40232319",
+        "NOR40261544"
       ]
     },
     {
@@ -2047,6 +2058,9 @@
       "dateien": [
         "AustrianLawLean/UG/Senat.lean",
         "AustrianLawLean/UG/Zustaendigkeiten.lean"
+      ],
+      "historisch": [
+        "NOR40261545"
       ]
     },
     {

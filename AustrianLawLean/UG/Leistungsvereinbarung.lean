@@ -44,7 +44,7 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-**Geltung:** § 13 Abs 7a seit 2025 (§ 143 Abs 104 Z 1) und § 13b seit 2024 (§ 143 Abs 95 Z 1); ihre Fristen rechnen erst ab der Periode 2025 bis 2027. Die übrigen Fristen sind ohne Tag gerechnet.
+**Geltung:** § 13 Abs 7a seit 2025 (§ 143 Abs 104 Z 1) und § 13b seit 2024 (§ 143 Abs 95 Z 1); ihre Fristen rechnen erst ab der Periode 2025 bis 2027. Die übrigen Fristen sind ohne Tag gerechnet und geben die heutige Fassung wieder; ältere Fassungen sind nicht verglichen.
 
 ## Rechtsprechung
 
@@ -55,11 +55,19 @@ Gesucht im RIS am 31. Dezember 2026, Justiz (`UG 2002 §N`), Verwaltungsgerichts
 
 ## Spannungen
 
-Keine belegte Spannung.
+### § 13 Abs 10 UG: Die konsolidierte Fassung nennt den Verwaltungsgerichtshof, die Novelle das Bundesverwaltungsgericht
+**Art:** Novelle
+
+**Wortlaut:** § 13 Abs 10 Satz 2 in der heutigen Fassung (`NOR40269920`): „… vor dem Verwaltungsgerichtshof Beschwerde zu führen.“ Ebenso seit der Fassung ab 1. Jänner 2016 (`NOR40175792`).
+
+**Novelle:** BGBl I 79/2013 Art I Z 1: „… in § 13 Abs. 9 und 10, § 43 Abs. 7 und § 45 Abs. 7 wird jeweils das Wort „Verwaltungsgerichtshof“ durch das Wort „Bundesverwaltungsgericht“ ersetzt“ (in Kraft 1. Jänner 2014, § 143 Abs 35). Die Fassung ab 1. Jänner 2014 (`NOR40153052`) nennt in Abs 10 das Bundesverwaltungsgericht. Eine spätere Änderungsanordnung zu § 13 Abs 10 wurde in den gesichteten Novellen (bis BGBl I 133/2026 nicht erschöpfend) nicht gefunden. Abs 9 Satz 3 nennt heute das Bundesverwaltungsgericht; über Beschwerden gegen Bescheide erkennen seit 2014 die Verwaltungsgerichte (Art 130 Abs 1 Z 1 B-VG), der Verwaltungsgerichtshof über Revisionen (Art 133 Abs 1 B-VG).
+
+**Modell:** `UG.Leistungsvereinbarung.beschwerdeGericht .verpflichtungen = .offen`.
 
 ## Befunde
 
-* **Kommt keine Leistungsvereinbarung zustande, gilt die alte vorläufig weiter (`uni_schlichtung`).**
+* **Kommt die neue Leistungsvereinbarung nicht rechtzeitig zustande, gilt die alte vorläufig weiter (`uni_schlichtung`).**
+* **Welches Gericht gegen die Feststellung der Verpflichtungen angerufen wird, rechnet das Modell nicht (`beschwerdeGericht .verpflichtungen = .offen`).**
 
 ## Annahmen
 
@@ -80,7 +88,7 @@ Keine belegte Spannung.
 * @nicht-modelliert 20002128/p13/abs7a/satz3: Zuständigkeit und Information (Organisation).
 * @nicht-modelliert 20002128/p13/abs7a/satz4: Verordnung zur Gestaltung.
 * @nicht-modelliert 20002128/p13/abs8/satz3: Wirkung des Bescheids; `vorherigeGiltWeiter` rechnet die Zeit davor und danach.
-* @nicht-modelliert 20002128/p13/abs10/satz1: Feststellung der Verpflichtungen auf Antrag oder von Amts wegen; `beschwerdeGericht` rechnet den Rechtsschutz.
+* @nicht-modelliert 20002128/p13/abs10/satz1: Feststellung der Verpflichtungen auf Antrag oder von Amts wegen; den Rechtsschutz siehe `beschwerdeGericht` und die Spannung.
 * @nicht-modelliert 20002128/p13a/abs1: Errichtung der Kommission.
 * @nicht-modelliert 20002128/p13a/abs2/satz3: Wiederbestellung ohne Grenze zulässig.
 * @nicht-modelliert 20002128/p13a/abs4/satz1: Anwendung des AVG (Verweis).
@@ -107,7 +115,7 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
 
-/-- § 13 Abs 7a ist in der heutigen Fassung seit dem Budgetbegleitgesetz 2025 (§ 143 Abs 104 Z 1) in Kraft. -/
+/-- § 13 Abs 7a ist in der heutigen Fassung seit BGBl I 28/2025 (§ 143 Abs 104 Z 1) in Kraft. -/
 def planungsuebersichtAb : Nat := 2025
 
 /-- § 13b in der heutigen Fassung seit 1. Mai 2024 (§ 143 Abs 95 Z 1); die Frist rechnet ab der Periode 2025 bis 2027. -/
@@ -117,13 +125,20 @@ def abPeriodeEntwicklungsplan : Nat := 2025
     * @key 20002128/p13/abs1/satz2 -/
 def periodenEnde (beginnJahr : Nat) : Datum := ⟨beginnJahr + 2, 12, 31⟩
 
-/-- § 13 Abs 3: Abänderung bei gravierenden Veränderungen der Rahmenbedingungen einvernehmlich; ohne Einvernehmen entscheidet
-    die Schlichtungskommission, wenn eine gravierende Veränderung vorliegt.
+/-- § 13 Abs 3 Satz 1 und 2: Kommt es zu keiner einvernehmlichen Abänderung, kann die Schlichtungskommission angerufen
+    werden. `anlass`: gravierende Veränderung der Rahmenbedingungen oder besonderes Finanzierungserfordernis (Satz 1). Ohne
+    festgestellten Anlass `offen`.
     * @key 20002128/p13/abs3/satz1
-    * @key 20002128/p13/abs3/satz2
+    * @key 20002128/p13/abs3/satz2 -/
+def schlichtungAnrufbar (anlass : Wertung) (einvernehmen : Bool) : Wertung :=
+  if einvernehmen then .nein else if anlass == .ja then .ja else .offen
+
+/-- § 13 Abs 3 Satz 3: Liegt eine gravierende Veränderung vor, hat die angerufene Kommission eine abgeänderte
+    Leistungsvereinbarung zu erlassen. Ohne Anrufung und ohne festgestellte gravierende Veränderung sagt Satz 3 nichts
+    (`offen`).
     * @key 20002128/p13/abs3/satz3 -/
-def schlichtungAenderung (gravierend : Wertung) (einvernehmen : Bool) : Wertung :=
-  if einvernehmen then .nein else gravierend
+def schlichtungErlassungspflicht (gravierend : Wertung) (angerufen einvernehmen : Bool) : Wertung :=
+  if einvernehmen then .nein else if angerufen && gravierend == .ja then .ja else .offen
 
 /-- § 13 Abs 6 Satz 1 und § 16 Abs 4 Satz 1: Das Rektorat legt Wissensbilanz und Rechnungsabschluss dem Universitätsrat bis
     30. April vor. `jahr`: das abgelaufene Kalender- oder Rechnungsjahr.
@@ -167,22 +182,30 @@ def planungsuebersichtRechtzeitig (periodenBeginn : Nat) (tag : Datum) : Wertung
   else rechtzeitigMitOderOhneVerschiebung ⟨periodenBeginn + 1, 12, 31⟩ tag
 
 /-- § 13 Abs 8 Satz 1: Kommt die Leistungsvereinbarung nicht rechtzeitig zustande, bestimmt die Schlichtungskommission den
-    Inhalt durch Bescheid auf Antrag des Ministeriums oder der Universität. `ohne Antrag` trägt der Satz nichts.
+    Inhalt auf Antrag durch Bescheid. `periodenBeginn`: erstes Jahr der laufenden Periode, an deren Ende die Verhandlungen
+    abzuschließen sind (Abs 7 Satz 3); solange diese Frist läuft, `nein`. Ohne Antrag sagt der Satz nichts (`offen`).
     * @key 20002128/p13/abs8/satz1 -/
-def schlichtungOhneEinigung (zustandeGekommen antrag : Bool) : Wertung :=
-  if !zustandeGekommen && antrag then .ja else if zustandeGekommen then .nein else .offen
+def schlichtungOhneEinigung (zustandeGekommen antrag : Bool) (periodenBeginn : Nat) (tag : Datum) : Wertung :=
+  if zustandeGekommen then .nein
+  else match verhandlungRechtzeitig periodenBeginn tag with
+    | .ja => .nein
+    | .offen => .offen
+    | .nein => if antrag then .ja else .offen
 
-/-- § 13 Abs 8 Satz 2 bis 4: Bis zur Rechtskraft des Bescheids gilt die alte Leistungsvereinbarung vorläufig weiter; der
-    Bescheid ersetzt die Vereinbarung und tritt mit einer späteren Einigung außer Kraft.
+/-- § 13 Abs 8 Satz 2 bis 4: Kommt die neue Vereinbarung nicht rechtzeitig zustande, gilt die alte bis zur Rechtskraft des
+    Bescheids vorläufig weiter; mit einer späteren Einigung gilt diese. `periodenBeginnAlt`: erstes Jahr der alten Periode.
+    Bis zu deren Ende gilt die alte Vereinbarung von selbst (nicht „vorläufig“, `offen`). `einigung`: Tag des Abschlusses
+    der neuen Vereinbarung.
     * @key 20002128/p13/abs8/satz2
     * @key 20002128/p13/abs8/satz4 -/
-def vorherigeGiltWeiter (bescheidRechtskraft : Option Datum) (einigung : Option Datum) (tag : Datum) : Wertung :=
-  if (match einigung with | some e => e.le tag | none => false) then .nein
+def vorherigeGiltWeiter (periodenBeginnAlt : Nat) (bescheidRechtskraft einigung : Option Datum) (tag : Datum) : Wertung :=
+  if tag.le (periodenEnde periodenBeginnAlt) then .offen
+  else if (match einigung with | some e => e.le tag | none => false) then .nein
   else match bescheidRechtskraft with
     | none => .ja
     | some r => ofBool (tag.lt r)
 
-/-- § 13 Abs 9 und 10: Welche Art Bescheid; § 13 Abs 9 führt zum Bundesverwaltungsgericht, Abs 10 zum Verwaltungsgerichtshof. -/
+/-- § 13 Abs 9 und 10: Welche Art Bescheid. -/
 inductive Feststellung where
   /-- Gültigkeit der Vereinbarung. -/
   | gueltigkeit
@@ -194,17 +217,19 @@ inductive Feststellung where
 
 inductive Gericht where
   | bundesverwaltungsgericht
-  | verwaltungsgerichtshof
+  | offen
   deriving DecidableEq, Repr
 
 /-- § 13 Abs 9 Satz 3 und Abs 10 Satz 2, § 13a Abs 6 Satz 3: das Gericht, bei dem die Universität Beschwerde führt (bei der
-    Schlichtung beide Parteien).
+    Schlichtung beide Parteien). Für die Verpflichtungen (Abs 10) nennt die konsolidierte Fassung den
+    Verwaltungsgerichtshof, obwohl BGBl I 79/2013 das Bundesverwaltungsgericht eingesetzt hat und seit 2014 über
+    Bescheidbeschwerden die Verwaltungsgerichte erkennen (Art 130 Abs 1 Z 1 B-VG); deshalb `offen`, siehe Spannungen.
     * @key 20002128/p13/abs9/satz3
     * @key 20002128/p13/abs10/satz2
     * @key 20002128/p13a/abs6/satz3 -/
 def beschwerdeGericht : Feststellung → Gericht
   | .gueltigkeit | .schlichtung => .bundesverwaltungsgericht
-  | .verpflichtungen => .verwaltungsgerichtshof
+  | .verpflichtungen => .offen
 
 /-- § 13 Abs 9 Satz 1 und 2: Feststellung der Gültigkeit von Amts wegen oder auf Antrag der Universität, nicht für
     Vereinbarungen, die durch Bescheid der Schlichtungskommission entstanden sind.
@@ -275,13 +300,21 @@ theorem uni_lv_fristen :
 
 /-- **Schlichtung und Rechtsschutz.** -/
 theorem uni_schlichtung :
-    schlichtungAenderung .ja false = .ja ∧ schlichtungAenderung .nein false = .nein ∧ schlichtungAenderung .offen false = .offen ∧
-    schlichtungAenderung .ja true = .nein ∧ schlichtungOhneEinigung false true = .ja ∧ schlichtungOhneEinigung true true = .nein ∧
-    schlichtungOhneEinigung false false = .offen ∧
-    vorherigeGiltWeiter none none ⟨2028, 1, 1⟩ = .ja ∧ vorherigeGiltWeiter (some ⟨2028, 6, 1⟩) none ⟨2028, 5, 31⟩ = .ja ∧
-    vorherigeGiltWeiter (some ⟨2028, 6, 1⟩) none ⟨2028, 6, 1⟩ = .nein ∧ vorherigeGiltWeiter none (some ⟨2028, 6, 1⟩) ⟨2028, 6, 1⟩ = .nein ∧
-    vorherigeGiltWeiter none (some ⟨2028, 6, 1⟩) ⟨2028, 5, 31⟩ = .ja ∧
-    beschwerdeGericht .gueltigkeit = .bundesverwaltungsgericht ∧ beschwerdeGericht .verpflichtungen = .verwaltungsgerichtshof ∧
+    schlichtungAnrufbar .ja false = .ja ∧ schlichtungAnrufbar .nein false = .offen ∧ schlichtungAnrufbar .offen false = .offen ∧
+    schlichtungAnrufbar .ja true = .nein ∧
+    schlichtungErlassungspflicht .ja true false = .ja ∧ schlichtungErlassungspflicht .nein true false = .offen ∧
+    schlichtungErlassungspflicht .offen true false = .offen ∧ schlichtungErlassungspflicht .ja false false = .offen ∧
+    schlichtungErlassungspflicht .ja true true = .nein ∧
+    schlichtungOhneEinigung false true 2025 ⟨2028, 1, 4⟩ = .ja ∧ schlichtungOhneEinigung false true 2025 ⟨2027, 12, 31⟩ = .nein ∧
+    schlichtungOhneEinigung false true 2026 ⟨2029, 1, 2⟩ = .offen ∧ schlichtungOhneEinigung false false 2025 ⟨2028, 1, 4⟩ = .offen ∧
+    schlichtungOhneEinigung true true 2025 ⟨2028, 1, 4⟩ = .nein ∧
+    vorherigeGiltWeiter 2025 none none ⟨2028, 1, 1⟩ = .ja ∧ vorherigeGiltWeiter 2025 none none ⟨2027, 12, 31⟩ = .offen ∧
+    vorherigeGiltWeiter 2025 (some ⟨2028, 6, 1⟩) none ⟨2028, 5, 31⟩ = .ja ∧
+    vorherigeGiltWeiter 2025 (some ⟨2028, 6, 1⟩) none ⟨2028, 6, 1⟩ = .nein ∧
+    vorherigeGiltWeiter 2025 none (some ⟨2028, 6, 1⟩) ⟨2028, 6, 1⟩ = .nein ∧
+    vorherigeGiltWeiter 2025 none (some ⟨2028, 6, 1⟩) ⟨2028, 5, 31⟩ = .ja ∧
+    vorherigeGiltWeiter 2025 none (some ⟨2027, 11, 1⟩) ⟨2028, 1, 1⟩ = .nein ∧
+    beschwerdeGericht .gueltigkeit = .bundesverwaltungsgericht ∧ beschwerdeGericht .verpflichtungen = .offen ∧
     beschwerdeGericht .schlichtung = .bundesverwaltungsgericht ∧
     gueltigkeitsfeststellungZulaessig true = .nein ∧ gueltigkeitsfeststellungZulaessig false = .ja := by decide +kernel
 

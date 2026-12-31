@@ -48,9 +48,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Gesucht im RIS am 31. Dezember 2026, Justiz (`UG 2002 §N`), Verwaltungsgerichtshof und Verfassungsgerichtshof (`UniversitätsG 2002 §N`). Gelesen sind Rechtssätze, nicht die Volltexte. VwGH § 19 sechs Treffer, § 20b einer (nicht gelesen), §§ 20c und 20d keine.
+Gesucht im RIS am 31. Dezember 2026, Justiz (`UG 2002 §N`), Verwaltungsgerichtshof und Verfassungsgerichtshof (`UniversitätsG 2002 §N`). Von VfGH B803/2013 sind Leitsatz und Spruch im Volltext angesehen, sonst Rechtssätze. VwGH § 19 sechs Treffer, § 20b einer (nicht gelesen), §§ 20c und 20d keine.
 
 * **VfGH G 359/02** (23. Jänner 2004): Antrag von Abgeordneten gegen Teile des UG, teils unzulässig; betrifft die Organisation insgesamt. Keine Funktion stützt sich darauf.
+* **VfGH B803/2013** (12. März 2014, `ECLI:AT:VFGH:2014:B803.2013`, zu § 25 Abs 4a idF BGBl I 2009/81, damals 40 vH): Die Nichtzulassung eines Wahlvorschlags ohne Frauen für den Senat verletzt keine verfassungsgesetzlich gewährleisteten Rechte; keine Bedenken gegen die Quotenregelung angesichts der Unterrepräsentanz von Frauen und der „Öffnungsklausel“ (Verzicht des Arbeitskreises auf die Einrede). Die heutige Quote (§ 20a, 50 vH) war nicht Gegenstand.
 * VwGH § 20: acht Treffer, § 20a: keiner; die Treffer zu § 20 sind nicht gelesen.
 
 ## Spannungen
@@ -65,14 +66,15 @@ Keine belegte Spannung.
 ## Annahmen
 
 * „Einfache Mehrheit“ und „Zweidrittelmehrheit“: Ob Enthaltungen als abgegebene Stimmen zählen, sagt das Gesetz nicht; wo die Lesarten auseinandergehen, offen.
-* Wahlen, Anwesenheit und Unterlagen sind Eingaben.
+* Wahlen, Anwesenheit und Unterlagen sind Eingaben. Ein Quorum rechnet `Abstimmung.beschluss` mit der Hälfte der Mitglieder (§ 21 Abs 12, § 25 Abs 6).
+* § 20a Abs 4 Satz 3 wird als Fiktion auch für `frauenanteilGewahrt` angewendet: ohne Einrede gilt der gewählte Senat als richtig zusammengesetzt.
 
 ## Nicht modelliert
 
 * @nicht-modelliert 20002128/p19/abs2: Inhalt der Satzung (Aufzählung der Regelungsgegenstände), ohne eigene Rechtsfolge für den Einzelnen.
 * @nicht-modelliert 20002128/p19/abs2b: Ermächtigung zu Fremdsprachenregeln in der Satzung.
 * @nicht-modelliert 20002128/p20/abs3/satz1: Weisungsfreiheit ohne eigene Rechtsfolge.
-* @nicht-modelliert 20002128/p20/abs3/satz2: Wahl des Vorsitzes (Organisation); die Mehrheit rechnet `einfacheMehrheit`.
+* @nicht-modelliert 20002128/p20/abs3/satz2: Wahl des Vorsitzes (Organisation); die Mehrheit rechnet `einfacheMehrheit`, das Quorum rechnen die Organmodule.
 * @nicht-modelliert 20002128/p20/abs3a/satz2: Inhalt der Geschäftsordnung.
 * @nicht-modelliert 20002128/p20/abs3a/satz4: Rahmenbedingungen in der Satzung.
 * @nicht-modelliert 20002128/p20/abs4/satz2: Zielvorgabe für den Zuschnitt der Einheiten.
@@ -135,12 +137,35 @@ def mehrheitAller (ja mitglieder : Nat) : Bool := decide (mitglieder < 2 * ja �
 /-- Zweidrittel aller Mitglieder. -/
 def zweidrittelAller (ja mitglieder : Nat) : Bool := decide (0 < mitglieder ∧ 2 * mitglieder ≤ 3 * ja ∧ ja ≤ mitglieder)
 
-/-- § 19 Abs 1: Die Satzung beschließt und ändert der Senat auf Vorschlag des Rektorats mit einfacher Mehrheit.
-    `nein` ohne Vorschlag des Rektorats.
+/-- Eine Abstimmung in einem Kollegialorgan: festgelegte Mitgliederzahl, Anwesende und abgegebene Stimmen. -/
+structure Abstimmung where
+  mitglieder : Nat
+  anwesend : Nat
+  stimmen : Stimmen
+  deriving DecidableEq, Repr
+
+/-- § 21 Abs 12 und § 25 Abs 6: beschlussfähig mit wenigstens der Hälfte der Mitglieder. -/
+def quorumErreicht (mitglieder anwesend : Nat) : Bool := decide (mitglieder ≤ 2 * anwesend)
+
+/-- Ein Beschluss mit Quorum: ohne Beschlussfähigkeit `nein`; mehr Anwesende als Mitglieder oder mehr Stimmen als Anwesende
+    sind unmöglich (`offen`). -/
+def Abstimmung.beschluss (a : Abstimmung) (mehrheit : Stimmen → Wertung) : Wertung :=
+  if decide (a.mitglieder < a.anwesend) then .offen
+  else if !quorumErreicht a.mitglieder a.anwesend then .nein
+  else if decide (a.stimmen.ja + a.stimmen.nein + a.stimmen.enthaltung ≤ a.anwesend) then mehrheit a.stimmen else .offen
+
+/-- Einfache Mehrheit mit Quorum. -/
+def Abstimmung.einfach (a : Abstimmung) : Wertung := a.beschluss einfacheMehrheit
+
+/-- Zweidrittelmehrheit mit Quorum. -/
+def Abstimmung.zweidrittel (a : Abstimmung) : Wertung := a.beschluss zweidrittelMehrheit
+
+/-- § 19 Abs 1: Die Satzung beschließt und ändert der Senat auf Vorschlag des Rektorats mit einfacher Mehrheit, wenn er
+    beschlussfähig ist (§ 25 Abs 6). `nein` ohne Vorschlag des Rektorats.
     * @key 20002128/p19/abs1/satz1
     * @key 20002128/p19/abs1/satz2 -/
-def satzungBeschlossen (vorschlagRektorat : Bool) (senat : Stimmen) : Wertung :=
-  if vorschlagRektorat then einfacheMehrheit senat else .nein
+def satzungBeschlossen (vorschlagRektorat : Bool) (senat : Abstimmung) : Wertung :=
+  if vorschlagRektorat then senat.einfach else .nein
 
 /-- § 19 Abs 3: Wahlen sind geheim, das Wahlrecht wird persönlich und unmittelbar ausgeübt. Fehlt eines, ist die Wahl nicht
     so durchgeführt; alle drei belegen noch keine Gültigkeit.
@@ -204,14 +229,14 @@ def Abberufungsgrund.liegtVor (g : Abberufungsgrund) : Wertung :=
   oder g.pflichtverletzung (oder (ofBool g.verurteilung) (oder g.gesundheit g.vertrauensverlust))
 
 /-- § 20 Abs 5a: Die Leitung einer Organisationseinheit mit Forschungs- und Lehraufgaben (ebenso der interuniversitären und
-    interhochschulischen, § 20c Abs 4, § 20d Abs 3) kann aus diesen Gründen abberufen werden. Ohne Grund trägt die
-    Bestimmung die Abberufung nicht (`offen`).
+    interhochschulischen, § 20c Abs 4, § 20d Abs 3) kann aus diesen Gründen abberufen werden. Ohne Grund `offen`, nicht
+    `nein`: ‚kann … wegen … abberufen werden‘ sagt nicht ausdrücklich ‚nur‘.
     * @key 20002128/p20/abs5a
     * @key 20002128/p20c/abs4
     * @key 20002128/p20d/abs3 -/
 def leitungAbberufbar (g : Abberufungsgrund) : Wertung := if g.liegtVor == .ja then .ja else .offen
 
-/-- § 20 Abs 5 Satz 1 und § 20c Abs 2 und 3: Bestellt wird nur, wer ein aufrechtes Arbeitsverhältnis oder ein zugewiesenes
+/-- § 20 Abs 5 Satz 1 und § 20c Abs 2: Bestellt wird nur, wer ein aufrechtes Arbeitsverhältnis oder ein zugewiesenes
     Dienstverhältnis zum Bund hat und entsprechend qualifiziert ist. Fehlt eines, `nein`; alles erfüllt ist noch keine
     Bestellung (`offen`).
     * @key 20002128/p20/abs5/satz1
@@ -219,8 +244,8 @@ def leitungAbberufbar (g : Abberufungsgrund) : Wertung := if g.liegtVor == .ja t
 def leitungBestellbar (verhaeltnisZurUniversitaet : Bool) (qualifiziert : Wertung) : Wertung :=
   if !verhaeltnisZurUniversitaet || qualifiziert == .nein then .nein else .offen
 
-/-- § 20c Abs 2 und § 20d Abs 2: Die Leitung wird für vier Jahre bestellt; die Funktion beginnt mit dem Tag der Bestellung.
-    Ergebnis: letzter Tag.
+/-- § 20c Abs 2 und § 20d Abs 2: Die Leitung wird für vier Jahre bestellt. Wann die vier Jahre beginnen, sagt der Text nicht:
+    `beginn` ist Eingabe. Ergebnis (Lesart): der Tag vor dem vierten Jahrestag.
     * @key 20002128/p20d/abs2 -/
 def interLeitungEnde (beginn : Datum) : Datum := (beginn.plusJahre 4).vortag
 
@@ -235,15 +260,26 @@ def interhochschulischWirksam (genehmigtUniversitaetsrat : Bool) : Wertung := if
 /-- § 20a Abs 2: Mindestzahl der Frauen; bei ungerader Mitgliederzahl wird sie um eines reduziert, dann die Hälfte. -/
 def frauenMindestzahl (mitglieder : Nat) : Nat := mitglieder / 2
 
-/-- § 20a Abs 1 und 2: Genügt das Kollegialorgan dem Frauenanteil? Prüfungskommissionen sind ausgenommen (`ja`: nichts zu
-    erfüllen).
+/-- Für welches Kollegialorgan der Frauenanteil gefragt ist. Beim Senat zählt, ob der Arbeitskreis eine Einrede erhoben hat
+    (§ 20a Abs 4 Satz 3). -/
+inductive Gremium where
+  | pruefungskommission
+  | senat (einredeErhoben : Bool)
+  | sonstiges
+  deriving DecidableEq, Repr
+
+/-- § 20a Abs 1, 2 und 4 Satz 3: Genügt das Kollegialorgan dem Frauenanteil? Prüfungskommissionen sind ausgenommen (`ja`:
+    nichts zu erfüllen). Der aufgrund der Wahlvorschläge gewählte Senat gilt ohne Einrede als richtig zusammengesetzt (`ja`).
+    Ohne Mitglieder oder mit mehr Frauen als Mitgliedern `offen`.
     * @key 20002128/p20a/abs1/satz1
     * @key 20002128/p20a/abs1/satz2
     * @key 20002128/p20a/abs2/satz1
     * @key 20002128/p20a/abs2/satz2 -/
-def frauenanteilGewahrt (pruefungskommission : Bool) (mitglieder frauen : Nat) : Wertung :=
-  if decide (mitglieder < frauen) then .offen
-  else ofBool (pruefungskommission || decide (frauenMindestzahl mitglieder ≤ frauen))
+def frauenanteilGewahrt (g : Gremium) (mitglieder frauen : Nat) : Wertung :=
+  if mitglieder == 0 || decide (mitglieder < frauen) then .offen
+  else match g with
+    | .pruefungskommission | .senat false => .ja
+    | _ => ofBool (decide (frauenMindestzahl mitglieder ≤ frauen))
 
 /-- § 20a Abs 4 Satz 1 und 2: Auf jeder Liste (auch der Ersatzmitglieder) sind mindestens 50 vH Frauen an wählbarer Stelle zu
     reihen, gerechnet wie bei Abs 2. Welche Plätze wählbar sind, bestimmt die Wahlordnung (Eingabe).
@@ -281,9 +317,14 @@ theorem uni_mehrheiten :
     zweidrittelAller 0 0 = false ∧ zweidrittelMehrheit ⟨1, 0, 0⟩ = .ja ∧ mehrheitAller 3 3 = true ∧
     zweidrittelAller 1 1 = true ∧ zweidrittelAller 3 3 = true := by decide
 
-/-- **Satzung, Wahlen und Gremien.** -/
+/-- **Satzung, Wahlen und Gremien:** ohne Beschlussfähigkeit kein Beschluss. -/
 theorem uni_satzung_wahlen :
-    satzungBeschlossen true ⟨10, 8, 0⟩ = .ja ∧ satzungBeschlossen false ⟨18, 0, 0⟩ = .nein ∧ satzungBeschlossen true ⟨8, 10, 0⟩ = .nein ∧
+    satzungBeschlossen true ⟨18, 18, ⟨10, 8, 0⟩⟩ = .ja ∧ satzungBeschlossen false ⟨18, 18, ⟨18, 0, 0⟩⟩ = .nein ∧
+    satzungBeschlossen true ⟨18, 18, ⟨8, 10, 0⟩⟩ = .nein ∧ satzungBeschlossen true ⟨18, 8, ⟨8, 0, 0⟩⟩ = .nein ∧
+    satzungBeschlossen true ⟨18, 9, ⟨5, 4, 0⟩⟩ = .ja ∧ satzungBeschlossen true ⟨18, 9, ⟨10, 0, 0⟩⟩ = .offen ∧
+    satzungBeschlossen true ⟨18, 19, ⟨10, 0, 0⟩⟩ = .offen ∧ (Abstimmung.zweidrittel ⟨18, 18, ⟨12, 6, 0⟩⟩) = .ja ∧
+    (Abstimmung.zweidrittel ⟨18, 18, ⟨10, 8, 0⟩⟩) = .nein ∧ satzungBeschlossen true ⟨18, 9, ⟨6, 3, 1⟩⟩ = .offen ∧
+    quorumErreicht 7 4 = true ∧ quorumErreicht 7 3 = false ∧ quorumErreicht 6 3 = true ∧
     wahlOrdnungsgemaess true true true = .offen ∧ wahlOrdnungsgemaess false true true = .nein ∧
     wahlOrdnungsgemaess true false true = .nein ∧ wahlOrdnungsgemaess true true false = .nein ∧
     nachfristSetzer true = .bundesministerium ∧ nachfristSetzer false = .universitaetsrat ∧
@@ -310,11 +351,20 @@ theorem uni_leitungen :
 
 /-- **Frauenanteil:** bei neun Mitgliedern genügen vier, bei zehn braucht es fünf. -/
 theorem uni_frauenanteil :
-    frauenanteilGewahrt false 9 4 = .ja ∧ frauenanteilGewahrt false 9 3 = .nein ∧ frauenanteilGewahrt false 10 5 = .ja ∧
-    frauenanteilGewahrt false 10 4 = .nein ∧ frauenanteilGewahrt true 9 0 = .ja ∧ frauenanteilGewahrt false 3 4 = .offen ∧
-    frauenanteilGewahrt false 3 3 = .ja ∧ wahlvorschlagGenuegt 7 3 = .ja ∧ wahlvorschlagGenuegt 7 2 = .nein ∧
+    frauenanteilGewahrt .sonstiges 9 4 = .ja ∧ frauenanteilGewahrt .sonstiges 9 3 = .nein ∧ frauenanteilGewahrt .sonstiges 10 5 = .ja ∧
+    frauenanteilGewahrt .sonstiges 10 4 = .nein ∧ frauenanteilGewahrt .pruefungskommission 9 0 = .ja ∧
+    frauenanteilGewahrt .sonstiges 3 4 = .offen ∧ frauenanteilGewahrt .sonstiges 3 3 = .ja ∧ frauenanteilGewahrt .sonstiges 0 0 = .offen ∧
+    frauenanteilGewahrt .sonstiges 1 0 = .ja ∧ frauenanteilGewahrt (.senat false) 18 0 = .ja ∧
+    frauenanteilGewahrt (.senat true) 18 8 = .nein ∧ frauenanteilGewahrt (.senat true) 18 9 = .ja ∧
+    wahlvorschlagGenuegt 7 3 = .ja ∧ wahlvorschlagGenuegt 7 2 = .nein ∧
     wahlvorschlagGenuegt 2 3 = .offen ∧ wahlvorschlagGenuegt 2 2 = .ja ∧
     senatGiltRichtig false = .ja ∧ senatGiltRichtig true = .offen := by decide
+
+/-- **Senat ohne Einrede:** Was `senatGiltRichtig` sagt, sagt auch `frauenanteilGewahrt`. -/
+theorem uni_senat_frauenanteil_einig (mitglieder frauen : Nat) (h0 : mitglieder ≠ 0) (h : frauen ≤ mitglieder) :
+    frauenanteilGewahrt (.senat false) mitglieder frauen = senatGiltRichtig false := by
+  have h1 : ¬ mitglieder < frauen := by omega
+  simp [frauenanteilGewahrt, senatGiltRichtig, h0, h1]
 
 /-- **Frauenförderungsplan:** sechs Monate für den Senat, Abweichen nur mit Begründung. -/
 theorem uni_frauenplan :

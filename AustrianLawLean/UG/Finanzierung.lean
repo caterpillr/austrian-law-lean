@@ -28,11 +28,10 @@ Zitate:
   * § 12a Abs 2 Z 2 lit b Satz 3: „Jede Universität gemäß § 6 Abs. 1 Z 16 bis 21 erhält jenen Anteil aus diesem Betrag, der ihrem Anteil am Indikatorwert aller Universitäten gemäß § 6 Abs. 1 Z 16 bis 21 entspricht.“
   * § 12a Abs 3 Satz 3: „Eine allfällige Reduktion des Globalbudgets einer Universität beträgt im ersten Jahr der dreijährigen Leistungsvereinbarungsperiode höchstens 2 vH, im zweiten Jahr höchstens 4 vH und im dritten Jahr höchstens 6 vH eines Drittels des für die vorangegangene dreijährige Periode festgesetzten Globalbudgets.“
   * § 12a Abs 4 Satz 1: „Zur Sicherstellung der Umsetzung der Maßnahmen zur sozialen Dimension in der Lehre sowie zur Einbeziehung von unterrepräsentierten Gruppen in die Hochschulbildung gemäß § 13 Abs. 2 Z 1 lit. g kann die Bundesministerin oder der Bundesminister bis zu 0,5 vH des Globalbudgets einbehalten.“
-  * § 12a Abs 4 Satz 2: „Der einbehaltene Betrag wird bei Nachweis der Umsetzung der in der Leistungsvereinbarung vereinbarten Maßnahmen ausbezahlt.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-**Geltung:** Ab der Leistungsvereinbarungsperiode 2019 bis 2021 (§ 143 Abs 49 Satz 2); die Frist nach § 12 Abs 2 rechnet nur für solche Perioden. § 143 Abs 102 und 108 verlangen eine neue Festsetzung für die Periode 2025 bis 2027; das ist nicht gerechnet.
+**Geltung:** Ab der Leistungsvereinbarungsperiode 2019 bis 2021 (§ 143 Abs 49 Satz 2); die Frist nach § 12 Abs 2 rechnet nur für solche Perioden. § 143 Abs 102 und 108 verlangen eine neue Festsetzung für die Periode 2025 bis 2027; das ist nicht gerechnet. Die übrigen Sätze geben die heutige Fassung wieder.
 
 ## Rechtsprechung
 
@@ -51,7 +50,7 @@ Keine belegte Spannung.
 ## Annahmen
 
 * Verordnungen nach §§ 12 und 12a (Universitätsfinanzierungsverordnung, BGBl II 2018/202, § 2 in der Fassung `NOR40264886`: Indikatoren und Gewichte) sind nicht gerechnet; Anteile und Beträge sind Eingaben.
-* Geld in Cent; die Indikatorwerte sind Eingaben.
+* Geld in Cent; die Indikatorwerte sind Eingaben. Wie gerundet wird, sagt der Text nicht (`indikatoranteilCent` gibt die Spanne).
 * § 12 Abs 3: ‚Anteil von jeweils bis zu 2 vH‘ ist als Anteil der abgebenden Säule gelesen.
 
 ## Nicht modelliert
@@ -143,22 +142,23 @@ def einbehaltBundImRahmen (gesamtCent einbehaltCent : Nat) : Bool := decide (50 
 def einbehaltAusgeschoepft (einbehaltCent ausgezahltCent : Nat) : Wertung := if decide (ausgezahltCent < einbehaltCent) then .nein else .ja
 
 /-- § 12a Abs 2 Z 1 lit b Satz 2 (und Z 2 lit b): Jede Universität erhält ihren Anteil am Betrag nach ihrem Anteil am
-    Indikatorwert aller. Ergebnis abgerundet auf Cent (Lesart: keine Rundungsregel); ohne Indikatorwert offen.
+    Indikatorwert aller. Eine Rundungsregel steht nicht im Text: Ergebnis ist die Spanne aus ab- und aufgerundetem Cent.
+    Ohne Indikatorwert `none`.
     * @key 20002128/p12a/abs2/z1/litb/satz2
     * @key 20002128/p12a/abs2/z2/litb/satz2
     * @key 20002128/p12a/abs2/z2/litb/satz3 -/
-def indikatoranteilCent (topfCent eigenerWert summeWerte : Nat) : Option Nat :=
-  if summeWerte == 0 || decide (summeWerte < eigenerWert) then none else some (topfCent * eigenerWert / summeWerte)
+def indikatoranteilCent (topfCent eigenerWert summeWerte : Nat) : Option (Nat × Nat) :=
+  if summeWerte == 0 || decide (summeWerte < eigenerWert) then none
+  else some (topfCent * eigenerWert / summeWerte, (topfCent * eigenerWert + summeWerte - 1) / summeWerte)
 
 /-- § 12a Abs 3 Satz 3: Höchstbetrag einer Reduktion des Globalbudgets im `jahr` (1 bis 3) der Periode: 2, 4 oder 6 vH eines
     Drittels des für die vorangegangene Periode festgesetzten Globalbudgets.
     * @key 20002128/p12a/abs3/satz3 -/
-def kuerzungZulaessig (jahr vorperiodeCent reduktionCent : Nat) : Wertung :=
+def kuerzungImRahmen (jahr vorperiodeCent reduktionCent : Nat) : Wertung :=
   if jahr == 1 || jahr == 2 || jahr == 3 then ofBool (decide (300 * reduktionCent ≤ vorperiodeCent * (2 * jahr))) else .offen
 
 /-- § 12a Abs 4: Bis zu 0,5 vH des Globalbudgets können einbehalten werden; ausgezahlt wird bei Nachweis der Umsetzung.
-    * @key 20002128/p12a/abs4/satz1
-    * @key 20002128/p12a/abs4/satz2 -/
+    * @key 20002128/p12a/abs4/satz1 -/
 def sozialEinbehaltImRahmen (globalbudgetCent einbehaltCent : Nat) : Bool := decide (200 * einbehaltCent ≤ globalbudgetCent)
 
 
@@ -178,11 +178,12 @@ theorem uni_budget_grenzen :
 
 /-- **Aufteilung nach Indikator und Schutz vor Kürzungen.** -/
 theorem uni_globalbudget :
-    indikatoranteilCent 1000 25 100 = some 250 ∧ indikatoranteilCent 1000 1 3 = some 333 ∧ indikatoranteilCent 1000 0 0 = none ∧
-    indikatoranteilCent 1000 101 100 = none ∧ indikatoranteilCent 1000 100 100 = some 1000 ∧
-    kuerzungZulaessig 1 30000 200 = .ja ∧ kuerzungZulaessig 1 30000 201 = .nein ∧
-    kuerzungZulaessig 2 30000 400 = .ja ∧ kuerzungZulaessig 2 30000 401 = .nein ∧
-    kuerzungZulaessig 3 30000 600 = .ja ∧ kuerzungZulaessig 3 30000 601 = .nein ∧ kuerzungZulaessig 0 30000 0 = .offen ∧
-    kuerzungZulaessig 4 30000 0 = .offen ∧ sozialEinbehaltImRahmen 200 1 = true ∧ sozialEinbehaltImRahmen 200 2 = false := by decide
+    indikatoranteilCent 1000 25 100 = some (250, 250) ∧ indikatoranteilCent 1000 1 3 = some (333, 334) ∧
+    indikatoranteilCent 1000 0 0 = none ∧ indikatoranteilCent 1000 0 3 = some (0, 0) ∧
+    indikatoranteilCent 1000 101 100 = none ∧ indikatoranteilCent 1000 100 100 = some (1000, 1000) ∧
+    kuerzungImRahmen 1 30000 200 = .ja ∧ kuerzungImRahmen 1 30000 201 = .nein ∧
+    kuerzungImRahmen 2 30000 400 = .ja ∧ kuerzungImRahmen 2 30000 401 = .nein ∧
+    kuerzungImRahmen 3 30000 600 = .ja ∧ kuerzungImRahmen 3 30000 601 = .nein ∧ kuerzungImRahmen 0 30000 0 = .offen ∧
+    kuerzungImRahmen 4 30000 0 = .offen ∧ sozialEinbehaltImRahmen 200 1 = true ∧ sozialEinbehaltImRahmen 200 2 = false := by decide
 
 end AustrianLawLean.UG.Finanzierung

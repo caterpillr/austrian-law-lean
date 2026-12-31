@@ -60,7 +60,6 @@ Zitate:
 * **§ 39 UG:**
   * § 39 Abs 4 Satz 1: „Zur gemeinsamen Leiterin oder zum gemeinsamen Leiter der Gemäldegalerie und des Kupferstichkabinetts darf nur eine Person mit einschlägiger Ausbildung und entsprechend hoher fachlicher Qualifikation bestellt werden.“
   * § 39 Abs 4 Satz 2: „Die Bestellung hat zunächst auf fünf Jahre befristet zu erfolgen.“
-  * § 39 Abs 4 Satz 3: „Eine Wiederbestellung ist möglich.“
 * **§ 40 UG:**
   * § 40 Abs 1: „An den Universitäten gemäß § 6 Abs. 1 Z 1, 2, 3, 7, 10, 14, 15 und 22 sind Universitäts-Sportinstitute eingerichtet, die den Studierenden bis zwei Semester nach Studienabschluss und Mitarbeiterinnen und Mitarbeitern der Universitäten, der Pädagogischen Hochschulen, der Fachhochschulen und der Privatuniversitäten des Universitätsstandortes für sportliche Tätigkeiten und Wettkämpfe zur Verfügung stehen.“
   * § 40 Abs 3: „Mittel, die dem Universitäts-Sportinstitut aus dem freiwilligen Hochschulsport, sowie aus dem Betrieb von Universitätssportanlagen zufließen, sind für die Zwecke des Universitäts-Sportinstituts zu verwenden.“
@@ -79,7 +78,7 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-**Geltung:** § 40e Abs 4 gilt in der heutigen Fassung seit 29. Dezember 2026 (dort mit Tag gerechnet); §§ 40b und 40d seit 2022 bzw. 2025. Die übrigen Sätze sind ohne Tag gerechnet; ältere Fassungen sind nicht verglichen.
+**Geltung:** § 40e Abs 4 rechnet ab 1. Jänner 2022 (`NOR40232330` bis 28. Dezember 2026 unterscheidet sich von der heutigen Fassung nur im Verweis); §§ 40b und 40d seit 2022 bzw. 2025. Die übrigen Sätze sind ohne Tag gerechnet; ältere Fassungen sind nicht verglichen.
 
 ## Rechtsprechung
 
@@ -95,9 +94,9 @@ Keine belegte Spannung.
 
 ## Annahmen
 
-* Die Einteilung der Universitäten nach Nummern ist eine Lesart der Liste.
+* Die Bezeichnung wissenschaftliche (Z 1 bis 15) und künstlerische Universitäten (Z 16 bis 21) steht in § 12 Abs 4 Z 2.
 * § 40 Abs 1: Studierende und Mitarbeitende werden nur für den Standort gerechnet.
-* § 39 Abs 4: Die fünf Jahre enden am Tag vor dem fünften Jahrestag (Lesart); § 39 Abs 4 Satz 3 (Wiederbestellung möglich) ist ohne eigene Funktion.
+* § 39 Abs 4: Die fünf Jahre enden am Tag vor dem fünften Jahrestag (Lesart); § 39 Abs 4 Satz 3 (Wiederbestellung möglich) ist nicht modelliert.
 
 ## Nicht modelliert
 
@@ -123,6 +122,7 @@ Keine belegte Spannung.
 * @nicht-modelliert 20002128/p39/abs1: Einrichtung von Gemäldegalerie und Kupferstichkabinett.
 * @nicht-modelliert 20002128/p39/abs2: Stellung und Aufgaben der Gemäldegalerie.
 * @nicht-modelliert 20002128/p39/abs3: Aufgaben des Kupferstichkabinetts.
+* @nicht-modelliert 20002128/p39/abs4/satz3: Wiederbestellung ist möglich; ohne Voraussetzung.
 * @nicht-modelliert 20002128/p39/abs4/satz4: Funktionsbezeichnung.
 * @nicht-modelliert 20002128/p39/abs5: Gesonderter Ausweis.
 * @nicht-modelliert 20002128/p40/abs2: Gesonderter Ausweis.
@@ -159,8 +159,8 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 def weisungAnUniversitaetZulaessig (aufgabeNachP3 krankenanstalt tierspital : Bool) : Wertung :=
   if aufgabeNachP3 && !krankenanstalt && !tierspital then .nein else .offen
 
-/-- § 6 Abs 1: Die Nummern der Liste. 1–15 wissenschaftliche, 16–21 künstlerische Universitäten, 22 Krems; das ist eine
-    Lesart der Reihenfolge, der Text teilt sie nicht ein.
+/-- § 6 Abs 1: Die Nummern der Liste. § 12 Abs 4 Z 2 lit b und c nennt die Universitäten Z 1 bis 15 „wissenschaftliche“,
+    Z 16 bis 21 „künstlerische Universitäten“; Z 22 ist die Universität für Weiterbildung Krems.
     * @key 20002128/p6/abs1/satz1
     * @key 20002128/p6/abs1/z1
     * @key 20002128/p6/abs1/z2
@@ -189,13 +189,16 @@ def universitaetImGesetz (nummer : Nat) : Wertung := ofBool (decide (1 ≤ numme
 /-- Nummern der Universitäten mit Medizinischer Universität (§ 6 Abs 1 Z 4 bis 6). -/
 def medizinischeUniversitaet (nummer : Nat) : Bool := decide (4 ≤ nummer ∧ nummer ≤ 6)
 
-/-- § 6 Abs 4 Satz 2: Die Ministerin kann auf übereinstimmende Beschlüsse der beteiligten Universitätsräte und Rektorate und nach
-    Stellungnahme der Senate einen Vorschlag zur Vereinigung vorlegen. Sonst sagt Abs 4 nichts (Abs 6 Satz 2: auch eigene Initiative).
+/-- § 6 Abs 4 Satz 2 und Abs 5: Die Ministerin kann auf übereinstimmende Beschlüsse der beteiligten Universitätsräte und
+    Rektorate, die den Mindestinhalt nach Abs 5 haben (`beschluesseVollstaendig`, siehe `initiativeVollstaendig`), und nach
+    Stellungnahme der Senate einen Vorschlag zur Vereinigung vorlegen. Sonst sagt Abs 4 nichts (Abs 6 Satz 2: auch eigene
+    Initiative).
     * @key 20002128/p6/abs4/satz1
     * @key 20002128/p6/abs4/satz2
     * @key 20002128/p6/abs6/satz2 -/
-def vereinigungsvorschlagAufInitiative (raeteUebereinstimmend rektorateUebereinstimmend senateStellungnahme : Bool) : Wertung :=
-  if raeteUebereinstimmend && rektorateUebereinstimmend && senateStellungnahme then .ja else .offen
+def vereinigungsvorschlagAufInitiative (raeteUebereinstimmend rektorateUebereinstimmend beschluesseVollstaendig
+    senateStellungnahme : Bool) : Wertung :=
+  if raeteUebereinstimmend && rektorateUebereinstimmend && beschluesseVollstaendig && senateStellungnahme then .ja else .offen
 
 /-- § 6 Abs 4 Satz 3: Wirksam nur mit Beginn einer neuen Leistungsvereinbarungsperiode (`periodenBeginn` ist Eingabe).
     * @key 20002128/p6/abs4/satz3 -/
@@ -228,9 +231,12 @@ def wirkungsbereichAenderungZulaessig (leistungsvereinbarung verordnungP8 : Bool
 def studienauftragZulaessig (erforderlich : Wertung) (vorschlagMinisterin einigungInLeistungsvereinbarung : Bool) : Wertung :=
   und (ofBool (vorschlagMinisterin && !einigungInLeistungsvereinbarung)) erforderlich
 
-/-- § 11: Bericht an den Nationalrat mindestens alle drei Jahre. `nein`: seit dem letzten sind mehr als drei Jahre vergangen.
+/-- § 11: Bericht an den Nationalrat „mindestens alle drei Jahre“. Zwei Lesarten: drei Jahre ab dem letzten Bericht oder in
+    jedem dritten Kalenderjahr. Bis zum dritten Jahrestag `ja`, nach Ende des dritten folgenden Kalenderjahrs `nein`,
+    dazwischen `offen`.
     * @key 20002128/p11/t1/satz1 -/
-def nationalratsberichtRechtzeitig (letzter tag : Datum) : Wertung := ofBool (tag.le (letzter.plusJahre 3))
+def nationalratsberichtRechtzeitig (letzter tag : Datum) : Wertung :=
+  if tag.le (letzter.plusJahre 3) then .ja else if decide (tag.jahr ≤ letzter.jahr + 3) then .offen else .nein
 
 /-- § 36 Abs 2: Die Anstaltsordnung des Tierspitals braucht die Genehmigung des Universitätsrats.
     * @key 20002128/p36/abs2 -/
@@ -242,10 +248,13 @@ def anstaltsordnungWirksam (vomRektorat genehmigtUniRat : Bool) : Wertung := if 
 def tierarztvertragBefugt (leiterEinerEinheit tieraerztlicheLeistung : Bool) : Wertung :=
   if leiterEinerEinheit && tieraerztlicheLeistung then .ja else .offen
 
-/-- § 37 Abs 1: Heranziehung zum Unterricht mit Zustimmung; bei ständiger Heranziehung die Bezeichnung Lehrinstitut.
+/-- § 37 Abs 1: Tierkliniken, die nicht zur Veterinärmedizinischen Universität Wien gehören, und Tierarztpraxen kann das
+    Rektorat mit Zustimmung heranziehen; bei ständiger Heranziehung kann die Bezeichnung Lehrinstitut verliehen werden. Sonst
+    `offen` (Erlaubnisnorm).
     * @key 20002128/p37/abs1/satz1
     * @key 20002128/p37/abs1/satz2 -/
-def lehrinstitutVerleihbar (zustimmung staendigHerangezogen : Bool) : Wertung := ofBool (zustimmung && staendigHerangezogen)
+def lehrinstitutVerleihbar (zustimmung staendigHerangezogen gehoertZurVetmeduni : Bool) : Wertung :=
+  if zustimmung && staendigHerangezogen && !gehoertZurVetmeduni then .ja else .offen
 
 /-- § 39 Abs 4 Satz 1, § 40 Abs 4, § 40a Abs 3 Satz 1: Einschlägige Ausbildung und fachliche Qualifikation sind Voraussetzung der
     Bestellung; hinreichend sind sie nicht.
@@ -255,9 +264,8 @@ def lehrinstitutVerleihbar (zustimmung staendigHerangezogen : Bool) : Wertung :=
 def fachlicheVoraussetzung (einschlaegigeAusbildung qualifikation : Bool) : Wertung :=
   if einschlaegigeAusbildung && qualifikation then .offen else .nein
 
-/-- § 39 Abs 4 Satz 2 und 3: Die erste Bestellung der Direktion der Gemäldegalerie ist auf fünf Jahre befristet.
-    * @key 20002128/p39/abs4/satz2
-    * @key 20002128/p39/abs4/satz3 -/
+/-- § 39 Abs 4 Satz 2: Die erste Bestellung der Direktion der Gemäldegalerie ist auf fünf Jahre befristet.
+    * @key 20002128/p39/abs4/satz2 -/
 def galerieErstbestellungsEnde (beginn : Datum) : Datum := (beginn.plusJahre 5).vortag
 
 /-- § 40 Abs 1: Wer darf ein Universitäts-Sportinstitut nutzen? Nur an den Universitäten Z 1, 2, 3, 7, 10, 14, 15 und 22. -/
@@ -270,9 +278,12 @@ inductive Sportnutzer where
   | mitarbeiterin
   | sonstige
 
-/-- § 40 Abs 1: Studierende bis zwei Semester nach dem Abschluss und Mitarbeiterinnen der Universitäten, Hochschulen und
-    Privatuniversitäten des Standorts. Wer nicht am Standort ist, ist mit `amStandort = false` offen: ob ‚des
-    Universitätsstandortes‘ auch die Studierenden einschränkt, ist nicht sicher. Nach Ablauf und für Sonstige: offen (Abs 5).
+/-- § 40 Abs 1: Die Sportinstitute stehen den Studierenden bis zwei Semester nach dem Studienabschluss und den Mitarbeitenden
+    der Universitäten, Pädagogischen Hochschulen, Fachhochschulen und Privatuniversitäten des Universitätsstandortes zur
+    Verfügung. `uni`: die Universität, an der das Sportinstitut eingerichtet ist, nicht die eigene (wer etwa an der
+    Medizinischen Universität Wien studiert, nutzt das Institut der Universität Wien: `uni = 1`). `amStandort`: die eigene
+    Einrichtung liegt am Standort. Sonst `offen`: ob ‚des Universitätsstandortes‘ auch die Studierenden einschränkt, ist
+    nicht sicher. Nach Ablauf der zwei Semester und für Sonstige `offen` (Abs 5).
     * @key 20002128/p40/abs1 -/
 def sportinstitutNutzbar (uni : Nat) (amStandort : Bool) (p : Sportnutzer) : Wertung :=
   if !sportinstitutUniversitaet uni || !amStandort then .offen
@@ -310,12 +321,13 @@ def kremsAngebotBerechtigt : Studienangebot → Wertung
     * @key 20002128/p40e/abs2 -/
 def paragraphZwoelfAnwendbar (nummer : Nat) : Wertung := if nummer = 22 then .nein else .offen
 
-/-- § 40e Abs 4 in der Fassung seit 29. Dezember 2026 (§ 143 Abs 110): Die Lehrgangsbeiträge sind in der Gesamtheit der Lehrgänge
+/-- § 40e Abs 4, gerechnet ab 1. Jänner 2022: die Fassung bis 28. Dezember 2026 unterscheidet sich von der heutigen
+    (§ 143 Abs 110) nur im Verweis „§ 56 Abs. 3“ statt „Abs. 5“. Die Lehrgangsbeiträge sind in der Gesamtheit der Lehrgänge
     kostendeckend; Kosten sind die angebotsabhängigen variablen Lehrgangskosten.
     * @key 20002128/p40e/abs4/satz1
     * @key 20002128/p40e/abs4/satz2 -/
 def kremsBeitraegeKostendeckend (tag : Datum) (einnahmenCent variableKostenCent : Nat) : Wertung :=
-  if !(⟨2026, 12, 29⟩ : Datum).le tag then .offen else ofBool (decide (variableKostenCent ≤ einnahmenCent))
+  if !(⟨2022, 1, 1⟩ : Datum).le tag then .offen else ofBool (decide (variableKostenCent ≤ einnahmenCent))
 
 /-- **Organisation:** Weisungsfreiheit, Vereinigung, Wirkungsbereich, Studienauftrag. -/
 theorem uni_organisation :
@@ -324,8 +336,9 @@ theorem uni_organisation :
     universitaetImGesetz 1 = .ja ∧ universitaetImGesetz 22 = .ja ∧ universitaetImGesetz 0 = .nein ∧
     universitaetImGesetz 23 = .nein ∧ medizinischeUniversitaet 4 = true ∧ medizinischeUniversitaet 6 = true ∧
     medizinischeUniversitaet 3 = false ∧ medizinischeUniversitaet 7 = false ∧
-    vereinigungsvorschlagAufInitiative true true true = .ja ∧ vereinigungsvorschlagAufInitiative false true true = .offen ∧
-    vereinigungsvorschlagAufInitiative true false true = .offen ∧ vereinigungsvorschlagAufInitiative true true false = .offen ∧
+    vereinigungsvorschlagAufInitiative true true true true = .ja ∧ vereinigungsvorschlagAufInitiative false true true true = .offen ∧
+    vereinigungsvorschlagAufInitiative true false true true = .offen ∧ vereinigungsvorschlagAufInitiative true true false true = .offen ∧
+    vereinigungsvorschlagAufInitiative true true true false = .offen ∧
     vereinigungWirksamAm ⟨2028, 1, 1⟩ ⟨2028, 1, 1⟩ = .offen ∧ vereinigungWirksamAm ⟨2028, 1, 2⟩ ⟨2028, 1, 1⟩ = .nein ∧
     vereinigungWirksamAm ⟨2027, 12, 31⟩ ⟨2028, 1, 1⟩ = .nein ∧
     wirkungsbereichAenderungZulaessig true false = .offen ∧ wirkungsbereichAenderungZulaessig false true = .offen ∧
@@ -333,7 +346,9 @@ theorem uni_organisation :
     studienauftragZulaessig .ja true false = .ja ∧ studienauftragZulaessig .ja true true = .nein ∧
     studienauftragZulaessig .ja false false = .nein ∧ studienauftragZulaessig .offen true false = .offen ∧
     nationalratsberichtRechtzeitig ⟨2024, 5, 1⟩ ⟨2027, 5, 1⟩ = .ja ∧
-    nationalratsberichtRechtzeitig ⟨2024, 5, 1⟩ ⟨2027, 5, 2⟩ = .nein := by decide +kernel
+    nationalratsberichtRechtzeitig ⟨2024, 5, 1⟩ ⟨2027, 5, 2⟩ = .offen ∧
+    nationalratsberichtRechtzeitig ⟨2024, 5, 1⟩ ⟨2027, 12, 31⟩ = .offen ∧
+    nationalratsberichtRechtzeitig ⟨2024, 5, 1⟩ ⟨2028, 1, 1⟩ = .nein := by decide +kernel
 
 /-- **Vereinigung:** die Beschlüsse müssen vollständig sein; die Ressourcenregel nur mit Medizinischer Universität. -/
 theorem uni_vereinigung_inhalt :
@@ -350,7 +365,8 @@ theorem uni_vereinigung_inhalt :
 theorem uni_besondere_einrichtungen :
     anstaltsordnungWirksam true true = .offen ∧ anstaltsordnungWirksam true false = .nein ∧ anstaltsordnungWirksam false true = .nein ∧
     tierarztvertragBefugt true true = .ja ∧ tierarztvertragBefugt false true = .offen ∧ tierarztvertragBefugt true false = .offen ∧
-    lehrinstitutVerleihbar true true = .ja ∧ lehrinstitutVerleihbar true false = .nein ∧ lehrinstitutVerleihbar false true = .nein ∧
+    lehrinstitutVerleihbar true true false = .ja ∧ lehrinstitutVerleihbar true false false = .offen ∧
+    lehrinstitutVerleihbar false true false = .offen ∧ lehrinstitutVerleihbar true true true = .offen ∧
     fachlicheVoraussetzung true true = .offen ∧ fachlicheVoraussetzung false true = .nein ∧
     fachlicheVoraussetzung true false = .nein ∧ galerieErstbestellungsEnde ⟨2027, 3, 1⟩ = ⟨2032, 2, 29⟩ := by decide +kernel
 
@@ -370,7 +386,7 @@ theorem uni_krems :
     kremsAngebotBerechtigt .universitaetslehrgang = .ja ∧ kremsAngebotBerechtigt .masterPsychotherapie = .ja ∧
     kremsAngebotBerechtigt .doktorat = .ja ∧ kremsAngebotBerechtigt .sonstiges = .offen ∧
     paragraphZwoelfAnwendbar 22 = .nein ∧ paragraphZwoelfAnwendbar 1 = .offen ∧
-    kremsBeitraegeKostendeckend ⟨2026, 12, 28⟩ 100 1 = .offen ∧ kremsBeitraegeKostendeckend ⟨2026, 12, 29⟩ 100 100 = .ja ∧
+    kremsBeitraegeKostendeckend ⟨2021, 12, 31⟩ 100 1 = .offen ∧ kremsBeitraegeKostendeckend ⟨2022, 1, 1⟩ 100 100 = .ja ∧
     kremsBeitraegeKostendeckend ⟨2027, 1, 1⟩ 99 100 = .nein := by decide +kernel
 
 end AustrianLawLean.UG.Organisationsrecht

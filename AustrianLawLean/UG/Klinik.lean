@@ -1,3 +1,4 @@
+import AustrianLawLean.ASchG.MehrereArbeitgeber
 import AustrianLawLean.UG.Kollegialorgane
 
 /-!
@@ -9,7 +10,6 @@ Zitate:
 * **§ 29 UG:**
   * § 29 Abs 2 Satz 3: „Vor der Erstellung des Organisationsplans für den Klinischen Bereich hat das Rektorat daher das Einvernehmen mit dem Träger der Krankenanstalt herzustellen.“
   * § 29 Abs 2 Satz 4: „Der Organisationsplan für den Klinischen Bereich bedarf der Zustimmung der Bundesministerin oder des Bundesministers.“
-  * § 29 Abs 4 Z 1 Satz 1: „Sie hat ihre in ärztlicher oder zahnärztlicher Verwendung stehenden Arbeitnehmerinnen und Arbeitnehmer mit der Mitwirkung an der Erfüllung der Aufgaben der Organisationseinheiten des Klinischen Bereichs als Einrichtungen der Krankenanstalt zu beauftragen.“
   * § 29 Abs 4 Z 1 Satz 2: „Diese Mitwirkung ist dem Rechtsträger dieser Krankenanstalt und nicht der Medizinischen Universität bzw. der Universität, an der eine Medizinische Fakultät eingerichtet ist, zuzurechnen und gilt als Überlassung im Sinne des § 9 ArbeitnehmerInnenschutzgesetz – ASchG, BGBl. Nr. 450/1994.“
   * § 29 Abs 4 Z 1 Satz 3: „Ein Arbeitsverhältnis zum Rechtsträger der Krankenanstalt, eine Arbeitskräfteüberlassung gemäß Arbeitskräfteüberlassungsgesetz – AÜG, BGBl. Nr. 196/1988 oder eine Überlassung nach anderen gesetzlichen Regelungen wird dadurch nicht begründet.“
   * § 29 Abs 5 Satz 2: „In dieser Vereinbarung über die Zusammenarbeit ist auch festzulegen, dass Universitätsangehörige gemäß § 94 Abs. 1 Z 4 in ärztlicher oder zahnärztlicher Verwendung, mit Ausnahme der Ärztinnen und Ärzte in Facharztausbildung gemäß § 94 Abs. 2 Z 3, die mit der Mitwirkung an der Erfüllung der Aufgaben der Organisationseinheiten des Klinischen Bereichs als Einrichtungen der Krankenanstalt beauftragt sind, in einem Durchrechnungszeitraum von 26 Wochen mindestens 30vH der Normalarbeitszeit dieser Universitätsangehörigen, bezogen auf die Gesamtheit der Organisationseinheiten im Klinischen Bereich, für universitäre Lehre und Forschung verwenden.“
@@ -51,13 +51,13 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-**Geltung:** §§ 35 bis 35b gelten in der heutigen Fassung seit 15. August 2018; die übrigen Sätze sind ohne Tag gerechnet. § 29 Abs 5 Satz 2 gilt nach § 143 Abs 25 nur für Vereinbarungen, die nach der Novelle 2009 geschlossen wurden.
+**Geltung:** §§ 35 bis 35b gelten in der heutigen Fassung seit 15. August 2018; § 29 Abs 4 Z 1 Satz 2 (zweiter Halbsatz) und die Aussage zum AÜG in Satz 3 rechnen seit 1. Oktober 2021 (§ 143 Abs 86); die übrigen Sätze sind ohne Tag gerechnet und geben die heutige Fassung wieder. § 29 Abs 5 Satz 2 gilt nach § 143 Abs 25 nur für Vereinbarungen, die nach der Novelle 2009 geschlossen wurden.
 
 ## Rechtsprechung
 
-Gesucht im RIS am 31. Dezember 2026, Justiz (`UG 2002 §N`), Verwaltungsgerichtshof und Verfassungsgerichtshof (`UniversitätsG 2002 §N`). Gelesen sind Rechtssätze, nicht die Volltexte. 
+Gesucht im RIS am 31. Dezember 2026, Justiz (`UG 2002 §N`), Verwaltungsgerichtshof und Verfassungsgerichtshof (`UniversitätsG 2002 §N`). Die genannten VwGH- und VfGH-Entscheidungen sind an den zitierten Stellen im Volltext gelesen. 
 
-* **VwGH 2010/11/0193** (2014, `ECLI:AT:VWGH:2014:2010110193.X01` und `.X03`, ebenso 2010/11/0079): Die Medizinische Universität bleibt auch im Klinischen Bereich Dienstgeber im Sinn des KA-AZG; die Zurechnung in § 29 Abs 4 Z 1 an den Träger der Krankenanstalt ist eine reine Haftungsregelung gegenüber den Patientinnen und Patienten und keine Überlassung nach § 11a KA-AZG. `behandlungGegenueberPatientenUniZugerechnet` ist deshalb nur für diese Zurechnung zu lesen.
+* **VwGH 2010/11/0193** (2014, `ECLI:AT:VWGH:2014:2010110193.X01` und `.X03`, ebenso 2010/11/0079): Die Medizinische Universität bleibt auch im Klinischen Bereich Dienstgeber im Sinn des KA-AZG; die Zurechnung in § 29 Abs 4 Z 1 an den Träger der Krankenanstalt ist eine reine Haftungsregelung gegenüber den Patientinnen und Patienten und keine Überlassung nach § 11a KA-AZG. Beide Erkenntnisse sind zur Fassung BGBl I 134/2008; seit 1. Oktober 2021 gilt die Mitwirkung nach § 29 Abs 4 Z 1 Satz 2 ausdrücklich als Überlassung im Sinn des § 9 ASchG (`ueberlassungIsdP9ASchG`). `behandlungGegenueberPatientenUniZugerechnet` ist nur für die Haftungszurechnung zu lesen.
 * **VfGH A13/09** (2011): Klage des Landes Tirol auf Ersatz des klinischen Mehraufwands; die Universität ist für die Kostenersätze bloß Zahlstelle und leistet namens des Bundes (`kostenersatzDurchUni`).
 * **VwGH 2009/10/0254** (23. Oktober 2012): Die Ethikkommission nach § 30 ist ein Sachverständigenorgan; ihre Beurteilung ist kein verbindlicher Hoheitsakt, sondern ein Gutachten. Keine Funktion behauptet Bindung.
 * VwGH § 29: vierzehn Treffer, §§ 32: zwei, VfGH § 29: ein Treffer; nicht gelesen. § 31: VwGH zwei Treffer (2009/12/0140, Gliederung des Klinischen Bereichs), nicht näher ausgewertet; § 33, 35a, 35b keine.
@@ -73,7 +73,7 @@ Keine belegte Spannung.
 ## Annahmen
 
 * Die Bediensteten-, Zuweisungs- und Qualifikationsfragen sind Eingaben.
-* § 30 Abs 2: Die Rundung des § 20a (Aufrunden) ist nach dem Verweis übernommen; § 30 selbst sagt nur mindestens 50 vH.
+* § 30 Abs 2: Die Rundung des § 20a Abs 2 (bei ungerader Zahl abrunden) ist nach dem Verweis übernommen; § 30 selbst sagt nur mindestens 50 vH.
 
 ## Nicht modelliert
 
@@ -82,6 +82,7 @@ Keine belegte Spannung.
 * @nicht-modelliert 20002128/p29/abs2/satz2: Festlegung der unterstützenden Einrichtungen.
 * @nicht-modelliert 20002128/p29/abs3: Beteiligung an einer Betriebsgesellschaft (Berechtigung ohne Voraussetzung).
 * @nicht-modelliert 20002128/p29/abs4/satz1: Einleitung.
+* @nicht-modelliert 20002128/p29/abs4/z1/satz1: Beauftragungspflicht der Universität; die Folgen der Mitwirkung rechnen die Sätze 2 und 3.
 * @nicht-modelliert 20002128/p29/abs4/z2/satz1: Erhebung und Dokumentation von Daten (Verfahren).
 * @nicht-modelliert 20002128/p29/abs4/z2/satz2: Zugrundelegung des Ergebnisses nach KAKuG (Verweis).
 * @nicht-modelliert 20002128/p29/abs4/z3/satz1: Mittelfristige Anlagenplanung.
@@ -116,21 +117,34 @@ set_option autoImplicit false
 
 namespace AustrianLawLean.UG.Klinik
 
+open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.UG.Kollegialorgane
 
-/-- § 29 Abs 4 Z 1: Ärztliche Mitwirkung im Klinischen Bereich begründet kein Arbeitsverhältnis zum Träger der Krankenanstalt und
-    keine Überlassung nach dem AÜG.
-    * @key 20002128/p29/abs4/z1/satz1
+/-- § 29 Abs 4 Z 1 Satz 3: Ärztliche Mitwirkung im Klinischen Bereich begründet kein Arbeitsverhältnis zum Träger der
+    Krankenanstalt.
     * @key 20002128/p29/abs4/z1/satz3 -/
 def mitwirkungArbeitsverhaeltnisZumTraeger : Bool → Wertung
   | true => .nein
   | false => .offen
 
+/-- § 29 Abs 4 Z 1 Satz 2 und 3 seit 1. Oktober 2021 (§ 143 Abs 86): Die Mitwirkung „gilt als Überlassung im Sinne des § 9
+    ArbeitnehmerInnenschutzgesetz“; der Träger der Krankenanstalt ist damit Beschäftiger im Sinn des ASchG
+    (`ASchG.MehrereArbeitgeber.giltAlsArbeitgeber`). Vor diesem Tag `offen` (frühere Fassung nicht gerechnet).
+    * @key 20002128/p29/abs4/z1/satz2 -/
+def ueberlassungIsdP9ASchG (mitwirkungImKlinischenBereich : Bool) (tag : Datum) : Wertung :=
+  if mitwirkungImKlinischenBereich && Datum.le ⟨2021, 10, 1⟩ tag then .ja else .offen
+
+/-- § 29 Abs 4 Z 1 Satz 3 seit 1. Oktober 2021: Eine Arbeitskräfteüberlassung nach dem AÜG wird nicht begründet. Vor diesem
+    Tag `offen`.
+    * @key 20002128/p29/abs4/z1/satz3 -/
+def ueberlassungNachAueg (mitwirkungImKlinischenBereich : Bool) (tag : Datum) : Wertung :=
+  if mitwirkungImKlinischenBereich && Datum.le ⟨2021, 10, 1⟩ tag then .nein else .offen
+
 /-- § 29 Abs 4 Z 1 Satz 2: Die Mitwirkung ist dem Träger der Krankenanstalt zuzurechnen, nicht der Universität. Nach VwGH
-    2010/11/0193 eine Haftungsregelung gegenüber den Patientinnen und Patienten; Dienstgeber bleibt die Universität. `nein`:
-    insoweit wird die Behandlung nicht der Universität zugerechnet.
+    2010/11/0193 (zur Fassung BGBl I 134/2008) eine reine Haftungsregelung gegenüber den Patientinnen und Patienten; die
+    Universität bleibt Dienstgeber im Sinn des KA-AZG. `nein`: insoweit wird die Behandlung nicht der Universität zugerechnet.
     * @key 20002128/p29/abs4/z1/satz2 -/
 def behandlungGegenueberPatientenUniZugerechnet (mitwirkungImKlinischenBereich : Bool) : Wertung :=
   if mitwirkungImKlinischenBereich then .nein else .offen
@@ -142,10 +156,13 @@ def behandlungGegenueberPatientenUniZugerechnet (mitwirkungImKlinischenBereich :
 def forschungsanteilGewahrt (forschungLehreStunden normalStunden : Nat) : Wertung :=
   if normalStunden = 0 then .offen else ofBool (decide (30 * normalStunden ≤ 100 * forschungLehreStunden))
 
-/-- § 29 Abs 5 Satz 2: Fällt eine Person unter den Forschungsanteil der Vereinbarung? Facharzt-Auszubildende nicht.
+/-- § 29 Abs 5 Satz 2: Fällt eine Person unter den Forschungsanteil der Vereinbarung? Erfasst sind „Universitätsangehörige
+    gemäß § 94 Abs. 1 Z 4“ in ärztlicher oder zahnärztlicher Verwendung, die mit der Mitwirkung beauftragt sind; Ärztinnen
+    und Ärzte in Facharztausbildung nicht.
     * @key 20002128/p29/abs5/satz2 -/
-def vomForschungsanteilErfasst (aerztlichVerwendet facharztAusbildung mitwirkungBeauftragt : Bool) : Wertung :=
-  ofBool (aerztlichVerwendet && !facharztAusbildung && mitwirkungBeauftragt)
+def vomForschungsanteilErfasst (angehoerigeNachP94Abs1Z4 aerztlichVerwendet facharztAusbildung mitwirkungBeauftragt : Bool) :
+    Wertung :=
+  ofBool (angehoerigeNachP94Abs1Z4 && aerztlichVerwendet && !facharztAusbildung && mitwirkungBeauftragt)
 
 /-- § 29 Abs 9 Satz 6: Bedient sich die Universität eines Bediensteten des Trägers, entsteht dadurch kein Arbeitsverhältnis zur
     Universität.
@@ -160,16 +177,20 @@ def arbeitsverhaeltnisDurchBetrauung (betrautBedienstetenDesTraegers : Bool) : W
 def organisationsplanKlinischWirksam (einvernehmenTraeger zustimmungMinister : Bool) : Wertung :=
   if einvernehmenTraeger && zustimmungMinister then .offen else .nein
 
-/-- § 30 Abs 1: Beurteilt die Ethikkommission ein Vorhaben? Klinische Prüfung von Arzneimitteln oder Medizinprodukten, neue
-    medizinische Methoden, angewandte medizinische Forschung am Menschen.
+/-- § 30 Abs 1: Beurteilt die Ethikkommission der Universität ein Vorhaben? Sie ist an Medizinischen Universitäten und an
+    Universitäten mit Medizinischer Fakultät einzurichten, zur Beurteilung klinischer Prüfungen von Arzneimitteln oder
+    Medizinprodukten, neuer medizinischer Methoden und angewandter medizinischer Forschung am Menschen. Anderswo oder für
+    andere Vorhaben sagt Abs 1 nichts (`offen`). Die Ethikkommissionen müssen auch § 8c Abs 1 bis 5 und 7 KAKuG entsprechen
+    (Abs 2 Satz 1, siehe `KAKuG.Ethikkommission`).
     * @key 20002128/p30/abs1 -/
-def ethikkommissionZustaendig (klinischePruefung neueMethode forschungAmMenschen : Bool) : Wertung :=
-  if klinischePruefung || neueMethode || forschungAmMenschen then .ja else .offen
+def ethikkommissionZustaendig (medizinischeUniversitaetOderFakultaet klinischePruefung neueMethode forschungAmMenschen : Bool) :
+    Wertung :=
+  if medizinischeUniversitaetOderFakultaet && (klinischePruefung || neueMethode || forschungAmMenschen) then .ja else .offen
 
-/-- § 30 Abs 2 Satz 2: mindestens 50 vH Frauen (§ 20a). `mitglieder = 0`: keine Aussage. Die Rundungsregel des § 20a
-    (`UG.Kollegialorgane.frauenanteilGewahrt`) gilt entsprechend.
+/-- § 30 Abs 2 Satz 2: mindestens 50 vH Frauen (§ 20a), in Abweichung von § 8c Abs 4 KAKuG. Die Rundungsregel des § 20a
+    Abs 2 (bei ungerader Zahl abrunden, `UG.Kollegialorgane.frauenanteilGewahrt`) gilt nach dem Verweis.
     * @key 20002128/p30/abs2/satz2 -/
-def ethikFrauenanteilGewahrt (frauen mitglieder : Nat) : Wertung := frauenanteilGewahrt false mitglieder frauen
+def ethikFrauenanteilGewahrt (frauen mitglieder : Nat) : Wertung := frauenanteilGewahrt .sonstiges mitglieder frauen
 
 /-- § 30 Abs 4: Mitglieder unterliegen in dieser Funktion keinen Weisungen der Organe der Anstalt oder der Universität.
     * @key 20002128/p30/abs4 -/
@@ -190,11 +211,12 @@ deriving DecidableEq
 def bezeichnung (unmittelbar mittelbar : Bool) : Bezeichnung :=
   if unmittelbar then .universitaetsklinik else if mittelbar then .klinischesInstitut else .keine
 
-/-- § 32 Abs 1 Satz 2: Wer darf Leitung sein? Qualifiziert und im aufrechten Dienstverhältnis zum Bund mit Zuweisung oder im
-    Arbeitsverhältnis zur Universität, oder mit Facharzt- oder Zahnarztbefugnis für eine künftige Anstellung.
+/-- § 32 Abs 1 Satz 2: Wer kann Leitung werden? Qualifiziert und im aufrechten Dienstverhältnis zum Bund mit Zuweisung oder
+    im Arbeitsverhältnis zur Universität, oder mit Facharzt- oder Zahnarztbefugnis für eine künftige Anstellung. Fehlt das,
+    `nein`; ist es erfüllt, `offen`: Es ist nur eine Voraussetzung.
     * @key 20002128/p32/abs1/satz2 -/
 def leiterBestellbar (qualifiziert bundesdienstZugewiesen uniArbeitsverhaeltnis facharztMitKuenftigerAnstellung : Bool) : Wertung :=
-  ofBool (qualifiziert && (bundesdienstZugewiesen || uniArbeitsverhaeltnis || facharztMitKuenftigerAnstellung))
+  if qualifiziert && (bundesdienstZugewiesen || uniArbeitsverhaeltnis || facharztMitKuenftigerAnstellung) then .offen else .nein
 
 /-- § 32 Abs 1 Satz 4: Stellvertretung nur durch Universitätsangehörige mit Facharzt- oder Zahnarztqualifikation.
     * @key 20002128/p32/abs1/satz4 -/
@@ -202,19 +224,21 @@ def stellvertreterBestellbar (universitaetsangehoerig facharztOderZahnarzt : Boo
   if universitaetsangehoerig && facharztOderZahnarzt then .offen else .nein
 
 /-- § 32 Abs 1 Satz 1, 3 und 5: Bestellung durch das Rektorat nach Anhörung der Professorinnen und Professoren der Einheit und
-    nach Gelegenheit zur Stellungnahme an den Träger.
+    nach Gelegenheit zur Stellungnahme an den Träger. Fehlt eines, `nein`; sonst `offen` (Qualifikation und Befristung, Abs 1
+    Satz 2 und Abs 2, sind nicht mitgeprüft).
     * @key 20002128/p32/abs1/satz1
     * @key 20002128/p32/abs1/satz3
     * @key 20002128/p32/abs1/satz5 -/
 def bestellungOrdnungsgemaess (vomRektorat professorenAngehoert traegerGelegenheit : Bool) : Wertung :=
-  ofBool (vomRektorat && professorenAngehoert && traegerGelegenheit)
+  if vomRektorat && professorenAngehoert && traegerGelegenheit then .offen else .nein
 
 /-- § 32 Abs 1a: Abberufung vom Rektorat wegen schwerer Pflichtverletzung, strafgerichtlicher Verurteilung, mangelnder
-    gesundheitlicher Eignung oder begründeten Vertrauensverlusts, nach Gelegenheit zur Stellungnahme an den Träger.
+    gesundheitlicher Eignung oder begründeten Vertrauensverlusts, nach Gelegenheit zur Stellungnahme an den Träger. Ohne diese
+    Gelegenheit `nein`. Ohne Grund `offen`, nicht `nein`: ‚kann … wegen … abberufen werden‘ sagt nicht ausdrücklich ‚nur‘.
     * @key 20002128/p32/abs1a/satz1
     * @key 20002128/p32/abs1a/satz2 -/
 def klinikleitungAbberufbar (grund : Abberufungsgrund) (traegerGelegenheit : Bool) : Wertung :=
-  und grund.liegtVor (ofBool traegerGelegenheit)
+  if !traegerGelegenheit then .nein else if grund.liegtVor == .ja then .ja else .offen
 
 /-- § 32 Abs 2: Die erste Bestellung ist befristet.
     * @key 20002128/p32/abs2 -/
@@ -231,14 +255,15 @@ def kostenersatzDurchUni (neubauUmbauErsteinrichtung : Bool) : Wertung := if neu
     * @key 20002128/p34/t1 -/
 def vertreterZahlRichtig (anzahl : Nat) : Wertung := ofBool (decide (anzahl = 5))
 
-/-- § 35 Abs 1 und 2: Die Bezeichnung Lehrkrankenhaus oder Lehrordination darf verliehen werden, wenn die Einrichtung nicht zum
-    Klinischen Bereich gehört und zustimmt.
+/-- § 35 Abs 1 und 2: Die Bezeichnung Lehrkrankenhaus oder Lehrordination kann verliehen werden, wenn die Einrichtung nicht
+    zum Klinischen Bereich gehört, mit Zustimmung für den praktisch-medizinischen Unterricht herangezogen wird. Sonst `offen`
+    (Erlaubnisnorm).
     * @key 20002128/p35/abs1/satz1
     * @key 20002128/p35/abs1/satz2
     * @key 20002128/p35/abs2/satz1
     * @key 20002128/p35/abs2/satz2 -/
-def lehreinrichtungVerleihbar (imKlinischenBereich zustimmung : Bool) : Wertung :=
-  if imKlinischenBereich then .offen else ofBool zustimmung
+def lehreinrichtungVerleihbar (imKlinischenBereich zustimmung herangezogen : Bool) : Wertung :=
+  if !imKlinischenBereich && zustimmung && herangezogen then .ja else .offen
 
 /-- § 35a Abs 2 und 3 und § 35b Abs 2 und 3: Entsteht durch die Teilnahme an der Patientenbetreuung im Praktikum oder durch eine
     bloße Unterstützungsleistung zur Lebensführung ein Dienst- oder Arbeitsverhältnis zum Träger? `weiteres`: es gibt darüber
@@ -259,42 +284,53 @@ def betreuungStudierendenZugerechnet (imPraktikum : Bool) : Wertung := if imPrak
 /-- **Klinischer Bereich:** Zurechnung, Forschungsanteil, Organisationsplan. -/
 theorem uni_klinik_mitwirkung :
     mitwirkungArbeitsverhaeltnisZumTraeger true = .nein ∧ mitwirkungArbeitsverhaeltnisZumTraeger false = .offen ∧
+    ueberlassungIsdP9ASchG true ⟨2021, 10, 1⟩ = .ja ∧ ueberlassungIsdP9ASchG true ⟨2021, 9, 30⟩ = .offen ∧
+    ueberlassungIsdP9ASchG false ⟨2027, 1, 1⟩ = .offen ∧ ueberlassungNachAueg true ⟨2021, 10, 1⟩ = .nein ∧
+    ueberlassungNachAueg true ⟨2021, 9, 30⟩ = .offen ∧ ueberlassungNachAueg false ⟨2027, 1, 1⟩ = .offen ∧
     behandlungGegenueberPatientenUniZugerechnet true = .nein ∧ behandlungGegenueberPatientenUniZugerechnet false = .offen ∧
     forschungsanteilGewahrt 30 100 = .ja ∧ forschungsanteilGewahrt 29 100 = .nein ∧ forschungsanteilGewahrt 0 0 = .offen ∧
-    vomForschungsanteilErfasst true false true = .ja ∧ vomForschungsanteilErfasst true true true = .nein ∧
-    vomForschungsanteilErfasst false false true = .nein ∧ vomForschungsanteilErfasst true false false = .nein ∧
+    vomForschungsanteilErfasst true true false true = .ja ∧ vomForschungsanteilErfasst true true true true = .nein ∧
+    vomForschungsanteilErfasst true false false true = .nein ∧ vomForschungsanteilErfasst true true false false = .nein ∧
+    vomForschungsanteilErfasst false true false true = .nein ∧
     arbeitsverhaeltnisDurchBetrauung true = .nein ∧ arbeitsverhaeltnisDurchBetrauung false = .offen ∧
     organisationsplanKlinischWirksam true true = .offen ∧ organisationsplanKlinischWirksam false true = .nein ∧
     organisationsplanKlinischWirksam true false = .nein ∧ kostenersatzDurchUni false = .ja ∧ kostenersatzDurchUni true = .nein ∧
     vertreterZahlRichtig 5 = .ja ∧ vertreterZahlRichtig 4 = .nein ∧ vertreterZahlRichtig 6 = .nein ∧
     forschungsanteilGewahrt 299 1000 = .nein := by decide +kernel
 
+/-- **Überlassung nach § 9 ASchG:** der Träger der Krankenanstalt ist Beschäftiger. -/
+theorem uni_klinik_ueberlassung :
+    ueberlassungIsdP9ASchG true ⟨2027, 1, 1⟩ = .ja ∧
+    ASchG.MehrereArbeitgeber.giltAlsArbeitgeber true = .beschaeftiger := by decide
+
 /-- **Ethikkommission und Leitung einer Klinik.** -/
 theorem uni_klinik_organe :
-    ethikkommissionZustaendig true false false = .ja ∧ ethikkommissionZustaendig false true false = .ja ∧
-    ethikkommissionZustaendig false false true = .ja ∧ ethikkommissionZustaendig false false false = .offen ∧
-    ethikFrauenanteilGewahrt 5 10 = .ja ∧ ethikFrauenanteilGewahrt 4 10 = .nein ∧
+    ethikkommissionZustaendig true true false false = .ja ∧ ethikkommissionZustaendig true false true false = .ja ∧
+    ethikkommissionZustaendig true false false true = .ja ∧ ethikkommissionZustaendig true false false false = .offen ∧
+    ethikkommissionZustaendig false true true true = .offen ∧
+    ethikFrauenanteilGewahrt 5 10 = .ja ∧ ethikFrauenanteilGewahrt 4 10 = .nein ∧ ethikFrauenanteilGewahrt 4 9 = .ja ∧
+    ethikFrauenanteilGewahrt 0 0 = .offen ∧
     weisungAnMitgliedZulaessig true = .nein ∧ weisungAnMitgliedZulaessig false = .offen ∧
     bezeichnung true false = .universitaetsklinik ∧ bezeichnung true true = .universitaetsklinik ∧
     bezeichnung false true = .klinischesInstitut ∧ bezeichnung false false = .keine ∧
-    leiterBestellbar true true false false = .ja ∧ leiterBestellbar true false true false = .ja ∧
-    leiterBestellbar true false false true = .ja ∧ leiterBestellbar false true true true = .nein ∧
+    leiterBestellbar true true false false = .offen ∧ leiterBestellbar true false true false = .offen ∧
+    leiterBestellbar true false false true = .offen ∧ leiterBestellbar false true true true = .nein ∧
     leiterBestellbar true false false false = .nein ∧ stellvertreterBestellbar true true = .offen ∧
     stellvertreterBestellbar false true = .nein ∧ stellvertreterBestellbar true false = .nein ∧
-    bestellungOrdnungsgemaess true true true = .ja ∧ bestellungOrdnungsgemaess false true true = .nein ∧
+    bestellungOrdnungsgemaess true true true = .offen ∧ bestellungOrdnungsgemaess false true true = .nein ∧
     bestellungOrdnungsgemaess true false true = .nein ∧ bestellungOrdnungsgemaess true true false = .nein ∧
     klinikleitungAbberufbar { pflichtverletzung := .ja, verurteilung := false, gesundheit := .nein, vertrauensverlust := .nein } true
       = .ja ∧
     klinikleitungAbberufbar { pflichtverletzung := .ja, verurteilung := false, gesundheit := .nein, vertrauensverlust := .nein } false
       = .nein ∧
     klinikleitungAbberufbar { pflichtverletzung := .nein, verurteilung := false, gesundheit := .nein, vertrauensverlust := .nein } true
-      = .nein ∧
+      = .offen ∧
     erstbestellungUnbefristetZulaessig true = .nein ∧ erstbestellungUnbefristetZulaessig false = .offen := by decide +kernel
 
 /-- **Lehreinrichtungen und Praktisches Jahr:** das Praktikum allein begründet kein Arbeitsverhältnis. -/
 theorem uni_klinik_praktikum :
-    lehreinrichtungVerleihbar false true = .ja ∧ lehreinrichtungVerleihbar false false = .nein ∧
-    lehreinrichtungVerleihbar true true = .offen ∧
+    lehreinrichtungVerleihbar false true true = .ja ∧ lehreinrichtungVerleihbar false false true = .offen ∧
+    lehreinrichtungVerleihbar false true false = .offen ∧ lehreinrichtungVerleihbar true true true = .offen ∧
     arbeitsverhaeltnisDurchPraktikum true false = .nein ∧ arbeitsverhaeltnisDurchPraktikum true true = .offen ∧
     arbeitsverhaeltnisDurchPraktikum false false = .offen ∧
     betreuungStudierendenZugerechnet true = .nein ∧ betreuungStudierendenZugerechnet false = .offen := by decide +kernel

@@ -26,6 +26,7 @@ Zitate:
   * § 15 Abs 5: „Für Verbindlichkeiten der Universitäten trifft den Bund keine Haftung, sofern gesetzlich nicht anderes bestimmt ist.“
   * § 15 Abs 6: „Die Gebarung der Universitäten, der von ihnen gemäß § 10 Abs. 1 gegründeten Gesellschaften, Stiftungen und Vereine sowie die Gebarung jener Gesellschaften, deren Geschäftsanteile die Universität mittelbar oder unmittelbar zu mindestens 50 vH hält, unterliegt der Prüfung durch den Rechnungshof.“
 * **§ 16 UG:**
+  * § 16 Abs 4 Satz 2: „Die Abschlussprüferin oder der Abschlussprüfer ist vom Universitätsrat längstens sechs Monate vor Ablauf des Rechnungsjahres mit der Prüfung des Rechnungswesens und des Rechnungsabschlusses zu beauftragen.“
   * § 16 Abs 4 Satz 3: „Die Abschlussprüferin oder der Abschlussprüfer muss eine von der Universität unabhängige beeidete Wirtschaftsprüferin und Steuerberaterin oder ein von der Universität unabhängiger beeideter Wirtschaftsprüfer und Steuerberater oder eine Wirtschaftsprüfungs- und Steuerberatungsgesellschaft sein.“
 * **§ 18 UG:**
   * § 18 Abs 1: „Bei der Erfüllung ihrer Aufgaben unterliegen die Universitäten nicht den Bestimmungen der Gewerbeordnung 1994 (GewO 1994), BGBl. Nr. 194/1994.“
@@ -33,7 +34,7 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-**Geltung:** § 15 Abs 6 in der heutigen Fassung seit 1. Mai 2024 (§ 143 Abs 95 Z 1); die Rechnungshofprüfung rechnet erst ab diesem Tag. Die übrigen Sätze sind ohne Tag gerechnet.
+**Geltung:** § 15 Abs 6 in der heutigen Fassung seit 1. Mai 2024 (§ 143 Abs 95 Z 1); die Rechnungshofprüfung rechnet erst ab diesem Tag. Die übrigen Sätze sind ohne Tag gerechnet und geben die heutige Fassung wieder; ältere Fassungen sind nicht verglichen.
 
 ## Rechtsprechung
 
@@ -45,12 +46,12 @@ Keine belegte Spannung.
 
 ## Befunde
 
-* **Kredite und Haftungen ab 10 Millionen Euro brauchen die Zustimmung des Ministeriums (`uni_gebarung_kredite`).**
+* **Kredite und Haftungen ab 10 Millionen Euro brauchen neben dem Universitätsrat die Zustimmung des Ministeriums, soweit keine höhere Grenze durch Verordnung gilt (`uni_gebarung_kredite`).**
 
 ## Annahmen
 
 * Verordnungen nach § 16 Abs 2 (Universitäten-Rechnungsabschlussverordnung, BGBl II 2003/292) und die Wissensbilanz-Verordnung 2016 (BGBl II 2016/97) regeln Form und Inhalt; sie ändern keine hier gerechnete Regel (nur § 1 und § 2 angesehen).
-* Die Verordnung nach § 15 Abs 4a Satz 6 (höhere Betragsgrenze) ist nicht gelesen; sie ist Eingabe. Geld in Cent.
+* Eine Verordnung nach § 15 Abs 4a Satz 6 (höhere Betragsgrenze) wurde in der RIS-Volltextsuche am 31. Dezember 2026 nicht gefunden (Suche nicht erschöpfend); ob eine gilt, ist Eingabe (`Verordnungsgrenze.unbekannt`: ab 10 Millionen Euro `offen`). Geld in Cent.
 * Die Frist nach § 14 Abs 7 läuft ab der letzten Evaluierung (Lesart); Wochenende nicht verschoben.
 
 ## Nicht modelliert
@@ -75,7 +76,6 @@ Keine belegte Spannung.
 * @nicht-modelliert 20002128/p16/abs2: Weitere Abschnitte des UGB und Verordnung zum Rechnungsabschluss.
 * @nicht-modelliert 20002128/p16/abs2a: Verordnung zur Kostenrechnung.
 * @nicht-modelliert 20002128/p16/abs3: Rechnungsjahr gleich Kalenderjahr, soweit die Verordnung nichts anderes anordnet.
-* @nicht-modelliert 20002128/p16/abs4/satz2: Beauftragung „längstens sechs Monate vor Ablauf“: die Richtung der Frist ist aus dem Wortlaut nicht sicher.
 * @nicht-modelliert 20002128/p16/abs6: Verordnungsermächtigung zum Datenzugang.
 * @nicht-modelliert 20002128/p17: Unterstützung durch die Bundesrechenzentrum GmbH.
 
@@ -100,11 +100,26 @@ def ab : Datum := ⟨2024, 5, 1⟩
 def bundesaufsicht (selbstOderGegruendet : Bool) (anteilProzent : Nat) : Wertung :=
   Aufsicht.unterAufsicht selbstOderGegruendet anteilProzent
 
-/-- § 10 Abs 1 und § 21 Abs 1 Z 9: Gründung oder Beteiligung ist zulässig, wenn sie den Aufgaben dient und Forschung und Lehre
-    nicht beeinträchtigt; bei Gesellschaften und Stiftungen braucht es zusätzlich die Genehmigung des Universitätsrats.
+/-- Was die Universität nach § 10 Abs 1 eingehen kann. -/
+inductive Beteiligungsart where
+  | gesellschaftsgruendung
+  | stiftungsgruendung
+  | vereinsgruendung
+  | gesellschaftsbeteiligung
+  | vereinsmitgliedschaft
+  deriving DecidableEq, Repr
+
+/-- § 21 Abs 1 Z 9: Der Universitätsrat genehmigt die Gründung von Gesellschaften und Stiftungen sowie die Beteiligung an
+    Gesellschaften; Vereine nennt die Ziffer nicht. -/
+def genehmigungNoetig : Beteiligungsart → Bool
+  | .gesellschaftsgruendung | .stiftungsgruendung | .gesellschaftsbeteiligung => true
+  | .vereinsgruendung | .vereinsmitgliedschaft => false
+
+/-- § 10 Abs 1 und § 21 Abs 1 Z 9: Gründung, Beteiligung oder Mitgliedschaft ist zulässig, wenn sie den Aufgaben dient und
+    Forschung und Lehre nicht beeinträchtigt; wo § 21 Abs 1 Z 9 eine Genehmigung verlangt, zusätzlich nur mit ihr.
     * @key 20002128/p10/abs1 -/
-def gruendungZulaessig (dientAufgaben beeintraechtigt : Wertung) (brauchtGenehmigung genehmigt : Bool) : Wertung :=
-  if brauchtGenehmigung && !genehmigt then .nein
+def gruendungZulaessig (art : Beteiligungsart) (dientAufgaben beeintraechtigt : Wertung) (genehmigt : Bool) : Wertung :=
+  if genehmigungNoetig art && !genehmigt then .nein
   else und dientAufgaben beeintraechtigt.nicht
 
 /-- § 14 Abs 7: Die Leistungen von Professorinnen, Professoren, Dozentinnen, Dozenten und Mitarbeitenden sind zumindest alle
@@ -113,35 +128,70 @@ def gruendungZulaessig (dientAufgaben beeintraechtigt : Wertung) (brauchtGenehmi
 def evaluierungUeberfaellig (letzte tag : Datum) : Wertung := ofBool ((letzte.plusJahre 5).lt tag)
 
 
-/-- § 14 Abs 5: Wer kann eine externe Evaluierung veranlassen? Für eine Universität Universitätsrat, Rektorat oder Ministerium;
-    für mehrere die Universitätsräte, die Rektorate oder das Ministerium.
+/-- § 14 Abs 5: Externe Evaluierungen sind durchzuführen auf Veranlassung des Universitätsrats, des Rektorats oder des
+    Ministeriums (eine Universität) bzw. der Universitätsräte, der Rektorate der betroffenen Universitäten oder des
+    Ministeriums (mehrere). `betroffene`: Zahl der betroffenen Universitäten; `universitaetsraete`, `rektorate`: wie viele
+    davon veranlasst haben. Bei mehreren genügt es nach dem Modell, dass alle Universitätsräte oder alle Rektorate
+    veranlasst haben (Lesart); sonst `offen`.
     * @key 20002128/p14/abs5/satz1
     * @key 20002128/p14/abs5/z1
     * @key 20002128/p14/abs5/z2
     * @key 20002128/p14/abs5/s1 -/
-def externeEvaluierungVeranlasst (universitaetsrat rektorat ministerium : Bool) : Wertung :=
-  if universitaetsrat || rektorat || ministerium then .ja else .offen
+def externeEvaluierungVeranlasst (betroffene universitaetsraete rektorate : Nat) (ministerium : Bool) : Wertung :=
+  if betroffene == 0 || decide (betroffene < universitaetsraete) || decide (betroffene < rektorate) then .offen
+  else if ministerium || universitaetsraete == betroffene || rektorate == betroffene then .ja else .offen
 
-
-/-- § 15 Abs 4: Verbindlichkeiten über die laufende Geschäftstätigkeit hinaus brauchen die Zustimmung des Universitätsrats oder
-    eine Ermächtigung bis zu dieser Höhe.
+/-- § 15 Abs 4 Satz 1 und 2: Verbindlichkeiten über die laufende Geschäftstätigkeit hinaus brauchen die Zustimmung des
+    Universitätsrats oder eine Ermächtigung bis zu dieser Höhe. Innerhalb der laufenden Geschäfte sagt Abs 4 nichts (`offen`).
     * @key 20002128/p15/abs4/satz1
     * @key 20002128/p15/abs4/satz2 -/
-def verbindlichkeitZulaessig (laufendeGeschaefte zustimmung : Bool) (betragCent : Nat) (ermaechtigungCent : Option Nat) : Wertung :=
+def universitaetsratZustimmungGedeckt (laufendeGeschaefte zustimmung : Bool) (betragCent : Nat) (ermaechtigungCent : Option Nat) :
+    Wertung :=
   if laufendeGeschaefte then .offen
   else if zustimmung then .ja
   else match ermaechtigungCent with
     | some e => ofBool (decide (betragCent ≤ e))
     | none => .nein
 
-/-- § 15 Abs 4a Satz 1 und 6: Vor Haftungen oder Krediten ab 10 Millionen Euro ist die Zustimmung des Ministeriums einzuholen;
-    durch Verordnung kann für Universitätsgruppen eine höhere Grenze gelten. Die Verordnung ist nicht gelesen, sie ist Eingabe
-    (`none`: keine gilt).
+/-- Die Betragsgrenze nach § 15 Abs 4a Satz 6: durch Verordnung kann für Universitätsgruppen eine höhere gelten. -/
+inductive Verordnungsgrenze where
+  /-- Ob eine Verordnung gilt, ist nicht bekannt. -/
+  | unbekannt
+  | keine
+  | hoeher (cent : Nat)
+  deriving DecidableEq, Repr
+
+/-- § 15 Abs 4a Satz 1 und 6: Vor Haftungen oder Krediten ab 10 Millionen Euro ist die Zustimmung des Ministeriums
+    einzuholen. Unter 10 Millionen nein; darüber hängt es an einer etwaigen höheren Grenze (Verordnung).
     * @key 20002128/p15/abs4a/satz1
     * @key 20002128/p15/abs4a/satz6 -/
-def ministerzustimmungNoetig (betragCent : Nat) (verordnungsgrenzeCent : Option Nat) : Wertung :=
-  let grenze := max 1000000000 (verordnungsgrenzeCent.getD 1000000000)
-  ofBool (decide (grenze ≤ betragCent))
+def ministerzustimmungNoetig (betragCent : Nat) (grenze : Verordnungsgrenze) : Wertung :=
+  if decide (betragCent < 1000000000) then .nein
+  else match grenze with
+    | .unbekannt => .offen
+    | .keine => .ja
+    | .hoeher g => ofBool (decide (max 1000000000 g ≤ betragCent))
+
+/-- Art der Verbindlichkeit für § 15 Abs 4a. -/
+inductive Verbindlichkeit where
+  | haftung
+  | kredit
+  | sonstige
+  deriving DecidableEq, Repr
+
+/-- § 15 Abs 4 und 4a: Die Zustimmung des Universitätsrats (Abs 4) und, „unbeschadet“ davon, bei Haftungen und Krediten ab
+    der Grenze die des Ministeriums (Abs 4a). `ministerZustimmung`: sie liegt vor. Ist die Grenze nicht bekannt und fehlt die
+    Zustimmung, `offen`.
+    * @key 20002128/p15/abs4a/satz1 -/
+def verbindlichkeitZulaessig (art : Verbindlichkeit) (laufendeGeschaefte zustimmung : Bool) (betragCent : Nat)
+    (ermaechtigungCent : Option Nat) (ministerZustimmung : Bool) (grenze : Verordnungsgrenze) : Wertung :=
+  und (universitaetsratZustimmungGedeckt laufendeGeschaefte zustimmung betragCent ermaechtigungCent)
+    (match art with
+      | .sonstige => .ja
+      | _ => match ministerzustimmungNoetig betragCent grenze with
+        | .nein => .ja
+        | .ja => ofBool ministerZustimmung
+        | .offen => if ministerZustimmung then .ja else .offen)
 
 /-- § 15 Abs 4a Satz 2: Die Bundesministerin oder der Bundesminister entscheidet binnen vier Monaten.
     * @key 20002128/p15/abs4a/satz2 -/
@@ -163,6 +213,14 @@ def bundHaftet (andersBestimmt : Bool) : Wertung := if andersBestimmt then .offe
 def rechnungshofPrueft (tag : Datum) (selbstOderGegruendet : Bool) (anteilProzent : Nat) : Wertung :=
   if !ab.le tag then .offen else Aufsicht.unterAufsicht selbstOderGegruendet anteilProzent
 
+/-- § 16 Abs 4 Satz 2: Der Universitätsrat beauftragt die Abschlussprüferin oder den Abschlussprüfer längstens sechs Monate
+    vor Ablauf des Rechnungsjahres (Rechnungsjahr = Kalenderjahr `jahr`, § 16 Abs 3). Bis 30. Juni `ja`; nach Jahresende
+    `nein`; dazwischen `offen`, weil die Richtung der Frist nicht ganz sicher ist.
+    * @key 20002128/p16/abs4/satz2 -/
+def auftragRechtzeitig (jahr : Nat) (tag : Datum) : Wertung :=
+  if rechtzeitigMitOderOhneVerschiebung ⟨jahr, 6, 30⟩ tag == .ja then .ja
+  else if tag.le ⟨jahr, 12, 31⟩ then .offen else .nein
+
 /-- § 16 Abs 4 Satz 3: Abschlussprüfung nur durch eine von der Universität unabhängige beeidete Wirtschaftsprüferin und
     Steuerberaterin, einen solchen Prüfer oder eine entsprechende Gesellschaft.
     * @key 20002128/p16/abs4/satz3 -/
@@ -182,25 +240,42 @@ def bundesbeguenstigung (bundBeguenstigt aufgabenerfuellung : Bool) : Wertung :=
 /-- **Aufsicht, Gründungen und Evaluierung.** -/
 theorem uni_gebarung_aufsicht :
     bundesaufsicht true 0 = .ja ∧ bundesaufsicht false 50 = .ja ∧ bundesaufsicht false 49 = .offen ∧
-    gruendungZulaessig .ja .nein false false = .ja ∧ gruendungZulaessig .nein .nein true true = .nein ∧
-    gruendungZulaessig .ja .ja true true = .nein ∧ gruendungZulaessig .ja .nein true false = .nein ∧
-    gruendungZulaessig .ja .nein true true = .ja ∧ gruendungZulaessig .offen .nein false false = .offen ∧
+    genehmigungNoetig .gesellschaftsgruendung = true ∧ genehmigungNoetig .stiftungsgruendung = true ∧
+    genehmigungNoetig .gesellschaftsbeteiligung = true ∧ genehmigungNoetig .vereinsgruendung = false ∧
+    genehmigungNoetig .vereinsmitgliedschaft = false ∧
+    gruendungZulaessig .vereinsgruendung .ja .nein false = .ja ∧ gruendungZulaessig .stiftungsgruendung .nein .nein true = .nein ∧
+    gruendungZulaessig .gesellschaftsgruendung .ja .ja true = .nein ∧ gruendungZulaessig .gesellschaftsbeteiligung .ja .nein false = .nein ∧
+    gruendungZulaessig .gesellschaftsgruendung .ja .nein true = .ja ∧ gruendungZulaessig .vereinsmitgliedschaft .offen .nein false = .offen ∧
     evaluierungUeberfaellig ⟨2022, 3, 1⟩ ⟨2027, 3, 1⟩ = .nein ∧ evaluierungUeberfaellig ⟨2022, 3, 1⟩ ⟨2027, 3, 2⟩ = .ja ∧
-    externeEvaluierungVeranlasst true false false = .ja ∧ externeEvaluierungVeranlasst false true false = .ja ∧
-    externeEvaluierungVeranlasst false false true = .ja ∧ externeEvaluierungVeranlasst false false false = .offen := by decide +kernel
+    externeEvaluierungVeranlasst 1 1 0 false = .ja ∧ externeEvaluierungVeranlasst 1 0 1 false = .ja ∧
+    externeEvaluierungVeranlasst 3 0 0 true = .ja ∧ externeEvaluierungVeranlasst 3 3 0 false = .ja ∧
+    externeEvaluierungVeranlasst 3 0 3 false = .ja ∧ externeEvaluierungVeranlasst 3 2 2 false = .offen ∧
+    externeEvaluierungVeranlasst 1 0 0 false = .offen ∧ externeEvaluierungVeranlasst 0 0 0 true = .offen ∧
+    externeEvaluierungVeranlasst 2 3 0 true = .offen ∧ externeEvaluierungVeranlasst 2 0 3 true = .offen := by decide +kernel
 
-/-- **Verbindlichkeiten und Kredite:** ab zehn Millionen Euro braucht es das Ministerium. -/
+/-- **Verbindlichkeiten und Kredite:** ab zehn Millionen Euro braucht es bei Haftungen und Krediten das Ministerium. -/
 theorem uni_gebarung_kredite :
-    verbindlichkeitZulaessig true false 5 none = .offen ∧ verbindlichkeitZulaessig false true 5 none = .ja ∧
-    verbindlichkeitZulaessig false false 5 (some 5) = .ja ∧ verbindlichkeitZulaessig false false 6 (some 5) = .nein ∧
-    verbindlichkeitZulaessig false false 1 none = .nein ∧
-    ministerzustimmungNoetig 999999999 none = .nein ∧ ministerzustimmungNoetig 1000000000 none = .ja ∧
-    ministerzustimmungNoetig 1500000000 (some 2000000000) = .nein ∧ ministerzustimmungNoetig 2000000000 (some 2000000000) = .ja ∧
-    ministerzustimmungNoetig 999999999 (some 5) = .nein ∧ ministerzustimmungNoetig 1000000000 (some 5) = .ja ∧
+    universitaetsratZustimmungGedeckt true false 5 none = .offen ∧ universitaetsratZustimmungGedeckt false true 5 none = .ja ∧
+    universitaetsratZustimmungGedeckt false false 5 (some 5) = .ja ∧ universitaetsratZustimmungGedeckt false false 6 (some 5) = .nein ∧
+    universitaetsratZustimmungGedeckt false false 1 none = .nein ∧
+    ministerzustimmungNoetig 999999999 .unbekannt = .nein ∧ ministerzustimmungNoetig 1000000000 .unbekannt = .offen ∧
+    ministerzustimmungNoetig 1000000000 .keine = .ja ∧ ministerzustimmungNoetig 1500000000 (.hoeher 2000000000) = .nein ∧
+    ministerzustimmungNoetig 2000000000 (.hoeher 2000000000) = .ja ∧ ministerzustimmungNoetig 1000000000 (.hoeher 5) = .ja ∧
+    verbindlichkeitZulaessig .kredit false true 1000000000 none false .keine = .nein ∧
+    verbindlichkeitZulaessig .kredit false true 1000000000 none true .keine = .ja ∧
+    verbindlichkeitZulaessig .haftung false true 1000000000 none false .unbekannt = .offen ∧
+    verbindlichkeitZulaessig .haftung false true 1000000000 none true .unbekannt = .ja ∧
+    verbindlichkeitZulaessig .kredit false true 999999999 none false .unbekannt = .ja ∧
+    verbindlichkeitZulaessig .sonstige false true 1000000000 none false .keine = .ja ∧
+    verbindlichkeitZulaessig .kredit true false 1000000000 none false .keine = .nein ∧
+    verbindlichkeitZulaessig .kredit true false 5 none false .keine = .offen ∧
+    verbindlichkeitZulaessig .kredit false false 1000000000 none true .keine = .nein ∧
     ministerentscheidungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 7, 1⟩ = .ja ∧ ministerentscheidungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 7, 2⟩ = .nein ∧
     ministerentscheidungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 2, 1⟩ = .offen ∧
     verweigerungMoeglich .ja = .ja ∧ verweigerungMoeglich .nein = .offen ∧ verweigerungMoeglich .offen = .offen ∧
-    bundHaftet false = .nein ∧ bundHaftet true = .offen := by decide +kernel
+    bundHaftet false = .nein ∧ bundHaftet true = .offen ∧
+    auftragRechtzeitig 2027 ⟨2027, 6, 30⟩ = .ja ∧ auftragRechtzeitig 2027 ⟨2027, 7, 1⟩ = .offen ∧
+    auftragRechtzeitig 2027 ⟨2027, 12, 31⟩ = .offen ∧ auftragRechtzeitig 2027 ⟨2028, 1, 1⟩ = .nein := by decide +kernel
 
 /-- **Prüfung, Gewerbe- und Abgabenrecht.** -/
 theorem uni_gebarung_pruefung :

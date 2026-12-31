@@ -46,15 +46,16 @@ Zitate:
   * § 21 Abs 14 Satz 1: „Die Bundesministerin oder der Bundesminister kann ein Mitglied des Universitätsrats wegen einer schweren Pflichtverletzung, einer strafgerichtlichen Verurteilung oder wegen mangelnder gesundheitlicher Eignung mit Bescheid von seiner Funktion abberufen.“
   * § 21 Abs 14 Satz 2: „Eine Abberufung setzt übereinstimmende Beschlüsse des Senats und des Rektorats voraus, die beide einer Zweidrittelmehrheit bedürfen.“
   * § 21 Abs 15 Satz 1: „Das Rektorat, die oder der Vorsitzende des Senats, die oder der Vorsitzende des Arbeitskreises für Gleichbehandlungsfragen und die oder der Vorsitzende der Hochschülerinnen- und Hochschülerschaft an der betreffenden Universität haben das Recht, in den Sitzungen des Universitätsrats zu Tagesordnungspunkten angehört zu werden, die ihren Aufgabenbereich betreffen.“
+  * § 21 Abs 15 Satz 2: „Die Vorsitzenden der beiden Betriebsräte gemäß § 135 Abs. 3 sind einzuladen und haben jeweils das Recht, an den Sitzungen teilzunehmen, Anträge zu allen Tagesordnungspunkten zu stellen sowie zusätzliche Punkte auf die Tagesordnung setzen zu lassen, die mit der Ausübung ihrer Funktion als Betriebsrat im Rahmen ihrer innerbetrieblichen Interessenwahrnehmungskompetenz nach dem Arbeitsverfassungsgesetz (ArbVG), BGBl. Nr. 22/1974, unmittelbar in Zusammenhang stehen und in die Zuständigkeit des Universitätsrats fallen.“
   * § 21 Abs 15 Satz 3: „Sie sind bei diesen Punkten stimmberechtigt, wobei diesbezügliche Beschlüsse der Zweidrittelmehrheit der Anwesenden bedürfen.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-**Geltung:** § 21 Abs 4 und 5 ab der Funktionsperiode 1. März 2018 (§ 143 Abs 38; davor offen). § 21 Abs 1 Z 2 und 4 wurden 2024 und 2025 geändert; die Frist des Z 4 und die Aufgabenliste gelten in der heutigen Fassung. Die übrigen Sätze sind ohne Tag gerechnet.
+**Geltung:** § 21 Abs 4 rechnet ab der Funktionsperiode 1. März 2018 (§ 143 Abs 38; davor offen); Abs 5 ist in der heutigen Fassung ohne Tag gerechnet. § 21 Abs 1 Z 2 und 4 wurden 2024 und 2025 geändert; die Frist des Z 4 und die Aufgabenliste gelten in der heutigen Fassung. Die übrigen Sätze sind ohne Tag gerechnet und geben die heutige Fassung wieder; ältere Fassungen sind nicht verglichen.
 
 ## Rechtsprechung
 
-Gesucht im RIS am 31. Dezember 2026, Justiz (`UG 2002 §N`), Verwaltungsgerichtshof und Verfassungsgerichtshof (`UniversitätsG 2002 §N`). Gelesen sind Rechtssätze, nicht die Volltexte. 
+Gesucht im RIS am 31. Dezember 2026, Justiz (`UG 2002 §N`), Verwaltungsgerichtshof und Verfassungsgerichtshof (`UniversitätsG 2002 §N`). Vom OGH sind Rechtssätze gelesen (9 ObA 88/18h auch in den Zitaten des OGH 9 ObA 113/20p), VfGH B225/07 an den zitierten Stellen im Volltext. 
 
 * **OGH 9 ObA 113/20p**, RS0134287 (24. Februar 2021): Die Betriebsratsvorsitzenden sind zu **allen** Sitzungen einzuladen, nicht nur zu denen mit Bezug zu ihrer Funktion. Die Pflicht ist nicht als Funktion geführt (einzige Voraussetzung ist der Vorsitz).
 * **OGH 9 ObA 88/18h**, RS0132292 (27. September 2018): Die Mitwirkungsrechte nach § 21 Abs 15 sind bürgerlich-rechtliche Ansprüche vor den ordentlichen Gerichten. Der Rechtsweg ist nicht gerechnet.
@@ -71,13 +72,13 @@ Keine belegte Spannung.
 
 ## Annahmen
 
-* Abs 4: Die vier Jahre werden vom Beginn der Funktionsperiode zurückgerechnet; der Gesetzestext nennt keinen Stichtag.
+* Abs 4: Die vier Jahre werden vom Beginn der Funktionsperiode zurückgerechnet; der Gesetzestext nennt keinen Stichtag. Bei Nachbesetzung ist auch der Bestelltag gerechnet, `offen`, wo beide abweichen.
+* Abs 15 Satz 2: Das Teilnahme- und Antragsrecht zu allen Punkten hängt nur am Vorsitz und ist nicht als Funktion geführt; `betriebsratPunktVerlangbar` rechnet die zusätzlichen Tagesordnungspunkte.
 * Fristen am Wochenende: beide Lesarten, dazwischen offen.
 * Vorschläge, Beschlüsse und Anwesenheit sind Eingaben.
 
 ## Nicht modelliert
 
-* @nicht-modelliert 20002128/p21/abs15/satz2: Die Rechtsfolge hängt an einem einzigen Merkmal; eine Funktion gäbe nur die Eingabe zurück.
 * @nicht-modelliert 20002128/p21/abs1/satz1: Einleitung der Aufgabenliste; die Zuständigkeiten stehen in `UG.Zustaendigkeiten`.
 * @nicht-modelliert 20002128/p21/abs1/z1: Zuständigkeit; in `UG.Zustaendigkeiten`.
 * @nicht-modelliert 20002128/p21/abs1/z2: Zuständigkeit; in `UG.Zustaendigkeiten`.
@@ -124,18 +125,19 @@ def unvereinbarAb : Datum := ⟨2018, 3, 1⟩
     * @key 20002128/p21/abs6/satz1 -/
 def groesseZulaessig (mitglieder : Nat) : Bool := mitglieder == 5 || mitglieder == 7 || mitglieder == 9
 
-/-- § 21 Abs 3 Satz 2: Die Größe ändert der Senat mit Zweidrittelmehrheit.
+/-- § 21 Abs 3 Satz 2 und § 25 Abs 6: Die Größe ändert der beschlussfähige Senat mit Zweidrittelmehrheit.
     * @key 20002128/p21/abs3/satz2 -/
-def groesseGeaendert (neu : Nat) (senat : Stimmen) : Wertung :=
-  if groesseZulaessig neu then zweidrittelMehrheit senat else .nein
+def groesseGeaendert (neu : Nat) (senat : Abstimmung) : Wertung :=
+  if groesseZulaessig neu then senat.zweidrittel else .nein
 
 /-- § 21 Abs 6 und Schlussteil Satz 1: Senat und Bundesregierung bestellen gleich viele Mitglieder (je zwei, drei oder vier),
-    dazu kommt ein weiteres; die Regierungsmitglieder nach den Senatsmitgliedern.
+    dazu kommt ein weiteres; die Regierungsmitglieder nach den Senatsmitgliedern. Geprüft sind nur diese Zahlen und die
+    Reihenfolge, nicht Eignung, Unvereinbarkeit oder Frauenanteil.
     * @key 20002128/p21/abs6/z1
     * @key 20002128/p21/abs6/z2
     * @key 20002128/p21/abs6/z3
     * @key 20002128/p21/abs6/s1/satz1 -/
-def zusammensetzungZulaessig (vomSenat vonRegierung weitere : Nat) (regierungNachSenat : Bool) : Bool :=
+def zusammensetzungZahlenRichtig (vomSenat vonRegierung weitere : Nat) (regierungNachSenat : Bool) : Bool :=
   vomSenat == vonRegierung && decide (2 ≤ vomSenat ∧ vomSenat ≤ 4) && weitere == 1 && regierungNachSenat
 
 /-- § 21 Abs 6 Schlussteil Satz 2 und 3: Vorschläge sind zu begründen.
@@ -154,19 +156,29 @@ inductive Vorfunktion where
   | beendet (ende : Datum)
   deriving DecidableEq, Repr
 
-/-- § 21 Abs 4: Darf die Person dem Universitätsrat nicht angehören? Vier Jahre zählen zurück vom Beginn der Funktionsperiode
-    (Lesart: der Text nennt keinen Stichtag; am Tag der genauen Vierjahresgrenze und dahinter offen). `laufend` gilt nur für die
-    politische Funktion; die Mitgliedschaft im Rektorat erfasst Abs 4 rückwirkend vier Jahre.
+/-- § 21 Abs 4 an einem Stichtag: vier Jahre zählen von ihm zurück; am Tag der genauen Vierjahresgrenze offen. Eine Funktion,
+    die am Stichtag noch besteht (auch eine später beendete), schließt aus. -/
+def ausgeschlossenAmStichtag (v : Vorfunktion) (stichtag : Datum) : Wertung :=
+  match v with
+  | .keine => .nein
+  | .laufend => .ja
+  | .beendet ende =>
+    if stichtag.lt (ende.plusJahre 4) then .ja
+    else if stichtag == ende.plusJahre 4 then .offen else .nein
+
+/-- § 21 Abs 4: Darf die Person dem Universitätsrat nicht angehören? Lesart: Der Text nennt keinen Stichtag; gerechnet wird ab
+    dem Beginn der Funktionsperiode. Bei einer Nachbesetzung während der Periode (`nachbesetztAm`, § 21 Abs 8 Satz 6) kommt
+    auch der Tag der Bestellung in Betracht; ergeben beide Tage Verschiedenes, `offen`. `laufend` und `beendet` meinen die
+    politische Funktion oder die Mitgliedschaft im Rektorat dieser Universität.
     * @key 20002128/p21/abs4 -/
-def ausgeschlossenDurchVorfunktion (v : Vorfunktion) (periodenBeginn : Datum) : Wertung :=
+def ausgeschlossenDurchVorfunktion (v : Vorfunktion) (periodenBeginn : Datum) (nachbesetztAm : Option Datum) : Wertung :=
   if periodenBeginn.lt unvereinbarAb then .offen
-  else match v with
-    | .keine => .nein
-    | .laufend => .ja
-    | .beendet ende =>
-      if periodenBeginn.le ende then .offen
-      else if periodenBeginn.lt (ende.plusJahre 4) then .ja
-      else if periodenBeginn == ende.plusJahre 4 then .offen else .nein
+  else match nachbesetztAm with
+    | none => ausgeschlossenAmStichtag v periodenBeginn
+    | some d =>
+      if d.lt periodenBeginn then .offen
+      else if ausgeschlossenAmStichtag v periodenBeginn == ausgeschlossenAmStichtag v d then ausgeschlossenAmStichtag v d
+      else .offen
 
 /-- § 21 Abs 5 Satz 1: die ausgeschlossenen Personengruppen. -/
 structure Personengruppe where
@@ -206,40 +218,42 @@ def periodenEnde (jahr : Nat) : Datum := (⟨jahr + 5, 3, 1⟩ : Datum).vortag
 def bisEndeApril (jahr : Nat) (tag : Datum) : Wertung :=
   rechtzeitigMitOderOhneVerschiebung ⟨jahr, 4, 30⟩ tag
 
-/-- § 21 Abs 8 Satz 5: Wiederwahl ist zulässig, sofern insgesamt nicht mehr als zehn Jahre Amtszeit werden. Der neue
-    Zeitraum zählt mit. `ja`: diese Grenze steht nicht entgegen.
+/-- § 21 Abs 8 Satz 5: Wiederwahl oder Wiederbestellung ist zulässig, sofern insgesamt nicht mehr als zehn Jahre Amtszeit
+    werden; der neue Zeitraum zählt mit. Darüber `nein`. Die Grenze ist nur notwendig, darunter `offen`.
     * @key 20002128/p21/abs8/satz5
     * @key 20002128/p21/abs13/z5 -/
-def amtszeitErlaubtWiederbestellung (bisherMonate neueMonate : Nat) : Wertung := ofBool (decide (bisherMonate + neueMonate ≤ 120))
+def amtszeitErlaubtWiederbestellung (bisherMonate neueMonate : Nat) : Wertung :=
+  if decide (120 < bisherMonate + neueMonate) then .nein else .offen
 
-/-- § 21 Abs 7: Kommt die einvernehmliche Bestellung bis 30. April nicht zustande und verstreicht die Nachfrist, wählt der
-    Senat aus einem Dreiervorschlag des ÖAW-Präsidiums.
+/-- § 21 Abs 7: Kommt die einvernehmliche Bestellung weder bis 30. April noch in der Nachfrist zustande, wählt der Senat aus
+    einem Dreiervorschlag des ÖAW-Präsidiums. Einigung und ergebnisloser Ablauf zugleich sind unmöglich (`offen`).
     * @key 20002128/p21/abs7/satz1
     * @key 20002128/p21/abs7/satz2 -/
-def senatWaehltWeiteresMitglied (bisApril30Bestellt nachfristErgebnislos : Bool) : Wertung :=
-  if bisApril30Bestellt then .nein else if nachfristErgebnislos then .ja else .offen
+def senatWaehltWeiteresMitglied (bisApril30Bestellt einigungInNachfrist nachfristErgebnislos : Bool) : Wertung :=
+  if einigungInNachfrist && nachfristErgebnislos then .offen
+  else if bisApril30Bestellt || einigungInNachfrist then .nein else if nachfristErgebnislos then .ja else .offen
 
 /-- § 21 Abs 7 Satz 3: Das ÖAW-Präsidium legt den Dreiervorschlag binnen eines Monats nach Befassung vor.
     * @key 20002128/p21/abs7/satz3 -/
 def oeawVorschlagRechtzeitig (befassung tag : Datum) : Wertung :=
   if tag.lt befassung then .offen else rechtzeitigMitOderOhneVerschiebung (befassung.plusMonate 1) tag
 
-/-- § 21 Abs 9: Der Vorsitz wird aus den Mitgliedern mit einfacher Mehrheit gewählt.
+/-- § 21 Abs 9 und 12: Der Vorsitz wird aus den Mitgliedern mit einfacher Mehrheit gewählt, wenn der Universitätsrat
+    beschlussfähig ist.
     * @key 20002128/p21/abs9 -/
-def vorsitzGewaehlt (mitgliedDesRats : Bool) (s : Stimmen) : Wertung := if mitgliedDesRats then einfacheMehrheit s else .nein
+def vorsitzGewaehlt (mitgliedDesRats : Bool) (a : Abstimmung) : Wertung := if mitgliedDesRats then a.einfach else .nein
 
 /-- § 21 Abs 12: beschlussfähig, wenn wenigstens die Hälfte der festgelegten Mitgliederzahl anwesend ist (auch bei vakanten
     Sitzen, Satz 4); Stimmübertragungen zählen nicht. `festgelegt` ist die Zahl nach Abs 3.
     * @key 20002128/p21/abs12/satz1
     * @key 20002128/p21/abs12/satz2
     * @key 20002128/p21/abs12/satz4 -/
-def beschlussfaehig (festgelegt persoenlichAnwesend : Nat) : Bool := decide (festgelegt ≤ 2 * persoenlichAnwesend)
+def beschlussfaehig (festgelegt persoenlichAnwesend : Nat) : Bool := quorumErreicht festgelegt persoenlichAnwesend
 
-/-- § 21 Abs 12 Satz 3: Beschluss mit Stimmenmehrheit der Anwesenden, wenn beschlussfähig.
+/-- § 21 Abs 12 Satz 3: Beschluss mit Stimmenmehrheit (gerechnet: der abgegebenen Stimmen), wenn beschlussfähig.
     * @key 20002128/p21/abs12/satz3 -/
 def beschluss (festgelegt persoenlichAnwesend : Nat) (s : Stimmen) : Wertung :=
-  if beschlussfaehig festgelegt persoenlichAnwesend && decide (s.ja + s.nein + s.enthaltung ≤ persoenlichAnwesend) then einfacheMehrheit s
-  else if beschlussfaehig festgelegt persoenlichAnwesend then .offen else .nein
+  Abstimmung.einfach ⟨festgelegt, persoenlichAnwesend, s⟩
 
 /-- § 21 Abs 13: Gründe für das Ende der Mitgliedschaft. -/
 inductive Endgrund where
@@ -260,23 +274,37 @@ def mitgliedschaftEndet : List Endgrund → Wertung
   | [] => .offen
   | _ => .ja
 
-/-- § 21 Abs 14: Die Bundesministerin oder der Bundesminister beruft mit Bescheid ab, bei schwerer Pflichtverletzung,
+/-- § 21 Abs 14: Die Bundesministerin oder der Bundesminister kann mit Bescheid abberufen, bei schwerer Pflichtverletzung,
     strafgerichtlicher Verurteilung oder mangelnder gesundheitlicher Eignung (nicht: Vertrauensverlust) und mit
-    übereinstimmenden Zweidrittelbeschlüssen von Senat und Rektorat. Ohne Grund trägt der Satz nichts (`offen`), ohne
-    Beschlüsse ist die Abberufung ausgeschlossen.
+    übereinstimmenden Zweidrittelbeschlüssen von Senat (beschlussfähig, § 25 Abs 6) und Rektorat (ohne gesetzliches Quorum).
+    Ohne Beschlüsse `nein`. Ohne Grund `offen`, nicht `nein`: ‚kann … wegen … abberufen werden‘ sagt nicht ausdrücklich ‚nur‘.
     * @key 20002128/p21/abs14/satz1
     * @key 20002128/p21/abs14/satz2 -/
-def abberufungZulaessig (pflichtverletzung : Wertung) (verurteilung : Bool) (gesundheit : Wertung) (senat rektorat : Stimmen) : Wertung :=
-  if zweidrittelMehrheit senat == .nein || zweidrittelMehrheit rektorat == .nein then .nein
+def abberufungZulaessig (pflichtverletzung : Wertung) (verurteilung : Bool) (gesundheit : Wertung) (senat : Abstimmung)
+    (rektorat : Stimmen) : Wertung :=
+  if senat.zweidrittel == .nein || zweidrittelMehrheit rektorat == .nein then .nein
   else if oder pflichtverletzung (oder (ofBool verurteilung) gesundheit) == .ja
-      && zweidrittelMehrheit senat == .ja && zweidrittelMehrheit rektorat == .ja then .ja
+      && senat.zweidrittel == .ja && zweidrittelMehrheit rektorat == .ja then .ja
   else .offen
 
+/-- § 21 Abs 15 Satz 2: Die Vorsitzenden der Betriebsräte können Punkte auf die Tagesordnung setzen lassen, die unmittelbar mit
+    ihrer Funktion als Betriebsrat zusammenhängen und in die Zuständigkeit des Universitätsrats fallen. Sonst `offen`.
+    * @key 20002128/p21/abs15/satz2 -/
+def betriebsratPunktVerlangbar (vorsitzBetriebsrat funktionsZusammenhang zustaendigkeitRat : Bool) : Wertung :=
+  if vorsitzBetriebsrat && funktionsZusammenhang && zustaendigkeitRat then .ja else .offen
 
-/-- § 21 Abs 15 Satz 3: stimmberechtigt bei den eigenen Punkten (mit Zusammenhang zur Funktion und Zuständigkeit des Rats);
-    Beschlüsse dazu brauchen zwei Drittel der Anwesenden.
+/-- § 21 Abs 15 Satz 3 und Abs 12: Bei den eigenen Punkten sind die Betriebsratsvorsitzenden stimmberechtigt; der Beschluss
+    braucht zwei Drittel der Anwesenden. Lesart offen gehalten: Gerechnet wird mit allen stimmberechtigt Anwesenden (samt
+    Betriebsrat) und nur mit den anwesenden Mitgliedern; gehen die beiden auseinander, `offen`. Mehr als zwei Betriebsräte,
+    mehr Mitglieder als festgelegt oder mehr Ja als Stimmberechtigte sind unmöglich (`offen`).
     * @key 20002128/p21/abs15/satz3 -/
-def betriebsratPunktBeschlossen (eigenerPunkt : Bool) (s : Stimmen) : Wertung := if eigenerPunkt then zweidrittelMehrheit s else .offen
+def betriebsratPunktBeschlossen (eigenerPunkt : Bool) (festgelegt mitgliederAnwesend stimmberechtigtAnwesend ja : Nat) : Wertung :=
+  if !eigenerPunkt then .offen
+  else if decide (festgelegt < mitgliederAnwesend ∨ stimmberechtigtAnwesend < mitgliederAnwesend ∨
+      mitgliederAnwesend + 2 < stimmberechtigtAnwesend ∨ stimmberechtigtAnwesend < ja) then .offen
+  else if !quorumErreicht festgelegt mitgliederAnwesend then .nein
+  else if decide (2 * stimmberechtigtAnwesend ≤ 3 * ja) then .ja
+  else if decide (3 * ja < 2 * mitgliederAnwesend) then .nein else .offen
 
 /-- § 21 Abs 15 Satz 1: Wer hat das Recht, angehört zu werden? Rektorat, Vorsitz des Senats, Vorsitz des Arbeitskreises für
     Gleichbehandlungsfragen und Vorsitz der Hochschülerschaft an dieser Universität, je zu Punkten ihres Aufgabenbereichs.
@@ -329,21 +357,26 @@ def budgetStand (vorlage heute : Datum) (entscheidung : Option (Datum × Bool)) 
 /-- **Größe und Zusammensetzung.** -/
 theorem uni_unirat_groesse :
     groesseZulaessig 5 = true ∧ groesseZulaessig 7 = true ∧ groesseZulaessig 9 = true ∧ groesseZulaessig 6 = false ∧
-    groesseZulaessig 11 = false ∧ groesseGeaendert 9 ⟨12, 6, 0⟩ = .ja ∧ groesseGeaendert 9 ⟨11, 7, 0⟩ = .nein ∧
-    groesseGeaendert 8 ⟨18, 0, 0⟩ = .nein ∧ zusammensetzungZulaessig 2 2 1 true = true ∧ zusammensetzungZulaessig 4 4 1 true = true ∧
-    zusammensetzungZulaessig 3 4 1 true = false ∧ zusammensetzungZulaessig 1 1 1 true = false ∧ zusammensetzungZulaessig 5 5 1 true = false ∧
-    zusammensetzungZulaessig 2 2 2 true = false ∧ zusammensetzungZulaessig 2 2 0 true = false ∧
-    zusammensetzungZulaessig 2 2 1 false = false ∧ vorschlagFormgerecht false = .nein ∧ vorschlagFormgerecht true = .offen := by decide
+    groesseZulaessig 11 = false ∧ groesseGeaendert 9 ⟨18, 18, ⟨12, 6, 0⟩⟩ = .ja ∧ groesseGeaendert 9 ⟨18, 18, ⟨11, 7, 0⟩⟩ = .nein ∧
+    groesseGeaendert 9 ⟨18, 8, ⟨8, 0, 0⟩⟩ = .nein ∧ groesseGeaendert 8 ⟨18, 18, ⟨18, 0, 0⟩⟩ = .nein ∧
+    zusammensetzungZahlenRichtig 2 2 1 true = true ∧ zusammensetzungZahlenRichtig 4 4 1 true = true ∧
+    zusammensetzungZahlenRichtig 3 4 1 true = false ∧ zusammensetzungZahlenRichtig 1 1 1 true = false ∧
+    zusammensetzungZahlenRichtig 5 5 1 true = false ∧ zusammensetzungZahlenRichtig 2 2 2 true = false ∧
+    zusammensetzungZahlenRichtig 2 2 0 true = false ∧ zusammensetzungZahlenRichtig 2 2 1 false = false ∧
+    vorschlagFormgerecht false = .nein ∧ vorschlagFormgerecht true = .offen := by decide
 
 /-- **Unvereinbarkeiten.** -/
 theorem uni_unirat_unvereinbar :
-    ausgeschlossenDurchVorfunktion .laufend ⟨2028, 3, 1⟩ = .ja ∧ ausgeschlossenDurchVorfunktion .keine ⟨2028, 3, 1⟩ = .nein ∧
-    ausgeschlossenDurchVorfunktion (.beendet ⟨2026, 3, 1⟩) ⟨2028, 3, 1⟩ = .ja ∧
-    ausgeschlossenDurchVorfunktion (.beendet ⟨2024, 3, 2⟩) ⟨2028, 3, 1⟩ = .ja ∧
-    ausgeschlossenDurchVorfunktion (.beendet ⟨2024, 3, 1⟩) ⟨2028, 3, 1⟩ = .offen ∧
-    ausgeschlossenDurchVorfunktion (.beendet ⟨2024, 2, 29⟩) ⟨2028, 3, 1⟩ = .nein ∧
-    ausgeschlossenDurchVorfunktion (.beendet ⟨2028, 3, 1⟩) ⟨2028, 3, 1⟩ = .offen ∧
-    ausgeschlossenDurchVorfunktion .laufend ⟨2018, 3, 1⟩ = .ja ∧ ausgeschlossenDurchVorfunktion .laufend ⟨2018, 2, 28⟩ = .offen ∧
+    ausgeschlossenDurchVorfunktion .laufend ⟨2028, 3, 1⟩ none = .ja ∧ ausgeschlossenDurchVorfunktion .keine ⟨2028, 3, 1⟩ none = .nein ∧
+    ausgeschlossenDurchVorfunktion (.beendet ⟨2026, 3, 1⟩) ⟨2028, 3, 1⟩ none = .ja ∧
+    ausgeschlossenDurchVorfunktion (.beendet ⟨2024, 3, 2⟩) ⟨2028, 3, 1⟩ none = .ja ∧
+    ausgeschlossenDurchVorfunktion (.beendet ⟨2024, 3, 1⟩) ⟨2028, 3, 1⟩ none = .offen ∧
+    ausgeschlossenDurchVorfunktion (.beendet ⟨2024, 2, 29⟩) ⟨2028, 3, 1⟩ none = .nein ∧
+    ausgeschlossenDurchVorfunktion (.beendet ⟨2028, 6, 1⟩) ⟨2028, 3, 1⟩ none = .ja ∧
+    ausgeschlossenDurchVorfunktion (.beendet ⟨2024, 4, 1⟩) ⟨2028, 3, 1⟩ (some ⟨2029, 1, 1⟩) = .offen ∧
+    ausgeschlossenDurchVorfunktion (.beendet ⟨2026, 3, 1⟩) ⟨2028, 3, 1⟩ (some ⟨2029, 1, 1⟩) = .ja ∧
+    ausgeschlossenDurchVorfunktion .keine ⟨2028, 3, 1⟩ (some ⟨2028, 2, 28⟩) = .offen ∧
+    ausgeschlossenDurchVorfunktion .laufend ⟨2018, 3, 1⟩ none = .ja ∧ ausgeschlossenDurchVorfunktion .laufend ⟨2018, 2, 28⟩ none = .offen ∧
     ausgeschlossenNachAbs5 ⟨true, false, false, false, false⟩ false = .ja ∧ ausgeschlossenNachAbs5 ⟨false, true, false, false, false⟩ false = .ja ∧
     ausgeschlossenNachAbs5 ⟨false, false, true, false, false⟩ false = .ja ∧ ausgeschlossenNachAbs5 ⟨false, false, false, true, false⟩ false = .ja ∧
     ausgeschlossenNachAbs5 ⟨false, false, false, false, true⟩ false = .ja ∧ ausgeschlossenNachAbs5 ⟨false, false, false, false, false⟩ true = .ja ∧
@@ -355,25 +388,37 @@ theorem uni_unirat_unvereinbar :
 /-- **Funktionsperiode, Amtszeit, weiteres Mitglied.** -/
 theorem uni_unirat_periode :
     periodenEnde 2028 = ⟨2033, 2, 28⟩ ∧ bisEndeApril 2027 ⟨2027, 4, 30⟩ = .ja ∧ bisEndeApril 2027 ⟨2027, 5, 1⟩ = .nein ∧
-    bisEndeApril 2027 ⟨2027, 5, 4⟩ = .nein ∧ bisEndeApril 2028 ⟨2028, 5, 1⟩ = .offen ∧ bisEndeApril 2028 ⟨2028, 5, 3⟩ = .nein ∧ amtszeitErlaubtWiederbestellung 60 60 = .ja ∧ amtszeitErlaubtWiederbestellung 61 60 = .nein ∧
-    senatWaehltWeiteresMitglied true true = .nein ∧ senatWaehltWeiteresMitglied false true = .ja ∧
-    senatWaehltWeiteresMitglied false false = .offen ∧ oeawVorschlagRechtzeitig ⟨2027, 6, 1⟩ ⟨2027, 7, 1⟩ = .ja ∧
+    bisEndeApril 2027 ⟨2027, 5, 4⟩ = .nein ∧ bisEndeApril 2028 ⟨2028, 5, 1⟩ = .offen ∧ bisEndeApril 2028 ⟨2028, 5, 3⟩ = .nein ∧
+    amtszeitErlaubtWiederbestellung 60 60 = .offen ∧ amtszeitErlaubtWiederbestellung 61 60 = .nein ∧
+    senatWaehltWeiteresMitglied true false false = .nein ∧ senatWaehltWeiteresMitglied false true false = .nein ∧
+    senatWaehltWeiteresMitglied false false true = .ja ∧ senatWaehltWeiteresMitglied false false false = .offen ∧
+    senatWaehltWeiteresMitglied false true true = .offen ∧ oeawVorschlagRechtzeitig ⟨2027, 6, 1⟩ ⟨2027, 7, 1⟩ = .ja ∧
     oeawVorschlagRechtzeitig ⟨2027, 6, 1⟩ ⟨2027, 7, 2⟩ = .nein ∧ oeawVorschlagRechtzeitig ⟨2027, 6, 1⟩ ⟨2027, 5, 31⟩ = .offen ∧
-    vorsitzGewaehlt true ⟨3, 2, 0⟩ = .ja ∧ vorsitzGewaehlt false ⟨5, 0, 0⟩ = .nein := by decide +kernel
+    vorsitzGewaehlt true ⟨7, 7, ⟨3, 2, 0⟩⟩ = .ja ∧ vorsitzGewaehlt false ⟨7, 7, ⟨5, 0, 0⟩⟩ = .nein ∧
+    vorsitzGewaehlt true ⟨7, 3, ⟨3, 0, 0⟩⟩ = .nein := by decide +kernel
 
 /-- **Beschlüsse, Ende der Mitgliedschaft, Abberufung.** -/
 theorem uni_unirat_beschluss :
     beschlussfaehig 7 4 = true ∧ beschlussfaehig 7 3 = false ∧ beschlussfaehig 6 3 = true ∧
     beschluss 7 4 ⟨3, 1, 0⟩ = .ja ∧ beschluss 7 3 ⟨3, 0, 0⟩ = .nein ∧ beschluss 7 4 ⟨4, 1, 0⟩ = .offen ∧ beschluss 7 4 ⟨1, 2, 1⟩ = .nein ∧ beschluss 7 4 ⟨3, 1, 1⟩ = .offen ∧
     mitgliedschaftEndet [] = .offen ∧ mitgliedschaftEndet [.tod] = .ja ∧ mitgliedschaftEndet [.verzicht, .zehnJahre] = .ja ∧
-    abberufungZulaessig .ja false .nein ⟨12, 6, 0⟩ ⟨3, 0, 0⟩ = .ja ∧ abberufungZulaessig .nein true .nein ⟨12, 6, 0⟩ ⟨3, 0, 0⟩ = .ja ∧
-    abberufungZulaessig .nein false .ja ⟨12, 6, 0⟩ ⟨3, 0, 0⟩ = .ja ∧ abberufungZulaessig .nein false .nein ⟨12, 6, 0⟩ ⟨3, 0, 0⟩ = .offen ∧
-    abberufungZulaessig .ja true .ja ⟨11, 7, 0⟩ ⟨3, 0, 0⟩ = .nein ∧ abberufungZulaessig .ja true .ja ⟨18, 0, 0⟩ ⟨1, 2, 0⟩ = .nein ∧
-    abberufungZulaessig .ja false .nein ⟨12, 3, 4⟩ ⟨3, 0, 0⟩ = .offen ∧ abberufungZulaessig .ja false .nein ⟨12, 6, 0⟩ ⟨2, 0, 2⟩ = .offen := by decide
+    abberufungZulaessig .ja false .nein ⟨18, 18, ⟨12, 6, 0⟩⟩ ⟨3, 0, 0⟩ = .ja ∧ abberufungZulaessig .nein true .nein ⟨18, 18, ⟨12, 6, 0⟩⟩ ⟨3, 0, 0⟩ = .ja ∧
+    abberufungZulaessig .nein false .ja ⟨18, 18, ⟨12, 6, 0⟩⟩ ⟨3, 0, 0⟩ = .ja ∧ abberufungZulaessig .nein false .nein ⟨18, 18, ⟨12, 6, 0⟩⟩ ⟨3, 0, 0⟩ = .offen ∧
+    abberufungZulaessig .ja true .ja ⟨18, 18, ⟨11, 7, 0⟩⟩ ⟨3, 0, 0⟩ = .nein ∧ abberufungZulaessig .ja true .ja ⟨18, 8, ⟨8, 0, 0⟩⟩ ⟨3, 0, 0⟩ = .nein ∧
+    abberufungZulaessig .ja true .ja ⟨18, 18, ⟨18, 0, 0⟩⟩ ⟨1, 2, 0⟩ = .nein ∧
+    abberufungZulaessig .ja false .nein ⟨19, 19, ⟨12, 3, 4⟩⟩ ⟨3, 0, 0⟩ = .offen ∧ abberufungZulaessig .ja false .nein ⟨18, 18, ⟨12, 6, 0⟩⟩ ⟨2, 0, 2⟩ = .offen := by decide
 
 /-- **Teilnahmerechte.** -/
-theorem uni_unirat_teilnahme : betriebsratPunktBeschlossen true ⟨4, 2, 0⟩ = .ja ∧
-    betriebsratPunktBeschlossen true ⟨3, 2, 0⟩ = .nein ∧ betriebsratPunktBeschlossen false ⟨5, 0, 0⟩ = .offen ∧
+theorem uni_unirat_teilnahme :
+    betriebsratPunktVerlangbar true true true = .ja ∧ betriebsratPunktVerlangbar false true true = .offen ∧
+    betriebsratPunktVerlangbar true false true = .offen ∧ betriebsratPunktVerlangbar true true false = .offen ∧
+    betriebsratPunktBeschlossen true 9 9 11 8 = .ja ∧ betriebsratPunktBeschlossen true 9 9 11 7 = .offen ∧
+    betriebsratPunktBeschlossen true 9 9 11 6 = .offen ∧
+    betriebsratPunktBeschlossen true 9 9 11 5 = .nein ∧ betriebsratPunktBeschlossen true 9 9 9 6 = .ja ∧
+    betriebsratPunktBeschlossen true 9 9 9 5 = .nein ∧ betriebsratPunktBeschlossen true 9 9 9 4 = .nein ∧
+    betriebsratPunktBeschlossen true 9 4 4 4 = .nein ∧ betriebsratPunktBeschlossen true 9 9 12 9 = .offen ∧
+    betriebsratPunktBeschlossen true 9 9 9 10 = .offen ∧ betriebsratPunktBeschlossen true 9 10 10 9 = .offen ∧
+    betriebsratPunktBeschlossen true 9 9 8 8 = .offen ∧ betriebsratPunktBeschlossen false 9 9 9 9 = .offen ∧
     angehoertWerden true true = .ja ∧ angehoertWerden true false = .offen ∧ angehoertWerden false true = .offen := by decide
 
 /-- **Fristen des Universitätsrats.** -/

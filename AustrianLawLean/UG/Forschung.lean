@@ -40,7 +40,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Gesucht im RIS am 31. Dezember 2026, Justiz (`UG 2002 §26` bis `§28`), Verwaltungsgerichtshof und Verfassungsgerichtshof (`UniversitätsG 2002 §26` bis `§28`). Gelesen sind Rechtssätze, nicht die Volltexte.
+Gesucht im RIS am 31. Dezember 2026, Justiz (`UG 2002 §26` bis `§28`), Verwaltungsgerichtshof und Verfassungsgerichtshof (`UniversitätsG 2002 §26` bis `§28`). VwGH Ra 2018/12/0017 ist an der zitierten Stelle im Volltext gelesen.
 
 * **VwGH Ra 2018/12/0017** (30. April 2019, `ECLI:AT:VWGH:2019:RA2018120017.L02`, zu § 26 Abs 1 letzter Satz idF BGBl I 2015/131): Vorhaben aus dem Fach, Drittmittel, Meldung nach § 26 Abs 4 und keine Untersagung; dann greift die Zurechnung zur Universitätsforschung ohne Interessenabwägung zwischen Projektleitung und Universität. Als `zaehltZurUniversitaetsforschung` gerechnet. Ob Publikationen Dienstpflichten eines Beamten sind, richtet sich nach §§ 155 und 172 BDG 1979 und ist nicht gerechnet.
 * Justiz §§ 26 und 27: kein Rechtssatz unter diesen Normbezeichnungen. § 28: keine Treffer. VwGH § 27: ein Treffer, nicht gelesen.
@@ -51,11 +51,12 @@ Keine belegte Spannung.
 
 ## Befunde
 
-* **Ein Drittmittelprojekt darf das Rektorat nur aus zwei Gründen untersagen: Beeinträchtigung oder fehlender Kostenersatz (`uni_drittmittel`).**
+* **Ein Drittmittelprojekt darf das Rektorat nur wegen Beeinträchtigung oder fehlenden Kostenersatzes untersagen; liegt keiner der beiden Gründe vor, `nein` (`uni_drittmittel`).**
 
 ## Annahmen
 
 * Die Beeinträchtigungen und die Kostenersatz-Vereinbarung sind Eingaben.
+* § 26 Abs 4 Satz 2 ist eine Beschränkung („nur zu untersagen, wenn“); ob das Rektorat bei Vorliegen eines Grundes untersagen muss oder darf, rechnet das Modell nicht (`offen`).
 * § 27 Abs 2: Geld in Cent; ‚im Rahmen der Einnahmen‘ ist als Ausgabe ≤ Einnahmen gelesen.
 
 ## Nicht modelliert
@@ -82,17 +83,19 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- § 26 Abs 1 Satz 1: Angehörige des wissenschaftlichen und künstlerischen Universitätspersonals dürfen in ihrem Fach
-    Vorhaben aus Drittmitteln an der Universität einwerben und durchführen. Andere Personen: § 26 sagt nichts.
+    Vorhaben, die nicht aus dem Budget der Universität, sondern durch Aufträge, Forschungsförderung oder Zuwendungen Dritter
+    finanziert werden, an der Universität einwerben und durchführen. Andere Fälle: § 26 sagt nichts.
     * @key 20002128/p26/abs1/satz1 -/
-def einwerbenBerechtigt (wissenschaftlichesOderKuenstlerischesPersonal imFach : Bool) : Wertung :=
-  if wissenschaftlichesOderKuenstlerischesPersonal && imFach then .ja else .offen
+def einwerbenBerechtigt (wissenschaftlichesOderKuenstlerischesPersonal imFach drittfinanziert : Bool) : Wertung :=
+  if wissenschaftlichesOderKuenstlerischesPersonal && imFach && drittfinanziert then .ja else .offen
 
-/-- § 26 Abs 1 Satz 2: Die Durchführung zählt zur Universitätsforschung bzw. zur universitären Entwicklung und Erschließung der
-    Künste, wenn das Vorhaben unter Abs 1 fällt (Drittmittel, eigenes Fach), gemeldet und nicht untersagt wurde. VwGH
-    Ra 2018/12/0017: dann ohne Interessenabwägung. Sonst: offen (andere Wege sind nicht geprüft).
+/-- § 26 Abs 1 Satz 2: Die Durchführung „solcher Vorhaben“ (Abs 1 Satz 1: Personal, eigenes Fach, Drittmittel) zählt zur
+    Universitätsforschung bzw. zur universitären Entwicklung und Erschließung der Künste, wenn sie gemeldet und nicht untersagt
+    wurde. VwGH Ra 2018/12/0017: dann ohne Interessenabwägung. Sonst: offen (andere Wege sind nicht geprüft).
     * @key 20002128/p26/abs1/satz2 -/
-def zaehltZurUniversitaetsforschung (drittmittelVorhaben imFach gemeldet untersagt : Bool) : Wertung :=
-  if drittmittelVorhaben && imFach && gemeldet && !untersagt then .ja else .offen
+def zaehltZurUniversitaetsforschung (wissenschaftlichesOderKuenstlerischesPersonal drittmittelVorhaben imFach gemeldet untersagt :
+    Bool) : Wertung :=
+  if wissenschaftlichesOderKuenstlerischesPersonal && drittmittelVorhaben && imFach && gemeldet && !untersagt then .ja else .offen
 
 /-- § 26 Abs 2: Voraussetzung ist, dass Arbeitspflichten, Aufgaben der Organisationseinheit (Forschung, Kunst, Lehre) und
     Rechte und Pflichten anderer nicht beeinträchtigt werden. Jede Beeinträchtigung ist eine Eingabe.
@@ -104,20 +107,24 @@ def zaehltZurUniversitaetsforschung (drittmittelVorhaben imFach gemeldet untersa
 def voraussetzungenErfuellt (arbeitspflichtenBeeintraechtigt einheitBeeintraechtigt andereBeeintraechtigt : Wertung) : Wertung :=
   und (und arbeitspflichtenBeeintraechtigt.nicht einheitBeeintraechtigt.nicht) andereBeeintraechtigt.nicht
 
-/-- § 26 Abs 4 Satz 2: Das Rektorat darf nur untersagen, wenn die Voraussetzungen des Abs 2 nicht erfüllt sind oder keine
-    Vereinbarung über den vollen Kostenersatz vorliegt (Abs 3).
+/-- § 26 Abs 4 Satz 2: Das Vorhaben ist „nur zu untersagen, wenn“ die Voraussetzungen des Abs 2 nicht erfüllt sind oder
+    keine Vereinbarung über den vollen Kostenersatz vorliegt. Das ist eine notwendige Bedingung: fehlen beide Gründe, `nein`;
+    sonst `offen`. `kostenersatzNoetig`: nur bei Forschungsaufträgen oder künstlerischen Arbeiten im Auftrag Dritter (Abs 3
+    Satz 1); bei Forschungsförderung oder sonstigen Zuwendungen verlangt Abs 3 keinen.
     * @key 20002128/p26/abs4/satz2
     * @key 20002128/p26/abs3/satz1 -/
 def untersagungZulaessig (voraussetzungen : Wertung) (kostenersatzNoetig vereinbart : Bool) : Wertung :=
-  oder voraussetzungen.nicht (ofBool (kostenersatzNoetig && !vereinbart))
+  match oder voraussetzungen.nicht (ofBool (kostenersatzNoetig && !vereinbart)) with
+  | .nein => .nein
+  | _ => .offen
 
-/-- § 26 Abs 4 Satz 1: Meldung vor der Übernahme und Durchführung. `meldung = none`: nicht gemeldet.
+/-- § 26 Abs 4 Satz 1: Meldung vor der beabsichtigten Übernahme und Durchführung. `meldung = none`: nicht gemeldet. Am Tag des
+    Beginns selbst ist offen, ob vorher oder nachher.
     * @key 20002128/p26/abs4/satz1 -/
 def meldungRechtzeitig (meldung : Option Datum) (beginn : Datum) : Wertung :=
   match meldung with
-  | some m => ofBool (m.lt beginn)
+  | some m => if m == beginn then .offen else ofBool (m.lt beginn)
   | none => .nein
-
 
 /-- § 26 Abs 6: Mitarbeitende am Vorhaben sind auf Vorschlag der oder des Durchführenden gegen Ersatz der Personalkosten
     befristet in ein Arbeitsverhältnis zur Universität aufzunehmen.
@@ -133,8 +140,9 @@ inductive Einheitsgeschaeft where
   | pruefUndGutachterTaetigkeit
   | gebrauchErworbenen
 
-/-- § 27 Abs 1: Berechtigung der Leiterin oder des Leiters einer Organisationseinheit. `dientForschung`: nur bei Z 3 verlangt;
-    `anerkanntePruefanstalt` nur bei Z 4. Bei Entzug nach Missbrauch (letzter Satz) nein.
+/-- § 27 Abs 1: Berechtigung der Leiterin oder des Leiters einer Organisationseinheit. `dientForschung`: nur bei Z 3 verlangt
+    (‚soweit‘); `anerkanntePruefanstalt` nur bei Z 4 (‚sofern‘). Fehlt eines davon, gibt § 27 die Berechtigung nicht her, sagt
+    aber auch nichts anderes (`offen`). Bei Entzug nach Missbrauch (letzter Satz) nein.
     * @key 20002128/p27/abs1/satz1
     * @key 20002128/p27/abs1/z1
     * @key 20002128/p27/abs1/z2
@@ -149,14 +157,15 @@ def leiterBerechtigt (leiter entzogen zusammenhangMitAufgaben : Bool) (g : Einhe
   else if !zusammenhangMitAufgaben then .offen
   else match g with
     | .auftragsforschung => if dientForschung then .ja else .offen
-    | .pruefUndGutachterTaetigkeit => if anerkanntePruefanstalt then .ja else .nein
+    | .pruefUndGutachterTaetigkeit => if anerkanntePruefanstalt then .ja else .offen
     | _ => .ja
 
-/-- § 27 Abs 2: Wer mit der Erfüllung eines Auftragsvertrags verantwortlich betraut ist, ist zu den nötigen Geschäften und zur
-    Verfügung über die Mittel im Rahmen der Einnahmen dieses Vertrags zu ermächtigen.
+/-- § 27 Abs 2: Wer mit der Erfüllung eines Vertrags nach Abs 1 Z 3 verantwortlich betraut ist, ist zu den dafür erforderlichen
+    Rechtsgeschäften und zur Verfügung über die Mittel im Rahmen der Einnahmen aus diesem Vertrag zu ermächtigen. Die Pflicht
+    reicht nur so weit. `erforderlich`: das Geschäft ist für die Vertragserfüllung nötig.
     * @key 20002128/p27/abs2/satz1 -/
-def projektleiterZuErmaechtigen (verantwortlichBetraut : Bool) (ausgabeCent einnahmenCent : Nat) : Wertung :=
-  if !verantwortlichBetraut then .offen else ofBool (decide (ausgabeCent ≤ einnahmenCent))
+def projektleiterZuErmaechtigen (verantwortlichBetraut : Bool) (erforderlich : Wertung) (ausgabeCent einnahmenCent : Nat) : Wertung :=
+  if !verantwortlichBetraut then .offen else und erforderlich (ofBool (decide (ausgabeCent ≤ einnahmenCent)))
 
 
 /-- § 28 Abs 1 Satz 1: Die Rektorin oder der Rektor legt unter Beachtung der Richtlinien des Rektorats fest, wer
@@ -177,21 +186,23 @@ def kostenersatzZuLeisten (auftragDritter ressourcenInAnspruch : Bool) : Wertung
 def fuerEigeneEinheitZuVerwenden (zweckgewidmet : Bool) : Wertung := if zweckgewidmet then .offen else .ja
 
 
-/-- **Drittmittelprojekte der Forschenden:** wer darf, unter welchen Voraussetzungen und wann darf das Rektorat untersagen. -/
+/-- **Drittmittelprojekte der Forschenden:** wer darf, unter welchen Voraussetzungen und wann das Rektorat nicht untersagen
+    darf. -/
 theorem uni_drittmittel :
-    einwerbenBerechtigt true true = .ja ∧ einwerbenBerechtigt true false = .offen ∧ einwerbenBerechtigt false true = .offen ∧
+    einwerbenBerechtigt true true true = .ja ∧ einwerbenBerechtigt true false true = .offen ∧
+    einwerbenBerechtigt false true true = .offen ∧ einwerbenBerechtigt true true false = .offen ∧
     voraussetzungenErfuellt .nein .nein .nein = .ja ∧ voraussetzungenErfuellt .ja .nein .nein = .nein ∧
     voraussetzungenErfuellt .nein .ja .nein = .nein ∧ voraussetzungenErfuellt .nein .nein .ja = .nein ∧
     voraussetzungenErfuellt .offen .nein .nein = .offen ∧
-    untersagungZulaessig .ja true true = .nein ∧ untersagungZulaessig .nein true true = .ja ∧
-    untersagungZulaessig .ja true false = .ja ∧ untersagungZulaessig .ja false false = .nein ∧
+    untersagungZulaessig .ja true true = .nein ∧ untersagungZulaessig .nein true true = .offen ∧
+    untersagungZulaessig .ja true false = .offen ∧ untersagungZulaessig .ja false false = .nein ∧
     untersagungZulaessig .offen true true = .offen ∧
-    meldungRechtzeitig (some ⟨2027, 3, 1⟩) ⟨2027, 3, 2⟩ = .ja ∧ meldungRechtzeitig (some ⟨2027, 3, 2⟩) ⟨2027, 3, 2⟩ = .nein ∧
-    meldungRechtzeitig none ⟨2027, 3, 2⟩ = .nein ∧
+    meldungRechtzeitig (some ⟨2027, 3, 1⟩) ⟨2027, 3, 2⟩ = .ja ∧ meldungRechtzeitig (some ⟨2027, 3, 2⟩) ⟨2027, 3, 2⟩ = .offen ∧
+    meldungRechtzeitig (some ⟨2027, 3, 3⟩) ⟨2027, 3, 2⟩ = .nein ∧ meldungRechtzeitig none ⟨2027, 3, 2⟩ = .nein ∧
     aufnahmePflicht true true = .ja ∧ aufnahmePflicht true false = .offen ∧ aufnahmePflicht false true = .offen ∧
-    zaehltZurUniversitaetsforschung true true true false = .ja ∧ zaehltZurUniversitaetsforschung false true true false = .offen ∧
-    zaehltZurUniversitaetsforschung true false true false = .offen ∧ zaehltZurUniversitaetsforschung true true false false = .offen ∧
-    zaehltZurUniversitaetsforschung true true true true = .offen := by
+    zaehltZurUniversitaetsforschung true true true true false = .ja ∧ zaehltZurUniversitaetsforschung false true true true false = .offen ∧
+    zaehltZurUniversitaetsforschung true false true true false = .offen ∧ zaehltZurUniversitaetsforschung true true false true false = .offen ∧
+    zaehltZurUniversitaetsforschung true true true false false = .offen ∧ zaehltZurUniversitaetsforschung true true true true true = .offen := by
   decide +kernel
 
 /-- **Berechtigung der Leitung einer Organisationseinheit und Vollmachten.** -/
@@ -201,13 +212,14 @@ theorem uni_einheit_vollmacht :
     leiterBerechtigt true false true .auftragsforschung true false = .ja ∧
     leiterBerechtigt true false true .auftragsforschung false false = .offen ∧
     leiterBerechtigt true false true .pruefUndGutachterTaetigkeit false true = .ja ∧
-    leiterBerechtigt true false true .pruefUndGutachterTaetigkeit false false = .nein ∧
+    leiterBerechtigt true false true .pruefUndGutachterTaetigkeit false false = .offen ∧
     leiterBerechtigt true false true .gebrauchErworbenen false false = .ja ∧
     leiterBerechtigt true true true .foerderungAnnehmen false false = .nein ∧
     leiterBerechtigt false false true .foerderungAnnehmen false false = .offen ∧
     leiterBerechtigt true false false .foerderungAnnehmen false false = .offen ∧
-    projektleiterZuErmaechtigen true 100 100 = .ja ∧ projektleiterZuErmaechtigen true 101 100 = .nein ∧
-    projektleiterZuErmaechtigen false 1 100 = .offen ∧
+    projektleiterZuErmaechtigen true .ja 100 100 = .ja ∧ projektleiterZuErmaechtigen true .ja 101 100 = .nein ∧
+    projektleiterZuErmaechtigen true .nein 1 100 = .nein ∧ projektleiterZuErmaechtigen true .offen 1 100 = .offen ∧
+    projektleiterZuErmaechtigen false .ja 1 100 = .offen ∧
     vertragsbefugt true true = .ja ∧ vertragsbefugt true false = .offen ∧ vertragsbefugt false true = .offen ∧
     kostenersatzZuLeisten true true = .ja ∧ kostenersatzZuLeisten false true = .offen ∧ kostenersatzZuLeisten true false = .offen ∧
     fuerEigeneEinheitZuVerwenden false = .ja ∧ fuerEigeneEinheitZuVerwenden true = .offen := by decide +kernel
