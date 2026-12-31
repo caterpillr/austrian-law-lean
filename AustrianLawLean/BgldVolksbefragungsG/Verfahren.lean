@@ -8,7 +8,7 @@ import AustrianLawLean.BgldVolksabstG.Abstimmung
 Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Burgenländisches Volksbefragungsgesetz (LGBl. Nr. 45/1981 ff., Gesetzesnummer 10000146), Gesamtfassung in Kraft am
-31. Dezember 2026, Text aus dem nächtlichen Abruf vom 30. Dezember 2026 (Fleet-Index `volksrechte-2`).
+31. Dezember 2026, Text abgerufen am 30. Dezember 2026.
 Fassung: RIS, Gesetzesnummer 10000146, § 1 (`LBG40005555`), § 4 (`LBG40005557`), § 6 (`LBG40005559`), § 7 (`LBG40024233`), § 8 (`LBG40024234`), § 9 (`LBG40015816`) (ab 1. Jänner 2014),
 § 10 (`LBG40005563`), § 12 (`LBG40005565`), § 13 (`LBG40024236`), § 14 (`LBG40024237`), § 19 (`LBG40018509`) (ab 1. Jänner 2017),
 § 21 (`LBG40024239`), § 22 (`LBG40024240`). Dazu § 88 Landtagswahlordnung 1995 (`LBG40024405`, über § 22) und Art 67 des Bgld. L-VG für die Volksbefragung (Verweis, nicht hier modelliert).

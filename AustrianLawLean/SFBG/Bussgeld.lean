@@ -1,9 +1,9 @@
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
-import AustrianLawLean.StrFzBG.Mindestanteile
+import AustrianLawLean.SFBG.Mindestanteile
 
 /-!
-# Straßenfahrzeug-Beschaffungsgesetz: Geldbuße, Strafe und Verhängungsfrist (§§ 8, 9 StrFzBG)
+# Straßenfahrzeug-Beschaffungsgesetz: Geldbuße, Strafe und Verhängungsfrist (§§ 8, 9 SFBG)
 
 Titel: Straßenfahrzeug-Beschaffungsgesetz (Bund, Gesetzesnummer 20011618), Gesamtfassung in Kraft am 31. 12. 2026.
 
@@ -62,7 +62,7 @@ Keine.
 ## Befunde
 
 * Die Höchstgrenze hängt an der Art des fehlenden Fahrzeugs: ein fehlendes emissionsfreies M3 wiegt neunmal so viel wie
-  ein fehlendes leichtes Fahrzeug (`strfzbg_hoechstgrenze_beispiel`).
+  ein fehlendes leichtes Fahrzeug (`sfbg_hoechstgrenze_beispiel`).
 * Die Höchstgrenze wächst mit der Zahl der fehlenden Fahrzeuge (`hoechstgrenze_mono`).
 * Die Frist des § 9 Abs 5 endet rechnerisch am Sonntag, 31. 12. 2028; gilt § 33 Abs 2 AVG, am Dienstag, 2. 1. 2029 (1. 1. ist
   Feiertag). Ein Bescheid am 1. 1. oder 2. 1. 2029 ist deshalb `offen`, nicht `nein` (`verhaengung_2029_neujahr`, `verhaengung_2028_offen`).
@@ -85,11 +85,11 @@ Keine.
 Keine Rechtsauskunft. Siehe README.
 -/
 
-namespace AustrianLawLean.StrFzBG
+namespace AustrianLawLean.SFBG
 
 open AustrianLawLean.Grundlagen
 
--- Modultabelle: §§ 8, 9 Straßenfahrzeug-Beschaffungsgesetz | `strfzbg_hoechstgrenze_beispiel`, `verhaengung_2028_offen`, `lage_verjaehrt_vor_offen`
+-- Modultabelle: §§ 8, 9 Straßenfahrzeug-Beschaffungsgesetz | `sfbg_hoechstgrenze_beispiel`, `verhaengung_2028_offen`, `lage_verjaehrt_vor_offen`
 
 /-- Die fehlenden Fahrzeuge je Kategorie, an deren Stelle ein sauberes Fahrzeug hätte beschafft werden müssen (§ 9 Abs 4).
 Eingabe der Behörde; die Kategorie ist die des fehlenden sauberen Fahrzeugs. Ein fehlendes emissionsfreies M3-Fahrzeug
@@ -113,7 +113,7 @@ def Fehlend.hoechstgrenze (f : Fehlend) : Nat :=
 
 /-- Beispiel: ein fehlendes leichtes und ein fehlendes emissionsfreies M3-Fahrzeug ergeben 25 000 Euro und 225 000
 Euro, zusammen 250 000 Euro. -/
-theorem strfzbg_hoechstgrenze_beispiel :
+theorem sfbg_hoechstgrenze_beispiel :
     Fehlend.hoechstgrenze { leicht := 1, schwerN := 0, m3 := 0, m3Emissionsfrei := 1 } = 25000000 := by
   decide
 
@@ -154,7 +154,7 @@ theorem obergrenze_grenze :
     Uebertretung.obergrenzeFuer .berichtspflicht ⟨2025, 12, 31⟩ = some 1000000 := by decide
 
 /-- Je fehlendem schweren Lkw oder Bus 125 000 Euro (§ 9 Abs 4 Z 2 und 3). -/
-theorem strfzbg_hoechstgrenze_schwer :
+theorem sfbg_hoechstgrenze_schwer :
     Fehlend.hoechstgrenze ⟨0, 1, 0, 0⟩ = 12500000 ∧ Fehlend.hoechstgrenze ⟨0, 0, 1, 0⟩ = 12500000 := by decide
 
 /-- Die Verhängungsfrist des § 9 Abs 5: `ja`, wenn die Entscheidung bis zum rechnerischen Ende fällt; `nein`, wenn sie
@@ -311,6 +311,6 @@ theorem lage_unmoeglich :
       = .unmoeglich := by
   decide
 
-end AustrianLawLean.StrFzBG
+end AustrianLawLean.SFBG
 
 /-! Keine Rechtsauskunft. Siehe README. -/

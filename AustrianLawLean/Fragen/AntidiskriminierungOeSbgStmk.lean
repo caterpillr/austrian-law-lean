@@ -19,7 +19,8 @@ namespace AustrianLawLean.Fragen.AntidiskriminierungOeSbgStmk
 open AustrianLawLean.Grundlagen
 
 /-- **Frage:** Sie arbeiten bei einer Gemeinde in Oberösterreich. Sie haben am 2. März 2027 schriftlich erfahren, dass Ihre Bewerbung um
-einen Posten wegen Ihres Alters abgelehnt wurde. Haben Sie dafür rechnerisch bis zum 2. Juni 2027 Zeit?
+einen Posten wegen Ihres Alters abgelehnt wurde. Können Sie Ihre Ansprüche rechnerisch bis zum
+2. Juni 2027 beim Dienstgeber geltend machen?
     **Antwort:** Ja. Die Frist beträgt drei Monate ab dem Tag nach der schriftlichen Kenntnis (§ 19 Abs 1 Oö. GlBG 2021). -/
 theorem frage_ooe_antrag_dienstgeber :
     AustrianLawLean.OoeGlBG.Fristen.endeVon .dienstgeberDreiMonate ⟨2027, 3, 2⟩ = ⟨2027, 6, 2⟩ := by

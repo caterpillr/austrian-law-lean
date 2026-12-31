@@ -1,7 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 
 /-!
-# Straßenfahrzeug-Beschaffungsgesetz: Mindestanteile sauberer Straßenfahrzeuge (§§ 5, 6 StrFzBG)
+# Straßenfahrzeug-Beschaffungsgesetz: Mindestanteile sauberer Straßenfahrzeuge (§§ 5, 6 SFBG)
 
 Titel: Straßenfahrzeug-Beschaffungsgesetz (Bund, Gesetzesnummer 20011618), Gesamtfassung in Kraft am 31. 12. 2026.
 
@@ -55,7 +55,7 @@ Keine.
   der Satz für schwere Fahrzeuge steigt von 10 auf 15 %, der für M3 von 45 auf 65 %, und die Hälfte des M3-Satzes muss
   emissionsfrei sein (`m3Emissionsfrei_halb`).
 * Die Grenze ist scharf: 385 saubere von 1000 leichten Fahrzeugen erreichen den Satz; 384 nicht (`anteil_grenze_leicht`).
-* Eine Erhöhung der sauberen Fahrzeuge kann einen Anteil nie verschlechtern (`strfzbg_anteil_monoton`).
+* Eine Erhöhung der sauberen Fahrzeuge kann einen Anteil nie verschlechtern (`sfbg_anteil_monoton`).
 
 ## Nicht modelliert
 
@@ -80,7 +80,7 @@ Keine.
 Keine Rechtsauskunft. Siehe README.
 -/
 
-namespace AustrianLawLean.StrFzBG
+namespace AustrianLawLean.SFBG
 
 open AustrianLawLean.Grundlagen
 
@@ -258,7 +258,7 @@ def ergebnis (z : Bezugszeitraum) (b : Bestand) : Ergebnis :=
   else .nichtBerechenbar
 
 /-- Ein Anteil, der erreicht ist, bleibt erreicht, wenn mehr der Fahrzeuge sauber sind. -/
-theorem strfzbg_anteil_monoton (p g s s' : Nat) (h : s ≤ s') (hg : anteilErreicht p g s = some true) :
+theorem sfbg_anteil_monoton (p g s s' : Nat) (h : s ≤ s') (hg : anteilErreicht p g s = some true) :
     anteilErreicht p g s' = some true := by
   unfold anteilErreicht at hg ⊢
   by_cases h0 : g = 0
@@ -305,8 +305,8 @@ theorem ergebnis_nichtBerechenbar :
     ergebnis .erster ⟨0, 0, 0, 0, 0, 0, 0⟩ = .nichtBerechenbar := by decide
 
 /-- Lesart je Kategorie: zehn saubere von zehn leichten Fahrzeugen, aber kein sauberer schwerer Lkw. Die Kategorie
-der schweren Fahrzeuge (10 % im ersten Zeitraum) ist verfehlt; eine Zusammenrechnung über alle zwanzig Fahrzeuge
-wäre nach einer Zusammenrechnung (10 von 20 = 500 Promille) anders zu beurteilen; das ist nicht bewiesen. Der Satz beweist die Lesart je Kategorie, nicht die Zusammenrechnung. -/
+der schweren Fahrzeuge (10 % im ersten Zeitraum) ist verfehlt, obwohl von allen zwanzig Fahrzeugen
+die Hälfte sauber ist (500 Promille). Eine Zusammenrechnung ist nicht modelliert; der Satz zeigt nur die Lesart je Kategorie. -/
 theorem lesart_je_kategorie :
     ergebnis .erster ⟨10, 10, 10, 0, 0, 0, 0⟩ = .verfehlt := by decide
 
@@ -323,6 +323,6 @@ def berichtTermin (ende : Datum) : Datum := ⟨ende.jahr + 1, 2, 10⟩
 
 theorem berichtTermin_2025 : berichtTermin ⟨2025, 12, 31⟩ = ⟨2026, 2, 10⟩ := rfl
 
-end AustrianLawLean.StrFzBG
+end AustrianLawLean.SFBG
 
 /-! Keine Rechtsauskunft. Siehe README. -/

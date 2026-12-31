@@ -3321,6 +3321,7 @@ import AustrianLawLean.Fragen.SeBetriebsrat
 import AustrianLawLean.Fragen.SeilbahnBetrieb
 import AustrianLawLean.Fragen.Selbstaendigenvorsorge
 import AustrianLawLean.Fragen.Seuchen
+import AustrianLawLean.Fragen.SFBG
 import AustrianLawLean.Fragen.SicherAmArbeitsplatz
 import AustrianLawLean.Fragen.Sonderabgaben
 import AustrianLawLean.Fragen.SonntagsarbeitBranchen
@@ -3397,7 +3398,6 @@ import AustrianLawLean.Fragen.StrassenVbgKtnRest
 import AustrianLawLean.Fragen.StrasseUndStrafe
 import AustrianLawLean.Fragen.Streitbeilegung
 import AustrianLawLean.Fragen.StreitbeilegungFristen
-import AustrianLawLean.Fragen.StrFzBG
 import AustrianLawLean.Fragen.Strom
 import AustrianLawLean.Fragen.Studentenheim
 import AustrianLawLean.Fragen.StudentenheimEntgelt
@@ -6195,6 +6195,8 @@ import AustrianLawLean.SeilbG.Betrieb
 import AustrianLawLean.SeilbG.Genehmigung
 import AustrianLawLean.SeilbG.Konzession
 import AustrianLawLean.SeilbG.Strafen
+import AustrianLawLean.SFBG.Bussgeld
+import AustrianLawLean.SFBG.Mindestanteile
 import AustrianLawLean.SHGG.Anrechnung
 import AustrianLawLean.SHGG.Bezugsberechtigung
 import AustrianLawLean.SHGG.Hoechstsaetze
@@ -6861,8 +6863,6 @@ import AustrianLawLean.StRegG.Aufnahme
 import AustrianLawLean.StRegG.Auskunft
 import AustrianLawLean.StRegG.Loeschung
 import AustrianLawLean.StRegG.Mitteilungen
-import AustrianLawLean.StrFzBG.Bussgeld
-import AustrianLawLean.StrFzBG.Mindestanteile
 import AustrianLawLean.StudFG.Antrag
 import AustrianLawLean.StudFG.Beihilfe
 import AustrianLawLean.StudFG.DiagrammStudienbeihilfe

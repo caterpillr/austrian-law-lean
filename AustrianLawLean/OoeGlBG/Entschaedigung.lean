@@ -52,7 +52,7 @@ open AustrianLawLean.Grundlagen
 /-- Der Mindestbetrag von 1 000 Euro (100 000 Cent) nach § 18 Abs 3. -/
 def mindestEntschaedigungCent : Nat := 100000
 
-/-- Beginn der Fassung für Belästigung (, 1. 8. 2021). -/
+/-- Beginn der Fassung für Belästigung (1. 8. 2021). -/
 def geltungsbeginn : Datum := ⟨2021, 8, 1⟩
 
 /-- Beginn der Fassung, die auch die Diskriminierung erfasst (LOO40027080, 19. 6. 2026). -/

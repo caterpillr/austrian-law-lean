@@ -159,7 +159,7 @@ example : zumutbar 47970 1 .um30 = some (.betrag 308) := by decide
 example : zumutbar 47971 1 .um30 = none := by decide
 example : zumutbar 43974 1 .mehrere = none := by decide
 
-/-- Hoechstflaeche der angemessenen Nutzfläche in m² nach § 1 Abs 5: 50 m² für eine Person, je weitere nahestehende Person höchstens
+/-- Höchstfläche der angemessenen Nutzfläche in m² nach § 1 Abs 5: 50 m² für eine Person, je weitere nahestehende Person höchstens
     10 m² mehr. -/
 def hoechstflaeche (nahestehend : Nat) : Nat := 50 + 10 * nahestehend
 

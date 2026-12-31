@@ -1,7 +1,7 @@
 # Review: Straßenfahrzeug-Beschaffungsgesetz (20011618), Mindestanteile und Geldbuße
 
-Stand 31. 12. 2026. Geprüft: `AustrianLawLean/StrFzBG/Mindestanteile.lean`, `AustrianLawLean/StrFzBG/Bussgeld.lean`,
-`AustrianLawLean/Fragen/StrFzBG.lean`, gegen §§ 2, 3, 5 bis 9, 12 und Anhang I (dazu §§ 4, 10, Anhänge II und III in der
+Stand 31. 12. 2026. Geprüft: `AustrianLawLean/SFBG/Mindestanteile.lean`, `AustrianLawLean/SFBG/Bussgeld.lean`,
+`AustrianLawLean/Fragen/SFBG.lean`, gegen §§ 2, 3, 5 bis 9, 12 und Anhang I (dazu §§ 4, 10, Anhänge II und III in der
 Gesamtfassung) sowie §§ 6 bis 8 in der Fassung bis 27. 2. 2026 (`NOR40236638`, `NOR40236639`, `NOR40236640`). Vorgehen:
 zuerst eigene Antworten aus dem Text, dann Vergleich mit dem Modell. Fünf Verdachtsfälle mit `#eval` nachgerechnet.
 
@@ -21,7 +21,7 @@ vor. § 8 Z 1 verweist auf § 2 Z 4 lit. b, § 4 Z 2 bestimmt, welche Busse erfa
 
 ## Klasse 2: sachliche Widersprüche
 
-1. **`Fragen/StrFzBG.lean`, `frage_busse_emissionsfrei`.** Die Frage nennt nur Busse mit Zuschlag im Jahr 2027 und antwortet
+1. **`Fragen/SFBG.lean`, `frage_busse_emissionsfrei`.** Die Frage nennt nur Busse mit Zuschlag im Jahr 2027 und antwortet
    „Nein“ für den ganzen Zeitraum 2026 bis 2030. Der Anteil wird über alle Beschaffungen des Bezugszeitraums gerechnet
    (§ 5 Abs 1 und 4): Die Stadt kann 2028 bis 2030 aufholen. Richtig: „… die zwanzig Busse sind alle, die sie von 2026 bis
    2030 beschafft“.
@@ -110,5 +110,5 @@ Jeder Fund wurde gegen den Normtext und die früheren Fassungen geprüft.
 | Klasse 3, 3 (Rahmenvereinbarung) | Eingabe von `zurechnungFuer`, mit Grenzsätzen |
 | Klasse 3, 4 (Zusammenrechnung) | Behauptung eines anderen Ergebnisses gestrichen |
 | Klasse 3, 5 (Reihenfolge in `lage`) | Erfassungsgemeinschaft und technischer Ausschluss vor dem Ende des Zeitraums geprüft |
-| Klasse 4, 1 (Grenzwerte) | `anteil_grenzen_schwer`, `strfzbg_hoechstgrenze_schwer`, `obergrenze_grenze`, `lage_vor_ende` |
+| Klasse 4, 1 (Grenzwerte) | `anteil_grenzen_schwer`, `sfbg_hoechstgrenze_schwer`, `obergrenze_grenze`, `lage_vor_ende` |
 | Klasse 4, 2 bis 6 | Rechtsprechung mit fünf Gerichten, § 12 Abs 4 nur einmal, Tags an `zurechnungFuer`, `verhaengung_2029_neujahr`, Kommentar zu `berichtTermin` berichtigt |

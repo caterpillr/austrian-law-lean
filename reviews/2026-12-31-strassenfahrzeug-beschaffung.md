@@ -1,6 +1,6 @@
-# Review: Straßenfahrzeug-Beschaffungsgesetz (StrFzBG), 31. 12. 2026
+# Review: Straßenfahrzeug-Beschaffungsgesetz (SFBG), 31. 12. 2026
 
-Geprüft: `AustrianLawLean/StrFzBG/Mindestanteile.lean` (MA), `StrFzBG/Bussgeld.lean` (BG), `Fragen/StrFzBG.lean` (FR) gegen den Gesetzestext (GesNr 20011618), ohne RIS- oder Webabfragen und ohne Build.
+Geprüft: `AustrianLawLean/SFBG/Mindestanteile.lean` (MA), `SFBG/Bussgeld.lean` (BG), `Fragen/SFBG.lean` (FR) gegen den Gesetzestext (GesNr 20011618), ohne RIS- oder Webabfragen und ohne Build.
 Klassen: 1 falsches Ergebnis oder falsche Aussage, 2 irreführend oder fehlende Ausnahme, 3 Stil.
 
 ## Funde
@@ -13,7 +13,7 @@ Klassen: 1 falsches Ergebnis oder falsche Aussage, 2 irreführend oder fehlende 
 | 4 | BG `## Befunde`, dritter Punkt | 1 | § 9 Abs 5; § 33 Abs 2 AVG (Lesart) | „der Tag danach ist das Ende nur, wenn das AVG gilt“: der Tag danach ist der 1. 1. 2029 (Feiertag), das AVG-Ende ist der 2. 1. Auch „endet am Sonntag“ steht ohne Vorbehalt | „endet rechnerisch am 31. 12. 2028; gilt das AVG, erst am 2. 1. 2029“ |
 | 5 | BG `lage`, `Verfahren.ende`, `entscheidung` | 1 | § 9 Abs 1 und 5: Nichterreichen „in einem Bezugszeitraum“, Frist „nach Ende des Bezugszeitraumes“ | Entscheidung vor Ende (etwa 2022 beim ersten Zeitraum) ergibt `.busse`; `ende` darf dem `zeitraum` widersprechen (`.zweiter` mit 31. 12. 2025) | `ende` aus dem Zeitraum ableiten oder prüfen; Entscheidung bis zum Ende als `.unmoeglich` bzw. eigener Ausgang |
 | 6 | BG `lage`, Zweig `nichtBerechenbar` | 2 | § 5 Abs 1: verpflichtet ist, wer im Zeitraum Fahrzeuge beschafft bzw. einsetzt | Ohne jedes Fahrzeug `.offen`, obwohl keine Pflicht besteht; auch nach Fristablauf `.offen` | `.keinVerstoss` (oder „keine Pflicht“) |
-| 7 | MA `## Befunde`; BG `## Befunde` und Modultabelle | 2 | (Verweise) | `anteil_monoton` und `hoechstgrenze_beispiel` gibt es nicht; die Sätze heißen `strfzbg_…` | Namen berichtigen, Modultabelle neu erzeugen |
+| 7 | MA `## Befunde`; BG `## Befunde` und Modultabelle | 2 | (Verweise) | `anteil_monoton` und `hoechstgrenze_beispiel` gibt es nicht; die Sätze heißen `sfbg_…` | Namen berichtigen, Modultabelle neu erzeugen |
 | 8 | BG `erfassungsgemeinschaftErreicht`; FR `frage_erfassungsgemeinschaft` | 2 | § 9 Abs 2: nur „wegen eines nicht erreichten Mindestanteiles“; § 5 Abs 2: Vereinbarung „spätestens vor Ende“ des Zeitraumes | Ein Bool für alle Anteile; bei teilweiser Deckung bleibt nur `false` mit voller Höchstgrenze. Antwort „Nein“ (keine Geldbuße) ohne „wegen dieses Anteils“; Frist der Vereinbarung fehlt | Je Anteil führen; in Frage und Docstring „wegen dieses Anteils“ und die Frist nennen |
 | 9 | FR `frage_busse_emissionsfrei` | 2 | § 6 Abs 1: Zurechnung nach Zuschlagserteilung; § 4 Z 2: von M3 nur Fahrzeuge nach Art. 9 Abs 6 VO (EU) 2019/2144 erfasst | „im Jahr 2027 … eingesetzt“ entscheidet den Zeitraum nicht; Busse der Klasse M3 ohne die Ausnahme | „Zuschlag 2027“ und „von § 4 Z 2 nicht ausgenommene Busse“ |
 | 10 | MA `zeitraumFuer`, Kopf | 2 | § 6 Abs 2: bei § 3 Z 2 und 3 zählt der Erhalt der Meldung, nur bei Z 5 der Abschluss; Abs 1 Satz 2 betrifft nur den Zuschlag zum Abschluss der Rahmenvereinbarung | Docstring nennt nur den Abschluss; `@key p6/abs2`, aber „nicht gesondert gerechnet“; „Rahmenvereinbarungen zählen nicht (…, Eingabe)“, eine solche Eingabe fehlt | Meldung nennen, Widerspruch auflösen, Satz 2 genau wiedergeben |
@@ -46,7 +46,7 @@ Klassen: 1 falsches Ergebnis oder falsche Aussage, 2 irreführend oder fehlende 
 | 4 | Behoben: Befund nennt die Frist rechnerisch am 31. 12. 2028 und erst mit § 33 Abs 2 AVG am 2. 1. 2029. |
 | 5 | Behoben: Entscheidung bis zum Ende des Bezugszeitraums gibt `offen` (`Verfahren.lage`). `ende` bleibt Eingabe, mit Hinweis im Docstring. |
 | 6 | Behoben: keine Fahrzeuge heißt `keinVerstoss` (keine Pflicht nach § 5 Abs 1). |
-| 7 | Behoben: Befunde und Modultabellen nennen die umbenannten Sätze (`strfzbg_…`). |
+| 7 | Behoben: Befunde und Modultabellen nennen die umbenannten Sätze (`sfbg_…`). |
 | 8 | Teilweise: Eingabe bleibt eine für das Verfahren, Docstring und Frage nennen „wegen dieses Anteils“ und die Frist der Vereinbarung (§ 5 Abs 2). Je Anteil führen bleibt offen (nicht als Befund, sondern als Eingabeform). |
 | 9 | Behoben: Frage nennt Zuschlag 2027 und die fehlende Ausnahme nach § 4 Z 2. |
 | 10 | Behoben: Docstring von `zeitraumFuer` nennt Meldung (§ 6 Abs 2) und Zuschlag/Rahmenvereinbarung wörtlich. |

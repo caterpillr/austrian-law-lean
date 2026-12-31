@@ -39,7 +39,7 @@ und 5 verweist auf das ABGB (drei Jahre), ohne den Beginn zu nennen.
   vertraglich Bedienstete und Lehrlinge haben drei Monate beim Dienstgeber (Satz 1); die Kenntnis muss schriftlich sein (Satz 2).
   Eine nur mündliche Kenntnis setzt die Frist nach dem Wortlaut nicht in Gang; die Rechnung nimmt nur die schriftliche Kenntnis.
 * **Die Anfechtung einer Kündigung hat 14 Tage ab Zugang und ist in der Hemmung mitgenannt.** Abs 7 erfasst die Fristen des Abs 1 bis 5,
-  also auch Abs 1 Satz 3; die Hemmung gilt für sie, ohne dass ihr Ende genannt wird.
+  also auch Abs 1 Satz 4; die Hemmung gilt für sie, ohne dass ihr Ende genannt wird.
 * **Die Kommission hat für das Gutachten sechs Monate, die Benachrichtigung nach Abs 5 zwei Wochen.** Die Höchstfrist ist keine
   Ausschlussfrist für den Antrag: Der Antrag an die Kommission ist nur binnen drei Monaten ab Kenntnis zulässig (§ 24 Abs 4).
 
@@ -52,8 +52,8 @@ Verwaltungsgerichtshof und Verfassungsgerichtshof sind nicht abgefragt. Zu den L
 
 * Die Hemmung der Verjährung bei Urlaub und Arbeitsfreistellung (§ 8a Abs 8) ist als eigene Funktion nur mit dem Ende des Urlaubs gerechnet, nicht
   mit dem Verfahren.
-* Die weitere Klagefrist von drei Monaten nach einer ausgebliebenen oder ablehnenden Antwort des Dienstgebers (§ 19 Abs 1 Satz 4): sie
-  beginnt mit dem Ablauf der Dreimonatsfrist und ist hier nicht gerechnet. Die Hemmung des Abs 7 erfasst die Kommissionsfrist des § 24 Abs 4
+* Die weitere Klagefrist von drei Monaten nach einer ausgebliebenen oder ablehnenden Antwort des Dienstgebers (§ 19 Abs 1 Satz 3): Sie
+  ist hier nicht gerechnet; ihren Beginn nennt der Text nicht ausdrücklich. Die Hemmung des Abs 7 erfasst die Kommissionsfrist des § 24 Abs 4
   nicht; die Funktion `rechtzeitigMitHemmung` ignoriert deshalb die Hemmung für `kommissionDreiMonate`.
 * Die drei Monate des § 19 Abs 4 Satz 2 für den Ersatzanspruch provisorischer Beamter (ab Kenntnis der Beendigung) sind nicht als
   eigene Funktion gerechnet; sie folgen dem Muster der Abs 1 und 3.
@@ -75,9 +75,9 @@ inductive Frist where
   | dienstgeberDreiMonate
   /-- § 19 Abs 2: Ansprüche nach §§ 11 bis 13 und 16, dreijährige Verjährung (Beginn als Eingabe). -/
   | diskriminierungDreiJahre
-  /-- § 19 Abs 1 Satz 3: Anfechtung einer Kündigung oder Auflösung eines Probedienstverhältnisses, 14 Tage ab Zugang, bei Gericht. -/
+  /-- § 19 Abs 1 Satz 4: Anfechtung einer Kündigung oder Auflösung eines Probedienstverhältnisses, 14 Tage ab Zugang, bei Gericht. -/
   | anfechtung14Tage
-  /-- § 19 Abs 3: Anspruch nach § 15 (Beamtinnen und Beamte, berufliche Aufstieg), drei Monate, Antrag bei der Dienstbehörde. -/
+  /-- § 19 Abs 3: Anspruch nach § 15 (Beamtinnen und Beamte, beruflicher Aufstieg), drei Monate, Antrag bei der Dienstbehörde. -/
   | beamtenDreiMonate
   /-- § 19 Abs 4 Satz 1: Antrag auf Erklärung der Rechtsunwirksamkeit bei provisorischen Beamten, 14 Tage bei der Dienstbehörde. -/
   | provisorischAntrag14Tage

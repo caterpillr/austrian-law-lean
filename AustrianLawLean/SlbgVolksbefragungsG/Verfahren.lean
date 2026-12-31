@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Salzburger Volksbefragungsgesetz (LGBl. Nr. 62/1985 ff., Gesetzesnummer 10000486), Gesamtfassung in Kraft am
-31. Dezember 2026, Text aus dem nächtlichen Abruf vom 30. Dezember 2026 (Fleet-Index `volksrechte-2`).
+31. Dezember 2026, Text abgerufen am 30. Dezember 2026.
 Fassung: RIS, Gesetzesnummer 10000486, § 1 (`LSB40009720`) (ab 1. September 2008), § 3 (`LSB12005735`), § 4 (`LSB40028194`) (ab 1. Juli 2024), § 7 (`LSB40028195`) (ab 1. Juli 2024),
 § 8 (`LSB40028196`), § 9 (`LSB40028197`), § 10 (`LSB40028198`), § 12 (`LSB40028200`), § 13 (`LSB40028201`), § 14 (`LSB40028202`),
 § 15 (`LSB40028203`), § 17 (`LSB40028204`), § 19 (`LSB12005751`), § 22 (`LSB40012614`) (ab 1. Juni 2011), § 23 (`LSB40028205`).

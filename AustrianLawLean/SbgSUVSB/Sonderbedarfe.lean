@@ -95,7 +95,7 @@ namespace AustrianLawLean.SbgSUVSB
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen (Datum)
 
-/-- Die sechs Gemeinden der Tabelle des § 5 Abs 4 Z 2, in der Spaltenfolge des Textes. -/
+/-- Die sechs Spalten der Tabelle des § 5 Abs 4 Z 2 (die Stadt Salzburg und die fünf Bezirke), in der Reihenfolge des Textes. -/
 inductive Gemeinde where
   /-- Stadt Salzburg. -/
   | stadtSalzburg
@@ -249,7 +249,7 @@ example : heranziehungUnterbleibt .geburt 30000 10000 1 = ja := by decide
 example : heranziehungUnterbleibt .geburt 30001 10000 1 = offen := by decide
 example : heranziehungUnterbleibt .kinderbetreuung 999999 10000 1 = ja := by decide
 
-/-- Geburtsleistung als Höchstbetrag je Kind in Cent: 62,5 % des Richtsatzes (`5/8`). Der Text rundet nicht; ohne Rest in Cent `none`. -/
+/-- Geburtsleistung als Höchstbetrag je Kind in Cent: 62,5 % des Richtsatzes (`5/8`). Der Text rundet nicht; bleibt ein Rest unter einem Cent, `none`. -/
 def geburtHoechstbetragJeKind (richtsatz : Nat) : Option Nat :=
   if (richtsatz * 5) % 8 = 0 then some (richtsatz * 5 / 8) else none
 

@@ -8,7 +8,7 @@ import AustrianLawLean.BgldVolksabstG.Abstimmung
 Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Burgenländisches Volksbegehrensgesetz (LGBl. Nr. 43/1981 ff., Gesetzesnummer 10000147), Gesamtfassung in Kraft am
-31. Dezember 2026, Text aus dem nächtlichen Abruf vom 30. Dezember 2026 (Fleet-Index `volksrechte-2`).
+31. Dezember 2026, Text abgerufen am 30. Dezember 2026.
 Fassung: RIS, Gesetzesnummer 10000147, § 1 (`LBG40016847`) (ab 9. Juli 2015), § 3 (`LBG40005576`), § 4 (`LBG40026857`) (ab 3. September 2024), § 5 (`LBG40005578`),
 § 6 (`LBG40005579`), § 7 (`LBG40005580`), § 9 (`LBG40005581`), § 10 (`LBG40024249`), § 11 (`LBG12002548`), § 13 (`LBG40024250`), § 14 (`LBG40005584`),
 § 15 (`LBG40005585`), § 19 (`LBG12002556`), § 21 (`LBG40005589`), § 24 (`LBG40024252`). Dazu § 88 Landtagswahlordnung 1995 (`LBG40024405`, über § 24).
