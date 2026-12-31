@@ -68,33 +68,42 @@ open AustrianLawLean.Grundlagen.GrundverkehrFrist
 /-- Seit diesem Tag gilt die Verfahrensordnung der Novelle LGBl. Nr. 108/2024 (§ 59 Abs 14). -/
 def ab2025 : Datum := ⟨2025, 1, 7⟩
 
+/-- Ist `t` nicht früher als `beginn`? Vor dem Jahr 2000 zählt `Datum.toTag` nicht richtig; alle Beginnzeiten liegen danach. -/
+def zaehlbarAb (beginn t : Datum) : Bool := !Datum.lt t beginn
+
 /-- Wertet `x` nur für Tage seit dem 7. Jänner 2025 aus; für frühere Tage (andere Fassung) `none`. -/
 def seit2025 {α : Type} (tag : Datum) (x : α) : Option α := if Datum.lt tag ab2025 then none else some x
 
 /-- Ist die Auflage mindestens `wochen` Wochen lang (erster und letzter Tag eingeschlossen)? Gemeinsam für §§ 29, 42, 44, 44a
     und 48. -/
-def auflageLangGenug (wochen : Nat) (erster letzter : Datum) : Bool :=
-  decide (7 * wochen + erster.toTag ≤ letzter.toTag + 1)
+def auflageLangGenug (wochen : Nat) (erster letzter : Datum) : Option Bool :=
+  if zaehlbarAb ab2025 erster then some (decide (7 * wochen + erster.toTag ≤ letzter.toTag + 1)) else none
 
 /-- Vorgeschriebene Auflage in Wochen für den Entwurf des Entwicklungskonzepts (§ 29 Abs 2). -/
 def auflageWochen : Nat := 8
 
 /-- Ist eine Erinnerung am `tag` innerhalb der Auflagefrist eingelangt (§§ 29 Abs 4, 42 Abs 4, 44 Abs 4, 44a Abs 3, 48 Abs 3)?
     Vor dem ersten Tag offen; endet die Auflage an einem freien Tag, ist der nächste Werktag offen. -/
-def erinnerungRechtzeitig (erster letzter tag : Datum) : Wertung :=
-  if Datum.lt tag erster then .offen else (endeMitOderOhne letzter).rechtzeitig tag.toTag
+def erinnerungRechtzeitig (erster letzter tag : Datum) : Option Wertung :=
+  if zaehlbarAb ab2025 erster then
+    some (if Datum.lt tag erster then .offen else (endeMitOderOhne letzter).rechtzeitig tag.toTag)
+  else none
 
 /-- § 29 Abs 5 (ebenso §§ 42 Abs 5 und 48 Abs 4): Darf der Gemeinderat am `tag` beschließen, wenn die Kundmachungsfrist am
     `ablauf` geendet hat? -/
-def beschlussFruehestensAb (ablauf tag : Datum) : Bool := decide (ablauf.toTag + 15 ≤ tag.toTag)
+def beschlussFruehestensAb (ablauf tag : Datum) : Option Bool :=
+  if zaehlbarAb ab2025 ablauf then some (decide (ablauf.toTag + 15 ≤ tag.toTag)) else none
 
 /-- In den vierzehn Tagen nach dem Ablauf darf nie beschlossen werden. -/
 theorem beschluss_nie_in_den_vierzehn_tagen (ablauf tag : Datum) (h : tag.toTag ≤ ablauf.toTag + 14) :
-    beschlussFruehestensAb ablauf tag = false := by
-  unfold beschlussFruehestensAb; simp; omega
+    beschlussFruehestensAb ablauf tag ≠ some true := by
+  unfold beschlussFruehestensAb; split <;> simp; omega
 
-example : beschlussFruehestensAb ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = false
-    ∧ beschlussFruehestensAb ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = true := by decide +kernel
+example : beschlussFruehestensAb ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = some false
+    ∧ beschlussFruehestensAb ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = some true
+    ∧ beschlussFruehestensAb ⟨2024, 3, 2⟩ ⟨2024, 4, 2⟩ = none
+    ∧ auflageLangGenug 6 ⟨2026, 3, 2⟩ ⟨2026, 4, 12⟩ = some true
+    ∧ auflageLangGenug 6 ⟨2026, 3, 2⟩ ⟨2026, 4, 11⟩ = some false := by decide +kernel
 
 /-- Folge einer Änderung des aufgelegten Entwurfs. -/
 inductive NeueAuflage where
@@ -178,7 +187,7 @@ example : versagungsfristGenuegt ab2025 56 = some true ∧ versagungsfristGenueg
 
 /-- § 29 Abs 12: Kundmachung binnen zwei Wochen nach dem Einlangen des genehmigten Konzepts. -/
 def kundmachungRechtzeitig (einlangen tag : Datum) : Option Wertung :=
-  if Datum.le ab2025 einlangen then some ((endeMitOderOhne (einlangen.plusTage 14)).rechtzeitig tag.toTag) else none
+  if zaehlbarAb ab2025 einlangen then some ((endeMitOderOhne (einlangen.plusTage 14)).rechtzeitig tag.toTag) else none
 
 example : kundmachungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = some .ja
     ∧ kundmachungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = some .nein
@@ -190,11 +199,12 @@ example : kundmachungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = some .ja
 /-- § 30 Abs 2: Wurde am `tag` noch rechtzeitig geprüft, ob das am `inkraft` in Kraft getretene Konzept anzupassen ist? `none`
     vor dem 6. Mai 2021 (ältere Fassung). -/
 def pruefungRechtzeitig (inkraft tag : Datum) : Option Wertung :=
-  if Datum.le ⟨2021, 5, 6⟩ tag then some ((endeMitOderOhne (inkraft.plusJahre 10)).rechtzeitig tag.toTag) else none
+  if Datum.le ⟨2021, 5, 6⟩ tag && zaehlbarAb ⟨2000, 1, 1⟩ inkraft then some ((endeMitOderOhne (inkraft.plusJahre 10)).rechtzeitig tag.toTag) else none
 
 example : pruefungRechtzeitig ⟨2017, 3, 2⟩ ⟨2027, 3, 2⟩ = some .ja
     ∧ pruefungRechtzeitig ⟨2017, 3, 2⟩ ⟨2027, 3, 3⟩ = some .nein
-    ∧ pruefungRechtzeitig ⟨2016, 3, 2⟩ ⟨2021, 5, 5⟩ = none := by decide +kernel
+    ∧ pruefungRechtzeitig ⟨2016, 3, 2⟩ ⟨2021, 5, 5⟩ = none
+    ∧ pruefungRechtzeitig ⟨1999, 3, 2⟩ ⟨2026, 3, 2⟩ = none := by decide +kernel
 
 /-- § 30 Abs 7: die Säumnisgründe. -/
 structure Saeumnis where

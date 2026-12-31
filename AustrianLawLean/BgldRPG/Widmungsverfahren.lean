@@ -74,14 +74,14 @@ def gutachtenWochen : Nat := 6
 
 /-- § 42a Abs 1: Meldung fehlender Unterlagen binnen zwei Wochen nach der Vorlage (ebenso § 48a Abs 1). -/
 def maengelmeldungRechtzeitig (vorlage tag : Datum) : Option Wertung :=
-  if Datum.le ab2025 vorlage then some ((endeMitOderOhne (vorlage.plusTage 14)).rechtzeitig tag.toTag) else none
+  if zaehlbarAb ab2025 vorlage then some ((endeMitOderOhne (vorlage.plusTage 14)).rechtzeitig tag.toTag) else none
 
 example : maengelmeldungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = some .ja
     ∧ maengelmeldungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 17⟩ = some .nein := by decide +kernel
 
 /-- § 42a Abs 8 (ebenso § 48a Abs 7): Kundmachung binnen zwei Wochen nach der Genehmigung. -/
 def kundmachungRechtzeitig (genehmigt tag : Datum) : Option Wertung :=
-  if Datum.le ab2025 genehmigt then some ((endeMitOderOhne (genehmigt.plusTage 14)).rechtzeitig tag.toTag) else none
+  if zaehlbarAb ab2025 genehmigt then some ((endeMitOderOhne (genehmigt.plusTage 14)).rechtzeitig tag.toTag) else none
 
 example : kundmachungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = some .ja
     ∧ kundmachungRechtzeitig ⟨2025, 1, 2⟩ ⟨2025, 1, 10⟩ = none := by decide +kernel
@@ -128,10 +128,10 @@ inductive Stand where
   deriving DecidableEq, Repr
 
 /-- § 42a Abs 2 (ebenso §§ 44 Abs 8, 44a Abs 8, 48a Abs 2) und § 29 Abs 11: Stand am `heute`. `vollstaendig` ist der Tag der
-    vollständigen Vorlage, `versagtAm` der Tag eines Versagungsbescheids. `none` für Tage vor dem 7. Jänner 2025 und wenn der
+    vollständigen Vorlage, `versagtAm` der Tag eines Versagungsbescheids. `none` für Stichtage vor dem 7. Jänner 2025 und wenn der
     Bescheid erst nach `heute` ergangen sein soll. -/
 def genehmigung (art : Planart) (vollstaendig versagtAm : Option Datum) (heute : Datum) : Option Stand :=
-  if Datum.lt heute ab2025 || versagtAm.any (Datum.lt heute) then none else
+  if !zaehlbarAb ab2025 heute || versagtAm.any (Datum.lt heute) then none else
   some <| match vollstaendig with
   | none => .fristNichtBegonnen
   | some v =>
@@ -255,7 +255,7 @@ def aenderung (tag : Datum) (notwendig wesentlichNeu oekRechtskraeftig oekUmsetz
     | .offen => .offen
 
 /-- Steht kein Anlass fest, aber weder eine wesentliche Änderung noch die Umsetzung eines Konzepts, ist die Änderung verboten. -/
-theorem ohne_grund_verboten (tag : Datum) (o u : Wertung) (ht : Datum.lt tag ab2025 = false) (h : o.und u = .nein) :
+theorem widmungsaenderung_ohne_grund_verboten (tag : Datum) (o u : Wertung) (ht : Datum.lt tag ab2025 = false) (h : o.und u = .nein) :
     aenderung tag .nein .nein o u = some .darfNicht := by
   unfold aenderung seit2025; rw [h, ht]; rfl
 

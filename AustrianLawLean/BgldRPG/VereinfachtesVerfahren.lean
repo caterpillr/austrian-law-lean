@@ -108,10 +108,10 @@ structure Antrag44 where
   umweltpruefung : Wertung := .offen
   oekRechtskraeftig : Bool
 
-/-- § 44: Sind die Voraussetzungen des vereinfachten Verfahrens am `tag` erfüllt? `none` außerhalb der Geltung. Ein `ja` sagt
+/-- § 44: Sind die Voraussetzungen des vereinfachten Verfahrens am `stichtag` erfüllt? `none` außerhalb der Geltung. Ein `ja` sagt
     nur, dass § 44 nicht im Weg steht. -/
-def voraussetzungen44 (a : Antrag44) (tag : Datum) : Option Wertung :=
-  if Datum.lt tag ab2025 || Datum.le ⟨2028, 1, 1⟩ tag then none else
+def voraussetzungen44 (a : Antrag44) (stichtag : Datum) : Option Wertung :=
+  if Datum.lt stichtag ab2025 || Datum.le ⟨2028, 1, 1⟩ stichtag then none else
   some <|
     if a.umweltpruefung = .ja ∨ 3 < a.aenderungsfaelleImVerfahren then .nein else
     let w := a.keineOeffentlichenInteressenEntgegen.und <| a.erschliessungGesichert.und <|
@@ -210,10 +210,10 @@ def erfasst : Widmung → Wertung
   | .gruenAllgemein => .ja
   | .verkehr b => (z7 b).oder (z8 b)
 
-/-- § 44a Abs 1 und 4: Voraussetzungen am `tag`; `none` vor dem 7. Jänner 2025. -/
-def voraussetzungen44a (w : Widmung) (oekRechtskraeftig : Bool) (widersprichtOek umweltpruefung : Wertung) (tag : Datum) :
+/-- § 44a Abs 1 und 4: Voraussetzungen am `stichtag`; `none` vor dem 7. Jänner 2025. -/
+def voraussetzungen44a (w : Widmung) (oekRechtskraeftig : Bool) (widersprichtOek umweltpruefung : Wertung) (stichtag : Datum) :
     Option Wertung :=
-  if Datum.lt tag ab2025 then none else
+  if Datum.lt stichtag ab2025 then none else
   some <| if oekRechtskraeftig = false then .nein else
     (erfasst w).und (widersprichtOek.nicht.und umweltpruefung.nicht)
 
