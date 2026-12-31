@@ -55,3 +55,23 @@ Nebenbefund am Gesetz (kein Modulfehler): § 6 Abs 3 NÖ verweist auf „§ 4 Ab
 * K-SBG § 1: **nicht einverstanden.** Abs 4 entscheidet, ob überhaupt eine Frist gilt (Fund 2).
 * K-SBG § 13: einverstanden für die Zahlen. Abs 4 Satz 2 knüpft die Untersagung an nicht fristgerechte Übermittlung; das stützt Fund 1, ändert aber keine Frist.
 * NÖ § 5: **teilweise.** Keine Rechtsfolge, aber Abs 3 betrifft die Prämisse von F4 (Fund 8).
+
+## Erledigung
+
+| Fund | Erledigung |
+|---|---|
+| 1 Spielraum nach dem Fristende | `fristGewahrt` und `hoechstabstand`: bis 14 Tage `offen`, danach `nein` (`spielraumTage`); Sätze `fristGewahrt_nach_spielraum_nein`, `hoechstabstand_nach_spielraum_nein`. Der Mittwoch-Fall (kein Feiertag) ist nicht geprüft: Feiertagskalender nicht modelliert, Lesart im Kopf |
+| 2 § 1 Abs 4 | Kopf „Anwendungsbereich“; Fragen nennen den Ausschluss |
+| 3 Inspektionsantwort | Antwort nennt Programm und § 12 Abs 5; Fall „obere Klasse, zwei Jahre“ jetzt `nein` |
+| 4 Klasse nicht geprüft | Kopf: Klasse ist Eingabe, Anwendung prüft; Docstrings der Pflicht nennen die Klasse |
+| 5 Fundstellen | § 12 Abs 4 Satz 2, § 12 Abs 6 Satz 2 und Satz 4 (neu `bekanntgabeVierMonate`), § 10 Abs 4 Satz 3; `@key` angepasst |
+| 6 § 19 Abs 2 bis 5 | Kopf korrigiert: Abs 5 (Bericht) eigens genannt, ohne Rechtsfolge |
+| 7 Hauptverkehrsstraßen | `ueberschreitetVerkehr` nennt die Bedingung im Docstring |
+| 8 Lärmkarte | Frage auf Berechnung umgestellt, § 5 Abs 3 genannt |
+| 9 Befund „eigener Schwellenwert“ | Befund auf `ruhigeFassade` (5 dB und 20 dB) gefasst; `ruhig_unter_exponierter` nur für das Exponierte |
+| 10 § 17 Satz 1 | Docstring nennt nur die Angaben Z 1, 3, 4; Satz 4 (Z 2, 5) nicht gerechnet |
+| 11 Stil | Befundsatz und § 8 Abs 1 (erforderlichenfalls) korrigiert; § 7 Abs 1 Satz 2 bis 4 unter „Nicht modelliert“ |
+| Gegenprüfung § 1 | Prüfblatt: Zeile auf „changes a result“ geändert |
+| Gegenprüfung § 13 | ohne Änderung; die Frist-Folge (Untersagung) nicht modelliert |
+| Gegenprüfung NÖ § 5 | Prämisse (Klasse statt Wert) in Frage 8 berücksichtigt |
+| Nebenbefund § 6 Abs 3 NÖ | im Modul als Fehler des Gesetzestextes vermerkt, nicht gerechnet |
