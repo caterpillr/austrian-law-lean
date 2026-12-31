@@ -3030,6 +3030,7 @@ import AustrianLawLean.Fragen.OoeLandesdienstBezuege
 import AustrianLawLean.Fragen.OoeLuftreinhaltung
 import AustrianLawLean.Fragen.OoeSozialhilfeTraeger
 import AustrianLawLean.Fragen.OoeUferschutz
+import AustrianLawLean.Fragen.OoGemUnfallVO
 import AustrianLawLean.Fragen.OpferFondsKVSG
 import AustrianLawLean.Fragen.Opferfuersorge
 import AustrianLawLean.Fragen.OpferfuersorgeLeistungen
@@ -5420,6 +5421,8 @@ import AustrianLawLean.OoeWBFG.Voraussetzungen
 import AustrianLawLean.OoeWBVO.Beihilfe
 import AustrianLawLean.OoeWVG.Anschluss
 import AustrianLawLean.OoeWVG.Ausnahmen
+import AustrianLawLean.OoGemUnfallVO.Abfindung
+import AustrianLawLean.OoGemUnfallVO.Voraussetzungen
 import AustrianLawLean.OoGFG2013.Beschlussfassung
 import AustrianLawLean.ORFBeitrG.Befreiung
 import AustrianLawLean.ORFBeitrG.Beitragspflicht
