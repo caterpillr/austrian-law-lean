@@ -124,7 +124,7 @@ def anwendbar (a : Anlage) (bundessache : Wertung) : Wertung :=
   Wertung.und (erfasstNachAbs1 a) (Wertung.nicht bundessache)
 
 /-- § 2 Z 2 Satz 3: Erreicht die Änderung für sich genommen den Schwellenwert? Genau am Wert einer ‚mehr als‘-Schwelle ist das wie bei
-    § 1 Abs 1 `offen`.  Nur die wesentliche Änderung: Errichtung, Betrieb und das Sanierungskonzept nach § 10 Abs 4 sind nicht abgebildet. -/
+    § 1 Abs 1 `offen`. -/
 def aenderungErreicht (a : Anlage) : Wertung := erfasstNachAbs1 a
 
 /-- Welches Verfahren eine Änderung braucht. -/
@@ -139,6 +139,7 @@ inductive Aenderung where
 
 /-- §§ 2 Z 2 und 3: Verfahren für eine Änderung. `erheblich`: kann erhebliche nachteilige Auswirkungen haben; `auswirkung`: kann
     Auswirkungen auf die Umwelt haben; `fuerSich`: erreicht für sich die Schwelle (`aenderungErreicht`).
+    Von § 3 Abs 1 nur die wesentliche Änderung: Errichtung, Betrieb und das Sanierungskonzept nach § 10 Abs 4 sind nicht abgebildet.
     @key 20000403/p2/z2
     @key 20000403/p3/abs1
     @key 20000403/p3/abs2 -/
@@ -335,10 +336,10 @@ example : anzeigeRechtzeitig ⟨2026, 7, 12⟩ ⟨2026, 6, 12⟩ = .ja ∧ anzei
     anzeigeRechtzeitig ⟨2026, 7, 12⟩ ⟨2026, 6, 15⟩ = .nein := by decide +kernel
 example : anzeigeRechtzeitig ⟨2020, 5, 4⟩ ⟨2020, 4, 8⟩ = .offen ∧ anzeigeRechtzeitig ⟨2020, 5, 4⟩ ⟨2025, 1, 1⟩ = .nein ∧ anzeigeRechtzeitig ⟨2014, 5, 31⟩ ⟨2014, 4, 1⟩ = .offen := by
   decide +kernel
-/- Veröffentlichung am 29. Februar 2024: ein Jahr endet am 28. Februar 2025. -/
 /- Frühjahr 2020: Die sechs Wochen ab 2. März laufen ab 1. Mai neu (bis 12. Juni). -/
 example : stellungnahmeRechtzeitig ⟨2020, 3, 2⟩ ⟨2020, 6, 1⟩ = .offen := by decide +kernel
 example : mitteilungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = .offen := by decide +kernel
+/- Veröffentlichung am 29. Februar 2024: ein Jahr endet am 28. Februar 2025. -/
 example : mitteilungRechtzeitig ⟨2024, 2, 29⟩ ⟨2025, 2, 28⟩ = .ja ∧ mitteilungRechtzeitig ⟨2024, 2, 29⟩ ⟨2025, 3, 1⟩ = .nein := by
   decide +kernel
 

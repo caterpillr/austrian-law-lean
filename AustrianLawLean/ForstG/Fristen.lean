@@ -41,7 +41,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 31. Dezember 2026 auf der RIS-Webseite nach der Norm: VwGH zu § 31 ForstG 24 Treffer (die 15 neuesten Rechtssätze gelesen;
-keiner zu den Fristen), OGH 0; zu § 55 weder beim VwGH noch beim OGH ein Treffer; zu § 53 Abs 5 nicht abgefragt.
+keiner zu den Fristen), OGH 0; zu § 55 weder beim VwGH noch beim OGH ein Treffer; zu § 53 Abs 5 und § 57 Abs 3 nicht abgefragt.
 
 * **VwGH 2011/10/0047** (23. 1. 2013, `ECLI:AT:VWGH:2013:2011100047.X02`): Der Verweis des § 31 Abs 4 auf das EisbEG gibt im Verfahren
   über die Entschädigung wegen einer Bannlegung keinen Ersatz von Vertretungs- und Beratungskosten (nicht modelliert).
@@ -59,9 +59,10 @@ keiner zu den Fristen), OGH 0; zu § 55 weder beim VwGH noch beim OGH ein Treffe
 
 ## Nicht modelliert
 
-Die Höhe der Entschädigung (§ 31 Abs 4 Satz 1, §§ 4 bis 9 EisbEG), Abs 5, 7, 7a, 9 bis 11; § 57 ist ohne eigene Dokumentnummer erfasst (nicht im Stand); die Haftungsvoraussetzungen des § 53 Abs 1 bis
+Die Höhe der Entschädigung (§ 31 Abs 4 Satz 1, §§ 4 bis 9 EisbEG), Abs 5, 7, 7a, 9 bis 11; die Haftungsvoraussetzungen des § 53 Abs 1 bis
 4, die Verursachungsvermutung (§ 54), das Verhältnis zum ABGB (§ 56) und die Zuständigkeit (§ 57). Für Bergbauanlagen gelten die §§ 53
 bis 56 nicht (§ 57 Abs 3); das Modell verlangt dafür die Eingabe `bergbauanlage`.
+§ 57 ist in der Gesamtfassung gelesen, seine Dokumentnummer fehlt hier; der Abgleich mit dem RIS meldet eine Änderung des § 57 daher nicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/

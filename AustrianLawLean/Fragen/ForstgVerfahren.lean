@@ -36,7 +36,7 @@ theorem frage_bannwald_gericht :
     antragGerichtRechtzeitig ⟨2026, 3, 10⟩ ⟨2027, 4, 10⟩ = some .nein ∧
       neufestsetzungRente true ⟨2026, 3, 10⟩ ⟨2030, 1, 1⟩ = some .ja := by decide +kernel
 
-/-- **Frage:** Abgase einer Industrieanlage (kein Bergbau) haben in Österreich Ihren Wald geschädigt, Sie wissen seit vier Monaten, wer sie betreibt, und haben nichts gemeldet. Haben Sie den Ersatzanspruch nach dem Forstgesetz noch? **Antwort:** Nein, ohne Anzeige binnen drei Monaten geht er verloren, außer Sie konnten ohne eigenes Verschulden nicht anzeigen oder der Betreiber wusste in dieser Zeit anderweitig davon. Ansprüche nach dem ABGB bleiben davon unberührt (§§ 53 Abs 5 und 56 Abs 1 ForstG). -/
+/-- **Frage:** Abgase einer Industrieanlage (kein Bergbau) haben in Österreich Ihren Wald geschädigt, Sie wissen seit vier Monaten vom Schaden und wer die Anlage betreibt, und haben nichts gemeldet. Haben Sie den Ersatzanspruch nach dem Forstgesetz noch? **Antwort:** Nein, ohne Anzeige binnen drei Monaten geht er verloren, außer Sie konnten ohne eigenes Verschulden nicht anzeigen oder der Betreiber wusste in dieser Zeit anderweitig davon. Ansprüche nach dem ABGB bleiben davon unberührt (§§ 53 Abs 5 und 56 Abs 1 ForstG). -/
 theorem frage_luftschaden :
     anspruchErhalten { kenntnis := ⟨2026, 3, 10⟩, anzeige := none, ohneVerschulden := .nein, anderweitigeKenntnis := .nein }
       ⟨2026, 7, 10⟩ = .nein := by
