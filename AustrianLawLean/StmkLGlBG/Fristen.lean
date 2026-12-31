@@ -8,14 +8,14 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, in Kraft am 31. 12. 2026 (Gesetzesnummer 20001756). Quellen (RIS, Landesnormen, CC BY 4.0): § 27 (LST40036345, seit
-22. 7. 2026; vorher LST40030740 für 1. 6. 2023 bis 21. 7. 2026), § 40 (LST40036351, seit 22. 7. 2026; vorher LST40030753), § 45
+22. 7. 2026; davor die Fassung von 1. 6. 2023 bis 21. 7. 2026), § 40 (LST40036351, seit 22. 7. 2026; davor die Fassung von 2023), § 45
 (LST40030758, seit 1. 6. 2023), § 24 (LST40030737, seit 1. 6. 2023). Die Novelle LGBl. Nr. 70/2026 (§ 58a Abs 2) ändert § 27 Abs 1, 2, 3, 6,
 7, 8 und 9, nicht aber Abs 4 und 5; § 40 Abs 6, 7, 8 und 10 ändert sie nach dem Wortlaut von § 58a nicht.
 
 ## Geltungsbeginn
 
 Die Fristen des § 27 Abs 1, 2, 3, 6 und 9 gelten in der Fassung vom 22. 7. 2026 (`fassungAb27`); die Funktion `bewerberFrist` gibt
-für Vorgänge davor `none`. Die Fassung von 2023 (LST40030740) ist nicht gerechnet. Der Unterschied, den der Abruf zeigt: § 27 Abs 3 nannte für Beamtinnen und Beamte
+für Vorgänge davor `none`. Die Fassung von 2023 ist nicht gerechnet. Der Unterschied, den der Abruf zeigt: § 27 Abs 3 nannte für Beamtinnen und Beamte
 acht Monate (Antrag bei der Dienstbehörde) statt sechs, und die Hemmung des Abs 9 erfasste nur die Absätze 1, 3 und 4 statt 1 bis 6.
 Die Funktion `endeNachHemmung` rechnet die Hemmung mit der Fassung von 2026 (Abs 1 bis 6). Die Fristen des § 27 Abs 4 und 5, des
 § 40 und des § 45 gelten seit 1. 6. 2023 (§ 58). Die Funktionen für § 27 Abs 4 und 5 rechnen ohne Fassungsprüfung.
@@ -48,7 +48,11 @@ Die Funktion `endeNachHemmung` rechnet die Hemmung mit der Fassung von 2026 (Abs
 * Die Beweislastumkehr des § 27 Abs 7 und die Bindung an das Gutachten (Abs 8): keine Fristen.
 * Die Benachrichtigung über die Erstellung des Gutachtens nach § 40 Abs 7 (zwei Wochen): gerechnet, aber nicht als Hemmungsende genutzt.
 * Die Pflicht zur Umsetzung nach § 40 Abs 9 und die Berichtspflicht nach § 40 Abs 11 (Bericht nach § 51): nicht gerechnet.
-* Die Schlichtung nach § 45 Abs 1 nur bei den Informationsrechten nach der Richtlinie (EU) 2019/1152 (§ 11a L-DBR): die Frist gilt, der Anspruch nicht.
+* Die Frist des § 45 Abs 1 (zwei Wochen, Schlichtung bei Informationsrechten nach der Richtlinie 2019/1152) ist gerechnet (`schlichtungFrist`);
+  die Hemmung nach § 45 Abs 4 für die Fristen des § 27 Abs 3 (sechs Monate für §§ 19, 20, 22 und Beamtinnen und Beamte nach § 21) und die
+  Frist des § 27 Abs 5 Satz 2 (sechs Monate, provisorische Beamte) sind nicht als Funktion gerechnet.
+* Ohne Mitteilung nach § 40 Abs 10 (etwa bei einem abgelehnten Gutachten nach § 40 Abs 7) gibt es kein Hemmungsende: `endeNachHemmung`
+  ist dann nicht anzuwenden, und die Frist bleibt offen.
 -/
 
 -- Modultabelle: § 27 Abs 1 bis 9, § 24 Abs 1, § 40 Abs 6 bis 10, § 45 Abs 1 Steiermärkisches Landes-Gleichbehandlungsgesetz 2023 | `endeNachHemmung`, `rechtzeitigMitHemmung`, `bewerberFrist`, `gutachtenAntragFrist`, `umsetzungFrist`
@@ -78,10 +82,15 @@ def sechsMonateKuendigung (zugang : Datum) : Datum := zugang.plusMonate 6
 /-- Vierzehn Tage ab Zustellung für den Antrag bei provisorischen Beamtinnen und Beamten (§ 27 Abs 5 Satz 1). -/
 def provisorischAntrag14Tage (zustellung : Datum) : Datum := zustellung.plusTage 14
 
-/-- Die Hemmung nach § 27 Abs 9 endet mit der Mitteilung nach § 40 Abs 10 (`mitteilung`). Ist die Frist bei der Antragstellung noch nicht
-abgelaufen (`antrag < rechnerisch`), läuft ihr Rest ab der Mitteilung weiter (Lesart); sonst bleibt das rechnerische Ende. -/
-def endeNachHemmung (antrag mitteilung rechnerisch : Datum) : Datum :=
-  if Datum.lt antrag rechnerisch then mitteilung.plusTage (rechnerisch.toTag - antrag.toTag) else rechnerisch
+/-- Das Ende einer Frist nach § 27 Abs 9. Die Frist läuft ab `beginn`. Der Antrag `antrag` hemmt sie; die Hemmung endet mit der Mitteilung
+nach § 40 Abs 10 (`mitteilung`, die Dienstgeberin teilt die Umsetzung des Gutachtens mit). Liegt der Antrag vor dem Beginn, ist die Wirkung
+nicht geregelt (`none`). Liegt er am oder vor dem rechnerischen Ende, läuft der Rest der Frist (`rechnerisch - antrag` Tage) ab der
+Mitteilung weiter (Lesart: übliche Wirkung einer Hemmung). Nach dem Ende bleibt das rechnerische Ende. Ohne Mitteilung ist das Ende offen,
+deshalb gibt es hier keinen Wert. -/
+def endeNachHemmung (beginn antrag mitteilung rechnerisch : Datum) : Option Datum :=
+  if Datum.lt antrag beginn then none
+  else if Datum.le antrag rechnerisch then some (mitteilung.plusTage (rechnerisch.toTag - antrag.toTag))
+  else some rechnerisch
 
 /-- Rechtzeitigkeit einer Handlung am Tag `handlung` nach § 27 Abs 9, wenn die Hemmung eingetreten ist (`hemmung ja`): erst mit der
 Mitteilung steht das Ende fest. Ohne Hemmung entscheidet das rechnerische Ende, nach der offenen Regel des Verfahrens (`offen`
@@ -126,12 +135,18 @@ example : bewerberFrist ⟨2027, 1, 15⟩ = some ⟨2027, 7, 15⟩ := by decide 
 /-- Vor der Fassung vom 22. 7. 2026 wird nichts gerechnet. -/
 example : bewerberFrist ⟨2026, 7, 21⟩ = none := by decide +kernel
 
-/-- Hemmung: Antrag am 1. 3. 2027, Mitteilung am 1. 6. 2027, rechnerisches Ende 15. 7. 2027. Der Rest von 136 Tagen läuft ab dem
-1. 6. 2027 weiter und endet am 15. 10. 2027. -/
-example : endeNachHemmung ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 7, 15⟩ = ⟨2027, 10, 15⟩ := by decide +kernel
+/-- Hemmung: Zustellung 15. 1. 2027 (Beginn 16. 1.), Antrag am 1. 3. 2027, Mitteilung nach § 40 Abs 10 am 1. 7. 2027, rechnerisches Ende
+15. 7. 2027. Der Rest von 136 Tagen läuft ab dem 1. 7. 2027 weiter und endet am 14. 11. 2027. -/
+example : endeNachHemmung ⟨2027, 1, 16⟩ ⟨2027, 3, 1⟩ ⟨2027, 7, 1⟩ ⟨2027, 7, 15⟩ = some ⟨2027, 11, 14⟩ := by decide +kernel
 
-/-- Die Hemmung wirkt nicht, wenn der Antrag nach dem Ende kommt. -/
-example : endeNachHemmung ⟨2027, 8, 1⟩ ⟨2027, 9, 1⟩ ⟨2027, 7, 15⟩ = ⟨2027, 7, 15⟩ := by decide +kernel
+/-- Der Antrag nach dem Ende hemmt nichts: das rechnerische Ende bleibt. -/
+example : endeNachHemmung ⟨2027, 1, 16⟩ ⟨2027, 8, 1⟩ ⟨2027, 9, 1⟩ ⟨2027, 7, 15⟩ = some ⟨2027, 7, 15⟩ := by decide +kernel
+
+/-- Der Antrag am letzten Tag hemmt mit dem Rest 0: das Ende ist die Mitteilung selbst (kein Sprung gegenüber dem Tag davor). -/
+example : endeNachHemmung ⟨2027, 1, 16⟩ ⟨2027, 7, 15⟩ ⟨2027, 8, 1⟩ ⟨2027, 7, 15⟩ = some ⟨2027, 8, 1⟩ := by decide +kernel
+
+/-- Der Antrag vor dem Beginn der Frist: die Wirkung ist nicht geregelt. -/
+example : endeNachHemmung ⟨2027, 1, 16⟩ ⟨2027, 1, 1⟩ ⟨2027, 2, 1⟩ ⟨2027, 7, 15⟩ = none := by decide +kernel
 
 /-- Rechtzeitigkeit: am 15. 7. 2027 ist die Handlung ohne Hemmung `ja`; am 16. 7. 2027 ohne Hemmung `nein`, bei eingetretener Hemmung
 `offen`. -/

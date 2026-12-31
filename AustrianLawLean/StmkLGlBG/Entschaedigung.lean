@@ -12,7 +12,7 @@ Kraft; die Novelle LGBl. Nr. 70/2026 (in Kraft seit 22. 7. 2026, § 58a Abs 2) �
 
 ## Geltungsbeginn
 
-Die Beträge gelten seit dem 1. 6. 2023 (`geltungsbeginn`). Für einen Vorgang davor gibt keine Funktion einen Betrag zurück: das Vorgängergesetz
+Die Beträge gelten seit dem 1. 6. 2023 (`geltungsbeginn`). Nur `belaestigungMindestAb` prüft das Datum; die übrigen Funktionen rechnen ohne Datum, und der Aufrufer prüft einen Vorgang vor dem 1. 6. 2023. Das Vorgängergesetz
 (Landes-Gleichbehandlungsgesetz L-GBG, LGBl. Nr. 66/2004, außer Kraft nach § 59) ist nicht modelliert. Die Verweise auf die Gehaltsklasse
 9 und die Gehaltsstufe 3 nach § 5 L-DBR sind Eingaben: der Betrag steht im Landesdienstrecht, nicht hier.
 
@@ -81,7 +81,7 @@ def aufstiegErsatz : Aufstiegsfall → Nat → Ersatz
   | .waereAufgestiegen, differenzMonat => .mindestens (6 * differenzMonat)
   | .besserEignungAnderer, differenzMonat => .hoechstens (3 * differenzMonat)
 
-/-- Der Mindestbetrag nach § 25 Abs 3 bei einer Belästigung, soweit kein Vermögensschaden vorliegt: 1 500 Euro (150 000 Cent). -/
+/-- Der Mindestbetrag nach § 25 Abs 3 bei einer Belästigung, soweit der Nachteil nicht in einer Vermögenseinbuße besteht: 1 500 Euro (150 000 Cent). -/
 def belaestigungMindestCent : Nat := 150000
 
 /-- Der Mindestbetrag bei einem Vorgang am Tag `tag`; davor gibt es das Gesetz nicht (`none`). -/

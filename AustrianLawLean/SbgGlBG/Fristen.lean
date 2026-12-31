@@ -8,7 +8,7 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, in Kraft am 31. 12. 2026 (Gesetzesnummer 20000441). Quellen (RIS, Landesnormen, CC BY 4.0): § 20 (LSB40020441, seit
-1. 2. 2018; vorher LSB40010477 und LSB40007574), § 36 (LSB40028257, seit 1. 9. 2024; vorher LSB40021667 und LSB40020450), § 55
+1. 2. 2018; davor die Fassungen von 2009 und 2006), § 36 (LSB40028257, seit 1. 9. 2024; davor die Fassung von 2018), § 55
 (LSB40023798, in Kraft seit 4. 4. 2020). Die Fristen der §§ 12 und 16 (neun Monate) gelten in dieser Fassung.
 
 ## Geltungsbeginn
@@ -16,7 +16,8 @@ Fassung: RIS, in Kraft am 31. 12. 2026 (Gesetzesnummer 20000441). Quellen (RIS, 
 Die Fristen des § 20 gelten seit 1. 2. 2018 (`fassungAb20`); die Rechnungen hier prüfen die Fassung nicht, und für einen Vorgang
 davor sind sie nicht zu verwenden. Die Fassung des § 36 seit 1. 9. 2024 gilt für Anträge ab diesem Tag; ältere Fassungen sind nicht modelliert.
 Die COVID-19-Sonderregel des § 55 Abs 1 betrifft Ereignisse vom 16. 3. 2020 bis zum 30. 4. 2020 und gilt nach dem Wortlaut für
-alle Fristen des § 20 Abs 1 bis 3; das Gesetz ist erst am 4. 4. 2020 in Kraft getreten, die Regel gilt also nach ihrem Text auch
+alle Fristen des § 20 Abs 1 bis 3 sowie des § 36 Abs 4, 7 und 8; gerechnet ist hier nur § 20 (die Fristen der Kommission sind ohne die Sonderregel
+gerechnet, siehe Nicht modelliert); das Gesetz ist erst am 4. 4. 2020 in Kraft getreten, die Regel gilt also nach ihrem Text auch
 für frühere Ereignisse dieses Zeitraums (Lesart: die Rückwirkung folgt aus dem Wortlaut des § 55 Abs 1).
 
 ## Lesarten und Annahmen
@@ -50,6 +51,8 @@ für frühere Ereignisse dieses Zeitraums (Lesart: die Rückwirkung folgt aus de
 
 * Die Fristen der §§ 13 bis 15 und des § 19 gegen den Dienstgeber sind in Abs 1 Z 5 (drei Jahre, § 1486 ABGB) gerechnet, die Fristen
   der Beamtinnen und Beamten nach § 19 (drei Jahre) ebenfalls; die Fristen der §§ 4 bis 8 gegen die Kommission folgen § 36 Abs 4 Z 1 lit a.
+* Die Fristen des § 36 Abs 4, 7 und 8 (Kommission) mit der Sonderregel des § 55 Abs 1: ohne die Sonderregel gerechnet (`gutachtenAntragFrist`,
+  `gutachtenFrist`), ein Ereignis zwischen 16. 3. und 30. 4. 2020 ist hier nicht verschoben.
 * Die Verordnungsermächtigung der Landesregierung in § 55 Abs 2 (abweichende Regelung je nach Ausbreitung): ihr Inhalt ist nicht im Modell.
 * Die Pflicht der Dienststellenleitung zur Berichterstattung nach § 36 Abs 8 (zwei Monate, je Gutachten): nicht in diesem Modul.
 * Die Hemmung durch die Frist für das Gutachten selbst und ihr Ende: der Text nennt keines.
@@ -70,7 +73,9 @@ def neunMonate (kenntnis : Datum) : Datum := kenntnis.plusMonate 9
 /-- Neun Monate nach dem Unterlassen: der Lauf beginnt nach sechs Monaten ab Einbringung (§ 20 Abs 1 Z 1 Satz 2). Lesart. -/
 def neunMonateNachUnterlassen (einbringung : Datum) : Datum := (einbringung.plusMonate 6).plusMonate 9
 
-/-- Vierzehn Tage ab Zugang (§ 20 Abs 1 Z 2 und Abs 3 Satz 1: Anfechtung der Kündigung, Feststellungsklage, provisorische Beamte). -/
+/-- Vierzehn Tage ab Zugang der Kündigung (§ 20 Abs 1 Z 2: Anfechtung). Die Feststellungsklage (Z 3) läuft vierzehn Tage ab dem Ende des
+Dienstverhältnisses; für sie ist die Eingabe das Ende, dieselbe Rechnung. Der Antrag des provisorischen Beamten nach Abs 3 Satz 1 hat keinen
+Beginn im Wortlaut und ist nicht gerechnet. -/
 def vierzehnTage (zugang : Datum) : Datum := zugang.plusTage 14
 
 /-- Drei Jahre (§ 20 Abs 1 Z 5 mit § 1486 ABGB; § 20 Abs 2 für Belästigung). -/

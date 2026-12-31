@@ -73,12 +73,13 @@ Monatsbezug wäre 2 800 Euro. Wie viel Ersatz steht Ihnen mindestens zu?
 theorem frage_stmk_bewerbung_mindestens :
     AustrianLawLean.StmkLGlBG.Entschaedigung.ersatzHaetteStelle 280000 = .mindestens 1680000 := rfl
 
-/-- **Frage:** Sie stellen am 1. März 2027 einen Antrag an die Gleichbehandlungskommission in der Steiermark. Die Kommission teilt am 1. Juni 2027
-mit, dass sie kein Gutachten erstellt. Ihre Klagefrist wäre am 15. Juli 2027 abgelaufen. Bis wann können Sie jetzt klagen?
-    **Antwort:** Bis zum 15. Oktober 2027. Der Antrag hemmt die Frist (§ 27 Abs 9 StLGBG 2023), bis die Mitteilung kommt; der Rest der Frist
-    läuft ab dann weiter. Das Gesetz sagt nicht ausdrücklich, wie der Rest läuft. -/
+/-- **Frage:** Sie stellen am 1. März 2027 einen Antrag an die Gleichbehandlungskommission in der Steiermark. Ihre Bewerbung wurde Ihnen am
+15. Jänner 2027 zugestellt, die Klagefrist wäre am 15. Juli 2027 abgelaufen. Die Kommission übermittelt am 1. Juni 2027 ihr Gutachten, und die
+Dienstgeberin teilt am 1. Juli 2027 mit, ob die Vorschläge verwirklicht wurden. Bis wann können Sie jetzt klagen?
+    **Antwort:** Bis zum 14. November 2027. Der Antrag hemmt die Frist (§ 27 Abs 9 StLGBG 2023); die Hemmung endet mit der Mitteilung der
+    Dienstgeberin nach § 40 Abs 10, und der Rest der Frist läuft ab dann weiter. Das Gesetz sagt nicht ausdrücklich, wie der Rest läuft. -/
 theorem frage_stmk_hemmung_ende :
-    AustrianLawLean.StmkLGlBG.Fristen.endeNachHemmung ⟨2027, 3, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 7, 15⟩ = ⟨2027, 10, 15⟩ := by
+    AustrianLawLean.StmkLGlBG.Fristen.endeNachHemmung ⟨2027, 1, 16⟩ ⟨2027, 3, 1⟩ ⟨2027, 7, 1⟩ ⟨2027, 7, 15⟩ = some ⟨2027, 11, 14⟩ := by
   decide +kernel
 
 end AustrianLawLean.Fragen.AntidiskriminierungOeSbgStmk

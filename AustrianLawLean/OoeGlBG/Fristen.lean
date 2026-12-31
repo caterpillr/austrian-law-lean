@@ -8,13 +8,13 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, in Kraft am 31. 12. 2026 (Gesetzesnummer 20001159). Quellen (RIS, Landesnormen, CC BY 4.0): § 19 (LOO40027081, seit
-19. 6. 2026; vorher LOO40027069 für 7. 6. bis 18. 6. 2026 und LOO40022783 für 1. 8. 2021 bis 6. 6. 2026), § 24 (LOO40025345 und
-LOO40022788 für die Fassung bis 30. 9. 2024; die Fassung mit Abs 6 nach LGBl. Nr. 79/2024), § 8a (LOO40025344, seit 1. 10. 2024).
+19. 6. 2026; davor die Fassungen vom 7. 6. bis 18. 6. 2026 und von 1. 8. 2021 bis 6. 6. 2026), § 24 (LOO40025345, Fassung mit Abs 6 nach
+LGBl. Nr. 79/2024), § 8a (LOO40025344, seit 1. 10. 2024).
 
 ## Geltungsbeginn
 
 Die Fristen des § 19 gelten in der Fassung seit dem 19. 6. 2026 (LOO40027081). Davor galten die Fassung vom 7. 6. bis 18. 6. 2026
-(LOO40027069) und die von 2021 bis 6. 6. 2026 (LOO40022783); ihr Unterschied zu den Fristen hier ist offen und nicht gerechnet. Die
+ und die von 2021 bis 6. 6. 2026; ihr Unterschied zu den Fristen hier ist offen und nicht gerechnet. Die
 Funktionen prüfen das Datum nicht (außer `endeAb`) und sind für Vorgänge davor nicht zu verwenden. Die Hemmung durch die Beschwerde
 in Angelegenheiten der Entgelttransparenz (Abs 7 zweiter Satz) gibt es erst in der Fassung vom 7. 6. 2026. Die Verjährung nach § 19 Abs 2
 und 5 verweist auf das ABGB (drei Jahre), ohne den Beginn zu nennen.
@@ -47,6 +47,9 @@ und 5 verweist auf das ABGB (drei Jahre), ohne den Beginn zu nennen.
 
 * Die Hemmung der Verjährung bei Urlaub und Arbeitsfreistellung (§ 8a Abs 8) ist als eigene Funktion nur mit dem Ende des Urlaubs gerechnet, nicht
   mit dem Verfahren.
+* Die weitere Klagefrist von drei Monaten nach einer ausgebliebenen oder ablehnenden Antwort des Dienstgebers (§ 19 Abs 1 Satz 4): sie
+  beginnt mit dem Ablauf der Dreimonatsfrist und ist hier nicht gerechnet. Die Hemmung des Abs 7 erfasst die Kommissionsfrist des § 24 Abs 4
+  nicht; die Funktion `rechtzeitigMitHemmung` ignoriert deshalb die Hemmung für `kommissionDreiMonate`.
 * Die drei Monate des § 19 Abs 4 Satz 2 für den Ersatzanspruch provisorischer Beamter (ab Kenntnis der Beendigung) sind nicht als
   eigene Funktion gerechnet; sie folgen dem Muster der Abs 1 und 3.
 * Die Ansprüche nach § 8b (Mindestlohn) und § 8c (Entgelttransparenz): sie verweisen in § 8b und § 8c Abs 6 auf die Fristen des § 19; hier nicht gerechnet.
@@ -105,10 +108,12 @@ def rechtzeitigOhneHemmung (f : Frist) (rechnerisch handlung : Datum) : Wertung 
 Ist die Handlung nach der gewöhnlichen Rechnung rechtzeitig, bleibt es dabei. Sonst: ohne Hemmung `nein`, mit Hemmung oder offener
 Hemmung `offen` (das Ende der Hemmung ist nicht geregelt). -/
 def rechtzeitigMitHemmung (f : Frist) (beginn handlung : Datum) (hemmung : Wertung) : Wertung :=
-  match rechtzeitigOhneHemmung f (endeVon f beginn) handlung, hemmung with
-  | .ja, _ => .ja
-  | b, .nein => b
-  | _, _ => .offen
+  let b := rechtzeitigOhneHemmung f (endeVon f beginn) handlung
+  match f, b, hemmung with
+  | .kommissionDreiMonate, _, _ => b
+  | _, .ja, _ => .ja
+  | _, _, .nein => b
+  | _, _, _ => .offen
 
 /-- Beginn der Fassung des § 19 (LOO40027081, 19. 6. 2026). Vor diesem Tag gibt `endeAb` kein Ende an (`none`). -/
 def fassungAb19 : Datum := ⟨2026, 6, 19⟩
@@ -130,6 +135,10 @@ def gutachtenFrist (einlangen : Datum) : Datum := einlangen.plusMonate 6
 def nachkommenFrist (vorschlag : Datum) : Datum := vorschlag.plusMonate 2
 
 /-! ## Beispiele und Grenzfälle -/
+
+/-- Die Hemmung des § 19 Abs 7 gilt nicht für die Kommissionsfrist des § 24 Abs 4: am 16. 4. 2027 ist der Antrag nach dem 15. 4.
+trotz `ja` bei der Hemmung `nein`. -/
+example : rechtzeitigMitHemmung .kommissionDreiMonate ⟨2027, 1, 15⟩ ⟨2027, 4, 16⟩ .ja = .nein := by decide +kernel
 
 /-- Kenntnis 15. 1. 2027: die drei Monate enden am 15. 4. 2027 (Donnerstag). -/
 example : endeVon .dienstgeberDreiMonate ⟨2027, 1, 15⟩ = ⟨2027, 4, 15⟩ := by decide +kernel
