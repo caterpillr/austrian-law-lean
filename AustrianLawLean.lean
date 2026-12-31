@@ -4150,13 +4150,13 @@ import AustrianLawLean.IGL2027.Messstellen
 import AustrianLawLean.IGL2027.Plaene
 import AustrianLawLean.IGL2027.Rechtsschutz
 import AustrianLawLean.IGL2027.Strafen
-import AustrianLawLean.IKG.Genehmigungspflicht
 import AustrianLawLean.IngG.Durchfuehrung2018
 import AustrianLawLean.IngG.Ingenieurgesetz2017
 import AustrianLawLean.IntG.Strafen
 import AustrianLawLean.IntG.Vereinbarung
 import AustrianLawLean.IntG.Zielgruppen
 import AustrianLawLean.InvFG.Ausschuettungsgleich
+import AustrianLawLean.InvKG.Genehmigungspflicht
 import AustrianLawLean.IO.Abschoepfung
 import AustrianLawLean.IO.AbschoepfungGlaeubiger
 import AustrianLawLean.IO.AbschoepfungObliegenheiten

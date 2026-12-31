@@ -7,7 +7,8 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung am 31. Dezember 2026. Devisengesetz 2004 (DevG), Gesetzesnummer 20003062,
-§ 1 (`NOR40118632`, seit 1. Juli 2010; die Z 11 und Z 12 in dieser Fassung).
+§ 1 (`NOR40118632`, seit 1. Juli 2010). Die Fassung von 2004 bis 30. Juni 2010 (BGBl. I Nr. 123/2003) hat in Z 11 und Z 12
+für natürliche Personen denselben Wortlaut.
 
 Zitat (Wortlaut, RIS):
 * § 1 Abs 1 Z 11: „Inländer: Natürliche Personen, die ihren Wohnsitz im Inland haben oder sich länger als drei Monate im Inland aufhalten;“
@@ -19,11 +20,11 @@ Zitat (Wortlaut, RIS):
   als drei Monate, wenn der Stichtag nach dem Tag liegt, an dem drei Monate ab `beginn` vollendet sind
   (`Datum.plusMonate beginn 3`, Klemmregel: am Monatsende endet ein Monat am letzten Tag des Zielmonats). Gegenlesart:
   Tage statt Monate (dann fällt die Grenze auf eine andere Zahl).
-* **Stichtag und Prognose (Lesart):** Die Eigenschaft gilt für einen Stichtag. Der Wortlaut „sich länger als drei Monate
-  … aufhalten“ lässt auch eine Prognose zu (der Aufenthalt wird länger dauern). Das Modell verlangt dagegen, dass der
-  Aufenthalt am Stichtag schon länger als drei Monate gedauert hat; vor diesem Tag ist die Antwort also nein, auch
-  wenn der Aufenthalt später länger dauert. Gegenlesart: Prognose, dann ist die Antwort schon am ersten Tag ja.
-  Beispiel: Aufenthalt ab 11. Jänner 2027, am 11. April 2027 nein, am 12. April 2027 ja (Satz `drei_monate_grenze`).
+* **Stichtag und Prognose (offen):** „sich länger als drei Monate … aufhalten“ kann den bisherigen Aufenthalt meinen oder
+  auch eine Prognose. Hat der Aufenthalt am Stichtag schon länger als drei Monate gedauert, ist die Antwort ja. Davor
+  ist sie offen, außer es steht fest, dass er nicht länger dauern wird (dann nein nach beiden Lesarten). Beispiel:
+  Aufenthalt ab 11. Jänner 2027 (Satz `inlaender_drei_monate_grenze`).
+* **Zählweise (Lesart):** drei Monate als Monatsfrist im Sinne des § 902 Abs 2 ABGB, nicht als Zahl von Tagen.
 * **Aufenthalt als Beginn (Eingabe):** Der Beginn ist der Tag des ununterbrochenen, am Stichtag noch andauernden
   Aufenthalts im Inland (`none`, wenn kein solcher Aufenthalt besteht). Unterbrechungen sind nicht modelliert.
 
@@ -36,8 +37,8 @@ Zitat (Wortlaut, RIS):
 
 ## Geltungsbeginn
 
-Die geltende Fassung des § 1 gilt seit 1. Juli 2010 (RIS: `NOR40118632`); die Fassung von 2004 bis 30. Juni 2010
-ist nicht gelesen. `inlaenderW` gibt für einen Stichtag davor `offen` aus.
+§ 1 gilt mit diesem Wortlaut der Z 11 seit 1. Jänner 2004 (BGBl. I Nr. 123/2003; die Fassung ab 1. Juli 2010 ist `NOR40118632`). Für
+einen Stichtag davor gibt `inlaender` `offen` aus: das Devisengesetz 1946 ist nicht gelesen.
 
 Ausgewiesen (Definitionen): `inlaender_wohnsitz`.
 -/
@@ -46,42 +47,59 @@ namespace AustrianLawLean.DevG.Inlaender
 
 open AustrianLawLean.Grundlagen
 
-/-- Inländer nach § 1 Abs 1 Z 11 am Stichtag: Wohnsitz im Inland, oder ein Aufenthalt im Inland, der am Stichtag länger
-als drei Monate gedauert hat (Lesart, siehe Dateikopf). -/
-def inlaender (wohnsitzInland : Bool) (aufenthaltBeginn : Option Datum) (stichtag : Datum) : Bool :=
-  wohnsitzInland ||
-    match aufenthaltBeginn with
-    | none => false
-    | some b => Datum.lt (Datum.plusMonate b 3) stichtag
+abbrev Wertung := AustrianLawLean.Grundlagen.Wertung.Wertung
 
-/-- Beginn der geltenden Fassung des § 1 (RIS). -/
-def geltungsbeginn : Datum := ⟨2010, 7, 1⟩
+/-- Beginn des Devisengesetzes 2004. -/
+def geltungsbeginn : Datum := ⟨2004, 1, 1⟩
 
-/-- Inländer am Stichtag mit Wertung: vor dem Geltungsbeginn `offen`, sonst `ja` oder `nein`. -/
-def inlaenderW (wohnsitzInland : Bool) (aufenthaltBeginn : Option Datum) (stichtag : Datum) :
-    AustrianLawLean.Grundlagen.Wertung.Wertung :=
+/-- Inländer nach § 1 Abs 1 Z 11 am Stichtag (natürliche Person). `aufenthaltBeginn` ist der erste Tag des am Stichtag
+andauernden Aufenthalts im Inland; `laengerErwartet` ist die Prognose, ob dieser Aufenthalt länger als drei Monate
+dauern wird. -/
+def inlaender (wohnsitzInland : Bool) (aufenthaltBeginn : Option Datum) (laengerErwartet : Wertung)
+    (stichtag : Datum) : Wertung :=
   if Datum.lt stichtag geltungsbeginn then .offen
-  else if inlaender wohnsitzInland aufenthaltBeginn stichtag then .ja else .nein
+  else if wohnsitzInland then .ja
+  else match aufenthaltBeginn with
+    | none => .nein
+    | some b =>
+      if Datum.lt stichtag b then .nein
+      else if Datum.lt (Datum.plusMonate b 3) stichtag then .ja
+      else match laengerErwartet with
+        | .nein => .nein
+        | _ => .offen
 
-/-- Ausgewiesen: mit Wohnsitz im Inland ist man Inländer, unabhängig vom Aufenthalt. -/
-theorem inlaender_wohnsitz (aufenthalt : Option Datum) (stichtag : Datum) :
-    inlaender true aufenthalt stichtag = true := by
-  cases aufenthalt <;> rfl
+/-- Ausgewiesen: mit Wohnsitz im Inland ist man ab 2004 Inländer, unabhängig vom Aufenthalt. -/
+theorem inlaender_wohnsitz (aufenthalt : Option Datum) (erwartet : Wertung) {stichtag : Datum}
+    (h : Datum.lt stichtag geltungsbeginn = false) : inlaender true aufenthalt erwartet stichtag = .ja := by
+  simp [inlaender, h]
 
-/-- Vor dem Geltungsbeginn 2010 ist die Antwort offen. -/
-theorem inlaenderW_vor_geltung :
-    inlaenderW false (some ⟨2010, 1, 1⟩) ⟨2010, 6, 30⟩ = .offen := by decide
+example : inlaender true none .offen ⟨2027, 1, 1⟩ = .ja := inlaender_wohnsitz none .offen (by decide)
 
-/-- Grenze: Aufenthalt ab 11. Jänner 2027. Am 11. April 2027 ist er noch nicht länger als drei Monate, am 12. April 2027 schon. -/
-theorem inlaender_drei_monate_grenze :
-    inlaender false (some ⟨2027, 1, 11⟩) ⟨2027, 4, 11⟩ = false ∧
-    inlaender false (some ⟨2027, 1, 11⟩) ⟨2027, 4, 12⟩ = true := by
+/-- Vor 2004 ist die Antwort offen, am 1. Jänner 2004 nicht mehr. -/
+theorem inlaender_geltungsbeginn :
+    inlaender true none .offen ⟨2003, 12, 31⟩ = .offen ∧ inlaender true none .offen ⟨2004, 1, 1⟩ = .ja := by
   decide
 
-/-- Monatsende: Aufenthalt ab 31. Jänner 2027 endet der Monat rechnerisch am 30. April 2027. Am 1. Mai 2027 ist die Grenze überschritten. -/
+/-- Grenze: Aufenthalt ab 11. Jänner 2027. Am 11. April 2027 ist er noch nicht länger als drei Monate (mit der Erwartung,
+länger zu bleiben, ist die Antwort offen), am 12. April 2027 ist sie ja. -/
+theorem inlaender_drei_monate_grenze :
+    inlaender false (some ⟨2027, 1, 11⟩) .ja ⟨2027, 4, 11⟩ = .offen ∧
+    inlaender false (some ⟨2027, 1, 11⟩) .ja ⟨2027, 4, 12⟩ = .ja := by
+  decide
+
+/-- Steht fest, dass der Aufenthalt nicht länger als drei Monate dauern wird, ist die Antwort nach beiden Lesarten nein. -/
+theorem kurzer_aufenthalt_nein : inlaender false (some ⟨2027, 1, 11⟩) .nein ⟨2027, 2, 1⟩ = .nein := by decide
+
+/-- Vor Beginn des Aufenthalts und ohne Aufenthalt: nein. -/
+theorem ohne_aufenthalt_nein :
+    inlaender false (some ⟨2027, 1, 11⟩) .ja ⟨2027, 1, 10⟩ = .nein ∧
+    inlaender false none .ja ⟨2027, 1, 10⟩ = .nein := by
+  decide
+
+/-- Monatsende: Aufenthalt ab 31. Jänner 2027, der dritte Monat endet rechnerisch am 30. April 2027. -/
 theorem monatsende_grenze :
-    inlaender false (some ⟨2027, 1, 31⟩) ⟨2027, 4, 30⟩ = false ∧
-    inlaender false (some ⟨2027, 1, 31⟩) ⟨2027, 5, 1⟩ = true := by
+    inlaender false (some ⟨2027, 1, 31⟩) .ja ⟨2027, 4, 30⟩ = .offen ∧
+    inlaender false (some ⟨2027, 1, 31⟩) .ja ⟨2027, 5, 1⟩ = .ja := by
   decide
 
 end AustrianLawLean.DevG.Inlaender

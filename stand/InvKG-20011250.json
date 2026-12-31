@@ -2,7 +2,7 @@
   "gesetzesnummer": "20011250",
   "normen": [
     {
-      "kurz": "IKG",
+      "kurz": "InvKG",
       "gesetzesnummer": "20011250",
       "art": "§",
       "nummer": "1",
@@ -11,11 +11,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-31",
       "dateien": [
-        "AustrianLawLean/IKG/Genehmigungspflicht.lean"
+        "AustrianLawLean/InvKG/Genehmigungspflicht.lean"
       ]
     },
     {
-      "kurz": "IKG",
+      "kurz": "InvKG",
       "gesetzesnummer": "20011250",
       "art": "§",
       "nummer": "2",
@@ -24,11 +24,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-31",
       "dateien": [
-        "AustrianLawLean/IKG/Genehmigungspflicht.lean"
+        "AustrianLawLean/InvKG/Genehmigungspflicht.lean"
       ]
     },
     {
-      "kurz": "IKG",
+      "kurz": "InvKG",
       "gesetzesnummer": "20011250",
       "art": "§",
       "nummer": "4",
@@ -37,11 +37,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-31",
       "dateien": [
-        "AustrianLawLean/IKG/Genehmigungspflicht.lean"
+        "AustrianLawLean/InvKG/Genehmigungspflicht.lean"
       ]
     },
     {
-      "kurz": "IKG",
+      "kurz": "InvKG",
       "gesetzesnummer": "20011250",
       "art": "§",
       "nummer": "5",
@@ -50,17 +50,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-31",
       "dateien": [
-        "AustrianLawLean/IKG/Genehmigungspflicht.lean"
-      ]
-    }
-  ],
-  "judikatur": [
-    {
-      "gesichtet": [],
-      "norm": "IKG § 2",
-      "gericht": "Justiz",
-      "dateien": [
-        "AustrianLawLean/IKG/Genehmigungspflicht.lean"
+        "AustrianLawLean/InvKG/Genehmigungspflicht.lean"
       ]
     }
   ]
