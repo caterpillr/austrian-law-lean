@@ -52,7 +52,8 @@ Ergänzend am 31. Dezember 2026 gelesen, hier nicht gerechnet:
 ## Rechtsprechung
 
 Gesucht: VwGH-Rechtssätze zu ‚Oö. LBG §67‘ (Normsuche, 2 Treffer). Beide Ra 2014/12/0017 betreffen § 67 Abs 3 und 5 und § 70 Abs 1
-(damalige Fassungen), nicht den Anspruch nach Abs 2: »§ 67 Abs 5 legcit macht generell Beginn, Dauer, Ausmaß und Länge der Teilzeitbeschäftigung vom Antrag, den Interessen des Beamten sowie den dienstlichen Interessen abhängig« (VwGH Ra 2014/12/0017, ECLI:AT:VWGH:2015:RA2014120017.L01). Die Volltextsuche (Entscheidungstexte)
+(damalige Fassungen), nicht den Anspruch nach Abs 2: »§ 67 Abs 5 legcit macht generell Beginn, Dauer, Ausmaß und Länge der Teilzeitbeschäftigung vom Antrag, den Interessen des Beamten sowie den dienstlichen Interessen abhängig«
+(VwGH Ra 2014/12/0017, ECLI:AT:VWGH:2015:RA2014120017.L01). Die Volltextsuche (Entscheidungstexte)
 und andere Gerichte sind nicht abgefragt.
 
 ## Annahmen
