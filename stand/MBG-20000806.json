@@ -28,6 +28,9 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/SbgMBG/Kuendigung.lean"
+      ],
+      "historisch": [
+        "LSB40013795"
       ]
     },
     {
@@ -42,6 +45,9 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/SbgMBG/Kuendigung.lean"
+      ],
+      "historisch": [
+        "LSB40013854"
       ]
     },
     {
@@ -56,6 +62,9 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/SbgMBG/Kuendigung.lean"
+      ],
+      "historisch": [
+        "LSB40013942"
       ]
     },
     {
@@ -70,6 +79,11 @@
       "hash_stand": "2026-12-31",
       "dateien": [
         "AustrianLawLean/SbgMBG/Urlaub.lean"
+      ],
+      "historisch": [
+        "LSB40013842",
+        "LSB40017894",
+        "LSB40030039"
       ]
     },
     {
@@ -80,6 +94,20 @@
       "nummer": "79",
       "dokumentnummer": "LSB40013847",
       "hash": "sha256:d910dfe7097dfecda722461273c16072ffbe345534c90fd85e09f8f9af23f390",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/SbgMBG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "MBG",
+      "gesetzesnummer": "20000806",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "221",
+      "dokumentnummer": "LSB40026314",
+      "hash": "sha256:95d3f361e95b716518ca47008d4dcf69fae710a0c5360c15417ad5ea80cbe3dd",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-31",
       "dateien": [
