@@ -12,3 +12,7 @@ Inoffiziell, keine Rechtsauskunft.
 - **Offen:** Burgenland (11,00 Euro, LGBl. Nr. 83/2026) und Wien (13,89, ermäßigt 10,25 Euro, LGBl. Nr. 52/2026) sind kundgemacht, haben aber
   noch kein Modell; Niederösterreich ist nicht gelesen.
 - **Review:** kein eigener Reviewer; vom Maintainer geschrieben und am Text verglichen.
+
+## Gate
+
+Volles Gate am 31. Dezember 2026 auf `14c9ea154`: alle Spalten 0, auch die Negativkontrollen (gelaufen und grün).
