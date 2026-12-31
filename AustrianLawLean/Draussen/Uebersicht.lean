@@ -29,7 +29,7 @@ import AustrianLawLean.WrNSchG.Campieren
 /-!
 # Draußen: Zelten, Bäume, Lärm, Betteln — die neun Länder im Überblick
 
-Die Werte der Seiten `zelten.md`, `baeume-faellen.md` und `laerm-betteln.md`, je Zeile aus den Funktionen der Landesmodule gerechnet. Die
+Die Werte der Seiten `zelten.md`, `baeume-faellen.md`, `laerm.md` und `betteln.md`, je Zeile aus den Funktionen der Landesmodule gerechnet. Die
 Bundesregel zum Wald steht in `ForstG.Betreten`. Stichtag 26. Dezember 2026.
 
 ## Befunde
