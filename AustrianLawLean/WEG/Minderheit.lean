@@ -118,6 +118,8 @@ Abgefragt: `ris.py judikatur "WEG §24"` und `"WEG §30"` (Justiz); Kernbestimmu
   Ist er nicht gedeckt und trägt ihn niemand, ist aufzuheben, auch wenn die Beeinträchtigung finanziell
   ausgleichbar wäre (Abs 2 „oder“; Abs 4 gilt nur, wenn die Veränderung „nur“ zu einer ausgleichbaren
   Beeinträchtigung führt).
+* **Entschädigung auch ohne Übermaß (`aufhebung_beispiele`):** Abs 4 nennt „eine Beeinträchtigung“, nicht
+  eine übermäßige. Ein ausgleichbarer Nachteil führt ohne Kostengrund zur Entschädigung.
 * **Viertel plus drei (`einberufung_verlangen`):** Auch ein Viertel der Anteile genügt nicht, wenn es nur
   zwei Wohnungseigentümer sind; und drei Wohnungseigentümer genügen nicht, wenn sie weniger als ein
   Viertel der Anteile haben.
@@ -129,6 +131,16 @@ Abgefragt: `ris.py judikatur "WEG §24"` und `"WEG §30"` (Justiz); Kernbestimmu
 * **Mehrheitseigentümer (`mehrheitseigentuemer_beispiele`):** Wer allein die Mehrheit der Stimmen hat,
   muss sich wegen unverhältnismäßiger Nachteile nach § 30 Abs 2 vor Gericht verantworten, binnen drei
   Monaten ab Erkennbarkeit einer getroffenen Maßnahme.
+
+## Spannungen
+
+* **§ 29 Abs 4, Entschädigung unterhalb der Übermäßigkeit:** Der Wortlaut verlangt kein Übermaß. Zur
+  Vorgängernorm § 14 Abs 4 WEG 1975 hielt OGH 5 Ob 93/95 (29. August 1995, ECLI:AT:OGH0002:1995:0050OB00093.95.0829.000)
+  am Rande die „finanzielle Abgeltung hinzunehmender Beeinträchtigungen“ für vorgesehen, aber nur für die in
+  § 8 Abs 2 und 3 MRG umschriebenen Eingriffe in das Nutzungsrecht und die daraus folgenden vermögensrechtlichen
+  Nachteile; das Rekursgericht hatte Übermaß verlangt. Das Modell folgt dem Wortlaut; welcher Nachteil
+  ausgleichbar ist, bleibt Parameter. Eine Entscheidung zu § 29 Abs 4 WEG 2002 wurde nicht gefunden
+  (RIS-Volltext- und Rechtssatzsuche, 31. Dezember 2026).
 
 ## Nicht modelliert
 
@@ -354,7 +366,7 @@ inductive Aufhebung where
 structure Antrag29 where
   /-- Abs 2 Z 1: Die Veränderung beeinträchtigt den Antragsteller übermäßig. -/
   uebermaessigBeeintraechtigt : Bool := false
-  /-- Abs 4: Die Beeinträchtigung kann finanziell ausgeglichen werden. -/
+  /-- Abs 4: Es gibt eine Beeinträchtigung, die finanziell ausgeglichen werden kann (übermäßig oder nicht). -/
   finanziellAusgleichbar : Bool := false
   /-- Abs 2 Z 2: Die Kosten sind (auch unter Berücksichtigung der in absehbarer Zeit anfallenden
       Erhaltungsarbeiten) aus der Rücklage nicht gedeckt. -/
@@ -367,23 +379,27 @@ structure Antrag29 where
 
 /-- Die Entscheidung nach § 29 Abs 2 bis 4. Liegt Z 2 vor (Kosten nicht aus der Rücklage gedeckt) und
     greift nicht Abs 3 ein, ist aufzuheben, auch wenn die Beeinträchtigung finanziell ausgleichbar wäre
-    (Abs 2: „Z 1 oder Z 2“). Sonst führt eine übermäßige Beeinträchtigung (Z 1) zur Aufhebung, bei
-    finanziellem Ausgleich nach Abs 4 nur zur Entschädigung. -/
+    (Abs 2: „Z 1 oder Z 2“). Sonst führt eine finanziell ausgleichbare Beeinträchtigung zur Entschädigung
+    (Abs 4: kein Wort „übermäßig“), eine übermäßige, nicht ausgleichbare (Z 1) zur Aufhebung. -/
 def entscheidung (a : Antrag29) : Aufhebung :=
   if a.nichtAusRuecklageGedeckt && !(a.mehrheitTraegtRest || a.eindeutigerVorteil) then .aufheben
-  else if a.uebermaessigBeeintraechtigt then
-    (if a.finanziellAusgleichbar then .nurGegenEntschaedigung else .aufheben)
+  else if a.finanziellAusgleichbar then .nurGegenEntschaedigung
+  else if a.uebermaessigBeeintraechtigt then .aufheben
   else .bleibt
 
 /-- Alle drei Ausgänge sind erreichbar: eine Verbesserung mit zu kleiner Rücklage wird aufgehoben, bleibt
     aber, wenn die Mehrheit den Rest trägt oder der Vorteil eindeutig ist; ein ausgleichbarer
-    Nachteil wird nur entschädigt. -/
+    Nachteil wird nur entschädigt, auch wenn er nicht übermäßig ist. -/
 theorem aufhebung_beispiele :
     entscheidung { nichtAusRuecklageGedeckt := true } = .aufheben ∧
     entscheidung { nichtAusRuecklageGedeckt := true, mehrheitTraegtRest := true } = .bleibt ∧
     entscheidung { nichtAusRuecklageGedeckt := true, eindeutigerVorteil := true } = .bleibt ∧
     entscheidung { uebermaessigBeeintraechtigt := true } = .aufheben ∧
     entscheidung { uebermaessigBeeintraechtigt := true, finanziellAusgleichbar := true }
+      = .nurGegenEntschaedigung ∧
+    entscheidung { finanziellAusgleichbar := true } = .nurGegenEntschaedigung ∧
+    entscheidung { finanziellAusgleichbar := true, nichtAusRuecklageGedeckt := true } = .aufheben ∧
+    entscheidung { finanziellAusgleichbar := true, nichtAusRuecklageGedeckt := true, eindeutigerVorteil := true }
       = .nurGegenEntschaedigung ∧
     entscheidung {} = .bleibt := by decide
 
@@ -397,10 +413,11 @@ theorem ruecklage_geht_vor_entschaedigung :
       = .nurGegenEntschaedigung := by decide
 
 /-- Wird der nicht gedeckte Kostenanteil von der Mehrheit getragen, hebt das Gericht den Beschluss nie
-    wegen der Kosten auf (Abs 3); nur Z 1 bleibt möglich. -/
+    wegen der Kosten auf (Abs 3); ohne übermäßige Beeinträchtigung gibt es also keine Aufhebung (eine
+    Entschädigung nach Abs 4 bleibt möglich). -/
 theorem mehrheit_traegt_rest_nie_kostengrund (a : Antrag29) (h : a.mehrheitTraegtRest = true)
-    (hz : a.uebermaessigBeeintraechtigt = false) : entscheidung a = .bleibt := by
-  simp [entscheidung, h, hz]
+    (hz : a.uebermaessigBeeintraechtigt = false) : entscheidung a ≠ .aufheben := by
+  cases hf : a.finanziellAusgleichbar <;> simp [entscheidung, h, hz, hf]
 
 /-! ## Eigentümerversammlung (§ 25) -/
 

@@ -578,6 +578,7 @@ def beispiele : List (String × Diagramm) :=
     ("weg-beschluss-anschlag", WEG.DiagrammBeschluss.diagramm2),
     ("weg-beschluss-fehler", WEG.DiagrammBeschluss.diagramm3),
     ("weg-beschluss-aufheben", WEG.DiagrammBeschluss.diagramm4),
+    ("weg-beschluss-frist", WEG.DiagrammBeschluss.diagramm5),
     ("melden-ob", MeldeG.DiagrammMeldepflicht.diagramm1),
     ("melden-hotel", MeldeG.DiagrammMeldepflicht.diagramm2),
     ("melden-ausnahmen", MeldeG.DiagrammMeldepflicht.diagramm3),

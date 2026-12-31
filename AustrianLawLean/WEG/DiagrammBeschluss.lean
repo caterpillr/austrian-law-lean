@@ -5,8 +5,8 @@ import AustrianLawLean.WEG.Verwaltung
 /-!
 # Entscheidungsbaum ‚Beschluss der Eigentümergemeinschaft: anfechten, bis wann?‘
 
-Vier Bilder zu §§ 24, 29, 30, 52 WEG 2002. Fassung: RIS, geltende Fassung am 31. Dezember 2026, unverändert zum 1. Jänner 2027:
-§ 24 (`NOR40240614`), § 29 (`NOR40240617`), § 30 (`NOR40240618`), § 17 (`NOR40029901`), § 32 (`NOR40240620`), § 52 (`NOR40240622`),
+Fünf Bilder zu §§ 24, 29, 30, 37, 52 WEG 2002. Fassung: RIS, geltende Fassung am 31. Dezember 2026, unverändert zum 1. Jänner 2027:
+§ 24 (`NOR40240614`), § 29 (`NOR40240617`), § 30 (`NOR40240618`), § 17 (`NOR40029901`), § 32 (`NOR40240620`), § 37 (`NOR40080396`), § 52 (`NOR40240622`),
 alle in Kraft. Die Fristen rechnet `WEG.Minderheit`.
 
 ## Befunde
@@ -17,6 +17,10 @@ alle in Kraft. Die Fristen rechnet `WEG.Minderheit`.
 * **Nichtigkeit ohne Frist nur als Ausnahme:** Nach OGH RS0118450 ist ein Beschluss ohne den Anschein eines Mehrheitsbeschlusses
   unheilbar nichtig; im Zweifel gilt die Frist (RS0118451).
 
+* **Entschädigung statt Aufhebung:** Eine ausgleichbare Beeinträchtigung führt nach § 29 Abs 4 nur zu Geld, auch wenn sie nicht
+  übermäßig ist (`Minderheit.entscheidung`). Ohne Belastung und mit ausreichender Rücklage gibt es weder das eine noch das andere.
+* **Bewerber:** Nach § 37 Abs 5 gelten die §§ 16 bis 34 schon vor der Eintragung des Wohnungseigentums.
+
 ## Zweifel
 
 * Ob ein Antrag, der vor dem Anschlag eingebracht wird, wirkt, ist offen (siehe `Minderheit.antragInFrist`).
@@ -26,13 +30,14 @@ alle in Kraft. Die Fristen rechnet `WEG.Minderheit`.
 
 ## Nicht modelliert
 
-* Ob ein Mangel vorliegt, ob die Beeinträchtigung übermäßig ist und ob die Rücklage reicht (Gericht; `Minderheit.entscheidung`).
+* Ob ein Mangel vorliegt, ob die Beeinträchtigung übermäßig oder ausgleichbar ist und ob die Rücklage reicht (Gericht;
+  `Minderheit.entscheidung`).
 * Verfahrenskosten, Gebühren, Vertretung, Wiedereinsetzung (materiellrechtliche Fristen kennen sie nicht).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 24, 29, 30, 52 WEG 2002 als Entscheidungsbaum, OGH RS0118450 | `monatsfrist_wie_modell`, `aufhebung_wie_modell`, `stimme_wie_modell`
+-- Modultabelle: §§ 24, 29, 30, 37, 52 WEG 2002 als Entscheidungsbaum, OGH RS0118450 | `monatsfrist_wie_modell`, `aufhebung_wie_modell`, `stimme_wie_modell`
 
 set_option autoImplicit false
 
@@ -53,15 +58,17 @@ def linkV (n : Lean.Name) : String := docs `AustrianLawLean.WEG.Verwaltung (`Aus
 def n24 : String := "NOR40240614"
 def n29 : String := "NOR40240617"
 def n30 : String := "NOR40240618"
+def n37 : String := "NOR40080396"
 
 inductive Blatt where
   | mieter | eigenOffen | sonderregel | weiterAnschlag | nichtAngeschlagen | anschlagOffen | nichtig | weiter3
   | andereWege | antrag24 | laeuft | spaet24 | sofort | eingangOffen
-  | ordentlich | kein29 | jaStimme | antrag29 | antrag29Sechs | antragUnklar
+  | ordentlich | weiter5 | kein29 | jaStimme | antrag29 | antrag29Sechs | antragUnklar
   deriving DecidableEq, Repr
 
 structure Lage where
   eigentuemer : Wertung := .offen
+  bewerber : Wertung := .offen
   schluessel : Wertung := .offen
   angeschlagen : Wertung := .offen
   minderheit : Wertung := .offen
@@ -69,21 +76,26 @@ structure Lage where
   monatVorbei : Wertung := .offen
   eingebracht : Wertung := .offen
   aenderung : Wertung := .offen
-  nachteil : Wertung := .offen
+  belastet : Wertung := .offen
+  ruecklage : Wertung := .offen
   stimme : Stimme := .keine
   verstaendigt : Wertung := .offen
 
 /-! ## Die Bilder -/
 
+def schluesselAst : Baum Lage Blatt :=
+  .fragen3 "schl" "Ändert der Beschluss, wie\nKosten aufgeteilt oder\nallgemeine Teile benützt\nwerden?" Lage.schluessel "NOR40240620" (linkV `schluessel)
+    (.blatt .sonderregel) (.blatt .weiterAnschlag) (.blatt .weiterAnschlag)
+
 def bild1 : Baum Lage Blatt :=
   .fragen3 "eig" "Sind Sie Wohnungseigentümerin\noder Wohnungseigentümer\ndieses Hauses (auch nur\nAbstellplatz)?" Lage.eigentuemer n24 (linkM `anfechtungInFrist)
-    (.fragen3 "schl" "Ändert der Beschluss, wie\nKosten aufgeteilt oder\nallgemeine Teile benützt\nwerden?" Lage.schluessel "NOR40240620" (linkV `schluessel)
-      (.blatt .sonderregel) (.blatt .weiterAnschlag) (.blatt .weiterAnschlag))
-    (.blatt .mieter)
+    schluesselAst
+    (.fragen3 "bew" "Ist Ihnen Wohnungseigentum\nzugesagt und im Grundbuch\nangemerkt, und sind Sie schon\nMiteigentümer (oder ist Ihr\nAnteil bekannt und ein anderer\nBewerber schon Miteigentümer)?" Lage.bewerber n37 (linkM `anfechtungInFrist)
+      schluesselAst (.blatt .mieter) (.blatt .eigenOffen))
     (.blatt .eigenOffen)
 
 def bild2 : Baum Lage Blatt :=
-  .fragen3 "ansch" "Hängt das Ergebnis schon\nals Anschlag im Haus?" Lage.angeschlagen n24 (linkM `anfechtungInFrist)
+  .fragen3 "ansch" "Hängt oder hing das Ergebnis\nschon als Anschlag im Haus\n(auch in einem anderen\nStiegenhaus)?" Lage.angeschlagen n24 (linkM `anfechtungInFrist)
     (.fragen3 "mind" "Hat nur eine Minderheit\nabgestimmt, ohne die übrigen\nEigentümer einzubeziehen?" Lage.minderheit n24 (linkM `befristetAnfechtbar)
       (.blatt .nichtig) (.blatt .weiter3) (.blatt .weiter3))
     (.blatt .nichtAngeschlagen)
@@ -112,17 +124,22 @@ def verstAst : Baum Lage Blatt :=
   .fragen3 "verst" "Wurden Sie vorher verständigt,\ndass und worüber\nbeschlossen wird?" Lage.verstaendigt n29 (linkM `fristMonateP29)
     (.blatt .antrag29) (.blatt .antrag29Sechs) (.blatt .antragUnklar)
 
-def nachteilAst : Baum Lage Blatt :=
-  .fragen3 "nach" "Belastet Sie die Änderung\nstark, oder reicht die\nRücklage nicht für die\nKosten?" Lage.nachteil n29 (linkM `entscheidung)
-    (.frage stimmeFrage (drei (.blatt .jaStimme) verstAst verstAst))
-    (.blatt .kein29)
-    (.frage stimmeFrage (drei (.blatt .jaStimme) verstAst verstAst))
-
 def bild4 : Baum Lage Blatt :=
   .fragen3 "aend" "Geht es um eine Änderung an\nallgemeinen Teilen, die über\ndas Erhalten hinausgeht (etwa\nUmbau oder Verbesserung)?" Lage.aenderung n29 (linkM `aufhebungsantragRechtzeitig)
-    nachteilAst
+    (.fragen3 "bel" "Belastet Sie die Änderung?" Lage.belastet n29 (linkM `entscheidung)
+      (.blatt .weiter5)
+      (.fragen3 "ruek" "Reicht die Rücklage nicht,\nauch wenn man die bald\nnötigen Erhaltungsarbeiten\nmitrechnet?" Lage.ruecklage n29 (linkM `entscheidung)
+        (.blatt .weiter5) (.blatt .kein29) (.blatt .weiter5))
+      (.blatt .weiter5))
     (.blatt .ordentlich)
-    nachteilAst
+    (.fragen3 "bel" "Belastet Sie die Änderung?" Lage.belastet n29 (linkM `entscheidung)
+      (.blatt .weiter5)
+      (.fragen3 "ruek" "Reicht die Rücklage nicht,\nauch wenn man die bald\nnötigen Erhaltungsarbeiten\nmitrechnet?" Lage.ruecklage n29 (linkM `entscheidung)
+        (.blatt .weiter5) (.blatt .kein29) (.blatt .weiter5))
+      (.blatt .weiter5))
+
+def bild5 : Baum Lage Blatt :=
+  .frage stimmeFrage (drei (.blatt .jaStimme) verstAst verstAst)
 
 /-! ## Kästen -/
 
@@ -133,22 +150,23 @@ private def sechsText : String := toString (fristMonateP29 false)
 private def einText : String := toString fristMonateP24
 
 def Blatt.kasten : Blatt → Kasten
-  | .mieter => k "mieter" "Anfechten können nur\nWohnungseigentümer. Als\nMieter wenden Sie sich an\nden Vermieter." n24 (linkM `anfechtungInFrist)
+  | .mieter => k "mieter" "Diese Anfechtung steht\nnur Wohnungseigentümern\nund diesen Bewerbern zu.\nAls Mieter wenden Sie sich\nan den Vermieter." n37 (linkM `anfechtungInFrist)
   | .eigenOffen => k "eigoffen" ("Offen: Holen Sie sofort\neinen Grundbuchauszug.\nStehen Sie darin, gilt die\nFrist von " ++ einText ++ " Monat ab\nAnschlag (Bild 2).") n24 (linkM `anfechtungInFrist)
-  | .sonderregel => k "sonder" ("Eigene Regeln: Schlüssel\nund Benützung ändern\ngrundsätzlich alle schriftlich\noder das Gericht. Verbrauch:\nzwei Drittel. Energie bei\nAnlagen: Mehrheit.\nVorsorglich binnen " ++ einText ++ " Monat\nanfechten (Bild 2).") "NOR40240620" (linkV `schluessel)
+  | .sonderregel => k "sonder" ("Eigene Regeln: Schlüssel\nund Benützung ändern alle\nschriftlich oder das Gericht.\nEin bloßer Mehrheitsbeschluss\nzur Benützung bindet\nÜberstimmte nicht (OGH).\nVerbrauch: zwei Drittel.\nEnergie bei Anlagen:\nMehrheit. Vorsorglich binnen\n" ++ einText ++ " Monat anfechten (Bild 2).") "NOR40240620" (linkV `schluessel)
   | .weiterAnschlag => k "w1" "Weiter mit Bild 2." n24 (linkM `anfechtungInFrist)
-  | .nichtAngeschlagen => k "kein" "Die Frist läuft noch nicht:\nSie beginnt erst mit dem\nAnschlag, nicht mit der\nÜbersendung. Ob ein Antrag\nschon vorher wirkt, ist offen.\nNach dem Anschlag: Bild 3." n24 (linkM `anfechtungInFrist)
-  | .anschlagOffen => k "ansoffen" "Offen: Sehen Sie im Haus\nnach und fragen Sie den\nVerwalter. Rechnen Sie vom\nfrühesten Tag, an dem er\nhängen konnte: Bild 3." n24 (linkM `anfechtungInFrist)
+  | .nichtAngeschlagen => k "kein" "Die Frist läuft noch nicht:\nSie beginnt erst mit dem\nAnschlag, nicht mit der\nÜbersendung. Ob ein Antrag\nschon vorher wirkt, ist offen.\nNach dem Anschlag: Bild 3,\nbei Änderungen am Haus\nauch Bild 4." n24 (linkM `anfechtungInFrist)
+  | .anschlagOffen => k "ansoffen" "Offen: Sehen Sie im Haus\nnach und fragen Sie den\nVerwalter. Rechnen Sie vom\nfrühesten Tag, an dem er\nhängen konnte, auch wenn er\nein anderes Datum nennt:\nBild 3." n24 (linkM `anfechtungInFrist)
   | .nichtig => k "nichtig" ("Vielleicht liegt gar kein\nwirksamer Beschluss vor.\nIm Zweifel gilt trotzdem die\nFrist: Antrag binnen " ++ einText ++ " Monat\n(Bild 3).") n24 (linkM `befristetAnfechtbar)
   | .weiter3 => k "w3" "Fehler beim Beschluss:\nBild 3. Änderung am Haus:\nauch Bild 4." n24 (linkM `befristetAnfechtbar)
-  | .andereWege => k "andere" ("Dafür gibt es diese\nAnfechtung nicht. Änderung\nam Haus: Bild 4. Sonst\nAntrag als Einzelne oder\nEinzelner, oder gegen einen\nMehrheitseigentümer. Im\nZweifel binnen " ++ einText ++ " Monat\nanfechten.") n30 (linkM `gegner)
+  | .andereWege => k "andere" ("Dafür gibt es diese\nAnfechtung nicht. Änderung\nam Haus: Bild 4. Sonst\nAntrag als Einzelne oder\nEinzelner, oder gegen einen\nMehrheitseigentümer (bei\nunverhältnismäßigem\nNachteil). Im Zweifel binnen\n" ++ einText ++ " Monat anfechten.") n30 (linkM `gegner)
   | .antrag24 => k "antrag" ("Antrag binnen " ++ einText ++ " Monat ab\nAnschlag beim Bezirksgericht\ndes Hauses, gegen alle\nübrigen Eigentümer. Er muss\nbis dahin dort ankommen.") n24 (linkM `anfechtungInFrist)
   | .laeuft => k "laeuft" "Das Gericht entscheidet.\nIn erster und zweiter\nInstanz ohne Anwalt\nmöglich." "NOR40240622" (linkM `gegner)
-  | .spaet24 => k "spaet" ("Dafür ist es zu spät. Offen\nbleiben: bei Änderungen am\nHaus Bild 4; Anträge als\nEinzelne (Rücklage, Arbeiten,\nVerwalter); gegen einen\nMehrheitseigentümer (bei\ngetroffener Maßnahme binnen\ndrei Monaten); Rechte an\nIhrer Wohnung.") n30 (linkM `antragGegenMehrheitseigentuemerInFrist)
+  | .spaet24 => k "spaet" ("Dafür ist es zu spät.\nAusnahme prüfen lassen:\nHat nur eine Minderheit\nohne die anderen entschieden,\nkann der Beschluss nichtig\nsein. Offen bleiben: Änderung\nam Haus (Bild 4); Anträge als\nEinzelne (Rücklage, Arbeiten,\nVerwalter). Gegen einen\nMehrheitseigentümer: nur ohne\nAushang als Beschluss (sonst\nprüfen), bei unverhältnis-\nmäßigem Nachteil, drei Monate\nab Erkennbarkeit.") n30 (linkM `antragGegenMehrheitseigentuemerInFrist)
   | .sofort => k "sofort" "Offen: Stellen Sie den\nAntrag sofort und klären Sie\nden Tag des Anschlags." n24 (linkM `anfechtungInFrist)
   | .eingangOffen => k "eingang" "Offen: Fragen Sie beim\nGericht, wann er einlangte.\nDer Poststempel zählt nicht.\nIst noch Zeit, sofort\neinbringen." n24 (linkM `anfechtungInFrist)
   | .ordentlich => k "ordent" ("Diese Aufhebung gibt es\nnur bei Änderungen über\ndie Erhaltung hinaus. Fehler\nbeim Beschluss: Bild 3\n(" ++ einText ++ " Monat).") n29 (linkM `aufhebungsantragRechtzeitig)
-  | .kein29 => k "kein29" ("Die Aufhebung braucht\nstarke Belastung oder\nfehlende Rücklage. Fehler\nbeim Beschluss: Bild 3\n(" ++ einText ++ " Monat).") n29 (linkM `entscheidung)
+  | .kein29 => k "kein29" ("Ohne Belastung und mit\ngenügender Rücklage gibt es\nweder Aufhebung noch Geld.\nFehler beim Beschluss: Bild 3\n(" ++ einText ++ " Monat).") n29 (linkM `entscheidung)
+  | .weiter5 => k "w5" "Weiter mit Bild 5.\nStarke Belastung kann zur\nAufhebung führen, eine\nausgleichbare nur zu Geld.\nFehlt nur die Rücklage, keine\nAufhebung, wenn die Mehrheit\nden Rest zahlt oder die\nVerbesserung allen eindeutig\nnützt." n29 (linkM `entscheidung)
   | .jaStimme => k "jastim" ("Aufheben lassen können nur\nÜberstimmte. Wer dafür\nwar, kann es nicht. Fehler:\nBild 3 (" ++ einText ++ " Monat).") n29 (linkM `antragsberechtigtP29)
   | .antrag29 => k "auf3" ("Aufhebung beantragen binnen\n" ++ dreiText ++ " Monaten ab Anschlag beim\nBezirksgericht, gegen alle\nübrigen. Die Frist ist\nzwingend: Danach ist dieser\nWeg zu.") n29 (linkM `aufhebungsantragRechtzeitig)
   | .antrag29Sechs => k "auf6" ("Aufhebung beantragen binnen\n" ++ sechsText ++ " Monaten ab Anschlag beim\nBezirksgericht, gegen alle\nübrigen. Danach ist dieser\nWeg zu.") n29 (linkM `aufhebungsantragRechtzeitig)
@@ -157,11 +175,12 @@ def Blatt.kasten : Blatt → Kasten
 def diagramm1 : Diagramm := zeichnen "Bild 1: Kann ich anfechten?" Blatt.kasten bild1
 def diagramm2 : Diagramm := zeichnen "Bild 2: Läuft schon die Frist?" Blatt.kasten bild2
 def diagramm3 : Diagramm := zeichnen "Bild 3: Fehler beim Beschluss" Blatt.kasten bild3
-def diagramm4 : Diagramm := zeichnen "Bild 4: Änderung am Haus aufheben" Blatt.kasten bild4
+def diagramm4 : Diagramm := zeichnen "Bild 4: Änderung am Haus aufheben?" Blatt.kasten bild4
+def diagramm5 : Diagramm := zeichnen "Bild 5: Aufhebung beantragen" Blatt.kasten bild5
 
 def alleBlaetter : List Blatt :=
   [.mieter, .eigenOffen, .sonderregel, .weiterAnschlag, .nichtAngeschlagen, .anschlagOffen, .nichtig, .weiter3, .andereWege,
-   .antrag24, .laeuft, .spaet24, .sofort, .eingangOffen, .ordentlich, .kein29, .jaStimme, .antrag29, .antrag29Sechs, .antragUnklar]
+   .antrag24, .laeuft, .spaet24, .sofort, .eingangOffen, .ordentlich, .weiter5, .kein29, .jaStimme, .antrag29, .antrag29Sechs, .antragUnklar]
 
 /-! ## Vergleich mit dem Modell -/
 
@@ -198,28 +217,39 @@ theorem unklar_nie_zu_spaet (g m e : Wertung) (h : m = .offen ∨ e = .offen) :
 
 /-- **Satz:** Nur wer nach dem Modell nicht antragsberechtigt ist, landet bei ‚wer dafür war, kann es nicht‘. -/
 theorem stimme_wie_modell (s : Stimme) :
-    auswerten { aenderung := .ja, nachteil := .ja, stimme := s } bild4 = .jaStimme ↔ antragsberechtigtP29 s = .nein := by
+    auswerten { stimme := s } bild5 = .jaStimme ↔ antragsberechtigtP29 s = .nein := by
   cases s <;> decide
 
 /-- **Satz:** Die Fristzahlen in den Kästen sind die des Modells. -/
 theorem fristzahlen : einText = "1" ∧ dreiText = "3" ∧ sechsText = "6" := by decide
 
-/-- **Satz:** Führt der Baum bei ‚Nachteil: nein‘ aus § 29 heraus, hebt auch das Gericht nach § 29 Abs 2 nichts auf, wenn weder
-    übermäßige Beeinträchtigung noch fehlende Deckung vorliegt. -/
-theorem kein_nachteil_keine_aufhebung (a : Antrag29) (h1 : a.uebermaessigBeeintraechtigt = false)
+/-- **Satz:** Bild 4 führt bei einer Änderung am Haus genau dann zu ‚weder Aufhebung noch Geld‘, wenn Belastung und fehlende
+    Rücklage beide verneint sind. -/
+theorem kein29_genau_wenn_beides_verneint (b r : Wertung) :
+    auswerten { aenderung := .ja, belastet := b, ruecklage := r } bild4 = .kein29 ↔ b = .nein ∧ r = .nein := by
+  cases b <;> cases r <;> decide
+
+/-- **Satz:** Wo der Baum so abweist, gibt auch das Modell weder Aufhebung noch Entschädigung. -/
+theorem kein_nachteil_nichts (a : Antrag29) (h0 : a.finanziellAusgleichbar = false) (h1 : a.uebermaessigBeeintraechtigt = false)
     (h2 : a.nichtAusRuecklageGedeckt = false) : entscheidung a = .bleibt := by
-  simp [entscheidung, h1, h2]
+  simp [entscheidung, h0, h1, h2]
+
+/-- **Satz:** Ohne übermäßige Beeinträchtigung und fehlende Deckung hebt das Gericht nichts auf, auch wenn es eine
+    Entschädigung geben kann. -/
+theorem kein_nachteil_keine_aufhebung (a : Antrag29) (h1 : a.uebermaessigBeeintraechtigt = false)
+    (h2 : a.nichtAusRuecklageGedeckt = false) : entscheidung a ≠ .aufheben := by
+  cases hf : a.finanziellAusgleichbar <;> simp [entscheidung, h1, h2, hf]
 
 /-- **Satz:** Jedes Ergebnis steht in mindestens einem Bild. -/
-theorem jedes_blatt : alleBlaetter.all (fun b => (bild1.blaetter ++ bild2.blaetter ++ bild3.blaetter ++ bild4.blaetter).contains b) = true := by
+theorem jedes_blatt : alleBlaetter.all (fun b => (bild1.blaetter ++ bild2.blaetter ++ bild3.blaetter ++ bild4.blaetter ++ bild5.blaetter).contains b) = true := by
   decide +kernel
 
-theorem offene_sichtbar : offeneGezeichnet Blatt.kasten [bild1, bild2, bild3, bild4] = true := by decide +kernel
+theorem offene_sichtbar : offeneGezeichnet Blatt.kasten [bild1, bild2, bild3, bild4, bild5] = true := by decide +kernel
 
-theorem wohlgeformt : [diagramm1, diagramm2, diagramm3, diagramm4].all (fun d => decide d.Wohlgeformt && alleKnotenVerlinkt d) = true := by
+theorem wohlgeformt : [diagramm1, diagramm2, diagramm3, diagramm4, diagramm5].all (fun d => decide d.Wohlgeformt && alleKnotenVerlinkt d) = true := by
   decide +kernel
 
-theorem anfang : [diagramm1, diagramm2, diagramm3, diagramm4].all (fun d => (d.knoten.head?.map fun k => k.art == .anfang) == some true) = true := by
+theorem anfang : [diagramm1, diagramm2, diagramm3, diagramm4, diagramm5].all (fun d => (d.knoten.head?.map fun k => k.art == .anfang) == some true) = true := by
   decide +kernel
 
 end AustrianLawLean.WEG.DiagrammBeschluss
