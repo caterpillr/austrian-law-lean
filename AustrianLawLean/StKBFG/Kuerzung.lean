@@ -70,12 +70,12 @@ Vorgängerbestimmungen (41.15-5884/2014, 30.15-2392/2016).
 
 Keine Rechtsauskunft. Siehe README.
 
-@nicht-modelliert p1/abs1: Anspruch und Wahl zwischen den Abs 2 und 2a, Zuständigkeit
-@nicht-modelliert p1/abs2: Beitragstabellen mit Gehaltsvoraussetzungen, nicht Teil dieses Pakets
-@nicht-modelliert p1/abs2a: Beitragstabellen, nicht Teil dieses Pakets
-@nicht-modelliert p1/abs5: Valorisierung nach dem Entgelt, das der Text nicht zahlenmäßig nennt
-@nicht-modelliert p1/abs6: Auszahlung als Pauschalbetrag
-@nicht-modelliert p1/abs7: Nachmittagsbetreuung, Betrag mit Valorisierung
+@nicht-modelliert 20001504/p1@LST40036602/abs1: Anspruch und Wahl zwischen den Abs 2 und 2a, Zuständigkeit
+@nicht-modelliert 20001504/p1@LST40036602/abs2: Beitragstabellen mit Gehaltsvoraussetzungen, nicht Teil dieses Pakets
+@nicht-modelliert 20001504/p1@LST40036602/abs2a: Beitragstabellen, nicht Teil dieses Pakets
+@nicht-modelliert 20001504/p1@LST40036602/abs5: Valorisierung nach dem Entgelt, das der Text nicht zahlenmäßig nennt
+@nicht-modelliert 20001504/p1@LST40036602/abs6: Auszahlung als Pauschalbetrag
+@nicht-modelliert 20001504/p1@LST40036602/abs7: Nachmittagsbetreuung, Betrag mit Valorisierung
 @nicht-modelliert p4/abs1: Fördervoraussetzungen (Einnahmen, Bedarf, Elternbeitrag, Material)
 @nicht-modelliert p4/abs3: Rückzahlung und Aufrechnung
 -/
@@ -145,7 +145,7 @@ inductive Unterbrechung where
 /-- § 1 Abs 4 Z 3 und 5: Schließtage, kurzfristige Stilllegung wegen Gefährdung, Stilllegung nach § 46 Abs 3 StKBBG und
 Zusammenlegung von Gruppen sind als Betriebszeiten zu rechnen; für `sonstige` Unterbrechungen sagen Z 3 und 5 nichts (`none`).
 `tag`: Tag der Unterbrechung. Gefährdung und § 46 zählten schon nach der Vorfassung; die übrigen erst ab 14. September 2026.
-@key p1/abs4 -/
+@key 20001504/p1@LST40036602/abs4 -/
 def zaehltAlsBetriebszeit (tag : Datum) : Unterbrechung → Option Bool
   | .sonstige => none
   | .gefaehrdung | .stilllegungNachParagraf46 => if Datum.lt tag ⟨2026, 1, 1⟩ then none else some true

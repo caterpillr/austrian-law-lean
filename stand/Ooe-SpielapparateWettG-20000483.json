@@ -1,0 +1,23 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000483",
+  "indizes": [
+    "21 Veranstaltungswesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. SpielapparateWettG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000483",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LOO40008121",
+      "hash": "sha256:9b352c4b58d2427fb7b8a104d189e9ef6ddedbfd141885496ae1c983efd2e329",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2010-06-01",
+      "dateien": [
+        "AustrianLawLean/OoeSpielV/Aggression.lean"
+      ]
+    }
+  ]
+}

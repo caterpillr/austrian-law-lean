@@ -582,6 +582,7 @@ import AustrianLawLean.Alltagsfristen.UG
 import AustrianLawLean.Alltagsfristen.UrhG
 import AustrianLawLean.Alltagsfristen.UVG
 import AustrianLawLean.Alltagsfristen.VbgLDBG
+import AustrianLawLean.Alltagsfristen.VbgSpielG
 import AustrianLawLean.Alltagsfristen.VeranstaltungLaender
 import AustrianLawLean.Alltagsfristen.VermG
 import AustrianLawLean.Alltagsfristen.VfGG
@@ -613,6 +614,7 @@ import AustrianLawLean.Altersgrenzen.KrntSpAG
 import AustrianLawLean.Altersgrenzen.KtnJG
 import AustrianLawLean.Altersgrenzen.NOeSportG
 import AustrianLawLean.Altersgrenzen.OoeBeamteG
+import AustrianLawLean.Altersgrenzen.OoeJSchG
 import AustrianLawLean.Altersgrenzen.OoeLVBG
 import AustrianLawLean.Altersgrenzen.OoeLWKWO
 import AustrianLawLean.Altersgrenzen.OoeVaeKG
@@ -628,6 +630,8 @@ import AustrianLawLean.Altersgrenzen.TirBSFG
 import AustrianLawLean.Altersgrenzen.TirSBBG
 import AustrianLawLean.Altersgrenzen.Uebersicht
 import AustrianLawLean.Altersgrenzen.UG
+import AustrianLawLean.Altersgrenzen.VbgSpielG
+import AustrianLawLean.Altersgrenzen.VbgVolksabstG
 import AustrianLawLean.AlVG.Altersteilzeit82
 import AustrianLawLean.AlVG.Altersteilzeit82Allaussagen
 import AustrianLawLean.AlVG.Altersteilzeitgeld
@@ -2694,6 +2698,7 @@ import AustrianLawLean.Fragen.BeitragsschuldenUndHaftung
 import AustrianLawLean.Fragen.Bemessung
 import AustrianLawLean.Fragen.Bergfuehrer
 import AustrianLawLean.Fragen.BergsportSalzburg
+import AustrianLawLean.Fragen.BergsportTirolAusbildung
 import AustrianLawLean.Fragen.BergsportVorarlbergRest
 import AustrianLawLean.Fragen.BergwanderSchulen
 import AustrianLawLean.Fragen.BerufsanerkennungKrntOoe
@@ -3440,6 +3445,7 @@ import AustrianLawLean.Fragen.SozialunterstuetzungLaender
 import AustrianLawLean.Fragen.Sozialversicherung
 import AustrianLawLean.Fragen.SozialversicherungSchein
 import AustrianLawLean.Fragen.Spaltung
+import AustrianLawLean.Fragen.Spielapparate
 import AustrianLawLean.Fragen.SpitalAerzteUndSchutz
 import AustrianLawLean.Fragen.SpitalAkteUndBeschwerde
 import AustrianLawLean.Fragen.SpitalAufnahmeUndPsychiatrie
@@ -3602,6 +3608,7 @@ import AustrianLawLean.Fragen.Verwaltungsstrafverfahren
 import AustrianLawLean.Fragen.Verwaltungsverfahren
 import AustrianLawLean.Fragen.Verwaltungsvollstreckung
 import AustrianLawLean.Fragen.VlbgKontrolle
+import AustrianLawLean.Fragen.VolksabstimmungVorarlbergStimmrecht
 import AustrianLawLean.Fragen.Volksanwaltschaft
 import AustrianLawLean.Fragen.VolksanwaltschaftAllaussagen
 import AustrianLawLean.Fragen.Volksbegehren
@@ -5788,6 +5795,7 @@ import AustrianLawLean.OoeJagdG.Grund
 import AustrianLawLean.OoeJagdG.Jagdkarte
 import AustrianLawLean.OoeJagdG.Verbote
 import AustrianLawLean.OoeJagdG.Wild
+import AustrianLawLean.OoeJSchG.Gefaehrdung
 import AustrianLawLean.OoeJSchG.Querschnitt
 import AustrianLawLean.OoeJSchG.QuerschnittAllaussagen
 import AustrianLawLean.OoeKAG.Aufsicht
@@ -5869,6 +5877,7 @@ import AustrianLawLean.OoeSHG.Leistung
 import AustrianLawLean.OoeSHG.Rueckerstattung
 import AustrianLawLean.OoeSHG.Traegerersatz
 import AustrianLawLean.OoeSHG.Verjaehrung
+import AustrianLawLean.OoeSpielV.Aggression
 import AustrianLawLean.OoeStrG.Anrainer
 import AustrianLawLean.OoeStrG.Bauabstand
 import AustrianLawLean.OoeStrG.Bauwerksverfahren
@@ -7263,10 +7272,15 @@ import AustrianLawLean.TirAWG.Strafen
 import AustrianLawLean.TirAWG.Tarif
 import AustrianLawLean.TirBergwachtG.Befugnisse
 import AustrianLawLean.TirBergwachtG.Bestellung
+import AustrianLawLean.TirBSFG.Aufsicht
+import AustrianLawLean.TirBSFG.Aufsichtsorgane
+import AustrianLawLean.TirBSFG.Ausbildung
 import AustrianLawLean.TirBSFG.Befugnis
 import AustrianLawLean.TirBSFG.Befugnisse
 import AustrianLawLean.TirBSFG.Fortbildung
 import AustrianLawLean.TirBSFG.Strafen
+import AustrianLawLean.TirBSFG.Verband
+import AustrianLawLean.TirBSFG.Verleihung
 import AustrianLawLean.TirBWG.Bienenstand
 import AustrianLawLean.TirBWG.Strafen
 import AustrianLawLean.TirBWG.Wanderung
@@ -7946,6 +7960,11 @@ import AustrianLawLean.VbgSG.Pflichten
 import AustrianLawLean.VbgSG.Sammlung
 import AustrianLawLean.VbgSKZG.Zuschuss
 import AustrianLawLean.VbgSpekVG.Gesetz
+import AustrianLawLean.VbgSpielG.Ausnahmen
+import AustrianLawLean.VbgSpielG.Betrieb
+import AustrianLawLean.VbgSpielG.Bewilligung
+import AustrianLawLean.VbgSpielG.Geldspielapparat
+import AustrianLawLean.VbgSpielG.Strafen
 import AustrianLawLean.VbgStrG.Bauabstand
 import AustrianLawLean.VbgStrG.Benuetzung
 import AustrianLawLean.VbgStrG.Enteignung
@@ -7968,7 +7987,11 @@ import AustrianLawLean.VbgVergNG.Gebuehren
 import AustrianLawLean.VbgVergNG.Nachpruefung
 import AustrianLawLean.VbgVolksabstG.Abstimmung
 import AustrianLawLean.VbgVolksabstG.Befragung
+import AustrianLawLean.VbgVolksabstG.Ermittlung
 import AustrianLawLean.VbgVolksabstG.Gemeinde
+import AustrianLawLean.VbgVolksabstG.Stimmrecht
+import AustrianLawLean.VbgVolksabstG.Strafen
+import AustrianLawLean.VbgVolksabstG.Volksbegehren
 import AustrianLawLean.VbgWBFG.Antragsberechtigung
 import AustrianLawLean.VbgWBFG.Foerderungswerber
 import AustrianLawLean.VbgWBFG.Rueckforderung
