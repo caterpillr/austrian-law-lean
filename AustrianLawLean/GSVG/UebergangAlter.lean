@@ -172,6 +172,8 @@ def regelalterFrau306 (geburt : Datum) : Option Nat :=
 /-- § 298 Abs 13a mit Abs 12 und § 306 Abs 10: die vorzeitige Alterspension bei langer Versicherungsdauer. Die Voraussetzungen
     rechnet `ASVG.Langzeitversicherte617.anspruch`; die Monate der Schwerarbeit zählen nur, wenn die persönliche Arbeitsleistung
     zur Aufrechterhaltung des Betriebes notwendig war. Ist das offen und macht es einen Unterschied, ist das Ergebnis offen.
+    Die Rahmenfrist der Schwerarbeit verlängert sich nach § 378 Abs 6 um COVID-19-Kurzarbeit ohne Schwerarbeit; so sind die
+    Schwerarbeitsmonate zu zählen (GSVG.UebergangSchluss.schwerarbeit298).
     `bis2010` (§ 339 Abs 7): `some n`, wenn die Voraussetzungen schon bis Ende 2010 erfüllt waren; dann gilt Abs 12 in der
     Fassung vom 31. Dezember 2010: höchstens 30 Ersatzmonate für Präsenz- oder Zivildienst, und `n` Ersatzmonate nach § 116 Abs 1
     Z 1 (auch BSVG), für die kein Beitrag gezahlt wurde, zählen mit.
