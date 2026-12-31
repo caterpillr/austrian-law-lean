@@ -9,7 +9,7 @@ Keine Rechtsauskunft. Siehe README.
 Gesetzesnummer `10000095` (Landesrecht Burgenland). Fassung (RIS, Abruf 31. Dezember 2026):
 * § 22 Abs 2 in der Fassung vom 1. Jänner bis 31. Oktober 2015: lit b verlangt eine für die Vorrückung berücksichtigte
   Dienstzeit von mindestens 28 Jahren.
-* § 22 Abs 2 ab 1. November 2015 (Fassung vom 15. November 2015, unverändert in der Fassung ab 24. Mai 2025): lit b verlangt mindestens sieben
+* § 22 Abs 2 ab 1. November 2015 (Fassung vom 1. November 2015, unverändert in der Fassung ab 24. Mai 2025): lit b verlangt mindestens sieben
   Jahre in der Dienstklasse VI; Abs 2a verkürzt diesen Zeitraum um die Summe der Verlängerungen der Verweildauer.
 * § 27 Abs 2 (`LBG40008426`, seit 1. Jänner 2007; der Wortlaut ist in den Fassungen 1972 bis 2006 im Kern gleich).
 

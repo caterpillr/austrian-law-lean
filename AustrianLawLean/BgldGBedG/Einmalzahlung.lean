@@ -4,7 +4,7 @@
 Keine Rechtsauskunft. Siehe README.
 
 Gesetzesnummer `10000095` (Landesrecht Burgenland). § 45 (`LBG40016130`, in Kraft 1. Jänner 2014 nach § 47 Abs 5). Die Einmalzahlung
-war im Februar 2014 fällig. Die Vorschrift ist ohne Wirkung für Zahlungen, die heute noch zu leisten wären; sie ist hier gerechnet, damit
+war im Februar 2014 fällig und gilt nach dem IV. Teil auch für die Freistädte Eisenstadt und Rust. Die Vorschrift ist ohne Wirkung für Zahlungen, die heute noch zu leisten wären; sie ist hier gerechnet, damit
 der Anspruch 2014 nachvollziehbar bleibt.
 
 ## Geltungsbeginn
@@ -15,13 +15,13 @@ und 1. Februar 2014, die als Eingaben (Wahrheitswerte) übergeben werden.
 ## Lesarten
 
 * **Aliquotierung (Abs 2):** „entsprechend dem Beschäftigungsausmaß“ rechnet das Modell mit ganzen Prozentpunkten. 250 Euro sind 25.000
-  Cent; bei ganzen Prozent gibt es keinen Rundungsrest.
+  Cent; bei ganzen Prozent gibt es keinen Rundungsrest. Ein Ausmaß mit Nachkommastellen (etwa 62,5 Prozent) lässt sich nicht eingeben.
 * **Beschäftigungsverbot (Abs 2 Satz 2):** Ist die Bedienstete am 1. Februar 2014 nach dem MVKG nicht beschäftigt, ist das Ausmaß vor dem
   Verbot anzusetzen. Das Modell nimmt den Prozentsatz als Eingabe und prüft die Ausnahme nicht.
 
 ## Rechtsprechung
 
-Keine Entscheidung zu § 45 gefunden (siehe `Dienstverhaeltnis`, Kopf).
+Nicht abgefragt.
 
 ## Befunde
 

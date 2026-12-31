@@ -12,11 +12,10 @@ Gesetzesnummer `10000095` (Landesrecht Burgenland). Fassung (RIS, Abruf 31. Deze
 
 ## Geltungsbeginn
 
-Die Vergütung nach § 18a Abs 3 antwortet im Modell nie mit einem gesicherten Betrag (`verguetungAm` ist `none`): Nach Abs 4 ändert sich der Betrag mit dem Gehalt der Gehaltsstufe 2,
-Dienstklasse V; ob der Betrag im Text der Fassung 2025 noch gilt, ist nicht nachgeprüft. `verguetungCent` rechnet den Betrag des Textes.
+`verguetungCent` rechnet den Betrag des Textes der Fassung ab 24. Mai 2025. Nach Abs 4 ändert sich der Betrag mit dem Gehalt der
+Gehaltsstufe 2, Dienstklasse V; ob er noch gilt, ist nicht nachgeprüft.
 Das Kilometergeld gilt im Modell ab 1. Juli 2025; für früher liegende Fahrten `none`.
-Der LGBl. Nr. 88/2026 (Änderung des LBBG 2001, des LBedG 2020 und des GemBG 2014, kundgemacht 21. Dezember 2026) ist im
-Titel nicht genannt; sein Text ist nicht gelesen. Er kann den Referenzbetrag des § 18a Abs 4 berühren, daher bleibt das Modell ab 2026 bei `none`.
+Der Text des LGBl. Nr. 88/2026 (kundgemacht 21. Dezember 2026) ist nicht gelesen.
 
 ## Lesarten
 
@@ -27,12 +26,11 @@ Titel nicht genannt; sein Text ist nicht gelesen. Er kann den Referenzbetrag des
 
 ## Rechtsprechung
 
-Keine Rechtsprechung zu § 3 Abs 8 oder § 18a Abs 3 (siehe `Dienstverhaeltnis`, Kopf: Abfrage für das Gesetz insgesamt, kein Treffer).
+Nicht abgefragt.
 
 ## Befunde
 
 * **Die Vergütung ist für jede begonnene Stunde voll** (`bgld_verguetung_angefangene_stunde`): 61 Minuten Sitzung zahlen zwei Stunden.
-* **Die Vergütung ist im Modell nie gesichert** (`bgld_verguetung_nach_2025_offen`): Die Anpassung nach Abs 4 ist nicht nachgeprüft, daher `none`.
 
 ## Nicht modelliert
 
@@ -40,32 +38,25 @@ Keine Rechtsprechung zu § 3 Abs 8 oder § 18a Abs 3 (siehe `Dienstverhaeltnis`,
   Trauungsentschädigung; eigene Regeln, keine Rechenregel dieser Datei.
 * § 18a Abs 1, 2, 4 und 5: Anspruch, Reisegebühren nach den Landesbeamtenregeln, Anpassung nach dem Gehalt, Kostentragung durch das Land.
 -/
--- Modultabelle: § 3 Abs 8 und § 18a Abs 3 GBedG Bgld (Kilometergeld, Vergütung Disziplinarkommission) | `bgld_verguetung_angefangene_stunde`, `bgld_verguetung_nach_2025_offen`
+-- Modultabelle: § 3 Abs 8 und § 18a Abs 3 GBedG Bgld (Kilometergeld, Vergütung Disziplinarkommission) | `bgld_verguetung_angefangene_stunde`, `bgld_kilometergeld_beispiel`
 
 namespace AustrianLawLean.BgldGBedG.Entschaedigungen
 
 open AustrianLawLean.Grundlagen (Datum)
 
 /-- Betrag je angefangene Stunde nach § 18a Abs 3: 46 Euro, in Cent.
-@key 10000095/p18a@LBG40028126/abs3 -/
+@key 10000095/p18a@LBG40028126/abs3
+@nicht-modelliert 10000095/p18a@LBG40028126/abs1: Anspruch der Mitglieder des beamteten Ruhestandes; die Rechnung setzt die Teilnahme voraus.
+@nicht-modelliert 10000095/p18a@LBG40028126/abs2: Reisegebühren nach den Landesbeamtenregeln; nicht gerechnet.
+@nicht-modelliert 10000095/p18a@LBG40028126/abs4: Anpassung des Betrags mit dem Gehalt; nicht nachgeprüft.
+@nicht-modelliert 10000095/p18a@LBG40028126/abs5: Aufwand trägt das Land; keine Rechenregel.
+@nicht-modelliert 10000095/p18a@LBG40028126/t1: Überschrift und Kopf der Vorschrift, ohne Rechenregel. -/
 def stundenBetragCent : Nat := 4600
 
 /-- Vergütung in Cent für eine Sitzung mit `sitzungsMinuten` Minuten: jede begonnene Stunde voll (Kopf, Lesarten).
 @key 10000095/p18a@LBG40028126/abs3 -/
 def verguetungCent (sitzungsMinuten : Nat) : Nat :=
   stundenBetragCent * ((sitzungsMinuten + 59) / 60)
-
-/-- Vergütung am Stichtag: stets `none`. Der Betrag 46 Euro steht im Text der Fassung ab 24. Mai 2025, aber die Anpassung nach Abs 4 ist
-nicht nachgeprüft; daher wird kein Betrag als gesichert angegeben. `verguetungCent` rechnet den Betrag, wenn er gilt.
-@key 10000095/p18a@LBG40028126/abs3
-@nicht-modelliert 10000095/p18a@LBG40028126/abs1: Anspruch der Mitglieder des beamteten Ruhestandes; die Rechnung setzt die Teilnahme voraus.
-@nicht-modelliert 10000095/p18a@LBG40028126/abs2: Reisegebühren nach den Landesbeamtenregeln; nicht gerechnet.
-@nicht-modelliert 10000095/p18a@LBG40028126/abs4: Anpassung des Betrags mit dem Gehalt der Gehaltsstufe 2, Dienstklasse V; nicht nachgeprüft, daher ab 2026 `none`.
-@nicht-modelliert 10000095/p18a@LBG40028126/abs5: Aufwand trägt das Land; keine Rechenregel.
-@nicht-modelliert 10000095/p18a@LBG40028126/t1: Überschrift und Kopf der Vorschrift, ohne Rechenregel. -/
-def verguetungAm (stichtag : Datum) : Option Nat :=
-  if Datum.lt stichtag ⟨2025, 5, 24⟩ then none
-  else none
 
 /-- Kilometergeld in Cent: 0,50 Euro je Fahrkilometer für Personen- und Kombinationskraftwagen, 0,25 Euro für Motorfahrräder und Motorräder.
 Gilt ab 1. Juli 2025 (rückwirkende Fassung); vorher `none`.
@@ -94,12 +85,6 @@ theorem bgld_verguetung_angefangene_stunde (n : Nat) :
   unfold verguetungCent
   congr 1
   omega
-
-/-- Der Betrag wird nie als gesichert angegeben, weil die Anpassung nach Abs 4 nicht nachgeprüft ist.
-@key 10000095/p18a@LBG40028126/abs4 -/
-theorem bgld_verguetung_nach_2025_offen :
-    verguetungAm ⟨2025, 6, 10⟩ = none ∧ verguetungAm ⟨2026, 1, 15⟩ = none := by
-  decide
 
 /-- Beispiel Kilometergeld: 100 Pkw-Kilometer und 10 Motorradkilometer am 1. Juli 2025 ergeben 5.250 Cent; vor dem 1. Juli 2025 `none`.
 @key 10000095/p3@LBG40029389/abs8 -/
