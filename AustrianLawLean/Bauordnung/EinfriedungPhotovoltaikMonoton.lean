@@ -27,7 +27,7 @@ größter Wert) und keine Aussage eines Gesetzes.
   Antwort hat (`none`, zählt als strengster Wert), sagt der Satz nichts: in Tirol und im Burgenland über 2 m, in Kärnten
   für jede Mauer und jeden Sockel über 0,50 m (`ohne_antwort_zaun_pv`).
 * **Photovoltaik (`photovoltaik_kleiner_nie_strenger`):** Ebenso für Leistung und Gesamthöhe bei gleicher Anbringung. In Tirol
-  und im Burgenland kennt das Modell keine Photovoltaikanlage, in Kärnten ist sie außerhalb der Schutzzone immer mitteilungspflichtig
+  und im Burgenland kennt das Modell keine Photovoltaikanlage, in Kärnten ist sie außerhalb der Schutzzone (bis 31. Dezember 2026) immer mitteilungspflichtig
   (`pv_ohne_groessenabhaengigkeit`; in der Schutzzone `none`, `pv_schutzzone_none`); echt von der Größe abhängig ist die Antwort nur dort, wo die Querschnitte
   Schwellen für Leistung oder Höhe kennen (Beispiele unten: Wien 15 kW, Steiermark 3,50 m). Salzburg außerhalb der Schutzzone
   und Vorarlberg haben für eine Anlage, die nicht auf einem Bauwerk angebracht ist, keine Antwort; dort sagt der Satz nichts

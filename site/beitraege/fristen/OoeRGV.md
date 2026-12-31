@@ -1,0 +1,2 @@
+## Arbeit
+| Oberösterreich, Landesbedienstete: die Reiserechnung nach einer Dienstreise vorlegen (nicht für Zuteilungs- oder Trennungsgebühr) | 6 Monate | Ende des Kalendermonats, in dem die Dienstreise endet | nicht sicher, früher handeln | Der Anspruch erlischt; eine Nachsicht ist nur möglich, nicht sicher | [§ 37 Oö. LRGV](https://www.ris.bka.gv.at/Dokumente/Landesnormen/LOO40003869/LOO40003869.html) · [Modell](AustrianLawLean/OoeRGV/Reisegebuehr.lean) |

@@ -3478,6 +3478,14 @@
     },
     {
       "gesichtet": [],
+      "norm": "LGdVwAbgG NÖ 1975 §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NoeGemeindeAbgabentarif/Berechnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
       "norm": "Oö. Landesrechnungshofgesetz 2013",
       "gericht": "Vwgh",
       "dateien": [
