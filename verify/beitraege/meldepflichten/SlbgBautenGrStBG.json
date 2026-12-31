@@ -1,0 +1,15 @@
+{
+ "modul": "AustrianLawLean/Meldepflichten/SlbgBautenGrStBG.lean",
+ "zeilen": [
+  {
+   "summe": "ab7688bbcf",
+   "id": "sbgZweck",
+   "satz": "sbg_zweckaenderung_vier_wochen",
+   "im_satz": "zweckAenderungAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 29⟩ = .ja",
+   "im_text": "binnen vier Wochen"
+  }
+ ],
+ "saetze": {
+  "sbg_zweckaenderung_vier_wochen": "AustrianLawLean.SlbgBautenGrStBG.zweckAenderungAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 29⟩ = .ja ∧ AustrianLawLean.SlbgBautenGrStBG.zweckAenderungAnzeige ⟨2026, 3, 1⟩ ⟨2026, 3, 31⟩ = .nein"
+ }
+}

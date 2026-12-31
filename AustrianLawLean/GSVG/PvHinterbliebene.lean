@@ -65,9 +65,10 @@ Geprüft am 31. Dezember 2026 mit tools/mutiere.py. Die verbliebenen überlebend
 * `befristet`: Im Zweig sind beide Werte gleich.
 * `monateZusammen` und `waisenAnspruch`: Vertauschte Glieder einer Summe oder Verknüpfung.
 
-## Nicht modelliert
+## Verweis auf § 149
 
-* @nicht-modelliert p146/abs4/satz3: Die Einkünfte aus Land- und Forstwirtschaft werden nach § 149 Abs 5 und 6 ermittelt, die erst zum Ausgleichszulagenrecht gehören; sie sind Teil der Eingabe `einkuenfteMonat`.
+Die Einkünfte aus Land- und Forstwirtschaft nach § 146 Abs 4 Satz 3 rechnet das Modul zur Ausgleichszulage (§ 149 Abs 5
+und 6, Namensraum GSVG.PvAusgleichszulage); hier sind sie Teil der Eingabe `einkuenfteMonat`.
 -/
 
 -- Modultabelle: §§ 135 bis 138 und 146 GSVG (Hinterbliebenenpensionen, Befristung, Abfertigung), OGH RS0105155, RS0085219 | `gsvg_befristung_junge_witwe`, `gsvg_befristung_erwerbsunfaehigkeitspension`, `gsvg_waisen_kreis`

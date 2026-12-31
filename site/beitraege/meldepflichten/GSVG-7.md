@@ -1,0 +1,2 @@
+## Änderungen bei Leistungen
+| Sie beziehen als Selbständige (GSVG) eine Ausgleichszulage, und Einkommen oder Richtsatz ändern sich. | Versicherungsträger | Pflicht: binnen zwei Wochen, bei Erwerbseinkommen (nicht bei Waisenpension) binnen sieben Tagen. | wer die Zulage bekommt | [§ 155 GSVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40114581/NOR40114581.html) · [§ 20 GSVG](https://www.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40233129/NOR40233129.html) · [Modell](AustrianLawLean/GSVG/PvAusgleichszulageVerfahren.lean) |

@@ -1,0 +1,51 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000340",
+  "indizes": [
+    "40 Abgabenrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Vlbg AbgG",
+      "gesetzesnummer": "20000340",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LVB40035762",
+      "hash": "sha256:fb27bbcd22172a9cb6b80f7913969a4c367faca878cf8e14dc3593d92a7d4d8b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgAbgG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg AbgG",
+      "gesetzesnummer": "20000340",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LVB40035763",
+      "hash": "sha256:dea1f72a725f82f102b8a9cc7361e9a7aabe832266c15252487657cbf14d6a43",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgAbgG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "Vlbg AbgG",
+      "gesetzesnummer": "20000340",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LVB40035764",
+      "hash": "sha256:55eb71dc8d0a17f011a220f92e232a6f179d10c5adf76b3280489bc6fb4d7f9f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/VbgAbgG/Strafen.lean"
+      ]
+    }
+  ]
+}

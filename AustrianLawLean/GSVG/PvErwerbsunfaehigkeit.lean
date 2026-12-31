@@ -85,7 +85,7 @@ Geprüft am 31. Dezember 2026 mit tools/mutiere.py. Die verbliebenen überlebend
 ## Nicht modelliert
 
 * @nicht-modelliert p131/abs5: Das Qualifikationsniveau richtet sich nach Ausbildung und Fachkompetenz; das Ergebnis steckt in der Eingabe `wesentlichUnterschritten`.
-* @nicht-modelliert p131/abs6: Die §§ 163 bis 168 regeln Gewährung und Leistungen der Rehabilitation außerhalb dieses Pakets.
+* @nicht-modelliert p131/abs6: Verweis auf die §§ 163 bis 168; sie rechnet das Modul im Namensraum GSVG.PvRehabilitation.
 * @nicht-modelliert p132/abs3/s1: Der Eintritt des Versicherungsfalls folgt § 113 Abs 1 Z 2 entsprechend; er ist nicht Eingabe des Anspruchs nach Abs 3.
 * @nicht-modelliert p132/abs7/z3/satz2: Anmerkung des RIS zu den Beträgen; sie stehen in `ASVG.Invaliditaetspension254.grenzen`.
 -/
