@@ -39,7 +39,7 @@ Ausschuss am 16. März 2027 noch wirksam Einspruch erheben?
 **Antwort:** Nein. Ein begründeter Einspruch ist innerhalb von zwei Wochen zu erheben, gerechnet ab der Mitteilung also bis 15. März. Ein
 rechtzeitiger Einspruch muss dem Organ der Gemeinde vorgelegt werden, das entscheidet (§ 10 Abs 6 des Gemeinde-Personalvertretungsgesetzes
 1994). -/
-theorem frage_stmk_gemeinde_einspruch : Mitwirkung.einspruchVorzulegen ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ .ja = .nein := by
+theorem frage_stmk_gemeinde_einspruch : Mitwirkung.einspruchVorzulegen ⟨2027, 3, 1⟩ ⟨2027, 3, 16⟩ .ja .nein = .nein := by
   decide
 
 /-- **Frage:** Ihre steirische Gemeinde muss wegen drohender Gefahr sofort die Diensteinteilung ändern. Muss sie vorher versuchen, sich mit
@@ -51,9 +51,10 @@ theorem frage_stmk_gemeinde_sofort : Mitwirkung.einvernehmenVorher 4 .ja .ja = s
 
 /-- **Frage:** Sie sind Personalvertreterin in einer steirischen Gemeinde und vom 1. März bis 31. Mai 2027 in Karenzurlaub. Ruht Ihre
 Funktion in dieser Zeit?
-**Antwort:** Nein. Sie ruht nur bei einer Abwesenheit, die länger als drei Monate dauert, und diese dauert genau drei Monate. Wäre auch der
-1. Juni dabei, würde sie ruhen (§ 19 Abs 1 des Gemeinde-Personalvertretungsgesetzes 1994). -/
-theorem frage_stmk_gemeinde_karenz : Ausschuss.laengerAlsDreiMonate ⟨2027, 3, 1⟩ ⟨2027, 5, 31⟩ = .nein := by
+**Antwort:** Das ist offen. Wegen Karenzurlaubs ruht die Funktion bei mehr als drei Monaten, und das sind genau drei Monate. Das Gesetz lässt
+sie aber auch bei einem Urlaub von mehr als sechs Wochen ruhen, ohne zu sagen, ob das für die Karenz gilt (§ 19 Abs 1 und 6 des
+Gemeinde-Personalvertretungsgesetzes 1994). -/
+theorem frage_stmk_gemeinde_karenz : Ausschuss.ruhtBeiKarenzOderDienst ⟨2027, 3, 1⟩ ⟨2027, 5, 31⟩ = .offen := by
   decide
 
 /-- **Frage:** Sie wurden in einer steirischen Gemeinde zur Personalvertretung gewählt und arbeiten fünf Tage pro Woche. Haben Sie in einer

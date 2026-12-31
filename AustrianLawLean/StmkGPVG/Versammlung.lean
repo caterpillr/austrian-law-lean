@@ -3,6 +3,9 @@ import AustrianLawLean.StmkGPVG.Wahl
 /-!
 # Steiermärkisches Gemeinde-Personalvertretungsgesetz 1994: Dienststellenversammlung und Personalvertretungsumlage
 
+@nicht-modelliert p8/abs6: stimmberechtigt ist, wer am Tag der Versammlung Bediensteter der Dienststelle ist; die Zahl ist Eingabe
+@nicht-modelliert p8/abs7/satz4: Protokoll
+@nicht-modelliert p8/abs8/satz2: Hinweis in der Einberufung
 @nicht-modelliert p7/abs1: wer die Versammlung bildet (Dienststellen, Teile von Dienststellen); die Zahl der Stimmberechtigten ist Eingabe
 @nicht-modelliert p7/abs2: Wirkungsbereich
 @nicht-modelliert p7/abs3: Aufgabenkatalog; unterschieden wird nur die Enthebung (Z 3) in `enthebungBeschlossen`
@@ -74,7 +77,7 @@ def inkraft : Datum := ⟨2000, 1, 1⟩
 
 /-- § 8 Abs 1: Einberufung spätestens zwei Wochen vor der Sitzung, bei besonderer Dringlichkeit sofort. Ein Einberufen nach dem Sitzungstag
     ist nie rechtzeitig. `dringlich` ist die Wertung ‚besondere Dringlichkeit‘; Fristende an einem Sonn- oder Feiertag wie in
-    `Wahl.spaetestensVor`. Sitzungen vor dem 18. Juni 1994: `offen`.
+    `Wahl.spaetestensVor`. Sitzungen vor dem 1. Jänner 2000: `offen`.
     @key p8/abs1/satz1 @key p8/abs1/satz2 -/
 def einberufungRechtzeitig (sitzung einberufung : Datum) (dringlich : Wertung) : Wertung :=
   if Datum.lt sitzung inkraft then .offen
@@ -96,9 +99,6 @@ def verlangenGenuegt (verlangende gesamt : Nat) (grund : Wertung) : Option Wertu
 def einberufungNachVerlangen (verlangen einberufung : Datum) : Wertung :=
   if Datum.lt verlangen inkraft then .offen
   else rechtzeitigMitOderOhneVerschiebung (verlangen.plusTage 21) einberufung
-
-/-- § 8 Abs 6: stimmberechtigt ist, wer am Tag der Versammlung Bediensteter der Dienststelle im Sinne des § 1 Abs 2 ist. -/
-def stimmberechtigt (bediensteterAmTag : Wertung) : Wertung := bediensteterAmTag
 
 /-- Zu welchem Zeitpunkt die Versammlung beschließt: zum festgesetzten Beginn, eine halbe Stunde später, oder in der nach § 8 Abs 8 Satz 3
     neu einberufenen Versammlung zur Enthebung. -/
@@ -143,9 +143,10 @@ def umlageCent (gehaltCent : Nat) (angehoben : Bool) : Option Nat :=
 
 /-- § 45 Abs 1: Beschluss der Anhebung in einer Dienststellenversammlung: Anwesenheit von drei Vierteln der stimmberechtigten Mitglieder und
     einfache Mehrheit der abgegebenen Stimmen. Unter drei Vierteln eine halbe Stunde später `offen` (Lesart, siehe Kopf). Mehrere
-    Versammlungen brauchen gleichlautende Beschlüsse. @key p45/abs1/satz5 @key p45/abs1/satz6 -/
-def anhebungBeschlossen (ja abgegeben anwesend gesamt : Nat) (zeitpunkt : Zeitpunkt) : Option Wertung :=
-  if gesamt = 0 ∨ gesamt < anwesend ∨ anwesend < abgegeben ∨ abgegeben < ja then none
+    Versammlungen brauchen gleichlautende Beschlüsse. In Gemeinden mit über 2 000 Bediensteten hat dieses Recht die
+    Personalvertreterversammlung (`none`: nicht gerechnet); den Zeitpunkt `neuerlich` gibt es nur für die Enthebung (`none`). @key p45/abs1/satz5 @key p45/abs1/satz6 -/
+def anhebungBeschlossen (bedienstete ja abgegeben anwesend gesamt : Nat) (zeitpunkt : Zeitpunkt) : Option Wertung :=
+  if 2000 < bedienstete ∨ zeitpunkt = .neuerlich ∨ gesamt = 0 ∨ gesamt < anwesend ∨ anwesend < abgegeben ∨ abgegeben < ja then none
   else if abgegeben < 2 * ja then
     if 3 * gesamt ≤ 4 * anwesend then some .ja
     else match zeitpunkt with
@@ -176,7 +177,7 @@ theorem stmkgpvg_enthebung_beispiele :
 theorem stmkgpvg_beschlussfaehig_drittel :
     beschlussfaehig 34 100 .zumBeginn = some true ∧ beschlussfaehig 33 100 .zumBeginn = some false ∧
     beschlussfaehig 1 100 .halbeStundeSpaeter = some true ∧ beschlussfaehig 101 100 .zumBeginn = none ∧
-    einfacheMehrheit 6 10 = some true ∧ einfacheMehrheit 5 10 = some false ∧ stimmberechtigt .ja = .ja := by
+    einfacheMehrheit 6 10 = some true ∧ einfacheMehrheit 5 10 = some false := by
   decide
 
 /-- Umlage von 3 000 € Monatsgehalt: 6 € bzw. 15 €; bei 3 000,01 € geht sie nicht in Cent auf. -/
@@ -186,9 +187,10 @@ theorem stmkgpvg_umlage_beispiel :
 
 /-- Anhebung: 75 von 100 Anwesende und Mehrheit: beschlossen; 74: zum Beginn `nein`, später `offen`; Stimmengleichheit: `nein`. -/
 theorem stmkgpvg_anhebung_grenzen :
-    anhebungBeschlossen 40 70 75 100 .zumBeginn = some .ja ∧ anhebungBeschlossen 40 70 74 100 .zumBeginn = some .nein ∧
-    anhebungBeschlossen 40 70 74 100 .halbeStundeSpaeter = some .offen ∧
-    anhebungBeschlossen 35 70 90 100 .zumBeginn = some .nein := by
+    anhebungBeschlossen 300 40 70 75 100 .zumBeginn = some .ja ∧ anhebungBeschlossen 300 40 70 74 100 .zumBeginn = some .nein ∧
+    anhebungBeschlossen 300 40 70 74 100 .halbeStundeSpaeter = some .offen ∧
+    anhebungBeschlossen 300 35 70 90 100 .zumBeginn = some .nein ∧
+    anhebungBeschlossen 2001 40 70 75 100 .zumBeginn = none := by
   decide
 
 set_option maxRecDepth 100000 in
