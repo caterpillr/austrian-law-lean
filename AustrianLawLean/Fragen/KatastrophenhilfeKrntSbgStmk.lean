@@ -35,8 +35,7 @@ theorem frage_kh_krnt_anmeldung_nach_frist :
 
 /-- **Frage:** Darf die Bezirksverwaltungsbehörde in Kärnten eine Verwaltungsübertretung nach dem Katastrophenhilfegesetz im Jahr 2020 mit
 einer Geldstrafe von 3.000 Euro bestrafen? **Antwort:** Nein. Die Strafe darf höchstens 2.180 Euro betragen (K-KHG § 9 Abs 2). Für Taten im Jahr 2001
-gilt laut Übergangsbestimmung der Betrag von 30.000 Schilling; für Taten bis 2000 und zwischen 2002 und 2013 ist das offen, weil die Fassungen
-hier nicht gelesen sind. -/
+gilt laut Übergangsbestimmung der Betrag von 30.000 Schilling; für Taten bis 2000 ist das offen, weil die Fassung hier nicht gelesen ist. -/
 theorem frage_kh_krnt_strafe_2020 :
     KtnKHG.Strafen.hoechstbetrag ⟨2020, 6, 1⟩ = .euroCent 218000 := by decide +kernel
 
@@ -66,9 +65,9 @@ theorem frage_kh_stmk_zweimal_bronze :
 
 /-- **Frage:** Wird in der Steiermark die Katastrophenhilfe-Medaille ausgeschlossen, wenn jemand rechtskräftig zu zwei Jahren unbedingter
 Freiheitsstrafe wegen einer vorsätzlichen Tat verurteilt wurde, die von Amts wegen zu verfolgen ist? **Antwort:** Ja, für Verleihungen ab dem
-4. Mai 2019 (§ 1 Abs 4). Bei Verleihungen davor ist es offen. -/
+4. Mai 2019 (§ 1 Abs 4). Bei Verleihungen davor gab es diese Vorschrift nicht: nein. -/
 theorem frage_kh_stmk_ausschluss :
     StmkKatMedaille.Verleihung.ausschlussDurchStrafe ⟨2020, 1, 1⟩ true true true true true = .ja ∧
-    StmkKatMedaille.Verleihung.ausschlussDurchStrafe ⟨2019, 5, 3⟩ true true true true true = .offen := by decide +kernel
+    StmkKatMedaille.Verleihung.ausschlussDurchStrafe ⟨2019, 5, 3⟩ true true true true true = .nein := by decide +kernel
 
 end AustrianLawLean.Fragen.KatastrophenhilfeKrntSbgStmk

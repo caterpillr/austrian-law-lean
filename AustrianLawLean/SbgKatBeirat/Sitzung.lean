@@ -10,7 +10,8 @@ set_option maxRecDepth 4000
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Salzburg, geltende Fassung am 31. Dezember 2026 (Gesetzesnummer 20001415). Inkrafttreten nach § 10 am 28. Dezember 2022.
-Die frühere Geschäftsordnung von 1983 (LGBl. Nr. 62) ist mit diesem Tag außer Kraft getreten und hier nicht gelesen.
+Die Verordnung LGBl. Nr. 127/2022 ersetzt die frühere von 1983 (LGBl. Nr. 62), die hier nicht gelesen ist.
+Die Verordnung LGBl. Nr. 149/2026 (vom 21. 12. 2026, kundgemacht am 23. 12. 2026) ändert § 3 Abs 9 und 10, § 4, § 6, § 8 und § 9; sie gilt ab dem 1. 1. 2027 (§ 10 Abs 2 der Änderung). Die hier modellierten Absätze 1, 2, 4 und 6 des § 3 sind davon nicht berührt.
 
 Zitate (wörtlich, gekürzt mit […]):
 * **§ 3 Abs 1** (`LSB40026880`): „Der Landes-Katastrophenhilfebeirat ist mindestens alle zwei Jahre zur ordentlichen Sitzung vom Vorsitzenden bzw der
@@ -55,7 +56,7 @@ Keine Entscheidung zur Geschäftsordnung im Modell; die Abfrage ist ausstehend (
 
 * § 3 Abs 3 (Beschlüsse nur über Tagesordnungspunkte) und § 4 (außerordentliche Sitzungen): dort „angemessener Vorlaufzeit“ ohne feste Zahl.
 * § 3 Abs 8 (Ausschluss von Mitgliedern nach § 7 AVG): Tatsachen des Einzelfalls.
-* § 3 Abs 9 (virtuelle Sitzungen): Entscheidung des Vorsitzes über die Form.
+* § 3 Abs 9 (virtuelle Sitzungen; seit 1. 1. 2027 neu gefasst, LGBl. Nr. 149/2026): Entscheidung des Vorsitzes über die Form. Abs 4 verweist auf Abs 9 („anwesend bzw gemäß Abs 9 teilnimmt“); ob eine virtuelle Teilnahme als anwesend zählt, ist eine Eingabe des Aufrufers und nicht aus der Neufassung abgeleitet.
 * § 2 Abs 5 (Bestellung für fünf Jahre, Nachbestellung): ein Datum, das hier nicht berechnet wird.
 * § 3 Abs 1 zweiter Satz (Einberufung auf Verlangen): nur die Zahl „drei“ und die Angabe des Grundes als Eingabe.
 -/
