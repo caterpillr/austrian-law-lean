@@ -31,10 +31,10 @@ def beginn : Zeile → Beginn
 def frei : Zeile → Frei
   | .reiserechnung => .offen
 
-/-- Dienstreise bis 15. Juli 2027: bis 31. Jänner 2028 rechtzeitig, am 1. Februar verspätet, wenn der 31. ein Werktag ist. -/
+/-- Dienstreise bis 15. Juli 2027: bis 31. Jänner 2028 rechtzeitig, am 1. Februar verspätet (der 31. ist ein Montag). -/
 theorem oolrgv_reiserechnung_sechs_monate :
-    dauer .reiserechnung = .monate 6 ∧ fristergebnis ⟨2027, 7, 15⟩ ⟨2028, 1, 31⟩ true = .rechtzeitig ∧
-    fristergebnis ⟨2027, 7, 15⟩ ⟨2028, 2, 1⟩ true = .verspaetet := by
+    dauer .reiserechnung = .monate 6 ∧ fristergebnis ⟨2027, 7, 15⟩ ⟨2028, 1, 31⟩ ⟨2028, 1, 31⟩ = .rechtzeitig ∧
+    fristergebnis ⟨2027, 7, 15⟩ ⟨2028, 2, 1⟩ ⟨2028, 1, 31⟩ = .verspaetet := by
   decide +kernel
 
 end AustrianLawLean.Alltagsfristen.OoeRGV

@@ -54,14 +54,16 @@ auslegt, wäre eine Auslegung im Sinn des Modells und ist nicht geprüft.
   nach vollen 24 Stunden (Stunden seit dem Beginn). Der Satz „Dauert eine Dienstreise länger als drei Stunden“ wird auf diesen
   Rest bezogen; sonst müsste jede Dienstreise über 24 Stunden mehr als eine volle Tagesgebühr bekommen.
 * **Lesart, § 14 Abs 1 (Kalendertage):** Die Tagesgebühr wird „nach Kalendertagen abgerechnet“, mit höchstens zwölf Zwölfteln je
-  Kalendertag. Das Modell rechnet nicht mit Kalendertagen, weil der Beginn der Dienstreise nicht als Eingabe vorliegt. Bei einem Beginn
-  nicht zur vollen Stunde kann die Zahl um ein Zwölftel von der Kalendertag-Rechnung abweichen (Beispiel: Beginn 20:30, zehn Stunden:
-  Kalendertag-Rechnung 4 + 7 = 11 Zwölftel, Modell 10). Reste über zwölf Stunden hängen vom Beginn ab; das Modell gibt dafür `none`.
+  Kalendertag. Das Modell rechnet nicht mit Kalendertagen, weil der Beginn der Dienstreise nicht als Eingabe vorliegt. Die
+  Abweichung kann bis zu einer ganzen Tagesgebühr gehen (Beispiel: 26 Stunden ab 10 Uhr, je Kalendertag höchstens zwölf
+  Zwölftel: 24 Zwölftel, Modell 12). Reste über zwölf Stunden hängen vom Beginn ab; das Modell gibt dafür `none`.
 * **Lesart, § 14 Abs 1 (Schwelle drei Stunden):** Ein Rest von genau 180 Minuten bleibt unberücksichtigt (nicht „länger als drei
   Stunden“); 181 Minuten sind vier angefangene Stunden, also vier Zwölftel.
 * **Lesart, § 1 Abs 4 Z 4 Satz 1 („soweit“):** Ist die ganze Verpflegung unentgeltlich, entfällt die Tagesgebühr. Sind nur einzelne
-  Mahlzeiten unentgeltlich (Satz 2), mindert jede das volle Tagesgebühr um die Hälfte. Bei Teiltagen wird dieselbe Hälfte
-  vom Teilbetrag abgezogen, nicht unter null (Lesart); die unentgeltliche Unterkunft schließt die Nächtigungsgebühr aus.
+  Mahlzeiten unentgeltlich (Satz 2), mindert jede die Tagesgebühr um die Hälfte der vollen Tagesgebühr, auch vom Teilbetrag
+  eines Teiltags, nicht unter null (Lesart); die unentgeltliche Unterkunft schließt die Nächtigungsgebühr aus. Ist die ganze
+  Verpflegung frei, ist die Tagesgebühr null; für die Nächtigungsgebühr gilt sie trotzdem als „gebührend“ (Lesart, Eingabe
+  `tagesgebuehrGebuehrt`).
 * **Lesart, § 15 Abs 1 („nur neben der Tagesgebühr“):** Die Nächtigungsgebühr gebührt nur, wenn auch eine Tagesgebühr gebührt.
 * **Lesart, § 15 Abs 3 Z 2 („innerhalb einer Fahrzeit von einer Stunde“):** Das Wort „innerhalb“ wird als „höchstens sechzig Minuten“
   gelesen, mit einem Massenbeförderungsmittel (Eingabe); 60 Minuten entfallen die Nächtigungsgebühr, 61 nicht (mit der Ruhezeit-Bedingung wie im Gesetz).
@@ -71,11 +73,12 @@ auslegt, wäre eine Auslegung im Sinn des Modells und ist nicht geprüft.
 * **Lesart, § 37 Abs 1 und 2 (Monatsfristen):** Der letzte Monat ist der sechste Kalendermonat nach dem Monat der Beendigung (bzw. nach
   dem Zuteilungsmonat); das Gesetz sagt „bis zum Ende des … Kalendermonates“. Das Modell rechnet in ganzen Monaten.
 * **Frist am Monatsende (Werktag):** Das Gesetz sagt nichts zur Verschiebung eines Fristendes auf einen Werktag (§ 33 AVG und
-  § 903 ABGB sind hier nicht geprüft). Als Werktag gilt Montag bis Freitag ohne Feiertag; ein Samstag ist kein Werktag im Sinn dieser Lesart. Ist der letzte Tag des letzten Monats ein Werktag (Eingabe), ist die Einreichung im Folgemonat
-  verspätet. Ist er kein Werktag, ist die Einreichung im Folgemonat `offen`.
-* **Frühjahr 2020:** Berührt der Zeitraum von der Beendigung bis zum letzten Monat den März oder April 2020, ist eine verspätete
-  Einreichung `nichtGeregelt`, nie „verspätet“. Die Hemmung nach dem COVID-19-VwBG und der 1. COVID-19-JuBG ist für Ansprüche gegen
-  den Dienstgeber nicht geprüft.
+  § 903 ABGB sind hier nicht geprüft). Als Werktag gilt Montag bis Freitag ohne Feiertag; ein Samstag ist kein Werktag im Sinn
+  dieser Lesart. Eine Einreichung nach dem letzten Tag des letzten Monats und bis zum ersten Werktag danach (Eingabe) ist
+  `offen`, jede spätere verspätet.
+* **Frühjahr 2020:** Berührt der Zeitraum von der Beendigung bis zum letzten Monat den März oder April 2020, ist eine
+  Einreichung bis drei Monate nach dem Ende `nichtGeregelt`, danach verspätet (Lesart, großzügig). Die Hemmung nach dem
+  COVID-19-VwBG und der 1. COVID-19-JuBG ist für Ansprüche gegen den Dienstgeber nicht geprüft.
 * **§ 37 Abs 5 (Nachsicht):** Die Nachsicht ist „zulässig“, nicht gewährt. Eine verspätete Einreichung mit glaubhaft gemachtem
   Hindernis ergibt `offen`, bis die Dienstbehörde entschieden hat.
 
@@ -86,7 +89,8 @@ auslegt, wäre eine Auslegung im Sinn des Modells und ist nicht geprüft.
   Zwölftel. Das gilt nur unter der Lesart oben.
 * **Die Zuteilungsgebühr halbiert sich ab dem 31. Tag der Zuteilung (`zuteilungsProzent_31`);** Entfall und Unterbrechung nach § 20 sind
   nicht modelliert.
-* **Ist der letzte Tag der Frist ein Werktag, ist eine Einreichung im Folgemonat verspätet; ist er keiner, ist sie offen (`fristergebnis_beispiel`).**
+* **Außerhalb des Frühjahrs 2020 ist eine Einreichung nach dem ersten Werktag ab dem Fristende verspätet, vorbehaltlich der
+  Nachsicht; zwischen Fristende und diesem Werktag ist sie offen (Beispiele in `fristergebnis_beispiel`).**
 
 ## Nicht modelliert
 
@@ -110,15 +114,20 @@ auslegt, wäre eine Auslegung im Sinn des Modells und ist nicht geprüft.
   (unentgeltliche Unterkunft) wird bei `zuteilungsBetragCent` nicht geprüft; der Aufrufer muss ihn beachten.
 * **§ 41 bis § 44 (Lehrer, Veranstaltungen, Baudienst):** Ausnahmen mit Rechtsfolge, nicht modelliert: § 43 Abs 2 (unentgeltliche
   Verpflegung entfällt die Tagesgebühr für den Kalendertag, unentgeltliche Nächtigung die Nächtigungsgebühr), § 43 Abs 3
-  (Einführungskurse ohne Tagesgebühr), § 44 Abs 5 (Vertragsbedienstete: keine Nächtigungsgebühr bei Reisen vor 2 Uhr oder nach
-  2 Uhr endend) und § 44 Abs 6 (Landesbedienstete der Stufe 1 im auswärtigen Baudienst).
+  (Einführungskurse ohne Tagesgebühr), § 44 Abs 5 (Vertragsbedienstete: keine Nächtigungsgebühr bei Reisen, die vor 2 Uhr beginnen
+  oder nach 2 Uhr enden) und § 44 Abs 6 (Landesbedienstete der Stufe 1 im auswärtigen Baudienst).
 * **§ 20, § 21, § 22 (Entfall der Zuteilungsgebühr, Heimfahrt, interne Dienstausbildung):** Eigenes Paket.
 * **§ 23 bis § 28 (Auslandsdienstreisen, Auslandsreisezulage):** Eigenes Paket, nicht geprüft.
 * **§ 29 bis § 36 (Versetzung, Übersiedlung, Frachtkosten, Umzugsvergütung, Mietzinsentschädigung, Trennungsgebühr):** Eigenes
   Paket. Die Trennungsgebühr und die Frist des § 37 Abs 2 gelten auch dort.
 * **§ 37 Abs 2 Satz 2 (Rückrechnung auf den Beginn des Zeitraums):** Ob der Tag tagesgenau oder monatsgenau gewählt wird, sagt der
   Text nicht; deshalb nicht modelliert.
-* **§ 37 Abs 3 (Vorschuss), § 38 bis § 39 (Verantwortung, Überprüfung und Auszahlung), § 40 bis § 45:** Eigenes Paket bzw. keine
+* **§ 37 Abs 1 und 1a (Form und Ort):** Ob eine unterschriebene bzw. elektronisch erstellte Reiserechnung bei der
+  Dienststelle vorgelegt wurde, wird nicht geprüft; `einreichung` setzt eine gültige Vorlage voraus.
+* **§ 19 Abs 1 Satz 2 (Teiltage der Zuteilung):** `zuteilungsBetragCent` rechnet nur volle Tage.
+* **§ 40 (Sonderverfügung):** Bei unbilligem Ergebnis kann mit Zustimmung des Bediensteten anderes verfügt werden; das kann jedes
+  Ergebnis dieses Moduls ändern.
+* **§ 37 Abs 3 (Vorschuss), § 38 bis § 39 (Verantwortung, Überprüfung und Auszahlung), § 41 bis § 45:** Eigenes Paket bzw. keine
   Rechenregel; § 45 Abs 1 bis 3 (Anpassung der Beträge durch Verordnung) ist im Abschnitt „Geltungsbeginn“ begründet.
 * **Art. 3, Art. 8 und Art. 10 (Inkrafttreten, Übergangsrecht):** Art. 10 Abs 2 betrifft Bedienstete der Statutarstädte (nicht
   Landesbedienstete); Art. 8 Abs 3 betrifft andere Dienstgeber (Gemeindebedienstete), die das Gesetz für anwendbar erklären. Beides
@@ -167,23 +176,27 @@ def zwoelftel (dauerMinuten : Nat) : Option Nat :=
 def zwoelftelBetrag (satzCent z : Nat) : Option Nat :=
   if (satzCent * z) % 12 = 0 then some (satzCent * z / 12) else none
 
-/-- § 1 Abs 4 Z 4 Satz 1 und 2: Ist die ganze Verpflegung unentgeltlich, entfällt die Tagesgebühr (Lesart „soweit“). Mittag- und
-    Abendessen, die vom Land getragen werden, mindern den Betrag des Tages um je die Hälfte der vollen Tagesgebühr. Die Minderung
-    wird vom Teilbetrag abgezogen und reicht nicht unter null (Lesart: „verringert sich“ sagt nicht, was bei einem Teiltag
-    geschieht). -/
-def tagesgebuehrNachVerpflegung (satzCent z : Nat) (verpflegungFrei mittagFrei abendFrei : Bool) : Option Nat :=
+/-- § 1 Abs 4 Z 4 Satz 1 und 2: Ist die ganze Verpflegung auf der ganzen Reise unentgeltlich, entfällt die Tagesgebühr (Lesart
+    „soweit“). `mittag` und `abend` zählen die Mittag- und Abendessen, deren Kosten vom Land oder von der einladenden Stelle
+    getragen werden; jedes mindert die Tagesgebühr um die Hälfte der vollen Tagesgebühr. `none`, wenn es mehr Essen als angefangene
+    Tage sind (unmögliche Eingabe) oder wenn bei mehr als einem Tag ein Teiltag übrig bleibt: Dann hängt das Ergebnis davon ab,
+    auf welchen Tag die Essen fallen. Die Minderung reicht nicht unter null (Lesart). -/
+def tagesgebuehrNachVerpflegung (satzCent z : Nat) (verpflegungFrei : Bool) (mittag abend : Nat) : Option Nat :=
   if verpflegungFrei then some 0
-  else if mittagFrei = false ∧ abendFrei = false then zwoelftelBetrag satzCent z
+  else if mittag = 0 ∧ abend = 0 then zwoelftelBetrag satzCent z
+  else if z = 0 then some 0
+  else if (z + 11) / 12 < mittag ∨ (z + 11) / 12 < abend then none
+  else if 12 < z ∧ z % 12 ≠ 0 then none
   else if satzCent % 2 ≠ 0 then none
   else
     match zwoelftelBetrag satzCent z with
-    | some b => some (b - ((if mittagFrei then 1 else 0) + (if abendFrei then 1 else 0)) * (satzCent / 2))
+    | some b => some (b - (mittag + abend) * (satzCent / 2))
     | none => none
 
 /-- § 14 und § 1 Abs 4 Z 4: Tagesgebühr in Cent für eine Dienstreise. `none`, wenn Zwölftel oder Betrag nicht bestimmt sind. -/
-def tagesgebuehr (satzCent dauerMinuten : Nat) (verpflegungFrei mittagFrei abendFrei : Bool) : Option Nat :=
+def tagesgebuehr (satzCent dauerMinuten : Nat) (verpflegungFrei : Bool) (mittag abend : Nat) : Option Nat :=
   match zwoelftel dauerMinuten with
-  | some z => tagesgebuehrNachVerpflegung satzCent z verpflegungFrei mittagFrei abendFrei
+  | some z => tagesgebuehrNachVerpflegung satzCent z verpflegungFrei mittag abend
   | none => none
 
 /-- § 15 Abs 1 und 3, § 1 Abs 4 Z 4 Satz 1: Anspruch auf Nächtigungsgebühr. Sie gebührt nur neben einer Tagesgebühr (Lesart), für
@@ -205,7 +218,7 @@ def zuteilungsProzent (tag : Nat) : Option Nat :=
   else if 31 ≤ tag then some 50
   else none
 
-/-- § 19 Abs 2: Zuteilungsgebühr je Tag in Cent (Tagesgebühr und Nächtigungsgebühr, je mit dem Prozentsatz). Ist ein Betrag
+/-- § 19 Abs 2: Zuteilungsgebühr je vollem Tag in Cent (Teiltage nach § 19 Abs 1 Satz 2 nicht gerechnet) (Tagesgebühr und Nächtigungsgebühr, je mit dem Prozentsatz). Ist ein Betrag
     nicht ganz in Cent, gibt es `none`. -/
 def zuteilungsBetragCent (tagesSatz naechtSatz prozent : Nat) : Option Nat :=
   if (tagesSatz * prozent) % 100 = 0 ∧ (naechtSatz * prozent) % 100 = 0 then
@@ -251,17 +264,18 @@ inductive Fristergebnis where
   deriving DecidableEq, Repr
 
 /-- § 37 Abs 1 und 2 (Lesart, siehe Kopf): Die Frist endet am letzten Tag des sechsten Kalendermonats nach dem Monat der
-    Beendigung (Zuteilungsmonat). Eine Einreichung im Folgemonat ist verspätet, wenn der letzte Tag der Frist ein Werktag ist
-    (Eingabe `letzterTagWerktag`: Montag bis Freitag ohne Feiertag, ein Samstag ist hier kein Werktag); sonst ist sie `offen`.
+    Beendigung (Zuteilungsmonat). `werktagAbEnde` ist der erste Werktag ab diesem Tag (Montag bis Freitag ohne Feiertag; der Tag
+    selbst, wenn er ein Werktag ist). Nur eine Einreichung nach dem Ende und bis zu diesem Werktag ist `offen`, danach ist sie
+    verspätet. Ein Werktag vor dem Ende ist eine unmögliche Eingabe (`offen`). Berührt die Frist das Frühjahr 2020, ist eine
+    Einreichung bis drei Monate nach dem Ende `nichtGeregelt` (Lesart, großzügig), danach verspätet.
     `verspaetet` heißt bei Abs 1 das Erlöschen des Anspruchs; bei Abs 2 gebührt die Gebühr nur ab einem früheren Tag,
     dem Tag der Rückrechnung vor der Geltendmachung (nicht modelliert). -/
-def fristergebnis (beendigung einreichung : Datum) (letzterTagWerktag : Bool) : Fristergebnis :=
+def fristergebnis (beendigung einreichung werktagAbEnde : Datum) : Fristergebnis :=
   let ende := monatsEnde (beendigung.plusMonate 6)
-  let folgeende := monatsEnde (beendigung.plusMonate 7)
   if Datum.lt beendigung geltungsbeginn then .offen
   else if Datum.le einreichung ende then .rechtzeitig
-  else if beruehrtFruehjahr2020 beendigung ende then .nichtGeregelt
-  else if Datum.le einreichung folgeende && !letzterTagWerktag then .offen
+  else if beruehrtFruehjahr2020 beendigung ende && Datum.le einreichung (monatsEnde (ende.plusMonate 3)) then .nichtGeregelt
+  else if Datum.lt werktagAbEnde ende || Datum.le einreichung werktagAbEnde then .offen
   else .verspaetet
 
 /-- § 37 Abs 5: Eine Nachsicht ist nur zulässig. Eine verspätete Einreichung mit einer Nachsicht (Wertung `ja` oder offen)
@@ -299,20 +313,24 @@ theorem zwoelftel_ein_tag_mehr (d : Nat) (h : d % 1440 ≤ 720) :
   split <;> simp_all <;> omega
 
 /-- Beispiel § 1 Abs 4 Z 4: Verpflegung ganz frei gibt keine Tagesgebühr; Mittag- und Abendessen frei mindern die volle Gebühr
-    um je die Hälfte; bei zehn Stunden (1 600 Cent) bleiben nach dem Abzug 640 Cent. -/
+    um je die Hälfte; bei zehn Stunden (1 600 Cent) bleiben nach dem Abzug 640 Cent. Drei Tage mit drei freien Mittagessen
+    ergeben 45 Euro; zwei Mittagessen an einem Tag und ein Essen bei einem Tag mit Teiltag sind `none`. -/
 theorem tagesgebuehr_verpflegung :
-    tagesgebuehr 3000 1440 true false false = some 0 ∧
-    tagesgebuehr 1920 1440 false true true = some 0 ∧
-    tagesgebuehr 1920 1440 false true false = some 960 ∧
-    tagesgebuehr 3000 1440 false false false = some 3000 ∧
-    tagesgebuehr 1920 600 false true false = some 640 := by
+    tagesgebuehr 3000 1440 true 0 0 = some 0 ∧
+    tagesgebuehr 1920 1440 false 1 1 = some 0 ∧
+    tagesgebuehr 1920 1440 false 1 0 = some 960 ∧
+    tagesgebuehr 3000 1440 false 0 0 = some 3000 ∧
+    tagesgebuehr 1920 600 false 1 0 = some 640 ∧
+    tagesgebuehr 3000 4320 false 3 0 = some 4500 ∧
+    tagesgebuehr 3000 1440 false 2 0 = none ∧
+    tagesgebuehr 3000 2040 false 1 0 = none := by
   decide
 
 /-- Beispiel § 14 Abs 1 und § 10 Abs 1 (Stufe 2, Betrag 30 Euro): ein voller Tag (1 440 Minuten) und 181 Minuten (vier
     Zwölftel, 10 Euro in Stufe 2). -/
 theorem tagesgebuehr_stufe_zwei :
-    tagesgebuehr (gesetzSatzTagesgebuehr .zwei) 1440 false false false = some 3000 ∧
-    tagesgebuehr (gesetzSatzTagesgebuehr .zwei) 181 false false false = some 1000 := by
+    tagesgebuehr (gesetzSatzTagesgebuehr .zwei) 1440 false 0 0 = some 3000 ∧
+    tagesgebuehr (gesetzSatzTagesgebuehr .zwei) 181 false 0 0 = some 1000 := by
   decide
 
 /-- Beispiel § 15 Abs 3 Z 2: 60 Minuten Fahrzeit entfallen die Nächtigungsgebühr (ohne Ruhezeit-Verhinderung), 61 nicht; mit
@@ -358,25 +376,27 @@ theorem zuteilungsgebuehrAnspruch_beispiel :
     zuteilungsgebuehrAnspruch false false false = true := by
   decide
 
-/-- Beispiel § 37 Abs 1 (Lesart Monatsfrist): Beendigung am 15. Juli 2027, Ende der Frist am 31. Jänner 2028. Einreichung am
-    20. Jänner ist rechtzeitig; am 10. Februar ist sie verspätet, wenn der letzte Tag der Frist ein Werktag ist, sonst offen;
-    am 1. März ist sie verspätet. -/
+/-- Beispiel § 37 Abs 1 (Lesart Monatsfrist): Beendigung am 15. Juli 2027, Ende der Frist am Montag, 31. Jänner 2028. Einreichung am
+    20. Jänner ist rechtzeitig, am 1. Februar verspätet. Beendigung am 15. Oktober 2027: Die Frist endet am Sonntag, 30. April
+    2028, der erste Werktag danach ist der 2. Mai; bis dahin ist offen, danach ist die Einreichung verspätet. -/
 theorem fristergebnis_beispiel :
-    fristergebnis ⟨2027, 7, 15⟩ ⟨2028, 1, 20⟩ true = .rechtzeitig ∧
-    fristergebnis ⟨2027, 7, 15⟩ ⟨2028, 2, 10⟩ true = .verspaetet ∧
-    fristergebnis ⟨2027, 7, 15⟩ ⟨2028, 2, 10⟩ false = .offen ∧
-    fristergebnis ⟨2027, 7, 15⟩ ⟨2028, 3, 1⟩ false = .verspaetet := by
-  decide
+    fristergebnis ⟨2027, 7, 15⟩ ⟨2028, 1, 20⟩ ⟨2028, 1, 31⟩ = .rechtzeitig ∧
+    fristergebnis ⟨2027, 7, 15⟩ ⟨2028, 2, 1⟩ ⟨2028, 1, 31⟩ = .verspaetet ∧
+    fristergebnis ⟨2027, 10, 15⟩ ⟨2028, 5, 2⟩ ⟨2028, 5, 2⟩ = .offen ∧
+    fristergebnis ⟨2027, 10, 15⟩ ⟨2028, 5, 3⟩ ⟨2028, 5, 2⟩ = .verspaetet ∧
+    fristergebnis ⟨2027, 10, 15⟩ ⟨2028, 5, 31⟩ ⟨2028, 5, 2⟩ = .verspaetet := by
+  decide +kernel
 
 /-- Beispiel § 37 Abs 1 und 5 (Frühjahr 2020): Beendigung am 10. Jänner 2020, Frist bis 31. Juli 2020. Einreichung am 20. Juli ist
-    rechtzeitig, am 5. August nicht geregelt. Die Nachsicht macht eine verspätete Einreichung offen, eine verneinte lässt sie
-    verspätet. Ein Ereignis vor dem 1. September 2002 ist offen. -/
+    rechtzeitig, am 5. August nicht geregelt, im Jahr 2023 verspätet. Die Nachsicht macht eine verspätete Einreichung offen, eine
+    verneinte lässt sie verspätet. Ein Ereignis vor dem 1. September 2002 ist offen. -/
 theorem fristergebnis_fruehjahr2020 :
-    fristergebnis ⟨2020, 1, 10⟩ ⟨2020, 8, 5⟩ true = .nichtGeregelt ∧
-    fristergebnis ⟨2020, 1, 10⟩ ⟨2020, 7, 20⟩ true = .rechtzeitig ∧
+    fristergebnis ⟨2020, 1, 10⟩ ⟨2020, 8, 5⟩ ⟨2020, 7, 31⟩ = .nichtGeregelt ∧
+    fristergebnis ⟨2020, 1, 10⟩ ⟨2020, 7, 20⟩ ⟨2020, 7, 31⟩ = .rechtzeitig ∧
+    fristergebnis ⟨2020, 1, 10⟩ ⟨2023, 3, 1⟩ ⟨2020, 7, 31⟩ = .verspaetet ∧
     mitNachsicht .verspaetet .ja = .offen ∧
     mitNachsicht .verspaetet .nein = .verspaetet ∧
-    fristergebnis ⟨2002, 8, 1⟩ ⟨2002, 9, 10⟩ true = .offen := by
-  decide
+    fristergebnis ⟨2002, 8, 1⟩ ⟨2002, 9, 10⟩ ⟨2003, 2, 28⟩ = .offen := by
+  decide +kernel
 
 end AustrianLawLean.OoeRGV
