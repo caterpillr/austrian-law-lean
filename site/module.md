@@ -1348,6 +1348,7 @@
 | [`BgldLTWO/Vorschlag.lean`](AustrianLawLean/BgldLTWO/Vorschlag.lean) | §§ 35, 37 bis 41, 81 LTWO Burgenland: Fristen, Unterstützungen, Listenlängen, Zurückziehung | `unterstuetzt_mono`, `erklaerungstag_samstag` |
 | [`BgldLTWO/Wahlrecht.lean`](AustrianLawLean/BgldLTWO/Wahlrecht.lean) | §§ 20, 22, 24 LTWO Burgenland (Wahlrecht, Wohnsitz) | `weiterer_wohnsitz_reicht`, `ferienwohnung_reicht_nicht` |
 | [`BgldNG/Draussen.lean`](AustrianLawLean/BgldNG/Draussen.lean) | Campieren in der freien Landschaft (§ 12 Bgld. NG) | `bgld_zustimmung_egal`, `bgld_angezeigt_ab_2027` |
+| [`BgldNotifG/Stillhaltefrist.lean`](AustrianLawLean/BgldNotifG/Stillhaltefrist.lean) | § 4 Abs 1 bis 4 und 10 Bgld. Notifikationsgesetz (Stillhaltefristen, Lesart zur Verschiebung) | `erlassenZulaessig`, `beispielSamstagPfingsten` |
 | [`BgldParteienfoerderung/Foerderung.lean`](AustrianLawLean/BgldParteienfoerderung/Foerderung.lean) | §§ 2, 4, 5, 11 Bgld. PaFöG 2024 (Jahresbetrag, Anteil nach Stimmen, Raten, Höchstsumme für Wahlwerbung, Spenden, Valorisierung) | `anteilCent`, `grenzeEingehalten`, `valorisiertRundetCent`, `spendeEinhaltung` |
 | [`BgldPatAnwG/Entschaedigung.lean`](AustrianLawLean/BgldPatAnwG/Entschaedigung.lean) | §§ 6g bis 6i und 10 Abs 3 Burgenländische Gesundheits-, Patientinnen-, Patienten- und Behindertenanwaltschaft (Entschädigung, Grenze 25 000 Euro, Rückzahlung, Inkrafttreten 2024) | `beispiel_bgld_hoechstbetrag`, `beispiel_bgld_kundmachung_offen` |
 | [`BgldRDG/Anerkennung.lean`](AustrianLawLean/BgldRDG/Anerkennung.lean) | §§ 2 Z 9 und 5 Bgld. RettungsG 2024 (Anerkennung, Widerruf samt Jahresfrist, Abschlusspflicht, zusätzliche Standorte) | `alle_voraussetzungen_noetig`, `frist_vertrag_spaet` |
@@ -5157,6 +5158,7 @@
 | [`StmkLBG/Ueberfuehrung.lean`](AustrianLawLean/StmkLBG/Ueberfuehrung.lean) | §§ 19, 20, 22, 26, 27, 28, 31 StLBG (Steiermark) | `bewilligung_gebunden`, `sarg_erde_gruft_feuer`, `metallsarg_erde_gruft` (ausgewiesen) |
 | [`StmkLDHG/Kommissionen.lean`](AustrianLawLean/StmkLDHG/Kommissionen.lean) | §§ 12, 14, 18, 22 Steiermärkisches Landeslehrer-Diensthoheitsgesetz 1966 | `lfGleichstandVorsitz` |
 | [`StmkLTWO/Wahlrecht.lean`](AustrianLawLean/StmkLTWO/Wahlrecht.lean) | §§ 20, 37 LTWO Steiermark, Art 3 L-VG (Wahlrecht) | `stmk_lt_ohne_hauptwohnsitz_nichts` |
+| [`StmkNotifG/Stillhaltefrist.lean`](AustrianLawLean/StmkNotifG/Stillhaltefrist.lean) | § 4 Abs 1 und § 5 Abs 1 bis 5 Stmk. Notifikationsgesetz 2017 (Stillhaltefristen, Lesart zur Verschiebung) | `beschlussZulaessig`, `beispielWarenStellungnahme` |
 | [`StmkOBG/Bewilligung.lean`](AustrianLawLean/StmkOBG/Bewilligung.lean) | §§ 1, 3, 5, 7, 8 Steiermärkisches Ortsbildgesetz 1977 | `unzulaessiger_eingriff_wird_rueckgaengig`, `erteilung_ja_gdw` |
 | [`StmkOBG/Strafen.lean`](AustrianLawLean/StmkOBG/Strafen.lean) | § 18 Steiermärkisches Ortsbildgesetz 1977 | `StmkOBG.Strafen.hoechststrafe` |
 | [`StmkOeffnV/Ergaenzung.lean`](AustrianLawLean/StmkOeffnV/Ergaenzung.lean) | § 1 Abs 1 bis 3 und § 10 Steiermärkische Öffnungszeitenverordnung 2008 | `stmk_suesswaren_voller_rahmen_ja`, `stmk_baeckerei_90_stunden_nein` |
