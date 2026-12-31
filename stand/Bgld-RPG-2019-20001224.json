@@ -167,6 +167,122 @@
       "dateien": [
         "AustrianLawLean/BgldRPG/Rechenzentren.lean"
       ]
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "2a",
+      "dokumentnummer": "LBG40029836",
+      "hash": "sha256:4cd41d0f98556b740ed9fbd5cf184fbe7db0c17e4adb7fadcad142743df30aa1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldRPG/Speicher.lean"
+      ],
+      "notiz": "nur Abs 1 Z 5 und 6"
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "22b",
+      "dokumentnummer": "LBG40027600",
+      "hash": "sha256:57a3a46e040008016688c2ded01586a87631a705970f44bf9dd4ce1fd99f31e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldRPG/Einkaufszentren.lean"
+      ],
+      "historisch": [
+        "LBG40027526"
+      ]
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "22c",
+      "dokumentnummer": "LBG40027527",
+      "hash": "sha256:d5e1de476f58b8c9fa4e40856e4f47101403686b7d1f6653ad49ed04bfffe91e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldRPG/Einkaufszentren.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "22d",
+      "dokumentnummer": "LBG40027528",
+      "hash": "sha256:5fbed396810e83d08c5bd175fb585b2ebbd10cb6e3c7e42f6b693c0510840836",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldRPG/Solaranlagen.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "22h",
+      "dokumentnummer": "LBG40029754",
+      "hash": "sha256:238a3ba829558c970611d31103a8c699fcc704cffecda03bf3a5d5a8e16b108c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldRPG/Speicher.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "22i",
+      "dokumentnummer": "LBG40029755",
+      "hash": "sha256:a9f439eb93f5f9761f49860827e6969a2fd62af752e1189b5515fcdb2d8906df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldRPG/Speicher.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LBG40027589",
+      "hash": "sha256:3e9d73840f324be118e9f397fe9e268090a246a0157a62ccffc8abdeb843449f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldRPG/Bausperre.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "LBG40021162",
+      "hash": "sha256:4a6f8b9dc3ec59007f6cbb2efdfb94ae18ed2a20ddad0a9bb173375e828b962c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/BgldRPG/Bausperre.lean"
+      ]
     }
   ]
 }

@@ -2046,6 +2046,7 @@ def sortier_schluessel(titel: str) -> tuple:
 # deren Seite. Die Gruppen sind dieselben wie bei den Fällen.
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
+    "PruefungenUndStudienabschluss": 2,  # AustrianLawLean/Fragen/PruefungenUndStudienabschluss.lean (§§ 72–92 UG)
     "ZulassungVoraussetzungen": 2,  # AustrianLawLean/Fragen/ZulassungVoraussetzungen.lean (§§ 61, 63–65 UG)
     "ZulassungUndBeurlaubung": 2,  # AustrianLawLean/Fragen/ZulassungUndBeurlaubung.lean (§§ 51–68 UG)
     "Sozialunterstuetzung2Rest": 5,  # AustrianLawLean/Fragen/Sozialunterstuetzung2Rest.lean (Sonderbedarfe Sbg, Wohnbeihilfe NÖ 1990)
@@ -2592,6 +2593,10 @@ FRAGEN_GRUPPE = {
     "VertragsbediensteteOoeZeit": 2,  # AustrianLawLean/Fragen/VertragsbediensteteOoeZeit.lean (Landesrecht: Vertragsbedienstete Oberösterreich)
     "LandesRechnungshoefe": 7,  # AustrianLawLean/Fragen/LandesRechnungshoefe.lean (Kärnten und Oberösterreich: Amtszeit, Stellungnahmen, Berichtsfristen)
     "ChemieGefahrgut": 2,  # AustrianLawLean/Fragen/ChemieGefahrgut.lean (Sprengmittelgesetz 2010, F-Gase-Gesetz 2009: Schein, Strafen, Verkaufsverbot)
+    "WrLandarbeitsOrganisation": 2,  # AustrianLawLean/Fragen/WrLandarbeitsOrganisation.lean (Wr. LAOG)
+    "RaumplanungBurgenland": 3,  # AustrianLawLean/Fragen/RaumplanungBurgenland.lean (Bgld. RPG: Solar, Supermärkte, Speicher, Bausperre)
+    "BerufsanerkennungVoraussetzungenKrntOoe": 7,  # AustrianLawLean/Fragen/BerufsanerkennungVoraussetzungenKrntOoe.lean (Berufsanerkennung Kärnten und Oberösterreich: Voraussetzungen)
+    "Rechtshilfe": 6,  # AustrianLawLean/Fragen/Rechtshilfe.lean (ARHG)
     "StmkHKanl": 9,  # AustrianLawLean/Fragen/StmkHKanl.lean (Heizungs- und Klimaanlagen Steiermark)
 }
 

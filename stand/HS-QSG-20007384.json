@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "20007384",
+  "indizes": [
+    "72/01 Hochschulorganisation"
+  ],
+  "normen": [
+    {
+      "kurz": "HS-QSG",
+      "gesetzesnummer": "20007384",
+      "art": "§",
+      "nummer": "2a",
+      "dokumentnummer": "NOR40261627",
+      "hash": "sha256:58b39f949be6d84e6facfb3eba30dad44cda1805d1140c589928bfef783578ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/UG/Grade.lean"
+      ]
+    }
+  ]
+}

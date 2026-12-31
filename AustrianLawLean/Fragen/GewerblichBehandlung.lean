@@ -20,8 +20,9 @@ open AustrianLawLean.GSVG
 
 /-- **Frage:** Ich bin in Österreich selbständig bei der SVS versichert und brauche 2027 eine neue Brille um 300 Euro. Was
     zahle ich selbst?
-    **Antwort:** 148,20 Euro, die SVS übernimmt die übrigen 151,80 Euro. Kostet die Brille höchstens 148,20 Euro, zahlen
-    Sie alles. Kinder unter 15, Personen mit erhöhter Familienbeihilfe und besonders sozial Schutzbedürftige zahlen diesen
+    **Antwort:** Mindestens 148,20 Euro. Die übrigen 151,80 Euro übernimmt die SVS nur, soweit ihr Vertragstarif für die
+    Brille so hoch ist; was darüber liegt, zahlen Sie auch. Kostet die Brille höchstens 148,20 Euro, zahlen Sie alles. Fragen
+    Sie den Optiker vor dem Kauf nach dem Betrag der SVS. Kinder unter 15, Personen mit erhöhter Familienbeihilfe und besonders sozial Schutzbedürftige zahlen diesen
     Anteil nicht. Gleitsichtgläser übernimmt die SVS nicht. -/
 theorem frage_gsvg_brille :
     KvBehelfe.brille false 2027 30000 false false = some ⟨15180, 14820⟩ ∧
@@ -53,7 +54,7 @@ theorem frage_gsvg_spange :
 
 /-- **Frage:** Bekomme ich in Österreich als SVS-Versicherte ein Implantat oder eine Brücke bezahlt?
     **Antwort:** Nur ausnahmsweise. Festsitzenden Zahnersatz gibt es, wenn ein abnehmbarer aus medizinischen Gründen nicht
-    möglich ist, etwa bei Lippen-Kiefer-Gaumenspalte oder nach einem Tumor. Ohne solchen Grund übernimmt die SVS nichts,
+    möglich ist, etwa bei Lippen-Kiefer-Gaumenspalte oder nach einem Tumor; auch dann zahlen Sie in der Regel einen Kostenanteil. Ohne solchen Grund übernimmt die SVS nichts,
     außer bestimmten Zuschüssen. -/
 theorem frage_gsvg_implantat :
     KvBehelfe.festsitzendAlsSachleistung .keiner ja = nein ∧
@@ -65,7 +66,8 @@ theorem frage_gsvg_implantat :
 /-- **Frage:** Ich bin in Österreich SVS-versichert und war 2027 drei Tage in einem Privatspital ohne Vertrag. Zahlt die
     SVS etwas?
     **Antwort:** Ja, einen Pflegekostenzuschuss, wenn Sie Anspruch auf Spitalspflege als Sachleistung hatten. In einer
-    Anstalt ohne Vertrag und ohne Fonds sind es 2027 höchstens 458,73 Euro je Tag, nie mehr als Ihre Kosten. -/
+    Anstalt ohne Vertrag und ohne Fonds sind es 2027 höchstens 458,73 Euro je Tag, nie mehr als Ihre Kosten. Wird das Spital
+    über den Fonds für private Krankenanstalten finanziert, zahlt dieser den Zuschuss, und der Betrag ist ein anderer. -/
 theorem frage_gsvg_privatspital :
     KvAnstalt.pflegekostenzuschuss ja nein = ja ∧
     KvAnstalt.zuschussUnvertraglich 2027 3 500000 false = some 137619 ∧

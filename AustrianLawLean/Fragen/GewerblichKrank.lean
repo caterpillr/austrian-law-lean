@@ -43,7 +43,8 @@ open GSVG.KvGeld in
     **Antwort:** Ja, für acht Wochen vor und nach der Geburt, nach einem Kaiserschnitt zwölf danach, wenn die SVS keine
     Betriebshilfe stellt und eine Hilfe an mindestens vier Tagen oder 20 Stunden in der Woche arbeitet; es gibt auch Ausnahmen
     davon. 2027 sind es 74,63 Euro am Tag. Weil die acht Wochen erst nach dem 30. April 2027 beginnen, wird
-    monatlich ausbezahlt. Wer mindestens 40 Wochen davor und während des Bezugs durchgehend versichert ist, bekommt dazu einmal 550 Euro (§§ 102a und 102c GSVG). -/
+    monatlich ausbezahlt. Wer mindestens 40 Wochen davor und während des Bezugs durchgehend versichert ist, bekommt dazu
+    einmal 550 Euro (§§ 102a und 102c GSVG). -/
 theorem frage_gsvg_wochengeld :
     zeitraum ⟨2027, 8, 13⟩ ⟨2027, 8, 13⟩ true none = (⟨2027, 6, 18⟩, ⟨2027, 11, 5⟩) ∧
     taeglichesWochengeld nein ja 4 0 nein nein nein = ja ∧ wochengeldTag 2027 = some 7463 ∧

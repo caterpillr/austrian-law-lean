@@ -34,9 +34,10 @@ abgefragt.
 Keine aus Rechtsprechung oder Materialien belegt.
 
 **Reine Wortlautfragen:**
-* Satzung § 29 Abs 3 Z 2 setzt für mitversicherte Kinder keinen Kostenanteil nach § 86 Abs 1 und 2 fest, § 93 Abs 2
-  verlangt aber einen Mindestanteil. Für Kinder ab 15 (ohne erhöhte Familienbeihilfe und ohne besondere
-  Schutzbedürftigkeit) lässt das Modell den Anteil daher offen (`heilbehelf`).
+* § 86 Abs 5 lit e GSVG (ebenso Satzung § 29 Abs 3 Z 2) befreit Leistungen für mitversicherte Kinder vom Kostenanteil, § 93
+  Abs 2 und 2a verlangt aber einen Mindestanteil, Abs 2a nennt dabei gerade diese Angehörigen. Für Kinder ab 15 (ohne
+  erhöhte Familienbeihilfe und ohne besondere Schutzbedürftigkeit) lässt das Modell den Anteil daher offen (`heilbehelf`).
+  Dieselbe Frage stellt sich bei den Befreiungen auf Antrag nach Satzung § 29 Abs 2 (etwa Behindertenpass ab 50 Prozent).
 * § 94 Abs 1 Z 1: Ob die Einschränkung ‚soweit sie … notwendig sind‘ nur die Kieferregulierungen oder auch die
   chirurgische und konservierende Behandlung betrifft, ist offen (`zahnPflichtleistung`).
 
@@ -93,8 +94,9 @@ def prozentBehelf : Nat := (KvAnspruch.prozent .allgemein false false).getD 0
 
 /-- Eigenanteil bei Heilbehelfen (Cent): Ist `kosten` nicht höher als `mindestProzent` der Höchstbeitragsgrundlage, trägt
     man alles; darüber 20 Prozent der Kosten, mindestens diesen Betrag. `befreitAbs4`: der Träger übernimmt alles.
-    `satzungBefreit` (mitversichertes Kind nach Satzung § 29 Abs 3 Z 2) ohne Befreiung nach Abs 4: offen (`none`), soweit
-    die Kosten über der Schwelle liegen. -/
+    `satzungBefreit` (vom Kostenanteil des § 86 befreit, etwa mitversichertes Kind nach § 86 Abs 5 lit e oder Satzung § 29)
+    ohne Befreiung nach Abs 4: offen (`none`), soweit die Kosten über der Schwelle liegen. `kosten` sind die nach Vertrag
+    oder Tarif anerkannten Kosten (Abs 10), nicht der Ladenpreis. -/
 def mitSchwelle (mindestProzent jahr kosten : Nat) (befreitAbs4 satzungBefreit : Bool) : Option Aufteilung :=
   if befreitAbs4 then some ⟨kosten, 0⟩
   else (anteil mindestProzent jahr).bind (fun m =>
@@ -139,13 +141,16 @@ theorem gsvg_heilbehelf_mindestanteil :
     glaeser false false 2027 30000 true false = some ⟨30000, 0⟩ ∧ glaeser false false 2027 30000 false true = none ∧ heilbehelf 2025 100000 false false = none := by decide
 
 /-- § 93 Abs 3: Ständig benötigte, nur einmal oder kurzfristig verwendbare Behelfe: Abs 2 (Schwelle und Mindestanteil)
-    gilt nicht; es bleibt der Kostenanteil von 20 Prozent.
+    gilt nicht; es bleibt der Kostenanteil von 20 Prozent, außer bei Befreiung nach § 86 Abs 5 oder Satzung § 29
+    (`befreitNach86`, etwa mitversicherte Kinder).
     @key p93/abs3 -/
-def dauerbedarf (kosten : Nat) : Aufteilung :=
-  ⟨kosten - kosten * prozentBehelf / 100, kosten * prozentBehelf / 100⟩
+def dauerbedarf (kosten : Nat) (befreitNach86 : Bool) : Aufteilung :=
+  if befreitNach86 then ⟨kosten, 0⟩
+  else ⟨kosten - kosten * prozentBehelf / 100, kosten * prozentBehelf / 100⟩
 
 theorem gsvg_dauerbedarf_ohne_mindestanteil :
-    dauerbedarf 1000 = ⟨800, 200⟩ ∧ dauerbedarf 100000 = ⟨80000, 20000⟩ := by decide
+    dauerbedarf 1000 false = ⟨800, 200⟩ ∧ dauerbedarf 100000 false = ⟨80000, 20000⟩ ∧
+    dauerbedarf 1000 true = ⟨1000, 0⟩ := by decide
 
 /-- § 93 Abs 4: Befreit sind Personen unter 15, mit Anspruch auf erhöhte Familienbeihilfe und besonders sozial
     Schutzbedürftige.
@@ -214,13 +219,15 @@ theorem gsvg_hilfsmittel :
     freiwilligeZusatzbehandlung nein nein = nein := by decide
 
 /-- § 93 Abs 7 mit Satzung § 8 Abs 5: Sind Vertragsstellen für die Leihe nicht verfügbar, werden die Leihgebühren abzüglich
-    des Kostenanteils von 20 Prozent vergütet; Abs 2 gilt nicht. Sonst läuft die Leihe über Vertragsstellen (`none`).
+    eines allfälligen Kostenanteils von 20 Prozent vergütet (keiner bei `befreitNach86`); Abs 2 gilt nicht. Sonst läuft die
+    Leihe über Vertragsstellen (`none`).
     @key p93/abs7 -/
-def leihgebuehrErsatz (vertragsstelleVerfuegbar : Bool) (leihgebuehr : Nat) : Option Nat :=
-  if vertragsstelleVerfuegbar then none else some (leihgebuehr - leihgebuehr * prozentBehelf / 100)
+def leihgebuehrErsatz (vertragsstelleVerfuegbar befreitNach86 : Bool) (leihgebuehr : Nat) : Option Nat :=
+  if vertragsstelleVerfuegbar then none else some (dauerbedarf leihgebuehr befreitNach86).kasse
 
 theorem gsvg_leihe :
-    leihgebuehrErsatz false 10000 = some 8000 ∧ leihgebuehrErsatz true 10000 = none := by decide
+    leihgebuehrErsatz false false 10000 = some 8000 ∧ leihgebuehrErsatz true false 10000 = none ∧
+    leihgebuehrErsatz false true 10000 = some 10000 := by decide
 
 /-- § 93 Abs 8 mit Satzung § 8 Abs 3: Die SVS übernimmt Instandsetzungskosten höchstens bis zu zwei Dritteln dessen, was ihr
     die Neuanschaffung kosten würde, und nur, wenn die Instandsetzung zweckentsprechend ist. Der Betrag ist eine Obergrenze.

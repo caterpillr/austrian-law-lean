@@ -1,4 +1,34 @@
-{"modul": "AustrianLawLean/Alltagsfristen/UG.lean",
- "ab_wann": {"bekanntgabe": "Bekanntgabe des Ergebnisses"},
- "zeilen": [{"summe": "2e8875d5bf", "id": "einsichtAufnahmeverfahren"}],
- "text": [{"summe": "ef8c8099da", "satz": "ug_universitaet_stichtage"}]}
+{
+ "modul": "AustrianLawLean/Alltagsfristen/UG.lean",
+ "ab_wann": {
+  "bekanntgabe": "Bekanntgabe des Ergebnisses"
+ },
+ "zeilen": [
+  {
+   "summe": "2e8875d5bf",
+   "id": "einsichtAufnahmeverfahren"
+  },
+  {
+   "summe": "e9c0b1a5f4",
+   "id": "pruefungAufhebung"
+  },
+  {
+   "summe": "a3e65a5ccd",
+   "id": "einsichtBeurteilung"
+  }
+ ],
+ "text": [
+  {
+   "summe": "ef8c8099da",
+   "satz": "ug_universitaet_stichtage"
+  },
+  {
+   "summe": "7d01e87279",
+   "satz": "ug_studienbeitrag_stichtage"
+  },
+  {
+   "summe": "b9afa4df15",
+   "satz": "ug_praktikum_zwei_wochen"
+  }
+ ]
+}

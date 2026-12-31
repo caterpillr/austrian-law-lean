@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "20003339",
+  "indizes": [
+    "25/04 Sonstiges Strafprozess, Strafvollzug"
+  ],
+  "normen": [
+    {
+      "kurz": "EU-JZG",
+      "gesetzesnummer": "20003339",
+      "art": "§",
+      "nummer": "139",
+      "dokumentnummer": "NOR40166639",
+      "hash": "sha256:3de5b8764ed4abb69918c435b6b58929f1bdc47c61d4ff00f1b7525884263c4f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-31",
+      "dateien": [
+        "AustrianLawLean/ARHG/Auslieferung.lean"
+      ]
+    }
+  ]
+}
