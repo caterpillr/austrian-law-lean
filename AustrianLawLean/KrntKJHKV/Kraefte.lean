@@ -32,10 +32,13 @@ ohne Datum und gelten nur für die Fassung in Kraft am 31. Dezember 2026.
 
 * **Berufserfahrung in § 3 Abs 6:** „ist zu berücksichtigen“ nennt keine Schwelle. Die drei Jahre gehen in die
   Wertung `kenntnisse` ein; das Modell zieht daraus kein `nein` (Lesart).
-* **Jahrestag bei Fristen (§ 4, § 5 Abs 3, § 16 Abs 6):** „innerhalb von drei Jahren ab Aufnahme“ endet am Tag vor dem
-  Jahrestag. Am Jahrestag selbst und in den drei Tagen danach antwortet die Funktion `offen`, weil das Gesetz über
-  Wochenenden und Feiertage nichts sagt (Verschiebung nicht modelliert).
-* **Einheiten:** die Einheiten nach Anrechnung (§ 4 Abs 4) sind die Eingabe; das Modell rechnet die Anrechnung nicht.
+* **Jahrestag bei Fristen (§ 4, § 5 Abs 3, § 16 Abs 6):** vor dem Jahrestag läuft die Frist. Am Jahrestag und in den drei
+  Tagen danach antwortet die Funktion `offen`: ob die Frist mit dem Jahrestag oder am Tag davor endet (§ 902 ABGB, nicht
+  nachgelesen), und die Verschiebung auf Wochenende oder Feiertag sind nicht modelliert.
+* **Übergang (§ 17 Abs 6 und 7):** wer vor dem 1. Juli 2025 begonnen hat, fällt unter die Übergangsregeln (Ausnahme,
+  eigene Fristen 2027 und 2028). Die Funktionen geben dafür `offen`, ohne Rechnung.
+* **Einheiten:** die Einheiten nach Anrechnung (§ 4 Abs 4) sind die Eingabe, und zwar die innerhalb der Frist besuchten; ein
+  nachgeholter Lehrgang nach Fristablauf ist in der Eingabe nicht zu zählen. Das Modell rechnet die Anrechnung nicht.
 * **Strafregister in Abständen von vier Jahren (§ 2 Abs 6):** fällig am Jahrestag (Lesart).
 * **Drittel (§ 6 Abs 4, § 7 Abs 2, § 8 Abs 2, § 13 Abs 2):** die Grenze wird in ganzen Hundertstel VZÄ gerechnet, ohne Rundung.
 
@@ -55,7 +58,7 @@ Ausbildung), § 16 Abs 6 und 7 (sonstige Kräfte: Einführung und jährlicher Na
 * § 6 Abs 2 und 3, § 7 Abs 1, § 8 Abs 1, § 9 (Einrichtungen der ambulant-mobilen Betreuung: zwei Jahre Erfahrung, Reflexion), § 10 (Kinderschutzzentren), § 11 (Schulsozialarbeit), § 12 Abs 1, 2 und 4 (Psychotherapie-Frist: drei und zehn Jahre, Ausnahmen aus wichtigen Gründen), § 13 Abs 1 (vier Jahre für Fachkräfte mit besonderen Kenntnissen).
 * § 14 Abs 2 bis 3 (Psychotherapie in Ausbildung).
 * § 16 Abs 2 (Tätigkeiten ohne Fachausbildung, Aufzählung mit „insbesondere“: Katalog, Beispiele), Abs 4 und 5.
-* § 17 (Übergangsbestimmungen, ergänzend gelesen): Personen, die im Zeitpunkt des Inkrafttretens eingesetzt waren, sind nach Abs 6 von § 4, § 5 Abs 3 und § 16 Abs 6 ausgenommen. Die Funktionen nehmen das als Eingabe `uebergang` auf und geben dann `offen`; Abs 7 (Fristen 1. Juli 2027 und 2028) ist nicht gerechnet.
+* § 17 (Übergangsbestimmungen, ergänzend gelesen): Abs 1 bis 3 (Personen, die bei Inkrafttreten als Fachkraft, fachliche Leitung oder Stellvertretung eingesetzt waren, bleiben es; Ausnahme von § 10 Abs 1 Satz 2, § 11 Satz 2, § 12 Abs 4) werden nicht gerechnet: die Eingaben `istFachkraft` und `stellvertretung` müssen sie schon enthalten. Abs 4 und 5 (Nachweise, ärztliches Zeugnis) nicht gerechnet. Abs 6 nimmt Personen aus § 4, § 5 Abs 3 und § 16 Abs 6 aus; die Funktionen nehmen das als Eingabe `uebergang` auf und, für Beginn vor dem 1. Juli 2025, als `offen` (`uebergangsfall`). Abs 7 (Fristen 1. Juli 2027 und 2028) ist nicht gerechnet.
 * § 5 Abs 1 (fachliche Leitung: fünf Jahre Erfahrung „zu berücksichtigen“, Voraussetzungen nach § 15 Abs 2 K-KJHG).
 
 Keine Rechtsauskunft. Die Funktionen rechnen nach den Eingaben; wo der Text nichts sagt oder eine Eingabe fehlt,
@@ -131,8 +134,9 @@ def umfangErreicht (ects praxisECTS stunden praxisStunden : Nat) : Option Bool :
 /-- § 3 Abs 1 in Verbindung mit Abs 2 bis 5: Fachkraft nach der allgemeinen Ausbildung. Die Richtung muss zu Abs 4
     gehören (Abs 5 schließt Elementar- und Hortpädagogik aus, daher `nein`). Bei Z 4 entscheidet der Umfang
     (`umfang`, siehe `umfangErreicht`); fehlt er, ist es `offen`. Master (Abs 3) gilt nur mit nachgewiesenen
-    Kenntnissen der beruflichen Handlungskompetenz (Wertung `masterKenntnisse`). Die Sonderregeln der §§ 5 bis 13
-    stehen in eigenen Funktionen. -/
+    Kenntnissen der beruflichen Handlungskompetenz (Wertung `masterKenntnisse`). Die Sonderregeln der §§ 8 bis 12 (etwa
+    Schulsozialarbeit, Kinderschutz, Elementarpädagogik in § 8 Abs 1) sind nicht gerechnet. Nur österreichische
+    Abschlüsse: für ausländische gilt § 3 Abs 1 Satz 2 mit §§ 15 und 17 und ist nicht modelliert. -/
 def allgemeineAusbildung (niveau : Niveau) (r : Richtung) (istMaster : Bool)
     (umfang : Option Bool) (masterKenntnisse : Wertung) : Wertung :=
   if istAusbildungsrichtung r = false then .nein
@@ -189,7 +193,7 @@ inductive Pflicht where
 
 /-- Pflicht mit Frist: `benoetigt` Einheiten von zumindest 50 Minuten innerhalb von `jahre` Jahren ab `beginn`
     (§ 4 Abs 1 und 3, § 5 Abs 3, § 16 Abs 6). `einheiten` sind die Einheiten nach Anrechnung (§ 4 Abs 4).
-    Erfüllt ist sie, sobald die Einheiten reichen. `uebergang`: die Person ist nach § 17 Abs 6 ausgenommen oder
+    `einheiten` sind die innerhalb der Frist besuchten Einheiten. Erfüllt ist sie, sobald die Einheiten reichen. `uebergang`: die Person ist nach § 17 Abs 6 ausgenommen oder
     fällt unter Abs 7; das Modell rechnet das nicht, daher `offen`. Vor dem Jahrestag läuft die Frist; am Jahrestag
     und in den drei Tagen danach ist das Ende offen (Wochenende, Feiertag: nicht modelliert); danach ist sie versäumt. -/
 def fristPflicht (pflichtig uebergang : Bool) (jahre : Nat) (beginn stichtag : Datum)
@@ -203,31 +207,34 @@ def fristPflicht (pflichtig uebergang : Bool) (jahre : Nat) (beginn stichtag : D
     else if Datum.lt (Datum.plusTage ende 3) stichtag then .versaeumt
     else .offen
 
+/-- § 17 Abs 6 und 7: Beginn vor dem 1. Juli 2025 (Übergangsfälle; Ausnahme oder Sonderfristen, nicht gerechnet). -/
+def uebergangsfall (beginn : Datum) : Bool := Datum.lt beginn ⟨2025, 7, 1⟩
+
 /-- § 4 Abs 1: Einführungslehrgang von 100 Einheiten innerhalb von drei Jahren, für Fachkräfte ohne Berufserfahrung
     im Bereich der Kinder- und Jugendhilfe (`ohneErfahrung`). Der Übergang (§ 17 Abs 6) ist eine Eingabe. Vor dem
     1. Juli 2024 (§ 18 Abs 2) `offen`. -/
 def einfuehrungslehrgang (ohneErfahrung uebergang : Bool) (aufnahme stichtag : Datum) (einheiten : Nat) : Pflicht :=
   if inKraft2024 stichtag = false then .offen
-  else fristPflicht ohneErfahrung uebergang 3 aufnahme stichtag 100 einheiten
+  else fristPflicht ohneErfahrung (uebergang || uebergangsfall aufnahme) 3 aufnahme stichtag 100 einheiten
 
 /-- § 4 Abs 3: Selbsterfahrung von 50 Einheiten bei einer eingetragenen Psychotherapeutin oder einem eingetragenen
     Psychotherapeuten innerhalb von drei Jahren. Dieselben Lesarten und derselbe Stichtag wie bei Abs 1. -/
 def selbsterfahrung (ohneErfahrung uebergang : Bool) (aufnahme stichtag : Datum) (einheiten : Nat) : Pflicht :=
   if inKraft2024 stichtag = false then .offen
-  else fristPflicht ohneErfahrung uebergang 3 aufnahme stichtag 50 einheiten
+  else fristPflicht ohneErfahrung (uebergang || uebergangsfall aufnahme) 3 aufnahme stichtag 50 einheiten
 
 /-- § 5 Abs 3: Fachkräfte der fachlichen Leitung (`leitung`) haben innerhalb von drei Jahren ab Betrauung einen
     Leitungslehrgang von 100 Einheiten zu besuchen. Vor dem 1. Juli 2024 (§ 18 Abs 2) `offen`. -/
 def leitungslehrgang (leitung uebergang : Bool) (betrauung stichtag : Datum) (einheiten : Nat) : Pflicht :=
   if inKraft2024 stichtag = false then .offen
-  else fristPflicht leitung uebergang 3 betrauung stichtag 100 einheiten
+  else fristPflicht leitung (uebergang || uebergangsfall betrauung) 3 betrauung stichtag 100 einheiten
 
 /-- § 16 Abs 6: sonstige Kräfte ohne Berufserfahrung oder ehrenamtliche Erfahrung, die regelmäßig mit Minderjährigen
     in Kontakt kommen, brauchen innerhalb von zwei Jahren nach Beginn eine Einführung von 16 Einheiten. Vor dem
     1. Juli 2024 (§ 18 Abs 2) `offen`. -/
 def einfuehrungSonstige (ohneErfahrung kontakt uebergang : Bool) (beginn stichtag : Datum) (einheiten : Nat) : Pflicht :=
   if inKraft2024 stichtag = false then .offen
-  else fristPflicht (ohneErfahrung && kontakt) uebergang 2 beginn stichtag 16 einheiten
+  else fristPflicht (ohneErfahrung && kontakt) (uebergang || uebergangsfall beginn) 2 beginn stichtag 16 einheiten
 
 /-- § 5 Abs 2: die Stellvertretung der fachlichen Leitung muss die Voraussetzungen des § 3 erfüllen (Wertung
     `fachkraft`) und über „zumindest zweijährige Berufserfahrung“ verfügen (24 Monate, notwendig: sonst `nein`). -/
@@ -314,20 +321,22 @@ example : jahresNachweisOk true 3 = false := by decide
 example : jahresNachweisOk true 4 = true := by decide
 example : jahresNachweisOk false 0 = true := by decide
 
--- Fristbeispiel: Aufnahme am 31. Januar 2024. Das Ende ist der 31. Januar 2027. Am 30. Januar 2027 läuft die Frist,
--- am 31. Januar und bis zum 3. Februar 2027 ist das Ende offen, am 4. Februar 2027 ist sie versäumt.
-example : einfuehrungslehrgang true false ⟨2024, 1, 31⟩ ⟨2027, 1, 30⟩ 40 = .fristLaeuft := by decide
-example : einfuehrungslehrgang true false ⟨2024, 1, 31⟩ ⟨2027, 1, 31⟩ 40 = .offen := by decide
-example : einfuehrungslehrgang true false ⟨2024, 1, 31⟩ ⟨2027, 2, 3⟩ 40 = .offen := by decide
-example : einfuehrungslehrgang true false ⟨2024, 1, 31⟩ ⟨2027, 2, 4⟩ 40 = .versaeumt := by decide
-example : einfuehrungslehrgang true false ⟨2024, 1, 31⟩ ⟨2027, 2, 4⟩ 100 = .erfuellt := by decide
-example : einfuehrungslehrgang false false ⟨2024, 1, 31⟩ ⟨2027, 2, 4⟩ 0 = .nichtPflichtig := by decide
-example : einfuehrungslehrgang true true ⟨2024, 1, 31⟩ ⟨2026, 1, 1⟩ 0 = .offen := by decide
+-- Fristbeispiel: Aufnahme am 31. August 2025 (kein Übergangsfall). Das Ende ist der 31. August 2028. Am 30. August 2028
+-- läuft die Frist, am 31. August und bis zum 3. September 2028 ist das Ende offen, am 4. September 2028 ist sie versäumt.
+-- Übergangsfall: Aufnahme am 31. Januar 2024 ergibt `offen`, auch wenn die Dreijahresfrist schon abgelaufen ist.
+example : einfuehrungslehrgang true false ⟨2024, 1, 31⟩ ⟨2026, 1, 31⟩ 0 = .offen := by decide
+example : einfuehrungslehrgang true false ⟨2025, 8, 31⟩ ⟨2028, 8, 30⟩ 40 = .fristLaeuft := by decide
+example : einfuehrungslehrgang true false ⟨2025, 8, 31⟩ ⟨2028, 8, 31⟩ 40 = .offen := by decide
+example : einfuehrungslehrgang true false ⟨2025, 8, 31⟩ ⟨2028, 9, 3⟩ 40 = .offen := by decide
+example : einfuehrungslehrgang true false ⟨2025, 8, 31⟩ ⟨2028, 9, 4⟩ 40 = .versaeumt := by decide
+example : einfuehrungslehrgang true false ⟨2025, 8, 31⟩ ⟨2028, 9, 4⟩ 100 = .erfuellt := by decide
+example : einfuehrungslehrgang false false ⟨2025, 8, 31⟩ ⟨2028, 9, 4⟩ 0 = .nichtPflichtig := by decide
+example : einfuehrungslehrgang true true ⟨2025, 8, 31⟩ ⟨2026, 1, 1⟩ 0 = .offen := by decide
 example : einfuehrungslehrgang true false ⟨2024, 1, 31⟩ ⟨2024, 6, 30⟩ 0 = .offen := by decide
 example : leitungslehrgang true false ⟨2025, 1, 1⟩ ⟨2025, 6, 1⟩ 100 = .erfuellt := by decide
 example : einfuehrungSonstige true true false ⟨2025, 1, 1⟩ ⟨2025, 6, 1⟩ 16 = .erfuellt := by decide
 example : einfuehrungSonstige true false false ⟨2025, 1, 1⟩ ⟨2025, 6, 1⟩ 0 = .nichtPflichtig := by decide
-example : einfuehrungSonstige true true false ⟨2025, 1, 1⟩ ⟨2026, 1, 1⟩ 4 = .fristLaeuft := by decide
+example : einfuehrungSonstige true true false ⟨2025, 8, 1⟩ ⟨2026, 1, 1⟩ 4 = .fristLaeuft := by decide
 
 example : nachweisAktuell ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ = true := by decide
 example : nachweisAktuell ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ = false := by decide
