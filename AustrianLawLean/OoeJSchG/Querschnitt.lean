@@ -35,14 +35,14 @@ Besitz und der Konsum von alkoholischen Getränken verboten. Jugendlichen ab dem
 16. Lebensjahr ist der Erwerb, der Besitz und der Konsum von gebrannten alkoholischen Getränken, auch
 in Form von Mischgetränken, verboten. […]
 (1a) Jugendlichen ist der Erwerb, der Besitz und der Konsum von Tabakerzeugnissen und verwandten
-Erzeugnissen […] und von tabakfreien Nikotinbeuteln verboten.
+Erzeugnissen […] und von tabakfreien Nikotinbeuteln verboten. […]
 (2) An Jugendliche dürfen keine Waren abgegeben werden, die sie im Sinn der Abs. 1 und 1a nicht
-erwerben, besitzen und konsumieren dürfen.
+erwerben, besitzen und konsumieren dürfen. […]
 (3) Ausgenommen vom Verbot gemäß Abs. 1 und 1a sind Jugendliche in Erfüllung der Aufgaben ihrer
-beruflichen Ausbildung oder Beschäftigung.
+beruflichen Ausbildung oder Beschäftigung. […]
 (4) Jugendlichen ist die missbräuchliche Verwendung von Drogen und Stoffen, die nicht unter das
 Suchtmittelgesetz fallen […], verboten.“
-Das doppelte „der der“ in Abs 1 steht so im RIS.
+Das doppelte „der der“ in Abs 1 steht so im RIS; ausgelassen sind auch die Anmerkungen des RIS.
 
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
