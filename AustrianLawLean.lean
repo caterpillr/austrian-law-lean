@@ -508,6 +508,7 @@ import AustrianLawLean.Alltagsfristen.SbgGSG
 import AustrianLawLean.Alltagsfristen.SbgHebV
 import AustrianLawLean.Alltagsfristen.SbgSchOAG
 import AustrianLawLean.Alltagsfristen.SchFG
+import AustrianLawLean.Alltagsfristen.SERG2027
 import AustrianLawLean.Alltagsfristen.SOHAG
 import AustrianLawLean.Alltagsfristen.StEG
 import AustrianLawLean.Alltagsfristen.StHebAG
@@ -956,11 +957,14 @@ import AustrianLawLean.Aufbewahrung.KTZG
 import AustrianLawLean.Aufbewahrung.MMHmG
 import AustrianLawLean.Aufbewahrung.MusThG
 import AustrianLawLean.Aufbewahrung.OoeLuftEG
+import AustrianLawLean.Aufbewahrung.SlbgTZG
 import AustrianLawLean.Aufbewahrung.StHSchG
 import AustrianLawLean.Aufbewahrung.StKBFG
 import AustrianLawLean.Aufbewahrung.StmkPSMG
+import AustrianLawLean.Aufbewahrung.TirTZG
 import AustrianLawLean.Aufbewahrung.Uebersicht
 import AustrianLawLean.Aufbewahrung.WHLKG
+import AustrianLawLean.Aufbewahrung.WrTZG
 import AustrianLawLean.AUG.Verfahren
 import AustrianLawLean.AuslBG.Punkte
 import AustrianLawLean.AuslBG.PunkteAllaussagen
@@ -1260,6 +1264,7 @@ import AustrianLawLean.Betraege.OoeWBVO
 import AustrianLawLean.Betraege.PatientenEntschaedigung
 import AustrianLawLean.Betraege.PHG
 import AustrianLawLean.Betraege.RPflG
+import AustrianLawLean.Betraege.SERG2027
 import AustrianLawLean.Betraege.StEG
 import AustrianLawLean.Betraege.TirSBBG
 import AustrianLawLean.Betraege.Uebersicht
@@ -3110,6 +3115,7 @@ import AustrianLawLean.Fragen.Sammlungen
 import AustrianLawLean.Fragen.SammlungenPflichten
 import AustrianLawLean.Fragen.Sanitaeter
 import AustrianLawLean.Fragen.Sanitaetsberufe
+import AustrianLawLean.Fragen.SanitaetsratWien
 import AustrianLawLean.Fragen.SbgBezuegeKollegialorgane
 import AustrianLawLean.Fragen.SbgGSG
 import AustrianLawLean.Fragen.SbgLandesbedienstete
@@ -3251,6 +3257,7 @@ import AustrianLawLean.Fragen.Tiertransport
 import AustrianLawLean.Fragen.Tierversuche
 import AustrianLawLean.Fragen.Tierzucht
 import AustrianLawLean.Fragen.TierzuchtHaltung
+import AustrianLawLean.Fragen.TierzuchtLaender
 import AustrianLawLean.Fragen.Tilgung
 import AustrianLawLean.Fragen.TimesharingDokument
 import AustrianLawLean.Fragen.TirBSFG
@@ -4866,11 +4873,14 @@ import AustrianLawLean.Meldepflichten.OoeSFG
 import AustrianLawLean.Meldepflichten.SanG
 import AustrianLawLean.Meldepflichten.SbgGSG
 import AustrianLawLean.Meldepflichten.SchFG
+import AustrianLawLean.Meldepflichten.SERG2027
 import AustrianLawLean.Meldepflichten.SlbgFiakerG
+import AustrianLawLean.Meldepflichten.SlbgTZG
 import AustrianLawLean.Meldepflichten.SlbgWettUG
 import AustrianLawLean.Meldepflichten.SOHAG
 import AustrianLawLean.Meldepflichten.StHebAG
 import AustrianLawLean.Meldepflichten.TirBSFG
+import AustrianLawLean.Meldepflichten.TirTZG
 import AustrianLawLean.Meldepflichten.Uebersicht
 import AustrianLawLean.Meldepflichten.VbgSFG
 import AustrianLawLean.Meldepflichten.VlbgPflSchG
@@ -4878,6 +4888,7 @@ import AustrianLawLean.Meldepflichten.VOEG
 import AustrianLawLean.Meldepflichten.WeinG
 import AustrianLawLean.Meldepflichten.WHLKG
 import AustrianLawLean.Meldepflichten.WrTBG
+import AustrianLawLean.Meldepflichten.WrTZG
 import AustrianLawLean.MilStG.Strafrahmen
 import AustrianLawLean.MinBestG.Ergaenzungssteuer
 import AustrianLawLean.MinStG.Agrardiesel
@@ -5711,6 +5722,11 @@ import AustrianLawLean.SbgPSMG.Verwendung
 import AustrianLawLean.SbgSBG.Zulassung
 import AustrianLawLean.SbgSchOAG.Schulsachaufwand
 import AustrianLawLean.SbgSchOAG.Sprengel
+import AustrianLawLean.SbgSERG.Abloesung
+import AustrianLawLean.SbgSERG.Aenderungen
+import AustrianLawLean.SbgSERG.Bestand
+import AustrianLawLean.SbgSERG.Nutzung
+import AustrianLawLean.SbgSERG.Verfahren
 import AustrianLawLean.SbgSG.Pflichten
 import AustrianLawLean.SbgSG.Sammlung
 import AustrianLawLean.SbgSHG.Ansprueche
@@ -5860,7 +5876,9 @@ import AustrianLawLean.SKAG.Gebuehren
 import AustrianLawLean.SKAG.Kostenbeitrag
 import AustrianLawLean.SKAG.Patient
 import AustrianLawLean.SlbgFiakerG.Unternehmen
+import AustrianLawLean.SlbgTZG.Besamung
 import AustrianLawLean.SlbgTZG.Strafen
+import AustrianLawLean.SlbgTZG.Verfahren
 import AustrianLawLean.SlbgWettUG.Bewilligung
 import AustrianLawLean.SlbgWettUG.Strafen
 import AustrianLawLean.SlbgWettUG.Wettkunden
@@ -6645,8 +6663,10 @@ import AustrianLawLean.THRG.Hoefe
 import AustrianLawLean.TiermehlG.Geltung
 import AustrianLawLean.TiermehlG.Strafen
 import AustrianLawLean.TiermehlG.Verfuetterung
+import AustrianLawLean.Tierzucht.Besamung
 import AustrianLawLean.Tierzucht.Halter
 import AustrianLawLean.Tierzucht.Strafrahmen
+import AustrianLawLean.Tierzucht.Verfahren
 import AustrianLawLean.Tierzucht.Vergleich
 import AustrianLawLean.TilgG.Anschluss
 import AustrianLawLean.TilgG.Auskunft
@@ -6772,7 +6792,9 @@ import AustrianLawLean.TirStrG.Enteignung
 import AustrianLawLean.TirStrG.Enteignungsverfahren
 import AustrianLawLean.TirStrG.Pflichten
 import AustrianLawLean.TirStrG.Strafen
+import AustrianLawLean.TirTZG.Besamung
 import AustrianLawLean.TirTZG.Strafen
+import AustrianLawLean.TirTZG.Verfahren
 import AustrianLawLean.TirVAG.Anmeldung
 import AustrianLawLean.TirVAG.Begriffe
 import AustrianLawLean.TirVAG.Betriebsanlage
@@ -7828,6 +7850,7 @@ import AustrianLawLean.WrLBG.Bestattung
 import AustrianLawLean.WrLBG.Obduktion
 import AustrianLawLean.WrLBG.Totenbeschau
 import AustrianLawLean.WrLBG.Urne
+import AustrianLawLean.WrLSRG.Landessanitaetsrat
 import AustrianLawLean.WrNSchG.Campieren
 import AustrianLawLean.WrParkG.Parkometer
 import AustrianLawLean.WrProstG.Betrieb
@@ -7850,7 +7873,9 @@ import AustrianLawLean.WrTHG.Pflichthunde
 import AustrianLawLean.WrTHG.Pruefung
 import AustrianLawLean.WrTHG.Sachkunde
 import AustrianLawLean.WrTHG.Strafen
+import AustrianLawLean.WrTZG.Besamung
 import AustrianLawLean.WrTZG.Strafen
+import AustrianLawLean.WrTZG.Verfahren
 import AustrianLawLean.WrVbegG.Antrag
 import AustrianLawLean.WrVbegG.Volksbegehren
 import AustrianLawLean.WrVG.Anmeldung
