@@ -21,22 +21,20 @@ Fassung (RIS, Abruf 31. Dezember 2026):
 * 2012 bis 2015 (`LSB40013842`): nach Dienstalter und Dienstklasse gestaffelt (200, 216, 240 Stunden): nicht modelliert, `none`.
 * § 74 Abs 3 und 5 (Eintrittsjahr, Rundung auf ganze Stunden): gelesen in den Fassungen 1. Dezember 2025 (`LSB40030039`) und 1. Jänner
   2026 (`LSB40030047`); wortgleich. Bis 30. November 2025 (`LSB40017894`) enthielt Abs 3 einen zweiten Satz: „Hat das Dienstverhältnis
-  in diesem Kalenderjahr ununterbrochen sechs Monate gedauert, gebührt der volle Erholungsurlaub.“ Vor 1. Dezember 2025 gibt das Modell
-  für Eintritte keine Aussage.
+  in diesem Kalenderjahr ununterbrochen sechs Monate gedauert, gebührt der volle Erholungsurlaub.“
 * § 219 Abs 4 Satz 2 (Übergang): Ein am Tag der Kundmachung bereits erworbener Anspruch von 216 bzw. 240 Stunden „bleibt jedenfalls gewahrt“.
   Das Modell kennt diesen Erwerb nicht; `stunden` mit `altanspruch = true` antwortet `none`.
-* § 221 Abs 7 Satz 2 (Übergang zur Fassung ab 1. Jänner 2016): „Bediensteten, die bis zum 1. Jänner 2016 bereits Urlaubsansprüche
+* § 221 Abs 7 Satz 2 (`LSB40026314`, Übergang zur Fassung ab 1. Jänner 2016): „Bediensteten, die bis zum 1. Jänner 2016 bereits Urlaubsansprüche
   nach § 74 in der bis dahin geltenden Fassung erworben haben, bleibt das erhöhte Urlaubsausmaß auch nach dem Inkrafttreten des § 74
   Abs 2 in der Fassung des Gesetzes LGBl Nr 116/2015 gewahrt.“ Auch dieser Fall ist `altanspruch = true`.
 * § 79 Abs 1 (Verfall) in der Fassung seit 1. September 2012 (`LSB40013847`), unverändert; keine frühere Fassung.
 
 ## Geltungsbeginn
 
-Die Rundung nach § 74 Abs 5 mit `Rundung.jeMonat` kann bei zwölf Monaten mehr ergeben als das Jahresausmaß (200 Stunden: 204); das
-ist eine Folge dieser Lesart, kein Befund zum Gesetz.
-
 Welche Stunden gelten, entscheidet das Kalenderjahr, für das der Urlaub gilt. Für 2026 und später gilt die Fassung mit 220 Stunden
 im Zwischenjahr; für 2016 bis 2025 die ohne. Vor 2016 antwortet das Modell `none`.
+`eintrittsStunden` hat kein Datum: Es setzt ein Dienstverhältnis voraus, das ab dem 1. Dezember 2025 begründet wird (§ 74 Abs 3 in den
+gelesenen Fassungen); für frühere Eintritte ist das Ergebnis nicht verlässlich.
 
 ## Lesarten
 
@@ -44,9 +42,27 @@ im Zwischenjahr; für 2016 bis 2025 die ohne. Vor 2016 antwortet das Modell `non
   den 28. Februar; beide Fälle liegen vor dem 1. Juli und sind gleich zu behandeln.
 * **Rundung (§ 74 Abs 5):** „Ergeben sich bei der Ermittlung … Teile von Stunden, sind diese … aufzurunden.“ Der Text sagt nicht, ob der
   Gesamtbetrag oder jeder Monatsteil zu runden ist. Das Modell führt beide Lesarten (`Rundung.gesamt` und `Rundung.jeMonat`); die
-  Lesart ist nicht entschieden und wird beim Aufruf gewählt.
+  Lesart ist nicht entschieden und wird beim Aufruf gewählt. `Rundung.jeMonat` kann bei zwölf Monaten mehr ergeben als das
+  Jahresausmaß (200 Stunden: 204); das ist eine Folge dieser Lesart, kein Befund zum Gesetz.
 * **Verfall (§ 79 Abs 1):** Der Verfall tritt mit dem Ablauf des 31. Dezember des Folgejahres ein; am 31. Dezember selbst ist der
   Anspruch noch da.
+
+## Spannungen
+
+### Verfall des Urlaubs der Magistratsbediensteten auch ohne Aufforderung durch den Dienstgeber
+**Art:** Unionsrecht
+
+**Wortlaut:** § 79 Abs 1 MBG: „Der Anspruch auf Erholungsurlaub verfällt, wenn die oder der Bedienstete den Erholungsurlaub nicht bis
+zum 31. Dezember des dem Urlaubsjahr folgenden Kalenderjahres verbraucht hat.“ (`LSB40013847`)
+
+**Rechtsprechung:** EuGH 6. November 2018, C-684/16 (Max-Planck-Gesellschaft), ECLI:EU:C:2018:874: Art. 7 RL 2003/88 und
+Art. 31 Abs. 2 der Charta stehen einer Regelung entgegen, nach der der Anspruch ohne Antrag automatisch erlischt, ohne dass
+geprüft wird, ob der Arbeitgeber den Arbeitnehmer durch angemessene Aufklärung tatsächlich in die Lage versetzt hat, den
+Urlaub zu nehmen.
+
+**Modell:** Für den Mindesturlaub von vier Wochen steht der Verfall nur fest, wenn der Dienstgeber zum Verbrauch aufgefordert und
+auf den Verfall hingewiesen hat (`hingewirkt = .ja`), sonst `offen` (`sbgmbg_verfall_ohne_aufforderung`). Der darüber
+hinausgehende Teil verfällt nach dem Wortlaut.
 
 ## Befunde
 
@@ -55,7 +71,8 @@ im Zwischenjahr; für 2016 bis 2025 die ohne. Vor 2016 antwortet das Modell `non
 * **Die Rundung ändert das Ergebnis** (`eintritt_rundung_beispiel`): Bei 200 Stunden Jahresausmaß und drei Monaten ergeben sich nach
   Gesamtrundung 50, nach Monatsrundung 51 Stunden. Der Text entscheidet das nicht.
 * **Bis zum Jahresende des Folgejahres verfällt nichts** (`verfall_vor_frist`): Abs 2 bis 4 können den Verfall nur hinausschieben, nie
-  vorziehen. Ob der Verfall nach dem 31. Dezember eintritt, hängt an der Hemmung; ohne deren Ausschluss antwortet das Modell `offen`.
+  vorziehen. Ob der Verfall nach dem 31. Dezember eintritt, hängt an der Hemmung und beim Mindesturlaub am Hinwirken des Dienstgebers
+  (siehe Spannungen); steht eines davon nicht fest, antwortet das Modell `offen`.
 
 ## Rechtsprechung
 
@@ -67,6 +84,10 @@ Erholungsurlaub` (Landesverwaltungsgericht, Rechtssätze). Keine Entscheidung zu
 * § 74 Abs 1 (Anspruch in jedem Kalenderjahr): Rahmen ohne Zahl; die Rechtsfolge steckt in Abs 2.
 * § 74 Abs 4 (Karenz, Außerdienststellung, ungerechtfertigte Abwesenheit kürzen das Kalenderjahr): eigener Baustein, die Zeiten sind Eingaben.
 * § 74 Abs 6 (verlängerter Dienstplan) und § 75 (Behinderung): eigene Zuschläge, nicht hier.
+* § 76 (Änderung des Ausmaßes, etwa bei herabgesetzter Wochendienstzeit) und § 91 Abs 7 (in Kalenderjahren, in denen die Freistellung
+  einer Rahmenzeit verbraucht wird, Urlaub nur entsprechend der Dienstleistungszeit).
+* § 77 (Beamtinnen und Beamte: ein unmittelbar vorangegangenes Vertragsbedienstetenverhältnis zur Stadt wird im ersten Kalenderjahr
+  vorangesetzt und ändert die Rechnung nach § 74 Abs 3, die `eintrittsStunden` dann nicht abbildet).
 * § 74 Abs 7 (Verbrauch tage- oder halbtageweise): keine Rechenregel über Stunden hinaus.
 * § 79 Abs 2 bis 4 (Hemmung durch Dienst, Krankheit, Beschäftigungsverbot, Karenz; ein Jahr nach längerer Verhinderung): als Eingabe
   `hemmungAusgeschlossen`, nicht gerechnet.
@@ -123,14 +144,20 @@ def monateImEintrittsjahr (beginn : Datum) : Nat := 13 - beginn.monat
 
 /-- Der Verfall nach § 79 Abs 1 am Tag `d` für den Urlaub des Jahres `urlaubsjahr`. Ergebnis `nein`: bis zum 31. Dezember des
 Folgejahres ist der Anspruch nicht verfallen (auch am 31. Dezember selbst). Danach `ja`, wenn keine Hemmung nach § 79 Abs 2 bis 4
-in Betracht kommt (Eingabe `hemmungAusgeschlossen`); sonst `offen`.
+in Betracht kommt (Eingabe `hemmungAusgeschlossen`); sonst `offen`. Mit EuGH C-684/16: gehört der Teil zu den ersten vier Wochen
+(`mindesturlaub`), braucht `ja` zusätzlich, dass der Dienstgeber zum Verbrauch aufgefordert und auf den Verfall hingewiesen hat
+(`hingewirkt = .ja`), sonst `offen`.
 @key 20000806/p79/abs1
 @nicht-modelliert 20000806/p79/abs2: Hemmung durch Dienst, Krankheit, Unfall, Beschäftigungsverbot; als Eingabe, nicht gerechnet.
 @nicht-modelliert 20000806/p79/abs3: Karenz nach dem MSchG oder VKG, achtzehn Monate; eigener Baustein.
 @nicht-modelliert 20000806/p79/abs4: Verhinderung über längere Zeit, ein Jahr nach Ende; eigener Baustein. -/
-def verfallen (urlaubsjahr : Nat) (d : Datum) (hemmungAusgeschlossen : Bool) : Wertung :=
+def verfallen (urlaubsjahr : Nat) (d : Datum) (hemmungAusgeschlossen mindesturlaub : Bool) (hingewirkt : Wertung) : Wertung :=
   if Datum.le d ⟨urlaubsjahr + 1, 12, 31⟩ then .nein
-  else if hemmungAusgeschlossen then .ja else .offen
+  else if !hemmungAusgeschlossen then .offen
+  else if !mindesturlaub then .ja
+  else match hingewirkt with
+    | .ja => .ja
+    | _ => .offen
 
 /-! ## Beispiele und Sätze -/
 
@@ -153,6 +180,9 @@ theorem zwischenjahr_vor_2026 (geb : Datum) (jahr : Nat) (h16 : 2016 ≤ jahr) (
   repeat' split
   all_goals first | rfl | omega | simp_all
 
+example : stundenNeu ⟨1982, 9, 15⟩ 2025 = some 200 :=
+  zwischenjahr_vor_2026 _ _ (by decide) (by decide) (by decide) (by decide)
+
 /-- Ab dem Folgejahr des 43. Geburtstags beträgt das Ausmaß 240 Stunden, in jeder Fassung ab 2016.
 @key 20000806/p74/abs2 -/
 theorem folgejahr_240 (geb : Datum) (jahr : Nat) (h16 : 2016 ≤ jahr) (hj : (Datum.geburtstag geb 43).jahr < jahr) :
@@ -160,6 +190,9 @@ theorem folgejahr_240 (geb : Datum) (jahr : Nat) (h16 : 2016 ≤ jahr) (hj : (Da
   unfold stundenNeu
   repeat' split
   all_goals first | rfl | omega | simp_all
+
+example : stundenNeu ⟨1983, 9, 15⟩ 2027 = some 240 :=
+  folgejahr_240 _ _ (by decide) (by decide)
 
 /-- Rundung: bei 200 Stunden und drei Monaten ergibt die Gesamtrundung 50, die Monatsrundung 51 Stunden. Der Text entscheidet das nicht.
 @key 20000806/p74/abs5 -/
@@ -170,18 +203,28 @@ theorem eintritt_rundung_beispiel :
 theorem sbgmbg_monate_beispiele :
     monateImEintrittsjahr ⟨2026, 12, 1⟩ = 1 ∧ monateImEintrittsjahr ⟨2026, 1, 1⟩ = 12 := by decide
 
-/-- Vor dem Jahresende des Folgejahres verfällt nichts: `nein`, unabhängig von der Hemmung.
+/-- Vor dem Jahresende des Folgejahres verfällt nichts: `nein`, unabhängig von Hemmung und Hinwirken.
 @key 20000806/p79/abs1 -/
-theorem verfall_vor_frist (j : Nat) (d : Datum) (h : Datum.le d ⟨j + 1, 12, 31⟩ = true) (hem : Bool) :
-    verfallen j d hem = .nein := by
+theorem verfall_vor_frist (j : Nat) (d : Datum) (h : Datum.le d ⟨j + 1, 12, 31⟩ = true) (hem mind : Bool) (hin : Wertung) :
+    verfallen j d hem mind hin = .nein := by
   unfold verfallen
   simp [h]
 
-/-- Nicht-Leerheit: Urlaub 2026 verfällt am 1. Jänner 2028, wenn keine Hemmung im Raum steht (`ja`); ohne den Ausschluss der Hemmung
-bleibt es `offen`; am 31. Dezember 2027 ist er noch da (`nein`).
+example : verfallen 2026 ⟨2027, 6, 1⟩ false true .nein = .nein :=
+  verfall_vor_frist _ _ (by decide) _ _ _
+
+/-- Nicht-Leerheit: Urlaub 2026 verfällt am 1. Jänner 2028, wenn keine Hemmung im Raum steht und der Dienstgeber hingewirkt hat
+(`ja`); ohne den Ausschluss der Hemmung bleibt es `offen`; am 31. Dezember 2027 ist er noch da (`nein`).
 @key 20000806/p79/abs1 -/
 theorem sbgmbg_verfall_beispiele :
-    verfallen 2026 ⟨2027, 12, 31⟩ true = .nein ∧ verfallen 2026 ⟨2028, 1, 1⟩ true = .ja ∧
-    verfallen 2026 ⟨2028, 1, 1⟩ false = .offen := by decide
+    verfallen 2026 ⟨2027, 12, 31⟩ true true .ja = .nein ∧ verfallen 2026 ⟨2028, 1, 1⟩ true true .ja = .ja ∧
+    verfallen 2026 ⟨2028, 1, 1⟩ false true .ja = .offen := by decide
+
+/-- § 79 Abs 1 mit EuGH C-684/16: Ohne feststehende Aufforderung bleibt der Verfall des Mindesturlaubs offen; der Teil über vier
+Wochen verfällt nach dem Wortlaut.
+@key 20000806/p79/abs1 -/
+theorem sbgmbg_verfall_ohne_aufforderung :
+    verfallen 2026 ⟨2028, 1, 1⟩ true true .nein = .offen ∧ verfallen 2026 ⟨2028, 1, 1⟩ true true .offen = .offen ∧
+    verfallen 2026 ⟨2028, 1, 1⟩ true false .nein = .ja := by decide
 
 end AustrianLawLean.SbgMBG.Urlaub
