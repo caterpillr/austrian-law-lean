@@ -88,9 +88,7 @@ Im abgefragten VwGH-Bestand zu HDG 2014 gibt es keine Entscheidung zur Höhe der
 * @nicht-modelliert 20008766/p77/abs6: Erlöschen der Vollstreckbarkeit mit dem Tod
 * @nicht-modelliert 20008766/p80/abs1: Aufzählung der Disziplinarstrafen
 * @nicht-modelliert 20008766/p80/abs2/satz1: sinngemäße Anwendung der §§ 47 bis 50 mit Maßgaben (in `geldbussenSatz` und `ausgangsHoechstTage` abgebildet)
-* @nicht-modelliert 20008766/p80/abs2/z2: Zusatzfolgen der Unfähigkeit zur Beförderung und der Degradierung
 * @nicht-modelliert 20008766/p80/abs2/z3: Maßgaben zur Ersatzgeldstrafe
-* @nicht-modelliert 20008766/p80/abs3-8: Disziplinarhaft und Disziplinararrest
 * **§ 47 Abs 2 und 3 HDG:** Zusammensetzung der Bemessungsgrundlage (Teilmonate, Präsenzdienst ohne Bezüge, Rückgriff auf den letzten
   Monat). Eingabe, nicht gerechnet.
 * **§ 47 Abs 3a HDG:** erhöhte Grundvergütung nach § 5 Abs 1 Z 2 HGG 2001 gehört zur Bemessungsgrundlage; Eingabe.
@@ -98,8 +96,8 @@ Im abgefragten VwGH-Bestand zu HDG 2014 gibt es keine Entscheidung zur Höhe der
 * **§ 48 Abs 2 Satz 3 bis 5 HDG:** tägliches Ausmaß des Ausganges, Mindestausgang von einer Stunde, Vollstreckung an dienstfreien Tagen.
 * **§ 48 Abs 3 HDG:** Verschärfung des vollen Entzuges (Unterkunftsbereich, Dienstleistung bis zwei Stunden täglich).
 * **§ 48 Abs 4 und 5 HDG:** Ausgehverbote während der Vollstreckung, Anwesenheitskontrolle, Aufschub bei unbilliger Härte.
-* **§ 49 HDG** (Unfähigkeit zur Beförderung, Degradierung), **§ 50 HDG** (Ersatzgeldstrafe), **§ 52 HDG** (Bemessungsgrundlage für
-  Soldaten außerhalb des Grundwehrdienstes; § 52 Abs 1 begrenzt auch ihre Geldbuße mit 15 vH), **§ 83 HDG** (Sonderbestimmungen für besondere Dienstleistungen): nicht modelliert.
+* **§§ 49, 50, 52 und 80 Abs 3 bis 8 HDG** (Beförderungssperre, Ersatzgeldstrafe, Strafen der übrigen Soldaten, Haft und Arrest):
+  in `HDG.Disziplinarstrafen`. **§ 83 HDG** (Sonderbestimmungen für besondere Dienstleistungen): nicht modelliert.
 * **Vorfassung des § 47 Abs 1 vor dem 1. August 2021:** nicht gelesen; `offen`.
 
 ## Fassung und Rechnung
