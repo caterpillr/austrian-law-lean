@@ -72,14 +72,14 @@ theorem frage_frauenanteil :
 
 open UG.Forschung in
 /-- **Frage:** Darf das Rektorat einer öffentlichen Universität in Österreich mein Drittmittelprojekt ohne besonderen Grund verbieten?
-    **Antwort:** Nein. Untersagen darf es nur, wenn das Vorhaben Arbeitspflichten, Aufgaben Ihrer Organisationseinheit oder Rechte anderer beeinträchtigt oder wenn bei Auftragsforschung keine Vereinbarung über den vollen Kostenersatz vorliegt. Bei Forschungsförderung verlangt das Gesetz keinen Kostenersatz. Ob es bei einem solchen Grund untersagen muss, ist offen. Melden müssen Sie das Vorhaben dem Rektorat vor der Übernahme. -/
+    **Antwort:** Nein. Untersagen darf es nur, wenn das Vorhaben Arbeitspflichten, Aufgaben Ihrer Organisationseinheit oder Rechte anderer beeinträchtigt oder wenn bei Auftragsforschung keine Vereinbarung über den vollen Kostenersatz vorliegt. Bei Forschungsförderung verlangt das Gesetz keinen Kostenersatz. Ob es bei einem solchen Grund auch untersagen muss, rechnet das Modell nicht. Melden müssen Sie das Vorhaben dem Rektorat vor der Übernahme. -/
 theorem frage_drittmittel_verbieten :
     untersagungZulaessig (voraussetzungenErfuellt .nein .nein .nein) true true = .nein ∧
     untersagungZulaessig (voraussetzungenErfuellt .nein .nein .nein) false false = .nein ∧
-    untersagungZulaessig (voraussetzungenErfuellt .ja .nein .nein) true true = .offen ∧
-    untersagungZulaessig (voraussetzungenErfuellt .nein .ja .nein) true true = .offen ∧
-    untersagungZulaessig (voraussetzungenErfuellt .nein .nein .ja) true true = .offen ∧
-    untersagungZulaessig (voraussetzungenErfuellt .nein .nein .nein) true false = .offen ∧
+    untersagungZulaessig (voraussetzungenErfuellt .ja .nein .nein) true true = .ja ∧
+    untersagungZulaessig (voraussetzungenErfuellt .nein .ja .nein) true true = .ja ∧
+    untersagungZulaessig (voraussetzungenErfuellt .nein .nein .ja) true true = .ja ∧
+    untersagungZulaessig (voraussetzungenErfuellt .nein .nein .nein) true false = .ja ∧
     meldungRechtzeitig none ⟨2027, 3, 1⟩ = .nein ∧ meldungRechtzeitig (some ⟨2027, 2, 1⟩) ⟨2027, 3, 1⟩ = .ja := by decide +kernel
 
 /-! ## Praktisches Jahr und Universitätssport -/
@@ -92,7 +92,7 @@ theorem frage_kpj_angestellt :
 
 open UG.Organisationsrecht in
 /-- **Frage:** Darf ich nach dem Studienabschluss noch beim Universitäts-Sportinstitut einer öffentlichen Universität in Österreich mitmachen?
-    **Antwort:** Ja, bis zwei Semester nach dem Abschluss, wenn Sie am Standort des Instituts studiert haben oder arbeiten. Sportinstitute gibt es etwa an den Universitäten Wien, Graz und Innsbruck. Sie stehen nicht nur den eigenen Studierenden offen. Danach kann das Rektorat andere Gruppen zu marktüblichen Preisen zulassen, muss es aber nicht. -/
+    **Antwort:** Ja, bis zwei Semester nach dem Abschluss, wenn Sie an einer Hochschule am Standort des Instituts studiert haben. Auch wer dort an einer Hochschule arbeitet, darf hin. Sportinstitute gibt es etwa an den Universitäten Wien, Graz und Innsbruck. Sie stehen nicht nur den eigenen Studierenden offen. Danach kann das Rektorat andere Gruppen zu marktüblichen Preisen zulassen, muss es aber nicht. -/
 theorem frage_usi_nach_abschluss :
     sportinstitutNutzbar 1 true (.studierend 2) = .ja ∧ sportinstitutNutzbar 1 true (.studierend 3) = .offen ∧
     sportinstitutNutzbar 4 true (.studierend 1) = .offen ∧ sportinstitutUniversitaet 4 = false ∧

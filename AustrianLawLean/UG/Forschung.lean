@@ -56,7 +56,7 @@ Keine belegte Spannung.
 ## Annahmen
 
 * Die Beeinträchtigungen und die Kostenersatz-Vereinbarung sind Eingaben.
-* § 26 Abs 4 Satz 2 ist eine Beschränkung („nur zu untersagen, wenn“); ob das Rektorat bei Vorliegen eines Grundes untersagen muss oder darf, rechnet das Modell nicht (`offen`).
+* § 26 Abs 4 Satz 2 ist eine Beschränkung („nur zu untersagen, wenn“); liegt ein Grund vor, darf das Rektorat untersagen (`ja`); ob es dann auch muss, rechnet das Modell nicht.
 * § 27 Abs 2: Geld in Cent; ‚im Rahmen der Einnahmen‘ ist als Ausgabe ≤ Einnahmen gelesen.
 
 ## Nicht modelliert
@@ -108,15 +108,14 @@ def voraussetzungenErfuellt (arbeitspflichtenBeeintraechtigt einheitBeeintraecht
   und (und arbeitspflichtenBeeintraechtigt.nicht einheitBeeintraechtigt.nicht) andereBeeintraechtigt.nicht
 
 /-- § 26 Abs 4 Satz 2: Das Vorhaben ist „nur zu untersagen, wenn“ die Voraussetzungen des Abs 2 nicht erfüllt sind oder
-    keine Vereinbarung über den vollen Kostenersatz vorliegt. Das ist eine notwendige Bedingung: fehlen beide Gründe, `nein`;
-    sonst `offen`. `kostenersatzNoetig`: nur bei Forschungsaufträgen oder künstlerischen Arbeiten im Auftrag Dritter (Abs 3
-    Satz 1); bei Forschungsförderung oder sonstigen Zuwendungen verlangt Abs 3 keinen.
+    keine Vereinbarung über den vollen Kostenersatz vorliegt. Fehlen beide Gründe, `nein`; liegt einer vor, `ja`: das
+    Rektorat darf untersagen. Ob es dann auch muss, ist nicht gerechnet. `kostenersatzNoetig`: nur bei Forschungsaufträgen
+    oder künstlerischen Arbeiten im Auftrag Dritter (Abs 3 Satz 1); bei Forschungsförderung oder sonstigen Zuwendungen
+    verlangt Abs 3 keinen.
     * @key 20002128/p26/abs4/satz2
     * @key 20002128/p26/abs3/satz1 -/
 def untersagungZulaessig (voraussetzungen : Wertung) (kostenersatzNoetig vereinbart : Bool) : Wertung :=
-  match oder voraussetzungen.nicht (ofBool (kostenersatzNoetig && !vereinbart)) with
-  | .nein => .nein
-  | _ => .offen
+  oder voraussetzungen.nicht (ofBool (kostenersatzNoetig && !vereinbart))
 
 /-- § 26 Abs 4 Satz 1: Meldung vor der beabsichtigten Übernahme und Durchführung. `meldung = none`: nicht gemeldet. Am Tag des
     Beginns selbst ist offen, ob vorher oder nachher.
@@ -186,16 +185,15 @@ def kostenersatzZuLeisten (auftragDritter ressourcenInAnspruch : Bool) : Wertung
 def fuerEigeneEinheitZuVerwenden (zweckgewidmet : Bool) : Wertung := if zweckgewidmet then .offen else .ja
 
 
-/-- **Drittmittelprojekte der Forschenden:** wer darf, unter welchen Voraussetzungen und wann das Rektorat nicht untersagen
-    darf. -/
+/-- **Drittmittelprojekte der Forschenden:** wer darf, unter welchen Voraussetzungen und wann das Rektorat untersagen darf. -/
 theorem uni_drittmittel :
     einwerbenBerechtigt true true true = .ja ∧ einwerbenBerechtigt true false true = .offen ∧
     einwerbenBerechtigt false true true = .offen ∧ einwerbenBerechtigt true true false = .offen ∧
     voraussetzungenErfuellt .nein .nein .nein = .ja ∧ voraussetzungenErfuellt .ja .nein .nein = .nein ∧
     voraussetzungenErfuellt .nein .ja .nein = .nein ∧ voraussetzungenErfuellt .nein .nein .ja = .nein ∧
     voraussetzungenErfuellt .offen .nein .nein = .offen ∧
-    untersagungZulaessig .ja true true = .nein ∧ untersagungZulaessig .nein true true = .offen ∧
-    untersagungZulaessig .ja true false = .offen ∧ untersagungZulaessig .ja false false = .nein ∧
+    untersagungZulaessig .ja true true = .nein ∧ untersagungZulaessig .nein true true = .ja ∧
+    untersagungZulaessig .ja true false = .ja ∧ untersagungZulaessig .ja false false = .nein ∧
     untersagungZulaessig .offen true true = .offen ∧
     meldungRechtzeitig (some ⟨2027, 3, 1⟩) ⟨2027, 3, 2⟩ = .ja ∧ meldungRechtzeitig (some ⟨2027, 3, 2⟩) ⟨2027, 3, 2⟩ = .offen ∧
     meldungRechtzeitig (some ⟨2027, 3, 3⟩) ⟨2027, 3, 2⟩ = .nein ∧ meldungRechtzeitig none ⟨2027, 3, 2⟩ = .nein ∧

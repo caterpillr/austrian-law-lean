@@ -20,6 +20,7 @@ Geltende konsolidierte Fassung (`NOR40269920`), § 13 Abs 10 Satz 2:
 * **BGBl. I Nr. 79/2013** ([authentisch](https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2013_I_79/BGBLA_2013_I_79.pdf)), Art I Z 1: „… in § 13 Abs. 9 und 10, § 43 Abs. 7 und § 45 Abs. 7 wird jeweils das Wort „Verwaltungsgerichtshof“ durch das Wort „Bundesverwaltungsgericht“ ersetzt.“ In Kraft mit 1. Jänner 2014 (§ 143 Abs 35).
 * **Fassung ab 1. Jänner 2014** (`NOR40153052`): Abs 10 nennt das Bundesverwaltungsgericht.
 * **Fassung ab 1. Jänner 2016** (`NOR40175792`): Abs 10 nennt wieder den Verwaltungsgerichtshof, ebenso die heutige Fassung.
+* **BGBl. I Nr. 131/2015**, die Novelle zu dieser Fassung, ändert in § 13 nur Abs 2 Z 1 (Art 1 Z 12), nicht Abs 10.
 * Eine spätere Änderungsanordnung zu § 13 Abs 10 wurde in den gesichteten Novellen nicht gefunden (Suche nicht erschöpfend).
 
 ## Was ungereimt ist
