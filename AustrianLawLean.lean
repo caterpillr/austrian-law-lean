@@ -3242,6 +3242,7 @@ import AustrianLawLean.Fragen.PensionsleistungenAllaussagen
 import AustrianLawLean.Fragen.PensionUebergang745
 import AustrianLawLean.Fragen.PensionZeiten
 import AustrianLawLean.Fragen.PersonalvertretungGemeinde
+import AustrianLawLean.Fragen.PersonalvertretungGemeindeBetrieb
 import AustrianLawLean.Fragen.Personenstand
 import AustrianLawLean.Fragen.Pflanzenschutz
 import AustrianLawLean.Fragen.PflanzenschutzLaender
@@ -6636,7 +6637,12 @@ import AustrianLawLean.StmkGO.Kontrolle
 import AustrianLawLean.StmkGO.Mandate
 import AustrianLawLean.StmkGO.Sitzung
 import AustrianLawLean.StmkGO.Vorstand
+import AustrianLawLean.StmkGPVG.Ausschuss
+import AustrianLawLean.StmkGPVG.Freistellung
+import AustrianLawLean.StmkGPVG.Mitwirkung
+import AustrianLawLean.StmkGPVG.Versammlung
 import AustrianLawLean.StmkGPVG.Wahl
+import AustrianLawLean.StmkGPVG.Wahlverfahren
 import AustrianLawLean.StmkGrvG.Gesetz
 import AustrianLawLean.StmkGrvGDVO.Verordnung
 import AustrianLawLean.StmkGVBG.Aufloesung
