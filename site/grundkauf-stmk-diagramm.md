@@ -30,21 +30,23 @@ In der Steiermark braucht Land- und Forstgrund eine Genehmigung. Bauland braucht
 
 | Grund | Ausnahmen |
 |---|---|
-| Land und Forst (§ 6) | Ehegatten, Lebensgefährten (seit drei Jahren), Partner; gerade Linie (auch mit Partner), Schwiegereltern und -kinder, Wahl- und Stiefkinder; Seitenlinie 2. und 3. Grad; öffentlicher Zweck; Bodenreform; Liegenschaftsteilung; höchstens 3000 m² samt angrenzenden Zukäufen der letzten sieben Jahre |
-| Bauland in Beschränkungszonen (§ 18) | Familie wie oben (ohne Schwiegereltern-Regel anders), Gastgewerbe, öffentliche Zwecke, Liegenschaftsteilung, Miteigentum, Zweitwohnsitz seit mindestens einem Jahr vor der Zone |
-| Ausländer (§ 26) | Ehegatten, Lebensgefährten, Partner, gerade Linie, Seitenlinie 2. und 3. Grad (auch mit Partnern), Staatsverträge |
+| Land und Forst (§ 6) | Ehegatten, eingetragene Partner, Lebensgefährten (seit drei Jahren); gerade Linie (auch gemeinsam mit deren Partnern), Schwiegereltern und Schwiegerkinder, Eltern und Wahl- oder Stiefkinder; Verwandte zweiten und dritten Grades der Seitenlinie (Geschwister, Onkel, Tanten, Nichten, Neffen); öffentliche Verwaltung oder Verkehr; Bodenreform vor der Agrarbezirksbehörde; Trennstücke; höchstens 3000 m² samt angrenzender Zukäufe der letzten sieben Jahre |
+| Bauland und bebauter Grund in Beschränkungszonen (§ 18) | dieselbe Familie, gleich wie bei Land und Forst (Buchstabe für Buchstabe: § 18 Abs 1 Z 7); gastgewerbliche Beherbergung; öffentliche Verwaltung oder Verkehr; Trennstücke; Miteigentümer beim Auflösen der Gemeinschaft oder Ändern der Anteile; mindestens ein Jahr vor der Zone ausschließlich als Zweitwohnsitz genutzt und für dauerndes Wohnen ungeeignet |
+| Ausländer (§ 26) | Ehegatten, eingetragene Partner, Lebensgefährten; gerade Linie und Seitenlinie zweiten und dritten Grades, auch gemeinsam mit deren Ehegatten oder eingetragenen Partnern; Staatsverträge. Schwiegerkinder und Stiefkinder sind hier nicht genannt |
 
 ## Was Sie wissen sollten
 
-* **Frist.** Antrag oder Erklärung binnen einem Monat ab Vertrag (§§ 7, 17, 27). Zu spät bis 35.000 Euro (§ 54).
-* **Ausgenommene Katastralgemeinden** nach § 3, darunter alle von Graz: Der Teil für Land- und Forstgrund gilt dort nicht.
-* **Zwei Jahre** nach Ablauf der Monatsfrist ohne Nachholung ist das Geschäft unwirksam (§ 29).
+* **Frist.** Antrag oder Erklärung binnen einem Monat ab Vertrag, nach einer Erbschaft ab Zustellung der Einantwortung (§§ 7, 17, 27).
+* **Frist vorbei?** Holen Sie es sofort nach. Zu spät ist strafbar, bis 35.000 Euro (§ 54). Ohne Genehmigung oder Erklärung wird nicht eingetragen; wird zwei Jahre nichts nachgeholt, wird das Geschäft unwirksam (§ 29).
+* **Ausgenommene Katastralgemeinden** nach § 3, darunter alle von Graz: Der Teil für Land- und Forstgrund gilt dort nicht. Für Baugrund in einer Beschränkungszone gilt das nicht.
+* **Keine Erklärung hier heißt nicht frei nutzbar.** Ein Zweitwohnsitz kann nach der Raumordnung verboten sein.
 * **Beschränkungszonen** gibt es nur in den Vorbehaltsgemeinden des § 14.
 * **Fruchtgenuss oder Baurecht in der Familie:** Ob die Ausnahme greift, ist offen. Lassen Sie es bestätigen.
+* **Firmen, Vereine und Stiftungen** sind Ausländer, wenn sie überwiegend Ausländern gehören; beim Verein genügt die Hälfte der Mitglieder (§ 22).
 
 ## Nicht im Baum
 
-Ob genehmigt wird, die Liste der Gemeinden, und das Verfahren beim Erwerb von Todes wegen. Auch nicht: Erwerb bei einer Versteigerung, dafür gelten eigene Verfahrensregeln.
+Ob genehmigt wird, die Liste der Gemeinden und das Verfahren nach einem Erbfall im Einzelnen. Auch nicht: Erwerb bei einer Versteigerung, dafür gelten eigene Verfahrensregeln.
 
 ## Was bewiesen ist
 

@@ -14,6 +14,9 @@ Die Weichen kommen aus `StmkGVG.Genehmigung` und `StmkGVG.Bauland`.
 ## Befunde
 
 * **Befund:** Der Antrag ist binnen einem Monat ab Vertrag nötig (§§ 7, 17 Abs 4, 27).
+* **Befund:** Die Bestimmungen für Baugrundstücke (§ 15) und für Land und Forst (§ 4) gelten nur für Inländer und Gleichgestellte; ein nach § 26 ausgenommener Ausländer braucht daher auch keine Erklärung.
+* **Befund:** ‚Baugrundstück‘ ist auch jedes bebaute Grundstück außerhalb des Baulandes (§ 4a Z 5 lit b), etwa ein Wochenendhaus im Freiland.
+* **Befund:** Beim Land- und Forstgrund gibt es keine Ausnahme für Miteigentümer (§ 6).
 * **Befund:** Für Kauf und Schenkung in der Familie entfällt die Genehmigung beim Land- und Forstgrund (§ 6 Abs 1 Z 5); bei Fruchtgenuss und Baurecht sagt das Modell ‚offen‘.
 
 ## Nicht modelliert
@@ -45,6 +48,7 @@ inductive Blatt where
   | erbenPruefen
   | mieteFrei
   | auslGenehmigung
+  | auslFrei
   | auslKg
   | auslAnderes
   | lfFrei
@@ -59,43 +63,61 @@ def lg (n : Lean.Name) : String := docs `AustrianLawLean.StmkGVG.Genehmigung (`A
 def lb (n : Lean.Name) : String := docs `AustrianLawLean.StmkGVG.Bauland (`AustrianLawLean.StmkGVG.Bauland ++ n)
 
 def auslFrage : Baum Lage Blatt :=
-  .fragen2 "ausl" "Sind Sie Ausländer und nicht\ngleichgestellt?" Lage.ausl "LST40031137" (lb `auslaender23) .offen
-    (.fragen2 "auslfam" "Von Ehegatten, Lebensgefährten, Partner,\nVerwandten in gerader Linie oder bis\nzum 3. Grad der Seitenlinie, oder\nStaatsvertrag?" Lage.nahe "LST40031137" (lb `auslaender23) .offen
-      (.blatt .weiter)
-      (.fragen2 "auslkg" "In einer ausgenommenen Katastralgemeinde\n(§ 3, etwa Graz) und außerhalb einer\nZweitwohnsitz-Beschränkungszone?" Lage.sonst "LST40031136" (lb `auslaenderAbschnitt) .offen
+  frageSicher "ausl" "Sind Sie (auch als Firma, Verein oder\nStiftung) Ausländer? (EU-, EWR-Bürger und\nbestimmte Briten gelten als Inländer)" Lage.ausl "LST40031137" (lb `auslaender23)
+    (frageAusnahme "auslfam" "Von Ehegatten, eingetr. Partnern, Lebens-\ngefährten (3 Jahre), gerader Linie,\nGeschwistern, Onkeln, Neffen oder Nichten,\noder laut Staatsvertrag frei?" Lage.nahe "LST40031137" (lb `auslaender23)
+      (.blatt .auslFrei)
+      (frageSicher "auslkg" "In einer ausgenommenen Katastralgemeinde\n(§ 3, etwa Graz) und außerhalb einer\nZweitwohnsitz-Beschränkungszone?" Lage.sonst "LST40031136" (lb `auslaenderAbschnitt)
         (.blatt .auslKg)
-        (.fragen2 "auslgrund" "Land- oder Forstgrund oder Bauland?" (fun l => Wertung.oder l.lf l.bau) "LST40031136" (lb `auslaenderAbschnitt) .offen
-          (.blatt .auslGenehmigung) (.blatt .auslAnderes))))
-    (.blatt .weiter)
+        (frageSicher "auslgrund" "Land- oder Forstgrund, Bauland oder\nbebauter Grund?" (fun l => Wertung.oder l.lf l.bau) "LST40031136" (lb `auslaenderAbschnitt)
+          (.blatt .auslGenehmigung) (.blatt .auslAnderes) (.blatt .offen))
+        (.blatt .offen)))
+    (.blatt .weiter) (.blatt .offen)
 
 def wasBaum : Baum Lage Blatt :=
   wasFrage "LST40031132" (lb `Recht) (.blatt .person) (.blatt .person)
-    (.fragen2 "miete" "Pacht (Land/Forst) über 2 ha und 20 Jahre,\nFeld für andere Nutzung, Bauland über\n20 Jahre oder unbefristet, oder Rechte\nfast wie ein Eigentümer?" Lage.miete "LST40031132" (lb `rechtErklaerung) .offen (.blatt .person) (.blatt .mieteFrei))
+    (frageSicher "miete" "Pacht über 2 ha (nahe Verträge zusammen)\nund über 20 Jahre, Feld anders genutzt,\nBauland über 20 Jahre oder unbefristet,\noder Rechte fast wie ein Eigentümer?" Lage.miete "LST40031132" (lb `rechtErklaerung)
+      (.blatt .person) (.blatt .mieteFrei) (.blatt .offen))
     (.blatt .erbfall)
     (.blatt .offen)
 
 def erbBaum : Baum Lage Blatt :=
-  .fragen2 "kreis" "Kind (auch Wahl-/Stiefkind), Enkel, Eltern,\nGroßeltern oder deren Nachkommen,\nUrgroßeltern, Ehegatte, Partner oder\nLebensgefährte der verstorbenen Person?" Lage.nahe "LST40031142" (lb `rechtErklaerung) .offen
-      (.blatt .erbenFrei) (.blatt .erbenPruefen)
+  frageAusnahme "kreis" "Kind (auch Wahl-, Stiefkind), Enkel, Eltern,\nGroßeltern oder deren Nachkommen, Urgroß-\neltern, Ehegatte, eingetr. Partner oder\nLebensgefährte der verstorbenen Person?" Lage.nahe "LST40031142" (lb `rechtErklaerung)
+    (.blatt .erbenFrei)
+    (frageSicher "ezone" "Bauland oder bebauter Grund in einer\nBeschränkungszone für Zweitwohnsitze?" (fun l => Wertung.und l.bau l.freizeit) "LST40031142" (lb `rechtErklaerung)
+      (.blatt .erbenPruefen)
+      (frageSicher "eausl" "Sind Sie Ausländer (nicht EU, EWR)?" Lage.ausl "LST40031142" (lb `rechtErklaerung)
+        (frageSicher "ekg" "Liegt der Grund in einer ausgenommenen\nKatastralgemeinde (§ 3, etwa Graz)?" Lage.sonst "LST40018864" (lb `auslaenderAbschnitt)
+          (.blatt .erbenFrei) (.blatt .erbenPruefen) (.blatt .offen))
+        (.blatt .erbenFrei) (.blatt .offen))
+      (.blatt .offen))
 
 def lfBaum : Baum Lage Blatt :=
-  .fragen2 "lf" "Ist der Grund land- oder\nforstwirtschaftlich genutzt?" Lage.lf "LST40031121" (lg `genehmigungspflicht) .offen
-    (.fragen2 "lfkg" "In einer ausgenommenen Katastralgemeinde\n(§ 3, etwa Graz)?" Lage.ort "LST40018864" (lg `genehmigungspflicht) .offen
-      (.blatt .lfFrei)
-      (.fragen2 "lffam" "Von Ehegatten, Lebensgefährten, Partner,\ngerader Linie, Schwiegereltern, Eltern\nund Wahl-/Stiefkind oder 2. bis 3. Grad\nder Seitenlinie?" Lage.nahe "LST40031122" (lg `familienausnahme) .offen
-        (.fragen2 "eigentum" "Bekommen Sie das Eigentum?" (fun l => Wertung.ofBool (l.was == .eigentum)) "LST40031122" (lg `familienausnahme) .offen
-          (.blatt .lfFrei) (.blatt .offen))
-        (.fragen2 "lfsonst" "Andere Ausnahme? Öffentlicher Zweck,\nBodenreform, Liegenschaftsteilung oder\nhöchstens 3000 m² (mit Zukäufen der\nletzten 7 Jahre daneben)" Lage.sonst "LST40031122" (lg `freistellung) .offen
-          (.blatt .lfFrei) (.blatt .lfGenehmigung))))
-    (.blatt .bauweiter)
+  frageSicher "lf" "Freiland, Aufschließungs- oder Dorfgebiet\nund in einem land- oder forstwirtschaft-\nlichen Betrieb genutzt (auch wenn gerade\nbrach)?" Lage.lf "LST40031121" (lg `genehmigungspflicht)
+    (frageSicher "lfkg" "In einer ausgenommenen Katastralgemeinde\n(§ 3, etwa Graz)?" Lage.ort "LST40018864" (lg `genehmigungspflicht)
+      (.blatt .bauweiter)
+      (frageAusnahme "lffam" "An Ehegatten, eingetr. Partner, Lebens-\ngefährten (3 Jahre), gerade Linie, Schwie-\ngerkind oder -eltern, Wahl-/Stiefkind,\nGeschwister, Onkel, Neffen, Nichten?" Lage.lfFam "LST40031122" (lg `familienausnahme)
+        (frageSicher "eigentum" "Bekommen Sie das Eigentum?" (fun l => Wertung.ofBool (l.was == .eigentum)) "LST40031122" (lg `familienausnahme)
+          (.blatt .lfFrei) (.blatt .offen) (.blatt .offen))
+        (frageAusnahme "lfklein" "Höchstens 3000 m², samt angrenzenden\nZukäufen der letzten 7 Jahre?" Lage.lfKlein "LST40031122" (lg `freistellung)
+          (.blatt .lfFrei)
+          (frageAusnahme "lfsonst" "Für öffentliche Verwaltung oder Verkehr,\nBodenreform vor der Agrarbezirksbehörde\noder Trennstück nach Teilungsgesetz?" Lage.lfSonst "LST40031122" (lg `freistellung)
+            (.blatt .lfFrei) (.blatt .lfGenehmigung))))
+      (.blatt .offen))
+    (.blatt .bauweiter) (.blatt .offen)
 
 def bauBaum : Baum Lage Blatt :=
-  .fragen2 "bau" "Ist es Bauland?" Lage.bau "LST40031132" (lb `erklaerungspflicht16) .offen
-      (.fragen2 "zone" "Liegt es in einer Vorbehaltsgemeinde in\neiner Beschränkungszone für Zweit-\nwohnsitze (Gemeinde fragen)?" Lage.freizeit "LST40031130" (lb `erklaerungspflicht16) .offen
-        (.fragen2 "bauausn" "Ausnahme? Familie (wie oben), Gastgewerbe,\nöffentlicher Zweck, Teilung, Miteigentum,\nschon vor Festlegung Zweitwohnsitz" Lage.erkl "LST40031134" (lb `erklaerungspflicht16) .offen
-          (.blatt .bauFrei) (.blatt .erklaerung))
-        (.blatt .ohne))
-      (.blatt .ohne)
+  frageSicher "bau" "Bauland oder bebauter Grund (auch ein\nWochenendhaus im Freiland)?" Lage.bau "LST40031132" (lb `erklaerungspflicht16)
+    (frageSicher "zone" "Liegt es in einer Vorbehaltsgemeinde in\neiner Beschränkungszone für Zweit-\nwohnsitze (Gemeinde fragen)?" Lage.freizeit "LST40031130" (lb `erklaerungspflicht16)
+      (frageAusnahme "bfam" "An Ehegatten, eingetr. Partner, Lebens-\ngefährten (3 Jahre), gerade Linie, Schwie-\ngerkind oder -eltern, Wahl-/Stiefkind,\nGeschwister, Onkel, Neffen, Nichten?" Lage.bauFam "LST40031134" (lb `erklaerungspflicht16)
+        (.blatt .bauFrei)
+        (frageAusnahme "bmit" "Sie sind schon Miteigentümer und lösen die\nGemeinschaft auf oder ändern die Anteile?" Lage.bauAnteil "LST40031134" (lb `erklaerungspflicht16)
+          (.blatt .bauFrei)
+          (frageAusnahme "bzweit" "Mind. 1 Jahr vor der Zone nur als Zweit-\nwohnsitz genutzt und für dauerndes\nWohnen ungeeignet?" Lage.bauGarage "LST40031134" (lb `erklaerungspflicht16)
+            (.blatt .bauFrei)
+            (frageAusnahme "bsonst" "Gastgewerbliche Beherbergung, öffentliche\nVerwaltung oder Verkehr, oder Trennstück?" Lage.bauSonst "LST40031134" (lb `erklaerungspflicht16)
+              (.blatt .bauFrei) (.blatt .erklaerung)))))
+      (.blatt .ohne) (.blatt .offen))
+    (.blatt .ohne) (.blatt .offen)
 
 /-- Die Bilder zum Grund hintereinander. -/
 def grund (l : Lage) : Blatt :=
@@ -116,7 +138,7 @@ def gesamt (l : Lage) : Blatt :=
 def Blatt.folge : Blatt → Folge
   | .person | .erbfall | .bauweiter => .offen
   | .weiter | .erbenPruefen | .offen => .offen
-  | .erbenFrei | .mieteFrei | .auslKg | .auslAnderes | .lfFrei | .ohne | .bauFrei => .keine
+  | .erbenFrei | .mieteFrei | .auslFrei | .auslKg | .auslAnderes | .lfFrei | .ohne | .bauFrei => .keine
   | .auslGenehmigung | .lfGenehmigung => .genehmigung
   | .erklaerung => .erklaerung
 
@@ -125,65 +147,70 @@ def Blatt.kasten : Blatt → Kasten
   | .erbfall => ⟨"erbfall", "Weiter mit dem Bild\n‚Erbschaft‘", .ende, "LST40031121", lg `genehmigungspflicht⟩
   | .bauweiter => ⟨"bauweiter", "Weiter mit dem Bild\n‚Bauland‘", .ende, "LST40031121", lg `genehmigungspflicht⟩
   | .weiter => ⟨"weiter", "Weiter mit dem Bild\n‚Welcher Grund?‘", .ende, "LST40031121", lg `genehmigungspflicht⟩
-  | .erbenFrei => ⟨"erben-frei", "Keine Genehmigung. Für das Grundbuch\ndie Verwandtschaft nachweisen.", .ende, "LST40031142", lb `rechtErklaerung⟩
-  | .erbenPruefen => ⟨"erben-pruefen", "Offen: Ausländer, oder Bauland in einer\nBeschränkungszone? Dann Antrag binnen\neinem Monat nach Einantwortung. Die\nBehörde fragen.", .ende, "LST40031142", lb `erklaerungspflicht16⟩
+  | .erbenFrei => ⟨"erben-frei", "Keine Genehmigung und keine Erklärung\nnach diesem Gesetz.", .ende, "LST40031142", lb `rechtErklaerung⟩
+  | .erbenPruefen => ⟨"erben-pruefen", "Erklärung oder Antrag binnen einem Monat\nab Zustellung der Einantwortung; bis etwa\nein Jahr danach verbüchern oder\nweitergeben.", .ende, "LST40031142", lb `erklaerungspflicht16⟩
   | .mieteFrei => ⟨"miete-frei", "Keine Genehmigung und keine Erklärung\nfür diese Miete oder Pacht.", .ende, "LST40031132", lb `rechtErklaerung⟩
   | .auslGenehmigung => ⟨"ausl-gen", "Genehmigung nötig. Antrag binnen einem\nMonat ab Vertrag bei der Grundverkehrs-\nbehörde. Vorher nicht durchführen.", .ende, "LST40031137", lb `auslaender23⟩
-  | .auslKg => ⟨"ausl-kg", "In dieser Katastralgemeinde gilt der\nAusländer-Teil nicht: keine Genehmigung.\nBestätigung verlangen.", .ende, "LST40031136", lb `auslaenderAbschnitt⟩
+  | .auslFrei => ⟨"ausl-frei", "Keine Genehmigung. Eine Bestätigung\ndazu beantragen Sie binnen einem Monat\nab Vertrag.", .ende, "LST40031137", lb `auslaender23⟩
+  | .auslKg => ⟨"ausl-kg", "In dieser Katastralgemeinde gilt der\nAusländer-Teil nicht: keine Genehmigung.", .ende, "LST40031136", lb `auslaenderAbschnitt⟩
   | .auslAnderes => ⟨"ausl-anderes", "Kein Feld und kein Bauland: nach diesem\nGesetz keine Genehmigung.", .ende, "LST40031136", lb `auslaenderAbschnitt⟩
-  | .lfFrei => ⟨"lf-frei", "Keine Genehmigung. Die Behörde\nbestätigt das auf Antrag (binnen einem\nMonat).", .ende, "LST40031122", lg `genehmigungspflicht⟩
+  | .lfFrei => ⟨"lf-frei", "Keine Genehmigung. Eine Bestätigung\ndazu beantragen Sie binnen einem\nMonat ab Vertrag.", .ende, "LST40031122", lg `genehmigungspflicht⟩
   | .lfGenehmigung => ⟨"lf-gen", "Genehmigung nötig. Antrag binnen einem\nMonat ab Vertrag bei der Grundverkehrs-\nbehörde. Vorher nicht durchführen.", .ende, "LST40031123", lg `genehmigungspflicht⟩
-  | .ohne => ⟨"ohne", "Keine Erklärung nach diesem Gesetz.", .ende, "LST40031130", lb `erklaerungspflicht16⟩
-  | .bauFrei => ⟨"bau-frei", "Keine Erklärung. Die Behörde bestätigt\ndas auf Antrag (binnen einem Monat).", .ende, "LST40031134", lb `erklaerungspflicht16⟩
-  | .erklaerung => ⟨"erklaerung", "Erklärung nötig, binnen einem Monat\nab Vertrag an die Grundverkehrsbehörde.", .ende, "LST40031132", lb `erklaerungspflicht16⟩
-  | .offen => ⟨"offen", "Offen: Stellen Sie binnen einem Monat\nab Vertrag den Antrag bei der Grund-\nverkehrsbehörde.", .ende, "LST40031123", lg `antragsfrist⟩
+  | .ohne => ⟨"ohne", "Keine Erklärung nach diesem Gesetz. Ein\nZweitwohnsitz kann trotzdem nach der\nRaumordnung verboten sein.", .ende, "LST40031130", lb `erklaerungspflicht16⟩
+  | .bauFrei => ⟨"bau-frei", "Keine Erklärung. Eine Bestätigung dazu\nbeantragen Sie binnen einem Monat ab\nVertrag.", .ende, "LST40031134", lb `erklaerungspflicht16⟩
+  | .erklaerung => ⟨"erklaerung", "Erklärung nötig (kein Zweitwohnsitz),\nbinnen einem Monat ab Vertrag an die\nGrundverkehrsbehörde. Ohne sie kein\nGrundbuch.", .ende, "LST40031132", lb `erklaerungspflicht16⟩
+  | .offen => ⟨"offen", "Offen: Stellen Sie binnen einem Monat ab\nVertrag den Antrag oder die Erklärung bei\nder Grundverkehrsbehörde.\nFrist vorbei? Sofort nachholen.", .ende, "LST40031123", lg `antragsfrist⟩
 
 def wasDiagramm : Diagramm :=
   zeichnen "Steiermark: Was bekommen Sie?\nUnsicher? Antrag binnen einem Monat." Blatt.kasten wasBaum
 
 def personDiagramm : Diagramm :=
-  zeichnen "Steiermark: Wer sind Sie?\nUnsicher? Antrag binnen einem Monat." Blatt.kasten auslFrage
+  zeichnen "Steiermark: Wer sind Sie?\nUnsicher bei einer Ausnahme? Dann nein." Blatt.kasten auslFrage
 
 def erbDiagramm : Diagramm :=
-  zeichnen "Steiermark: Erbschaft\nUnsicher? Antrag binnen einem Monat." Blatt.kasten erbBaum
+  zeichnen "Steiermark: Erbschaft\nUnsicher bei der Familie? Dann nein." Blatt.kasten erbBaum
 
 def lfDiagramm : Diagramm :=
-  zeichnen "Steiermark: Welcher Grund?\nUnsicher? Antrag oder Erklärung binnen einem Monat." Blatt.kasten lfBaum
+  zeichnen "Steiermark: Welcher Grund?\nUnsicher bei einer Ausnahme? Dann nein.\nAntrag oder Erklärung binnen einem Monat." Blatt.kasten lfBaum
 
 def bauDiagramm : Diagramm :=
-  zeichnen "Steiermark: Bauland\nUnsicher? Antrag oder Erklärung binnen einem Monat." Blatt.kasten bauBaum
+  zeichnen "Steiermark: Bauland\nUnsicher bei einer Ausnahme? Dann nein.\nAntrag oder Erklärung binnen einem Monat." Blatt.kasten bauBaum
 
 /-! ## Vergleich mit dem Modell -/
 
 open Genehmigung (Art Geschaeft Verhaeltnis)
 
 /-- Die Antworten als Geschäft (Eigentum, Inländer): Die übrigen Ausnahmen stehen im Feld `bodenreform`. -/
-def geschaeft (lf kg fam sonst : Bool) : Geschaeft :=
-  ⟨.eigentum, 100000, 0, .unbefristet, lf, !kg, true, .nein, false, sonst, false, if fam then .geradeLinie else .keines, 0⟩
+def geschaeft (lf kg fam klein sonst : Bool) : Geschaeft :=
+  ⟨.eigentum, if klein then 3000 else 100000, 0, .unbefristet, lf, !kg, true, .nein, false, sonst, false, if fam then .geradeLinie else .keines, 0⟩
 
-/-- **Satz:** Die Land- und Forst-Weichen folgen `genehmigungspflicht` (Eigentum). -/
-theorem stmk_land_wie_modell (lf fam sonst : Bool) :
-    let l : Lage := { leer with lf := .ofBool lf, nahe := .ofBool fam, sonst := .ofBool sonst }
-    (grund l = .lfGenehmigung ↔ Genehmigung.genehmigungspflicht (geschaeft lf false fam sonst) = some .ja) := by
-  cases lf <;> cases fam <;> cases sonst <;> decide
+/-- **Satz:** Die Land- und Forst-Weichen folgen `genehmigungspflicht` (Eigentum, außerhalb ausgenommener Katastralgemeinden). -/
+theorem stmk_land_wie_modell (lf fam klein sonst : Bool) :
+    let l : Lage := { leer with lf := .ofBool lf, lfFam := .ofBool fam, lfKlein := .ofBool klein, lfSonst := .ofBool sonst }
+    (grund l = .lfGenehmigung ↔ Genehmigung.genehmigungspflicht (geschaeft lf false fam klein sonst) = some .ja) := by
+  cases lf <;> cases fam <;> cases klein <;> cases sonst <;> decide
 
-/-- **Satz:** Die Bauland-Weiche folgt `erklaerungspflicht16`. -/
-theorem stmk_bau_wie_modell (zone ausn : Bool) :
-    (grund { leer with bau := .ja, freizeit := .ofBool zone, erkl := .ofBool ausn } = .erklaerung ↔
-      Bauland.erklaerungspflicht16 .ja (.ofBool zone) .eigentum (.ofBool ausn) = .ja) := by
-  cases zone <;> cases ausn <;> decide
+/-- **Satz:** Die Bauland-Weichen folgen `erklaerungspflicht16`; jede der vier Ausnahmefragen genügt. -/
+theorem stmk_bau_wie_modell (zone fam anteil zweit sonst : Bool) :
+    (grund { leer with bau := .ja, freizeit := .ofBool zone, bauFam := .ofBool fam, bauAnteil := .ofBool anteil, bauGarage := .ofBool zweit, bauSonst := .ofBool sonst } = .erklaerung ↔
+      Bauland.erklaerungspflicht16 .ja (.ofBool zone) .eigentum (.ofBool (fam || anteil || zweit || sonst)) = .ja) := by
+  cases zone <;> cases fam <;> cases anteil <;> cases zweit <;> cases sonst <;> decide
 
-/-- **Satz:** Die Ausländer-Weichen folgen `auslaender23`, außerhalb einer Beschränkungszone. -/
+/-- **Satz:** Die Ausländer-Weichen folgen `auslaender23`, außerhalb einer Beschränkungszone; wer ausgenommen ist, braucht auch keine
+    Erklärung. -/
 theorem stmk_ausl_wie_modell (fam kg grund : Bool) :
-    (gesamt { leer with ausl := .ja, nahe := .ofBool fam, sonst := .ofBool kg, lf := .ofBool grund } = .auslGenehmigung ↔
-      Bauland.auslaender23 .ja (.ofBool grund) .nein (.ofBool kg) .nein (.ofBool fam) = .ja) := by
+    (gesamt { leer with ausl := .ja, nahe := .ofBool fam, sonst := .ofBool kg, lf := .ofBool grund, bau := .nein, freizeit := .ja } = .auslGenehmigung ↔
+      Bauland.auslaender23 .ja (.ofBool grund) .nein (.ofBool kg) .nein (.ofBool fam) = .ja) ∧
+    (fam = true → gesamt { leer with ausl := .ja, nahe := .ja, bau := .ja, freizeit := .ja } = .auslFrei) := by
   cases fam <;> cases kg <;> cases grund <;> decide
 
 theorem stmk_jedes_blatt :
-    [({ leer with was := .erben, nahe := .ja } : Lage), { leer with was := .erben }, { leer with was := .miete }, { leer with ausl := .ja, lf := .ja }, { leer with ausl := .ja, sonst := .ja },
-      { leer with ausl := .ja }, { leer with lf := .ja, ort := .ja }, { leer with lf := .ja }, leer, { leer with bau := .ja, freizeit := .ja, erkl := .ja }, { leer with bau := .ja, freizeit := .ja },
-      { leer with was := .unklar }].map gesamt =
-    [.erbenFrei, .erbenPruefen, .mieteFrei, .auslGenehmigung, .auslKg, .auslAnderes, .lfFrei, .lfGenehmigung, .ohne, .bauFrei, .erklaerung, .offen] := by
+    [({ leer with was := .erben, nahe := .ja } : Lage), { leer with was := .erben, bau := .ja, freizeit := .ja }, { leer with was := .miete },
+      { leer with ausl := .ja, lf := .ja }, { leer with ausl := .ja, nahe := .ja }, { leer with ausl := .ja, sonst := .ja }, { leer with ausl := .ja },
+      { leer with lf := .ja, lfFam := .ja }, { leer with lf := .ja }, leer, { leer with bau := .ja, freizeit := .ja, bauFam := .ja },
+      { leer with bau := .ja, freizeit := .ja }, { leer with was := .unklar }].map gesamt =
+    [.erbenFrei, .erbenPruefen, .mieteFrei, .auslGenehmigung, .auslFrei, .auslKg, .auslAnderes, .lfFrei, .lfGenehmigung, .ohne, .bauFrei,
+      .erklaerung, .offen] := by
   decide +kernel
 
 theorem stmk_bilder :
